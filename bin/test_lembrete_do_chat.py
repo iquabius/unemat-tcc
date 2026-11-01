@@ -199,7 +199,7 @@ class Lembrete(unittest.TestCase):
         # folga curta, para o teste acusar o crescimento, e não absorvê-lo.
         raiz = SCRIPT.resolve().parent.parent
         _, saida = self.rodar(raiz=raiz, prompt="qual ADR decide isso?")
-        self.assertIn("0023-rascunho-e-a-arvore-de-trabalho", saida)
+        self.assertIn("0023-texto-nao-aprovado-fica-na-arvore", saida)
         self.assertIn("Páginas (Resumo de ", saida)
         self.assertLess(len(saida), 4100)
         _, saida = self.rodar(raiz=raiz, prompt="e o tamanho do texto?")

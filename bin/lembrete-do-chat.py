@@ -63,8 +63,8 @@ QUEM_REFAZ = "; quem refizer a conta troca os dois blocos e a data da nota."
 REGRA_DOS_ADRS = (
     "ADR: cite pelo número e pelo nome, num link para o arquivo, "
     "\"[ADR 0023: o rascunho é a árvore de trabalho e o commit espera a "
-    "revisão](docs/adr/0023-rascunho-e-a-arvore-de-trabalho-e-o-commit-"
-    "espera-a-revisao.md)\", nunca só \"ADR 0023\".")
+    "revisão](docs/adr/0023-texto-nao-aprovado-fica-na-arvore-de-"
+    "trabalho-ate-a-revisao.md)\", nunca só \"ADR 0023\".")
 # "ADR", "ADRs", "ADR0029" e "ADR-0029"; não "adrenalina" nem "madrasta".
 MENCAO_DE_ADR = re.compile(r"\bADR(?:s?\b|\d)", re.IGNORECASE)
 

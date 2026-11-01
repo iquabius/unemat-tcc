@@ -26,7 +26,7 @@ projeto estão em `GLOSSARY.md`; use-os.
 
 No chat, o ADR se cita pelo número e pelo nome, num link para o arquivo,
 que abre com um clique:
-[ADR 0023: o rascunho é a árvore de trabalho e o commit espera a revisão](docs/adr/0023-rascunho-e-a-arvore-de-trabalho-e-o-commit-espera-a-revisao.md),
+[ADR 0023: o rascunho é a árvore de trabalho e o commit espera a revisão](docs/adr/0023-texto-nao-aprovado-fica-na-arvore-de-trabalho-ate-a-revisao.md),
 e nunca só "ADR 0023", que não diz do que trata nem se distingue do
 vizinho. O nome é o slug do arquivo em palavras, com os acentos, e o
 caminho é relativo ao diretório de trabalho da sessão. Nos arquivos do
@@ -400,7 +400,7 @@ gerou: o ADR tem o tamanho que a cadeia das decisões pede, e nada mais
 
 - **Título.** O nome do arquivo em palavras, com os acentos, as
   maiúsculas e a pontuação, e o artigo do começo que o nome cortou:
-  `0023-rascunho-e-a-arvore-de-trabalho-e-o-commit-espera-a-revisao.md`
+  `0023-texto-nao-aprovado-fica-na-arvore-de-trabalho-ate-a-revisao.md`
   tem o título "O rascunho é a árvore de trabalho e o commit espera a
   revisão". Sem crase nem itálico, porque o título vai para o link do
   chat e para a nota de rodapé da release. O nome, sem o número e sem o
