@@ -407,8 +407,8 @@ checagem).
    ```
 
 5. A mensagem vai ao autor junto do diff, no mesmo pedido de aprovo: o
-   "pode commitar" aprova as duas. Antes, o rascunho pela skill
-   `mensagem-de-commit` passa pela conferência de cada fato (`AGENTS.md`,
+   "pode commitar" aprova as duas. Antes, a mensagem proposta, escrita com a
+   skill `mensagem-de-commit`, passa pela conferência de cada fato (`AGENTS.md`,
    seção "Commits"): a fonte citada por autor e ano contra o `author` e
    o `date` do `refs.bib` e contra o `texto/fontes/<chave>.org`, nunca
    contra o corpo da tarefa ou o pedido da sessão, e o assunto relido

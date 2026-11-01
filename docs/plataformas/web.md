@@ -374,15 +374,15 @@ jQuery, o Angular com RxJS, o Svelte e o Vue continuam fora.
     do estado com a tela: o par Web Component × Lit é o único que isola
     o imperativo contra a re-renderização; sem ele, os custos dos
     *hooks* do React na orquestração iriam para a conta da
-    re-renderização (na espera de 300 ms do rascunho de 2026-10-12,
+    re-renderização (na espera de 300 ms do protótipo de 2026-10-12,
     +34/−22 linhas no React contra +5/−1 no Lit); 8,4 M downloads por
     semana e 1,30 no *benchmark*, contra 1,58 do React. Fontes: lit.dev
     *Lifecycle*; ADR 0013; npm; Krause
-    2026. Evidência: fato oficial; medida de rascunho; número.
+    2026. Evidência: fato oficial; medida de protótipo; número.
   - *contra*: Uso pequeno (10% no State of JS 2025, retenção de 67%;
     ausente no Stack Overflow e no W3Techs); em 2026-10-13, ficava em
     três das cinco interfaces de então, e na Reserva de Passagem (então
-    Formulário) o rascunho saía quase linha a linha igual ao React,
+    Formulário) o protótipo saía quase linha a linha igual ao React,
     dentro de uma classe; a variante com *signals* (`@lit-labs/signals`
     0.3.0) é experimental. Saiu em 2026-10-19 com a cadeia de quatro
     tecnologias: manter o Lit e o Angular ao lado do Web Component com
@@ -393,7 +393,7 @@ jQuery, o Angular com RxJS, o Svelte e o Vue continuam fora.
     cerca de 16,6 páginas por interface (ADR 0013). Fontes:
     State of JS 2025; SO 2025; W3Techs 2026-09-26; ADR 0013;
     lit.dev/docs/data/signals. Evidência: número; fato; medida de
-    rascunho.
+    protótipo.
 - **Angular com *signals*, a declarativa por atualização granular mais
   usada, fora da análise desde 2026-10-19**
   - *pró (de mantê-lo, como valia até 2026-10-18)*: O representante do

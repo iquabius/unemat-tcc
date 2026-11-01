@@ -1026,8 +1026,8 @@ def problemas_dos_fatos(texto, dir_, revs, onde, tarefas=LER_BANCO):
 def problemas_da_serie(dir_, intervalo):
     """[(sha curto, assunto, [problemas])] das mensagens de base..ponta, na
     ordem dos commits, só os commits com problema; None se o intervalo
-    não se lê. O fixup!, squash! ou amend! fica de fora: é rascunho que o
-    rebase dobra, e o hook já recusa levá-lo ao master."""
+    não se lê. O fixup!, squash! ou amend! fica de fora, porque é
+    provisório: o rebase o dobra, e o hook já recusa levá-lo ao master."""
     saida = git_saida(dir_, "log", "--reverse", "--format=%H%x00%B%x01", intervalo)
     if saida is None:
         return None

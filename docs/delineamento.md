@@ -96,7 +96,7 @@ código, no *desktop*, até 2026-10-17, com o que cada um acrescentava em
 
 Leitura de 2026-10-12, de dois pares que em 2026-10-31 passaram ao
 entorno (ADR 0042): Web Component × Lit e React × Solid. A coluna Web
-Component × Lit é a leitura de um rascunho de 2026-10-12, anterior às
+Component × Lit é a leitura de um protótipo de 2026-10-12, anterior às
 implementações de agora.
 
 Conclusão: Web Component × Lit e React × Solid pesam o mesmo número de
@@ -106,7 +106,7 @@ re-renderização; sem o segundo, o *template* e a API do Angular iriam
 para a conta do modelo granular, e a Busca da segunda rodada ficaria sem
 tecnologia granular. Nenhum par fora da web compensa nenhum dos dois.
 Leitura de dois subagentes sobre o código de `casos/` em `2ef10bb` e
-sobre um rascunho em Lit não executado
+sobre um protótipo em Lit não executado
 (`tmp/prototipos/2026-10-12-rascunho-lit/`, fora do git); as linhas
 citadas não foram reconferidas. Em 2026-10-17 (tcc-z2jq), a espera de
 300 ms saiu da Busca da primeira rodada, e com ela o `setTimeout` no
@@ -127,7 +127,7 @@ acrescentadas e removidas: Web Component 5 trechos (+11/−2); Lit 4
 (+5/−1), com o mesmo código de orquestração do Web Component; React, no
 idioma do repositório (`useEffect` e `pedido`), 7 (+34/−22), e com
 `useRef` para o *timer*, 4 (+6/−1); Solid 4, sem efeito dominó; Angular
-com *signals* 4. Na Reserva de Passagem, o rascunho em Lit sai quase
+com *signals* 4. Na Reserva de Passagem, o protótipo em Lit sai quase
 linha a linha igual ao React, dentro de uma classe; por isso o Lit
 entrou primeiro só na Busca e, depois, na Reserva de Passagem, como
 interface base, e no Placar ao Vivo, onde o imperativo mais sofre na

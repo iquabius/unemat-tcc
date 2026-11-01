@@ -462,7 +462,7 @@ chega ao `master` por um ramo revisado (decisão de 2026-10-07, revista
 em 2026-10-14, a mesma dos dotfiles). O que foi enviado é registro e
 não se reescreve, e o que está no `master` só na mensagem, antes do
 push e com o aprovo do autor (seção "Commits"); o ramo ainda não
-juntado é rascunho, e a história dele se condensa antes do merge (passo
+juntado é provisório, e a história dele se condensa antes do merge (passo
 5).
 
 1. **Worktree em ramo próprio**, a partir do `master`, criada pela sessão
@@ -696,7 +696,7 @@ O commit feito direto no `master` (o texto, as tarefas) não passa pela
 revisão de um ramo, e a conferência do agente que escreveu a mensagem é
 cega para o erro que ele mesmo trouxe, como o nome de autor copiado de
 uma tarefa (2026-10-26). Antes dele, um subagente read-only, sem o
-contexto da sessão, confere o rascunho da mensagem contra o diff
+contexto da sessão, confere a mensagem proposta contra o diff
 preparado (cartucho `cartuchos-de-fatos/mensagem-de-commit.md` da
 `mensagem-de-commit`, momento 1b, com a
 instrução de subagente dele) e devolve os achados, que o agente conserta

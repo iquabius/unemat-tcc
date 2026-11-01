@@ -422,7 +422,7 @@ class Mensagem(Base):
             self.assertEqual(cc.serie([f"{base}..HEAD"], self.dir.name), 1)
             self.assertIn("Cita um sha\n  - sha citado", erro.getvalue())
         self.git("commit", "-q", "--amend", "-m", "Põe o y\n\nO y faltava.")
-        # o fixup! é rascunho que o rebase dobra; não se confere
+        # o fixup! é provisório, e o rebase o dobra; não se confere
         self.git("commit", "-q", "--allow-empty", "--fixup=HEAD")
         self.assertEqual(cc.serie([f"{base}..HEAD"], self.dir.name), 0)
         # pela linha de comando, no diretório atual
