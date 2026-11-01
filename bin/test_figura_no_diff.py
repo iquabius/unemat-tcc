@@ -214,7 +214,8 @@ class Alterada(unittest.TestCase):
         self.assertIn("não compila com as figuras", figuras.erros)
 
     def test_diff_que_nao_compila_nem_sem_as_figuras_sai_com_elas(self):
-        # O rascunho no meio de uma edição: o erro não é das figuras.
+        # O texto não aprovado no meio de uma edição: o erro não é das
+        # figuras.
         chamadas = []
         saida = figuras(alterada(), lambda d: bool(chamadas.append(d)))
         self.assertEqual(len(chamadas), 2)

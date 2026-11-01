@@ -53,7 +53,7 @@
 # como sai daqui: se não compila, a figura pintada que não compila sai sem
 # pintura e a velha que nem assim compila fica no comentário, e, se o diff
 # ainda falha, ele sai sem as figuras; o diff que não compila nem sem elas
-# (o rascunho no meio de uma edição) sai com elas. Recebe
+# (o texto não aprovado no meio de uma edição) sai com elas. Recebe
 # daqui o PICTUREENV, para deixar como está a figura de dentro de uma
 # listagem, e os diretórios em que compila: o do NOVO.tex e o latex/ deste
 # repositório, que no diff ao vivo tem a classe e o ../texto/ das imagens

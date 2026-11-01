@@ -1,4 +1,4 @@
-# 0023. O rascunho é a árvore de trabalho e o commit espera a revisão
+# 0023. O texto não aprovado fica na árvore de trabalho até a revisão
 
 2026-10-07. O autor via entrar no `master` frase sem revisão, ou pagava
 por um número de página o mesmo aprovo que por uma frase reescrita: a
@@ -12,16 +12,17 @@ Critérios:
 
 - nenhuma frase nova ou alterada no `master` sem a fonte lida e o
   aprovo do autor;
-- o autor escreve solto, num rascunho que o git mostra;
+- o autor escreve solto, e o git mostra o que ele escreveu;
 - cada correção custa o que ela muda, à parte do que o autor escreveu;
 - a frase que vai sair não passa pela revisão com fonte;
 - o corte simplifica a leitura sem tirar um elo da cadeia.
 
-O rascunho é a árvore de trabalho do `texto/*.org` no checkout
-principal, onde o autor escreve, e o commit espera a revisão: o HEAD é
-o texto aprovado (decisões do autor em 2026-10-04 e, para a revisão no
-diff, em 2026-10-06). O rascunho do autor vai para o índice, o agente
-aplica por cima, de uma vez, as correções da passada, a mecânica numa
+O texto não aprovado fica na árvore de trabalho do `texto/*.org` no
+checkout principal, onde o autor escreve, até a revisão: o HEAD é o
+texto aprovado, e só a passada sobre o diff e o aprovo do autor levam
+uma frase ao commit (decisões do autor em 2026-10-04 e, para a revisão
+no diff, em 2026-10-06; o nome, em 2026-11-01). A versão do autor vai
+para o índice, o agente aplica por cima, de uma vez, as correções da passada, a mecânica numa
 linha e a de sentido com o motivo e a fonte lida no PDF, e o autor lê
 o diff inteiro e desfaz o hunk que recusar. Antes vem a passada de
 corte, aplicada e revisada do mesmo modo e, desde 2026-10-07, sem meta
@@ -34,9 +35,10 @@ Em vez de: cada correção e cada movimento do corte no chat, uma decisão
 por mensagem (decisão de 2026-10-04); nada passa sem aprovo explícito,
 mas a correção mecânica custava o mesmo que a de sentido, e o corte de
 um bloco, dezenas de mensagens (falha o terceiro critério).
-Em vez de: o rascunho em `tmp/`, como de 2026-09-29 a 2026-10-04; o
-texto nunca teria frase não revisada, mas o rascunho ficava fora do git
-(falha o segundo).
+Em vez de: a frase proposta em `tmp/` e aprovada no chat antes de
+chegar ao `.org`, como de 2026-09-29 a 2026-10-04; o texto nunca teria
+frase não revisada, mas a proposta ficava fora do git (falha o
+segundo).
 Em vez de: revisar depois do commit, como em 2026-09-27; mais rápido,
 mas deixou a metodologia passar (falha o primeiro).
 Em vez de: um ramo por bloco; separaria o autor do agente, mas o Emacs
@@ -51,7 +53,7 @@ custavam um elo (falha o quinto).
 Em vez de: cortar dentro da passada da frase; nada sairia sem o autor
 ver, mas a frase que sai seria revisada com fonte (falha o quarto).
 Custo: a correção de sentido que o autor não notar no diff entra; o
-checkout principal guarda texto não revisado por dias, e os commits ali
+checkout principal guarda texto não aprovado por dias, e os commits ali
 nomeiam os arquivos; se um movimento enfraquece um elo é julgamento do
 agente, que só o diff mostra; sem meta, o bloco pode crescer de novo
 com as ilustrações, e cada fonte que sai pode deixar outra afirmação

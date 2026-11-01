@@ -1,13 +1,13 @@
 ---
 name: revisao-de-texto
-description: Passo a passo da escrita e da revisão do texto do TCC (texto/*.org) — porta fechada (o autor escreve no .org, pede edições pelo chat, sem checagem, ou responde a perguntas socráticas e escreve ele mesmo) e porta aberta (passada sobre o git diff contra HEAD, com o rascunho do autor no índice e as correções do agente por cima, fonte lida no PDF, matriz de fontes, métricas, aprovo, diff ao vivo no Evince, exportação, compilação e commit); antes, a passada de corte, que simplifica a leitura; antes de cada tag de fase, a checagem adversarial de fatos e de lógica do capítulo inteiro. Use sempre que for escrever, reescrever, editar ou corrigir uma frase de texto/*.org, inclusive a pedido do autor pelo chat ou pelo celular, revisar o que o autor escreveu, aplicar uma proposta de texto já discutida, acrescentar entrada ao refs.bib para citar no texto, cortar ou encurtar um bloco do texto, fechar uma fase com tag, ou quando o autor pedir para "revisar pelo processo", "me pergunte", "não reescreva por mim", "cortar", "checar os fatos", "mostrar no PDF" ou "abrir no Evince".
+description: Passo a passo da escrita e da revisão do texto do TCC (texto/*.org) — porta fechada (o autor escreve no .org, pede edições pelo chat, sem checagem, ou responde a perguntas socráticas e escreve ele mesmo) e porta aberta (passada sobre o git diff contra HEAD, com a versão do autor no índice e as correções do agente por cima, fonte lida no PDF, matriz de fontes, métricas, aprovo, diff ao vivo no Evince, exportação, compilação e commit); antes, a passada de corte, que simplifica a leitura; antes de cada tag de fase, a checagem adversarial de fatos e de lógica do capítulo inteiro. Use sempre que for escrever, reescrever, editar ou corrigir uma frase de texto/*.org, inclusive a pedido do autor pelo chat ou pelo celular, revisar o que o autor escreveu, aplicar uma proposta de texto já discutida, acrescentar entrada ao refs.bib para citar no texto, cortar ou encurtar um bloco do texto, fechar uma fase com tag, ou quando o autor pedir para "revisar pelo processo", "me pergunte", "não reescreva por mim", "cortar", "checar os fatos", "mostrar no PDF" ou "abrir no Evince".
 ---
 
 # Passada de revisão de texto no TCC
 
-Por que existe: ADR 0023. O rascunho é a árvore de
-trabalho do `texto/*.org` no checkout principal, e o HEAD é o texto
-aprovado. Nenhuma frase entra no commit sem a fonte lida e o aprovo do
+Por que existe: ADR 0023. O texto não aprovado fica na
+árvore de trabalho do `texto/*.org` no checkout principal, e o HEAD é o
+texto aprovado. Nenhuma frase entra no commit sem a fonte lida e o aprovo do
 autor. As regras curtas estão no `AGENTS.md` (seção "Texto"), e o método
 de escrita, nos Modos 1, 3 e 4 da skill `escrita-academica`. Carregue a
 `escrita-academica` antes de começar.
@@ -21,10 +21,10 @@ Evince estão só no host: tudo que os usa vai por `distrobox-host-exec`.
 1. `bd ready` e a tarefa da passada (`bd show`); `bd update <id> --status
    in_progress`.
 2. A sessão que edita o texto roda no checkout principal, o mesmo do
-   Emacs do autor, e uma por vez. Numa worktree, o rascunho do autor não
-   aparece. Antes de mexer, `git status --short texto/` e
-   `git diff --stat HEAD -- texto/`: o que houver ali é o rascunho do
-   autor, e não se apaga nem se reescreve sem ele pedir.
+   Emacs do autor, e uma por vez. Numa worktree, o texto não aprovado
+   não aparece. Antes de mexer, `git status --short texto/` e
+   `git diff --stat HEAD -- texto/`: o que houver ali é texto não
+   aprovado, e não se apaga nem se reescreve sem o autor pedir.
 3. As fontes em PDF ficam em `acervo/` do checkout principal, a
    citada como `acervo/<chave>.pdf` (ADR 0038). Mapas de estrutura,
    variantes e checagens ficam em `tmp/revisao/`, que o git ignora. O
@@ -130,7 +130,7 @@ sobra vai à passada por bloco. As técnicas e as fontes estão em
    justificativa, um objetivo, uma etapa do método ou uma limitação. No
    formato de "Alternativas no chat", com o elo afetado. Na dúvida se um
    movimento enfraquece um elo, pergunte.
-5. **Aplicar de uma vez, com a costura.** Com o rascunho do autor no
+5. **Aplicar de uma vez, com a costura.** Com a versão do autor no
    índice (passo 1 da porta aberta), aplique na árvore todos os
    movimentos que deixam os elos de pé, com as frases que costuram o que
    ficou, como uma transição nova ou a fusão de dois parágrafos. A
@@ -198,8 +198,8 @@ sobra vai à passada por bloco. As técnicas e as fontes estão em
 ## Porta fechada: o autor escreve
 
 O autor escreve no Emacs, direto no `texto/*.org`. Não há métrica, fonte
-conferida nem agente: é o rascunho, e o `git diff HEAD -- texto/` o
-mostra. Pode ficar dias sem commit.
+conferida nem agente: é texto não aprovado, e o `git diff HEAD --
+texto/` o mostra. Pode ficar dias sem commit.
 
 Pelo chat, inclusive no celular, o autor pede edições, e o agente edita
 direto o `.org`, sem `tmp/`. Na resposta vai o trecho do diff em
@@ -211,7 +211,7 @@ git diff --word-diff=plain HEAD -- texto/intro.org
 
 Mostre só os hunks da edição, num bloco `diff`, com a linha do `.org`.
 Nessa fase o agente faz o que o autor pediu e não "melhora" o resto do
-rascunho por conta própria. Se notar um problema fora do pedido, diga
+texto não aprovado por conta própria. Se notar um problema fora do pedido, diga
 numa linha e deixe para a porta aberta.
 
 A exceção é a releitura do passo 5 da passada de corte. Quando a edição
@@ -231,7 +231,7 @@ o modo numa linha. Pedido de edição concreto continua sendo edição. No
 modo:
 
 - uma pergunta por mensagem, de `references/perguntas-por-parte.md`,
-  com a fonte e as palavras do rascunho a que se refere, com a linha;
+  com a fonte e as palavras do autor a que se refere, com a linha;
 - nenhuma frase proposta, nem alternativa de redação;
 - o autor escreve no Emacs ou dita a frase no chat, e o agente a copia
   letra por letra no `.org` e mostra o diff em palavras;
@@ -243,14 +243,14 @@ perguntas, e então o autor dá o rótulo.
 
 ## Porta aberta: a passada sobre o diff
 
-1. **Rascunho no índice.** Com o autor de acordo, `git add texto/<capítulo>.org`,
+1. **Versão do autor no índice.** Com o autor de acordo, `git add texto/<capítulo>.org`,
    antes de qualquer correção do agente. Daí em diante, `git diff --cached`
-   mostra o texto do autor, e `git diff` mostra só as correções do agente
+   mostra a versão do autor, e `git diff` mostra só as correções do agente
    por cima. Sem esse passo, desfazer um hunk do agente pode levar junto
    palavras do autor. Para desfazer uma correção recusada: `k` no hunk
    não preparado do Magit, "Discard" no Cursor ou
    `git restore -p texto/<capítulo>.org`; `git restore` no arquivo volta
-   ao rascunho.
+   à versão do autor.
 2. **Fonte lida.** Para cada frase nova ou alterada (`git diff --cached
    --word-diff`) que se apoia numa fonte:
    - `pdftotext -layout acervo/<chave>.pdf - | less` ou
@@ -344,7 +344,7 @@ perguntas, e então o autor dá o rótulo.
    inteira, com as aspas no lugar. Antes de responder, cheque nas correções de
    sentido e nas notas `\todo` as marcas de texto gerado por IA
    (`references/marcas-de-ia.md` da `escrita-academica`); a lista vale
-   para o que o agente escreve, e não para o rascunho do autor.
+   para o que o agente escreve, e não para a versão do autor.
 7. **Links para o trecho.** Espere o "PDF atualizado" do diff ao vivo
    (`pdf/diff-ao-vivo.out`, uns 10 s; "compilação falhou" deixa
    o PDF anterior e aponta o log). Para cada correção de sentido, rode
@@ -363,7 +363,7 @@ perguntas, e então o autor dá o rótulo.
    impresso.
 8. **Aprovo no diff.** O autor lê o diff inteiro de uma vez, no Magit,
    no Cursor ou no PDF do diff ao vivo, que compara com o HEAD e por isso
-   mostra o rascunho e as correções juntos, e lê em voz alta os trechos
+   mostra a versão do autor e as correções juntas, e lê em voz alta os trechos
    de sentido. Desfaz o hunk que recusar (passo 1), e o agente tira da
    matriz a entrada da correção desfeita. Pedido de outra versão volta ao
    passo 6; correção dele que vale para o texto todo entra nas
@@ -444,8 +444,8 @@ formato do relatório estão em `cartuchos-de-fatos/capitulo-academico.md`
 da skill `escrita-academica`, o cartucho do capítulo, que a
 `checagem-de-fatos` carrega; leia-o antes.
 
-1. **Texto aprovado.** A checagem lê o HEAD. Rascunho do autor em
-   `git diff HEAD -- texto/` passa antes pela porta aberta e pelo commit.
+1. **Texto aprovado.** A checagem lê o HEAD. O texto não aprovado
+   em `git diff HEAD -- texto/` passa antes pela porta aberta e pelo commit.
    Roda no checkout principal, porque as correções são no texto. Anote o
    commit lido.
 2. **Extração e mapa**, pelo agente principal, em
@@ -471,7 +471,7 @@ da skill `escrita-academica`, o cartucho do capítulo, que a
    vai para o índice (passo 1 da porta aberta) antes das correções.
 5. **Correções como na porta aberta, em grupos.** As correções andam em
    grupos: as do mesmo parágrafo, do mesmo elo da cadeia ou do grupo de
-   perguntas em que o autor as decidiu (passo 6). Com o texto do autor
+   perguntas em que o autor as decidiu (passo 6). Com a versão do autor
    no índice, o `git diff` mostra só as correções do agente. Aplique de
    uma vez as de um grupo, nas duas classes do passo 6 da porta aberta,
    com os links do passo 7.

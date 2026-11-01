@@ -62,7 +62,7 @@ QUANDO_O_CURTO = f", e o curto quando a skill {SKILL_DO_CURTO} estiver ligada"
 QUEM_REFAZ = "; quem refizer a conta troca os dois blocos e a data da nota."
 REGRA_DOS_ADRS = (
     "ADR: cite pelo número e pelo nome, num link para o arquivo, "
-    "\"[ADR 0023: o rascunho é a árvore de trabalho e o commit espera a "
+    "\"[ADR 0023: o texto não aprovado fica na árvore de trabalho até a "
     "revisão](docs/adr/0023-texto-nao-aprovado-fica-na-arvore-de-"
     "trabalho-ate-a-revisao.md)\", nunca só \"ADR 0023\".")
 # "ADR", "ADRs", "ADR0029" e "ADR-0029"; não "adrenalina" nem "madrasta".

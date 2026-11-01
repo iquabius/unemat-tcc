@@ -217,6 +217,17 @@ _Avoid_: rodada (é da avaliação; "rodada de corte", "rodada sobre o
 diff" e as rodadas da revisão do ramo até 2026-10-26); revisão sozinha
 (serve também à bibliográfica e à do ramo)
 
+**Texto não aprovado**:
+O que o `git diff HEAD -- texto/` mostra no checkout principal: o que o
+autor escreveu, ou pediu ao agente que editasse, e ainda não passou pela
+passada sobre o diff nem pelo aprovo dele (ADR 0023). O HEAD é o texto
+aprovado; a parte que o autor escreveu, posta no índice antes das
+correções do agente, é a versão do autor.
+_Avoid_: rascunho (o nome até 2026-11-01, herdado dos arquivos de
+sessão do agente em `tmp/`, sugere texto que o agente redige); texto não
+revisado (a passada sobre o diff não basta, falta o aprovo do autor);
+texto do autor (o agente também edita o `.org`, a pedido do autor)
+
 **Estado**:
 O que o programa guarda sobre os eventos anteriores e consulta, junto com
 o evento que chega, para calcular a saída; cada evento pode alterá-lo

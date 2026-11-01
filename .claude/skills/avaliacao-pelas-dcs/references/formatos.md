@@ -148,7 +148,7 @@ Revisão do agente sobre a análise ditada pelo autor (skill
 `avaliacao-pelas-dcs`).
 
 Commit lido: <sha>. Texto revisado: `texto/<capítulo>.org`, linhas
-<a-b>, no estado de <data e hora> (rascunho do autor, porta fechada).
+<a-b>, no estado de <data e hora> (texto não aprovado, porta fechada).
 
 ## <DC>
 1. [sinal escrito] l. <n> do .org: "<trecho do ditado>". <Observação

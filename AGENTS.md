@@ -26,7 +26,7 @@ projeto estão em `GLOSSARY.md`; use-os.
 
 No chat, o ADR se cita pelo número e pelo nome, num link para o arquivo,
 que abre com um clique:
-[ADR 0023: o rascunho é a árvore de trabalho e o commit espera a revisão](docs/adr/0023-texto-nao-aprovado-fica-na-arvore-de-trabalho-ate-a-revisao.md),
+[ADR 0023: o texto não aprovado fica na árvore de trabalho até a revisão](docs/adr/0023-texto-nao-aprovado-fica-na-arvore-de-trabalho-ate-a-revisao.md),
 e nunca só "ADR 0023", que não diz do que trata nem se distingue do
 vizinho. O nome é o slug do arquivo em palavras, com os acentos, e o
 caminho é relativo ao diretório de trabalho da sessão. Nos arquivos do
@@ -167,8 +167,9 @@ As tarefas vivem no [Beads](https://github.com/gastownhall/beads) (`bd`
 
 ## Texto
 
-O rascunho é a árvore de trabalho do `texto/*.org` no checkout principal,
-e o HEAD é o texto aprovado (ADR 0023, skill `revisao-de-texto`).
+O texto não aprovado fica na árvore de trabalho do `texto/*.org` no
+checkout principal, e o HEAD é o texto aprovado (ADR 0023, skill
+`revisao-de-texto`).
 
 - **Porta fechada.** O autor escreve no Emacs, ou pede edições pelo chat,
   e o agente edita direto o `.org` e mostra o diff em palavras. Nada passa
@@ -177,7 +178,7 @@ e o HEAD é o texto aprovado (ADR 0023, skill `revisao-de-texto`).
   a frase, que o agente copia letra por letra.
 - **Porta aberta.** Nenhuma frase nova ou alterada entra num commit sem a
   passada sobre o `git diff HEAD -- texto/`:
-  - o rascunho do autor vai para o índice antes de qualquer correção, e
+  - a versão do autor vai para o índice antes de qualquer correção, e
     o agente aplica todas as correções da passada por cima, no `git diff`:
     as mecânicas (página, ano, grafia, link, sigla, norma culta) numa
     linha cada, as de sentido com o motivo e a fonte;
@@ -341,8 +342,8 @@ pergunta antes.
 - A sessão que edita o texto roda no checkout principal, o mesmo do
   Emacs, uma por vez; código, ferramentas e instruções de agente seguem
   numa worktree, em ramo próprio (seção seguinte). O que
-  houver no `git diff HEAD -- texto/` é rascunho do autor e não se apaga
-  nem se reescreve sem ele pedir. As fontes em PDF ficam em `acervo/`
+  houver no `git diff HEAD -- texto/` é texto não aprovado e não se apaga
+  nem se reescreve sem o autor pedir. As fontes em PDF ficam em `acervo/`
   do checkout principal, e de onde veio cada uma, em
   `acervo/procedencia.tsv` (ADR 0039): o agente que baixa uma cópia
   escreve a linha, com o link e a data, no mesmo passo, e a que não tem
@@ -401,7 +402,7 @@ gerou: o ADR tem o tamanho que a cadeia das decisões pede, e nada mais
 - **Título.** O nome do arquivo em palavras, com os acentos, as
   maiúsculas e a pontuação, e o artigo do começo que o nome cortou:
   `0023-texto-nao-aprovado-fica-na-arvore-de-trabalho-ate-a-revisao.md`
-  tem o título "O rascunho é a árvore de trabalho e o commit espera a
+  tem o título "O texto não aprovado fica na árvore de trabalho até a
   revisão". Sem crase nem itálico, porque o título vai para o link do
   chat e para a nota de rodapé da release. O nome, sem o número e sem o
   `.md`, tem até 70 caracteres e começa pela palavra que distingue o ADR
@@ -541,8 +542,8 @@ juntado é rascunho, e a história dele se condensa antes do merge (passo
    decide. Nenhum commit `fixup!` chega ao `master`, e o que já está
    nele só se reescreve pela regra da seção "Commits".
 6. **Merge**, montado na worktree e levado ao `master` por fast-forward,
-   porque o índice do checkout principal pode guardar o rascunho do texto
-   e o `git merge --no-ff` recusa índice com mudança (o fast-forward o
+   porque o índice do checkout principal pode guardar o texto não
+   aprovado e o `git merge --no-ff` recusa índice com mudança (o fast-forward o
    preserva, testado em 2026-10-07). O fast-forward roda no checkout
    principal, depois do `ExitWorktree` com `keep`: de outra worktree, o
    git recusa avançar o `master` que está em uso nele (`git branch -f` e
@@ -653,8 +654,8 @@ implementação inclui as capturas (`interfaces-graficas/AGENTS.md`). Com
 outra sessão no mesmo checkout, prepare só os próprios arquivos, por
 índice temporário (`GIT_INDEX_FILE`) se o índice compartilhado tiver
 mudanças alheias. No checkout principal, todo commit nomeia os arquivos
-(`git commit -- <arquivos>`), porque o índice pode guardar o rascunho do
-texto que o autor ainda não aprovou.
+(`git commit -- <arquivos>`), porque o índice pode guardar o texto não
+aprovado.
 
 O commit que nomeia os arquivos grava cada um inteiro, como está na
 árvore na hora do commit, e não como estava na conferência: o que o
@@ -706,7 +707,7 @@ Esse é o momento em que o conserto é de graça. Depois do commit, no
 ramo, o passo 4 de "Código: ramo, revisão, merge"; no `master`, o
 commit ainda não enviado (`git log origin/master..master`) se conserta
 só na mensagem e com o aprovo do autor (decisão de 2026-10-26), sem
-levar o rascunho do índice nem da árvore:
+levar o texto não aprovado do índice nem da árvore:
 
 - a ponta: `git commit --amend --only -F <arquivo>`, que troca só a
   mensagem;

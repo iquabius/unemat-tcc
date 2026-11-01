@@ -55,8 +55,8 @@ sem pintura, a nova pintada, a velha sem par): a velha que não compila
 fica no comentário, e a nova sai como "figura alterada"; a nova pintada
 que não compila sai sem pintura; cada recusa vira uma linha no stderr.
 Depois, o diff inteiro com o que passou; se ainda falha, o diff sai como
-sem o filtro. O diff que não compila nem sem as figuras, como o rascunho
-no meio de uma edição, sai com elas, porque o erro é de outro lugar; sem
+sem o filtro. O diff que não compila nem sem as figuras, como o texto não
+aprovado no meio de uma edição, sai com elas, porque o erro é de outro lugar; sem
 o pdflatex, nada se confere, e o diff sai sem as figuras. A
 compilação do diff do TCC leva uns 4,3 s (2026-10-29), uma vez a cada
 diff com figura mudada; quando ela falha, mais uma do diff sem as
@@ -715,7 +715,8 @@ def figuras(diff, picturenv, compila):
     # sozinha, e o diff inteiro com o que passou, de novo: a figura no
     # contexto (num \textbf, depois de um \newlength que saiu dela) quebra
     # onde ela sozinha passa. O diff que não compila nem sem as figuras (o
-    # rascunho no meio de uma edição) sai com elas, sem mais compilações.
+    # texto não aprovado no meio de uma edição) sai com elas, sem mais
+    # compilações.
     novo = passada(lambda figura: True)
     if novo == corpo:
         return diff
