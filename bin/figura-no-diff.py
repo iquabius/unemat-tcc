@@ -628,6 +628,25 @@ def emendar(m, grupos):
     return "".join(saida) + m.string[k:m.end()]
 
 
+def site_do_venv(inicio):
+    """O site-packages do .venv mais próximo subindo de inicio, ou None: a
+    mesma busca do latex/latexmkrc, que este filtro não lê, porque chama o
+    pdflatex sem o latexmk. É lá que está o pygments-styles do
+    requirements.txt, de onde vem o estilo do latex/src_code.sty; sem ele
+    no PYTHONPATH, o latexminted para ("Pygments style ... was not
+    found"). Da worktree sem .venv, a busca chega ao do checkout
+    principal, e para nele, a pasta com o .git de diretório. Mudar uma
+    busca é mudar as duas."""
+    for pasta in [Path(inicio).resolve(), *Path(inicio).resolve().parents]:
+        site = sorted(p for p in pasta.glob(".venv/lib/python3.*/site-packages")
+                      if p.is_dir())
+        if site:
+            return str(site[0])
+        if (pasta / ".git").is_dir():
+            return None
+    return None
+
+
 def compilador(diretorios):
     """compila(documento): se o documento compila no pdflatex (None quando
     não há pdflatex para rodar), com os
@@ -639,6 +658,9 @@ def compilador(diretorios):
     do \\graphicspath do documento existem: o latex/ do repositório no diff
     ao vivo, cujo NOVO.tex fica em pdf/ao-vivo/novo/latex/, sem o ../texto/
     das imagens; o do NOVO.tex no diff das versões, uma cópia da árvore."""
+    site = site_do_venv(Path(__file__).parent)
+    pythonpath = ":".join(filter(None, [site, os.environ.get("PYTHONPATH")]))
+
     def compila(documento):
         caminhos = re.findall(r"\{([^}]*)\}", "".join(CAMINHOS.findall(documento)))
         onde = next((d for d in diretorios
@@ -649,6 +671,8 @@ def compilador(diretorios):
             fonte.write_text(documento, encoding="utf-8")
             ambiente = dict(os.environ, TEXINPUTS=":".join(
                 [*diretorios, os.environ.get("TEXINPUTS", "")]))
+            if pythonpath:
+                ambiente["PYTHONPATH"] = pythonpath
             try:
                 return subprocess.run(
                     ["pdflatex", "-draftmode", "-interaction=batchmode",

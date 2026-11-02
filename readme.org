@@ -118,7 +118,15 @@
      glue”. Fora da lista, o trecho realçado compila, mas sai apagado e
      reescrito, mesmo quando só ganhou o realce.
 
+   O =git-latexdiff= compila numa cópia em =/tmp=, de onde o =latex/latexmkrc=
+   não acha o =.venv= do repositório, e o =PYTHONPATH= vai no comando, para o
+   estilo das listagens (=setup.org=, "O estilo das listagens"). O comando
+   roda na raiz do checkout principal, onde estão o texto não aprovado e o
+   =.venv=; sem o =.venv= ali, o fish para no glob ("No matches for
+   wildcard"):
+
    #+begin_src fish
+   env PYTHONPATH=(string join : $PWD/.venv/lib/python3.*/site-packages $PYTHONPATH) \
    git latexdiff \
      --main latex/tcc.tex \
      --packages=biblatex \

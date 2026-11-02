@@ -1,0 +1,4 @@
+# Pacotes do PyPI para compilar o PDF, num .venv na raiz (setup.org,
+# "O estilo das listagens"). Instale com --no-deps: o Pygments que roda é
+# o que o latexminted traz, à frente do caminho, e o do PyPI ficaria sem uso.
+pygments-styles==0.3.0

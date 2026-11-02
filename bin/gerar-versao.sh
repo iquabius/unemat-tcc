@@ -35,6 +35,7 @@ if [ "${1:-}" = --sem-diff ]; then diff=; shift; fi
 [ $# -ge 1 ] && [ $# -le 2 ] || { echo "uso: $0 [--sem-diff] REF [BASE]" >&2; exit 2; }
 
 cd "$(git rev-parse --show-toplevel)"
+RC=; [ -f latex/latexmkrc ] && RC=$PWD/latex/latexmkrc
 SAIDA=pdf/versoes
 BUILD=pdf/build
 # Só o que a compilação lê: o código (interfaces-graficas/, antes
@@ -108,8 +109,11 @@ compilar() {  # compilar DIR ARQUIVO.tex AUX [PRETEX]: compila DIR/ARQUIVO.tex c
   local dir=$1 tex=$2 aux=$3 pre=${4:-} job
   job=$(basename "${2%.tex}")
   # -g: o latexmk não vê mudança no -usepretex e daria a versão por feita.
+  # -r: o latex/latexmkrc deste checkout, que põe o .venv no PYTHONPATH do
+  # latexminted, também na árvore de um commit que ainda não tem o seu (na
+  # que tem, o latexmk lê os dois, e o site-packages entra duas vezes).
   if ! (cd "$dir" && latexmk -pdf -g -pvc- -view=none -shell-escape \
-          ${pre:+"-usepretex=$pre"} \
+          ${RC:+-r "$RC"} ${pre:+"-usepretex=$pre"} \
           -interaction=nonstopmode -halt-on-error -outdir="$aux" "$tex" \
           >"$aux.latexmk.log" 2>&1 </dev/null); then
     echo "compilação falhou: $dir/$aux.latexmk.log e $dir/$aux/$job.log" >&2

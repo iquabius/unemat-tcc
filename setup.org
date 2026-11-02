@@ -76,6 +76,47 @@ Em outra distro só muda o gerenciador — os nomes CTAN são os mesmos.
   done
   #+end_src
 
+** O estilo das listagens
+
+   As listagens de código saem no estilo =github-light-high-contrast=
+   (=\usemintedstyle= no =latex/src_code.sty=), que não vem no Pygments: é
+   do pacote =pygments-styles= (PyPI). Sem ele, a compilação para com
+   ~Pygments style "github-light-high-contrast" was not found~. O minted
+   acha o estilo pelo Python que roda o =latexminted= (o =python3.13= do
+   sistema), e esse Python precisa enxergar o pacote.
+
+   O pacote está no =requirements.txt= e vai num =.venv= na raiz do
+   repositório, fora do git, sem dependências: o Pygments que roda é o
+   que o =latexminted= traz, à frente do caminho, e o do PyPI ficaria sem
+   uso. Na raiz:
+
+   #+begin_src sh
+   python3.13 -m venv .venv
+   .venv/bin/pip install --no-deps -r requirements.txt
+   #+end_src
+
+   O =latex/latexmkrc= (e o =latexmkrc= da raiz, que o carrega) põe o
+   /site-packages/ do =.venv= no =PYTHONPATH= que o pdflatex passa ao
+   =latexminted=. Ele procura o =.venv= subindo do diretório em que o
+   latexmk roda, até o checkout principal, e por isso uma worktree em
+   =.claude/worktrees/= sem =.venv= próprio usa o do checkout principal.
+   O =bin/gerar-versao.sh= passa o rc ao latexmk (=-r=), para a árvore de
+   um commit que ainda não o tem. O pdflatex chamado direto não lê o rc e
+   para no estilo; o =bin/figura-no-diff.py=, que o chama assim para
+   conferir as figuras do diff, faz a mesma busca. O =git latexdiff= do
+   =readme.org= compila em =/tmp=, fora do alcance da busca, e leva o
+   =PYTHONPATH= no comando.
+
+   Conferir que o =.venv= tem o estilo (quem prova o resto é a compilação
+   da seção 2, conferida pela seção 4):
+
+   #+begin_src sh
+   PYTHONPATH=$(echo .venv/lib/python3.*/site-packages) python3.13 -c "from pygments.styles import get_style_by_name as g; print(g('github-light-high-contrast'))"
+   #+end_src
+
+   Em outra distro, o =python3= do =latexminted= é o do cabeçalho dele
+   (=head -1 $(command -v latexminted)=), e é ele que cria o =.venv=.
+
 * 2. Compilar
 
   #+begin_src sh

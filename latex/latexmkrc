@@ -1,0 +1,28 @@
+# O estilo das listagens (latex/src_code.sty) vem do pacote pygments-styles,
+# instalado no .venv da raiz do repositório pelo requirements.txt
+# (setup.org, "O estilo das listagens"). O latexminted roda no python3 do
+# sistema, que não enxerga o venv: este arquivo põe o site-packages dele no
+# PYTHONPATH que o pdflatex passa ao latexminted.
+#
+# O .venv se procura subindo a partir do diretório corrente, porque o
+# latexmk roda em latex/ do checkout, de uma worktree em .claude/worktrees/
+# (que acha o do checkout principal quando não tem o seu) e das árvores que
+# o bin/gerar-versao.sh extrai em pdf/build/. Dentro do repositório, a
+# busca para no checkout principal, a pasta com o .git de diretório (o da
+# worktree é arquivo), e não pega o .venv de uma pasta acima dele. É a
+# mesma busca do site_do_venv() do bin/figura-no-diff.py: mude as duas.
+use Cwd 'getcwd';
+use File::Glob 'bsd_glob';
+{
+  my $dir = getcwd();
+  while (1) {
+    my @site = grep { -d } bsd_glob("$dir/.venv/lib/python3.*/site-packages");
+    if (@site) {
+      $ENV{PYTHONPATH} = join(':', $site[0], grep { length } $ENV{PYTHONPATH} // '');
+      last;
+    }
+    last if -d "$dir/.git" || $dir eq '/' || $dir eq '';
+    $dir =~ s{/[^/]*$}{};
+  }
+}
+1;

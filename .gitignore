@@ -46,3 +46,5 @@ dist/
 /acervo/*
 !/acervo/procedencia.tsv
 __pycache__/
+# o venv do requirements.txt (setup.org, "O estilo das listagens")
+/.venv/

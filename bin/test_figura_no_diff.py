@@ -16,6 +16,7 @@ import importlib.util
 import io
 import os
 import subprocess
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -550,6 +551,61 @@ class Texto(unittest.TestCase):
 
     def test_serie_nao_passa_de_uma_linha(self):
         self.assertEqual(pintadas("node {a b\nc}"), "node {\\X{a b}\n\\X{c}}")
+
+
+class Venv(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.raiz = Path(self.tmp.name).resolve()
+        self.site = self.raiz / ".venv/lib/python3.13/site-packages"
+        self.site.mkdir(parents=True)
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def test_acha_o_venv_subindo_das_pastas(self):
+        worktree = self.raiz / ".claude/worktrees/ramo/bin"
+        worktree.mkdir(parents=True)
+        self.assertEqual(fd.site_do_venv(worktree), str(self.site))
+
+    def test_o_venv_mais_proximo_vence(self):
+        perto = self.raiz / "ramo/.venv/lib/python3.13/site-packages"
+        perto.mkdir(parents=True)
+        self.assertEqual(fd.site_do_venv(self.raiz / "ramo"), str(perto))
+
+    def test_sem_venv_none(self):
+        with tempfile.TemporaryDirectory() as vazio:
+            self.assertIsNone(fd.site_do_venv(vazio))
+
+    def test_para_no_checkout_principal(self):
+        # O .venv de fora do repositório (o de self.raiz) não conta.
+        repo = self.raiz / "repo"
+        (repo / ".git").mkdir(parents=True)
+        (repo / "bin").mkdir()
+        self.assertIsNone(fd.site_do_venv(repo / "bin"))
+
+    def test_worktree_passa_ao_checkout_principal(self):
+        (self.raiz / ".git").mkdir()
+        worktree = self.raiz / ".claude/worktrees/ramo"
+        (worktree / "bin").mkdir(parents=True)
+        (worktree / ".git").write_text("gitdir: ../../.git/worktrees/ramo\n")
+        self.assertEqual(fd.site_do_venv(worktree / "bin"), str(self.site))
+
+    def test_pdflatex_recebe_o_venv_no_pythonpath(self):
+        chamadas = []
+
+        def run(cmd, **kw):
+            chamadas.append(kw["env"])
+            return subprocess.CompletedProcess(cmd, 0)
+
+        original_site, original_run = fd.site_do_venv, fd.subprocess.run
+        fd.site_do_venv = lambda inicio: str(self.site)
+        fd.subprocess.run = run
+        try:
+            self.assertTrue(fd.compilador([str(self.raiz)])("\\documentclass{article}"))
+        finally:
+            fd.site_do_venv, fd.subprocess.run = original_site, original_run
+        self.assertEqual(chamadas[0]["PYTHONPATH"].split(":")[0], str(self.site))
 
 
 if __name__ == "__main__":
