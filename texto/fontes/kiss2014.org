@@ -326,3 +326,21 @@
   Work”, sobre um “fixed set of manageable case studies” (p. 103).
 - Conferido: 2026-11-02.
 
+* [[file:../comparacao.org::Contador: :: um número e um botão][comparacao: a lista das exigências de coordenação]] (o propósito do Contador), p. 17
+- Frase: “Contador: um número e um botão que soma um a ele, sem exigência
+  de coordenação própria, a estrutura básica que cada tecnologia pede
+  para uma interface (Kiss, 2014, p. 17)”.
+- Trecho: “Counter serves as a gentle introduction to the basics of the
+  language, paradigm and toolkit for one of the simplest GUI applications.
+  Thus, by comparing Counter implementations one can clearly see what
+  basic scaffolding is needed” (p. 17)
+- Lido em: =acervo/kiss2014.pdf=, p. 23 do PDF (p. 17).
+- Observação: até 2026-11-01, na introdução, na frase “Na primeira
+  rodada, o Contador mostra a estrutura básica”; saiu no corte “Corta a
+  introdução e leva às seções 2 e 3 o que é delas”, e a citação voltou ao
+  item do Contador, que já parafraseava a fonte, no reaproveitamento das
+  citações cortadas (decisão do autor em 2026-11-02). Na checagem da
+  mensagem do commit, “o mínimo de código” virou “a estrutura básica”, o
+  “basic scaffolding” da fonte; em Kiss, o “minimal” qualifica a boa
+  solução, e não o Contador.
+- Conferido: 2026-11-02.
