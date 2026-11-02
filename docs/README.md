@@ -154,7 +154,10 @@ Em `docs/processo/`, o projeto e as ferramentas:
   conta e a data; o bloco "Resumo" que o chat mostra ao tratar do
   delineamento, e o "Resumo curto" para a skill `i-have-adhd`;
 - `historico-dos-adrs.md` (Referência): os ADRs que saíram de
-  `docs/adr/`, com o commit e o ADR que absorveu cada um.
+  `docs/adr/`, com o commit e o ADR que absorveu cada um;
+- `origem-da-classe-latex.md` (Referência): de onde veio a classe
+  LaTeX do documento, a `inf-ufg` da UFG, copiada de
+  https://gitlab.com/fernandodsf/TCC, e os ajustes à ABNT de 2026.
 
 Registros da avaliação: `docs/avaliacao/<rodada>-<interface>/`.
 Decisões: `docs/adr/`.
