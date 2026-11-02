@@ -1,0 +1,15 @@
+#+title: solidjs2026b: SolidJS (2026), Signals
+#+startup: overview
+
+* [[file:../comparacao.org::Depois da análise, o entorno do núcleo][comparacao: Depois da análise, o entorno do núcleo]] (a leitura por chamada)
+- Frase: “e na leitura do estado, que se marca por uma chamada, como
+  =contador()= (SolidJS, 2026b).”
+- Trecho: “The getter function returned by `createSignal` is used to access
+  the value of the signal. You call this function with no arguments to get
+  the current value of the signal”.
+- Lido em: =acervo/paginas-web/solidjs2026-signals.mdx=, l. 49-50.
+- Observação: até 2026-11-01, na introdução; saiu no corte “Corta a
+  introdução e leva às seções 2 e 3 o que é delas” e voltou aqui, no
+  passo do Solid, no reaproveitamento das citações cortadas (decisão do
+  autor em 2026-11-02).
+- Conferido: 2026-11-02.

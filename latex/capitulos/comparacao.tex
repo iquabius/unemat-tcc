@@ -169,6 +169,9 @@ No Solid, a tela também se monta em JSX, mas o componente não se
 reexecuta, e a alteração de um \emph{signal} atualiza só os trechos da tela
 que dependem dele \cites[][ p. 289:38]{lee2025}{solidjs2026}: o passo
 muda a propagação, de re-renderização a granular.
+No código, o passo se vê no derivado, que se escreve como uma função
+\cite{solidjs2026a}, e na leitura do estado, que se marca por uma
+chamada, como \texttt{contador()} \cite{solidjs2026b}.
 A orquestração continua por atribuição: o tratador altera o \emph{signal} por
 uma função, e \textcite[p. 25]{bahr2025} chama de imperativos os
 \emph{frameworks} com \emph{signals} que funcionam assim.

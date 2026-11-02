@@ -171,6 +171,9 @@
   reexecuta, e a alteração de um /signal/ atualiza só os trechos da tela
   que dependem dele [[cites:&lee2025 p. 289:38;&solidjs2026]]: o passo
   muda a propagação, de re-renderização a granular.
+  No código, o passo se vê no derivado, que se escreve como uma função
+  cite:solidjs2026a, e na leitura do estado, que se marca por uma
+  chamada, como =contador()= cite:solidjs2026b.
   A orquestração continua por atribuição: o tratador altera o /signal/ por
   uma função, e [[textcite:bahr2025][p. 25]] chama de imperativos os
   /frameworks/ com /signals/ que funcionam assim.

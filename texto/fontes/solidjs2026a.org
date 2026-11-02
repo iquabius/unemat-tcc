@@ -1,0 +1,18 @@
+#+title: solidjs2026a: SolidJS (2026), Derived Signals
+#+startup: overview
+
+* [[file:../comparacao.org::Depois da análise, o entorno do núcleo][comparacao: Depois da análise, o entorno do núcleo]] (o derivado como função)
+- Frase: “No código, o passo se vê no derivado, que se escreve como uma
+  função (SolidJS, 2026a)”.
+- Trecho: “Derived signals are functions that rely on one or more signals
+  to produce a value.”
+- Lido em: =acervo/paginas-web/solidjs2026-derived-signals.mdx=, l. 20.
+- Observação: até 2026-11-01, na introdução; saiu no corte “Corta a
+  introdução e leva às seções 2 e 3 o que é delas” e voltou aqui, no
+  passo do Solid, no reaproveitamento das citações cortadas (decisão do
+  autor em 2026-11-02). Na checagem da mensagem do commit, saiu o “à
+  parte” de “uma função à parte”, que a página não diz; ela diz ainda que
+  o derivado só acompanha o /signal/ quando chamado num escopo de
+  rastreamento, como uma expressão JSX (“A derived signal is a plain
+  function: it runs when you call it”).
+- Conferido: 2026-11-02.
