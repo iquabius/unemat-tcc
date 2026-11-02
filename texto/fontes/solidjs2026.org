@@ -33,3 +33,23 @@
 - Observação: até 2026-10-31, a frase estava no parágrafo do Solid e do
   Angular com /signals/, que saiu com a reescrita do delineamento.
 - Conferido: 2026-10-06; de novo em 2026-10-31.
+
+* [[file:../modelos.org::Nas bibliotecas de \[\[gls:pr\]\] para linguagens][modelos: Nas bibliotecas de PR para linguagens]] (a propagação granular)
+- Frase: “e é dele que vem a propagação granular, em que cada /signal/
+  guarda a lista das computações que o assinam e as avisa quando se
+  altera (SolidJS, 2026).”
+- Trecho: “data entities (signals) will maintain a list of their
+  subscribers (effects). This is a way to notify subscribers whenever a
+  signal they observe changes.” (l. 70)
+- Lido em: =acervo/solidjs2026.txt= (página salva).
+- Observação: a glosa da granular saiu da introdução no corte do que vem
+  antes dos objetivos (2026-11-02), sem fonte (“avisa só o que depende de
+  cada valor”), e entrou aqui, com a fonte, no reaproveitamento das
+  citações cortadas (decisão do autor em 2026-11-02). O trecho é da seção
+  “Building a reactive system”, que constrói um sistema reativo pelo
+  padrão observador para explicar o do Solid; os assinantes são os
+  /effects/, que o texto chama de computações, como a 2.5 no parágrafo
+  da ordem das atualizações. Na checagem da mensagem do commit,
+  “guarda quem o lê e, quando se altera, avisa só o que depende dele”
+  virou a frase acima: a fonte não diz “quem o lê” nem “só”.
+- Conferido: 2026-11-02.

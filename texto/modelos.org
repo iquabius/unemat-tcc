@@ -318,7 +318,9 @@ const formatados = precos
   abstrações aparecem como /signals/ e fluxos de eventos.
   O /signal/ é um conceito de linguagem para escrever, de forma declarativa,
   as dependências funcionais entre valores [[cite:salvaneschi2017][p. 1126]],
-  e é dele que vem a propagação granular.
+  e é dele que vem a propagação granular, em que cada /signal/ guarda a
+  lista das computações que o assinam e as avisa quando se altera
+  cite:solidjs2026.
   Os fluxos de eventos vêm com operadores que os transformam, filtram e
   combinam [[cite:salvaneschi2017][p. 1126]], e deles vêm a propagação por
   combinadores e a orquestração por acumulação, em que o estado é o /fold/

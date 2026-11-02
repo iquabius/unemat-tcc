@@ -309,7 +309,9 @@ Nas bibliotecas de \gls{pr} para linguagens de uso geral, as duas
 abstrações aparecem como \emph{signals} e fluxos de eventos.
 O \emph{signal} é um conceito de linguagem para escrever, de forma declarativa,
 as dependências funcionais entre valores \cite[p. 1126]{salvaneschi2017},
-e é dele que vem a propagação granular.
+e é dele que vem a propagação granular, em que cada \emph{signal} guarda a
+lista das computações que o assinam e as avisa quando se altera
+\cite{solidjs2026}.
 Os fluxos de eventos vêm com operadores que os transformam, filtram e
 combinam \cite[p. 1126]{salvaneschi2017}, e deles vêm a propagação por
 combinadores e a orquestração por acumulação, em que o estado é o \emph{fold}
