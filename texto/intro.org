@@ -166,6 +166,8 @@ acompanhar o fluxo real do programa [[cite:grolaux2026][p. 13-14]].
   combinação de eventos pesam na Busca com Sugestões, no Login com
   Quarentena e no Placar ao Vivo, e as de gerenciamento de estado, na
   Reserva de Passagem, na Planilha e no Desenhador de Círculos.
+  O uso de agentes de inteligência artificial no código e na revisão do
+  texto se declara no Apêndice ref:apend:ia.
 
   As sete interfaces são implementadas na web por duas tecnologias, o
   núcleo, em passos que mudam um modo de um eixo de cada vez
@@ -317,7 +319,7 @@ acompanhar o fluxo real do programa [[cite:grolaux2026][p. 13-14]].
   em cada dimensão.
   Em métodos de inspeção, avaliadores diferentes acham problemas bem
   diferentes na mesma interface [[cite:hertzum2003][p. 183]].
-  @@latex:\realce{@@A familiaridade do autor com as tecnologias é desigual, maior com o React.@@latex:}\notapergunta[list,prepend,caption={\textbf{5. IA nas implementações}}]{as implementações atuais foram geradas com agentes de IA a partir de implementações de referência escritas pelo autor, e o texto não diz isso. \textbf{Declarar nas limitações e nos controles do delineamento?}}@@
+  A familiaridade do autor com as tecnologias é desigual, maior com o React.
   Na avaliação, que é subjetiva, esse desnível pode favorecer a notação do
   React.
 

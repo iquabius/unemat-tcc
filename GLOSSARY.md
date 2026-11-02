@@ -217,6 +217,17 @@ _Avoid_: rodada (é da avaliação; "rodada de corte", "rodada sobre o
 diff" e as rodadas da revisão do ramo até 2026-10-26); revisão sozinha
 (serve também à bibliográfica e à do ramo)
 
+**Revisão humana**:
+A leitura em que o autor confere se o que os agentes de IA escreveram ou
+corrigiram se sustenta na fonte citada, antes da aprovação; a checagem de
+fatos automática a guia, apontando os trechos a ler com mais cuidado
+(decisão do autor em 2026-11-01). O texto se lê no `git diff`, no Magit
+ou no Cursor, no PDF do `latexdiff`, no Evince, ou impresso; o meio não
+muda o que se confere.
+_Avoid_: revisão manual ("manual" qualifica a escrita, como na
+propagação manual); revisão sozinha (serve também à bibliográfica e à do
+ramo)
+
 **Texto não aprovado**:
 O que o `git diff HEAD -- texto/` mostra no checkout principal: o que o
 autor escreveu, ou pediu ao agente que editasse, e ainda não passou pela

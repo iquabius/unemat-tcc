@@ -1,0 +1,74 @@
+\chapter{Declaração de uso de inteligência artificial}
+\label{apend:ia}
+
+Este trabalho usou agentes de inteligência artificial desde 17 de
+setembro de 2026.
+O Claude Code, da Anthropic, rodou com os modelos Claude Opus 5.5,
+Claude Fable 5.1, Claude Opus 5 e Claude Sonnet 5.5.
+O Codex, da OpenAI, com o modelo gpt-6.1-sol, só leu o repositório, para
+conferir afirmações em segundo plano.
+
+Os agentes escreveram o código das implementações das sete interfaces,
+em parte a partir de implementações que o autor escrevera antes no
+CodeSandbox (seção \ref{sec:os-controles-e-o-teste-de-conformidade}).
+Ajudaram nas buscas da revisão bibliográfica (Apêndice \ref{apend:2}) e
+mapearam, em notas do repositório, as fontes e as exigências de
+coordenação de cada interface, o que facilitou escolher sete interfaces
+que cobrissem o maior número delas.
+Também ajudaram no \textit{layout} das Figuras \ref{fig:grade-do-nucleo},
+\ref{fig:grade-do-nucleo-e-do-entorno} e \ref{fig:interfaces-por-rodada}.
+Adaptaram à ABNT vigente e ao regimento de TCC do curso a classe
+\LaTeX{} do documento, herdada de um modelo do Instituto de Informática
+da Universidade Federal de Goiás, e conferiram o PDF página por página
+contra essas normas.
+São do autor a escolha das interfaces e das tecnologias, os critérios de
+inclusão da revisão bibliográfica e a leitura das fontes.
+
+O autor escreve as frases dos capítulos, e os agentes as revisam.
+Eles sugerem correções de gramática, como a pessoa verbal, e apontam
+decalques do inglês.
+Conferem cada afirmação contra a fonte citada e sugerem a correção quando
+o texto diz mais do que ela.
+Sugerem ainda cortar a citação de uma ideia que outra fonte já sustenta
+melhor e levar frases e parágrafos a outra seção, como no corte da
+introdução.
+Sozinhos, aplicam só as correções mecânicas, como o itálico de um termo
+estrangeiro e a troca de um termo ambíguo pelo que o autor escolheu numa
+revisão anterior e registrou no glossário do projeto.
+Os Apêndices \ref{apend:2} e \ref{apend:ia} são sínteses que os agentes escreveram a partir dos
+registros do repositório e, no B, das respostas do autor às perguntas
+deles.
+Essas sínteses e as frases que os agentes propõem nos capítulos, como a
+costura de um corte, passam pela mesma conferência da fonte e pela
+aprovação do autor.
+
+A revisão vai além da frase.
+Os agentes seguem instruções escritas com eles, uma de revisão de texto,
+uma de checagem de fatos e uma de revisão do código; a de revisão de
+texto está no repositório deste trabalho.
+Pela de revisão de texto, os agentes conferem se cada afirmação se sustenta no parágrafo,
+na seção e na cadeia do argumento, num mapa das ideias que ligam os
+argumentos.
+A contribuição de maior peso foi de método: a revisão apontou que o
+conjunto de interfaces, que o projeto de 2017 tratava como estudo de
+casos, é um \textit{benchmark} de notação (seção \ref{sec:delineamento}).
+
+No código, a especificação de cada interface, o teste de conformidade e
+as capturas de tela reprovam a implementação que se desvia dela.
+No texto e nas mensagens que registram o trabalho, uma checagem de fatos
+automática confere páginas, números, nomes e atribuições contra as cópias
+das fontes e o repositório.
+Ela é feita por subagentes sem o contexto da sessão e pelo Codex, e guia
+a revisão humana, em que o autor lê o trecho na fonte e concentra o
+esforço nos pontos que a checagem marcou.
+
+Desde 17 de setembro de 2026, todo \textit{commit} do repositório que
+não junta ramos leva o agente como coautor, porque os agentes também
+escrevem as mensagens de \textit{commit}, para guardar nelas o contexto
+da conversa.
+Por isso, o número de \textit{commits} não mede a parte do texto escrita
+por eles.
+Os registros locais das sessões, que começam em 23 de setembro,
+somavam, em 1.º de novembro de 2026, cerca de 310 sessões e 2.650
+mensagens do autor, contadas com os pedidos que uma sessão passa a
+outra.
