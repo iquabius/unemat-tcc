@@ -41,9 +41,6 @@ dos mecanismos do /Observer Pattern/
 Como não se sabe em que ordem os /callbacks/ serão chamados, coordenar as
 alterações do estado compartilhado pode ser desconcertante e está longe de ser
 modular [[cite:edwards2009][p. 926]].
-Os /callbacks/ que alteram o [[gls:dom]] muitas vezes levam o programador a
-escrever um código interdependente, opaco e propenso a erros, o chamado código
-espaguete [[cite:oney2012][p. 229]].
 
 A [[gls:pr]] foi proposta como solução para as aplicações orientadas a
 eventos, em que coordenar os /callbacks/ é difícil, com abstrações próprias
@@ -82,19 +79,12 @@ acompanhar o fluxo real do programa [[cite:grolaux2026][p. 13-14]].
   Na propagação /manual/, a imperativa, o programador escreve, nos
   /callbacks/, a alteração do estado e a atualização da tela
   [[cites:&disch2025 p. 93;&oney2012 p. 229]].
-  Nas declarativas, ele descreve a tela em função do estado, e o ambiente
-  de execução a mantém atualizada [[cite:lee2025][p. 289:1 e 289:2]].
-  Para isso, o ambiente chama de novo a parte que monta a tela, na propagação
-  /por re-renderização/;
-  avisa só o que depende de cada valor, na /granular/; ou segue os
-  operadores que o código escreve sobre fluxos de eventos, na propagação
-  /por combinadores/.
-  Na orquestração, os modos /por atribuição/, o /callback/ que grava o
-  valor no estado, e /sequencial/, o código que espera o próximo evento e
-  segue em ordem, são imperativos.
-  Nos modos /por mensagem/ e /por acumulação/, declarativos, o estado
-  seguinte se define em função do evento, por uma função pura ou sobre o
-  fluxo de eventos.
+  Nas declarativas, /por re-renderização/, /granular/ e /por combinadores/,
+  ele descreve a tela em função do estado, e o ambiente de execução a
+  mantém atualizada [[cite:lee2025][p. 289:1 e 289:2]].
+  Na orquestração, os modos /por atribuição/ e /sequencial/ são
+  imperativos, e os modos /por mensagem/ e /por acumulação/, em que o
+  estado seguinte se define em função do evento, são declarativos.
   O modelo de programação é a combinação de um modo de cada eixo: o Web
   Component sem biblioteca é imperativo nos dois, e o React com RxJS, com
   os derivados escritos com operadores, é declarativo nos dois.
@@ -116,20 +106,19 @@ acompanhar o fluxo real do programa [[cite:grolaux2026][p. 13-14]].
   controles se escrevem [[cites:&narechania2025;&verma2026]].
   A lacuna vale para o que encontrou a revisão bibliográfica descrita no
   Apêndice ref:apend:2.
-  Além disso, [[textcite:kiss2014][p. 103-104]] propôs, como trabalho
-  futuro, estender ou modificar as interfaces com requisitos novos, sem
-  inchá-las demais, ou, em vez disso, estudar outras bem maiores, para ver
-  se uma abordagem escala, estas sem análise detalhada e com métricas
-  estatísticas.
-  Já o código refatorado para ficar mais legível nem sempre se entende
-  melhor logo depois,
-  para quem está acostumado com a estrutura antiga
-  [[cite:ammerlaan2015][p. 507]].
   Pergunta-se, então (P1): pelas [[glspl:dc]], como difere a usabilidade da
   notação do código de interfaces gráficas entre modelos de programação
   que vão do imperativo ao declarativo na propagação, do estado à tela, e
   na orquestração, do evento ao estado?
   @@latex:\notamudou{O projeto perguntava \enquote{Quais os conceitos apropriados para programação de interfaces gráficas?} e se a programação declarativa é adequada a elas.}@@
+
+  [[textcite:kiss2014][p. 103-104]] também propôs, como trabalho
+  futuro, estender ou modificar as interfaces com requisitos novos, sem
+  inchá-las demais.
+  Já o código refatorado para ficar mais legível nem sempre se entende
+  melhor logo depois,
+  para quem está acostumado com a estrutura antiga
+  [[cite:ammerlaan2015][p. 507]].
   (P1.1) Como muda essa diferença quando o código cresce, com
   funcionalidades e requisitos de combinação de eventos acrescentados a
   cada interface, iguais no Web Component e no React?

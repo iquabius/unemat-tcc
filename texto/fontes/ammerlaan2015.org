@@ -1,7 +1,7 @@
 #+title: ammerlaan2015: Ammerlaan, Veninga e Zaidman (2015), Old Habits Die Hard: Why Refactoring for Understandability Does Not Give Immediate Benefits
 #+startup: overview
 
-* [[file:../intro.org::Nenhum desses trabalhos compara, sobre as mesmas interfaces][intro: Nenhum desses trabalhos compara, sobre as mesmas interfaces]], p. 507
+* [[file:../intro.org::também propôs, como trabalho futuro][intro: também propôs, como trabalho futuro]], p. 507
 - Frase: “Já o código refatorado para ficar mais legível nem sempre se
   entende melhor logo depois, para quem está acostumado com a estrutura antiga (AMMERLAAN; VENINGA;
   ZAIDMAN, 2015, p. 507).” Justifica a P1.2: o efeito de reescrever o
@@ -29,4 +29,5 @@
   legível” (“refactored for understandability”): sem ele, “o código
   refatorado” estendia o achado a toda refatoração, inclusive à da
   terceira rodada.
-- Conferido: 2026-10-29; de novo em 2026-10-30.
+- Conferido: 2026-10-29; de novo em 2026-10-30 e 2026-11-02, quando a
+  frase passou ao parágrafo das subperguntas, “também propôs”.

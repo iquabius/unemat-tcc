@@ -58,13 +58,19 @@
 - Observação: as sete interfaces estão na p. 11 (entrada do §17); Kiss as
   chama de /case studies/, e o 7GUIs, de /tasks/.
 - Conferido: 2026-10-06.
-* [[file:../intro.org::Nenhum desses trabalhos compara, sobre as mesmas interfaces][intro: Nenhum desses trabalhos compara, sobre as mesmas interfaces]], p. 103-104
-- Frase: “Além disso, Kiss (2014, p. 103-104) propôs, como trabalho
-  futuro, estender ou modificar as interfaces com requisitos novos, sem
-  inchá-las demais, ou, em vez disso, estudar outras bem maiores, para ver
-  se uma abordagem escala, estas sem análise detalhada e com métricas
-  estatísticas.” “As interfaces” traduz os /case studies/ de Kiss,
-  como o resto desta matriz (GLOSSARY.md, Interface).
+* [[file:../intro.org::também propôs, como trabalho futuro][intro: também propôs, como trabalho futuro]], p. 103-104
+- Frase: “Kiss (2014, p. 103-104) também propôs, como trabalho futuro,
+  estender ou modificar as interfaces com requisitos novos, sem inchá-las
+  demais.” “As interfaces” traduz os /case studies/ de Kiss, como o resto
+  desta matriz (GLOSSARY.md, Interface). Até 2026-11-02, “Além disso,
+  Kiss (2014, p. 103-104) propôs [...], ou, em vez disso, estudar outras
+  bem maiores, para ver se uma abordagem escala, estas sem análise
+  detalhada e com métricas estatísticas”, no parágrafo “Nenhum desses
+  trabalhos compara”; no corte do que vem antes dos objetivos, saiu a
+  outra estratégia, a dos casos bem maiores, que este trabalho não segue,
+  com a ressalva que vale só para ela, e o parágrafo se dividiu entre a
+  lacuna e as subperguntas (decisão do autor). O “também” retoma a p. 104
+  do parágrafo anterior, “Para discutir o quanto uma notação facilita”.
 - Trecho: “The following additional aspects could be taken into
   consideration for an extended resp. modified set of case studies: • An
   asynchronous requirement [...]” (p. 103); “Of course, the difficulty lies
@@ -89,7 +95,7 @@
   mudou na checagem adversarial: a proposta futura passou a incluir
   modificar os casos e estudar casos maiores para verificar se a abordagem
   escala.
-- Conferido: 2026-10-13; de novo em 2026-10-28 e 2026-10-30.
+- Conferido: 2026-10-13; de novo em 2026-10-28, 2026-10-30 e 2026-11-02.
 * [[file:../intro.org::A pesquisa, exploratória, é][intro: A pesquisa, exploratória, é]], p. 114
 - Frase: “A pesquisa, exploratória, é uma avaliação qualitativa, pelas
   DCs, de implementações de um mesmo conjunto de interfaces, um

@@ -13,25 +13,6 @@
   state determines its appearance and behavior.”
 - Lido em: =acervo/oney2012.pdf=, p. 2 do PDF (versão da ACM).
 - Conferido: 2026-10-09.
-* [[file:../intro.org::No navegador, as sub-rotinas desse código][intro: No navegador, as sub-rotinas desse código]], p. 229
-- Frase: “Os /callbacks/ que alteram o DOM muitas vezes levam o programador
-  a escrever um código interdependente, opaco e propenso a erros, o chamado
-  código espaguete (Oney; Myers; Brandt, 2012, p. 229).” Em 2026-10-15,
-  “por efeitos colaterais” saiu, a pedido do autor: o termo seria cedo
-  demais na introdução, e “alteram o DOM” já diz a alteração que o /using
-  side effects/ descreve; “levam o programador a escrever” segue o
-  /results in developers writing/.
-- Trecho: “JavaScript code defines interactive behaviors with callbacks
-  that modify the DOM using side effects — a paradigm used by most GUI
-  frameworks. However, this paradigm of using callbacks and side effects
-  often results in developers writing interdependent, opaque, and
-  error-prone “spaghetti-code,” a problem that was identified over 20
-  years ago [13].” (p. 229)
-- Lido em: =acervo/oney2012.pdf=, p. 1 do PDF (versão da ACM).
-- Observação: entra no lugar do dado da Adobe (Parent, 2006, slides de
-  palestra), que saiu em 2026-10-09; repõe o custo em defeitos com fonte
-  revisada por pares.
-- Conferido: 2026-10-09.
 * [[file:../intro.org::Nas tecnologias que este trabalho compara][intro: Nas tecnologias que este trabalho compara]], p. 229 (o imperativo)
 - Frase: a mesma do disch2025 acima, na mesma citação; Oney, Myers e
   Brandt sustentam a atualização da tela escrita nos /callbacks/ (“callbacks
