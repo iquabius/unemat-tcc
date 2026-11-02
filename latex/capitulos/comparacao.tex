@@ -89,7 +89,9 @@ personalizados, sem biblioteca: uma classe que estende \texttt{HTMLElement} e
 que o navegador chama \cite{mozilla2026}.
 Nele, o tratador de cada evento atribui o valor novo ao estado e escreve
 também a atualização de cada elemento da tela que depende dele, a
-orquestração por atribuição e a propagação manual.
+orquestração por atribuição e a propagação manual: a tela se monta uma
+vez e depois se altera a cada atualização, as duas tarefas que
+\textcite[p. 28]{sperber2025} descrevem no MVC.
 Num cronômetro escrito assim, o tratador do botão que zera o tempo
 altera o valor guardado, mas não o leva à tela, e, até o próximo tique
 do relógio, o tempo exibido não corresponde ao valor guardado
@@ -97,9 +99,14 @@ do relógio, o tempo exibido não corresponde ao valor guardado
 No React, a tela se monta em JSX, marcação parecida com \gls{html}
 escrita dentro do JavaScript \cite{meta2026c}.
 O tratador também atribui o valor novo ao estado, mas não escreve a
-atualização da tela: quando o estado se altera, o React reexecuta o
-componente inteiro \cites[][ p. 289:38]{lee2025}{solidjs2026}, a
-propagação por re-renderização.
+atualização da tela, porque uma função só descreve a montagem, sem
+lógica à parte para a atualização \cite[p. 32]{sperber2025}: quando o
+estado se altera, o React reexecuta o componente inteiro
+\cites[][ p. 289:38]{lee2025}{solidjs2026}, a propagação por
+re-renderização.
+Num contador, o tratador do clique soma um ao estado pela função que o
+\texttt{useState} devolve, e não por atribuição a uma variável, e o componente
+devolve o botão com o valor novo \cite[p. 289:2 e 289:4]{lee2025}.
 
 O passo do Web Component ao React muda a propagação, de manual a
 re-renderização, e deixa a orquestração por atribuição nos dois.

@@ -1,0 +1,36 @@
+#+title: sperber2025: Sperber e Schlegel (2025), Evolution of Functional UI Paradigms
+#+startup: overview
+
+* [[file:../comparacao.org::O núcleo tem duas tecnologias][comparacao: O núcleo tem duas tecnologias]] (a propagação manual), p. 28
+- Frase: “a orquestração por atribuição e a propagação manual: a tela se
+  monta uma vez e depois se altera a cada atualização, as duas tarefas
+  que Sperber e Schlegel (2025, p. 28) descrevem no MVC.”
+- Trecho: “Update Keeping the view current with respect to the model
+  involves two tasks: initially constructing the view by creating the
+  various UI widgets, and later mutating the view upon calls to update.”
+  (p. 28)
+- Lido em: =acervo/sperber2025.pdf=, p. 2 do PDF (p. 28).
+- Observação: a fonte trata do MVC, e não do Web Component; a ligação
+  entre os dois é do texto, e a frase o diz (“descrevem no MVC”), desde a
+  checagem da mensagem do commit; antes, “duas tarefas com código à
+  parte”, que a fonte não diz (decisão do autor em 2026-11-02, que pediu a
+  tarefa tcc-33it para conferir a analogia e o lugar dela). Até
+  2026-11-01, a chave sustentava na introdução a propagação manual, com
+  as p. 28 e 32; saiu no corte “Corta a introdução e leva às seções 2 e
+  3 o que é delas” e voltou aqui no reaproveitamento das citações
+  cortadas.
+- Conferido: 2026-11-02.
+
+* [[file:../comparacao.org::O núcleo tem duas tecnologias][comparacao: O núcleo tem duas tecnologias]] (o React), p. 32
+- Frase: “O tratador também atribui o valor novo ao estado, mas não
+  escreve a atualização da tela, porque uma função só descreve a
+  montagem, sem lógica à parte para a atualização (Sperber; Schlegel,
+  2025, p. 32)”.
+- Trecho: “Model-View-Update solves the Update challenge: A single
+  function describes view construction, no separate logic for view update
+  is needed.” (p. 32)
+- Lido em: =acervo/sperber2025.pdf=, p. 6 do PDF (p. 32).
+- Observação: a fonte põe o React no MVU, com a diferença do componente:
+  “Unlike Elm, React has a notion of a UI component—a sub-view with its own
+  associated state” (p. 32).
+- Conferido: 2026-11-02.

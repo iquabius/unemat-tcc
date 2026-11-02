@@ -71,3 +71,23 @@
 - Trecho: o mesmo da Tabela 2: “Re-read Spec.” é “No” no Solid.
 - Lido em: =acervo/lee2025.pdf=, p. 38 do PDF (apêndice C).
 - Conferido: 2026-10-31.
+
+* [[file:../comparacao.org::O núcleo tem duas tecnologias][comparacao: O núcleo tem duas tecnologias]] (o contador do React), p. 289:2 e 289:4
+- Frase: “Num contador, o tratador do clique soma um ao estado pela função
+  que o =useState= devolve, e não por atribuição a uma variável, e o
+  componente devolve o botão com o valor novo (Lee; Ahn; Yi, 2025,
+  p. 289:2 e 289:4).”
+- Trecho: “This simple component increments its state s each time the
+  button is clicked. [...] button is correctly rendered with new s”;
+  “assigning a new value to s does not update the state of Counter—setS
+  must be used to update the state.” (289:2); “the state is managed by the
+  React runtime and can only be updated by the setter function returned by
+  the Hook.” (289:4)
+- Lido em: =acervo/lee2025.pdf=, p. 2 e 4 do PDF.
+- Observação: até 2026-11-01, o contador estava na introdução, com a
+  289:2 e Sperber e Schlegel (2025, p. 32), sem a função que altera o
+  estado; saiu no corte “Corta a introdução e leva às seções 2 e 3 o que
+  é delas” e voltou aqui, com a 289:4, no reaproveitamento das citações
+  cortadas (decisão do autor em 2026-11-02). A 289:6, dos /loops/ de
+  re-renderização, ficou fora.
+- Conferido: 2026-11-02.
