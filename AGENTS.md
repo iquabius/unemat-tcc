@@ -224,6 +224,18 @@ pergunta antes.
   O peso é decisão do autor, e mudá-lo é trocar a palavra, sem mudar a
   entrada de lugar. O biber descarta o campo, que não chega ao `.bbl`; no
   `C-c ]` do Emacs, digitar `central` filtra as centrais.
+- A fonte da introdução (`texto/intro.org`, onde se justifica o
+  problema, se define o método e se apresenta o delineamento da análise)
+  é revisada por pares, tese ou dissertação (decisão do autor de
+  2026-11-02). Nas outras seções, a literatura cinzenta (blog, palestra,
+  documentação, artigo de prática, como os da seção "Practice" da CACM)
+  pode comparar, ilustrar ou enquadrar uma ideia, mas não sustenta
+  sozinha uma afirmação de que a análise dependa: essa pede ao lado uma
+  fonte revisada. Os critérios de inclusão de
+  `docs/bibliografia/protocolo-da-revisao.md` filtram as buscas da
+  revisão sistemática, e não a escolha da fonte de cada frase; o
+  "reativo" das preferências abaixo pede fonte revisada em qualquer
+  seção.
 - Duas ou mais fontes na mesma citação, com a página de cada uma:
   `[[cites:&disch2025 p. 93;&oney2012 p. 229]]`. O link exporta `\cites`
   e imprime um parêntese só, com as fontes separadas por ponto e vírgula,

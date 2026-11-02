@@ -116,7 +116,9 @@ sobra vai à passada por bloco. As técnicas e as fontes estão em
      elo que sustenta: os queridinhos de King.
    - Duas fontes para a mesma afirmação: fica a mais forte. Ganha a
      publicada sobre a cinza, a com dado sobre a de opinião, a citada na
-     lacuna sobre a de passagem.
+     lacuna sobre a de passagem. Na introdução, a cinza sai; nas outras
+     seções, fica a que compara, ilustra ou enquadra (`AGENTS.md`,
+     "Texto").
    - O dado citado que nenhum elo usa sai. A frase que ilustra fica
      quando torna concreto um elo, como o problema ou um mecanismo, e sai
      quando só enfeita (ADR 0023).
