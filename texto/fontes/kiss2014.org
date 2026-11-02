@@ -298,3 +298,31 @@
   “Challenges”, mostra as listagens e avalia pelas DCs (“Evaluation”).
 - Lido em: =acervo/kiss2014.pdf=, p. 23 e 62 do PDF (p. 17 e 56).
 - Conferido: 2026-10-31.
+
+* [[file:../comparacao.org::A segunda rodada muda o comportamento][comparacao: A segunda rodada muda o comportamento]] (a estratégia dos casos bem maiores), p. 103-104
+- Frase: “Das duas estratégias que Kiss (2014, p. 103-104) propõe como
+  trabalho futuro, ela segue a de estender as interfaces com requisitos
+  novos, e não a de estudar casos bem maiores, que mostrariam se uma
+  abordagem escala, mas sem a análise detalhada de cada um, com
+  métricas estatísticas.”
+- Trecho: “Of course, the difficulty lies in incorporating these
+  additional aspects in as self-contained as possible case studies resp.
+  modifying the existing ones without bloating them up too much.” (p. 104);
+  “Another strategy is to instead consider much bigger case studies in
+  order to find out if an approach scales. Naturally, such case studies
+  would not be examined comprehensively in detail. Nevertheless,
+  statistical metrics could be applied to judge the quality of a
+  solution.” (p. 104)
+- Lido em: =acervo/kiss2014.pdf=, p. 109 e 110 do PDF (p. 103 e 104).
+- Observação: a estratégia dos casos bem maiores saiu da introdução no
+  corte do que vem antes dos objetivos (2026-11-02) e voltou aqui, como a
+  estratégia que a segunda rodada não segue, no reaproveitamento das
+  citações cortadas (decisão do autor em 2026-11-02). “Ela” retoma a
+  segunda rodada da frase anterior. Na checagem da mensagem do commit,
+  saiu o “só” de “só com métricas estatísticas”: Kiss diz que as
+  métricas “could be applied”, e não que seriam a única avaliação. Na
+  mesma checagem, “para ir além dos casos pequenos” virou “como trabalho
+  futuro”: Kiss propõe as duas estratégias no capítulo 6, “Further
+  Work”, sobre um “fixed set of manageable case studies” (p. 103).
+- Conferido: 2026-11-02.
+

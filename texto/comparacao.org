@@ -442,6 +442,11 @@
   A segunda rodada muda o comportamento e faz o código crescer, porque é
   nos problemas grandes que os efeitos da viscosidade mais aparecem
   [[cite:green1996d][p. 161]].
+  Das duas estratégias que [[textcite:kiss2014][p. 103-104]] propõe como
+  trabalho futuro, ela segue a de estender as interfaces com requisitos
+  novos, e não a de estudar casos bem maiores, que mostrariam se uma
+  abordagem escala, mas sem a análise detalhada de cada um, com
+  métricas estatísticas.
   Cada interface recebe funcionalidades, que mudam o que o usuário
   percebe ou pode fazer, e requisitos de combinação de eventos, que deixam
   a tela igual e mudam só como os eventos se combinam.
