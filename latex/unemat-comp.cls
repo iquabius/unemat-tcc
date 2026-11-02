@@ -586,8 +586,12 @@
   \pdfbookmark[0]{Elementos Pré-Textuais}{pretexto}
   \pdfbookmark[1]{Capa}{pretexto.1}
  \fi
+ % O título dos metadados leva o subtítulo; os dois pontos entre eles ficam
+ % no fim do \titulo, como na capa.
+ \ifthenelse{\equal{\@subtitulo}{}}%
+  {\hypersetup{pdftitle={\@titulo}}}%
+  {\hypersetup{pdftitle={\@titulo\space\@subtitulo}}}%
  \hypersetup{
-  pdftitle={\@titulo},
   pdfauthor={\@autor},
   pdfsubject={\@concentracao}
  }
