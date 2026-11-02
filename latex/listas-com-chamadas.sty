@@ -1,0 +1,108 @@
+% Nas listas de figuras, de códigos e de tabelas, uma linha embaixo de cada
+% item com as páginas em que o texto o cita por \ref, cada página um link
+% para o lugar da citação, como o "citado nas páginas" das referências.
+% Nenhum pacote do TeX Live faz isto: o backref do hyperref só cobre as
+% citações bibliográficas. A ABNT não prevê nem proíbe a linha (pesquisa de
+% 2026-11-02); o sumário fica sem ela, como a NBR 6027 o define.
+%
+% Como funciona:
+% - cada \ref{rótulo} do texto põe uma âncora no lugar e grava no .aux
+%   \bl@chamada{rótulo}{n}{página};
+% - o \label{fig:...}, \label{tab:...} ou \label{code:...} dentro do
+%   flutuante grava na lista dele \bl@nalista{tipo}{rótulo}, logo depois do
+%   item;
+% - na compilação seguinte, \bl@nalista imprime as páginas lidas do .aux,
+%   ou "Sem citação no texto".
+% Dentro das listas, \ref e \label não gravam nada: a legenda copiada para a
+% lista traz o \label, e às vezes um \ref.
+%
+% Limites: o \ref numa nota do todonotes conta como citação, e no PDF do
+% latexdiff também conta o do texto apagado; a longtable não ganha a linha.
+% Carregar depois do hyperref e do tocloft, que não instala os ganchos dele
+% no \@starttoc se esse comando já mudou.
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{listas-com-chamadas}[2026/11/02 paginas que citam cada item das listas]
+\RequirePackage{etoolbox}
+
+\newif\ifbl@nalista
+\pretocmd{\@starttoc}{\bl@nalistatrue}{}%
+  {\PackageWarning{listas-com-chamadas}{\string\@starttoc\space mudou}}
+\newcount\bl@n
+
+% Lido do .aux: acumula as páginas de cada rótulo, uma vez por página, cada
+% uma um link para a âncora da primeira citação nela.
+\newcommand*\bl@chamada[3]{%
+  \edef\bl@tmp{#3}%
+  \ifcsname bl@ult@#1\endcsname
+    \edef\bl@ult{\csname bl@ult@#1\endcsname}%
+  \else
+    \let\bl@ult\@empty
+  \fi
+  \ifx\bl@tmp\bl@ult\else
+    \expandafter\xdef\csname bl@ult@#1\endcsname{#3}%
+    \ifcsname bl@pags@#1\endcsname
+      \expandafter\xdef\csname bl@pags@#1\endcsname{%
+        \unexpanded\expandafter\expandafter\expandafter{\csname bl@pags@#1\endcsname},
+        \noexpand\hyperlink{bl.#1.#2}{#3}}%
+      \expandafter\gdef\csname bl@plural@#1\endcsname{}%
+    \else
+      \expandafter\xdef\csname bl@pags@#1\endcsname{\noexpand\hyperlink{bl.#1.#2}{#3}}%
+    \fi
+  \fi}
+
+% O particípio pelo gênero do objeto, e o recuo do título do item na lista.
+\def\bl@quem@figure{Citada}
+\def\bl@quem@table{Citada}
+\def\bl@quem@listing{Citado}
+\def\bl@recuo@figure{\dimexpr\cftfigindent+\cftfignumwidth\relax}
+\def\bl@recuo@listing{\dimexpr\cftfigindent+\cftfignumwidth\relax}
+\def\bl@recuo@table{\dimexpr\cfttabindent+\cfttabnumwidth\relax}
+
+% A linha embaixo do item; #1 o tipo do flutuante, #2 o rótulo. A legenda
+% pode ser composta duas vezes, e a linha sai uma vez só.
+\newcommand*\bl@nalista[2]{%
+  \ifcsname bl@feito@#2\endcsname\else
+    \expandafter\gdef\csname bl@feito@#2\endcsname{}%
+    \par\nopagebreak
+    {\leftskip=\csname bl@recuo@#1\endcsname\relax
+     \rightskip=\@pnumwidth plus 1fil\relax
+     \parindent\z@\footnotesize
+     \ifcsname bl@pags@#2\endcsname
+       \csname bl@quem@#1\endcsname\space
+       \ifcsname bl@plural@#2\endcsname nas páginas\else na página\fi
+       \space\csname bl@pags@#2\endcsname
+     \else
+       Sem citação no texto
+     \fi
+     \par}%
+  \fi}
+
+% Só os rótulos dos itens das listas, pelo prefixo que a exportação do Org
+% usa; um rótulo de equação dentro de uma figura fica de fora.
+\def\bl@seitem#1#2:#3\@nil{%
+  \ifcsname bl@quem@\@captype\endcsname
+    \ifboolexpr{test {\ifstrequal{#2}{fig}} or test {\ifstrequal{#2}{tab}}
+                or test {\ifstrequal{#2}{code}}}%
+      {\addtocontents{\csname ext@\@captype\endcsname}{%
+         \protect\bl@nalista{\@captype}{#1}}}%
+      {}%
+  \fi}
+
+\AtBeginDocument{%
+  \NewCommandCopy\bl@ref@orig\ref
+  \RenewDocumentCommand\ref{s m}{%
+    \IfBooleanTF{#1}{\bl@ref@orig*{#2}}{%
+      \ifbl@nalista\else
+        \global\advance\bl@n\@ne
+        \Hy@raisedlink{\hyper@anchorstart{bl.#2.\the\bl@n}\hyper@anchorend}%
+        \protected@write\@auxout{}{\string\bl@chamada{#2}{\the\bl@n}{\thepage}}%
+      \fi
+      \bl@ref@orig{#2}}}%
+  \NewCommandCopy\bl@label@orig\label
+  \DeclareRobustCommand\label[1]{%
+    \bl@label@orig{#1}%
+    \ifbl@nalista\else
+      \ifdefined\@captype \bl@seitem{#1}#1:\@nil \fi
+    \fi}%
+}
+\endinput

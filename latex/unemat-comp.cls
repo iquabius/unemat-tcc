@@ -188,7 +188,15 @@
   extradate,              % a letra de "2026a" também na referência (NBR 10520:2023)
   sortcites,              % várias obras numa chamada, na ordem da lista
   hyperref,               % Turn citations into links
+  backref,                % "citado nas páginas 9, 15", com link (tcc-xcdg)
 ]{biblatex}
+
+% As páginas que citam a obra, por extenso: a forma abreviada do
+% biblatex-abnt é "citado nas pp.". A língua do biblatex aqui é brazil.
+\DefineBibliographyStrings{brazil}{%
+  backrefpage  = {citado na página},
+  backrefpages = {citado nas páginas},
+}
 
 % O dois-pontos conta como parte do número, para as páginas por artigo
 % (pages = {86:1--86:24}, da PACMPL) ganharem o "p." do \mkpageprefix, que
@@ -265,10 +273,14 @@
 
 % Siglas (ADR 0027): glossaries, depois do hyperref, ordenado pelo próprio
 % TeX (\makenoidxglossaries), sem makeglossaries nem regra no latexmk.
-% Sem hyperlink da sigla para a lista: no PDF, a sigla sai como texto comum.
-\RequirePackage[acronym, nonumberlist, nopostdot, nogroupskip, toc=false,
-  nohypertypes={acronym}]{glossaries}
+% A sigla é link para a entrada da lista, invisível com o hidelinks, e o
+% leitor que mostra a prévia do link mostra a forma longa; a primeira
+% ocorrência, que já a traz, fica sem link (hyperfirst=false). A lista dá
+% as páginas de cada sigla, embaixo da forma longa.
+\RequirePackage[acronym, nopostdot, nogroupskip, toc=false,
+  hyperfirst=false]{glossaries}
 \makenoidxglossaries
+\renewcommand*{\glossaryentrynumbers}[1]{\par{\footnotesize p.~#1}}
 \setlength{\glsdescwidth}{.78\textwidth}
 \newglossarystyle{siglas}{%
   \setglossarystyle{long}%
@@ -492,6 +504,10 @@
 % alinhados pela margem do indicativo mais extenso e com o destaque que têm
 % no texto. Os elementos pré-textuais ficam fora dele.
 \RequirePackage[titles,subfigure]{tocloft}
+% As páginas que citam cada figura, código e tabela, nas listas; depois do
+% tocloft, que não instala os ganchos dele no \@starttoc se esse comando já
+% mudou.
+\RequirePackage{listas-com-chamadas}
 \setcounter{tocdepth}{4}
 \newlength{\@indicativo}
 \settowidth{\@indicativo}{\normalsize\bfseries 0.0.0.0.0\space}

@@ -1,6 +1,6 @@
 # 0027. As siglas pelo glossaries, com expansão automática
 
-2026-10-05. O leitor do texto depende de cada sigla definida na
+2026-10-05, revisto em 2026-11-02. O leitor do texto depende de cada sigla definida na
 primeira ocorrência de cada seção primária, e o autor, que escrevia a
 definição à mão, a conferia só na leitura, de novo a cada corte ou
 parágrafo movido; o trabalho não tinha lista de siglas.
@@ -12,16 +12,24 @@ Critérios:
 - a lista de siglas (NBR 14724:2024) tirada da mesma marcação que o
   texto;
 - a marcação no `.org`, que a exportação leva ao `.tex`;
-- uma saída barata se a expansão automática estragar a frase.
+- uma saída barata se a expansão automática estragar a frase;
+- a forma longa ao alcance do leitor que encontra a sigla longe da
+  definição, sem marca visível no texto (NBR 14724:2024, 5.1).
 
 As siglas ficam pelo glossaries, com expansão automática, por decisão
 do autor: no `.org`, links do org-ref (`[[gls:pr]]`), que o
 `bin/exportar-org.sh` transforma em `\gls`; o pacote, com
 `\makenoidxglossaries`, escreve a forma longa na primeira ocorrência de
 cada seção primária (`\glsresetall` a cada `\chapter`) e gera a lista
-antes do sumário, com as entradas em `latex/siglas.tex` e sem hyperlink
-no texto (`nohypertypes`). As formas da definição e o que não se marca
-estão no `AGENTS.md`, seção "Texto".
+antes do sumário, com as entradas em `latex/siglas.tex`. Desde
+2026-11-02, por escolha do autor, a sigla no texto é link para a entrada
+da lista, menos na primeira ocorrência de cada seção primária, que já
+traz a forma longa (`hyperfirst=false`), e a lista dá, embaixo da forma
+longa, as páginas em que a sigla aparece. Com o `hidelinks` da classe, o
+link não se vê; o leitor de PDF que mostra a prévia de um link interno
+(Evince, Zotero, Skim) mostra a linha da lista ao passar o mouse, como
+já fazia nas citações, que usam o mesmo tipo de link. As formas da
+definição e o que não se marca estão no `AGENTS.md`, seção "Texto".
 
 Em vez de: `[[acrshort:x]]`, que só imprime a sigla, com as definições
 escritas à mão; a frase fica sob o controle de quem a escreve, mas a
@@ -32,13 +40,25 @@ texto; o `.org` não muda, mas a lista e o texto se desencontram sem
 aviso (falha o segundo).
 Em vez de: o pacote acro; é feito para siglas, mas os links do org-ref
 exportam comandos do glossaries (falha o terceiro).
+Em vez de: a sigla como texto comum e a lista sem páginas
+(`nohypertypes={acronym}` e `nonumberlist`, de 2026-10-05 a 2026-11-02);
+o PDF não muda em nada, mas quem encontra a sigla longe da definição
+folheia até a lista, que o sumário não mostra (falha o quinto).
+Em vez de: um balão com a forma longa pelo `pdfcomment`; mostra a
+definição sem sair do lugar, mas é anotação de PDF, que o leitor do
+Firefox e muitos de celular não mostram, e cada sigla vira um ícone ou
+um retângulo, que a NBR 14724 não prevê (falha o quinto).
 Custo: o `.org` e o diff em palavras mostram `[[gls:pr]]`, e só o PDF
 mostra onde a definição caiu; o `metricas_texto.py` da skill
 `escrita-academica` expande os links como o PDF os imprime desde
 2026-10-05; completar `gls:` no Emacs depende do `init.el` do autor; a
 sigla escrita sem link não entra na lista nem se expande, e nada avisa,
-e o link sem entrada em `latex/siglas.tex` para a compilação. E
-as limitações que decidem a saída:
+e o link sem entrada em `latex/siglas.tex` para a compilação; o Okular e
+o leitor do Firefox não mostram a prévia; com a opção de classe
+`nocolorlinks`, cada sigla ganha uma caixa vermelha; a sigla de uma nota
+`\todo` entra nas páginas da lista na versão com as notas; e as páginas da
+DC, que eram 14 em 2026-11-02, crescem com a análise. E as limitações que
+decidem a saída:
 
 - L1 (observada): a primeira ocorrência segue a ordem de composição do
   LaTeX, e não a de leitura: a sigla numa nota `\todo`, num título ou
@@ -62,5 +82,7 @@ revisão, troca-se para `acrshort`: um `sed` de `[[gls:`, `[[glspl:` e
 das definições escritas, copiadas dos campos `first` de
 `latex/siglas.tex`; a lista e os links continuam.
 
-Fontes: ADRs 0023 e 0026; `metricas_texto.py`, função
+Fontes: ADRs 0023 e 0026; a lista de abreviaturas e siglas da NBR
+14724:2024 (relação alfabética com a forma por extenso, sem falar de
+páginas), pelo guia da Biblioteca Central da UFV de 2025, 3.1.13; `metricas_texto.py`, função
 `expandir_siglas` (commit `df709fc` dos dotfiles privados, 2026-10-05).
