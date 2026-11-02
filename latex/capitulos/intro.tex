@@ -39,6 +39,9 @@ dos mecanismos do \emph{Observer Pattern}
 Como não se sabe em que ordem os \emph{callbacks} serão chamados, coordenar as
 alterações do estado compartilhado pode ser desconcertante e está longe de ser
 modular \cite[p. 926]{edwards2009}.
+Os \emph{callbacks} que alteram o \gls{dom} muitas vezes levam o programador a
+escrever um código interdependente, opaco e propenso a erros, o chamado código
+espaguete \cite[p. 229]{oney2012}.
 
 A \gls{pr} foi proposta como solução para as aplicações orientadas a
 eventos, em que coordenar os \emph{callbacks} é difícil, com abstrações próprias
