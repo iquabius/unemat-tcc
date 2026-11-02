@@ -62,7 +62,8 @@
     "listagens_de_codigo": {
       "texlive-minted": { "versao": "2026.226.3.7.0svn77682-61.2", "porque": "minted, em latex/src_code.sty" },
       "texlive-minted-bin": { "versao": "2026.20260301.svn72375-120.4", "porque": "latexminted — o minted 3 chama esse binário" },
-      "python313-Pygments": { "versao": "2.21.0-1.1", "porque": "o colorizador do minted; vem do zypper, não do pip" }
+      "python313-Pygments": { "versao": "2.21.0-1.1", "porque": "o colorizador do minted; vem do zypper, não do pip" },
+      "texlive-dejavu": { "versao": "2026.226.2.34svn77682-59.3", "porque": "DejaVuSansMono.sty — a fonte monoespaçada do documento, no latex/src_code.sty (registrado em 2026-11-02)" }
     },
     "idioma": {
       "texlive-babel": { "versao": "2026.226.26.3svn77829-60.2", "porque": "babel" },

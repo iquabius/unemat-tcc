@@ -31,7 +31,7 @@ Em outra distro só muda o gerenciador — os nomes CTAN são os mesmos.
     texlive-algorithm2e texlive-titlesec texlive-fancyhdr texlive-tocloft \
     texlive-etoolbox texlive-todonotes texlive-collection-fontsrecommended \
     texlive-biblatex texlive-biblatex-abnt texlive-csquotes \
-    texlive-minted texlive-minted-bin python313-Pygments \
+    texlive-minted texlive-minted-bin python313-Pygments texlive-dejavu \
     texlive-babel texlive-babel-portuges texlive-babel-english \
     texlive-hyphen-portuguese \
     hunspell myspell-pt_BR myspell-en_US texlive-git-latexdiff
@@ -70,7 +70,8 @@ Em outra distro só muda o gerenciador — os nomes CTAN são os mesmos.
 
   #+begin_src sh
   for s in texnames.sty minted.sty biblatex.sty abnt.bbx sansmath.sty \
-           subfigure.sty algorithm2e.sty stmaryrd.sty pslatex.sty; do
+           subfigure.sty algorithm2e.sty stmaryrd.sty pslatex.sty \
+           DejaVuSansMono.sty; do
     printf '%-18s ' "$s"; kpsewhich "$s" >/dev/null && echo ok || echo FALTANDO
   done
   #+end_src
