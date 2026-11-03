@@ -1,0 +1,16 @@
+#+title: abramov2024: Abramov (2024), The Two Reacts
+#+startup: overview
+
+* [[file:../modelos.org::A \[\[gls:pf\]\] se chama assim porque][modelos: A PF se chama assim porque]], parte “UI = f(state)”
+- Frase: “A ideia costuma se resumir na fórmula UI = f(state), que não
+  exige que o código da tela seja uma função só do estado: diz que o estado
+  atual determina a tela (Abramov, 2024).”
+- Trecho: “You might have seen the React mental model being described as a
+  sort of an equation: UI is a function of state, or UI = f(state). This
+  doesn't mean that your UI code has to literally be a single function
+  taking state as an argument; it only means that the current state
+  determines the UI.”
+- Lido em: =acervo/paginas-web/abramov2024-the-two-reacts.html=.
+- Observação: blog, sem página; ilustra a afirmação de Lee et al. (2025,
+  p. 289:1), que a sustenta.
+- Conferido: 2026-11-02.
