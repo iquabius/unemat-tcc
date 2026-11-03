@@ -135,3 +135,36 @@
   alternativas, para equilibrar a problematização dos /callbacks/
   (tcc-t81w; docs/contras-dos-modelos-declarativos.md).
 - Conferido: 2026-10-26; a p. 13, em 2026-10-27.
+* [[file:../modelos.org::Os dois modos imperativos da orquestração][modelos: Os dois modos imperativos da orquestração]], p. 9 (a sequencial)
+- Frase: “Na sequencial, o código espera o próximo evento e segue em ordem,
+  como permitem o /async/ e o /await/ (Grolaux; Nguyen; Vanderdonckt,
+  2026, p. 9).”
+- Trecho: “Async/Await enables asynchronous event processing to be written
+  in a sequential style” (p. 9)
+- Lido em: =acervo/grolaux2026.pdf=, p. 3 do PDF.
+- Conferido: 2026-11-02.
+* [[file:../modelos.org::Os dois modos imperativos da orquestração][modelos: Os dois modos imperativos da orquestração]], p. 9-10 (o cronômetro)
+- Frase: “Num cronômetro na web, que conta os segundos, pausa no botão de
+  parar e retoma no de iniciar, um laço =for await= consome os tiques até o
+  clique em parar, e a linha seguinte espera o clique em iniciar (Grolaux;
+  Nguyen; Vanderdonckt, 2026, p. 9-10).”
+- Trecho: “The example in Listing 4 illustrates a stopwatch, counting up
+  each second. A stop button pauses the current count, and the start button
+  resumes the chronometer.” (p. 9); “for await(...) loops the behavior of
+  incrementing the counter every second, and exiting (break) once the stop
+  button is clicked. At line #8, await stream(...).next() extracts a single
+  event of the stream; in other words, it waits until the play button is
+  clicked.” (p. 10)
+- Lido em: =acervo/grolaux2026.pdf=, p. 3 e 4 do PDF.
+- Observação: “na web” vem da listagem, que usa o =setInterval= e o clique
+  de um botão do DOM (p. 10); o laço =while (true)= que repete o ciclo fica
+  fora da frase. Entrou em 2026-11-02 no lugar de Blackheath e Jones (2016,
+  p. 16), a pedido do autor.
+- Conferido: 2026-11-02.
+* [[file:../modelos.org::Os dois modos imperativos da orquestração][modelos: Os dois modos imperativos da orquestração]], p. 10 (a ordem das linhas)
+- Frase: “A ordem das linhas acompanha, assim, o comportamento da interface
+  (Grolaux; Nguyen; Vanderdonckt, 2026, p. 10).”
+- Trecho: “In lines #4-7, the code flow matches one-to-one with the
+  behavior of the user interface.” (p. 10)
+- Lido em: =acervo/grolaux2026.pdf=, p. 4 do PDF.
+- Conferido: 2026-11-02.
