@@ -1,0 +1,23 @@
+#+title: nielsen1994: Nielsen (1994), Enhancing the Explanatory Power of Usability Heuristics
+#+startup: overview
+
+* [[file:../modelos.org::O programa também precisa ser robusto][modelos: O programa também precisa ser robusto]], p. 152-153
+- Frase: “Na análise com que Nielsen (1994, p. 152-153) derivou heurísticas
+  de usabilidade de uma base de problemas de projetos reais, os itens sobre
+  cancelar e desfazer se agrupam no fator /user control and freedom/, o
+  controle e a liberdade do usuário.”
+- Trecho: “Several published sets of usability heuristics were compared
+  with a database of existing usability problems drawn from a variety of
+  projects in order to determine what heuristics best explain actual
+  usability problems. [...] a new set of nine heuristics were derived:
+  [...] user control and freedom, [...]” (resumo, p. 152); na tabela dos
+  fatores, “Factor 3: User control and freedom”, com “G23 Undo and redo
+  should be supported”, “D4 Obvious way to undo actions”, “F8 Forgiveness:
+  make actions reversible”, “C18 Ability to undo prior commands”, “A6
+  Clearly marked exits” e “C19 Ability to re-order or cancel tasks” (p. 153)
+- Lido em: =acervo/nielsen1994.pdf=, p. 1 e 2 do PDF.
+- Observação: a descrição da heurística com “Support undo and redo”, que a
+  página do NN/g repete, não está neste artigo; aqui ela é o nome de um
+  fator, e desfazer e cancelar são os itens que o carregam. “C19” sai como
+  “Cl 9” no texto extraído do PDF.
+- Conferido: 2026-11-02.
