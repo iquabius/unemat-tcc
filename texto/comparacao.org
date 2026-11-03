@@ -10,7 +10,7 @@
   e gera ideias e hipóteses para outras pesquisas
   [[cite:runeson2009][p. 135]].
   A pergunta de pesquisa, como a usabilidade da notação difere entre os modelos de
-  programação, é do tipo que textcite:easterbrook2008 chamam de
+  programação, é do tipo que [[textcite:easterbrook2008][p. 287-288]] chamam de
   descritivo-comparativo, das perguntas sobre como uma coisa difere de outra,
   e põem entre as perguntas exploratórias.
   Quanto aos meios, o trabalho é uma avaliação qualitativa, pelas

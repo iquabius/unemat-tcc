@@ -1,9 +1,9 @@
 #+title: easterbrook2008: Easterbrook et al. (2008), Selecting Empirical Methods for Software Engineering Research
 #+startup: overview
 
-* [[file:../comparacao.org::Quanto aos objetivos, a pesquisa é][intro: Quanto aos objetivos, a pesquisa é exploratória]]
-- Frase: “A pergunta de pesquisa, como a usabilidade difere entre os
-  modelos de programação, é do tipo que Easterbrook et al. (2008) chamam de
+* [[file:../comparacao.org::Quanto aos objetivos, a pesquisa é][comparacao: Quanto aos objetivos, a pesquisa é exploratória]], p. 287-288
+- Frase: “A pergunta de pesquisa, como a usabilidade da notação difere entre os
+  modelos de programação, é do tipo que Easterbrook et al. (2008, p. 287-288) chamam de
   descritivo-comparativo, das perguntas sobre como uma coisa difere de
   outra, e põem entre as perguntas exploratórias.”
 - Trecho: “In the early stages of a research program, we usually need to
@@ -13,13 +13,14 @@
   trecho, a primeira pergunta de Jane, “Is a fisheye-view file navigator
   more efficient than the traditional view for file navigation?”, vira
   “How do fisheye views differ from conventional views?”.
-- Lido em: =acervo/easterbrook2008.pdf=, o livro, p. 288 (p. 292 do
-  PDF); antes, na versão dos autores, p. 3 do PDF, que o autor apagou
+- Lido em: =acervo/easterbrook2008.pdf=, o livro, p. 287-288 (p. 291-292
+  do PDF): as perguntas exploratórias abrem na p. 287, e as
+  descritivo-comparativas estão na p. 288; antes, na versão dos autores, p. 3 do PDF, que o autor apagou
   do acervo em 2026-11-02.
 - Observação: a pergunta da introdução passou a “como difere” na forma
   de Easterbrook et al. em 2026-10-09 (decisão do autor).
 - Conferido: 2026-10-06; o trecho das diferenças e o de Jane, em
-  2026-10-09; a página do livro, em 2026-11-02.
+  2026-10-09; as páginas do livro, em 2026-11-02.
 * [[file:../comparacao.org::Seis coisas poderiam diferenciar as implementações][comparacao: Seis coisas poderiam diferenciar as implementações]], p. 294 e 306 (o delineamento e a validade interna)
 - Frase: “Esse controle faz parte do delineamento, a escolha do método e
   de como compensar as fraquezas dele, porque a validade interna depende
