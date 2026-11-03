@@ -11,8 +11,8 @@ seção).
 A pasta de cada interface guarda o que vale para todas as tecnologias
 dela (o `dominio.ts`, o `estilo.css`, o `cenas.mts`, as capturas, o
 teste de conformidade e o `README.org`) e uma subpasta por tecnologia em
-três grupos (ADR 0025): `nucleo/`, o conjunto analisado, com as
-implementações do núcleo (ADR 0013); `entorno/`, as do entorno do
+três grupos (ADR 0025): `nucleo/`, com as implementações do
+núcleo, as que a análise lê (ADR 0013); `entorno/`, as do entorno do
 núcleo (ADR 0042); e `fora/`, o Web Component com *signals*, que saiu
 da análise e do entorno com o código mantido no repositório (ADR 0042;
 a pasta, decisão do autor em 2026-10-31). Os três passam pelo mesmo
