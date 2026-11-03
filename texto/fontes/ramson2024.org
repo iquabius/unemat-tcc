@@ -1,0 +1,20 @@
+#+title: ramson2024: Ramson et al. (2024), Extensible Tooling for Reactive Programming Based on Active Expressions
+#+startup: overview
+
+* [[file:../intro.org::As abstrações também têm custo][intro: As abstrações também têm custo]], p. 2
+- Frase: “Os depuradores feitos para o código imperativo, que percorrem o
+  programa passo a passo, dificultam acompanhar as dependências entre os
+  dados, e isso leva o programador a recorrer à implementação imperativa,
+  menos concisa e mais propensa a erros, mas mais fácil de depurar
+  (Ramson et al., 2024, p. 2).”
+- Trecho: “debugging tools designed for these imperative environments are
+  unable to adequately capture the declarative nature of RP. [...]
+  Debugging this behavior by stepping through the code with a symbolic
+  debugger would cause it to jump from a location where the array is
+  changed into the implementation of the reactive system [...]
+  necessitating additional mapping steps that impede comprehending the
+  data dependencies. These inadequate tools thus hinder programmers from
+  embracing RP concepts and make them resort to a less concise and more
+  error-prone, albeit easier to debug, imperative implementation.” (p. 2)
+- Lido em: =acervo/artigos/ramson2024.pdf=, p. 2.
+- Conferido: 2026-11-03.

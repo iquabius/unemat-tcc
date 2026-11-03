@@ -1,0 +1,14 @@
+#+title: khalili2026: Khalili et al. (2026), Remediating Superfluous Re-Rendering in React Applications
+#+startup: overview
+
+* [[file:../intro.org::As abstrações também têm custo][intro: As abstrações também têm custo]], p. 2250
+- Frase: “A semântica do React é complexa e sutil, e o programador muitas
+  vezes escreve um código que faz o React re-renderizar componentes sem
+  necessidade, o que piora o desempenho e o tempo de resposta da interface
+  (Khalili et al., 2026, p. 2250).”
+- Trecho: “However, React’s semantics are complex and subtle, and
+  programmers often write code that gives rise to unnecessary
+  re-rendering, which hurts performance and responsiveness.” (resumo,
+  p. 2250)
+- Lido em: =acervo/artigos/khalili2026.pdf=, p. 1 do PDF (p. 2250).
+- Conferido: 2026-11-03.

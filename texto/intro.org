@@ -54,10 +54,24 @@ programas com o /Observer Pattern/ [[cite:salvaneschi2017][p. 1125-1134]].
 Nas três aplicações interativas do experimento, porém, e só nelas, a
 diferença não foi significativa nem nos acertos nem no tempo
 [[cite:salvaneschi2017][p. 1128 e 1133]].
+
 As abstrações também têm custo: nos /frameworks/ de interface
 populares, o ambiente de execução chama as funções que dependem do estado
 quando julga necessário, e essa execução oculta pode tornar difícil
 acompanhar o fluxo real do programa [[cite:grolaux2026][p. 13-14]].
+Em entrevistas com 13 desenvolvedores iOS que usam a [[gls:pr]], o
+comportamento que acontece sozinho, sem estar explícito no código, é um
+dos desafios relatados, e a mudança de paradigma, o mais citado, aparece
+na fala de nove deles [[cite:farias2024][p. 612-613]].
+Os depuradores feitos para o código imperativo, que percorrem o programa
+passo a passo, dificultam acompanhar as dependências entre os dados, e
+isso leva o programador a recorrer à implementação imperativa, menos
+concisa e mais propensa a erros, mas mais fácil de depurar
+[[cite:ramson2024][p. 2]].
+A semântica do React é complexa e sutil, e o programador muitas vezes
+escreve um código que faz o React re-renderizar componentes sem necessidade, o
+que piora o desempenho e o tempo de resposta da interface
+[[cite:khalili2026][p. 2250]].
 
   Este trabalho compara /modelos de programação/: na programação de
   interfaces gráficas, um modo de coordenar evento, estado e tela que uma

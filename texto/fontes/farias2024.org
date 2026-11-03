@@ -1,0 +1,19 @@
+#+title: farias2024: Farias, Zimmerle e Gama (2024), Perspectives and Challenges of iOS Developers in Using Reactive Programming with RxSwift
+#+startup: overview
+
+* [[file:../intro.org::As abstrações também têm custo][intro: As abstrações também têm custo]], p. 612-613
+- Frase: “Em entrevistas com 13 desenvolvedores iOS que usam a PR, o
+  comportamento que acontece sozinho, sem estar explícito no código, é um
+  dos desafios relatados, e a mudança de paradigma, o mais citado, aparece
+  na fala de nove deles (Farias; Zimmerle; Gama, 2024, p. 612-613).”
+- Trecho: “the 13 participants had varying levels of experience in
+  RxSwift” (p. 612); “Implicit Behavior: Barrier regarding an ’implicit
+  automation’ in RxSwift snippets, referring to behavior that occurs
+  automatically, without clear explicitness in the source code. This
+  characteristic, although convenient, was identified as a challenge”
+  (p. 612); “"Paradigm Shift" stands out as the most referenced category,
+  representing 69% (9 people) of the participants.” (p. 613)
+- Lido em: =acervo/farias2024.pdf=, p. 4 e 5 do PDF (p. 612 e 613).
+- Observação: os autores dizem que a amostra é limitada e que os
+  resultados não se generalizam (p. 613-614).
+- Conferido: 2026-11-03.
