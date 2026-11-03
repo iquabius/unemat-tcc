@@ -35,6 +35,18 @@
   saiu “em duas rodadas”, palavra das etapas da avaliação neste trabalho.
 - Conferido: 2026-11-01, no PDF, os 127 participantes, o quarto ano e a
   divisão ao acaso (seção 3); o resto, pela entrada da introdução.
+* [[file:../modelos.org::testaram uma afirmação repetida][modelos: testaram uma afirmação repetida]], p. 1128 e 1133 (as aplicações interativas)
+- Frase: “Nas três aplicações interativas, porém, a diferença não foi
+  significativa nem nos acertos nem no tempo (Salvaneschi et al., 2017,
+  p. 1128 e 1133).”
+- Trecho: o mesmo da entrada da introdução (“as aplicações interativas”,
+  p. 1128 e 1133): “Interactive applications (applications 8-10)” (p. 1128)
+  e, nas Tabelas 2 e 3 (p. 1133), as tarefas 8, 9 e 10 sem diferença
+  significativa nos acertos nem no tempo.
+- Lido em: =acervo/salvaneschi2017.pdf=, p. 4 e 9 do PDF (p. 1128 e 1133).
+- Observação: a ressalva já estava na introdução e faltava nos trabalhos
+  relacionados, que traziam só os números a favor da PR.
+- Conferido: 2026-11-03, pela entrada da introdução.
 
 * [[file:../intro.org::No navegador, as sub-rotinas desse][intro: No navegador, as sub-rotinas desse]], p. 1125 (os /callbacks/ no /Observer Pattern/)
 - Frase: “Os /callbacks/, também chamados de /listeners/ ou /event
