@@ -1,8 +1,8 @@
 #+title: meta2026e: Meta Platforms (2026), React Compiler: Introduction
 #+startup: overview
 
-* [[file:../modelos.org::Reexecutar o componente tem custo][modelos: Reexecutar o componente tem custo]], sem página
-- Frase: “Sem o compilador, a memoização se escreve com =memo=, =useMemo= e
+* [[file:../comparacao.org::Sem o React Compiler, a memoização][comparacao: Sem o React Compiler, a memoização]], sem página
+- Frase: “Sem o React Compiler, a memoização se escreve com =memo=, =useMemo= e
   =useCallback=, e a documentação do React chama essa escrita de
   trabalhosa e fácil de errar (Meta Platforms, 2026e).”
 - Trecho: “sometimes you need to manually memoize components and values to
@@ -11,7 +11,9 @@
   Compiler do?”); a seção “Before React Compiler” mostra o exemplo com
   =memo=, =useMemo= e =useCallback=.
 - Lido em: =acervo/paginas-web/meta2026e-react-compiler.html=.
-- Observação: documentação, literatura cinzenta; ilustra ao lado de Lee et
-  al. (2025) e Khalili et al. (2026). A página diz que o compilador
-  funciona com o React 17, 18 e 19.
+- Observação: documentação, literatura cinzenta; só ilustra. Saiu de
+  modelos.org, seção “Programação reativa”, em 2026-11-03 e está
+  estacionada no delineamento, à espera de um parágrafo com a listagem de
+  uma interface. A página diz que o compilador funciona com o React 17,
+  18 e 19.
 - Conferido: 2026-11-03.

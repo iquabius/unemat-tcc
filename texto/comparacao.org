@@ -110,6 +110,12 @@
   =useState= devolve, e não por atribuição a uma variável, e o componente
   devolve o botão com o valor novo [[cite:lee2025][p. 289:2 e 289:4]].
 
+  # Estacionada: integrar a um parágrafo com a listagem de uma interface.
+  Sem o React Compiler, a memoização se escreve com =memo=, =useMemo= e
+  =useCallback=, e a documentação do React chama essa escrita de trabalhosa
+  e fácil de errar [[cite:meta2026e]].
+  @@latex:\notamudou{\textbf{Provisória}: vai para junto da listagem de uma interface.}@@
+
   O passo do Web Component ao React muda a propagação, de manual a
   re-renderização, e deixa a orquestração por atribuição nos dois.
   O nome de cada modo diz como a alteração do estado chega à tela, e não

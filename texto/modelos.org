@@ -428,9 +428,6 @@ const formatados = precos
   necessidade por memoização, sem que o programador a escreva
   [[cite:lee2025][p. 289:24]], o que reduziu muito a necessidade de
   escrevê-la à mão [[cite:wunder2026][p. 1:10]].
-  Sem o compilador, a memoização se escreve com =memo=, =useMemo= e
-  =useCallback=, e a documentação do React chama essa escrita de trabalhosa
-  e fácil de errar [[cite:meta2026e]].
   O compilador não busca eliminar toda computação desnecessária, e
   aproveitá-lo por inteiro exige o React 19 [[cite:khalili2026][p. 2260]].
 
