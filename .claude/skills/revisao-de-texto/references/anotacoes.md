@@ -2,11 +2,13 @@
 
 As notas para o orientador usam o todonotes, em três comandos do
 `latex/tcc.tex` que dizem a função de cada nota pela cor, com o realce do
-soul na frase a que uma pergunta se refere e uma lista de assuntos antes da
-introdução. Escolha do autor em 2026-10-09, depois de mapear e testar as
-formas abaixo na classe do TCC (pdflatex: a classe carrega `inputenc` e
-`pslatex`). A regra curta está no `AGENTS.md` ("Texto"); aqui ficam o
-mapa, os testes e o que conferir no PDF.
+soul na frase a que uma pergunta se refere e a página "Assuntos", que abre
+o PDF antes da capa. Escolha do autor em 2026-10-09, depois de mapear e
+testar as formas abaixo na classe do TCC (pdflatex: a classe carrega
+`inputenc` e `pslatex`); a página passou para antes da capa, com a
+legenda das cores, em 2026-11-03 (be02ecc2). A regra curta está no
+`AGENTS.md` ("Texto"); aqui ficam o mapa, os testes e o que conferir no
+PDF.
 
 ## O esquema
 
@@ -14,14 +16,22 @@ mapa, os testes e o que conferir no PDF.
 |---|---|---|
 | `\notamudou[opções]{texto}` | azul (`CFE2F3`) | o que mudou desde o projeto de 2017 |
 | `\notapergunta[opções]{texto}` | laranja (`FCE5CD`) | a decisão pedida ao orientador |
-| `\notalegenda{texto}` | cinza (`EEEEEE`), no corpo | o que cada cor quer dizer, no topo da seção |
 | `\notaproxima[opções]{texto}` | não sai no PDF (`[disable]`) | nota de uma reunião seguinte, guardada no `.org` |
 | `\realce{trecho}` | laranja | a frase de que uma pergunta trata |
-| `\listoftodos[Assuntos]` | quadrado da cor de cada nota | índice dos assuntos, com link para a nota |
+| página "Assuntos" (`\@starttoc{tdo}`) | quadrado da cor de cada nota | legenda das cores e índice dos assuntos, com link para a nota |
 
 - No `.org`: `@@latex:\notapergunta{...}@@` na margem, junto da frase;
   `@@latex:\notapergunta[inline]{...}@@` no corpo, só para a nota longa;
   `#+LATEX: \notamudou[inline]{...}` em linha própria também sobrevive.
+- A página "Assuntos" fica no `latex/tcc.tex`, antes da `\capa`, e no
+  PDF do diff logo depois do resumo da versão. Um parágrafo diz que as
+  notas são para o orientador e saem da versão entregue, que as azuis
+  são todas do assunto 1 e como fica o trecho realçado; uma nota azul e
+  uma laranja em `[inline]` servem de amostra; embaixo vem a lista. A
+  capa continua na página 1, porque o `titlepage` reinicia o contador.
+  A legenda das cores fica só nessa página: a caixa cinza do
+  `\notalegenda`, que abria a introdução, saiu em be02ecc2, e o comando
+  ficou definido no `latex/tcc.tex` sem uso.
 - Lista de assuntos: o padrão é `nolist`. A primeira nota de cada assunto
   passa `[list,prepend,caption={\textbf{N. Assunto}}]`, com o número e o
   título do assunto nas mensagens ao orientador; o rótulo abre a nota e é
@@ -35,7 +45,8 @@ mapa, os testes e o que conferir no PDF.
 - O PDF não diz data nem "orientação": o rótulo é o assunto, e a legenda
   diz só o que cada cor quer dizer.
 - A versão entregue (`\usepackage[disable]{todonotes}`) tira as notas, a
-  lista e o realce; testado em 2026-10-09.
+  página "Assuntos" e o realce; testado em 2026-10-09 e, com a página
+  antes da capa, em 2026-11-03.
 
 ## O texto da nota: copy e ênfase
 
@@ -93,8 +104,8 @@ nos controles".
   `\soulregister` não resolve, porque passa o argumento pelo soul. Só com
   `\mbox{...}` em volta, que no `.org` pede mais dois trechos LaTeX: prefira
   realçar só a parte da frase sem citação.
-- A lista "Assuntos" tem um item por assunto, cada um com o link para a
-  nota certa.
+- A página "Assuntos" vem antes da capa, e a lista tem um item por
+  assunto, numerado sem pulos, cada um com o link para a nota certa.
 - O parágrafo não abre com o realce. O link de busca da matriz de fontes
   (`texto/fontes/<chave>.org`) casa com as primeiras palavras do
   parágrafo no `.org`, e um `@@latex:\realce{@@` no começo o quebra:

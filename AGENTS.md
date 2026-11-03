@@ -281,8 +281,10 @@ tira ou enfraquece um elo se pergunta antes.
   ou duas frases vai na margem, `@@latex:\notapergunta{...}@@` junto da
   frase ou do parágrafo a que se refere; só a mais longa vai no corpo,
   com `[inline]` (`#+LATEX: ...` em linha própria também sobrevive). A
-  primeira nota de cada assunto entra na lista "Assuntos", antes da
-  introdução, com `[list,prepend,caption={\textbf{N. Assunto}}]`: o
+  página "Assuntos" abre o PDF, antes da capa: diz o que são as notas,
+  mostra uma de cada cor e lista os assuntos, e a legenda das cores fica
+  só nela, e não no texto. A primeira nota de cada assunto entra na
+  lista com `[list,prepend,caption={\textbf{N. Assunto}}]`: o
   número e o título do assunto nas mensagens ao orientador. A pergunta
   sobre uma frase pode realçá-la, `@@latex:\realce{@@trecho@@latex:}@@`,
   só em trecho sem citação nem sigla, que o `\hl` do soul não aceita. O
@@ -293,7 +295,7 @@ tira ou enfraquece um elo se pergunta antes.
   commit nem nome de skill; fonte por autor e ano, sem chave de citação,
   para não entrar nas referências; aspas em `\enquote{...}`, porque o `"`
   cru é atalho do babel e cola na palavra seguinte. A versão entregue
-  desliga as notas, a lista e o realce com
+  desliga as notas, a página "Assuntos" e o realce com
   `\usepackage[disable]{todonotes}` no `latex/tcc.tex`. O mapa das formas
   de anotar está na skill `revisao-de-texto`
   (`references/anotacoes.md`).
