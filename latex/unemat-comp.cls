@@ -305,6 +305,20 @@
     {\begin{longtable}[l]{@{}p{.18\textwidth}p{\glsdescwidth}@{}}}%
     {\end{longtable}\addtocounter{table}{-1}}}% a longtable conta como tabela
 
+% Perguntas de pesquisa (ADR 0046), pelos macros de texto/perguntas.setup:
+% \alvopergunta{p1} marca o enunciado na introdução, uma linha acima dele,
+% para o leitor chegar ao começo da frase; \pergunta{p1}{P1}{enunciado}
+% imprime o rótulo como link ao enunciado, com ele num balão do pdfcomment
+% (botão invisível com /TU). O leitor que não mostra o balão fica com o
+% link. No balão, a sigla do enunciado sai pela forma curta, sem gastar a
+% primeira ocorrência.
+\RequirePackage{pdfcomment}
+\pdfstringdefDisableCommands{%
+  \def\gls#1{\glsentrytext{#1}}\def\glspl#1{\glsentryplural{#1}}}
+\newcommand*{\alvopergunta}[1]{%
+  \raisebox{1.2\baselineskip}[0pt][0pt]{\hypertarget{perg:#1}{}}}
+\newcommand*{\pergunta}[3]{\pdftooltip{\hyperlink{perg:#1}{#2}}{#3}}
+
 % Figures
 % - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 %\ifpdf

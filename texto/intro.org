@@ -1,4 +1,5 @@
 #+EXPORT_FILE_NAME: ../latex/capitulos/intro
+#+SETUPFILE: perguntas.setup
 
 Cada toque num aplicativo de celular, clique num programa de computador ou
 tecla digitada num /site/ gera eventos [[cite:bainomugisha2013][p. 52:1-2]].
@@ -121,10 +122,7 @@ que piora o desempenho e o tempo de resposta da interface
   controles se escrevem [[cites:&narechania2025;&verma2026]].
   A lacuna vale para o que encontrou a revisão bibliográfica descrita no
   Apêndice ref:apend:2.
-  Pergunta-se, então (P1): pelas [[glspl:dc]], como difere a usabilidade da
-  notação do código de interfaces gráficas entre modelos de programação
-  que vão do imperativo ao declarativo na propagação, do estado à tela, e
-  na orquestração, do evento ao estado?
+  {{{alvo(p1)}}}Pergunta-se, então (P1): {{{enun-p1}}}
   @@latex:\notamudou{O projeto perguntava \enquote{Quais os conceitos apropriados para programação de interfaces gráficas?}; \textbf{agora se pergunta como difere a usabilidade da notação}.}@@
 
   [[textcite:kiss2014][p. 103-104]] também propôs, como trabalho
@@ -134,12 +132,8 @@ que piora o desempenho e o tempo de resposta da interface
   melhor logo depois,
   para quem está acostumado com a estrutura antiga
   [[cite:ammerlaan2015][p. 507]].
-  (P1.1) Como muda essa diferença quando o código cresce, com
-  funcionalidades e requisitos de combinação de eventos acrescentados a
-  cada interface, iguais no Web Component e no React?
-  (P1.2) E como ela muda quando o código da segunda rodada se refatora,
-  sem mudar o comportamento, um modo de cada vez, até a orquestração por
-  acumulação e a propagação por combinadores?
+  {{{alvo(p11)}}}(P1.1) {{{enun-p11}}}
+  {{{alvo(p12)}}}(P1.2) {{{enun-p12}}}
   @@latex:\notamudou{\textbf{As duas subperguntas são novas}.}@@
   Conhecer essas diferenças pode ajudar quem programa interfaces a escolher uma tecnologia
   sabendo o que o modelo de programação dela facilita e o que dificulta em
@@ -178,9 +172,9 @@ que piora o desempenho e o tempo de resposta da interface
   texto se declara no Apêndice ref:apend:ia.
 
   A avaliação se faz em três rodadas.
-  A primeira constrói as sete interfaces no núcleo e responde à P1; a
-  segunda as estende e responde à P1.1; a terceira refatora três delas, a
-  Busca, o Login e o Placar ao Vivo, e responde à P1.2.
+  A primeira constrói as sete interfaces no núcleo e responde à {{{p1}}}; a
+  segunda as estende e responde à {{{p11}}}; a terceira refatora três delas, a
+  Busca, o Login e o Placar ao Vivo, e responde à {{{p12}}}.
   Em cada rodada, a avaliação percorre as 14 [[glspl:dc]], e uma
   tabela-síntese reúne o perfil de cada modelo de programação, que também
   se lê por exigência de coordenação.

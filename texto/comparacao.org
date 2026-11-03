@@ -1,5 +1,6 @@
 #+PROPERTY: header-args:js  :exports code
 #+EXPORT_FILE_NAME: ../latex/capitulos/comparacao
+#+SETUPFILE: perguntas.setup
 
 # header-args is needed to use src_js{} for inline source code
 
@@ -319,7 +320,7 @@
 
   A avaliação se faz em três rodadas, cada uma mais estreita que a
   anterior, como as de [[textcite:kiss2014][p. 3]]: a primeira responde à
-  P1, e a segunda e a terceira, à P1.1 e à P1.2.
+  {{{p1}}}, e a segunda e a terceira, à {{{p11}}} e à {{{p12}}}.
   Cada rodada lê um eixo: a primeira, a propagação; a segunda, o
   crescimento do código; a terceira, a orquestração
   (Figura [[ref:fig:interfaces-por-rodada]]).

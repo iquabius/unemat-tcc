@@ -1,0 +1,12 @@
+# Os enunciados da pergunta de pesquisa e das subperguntas (ADR 0046),
+# lidos por #+SETUPFILE em cada .org que cita uma delas. O texto de cada
+# enunciado é o macro enun-*, numa linha só: a introdução o imprime depois
+# do alvo ({{{alvo(p1)}}}), e as menções seguintes ({{{p1}}}) imprimem o
+# rótulo como link ao alvo, com o enunciado no balão.
+#+MACRO: enun-p1 pelas [[glspl:dc]], como difere a usabilidade da notação do código de interfaces gráficas entre modelos de programação que vão do imperativo ao declarativo na propagação, do estado à tela, e na orquestração, do evento ao estado?
+#+MACRO: enun-p11 Como muda essa diferença quando o código cresce, com funcionalidades e requisitos de combinação de eventos acrescentados a cada interface, iguais no Web Component e no React?
+#+MACRO: enun-p12 E como ela muda quando o código da segunda rodada se refatora, sem mudar o comportamento, um modo de cada vez, até a orquestração por acumulação e a propagação por combinadores?
+#+MACRO: alvo @@latex:\alvopergunta{$1}@@
+#+MACRO: p1 @@latex:\pergunta{p1}{P1}{@@{{{enun-p1}}}@@latex:}@@
+#+MACRO: p11 @@latex:\pergunta{p11}{P1.1}{@@{{{enun-p11}}}@@latex:}@@
+#+MACRO: p12 @@latex:\pergunta{p12}{P1.2}{@@{{{enun-p12}}}@@latex:}@@
