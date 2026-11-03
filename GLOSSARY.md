@@ -453,13 +453,14 @@ biblioteca do ecossistema, até 2026-10-30); espelho (o lado do quadrado
 nos esboços de 2026-10-29 e 2026-10-30)
 
 **Entorno**:
-As implementações de tecnologias fora do núcleo, cada uma num passo a
-partir de uma implementação dele, só onde o ponto de partida existe,
-lidas depois da análise para situar nela as células vizinhas: o Lit e o
-Solid na primeira rodada; o Web
-Component com Effection e o Cycle.js na Busca, no Login e no Placar ao
-Vivo (ADR 0042). Na primeira menção de cada seção, "o entorno do
-núcleo"; depois, "o entorno" e "as tecnologias do entorno".
+As tecnologias fora do núcleo, cada uma num passo a partir de uma
+implementação dele, só onde o ponto de partida existe, com as
+implementações lidas depois da análise para situar nela as células
+vizinhas: o Lit e o Solid na primeira rodada; o Web Component com
+Effection e o Cycle.js na Busca, no Login e no Placar ao Vivo (ADR
+0042). O código delas são as implementações do entorno. Na primeira
+menção de cada seção, "o entorno do núcleo"; depois, "o entorno" e "as
+tecnologias do entorno".
 _Avoid_: entorno da cadeia (até 2026-10-30); contraste (o nome até
 2026-10-26: em Kiss, 2014, p. 12, "contrast" é a comparação principal, e
 a palavra diz oposição, e não o papel de situar); comparação (a
