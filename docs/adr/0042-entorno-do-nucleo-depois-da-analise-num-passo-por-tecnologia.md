@@ -53,7 +53,7 @@ decisões do autor em 2026-10-31).
 Cada uma entra no corpo, junto da análise dela, como diff quando ele é
 mais curto que a listagem, senão como a listagem inteira com as linhas
 mudadas realçadas (ADR 0017). O código vai à pasta `entorno/` da
-interface, fora do conjunto analisado (ADR 0025), e passa pelo teste de
+interface, ao lado da `nucleo/` (ADR 0025), e passa pelo teste de
 conformidade e pelas capturas da interface. O Lit, o Solid e o Web
 Component com *signals* param na primeira rodada: não recebem as
 mudanças da segunda, e, a partir do primeiro *delta spec* dela, os

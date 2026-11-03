@@ -12,11 +12,11 @@ Critérios:
 
 - cada pasta da raiz guarda um tipo de material, e o caminho diz qual;
 - o domínio, as cenas, as capturas e o teste de conformidade valem para
-  o conjunto analisado e para o entorno (ADRs 0010 e 0041) e ficam
-  num lugar só;
-- o conjunto analisado e o entorno se apontam por um caminho cada, sem
-  exceções, com o nome que o delineamento lhes dá (`GLOSSARY.md`,
-  Núcleo e Entorno);
+  as implementações do núcleo e para as do entorno (ADRs 0010 e 0041)
+  e ficam num lugar só;
+- as implementações do núcleo e as do entorno se apontam por um
+  caminho cada, sem exceções, com o nome que o delineamento lhes dá
+  (`GLOSSARY.md`, Núcleo e Entorno);
 - o código fica na árvore só quando um comando o percorre ou quando é o
   código autoral, e o que o autor manda guardar continua ao alcance
   dos comandos;
@@ -28,9 +28,9 @@ inclusive, compilada com `latexmk -cd latex/tcc.tex`, porque o
 `latexdiff --flatten` resolve os `\input` pelo diretório do arquivo
 principal; `interfaces-graficas/` com o código e uma pasta por
 interface, que guarda o que vale para todas as tecnologias dela e três
-irmãs com uma subpasta por tecnologia, `nucleo/`, o conjunto
-analisado, `entorno/` (o nome é de 2026-10-26) e `fora/`, com o código
-que saiu da análise e do entorno e que o autor mandou guardar, o Web
+irmãs com uma subpasta por tecnologia, `nucleo/`, com as
+implementações do núcleo, `entorno/` (o nome é de 2026-10-26) e
+`fora/`, com o código que saiu da análise e do entorno e que o autor mandou guardar, o Web
 Component com *signals* (ADR 0042), testado e capturado como os outros
 (decisões do autor em 2026-10-31, para `nucleo/` e para `fora/`). O
 código autoral fica congelado em `interfaces-graficas/autorais/`, e o
@@ -43,8 +43,8 @@ raiz e o código em `casos/`, e a `v0.10`, com o código em
 
 Em vez de: `implementacoes/<interface>/<tecnologia>/`, a decisão de
 2026-10-14; o nome diz o que a pasta guarda, mas o entorno ficaria ao
-lado das tecnologias analisadas, e o conjunto analisado só se diria por
-exclusão (falha o terceiro critério).
+lado das tecnologias analisadas, e as implementações do núcleo só se
+diriam por exclusão (falha o terceiro critério).
 Em vez de: `benchmark-de-notacao/interfaces-graficas/`, com
 `analisadas/<interface>/` e `de-contraste/<interface>/` (o entorno,
 com o nome de então) separadas no topo (proposta do autor em
@@ -55,9 +55,8 @@ Em vez de: o código que sai da análise congelado em `fora-da-analise/`
 (decisão de 2026-10-13); seria lido sem o git, mas eram 640 arquivos
 que nenhum comando percorre, renomeados a cada mudança de estrutura
 (falha o quarto).
-Em vez de: `analisadas/`, o nome de 2026-10-25 a 2026-10-31, pelo
-conjunto analisado; diz o que a análise lê, mas não o nome que o
-delineamento dá a esse grupo, o núcleo, de que o entorno é o entorno
+Em vez de: `analisadas/`, o nome de 2026-10-25 a 2026-10-31; diz o que
+a análise lê, mas não o nome que o delineamento dá a esse grupo, o núcleo, de que o entorno é o entorno
 (falha o terceiro).
 Em vez de: o Web Component com *signals* fora da árvore, por `git rm`,
 como o resto do que sai da análise (a regra de 2026-10-25); a árvore
@@ -75,5 +74,5 @@ estruturas de pastas do LaTeX enquanto houver tag antiga a compilar.
 
 Fontes: `latexdiff --flatten` e `latexmk -cd` testados no host em
 2026-10-05 (latexmk 4.87); `GLOSSARY.md`, verbetes *Benchmark* de
-notação, Conjunto analisado, Entorno e Código autoral; tarefa
+notação, Núcleo, Entorno e Código autoral; tarefa
 tcc-qteq.

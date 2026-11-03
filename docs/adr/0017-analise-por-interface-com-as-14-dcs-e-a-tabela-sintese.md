@@ -17,8 +17,8 @@ Critérios:
 - a posição de cada modelo de programação em cada DC reunida num lugar;
 - a repetição entre rodadas e DCs sai na revisão da análise.
 
-A análise é por interface, com as 14 DCs e a tabela-síntese. O conjunto
-analisado é o todo, as 14 implementações da primeira rodada no núcleo
+A análise é por interface, com as 14 DCs e a tabela-síntese. As
+implementações do núcleo entram todas, as 14 da primeira rodada
 (ADR 0013), sem implementação a escolher. O capítulo da comparação
 (`texto/comparacao.org`) tem uma seção por interface, como o capítulo 3 de
 Kiss (2014, p. 17-55), com a especificação curta, as cenas, a captura
