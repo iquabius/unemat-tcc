@@ -49,6 +49,15 @@ notações); sintaxe (a notação
 inclui a estrutura que a forma deixa à vista); "notação de interface
 gráfica" (é do código, não da tela)
 
+**Sinal escrito**:
+O que se lê no código-fonte de uma implementação, como uma palavra, um
+operador ou uma chamada, e em que aparece uma diferença entre duas
+notações. A análise atribui cada diferença a uma DC pelo sinal escrito e
+diz se ele está na coordenação, na montagem da tela ou na ligação entre
+as duas (ADR 0021).
+_Avoid_: sinal para o *signal* do Solid e do Web Component com *signals*
+(a abstração); impressão de leitura sem o trecho que a mostra
+
 **Montagem da tela**:
 A parte da notação que escreve quais elementos a tela tem, em que
 hierarquia e com que textos: HTML num texto, com `createElement` nas
@@ -630,8 +639,23 @@ Sistema formal que define uma linguagem e como uma máquina abstrata
 executa as sentenças dela (Van Roy e Haridi, 2004). É o mesmo nas
 tecnologias web, todas em TypeScript, e os modelos de programação se
 constroem sobre ele.
+Não é o modelo de programação: o modelo de computação diz como a
+linguagem executa, e o de programação, como o programador coordena nela
+evento, estado e tela; as tecnologias comparadas mudam o segundo sobre o
+mesmo primeiro.
 _Avoid_: "modelo" sozinho; modelo de computação para o mecanismo de uma
 tecnologia, como a re-renderização (é parte do modelo de programação)
+
+**Modelo de componente**:
+A forma com que uma tecnologia define um componente da tela: no Web
+Component, uma classe que estende `HTMLElement`, com os métodos que o
+navegador chama ao pôr e tirar o elemento da tela; no React, uma função
+que recebe as propriedades e devolve a tela. Muda no passo do Web
+Component ao React junto com a propagação, e a análise separa as duas
+mudanças pelo sinal escrito.
+_Avoid_: modelo de programação para o modelo de componente (o Lit e o
+Web Component usam classes em modelos de programação diferentes);
+"modelo" sozinho; arquitetura de componentes
 
 **PF, PR, PFR**:
 Programação funcional, reativa e funcional reativa, os paradigmas do
