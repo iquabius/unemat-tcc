@@ -378,6 +378,17 @@ const formatados = precos
   Este trabalho não classifica os modos por essa execução, e sim pelo que o
   código escreve.
 
+  Deixar a ordem a cargo da execução tem custo para quem programa.
+  Nas entrevistas com 13 desenvolvedores iOS que usam o RxSwift, uma
+  biblioteca de [[gls:pr]], o comportamento implícito aparece entre os
+  desafios, e um dos entrevistados diz que as coisas pareciam feitas por
+  mágica; outro diz que, na parte reativa, já não controla quando as
+  coisas são executadas [[cite:farias2024][p. 612]].
+  Ao percorrer o código passo a passo, o depurador comum salta do ponto que
+  altera um valor para dentro da biblioteca de [[gls:pr]], que recalcula os
+  dependentes, e mostra os detalhes internos dela em vez das dependências
+  entre os dados [[cite:ramson2024][p. 2]].
+
   Nas bibliotecas de [[gls:pr]] para linguagens de uso geral, as duas
   abstrações aparecem como /signals/ e fluxos de eventos.
   O /signal/ é um conceito de linguagem para escrever, de forma declarativa,

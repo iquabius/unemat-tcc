@@ -18,3 +18,15 @@
   error-prone, albeit easier to debug, imperative implementation.” (p. 2)
 - Lido em: =acervo/artigos/ramson2024.pdf=, p. 2.
 - Conferido: 2026-11-03.
+* [[file:../modelos.org::Deixar a ordem a cargo da execução][modelos: Deixar a ordem a cargo da execução]], p. 2 (o depurador comum)
+- Frase: “Ao percorrer o código passo a passo, o depurador comum salta do
+  ponto que altera um valor para dentro da biblioteca de PR, que recalcula
+  os dependentes, e mostra os detalhes internos dela em vez das
+  dependências entre os dados (Ramson et al., 2024, p. 2).”
+- Trecho: “Debugging this behavior by stepping through the code with a
+  symbolic debugger would cause it to jump from a location where the array
+  is changed into the implementation of the reactive system which
+  internally recomputes the sum. A symbolic debugger involuntarily reveals
+  implementation details at run-time.” (p. 2)
+- Lido em: =acervo/artigos/ramson2024.pdf=, p. 2.
+- Conferido: 2026-11-03.

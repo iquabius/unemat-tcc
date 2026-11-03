@@ -369,6 +369,17 @@ linguagens que combinam os dois \cite[p. 52:6-52:7]{bainomugisha2013}.
 Este trabalho não classifica os modos por essa execução, e sim pelo que o
 código escreve.
 
+Deixar a ordem a cargo da execução tem custo para quem programa.
+Nas entrevistas com 13 desenvolvedores iOS que usam o RxSwift, uma
+biblioteca de \gls{pr}, o comportamento implícito aparece entre os
+desafios, e um dos entrevistados diz que as coisas pareciam feitas por
+mágica; outro diz que, na parte reativa, já não controla quando as
+coisas são executadas \cite[p. 612]{farias2024}.
+Ao percorrer o código passo a passo, o depurador comum salta do ponto que
+altera um valor para dentro da biblioteca de \gls{pr}, que recalcula os
+dependentes, e mostra os detalhes internos dela em vez das dependências
+entre os dados \cite[p. 2]{ramson2024}.
+
 Nas bibliotecas de \gls{pr} para linguagens de uso geral, as duas
 abstrações aparecem como \emph{signals} e fluxos de eventos.
 O \emph{signal} é um conceito de linguagem para escrever, de forma declarativa,

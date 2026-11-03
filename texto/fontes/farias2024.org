@@ -17,3 +17,19 @@
 - Observação: os autores dizem que a amostra é limitada e que os
   resultados não se generalizam (p. 613-614).
 - Conferido: 2026-11-03.
+* [[file:../modelos.org::Deixar a ordem a cargo da execução][modelos: Deixar a ordem a cargo da execução]], p. 612
+- Frase: “Nas entrevistas com 13 desenvolvedores iOS que usam o RxSwift,
+  uma biblioteca de PR, o comportamento implícito aparece entre os
+  desafios, e um dos entrevistados diz que as coisas pareciam feitas por
+  mágica; outro diz que, na parte reativa, já não controla quando as
+  coisas são executadas (Farias; Zimmerle; Gama, 2024, p. 612).”
+- Trecho: “This characteristic, although convenient, was identified as a
+  challenge manifested in "Things seemed to be done by magic, I didn’t
+  understand well" (P2)” (p. 612); na Tabela 2, “When you start using this
+  type of framework, looking at the reactive part, you no longer have
+  control over when things will be executed" (P9)” (p. 612)
+- Lido em: =acervo/farias2024.pdf=, p. 4 do PDF (p. 612).
+- Observação: a Tabela 2 traz as falas traduzidas do português pelos
+  autores (“translated from PT-BR”); a de P9 está na categoria
+  “Concurrency”.
+- Conferido: 2026-11-03.
