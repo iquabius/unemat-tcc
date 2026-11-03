@@ -317,12 +317,16 @@ pergunta antes.
 - "o quê" e "o como" vão sempre entre aspas, no texto e nos docs:
   `"o quê" contra "o como"`, nunca `o quê contra o como`. O declarativo
   diz "o quê", o resultado e as relações entre as partes; o imperativo
-  diz "o como", os passos em ordem. Blackheath e Jones (2016, p. 17-18)
-  ilustram com a lasanha: a receita que manda aquecer o óleo e fritar a
-  cebola é a definição operacional, "o como"; dizer que a lasanha são
-  camadas de massa, molho à bolonhesa e molho de queijo, assadas por 45
-  minutos, é a definição conceitual, "o quê", com as dependências
-  escritas e a ordem derivada delas.
+  diz "o como", os passos em ordem. Hudak (1989, p. 361) distingue as
+  duas pelo estado: a linguagem imperativa tem um estado implícito que
+  os comandos alteram, e por isso costuma fixar a ordem em que eles se
+  executam; a declarativa não tem estado implícito, e o programa se
+  escreve com expressões. Para ele, dizer "o quê" em vez de "o como" é
+  questão de grau. A soma `var3 = var1 + var2` de Bainomugisha et al. (2013,
+  p. 52:3) mostra a diferença: no imperativo, `var3` guarda a soma dos
+  valores de quando a linha correu, até o programador escrever de novo
+  a atribuição; na PR, `var3` se recalcula sempre que `var1` ou `var2`
+  se alteram.
 - A tecnologia é sujeito só do que ela faz em tempo de execução: "o
   React reexecuta o componente", "o Solid atualiza só os trechos", "o
   Compose chama de novo as funções da tela". O que se escreve no código
