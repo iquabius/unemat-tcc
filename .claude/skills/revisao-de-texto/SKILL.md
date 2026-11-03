@@ -394,8 +394,35 @@ Na passada de corte, os movimentos se aplicam de uma vez (passo 5), e a
 cadeia inteira se relê antes do primeiro commit (passo 6), feita e
 mostrada ao autor, com o que ela achou corrigido ou decidido. Depois
 sai um commit por movimento, com a costura dele. Cada commit se monta
-do HEAD com os hunks do movimento, por índice temporário (`git apply
---cached`), com o `.tex` exportado daquele ponto.
+do HEAD com os hunks do movimento, por índice temporário, com o `.tex`
+exportado daquele ponto, pelo `bin/dividir-texto.py`, que não toca a
+árvore do autor. O `listar` dá um id por trecho de `texto/` (o
+parágrafo, a entrada de `texto/fontes/` ou do `refs.bib`), que em geral
+vale até o último grupo, e o `montar` recusa o id que sumiu; cada grupo
+sai num comando só, logo depois do aprovo dele:
+
+```bash
+bin/dividir-texto.py listar
+idx=$(bin/dividir-texto.py montar <id>,<id>) &&
+    GIT_INDEX_FILE=$idx git commit -F tmp/scripts/<mensagem>.txt &&
+    bin/dividir-texto.py sincronizar
+```
+
+O `montar` faz a exportação do passo 3 a partir do `.org` do grupo; a
+compilação do passo 4 é a da árvore inteira, e os passos 1, 2 e 5 valem
+para cada grupo. O commit por índice temporário não nomeia os arquivos
+(`-- <arquivos>`, passo 5), que levaria os da árvore inteiros: o índice
+já tem só o grupo. A conferência de logo antes do commit (`AGENTS.md`,
+"Commits") é o stderr do `montar`, que diz os ids aplicados em cada
+arquivo: o conteúdo sai do HEAD e dos trechos, e não da árvore, e o que
+mudou nela depois não entra. O `sincronizar` confere que o commit partiu
+do HEAD do `montar`, leva ao índice do checkout o que o commit gravou e
+avisa do arquivo cujo índice guarda a versão do autor. A compilação da
+árvore inteira não vê o commit de cada grupo: a entrada nova do
+`refs.bib` e a de `texto/fontes/` vão no grupo da primeira frase que
+as cita, para nenhum commit citar uma chave que ainda não existe. As
+tarefas não vão nos commits dos grupos: seguem no commit próprio do
+fim, com o comando da seção "Tarefas" do `AGENTS.md`.
 
 1. `refs.bib`, se ganhou entrada: o `peso` na primeira linha, proposto ao
    autor (`AGENTS.md`, seção "Texto"); `%`, `#` e `&` escapados fora de
