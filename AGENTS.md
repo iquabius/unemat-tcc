@@ -277,7 +277,9 @@ tira ou enfraquece um elo se pergunta antes.
   próxima exportação, num comando do `latex/tcc.tex` por função:
   `\notamudou` (azul), o que mudou desde o projeto de 2017;
   `\notapergunta` (laranja), a decisão pedida; `\notaproxima`, a nota de
-  uma reunião seguinte, que fica no `.org` e não sai no PDF. Nota de uma
+  uma reunião seguinte, que fica no `.org` e não sai no PDF; nunca o
+  `\todo` cru, que sai no laranja padrão do todonotes, fora do
+  esquema. Nota de uma
   ou duas frases vai na margem, `@@latex:\notapergunta{...}@@` junto da
   frase ou do parágrafo a que se refere; só a mais longa vai no corpo,
   com `[inline]` (`#+LATEX: ...` em linha própria também sobrevive). A

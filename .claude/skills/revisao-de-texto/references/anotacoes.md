@@ -23,6 +23,10 @@ PDF.
 - No `.org`: `@@latex:\notapergunta{...}@@` na margem, junto da frase;
   `@@latex:\notapergunta[inline]{...}@@` no corpo, só para a nota longa;
   `#+LATEX: \notamudou[inline]{...}` em linha própria também sobrevive.
+- Nenhum `\todo` cru no texto: ele sai no laranja padrão do todonotes
+  (`orange`), fora do esquema. A nota que
+  é só do autor, sem lugar no PDF, vai num `\notaproxima` (a da conclusão,
+  em 2dfb7963).
 - A página "Assuntos" fica no `latex/tcc.tex`, antes da `\capa`, e no
   PDF do diff logo depois do resumo da versão. Um parágrafo diz que as
   notas são para o orientador e saem da versão entregue, que as azuis
