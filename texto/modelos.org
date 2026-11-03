@@ -551,6 +551,11 @@ fromEvent(botao, "click")
   conceitualmente, numa prova de conceito em JavaScript, o /async/ e o
   /await/ com os /listeners/, o barramento de eventos, os fluxos
   funcionais e a [[gls:pr]] no tratamento dos eventos de interface.
+  [[textcite:courtney2003][p. 117-118]] comparou a especificação funcional
+  de um tocador de mídia com a mesma interface em Java com Swing, em que os
+  ciclos de realimentação se escondem nas listas de /listeners/.
+  No estilo imperativo, como no Swing, cada tratador de evento precisa
+  trazer o código que atualiza todos os objetos afetados.
 
   [[textcite:salvaneschi2017][p. 1125-1134]] testaram uma afirmação repetida,
   ainda sem evidência empírica suficiente, de que a [[gls:pr]] torna os
