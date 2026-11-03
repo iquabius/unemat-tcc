@@ -301,11 +301,6 @@ def montar(args):
     if capitulos:
         for tex, dados in exportar(capitulos, indice, pasta, args.exportar).items():
             gravar(tex, dados, indice)
-            org = f"texto/{Path(tex).stem}.org"
-            if (Path(org).read_bytes() == git("show", f":{org}", indice=indice)
-                    and Path(tex).exists() and Path(tex).read_bytes() != dados):
-                print(f"{tex}: o exportado difere do da árvore, com o mesmo .org",
-                      file=sys.stderr)
             print(f"{tex}: exportado", file=sys.stderr)
     if git("rev-parse", "HEAD").decode().strip() != base:
         print(f"o HEAD andou durante o montar (era {base[:8]}); monte de novo",
