@@ -59,10 +59,11 @@
 - Conferido: 2026-10-07; de novo em 2026-11-02.
 * [[file:../modelos.org::O JavaScript ganhou alternativas ao][modelos: O JavaScript ganhou alternativas ao callback]], p. 13-14 (os frameworks)
 - Frase: “As abstrações dos /frameworks/ de interface populares têm o mesmo
-  custo de compreensão: o ambiente de execução chama implicitamente as
-  funções que dependem do estado, e essa execução oculta pode tornar
-  difícil acompanhar o fluxo real do programa (Grolaux et al., 2026,
-  p. 13-14).”
+  custo de compreensão, pela execução oculta das funções que dependem do
+  estado (Grolaux et al., 2026, p. 13-14).” Até 2026-11-03, a frase
+  repetia o mecanismo da introdução (“o ambiente de execução chama
+  implicitamente [...] fluxo real do programa”); virou retomada curta
+  por decisão do autor, e o mecanismo fica só na introdução.
 - Trecho: “Upon changing the reactive data, the reactive functions
   affected are called implicitly” (p. 13); “With popular reactive
   frameworks, a reactive function is called implicitly when deemed
@@ -74,7 +75,7 @@
   lados. “/Frameworks/ de interface populares” traduz /popular reactive
   frameworks/ sem o “reativo”, como a introdução. Entrou em 2026-11-02, no
   reencadeamento das /promises/ pedido pelo autor.
-- Conferido: 2026-11-02.
+- Conferido: 2026-11-02; de novo em 2026-11-03.
 * [[file:../modelos.org::O JavaScript ganhou alternativas ao][modelos: O JavaScript ganhou alternativas ao callback]], p. 9 (async e await)
 - Frase: “[...] e as palavras-chave /async/ e /await/, que permitem escrever
   operações assíncronas em estilo sequencial (Grolaux et al., 2026, p. 9).”
