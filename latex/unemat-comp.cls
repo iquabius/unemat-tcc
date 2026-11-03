@@ -201,6 +201,20 @@
   backrefpages = {citado nas páginas},
 }
 
+% No @online, o note sai depois da data, e não antes: no vídeo, a NBR 6023
+% pede "data. 1 vídeo (duração). Publicado pelo canal X. Disponível em",
+% e o driver online do standard.bbx, que o biblatex-abnt herda, imprime o
+% note logo depois do título
+\RequirePackage{xpatch}
+\xpatchbibdriver{online}
+  {\printfield{note}}
+  {}
+  {}{\ClassError{unemat-comp}{patch do driver online falhou (note)}{}}
+\xpatchbibdriver{online}
+  {\usebibmacro{date}}
+  {\usebibmacro{date}\newunit\newblock\printfield{note}}
+  {}{\ClassError{unemat-comp}{patch do driver online falhou (date)}{}}
+
 % O dois-pontos conta como parte do número, para as páginas por artigo
 % (pages = {86:1--86:24}, da PACMPL) ganharem o "p." do \mkpageprefix, que
 % só o põe quando o campo passa no \ifnumerals
