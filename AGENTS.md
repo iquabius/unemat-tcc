@@ -193,7 +193,9 @@ checkout principal, e o HEAD é o texto aprovado (ADR 0023, skill
     `escrita-academica`;
   - o diff ao vivo leva o Evince ao trecho de cada alteração
     (`bin/pagina-no-pdf.py`);
-  - o commit espera o aprovo do autor.
+  - cada commit leva uma decisão do autor ou um grupo do mesmo elo e
+    sai logo depois do aprovo dele (skill `revisao-de-texto`, "Fechar e
+    commitar").
 
 Para simplificar a leitura, o bloco vai antes à passada de corte da
 mesma skill (ADR 0023), sem meta de palavras: `metricas_texto.py
@@ -202,8 +204,9 @@ um rótulo: manter, condensar, mover ou cortar. A frase que ilustra fica
 quando torna concreto um elo, e sai quando só enfeita. O agente aplica de uma vez os
 movimentos que deixam de pé a cadeia do bloco (na introdução, problema,
 justificativa, pergunta, objetivos, método e limitações), com a costura,
-e o autor os revisa no diff; o movimento que tira ou enfraquece um elo se
-pergunta antes.
+e o autor os revisa no diff; o "de uma vez" é da aplicação e da
+releitura, e cada movimento sai num commit próprio. O movimento que
+tira ou enfraquece um elo se pergunta antes.
 
 - Decisão de método, rótulo, recorte ou critério é do autor: perguntar,
   com as alternativas, antes de escrever.
@@ -688,7 +691,8 @@ amend, com o aprovo do autor.
 Antes de cada commit, o agente carrega a skill `mensagem-de-commit` e
 confere o commit pelos critérios do eixo História da `revisao-rigorosa`: uma
 mudança lógica por commit, com mover, renomear ou reformatar num commit
-próprio; nada que um commit seguinte corrija (o que corrige um commit do
+próprio (no texto, uma mudança lógica é uma decisão do autor ou um
+grupo do mesmo elo, e a carona vai num commit próprio); nada que um commit seguinte corrija (o que corrige um commit do
 ramo entra nele: `--amend` no último, `--fixup` nos outros, que o passo
 5 de "Código: ramo, revisão, merge" condensa); a mensagem diz o
 problema, o porquê e como foi conferida, sem descrever o diff; nenhum

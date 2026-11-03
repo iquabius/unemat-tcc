@@ -138,7 +138,8 @@ sobra vai à passada por bloco. As técnicas e as fontes estão em
    ficou, como uma transição nova ou a fusão de dois parágrafos. A
    costura é correção de sentido da porta aberta, com fonte conferida e
    as marcas de texto gerado por IA checadas (`references/marcas-de-ia.md`
-   da `escrita-academica`).
+   da `escrita-academica`). O "de uma vez" é da aplicação: o commit sai
+   por movimento ("Fechar e commitar").
 
    Toda frase que entra ou sai de um parágrafo pede uma releitura antes
    de aplicar:
@@ -369,19 +370,32 @@ perguntas, e então o autor dá o rótulo.
    de sentido. Desfaz o hunk que recusar (passo 1), e o agente tira da
    matriz a entrada da correção desfeita. Pedido de outra versão volta ao
    passo 6; correção dele que vale para o texto todo entra nas
-   preferências do `AGENTS.md`.
+   preferências do `AGENTS.md`. Cada grupo espera o seu aprovo e sai no
+   seu commit ("Fechar e commitar").
 
 ## Fechar e commitar
 
-Na passada de corte, o commit espera a releitura da cadeia inteira do
-passo 6, feita e mostrada ao autor, com o que ela achou corrigido ou
-decidido.
+Todo commit de texto leva uma decisão do autor ou um grupo de
+alterações do mesmo parágrafo ou elo, com a mensagem curta e a própria
+linha `Fontes conferidas:`, na porta aberta, na passada de corte, na
+checagem adversarial e na porta fechada (decisão do autor de
+2026-11-03). A carona (termo do glossário, aspas, `urldate`, peso, ano
+de entrada, página de outra afirmação) vai num commit próprio. Cada
+grupo passa pelos passos abaixo e sai logo depois do aprovo dele, antes
+de o grupo seguinte entrar no `.org`. O commit são dois ou mais quando
+a mensagem precisa de uma lista com itens de elos diferentes, de "Na
+mesma passada" ou de um assunto com dois objetos. As tarefas criadas ou
+anotadas vão num commit próprio, ao fim, com só elas no
+`.beads/issues.jsonl` (passo 5 da checagem). Quem pede texto a outra
+sessão diz essa unidade, e não "um commit por subseção" nem "o que está
+na árvore".
 
-Na checagem adversarial, a passada não sai num commit só: sai num
-commit por grupo de correções, e cada um passa por estes passos, com a
-mensagem curta e a própria linha `Fontes conferidas:`; o
-`.beads/issues.jsonl` fica para um commit próprio, ao fim (passo 5 da
-checagem).
+Na passada de corte, os movimentos se aplicam de uma vez (passo 5), e a
+cadeia inteira se relê antes do primeiro commit (passo 6), feita e
+mostrada ao autor, com o que ela achou corrigido ou decidido. Depois
+sai um commit por movimento, com a costura dele. Cada commit se monta
+do HEAD com os hunks do movimento, por índice temporário (`git apply
+--cached`), com o `.tex` exportado daquele ponto.
 
 1. `refs.bib`, se ganhou entrada: o `peso` na primeira linha, proposto ao
    autor (`AGENTS.md`, seção "Texto"); `%`, `#` e `&` escapados fora de
