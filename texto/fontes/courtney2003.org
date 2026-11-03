@@ -1,21 +1,22 @@
 #+title: courtney2003: Courtney (2003), Functionally Modeled User Interfaces
 #+startup: overview
 
-* [[file:../modelos.org::avaliaram com usuários duas][modelos: avaliaram com usuários duas]], p. 117-118
-- Frase: “Courtney (2003, p. 117-118) comparou a especificação funcional de
+* [[file:../modelos.org::avaliaram com usuários duas][modelos: avaliaram com usuários duas]], p. 11-12
+- Frase: “Courtney (2003, p. 11-12) comparou a especificação funcional de
   um tocador de mídia com a mesma interface em Java com Swing, em que os
   ciclos de realimentação se escondem nas listas de /listeners/. No estilo
   imperativo, como no Swing, cada tratador de evento precisa trazer o
   código que atualiza todos os objetos afetados.”
 - Trecho: “In the Swing implementation, the feedback loops are hidden from
-  the programmer in the listener lists” (p. 117); “every event handler must
+  the programmer in the listener lists” (p. 11); “every event handler must
   include code to update all of the appropriate objects in response to the
-  event” (p. 118); no resumo, o contraste com “a more traditional ‘rapid
+  event” (p. 12); no resumo, o contraste com “a more traditional ‘rapid
   prototype’ implementation using an imperative, object-oriented toolkit
-  (Java/Swing)” (p. 107).
+  (Java/Swing)” (p. 1).
 - Lido em: =acervo/courtney2003.pdf=, p. 11, 12 e 1 do PDF.
-- Observação: a cópia é a do autor, sem a paginação do livro; as 17
-  páginas cobrem as p. 107-123 dos anais, e a página do livro é a do PDF
-  mais 106. O /toolkit/ se chama Fruit, “Functional Reactive User
-  Interface Toolkit”, e a frase não usa o nome.
-- Conferido: 2026-11-02.
+- Observação: as páginas são as posições no PDF da cópia do autor, de 17
+  páginas sem número impresso, e não as dos anais (p. 107-123), que não
+  se conferiram numa cópia da Springer.
+  O /toolkit/ se chama Fruit, “Functional Reactive User Interface
+  Toolkit”, e a frase não usa o nome.
+- Conferido: 2026-11-03.
