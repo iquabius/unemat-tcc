@@ -94,6 +94,8 @@
 \def\titulo#1{\def\@titulo{#1}}                 \titulo{}
 \def\subtitulo#1{\def\@subtitulo{#1}}           \subtitulo{}
 \def\larguradotitulo#1{\def\@larguradotitulo{#1}} \larguradotitulo{\textwidth}
+\def\tamanhodotitulo#1#2{\def\@tamanhodotitulo{\fontsize{#1}{#2}\selectfont}}
+\def\@tamanhodotitulo{}
 \def\autor#1{\def\@autor{#1}}                   \autor{}
 \def\autorR#1{\def\@autorR{#1}}                 \autorR{}
 \def\orientador#1{\def\@orientador{#1}}         \orientador{}
@@ -575,8 +577,9 @@
 \newcommand{\margem}[1]{\hspace{0.5cm}\begin{minipage}[top]{13.0cm}#1\end{minipage}}
 \newcommand{\textoC}[2]{\begin{center}\linespread{#1}#2\end{center}}
 % O título, centrado numa medida de \larguradotitulo, para escolher onde ele
-% quebra sem mexer no subtítulo, que segue na largura do texto.
-\newcommand{\textoT}[1]{\begin{center}%
+% quebra sem mexer no subtítulo, que segue na largura do texto; em
+% \tamanhodotitulo, quando o documento o dá, e no corpo do texto, senão.
+\newcommand{\textoT}[1]{\begin{center}\@tamanhodotitulo%
  \leftskip=\dimexpr(\textwidth-\@larguradotitulo)/2\relax plus 1fil%
  \rightskip=\leftskip#1\end{center}}
 \newcommand{\textoF}[1]{\begin{minipage}[top]{12.0cm}#1\end{minipage}}
