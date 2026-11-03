@@ -433,7 +433,10 @@ fromEvent(botao, "click")
   \end{listing}
   #+END_EXPORT
 
-* Dimensões Cognitivas
+* Dimensões Cognitivas de Notações
+  :PROPERTIES:
+  :CUSTOM_ID: sec:dcs
+  :END:
 
   As [[glspl:dc]], propostas por [[textcite:green1989][p. 443]], tratam as
   linguagens de programação como estruturas de informação, ou notações, e
