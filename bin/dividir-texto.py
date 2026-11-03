@@ -226,6 +226,11 @@ def gravar(caminho, conteudo, indice):
     git("update-index", "--add", "--cacheinfo", f"{modo},{sha},{caminho}", indice=indice)
 
 
+def pasta_de_trabalho():
+    """<git-dir>/dividir-texto/, onde o montar grava a base que o sincronizar lê."""
+    return Path(git("rev-parse", "--absolute-git-dir").decode().strip(), "dividir-texto")
+
+
 def tex_do_capitulo(caminho):
     """O .tex de latex/capitulos/ do capítulo, ou None se o caminho não é um."""
     if re.fullmatch(r"texto/[^/]+\.org", caminho):
@@ -276,7 +281,7 @@ def montar(args):
         raise Erro(f"id que não está no diff: {', '.join(faltam)} (rode o listar de novo)")
     marcados = {id(por_id[i]) for i in ids}
     escolhidos = [t for t in trechos if id(t) in marcados]
-    pasta = Path(git("rev-parse", "--absolute-git-dir").decode().strip(), "dividir-texto")
+    pasta = pasta_de_trabalho()
     pasta.mkdir(exist_ok=True)
     indice = pasta / "indice"
     indice.unlink(missing_ok=True)
@@ -317,7 +322,7 @@ def montar(args):
 
 
 def sincronizar(args):
-    pasta = Path(git("rev-parse", "--absolute-git-dir").decode().strip(), "dividir-texto")
+    pasta = pasta_de_trabalho()
     try:
         base = (pasta / "base").read_text().strip()
     except FileNotFoundError:
