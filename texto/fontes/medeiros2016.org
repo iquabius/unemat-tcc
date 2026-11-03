@@ -1,0 +1,16 @@
+#+title: medeiros2016: Medeiros (2016), Dynamics of Change
+#+startup: overview
+
+* [[file:../modelos.org::Nas linguagens imperativas, o estado é][modelos: Nas linguagens imperativas, o estado é]], p. 43 (o carrinho e a fatura)
+- Frase: “Numa loja, o código do carrinho que trata o produto novo é também
+  o que manda a fatura atualizar os próprios dados (Medeiros, 2016, p. 43).”
+- Trecho: “Code in the Cart that handles the addition of a new product is
+  typically responsible for triggering the Invoice to update its invoicing
+  data” (p. 43).
+- Lido em: =acervo/medeiros2016.pdf=, p. 2 do PDF.
+- Observação: artigo da seção “practice” da CACM, sem revisão por pares
+  acadêmica; ilustra a afirmação de Bainomugisha et al. (2013), que a
+  sustenta. Medeiros chama esse padrão de passivo e o oposto, em que a
+  fatura escuta o evento do carrinho, de reativo; o texto não usa a
+  palavra, que pede fonte revisada.
+- Conferido: 2026-11-02.

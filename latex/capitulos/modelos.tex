@@ -138,6 +138,8 @@ de estado, ele precisa escrever a atualização de tudo o que depende do
 valor alterado, e esse código é complexo e propenso a erros, como o que
 muda o estado na hora errada ou na ordem errada
 \cite[p. 52:2]{bainomugisha2013}.
+Numa loja, o código do carrinho que trata o produto novo é também o que
+manda a fatura atualizar os próprios dados \cite[p. 43]{medeiros2016}.
 Na literatura, esse problema de gerenciar os \emph{callbacks} ficou conhecido
 como \emph{Callback Hell} \cite[p. 52:2]{bainomugisha2013}.
 Para \textcite[p. 929]{edwards2009}, boa parte da sequência que o
@@ -171,6 +173,9 @@ Em cada eixo, o modo imperativo deixa à vista os passos, e o declarativo,
 a relação.
 Na propagação, a manual mostra os passos que atualizam a tela, e as
 declarativas, como a tela depende do estado.
+No jQuery, o código chama \texttt{addClass} e \texttt{removeClass}, o caminho até a
+tela; no React, diz qual classe o elemento deve ter, o destino
+\cite{abramov2019}.
 Na orquestração, a atribuição e a sequencial mostram os passos que alteram o estado, e a
 mensagem e a acumulação, o estado seguinte como função do evento.
 

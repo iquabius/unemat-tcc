@@ -143,6 +143,8 @@ trabalhos relacionados.
   valor alterado, e esse código é complexo e propenso a erros, como o que
   muda o estado na hora errada ou na ordem errada
   [[cite:bainomugisha2013][p. 52:2]].
+  Numa loja, o código do carrinho que trata o produto novo é também o que
+  manda a fatura atualizar os próprios dados [[cite:medeiros2016][p. 43]].
   Na literatura, esse problema de gerenciar os /callbacks/ ficou conhecido
   como /Callback Hell/ [[cite:bainomugisha2013][p. 52:2]].
   Para [[textcite:edwards2009][p. 929]], boa parte da sequência que o
@@ -176,6 +178,9 @@ trabalhos relacionados.
   a relação.
   Na propagação, a manual mostra os passos que atualizam a tela, e as
   declarativas, como a tela depende do estado.
+  No jQuery, o código chama =addClass= e =removeClass=, o caminho até a
+  tela; no React, diz qual classe o elemento deve ter, o destino
+  cite:abramov2019.
   Na orquestração, a atribuição e a sequencial mostram os passos que alteram o estado, e a
   mensagem e a acumulação, o estado seguinte como função do evento.
 
