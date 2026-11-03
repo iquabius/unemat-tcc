@@ -26,7 +26,7 @@
   tecnologias”, conferida ali em 2026-10-31.
 - Conferido: 2026-11-01.
 
-* [[file:../intro.org::Nas tecnologias que este trabalho compara][intro: Nas tecnologias que este trabalho compara]], p. 289:1 e 289:2 (as declarativas)
+* [[file:../intro.org::As sete interfaces são implementadas na web][intro: As sete interfaces são implementadas na web]], p. 289:1 e 289:2 (as declarativas)
 - Frase: “Nas declarativas, por re-renderização, granular e por
   combinadores, ele descreve a tela em função do estado, e o ambiente de
   execução a mantém atualizada (Lee; Ahn; Yi, 2025, p. 289:1 e 289:2).”

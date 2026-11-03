@@ -90,20 +90,11 @@ que piora o desempenho e o tempo de resposta da interface
   descreve por dois eixos, que respondem aos dois da coordenação: a
   /orquestração/, como o código leva o evento ao estado, e a /propagação/,
   como leva o estado à tela.
-  Em cada eixo, o modo de escrever vai do imperativo ao declarativo
-  (Figura [[ref:fig:grade-do-nucleo]]).
-  Na propagação /manual/, a imperativa, o programador escreve, nos
-  /callbacks/, a alteração do estado e a atualização da tela
-  [[cites:&disch2025 p. 93;&oney2012 p. 229]].
-  Nas declarativas, /por re-renderização/, /granular/ e /por combinadores/,
-  ele descreve a tela em função do estado, e o ambiente de execução a
-  mantém atualizada [[cite:lee2025][p. 289:1 e 289:2]].
-  Na orquestração, os modos /por atribuição/ e /sequencial/ são
-  imperativos, e os modos /por mensagem/ e /por acumulação/, em que o
-  estado seguinte se define em função do evento, são declarativos.
+  Em cada eixo, o modo de escrever vai do imperativo ao declarativo.
   O modelo de programação é a combinação de um modo de cada eixo: o Web
   Component sem biblioteca é imperativo nos dois, e o React com RxJS, com
-  os derivados escritos com operadores, é declarativo nos dois.
+  os derivados escritos com operadores, é declarativo nos dois, por
+  acumulação na orquestração e por combinadores na propagação.
 
   Para discutir o quanto uma notação facilita a compreensão e a
   manutenção, há as [[glspl:dc]], propostas por textcite:green1989.
@@ -162,9 +153,19 @@ que piora o desempenho e o tempo de resposta da interface
   combinação de eventos pesam na Busca com Sugestões, no Login com
   Quarentena e no Placar ao Vivo, e as de gerenciamento de estado, na
   Reserva de Passagem, na Planilha e no Desenhador de Círculos.
+
   As sete interfaces são implementadas na web por duas tecnologias, o
   núcleo, em passos que mudam um modo de um eixo de cada vez
   (Figura [[ref:fig:grade-do-nucleo]]).
+  Na propagação /manual/, a imperativa, o programador escreve, nos
+  /callbacks/, a alteração do estado e a atualização da tela
+  [[cites:&disch2025 p. 93;&oney2012 p. 229]].
+  Nas declarativas, /por re-renderização/, /granular/ e /por combinadores/,
+  ele descreve a tela em função do estado, e o ambiente de execução a
+  mantém atualizada [[cite:lee2025][p. 289:1 e 289:2]].
+  Na orquestração, os modos /por atribuição/ e /sequencial/ são
+  imperativos, e os modos /por mensagem/ e /por acumulação/, em que o
+  estado seguinte se define em função do evento, são declarativos.
   O núcleo parte do Web Component.
   O passo ao React muda a propagação, de manual a re-renderização, com a
   orquestração por atribuição nos dois.
