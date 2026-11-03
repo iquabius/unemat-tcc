@@ -64,3 +64,36 @@
   veio da introdução no corte de outubro de 2026; a frase mudou em
   2026-10-14 (“juízo” saiu, GLOSSARY.md, Avaliação).
 - Conferido: 2026-10-14.
+* [[file:../modelos.org::As \[\[glspl:dc\]\], propostas por][modelos: As DCs, propostas por]], p. 1508 (as DCs na usabilidade de APIs)
+- Frase: “Na usabilidade de APIs, as DCs são um método corrente, mas o
+  conjunto original é tido como complexo, caro e voltado a quem projeta,
+  e por isso surgiram versões centradas em quem programa (Zimmerle; Gama,
+  2025, p. 1508).”
+- Trecho: “A very popular method in the area instead is the use of the
+  Cognitive Dimensions of Notations (CDN) framework”; “the original
+  dimensions and their applicability are often considered complex [...]
+  and time consuming, and very directed to the designers’ perspective”;
+  “variations of the framework more centered on the developers’
+  perspective” (p. 1508)
+- Lido em: =acervo/zimmerle2025.pdf=, p. 3 do PDF (p. 1508).
+- Observação: os autores resumem López-Fernández et al. (2017), Scheller
+  e Kühn (2015), Diprose et al. (2017) e Piccioni, Furia e Meyer (2013),
+  fora do refs.bib. Até 2026-11-02, a frase citava Lima (2024, p. 37-38),
+  a tese de onde o artigo saiu, com o mesmo balanço; passou ao artigo,
+  revisado por pares, na varredura das fontes, e Lima saiu do refs.bib.
+- Conferido: 2026-11-02.
+* [[file:../intro.org::Por ser analítica, e não um experimento][intro: Por ser analítica, e não um experimento]], p. 1506 (tarefas e questionário)
+- Frase: “Por ser analítica, e não um experimento, a avaliação pelas DCs
+  aponta diferenças que convém testar depois com programadores (Kiss,
+  2014, p. 103), com tarefas de programação e um questionário derivado
+  das DCs (Zimmerle; Gama, 2025, p. 1506).”
+- Trecho: “a user-centered study was performed involving programming
+  tasks, a post-task questionnaire based on the Cognitive Dimensions of
+  Notation (CDN) framework” (resumo, p. 1506)
+- Lido em: =acervo/zimmerle2025.pdf=, p. 1 do PDF (p. 1506).
+- Observação: Kiss diz que convém testar com programadores; Zimmerle e
+  Gama dizem como se fez o teste com usuários nas APIs de PR, sem partir
+  de uma avaliação analítica anterior, e a frase os cita só pelo meio do
+  teste. Até 2026-11-02, citava Lima (2024, p. 76-77 e 82), a tese de
+  onde o artigo saiu; passou ao artigo na varredura das fontes.
+- Conferido: 2026-11-02.

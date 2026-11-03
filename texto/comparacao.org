@@ -104,8 +104,7 @@
   atualização da tela, porque uma função só descreve a montagem, sem
   lógica à parte para a atualização [[cite:sperber2025][p. 32]]: quando o
   estado se altera, o React reexecuta o componente inteiro
-  [[cites:&lee2025 p. 289:38;&solidjs2026]], a propagação por
-  re-renderização.
+  [[cite:lee2025][p. 289:38]], a propagação por re-renderização.
   Num contador, o tratador do clique soma um ao estado pela função que o
   =useState= devolve, e não por atribuição a uma variável, e o componente
   devolve o botão com o valor novo [[cite:lee2025][p. 289:2 e 289:4]].
@@ -155,7 +154,7 @@
   classe que o navegador chama como elemento personalizado, mas a
   alteração de uma propriedade reativa agenda um ciclo de atualização,
   que chama de novo o =render()= e atualiza a tela pelo /template/
-  [[cites:&google2026d;&google2026e]].
+  cite:google2026d.
   O passo muda a propagação, de manual a re-renderização, e, com ela, a
   montagem das partes repetidas, que passa do =createElement= ao =map= no
   /template/.
@@ -526,8 +525,10 @@
   Seis coisas poderiam diferenciar as implementações sem ser o modelo de
   programação nem a notação, e as seis ficam fixas: a linguagem, a
   especificação, as dependências, o domínio, a aparência e as versões.
-  Esse controle das variáveis é parte do planejamento da pesquisa, o
-  delineamento [[cite:prodanov2013][p. 54]].
+  Esse controle faz parte do delineamento, a escolha do método e de como
+  compensar as fraquezas dele, porque a validade interna depende de tratar
+  as variáveis que poderiam explicar a diferença
+  [[cite:easterbrook2008][p. 294 e 306]].
 
   Todas as implementações estão na web, em /TypeScript/ no modo estrito.
   As de uma interface seguem a mesma especificação, com os mesmos textos,

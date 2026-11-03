@@ -6,16 +6,22 @@
   uma classe que o navegador chama como elemento personalizado, mas a
   alteração de uma propriedade reativa agenda um ciclo de atualização,
   que chama de novo o =render()= e atualiza a tela pelo /template/
-  (Google, 2026d; Google, 2026e).”
+  (Google, 2026d).”
 - Trecho: “Lit components are standard custom elements and inherit the
-  custom element lifecycle methods.”; “The reactive update cycle is
-  triggered when a reactive property changes or when the requestUpdate()
-  method is explicitly called.”; “The component’s render method is called
-  to update its internal DOM.”
+  custom element lifecycle methods.”; “An update is scheduled when one or
+  more properties change or when requestUpdate() is called.”; “The
+  component’s render method is called to update its internal DOM.”;
+  render() “should be implemented to return a renderable result (such as
+  a TemplateResult) used to render the component's DOM.”
 - Lido em: =acervo/google2026d.html= (página salva em
   2026-10-13; lit.dev/docs/components/lifecycle/).
 - Observação: que o passo do Web Component ao Lit mantém o modelo de
   componente e a orquestração é do próprio delineamento (ADR 0042), e não
   da fonte. Até 2026-10-31, a frase estava no parágrafo dos pares, que
   saiu com a reescrita do delineamento.
-- Conferido: 2026-10-13; de novo em 2026-10-31, na frase nova.
+  Até 2026-11-02, a frase citava também a página das propriedades
+  reativas (Google, 2026e), que saiu dela na varredura das fontes: esta
+  página diz sozinha o agendamento, a chamada do =render()= e o
+  /template/.
+- Conferido: 2026-10-13; de novo em 2026-10-31, na frase nova; o
+  agendamento e o /template/ em 2026-11-02.

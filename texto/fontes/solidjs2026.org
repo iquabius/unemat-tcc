@@ -8,18 +8,12 @@
 - Trecho: “In contrast, React would re-execute an entire component for a
   change in the single attribute”
 - Lido em: =acervo/solidjs2026.txt=, l. 10 (página salva).
-- Observação: a mesma afirmação de =comparacao.org=, “O núcleo tem duas
-  tecnologias”.
+- Observação: até 2026-11-02, a mesma afirmação de =comparacao.org=, “O
+  núcleo tem duas tecnologias”, citava também esta fonte; lá, a frase só
+  fala do React e ficou com Lee, Ahn e Yi (2025), na varredura das
+  fontes.
 - Conferido: 2026-11-01.
 
-* [[file:../comparacao.org::O núcleo tem duas tecnologias][comparacao: O núcleo tem duas tecnologias]] (o React reexecuta)
-- Frase: “quando o estado se altera, o React reexecuta o componente
-  inteiro (Lee; Ahn; Yi, 2025, p. 289:38; SolidJS, 2026)”.
-- Trecho: “In contrast, React would re-execute an entire component for a
-  change in the single attribute”
-- Lido em: =acervo/solidjs2026.txt=, l. 10 (página salva).
-- Observação: até 2026-10-31, o React e o Solid estavam numa frase só.
-- Conferido: 2026-10-06; de novo em 2026-10-31.
 * [[file:../comparacao.org::Depois da análise, o entorno do núcleo][comparacao: Depois da análise, o entorno do núcleo]] (o Solid atualiza só os trechos)
 - Frase: “No Solid, a tela também se monta em JSX, mas o componente não se
   reexecuta, e a alteração de um /signal/ atualiza só os trechos da tela

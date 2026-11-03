@@ -12,7 +12,7 @@
   introdução.
 - Conferido: 2026-11-01.
 
-* [[file:../modelos.org::O declarativo não é uma propriedade absoluta][modelos: O declarativo não é uma propriedade absoluta]], p. 3 (sequência e circunstância)
+* [[file:../modelos.org::Para dizer o grau de um código][modelos: Para dizer o grau de um código]], p. 3 (sequência e circunstância)
 - Frase: “As linguagens procedurais facilitam extrair a ordem dos passos, e
   as declarativas, as condições em que cada coisa acontece (Green, 1989,
   p. 3)”.

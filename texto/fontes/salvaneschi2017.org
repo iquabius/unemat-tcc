@@ -163,3 +163,19 @@
 - Lido em: =acervo/salvaneschi2017.pdf=, p. 1 e 3 do PDF (manuscrito;
   publicada = 1124 + página do PDF).
 - Conferido: 2026-10-09.
+* [[file:../modelos.org::O /Observer Pattern/ separa os observadores][modelos: O Observer Pattern separa os observadores]], p. 1127 (a definição do Observer Pattern)
+- Frase: “O /Observer Pattern/ separa os observadores, que consomem os
+  eventos, dos observáveis, que os produzem (Salvaneschi et al., 2017,
+  p. 1127).”
+- Trecho: “it decouples observers from observables, i.e., observables do
+  not know (hold a static reference to) observers.”; “Conceptually,
+  changes flow from observables to observers” (seção 1, p. 1127)
+- Lido em: =acervo/salvaneschi2017.pdf=, p. 3 do PDF (manuscrito;
+  publicada = 1124 + página do PDF).
+- Observação: “consomem” e “produzem” vêm de as mudanças irem dos
+  observáveis aos observadores; a fonte não usa as duas palavras. Até
+  2026-11-02, a frase citava Salvaneschi, Margara e Tamburrelli (2015,
+  p. 953), que dizia “event consumers (observers)” e “event producers
+  (observables)”; passou a 2017, revisado por pares e já citado na seção, na varredura das
+  fontes, e a de 2015 saiu do refs.bib.
+- Conferido: 2026-11-02.

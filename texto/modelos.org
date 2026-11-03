@@ -119,8 +119,6 @@ trabalhos relacionados.
   quê” e não “o como” da computação, embora a diferença seja de grau
   [[cite:hudak1989][p. 361]].
 
-  O declarativo não é uma propriedade absoluta, e sim uma questão de grau
-  [[cite:vanroy2004][p. 406]].
   Para dizer o grau de um código, este trabalho segue o critério das
   [[glspl:dc]], o da informação que a notação deixa à vista.
   As linguagens procedurais facilitam extrair a ordem dos passos, e as
@@ -228,7 +226,7 @@ trabalhos relacionados.
   [[cite:vanroy2004][p. 190-191]].
   O /fold/ combina os elementos num valor só: a soma de uma lista se escreve
   como um padrão geral de recursão, o /fold/, mais a parte própria do
-  problema, a função que soma dois números [[cite:hughes1990][p. 5]].
+  problema, a função que soma dois números [[cite:hudak1989][p. 383]].
 
   O laço =for= diz “o como” de uma transformação, e o =map= e o =filter=
   dizem “o quê”.
@@ -280,7 +278,7 @@ const formatados = precos
 * Programação reativa
 
   O /Observer Pattern/ separa os observadores, que consomem os eventos, dos
-  observáveis, que os produzem [[cite:salvaneschi2015][p. 953]].
+  observáveis, que os produzem [[cite:salvaneschi2017][p. 1127]].
 
   A [[gls:pr]] oferece abstrações para os valores que variam no tempo e
   cuida sozinha das dependências entre eles
@@ -422,7 +420,7 @@ fromEvent(botao, "click")
   Na usabilidade de [[glspl:api]], as [[glspl:dc]] são um método corrente, mas o
   conjunto original é tido como complexo, caro e voltado a quem projeta, e
   por isso surgiram versões centradas em quem programa
-  [[cite:lima2024][p. 37-38]].
+  [[cite:zimmerle2025][p. 1508]].
 
   Para as [[glspl:dc]], o que conta na notação é a estrutura, e não a
   aparência.

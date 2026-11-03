@@ -13,9 +13,31 @@
   trecho, a primeira pergunta de Jane, “Is a fisheye-view file navigator
   more efficient than the traditional view for file navigation?”, vira
   “How do fisheye views differ from conventional views?”.
-- Lido em: =acervo/easterbrook2008.pdf=, p. 3 do PDF (pré-publicação;
-  a página do livro, 285-311, não se confere nela).
+- Lido em: =acervo/easterbrook2008.pdf=, o livro, p. 288 (p. 292 do
+  PDF); antes, na versão dos autores, hoje
+  =acervo/easterbrook2008-autores.pdf=, p. 3 do PDF.
 - Observação: a pergunta da introdução passou a “como difere” na forma
   de Easterbrook et al. em 2026-10-09 (decisão do autor).
 - Conferido: 2026-10-06; o trecho das diferenças e o de Jane, em
-  2026-10-09.
+  2026-10-09; a página do livro, em 2026-11-02.
+* [[file:../comparacao.org::Seis coisas poderiam diferenciar as implementações][comparacao: Seis coisas poderiam diferenciar as implementações]], p. 294 e 306 (o delineamento e a validade interna)
+- Frase: “Esse controle faz parte do delineamento, a escolha do método e
+  de como compensar as fraquezas dele, porque a validade interna depende
+  de tratar as variáveis que poderiam explicar a diferença (Easterbrook et
+  al., 2008, p. 294 e 306).”
+- Trecho: “Research Design is the process of selecting a method for a
+  particular research problem, tapping into its strengths, while
+  mitigating its weaknesses. The validity of the results depends on how
+  well the research design compensates for [the weaknesses]” (p. 294);
+  “Internal validity focuses on the study design, and particularly whether
+  the results really do follow from the data. Typical mistakes include the
+  failure to handle confounding variables properly” (p. 306)
+- Lido em: =acervo/easterbrook2008.pdf=, o livro, p. 294 e 306 (p. 298
+  e 310 do PDF).
+- Observação: até 2026-11-02, a frase citava Prodanov e Freitas (2013,
+  p. 54), um manual sem revisão por pares, com “o planejamento da
+  pesquisa, o delineamento”; passou a Easterbrook et al., já centrais na
+  seção, por decisão do autor, e prodanov2013 saiu do refs.bib. A
+  definição ficou mais estreita (a escolha do método), e a frase ganhou o
+  porquê dos controles, a validade interna.
+- Conferido: 2026-11-02, no livro.

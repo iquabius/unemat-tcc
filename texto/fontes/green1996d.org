@@ -1,7 +1,7 @@
 #+title: green1996d: Green e Petre (1996), Usability Analysis of Visual Programming Environments: A ‘Cognitive Dimensions’ Framework
 #+startup: overview
 
-* [[file:../modelos.org::O declarativo não é uma propriedade absoluta][modelos: O declarativo não é uma propriedade absoluta]], p. 136
+* [[file:../modelos.org::Para dizer o grau de um código][modelos: Para dizer o grau de um código]], p. 136
 - Frase: “uma linguagem com GOTO destaca a ordem de execução dos comandos à
   custa da informação declarativa (Green; Petre, 1996, p. 136).”
 - Trecho: “a traditional GOTO-language highlights the procedural informtion
