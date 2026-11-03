@@ -1,7 +1,5 @@
 #+EXPORT_FILE_NAME: ../latex/capitulos/intro
 
-#+LATEX: \notalegenda{Em azul, o que mudou desde o projeto de 2017; em laranja, uma pergunta, junto do trecho realçado.}
-
 Cada toque num aplicativo de celular, clique num programa de computador ou
 tecla digitada num /site/ gera eventos [[cite:bainomugisha2013][p. 52:1-2]].
 O programa precisa aceitar os eventos a qualquer momento, mesmo enquanto
@@ -300,7 +298,7 @@ acompanhar o fluxo real do programa [[cite:grolaux2026][p. 13-14]].
 
   O delineamento tem limitações em quatro pontos: quem avalia, o
   instrumento, o objeto e a comparação.
-  @@latex:\realce{@@Como a avaliação cabe ao autor, nenhum outro avaliador confere as posições@@latex:}\notapergunta[list,prepend,caption={\textbf{4. Avaliador único}}]{o texto só declara o risco. \textbf{Entra um avaliador externo}, que aplique duas DCs a parte das implementações para comparar as leituras? \textbf{Conhece alguém} que revise o código de uma tecnologia ou faça uma segunda análise de um par?}@@
+  @@latex:\realce{@@Como a avaliação cabe ao autor, nenhum outro avaliador confere as posições@@latex:}\notapergunta[list,prepend,caption={\textbf{3. Avaliador único}}]{o texto só declara o risco. \textbf{Entra um avaliador externo}, que aplique duas DCs a parte das implementações para comparar as leituras? \textbf{Conhece alguém} que revise o código de uma tecnologia ou faça uma segunda análise de um par?}@@
   em cada dimensão.
   Em métodos de inspeção, avaliadores diferentes acham problemas bem
   diferentes na mesma interface [[cite:hertzum2003][p. 183]].

@@ -154,7 +154,7 @@
 \reversemarginpar{}
 
 % Notas para o orientador: a cor diz a função da nota, e a lista de assuntos,
-% antes da introdução, traz só a primeira nota de cada assunto, a que passa
+% antes da capa, traz só a primeira nota de cada assunto, a que passa
 % [list,prepend,caption={\textbf{N. Assunto}}]. O mapa das formas de anotar
 % está na skill revisao-de-texto (references/anotacoes.md).
 \setuptodonotes{nolist}
@@ -234,8 +234,36 @@
 \programa{Ciência da Computação}
 \concentracao{Linguagens de Programação}
 
+%--------------------------------------------------------------- ASSUNTOS %
+% A página dos assuntos abre o PDF, antes da capa, e no PDF do diff vem logo
+% depois do resumo da versão: diz o que são as notas, mostra uma de cada cor
+% e lista a primeira nota de cada assunto. A capa continua na página 1,
+% porque o titlepage dela reinicia o contador. Some com o [disable] do
+% todonotes.
+\makeatletter
+\if@todonotes@disabled\else
+  \chapter*{Assuntos}
+  Notas para o orientador, que saem da versão entregue. Cada assunto abaixo
+  leva à primeira nota dele, na margem, que abre com o mesmo número e
+  título; todas as notas azuis do texto são do assunto 1. A nota laranja fica junto
+  do trecho \realce{realçado assim} no texto.
+
+  \medskip\noindent
+  \begin{minipage}[c]{0.48\textwidth}
+    \notamudou[inline]{Em azul, \textbf{o que mudou} desde o projeto de 2017.}
+  \end{minipage}\hfill
+  \begin{minipage}[c]{0.48\textwidth}
+    \notapergunta[inline]{Em laranja, \textbf{uma pergunta}.}
+  \end{minipage}
+  \bigskip
+
+  \@starttoc{tdo}
+  \clearpage
+\fi
+\makeatother
+
 %-------------------------------------------------- ELEMENTOS PRÉ-TEXTUAIS %
-\capa    % Gera o modelo da capa externa do trabalho
+\capa   % Gera o modelo da capa externa do trabalho
 %\publica % Gera a autorização para publicação em formato eletrônico
 \rosto   % Primeira folha interna do trabalho
 
@@ -255,7 +283,6 @@
 \tabelas[figtabcod]
 \siglas
 \sumario
-\listoftodos[Assuntos] % some com o [disable] do todonotes
 
 %--------------------------------------------------------------- CAPÍTULOS %
 % Introdução ---------------------------------------------------------------
