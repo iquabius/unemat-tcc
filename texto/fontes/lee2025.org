@@ -94,3 +94,19 @@
   cortadas (decisão do autor em 2026-11-02). A 289:6, dos /loops/ de
   re-renderização, ficou fora.
 - Conferido: 2026-11-02.
+* [[file:../modelos.org::Reexecutar o componente tem custo][modelos: Reexecutar o componente tem custo]], p. 289:24 (o compilador)
+- Frase: “A equipe do React criou um compilador que elimina
+  re-renderizações sem necessidade por memoização, sem que o programador a
+  escreva (Lee et al., 2025, p. 289:24).”
+- Trecho: “The React team is currently developing the React compiler
+  [...]. The compiler optimizes React programs by eliminating unnecessary
+  re-renders through memoization. However, without a proper formal
+  semantics of Hooks, there is no rigorous way to verify that the compiler
+  preserves program behavior.” (p. 289:24)
+- Lido em: =acervo/lee2025.pdf=, p. 24 do PDF.
+- Observação: a fonte diz que a equipe “is currently developing” o
+  compilador; a frase diz “criou” porque a versão 1.0 saiu em 2025-10-07
+  (=docs/plataformas/web.md=). O “sem que o programador a escreva” vem do
+  contraste com a memoização escrita à mão (Meta Platforms, 2026e; Wunder,
+  Das e Gaboardi, 2026, p. 1:10).
+- Conferido: 2026-11-03.

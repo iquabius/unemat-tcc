@@ -36,3 +36,19 @@
 - Observação: a complexidade é das 23 aplicações da avaliação, e o tempo,
   de 22, porque a Tabela 1 omite o de TwitchKillMe (p. 2258).
 - Conferido: 2026-11-03.
+* [[file:../modelos.org::Reexecutar o componente tem custo][modelos: Reexecutar o componente tem custo]], p. 2260 (o limite do compilador)
+- Frase: “O compilador não busca eliminar toda computação desnecessária, e
+  aproveitá-lo por inteiro exige o React 19 (Khalili et al., 2026,
+  p. 2260).”
+- Trecho: “the experimental React Compiler [20], which aims to render
+  React applications more efficiently but does not target perfectly
+  optimal re-rendering with zero unnecessary computation. [...] fully
+  leveraging its features requires upgrading to React 19.” (seção “The
+  React Compiler”, p. 2260)
+- Lido em: =acervo/artigos/khalili2026.pdf=, p. 11 do PDF (p. 2260).
+- Observação: os autores tentaram comparar o compilador com a abordagem
+  deles, e a migração para o React 19 quebrou a compilação das aplicações
+  avaliadas (p. 2260). A documentação do React (Meta Platforms, 2026e) diz
+  que o compilador funciona com o 17, o 18 e o 19; a frase segue a fonte,
+  que fala de aproveitá-lo “por inteiro”.
+- Conferido: 2026-11-03.

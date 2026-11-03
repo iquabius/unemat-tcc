@@ -1,0 +1,15 @@
+#+title: wunder2026: Wunder, Das e Gaboardi (2026), A Type-and-Effect System for Temporal Dependency Analysis of Render-Based Reactive Programs
+#+startup: overview
+
+* [[file:../modelos.org::Reexecutar o componente tem custo][modelos: Reexecutar o componente tem custo]], p. 1:10
+- Frase: “[...] o que reduziu muito a necessidade de escrevê-la à mão
+  (Wunder; Das; Gaboardi, 2026, p. 1:10).”
+- Trecho: “We ignore these optimizations because pieces of software such
+  as React Compiler [32] have substantially reduced the need to introduce
+  these optimizations manually.” (p. 1:10)
+- Lido em: =acervo/wunder2026-preprint.pdf=, p. 10 do PDF.
+- Observação: preprint do arXiv, sem revisão por pares; ilustra ao lado de
+  Lee et al. (2025, p. 289:24), que sustenta a afirmação. “These
+  optimizations” são o /caching/ e a memoização da frase anterior da
+  fonte.
+- Conferido: 2026-11-03.
