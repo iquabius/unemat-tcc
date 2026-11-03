@@ -16,7 +16,7 @@
   data dependencies. These inadequate tools thus hinder programmers from
   embracing RP concepts and make them resort to a less concise and more
   error-prone, albeit easier to debug, imperative implementation.” (p. 2)
-- Lido em: =acervo/artigos/ramson2024.pdf=, p. 2.
+- Lido em: =acervo/ramson2024.pdf=, p. 2.
 - Conferido: 2026-11-03.
 * [[file:../modelos.org::Deixar a ordem a cargo da execução][modelos: Deixar a ordem a cargo da execução]], p. 2 (o depurador comum)
 - Frase: “Quando o programador tenta acompanhar esse momento passo a
@@ -28,5 +28,5 @@
   is changed into the implementation of the reactive system which
   internally recomputes the sum. A symbolic debugger involuntarily reveals
   implementation details at run-time.” (p. 2)
-- Lido em: =acervo/artigos/ramson2024.pdf=, p. 2.
+- Lido em: =acervo/ramson2024.pdf=, p. 2.
 - Conferido: 2026-11-03.
