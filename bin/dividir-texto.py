@@ -226,6 +226,13 @@ def gravar(caminho, conteudo, indice):
     git("update-index", "--add", "--cacheinfo", f"{modo},{sha},{caminho}", indice=indice)
 
 
+def tex_do_capitulo(caminho):
+    """O .tex de latex/capitulos/ do capítulo, ou None se o caminho não é um."""
+    if re.fullmatch(r"texto/[^/]+\.org", caminho):
+        return f"latex/capitulos/{Path(caminho).stem}.tex"
+    return None
+
+
 def exportar(capitulos, indice, pasta, comando):
     """Exporta os capítulos do índice; devolve {caminho do .tex: bytes}."""
     arvore, saida = pasta / "arvore", pasta / "tex"
@@ -242,8 +249,8 @@ def exportar(capitulos, indice, pasta, comando):
         if faltam:
             print(f"a exportação não escreveu o .tex de {', '.join(faltam)}", file=sys.stderr)
         raise SystemExit(1)
-    return {f"latex/capitulos/{Path(c).stem}.tex":
-            (saida / f"{Path(c).stem}.tex").read_bytes() for c in capitulos}
+    return {tex_do_capitulo(c): (saida / f"{Path(c).stem}.tex").read_bytes()
+            for c in capitulos}
 
 
 def listar(args):
@@ -282,14 +289,14 @@ def montar(args):
         cabeca = (linhas(git("show", f"{base}:{caminho}"), caminho)
                   if no_head(caminho, base) else [])
         conteudo = aplicar(cabeca, doarquivo).encode("utf-8")
+        tex = tex_do_capitulo(caminho)
         if not conteudo and not Path(caminho).exists():
             git("update-index", "--force-remove", "--", caminho, indice=indice)
-            if re.fullmatch(r"texto/[^/]+\.org", caminho):
-                tex = f"latex/capitulos/{Path(caminho).stem}.tex"
+            if tex:
                 git("update-index", "--force-remove", "--", tex, indice=indice)
         else:
             gravar(caminho, conteudo, indice)
-            if re.fullmatch(r"texto/[^/]+\.org", caminho):
+            if tex:
                 capitulos.append(caminho)
         resto = sum(1 for t in trechos if t.caminho == caminho and id(t) not in marcados)
         print(f"{caminho}: {', '.join(t.id for t in doarquivo)}; "
