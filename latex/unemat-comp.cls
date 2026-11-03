@@ -673,8 +673,11 @@
  \vspace*{\stretch{3}}%
  \textoT{\textbf{\MakeUppercase{\@titulo}}}%
  \ifthenelse{\equal{\@subtitulo}{}}{}{%
-  \vspace*{1cm}%
-  \textoC{1}{\textbf{\MakeUppercase{\@subtitulo}}}}%
+  % 1 cm de branco entre o título e o subtítulo: o \addvspace toma o lugar
+  % do espaço do center, e o \nointerlineskip tira a entrelinha que o TeX
+  % somaria a ele.
+  \addvspace{1cm}%
+  \textoC{1}{\nointerlineskip\textbf{\MakeUppercase{\@subtitulo}}}}%
  \vspace*{\stretch{3}}%
  \@natureza{%
   \par\bigskip
