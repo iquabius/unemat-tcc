@@ -674,7 +674,9 @@ outra sessão no mesmo checkout, prepare só os próprios arquivos, por
 índice temporário (`GIT_INDEX_FILE`) se o índice compartilhado tiver
 mudanças alheias. No checkout principal, todo commit nomeia os arquivos
 (`git commit -- <arquivos>`), porque o índice pode guardar o texto não
-aprovado.
+aprovado, salvo o commit por índice temporário montado do `HEAD`, que
+não pega esse índice (`bin/dividir-texto.py`, para um grupo de trechos
+do texto).
 
 O commit que nomeia os arquivos grava cada um inteiro, como está na
 árvore na hora do commit, e não como estava na conferência: o que o
