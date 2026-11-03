@@ -129,10 +129,15 @@ definição de *benchmark* de Sim, Easterbrook e Holt (2003, p. 76), em que
 as interfaces são a amostra de tarefas (*task sample*) e a avaliação é a
 medida de desempenho, qualitativa e feita por uma pessoa (decisão do
 autor em 2026-10-14; o rótulo do método está em
-`docs/metodo-da-avaliacao.md`).
+`docs/metodo-da-avaliacao.md`). O todo é "o *benchmark* de notação"; na
+primeira menção do texto, o conjunto vem antes e o nome depois, como
+aposto: "um conjunto de interfaces, um *benchmark* de notação" (decisão
+do autor em 2026-11-03).
 _Avoid_: *benchmark* de código; *benchmark* para uma interface só;
 *benchmark* sozinho onde o leitor possa entender medida objetiva de
-desempenho (Tichy, 2014)
+desempenho (Tichy, 2014); *benchmark* de notações; conjunto de
+interfaces do *benchmark* (o *benchmark* já é o conjunto); "o conjunto"
+sozinho, que se lê também como as implementações do núcleo
 
 **Interface base**:
 A Reserva de Passagem, o *Flight Booker* adaptado, a interface de que o
