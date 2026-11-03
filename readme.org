@@ -45,19 +45,24 @@
 
 ** Referência a uma seção
 
-   Cada título sai no =.tex= com o rótulo do próprio título, sem acento e
-   com hífens: =* Delineamento= vira =\label{sec:delineamento}=. O título
-   repetido no documento leva antes o do ancestral mais próximo que não se
-   repete (=sec:contador-concisao=). O =CUSTOM_ID= do título, quando há,
-   prevalece. Sem isso, o Org sorteava o rótulo a cada exportação, e todo
-   =\label{sec:org...}= mudava no diff (ADR 0045).
+   Todo título leva no =CUSTOM_ID= uma chave curta, escrita à mão: um ou dois
+   termos, com a sigla quando houver, única no documento (=sec:dcs=, e não
+   =sec:dimensoes-cognitivas=), como os nomes dos arquivos e o =chap:prog=
+   (ADR 0045). Dê a chave ao escrever o título novo.
+
+   O título que ainda não tem chave sai no =.tex= com o rótulo do próprio
+   título, sem acento e com hífens: =* Delineamento= vira
+   =\label{sec:delineamento}=. O título repetido no documento leva antes o
+   do ancestral mais próximo que não se repete (=sec:contador-concisao=).
+   Sem isso, o Org sorteava o rótulo a cada exportação, e todo
+   =\label{sec:org...}= mudava no diff.
 
    Para citar uma seção, de qualquer capítulo, =Ctrl-u Ctrl-c ]= lista os
    títulos do documento e os rótulos do =tcc.tex= e dos apêndices. Escolher
-   um título insere o =ref:sec:...= e grava o rótulo como =CUSTOM_ID= do
-   título citado, que pode estar em outro capítulo: daí em diante, renomear o
-   título não muda o rótulo. O clique no =ref:= leva ao título ou ao rótulo;
-   o =ref:chap:X= abre o =.org= do capítulo: o =X.org=, se existe, ou o que
+   um título insere o =ref:sec:...=; no título sem chave, grava o rótulo
+   longo como =CUSTOM_ID= do título citado, que pode estar em outro
+   capítulo, e a chave curta fica para trocar à mão, junto do =ref:=. O
+   clique no =ref:= leva ao título ou ao rótulo; o =ref:chap:X= abre o =.org= do capítulo: o =X.org=, se existe, ou o que
    o =tcc.tex= puxa com =\input= depois do =\label{chap:X}= (o
    =ref:chap:prog= abre o =modelos.org=).
    Use o =CUSTOM_ID=, e não o =:ID:= do org-id: o org-ref aceita os dois, mas
