@@ -31,7 +31,7 @@
   A representatividade da amostra é desejável, mas a escolha das
   interfaces, pelas exigências de coordenação que cada uma traz, e a
   comparação entre os modelos de programação passam na frente dela.
-  @@latex:\notamudou{\textbf{Saíram as seções do projeto} sobre a revisão do JavaScript, o processamento de listas e a coordenação de eventos. As dimensões ficam na seção \ref{sec:as-dimensoes}, e a análise de cada interface vem depois deste delineamento.}@@
+  @@latex:\notamudou{As seções do projeto sobre a revisão do JavaScript, o processamento de listas e a coordenação de eventos \textbf{saem}; no lugar delas vêm as DCs, na seção \ref{sec:as-dimensoes}, e a análise de cada interface.}@@
 
   Das sete interfaces, quatro adaptam casos do 7GUIs: o Contador, o
   /Counter/; a Reserva de Passagem, o /Flight Booker/, com a viagem de
