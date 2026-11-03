@@ -57,6 +57,11 @@ trabalhos relacionados.
   O /callback/ fragmenta o fluxo de controle: a sequência de passos que o
   programador tem em mente para uma operação fica dividida entre vários
   /callbacks/ [[cite:fischer2007][p. 134-135]].
+  Com a lógica de uma interação dividida em fragmentos independentes, as
+  construções comuns de fluxo de controle não se aplicam a ela, e o
+  programador costuma precisar escrever estruturas a mais para recompor o
+  comportamento da interface, uma complexidade que
+  [[textcite:grolaux2026][p. 10]] chamam de acidental.
   Numa rede de /callbacks/, a ordem em que os eventos chegam pode depender da
   ordem em que os /callbacks/ foram registrados, o que a torna difícil de prever
   [[cite:blackheath2016][p. 8]].
@@ -64,18 +69,37 @@ trabalhos relacionados.
   /callbacks/ ou /listeners/, que tornam difíceis de exprimir e de manter os
   fluxos de interação complexos [[cite:grolaux2026][p. 8]].
 
-  O JavaScript ganhou alternativas ao /callback/: as /promises/, que encadeiam
-  computações assíncronas [[cite:madsen2017][p. 86:1]], e as palavras-chave
-  /async/ e /await/, que permitem escrever operações assíncronas em estilo
-  sequencial [[cite:grolaux2026][p. 9]].
-  As /promises/ achatam o aninhamento dos /callbacks/, mas a lógica complexa
-  continua presa em cadeias de /callbacks/ [[cite:grolaux2026][p. 9]].
-  As /promises/ têm semântica complexa, e o fluxo de controle e de dados do
+  O JavaScript ganhou alternativas ao /callback/: as /promises/, com que o
+  programador encadeia computações assíncronas [[cite:madsen2017][p. 86:1]], e
+  as palavras-chave /async/ e /await/, que permitem escrever operações
+  assíncronas em estilo sequencial [[cite:grolaux2026][p. 9]].
+  Numa implementação em JavaScript que guarda o estado da aplicação em
+  variáveis globais, o /async/ e o /await/ não ajudam a coordenar esse estado
+  [[cite:berry2020][p. 535 e 538]].
+  Escrita com /callbacks/, uma sequência de operações assíncronas fica
+  aninhada, um /callback/ dentro do outro, num código difícil de entender
+  que se costuma chamar de /callback hell/.
+  Com as /promises/, as reações encadeadas aparecem uma depois da outra, no
+  mesmo nível [[cite:madsen2017][p. 86:4]].
+  A estrutura aninhada se achata, mas a lógica complexa continua presa em
+  cadeias de /callbacks/ [[cite:grolaux2026][p. 9]].
+  Num editor de desenho colaborativo, os /callbacks/ de resolução e de
+  rejeição continuaram aninhados sempre que uma /promise/ dependia do
+  resultado das anteriores na cadeia, e essa dependência pode levar de volta
+  ao /callback hell/ [[cite:kambona2013]].
+  É o caso do tratador de um botão que baixa um livro, depois os capítulos
+  dele e as imagens de cada capítulo: com /promises/, ele fica menos complexo
+  que com /callbacks/, mas ainda tem vários =then= aninhados ou em sequência,
+  e mesmo com o =Promise.all= continua recuado e aninhado
+  [[cite:leger2021][p. 961]].
+  Mesmo onde a estrutura se achata, o código não fica fácil de entender: as
+  /promises/ têm semântica complexa, e o fluxo de controle e de dados do
   código que as usa dificulta a compreensão e leva facilmente a erros
   [[cite:alimadadi2018][p. 162:1]].
-  Numa implementação em JavaScript que guarda o estado da aplicação em variáveis
-  globais, o /async/ e o /await/ não ajudam a coordenar esse estado
-  [[cite:berry2020][p. 535 e 538]].
+  As abstrações dos /frameworks/ de interface populares têm o mesmo custo de
+  compreensão: o ambiente de execução chama implicitamente as funções que
+  dependem do estado, e essa execução oculta pode tornar difícil acompanhar o
+  fluxo real do programa [[cite:grolaux2026][p. 13-14]].
 
   /Threads/ exprimem sequência, e eventos exprimem dependência, e muitos
   problemas vêm de escrever uma com o recurso da outra
@@ -99,6 +123,8 @@ trabalhos relacionados.
   valor alterado, e esse código é complexo e propenso a erros, como o que
   muda o estado na hora errada ou na ordem errada
   [[cite:bainomugisha2013][p. 52:2]].
+  Na literatura, esse problema de gerenciar os /callbacks/ ficou conhecido
+  como /Callback Hell/ [[cite:bainomugisha2013][p. 52:2]].
   Para [[textcite:edwards2009][p. 929]], boa parte da sequência que o
   programador escreve poderia ficar a cargo da execução, ao menos nas
   aplicações interativas.

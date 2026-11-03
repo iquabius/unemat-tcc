@@ -2,12 +2,33 @@
 #+startup: overview
 
 * [[file:../modelos.org::O JavaScript ganhou alternativas ao][modelos: O JavaScript ganhou alternativas ao callback]], p. 86:1
-- Frase: “as /promises/, que encadeiam computações assíncronas”
+- Frase: “as /promises/, com que o programador encadeia computações
+  assíncronas”
 - Trecho: “promises, an alternative mechanism for managing asynchrony that
   enables programmers to chain asynchronous computations while supporting
   proper error handling” (resumo, p. 86:1).
 - Lido em: =acervo/madsen2017.pdf=, p. 1 do PDF (p. 86:1).
-- Conferido: 2026-10-07.
+- Observação: até 2026-11-02, “as /promises/, que encadeiam”; o sujeito
+  passou ao da fonte, o programador, que escreve o encadeamento.
+- Conferido: 2026-10-07; de novo em 2026-11-02.
+* [[file:../modelos.org::O JavaScript ganhou alternativas ao][modelos: O JavaScript ganhou alternativas ao callback]], p. 86:4 (o callback hell)
+- Frase: “Escrita com /callbacks/, uma sequência de operações assíncronas
+  fica aninhada, um /callback/ dentro do outro, num código difícil de
+  entender que se costuma chamar de /callback hell/. Com as /promises/, as
+  reações encadeadas aparecem uma depois da outra, no mesmo nível (Madsen
+  et al., 2017, p. 86:4).” A citação no fim da segunda frase cobre as
+  duas, que vêm do mesmo trecho.
+- Trecho: “The chaining of promises leads to code where subsequently
+  executed reactions appear sequentially, at the same level. By contrast,
+  traditional event-driven programming leads to deeply nested code that is
+  difficult to understand, a situation that is sometimes referred to as
+  ‘callback hell’ or the ‘pyramid of doom’.” (seção 2.1, p. 86:4)
+- Lido em: =acervo/madsen2017.pdf=, p. 4 do PDF (p. 86:4).
+- Observação: “um /callback/ dentro do outro” glosa o /deeply nested/; a
+  ordem da frase inverte a da fonte, que parte das /promises/. Entrou em
+  2026-11-02, na glosa do /callback hell/ pedida pelo autor, e prepara o
+  “achatar” de Grolaux et al. (2026, p. 9).
+- Conferido: 2026-11-02.
 * [[file:../modelos.org::Um programa orientado a eventos reage ao][modelos: Um programa orientado a eventos reage ao]], p. 86:1 (fontes de eventos)
 - Frase: “Um programa orientado a eventos reage ao que acontece no
   ambiente externo: o clique num botão, a tecla digitada, a mensagem do

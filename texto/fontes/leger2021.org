@@ -1,0 +1,24 @@
+#+title: leger2021: Leger, Fukuda e Figueroa (2021), Continuations and Aspects to Tame Callback Hell on the Web
+#+startup: overview
+
+* [[file:../modelos.org::O JavaScript ganhou alternativas ao][modelos: O JavaScript ganhou alternativas ao callback]], p. 961 (o tratador do livro)
+- Frase: “É o caso do tratador de um botão que baixa um livro, depois os
+  capítulos dele e as imagens de cada capítulo: com /promises/, ele fica
+  menos complexo que com /callbacks/, mas ainda tem vários =then=
+  aninhados ou em sequência, e mesmo com o =Promise.all= continua recuado
+  e aninhado (Leger; Fukuda; Figueroa, 2021, p. 961).”
+- Trecho: “even though the complexity of callback hell is alleviated by
+  using promises, we find that this kind of code has several nested and/or
+  sequential uses of the then method”; “Using the Promise.all method to
+  simplify the use of many consecutive promises [...] we still get heavily
+  indented and nested use promises similar to callback hell” (seção 2.2,
+  p. 961)
+- Lido em: =acervo/leger2021.pdf=, p. 961 impressa no cabeçalho; as
+  listagens 5 e 6, nas p. 961 e 962.
+- Observação: o livro, os capítulos e as imagens são o exemplo da Listing
+  5 (=bookButtonHandler_PROMISES_VERSION_1=), em que os capítulos vêm de
+  =book.chaptersURL= e as imagens de =chapter.imagesURL=. Que esse seja um
+  caso da dependência de Kambona et al. (2013), o “É o caso”, é leitura
+  deste trabalho sobre a listagem, e não dito pela fonte. Entrou em
+  2026-11-02, na busca do /callback hell/ pedida pelo autor.
+- Conferido: 2026-11-02.

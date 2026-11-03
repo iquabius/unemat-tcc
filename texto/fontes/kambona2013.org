@@ -1,0 +1,29 @@
+#+title: kambona2013: Kambona, Gonzalez Boix e De Meuter (2013), An Evaluation of Reactive Programming and Promises for Structuring Collaborative Web Applications
+#+startup: overview
+
+* [[file:../modelos.org::O JavaScript ganhou alternativas ao][modelos: O JavaScript ganhou alternativas ao callback]] (o Chained Promises Hell)
+- Frase: “Num editor de desenho colaborativo, os /callbacks/ de resolução e
+  de rejeição continuaram aninhados sempre que uma /promise/ dependia do
+  resultado das anteriores na cadeia, e essa dependência pode levar de
+  volta ao /callback hell/ (Kambona; Gonzalez Boix; De Meuter, 2013).”
+- Trecho: “nested promise resolve and reject callbacks were still present
+  whenever we had chained promises dependent on results of previous
+  promises” (seção 6, parágrafo “Dependent promises”, p. 7 do PDF);
+  “promises that depend on values from previous promises in the chain are
+  still prone to nesting. Using the Q library, we noted that dependent,
+  chained promises can lead to the pyramid of doom and other complexities
+  that are attributed to orchestrating asynchronous callbacks” (seção 7,
+  parágrafo “Chained Promises Hell”, p. 8 do PDF); “callback hell or the
+  pyramid of doom” (seção 1, p. 1 do PDF).
+- Lido em: =acervo/kambona2013.pdf=, 9 p. sem paginação impressa (artigo
+  3 dos anais do DYLA '13).
+- Observação: a citação vai sem página, como as de Berry (1989), porque a
+  cópia não tem número impresso e o 3 é o número do artigo nos anais; a
+  seção e a página do PDF ficam aqui. A p. 1 trata /pyramid of doom/ e
+  /callback hell/ como o mesmo problema, e por isso a frase diz
+  /callback hell/. O “editor de desenho colaborativo” é o estudo de caso
+  do artigo, com a biblioteca Q (seções 5 a 7). O /orchestrating/ não se
+  traduz, porque “orquestração” é termo do GLOSSARY.md. Entrou em
+  2026-11-02, na busca do /callback hell/ pedida pelo autor, que escolheu
+  a opção com Kambona et al. e Leger et al.
+- Conferido: 2026-11-02.

@@ -2,13 +2,22 @@
 #+startup: overview
 
 * [[file:../modelos.org::O JavaScript ganhou alternativas ao][modelos: O JavaScript ganhou alternativas ao callback]], p. 162:1
-- Frase: “As /promises/ têm semântica complexa, e o fluxo de controle e de
-  dados do código que as usa dificulta a compreensão e leva facilmente a
-  erros (Alimadadi et al., 2018, p. 162:1).”
-- Trecho: “Unfortunately, promises have complex semantics and the intricate
+- Frase: “Mesmo onde a estrutura se achata, o código não fica fácil de
+  entender: as /promises/ têm semântica complexa, e o fluxo de controle e
+  de dados do código que as usa dificulta a compreensão e leva facilmente
+  a erros (Alimadadi et al., 2018, p. 162:1).” Até a entrada de Kambona et
+  al. (2013) e Leger et al. (2021), que mostram o aninhamento voltando,
+  abria por “Achatar a estrutura não torna”.
+- Trecho: “Using promises, programmers can avoid common pitfalls of
+  event-driven programming such as event races and the deeply nested
+  counterintuitive control flow referred to as ‘callback hell’.”;
+  “Unfortunately, promises have complex semantics and the intricate
   control- and data-flow present in promise-based code hinders program
   comprehension and can easily lead to bugs.” (resumo, p. 162:1)
 - Lido em: =acervo/alimadadi2018.pdf=, p. 1 do PDF (162:1).
 - Observação: estava no parágrafo da inversão de controle, que saiu em
-  2026-11-01; a frase foi para o das /promises/, que é o assunto dela.
-- Conferido: 2026-11-01.
+  2026-11-01; a frase foi para o das /promises/, que é o assunto dela. Em
+  2026-11-02, ganhou a costura “Achatar a estrutura não torna o código
+  fácil de entender”, que segue a ordem do resumo: as /promises/ evitam o
+  fluxo aninhado, e o código delas é difícil de entender.
+- Conferido: 2026-11-02.
