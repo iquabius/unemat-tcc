@@ -84,11 +84,13 @@ A tela entra na notação pela \emph{montagem}: quais elementos ela tem, em que
 hierarquia e com que textos.
 
 Nas tecnologias que este trabalho compara, cada modelo de programação se
-descreve por dois eixos, que respondem aos dois da coordenação: a
-\emph{orquestração}, como o código leva o evento ao estado, e a \emph{propagação},
-como leva o estado à tela.
-Em cada eixo, o modo de escrever vai do imperativo ao declarativo.
-O modelo de programação é a combinação de um modo de cada eixo: o Web
+descreve por dois eixos: a \emph{orquestração}, como o código leva o evento ao
+estado, e a \emph{propagação}, como leva o estado aos valores derivados e à
+tela.
+Eles respondem, nessa ordem, à combinação de eventos e ao gerenciamento
+de estado, e em cada um o modo de escrever vai do imperativo ao
+declarativo.
+O modelo de programação junta um modo de cada eixo: o Web
 Component sem biblioteca é imperativo nos dois, e o React com RxJS, com
 os derivados escritos com operadores, é declarativo nos dois, por
 acumulação na orquestração e por combinadores na propagação.
