@@ -677,15 +677,15 @@
   \textoC{1}{\textbf{\MakeUppercase{\@subtitulo}}}}%
  \vspace*{\stretch{3}}%
  \@natureza{%
-  \par\medskip
+  \par\bigskip
   \ifthenelse{\equal{\@orientador}{}}
-   {Orientadora: Profa. \@orientadora}%
-   {Orientador: Prof. \@orientador}%
+   {\textbf{Orientadora:} Profa. \@orientadora}%
+   {\textbf{Orientador:} Prof. \@orientador}%
   \ifthenelse{\equal{\@coorientador}{}}
    {\ifthenelse{\equal{\@coorientadora}{}}
     {}
-    {\par Coorientadora: Profa. \@coorientadora}}
-   {\par Coorientador: Prof. \@coorientador}}%
+    {\par \textbf{Coorientadora:} Profa. \@coorientadora}}
+   {\par \textbf{Coorientador:} Prof. \@coorientador}}%
  \vspace*{\stretch{7}}%
  \textoC{1}{\MakeUppercase{\@cidade} \\ \@ano}%
  \onehalfspacing%
