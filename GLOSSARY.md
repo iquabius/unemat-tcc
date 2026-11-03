@@ -420,27 +420,24 @@ o Compose se apresenta assim.
 _Avoid_: *toolkit* como sinônimo de biblioteca; kit de ferramentas
 
 **Implementação**:
-Uma interface numa tecnologia: na primeira rodada, as sete interfaces
-em cada tecnologia do conjunto analisado; na terceira, a Busca, o Login e
+Uma interface numa tecnologia: na primeira e na segunda rodada, as sete
+interfaces em cada tecnologia do núcleo; na terceira, a Busca, o Login e
 o Placar ao Vivo refatorados para outro modo de orquestração (ADR 0029).
 _Avoid_: versão, exemplo; solução (pede "problema" para a interface)
-
-**Conjunto analisado**:
-As implementações do núcleo, que a análise pelas DCs lê: as sete
-interfaces no Web Component e no React e os passos da terceira rodada
-(ADRs 0013 e 0029), em `interfaces-graficas/<interface>/nucleo/`; as de
-`entorno/` e de `fora/`, ao lado, ficam de fora (ADR 0025).
-_Avoid_: recorte da análise (o recorte é o da pesquisa, ADR 0014); escopo;
-amostra (a amostra de tarefas é o conjunto das interfaces, no *benchmark*
-de notação)
 
 **Núcleo**:
 As tecnologias que a análise lê nas três rodadas, o Web Component e o
 React, com os passos da terceira rodada, em que cada passo muda um modo
-de um eixo do modelo de programação (ADR 0013).
+de um eixo do modelo de programação (ADR 0013). As implementações do
+núcleo, em `interfaces-graficas/<interface>/nucleo/`, são as que a
+análise pelas DCs lê; as de `entorno/` e de `fora/`, ao lado, ficam de
+fora (ADR 0025).
 _Avoid_: cadeia de pares (o desenho até 2026-10-30, com cinco
-tecnologias em fila); conjunto analisado para as tecnologias (o
-conjunto analisado são as implementações)
+tecnologias em fila); conjunto analisado para as implementações do
+núcleo (o nome até 2026-11-03, que não dizia conjunto de quê);
+recorte da análise (o recorte é o da pesquisa, ADR 0014); escopo;
+amostra (a amostra de tarefas são as interfaces do *benchmark* de
+notação)
 
 **Passo**:
 A mudança de uma implementação para a seguinte, a partir de outra que já
