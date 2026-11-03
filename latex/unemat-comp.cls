@@ -644,8 +644,9 @@
 %% - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 % Tipo, objetivo, instituição e área de concentração, em espaço simples, do
 % meio da mancha até a margem direita (NBR 14724:2024, 5.2), na folha de
-% rosto e na de aprovação.
-\newcommand{\@natureza}{%
+% rosto e na de aprovação; o argumento entra no fim do bloco, como a
+% orientação na folha de rosto.
+\newcommand{\@natureza}[1]{%
  \par\hfill\begin{minipage}[t]{.5\textwidth}%
   \singlespacing\raggedright
   Trabalho de Conclus\~ao de Curso apresentado ao Curso de \@programa\ da
@@ -653,13 +654,16 @@
   do t\'itulo de Bacharel em \@programa.%
   \ifthenelse{\equal{\@concentracao}{}}{}{%
    \par\medskip \'Area de concentra\c c\~ao: \@concentracao.}%
+  #1%
  \end{minipage}\par}
 
 %% Folha de rosto
 %% - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 % Na ordem e na forma do regimento (Anexo II, II): autor em negrito e caixa
 % alta no alto da mancha, a 3 cm da borda; título e subtítulo em negrito e
-% caixa alta; natureza; orientador centrado; local em caixa alta e ano.
+% caixa alta; natureza; orientador; local em caixa alta e ano. O orientador
+% entra no bloco da natureza, alinhado à esquerda dele, como nos modelos do
+% curso e na amostra de Arquitetura e Urbanismo, e não centrado na mancha.
 \newcommand{\rosto}{%
  \ifpdf
   \pdfbookmark[1]{Folha de Rosto}{pretexto.3}
@@ -672,17 +676,17 @@
   \vspace*{1cm}%
   \textoC{1}{\textbf{\MakeUppercase{\@subtitulo}}}}%
  \vspace*{\stretch{3}}%
- \@natureza
- \vspace*{\stretch{1}}%
- \ifthenelse{\equal{\@orientador}{}}
-  {\textoC{1}{Orientadora: Profa. \@orientadora}}%
-  {\textoC{1}{Orientador: Prof. \@orientador}}%
- \ifthenelse{\equal{\@coorientador}{}}
-  {\ifthenelse{\equal{\@coorientadora}{}}
-   {}
-   {\textoC{1}{Coorientadora: Profa. \@coorientadora}}}
-  {\textoC{1}{Coorientador: Prof. \@coorientador}}%
- \vspace*{\stretch{6}}%
+ \@natureza{%
+  \par\medskip
+  \ifthenelse{\equal{\@orientador}{}}
+   {Orientadora: Profa. \@orientadora}%
+   {Orientador: Prof. \@orientador}%
+  \ifthenelse{\equal{\@coorientador}{}}
+   {\ifthenelse{\equal{\@coorientadora}{}}
+    {}
+    {\par Coorientadora: Profa. \@coorientadora}}
+   {\par Coorientador: Prof. \@coorientador}}%
+ \vspace*{\stretch{7}}%
  \textoC{1}{\MakeUppercase{\@cidade} \\ \@ano}%
  \onehalfspacing%
  \normalfont%
@@ -716,7 +720,7 @@
  \ifthenelse{\equal{\@subtitulo}{}}{}{%
   \textoC{1}{\textbf{\MakeUppercase{\@subtitulo}}}}%
  \vspace*{\stretch{1}}%
- \@natureza
+ \@natureza{}%
  \vspace*{\stretch{1}}%
  \textoC{1}{\@cidade, \rule{1cm}{0.5pt} de \rule{3cm}{0.5pt} de \rule{1.5cm}{0.5pt}.}%
  \vspace*{\stretch{1}}%
