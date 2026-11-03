@@ -287,6 +287,18 @@ recebem a função a aplicar, e a lista nova se define pelo que ela contém.
 É um passo de um modo a outro: o resultado não muda, e muda o que o código
 deixa à vista.
 
+Dizer “o quê” não torna o código mais fácil para todos.
+Num experimento controlado com 209 desenvolvedores, sobre código em
+Python, as construções funcionais foram, em geral, percebidas como mais
+difíceis de entender que as alternativas procedurais
+\cite[p. 2 e 8]{zid2024}.
+Ao modificar o código, os participantes acertaram menos nas compreensões
+de lista que no código procedural, salvo nas complexas, e menos nas
+funções lambda complexas; no \texttt{map}, no \texttt{filter} e no \texttt{reduce}, a
+diferença não foi significativa \cite[p. 6-7]{zid2024}.
+Nas respostas abertas, sete participantes preferem o código procedural
+por ser mais fácil de depurar \cite[p. 9]{zid2024}.
+
   \begin{listing}[htbp]
     \caption{Os preços positivos formatados com o laço \texttt{for}.}
     \begin{minted}{typescript}

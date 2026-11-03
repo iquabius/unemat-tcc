@@ -1,0 +1,39 @@
+#+title: zid2024: Zid et al. (2024), A Study on the Pythonic Functional Constructs' Understandability
+#+startup: overview
+
+* [[file:../modelos.org::Dizer “o quê” não torna][modelos: Dizer “o quê” não torna]], p. 2 e 8 (a compreensão percebida)
+- Frase: “Num experimento controlado com 209 desenvolvedores, sobre código
+  em Python, as construções funcionais foram, em geral, percebidas como
+  mais difíceis de entender que as alternativas procedurais (Zid et al.,
+  2024, p. 2 e 8).”
+- Trecho: “The context consists of 209 paid developers recruited through
+  the Prolific platform” (p. 2); “RQ2 Summary: Functional constructs are,
+  in general, perceived as more challenging to understand than their
+  procedural alternatives.” (p. 8)
+- Lido em: =acervo/artigos/zid2024.pdf=, p. 2 e 8.
+- Observação: 183 dos 209 têm menos de cinco anos de experiência (p. 6).
+- Conferido: 2026-11-03.
+* [[file:../modelos.org::Dizer “o quê” não torna][modelos: Dizer “o quê” não torna]], p. 6-7 (a modificação)
+- Frase: “Ao modificar o código, os participantes acertaram menos nas
+  compreensões de lista que no código procedural, salvo nas complexas, e
+  menos nas funções lambda complexas; no =map=, no =filter= e no =reduce=,
+  a diferença não foi significativa (Zid et al., 2024, p. 6-7).”
+- Trecho: na compreensão, “giving procedural code increases the odds of
+  correctly implementing the change (𝑂𝑅 = 6.11)” (p. 6); “RQ1 Summary: Procedural code is easier to modify than complex
+  lambdas. In contrast, complex comprehensions are easier to modify than
+  procedural code for list construction. For MRF, no statistically
+  significant differences were found.” (p. 7)
+- Lido em: =acervo/artigos/zid2024.pdf=, p. 7.
+- Observação: a medida é a chance de a alteração sair correta (p. 6-7).
+- Conferido: 2026-11-03.
+* [[file:../modelos.org::Dizer “o quê” não torna][modelos: Dizer “o quê” não torna]], p. 9 (a depuração)
+- Frase: “Nas respostas abertas, sete participantes preferem o código
+  procedural por ser mais fácil de depurar (Zid et al., 2024, p. 9).”
+- Trecho: “Simplify debugging. Seven respondents highlight preferring the
+  procedural paradigm due to the challenges encountered when debugging
+  “functional” code, also because of the lack of suitable tool support.”
+  (p. 9)
+- Lido em: =acervo/artigos/zid2024.pdf=, p. 9.
+- Observação: a Tabela 10 (p. 8) traz nove menções; o texto da p. 9 diz
+  sete, e a frase segue o texto.
+- Conferido: 2026-11-03.
