@@ -102,8 +102,7 @@ O tratador também atribui o valor novo ao estado, mas não escreve a
 atualização da tela, porque uma função só descreve a montagem, sem
 lógica à parte para a atualização \cite[p. 32]{sperber2025}: quando o
 estado se altera, o React reexecuta o componente inteiro
-\cites[][ p. 289:38]{lee2025}{solidjs2026}, a propagação por
-re-renderização.
+\cite[p. 289:38]{lee2025}, a propagação por re-renderização.
 Num contador, o tratador do clique soma um ao estado pela função que o
 \texttt{useState} devolve, e não por atribuição a uma variável, e o componente
 devolve o botão com o valor novo \cite[p. 289:2 e 289:4]{lee2025}.
@@ -153,7 +152,7 @@ O Lit se constrói sobre o Web Component: o componente continua uma
 classe que o navegador chama como elemento personalizado, mas a
 alteração de uma propriedade reativa agenda um ciclo de atualização,
 que chama de novo o \texttt{render()} e atualiza a tela pelo \emph{template}
-\cites{google2026d}{google2026e}.
+\cite{google2026d}.
 O passo muda a propagação, de manual a re-renderização, e, com ela, a
 montagem das partes repetidas, que passa do \texttt{createElement} ao \texttt{map} no
 \emph{template}.
@@ -520,8 +519,10 @@ ligação nos dois sentidos.
 Seis coisas poderiam diferenciar as implementações sem ser o modelo de
 programação nem a notação, e as seis ficam fixas: a linguagem, a
 especificação, as dependências, o domínio, a aparência e as versões.
-Esse controle das variáveis é parte do planejamento da pesquisa, o
-delineamento \cite[p. 54]{prodanov2013}.
+Esse controle faz parte do delineamento, a escolha do método e de como
+compensar as fraquezas dele, porque a validade interna depende de tratar
+as variáveis que poderiam explicar a diferença
+\cite[p. 294 e 306]{easterbrook2008}.
 
 Todas as implementações estão na web, em \emph{TypeScript} no modo estrito.
 As de uma interface seguem a mesma especificação, com os mesmos textos,
@@ -586,7 +587,7 @@ e pelo \gls{css}.
 
 A avaliação cabe ao autor, que examina o código das implementações dimensão
 a dimensão, sem participantes, pelas \glspl{dc}, apresentadas na seção
-\ref{sec:dimensoes-cognitivas}.
+\ref{sec:dcs}.
 
 Em cada rodada, a avaliação percorre as 14 \glspl{dc} da lista
 completa \cite[p. 115-118]{blackwell2003}, definidas na seção

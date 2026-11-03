@@ -52,6 +52,11 @@ No código do navegador, em média 9\% das chamadas de função passam um
 O \emph{callback} fragmenta o fluxo de controle: a sequência de passos que o
 programador tem em mente para uma operação fica dividida entre vários
 \emph{callbacks} \cite[p. 134-135]{fischer2007}.
+Com a lógica de uma interação dividida em fragmentos independentes, as
+construções comuns de fluxo de controle não se aplicam a ela, e o
+programador costuma precisar escrever estruturas a mais para recompor o
+comportamento da interface, uma complexidade que
+\textcite[p. 10]{grolaux2026} chamam de acidental.
 Numa rede de \emph{callbacks}, a ordem em que os eventos chegam pode depender da
 ordem em que os \emph{callbacks} foram registrados, o que a torna difícil de prever
 \cite[p. 8]{blackheath2016}.
@@ -59,18 +64,37 @@ Em 2026, o tratamento de eventos nas interfaces ainda se apoia em
 \emph{callbacks} ou \emph{listeners}, que tornam difíceis de exprimir e de manter os
 fluxos de interação complexos \cite[p. 8]{grolaux2026}.
 
-O JavaScript ganhou alternativas ao \emph{callback}: as \emph{promises}, que encadeiam
-computações assíncronas \cite[p. 86:1]{madsen2017}, e as palavras-chave
-\emph{async} e \emph{await}, que permitem escrever operações assíncronas em estilo
-sequencial \cite[p. 9]{grolaux2026}.
-As \emph{promises} achatam o aninhamento dos \emph{callbacks}, mas a lógica complexa
-continua presa em cadeias de \emph{callbacks} \cite[p. 9]{grolaux2026}.
-As \emph{promises} têm semântica complexa, e o fluxo de controle e de dados do
+O JavaScript ganhou alternativas ao \emph{callback}: as \emph{promises}, com que o
+programador encadeia computações assíncronas \cite[p. 86:1]{madsen2017}, e
+as palavras-chave \emph{async} e \emph{await}, que permitem escrever operações
+assíncronas em estilo sequencial \cite[p. 9]{grolaux2026}.
+Numa implementação em JavaScript que guarda o estado da aplicação em
+variáveis globais, o \emph{async} e o \emph{await} não ajudam a coordenar esse estado
+\cite[p. 535 e 538]{berry2020}.
+Escrita com \emph{callbacks}, uma sequência de operações assíncronas fica
+aninhada, um \emph{callback} dentro do outro, num código difícil de entender
+que se costuma chamar de \emph{callback hell}.
+Com as \emph{promises}, as reações encadeadas aparecem uma depois da outra, no
+mesmo nível \cite[p. 86:4]{madsen2017}.
+A estrutura aninhada se achata, mas a lógica complexa continua presa em
+cadeias de \emph{callbacks} \cite[p. 9]{grolaux2026}.
+Num editor de desenho colaborativo, os \emph{callbacks} de resolução e de
+rejeição continuaram aninhados sempre que uma \emph{promise} dependia do
+resultado das anteriores na cadeia, e essa dependência pode levar de volta
+ao \emph{callback hell} \cite{kambona2013}.
+É o caso do tratador de um botão que baixa um livro, depois os capítulos
+dele e as imagens de cada capítulo: com \emph{promises}, ele fica menos complexo
+que com \emph{callbacks}, mas ainda tem vários \texttt{then} aninhados ou em sequência,
+e mesmo com o \texttt{Promise.all} continua recuado e aninhado
+\cite[p. 961]{leger2021}.
+Mesmo onde a estrutura se achata, o código não fica fácil de entender: as
+\emph{promises} têm semântica complexa, e o fluxo de controle e de dados do
 código que as usa dificulta a compreensão e leva facilmente a erros
 \cite[p. 162:1]{alimadadi2018}.
-Numa implementação em JavaScript que guarda o estado da aplicação em variáveis
-globais, o \emph{async} e o \emph{await} não ajudam a coordenar esse estado
-\cite[p. 535 e 538]{berry2020}.
+As abstrações dos \emph{frameworks} de interface populares têm o mesmo custo de
+compreensão: o ambiente de execução chama implicitamente as funções que
+dependem do estado, e essa execução oculta pode tornar difícil acompanhar o
+fluxo real do programa \cite[p. 13-14]{grolaux2026}.
 
 \emph{Threads} exprimem sequência, e eventos exprimem dependência, e muitos
 problemas vêm de escrever uma com o recurso da outra
@@ -94,6 +118,8 @@ de estado, ele precisa escrever a atualização de tudo o que depende do
 valor alterado, e esse código é complexo e propenso a erros, como o que
 muda o estado na hora errada ou na ordem errada
 \cite[p. 52:2]{bainomugisha2013}.
+Na literatura, esse problema de gerenciar os \emph{callbacks} ficou conhecido
+como \emph{Callback Hell} \cite[p. 52:2]{bainomugisha2013}.
 Para \textcite[p. 929]{edwards2009}, boa parte da sequência que o
 programador escreve poderia ficar a cargo da execução, ao menos nas
 aplicações interativas.
@@ -114,8 +140,6 @@ A programação declarativa costuma ser descrita como a que expressa “o
 quê” e não “o como” da computação, embora a diferença seja de grau
 \cite[p. 361]{hudak1989}.
 
-O declarativo não é uma propriedade absoluta, e sim uma questão de grau
-\cite[p. 406]{vanroy2004}.
 Para dizer o grau de um código, este trabalho segue o critério das
 \glspl{dc}, o da informação que a notação deixa à vista.
 As linguagens procedurais facilitam extrair a ordem dos passos, e as
@@ -223,7 +247,7 @@ guarda os elementos para os quais uma função dá verdadeiro
 \cite[p. 190-191]{vanroy2004}.
 O \emph{fold} combina os elementos num valor só: a soma de uma lista se escreve
 como um padrão geral de recursão, o \emph{fold}, mais a parte própria do
-problema, a função que soma dois números \cite[p. 5]{hughes1990}.
+problema, a função que soma dois números \cite[p. 383]{hudak1989}.
 
 O laço \texttt{for} diz “o como” de uma transformação, e o \texttt{map} e o \texttt{filter}
 dizem “o quê”.
@@ -271,7 +295,7 @@ const formatados = precos
 \label{sec:programacao-reativa}
 
 O \emph{Observer Pattern} separa os observadores, que consomem os eventos, dos
-observáveis, que os produzem \cite[p. 953]{salvaneschi2015}.
+observáveis, que os produzem \cite[p. 1127]{salvaneschi2017}.
 
 A \gls{pr} oferece abstrações para os valores que variam no tempo e
 cuida sozinha das dependências entre eles
@@ -393,9 +417,8 @@ fromEvent(botao, "click")
     \small Fonte: elaborado pelo autor.
     \label{code:contador-acumulacao}
   \end{listing}
-\section{Dimensões Cognitivas}
-\label{sec:dimensoes-cognitivas}
-
+\section{Dimensões Cognitivas de Notações}
+\label{sec:dcs}
 As \glspl{dc}, propostas por \textcite[p. 443]{green1989}, tratam as
 linguagens de programação como estruturas de informação, ou notações, e
 são um vocabulário para descrever a
@@ -407,7 +430,7 @@ bibliotecas de \gls{pr} para JavaScript.
 Na usabilidade de \glspl{api}, as \glspl{dc} são um método corrente, mas o
 conjunto original é tido como complexo, caro e voltado a quem projeta, e
 por isso surgiram versões centradas em quem programa
-\cite[p. 37-38]{lima2024}.
+\cite[p. 1508]{zimmerle2025}.
 
 Para as \glspl{dc}, o que conta na notação é a estrutura, e não a
 aparência.
