@@ -5,8 +5,9 @@ tratam e por que coordená-los torna a interface complexa: o problema e a
 justificativa da introdução (`texto/intro.org`) e a base do capítulo de
 programação. Separa as fontes revisadas por pares, que sustentam o
 texto, das explicações coloquiais, que entram no texto só onde a
-ilustração torna concreto um elo, como a lasanha de Blackheath e Jones
-(2016, p. 17-19).
+ilustração torna concreto um elo. Desde 2026-11-02, o texto não cita
+Blackheath e Jones (2016), que ficam aqui como explicação coloquial,
+com a lasanha (p. 17-19) na seção "Pela cozinha".
 
 **Conclusão.** Em 2026-10-14, o texto apoia a definição de estado em
 Benveniste et al. (2003, p. 65): a cada evento de entrada, o programa
@@ -119,7 +120,9 @@ Gallaba, Mesbah e Beschastnikh (2015) e Madsen, Lhoták e Tip (2017), com
 os trechos que sustentam as frases em `texto/fontes/<chave>.org`. Maier,
 Rompf e Odersky (2010), Gallaba et al. (2017), Alimadadi et al. (2018) e
 o dado da Adobe (seção "A cadeia do dado da Adobe") saíram do texto e
-ficam aqui.
+ficam aqui. Blackheath e Jones saíram da introdução em 2026-10-15 e do
+capítulo de programação em 2026-11-02, quando a ordem de registro dos
+*callbacks* passou a Krishnaswami e Benton (2011, p. 49-50), do ICFP.
 
 Em 2026-10-02, a crítica ao *callback* na introdução se apoiava em quem
 diz cada coisa (Fischer et al. a complexidade, Blackheath e Jones a
@@ -321,4 +324,7 @@ estava nas seções 4 e 8 de `docs/fundamentacao.md` e com a busca de
 ganhou o nome de agora, a lacuna passou para
 `docs/trabalhos-relacionados-e-lacuna.md` e a seção "Coordenação,
 orquestração e estado nas fontes" veio de
-`docs/paradigma-modelo-e-notacao.md`.
+`docs/paradigma-modelo-e-notacao.md`. Em 2026-11-02, a abertura e a
+seção "*Callbacks*, eventos e *promises*" passaram a dizer que o texto
+não cita mais Blackheath e Jones (2016), que ficam como explicação
+coloquial.
