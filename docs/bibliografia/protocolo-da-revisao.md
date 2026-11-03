@@ -351,10 +351,18 @@ Etapas e registros:
 | 1, PR e *signals* (`buscas/87a` a `87e`) | 24 | 518 | 45 | 12 |
 | 2, re-renderização (`buscas/88a` a `88f`) | 30 | 547 | cerca de 30 | 8 |
 | 3, PF (`buscas/89a` a `89g`) | 27 | 403 | cerca de 40 | 11 |
-| 4, estudos empíricos (`buscas/90a` a `90p`) | 18 | 370 | cerca de 45 | 9 |
+| 4, estudos empíricos (`buscas/90a` a `90p`) | 18 | 353 | cerca de 45 | 9 |
 | 5, Brasil (`buscas/91a` a `91i`) | 83 | 804 | cerca de 42 | 12 |
-| Total | 182 | 2.642 | cerca de 200 | 52; 36 sem as duplicatas |
+| Total | 182 | 2.625 | cerca de 200 | 52; 36 sem as duplicatas |
 
+- **A contagem.** Os registros são as linhas de resultado dos arquivos,
+  fora `88e` e `91h`, que completam os metadados de trabalhos já achados
+  (o resumo, o veículo, a cópia aberta e a versão publicada); recontados
+  em 2026-11-03, o eixo 4 tem 353, e não os 370 da triagem. Os incluídos
+  por eixo são os da triagem, e as consultas, as da triagem mais as sete
+  que a cota cortou; a contagem dos cabeçalhos dos arquivos não reproduz
+  nenhum dos dois em todos os eixos. Os 36 trabalhos são a lista
+  numerada da triagem.
 - **A cota do OpenAlex.** Esgotou às 22h39 UTC de 2026-10-26 (HTTP 429).
   As sete consultas cortadas rodaram às 00h26 UTC de 2026-10-27, com 169
   registros e nenhum incluído novo (`buscas/87e`, `88f` e `91i`); estão
