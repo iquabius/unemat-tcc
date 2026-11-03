@@ -309,7 +309,7 @@ orquestração produz); combinação de eventos (é o eixo da exigência de
 coordenação, que até 2026-10-30 se chamava orquestração de eventos)
 
 **Funcionalidade**:
-Mudança acrescentada a uma interface na segunda rodada que muda o que o
+O que a segunda rodada acrescenta a uma interface e muda o que o
 usuário percebe ou pode fazer, por qualquer sentido ou tecnologia
 assistiva: a lista de contadores do Contador, mas também o foco que se move
 ou a mensagem anunciada ao leitor de tela (requisito de acessibilidade,
@@ -318,8 +318,8 @@ _Avoid_: *feature*; recurso; "o que o usuário vê" (exclui quem não vê a
 tela); requisito não funcional para a acessibilidade
 
 **Requisito de combinação de eventos**:
-Mudança acrescentada a uma interface na segunda rodada que deixa as cenas
-iguais e muda como se combinam eventos de várias fontes, como a espera de
+O que a segunda rodada acrescenta a uma interface e deixa as cenas
+iguais, mudando como se combinam eventos de várias fontes, como a espera de
 300 ms da Busca.
 _Avoid_: requisito de orquestração (o nome até 2026-10-30: a orquestração
 é o modo de escrever, e o requisito é o que a interface pede); requisito
