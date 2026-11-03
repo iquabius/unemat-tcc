@@ -390,11 +390,22 @@ Nos três, \texttt{botao} e \texttt{caixa} são o botão e o elemento que mostra
 No Código \ref{code:contador-atribuicao}, por atribuição, o \emph{callback}
 do clique soma um à variável.
 No Código \ref{code:contador-mensagem}, por mensagem, o clique vira uma
-mensagem que uma função pura, \texttt{atualizar}, transforma no valor seguinte,
-como o \emph{reducer} que o \texttt{useReducer} do React recebe \cite{meta2026d}.
-No Código \ref{code:contador-acumulacao}, por acumulação, o valor se
-define sobre o fluxo dos cliques, com o \texttt{scan} do RxJS, uma variação do
-\emph{fold} \cite[p. 1530]{zimmerle2025}, e nenhuma variável o guarda.
+mensagem que uma função pura, \texttt{atualizar}, transforma no valor seguinte.
+Ela faz o papel da função \texttt{update} da arquitetura do Elm, que recebe a
+mensagem e o estado anterior e devolve o estado seguinte
+\cite[p. 14:4-14:5]{fowler2020}, e do \emph{reducer} que o \texttt{useReducer} do
+React recebe \cite{meta2026d}.
+
+A função \texttt{atualizar} tem a assinatura da que se passa ao \texttt{reduce} dos
+\emph{arrays}, do valor acumulado e de um elemento para o valor seguinte
+\cite[15 min 44 s]{abramov2015}, e é essa ideia que a acumulação leva ao
+fluxo dos cliques.
+No Código \ref{code:contador-acumulacao}, o valor se define sobre esse
+fluxo, com o \texttt{scan} do RxJS, uma variação do \emph{fold}
+\cite[p. 1530]{zimmerle2025}, e nenhuma variável o guarda.
+Para \textcite[19 min 12 s]{staltz2015}, quem quer saber como esse valor
+muda não precisa procurar no código onde se escreve a atualização dele:
+basta ler a declaração.
 
   \begin{listing}[htbp]
     \caption{O contador com a orquestração por atribuição.}

@@ -2,9 +2,8 @@
 #+startup: overview
 
 * [[file:../modelos.org::Um contador mostra os três modos da orquestração][modelos: Um contador mostra os três modos da orquestração]] (o reducer)
-- Frase: “No Código [...], por mensagem, o clique vira uma mensagem que uma
-  função pura, =atualizar=, transforma no valor seguinte, como o /reducer/
-  que o =useReducer= do React recebe (Meta Platforms, 2026d).”
+- Frase: “Ela faz o papel da função =update= da arquitetura do Elm [...] e
+  do /reducer/ que o =useReducer= do React recebe (Meta Platforms, 2026d).”
 - Trecho: “reducer: The reducer function that specifies how the state gets
   updated. It must be pure, should take the state and action as arguments,
   and should return the next state.”

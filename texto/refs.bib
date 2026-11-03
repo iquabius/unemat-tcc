@@ -10,6 +10,24 @@
   isbn = {0-262-51087-1},
 }
 
+@online{abramov2015,
+  peso = {apoio},
+  annotation = {Palestra de Dan Abramov na ReactEurope 2015, em vídeo: a
+    função que recebe o estado e a ação e devolve o estado seguinte "looks
+    like a lot like another signature uh accumulator value to accumulator"
+    e tem "a signature of array reduce function" (15 min 44 s, legenda
+    automática). Transcrição em
+    acervo/outros/abramov2015-live-react-transcricao.md (2026-11-02).
+    Liga o reducer ao fold na seção dos modos da orquestração.},
+  title = {Live {{React}}: Hot Reloading with Time Travel},
+  author = {Abramov, Dan},
+  date = {2015-07-05},
+  note = {1 vídeo (30 min 40 s). Publicado pelo canal ReactEurope},
+  url = {https://www.youtube.com/watch?v=xsSnOQynTHs},
+  urldate = {2026-11-02},
+  langid = {english}
+}
+
 @online{abramov2019,
   peso = {apoio},
   annotation = {Blog de Dan Abramov, do time do React. Seção "Synchronization,
@@ -427,6 +445,26 @@
   doi = {10.1145/1244381.1244403},
   abstract = {The event-driven programming style is pervasive as an efficient method for interacting with the environment. Unfortunately, the event-driven style severely complicates program maintenance and understanding, as it requires each logical flow of control to be fragmented across multiple independent callbacks. We propose tasks as a new programming model for organizing event-driven programs. Tasks are a variant of cooperative multi-threading and allow each logical control flow to be modularized in the traditional manner, including usage of standard control mechanisms like procedures and exceptions. At the same time, by using method annotations, task-based programs can be automatically and modularly translated into efficient event-based code, using a form of continuation passing style (CPS) translation. A linkable scheduler architecture permits tasks to be used in many different contexts. We have instantiated our model as a backward-compatible extension to Java, called TaskJava. We illustrate the benefits of our language through a formalization in an extension to Featherweight Java, and through a case study based on an open-source web server.},
   isbn = {978-1-59593-620-2}
+}
+
+@inproceedings{fowler2020,
+  peso = {apoio},
+  annotation = {Primeiro modelo formal da arquitetura do Elm (MVU): "The update
+    function takes a message and previous model as its arguments, and
+    produces a new model" (p. 14:5). Apoia a orquestração por mensagem no
+    contador da seção de programação reativa.},
+  title = {Model-{{View}}-{{Update}}-{{Communicate}}: {{Session Types Meet}} the {{Elm Architecture}}},
+  booktitle = {34th {{European Conference}} on {{Object}}-{{Oriented Programming}} ({{ECOOP}} 2020)},
+  author = {Fowler, Simon},
+  editor = {Hirschfeld, Robert and Pape, Tobias},
+  date = {2020},
+  series = {Leibniz {{International Proceedings}} in {{Informatics}} ({{LIPIcs}})},
+  volume = {166},
+  pages = {14:1--14:28},
+  publisher = {{Schloss Dagstuhl -- Leibniz-Zentrum für Informatik}},
+  location = {{Dagstuhl, Germany}},
+  doi = {10.4230/LIPIcs.ECOOP.2020.14},
+  langid = {english}
 }
 
 @book{gamma1995,
@@ -1570,6 +1608,24 @@ More is not better (or worse) than less, just different.
   version = {11.14.0},
   url = {https://www.npmjs.com/package/xstream},
   urldate = {2026-09-29},
+}
+
+@online{staltz2015,
+  peso = {apoio},
+  annotation = {Palestra de André Staltz na Reactive 2015, em vídeo. O artigo
+    da CACM do mesmo autor sai como Medeiros (2016). Sobre o valor declarado com o scan: "you
+    never again need to sort of set or update that value again" e "You
+    just need to look at its declaration" (19 min 12 s, legenda
+    automática). Transcrição em
+    acervo/outros/staltz2015-cyclejs-reactive2015-transcricao.md
+    (2026-11-02). Ilustra a acumulação na seção dos modos da orquestração.},
+  title = {Cycle.js and Functional Reactive User Interfaces},
+  author = {Staltz, André},
+  date = {2015-11-28},
+  note = {1 vídeo (43 min 55 s). Publicado pelo canal ReactiveConf},
+  url = {https://www.youtube.com/watch?v=uNZnftSksYg},
+  urldate = {2026-11-02},
+  langid = {english}
 }
 
 @article{stol2018,

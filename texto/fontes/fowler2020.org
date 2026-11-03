@@ -1,0 +1,17 @@
+#+title: fowler2020: Fowler (2020), Model-View-Update-Communicate
+#+startup: overview
+
+* [[file:../modelos.org::Um contador mostra os três modos da orquestração][modelos: Um contador mostra os três modos da orquestração]], p. 14:4-14:5
+- Frase: “Ela faz o papel da função =update= da arquitetura do Elm, que
+  recebe a mensagem e o estado anterior e devolve o estado seguinte
+  (Fowler, 2020, p. 14:4-14:5) [...].”
+- Trecho: “a model contains the state of the application; a view function
+  renders the model; and the rendered model produces messages which are
+  handled by an update function to produce a new model” (p. 14:4); “The
+  update function takes a message and previous model as its arguments, and
+  produces a new model.” (p. 14:5).
+- Lido em: =acervo/fowler2020.pdf=, p. 4-5 do PDF.
+- Observação: o texto diz “estado” onde Fowler diz “model”, porque na
+  p. 14:4 o modelo “contains the state of the application” e o parágrafo
+  do contador fala de estado.
+- Conferido: 2026-11-02.

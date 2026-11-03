@@ -1,0 +1,22 @@
+#+title: abramov2015: Abramov (2015), Live React: Hot Reloading with Time Travel
+#+startup: overview
+
+* [[file:../modelos.org::A função =atualizar= tem a assinatura][modelos: A função atualizar tem a assinatura]], 15 min 44 s
+- Frase: “A função =atualizar= tem a assinatura da que se passa ao
+  =reduce= dos /arrays/, do valor acumulado e de um elemento para o valor
+  seguinte (Abramov, 2015, 15 min 44 s), e é essa ideia que a acumulação
+  leva ao fluxo dos cliques.”
+- Trecho: “Flux store is how state is transformed by an action. It takes
+  state an action and returns the new state.” (15 min 23 s); “So state
+  action to state this looks like a a lot like another signature uh
+  accumulator value to accumulator and it's a signature of array reduce
+  function like right so it's a reducer” (15 min 44 s a 16 min 06 s).
+- Lido em: =acervo/outros/abramov2015-live-react-transcricao.md=, blocos
+  [15:23], [15:44] e [16:06].
+- Observação: legenda automática, transcrita como saiu; o trecho não foi
+  ouvido no vídeo. Abramov fala da função do /store/ do Flux, que recebe o
+  estado e a ação; a =atualizar= do contador recebe o valor e a mensagem,
+  na mesma ordem. A citação dá o começo do trecho, como o exemplo da NBR
+  10520:2023 para o documento não paginado (decisão do autor de
+  2026-11-02).
+- Conferido: 2026-11-02.
