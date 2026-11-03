@@ -21,8 +21,8 @@
 - Frase: “Nas entrevistas com 13 desenvolvedores iOS que usam o RxSwift,
   uma biblioteca de PR, o comportamento implícito aparece entre os
   desafios, e um dos entrevistados diz que as coisas pareciam feitas por
-  mágica; outro diz que, na parte reativa, já não controla quando as
-  coisas são executadas (Farias; Zimmerle; Gama, 2024, p. 612).”
+  mágica; outro, que, no código reativo, deixa de controlar o momento em
+  que cada trecho executa (Farias; Zimmerle; Gama, 2024, p. 612).”
 - Trecho: “This characteristic, although convenient, was identified as a
   challenge manifested in "Things seemed to be done by magic, I didn’t
   understand well" (P2)” (p. 612); na Tabela 2, “When you start using this

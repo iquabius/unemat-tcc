@@ -373,10 +373,10 @@ Deixar a ordem a cargo da execução tem custo para quem programa.
 Nas entrevistas com 13 desenvolvedores iOS que usam o RxSwift, uma
 biblioteca de \gls{pr}, o comportamento implícito aparece entre os
 desafios, e um dos entrevistados diz que as coisas pareciam feitas por
-mágica; outro diz que, na parte reativa, já não controla quando as
-coisas são executadas \cite[p. 612]{farias2024}.
-Ao percorrer o código passo a passo, o depurador comum salta do ponto que
-altera um valor para dentro da biblioteca de \gls{pr}, que recalcula os
+mágica; outro, que, no código reativo, deixa de controlar o momento em
+que cada trecho executa \cite[p. 612]{farias2024}.
+Quando o programador tenta acompanhar esse momento passo a passo, o
+depurador comum salta do ponto que altera um valor para dentro da biblioteca de \gls{pr}, que recalcula os
 dependentes, e mostra os detalhes internos dela em vez das dependências
 entre os dados \cite[p. 2]{ramson2024}.
 
