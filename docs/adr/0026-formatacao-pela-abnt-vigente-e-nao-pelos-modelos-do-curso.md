@@ -41,5 +41,5 @@ Fontes: Resolução 030/2012-CONEPE, Art. 27, I, p. 7, e regimento de TCC
 II, Arts. 26 e 27, IV, e Anexo II, em
 `acervo/normas/brasil/unemat/instrucoes-normativas/`; NBR 14724:2024,
 4.2.2, pelo guia da UVA, p. 2
-(`acervo/normas/brasil/unemat/abnt/nbr14724-2024-uva.pdf`); `w:pgMar` e
+(`acervo/normas/brasil/unemat/abnt/nbr14724-2024-uva-trabalhos-academicos.pdf`); `w:pgMar` e
 `w:header` da `Monografia_final_EXEMPLO.docx`.

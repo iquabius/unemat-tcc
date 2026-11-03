@@ -50,5 +50,5 @@ cópias; a rodada nas cópias baixadas antes fica para a tarefa da
 Bibliografia que imprime a URL e o acesso.
 
 Fontes: guia da NBR 6023:2025 da Unicamp em
-`acervo/normas/brasil/unemat/abnt/nbr6023-2025-unicamp.pdf`, "Conteúdos
+`acervo/normas/brasil/unemat/abnt/nbr6023-2025-unicamp-referencias.pdf`, "Conteúdos
 disponíveis na internet"; commit `672cf078`.

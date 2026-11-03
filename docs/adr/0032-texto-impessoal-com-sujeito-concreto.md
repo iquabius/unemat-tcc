@@ -34,6 +34,6 @@ plural, a introdução muda inteira.
 
 Fontes: `acervo/normas/brasil/unemat/instrucoes-normativas/`;
 `acervo/normas/brasil/unemat/convertidos/Monografia_final_EXEMPLO.txt`;
-`acervo/normas/brasil/unemat/abnt/nbr6028-2021-unesp.pdf`; skill
+`acervo/normas/brasil/unemat/abnt/nbr6028-2021-unesp-resumo.pdf`; skill
 `escrita-academica` (`principios-escrita.md` e `portugues-academico.md`,
 seção 7).
