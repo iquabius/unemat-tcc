@@ -137,9 +137,10 @@ que piora o desempenho e o tempo de resposta da interface
    Especificamente:
 
    - implementar com Web Component e React sete interfaces gráficas;
-   - estender as sete na segunda rodada e refatorar três delas na
-     terceira, um modo de cada vez;
-   - avaliar as implementações pelas 14 [[glspl:dc]] em cada rodada;
+   - estender as sete e refatorar três delas, sem mudar o comportamento,
+     um modo de cada vez;
+   - avaliar pelas 14 [[glspl:dc]] as implementações iniciais, as
+     estendidas e as refatoradas;
    - sintetizar, por exigência de coordenação, o que cada modelo de
      programação facilita e o que dificulta, como no estado derivado e na
      assincronia.
