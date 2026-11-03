@@ -1,0 +1,19 @@
+#+title: stol2018: Stol e Fitzgerald (2018), The ABC of Software Engineering Research
+#+startup: overview
+
+* [[file:../intro.org::Mesmo na segunda rodada, as implementações][intro: Mesmo na segunda rodada, as implementações]], p. 11:10
+- Frase: “Mesmo na segunda rodada, as implementações continuam pequenas,
+  um elemento artificial do delineamento, como os sistemas de brinquedo
+  (Stol; Fitzgerald, 2018, p. 11:10), e o que só aparece em programas de
+  grande porte ou ao longo da manutenção fica de fora.”
+- Trecho: “Situational artificiality refers to the elements of the
+  experimental design, such as the subjects (e.g., the use of students)
+  and tasks and settings (e.g., toy systems).”
+- Lido em: =acervo/stol2018.pdf=, p. 11:10 (versão publicada).
+- Observação: “sistemas de brinquedo” traduz o /toy systems/ do exemplo
+  de Stol e Fitzgerald. A fonte trata da artificialidade de um
+  experimento, e a frase a aplica ao tamanho das implementações; o resto
+  da frase, o que só aparece em programas grandes ou na manutenção, não é
+  dela. Entrou em 2026-11-02, no reforço das limitações (decisão do
+  autor, entre Stol, Tichy 1998 e Zelkowitz e Wallace 1998).
+- Conferido: 2026-11-02.
