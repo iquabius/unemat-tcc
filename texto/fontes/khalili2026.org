@@ -12,3 +12,27 @@
   p. 2250)
 - Lido em: =acervo/artigos/khalili2026.pdf=, p. 1 do PDF (p. 2250).
 - Conferido: 2026-11-03.
+* [[file:../modelos.org::Reexecutar o componente tem custo][modelos: Reexecutar o componente tem custo]], p. 2257 (a prevalência)
+- Frase: “Em 92,1% de 7.758 projetos do GitHub em React, o código tem ao
+  menos um de cinco antipadrões que costumam levar o React a re-renderizar
+  componentes sem necessidade (Khalili et al., 2026, p. 2257).”
+- Trecho: “92.1% of the 7,758 studied React applications under
+  consideration” (seção 6.2, p. 2257); os antipadrões “often give rise to”
+  re-renderização desnecessária (p. 2251).
+- Lido em: =acervo/artigos/khalili2026.pdf=, p. 8 do PDF (p. 2257).
+- Observação: a detecção é por análise estática; os 7.758 projetos saem
+  de 10.000 repositórios do GitHub (p. 2253).
+- Conferido: 2026-11-03.
+* [[file:../modelos.org::Reexecutar o componente tem custo][modelos: Reexecutar o componente tem custo]], p. 2260 (o custo da correção)
+- Frase: “Nas aplicações em que os autores aplicaram as correções, o
+  tempo de renderização caiu 20,54% em média, e a complexidade ciclomática
+  dos programas subiu pouco, de 281,17 para 292,35 em média (Khalili et
+  al., 2026, p. 2260).”
+- Trecho: “We observed a small increase in cyclomatic complexity after
+  transformations, from 281.17 to 292.35 on average. This relatively small
+  increase in complexity leads to an average decrease of 20.54% in time
+  spent rendering.” (conclusão, p. 2260)
+- Lido em: =acervo/artigos/khalili2026.pdf=, p. 11 do PDF (p. 2260).
+- Observação: a complexidade é das 23 aplicações da avaliação, e o tempo,
+  de 22, porque a Tabela 1 omite o de TwitchKillMe (p. 2258).
+- Conferido: 2026-11-03.

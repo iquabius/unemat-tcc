@@ -407,6 +407,31 @@ inteiro se reexecuta.
 Por isso, este trabalho chama essas aplicações de interativas e reserva
 “reativo” para a \gls{pr}.
 
+Reexecutar o componente tem custo.
+Em 92,1\% de 7.758 projetos do GitHub em React, o código tem ao menos um
+de cinco antipadrões que costumam levar o React a re-renderizar
+componentes sem necessidade \cite[p. 2257]{khalili2026}.
+Nas aplicações em que os autores aplicaram as correções, o tempo de
+renderização caiu 20,54\% em média, e a complexidade ciclomática dos
+programas subiu pouco, de 281,17 para 292,35 em média
+\cite[p. 2260]{khalili2026}.
+
+A notação do React também tem pontos difíceis.
+O \emph{hook} \texttt{useState} guarda os dados do componente, e o
+\texttt{useEffect} define como ele responde quando um valor de que depende se
+altera; as perguntas sobre esses dois \emph{hooks} fundamentais somam 82\% das
+perguntas sobre \emph{hooks} no Stack Overflow de 2020 a 2024, o que, para os
+autores, indica dificuldade frequente \cite[p. 2]{hwang2026}.
+Quando o efeito de um componente filho altera o estado do componente pai,
+o comportamento da aplicação fica difícil de prever
+\cite[p. 2 e 4]{hwang2026}.
+Dos doze \emph{code smells} de React que \textcite[p. 56 e 71-72]{ferreira2023}
+catalogou, cinco são próprios do React, entre eles forçar a atualização
+do componente e manipular o \gls{dom} diretamente, duas saídas
+imperativas dentro do modelo declarativo; nos dez projetos React mais
+populares do GitHub, o primeiro aparece 41 vezes, em sete projetos, e o
+segundo, 26 vezes, em cinco.
+
 Um contador mostra os três modos da orquestração que o núcleo percorre,
 com a tela escrita do mesmo jeito nos três, para só a orquestração mudar.
 Nos três, \texttt{botao} e \texttt{caixa} são o botão e o elemento que mostra o valor.

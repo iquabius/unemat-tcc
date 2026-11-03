@@ -1,0 +1,24 @@
+#+title: ferreira2023: Ferreira (2023), Assisting JavaScript Front-End Developers in Maintaining and Evolving React-Based Applications
+#+startup: overview
+
+* [[file:../modelos.org::A notação do React também tem][modelos: A notação do React também tem]], p. 56 e 71-72
+- Frase: “Dos doze /code smells/ de React que Ferreira (2023, p. 56 e
+  71-72) catalogou, cinco são próprios do React, entre eles forçar a
+  atualização do componente e manipular o DOM diretamente, duas saídas
+  imperativas dentro do modelo declarativo; nos dez projetos React mais
+  populares do GitHub, o primeiro aparece 41 vezes, em sete projetos, e o
+  segundo, 26 vezes, em cinco.”
+- Trecho: “We claim our list includes five novel smells: Force Update,
+  Direct DOM Manipulation, Uncontrolled Components, Props in Initial
+  State, and JSX Outside the Render Method. They refer to features very
+  specific to React” (p. 56); “Direct DOM Manipulation
+  (DOM): we found five projects with this smell and 26 occurrences in
+  total.” (p. 71); “Force Update (FU): we found seven projects that force
+  updates and 41 occurrences in total.” (p. 72)
+- Lido em: =acervo/teses/ferreira2023.pdf=, p. 57, 72 e 73 do PDF (p. 56,
+  71 e 72).
+- Observação: “duas saídas imperativas dentro do modelo declarativo” é
+  leitura deste trabalho, e não de Ferreira (decisão do autor de
+  2026-11-03). As 2.565 ocorrências da tese cobrem nove dos doze smells,
+  a maioria tradicionais (p. 72 e 79), e ficaram fora da frase.
+- Conferido: 2026-11-03.
