@@ -417,7 +417,17 @@ já tem só o grupo. A conferência de logo antes do commit (`AGENTS.md`,
 arquivo: o conteúdo sai do HEAD e dos trechos, e não da árvore, e o que
 mudou nela depois não entra. O `sincronizar` confere que o commit partiu
 do HEAD do `montar`, leva ao índice do checkout o que o commit gravou e
-avisa do arquivo cujo índice guarda a versão do autor. A compilação da
+avisa do arquivo cujo índice guarda a versão do autor. Quando ele sai
+com 1 porque o commit não partiu da base, outro commit entrou no meio
+(de outra sessão ou do autor), que o commit do grupo, montado da base,
+pode desfazer, ou o `sincronizar` rodou depois de um commit seguinte; a
+árvore e o índice do checkout continuam como estavam. Pare sem `git
+reset`, que descartaria a versão do autor no índice, e sem outro commit:
+mostre ao autor os commits desde a base, `git log --oneline
+<base>..HEAD`, com a base da mensagem de erro, e, quando o do grupo é o
+último, o que entrou entre a base e o pai dele, `git diff --stat <base>
+HEAD^`, que o commit do grupo desfaz; decida o conserto com ele.
+A compilação da
 árvore inteira não vê o commit de cada grupo: a entrada nova do
 `refs.bib` e a de `texto/fontes/` vão no grupo da primeira frase que
 as cita, para nenhum commit citar uma chave que ainda não existe. As

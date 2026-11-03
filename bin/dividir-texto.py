@@ -226,6 +226,18 @@ def gravar(caminho, conteudo, indice):
     git("update-index", "--add", "--cacheinfo", f"{modo},{sha},{caminho}", indice=indice)
 
 
+def pasta_de_trabalho():
+    """<git-dir>/dividir-texto/, onde o montar grava a base que o sincronizar lê."""
+    return Path(git("rev-parse", "--absolute-git-dir").decode().strip(), "dividir-texto")
+
+
+def tex_do_capitulo(caminho):
+    """O .tex de latex/capitulos/ do capítulo, ou None se o caminho não é um."""
+    if re.fullmatch(r"texto/[^/]+\.org", caminho):
+        return f"latex/capitulos/{Path(caminho).stem}.tex"
+    return None
+
+
 def exportar(capitulos, indice, pasta, comando):
     """Exporta os capítulos do índice; devolve {caminho do .tex: bytes}."""
     arvore, saida = pasta / "arvore", pasta / "tex"
@@ -242,8 +254,8 @@ def exportar(capitulos, indice, pasta, comando):
         if faltam:
             print(f"a exportação não escreveu o .tex de {', '.join(faltam)}", file=sys.stderr)
         raise SystemExit(1)
-    return {f"latex/capitulos/{Path(c).stem}.tex":
-            (saida / f"{Path(c).stem}.tex").read_bytes() for c in capitulos}
+    return {tex_do_capitulo(c): (saida / f"{Path(c).stem}.tex").read_bytes()
+            for c in capitulos}
 
 
 def listar(args):
@@ -269,7 +281,7 @@ def montar(args):
         raise Erro(f"id que não está no diff: {', '.join(faltam)} (rode o listar de novo)")
     marcados = {id(por_id[i]) for i in ids}
     escolhidos = [t for t in trechos if id(t) in marcados]
-    pasta = Path(git("rev-parse", "--absolute-git-dir").decode().strip(), "dividir-texto")
+    pasta = pasta_de_trabalho()
     pasta.mkdir(exist_ok=True)
     indice = pasta / "indice"
     indice.unlink(missing_ok=True)
@@ -282,14 +294,14 @@ def montar(args):
         cabeca = (linhas(git("show", f"{base}:{caminho}"), caminho)
                   if no_head(caminho, base) else [])
         conteudo = aplicar(cabeca, doarquivo).encode("utf-8")
+        tex = tex_do_capitulo(caminho)
         if not conteudo and not Path(caminho).exists():
             git("update-index", "--force-remove", "--", caminho, indice=indice)
-            if re.fullmatch(r"texto/[^/]+\.org", caminho):
-                tex = f"latex/capitulos/{Path(caminho).stem}.tex"
+            if tex:
                 git("update-index", "--force-remove", "--", tex, indice=indice)
         else:
             gravar(caminho, conteudo, indice)
-            if re.fullmatch(r"texto/[^/]+\.org", caminho):
+            if tex:
                 capitulos.append(caminho)
         resto = sum(1 for t in trechos if t.caminho == caminho and id(t) not in marcados)
         print(f"{caminho}: {', '.join(t.id for t in doarquivo)}; "
@@ -301,11 +313,6 @@ def montar(args):
     if capitulos:
         for tex, dados in exportar(capitulos, indice, pasta, args.exportar).items():
             gravar(tex, dados, indice)
-            org = f"texto/{Path(tex).stem}.org"
-            if (Path(org).read_bytes() == git("show", f":{org}", indice=indice)
-                    and Path(tex).exists() and Path(tex).read_bytes() != dados):
-                print(f"{tex}: o exportado difere do da árvore, com o mesmo .org",
-                      file=sys.stderr)
             print(f"{tex}: exportado", file=sys.stderr)
     if git("rev-parse", "HEAD").decode().strip() != base:
         print(f"o HEAD andou durante o montar (era {base[:8]}); monte de novo",
@@ -315,7 +322,7 @@ def montar(args):
 
 
 def sincronizar(args):
-    pasta = Path(git("rev-parse", "--absolute-git-dir").decode().strip(), "dividir-texto")
+    pasta = pasta_de_trabalho()
     try:
         base = (pasta / "base").read_text().strip()
     except FileNotFoundError:
