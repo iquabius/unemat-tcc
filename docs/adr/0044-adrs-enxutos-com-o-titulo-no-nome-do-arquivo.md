@@ -23,7 +23,7 @@ nome do arquivo em palavras, e o nome, sem o número e sem o `.md`, tem
 até 70 caracteres. O corpo segue a ordem do cartão de tarefa e da
 mensagem de commit: o problema, aberto por quem o sente e pelo que
 perde, os critérios, a decisão, as alternativas que a cadeia pede, o
-custo e as fontes (`AGENTS.md`, seção "ADRs"). O "Em vez de" que a
+custo e as fontes (skill `adr`). O "Em vez de" que a
 cadeia não pede sai. O ADR que sai vai para o ADR que o absorve ou,
 quando não cumpre os três critérios de um ADR (caro de reverter,
 surpreendente sem contexto, com alternativa real), para a regra do
