@@ -80,6 +80,6 @@ A revisão desta forma, com as outras ao lado, fica para a Fase 4 (tarefa
 tcc-8wfu).
 
 Fontes: NBR 14724:2024, 5.7, pelo resumo da UVA de 2024, p. 3; manual de
-normalização da UFV de 2023, 3.1.13 (p. 33), 3.3.2 (p. 38) e 4.7
-(p. 44); ADR 0027; protótipo em `tmp/prototipos/2026-11-03-perguntas-no-pdf/`,
+normalização da UFV de 2025, 3.1.13 (p. 39), 3.3.2 (p. 44) e 4.7
+(p. 50); ADR 0027; protótipo em `tmp/prototipos/2026-11-03-perguntas-no-pdf/`,
 fora do git.
