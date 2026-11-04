@@ -34,15 +34,16 @@
   29% e 45% dela, longe das bordas (conferido em 2026-11-01).
 - Conferido: 2026-10-14; de novo em 2026-10-30.
 * [[file:../intro.org::Mesmo na segunda rodada, as implementações continuam pequenas][intro: Mesmo na segunda rodada, as implementações continuam pequenas]]
-- Frase: “Um conjunto criado por um pesquisador só e pouco usado tende a
-  ter menos impacto que um adotado por uma comunidade.”
-- Observação: a frase anterior, “O autor definiu o conjunto de interfaces
-  para este trabalho”, é do próprio trabalho; o 7GUIs, de onde vem o
-  Formulário (§20), também é de um pesquisador só (Kiss, 2014).
+- Frase: “Um /benchmark/ criado por um pesquisador só e pouco usado tende
+  a ter menos impacto que um adotado por uma comunidade.”
+- Observação: a frase anterior, “O autor reuniu as interfaces gráficas do
+  /benchmark/ de notação para este trabalho”, é do próprio trabalho; o
+  7GUIs, de onde vem o Formulário (§20), também é de um pesquisador só
+  (Kiss, 2014).
 - Trecho: “Benchmarks that are created by a single individual or
   laboratory and are not used widely tend not to have the same impact on
   the community and research results.” (3.1 Scope)
 - Lido em: =acervo/sim2003.pdf=, p. 3 do PDF (p. 76).
 - Observação: a cópia do autor não imprime o número da página, e a p. 76
   é a terceira das dez, contada a partir da 74 (conferido em 2026-11-01).
-- Conferido: 2026-10-06.
+- Conferido: 2026-10-06; de novo em 2026-11-03.
