@@ -8,181 +8,171 @@
 
   Quanto aos objetivos, a pesquisa é /exploratória/: busca compreensão nova
   @@latex:\notamudou{O projeto também classificava a pesquisa como exploratória, com Leal (2011), e de natureza aplicada; \textbf{a natureza sai}.}@@
-  e gera ideias e hipóteses para outras pesquisas
-  [[cite:runeson2009][p. 135]].
-  A pergunta de pesquisa, como a usabilidade da notação difere entre os modelos de
-  programação, é do tipo que [[textcite:easterbrook2008][p. 287-288]] chamam de
-  descritivo-comparativo, das perguntas sobre como uma coisa difere de outra,
+  e gera ideias e hipóteses para outras pesquisas [[cite:runeson2009][p. 135]].
+  A pergunta de pesquisa, como a usabilidade da notação difere entre os modelos
+  de programação, é do tipo que [[textcite:easterbrook2008][p. 287-288]] chamam
+  de descritivo-comparativo, das perguntas sobre como uma coisa difere de outra,
   e põem entre as perguntas exploratórias.
-  Quanto aos meios, o trabalho é uma avaliação qualitativa, pelas
-  [[glspl:dc]], de implementações de um mesmo conjunto de interfaces.
+  Quanto aos meios, o trabalho é uma avaliação qualitativa, pelas [[glspl:dc]],
+  de implementações de um mesmo conjunto de interfaces.
 
 ** As interfaces e as exigências de coordenação
 
-  O conjunto de interfaces é um /benchmark/ de notação, como os /benchmarks/
-  de resultado qualitativo do projeto de linguagens
-  [[cite:erdweg2015][p. 35]], entre os quais está o 7GUIs
-  [[cite:lu2021][p. 8:20]].
+  O conjunto de interfaces é um /benchmark/ de notação, como os /benchmarks/ de
+  resultado qualitativo do projeto de linguagens [[cite:erdweg2015][p. 35]],
+  entre os quais está o 7GUIs [[cite:lu2021][p. 8:20]].
   Um /benchmark/ é um conjunto de testes que deve formar uma amostra
   representativa das tarefas da prática e serve para comparar técnicas
-  alternativas por medidas de desempenho, que podem ser qualitativas e
-  feitas por uma pessoa [[cite:sim2003][p. 76]].
-  Aqui, as técnicas são os modelos de programação, e a medida, a avaliação
-  pelas [[glspl:dc]].
-  A representatividade da amostra é desejável, mas a escolha das
-  interfaces, pelas exigências de coordenação que cada uma traz, e a
-  comparação entre os modelos de programação passam na frente dela.
+  alternativas por medidas de desempenho, que podem ser qualitativas e feitas
+  por uma pessoa [[cite:sim2003][p. 76]].
+  Aqui, as técnicas são os modelos de programação, e a medida, a avaliação pelas
+  [[glspl:dc]].
+  A representatividade da amostra é desejável, mas a escolha das interfaces,
+  pelas exigências de coordenação que cada uma traz, e a comparação entre os
+  modelos de programação passam na frente dela.
   @@latex:\notamudou{As seções do projeto sobre a revisão do JavaScript, o processamento de listas e a coordenação de eventos \textbf{saem}; no lugar delas vêm as DCs, na seção \ref{sec:as-dimensoes}, e a análise de cada interface.}@@
 
-  Das sete interfaces, quatro adaptam casos do 7GUIs: o Contador, o
-  /Counter/; a Reserva de Passagem, o /Flight Booker/, com a viagem de
-  ônibus no lugar do voo; a Planilha, o /Cells/; e o Desenhador de
-  Círculos, o /Circle Drawer/ [[cite:kiss2014][p. 17, 25, 40 e 49]].
-  O Login segue o painel de [[textcite:berry2020][p. 534]], e o Placar ao
-  Vivo adapta a placares de jogos as cotações que uma fonte manda aos
-  clientes, de [[textcite:meijer2012][p. 66]].
-  A Busca traz o cancelamento de uma requisição já começada, cuja
-  resposta atrasada nunca aparece, comportamento assíncrono que nenhum
-  dos casos do 7GUIs testa, como reconhece [[textcite:kiss2014][p. 77]].
-  Cada interface exige da coordenação o que segue, com o que isso dá ao
-  usuário e, entre parênteses, o nome das exigências:
+  Das sete interfaces, quatro adaptam casos do 7GUIs: o Contador, o /Counter/; a
+  Reserva de Passagem, o /Flight Booker/, com a viagem de ônibus no lugar do
+  voo; a Planilha, o /Cells/; e o Desenhador de Círculos, o /Circle Drawer/
+  [[cite:kiss2014][p. 17, 25, 40 e 49]].
+  O Login segue o painel de [[textcite:berry2020][p. 534]], e o Placar ao Vivo
+  adapta a placares de jogos as cotações que uma fonte manda aos clientes, de
+  [[textcite:meijer2012][p. 66]].
+  A Busca traz o cancelamento de uma requisição já começada, cuja resposta
+  atrasada nunca aparece, comportamento assíncrono que nenhum dos casos do 7GUIs
+  testa, como reconhece [[textcite:kiss2014][p. 77]].
+  Cada interface exige da coordenação o que segue, com o que isso dá ao usuário
+  e, entre parênteses, o nome das exigências:
 
   - Contador: :: um número e um botão que soma um a ele, sem exigência de
-    coordenação própria, a estrutura básica que cada tecnologia pede para
-    uma interface [[cite:kiss2014][p. 17]];
-  - Busca com Sugestões: :: um campo de destino que sugere cidades a cada
-    termo novo de duas letras ou mais e cancela a busca do termo anterior,
-    para o usuário nunca ver as sugestões de um termo que já mudou
-    (assincronia, ciclo de vida da requisição, lista derivada e
-    histórico);
-  - Login com Quarentena: :: um painel de nome e senha em que um novo
-    clique em Entrar cancela a tentativa anterior, para o usuário que errou
-    a senha tentar de novo sem esperar a resposta dela, e a sessão que
-    expira sozinha, com um relógio que para quando ela se encerra
-    (assincronia, ciclo de vida do relógio e estado derivado);
-  - Placar ao Vivo: :: um painel de placares que uma fonte envia sem o
-    usuário pedir, numa conexão aberta ao entrar na página, para ele seguir
-    os jogos, e fechada ao pausar e ao sair dela, para ele ler a tabela
-    parada e não gastar rede com o que não vê (assincronia de uma fonte de
-    fora, ciclo de vida da conexão, estado derivado, lista derivada e
-    histórico);
-  - Reserva de Passagem: :: um formulário de passagem de ônibus com o tipo
-    de viagem e duas datas, em que a data de volta só se habilita em ida e
-    volta e se marca como inválida quando é anterior à ida, para o usuário
-    saber por que não pode reservar, e o envio que ignora um novo clique
-    em Reservar até a resposta, para a mesma reserva não sair duas vezes
-    (estado derivado das duas datas, assincronia e ciclo de vida do envio
-    e histórico);
-  - Planilha: :: uma coluna de oito células com o orçamento do mês e a
-    barra de fórmula, em que a alteração de uma célula se propaga só às
-    que dependem dela, para o usuário ver o saldo na hora em que muda um
-    gasto (estado derivado por um grafo que o usuário escreve, estado
-    compartilhado entre a grade e a barra e lista derivada);
-  - Desenhador de Círculos: :: um /canvas/ em que o clique desenha um
-    círculo, o diâmetro ajustado num diálogo que guarda o círculo escolhido
-    e o desfazer e o refazer de cada passo, para o usuário corrigir o
-    desenho sem recomeçar (histórico, lista derivada e estado derivado).
+    coordenação própria, a estrutura básica que cada tecnologia pede para uma
+    interface [[cite:kiss2014][p. 17]];
+  - Busca com Sugestões: :: um campo de destino que sugere cidades a cada termo
+    novo de duas letras ou mais e cancela a busca do termo anterior, para o
+    usuário nunca ver as sugestões de um termo que já mudou (assincronia, ciclo
+    de vida da requisição, lista derivada e histórico);
+  - Login com Quarentena: :: um painel de nome e senha em que um novo clique em
+    Entrar cancela a tentativa anterior, para o usuário que errou a senha tentar
+    de novo sem esperar a resposta dela, e a sessão que expira sozinha, com um
+    relógio que para quando ela se encerra (assincronia, ciclo de vida do
+    relógio e estado derivado);
+  - Placar ao Vivo: :: um painel de placares que uma fonte envia sem o usuário
+    pedir, numa conexão aberta ao entrar na página, para ele seguir os jogos, e
+    fechada ao pausar e ao sair dela, para ele ler a tabela parada e não gastar
+    rede com o que não vê (assincronia de uma fonte de fora, ciclo de vida da
+    conexão, estado derivado, lista derivada e histórico);
+  - Reserva de Passagem: :: um formulário de passagem de ônibus com o tipo de
+    viagem e duas datas, em que a data de volta só se habilita em ida e volta e
+    se marca como inválida quando é anterior à ida, para o usuário saber por que
+    não pode reservar, e o envio que ignora um novo clique em Reservar até a
+    resposta, para a mesma reserva não sair duas vezes (estado derivado das duas
+    datas, assincronia e ciclo de vida do envio e histórico);
+  - Planilha: :: uma coluna de oito células com o orçamento do mês e a barra de
+    fórmula, em que a alteração de uma célula se propaga só às que dependem
+    dela, para o usuário ver o saldo na hora em que muda um gasto (estado
+    derivado por um grafo que o usuário escreve, estado compartilhado entre a
+    grade e a barra e lista derivada);
+  - Desenhador de Círculos: :: um /canvas/ em que o clique desenha um círculo, o
+    diâmetro ajustado num diálogo que guarda o círculo escolhido e o desfazer e
+    o refazer de cada passo, para o usuário corrigir o desenho sem recomeçar
+    (histórico, lista derivada e estado derivado).
 
 ** As tecnologias e os passos
 
-  O núcleo tem duas tecnologias, o Web Component e o React, que
-  implementam as sete interfaces na primeira e na segunda rodada.
+  O núcleo tem duas tecnologias, o Web Component e o React, que implementam as
+  sete interfaces na primeira e na segunda rodada.
   O Web Component é a forma do próprio navegador de criar elementos
-  personalizados, sem biblioteca: uma classe que estende =HTMLElement= e
-  que o navegador chama cite:mozilla2026.
+  personalizados, sem biblioteca: uma classe que estende =HTMLElement= e que o
+  navegador chama cite:mozilla2026.
   Nele, o tratador de cada evento atribui o valor novo ao estado e escreve
-  também a atualização de cada elemento da tela que depende dele, a
-  orquestração por atribuição e a propagação manual: a tela se monta uma
-  vez e depois se altera a cada atualização, as duas tarefas que
-  [[textcite:sperber2025][p. 28]] descrevem no MVC.
-  Num cronômetro escrito assim, o tratador do botão que zera o tempo
-  altera o valor guardado, mas não o leva à tela, e, até o próximo tique
-  do relógio, o tempo exibido não corresponde ao valor guardado
-  [[cite:meyerovich2009][p. 3]].
-  No React, a tela se monta em JSX, marcação parecida com [[gls:html]]
-  escrita dentro do JavaScript cite:meta2026c.
+  também a atualização de cada elemento da tela que depende dele, a orquestração
+  por atribuição e a propagação manual: a tela se monta uma vez e depois se
+  altera a cada atualização, as duas tarefas que [[textcite:sperber2025][p. 28]]
+  descrevem no MVC.
+  Num cronômetro escrito assim, o tratador do botão que zera o tempo altera o
+  valor guardado, mas não o leva à tela, e, até o próximo tique do relógio, o
+  tempo exibido não corresponde ao valor guardado [[cite:meyerovich2009][p. 3]].
+  No React, a tela se monta em JSX, marcação parecida com [[gls:html]] escrita
+  dentro do JavaScript cite:meta2026c.
   O tratador também atribui o valor novo ao estado, mas não escreve a
-  atualização da tela, porque uma função só descreve a montagem, sem
-  lógica à parte para a atualização [[cite:sperber2025][p. 32]]: quando o
-  estado se altera, o React reexecuta o componente inteiro
-  [[cite:lee2025][p. 289:38]], a propagação por re-renderização.
+  atualização da tela, porque uma função só descreve a montagem, sem lógica à
+  parte para a atualização [[cite:sperber2025][p. 32]]: quando o estado se
+  altera, o React reexecuta o componente inteiro [[cite:lee2025][p. 289:38]], a
+  propagação por re-renderização.
   Num contador, o tratador do clique soma um ao estado pela função que o
   =useState= devolve, e não por atribuição a uma variável, e o componente
   devolve o botão com o valor novo [[cite:lee2025][p. 289:2 e 289:4]].
 
   # Estacionada: integrar a um parágrafo com a listagem de uma interface.
   Sem o React Compiler, a memoização se escreve com =memo=, =useMemo= e
-  =useCallback=, e a documentação do React chama essa escrita de trabalhosa
-  e fácil de errar [[cite:meta2026e]].
+  =useCallback=, e a documentação do React chama essa escrita de trabalhosa e
+  fácil de errar [[cite:meta2026e]].
   @@latex:\notamudou{\textbf{Provisória}: vai para junto da listagem de uma interface.}@@
 
   O passo do Web Component ao React muda a propagação, de manual a
   re-renderização, e deixa a orquestração por atribuição nos dois.
-  O nome de cada modo diz como a alteração do estado chega à tela, e não
-  como a tela se monta, e o mesmo passo muda duas coisas que o
-  delineamento não controla.
+  O nome de cada modo diz como a alteração do estado chega à tela, e não como a
+  tela se monta, e o mesmo passo muda duas coisas que o delineamento não
+  controla.
   Uma é a montagem da tela.
-  Nas implementações deste trabalho, o esqueleto da tela do Web Component
-  fica em [[gls:html]] num texto, e só as partes que o estado repete ou põe
-  e tira da tela se montam elemento a elemento, com =createElement=.
+  Nas implementações deste trabalho, o esqueleto da tela do Web Component fica
+  em [[gls:html]] num texto, e só as partes que o estado repete ou põe e tira da
+  tela se montam elemento a elemento, com =createElement=.
   No React, a tela inteira se monta em JSX.
   A outra é o modelo de componente, de uma classe a uma função.
-  A análise atribui cada diferença pelo sinal escrito na notação: se ele
-  está na coordenação, na montagem da tela ou na ligação entre as duas.
+  A análise atribui cada diferença pelo sinal escrito na notação: se ele está na
+  coordenação, na montagem da tela ou na ligação entre as duas.
 
-  O Web Component entra no núcleo como o extremo imperativo controlado,
-  sem biblioteca, e não como o representante do que se usa na prática.
-  Na pesquisa do Stack Overflow de 2025, o React é a segunda tecnologia
-  web mais usada entre quem respondeu à questão, com 44,7%, e o jQuery,
-  na mesma célula do Web Component, a terceira, com 23,4%
-  cite:stackoverflow2025.
-  Os respondentes vêm sobretudo dos canais do próprio site, o que favorece
-  os usuários mais ativos cite:stackoverflow2025.
-  O jQuery ficou de fora porque não organiza a tela em componentes: o
-  passo dele ao React acrescentaria um componente onde não havia nenhum.
+  O Web Component entra no núcleo como o extremo imperativo controlado, sem
+  biblioteca, e não como o representante do que se usa na prática.
+  Na pesquisa do Stack Overflow de 2025, o React é a segunda tecnologia web mais
+  usada entre quem respondeu à questão, com 44,7%, e o jQuery, na mesma célula
+  do Web Component, a terceira, com 23,4% cite:stackoverflow2025.
+  Os respondentes vêm sobretudo dos canais do próprio site, o que favorece os
+  usuários mais ativos cite:stackoverflow2025.
+  O jQuery ficou de fora porque não organiza a tela em componentes: o passo dele
+  ao React acrescentaria um componente onde não havia nenhum.
 
-  Na terceira rodada, na Busca, no Login e no Placar ao Vivo, o núcleo
-  anda também na orquestração, sem trocar de tecnologia.
-  O =useReducer= leva o React à orquestração por mensagem: cada evento
-  vira uma ação, e uma função pura, o /reducer/, recebe o estado e a ação
-  e devolve o estado seguinte cite:meta2026d.
-  O RxJS leva o Web Component e o React à orquestração por acumulação, em
-  que o estado se define sobre o fluxo de eventos, e, no último passo,
-  leva os derivados do React aos combinadores, em que a dependência se
-  escreve com operadores sobre fluxos de eventos que nomeiam as fontes,
-  como o =combineLatest= cite:reactivex2026.
+  Na terceira rodada, na Busca, no Login e no Placar ao Vivo, o núcleo anda
+  também na orquestração, sem trocar de tecnologia.
+  O =useReducer= leva o React à orquestração por mensagem: cada evento vira uma
+  ação, e uma função pura, o /reducer/, recebe o estado e a ação e devolve o
+  estado seguinte cite:meta2026d.
+  O RxJS leva o Web Component e o React à orquestração por acumulação, em que o
+  estado se define sobre o fluxo de eventos, e, no último passo, leva os
+  derivados do React aos combinadores, em que a dependência se escreve com
+  operadores sobre fluxos de eventos que nomeiam as fontes, como o
+  =combineLatest= cite:reactivex2026.
 
-  Depois da análise, o entorno do núcleo situa as células vizinhas, com
-  cada tecnologia num passo a partir de uma implementação do núcleo
-  (Figura [[ref:fig:grade-do-nucleo-e-do-entorno]]).
-  Na primeira rodada, nas sete interfaces, o Lit parte do Web Component,
-  e o Solid, do React.
-  O Lit se constrói sobre o Web Component: o componente continua uma
-  classe que o navegador chama como elemento personalizado, mas a
-  alteração de uma propriedade reativa agenda um ciclo de atualização,
-  que chama de novo o =render()= e atualiza a tela pelo /template/
-  cite:google2026d.
-  O passo muda a propagação, de manual a re-renderização, e, com ela, a
-  montagem das partes repetidas, que passa do =createElement= ao =map= no
-  /template/.
+  Depois da análise, o entorno do núcleo situa as células vizinhas, com cada
+  tecnologia num passo a partir de uma implementação do núcleo (Figura
+  [[ref:fig:grade-do-nucleo-e-do-entorno]]).
+  Na primeira rodada, nas sete interfaces, o Lit parte do Web Component, e o
+  Solid, do React.
+  O Lit se constrói sobre o Web Component: o componente continua uma classe que
+  o navegador chama como elemento personalizado, mas a alteração de uma
+  propriedade reativa agenda um ciclo de atualização, que chama de novo o
+  =render()= e atualiza a tela pelo /template/ cite:google2026d.
+  O passo muda a propagação, de manual a re-renderização, e, com ela, a montagem
+  das partes repetidas, que passa do =createElement= ao =map= no /template/.
   Alterar um objeto ou uma lista sem trocar a referência não dispara a
   atualização.
-  A documentação recomenda, na maioria das aplicações, tratar os dados
-  como imutáveis, mas admite, quando o dado serve a um componente só,
-  alterá-lo no lugar e pedir a atualização com =requestUpdate()=
-  cite:google2026e.
-  É o que fazem o Desenhador de Círculos e a Planilha, que alteram a
-  lista e os mapas no lugar, como no Web Component.
-  No Solid, a tela também se monta em JSX, mas o componente não se
-  reexecuta, e a alteração de um /signal/ atualiza só os trechos da tela
-  que dependem dele [[cites:&lee2025 p. 289:38;&solidjs2026]]: o passo
-  muda a propagação, de re-renderização a granular.
+  A documentação recomenda, na maioria das aplicações, tratar os dados como
+  imutáveis, mas admite, quando o dado serve a um componente só, alterá-lo no
+  lugar e pedir a atualização com =requestUpdate()= cite:google2026e.
+  É o que fazem o Desenhador de Círculos e a Planilha, que alteram a lista e os
+  mapas no lugar, como no Web Component.
+  No Solid, a tela também se monta em JSX, mas o componente não se reexecuta, e
+  a alteração de um /signal/ atualiza só os trechos da tela que dependem dele
+  [[cites:&lee2025 p. 289:38;&solidjs2026]]: o passo muda a propagação, de
+  re-renderização a granular.
   No código, o passo se vê no derivado, que se escreve como uma função
-  cite:solidjs2026a, e na leitura do estado, que se marca por uma
-  chamada, como =contador()= cite:solidjs2026b.
-  A orquestração continua por atribuição: o tratador altera o /signal/ por
-  uma função, e [[textcite:bahr2025][p. 25]] chama de imperativos os
-  /frameworks/ com /signals/ que funcionam assim.
+  cite:solidjs2026a, e na leitura do estado, que se marca por uma chamada, como
+  =contador()= cite:solidjs2026b.
+  A orquestração continua por atribuição: o tratador altera o /signal/ por uma
+  função, e [[textcite:bahr2025][p. 25]] chama de imperativos os /frameworks/
+  com /signals/ que funcionam assim.
 
   #+CAPTION: O núcleo, da Figura [[ref:fig:grade-do-nucleo]], e o entorno na grade dos modos de orquestração e de propagação, com uma seta por passo.
   #+NAME: fig:grade-do-nucleo-e-do-entorno
@@ -307,29 +297,26 @@
   #+end_export
   #+end_figure
 
-  Na Busca, no Login e no Placar ao Vivo, o Web Component com Effection
-  parte do Web Component da segunda rodada e muda a orquestração, de
-  atribuição a sequencial.
-  Na orquestração sequencial, o código espera o próximo evento e segue
-  em ordem.
-  O Cycle.js parte do React com os derivados no RxJS, o último passo da
-  terceira rodada, e muda de uma vez a biblioteca de fluxos, o modelo de
-  componente, os efeitos e a montagem da tela.
-  A diferença nesse passo não se atribui a uma variável só, como nos
-  casos de [[textcite:kiss2014][p. 23]], em que o /toolkit/ pesou mais
-  que o paradigma.
-  Se o prazo não der para tudo, o entorno sai antes do resto, uma
-  tecnologia por vez, nesta ordem: o Lit, na mesma célula do React; o
-  Web Component com Effection; o Solid; e o Cycle.js.
+  Na Busca, no Login e no Placar ao Vivo, o Web Component com Effection parte do
+  Web Component da segunda rodada e muda a orquestração, de atribuição a
+  sequencial.
+  Na orquestração sequencial, o código espera o próximo evento e segue em ordem.
+  O Cycle.js parte do React com os derivados no RxJS, o último passo da terceira
+  rodada, e muda de uma vez a biblioteca de fluxos, o modelo de componente, os
+  efeitos e a montagem da tela.
+  A diferença nesse passo não se atribui a uma variável só, como nos casos de
+  [[textcite:kiss2014][p. 23]], em que o /toolkit/ pesou mais que o paradigma.
+  Se o prazo não der para tudo, o entorno sai antes do resto, uma tecnologia por
+  vez, nesta ordem: o Lit, na mesma célula do React; o Web Component com
+  Effection; o Solid; e o Cycle.js.
 
 ** As rodadas
 
-  A avaliação se faz em três rodadas, cada uma mais estreita que a
-  anterior, como as de [[textcite:kiss2014][p. 3]]: a primeira responde à
-  {{{p1}}}, e a segunda e a terceira, à {{{p11}}} e à {{{p12}}}.
-  Cada rodada lê um eixo: a primeira, a propagação; a segunda, o
-  crescimento do código; a terceira, a orquestração
-  (Figura [[ref:fig:interfaces-por-rodada]]).
+  A avaliação se faz em três rodadas, cada uma mais estreita que a anterior,
+  como as de [[textcite:kiss2014][p. 3]]: a primeira responde à {{{p1}}}, e a
+  segunda e a terceira, à {{{p11}}} e à {{{p12}}}.
+  Cada rodada lê um eixo: a primeira, a propagação; a segunda, o crescimento do
+  código; a terceira, a orquestração (Figura [[ref:fig:interfaces-por-rodada]]).
 
   #+CAPTION: As sete interfaces rodada a rodada: a primeira constrói as 14 implementações e a segunda acrescenta de uma a três mudanças por interface, 13 ao todo, no mesmo passo do Web Component ao React; a terceira refatora o código da segunda na Busca com Sugestões, no Login com Quarentena e no Placar ao Vivo, nos cinco passos da Figura [[ref:fig:grade-do-nucleo-e-do-entorno]]. A caixa tracejada dá a ordem do que sai se o prazo apertar.
   #+NAME: fig:interfaces-por-rodada
@@ -440,92 +427,86 @@
   #+end_export
   #+end_figure
 
-  Na primeira rodada, o Web Component e o React implementam as sete
-  interfaces, 14 implementações, cada uma só com o que a tecnologia traz.
-  A orquestração é por atribuição nas duas, e a diferença entre elas está
-  na propagação, manual numa e por re-renderização na outra.
+  Na primeira rodada, o Web Component e o React implementam as sete interfaces,
+  14 implementações, cada uma só com o que a tecnologia traz.
+  A orquestração é por atribuição nas duas, e a diferença entre elas está na
+  propagação, manual numa e por re-renderização na outra.
 
-  A segunda rodada muda o comportamento e faz o código crescer, porque é
-  nos problemas grandes que os efeitos da viscosidade mais aparecem
+  A segunda rodada muda o comportamento e faz o código crescer, porque é nos
+  problemas grandes que os efeitos da viscosidade mais aparecem
   [[cite:green1996d][p. 161]].
   Das duas estratégias que [[textcite:kiss2014][p. 103-104]] propõe como
-  trabalho futuro, ela segue a de estender as interfaces com requisitos
-  novos, e não a de estudar casos bem maiores, que mostrariam se uma
-  abordagem escala, mas sem a análise detalhada de cada um, com
-  métricas estatísticas.
-  Cada interface recebe funcionalidades, que mudam o que o usuário
-  percebe ou pode fazer, e requisitos de combinação de eventos, que deixam
-  a tela igual e mudam só como os eventos se combinam.
-  São 13 mudanças, numa ordem fixada antes da análise, cada uma num
-  /commit/ no Web Component e depois num no React, 26 /commits/ ao todo:
+  trabalho futuro, ela segue a de estender as interfaces com requisitos novos, e
+  não a de estudar casos bem maiores, que mostrariam se uma abordagem escala,
+  mas sem a análise detalhada de cada um, com métricas estatísticas.
+  Cada interface recebe funcionalidades, que mudam o que o usuário percebe ou
+  pode fazer, e requisitos de combinação de eventos, que deixam a tela igual e
+  mudam só como os eventos se combinam.
+  São 13 mudanças, numa ordem fixada antes da análise, cada uma num /commit/ no
+  Web Component e depois num no React, 26 /commits/ ao todo:
 
-  - Contador: :: a lista de contadores, com a remoção de um deles e o
-    total derivado, para o usuário contar várias coisas ao mesmo tempo;
-  - Busca com Sugestões: :: a espera de 300 ms depois da última tecla,
-    para as sugestões não mudarem a cada letra, e o /combobox/ operável
-    pelo teclado cite:w3c2026, para quem não usa o mouse escolher uma
-    sugestão;
-  - Login com Quarentena: :: a quarentena depois de três falhas seguidas,
-    que [[textcite:berry2020][p. 539]] acrescentam ao painel na segunda
-    versão dele, para proteger a conta de quem tenta adivinhar a senha, e
-    o "lembrar meu nome", para o usuário não digitar o nome a cada
-    entrada;
+  - Contador: :: a lista de contadores, com a remoção de um deles e o total
+    derivado, para o usuário contar várias coisas ao mesmo tempo;
+  - Busca com Sugestões: :: a espera de 300 ms depois da última tecla, para as
+    sugestões não mudarem a cada letra, e o /combobox/ operável pelo teclado
+    cite:w3c2026, para quem não usa o mouse escolher uma sugestão;
+  - Login com Quarentena: :: a quarentena depois de três falhas seguidas, que
+    [[textcite:berry2020][p. 539]] acrescentam ao painel na segunda versão dele,
+    para proteger a conta de quem tenta adivinhar a senha, e o "lembrar meu
+    nome", para o usuário não digitar o nome a cada entrada;
   - Placar ao Vivo: :: a queda da conexão, que o navegador refaz sozinho
-    [[cite:whatwg2026][§ 9.2.1]], com o aviso "Reconectando…" até o
-    próximo lote, para o usuário saber que a tabela parou por queda, e não
-    por pausa; o bolão, com os pontos de cada palpite e o total
-    derivados, para o usuário ver quantos pontos fez; e a frequência de 1,
-    5 ou 10 s, que vai ao servidor numa requisição à parte, para o usuário
-    escolher de quanto em quanto tempo os placares mudam;
-  - Reserva de Passagem: :: a data de volta empurrada ao dia seguinte à
-    ida quando a ida passa dela, para o usuário não ter de corrigir a
-    volta;
+    [[cite:whatwg2026][§ 9.2.1]], com o aviso "Reconectando…"
+    até o próximo lote, para o usuário saber que a tabela parou por queda, e não
+    por pausa; o bolão, com os pontos de cada palpite e o total derivados, para
+    o usuário ver quantos pontos fez; e a frequência de 1, 5 ou 10 s, que vai ao
+    servidor numa requisição à parte, para o usuário escolher de quanto em
+    quanto tempo os placares mudam;
+  - Reserva de Passagem: :: a data de volta empurrada ao dia seguinte à ida
+    quando a ida passa dela, para o usuário não ter de corrigir a volta;
   - Planilha: :: a referência circular, que a Planilha acusa sem avaliar o
     ciclo, a exigência com que [[textcite:kiss2014][p. 54]] discute a
     viscosidade do /Cells/, para o usuário ver o erro em vez de a planilha
     travar;
-  - Desenhador de Círculos: :: arrastar os círculos, com o arraste no
-    desfazer, para o usuário mudar um círculo de lugar sem desfazer e
-    desenhar de novo; salvar o desenho num servidor simulado, na ordem
-    das mudanças, para o desenho não se perder; e o campo numérico do
-    diâmetro, ligado ao /slider/ nos dois sentidos, para o usuário
-    digitar o diâmetro exato.
+  - Desenhador de Círculos: :: arrastar os círculos, com o arraste no desfazer,
+    para o usuário mudar um círculo de lugar sem desfazer e desenhar de novo;
+    salvar o desenho num servidor simulado, na ordem das mudanças, para o
+    desenho não se perder; e o campo numérico do diâmetro, ligado ao /slider/
+    nos dois sentidos, para o usuário digitar o diâmetro exato.
 
-  Latências, tentativas, prazos e intervalos ficam fixos no domínio,
-  iguais nas duas tecnologias.
+  Latências, tentativas, prazos e intervalos ficam fixos no domínio, iguais nas
+  duas tecnologias.
 
-  A terceira rodada muda só a forma: refatora o código da segunda rodada
-  da Busca, do Login e do Placar ao Vivo, as interfaces em que a
-  combinação de eventos pesa.
-  O comportamento não muda, e o teste de conformidade e as cenas da
-  segunda rodada servem de rede.
-  São cinco passos por interface, cada um num modo de um eixo, 15
-  refatorações ao todo:
+  A terceira rodada muda só a forma: refatora o código da segunda rodada da
+  Busca, do Login e do Placar ao Vivo, as interfaces em que a combinação de
+  eventos pesa.
+  O comportamento não muda, e o teste de conformidade e as cenas da segunda
+  rodada servem de rede.
+  São cinco passos por interface, cada um num modo de um eixo, 15 refatorações
+  ao todo:
 
-  - do Web Component ao Web Component com RxJS, a orquestração, de
-    atribuição a acumulação, com os derivados ainda escritos à mão no
-    /listener/;
+  - do Web Component ao Web Component com RxJS, a orquestração, de atribuição a
+    acumulação, com os derivados ainda escritos à mão no /listener/;
   - do React ao React com =useReducer=, a orquestração, de atribuição a
     mensagem;
-  - do React com =useReducer= ao React com RxJS, a orquestração, de
-    mensagem a acumulação, com o mesmo /reducer/ no =scan=;
-  - do Web Component com RxJS ao React com RxJS, a propagação, de manual
-    a re-renderização;
+  - do React com =useReducer= ao React com RxJS, a orquestração, de mensagem a
+    acumulação, com o mesmo /reducer/ no =scan=;
+  - do Web Component com RxJS ao React com RxJS, a propagação, de manual a
+    re-renderização;
   - do React com RxJS ao React com os derivados no RxJS, a propagação dos
     derivados, do corpo do componente aos combinadores.
 
-  O Web Component, o React e os dois com RxJS formam um quadrado, em que
-  se lê se a diferença num eixo depende do modo no outro.
-  No React com RxJS, os derivados ficam no corpo do componente, forma
-  escolhida para que o passo seguinte mude só os derivados.
+  O Web Component, o React e os dois com RxJS formam um quadrado, em que se lê
+  se a diferença num eixo depende do modo no outro.
+  No React com RxJS, os derivados ficam no corpo do componente, forma escolhida
+  para que o passo seguinte mude só os derivados.
 
-  Se o prazo apertar, depois do entorno saem, nesta ordem, fixada antes
-  da análise: o bolão, o "lembrar meu nome" e o Login na terceira rodada.
+  Se o prazo apertar, depois do entorno saem, nesta ordem, fixada antes da
+  análise: o bolão, o "lembrar meu nome" e o Login na terceira rodada.
   Cada mudança sai inteira, nas duas tecnologias.
   Não saem a primeira rodada nem a Busca e o Placar ao Vivo na terceira.
-  Também ficam a lista de contadores e o campo do diâmetro, as únicas
-  mudanças que trazem a remoção com a identidade dos que ficam e a
-  ligação nos dois sentidos.
+  Também ficam a lista de contadores e o campo do diâmetro, as únicas mudanças
+  que trazem a remoção com a identidade dos que ficam e a ligação nos dois
+  sentidos.
 
 ** Os controles e o teste de conformidade
 
@@ -533,233 +514,233 @@
   programação nem a notação, e as seis ficam fixas: a linguagem, a
   especificação, as dependências, o domínio, a aparência e as versões.
   Esse controle faz parte do delineamento, a escolha do método e de como
-  compensar as fraquezas dele, porque a validade interna depende de tratar
-  as variáveis que poderiam explicar a diferença
+  compensar as fraquezas dele, porque a validade interna depende de tratar as
+  variáveis que poderiam explicar a diferença
   [[cite:easterbrook2008][p. 294 e 306]].
 
   Todas as implementações estão na web, em /TypeScript/ no modo estrito.
-  As de uma interface seguem a mesma especificação, com os mesmos textos,
-  regras e dados, e cada mudança da segunda rodada entra na especificação
-  antes do código.
-  Cada implementação usa só o que a tecnologia traz, sem bibliotecas além
-  das que fazem parte dela: o RxJS nos passos da terceira rodada e, no
-  entorno, o Effection e o Cycle.js.
-  As regras que não dependem da tela, como o formato das datas, as
-  mensagens, os servidores simulados e a análise das fórmulas da
-  Planilha, ficam num /domínio/ comum às implementações de cada
-  interface; o Contador não tem nenhuma.
+  As de uma interface seguem a mesma especificação, com os mesmos textos, regras
+  e dados, e cada mudança da segunda rodada entra na especificação antes do
+  código.
+  Cada implementação usa só o que a tecnologia traz, sem bibliotecas além das
+  que fazem parte dela: o RxJS nos passos da terceira rodada e, no entorno, o
+  Effection e o Cycle.js.
+  As regras que não dependem da tela, como o formato das datas, as mensagens, os
+  servidores simulados e a análise das fórmulas da Planilha, ficam num /domínio/
+  comum às implementações de cada interface; o Contador não tem nenhuma.
   A alteração do estado, como a propagação da Planilha e o desfazer do
-  Desenhador de Círculos, fica em cada implementação, para que a
-  diferença entre alterar no lugar e trocar por uma cópia não saia da
-  análise.
+  Desenhador de Círculos, fica em cada implementação, para que a diferença entre
+  alterar no lugar e trocar por uma cópia não saia da análise.
 
   Na primeira rodada, duas regras valem para todas as interfaces.
-  As mensagens de situação ficam numa região que o leitor de tela anuncia
-  sem mover o foco [[cite:w3c2024][critério 4.1.3]], e a interface que sai da tela encerra o que abriu:
-  relógios, conexões, requisições e ouvintes.
+  As mensagens de situação ficam numa região que o leitor de tela anuncia sem
+  mover o foco [[cite:w3c2024][critério 4.1.3]], e a interface que sai da tela
+  encerra o que abriu: relógios, conexões, requisições e ouvintes.
 
-  Um /teste de conformidade/ por interface executa as mesmas verificações,
-  na mesma ordem, contra cada implementação, cada uma com o nome de um
-  cenário da especificação.
-  Ele se cola no console do navegador, com a implementação aberta, ou roda
-  por um comando que abre cada implementação no Chromium.
-  O teste confere também as mensagens de situação e, nas interfaces que
-  abrem relógios, conexões, requisições ou ouvintes, a limpeza ao sair da
-  tela.
+  Um /teste de conformidade/ por interface executa as mesmas verificações, na
+  mesma ordem, contra cada implementação, cada uma com o nome de um cenário da
+  especificação.
+  Ele se cola no console do navegador, com a implementação aberta, ou roda por
+  um comando que abre cada implementação no Chromium.
+  O teste confere também as mensagens de situação e, nas interfaces que abrem
+  relógios, conexões, requisições ou ouvintes, a limpeza ao sair da tela.
   /Capturas/ de tela dos estados escolhidos de cada interface, geradas
-  automaticamente, denunciam desvios de comportamento ou de aparência,
-  porque devem sair idênticas entre as tecnologias.
+  automaticamente, denunciam desvios de comportamento ou de aparência, porque
+  devem sair idênticas entre as tecnologias.
   As implementações, os testes de conformidade e as capturas ficam num
   repositório público, em https://github.com/iquabius/unemat-tcc.
   Nele, as versões da linguagem, das bibliotecas e das ferramentas ficam
   fixadas[fn:versoes], para que as implementações possam ser reproduzidas.
 
-  As implementações foram geradas com agentes de inteligência artificial,
-  em parte a partir de implementações que o autor escreveu antes em
-  JavaScript, com /callbacks/, com classes e com as bibliotecas de fluxos
-  RxJS e xstream, e passam pelos mesmos controles: a especificação, o
-  teste de conformidade e as capturas.
+  As implementações foram geradas com agentes de inteligência artificial, em
+  parte a partir de implementações que o autor escreveu antes em JavaScript, com
+  /callbacks/, com classes e com as bibliotecas de fluxos RxJS e xstream, e
+  passam pelos mesmos controles: a especificação, o teste de conformidade e as
+  capturas.
 
-  Na aparência, que fica fixa num arquivo [[gls:css]] comum às
-  implementações de cada interface, a tela só cita as classes pelo nome.
+  Na aparência, que fica fixa num arquivo [[gls:css]] comum às implementações de
+  cada interface, a tela só cita as classes pelo nome.
   As capturas de tela conferem que ela sai igual em todas as tecnologias.
-  Só o valor que depende do estado, como a posição de um menu, entra na
-  notação.
+  Só o valor que depende do estado, como a posição de um menu, entra na notação.
   O propósito é o de [[textcite:kiss2014][p. 16]], que não usou o FXML, a
   linguagem de /layout/ do JavaFX, para não tirar o foco da comparação.
 
-  Com a aparência fora da notação, a avaliação não vê o estilo escrito
-  junto do componente, no próprio código que monta a tela.
-  Também não chega às dependências ocultas que
-  [[textcite:green2006][p. 342]] acham no sistema formado pelo [[gls:html]]
-  e pelo [[gls:css]].
+  Com a aparência fora da notação, a avaliação não vê o estilo escrito junto do
+  componente, no próprio código que monta a tela.
+  Também não chega às dependências ocultas que [[textcite:green2006][p. 342]]
+  acham no sistema formado pelo [[gls:html]] e pelo [[gls:css]].
 
 ** A avaliação
 
-  A avaliação cabe ao autor, que examina o código das implementações dimensão
-  a dimensão, sem participantes, pelas [[glspl:dc]], apresentadas na seção
+  A avaliação cabe ao autor, que examina o código das implementações dimensão a
+  dimensão, sem participantes, pelas [[glspl:dc]], apresentadas na seção
   [[ref:sec:dcs]].
 
-  Em cada rodada, a avaliação percorre as 14 [[glspl:dc]] da lista
-  completa [[cite:blackwell2003][p. 115-118]], definidas na seção
-  ref:sec:as-dimensoes, e não um subconjunto
-  escolhido antes, porque a escolha prévia pode atrapalhar, e o conjunto
-  inteiro traz resultados inesperados e úteis [[cite:blackwell2001][p. 332]].
+  Em cada rodada, a avaliação percorre as 14 [[glspl:dc]] da lista completa
+  [[cite:blackwell2003][p. 115-118]], definidas na seção ref:sec:as-dimensoes, e
+  não um subconjunto escolhido antes, porque a escolha prévia pode atrapalhar, e
+  o conjunto inteiro traz resultados inesperados e úteis
+  [[cite:blackwell2001][p. 332]].
   Para a análise, o trabalho as agrupa pelo que descrevem.
-  Oito tratam da notação: /nível de abstração/, /proximidade de
-  descrição/, /consistência/, /concisão/, /operações mentais difíceis/,
-  /dependências ocultas/, /expressividade de papel/ e /notação secundária/.
-  Para [[textcite:green2006][p. 334]], duas delas, a expressividade de
-  papel e as operações mentais difíceis, sempre foram mal descritas.
+  Oito tratam da notação: /nível de abstração/, /proximidade de descrição/,
+  /consistência/, /concisão/, /operações mentais difíceis/, /dependências
+  ocultas/, /expressividade de papel/ e /notação secundária/.
+  Para [[textcite:green2006][p. 334]], duas delas, a expressividade de papel e
+  as operações mentais difíceis, sempre foram mal descritas.
   Duas são do sistema, que o ambiente de edição agrava ou atenua: a
   /viscosidade/ e a /propensão a erros/.
-  As outras quatro pesam no ambiente de edição: o /compromisso
-  prematuro/, a /avaliação progressiva/, a /visibilidade/ e a
-  /provisoriedade/.
+  As outras quatro pesam no ambiente de edição: o /compromisso prematuro/, a
+  /avaliação progressiva/, a /visibilidade/ e a /provisoriedade/.
   Destas, a avaliação lê a face que aparece na notação, porque os próprios
   autores suspeitam que há uma zona cinzenta entre as dimensões da notação e as
   do ambiente [[cite:green2006][p. 357]].
 
   Nenhuma dimensão é boa ou má em si, e a avaliação sempre leva em conta a
   atividade a apoiar [[cite:blackwell2003][p. 115]].
-  Na primeira rodada, as atividades são a busca e a compreensão exploratória
-  do código pronto, e, na segunda e na terceira, a modificação [[cite:blackwell2003][p. 113]].
+  Na primeira rodada, as atividades são a busca e a compreensão exploratória do
+  código pronto, e, na segunda e na terceira, a modificação
+  [[cite:blackwell2003][p. 113]].
 
-  A análise é por interface, como os casos de
-  [[textcite:kiss2014][p. 17-55]], um por seção.
-  A seção de cada interface traz a especificação curta, as cenas, a
-  captura da tela e, logo abaixo, o módulo principal do Web Component e
-  do React, inteiro menos os =import=, com as linhas numeradas.
-  Seguem as 14 [[glspl:dc]], cada uma em poucas linhas, que citam as linhas
-  da listagem em vez de repetir o trecho, com “sem diferença” quando os
-  modelos de programação não diferem nela.
-  Em cada [[gls:dc]], a análise aponta se a diferença está na coordenação,
-  na montagem da tela ou na ligação entre as duas.
-  Na mesma seção ficam as rodadas da interface: a segunda, com o /diff/
-  de cada mudança, e, na Busca, no Login e no Placar ao Vivo, a terceira,
-  com os cinco passos.
-  Cada passo entra como /diff/ quando ele é mais curto que a listagem
-  nova, senão como a listagem nova inteira, com as linhas que mudaram
-  realçadas, e o entorno segue a mesma regra depois da análise.
+  A análise é por interface, como os casos de [[textcite:kiss2014][p. 17-55]],
+  um por seção.
+  A seção de cada interface traz a especificação curta, as cenas, a captura da
+  tela e, logo abaixo, o módulo principal do Web Component e do React, inteiro
+  menos os =import=, com as linhas numeradas.
+  Seguem as 14 [[glspl:dc]], cada uma em poucas linhas, que citam as linhas da
+  listagem em vez de repetir o trecho, com “sem diferença” quando os modelos de
+  programação não diferem nela.
+  Em cada [[gls:dc]], a análise aponta se a diferença está na coordenação, na
+  montagem da tela ou na ligação entre as duas.
+  Na mesma seção ficam as rodadas da interface: a segunda, com o /diff/ de cada
+  mudança, e, na Busca, no Login e no Placar ao Vivo, a terceira, com os cinco
+  passos.
+  Cada passo entra como /diff/ quando ele é mais curto que a listagem nova,
+  senão como a listagem nova inteira, com as linhas que mudaram realçadas, e o
+  entorno segue a mesma regra depois da análise.
   O anexo guarda só o domínio de cada interface.
-  Como as sete interfaces se leem inteiras, o avaliador não escolhe a
-  interface que dá a evidência de cada [[gls:dc]], nem antes nem depois de
-  ver o código.
+  Como as sete interfaces se leem inteiras, o avaliador não escolhe a interface
+  que dá a evidência de cada [[gls:dc]], nem antes nem depois de ver o código.
 
-  Na segunda e na terceira rodada, o /diff/ de cada mudança apoia a
-  viscosidade: a mesma mudança, preparada antes e feita em cada
-  implementação, como no teste de [[textcite:green1996d][p. 162]], mostra
-  quantas ações ela pede, e quantas outras restauram a consistência
-  [[cite:blackwell2003][p. 115]].
-  A concisão tem ainda o apoio de uma contagem das linhas não vazias e
-  sem comentários de cada implementação, sem o domínio e o estilo, e com
-  a montagem da tela onde ela estiver: no Web Component, o texto em
-  [[gls:html]] e os =createElement=; no React, o JSX.
+  Na segunda e na terceira rodada, o /diff/ de cada mudança apoia a viscosidade:
+  a mesma mudança, preparada antes e feita em cada implementação, como no teste
+  de [[textcite:green1996d][p. 162]], mostra quantas ações ela pede, e quantas
+  outras restauram a consistência [[cite:blackwell2003][p. 115]].
+  A concisão tem ainda o apoio de uma contagem das linhas não vazias e sem
+  comentários de cada implementação, sem o domínio e o estilo, e com a montagem
+  da tela onde ela estiver: no Web Component, o texto em [[gls:html]] e os
+  =createElement=; no React, o JSX.
 
-  A comparação fecha numa tabela-síntese, que reúne o perfil de cada
-  modelo de programação nas [[glspl:dc]] [[cite:blackwell2003][p. 107-108 e 118]],
-  com uma linha por [[gls:dc]] e uma coluna por modelo: duas na primeira e
-  na segunda rodada, e seis com a terceira.
+  A comparação fecha numa tabela-síntese, que reúne o perfil de cada modelo de
+  programação nas [[glspl:dc]] [[cite:blackwell2003][p. 107-108 e 118]], com uma
+  linha por [[gls:dc]] e uma coluna por modelo: duas na primeira e na segunda
+  rodada, e seis com a terceira.
   Cada célula dá a posição do modelo na [[gls:dc]] e de que interface vem a
   evidência, e a mesma tabela se lê por exigência de coordenação.
-  Da primeira rodada para as outras duas, a linha de cada [[gls:dc]] diz se
-  a diferença entre os modelos de programação fica /mantida/,
-  /ampliada/, /reduzida/, /anulada/, /invertida/ ou /surgida/, e a célula
-  diz se a posição do modelo /sobe/, /desce/ ou /fica igual/.
+  Da primeira rodada para as outras duas, a linha de cada [[gls:dc]] diz se a
+  diferença entre os modelos de programação fica /mantida/, /ampliada/,
+  /reduzida/, /anulada/, /invertida/ ou /surgida/, e a célula diz se a posição
+  do modelo /sobe/, /desce/ ou /fica igual/.
   Esses rótulos são deste trabalho, e não de uma fonte.
 
-  Quem avalia pelas [[glspl:dc]] o que construiu tem conflito de
-  interesse e, num sistema implementado ao longo de muito tempo, tende a não
-  ver os problemas que se acostumou a contornar cite:dagit2006.
-  O conflito diminui num sistema ainda em formação, e usar as [[glspl:dc]]
-  tarde no próprio sistema é melhor do que não usá-las cite:dagit2006.
+  Quem avalia pelas [[glspl:dc]] o que construiu tem conflito de interesse e,
+  num sistema implementado ao longo de muito tempo, tende a não ver os problemas
+  que se acostumou a contornar cite:dagit2006.
+  O conflito diminui num sistema ainda em formação, e usar as [[glspl:dc]] tarde
+  no próprio sistema é melhor do que não usá-las cite:dagit2006.
 
 ** As dimensões
    :PROPERTIES:
    :CUSTOM_ID: sec:as-dimensoes
    :END:
 
-  Cada uma das 14 [[glspl:dc]] vem abaixo com a definição curta e a
-  explicação de [[textcite:blackwell2003][p. 115-118]], na ordem do
-  agrupamento de “A avaliação”, com a página de cada uma.
-  Cada uma traz também um exemplo da web, escolhido por este trabalho,
-  como [[textcite:kiss2014][p. 12-14]] faz com as dele.
-  Os exemplos ilustram a dimensão e não antecipam a posição de nenhuma
-  das tecnologias comparadas.
+  Cada uma das 14 [[glspl:dc]] vem abaixo com a definição curta e a explicação
+  de [[textcite:blackwell2003][p. 115-118]], na ordem do agrupamento de “A
+  avaliação”, com a página de cada uma.
+  Cada uma traz também um exemplo da web, escolhido por este trabalho, como
+  [[textcite:kiss2014][p. 12-14]] faz com as dele.
+  Os exemplos ilustram a dimensão e não antecipam a posição de nenhuma das
+  tecnologias comparadas.
 
   - Nível de abstração: :: os tipos e a disponibilidade de mecanismos de
-    abstração. Uma abstração muda a notação de base, e o sistema que
-    permite muitas é potencialmente difícil de aprender (p. 116-117).
-    Uma função dá nome a um cálculo que se repete, e quem a chama não
-    precisa saber como ele se faz.
+    abstração.
+    Uma abstração muda a notação de base, e o sistema que permite muitas é
+    potencialmente difícil de aprender (p. 116-117).
+    Uma função dá nome a um cálculo que se repete, e quem a chama não precisa
+    saber como ele se faz.
   - Proximidade de descrição: :: o quanto a representação se aproxima do
-    domínio, ou o quanto a notação se relaciona com o resultado que ela
-    descreve (p. 117). Uma tabela em [[gls:html]], escrita linha a linha
-    e célula a célula, tem a forma da tabela que aparece na tela.
-  - Consistência: :: semânticas parecidas se expressam em formas
-    sintáticas parecidas. O usuário infere a estrutura pelos padrões da
-    notação, e a informação parecida que se apresenta de maneiras
-    diferentes fica obscurecida e compromete a usabilidade (p. 117). No [[gls:dom]], um tratador de
-    clique se liga tanto pela propriedade =onclick= quanto por
-    =addEventListener=.
-  - Concisão: :: a verbosidade da linguagem. Há notações prolixas, que
-    ocupam espaço demais na área de exibição (p. 117). A função de seta
-    escreve um /callback/ com menos símbolos que a expressão =function=.
-  - Operações mentais difíceis: :: a demanda alta sobre os recursos
-    cognitivos, por exigir demais da memória de trabalho ou por pedir
-    objetivos aninhados em muitos níveis (p. 117). /Callbacks/ aninhados
-    em vários níveis obrigam o leitor a guardar de cabeça em que ponto de
-    cada um ele está.
-  - Dependências ocultas: :: vínculos importantes entre entidades que não
-    se veem. Se uma entidade cita outra, que cita uma terceira, alterar a
-    terceira pode ter repercussões inesperadas, como nas células de uma
-    planilha e nos /links/ do [[gls:html]] (p. 116). Uma regra global de
-    [[gls:css]], escrita longe do elemento, muda a aparência dele sem que
-    o código que monta o elemento a cite.
+    domínio, ou o quanto a notação se relaciona com o resultado que ela descreve
+    (p. 117).
+    Uma tabela em [[gls:html]], escrita linha a linha e célula a célula, tem a
+    forma da tabela que aparece na tela.
+  - Consistência: :: semânticas parecidas se expressam em formas sintáticas
+    parecidas.
+    O usuário infere a estrutura pelos padrões da notação, e a informação
+    parecida que se apresenta de maneiras diferentes fica obscurecida e
+    compromete a usabilidade (p. 117).
+    No [[gls:dom]], um tratador de clique se liga tanto pela propriedade
+    =onclick= quanto por =addEventListener=.
+  - Concisão: :: a verbosidade da linguagem.
+    Há notações prolixas, que ocupam espaço demais na área de exibição (p. 117).
+    A função de seta escreve um /callback/ com menos símbolos que a expressão
+    =function=.
+  - Operações mentais difíceis: :: a demanda alta sobre os recursos cognitivos,
+    por exigir demais da memória de trabalho ou por pedir objetivos aninhados em
+    muitos níveis (p. 117).
+    /Callbacks/ aninhados em vários níveis obrigam o leitor a guardar de cabeça
+    em que ponto de cada um ele está.
+  - Dependências ocultas: :: vínculos importantes entre entidades que não se
+    veem.
+    Se uma entidade cita outra, que cita uma terceira, alterar a terceira pode
+    ter repercussões inesperadas, como nas células de uma planilha e nos /links/
+    do [[gls:html]] (p. 116).
+    Uma regra global de [[gls:css]], escrita longe do elemento, muda a aparência
+    dele sem que o código que monta o elemento a cite.
   - Expressividade de papel: :: o propósito de uma entidade se infere com
-    facilidade. A notação expressiva deixa ver por que o autor montou a
-    estrutura de certo jeito; nas outras, as entidades se parecem, e as
-    relações entre elas custam a aparecer (p. 116). Um =<button>= diz o
-    papel que um =<div>= com tratador de clique, sem o atributo =role=,
-    esconde.
-  - Notação secundária: :: informação a mais por meios que não a sintaxe
-    formal, como os comentários de uma linguagem de programação e as cores
-    e os formatos que acrescentam informação ao texto (p. 117). A
-    indentação e as linhas em branco dizem ao leitor o que o compilador
+    facilidade.
+    A notação expressiva deixa ver por que o autor montou a estrutura de certo
+    jeito; nas outras, as entidades se parecem, e as relações entre elas custam
+    a aparecer (p. 116).
+    Um =<button>= diz o papel que um =<div>= com tratador de clique, sem o
+    atributo =role=, esconde.
+  - Notação secundária: :: informação a mais por meios que não a sintaxe formal,
+    como os comentários de uma linguagem de programação e as cores e os formatos
+    que acrescentam informação ao texto (p. 117).
+    A indentação e as linhas em branco dizem ao leitor o que o compilador
     ignora.
-  - Viscosidade: :: a resistência à mudança. Um sistema viscoso pede
-    muitas ações do usuário para um objetivo só, seja pela repetição da
-    mesma ação, seja pelas ações que restauram a consistência depois de
-    uma mudança (p. 115). Sem uma ferramenta de refatoração, renomear uma
-    propriedade do estado pede uma edição em cada lugar que a lê.
-  - Propensão a erros: :: a notação convida ao erro, e o sistema protege
-    pouco; mecanismos de prevenção, como a declaração obrigatória de
-    identificadores, reduzem o problema (p. 116). O ouvinte que a
-    interface acrescenta à janela e esquece de remover ao sair da tela
-    continua a responder a eventos.
-  - Compromisso prematuro: :: restrições na ordem de fazer as coisas,
-    como ter de declarar identificadores cedo demais (p. 116). No
-    /TypeScript/ estrito, o parâmetro de uma função declarada à parte
-    precisa do tipo escrito, mesmo antes de o programador saber tudo o que
-    ela vai receber.
-  - Avaliação progressiva: :: o trabalho feito até ali pode ser conferido
-    a qualquer momento, como nos ambientes interpretados, em que o usuário
-    experimenta versões incompletas do programa (p. 118). O servidor de
-    desenvolvimento que recarrega a página a cada arquivo salvo mostra a
-    tela de uma versão ainda incompleta.
+  - Viscosidade: :: a resistência à mudança.
+    Um sistema viscoso pede muitas ações do usuário para um objetivo só, seja
+    pela repetição da mesma ação, seja pelas ações que restauram a consistência
+    depois de uma mudança (p. 115).
+    Sem uma ferramenta de refatoração, renomear uma propriedade do estado pede
+    uma edição em cada lugar que a lê.
+  - Propensão a erros: :: a notação convida ao erro, e o sistema protege pouco;
+    mecanismos de prevenção, como a declaração obrigatória de identificadores,
+    reduzem o problema (p. 116).
+    O ouvinte que a interface acrescenta à janela e esquece de remover ao sair
+    da tela continua a responder a eventos.
+  - Compromisso prematuro: :: restrições na ordem de fazer as coisas, como ter
+    de declarar identificadores cedo demais (p. 116).
+    No /TypeScript/ estrito, o parâmetro de uma função declarada à parte precisa
+    do tipo escrito, mesmo antes de o programador saber tudo o que ela vai
+    receber.
+  - Avaliação progressiva: :: o trabalho feito até ali pode ser conferido a
+    qualquer momento, como nos ambientes interpretados, em que o usuário
+    experimenta versões incompletas do programa (p. 118).
+    O servidor de desenvolvimento que recarrega a página a cada arquivo salvo
+    mostra a tela de uma versão ainda incompleta.
   - Visibilidade: :: a capacidade de ver os componentes com facilidade.
-    Sistemas que enterram a informação em encapsulamentos reduzem a
-    visibilidade (p. 116). O estado que uma biblioteca guarda dentro dela,
-    e que só se lê pelas funções dela, não aparece no código de quem a
-    usa.
+    Sistemas que enterram a informação em encapsulamentos reduzem a visibilidade
+    (p. 116).
+    O estado que uma biblioteca guarda dentro dela, e que só se lê pelas funções
+    dela, não aparece no código de quem a usa.
   - Provisoriedade: :: o grau de compromisso com as ações ou as marcas.
-    Mesmo com restrições rígidas na ordem de fazer as coisas, ajuda poder
-    fazer ações provisórias, como registrar opções de projeto, esboçar ou
-    testar hipóteses do tipo “e se” (p. 117-118). Comentar um
-    trecho para provar outra versão é uma ação provisória no código.
+    Mesmo com restrições rígidas na ordem de fazer as coisas, ajuda poder fazer
+    ações provisórias, como registrar opções de projeto, esboçar ou testar
+    hipóteses do tipo “e se” (p. 117-118).
+    Comentar um trecho para provar outra versão é uma ação provisória no código.
 
 * Footnotes
 
-[fn:versoes] No =package-lock.json=: TypeScript 6.0.3, React 19.3.0,
-Solid 1.9.15 e Lit 3.3.3, com Vite 8.3.1 para o /build/ e Playwright
-1.63.0 para as capturas e o teste de conformidade por comando.
+[fn:versoes] No =package-lock.json=: TypeScript 6.0.3, React 19.3.0, Solid
+1.9.15 e Lit 3.3.3, com Vite 8.3.1 para o /build/ e Playwright 1.63.0 para as
+capturas e o teste de conformidade por comando.

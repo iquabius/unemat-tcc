@@ -1,41 +1,41 @@
 #+EXPORT_FILE_NAME: ../latex/capitulos/intro
 #+SETUPFILE: perguntas.setup
 
-Cada toque num aplicativo de celular, clique num programa de computador ou
-tecla digitada num /site/ gera eventos [[cite:bainomugisha2013][p. 52:1-2]].
-O programa precisa aceitar os eventos a qualquer momento, mesmo enquanto
-executa comandos [[cite:myers1994][p. 79]].
-Esses eventos chegam numa ordem que o programador não escolhe nem pode
-prever [[cite:bainomugisha2013][p. 52:2]].
+Cada toque num aplicativo de celular, clique num programa de computador ou tecla
+digitada num /site/ gera eventos [[cite:bainomugisha2013][p. 52:1-2]].
+O programa precisa aceitar os eventos a qualquer momento, mesmo enquanto executa
+comandos [[cite:myers1994][p. 79]].
+Esses eventos chegam numa ordem que o programador não escolhe nem pode prever
+[[cite:bainomugisha2013][p. 52:2]].
 
 O desenvolvimento de interfaces gráficas é difícil por natureza
 [[cite:myers1994][p. 73]].
 Uma das razões é o código escrito do avesso (/inside-out/), dividido em
 sub-rotinas que o /toolkit/ chama quando ocorrem ações do usuário
 [[cite:myers1994][p. 75 e 79]].
-Esse estilo, orientado a eventos, complica muito a compreensão e a
-manutenção do programa [[cite:fischer2007][p. 134]].
+Esse estilo, orientado a eventos, complica muito a compreensão e a manutenção do
+programa [[cite:fischer2007][p. 134]].
 Como [[textcite:kiss2014][p. 5]], este trabalho não aborda, apesar da
-importância, o projeto da interface gráfica e a usabilidade dela para quem a usa, e
-trata do desenvolvimento de interfaces do ponto de vista da programação.
+importância, o projeto da interface gráfica e a usabilidade dela para quem a
+usa, e trata do desenvolvimento de interfaces do ponto de vista da programação.
 
 As interfaces gráficas costumam ter estado, e essa é uma das principais
-diferenças entre a programação de interfaces e a dos outros programas: o
-estado da aplicação determina a aparência e o comportamento da tela
+diferenças entre a programação de interfaces e a dos outros programas: o estado
+da aplicação determina a aparência e o comportamento da tela
 [[cite:oney2012][p. 230]].
-Programar interfaces exige montar os elementos gráficos na tela e
-coordená-los com o resto do programa.
+Programar interfaces exige montar os elementos gráficos na tela e coordená-los
+com o resto do programa.
 Essa coordenação, tema desta pesquisa, se divide aqui em dois eixos: a
-combinação de eventos [[cite:meijer2012][p. 67]] e o gerenciamento de
-estado [[cite:bainomugisha2013][p. 52:2]].
-O primeiro combina eventos de diferentes fontes, como as teclas digitadas e
-as respostas de uma busca, e o segundo leva cada alteração aos valores que
-dependem dela e à tela.
+combinação de eventos [[cite:meijer2012][p. 67]] e o gerenciamento de estado
+[[cite:bainomugisha2013][p. 52:2]].
+O primeiro combina eventos de diferentes fontes, como as teclas digitadas e as
+respostas de uma busca, e o segundo leva cada alteração aos valores que dependem
+dela e à tela.
 
 No navegador, as sub-rotinas desse código do avesso são /callbacks/
 [[cite:gallaba2015][p. 1]].
-Os /callbacks/, também chamados de /listeners/ ou /event handlers/, são um
-dos mecanismos do /Observer Pattern/
+Os /callbacks/, também chamados de /listeners/ ou /event handlers/, são um dos
+mecanismos do /Observer Pattern/
 [[cites:&bainomugisha2013 p. 52:2;&salvaneschi2017 p. 1125]].
 Como não se sabe em que ordem os /callbacks/ serão chamados, coordenar as
 alterações do estado compartilhado pode ser desconcertante e está longe de ser
@@ -44,154 +44,145 @@ Os /callbacks/ que alteram o [[gls:dom]] muitas vezes levam o programador a
 escrever um código interdependente, opaco e propenso a erros, o chamado código
 espaguete [[cite:oney2012][p. 229]].
 
-A [[gls:pr]] foi proposta como solução para as aplicações orientadas a
-eventos, em que coordenar os /callbacks/ é difícil, com abstrações próprias
-para os eventos e para as alterações de estado
-[[cite:bainomugisha2013][p. 52:2]].
+A [[gls:pr]] foi proposta como solução para as aplicações orientadas a eventos,
+em que coordenar os /callbacks/ é difícil, com abstrações próprias para os
+eventos e para as alterações de estado [[cite:bainomugisha2013][p. 52:2]].
 A forma de escrever o programa pode pesar na compreensão: num experimento
-controlado, quem leu programas escritos
-com [[gls:pr]] os compreendeu melhor do que quem leu as versões dos mesmos
-programas com o /Observer Pattern/ [[cite:salvaneschi2017][p. 1125-1134]].
-Nas três aplicações interativas do experimento, programas de desktop em
-Scala, porém, a diferença não foi significativa
+controlado, quem leu programas escritos com [[gls:pr]] os compreendeu melhor do
+que quem leu as versões dos mesmos programas com o /Observer Pattern/
+[[cite:salvaneschi2017][p. 1125-1134]].
+Nas três aplicações interativas do experimento, programas de desktop em Scala,
+porém, a diferença não foi significativa
 [[cite:salvaneschi2017][p. 1128 e 1133]].
 
-As abstrações também têm custo: nos /frameworks/ de interface
-populares, o ambiente de execução chama as funções que dependem do estado
-quando julga necessário, e essa execução oculta pode tornar difícil
-acompanhar o fluxo real do programa [[cite:grolaux2026][p. 13-14]].
-Em entrevistas com 13 desenvolvedores iOS que usam a [[gls:pr]], o
-comportamento que acontece sozinho, sem estar explícito no código, é um
-dos desafios relatados, e a mudança de paradigma, o mais citado, aparece
-na fala de nove deles [[cite:farias2024][p. 612-613]].
-Os depuradores feitos para o código imperativo, que percorrem o programa
-passo a passo, dificultam acompanhar as dependências entre os dados, e
-isso leva o programador a recorrer à implementação imperativa, menos
-concisa e mais propensa a erros, mas mais fácil de depurar
-[[cite:ramson2024][p. 2]].
-A semântica do React é complexa e sutil, e o programador muitas vezes
-escreve um código que faz o React re-renderizar componentes sem necessidade, o
-que piora o desempenho e o tempo de resposta da interface
-[[cite:khalili2026][p. 2250]].
+As abstrações também têm custo: nos /frameworks/ de interface populares, o
+ambiente de execução chama as funções que dependem do estado quando julga
+necessário, e essa execução oculta pode tornar difícil acompanhar o fluxo real
+do programa [[cite:grolaux2026][p. 13-14]].
+Em entrevistas com 13 desenvolvedores iOS que usam a [[gls:pr]], o comportamento
+que acontece sozinho, sem estar explícito no código, é um dos desafios
+relatados, e a mudança de paradigma, o mais citado, aparece na fala de nove
+deles [[cite:farias2024][p. 612-613]].
+Os depuradores feitos para o código imperativo, que percorrem o programa passo a
+passo, dificultam acompanhar as dependências entre os dados, e isso leva o
+programador a recorrer à implementação imperativa, menos concisa e mais propensa
+a erros, mas mais fácil de depurar [[cite:ramson2024][p. 2]].
+A semântica do React é complexa e sutil, e o programador muitas vezes escreve um
+código que faz o React re-renderizar componentes sem necessidade, o que piora o
+desempenho e o tempo de resposta da interface [[cite:khalili2026][p. 2250]].
 
-  Este trabalho compara /modelos de programação/: na programação de
-  interfaces gráficas, um modo de coordenar evento, estado e tela que uma
-  tecnologia torna possível.
+  Este trabalho compara /modelos de programação/: na programação de interfaces
+  gráficas, um modo de coordenar evento, estado e tela que uma tecnologia torna
+  possível.
   @@latex:\notamudou[list,prepend,caption={\textbf{1. Mudanças desde o projeto de 2017}}]{o projeto comparava paradigmas, a PF e a PR frente à POO com \emph{callbacks}; \textbf{agora se comparam modelos de programação}.}@@
-  A /notação/ é a forma escrita de um modelo de programação numa
-  tecnologia: as palavras e os sinais com que o programador escreve, no
-  código-fonte da aplicação, o tratamento dos eventos, o estado, os valores
-  derivados dele e a tela que os mostra.
+  A /notação/ é a forma escrita de um modelo de programação numa tecnologia: as
+  palavras e os sinais com que o programador escreve, no código-fonte da
+  aplicação, o tratamento dos eventos, o estado, os valores derivados dele e a
+  tela que os mostra.
   @@latex:\notamudou{A montagem da tela, que o projeto deixou de fora, \textbf{passa a fazer parte da notação}.}@@
   A tela entra na notação pela /montagem/: quais elementos ela tem, em que
   hierarquia e com que textos.
 
   Nas tecnologias que este trabalho compara, cada modelo de programação se
   descreve por dois eixos: a /orquestração/, como o código leva o evento ao
-  estado, e a /propagação/, como leva o estado aos valores derivados e à
-  tela.
-  Eles respondem, nessa ordem, à combinação de eventos e ao gerenciamento
-  de estado, e em cada um o modo de escrever vai do imperativo ao
-  declarativo.
-  O modelo de programação junta um modo de cada eixo: o Web
-  Component sem biblioteca é imperativo nos dois, e o React com RxJS, com
-  os derivados escritos com operadores, é declarativo nos dois, por
-  acumulação na orquestração e por combinadores na propagação.
+  estado, e a /propagação/, como leva o estado aos valores derivados e à tela.
+  Eles respondem, nessa ordem, à combinação de eventos e ao gerenciamento de
+  estado, e em cada um o modo de escrever vai do imperativo ao declarativo.
+  O modelo de programação junta um modo de cada eixo: o Web Component sem
+  biblioteca é imperativo nos dois, e o React com RxJS, com os derivados
+  escritos com operadores, é declarativo nos dois, por acumulação na
+  orquestração e por combinadores na propagação.
 
-  Para discutir o quanto uma notação facilita a compreensão e a
-  manutenção, há as [[glspl:dc]], propostas por textcite:green1989.
+  Para discutir o quanto uma notação facilita a compreensão e a manutenção, há
+  as [[glspl:dc]], propostas por textcite:green1989.
   Trabalhos anteriores compararam por elas, ou por questionários derivados
-  delas, paradigmas e linguagens de
-  programação de interfaces e bibliotecas de [[gls:pr]] (seção
-  [[ref:sec:trabalhos-relacionados]]), e [[textcite:kiss2014][p. 104]]
-  deixou como trabalho futuro comparar os /frameworks/ de interface do
-  navegador.
+  delas, paradigmas e linguagens de programação de interfaces e bibliotecas de
+  [[gls:pr]] (seção [[ref:sec:trabalhos-relacionados]]), e
+  [[textcite:kiss2014][p. 104]] deixou como trabalho futuro comparar os
+  /frameworks/ de interface do navegador.
 
   Nenhum desses trabalhos compara, sobre as mesmas interfaces e em tecnologias
   web, modelos de programação do imperativo ao declarativo nos dois eixos.
   O caso mais próximo avalia pelas [[glspl:dc]] a notação de um conjunto de
   controles de interface que os próprios autores escreveram em Angular e
-  estenderam depois em React, e não a notação do React, em que esses
-  controles se escrevem [[cites:&narechania2025;&verma2026]].
-  Fica sem essa comparação, assim, a aplicação interativa na web, do mesmo
-  tipo das que, no desktop, não mostraram ganho significativo da
-  [[gls:pr]] [[cite:salvaneschi2017][p. 1128 e 1133]].
+  estenderam depois em React, e não a notação do React, em que esses controles
+  se escrevem [[cites:&narechania2025;&verma2026]].
+  Fica sem essa comparação, assim, a aplicação interativa na web, do mesmo tipo
+  das que, no desktop, não mostraram ganho significativo da [[gls:pr]]
+  [[cite:salvaneschi2017][p. 1128 e 1133]].
   A lacuna vale para o que encontrou a revisão bibliográfica descrita no
   Apêndice ref:apend:2.
   {{{alvo(p1)}}}Pergunta-se, então (P1): {{{enun-p1}}}
   @@latex:\notamudou{O projeto perguntava \enquote{Quais os conceitos apropriados para programação de interfaces gráficas?}; \textbf{agora se pergunta como difere a usabilidade da notação}.}@@
 
-  [[textcite:kiss2014][p. 103-104]] também propôs, como trabalho
-  futuro, estender ou modificar as interfaces com requisitos novos, sem
-  inchá-las demais.
-  Já o código refatorado para ficar mais legível nem sempre se entende
-  melhor logo depois,
-  para quem está acostumado com a estrutura antiga
+  [[textcite:kiss2014][p. 103-104]] também propôs, como trabalho futuro,
+  estender ou modificar as interfaces com requisitos novos, sem inchá-las
+  demais.
+  Já o código refatorado para ficar mais legível nem sempre se entende melhor
+  logo depois, para quem está acostumado com a estrutura antiga
   [[cite:ammerlaan2015][p. 507]].
-  {{{alvo(p11)}}}(P1.1) {{{enun-p11}}}
-  {{{alvo(p12)}}}(P1.2) {{{enun-p12}}}
+  {{{alvo(p11)}}}(P1.1) {{{enun-p11}}} {{{alvo(p12)}}}(P1.2) {{{enun-p12}}}
   @@latex:\notamudou{\textbf{As duas subperguntas são novas}.}@@
-  Conhecer essas diferenças pode ajudar quem programa interfaces a escolher uma tecnologia
-  sabendo o que o modelo de programação dela facilita e o que dificulta em
-  cada /exigência de coordenação/: o que uma interface gráfica pede ao modelo
-  de programação.
+  Conhecer essas diferenças pode ajudar quem programa interfaces a escolher uma
+  tecnologia sabendo o que o modelo de programação dela facilita e o que
+  dificulta em cada /exigência de coordenação/: o que uma interface gráfica pede
+  ao modelo de programação.
 
    O objetivo geral é comparar, segundo as [[glspl:dc]], a usabilidade das
-   notações de modelos de programação que vão do imperativo ao
-   declarativo, em interfaces típicas da web, em TypeScript.
+   notações de modelos de programação que vão do imperativo ao declarativo, em
+   interfaces típicas da web, em TypeScript.
    Especificamente:
 
    - implementar com Web Component e React sete interfaces gráficas;
-   - estender as sete e refatorar três delas, sem mudar o comportamento,
-     um modo de cada vez;
-   - avaliar pelas 14 [[glspl:dc]] as implementações iniciais, as
-     estendidas e as refatoradas;
-   - sintetizar, por exigência de coordenação, o que cada modelo de
-     programação facilita e o que dificulta, como no estado derivado e na
-     assincronia.
+   - estender as sete e refatorar três delas, sem mudar o comportamento, um modo
+     de cada vez;
+   - avaliar pelas 14 [[glspl:dc]] as implementações iniciais, as estendidas e
+     as refatoradas;
+   - sintetizar, por exigência de coordenação, o que cada modelo de programação
+     facilita e o que dificulta, como no estado derivado e na assincronia.
 
    @@latex:\notamudou[inline]{No projeto, o objetivo geral era demonstrar e analisar conceitos declarativos de PF e PR, e o primeiro objetivo específico, demonstrar a programação declarativa com a PF, se cumpria com programas de processamento de listas. Esse primeiro objetivo vai para a seção \ref{chap:prog}, porque fundamentar conceitos não responde à pergunta, e \textbf{sai dos objetivos}. Os \enquote{programas concretos} em JavaScript passam a sete interfaces em TypeScript, e as DCs, que o projeto não listava, passam às 14 da lista completa.}@@
 
-  A pesquisa, exploratória, é @@latex:\realce{@@uma avaliação qualitativa@@latex:}\notapergunta[list,prepend,caption={\textbf{2. Classificação do método}}]{no projeto, estudo de casos múltiplos (Yin 2001). \textbf{Fica o rótulo novo?} O estudo de caso pede um fenômeno no seu contexto real (Runeson e Höst 2009), e aqui as interfaces se constroem para a comparação. A troca se explica no texto ou só no pedido à coordenação?}@@, pelas [[glspl:dc]], de
-  implementações de um mesmo conjunto de interfaces, um /benchmark/ de
-  notação [[cite:kiss2014][p. 114]].
+  A pesquisa, exploratória, é @@latex:\realce{@@uma avaliação
+  qualitativa@@latex:}\notapergunta[list,prepend,caption={\textbf{2. Classificação do método}}]{no projeto, estudo de casos múltiplos (Yin 2001). \textbf{Fica o rótulo novo?} O estudo de caso pede um fenômeno no seu contexto real (Runeson e Höst 2009), e aqui as interfaces se constroem para a comparação. A troca se explica no texto ou só no pedido à coordenação?}@@,
+  pelas [[glspl:dc]], de implementações de um mesmo conjunto de interfaces, um
+  /benchmark/ de notação [[cite:kiss2014][p. 114]].
   Fora o Contador, as interfaces trazem exigências de coordenação: as de
-  combinação de eventos pesam na Busca com Sugestões, no Login com
-  Quarentena e no Placar ao Vivo, e as de gerenciamento de estado, na
-  Reserva de Passagem, na Planilha e no Desenhador de Círculos.
+  combinação de eventos pesam na Busca com Sugestões, no Login com Quarentena e
+  no Placar ao Vivo, e as de gerenciamento de estado, na Reserva de Passagem, na
+  Planilha e no Desenhador de Círculos.
 
-  As sete interfaces são implementadas na web por duas tecnologias, o
-  núcleo, em passos que mudam um modo de um eixo de cada vez
-  (Figura [[ref:fig:grade-do-nucleo]]).
-  Na propagação /manual/, a imperativa, o programador escreve, nos
-  /callbacks/, a alteração do estado e a atualização da tela
+  As sete interfaces são implementadas na web por duas tecnologias, o núcleo, em
+  passos que mudam um modo de um eixo de cada vez (Figura
+  [[ref:fig:grade-do-nucleo]]).
+  Na propagação /manual/, a imperativa, o programador escreve, nos /callbacks/,
+  a alteração do estado e a atualização da tela
   [[cites:&disch2025 p. 93;&oney2012 p. 229]].
-  Nas declarativas, /por re-renderização/, /granular/ e /por combinadores/,
-  ele descreve a tela em função do estado, e o ambiente de execução a
-  mantém atualizada [[cite:lee2025][p. 289:1 e 289:2]].
-  Na orquestração, os modos /por atribuição/ e /sequencial/ são
-  imperativos, e os modos /por mensagem/ e /por acumulação/, em que o
-  estado seguinte se define em função do evento, são declarativos.
+  Nas declarativas, /por re-renderização/, /granular/ e /por combinadores/, ele
+  descreve a tela em função do estado, e o ambiente de execução a mantém
+  atualizada [[cite:lee2025][p. 289:1 e 289:2]].
+  Na orquestração, os modos /por atribuição/ e /sequencial/ são imperativos, e
+  os modos /por mensagem/ e /por acumulação/, em que o estado seguinte se define
+  em função do evento, são declarativos.
   O núcleo parte do Web Component.
   O passo ao React muda a propagação, de manual a re-renderização, com a
   orquestração por atribuição nos dois.
-  O uso de agentes de inteligência artificial no código e na revisão do
-  texto se declara no Apêndice ref:apend:ia.
+  O uso de agentes de inteligência artificial no código e na revisão do texto se
+  declara no Apêndice ref:apend:ia.
 
   A avaliação se faz em três rodadas.
   A primeira constrói as sete interfaces no núcleo e responde à {{{p1}}}; a
   segunda as estende e responde à {{{p11}}}; a terceira refatora três delas, a
   Busca, o Login e o Placar ao Vivo, e responde à {{{p12}}}.
-  Em cada rodada, a avaliação percorre as 14 [[glspl:dc]], e uma
-  tabela-síntese reúne o perfil de cada modelo de programação, que também
-  se lê por exigência de coordenação.
-  Depois da análise, um entorno situa as células vizinhas, com cada
-  tecnologia num passo a partir do núcleo
-  (Figura [[ref:fig:grade-do-nucleo-e-do-entorno]]).
+  Em cada rodada, a avaliação percorre as 14 [[glspl:dc]], e uma tabela-síntese
+  reúne o perfil de cada modelo de programação, que também se lê por exigência
+  de coordenação.
+  Depois da análise, um entorno situa as células vizinhas, com cada tecnologia
+  num passo a partir do núcleo (Figura
+  [[ref:fig:grade-do-nucleo-e-do-entorno]]).
   @@latex:\notamudou{\textbf{As três rodadas são novas}; o projeto não as previa.}@@
-  A seção ref:chap:cases detalha o delineamento, e as implementações, os
-  testes de conformidade e as capturas ficam em
-  https://github.com/iquabius/unemat-tcc.
+  A seção ref:chap:cases detalha o delineamento, e as implementações, os testes
+  de conformidade e as capturas ficam em https://github.com/iquabius/unemat-tcc.
   @@latex:\notaproxima[inline]{Termos: \enquote{comparar} fica para o objetivo, \enquote{avaliação} para a aplicação das DCs ao código e \enquote{análise} para a parte que apresenta os resultados. Considerar um termo só, \enquote{avaliação}, para a atividade toda. A favor: uma palavra por conceito, sem o leitor se perguntar se são três atividades. Contra: mudam mais frases, e o objetivo geral perde o verbo \enquote{comparar}, que diz o que se faz entre os modelos de programação.}@@
 
   #+CAPTION: O núcleo na grade dos modos de orquestração (do evento ao estado) e de propagação (do estado à tela), com uma seta por passo. A linha tracejada separa, em cada eixo, os modos imperativos dos declarativos.
@@ -311,12 +302,14 @@ que piora o desempenho e o tempo de resposta da interface
   #+end_export
   #+end_figure
 
-  O delineamento tem limitações em quatro pontos: quem avalia, o
-  instrumento, o objeto e a comparação.
-  @@latex:\realce{@@Como a avaliação cabe ao autor, nenhum outro avaliador confere as posições@@latex:}\notapergunta[list,prepend,caption={\textbf{3. Avaliador único}}]{o texto só declara o risco. \textbf{Entra um avaliador externo}, que aplique duas DCs a parte das implementações para comparar as leituras? \textbf{Conhece alguém} que revise o código de uma tecnologia ou faça uma segunda análise de um par?}@@
+  O delineamento tem limitações em quatro pontos: quem avalia, o instrumento, o
+  objeto e a comparação.
+  @@latex:\realce{@@Como a avaliação cabe ao autor, nenhum outro avaliador
+  confere as
+  posições@@latex:}\notapergunta[list,prepend,caption={\textbf{3. Avaliador único}}]{o texto só declara o risco. \textbf{Entra um avaliador externo}, que aplique duas DCs a parte das implementações para comparar as leituras? \textbf{Conhece alguém} que revise o código de uma tecnologia ou faça uma segunda análise de um par?}@@
   em cada dimensão.
-  Em métodos de inspeção, avaliadores diferentes acham problemas bem
-  diferentes na mesma interface [[cite:hertzum2003][p. 183]].
+  Em métodos de inspeção, avaliadores diferentes acham problemas bem diferentes
+  na mesma interface [[cite:hertzum2003][p. 183]].
   A familiaridade do autor com as tecnologias é desigual, maior com o React.
   Na avaliação, que é subjetiva, esse desnível pode favorecer a notação do
   React.
@@ -325,32 +318,31 @@ que piora o desempenho e o tempo de resposta da interface
   diferenças que convém testar depois com programadores
   [[cite:kiss2014][p. 103]], com tarefas de programação e um questionário
   derivado das [[glspl:dc]] [[cite:zimmerle2025][p. 1506]].
-  As [[glspl:dc]] também dizem pouco das escolhas de alto nível, como o
-  modelo de computação, que é o mesmo nas tecnologias web deste trabalho,
-  e a relevância delas começa quando se definem os
-  detalhes [[cite:green1996d][p. 139]].
-  Por isso, a análise compara os modelos de programação pelos detalhes que
-  a notação de cada tecnologia exige no código-fonte.
+  As [[glspl:dc]] também dizem pouco das escolhas de alto nível, como o modelo
+  de computação, que é o mesmo nas tecnologias web deste trabalho, e a
+  relevância delas começa quando se definem os detalhes
+  [[cite:green1996d][p. 139]].
+  Por isso, a análise compara os modelos de programação pelos detalhes que a
+  notação de cada tecnologia exige no código-fonte.
 
-  Mesmo na segunda rodada, as implementações continuam pequenas, um
-  elemento artificial do delineamento, como os sistemas de brinquedo
-  [[cite:stol2018][p. 11:10]], e o que só aparece em programas de grande
-  porte ou ao longo da manutenção fica de fora.
+  Mesmo na segunda rodada, as implementações continuam pequenas, um elemento
+  artificial do delineamento, como os sistemas de brinquedo
+  [[cite:stol2018][p. 11:10]], e o que só aparece em programas de grande porte
+  ou ao longo da manutenção fica de fora.
   O autor reuniu as interfaces gráficas do /benchmark/ de notação para este
-  trabalho, seis delas adaptadas de fontes publicadas que a seção
-  ref:chap:cases apresenta, e escolheu as mudanças da segunda rodada com
-  protótipos e parte das implementações da primeira, antes da avaliação.
+  trabalho, seis delas adaptadas de fontes publicadas que a seção ref:chap:cases
+  apresenta, e escolheu as mudanças da segunda rodada com protótipos e parte das
+  implementações da primeira, antes da avaliação.
   Um /benchmark/ criado por um pesquisador só e pouco usado tende a ter menos
   impacto que um adotado por uma comunidade [[cite:sim2003][p. 76]].
 
-  O delineamento compara categorias, e não artefatos: cada modelo de
-  programação tem uma tecnologia no núcleo, e o perfil dele generaliza a
-  partir dela.
-  Os passos também isolam pouco: o do Web Component ao React muda também
-  a montagem e o modelo de componente, de uma classe a uma função, e a
-  análise separa pelo sinal escrito na notação o que vem de cada mudança.
-  Atribuir as diferenças aos passos supõe que eles se somam, o que só o quadrado do Web Component, do React
-  e dos dois com RxJS testa, na terceira rodada.
+  O delineamento compara categorias, e não artefatos: cada modelo de programação
+  tem uma tecnologia no núcleo, e o perfil dele generaliza a partir dela.
+  Os passos também isolam pouco: o do Web Component ao React muda também a
+  montagem e o modelo de componente, de uma classe a uma função, e a análise
+  separa pelo sinal escrito na notação o que vem de cada mudança.
+  Atribuir as diferenças aos passos supõe que eles se somam, o que só o quadrado
+  do Web Component, do React e dos dois com RxJS testa, na terceira rodada.
 
   Além desta introdução, o texto tem três seções.
   A seção ref:chap:prog reúne os conceitos em que o trabalho se apoia, dos
