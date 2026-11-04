@@ -9,20 +9,26 @@ páginas e a citação de cada ADR pelo número e pelo nome.
 
 O Claude Code o chama a cada mensagem do autor, pelo hook
 UserPromptSubmit do .claude/settings.json, e acrescenta o stdout ao
-contexto antes de o modelo ler a mensagem (saída 0). Saem dois blocos,
-curtos porque chegam a toda mensagem:
+contexto antes de o modelo ler a mensagem (saída 0). Saem dois blocos, e
+o que chega a toda mensagem é curto:
 
-- "Páginas": o bloco "Resumo" de docs/processo/estimativa-de-paginas.md
-  (as páginas do PDF sem o anexo, da análise, do anexo de código e do
-  PDF com o anexo, o delineamento e as decisões em aberto, com a data
-  da conta), um item por linha, como está na nota; depois o "Resumo
-  curto" da nota, de dois itens, para a sessão com a skill i-have-adhd
-  ligada; e quando mostrá-los. Um item começa com "- "; a linha que não
-  começa assim continua o item anterior, que a nota quebrou em 72
-  colunas, e volta a uma linha só, para o agente o copiar sem rejuntar.
-  O bloco some, sem erro, quando a nota, o Resumo ou os itens dele não
-  existem, e a parte do curto some sozinha quando só ele falta: o hook
-  não pode travar a mensagem.
+- "Páginas": sem a menção, só a regra, em uma linha: ao tratar do
+  assunto, o agente lê o Resumo em docs/processo/estimativa-de-paginas.md
+  e o mostra, como o AGENTS.md pede; o bloco inteiro pesa 1,2 KB. Quando
+  a mensagem do autor (o campo prompt do JSON) fala de "página",
+  "delineamento", "rodada" ou do tamanho do texto, do TCC, do PDF, de um
+  capítulo ou da análise, em qualquer caixa, com acento ou sem, e no
+  plural, sai o bloco "Resumo" da nota (as páginas do PDF sem o anexo, da
+  análise, do anexo de código e do PDF com o anexo, o delineamento e as
+  decisões em aberto, com a data da conta), um item por linha, como está
+  na nota; depois o "Resumo curto" da nota, de dois itens, para a sessão
+  com a skill i-have-adhd ligada; e quando mostrá-los. Um item começa com
+  "- "; a linha que não começa assim continua o item anterior, que a nota
+  quebrou em 72 colunas, e volta a uma linha só, para o agente o copiar
+  sem rejuntar. Com a menção, a regra volta no lugar do bloco quando a
+  nota não se lê ou o Resumo ou os itens dele não existem, e a parte do
+  curto some sozinha quando só ele falta: o hook não pode travar a
+  mensagem.
 - "ADR": a forma da citação, com o exemplo do AGENTS.md ("Onde cada
   coisa vive"). Quando a mensagem do autor (o campo prompt do JSON)
   menciona um ADR ("ADR", "ADRs" ou "ADR0029", em qualquer caixa, e não
@@ -43,6 +49,7 @@ import argparse
 import json
 import re
 import sys
+import unicodedata
 from pathlib import Path
 
 NOTA = Path("docs/processo/estimativa-de-paginas.md")
@@ -56,10 +63,26 @@ RESUMO_CURTO = re.compile(r"^\*\*Resumo curto:\*\*\s*(?P<resto>.*)$")
 
 SKILL_DO_CURTO = "i-have-adhd"
 CABECALHO_DO_CURTO = f"Resumo curto, para a skill {SKILL_DO_CURTO} ligada:"
-QUANDO = ("Mostre o Resumo, um item por linha, ao tratar do delineamento, "
-          "das rodadas da avaliação ou do tamanho do texto")
+ASSUNTO = ("ao tratar do delineamento, das rodadas da avaliação ou do tamanho "
+           "do texto")
+QUANDO = f"Mostre o Resumo, um item por linha, {ASSUNTO}"
 QUANDO_O_CURTO = f", e o curto quando a skill {SKILL_DO_CURTO} estiver ligada"
 QUEM_REFAZ = "; quem refizer a conta troca os dois blocos e a data da nota."
+REGRA_DAS_PAGINAS = (
+    f"Páginas: {ASSUNTO}, leia o Resumo em {NOTA} e mostre-o, um item por "
+    f"linha, e o curto quando a skill {SKILL_DO_CURTO} estiver ligada.")
+# Casa com a mensagem sem os acentos: "páginas", "pagina", "rodadas",
+# "tamanho do TCC", "tamanho de um capítulo", "tamanhos dos capítulos";
+# não "paginação" nem "tamanho do botão". O objeto vem na mesma frase de
+# "tamanho", a qualquer distância: o falso disparo custa só o peso do bloco.
+# A busca a partir de um "tamanho" para no seguinte, que também antecede o
+# objeto; sem isso, o custo é quadrático e "tamanho " repetido passa do
+# timeout do hook.
+MENCAO_DE_PAGINAS = re.compile(
+    r"\b(?:paginas?|delineamentos?|rodadas?"
+    r"|tamanhos?\b(?:(?!tamanho)[^.?!])*?"
+    r"\b(?:textos?|tccs?|pdfs?|capitulos?|analises?))\b",
+    re.IGNORECASE)
 REGRA_DOS_ADRS = (
     "ADR: cite pelo número e pelo nome, num link para o arquivo, "
     "\"[ADR 0023: o texto não aprovado fica na árvore de trabalho até a "
@@ -159,6 +182,12 @@ def dados_do_hook(entrada):
     return dados if isinstance(dados, dict) else {}
 
 
+def sem_acentos(texto):
+    """O texto sem os acentos: "página" vira "pagina"."""
+    return "".join(c for c in unicodedata.normalize("NFD", texto)
+                   if not unicodedata.combining(c))
+
+
 def main(argv=None, entrada=None, saida=sys.stdout):
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -168,10 +197,11 @@ def main(argv=None, entrada=None, saida=sys.stdout):
     if dados.get("agent_id") or dados.get("agent_type"):
         return 0
     raiz = args.raiz or Path(__file__).resolve().parent.parent
-    paginas = bloco_das_paginas(raiz)
-    if paginas:
-        print("\n".join(paginas), file=saida)
-    mencionou = MENCAO_DE_ADR.search(dados.get("prompt") or "")
+    prompt = dados.get("prompt") or ""
+    paginas = (bloco_das_paginas(raiz)
+               if MENCAO_DE_PAGINAS.search(sem_acentos(prompt)) else None)
+    print("\n".join(paginas or [REGRA_DAS_PAGINAS]), file=saida)
+    mencionou = MENCAO_DE_ADR.search(prompt)
     print(linha_dos_adrs(adrs(raiz) if mencionou else []), file=saida)
     return 0
 
