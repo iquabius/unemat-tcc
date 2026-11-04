@@ -15,7 +15,7 @@
   “The notation is also consistent with the framework it has been
   implemented in (i.e. React.js), as well as being independent of base
   libraries (via Web Components).” (seção 4, p. 6 da cópia)
-- Lido em: =acervo/verma2026.pdf=, a cópia do arXiv (2604.15342), no
+- Lido em: =acervo/verma2026-superprovenancewidgets.pdf=, a cópia do arXiv (2604.15342), no
   formato da ACM, p. 6; a citação vai sem página até a conferência na
   publicada.
 - Observação: entrou nos trabalhos relacionados por decisão do autor de
@@ -33,7 +33,7 @@
   of SuperProvenanceWidgets using the Cognitive Dimensions of
   Notations”; “The notation is also consistent with the framework it has
   been implemented in (i.e. React.js)” (seção 4, p. 6 da cópia).
-- Lido em: =acervo/verma2026.pdf=, a cópia do arXiv (2604.15342), p. 1 e
+- Lido em: =acervo/verma2026-superprovenancewidgets.pdf=, a cópia do arXiv (2604.15342), p. 1 e
   6; a citação vai sem página, como na 2.7.
 - Observação: “estenderam depois em React” segue o “extension to
   ProvenanceWidgets”: a versão em React acrescenta o rastro entre os

@@ -9,7 +9,7 @@
   Notation framework that allows us to measure usability in five
   different dimensions [21]: understandability, learnability,
   abstraction, expressiveness, and reusability.” (introdução, p. 1507)
-- Lido em: =acervo/zimmerle2025.pdf=, p. 2 do PDF (p. 1507).
+- Lido em: =acervo/zimmerle2025-pr-api-usability.pdf=, p. 2 do PDF (p. 1507).
 - Observação: as bibliotecas são o RxJS e o Bacon.js, como diz a
   introdução (p. 1510 e 1513); as cinco dimensões são as de um
   questionário, e não as 14.
@@ -21,7 +21,7 @@
   e nenhuma variável o guarda.”
 - Trecho: “users are encouraged to use either reduce or scan, a variation
   of the general FP combinator fold, to express the functionality.”
-- Lido em: =acervo/zimmerle2025.pdf=, p. 25 do PDF.
+- Lido em: =acervo/zimmerle2025-pr-api-usability.pdf=, p. 25 do PDF.
 - Observação: a mesma afirmação da introdução, conferida em 2026-10-31.
 - Conferido: 2026-11-01.
 
@@ -32,7 +32,7 @@
   Notation framework that allows us to measure usability in five
   different dimensions [21]: understandability, learnability,
   abstraction, expressiveness, and reusability.” (p. 1507)
-- Lido em: =acervo/zimmerle2025.pdf=, p. 2 do PDF (p. 1507).
+- Lido em: =acervo/zimmerle2025-pr-api-usability.pdf=, p. 2 do PDF (p. 1507).
 - Observação: “sem interface gráfica” é a leitura da nota
   =docs/trabalhos-relacionados-e-lacuna.md=, seção “Zimmerle e Gama 2025 e
   a tese de Lima 2024”: as tarefas são de requisições HTTP.
@@ -45,7 +45,7 @@
   “In total, we defined five tasks [...], all revolving HTTP requests”
   (p. 1513); “a user-centered study was performed involving programming
   tasks” (resumo, p. 1506).
-- Lido em: =acervo/zimmerle2025.pdf=, p. 5 e 8 do PDF.
+- Lido em: =acervo/zimmerle2025-pr-api-usability.pdf=, p. 5 e 8 do PDF.
 - Conferido: 2026-10-06.
 * [[file:../conclusao.org::@@latex:\notaproxima{Trecho vindo da introdução][conclusao: Uma forma de conferir as conclusões de quem avalia]], p. 1512-1513 e 1519
 - Frase: “Uma forma de conferir as conclusões de quem avalia é compará-las
@@ -58,7 +58,7 @@
   containing 24 assertions, can be found in Appendix B” (p. 1513); “In
   total, 12 participants, who did the tasks, made themselves available to
   answer the questionnaire.” (p. 1519)
-- Lido em: =acervo/zimmerle2025.pdf=, p. 7, 8 e 14 do PDF.
+- Lido em: =acervo/zimmerle2025-pr-api-usability.pdf=, p. 7, 8 e 14 do PDF.
 - Observação: as cinco dimensões são as de López-Fernández et al., que os
   autores mapeiam para as DCs de Blackwell e Green (p. 1513). O trecho
   veio da introdução no corte de outubro de 2026; a frase mudou em
@@ -75,7 +75,7 @@
   and time consuming, and very directed to the designers’ perspective”;
   “variations of the framework more centered on the developers’
   perspective” (p. 1508)
-- Lido em: =acervo/zimmerle2025.pdf=, p. 3 do PDF (p. 1508).
+- Lido em: =acervo/zimmerle2025-pr-api-usability.pdf=, p. 3 do PDF (p. 1508).
 - Observação: os autores resumem López-Fernández et al. (2017), Scheller
   e Kühn (2015), Diprose et al. (2017) e Piccioni, Furia e Meyer (2013),
   fora do refs.bib. Até 2026-11-02, a frase citava Lima (2024, p. 37-38),
@@ -90,7 +90,7 @@
 - Trecho: “a user-centered study was performed involving programming
   tasks, a post-task questionnaire based on the Cognitive Dimensions of
   Notation (CDN) framework” (resumo, p. 1506)
-- Lido em: =acervo/zimmerle2025.pdf=, p. 1 do PDF (p. 1506).
+- Lido em: =acervo/zimmerle2025-pr-api-usability.pdf=, p. 1 do PDF (p. 1506).
 - Observação: Kiss diz que convém testar com programadores; Zimmerle e
   Gama dizem como se fez o teste com usuários nas APIs de PR, sem partir
   de uma avaliação analítica anterior, e a frase os cita só pelo meio do

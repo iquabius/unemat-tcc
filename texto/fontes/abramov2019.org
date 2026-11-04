@@ -9,7 +9,7 @@
   difference between $.addClass and $.removeClass calls in jQuery code (our
   "journey") and specifying what the CSS class should be in React code (our
   "destination").” (seção “Synchronization, Not Lifecycle”).
-- Lido em: =acervo/paginas-web/abramov2019-a-complete-guide-to-useeffect.html=.
+- Lido em: =acervo/abramov2019-useeffect.html=.
 - Observação: blog, sem página; ilustra a propagação declarativa, que
   Green (1989; 1996) sustentam.
 - Conferido: 2026-11-02.

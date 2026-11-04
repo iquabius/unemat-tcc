@@ -10,7 +10,7 @@
   the Prolific platform” (p. 2); “RQ2 Summary: Functional constructs are,
   in general, perceived as more challenging to understand than their
   procedural alternatives.” (p. 8)
-- Lido em: =acervo/zid2024.pdf=, p. 2 e 8.
+- Lido em: =acervo/zid2024-pythonic-functional.pdf=, p. 2 e 8.
 - Observação: 183 dos 209 têm menos de cinco anos de experiência (p. 6).
 - Conferido: 2026-11-03.
 * [[file:../modelos.org::Dizer “o quê” não torna][modelos: Dizer “o quê” não torna]], p. 6-7 (a modificação)
@@ -23,7 +23,7 @@
   lambdas. In contrast, complex comprehensions are easier to modify than
   procedural code for list construction. For MRF, no statistically
   significant differences were found.” (p. 7)
-- Lido em: =acervo/zid2024.pdf=, p. 7.
+- Lido em: =acervo/zid2024-pythonic-functional.pdf=, p. 7.
 - Observação: a medida é a chance de a alteração sair correta (p. 6-7).
 - Conferido: 2026-11-03.
 * [[file:../modelos.org::Dizer “o quê” não torna][modelos: Dizer “o quê” não torna]], p. 9 (a depuração)
@@ -33,7 +33,7 @@
   procedural paradigm due to the challenges encountered when debugging
   “functional” code, also because of the lack of suitable tool support.”
   (p. 9)
-- Lido em: =acervo/zid2024.pdf=, p. 9.
+- Lido em: =acervo/zid2024-pythonic-functional.pdf=, p. 9.
 - Observação: a Tabela 10 (p. 8) traz nove menções; o texto da p. 9 diz
   sete, e a frase segue o texto.
 - Conferido: 2026-11-03.

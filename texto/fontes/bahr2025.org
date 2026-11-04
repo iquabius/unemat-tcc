@@ -15,7 +15,7 @@
   cells merely as an efficient underlying implementation of read-only
   signals, these imperative frameworks expose signals as writable cells
   that can be mutated through setters – typically from event callbacks.”
-- Lido em: =acervo/bahr2025.pdf=, p. 25.
+- Lido em: =acervo/bahr2025-modal-frp.pdf=, p. 25.
 - Observação: preprint, sem publicação revisada por pares em 2026-10-31.
   A fonte fala do Solid e dos /frameworks/ com /signals/, e não do React;
   o React entra pela definição do trabalho (o /setter/ no /callback/, ADR

@@ -11,7 +11,7 @@
   action to state this looks like a a lot like another signature uh
   accumulator value to accumulator and it's a signature of array reduce
   function like right so it's a reducer” (15 min 44 s a 16 min 06 s).
-- Lido em: =acervo/outros/abramov2015-live-react-transcricao.md=, blocos
+- Lido em: =acervo/abramov2015-live-react.transcricao.md=, blocos
   [15:23], [15:44] e [16:06].
 - Observação: legenda automática, transcrita como saiu; o trecho não foi
   ouvido no vídeo. Abramov fala da função do /store/ do Flux, que recebe o

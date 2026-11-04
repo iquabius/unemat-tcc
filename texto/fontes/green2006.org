@@ -10,7 +10,7 @@
   fundamental operation of the device is unchanged by reskinning, we want
   an evaluation method that will be invariant across changes of
   appearance.” (p. 333)
-- Lido em: =acervo/green2006-publicada.pdf=, p. 6 do PDF (p. 333).
+- Lido em: =acervo/green2006-cds-achievements.publicada.pdf=, p. 6 do PDF (p. 333).
 - Observação: “e por isso a aparência fica fora” é a ligação do trabalho
   com a fonte; a decisão está no ADR 0041 e na seção 3.1.4.
 - Conferido: 2026-11-01.
@@ -21,7 +21,7 @@
 - Trecho: “From a CDs perspective, with the introduction of abstraction
   mechanisms comes a new layer of notation, in which the abstractions are
   expressed (CSS in this case)” (p. 342)
-- Lido em: =acervo/green2006-publicada.pdf=, p. 15 do PDF (p. 342).
+- Lido em: =acervo/green2006-cds-achievements.publicada.pdf=, p. 15 do PDF (p. 342).
 - Conferido: 2026-11-01.
 
 * [[file:../comparacao.org::Em cada rodada, a avaliação percorre][comparacao: Em cada rodada, a avaliação percorre]], p. 334
@@ -33,7 +33,7 @@
 - Trecho: “Examples here are the ‘hard mental operations’ and the
   ‘role-expressiveness’ dimensions, which have always been poorly
   described” (p. 334)
-- Lido em: =acervo/green2006-publicada.pdf=,
+- Lido em: =acervo/green2006-cds-achievements.publicada.pdf=,
   p. 7 do PDF (p. 334).
 - Conferido: 2026-10-07.
 * [[file:../comparacao.org::Com a aparência fora da notação][comparacao: Com a aparência fora da notação]], p. 342
@@ -47,7 +47,7 @@
   of hidden dependencies.” e “determining what elements on the page are
   affected by a given CSS rule can only be done by exhaustive inspection.
   These are the classic phenomena of hidden dependencies.” (p. 342)
-- Lido em: =acervo/green2006-publicada.pdf=, p. 15 do PDF (p. 342).
+- Lido em: =acervo/green2006-cds-achievements.publicada.pdf=, p. 15 do PDF (p. 342).
 - Conferido: 2026-10-23.
 * [[file:../comparacao.org::Em cada rodada, a avaliação percorre][comparacao: Em cada rodada, a avaliação percorre]], p. 357
 - Frase: “Destas, a avaliação lê a face que aparece na notação, porque os
@@ -56,7 +56,7 @@
 - Trecho: “Should we, then, divide the dimensions into groups? Would that
   simplify things? Unfortunately we suspect that with the current list and
   their definitions, the division is not clean.” (p. 357)
-- Lido em: =acervo/green2006-publicada.pdf=,
+- Lido em: =acervo/green2006-cds-achievements.publicada.pdf=,
   p. 30 do PDF (p. 357).
 - Observação: o ADR das 14 DCs, que saiu de docs/adr/ em 2026-10-25,
   dizia p. 356-357; a frase está na p. 357. O

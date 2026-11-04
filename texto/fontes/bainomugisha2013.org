@@ -14,9 +14,9 @@
   state changes. The reactive programming paradigm has been recently
   proposed as a solution that is well-suited for developing event-driven
   applications.” (p. 52:2)
-- Lido em: =acervo/bainomugisha2013-publicado.pdf=, a versão publicada,
+- Lido em: =acervo/bainomugisha2013-survey-reactive.publicada.pdf=, a versão publicada,
   conferida em 2026-11-01 (a página da citação é a impressa nela); antes,
-  =acervo/bainomugisha2013.pdf=, versão dos autores, p. 2 do
+  =acervo/bainomugisha2013-survey-reactive.pdf=, versão dos autores, p. 2 do
   PDF (cabeçalho “:2”).
 - Observação: substitui, em 2026-10-15, a frase sem fonte “Uma alternativa
   ao /callback/ é a PR” e a vantagem “need not to worry about the order of
@@ -48,9 +48,9 @@
   are automatically recalculated. Reactive programming is essentially
   about embedding the spreadsheet-like model in programming languages.”
   (p. 52:2)
-- Lido em: =acervo/bainomugisha2013-publicado.pdf=, a versão publicada,
+- Lido em: =acervo/bainomugisha2013-survey-reactive.publicada.pdf=, a versão publicada,
   conferida em 2026-11-01 (a página da citação é a impressa nela); antes,
-  =acervo/bainomugisha2013.pdf=, versão dos autores, p. 2 do
+  =acervo/bainomugisha2013-survey-reactive.pdf=, versão dos autores, p. 2 do
   PDF (cabeçalho “:2”).
 - Observação: antes de 2026-10-15, citava a p. 52:1-3, com o exemplo de
   =var3=; a p. 52:1 é o resumo e não traz a planilha.
@@ -66,9 +66,9 @@
   it. Such manual management of state changes and data dependencies is
   complex and error-prone (e.g., performing state changes at a wrong time
   or in a wrong order)” (p. 52:2)
-- Lido em: =acervo/bainomugisha2013-publicado.pdf=, a versão publicada,
+- Lido em: =acervo/bainomugisha2013-survey-reactive.publicada.pdf=, a versão publicada,
   conferida em 2026-11-01 (a página da citação é a impressa nela); antes,
-  =acervo/bainomugisha2013.pdf=, versão dos autores, p. 2 do
+  =acervo/bainomugisha2013-survey-reactive.pdf=, versão dos autores, p. 2 do
   PDF (cabeçalho “:2”).
 - Observação: “Numa interface” vem do contexto do trecho, que fala das
   aplicações interativas e dos eventos externos (mouse, teclado, toques).
@@ -80,7 +80,7 @@
   conhecido como /Callback Hell/ (Bainomugisha et al., 2013, p. 52:2).”
 - Trecho: “In the literature, the problem of callback management is
   infamously known as Callback Hell [Edwards 2009].” (p. 52:2)
-- Lido em: =acervo/bainomugisha2013-publicado.pdf=, p. 52:2.
+- Lido em: =acervo/bainomugisha2013-survey-reactive.publicada.pdf=, p. 52:2.
 - Observação: o termo vem de Edwards (2009, p. 926), que a survey cita;
   ali ele nomeia a coordenação do estado compartilhado entre os
   /callbacks/, e não só o aninhamento. Liga o /callback hell/ da 2.1 à
@@ -100,9 +100,9 @@
   “in a topologically sorted graph [...], thus ensuring that an expression
   is always evaluated after all its dependents have been evaluated” (p.
   52:7)
-- Lido em: =acervo/bainomugisha2013-publicado.pdf=, a versão publicada,
+- Lido em: =acervo/bainomugisha2013-survey-reactive.publicada.pdf=, a versão publicada,
   conferida em 2026-11-01 (a página da citação é a impressa nela); antes,
-  =acervo/bainomugisha2013.pdf=, versão dos autores, p. 5 e 7
+  =acervo/bainomugisha2013-survey-reactive.pdf=, versão dos autores, p. 5 e 7
   do PDF (cabeçalhos “:5” e “:7”).
 - Observação: “a ordem das atualizações não se escreve” é a leitura do
   texto: o trecho diz que a propagação é automática do ponto de vista do
@@ -118,9 +118,9 @@
   applications. It facilitates the development of such applications by
   providing abstractions to express time-varying values and automatically
   managing dependencies between such values.” (resumo, p. 52:1)
-- Lido em: =acervo/bainomugisha2013-publicado.pdf=, a versão publicada,
+- Lido em: =acervo/bainomugisha2013-survey-reactive.publicada.pdf=, a versão publicada,
   conferida em 2026-11-01 (a página da citação é a impressa nela); antes,
-  =acervo/bainomugisha2013.pdf=, versão dos autores, p. 1 do PDF.
+  =acervo/bainomugisha2013-survey-reactive.pdf=, versão dos autores, p. 1 do PDF.
 - Observação: é a definição da PR que a nota de PF e PR
   (=docs/bibliografia/programacao-funcional-e-reativa.md=) pedia na seção 2.
 - Conferido: 2026-11-01.
@@ -133,9 +133,9 @@
 - Trecho: “It introduces the notion of behaviors for representing
   continuous time-varying values and events for representing discrete
   values.” (p. 52:2)
-- Lido em: =acervo/bainomugisha2013-publicado.pdf=, a versão publicada,
+- Lido em: =acervo/bainomugisha2013-survey-reactive.publicada.pdf=, a versão publicada,
   conferida em 2026-11-01 (a página da citação é a impressa nela); antes,
-  =acervo/bainomugisha2013.pdf=, versão dos autores, p. 2 do PDF
+  =acervo/bainomugisha2013-survey-reactive.pdf=, versão dos autores, p. 2 do PDF
   (cabeçalho “:2”).
 - Observação: entrou em 2026-11-01 no lugar do parágrafo da PFR, que
   dizia sem fonte que ela se distingue da PR pelo tempo contínuo e pela
@@ -154,9 +154,9 @@
   assigned a new value (unless the programmer explicitly assigns a new
   value to the variable var3). In reactive programming, the value of the
   variable var3 is always kept up-to-date.” (p. 52:3)
-- Lido em: =acervo/bainomugisha2013-publicado.pdf=, a versão publicada,
+- Lido em: =acervo/bainomugisha2013-survey-reactive.publicada.pdf=, a versão publicada,
   conferida em 2026-11-01 (a página da citação é a impressa nela); antes,
-  =acervo/bainomugisha2013.pdf=, versão dos autores, p. 3 do PDF.
+  =acervo/bainomugisha2013-survey-reactive.pdf=, versão dos autores, p. 3 do PDF.
 - Observação: o /explicitly assigns/ sai como “escreva de novo a
   atribuição”, a forma que o =AGENTS.md= dá para este trecho (“O
   programador escreve, e o programa executa”). A tarefa tcc-5n8c pedia o
@@ -176,9 +176,9 @@
   computations.” (p. 52:6); “Some reactive programming languages use
   either a pull-based or push-based model while others employ both.”
   (p. 52:7)
-- Lido em: =acervo/bainomugisha2013-publicado.pdf=, a versão publicada,
+- Lido em: =acervo/bainomugisha2013-survey-reactive.publicada.pdf=, a versão publicada,
   conferida em 2026-11-01 (a página da citação é a impressa nela); antes,
-  =acervo/bainomugisha2013.pdf=, versão dos autores, p. 5 e 6 do
+  =acervo/bainomugisha2013-survey-reactive.pdf=, versão dos autores, p. 5 e 6 do
   PDF.
 - Observação: é a frase da decisão 9 do autor (2026-11-01), que fica para
   reavaliar no fim da Fase 3 (tcc-2z5k); fecha as tarefas tcc-863p e
@@ -198,9 +198,9 @@
   functional domain specific language developed in the late 1990s to ease
   the construction of graphics and interactive media applications.”
   (p. 52:2)
-- Lido em: =acervo/bainomugisha2013-publicado.pdf=, a versão publicada,
+- Lido em: =acervo/bainomugisha2013-survey-reactive.publicada.pdf=, a versão publicada,
   conferida em 2026-11-01 (a página da citação é a impressa nela); antes,
-  =acervo/bainomugisha2013.pdf=, versão dos autores, p. 2 do
+  =acervo/bainomugisha2013-survey-reactive.pdf=, versão dos autores, p. 2 do
   PDF (cabeçalho “:2”).
 - Observação: a página era “p. 1-2”, a paginação do /preprint/; os dois
   trechos estão na folha 52:2, no formato que o resto do texto usa. Em
@@ -214,9 +214,9 @@
 - Trecho: “it is impossible to predict or control the order of arrival of
   external events and as such control jumps around event handlers as the
   outside environment changes unexpectedly” (p. 52:2)
-- Lido em: =acervo/bainomugisha2013-publicado.pdf=, a versão publicada,
+- Lido em: =acervo/bainomugisha2013-survey-reactive.publicada.pdf=, a versão publicada,
   conferida em 2026-11-01 (a página da citação é a impressa nela); antes,
-  =acervo/bainomugisha2013.pdf=, versão dos autores, p. 2 do
+  =acervo/bainomugisha2013-survey-reactive.pdf=, versão dos autores, p. 2 do
   PDF (cabeçalho “:2”).
 - Observação: dá o porquê da “orquestração de eventos” antes do tema, no
   fim do primeiro parágrafo, o dos eventos (pedido do autor em
@@ -231,9 +231,9 @@
   GUI, which typically needs to react to and coordinate multiple events
   (e.g., mouse clicks, keyboard button presses, multi-touch gestures,
   etc.).” (p. 52:1-2)
-- Lido em: =acervo/bainomugisha2013-publicado.pdf=, a versão publicada,
+- Lido em: =acervo/bainomugisha2013-survey-reactive.publicada.pdf=, a versão publicada,
   conferida em 2026-11-01 (a página da citação é a impressa nela); antes,
-  =acervo/bainomugisha2013.pdf=, versão dos autores, fim da p. 1
+  =acervo/bainomugisha2013-survey-reactive.pdf=, versão dos autores, fim da p. 1
   e começo da p. 2 do PDF (cabeçalho “:2”).
 - Observação: a frase não tinha fonte e dizia “gera um evento”, um por
   ação, que nenhuma fonte sustenta; a survey dá os cliques, as teclas e
@@ -249,9 +249,9 @@
   patterns and event-driven programming), interactive applications are
   typically constructed around the notion of asynchronous callbacks (event
   handlers).” (p. 52:2)
-- Lido em: =acervo/bainomugisha2013-publicado.pdf=, a versão publicada,
+- Lido em: =acervo/bainomugisha2013-survey-reactive.publicada.pdf=, a versão publicada,
   conferida em 2026-11-01 (a página da citação é a impressa nela); antes,
-  =acervo/bainomugisha2013.pdf=, versão dos autores, p. 2 do
+  =acervo/bainomugisha2013-survey-reactive.pdf=, versão dos autores, p. 2 do
   PDF (cabeçalho “:2”).
 - Observação: sustenta o sinônimo /event handlers/ e os /callbacks/ nas
   soluções tradicionais, entre elas os padrões de projeto; o /Observer
@@ -268,9 +268,9 @@
 - Trecho: “To reduce the burden faced by the programmers, there is a need
   for dedicated language abstractions to take care of the event handling
   logic as well as the management of state changes.” (p. 52:2)
-- Lido em: =acervo/bainomugisha2013-publicado.pdf=, a versão publicada,
+- Lido em: =acervo/bainomugisha2013-survey-reactive.publicada.pdf=, a versão publicada,
   conferida em 2026-11-01 (a página da citação é a impressa nela); antes,
-  =acervo/bainomugisha2013.pdf=, versão dos autores, p. 2 do
+  =acervo/bainomugisha2013-survey-reactive.pdf=, versão dos autores, p. 2 do
   PDF (cabeçalho “:2”).
 - Observação: sustenta o eixo do estado; a divisão em dois eixos é do
   trabalho (ver a entrada de meijer2012 no mesmo parágrafo). Checagem

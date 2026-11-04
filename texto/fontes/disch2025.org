@@ -13,9 +13,9 @@
 - Trecho: “Most modern GUI frameworks use an imperative programming model
   that is based on shared mutable state that is read and updated via
   callback functions.” (introdução)
-- Lido em: =acervo/disch2025-aceito.pdf=, p. 1 do manuscrito aceito, sem
+- Lido em: =acervo/disch2025-modal-gui.aceito.pdf=, p. 1 do manuscrito aceito, sem
   a paginação do LNCS; a mesma frase abre a introdução da
-  pré-publicação (=acervo/disch2025.pdf=, p. 1). A p. 93 é a primeira do
+  pré-publicação (=acervo/disch2025-modal-gui.pdf=, p. 1). A p. 93 é a primeira do
   capítulo no LNCS (p. 93-114), como na entrada da introdução.
 - Observação: “modelo de programação”, na fonte, é o modo de programar
   dos /frameworks/, e não a célula deste trabalho; a frase do texto evita
@@ -34,10 +34,10 @@
 - Trecho: “Most modern GUI frameworks use an imperative programming model
   that is based on shared mutable state that is read and updated via
   callback functions.” (introdução, logo depois do resumo)
-- Lido em: =acervo/disch2025-aceito.pdf=, p. 1 do manuscrito aceito,
+- Lido em: =acervo/disch2025-modal-gui.aceito.pdf=, p. 1 do manuscrito aceito,
   conferido em 2026-11-01: ele tem 22 páginas, como o capítulo no LNCS
   (p. 93-114), e o trecho fica no meio da primeira (linhas 32-34 de 48),
-  igual ao da pré-publicação (=acervo/disch2025.pdf=, p. 1); a edição do
+  igual ao da pré-publicação (=acervo/disch2025-modal-gui.pdf=, p. 1); a edição do
   Springer, paga, não foi vista.
 - Observação: substitui Meta (2026a), documentação do React, na definição
   do imperativo (pedido do autor em 2026-10-09).

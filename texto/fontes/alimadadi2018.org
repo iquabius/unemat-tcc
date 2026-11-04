@@ -14,7 +14,7 @@
   “Unfortunately, promises have complex semantics and the intricate
   control- and data-flow present in promise-based code hinders program
   comprehension and can easily lead to bugs.” (resumo, p. 162:1)
-- Lido em: =acervo/alimadadi2018.pdf=, p. 1 do PDF (162:1).
+- Lido em: =acervo/alimadadi2018-broken-promises.pdf=, p. 1 do PDF (162:1).
 - Observação: estava no parágrafo da inversão de controle, que saiu em
   2026-11-01; a frase foi para o das /promises/, que é o assunto dela. Em
   2026-11-02, ganhou a costura “Achatar a estrutura não torna o código

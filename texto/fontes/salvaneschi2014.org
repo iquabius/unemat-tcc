@@ -11,7 +11,7 @@
   reactive language [29], that implement RP principles, among the others
   React.js, Bacon.js, Knockout, Meteor and Reactive.coffee.” (introdução,
   p. 564)
-- Lido em: =acervo/salvaneschi2014.pdf=, p. 1 do PDF (p. 564).
+- Lido em: =acervo/salvaneschi2014-comprehension.pdf=, p. 1 do PDF (p. 564).
 - Observação: a segunda metade da frase é do trabalho, e não da fonte: é
   a tensão que =docs/paradigma-modelo-e-notacao.md=, seção “Tensões que o
   texto precisa enfrentar”, manda o texto enfrentar, e a reexecução do

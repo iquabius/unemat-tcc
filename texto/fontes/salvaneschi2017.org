@@ -12,7 +12,7 @@
   “They provide event streams and operators that transform, filter, and
   combine event streams, but do not attempt to model continuous time”
   (seção 2, p. 1126)
-- Lido em: =acervo/salvaneschi2017.pdf=, p. 2 do PDF (p. 1126).
+- Lido em: =acervo/salvaneschi2017-comprehension-effect.pdf=, p. 2 do PDF (p. 1126).
 - Observação: a segunda frase fala das bibliotecas de PR para linguagens de
   uso geral, “(non-pure) general-purpose languages”, como a frase que abre
   o parágrafo. Que a propagação granular e a por combinadores, e a
@@ -29,7 +29,7 @@
   habilidade de programação dos participantes.”
 - Trecho: a mesma descrição do experimento da entrada da introdução
   (“o experimento”, p. 1125-1134).
-- Lido em: =acervo/salvaneschi2017.pdf=.
+- Lido em: =acervo/salvaneschi2017-comprehension-effect.pdf=.
 - Observação: em 2026-11-01, o parágrafo do desenho saiu da programação
   reativa e se fundiu com o dos números, nos trabalhos relacionados, e
   saiu “em duas rodadas”, palavra das etapas da avaliação neste trabalho.
@@ -44,7 +44,7 @@
   e, nas Tabelas 2 e 3 (p. 1133), as tarefas 8, 9 e 10 sem diferença
   significativa nos acertos nem no tempo. Nos acertos, também as tarefas 1,
   2 e 6 não têm diferença; no tempo, também a 5.
-- Lido em: =acervo/salvaneschi2017.pdf=, p. 4 e 9 do PDF (p. 1128 e 1133).
+- Lido em: =acervo/salvaneschi2017-comprehension-effect.pdf=, p. 4 e 9 do PDF (p. 1128 e 1133).
 - Observação: a ressalva já estava na introdução e faltava nos trabalhos
   relacionados, que traziam só os números a favor da PR. Em 2026-11-03, o
   “só” e as duas medidas ficaram nesta frase, e a da introdução, só com o
@@ -60,7 +60,7 @@
   observables. However, when it comes to program readability, it does not
   make things easier, because of dynamic registration, side effects in
   callbacks, and inversion of control [4].” (p. 1125)
-- Lido em: =acervo/salvaneschi2017.pdf=, p. 1 do PDF (p. 1125).
+- Lido em: =acervo/salvaneschi2017-comprehension-effect.pdf=, p. 1 do PDF (p. 1125).
 - Observação: os /callbacks/ aparecem entre o que o padrão traz, ao lado
   do registro dinâmico; a frase é do autor, na pergunta socrática da
   segunda passada da checagem adversarial.
@@ -94,7 +94,7 @@
   (p. 1133); “Table 2: Person X 2 Test and Fisher’s Exact Test for
   Correctness. Starred Differences are Significant.” e “Table 3:
   Mann-Whitney U Test for Answer Times.” (p. 1133)
-- Lido em: =acervo/salvaneschi2017.pdf=, p. 4, 8 e 9 do PDF (p. 1128,
+- Lido em: =acervo/salvaneschi2017-comprehension-effect.pdf=, p. 4, 8 e 9 do PDF (p. 1128,
   1132 e 1133).
 - Observação: ressalva da própria fonte, que a frase do experimento omitia
   (checagem adversarial de 2026-10-15). A interface gráfica é o domínio
@@ -114,7 +114,7 @@
 - Trecho: o mesmo da entrada do parágrafo “A PR foi proposta como”
   (as aplicações interativas, p. 1128 e 1133), com o Swing da Figura 2
   (p. 1128) e da tarefa 8 (p. 1132).
-- Lido em: =acervo/salvaneschi2017.pdf=, p. 3, 4, 8 e 9 do PDF (p. 1127,
+- Lido em: =acervo/salvaneschi2017-comprehension-effect.pdf=, p. 3, 4, 8 e 9 do PDF (p. 1127,
   1128, 1132 e 1133).
 - Observação: retoma na lacuna o nicho do parágrafo da PR, com o lugar
   do experimento (o desktop) contra o da comparação deste trabalho (a
@@ -135,7 +135,7 @@
   design pattern. Our findings show that program comprehension is
   significantly enhanced by the reactive-programming paradigm” (resumo,
   p. 1125); “Each program is implemented in two versions.” (p. 1128).
-- Lido em: =acervo/salvaneschi2017.pdf=, p. 1 e 4 do PDF (p. 1125 e 1128).
+- Lido em: =acervo/salvaneschi2017-comprehension-effect.pdf=, p. 1 e 4 do PDF (p. 1125 e 1128).
 - Observação: os números do experimento (médias, tempo de resposta) foram
   com o parágrafo inteiro para a seção 2.4 e estão na afirmação de modelos,
   p. 1125-1134, mais abaixo. Em 2026-10-30, “pesa” passou a “pode pesar”:
@@ -150,7 +150,7 @@
 - Trecho: “The study involves 127 subjects and compares reactive programming
   to the traditional object-oriented style with the Observer design
   pattern.” (resumo, p. 1125)
-- Lido em: =acervo/salvaneschi2017.pdf=, p. 1 do PDF; o delineamento
+- Lido em: =acervo/salvaneschi2017-comprehension-effect.pdf=, p. 1 do PDF; o delineamento
   controlado está na entrada do §5.
 - Observação: a frase saiu do §11 em 2026-10-07, para o §14 ligar as
   hipóteses da pesquisa exploratória ao experimento. Em 2026-10-28, a frase
@@ -165,7 +165,7 @@
   needs to continuously and interactively respond to internal or external
   stimuli”; exemplos incluem “user-interactive software, like GUIs and Web
   applications” (p. 1125).
-- Lido em: =acervo/salvaneschi2017.pdf=, p. 1 do PDF.
+- Lido em: =acervo/salvaneschi2017-comprehension-effect.pdf=, p. 1 do PDF.
 - Conferido: 2026-10-09.
 * [[file:../modelos.org::testaram uma afirmação repetida][modelos: testaram uma afirmação repetida]], p. 1125-1134
 - Frase: “Num experimento controlado com 127 estudantes, quem leu os
@@ -183,7 +183,7 @@
   faster. For the tasks 5-8-9-10, H0 cannot be rejected.”; “Finding 2:
   Comprehending programs in the RP style does not require more time than
   comprehending their OO equivalent.” (PDF p. 9, p. 1133)
-- Lido em: =acervo/salvaneschi2017.pdf=, p. 1, 7 e 9 do PDF; as páginas
+- Lido em: =acervo/salvaneschi2017-comprehension-effect.pdf=, p. 1, 7 e 9 do PDF; as páginas
   publicadas (1125 a 1143) se contam do início, sem paginação impressa no
   PDF.
 - Conferido: 2026-10-06; o tempo, em 2026-10-08.
@@ -199,7 +199,7 @@
   applications are usually developed using the Observer design pattern”.
   Na p. 1125, as aplicações reativas incluem “user-interactive software,
   like GUIs and Web applications”: as interativas são parte delas.
-- Lido em: =acervo/salvaneschi2017.pdf=, p. 1 e 3 do PDF (manuscrito;
+- Lido em: =acervo/salvaneschi2017-comprehension-effect.pdf=, p. 1 e 3 do PDF (manuscrito;
   publicada = 1124 + página do PDF).
 - Conferido: 2026-10-09.
 * [[file:../modelos.org::O /Observer Pattern/ separa os observadores][modelos: O Observer Pattern separa os observadores]], p. 1127 (a definição do Observer Pattern)
@@ -209,7 +209,7 @@
 - Trecho: “it decouples observers from observables, i.e., observables do
   not know (hold a static reference to) observers.”; “Conceptually,
   changes flow from observables to observers” (seção 1, p. 1127)
-- Lido em: =acervo/salvaneschi2017.pdf=, p. 3 do PDF (manuscrito;
+- Lido em: =acervo/salvaneschi2017-comprehension-effect.pdf=, p. 3 do PDF (manuscrito;
   publicada = 1124 + página do PDF).
 - Observação: “consomem” e “produzem” vêm de as mudanças irem dos
   observáveis aos observadores; a fonte não usa as duas palavras. Até

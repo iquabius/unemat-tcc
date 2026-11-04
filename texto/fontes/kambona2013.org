@@ -15,7 +15,7 @@
   that are attributed to orchestrating asynchronous callbacks” (seção 7,
   parágrafo “Chained Promises Hell”, p. 8 do PDF); “callback hell or the
   pyramid of doom” (seção 1, p. 1 do PDF).
-- Lido em: =acervo/kambona2013.pdf=, 9 p. sem paginação impressa (artigo
+- Lido em: =acervo/kambona2013-pr-promises.pdf=, 9 p. sem paginação impressa (artigo
   3 dos anais do DYLA '13).
 - Observação: a citação vai sem página, como as de Berry (1989), porque a
   cópia não tem número impresso e o 3 é o número do artigo nos anais; a

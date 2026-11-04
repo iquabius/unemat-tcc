@@ -10,7 +10,7 @@
   the Cognitive Dimensions of Notation [9]” (seção 4.3, p. 7 da cópia);
   “The library is built using Angular but is universally compatible across
   different frameworks through Web Components.” (p. 2 da cópia)
-- Lido em: =acervo/narechania2025.pdf=, a cópia do arXiv (2407.17431),
+- Lido em: =acervo/narechania2025-provenancewidgets.pdf=, a cópia do arXiv (2407.17431),
   p. 2 e 7, sem a paginação da TVCG; a citação vai sem página até a
   conferência na publicada.
 - Observação: entrou nos trabalhos relacionados por decisão do autor de
@@ -33,7 +33,7 @@
   cópia); “The library is built using Angular but is universally
   compatible across different frameworks through Web Components.” (p. 2
   da cópia)
-- Lido em: =acervo/narechania2025.pdf=, a cópia do arXiv (2407.17431),
+- Lido em: =acervo/narechania2025-provenancewidgets.pdf=, a cópia do arXiv (2407.17431),
   p. 1, 2 e 7, sem a paginação da TVCG; a citação vai sem página, como na
   2.7.
 - Observação: entrou na introdução no corte de 2026-11-01, por decisão do

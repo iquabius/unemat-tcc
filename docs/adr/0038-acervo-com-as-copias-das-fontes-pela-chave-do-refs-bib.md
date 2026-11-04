@@ -1,51 +1,71 @@
 # 0038. O acervo, com as cópias das fontes pela chave do refs.bib
 
-2026-10-17. Quem procurava a cópia de uma fonte não sabia o nome dela,
-e quem a movia quebrava a matriz de fontes sem ver: as cópias estavam
-em `tmp/fontes/` (335 arquivos, com a chave do `refs.bib` no nome ou o
-título por extenso), nas pastas de duas pesquisas (78 PDFs) e em
-`tmp/unemat/` (as normas), fora do git, e a matriz (ADR 0035) as cita
-pelo caminho, com a página do PDF, em 63 dos 69 arquivos.
+2026-11-03. O autor abre as cópias à mão e não sabia, pelo nome, de que
+trata cada uma: `salvaneschi2014.pdf` e `salvaneschi2014a.pdf` só dizem
+autor e ano, e o `grep` pelo assunto não as acha. Antes, em 2026-10-17,
+quem procurava a cópia de uma fonte não sabia o nome dela, e quem a movia
+quebrava a matriz de fontes sem ver: as cópias estavam em `tmp/fontes/`
+(335 arquivos, com a chave do `refs.bib` no nome ou o título por extenso),
+nas pastas de duas pesquisas (78 PDFs) e em `tmp/unemat/` (as normas),
+fora do git, e a matriz (ADR 0035) as cita pelo caminho, com a página do
+PDF, em 63 dos 69 arquivos.
 
 Critérios:
 
-- o caminho de toda fonte citada sai da chave, sem índice;
+- a cópia de toda fonte citada se acha pela chave, sem índice;
+- o nome é curto e distingue a obra, e o `grep` por uma palavra do
+  assunto a acha;
 - o que o texto cita não fica num nome de material temporário;
 - a obra sem chave se acha pelo tipo, sem se misturar às citadas;
 - o caminho não muda com o tipo da obra.
 
-O acervo guarda as cópias das fontes pela chave do `refs.bib`: elas
-ficam em `acervo/`, na raiz do repositório, fora do git (`/acervo/*` no
-`.gitignore`), à parte do `tmp/`, porque são o que o texto cita, e não
-material de trabalho. A obra com entrada no `refs.bib` fica na raiz como
-`<chave>.<ext>`, com `<chave>-<variante>` para outra versão ou parte da
-mesma obra (`-preprint`, `-cap1` e outras) e o texto extraído ao lado,
-como `<chave>.txt`; assim o `acervo/<chave>.pdf` vale para toda fonte
-citada. A lida sem chave vai para a pasta do tipo, no modelo dos
-dotfiles (`artigos/`, `teses/`, `normas/` e as outras; os TCCs em
-`tccs/`, por língua; as candidatas de uma busca em
-`candidatas/AAAA-MM-DD-<assunto>/`), com o grau da NBR 14724 conferido
-na folha de rosto. A obra que ganha chave sobe para a raiz no commit do
+O acervo guarda as cópias das fontes pela chave do `refs.bib`, seguida do
+mínimo de palavras que distingue a obra: elas ficam em `acervo/`, na raiz
+do repositório, fora do git (`/acervo/*` no `.gitignore`), à parte do
+`tmp/`, porque são o que o texto cita, e não material de trabalho. A obra
+com entrada no `refs.bib` fica na raiz como
+`<chave>-<palavras>[.<variante>].<ext>`: de uma a três palavras, em geral
+do título, no idioma dele e sem acento, como em
+`salvaneschi2014-comprehension.pdf`. A variante, outra versão ou parte da
+mesma obra (como `.preprint`, `.publicada`, `.transcricao` e `.cap1`), vem
+depois do ponto, para `ls
+acervo/salvaneschi2014-*` não pegar a `salvaneschi2014a`, e o texto
+extraído (`.txt`, `.raw.txt`, `.notes.md`) acompanha o nome do PDF. A lida
+sem chave leva o mesmo nome, com autor e ano no lugar da chave, e vai para
+a pasta do tipo, no modelo dos dotfiles (`artigos/`, `teses/`, `normas/` e
+as outras; os TCCs em `tccs/`, por língua; as candidatas de uma busca em
+`candidatas/AAAA-MM-DD-<assunto>/`), com o grau da NBR 14724 conferido na
+folha de rosto. A obra que ganha chave sobe para a raiz no commit do
 primeiro arquivo da matriz que a cita. De onde veio cada cópia fica em
 `acervo/procedencia.tsv`, a única coisa versionada da pasta (ADR 0039).
 
+Em vez de: o nome só com a chave, como de 2026-10-17 a 2026-11-03; o
+caminho saía da chave sem nem precisar procurar, mas o nome não dizia a
+obra (falha o segundo critério).
+Em vez de: o título inteiro no nome; o `grep` acharia qualquer palavra
+dele, mas o nome deixaria de ser curto, e os títulos longos foram o que a
+passagem ao acervo tirou (falha o segundo critério).
 Em vez de: as cópias em `tmp/fontes/`, como de 2026-10-16 a 2026-10-17;
 nenhum caminho mudava, mas o "tmp" dizia "temporário" do que o texto
 cita, e `fontes/` era a única pasta de `tmp/` sem a data no nome
-(falha o segundo critério).
+(falha o terceiro critério).
 Em vez de: o modelo dos dotfiles para todo o acervo, igual nos dois
 repositórios; o tipo se veria na pasta, mas o caminho mudaria com o
 tipo, do preprint ao artigo publicado, e pediria um índice chave →
-caminho (falha o primeiro e o quarto).
-Em vez de: o acervo plano, só com o nome da chave; uma regra só, mas as
-cerca de 80 obras sem chave ficariam misturadas às citadas (falha o
-terceiro).
-Custo: duas regras convivem no acervo, a chave na raiz e o tipo nas
-pastas; a obra muda de caminho quando ganha chave, e a nota de `docs/`
-que a citou antes muda junto; a passagem ao `acervo/` trocou 145 linhas
-de `texto/`, cerca de 40 fora dele e 22 tarefas abertas ou adiadas, e
-as tarefas fechadas ficam com os caminhos de antes.
+caminho (falha o primeiro e o quinto).
+Em vez de: o acervo plano; uma regra só, mas as cerca de 80 obras sem
+chave ficariam misturadas às citadas (falha o quarto).
+Custo: o caminho já não se escreve de cor a partir da chave: pede `ls`,
+`grep` ou o completar do editor; duas obras sem chave do mesmo autor e ano
+dividem o prefixo, e só as palavras as separam; a cópia nova pede a
+escolha das palavras; duas regras convivem no acervo, a chave na raiz e o
+tipo nas pastas; a obra muda de caminho quando ganha chave, e a nota de
+`docs/` que a citou antes muda junto. A renomeação de 2026-11-03 moveu 491
+arquivos e trocou 387 menções em 95 arquivos e 35 tarefas, 21 delas
+fechadas; dois motivos de fechamento ficam com os nomes de antes, porque o
+`bd update` não tem opção para esse campo.
 
-Fontes: análise e tabela antigo → novo em
+Fontes: tabela antigo → novo em `tmp/pesquisas/2026-11-03-nomes-do-acervo/`;
+análise e tabela da passagem ao acervo em
 `tmp/pesquisas/2026-10-16-organizacao-do-tmp/`; modelo em
 `~/.dotfiles-private/tmp/fontes/`; commit `e556aad9`.

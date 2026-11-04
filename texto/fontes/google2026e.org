@@ -13,7 +13,7 @@
   simple cases, when you know that a given piece of data is only used in a
   single component, it should be safe to mutate the data and call
   requestUpdate(), if you prefer.”
-- Lido em: =acervo/google2026e.html=, seção “Mutating object and array
+- Lido em: =acervo/google2026e-lit-properties.html=, seção “Mutating object and array
   properties”.
 - Observação: que o Lit do Desenhador de Círculos e da Planilha altera a
   lista e os mapas no lugar e chama =requestUpdate()= é do código

@@ -7,7 +7,7 @@
 - Trecho: “We ignore these optimizations because pieces of software such
   as React Compiler [32] have substantially reduced the need to introduce
   these optimizations manually.” (p. 1:10)
-- Lido em: =acervo/wunder2026-preprint.pdf=, p. 10 do PDF.
+- Lido em: =acervo/wunder2026-render-effects.preprint.pdf=, p. 10 do PDF.
 - Observação: preprint do arXiv, sem revisão por pares; ilustra ao lado de
   Lee et al. (2025, p. 289:24), que sustenta a afirmação. “These
   optimizations” são o /caching/ e a memoização da frase anterior da

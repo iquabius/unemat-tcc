@@ -12,7 +12,7 @@
   tasks. So-called ‘clean code’ does not immediately improve one’s
   understanding of code, if one is used to working with the old structures
   present in source code.” (seção V, “Conclusion”, p. 507)
-- Lido em: =acervo/ammerlaan2015.pdf=, p. 4 do PDF.
+- Lido em: =acervo/ammerlaan2015-refactoring-understandability.pdf=, p. 4 do PDF.
 - Observação: a cópia é o preprint dos autores, sem número de página
   impresso; a cópia do ResearchGate é o mesmo arquivo (sha256 igual,
   conferido em 2026-10-29). A edição ocupa as p. 504-507 dos anais do

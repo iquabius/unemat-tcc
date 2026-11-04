@@ -10,7 +10,7 @@
   autocomplete suggestion is selected in the popup, accepts the
   suggestion” (seção Keyboard Interaction, Combobox Keyboard
   Interaction).
-- Lido em: =acervo/w3c2026.html=, página sem data, cópia de 2026-11-01.
+- Lido em: =acervo/w3c2026-combobox.html=, página sem data, cópia de 2026-11-01.
 - Observação: a página não tem número de página nem data; a citação vai
   sem localizador. A especificação da segunda rodada da Busca ainda não
   existe; quais teclas a mudança cobre se decide nela (ADR 0029 cita a

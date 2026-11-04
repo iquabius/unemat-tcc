@@ -11,7 +11,7 @@
   a value evolves over time, you don't need to sort of hunt around the
   code how that how how does that thing work. You just need to look at
   its declaration.” (19 min 12 s a 19 min 52 s)
-- Lido em: =acervo/outros/staltz2015-cyclejs-reactive2015-transcricao.md=,
+- Lido em: =acervo/staltz2015-cyclejs.transcricao.md=,
   blocos [19:12] e [19:32].
 - Observação: legenda automática, transcrita como saiu; o trecho não foi
   ouvido no vídeo. O valor é o contador feito com o =scan= do RxJS

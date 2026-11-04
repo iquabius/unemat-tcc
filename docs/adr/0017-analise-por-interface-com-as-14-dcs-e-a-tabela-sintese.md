@@ -107,7 +107,7 @@ mesmo avaliador, e os seis valores da linha não vêm de fonte
 (`docs/metodo-da-avaliacao.md`, seção "O que muda entre rodadas:
 vocabulário").
 
-Fontes: Kiss (2014, p. 12, 17-55 e 56), em `acervo/kiss2014.pdf`; Ledo
+Fontes: Kiss (2014, p. 12, 17-55 e 56), em `acervo/kiss2014-oo-fp-gui.pdf`; Ledo
 et al. (2018, CHI, p. 9 do PDF), "cherry picking"; Blackwell e Green
 (2003, p. 107-108 e 118); contagem das linhas dos módulos principais em
 2026-10-31 (`docs/processo/estimativa-de-paginas.md`); tarefas tcc-3b6,

@@ -7,7 +7,7 @@
 - Trecho: “In functional programs, there is no notion of time. Functions
   are mathematical functions: when called with the same arguments, they
   always give the same results.” (p. 26)
-- Lido em: =acervo/vanroy2009.pdf=, p. 18 do PDF (p. 26).
+- Lido em: =acervo/vanroy2009-paradigms-dummies.pdf=, p. 18 do PDF (p. 26).
 - Observação: até 2026-11-01, o trecho vinha numa citação em bloco
   traduzida, com o resto do parágrafo (os organismos que crescem).
 - Conferido: 2026-11-01.
@@ -18,7 +18,7 @@
   (Van Roy, 2009, p. 10).”
 - Trecho: “A programming paradigm is an approach to programming a computer
   based on a mathematical theory or a coherent set of principles.” (p. 10)
-- Lido em: =acervo/vanroy2009.pdf=, p. 2 do PDF (p. 10).
+- Lido em: =acervo/vanroy2009-paradigms-dummies.pdf=, p. 2 do PDF (p. 10).
 - Observação: até 2026-11-01, a definição vinha numa citação em bloco
   traduzida, com “Programação é uma disciplina extensa” antes.
 - Conferido: 2026-11-01.
@@ -29,7 +29,7 @@
 - Trecho: “It is not enough that libraries have been written in the
   language to support the paradigm. The language’s kernel language should
   support the paradigm.” (p. 14)
-- Lido em: =acervo/vanroy2009.pdf=, p. 6 do PDF (p. 14).
+- Lido em: =acervo/vanroy2009-paradigms-dummies.pdf=, p. 6 do PDF (p. 14).
 - Observação: o critério é o da Figura 2 da fonte, que diz que linguagens
   dão suporte a cada paradigma; é a tensão com os modelos de programação
   deste trabalho, que se escrevem todos no TypeScript (ADR 0021).
@@ -43,7 +43,7 @@
   programming style even in languages that do not directly support them,
   just as object-oriented programming is possible in C with the right
   programmer attitude.” (p. 10)
-- Lido em: =acervo/vanroy2009.pdf=, p. 2 do PDF (p. 10).
+- Lido em: =acervo/vanroy2009-paradigms-dummies.pdf=, p. 2 do PDF (p. 10).
 - Observação: até 2026-11-01, sem página, num parágrafo próprio depois da
   defesa do multiparadigma.
 - Conferido: 2026-11-01.
@@ -55,6 +55,6 @@
   concepts. All but the smallest toy problems require different sets of
   concepts for different parts. This is why programming languages should
   support many paradigms.” (p. 10)
-- Lido em: =acervo/vanroy2009.pdf=,
+- Lido em: =acervo/vanroy2009-paradigms-dummies.pdf=,
   p. 2 do PDF (p. 10).
 - Conferido: 2026-10-08.

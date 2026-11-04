@@ -55,9 +55,9 @@ Em 2026-10-26:
 |---|---|---|---|---|
 | A execução oculta nos *frameworks* reativos | Grolaux, Nguyen e Vanderdonckt 2026 (`grolaux2026`) | 14 | em `docs/trabalhos-relacionados-e-lacuna.md`, seção "Trechos dos trabalhos mais próximos" | conferido |
 | A tensão: as dependências ocultas diminuem no ReactFX e no Elm, e a abstração fica mais exigente | Kiss 2014 (`kiss2014`) | 97 | idem | conferido |
-| O comportamento implícito como barreira | Farias, Zimmerle e Gama 2024 (`farias2024`), SBES | 612 | a categoria "Implicit Behavior", "behavior that occurs automatically, without clear explicitness in the source code"; "Things seemed to be done by magic, I didn't understand well" (P2) | conferido em 2026-10-26, `acervo/farias2024.pdf`, p. 4 do PDF; a página dos anais é a do PDF mais 608 |
-| O efeito que muda o estado do pai | Hwang et al. 2026, HookLens, PacificVis, DOI 10.1109/pacificvis68791.2026.00036 | 2 e 4 | o padrão complica o entendimento por "unpredictable State values changes" (p. 2); "predicting their outcomes is challenging" (p. 4) | conferido em 2026-10-26, `acervo/hwang2026-preprint.pdf`, preprint v2 do arXiv |
-| As reações genéricas das *Active Expressions* | Ramson, Brand, Lincke e Hirschfeld 2024, JOT 23(1), DOI 10.5381/jot.2024.23.1.a4 | 5 | "it is hard to predict the effects of a callback before its execution. This also makes it hard to determine the full dependency graph." | conferido em 2026-10-26, `acervo/ramson2024.pdf`; fala do sistema deles, e não da PR em geral |
+| O comportamento implícito como barreira | Farias, Zimmerle e Gama 2024 (`farias2024`), SBES | 612 | a categoria "Implicit Behavior", "behavior that occurs automatically, without clear explicitness in the source code"; "Things seemed to be done by magic, I didn't understand well" (P2) | conferido em 2026-10-26, `acervo/farias2024-rxswift.pdf`, p. 4 do PDF; a página dos anais é a do PDF mais 608 |
+| O efeito que muda o estado do pai | Hwang et al. 2026, HookLens, PacificVis, DOI 10.1109/pacificvis68791.2026.00036 | 2 e 4 | o padrão complica o entendimento por "unpredictable State values changes" (p. 2); "predicting their outcomes is challenging" (p. 4) | conferido em 2026-10-26, `acervo/hwang2026-hooklens.preprint.pdf`, preprint v2 do arXiv |
+| As reações genéricas das *Active Expressions* | Ramson, Brand, Lincke e Hirschfeld 2024, JOT 23(1), DOI 10.5381/jot.2024.23.1.a4 | 5 | "it is hard to predict the effects of a callback before its execution. This also makes it hard to determine the full dependency graph." | conferido em 2026-10-26, `acervo/ramson2024-active-expressions.pdf`; fala do sistema deles, e não da PR em geral |
 
 A tensão entre Kiss e Grolaux é só aparente: Kiss fala da dependência
 entre valores, que a PR torna explícita; Grolaux, de quando o código
@@ -68,7 +68,7 @@ roda, que a PR esconde. É material para a DC das dependências ocultas.
 | Para quê | Fonte | Página | Trecho | Leitura |
 |---|---|---|---|---|
 | As ferramentas do imperativo não servem à PR, e quem programa volta ao imperativo | Ramson et al. 2024 | 2 | "These inadequate tools thus hinder programmers from embracing RP concepts and make them resort to a less concise and more error-prone, albeit easier to debug, imperative implementation." | conferido em 2026-10-26 |
-| A depuração das construções funcionais | Zid, Zampetti, Antoniol e Di Penta 2024, ICSE, DOI 10.1145/3597503.3639211 | 9 | "debugging functional constructs is seen as challenging"; para P135, os laços dão "more visibility into the program flow and state" | conferido em 2026-10-26, `acervo/zid2024.pdf`, página do PDF |
+| A depuração das construções funcionais | Zid, Zampetti, Antoniol e Di Penta 2024, ICSE, DOI 10.1145/3597503.3639211 | 9 | "debugging functional constructs is seen as challenging"; para P135, os laços dão "more visibility into the program flow and state" | conferido em 2026-10-26, `acervo/zid2024-pythonic-functional.pdf`, página do PDF |
 
 Só pelo resumo, ainda sem o texto completo: Salvaneschi e Mezini 2016
 (`salvaneschi2016`, ICSE, DOI 10.1145/2884781.2884815), em que só se
@@ -81,11 +81,11 @@ Alabor e Stolze 2020 (REBLS, DOI 10.1145/3427763.3428313), no RxJS.
 
 | Para quê | Fonte | Página | Trecho | Leitura |
 |---|---|---|---|---|
-| A semântica leva a re-renderizações sem necessidade | Khalili, Gokhale, Turcotte, Xu e Tip 2026, ICSE '26, DOI 10.1145/3744916.3773235 | 2250 | "React's semantics are complex and subtle, and programmers often write code that gives rise to unnecessary re-rendering, which hurts performance and responsiveness." | conferido em 2026-10-26, `acervo/khalili2026.pdf`, versão publicada |
+| A semântica leva a re-renderizações sem necessidade | Khalili, Gokhale, Turcotte, Xu e Tip 2026, ICSE '26, DOI 10.1145/3744916.3773235 | 2250 | "React's semantics are complex and subtle, and programmers often write code that gives rise to unnecessary re-rendering, which hurts performance and responsiveness." | conferido em 2026-10-26, `acervo/khalili2026-re-rendering.pdf`, versão publicada |
 | A prevalência | Khalili et al. 2026 | 2257 | ao menos um dos cinco antipadrões em 92,1% de 7.758 projetos; os cinco saíram da inspeção manual de 40 repositórios | conferido em 2026-10-26 |
 | O custo da correção | Khalili et al. 2026 | 2260 | a complexidade ciclomática média sobe de 281,17 para 292,35, e o tempo de renderização cai 20,54% | conferido em 2026-10-26; o custo medido é de desempenho |
 | Os *hooks* mais usados são os que mais geram dúvida | Hwang et al. 2026 | 2 | as perguntas sobre `useState` e `useEffect` "account for 82% of all Hooks-related posts" no Stack Overflow de 2020 a 2024 | conferido em 2026-10-26; a frase da p. 1 sobre código "unpredictable" é atribuída por eles a outras duas fontes |
-| Os *code smells* de React | Ferreira 2023, tese, UFMG, hdl.handle.net/1843/59120 | 20, 72 e 79 | 12 *smells*, tirados da literatura cinzenta (52 documentos, p. 102) e de entrevistas com seis desenvolvedores; 2.565 ocorrências nos dez projetos React mais populares do GitHub (p. 72) | conferido em 2026-10-26, `acervo/ferreira2023.pdf`, página impressa |
+| Os *code smells* de React | Ferreira 2023, tese, UFMG, hdl.handle.net/1843/59120 | 20, 72 e 79 | 12 *smells*, tirados da literatura cinzenta (52 documentos, p. 102) e de entrevistas com seis desenvolvedores; 2.565 ocorrências nos dez projetos React mais populares do GitHub (p. 72) | conferido em 2026-10-26, `acervo/ferreira2023-react-maintenance.pdf`, página impressa |
 | As saídas imperativas dentro do declarativo | Ferreira 2023 | 56 e 72 | o *force update* e a manipulação direta do DOM estão entre os cinco *smells* novos, "features very specific to React" (p. 56); o *force update* em sete projetos, 41 ocorrências (p. 72) | conferido em 2026-10-26 |
 | O custo das *props* na re-renderização | Ferreira 2023 | 55 | um entrevistado: o excesso de *props* "is worse in React because every change in a prop generates a new request to update the view" | conferido em 2026-10-26 |
 
@@ -123,8 +123,8 @@ resumem na p. 33.
 
 | Para quê | Fonte | Página | Trecho | Leitura |
 |---|---|---|---|---|
-| A definição | Bainomugisha et al. 2013 (`bainomugisha2013`) | seção 3.3, p. 6 da cópia | "Glitches are update inconsistencies that may occur during the propagation of changes"; "This can only happen in languages employing a push-based evaluation model." No resumo, a prevenção é "subtle in reactive programs" | conferido em 2026-10-26, `acervo/bainomugisha2013.pdf` (preprint; a página 52:N da publicada, a conferir) |
-| Também no *callback* | Kiss 2014 | 118-119 | copia a definição de Bainomugisha et al. e acrescenta: "Glitches are not exclusive to FRP. They can also happen in classical callback code such as in JavaFX"; o Scala.Rx e o Elm os evitam sozinhos, o ReactFX dá meios de evitá-los à mão; "If the paradigm automatically prevents glitches then this is a win" | conferido em 2026-10-26, `acervo/kiss2014.pdf`, Apêndice E |
+| A definição | Bainomugisha et al. 2013 (`bainomugisha2013`) | seção 3.3, p. 6 da cópia | "Glitches are update inconsistencies that may occur during the propagation of changes"; "This can only happen in languages employing a push-based evaluation model." No resumo, a prevenção é "subtle in reactive programs" | conferido em 2026-10-26, `acervo/bainomugisha2013-survey-reactive.pdf` (preprint; a página 52:N da publicada, a conferir) |
+| Também no *callback* | Kiss 2014 | 118-119 | copia a definição de Bainomugisha et al. e acrescenta: "Glitches are not exclusive to FRP. They can also happen in classical callback code such as in JavaFX"; o Scala.Rx e o Elm os evitam sozinhos, o ReactFX dá meios de evitá-los à mão; "If the paradigm automatically prevents glitches then this is a win" | conferido em 2026-10-26, `acervo/kiss2014-oo-fp-gui.pdf`, Apêndice E |
 | O teste que Kiss propõe | Kiss 2014 | 104 | como trabalho futuro, "A requirement that tests for the absence of glitches" | conferido em 2026-10-26 |
 
 No Placar ao Vivo, a carteira, que entrou na segunda rodada e foi

@@ -9,7 +9,7 @@
 # encontrou.” A introdução diz agora só que a lacuna vale para o que
 # encontrou a revisão do Apêndice B, e o apêndice
 # (latex/apendices/apend_II.tex) cita a fonte, com a mesma página. O trecho
-# conferido em 2026-10-06, em acervo/wohlin2014.pdf, p. 3 e 4 do PDF, sem
+# conferido em 2026-10-06, em acervo/wohlin2014-snowballing.pdf, p. 3 e 4 do PDF, sem
 # paginação impressa (EASE '14): “The start set ought to be formulated from
 # keywords in the research question” e “3.2.2 Forward Snowballing” (p. 3);
 # “backward and forward snowballing, the loop is ended” (p. 4).

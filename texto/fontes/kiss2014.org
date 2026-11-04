@@ -11,7 +11,7 @@
   studies. [...] Paradigm and language differences played a more minor
   role. Still, there were situations where they lead to different
   results.” (3.10, “Verdict”, p. 56)
-- Lido em: =acervo/kiss2014.pdf=, p. 29 e 62 do PDF (p. 23 e 56).
+- Lido em: =acervo/kiss2014-oo-fp-gui.pdf=, p. 29 e 62 do PDF (p. 23 e 56).
 - Observação: a introdução cita a p. 23 para o passo do entorno ao
   Cycle.js; aqui, a mesma página sustenta que o paradigma não é a unidade
   comparada. Na p. 56, o Circle Drawer é o caso em que o paradigma
@@ -33,7 +33,7 @@
   this admittedly very important aspect. We are instead concerned with GUI
   development from a programming perspective.” (seção 1.2, “Challenges in
   GUI Development”, p. 5)
-- Lido em: =acervo/kiss2014.pdf=, p. 11 do PDF (p. 5).
+- Lido em: =acervo/kiss2014-oo-fp-gui.pdf=, p. 11 do PDF (p. 5).
 - Observação: a referência [30] de Kiss é o relatório técnico de Myers de
   1993, a versão anterior de Myers (1994).
 - Conferido: 2026-10-12.
@@ -54,7 +54,7 @@
   respect to browser-based GUI frameworks. It would be interesting to
   create some kind of taxonomy of these frameworks and systematically
   compare their viability.” (p. 104)
-- Lido em: =acervo/kiss2014.pdf=, p. 6 e 110 do PDF.
+- Lido em: =acervo/kiss2014-oo-fp-gui.pdf=, p. 6 e 110 do PDF.
 - Observação: as sete interfaces estão na p. 11 (entrada do §17); Kiss as
   chama de /case studies/, e o 7GUIs, de /tasks/.
 - Conferido: 2026-10-06.
@@ -81,7 +81,7 @@
   case studies would not be examined comprehensively in detail.
   Nevertheless, statistical metrics could be applied to judge the quality
   of a solution.” (p. 104)
-- Lido em: =acervo/kiss2014.pdf=, p. 109 e 110 do PDF.
+- Lido em: =acervo/kiss2014-oo-fp-gui.pdf=, p. 109 e 110 do PDF.
 - Observação: em 2026-10-30, na segunda passada da checagem adversarial,
   saiu “avaliou cada implementação num tamanho só”, que não está nas
   p. 103-104, e entraram as duas ressalvas da p. 104, o “without bloating
@@ -107,7 +107,7 @@
   structured in a way as to be a notational benchmark for languages
   and/or libraries/frameworks/toolkits with respect to GUI programming”
   (p. 114, apêndice A).
-- Lido em: =acervo/kiss2014.txt=, p. 110 e 120 do PDF.
+- Lido em: =acervo/kiss2014-oo-fp-gui.txt=, p. 110 e 120 do PDF.
 - Observação: entrou em 2026-10-14, com o vocabulário que o GLOSSARY.md
   registra (verbete /Benchmark/ de notação). Na p. 104, Kiss chama assim
   o TodoMVC, “a single and bigger one instead of a set of case studies”,
@@ -135,7 +135,7 @@
   study and using yet another language or tool would take away the focus
   from the main comparison of the conceptual differences between the two
   paradigms.” (p. 16)
-- Lido em: =acervo/kiss2014.pdf=, p. 22 do PDF (p. 16).
+- Lido em: =acervo/kiss2014-oo-fp-gui.pdf=, p. 22 do PDF (p. 16).
 - Observação: a razão de Kiss é o foco da comparação; que a aparência não
   distingue os modelos de programação é razão deste trabalho (ADR 0041),
   e não de Kiss.
@@ -149,7 +149,7 @@
   be similar to the solutions in ReactFX.” (4.3, p. 96); as soluções em
   Elm são o Counter, o Temperature Converter, o Flight Booker e o Crud
   (4.3, p. 80-96).
-- Lido em: =acervo/kiss2014.pdf=, p. 86-102 do PDF.
+- Lido em: =acervo/kiss2014-oo-fp-gui.pdf=, p. 86-102 do PDF.
 - Observação: a tcc-5n8c pedia esta frase junto da de Kiss nos trabalhos
   relacionados. “Que roda no navegador” é do trabalho: o Elm compila para
   JavaScript, e o resto das tecnologias de Kiss roda na JVM.
@@ -164,7 +164,7 @@
   dimensions Diffuseness and Viscosity are slightly higher compared to the
   solutions from chapter 3. On the other hand, Hidden Dependencies and
   Error-Proneness are reduced.” (4.4, “Verdict”, p. 97)
-- Lido em: =acervo/kiss2014.pdf=, p. 103 do PDF (p. 97).
+- Lido em: =acervo/kiss2014-oo-fp-gui.pdf=, p. 103 do PDF (p. 97).
 - Observação: “é um resultado anterior com que a análise deste trabalho
   pode se comparar” é do trabalho, e não da fonte.
 - Conferido: 2026-11-01.
@@ -179,7 +179,7 @@
   respect to browser-based GUI frameworks. It would be interesting to
   create some kind of taxonomy of these frameworks and systematically
   compare their viability.” (p. 104)
-- Lido em: =acervo/kiss2014.pdf=, p. 6 e 110 do PDF.
+- Lido em: =acervo/kiss2014-oo-fp-gui.pdf=, p. 6 e 110 do PDF.
 - Observação: as sete interfaces estão na p. 11 (entrada do §17); Kiss as
   chama de /case studies/, e o 7GUIs, de /tasks/.
 - Conferido: 2026-10-06.
@@ -194,7 +194,7 @@
   Drawer / Challenges: implementing undo/redo functionality, custom
   drawing, implementing dialog control” (p. 40); “3.9 Cells /
   Challenges: implementing change propagation” (p. 49).
-- Lido em: =acervo/kiss2014.pdf=, p. 23, 31, 46 e 55 do PDF.
+- Lido em: =acervo/kiss2014-oo-fp-gui.pdf=, p. 23, 31, 46 e 55 do PDF.
 - Observação: o nome 7GUIs é o do repositório da dissertação (Apêndice
   A, p. 114). Até 2026-10-31, a frase dizia o Formulário e o /Flight
   Booker/ com a p. 11, a dos sete casos, e as outras três adaptações
@@ -208,7 +208,7 @@
   really tests such an asynchronous behavior which is a fair criticism.
   As future work one of the case studies could be replaced (for example
   Timer) with a case study similar to this example” (nota 26, p. 77).
-- Lido em: =acervo/kiss2014.pdf=, p. 83 do PDF.
+- Lido em: =acervo/kiss2014-oo-fp-gui.pdf=, p. 83 do PDF.
 - Observação: o exemplo da nota é o realce de sintaxe que cancela a
   computação anterior a cada texto novo, como a Busca cancela a busca
   anterior a cada tecla.
@@ -224,7 +224,7 @@
   extending the solutions for the case studies in ScalaFX with Scala.Rx
   and ReactFX. Afterwards, [...] by providing implementations of a
   selection of the case studies in Elm.” (p. 3)
-- Lido em: =acervo/kiss2014.pdf=, p. 9 do PDF (p. 3).
+- Lido em: =acervo/kiss2014-oo-fp-gui.pdf=, p. 9 do PDF (p. 3).
 - Conferido: 2026-10-13.
 * [[file:../modelos.org::A avaliação pelas \[\[glspl:dc\]\] é analítica][modelos: A avaliação pelas DCs é analítica]], p. 8
 - Frase: “[...] e Kiss (2014, p. 8) também chama de analítica a abordagem
@@ -236,7 +236,7 @@
   analytical approach. The Cognitive Dimensions of Notations framework
   (CDs) [43] is a set of standardized criteria for analyzing the
   usability of ‘information artifacts’”
-- Lido em: =acervo/kiss2014.pdf=, p. 14 do PDF (p. 8 impressa).
+- Lido em: =acervo/kiss2014-oo-fp-gui.pdf=, p. 14 do PDF (p. 8 impressa).
 - Conferido: 2026-10-06; de novo em 2026-11-01.
 * [[file:../intro.org::Por ser analítica, e não um experimento][intro: Por ser analítica, e não um experimento]], p. 103
 - Frase: “Por ser analítica, e não um experimento, a avaliação pelas DCs
@@ -245,7 +245,7 @@
 - Trecho: “After first insights have been gained in an analytical fashion,
   it would make sense to follow up with empirical studies to give results
   more meaningfulness.” (p. 103)
-- Lido em: =acervo/kiss2014.pdf=, p. 109 do PDF (p. 103 impressa).
+- Lido em: =acervo/kiss2014-oo-fp-gui.pdf=, p. 109 do PDF (p. 103 impressa).
 - Observação: antes de 2026-10-15, a frase não citava fonte e dizia
   “precisam ser testadas”; o “it would make sense” de Kiss pede o “convém”
   (checagem adversarial). Em 2026-11-01, a frase ganhou o meio do teste,
@@ -258,7 +258,7 @@
 - Trecho: “For each dimension we chose we give a short explanation as
   well as one or two brief examples of its meaning” (p. 12); as
   explicações e os exemplos das seis dimensões dele vão até a p. 14.
-- Lido em: =acervo/kiss2014.pdf=, p. 18 a 20 do PDF (p. 12 a 14
+- Lido em: =acervo/kiss2014-oo-fp-gui.pdf=, p. 18 a 20 do PDF (p. 12 a 14
   impressas).
 - Observação: até 2026-11-01, a seção "Dimensões de avaliação" citava a
   p. 12 pelo “established criteria” e trazia seis dimensões traduzidas
@@ -272,7 +272,7 @@
   paradigma.”
 - Trecho: “As before, the toolkit dominated this evaluation and the
   paradigms did not come into play once again.”
-- Lido em: =acervo/kiss2014.pdf=, p. 29 do PDF.
+- Lido em: =acervo/kiss2014-oo-fp-gui.pdf=, p. 29 do PDF.
 - Conferido: 2026-10-31.
 
 * [[file:../comparacao.org::Contador: :: a lista de contadores][comparacao: a lista das mudanças da segunda rodada]] (a referência circular), p. 54
@@ -283,7 +283,7 @@
   now. It is not immediately obvious how to implement this requirement.
   In an ideal system, feedback loops would be taken care of automatically
   for us.” (p. 54)
-- Lido em: =acervo/kiss2014.pdf=, p. 60 do PDF (p. 54).
+- Lido em: =acervo/kiss2014-oo-fp-gui.pdf=, p. 60 do PDF (p. 54).
 - Observação: Kiss fala de /feedback loops/, o laço de realimentação
   entre células, que o texto chama de referência circular, o nome que a
   planilha eletrônica lhe dá; que a Planilha acusa o erro sem avaliar o
@@ -296,7 +296,7 @@
 - Trecho: as seções 3.3 a 3.9, uma por caso, do “3.3 Counter” (p. 17) ao
   Cells, antes do “3.10 Verdict” (p. 56); cada uma abre pelos
   “Challenges”, mostra as listagens e avalia pelas DCs (“Evaluation”).
-- Lido em: =acervo/kiss2014.pdf=, p. 23 e 62 do PDF (p. 17 e 56).
+- Lido em: =acervo/kiss2014-oo-fp-gui.pdf=, p. 23 e 62 do PDF (p. 17 e 56).
 - Conferido: 2026-10-31.
 
 * [[file:../comparacao.org::A segunda rodada muda o comportamento][comparacao: A segunda rodada muda o comportamento]] (a estratégia dos casos bem maiores), p. 103-104
@@ -313,7 +313,7 @@
   would not be examined comprehensively in detail. Nevertheless,
   statistical metrics could be applied to judge the quality of a
   solution.” (p. 104)
-- Lido em: =acervo/kiss2014.pdf=, p. 109 e 110 do PDF (p. 103 e 104).
+- Lido em: =acervo/kiss2014-oo-fp-gui.pdf=, p. 109 e 110 do PDF (p. 103 e 104).
 - Observação: a estratégia dos casos bem maiores saiu da introdução no
   corte do que vem antes dos objetivos (2026-11-02) e voltou aqui, como a
   estratégia que a segunda rodada não segue, no reaproveitamento das
@@ -334,7 +334,7 @@
   language, paradigm and toolkit for one of the simplest GUI applications.
   Thus, by comparing Counter implementations one can clearly see what
   basic scaffolding is needed” (p. 17)
-- Lido em: =acervo/kiss2014.pdf=, p. 23 do PDF (p. 17).
+- Lido em: =acervo/kiss2014-oo-fp-gui.pdf=, p. 23 do PDF (p. 17).
 - Observação: até 2026-11-01, na introdução, na frase “Na primeira
   rodada, o Contador mostra a estrutura básica”; saiu no corte “Corta a
   introdução e leva às seções 2 e 3 o que é delas”, e a citação voltou ao

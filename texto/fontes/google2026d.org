@@ -13,7 +13,7 @@
   component’s render method is called to update its internal DOM.”;
   render() “should be implemented to return a renderable result (such as
   a TemplateResult) used to render the component's DOM.”
-- Lido em: =acervo/google2026d.html= (página salva em
+- Lido em: =acervo/google2026d-lit-lifecycle.html= (página salva em
   2026-10-13; lit.dev/docs/components/lifecycle/).
 - Observação: que o passo do Web Component ao Lit mantém o modelo de
   componente e a orquestração é do próprio delineamento (ADR 0042), e não

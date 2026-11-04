@@ -306,7 +306,7 @@ Web Component letra por letra.
 
 ## O padrão de Kiss (2014) para o código no texto
 
-Medido em 2026-10-24 em `acervo/kiss2014.pdf` (129 páginas no PDF, 123
+Medido em 2026-10-24 em `acervo/kiss2014-oo-fp-gui.pdf` (129 páginas no PDF, 123
 numeradas). As 14 listagens dos sete casos em Java/JavaFX e
 Scala/ScalaFX vão no corpo do capítulo 3 (p. 11-57), uma a duas páginas
 cada, com a classe inteira, inclusive o `main`, o `launch` e o

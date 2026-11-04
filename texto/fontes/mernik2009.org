@@ -12,7 +12,7 @@
   used and C# Forms for application library. For comparison of XAML and
   C# Forms cognitive dimension framework has been used.” (resumo, p. 180);
   “students (second year of undergraduate computer science)” (seção 3)
-- Lido em: =acervo/mernik2009.pdf=, p. 1 do PDF (p. 180) e a seção 3.
+- Lido em: =acervo/mernik2009-xaml-csharp.pdf=, p. 1 do PDF (p. 180) e a seção 3.
 - Observação: em 2026-11-01, a frase ganhou o instrumento, as DCs pelas
   respostas dos participantes, e a 2.7 passou a dizer de cada trabalho
   como avalia.

@@ -13,7 +13,7 @@
   na linha “Declarative”, “Structure & layout” e “Data binding” são D, e
   “Behavior” é I, com “Event handlers, ECMA, DOM API, host language”
   (p. 765).
-- Lido em: =acervo/mijailovic2014.pdf=, p. 9 do PDF (p. 765).
+- Lido em: =acervo/mijailovic2014-gui-concerns.pdf=, p. 9 do PDF (p. 765).
 - Observação: as seis categorias são Form-oriented, Template-Based,
   Object-Oriented, Hybrid, Declarative e Model-Driven; só a Model-Driven
   marca o comportamento como D. Até 2026-11-01, a fonte sustentava em

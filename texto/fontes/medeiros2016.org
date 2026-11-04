@@ -7,7 +7,7 @@
 - Trecho: “Code in the Cart that handles the addition of a new product is
   typically responsible for triggering the Invoice to update its invoicing
   data” (p. 43).
-- Lido em: =acervo/medeiros2016.pdf=, p. 2 do PDF.
+- Lido em: =acervo/medeiros2016-dynamics-change.pdf=, p. 2 do PDF.
 - Observação: artigo da seção “practice” da CACM, sem revisão por pares
   acadêmica; ilustra a afirmação de Bainomugisha et al. (2013), que a
   sustenta. Medeiros chama esse padrão de passivo e o oposto, em que a

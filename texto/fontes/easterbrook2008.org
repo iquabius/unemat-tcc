@@ -13,7 +13,7 @@
   trecho, a primeira pergunta de Jane, “Is a fisheye-view file navigator
   more efficient than the traditional view for file navigation?”, vira
   “How do fisheye views differ from conventional views?”.
-- Lido em: =acervo/easterbrook2008.pdf=, o livro, p. 287-288 (p. 291-292
+- Lido em: =acervo/easterbrook2008-empirical-methods.pdf=, o livro, p. 287-288 (p. 291-292
   do PDF): as perguntas exploratórias abrem na p. 287, e as
   descritivo-comparativas estão na p. 288; antes, na versão dos autores, p. 3 do PDF, que o autor apagou
   do acervo em 2026-11-02.
@@ -33,7 +33,7 @@
   “Internal validity focuses on the study design, and particularly whether
   the results really do follow from the data. Typical mistakes include the
   failure to handle confounding variables properly” (p. 306)
-- Lido em: =acervo/easterbrook2008.pdf=, o livro, p. 294 e 306 (p. 298
+- Lido em: =acervo/easterbrook2008-empirical-methods.pdf=, o livro, p. 294 e 306 (p. 298
   e 310 do PDF).
 - Observação: até 2026-11-02, a frase citava Prodanov e Freitas (2013,
   p. 54), um manual sem revisão por pares, com “o planejamento da

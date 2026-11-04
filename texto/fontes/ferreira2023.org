@@ -15,7 +15,7 @@
   (DOM): we found five projects with this smell and 26 occurrences in
   total.” (p. 71); “Force Update (FU): we found seven projects that force
   updates and 41 occurrences in total.” (p. 72)
-- Lido em: =acervo/ferreira2023.pdf=, p. 57, 72 e 73 do PDF (p. 56,
+- Lido em: =acervo/ferreira2023-react-maintenance.pdf=, p. 57, 72 e 73 do PDF (p. 56,
   71 e 72).
 - Observação: “duas saídas imperativas dentro do modelo declarativo” é
   leitura deste trabalho, e não de Ferreira (decisão do autor de

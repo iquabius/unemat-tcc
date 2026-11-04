@@ -10,7 +10,7 @@
   get wrong, and adds extra code to maintain.” (seção “What does React
   Compiler do?”); a seção “Before React Compiler” mostra o exemplo com
   =memo=, =useMemo= e =useCallback=.
-- Lido em: =acervo/paginas-web/meta2026e-react-compiler.html=.
+- Lido em: =acervo/meta2026e-react-compiler.html=.
 - Observação: documentação, literatura cinzenta; só ilustra. Saiu de
   modelos.org, seção “Programação reativa”, em 2026-11-03 e está
   estacionada no delineamento, à espera de um parágrafo com a listagem de

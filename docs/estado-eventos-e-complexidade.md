@@ -299,7 +299,7 @@ A cadeia, com a fonte de cada elo:
    cadeia fica toda em fontes revisadas: estado implícito, sequência
    escrita pelo programador, complexidade acidental. Järvi et al. põem
    os defeitos no código que coordena eventos. Conferido em 2026-10-15
-   (`acervo/edwards2009.pdf`, p. 5 do PDF; a p. 1
+   (`acervo/edwards2009-coherent-reaction.pdf`, p. 5 do PDF; a p. 1
    do PDF é a 925).
 
 ## Pendências

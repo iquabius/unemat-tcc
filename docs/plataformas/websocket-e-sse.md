@@ -39,11 +39,11 @@ em `acervo/paginas-web/` e `acervo/artigos/`.
 | Fonte | Versão | Cópia |
 |---|---|---|
 | Fette e Melnikov, RFC 6455, *The WebSocket Protocol*, IETF, dez. 2011 | texto oficial | `acervo/paginas-web/ietf2011-rfc6455.txt` |
-| WHATWG, HTML Standard, §9.2 *Server-sent events* | Living Standard, 2026-10-22 | `acervo/paginas-web/whatwg2026-server-sent-events.html` |
+| WHATWG, HTML Standard, §9.2 *Server-sent events* | Living Standard, 2026-10-22 | `acervo/whatwg2026-sse.html` |
 | WHATWG, *WebSockets Standard* | Living Standard, 2026-10-19 | `acervo/paginas-web/whatwg2026-websockets.html` |
 | MDN, *EventSource*; *Using server-sent events*; *WebSocket*; *Writing WebSocket client applications* | modificadas em 2025-03-13, 2026-09-03, 2024-09-25 e 2025-11-22 | `acervo/paginas-web/mozilla2026-*.html` |
 | Loreto et al., RFC 6202, *Known Issues and Best Practices for the Use of Long Polling and Streaming in Bidirectional HTTP*, IETF, abr. 2011 (informativo) | texto oficial | `acervo/paginas-web/ietf2011-rfc6202.txt` |
-| Murley, Ma, Mason, Bailey e Kharraz, *WebSocket Adoption and the Landscape of the Real-Time Web*, WWW '21, p. 1192-1203, DOI 10.1145/3442381.3450063 (CC BY 4.0) | PDF da página do autor | `acervo/artigos/murley2021.pdf`, sem chave no `refs.bib` |
+| Murley, Ma, Mason, Bailey e Kharraz, *WebSocket Adoption and the Landscape of the Real-Time Web*, WWW '21, p. 1192-1203, DOI 10.1145/3442381.3450063 (CC BY 4.0) | PDF da página do autor | `acervo/artigos/murley2021-websocket-adoption.pdf`, sem chave no `refs.bib` |
 
 Não abriram: Pimentel e Nickerson (2012, *IEEE Internet Computing*,
 DOI 10.1109/MIC.2012.64), que compara o WebSocket com *polling*, e não

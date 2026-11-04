@@ -7,7 +7,7 @@
   inconclusivos (Sadowski; Kurniawan, 2011, p. 9) [...].”
 - Trecho: “user studies which compare programming languages or systems are
   often very expensive and typically inconclusive.”
-- Lido em: =acervo/sadowski2011.pdf=, p. 1 do PDF (resumo).
+- Lido em: =acervo/sadowski2011-heuristic-evaluation.pdf=, p. 1 do PDF (resumo).
 - Observação: até 2026-11-01, a frase dizia “estudos com programadores”
   e “muitas vezes inconclusivos”; passou a “estudos com usuários” e “em
   geral”, como “user studies” e “typically”.

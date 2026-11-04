@@ -10,7 +10,7 @@
   time, in milliseconds. This must initially be an implementation-defined
   value, probably in the region of a few seconds” (§ 9.2.2), e “user agents
   might introduce an exponential backoff delay” (§ 9.2.3).
-- Lido em: =acervo/paginas-web/whatwg2026-server-sent-events.html=, Living
+- Lido em: =acervo/whatwg2026-sse.html=, Living
   Standard de 2026-10-22, cópia de 2026-10-24.
 - Observação: a frase atribui a reconexão ao navegador, e não ao
   programador; o aviso “Reconectando…” é da mudança da segunda rodada

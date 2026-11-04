@@ -10,7 +10,7 @@
   handled by an update function to produce a new model” (p. 14:4); “The
   update function takes a message and previous model as its arguments, and
   produces a new model.” (p. 14:5).
-- Lido em: =acervo/fowler2020.pdf=, p. 4-5 do PDF.
+- Lido em: =acervo/fowler2020-mvu-session-types.pdf=, p. 4-5 do PDF.
 - Observação: o texto diz “estado” onde Fowler diz “model”, porque na
   p. 14:4 o modelo “contains the state of the application” e o parágrafo
   do contador fala de estado.

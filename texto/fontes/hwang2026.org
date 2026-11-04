@@ -11,7 +11,7 @@
   analysis of Stack Overflow posts from 2020 to 2024 reveals that questions
   about these two Hooks account for 82% of all Hooks-related posts,
   indicating that developers frequently struggle to use them” (p. 2)
-- Lido em: =acervo/hwang2026-preprint.pdf=, p. 2 (preprint do arXiv, v2).
+- Lido em: =acervo/hwang2026-hooklens.preprint.pdf=, p. 2 (preprint do arXiv, v2).
 - Observação: as páginas são as do preprint; o artigo saiu no PacificVis
   2026, cuja versão não está no acervo. O que o =useState= e o =useEffect=
   fazem segue a descrição da mesma página.
@@ -26,6 +26,6 @@
   pattern complicates the understanding of the application’s behavior due
   to unpredictable State values changes” (p. 2); “predicting their
   outcomes is challenging” (p. 4)
-- Lido em: =acervo/hwang2026-preprint.pdf=, p. 2 e 4 (preprint do arXiv,
+- Lido em: =acervo/hwang2026-hooklens.preprint.pdf=, p. 2 e 4 (preprint do arXiv,
   v2).
 - Conferido: 2026-11-03.

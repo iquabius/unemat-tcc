@@ -6,7 +6,7 @@
   Nguyen; Vanderdonckt, 2026, p. 13).”
 - Trecho: “Common reactive systems like React or Vue rely on a virtual DOM
   mechanism” (p. 13).
-- Lido em: =acervo/grolaux2026.pdf=, p. 7 do PDF (p. 13).
+- Lido em: =acervo/grolaux2026-async-await-ui.pdf=, p. 7 do PDF (p. 13).
 - Conferido: 2026-10-12.
 * [[file:../modelos.org::O /callback/ fragmenta o fluxo de controle][modelos: O callback fragmenta o fluxo de controle]], p. 8
 - Frase: “Em 2026, o tratamento de eventos nas interfaces ainda se apoia em
@@ -16,7 +16,7 @@
   rely on callbacks or listener-based mechanisms, which fragment the program
   logic across multiple handlers and make complex interaction flows
   difficult to express and maintain.” (seção 2, p. 8)
-- Lido em: =acervo/grolaux2026.pdf=, p. 2 do PDF (p. 8).
+- Lido em: =acervo/grolaux2026-async-await-ui.pdf=, p. 2 do PDF (p. 8).
 - Observação: estava no parágrafo da inversão de controle, que saiu em
   2026-11-01; a frase foi para o da fragmentação, que a fonte também diz
   (“fragment the program logic”).
@@ -34,7 +34,7 @@
   directly, and additional architectural structures are often necessary to
   regain a coherent representation of the GUI behavior. StreamAsync helps
   in mitigating this accidental complexity [22]” (p. 10)
-- Lido em: =acervo/grolaux2026.pdf=, p. 4 do PDF (p. 10).
+- Lido em: =acervo/grolaux2026-async-await-ui.pdf=, p. 4 do PDF (p. 10).
 - Observação: a referência [22] do trecho é Kulkarni et al. (2015), e não
   Moseley e Marks (2006), que o artigo cita na p. 8; a frase atribui o
   termo a Grolaux et al., e a 2.2 define a complexidade acidental por
@@ -50,7 +50,7 @@
   abria por “Com as /promises/”.
 - Trecho: “Promises [34] improved this by flattening the structure (Listing
   2), yet complex logic remains trapped in callback chains.” (p. 9)
-- Lido em: =acervo/grolaux2026.pdf=, p. 3 do PDF (p. 9).
+- Lido em: =acervo/grolaux2026-async-await-ui.pdf=, p. 3 do PDF (p. 9).
 - Observação: até 2026-11-02, “As /promises/ achatam o aninhamento dos
   /callbacks/”. “Achatar” é o verbo que a documentação em português dá a
   /flatten/ (MDN, =Array.prototype.flat=); o objeto passou a ser a
@@ -69,7 +69,7 @@
   frameworks, a reactive function is called implicitly when deemed
   necessary. Hidden execution can make understanding the actual execution
   flow quite hard.” (p. 14)
-- Lido em: =acervo/grolaux2026.pdf=, p. 7 e 8 do PDF (p. 13-14).
+- Lido em: =acervo/grolaux2026-async-await-ui.pdf=, p. 7 e 8 do PDF (p. 13-14).
 - Observação: “o mesmo custo” é síntese deste trabalho, que junta esta
   frase à de Alimadadi et al. (2018); nenhuma das duas fontes compara os
   lados. “/Frameworks/ de interface populares” traduz /popular reactive
@@ -81,7 +81,7 @@
   operações assíncronas em estilo sequencial (Grolaux et al., 2026, p. 9).”
 - Trecho: “async/await [14] solves this by allowing asynchronous operations
   to be written in a synchronous-like style”.
-- Lido em: =acervo/grolaux2026.pdf=, p. 3 do PDF.
+- Lido em: =acervo/grolaux2026-async-await-ui.pdf=, p. 3 do PDF.
 - Observação: a p. 8 dizia o tratamento dos eventos de interface em estilo
   sequencial, que é a proposta do artigo (StreamAsync), e não um recurso do
   JavaScript; corrigido na checagem de 2026-10-08.
@@ -98,7 +98,7 @@
   loops, functional streams, and reactive programming” (p. 15); “Through
   an implemented proof-of-concept” (resumo, p. 7); “the AsyncIterable
   interface of modern JavaScript” (p. 9).
-- Lido em: =acervo/grolaux2026.pdf=, p. 1, 3 e 9 do PDF (p. 7 a 16).
+- Lido em: =acervo/grolaux2026-async-await-ui.pdf=, p. 1, 3 e 9 do PDF (p. 7 a 16).
 - Conferido: 2026-10-06.
 * [[file:../intro.org::As abstrações também têm custo][intro: As abstrações também têm custo]], p. 13-14
 - Frase: “As abstrações também têm custo: nos /frameworks/ de interface
@@ -119,7 +119,7 @@
   popular reactive frameworks, a reactive function is called implicitly
   when deemed necessary. Hidden execution can make understanding the
   actual execution flow quite hard.” (p. 14)
-- Lido em: =acervo/grolaux2026.pdf=, p. 7 e 8 do PDF (p. 13 e 14).
+- Lido em: =acervo/grolaux2026-async-await-ui.pdf=, p. 7 e 8 do PDF (p. 13 e 14).
 - Observação: em 2026-10-27, “as funções que montam ou atualizam a tela”
   virou “as funções que dependem do estado” (checagem adversarial,
   decisão do autor): na p. 13, as “reactive functions” são as
@@ -142,7 +142,7 @@
   2026, p. 9).”
 - Trecho: “Async/Await enables asynchronous event processing to be written
   in a sequential style” (p. 9)
-- Lido em: =acervo/grolaux2026.pdf=, p. 3 do PDF.
+- Lido em: =acervo/grolaux2026-async-await-ui.pdf=, p. 3 do PDF.
 - Conferido: 2026-11-02.
 * [[file:../modelos.org::Os dois modos imperativos da orquestração][modelos: Os dois modos imperativos da orquestração]], p. 9-10 (o cronômetro)
 - Frase: “Num cronômetro na web, que conta os segundos, pausa no botão de
@@ -156,7 +156,7 @@
   button is clicked. At line #8, await stream(...).next() extracts a single
   event of the stream; in other words, it waits until the play button is
   clicked.” (p. 10)
-- Lido em: =acervo/grolaux2026.pdf=, p. 3 e 4 do PDF.
+- Lido em: =acervo/grolaux2026-async-await-ui.pdf=, p. 3 e 4 do PDF.
 - Observação: “na web” vem da listagem, que usa o =setInterval= e o clique
   de um botão do DOM (p. 10); o laço =while (true)= que repete o ciclo fica
   fora da frase. Entrou em 2026-11-02 no lugar de Blackheath e Jones (2016,
@@ -167,5 +167,5 @@
   (Grolaux; Nguyen; Vanderdonckt, 2026, p. 10).”
 - Trecho: “In lines #4-7, the code flow matches one-to-one with the
   behavior of the user interface.” (p. 10)
-- Lido em: =acervo/grolaux2026.pdf=, p. 4 do PDF.
+- Lido em: =acervo/grolaux2026-async-await-ui.pdf=, p. 4 do PDF.
 - Conferido: 2026-11-02.

@@ -492,7 +492,7 @@ survey.stackoverflow.co/2024 e /2025, api.devographics.com (502),
 mozilla.github.io/standards-positions (`merged-data.json`) e as issues
 945 e 76, WebKit/standards-positions (`summary.json`) e a issue 292,
 `@mdn/browser-compat-data` 8.1.7 (2026-10-22), 2026-10-25; Kiss (2014,
-p. 41 e 44), em `acervo/kiss2014.pdf`; ADRs 0029, 0031 e 0038; a tarefa
+p. 41 e 44), em `acervo/kiss2014-oo-fp-gui.pdf`; ADRs 0029, 0031 e 0038; a tarefa
 tcc-l7qe. Os dados brutos, a lista de consultas (`consultas.tsv`) e os
 scripts estão em `tmp/pesquisas/2026-10-25-medida-das-bibliotecas/`.
 

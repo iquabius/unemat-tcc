@@ -10,7 +10,7 @@
   incluindo melhoria da produtividade, melhoria do bem-estar do usuário,
   prevenção do estresse, aumento da acessibilidade e redução do risco de
   danos.” (3.7, nota 2, p. 3)
-- Lido em: =acervo/abnt2024.pdf=, p. 11 do PDF.
+- Lido em: =acervo/abnt2024-iso9241-210.pdf=, p. 11 do PDF.
 - Conferido: 2026-11-02.
 * [[file:../modelos.org::O programa também precisa ser robusto][modelos: O programa também precisa ser robusto]], p. 17 (princípios)
 - Frase: “Entre os princípios que convém considerar no projeto de um sistema
@@ -19,7 +19,7 @@
 - Trecho: “Convém que os seguintes princípios (retirados da ISO 9241-110)
   sejam considerados ao projetar sistemas interativos: [...] e)
   controlabilidade; f) tolerância a erros; [...]” (7.4.2.1, p. 17)
-- Lido em: =acervo/abnt2024.pdf=, p. 25 do PDF.
+- Lido em: =acervo/abnt2024-iso9241-210.pdf=, p. 25 do PDF.
 - Observação: a norma não menciona Nielsen; cita heurísticas de usabilidade
   só como apoio à avaliação por inspeção (3.13, nota 2, p. 4; 7.5.5,
   p. 22). Também não fala de cancelar nem de desfazer: o elo com a frase de

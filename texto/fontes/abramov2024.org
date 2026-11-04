@@ -10,7 +10,7 @@
   doesn't mean that your UI code has to literally be a single function
   taking state as an argument; it only means that the current state
   determines the UI.”
-- Lido em: =acervo/paginas-web/abramov2024-the-two-reacts.html=.
+- Lido em: =acervo/abramov2024-two-reacts.html=.
 - Observação: blog, sem página; ilustra a afirmação de Lee et al. (2025,
   p. 289:1), que a sustenta.
 - Conferido: 2026-11-02.

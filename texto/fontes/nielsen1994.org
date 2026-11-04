@@ -15,7 +15,7 @@
   should be supported”, “D4 Obvious way to undo actions”, “F8 Forgiveness:
   make actions reversible”, “C18 Ability to undo prior commands”, “A6
   Clearly marked exits” e “C19 Ability to re-order or cancel tasks” (p. 153)
-- Lido em: =acervo/nielsen1994.pdf=, p. 1 e 2 do PDF.
+- Lido em: =acervo/nielsen1994-heuristics.pdf=, p. 1 e 2 do PDF.
 - Observação: a descrição da heurística com “Support undo and redo”, que a
   página do NN/g repete, não está neste artigo; aqui ela é o nome de um
   fator, e desfazer e cancelar são os itens que o carregam. “C19” sai como

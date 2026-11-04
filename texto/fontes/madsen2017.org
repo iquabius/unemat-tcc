@@ -7,7 +7,7 @@
 - Trecho: “promises, an alternative mechanism for managing asynchrony that
   enables programmers to chain asynchronous computations while supporting
   proper error handling” (resumo, p. 86:1).
-- Lido em: =acervo/madsen2017.pdf=, p. 1 do PDF (p. 86:1).
+- Lido em: =acervo/madsen2017-promises.pdf=, p. 1 do PDF (p. 86:1).
 - Observação: até 2026-11-02, “as /promises/, que encadeiam”; o sujeito
   passou ao da fonte, o programador, que escreve o encadeamento.
 - Conferido: 2026-10-07; de novo em 2026-11-02.
@@ -23,7 +23,7 @@
   traditional event-driven programming leads to deeply nested code that is
   difficult to understand, a situation that is sometimes referred to as
   ‘callback hell’ or the ‘pyramid of doom’.” (seção 2.1, p. 86:4)
-- Lido em: =acervo/madsen2017.pdf=, p. 4 do PDF (p. 86:4).
+- Lido em: =acervo/madsen2017-promises.pdf=, p. 4 do PDF (p. 86:4).
 - Observação: “um /callback/ dentro do outro” glosa o /deeply nested/; a
   ordem da frase inverte a da fonte, que parte das /promises/. Entrou em
   2026-11-02, na glosa do /callback hell/ pedida pelo autor, e prepara o
@@ -36,7 +36,7 @@
 - Trecho: “Events are typically emitted in response to some external
   activity, e.g., a button being clicked by a user, or a network response
   arriving, and enqueued for processing.” (p. 86:1)
-- Lido em: =acervo/madsen2017.pdf=, p. 1 do PDF (p. 86:1).
+- Lido em: =acervo/madsen2017-promises.pdf=, p. 1 do PDF (p. 86:1).
 - Observação: “o que acontece no ambiente externo” traduz /external activity/. A
   tecla digitada e a mensagem do servidor são exemplos do texto, no lugar
   da /network response/ da fonte: “mensagem” cobre também o que o servidor
@@ -50,7 +50,7 @@
 - Trecho: “[...] and enqueued for processing. In the main event loop, an
   event is selected from the queue and its associated callback is invoked
   and executed until completion.” (p. 86:1)
-- Lido em: =acervo/madsen2017.pdf=, p. 1 do PDF (p. 86:1).
+- Lido em: =acervo/madsen2017-promises.pdf=, p. 1 do PDF (p. 86:1).
 - Observação: “um de cada vez” traduz o /executed until completion/, cada
   /callback/ até o fim antes do seguinte. A frase vem de um rascunho da
   introdução.

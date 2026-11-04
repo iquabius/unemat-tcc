@@ -74,7 +74,7 @@ no cancelamento, cada um com uma política; a conclusão sobre cada eixo
 vem de três ou quatro interfaces.
 
 Fontes: Kiss (2014, p. 17-21, 25, 30, 34, 40, 49, 54 e 77), conferido em
-`acervo/kiss2014.pdf`; Berry e Serrano (2020), em
+`acervo/kiss2014-oo-fp-gui.pdf`; Berry e Serrano (2020), em
 `texto/fontes/berry2020.org`; Meijer (2012), em
 `texto/fontes/meijer2012.org`; o commit `77dac67e`, a decisão de
 2026-10-22; tarefas tcc-5y5g, tcc-j150 e tcc-z6tg.

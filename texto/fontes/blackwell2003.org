@@ -10,7 +10,7 @@
   evaluating designs.” Na mesma página, contra as abordagens da IHC que
   “require extensive, detailed modeling”: “Although its broad-brush
   nature precludes detailed predictions” (p. 106).
-- Lido em: =acervo/blackwell2003-livro.pdf=, p. 4 do PDF (p. 106); a
+- Lido em: =acervo/blackwell2003-notational-systems.livro.pdf=, p. 4 do PDF (p. 106); a
   p. 107 diz que as ferramentas de discussão pedem “the same vocabulary”.
 - Observação: a frase anterior chama a avaliação de analítica no sentido
   de Blandford e Green (2008), o tipo, sem usuários; esta diz o
@@ -31,7 +31,7 @@
   proposed, as will be discussed later)” (p. 115); as dimensões vêm nas
   p. 115-118.
 - Lido em:
-  =acervo/blackwell2003-livro.pdf=,
+  =acervo/blackwell2003-notational-systems.livro.pdf=,
   p. 13 a 16 do PDF (p. 115 a 118).
 - Observação: os nomes em português e a expressividade de papel
   (/role-expressiveness/) seguem o GLOSSARY.md; o agrupamento em oito, duas
@@ -119,7 +119,7 @@
     commitment), it can be useful to make provisional actions such as
     recording potential design options, sketching, or playing ‘what-if’
     games.” (p. 117-118).
-- Lido em: =acervo/blackwell2003-livro.pdf=, p. 13 a 16 do PDF (p. 115
+- Lido em: =acervo/blackwell2003-notational-systems.livro.pdf=, p. 13 a 16 do PDF (p. 115
   a 118).
 - Observação: os nomes em português seguem o GLOSSARY.md e "A
   avaliação"; os exemplos da web, depois de cada definição, são do
@@ -137,8 +137,8 @@
   generate an observed profile.” (p. 107-108); “the second step is to
   scrutinize the system and determine how it lies on each dimension. If
   the two profiles match, all is well.” (p. 118)
-- Lido em: =acervo/blackwell2003-livro.pdf=, p. 5, 6 e 16 do PDF (p. 107,
-  108 e 118); a pré-impressão, =acervo/blackwell2003.pdf=, dá os dois
+- Lido em: =acervo/blackwell2003-notational-systems.livro.pdf=, p. 5, 6 e 16 do PDF (p. 107,
+  108 e 118); a pré-impressão, =acervo/blackwell2003-notational-systems.pdf=, dá os dois
   trechos nas p. 4 e 10 do PDF, com “where to start;” e “scrutinise”.
 - Observação: “posição” e “perfil” vêm daí (decisão do autor em
   2026-10-14; GLOSSARY.md, Posição e Perfil); a fonte compara o perfil

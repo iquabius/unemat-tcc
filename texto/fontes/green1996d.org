@@ -8,7 +8,7 @@
   (the order of execution of statements) at the expense of the declarative
   information (how many types of input are distinguished and how each type
   is handled)” (p. 136-137; “informtion” assim no original)
-- Lido em: =acervo/green1996d.pdf=; a frase começa no fim da p. 136 e
+- Lido em: =acervo/green1996d-cds-vpl.pdf=; a frase começa no fim da p. 136 e
   termina na p. 137.
 - Conferido: 2026-11-01.
 
@@ -24,7 +24,7 @@
   framework has little to say about these high-level choices; its
   relevance starts as the details are worked out.” (p. 139)
 - Lido em:
-  =acervo/green1996d.pdf=,
+  =acervo/green1996d-cds-vpl.pdf=,
   p. 9 do PDF (p. 139 impressa).
 - Observação: limitação que o ADR 0021 (Custo) manda declarar uma vez,
   com fonte; a de categorias, e não artefatos, é da nota de referência
@@ -37,7 +37,7 @@
 - Trecho: “Nobody can do big, hard problems in their heads. Which is a
   pity, because those are the ones where the effects of viscosity will be
   most apparent.” (p. 161)
-- Lido em: =acervo/green1996d.pdf=,
+- Lido em: =acervo/green1996d-cds-vpl.pdf=,
   p. 31 do PDF (p. 161).
 - Observação: até 2026-10-31, a frase estava no primeiro parágrafo da
   subseção das rodadas.

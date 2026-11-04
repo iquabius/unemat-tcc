@@ -13,7 +13,7 @@
   event” (p. 12); no resumo, o contraste com “a more traditional ‘rapid
   prototype’ implementation using an imperative, object-oriented toolkit
   (Java/Swing)” (p. 1).
-- Lido em: =acervo/courtney2003.pdf=, p. 11, 12 e 1 do PDF.
+- Lido em: =acervo/courtney2003-functional-ui.pdf=, p. 11, 12 e 1 do PDF.
 - Observação: as páginas são as posições no PDF da cópia do autor, de 17
   páginas sem número impresso, e não as dos anais (p. 107-123), que não
   se conferiram numa cópia da Springer.
