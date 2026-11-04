@@ -21,7 +21,7 @@ exemplares têm a nota deles, `docs/trabalhos-relacionados-e-lacuna.md`.
 
 ## Fontes sobre a forma da introdução
 
-Lidas em 2026-10-02.
+Lidas em 2026-10-02; as quatro últimas linhas da tabela, em 2026-11-03.
 
 Fontes sobre a forma da introdução e da justificativa, e não sobre o
 tema.
@@ -38,6 +38,18 @@ tema.
 | Prodanov e Freitas 2013 | Justificativa: "Razões de ordem teórica e os motivos de ordem prática"; "Mostrar a originalidade" | p. 82 | conferido |
 | Leal 2011 | A justificativa pode explicar "as possíveis contribuições" e "os aspectos inovadores do estudo, se for esse o caso" | p. 62 | conferido |
 | Wazlawick 2014 | "A justificativa vai dizer por que vale a pena buscar esse objetivo" (p. 38); o problema com "referência direta à bibliografia" de que não foi tratado, citando Chinneck (p. 39) | p. 38-39 | conferido |
+| Wazlawick 2014 | "o capítulo de revisão bibliográfica vai apresentar os conceitos necessários para a compreensão do objetivo" (p. 38); "No capítulo de desenvolvimento frequentemente o pesquisador precisará definir termos" (p. 60) | p. 38, 60 | conferido |
+| Motta-Roth e Hendges 2010 | No projeto, na síntese da literatura: "Conceitos centrais devem ser definidos" | p. 105 (PDF = página − 49) | conferido |
+| Leal 2011 | No projeto, no tópico do problema da pesquisa, o pesquisador se vale da revisão bibliográfica para abordar, segundo Richardson (1987), os "acordos semânticos sobre os conceitos" | p. 62-63 | conferido |
+| Prodanov e Freitas 2013 | No projeto, "Definição dos termos" é subseção do embasamento teórico (p. 132); "Definir termos e conceitos" está entre os passos de delimitar o tema (p. 78), e a NBR 14724 põe a delimitação do assunto na introdução (p. 252) | p. 78, 132, 252 | conferido |
+
+Nos trechos lidos, nenhuma dessas quatro fontes diz onde ficam, dentro da
+introdução, as definições dos termos da pergunta. Wazlawick, Motta-Roth e
+Hendges e Prodanov e Freitas tratam dos conceitos na revisão da literatura
+ou no embasamento teórico, Wazlawick também no capítulo de desenvolvimento,
+e Leal, no tópico do problema, com a revisão como meio. Que a definição dos
+termos siga a delimitação até a introdução, em Prodanov e Freitas, é leitura
+desta nota, e não da fonte.
 
 ## As introduções dos TCCs de bacharelado no tema
 
