@@ -610,9 +610,9 @@
 
   Nenhuma dimensão é boa ou má em si, e a avaliação sempre leva em conta a
   atividade a apoiar [[cite:blackwell2003][p. 115]].
-  Na primeira [[gls:rodada]], as atividades são a busca e a compreensão
-  exploratória do código pronto, e, na segunda e na terceira, a modificação
-  [[cite:blackwell2003][p. 113]].
+  Na primeira [[gls:rodada]], as atividades são a procura de um ponto
+  determinado e a compreensão exploratória do código pronto, e, na segunda e na
+  terceira, a modificação [[cite:blackwell2003][p. 113]].
 
   A análise é por interface, como os casos de [[textcite:kiss2014][p. 17-55]],
   um por seção.
