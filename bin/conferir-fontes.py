@@ -327,7 +327,7 @@ def texto_em(rev, caminho):
     pasta = os.path.dirname(os.path.abspath(caminho))
     r = subprocess.run(
         ["git", "-C", pasta, "show", f"{rev}:./{os.path.basename(caminho)}"],
-        capture_output=True, text=True)
+        capture_output=True, text=True, env={**os.environ, "LC_ALL": "C"})
     if r.returncode and "exists on disk, but not in" not in r.stderr \
             and "does not exist in" not in r.stderr:
         sys.exit(f"conferir-fontes: git show {rev}: {r.stderr.strip()}")

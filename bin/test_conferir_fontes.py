@@ -4,6 +4,7 @@
     python3 -m unittest discover -s bin -p 'test_*.py'
 """
 import importlib.util
+import os
 import subprocess
 import sys
 import tempfile
@@ -322,6 +323,15 @@ class Script(unittest.TestCase):
         self.assertNotIn("fischer2007", r.stdout)  # §2 não mudou
         r = self.rodar("texto/modelos.org", "--desde", "HEAD")
         self.assertEqual(r.returncode, 0, r.stdout)
+
+    def test_desde_com_capitulo_novo_em_outra_lingua(self):
+        (self.raiz / "texto/novo.org").write_text("Novo cite:nova2026.\n")
+        r = subprocess.run([sys.executable, str(SCRIPT), "--desde", "HEAD"],
+                           cwd=self.raiz, capture_output=True, text=True,
+                           env={**os.environ, "LC_ALL": "pt_BR.UTF-8",
+                                "LANGUAGE": ""})
+        self.assertEqual(r.returncode, 1, r.stderr)
+        self.assertIn("texto/novo.org:1: §1 nova2026", r.stdout)
 
     def test_afirmacao_fora_dos_capitulos(self):
         self.escrever("nada2020", "* [[file:../nada.org::Começo]], p. 1\n"
