@@ -96,6 +96,8 @@
 \def\larguradotitulo#1{\def\@larguradotitulo{#1}} \larguradotitulo{\textwidth}
 \def\tamanhodotitulo#1#2{\def\@tamanhodotitulo{\fontsize{#1}{#2}\selectfont}}
 \def\@tamanhodotitulo{}
+\def\tamanhodosubtitulo#1#2{\def\@tamanhodosubtitulo{\fontsize{#1}{#2}\selectfont}}
+\def\@tamanhodosubtitulo{}
 \def\vaodosubtitulo#1{\def\@vaodosubtitulo{#1}}  \vaodosubtitulo{1cm}
 \def\autor#1{\def\@autor{#1}}                   \autor{}
 \def\autorR#1{\def\@autorR{#1}}                 \autorR{}
@@ -612,25 +614,25 @@
  \leftskip=\dimexpr(\textwidth-\@larguradotitulo)/2\relax plus 1fil%
  \rightskip=\leftskip#1\end{center}}
 % Título e subtítulo da capa, da folha de rosto e da folha de aprovação, em um
-% lugar só: o tamanho e a largura do título e o vão vêm do documento
-% (\tamanhodotitulo, \larguradotitulo e \vaodosubtitulo). O \addvspace toma o
+% lugar só: os tamanhos, a largura e o vão vêm do documento (\tamanhodotitulo,
+% \tamanhodosubtitulo, \larguradotitulo e \vaodosubtitulo). O \addvspace toma o
 % lugar do espaço do center, e o \nointerlineskip tira a entrelinha que o TeX
 % somaria a ele, para o vão ser o branco pedido.
 \newcommand{\@blocodotitulo}{%
  \textoT{\textbf{\MakeUppercase{\@titulo}}}%
  \ifthenelse{\equal{\@subtitulo}{}}{}{%
   \addvspace{\@vaodosubtitulo}%
-  \textoC{1}{\nointerlineskip\textbf{\MakeUppercase{\@subtitulo}}}}}
+  \textoC{1}{\nointerlineskip\@tamanhodosubtitulo\textbf{\MakeUppercase{\@subtitulo}}}}}
 \newcommand{\textoF}[1]{\begin{minipage}[top]{12.0cm}#1\end{minipage}}
 \newcommand{\textoD}[1]{\margem{\begin{flushright}#1\end{flushright}}}
 \newcommand{\margemD}[1]{\hspace{3.5cm}\begin{minipage}[top]{10cm}#1\end{minipage}}
 
 %% Capa
 %% - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-% Fonte de 12 pt na capa (regimento, Anexo II, item 3), menos no cabeçalho, em
-% 10 pt, como no modelo de monografia do curso, para o texto não encostar nos
-% brasões; só os itens do Anexo II, I: instituição, autor, título, subtítulo,
-% local e ano.
+% Fonte de 12 pt na capa (regimento, Anexo II, item 3), menos no título e no
+% subtítulo, nos tamanhos que o documento der, e no cabeçalho, em 10 pt, como
+% no modelo de monografia do curso, para o texto não encostar nos brasões; só
+% os itens do Anexo II, I: instituição, autor, título, subtítulo, local e ano.
 \newcommand{\@cabecalhodacapa}[1]{\textoC{1}{\fontsize{10}{12}\selectfont
  \MakeUppercase{#1}}}
 \newcommand{\capa}{%
