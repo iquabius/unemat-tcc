@@ -52,8 +52,8 @@ A forma de escrever o programa pode pesar na compreensão: num experimento
 controlado, quem leu programas escritos
 com [[gls:pr]] os compreendeu melhor do que quem leu as versões dos mesmos
 programas com o /Observer Pattern/ [[cite:salvaneschi2017][p. 1125-1134]].
-Nas três aplicações interativas do experimento, porém, e só nelas, a
-diferença não foi significativa nem nos acertos nem no tempo
+Nas três aplicações interativas do experimento, programas de desktop em
+Scala, porém, e só nelas, a diferença não foi significativa nem nos acertos nem no tempo
 [[cite:salvaneschi2017][p. 1128 e 1133]].
 
 As abstrações também têm custo: nos /frameworks/ de interface
@@ -113,6 +113,9 @@ que piora o desempenho e o tempo de resposta da interface
   controles de interface que os próprios autores escreveram em Angular e
   estenderam depois em React, e não a notação do React, em que esses
   controles se escrevem [[cites:&narechania2025;&verma2026]].
+  Fica sem essa comparação, assim, a aplicação interativa na web, do mesmo
+  tipo das que, no desktop, não mostraram ganho significativo da
+  [[gls:pr]] [[cite:salvaneschi2017][p. 1128 e 1133]].
   A lacuna vale para o que encontrou a revisão bibliográfica descrita no
   Apêndice ref:apend:2.
   {{{alvo(p1)}}}Pergunta-se, então (P1): {{{enun-p1}}}
