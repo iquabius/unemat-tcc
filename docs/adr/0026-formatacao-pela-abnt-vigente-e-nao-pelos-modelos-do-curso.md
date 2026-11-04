@@ -7,8 +7,9 @@ divergem das normas ABNT listadas na página da disciplina. A Resolução
 030/2012-CONEPE, que pedia "na sua estrutura formal, os critérios
 técnicos estabelecidos na ABNT [...] vigente" (Art. 27, I) e sustentava
 esta decisão desde 2026-10-05, foi revogada pela Resolução
-047/2025-CONEPE, em vigor a partir do semestre 2026/2. A resolução
-revogadora não cita a ABNT nem traz regra de transição, e deixa os
+047/2025-CONEPE, em vigor a partir do semestre 2026/2, que revoga também
+as "disposições em contrário" (Art. 33). A resolução revogadora não cita
+a ABNT nem o regimento do curso, não traz regra de transição e deixa os
 formatos de TCC e os procedimentos de apresentação à regulamentação do
 curso (Arts. 5º e 8º).
 
@@ -26,10 +27,12 @@ o regimento de TCC II (Anexo II). As seções primárias são numeradas, de
 texto (NBR 14724:2024, 4.2.2); a última se chama Conclusão (regimento,
 Art. 26); a citação traz o sobrenome em caixa normal (NBR 10520:2023,
 biblatex-abnt 4.0 sem `accite`), e a referência, em caixa alta (NBR
-6023:2025). Onde o regimento diverge da ABNT, vale a ABNT, que o Art.
-25, I, dele manda seguir: o Art. 26 põe o sumário antes das listas, e
-elas vêm antes dele, como nos modelos; o Art. 27, IV, fala em
-"Considerações Finais", e vale a Conclusão do Art. 26 e da ABNT. Dos
+6023:2025). Onde o regimento diverge da ABNT, esta decisão faz valer a
+ABNT, pela leitura de que a remissão do Art. 25, I, alcança os artigos
+seguintes: o Art. 26 põe o sumário antes das listas, e elas vêm antes
+dele, como nos modelos. Dentro do próprio regimento, o Art. 27, IV, ao
+contar as páginas, fala em "Considerações Finais", e vale a Conclusão
+do Art. 26. Dos
 modelos ficam também as margens, a posição do número da página, o
 destaque gradual dos títulos (também no regimento, Anexo II, XI), a
 numeração corrida das ilustrações e o orientador no bloco da natureza,
@@ -43,15 +46,16 @@ seguir (falha o primeiro critério).
 Em vez de: seguir o regimento onde ele diverge da ABNT, porque a regra
 específica dos Arts. 26 e 27 pesa mais que a remissão geral do Art. 25,
 I, ressalvada por "no que forem aplicáveis", e a resolução de 2012 já
-não está acima dele; o sumário antes das listas contraria a ABNT, e os
-modelos do curso também põem as listas antes (falha o primeiro
-critério), e "Considerações Finais" nem é a regra única do regimento,
-cujo Art. 26 diz Conclusão.
-Custo: sem a resolução acima do regimento, a precedência da ABNT vira
+não está acima dele; o sumário antes das listas contraria a ABNT e fica
+longe dos modelos do curso, que põem as listas antes. A recusa depende
+da leitura do Art. 25, I, que o primeiro critério adota, e não de uma
+hierarquia entre as normas.
+Custo: sem a resolução acima do regimento, a precedência da ABNT é
 leitura do Art. 25, I, que a banca ou o colegiado pode não aceitar; o
-regimento segue em uso sem ato que o confirme, embora seu Art. 47 diga
-obedecer à Resolução 030/2012, e um regulamento novo do curso reabre
-esta decisão; a banca pode estranhar o PDF; as remissões passam de "o
+regimento é adotado sem confirmação, nas fontes examinadas, de que vale
+depois da 047/2025, embora seu Art. 47 diga obedecer à Resolução
+030/2012, e um regulamento novo do curso reabre esta decisão; a banca
+pode estranhar o PDF; as remissões passam de "o
 capítulo N" a "a seção N"; a ficha catalográfica (NBR 14724:2024,
 4.2.1.1.2) depende da biblioteca, pergunta em aberto (tcc-xyb).
 
@@ -63,5 +67,7 @@ Resolução 047/2025-CONEPE, Arts. 5º e 8º, p. 2, e Arts. 32 e 33, p. 6
 Arts. 25, I, 26, 27, IV, e 47, e Anexo II
 (`regimento-tcc-computacao.pdf`); NBR 14724:2024, 4.2.2, pelo guia da
 UVA, p. 2
-(`acervo/normas/brasil/unemat/abnt/nbr14724-2024-uva-trabalhos-academicos.pdf`); `w:pgMar` e
+(`acervo/normas/brasil/unemat/abnt/nbr14724-2024-uva-trabalhos-academicos.pdf`);
+a ordem das listas e do sumário pela NBR 14724:2024, pelo manual da UFV
+de 2025, p. 16 (`acervo/normas/brasil/ufv2025-trabalhos-academicos-manual.pdf`); `w:pgMar` e
 `w:header` da `modelo-tcc2-unemat-monografia-exemplo.docx`.
