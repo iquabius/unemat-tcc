@@ -636,11 +636,14 @@
  \modelo%
  \singlespacing%
  \begin{titlepage}%
-   \begin{textblock}{5}(14.95,5.5)
-     \includegraphics[height=3cm,width=2.8cm]{img/brasao/unemat_cor.png}
+   % Os brasões têm a altura e a distância à borda esquerda dos da amostra de
+   % Arquitetura e Urbanismo; o topo acompanha a primeira linha do cabeçalho,
+   % como lá, e aqui ela fica mais abaixo, na margem de 3 cm.
+   \begin{textblock}{5}(16.55,3.09)
+     \noindent\includegraphics[height=2.07cm]{img/brasao/unemat_cor.png}
    \end{textblock}
-   \begin{textblock}{5}(1.6,5.6)
-     \includegraphics[height=2.5cm,width=2.73cm]{img/brasao/mt_cor.png}
+   \begin{textblock}{5}(2.16,3.09)
+     \noindent\includegraphics[height=2.05cm]{img/brasao/mt_cor.png}
    \end{textblock}
   \textoC{1}{\MakeUppercase{\@universidade}}%
   \vspace*{\stretch{-0.8}}%
