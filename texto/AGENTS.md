@@ -1,11 +1,12 @@
 # Instruções para agentes: o texto do TCC (`texto/`)
 
 Regras de quem escreve ou revisa `texto/*.org` e `texto/refs.bib`, e de
-quem mexe nas siglas (`latex/siglas.tex`) e nas notas e figuras
-(`latex/tcc.tex`); o método está na skill `revisao-de-texto`. O
-`AGENTS.md` da raiz, seção "Texto", tem as regras que valem também fora
-da pasta: o texto não aprovado, o `acervo/` e as quatro de escrita sobre
-código, que aqui só ganham os exemplos.
+quem mexe nas siglas (`latex/siglas.tex`), nos termos do glossário
+(`latex/glossario.tex`) e nas notas e figuras (`latex/tcc.tex`); o método
+está na skill `revisao-de-texto`. O `AGENTS.md` da raiz, seção "Texto", tem
+as regras que valem também fora da pasta: o texto não aprovado, o
+`acervo/` e as quatro de escrita sobre código, que aqui só ganham os
+exemplos.
 
 - **Porta fechada.** O autor escreve no Emacs, ou pede edições pelo chat,
   e o agente edita direto o `.org` e mostra o diff em palavras. Nada passa
@@ -117,6 +118,12 @@ tira ou enfraquece um elo se pergunta antes.
   fora do texto. Na revisão, conferir no PDF onde a definição caiu: a
   primeira sigla da seção pode estar numa frase que não foi escrita para
   definir.
+- Termos do glossário (ADR 0047): no corpo dos capítulos, cada ocorrência
+  de um termo de `latex/glossario.tex` se escreve `[[gls:notacao]]`,
+  `[[glspl:notacao]]` no plural e `[[Gls:notacao]]` no começo de frase,
+  porque só o link dá a prévia no PDF e as páginas da entrada. Sem link em
+  título, legenda, nota, realce e citação direta, nem na forma que a
+  entrada não imprime (o termo noutro sentido, a forma derivada).
 - A citação de uma definição de `latex/glossario.tex` entra em
   `texto/fontes/<chave>.org`, como a de um parágrafo, com o link
   `file:../../latex/glossario.tex::newglossaryentry{notacao}`.

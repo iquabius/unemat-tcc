@@ -155,8 +155,8 @@ As tarefas vivem no [Beads](https://github.com/gastownhall/beads) (`bd`
 As regras de escrever e revisar o texto estão em `texto/AGENTS.md`, que
 o Claude Code carrega ao ler um arquivo da pasta, e o método, na skill
 `revisao-de-texto`. Leia esse arquivo antes de editar `texto/`,
-`latex/siglas.tex` ou as notas e as figuras do `latex/tcc.tex`. Aqui
-ficam as regras que valem também fora da pasta:
+`latex/siglas.tex`, `latex/glossario.tex` ou as notas e as figuras do
+`latex/tcc.tex`. Aqui ficam as regras que valem também fora da pasta:
 
 - O texto não aprovado fica na árvore de trabalho do `texto/*.org` no
   checkout principal, e o HEAD é o texto aprovado (ADR 0023). A sessão
