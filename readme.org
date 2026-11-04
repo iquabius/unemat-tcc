@@ -28,6 +28,47 @@
   ali (=-cd=). Na raiz ficam este readme, o =AGENTS.md=, o =GLOSSARY.md=, o
   =setup.org=, o =dependencies.json= e a configuração sem pasta própria.
 
+* Normas
+
+  A formatação segue a ABNT vigente e, onde não diverge dela, o regimento de
+  TCC do curso; dos modelos do curso fica só o que a norma deixa escolher
+  (ADR 0026). Da ABNT, o texto cita só a NBR ISO 9241-210, além da WCAG 2.2
+  (=w3c2024=) e do HTML Standard (=whatwg2026=), que são de fora dela; as
+  outras NBR regem a classe (=latex/unemat-comp.cls=), o =latex/tcc.tex= e as
+  regras do =AGENTS.md=. O projeto não tem o texto dessas NBR: cada uma se lê
+  por um guia de biblioteca universitária.
+
+  As cópias ficam em =acervo/=, fora do git, e os caminhos abaixo partem de
+  =acervo/normas/brasil/=, com o link de cada uma em =acervo/procedencia.tsv=.
+
+  | Norma | De que trata | Lida em |
+  |-------+--------------+---------|
+  | NBR 14724:2024 | trabalho acadêmico: estrutura, pré-textuais, espaçamento e legendas | =unemat/abnt/nbr14724-2024-uva-trabalhos-academicos.pdf= |
+  | NBR 10520:2023 | citações; a do documento não paginado, como o vídeo, pelos guias da FURB e do IFCE | =unemat/abnt/nbr10520-2023-ufscar-citacoes.pdf=, =unesp-btu-manual-nbr10520-citacoes.pdf=, =furb2026-citacoes-nbr10520-guia-video.pdf=, =ifce2023-atualizacoes-nbr10520-resumo-mudancas.pdf= |
+  | NBR 6023:2025 | referências | =unemat/abnt/nbr6023-2025-unicamp-referencias.pdf= |
+  | NBR 6024:2012 | numeração das seções e alíneas | =unemat/abnt/nbr6024-2012-ufscar-numeracao-secoes.pdf= |
+  | NBR 6027:2012 | sumário | =unemat/abnt/nbr6027-6024-usp-sumario-secoes.pdf= |
+  | NBR 6028:2021 | resumo e palavras-chave | =unemat/abnt/nbr6028-2021-unesp-resumo.pdf= |
+  | NBR ISO 9241-210:2024 | projeto centrado no ser humano; citada em =texto/modelos.org= | =acervo/abnt2024.pdf=, a norma, pela chave do =refs.bib= |
+
+  O manual de normalização da UFV de 2023
+  (=ufv2023-trabalhos-academicos-manual.pdf=) completa os guias: a referência
+  de vídeo, as notas de rodapé, a lista de siglas e o glossário. Ele segue a
+  NBR 10520:2023, mas edições anteriores das outras duas (NBR 14724:2011 e NBR
+  6023:2018).
+
+  | Do curso e da UNEMAT | De que trata | Cópia |
+  |----------------------+--------------+-------|
+  | Regimento de TCC do curso | capa, folha de rosto, folha de aprovação, margens, número da página e títulos (Anexo II), a ordem das partes (Art. 26) e a remissão à ABNT (Art. 25, I) | =unemat/instrucoes-normativas/regimento-tcc-computacao.pdf= |
+  | Resolução 047/2025-CONEPE | diretrizes do TCC, em vigor a partir de 2026/2; revoga a 030/2012 e deixa os formatos ao curso (Arts. 5.º, 32 e 33) | =unemat/instrucoes-normativas/resolucao047-2025-conepe-tcc-diretrizes.pdf= |
+  | Resolução 030/2012-CONEPE | a anterior, revogada; o ADR 0026 se apoia nela | =unemat/instrucoes-normativas/resolucao030-2012-conepe-tcc-revogada.pdf= |
+  | Resolução 055/2015-CONEPE | altera o Art. 25 da 030/2012: entrega em PDF e encadernação | =unemat/instrucoes-normativas/resolucao055-2015-conepe-entrega-digital.pdf= |
+  | Modelos de TCC II | margens, posição do número da página, destaque dos títulos e numeração das ilustrações | =unemat/modelo-tcc2-unemat-estrutura.doc=, =unemat/modelo-tcc2-unemat-monografia-exemplo.docx= |
+
+  O =unemat/convertidos/= guarda o texto extraído do regimento, das resoluções
+  030/2012 e 055/2015 e dos modelos. Ficam no acervo só para comparação, sem reger nada, o texto
+  da NBR 10520:2002 e os guias da FEF e do Labjor da Unicamp.
+
 * Emacs Org-mode & LaTeX
 
   Para iniciar o LaTeX, abra o arquivo =latex/tcc.tex= e execute o
