@@ -158,6 +158,9 @@ Em `docs/processo/`, o projeto e as ferramentas:
   delineamento, e o "Resumo curto" para a skill `i-have-adhd`;
 - `historico-dos-adrs.md` (Referência): os ADRs que saíram de
   `docs/adr/`, com o commit e o ADR que absorveu cada um;
+- `web-component-com-signals.md` (Referência): como se escreve o Web
+  Component com *signals*, que fica em `fora/`, e as decisões por trás
+  das regras;
 - `origem-da-classe-latex.md` (Referência): de onde veio a classe
   LaTeX do documento, a `inf-ufg` da UFG, copiada de
   https://gitlab.com/fernandodsf/TCC, e os ajustes à ABNT de 2026.
