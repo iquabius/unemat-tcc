@@ -213,6 +213,12 @@ tira ou enfraquece um elo se pergunta antes.
 - O `.tex` sai só da exportação body only do Emacs, no host
   (`bin/exportar-org.sh`, `readme.org`); compilar e conferir zero citações
   indefinidas.
+- Os quatro capítulos ficam em 80 colunas, com cada frase começando numa
+  linha própria, pelo `bin/preencher-org.sh`, e não por quebra à mão: o
+  hook `PostToolUse` o roda depois do Edit e do Write do agente. Sem
+  Emacs, ele avisa e deixa passar. O formatador só muda quebra de linha e
+  espaço em branco, sem mudar palavra, e é a exceção à regra de não
+  reescrever o texto não aprovado.
 - Travessão com espaço inquebrável antes: `~---` no `.org`, ou
   `\nbsp{}---`. O `~` só vira espaço inquebrável antes de `---`, por um
   ajuste da exportação no init do Emacs; antes de qualquer outra coisa

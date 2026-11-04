@@ -224,7 +224,8 @@
    Ele só aceita os capítulos da lista em =bin/preencher-org-capitulos.txt= e só
    grava o que mantém as mesmas palavras e a mesma sequência de elementos do Org e
    não muda numa segunda passada; senão, o arquivo fica como estava, e ele sai
-   com 2.
+   com 2. O Claude o roda depois de editar um capítulo (=PostToolUse= em
+   =.claude/settings.json=).
 
 ** Acompanhar o diff ao vivo
 

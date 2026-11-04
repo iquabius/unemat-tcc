@@ -4,10 +4,15 @@
 #
 #   uso:  bin/preencher-org.sh ARQUIVO.org...          escreve
 #         bin/preencher-org.sh --check ARQUIVO.org...  só confere
+#         bin/preencher-org.sh --editado ARQUIVO       escreve, se for capítulo
 #
 # Só os capítulos de bin/preencher-org-capitulos.txt, pelo caminho a partir da
-# raiz do repositório: outro arquivo sai com 64. Sai com 0, com 1 se há arquivo
+# raiz do repositório: outro arquivo sai com 64, salvo no --editado, que o ignora,
+# porque o hook do agente passa por ali toda edição. Sai com 0, com 1 se há arquivo
 # por preencher e com 2 se uma trava recusou um arquivo, que fica como estava.
+#
+# Sem Emacs, o --editado avisa e sai com 0, porque o que só mantém a
+# largura não pode travar o trabalho de quem não o tem.
 #
 # O Emacs fica no host: de dentro do container (distrobox), o script o chama pelo
 # distrobox-host-exec.
@@ -26,6 +31,12 @@ emacs_lote() {
   fi
 }
 
+tem_emacs() {
+  command -v emacs >/dev/null ||
+    { command -v distrobox-host-exec >/dev/null &&
+      distrobox-host-exec bash -lc 'command -v emacs' >/dev/null 2>&1; }
+}
+
 capitulo() {
   local raiz rel
   raiz=$(git -C "$(dirname "$1")" rev-parse --show-toplevel 2>/dev/null) || return 1
@@ -33,10 +44,22 @@ capitulo() {
   [[ " ${CAPITULOS[*]} " == *" $rel "* ]]
 }
 
-opcoes=()
-if [ "${1:-}" = --check ]; then opcoes=(--check); shift; fi
-[ $# -gt 0 ] || { echo "uso: $0 [--check] ARQUIVO.org..." >&2; exit 64; }
-for f; do
-  capitulo "$f" || { echo "$0: não é capítulo: $f" >&2; exit 64; }
-done
-emacs_lote "${opcoes[@]}" "$@"
+case ${1:-} in
+  --editado)
+    capitulo "$2" || exit 0
+    if ! tem_emacs; then
+      echo "preencher-org: sem Emacs, $2 não foi preenchido" >&2
+      exit 0
+    fi
+    emacs_lote "$(realpath "$2")"
+    ;;
+  *)
+    opcoes=()
+    if [ "${1:-}" = --check ]; then opcoes=(--check); shift; fi
+    [ $# -gt 0 ] || { echo "uso: $0 [--check] ARQUIVO.org... | --editado ARQUIVO" >&2; exit 64; }
+    for f; do
+      capitulo "$f" || { echo "$0: não é capítulo: $f" >&2; exit 64; }
+    done
+    emacs_lote "${opcoes[@]}" "$@"
+    ;;
+esac

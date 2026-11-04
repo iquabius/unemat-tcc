@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Testes do formatador dos capítulos (bin/preencher-org.el e bin/preencher-org.sh), com o Emacs de verdade; sem Emacs, saem pulados.
+"""Testes do formatador dos capítulos (bin/preencher-org.el, bin/preencher-org.sh
+e bin/preencher-apos-edicao.py), com o Emacs de verdade; sem Emacs, saem pulados.
 Cada um trabalha num repositório próprio, num diretório temporário.
 
     python3 -m unittest discover -s bin -p 'test_preencher_org.py'
@@ -15,6 +16,7 @@ from pathlib import Path
 BIN = Path(__file__).resolve().parent
 SH = BIN / "preencher-org.sh"
 EL = BIN / "preencher-org.el"
+HOOK = BIN / "preencher-apos-edicao.py"
 
 if shutil.which("emacs"):
     EMACS = ["emacs"]
@@ -210,6 +212,51 @@ class Travas(Base):
         self.assertEqual(r.returncode, 2, r.stderr)
         self.assertEqual(f.read_text(), "mudou\n")
         self.assertEqual([p.name for p in f.parent.iterdir()], ["intro.org"])
+
+
+class AposEdicao(Base):
+    def hook(self, caminho):
+        return subprocess.run([HOOK], input=json.dumps(
+            {"tool_input": {"file_path": str(caminho)}}),
+            capture_output=True, text=True)
+
+    def test_capitulo(self):
+        f = self.arquivo(CURTO, "texto/modelos.org")
+        r = self.hook(f)
+        self.assertEqual(r.returncode, 0)
+        self.assertEqual(r.stdout, "", "sem aviso, nada vai ao agente")
+        self.assertEqual(f.read_text(), PRONTO)
+
+    def test_outro_arquivo(self):
+        for nome in ("texto/fontes/x.org", "tmp/copias/texto/intro.org"):
+            f = self.arquivo(CURTO, nome)
+            self.assertEqual(self.hook(f).returncode, 0)
+            self.assertEqual(f.read_text(), CURTO)
+
+    @unittest.skipIf(shutil.which("emacs"), "o Emacs está neste PATH")
+    def test_host_sem_emacs_avisa_e_deixa_passar(self):
+        falso = self.tmp / "falso"
+        falso.mkdir()
+        exe = falso / "distrobox-host-exec"
+        exe.write_text("#!/bin/sh\nexit 127\n")
+        exe.chmod(0o755)
+        f = self.arquivo(CURTO)
+        r = subprocess.run([HOOK], input=json.dumps(
+            {"tool_input": {"file_path": str(f)}}),
+            capture_output=True, text=True,
+            env={**os.environ, "PATH": f"{falso}:{os.environ['PATH']}"})
+        self.assertEqual(r.returncode, 0, r.stderr)
+        aviso = json.loads(r.stdout)["hookSpecificOutput"]
+        self.assertEqual(aviso["hookEventName"], "PostToolUse")
+        self.assertIn("sem Emacs", aviso["additionalContext"])
+        self.assertEqual(f.read_text(), CURTO)
+
+    def test_recusa_leva_o_motivo_ao_agente(self):
+        f = self.arquivo(RECUSADO)
+        r = self.hook(f)
+        self.assertEqual(r.returncode, 2)
+        self.assertIn("recusado", r.stderr)
+        self.assertEqual(f.read_text(), RECUSADO)
 
 
 if __name__ == "__main__":
