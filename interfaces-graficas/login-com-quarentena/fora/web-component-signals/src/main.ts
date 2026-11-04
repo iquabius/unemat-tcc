@@ -62,7 +62,8 @@ class PainelDeLogin extends HTMLElement {
       );
     };
 
-    // Nenhum tratador escreve na tela: isso fica com os efeitos.
+    // Nenhum tratador escreve na tela o que acompanha o estado: isso fica com
+    // os efeitos.
     this.nome.addEventListener("input", () => setNome(this.nome.value));
     this.senha.addEventListener("input", () => setSenha(this.senha.value));
     this.entrar.addEventListener("click", tentar);
