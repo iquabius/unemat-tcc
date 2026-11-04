@@ -16,6 +16,7 @@ from pathlib import Path
 BIN = Path(__file__).resolve().parent
 SH = BIN / "preencher-org.sh"
 EL = BIN / "preencher-org.el"
+LISTA = BIN / "preencher-org-capitulos.txt"
 HOOK = BIN / "preencher-apos-edicao.py"
 
 if shutil.which("emacs"):
@@ -345,6 +346,87 @@ class Staged(Base):
         self.assertIn("por preencher", caso.exception.stderr)
         self.cap.write_text(PRONTO + "\n  Mais uma.\n")
         self.git("commit", "-m", "por caminho", "--", "texto/intro.org")
+
+
+def lista_do_el(el=EL):
+    r = subprocess.run([*EMACS, "-Q", "--batch", "-l", str(el), "--eval",
+                        '(princ (string-join preencher-org-capitulos "\\n"))'],
+                       capture_output=True, text=True)
+    return r.stdout.splitlines()
+
+
+def lista_do_sh(sh=SH):
+    # O --editado de outro arquivo sai sem fazer nada, e o trap lê a lista do script.
+    r = subprocess.run(["bash", "-c", 'trap \'printf "%s\\n" "${CAPITULOS[@]}"\' EXIT; '
+                        '. "$0" --editado /dev/null', str(sh)],
+                       capture_output=True, text=True)
+    return r.stdout.splitlines()
+
+
+class Capitulos(Base):
+    def test_o_sh_e_o_el_dao_a_mesma_lista(self):
+        self.assertTrue(lista_do_sh())
+        self.assertEqual(lista_do_sh(), lista_do_el())
+
+    def test_os_dois_leem_o_arquivo(self):
+        pasta = self.tmp / "bin"
+        pasta.mkdir()
+        for origem in (SH, EL):
+            shutil.copy2(origem, pasta)
+        (pasta / LISTA.name).write_text("texto/novo.org\n")
+        self.assertEqual(lista_do_sh(pasta / SH.name), ["texto/novo.org"])
+        self.assertEqual(lista_do_el(pasta / EL.name), ["texto/novo.org"])
+
+    def test_o_el_se_avalia_aberto(self):
+        r = subprocess.run([*EMACS, "-Q", "--batch", "--eval", f"""(progn
+          (with-current-buffer (find-file-noselect {json.dumps(str(EL))})
+            (eval-buffer))
+          (princ (car preencher-org-capitulos)))"""],
+                           capture_output=True, text=True)
+        self.assertEqual(r.stdout, LISTA.read_text().splitlines()[0], r.stderr)
+
+
+class AoSalvar(Base):
+    def salvar(self, f, *depois_de_abrir):
+        return elisp("--eval", f"""(progn
+          (preencher-org-instalar)
+          (find-file {json.dumps(str(f))})
+          {' '.join(depois_de_abrir)}
+          (goto-char (point-max))
+          (set-buffer-modified-p t)
+          (save-buffer)
+          (princ (format "ponto=%d" (point))))""")
+
+    def test_capitulo_preenche_ao_salvar(self):
+        f = self.arquivo(CURTO)
+        r = self.salvar(f)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertEqual(f.read_text(), PRONTO)
+        self.assertIn(f"ponto={len(PRONTO) + 1}", r.stdout)
+
+    def test_outro_org_nao_preenche(self):
+        for nome in ("texto/fontes/x.org", "tmp/copias/texto/intro.org"):
+            f = self.arquivo(CURTO, nome)
+            self.assertEqual(self.salvar(f).returncode, 0)
+            self.assertEqual(f.read_text(), CURTO)
+
+    def test_trava_nao_impede_o_salvamento(self):
+        f = self.arquivo(CURTO)
+        r = self.salvar(
+            f, '(defun preencher-org--preencher (x) (concat x " palavra"))')
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertIn("salvo sem preencher", r.stderr)
+        self.assertEqual(f.read_text(), CURTO)
+
+    def test_paragrafo_e_o_lote_dao_o_mesmo(self):
+        f = self.arquivo("palavra " * 15 + "fim. Outra frase.\n")
+        r = elisp("--eval", f"""(progn
+          (preencher-org-instalar)
+          (find-file {json.dumps(str(f))})
+          (let ((lote (preencher-org-formatar (buffer-string))))
+            (preencher-org-paragrafo)
+            (princ (format "%s %s" (equal (buffer-string) lote) fill-column))))""")
+        self.assertIn("t 80", r.stdout, r.stderr)
 
 
 if __name__ == "__main__":

@@ -178,5 +178,53 @@ se uma trava recusou um arquivo, que fica como estava."
     (setq command-line-args-left nil)
     (kill-emacs saida)))
 
+;;; Ao salvar, no Emacs
+
+(defconst preencher-org-capitulos
+  (let ((lista (expand-file-name
+                "preencher-org-capitulos.txt"
+                (file-name-directory (or load-file-name buffer-file-name)))))
+    (with-temp-buffer
+      (insert-file-contents lista)
+      (split-string (buffer-string) "\n" t)))
+  "Os arquivos que se preenchem ao salvar, a partir da raiz do repositório.
+A lista é a mesma do bin/preencher-org.sh, que lê o mesmo arquivo.")
+
+(defun preencher-org--capitulo-p (arquivo)
+  "Não nil se ARQUIVO for um capítulo, e não a cópia dele noutra pasta."
+  (let ((raiz (locate-dominating-file arquivo ".git")))
+    (and raiz (member (file-relative-name arquivo raiz) preencher-org-capitulos))))
+
+(defun preencher-org--ao-salvar ()
+  "Preenche o buffer inteiro, sem nunca impedir o salvamento.
+`replace-region-contents' mantém o ponto e troca só o que difere."
+  (condition-case err
+      (let* ((origem (current-buffer))
+             (antes (save-restriction
+                      (widen)
+                      (buffer-substring-no-properties (point-min) (point-max))))
+             (novo (preencher-org-formatar antes)))
+        (unless (equal antes novo)
+          (with-temp-buffer
+            (insert novo)
+            (let ((copia (current-buffer)))
+              (with-current-buffer origem
+                (save-restriction
+                  (widen)
+                  (replace-region-contents (point-min) (point-max) copia)))))))
+    (error (message "preencher-org: %s; salvo sem preencher"
+                    (error-message-string err)))))
+
+(defun preencher-org--ligar-ao-salvar ()
+  "Liga o preenchimento ao salvar, se o buffer for de um capítulo."
+  (when (and buffer-file-name (preencher-org--capitulo-p buffer-file-name))
+    (add-hook 'before-save-hook #'preencher-org--ao-salvar nil t)))
+
+(defun preencher-org-instalar ()
+  "Liga as regras no Emacs interativo: o init chama esta função.
+A tecla do M-q fica no init, que sabe do resto do teclado do autor."
+  (add-hook 'org-mode-hook #'preencher-org-configurar)
+  (add-hook 'org-mode-hook #'preencher-org--ligar-ao-salvar))
+
 (provide 'preencher-org)
 ;;; preencher-org.el ends here

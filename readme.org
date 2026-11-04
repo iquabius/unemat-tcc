@@ -225,8 +225,9 @@
    Ele só aceita os capítulos da lista em =bin/preencher-org-capitulos.txt= e só
    grava o que mantém as mesmas palavras e a mesma sequência de elementos do Org e
    não muda numa segunda passada; senão, o arquivo fica como estava, e ele sai
-   com 2. O Claude o roda depois de editar um capítulo (=PostToolUse= em
-   =.claude/settings.json=).
+   com 2. O Emacs preenche ao salvar quando o init carrega o =preencher-org.el= e
+   chama =preencher-org-instalar=, e o Claude, depois de editar um capítulo
+   (=PostToolUse= em =.claude/settings.json=).
 
    O pre-commit só confere, e o capítulo por preencher no índice recusa o commit,
    com os comandos que resolvem: o do preenchimento e o da exportação, porque o
