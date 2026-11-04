@@ -144,6 +144,8 @@ Em `docs/plataformas/`, as tecnologias, com a data de cada observação:
 
 Em `docs/processo/`, o projeto e as ferramentas:
 
+- `casos-raros-do-merge.md` (Referência): o conflito no merge e o
+  ramo com commits a mais;
 - `projeto-de-2017.md` (Referência): o projeto de 2017 e o que mudou;
 - `implementacoes-no-codesandbox.md` (Referência): as implementações do
   autor no CodeSandbox, anteriores às de `interfaces-graficas/`;

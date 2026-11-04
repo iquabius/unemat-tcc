@@ -346,56 +346,16 @@ juntado é provisório, e a história dele se condensa antes do merge (passo
      checkout HEAD -- .beads/issues.jsonl` e faça o fast-forward; o
      próximo `bd` o regrava.
      Qualquer outro arquivo modificado lá é do autor: pare e pergunte.
-   - Conflito no `.beads/issues.jsonl` durante o `--no-ff`, tarefa por
-     tarefa, e não commitando o `bd export`, que levaria ao `master` as
-     tarefas de outras sessões. O export entra só como `--banco`, para
-     decidir a tarefa que mudou dos dois lados (fica o lado igual ao
-     banco, que é o mais novo); o script lê o resto do índice do merge:
-
-     ```sh
-     bd export -o .beads/issues.jsonl &&
-         bin/juntar-tarefas.py --banco .beads/issues.jsonl \
-             :1:.beads/issues.jsonl :2:.beads/issues.jsonl \
-             :3:.beads/issues.jsonl -o .beads/issues.jsonl &&
-         git add .beads/issues.jsonl
-     ```
-
-     Confira no stderr que só entram as tarefas do ramo e conclua o merge;
-     para refazer, `git checkout -m .beads/issues.jsonl` volta ao
-     conflito. A tarefa que mudou dos dois lados sem lado igual ao banco o
-     script recusa e lista: pergunte ao autor qual fica e repita com
-     `--nosso <id>` (o `master`) ou `--deles <id>` (o ramo). Conflito em
-     código é código novo que ninguém revisou: rode a `revisao-rigorosa`
-     sobre a resolução (`git show --cc HEAD`) e só marque o merge com `git
-     revisao pronto` com o "Pronto para o merge" dela; senão, pare e
-     pergunte ao autor.
+   - Conflito no `.beads/issues.jsonl` ou em código durante o `--no-ff`:
+     nunca se commita o `bd export`, e o código da resolução passa pela
+     `revisao-rigorosa`; os comandos estão em
+     `docs/processo/casos-raros-do-merge.md`.
    - Se o `master` andou entre o merge na worktree e o fast-forward ("Not
      possible to fast-forward"), volte à worktree com o `EnterWorktree`
      e refaça o passo desde o `git switch --detach master`.
    - Se `git log --oneline master..<tarefa>` listar commits além dos do
-     ramo, o merge os levaria ao `master`, com conflito em arquivos que o
-     ramo não muda, como os de `texto/`. Não faça o merge (`git merge
-     --abort`, se ele já começou). Ache a `<base>`, o commit de onde o
-     ramo saiu, na última linha do reflog dele (`<base> branch: Created
-     from master`), confira que os arquivos do ramo não mudaram no
-     `master` desde ela, reaplique só os commits do ramo e leve-os por
-     fast-forward:
-
-     ```sh
-     # na worktree
-     git reflog show --format='%h %gs' <tarefa> | tail -1
-     git diff <base> master -- $(git diff --name-only <base> <tarefa>)  # vazio
-     git switch --detach master
-     git cherry-pick <base>..<tarefa>
-     git branch -f <tarefa> HEAD
-     # ExitWorktree com keep: a sessão volta ao checkout principal
-     git merge --ff-only "$(git -C .claude/worktrees/<tarefa> rev-parse HEAD)"
-     ```
-
-     Se o `git diff` não sair vazio, o cherry-pick pode dar conflito, que
-     se resolve como no `--no-ff` acima. Os commits reaplicados ganham
-     sha novo sobre outro pai, e a marca de revisão não os acompanha
-     (último item).
+     ramo, não faça o merge (`git merge --abort`, se ele já começou): a
+     mesma nota traz o cherry-pick que leva só os do ramo.
    - O ramo não mexe em `texto/`, salvo `texto/AGENTS.md` e o link
      `texto/CLAUDE.md`, que são instrução de agente; se mexer em outra
      coisa ali, pare e pergunte ao autor.
