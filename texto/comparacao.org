@@ -121,8 +121,10 @@
   tela se montam elemento a elemento, com =createElement=.
   No React, a tela inteira se monta em JSX.
   A outra é o modelo de componente, de uma classe a uma função.
-  A análise atribui cada diferença pelo sinal escrito na notação: se ele está na
-  coordenação, na montagem da tela ou na ligação entre as duas.
+  O /sinal escrito/ é o que se lê no código-fonte, como uma palavra, um operador
+  ou uma chamada.
+  A análise atribui cada diferença por esse sinal: se ele está na coordenação,
+  na montagem da tela ou na ligação entre as duas.
 
   O Web Component entra no núcleo como o extremo imperativo controlado, sem
   biblioteca, e não como o representante do que se usa na prática.
