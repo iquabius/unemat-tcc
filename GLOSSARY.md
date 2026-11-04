@@ -173,7 +173,7 @@ mensalidade de serviço, e a documentação do React em português diz
 **Combinação de eventos**:
 O eixo da exigência de coordenação que combina no tempo eventos de várias
 fontes: a espera depois da última tecla, o cancelamento, a ordem das
-respostas, a nova tentativa (Meijer, 2012).
+respostas (Meijer, 2012).
 _Avoid_: orquestração de eventos (o nome até 2026-10-30, quando
 orquestração passou a nomear o eixo do modelo de programação: a
 exigência é o que a interface pede, e a orquestração, como o código o
@@ -185,8 +185,10 @@ brasileiras)
 **Gerenciamento de estado**:
 O eixo da exigência de coordenação que diz quanto depende de cada estado:
 os valores derivados e as partes da tela que mudam com ele, em quantos
-sentidos, e se o histórico se guarda (*state management*, State of JS). A
-interface pede, e a propagação diz como o código o escreve.
+sentidos, e se o histórico se guarda (o *management of state changes* de
+Bainomugisha et al., 2013, p. 52:2; *state management* nos estudos sobre
+React, RxJS e Redux, `docs/estado-eventos-e-complexidade.md`). A interface
+pede, e a propagação diz como o código o escreve.
 _Avoid_: gestão de estado; gerência de estado; propagação (é o eixo do
 modelo de programação)
 
@@ -633,9 +635,10 @@ _Avoid_: conceito (o elemento primitivo de que se compõem os paradigmas);
 recurso; abstração para o modelo de programação
 
 **Paradigma**:
-Um conjunto de conceitos organizado numa linguagem núcleo (Van Roy,
-2009); noção imprecisa, que o modelo de computação torna precisa (Van Roy
-e Haridi, 2004). No trabalho, só PF, PR e POO, no capítulo de programação.
+Uma abordagem da programação baseada numa teoria matemática ou num
+conjunto coerente de princípios (Van Roy, 2009, p. 10), com um conjunto de
+conceitos organizado numa linguagem núcleo (p. 12); noção imprecisa, que o
+modelo de computação torna precisa (Van Roy e Haridi, 2004). No trabalho, só PF, PR e POO, no capítulo de programação.
 _Avoid_: paradigma para o que se compara (modelo de programação), embora a
 documentação do Android chame assim o declarativo; paradigma declarativo
 
@@ -668,9 +671,8 @@ capítulo de programação. PFR é a de Elliott e Hudak (1997), com tempo
 contínuo; PR cobre também o tempo discreto.
 
 **Aplicação interativa**:
-O programa com interface gráfica que responde às ações do usuário sem
-prazo imposto pelo ambiente (ABNT, 2024; Martin, Magnaudet e Conversy,
-2023): o aplicativo de celular, o programa de computador e o *site*. Na
+O programa com interface gráfica que responde às ações do usuário: o
+aplicativo de celular, o programa de computador e o *site*. Na
 literatura de PR, as mesmas aplicações se chamam reativas (Salvaneschi
 et al., 2017), e nas linguagens síncronas, reativo é o programa que
 responde no ritmo do ambiente (Berry, 1989).
