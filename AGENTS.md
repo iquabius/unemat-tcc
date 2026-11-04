@@ -86,12 +86,12 @@ As tarefas vivem no [Beads](https://github.com/gastownhall/beads) (`bd`
   orientação. Investigação sem fase que precise dela fica `deferred`.
 - Orientações: quinzenais, a data muda quando a reunião é remarcada. O
   rótulo `orientacao` marca sempre as tarefas da **próxima** reunião (no
-  painel, filtre por ele).
-  Sempre há uma pauta aberta, a da próxima reunião: "Pauta da
-  orientação de AAAA-MM-DD", com prazo na data e o rótulo. Pontos novos
-  entram nas notas dela, com a decisão pedida, a proposta e a fonte; o
-  que fazer quando a reunião é remarcada e depois dela está em `docs/processo/tarefas-no-beads.md`, seção "A
-  pauta de cada orientação".
+  painel, filtre por ele). Sempre há uma pauta aberta, a da próxima
+  reunião: "Pauta da orientação de AAAA-MM-DD", com prazo na data e o
+  rótulo. Pontos novos entram nas notas dela, com a decisão pedida, a
+  proposta e a fonte; o que fazer quando a reunião é remarcada e depois
+  dela está em `docs/processo/tarefas-no-beads.md`, seção "A pauta de
+  cada orientação".
 - Prioridade: `1` alta, `2` normal, `3` baixa. `0` e `4` não se usam.
 - Status: `open`, `in_progress`, `closed`, e `deferred` para o que fica
   para depois (o Backlog do Scotty). Tarefa que espera outra não muda de
@@ -214,13 +214,13 @@ gênero neutro.
 ## Código: ramo, revisão, merge
 
 O texto fica no `master` do checkout principal, com a revisão de
-`texto/AGENTS.md`. Todo o resto que muda código, ferramenta ou instrução de agente
-chega ao `master` por um ramo revisado (decisão de 2026-10-07, revista
-em 2026-10-14, a mesma dos dotfiles). O que foi enviado é registro e
-não se reescreve, e o que está no `master` só na mensagem, antes do
-push e com o aprovo do autor (seção "Commits"); o ramo ainda não
-juntado é provisório, e a história dele se condensa antes do merge (passo
-5).
+`texto/AGENTS.md`. Todo o resto que muda código, ferramenta ou instrução
+de agente chega ao `master` por um ramo revisado (decisão de 2026-10-07,
+revista em 2026-10-14, a mesma dos dotfiles). O que foi enviado é
+registro e não se reescreve, e o que está no `master` só na mensagem,
+antes do push e com o aprovo do autor (seção "Commits"); o ramo ainda
+não juntado é provisório, e a história dele se condensa antes do merge
+(passo 5).
 
 1. **Worktree em ramo próprio**, a partir do `master`, criada pela sessão
    aberta no checkout principal:
@@ -436,11 +436,10 @@ levar o texto não aprovado do índice nem da árvore:
   que muda as mensagens e mantém as árvores
   (`docs/processo/casos-raros-do-merge.md`).
 
-O commit
-enviado não se reescreve: o erro fica como errata na próxima mensagem
-que tocar o assunto. Toda sessão que
-trabalha no `master` anota a ponta ao começar (`git rev-parse master`)
-e, antes de cada commit, confere que ela continua na história
+O commit enviado não se reescreve: o erro fica como errata na próxima
+mensagem que tocar o assunto. Toda sessão que trabalha no `master` anota
+a ponta ao começar (`git rev-parse master`) e, antes de cada commit,
+confere que ela continua na história
 (`git merge-base --is-ancestor <ponta anotada> master`). Se não
 continua, o `master` foi reescrito: ela relê o `git log`, troca os shas
 que a mensagem cita e anota a ponta nova. O ramo que saiu do `master`
