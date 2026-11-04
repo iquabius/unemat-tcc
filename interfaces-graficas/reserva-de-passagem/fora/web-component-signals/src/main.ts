@@ -93,7 +93,8 @@ class ReservaDePassagem extends HTMLElement {
         .finally(() => (controlador = undefined));
     };
 
-    // Os tratadores só alteram os sinais; nenhum deles escreve na tela.
+    // Nenhum tratador escreve na tela o que acompanha o estado: isso fica com
+    // os efeitos.
     this.campos.ida.addEventListener("input", () =>
       setIda(this.campos.ida.value),
     );
