@@ -4,6 +4,7 @@
 # O teste que o git revisao pronto roda antes de marcar, escolhido pelo diff:
 teste: bin/testes-da-revisao.py
 .config/revisao
+.dir-locals.el
 .tool-versions
 bin/
 *.py
