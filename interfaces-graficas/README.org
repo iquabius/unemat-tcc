@@ -1,8 +1,9 @@
 #+TITLE: Implementações das interfaces
 
 Cada interface do /benchmark/ de notação tem uma pasta, e cada
-tecnologia uma subpasta, num de três grupos: =nucleo/=, o conjunto
-analisado, com o núcleo (o Web Component e o React); =entorno/=, o
+tecnologia uma subpasta, num de três grupos: =nucleo/=, com as
+implementações do núcleo (o Web Component e o React), as que a análise
+lê; =entorno/=, o
 entorno do núcleo (o Lit e o Solid); e =fora/=, o Web Component com
 /signals/, que saiu da análise com o código mantido:
 =interfaces-graficas/<interface>/<grupo>/<tecnologia>/=. Os três ficam
