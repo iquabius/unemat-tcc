@@ -1,18 +1,22 @@
 # 0039. A procedência das cópias numa tabela versionada no acervo
 
-2026-10-17. O autor, que em 2026-10-15 decidiu imprimir "Disponível em"
+2026-11-04. O autor, que em 2026-10-15 decidiu imprimir "Disponível em"
 e "Acesso em" em toda referência lida online, não sabia de onde vinham
-as cópias do acervo (ADR 0038): dos 276 PDFs, 177 sem chave, o link
-estava às vezes numa `annotation` do `refs.bib`, numa nota de `docs/`,
-na matriz de fontes (em 6 dos 69 arquivos) ou só na conversa que baixou
-o arquivo.
+as cópias do acervo (ADR 0038): em 2026-10-17, dos 276 PDFs, 177 sem
+chave, o link estava às vezes numa `annotation` do `refs.bib`, numa nota
+de `docs/`, na matriz de fontes (em 6 dos 69 arquivos) ou só na conversa
+que baixou o arquivo. As cópias completas da NBR 14724:2024 que o autor
+achou são exemplares de uso exclusivo de outras instituições, e o link
+delas na tabela divulgaria esses exemplares no repositório público.
 
 Critérios:
 
 - toda cópia, com chave ou sem, diz de onde veio e quando;
 - a procedência sobrevive à perda da pasta, com histórico;
 - a falta do registro se distingue de uma origem conhecida;
-- a referência impressa leva o leitor à publicação, e não à cópia lida.
+- a referência impressa leva o leitor à publicação, e não à cópia lida;
+- o repositório público não divulga exemplar de uso exclusivo de outra
+  instituição.
 
 A procedência fica numa tabela versionada no acervo,
 `acervo/procedencia.tsv`, por negação no `.gitignore`
@@ -27,6 +31,15 @@ que não espera o aprovo do texto. Quem escreve a linha, a troca do
 caminho e a cópia sem link, que só se cita depois de perguntar ao
 autor, estão no `AGENTS.md`.
 
+O exemplar de uso exclusivo de outra instituição tem na tabela a linha
+com o `link` vazio e a observação que aponta para
+`acervo/procedencia-local.tsv`, com as mesmas colunas, fora do git, onde
+ficam o link e o titular da licença. A fonte aberta que sustenta o mesmo
+conteúdo tem linha própria e é a que o repositório aponta.
+
+Em vez de: pôr o link desse exemplar na tabela versionada; o registro
+ficaria inteiro e com histórico, mas o repositório público divulgaria o
+exemplar (falha o quinto critério).
 Em vez de: os campos `copia` e `copiadata` no `refs.bib`, que o biber
 descarta como descarta o `peso`; se revisariam com a entrada, mas os
 177 PDFs sem chave ficariam sem lugar, e cada variante pediria outro
@@ -37,8 +50,8 @@ levar ao preprint, com outra paginação (falha o quarto).
 Em vez de: a linha "Lido em" da matriz de fontes; já guardava o link em
 6 dos 69 arquivos, mas cobriria só as fontes com afirmação citada
 (falha o primeiro).
-Em vez de: um `<nome>.origem` ao lado de cada cópia, ou a tabela fora
-do git; o download não pediria commit, mas o registro sumiria com a
+Em vez de: um `<nome>.origem` ao lado de cada cópia, ou a tabela inteira
+fora do git; o download não pediria commit, mas o registro sumiria com a
 pasta, sem histórico (falha o segundo).
 Em vez de: registrar só a cópia que não veio da publicação; nada se
 repetiria, mas a falta da linha não distinguiria "veio da publicação" de
@@ -47,7 +60,8 @@ Custo: cada download vira uma linha num commit; a tabela e as cópias
 podem divergir, e nada confere isso; a negação só funciona com
 `/acervo/*`, e não com `/acervo/`; as worktrees têm a tabela e não as
 cópias; a rodada nas cópias baixadas antes fica para a tarefa da
-Bibliografia que imprime a URL e o acesso.
+Bibliografia que imprime a URL e o acesso; o link do exemplar de uso
+exclusivo some com a pasta, sem histórico.
 
 Fontes: guia da NBR 6023:2025 da Unicamp em
 `acervo/normas/brasil/unemat/abnt/nbr6023-2025-unicamp-referencias.pdf`, "Conteúdos
