@@ -49,7 +49,7 @@
   | NBR 6024:2012 | numeração das seções e alíneas | =unemat/abnt/nbr6024-2012-ufscar-numeracao-secoes.pdf= |
   | NBR 6027:2012 | sumário | =unemat/abnt/nbr6027-6024-usp-sumario-secoes.pdf= |
   | NBR 6028:2021 | resumo e palavras-chave | =unemat/abnt/nbr6028-2021-unesp-resumo.pdf= |
-  | NBR ISO 9241-210:2024 | projeto centrado no ser humano; citada em =texto/modelos.org= | =acervo/abnt2024.pdf=, a norma, pela chave do =refs.bib= |
+  | NBR ISO 9241-210:2024 | projeto centrado no ser humano; citada em =texto/modelos.org= | =acervo/abnt2024-iso9241-210.pdf=, a norma, pela chave do =refs.bib= |
 
   O manual de normalização da UFV de 2023
   (=ufv2023-trabalhos-academicos-manual.pdf=) completa os guias: a referência

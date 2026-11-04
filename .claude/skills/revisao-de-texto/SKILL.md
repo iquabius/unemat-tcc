@@ -26,7 +26,8 @@ Evince estão só no host: tudo que os usa vai por `distrobox-host-exec`.
    `git diff --stat HEAD -- texto/`: o que houver ali é texto não
    aprovado, e não se apaga nem se reescreve sem o autor pedir.
 3. As fontes em PDF ficam em `acervo/` do checkout principal, a
-   citada como `acervo/<chave>.pdf` (ADR 0038). Mapas de estrutura,
+   citada como `acervo/<chave>-<palavras>.pdf`, que `ls
+   acervo/<chave>-*` acha (ADR 0038). Mapas de estrutura,
    variantes e checagens ficam em `tmp/revisao/`, que o git ignora. O
    texto não passa mais por `tmp/rascunho-*.org`.
 4. Diff ao vivo rodando no host contra HEAD. Conferir e, se não estiver,
@@ -281,8 +282,8 @@ perguntas, e então o autor dá o rótulo.
    à versão do autor.
 2. **Fonte lida.** Para cada frase nova ou alterada (`git diff --cached
    --word-diff`) que se apoia numa fonte:
-   - `pdftotext -layout acervo/<chave>.pdf - | less` ou
-     `pdfgrep -n "termo" acervo/<chave>.pdf`;
+   - `pdftotext -layout acervo/<chave>-<palavras>.pdf - | less` ou
+     `pdfgrep -n "termo" acervo/<chave>-<palavras>.pdf`;
    - na conversa, o trecho e a página da publicação, não a do PDF quando
      diferem (`abnt.md` da skill);
    - fonte que só um subagente leu não entra sem conferir; sem PDF, diga
