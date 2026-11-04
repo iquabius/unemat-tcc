@@ -389,8 +389,8 @@ class Capitulos(Base):
 class AoSalvar(Base):
     def salvar(self, f, *depois_de_abrir):
         return elisp("--eval", f"""(progn
-          (preencher-org-instalar)
           (find-file {json.dumps(str(f))})
+          (preencher-org-mode 1)
           {' '.join(depois_de_abrir)}
           (goto-char (point-max))
           (set-buffer-modified-p t)
@@ -421,12 +421,136 @@ class AoSalvar(Base):
     def test_paragrafo_e_o_lote_dao_o_mesmo(self):
         f = self.arquivo("palavra " * 15 + "fim. Outra frase.\n")
         r = elisp("--eval", f"""(progn
-          (preencher-org-instalar)
           (find-file {json.dumps(str(f))})
+          (preencher-org-mode 1)
           (let ((lote (preencher-org-formatar (buffer-string))))
             (preencher-org-paragrafo)
             (princ (format "%s %s" (equal (buffer-string) lote) fill-column))))""")
         self.assertIn("t 80", r.stdout, r.stderr)
+
+
+class DirLocals(Base):
+    """O .dir-locals.el de verdade, numa cópia do projeto com o formatador."""
+
+    def setUp(self):
+        super().setUp()
+        shutil.copy2(BIN.parent / ".dir-locals.el", self.tmp)
+        (self.tmp / "bin").mkdir()
+        for origem in (EL, LISTA):
+            shutil.copy2(origem, self.tmp / "bin")
+        self.capitulo = self.arquivo(CURTO)
+
+    def emacs(self, corpo, aprovar="(setq enable-local-variables :all)"):
+        r = subprocess.run([*EMACS, "-Q", "--batch", "--eval",
+                            f"(progn {aprovar} {corpo})"],
+                           capture_output=True, text=True)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        return r.stdout
+
+    def abrir(self, *arquivos, **kw):
+        """Devolve, de cada arquivo, a tecla do M-q e se preenche ao salvar."""
+        abre = " ".join(f"""(with-current-buffer (find-file-noselect {json.dumps(str(f))})
+            (princ (format "%S %S\\n" (key-binding (kbd "M-q"))
+                           (and (memq 'preencher-org--ao-salvar before-save-hook) t))))"""
+                        for f in arquivos)
+        return self.emacs(abre, **kw).splitlines()
+
+    def test_capitulo_tem_o_m_q_e_preenche_ao_salvar(self):
+        self.assertEqual(self.abrir(self.capitulo), ["preencher-org-paragrafo t"])
+
+    def test_salvar_o_capitulo_aberto_preenche(self):
+        self.emacs(f"""(with-current-buffer
+                           (find-file-noselect {json.dumps(str(self.capitulo))})
+          (set-buffer-modified-p t)
+          (save-buffer))""")
+        self.assertEqual(self.capitulo.read_text(), PRONTO)
+
+    def test_fonte_tem_o_m_q_e_nao_preenche_ao_salvar(self):
+        fonte = self.arquivo(CURTO, "texto/fontes/x.org")
+        self.assertEqual(self.abrir(fonte), ["preencher-org-paragrafo nil"])
+
+    def test_outro_org_nao_muda_nem_depois_do_capitulo(self):
+        raiz = self.arquivo(CURTO, "nota.org")
+        self.assertEqual(self.abrir(self.capitulo, raiz),
+                         ["preencher-org-paragrafo t", "org-fill-paragraph nil"])
+
+    def test_o_m_q_vence_o_do_ergoemacs(self):
+        mapa = """(setq emulation-mode-map-alists
+                        (list (list (cons t (define-keymap
+                                              "M-q" 'ergoemacs-compact-uncompact-block)))))"""
+        self.assertEqual(self.abrir(self.capitulo,
+                                    aprovar=f"(setq enable-local-variables :all) {mapa}"),
+                         ["preencher-org-paragrafo t"])
+
+    def test_desligar_o_modo_desfaz_tudo(self):
+        saida = self.emacs(f"""(with-current-buffer
+                                   (find-file-noselect {json.dumps(str(self.capitulo))})
+          (preencher-org-mode -1)
+          (set-buffer-modified-p t)
+          (save-buffer)
+          (princ (format "%S %S %S %S"
+                         (key-binding (kbd "M-q"))
+                         (local-variable-p 'fill-column)
+                         (local-variable-p 'sentence-end-base)
+                         (memq 'preencher-org-nobreak-p fill-nobreak-predicate))))""")
+        self.assertEqual(saida, "org-fill-paragraph nil nil nil")
+        self.assertEqual(self.capitulo.read_text(), CURTO)
+
+    def test_desligar_devolve_o_valor_local_de_antes(self):
+        saida = self.emacs(f"""(with-current-buffer
+                                   (find-file-noselect {json.dumps(str(self.capitulo))})
+          (preencher-org-mode -1)
+          (setq-local fill-column 101)
+          (preencher-org-mode -1)
+          (princ (format "%S " fill-column))
+          (preencher-org-mode 1)
+          (preencher-org-mode 1)
+          (princ (format "%S " fill-column))
+          (preencher-org-mode -1)
+          (princ (format "%S" fill-column)))""")
+        self.assertEqual(saida, "101 80 101")
+
+    def test_recusar_a_pergunta_nao_carrega(self):
+        recusa = ("(advice-add 'hack-local-variables-confirm :override"
+                  " (lambda (&rest _) (princ \"pergunta\\n\") nil))")
+        self.assertEqual(self.abrir(self.capitulo, aprovar=recusa),
+                         ["pergunta", "org-fill-paragraph nil"])
+
+    def test_recusar_a_pergunta_recusa_toda_a_lista(self):
+        recusa = ("(advice-add 'hack-local-variables-confirm :override"
+                  " (lambda (&rest _) nil))")
+        saida = self.emacs(f"""(with-current-buffer
+                                   (find-file-noselect {json.dumps(str(self.capitulo))})
+          (princ (local-variable-p 'org-latex-src-block-backend)))""", aprovar=recusa)
+        self.assertEqual(saida, "nil")
+
+    def test_ramo_sem_o_formatador_abre_sem_erro(self):
+        (self.tmp / "bin" / EL.name).unlink()
+        self.assertEqual(self.abrir(self.capitulo), ["org-fill-paragraph nil"])
+
+    def test_o_outro_eval_continua_rodando(self):
+        saida = self.emacs(f"""(with-current-buffer
+                                   (find-file-noselect {json.dumps(str(self.capitulo))})
+          (princ (file-relative-name bibtex-completion-notes-path
+                                     {json.dumps(str(self.tmp))})))""")
+        self.assertEqual(saida, "texto/fontes/")
+
+    def test_o_el_vale_a_cada_abertura(self):
+        outro = self.arquivo(CURTO, "texto/modelos.org")
+        el = self.tmp / "bin" / EL.name
+        # A tecla trocada no arquivo vale sem reiniciar: as regras e o mapa.
+        muda = f"""(with-temp-file {json.dumps(str(el))}
+                     (insert-file-contents {json.dumps(str(el))})
+                     (search-forward "\\"M-q\\" #'preencher-org-paragrafo")
+                     (replace-match "\\"C-c q\\" #'preencher-org-paragrafo" t t)
+                     (goto-char (point-max))
+                     (insert "(defconst preencher-org-sinal 1)"))"""
+        saida = self.emacs(f"""
+          (find-file-noselect {json.dumps(str(self.capitulo))})
+          {muda}
+          (with-current-buffer (find-file-noselect {json.dumps(str(outro))})
+            (princ (format "%S %S" preencher-org-sinal (key-binding (kbd "C-c q")))))""")
+        self.assertEqual(saida, "1 preencher-org-paragrafo")
 
 
 if __name__ == "__main__":

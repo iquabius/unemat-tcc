@@ -3,7 +3,8 @@
 ;; As regras do preenchimento dos capítulos: 80 colunas, cada frase começando numa
 ;; linha (fill-paragraph-semlf, do Emacs 31), sem partir abreviatura, link nem
 ;; export snippet. O bin/preencher-org.sh carrega este arquivo com emacs -Q, para
-;; escrever e conferir: o resultado não depende do resto do init do autor.
+;; escrever e conferir: o resultado não depende do resto do init do autor. O
+;; .dir-locals.el o carrega ao abrir um Org de texto/ e liga `preencher-org-mode'.
 ;;
 ;; O formatador só devolve um texto que passou pelas três travas de
 ;; `preencher-org--conferir': as mesmas palavras, a mesma estrutura do Org e o
@@ -39,11 +40,12 @@ Nesses três lugares não termina frase nem entra quebra de linha."
                       (and (> (point) start) (preencher-org-nobreak-p))))))))
 
 (defun preencher-org-configurar ()
-  "Põe no buffer de Org a largura, o fim de frase e o predicado das regras."
-  (setq-local fill-column 80
-              sentence-end-double-space nil
-              sentence-end-base "[.?!…‽][]\"'”’)}»›@]*")
-  (add-hook 'fill-nobreak-predicate #'preencher-org-nobreak-p nil t))
+  "Põe no buffer de Org a largura, o fim de frase e o predicado das regras.
+Devolve o estado de antes, para `buffer-local-restore-state'."
+  (add-hook 'fill-nobreak-predicate #'preencher-org-nobreak-p nil t)
+  (buffer-local-set-state fill-column 80
+                          sentence-end-double-space nil
+                          sentence-end-base "[.?!…‽][]\"'”’)}»›@]*"))
 
 (defun preencher-org-paragrafo (&optional justify region)
   "Preenche o parágrafo, ou a região ativa, com cada frase começando numa linha.
@@ -220,11 +222,30 @@ A lista é a mesma do bin/preencher-org.sh, que lê o mesmo arquivo.")
   (when (and buffer-file-name (preencher-org--capitulo-p buffer-file-name))
     (add-hook 'before-save-hook #'preencher-org--ao-salvar nil t)))
 
-(defun preencher-org-instalar ()
-  "Liga as regras no Emacs interativo: o init chama esta função.
-A tecla do M-q fica no init, que sabe do resto do teclado do autor."
-  (add-hook 'org-mode-hook #'preencher-org-configurar)
-  (add-hook 'org-mode-hook #'preencher-org--ligar-ao-salvar))
+;; O remap cobre o M-q do ErgoEmacs, cujo mapa vem antes do mapa dos modos. Um
+;; defconst, porque o .dir-locals.el recarrega este arquivo, e um defvar manteria
+;; o mapa de antes de um `git switch'.
+(defconst preencher-org-mode-map
+  (define-keymap
+    "M-q" #'preencher-org-paragrafo
+    "<remap> <ergoemacs-compact-uncompact-block>" #'preencher-org-paragrafo))
+
+(defvar-local preencher-org--estado nil
+  "O que `preencher-org-configurar' trocou neste buffer, para o modo devolver.")
+
+(define-minor-mode preencher-org-mode
+  "As regras, o M-q e o preenchimento ao salvar, só neste buffer.
+O .dir-locals.el liga este modo, e nenhum outro Org muda."
+  :keymap preencher-org-mode-map
+  (if preencher-org-mode
+      (progn
+        (unless preencher-org--estado
+          (setq preencher-org--estado (preencher-org-configurar)))
+        (preencher-org--ligar-ao-salvar))
+    (buffer-local-restore-state preencher-org--estado)
+    (setq preencher-org--estado nil)
+    (remove-hook 'fill-nobreak-predicate #'preencher-org-nobreak-p t)
+    (remove-hook 'before-save-hook #'preencher-org--ao-salvar t)))
 
 (provide 'preencher-org)
 ;;; preencher-org.el ends here

@@ -225,9 +225,22 @@
    Ele só aceita os capítulos da lista em =bin/preencher-org-capitulos.txt= e só
    grava o que mantém as mesmas palavras e a mesma sequência de elementos do Org e
    não muda numa segunda passada; senão, o arquivo fica como estava, e ele sai
-   com 2. O Emacs preenche ao salvar quando o init carrega o =preencher-org.el= e
-   chama =preencher-org-instalar=, e o Claude, depois de editar um capítulo
-   (=PostToolUse= em =.claude/settings.json=).
+   com 2. O Claude preenche depois de editar um capítulo (=PostToolUse= em
+   =.claude/settings.json=).
+
+   No Emacs, o =.dir-locals.el= carrega o =preencher-org.el= da árvore do checkout
+   ao abrir um Org de =texto/= e liga o =preencher-org-mode=: o =M-q= por frase, e
+   o preenchimento ao salvar nos capítulos, só nesse buffer. O =git switch= vale
+   no próximo arquivo de =texto/= aberto. As funções, porém, são do Emacs inteiro:
+   com duas árvores abertas, valem as do último Org de =texto/= aberto.
+
+   O Emacs pergunta antes de rodar esse =eval=, e o =setup.org= manda responder
+   =!=; uma forma nova pergunta de novo. O =!= grava na configuração do Emacs as
+   variáveis da lista, com a forma do =eval=, e não o repositório: outra árvore
+   com a mesma forma, e o resto da lista já aprovado, roda o próprio
+   =preencher-org.el= sem perguntar. O =+= grava só o diretório, e confia em todas
+   as variáveis do =.dir-locals.el= dele. O =n= recusa a lista inteira, e não só esse =eval=: fica
+   de fora também o que o =setup.org= avisa, e o pre-commit continua conferindo.
 
    O pre-commit só confere, e o capítulo por preencher no índice recusa o commit,
    com os comandos que resolvem: o do preenchimento e o da exportação, porque o

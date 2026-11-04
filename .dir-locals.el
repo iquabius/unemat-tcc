@@ -16,6 +16,14 @@
                                                 "texto/fontes/"
                                                 (locate-dominating-file
                                                  default-directory ".dir-locals.el"))))
+                           ;; O M-q e o preenchimento ao salvar, com as regras
+                           ;; da árvore do checkout, as mesmas do pre-commit.
+                           (eval . (when (load (expand-file-name
+                                                "bin/preencher-org.el"
+                                                (locate-dominating-file
+                                                 default-directory ".dir-locals.el"))
+                                               t t)
+                                     (preencher-org-mode 1)))
                            ;; Só a chave: os campos do modelo saem no formato da
                            ;; APA ("Myers, Brad ({1994})"), e a referência curta
                            ;; se completa à mão.
