@@ -1,16 +1,22 @@
 # 0026. A formatação pela ABNT vigente, e não pelos modelos do curso
 
-2026-10-05. O autor, que formata o trabalho para a banca, tem do curso
+2026-11-04. O autor, que formata o trabalho para a banca, tem do curso
 dois modelos de TCC II (`modelo-tcc2-unemat-estrutura.doc` e
 `modelo-tcc2-unemat-monografia-exemplo.docx`, em `acervo/normas/brasil/unemat/`) que
-divergem das normas ABNT listadas na página da disciplina, enquanto a
-Resolução 030/2012-CONEPE, Art. 27, I, pede "na sua estrutura formal,
-os critérios técnicos estabelecidos na ABNT [...] vigente".
+divergem das normas ABNT listadas na página da disciplina. A Resolução
+030/2012-CONEPE, que pedia "na sua estrutura formal, os critérios
+técnicos estabelecidos na ABNT [...] vigente" (Art. 27, I) e sustentava
+esta decisão desde 2026-10-05, foi revogada pela Resolução
+047/2025-CONEPE, em vigor a partir do semestre 2026/2. A resolução
+revogadora não cita a ABNT nem traz regra de transição, e deixa os
+formatos de TCC e os procedimentos de apresentação à regulamentação do
+curso (Arts. 5º e 8º).
 
 Critérios:
 
-- a forma que a resolução manda seguir, a ABNT vigente, e o regimento
-  de TCC II onde não diverge dela;
+- a forma que o regimento de TCC II, tido aqui como a regulamentação do
+  curso, manda seguir: as normas ABNT "no que forem aplicáveis" (Art.
+  25, I), e o resto do regimento onde não diverge delas;
 - o PDF perto do que o curso distribui onde a norma deixa escolher.
 
 A formatação segue a ABNT vigente, e não os modelos do curso: as NBR
@@ -20,26 +26,42 @@ o regimento de TCC II (Anexo II). As seções primárias são numeradas, de
 texto (NBR 14724:2024, 4.2.2); a última se chama Conclusão (regimento,
 Art. 26); a citação traz o sobrenome em caixa normal (NBR 10520:2023,
 biblatex-abnt 4.0 sem `accite`), e a referência, em caixa alta (NBR
-6023:2025). Onde o regimento diverge da ABNT, vale a ABNT, que a
-resolução manda seguir: o Art. 26 põe o sumário antes das listas, e
+6023:2025). Onde o regimento diverge da ABNT, vale a ABNT, que o Art.
+25, I, dele manda seguir: o Art. 26 põe o sumário antes das listas, e
 elas vêm antes dele, como nos modelos; o Art. 27, IV, fala em
 "Considerações Finais", e vale a Conclusão do Art. 26 e da ABNT. Dos
 modelos ficam também as margens, a posição do número da página, o
-destaque gradual dos títulos (também no regimento, Anexo II, XI) e a
-numeração corrida das ilustrações.
+destaque gradual dos títulos (também no regimento, Anexo II, XI), a
+numeração corrida das ilustrações e o orientador no bloco da natureza,
+onde o Anexo II diz "centralizado" sem dizer em relação a quê.
 
 Em vez de: seguir os modelos onde divergem, com INTRODUÇÃO e
 CONSIDERAÇÕES FINAIS sem número, "CAPÍTULO I" sobre "1 TÍTULO", citação
 em caixa alta e a ilustração numerada por capítulo; o PDF sairia igual
-ao que a banca conhece, mas contra as normas que a resolução manda
+ao que a banca conhece, mas contra as normas que o regimento manda
 seguir (falha o primeiro critério).
-Custo: a banca pode estranhar o PDF; as remissões passam de "o capítulo
-N" a "a seção N"; a ficha catalográfica (NBR 14724:2024, 4.2.1.1.2)
-depende da biblioteca, pergunta em aberto (tcc-xyb).
+Em vez de: seguir o regimento onde ele diverge da ABNT, porque a regra
+específica dos Arts. 26 e 27 pesa mais que a remissão geral do Art. 25,
+I, ressalvada por "no que forem aplicáveis", e a resolução de 2012 já
+não está acima dele; o sumário antes das listas contraria a ABNT, e os
+modelos do curso também põem as listas antes (falha o primeiro
+critério), e "Considerações Finais" nem é a regra única do regimento,
+cujo Art. 26 diz Conclusão.
+Custo: sem a resolução acima do regimento, a precedência da ABNT vira
+leitura do Art. 25, I, que a banca ou o colegiado pode não aceitar; o
+regimento segue em uso sem ato que o confirme, embora seu Art. 47 diga
+obedecer à Resolução 030/2012, e um regulamento novo do curso reabre
+esta decisão; a banca pode estranhar o PDF; as remissões passam de "o
+capítulo N" a "a seção N"; a ficha catalográfica (NBR 14724:2024,
+4.2.1.1.2) depende da biblioteca, pergunta em aberto (tcc-xyb).
 
-Fontes: Resolução 030/2012-CONEPE, Art. 27, I, p. 7, e regimento de TCC
-II, Arts. 26 e 27, IV, e Anexo II, em
-`acervo/normas/brasil/unemat/instrucoes-normativas/`; NBR 14724:2024,
-4.2.2, pelo guia da UVA, p. 2
+Fontes: em `acervo/normas/brasil/unemat/instrucoes-normativas/`, a
+Resolução 047/2025-CONEPE, Arts. 5º e 8º, p. 2, e Arts. 32 e 33, p. 6
+(`resolucao047-2025-conepe-tcc-diretrizes.pdf`), a Resolução
+030/2012-CONEPE, Art. 27, I, p. 7
+(`resolucao030-2012-conepe-tcc-revogada.pdf`), e o regimento de TCC II,
+Arts. 25, I, 26, 27, IV, e 47, e Anexo II
+(`regimento-tcc-computacao.pdf`); NBR 14724:2024, 4.2.2, pelo guia da
+UVA, p. 2
 (`acervo/normas/brasil/unemat/abnt/nbr14724-2024-uva-trabalhos-academicos.pdf`); `w:pgMar` e
 `w:header` da `modelo-tcc2-unemat-monografia-exemplo.docx`.
