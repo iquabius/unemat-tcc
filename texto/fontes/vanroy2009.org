@@ -58,3 +58,8 @@
 - Lido em: =acervo/vanroy2009-paradigms-dummies.pdf=,
   p. 2 do PDF (p. 10).
 - Conferido: 2026-10-08.
+* [[file:../../latex/glossario.tex::newglossaryentry{paradigma}][glossario: paradigma]], p. 10
+- Frase: “abordagem da programação baseada numa teoria matemática ou num conjunto coerente de princípios”.
+- Trecho: a definição de paradigma; busca “coherent set of principles”, p. 10.
+- Lido em: =acervo/vanroy2009-paradigms-dummies.pdf=, p. 2 do PDF.
+- Conferido: 2026-11-04.

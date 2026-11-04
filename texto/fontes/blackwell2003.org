@@ -155,3 +155,28 @@
   are required to restore consistency.” (p. 115)
 - Lido em: o PDF publicado de Blackwell e Green (2003), p. 13 (p. 115).
 - Conferido: 2026-10-13.
+* [[file:../../latex/glossario.tex::newglossaryentry{abstracao}][glossario: abstração]], p. 116
+- Frase: “que muda a notação de base”.
+- Trecho: as abstrações mudam a notação subjacente; busca “redefinitions”, p. 116.
+- Lido em: =acervo/blackwell2003-notational-systems.livro.pdf=, p. 14 do PDF.
+- Conferido: 2026-11-04.
+* [[file:../../latex/glossario.tex::newglossaryentry{perfil}][glossario: perfil]], p. 108
+- Frase: “conjunto das posições de um modelo de programação nas 14 DCs”.
+- Trecho: o perfil observado de um sistema, comparado ao ideal; busca “profile”, p. 108.
+- Lido em: =acervo/blackwell2003-notational-systems.livro.pdf=, p. 6 do PDF.
+- Conferido: 2026-11-04.
+* [[file:../../latex/glossario.tex::newglossaryentry{perfil}][glossario: perfil (coluna)]], p. 118
+- Frase: “o que a avaliação diz dele em cada dimensão”.
+- Trecho: seção 5.4.4, onde o sistema se situa em cada dimensão; busca “Profiles”, p. 118.
+- Lido em: =acervo/blackwell2003-notational-systems.livro.pdf=, p. 16 do PDF.
+- Conferido: 2026-11-04.
+* [[file:../../latex/glossario.tex::newglossaryentry{posicao}][glossario: posição]], p. 118
+- Frase: “onde um modelo de programação fica numa DC”.
+- Trecho: seção 5.4.4, onde o sistema se situa em cada dimensão; busca “lies on each dimension”, p. 118.
+- Lido em: =acervo/blackwell2003-notational-systems.livro.pdf=, p. 16 do PDF.
+- Conferido: 2026-11-04.
+* [[file:../../latex/glossario.tex::newglossaryentry{posicao}][glossario: posição (sem juízo)]], p. 109
+- Frase: “nenhuma dimensão é boa ou má em si”.
+- Trecho: as dimensões descrevem propriedades e não são boas nem más em si; busca “good or bad”, p. 109.
+- Lido em: =acervo/blackwell2003-notational-systems.livro.pdf=, p. 7 do PDF.
+- Conferido: 2026-11-04.

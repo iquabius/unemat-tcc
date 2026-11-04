@@ -276,3 +276,13 @@
   trabalho (ver a entrada de meijer2012 no mesmo parágrafo). Checagem
   adversarial de 2026-10-15, decisão do autor.
 - Conferido: 2026-10-15.
+* [[file:../../latex/glossario.tex::newglossaryentry{gerenciamento}][glossario: gerenciamento de estado]], p. 52:2
+- Frase: “levar cada alteração de estado aos valores que dependem dela e à tela”.
+- Trecho: o programador atualiza o que depende do valor, e essa gestão das mudanças de estado pesa; busca “manually update”, p. 52:2.
+- Lido em: =acervo/bainomugisha2013-survey-reactive.publicada.pdf=, p. 2 do PDF.
+- Conferido: 2026-11-04.
+* [[file:../../latex/glossario.tex::newglossaryentry{propagacao}][glossario: propagação]], p. 52:3
+- Frase: “o nome vem da /change propagation/ da PR”.
+- Trecho: a explicação da propagação de mudanças; busca “change propagation”, p. 52:3.
+- Lido em: =acervo/bainomugisha2013-survey-reactive.publicada.pdf=, p. 3 do PDF.
+- Conferido: 2026-11-04.

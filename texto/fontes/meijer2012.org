@@ -29,3 +29,18 @@
   estado nas fontes", decisão do autor em 2026-10-11); Meijer sustenta o
   eixo dos eventos (checagem adversarial de 2026-10-15, decisão do autor).
 - Conferido: 2026-10-15.
+* [[file:../../latex/glossario.tex::newglossaryentry{combinacao}][glossario: combinação de eventos]], p. 67
+- Frase: “juntar no tempo eventos de várias fontes”.
+- Trecho: orquestrar fluxos de eventos e assíncronos; busca “orchestrate”, p. 67.
+- Lido em: =acervo/meijer2012-mouse-database.pdf=, p. 2 do PDF.
+- Conferido: 2026-11-04.
+* [[file:../../latex/glossario.tex::newglossaryentry{combinacao}][glossario: combinação de eventos (exemplos)]], p. 72
+- Frase: “a espera depois da última tecla, o cancelamento e a ordem das respostas”.
+- Trecho: os operadores Throttle e Switch, com a resposta antiga fora de ordem; busca “Throttle” e “Switch”, p. 72.
+- Lido em: =acervo/meijer2012-mouse-database.pdf=, p. 7 do PDF.
+- Conferido: 2026-11-04.
+* [[file:../../latex/glossario.tex::newglossaryentry{fluxo-eventos}][glossario: fluxo de eventos]], p. 70
+- Frase: “combinam como numa coleção”.
+- Trecho: os fluxos se comportam como coleções comuns de valores; busca “regular collections”, p. 70.
+- Lido em: =acervo/meijer2012-mouse-database.pdf=, p. 5 do PDF.
+- Conferido: 2026-11-04.

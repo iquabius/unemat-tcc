@@ -344,3 +344,13 @@
   “basic scaffolding” da fonte; em Kiss, o “minimal” qualifica a boa
   solução, e não o Contador.
 - Conferido: 2026-11-02.
+* [[file:../../latex/glossario.tex::newglossaryentry{benchmark}][glossario: benchmark de notação (tradicional)]], p. 11
+- Frase: “onde um /benchmark/ tradicional compararia o tempo de execução e a memória”.
+- Trecho: o contraste com o /benchmark/ tradicional; busca “traditional benchmark”, p. 11.
+- Lido em: =acervo/kiss2014-oo-fp-gui.pdf=, p. 17 do PDF.
+- Conferido: 2026-11-04.
+* [[file:../../latex/glossario.tex::newglossaryentry{benchmark}][glossario: benchmark de notação]], p. 114
+- Frase: “conjunto de interfaces gráficas, implementadas em cada tecnologia”.
+- Trecho: o repositório estruturado como /benchmark/ de notação; busca “notational”, p. 114.
+- Lido em: =acervo/kiss2014-oo-fp-gui.pdf=, p. 120 do PDF.
+- Conferido: 2026-11-04.
