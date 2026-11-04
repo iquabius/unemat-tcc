@@ -1,0 +1,4 @@
+texto/intro.org
+texto/modelos.org
+texto/comparacao.org
+texto/conclusao.org

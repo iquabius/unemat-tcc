@@ -209,6 +209,23 @@
    O Emacs e o TeX Live ficam no host. De dentro do container (distrobox), o
    script se chama de novo pelo =distrobox-host-exec=.
 
+** Preencher os capítulos
+
+   Os quatro capítulos se preenchem em 80 colunas, com cada frase começando numa
+   linha própria. O =bin/preencher-org.sh= é o formatador deles, como o Prettier
+   é o do código: o =M-q= do Org em cada parágrafo, com as regras de
+   =bin/preencher-org.el= e sem o resto do init:
+
+   #+begin_src fish
+   bin/preencher-org.sh texto/intro.org           # escreve
+   bin/preencher-org.sh --check texto/intro.org   # só confere
+   #+end_src
+
+   Ele só aceita os capítulos da lista em =bin/preencher-org-capitulos.txt= e só
+   grava o que mantém as mesmas palavras e a mesma sequência de elementos do Org e
+   não muda numa segunda passada; senão, o arquivo fica como estava, e ele sai
+   com 2.
+
 ** Acompanhar o diff ao vivo
 
    O =bin/diff-ao-vivo.sh= mantém um PDF com o =latexdiff= de um commit

@@ -1,0 +1,216 @@
+#!/usr/bin/env python3
+"""Testes do formatador dos capítulos (bin/preencher-org.el e bin/preencher-org.sh), com o Emacs de verdade; sem Emacs, saem pulados.
+Cada um trabalha num repositório próprio, num diretório temporário.
+
+    python3 -m unittest discover -s bin -p 'test_preencher_org.py'
+"""
+import json
+import os
+import shutil
+import subprocess
+import tempfile
+import unittest
+from pathlib import Path
+
+BIN = Path(__file__).resolve().parent
+SH = BIN / "preencher-org.sh"
+EL = BIN / "preencher-org.el"
+
+if shutil.which("emacs"):
+    EMACS = ["emacs"]
+elif shutil.which("distrobox-host-exec") and subprocess.run(
+        ["distrobox-host-exec", "bash", "-lc", "command -v emacs"],
+        capture_output=True).returncode == 0:
+    EMACS = ["distrobox-host-exec", "emacs"]
+else:
+    EMACS = None
+
+CURTO = ("* Título\n\n"
+         "  Uma frase quebrada\n  cedo demais. Outra frase na mesma linha.\n")
+PRONTO = ("* Título\n\n"
+          "  Uma frase quebrada cedo demais.\n  Outra frase na mesma linha.\n")
+# O fim de frase depois de "3." deixaria "2. Outro" como item de lista.
+RECUSADO = "  Veja o item 3. 2. Outro caso.\n"
+
+
+def elisp(*args):
+    return subprocess.run([*EMACS, "-Q", "--batch", "-l", str(EL), *args],
+                          capture_output=True, text=True)
+
+
+@unittest.skipUnless(EMACS, "sem Emacs")
+class Base(unittest.TestCase):
+    def setUp(self):
+        # Na pasta de usuário, que o host e o container enxergam igual.
+        cache = Path.home() / ".cache"
+        cache.mkdir(exist_ok=True)
+        tmp = tempfile.TemporaryDirectory(dir=cache, prefix="preencher-")
+        self.addCleanup(tmp.cleanup)
+        self.tmp = Path(tmp.name)
+        self.env = {**os.environ, "GIT_CONFIG_GLOBAL": os.devnull,
+                    "GIT_AUTHOR_NAME": "t", "GIT_AUTHOR_EMAIL": "t@t",
+                    "GIT_COMMITTER_NAME": "t", "GIT_COMMITTER_EMAIL": "t@t"}
+        self.git("init", "-q")
+
+    def git(self, *args, **kw):
+        return subprocess.run(["git", *args], cwd=self.tmp, env=kw.pop("env", self.env),
+                              check=True, capture_output=True, text=True, **kw)
+
+    def arquivo(self, texto, nome="texto/intro.org"):
+        f = self.tmp / nome
+        f.parent.mkdir(parents=True, exist_ok=True)
+        f.write_text(texto)
+        return f
+
+    def sh(self, *args, **kw):
+        return subprocess.run([SH, *map(str, args)], capture_output=True,
+                              text=True, **kw)
+
+
+class Preenchimento(Base):
+    def test_escreve_e_fica_estavel(self):
+        f = self.arquivo(CURTO)
+        self.assertEqual(self.sh("--check", f).returncode, 1)
+        self.assertEqual(f.read_text(), CURTO, "--check não escreve")
+        self.assertEqual(self.sh(f).returncode, 0)
+        self.assertEqual(f.read_text(), PRONTO)
+        self.assertEqual(self.sh("--check", f).returncode, 0)
+
+    def test_espaco_repetido_na_prosa_sai(self):
+        f = self.arquivo("Uma  frase com =a b= aqui.\n")
+        self.assertEqual(self.sh(f).returncode, 0)
+        self.assertEqual(f.read_text(), "Uma frase com =a b= aqui.\n")
+
+    def test_so_os_capitulos(self):
+        for nome in ("texto/fontes/x.org", "tmp/copias/texto/intro.org"):
+            f = self.arquivo(CURTO, nome)
+            for args in ((f,), ("--check", f)):
+                self.assertEqual(self.sh(*args).returncode, 64, args)
+            self.assertEqual(f.read_text(), CURTO, nome)
+
+    def test_uso_errado(self):
+        f = self.arquivo(CURTO)
+        self.assertEqual(self.sh("--check").returncode, 64)
+        self.assertEqual(self.sh(f, "--check").returncode, 64)
+        self.assertEqual(f.read_text(), CURTO)
+
+    def test_nao_parte_abreviatura_link_nem_snippet(self):
+        texto = ("  Como diz a fonte, p. 8, isto se mantém.\n"
+                 "  Palavras [[cite:a][p. 8 e 15]] seguem.\n"
+                 "  Antes @@latex:\\nota{Uma frase. Outra frase.}@@\n"
+                 "  O snippet também fecha a frase.\n")
+        f = self.arquivo(texto)
+        self.assertEqual(self.sh(f).returncode, 0)
+        self.assertEqual(f.read_text(), texto)
+
+    def test_tabela_bloco_e_diretiva_ficam(self):
+        longa = "palavra " * 15
+        texto = (f"#+CAPTION: {longa}\n| {longa} |\n\n"
+                 f"#+begin_export latex\n{longa}\n#+end_export\n")
+        f = self.arquivo(texto)
+        self.assertEqual(self.sh(f).returncode, 0)
+        self.assertEqual(f.read_text(), texto)
+
+    def test_item_de_lista_conta_o_marcador(self):
+        f = self.arquivo("  - Termo: :: " + "palavra " * 15 + "fim.\n")
+        self.assertEqual(self.sh(f).returncode, 0)
+        linhas = f.read_text().splitlines()
+        self.assertGreater(len(linhas), 1)
+        self.assertLessEqual(max(map(len, linhas)), 80)
+        self.assertTrue(linhas[1].startswith("    palavra"), linhas[1])
+
+    def test_gravacao_nao_deixa_temporario_e_mantem_o_modo(self):
+        f = self.arquivo(CURTO)
+        f.chmod(0o640)
+        self.assertEqual(self.sh(f).returncode, 0)
+        self.assertEqual(f.stat().st_mode & 0o777, 0o640)
+        self.assertEqual([p.name for p in f.parent.iterdir()], ["intro.org"])
+
+
+class Travas(Base):
+    def conferir(self, antes, depois):
+        return elisp("--eval",
+                     f"(preencher-org--conferir {json.dumps(antes)} "
+                     f"{json.dumps(depois)})")
+
+    def test_palavra_mudada(self):
+        r = self.conferir("Uma frase.\n", "Outra frase.\n")
+        self.assertNotEqual(r.returncode, 0)
+        self.assertIn("as palavras mudaram", r.stderr)
+
+    def test_quebra_que_faz_item_de_lista(self):
+        r = self.conferir("Antes - depois.\n", "Antes\n- depois.\n")
+        self.assertNotEqual(r.returncode, 0)
+        self.assertIn("a estrutura do Org mudou em plain-list", r.stderr)
+
+    def test_espaco_dentro_de_verbatim(self):
+        r = self.conferir("Veja =a  b= aqui.\n", "Veja =a b= aqui.\n")
+        self.assertNotEqual(r.returncode, 0)
+        self.assertIn("a estrutura do Org mudou", r.stderr)
+
+    def test_espaco_dentro_de_snippet(self):
+        r = self.conferir("Veja @@latex:\\verb|a  b|@@ aqui.\n",
+                          "Veja @@latex:\\verb|a b|@@ aqui.\n")
+        self.assertNotEqual(r.returncode, 0)
+        self.assertIn("a estrutura do Org mudou", r.stderr)
+
+    def test_espaco_no_destino_do_link(self):
+        r = self.conferir("Veja [[file:meu  arquivo.pdf]] aqui.\n",
+                          "Veja [[file:meu arquivo.pdf]] aqui.\n")
+        self.assertNotEqual(r.returncode, 0)
+        self.assertIn("a estrutura do Org mudou", r.stderr)
+
+    def test_linhas_do_snippet_unidas(self):
+        r = self.conferir("Veja @@latex:% nota\n\\cmd{x}@@ aqui.\n",
+                          "Veja @@latex:% nota \\cmd{x}@@ aqui.\n")
+        self.assertNotEqual(r.returncode, 0)
+        self.assertIn("a estrutura do Org mudou", r.stderr)
+
+    def test_recusa_diz_o_trecho(self):
+        r = self.conferir("Veja =a  b= aqui.\n", "Veja =a b= aqui.\n")
+        self.assertIn("a  b", r.stderr)
+
+    def test_espaco_repetido_em_negrito_sai(self):
+        f = self.arquivo("Veja *a  b* aqui.\n")
+        self.assertEqual(self.sh(f).returncode, 0, "o valor do negrito é prosa")
+        self.assertEqual(f.read_text(), "Veja *a b* aqui.\n")
+
+    def test_verbatim_em_duas_linhas_passa_da_estrutura(self):
+        r = self.conferir("Veja =a b= aqui.\n", "Veja =a\nb= aqui.\n")
+        self.assertNotIn("a estrutura do Org mudou", r.stderr)
+
+    def test_resultado_instavel(self):
+        r = self.conferir("Uma frase. Outra frase.\n", "Uma frase. Outra frase.\n")
+        self.assertNotEqual(r.returncode, 0)
+        self.assertIn("segunda passada", r.stderr)
+
+    def test_trava_que_recusa_deixa_o_arquivo(self):
+        f = self.arquivo(RECUSADO)
+        r = self.sh(f)
+        self.assertEqual(r.returncode, 2)
+        self.assertIn("recusado", r.stderr)
+        self.assertEqual(f.read_text(), RECUSADO)
+
+    def test_preenchimento_sabotado(self):
+        f = self.arquivo(CURTO)
+        r = elisp("--eval",
+                  '(defun preencher-org--preencher (x) (concat x " palavra"))',
+                  "-f", "preencher-org-lote", str(f))
+        self.assertEqual(r.returncode, 2)
+        self.assertIn("as palavras mudaram", r.stderr)
+        self.assertEqual(f.read_text(), CURTO)
+
+    def test_arquivo_que_muda_durante_o_preenchimento(self):
+        f = self.arquivo(CURTO)
+        r = elisp("--eval", f"""(progn
+          (advice-add 'preencher-org-formatar :filter-return
+            (lambda (novo)
+              (write-region "mudou\\n" nil {json.dumps(str(f))} nil 'silent)
+              novo)))""", "-f", "preencher-org-lote", str(f))
+        self.assertEqual(r.returncode, 2, r.stderr)
+        self.assertEqual(f.read_text(), "mudou\n")
+        self.assertEqual([p.name for p in f.parent.iterdir()], ["intro.org"])
+
+
+if __name__ == "__main__":
+    unittest.main()
