@@ -289,18 +289,18 @@ com \emph{signals} que funcionam assim.
 \small Fonte: elaborado pelo autor.
 \end{figure}
 
-Na Busca, no Login e no Placar ao Vivo, o Web Component com Effection parte do
-Web Component da segunda rodada e muda a orquestração, de atribuição a
-sequencial.
+Na Busca, no Login e no Placar ao Vivo, o Web Component com a biblioteca
+Effection, que não troca a tecnologia, parte do Web Component da segunda
+rodada e muda a orquestração, de atribuição a sequencial.
 Na orquestração sequencial, o código espera o próximo evento e segue em ordem.
 O Cycle.js parte do React com os derivados no RxJS, o último passo da terceira
 rodada, e muda de uma vez a biblioteca de fluxos, o modelo de componente, os
 efeitos e a montagem da tela.
 A diferença nesse passo não se atribui a uma variável só, como nos casos de
 \textcite[p. 23]{kiss2014}, em que o \emph{toolkit} pesou mais que o paradigma.
-Se o prazo não der para tudo, o entorno sai antes do resto, uma tecnologia por
-vez, nesta ordem: o Lit, na mesma célula do React; o Web Component com
-Effection; o Solid; e o Cycle.js.
+Se o prazo não der para tudo, o entorno sai antes do resto, um passo por vez,
+nesta ordem: o Lit, na mesma célula do React; o Web Component com Effection; o
+Solid; e o Cycle.js.
 \subsection{As rodadas}
 \label{sec:as-rodadas}
 

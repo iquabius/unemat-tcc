@@ -372,9 +372,11 @@ plataforma (é o domínio dela, na linguagem dela)
 **Tecnologia**:
 O que uma implementação usa para escrever a interface no navegador: a
 plataforma e as bibliotecas que escrevem um dos eixos do modelo de
-programação, tomadas juntas, como o Web Component (só a plataforma), o
-React e o React com RxJS; fora da web, as Views, o Compose, o Swing e o
-JavaFX. Cada uma se escreve numa notação própria e torna possível um ou
+programação, tomadas juntas, como o Web Component (só a plataforma) e o
+React; fora da web, as Views, o Compose, o Swing e o JavaFX. A biblioteca
+de um passo não troca a tecnologia: o React com RxJS é o React, e o Web
+Component com Effection é o Web Component (decisão do autor em
+2026-11-04). Cada uma se escreve numa notação própria e torna possível um ou
 mais modelos de programação: o React escreve a orquestração por
 atribuição (`useState`) ou por mensagem (`useReducer`) sem biblioteca a
 mais, e a implementação se nomeia então também pelo modo ("o React com
@@ -458,11 +460,11 @@ biblioteca do ecossistema, até 2026-10-30); espelho (o lado do quadrado
 nos esboços de 2026-10-29 e 2026-10-30)
 
 **Entorno**:
-As tecnologias fora do núcleo, cada uma num passo a partir de uma
-implementação dele, só onde o ponto de partida existe, com as
-implementações lidas depois da análise para situar nela as células
-vizinhas: o Lit e o Solid na primeira rodada; o Web Component com
-Effection e o Cycle.js na Busca, no Login e no Placar ao Vivo (ADR
+As tecnologias fora do núcleo e uma biblioteca sobre o Web Component, cada
+uma num passo a partir de uma implementação dele, só onde o ponto de
+partida existe, com as implementações lidas depois da análise para situar
+nela as células vizinhas: o Lit e o Solid na primeira rodada; o Web
+Component com Effection e o Cycle.js na Busca, no Login e no Placar ao Vivo (ADR
 0042). O código delas são as implementações do entorno. Na primeira
 menção de cada seção, "o entorno do núcleo"; depois, "o entorno" e "as
 tecnologias do entorno".

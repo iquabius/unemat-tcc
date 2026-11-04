@@ -266,7 +266,7 @@
   forma, a definição com um exemplo.
 - Conferido: 2026-11-01.
 
-* [[file:../comparacao.org::Na Busca, no Login e no Placar ao Vivo, o Web Component com Effection][comparacao: Na Busca, no Login e no Placar ao Vivo, o Web Component com Effection]] (o passo sem controle), p. 23
+* [[file:../comparacao.org::Na Busca, no Login e no Placar ao Vivo, o Web Component com a biblioteca Effection][comparacao: Na Busca, no Login e no Placar ao Vivo, o Web Component com Effection]] (o passo sem controle), p. 23
 - Frase: “A diferença nesse passo não se atribui a uma variável só, como
   nos casos de Kiss (2014, p. 23), em que o /toolkit/ pesou mais que o
   paradigma.”
