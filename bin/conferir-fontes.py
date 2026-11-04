@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """conferir-fontes.py — confere a matriz de fontes (texto/fontes/<chave>.org,
 um arquivo por chave do refs.bib, ADR 0035) contra as citações do texto
-(texto/<capítulo>.org), parágrafo por parágrafo.
+(texto/<capítulo>.org), parágrafo por parágrafo, e das definições do
+glossário (latex/glossario.tex), entrada por entrada.
 
-    uso: bin/conferir-fontes.py [texto/<capítulo>.org ...]
+    uso: bin/conferir-fontes.py [texto/<capítulo>.org latex/glossario.tex ...]
                                 [--desde REV | --todas] [--paragrafos]
-         padrão: cada capítulo de texto/
+         padrão: cada capítulo de texto/ e o glossário
 
 Cada título de texto/fontes/<chave>.org é uma afirmação que a fonte
 <chave> sustenta, com o link de busca para o começo do parágrafo que a
@@ -17,9 +18,9 @@ código 1 se houver algum:
 - entrada sem citação: uma afirmação aponta para um parágrafo que não
   cita mais a chave do arquivo dela;
 - link quebrado: o título não tem link de busca, o link aponta para um
-  arquivo que não é capítulo, a busca não casa com o texto ou casa no
-  meio de um parágrafo; o começo vale depois do marcador de item e da
-  citação que abre a frase. O parágrafo que abre com outro link entre
+  arquivo que não é capítulo nem o glossário, a busca não casa com o texto
+  ou casa no meio de um parágrafo; o começo vale depois do marcador de item
+  e da citação que abre a frase. O parágrafo que abre com outro link entre
   colchetes, como uma sigla, leva os colchetes escapados na busca, como o
   Org os aceita: file:../comparacao.org::As \\[\\[glspl:dc\\]\\] de.
 
@@ -31,6 +32,12 @@ orienta a leitura. Valem as citações do org-ref (cite:, textcite:,
 [[cite:chave][p. N]], várias chaves separadas por vírgula ou ponto e
 vírgula, e a forma do org-ref 3 com a página de cada chave,
 [[cites:&a p. N;&b p. M]]), fora de comentários.
+
+No glossário, cada \\newglossaryentry conta como um parágrafo, até a
+seguinte, o link busca pelo rótulo, sem a barra invertida
+(file:../../latex/glossario.tex::newglossaryentry{notacao}), e valem as
+citações do LaTeX (\\cite[p. N]{chave}, \\cites[p. N]{a}[p. M]{b}), fora
+dos comentários (o % que uma barra não escapa, até o fim da linha).
 
 A citação sem entrada se aponta, por padrão, só nos parágrafos que já têm
 alguma afirmação na matriz; os parágrafos de antes dela ficam de fora.
@@ -63,6 +70,22 @@ CITACAO = re.compile(
 # vírgulas ou depois do pré-texto (&a, ver &a); o & colado a uma palavra
 # (P&D) é texto.
 CHAVE_ORG_REF_3 = re.compile(r"(?:^|(?<=[\s;]))&([\w-]+)")
+# As citações do LaTeX do glossário: o comando e os argumentos dele, cada um
+# com os opcionais antes das chaves. Só o \cites repete o argumento: depois
+# do \cite, o grupo seguinte é texto, e o \cites aceita antes os parênteses
+# do texto da lista toda. O espaço e a quebra de linha entre as partes não
+# mudam o comando. O opcional pode trazer um ] entre chaves.
+OPCIONAIS_TEX = r"(?:\[(?:\{[^}]*\}|[^]{])*\]\s*)*"
+ARGUMENTO_TEX = OPCIONAIS_TEX + r"\{[^}]*\}"
+CITACAO_TEX = re.compile(r"\\[A-Za-z]*[Cc]ite(?:s\*?\s*(?:\([^)]*\)\s*)*("
+                         + ARGUMENTO_TEX + r"(?:\s*" + ARGUMENTO_TEX
+                         + r")*)|\*?\s*(" + ARGUMENTO_TEX + r"))")
+CHAVES_TEX = re.compile(OPCIONAIS_TEX + r"\{([^}]*)\}")
+CHAVE_TEX = re.compile(r"[^,\s]+")
+# O % abre comentário depois de um número par de barras: \% é o sinal, e \\ é
+# a quebra de linha, que fica.
+COMENTARIO_TEX = re.compile(r"(?<!\\)((?:\\\\)*)%.*")
+ENTRADA_TEX = re.compile(r"\s*\\(newglossaryentry.*)")
 TITULO_ORG = re.compile(r"\*+\s")
 COMENTARIO = re.compile(r"\s*#(\s|$)")
 PALAVRA_CHAVE = re.compile(r"\s*#\+")
@@ -104,10 +127,19 @@ def citacoes(texto):
             yield m.start(2), chave.lstrip("&")
 
 
+def citacoes_tex(texto):
+    """(posição, chave) de cada chave citada em LaTeX, na ordem."""
+    for m in CITACAO_TEX.finditer(texto):
+        for argumento in CHAVES_TEX.finditer(m.group(m.lastindex)):
+            inicio = m.start(m.lastindex) + argumento.start(1)
+            for chave in CHAVE_TEX.finditer(argumento.group(1)):
+                yield inicio + chave.start(), chave.group()
+
+
 class Trecho:
     """Um parágrafo (numero >= 1) ou um título do Org (numero None)."""
 
-    def __init__(self, linha, linhas, numero):
+    def __init__(self, linha, linhas, numero, ler=citacoes):
         self.linha = linha
         self.numero = numero
         self.legivel = " ".join(" ".join(linhas).split())
@@ -116,7 +148,7 @@ class Trecho:
         # O parágrafo inteiro, e não linha a linha: o link do org-ref 3, com
         # espaços, pode quebrar de linha no meio.
         bruto = "\n".join(linhas)
-        for pos, chave in citacoes(bruto):
+        for pos, chave in ler(bruto):
             self.citacoes.setdefault(chave, linha + bruto.count("\n", 0, pos))
 
     @property
@@ -156,6 +188,27 @@ def trechos(texto):
         else:
             if not atual:
                 inicio = n
+            atual.append(linha)
+    fechar()
+    return saida
+
+
+def entradas_do_glossario(texto):
+    """As entradas do latex/glossario.tex, sem os comentários e sem a barra
+    invertida do comando, que o link não leva; cada uma vai até a seguinte."""
+    saida, atual, inicio = [], [], 0
+
+    def fechar():
+        if atual:
+            saida.append(Trecho(inicio, atual, len(saida) + 1, citacoes_tex))
+
+    for n, linha in enumerate(texto.splitlines(), 1):
+        # Sem o comentário, a linha fica no lugar, para a contagem das linhas.
+        linha = COMENTARIO_TEX.sub(r"\1", linha)
+        if m := ENTRADA_TEX.match(linha):
+            fechar()
+            inicio, atual = n, [m.group(1)]
+        elif atual:
             atual.append(linha)
     fechar()
     return saida
@@ -206,15 +259,16 @@ class Capitulo:
     """O resultado da conferência de um capítulo, com as afirmações cujo
     link aponta para ele."""
 
-    def __init__(self, nome, texto, afirmacoes, anterior=None, todas=False):
+    def __init__(self, nome, texto, afirmacoes, anterior=None, todas=False,
+                 partir=trechos):
         self.nome = nome
-        self.partes = trechos(texto)
+        self.partes = partir(texto)
         self.paragrafos = [t for t in self.partes if t.numero]
         self.problemas = []  # (tipo, arquivo, linha, mensagem)
         self.do_trecho = {}  # id(trecho) -> [Afirmacao]
         self.alterados = None
         if anterior is not None:
-            antigos = {t.texto for t in trechos(anterior)}
+            antigos = {t.texto for t in partir(anterior)}
             self.alterados = {id(t) for t in self.partes
                               if t.texto not in antigos}
 
@@ -327,11 +381,22 @@ def texto_em(rev, caminho):
     pasta = os.path.dirname(os.path.abspath(caminho))
     r = subprocess.run(
         ["git", "-C", pasta, "show", f"{rev}:./{os.path.basename(caminho)}"],
-        capture_output=True, text=True)
+        capture_output=True, text=True, env={**os.environ, "LC_ALL": "C"})
     if r.returncode and "exists on disk, but not in" not in r.stderr \
             and "does not exist in" not in r.stderr:
         sys.exit(f"conferir-fontes: git show {rev}: {r.stderr.strip()}")
     return r.stdout if r.returncode == 0 else ""
+
+
+def pasta_da_matriz(capitulo):
+    """texto/fontes, vista do capítulo ou de latex/glossario.tex."""
+    pai = Path(os.path.abspath(capitulo)).parent
+    return os.path.realpath(pai.parent / "texto/fontes"
+                            if e_glossario(capitulo) else pai / "fontes")
+
+
+def e_glossario(caminho):
+    return Path(caminho).name == "glossario.tex"
 
 
 def main():
@@ -349,10 +414,12 @@ def main():
         str(c) for c in sorted(Path(raiz, "texto").glob("*.org"))]
     if not capitulos:
         sys.exit("conferir-fontes: nenhum capítulo em texto/")
+    if not args.capitulos and Path(raiz, "latex/glossario.tex").exists():
+        capitulos.append(str(Path(raiz, "latex/glossario.tex")))
 
     por_pasta = {}  # pasta da matriz -> [Afirmacao]
     for capitulo in capitulos:
-        pasta = os.path.realpath(Path(capitulo).parent / "fontes")
+        pasta = pasta_da_matriz(capitulo)
         if pasta not in por_pasta:
             por_pasta[pasta] = ler_matriz(pasta, relativo)
     afirmacoes = [a for lista in por_pasta.values() for a in lista]
@@ -364,8 +431,9 @@ def main():
         destino = os.path.realpath(capitulo)
         deste = [a for a in afirmacoes if a.destino == destino]
         anterior = texto_em(args.desde, capitulo) if args.desde else None
+        partir = entradas_do_glossario if e_glossario(capitulo) else trechos
         cap = Capitulo(nome, Path(capitulo).read_text(), deste, anterior,
-                       args.todas)
+                       args.todas, partir)
         if args.paragrafos:
             imprimir_paragrafos(cap)
         total += len(cap.problemas)

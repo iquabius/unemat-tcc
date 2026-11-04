@@ -4,6 +4,7 @@
     python3 -m unittest discover -s bin -p 'test_*.py'
 """
 import importlib.util
+import os
 import subprocess
 import sys
 import tempfile
@@ -251,6 +252,133 @@ class Desde(unittest.TestCase):
                          [("entrada", "blackheath2016.org", 3)])
 
 
+GLOSSARIO = textwrap.dedent("""\
+    % Comentário com \\cite{comentada}.
+
+    \\newglossaryentry{notacao}{name={notação}, sort={notacao},
+      % outro \\cite{comentada}
+      description={Uma definição \\cite[p.~108]{blackwell2003}.}}
+
+    \\newglossaryentry{combinacao}{name={combinação},
+      description={Outra \\cites[p.~67]{meijer2012}[p.~72]{edwards2009,kiss2014}.}}
+
+    \\newglossaryentry{nucleo}{name={núcleo}, description={Sem fonte.}}
+    """)
+
+
+class Glossario(unittest.TestCase):
+    def test_uma_entrada_por_comando_com_as_citacoes_do_latex(self):
+        partes = cf.entradas_do_glossario(GLOSSARIO)
+        self.assertEqual([p.numero for p in partes], [1, 2, 3])
+        self.assertEqual([p.linha for p in partes], [3, 7, 10])
+        self.assertEqual(partes[0].citacoes, {"blackwell2003": 5})
+        self.assertEqual(list(partes[1].citacoes),
+                         ["meijer2012", "edwards2009", "kiss2014"])
+        self.assertEqual(partes[2].citacoes, {})
+
+    def citadas(self, descricao):
+        texto = "\\newglossaryentry{x}{name={x},\n" + descricao + "}\n"
+        return list(cf.entradas_do_glossario(texto)[0].citacoes)
+
+    def test_comentario_no_fim_da_linha_nao_cita(self):
+        self.assertEqual(self.citadas("Texto. % \\cite{comentada}"), [])
+        self.assertEqual(self.citadas("100\\% \\cite{real}"), ["real"])
+        self.assertEqual(self.citadas("Fim\\\\% \\cite{comentada}"), [])
+        self.assertEqual(self.citadas("Fim\\\\\\% \\cite{real}"), ["real"])
+
+    def test_so_as_chaves_sao_citadas(self):
+        self.assertEqual(
+            self.citadas("\\cite[\\emph{passim}]{real} {\\emph{outro}}"),
+            ["real"])
+
+    def test_o_cite_le_um_argumento_so(self):
+        for descricao in ("\\cite{real}{outro}",
+                          "\\cite{real}{\\emph{outro}}",
+                          "\\parencite[p.~1]{real}{outro}"):
+            self.assertEqual(self.citadas(descricao), ["real"], descricao)
+
+    def test_o_cites_le_todos_os_argumentos(self):
+        self.assertEqual(self.citadas("\\cites{a}{b}[p.~3]{c,d}"),
+                         ["a", "b", "c", "d"])
+
+    def test_espaco_e_quebra_de_linha_entre_as_partes(self):
+        self.assertEqual(self.citadas("\\cite {a}"), ["a"])
+        self.assertEqual(self.citadas("\\cite\n  [p.~1]\n  {a}"), ["a"])
+        self.assertEqual(self.citadas("\\cites[p.~1]{a}\n  [p.~2]{b}"),
+                         ["a", "b"])
+        self.assertEqual(self.citadas("\\cites {a} {b}"), ["a", "b"])
+
+    def test_a_linha_e_a_de_cada_chave(self):
+        partes = cf.entradas_do_glossario(
+            "\\newglossaryentry{x}{\\cite{a,\n b}\n\\cite{c,\n\n d}}\n")
+        self.assertEqual(partes[0].citacoes, {"a": 1, "b": 2, "c": 3, "d": 5})
+
+    def test_chave_vazia_nao_conta(self):
+        self.assertEqual(self.citadas("\\cite{a,}"), ["a"])
+        self.assertEqual(self.citadas("\\cite{}"), [])
+        self.assertEqual(self.citadas("\\cites{}{a}"), ["a"])
+
+    def test_colchete_entre_chaves_no_opcional(self):
+        self.assertEqual(self.citadas("\\cite[{a]b}]{k}"), ["k"])
+        self.assertEqual(self.citadas("\\cites[{a]b}]{k}{l}"), ["k", "l"])
+
+    def test_parenteses_do_cites(self):
+        self.assertEqual(self.citadas("\\cites(pre)(pos)[p.~1]{a}[p.~2]{b}"),
+                         ["a", "b"])
+        self.assertEqual(self.citadas("\\cites(pre){a}{b}"), ["a", "b"])
+
+    def test_capitulo_por_link_simbolico_usa_a_matriz_da_pasta_dele(self):
+        with tempfile.TemporaryDirectory() as d:
+            raiz = Path(d).resolve()
+            (raiz / "texto").mkdir()
+            (raiz / "outra").mkdir()
+            (raiz / "outra/intro.org").write_text("")
+            (raiz / "texto/intro.org").symlink_to(raiz / "outra/intro.org")
+            self.assertEqual(cf.pasta_da_matriz(str(raiz / "texto/intro.org")),
+                             str(raiz / "texto/fontes"))
+
+    def test_entrada_recuada(self):
+        partes = cf.entradas_do_glossario("  \\newglossaryentry{x}{\\cite{a}}\n")
+        self.assertEqual([p.citacoes for p in partes], [{"a": 1}])
+
+    def test_linha_em_branco_nao_corta_a_entrada(self):
+        self.assertEqual(self.citadas("Texto.\n\n\\cite{real}"), ["real"])
+
+    def conferir(self, matriz, todas=False, anterior=None):
+        cap = cf.Capitulo("latex/glossario.tex", GLOSSARIO, afirmacoes(matriz),
+                          anterior, todas, cf.entradas_do_glossario)
+        return [(tipo, arquivo) for tipo, arquivo, _, _ in cap.problemas]
+
+    def link(self, rotulo):
+        return ("* [[file:../../latex/glossario.tex::newglossaryentry{"
+                + rotulo + "}][glossario: x]], p. 1\n")
+
+    def test_busca_pelo_rotulo(self):
+        self.assertEqual(
+            self.conferir({"blackwell2003": self.link("notacao")}), [])
+
+    def test_entrada_que_nao_cita_a_chave(self):
+        self.assertEqual(
+            self.conferir({"blackwell2003": self.link("nucleo")}),
+            [("entrada", "blackwell2003.org")])
+
+    def test_rotulo_que_nao_existe(self):
+        self.assertEqual(
+            self.conferir({"blackwell2003": self.link("sumiu")}),
+            [("link", "blackwell2003.org")])
+
+    def test_citacao_sem_entrada_so_com_todas(self):
+        self.assertEqual(self.conferir({}), [])
+        self.assertEqual(
+            [p[0] for p in self.conferir({}, todas=True)], ["citacao"] * 4)
+
+    def test_desde_so_a_entrada_alterada(self):
+        anterior = GLOSSARIO.replace("Outra", "Antes")
+        self.assertEqual(
+            [p[0] for p in self.conferir({}, anterior=anterior)],
+            ["citacao"] * 3)
+
+
 class Script(unittest.TestCase):
     """O script inteiro, num repositório git temporário."""
 
@@ -323,6 +451,15 @@ class Script(unittest.TestCase):
         r = self.rodar("texto/modelos.org", "--desde", "HEAD")
         self.assertEqual(r.returncode, 0, r.stdout)
 
+    def test_desde_com_capitulo_novo_em_outra_lingua(self):
+        (self.raiz / "texto/novo.org").write_text("Novo cite:nova2026.\n")
+        r = subprocess.run([sys.executable, str(SCRIPT), "--desde", "HEAD"],
+                           cwd=self.raiz, capture_output=True, text=True,
+                           env={**os.environ, "LC_ALL": "pt_BR.UTF-8",
+                                "LANGUAGE": ""})
+        self.assertEqual(r.returncode, 1, r.stderr)
+        self.assertIn("texto/novo.org:1: §1 nova2026", r.stdout)
+
     def test_afirmacao_fora_dos_capitulos(self):
         self.escrever("nada2020", "* [[file:../nada.org::Começo]], p. 1\n"
                                   "* Sem link, p. 2\n")
@@ -333,6 +470,48 @@ class Script(unittest.TestCase):
         self.assertIn("texto/fontes/nada2020.org:1: aponta para ../nada.org",
                       r.stdout)
         self.assertIn("texto/fontes/nada2020.org:2: título sem link",
+                      r.stdout)
+
+    def escrever_glossario(self):
+        (self.raiz / "latex").mkdir()
+        (self.raiz / "latex/glossario.tex").write_text(GLOSSARIO)
+        self.escrever("blackwell2003", "* [[file:../../latex/glossario.tex::"
+                                       "newglossaryentry{notacao}]], p. 108\n")
+
+    def test_glossario_entra_no_padrao(self):
+        self.escrever_glossario()
+        r = self.rodar()
+        self.assertEqual(r.returncode, 0, r.stdout)
+        self.assertIn("latex/glossario.tex: 3 parágrafos, 1 afirmações; "
+                      "matriz em dia", r.stdout)
+
+    def test_glossario_na_linha_de_comando_le_a_matriz_de_texto(self):
+        self.escrever_glossario()
+        r = self.rodar("latex/glossario.tex")
+        self.assertEqual(r.returncode, 0, r.stdout)
+        self.assertIn("1 afirmações", r.stdout)
+        self.assertNotIn("intro.org", r.stdout)
+
+    def test_glossario_com_o_caminho_relativo_a_latex(self):
+        self.escrever_glossario()
+        r = subprocess.run([sys.executable, str(SCRIPT), "glossario.tex"],
+                           cwd=self.raiz / "latex", capture_output=True,
+                           text=True)
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.assertIn("1 afirmações", r.stdout)
+
+    def test_outro_tex_nao_conta_como_glossario(self):
+        (self.raiz / "latex").mkdir()
+        (self.raiz / "latex/siglas.tex").write_text(GLOSSARIO)
+        self.assertEqual(self.rodar("--todas", "latex/siglas.tex").returncode, 0)
+
+    def test_entrada_do_glossario_sem_citacao(self):
+        self.escrever_glossario()
+        self.escrever("blackwell2003", "* [[file:../../latex/glossario.tex::"
+                                       "newglossaryentry{nucleo}]], p. 108\n")
+        r = self.rodar()
+        self.assertEqual(r.returncode, 1)
+        self.assertIn("texto/fontes/blackwell2003.org:1: §3 blackwell2003",
                       r.stdout)
 
     def test_capitulo_na_linha_de_comando(self):
