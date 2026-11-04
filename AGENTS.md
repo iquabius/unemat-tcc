@@ -375,7 +375,9 @@ tira ou enfraquece um elo se pergunta antes.
   Emacs, uma por vez; código, ferramentas e instruções de agente seguem
   numa worktree, em ramo próprio (seção seguinte). O que
   houver no `git diff HEAD -- texto/` é texto não aprovado e não se apaga
-  nem se reescreve sem o autor pedir. As fontes em PDF ficam em `acervo/`
+  nem se reescreve sem o autor pedir, salvo pelo `bin/preencher-org.sh`
+  (acima, os quatro capítulos em 80 colunas). As fontes em PDF ficam em
+  `acervo/`
   do checkout principal, e de onde veio cada uma, em
   `acervo/procedencia.tsv` (ADR 0039): o agente que baixa uma cópia
   escreve a linha, com o link e a data, no mesmo passo, e a que não tem
