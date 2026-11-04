@@ -538,8 +538,7 @@ juntado é provisório, e a história dele se condensa antes do merge (passo
    ```sh
    # na worktree
    revisada=$(git rev-parse HEAD)
-   GIT_SEQUENCE_EDITOR=: git rebase -i --autosquash \
-       --committer-date-is-author-date "$(git merge-base master HEAD)"
+   GIT_SEQUENCE_EDITOR=: git rebase -i --autosquash "$(git merge-base master HEAD)"
    git diff "$revisada" HEAD   # tem de sair vazio
    ```
 
@@ -745,7 +744,7 @@ levar o texto não aprovado do índice nem da árvore:
   ```sh
   git worktree add --detach .claude/worktrees/reescrita master
   velha=$(git rev-parse master)
-  # na worktree: rebase -i --committer-date-is-author-date com reword
+  # na worktree: rebase -i com reword
   git diff "$velha" <ponta nova>   # tem de sair vazio
   bin/conferir-commit.py --serie origin/master..<ponta nova>
   git update-ref refs/heads/master <ponta nova> "$velha"
