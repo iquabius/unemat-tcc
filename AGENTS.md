@@ -538,31 +538,16 @@ travaria a sessão autônoma a cada commit. O commit do texto continua
 esperando o aprovo do autor (`texto/AGENTS.md`).
 
 O hook `bin/conferir-commit.py` (PreToolUse do Bash e do terminal do
-app, em `.claude/settings.json`) recusa o `git commit` do agente neste
-repositório, ou numa worktree dele, e o `git merge` que cria o commit da
-junção, quando a skill não está no contexto da sessão (não foi
-carregada, ou a compactação não a reanexou) e quando a mensagem lida do
-comando quebra uma das regras mecânicas, inclusive citar um sha, um
-caminho com extensão, uma tarefa `tcc-` ou um `ADR NNNN` que não existe
-(o sha na história do `HEAD` ou do `master`, ou na do `.dotfiles-private`
-quando o parágrafo o nomeia; o caminho no índice, no `HEAD` ou no disco, a
-partir de uma pasta da raiz; a tarefa no `.beads/issues.jsonl` do
-checkout principal; o ADR em `docs/adr/`; na junção, o caminho e o sha
-valem no ramo juntado); o caminho de exemplo se escreve com `<chave>`,
-que o hook pula, e o commit de outro ramo, pelo assunto. Recusa a fonte
-citada por autor e ano cujo primeiro sobrenome é o do primeiro autor de
-uma entrada do `texto/refs.bib` do mesmo ano e cujos outros sobrenomes
-não são os dela ("Britton e Jarvis (2001)" pela de Britton e Kutar), e
-a chave da linha `Fontes conferidas:` que não está no `refs.bib`. A
-fonte fora do `refs.bib` cujo primeiro autor tem outra entrada no mesmo
-ano se escreve sem o parêntese ("Salvaneschi e Mezini, de 2014"), que o
-hook não lê; o ano errado e a citação entre aspas, que transcreve outro
-texto, ficam com o agente. Recusa também o `--fixup` no
-`master` e o `git merge` ou o `git cherry-pick` que levem um `fixup!`
-não condensado. O docstring do script é a lista das regras e do que
-passa sem conferência. `bin/conferir-commit.py --serie <base>..<ponta>`
-confere o mesmo nas mensagens já commitadas, contra a árvore de cada
-commit; o `testes-da-revisao.py` o roda em todo ramo. O resto do eixo
-História e os fatos que pedem leitura (o verbo da regra, a atribuição, o
-número) ficam com o agente e com a `revisao-rigorosa` do ramo. Testes:
-`python3 -m unittest discover -s bin -p 'test_*.py'`.
+app, em `.claude/settings.json`) recusa o `git commit` do agente e o
+`git merge` que cria o commit da junção quando a skill não está no
+contexto da sessão e quando a mensagem quebra uma regra mecânica; o
+docstring dele é a lista das regras e do que passa sem conferência. Três
+formas passam por ele: o caminho de exemplo se escreve com `<chave>`; o
+commit de outro ramo, pelo assunto; e a fonte fora do `refs.bib` cujo
+primeiro autor tem outra entrada no mesmo ano, sem o parêntese
+("Salvaneschi e Mezini, de 2014"). `bin/conferir-commit.py --serie
+<base>..<ponta>` confere o mesmo nas mensagens já commitadas, e o
+`testes-da-revisao.py` o roda em todo ramo. O resto do eixo História e
+os fatos que pedem leitura (o verbo da regra, a atribuição, o número)
+ficam com o agente e com a `revisao-rigorosa` do ramo. Testes: `python3
+-m unittest discover -s bin -p 'test_*.py'`.
