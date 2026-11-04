@@ -1,7 +1,8 @@
-# Casos raros do merge
+# Casos raros do merge e da reescrita do `master`
 
 Referência. Os passos que o `AGENTS.md` só aponta, porque fazem falta
-uma vez em muitas: o conflito no merge e o ramo que traz commits a mais.
+uma vez em muitas: o conflito no merge, o ramo que traz commits a mais
+e a reescrita de mensagem no `master`.
 
 ## Conflito durante o `--no-ff`
 
@@ -56,3 +57,27 @@ se resolve como na seção "Conflito durante o `--no-ff`". Os commits
 reaplicados ganham sha novo sobre outro pai, e a marca de revisão não os
 acompanha
 (`AGENTS.md`, passo 6 de "Código: ramo, revisão, merge", último item).
+
+## Reescrita de um commit anterior no `master`
+
+A reescrita muda os shas debaixo das outras sessões do checkout
+principal: antes dela, o agente pergunta ao autor se há outra sessão
+aberta ali, para que ele a avise.
+
+Ela é um rebase numa worktree destacada no `master`, que muda as
+mensagens e mantém as árvores, e o `master` vai à ponta nova com o valor
+antigo, que recusa a troca se outra sessão commitou no meio:
+
+```sh
+git worktree add --detach .claude/worktrees/reescrita master
+velha=$(git rev-parse master)
+# na worktree: rebase -i com reword
+git diff "$velha" <ponta nova>   # tem de sair vazio
+bin/conferir-commit.py --serie origin/master..<ponta nova>
+git update-ref refs/heads/master <ponta nova> "$velha"
+git worktree remove .claude/worktrees/reescrita
+```
+
+Depois da reescrita, o sha velho se procura no `bd`, em `docs/` e no
+`.git-blame-ignore-revs`, e o motivo de fechamento, a nota ou a linha
+que o cita passa ao novo.

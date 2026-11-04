@@ -450,34 +450,19 @@ levar o texto não aprovado do índice nem da árvore:
 
 - a ponta: `git commit --amend --only -F <arquivo>`, que troca só a
   mensagem;
-- um commit anterior: o rebase numa worktree destacada no `master`, que
-  muda as mensagens e mantém as árvores, e o `master` levado à ponta
-  nova com o valor antigo, que recusa a troca se outra sessão commitou
-  no meio:
+- um commit anterior: o rebase numa worktree destacada no `master`,
+  que muda as mensagens e mantém as árvores
+  (`docs/processo/casos-raros-do-merge.md`).
 
-  ```sh
-  git worktree add --detach .claude/worktrees/reescrita master
-  velha=$(git rev-parse master)
-  # na worktree: rebase -i com reword
-  git diff "$velha" <ponta nova>   # tem de sair vazio
-  bin/conferir-commit.py --serie origin/master..<ponta nova>
-  git update-ref refs/heads/master <ponta nova> "$velha"
-  git worktree remove .claude/worktrees/reescrita
-  ```
-
-Depois da reescrita, o sha velho se procura no `bd`, em `docs/` e no
-`.git-blame-ignore-revs`, e o motivo de fechamento, a nota ou a linha
-que o cita passa ao novo. O commit
+O commit
 enviado não se reescreve: o erro fica como errata na próxima mensagem
-que tocar o assunto. A reescrita muda os shas debaixo das outras sessões
-do checkout principal: antes dela, o agente pergunta ao autor se há
-outra sessão aberta ali, para que ele a avise. E toda sessão que
+que tocar o assunto. Toda sessão que
 trabalha no `master` anota a ponta ao começar (`git rev-parse master`)
 e, antes de cada commit, confere que ela continua na história
 (`git merge-base --is-ancestor <ponta anotada> master`). Se não
 continua, o `master` foi reescrito: ela relê o `git log`, troca os shas
 que a mensagem cita e anota a ponta nova. O ramo que saiu do `master`
-antigo chega ao novo pelo cherry-pick do passo 6, que leva só os
+antigo chega ao novo pelo cherry-pick da mesma nota, que leva só os
 commits dele; o merge traria de volta os commits reescritos.
 
 Sha de um commit do mesmo ramo muda no rebase do passo 5: cite o assunto
