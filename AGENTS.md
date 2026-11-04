@@ -760,8 +760,9 @@ levar o texto não aprovado do índice nem da árvore:
   git worktree remove .claude/worktrees/reescrita
   ```
 
-Depois da reescrita, o sha velho se procura no `bd` e em `docs/`, e o
-motivo de fechamento ou a nota que o cita passa ao novo. O commit
+Depois da reescrita, o sha velho se procura no `bd`, em `docs/` e no
+`.git-blame-ignore-revs`, e o motivo de fechamento, a nota ou a linha
+que o cita passa ao novo. O commit
 enviado não se reescreve: o erro fica como errata na próxima mensagem
 que tocar o assunto. A reescrita muda os shas debaixo das outras sessões
 do checkout principal: antes dela, o agente pergunta ao autor se há

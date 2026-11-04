@@ -239,6 +239,14 @@
    git config hook.preencher-org.command '[ ! -x bin/preencher-org.sh ] || bin/preencher-org.sh --staged'
    #+end_src
 
+   O commit que só reformata entra no =.git-blame-ignore-revs=, que o GitHub lê
+   sozinho e o =git blame= local, com =blame.ignoreRevsFile=. O =git blame= falha
+   num ramo que ainda não tem esse arquivo:
+
+   #+begin_src fish
+   git config blame.ignoreRevsFile .git-blame-ignore-revs
+   #+end_src
+
 ** Acompanhar o diff ao vivo
 
    O =bin/diff-ao-vivo.sh= mantém um PDF com o =latexdiff= de um commit
