@@ -467,7 +467,8 @@ O `bin/testes-da-revisao.py` o roda nas interfaces que o ramo muda.
 - **Escoar.** O React faz a tela e roda os efeitos em mensagens de
   `MessageChannel`, fora do relógio falso: entre um disparo e outro, e
   depois de cada clique ou digitação, o teste espera quatro voltas do
-  `MessageChannel`. Com o React 19.3, o teste falha com duas e passa com
+  `MessageChannel`; os da Busca e da Reserva esperam em tempo real, por
+  `setTimeout`. Com o React 19.3, o teste falha com duas e passa com
   três (medido em 2026-10-12). Se uma versão nova do React falhar só em
   verificações logo depois de um efeito, meça de novo.
 - **Região de status.** A mensagem de status ("Buscando…", a falha, a
