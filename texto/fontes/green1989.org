@@ -27,7 +27,7 @@
   cada coisa acontece”, o que se lê do programa declarativo.
 - Conferido: 2026-11-01.
 
-* [[file:../intro.org::Para discutir o quanto uma notação facilita][intro: Para discutir o quanto uma notação facilita]]
+* [[file:../intro.org::Para discutir o quanto uma \[\[gls:notacao\]\] facilita][intro: Para discutir o quanto uma notação facilita]]
 - Frase: “há as DCs, propostas por Green (1989)”.
 - Trecho: “‘Cognitive dimensions’ are features of computer languages
   considered purely as information structures or notations.” (resumo,

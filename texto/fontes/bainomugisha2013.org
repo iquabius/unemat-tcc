@@ -109,7 +109,7 @@
   programador. Na p. 52:7, /dependents/ são as expressões de que a
   expressão depende, por isso “depois das que ela usa”.
 - Conferido: 2026-10-15.
-* [[file:../modelos.org::A \[\[gls:pr\]\] oferece abstrações para os valores][modelos: A PR oferece abstrações para os valores]], p. 52:1 (a definição)
+* [[file:../modelos.org::A \[\[gls:pr\]\] oferece \[\[glspl:abstracao\]\] para os valores][modelos: A PR oferece abstrações para os valores]], p. 52:1 (a definição)
 - Frase: “A PR oferece abstrações para os valores que variam no tempo e
   cuida sozinha das dependências entre eles (Bainomugisha et al., 2013,
   p. 52:1).”
@@ -124,7 +124,7 @@
 - Observação: é a definição da PR que a nota de PF e PR
   (=docs/bibliografia/programacao-funcional-e-reativa.md=) pedia na seção 2.
 - Conferido: 2026-11-01.
-* [[file:../modelos.org::A \[\[gls:pr\]\] oferece abstrações para os valores][modelos: A PR oferece abstrações para os valores]], p. 52:2 (behaviors e eventos)
+* [[file:../modelos.org::A \[\[gls:pr\]\] oferece \[\[glspl:abstracao\]\] para os valores][modelos: A PR oferece abstrações para os valores]], p. 52:2 (behaviors e eventos)
 - Frase: “[...] e a PR traz duas abstrações: os /behaviors/, para os
   valores que variam de forma contínua no tempo, e os eventos, para os
   valores discretos (Bainomugisha et al., 2013, p. 52:2).” Até
@@ -186,7 +186,7 @@
   fora, sem entrada no =refs.bib=; a combinação dos dois modelos vem da
   própria fonte.
 - Conferido: 2026-11-01.
-* [[file:../modelos.org::A \[\[gls:pr\]\] oferece abstrações para os valores][modelos: A PR oferece abstrações para os valores]], p. 52:2 (planilhas e Fran)
+* [[file:../modelos.org::A \[\[gls:pr\]\] oferece \[\[glspl:abstracao\]\] para os valores][modelos: A PR oferece abstrações para os valores]], p. 52:2 (planilhas e Fran)
 - Frase: “Bainomugisha et al. (2013, p. 52:2) chamam as planilhas de
   “possivelmente a linguagem de programação mais utilizada por usuários
   finais” (tradução nossa). A maior parte da pesquisa em PR, segundo os

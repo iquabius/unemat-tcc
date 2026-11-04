@@ -188,6 +188,8 @@
 \addbibresource{../texto/refs.bib}
 \graphicspath{{../texto/}}  % as figuras citadas nos capítulos como ./fig/...
 \loadglsentries{siglas}     % as siglas do texto (ADR 0027)
+\loadglsentries{glossario}  % os termos do glossário pós-textual
+\glsunsetall[main]          % o termo sai com link já na primeira ocorrência
 
 %----------------------------------------------------- INICIO DO DOCUMENTO %
 \begin{document}
@@ -313,6 +315,8 @@
 %\nocite{*}                  % para incluir referências não citadas no texto
 
 \printbibliography[heading=bibintoc,title=REFERÊNCIAS]
+
+\glossario
 
 
 % https://www.diferenca.com/anexo-e-apendice/

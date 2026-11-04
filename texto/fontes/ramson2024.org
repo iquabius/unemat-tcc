@@ -1,7 +1,7 @@
 #+title: ramson2024: Ramson et al. (2024), Extensible Tooling for Reactive Programming Based on Active Expressions
 #+startup: overview
 
-* [[file:../intro.org::As abstrações também têm custo][intro: As abstrações também têm custo]], p. 2
+* [[file:../intro.org::As \[\[glspl:abstracao\]\] também têm custo][intro: As abstrações também têm custo]], p. 2
 - Frase: “Os depuradores feitos para o código imperativo, que percorrem o
   programa passo a passo, dificultam acompanhar as dependências entre os
   dados, e isso leva o programador a recorrer à implementação imperativa,

@@ -1,7 +1,7 @@
 #+title: solidjs2026a: SolidJS (2026), Derived Signals
 #+startup: overview
 
-* [[file:../comparacao.org::Depois da análise, o entorno do núcleo][comparacao: Depois da análise, o entorno do núcleo]] (o derivado como função)
+* [[file:../comparacao.org::Depois da análise, o \[\[gls:entorno\]\] do \[\[gls:nucleo\]\]][comparacao: Depois da análise, o entorno do núcleo]] (o derivado como função)
 - Frase: “No código, o passo se vê no derivado, que se escreve como uma
   função (SolidJS, 2026a)”.
 - Trecho: “Derived signals are functions that rely on one or more signals

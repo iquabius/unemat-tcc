@@ -1,7 +1,7 @@
 #+title: bahr2025: Bahr (2025), Simple Modal Types for Functional Reactive Programming
 #+startup: overview
 
-* [[file:../comparacao.org::Depois da análise, o entorno do núcleo][comparacao: Depois da análise, o entorno do núcleo]], p. 25
+* [[file:../comparacao.org::Depois da análise, o \[\[gls:entorno\]\] do \[\[gls:nucleo\]\]][comparacao: Depois da análise, o entorno do núcleo]], p. 25
 - Frase: “A orquestração continua por atribuição: o tratador altera o
   /signal/ por uma função, e Bahr (2025, p. 25) chama de imperativos os
   /frameworks/ com /signals/ que funcionam assim.” Até 2026-11-01, na

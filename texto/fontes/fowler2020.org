@@ -1,7 +1,7 @@
 #+title: fowler2020: Fowler (2020), Model-View-Update-Communicate
 #+startup: overview
 
-* [[file:../modelos.org::Um contador mostra os três modos da orquestração][modelos: Um contador mostra os três modos da orquestração]], p. 14:4-14:5
+* [[file:../modelos.org::Um contador mostra os três modos da \[\[gls:orquestracao\]\]][modelos: Um contador mostra os três modos da orquestração]], p. 14:4-14:5
 - Frase: “Ela faz o papel da função =update= da arquitetura do Elm, que
   recebe a mensagem e o estado anterior e devolve o estado seguinte
   (Fowler, 2020, p. 14:4-14:5) [...].”

@@ -528,8 +528,9 @@
 % no texto (NBR 6027:2012): o título curto, que vai para o sumário, chega ao
 % \@chapter já em caixa alta; nos marcadores do PDF, como foi escrito.
 % Cada seção primária define de novo as siglas na primeira ocorrência
-% (\glsresetall), pela regra de texto/AGENTS.md (ADR 0027).
-\def\@capitulo[#1]#2{\glsresetall
+% (\glsresetall), pela regra de texto/AGENTS.md (ADR 0027); os termos do
+% glossário, que não têm definição a repetir, ficam de fora.
+\def\@capitulo[#1]#2{\glsresetall[\acronymtype]
   \@chapter[\texorpdfstring{\MakeUppercase{#1}}{#1}]{#2}}
 
 %% table of contents
@@ -932,6 +933,24 @@
  \endgroup
  \clearpage}
 
+% Glossário, pós-textual e entre as Referências e os apêndices (NBR
+% 14724:2024, 4.2.3.2): os termos marcados no texto com \gls ou \glspl
+% (entradas em latex/glossario.tex), em ordem alfabética, cada um com as
+% páginas em que aparece. A opção toc=false do pacote vale para todos os
+% glossários, e a entrada do sumário se escreve aqui. O ambiente termos é a
+% lista description com outro nome, para o paragrafos.sty, que numera os itens
+% da description, não numerar as entradas.
+\newenvironment{termos}{\description}{\enddescription}
+\newglossarystyle{termos}{%
+  \setglossarystyle{list}%
+  \renewenvironment{theglossary}{\begin{termos}}{\end{termos}}}
+\newcommand{\glossario}{%
+ \cleardoublepage
+ \phantomsection
+ \addcontentsline{toc}{chapter}{GLOSSÁRIO}%
+ \printnoidxglossary[type=main, style=termos, title={Glossário}]%
+}
+
 % Sumário, o último elemento pré-textual (NBR 6027:2012). Depois dele, a
 % página passa a mostrar o número, e as siglas voltam a expandir na primeira
 % ocorrência, caso o resumo tenha usado alguma.
@@ -943,7 +962,7 @@
  {\hypersetup{linkcolor=black}\tableofcontents}%
  \clearpage%
  \normalfont\onehalfspacing
- \glsresetall
+ \glsresetall[\acronymtype]
  \@numerarpaginas
 }
 

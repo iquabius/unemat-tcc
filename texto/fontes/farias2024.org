@@ -1,7 +1,7 @@
 #+title: farias2024: Farias, Zimmerle e Gama (2024), Perspectives and Challenges of iOS Developers in Using Reactive Programming with RxSwift
 #+startup: overview
 
-* [[file:../intro.org::As abstrações também têm custo][intro: As abstrações também têm custo]], p. 612-613
+* [[file:../intro.org::As \[\[glspl:abstracao\]\] também têm custo][intro: As abstrações também têm custo]], p. 612-613
 - Frase: “Em entrevistas com 13 desenvolvedores iOS que usam a PR, o
   comportamento que acontece sozinho, sem estar explícito no código, é um
   dos desafios relatados, e a mudança de paradigma, o mais citado, aparece

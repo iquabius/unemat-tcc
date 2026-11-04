@@ -24,7 +24,7 @@
   em contradição aparente com a de Blandford e Green (tcc-22kf).
 - Conferido: 2026-10-31 (conferência das fontes da 3.1.5); de novo em
   2026-11-01.
-* [[file:../comparacao.org::Em cada rodada, a avaliação percorre][comparacao: Em cada rodada, a avaliação percorre]], p. 115-118
+* [[file:../comparacao.org::Em cada \[\[gls:rodada\]\], a avaliação percorre][comparacao: Em cada rodada, a avaliação percorre]], p. 115-118
 - Frase: “Em cada rodada, a avaliação percorre as 14 DCs da lista completa
   (Blackwell; Green, 2003, p. 115-118)”.
 - Trecho: “The full list is currently 14 (although several more have been
@@ -146,7 +146,7 @@
   dos modelos entre si. Até 2026-10-31, a tabela abria a análise, que
   seguia por DC; com a análise por interface (ADR 0017), ela a fecha.
 - Conferido: 2026-10-26.
-* [[file:../comparacao.org::Na segunda e na terceira rodada, o /diff/][comparacao: Na segunda e na terceira rodada, o diff]], p. 115 (viscosidade)
+* [[file:../comparacao.org::Na segunda e na terceira \[\[gls:rodada\]\], o /diff/][comparacao: Na segunda e na terceira rodada, o diff]], p. 115 (viscosidade)
 - Frase: “mostra quantas ações ela pede, e quantas outras restauram a
   consistência (Blackwell; Green, 2003, p. 115).”
 - Trecho: “A viscous system needs many user actions to accomplish one

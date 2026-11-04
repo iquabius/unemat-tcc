@@ -9,27 +9,27 @@
   Quanto aos objetivos, a pesquisa é /exploratória/: busca compreensão nova
   @@latex:\notamudou{O projeto também classificava a pesquisa como exploratória, com Leal (2011), e de natureza aplicada; \textbf{a natureza sai}.}@@
   e gera ideias e hipóteses para outras pesquisas [[cite:runeson2009][p. 135]].
-  A pergunta de pesquisa, como a usabilidade da notação difere entre os modelos
-  de programação, é do tipo que [[textcite:easterbrook2008][p. 287-288]] chamam
-  de descritivo-comparativo, das perguntas sobre como uma coisa difere de outra,
-  e põem entre as perguntas exploratórias.
+  A pergunta de pesquisa, como a usabilidade da [[gls:notacao]] difere entre os
+  [[glspl:modelo-prog]], é do tipo que [[textcite:easterbrook2008][p. 287-288]]
+  chamam de descritivo-comparativo, das perguntas sobre como uma coisa difere de
+  outra, e põem entre as perguntas exploratórias.
   Quanto aos meios, o trabalho é uma avaliação qualitativa, pelas [[glspl:dc]],
   de implementações de um mesmo conjunto de interfaces.
 
 ** As interfaces e as exigências de coordenação
 
-  O conjunto de interfaces é um /benchmark/ de notação, como os /benchmarks/ de
+  O conjunto de interfaces é um [[gls:benchmark]], como os /benchmarks/ de
   resultado qualitativo do projeto de linguagens [[cite:erdweg2015][p. 35]],
   entre os quais está o 7GUIs [[cite:lu2021][p. 8:20]].
   Um /benchmark/ é um conjunto de testes que deve formar uma amostra
   representativa das tarefas da prática e serve para comparar técnicas
   alternativas por medidas de desempenho, que podem ser qualitativas e feitas
   por uma pessoa [[cite:sim2003][p. 76]].
-  Aqui, as técnicas são os modelos de programação, e a medida, a avaliação pelas
+  Aqui, as técnicas são os [[glspl:modelo-prog]], e a medida, a avaliação pelas
   [[glspl:dc]].
   A representatividade da amostra é desejável, mas a escolha das interfaces,
-  pelas exigências de coordenação que cada uma traz, e a comparação entre os
-  modelos de programação passam na frente dela.
+  pelas [[glspl:exigencia]] que cada uma traz, e a comparação entre os
+  [[glspl:modelo-prog]] passam na frente dela.
   @@latex:\notamudou{As seções do projeto sobre a revisão do JavaScript, o processamento de listas e a coordenação de eventos \textbf{saem}; no lugar delas vêm as DCs, na seção \ref{sec:as-dimensoes}, e a análise de cada interface.}@@
 
   Das sete interfaces, quatro adaptam casos do 7GUIs: o Contador, o /Counter/; a
@@ -42,11 +42,11 @@
   A Busca traz o cancelamento de uma requisição já começada, cuja resposta
   atrasada nunca aparece, comportamento assíncrono que nenhum dos casos do 7GUIs
   testa, como reconhece [[textcite:kiss2014][p. 77]].
-  Cada interface exige da coordenação o que segue, com o que isso dá ao usuário
-  e, entre parênteses, o nome das exigências:
+  Cada interface exige da [[gls:coordenacao]] o que segue, com o que isso dá ao
+  usuário e, entre parênteses, o nome das exigências:
 
-  - Contador: :: um número e um botão que soma um a ele, sem exigência de
-    coordenação própria, a estrutura básica que cada tecnologia pede para uma
+  - Contador: :: um número e um botão que soma um a ele, sem [[gls:exigencia]]
+    própria, a estrutura básica que cada [[gls:tecnologia]] pede para uma
     interface [[cite:kiss2014][p. 17]];
   - Busca com Sugestões: :: um campo de destino que sugere cidades a cada termo
     novo de duas letras ou mais e cancela a busca do termo anterior, para o
@@ -80,26 +80,26 @@
 
 ** As tecnologias e os passos
 
-  O núcleo tem duas tecnologias, o Web Component e o React, que implementam as
-  sete interfaces na primeira e na segunda rodada.
+  O [[gls:nucleo]] tem duas [[glspl:tecnologia]], o Web Component e o React, que
+  implementam as sete interfaces na primeira e na segunda [[gls:rodada]].
   O Web Component é a forma do próprio navegador de criar elementos
   personalizados, sem biblioteca: uma classe que estende =HTMLElement= e que o
   navegador chama cite:mozilla2026.
   Nele, o tratador de cada evento atribui o valor novo ao estado e escreve
-  também a atualização de cada elemento da tela que depende dele, a orquestração
-  por atribuição e a propagação manual: a tela se monta uma vez e depois se
-  altera a cada atualização, as duas tarefas que [[textcite:sperber2025][p. 28]]
-  descrevem no MVC.
+  também a atualização de cada elemento da tela que depende dele, a
+  [[gls:orquestracao]] por atribuição e a [[gls:propagacao]] manual: a tela se
+  monta uma vez e depois se altera a cada atualização, as duas tarefas que
+  [[textcite:sperber2025][p. 28]] descrevem no MVC.
   Num cronômetro escrito assim, o tratador do botão que zera o tempo altera o
   valor guardado, mas não o leva à tela, e, até o próximo tique do relógio, o
   tempo exibido não corresponde ao valor guardado [[cite:meyerovich2009][p. 3]].
   No React, a tela se monta em JSX, marcação parecida com [[gls:html]] escrita
   dentro do JavaScript cite:meta2026c.
   O tratador também atribui o valor novo ao estado, mas não escreve a
-  atualização da tela, porque uma função só descreve a montagem, sem lógica à
-  parte para a atualização [[cite:sperber2025][p. 32]]: quando o estado se
-  altera, o React reexecuta o componente inteiro [[cite:lee2025][p. 289:38]], a
-  propagação por re-renderização.
+  atualização da tela, porque uma função só descreve a [[gls:montagem]], sem
+  lógica à parte para a atualização [[cite:sperber2025][p. 32]]: quando o estado
+  se altera, o React reexecuta o componente inteiro [[cite:lee2025][p. 289:38]],
+  a [[gls:propagacao]] por re-renderização.
   Num contador, o tratador do clique soma um ao estado pela função que o
   =useState= devolve, e não por atribuição a uma variável, e o componente
   devolve o botão com o valor novo [[cite:lee2025][p. 289:2 e 289:4]].
@@ -110,54 +110,56 @@
   fácil de errar [[cite:meta2026e]].
   @@latex:\notamudou{\textbf{Provisória}: vai para junto da listagem de uma interface.}@@
 
-  O passo do Web Component ao React muda a propagação, de manual a
-  re-renderização, e deixa a orquestração por atribuição nos dois.
+  O passo do Web Component ao React muda a [[gls:propagacao]], de manual a
+  re-renderização, e deixa a [[gls:orquestracao]] por atribuição nos dois.
   O nome de cada modo diz como a alteração do estado chega à tela, e não como a
   tela se monta, e o mesmo passo muda duas coisas que o delineamento não
   controla.
-  Uma é a montagem da tela.
+  Uma é a [[gls:montagem]] da tela.
   Nas implementações deste trabalho, o esqueleto da tela do Web Component fica
   em [[gls:html]] num texto, e só as partes que o estado repete ou põe e tira da
   tela se montam elemento a elemento, com =createElement=.
   No React, a tela inteira se monta em JSX.
-  A outra é o modelo de componente, de uma classe a uma função.
-  O /sinal escrito/ é o que se lê no código-fonte, como uma palavra, um operador
-  ou uma chamada.
-  A análise atribui cada diferença por esse sinal: se ele está na coordenação,
-  na montagem da tela ou na ligação entre as duas.
+  A outra é o [[gls:modelo-compon]], de uma classe a uma função.
+  O /[[gls:sinal-escrito]]/ é o que se lê no código-fonte, como uma palavra, um
+  operador ou uma chamada.
+  A análise atribui cada diferença por esse sinal: se ele está na
+  [[gls:coordenacao]], na [[gls:montagem]] da tela ou na ligação entre as duas.
 
-  O Web Component entra no núcleo como o extremo imperativo controlado, sem
-  biblioteca, e não como o representante do que se usa na prática.
-  Na pesquisa do Stack Overflow de 2025, o React é a segunda tecnologia web mais
-  usada entre quem respondeu à questão, com 44,7%, e o jQuery, na mesma célula
-  do Web Component, a terceira, com 23,4% cite:stackoverflow2025.
+  O Web Component entra no [[gls:nucleo]] como o extremo imperativo controlado,
+  sem biblioteca, e não como o representante do que se usa na prática.
+  Na pesquisa do Stack Overflow de 2025, o React é a segunda [[gls:tecnologia]]
+  web mais usada entre quem respondeu à questão, com 44,7%, e o jQuery, na mesma
+  célula do Web Component, a terceira, com 23,4% cite:stackoverflow2025.
   Os respondentes vêm sobretudo dos canais do próprio site, o que favorece os
   usuários mais ativos cite:stackoverflow2025.
   O jQuery ficou de fora porque não organiza a tela em componentes: o passo dele
   ao React acrescentaria um componente onde não havia nenhum.
 
-  Na terceira rodada, na Busca, no Login e no Placar ao Vivo, o núcleo anda
-  também na orquestração, sem trocar de tecnologia.
-  O =useReducer= leva o React à orquestração por mensagem: cada evento vira uma
-  ação, e uma função pura, o /reducer/, recebe o estado e a ação e devolve o
-  estado seguinte cite:meta2026d.
-  O RxJS leva o Web Component e o React à orquestração por acumulação, em que o
-  estado se define sobre o fluxo de eventos, e, no último passo, leva os
-  derivados do React aos combinadores, em que a dependência se escreve com
-  operadores sobre fluxos de eventos que nomeiam as fontes, como o
+  Na terceira [[gls:rodada]], na Busca, no Login e no Placar ao Vivo, o
+  [[gls:nucleo]] anda também na [[gls:orquestracao]], sem trocar de
+  [[gls:tecnologia]].
+  O =useReducer= leva o React à [[gls:orquestracao]] por mensagem: cada evento
+  vira uma ação, e uma função pura, o /reducer/, recebe o estado e a ação e
+  devolve o estado seguinte cite:meta2026d.
+  O RxJS leva o Web Component e o React à [[gls:orquestracao]] por acumulação,
+  em que o estado se define sobre o [[gls:fluxo-eventos]], e, no último passo,
+  leva os derivados do React aos combinadores, em que a dependência se escreve
+  com operadores sobre [[glspl:fluxo-eventos]] que nomeiam as fontes, como o
   =combineLatest= cite:reactivex2026.
 
-  Depois da análise, o entorno do núcleo situa as células vizinhas, com cada
-  tecnologia num passo a partir de uma implementação do núcleo (Figura
-  [[ref:fig:grade-do-nucleo-e-do-entorno]]).
-  Na primeira rodada, nas sete interfaces, o Lit parte do Web Component, e o
-  Solid, do React.
+  Depois da análise, o [[gls:entorno]] do [[gls:nucleo]] situa as células
+  vizinhas, com cada [[gls:tecnologia]] num passo a partir de uma implementação
+  do [[gls:nucleo]] (Figura [[ref:fig:grade-do-nucleo-e-do-entorno]]).
+  Na primeira [[gls:rodada]], nas sete interfaces, o Lit parte do Web Component,
+  e o Solid, do React.
   O Lit se constrói sobre o Web Component: o componente continua uma classe que
   o navegador chama como elemento personalizado, mas a alteração de uma
   propriedade reativa agenda um ciclo de atualização, que chama de novo o
   =render()= e atualiza a tela pelo /template/ cite:google2026d.
-  O passo muda a propagação, de manual a re-renderização, e, com ela, a montagem
-  das partes repetidas, que passa do =createElement= ao =map= no /template/.
+  O passo muda a [[gls:propagacao]], de manual a re-renderização, e, com ela, a
+  [[gls:montagem]] das partes repetidas, que passa do =createElement= ao =map=
+  no /template/.
   Alterar um objeto ou uma lista sem trocar a referência não dispara a
   atualização.
   A documentação recomenda, na maioria das aplicações, tratar os dados como
@@ -167,14 +169,14 @@
   mapas no lugar, como no Web Component.
   No Solid, a tela também se monta em JSX, mas o componente não se reexecuta, e
   a alteração de um /signal/ atualiza só os trechos da tela que dependem dele
-  [[cites:&lee2025 p. 289:38;&solidjs2026]]: o passo muda a propagação, de
-  re-renderização a granular.
+  [[cites:&lee2025 p. 289:38;&solidjs2026]]: o passo muda a [[gls:propagacao]],
+  de re-renderização a granular.
   No código, o passo se vê no derivado, que se escreve como uma função
   cite:solidjs2026a, e na leitura do estado, que se marca por uma chamada, como
   =contador()= cite:solidjs2026b.
-  A orquestração continua por atribuição: o tratador altera o /signal/ por uma
-  função, e [[textcite:bahr2025][p. 25]] chama de imperativos os /frameworks/
-  com /signals/ que funcionam assim.
+  A [[gls:orquestracao]] continua por atribuição: o tratador altera o /signal/
+  por uma função, e [[textcite:bahr2025][p. 25]] chama de imperativos os
+  /frameworks/ com /signals/ que funcionam assim.
 
   #+CAPTION: O núcleo, da Figura [[ref:fig:grade-do-nucleo]], e o entorno na grade dos modos de orquestração e de propagação, com uma seta por passo.
   #+NAME: fig:grade-do-nucleo-e-do-entorno
@@ -300,25 +302,29 @@
   #+end_figure
 
   Na Busca, no Login e no Placar ao Vivo, o Web Component com a biblioteca
-  Effection, que não troca a tecnologia, parte do Web Component da segunda
-  rodada e muda a orquestração, de atribuição a sequencial.
-  Na orquestração sequencial, o código espera o próximo evento e segue em ordem.
+  Effection, que não troca a [[gls:tecnologia]], parte do Web Component da
+  segunda [[gls:rodada]] e muda a [[gls:orquestracao]], de atribuição a
+  sequencial.
+  Na [[gls:orquestracao]] sequencial, o código espera o próximo evento e segue
+  em ordem.
   O Cycle.js parte do React com os derivados no RxJS, o último passo da terceira
-  rodada, e muda de uma vez a biblioteca de fluxos, o modelo de componente, os
-  efeitos e a montagem da tela.
+  [[gls:rodada]], e muda de uma vez a biblioteca de fluxos, o
+  [[gls:modelo-compon]], os efeitos e a [[gls:montagem]] da tela.
   A diferença nesse passo não se atribui a uma variável só, como nos casos de
-  [[textcite:kiss2014][p. 23]], em que o /toolkit/ pesou mais que o paradigma.
-  Se o prazo não der para tudo, o entorno sai antes do resto, um passo por vez,
-  nesta ordem: o Lit, na mesma célula do React; o Web Component com Effection; o
-  Solid; e o Cycle.js.
+  [[textcite:kiss2014][p. 23]], em que o /toolkit/ pesou mais que o
+  [[gls:paradigma]].
+  Se o prazo não der para tudo, o [[gls:entorno]] sai antes do resto, um passo
+  por vez, nesta ordem: o Lit, na mesma célula do React; o Web Component com
+  Effection; o Solid; e o Cycle.js.
 
 ** As rodadas
 
-  A avaliação se faz em três rodadas, cada uma mais estreita que a anterior,
-  como as de [[textcite:kiss2014][p. 3]]: a primeira responde à {{{p1}}}, e a
-  segunda e a terceira, à {{{p11}}} e à {{{p12}}}.
-  Cada rodada lê um eixo: a primeira, a propagação; a segunda, o crescimento do
-  código; a terceira, a orquestração (Figura [[ref:fig:interfaces-por-rodada]]).
+  A avaliação se faz em três [[glspl:rodada]], cada uma mais estreita que a
+  anterior, como as de [[textcite:kiss2014][p. 3]]: a primeira responde à
+  {{{p1}}}, e a segunda e a terceira, à {{{p11}}} e à {{{p12}}}.
+  Cada [[gls:rodada]] lê um eixo: a primeira, a [[gls:propagacao]]; a segunda, o
+  crescimento do código; a terceira, a [[gls:orquestracao]] (Figura
+  [[ref:fig:interfaces-por-rodada]]).
 
   #+CAPTION: As sete interfaces rodada a rodada: a primeira constrói as 14 implementações e a segunda acrescenta de uma a três mudanças por interface, 13 ao todo, no mesmo passo do Web Component ao React; a terceira refatora o código da segunda na Busca com Sugestões, no Login com Quarentena e no Placar ao Vivo, nos cinco passos da Figura [[ref:fig:grade-do-nucleo-e-do-entorno]]. A caixa tracejada dá a ordem do que sai se o prazo apertar.
   #+NAME: fig:interfaces-por-rodada
@@ -429,20 +435,21 @@
   #+end_export
   #+end_figure
 
-  Na primeira rodada, o Web Component e o React implementam as sete interfaces,
-  14 implementações, cada uma só com o que a tecnologia traz.
-  A orquestração é por atribuição nas duas, e a diferença entre elas está na
-  propagação, manual numa e por re-renderização na outra.
+  Na primeira [[gls:rodada]], o Web Component e o React implementam as sete
+  interfaces, 14 implementações, cada uma só com o que a [[gls:tecnologia]]
+  traz.
+  A [[gls:orquestracao]] é por atribuição nas duas, e a diferença entre elas
+  está na [[gls:propagacao]], manual numa e por re-renderização na outra.
 
-  A segunda rodada muda o comportamento e faz o código crescer, porque é nos
-  problemas grandes que os efeitos da viscosidade mais aparecem
+  A segunda [[gls:rodada]] muda o comportamento e faz o código crescer, porque é
+  nos problemas grandes que os efeitos da viscosidade mais aparecem
   [[cite:green1996d][p. 161]].
   Das duas estratégias que [[textcite:kiss2014][p. 103-104]] propõe como
   trabalho futuro, ela segue a de estender as interfaces com requisitos novos, e
   não a de estudar casos bem maiores, que mostrariam se uma abordagem escala,
   mas sem a análise detalhada de cada um, com métricas estatísticas.
   Cada interface recebe funcionalidades, que mudam o que o usuário percebe ou
-  pode fazer, e requisitos de combinação de eventos, que deixam a tela igual e
+  pode fazer, e requisitos de [[gls:combinacao]], que deixam a tela igual e
   mudam só como os eventos se combinam.
   São 13 mudanças, numa ordem fixada antes da análise, cada uma num /commit/ no
   Web Component e depois num no React, 26 /commits/ ao todo:
@@ -476,45 +483,47 @@
     nos dois sentidos, para o usuário digitar o diâmetro exato.
 
   Latências, tentativas, prazos e intervalos ficam fixos no domínio, iguais nas
-  duas tecnologias.
+  duas [[glspl:tecnologia]].
 
-  A terceira rodada muda só a forma: refatora o código da segunda rodada da
-  Busca, do Login e do Placar ao Vivo, as interfaces em que a combinação de
-  eventos pesa.
+  A terceira [[gls:rodada]] muda só a forma: refatora o código da segunda
+  [[gls:rodada]] da Busca, do Login e do Placar ao Vivo, as interfaces em que a
+  [[gls:combinacao]] pesa.
   O comportamento não muda, e o teste de conformidade e as cenas da segunda
-  rodada servem de rede.
+  [[gls:rodada]] servem de rede.
   São cinco passos por interface, cada um num modo de um eixo, 15 refatorações
   ao todo:
 
-  - do Web Component ao Web Component com RxJS, a orquestração, de atribuição a
-    acumulação, com os derivados ainda escritos à mão no /listener/;
-  - do React ao React com =useReducer=, a orquestração, de atribuição a
+  - do Web Component ao Web Component com RxJS, a [[gls:orquestracao]], de
+    atribuição a acumulação, com os derivados ainda escritos à mão no
+    /listener/;
+  - do React ao React com =useReducer=, a [[gls:orquestracao]], de atribuição a
     mensagem;
-  - do React com =useReducer= ao React com RxJS, a orquestração, de mensagem a
-    acumulação, com o mesmo /reducer/ no =scan=;
-  - do Web Component com RxJS ao React com RxJS, a propagação, de manual a
-    re-renderização;
-  - do React com RxJS ao React com os derivados no RxJS, a propagação dos
-    derivados, do corpo do componente aos combinadores.
+  - do React com =useReducer= ao React com RxJS, a [[gls:orquestracao]], de
+    mensagem a acumulação, com o mesmo /reducer/ no =scan=;
+  - do Web Component com RxJS ao React com RxJS, a [[gls:propagacao]], de manual
+    a re-renderização;
+  - do React com RxJS ao React com os derivados no RxJS, a [[gls:propagacao]]
+    dos derivados, do corpo do componente aos combinadores.
 
   O Web Component, o React e os dois com RxJS formam um quadrado, em que se lê
   se a diferença num eixo depende do modo no outro.
   No React com RxJS, os derivados ficam no corpo do componente, forma escolhida
   para que o passo seguinte mude só os derivados.
 
-  Se o prazo apertar, depois do entorno saem, nesta ordem, fixada antes da
-  análise: o bolão, o "lembrar meu nome" e o Login na terceira rodada.
-  Cada mudança sai inteira, nas duas tecnologias.
-  Não saem a primeira rodada nem a Busca e o Placar ao Vivo na terceira.
+  Se o prazo apertar, depois do [[gls:entorno]] saem, nesta ordem, fixada antes
+  da análise: o bolão, o "lembrar meu nome" e o Login na terceira
+  [[gls:rodada]].
+  Cada mudança sai inteira, nas duas [[glspl:tecnologia]].
+  Não saem a primeira [[gls:rodada]] nem a Busca e o Placar ao Vivo na terceira.
   Também ficam a lista de contadores e o campo do diâmetro, as únicas mudanças
   que trazem a remoção com a identidade dos que ficam e a ligação nos dois
   sentidos.
 
 ** Os controles e o teste de conformidade
 
-  Seis coisas poderiam diferenciar as implementações sem ser o modelo de
-  programação nem a notação, e as seis ficam fixas: a linguagem, a
-  especificação, as dependências, o domínio, a aparência e as versões.
+  Seis coisas poderiam diferenciar as implementações sem ser o
+  [[gls:modelo-prog]] nem a [[gls:notacao]], e as seis ficam fixas: a linguagem,
+  a especificação, as dependências, o domínio, a aparência e as versões.
   Esse controle faz parte do delineamento, a escolha do método e de como
   compensar as fraquezas dele, porque a validade interna depende de tratar as
   variáveis que poderiam explicar a diferença
@@ -522,19 +531,19 @@
 
   Todas as implementações estão na web, em /TypeScript/ no modo estrito.
   As de uma interface seguem a mesma especificação, com os mesmos textos, regras
-  e dados, e cada mudança da segunda rodada entra na especificação antes do
-  código.
-  Cada implementação usa só o que a tecnologia traz, sem bibliotecas além das
-  que fazem parte dela: o RxJS nos passos da terceira rodada e, no entorno, o
-  Effection e o Cycle.js.
+  e dados, e cada mudança da segunda [[gls:rodada]] entra na especificação antes
+  do código.
+  Cada implementação usa só o que a [[gls:tecnologia]] traz, sem bibliotecas
+  além das que fazem parte dela: o RxJS nos passos da terceira [[gls:rodada]] e,
+  no [[gls:entorno]], o Effection e o Cycle.js.
   As regras que não dependem da tela, como o formato das datas, as mensagens, os
   servidores simulados e a análise das fórmulas da Planilha, ficam num /domínio/
   comum às implementações de cada interface; o Contador não tem nenhuma.
-  A alteração do estado, como a propagação da Planilha e o desfazer do
+  A alteração do estado, como a [[gls:propagacao]] da Planilha e o desfazer do
   Desenhador de Círculos, fica em cada implementação, para que a diferença entre
   alterar no lugar e trocar por uma cópia não saia da análise.
 
-  Na primeira rodada, duas regras valem para todas as interfaces.
+  Na primeira [[gls:rodada]], duas regras valem para todas as interfaces.
   As mensagens de situação ficam numa região que o leitor de tela anuncia sem
   mover o foco [[cite:w3c2024][critério 4.1.3]], e a interface que sai da tela
   encerra o que abriu: relógios, conexões, requisições e ouvintes.
@@ -548,7 +557,7 @@
   relógios, conexões, requisições ou ouvintes, a limpeza ao sair da tela.
   /Capturas/ de tela dos estados escolhidos de cada interface, geradas
   automaticamente, denunciam desvios de comportamento ou de aparência, porque
-  devem sair idênticas entre as tecnologias.
+  devem sair idênticas entre as [[glspl:tecnologia]].
   As implementações, os testes de conformidade e as capturas ficam num
   repositório público, em https://github.com/iquabius/unemat-tcc.
   Nele, as versões da linguagem, das bibliotecas e das ferramentas ficam
@@ -562,13 +571,15 @@
 
   Na aparência, que fica fixa num arquivo [[gls:css]] comum às implementações de
   cada interface, a tela só cita as classes pelo nome.
-  As capturas de tela conferem que ela sai igual em todas as tecnologias.
-  Só o valor que depende do estado, como a posição de um menu, entra na notação.
+  As capturas de tela conferem que ela sai igual em todas as
+  [[glspl:tecnologia]].
+  Só o valor que depende do estado, como a posição de um menu, entra na
+  [[gls:notacao]].
   O propósito é o de [[textcite:kiss2014][p. 16]], que não usou o FXML, a
   linguagem de /layout/ do JavaFX, para não tirar o foco da comparação.
 
-  Com a aparência fora da notação, a avaliação não vê o estilo escrito junto do
-  componente, no próprio código que monta a tela.
+  Com a aparência fora da [[gls:notacao]], a avaliação não vê o estilo escrito
+  junto do componente, no próprio código que monta a tela.
   Também não chega às dependências ocultas que [[textcite:green2006][p. 342]]
   acham no sistema formado pelo [[gls:html]] e pelo [[gls:css]].
 
@@ -578,29 +589,29 @@
   dimensão, sem participantes, pelas [[glspl:dc]], apresentadas na seção
   [[ref:sec:dcs]].
 
-  Em cada rodada, a avaliação percorre as 14 [[glspl:dc]] da lista completa
-  [[cite:blackwell2003][p. 115-118]], definidas na seção ref:sec:as-dimensoes, e
-  não um subconjunto escolhido antes, porque a escolha prévia pode atrapalhar, e
-  o conjunto inteiro traz resultados inesperados e úteis
-  [[cite:blackwell2001][p. 332]].
+  Em cada [[gls:rodada]], a avaliação percorre as 14 [[glspl:dc]] da lista
+  completa [[cite:blackwell2003][p. 115-118]], definidas na seção
+  ref:sec:as-dimensoes, e não um subconjunto escolhido antes, porque a escolha
+  prévia pode atrapalhar, e o conjunto inteiro traz resultados inesperados e
+  úteis [[cite:blackwell2001][p. 332]].
   Para a análise, o trabalho as agrupa pelo que descrevem.
-  Oito tratam da notação: /nível de abstração/, /proximidade de descrição/,
-  /consistência/, /concisão/, /operações mentais difíceis/, /dependências
-  ocultas/, /expressividade de papel/ e /notação secundária/.
+  Oito tratam da [[gls:notacao]]: /nível de abstração/, /proximidade de
+  descrição/, /consistência/, /concisão/, /operações mentais difíceis/,
+  /dependências ocultas/, /expressividade de papel/ e /notação secundária/.
   Para [[textcite:green2006][p. 334]], duas delas, a expressividade de papel e
   as operações mentais difíceis, sempre foram mal descritas.
   Duas são do sistema, que o ambiente de edição agrava ou atenua: a
   /viscosidade/ e a /propensão a erros/.
   As outras quatro pesam no ambiente de edição: o /compromisso prematuro/, a
   /avaliação progressiva/, a /visibilidade/ e a /provisoriedade/.
-  Destas, a avaliação lê a face que aparece na notação, porque os próprios
-  autores suspeitam que há uma zona cinzenta entre as dimensões da notação e as
-  do ambiente [[cite:green2006][p. 357]].
+  Destas, a avaliação lê a face que aparece na [[gls:notacao]], porque os
+  próprios autores suspeitam que há uma zona cinzenta entre as dimensões da
+  [[gls:notacao]] e as do ambiente [[cite:green2006][p. 357]].
 
   Nenhuma dimensão é boa ou má em si, e a avaliação sempre leva em conta a
   atividade a apoiar [[cite:blackwell2003][p. 115]].
-  Na primeira rodada, as atividades são a busca e a compreensão exploratória do
-  código pronto, e, na segunda e na terceira, a modificação
+  Na primeira [[gls:rodada]], as atividades são a busca e a compreensão
+  exploratória do código pronto, e, na segunda e na terceira, a modificação
   [[cite:blackwell2003][p. 113]].
 
   A análise é por interface, como os casos de [[textcite:kiss2014][p. 17-55]],
@@ -609,39 +620,40 @@
   tela e, logo abaixo, o módulo principal do Web Component e do React, inteiro
   menos os =import=, com as linhas numeradas.
   Seguem as 14 [[glspl:dc]], cada uma em poucas linhas, que citam as linhas da
-  listagem em vez de repetir o trecho, com “sem diferença” quando os modelos de
-  programação não diferem nela.
-  Em cada [[gls:dc]], a análise aponta se a diferença está na coordenação, na
-  montagem da tela ou na ligação entre as duas.
-  Na mesma seção ficam as rodadas da interface: a segunda, com o /diff/ de cada
-  mudança, e, na Busca, no Login e no Placar ao Vivo, a terceira, com os cinco
-  passos.
+  listagem em vez de repetir o trecho, com “sem diferença” quando os
+  [[glspl:modelo-prog]] não diferem nela.
+  Em cada [[gls:dc]], a análise aponta se a diferença está na
+  [[gls:coordenacao]], na [[gls:montagem]] da tela ou na ligação entre as duas.
+  Na mesma seção ficam as [[glspl:rodada]] da interface: a segunda, com o /diff/
+  de cada mudança, e, na Busca, no Login e no Placar ao Vivo, a terceira, com os
+  cinco passos.
   Cada passo entra como /diff/ quando ele é mais curto que a listagem nova,
   senão como a listagem nova inteira, com as linhas que mudaram realçadas, e o
-  entorno segue a mesma regra depois da análise.
+  [[gls:entorno]] segue a mesma regra depois da análise.
   O anexo guarda só o domínio de cada interface.
   Como as sete interfaces se leem inteiras, o avaliador não escolhe a interface
   que dá a evidência de cada [[gls:dc]], nem antes nem depois de ver o código.
 
-  Na segunda e na terceira rodada, o /diff/ de cada mudança apoia a viscosidade:
-  a mesma mudança, preparada antes e feita em cada implementação, como no teste
-  de [[textcite:green1996d][p. 162]], mostra quantas ações ela pede, e quantas
-  outras restauram a consistência [[cite:blackwell2003][p. 115]].
+  Na segunda e na terceira [[gls:rodada]], o /diff/ de cada mudança apoia a
+  viscosidade: a mesma mudança, preparada antes e feita em cada implementação,
+  como no teste de [[textcite:green1996d][p. 162]], mostra quantas ações ela
+  pede, e quantas outras restauram a consistência
+  [[cite:blackwell2003][p. 115]].
   A concisão tem ainda o apoio de uma contagem das linhas não vazias e sem
-  comentários de cada implementação, sem o domínio e o estilo, e com a montagem
-  da tela onde ela estiver: no Web Component, o texto em [[gls:html]] e os
-  =createElement=; no React, o JSX.
+  comentários de cada implementação, sem o domínio e o estilo, e com a
+  [[gls:montagem]] da tela onde ela estiver: no Web Component, o texto em
+  [[gls:html]] e os =createElement=; no React, o JSX.
 
-  A comparação fecha numa tabela-síntese, que reúne o perfil de cada modelo de
-  programação nas [[glspl:dc]] [[cite:blackwell2003][p. 107-108 e 118]], com uma
-  linha por [[gls:dc]] e uma coluna por modelo: duas na primeira e na segunda
-  rodada, e seis com a terceira.
-  Cada célula dá a posição do modelo na [[gls:dc]] e de que interface vem a
-  evidência, e a mesma tabela se lê por exigência de coordenação.
-  Da primeira rodada para as outras duas, a linha de cada [[gls:dc]] diz se a
-  diferença entre os modelos de programação fica /mantida/, /ampliada/,
-  /reduzida/, /anulada/, /invertida/ ou /surgida/, e a célula diz se a posição
-  do modelo /sobe/, /desce/ ou /fica igual/.
+  A comparação fecha numa tabela-síntese, que reúne o [[gls:perfil]] de cada
+  [[gls:modelo-prog]] nas [[glspl:dc]] [[cite:blackwell2003][p. 107-108 e 118]],
+  com uma linha por [[gls:dc]] e uma coluna por modelo: duas na primeira e na
+  segunda [[gls:rodada]], e seis com a terceira.
+  Cada célula dá a [[gls:posicao]] do modelo na [[gls:dc]] e de que interface
+  vem a evidência, e a mesma tabela se lê por [[gls:exigencia]].
+  Da primeira [[gls:rodada]] para as outras duas, a linha de cada [[gls:dc]] diz
+  se a diferença entre os [[glspl:modelo-prog]] fica /mantida/, /ampliada/,
+  /reduzida/, /anulada/, /invertida/ ou /surgida/, e a célula diz se a
+  [[gls:posicao]] do modelo /sobe/, /desce/ ou /fica igual/.
   Esses rótulos são deste trabalho, e não de uma fonte.
 
   Quem avalia pelas [[glspl:dc]] o que construiu tem conflito de interesse e,
@@ -660,29 +672,30 @@
   avaliação”, com a página de cada uma.
   Cada uma traz também um exemplo da web, escolhido por este trabalho, como
   [[textcite:kiss2014][p. 12-14]] faz com as dele.
-  Os exemplos ilustram a dimensão e não antecipam a posição de nenhuma das
-  tecnologias comparadas.
+  Os exemplos ilustram a dimensão e não antecipam a [[gls:posicao]] de nenhuma
+  das [[glspl:tecnologia]] comparadas.
 
   - Nível de abstração: :: os tipos e a disponibilidade de mecanismos de
     abstração.
-    Uma abstração muda a notação de base, e o sistema que permite muitas é
-    potencialmente difícil de aprender (p. 116-117).
+    Uma [[gls:abstracao]] muda a [[gls:notacao]] de base, e o sistema que
+    permite muitas é potencialmente difícil de aprender (p. 116-117).
     Uma função dá nome a um cálculo que se repete, e quem a chama não precisa
     saber como ele se faz.
   - Proximidade de descrição: :: o quanto a representação se aproxima do
-    domínio, ou o quanto a notação se relaciona com o resultado que ela descreve
-    (p. 117).
+    domínio, ou o quanto a [[gls:notacao]] se relaciona com o resultado que ela
+    descreve (p. 117).
     Uma tabela em [[gls:html]], escrita linha a linha e célula a célula, tem a
     forma da tabela que aparece na tela.
   - Consistência: :: semânticas parecidas se expressam em formas sintáticas
     parecidas.
-    O usuário infere a estrutura pelos padrões da notação, e a informação
-    parecida que se apresenta de maneiras diferentes fica obscurecida e
-    compromete a usabilidade (p. 117).
+    O usuário infere a estrutura pelos padrões da [[gls:notacao]], e a
+    informação parecida que se apresenta de maneiras diferentes fica obscurecida
+    e compromete a usabilidade (p. 117).
     No [[gls:dom]], um tratador de clique se liga tanto pela propriedade
     =onclick= quanto por =addEventListener=.
   - Concisão: :: a verbosidade da linguagem.
-    Há notações prolixas, que ocupam espaço demais na área de exibição (p. 117).
+    Há [[glspl:notacao]] prolixas, que ocupam espaço demais na área de exibição
+    (p. 117).
     A função de seta escreve um /callback/ com menos símbolos que a expressão
     =function=.
   - Operações mentais difíceis: :: a demanda alta sobre os recursos cognitivos,
@@ -699,9 +712,9 @@
     dele sem que o código que monta o elemento a cite.
   - Expressividade de papel: :: o propósito de uma entidade se infere com
     facilidade.
-    A notação expressiva deixa ver por que o autor montou a estrutura de certo
-    jeito; nas outras, as entidades se parecem, e as relações entre elas custam
-    a aparecer (p. 116).
+    A [[gls:notacao]] expressiva deixa ver por que o autor montou a estrutura de
+    certo jeito; nas outras, as entidades se parecem, e as relações entre elas
+    custam a aparecer (p. 116).
     Um =<button>= diz o papel que um =<div>= com tratador de clique, sem o
     atributo =role=, esconde.
   - Notação secundária: :: informação a mais por meios que não a sintaxe formal,
@@ -715,9 +728,9 @@
     depois de uma mudança (p. 115).
     Sem uma ferramenta de refatoração, renomear uma propriedade do estado pede
     uma edição em cada lugar que a lê.
-  - Propensão a erros: :: a notação convida ao erro, e o sistema protege pouco;
-    mecanismos de prevenção, como a declaração obrigatória de identificadores,
-    reduzem o problema (p. 116).
+  - Propensão a erros: :: a [[gls:notacao]] convida ao erro, e o sistema protege
+    pouco; mecanismos de prevenção, como a declaração obrigatória de
+    identificadores, reduzem o problema (p. 116).
     O ouvinte que a interface acrescenta à janela e esquece de remover ao sair
     da tela continua a responder a eventos.
   - Compromisso prematuro: :: restrições na ordem de fazer as coisas, como ter

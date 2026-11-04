@@ -100,7 +100,7 @@
   interface of modern JavaScript” (p. 9).
 - Lido em: =acervo/grolaux2026-async-await-ui.pdf=, p. 1, 3 e 9 do PDF (p. 7 a 16).
 - Conferido: 2026-10-06.
-* [[file:../intro.org::As abstrações também têm custo][intro: As abstrações também têm custo]], p. 13-14
+* [[file:../intro.org::As \[\[glspl:abstracao\]\] também têm custo][intro: As abstrações também têm custo]], p. 13-14
 - Frase: “As abstrações também têm custo: nos /frameworks/ de interface
   populares, o ambiente de execução chama as funções que dependem do
   estado quando julga necessário, e essa execução oculta pode tornar
@@ -136,7 +136,7 @@
   alternativas, para equilibrar a problematização dos /callbacks/
   (tcc-t81w; docs/contras-dos-modelos-declarativos.md).
 - Conferido: 2026-10-26; a p. 13, em 2026-10-27.
-* [[file:../modelos.org::Os dois modos imperativos da orquestração][modelos: Os dois modos imperativos da orquestração]], p. 9 (a sequencial)
+* [[file:../modelos.org::Os dois modos imperativos da \[\[gls:orquestracao\]\]][modelos: Os dois modos imperativos da orquestração]], p. 9 (a sequencial)
 - Frase: “Na sequencial, o código espera o próximo evento e segue em ordem,
   como permitem o /async/ e o /await/ (Grolaux; Nguyen; Vanderdonckt,
   2026, p. 9).”
@@ -144,7 +144,7 @@
   in a sequential style” (p. 9)
 - Lido em: =acervo/grolaux2026-async-await-ui.pdf=, p. 3 do PDF.
 - Conferido: 2026-11-02.
-* [[file:../modelos.org::Os dois modos imperativos da orquestração][modelos: Os dois modos imperativos da orquestração]], p. 9-10 (o cronômetro)
+* [[file:../modelos.org::Os dois modos imperativos da \[\[gls:orquestracao\]\]][modelos: Os dois modos imperativos da orquestração]], p. 9-10 (o cronômetro)
 - Frase: “Num cronômetro na web, que conta os segundos, pausa no botão de
   parar e retoma no de iniciar, um laço =for await= consome os tiques até o
   clique em parar, e a linha seguinte espera o clique em iniciar (Grolaux;
@@ -162,7 +162,7 @@
   fora da frase. Entrou em 2026-11-02 no lugar de Blackheath e Jones (2016,
   p. 16), a pedido do autor.
 - Conferido: 2026-11-02.
-* [[file:../modelos.org::Os dois modos imperativos da orquestração][modelos: Os dois modos imperativos da orquestração]], p. 10 (a ordem das linhas)
+* [[file:../modelos.org::Os dois modos imperativos da \[\[gls:orquestracao\]\]][modelos: Os dois modos imperativos da orquestração]], p. 10 (a ordem das linhas)
 - Frase: “A ordem das linhas acompanha, assim, o comportamento da interface
   (Grolaux; Nguyen; Vanderdonckt, 2026, p. 10).”
 - Trecho: “In lines #4-7, the code flow matches one-to-one with the

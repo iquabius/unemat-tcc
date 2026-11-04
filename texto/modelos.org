@@ -8,8 +8,8 @@ Esta seção reúne os conceitos em que a comparação se apoia, do problema ao
 vocabulário com que ela se faz.
 Começa pelo que os eventos e o estado pedem do código de uma interface e pela
 diferença entre o imperativo e o declarativo.
-Depois trata do modelo de programação, que é a unidade comparada, e da
-[[gls:pf]] e da [[gls:pr]], de que vêm os modos de cada eixo.
+Depois trata do [[gls:modelo-prog]], que é a unidade comparada, e da [[gls:pf]]
+e da [[gls:pr]], de que vêm os modos de cada eixo.
 Termina pelas [[glspl:dc]], com que a análise descreve a diferença, e pelos
 trabalhos relacionados.
 
@@ -110,14 +110,14 @@ trabalhos relacionados.
   /promises/ têm semântica complexa, e o fluxo de controle e de dados do código
   que as usa dificulta a compreensão e leva facilmente a erros
   [[cite:alimadadi2018][p. 162:1]].
-  As abstrações dos /frameworks/ de interface populares têm o mesmo custo de
-  compreensão, pela execução oculta das funções que dependem do estado
+  As [[glspl:abstracao]] dos /frameworks/ de interface populares têm o mesmo
+  custo de compreensão, pela execução oculta das funções que dependem do estado
   [[cite:grolaux2026][p. 13-14]].
 
-  Os dois modos imperativos da orquestração respondem de jeitos diferentes a
-  esses custos.
-  Na orquestração por atribuição, cada /callback/ trata um evento e grava o
-  valor no estado, e, para relacionar eventos de fontes diferentes, o
+  Os dois modos imperativos da [[gls:orquestracao]] respondem de jeitos
+  diferentes a esses custos.
+  Na [[gls:orquestracao]] por atribuição, cada /callback/ trata um evento e
+  grava o valor no estado, e, para relacionar eventos de fontes diferentes, o
   programador precisa escrever a própria máquina de estados
   [[cite:krishnaswami2011][p. 50]].
   Na sequencial, o código espera o próximo evento e segue em ordem, como
@@ -145,8 +145,8 @@ trabalhos relacionados.
   Na literatura, esse problema de gerenciar os /callbacks/ ficou conhecido como
   /Callback Hell/ [[cite:bainomugisha2013][p. 52:2]].
   Para [[textcite:edwards2009][p. 929]], boa parte da sequência que o
-  programador escreve poderia ficar a cargo da execução, ao menos nas aplicações
-  interativas.
+  programador escreve poderia ficar a cargo da execução, ao menos nas
+  [[glspl:aplicacao]].
 
   O código sequencial tem o problema oposto ao do /callback/: a linguagem obriga
   a fixar a ordem de execução mesmo quando ela não importa, e quem lê precisa
@@ -165,76 +165,79 @@ trabalhos relacionados.
   [[cite:hudak1989][p. 361]].
 
   Para dizer o grau de um código, este trabalho segue o critério das
-  [[glspl:dc]], o da informação que a notação deixa à vista.
+  [[glspl:dc]], o da informação que a [[gls:notacao]] deixa à vista.
   As linguagens procedurais facilitam extrair a ordem dos passos, e as
   declarativas, as condições em que cada coisa acontece
   [[cite:green1989][p. 3]]; uma linguagem com GOTO destaca a ordem de execução
   dos comandos à custa da informação declarativa [[cite:green1996d][p. 136]].
   Em cada eixo, o modo imperativo deixa à vista os passos, e o declarativo, a
   relação.
-  Na propagação, a manual mostra os passos que atualizam a tela, e as
+  Na [[gls:propagacao]], a manual mostra os passos que atualizam a tela, e as
   declarativas, como a tela depende do estado.
   No jQuery, o código chama =addClass= e =removeClass=, o caminho até a tela; no
   React, diz qual classe o elemento deve ter, o destino cite:abramov2019.
-  Na orquestração, a atribuição e a sequencial mostram os passos que alteram o
-  estado, e a mensagem e a acumulação, o estado seguinte como função do evento.
+  Na [[gls:orquestracao]], a atribuição e a sequencial mostram os passos que
+  alteram o estado, e a mensagem e a acumulação, o estado seguinte como função
+  do evento.
 
-  O grau também se dá a cada parte do código, e não à tecnologia inteira.
-  Numa classificação das tecnologias de interface em seis categorias, até a das
-  declarativas escreve de forma declarativa a estrutura e a ligação com os
-  dados, e de forma imperativa o comportamento, com tratadores de eventos
+  O grau também se dá a cada parte do código, e não à [[gls:tecnologia]]
+  inteira.
+  Numa classificação das [[glspl:tecnologia]] de interface em seis categorias,
+  até a das declarativas escreve de forma declarativa a estrutura e a ligação
+  com os dados, e de forma imperativa o comportamento, com tratadores de eventos
   [[cite:mijailovic2014][p. 765]].
-  Mesmo assim, as fontes costumam dar o rótulo à tecnologia inteira: para
-  [[textcite:disch2025][p. 93]], a maioria dos /frameworks/ de interface atuais
-  é imperativa, porque o estado é mutável e compartilhado, e os /callbacks/ o
-  leem e o alteram.
-  Por isso, este trabalho dá o grau a cada eixo do modelo de programação, e não
-  à tecnologia.
+  Mesmo assim, as fontes costumam dar o rótulo à [[gls:tecnologia]] inteira:
+  para [[textcite:disch2025][p. 93]], a maioria dos /frameworks/ de interface
+  atuais é imperativa, porque o estado é mutável e compartilhado, e os
+  /callbacks/ o leem e o alteram.
+  Por isso, este trabalho dá o grau a cada eixo do [[gls:modelo-prog]], e não à
+  [[gls:tecnologia]].
 
 * Paradigma e modelo de programação
 
-  O termo /modelo de programação/ vem de [[textcite:vanroy2004][p. xiii e 29]],
+  O termo /[[gls:modelo-prog]]/ vem de [[textcite:vanroy2004][p. xiii e 29]],
   para quem ele são as técnicas e os princípios de projeto tornados possíveis
-  pelo /modelo de computação/, o sistema formal que define uma linguagem e como
+  pelo /[[gls:modelo-comput]]/, o sistema formal que define uma linguagem e como
   se executam os programas escritos nela.
-  Aqui, quem torna possível o modelo de programação é a tecnologia, e não o
-  modelo de computação, que é o mesmo nas tecnologias web.
+  Aqui, quem torna possível o [[gls:modelo-prog]] é a [[gls:tecnologia]], e não
+  o [[gls:modelo-comput]], que é o mesmo nas [[glspl:tecnologia]] web.
 
-  O modelo de programação não é o paradigma, noção imprecisa que o modelo de
-  computação torna precisa [[cite:vanroy2004][p. xiii]].
+  O [[gls:modelo-prog]] não é o [[gls:paradigma]], noção imprecisa que o
+  [[gls:modelo-comput]] torna precisa [[cite:vanroy2004][p. xiii]].
   Também não é a biblioteca nem o /framework/, que classificam o produto: o Web
   Component, recurso do próprio navegador cite:mozilla2026, não é nenhum dos
-  dois e tem um modelo de programação como as outras tecnologias.
+  dois e tem um [[gls:modelo-prog]] como as outras [[glspl:tecnologia]].
 
-  Um /paradigma de programação/ é uma abordagem da programação baseada numa
-  teoria matemática ou num conjunto coerente de princípios
+  Um /[[gls:paradigma]] de programação/ é uma abordagem da programação baseada
+  numa teoria matemática ou num conjunto coerente de princípios
   [[cite:vanroy2009][p. 10]].
-  Cada modelo de programação aplica conceitos de um ou mais paradigmas: em quase
-  todo problema, cada parte pede o seu conjunto de conceitos
+  Cada [[gls:modelo-prog]] aplica conceitos de um ou mais [[glspl:paradigma]]:
+  em quase todo problema, cada parte pede o seu conjunto de conceitos
   [[cite:vanroy2009][p. 10]], e as implementações deste trabalho também os
   misturam.
 
   Na classificação de [[textcite:vanroy2009][p. 14]], uma linguagem só entra num
-  paradigma quando a linguagem núcleo dela o suporta, e não basta que haja
-  bibliotecas escritas nela para isso.
-  Os modelos de programação deste trabalho se escrevem todos na mesma linguagem,
+  [[gls:paradigma]] quando a linguagem [[gls:nucleo]] dela o suporta, e não
+  basta que haja bibliotecas escritas nela para isso.
+  Os [[glspl:modelo-prog]] deste trabalho se escrevem todos na mesma linguagem,
   o TypeScript, e só as bibliotecas e a própria plataforma os separam.
-  Por isso a unidade comparada é o modelo de programação, e não o paradigma.
+  Por isso a unidade comparada é o [[gls:modelo-prog]], e não o
+  [[gls:paradigma]].
   Entender os conceitos certos melhora a programação mesmo numa linguagem que
   não os suporta, como a programação orientada a objetos é possível em C, com a
   atitude certa do programador [[cite:vanroy2009][p. 10]].
 
-  A própria noção de paradigma é contestada.
+  A própria noção de [[gls:paradigma]] é contestada.
   Para [[textcite:krishnamurthi2019][p. 1]], a literatura se perde num conceito
   mal definido e até confuso.
   As linguagens não se organizam em taxonomias, porque as mais usadas misturam
-  conceitos de vários paradigmas [[cite:krishnamurthi2019][p. 7]].
+  conceitos de vários [[glspl:paradigma]] [[cite:krishnamurthi2019][p. 7]].
   Ser imperativo também não impede ser reativo: a reatividade diz como o
   programa se comporta quando um valor se altera, e não como ele se organiza
   [[cite:krishnamurthi2019][p. 7]].
   Na comparação de [[textcite:kiss2014][p. 23 e 56]] entre a [[gls:poo]] e a
   [[gls:pf]] em sete interfaces, o /toolkit/ teve o papel principal, e as
-  diferenças de paradigma e de linguagem pesaram menos.
+  diferenças de [[gls:paradigma]] e de linguagem pesaram menos.
 
   O mesmo texto de programa também pode ter outra semântica.
   A ordem que ele fixa está na semântica da linguagem, e não no texto, que seria
@@ -244,8 +247,8 @@ trabalhos relacionados.
   React reexecuta o componente quando o estado se altera, e o Solid atualiza só
   os trechos da tela que dependem dele
   [[cites:&lee2025 p. 289:38;&solidjs2026]].
-  Por isso, a mesma montagem da tela pode pertencer a dois modelos de
-  programação.
+  Por isso, a mesma [[gls:montagem]] da tela pode pertencer a dois
+  [[glspl:modelo-prog]].
 
 * Programação funcional
 
@@ -334,14 +337,14 @@ const formatados = precos
   O /Observer Pattern/ separa os observadores, que consomem os eventos, dos
   observáveis, que os produzem [[cite:salvaneschi2017][p. 1127]].
 
-  A [[gls:pr]] oferece abstrações para os valores que variam no tempo e cuida
-  sozinha das dependências entre eles [[cite:bainomugisha2013][p. 52:1]].
+  A [[gls:pr]] oferece [[glspl:abstracao]] para os valores que variam no tempo e
+  cuida sozinha das dependências entre eles [[cite:bainomugisha2013][p. 52:1]].
   [[textcite:bainomugisha2013][p. 52:2]] chamam as planilhas de “possivelmente a
   linguagem de programação mais utilizada por usuários finais” (tradução nossa).
   A maior parte da pesquisa em [[gls:pr]], segundo os autores em 2013, descende
   do Fran, uma linguagem da [[gls:pf]] do fim dos anos 1990.
-  A [[gls:pr]] traz duas abstrações: os /behaviors/, para os valores que variam
-  de forma contínua no tempo, e os eventos, para os valores discretos
+  A [[gls:pr]] traz duas [[glspl:abstracao]]: os /behaviors/, para os valores
+  que variam de forma contínua no tempo, e os eventos, para os valores discretos
   [[cite:bainomugisha2013][p. 52:2]].
 
   Na soma =var3 = var1 + var2=, a programação sequencial imperativa guarda em
@@ -354,11 +357,11 @@ const formatados = precos
   e, quando o valor de uma célula se altera, as fórmulas que dependem dela se
   recalculam [[cite:bainomugisha2013][p. 52:2]].
 
-  Na [[gls:pr]], a ordem das atualizações não se escreve: o ambiente de execução
+  Na [[gls:pr]], a ordem das atualizações não se escreve: o [[gls:ambiente]]
   propaga a alteração de um valor às computações que dependem dele e as
   recalcula na ordem do grafo de dependências, cada uma depois das que ela usa
   [[cite:bainomugisha2013][p. 52:4 e 52:7]].
-  As fontes descrevem também como essa propagação se executa.
+  As fontes descrevem também como essa [[gls:propagacao]] se executa.
   No modelo /pull/, a computação que precisa do valor o busca na fonte, e no
   /push/, a fonte empurra o valor novo às computações que dependem dele; há
   linguagens que combinam os dois [[cite:bainomugisha2013][p. 52:6-52:7]].
@@ -376,20 +379,22 @@ const formatados = precos
   [[gls:pr]], que recalcula os dependentes, e mostra os detalhes internos dela
   em vez das dependências entre os dados [[cite:ramson2024][p. 2]].
 
-  Nas bibliotecas de [[gls:pr]] para linguagens de uso geral, as duas abstrações
-  aparecem como /signals/ e fluxos de eventos.
+  Nas bibliotecas de [[gls:pr]] para linguagens de uso geral, as duas
+  [[glspl:abstracao]] aparecem como /signals/ e [[glspl:fluxo-eventos]].
   O /signal/ é um conceito de linguagem para escrever, de forma declarativa, as
   dependências funcionais entre valores [[cite:salvaneschi2017][p. 1126]], e é
-  dele que vem a propagação granular, em que cada /signal/ guarda a lista das
-  computações que o assinam e as avisa quando se altera cite:solidjs2026.
-  Os fluxos de eventos vêm com operadores que os transformam, filtram e combinam
-  [[cite:salvaneschi2017][p. 1126]], e deles vêm a propagação por combinadores e
-  a orquestração por acumulação, em que o estado é o /fold/ dos eventos.
+  dele que vem a [[gls:propagacao]] granular, em que cada /signal/ guarda a
+  lista das computações que o assinam e as avisa quando se altera
+  cite:solidjs2026.
+  Os [[glspl:fluxo-eventos]] vêm com operadores que os transformam, filtram e
+  combinam [[cite:salvaneschi2017][p. 1126]], e deles vêm a [[gls:propagacao]]
+  por combinadores e a [[gls:orquestracao]] por acumulação, em que o estado é o
+  /fold/ dos eventos.
 
   As aplicações orientadas a eventos e interativas, na literatura de [[gls:pr]],
   também se chamam reativas [[cite:salvaneschi2017][p. 1125]], mas a palavra tem
   sentidos diferentes em linguagens de programação e em sistemas distribuídos
-  [[cite:myter2019][p. 5:1]] e já nomeia tecnologias como o React
+  [[cite:myter2019][p. 5:1]] e já nomeia [[glspl:tecnologia]] como o React
   [[cite:grolaux2026][p. 13]].
   Para [[textcite:berry1989]], reativo é o programa que mantém a interação com o
   ambiente no ritmo do ambiente, e não no próprio, como os que tratam a
@@ -415,7 +420,7 @@ const formatados = precos
   O compilador não busca eliminar toda computação desnecessária, e aproveitá-lo
   por inteiro exige o React 19 [[cite:khalili2026][p. 2260]].
 
-  A notação do React também tem pontos difíceis.
+  A [[gls:notacao]] do React também tem pontos difíceis.
   O /hook/ =useState= guarda os dados do componente, e o =useEffect= define como
   ele responde quando um valor de que depende se altera; as perguntas sobre
   esses dois /hooks/ fundamentais somam 82% das perguntas sobre /hooks/ no Stack
@@ -431,8 +436,9 @@ const formatados = precos
   o primeiro aparece 41 vezes, em sete projetos, e o segundo, 26 vezes, em
   cinco.
 
-  Um contador mostra os três modos da orquestração que o núcleo percorre, com a
-  tela escrita do mesmo jeito nos três, para só a orquestração mudar.
+  Um contador mostra os três modos da [[gls:orquestracao]] que o [[gls:nucleo]]
+  percorre, com a tela escrita do mesmo jeito nos três, para só a
+  [[gls:orquestracao]] mudar.
   Nos três, =botao= e =caixa= são o botão e o elemento que mostra o valor.
   No Código [[ref:code:contador-atribuicao]], por atribuição, o /callback/ do
   clique soma um à variável.
@@ -516,9 +522,9 @@ fromEvent(botao, "click")
   :END:
 
   As [[glspl:dc]], propostas por [[textcite:green1989][p. 443]], tratam as
-  linguagens de programação como estruturas de informação, ou notações, e são um
-  vocabulário para descrever a usabilidade das notações e de outros artefatos de
-  informação [[cite:blackwell2001][p. 327]].
+  linguagens de programação como estruturas de informação, ou [[glspl:notacao]],
+  e são um vocabulário para descrever a usabilidade das [[glspl:notacao]] e de
+  outros artefatos de informação [[cite:blackwell2001][p. 327]].
   Elas valem também para as bibliotecas de uma mesma linguagem:
   [[textcite:zimmerle2025][p. 1507]] avaliam por elas, com usuários, duas
   bibliotecas de [[gls:pr]] para JavaScript.
@@ -527,12 +533,14 @@ fromEvent(botao, "click")
   isso surgiram versões centradas em quem programa
   [[cite:zimmerle2025][p. 1508]].
 
-  Para as [[glspl:dc]], o que conta na notação é a estrutura, e não a aparência.
+  Para as [[glspl:dc]], o que conta na [[gls:notacao]] é a estrutura, e não a
+  aparência.
   [[textcite:green2006][p. 333]] querem um método que não mude quando um tocador
   de MP3 troca de pele, porque o funcionamento do dispositivo continua o mesmo,
-  e por isso a aparência fica fora da notação neste trabalho.
-  Já a abstração muda a notação: com ela vem uma camada nova de notação, em que
-  as abstrações se escrevem, como o [[gls:css]] [[cite:green2006][p. 342]].
+  e por isso a aparência fica fora da [[gls:notacao]] neste trabalho.
+  Já a [[gls:abstracao]] muda a [[gls:notacao]]: com ela vem uma camada nova de
+  [[gls:notacao]], em que as [[glspl:abstracao]] se escrevem, como o [[gls:css]]
+  [[cite:green2006][p. 342]].
 
   A avaliação pelas [[glspl:dc]] é analítica, feita por especialista, sem a
   participação de usuários cite:blandford2008, e [[textcite:kiss2014][p. 8]]
@@ -573,10 +581,11 @@ fromEvent(botao, "click")
   requisições [[gls:http]], sem interface gráfica, por um questionário que mede
   cinco dimensões tiradas das [[glspl:dc]] [[cite:zimmerle2025][p. 1507]].
   [[textcite:narechania2025]] e [[textcite:verma2026]] avaliam pelas
-  [[glspl:dc]] a notação da própria biblioteca de controles, feita em Angular e
-  em React, numa autoavaliação dos autores.
-  Não avaliam a notação do Angular nem a do React: do React, a autoavaliação só
-  diz que a notação da biblioteca é consistente com ele cite:verma2026.
+  [[glspl:dc]] a [[gls:notacao]] da própria biblioteca de controles, feita em
+  Angular e em React, numa autoavaliação dos autores.
+  Não avaliam a [[gls:notacao]] do Angular nem a do React: do React, a
+  autoavaliação só diz que a [[gls:notacao]] da biblioteca é consistente com ele
+  cite:verma2026.
   Fora das [[glspl:dc]], [[textcite:grolaux2026][p. 15]] compararam
   conceitualmente, numa prova de conceito em JavaScript, o /async/ e o /await/
   com os /listeners/, o barramento de eventos, os fluxos funcionais e a
@@ -590,7 +599,7 @@ fromEvent(botao, "click")
   [[textcite:salvaneschi2017][p. 1125-1134]] testaram uma afirmação repetida,
   ainda sem evidência empírica suficiente, de que a [[gls:pr]] torna os
   programas mais fáceis de compreender que o /Observer Pattern/, o padrão
-  tradicional da [[gls:poo]] para aplicações interativas.
+  tradicional da [[gls:poo]] para [[glspl:aplicacao]].
   No experimento controlado, 127 estudantes do quarto ano de Ciência da
   Computação foram divididos ao acaso em dois grupos.
   Um leu dez programas em Scala escritos com [[gls:pr]], e o outro, os mesmos
@@ -602,11 +611,11 @@ fromEvent(botao, "click")
   Só no grupo do /Observer Pattern/ os acertos acompanharam o nível de
   habilidade de programação dos participantes.
   As únicas tarefas sem diferença significativa nas duas medidas, acertos e
-  tempo, foram as das três aplicações interativas entre os dez programas
+  tempo, foram as das três [[glspl:aplicacao]] entre os dez programas
   [[cite:salvaneschi2017][p. 1128 e 1133]].
 
   Nenhum dos trabalhos desta seção junta as três condições em que este trabalho
-  responde à {{{p1}}}: as mesmas interfaces, as tecnologias web e os dois eixos,
-  do imperativo ao declarativo.
+  responde à {{{p1}}}: as mesmas interfaces, as [[glspl:tecnologia]] web e os
+  dois eixos, do imperativo ao declarativo.
 
 

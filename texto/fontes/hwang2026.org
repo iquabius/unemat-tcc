@@ -1,7 +1,7 @@
 #+title: hwang2026: Hwang et al. (2026), HookLens: Visual Analytics for Understanding React Hooks Structures
 #+startup: overview
 
-* [[file:../modelos.org::A notação do React também tem][modelos: A notação do React também tem]], p. 2 (os 82%)
+* [[file:../modelos.org::A \[\[gls:notacao\]\] do React também tem][modelos: A notação do React também tem]], p. 2 (os 82%)
 - Frase: “O /hook/ =useState= guarda os dados do componente, e o
   =useEffect= define como ele responde quando um valor de que depende se
   altera; as perguntas sobre esses dois /hooks/ fundamentais somam 82% das
@@ -16,7 +16,7 @@
   2026, cuja versão não está no acervo. O que o =useState= e o =useEffect=
   fazem segue a descrição da mesma página.
 - Conferido: 2026-11-03.
-* [[file:../modelos.org::A notação do React também tem][modelos: A notação do React também tem]], p. 2 e 4 (o efeito no componente pai)
+* [[file:../modelos.org::A \[\[gls:notacao\]\] do React também tem][modelos: A notação do React também tem]], p. 2 e 4 (o efeito no componente pai)
 - Frase: “Quando o efeito de um componente filho altera o estado do
   componente pai, o comportamento da aplicação fica difícil de prever
   (Hwang et al., 2026, p. 2 e 4).”

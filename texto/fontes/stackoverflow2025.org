@@ -1,7 +1,7 @@
 #+title: stackoverflow2025: Stack Overflow (2025), 2025 Stack Overflow Developer Survey
 #+startup: overview
 
-* [[file:../comparacao.org::O Web Component entra no núcleo][comparacao: O Web Component entra no núcleo]] (o React e o jQuery)
+* [[file:../comparacao.org::O Web Component entra no \[\[gls:nucleo\]\]][comparacao: O Web Component entra no núcleo]] (o React e o jQuery)
 - Frase: “Na pesquisa do Stack Overflow de 2025, o React é a segunda
   tecnologia web mais usada entre quem respondeu à questão, com 44,7%, e o
   jQuery, na mesma célula do Web Component, a terceira, com 23,4% (Stack
@@ -17,7 +17,7 @@
   2026-10-08). O React entrou na frase em 2026-11-01, vindo da seção “Uso
   das tecnologias web” de =modelos.org=, que saiu (decisão do autor).
 - Conferido: 2026-10-31; o React, em 2026-11-01.
-* [[file:../comparacao.org::O Web Component entra no núcleo][comparacao: O Web Component entra no núcleo]] (o limite da amostra)
+* [[file:../comparacao.org::O Web Component entra no \[\[gls:nucleo\]\]][comparacao: O Web Component entra no núcleo]] (o limite da amostra)
 - Frase: “Os respondentes vêm sobretudo dos canais do próprio site, o que
   favorece os usuários mais ativos (Stack Overflow, 2025).”
 - Trecho: “Respondents were recruited primarily through channels owned by

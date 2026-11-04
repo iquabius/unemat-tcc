@@ -22,8 +22,8 @@ da aplicação determina a aparência e o comportamento da tela
 \cite[p. 230]{oney2012}.
 Programar interfaces exige montar os elementos gráficos na tela e coordená-los
 com o resto do programa.
-Essa coordenação, tema desta pesquisa, se divide aqui em dois eixos: a
-combinação de eventos \cite[p. 67]{meijer2012} e o gerenciamento de estado
+Essa \gls{coordenacao}, tema desta pesquisa, se divide aqui em dois eixos: a
+\gls{combinacao} \cite[p. 67]{meijer2012} e o \gls{gerenciamento}
 \cite[p. 52:2]{bainomugisha2013}.
 O primeiro combina eventos de diferentes fontes, como as teclas digitadas e as
 respostas de uma busca, e o segundo leva cada alteração aos valores que dependem
@@ -42,20 +42,20 @@ escrever um código interdependente, opaco e propenso a erros, o chamado código
 espaguete \cite[p. 229]{oney2012}.
 
 A \gls{pr} foi proposta como solução para as aplicações orientadas a eventos,
-em que coordenar os \emph{callbacks} é difícil, com abstrações próprias para os
-eventos e para as alterações de estado \cite[p. 52:2]{bainomugisha2013}.
+em que coordenar os \emph{callbacks} é difícil, com \glspl{abstracao} próprias para
+os eventos e para as alterações de estado \cite[p. 52:2]{bainomugisha2013}.
 A forma de escrever o programa pode pesar na compreensão: num experimento
 controlado, quem leu programas escritos com \gls{pr} os compreendeu melhor do
 que quem leu as versões dos mesmos programas com o \emph{Observer Pattern}
 \cite[p. 1125-1134]{salvaneschi2017}.
-Nas três aplicações interativas do experimento, programas de desktop em Scala,
+Nas três \glspl{aplicacao} do experimento, programas de desktop em Scala,
 porém, a diferença não foi significativa
 \cite[p. 1128 e 1133]{salvaneschi2017}.
 
-As abstrações também têm custo: nos \emph{frameworks} de interface populares, o
-ambiente de execução chama as funções que dependem do estado quando julga
-necessário, e essa execução oculta pode tornar difícil acompanhar o fluxo real
-do programa \cite[p. 13-14]{grolaux2026}.
+As \glspl{abstracao} também têm custo: nos \emph{frameworks} de interface
+populares, o \gls{ambiente} chama as funções que dependem do estado quando
+julga necessário, e essa execução oculta pode tornar difícil acompanhar o fluxo
+real do programa \cite[p. 13-14]{grolaux2026}.
 Em entrevistas com 13 desenvolvedores iOS que usam a \gls{pr}, o comportamento
 que acontece sozinho, sem estar explícito no código, é um dos desafios
 relatados, e a mudança de paradigma, o mais citado, aparece na fala de nove
@@ -68,44 +68,46 @@ A semântica do React é complexa e sutil, e o programador muitas vezes escreve 
 código que faz o React re-renderizar componentes sem necessidade, o que piora o
 desempenho e o tempo de resposta da interface \cite[p. 2250]{khalili2026}.
 
-Este trabalho compara \emph{modelos de programação}: na programação de interfaces
-gráficas, um modo de coordenar evento, estado e tela que uma tecnologia torna
-possível.
+Este trabalho compara \emph{\glspl{modelo-prog}}: na programação de interfaces
+gráficas, um modo de coordenar evento, estado e tela que uma
+\gls{tecnologia} torna possível.
 \notamudou[list,prepend,caption={\textbf{1. Mudanças desde o projeto de 2017}}]{o projeto comparava paradigmas, a PF e a PR frente à POO com \emph{callbacks}; \textbf{agora se comparam modelos de programação}.}
-A \emph{notação} é a forma escrita de um modelo de programação numa tecnologia: as
-palavras e os sinais com que o programador escreve, no código-fonte da
-aplicação, o tratamento dos eventos, o estado, os valores derivados dele e a
-tela que os mostra.
+A \emph{\gls{notacao}} é a forma escrita de um \gls{modelo-prog} numa
+\gls{tecnologia}: as palavras e os sinais com que o programador escreve, no
+código-fonte da aplicação, o tratamento dos eventos, o estado, os valores
+derivados dele e a tela que os mostra.
 \notamudou{A montagem da tela, que o projeto deixou de fora, \textbf{passa a fazer parte da notação}.}
-A tela entra na notação pela \emph{montagem}: quais elementos ela tem, em que
-hierarquia e com que textos.
+A tela entra na \gls{notacao} pela \emph{\gls{montagem}}: quais elementos ela
+tem, em que hierarquia e com que textos.
 
-Nas tecnologias que este trabalho compara, cada modelo de programação se
-descreve por dois eixos: a \emph{orquestração}, como o código leva o evento ao
-estado, e a \emph{propagação}, como leva o estado aos valores derivados e à tela.
-Eles respondem, nessa ordem, à combinação de eventos e ao gerenciamento de
-estado, e em cada um o modo de escrever vai do imperativo ao declarativo.
-O modelo de programação junta um modo de cada eixo: o Web Component sem
+Nas \glspl{tecnologia} que este trabalho compara, cada \gls{modelo-prog}
+se descreve por dois eixos: a \emph{\gls{orquestracao}}, como o código leva o
+evento ao estado, e a \emph{\gls{propagacao}}, como leva o estado aos valores
+derivados e à tela.
+Eles respondem, nessa ordem, à \gls{combinacao} e ao \gls{gerenciamento},
+e em cada um o modo de escrever vai do imperativo ao declarativo.
+O \gls{modelo-prog} junta um modo de cada eixo: o Web Component sem
 biblioteca é imperativo nos dois, e o React com RxJS, com os derivados
 escritos com operadores, é declarativo nos dois, por acumulação na
-orquestração e por combinadores na propagação.
+\gls{orquestracao} e por combinadores na \gls{propagacao}.
 
-Para discutir o quanto uma notação facilita a compreensão e a manutenção, há
-as \glspl{dc}, propostas por \textcite{green1989}.
+Para discutir o quanto uma \gls{notacao} facilita a compreensão e a
+manutenção, há as \glspl{dc}, propostas por \textcite{green1989}.
 Trabalhos anteriores compararam por elas, ou por questionários derivados
-delas, paradigmas e linguagens de programação de interfaces e bibliotecas de
-\gls{pr} (seção \ref{sec:trabalhos-relacionados}), e
+delas, \glspl{paradigma} e linguagens de programação de interfaces e
+bibliotecas de \gls{pr} (seção \ref{sec:trabalhos-relacionados}), e
 \textcite[p. 104]{kiss2014} deixou como trabalho futuro comparar os
 \emph{frameworks} de interface do navegador.
 
-Nenhum desses trabalhos compara, sobre as mesmas interfaces e em tecnologias
-web, modelos de programação do imperativo ao declarativo nos dois eixos.
-O caso mais próximo avalia pelas \glspl{dc} a notação de um conjunto de
-controles de interface que os próprios autores escreveram em Angular e
-estenderam depois em React, e não a notação do React, em que esses controles
-se escrevem \cites{narechania2025}{verma2026}.
-Fica sem essa comparação, assim, a aplicação interativa na web, do mesmo tipo
-das que, no desktop, não mostraram ganho significativo da \gls{pr}
+Nenhum desses trabalhos compara, sobre as mesmas interfaces e em
+\glspl{tecnologia} web, \glspl{modelo-prog} do imperativo ao declarativo
+nos dois eixos.
+O caso mais próximo avalia pelas \glspl{dc} a \gls{notacao} de um conjunto
+de controles de interface que os próprios autores escreveram em Angular e
+estenderam depois em React, e não a \gls{notacao} do React, em que esses
+controles se escrevem \cites{narechania2025}{verma2026}.
+Fica sem essa comparação, assim, a \gls{aplicacao} na web, do mesmo tipo das
+que, no desktop, não mostraram ganho significativo da \gls{pr}
 \cite[p. 1128 e 1133]{salvaneschi2017}.
 A lacuna vale para o que encontrou a revisão bibliográfica descrita no
 Apêndice \ref{apend:2}.
@@ -121,13 +123,13 @@ logo depois, para quem está acostumado com a estrutura antiga
 \alvopergunta{p11}(P1.1) Como muda essa diferença quando o código cresce, com funcionalidades e requisitos de combinação de eventos acrescentados a cada interface, iguais no Web Component e no React? \alvopergunta{p12}(P1.2) E como ela muda quando o código estendido se refatora, sem mudar o comportamento, um modo de cada vez, até a orquestração por acumulação e a propagação por combinadores?
 \notamudou{\textbf{As duas subperguntas são novas}.}
 Conhecer essas diferenças pode ajudar quem programa interfaces a escolher uma
-tecnologia sabendo o que o modelo de programação dela facilita e o que
-dificulta em cada \emph{exigência de coordenação}: o que uma interface gráfica pede
-ao modelo de programação.
+\gls{tecnologia} sabendo o que o \gls{modelo-prog} dela facilita e o que
+dificulta em cada \emph{\gls{exigencia}}: o que uma interface gráfica pede ao
+\gls{modelo-prog}.
 
 O objetivo geral é comparar, segundo as \glspl{dc}, a usabilidade das
-notações de modelos de programação que vão do imperativo ao declarativo, em
-interfaces típicas da web, em TypeScript.
+\glspl{notacao} de \glspl{modelo-prog} que vão do imperativo ao
+declarativo, em interfaces típicas da web, em TypeScript.
 Especificamente:
 
 \begin{itemize}
@@ -136,8 +138,8 @@ Especificamente:
 de cada vez;
 \item avaliar pelas 14 \glspl{dc} as implementações iniciais, as estendidas e
 as refatoradas;
-\item sintetizar, por exigência de coordenação, o que cada modelo de programação
-facilita e o que dificulta, como no estado derivado e na assincronia.
+\item sintetizar, por \gls{exigencia}, o que cada \gls{modelo-prog} facilita
+e o que dificulta, como no estado derivado e na assincronia.
 \end{itemize}
 
 \notamudou[inline]{No projeto, o objetivo geral era demonstrar e analisar conceitos declarativos de PF e PR, e o primeiro objetivo específico, demonstrar a programação declarativa com a PF, se cumpria com programas de processamento de listas. Esse primeiro objetivo vai para a seção \ref{chap:prog}, porque fundamentar conceitos não responde à pergunta, e \textbf{sai dos objetivos}. Os \enquote{programas concretos} em JavaScript passam a sete interfaces em TypeScript, e as DCs, que o projeto não listava, passam às 14 da lista completa.}
@@ -145,39 +147,39 @@ facilita e o que dificulta, como no estado derivado e na assincronia.
 A pesquisa, exploratória, é \realce{uma avaliação
 qualitativa}\notapergunta[list,prepend,caption={\textbf{2. Classificação do método}}]{no projeto, estudo de casos múltiplos (Yin 2001). \textbf{Fica o rótulo novo?} O estudo de caso pede um fenômeno no seu contexto real (Runeson e Höst 2009), e aqui as interfaces se constroem para a comparação. A troca se explica no texto ou só no pedido à coordenação?},
 pelas \glspl{dc}, de implementações de um mesmo conjunto de interfaces, um
-\emph{benchmark} de notação \cite[p. 114]{kiss2014}.
-Fora o Contador, as interfaces trazem exigências de coordenação: as de
-combinação de eventos pesam na Busca com Sugestões, no Login com Quarentena e
-no Placar ao Vivo, e as de gerenciamento de estado, na Reserva de Passagem, na
+\gls{benchmark} \cite[p. 114]{kiss2014}.
+Fora o Contador, as interfaces trazem \glspl{exigencia}: as de
+\gls{combinacao} pesam na Busca com Sugestões, no Login com Quarentena e no
+Placar ao Vivo, e as de \gls{gerenciamento}, na Reserva de Passagem, na
 Planilha e no Desenhador de Círculos.
 
-As sete interfaces são implementadas na web por duas tecnologias, o núcleo, em
-passos que mudam um modo de um eixo de cada vez (Figura
+As sete interfaces são implementadas na web por duas \glspl{tecnologia}, o
+\gls{nucleo}, em passos que mudam um modo de um eixo de cada vez (Figura
 \ref{fig:grade-do-nucleo}).
-Na propagação \emph{manual}, a imperativa, o programador escreve, nos \emph{callbacks},
-a alteração do estado e a atualização da tela
+Na \gls{propagacao} \emph{manual}, a imperativa, o programador escreve, nos
+\emph{callbacks}, a alteração do estado e a atualização da tela
 \cites[][ p. 93]{disch2025}[][ p. 229]{oney2012}.
 Nas declarativas, \emph{por re-renderização}, \emph{granular} e \emph{por combinadores}, ele
-descreve a tela em função do estado, e o ambiente de execução a mantém
-atualizada \cite[p. 289:1 e 289:2]{lee2025}.
-Na orquestração, os modos \emph{por atribuição} e \emph{sequencial} são imperativos, e
-os modos \emph{por mensagem} e \emph{por acumulação}, em que o estado seguinte se define
-em função do evento, são declarativos.
-O núcleo parte do Web Component.
-O passo ao React muda a propagação, de manual a re-renderização, com a
-orquestração por atribuição nos dois.
+descreve a tela em função do estado, e o \gls{ambiente} a mantém atualizada
+\cite[p. 289:1 e 289:2]{lee2025}.
+Na \gls{orquestracao}, os modos \emph{por atribuição} e \emph{sequencial} são
+imperativos, e os modos \emph{por mensagem} e \emph{por acumulação}, em que o estado
+seguinte se define em função do evento, são declarativos.
+O \gls{nucleo} parte do Web Component.
+O passo ao React muda a \gls{propagacao}, de manual a re-renderização, com a
+\gls{orquestracao} por atribuição nos dois.
 O uso de agentes de inteligência artificial no código e na revisão do texto se
 declara no Apêndice \ref{apend:ia}.
 
-A avaliação se faz em três rodadas.
-A primeira constrói as sete interfaces no núcleo e responde à \pergunta{p1}{P1}{pelas \glspl{dc}, como difere a usabilidade da notação do código de interfaces gráficas entre modelos de programação que vão do imperativo ao declarativo na propagação, do estado aos derivados e à tela, e na orquestração, do evento ao estado?}; a
-segunda as estende e responde à \pergunta{p11}{P1.1}{Como muda essa diferença quando o código cresce, com funcionalidades e requisitos de combinação de eventos acrescentados a cada interface, iguais no Web Component e no React?}; a terceira refatora três delas, a
-Busca, o Login e o Placar ao Vivo, e responde à \pergunta{p12}{P1.2}{E como ela muda quando o código estendido se refatora, sem mudar o comportamento, um modo de cada vez, até a orquestração por acumulação e a propagação por combinadores?}.
-Em cada rodada, a avaliação percorre as 14 \glspl{dc}, e uma tabela-síntese
-reúne o perfil de cada modelo de programação, que também se lê por exigência
-de coordenação.
-Depois da análise, um entorno situa as células vizinhas, com cada tecnologia
-num passo a partir do núcleo (Figura
+A avaliação se faz em três \glspl{rodada}.
+A primeira constrói as sete interfaces no \gls{nucleo} e responde à
+\pergunta{p1}{P1}{pelas \glspl{dc}, como difere a usabilidade da notação do código de interfaces gráficas entre modelos de programação que vão do imperativo ao declarativo na propagação, do estado aos derivados e à tela, e na orquestração, do evento ao estado?}; a segunda as estende e responde à \pergunta{p11}{P1.1}{Como muda essa diferença quando o código cresce, com funcionalidades e requisitos de combinação de eventos acrescentados a cada interface, iguais no Web Component e no React?}; a terceira refatora
+três delas, a Busca, o Login e o Placar ao Vivo, e responde à \pergunta{p12}{P1.2}{E como ela muda quando o código estendido se refatora, sem mudar o comportamento, um modo de cada vez, até a orquestração por acumulação e a propagação por combinadores?}.
+Em cada \gls{rodada}, a avaliação percorre as 14 \glspl{dc}, e uma
+tabela-síntese reúne o \gls{perfil} de cada \gls{modelo-prog}, que também
+se lê por \gls{exigencia}.
+Depois da análise, um \gls{entorno} situa as células vizinhas, com cada
+\gls{tecnologia} num passo a partir do \gls{nucleo} (Figura
 \ref{fig:grade-do-nucleo-e-do-entorno}).
 \notamudou{\textbf{As três rodadas são novas}; o projeto não as previa.}
 A seção \ref{chap:cases} detalha o delineamento, e as implementações, os testes
@@ -305,43 +307,47 @@ posições}\notapergunta[list,prepend,caption={\textbf{3. Avaliador único}}]{o 
 em cada dimensão.
 Em métodos de inspeção, avaliadores diferentes acham problemas bem diferentes
 na mesma interface \cite[p. 183]{hertzum2003}.
-A familiaridade do autor com as tecnologias é desigual, maior com o React.
-Na avaliação, que é subjetiva, esse desnível pode favorecer a notação do
+A familiaridade do autor com as \glspl{tecnologia} é desigual, maior com o
 React.
+Na avaliação, que é subjetiva, esse desnível pode favorecer a \gls{notacao}
+do React.
 
 Por ser analítica, e não um experimento, a avaliação pelas \glspl{dc} aponta
 diferenças que convém testar depois com programadores
 \cite[p. 103]{kiss2014}, com tarefas de programação e um questionário
 derivado das \glspl{dc} \cite[p. 1506]{zimmerle2025}.
-As \glspl{dc} também dizem pouco das escolhas de alto nível, como o modelo
-de computação, que é o mesmo nas tecnologias web deste trabalho, e a
-relevância delas começa quando se definem os detalhes
+As \glspl{dc} também dizem pouco das escolhas de alto nível, como o
+\gls{modelo-comput}, que é o mesmo nas \glspl{tecnologia} web deste
+trabalho, e a relevância delas começa quando se definem os detalhes
 \cite[p. 139]{green1996d}.
-Por isso, a análise compara os modelos de programação pelos detalhes que a
-notação de cada tecnologia exige no código-fonte.
+Por isso, a análise compara os \glspl{modelo-prog} pelos detalhes que a
+\gls{notacao} de cada \gls{tecnologia} exige no código-fonte.
 
-Mesmo na segunda rodada, as implementações continuam pequenas, um elemento
-artificial do delineamento, como os sistemas de brinquedo
+Mesmo na segunda \gls{rodada}, as implementações continuam pequenas, um
+elemento artificial do delineamento, como os sistemas de brinquedo
 \cite[p. 11:10]{stol2018}, e o que só aparece em programas de grande porte
 ou ao longo da manutenção fica de fora.
-O autor reuniu as interfaces gráficas do \emph{benchmark} de notação para este
-trabalho, seis delas adaptadas de fontes publicadas que a seção \ref{chap:cases}
-apresenta, e escolheu as mudanças da segunda rodada com protótipos e parte das
-implementações da primeira, antes da avaliação.
+O autor reuniu as interfaces gráficas do \gls{benchmark} para este trabalho,
+seis delas adaptadas de fontes publicadas que a seção \ref{chap:cases}
+apresenta, e escolheu as mudanças da segunda \gls{rodada} com protótipos e
+parte das implementações da primeira, antes da avaliação.
 Um \emph{benchmark} criado por um pesquisador só e pouco usado tende a ter menos
 impacto que um adotado por uma comunidade \cite[p. 76]{sim2003}.
 
-O delineamento compara categorias, e não artefatos: cada modelo de programação
-tem uma tecnologia no núcleo, e o perfil dele generaliza a partir dela.
+O delineamento compara categorias, e não artefatos: cada \gls{modelo-prog}
+tem uma \gls{tecnologia} no \gls{nucleo}, e o \gls{perfil} dele
+generaliza a partir dela.
 Os passos também isolam pouco: o do Web Component ao React muda também a
-montagem e o modelo de componente, de uma classe a uma função, e a análise
-separa pelo sinal escrito na notação o que vem de cada mudança.
+\gls{montagem} e o \gls{modelo-compon}, de uma classe a uma função, e a
+análise separa pelo \gls{sinal-escrito} na \gls{notacao} o que vem de cada
+mudança.
 Atribuir as diferenças aos passos supõe que eles se somam, o que só o quadrado
-do Web Component, do React e dos dois com RxJS testa, na terceira rodada.
+do Web Component, do React e dos dois com RxJS testa, na terceira
+\gls{rodada}.
 
 Além desta introdução, o texto tem três seções.
 A seção \ref{chap:prog} reúne os conceitos em que o trabalho se apoia, dos
-modelos de programação às \glspl{dc}, e os trabalhos relacionados.
+\glspl{modelo-prog} às \glspl{dc}, e os trabalhos relacionados.
 A seção \ref{chap:cases} detalha o delineamento, apresenta as interfaces e as
-implementações e compara os modelos de programação pelas \glspl{dc}.
+implementações e compara os \glspl{modelo-prog} pelas \glspl{dc}.
 A seção \ref{chap:conclusion} responde à pergunta de pesquisa.

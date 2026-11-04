@@ -1,7 +1,7 @@
 #+title: ferreira2023: Ferreira (2023), Assisting JavaScript Front-End Developers in Maintaining and Evolving React-Based Applications
 #+startup: overview
 
-* [[file:../modelos.org::A notação do React também tem][modelos: A notação do React também tem]], p. 56 e 71-72
+* [[file:../modelos.org::A \[\[gls:notacao\]\] do React também tem][modelos: A notação do React também tem]], p. 56 e 71-72
 - Frase: “Dos doze /code smells/ de React que Ferreira (2023, p. 56 e
   71-72) catalogou, cinco são próprios do React, entre eles forçar a
   atualização do componente e manipular o DOM diretamente, duas saídas

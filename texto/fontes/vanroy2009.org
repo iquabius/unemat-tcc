@@ -12,7 +12,7 @@
   traduzida, com o resto do parágrafo (os organismos que crescem).
 - Conferido: 2026-11-01.
 
-* [[file:../modelos.org::Um /paradigma de programação/ é uma abordagem][modelos: Um paradigma de programação é uma abordagem]], p. 10 (definição)
+* [[file:../modelos.org::Um /\[\[gls:paradigma\]\] de programação/ é uma abordagem][modelos: Um paradigma de programação é uma abordagem]], p. 10 (definição)
 - Frase: “Um /paradigma de programação/ é uma abordagem da programação
   baseada numa teoria matemática ou num conjunto coerente de princípios
   (Van Roy, 2009, p. 10).”
@@ -47,7 +47,7 @@
 - Observação: até 2026-11-01, sem página, num parágrafo próprio depois da
   defesa do multiparadigma.
 - Conferido: 2026-11-01.
-* [[file:../modelos.org::Um /paradigma de programação/ é uma abordagem][modelos: Um paradigma de programação é uma abordagem]], p. 10 (cada parte pede os seus conceitos)
+* [[file:../modelos.org::Um /\[\[gls:paradigma\]\] de programação/ é uma abordagem][modelos: Um paradigma de programação é uma abordagem]], p. 10 (cada parte pede os seus conceitos)
 - Frase: “Em quase todo problema, cada parte pede o seu conjunto de conceitos
   (Van Roy, 2009, p. 10), e as implementações deste trabalho também os
   misturam.”

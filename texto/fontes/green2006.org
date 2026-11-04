@@ -1,7 +1,7 @@
 #+title: green2006: Green et al. (2006), Cognitive Dimensions: Achievements, New Directions, and Open Questions
 #+startup: overview
 
-* [[file:../modelos.org::Para as \[\[glspl:dc\]\], o que conta na notação][modelos: Para as DCs, o que conta na notação]], p. 333 (a aparência fora)
+* [[file:../modelos.org::Para as \[\[glspl:dc\]\], o que conta na \[\[gls:notacao\]\]][modelos: Para as DCs, o que conta na notação]], p. 333 (a aparência fora)
 - Frase: “Green et al. (2006, p. 333) querem um método que não mude quando
   um tocador de MP3 troca de pele, porque o funcionamento do dispositivo
   continua o mesmo, e por isso a aparência fica fora da notação neste
@@ -14,7 +14,7 @@
 - Observação: “e por isso a aparência fica fora” é a ligação do trabalho
   com a fonte; a decisão está no ADR 0041 e na seção 3.1.4.
 - Conferido: 2026-11-01.
-* [[file:../modelos.org::Para as \[\[glspl:dc\]\], o que conta na notação][modelos: Para as DCs, o que conta na notação]], p. 342 (a abstração muda a notação)
+* [[file:../modelos.org::Para as \[\[glspl:dc\]\], o que conta na \[\[gls:notacao\]\]][modelos: Para as DCs, o que conta na notação]], p. 342 (a abstração muda a notação)
 - Frase: “Já a abstração muda a notação: com ela vem uma camada nova de
   notação, em que as abstrações se escrevem, como o CSS (Green et al.,
   2006, p. 342).”
@@ -24,7 +24,7 @@
 - Lido em: =acervo/green2006-cds-achievements.publicada.pdf=, p. 15 do PDF (p. 342).
 - Conferido: 2026-11-01.
 
-* [[file:../comparacao.org::Em cada rodada, a avaliação percorre][comparacao: Em cada rodada, a avaliação percorre]], p. 334
+* [[file:../comparacao.org::Em cada \[\[gls:rodada\]\], a avaliação percorre][comparacao: Em cada rodada, a avaliação percorre]], p. 334
 - Frase: “Para Green et al. (2006, p. 334), duas delas, a expressividade
   de papel e as operações mentais difíceis, sempre foram mal descritas.”
   Veio da introdução para cases no corte de 2026-10-27; em 2026-11-01,
@@ -36,7 +36,7 @@
 - Lido em: =acervo/green2006-cds-achievements.publicada.pdf=,
   p. 7 do PDF (p. 334).
 - Conferido: 2026-10-07.
-* [[file:../comparacao.org::Com a aparência fora da notação][comparacao: Com a aparência fora da notação]], p. 342
+* [[file:../comparacao.org::Com a aparência fora da \[\[gls:notacao\]\]][comparacao: Com a aparência fora da notação]], p. 342
 - Frase: “Também não chega às dependências ocultas que Green et al.
   (2006, p. 342) acham no sistema formado pelo HTML e pelo CSS.” Veio da
   introdução para cases no corte de 2026-10-27.
@@ -49,7 +49,7 @@
   These are the classic phenomena of hidden dependencies.” (p. 342)
 - Lido em: =acervo/green2006-cds-achievements.publicada.pdf=, p. 15 do PDF (p. 342).
 - Conferido: 2026-10-23.
-* [[file:../comparacao.org::Em cada rodada, a avaliação percorre][comparacao: Em cada rodada, a avaliação percorre]], p. 357
+* [[file:../comparacao.org::Em cada \[\[gls:rodada\]\], a avaliação percorre][comparacao: Em cada rodada, a avaliação percorre]], p. 357
 - Frase: “Destas, a avaliação lê a face que aparece na notação, porque os
   próprios autores suspeitam que há uma zona cinzenta entre as dimensões da
   notação e as do ambiente (Green et al., 2006, p. 357).”

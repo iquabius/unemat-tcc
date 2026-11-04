@@ -1,7 +1,7 @@
 #+title: google2026e: Google (2026e), Reactive properties
 #+startup: overview
 
-* [[file:../comparacao.org::Depois da análise, o entorno do núcleo][comparacao: Depois da análise, o entorno do núcleo]] (a alteração no lugar)
+* [[file:../comparacao.org::Depois da análise, o \[\[gls:entorno\]\] do \[\[gls:nucleo\]\]][comparacao: Depois da análise, o entorno do núcleo]] (a alteração no lugar)
 - Frase: “Alterar um objeto ou uma lista sem trocar a referência não
   dispara a atualização. A documentação recomenda, na maioria das
   aplicações, tratar os dados como imutáveis, mas admite, quando o dado

@@ -1,7 +1,7 @@
 #+title: meta2026c: Meta Platforms (2026), Writing Markup with JSX
 #+startup: overview
 
-* [[file:../comparacao.org::O núcleo tem duas tecnologias][comparacao: O núcleo tem duas tecnologias]]
+* [[file:../comparacao.org::O \[\[gls:nucleo\]\] tem duas \[\[glspl:tecnologia\]\]][comparacao: O núcleo tem duas tecnologias]]
 - Frase: “No React, a tela se monta em JSX, marcação parecida com HTML
   escrita dentro do JavaScript.”
 - Trecho: “JSX is a syntax extension for JavaScript that lets you write

@@ -18,7 +18,7 @@
 - Observação: entrou em 2026-11-02 no lugar de Blackheath e Jones (2016,
   p. 8), a pedido do autor, que tirou o livro do texto.
 - Conferido: 2026-11-02.
-* [[file:../modelos.org::Os dois modos imperativos da orquestração][modelos: Os dois modos imperativos da orquestração]], p. 50 (a máquina de estados)
+* [[file:../modelos.org::Os dois modos imperativos da \[\[gls:orquestracao\]\]][modelos: Os dois modos imperativos da orquestração]], p. 50 (a máquina de estados)
 - Frase: “Na orquestração por atribuição, cada /callback/ trata um evento e
   grava o valor no estado, e, para relacionar eventos de fontes diferentes,
   o programador precisa escrever a própria máquina de estados (Krishnaswami;

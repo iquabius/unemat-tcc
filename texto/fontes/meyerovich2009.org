@@ -1,7 +1,7 @@
 #+title: meyerovich2009: Meyerovich et al. (2009), Flapjax: A Programming Language for Ajax Applications
 #+startup: overview
 
-* [[file:../comparacao.org::O núcleo tem duas tecnologias][comparacao: O núcleo tem duas tecnologias]], p. 3 (o cronômetro)
+* [[file:../comparacao.org::O \[\[gls:nucleo\]\] tem duas \[\[glspl:tecnologia\]\]][comparacao: O núcleo tem duas tecnologias]], p. 3 (o cronômetro)
 - Frase: “Num cronômetro escrito assim, o tratador do botão que zera o
   tempo altera o valor guardado, mas não o leva à tela, e, até o próximo
   tique do relógio, o tempo exibido não corresponde ao valor guardado
