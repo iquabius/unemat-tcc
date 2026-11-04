@@ -39,8 +39,8 @@ numeração corrida das ilustrações e o orientador no bloco da natureza,
 onde o Anexo II diz "centralizado" sem dizer em relação a quê.
 
 Contra o regimento, por escolha do autor, o título e o subtítulo saem em
-13 pt, e não nos 12 pt do Anexo II, item 3, que o manual da UFV de 2025
-também recomenda para a capa. O vão de 1 cm entre os dois, que o Anexo
+13 pt, e não nos 12 pt do Anexo II, item 3, que a NBR 14724:2024, 5.1,
+também recomenda para o texto, inclusive a capa. O vão de 1 cm entre os dois, que o Anexo
 II, II, pede na folha de rosto, vale também na capa e na folha de
 aprovação.
 
@@ -71,10 +71,11 @@ Resolução 047/2025-CONEPE, Arts. 5º e 8º, p. 2, e Arts. 32 e 33, p. 6
 030/2012-CONEPE, Art. 27, I, p. 7
 (`resolucao030-2012-conepe-tcc-revogada.pdf`), e o regimento de TCC II,
 Arts. 25, I, 26, 27, IV, e 47, e Anexo II
-(`regimento-tcc-computacao.pdf`); NBR 14724:2024, 4.2.2, pelo guia da
-UVA, p. 2
-(`acervo/normas/brasil/unemat/abnt/nbr14724-2024-uva-trabalhos-academicos.pdf`);
-a ordem das listas e do sumário pela NBR 14724:2024, pelo manual da UFV
-de 2025, p. 16, e o tamanho 12 na capa, p. 48, nas páginas do PDF
-(`acervo/normas/brasil/ufv2025-trabalhos-academicos-manual.pdf`); `w:pgMar` e
+(`regimento-tcc-computacao.pdf`); a NBR 14724:2024, versão corrigida de
+01.04.2025, 4.2.1.9 a 4.2.1.13 e 4.2.2, p. 8, e 5.1, p. 10, lida em
+exemplar de uso exclusivo de outra instituição (ADR 0039); o mesmo em
+fonte aberta, o manual da PUC-SP de 2025, nas páginas do PDF: as listas
+antes do sumário, p. 3, o tamanho 12 na capa, p. 7, e as seções sem
+capítulos, p. 24
+(`acervo/normas/brasil/pucsp2025-trabalhos-academicos-manual.pdf`); `w:pgMar` e
 `w:header` da `modelo-tcc2-unemat-monografia-exemplo.docx`.
