@@ -150,8 +150,9 @@ Em `docs/processo/`, o projeto e as ferramentas:
 - `projeto-de-2017.md` (Referência): o projeto de 2017 e o que mudou;
 - `implementacoes-no-codesandbox.md` (Referência): as implementações do
   autor no CodeSandbox, anteriores às de `interfaces-graficas/`;
-- `tarefas-no-beads.md` (Referência): onde ficam as tarefas e como
-  recuperá-las;
+- `tarefas-no-beads.md` (Referência): onde ficam as tarefas, como
+  recuperá-las e a rotina da pauta de cada orientação, quando a reunião
+  é remarcada e depois dela;
 - `estimativa-de-paginas.md` (Referência): as páginas do PDF sem o
   anexo de código, da análise, do anexo e do PDF com o anexo, com a
   conta e a data; o bloco "Resumo" que o chat mostra ao tratar do
