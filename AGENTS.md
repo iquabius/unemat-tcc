@@ -85,19 +85,11 @@ As tarefas vivem no [Beads](https://github.com/gastownhall/beads) (`bd`
 - Orientações: quinzenais, a data muda quando a reunião é remarcada. O
   rótulo `orientacao` marca sempre as tarefas da **próxima** reunião (no
   painel, filtre por ele).
-  - Sempre há uma pauta aberta, a da próxima reunião: "Pauta da
-    orientação de AAAA-MM-DD", com prazo na data e o rótulo. Pontos novos
-    entram nas notas dela, com a decisão pedida, a proposta e a fonte.
-  - Reunião remarcada: atualize a data no título e no prazo da pauta e no
-    prazo das tarefas com o rótulo.
-  - Depois da reunião:
-    - cada decisão sai da pauta para um ADR, uma tarefa ou o texto;
-    - a pauta fecha dizendo o que foi decidido e para onde foi;
-    - as tarefas com o rótulo que ficaram abertas perdem o rótulo e
-      voltam ao prazo do épico, a não ser que o autor as passe para a
-      próxima reunião;
-    - nasce a pauta da próxima, com a data duas semanas depois, a não ser
-      que o autor diga outra.
+  Sempre há uma pauta aberta, a da próxima reunião: "Pauta da
+  orientação de AAAA-MM-DD", com prazo na data e o rótulo. Pontos novos
+  entram nas notas dela, com a decisão pedida, a proposta e a fonte; o
+  que fazer quando a reunião é remarcada e depois dela está em `docs/processo/tarefas-no-beads.md`, seção "A
+  pauta de cada orientação".
 - Prioridade: `1` alta, `2` normal, `3` baixa. `0` e `4` não se usam.
 - Status: `open`, `in_progress`, `closed`, e `deferred` para o que fica
   para depois (o Backlog do Scotty). Tarefa que espera outra não muda de

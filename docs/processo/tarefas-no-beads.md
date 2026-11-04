@@ -1,7 +1,8 @@
 # Beads e Dolt: onde as tarefas ficam e como recuperá-las
 
 Referência. O que o `AGENTS.md` não diz e só faz falta quando algo quebra:
-onde estão os dados, a sincronização com o GitHub e a recuperação. Tudo
+onde estão os dados, a sincronização com o GitHub e a recuperação; e a
+rotina da pauta de cada orientação. Fora a rotina, tudo
 vale para o `bd` 1.3.0 (commit f45b249, 2026-09-15), que embute o Dolt
 2.2.0; conferido no código e no binário em 2026-09-27 e 2026-09-28. A
 decisão está no ADR 0015.
@@ -85,3 +86,16 @@ backup local.
   ou, em último caso, no `issues.jsonl` (sem histórico nem eventos).
 - Importar de novo um JSONL: `bd import <arquivo>` mantém ids e datas;
   toda linha precisa de `priority`, porque a ausência vira 0.
+
+## A pauta de cada orientação
+
+- Reunião remarcada: atualize a data no título e no prazo da pauta e no
+  prazo das tarefas com o rótulo.
+- Depois da reunião:
+  - cada decisão sai da pauta para um ADR, uma tarefa ou o texto;
+  - a pauta fecha dizendo o que foi decidido e para onde foi;
+  - as tarefas com o rótulo que ficaram abertas perdem o rótulo e
+    voltam ao prazo do épico, a não ser que o autor as passe para a
+    próxima reunião;
+  - nasce a pauta da próxima, com a data duas semanas depois, a não ser
+    que o autor diga outra.
