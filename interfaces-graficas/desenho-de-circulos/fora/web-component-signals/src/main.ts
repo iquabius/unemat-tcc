@@ -182,7 +182,8 @@ class AreaDeDesenho extends HTMLElement {
       setSituacao(MENSAGENS.refeito);
     };
 
-    // Nenhum tratador escreve na tela: isso fica com os efeitos.
+    // Nenhum tratador escreve na tela o que acompanha o estado: isso fica com
+    // os efeitos. Abrir e fechar o menu e o diálogo fica nos tratadores.
     this.canvas.addEventListener("pointermove", (e) =>
       setPonteiro(pontoNoCanvas(e)),
     );

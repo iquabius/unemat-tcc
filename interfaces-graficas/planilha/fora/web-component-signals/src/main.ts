@@ -92,7 +92,8 @@ class OrcamentoDoMes extends HTMLElement {
       setRascunho(formula());
     };
 
-    // Nenhum tratador escreve na tela: isso fica com os efeitos.
+    // Nenhum tratador escreve na tela o que acompanha o estado: isso fica com
+    // os efeitos.
     this.campo.addEventListener("input", () => setRascunho(this.campo.value));
     this.campo.addEventListener("keydown", (evento) => {
       if (evento.key === "Enter") celulas[selecionada()].alterar(rascunho());

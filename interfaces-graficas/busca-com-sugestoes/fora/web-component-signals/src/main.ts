@@ -76,7 +76,8 @@ class BuscaDeDestino extends HTMLElement {
       setEscolha(rotulo(cidade));
     };
 
-    // Nenhum tratador escreve na tela: isso fica com os efeitos.
+    // Nenhum tratador escreve na tela o que acompanha o estado: isso fica com
+    // os efeitos.
     this.campo.addEventListener("input", () => {
       setTexto(this.campo.value);
       buscar(this.campo.value.trim());
