@@ -38,12 +38,11 @@ destaque gradual dos títulos (também no regimento, Anexo II, XI), a
 numeração corrida das ilustrações e o orientador no bloco da natureza,
 onde o Anexo II diz "centralizado" sem dizer em relação a quê.
 
-Contra o regimento, por escolha do autor, o vão entre o título e o
-subtítulo mede 0,6 cm na capa e nas folhas de rosto e de aprovação, e
-não o 1 cm que o Anexo II, II, pede na folha de rosto. Também por
-escolha do autor, o título sai em 14 pt e o subtítulo em 13, e não nos
-12 pt do Anexo II, item 3, que o manual da UFV de 2025 também recomenda
-para a capa.
+Contra o regimento, por escolha do autor, o título sai em 14 pt e o
+subtítulo em 13, e não nos 12 pt do Anexo II, item 3, que o manual da
+UFV de 2025 também recomenda para a capa. O vão de 1 cm entre os dois,
+que o Anexo II, II, pede na folha de rosto, vale também na capa e na
+folha de aprovação.
 
 Em vez de: seguir os modelos onde divergem, com INTRODUÇÃO e
 CONSIDERAÇÕES FINAIS sem número, "CAPÍTULO I" sobre "1 TÍTULO", citação
@@ -62,7 +61,7 @@ leitura do Art. 25, I, que a banca ou o colegiado pode não aceitar; o
 regimento é adotado sem confirmação, nas fontes examinadas, de que vale
 depois da 047/2025, embora seu Art. 47 diga obedecer à Resolução
 030/2012, e um regulamento novo do curso reabre esta decisão; a banca
-pode estranhar o PDF e cobrar o vão e os tamanhos do título; as remissões
+pode estranhar o PDF e cobrar os tamanhos do título; as remissões
 passam de "o capítulo N" a "a seção N"; a ficha catalográfica (NBR 14724:2024,
 4.2.1.1.2) depende da biblioteca, pergunta em aberto (tcc-xyb).
 
