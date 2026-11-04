@@ -29,7 +29,7 @@
                            ;; se completa à mão.
                            (bibtex-completion-notes-template-multiple-files
                             . "#+title: ${=key=}: \n#+startup: overview\n\n")
-                           (my/org-ref-glossary-files . ("../latex/siglas.tex"))
+                           (my/org-ref-glossary-files . ("../latex/siglas.tex" "../latex/glossario.tex"))
                            ;; Os capítulos na ordem do latex/tcc.tex, o
                            ;; tcc.tex e os apêndices: o rótulo de cada título
                            ;; sai do título (sec:delineamento), único no
