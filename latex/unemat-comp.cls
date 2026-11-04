@@ -464,7 +464,7 @@
   \vskip\baselineskip}
 
 % Destaque do regimento (Anexo II, XI) e do modelo
-% Monografia_final_EXEMPLO.docx: secundária em negrito; da terciária em
+% modelo-tcc2-unemat-monografia-exemplo.docx: secundária em negrito; da terciária em
 % diante, negrito e itálico. Numeradas até a quinária, todas no sumário (NBR 6024 e 6027).
 \usepackage{titlesec}
 \setcounter{secnumdepth}{4}

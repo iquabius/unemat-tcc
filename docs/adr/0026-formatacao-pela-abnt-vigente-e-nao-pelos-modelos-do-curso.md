@@ -1,8 +1,8 @@
 # 0026. A formatação pela ABNT vigente, e não pelos modelos do curso
 
 2026-10-05. O autor, que formata o trabalho para a banca, tem do curso
-dois modelos de TCC II (`Modelo_Estrutura_TCCII.doc` e
-`Monografia_final_EXEMPLO.docx`, em `acervo/normas/brasil/unemat/`) que
+dois modelos de TCC II (`modelo-tcc2-unemat-estrutura.doc` e
+`modelo-tcc2-unemat-monografia-exemplo.docx`, em `acervo/normas/brasil/unemat/`) que
 divergem das normas ABNT listadas na página da disciplina, enquanto a
 Resolução 030/2012-CONEPE, Art. 27, I, pede "na sua estrutura formal,
 os critérios técnicos estabelecidos na ABNT [...] vigente".
@@ -42,4 +42,4 @@ II, Arts. 26 e 27, IV, e Anexo II, em
 `acervo/normas/brasil/unemat/instrucoes-normativas/`; NBR 14724:2024,
 4.2.2, pelo guia da UVA, p. 2
 (`acervo/normas/brasil/unemat/abnt/nbr14724-2024-uva-trabalhos-academicos.pdf`); `w:pgMar` e
-`w:header` da `Monografia_final_EXEMPLO.docx`.
+`w:header` da `modelo-tcc2-unemat-monografia-exemplo.docx`.
