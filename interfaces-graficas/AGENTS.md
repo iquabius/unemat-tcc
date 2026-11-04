@@ -36,9 +36,9 @@ implementação exige conferir as capturas antes de dar o trabalho por pronto
 ou commitar. Isso inclui o código de
 `interfaces-graficas/<interface>/<grupo>/<tecnologia>/`, o
 `estilo.css`, o `dominio.ts` e o `cenas.mts` de cada interface, o
-`interfaces-graficas/capturar.mts`, o
-`interfaces-graficas/implementacoes-web.mts`, que lista, constrói e serve
-as implementações, e as dependências (`package.json` e
+`interfaces-graficas/capturar.mts`, o `interfaces-graficas/fonts.conf`,
+o `interfaces-graficas/implementacoes-web.mts`, que lista, constrói e
+serve as implementações, e as dependências (`package.json` e
 `package-lock.json`).
 
 1. Rode, de `interfaces-graficas/`, onde está o `package.json` dos
@@ -529,6 +529,13 @@ conferidas.
 - Node pelo asdf, na versão do `.tool-versions` da raiz. Se `node` não
   estiver no `PATH`, use `~/.asdf/shims`.
 - Na primeira vez, `npx playwright install chromium-headless-shell`.
+- As capturas pedem a DejaVu Sans e a DejaVu Sans Mono instaladas: o
+  `capturar.mts` aponta ao Chromium o `interfaces-graficas/fonts.conf`,
+  que troca por elas os nomes genéricos do `estilo.css`, e a imagem sai
+  igual no distrobox e no host sem variável de ambiente (medido em
+  2026-11-04). Sem elas, a conferência acusa as imagens com texto, com o
+  código intacto. A fonte que um `estilo.css` novo pedir por nome genérico
+  entra nesse arquivo.
 
 ## Autorais e o que sai da análise
 

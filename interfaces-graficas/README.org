@@ -92,8 +92,9 @@ de tarefas e o conversor de moedas) saiu também do repositório em
   [[file:AGENTS.md][interfaces-graficas/AGENTS.md]] (o =CLAUDE.md= ao lado
   é um /symlink/ para ele).
 
-  As imagens dependem das fontes instaladas: geradas noutra máquina,
-  podem mudar sem que o código tenha mudado.
+  As fontes das imagens vêm do =fonts.conf= desta pasta, que o script
+  aponta ao Chromium: a máquina precisa ter a DejaVu Sans e a DejaVu Sans
+  Mono instaladas, e o resto da configuração de fontes é a do sistema.
 
 * Teste de conformidade
 
