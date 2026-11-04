@@ -96,6 +96,7 @@
 \def\larguradotitulo#1{\def\@larguradotitulo{#1}} \larguradotitulo{\textwidth}
 \def\tamanhodotitulo#1#2{\def\@tamanhodotitulo{\fontsize{#1}{#2}\selectfont}}
 \def\@tamanhodotitulo{}
+\def\vaodosubtitulo#1{\def\@vaodosubtitulo{#1}}  \vaodosubtitulo{1cm}
 \def\autor#1{\def\@autor{#1}}                   \autor{}
 \def\autorR#1{\def\@autorR{#1}}                 \autorR{}
 \def\orientador#1{\def\@orientador{#1}}         \orientador{}
@@ -610,6 +611,16 @@
 \newcommand{\textoT}[1]{\begin{center}\@tamanhodotitulo%
  \leftskip=\dimexpr(\textwidth-\@larguradotitulo)/2\relax plus 1fil%
  \rightskip=\leftskip#1\end{center}}
+% Título e subtítulo da capa, da folha de rosto e da folha de aprovação, em um
+% lugar só: o tamanho e a largura do título e o vão vêm do documento
+% (\tamanhodotitulo, \larguradotitulo e \vaodosubtitulo). O \addvspace toma o
+% lugar do espaço do center, e o \nointerlineskip tira a entrelinha que o TeX
+% somaria a ele, para o vão ser o branco pedido.
+\newcommand{\@blocodotitulo}{%
+ \textoT{\textbf{\MakeUppercase{\@titulo}}}%
+ \ifthenelse{\equal{\@subtitulo}{}}{}{%
+  \addvspace{\@vaodosubtitulo}%
+  \textoC{1}{\nointerlineskip\textbf{\MakeUppercase{\@subtitulo}}}}}
 \newcommand{\textoF}[1]{\begin{minipage}[top]{12.0cm}#1\end{minipage}}
 \newcommand{\textoD}[1]{\margem{\begin{flushright}#1\end{flushright}}}
 \newcommand{\margemD}[1]{\hspace{3.5cm}\begin{minipage}[top]{10cm}#1\end{minipage}}
@@ -660,9 +671,7 @@
   \vspace*{\stretch{3}}%
   \textoC{1}{\MakeUppercase{\@autor}}%
   \vspace*{\stretch{4}}%
-  \textoT{\textbf{\MakeUppercase{\@titulo}}}%
-  \ifthenelse{\equal{\@subtitulo}{}}{}{%
-   \textoC{1}{\textbf{\MakeUppercase{\@subtitulo}}}}%
+  \@blocodotitulo%
   \vspace*{\stretch{9}}%
   \textoC{1}{\MakeUppercase{\@cidade} \\ \@ano}%
  \end{titlepage}%
@@ -706,13 +715,7 @@
  \singlespacing%
  \textoC{1}{\textbf{\MakeUppercase{\@autor}}}%
  \vspace*{\stretch{3}}%
- \textoT{\textbf{\MakeUppercase{\@titulo}}}%
- \ifthenelse{\equal{\@subtitulo}{}}{}{%
-  % 1 cm de branco entre o título e o subtítulo: o \addvspace toma o lugar
-  % do espaço do center, e o \nointerlineskip tira a entrelinha que o TeX
-  % somaria a ele.
-  \addvspace{1cm}%
-  \textoC{1}{\nointerlineskip\textbf{\MakeUppercase{\@subtitulo}}}}%
+ \@blocodotitulo%
  \vspace*{\stretch{3}}%
  \@natureza{%
   \par\bigskip
@@ -754,9 +757,7 @@
  \singlespacing%
  \textoC{1}{\textbf{\MakeUppercase{\@autor}}}%
  \vspace*{\stretch{1}}%
- \textoT{\textbf{\MakeUppercase{\@titulo}}}%
- \ifthenelse{\equal{\@subtitulo}{}}{}{%
-  \textoC{1}{\textbf{\MakeUppercase{\@subtitulo}}}}%
+ \@blocodotitulo%
  \vspace*{\stretch{1}}%
  \@natureza{}%
  \vspace*{\stretch{1}}%
