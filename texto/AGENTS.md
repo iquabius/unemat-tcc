@@ -117,6 +117,9 @@ tira ou enfraquece um elo se pergunta antes.
   fora do texto. Na revisão, conferir no PDF onde a definição caiu: a
   primeira sigla da seção pode estar numa frase que não foi escrita para
   definir.
+- A citação de uma definição de `latex/glossario.tex` entra em
+  `texto/fontes/<chave>.org`, como a de um parágrafo, com o link
+  `file:../../latex/glossario.tex::newglossaryentry{notacao}`.
 - Notas para o orientador (todonotes) ficam no `.org`, senão somem na
   próxima exportação, num comando do `latex/tcc.tex` por função:
   `\notamudou` (azul), o que mudou desde o projeto de 2017;

@@ -40,8 +40,7 @@ mais usados têm listas longas de páginas; a forma que a entrada não imprime
 fica sem marca; o termo escrito sem link fica fora das páginas, e nada avisa; o
 link de busca de `texto/fontes/<chave>.org` para um parágrafo que abre com um
 termo leva a marca com os colchetes escapados; os apêndices ficam sem marca e
-sem páginas; `bin/conferir-fontes.py` só aceita busca num capítulo, e as
-citações de `latex/glossario.tex` ficam fora da matriz.
+sem páginas; as citações de `latex/glossario.tex` ficam fora da matriz.
 
 Fontes: NBR 14724:2024, 4.2.3.2, pelo corpo da tarefa tcc-14bn; ADRs 0023, 0026
 e 0027.
