@@ -151,6 +151,21 @@ que fica sem controle (`docs/delineamento.md`).
 _Avoid_: desenho (confunde-se com o desenho da tela); projeto (o projeto de
 pesquisa é o documento de 2017)
 
+**Coordenação**:
+A relação que o código de uma interface gráfica estabelece entre os
+eventos, o estado e a tela, tema do trabalho, dividida em dois eixos, a
+combinação de eventos e o gerenciamento de estado. Nas fontes de
+interface gráfica, coordenar cobre os eventos (Meijer, 2012, p. 67;
+Bainomugisha et al., 2013, p. 52:2) e os efeitos sobre o estado (Edwards,
+2009, p. 925); juntar os dois e dividi-los em dois eixos é do trabalho. A
+montagem da tela fica fora dela:
+a análise aponta se uma diferença está na coordenação, na montagem da
+tela ou na ligação entre as duas.
+_Avoid_: coordenação para a montagem da tela; coordenação de eventos
+(coordenar cobre também o estado, Edwards, 2009); orquestração para a
+coordenação (a orquestração é um eixo do modelo de programação);
+tratamento de eventos como eixo (é o vocabulário do imperativo)
+
 **Exigência de coordenação**:
 O que uma interface exige do modelo de programação, em dois eixos, a
 combinação de eventos e o gerenciamento de estado: evento → estado →
