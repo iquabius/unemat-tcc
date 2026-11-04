@@ -1,5 +1,6 @@
 #+PROPERTY: header-args:js  :exports code
 #+EXPORT_FILE_NAME: ../latex/capitulos/modelos
+#+SETUPFILE: perguntas.setup
 
 # Revisão de Literatura --------------------------------------------------------
 
@@ -628,8 +629,9 @@ fromEvent(botao, "click")
   Nas três aplicações interativas entre os dez programas, porém, a diferença não foi
   significativa nem nos acertos nem no tempo
   [[cite:salvaneschi2017][p. 1128 e 1133]].
-  Nenhum desses trabalhos compara, sobre as mesmas interfaces e em
-  tecnologias web, modelos de programação que vão do imperativo ao
-  declarativo nos dois eixos.
+
+  Nenhum dos trabalhos desta seção junta as três condições em que este
+  trabalho responde à {{{p1}}}: as mesmas interfaces, as tecnologias web e
+  os dois eixos, do imperativo ao declarativo.
 
 
