@@ -9,8 +9,10 @@ import io
 import json
 import re
 import tempfile
+import time
 import unittest
 from pathlib import Path
+from unittest import mock
 
 SCRIPT = Path(__file__).with_name("lembrete-do-chat.py")
 spec = importlib.util.spec_from_file_location("lembrete_do_chat", SCRIPT)
@@ -124,10 +126,68 @@ class Lembrete(unittest.TestCase):
     def test_sem_o_resumo_curto_nem_o_bloco_nem_a_frase_dele(self):
         nota = NOTA.replace("**Resumo curto:**", "**Resumo antigo:**")
         (self.raiz / ldc.NOTA).write_text(nota, encoding="utf-8")
-        _, saida = self.rodar()
+        _, saida = self.rodar(prompt="quantas páginas?")
         self.assertNotIn("curto", saida)
         self.assertEqual(saida.splitlines()[1 + len(ITENS)],
                          ldc.QUANDO + ldc.QUEM_REFAZ)
+
+    def test_sem_a_mencao_so_as_duas_regras(self):
+        codigo, saida = self.rodar(prompt="o quadro das DCs")
+        self.assertEqual(codigo, 0)
+        self.assertEqual(saida.splitlines(),
+                         [ldc.REGRA_DAS_PAGINAS, ldc.REGRA_DOS_ADRS])
+        self.assertIn(str(ldc.NOTA), ldc.REGRA_DAS_PAGINAS)
+
+    def test_a_mencao_das_paginas_vale_em_qualquer_caixa_e_sem_acento(self):
+        for prompt in ["quantas páginas?", "a pagina 42 da fonte", "PÁGINAS",
+                       "o delineamento muda?", "Delineamento",
+                       "na 2.ª rodada", "as rodadas", "Rodada de revisão",
+                       "o tamanho do texto", "tamanho do TCC",
+                       "o tamanho do PDF", "tamanho do capítulo",
+                       "tamanho deste capitulo", "o tamanho da análise",
+                       "tamanho\ndo texto", "tamanho de um capítulo",
+                       "tamanho de uma analise", "tamanho total do texto",
+                       "o tamanho do meu texto", "tamanho texto",
+                       "os tamanhos dos capítulos",
+                       "o tamanho total esperado para o texto",
+                       "os delineamentos", "tamanho dos textos",
+                       "tamanho dos PDFs", "tamanho dos TCCs"]:
+            self.assertIn(CABECALHO, self.rodar(prompt=prompt)[1], prompt)
+        for prompt in ["", "o texto da introdução", "o tamanho do botão",
+                       "tamanho de um botão", "o tamanho do botão. O texto.",
+                       "tamanhos", "corte do entorno", "paginação",
+                       "rodadinha",
+                       "delinear", "tamanho"]:
+            self.assertNotIn(CABECALHO, self.rodar(prompt=prompt)[1], prompt)
+
+    def test_prompt_que_nao_e_texto_conta_como_sem_mencao(self):
+        for valor in ["null", "42", '["páginas"]', '{"a": "ADR"}']:
+            codigo, saida = self.rodar(
+                entrada=io.StringIO('{"prompt": %s}' % valor))
+            self.assertEqual(codigo, 0, valor)
+            self.assertEqual(saida.splitlines(),
+                             [ldc.REGRA_DAS_PAGINAS, ldc.REGRA_DOS_ADRS], valor)
+
+    def test_json_fundo_demais_conta_como_entrada_vazia(self):
+        codigo, saida = self.rodar(entrada=io.StringIO("[" * 200000))
+        self.assertEqual(codigo, 0)
+        self.assertEqual(saida.splitlines(),
+                         [ldc.REGRA_DAS_PAGINAS, ldc.REGRA_DOS_ADRS])
+
+    def test_pasta_dos_adrs_que_nao_se_le_fica_a_regra(self):
+        with mock.patch.object(Path, "iterdir", side_effect=PermissionError):
+            codigo, saida = self.rodar(prompt="ADR")
+        self.assertEqual(codigo, 0)
+        self.assertEqual(saida.splitlines()[-1], ldc.REGRA_DOS_ADRS)
+
+    def test_tamanho_repetido_nao_passa_do_timeout_do_hook(self):
+        # Com o custo quadrático, 320 mil caracteres levam mais de um
+        # minuto; o .claude/settings.json dá 10 s ao hook.
+        inicio = time.monotonic()
+        self.assertIsNone(ldc.MENCAO_DE_PAGINAS.search("tamanho " * 40000))
+        self.assertLess(time.monotonic() - inicio, 5)
+        self.assertTrue(ldc.MENCAO_DE_PAGINAS.search(
+            "tamanho " * 3 + "do texto"))
 
     def test_lista_os_adrs_em_ordem_sem_o_que_nao_e_adr(self):
         _, saida = self.rodar(prompt="o que diz o ADR 0029?")
@@ -150,20 +210,27 @@ class Lembrete(unittest.TestCase):
         _, saida = self.rodar(entrada=io.StringIO('{"session_id": "s"}'))
         self.assertNotIn("Existem", saida)
 
-    def test_sem_a_nota_so_a_linha_dos_adrs(self):
+    def test_com_a_mencao_e_sem_a_nota_ficam_as_regras(self):
         (self.raiz / ldc.NOTA).unlink()
-        codigo, saida = self.rodar()
+        codigo, saida = self.rodar(prompt="quantas páginas?")
         self.assertEqual(codigo, 0)
-        self.assertEqual(len(saida.splitlines()), 1)
-        self.assertTrue(saida.startswith("ADR: "))
+        self.assertEqual(saida.splitlines(),
+                         [ldc.REGRA_DAS_PAGINAS, ldc.REGRA_DOS_ADRS])
 
-    def test_nota_sem_resumo_ou_com_resumo_vazio_so_a_linha_dos_adrs(self):
+    def test_com_a_mencao_e_a_nota_que_nao_e_utf8_ficam_as_regras(self):
+        (self.raiz / ldc.NOTA).write_bytes(b"**Resumo (2026-11-01):** \xff\n")
+        codigo, saida = self.rodar(prompt="quantas páginas?")
+        self.assertEqual(codigo, 0)
+        self.assertEqual(saida.splitlines(),
+                         [ldc.REGRA_DAS_PAGINAS, ldc.REGRA_DOS_ADRS])
+
+    def test_com_a_mencao_e_sem_resumo_ou_com_resumo_vazio_ficam_as_regras(self):
         for nota in ["# Nota\n\nSem resumo.\n",
                      "# Nota\n\n**Resumo (2026-11-01):**\n\n## Conta\n"]:
             (self.raiz / ldc.NOTA).write_text(nota, encoding="utf-8")
-            _, saida = self.rodar()
-            self.assertEqual(len(saida.splitlines()), 1, nota)
-            self.assertNotIn("Páginas", saida)
+            _, saida = self.rodar(prompt="quantas páginas?")
+            self.assertEqual(saida.splitlines(),
+                             [ldc.REGRA_DAS_PAGINAS, ldc.REGRA_DOS_ADRS], nota)
 
     def test_sem_a_pasta_dos_adrs_fica_a_regra(self):
         for p in (self.raiz / "docs/adr").iterdir():
@@ -183,28 +250,34 @@ class Lembrete(unittest.TestCase):
         _, saida = self.rodar(entrada=io.StringIO(
             '{"session_id": "s", "hook_event_name": "UserPromptSubmit", '
             '"prompt": "oi", "agent_id": null}'))
-        self.assertIn(CABECALHO, saida)
+        self.assertIn(ldc.REGRA_DAS_PAGINAS, saida)
         self.assertIn("ADR: cite", saida)
 
     def test_entrada_vazia_ou_que_nao_e_json_conta_como_a_principal(self):
         for texto in ["", "não é json", "[1, 2]"]:
             _, saida = self.rodar(entrada=io.StringIO(texto))
-            self.assertIn(CABECALHO, saida, repr(texto))
+            self.assertIn(ldc.REGRA_DAS_PAGINAS, saida, repr(texto))
 
     def test_no_repositorio_sai_curto(self):
         # O lembrete chega a toda mensagem do autor e não pode pesar no
-        # contexto; se o Resumo ou a lista dos ADRs crescer até aqui,
-        # encurte-os. Os tetos vêm da saída de 2026-10-25 (2.045
-        # caracteres sem a lista, 3.964 com os 33 ADRs de então) com uma
-        # folga curta, para o teste acusar o crescimento, e não absorvê-lo.
+        # contexto; se as regras, o Resumo ou a lista dos ADRs crescerem
+        # até aqui, encurte-os. Os tetos vêm da saída de 2026-11-04 (461
+        # caracteres sem menção, 1.483 com o Resumo, 2.061 com os 27 ADRs
+        # de então) com uma folga curta, para o teste acusar o
+        # crescimento, e não absorvê-lo.
         raiz = SCRIPT.resolve().parent.parent
+        _, saida = self.rodar(raiz=raiz, prompt="como vai?")
+        self.assertNotIn("Páginas (Resumo de ", saida)
+        self.assertNotIn("Existem", saida)
+        self.assertLess(len(saida), 500)
         _, saida = self.rodar(raiz=raiz, prompt="qual ADR decide isso?")
         self.assertIn("0023-texto-nao-aprovado-fica-na-arvore", saida)
-        self.assertIn("Páginas (Resumo de ", saida)
-        self.assertLess(len(saida), 4100)
+        self.assertNotIn("Páginas (Resumo de ", saida)
+        self.assertLess(len(saida), 2200)
         _, saida = self.rodar(raiz=raiz, prompt="e o tamanho do texto?")
+        self.assertIn("Páginas (Resumo de ", saida)
         self.assertNotIn("Existem", saida)
-        self.assertLess(len(saida), 2100)
+        self.assertLess(len(saida), 1600)
         # Nenhum item da nota chega quebrado em duas linhas.
         for linha in saida.splitlines():
             self.assertFalse(linha.startswith(" "), linha)

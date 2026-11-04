@@ -6,9 +6,11 @@ com os quatro números (decisão do autor em 2026-10-24): o total de
 páginas do PDF sem o anexo de código, as páginas só do texto da
 análise, as páginas do anexo com o código, se ele entrar, e o total
 com o anexo; mais o delineamento e as decisões em aberto. A conta se
-refaz quando o delineamento ou o texto muda, e os dois blocos abaixo
-vão para o chat pelo hook `bin/lembrete-do-chat.py`, na forma da seção
-"A forma do Resumo".
+refaz quando o delineamento ou o texto muda. Os dois blocos abaixo vão
+para o chat pelo hook `bin/lembrete-do-chat.py`, na forma da seção "A
+forma do Resumo", quando a mensagem do autor fala do assunto; quando é
+o agente que traz o assunto, ele os lê aqui (decisão do autor em
+2026-11-04).
 
 **Resumo (2026-10-31):**
 - PDF sem anexo: ≈ 222 páginas
