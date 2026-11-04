@@ -61,7 +61,7 @@
   |----------------------+--------------+-------|
   | Regimento de TCC do curso | capa, folha de rosto, folha de aprovação, margens, número da página e títulos (Anexo II), a ordem das partes (Art. 26) e a remissão à ABNT (Art. 25, I) | =unemat/instrucoes-normativas/regimento-tcc-computacao.pdf= |
   | Resolução 047/2025-CONEPE | diretrizes do TCC, em vigor a partir de 2026/2; revoga a 030/2012 e deixa os formatos ao curso (Arts. 5.º, 32 e 33) | =unemat/instrucoes-normativas/resolucao047-2025-conepe-tcc-diretrizes.pdf= |
-  | Resolução 030/2012-CONEPE | a anterior, revogada; o ADR 0026 se apoia nela | =unemat/instrucoes-normativas/resolucao030-2012-conepe-tcc-revogada.pdf= |
+  | Resolução 030/2012-CONEPE | a anterior, revogada; o ADR 0026 se apoiava nela e passou ao Art. 25, I, do regimento | =unemat/instrucoes-normativas/resolucao030-2012-conepe-tcc-revogada.pdf= |
   | Resolução 055/2015-CONEPE | altera o Art. 25 da 030/2012: entrega em PDF e encadernação | =unemat/instrucoes-normativas/resolucao055-2015-conepe-entrega-digital.pdf= |
   | Modelos de TCC II | margens, posição do número da página, destaque dos títulos e numeração das ilustrações | =unemat/modelo-tcc2-unemat-estrutura.doc=, =unemat/modelo-tcc2-unemat-monografia-exemplo.docx= |
 
