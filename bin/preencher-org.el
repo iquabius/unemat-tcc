@@ -149,16 +149,19 @@ Recusa se o arquivo mudou desde a leitura, e o que se escreveu nele fica."
         (delete-file temporario)))))
 
 (defun preencher-org-lote ()
-  "Lê de `command-line-args-left': [--check] ARQUIVO...
-Sai com 0, com 1 se --check achou arquivo por preencher, e com 2
+  "Lê de `command-line-args-left': [--check] [--base DIR] ARQUIVO...
+--base é o diretório em que o #+SETUPFILE se resolve, quando ARQUIVO é a cópia
+de outro lugar. Sai com 0, com 1 se --check achou arquivo por preencher, e com 2
 se uma trava recusou um arquivo, que fica como estava."
-  (let ((conferir nil) (saida 0))
-    (when (equal (car command-line-args-left) "--check")
-      (pop command-line-args-left)
-      (setq conferir t))
+  (let ((conferir nil) (base nil) (saida 0))
+    (while (member (car command-line-args-left) '("--check" "--base"))
+      (if (equal (pop command-line-args-left) "--check")
+          (setq conferir t)
+        (setq base (file-name-as-directory
+                    (expand-file-name (pop command-line-args-left))))))
     (dolist (arquivo command-line-args-left)
       (let* ((caminho (expand-file-name arquivo))
-             (default-directory (file-name-directory caminho)))
+             (default-directory (or base (file-name-directory caminho))))
         (condition-case err
             (let* ((antes (preencher-org--ler caminho))
                    (novo (preencher-org-formatar antes)))

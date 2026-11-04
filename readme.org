@@ -219,6 +219,7 @@
    #+begin_src fish
    bin/preencher-org.sh texto/intro.org           # escreve
    bin/preencher-org.sh --check texto/intro.org   # só confere
+   bin/preencher-org.sh --staged                  # confere o índice
    #+end_src
 
    Ele só aceita os capítulos da lista em =bin/preencher-org-capitulos.txt= e só
@@ -226,6 +227,16 @@
    não muda numa segunda passada; senão, o arquivo fica como estava, e ele sai
    com 2. O Claude o roda depois de editar um capítulo (=PostToolUse= em
    =.claude/settings.json=).
+
+   O pre-commit só confere, e o capítulo por preencher no índice recusa o commit,
+   com os comandos que resolvem: o do preenchimento e o da exportação, porque o
+   =.tex= muda com as quebras. Ele não reescreve, porque o commit grava o que foi
+   revisado. O hook fica na configuração local, uma vez por clone:
+
+   #+begin_src fish
+   git config hook.preencher-org.event pre-commit
+   git config hook.preencher-org.command '[ ! -x bin/preencher-org.sh ] || bin/preencher-org.sh --staged'
+   #+end_src
 
 ** Acompanhar o diff ao vivo
 

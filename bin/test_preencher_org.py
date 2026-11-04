@@ -259,5 +259,93 @@ class AposEdicao(Base):
         self.assertEqual(f.read_text(), RECUSADO)
 
 
+class Staged(Base):
+    def setUp(self):
+        super().setUp()
+        self.cap = self.arquivo(PRONTO)
+        self.git("add", ".")
+        self.git("commit", "-qm", "base")
+
+    def staged(self, env=None):
+        return self.sh("--staged", cwd=self.tmp, env=env or self.env)
+
+    def test_recusa_o_indice_e_da_o_comando(self):
+        self.cap.write_text(CURTO)
+        self.git("add", ".")
+        self.cap.write_text(PRONTO)
+        r = self.staged()
+        self.assertEqual(r.returncode, 1)
+        self.assertIn("por preencher: texto/intro.org", r.stderr)
+        self.assertIn("bin/preencher-org.sh texto/intro.org", r.stderr)
+        self.assertIn("bin/exportar-org.sh texto/intro.org", r.stderr)
+        self.assertIn("ponha nele o .org e o .tex", r.stderr)
+        self.assertEqual(self.cap.read_text(), PRONTO, "não escreve na árvore")
+
+    def test_trava_que_recusa_diz_o_que_fazer(self):
+        self.cap.write_text(RECUSADO)
+        self.git("add", ".")
+        r = self.staged()
+        self.assertEqual(r.returncode, 2)
+        self.assertIn("recusado: texto/intro.org", r.stderr)
+        self.assertIn("reescreva a frase", r.stderr)
+
+    def test_de_uma_subpasta(self):
+        self.cap.write_text(CURTO)
+        self.git("add", ".")
+        r = self.sh("--staged", cwd=self.tmp / "texto", env=self.env)
+        self.assertEqual(r.returncode, 1, r.stderr)
+
+    def test_arvore_por_preencher_nao_importa(self):
+        self.cap.write_text(PRONTO + "\n  Mais uma.\n")
+        self.git("add", ".")
+        self.cap.write_text(CURTO)
+        self.assertEqual(self.staged().returncode, 0)
+
+    def test_outro_arquivo_passa(self):
+        self.arquivo(CURTO, "texto/fontes/x.org")
+        self.git("add", ".")
+        self.assertEqual(self.staged().returncode, 0)
+
+    def test_indice_temporario_como_o_do_commit_por_caminho(self):
+        indice = self.tmp / ".git" / "outro-indice"
+        env = {**self.env, "GIT_INDEX_FILE": str(indice)}
+        self.git("read-tree", "HEAD", env=env)
+        blob = self.git("hash-object", "-w", "--stdin", input=CURTO).stdout.strip()
+        self.git("update-index", "--cacheinfo", f"100644,{blob},texto/intro.org", env=env)
+        self.assertEqual(self.staged(env=env).returncode, 1)
+        self.assertEqual(self.staged().returncode, 0)
+
+    def test_merge_passa(self):
+        self.cap.write_text(CURTO)
+        self.git("add", ".")
+        cabeca = self.git("rev-parse", "HEAD").stdout.strip()
+        (self.tmp / ".git" / "MERGE_HEAD").write_text(cabeca + "\n")
+        self.assertEqual(self.staged().returncode, 0)
+
+    @unittest.skipIf(shutil.which("emacs"), "o Emacs está neste PATH")
+    def test_host_sem_emacs_avisa_e_deixa_passar(self):
+        falso = self.tmp / "falso"
+        falso.mkdir()
+        exe = falso / "distrobox-host-exec"
+        exe.write_text("#!/bin/sh\nexit 127\n")
+        exe.chmod(0o755)
+        self.cap.write_text(CURTO)
+        self.git("add", ".")
+        env = {**self.env, "PATH": f"{falso}:{os.environ['PATH']}"}
+        r = self.staged(env=env)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertIn("sem Emacs", r.stderr)
+
+    def test_no_commit_de_verdade(self):
+        self.git("config", "hook.preencher.event", "pre-commit")
+        self.git("config", "hook.preencher.command", f"{SH} --staged")
+        self.cap.write_text(CURTO)
+        with self.assertRaises(subprocess.CalledProcessError) as caso:
+            self.git("commit", "-m", "por caminho", "--", "texto/intro.org")
+        self.assertIn("por preencher", caso.exception.stderr)
+        self.cap.write_text(PRONTO + "\n  Mais uma.\n")
+        self.git("commit", "-m", "por caminho", "--", "texto/intro.org")
+
+
 if __name__ == "__main__":
     unittest.main()
