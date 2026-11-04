@@ -29,6 +29,9 @@ class Escolha(unittest.TestCase):
     def test_bin_roda_a_unittest_de_bin(self):
         self.assertEqual(rotulos("bin/conferir-commit.py", "bin/tarefas"), ["unittest bin"])
 
+    def test_dir_locals_roda_a_unittest_de_bin(self):
+        self.assertEqual(rotulos(".dir-locals.el"), ["unittest bin"])
+
     def test_script_numa_pasta_com_testes_roda_a_unittest_dela(self):
         self.assertEqual(rotulos("docs/buscas/coleta.py"), ["unittest docs/buscas"])
 

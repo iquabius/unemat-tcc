@@ -33,6 +33,7 @@ O que muda escolhe o que roda:
 - o resto de interfaces-graficas/ (package.json, capturar.mts...): o teste
   de conformidade e as capturas de todas as interfaces, a especificação
   e a formatação;
+- .dir-locals.el: a unittest de bin/;
 - .config/revisao, .tool-versions, ou nenhuma base: tudo.
 
 Roda na worktree em que se marca. A que não tem
@@ -155,6 +156,8 @@ def escolher(arquivos, testes, guis, tudo=False):
         pasta_impl = a.split("/")[1] if a.startswith(f"{IMPL}/") and a.count("/") > 1 else None
         if a in TUDO:
             tudo = True
+        elif a == ".dir-locals.el":  # liga o formatador, testado em bin/
+            pastas.add("bin")
         elif a.startswith(f"{OPENSPEC}/"):
             spec = True
         elif pasta_impl == "autorais":
