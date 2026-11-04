@@ -121,7 +121,13 @@ async function procurarSumidas(
   }
 }
 
-const navegador = await chromium.launch();
+// As fontes vêm do fonts.conf daqui, para a imagem não depender da máquina.
+const navegador = await chromium.launch({
+  env: {
+    ...process.env,
+    FONTCONFIG_FILE: path.join(IMPLEMENTACOES, "fonts.conf"),
+  },
+});
 try {
   for (const [gui, tecnologia] of lista) {
     const versionadas = path.join(IMPLEMENTACOES, gui, "capturas");
