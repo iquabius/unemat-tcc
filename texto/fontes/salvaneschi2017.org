@@ -36,17 +36,20 @@
 - Conferido: 2026-11-01, no PDF, os 127 participantes, o quarto ano e a
   divisão ao acaso (seção 3); o resto, pela entrada da introdução.
 * [[file:../modelos.org::testaram uma afirmação repetida][modelos: testaram uma afirmação repetida]], p. 1128 e 1133 (as aplicações interativas)
-- Frase: “Nas três aplicações interativas, porém, a diferença não foi
-  significativa nem nos acertos nem no tempo (Salvaneschi et al., 2017,
-  p. 1128 e 1133).”
+- Frase: “As únicas tarefas sem diferença significativa nas duas medidas,
+  acertos e tempo, foram as das três aplicações interativas entre os dez
+  programas (Salvaneschi et al., 2017, p. 1128 e 1133).”
 - Trecho: o mesmo da entrada da introdução (“as aplicações interativas”,
   p. 1128 e 1133): “Interactive applications (applications 8-10)” (p. 1128)
   e, nas Tabelas 2 e 3 (p. 1133), as tarefas 8, 9 e 10 sem diferença
-  significativa nos acertos nem no tempo.
+  significativa nos acertos nem no tempo. Nos acertos, também as tarefas 1,
+  2 e 6 não têm diferença; no tempo, também a 5.
 - Lido em: =acervo/salvaneschi2017.pdf=, p. 4 e 9 do PDF (p. 1128 e 1133).
 - Observação: a ressalva já estava na introdução e faltava nos trabalhos
-  relacionados, que traziam só os números a favor da PR.
-- Conferido: 2026-11-03, pela entrada da introdução.
+  relacionados, que traziam só os números a favor da PR. Em 2026-11-03, o
+  “só” e as duas medidas ficaram nesta frase, e a da introdução, só com o
+  resultado, para as duas não se repetirem (decisão do autor).
+- Conferido: 2026-11-03, nas Tabelas 2 e 3.
 
 * [[file:../intro.org::No navegador, as sub-rotinas desse][intro: No navegador, as sub-rotinas desse]], p. 1125 (os /callbacks/ no /Observer Pattern/)
 - Frase: “Os /callbacks/, também chamados de /listeners/ ou /event
@@ -64,11 +67,12 @@
 - Conferido: 2026-10-30.
 * [[file:../intro.org::A \[\[gls:pr\]\] foi proposta como][intro: A PR foi proposta como]], p. 1128 e 1133 (as aplicações interativas)
 - Frase: “Nas três aplicações interativas do experimento, programas de
-  desktop em Scala, porém, e só nelas, a diferença não foi significativa
-  nem nos acertos nem no tempo (Salvaneschi et al., 2017, p. 1128 e
-  1133).” Em 2026-11-03, a frase ganhou “programas de desktop em Scala”,
-  para a lacuna retomar o lugar em que o experimento mediu (decisão do
-  autor). Em 2026-10-30, na segunda
+  desktop em Scala, porém, a diferença não foi significativa (Salvaneschi
+  et al., 2017, p. 1128 e 1133).” Em 2026-11-03, “e só nelas” e “nem nos
+  acertos nem no tempo” foram para a frase de modelos, para as duas não se
+  repetirem (decisão do autor). Também em 2026-11-03, a frase ganhou
+  “programas de desktop em Scala”, para a lacuna retomar o lugar em que o
+  experimento mediu (decisão do autor). Em 2026-10-30, na segunda
   passada da checagem adversarial, a frase ganhou “e só nelas” e as duas
   medidas, e a página dos números passou de 1132 a 1133: só nos acertos
   (Tabela 2), as tarefas 1, 2 e 6 também não têm diferença significativa

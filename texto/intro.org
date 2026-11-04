@@ -53,7 +53,7 @@ controlado, quem leu programas escritos
 com [[gls:pr]] os compreendeu melhor do que quem leu as versões dos mesmos
 programas com o /Observer Pattern/ [[cite:salvaneschi2017][p. 1125-1134]].
 Nas três aplicações interativas do experimento, programas de desktop em
-Scala, porém, e só nelas, a diferença não foi significativa nem nos acertos nem no tempo
+Scala, porém, a diferença não foi significativa
 [[cite:salvaneschi2017][p. 1128 e 1133]].
 
 As abstrações também têm custo: nos /frameworks/ de interface
