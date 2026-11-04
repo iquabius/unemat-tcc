@@ -111,7 +111,7 @@ commit que mexa numa especificação ou num teste de conformidade.
 
 ### Interface nova
 
-O Login, o Placar ao Vivo e outra que vier entram como *delta spec*,
+A interface nova entra como *delta spec*,
 como a mudança entre rodadas ("Mudança numa especificação", abaixo),
 para a especificação ser revisada antes do código:
 
