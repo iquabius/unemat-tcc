@@ -616,8 +616,12 @@
 
 %% Capa
 %% - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-% Fonte de 12 pt em toda a capa (regimento, Anexo II, item 3); só os itens
-% do Anexo II, I: instituição, autor, título, subtítulo, local e ano.
+% Fonte de 12 pt na capa (regimento, Anexo II, item 3), menos no cabeçalho, em
+% 10 pt, como no modelo de monografia do curso, para o texto não encostar nos
+% brasões; só os itens do Anexo II, I: instituição, autor, título, subtítulo,
+% local e ano.
+\newcommand{\@cabecalhodacapa}[1]{\textoC{1}{\fontsize{10}{12}\selectfont
+ \MakeUppercase{#1}}}
 \newcommand{\capa}{%
  \ifpdf
   \pdfbookmark[0]{Elementos Pré-Textuais}{pretexto}
@@ -645,14 +649,14 @@
    \begin{textblock}{5}(2.16,3.09)
      \noindent\includegraphics[height=2.05cm]{img/brasao/mt_cor.png}
    \end{textblock}
-  \textoC{1}{\MakeUppercase{\@universidade}}%
+  \@cabecalhodacapa{\@universidade}%
   \vspace*{\stretch{-0.8}}%
-  \textoC{1}{\MakeUppercase{Campus Universitário de \@cidade}}%
+  \@cabecalhodacapa{Campus Universitário de \@cidade}%
   \vspace*{\stretch{-0.8}}%
-  \textoC{1}{\MakeUppercase{\@unidade}}%
+  \@cabecalhodacapa{\@unidade}%
   \ifthenelse{\equal{\@departamento}{}}{}{%
    \vspace*{\stretch{-0.8}}%
-   \textoC{1}{\MakeUppercase{\@departamento}}}%
+   \@cabecalhodacapa{\@departamento}}%
   \vspace*{\stretch{3}}%
   \textoC{1}{\MakeUppercase{\@autor}}%
   \vspace*{\stretch{4}}%
