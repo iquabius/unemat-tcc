@@ -258,7 +258,7 @@ estiver lendo no celular, ou o arquivo inteiro quando ele pedir.
 O autor lê o código com o guia e dita a análise pelo Wispr Flow, por DC.
 
 - O ditado entra **letra por letra** no `texto/*.org` da análise, pela
-  porta fechada (`AGENTS.md`, "Texto"; `revisao-de-texto`, "Porta
+  porta fechada (`texto/AGENTS.md`; `revisao-de-texto`, "Porta
   fechada"): no checkout principal, na seção da DC, sem corrigir nada.
   Erro provável de transcrição (palavra trocada, termo técnico
   deformado, como "use state" por `useState`) vai numa linha à parte da

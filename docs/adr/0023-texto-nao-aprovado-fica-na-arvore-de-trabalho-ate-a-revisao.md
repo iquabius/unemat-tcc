@@ -29,7 +29,7 @@ corte, aplicada e revisada do mesmo modo e, desde 2026-10-07, sem meta
 de palavras. Antes de aplicar, pergunta-se só a decisão do autor
 (método, rótulo, recorte, critério), a correção que derruba uma
 conclusão e o movimento que tira ou enfraquece um elo. O procedimento
-está no `AGENTS.md`, seção "Texto", e na skill `revisao-de-texto`.
+está em `texto/AGENTS.md` e na skill `revisao-de-texto`.
 
 Em vez de: cada correção e cada movimento do corte no chat, uma decisão
 por mensagem (decisão de 2026-10-04); nada passa sem aprovo explícito,

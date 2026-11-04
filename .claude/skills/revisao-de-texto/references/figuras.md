@@ -8,7 +8,7 @@ depois da revisão de design das figuras do delineamento
 (`fig:cadeia-e-rodadas` e `fig:interfaces-por-rodada`, que saíram do
 texto); em 2026-11-01, a única figura em TikZ do texto é a
 `fig:grade-do-nucleo`, em `texto/intro.org`. A regra curta está no
-`AGENTS.md` ("Texto", item da figura em TikZ); aqui ficam as regras, o
+`texto/AGENTS.md` (item da figura em TikZ); aqui ficam as regras, o
 porquê e a medida de cada uma.
 
 ## As regras

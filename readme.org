@@ -35,7 +35,7 @@
   (ADR 0026). Da ABNT, o texto cita só a NBR ISO 9241-210, além da WCAG 2.2
   (=w3c2024=) e do HTML Standard (=whatwg2026=), que são de fora dela; as
   outras NBR regem a classe (=latex/unemat-comp.cls=), o =latex/tcc.tex= e as
-  regras do =AGENTS.md=. O projeto não tem o texto dessas NBR: cada uma se lê
+  regras de =texto/AGENTS.md=. O projeto não tem o texto dessas NBR: cada uma se lê
   por um guia de biblioteca universitária.
 
   As cópias ficam em =acervo/=, fora do git, e os caminhos abaixo partem de

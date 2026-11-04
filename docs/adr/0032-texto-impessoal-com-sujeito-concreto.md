@@ -18,7 +18,7 @@ a terceira pessoa no resumo. A ação vai para um sujeito concreto ("o
 trabalho compara", "o autor escreveu") ou para a passiva sintética
 ("comparam-se"), e não para nominalizações, que a escondem. "Tradução
 nossa", da NBR 10520:2023, continua. O tempo verbal vai ao orientador
-(`AGENTS.md`, seção "Texto").
+(`texto/AGENTS.md`).
 
 Em vez de: a primeira do plural, aceita em Computação; dá à ação um
 agente explícito e frases mais curtas, mas contraria o exemplo do

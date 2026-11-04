@@ -525,7 +525,7 @@
 % no texto (NBR 6027:2012): o título curto, que vai para o sumário, chega ao
 % \@chapter já em caixa alta; nos marcadores do PDF, como foi escrito.
 % Cada seção primária define de novo as siglas na primeira ocorrência
-% (\glsresetall), pela regra do AGENTS.md (ADR 0027).
+% (\glsresetall), pela regra de texto/AGENTS.md (ADR 0027).
 \def\@capitulo[#1]#2{\glsresetall
   \@chapter[\texorpdfstring{\MakeUppercase{#1}}{#1}]{#2}}
 

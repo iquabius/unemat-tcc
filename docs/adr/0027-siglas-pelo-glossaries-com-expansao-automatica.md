@@ -29,7 +29,7 @@ longa, as páginas em que a sigla aparece. Com o `hidelinks` da classe, o
 link não se vê; o leitor de PDF que mostra a prévia de um link interno
 (Evince, Zotero, Skim) mostra a linha da lista ao passar o mouse, como
 já fazia nas citações, que usam o mesmo tipo de link. As formas da
-definição e o que não se marca estão no `AGENTS.md`, seção "Texto".
+definição e o que não se marca estão em `texto/AGENTS.md`.
 
 Em vez de: `[[acrshort:x]]`, que só imprime a sigla, com as definições
 escritas à mão; a frase fica sob o controle de quem a escreve, mas a

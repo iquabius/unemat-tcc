@@ -7,7 +7,7 @@ o PDF antes da capa. Escolha do autor em 2026-10-09, depois de mapear e
 testar as formas abaixo na classe do TCC (pdflatex: a classe carrega
 `inputenc` e `pslatex`); a página passou para antes da capa, com a
 legenda das cores, em 2026-11-03 (be02ecc2). A regra curta está no
-`AGENTS.md` ("Texto"); aqui ficam o mapa, os testes e o que conferir no
+`texto/AGENTS.md`; aqui ficam o mapa, os testes e o que conferir no
 PDF.
 
 ## O esquema
@@ -71,7 +71,7 @@ mesma passada:
 - **Escrita** (skill `escrita-academica`): tópico no início e o novo no
   fim, na posição de ênfase (`references/principios-escrita.md`, Gopen e
   Swan); as marcas de texto gerado por IA (`references/marcas-de-ia.md`);
-  as preferências do `AGENTS.md`.
+  as preferências de `texto/AGENTS.md`.
 
 Ênfase, para o olho achar o núcleo da nota na margem:
 

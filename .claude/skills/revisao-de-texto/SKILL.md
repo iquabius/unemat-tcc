@@ -8,7 +8,7 @@ description: Passo a passo da escrita e da revisão do texto do TCC (texto/*.org
 Por que existe: ADR 0023. O texto não aprovado fica na
 árvore de trabalho do `texto/*.org` no checkout principal, e o HEAD é o
 texto aprovado. Nenhuma frase entra no commit sem a fonte lida e o aprovo do
-autor. As regras curtas estão no `AGENTS.md` (seção "Texto"), e o método
+autor. As regras curtas estão em `texto/AGENTS.md`, e o método
 de escrita, nos Modos 1, 3 e 4 da skill `escrita-academica`. Carregue a
 `escrita-academica` antes de começar.
 
@@ -143,8 +143,7 @@ sobra vai à passada por bloco. As técnicas e as fontes estão em
    - Duas fontes para a mesma afirmação: fica a mais forte. Ganha a
      publicada sobre a cinza, a com dado sobre a de opinião, a citada na
      lacuna sobre a de passagem. Na introdução, a cinza sai; nas outras
-     seções, fica a que compara, ilustra ou enquadra (`AGENTS.md`,
-     "Texto").
+     seções, fica a que compara, ilustra ou enquadra (`texto/AGENTS.md`).
    - O dado citado que nenhum elo usa sai. A frase que ilustra fica
      quando torna concreto um elo, como o problema ou um mecanismo, e sai
      quando só enfeita (ADR 0023).
@@ -197,7 +196,7 @@ sobra vai à passada por bloco. As técnicas e as fontes estão em
 6. **Conferir.** Meça de novo. Depois:
    - `auditar_bib.py`: a entrada que saiu do texto aparece como nunca
      citada; decida com o autor se sai do `refs.bib` ou se fica, com o
-     `peso` que passa a ter (`AGENTS.md`, seção "Texto");
+     `peso` que passa a ter (`texto/AGENTS.md`);
    - `bin/conferir-fontes.py --desde HEAD texto/<capítulo>.org`: a frase
      cortada deixa na matriz uma entrada sem citação, e o parágrafo
      cortado ou fundido, um link quebrado; ambos saem ou se corrigem na
@@ -336,7 +335,7 @@ perguntas, e então o autor dá o rótulo.
    de decalque: o decalque claro é correção mecânica do passo 6, a área
    cinzenta se pergunta antes, com as duas versões (passo 4), e o termo
    adotado fica. Confira as siglas contra a primeira definição no
-   capítulo e as preferências do autor (`AGENTS.md`, "Texto"). Em cada
+   capítulo e as preferências do autor (`texto/AGENTS.md`). Em cada
    interface ou exigência de coordenação que o trecho descreve, confira se
    o trecho diz o que ela dá ao usuário final ("para o usuário ...", o
    **ENTÃO** do cenário; `interfaces-graficas/AGENTS.md`, "Interface ou
@@ -347,7 +346,7 @@ perguntas, e então o autor dá o rótulo.
    0023). A resposta separa as duas classes:
    - **mecânicas**, que não mudam o que a frase afirma: página, ano,
      grafia de nome, chave, DOI ou link, sigla sem link, concordância,
-     crase, pontuação, preferência já registrada no `AGENTS.md`. Uma linha
+     crase, pontuação, preferência já registrada em `texto/AGENTS.md`. Uma linha
      cada: `arquivo:linha`, o que mudou e por quê;
    - **de sentido**, que mudam o que a frase afirma ou como afirma: verbo
      de força, ressalva, fonte trocada, frase reescrita, ordem. Para cada
@@ -364,7 +363,7 @@ perguntas, e então o autor dá o rótulo.
    Na dúvida entre as classes, a correção é de sentido. Uma decisão por
    mensagem só quando o autor escreve ou edita frases uma a uma, parágrafo
    por parágrafo, ou pede assim (Modo 3 da `escrita-academica`). Nota
-   para o orientador segue a forma e o leitor do `AGENTS.md` ("Texto"); o
+   para o orientador segue a forma e o leitor de `texto/AGENTS.md`; o
    comando de cada função, o realce, a lista de assuntos e o que conferir
    no PDF estão em `references/anotacoes.md`. Cada nota criada ou alterada
    passa pela lente do texto da `revisao-de-usabilidade` e pela de escrita da
@@ -396,7 +395,7 @@ perguntas, e então o autor dá o rótulo.
    de sentido. Desfaz o hunk que recusar (passo 1), e o agente tira da
    matriz a entrada da correção desfeita. Pedido de outra versão volta ao
    passo 6; correção dele que vale para o texto todo entra nas
-   preferências do `AGENTS.md`. Cada grupo espera o seu aprovo e sai no
+   preferências de `texto/AGENTS.md`. Cada grupo espera o seu aprovo e sai no
    seu commit ("Fechar e commitar").
 
 ## Fechar e commitar
@@ -461,7 +460,7 @@ tarefas não vão nos commits dos grupos: seguem no commit próprio do
 fim, com o comando da seção "Tarefas" do `AGENTS.md`.
 
 1. `refs.bib`, se ganhou entrada: o `peso` na primeira linha, proposto ao
-   autor (`AGENTS.md`, seção "Texto"); `%`, `#` e `&` escapados fora de
+   autor (`texto/AGENTS.md`); `%`, `#` e `&` escapados fora de
    `url` e `doi`, inclusive em `annotation`; confira com
    `python3 ~/.claude/skills/escrita-academica/scripts/auditar_bib.py texto/refs.bib texto/`.
 2. Matriz de fontes: `bin/conferir-fontes.py --desde HEAD` sai com zero.
