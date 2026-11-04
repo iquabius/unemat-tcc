@@ -25,8 +25,8 @@ texto, o do diff desde a tag anterior e o do mesmo diff só com o
 resumo, as páginas alteradas e a bibliografia, cortado pelo `qpdf`, que
 mantém os links. Até a banca aceitar, a capa diz "U Boneque" no lugar
 do ano, com a versão, o nome do marco e a data da tag (decisão de
-2026-10-05). A mensagem e os comandos estão no `AGENTS.md`, seção
-"Versões", e o corpo da release, no docstring do `bin/anotar-diff.py`.
+2026-10-05). A mensagem e os comandos estão em
+`docs/processo/versoes.md`, e o corpo da release, no docstring do `bin/anotar-diff.py`.
 
 Em vez de: uma tag por fase fechada (decisão de 2026-10-04); casaria
 com as fases do roteiro, mas os três marcos pedidos em 2026-10-24 e

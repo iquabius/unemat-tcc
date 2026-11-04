@@ -144,6 +144,7 @@ Em `docs/plataformas/`, as tecnologias, com a data de cada observação:
 
 Em `docs/processo/`, o projeto e as ferramentas:
 
+- `versoes.md` (Referência): a tag, a mensagem e os PDFs de uma versão;
 - `casos-raros-do-merge.md` (Referência): o conflito no merge, o ramo
   com commits a mais e a reescrita de mensagem no `master`;
 - `projeto-de-2017.md` (Referência): o projeto de 2017 e o que mudou;

@@ -515,7 +515,7 @@ fim, com o comando da seção "Tarefas" do `AGENTS.md`.
 Por que existe: a porta aberta confere a fonte só das frases do diff
 (ADR 0023). Afirmação antiga sem fonte, número errado, contradição entre
 seções e salto causal passam enquanto ninguém mexer na frase. Antes da
-tag de uma fase (ADR 0024; `AGENTS.md`, "Versões"), cada capítulo que a
+tag de uma fase (ADR 0024; `docs/processo/versoes.md`), cada capítulo que a
 fase mudou é lido inteiro por um crítico hostil de fatos e de lógica. O
 método, os vereditos, a escada de fontes, a instrução dos subagentes e o
 formato do relatório estão em `cartuchos-de-fatos/capitulo-academico.md`
