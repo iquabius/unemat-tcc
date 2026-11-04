@@ -1,6 +1,6 @@
 ---
 name: revisao-de-texto
-description: Passo a passo da escrita e da revisão do texto do TCC (texto/*.org) — porta fechada (o autor escreve no .org, pede edições pelo chat, sem checagem, ou responde a perguntas socráticas e escreve ele mesmo) e porta aberta (passada sobre o git diff contra HEAD, com a versão do autor no índice e as correções do agente por cima, fonte lida no PDF, matriz de fontes, métricas, aprovo, diff ao vivo no Evince, exportação, compilação e commit); antes, a passada de corte, que simplifica a leitura; antes de cada tag de fase, a checagem adversarial de fatos e de lógica do capítulo inteiro. Use sempre que for escrever, reescrever, editar ou corrigir uma frase de texto/*.org, inclusive a pedido do autor pelo chat ou pelo celular, revisar o que o autor escreveu, aplicar uma proposta de texto já discutida, acrescentar entrada ao refs.bib para citar no texto, cortar ou encurtar um bloco do texto, fechar uma fase com tag, ou quando o autor pedir para "revisar pelo processo", "me pergunte", "não reescreva por mim", "cortar", "checar os fatos", "mostrar no PDF" ou "abrir no Evince".
+description: Passo a passo da escrita e da revisão do texto do TCC (texto/*.org) — porta fechada (o autor escreve no .org, pede edições pelo chat, sem checagem, ou responde a perguntas socráticas e escreve ele mesmo) e porta aberta (passada sobre o git diff contra HEAD, com a versão do autor no índice e as correções do agente por cima, fonte lida no PDF, matriz de fontes, métricas, aprovo, diff ao vivo no Evince, exportação, compilação e commit); antes, a passada de corte, que simplifica a leitura; antes de cada tag de fase, a checagem adversarial de fatos e de lógica do capítulo inteiro. Use sempre que for escrever, reescrever, editar ou corrigir uma frase de texto/*.org, inclusive a pedido do autor pelo chat ou pelo celular, revisar o que o autor escreveu, aplicar uma proposta de texto já discutida, acrescentar entrada ao refs.bib para citar no texto, cortar ou encurtar um bloco do texto, fechar uma fase com tag, numa sabatina (grilling, /grill-with-docs) sobre o texto, ou quando o autor pedir para "revisar pelo processo", "me pergunte", "não reescreva por mim", "cortar", "checar os fatos", "mostrar no PDF" ou "abrir no Evince".
 ---
 
 # Passada de revisão de texto no TCC
@@ -86,6 +86,31 @@ adversarial.
 Exemplo de 2026-10-09: a decisão de método sobre replicação e porte, na
 introdução, saiu como lista resumida, sem a legenda e sem os parágrafos
 inteiros.
+
+### Sabatina pela `grilling`
+
+A `grilling` (de `mattpocock/skills`, aberta pelo `/grill-with-docs` ou
+chamada direto) pergunta a fronteira inteira numa rodada, cada pergunta
+com a resposta recomendada. Sobre o texto, a rodada tira de cada
+pergunta o parágrafo de que ela trata e pede ao autor várias decisões
+sem o contexto de nenhuma: em 2026-11-03, os achados da introdução
+saíram em cinco perguntas numa mensagem, e o autor preferiu uma por
+vez. Da `grilling` ficam a árvore das decisões, a ordem pelos
+pré-requisitos e o fim quando a fronteira esvazia; o formato é o desta
+seção:
+
+- A fronteira vira fila. Diga numa linha quantas decisões ela tem e em
+  que ordem, e mande uma por mensagem, numerada ("Introdução, 2/5"), no
+  formato acima, com a exceção do item 2. A resposta que muda a fila
+  abre a mensagem seguinte com a fila nova, numa linha.
+- A recomendação vai no lugar do item 5, depois das fontes, e não na
+  pergunta. No Modo 4 da `escrita-academica`, nenhuma recomendação.
+- O fato que a pergunta pede se busca antes de perguntar, pelo Codex
+  ("A skill do assunto rege a forma da pergunta", no
+  `~/.claude/CLAUDE.md`), e não por um subagente do Claude.
+- Só o autor abre a `grill-with-docs` (`disable-model-invocation`). O
+  agente que precisa da sabatina chama a `grilling` e a
+  `domain-modeling`, que é tudo o que ela faz.
 
 ## Passada de corte, antes da passada da frase
 
