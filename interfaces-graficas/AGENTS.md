@@ -254,14 +254,16 @@ A mudança não se porta para o código de `autorais/`, que é registro.
   mesmo esqueleto, os mesmos `querySelector` e `createElement`. Mudam a
   ligação do estado com a tela e a orquestração, escritas com o `solid-js`
   da versão do Solid (1.9), sem JSX:
-  - nenhum tratador escreve na tela: ele altera um *signal*
-    (`createSignal`), ou o *store* com `produce` onde o Solid da
+  - nenhum tratador escreve na tela o que acompanha o estado: ele altera
+    um *signal* (`createSignal`), ou o *store* com `produce` onde o Solid da
     interface guarda nele o estado, como a lista do Desenhador de
     Círculos; o derivado é um `createMemo` ou uma função, como no Solid
     da interface, e cada escrita na tela que acompanha o estado
     (`textContent`, `value`, `disabled`, `hidden`, atributo) fica num
     `createEffect`; o texto inicial que a montagem do Web Component já
-    escreve fica nela;
+    escreve fica nela, e o que só abre ou fecha um diálogo ou um *popover*
+    (`showModal`, `showPopover`), como no Desenhador de Círculos, fica no
+    tratador;
   - os derivados e os efeitos nascem num `createRoot` aberto no
     `connectedCallback`, que devolve o descarte para o
     `disconnectedCallback` chamar;
