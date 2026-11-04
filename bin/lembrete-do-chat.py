@@ -143,7 +143,7 @@ def bloco_das_paginas(raiz):
     """As linhas do bloco "Páginas", ou None sem a nota ou sem o Resumo."""
     try:
         texto = (raiz / NOTA).read_text(encoding="utf-8")
-    except OSError:
+    except (OSError, UnicodeError):
         return None
     achado = resumo(texto)
     if not achado:
@@ -159,11 +159,11 @@ def bloco_das_paginas(raiz):
 
 def adrs(raiz):
     """Os nomes dos arquivos de docs/adr/ sem o .md, em ordem."""
-    pasta = raiz / ADRS
-    if not pasta.is_dir():
+    try:
+        return sorted(p.stem for p in (raiz / ADRS).iterdir()
+                      if ARQUIVO_DE_ADR.match(p.name))
+    except OSError:
         return []
-    return sorted(p.stem for p in pasta.iterdir()
-                  if ARQUIVO_DE_ADR.match(p.name))
 
 
 def linha_dos_adrs(lista):
@@ -177,7 +177,7 @@ def dados_do_hook(entrada):
     """O JSON do hook, ou {} quando a entrada está vazia ou não é JSON."""
     try:
         dados = json.loads(entrada.read() or "{}")
-    except (ValueError, OSError):
+    except (ValueError, OSError, RecursionError):
         return {}
     return dados if isinstance(dados, dict) else {}
 
@@ -197,7 +197,9 @@ def main(argv=None, entrada=None, saida=sys.stdout):
     if dados.get("agent_id") or dados.get("agent_type"):
         return 0
     raiz = args.raiz or Path(__file__).resolve().parent.parent
-    prompt = dados.get("prompt") or ""
+    prompt = dados.get("prompt")
+    if not isinstance(prompt, str):
+        prompt = ""
     paginas = (bloco_das_paginas(raiz)
                if MENCAO_DE_PAGINAS.search(sem_acentos(prompt)) else None)
     print("\n".join(paginas or [REGRA_DAS_PAGINAS]), file=saida)

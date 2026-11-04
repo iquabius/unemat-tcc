@@ -12,6 +12,7 @@ import tempfile
 import time
 import unittest
 from pathlib import Path
+from unittest import mock
 
 SCRIPT = Path(__file__).with_name("lembrete-do-chat.py")
 spec = importlib.util.spec_from_file_location("lembrete_do_chat", SCRIPT)
@@ -159,6 +160,26 @@ class Lembrete(unittest.TestCase):
                        "delinear", "tamanho"]:
             self.assertNotIn(CABECALHO, self.rodar(prompt=prompt)[1], prompt)
 
+    def test_prompt_que_nao_e_texto_conta_como_sem_mencao(self):
+        for valor in ["null", "42", '["páginas"]', '{"a": "ADR"}']:
+            codigo, saida = self.rodar(
+                entrada=io.StringIO('{"prompt": %s}' % valor))
+            self.assertEqual(codigo, 0, valor)
+            self.assertEqual(saida.splitlines(),
+                             [ldc.REGRA_DAS_PAGINAS, ldc.REGRA_DOS_ADRS], valor)
+
+    def test_json_fundo_demais_conta_como_entrada_vazia(self):
+        codigo, saida = self.rodar(entrada=io.StringIO("[" * 200000))
+        self.assertEqual(codigo, 0)
+        self.assertEqual(saida.splitlines(),
+                         [ldc.REGRA_DAS_PAGINAS, ldc.REGRA_DOS_ADRS])
+
+    def test_pasta_dos_adrs_que_nao_se_le_fica_a_regra(self):
+        with mock.patch.object(Path, "iterdir", side_effect=PermissionError):
+            codigo, saida = self.rodar(prompt="ADR")
+        self.assertEqual(codigo, 0)
+        self.assertEqual(saida.splitlines()[-1], ldc.REGRA_DOS_ADRS)
+
     def test_tamanho_repetido_nao_passa_do_timeout_do_hook(self):
         # Com o custo quadrático, 320 mil caracteres levam mais de um
         # minuto; o .claude/settings.json dá 10 s ao hook.
@@ -191,6 +212,13 @@ class Lembrete(unittest.TestCase):
 
     def test_com_a_mencao_e_sem_a_nota_ficam_as_regras(self):
         (self.raiz / ldc.NOTA).unlink()
+        codigo, saida = self.rodar(prompt="quantas páginas?")
+        self.assertEqual(codigo, 0)
+        self.assertEqual(saida.splitlines(),
+                         [ldc.REGRA_DAS_PAGINAS, ldc.REGRA_DOS_ADRS])
+
+    def test_com_a_mencao_e_a_nota_que_nao_e_utf8_ficam_as_regras(self):
+        (self.raiz / ldc.NOTA).write_bytes(b"**Resumo (2026-11-01):** \xff\n")
         codigo, saida = self.rodar(prompt="quantas páginas?")
         self.assertEqual(codigo, 0)
         self.assertEqual(saida.splitlines(),
