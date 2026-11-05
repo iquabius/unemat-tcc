@@ -150,7 +150,7 @@ desempenho e o tempo de resposta da interface [[cite:khalili2026][p. 2250]].
    @@latex:\notamudou[inline]{No projeto, o objetivo geral era demonstrar e analisar conceitos declarativos de PF e PR, e o primeiro objetivo específico, demonstrar a programação declarativa com a PF, se cumpria com programas de processamento de listas. Esse primeiro objetivo vai para a seção \ref{chap:prog}, porque fundamentar conceitos não responde à pergunta, e \textbf{sai dos objetivos}. Os \enquote{programas concretos} em JavaScript passam a sete interfaces em TypeScript, e as DCs, que o projeto não listava, passam às 14 da lista completa.}@@
 
   A pesquisa, exploratória, é @@latex:\realce{@@uma avaliação
-  qualitativa@@latex:}\notapergunta[list,prepend,caption={\textbf{2. Classificação do método}}]{no projeto, estudo de casos múltiplos (Yin 2001). \textbf{Fica o rótulo novo?} O estudo de caso pede um fenômeno no seu contexto real (Runeson e Höst 2009), e aqui as interfaces se constroem para a comparação. A troca se explica no texto ou só no pedido à coordenação?}@@,
+  qualitativa@@latex:}\notapergunta[list,prepend,caption={\textbf{2. Classificação do método}}]{no projeto, estudo de casos múltiplos (Yin 2001). O estudo de caso pede um fenômeno no seu contexto real (Runeson e Höst 2009), e aqui as interfaces se constroem para a comparação. \textbf{Essa troca configura uma mudança de tema para a coordenação do curso?}}@@,
   pelas [[glspl:dc]], de implementações de um mesmo conjunto de interfaces, um
   [[gls:benchmark]] [[cite:kiss2014][p. 114]].
   Fora o Contador, as interfaces trazem [[glspl:exigencia]]: as de
