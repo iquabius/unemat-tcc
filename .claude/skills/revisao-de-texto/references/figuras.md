@@ -22,9 +22,10 @@ protótipo com o preâmbulo do trabalho (seção "O protótipo"); 1 cm =
    `grade` e, dentro dele, `celulas`, `tec`, `nucleo`, `entorno`, as
    larguras `largo`, `maislargo` e `estreito`, as setas `primeiras`,
    `terceira` e `doentorno`, `linha`, `divisa`, `cantoimp`, `cantodec`, os
-   rótulos dos eixos e a `amostra` da legenda; os comandos `\nagrade` e
-   `\nagradecom`; as cores `cornucleo`, `corcantoimp` e `corcantodec`. O
-   estilo `delineamento` (`imp`, `gra`, `rer`, `caixa`, `seta`, `ramo` e
+   rótulos dos eixos e a `amostra`, a `amostranucleo` e a `amostraentorno`
+   da legenda; os comandos `\nagrade`, `\nagradecom` e `\iconegrade`; as
+   cores `cornucleo`, `corfaixa`, `corentorno`, `corcantoimp` e
+   `corcantodec`. O estilo `delineamento` (`imp`, `gra`, `rer`, `caixa`, `seta`, `ramo` e
    `cadeia`), os comandos `\tecnologia`, `\imperativo`, `\granular` e
    `\rerender` e as cores dos três modelos (`corimperativo`,
    `corgranular` e `correrender`) continuam no preâmbulo, sem figura do
@@ -94,11 +95,12 @@ protótipo com o preâmbulo do trabalho (seção "O protótipo"); 1 cm =
    os rótulos mediam 23,4 pt (o ramo, duas linhas), 25,1 pt (o 1.º e o
    3.º passos, duas linhas) e 44,1 pt (o 2.º, quatro linhas), e os nomes
    dos passos caíam em alturas diferentes.
-9. **Tipos.** O nome da tecnologia em `\footnotesize` e negrito, o modelo
-   de programação em `\scriptsize` redondo, como o resto; nada menor que
-   `\scriptsize`. Sem itálico nem sem serifa para diferenciar as partes:
-   o itálico, no texto, marca termo estrangeiro, DC e rótulo, e o
-   *signals* do nome continua em itálico por ser termo estrangeiro. Por
+9. **Tipos.** O nome da tecnologia em `\footnotesize` e redondo, sem o
+   negrito, para a faixa dos logos caber na caixa (regra 13; decisão do
+   autor em 2026-11-05), o modelo de programação em `\scriptsize` redondo,
+   como o resto; nada menor que `\scriptsize`. Sem itálico nem sem serifa
+   para diferenciar as partes: o itálico, no texto, marca termo
+   estrangeiro, DC e rótulo, e o *signals* do nome continua em itálico por ser termo estrangeiro. Por
    quê: os cabeçalhos "L, WC, WS, S, R" da figura de cases.org estavam em
    `\tiny` (6 pt), e um itálico só de forma se confundiria com o itálico
    de sentido do texto.
@@ -163,6 +165,20 @@ protótipo com o preâmbulo do trabalho (seção "O protótipo"); 1 cm =
     figuras.
     O diff que não compila nem sem elas (o `.org` no meio de uma edição)
     sai com elas; sem o pdflatex, sai sem elas.
+13. **Logos numa faixa.** Na grade, cada caixa traz o logo da tecnologia
+    numa faixa à esquerda (decisão do autor em 2026-11-05). No núcleo, a
+    faixa é violeta sóbria, #403275 (`corfaixa`), a 1,33:1 do índigo,
+    encostada na borda da caixa e sem traço em volta; no entorno, só um
+    fio, à mesma distância da borda visível. A faixa tem 15,6 pt, o logo
+    tem 7,8 pt de altura e fica a 3 pt dos lados dela, e o texto começa
+    3 pt depois. O logo acompanha o nome e o modo: `\iconegrade` liga o texto da caixa ao
+    arquivo em `latex/img/grade/`, e a figura cita só o texto (regra 12).
+    O logo novo entra com a origem no `README.org` da pasta, e nenhum se
+    recolore: no núcleo, a variante oficial para fundo escuro, onde há.
+    Por quê: sobre o índigo, o preto do logo do Web Component (#010101)
+    fica a 1,44:1, nenhum fundo leva todas as cores desse logo a 3:1, e a
+    variante recolorida seria uma alteração nossa; na faixa, ele fica a
+    1,92:1.
 
 ## O protótipo
 
