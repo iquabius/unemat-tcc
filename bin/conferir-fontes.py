@@ -38,7 +38,7 @@ seguinte, o link busca pelo rótulo, sem a barra invertida
 (file:../../latex/glossario.tex::newglossaryentry{notacao}), e valem as
 citações do LaTeX (\\cite[p. N]{chave}, \\cites[p. N]{a}[p. M]{b},
 \\citeauthor{chave}, \\citeyear{chave} e os outros de PARTE_TEX,
-\\footcitetext{chave}),
+\\footcitetext{chave}, \\apud[p. N]{a}[p. M]{b}),
 fora dos comentários (o % que uma barra não escapa, até o fim da linha).
 
 A citação sem entrada se aponta, por padrão, só nos parágrafos que já têm
@@ -74,10 +74,11 @@ CITACAO = re.compile(
 CHAVE_ORG_REF_3 = re.compile(r"(?:^|(?<=[\s;]))&([\w-]+)")
 # As citações do LaTeX do glossário: o comando e os argumentos dele, cada um
 # com os opcionais antes das chaves. Só os comandos de várias fontes (\cites,
-# \footcitetexts) repetem o argumento: depois do \cite, o grupo seguinte é texto,
-# e eles aceitam antes os parênteses do texto da lista toda. O espaço e a quebra
-# de linha entre as partes não mudam o comando. O opcional pode trazer um ] entre
-# chaves.
+# \footcitetexts, \apud) repetem o argumento: depois do \cite, o grupo seguinte
+# é texto, e eles aceitam antes os parênteses do texto da lista toda. O espaço e
+# a quebra de linha entre as partes não mudam o comando. O opcional pode trazer
+# um ] entre chaves. O \textapud do estilo abnt fica de fora: leva duas chaves e
+# nada mais, e a lista de argumentos leria como chave o texto logo depois delas.
 OPCIONAIS_TEX = r"(?:\[(?:\{[^}]*\}|[^]{])*\]\s*)*"
 ARGUMENTO_TEX = OPCIONAIS_TEX + r"\{[^}]*\}"
 # Os comandos do biblatex e do estilo abnt que imprimem uma parte da referência
@@ -86,7 +87,7 @@ ARGUMENTO_TEX = OPCIONAIS_TEX + r"\{[^}]*\}"
 # dela passa sem aviso.
 PARTE_TEX = r"(?:author|lastname|title|year|yearorsh|date|url|field|name|list)"
 CITACAO_TEX = re.compile(
-    r"\\(?:(?:[A-Za-z]*[Cc]ites|[Ff]ootcitetexts)\*?\s*(?:\([^)]*\)\s*)*("
+    r"\\(?:(?:[A-Za-z]*[Cc]ites|[Ff]ootcitetexts|apud)\*?\s*(?:\([^)]*\)\s*)*("
     + ARGUMENTO_TEX + r"(?:\s*" + ARGUMENTO_TEX + r")*)"
     r"|(?:[Ff]ootcitetext|[A-Za-z]*[Cc]ite" + PARTE_TEX + r"?)\*?\s*("
     + ARGUMENTO_TEX + "))")

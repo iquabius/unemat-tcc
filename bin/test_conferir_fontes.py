@@ -345,9 +345,14 @@ class Glossario(unittest.TestCase):
                          ["a", "b"])
         self.assertEqual(self.citadas("\\Footcitetexts{a}{b}"), ["a", "b"])
 
+    def test_apud_le_todos_os_argumentos(self):
+        self.assertEqual(self.citadas("\\apud[p.~1]{a}[p.~2]{b}"), ["a", "b"])
+        self.assertEqual(self.citadas("\\apud(pre)(pos){a}"), ["a"])
+        self.assertEqual(self.citadas("\\apud{a}"), ["a"])
+
     def test_comando_que_nao_cita_fica_de_fora(self):
         for comando in ("AtEveryCitekey", "citereset", "citeauthors",
-                        "citeurldate", "footcitetextfoo"):
+                        "citeurldate", "footcitetextfoo", "apudfoo"):
             self.assertEqual(self.citadas("\\" + comando + "{a}"), [], comando)
 
     def test_capitulo_por_link_simbolico_usa_a_matriz_da_pasta_dele(self):
