@@ -338,9 +338,16 @@ class Glossario(unittest.TestCase):
         self.assertEqual(self.citadas("\\citeauthor{a,\n b} (\\citeyear[x]{c})"),
                          ["a", "b", "c"])
 
+    def test_footcitetext_le_um_argumento_so(self):
+        self.assertEqual(self.citadas("\\footcitetext[p.~1]{a}{outro}"), ["a"])
+        self.assertEqual(self.citadas("\\Footcitetext{a}{outro}"), ["a"])
+        self.assertEqual(self.citadas("\\footcitetexts(pre)[p.~1]{a}{b}"),
+                         ["a", "b"])
+        self.assertEqual(self.citadas("\\Footcitetexts{a}{b}"), ["a", "b"])
+
     def test_comando_que_nao_cita_fica_de_fora(self):
         for comando in ("AtEveryCitekey", "citereset", "citeauthors",
-                        "citeurldate"):
+                        "citeurldate", "footcitetextfoo"):
             self.assertEqual(self.citadas("\\" + comando + "{a}"), [], comando)
 
     def test_capitulo_por_link_simbolico_usa_a_matriz_da_pasta_dele(self):
