@@ -32,9 +32,9 @@ recusados quando:
   - linha do corpo com mais de 72 colunas, fora as sem espaço e as com
     URL;
   - sha, caminho com extensão, tarefa tcc-xxxx ou ADR NNNN citado que não
-    existe: o sha na história do HEAD ou do ramo principal (o ramo cita
-    um commit do ramo principal feito depois da base dele), ou, no parágrafo que
-    nomeia o .dotfiles-private, na história do HEAD dele, se ele está
+    existe: o sha na história do HEAD ou do ramo principal (o ramo da tarefa
+    cita um commit feito no ramo principal depois de sair dali), ou, no
+    parágrafo que nomeia o .dotfiles-private, na história do HEAD dele, se ele está
     nesta máquina (o commit de outro ramo se cita pelo assunto;
     o sha só de dígitos ou só de letras não se confere, para um número
     como 2026101 não contar); o caminho no índice, no HEAD ou no disco,
@@ -758,8 +758,8 @@ def paragrafos(texto):
 
 def na_historia(dir_, sha, *pontas):
     """Se o commit sha é ancestral de alguma das pontas (o HEAD, ou o ramo
-    principal: o ramo cita um commit do ramo principal feito depois da base
-    dele).
+    principal: o ramo da tarefa cita um commit feito no ramo principal depois
+    de sair dali).
     O commit reescrito por um rebase fica fora das duas, embora o objeto
     ainda resolva."""
     return any(git_saida(dir_, "merge-base", "--is-ancestor", sha, p) is not None

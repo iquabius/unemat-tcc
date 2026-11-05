@@ -225,7 +225,7 @@ class Mensagem(Base):
         principal = self.git("symbolic-ref", "--short", "HEAD")  # main ou master
         self.assertIn(f"história de HEAD nem do {principal}: {sha}",
                       self.com(f"Desde {sha} o relatório soma."))
-        # o ramo cita um commit do ramo principal feito depois da base dele
+        # o ramo da tarefa cita um commit feito no ramo principal depois de sair dali
         self.git("switch", "-q", "-c", "ramo")
         self.git("switch", "-q", principal)
         no_principal = self.commita("docs/m.md")
