@@ -74,17 +74,16 @@
 % caixas e das setas. Protótipo em tmp/prototipos/2026-10-31-grade-do-nucleo/.
 \usetikzlibrary{backgrounds}
 
-% Decisão do autor em 2026-10-31, entre oito variantes: a caixa do núcleo,
-% cheia, em roxo (#7B3FA8), com o texto branco a 6,7:1; o canto imperativo
-% no azul-escuro do brasão da UNEMAT (#2E215C) clareado 75% para o branco,
-% um azul-acinzentado, e o canto declarativo num pêssego claro. Cada um
-% numa família de cor: o núcleo se destaca nos dois cantos, e o par frio
-% em cima e quente embaixo diz a divisão. O texto preto a 12,8:1 e 17,6:1
-% nos cantos; em cinza, luminosidade L* 100 (célula sem tom), 81 (canto
-% imperativo) e 93 (canto declarativo).
-\definecolor{cornucleo}{HTML}{7B3FA8}
-\definecolor{corcantoimp}{HTML}{CBC8D6}
-\definecolor{corcantodec}{HTML}{FBE8D8}
+% Decisão do autor em 2026-11-05: a caixa do núcleo, cheia, no índigo vivo do
+% brasão da UNEMAT (#291770), com o texto branco a 14,5:1; o canto imperativo num
+% azul claro (#DDEBF7) e o declarativo num salmão (#F7BDB5). O núcleo se destaca
+% nos dois cantos, a 11,9:1 e 8,9:1, e o par frio em cima e quente embaixo diz a
+% divisão. O texto preto a 17,3:1 e 12,9:1 nos cantos; em cinza, luminosidade
+% L* 100 (célula sem tom), 92 (canto imperativo), 82 (canto declarativo) e 17
+% (núcleo).
+\definecolor{cornucleo}{HTML}{291770}
+\definecolor{corcantoimp}{HTML}{DDEBF7}
+\definecolor{corcantodec}{HTML}{F7BDB5}
 
 % O nome de uma tecnologia na grade, numa linha de altura fixa; com o
 % modo, \nagradecom põe o que a implementação acrescenta ("com RxJS") na
@@ -122,7 +121,9 @@
       densely dotted},
     % As células: as linhas da grade, a divisa entre o imperativo e o
     % declarativo em cada eixo, e os tons dos dois cantos.
-    linha/.style={draw=black!25, line width=0.4pt},
+    % A linha translúcida acompanha o fundo e fica com quase o mesmo contraste
+    % no branco e nos dois cantos (diferença de L* de 14,1, 12,7 e 11,1).
+    linha/.style={draw=cornucleo, draw opacity=0.18, line width=0.4pt},
     divisa/.style={draw=black!70, line width=0.8pt,
       dash pattern=on 3pt off 2pt},
     cantoimp/.style={fill=corcantoimp},
