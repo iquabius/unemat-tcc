@@ -36,6 +36,11 @@ Referência. Os quatro números.
   c/anexo 234
 - 3 rodadas, 3.ª em 4 vertentes
 
+**Resumo, detalhes:**
+- Delineamento: 3 rodadas, a 3.ª em 4
+  vertentes
+- Em aberto: o Lit
+
 ## Como se conta
 
 - **PDF de hoje:** 53 páginas.
@@ -54,14 +59,24 @@ CURTO = [
     "c/anexo 234",
     "- 3 rodadas, 3.ª em 4 vertentes",
 ]
+DETALHES = [
+    "- Delineamento: 3 rodadas, a 3.ª em 4 vertentes",
+    "- Em aberto: o Lit",
+]
 CABECALHO = ("Páginas (Resumo de 2026-10-24, "
              "docs/processo/estimativa-de-paginas.md):")
 CABECALHO_DO_CURTO = "Resumo curto, para a skill i-have-adhd ligada:"
 QUANDO_INTEIRO = (
     "Mostre o Resumo, um item por linha, ao tratar do delineamento, das "
     "rodadas da avaliação ou do tamanho do texto, e o curto quando a skill "
-    "i-have-adhd estiver ligada; quem refizer a conta troca os dois blocos "
-    "e a data da nota.")
+    "i-have-adhd estiver ligada; quem refizer a conta troca os blocos e a "
+    "data da nota.")
+QUANDO_COM_DETALHES = (
+    "Mostre o Resumo, um item por linha, ao tratar do delineamento, das "
+    "rodadas da avaliação ou do tamanho do texto, e o curto quando a skill "
+    "i-have-adhd estiver ligada; os detalhes, só quando a mensagem falar "
+    "deles, do delineamento, do entorno ou das rodadas da avaliação; quem "
+    "refizer a conta troca os blocos e a data da nota.")
 
 
 class Resumo(unittest.TestCase):
@@ -87,6 +102,10 @@ class Resumo(unittest.TestCase):
         self.assertEqual(ldc.resumo_curto(NOTA), CURTO)
         self.assertIsNone(ldc.resumo_curto("# Nota\n\nSem o curto.\n"))
         self.assertIsNone(ldc.resumo_curto("**Resumo curto:**\n\n## Conta\n"))
+
+    def test_resumo_detalhes(self):
+        self.assertEqual(ldc.resumo_detalhes(NOTA), DETALHES)
+        self.assertIsNone(ldc.resumo_detalhes("# Nota\n\nSem detalhes.\n"))
 
 
 class Lembrete(unittest.TestCase):
@@ -123,6 +142,41 @@ class Lembrete(unittest.TestCase):
         ])
         self.assertNotIn("Existem", saida)
 
+    def test_os_detalhes_vem_so_com_a_mencao_deles(self):
+        _, saida = self.rodar(prompt="o delineamento muda?")
+        self.assertEqual(saida.splitlines(), [
+            CABECALHO, *ITENS, ldc.CABECALHO_DOS_DETALHES, *DETALHES,
+            CABECALHO_DO_CURTO, *CURTO, QUANDO_COM_DETALHES,
+            ldc.REGRA_DOS_ADRS,
+        ])
+        for prompt in ["Delineamentos", "corte do entorno", "o Entorno",
+                       "as rodadas da avaliação", "rodada de avaliacao",
+                       "rodadas\nda avaliação",
+                       "os detalhes do Resumo", "detalhes das páginas",
+                       "detalhe da conta", "detalhes dessa conta",
+                       "detalhes das contas", "detalhes da estimativa",
+                       "Quantas páginas? Mostre os detalhes.",
+                       "Mostre o Resumo com detalhes.", "mais detalhes",
+                       "detalhes, por favor", "os detalhes",
+                       "detalhes de páginas", "mostre\nos  detalhes"]:
+            self.assertIn(DETALHES[0], self.rodar(prompt=prompt)[1], prompt)
+        for prompt in ["quantas páginas?", "na 2.ª rodada",
+                       "Rodada de revisão", "o tamanho do texto",
+                       "os detalhes da figura", "detalhes do commit",
+                       "detalhes\nda figura", "explique em detalhes",
+                       "em\ndetalhes", "em\tdetalhes", "em  detalhes",
+                       "um detalhe", "detalhar", "contorno", "entornar",
+                       "o corte", "o Solid"]:
+            self.assertNotIn(DETALHES[0], self.rodar(prompt=prompt)[1], prompt)
+
+    def test_sem_o_bloco_dos_detalhes_nem_o_cabecalho_nem_a_frase_dele(self):
+        nota = NOTA.replace("**Resumo, detalhes:**", "**Outro:**")
+        (self.raiz / ldc.NOTA).write_text(nota, encoding="utf-8")
+        _, saida = self.rodar(prompt="o delineamento muda?")
+        self.assertNotIn(ldc.CABECALHO_DOS_DETALHES, saida)
+        self.assertIn(QUANDO_INTEIRO, saida)
+        self.assertIn(CABECALHO, saida)
+
     def test_sem_o_resumo_curto_nem_o_bloco_nem_a_frase_dele(self):
         nota = NOTA.replace("**Resumo curto:**", "**Resumo antigo:**")
         (self.raiz / ldc.NOTA).write_text(nota, encoding="utf-8")
@@ -155,7 +209,7 @@ class Lembrete(unittest.TestCase):
             self.assertIn(CABECALHO, self.rodar(prompt=prompt)[1], prompt)
         for prompt in ["", "o texto da introdução", "o tamanho do botão",
                        "tamanho de um botão", "o tamanho do botão. O texto.",
-                       "tamanhos", "corte do entorno", "paginação",
+                       "tamanhos", "o corte do texto", "paginação",
                        "rodadinha",
                        "delinear", "tamanho"]:
             self.assertNotIn(CABECALHO, self.rodar(prompt=prompt)[1], prompt)
@@ -261,10 +315,10 @@ class Lembrete(unittest.TestCase):
     def test_no_repositorio_sai_curto(self):
         # O lembrete chega a toda mensagem do autor e não pode pesar no
         # contexto; se as regras, o Resumo ou a lista dos ADRs crescerem
-        # até aqui, encurte-os. Os tetos vêm da saída de 2026-11-04 (461
-        # caracteres sem menção, 1.483 com o Resumo, 2.061 com os 27 ADRs
-        # de então) com uma folga curta, para o teste acusar o
-        # crescimento, e não absorvê-lo.
+        # até aqui, encurte-os. Os tetos vêm da saída de 2026-11-04 (496
+        # caracteres sem menção, 797 com o Resumo, 1.547 com os detalhes,
+        # 2.156 com os ADRs de então) com uma folga curta, para o teste
+        # acusar o crescimento, e não absorvê-lo.
         raiz = SCRIPT.resolve().parent.parent
         _, saida = self.rodar(raiz=raiz, prompt="como vai?")
         self.assertNotIn("Páginas (Resumo de ", saida)
@@ -277,7 +331,11 @@ class Lembrete(unittest.TestCase):
         _, saida = self.rodar(raiz=raiz, prompt="e o tamanho do texto?")
         self.assertIn("Páginas (Resumo de ", saida)
         self.assertNotIn("Existem", saida)
-        self.assertLess(len(saida), 1600)
+        self.assertNotIn(ldc.CABECALHO_DOS_DETALHES, saida)
+        self.assertLess(len(saida), 850)
+        _, saida = self.rodar(raiz=raiz, prompt="e o delineamento?")
+        self.assertIn(ldc.CABECALHO_DOS_DETALHES, saida)
+        self.assertLess(len(saida), 1650)
         # Nenhum item da nota chega quebrado em duas linhas.
         for linha in saida.splitlines():
             self.assertFalse(linha.startswith(" "), linha)
@@ -288,9 +346,9 @@ class Lembrete(unittest.TestCase):
         # lugar, este teste acusa. Os quatro números e as alternativas
         # são os valores com "≈" nos quatro primeiros itens do Resumo,
         # na ordem, e são os números do primeiro item do curto, na mesma
-        # ordem; as diferenças das decisões em aberto são os números
-        # soltos, com sinal ou zero, dos itens "Em aberto", na ordem, e
-        # são os do segundo item do curto depois de "em aberto:".
+        # ordem; o que fica fora da conta são os números soltos, com
+        # sinal, do item "Fora da conta", que são os do segundo item do
+        # curto e estão nos itens "Em aberto" dos detalhes.
         texto = (SCRIPT.resolve().parent.parent / ldc.NOTA).read_text(
             encoding="utf-8")
         _, completo = ldc.resumo(texto)
@@ -300,12 +358,16 @@ class Lembrete(unittest.TestCase):
         self.assertGreaterEqual(len(paginas), 4)
         self.assertEqual(paginas, re.findall(r"\d+", curto[0]))
         solto = re.compile(r"(?<![\w.])[+−]?\d+(?![\d.])")
-        em_aberto = [i for i in completo if i.startswith("- Em aberto")]
+        fora = [i for i in completo if i.startswith("- Fora da conta")]
+        self.assertTrue(fora)
+        diferencas = solto.findall(" ".join(fora))
+        self.assertTrue(diferencas)
+        self.assertEqual(diferencas, solto.findall(curto[1]))
+        em_aberto = [i for i in ldc.resumo_detalhes(texto)
+                     if i.startswith("- Em aberto")]
         self.assertTrue(em_aberto)
-        diferencas = solto.findall(" ".join(em_aberto))
-        self.assertIn("em aberto:", curto[1])
-        self.assertEqual(diferencas,
-                         solto.findall(curto[1].split("em aberto:", 1)[1]))
+        self.assertLessEqual(set(diferencas),
+                             set(solto.findall(" ".join(em_aberto))))
 
     def test_ajuda_mostra_a_docstring_inteira(self):
         with contextlib.redirect_stdout(io.StringIO()) as ajuda:

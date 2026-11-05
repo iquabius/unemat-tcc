@@ -157,7 +157,8 @@ Em `docs/processo/`, o projeto e as ferramentas:
 - `estimativa-de-paginas.md` (Referência): as páginas do PDF sem o
   anexo de código, da análise, do anexo e do PDF com o anexo, com a
   conta e a data; o bloco "Resumo" que o chat mostra ao tratar do
-  delineamento, e o "Resumo curto" para a skill `i-have-adhd`;
+  delineamento, o "Resumo curto" para a skill `i-have-adhd` e o "Resumo,
+  detalhes", com o delineamento e as decisões em aberto;
 - `historico-dos-adrs.md` (Referência): os ADRs que saíram de
   `docs/adr/`, com o commit e o ADR que absorveu cada um;
 - `web-component-com-signals.md` (Referência): como se escreve o Web
