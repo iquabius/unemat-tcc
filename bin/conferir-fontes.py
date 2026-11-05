@@ -36,8 +36,9 @@ vírgula, e a forma do org-ref 3 com a página de cada chave,
 No glossário, cada \\newglossaryentry conta como um parágrafo, até a
 seguinte, o link busca pelo rótulo, sem a barra invertida
 (file:../../latex/glossario.tex::newglossaryentry{notacao}), e valem as
-citações do LaTeX (\\cite[p. N]{chave}, \\cites[p. N]{a}[p. M]{b}), fora
-dos comentários (o % que uma barra não escapa, até o fim da linha).
+citações do LaTeX (\\cite[p. N]{chave}, \\cites[p. N]{a}[p. M]{b},
+\\citeauthor{chave}, \\citeyear{chave} e os outros de PARTE_TEX), fora dos
+comentários (o % que uma barra não escapa, até o fim da linha).
 
 A citação sem entrada se aponta, por padrão, só nos parágrafos que já têm
 alguma afirmação na matriz; os parágrafos de antes dela ficam de fora.
@@ -77,9 +78,15 @@ CHAVE_ORG_REF_3 = re.compile(r"(?:^|(?<=[\s;]))&([\w-]+)")
 # mudam o comando. O opcional pode trazer um ] entre chaves.
 OPCIONAIS_TEX = r"(?:\[(?:\{[^}]*\}|[^]{])*\]\s*)*"
 ARGUMENTO_TEX = OPCIONAIS_TEX + r"\{[^}]*\}"
+# Os comandos do biblatex e do estilo abnt que imprimem uma parte da referência
+# citam a chave do primeiro argumento, como o \cite. A lista os nomeia porque
+# nem todo comando com "cite" no nome cita (\AtEveryCitekey), e o que ficar fora
+# dela passa sem aviso.
+PARTE_TEX = r"(?:author|lastname|title|year|yearorsh|date|url|field|name|list)"
 CITACAO_TEX = re.compile(r"\\[A-Za-z]*[Cc]ite(?:s\*?\s*(?:\([^)]*\)\s*)*("
                          + ARGUMENTO_TEX + r"(?:\s*" + ARGUMENTO_TEX
-                         + r")*)|\*?\s*(" + ARGUMENTO_TEX + r"))")
+                         + r")*)|" + PARTE_TEX + r"?\*?\s*(" + ARGUMENTO_TEX
+                         + r"))")
 CHAVES_TEX = re.compile(OPCIONAIS_TEX + r"\{([^}]*)\}")
 CHAVE_TEX = re.compile(r"[^,\s]+")
 # O % abre comentário depois de um número par de barras: \% é o sinal, e \\ é

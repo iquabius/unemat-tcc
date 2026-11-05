@@ -327,6 +327,22 @@ class Glossario(unittest.TestCase):
                          ["a", "b"])
         self.assertEqual(self.citadas("\\cites(pre){a}{b}"), ["a", "b"])
 
+    def test_partes_da_referencia_tambem_citam(self):
+        for comando in ("citeauthor", "Citeauthor", "citeauthor*", "citetitle",
+                        "citetitle*", "citeyear", "citeyear*", "citedate",
+                        "citedate*", "citeurl", "citefield", "citename",
+                        "citelist", "citelastname", "citeyearorsh",
+                        "citeyearorsh*"):
+            self.assertEqual(self.citadas("\\" + comando + "{a}{outro}"),
+                             ["a"], comando)
+        self.assertEqual(self.citadas("\\citeauthor{a,\n b} (\\citeyear[x]{c})"),
+                         ["a", "b", "c"])
+
+    def test_comando_que_nao_cita_fica_de_fora(self):
+        for comando in ("AtEveryCitekey", "citereset", "citeauthors",
+                        "citeurldate"):
+            self.assertEqual(self.citadas("\\" + comando + "{a}"), [], comando)
+
     def test_capitulo_por_link_simbolico_usa_a_matriz_da_pasta_dele(self):
         with tempfile.TemporaryDirectory() as d:
             raiz = Path(d).resolve()
