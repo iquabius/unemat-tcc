@@ -72,8 +72,7 @@ código que faz o React re-renderizar componentes sem necessidade, o que piora o
 desempenho e o tempo de resposta da interface [[cite:khalili2026][p. 2250]].
 
   Este trabalho compara /[[glspl:modelo-prog]]/: na programação de interfaces
-  gráficas, um modo de coordenar evento, estado e tela que uma
-  [[gls:tecnologia]] torna possível.
+  gráficas, um modo de coordenar evento, estado e tela.
   @@latex:\notamudou[list,prepend,caption={\textbf{1. Mudanças desde o projeto de 2017}}]{o projeto comparava paradigmas, a PF e a PR frente à POO com \emph{callbacks}; \textbf{agora se comparam modelos de programação}.}@@
   A /[[gls:notacao]]/ é a forma escrita de um [[gls:modelo-prog]] numa
   [[gls:tecnologia]]: as palavras e os sinais com que o programador escreve, no

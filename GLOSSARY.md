@@ -11,9 +11,9 @@ definições e fontes dos termos em `docs/paradigma-modelo-e-notacao.md`.
 ## Language
 
 **Modelo de programação**:
-Um modo de coordenar evento, estado e tela que uma tecnologia torna
-possível: as técnicas e os princípios de projeto construídos sobre um
-modelo de computação (Van Roy e Haridi, 2004). Cada modelo de
+Um modo de coordenar evento, estado e tela: as técnicas e os princípios
+de projeto tornados possíveis por um modelo de computação (Van Roy e
+Haridi, 2004). Cada modelo de
 programação combina um modo de orquestração, do evento ao estado, com um
 de propagação, do estado à tela, e cada modo tem um grau entre o
 imperativo e o declarativo: o Web Component, com a orquestração por
@@ -394,17 +394,19 @@ programação, tomadas juntas, como o Web Component (só a plataforma) e o
 React; fora da web, as Views, o Compose, o Swing e o JavaFX. A biblioteca
 de um passo não troca a tecnologia: o React com RxJS é o React, e o Web
 Component com Effection é o Web Component (decisão do autor em
-2026-11-04). Cada uma se escreve numa notação própria e torna possível um ou
-mais modelos de programação: o React escreve a orquestração por
-atribuição (`useState`) ou por mensagem (`useReducer`) sem biblioteca a
-mais, e a implementação se nomeia então também pelo modo ("o React com
+2026-11-04). Em cada uma, um ou mais modelos de programação se escrevem
+numa notação própria: no React, a orquestração se escreve por atribuição
+(`useState`) ou por mensagem (`useReducer`) sem biblioteca a mais, e a
+implementação se nomeia então também pelo modo ("o React com
 `useReducer`"). A documentação classifica cada peça como biblioteca,
 *framework*, *toolkit* ou plataforma, e o texto usa essas categorias só
 para descrevê-la.
 _Avoid_: biblioteca, *framework* ou *toolkit* como nome genérico (o
 React se diz "library", o Solid, "framework", e o *framework* do React é
 o Next.js, *full-stack*); *stack* e pilha (anglicismo; pilha é a
-estrutura de dados); "impõe um modelo de programação" (até 2026-10-30);
+estrutura de dados); "impõe um modelo de programação" (até 2026-10-30)
+e "torna possível um modelo de programação" (até 2026-11-04), porque
+quem o torna possível é o modelo de computação;
 variante
 (as do Android são tecnologias como as da web); tecnologia nativa (no
 Android, nativa é a interface do sistema, e as duas são)
