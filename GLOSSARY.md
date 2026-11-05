@@ -737,6 +737,28 @@ _Avoid_: *stream* sem tradução; fluxo de dados (é a computação guiada
 pelos valores, não o valor); empurrar e empurrados (até 2026-10-16:
 decalque de *push*; a fonte manda)
 
+**Composição de funções**:
+Liga a saída de uma função à entrada de outra (Hughes, 1990). O verbo é
+compor: no RxJS, os operadores se compõem pelo combinador `pipe`, que
+mantém o nome em inglês (Zimmerle e Gama, 2025).
+_Avoid_: *function piping* (nenhuma fonte legível do acervo usa a expressão);
+encadeamento para o `pipe` do RxJS; tubo, duto, canalizar
+
+**Encadeamento**:
+Cada operação se chama sobre o que a anterior devolveu: o *method
+chaining* com que o Bacon.js compõe operadores (Zimmerle e Gama, 2025) e
+a cadeia de *promises* (Madsen et al., 2017).
+_Avoid_: encadeamento por composição de funções, que é o conceito;
+"encadeamento" serve de tradução do `pipe` fora da comparação entre
+bibliotecas de PR, mas nela separa o Bacon.js do RxJS
+
+**Canal**:
+Por onde um programa de PFR recebe entradas, como o teclado ou um botão; o
+evento é a chegada de um dado ao canal (Bahr, 2025; Disch et al., 2026).
+O texto não usa o termo.
+_Avoid_: canal por evento ou por fluxo de eventos; canal sozinho onde se
+entenda a comunicação entre processos do CSP (Van Roy e Haridi, 2004)
+
 **Tarefa do bd**:
 Um item de trabalho no Beads (`bd`); não é decisão (ADR) nem achado para a
 análise.

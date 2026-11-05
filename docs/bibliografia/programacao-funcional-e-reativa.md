@@ -3,8 +3,8 @@
 Fontes. As fontes sobre programação funcional e programação reativa que
 o capítulo de programação (`texto/modelos.org`) e a análise usam: os
 complementares do primeiro ciclo da busca, o contraponto de Zampetti et
-al. (2025) às vantagens da PF e os trechos sobre a PR que saíram da
-introdução.
+al. (2025) às vantagens da PF, os trechos sobre a PR que saíram da
+introdução e o vocabulário de composição e de canal.
 
 **Conclusão.** Em 2026-10-15, dos complementares só `lee2025`,
 `berry2020` e `salvaneschi2016` estão no `refs.bib`; os outros ficam
@@ -100,6 +100,64 @@ para a análise.
 | Bainomugisha et al. 2013 | "FRP allows programmers to express reactive programs in a declarative style" | p. 13 | conferido | PFR declarativa |
 | Salvaneschi et al. 2017 (`salvaneschi2017`) | *signals*: "a language concept for expressing functional dependencies among values in a declarative way" | p. 1126 (p. 2 da cópia) | conferido | PR declarativa; *signals* |
 | Salvaneschi et al. 2014 (`salvaneschi2014`) | "the traditional object-oriented style with the Observer design pattern" | p. 564 (resumo; a cópia não traz número) | conferido | saiu da introdução em 2026-10-03 |
+
+## Vocabulário de composição e de canal
+
+Em 2026-11-04, a varredura lexical de `acervo/`, sem leitura integral,
+não achou "function piping": o conceito se chama
+"function composition", e "pipe" e "piping" giram em torno do RxJS. Em
+português, a escrita é "composição de funções", o verbo é "compor", e
+`pipe` fica em inglês; "canal" não nomeia o evento nem o fluxo de
+eventos. Os verbetes estão no `GLOSSARY.md`. Os PDFs de Harel (1985 e
+1987) não devolveram texto, e a extração de Elliott e Hudak (1997) saiu
+corrompida, de modo que a busca não vale para os três.
+
+| Fonte | Trecho ou forma | Página | Sentido |
+|---|---|---|---|
+| Hughes 1990 (`hughes1990`) | "function composition, a standard operator" | PDF p. 6 | o operador `.` |
+| Zimmerle e Gama 2025 (`zimmerle2025`) | "function composition with the help of a pipe combinator" | p. 1510 | a composição no RxJS |
+| Zimmerle e Gama 2025 (`zimmerle2025`) | "method chaining pattern" | p. 1510 | a composição no Bacon.js |
+| Lima 2024 | "chaining or piping of functions" | PDF p. 34 | tese, sobre o Rx |
+| Van den Vonder 2022 | "piping the values of streams through a sequence of operators" | PDF p. 48 | tese, sobre o RxJS |
+| Meyerovich et al. 2009 (`meyerovich2009`) | "pipelines are good" conectores, com o Unix de precedente | PDF p. 7 | ligação entre componentes |
+| Mota Filho, UFPE (a cópia traz dados de agosto de 2021) | "função pipe" | PDF p. 10 | TCC, sobre o RxJS |
+| Queiroz 2024 | "operador pipe" e "função pipe" | p. 43 e 44 | TCC, sobre `\|>` e a Ramda |
+
+"Piping" tem sete ocorrências nos PDFs: quatro nas duas teses acima e
+três em Erdweg et al. (2015), sobre tubulações físicas.
+
+Na web, em 2026-11-04, "encadeamento" é tradução corrente do `pipe`:
+"operador de encadeamento" no
+[tutorial de Debastiani](https://vanderleidebastiani.github.io/tutoriais/Processamento_de_dados_usando_dplyr.html),
+sobre o `%>%` do R, e "canalização" ou "encadeamento" no
+[texto de Lente](https://lente.dev/posts/porque-pipe/). Os materiais
+universitários também escrevem
+[operador pipe e composição de funções](https://haskell.pesquisa.ufabc.edu.br/haskell/06.higher.order/)
+(UFABC), e "tubo" é o `|` do shell, nas
+[notas de Maziero](https://wiki.inf.ufpr.br/maziero/doku.php?id=unix:shell_avancado)
+(UFPR). "Duto" não traduz o `pipe` nos
+[slides de Andrade](https://ads.ifba.edu.br/dl281) (IFBA, 2012, PDF
+p. 11), sobre conectores de arquitetura de software: o `pipe` do Unix
+fica em inglês e tem "um único canal de interação (duto)". Numa comparação entre bibliotecas de PR, porém, "encadeamento"
+deixa de servir para o `pipe`, porque é o que separa o Bacon.js do RxJS.
+
+"Channel" aparece em pelo menos 40 PDFs, em três sentidos que importam:
+
+- comunicação entre processos: "synchronous channels" em Van Roy e
+  Haridi (2004, PDF p. 650);
+- implementação de PFR: "each edge is a channel" em Czaplicki (2012, PDF
+  p. 27), e os canais do Concurrent Haskell em Elliott (2009, PDF p. 9);
+- entrada de um programa de PFR: "receives inputs from its environment
+  via channels" em Bahr (2025, p. 6), para quem o evento é a chegada do
+  dado ao canal, e "input channels such as the keyboard or a button" em
+  Disch et al. (2026, PDF p. 4); Bahr e Møgelberg (2023, PDF p. 2) têm
+  também canais de saída.
+
+O terceiro sentido não cabe no `texto/modelos.org`, seção "Eventos,
+estado e /callbacks/": a frase da chegada de um pacote da rede se apoia
+em Krishnamurthi e Fisler (2019), que não chamam de canal a entrada dos
+eventos, e nesse sentido o termo pede um trecho sobre uma PFR com canais
+de entrada, como a de Bahr e a de Disch et al.
 
 ## Histórico
 

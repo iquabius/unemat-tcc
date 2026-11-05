@@ -107,7 +107,8 @@ Na raiz:
 Em `docs/bibliografia/`, as fontes de apoio e a busca:
 
 - `programacao-funcional-e-reativa.md` (Fontes): PF e PR, os
-  complementares e o contraponto de Zampetti et al. (2025);
+  complementares, o contraponto de Zampetti et al. (2025) e o vocabulário
+  de composição e de canal;
 - `escrita-da-introducao.md` (Fontes): a forma da introdução e os ciclos
   de lacuna;
 - `protocolo-da-revisao.md` (Fontes): as bases, os critérios e os
