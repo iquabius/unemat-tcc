@@ -1,0 +1,21 @@
+#+title: banken2018: Banken, Meijer e Gousios (2018), Debugging Data Flows in Reactive Programs
+#+startup: overview
+
+* [[file:../intro.org::As interfaces gráficas costumam ter estado][intro: As interfaces gráficas costumam ter estado]], p. 753 (a combinação de eventos)
+- Frase: “Essa coordenação, tema desta pesquisa, se divide aqui em dois
+  eixos: a combinação de eventos (Banken; Meijer; Gousios, 2018, p. 753) e
+  o gerenciamento de estado [...]” Até 2026-11-04, com Meijer (2012, p. 67),
+  da seção “Practice” da CACM, que a regra de fonte revisada da introdução
+  não aceita.
+- Trecho: “this might attach event listeners to UI elements, open network
+  connections or start iterating over in memory data”; “More complex
+  programs feature operators that merge Observables”, com a nota 4:
+  “concat(), merge(), combineLatest(), and zip()” (p. 753)
+- Lido em: =acervo/banken2018-debugging-reactive.pdf=, p. 2 do PDF (p. 753).
+- Observação: a divisão em dois eixos é do trabalho (“se divide aqui”;
+  docs/estado-eventos-e-complexidade.md, seção "Coordenação, orquestração e
+  estado nas fontes", decisão do autor em 2026-10-11). A fonte sustenta a
+  combinação de fluxos de eventos de fontes diferentes, sem o verbo
+  “coordinate” de Meijer (2012, p. 67) e sem o exemplo das teclas e das
+  respostas de uma busca, que é do trabalho.
+- Conferido: 2026-11-04.
