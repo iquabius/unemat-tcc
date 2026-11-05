@@ -389,7 +389,7 @@ plataforma (é o domínio dela, na linguagem dela)
 
 **Tecnologia**:
 O que uma implementação usa para escrever a interface no navegador: a
-plataforma e as bibliotecas que escrevem um dos eixos do modelo de
+plataforma e as bibliotecas em que se escreve um dos eixos do modelo de
 programação, tomadas juntas, como o Web Component (só a plataforma) e o
 React; fora da web, as Views, o Compose, o Swing e o JavaFX. A biblioteca
 de um passo não troca a tecnologia: o React com RxJS é o React, e o Web
