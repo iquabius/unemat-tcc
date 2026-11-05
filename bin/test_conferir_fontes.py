@@ -350,9 +350,40 @@ class Glossario(unittest.TestCase):
         self.assertEqual(self.citadas("\\apud(pre)(pos){a}"), ["a"])
         self.assertEqual(self.citadas("\\apud{a}"), ["a"])
 
+    def test_volcite_tira_o_volume(self):
+        for comando in ("volcite", "pvolcite", "ftvolcite", "Pvolcite",
+                        "volcite*"):
+            self.assertEqual(
+                self.citadas("\\" + comando + "[pre]{2}[10]{a}{outro}"), ["a"],
+                comando)
+        self.assertEqual(self.citadas("\\volcite\n {2}\n {a,b}"), ["a", "b"])
+
+    def test_volcites_tira_cada_volume(self):
+        self.assertEqual(
+            self.citadas("\\volcites(pre)(pos){2}[10]{a}[pre]{3}{b}"),
+            ["a", "b"])
+        self.assertEqual(self.citadas("\\pvolcites{2}{a}{3}{b}"), ["a", "b"])
+
+    def test_volume_com_chaves_dentro(self):
+        self.assertEqual(self.citadas("\\volcite{\\textbf{2}}{a}"), ["a"])
+        self.assertEqual(self.citadas("\\volcite{\\textbf{2}{x}}{a}"), ["a"])
+        self.assertEqual(
+            self.citadas("\\volcites{1}{a}{\\textbf{2}}{b}{3}{c}"),
+            ["a", "b", "c"])
+
+    def test_volcite_entre_outras_citacoes_fica_na_ordem(self):
+        self.assertEqual(self.citadas("\\cite{a} \\volcite{2}{b} \\cite{c}"),
+                         ["a", "b", "c"])
+
+    def test_a_linha_do_volcite_e_a_da_chave(self):
+        partes = cf.entradas_do_glossario(
+            "\\newglossaryentry{x}{\\volcite{2}\n{a}}\n")
+        self.assertEqual(partes[0].citacoes, {"a": 2})
+
     def test_comando_que_nao_cita_fica_de_fora(self):
         for comando in ("AtEveryCitekey", "citereset", "citeauthors",
-                        "citeurldate", "footcitetextfoo", "apudfoo"):
+                        "citeurldate", "footcitetextfoo", "apudfoo",
+                        "volcitefoo"):
             self.assertEqual(self.citadas("\\" + comando + "{a}"), [], comando)
 
     def test_capitulo_por_link_simbolico_usa_a_matriz_da_pasta_dele(self):

@@ -38,7 +38,7 @@ seguinte, o link busca pelo rótulo, sem a barra invertida
 (file:../../latex/glossario.tex::newglossaryentry{notacao}), e valem as
 citações do LaTeX (\\cite[p. N]{chave}, \\cites[p. N]{a}[p. M]{b},
 \\citeauthor{chave}, \\citeyear{chave} e os outros de PARTE_TEX,
-\\footcitetext{chave}, \\apud[p. N]{a}[p. M]{b}),
+\\footcitetext{chave}, \\apud[p. N]{a}[p. M]{b}, \\volcite{volume}{chave}),
 fora dos comentários (o % que uma barra não escapa, até o fim da linha).
 
 A citação sem entrada se aponta, por padrão, só nos parágrafos que já têm
@@ -87,11 +87,21 @@ ARGUMENTO_TEX = OPCIONAIS_TEX + r"\{[^}]*\}"
 # dela passa sem aviso.
 PARTE_TEX = r"(?:author|lastname|title|year|yearorsh|date|url|field|name|list)"
 CITACAO_TEX = re.compile(
-    r"\\(?:(?:[A-Za-z]*[Cc]ites|[Ff]ootcitetexts|apud)\*?\s*(?:\([^)]*\)\s*)*("
+    r"\\(?![A-Za-z]*[Vv]olcite)"
+    r"(?:(?:[A-Za-z]*[Cc]ites|[Ff]ootcitetexts|apud)\*?\s*(?:\([^)]*\)\s*)*("
     + ARGUMENTO_TEX + r"(?:\s*" + ARGUMENTO_TEX + r")*)"
     r"|(?:[Ff]ootcitetext|[A-Za-z]*[Cc]ite" + PARTE_TEX + r"?)\*?\s*("
     + ARGUMENTO_TEX + "))")
+# No \volcite e no \volcites, cada grupo leva dois argumentos, o volume e a chave
+# ou a lista de chaves, e só o segundo conta. O volume pode trazer um nível de
+# chaves dentro (\volcite{\textbf{2}}{a}).
+VOLUME_TEX = OPCIONAIS_TEX + r"\{(?:[^{}]|\{[^{}]*\})*\}\s*"
+VOLCITE_TEX = re.compile(
+    r"\\[A-Za-z]*[Vv]olcite(?:s\*?\s*(?:\([^)]*\)\s*)*("
+    + VOLUME_TEX + ARGUMENTO_TEX + r"(?:\s*" + VOLUME_TEX + ARGUMENTO_TEX
+    + r")*)|\*?\s*(" + VOLUME_TEX + ARGUMENTO_TEX + "))")
 CHAVES_TEX = re.compile(OPCIONAIS_TEX + r"\{([^}]*)\}")
+CHAVES_DEPOIS_DO_VOLUME_TEX = re.compile(VOLUME_TEX + CHAVES_TEX.pattern)
 CHAVE_TEX = re.compile(r"[^,\s]+")
 # O % abre comentário depois de um número par de barras: \% é o sinal, e \\ é
 # a quebra de linha, que fica.
@@ -140,11 +150,20 @@ def citacoes(texto):
 
 def citacoes_tex(texto):
     """(posição, chave) de cada chave citada em LaTeX, na ordem."""
-    for m in CITACAO_TEX.finditer(texto):
-        for argumento in CHAVES_TEX.finditer(m.group(m.lastindex)):
+    return sorted(chaves_tex(CITACAO_TEX, CHAVES_TEX, texto)
+                  + chaves_tex(VOLCITE_TEX, CHAVES_DEPOIS_DO_VOLUME_TEX, texto))
+
+
+def chaves_tex(comando, argumentos, texto):
+    """(posição, chave) nas citações que a expressão `comando` acha; o grupo 1
+    de cada casamento da expressão `argumentos` é o argumento com as chaves."""
+    achadas = []
+    for m in comando.finditer(texto):
+        for argumento in argumentos.finditer(m.group(m.lastindex)):
             inicio = m.start(m.lastindex) + argumento.start(1)
             for chave in CHAVE_TEX.finditer(argumento.group(1)):
-                yield inicio + chave.start(), chave.group()
+                achadas.append((inicio + chave.start(), chave.group()))
+    return achadas
 
 
 class Trecho:
