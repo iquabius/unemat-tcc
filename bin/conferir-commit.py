@@ -56,7 +56,7 @@ recusados quando:
   Estas duas são a parte mecânica da checagem de fatos da skill
   checagem-de-fatos; o verbo da regra citada, a atribuição e o número
   ficam com o agente e com o eixo Fatos da revisao-rigorosa;
-- o commit é --fixup ou --squash no master ou no main, ou com o HEAD
+- o commit é --fixup ou --squash no main ou no master, ou com o HEAD
   destacado na ponta de um deles (a worktree em que o merge se monta),
   lidos como estão antes do comando, sem contar um git checkout no mesmo
   comando.
@@ -707,13 +707,13 @@ def git_comum(dir_):
     return None if comum is None else Path(comum).resolve()
 
 
-# Na ordem em que se procura o ramo principal: o master deste repositório
-# antes do main dos dotfiles.
-RAMOS_PRINCIPAIS = ("master", "main")
+# Na ordem em que se procura o ramo principal, a mesma do git-revisao e do
+# claude-datas-guarda; o master vale enquanto o ramo não troca de nome.
+RAMOS_PRINCIPAIS = ("main", "master")
 
 
 def no_ramo_principal(dir_):
-    """Se dir_ está no master ou no main, ou com o HEAD destacado na ponta
+    """Se dir_ está no main ou no master, ou com o HEAD destacado na ponta
     de um deles (a worktree do passo 6 do merge). Lê o estado de antes do
     comando: um git checkout no mesmo comando não conta."""
     nome = git_saida(dir_, "symbolic-ref", "--quiet", "--short", "HEAD")

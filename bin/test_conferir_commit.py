@@ -199,6 +199,17 @@ class Mensagem(Base):
         msg = BOA.replace("Conferido com", frase + "\n\nConferido com")
         return self.conferir(f"git commit -F - <<'EOF'\n{msg}EOF\n")
 
+    def test_sha_citado_vale_na_historia_do_main_antes_da_do_master(self):
+        self.git("symbolic-ref", "HEAD", "refs/heads/master")
+        self.commita("bin/base.py")
+        so_no_master = self.commita("bin/velho.py")
+        self.git("switch", "-q", "-c", "main", "HEAD~1")
+        so_no_main = self.commita("bin/novo.py")
+        self.git("switch", "-q", "-c", "ramo", "HEAD~1")
+        self.assertIsNone(self.com(f"Desde {so_no_main} o relatório soma."))
+        self.assertIn(f"história de HEAD nem do main: {so_no_master}",
+                      self.com(f"Desde {so_no_master} o relatório soma."))
+
     def test_sha_citado_tem_de_estar_na_historia(self):
         sha = self.commita("bin/x.py")
         self.assertIsNone(self.com(f"Desde {sha} o relatório soma."))
@@ -211,7 +222,7 @@ class Mensagem(Base):
         # o commit reescrito continua como objeto e ainda resolve
         self.git("commit", "-q", "--amend", "-m", "base de novo")
         self.assertEqual(self.git("rev-parse", "--verify", f"{sha}^{{commit}}")[:7], sha)
-        principal = self.git("symbolic-ref", "--short", "HEAD")  # master ou main
+        principal = self.git("symbolic-ref", "--short", "HEAD")  # main ou master
         self.assertIn(f"história de HEAD nem do {principal}: {sha}",
                       self.com(f"Desde {sha} o relatório soma."))
         # o ramo cita um commit do ramo principal feito depois da base dele
@@ -605,7 +616,7 @@ class Mensagem(Base):
         self.assertIsNone(self.conferir("git commit -m '$(cat <<H7)'"))
 
     def test_fixup_so_fora_do_ramo_principal(self):
-        for principal in ["master", "main"]:
+        for principal in ["main", "master"]:
             with self.subTest(ramo=principal):
                 subprocess.run(["git", "-C", self.dir.name, "symbolic-ref", "HEAD",
                                 f"refs/heads/{principal}"], check=True)
@@ -620,16 +631,19 @@ class Mensagem(Base):
         d = self.dir.name
         ambiente = {**os.environ, "GIT_AUTHOR_NAME": "a", "GIT_AUTHOR_EMAIL": "a@a",
                     "GIT_COMMITTER_NAME": "a", "GIT_COMMITTER_EMAIL": "a@a"}
-        subprocess.run(["git", "-C", d, "symbolic-ref", "HEAD", "refs/heads/master"], check=True)
-        for _ in range(2):
-            subprocess.run(["git", "-C", d, "commit", "-q", "--allow-empty", "-m", "x"],
-                           check=True, env=ambiente)
-        # destacado na ponta do master, como a worktree em que o merge se monta
-        subprocess.run(["git", "-C", d, "switch", "-q", "--detach", "master"], check=True)
-        self.assertIn("--fixup", self.conferir("git commit --fixup=abc123"))
-        # destacado noutro commit
-        subprocess.run(["git", "-C", d, "switch", "-q", "--detach", "master~1"], check=True)
-        self.assertIsNone(self.conferir("git commit --fixup=abc123"))
+        for principal in ["main", "master"]:
+            with self.subTest(ramo=principal):
+                subprocess.run(["git", "-C", d, "symbolic-ref", "HEAD", f"refs/heads/{principal}"],
+                               check=True)
+                for _ in range(2):
+                    subprocess.run(["git", "-C", d, "commit", "-q", "--allow-empty", "-m", principal],
+                                   check=True, env=ambiente)
+                # destacado na ponta, como a worktree em que o merge se monta
+                subprocess.run(["git", "-C", d, "switch", "-q", "--detach", principal], check=True)
+                self.assertIn("--fixup", self.conferir("git commit --fixup=abc123"))
+                # destacado noutro commit
+                subprocess.run(["git", "-C", d, "switch", "-q", "--detach", f"{principal}~1"], check=True)
+                self.assertIsNone(self.conferir("git commit --fixup=abc123"))
 
     def test_mensagem_reaproveitada_nao_se_confere(self):
         self.assertIsNone(self.conferir("git commit --amend --no-edit"))
@@ -654,7 +668,7 @@ class Mensagem(Base):
             subprocess.run(["git", "-C", d, *args], check=True, env=ambiente,
                            capture_output=True)
 
-        git("symbolic-ref", "HEAD", "refs/heads/master")
+        git("symbolic-ref", "HEAD", "refs/heads/main")
         git("commit", "--allow-empty", "-m", "Base")
         git("switch", "-c", "limpo")
         git("commit", "--allow-empty", "-m", "Corrige x")
@@ -662,7 +676,7 @@ class Mensagem(Base):
         git("commit", "--allow-empty", "-m", "fixup! Corrige x")
         git("switch", "-c", "depois")
         git("commit", "--allow-empty", "-m", "Corrige y")
-        git("switch", "--detach", "master")
+        git("switch", "--detach", "main")
         juncao = "Junta o ramo {}: soma que ignora a linha de total do relatório"
         self.assertIsNone(self.conferir("git merge --ff-only limpo"))
         self.assertIsNone(self.conferir(f"git merge --no-ff -m '{juncao.format('limpo')}' limpo"))
@@ -672,16 +686,16 @@ class Mensagem(Base):
             with self.subTest(cmd=cmd):
                 self.assertIn("fixup!, squash! ou amend!", self.conferir(cmd))
         # o cherry-pick do passo 6, que leva os commits sem merge
-        self.assertIn("fixup!, squash! ou amend!", self.conferir("git cherry-pick master..sujo"))
+        self.assertIn("fixup!, squash! ou amend!", self.conferir("git cherry-pick main..sujo"))
         self.assertIn("fixup!, squash! ou amend!", self.conferir("git cherry-pick -x sujo"))
-        self.assertIsNone(self.conferir("git cherry-pick master..limpo"))
-        for cmd in ["git cherry-pick master...sujo", "git cherry-pick ^master sujo",
-                    "git cherry-pick -m 1 master..sujo", "git cherry-pick --mainline 1 master..sujo"]:
+        self.assertIsNone(self.conferir("git cherry-pick main..limpo"))
+        for cmd in ["git cherry-pick main...sujo", "git cherry-pick ^main sujo",
+                    "git cherry-pick -m 1 main..sujo", "git cherry-pick --mainline 1 main..sujo"]:
             with self.subTest(cmd=cmd):
                 self.assertIn("fixup!, squash! ou amend!", self.conferir(cmd))
         # o commit avulso limpo passa, mesmo com um fixup! logo antes dele
         for cmd in ["git cherry-pick depois",
-                    "git cherry-pick -x master...limpo"]:
+                    "git cherry-pick -x main...limpo"]:
             with self.subTest(cmd=cmd):
                 self.assertIsNone(self.conferir(cmd))
         self.assertIn("o ramo sujo", self.conferir("git merge --ff-only sujo"))
