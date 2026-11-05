@@ -172,12 +172,23 @@
 % bin/latexdiff-tcc.sh o deixa fora do \DIFadd (ulem), onde o \hl não
 % compila, e o tira do trecho realçado que mudou por dentro.
 \usepackage{soul}
+\usepackage{etoolbox}
 \sethlcolor{notapergunta}
 \makeatletter
 \if@todonotes@disabled
   \newcommand{\realce}[1]{#1}
 \else
   \newcommand{\realce}[1]{\hl{#1}}
+\fi
+% A opção acima=1.5cm sobe a nota de margem, para ela não ser cortada no fim da
+% página: a medida se escolhe à mão e se confere no PDF, porque o todonotes não
+% move a nota sozinho. A linha até a frase acompanha a nota.
+\if@todonotes@disabled\else
+  \define@key{todonotes}{acima}{\def\nota@acima{#1}}
+  \setuptodonotes{acima=0pt}
+  \pretocmd{\@todonotes@drawMarginNote}%
+    {\ifdim\nota@acima=0pt\else\vspace*{-\nota@acima}\fi}{}%
+    {\PackageError{tcc}{todonotes sem drawMarginNote}{}}
 \fi
 \makeatother
 
