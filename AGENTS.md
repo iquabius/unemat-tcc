@@ -17,7 +17,7 @@ projeto estão em `GLOSSARY.md`; use-os.
 | Plano, guia de leitura e revisão do agente na avaliação pelas DCs | `docs/avaliacao/<rodada>-<interface>/` | skill do projeto `avaliacao-pelas-dcs`: o guia sai antes da leitura do autor e sem conclusão, a revisão depois do ditado; cada um num commit no ramo principal; a origem das posições vai numa linha do commit do texto |
 | Convenção de código, pastas ou ambiente | `interfaces-graficas/AGENTS.md` | |
 | Mudança em código (`interfaces-graficas/`, `bin/`, scripts), ferramentas ou `AGENTS.md` | numa worktree, em ramo próprio, que chega ao ramo principal revisado | seção "Código: ramo, revisão, merge" abaixo |
-| Feedback de escrita e revisão bibliográfica | não vai para o repositório | skill `escrita-academica`; o que sobra vira tarefa no `bd` ou nota em `docs/` |
+| Feedback de escrita e revisão bibliográfica | não vai para o repositório | skill do projeto `escrita-academica`; o que sobra vira tarefa no `bd` ou nota em `docs/` |
 | Frase nova ou alterada em `texto/*.org` | direto no `.org` do checkout principal; o commit espera a revisão | `texto/AGENTS.md` e skill do projeto `revisao-de-texto` (ADR 0023) |
 | Cópia de uma fonte lida: PDF, página salva, texto extraído | `acervo/` do checkout principal, fora do git (ADR 0038) | a obra com chave no `refs.bib` na raiz, como `acervo/<chave>-<palavras>[.<variante>].pdf`, com de uma a três palavras, em geral do título, sem acento; a sem chave, com o mesmo nome, com autor e ano no lugar da chave, na pasta do tipo; de onde cada cópia veio, em `acervo/procedencia.tsv` (ADR 0039; a regra está na seção "Texto"); mover uma cópia troca o caminho, na matriz e na tabela, no mesmo commit |
 | Cópia do código autoral, o que o autor escreveu à mão no CodeSandbox | `interfaces-graficas/autorais/<sandbox>/`, no git (ADR 0025) | uma pasta por *sandbox*, com o nome dele; os links ficam na lista de `docs/processo/implementacoes-no-codesandbox.md`, e o `README.org` de lá diz de onde e quando veio cada cópia; nada vai para o `acervo/procedencia.tsv`, que é das fontes |
@@ -470,4 +470,5 @@ primeiro autor tem outra entrada no mesmo ano, sem o parêntese
 `testes-da-revisao.py` o roda em todo ramo. O resto do eixo História e
 os fatos que pedem leitura (o verbo da regra, a atribuição, o número)
 ficam com o agente e com a `revisao-rigorosa` do ramo. Testes: `python3
--m unittest discover -s bin -p 'test_*.py'`.
+-m unittest discover -s bin -p 'test_*.py'`; os scripts da skill
+`escrita-academica`, com `-s .claude/skills/escrita-academica/tests`.

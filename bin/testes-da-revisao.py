@@ -25,6 +25,8 @@ O que muda escolhe o que roda:
   no ramo que não muda código;
 - um arquivo de uma pasta que tem test_*.py, como bin/: a unittest da
   pasta;
+- um arquivo de scripts/ com uma pasta tests/ ao lado, como os da skill
+  escrita-academica: a unittest de tests/;
 - interfaces-graficas/<interface>/: o teste de conformidade e as capturas
   (--conferir) dela, a especificação e a formatação;
 - interfaces-graficas/openspec/: a especificação;
@@ -169,6 +171,8 @@ def escolher(arquivos, testes, guis, tudo=False):
             impl = todas = True
         elif str(Path(a).parent) in testes:
             pastas.add(str(Path(a).parent))
+        elif Path(a).parent.name == "scripts" and str(Path(a).parent.parent / "tests") in testes:
+            pastas.add(str(Path(a).parent.parent / "tests"))
     if tudo:
         pastas, impl, todas = set(testes), True, True
     plano = [unittest(p) for p in sorted(pastas)]
