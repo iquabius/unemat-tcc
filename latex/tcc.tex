@@ -127,7 +127,10 @@
     divisa/.style={draw=black!70, line width=0.8pt,
       dash pattern=on 3pt off 2pt},
     cantoimp/.style={fill=corcantoimp},
-    cantodec/.style={fill=corcantodec},
+    % As bolinhas fazem o canto declarativo se distinguir sem a cor, na
+    % impressão em preto e branco.
+    cantodec/.style={fill=corcantodec, postaction={pattern={Dots[radius=0.55pt,
+      distance=5pt]}, pattern color=black!55}},
     % Os rótulos, pela linha de base: no alto, o modo de propagação, o
     % lado (imperativo ou declarativo) e o título do eixo, um acima do
     % outro; à esquerda, o modo de orquestração e, girados, o lado e o
