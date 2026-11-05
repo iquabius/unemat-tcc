@@ -1,6 +1,6 @@
 # 0023. O texto não aprovado fica na árvore de trabalho até a revisão
 
-2026-10-07. O autor via entrar no `master` frase sem revisão, ou pagava
+2026-10-07. O autor via entrar no ramo principal frase sem revisão, ou pagava
 por um número de página o mesmo aprovo que por uma frase reescrita: a
 metodologia de 2026-09-27 entrou com afirmações de memória sobre Yin e
 o 7GUIs, uma errada; de 2026-10-04 a 2026-10-06, cada correção vinha no
@@ -10,7 +10,7 @@ que podiam sair inteiros: a introdução tinha 3.941 palavras e 56 fontes
 
 Critérios:
 
-- nenhuma frase nova ou alterada no `master` sem a fonte lida e o
+- nenhuma frase nova ou alterada no ramo principal sem a fonte lida e o
   aprovo do autor;
 - o autor escreve solto, e o git mostra o que ele escreveu;
 - cada correção custa o que ela muda, à parte do que o autor escreveu;
@@ -42,7 +42,7 @@ segundo).
 Em vez de: revisar depois do commit, como em 2026-09-27; mais rápido,
 mas deixou a metodologia passar (falha o primeiro).
 Em vez de: um ramo por bloco; separaria o autor do agente, mas o Emacs
-e o diff ao vivo trocariam de ramo a cada bloco, e o `master` receberia
+e o diff ao vivo trocariam de ramo a cada bloco, e o ramo principal receberia
 commits não revisados ou um squash que apagaria a separação (falha o
 primeiro e o terceiro).
 Em vez de: um orçamento de 2.500 palavras na introdução (decisão de
