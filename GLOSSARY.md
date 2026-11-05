@@ -168,13 +168,13 @@ tratamento de eventos como eixo (é o vocabulário do imperativo)
 
 **Exigência de coordenação**:
 O que uma interface exige do modelo de programação, em dois eixos, a
-combinação de eventos e o gerenciamento de estado: evento → estado →
-tela, estado derivado (também nos dois sentidos e por um grafo que o
-usuário escreve), assincronia, ciclo de vida de relógios e inscrições,
-lista derivada (com a montagem dos itens na tela), estado compartilhado,
-histórico, sequência de eventos do ponteiro (ADR 0002). Cada interface tem
-uma proporção própria dos dois eixos, como a aplicação real que ela
-reproduz.
+combinação de eventos e o gerenciamento de estado: estado derivado (também
+por um grafo que o usuário escreve e, na segunda rodada, nos dois
+sentidos), assincronia, ciclo de vida de requisições, relógios, conexões e
+envios, lista derivada (com a montagem dos itens na tela), estado
+compartilhado, histórico e, na segunda rodada, o arraste, um gesto feito de
+vários eventos do ponteiro (ADR 0002). Cada interface tem uma proporção
+própria dos dois eixos, como a aplicação real que ela reproduz.
 _Avoid_: problema de coordenação (até 2026-10-14: "problema" fica para o
 de usabilidade e o de pesquisa); requisito de coordenação (confunde-se com
 o requisito de combinação de eventos); padrão de interface; tratamento de eventos
