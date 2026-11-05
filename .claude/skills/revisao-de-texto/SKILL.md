@@ -329,7 +329,7 @@ perguntas, e então o autor dá o rótulo.
    Frase sem fonte ganha o marcador (`p. N`, "precisa de fonte") e o aviso,
    e não some. Decisão cara de reverter vira ADR (skill `adr`).
 5. **Métricas** nos parágrafos tocados:
-   `python3 ~/.claude/skills/escrita-academica/scripts/metricas_texto.py texto/<capítulo>.org`,
+   `python3 .claude/skills/escrita-academica/scripts/metricas_texto.py texto/<capítulo>.org`,
    e leitura com `principios-escrita.md`, `portugues-academico.md`,
    `processo-e-corte.md` e `portugues-idiomatico.md`, este com a checagem
    de decalque: o decalque claro é correção mecânica do passo 6, a área
@@ -462,7 +462,7 @@ fim, com o comando da seção "Tarefas" do `AGENTS.md`.
 1. `refs.bib`, se ganhou entrada: o `peso` na primeira linha, proposto ao
    autor (`texto/AGENTS.md`); `%`, `#` e `&` escapados fora de
    `url` e `doi`, inclusive em `annotation`; confira com
-   `python3 ~/.claude/skills/escrita-academica/scripts/auditar_bib.py texto/refs.bib texto/`.
+   `python3 .claude/skills/escrita-academica/scripts/auditar_bib.py texto/refs.bib texto/`.
 2. Matriz de fontes: `bin/conferir-fontes.py --desde HEAD` sai com zero.
    Ele aponta a citação de um parágrafo alterado sem afirmação com o link
    para ele no arquivo da chave, a afirmação cujo parágrafo não cita mais
