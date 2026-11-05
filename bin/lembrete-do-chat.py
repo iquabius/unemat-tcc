@@ -14,21 +14,27 @@ o que chega a toda mensagem é curto:
 
 - "Páginas": sem a menção, só a regra, em uma linha: ao tratar do
   assunto, o agente lê o Resumo em docs/processo/estimativa-de-paginas.md
-  e o mostra, como o AGENTS.md pede; o bloco inteiro pesa 1,2 KB. Quando
-  a mensagem do autor (o campo prompt do JSON) fala de "página",
-  "delineamento", "rodada" ou do tamanho do texto, do TCC, do PDF, de um
-  capítulo ou da análise, em qualquer caixa, com acento ou sem, e no
-  plural, sai o bloco "Resumo" da nota (as páginas do PDF sem o anexo, da
-  análise, do anexo de código e do PDF com o anexo, o delineamento e as
-  decisões em aberto, com a data da conta), um item por linha, como está
-  na nota; depois o "Resumo curto" da nota, de dois itens, para a sessão
-  com a skill i-have-adhd ligada; e quando mostrá-los. Um item começa com
-  "- "; a linha que não começa assim continua o item anterior, que a nota
+  e o mostra, como o AGENTS.md pede; o bloco inteiro pesa 0,6 KB, e 1,3
+  KB com os detalhes. Quando a mensagem do autor (o campo prompt do JSON)
+  fala de "página", "delineamento", "rodada" ou do tamanho do texto, do
+  TCC, do PDF, de um capítulo ou da análise, em qualquer caixa, com acento
+  ou sem, e no plural, sai o bloco "Resumo" da nota (as páginas do PDF sem
+  o anexo, da análise, do anexo de código e do PDF com o anexo e o que
+  fica fora da conta, com a data da conta), um item por linha, como está
+  na nota; quando ela fala do delineamento, do entorno do núcleo ou das
+  rodadas da avaliação, ou diz "detalhes" sem "de", "do" ou "da" de
+  outra coisa logo depois ("mostre os detalhes", "os detalhes da conta"),
+  sai também o "Resumo, detalhes" da nota (o que qualifica a análise e o
+  anexo, o delineamento e as decisões em aberto), mesmo sem as outras
+  menções;
+  depois o "Resumo curto" da nota, de dois itens, para a sessão com a
+  skill i-have-adhd ligada; e quando mostrá-los. Um item começa com "- ";
+  a linha que não começa assim continua o item anterior, que a nota
   quebrou em 72 colunas, e volta a uma linha só, para o agente o copiar
   sem rejuntar. Com a menção, a regra volta no lugar do bloco quando a
-  nota não se lê ou o Resumo ou os itens dele não existem, e a parte do
-  curto some sozinha quando só ele falta: o hook não pode travar a
-  mensagem.
+  nota não se lê ou o Resumo ou os itens dele não existem, e as partes dos
+  detalhes e do curto somem sozinhas quando só elas faltam: o hook
+  não pode travar a mensagem.
 - "ADR": a forma da citação, com o exemplo do AGENTS.md ("Onde cada
   coisa vive"). Quando a mensagem do autor (o campo prompt do JSON)
   menciona um ADR ("ADR", "ADRs" ou "ADR0029", em qualquer caixa, e não
@@ -60,17 +66,22 @@ ARQUIVO_DE_ADR = re.compile(r"^\d{4}-.+\.md$")
 RESUMO = re.compile(
     r"^\*\*Resumo \((?P<data>\d{4}-\d{2}-\d{2})\):\*\*\s*(?P<resto>.*)$")
 RESUMO_CURTO = re.compile(r"^\*\*Resumo curto:\*\*\s*(?P<resto>.*)$")
+RESUMO_DETALHES = re.compile(r"^\*\*Resumo, detalhes:\*\*\s*(?P<resto>.*)$")
 
 SKILL_DO_CURTO = "i-have-adhd"
 CABECALHO_DO_CURTO = f"Resumo curto, para a skill {SKILL_DO_CURTO} ligada:"
+CABECALHO_DOS_DETALHES = "Resumo, detalhes, porque a mensagem fala deles:"
 ASSUNTO = ("ao tratar do delineamento, das rodadas da avaliação ou do tamanho "
            "do texto")
 QUANDO = f"Mostre o Resumo, um item por linha, {ASSUNTO}"
 QUANDO_O_CURTO = f", e o curto quando a skill {SKILL_DO_CURTO} estiver ligada"
-QUEM_REFAZ = "; quem refizer a conta troca os dois blocos e a data da nota."
+QUANDO_OS_DETALHES = ("; os detalhes, só quando a mensagem falar deles, do "
+                      "delineamento, do entorno ou das rodadas da avaliação")
+QUEM_REFAZ = "; quem refizer a conta troca os blocos e a data da nota."
 REGRA_DAS_PAGINAS = (
     f"Páginas: {ASSUNTO}, leia o Resumo em {NOTA} e mostre-o, um item por "
-    f"linha, e o curto quando a skill {SKILL_DO_CURTO} estiver ligada.")
+    f"linha, e o curto quando a skill {SKILL_DO_CURTO} estiver ligada; a nota "
+    "diz quando vêm os detalhes.")
 # Casa com a mensagem sem os acentos: "páginas", "pagina", "rodadas",
 # "tamanho do TCC", "tamanho de um capítulo", "tamanhos dos capítulos";
 # não "paginação" nem "tamanho do botão". O objeto vem na mesma frase de
@@ -79,9 +90,21 @@ REGRA_DAS_PAGINAS = (
 # objeto; sem isso, o custo é quadrático e "tamanho " repetido passa do
 # timeout do hook.
 MENCAO_DE_PAGINAS = re.compile(
-    r"\b(?:paginas?|delineamentos?|rodadas?"
+    r"\b(?:paginas?|rodadas?"
     r"|tamanhos?\b(?:(?!tamanho)[^.?!])*?"
     r"\b(?:textos?|tccs?|pdfs?|capitulos?|analises?))\b",
+    re.IGNORECASE)
+# Casa com a mensagem sem os acentos e com os espaços normalizados: "o
+# entorno", "as rodadas da avaliação", "mostre os detalhes", "o Resumo com
+# detalhes", "detalhes da conta"; não "a 2.ª rodada" nem "rodada de revisão",
+# que trazem só o Resumo, nem "os detalhes da figura" e "em detalhes". É uma
+# busca por palavras, e não por sentido: "detalhes sobre a figura" dispara, e
+# o falso disparo custa só o peso do bloco.
+MENCAO_DOS_DETALHES = re.compile(
+    r"\b(?:delineamentos?|entornos?|rodadas? d[ea] avaliacao"
+    r"|(?<!\bem )detalhes(?! d(?:[eoa]s?|ess[ea]s?|est[ea]s?) )"
+    r"|detalhes? d(?:[eoa]s?|ess[ea]s?|est[ea]s?) "
+    r"(?:resumo|estimativas?|paginas?|contas?))\b",
     re.IGNORECASE)
 REGRA_DOS_ADRS = (
     "ADR: cite pelo número e pelo nome, num link para o arquivo, "
@@ -139,8 +162,15 @@ def resumo_curto(texto):
     return achado[1] if achado else None
 
 
-def bloco_das_paginas(raiz):
-    """As linhas do bloco "Páginas", ou None sem a nota ou sem o Resumo."""
+def resumo_detalhes(texto):
+    """Os itens do bloco "Resumo, detalhes" da nota, ou None se não há."""
+    achado = bloco(texto, RESUMO_DETALHES)
+    return achado[1] if achado else None
+
+
+def bloco_das_paginas(raiz, com_detalhes):
+    """As linhas do bloco "Páginas", ou None sem a nota ou sem o Resumo; os
+    detalhes da nota vêm com com_detalhes."""
     try:
         texto = (raiz / NOTA).read_text(encoding="utf-8")
     except (OSError, UnicodeError):
@@ -150,10 +180,14 @@ def bloco_das_paginas(raiz):
         return None
     data, lista = achado
     saida = [f"Páginas (Resumo de {data}, {NOTA}):", *lista]
+    detalhes = resumo_detalhes(texto) if com_detalhes else None
+    if detalhes:
+        saida += [CABECALHO_DOS_DETALHES, *detalhes]
     curto = resumo_curto(texto)
     if curto:
         saida += [CABECALHO_DO_CURTO, *curto]
-    saida.append(QUANDO + (QUANDO_O_CURTO if curto else "") + QUEM_REFAZ)
+    saida.append(QUANDO + (QUANDO_O_CURTO if curto else "")
+                 + (QUANDO_OS_DETALHES if detalhes else "") + QUEM_REFAZ)
     return saida
 
 
@@ -200,8 +234,10 @@ def main(argv=None, entrada=None, saida=sys.stdout):
     prompt = dados.get("prompt")
     if not isinstance(prompt, str):
         prompt = ""
-    paginas = (bloco_das_paginas(raiz)
-               if MENCAO_DE_PAGINAS.search(sem_acentos(prompt)) else None)
+    limpo = " ".join(sem_acentos(prompt).split())
+    com_detalhes = bool(MENCAO_DOS_DETALHES.search(limpo))
+    paginas = (bloco_das_paginas(raiz, com_detalhes)
+               if com_detalhes or MENCAO_DE_PAGINAS.search(limpo) else None)
     print("\n".join(paginas or [REGRA_DAS_PAGINAS]), file=saida)
     mencionou = MENCAO_DE_ADR.search(prompt)
     print(linha_dos_adrs(adrs(raiz) if mencionou else []), file=saida)

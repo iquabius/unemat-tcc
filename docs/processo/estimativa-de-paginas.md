@@ -5,19 +5,32 @@ trata do delineamento, das rodadas da avaliação ou do tamanho do texto,
 com os quatro números (decisão do autor em 2026-10-24): o total de
 páginas do PDF sem o anexo de código, as páginas só do texto da
 análise, as páginas do anexo com o código, se ele entrar, e o total
-com o anexo; mais o delineamento e as decisões em aberto. A conta se
-refaz quando o delineamento ou o texto muda. Os dois blocos abaixo vão
-para o chat pelo hook `bin/lembrete-do-chat.py`, na forma da seção "A
-forma do Resumo", quando a mensagem do autor fala do assunto; quando é
-o agente que traz o assunto, ele os lê aqui (decisão do autor em
-2026-11-04).
+com o anexo; mais uma linha com o que fica fora da conta. O bloco
+"Resumo, detalhes" traz o que qualifica a análise e o anexo, o
+delineamento e as decisões em aberto, e sai só quando a mensagem do autor
+fala do delineamento, do entorno do núcleo ou das rodadas da avaliação,
+ou pede os detalhes (decisão do autor em 2026-11-04). A conta se refaz
+quando o delineamento ou o texto muda. Os blocos abaixo vão para o chat
+pelo hook `bin/lembrete-do-chat.py`, na forma da seção "A forma do
+Resumo", quando a mensagem do autor fala do assunto; quando é o agente
+que traz o assunto, ele os lê aqui, pelo mesmo critério (decisão do
+autor em 2026-11-04).
 
 **Resumo (2026-11-04):**
 - PDF sem anexo: ≈ 235 páginas
-- Análise: ≈ 163, com as listagens e os diffs do núcleo no corpo
-- Anexo de código: ≈ 20, só o domínio; o código do núcleo vai ao
-  corpo, junto da análise (ADR 0017)
+- Análise: ≈ 163
+- Anexo de código: ≈ 20
 - PDF com anexo: ≈ 255
+- Fora da conta: o entorno, +71 a +78
+
+**Resumo curto:**
+- ≈ PDF s/anexo 235 | análise 163 | anexo 20 | PDF c/anexo 255
+- fora: entorno +71 a +78
+
+**Resumo, detalhes:**
+- Análise: com as listagens e os diffs do núcleo no corpo
+- Anexo de código: só o domínio; o código do núcleo vai ao corpo, junto
+  da análise (ADR 0017)
 - Delineamento: o núcleo, Web Component e React; a 1.ª rodada nas sete
   interfaces, a 2.ª com treze mudanças, a 3.ª com cinco passos na
   Busca, no Login e no Placar ao Vivo
@@ -26,12 +39,6 @@ o agente que traz o assunto, ele os lê aqui (decisão do autor em
   anexo +71, análise +71, anexo 0, PDF com anexo +71; com a listagem
   inteira: PDF sem anexo +78, análise +78, anexo 0, PDF com anexo +78
 
-**Resumo curto:**
-- ≈ PDF s/anexo 235 | análise 163 | anexo 20 | PDF c/anexo 255
-- núcleo Web Component e React, 3.ª rodada em cinco passos | em aberto:
-  entorno com diff +71/+71/0/+71 · com listagem +78/+78/0/+78 (PDF
-  s/anexo, análise, anexo, PDF c/anexo)
-
 ## A forma do Resumo
 
 O hook lê a forma abaixo (decisão do autor em 2026-10-25, para o leitor
@@ -39,24 +46,27 @@ correr os olhos pelos números em vez de ler um parágrafo):
 
 - a linha `**Resumo (AAAA-MM-DD):**`, com a data da conta, e embaixo um
   item por linha, sempre nesta ordem: PDF sem anexo, análise, anexo de
-  código, PDF com anexo, delineamento e, por fim, uma linha "Em aberto"
-  por decisão pendente, com a tarefa dela e o que ela soma ou tira de
-  cada um dos quatro números, com o sinal; o rótulo vem antes do número,
-  e as alternativas de um mesmo número ficam na linha dele, separadas
-  por "·", com o nome de cada uma entre parênteses;
+  código, PDF com anexo e, por fim, uma linha "Fora da conta" com o que
+  uma decisão pendente pode somar, do menor ao maior valor; o rótulo vem
+  antes do número, e as alternativas de um mesmo número ficam na linha
+  dele, separadas por "·", com o nome de cada uma entre parênteses;
 - o bloco `**Resumo curto:**`, de dois itens, para a sessão com a skill
   `i-have-adhd` ligada: o primeiro com os quatro números e as
-  alternativas, separadas por "·" como no Resumo, o segundo com o
-  delineamento e as decisões em aberto, com as diferenças na ordem dos
-  quatro números; os rótulos abreviados ao mínimo que ainda identifica
-  cada número;
+  alternativas, separadas por "·" como no Resumo, o segundo com o que
+  fica fora da conta; os rótulos abreviados ao mínimo que ainda
+  identifica cada número;
+- o bloco `**Resumo, detalhes:**`, um só para as duas formas: o que
+  qualifica a análise e o anexo, o delineamento e uma linha "Em aberto"
+  por decisão pendente, com a tarefa dela e o que ela soma ou tira de
+  cada um dos quatro números, com o sinal;
 - o item que não cabe em 72 colunas continua na linha seguinte, com
   recuo, e o hook o junta de volta numa linha só.
 
 A decisão pendente em 2026-10-31 é o entorno do núcleo, que fica fora
 da conta e é o primeiro a sair no corte (ADR 0042); a regra vale para
-qualquer outra que a substitua, sem mexer nas outras linhas. O teste do hook confere, na
-nota, que os números dos dois blocos são os mesmos.
+qualquer outra que a substitua, sem mexer nas outras linhas. O teste do
+hook confere, na nota, que os números do Resumo e do curto são os mesmos
+e que os da linha "Fora da conta" estão no "Em aberto".
 
 ## Como se conta
 
@@ -118,7 +128,7 @@ agente, sem fonte: as frações "≈ 1 página por coluna" e "≈ 3 por par",
 as páginas projetadas do pré-texto, da introdução, do capítulo 2, da
 conclusão, das referências e dos apêndices, as ≈ 30 linhas por mudança
 da segunda rodada e o tamanho do Lit. Quem refizer a conta troca os
-dois blocos e a data.
+blocos e a data.
 
 ## A conta de 2026-11-04: o delineamento e o glossário
 
@@ -493,3 +503,8 @@ decisões em aberto, da mesma tabela.
   delineamento e o glossário medidos no PDF; a fórmula de "Como se
   conta" passou de 56 a 72 + análise. As seções anteriores ficam com a
   conta da data delas.
+- 2026-11-04, depois da conta: o autor deixou no Resumo os quatro números
+  e uma linha com o que fica fora da conta. O delineamento, as decisões
+  em aberto e o que qualifica a análise e o anexo foram para o "Resumo,
+  detalhes", que o hook traz só quando a mensagem fala deles, porque
+  ocupavam mais da metade do bloco. Os números não mudaram.

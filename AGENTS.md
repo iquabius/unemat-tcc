@@ -34,13 +34,16 @@ repositório (este, notas, tarefas, ADRs), a citação continua curta.
 
 Ao tratar do delineamento, das rodadas da avaliação ou do tamanho do
 texto, o agente mostra o bloco "Resumo" de
-`docs/processo/estimativa-de-paginas.md`. As duas regras deste trecho
+`docs/processo/estimativa-de-paginas.md`, e o "Resumo, detalhes" quando
+a mensagem do autor fala do delineamento, do entorno do núcleo ou das
+rodadas da avaliação, ou pede os detalhes. As duas regras deste trecho
 chegam a cada mensagem do autor pelo hook `bin/lembrete-do-chat.py`, e a
 forma do Resumo está na nota. O Resumo e a lista dos ADRs só vêm quando
 a mensagem fala do assunto. Sem o autor o ter mencionado, o agente que
 traz o delineamento, as rodadas ou o tamanho do texto lê antes o Resumo
-na nota, e o que traz um ADR lista antes os arquivos de `docs/adr/` e
-copia o nome.
+na nota, com os detalhes quando traz o delineamento, o entorno ou as
+rodadas da avaliação, e o que traz um ADR lista antes os arquivos de
+`docs/adr/` e copia o nome.
 
 ## Tarefas: Beads (`bd`)
 
