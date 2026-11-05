@@ -105,24 +105,32 @@ protótipo com o preâmbulo do trabalho (seção "O protótipo"); 1 cm =
 10. **Cor.** A cor marca o grupo da tecnologia e o canto da grade; o
     modelo de programação se lê pela célula. Nenhuma cor é vermelha nem
     verde, que dizem certo e errado (e trocam de sentido entre o
-    Ocidente e o Oriente). A caixa do núcleo é cheia, em roxo #7B3FA8
-    (`cornucleo`), com o texto branco a 6,7:1, e a do entorno não tem
-    fundo, só a borda preta a 75%. O canto imperativo nos dois eixos
-    leva o azul-escuro do brasão da UNEMAT (#2E215C) clareado 75% para o
-    branco, #CBC8D6 (`corcantoimp`), e o declarativo nos dois eixos, um
-    pêssego claro, #FBE8D8 (`corcantodec`), com o texto preto a 12,8:1 e
-    17,6:1 (decisão do autor em 2026-10-31, entre oito variantes). Em
-    cinza, a luminosidade L* fica em 39 no roxo, 81 no canto imperativo,
-    93 no declarativo e 100 na célula sem tom, e a caixa do núcleo se
-    separa dos cantos a 4,1:1 e 5,7:1 (calculado em 2026-11-01). A cor
-    nunca vai sozinha: a legenda diz o que cada tom marca, e o nome da
-    tecnologia vai escrito na caixa. Figura nova usa estas cores, e não
-    as dos três modelos (grafite #474747, ocre #9A6200 e roxo #7B3FA8, em
-    `corimperativo`, `corgranular` e `correrender`), cujo roxo é o do
-    núcleo: na mesma página, ele diria duas coisas. Por quê: o tom frio
-    marca o canto imperativo, e o quente, o declarativo, e o núcleo se
-    destaca nos dois cantos. A paleta de antes de 2026-10-26 punha o
-    texto branco a 4,45:1 no cinza (#74787B), 4,15:1 no vermelho e 3,07:1
+    Ocidente e o Oriente), salvo o fundo do canto declarativo, um
+    salmão, por decisão do autor em 2026-11-04. A caixa do núcleo é
+    cheia, no índigo vivo do brasão da UNEMAT, #291770 (`cornucleo`), com
+    o texto branco a 14,5:1, e a do entorno leva uma lavanda pálida, o
+    índigo clareado, #DAD5EE (`corentorno`), com o texto preto a 14,7:1 e
+    a borda preta a 75%. O canto imperativo nos dois eixos leva um azul
+    claro, #EAF3FB (`corcantoimp`), e o declarativo nos dois eixos, o
+    salmão, #F9CFC8 (`corcantodec`), sob um padrão de bolinhas
+    (`cantodec`), e o texto preto fica a 18,7:1 e 14,8:1 (decisão do autor
+    em 2026-11-05). A linha da grade (`linha`) é o índigo a 18%,
+    translúcido, a uma diferença de L* de 14,1 do branco, 13,4 do azul e
+    11,8 do salmão. Em cinza, a luminosidade L* fica em 17 no índigo, 95
+    no canto imperativo, 86 no declarativo e na lavanda e 100 na célula
+    sem tom; a caixa do núcleo se separa dos cantos a 12,9:1 e 10,2:1, e
+    os cantos, a 1,27:1 (calculado em 2026-11-05). A cor nunca vai
+    sozinha: as bolinhas separam os cantos em preto e branco, a borda
+    separa a caixa do entorno do canto, a divisa e os rótulos dizem o lado
+    de cada célula, a legenda diz o que cada tom marca, e o nome da
+    tecnologia vai escrito na caixa. Figura nova usa estas cores, e não as
+    dos três modelos (grafite #474747, ocre #9A6200 e roxo #7B3FA8, em
+    `corimperativo`, `corgranular` e `correrender`), que marcam só os
+    modelos de programação. Por quê: o tom frio marca o canto imperativo,
+    o quente, o declarativo, e o núcleo se destaca nos dois cantos; o
+    entorno, claro, fica na família do núcleo, e a lavanda dá cor ao furo
+    do logo do Cycle.js. A paleta de antes de 2026-10-26 punha o texto
+    branco a 4,45:1 no cinza (#74787B), 4,15:1 no vermelho e 3,07:1
     no azul (os dois a 85%), abaixo dos 4,5:1 da WCAG 1.4.3; o cinza e o
     vermelho diferiam 0,017 em luminância e saíam iguais em preto e
     branco; e, na figura de cases.org, só a cor dizia o modelo de cada
