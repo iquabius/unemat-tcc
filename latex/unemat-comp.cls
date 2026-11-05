@@ -728,8 +728,8 @@
   \ifthenelse{\equal{\@coorientador}{}}
    {\ifthenelse{\equal{\@coorientadora}{}}
     {}
-    {\par \textbf{Coorientadora:} Profa. \@coorientadora}}
-   {\par \textbf{Coorientador:} Prof. \@coorientador}}%
+    {\par\smallskip \textbf{Coorientadora:} Profa. \@coorientadora}}
+   {\par\smallskip \textbf{Coorientador:} Prof. \@coorientador}}%
  \vspace*{\stretch{7}}%
  \textoC{1}{\MakeUppercase{\@cidade} \\ \@ano}%
  \onehalfspacing%
