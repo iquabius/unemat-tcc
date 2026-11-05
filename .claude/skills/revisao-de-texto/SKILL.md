@@ -492,7 +492,7 @@ fim, com o comando da seção "Tarefas" do `AGENTS.md`.
    contra o corpo da tarefa ou o pedido da sessão, e o assunto relido
    sozinho, como no `git log --oneline`.
    Depois, pelo subagente read-only sem o contexto da sessão, que a
-   mesma seção pede para todo commit direto no `master`.
+   mesma seção pede para todo commit direto no ramo principal.
    O commit, depois do aprovo, leva
    `texto/*.org`, `latex/capitulos/*.tex`, `texto/fontes/*.org`, `texto/refs.bib` e, se
    a passada fecha ou muda tarefa, o `.beads/issues.jsonl` com só as
@@ -504,8 +504,8 @@ fim, com o comando da seção "Tarefas" do `AGENTS.md`.
    outra sessão deixou no índice. A mensagem termina com uma linha
    `Fontes conferidas:` com chave e página de cada fonte lida na passada,
    chave que o hook confere no `refs.bib`. Antes de commitar, confira
-   que a ponta do `master` anotada no começo da passada (`git rev-parse
-   master`) continua na história (`AGENTS.md`, "Commits"). Mensagem
+   que a ponta do ramo principal anotada no começo da passada (`git rev-parse
+   main`) continua na história (`AGENTS.md`, "Commits"). Mensagem
    que mudou depois do aprovo volta ao autor. Nada de push.
 6. Pendências que sobraram viram tarefa no `bd`; achado de implementação,
    nota em `docs/achados-das-implementacoes.md`.

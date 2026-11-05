@@ -57,7 +57,7 @@ Referências desta skill:
    (`primeira-rodada-reserva-de-passagem`, `segunda-rodada-busca`; as
    rodadas pelo ordinal, como no `GLOSSARY.md`): `plano.md`, `guia.md`,
    `revisao.md` (decisão do autor de 2026-10-13). Cada um entra num commit
-   próprio no `master`, no checkout principal, assim que é entregue: o
+   próprio no ramo principal, no checkout principal, assim que é entregue: o
    guia antes do ditado do autor, a revisão depois, para que o histórico
    mostre o que o agente entregou antes da leitura do autor. São notas de
    `docs/` sem código, e o commit nomeia os arquivos
@@ -83,7 +83,7 @@ Referências desta skill:
 Entrada: a interface e a rodada. Saída: `plano.md` (modelo em
 `references/formatos.md`).
 
-1. `bd ready` e a tarefa do bd da rodada; o sha do `master` que se lê.
+1. `bd ready` e a tarefa do bd da rodada; o sha do ramo principal que se lê.
 2. **Implementações.** As do núcleo (ADR 0013), em
    `interfaces-graficas/<interface>/nucleo/`: na primeira e na
    segunda rodada, o Web Component e o React, em todas as interfaces; na

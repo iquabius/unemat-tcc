@@ -14,9 +14,9 @@ projeto estão em `GLOSSARY.md`; use-os.
 | Termo do projeto | `GLOSSARY.md` | skill `domain-modeling`: definição de uma ou duas frases e o que evitar |
 | Tarefa aberta | Beads (`bd`), exportado em `.beads/issues.jsonl` | seção abaixo |
 | Fonte, nota de referência ou achado que o texto ainda vai absorver | `docs/` e as subpastas dele, com entrada em `docs/README.md` | `docs/AGENTS.md` |
-| Plano, guia de leitura e revisão do agente na avaliação pelas DCs | `docs/avaliacao/<rodada>-<interface>/` | skill do projeto `avaliacao-pelas-dcs`: o guia sai antes da leitura do autor e sem conclusão, a revisão depois do ditado; cada um num commit no `master`; a origem das posições vai numa linha do commit do texto |
+| Plano, guia de leitura e revisão do agente na avaliação pelas DCs | `docs/avaliacao/<rodada>-<interface>/` | skill do projeto `avaliacao-pelas-dcs`: o guia sai antes da leitura do autor e sem conclusão, a revisão depois do ditado; cada um num commit no ramo principal; a origem das posições vai numa linha do commit do texto |
 | Convenção de código, pastas ou ambiente | `interfaces-graficas/AGENTS.md` | |
-| Mudança em código (`interfaces-graficas/`, `bin/`, scripts), ferramentas ou `AGENTS.md` | numa worktree, em ramo próprio, que chega ao `master` revisado | seção "Código: ramo, revisão, merge" abaixo |
+| Mudança em código (`interfaces-graficas/`, `bin/`, scripts), ferramentas ou `AGENTS.md` | numa worktree, em ramo próprio, que chega ao ramo principal revisado | seção "Código: ramo, revisão, merge" abaixo |
 | Feedback de escrita e revisão bibliográfica | não vai para o repositório | skill `escrita-academica`; o que sobra vira tarefa no `bd` ou nota em `docs/` |
 | Frase nova ou alterada em `texto/*.org` | direto no `.org` do checkout principal; o commit espera a revisão | `texto/AGENTS.md` e skill do projeto `revisao-de-texto` (ADR 0023) |
 | Cópia de uma fonte lida: PDF, página salva, texto extraído | `acervo/` do checkout principal, fora do git (ADR 0038) | a obra com chave no `refs.bib` na raiz, como `acervo/<chave>-<palavras>[.<variante>].pdf`, com de uma a três palavras, em geral do título, sem acento; a sem chave, com o mesmo nome, com autor e ano no lugar da chave, na pasta do tipo; de onde cada cópia veio, em `acervo/procedencia.tsv` (ADR 0039; a regra está na seção "Texto"); mover uma cópia troca o caminho, na matriz e na tabela, no mesmo commit |
@@ -216,18 +216,18 @@ gênero neutro.
 
 ## Código: ramo, revisão, merge
 
-O texto fica no `master` do checkout principal, com a revisão de
+O texto fica no ramo principal (`main`) do checkout principal, com a revisão de
 `texto/AGENTS.md`. Todo o resto que muda código, ferramenta ou instrução
-de agente chega ao `master` por um ramo revisado (decisão de 2026-10-07,
+de agente chega ao ramo principal por um ramo revisado (decisão de 2026-10-07,
 revista em 2026-10-14, a mesma dos dotfiles). O que foi enviado é
-registro e não se reescreve, e o que está no `master` só na mensagem,
+registro e não se reescreve, e o que está no ramo principal só na mensagem,
 antes do push e com o aprovo do autor (seção "Commits"); o ramo ainda
 não juntado é provisório, e a história dele se condensa antes do merge
 (passo 5).
 
-1. **Worktree em ramo próprio**, a partir do `master`, criada pela sessão
+1. **Worktree em ramo próprio**, a partir do ramo principal, criada pela sessão
    aberta no checkout principal:
-   `git worktree add -b <tarefa> .claude/worktrees/<tarefa> master`, e
+   `git worktree add -b <tarefa> .claude/worktrees/<tarefa> main`, e
    logo depois a ferramenta `EnterWorktree` com `path` nela. Daí até o
    `ExitWorktree` do passo 6, o Claude Code prende a sessão à worktree:
    recusa o Edit e o Write no checkout principal e o git apontado para
@@ -242,19 +242,19 @@ não juntado é provisório, e a história dele se condensa antes do merge
    usa o banco do `bd` do checkout principal (seção "Tarefas").
 2. **Primeira versão commitada** assim que roda e as conferências passam
    (as capturas de `interfaces-graficas/AGENTS.md`, os testes de `bin/`).
-   `GIT_REVISAO_BASE=$(git merge-base master HEAD)
+   `GIT_REVISAO_BASE=$(git merge-base main HEAD)
    bin/testes-da-revisao.py` roda só as que o ramo pede, contando o que
    ainda não foi commitado, com a escolha do passo 5; com `--mostrar`, só
    diz quais.
 3. **Revisão do ramo inteiro.** Quando o ramo muda código (os caminhos de
    `.config/revisao`: `bin/`, scripts, `interfaces-graficas/` menos
    capturas, `.org` e `.md`, o `.dir-locals.el` e o `.tool-versions`), rode a skill
-   `revisao-rigorosa` sobre `$(git merge-base master HEAD)...HEAD`. Ramo só de
+   `revisao-rigorosa` sobre `$(git merge-base main HEAD)...HEAD`. Ramo só de
    instrução ou documentação de ferramenta (`AGENTS.md`, `readme.org`)
    dispensa a revisão, mas não o ramo. ADR, nota de `docs/` e tarefa
-   seguem o trabalho que as gera: com o texto, no `master`; com o código,
+   seguem o trabalho que as gera: com o texto, no ramo principal; com o código,
    no ramo. Em todo ramo, com código ou sem, as mensagens de `git log
-   $(git merge-base master HEAD)..HEAD` passam pela checagem de fatos da
+   $(git merge-base main HEAD)..HEAD` passam pela checagem de fatos da
    skill `checagem-de-fatos` (cartucho
    `cartuchos-de-fatos/mensagem-de-commit.md` da `mensagem-de-commit`): na
    `revisao-rigorosa`, é o eixo Fatos; no ramo só de instrução, o subagente
@@ -262,7 +262,7 @@ não juntado é provisório, e a história dele se condensa antes do merge
    diz, regra citada do `AGENTS.md` e o verbo dela, número, data, "só
    comentário" se conferem na árvore, e o achado se conserta no passo 4,
    porque no ramo o conserto é de graça, e a mensagem que chega ao
-   `master` só se reescreve pela regra da seção "Commits" (decisão de
+   ramo principal só se reescreve pela regra da seção "Commits" (decisão de
    2026-10-17, revista em 2026-10-26).
 4. **Cada achado vira um conserto** no ramo: `git commit --fixup=<commit
    que ele corrige>`, ou commit novo quando ele não corrige um commit só.
@@ -275,7 +275,7 @@ não juntado é provisório, e a história dele se condensa antes do merge
    ```sh
    # na worktree
    revisada=$(git rev-parse HEAD)
-   GIT_SEQUENCE_EDITOR=: git rebase -i --autosquash "$(git merge-base master HEAD)"
+   GIT_SEQUENCE_EDITOR=: git rebase -i --autosquash "$(git merge-base main HEAD)"
    git diff "$revisada" HEAD   # tem de sair vazio
    ```
 
@@ -298,19 +298,19 @@ não juntado é provisório, e a história dele se condensa antes do merge
    ponta fica sem marca.
    Achado que o autor decide deixar de pé, ou teste que não dá para
    rodar: `git revisao excecao -m "<motivo do autor>"`, que só o autor
-   decide. Nenhum commit `fixup!` chega ao `master`, e o que já está
+   decide. Nenhum commit `fixup!` chega ao ramo principal, e o que já está
    nele só se reescreve pela regra da seção "Commits".
-6. **Merge**, montado na worktree e levado ao `master` por fast-forward,
+6. **Merge**, montado na worktree e levado ao ramo principal por fast-forward,
    porque o índice do checkout principal pode guardar o texto não
    aprovado e o `git merge --no-ff` recusa índice com mudança (o fast-forward o
    preserva, testado em 2026-10-07). O fast-forward roda no checkout
    principal, depois do `ExitWorktree` com `keep`: de outra worktree, o
-   git recusa avançar o `master` que está em uso nele (`git branch -f` e
+   git recusa avançar o ramo principal que está em uso nele (`git branch -f` e
    `git push .`, testados em 2026-10-23):
 
    ```sh
    # na worktree
-   git switch --detach master
+   git switch --detach main
    git merge --ff-only <tarefa> ||
        git merge --no-ff -m "Junta o ramo <tarefa>: <o que o ramo traz>" <tarefa>
    # ExitWorktree com keep: a sessão volta ao checkout principal
@@ -335,10 +335,10 @@ não juntado é provisório, e a história dele se condensa antes do merge
      nunca se commita o `bd export`, e o código da resolução passa pela
      `revisao-rigorosa`; os comandos estão em
      `docs/processo/casos-raros-do-merge.md`.
-   - Se o `master` andou entre o merge na worktree e o fast-forward ("Not
+   - Se o ramo principal andou entre o merge na worktree e o fast-forward ("Not
      possible to fast-forward"), volte à worktree com o `EnterWorktree`
-     e refaça o passo desde o `git switch --detach master`.
-   - Se `git log --oneline master..<tarefa>` listar commits além dos do
+     e refaça o passo desde o `git switch --detach main`.
+   - Se `git log --oneline main..<tarefa>` listar commits além dos do
      ramo, não faça o merge (`git merge --abort`, se ele já começou): a
      mesma nota traz o cherry-pick que leva só os do ramo.
    - O ramo não mexe em `texto/`, salvo `texto/AGENTS.md` e o link
@@ -347,17 +347,17 @@ não juntado é provisório, e a história dele se condensa antes do merge
    - Commit marcado reescrito com a mesma árvore e as mesmas árvores dos
      pais (uma mensagem refeita) herda a marca. O que
      muda algum arquivo, nele ou no pai, como o reaplicado sobre um
-     `master` que andou, a perde: revise de novo e marque com `git revisao
+     ramo principal que andou, a perde: revise de novo e marque com `git revisao
      pronto`, ou, se o autor decidir, `git revisao excecao -m` dizendo o
      que mudou.
 7. **O push é do autor.** O agente não faz push.
 
 Portões: o pre-push (`git-revisao`, hook global da camada privada dos
-dotfiles) recusa commit de código no `master` sem a marca que o cubra; a
+dotfiles) recusa commit de código no ramo principal sem a marca que o cubra; a
 marca é uma nota local em `refs/notes/revisao`, que não vai para o GitHub.
-O pre-commit recusa commit de agente no `master` que mexa no código; o
+O pre-commit recusa commit de agente no ramo principal que mexa no código; o
 git não o chama em `cherry-pick`, `revert` nem `am`, e o que eles
-levarem ao `master` só o pre-push pega. Os hooks do Claude da camada
+levarem ao ramo principal só o pre-push pega. Os hooks do Claude da camada
 privada recusam as formas diretas de pular os hooks (`--no-verify`,
 `core.hooksPath`, `hook.*`, a configuração global trocada pelo
 ambiente), escrever as notas da revisão à mão e o merge pelo GitHub, e
@@ -416,7 +416,7 @@ fonte, como os outros. O assunto se relê sozinho, como sai no `git log
 --oneline`, e é falso quando diz mais do que o commit fez ("Tira as
 oito DCs" pelo commit que tira a frase que as excluía).
 
-O commit feito direto no `master` (o texto, as tarefas) não passa pela
+O commit feito direto no ramo principal (o texto, as tarefas) não passa pela
 revisão de um ramo, e a conferência do agente que escreveu a mensagem é
 cega para o erro que ele mesmo trouxe, como o nome de autor copiado de
 uma tarefa (2026-10-26). Antes dele, um subagente read-only, sem o
@@ -428,25 +428,25 @@ antes de mostrar a mensagem; no commit do texto, a mensagem vai ao autor
 junto do diff, no mesmo aprovo.
 
 Esse é o momento em que o conserto é de graça. Depois do commit, no
-ramo, o passo 4 de "Código: ramo, revisão, merge"; no `master`, o
-commit ainda não enviado (`git log origin/master..master`) se conserta
+ramo, o passo 4 de "Código: ramo, revisão, merge"; no ramo principal, o
+commit ainda não enviado (`git log origin/main..main`) se conserta
 só na mensagem e com o aprovo do autor (decisão de 2026-10-26), sem
 levar o texto não aprovado do índice nem da árvore:
 
 - a ponta: `git commit --amend --only -F <arquivo>`, que troca só a
   mensagem;
-- um commit anterior: o rebase numa worktree destacada no `master`,
+- um commit anterior: o rebase numa worktree destacada no ramo principal,
   que muda as mensagens e mantém as árvores
   (`docs/processo/casos-raros-do-merge.md`).
 
 O commit enviado não se reescreve: o erro fica como errata na próxima
-mensagem que tocar o assunto. Toda sessão que trabalha no `master` anota
-a ponta ao começar (`git rev-parse master`) e, antes de cada commit,
+mensagem que tocar o assunto. Toda sessão que trabalha no ramo principal anota
+a ponta ao começar (`git rev-parse main`) e, antes de cada commit,
 confere que ela continua na história
-(`git merge-base --is-ancestor <ponta anotada> master`). Se não
-continua, o `master` foi reescrito: ela relê o `git log`, troca os shas
-que a mensagem cita e anota a ponta nova. O ramo que saiu do `master`
-antigo chega ao novo pelo cherry-pick da mesma nota, que leva só os
+(`git merge-base --is-ancestor <ponta anotada> main`). Se não
+continua, o ramo principal foi reescrito: ela relê o `git log`, troca os shas
+que a mensagem cita e anota a ponta nova. O ramo que saiu da história de
+antes da reescrita chega à nova pelo cherry-pick da mesma nota, que leva só os
 commits dele; o merge traria de volta os commits reescritos.
 
 Sha de um commit do mesmo ramo muda no rebase do passo 5: cite o assunto
