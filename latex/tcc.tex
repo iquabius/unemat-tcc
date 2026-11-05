@@ -77,15 +77,19 @@
 % Decisão do autor em 2026-11-05: a caixa do núcleo, cheia, no índigo vivo do
 % brasão da UNEMAT (#291770), com o texto branco a 14,5:1, e a faixa dos logos
 % numa violeta sóbria (#403275), a 1,33:1 do índigo, em que os logos para fundo
-% escuro se leem; o canto imperativo num azul claro (#DDEBF7) e o declarativo num
-% salmão (#F7BDB5). O núcleo se destaca nos dois cantos, a 11,9:1 e 8,9:1, e o
-% par frio em cima e quente embaixo diz a divisão. O texto preto a 17,3:1 e
-% 12,9:1 nos cantos; em cinza, luminosidade L* 100 (célula sem tom), 92 (canto
-% imperativo), 82 (canto declarativo), 26 (faixa) e 17 (núcleo).
+% escuro se leem; a caixa do entorno numa lavanda pálida (#DAD5EE), o índigo
+% clareado, que dá cor ao furo do logo do Cycle.js e deixa o entorno claro e o
+% núcleo escuro na mesma família; o canto imperativo num azul claro (#EAF3FB) e
+% o declarativo num salmão claro (#F9CFC8), para a lavanda se destacar deles. O
+% núcleo se destaca nos dois cantos, a 12,9:1 e 10,2:1, e o par frio em cima e
+% quente embaixo diz a divisão. O texto preto a 18,7:1 e 14,8:1 nos cantos e a
+% 14,7:1 na lavanda; em cinza, luminosidade L* 100 (célula sem tom), 95 (canto
+% imperativo), 86 (canto declarativo e entorno), 26 (faixa) e 17 (núcleo).
 \definecolor{cornucleo}{HTML}{291770}
 \definecolor{corfaixa}{HTML}{403275}
-\definecolor{corcantoimp}{HTML}{DDEBF7}
-\definecolor{corcantodec}{HTML}{F7BDB5}
+\definecolor{corentorno}{HTML}{DAD5EE}
+\definecolor{corcantoimp}{HTML}{EAF3FB}
+\definecolor{corcantodec}{HTML}{F9CFC8}
 
 % O logo de cada tecnologia, pelo texto escrito na caixa, com 7,8 pt de altura,
 % um pouco acima do H do nome (6,5 pt), porque o logo, de contorno irregular,
@@ -156,7 +160,7 @@
       outer sep=0pt, text=white, path picture={\fill[corfaixa]
         (path picture bounding box.south west) rectangle
         ([xshift=15.6pt]path picture bounding box.north west);}},
-    entorno/.style={tec, fill=white, draw=black!75, line width=0.6pt,
+    entorno/.style={tec, fill=corentorno, draw=black!75, line width=0.6pt,
       path picture={\draw[black!75, line width=0.4pt]
         ([xshift=15.3pt]path picture bounding box.south west) --
         ([xshift=15.3pt]path picture bounding box.north west);}},
@@ -164,8 +168,8 @@
       draw=none, path picture={\fill[corfaixa]
         (path picture bounding box.south west) rectangle
         ([xshift=4pt]path picture bounding box.north west);}},
-    amostraentorno/.style={amostra, rounded corners=2pt, draw=black!75,
-      line width=0.6pt, path picture={\draw[black!75, line width=0.4pt]
+    amostraentorno/.style={amostra, rounded corners=2pt, fill=corentorno,
+      draw=black!75, line width=0.6pt, path picture={\draw[black!75, line width=0.4pt]
         ([xshift=4pt]path picture bounding box.south west) --
         ([xshift=4pt]path picture bounding box.north west);}},
     % Um passo por seta, o traço pela rodada.
@@ -176,7 +180,7 @@
     % As células: as linhas da grade, a divisa entre o imperativo e o
     % declarativo em cada eixo, e os tons dos dois cantos.
     % A linha translúcida acompanha o fundo e fica com quase o mesmo contraste
-    % no branco e nos dois cantos (diferença de L* de 14,1, 12,7 e 11,1).
+    % no branco e nos dois cantos (diferença de L* de 14,1, 13,4 e 11,8).
     linha/.style={draw=cornucleo, draw opacity=0.18, line width=0.4pt},
     divisa/.style={draw=black!70, line width=0.8pt,
       dash pattern=on 3pt off 2pt},
