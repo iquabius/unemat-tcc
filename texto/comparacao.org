@@ -203,12 +203,12 @@
     };
 
     % As bordas das células, tiradas das caixas: o meio de cada vão entre
-    % colunas e entre fileiras, e 0,25 cm além das caixas nas bordas.
-    \coordinate (x0) at ([xshift=-0.25cm]wc.west);
+    % colunas e entre fileiras, e 0,18 cm além das caixas nas bordas.
+    \coordinate (x0) at ([xshift=-0.18cm]wc.west);
     \path (wc.east) -- (react.west) coordinate[midway] (x1);
     \path (react.east) -- (solid.west) coordinate[midway] (x2);
     \path (solid.east) -- (solid.east -| reactder.west) coordinate[midway] (x3);
-    \coordinate (x4) at ([xshift=0.25cm]reactder.east);
+    \coordinate (x4) at ([xshift=0.18cm]reactder.east);
     \coordinate (y0) at ([yshift=0.3cm]eff.north);
     \coordinate (y1) at ([yshift=0.3cm]lit.north);
     \path (wc.south) -- (wc.south |- usered.north) coordinate[midway] (y2);
@@ -280,8 +280,8 @@
     \matrix[matrix of nodes, anchor=north, column sep=3pt, inner sep=0pt,
         nodes={anchor=base west, font=\scriptsize}] (leg1)
         at ([yshift=-0.35cm]base) {
-      |[amostra, fill=cornucleo]| {} & núcleo &[0.45cm]
-      |[amostra, draw=black!75, line width=0.6pt]| {} & entorno &[0.45cm]
+      |[amostranucleo]| {} & núcleo &[0.45cm]
+      |[amostraentorno]| {} & entorno &[0.45cm]
       |[amostra, fill=corcantoimp, draw=black!25]| {} & imperativo nos dois eixos &[0.45cm]
       |[amostra, cantodec, draw=black!25]| {} & declarativo nos dois eixos \\
     };

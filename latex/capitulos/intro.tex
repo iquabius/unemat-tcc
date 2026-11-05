@@ -206,7 +206,7 @@ de conformidade e as capturas ficam em \url{https://github.com/iquabius/unemat-t
     |[minimum width=2.98cm, minimum height=0.35cm] (seq)| {} & & & \\
     |[nucleo, largo] (wc)| \nagrade{Web Component} &
       |[nucleo] (react)| \nagrade{React} &
-      |[minimum width=2.2cm] (gra)| {} & \\
+      |[minimum width=1.75cm] (gra)| {} & \\
     & |[nucleo] (usered)| \nagradecom{React}{com \texttt{useReducer}} & & \\
     |[nucleo, largo] (wcrx)| \nagradecom{Web Component}{com RxJS} &
       |[nucleo] (reactrx)| \nagradecom{React}{com RxJS} & &
@@ -214,12 +214,12 @@ de conformidade e as capturas ficam em \url{https://github.com/iquabius/unemat-t
   };
 
   % As bordas das células, tiradas das caixas: o meio de cada vão entre
-  % colunas e entre fileiras, e 0,25 cm além das caixas nas bordas.
-  \coordinate (x0) at ([xshift=-0.25cm]wc.west);
+  % colunas e entre fileiras, e 0,18 cm além das caixas nas bordas.
+  \coordinate (x0) at ([xshift=-0.18cm]wc.west);
   \path (wc.east) -- (react.west) coordinate[midway] (x1);
   \path (react.east) -- (gra.west) coordinate[midway] (x2);
   \path (gra.east) -- (gra.east -| reactder.west) coordinate[midway] (x3);
-  \coordinate (x4) at ([xshift=0.25cm]reactder.east);
+  \coordinate (x4) at ([xshift=0.18cm]reactder.east);
   \coordinate (y0) at ([yshift=0.3cm]seq.north);
   \path (seq.south) -- (wc.north) coordinate[midway] (y1);
   \path (wc.south) -- (wc.south |- usered.north) coordinate[midway] (y2);

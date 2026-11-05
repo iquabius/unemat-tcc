@@ -75,45 +75,99 @@
 \usetikzlibrary{backgrounds}
 
 % Decisão do autor em 2026-11-05: a caixa do núcleo, cheia, no índigo vivo do
-% brasão da UNEMAT (#291770), com o texto branco a 14,5:1; o canto imperativo num
-% azul claro (#DDEBF7) e o declarativo num salmão (#F7BDB5). O núcleo se destaca
-% nos dois cantos, a 11,9:1 e 8,9:1, e o par frio em cima e quente embaixo diz a
-% divisão. O texto preto a 17,3:1 e 12,9:1 nos cantos; em cinza, luminosidade
-% L* 100 (célula sem tom), 92 (canto imperativo), 82 (canto declarativo) e 17
-% (núcleo).
+% brasão da UNEMAT (#291770), com o texto branco a 14,5:1, e a faixa dos logos
+% numa violeta sóbria (#403275), a 1,33:1 do índigo, em que os logos para fundo
+% escuro se leem; o canto imperativo num azul claro (#DDEBF7) e o declarativo num
+% salmão (#F7BDB5). O núcleo se destaca nos dois cantos, a 11,9:1 e 8,9:1, e o
+% par frio em cima e quente embaixo diz a divisão. O texto preto a 17,3:1 e
+% 12,9:1 nos cantos; em cinza, luminosidade L* 100 (célula sem tom), 92 (canto
+% imperativo), 82 (canto declarativo), 26 (faixa) e 17 (núcleo).
 \definecolor{cornucleo}{HTML}{291770}
+\definecolor{corfaixa}{HTML}{403275}
 \definecolor{corcantoimp}{HTML}{DDEBF7}
 \definecolor{corcantodec}{HTML}{F7BDB5}
 
+% O logo de cada tecnologia, pelo texto escrito na caixa, com 7,8 pt de altura,
+% um pouco acima do H do nome (6,5 pt), porque o logo, de contorno irregular,
+% parece menor que a letra; a origem dos arquivos está em img/grade/README.org.
+% Nenhum logo se recolore: no núcleo, a variante oficial para fundo escuro, onde há.
+\newlength{\alturaicone}
+\setlength{\alturaicone}{7.8pt}
+\newcommand{\iconegrade}[2]{%
+  \expandafter\def\csname iconegrade@\detokenize{#1}\endcsname{#2}}
+\iconegrade{Web Component}{wc}
+\iconegrade{React}{react}
+\iconegrade{Lit}{lit}
+\iconegrade{Solid}{solid}
+\iconegrade{Cycle.js}{cycle}
+\iconegrade{com Effection}{effection}
+\iconegrade{com RxJS}{rx}
+\iconegrade{com derivados no RxJS}{rx}
+\newcommand{\imagemgrade}[1]{\ifcsname iconegrade@\detokenize{#1}\endcsname
+  \includegraphics[height=\alturaicone]{img/grade/\csname iconegrade@\detokenize{#1}\endcsname}\fi}
+% Uma linha da caixa: uma vaga de 9,6 pt para o logo, a do mais largo, no meio
+% da faixa de 15,6 pt, e o texto 3 pt depois dela, o mesmo que separa a vaga da
+% borda da faixa. A área de texto começa 2,3 pt depois da borda visível da caixa.
+\newcommand{\linhagrade}[1]{\makebox[\linewidth][l]{\strut\hspace*{0.7pt}%
+  \makebox[9.6pt][c]{\raisebox{\dimexpr.5\fontcharht\font`H-.5\alturaicone\relax}{%
+    \imagemgrade{#1}}}\hspace*{6pt}#1\hfill}}
+
 % O nome de uma tecnologia na grade, numa linha de altura fixa; com o
 % modo, \nagradecom põe o que a implementação acrescenta ("com RxJS") na
-% segunda linha, menor e sem negrito, para todas as caixas de duas linhas
-% terem a mesma altura (decisão do autor em 2026-10-31).
-\newcommand{\nagrade}[1]{\parbox[c][15pt][c]{\linewidth}{\centering #1}}
-\newcommand{\nagradecom}[2]{\parbox[c][24pt][c]{\linewidth}{\centering #1\par
-  \vspace{-1pt}{\scriptsize\mdseries #2}}}
+% segunda linha, menor, para todas as caixas de duas linhas terem a mesma
+% altura (decisão do autor em 2026-10-31). A segunda linha sem logo deixa o
+% da primeira no meio da faixa, sem meia faixa vazia.
+\newcommand{\nagrade}[1]{\parbox[c][15pt][c]{\linewidth}{\linhagrade{#1}}}
+\newcommand{\nagradecom}[2]{\parbox[c][27pt][c]{\linewidth}{%
+  \ifcsname iconegrade@\detokenize{#2}\endcsname
+    \linhagrade{#1}\par\vspace{1.5pt}{\scriptsize\mdseries\linhagrade{#2}}%
+  \else
+    \makebox[\linewidth][l]{\hspace*{0.7pt}%
+      \parbox[c]{9.6pt}{\centering\imagemgrade{#1}}\hspace*{6pt}%
+      \parbox[c]{\dimexpr\linewidth-16.3pt}{\strut #1\par
+        \vspace{1.5pt}{\scriptsize\mdseries\strut #2}}}%
+  \fi}}
 
-% A grade: quatro colunas de 2,72 cm (a caixa cabe o "Web Component" em
-% negrito, 2,50 cm) com 0,5 cm entre elas, a coluna dos rótulos à
-% esquerda; o vão de 0,5 cm deixa o corpo da seta à vista além da ponta.
+% A grade: quatro colunas com 0,5 cm entre elas, a coluna dos rótulos à
+% esquerda; o vão de 0,5 cm deixa o corpo da seta à vista além da ponta. O
+% nome vai sem negrito, para a faixa dos logos caber na caixa (decisão do autor
+% em 2026-11-05).
 \tikzset{
   grade/.style={
     font=\scriptsize,
     >={Stealth[length=5pt]},
     celulas/.style={matrix of nodes, column sep=0.5cm, row sep=0.5cm,
       inner sep=0pt, outer sep=0pt, nodes={anchor=center}},
-    tec/.style={rounded corners=2pt, inner sep=2pt, minimum width=2.72cm,
-      text width=2.58cm, align=center, font=\footnotesize\bfseries,
+    tec/.style={rounded corners=2pt, inner sep=2pt, minimum width=2.78cm,
+      text width=2.64cm, align=center, font=\footnotesize\mdseries,
       execute at begin node={\hyphenpenalty=10000 }},
     % A largura da caixa pelo nome mais longo da coluna: a do Web Component
     % e a dos combinadores ("com derivados no RxJS") um pouco mais largas, a
     % do Solid, sozinho na coluna granular, mais estreita; a coluna segue a
     % caixa.
-    largo/.style={minimum width=2.98cm, text width=2.84cm},
-    maislargo/.style={minimum width=3.14cm, text width=3.0cm},
-    estreito/.style={minimum width=2.2cm, text width=2.06cm},
-    nucleo/.style={tec, fill=cornucleo, text=white},
-    entorno/.style={tec, draw=black!75, line width=0.6pt},
+    largo/.style={minimum width=3.14cm, text width=3cm},
+    maislargo/.style={minimum width=3.54cm, text width=3.4cm},
+    estreito/.style={minimum width=1.75cm, text width=1.61cm},
+    % A faixa dos logos: de violeta no núcleo, encostada na borda, sem traço em
+    % volta; no entorno, só um fio. O núcleo sem traço leva os 0,3 pt que o traço
+    % do entorno põe para fora no inner sep, e o fio se mede do caminho, 0,3 pt
+    % para dentro da borda visível. A amostra da legenda repete as duas formas.
+    nucleo/.style={tec, fill=cornucleo, draw=none, inner sep=2.3pt,
+      outer sep=0pt, text=white, path picture={\fill[corfaixa]
+        (path picture bounding box.south west) rectangle
+        ([xshift=15.6pt]path picture bounding box.north west);}},
+    entorno/.style={tec, fill=white, draw=black!75, line width=0.6pt,
+      path picture={\draw[black!75, line width=0.4pt]
+        ([xshift=15.3pt]path picture bounding box.south west) --
+        ([xshift=15.3pt]path picture bounding box.north west);}},
+    amostranucleo/.style={amostra, rounded corners=2pt, fill=cornucleo,
+      draw=none, path picture={\fill[corfaixa]
+        (path picture bounding box.south west) rectangle
+        ([xshift=4pt]path picture bounding box.north west);}},
+    amostraentorno/.style={amostra, rounded corners=2pt, draw=black!75,
+      line width=0.6pt, path picture={\draw[black!75, line width=0.4pt]
+        ([xshift=4pt]path picture bounding box.south west) --
+        ([xshift=4pt]path picture bounding box.north west);}},
     % Um passo por seta, o traço pela rodada.
     primeiras/.style={-{Stealth[length=7pt, width=6pt]}, line width=1.6pt},
     terceira/.style={->, line width=0.8pt},
