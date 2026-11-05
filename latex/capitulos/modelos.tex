@@ -290,6 +290,7 @@ Nas respostas abertas, sete participantes preferem o código procedural por ser
 mais fácil de depurar \cite[p. 9]{zid2024}.
 
   \begin{listing}[htbp]
+    \centering
     \caption{Os preços positivos formatados com o laço \texttt{for}.}
     \begin{minted}{typescript}
 function formatarPreco(preco: number): string {
@@ -304,11 +305,12 @@ for (let i = 0; i < precos.length; i++) {
   }
 }
     \end{minted}
-    \small Fonte: elaborado pelo autor.
+    \small Fonte: elaborado pelo autor.\par
     \label{code:precos-for}
   \end{listing}
 
   \begin{listing}[htbp]
+    \centering
     \caption{Os mesmos preços formatados com o \texttt{filter} e o
       \texttt{map}, com a \texttt{formatarPreco} do
       Código~\ref{code:precos-for}.}
@@ -318,7 +320,7 @@ const formatados = precos
   .filter((preco) => preco > 0)
   .map(formatarPreco);
     \end{minted}
-    \small Fonte: elaborado pelo autor.
+    \small Fonte: elaborado pelo autor.\par
     \label{code:precos-map}
   \end{listing}
 \section{Programação reativa}
@@ -451,6 +453,7 @@ muda não precisa procurar no código onde se escreve a atualização dele: bast
 ler a declaração.
 
   \begin{listing}[htbp]
+    \centering
     \caption{O contador com a orquestração por atribuição.}
     \begin{minted}{typescript}
 let valor = 0;
@@ -459,11 +462,12 @@ botao.addEventListener("click", () => {
   caixa.textContent = String(valor);
 });
     \end{minted}
-    \small Fonte: elaborado pelo autor.
+    \small Fonte: elaborado pelo autor.\par
     \label{code:contador-atribuicao}
   \end{listing}
 
   \begin{listing}[htbp]
+    \centering
     \caption{O contador com a orquestração por mensagem.}
     \begin{minted}{typescript}
 type Mensagem = { tipo: "incrementar" };
@@ -481,11 +485,12 @@ botao.addEventListener("click", () => {
   caixa.textContent = String(valor);
 });
     \end{minted}
-    \small Fonte: elaborado pelo autor.
+    \small Fonte: elaborado pelo autor.\par
     \label{code:contador-mensagem}
   \end{listing}
 
   \begin{listing}[htbp]
+    \centering
     \caption{O contador com a orquestração por acumulação, no RxJS.}
     \begin{minted}{typescript}
 import { fromEvent, scan } from "rxjs";
@@ -496,7 +501,7 @@ fromEvent(botao, "click")
     caixa.textContent = String(valor);
   });
     \end{minted}
-    \small Fonte: elaborado pelo autor.
+    \small Fonte: elaborado pelo autor.\par
     \label{code:contador-acumulacao}
   \end{listing}
 \section{Dimensões Cognitivas de Notações}

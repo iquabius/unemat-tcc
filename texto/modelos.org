@@ -297,6 +297,7 @@ trabalhos relacionados.
 
   #+BEGIN_EXPORT latex
   \begin{listing}[htbp]
+    \centering
     \caption{Os preços positivos formatados com o laço \texttt{for}.}
     \begin{minted}{typescript}
 function formatarPreco(preco: number): string {
@@ -311,13 +312,14 @@ for (let i = 0; i < precos.length; i++) {
   }
 }
     \end{minted}
-    \small Fonte: elaborado pelo autor.
+    \small Fonte: elaborado pelo autor.\par
     \label{code:precos-for}
   \end{listing}
   #+END_EXPORT
 
   #+BEGIN_EXPORT latex
   \begin{listing}[htbp]
+    \centering
     \caption{Os mesmos preços formatados com o \texttt{filter} e o
       \texttt{map}, com a \texttt{formatarPreco} do
       Código~\ref{code:precos-for}.}
@@ -327,7 +329,7 @@ const formatados = precos
   .filter((preco) => preco > 0)
   .map(formatarPreco);
     \end{minted}
-    \small Fonte: elaborado pelo autor.
+    \small Fonte: elaborado pelo autor.\par
     \label{code:precos-map}
   \end{listing}
   #+END_EXPORT
@@ -462,6 +464,7 @@ const formatados = precos
 
   #+BEGIN_EXPORT latex
   \begin{listing}[htbp]
+    \centering
     \caption{O contador com a orquestração por atribuição.}
     \begin{minted}{typescript}
 let valor = 0;
@@ -470,13 +473,14 @@ botao.addEventListener("click", () => {
   caixa.textContent = String(valor);
 });
     \end{minted}
-    \small Fonte: elaborado pelo autor.
+    \small Fonte: elaborado pelo autor.\par
     \label{code:contador-atribuicao}
   \end{listing}
   #+END_EXPORT
 
   #+BEGIN_EXPORT latex
   \begin{listing}[htbp]
+    \centering
     \caption{O contador com a orquestração por mensagem.}
     \begin{minted}{typescript}
 type Mensagem = { tipo: "incrementar" };
@@ -494,13 +498,14 @@ botao.addEventListener("click", () => {
   caixa.textContent = String(valor);
 });
     \end{minted}
-    \small Fonte: elaborado pelo autor.
+    \small Fonte: elaborado pelo autor.\par
     \label{code:contador-mensagem}
   \end{listing}
   #+END_EXPORT
 
   #+BEGIN_EXPORT latex
   \begin{listing}[htbp]
+    \centering
     \caption{O contador com a orquestração por acumulação, no RxJS.}
     \begin{minted}{typescript}
 import { fromEvent, scan } from "rxjs";
@@ -511,7 +516,7 @@ fromEvent(botao, "click")
     caixa.textContent = String(valor);
   });
     \end{minted}
-    \small Fonte: elaborado pelo autor.
+    \small Fonte: elaborado pelo autor.\par
     \label{code:contador-acumulacao}
   \end{listing}
   #+END_EXPORT
