@@ -12,12 +12,12 @@ forma do Resumo", quando a mensagem do autor fala do assunto; quando é
 o agente que traz o assunto, ele os lê aqui (decisão do autor em
 2026-11-04).
 
-**Resumo (2026-10-31):**
-- PDF sem anexo: ≈ 222 páginas
+**Resumo (2026-11-04):**
+- PDF sem anexo: ≈ 235 páginas
 - Análise: ≈ 163, com as listagens e os diffs do núcleo no corpo
 - Anexo de código: ≈ 20, só o domínio; o código do núcleo vai ao
   corpo, junto da análise (ADR 0017)
-- PDF com anexo: ≈ 242
+- PDF com anexo: ≈ 255
 - Delineamento: o núcleo, Web Component e React; a 1.ª rodada nas sete
   interfaces, a 2.ª com treze mudanças, a 3.ª com cinco passos na
   Busca, no Login e no Placar ao Vivo
@@ -27,7 +27,7 @@ o agente que traz o assunto, ele os lê aqui (decisão do autor em
   inteira: PDF sem anexo +78, análise +78, anexo 0, PDF com anexo +78
 
 **Resumo curto:**
-- ≈ PDF s/anexo 222 | análise 163 | anexo 20 | PDF c/anexo 242
+- ≈ PDF s/anexo 235 | análise 163 | anexo 20 | PDF c/anexo 255
 - núcleo Web Component e React, 3.ª rodada em cinco passos | em aberto:
   entorno com diff +71/+71/0/+71 · com listagem +78/+78/0/+78 (PDF
   s/anexo, análise, anexo, PDF c/anexo)
@@ -73,7 +73,10 @@ nota, que os números dos dois blocos são os mesmos.
   cinco páginas e um terço, com a Figura 1 e as notas ao orientador; das
   ≈ 830 palavras a menos, duas frases foram para o capítulo 2, quase
   todo o resto para o delineamento do capítulo 3, e o PDF tem 54
-  páginas.
+  páginas. Em 2026-11-04, a conta por seção está na seção "A conta de
+  2026-11-04". O sumário dá a página impressa; a página física é a
+  impressa + 2, e o pré-texto se conta pela física: pela impressa, a
+  introdução começa na p. 8, e as 9 páginas do pré-texto parecem 7.
 - **Análise:** páginas por interface × interfaces, mais os pares da
   rodada estreita e a coluna de tecnologia a mais. A base é a estimativa
   do autor no ADR 0013 (2026-10-18): com seis tecnologias, cada
@@ -99,13 +102,14 @@ nota, que os números dos dois blocos são os mesmos.
   `<interface>/analisadas/<tecnologia>/`; até 2026-10-25,
   `implementacoes/<interface>/<tecnologia>/`, e a conta deixava de fora
   `implementacoes/fora-da-analise/`.
-- **Total projetado sem o anexo:** pré-texto 9 + introdução ≈ 7 +
-  capítulo 2 ≈ 18 (com os trabalhos relacionados) + análise + conclusão
-  ≈ 5 + referências ≈ 12 + apêndices ≈ 5 = 56 + análise. Depois do
-  corte de 2026-10-27, a introdução fica com ≈ 5 e o delineamento do
-  capítulo 3 ganha ≈ 2 com o que veio dela; a soma não muda, e o Resumo
-  continua o de 2026-10-25. **Com o anexo:**
-  o total sem o anexo mais as páginas do anexo.
+- **Total projetado sem o anexo:** pré-texto 9 + introdução 5 +
+  delineamento 11 + capítulo 2 ≈ 21 (com os trabalhos relacionados e a
+  demonstração da estrutura de pares) + análise + conclusão ≈ 5 +
+  referências ≈ 12 + glossário 4 + apêndices 5 = 72 + análise, desde
+  2026-11-04. De 2026-10-31 a 2026-11-03, a parte fixa era 59: 56 mais
+  as 3 da demonstração, com a introdução ≈ 5 e o delineamento ≈ 2 no
+  lugar da introdução ≈ 7 da conta de 2026-10-25, e sem o glossário.
+  **Com o anexo:** o total sem o anexo mais as páginas do anexo.
 
 O único número registrado pelo autor é o do ADR 0013 (12 páginas por
 interface); as 40 linhas por página são medidas (Kiss e o PDF de hoje);
@@ -115,6 +119,49 @@ as páginas projetadas do pré-texto, da introdução, do capítulo 2, da
 conclusão, das referências e dos apêndices, as ≈ 30 linhas por mudança
 da segunda rodada e o tamanho do Lit. Quem refizer a conta troca os
 dois blocos e a data.
+
+## A conta de 2026-11-04: o delineamento e o glossário
+
+Conclusão: o PDF sobe de ≈ 222 para ≈ 235 páginas sem o anexo e de
+≈ 242 para ≈ 255 com ele, porque o delineamento ocupa 11 páginas e não
+as ≈ 2 da conta de 2026-10-31 (+9), e o glossário pós-textual (ADR
+0047), que ela não tinha, ocupa 4. A análise, o anexo e o entorno ficam
+como estão: as linhas recontadas em 2026-11-04 dos módulos principais,
+do domínio e da página comum são as mesmas de 2026-10-31, e as
+estimativas por mudança, por passo e de prosa não se refizeram.
+
+As páginas de hoje vêm de `pdf/build/arvore/tcc.pdf`, de 56 páginas,
+compilado em 2026-11-04 com o texto não aprovado da árvore, antes de
+edições de poucas linhas, sem commit, em `intro.tex`, `modelos.tex` e
+`glossario.tex`.
+
+| Parte | Hoje | Na conta | De onde vem o número da conta |
+|---|---|---|---|
+| Pré-texto | 9 | 9 | medido |
+| Introdução | 5 | 5 | medido |
+| Capítulo 2 | 11 | ≈ 21 | ≈ 18 + 3 da conta de 2026-10-31; a Fase 3 ainda escreve |
+| Delineamento, seção 3.1 | 11 | 11 | medido |
+| Análise | 0 | ≈ 163 | a conta de 2026-10-31 |
+| Conclusão | 1 | ≈ 5 | projeção de 2026-10-25; hoje com 66 palavras |
+| Referências | 10 | ≈ 12 | projeção de 2026-10-25 |
+| Glossário | 4 | 4 | medido |
+| Apêndices | 5 | 5 | medido |
+| **PDF sem anexo** | **56** | **≈ 235** | 72 + análise |
+| Anexo de código | 0 | ≈ 20 | a conta de 2026-10-31 |
+| **PDF com anexo** | **56** | **≈ 255** | |
+
+As linhas conferidas com o critério da conta de 2026-10-31 (não vazias,
+sem `import`, inclusive o de várias linhas): Web Component 811, React
+677, Lit 790, Solid 626; o domínio tem 785 linhas não vazias e a página
+comum 26. O estilo tem 365, uma a mais que as 364 dessa conta, o que
+não muda as ≈ 9 páginas dele.
+
+O delineamento e o glossário ficam nos números medidos até a próxima
+conta, e a conta supõe que a prosa da análise não repete o delineamento:
+a tabela de 2026-10-31 conta o código e a prosa por interface e por
+rodada, sem página para ele (suposição do agente). O pré-texto de hoje
+tem a página "Assuntos", que sai na versão entregue, e não tem o resumo
+nem o *abstract*; a conta o mantém em 9.
 
 ## A conta de 2026-10-31: o núcleo, o código no corpo e o entorno
 
@@ -442,3 +489,7 @@ decisões em aberto, da mesma tabela.
   As diferenças do Lit fora do trio não mudam: a terceira rodada conta
   igual em L2 e em L3. A tabela de totais e a seção "As páginas da
   análise por delineamento" ficam com a conta de 2026-10-24.
+- 2026-11-04: os dois blocos passaram à conta de 2026-11-04, com o
+  delineamento e o glossário medidos no PDF; a fórmula de "Como se
+  conta" passou de 56 a 72 + análise. As seções anteriores ficam com a
+  conta da data delas.
