@@ -19,3 +19,11 @@
   “coordinate” de Meijer (2012, p. 67) e sem o exemplo das teclas e das
   respostas de uma busca, que é do trabalho.
 - Conferido: 2026-11-04.
+* [[file:../../latex/glossario.tex::newglossaryentry{combinacao}][glossario: combinação de eventos (a ordem das respostas)]], p. 758
+- Frase: “a ordem das respostas”.
+- Trecho: “In T4, concurrent requests lead to out-of-order processing of
+  responses” (p. 758)
+- Lido em: =acervo/banken2018-debugging-reactive.pdf=, p. 7 do PDF (p. 758).
+- Observação: é a descrição de uma tarefa do experimento do artigo, uma
+  menção de passagem; Meijer (2012, p. 72) trata do caso numa busca.
+- Conferido: 2026-11-04.
