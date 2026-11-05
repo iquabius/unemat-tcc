@@ -22,3 +22,11 @@
   deste trabalho sobre a listagem, e não dito pela fonte. Entrou em
   2026-11-02, na busca do /callback hell/ pedida pelo autor.
 - Conferido: 2026-11-02.
+* [[file:../../latex/glossario.tex::newglossaryentry{fluxo-eventos}][glossario: fluxo de eventos (a fonte manda)]], p. 962
+- Frase: “valores que a fonte manda”.
+- Trecho: “Observables are first-class objects that emit a data stream from
+  a source such as a server, which may be finite or not”; “observables can
+  emit multiple asynchronous values” (p. 962)
+- Lido em: =acervo/leger2021-callback-hell.pdf=, p. 8 do PDF.
+- Observação: a fonte descreve os /observables/ do RxJS.
+- Conferido: 2026-11-04.

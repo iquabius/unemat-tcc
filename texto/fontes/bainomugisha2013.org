@@ -286,3 +286,13 @@
 - Trecho: a explicação da propagação de mudanças; busca “change propagation”, p. 52:3.
 - Lido em: =acervo/bainomugisha2013-survey-reactive.publicada.pdf=, p. 3 do PDF.
 - Conferido: 2026-11-04.
+* [[file:../../latex/glossario.tex::newglossaryentry{fluxo-eventos}][glossario: fluxo de eventos (a sequência e os operadores)]], p. 52:4
+- Frase: “Sequência de valores [...] ao longo do tempo”; “filtram [...] e combinam”.
+- Trecho: “Events refer to (potentially infinite) streams of value changes.
+  Unlike behaviors that continuously change over time, events occur at
+  discrete points in time (e.g., keyboard button presses, change in
+  location, etc.)”; “primitive combinators to arbitrarily combine events or
+  filter a sequence of events” (p. 52:4)
+- Lido em: =acervo/bainomugisha2013-survey-reactive.publicada.pdf=, p. 4 do PDF.
+- Observação: a fonte chama o fluxo de “events”.
+- Conferido: 2026-11-04.

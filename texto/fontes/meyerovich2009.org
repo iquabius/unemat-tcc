@@ -53,3 +53,10 @@
 - Observação: o cancelamento fica com Meijer (2012, p. 72); aqui, =switchE=
   (p. 5) aparece em arrastar e soltar, e não numa busca.
 - Conferido: 2026-11-04.
+* [[file:../../latex/glossario.tex::newglossaryentry{fluxo-eventos}][glossario: fluxo de eventos (os cliques e as respostas)]], p. 4
+- Frase: “como os cliques ou as respostas de um servidor”.
+- Trecho: “button clicks are event streams”; “A server is simply a function
+  that consumes an event stream of requests and produces an event stream of
+  responses” (p. 4)
+- Lido em: =acervo/meyerovich2009-flapjax.pdf=.
+- Conferido: 2026-11-04.

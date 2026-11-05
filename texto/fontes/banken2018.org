@@ -27,3 +27,9 @@
 - Observação: é a descrição de uma tarefa do experimento do artigo, uma
   menção de passagem; Meijer (2012, p. 72) trata do caso numa busca.
 - Conferido: 2026-11-04.
+* [[file:../../latex/glossario.tex::newglossaryentry{fluxo-eventos}][glossario: fluxo de eventos (a coleção)]], p. 753
+- Frase: “como numa coleção”.
+- Trecho: “Many RP implementations share a notion of a collection that
+  abstracts over time, in contrast to space like standard collections” (p. 753)
+- Lido em: =acervo/banken2018-debugging-reactive.pdf=, p. 2 do PDF (p. 753).
+- Conferido: 2026-11-04.
