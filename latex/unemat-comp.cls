@@ -697,8 +697,8 @@
  \par\hfill\begin{minipage}[t]{.5\textwidth}%
   \singlespacing\raggedright
   Trabalho de Conclus\~ao de Curso apresentado ao Curso de \@programa\ da
-  \@unidade\ da \@universidade, como requisito parcial para obten\c c\~ao
-  do t\'itulo de Bacharel em \@programa.%
+  \@unidade\ da \@universidade\ -- \@uni, como requisito parcial para
+  obten\c c\~ao do t\'itulo de Bacharel em \@programa.%
   \ifthenelse{\equal{\@concentracao}{}}{}{%
    \par\medskip \'Area de concentra\c c\~ao: \@concentracao.}%
   #1%
