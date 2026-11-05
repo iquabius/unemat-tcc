@@ -51,7 +51,7 @@ Nenhuma.
 - `implementacoes/conversor-de-moedas/`: `dominio.ts`, `estilo.css`,
   `teste-de-conformidade.js`, `README.org`, `cenas.mts` e as capturas.
 - Implementações em Web Component, React e Solid, um commit cada, e depois
-  no Web Component com *signals*, quando a forma dele estiver no `master`
+  no Web Component com *signals*, quando a forma dele estiver no ramo principal
   (tcc-2pu0). O Lit e o Angular saem da análise (tcc-mbrc) e não o
   implementam.
 - Tarefa do bd: tcc-5y5g. A escolha da moeda entra na segunda rodada como

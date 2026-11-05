@@ -61,7 +61,7 @@ Nenhuma.
 - `implementacoes/planilha/`: `dominio.ts`, `estilo.css`,
   `teste-de-conformidade.js`, `README.org`, `cenas.mts` e as capturas.
 - Implementações em Web Component, React e Solid, um commit cada, e depois
-  no Web Component com *signals*, quando a forma dele estiver no `master`
+  no Web Component com *signals*, quando a forma dele estiver no ramo principal
   (tcc-2pu0). O Lit e o Angular saem da análise (tcc-mbrc) e não a
   implementam.
 - O nome da interface passa a "Planilha" no ADR 0002 e no `GLOSSARY.md`,

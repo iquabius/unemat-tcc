@@ -28,7 +28,7 @@
 - Um commit por tecnologia, na ordem Web Component, React, Solid e Web
   Component com *signals*, acompanhados na tarefa do bd tcc-wtt6; cada um
   passa no teste de conformidade. O do Web Component com *signals* espera
-  a tcc-2pu0 no `master`.
+  a tcc-2pu0 no ramo principal.
 - O `cenas.mts` e as capturas, conferidas com
   `npm run capturas -- --conferir desenho-de-circulos`, idênticas entre as
   quatro.
