@@ -102,6 +102,11 @@ nos controles".
 - A margem tem 2,4 cm, umas 15 letras por linha em `scriptsize`: nota de
   margem com mais de duas frases fica difícil de ler (achado de
   2026-10-07); vai para o corpo.
+- A nota de margem que passa da borda inferior da página sai cortada, e o
+  todonotes não a move sozinho. Ela sobe com a opção `acima` do
+  `latex/tcc.tex`, `\notapergunta[acima=2cm]{...}`, e a linha até a frase
+  acompanha (2026-11-04, notas 2 e 3 da introdução). A medida se escolhe à
+  mão e se confere de novo no PDF quando o texto muda de lugar na página.
 - O realce não cobre citação nem sigla. Com `\textcite`, `\cite` ou `\gls`
   dentro, o `\hl` do soul não compila ("Argument of \blx@citeargs@i has an
   extra }", "Glossary entry `{pr}' has not been defined"), e o
