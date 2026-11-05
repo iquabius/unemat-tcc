@@ -238,7 +238,7 @@ class Mensagem(Base):
         self.git("switch", "-q", "-c", "ramo")
         sha = self.commita("bin/novo.py")
         self.git("switch", "-q", principal)
-        # o HEAD é o master; o caminho e o sha vieram pelo ramo
+        # o HEAD é o ramo principal; o caminho e o sha vieram pelo ramo
         cmd = "git merge --no-ff -m 'Junta o ramo ramo: o bin/novo.py de {}' ramo"
         self.assertIsNone(self.conferir(cmd.format(sha)))
         self.assertIn("não existe no ramo juntado, no HEAD nem no disco: bin/outro.py",

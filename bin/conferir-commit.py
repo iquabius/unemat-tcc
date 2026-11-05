@@ -33,7 +33,7 @@ recusados quando:
     URL;
   - sha, caminho com extensão, tarefa tcc-xxxx ou ADR NNNN citado que não
     existe: o sha na história do HEAD ou do ramo principal (o ramo cita
-    um commit do master feito depois da base dele), ou, no parágrafo que
+    um commit do ramo principal feito depois da base dele), ou, no parágrafo que
     nomeia o .dotfiles-private, na história do HEAD dele, se ele está
     nesta máquina (o commit de outro ramo se cita pelo assunto;
     o sha só de dígitos ou só de letras não se confere, para um número
@@ -42,7 +42,7 @@ recusados quando:
     caminho de outro repositório não contam); a tarefa no
     .beads/issues.jsonl do checkout principal; o ADR em docs/adr/. Na
     junção de ramo, o caminho e o sha valem no ramo juntado, em vez do
-    índice: o HEAD é o master, e o que a mensagem cita veio pelo ramo;
+    índice: o HEAD é o ramo principal, e o que a mensagem cita veio pelo ramo;
   - fonte citada por autor e ano cujo primeiro sobrenome é o do primeiro
     autor de uma entrada do texto/refs.bib do mesmo ano e cujos outros
     sobrenomes não são os dela, na ordem ("Britton e Jarvis (2001" pela
@@ -758,7 +758,8 @@ def paragrafos(texto):
 
 def na_historia(dir_, sha, *pontas):
     """Se o commit sha é ancestral de alguma das pontas (o HEAD, ou o ramo
-    principal: o ramo cita um commit do master feito depois da base dele).
+    principal: o ramo cita um commit do ramo principal feito depois da base
+    dele).
     O commit reescrito por um rebase fica fora das duas, embora o objeto
     ainda resolva."""
     return any(git_saida(dir_, "merge-base", "--is-ancestor", sha, p) is not None
@@ -1027,7 +1028,7 @@ def problemas_da_serie(dir_, intervalo):
     """[(sha curto, assunto, [problemas])] das mensagens de base..ponta, na
     ordem dos commits, só os commits com problema; None se o intervalo
     não se lê. O fixup!, squash! ou amend! fica de fora, porque é
-    provisório: o rebase o dobra, e o hook já recusa levá-lo ao master."""
+    provisório: o rebase o dobra, e o hook já recusa levá-lo ao ramo principal."""
     saida = git_saida(dir_, "log", "--reverse", "--format=%H%x00%B%x01", intervalo)
     if saida is None:
         return None
@@ -1112,7 +1113,7 @@ def conferir(dados):
         if texto is not None:
             problemas += problemas_da_mensagem(texto)
             # na junção, o que a mensagem cita veio pelo ramo juntado; o HEAD
-            # é o master
+            # é o ramo principal
             revs, onde = ((c["ramos"] + ["HEAD"], "no ramo juntado, no HEAD nem no disco")
                           if c["ramos"] else (["", "HEAD"], "no índice, no HEAD nem no disco"))
             problemas += problemas_dos_fatos(texto, Path(cwd, c["dir"]), revs, onde)

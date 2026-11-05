@@ -6,7 +6,7 @@ mudaram e ainda não commitaram; commitado direto, ele leva ao commit o que
 não é do commit. Este script parte do jsonl já commitado e aplica só o que
 cabe:
 
-    # conflito no jsonl durante um merge (base, master, ramo); o banco
+    # conflito no jsonl durante um merge (base, ramo principal, ramo); o banco
     # decide a tarefa que mudou dos dois lados
     bd export -o .beads/issues.jsonl &&
     bin/juntar-tarefas.py --banco .beads/issues.jsonl :1:.beads/issues.jsonl \\

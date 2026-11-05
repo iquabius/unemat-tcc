@@ -41,7 +41,7 @@ class Juntar(unittest.TestCase):
         return subprocess.run([sys.executable, str(SCRIPT), *args],
                               capture_output=True, text=True)
 
-    def test_merge_leva_o_que_o_ramo_mudou_e_mantem_o_do_master(self):
+    def test_merge_leva_o_que_o_ramo_mudou_e_mantem_o_do_ramo_principal(self):
         base = self.arquivo("base", tarefa("a"), tarefa("b"))
         nosso = self.arquivo("nosso", tarefa("a", status="closed"), tarefa("b"))
         deles = self.arquivo("deles", tarefa("a"), tarefa("b", status="closed"), tarefa("c"))
