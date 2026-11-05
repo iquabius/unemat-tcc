@@ -17,7 +17,8 @@ spec = importlib.util.spec_from_file_location("testes_da_revisao", SCRIPT)
 tr = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(tr)
 
-TESTES = ["bin", "docs/buscas"]
+SKILL = ".claude/skills/escrita-academica"
+TESTES = ["bin", "docs/buscas", f"{SKILL}/tests"]
 GUIS = ["dados-ao-vivo", "formulario"]
 
 
@@ -34,6 +35,17 @@ class Escolha(unittest.TestCase):
 
     def test_script_numa_pasta_com_testes_roda_a_unittest_dela(self):
         self.assertEqual(rotulos("docs/buscas/coleta.py"), ["unittest docs/buscas"])
+
+    def test_script_com_tests_ao_lado_roda_a_unittest_de_tests(self):
+        self.assertEqual(rotulos(f"{SKILL}/scripts/auditar_bib.py"),
+                         [f"unittest {SKILL}/tests"])
+
+    def test_teste_da_skill_roda_a_unittest_de_tests(self):
+        self.assertEqual(rotulos(f"{SKILL}/tests/test_auditar_bib.py"),
+                         [f"unittest {SKILL}/tests"])
+
+    def test_scripts_sem_tests_ao_lado_nao_roda_nada(self):
+        self.assertEqual(rotulos(".claude/skills/outra/scripts/x.py"), [])
 
     def test_script_sem_testes_nao_roda_nada(self):
         self.assertEqual(rotulos("docs/jetbrains.py"), [])
@@ -67,7 +79,8 @@ class Escolha(unittest.TestCase):
             rotulos("interfaces-graficas/autorais/cronometro-com-rxjs-5/src/index.js"), [])
 
     def test_lista_de_codigo_e_versoes_rodam_tudo(self):
-        tudo = ["unittest bin", "unittest docs/buscas", "especificação", "formatação",
+        tudo = [f"unittest {SKILL}/tests", "unittest bin", "unittest docs/buscas",
+                "especificação", "formatação",
                 "teste de conformidade de todas as interfaces",
                 "capturas de todas as interfaces"]
         self.assertEqual(rotulos(".config/revisao"), tudo)
