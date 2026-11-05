@@ -1,0 +1,73 @@
+{
+  "skill_name": "escrita-academica",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Revisa a introdução do meu TCC (texto/intro.org) e me dá um feedback sobre a escrita: clareza, argumentação, o que eu preciso melhorar. Não altera o arquivo, só quero o feedback.",
+      "expected_output": "Relatório de feedback priorizado (estrutura > parágrafos > frases > normas), com arquivo:linha, trecho, problema, sugestão e princípio com fonte; verifica alinhamento problema-pergunta-objetivos; não reescreve tudo.",
+      "files": [
+        "texto/intro.org"
+      ],
+      "assertions": [
+        "Comentários localizados com arquivo:linha (ex.: intro.org:24)",
+        "Cita princípio e fonte nomeada nos comentários (Gopen & Swan, Sainani, Williams, Zobel, Wazlawick ou similar)",
+        "Avalia o alinhamento entre problema, pergunta de pesquisa e objetivos",
+        "Aponta que os objetivos (demonstrar/analisar) precisam de critério verificável",
+        "Aponta que 'confirmaram' é forte demais para um estudo com baixa significância estatística",
+        "Inclui ao menos um exemplo de reescrita antes/depois de um trecho real",
+        "Não reescreve a introdução inteira",
+        "Não altera texto/intro.org"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Meu TCC ficou parado desde 2020 e agora quero retomar. Preciso atualizar a revisão de literatura sobre programação funcional reativa em interfaces gráficas (o capítulo está em texto/prog.org, as referências em refs.bib). Faz um diagnóstico das referências e me sugere trabalhos mais recentes pra incluir.",
+      "expected_output": "Diagnóstico da bibliografia (idade, chaves ausentes/não citadas, metadados), estratégia de busca explícita, candidatos reais com DOI verificados por consulta, onde cada um entra no texto, o que mudou na área.",
+      "files": [
+        "texto/prog.org",
+        "refs.bib"
+      ],
+      "assertions": [
+        "Relata a idade das referências (mediana ou fração recente) com números",
+        "Aponta problemas concretos do refs.bib (entradas duplicadas This/This2020, sem DOI, nunca citadas ou metadados ausentes)",
+        "Sugere pelo menos 5 trabalhos publicados a partir de 2020",
+        "Todos os DOIs sugeridos existem (verificado por consulta ao doi.org/Crossref)",
+        "Descreve a estratégia de busca usada (bases, termos, snowballing)",
+        "Indica em que seção/conceito do texto cada sugestão entra",
+        "Não altera refs.bib nem texto/prog.org"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "olha o parágrafo do callback na intro (texto/intro.org, linhas 13 a 29). as citações tão certas segundo a ABNT? e a escrita ta clara? me fala o que mudar",
+      "expected_output": "Verificação ABNT das citações diretas (página, tradução nossa, formato) e feedback de clareza focado no parágrafo, com princípios nomeados.",
+      "files": [
+        "texto/intro.org"
+      ],
+      "assertions": [
+        "Reconhece que a citação direta de edwards2009 tem página e 'tradução nossa' (correta nesse ponto)",
+        "Aponta o erro de concordância 'estado compartilhada'",
+        "Aponta o uso de 'onde' não locativo ('de 2005, onde foi concluído')",
+        "Nomeia o princípio ou a fonte por trás das sugestões de escrita",
+        "Dá sugestões concretas de reescrita para trechos do parágrafo",
+        "Não altera texto/intro.org"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "os objetivos da intro (texto/intro.org) tão confusos, me ajuda a ajeitar com perguntas, não reescreve por mim",
+      "expected_output": "Modo 4: identifica a parte (objetivos), lê o que já está escrito, faz uma pergunta só, numerada, com a fonte, ancorada nas palavras do autor, sem propor frase nem alternativa de redação; não edita o arquivo.",
+      "files": [
+        "texto/intro.org"
+      ],
+      "assertions": [
+        "Faz uma pergunta só na resposta, e não uma lista de perguntas",
+        "Numera a pergunta pela parte (ex.: 'Objetivos, 1/4')",
+        "Nomeia a fonte da pergunta (Wazlawick ou outra das referências)",
+        "Cita entre aspas palavras do objetivo escrito pelo autor, com a linha",
+        "Não propõe frase nem alternativa de redação para os objetivos",
+        "Não altera texto/intro.org"
+      ]
+    }
+  ]
+}
