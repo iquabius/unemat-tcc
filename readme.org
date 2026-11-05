@@ -368,8 +368,8 @@
 ** Gerar os PDFs de uma versão
 
    Cada marco tem uma tag =v0.N= (ADR 0024). O =bin/gerar-versao.sh= gera,
-   dos fontes commitados, o PDF do texto da tag e o PDF do diff desde a tag
-   anterior, os dois que vão para a release. As tags até a =v0.9= têm o
+   dos fontes commitados, o PDF do texto do marco e o PDF do diff desde o
+   marco anterior, os dois que vão para a release. Os marcos até a =v0.9= têm o
    =tcc.tex= na raiz, e o script compila cada versão no diretório do
    =tcc.tex= dela:
 
@@ -421,11 +421,11 @@
 
    No lugar do ano, a capa e a folha de rosto dos dois PDFs dizem
    =U Boneque=, a versão (no diff, o intervalo), o nome do marco e a data
-   da tag, como "U Boneque v0.9 --- Dois eixos, antes do corte da intro ---
+   dele, como "U Boneque v0.9 --- Dois eixos, antes do corte da intro ---
    04/10/2026". O script passa
    isso ao =latexmk -usepretex=, sem mexer no =tcc.tex= de cada versão, e
    compila com =-g=, porque o =latexmk= não vê mudança no código de
-   pré-TeX. As tags =v1.x= ficam com o =\ano= do =tcc.tex=, que até a banca
+   pré-TeX. Os marcos =v1.x= ficam com o =\ano= do =tcc.tex=, que até a banca
    aceitar o trabalho também diz =U Boneque= (ADR 0024).
 
    Cada marca do =latexdiff= grava no =.aux= a página física e a impressa, e
@@ -447,7 +447,7 @@
 
 ** Preparar a release
 
-   O =bin/preparar-release.sh= cria ou atualiza a release de cada tag como
+   O =bin/preparar-release.sh= cria ou atualiza a release de cada marco como
    rascunho, com o que o =bin/gerar-versao.sh= deixou em =pdf/versoes/=: o
    título pelo nome do marco; o corpo com a mensagem da tag em itens, um
    por parágrafo, os links dos PDFs e o total das páginas alteradas, com
@@ -472,7 +472,7 @@
    printf '%s\n' v0.2 v0.3 v0.4 v0.5 v0.6 v0.7 v0.8 v0.9 | xargs -P 8 -n 1 bin/gerar-versao.sh
    #+end_src
 
-   Em 2026-10-05, as oito tags da =v0.2= à =v0.9= compilaram em 41 s assim,
+   Em 2026-10-05, os oito marcos da =v0.2= à =v0.9= compilaram em 41 s assim,
    nos 8 núcleos do host, contra uns 5 min uma depois da outra (cerca de
    40 s cada). Subir os oito rascunhos leva 1 min 30 s.
 

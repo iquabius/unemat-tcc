@@ -36,7 +36,7 @@ Component com *signals* (ADR 0042), testado e capturado como os outros
 código autoral fica congelado em `interfaces-graficas/autorais/`, e o
 resto do que sai da análise sai do
 repositório por `git rm`, como a pasta `fora-da-analise/` em
-2026-10-25 (ADR 0001). As tags até a `v0.9` ficam com o `tcc.tex` na
+2026-10-25 (ADR 0001). Os marcos até a `v0.9` ficam com o `tcc.tex` na
 raiz e o código em `casos/`, e a `v0.10`, com o código em
 `implementacoes/` (decisões do autor em 2026-10-14 e, para o código, em
 2026-10-25). O detalhe está no `interfaces-graficas/AGENTS.md`.
@@ -70,7 +70,7 @@ interface ficam numa pasta só; `fora/` mantém, com os testes, código
 que nenhum texto lê;
 o código do Android, do *desktop* e do Qt só se lê no `git log`; o
 `bin/gerar-versao.sh` e o `bin/anotar-diff.py` carregam as duas
-estruturas de pastas do LaTeX enquanto houver tag antiga a compilar.
+estruturas de pastas do LaTeX enquanto houver marco antigo a compilar.
 
 Fontes: `latexdiff --flatten` e `latexmk -cd` testados no host em
 2026-10-05 (latexmk 4.87); `GLOSSARY.md`, verbetes *Benchmark* de

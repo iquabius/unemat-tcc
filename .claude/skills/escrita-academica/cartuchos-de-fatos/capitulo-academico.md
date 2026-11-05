@@ -14,7 +14,7 @@ da `escrita-academica`, e até 2026-10-29,
 `references/academic-chapter.md` da `fact-check`.
 
 Base para ler um capítulo inteiro como quem procura o ponto fraco, antes
-de um marco (versão entregue ao orientador, tag, depósito). A revisão por
+de um marco (versão entregue ao orientador, `v0.N`, depósito). A revisão por
 diff confere só as frases que mudaram; esta checagem lê também as que
 ninguém tocou. O alvo são fatos, enquadramento e lógica: número errado,
 página errada, atribuição trocada, fonte que não diz o que o texto diz,

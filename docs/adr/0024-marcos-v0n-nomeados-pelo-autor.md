@@ -21,14 +21,14 @@ marcam os marcos passados (decisão do autor em 2026-10-04); depois, sai
 uma por marco que o autor nomeia, e não por fase, como a `v0.10`
 (`4a99f850`, decisão de 2026-10-25). `v1.0` é a versão depositada para
 a banca. A tag leva a data do commit que marca. A release leva o PDF do
-texto, o do diff desde a tag anterior e o do mesmo diff só com o
+texto, o do diff desde o marco anterior e o do mesmo diff só com o
 resumo, as páginas alteradas e a bibliografia, cortado pelo `qpdf`, que
 mantém os links. Até a banca aceitar, a capa diz "U Boneque" no lugar
-do ano, com a versão, o nome do marco e a data da tag (decisão de
+do ano, com a versão, o nome do marco e a data dele (decisão de
 2026-10-05). A mensagem e os comandos estão em
 `docs/processo/versoes.md`, e o corpo da release, no docstring do `bin/anotar-diff.py`.
 
-Em vez de: uma tag por fase fechada (decisão de 2026-10-04); casaria
+Em vez de: um marco por fase fechada (decisão de 2026-10-04); casaria
 com as fases do roteiro, mas os três marcos pedidos em 2026-10-24 e
 2026-10-25 caem todos na Fase 1 (falha o primeiro critério; tcc-cv7c).
 Em vez de: nomes descritivos (`retomada`, `recorte`); leem-se sem

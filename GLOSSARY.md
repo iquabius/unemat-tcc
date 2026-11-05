@@ -572,6 +572,13 @@ O plano de trabalho do TCC no Beads: as fases, os épicos e as tarefas do bd.
 _Avoid_: roadmap; beads como nome do plano (Beads é a ferramenta); roteiro
 para as verificações de uma interface (teste de conformidade)
 
+**Marco**:
+Um ponto do texto que o autor nomeia para mostrar, numerado como `v0.N`,
+com o nome, a data e os PDFs dele (ADR 0024). No git, cada marco é uma tag
+anotada; a palavra `tag` fica para os comandos e para o objeto do git.
+_Avoid_: tag para o marco na prosa (até 2026-11-05); etiqueta; marca (é a
+da revisão do ramo); fase (é do roteiro, e uma fase pode ter vários marcos)
+
 **Cena**:
 Um estado da interface a capturar, com o mesmo nome em todas as
 tecnologias.

@@ -1,4 +1,4 @@
-# Versões: a tag, a mensagem e os PDFs
+# Versões: o marco, a mensagem e os PDFs
 
 Referência. O que o agente segue ao marcar uma versão; a decisão está
 no ADR 0024.
@@ -11,8 +11,8 @@ release põe no alto, e depois um parágrafo curto por mudança, cada um
 num item de "O que mudou", com o fato primeiro e o ADR, quando houver,
 no fim; cada parágrafo numa linha. A data é
 a do commit: `GIT_COMMITTER_DATE="$(git log -1 --format=%cI <commit>)"
-git tag -a v0.N -F <mensagem> <commit>`. A próxima tag sai quando o
-autor nomeia um marco, e não quando uma fase fecha (ADR 0024). `git tag
+git tag -a v0.N -F <mensagem> <commit>`. O próximo marco sai quando o
+autor o nomeia, e não quando uma fase fecha (ADR 0024). `git tag
 -n1 --sort=v:refname` lista os marcos. Push de tag e release só a pedido
 do autor.
 
