@@ -1,4 +1,4 @@
-# 0024. Marcos nomeados pelo autor em tags anotadas v0.N
+# 0024. Marcos v0.N nomeados pelo autor
 
 2026-10-25. O autor gerava à mão, entre hashes copiados do log, os
 PDFs com o diff do texto: a única tag (`v0.1`) era de 2020, e o diff
