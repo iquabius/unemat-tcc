@@ -123,7 +123,7 @@ em `~/.dotfiles-private/tmp/fontes/tccs/`.
 | Broekhoff 2024, Radboud | 2 + retomada | p. 3 (2.º de 18); lista "Problems" (p. 4-5, 8.º a 10.º); p. 5 | estreita; a retomada repete |
 | Gijsberts 2023, Radboud | 2 | p. 3 (3.º de 16); "not aware of widespread usage of Prusti" (p. 5, 11.º) | estreita, tarde |
 | Vos 2025, Radboud | 3 | p. 3 (1.º e 3.º de 5) | estreita duas vezes |
-| Mota Filho 2020, UFPE | 3 | PDF p. 1-2 | desvia, depois estreita |
+| Mota Filho 2021, UFPE | 3 | PDF p. 1-2 | desvia, depois estreita |
 | Lima 2026; Gallio 2017 | 2; 3 | p. 15; p. 21 e 23 | estreitam (Gallio pelos títulos de seção) |
 | Weidmann 2023, Radboud | 1 lacuna dita 4 vezes | p. 4 (4.º e 6.º de 38), p. 6 (20.º, "even more rare"), p. 7 (21.º) | repete |
 | Gonzalez 2021, Brown | 4 | p. 4 (1.º, 2.º, 4.º de 6) | estreita de leve, depois desvia duas vezes |

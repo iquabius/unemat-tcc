@@ -120,7 +120,7 @@ corrompida, de modo que a busca não vale para os três.
 | Lima 2024 | "chaining or piping of functions" | PDF p. 34 | tese, sobre o Rx |
 | Van den Vonder 2022 | "piping the values of streams through a sequence of operators" | PDF p. 48 | tese, sobre o RxJS |
 | Meyerovich et al. 2009 (`meyerovich2009`) | "pipelines are good" conectores, com o Unix de precedente | PDF p. 7 | ligação entre componentes |
-| Mota Filho, UFPE (a cópia traz dados de agosto de 2021) | "função pipe" | PDF p. 10 | TCC, sobre o RxJS |
+| Mota Filho 2021, UFPE | "função pipe" | PDF p. 10 | TCC, sobre o RxJS |
 | Queiroz 2024 | "operador pipe" e "função pipe" | p. 43 e 44 | TCC, sobre `\|>` e a Ramda |
 
 "Piping" tem sete ocorrências nos PDFs: quatro nas duas teses acima e
