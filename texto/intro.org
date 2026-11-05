@@ -113,6 +113,7 @@ desempenho e o tempo de resposta da interface [[cite:khalili2026][p. 2250]].
   [[cite:salvaneschi2017][p. 1128 e 1133]].
   A lacuna vale para o que encontrou a revisão bibliográfica descrita no
   Apêndice ref:apend:2.
+
   {{{alvo(p1)}}}Pergunta-se, então (P1): {{{enun-p1}}}
   @@latex:\notamudou{O projeto perguntava \enquote{Quais os conceitos apropriados para programação de interfaces gráficas?}; \textbf{agora se pergunta como difere a usabilidade da notação}.}@@
 
@@ -122,8 +123,12 @@ desempenho e o tempo de resposta da interface [[cite:khalili2026][p. 2250]].
   Já o código refatorado para ficar mais legível nem sempre se entende melhor
   logo depois, para quem está acostumado com a estrutura antiga
   [[cite:ammerlaan2015][p. 507]].
-  {{{alvo(p11)}}}(P1.1) {{{enun-p11}}} {{{alvo(p12)}}}(P1.2) {{{enun-p12}}}
+
+  {{{alvo(p11)}}}(P1.1) {{{enun-p11}}}
+
+  {{{alvo(p12)}}}(P1.2) {{{enun-p12}}}
   @@latex:\notamudou{\textbf{As duas subperguntas são novas}.}@@
+
   Conhecer essas diferenças pode ajudar quem programa interfaces a escolher uma
   [[gls:tecnologia]] sabendo o que o [[gls:modelo-prog]] dela facilita e o que
   dificulta em cada /[[gls:exigencia]]/: o que uma interface gráfica pede ao
