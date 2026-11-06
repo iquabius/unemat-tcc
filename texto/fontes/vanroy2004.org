@@ -81,3 +81,14 @@
 - Trecho: o que o termo designa na obra; busca “programming model”, p. xiii e 29.
 - Lido em: =acervo/vanroy2004-ctm.pdf=, p. 14 e 60 do PDF.
 - Conferido: 2026-11-04.
+* [[file:../intro.org::Este trabalho compara /\[\[glspl:modelo-prog\]\]/][intro: Este trabalho compara modelos de programação]], p. xiii (o termo)
+- Frase: “Este trabalho compara /modelos de programação/ (Van Roy; Haridi, 2004,
+  p. xiii)”.
+- Trecho: “Sometimes we use the phrase ‘programming model.’ This refers to what
+  the programmer needs: the programming techniques and design principles made
+  possible by the computation model.” (p. xiii)
+- Lido em: =acervo/vanroy2004-ctm.pdf=, p. 14 do PDF.
+- Observação: a citação é do termo; “um modo de coordenar evento, estado e tela”
+  é o recorte do trabalho. Livro da MIT Press na introdução, que a regra das
+  fontes aceita.
+- Conferido: 2026-11-06.

@@ -123,3 +123,10 @@
   a propagação por re-renderização” são leitura do trabalho (ADR 0021,
   decisão do autor de 2026-11-05), e não da fonte, que não usa esses eixos.
 - Conferido: 2026-11-06.
+* [[file:../intro.org::Uma \[\[gls:tecnologia\]\] de interface não precisa][intro: Uma tecnologia de interface não precisa]], p. 289:24 (o que o React toma da PFR)
+- Frase: “o React toma conceitos da PFR, mas os implementa de outro modo (Lee;
+  Ahn; Yi, 2025, p. 289:24).”
+- Trecho: “React borrows concepts from functional reactive programming (FRP)
+  [...] but implements them quite differently.” (p. 289:24)
+- Lido em: =acervo/lee2025-react-trace.pdf=, p. 24 do PDF.
+- Conferido: 2026-11-06.

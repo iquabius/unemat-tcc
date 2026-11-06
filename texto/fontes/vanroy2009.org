@@ -74,3 +74,12 @@
 - Observação: capítulo de livro na introdução, que a regra das fontes aceita; o
   volume é do IRCAM/Delatour France.
 - Conferido: 2026-11-06.
+* [[file:../intro.org::Uma \[\[gls:tecnologia\]\] de interface não precisa][intro: Uma tecnologia de interface não precisa]], p. 10 (cada parte pede os seus conceitos)
+- Frase: “Em quase todo problema, cada parte pede o seu conjunto de conceitos
+  (Van Roy, 2009, p. 10)”.
+- Trecho: “All but the smallest toy problems require different sets of concepts
+  for different parts.” (p. 10)
+- Lido em: =acervo/vanroy2009-paradigms-dummies.pdf=, p. 2 do PDF.
+- Observação: “não precisa aplicar todos os conceitos” e “comparar paradigmas
+  não mostra o que muda” são leitura do trabalho, e não da fonte.
+- Conferido: 2026-11-06.

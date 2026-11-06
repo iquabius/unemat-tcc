@@ -75,9 +75,18 @@ A semântica do React é complexa e sutil, e o programador muitas vezes escreve 
 código que faz o React re-renderizar componentes sem necessidade, o que piora o
 desempenho e o tempo de resposta da interface [[cite:khalili2026][p. 2250]].
 
-  Este trabalho compara /[[glspl:modelo-prog]]/: na programação de interfaces
-  gráficas, um modo de coordenar evento, estado e tela.
-  @@latex:\notamudou[list,prepend,caption={\textbf{1. Mudanças desde o projeto de 2017}}]{o projeto comparava paradigmas, a PF e a PR frente à POO com \emph{callbacks}; \textbf{agora se comparam modelos de programação}.}@@
+  Uma [[gls:tecnologia]] de interface não precisa aplicar todos os conceitos de
+  um [[gls:paradigma]].
+  Em quase todo problema, cada parte pede o seu conjunto de conceitos
+  [[cite:vanroy2009][p. 10]], e o React toma conceitos da [[gls:pfr]], mas os
+  implementa de outro modo [[cite:lee2025][p. 289:24]].
+  Comparar [[glspl:paradigma]], assim, não mostra o que muda entre essas
+  [[glspl:tecnologia]].
+
+  Este trabalho compara /[[glspl:modelo-prog]]/ [[cite:vanroy2004][p. xiii]]: na
+  programação de interfaces gráficas, um modo de coordenar evento, estado e
+  tela.
+  @@latex:\notamudou[list,prepend,caption={\textbf{1. Mudanças desde o projeto de 2017}}]{o projeto comparava paradigmas, a PF e a PR frente à POO com \emph{callbacks}; \textbf{agora se comparam modelos de programação, que aplicam parte dos conceitos de cada paradigma}.}@@
   A /[[gls:notacao]]/ é a forma escrita de um [[gls:modelo-prog]] numa
   [[gls:tecnologia]]: as palavras e os sinais com que o programador escreve, no
   código-fonte da aplicação, o tratamento dos eventos, o estado, os valores
