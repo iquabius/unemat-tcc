@@ -16,28 +16,29 @@ Resumo", quando a mensagem do autor fala do assunto; quando é o agente
 que traz o assunto, ele os lê aqui, pelo mesmo critério (decisão do
 autor em 2026-11-04).
 
-**Resumo (2026-11-04):**
-- PDF sem anexo: ≈ 235 páginas
-- Análise: ≈ 163
+**Resumo (2026-11-06):**
+- PDF sem anexo: ≈ 356 a ≈ 363 páginas
+- Análise: ≈ 284 a ≈ 291
 - Anexo de código: ≈ 20
-- PDF com anexo: ≈ 255
-- Fora da conta: o entorno, +71 a +78
+- PDF com anexo: ≈ 376 a ≈ 383
+- Fora da conta: o entorno, +14
 
 **Resumo curto:**
-- ≈ PDF s/anexo 235 | análise 163 | anexo 20 | PDF c/anexo 255
-- fora: entorno +71 a +78
+- ≈ PDF s/anexo 356 a 363 | análise 284 a 291 | anexo 20 | PDF c/anexo 376 a 383
+- fora: entorno +14
 
 **Resumo, detalhes:**
 - Análise: com as listagens e os diffs do núcleo no corpo
 - Anexo de código: só o domínio; o código do núcleo vai ao corpo, junto
   da análise (ADR 0017)
-- Delineamento: o núcleo, Web Component e React; a 1.ª rodada nas sete
-  interfaces, a 2.ª com treze mudanças, a 3.ª com cinco passos na
-  Busca, no Login e no Placar ao Vivo
-- Em aberto: o entorno do núcleo depois da análise, fora da conta acima
-  e o primeiro a sair no corte; com o Solid em diff do React: PDF sem
-  anexo +71, análise +71, anexo 0, PDF com anexo +71; com a listagem
-  inteira: PDF sem anexo +78, análise +78, anexo 0, PDF com anexo +78
+- Delineamento: o núcleo, nove células; a 1.ª rodada nas sete interfaces,
+  em quatro tecnologias, a 2.ª com treze mudanças, a 3.ª com
+  seis passos e oito leituras na Busca, no Login e no Placar ao Vivo
+- Em aberto: o entorno do núcleo depois da análise, só o Cycle.js, fora
+  da conta acima e o primeiro a sair no corte: PDF sem anexo +14, análise
+  +14, anexo 0, PDF com anexo +14
+- Em aberto: o Solid na 1.ª rodada, do diff do React à listagem inteira:
+  +7 no PDF sem anexo, na análise e no PDF com anexo, 0 no anexo
 
 ## A forma do Resumo
 
@@ -49,7 +50,9 @@ correr os olhos pelos números em vez de ler um parágrafo):
   código, PDF com anexo e, por fim, uma linha "Fora da conta" com o que
   uma decisão pendente pode somar, do menor ao maior valor; o rótulo vem
   antes do número, e as alternativas de um mesmo número ficam na linha
-  dele, separadas por "·", com o nome de cada uma entre parênteses;
+  dele, separadas por "·", com o nome de cada uma entre parênteses, ou,
+  quando só diferem pelo que uma linha "Em aberto" diz, como intervalo
+  (`≈ 356 a ≈ 363`);
 - o bloco `**Resumo curto:**`, de dois itens, para a sessão com a skill
   `i-have-adhd` ligada: o primeiro com os quatro números e as
   alternativas, separadas por "·" como no Resumo, o segundo com o que
@@ -62,9 +65,10 @@ correr os olhos pelos números em vez de ler um parágrafo):
 - o item que não cabe em 72 colunas continua na linha seguinte, com
   recuo, e o hook o junta de volta numa linha só.
 
-A decisão pendente em 2026-10-31 é o entorno do núcleo, que fica fora
-da conta e é o primeiro a sair no corte (ADR 0042); a regra vale para
-qualquer outra que a substitua, sem mexer nas outras linhas. O teste do
+As decisões pendentes em 2026-11-06 são o entorno do núcleo, que fica
+fora da conta e é o primeiro a sair no corte (ADR 0042), e a forma do
+Solid na primeira rodada; a regra vale para qualquer outra que as
+substitua, sem mexer nas outras linhas. O teste do
 hook confere, na nota, que os números do Resumo e do curto são os mesmos
 e que os da linha "Fora da conta" estão no "Em aberto".
 
@@ -121,14 +125,64 @@ e que os da linha "Fora da conta" estão no "Em aberto".
   lugar da introdução ≈ 7 da conta de 2026-10-25, e sem o glossário.
   **Com o anexo:** o total sem o anexo mais as páginas do anexo.
 
-O único número registrado pelo autor é o do ADR 0013 (12 páginas por
-interface); as 40 linhas por página são medidas (Kiss e o PDF de hoje);
+O único número registrado pelo autor é o do ADR 0013 de 2026-10-18 (12
+páginas por interface), que a versão de 2026-11-06 do ADR não traz; as 40 linhas por página são medidas (Kiss e o PDF de hoje);
 as páginas de hoje por seção são lidas no sumário. Tudo o mais é do
 agente, sem fonte: as frações "≈ 1 página por coluna" e "≈ 3 por par",
 as páginas projetadas do pré-texto, da introdução, do capítulo 2, da
 conclusão, das referências e dos apêndices, as ≈ 30 linhas por mudança
 da segunda rodada e o tamanho do Lit. Quem refizer a conta troca os
 blocos e a data.
+
+## A conta de 2026-11-06: o núcleo de nove células
+
+Conclusão: com o núcleo dos ADRs 0013, 0029 e 0042 de 2026-11-06, a
+análise vai de ≈ 163 para ≈ 284 a ≈ 291 páginas, o PDF sem anexo, de
+≈ 235 para ≈ 356 a ≈ 363, e o PDF com anexo, de ≈ 255 para ≈ 376 a
+≈ 383, porque o Lit e o Solid sobem ao núcleo e entram nas três rodadas.
+O entorno cai de +71 a +78 para +14, só o Cycle.js. A parte fixa (72) e
+o anexo (≈ 20) ficam como estão.
+
+A conta só aplica ao desenho novo as frações da conta de 2026-10-31,
+todas do agente, sem fonte, e não mede nada novo: não há código no RxJS
+nem no Effect. As linhas são as recontadas em 2026-11-04, porque nenhum
+módulo principal nem domínio mudou desde então (`git log --since=2026-11-04
+-- interfaces-graficas` só traz uma mudança no OpenSpec arquivado).
+
+| Parte do núcleo | Código no corpo | Prosa | Total |
+|---|---|---|---|
+| 1.ª rodada, sete interfaces em quatro tecnologias | Web Component e React, 1.488 linhas ≈ 37; Lit, 790 ≈ 20; Solid, 626, em diff do React ≈ 9 ou em listagem ≈ 16; soma ≈ 66 a 73 | ≈ 4 por interface no Web Component e no React ≈ 28; ≈ 1 por interface no Lit e no Solid ≈ 14; soma ≈ 42 | ≈ 108 a 115 |
+| 2.ª rodada, 13 mudanças em quatro tecnologias, 52 diffs | ≈ 45 linhas por diff ≈ 59 | ≈ 3 por interface no Web Component e no React ≈ 21; ≈ 1 por interface no Lit e no Solid ≈ 14; soma ≈ 35 | ≈ 94 |
+| 3.ª rodada, oito leituras em três interfaces, 24 no total | as 21 fora do Effect, ≈ 70 linhas cada, ≈ 37; as 3 do Effect, como as do Effection em 2026-10-31, ≈ 8; soma ≈ 45 | as 21, ≈ 1,5 cada, ≈ 31; as 3 do Effect ≈ 6; soma ≈ 37 | ≈ 82 |
+| Análise do núcleo | | | ≈ 284 a 291 |
+
+A prosa dá ≈ 16 páginas por interface nas três rodadas, contra as 12 do
+ADR 0013 de 2026-10-18, que eram para quatro tecnologias sem as oito
+leituras. O intervalo vem só do Solid na primeira rodada, porque o ADR
+0017 ainda fala da listagem inteira do Web Component e do React, sem
+dizer a forma das outras duas.
+
+| Entorno | Código | Prosa | Total |
+|---|---|---|---|
+| Cycle.js, três interfaces | ≈ 8 | ≈ 6 | ≈ 14 |
+
+PDF sem o anexo = 72 + análise; PDF com o anexo = PDF sem o anexo + 20.
+
+O que cada item do corte do ADR 0029 tira da conta inteira, um de cada
+vez, pelas mesmas frações (estimativa do agente):
+
+| Corte | Páginas |
+|---|---|
+| 1. o Cycle.js | −14, fora da conta |
+| 2. a leitura do React com `useReducer` contra o Solid com mensagem | ≈ −10 |
+| 3. o Solid com mensagem | ≈ −10 |
+| 4. o Lit na segunda rodada | até ≈ −22 |
+| 5. o Solid na segunda rodada | ≈ −22, menos ≈ 10 do passo do React ao Solid que volta à terceira |
+| 6. o Web Component com Effect | ≈ −14 |
+| 7. o Solid na primeira rodada | ≈ −16 a −23 |
+| 8. o bolão | ≈ −5, os quatro diffs; a prosa, por interface, fica |
+| 9. o "lembrar meu nome" | ≈ −5, os quatro diffs; a prosa, por interface, fica |
+| 10. o Login na terceira rodada | ≈ −27 |
 
 ## A conta de 2026-11-04: o delineamento e o glossário
 
@@ -508,3 +562,7 @@ decisões em aberto, da mesma tabela.
   em aberto e o que qualifica a análise e o anexo foram para o "Resumo,
   detalhes", que o hook traz só quando a mensagem fala deles, porque
   ocupavam mais da metade do bloco. Os números não mudaram.
+- 2026-11-06: os blocos passaram à conta de 2026-11-06, com o núcleo de
+  nove células; os números são os que o ADR 0013 de 2026-11-06 dava como
+  provisórios, agora com a conta escrita. As seções anteriores ficam com
+  a conta da data delas.
