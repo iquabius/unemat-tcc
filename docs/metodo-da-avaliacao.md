@@ -23,14 +23,15 @@ fontes"). As interfaces pequenas isolam uma escolha de projeto, mas não
 mostram o que só aparece em programa grande (seção "Programas de
 brinquedo: isolar uma escolha e o limite do tamanho").
 
-Em 2026-10-29, a análise fica na web, com cinco tecnologias (Web
-Component, Web Component com *signals* do `solid-js`, Solid, React e
-Lit) nas sete interfaces, 35 implementações (ADRs 0002 e 0013), em três
-rodadas (ADR 0029): a primeira constrói as sete; a segunda tem 13
-mudanças de comportamento, entre funcionalidades e requisitos de
-orquestração; a terceira muda só a forma, na Reserva de Passagem e no
-Placar ao Vivo, para a biblioteca que o ecossistema de cada tecnologia
-mais usa (seção "A terceira rodada e os trabalhos futuros"). Antes,
+Em 2026-11-06, a análise fica na web, com quatro tecnologias (Web
+Component, Lit, React e Solid) nas sete interfaces, 28 implementações
+(ADRs 0002 e 0013), em três rodadas (ADR 0029): a primeira constrói as
+sete; a segunda tem 13 mudanças de comportamento, entre funcionalidades
+e requisitos de orquestração; a terceira muda só a forma, e a descrição
+dela nesta nota, na Reserva de Passagem e no Placar ao Vivo, para a
+biblioteca que o ecossistema de cada tecnologia mais usa, é de
+2026-10-29, anterior ao ADR 0029 de 2026-11-06 (seção "A terceira rodada
+e os trabalhos futuros"). Antes,
 em 2026-10-11, o autor decidiu avaliar em três rodadas e percorrer as 14
 DCs; em 2026-10-12, trocou as interfaces e levou a segunda rodada às
 cinco de então, pela realidade de cada uma (seção "*Benchmark* de

@@ -52,7 +52,7 @@ Do mais abstrato ao mais concreto:
 | Modelo de computação | "a formal system that defines a language and how sentences of the language [...] are executed by an abstract machine" | Van Roy e Haridi 2004, p. 29 | o mesmo nas tecnologias web (TypeScript) |
 | Modelo de programação | "the programming techniques and design principles made possible by the computation model"; "always built on top of a computation model" | Van Roy e Haridi 2004, p. xiii e 29 | o que se compara: o modo de coordenar evento, estado e tela, a célula de um modo de orquestração e um de propagação |
 | Arquitetura, padrão | a organização da aplicação (MVC, MVU) ou de uma relação entre objetos (*Observer*) | Sperber e Schlegel 2025, p. 28 e 32; Van Roy e Haridi 2004, p. 534 (padrão de projeto) | vizinho: organiza a aplicação, e não o modo de escrever o estado, os derivados e a tela |
-| Tecnologia | o produto que se instala, que a documentação chama de biblioteca, *framework*, *toolkit* ou plataforma | seção "Os vizinhos: biblioteca, *framework*, *toolkit*, documentações" | no núcleo, Web Component e React, com os passos da terceira rodada (ADR 0013); no entorno, Lit, Solid, Web Component com Effection e Cycle.js (ADR 0042); fora da análise, Web Component com *signals*, Angular, Views e Compose |
+| Tecnologia | o produto que se instala, que a documentação chama de biblioteca, *framework*, *toolkit* ou plataforma | seção "Os vizinhos: biblioteca, *framework*, *toolkit*, documentações" | no núcleo, Web Component, Lit, React e Solid, com os passos da terceira rodada (ADR 0013); no entorno, Cycle.js (ADR 0042); fora da análise, Web Component com *signals*, Angular, Views e Compose |
 | Notação | "the perceived marks or symbols that are combined to build an information structure"; "what the user sees and edits" | Green e Blackwell 1998, p. 8; Blackwell e Green 2003, p. 114 | a forma escrita de um modelo de programação numa tecnologia |
 | Abstração | o que "changes the notation", quase sempre por expansão; a linguística ganha sintaxe própria, traduzida para a linguagem núcleo | Green e Blackwell 1998, p. 24; Van Roy e Haridi 2004, p. 38-40 | o *callback* registrado, o componente reexecutado, o *signal*, o *hook* |
 
@@ -61,8 +61,8 @@ Regras de vocabulário que decorrem da tabela:
 - "modelo de programação" vai sempre inteiro: "modelo" sozinho se
   confunde com o modelo de computação, com o "React model" de Madsen,
   Lhoták e Tip (2020, 12:24), que eles não definem, e com o modelo de
-  componente, que muda junto com a propagação no passo do Web Component
-  ao React (ADR 0013);
+  componente, que muda no passo do Lit ao React, sem mudar a célula (ADR
+  0013);
 - "notação" não nomeia o que se compara. Van Roy (2009, p. 10) usa
   "notation" no sentido de linguagem, e o TCC a usa só no sentido das
   DCs;
@@ -77,8 +77,8 @@ comparada**, que vira coluna na tabela-síntese e de que fala a
 conclusão, e **onde se observa a evidência**, que nas DCs é sempre a
 notação. No TCC, a unidade é o modelo de programação, a célula da
 propagação e da orquestração (ADR 0021): a grade tem 16 células, e a
-análise lê seis no núcleo e as do entorno. A evidência está na notação
-de cada tecnologia, todas na web. Daí a pergunta (ADR 0014): pelas DCs,
+análise lê nove no núcleo, e o entorno fica numa delas. A evidência está
+na notação de cada tecnologia, todas na web. Daí a pergunta (ADR 0014): pelas DCs,
 "como difere a usabilidade da notação do código de interfaces gráficas
 entre modelos de programação que vão do imperativo ao declarativo na
 propagação, do estado à tela, e na orquestração, do evento ao estado".
@@ -101,13 +101,14 @@ uma generalização das tecnologias que estão nela.
 Custos que o texto precisa declarar:
 
 - **poucos representantes por categoria**: no núcleo, cada célula tem
-  uma tecnologia só, e a conclusão sobre ela generaliza a partir de uma
-  implementação (ADR 0021); o Web Component e o React implementam as
-  sete interfaces, e os passos da terceira rodada, a Busca, o Login e o
-  Placar ao Vivo (ADRs 0013 e 0029);
-- **a mesma célula em duas notações**: o Lit, no entorno, escreve a
+  uma tecnologia só, salvo a de atribuição × re-renderização, e a
+  conclusão sobre ela generaliza a partir de uma implementação (ADR
+  0021); o Web Component, o Lit, o React e o Solid implementam as sete
+  interfaces, e os passos da terceira rodada, a Busca, o Login e o Placar
+  ao Vivo (ADRs 0013 e 0029);
+- **a mesma célula em duas notações**: o Lit, no núcleo, escreve a
   célula do React, atribuição × re-renderização, numa classe e com o
-  *template* `html` (ADR 0042); quando os dois divergem numa DC, a
+  *template* `html` (ADR 0013); quando os dois divergem numa DC, a
   diferença é da notação de cada tecnologia, e não do modelo de
   programação;
 - **escolha de alto nível**: as DCs "have little to say about these
@@ -117,20 +118,22 @@ Custos que o texto precisa declarar:
 
 Uma comparação por tecnologia seguiria a forma usual, mas responderia
 qual tecnologia, e não qual modelo de programação. O núcleo existe para
-que a célula possa ser comparada, e cada passo muda um modo de um eixo
-(ADR 0013). Na primeira e na segunda rodada, o passo do Web Component
-ao React muda a propagação, de manual a re-renderização, e muda também
-a montagem da tela, do `createElement` ao JSX, e o modelo de
-componente, da classe à função, o que o texto declara; a diferença se
-atribui à propagação pelo sinal escrito (ADR 0021). Na terceira rodada,
-na Busca, no Login e no Placar ao Vivo, o quadrado (o Web Component, o
-React e os dois com RxJS) lê se a diferença num eixo depende do modo no
-outro; a escada do React desce a orquestração, de atribuição a mensagem
-(`useReducer`) e a acumulação; e a linha da acumulação atravessa a
-propagação, de manual a re-renderização e a combinadores (o React com
-derivados no RxJS). O entorno do núcleo, lido depois da análise, situa
-as células vizinhas, cada uma num passo a partir de uma implementação
-do núcleo (ADR 0042). Até 2026-10-18,
+que a célula possa ser comparada, e cada passo muda no máximo um modo de
+um eixo (ADR 0013). Na primeira e na segunda rodada, o passo do Web
+Component ao Lit muda a propagação, de manual a re-renderização, e parte
+da montagem da tela, o que o texto declara; a diferença se atribui à
+propagação pelo sinal escrito (ADR 0021). O passo do Lit ao React não
+muda eixo, só a montagem, do *template* ao JSX, e o modelo de componente,
+da classe à função, e é o controle; o do React ao Solid muda a
+propagação, de re-renderização a granular. Na terceira rodada, na Busca,
+no Login e no Placar ao Vivo, o quadrado (o React, o Solid e os dois com
+RxJS) lê se a diferença num eixo depende do modo no outro; as escadas do
+React e do Solid descem a orquestração, de atribuição a mensagem e a
+acumulação; a linha da acumulação chega aos combinadores (o React com
+derivados no RxJS); e o Web Component com Effect fica na ponta da fileira
+sequencial, a um passo do Web Component. O entorno do núcleo, o Cycle.js,
+lido depois da análise, parte de uma implementação do núcleo num passo
+(ADR 0042). Até 2026-10-18,
 os pares eram quatro, Web Component × Lit, React × Solid, React × Lit e
 Solid × Angular com *signals*, com o Lit e o Angular em três interfaces
 cada.
@@ -140,19 +143,19 @@ cada.
 | Célula (orquestração × propagação) | Tecnologias | Como se escreve | Montagem da tela |
 |---|---|---|---|
 | atribuição × manual | Web Component (núcleo) | o *callback* registrado atribui o estado, e o programador escreve a atualização da tela passo a passo | HTML num texto, atribuído ao `innerHTML` uma vez, e `createElement` nas partes repetidas |
-| atribuição × re-renderização | React (núcleo); Lit (entorno) | o *callback* chama o *setter*; o componente inteiro é a expressão do estado, que o ambiente de execução reexecuta a cada alteração (no Lit, o `render()`), e o derivado é uma constante no corpo | JSX, no React; *template* `html`, no Lit |
-| atribuição × granular | Solid (entorno) | o *callback* chama o *setter*; cada derivado e cada trecho da tela é uma função à parte, a leitura do estado se marca com uma chamada, e o corpo roda uma vez | JSX numa função, num dialeto um pouco diferente |
-| sequencial × manual | Web Component com Effection (entorno) | o código espera o próximo evento, com `yield*`, e segue em ordem | a do Web Component |
+| atribuição × re-renderização | Lit e React (núcleo) | o *callback* chama o *setter*; o componente inteiro é a expressão do estado, que o ambiente de execução reexecuta a cada alteração (no Lit, o `render()`), e o derivado é uma constante no corpo | JSX, no React; *template* `html`, no Lit |
+| atribuição × granular | Solid (núcleo) | o *callback* chama o *setter*; cada derivado e cada trecho da tela é uma função à parte, a leitura do estado se marca com uma chamada, e o corpo roda uma vez | JSX numa função, num dialeto um pouco diferente |
+| sequencial × manual | Web Component com Effect (núcleo, terceira rodada) | o código espera o próximo evento, com `yield*`, e segue em ordem | a do Web Component |
 | mensagem × re-renderização | React com `useReducer` (núcleo, terceira rodada) | o evento vira uma mensagem, tratada por uma função `update` pura | JSX |
-| acumulação × manual | Web Component com RxJS (núcleo, terceira rodada) | o estado se define sobre o fluxo de eventos, sem *setter* | a do Web Component |
-| acumulação × re-renderização | React com RxJS (núcleo, terceira rodada) | idem | JSX |
+| mensagem × granular | Solid com mensagem (núcleo, terceira rodada) | o evento vira uma mensagem, tratada por um *reducer* escrito sobre um sinal | JSX numa função |
+| acumulação × re-renderização | React com RxJS (núcleo, terceira rodada) | o estado se define sobre o fluxo de eventos, sem *setter* | JSX |
+| acumulação × granular | Solid com RxJS (núcleo, terceira rodada) | idem | JSX numa função |
 | acumulação × combinadores | React com derivados no RxJS (núcleo, terceira rodada) | o estado se define sobre o fluxo de eventos, e os derivados, com operadores sobre fluxos que nomeiam as fontes | JSX |
 
-No núcleo, a primeira e a segunda rodada leem a célula do Web Component
-e a do React; a terceira acrescenta as quatro dos passos, na Busca, no
-Login e no Placar ao Vivo (ADRs 0013 e 0029). O entorno só existe onde
-o ponto de partida existe: o Lit e o Solid nas sete interfaces, na
-primeira rodada; o Web Component com Effection e o Cycle.js nas três
+No núcleo, a primeira e a segunda rodada leem a célula do Web Component,
+a do Lit e do React e a do Solid; a terceira acrescenta as seis dos
+passos, na Busca, no Login e no Placar ao Vivo (ADRs 0013 e 0029). O
+entorno só existe onde o ponto de partida existe: o Cycle.js nas três
 interfaces da terceira (ADR 0042). O passo ao Cycle.js, a partir do
 React com derivados no RxJS, troca de uma vez a biblioteca de fluxos, o
 modelo de componente, os efeitos e a montagem da tela, e o texto o
@@ -174,18 +177,16 @@ Web Component com *signals* saiu da análise, com o código em `fora/`
 (ADR 0042). O que o Android e o *desktop* acrescentavam está em
 `docs/plataformas/android.md` e `docs/plataformas/desktop.md`.
 
-O passo do Web Component ao Lit, no entorno, muda a propagação, de
-manual a re-renderização, com o componente ainda numa classe e a
-orquestração escrita do mesmo jeito: o `render()` que o ambiente de
-execução chama a cada alteração de estado, com o que ele muda na
-montagem (o *template* `html` e o `map`), e, no Desenhador de Círculos
-e na Planilha, a lista e os mapas ainda alterados no lugar, com o
-`requestUpdate()` (ADR 0042). O passo do núcleo, do Web Component ao
-React, muda também a montagem e o modelo de componente, e a diferença
-se atribui à propagação pelo sinal escrito (ADR 0013); o Lit, que se
-compara só com o Web Component de que parte (ADR 0042), mostra a
-propagação mudada sem a classe trocada. A atribuição supõe que os
-passos se somam, o que falha quando um passo muda a leitura de outro,
+O passo do Web Component ao Lit muda a propagação, de manual a
+re-renderização, com o componente ainda numa classe e a orquestração
+escrita do mesmo jeito: o `render()` que o ambiente de execução chama a
+cada alteração de estado, com o que ele muda na montagem (o *template*
+`html` e o `map`), e, no Desenhador de Círculos e na Planilha, a lista e
+os mapas ainda alterados no lugar, com o `requestUpdate()`, até a
+tcc-f50c (ADRs 0013 e 0040). O passo do Lit ao React, o controle, muda a
+montagem e o modelo de componente, sem mudar a célula, e o que difere
+nele não se atribui ao modelo de programação (ADR 0013). A atribuição
+supõe que os passos se somam, o que falha quando um passo muda a leitura de outro,
 como a montagem em JSX pode mudar a leitura da propagação (ADR 0013).
 Até 2026-10-18, o par
 do imperativo era o Web Component × Lit, contra a re-renderização, em
@@ -631,9 +632,9 @@ Arquitetura de sistemas:
   notações, e o React escreve dois numa notação só** (`useState` e
   `useReducer`, `GLOSSARY.md`, Tecnologia). Blackwell et al. (2001, p.
   328) admitem várias notações num sistema, e Blackwell e Green (2003,
-  p. 115) pedem que uma subnotação seja analisada à parte; no TCC, o
-  React fica no núcleo, e o Lit, no entorno, se compara só com o Web
-  Component de que parte (ADR 0042).
+  p. 115) pedem que uma subnotação seja analisada à parte; no TCC, os
+  dois ficam no núcleo, e a tabela-síntese divide a coluna deles em duas
+  subcolunas, Lit e React (ADR 0013).
 - **A fronteira entre a re-renderização e o granular se lê numa família
   de sinais escritos**, decisão do autor de 2026-10-31 (ADR 0021): o
   `const` contra o `createMemo`, a leitura por chamada, `&&` e `.map`
@@ -662,11 +663,11 @@ Arquitetura de sistemas:
   não a diferença entre o Angular e o Solid (o modelo de componente com
   classe, decorador e injeção de dependências, ADR 0021). O Angular com
   *signals*, que o entorno anterior lia depois da análise, foi aos
-  trabalhos futuros, e o Solid ocupa a coluna granular no entorno do
-  núcleo (ADR 0042).
+  trabalhos futuros (ADR 0042), e o Solid ocupa a coluna granular no
+  núcleo (ADR 0013).
 - **O custo do pré-processador não tem alvo nas implementações do núcleo**,
-  decisão do autor de 2026-10-23. No Solid, hoje no entorno do núcleo
-  (ADR 0042), o compilador transforma o JSX, o código que monta a tela,
+  decisão do autor de 2026-10-23. No Solid, hoje no núcleo (ADR 0013),
+  o compilador transforma o JSX, o código que monta a tela,
   e os *signals* do solid-js rodam sem tela e sem compilador: o código
   que altera o estado chama o *setter* da biblioteca, e não segue
   convenção que um pré-processador reconheça. E as regras de cada interface ficam no domínio comum, fora da tela (ADR
@@ -674,7 +675,7 @@ Arquitetura de sistemas:
   desestruturar as *props*, fica no código da tela, e não no que altera
   o estado. O trecho sai da análise (dependências ocultas e
   acoplamento) e fica no argumento da escolha do Solid no lugar do
-  Angular e na seção do entorno. Rejeitados: ler o custo numa forma
+  Angular. Rejeitados: ler o custo numa forma
   mais fraca, o estado que só se lê com a biblioteca dos *signals*, que
   esticaria a fonte do *toolkit* de interface para a biblioteca; e
   decidir depois da leitura por DC.
@@ -827,7 +828,7 @@ Trechos que saíram da introdução ou não couberam nela, guardados em
 | Sperber e Schlegel 2025 (`sperber2025`), FUNARCH | "Model-View-Update solves the Update challenge: A single function describes view construction, no separate logic for view update is needed." | p. 32 | conferido em 2026-10-09 | propagação declarativa (intro.org, §9); fundamentação do MVU |
 | Sperber e Schlegel 2025 | "Modern OO toolkits like Angular, Svelte, and Vue.js have also attempted to solve the Update challenge [...]. However, instead of requiring the programmer to implement the update logic manually, these toolkits feature a pre-processor that generates the update code automatically from the construction code." | p. 32 | conferido em 2026-10-09 | propagação declarativa (intro.org, §9); o granular descrito por tecnologias fora da análise (seção "Tensões que o texto precisa enfrentar") |
 | Sperber e Schlegel 2025 | "React's render function corresponds to Elm's view: It transforms the model state into a HTML tree."; o React "re-renders the entire UI on each interaction, just like Elm" | p. 32 | conferido em 2026-10-09 | re-renderização, na fundamentação; "a UI inteira" e "conceitualmente": não citar para o componente |
-| Sperber e Schlegel 2025 | o custo do pré-processador: o modelo "cannot be implemented independently of the UI toolkit, and is thus coupled to the view—effectively giving up the Model/View separation" | p. 32 | conferido em 2026-10-09 | argumento da escolha do Solid no lugar do Angular e seção do entorno; sem alvo nas implementações do núcleo (decisão do autor de 2026-10-23, seção "Tensões que o texto precisa enfrentar"); na análise, dependências ocultas e acoplamento, no Angular até 2026-10-18 |
+| Sperber e Schlegel 2025 | o custo do pré-processador: o modelo "cannot be implemented independently of the UI toolkit, and is thus coupled to the view—effectively giving up the Model/View separation" | p. 32 | conferido em 2026-10-09 | argumento da escolha do Solid no lugar do Angular; sem alvo nas implementações do núcleo (decisão do autor de 2026-10-23, seção "Tensões que o texto precisa enfrentar"); na análise, dependências ocultas e acoplamento, no Angular até 2026-10-18 |
 | Lee, Ahn e Yi 2025 (`lee2025`), OOPSLA | "the same component is called for both creating a new view and updating an existing view" | 289:2 | conferido em 2026-10-09 | re-renderização (intro.org, §9) |
 | Lee, Ahn e Yi 2025 | ao alterar o estado, o React faz o Check "by invoking the component body again. If the state whose setter function is called is actually modified, the component re-renders" | 289:6 | conferido em 2026-10-09 | re-renderização (intro.org, §9); o componente reexecuta, e só re-renderiza se o estado mudou |
 | Lee, Ahn e Yi 2025 | Tabela 2, "Comparison of reactive UI frameworks": "Re-read Spec." é Yes no React, Preact, Dioxus e SwiftUI, e No no Solid, Leptos, Angular, Vue e Svelte; atualização "Queued" no React | 289:38 | conferido em 2026-10-09 | React × Solid (intro.org, §20) |
@@ -966,3 +967,11 @@ escritos (ADR 0021); o Angular com *signals* passou do entorno aos
 trabalhos futuros (ADR 0042). As subseções "Re-renderização e
 atualização granular" e "Como as fontes de interface nomeiam as três
 formas" ganharam os nomes de agora.
+
+Em 2026-11-06, a nota passou ao núcleo de nove células (ADR 0013): a
+tabela dos termos, "Unidade comparada e evidência: o TCC compara
+categorias", "As tecnologias por modelo de programação" e três itens de
+"Tensões que o texto precisa enfrentar" diziam o núcleo do Web Component
+e do React, o passo único entre os dois e o entorno com o Lit, o Solid e
+o Effection, e a linha de Sperber e Schlegel na tabela das fontes citava
+a seção do entorno.

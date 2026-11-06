@@ -5,13 +5,13 @@ análise fica, com as tecnologias do núcleo e do entorno por modelo de
 programação, e o Android e o *desktop*, fora da análise desde
 2026-10-17, como referência para os trabalhos futuros da conclusão.
 
-**Conclusão (2026-10-31).** A análise fica só na web, em TypeScript
-(ADR 0001). O núcleo é o Web Component e o React, com os passos da
-terceira rodada ao Web Component com RxJS, ao React com `useReducer`, ao
-React com RxJS e ao React com derivados no RxJS (ADRs 0013 e 0029); o
-entorno é o Lit, o Solid, o Web Component com Effection e o Cycle.js
-(ADR 0042); o Web Component com *signals* saiu em 2026-10-31, e o
-código dele fica no repositório. O Angular com
+**Conclusão (2026-11-06).** A análise fica só na web, em TypeScript
+(ADR 0001). O núcleo é o Web Component, o Lit, o React e o Solid, com os
+passos da terceira rodada ao Web Component com Effect, ao React com
+`useReducer`, ao React com RxJS, ao React com derivados no RxJS, ao Solid
+com mensagem e ao Solid com RxJS (ADRs 0013 e 0029); o entorno é o
+Cycle.js (ADR 0042); o Web Component com *signals* saiu em 2026-10-31, e
+o código dele fica no repositório. O Angular com
 *signals*, que saiu pelo ADR 0013, e o Android e o *desktop*, pelo ADR
 0001, de 2026-10-17, vão para os trabalhos futuros da conclusão
 (tcc-dpci), e o código deles saiu do repositório em 2026-10-25 e fica
@@ -26,13 +26,14 @@ a forma escrita de um modelo de programação numa tecnologia.
 
 | Célula (orquestração × propagação) | Núcleo | Entorno |
 |---|---|---|
-| sequencial × manual | | Web Component com Effection |
+| sequencial × manual | Web Component com Effect | |
 | atribuição × manual | Web Component | |
-| atribuição × re-renderização | React | Lit |
-| atribuição × granular | | Solid |
+| atribuição × re-renderização | Lit, React | |
+| atribuição × granular | Solid | |
 | mensagem × re-renderização | React com `useReducer` | |
-| acumulação × manual | Web Component com RxJS | |
+| mensagem × granular | Solid com mensagem | |
 | acumulação × re-renderização | React com RxJS | |
+| acumulação × granular | Solid com RxJS | |
 | acumulação × combinadores | React com derivados no RxJS | Cycle.js |
 
 Os passos do núcleo e do entorno, e o que cada um isola, estão em
@@ -89,3 +90,6 @@ granular" foi sem mudança para `docs/plataformas/desktop.md`.
 Em 2026-10-26, a conclusão, a tabela e a cadeia de "A web, na análise"
 passaram a dizer a volta do Lit, num ramo do Web Component, decidida em
 2026-10-25 (ADR 0013), e o primeiro passo da cadeia com a orquestração.
+
+Em 2026-11-06, a conclusão e a tabela de "A web, na análise" passaram ao
+núcleo de nove células (ADR 0013), com o entorno só no Cycle.js.

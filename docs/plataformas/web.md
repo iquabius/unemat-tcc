@@ -1,8 +1,9 @@
 # Web: tecnologias, documentação, uso e opiniões
 
-Referência. As cinco tecnologias web da análise, com o Lit de volta
-desde 2026-10-25, e as que ficaram fora (o jQuery, o Svelte e o Vue, e,
-desde 2026-10-19, o Angular): o
+Referência. As quatro tecnologias web do núcleo (o Web Component, o Lit,
+o React e o Solid), e as que ficaram fora (o Web Component com *signals*,
+desde 2026-10-31; o jQuery, o Svelte e o Vue, e, desde 2026-10-19, o
+Angular): o
 modelo de programação e a montagem da tela, o que mudou de 2016 a 2026,
 o modelo de reatividade segundo a documentação oficial, as medidas de
 uso, os artigos não acadêmicos, os prós e contras de cada escolha, como
@@ -62,17 +63,19 @@ trabalhos futuros desde 2026-10-31 (ADR 0029).
 |---|---|---|---|
 | Web Component | atribuição × manual; núcleo | esqueleto em HTML num texto; partes repetidas com `createElement` (ADR 0037) | as sete |
 | Web Component com *signals* do `solid-js` | atribuição × granular; fora da análise e do entorno desde 2026-10-31, com o código no repositório (ADR 0042) | a do Web Component (ADR 0037) | as sete |
-| Solid | atribuição × granular; entorno, só na primeira rodada (ADR 0042) | JSX | as sete |
+| Solid | atribuição × granular; no entorno, só na primeira rodada, desde 2026-10-31, e no núcleo desde 2026-11-06 (ADR 0013) | JSX | as sete |
 | React | atribuição × re-renderização; núcleo | JSX | as sete |
-| Lit | atribuição × re-renderização; fora da análise de 2026-10-19 a 2026-10-25, num ramo da cadeia até 2026-10-30 e, desde 2026-10-31, no entorno, só na primeira rodada (ADR 0042) | *template* `html` | as sete |
+| Lit | atribuição × re-renderização; fora da análise de 2026-10-19 a 2026-10-25, num ramo da cadeia até 2026-10-30, no entorno, só na primeira rodada, desde 2026-10-31, e no núcleo desde 2026-11-06 (ADR 0013) | *template* `html` | as sete |
 | Angular com *signals* | atribuição × granular; fora da análise desde 2026-10-19 (ADR 0013) | *template* | nenhuma; o código de quatro interfaces de então no commit anterior ao que tirou `fora-da-analise/`, em 2026-10-25 |
 | Angular com RxJS | fora da análise (ADR 0013) | *template* | — |
 | jQuery | fora da análise (ADR 0013) | HTML e DOM | — |
 
-Até 2026-10-30, as cinco tecnologias formavam uma cadeia de pares em
-que cada passo mudava o mínimo; desde 2026-10-31, o núcleo é o Web
-Component e o React, e as outras estão no entorno, onde os passos
-abaixo continuam a valer (ADRs 0013 e 0042). A cadeia era: Web Component → (a ligação do estado com a tela e a
+Desde 2026-11-06, o núcleo é o Web Component, o Lit, o React e o Solid, e
+os passos e o que cada um isola estão em `docs/delineamento.md` (ADR
+0013). Até 2026-10-30, as cinco tecnologias formavam uma cadeia de pares
+em que cada passo mudava o mínimo, e o resto deste parágrafo é a leitura
+dessa cadeia, de que o Web Component com *signals* saiu em 2026-10-31. A
+cadeia era: Web Component → (a ligação do estado com a tela e a
 orquestração) → Web Component com *signals* → (a montagem da tela e o
 modelo de componente) → Solid → (o modelo de programação, com o mesmo
 JSX) → React; e, num ramo, Web Component → (a ligação) → Lit. O Web
@@ -333,8 +336,8 @@ jQuery, o Angular com RxJS, o Svelte e o Vue continuam fora.
     separa as duas pelo sinal escrito. O par com o Solid difere também
     no modelo de componente (a classe com o `connectedCallback` e o
     `disconnectedCallback` contra a função com o `onCleanup`). Desde
-    2026-10-31, o par está no entorno, só na primeira rodada (ADR
-    0042). O `solid-js` fica na
+    2026-10-31, o Web Component com *signals* fica fora da análise e do
+    entorno, com o código em `fora/` (ADR 0042). O `solid-js` fica na
     1.9, porque a 2.0 muda o `createEffect`, e no Node, sem a condição
     `browser`, resolve para o *build* do servidor, em que os efeitos não
     rodam e nada avisa. Fontes: ADRs 0013, 0021, 0037 e 0042;
@@ -366,9 +369,9 @@ jQuery, o Angular com RxJS, o Svelte e o Vue continuam fora.
     literatura explicativa dos *signals* é sobretudo do autor do Solid.
     Fontes: State of JS; SO; npm; Carniato. Evidência: número; parte
     interessada.
-- **Lit, a declarativa por re-renderização sobre o Web Component, num
-  ramo da cadeia desde 2026-10-25, depois de fora da análise desde
-  2026-10-19**
+- **Lit, a declarativa por re-renderização sobre o Web Component, no
+  núcleo desde 2026-11-06, depois de um ramo da cadeia desde 2026-10-25 e
+  de fora da análise desde 2026-10-19**
   - *pró*: `LitElement` estende `HTMLElement`, com o mesmo modelo de
     componente e a mesma orquestração do Web Component, e muda a ligação
     do estado com a tela: o par Web Component × Lit é o único que isola
@@ -495,10 +498,10 @@ jQuery, o Angular com RxJS, o Svelte e o Vue continuam fora.
    componente da plataforma, não a notação imperativa; o que representa a
    notação é o `addEventListener` com mutação do DOM dentro dela.
 9. **Atribuição pelos passos.** A diferença entre o Web Component e o
-   React se atribui aos passos da cadeia, o que supõe que os passos se
+   React se atribui aos passos do núcleo, o que supõe que os passos se
    somam e falha quando um muda a leitura de outro, como a montagem em
    JSX pode mudar a leitura da ligação; a parte que vem só da
-   re-renderização se lê no par Web Component × Lit, que muda com a
+   re-renderização se lê no passo do Web Component ao Lit, que muda com a
    ligação também a montagem e, no Desenhador de Círculos e na Planilha, a
    alteração por cópia (ADRs 0013 e 0040). No Web Component com
    *signals*, o corpo de cada efeito ainda é uma escrita no DOM, e o
