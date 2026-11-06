@@ -281,9 +281,9 @@ Achadas na busca de 2026-10-27, em três eixos (bibliotecas e APIs;
 padrões de projeto e máquinas de estados; o *toolkit* e o ecossistema
 web), e lidas em lote no Codex em 2026-10-28; os trechos abaixo foram
 conferidos pelo agente no PDF em 2026-10-28 e 2026-10-29. As cópias
-estão em `acervo/candidatas/2026-10-27-p12/`, com a procedência em
-`acervo/procedencia.tsv`, menos o livro de Ford et al., em
-`acervo/livros/`.
+estão em `acervo/artigos/`, com a procedência em
+`acervo/procedencia.tsv`, menos a de Ammerlaan et al., na raiz de
+`acervo/`, e o livro de Ford et al., em `acervo/livros/`.
 
 Conclusão: a P1.2 pergunta só pela biblioteca que o ecossistema de cada
 tecnologia mais usa, e a introdução a justifica pelo custo de adotar a
