@@ -1,87 +1,140 @@
 # 0013. O núcleo muda no máximo um eixo por passo
 
-2026-10-31. A análise atribui cada diferença entre duas implementações a
+2026-11-06. A análise atribui cada diferença entre duas implementações a
 um modelo de programação, e perde a causa quando as duas diferem em
-várias coisas de uma vez. A cadeia de pares de 2026-10-25, com cinco
-tecnologias, só andava na propagação: precisava de três passos para ir
-do Web Component ao React, e a orquestração, o outro eixo do modelo de
-programação (ADR 0021), ficava sem passo.
+várias coisas de uma vez. O desenho de 2026-10-31 tinha, na primeira e
+na segunda rodada, um passo só na propagação, do Web Component ao React,
+que mudava junto a montagem da tela e o modelo de componente, sem
+controle no núcleo, e deixava o Lit, a coluna granular e a linha
+sequencial no entorno, que sai primeiro no corte.
 
 Critérios:
 
-- cada passo muda uma coisa só, um modo de um eixo, para a diferença
-  ter uma causa;
+- cada passo muda no máximo um modo de um eixo; o que muda além disso se
+  declara, e um passo de controle o separa onde houver outra tecnologia na
+  mesma célula, para a diferença ter uma causa;
 - o conjunto lido atravessa o espectro nos dois eixos, do imperativo nos
-  dois ao declarativo nos dois;
-- as mesmas tecnologias nas sete interfaces (ADR 0017);
-- o texto de cada interface num tamanho que o leitor leia;
+  dois ao declarativo nos dois, sem depender do que sai primeiro no corte;
+- as mesmas tecnologias nas sete interfaces na primeira e na segunda
+  rodada (ADR 0017);
 - tecnologias estáveis, no uso que a documentação recomenda.
 
-O núcleo vai do Web Component ao React e muda uma coisa por passo. Na
-primeira e na segunda rodada, duas tecnologias implementam as sete
-interfaces (ADR 0002): o Web Component, a plataforma sem biblioteca,
-com a orquestração por atribuição e a propagação manual, e o React,
-com a orquestração por atribuição e a propagação por re-renderização;
-o passo entre os dois muda a propagação. Na terceira rodada, os passos do ADR 0029 levam o código
-da Busca, do Login e do Placar ao Vivo a mais quatro células: o Web
-Component com RxJS, o React com `useReducer`, o React com RxJS e o
-React com derivados no RxJS, o declarativo nos dois eixos. O Web
-Component, o React e os dois com RxJS formam o quadrado, em que se lê
-se a diferença num eixo depende do modo no outro; a escada do React
-desce a orquestração, de atribuição a mensagem e a acumulação; e a
-linha da acumulação atravessa a propagação, de manual a re-renderização
-e a combinadores (decisões do autor em 2026-10-31). A forma de cada
-implementação está no `interfaces-graficas/AGENTS.md`, e usar só o que
-a tecnologia traz é regra do ADR 0029.
+O núcleo ocupa nove células do modelo de programação (ADR 0021; decisões
+do autor em 2026-11-06), com duas tecnologias numa delas:
 
-O Web Component fica como o extremo controlado, a plataforma que toda
-biblioteca usa por baixo, e não como o representante do mercado: o
-jQuery, na mesma célula, teve 55.886.526 downloads de 2026-09-30 a
-2026-10-29, mas não tem modelo de componente, e o passo dele ao React
-mudaria a propagação e o modelo de componente juntos; o texto o cita
-nas limitações. O passo do Web Component ao React muda também a
-montagem da tela, do `createElement` ao JSX, e o modelo de componente,
-da classe à função, o que o texto declara; a diferença se atribui à
-propagação pelo sinal escrito (ADR 0021). Se a análise não conseguir
-separar a montagem, um passo do Web Component ao Web Component com o
-jsx-dom, ainda na primeira rodada, a isola (decisão do autor em
-2026-10-31). O Solid e o Lit, que já estão implementados, saem do
-núcleo para o entorno, e o Web Component com *signals* sai da análise
-(ADR 0042); o
-Angular fica nos trabalhos futuros (tcc-dpci).
+| | manual | re-renderização | granular | combinadores |
+|---|---|---|---|---|
+| sequencial | Web Component com Effect | | | |
+| atribuição | Web Component | Lit, React | Solid | |
+| mensagem | | React com `useReducer` | Solid com mensagem | |
+| acumulação | | React com RxJS | Solid com RxJS | React com derivados no RxJS |
 
-Em vez de: a cadeia de pares de 2026-10-25, Web Component → Web
-Component com *signals* → Solid → React, com o Lit num ramo a partir do
-Web Component, 35 implementações; cada passo mudava pouco, mas a
-cadeia só andava na propagação e na montagem, e a orquestração não
-tinha passo (falha o segundo critério), com cerca de 16,6 páginas por
-interface (falha o quarto).
-Em vez de: o esboço C de 2026-10-30, uma escada pela diagonal do
-espectro (Web Component → React → Solid; React → React com
-`useReducer` → React com Redux; React com RxJS → Cycle.js); atravessava
-os dois eixos, mas o passo ao Redux mudava o lugar do estado e a
-escrita dos derivados, e o passo ao Cycle.js, a tela, o modelo de
-componente e os efeitos (falha o primeiro).
-Em vez de: o jQuery ou o Backbone (1.6.1) no lugar do Web Component,
-mais perto do que se escreve na produção; o jQuery não tem modelo de
-componente, e o Backbone monta a tela em *templates* de texto numa
-classe, de modo que o passo ao React mudaria ainda três coisas (falha o
+Na primeira e na segunda rodada, quatro tecnologias implementam as sete
+interfaces (ADR 0002), com a orquestração por atribuição, em três passos
+na propagação e na montagem:
+
+- Web Component → Lit (3.3.3): a propagação, de manual a re-renderização,
+  e parte da montagem da tela; o componente fica numa classe, e, no
+  Desenhador de Círculos e na Planilha, o que o Web Component altera no
+  lugar se troca por uma cópia (ADR 0040), o que o texto declara;
+- Lit → React: nenhum eixo, a mesma célula, com a montagem do *template*
+  ao JSX e o modelo de componente da classe à função. É o controle: o que
+  difere aqui não se atribui ao modelo de programação;
+- React → Solid: a propagação, de re-renderização a granular, com o JSX
+  num dialeto um pouco diferente.
+
+Na terceira rodada, os passos do ADR 0029 levam o código da Busca, do
+Login e do Placar ao Vivo às outras seis células. O React, o Solid
+e os dois com RxJS formam o quadrado, em que se lê se a diferença num
+eixo depende do modo no outro. As escadas do React e do Solid descem a
+orquestração com os mesmos lances, de atribuição a mensagem e a
+acumulação, e a linha da acumulação chega aos combinadores. O Web
+Component com Effect fica na ponta da fileira sequencial, a um passo do
+Web Component, só na orquestração; nenhuma fonte lida diz que o
+sequencial é mais imperativo que a atribuição, e a ordem dentro da faixa
+é deste trabalho. A forma de cada implementação vai ao
+`interfaces-graficas/AGENTS.md`, e usar só o que a tecnologia traz é
+regra do ADR 0029.
+
+Na tabela-síntese, cada modelo tem uma coluna, e a de atribuição ×
+re-renderização se divide em duas subcolunas, Lit e React, para ficar à
+vista que são o mesmo modelo e onde discordam; a discordância se explica
+no texto pelo sinal escrito (ADR 0021).
+
+O Web Component fica como o extremo controlado, a plataforma sem
+biblioteca, e não como o representante do mercado: o jQuery, na mesma
+célula, teve 55.886.526 downloads de 2026-09-30 a 2026-10-29, mas não tem
+modelo de componente, e o passo dele ao Lit mudaria a propagação e o
+modelo de componente juntos; o texto o cita nas limitações. O passo do
+Web Component ao Lit muda também parte da montagem, o que o texto declara;
+a diferença se atribui à propagação pelo sinal escrito (ADR 0021). Se a
+análise não conseguir separar a montagem, o jsx-dom é o candidato, a
+decidir na revisão de tcc-uzy0: ele leva a montagem do Web Component ao
+JSX, que o Lit não usa, e a decisão do autor de 2026-10-31 era para o
+passo ao React. O Cycle.js fica no entorno (ADR 0042), e o Angular, nos
+trabalhos futuros (tcc-dpci).
+
+Em vez de: o desenho de 2026-10-31, com o quadrado nas colunas manual e
+re-renderização (o Web Component, o React e os dois com RxJS) e o Lit, o
+Solid e o Web Component com Effection no entorno, 14 implementações na
+primeira rodada e cerca de 163 páginas de análise; custava bem menos, mas
+o único passo da propagação nas duas primeiras rodadas mudava três coisas,
+com o controle fora do núcleo, no Lit do entorno (falha o primeiro
+critério), e a coluna granular e a linha sequencial saíam primeiro no
+corte (falha o segundo).
+Em vez de: a cadeia Web Component com Effect → Lit com Effect → Lit →
+React (cadeia B, guardada em tcc-uzy0); tem um Web Component só e preenche
+a célula sequencial × re-renderização, mas deixa vazia a atribuição ×
+manual, e o Lit com Effect é uma forma rara (decisão do autor).
+Em vez de: a cadeia Web Component com jsx-dom e Effect → Web Component
+com jsx-dom → React com classes → React (cadeia C, guardada em tcc-uzy0);
+é a única em que cada passo muda uma coisa só, sem a montagem, mas o
+jsx-dom teve 72.066 downloads de 2026-09-30 a 2026-10-29, e a documentação
+do React lista o `Component` em "Legacy React APIs" e não o recomenda em
+código novo (falha o último).
+Em vez de: o Web Component com Effection (4.2.0) na célula sequencial, a
+recomendação do agente em 2026-11-06; é uma biblioteca de concorrência
+estruturada e efeitos, com a espera escrita como `yield*`, mas teve
+68.080 downloads de 2026-09-30 a 2026-10-29, contra 204.640.395 do `effect` (decisão do
+autor).
+Em vez de: o redux-saga na linha sequencial; é o representante popular
+(5.610.681 downloads de 2026-09-30 a 2026-10-29), mas o passo traz o
+*store* do Redux junto, e a saga põe em sequência os efeitos, com o estado
+ainda alterado por mensagem (falha o primeiro).
+Em vez de: a cadeia de pares de 2026-10-25, Web Component → Web Component
+com *signals* → Solid → React, com o Lit num ramo a partir do Web
+Component; cada passo mudava pouco, mas a cadeia só andava na propagação
+e na montagem, e a orquestração não tinha passo (falha o segundo).
+Em vez de: o esboço C de 2026-10-30, uma escada pela diagonal do espectro
+(Web Component → React → Solid; React → React com `useReducer` → React
+com Redux; React com RxJS → Cycle.js); atravessava os dois eixos, mas o
+passo ao Redux mudava o lugar do estado e a escrita dos derivados, e o
+passo ao Cycle.js, a tela, o modelo de componente e os efeitos (falha o
 primeiro).
-Em vez de: o quadrado com o Solid no lugar do React, para manter a
-coluna granular no núcleo; o Solid é imperativo na orquestração como o
-React, mas a coluna granular só se distingue da re-renderização por uma
-família de sinais (ADR 0021), e o React é o ponto de partida do
-`useReducer`, que o Solid não tem (falha o segundo).
+Em vez de: o jQuery no lugar do Web Component, mais perto do que se
+escreve na produção; ele não tem modelo de componente, e nenhum passo de
+controle separaria essa mudança da propagação (falha o primeiro).
 
-Custo: o passo do Web Component ao React muda três coisas, e a
-atribuição à propagação depende da leitura do sinal escrito; a
-conclusão sobre cada célula vem de uma tecnologia; a coluna granular e
-a linha sequencial ficam só no entorno, que sai primeiro no corte; o
-Web Component sem biblioteca é raro na produção, e a ressalva vai às
+Custo: a análise sobe de cerca de 163 páginas a cerca de 284 a 291, e o
+PDF sem anexo, a cerca de 356 a 363 (estimativa do agente, sem fonte,
+provisória até se refazer `docs/processo/estimativa-de-paginas.md`), com
+o fechamento em 2026-11-20; o tamanho de cada interface, critério do
+desenho anterior, deixa de limitar o conjunto, e o limite passa à ordem do
+corte do ADR 0029; o passo do Web Component ao Lit muda também parte da
+montagem; dois Web Components no núcleo; a conclusão sobre cada célula
+vem de uma tecnologia, salvo a de atribuição × re-renderização; o Effect
+não tem tela, e a ponte pelo `Stream.fromEventListener` está por testar,
+sem conferir se aceita um `EventTarget` do DOM e se remove o ouvinte ao
+terminar; o `solid-js` 1.9.15 não tem primitiva como o `useReducer`, e o
+*reducer* do Solid com mensagem se escreve sobre um sinal, sem protótipo;
+o passo do imperativo ao granular com a mesma montagem fica sem leitura;
+o Web Component sem biblioteca é raro na produção, e a ressalva vai às
 limitações; a atribuição pelos passos supõe que eles se somam, o que o
 quadrado testa só nas três interfaces da terceira rodada.
 
-Fontes: downloads do jQuery, do Backbone, do Stimulus e do jsx-dom na
-API do npm (2026-09-30 a 2026-10-29);
+Fontes: downloads na API do npm (2026-09-30 a 2026-10-29); a documentação
+do Effection e do redux-saga, lida em 2026-10-31; a documentação e o
+`dist/` do `effect` 4.1.2 e a documentação do React, "Legacy React APIs",
+lidos em 2026-11-06; os tipos do `solid-js` 1.9.15;
 `tmp/pesquisas/2026-10-29-celulas-dos-eixos/levantamento.md` (fora do
-git), com o esboço C e a grade; tarefas tcc-uji5 e tcc-dpci.
+git), com o esboço C e a grade; tarefas tcc-uji5, tcc-dpci e tcc-uzy0.
