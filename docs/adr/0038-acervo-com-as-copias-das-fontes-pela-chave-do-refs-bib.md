@@ -39,9 +39,11 @@ procedência a renomeia antes dela, no mesmo passo, porque até ali nada
 versionado cita o nome do download e renomear não custa nada. A lida
 sem chave leva o mesmo nome, com autor e ano no lugar da chave, e vai para
 a pasta do tipo, no modelo dos dotfiles (`artigos/`, `teses/`, `normas/` e
-as outras; os TCCs em `tccs/`, por língua; as candidatas de uma busca em
-`candidatas/AAAA-MM-DD-<assunto>/`), com o grau da NBR 14724 conferido na
-folha de rosto. A obra que ganha chave sobe para a raiz no commit do
+as outras; os TCCs em `tccs/`, por língua), com o grau da NBR 14724
+conferido na folha de rosto. A não lida fica em
+`candidatas/AAAA-MM-DD-<assunto>/`, e a sem chave sai dali ao ser lida:
+a pasta guarda o que ninguém leu e a obra com chave que espera a matriz.
+A obra que ganha chave sobe para a raiz no commit do
 primeiro arquivo da matriz que a cita; até lá, fica onde está, com a
 chave no nome. A variante de uma obra que já está na raiz vai logo para
 lá, para `ls acervo/<chave>-*` achar todas. De onde veio cada cópia fica em
@@ -73,13 +75,18 @@ a entrada, antes de a matriz a citar (falha o quinto).
 Em vez de: também a variante esperar a matriz; a regra da subida seria uma
 só, mas a `.publicada` de uma obra citada ficaria fora do `ls` pela chave
 (falha o primeiro).
+Em vez de: a candidata lida ficar em `candidatas/` até ganhar chave; o
+caminho mudaria só uma vez, mas a obra sem chave não se acharia pelo tipo
+(falha o quarto).
 Custo: o caminho já não se escreve de cor a partir da chave: pede `ls`,
 `grep` ou o completar do editor; duas obras sem chave do mesmo autor e ano
 dividem o prefixo, e só as palavras as separam; a cópia nova pede a
 escolha das palavras; duas regras convivem no acervo, a chave na raiz e o
 tipo nas pastas; a obra com chave pode ficar fora da raiz até a matriz a
 citar, e o `ls` pela chave não a acha; ela muda de caminho nesse commit, e
-a nota de `docs/` que a citou antes muda junto. A renomeação de 2026-11-03 moveu 491
+a nota de `docs/` que a citou antes muda junto; a candidata lida também
+muda de caminho, com a linha da tabela, e pode mudar outra vez ao ganhar
+chave. A renomeação de 2026-11-03 moveu 491
 arquivos e trocou 387 menções em 95 arquivos e 35 tarefas, 21 delas
 fechadas; dois motivos de fechamento ficam com os nomes de antes, porque o
 `bd update` não tem opção para esse campo.
