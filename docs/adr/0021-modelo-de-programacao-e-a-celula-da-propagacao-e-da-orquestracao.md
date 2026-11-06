@@ -117,16 +117,19 @@ nas documentações, que dizem *mental model*, *reactivity model* ou
 *paradigm*, e o texto o apresenta na primeira menção; a base de
 "notação" é uma frase do tutorial de 1998, que na p. 8 diz que, numa
 linguagem de programação, "the notation is the language itself"; e o
-React é reativo para Salvaneschi et al. (2014, p. 564), o que o texto
-enfrenta.
+React implementa princípios da PR (Salvaneschi et al. 2014, p. 564) e
+toma conceitos da PFR (Lee, Ahn e Yi 2025, p. 289:24) sem que o código
+escreva a dependência entre os valores, de modo que "reativo" fica fora
+do nome do modelo sem que o React fique fora da PR (decisão do autor de
+2026-11-05).
 
 Fontes: `docs/paradigma-modelo-e-notacao.md`, com as definições e os
 trechos com página; Van Roy e Haridi (2004, p. xiii e 406); Van Roy
 (2009, p. 10 e 14); Green e Blackwell (1998, p. 8 e 24); Green e Petre
 (1996, p. 139 e 150); Kiss (2014, p. 56); Sperber e Schlegel (2025, p.
 28 e 32); Krishnamurthi e Fisler (2019, rascunho, p. 1); Salvaneschi et
-al. (2014, p. 564); Bahr (2025, preprint arXiv, v3 de 2026-08-04, p.
-25), conferido no PDF em 2026-10-29; Bainomugisha et al. (2013);
+al. (2014, p. 564); Lee, Ahn e Yi (2025, p. 289:24); Bahr (2025,
+preprint arXiv, v3 de 2026-08-04, p. 25), conferido no PDF em 2026-10-29; Bainomugisha et al. (2013);
 `tmp/pesquisas/2026-10-28-dois-declarativos/` (fora do git), com os
 sinais nas sete interfaces; tarefas tcc-0ba, tcc-t1a, tcc-6gg e
 tcc-uji5.

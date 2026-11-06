@@ -678,8 +678,13 @@ Arquitetura de sistemas:
   mais fraca, o estado que só se lê com a biblioteca dos *signals*, que
   esticaria a fonte do *toolkit* de interface para a biblioteca; e
   decidir depois da leitura por DC.
-- **O React é reativo para Salvaneschi et al. (2014, p. 564).** O texto
-  diz por que o TCC não o chama assim.
+- **O React aplica conceitos da PR, com partes imperativas**, decisão do
+  autor de 2026-11-05. Para Salvaneschi et al. (2014, p. 564), ele
+  implementa princípios da PR, e, para Lee, Ahn e Yi (2025, p. 289:24), toma
+  conceitos da PFR e os implementa de outro modo. O código não escreve a
+  dependência entre os valores, e essa é uma diferença dentro da PR, e não o
+  motivo para tirá-lo dela. As aplicações continuam interativas, e "reativo"
+  continua fora do nome de um modelo.
 - **A semântica de Madsen et al. (2020) trata os *hooks* como
   opcionais e fica no gerenciamento de estado tradicional** (12:3), e o
   React das implementações usa *hooks*.

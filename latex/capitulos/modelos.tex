@@ -373,6 +373,17 @@ comum salta do ponto que altera um valor para dentro da biblioteca de
 \gls{pr}, que recalcula os dependentes, e mostra os detalhes internos dela
 em vez das dependências entre os dados \cite[p. 2]{ramson2024}.
 
+As aplicações orientadas a eventos e interativas, na literatura de \gls{pr},
+também se chamam reativas \cite[p. 1125]{salvaneschi2017}, mas a palavra tem
+sentidos diferentes em linguagens de programação e em sistemas distribuídos
+\cite[p. 5:1]{myter2019} e já nomeia \glspl{tecnologia} como o React
+\cite[p. 13]{grolaux2026}.
+Para \textcite{berry1989}, reativo é o programa que mantém a interação com o
+ambiente no ritmo do ambiente, e não no próprio, como os que tratam a
+interface entre a pessoa e a máquina.
+Este trabalho chama essas aplicações de interativas e reserva “reativo” para a
+\gls{pr}.
+
 Nas bibliotecas de \gls{pr} para linguagens de uso geral, as duas
 \glspl{abstracao} aparecem como \emph{signals} e \glspl{fluxo-eventos}.
 O \emph{signal} é um conceito de linguagem para escrever, de forma declarativa, as
@@ -385,20 +396,14 @@ combinam \cite[p. 1126]{salvaneschi2017}, e deles vêm a \gls{propagacao}
 por combinadores e a \gls{orquestracao} por acumulação, em que o estado é o
 \emph{fold} dos eventos.
 
-As aplicações orientadas a eventos e interativas, na literatura de \gls{pr},
-também se chamam reativas \cite[p. 1125]{salvaneschi2017}, mas a palavra tem
-sentidos diferentes em linguagens de programação e em sistemas distribuídos
-\cite[p. 5:1]{myter2019} e já nomeia \glspl{tecnologia} como o React
-\cite[p. 13]{grolaux2026}.
-Para \textcite{berry1989}, reativo é o programa que mantém a interação com o
-ambiente no ritmo do ambiente, e não no próprio, como os que tratam a
-interface entre a pessoa e a máquina.
 \textcite[p. 564]{salvaneschi2014} põem o React entre as bibliotecas que
-implementam princípios da \gls{pr}, mas nele o código não escreve a
-dependência entre os valores: quando o estado se altera, o componente inteiro
-se reexecuta.
-Por isso, este trabalho chama essas aplicações de interativas e reserva
-“reativo” para a \gls{pr}.
+implementam princípios da \gls{pr}.
+Ele toma conceitos da \gls{pfr}, mas os implementa de outro modo: o estado
+se escreve de forma explícita \cite[p. 289:24]{lee2025}, e a
+\gls{orquestracao} continua imperativa.
+Desses conceitos vem a \gls{propagacao} por re-renderização: o código não
+escreve a dependência entre os valores, e, quando o estado se altera, o
+componente inteiro se reexecuta.
 
 Reexecutar o componente tem custo.
 Em 92,1\% de 7.758 projetos do GitHub em React, o código tem ao menos um de

@@ -110,3 +110,16 @@
   contraste com a memoização escrita à mão (Meta Platforms, 2026e; Wunder,
   Das e Gaboardi, 2026, p. 1:10).
 - Conferido: 2026-11-03.
+* [[file:../modelos.org::põem o React entre as bibliotecas][modelos: põem o React entre as bibliotecas]], p. 289:24 (o que o React toma da PFR)
+- Frase: “Ele toma conceitos da PFR, mas os implementa de outro modo: o
+  estado se escreve de forma explícita (Lee; Ahn; Yi, 2025, p. 289:24), e
+  a orquestração continua imperativa.”
+- Trecho: “React borrows concepts from functional reactive programming
+  (FRP) [...] but implements them quite differently. While React embraces
+  declarative components, it requires explicit state management via
+  useState” (p. 289:24)
+- Lido em: =acervo/lee2025-react-trace.pdf=, p. 24 do PDF.
+- Observação: “a orquestração continua imperativa” e “desses conceitos vem
+  a propagação por re-renderização” são leitura do trabalho (ADR 0021,
+  decisão do autor de 2026-11-05), e não da fonte, que não usa esses eixos.
+- Conferido: 2026-11-06.
