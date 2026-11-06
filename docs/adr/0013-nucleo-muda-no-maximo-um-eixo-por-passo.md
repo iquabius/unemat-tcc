@@ -1,4 +1,4 @@
-# 0013. O núcleo, do Web Component ao React, muda uma coisa por passo
+# 0013. O núcleo muda no máximo um eixo por passo
 
 2026-10-31. A análise atribui cada diferença entre duas implementações a
 um modelo de programação, e perde a causa quando as duas diferem em
