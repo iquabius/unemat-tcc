@@ -8,24 +8,26 @@ implementado, uma tarefa fechada. O texto resume o que não se controla
 nas limitações de `texto/intro.org`, no parágrafo que abre por "O
 delineamento tem limitações".
 
-**Conclusão (2026-10-31).** O delineamento fixa a linguagem e o modelo
+**Conclusão (2026-11-06).** O delineamento fixa a linguagem e o modelo
 de computação (TypeScript, só na web), a especificação de cada
 interface, o domínio, as duas regras comuns da primeira rodada
 (mensagens de status anunciadas; limpeza ao sair da tela), a aparência,
 num `estilo.css` comum fora da notação, e as dependências: cada
 implementação usa só o que a tecnologia traz. O modelo de programação é
 a célula de dois eixos, a propagação e a orquestração (ADR 0021), e o
-núcleo muda um modo por passo (ADR 0013): na primeira e na segunda
-rodada, Web Component × React, a propagação; na terceira, na Busca, no
-Login e no Placar ao Vivo, os cinco passos do ADR 0029, que levam o
-código até o declarativo nos dois eixos e fecham o quadrado do Web
-Component, do React e dos dois com RxJS. O entorno parte do núcleo, um
-passo por tecnologia (ADR 0042). Ficam sem controle a montagem e o
-modelo de componente no passo do Web Component ao React, o passo ao
-Cycle.js, o avaliador, que é o autor, a origem das implementações,
-geradas com agentes de IA, a representação de cada célula por uma
-tecnologia, o realismo do Web Component sem biblioteca e o idioma de
-estilo de cada ecossistema.
+núcleo muda no máximo um modo por passo (ADR 0013): na primeira e na
+segunda rodada, a propagação, do Web Component ao Lit e do React ao
+Solid, com o passo do Lit ao React como controle; na terceira, na Busca,
+no Login e no Placar ao Vivo, os seis passos do ADR 0029, que levam o
+código até a fileira sequencial e até o declarativo nos dois eixos, e
+duas leituras sem código novo, uma das quais fecha o quadrado do React,
+do Solid e dos dois com RxJS. O entorno, só o Cycle.js, parte do núcleo
+num passo (ADR 0042). Ficam sem controle a montagem nos passos do Web
+Component ao Lit e do Lit ao React, o modelo de componente neste último,
+o passo ao Cycle.js, o avaliador, que é o autor, a origem das
+implementações, geradas com agentes de IA, a representação de cada célula
+por uma tecnologia, o realismo do Web Component sem biblioteca e o idioma
+de estilo de cada ecossistema.
 
 O termo segue Prodanov e Freitas (2013, p. 54, `prodanov2013`): o
 *design* "pode ser traduzido como delineamento", que "refere-se ao
@@ -41,36 +43,39 @@ que se confunde com o desenho da tela (`GLOSSARY.md`, Delineamento).
 | Especificação | as implementações de uma interface seguem o mesmo `spec.md` do OpenSpec, com os mesmos textos, regras e dados, e cada mudança entre rodadas entra como *delta spec* | ADRs 0002, 0013 e 0030; `interfaces-graficas/AGENTS.md` | controlado na Reserva de Passagem, na Busca, no Login e no Placar ao Vivo; a Planilha e o Desenhador de Círculos ainda sem especificação (situação de 2026-10-26) |
 | Teste de conformidade | as mesmas verificações, na mesma ordem, contra cada implementação, cada uma com o nome de um cenário da especificação, conferido por `npm run conferir-especificacao`; colado no console | `interfaces-graficas/AGENTS.md` | o *canvas* do Desenhador de Círculos não tem texto que o teste leia, e o domínio expõe os círculos |
 | Regras comuns da primeira rodada | em todas as interfaces, as mensagens de status ficam numa região anunciada (`role="status"`, WCAG 2.2, 4.1.3), e vale a limpeza ao sair da tela; o teste de conformidade confere as duas, a segunda contando no domínio os relógios, as conexões e as requisições abertas | ADR 0029 | a região anunciada, nas sete interfaces; a limpeza, nas cinco que abrem relógios, conexões, requisições ou ouvintes, todas menos o Contador e a Planilha (situação de 2026-10-31) |
-| Dependências | cada implementação usa só o que a tecnologia traz, sem bibliotecas além das que fazem parte dela: o RxJS nas implementações com RxJS; no entorno, o Effection e o Cycle.js com o `xstream` | ADRs 0029 e 0042; `GLOSSARY.md`, Tecnologia | controlado |
+| Dependências | cada implementação usa só o que a tecnologia traz, sem bibliotecas além das que fazem parte dela: o RxJS nas implementações com RxJS e o Effect no Web Component com Effect; no entorno, o Cycle.js com o `xstream` | ADRs 0029 e 0042; `GLOSSARY.md`, Tecnologia | controlado |
 | Domínio | as regras que não dependem da interface (datas, mensagens, servidores simulados, fontes de dados, a análise das fórmulas) ficam num domínio comum por interface; a propagação da Planilha fica em cada implementação; o Placar ao Vivo fala SSE em todas as rodadas | ADRs 0002, 0010 e 0029 | controlado |
 | Aparência e comportamento | capturas de cada cena, idênticas entre as tecnologias; o estilo e o *layout* estáticos ficam no `estilo.css` comum da interface, que a tela cita por classes, em *light DOM*, em todas as rodadas, e só o valor que depende do estado (a posição do menu do Desenhador de Círculos) entra na notação | ADR 0041 | controlado; o *canvas* do Desenhador de Círculos sai idêntico em todas as tecnologias (o md5sum das capturas); nenhuma implementação chama `attachShadow`, e o Lit desenha no próprio elemento, pelo `createRenderRoot()` |
-| Versões | fixadas no `package-lock.json`; o `solid-js` na 1.9 | `texto/comparacao.org`, nota `versoes`; ADR 0042 | controlado |
+| Versões | fixadas no `package-lock.json`; o `solid-js` na 1.9 | `texto/comparacao.org`, nota `versoes`; ADR 0013 | controlado |
 | DCs | as 14, percorridas em cada interface e em cada rodada | ADR 0017 | controlado desde 2026-10-11 |
-| Mudança da segunda rodada | a mesma funcionalidade ou o mesmo requisito de combinação de eventos, um por commit, no Web Component e depois no React; latências, tentativas, prazos e intervalos fixos no domínio | ADR 0029 | a fazer; 13 mudanças, 26 commits |
-| Interfaces por tecnologia | o Web Component e o React implementam as sete interfaces; a terceira rodada, a Busca, o Login e o Placar ao Vivo; o prazo só corta pela ordem fixada antes | ADRs 0013 e 0029 | 14 implementações na primeira rodada, prontas desde 2026-10-26 |
+| Mudança da segunda rodada | a mesma funcionalidade ou o mesmo requisito de combinação de eventos, um por commit, primeiro no Web Component e no React, depois no Solid e por último no Lit; latências, tentativas, prazos e intervalos fixos no domínio | ADR 0029 | a fazer; 13 mudanças, 52 commits |
+| Interfaces por tecnologia | o Web Component, o Lit, o React e o Solid implementam as sete interfaces; a terceira rodada, a Busca, o Login e o Placar ao Vivo; o prazo só corta pela ordem fixada antes | ADRs 0013 e 0029 | 28 implementações na primeira rodada, com o código do Lit e do Solid ainda em `entorno/` (situação de 2026-11-06) |
 
 ## O que um passo isola
 
-Cada passo do núcleo muda um modo de um eixo (ADRs 0013 e 0029); os do
-entorno partem de uma implementação do núcleo (ADR 0042).
+Cada passo do núcleo muda no máximo um modo de um eixo (ADRs 0013 e
+0029); o do entorno parte de uma implementação do núcleo (ADR 0042).
 
 | Passo | Rodada | Muda | Fica igual | De onde vem |
 |---|---|---|---|---|
-| Web Component → React | primeira e segunda, nas sete interfaces | a propagação, de manual a re-renderização; também a montagem (`createElement` contra JSX) e o modelo de componente (classe contra função), sem controle | a orquestração por atribuição, a especificação, o domínio | ADR 0013 |
-| Web Component → Web Component com RxJS | terceira | a orquestração, de atribuição a acumulação | a propagação manual: os derivados escritos à mão no *listener* | ADR 0029 |
+| Web Component → Lit | primeira e segunda, nas sete interfaces | a propagação, de manual a re-renderização; com ela, parte da montagem (o *template* `html` e o `map`) e, no Desenhador de Círculos e na Planilha, o que o Web Component altera no lugar se troca por uma cópia (até a tcc-f50c, o código altera no lugar e chama o `requestUpdate()`) | o modelo de componente (classe que estende `HTMLElement`) e a orquestração por atribuição | ADRs 0013 e 0040 |
+| Lit → React | primeira e segunda, nas sete interfaces | nenhum eixo: é o controle, com a montagem do *template* ao JSX e o modelo de componente da classe à função | a célula (atribuição × re-renderização), a especificação, o domínio | ADR 0013 |
+| React → Solid | primeira e segunda, nas sete interfaces | a propagação, de re-renderização a granular | o JSX, num dialeto um pouco diferente, e a orquestração por atribuição | ADR 0013; [`plataformas/web.md`](plataformas/web.md#tecnologias-por-modelo-de-programação) |
+| Web Component → Web Component com Effect | terceira | a orquestração, de atribuição a sequencial, com a espera escrita como `yield*` | a propagação manual e a montagem | ADR 0029 |
 | React → React com `useReducer` | terceira | a orquestração, de atribuição a mensagem | a propagação, os derivados no corpo | ADR 0029 |
 | React com `useReducer` → React com RxJS | terceira | a orquestração, de mensagem a acumulação, o mesmo *reducer* no `scan` | os derivados no corpo | ADR 0029 |
-| Web Component com RxJS → React com RxJS | terceira | a propagação, de manual a re-renderização; fecha o quadrado | a orquestração por acumulação | ADR 0029 |
+| Solid → Solid com mensagem | terceira | a orquestração, de atribuição a mensagem, com o *reducer* escrito sobre um sinal | a propagação granular | ADR 0029 |
+| Solid com mensagem → Solid com RxJS | terceira | a orquestração, de mensagem a acumulação, o mesmo *reducer* no `scan` | a propagação granular | ADR 0029 |
 | React com RxJS → React com derivados no RxJS | terceira | a propagação dos derivados, do corpo aos combinadores | a orquestração e a ligação com a tela | ADR 0029 |
-| Web Component → Lit | entorno, primeira | a propagação, de manual a re-renderização; com ela, a montagem (o *template* `html` e o `map`) e, no Desenhador de Círculos e na Planilha, o `requestUpdate()` depois da alteração no lugar, que o Lit não vê | o modelo de componente (classe que estende `HTMLElement`) e a orquestração | ADRs 0040 e 0042 |
-| React → Solid | entorno, primeira | a propagação, de re-renderização a granular | o JSX, num dialeto um pouco diferente, e a orquestração por atribuição | ADR 0042; [`plataformas/web.md`](plataformas/web.md#tecnologias-por-modelo-de-programação) |
-| Web Component → Web Component com Effection | entorno, sobre a segunda, na Busca, no Login e no Placar | a orquestração, de atribuição a sequencial | a propagação manual e a montagem | ADR 0042 |
+| React com `useReducer` × Solid com mensagem | terceira, leitura sem código novo | a propagação, de re-renderização a granular | a orquestração por mensagem | ADR 0029 |
+| React com RxJS × Solid com RxJS | terceira, leitura sem código novo | a propagação, de re-renderização a granular; fecha o quadrado | a orquestração por acumulação | ADR 0029 |
 | React com derivados no RxJS → Cycle.js | entorno, sobre a terceira | sem controle: a biblioteca de fluxos, o modelo de componente, os efeitos em *drivers* e a montagem | a célula (acumulação × combinadores) | ADR 0042 |
 
 Os pares de antes saíram da análise e estão nos trabalhos futuros da
 conclusão: a cadeia de 2026-10-25 (Web Component → Web Component com
 *signals* → Solid → React, com o Lit num ramo) passou ao núcleo e ao
-entorno em 2026-10-31 (ADR 0013); Solid × Angular com *signals*, até
+entorno em 2026-10-31, e o Lit e o Solid subiram ao núcleo em 2026-11-06
+(ADR 0013); Solid × Angular com *signals*, até
 2026-10-18 (tcc-dpci); Views × Compose, no Android, e Swing × JavaFX em
 código, no *desktop*, até 2026-10-17, com o que cada um acrescentava em
 [`plataformas/android.md`](plataformas/android.md) e
@@ -80,9 +85,9 @@ código, no *desktop*, até 2026-10-17, com o que cada um acrescentava em
 
 | Variável | Por que não se controla | Onde o texto diz | Em aberto |
 |---|---|---|---|
-| Montagem e modelo de componente no passo Web Component → React | o passo muda a propagação, a montagem e o modelo de componente ao mesmo tempo; a diferença se atribui pelo sinal escrito (coordenação, montagem ou ligação entre as duas); se a análise não conseguir separar a montagem, um passo ao Web Component com o jsx-dom a isola | limitações de `texto/intro.org` | ADR 0013 |
+| Montagem nos passos Web Component → Lit e Lit → React, e modelo de componente neste último | o primeiro passo muda a propagação e parte da montagem; o segundo, a montagem e o modelo de componente, sem mudar de célula; a diferença se atribui pelo sinal escrito (coordenação, montagem ou ligação entre as duas); se a análise não conseguir separar a montagem, o jsx-dom é o candidato, a decidir na revisão de tcc-uzy0 | limitações de `texto/intro.org` | ADR 0013 |
 | Passo ao Cycle.js | muda a biblioteca, o modelo de componente, os efeitos e a montagem de uma vez, como os casos de Kiss (2014, p. 23); a diferença não se atribui a uma variável só | delineamento e limitações | ADR 0042 |
-| Representantes por célula | uma tecnologia por célula no núcleo; a conclusão generaliza a partir dela | limitações; `docs/paradigma-modelo-e-notacao.md`, seção "Unidade comparada e evidência: o TCC compara categorias" | ADR 0013 |
+| Representantes por célula | uma tecnologia por célula no núcleo, salvo o Lit e o React na de atribuição × re-renderização; a conclusão generaliza a partir dela | limitações; `docs/paradigma-modelo-e-notacao.md`, seção "Unidade comparada e evidência: o TCC compara categorias" | ADR 0013 |
 | Realismo do Web Component | a plataforma sem biblioteca é o extremo controlado, e não o representante do mercado: o jQuery, na mesma célula, é muito mais usado, mas não tem modelo de componente | limitações | ADR 0013 |
 | Forma do React com RxJS | os derivados no corpo do componente, uma forma que nenhuma documentação mostra, para que o passo seguinte mude só os derivados | delineamento | ADR 0029 |
 | Imperativo contra granular com a mesma montagem | o Web Component com *signals*, que isolava esse passo, saiu em 2026-10-31 por ser uma construção rara nos programas reais (11 arquivos com o `solid-js` na busca de código do GitHub em 2026-10-17); o passo React → Solid chega ao granular a partir da re-renderização | ainda não | ADR 0042 |
@@ -95,7 +100,8 @@ código, no *desktop*, até 2026-10-17, com o que cada um acrescentava em
 ## O que cada par isola, DC a DC
 
 Leitura de 2026-10-12, de dois pares que em 2026-10-31 passaram ao
-entorno (ADR 0042): Web Component × Lit e React × Solid. A coluna Web
+entorno e em 2026-11-06 voltaram ao núcleo como passos (ADR 0013): Web
+Component × Lit e React × Solid. A coluna Web
 Component × Lit é a leitura de um protótipo de 2026-10-12, anterior às
 implementações de agora.
 
