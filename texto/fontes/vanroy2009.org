@@ -63,3 +63,14 @@
 - Trecho: a definição de paradigma; busca “coherent set of principles”, p. 10.
 - Lido em: =acervo/vanroy2009-paradigms-dummies.pdf=, p. 2 do PDF.
 - Conferido: 2026-11-04.
+* [[file:../intro.org::A \[\[gls:pr\]\] foi proposta como][intro: A PR foi proposta como]], p. 10 e 12 (paradigma e conceitos)
+- Frase: “uma abordagem da programação baseada numa teoria matemática ou num
+  conjunto coerente de princípios, que se define por um conjunto de conceitos
+  (Van Roy, 2009, p. 10 e 12).”
+- Trecho: “A programming paradigm is an approach to programming a computer
+  based on a mathematical theory or a coherent set of principles.” (p. 10);
+  “Each paradigm is defined by a set of programming concepts” (p. 12)
+- Lido em: =acervo/vanroy2009-paradigms-dummies.pdf=, p. 2 e 4 do PDF.
+- Observação: capítulo de livro na introdução, que a regra das fontes aceita; o
+  volume é do IRCAM/Delatour France.
+- Conferido: 2026-11-06.

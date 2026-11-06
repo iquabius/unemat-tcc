@@ -296,3 +296,11 @@
 - Lido em: =acervo/bainomugisha2013-survey-reactive.publicada.pdf=, p. 4 do PDF.
 - Observação: a fonte chama o fluxo de “events”.
 - Conferido: 2026-11-04.
+* [[file:../intro.org::A \[\[gls:pr\]\] foi proposta como][intro: A PR foi proposta como]], p. 52:3 (a PR como paradigma)
+- Frase: “Ela é um /paradigma de programação/ (Bainomugisha et al., 2013,
+  p. 52:3)”.
+- Trecho: “Reactive programming is a programming paradigm that is built around
+  the notion of continuous time-varying values and propagation of change.”
+  (p. 52:3)
+- Lido em: =acervo/bainomugisha2013-survey-reactive.publicada.pdf=, p. 3 do PDF.
+- Conferido: 2026-11-06.
