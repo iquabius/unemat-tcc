@@ -289,7 +289,8 @@ perguntas, e então o autor dá o rótulo.
      ao autor e deixe `p. N` no texto;
    - a cópia lida tem a linha dela em `acervo/procedencia.tsv` (ADR
      0039): a que o agente baixa entra lá no mesmo passo, com o link de
-     onde veio e a data, e a que não tem linha, ou tem o link vazio, só
+     onde veio e a data; a que o autor baixa, quem escreve a linha
+     renomeia antes dela; e a que não tem linha, ou tem o link vazio, só
      se cita depois de perguntar ao autor de onde ela veio.
 
    Justificativa que é do agente não se apresenta como da fonte.
