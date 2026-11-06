@@ -34,8 +34,10 @@ fora, como a transcrição de outro autor, tem. A linha vai no commit
 do trabalho que baixou a cópia; na sessão do texto, num commit próprio,
 que não espera o aprovo do texto. Quem escreve a linha, a troca do
 caminho e a cópia sem link, que só se cita depois de perguntar ao
-autor, estão no `AGENTS.md`. O `bin/conferir-acervo.py` lista o que falta
-em `candidatas/`.
+autor, estão no `AGENTS.md`. O hook do commit recusa a linha nova sem a
+cópia no disco, com o nome fora da forma ou em pasta de `candidatas/` sem
+data e assunto, e o `bin/conferir-acervo.py` lista o que falta em
+`candidatas/`.
 
 O exemplar de uso exclusivo de outra instituição tem na tabela a linha
 com o `link` vazio e a observação que aponta para
@@ -65,13 +67,20 @@ repetiria, mas a falta da linha não distinguiria "veio da publicação" de
 Em vez de: uma linha também para o texto extraído aqui, a letra de "uma
 linha por arquivo" até 2026-11-06; a regra não teria exceção, mas a linha
 só repetiria o link do PDF (falha o primeiro).
+Em vez de: a tabela sem conferência, como até 2026-11-06; não haveria o
+que manter, mas a linha de uma cópia que não existe e a cópia sem linha
+passariam em silêncio, e a falta do registro não se distinguiria (falha o
+terceiro).
 Custo: cada download vira uma linha num commit; o texto extraído se
-distingue do que veio de fora só pela cópia de mesmo nome ao lado; a tabela e as cópias
-podem divergir, porque o `bin/conferir-acervo.py` só olha `candidatas/`; a negação só funciona com
-`/acervo/*`, e não com `/acervo/`; as worktrees têm a tabela e não as
-cópias; a rodada nas cópias baixadas antes fica para a tarefa da
-Bibliografia que imprime a URL e o acesso; o link do exemplar de uso
-exclusivo some com a pasta, sem histórico.
+distingue do que veio de fora só pela cópia de mesmo nome ao lado; a
+tabela e as cópias da raiz e das pastas do tipo podem divergir, porque o
+hook do commit só confere as linhas novas e o `bin/conferir-acervo.py` só
+olha `candidatas/`; mover uma cópia antiga fora da forma faz uma linha
+nova, e o hook pede o nome na forma; a negação só funciona com `/acervo/*`, e não com
+`/acervo/`; as worktrees têm a tabela e não as cópias; a rodada nas cópias
+baixadas antes fica para a tarefa da Bibliografia que imprime a URL e o
+acesso; o link do exemplar de uso exclusivo some com a pasta, sem
+histórico.
 
 Fontes: guia da NBR 6023:2025 da Unicamp em
 `acervo/normas/brasil/unemat/abnt/nbr6023-2025-unicamp-referencias.pdf`, "Conteúdos

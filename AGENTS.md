@@ -177,7 +177,10 @@ o Claude Code carrega ao ler um arquivo da pasta, e o método, na skill
   linha a renomeia antes dela, no mesmo passo, e pergunta o link que
   faltar. A que não tem linha, ou tem o link vazio, como a que o autor
   pôs na pasta, só se cita depois de perguntar ao autor de onde ela veio.
-  O `bin/conferir-acervo.py` lista o que falta em `acervo/candidatas/`.
+  O hook `bin/conferir-commit.py` recusa a linha nova sem a cópia no
+  disco, com o nome fora da forma ou em pasta de `candidatas/` sem data e
+  assunto, e o `bin/conferir-acervo.py` lista o que falta em
+  `acervo/candidatas/`.
 - "o quê" e "o como" vão sempre entre aspas, no texto e nos docs:
   `"o quê" contra "o como"`, nunca `o quê contra o como`. O declarativo
   diz "o quê", o resultado e as relações entre as partes; o imperativo
@@ -463,8 +466,10 @@ esperando o aprovo do autor (`texto/AGENTS.md`).
 O hook `bin/conferir-commit.py` (PreToolUse do Bash e do terminal do
 app, em `.claude/settings.json`) recusa o `git commit` do agente e o
 `git merge` que cria o commit da junção quando a skill não está no
-contexto da sessão e quando a mensagem quebra uma regra mecânica; o
-docstring dele é a lista das regras e do que passa sem conferência. Três
+contexto da sessão e quando a mensagem quebra uma regra mecânica, e o
+`git commit` cuja linha nova de `acervo/procedencia.tsv` falha (seção
+"Texto"); o docstring dele é a lista das regras e do que passa sem
+conferência. Três
 formas passam por ele: o caminho de exemplo se escreve com `<chave>`; o
 commit de outro ramo, pelo assunto; e a fonte fora do `refs.bib` cujo
 primeiro autor tem outra entrada no mesmo ano, sem o parêntese

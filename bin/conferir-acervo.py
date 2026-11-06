@@ -5,7 +5,7 @@
     uso: bin/conferir-acervo.py [--acervo DIR]
          padrão: o acervo/ do checkout principal, também de uma worktree
 
-Lista o que falta em acervo/candidatas/, e sai com 1 se houver
+Sem o hook, lista o que falta em acervo/candidatas/, e sai com 1 se houver
 algum problema:
 
 - pasta de primeiro nível fora de AAAA-MM-DD-<assunto>;
@@ -16,8 +16,12 @@ algum problema:
 O texto extraído (.txt, .raw.txt, .notes.md com a cópia de mesmo nome ao
 lado) não se confere: segue o nome e a linha da cópia, que se confere.
 
-A raiz e as pastas do tipo ficam de fora: guardam cópias
+A raiz e as pastas do tipo ficam de fora do modo avulso: guardam cópias
 anteriores à regra, que as tarefas da Bibliografia cuidam de registrar.
+
+O hook bin/conferir-commit.py usa as mesmas regras nas linhas que um commit
+acrescenta a acervo/procedencia.tsv: o nome, em candidatas/ a pasta, e a cópia
+no disco. A linha que já está no HEAD não se confere de novo.
 """
 import argparse
 import re
@@ -63,7 +67,10 @@ def chaves_do_refs(raiz):
 
 def problema_do_caminho(arquivo, chaves):
     """O que há de errado no caminho relativo a acervo/, ou None."""
-    partes = PurePosixPath(arquivo).parts
+    caminho = PurePosixPath(arquivo)
+    partes = caminho.parts
+    if not partes or caminho.is_absolute() or ".." in partes:
+        return "caminho vazio ou fora de acervo/"
     if partes[0] == "candidatas" and (len(partes) < 3 or not PASTA.fullmatch(partes[1])):
         return "pasta fora de candidatas/AAAA-MM-DD-<assunto>/"
     if not nome_na_forma(partes[-1], chaves):
@@ -74,6 +81,24 @@ def problema_do_caminho(arquivo, chaves):
 def arquivos_da_tabela(texto):
     """A primeira coluna de cada linha da tabela, sem o cabeçalho."""
     return [ln.split("\t", 1)[0] for ln in texto.split("\n")[1:] if ln.strip()]
+
+
+def problemas_das_linhas_novas(antes, depois, acervo, chaves=frozenset()):
+    """O que há de errado nos arquivos que estão na tabela depois e não
+    estavam antes: trocar o link de uma linha antiga não pede o nome novo,
+    e mover uma cópia antiga pede, porque o caminho novo é linha nova."""
+    acervo = Path(acervo)
+    conhecidos = set(arquivos_da_tabela(antes))
+    problemas = []
+    for arquivo in arquivos_da_tabela(depois):
+        if arquivo in conhecidos:
+            continue
+        if not acervo.joinpath(arquivo).is_file():
+            problemas.append(f"{arquivo}: sem a cópia em {acervo}")
+        problema = problema_do_caminho(arquivo, chaves)
+        if problema:
+            problemas.append(f"{arquivo}: {problema}")
+    return problemas
 
 
 def eh_texto_extraido(copia, acervo, com_linha):

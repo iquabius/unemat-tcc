@@ -71,6 +71,64 @@ class Acervo(unittest.TestCase):
             encoding="utf-8")
 
 
+class LinhasNovas(Acervo):
+    def novas(self, depois, antes=(), chaves=frozenset()):
+        def texto(arquivos):
+            return CABECALHO + "".join(f"{a}\tl\t2026-11-06\t\n" for a in arquivos)
+        return ca.problemas_das_linhas_novas(texto(antes), texto(depois), self.acervo, chaves)
+
+    def test_linha_nova_boa(self):
+        self.copia("candidatas/2026-11-06-busca/silva2020-estado.pdf")
+        self.assertEqual(self.novas(["candidatas/2026-11-06-busca/silva2020-estado.pdf"]), [])
+
+    def test_sem_a_copia(self):
+        achados = self.novas(["silva2020-estado.pdf"])
+        self.assertEqual(len(achados), 1)
+        self.assertIn("sem a cópia", achados[0])
+
+    def test_nome_fora_da_forma(self):
+        self.copia("candidatas/2026-11-06-busca/paper-final.pdf")
+        achados = self.novas(["candidatas/2026-11-06-busca/paper-final.pdf"])
+        self.assertEqual(len(achados), 1)
+        self.assertIn("nome fora", achados[0])
+
+    def test_pasta_fora_da_forma(self):
+        self.copia("candidatas/2026-11-06/silva2020-estado.pdf")
+        achados = self.novas(["candidatas/2026-11-06/silva2020-estado.pdf"])
+        self.assertEqual(len(achados), 1)
+        self.assertIn("pasta fora", achados[0])
+
+    def test_linha_que_ja_estava_nao_se_confere(self):
+        self.assertEqual(self.novas(["normas/nome antigo.pdf"], antes=["normas/nome antigo.pdf"]),
+                         [])
+
+    def test_renomear_confere_o_nome_novo(self):
+        self.copia("silva2020-estado.pdf")
+        self.copia("paper-final.pdf")
+        self.assertEqual(self.novas(["silva2020-estado.pdf"], antes=["paper.pdf"]), [])
+        self.assertIn("nome fora", self.novas(["paper-final.pdf"], antes=["paper.pdf"])[0])
+
+    def test_solta_em_candidatas(self):
+        self.copia("candidatas/silva2020-estado.pdf")
+        self.assertIn("pasta fora", self.novas(["candidatas/silva2020-estado.pdf"])[0])
+
+    def test_chave_sem_ano_vem_das_chaves(self):
+        self.copia("mogk-reactive.pdf")
+        self.assertIn("nome fora", self.novas(["mogk-reactive.pdf"])[0])
+        self.assertEqual(self.novas(["mogk-reactive.pdf"], chaves=frozenset({"mogk"})), [])
+
+    def test_caminho_vazio_ou_fora_do_acervo(self):
+        (self.raiz / "silva2020-estado.pdf").write_bytes(b"x")
+        for arquivo in ["", "../silva2020-estado.pdf", f"{self.raiz}/silva2020-estado.pdf"]:
+            with self.subTest(arquivo=arquivo):
+                self.assertTrue(any("fora de acervo/" in p for p in self.novas([arquivo])))
+
+    def test_mover_copia_antiga_pede_o_nome(self):
+        self.copia("artigos/nome antigo.pdf")
+        achados = self.novas(["artigos/nome antigo.pdf"], antes=["normas/nome antigo.pdf"])
+        self.assertIn("nome fora", achados[0])
+
+
 class Candidatas(Acervo):
     def test_candidata_com_linha_passa(self):
         self.copia("candidatas/2026-11-06-busca/silva2020-estado.pdf")
