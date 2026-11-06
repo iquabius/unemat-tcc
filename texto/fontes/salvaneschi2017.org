@@ -228,3 +228,15 @@
 - Trecho: fluxos e operadores que os compõem; busca “operators”, p. 1126.
 - Lido em: =acervo/salvaneschi2017-comprehension-effect.pdf=, p. 2 do PDF.
 - Conferido: 2026-11-04.
+* [[file:../modelos.org::Os passos do \[\[gls:nucleo\]\] se ligam][modelos: Os passos do núcleo se ligam]], p. 1126 (os quatro princípios)
+- Frase: “A maioria das abordagens dela compartilha quatro princípios: a
+  declaratividade, a abstração da propagação, a composição e a preferência pelo
+  fluxo de dados sobre o fluxo de controle (Salvaneschi et al., 2017, p. 1126).”
+- Trecho: “principles are shared among most approaches”, com os títulos
+  “Declarativeness”, “Abstraction over change propagation”, “Composability” e
+  “Favoring data flow over control flow” (p. 1126)
+- Lido em: =acervo/salvaneschi2017-comprehension-effect.pdf=, p. 2 do PDF.
+- Observação: a divisão dos princípios pelos passos do núcleo é leitura do
+  trabalho (decisão do autor de 2026-11-06), e a fonte não trata do núcleo. Os
+  princípios não são os conceitos de linguagem núcleo de Van Roy (2009, p. 23).
+- Conferido: 2026-11-06.

@@ -459,6 +459,29 @@ Para \textcite[19 min 12 s]{staltz2015}, quem quer saber como esse valor
 muda não precisa procurar no código onde se escreve a atualização dele: basta
 ler a declaração.
 
+Os passos do \gls{nucleo} se ligam à \gls{pr} por partes.
+A maioria das abordagens dela compartilha quatro princípios: a
+declaratividade, a abstração da \gls{propagacao}, a composição e a
+preferência pelo fluxo de dados sobre o fluxo de controle
+\cite[p. 1126]{salvaneschi2017}.
+A divisão que segue é leitura deste trabalho, e não da fonte.
+O Web Component não aplica nenhum deles: o programador escreve a atualização
+de tudo o que depende de um valor.
+O React aplica a abstração da \gls{propagacao} e, em parte, a
+declaratividade, porque a tela se escreve em função do estado, mas a
+dependência entre os valores não se escreve.
+O RxJS aplica a composição e o fluxo de dados, no Web Component e no React.
+Com os derivados escritos com operadores, a dependência entre os valores passa
+a se escrever, e o React com RxJS aplica também o resto da declaratividade.
+O \texttt{useReducer} fica fora dessa divisão: a \gls{orquestracao} por mensagem
+vem da arquitetura do Elm, linguagem que deixou a \gls{pfr} por ela
+\cite[p. 289:25]{lee2025}, e serve de controle, porque muda a
+\gls{orquestracao} sem trazer outro princípio.
+Os \emph{signals}, que aplicam a dependência escrita com a \gls{propagacao}
+granular, ficam fora do \gls{nucleo}, e só o \gls{entorno} os lê, no
+Solid.
+\notapergunta{\textbf{Esta divisão depende do núcleo.} Com o Solid e o Solid com RxJS no núcleo, os \emph{signals} entrariam nela, e a divisão se refaria.}
+
   \begin{listing}[htbp]
     \centering
     \caption{O contador com a orquestração por atribuição.}

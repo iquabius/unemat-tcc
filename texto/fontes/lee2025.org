@@ -130,3 +130,13 @@
   [...] but implements them quite differently.” (p. 289:24)
 - Lido em: =acervo/lee2025-react-trace.pdf=, p. 24 do PDF.
 - Conferido: 2026-11-06.
+* [[file:../modelos.org::Os passos do \[\[gls:nucleo\]\] se ligam][modelos: Os passos do núcleo se ligam]], p. 289:25 (o Elm deixou a PFR)
+- Frase: “a orquestração por mensagem vem da arquitetura do Elm, linguagem que
+  deixou a PFR por ela (Lee; Ahn; Yi, 2025, p. 289:25)”.
+- Trecho: “The Elm programming language [...] has moved on from FRP and settled
+  on The Elm Architecture (TEA) or the Model-View-Update (MVU) pattern” (p. 289:25)
+- Lido em: =acervo/lee2025-react-trace.pdf=, p. 25 do PDF.
+- Observação: a fonte aproxima o padrão do React pelo Redux, e não pelo
+  =useReducer=; a ligação com o =useReducer= está em Fowler (2020, p. 14:4-14:5)
+  e Meta Platforms (2026d), no parágrafo “Um contador mostra”.
+- Conferido: 2026-11-06.
