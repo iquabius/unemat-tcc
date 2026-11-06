@@ -3,8 +3,8 @@
 Trabalho de conclusão que compara modelos de programação de interfaces
 gráficas, do imperativo ao declarativo, pelas Dimensões Cognitivas de
 Notações, aplicadas à notação com que cada tecnologia os escreve, com as
-mesmas interfaces implementadas no Web Component e no React, em três
-rodadas, e um entorno de outras tecnologias. Texto em
+mesmas interfaces implementadas no Web Component, no Lit, no React e no
+Solid, em três rodadas, e um entorno com o Cycle.js. Texto em
 `texto/`, código em `interfaces-graficas/`, decisões em `docs/adr/`,
 definições e fontes dos termos em `docs/paradigma-modelo-e-notacao.md`.
 
@@ -393,9 +393,9 @@ plataforma e as bibliotecas em que se escreve um dos eixos do modelo de
 programação, tomadas juntas, como o Web Component (só a plataforma) e o
 React; fora da web, as Views, o Compose, o Swing e o JavaFX. A biblioteca
 de um passo não troca a tecnologia: o React com RxJS é o React, e o Web
-Component com Effection é o Web Component (decisão do autor em
-2026-11-04). Em cada uma, um ou mais modelos de programação se escrevem
-numa notação própria: no React, a orquestração se escreve por atribuição
+Component com Effect é o Web Component (decisão do autor em 2026-11-04;
+o Effect entrou no lugar do Effection em 2026-11-06). Em cada uma, um ou
+mais modelos de programação se escrevem numa notação própria: no React, a orquestração se escreve por atribuição
 (`useState`) ou por mensagem (`useReducer`) sem biblioteca a mais, e a
 implementação se nomeia então também pelo modo ("o React com
 `useReducer`"). A documentação classifica cada peça como biblioteca,
@@ -453,12 +453,14 @@ o Placar ao Vivo refatorados para outro modo de orquestração (ADR 0029).
 _Avoid_: versão, exemplo; solução (pede "problema" para a interface)
 
 **Núcleo**:
-As tecnologias que a análise lê nas três rodadas, o Web Component e o
-React, com os passos da terceira rodada, em que cada passo muda um modo
-de um eixo do modelo de programação (ADR 0013). As implementações do
-núcleo, em `interfaces-graficas/<interface>/nucleo/`, são as que a
-análise pelas DCs lê; as de `entorno/` e de `fora/`, ao lado, ficam de
-fora (ADR 0025).
+As tecnologias que a análise lê nas três rodadas, o Web Component, o
+Lit, o React e o Solid, com os passos da terceira rodada, em que cada
+passo muda no máximo um modo de um eixo do modelo de programação (ADR
+0013). As implementações do núcleo, em
+`interfaces-graficas/<interface>/nucleo/`, são as que a análise pelas
+DCs lê, e as de `entorno/` e de `fora/`, ao lado, ficam de fora (ADR
+0025), salvo o Lit e o Solid, que têm o código em `entorno/` até a
+mudança das pastas.
 _Avoid_: cadeia de pares (o desenho até 2026-10-30, com cinco
 tecnologias em fila); conjunto analisado para as implementações do
 núcleo (o nome até 2026-11-03, que não dizia conjunto de quê);
@@ -468,26 +470,24 @@ notação)
 
 **Passo**:
 A mudança de uma implementação para a seguinte, a partir de outra que já
-existe: no núcleo, muda um modo de um eixo; no entorno, parte de uma
-implementação do núcleo, e o passo que muda mais de uma coisa se declara
-sem controle (ADRs 0013 e 0042). O quadrado é o conjunto de quatro
-implementações que cruza dois modos de cada eixo, o Web Component, o
-React e os dois com RxJS, e lê se a diferença num eixo depende do modo
-no outro; a escada, os passos seguidos num eixo só.
+existe: no núcleo, muda no máximo um modo de um eixo; no entorno, parte
+de uma implementação do núcleo, e o passo que muda mais de uma coisa se
+declara sem controle (ADRs 0013 e 0042). O quadrado é o conjunto de
+quatro implementações que cruza dois modos de cada eixo, o React, o Solid
+e os dois com RxJS, e lê se a diferença num eixo depende do modo no
+outro; a escada, os passos seguidos num eixo só.
 _Avoid_: par para o passo do núcleo (o par é o de duas tecnologias da
 cadeia de pares, até 2026-10-30); vertente (a refatoração para a
 biblioteca do ecossistema, até 2026-10-30); espelho (o lado do quadrado
 nos esboços de 2026-10-29 e 2026-10-30)
 
 **Entorno**:
-As tecnologias fora do núcleo e uma biblioteca sobre o Web Component, cada
-uma num passo a partir de uma implementação dele, só onde o ponto de
-partida existe, com as implementações lidas depois da análise para situar
-nela as células vizinhas: o Lit e o Solid na primeira rodada; o Web
-Component com Effection e o Cycle.js na Busca, no Login e no Placar ao Vivo (ADR
-0042). O código delas são as implementações do entorno. Na primeira
-menção de cada seção, "o entorno do núcleo"; depois, "o entorno" e "as
-tecnologias do entorno".
+A tecnologia fora do núcleo, o Cycle.js, num passo a partir de uma
+implementação dele, o React com derivados no RxJS, na Busca, no Login e
+no Placar ao Vivo, com as implementações lidas depois da análise para
+mostrar a reescrita da interface inteira numa tecnologia de fluxos (ADR
+0042). O código dela são as implementações do entorno. Na primeira
+menção de cada seção, "o entorno do núcleo"; depois, "o entorno".
 _Avoid_: entorno da cadeia (até 2026-10-30); contraste (o nome até
 2026-10-26: em Kiss, 2014, p. 12, "contrast" é a comparação principal, e
 a palavra diz oposição, e não o papel de situar); comparação (a
