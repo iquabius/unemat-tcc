@@ -767,6 +767,184 @@ class Repositorio(Base):
         self.assertIn("prefixo", self.conferir("cd sub && git commit -m 'fix: x'"))
 
 
+class Procedencia(Base):
+    """As linhas novas de acervo/procedencia.tsv; as regras se testam em
+    test_conferir_acervo.py, e aqui, quando o commit as confere."""
+    BOA_NOVA = "silva2020-estado.pdf"
+    RUIM_NOVA = "paper-final.pdf"
+
+    def setUp(self):
+        super().setUp()
+        d = Path(self.dir.name)
+        self.tabela_ = d / "acervo/procedencia.tsv"
+        self.tabela_.parent.mkdir()
+        self.tabela_.write_text("arquivo\tlink\tdata\tobservacao\nvelho nome.pdf\tl\t\t\n",
+                                encoding="utf-8")
+        (d / "outro.txt").write_text("x\n", encoding="utf-8")
+        (d / "msg.txt").write_text(BOA, encoding="utf-8")
+        self.git("add", "acervo/procedencia.tsv", "outro.txt")
+        self.git("commit", "-q", "-m", "x")
+        self.acervo = self.tabela_.parent
+
+    def git(self, *args):
+        subprocess.run(["git", "-C", self.dir.name, *args], check=True,
+                       env=dict(os.environ, **GIT_DE_TESTE))
+
+    def linha(self, arquivo, copia=True):
+        with self.tabela_.open("a", encoding="utf-8") as t:
+            t.write(f"{arquivo}\tl\t2026-11-06\t\n")
+        if copia:
+            self.acervo.joinpath(arquivo).write_bytes(b"x")
+
+    def test_caminho_nomeado_com_linha_boa_passa(self):
+        self.linha(self.BOA_NOVA)
+        self.assertIsNone(self.conferir("git commit -F msg.txt -- acervo/procedencia.tsv"))
+
+    def test_caminho_nomeado_com_nome_fora_da_forma(self):
+        self.linha(self.RUIM_NOVA)
+        razao = self.conferir("git commit -F msg.txt -- acervo/procedencia.tsv")
+        self.assertIn("paper-final.pdf: nome fora", razao)
+        self.assertNotIn("Mensagem:", razao)
+
+    def test_caminho_nomeado_sem_a_copia(self):
+        self.linha(self.BOA_NOVA, copia=False)
+        self.assertIn("sem a cópia", self.conferir("git commit -F msg.txt -- acervo/procedencia.tsv"))
+
+    def test_caminho_antes_do_tracejado_e_pasta_tambem_contam(self):
+        self.linha(self.RUIM_NOVA)
+        for cmd in ["git commit -F msg.txt acervo/procedencia.tsv",
+                    "git commit -F msg.txt -- acervo",
+                    "git commit -F msg.txt -- .",
+                    "cd acervo && git commit -F ../msg.txt -- procedencia.tsv"]:
+            with self.subTest(cmd=cmd):
+                self.assertIn("nome fora", self.conferir(cmd))
+
+    def test_commit_de_outro_caminho_nao_a_leva(self):
+        self.linha(self.RUIM_NOVA)
+        self.assertIsNone(self.conferir("git commit -F msg.txt -- outro.txt"))
+
+    def test_menos_a_leva_da_arvore(self):
+        self.linha(self.RUIM_NOVA)
+        for cmd in ["git commit -a -F msg.txt", "git commit -aF msg.txt",
+                    "git commit --all -F msg.txt"]:
+            with self.subTest(cmd=cmd):
+                self.assertIn("nome fora", self.conferir(cmd))
+
+    def test_sem_caminho_le_o_indice(self):
+        self.linha(self.RUIM_NOVA)
+        self.assertIsNone(self.conferir("git commit -F msg.txt"))
+        self.git("add", "acervo/procedencia.tsv")
+        self.assertIn("nome fora", self.conferir("git commit -F msg.txt"))
+
+    def test_linha_antiga_nao_se_confere(self):
+        texto = self.tabela_.read_text(encoding="utf-8")
+        self.tabela_.write_text(texto.replace("velho nome.pdf\tl\t\t", "velho nome.pdf\tl2\t\t"),
+                                encoding="utf-8")
+        self.assertIsNone(self.conferir("git commit -F msg.txt -- acervo/procedencia.tsv"))
+
+    def test_indice_temporario_le_a_tabela_dele(self):
+        ambiente = dict(os.environ, **GIT_DE_TESTE, GIT_INDEX_FILE=str(Path(self.dir.name, "i")))
+        subprocess.run(["git", "-C", self.dir.name, "read-tree", "HEAD"], check=True, env=ambiente)
+        self.linha(self.RUIM_NOVA)
+        subprocess.run(["git", "-C", self.dir.name, "add", "acervo/procedencia.tsv"], check=True,
+                       env=ambiente)
+        self.assertIn("nome fora", self.conferir("GIT_INDEX_FILE=i git commit -F msg.txt"))
+        # sem ele, o índice comum não tem a linha
+        self.assertIsNone(self.conferir("git commit -F msg.txt"))
+
+    def test_include_leva_o_indice_junto_do_caminho(self):
+        self.linha(self.RUIM_NOVA)
+        self.git("add", "acervo/procedencia.tsv")
+        self.assertIsNone(self.conferir("git commit -F msg.txt -- outro.txt"))
+        for cmd in ["git commit -i -F msg.txt -- outro.txt",
+                    "git commit --include -F msg.txt -- outro.txt"]:
+            with self.subTest(cmd=cmd):
+                self.assertIn("nome fora", self.conferir(cmd))
+
+    def test_only_sem_caminho_nao_leva_o_indice(self):
+        self.linha(self.RUIM_NOVA)
+        self.git("add", "acervo/procedencia.tsv")
+        self.assertIsNone(self.conferir("git commit --amend --only -F msg.txt"))
+        self.assertIn("nome fora", self.conferir(
+            "git commit --only -F msg.txt -- acervo/procedencia.tsv"))
+
+    def test_alvo_de_redirecionamento_nao_e_caminho(self):
+        self.linha(self.RUIM_NOVA)
+        self.git("add", "acervo/procedencia.tsv")
+        for cmd in ["git commit -F msg.txt > /tmp/saida",
+                    "git commit -F msg.txt >/tmp/saida 2>&1",
+                    "git commit -F - < msg.txt",
+                    "git commit -F - <<< mensagem"]:
+            with self.subTest(cmd=cmd):
+                self.assertIn("nome fora", self.conferir(cmd))
+
+    def test_git_add_no_mesmo_comando_prepara_a_tabela(self):
+        self.linha(self.RUIM_NOVA)
+        for cmd in ["git add acervo/procedencia.tsv && git commit -F msg.txt",
+                    "git add -A; git commit -F msg.txt",
+                    "git add -Av && git commit -F msg.txt",
+                    "git add . && git commit -F msg.txt",
+                    "GIT_INDEX_FILE=i git add -A && GIT_INDEX_FILE=i git commit -F msg.txt",
+                    "GIT_INDEX_FILE=i git add -A && GIT_INDEX_FILE=./i git commit -F msg.txt",
+                    "cd acervo && git add procedencia.tsv && cd .. && git commit -F msg.txt"]:
+            with self.subTest(cmd=cmd):
+                self.assertIn("nome fora", self.conferir(cmd))
+
+    def test_git_add_que_nao_a_leva_nao_conta(self):
+        self.linha(self.RUIM_NOVA)
+        for cmd in ["git add outro.txt && git commit -F msg.txt",
+                    "git add acervo/procedencia.tsv && git commit -F msg.txt -- outro.txt",
+                    "git commit -F msg.txt && git add acervo/procedencia.tsv",
+                    "git add 'acervo/*' && git commit -F msg.txt",
+                    "git add -n acervo/procedencia.tsv && git commit -F msg.txt",
+                    "git add -nv acervo/procedencia.tsv && git commit -F msg.txt",
+                    "git add --dry-run acervo/procedencia.tsv && git commit -F msg.txt",
+                    "git add --refresh acervo/procedencia.tsv && git commit -F msg.txt",
+                    "GIT_INDEX_FILE=i git add acervo/procedencia.tsv && git commit -F msg.txt"]:
+            with self.subTest(cmd=cmd):
+                self.assertIsNone(self.conferir(cmd))
+
+    def test_tabela_fora_do_head_nao_conta_todas_as_linhas_como_novas(self):
+        self.git("rm", "-q", "--cached", "acervo/procedencia.tsv")
+        self.git("commit", "-q", "-m", "tira a tabela")
+        self.linha(self.RUIM_NOVA)
+        self.assertIsNone(self.conferir("git commit -F msg.txt -- acervo/procedencia.tsv"))
+
+    def test_chave_sem_ano_vem_do_refs_do_checkout_do_commit(self):
+        d = self.dir.name
+        self.git("worktree", "add", "-q", "wt")
+        self.acervo.joinpath("mogk-reactive.pdf").write_bytes(b"x")
+        with Path(d, "wt/acervo/procedencia.tsv").open("a", encoding="utf-8") as t:
+            t.write("mogk-reactive.pdf\tl\t2026-11-06\t\n")
+        cmd = "cd wt && git commit -F ../msg.txt -- acervo/procedencia.tsv"
+        self.assertIn("nome fora", self.conferir(cmd))
+        Path(d, "wt/texto").mkdir()
+        Path(d, "wt/texto/refs.bib").write_text("@article{mogk,\n}\n", encoding="utf-8")
+        self.assertIsNone(self.conferir(cmd))
+
+    def test_o_que_nao_se_le_nao_se_confere(self):
+        self.linha(self.RUIM_NOVA)
+        self.git("add", "acervo/procedencia.tsv")
+        for cmd in ["git commit -F msg.txt -- \"$NAO_HA\"",
+                    "git commit -F msg.txt -- 'acervo/*.tsv'",
+                    "git commit -F msg.txt -- :/acervo/procedencia.tsv",
+                    "git commit -F msg.txt --pathspec-from-file=lista",
+                    "GIT_INDEX_FILE=$NAO_HA git commit -F msg.txt",
+                    "git merge -F msg.txt outro-ramo"]:
+            with self.subTest(cmd=cmd):
+                self.assertNotIn("nome fora", self.conferir(cmd) or "")
+
+    def test_worktree_le_as_copias_do_checkout_principal(self):
+        d = self.dir.name
+        self.git("worktree", "add", "-q", "wt")
+        self.acervo.joinpath(self.BOA_NOVA).write_bytes(b"x")
+        with Path(d, "wt/acervo/procedencia.tsv").open("a", encoding="utf-8") as t:
+            t.write(f"{self.BOA_NOVA}\tl\t2026-11-06\t\n{self.RUIM_NOVA}\tl\t2026-11-06\t\n")
+        razao = self.conferir("cd wt && git commit -F ../msg.txt -- acervo/procedencia.tsv")
+        self.assertNotIn(f"{self.BOA_NOVA}:", razao)
+        self.assertIn(f"{self.RUIM_NOVA}: sem a cópia", razao)
+
+
 class SkillComMensagemIlegivel(Base):
     def test_mensagem_ilegivel_ainda_pede_a_skill(self):
         self.transcript([skill("adr")])

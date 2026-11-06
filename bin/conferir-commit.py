@@ -59,7 +59,22 @@ recusados quando:
 - o commit é --fixup ou --squash no main ou no master, ou com o HEAD
   destacado na ponta de um deles (a worktree em que o merge se monta),
   lidos como estão antes do comando, sem contar um git checkout no mesmo
-  comando.
+  comando;
+- o commit leva a acervo/procedencia.tsv, pelo caminho, com -a ou no
+  índice, o temporário (GIT_INDEX_FILE) incluído, e uma linha nova dela
+  tem o nome fora da forma, em candidatas/ a pasta fora da forma, ou
+  nenhuma cópia no acervo/ do checkout principal (as regras estão no
+  bin/conferir-acervo.py). O hook roda antes do comando: o git add do
+  mesmo comando, antes do commit, conta como preparar a tabela da árvore;
+  o mv da cópia no mesmo comando ainda não aconteceu, e a recusa diz "sem
+  a cópia". Não se conferem o git merge, o que outro comando da mesma
+  chamada põe no índice (git apply --cached), o commit com a tabela que
+  não se lê no HEAD e o commit cujo caminho ou índice, ou o caminho de
+  um git add anterior, não se lê: variável sem valor conhecido, curinga,
+  pathspec com dois-pontos, --pathspec-from-file. O índice padrão dado pelo
+  caminho (GIT_INDEX_FILE=.git/index), e o mesmo índice por caminho absoluto
+  num comando e relativo no outro, contam como outro índice; o git add -A
+  de outro checkout (git -C) conta como deste.
 
 O git merge, com mensagem ou sem, e o git cherry-pick são recusados
 também quando levam um commit fixup!, squash! ou amend!: esses commits
@@ -106,6 +121,7 @@ commit.
 """
 
 import glob
+import importlib.util
 import json
 import os
 import re
@@ -402,12 +418,50 @@ def texto_do_c(args):
     return None
 
 
+# Em escritos, a chave do que os git add anteriores preparam (ver adicionados).
+ADICIONADOS = object()
+ADD_TUDO = {"-A", "--all", "-u", "--update"}
+
+
+def opcoes_do_add(args):
+    """As opções de args, com as curtas juntas (-nv) uma a uma."""
+    opcoes = set()
+    for a in args:
+        if a.startswith("--"):
+            opcoes.add(a)
+        elif a.startswith("-"):
+            opcoes.update(f"-{letra}" for letra in a[1:])
+    return opcoes
+
+
+def adicionados(args, dir_, vars_):
+    """O que o git add args prepara, em caminhos relativos ao cwd do hook ou
+    absolutos, para o commit do mesmo comando, que o hook lê antes de o add
+    rodar; None no que não se resolve, a raiz no add sem caminho que pega
+    tudo, e nada no que não muda o conteúdo do índice (a simulação e o
+    --refresh)."""
+    opcoes = opcoes_do_add(args)
+    if {"-n", "--dry-run", "--refresh"} & opcoes:
+        return []
+    caminhos = [expande(p, vars_) for p in alvos(args)]
+    if not caminhos and ADD_TUDO & opcoes:
+        return ["/"]
+    return [p and os.path.join(dir_, p) for p in caminhos]
+
+
+def indice_para_comparar(vars_, dir_):
+    """O GIT_INDEX_FILE de vars_ em caminho normalizado, para o add e o commit
+    que o escrevem de jeitos diferentes; vazio no índice padrão."""
+    indice = vars_.get("GIT_INDEX_FILE", "")
+    return os.path.normpath(os.path.join(dir_, indice)) if indice and dir_ else indice
+
+
 def commit_do_git(args, corpos, dir_, vars_, escritos):
     """O commit de git args, se o subcomando é commit, ou merge com a
-    mensagem no comando (-m, -F), que cria o commit da junção. O
-    --git-dir, o --work-tree e o GIT_DIR apontam o commit para um
-    repositório que o diretório não diz, e o deixam com 'dir'
-    desconhecido."""
+    mensagem no comando (-m, -F), que cria o commit da junção; o git add só
+    fica anotado em escritos para o commit seguinte. O --git-dir, o
+    --work-tree e o GIT_DIR apontam o commit para um repositório que o
+    diretório não diz, e o deixam com 'dir' desconhecido."""
     if "GIT_DIR" in vars_ or "GIT_WORK_TREE" in vars_:
         dir_ = None
     k = 0
@@ -433,9 +487,20 @@ def commit_do_git(args, corpos, dir_, vars_, escritos):
                "fixup": False, "dir": dir_, "cria_commit": False, "juntados": levados,
                "ramos": []}
         return
+    if k < len(args) and args[k] == "add":
+        if dir_ is not None:
+            indice = indice_para_comparar(vars_, dir_)
+            escritos.setdefault(ADICIONADOS, []).extend(
+                (indice, p) for p in adicionados(args[k + 1:], dir_, vars_))
+        return
     if k < len(args) and args[k] in ("commit", "merge"):
         c = opcoes_do_commit(args[k + 1:], corpos, vars_)
         c["juntados"], c["ramos"], c["cria_commit"] = [], [], True
+        c["indice"] = vars_.get("GIT_INDEX_FILE", "")
+        indice = indice_para_comparar(vars_, dir_)
+        c["adicionados"] = [p for i, p in escritos.get(ADICIONADOS, []) if i == indice]
+        c["confere_tabela"] = args[k] == "commit" and c["indice"] is not None
+        c["caminhos"] = [p and expande(p, vars_) for p in c["caminhos"]]
         if args[k] == "merge":
             c["ramos"] = [r for r in (expande(r, vars_) for r in alvos(args[k + 1:]))
                           if r is not None]
@@ -474,13 +539,19 @@ def alvos(args):
     return achados
 
 
+# As opções do git commit que mudam o que entra nele, além dos caminhos.
+SELECAO_DO_COMMIT = {"a": "todos", "--all": "todos", "i": "inclui", "--include": "inclui",
+                     "o": "so", "--only": "so"}
+
+
 def opcoes_do_commit(args, corpos, vars_):
-    """As opções que decidem a mensagem, lidas das palavras depois de
-    commit; o marcador de heredoc conta também depois do --. O -m que cita
-    variável sai expandido, ou None se ela não se resolve; o corpo do
-    heredoc em "$(cat <<'EOF' ...)" é literal."""
+    """As opções que decidem a mensagem e o que entra no commit, lidas das
+    palavras depois de commit; o marcador de heredoc conta também depois do
+    --. O -m que cita variável sai expandido, ou None se ela não se resolve;
+    o corpo do heredoc em "$(cat <<'EOF' ...)" é literal."""
     c = {"mensagens": [], "arquivo": None, "heredoc": None,
-         "reusa": False, "fixup": False}
+         "reusa": False, "fixup": False, "caminhos": [], "todos": False,
+         "inclui": False, "so": False}
 
     def opcao(nome, arg):
         if nome in ("m", "--message"):
@@ -492,6 +563,8 @@ def opcoes_do_commit(args, corpos, vars_):
             c["reusa"] = True
         elif nome in ("--fixup", "--squash"):
             c["fixup"] = True
+        elif nome == "--pathspec-from-file":
+            c["caminhos"].append(None)  # a lista fica num arquivo, que não se lê aqui
 
     caminhos = False
     j = 0
@@ -499,17 +572,24 @@ def opcoes_do_commit(args, corpos, vars_):
         p = args[j]
         j += 1
         m = MARCADOR.match(p)
+        r = REDIRECIONAMENTO.match(p)
         if m:
             if c["arquivo"] in ENTRADA_PADRAO:
                 c["heredoc"] = corpo_do_heredoc(corpos, m)
+        elif r or p.startswith("<"):
+            # o alvo do redirecionamento, na palavra seguinte, não é caminho
+            if p in ("<", "<<<") or (r and not r[2]):
+                j += 1
         elif caminhos:
-            continue
+            c["caminhos"].append(p)
         elif p == "--":
             caminhos = True
         elif p.startswith("--"):
             nome, igual, arg = p.partition("=")
             if nome == "--no-edit":
                 c["reusa"] = True
+            if nome in SELECAO_DO_COMMIT:
+                c[SELECAO_DO_COMMIT[nome]] = True
             if nome in COMMIT_LONGAS_COM_ARGUMENTO:
                 if not igual and j < len(args):
                     arg = args[j]
@@ -526,6 +606,10 @@ def opcoes_do_commit(args, corpos, vars_):
                     break
                 if letra in "uS":
                     break
+                if letra in SELECAO_DO_COMMIT:
+                    c[SELECAO_DO_COMMIT[letra]] = True
+        else:
+            c["caminhos"].append(p)
     return c
 
 
@@ -690,11 +774,11 @@ Quando mostrar a mensagem e quando esperar o aprovo: AGENTS.md, seção
 "Commits"."""
 
 
-def git_saida(dir_, *args):
+def git_saida(dir_, *args, env=None):
     """A saída de git -C dir_ args, ou None se ele falha."""
     try:
         r = subprocess.run(["git", "-C", str(dir_), *args], capture_output=True,
-                           text=True, errors="replace", timeout=5)
+                           text=True, errors="replace", timeout=5, env=env)
     except (OSError, subprocess.SubprocessError):
         return None
     return r.stdout.strip() if r.returncode == 0 else None
@@ -1064,6 +1148,64 @@ def serie(args, dir_=None):
     return 1 if achados else 0
 
 
+# A tabela de procedência, relativa à raiz do repositório.
+TABELA = "acervo/procedencia.tsv"
+
+
+def tabela_do_commit(c, cwd, raiz):
+    """O texto da tabela que o commit c grava, ou None se ele não a leva ou
+    os caminhos não se leem: a da árvore, se ele a nomeia, tem -a ou um git
+    add anterior do mesmo comando a prepara; a do índice, sem caminhos ou
+    com --include, que é a do HEAD quando nada dela foi preparado; e nenhuma
+    com --only sem caminhos, que grava a do HEAD, e com caminhos que não a
+    incluem."""
+    if any(p is None or p.startswith(":") or set("*?[") & set(p)
+           for p in c["caminhos"] + c["adicionados"]):
+        return None
+    arquivo = raiz / TABELA
+    dir_ = Path(cwd, c["dir"])
+
+    def leva(base, caminhos):
+        return any(a == arquivo or a in arquivo.parents
+                   for a in (Path(base, p).resolve() for p in caminhos))
+
+    pelo_indice = not c["so"] and (not c["caminhos"] or c["inclui"])
+    if c["todos"] or leva(dir_, c["caminhos"]) or (pelo_indice and leva(cwd, c["adicionados"])):
+        try:
+            return arquivo.read_text(encoding="utf-8")
+        except (OSError, UnicodeDecodeError):
+            return None
+    if not pelo_indice:
+        return None
+    env = None
+    if c["indice"]:
+        env = dict(os.environ, GIT_INDEX_FILE=str(Path(dir_, c["indice"]).resolve()))
+    return git_saida(dir_, "show", f":{TABELA}", env=env)
+
+
+def problemas_da_tabela(c, cwd):
+    """O que há de errado nas linhas novas da tabela que o commit c grava;
+    as cópias se leem no acervo/ do checkout principal, porque a worktree
+    tem só a tabela, e as chaves, no refs.bib do checkout do commit, que
+    pode trazer a entrada da cópia nova. A do HEAD que não se lê não vira
+    tabela vazia, que faria todas as linhas contarem como novas."""
+    dir_ = Path(cwd, c["dir"])
+    raiz = git_saida(dir_, "rev-parse", "--show-toplevel")
+    comum = git_comum(dir_)
+    if raiz is None or comum is None:
+        return []
+    depois = tabela_do_commit(c, cwd, Path(raiz).resolve())
+    antes = git_saida(dir_, "show", f"HEAD:{TABELA}")
+    if depois is None or antes is None:
+        return []
+    acervo = Path(__file__).with_name("conferir-acervo.py")
+    spec = importlib.util.spec_from_file_location("conferir_acervo", acervo)
+    modulo = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(modulo)
+    return modulo.problemas_das_linhas_novas(antes, depois, comum.parent / "acervo",
+                                             modulo.chaves_do_refs(raiz))
+
+
 def neste_repositorio(c, cwd):
     """Se o commit c roda neste repositório; não, se o diretório dele não
     se sabe."""
@@ -1095,7 +1237,7 @@ def conferir(dados):
     cs = [c for c in commits(cmd) if neste_repositorio(c, cwd)]
     if not cs:
         return None
-    problemas = []
+    problemas, tabela = [], []
     for c in cs:
         for nome, revisoes in c["juntados"]:
             if tem_fixup(Path(cwd, c["dir"]), revisoes):
@@ -1117,14 +1259,20 @@ def conferir(dados):
             revs, onde = ((c["ramos"] + ["HEAD"], "no ramo juntado, no HEAD nem no disco")
                           if c["ramos"] else (["", "HEAD"], "no índice, no HEAD nem no disco"))
             problemas += problemas_dos_fatos(texto, Path(cwd, c["dir"]), revs, onde)
+        if c["confere_tabela"]:
+            tabela += problemas_da_tabela(c, cwd)
     problemas = list(dict.fromkeys(problemas))
     sem_skill = (any(c["cria_commit"] for c in cs)
                  and skill_carregada(dados) is False)
-    if not problemas and not sem_skill:
+    if not problemas and not tabela and not sem_skill:
         return None
     partes = ["Commit recusado pela conferência do repositório (bin/conferir-commit.py)."]
     if problemas:
         partes.append("Mensagem:\n" + "\n".join(f"- {p}" for p in problemas))
+    if tabela:
+        partes.append(f"Linhas novas de {TABELA}: renomeie a cópia antes de escrever "
+                      "a linha (AGENTS.md, seção \"Texto\"; ADR 0038):\n"
+                      + "\n".join(f"- {p}" for p in dict.fromkeys(tabela)))
     if sem_skill:
         partes.append("A skill mensagem-de-commit não foi carregada nesta sessão "
                       "(ou desde a última compactação).\n" + LEMBRETE)
