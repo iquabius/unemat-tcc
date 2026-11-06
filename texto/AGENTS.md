@@ -75,14 +75,13 @@ tira ou enfraquece um elo se pergunta antes.
   `C-c ]` do Emacs, digitar `central` filtra as centrais.
 - A fonte da introdução (`texto/intro.org`, onde se justifica o
   problema, se define o método e se apresenta o delineamento da análise)
-  é revisada por pares, tese ou dissertação (decisão do autor de
-  2026-11-02). A exceção são Van Roy (2009) e Van Roy e Haridi (2004), na
-  definição de paradigma, nos conceitos e no termo "modelo de programação"
-  (decisão do autor de 2026-11-06). Nas outras seções, a literatura
-  cinzenta (blog, palestra, documentação, artigo de prática, como os da seção "Practice" da CACM)
-  pode comparar, ilustrar ou enquadrar uma ideia, mas não sustenta
-  sozinha uma afirmação de que a análise dependa: essa pede ao lado uma
-  fonte revisada. Os critérios de inclusão de
+  é revisada por pares, tese, dissertação, ou livro ou capítulo de livro
+  de editora acadêmica ou de instituto de pesquisa (decisões do autor de
+  2026-11-02 e de 2026-11-06). Nas outras seções, a literatura cinzenta
+  (blog, palestra, documentação, artigo de prática, como os da seção
+  "Practice" da CACM) pode comparar, ilustrar ou enquadrar uma ideia, mas
+  não sustenta sozinha uma afirmação de que a análise dependa: essa pede
+  ao lado uma fonte revisada. Os critérios de inclusão de
   `docs/bibliografia/protocolo-da-revisao.md` filtram as buscas da
   revisão sistemática, e não a escolha da fonte de cada frase; o
   "reativo" (na raiz) pede fonte revisada em qualquer seção.
