@@ -177,6 +177,7 @@ o Claude Code carrega ao ler um arquivo da pasta, e o método, na skill
   linha a renomeia antes dela, no mesmo passo, e pergunta o link que
   faltar. A que não tem linha, ou tem o link vazio, como a que o autor
   pôs na pasta, só se cita depois de perguntar ao autor de onde ela veio.
+  O `bin/conferir-acervo.py` lista o que falta em `acervo/candidatas/`.
 - "o quê" e "o como" vão sempre entre aspas, no texto e nos docs:
   `"o quê" contra "o como"`, nunca `o quê contra o como`. O declarativo
   diz "o quê", o resultado e as relações entre as partes; o imperativo

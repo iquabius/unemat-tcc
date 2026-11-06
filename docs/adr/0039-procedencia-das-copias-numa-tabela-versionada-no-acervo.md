@@ -34,7 +34,8 @@ fora, como a transcrição de outro autor, tem. A linha vai no commit
 do trabalho que baixou a cópia; na sessão do texto, num commit próprio,
 que não espera o aprovo do texto. Quem escreve a linha, a troca do
 caminho e a cópia sem link, que só se cita depois de perguntar ao
-autor, estão no `AGENTS.md`.
+autor, estão no `AGENTS.md`. O `bin/conferir-acervo.py` lista o que falta
+em `candidatas/`.
 
 O exemplar de uso exclusivo de outra instituição tem na tabela a linha
 com o `link` vazio e a observação que aponta para
@@ -66,7 +67,7 @@ linha por arquivo" até 2026-11-06; a regra não teria exceção, mas a linha
 só repetiria o link do PDF (falha o primeiro).
 Custo: cada download vira uma linha num commit; o texto extraído se
 distingue do que veio de fora só pela cópia de mesmo nome ao lado; a tabela e as cópias
-podem divergir, e nada confere isso; a negação só funciona com
+podem divergir, porque o `bin/conferir-acervo.py` só olha `candidatas/`; a negação só funciona com
 `/acervo/*`, e não com `/acervo/`; as worktrees têm a tabela e não as
 cópias; a rodada nas cópias baixadas antes fica para a tarefa da
 Bibliografia que imprime a URL e o acesso; o link do exemplar de uso
