@@ -19,13 +19,14 @@ Critérios:
   por uma palavra do assunto a acha;
 - o que o texto cita não fica num nome de material temporário;
 - a obra sem chave se acha pelo tipo, sem se misturar às citadas;
-- o caminho não muda com o tipo da obra.
+- o caminho não muda com o tipo da obra, nem com a entrada no `refs.bib`
+  antes de a matriz a citar.
 
 O acervo guarda as cópias das fontes pela chave do `refs.bib`, seguida do
 mínimo de palavras que distingue a obra: elas ficam em `acervo/`, na raiz
 do repositório, fora do git (`/acervo/*` no `.gitignore`), à parte do
 `tmp/`, porque são o que o texto cita, e não material de trabalho. A obra
-com entrada no `refs.bib` fica na raiz como
+com entrada no `refs.bib` que a matriz cita fica na raiz como
 `<chave>-<palavras>[.<variante>].<ext>`: de uma a três palavras, em geral
 do título, no idioma dele e sem acento, como em
 `salvaneschi2014-comprehension.pdf`. A variante, outra versão ou parte da
@@ -41,7 +42,9 @@ a pasta do tipo, no modelo dos dotfiles (`artigos/`, `teses/`, `normas/` e
 as outras; os TCCs em `tccs/`, por língua; as candidatas de uma busca em
 `candidatas/AAAA-MM-DD-<assunto>/`), com o grau da NBR 14724 conferido na
 folha de rosto. A obra que ganha chave sobe para a raiz no commit do
-primeiro arquivo da matriz que a cita. De onde veio cada cópia fica em
+primeiro arquivo da matriz que a cita; até lá, fica onde está, com a
+chave no nome. A variante de uma obra que já está na raiz vai logo para
+lá, para `ls acervo/<chave>-*` achar todas. De onde veio cada cópia fica em
 `acervo/procedencia.tsv`, a única coisa versionada da pasta (ADR 0039).
 
 Em vez de: o nome só com a chave, como de 2026-10-17 a 2026-11-03; o
@@ -64,12 +67,19 @@ tipo, do preprint ao artigo publicado, e pediria um índice chave →
 caminho (falha o primeiro e o quinto).
 Em vez de: o acervo plano; uma regra só, mas as cerca de 80 obras sem
 chave ficariam misturadas às citadas (falha o quarto).
+Em vez de: a obra com chave logo na raiz, como o `AGENTS.md` dizia até
+2026-11-06; a regra seria uma só, mas a cópia mudaria de caminho ao ganhar
+a entrada, antes de a matriz a citar (falha o quinto).
+Em vez de: também a variante esperar a matriz; a regra da subida seria uma
+só, mas a `.publicada` de uma obra citada ficaria fora do `ls` pela chave
+(falha o primeiro).
 Custo: o caminho já não se escreve de cor a partir da chave: pede `ls`,
 `grep` ou o completar do editor; duas obras sem chave do mesmo autor e ano
 dividem o prefixo, e só as palavras as separam; a cópia nova pede a
 escolha das palavras; duas regras convivem no acervo, a chave na raiz e o
-tipo nas pastas; a obra muda de caminho quando ganha chave, e a nota de
-`docs/` que a citou antes muda junto. A renomeação de 2026-11-03 moveu 491
+tipo nas pastas; a obra com chave pode ficar fora da raiz até a matriz a
+citar, e o `ls` pela chave não a acha; ela muda de caminho nesse commit, e
+a nota de `docs/` que a citou antes muda junto. A renomeação de 2026-11-03 moveu 491
 arquivos e trocou 387 menções em 95 arquivos e 35 tarefas, 21 delas
 fechadas; dois motivos de fechamento ficam com os nomes de antes, porque o
 `bd update` não tem opção para esse campo.
