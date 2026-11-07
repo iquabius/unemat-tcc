@@ -135,7 +135,7 @@ class Mensagem(Base):
                       "O resumo feito pelo Claude perdia a página.",
                       "O texto gerado por IA no teste muda.",
                       "O transcript criado pelo Claude Code fica em ~/.claude/projects.",
-                      "O diff gerado pelo Cursor mostra o hunk."]:
+                      "O realce gerado pelo Cursor mostra o hunk."]:
             with self.subTest(frase=frase):
                 msg = BOA.replace("Conferido com", frase + "\n\nConferido com")
                 self.assertIsNone(self.conferir(f"git commit -F - <<'EOF'\n{msg}EOF\n"))

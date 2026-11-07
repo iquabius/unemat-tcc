@@ -13,7 +13,7 @@ não mudam até o `sincronizar`:
         GIT_INDEX_FILE=$idx git commit -F tmp/scripts/<mensagem>.txt &&
         bin/dividir-texto.py sincronizar
 
-`listar` mostra os trechos do diff de `texto/` contra o HEAD, um por
+`listar` mostra os trechos do `git diff` de `texto/` contra o HEAD, um por
 linha: o id, o caminho e a linha na árvore, as linhas que saem e entram e
 o começo do trecho; `-v` mostra o trecho inteiro. Os trechos são os do
 `git diff -U0`, mais o arquivo novo ainda fora do git como um trecho só. A
@@ -24,11 +24,12 @@ não se lista: sai da exportação.
 
 O id é um hash do caminho e das linhas que saem e entram, e não a posição
 no HEAD: depois do commit de um grupo, os trechos dos outros costumam
-guardar o id, e o `listar` não precisa rodar de novo. Se o diff contra o
-HEAD novo alinhar um trecho de outro jeito, o id dele some e o `montar`
-o recusa. Trechos iguais no mesmo arquivo levam `@` e a linha na árvore,
-que os commits não mudam, porque a árvore não muda; o `montar` aceita o
-id com `@` também depois que o commit do outro deixa o trecho único.
+guardar o id, e o `listar` não precisa rodar de novo. Se o `git diff`
+contra o HEAD novo alinhar um trecho de outro jeito, o id dele some e o
+`montar` o recusa. Trechos iguais no mesmo arquivo levam `@` e a linha
+na árvore, que os commits não mudam, porque a árvore não muda; o
+`montar` aceita o id com `@` também depois que o commit do outro deixa
+o trecho único.
 
 `montar` lê o HEAD num índice em `<git-dir>/dividir-texto/indice`, troca
 cada arquivo do grupo pelo HEAD com os trechos escolhidos e exporta cada
@@ -278,7 +279,7 @@ def montar(args):
     por_id.update({t.id: t for t in trechos})
     faltam = [i for i in ids if i not in por_id]
     if faltam:
-        raise Erro(f"id que não está no diff: {', '.join(faltam)} (rode o listar de novo)")
+        raise Erro(f"id que não está no git diff: {', '.join(faltam)} (rode o listar de novo)")
     marcados = {id(por_id[i]) for i in ids}
     escolhidos = [t for t in trechos if id(t) in marcados]
     pasta = pasta_de_trabalho()

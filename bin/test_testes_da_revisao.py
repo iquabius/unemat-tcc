@@ -102,7 +102,8 @@ class Escolha(unittest.TestCase):
 
 
 class Mudados(unittest.TestCase):
-    """O diff de verdade, num repositório descartável com a forma do TCC."""
+    """O `git diff` de verdade, num repositório descartável com a forma do
+    TCC."""
 
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()

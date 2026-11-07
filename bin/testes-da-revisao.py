@@ -1,20 +1,21 @@
 #!/usr/bin/env python3
 """testes-da-revisao.py — o teste que o git revisao pronto roda antes de
 marcar a ponta (a linha "teste:" do .config/revisao): a conferência das
-mensagens da série e, escolhidos pelo diff de GIT_REVISAO_BASE a
-GIT_REVISAO_PONTA nos caminhos de código da lista e na especificação
-(interfaces-graficas/openspec/, que a lista deixa de fora por ser .md), os
-testes do que mudou.
+mensagens da série e, escolhidos pelos arquivos que mudam de
+GIT_REVISAO_BASE a GIT_REVISAO_PONTA nos caminhos de código da lista e na
+especificação (interfaces-graficas/openspec/, que a lista deixa de fora
+por ser .md), os testes do que mudou.
 
     uso: bin/testes-da-revisao.py [--mostrar]
          --mostrar: diz o que rodaria, sem rodar
 
-Sem GIT_REVISAO_PONTA, como quando se roda à mão antes do commit, o diff
-vai da base até a árvore de trabalho, com os arquivos novos. Com ela, como
-no pronto, recusa a especificação mudada fora do commit quando o plano a
-confere: o git-revisao confere só os caminhos de código, e a conferência da
-especificação leria a árvore de trabalho, e não a ponta. Com --mostrar, o
-plano sai assim mesmo, e a recusa vira aviso.
+Sem GIT_REVISAO_PONTA, como quando se roda à mão antes do commit, contam
+os arquivos que mudam da base até a árvore de trabalho, com os novos.
+Com ela, como no pronto, recusa a especificação mudada fora do commit
+quando o plano a confere: o git-revisao confere só os caminhos de
+código, e a conferência da especificação leria a árvore de trabalho, e
+não a ponta. Com --mostrar, o plano sai assim mesmo, e a recusa vira
+aviso.
 
 O que muda escolhe o que roda:
 
@@ -39,7 +40,7 @@ O que muda escolhe o que roda:
 - .config/revisao, .tool-versions, ou nenhuma base: tudo.
 
 Roda na worktree em que se marca. A que não tem
-interfaces-graficas/node_modules, ou cujo diff muda o package.json ou o
+interfaces-graficas/node_modules, ou em que mudam o package.json ou o
 package-lock.json, ganha um npm ci.
 Para no primeiro comando que falha, com a saída dele.
 """

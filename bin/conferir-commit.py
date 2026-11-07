@@ -13,7 +13,7 @@ recusados quando:
   compactação e a compactação não a reanexou;
 - a mensagem, quando se lê do comando (-m, -F arquivo, -F - ou
   /dev/stdin com heredoc, -m "$(cat <<'EOF' ... EOF)"), quebra uma regra
-  que se confere sem ler o diff:
+  que se confere sem ler o `git diff`:
   - a assinatura de ferramenta de IA no assunto ou no corpo (o emoji de
     robô; generated, created, made, written ou built com with, using ou
     by; gerado com com, pelo, por ou usando; criado com com ou usando;
@@ -166,7 +166,7 @@ INGLES = {"add", "adds", "added", "fix", "fixes", "fixed", "update", "updates",
           "updated", "refactor", "implement", "rename", "change", "bump", "wip"}
 # A assinatura que as ferramentas põem na mensagem ("Generated with
 # [Claude Code]"); a prosa que fala de IA ("texto gerado por IA") não conta.
-# O Cursor fica de fora: é o editor em que o autor revisa, e "o diff
+# O Cursor fica de fora: é o editor em que o autor revisa, e "o realce
 # gerado pelo Cursor" é prosa.
 FERRAMENTA_DE_IA = r"(?:claude|codex|copilot|chatgpt|gemini)\b"
 # "Criado pelo Claude Code" é prosa sobre o que a ferramenta grava, e o
@@ -767,7 +767,7 @@ pelos critérios do eixo História da revisao-rigorosa antes de commitar:
   ramo condensa antes do merge; commit novo só quando o conserto não
   corrige um commit só (AGENTS.md, "Código: ramo, revisão, merge");
 - a mensagem diz o problema, o porquê desta solução e a alternativa
-  recusada, e como foi conferida; não descreve o diff;
+  recusada, e como foi conferida; não descreve a mudança;
 - sem banner de IA no assunto nem no corpo; a atribuição vai só no
   trailer Co-Authored-By.
 Quando mostrar a mensagem e quando esperar o aprovo: AGENTS.md, seção
