@@ -104,7 +104,7 @@ a palavra nos dois sentidos, o português e o decalcado.
 
 **Fora do dicionário: "o aprovo do autor".** Origem:
 as skills de escrita e o `AGENTS.md` do TCC chamavam assim o momento em
-que o autor lê o diff de uma correção do agente e autoriza o commit; o
+que o autor lê o `git diff` de uma correção do agente e autoriza o commit; o
 autor estranhou a palavra em 2026-11-01. As três perguntas: nenhum
 dicionário registra o substantivo (o VOLP não acha "aprovo", o Michaelis
 e o Aulete não têm o verbete, e o Priberam só dá a forma do verbo), e na

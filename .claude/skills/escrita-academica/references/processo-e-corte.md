@@ -238,7 +238,7 @@ da revisão frase a frase. Em resumo:
    O teste também se faz em perguntas ao autor, que então dá o rótulo
    (`perguntas-por-parte.md`, seção 3).
 4. **Aplicar e revisar.** Os movimentos que deixam todos os elos da
-   cadeia de pé podem ser aplicados de uma vez e revisados no diff, se o
+   cadeia de pé podem ser aplicados de uma vez e revisados no `git diff`, se o
    projeto revisa assim; senão, o autor aprova um movimento por vez. O
    "de uma vez" vale para a aplicação e a releitura: onde o projeto
    commita o texto, cada movimento sai num commit próprio, com a costura
@@ -284,7 +284,7 @@ da revisão frase a frase. Em resumo:
    Os movimentos: fundir, dividir, mover a frase para o parágrafo da
    ideia dela e costurar, cada um com a releitura do passo 4. Depois do
    movimento, cada parágrafo tocado abre com a frase que anuncia a ideia
-   dele. Aplique e revise como no passo 4: de uma vez, no diff, com o
+   dele. Aplique e revise como no passo 4: de uma vez, no `git diff`, com o
    mapa dos movimentos; uma decisão por mensagem quando o movimento muda
    a estrutura do bloco (a ordem dos parágrafos, a fusão de dois, a
    divisão de um) ou tira uma fonte. Mover uma frase para o parágrafo da

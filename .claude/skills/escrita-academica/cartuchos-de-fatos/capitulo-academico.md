@@ -14,8 +14,8 @@ da `escrita-academica`, e até 2026-10-29,
 `references/academic-chapter.md` da `fact-check`.
 
 Base para ler um capítulo inteiro como quem procura o ponto fraco, antes
-de um marco (versão entregue ao orientador, `v0.N`, depósito). A revisão por
-diff confere só as frases que mudaram; esta checagem lê também as que
+de um marco (versão entregue ao orientador, `v0.N`, depósito). A revisão
+pelo `git diff` confere só as frases que mudaram; esta checagem lê também as que
 ninguém tocou. O alvo são fatos, enquadramento e lógica: número errado,
 página errada, atribuição trocada, fonte que não diz o que o texto diz,
 contradição entre seções, salto causal, ressalva que falta. Estilo,
@@ -282,7 +282,7 @@ fila “Para o autor decidir” do relatório.
 
 As perguntas vêm antes das correções. O que o autor escreve ou decide
 respondendo entra no texto primeiro, e as correções do agente vão por
-cima, para o diff separar uma coisa da outra.
+cima, para o `git diff` separar uma coisa da outra.
 
 **Socráticas, nas duas passadas**, para salto causal, premissa não dita
 e elo sem apoio. Seguem o Modo 4 da `escrita-academica` e
@@ -301,7 +301,7 @@ conferência da regra de revisão. Exemplo:
 **De informação e de decisão, só na passada 2** (seção 9), uma por uma
 ou em grupos relacionados (as do mesmo parágrafo ou do mesmo elo da
 cadeia), e não numa mensagem só, com todas numeradas. Cada opção vai com
-o texto inteiro que ela deixa e o diff marcado, no formato de
+o texto inteiro que ela deixa e a troca marcada, no formato de
 alternativas do projeto quando ele tiver um:
 
 - **informação**, para a afirmação sem fonte: de onde ela veio (uma
@@ -355,11 +355,11 @@ alternativas do projeto quando ele tiver um:
 > citação de segunda mão sem o *apud* e o verbo mais forte que a fonte.
 
 Correção da passada 2 que desfaz ou refaz uma correção da passada 1
-nunca entra direto no diff: o texto está oscilando, e quem para a
+nunca entra direto no `git diff`: o texto está oscilando, e quem para a
 oscilação é o autor.
 
 As correções seguem a regra de revisão do projeto. Onde o projeto revisa
-as correções do agente no diff (porta aberta), elas entram por cima do
+as correções do agente no `git diff` (porta aberta), elas entram por cima do
 texto, nas duas classes de lá. Onde ele commita a passada por grupo de
 correções (as do mesmo parágrafo, do mesmo elo ou do grupo de perguntas
 em que o autor as decidiu), elas entram de uma vez dentro de cada grupo,
@@ -453,7 +453,7 @@ Duas passadas, uma depois da outra:
 
 A passada 2 procura o que escapou à primeira e os defeitos que as
 correções trouxeram. As correções mecânicas e os achados factuais novos
-seguem a seção 7, como na primeira. Antes do diff, porém, ela pergunta (seção 7):
+seguem a seção 7, como na primeira. Antes de aplicar, porém, ela pergunta (seção 7):
 a afirmação sem fonte, o enganoso, a contradição e o que reabre a
 passada 1. Ali perguntar compensa e na primeira não: os fatos grosseiros
 já saíram, o que sobra é pouco e é julgamento, onde o verificador mais
@@ -483,6 +483,6 @@ primeira.
   primeira passada aplica sem aprovação o que não toca as conclusões e
   segue direto para a segunda, que entrega o relatório e só corrige o
   que o autor confirmar. Aqui, a segunda só começa depois da aprovação
-  da primeira, aplica no diff o que é fato e pergunta antes só o que é
+  da primeira, aplica no `git diff` o que é fato e pergunta antes só o que é
   julgamento (seção 9). A pergunta socrática sobre a lógica, nas duas
   passadas, não vem do original.
