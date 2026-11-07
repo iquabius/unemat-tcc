@@ -1,8 +1,8 @@
 # 0024. Marcos v0.N nomeados pelo autor
 
 2026-10-25. O autor gerava à mão, entre hashes copiados do log, os
-PDFs com o diff do texto: a única tag (`v0.1`) era de 2020, e o diff
-de uma entrega cobre dezenas de commits.
+PDFs do latexdiff do texto: a única tag (`v0.1`) era de 2020, e o
+intervalo de uma entrega cobre dezenas de commits.
 
 Critérios:
 
@@ -10,7 +10,7 @@ Critérios:
   várias na mesma fase;
 - os marcos em ordem, cada um com um nome que diga o que traz;
 - cada marco datado pelo trabalho que marca;
-- o texto, o diff e só as páginas alteradas, lidos sem abrir o
+- o texto, o latexdiff e só as páginas alteradas, lidos sem abrir o
   repositório, com os links do resumo levando ao trecho;
 - a capa diz qual versão se lê.
 
@@ -21,7 +21,7 @@ marcam os marcos passados (decisão do autor em 2026-10-04); depois, sai
 uma por marco que o autor nomeia, e não por fase, como a `v0.10`
 (`4a99f850`, decisão de 2026-10-25). `v1.0` é a versão depositada para
 a banca. A tag leva a data do commit que marca. A release leva o PDF do
-texto, o do diff desde o marco anterior e o do mesmo diff só com o
+texto, o do latexdiff desde o marco anterior e o mesmo só com o
 resumo, as páginas alteradas e a bibliografia, cortado pelo `qpdf`, que
 mantém os links. Até a banca aceitar, a capa diz "U Boneque" no lugar
 do ano, com a versão, o nome do marco e a data dele (decisão de
