@@ -1461,7 +1461,7 @@ def corpo(saida, tag, base, repo):
     textos, notas = rodapes(itens(mensagem), adrs)
     # O GitHub troca o ".." do nome do arquivo por um ponto só.
     baixar = f"https://github.com/{repo}/releases/download/{tag}/"
-    diff = f"diff-{base}.{tag}"
+    latexdiff = f"latexdiff-{base}.{tag}"
     # Até a v0.10, a mensagem não tinha abertura, e todo parágrafo é item.
     abertura = textos[:1] if com_abertura(tag) else []
     mudancas = textos[len(abertura):]
@@ -1470,7 +1470,7 @@ def corpo(saida, tag, base, repo):
         linhas += ["### O que mudou", ""] + [f"- {t}" for t in mudancas] + [""]
     linhas += ["### PDFs", "",
                f"- [Texto da {tag}]({baixar}tcc-{tag}.pdf)",
-               f"- [Diff desde a {base}]({baixar}{diff}.pdf)"]
+               f"- [latexdiff desde a {base}]({baixar}{latexdiff}.pdf)"]
     if Path(saida + ".json").exists():
         with open(saida + ".json") as f:
             dados = json.load(f)
@@ -1479,7 +1479,7 @@ def corpo(saida, tag, base, repo):
         if not isinstance(dados, dict) or "lugares" not in dados or "resumo" not in dados:
             sys.exit(f"{saida}.json é de um diff sem a tabela por lugar no resumo: "
                      f"rode bin/gerar-versao.sh {tag}")
-        linhas += [f"- [Só as páginas alteradas]({baixar}{diff}-paginas.pdf), "
+        linhas += [f"- [Só as páginas alteradas]({baixar}{latexdiff}-paginas.pdf), "
                    "com o resumo na frente", ""]
         # O total numa linha só: o detalhe por lugar fica no resumo do diff.
         geral = visao_geral(dados)

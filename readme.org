@@ -374,10 +374,10 @@
    =tcc.tex= dela:
 
    #+begin_src fish
-   bin/gerar-versao.sh v0.9          # tcc-v0.9.pdf e diff-v0.8..v0.9.pdf
+   bin/gerar-versao.sh v0.9          # tcc-v0.9.pdf e latexdiff-v0.8..v0.9.pdf
    bin/gerar-versao.sh v0.9 v0.5     # diff de um intervalo maior
-   bin/gerar-versao.sh HEAD          # tcc-<hash>.pdf e diff-v0.9..<hash>.pdf
-   bin/gerar-versao.sh --sem-diff v0.2
+   bin/gerar-versao.sh HEAD          # tcc-<hash>.pdf e latexdiff-v0.9..<hash>.pdf
+   bin/gerar-versao.sh --sem-latexdiff v0.2
    #+end_src
 
    Os PDFs ficam em =pdf/versoes/=, fora do git, e cada versão é
@@ -432,7 +432,7 @@
    o lugar dela sai das entradas do sumário, que o =.aux= traz na mesma
    ordem: o capítulo, a seção e a subseção numerados, ou as pré-textuais,
    as referências e os apêndices. Com elas, o script gera um terceiro PDF,
-   =diff-<base>..<tag>-paginas.pdf=, só com o resumo, as páginas que têm
+   =latexdiff-<base>..<tag>-paginas.pdf=, só com o resumo, as páginas que têm
    marca e a bibliografia (a que as citações e as chaves do resumo levam), e um =.json= ao lado com a página e o lugar de cada uma e as
    medidas do texto por lugar, contadas no =.tex= do =latexdiff=: as
    palavras, os parágrafos, as citações e as fontes que entraram e
@@ -455,9 +455,11 @@
    cada ADR citado numa nota de rodapé com o título e o link para ele na
    tag; e como arquivos o PDF do texto, o diff completo e o diff só das
    páginas alteradas. Numa release que já existe, troca os arquivos e tira
-   os que não são mais gerados. Não publica: o autor confere o rascunho e
-   publica no GitHub. A tag precisa estar no GitHub antes, e o =gh=
-   precisa de login (=gh auth login=, no host).
+   os que não são mais gerados, salvo na que ainda tem os PDFs de nome
+   antigo (=diff-*=, até 2026-11-07), que ele recusa para não quebrar os
+   links publicados. Não publica: o autor confere o rascunho e publica no
+   GitHub. A tag precisa estar no GitHub antes, e o =gh= precisa de login
+   (=gh auth login=, no host).
 
    #+begin_src fish
    bin/gerar-versao.sh v0.9 && bin/preparar-release.sh v0.9

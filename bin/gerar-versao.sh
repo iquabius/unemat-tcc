@@ -2,14 +2,14 @@
 # gerar-versao.sh — PDF do texto de um commit ou tag e PDF do diff desde a
 # versão anterior, compilados dos fontes commitados, sem tocar a árvore.
 #
-#   uso:  bin/gerar-versao.sh [--sem-diff] REF [BASE]
-#         bin/gerar-versao.sh v0.9          # tcc-v0.9.pdf e diff-v0.8..v0.9.pdf
+#   uso:  bin/gerar-versao.sh [--sem-latexdiff] REF [BASE]
+#         bin/gerar-versao.sh v0.9          # tcc-v0.9.pdf e latexdiff-v0.8..v0.9.pdf
 #         bin/gerar-versao.sh v0.9 v0.5     # diff de um intervalo maior
-#         bin/gerar-versao.sh HEAD          # tcc-<hash>.pdf e diff-v0.9..<hash>.pdf
+#         bin/gerar-versao.sh HEAD          # tcc-<hash>.pdf e latexdiff-v0.9..<hash>.pdf
 #   BASE  padrão: a tag anterior a REF (git describe); sem tag anterior,
 #         só o PDF do texto.
-#   PDFs: pdf/versoes/tcc-<nome>.pdf, diff-<base>..<nome>.pdf e o mesmo diff
-#         só com as páginas alteradas, diff-<base>..<nome>-paginas.pdf, em que
+#   PDFs: pdf/versoes/tcc-<nome>.pdf, latexdiff-<base>..<nome>.pdf e o mesmo diff
+#         só com as páginas alteradas, latexdiff-<base>..<nome>-paginas.pdf, em que
 #         <nome> é a tag, se REF for exatamente uma, ou o hash curto.
 #
 # Cada versão é extraída com git archive em pdf/build/<nome>/fonte/ e
@@ -30,9 +30,9 @@ if ! command -v latexmk >/dev/null && command -v distrobox-host-exec >/dev/null;
     "$PWD" "$(realpath "$0")" "$@"
 fi
 
-diff=sim
-if [ "${1:-}" = --sem-diff ]; then diff=; shift; fi
-[ $# -ge 1 ] && [ $# -le 2 ] || { echo "uso: $0 [--sem-diff] REF [BASE]" >&2; exit 2; }
+latexdiff=sim
+if [ "${1:-}" = --sem-latexdiff ]; then latexdiff=; shift; fi
+[ $# -ge 1 ] && [ $# -le 2 ] || { echo "uso: $0 [--sem-latexdiff] REF [BASE]" >&2; exit 2; }
 
 cd "$(git rev-parse --show-toplevel)"
 RC=; [ -f latex/latexmkrc ] && RC=$PWD/latex/latexmkrc
@@ -136,7 +136,7 @@ compilar "$novo_tex" tcc.tex aux-tcc "$(capa "$REF_NOME")"
 cp "$novo_tex/aux-tcc/tcc.pdf" "$SAIDA/tcc-$REF_NOME.pdf"
 echo "texto: $SAIDA/tcc-$REF_NOME.pdf"
 
-[ -n "$diff" ] || exit 0
+[ -n "$latexdiff" ] || exit 0
 if [ $# -eq 2 ]; then
   base_ref=$2
 elif ! base_ref=$(git describe --tags --abbrev=0 "$1^" 2>/dev/null); then
@@ -146,7 +146,7 @@ fi
 BASE_NOME=$(nome "$base_ref")
 base=$(extrair "$base_ref")
 
-job=diff-$BASE_NOME..$REF_NOME
+job=latexdiff-$BASE_NOME..$REF_NOME
 # O diff se monta numa cópia da árvore de REF, porque as âncoras do
 # anotar-latexdiff.py entram nos .tex dos capítulos.
 dir=$BUILD/$REF_NOME/$job
@@ -176,7 +176,7 @@ compilar "$dir_tex" "$job.tex" aux "$pre"
 bin/anotar-latexdiff.py resumo "$dir_tex" aux "$job" "$BASE_NOME" "$REF_NOME"
 compilar "$dir_tex" "$job.tex" aux "$pre"
 cp "$dir_tex/aux/$job.pdf" "$SAIDA/$job.pdf"
-echo "diff:  $SAIDA/$job.pdf"
+echo "latexdiff: $SAIDA/$job.pdf"
 # Um terceiro PDF, só com o resumo e as páginas com marca do latexdiff, para
 # ler o que mudou sem rolar o diff inteiro; os links do resumo continuam.
 bin/anotar-latexdiff.py paginas "$dir_tex" aux "$job" "$SAIDA/$job.pdf" "$SAIDA/$job-paginas"

@@ -686,7 +686,7 @@ class CorpoDaRelease(unittest.TestCase):
     def saida(self, dados):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
-        saida = str(Path(tmp.name) / "diff-v0.9..v0.10-paginas")
+        saida = str(Path(tmp.name) / "latexdiff-v0.9..v0.10-paginas")
         Path(saida + ".json").write_text(json.dumps(dados))
         return saida
 
@@ -709,7 +709,7 @@ class CorpoDaRelease(unittest.TestCase):
         self.assertIn("[^adr-0022]: [ADR 0022: O texto passa por um corte]"
                       "(https://github.com/dono/repo/blob/v0.10/docs/adr/0022-corte.md)", corpo)
         self.assertIn("(https://github.com/dono/repo/releases/download/v0.10/"
-                      "diff-v0.9.v0.10-paginas.pdf)", corpo)
+                      "latexdiff-v0.9.v0.10-paginas.pdf)", corpo)
         # Só o total: o detalhe por lugar fica no resumo do diff.
         self.assertIn("pdf), com o resumo na frente\n\n"
                       "**2 páginas alteradas desde a v0.9** · "

@@ -38,12 +38,20 @@ for tag; do
     { echo "$tag: a tag não está no GitHub (git push origin $tag)" >&2; exit 1; }
   base=$(git describe --tags --abbrev=0 "$tag^")
   nome=$(git tag -l --format='%(contents:subject)' "$tag")
-  job=diff-$base..$tag
+  job=latexdiff-$base..$tag
   texto=pdf/versoes/tcc-$tag.pdf
-  diff=pdf/versoes/$job.pdf
+  latexdiff=pdf/versoes/$job.pdf
   paginas=pdf/versoes/$job-paginas
-  [ -f "$texto" ] && [ -f "$diff" ] ||
+  [ -f "$texto" ] && [ -f "$latexdiff" ] ||
     { echo "$tag: faltam os PDFs; rode bin/gerar-versao.sh $tag" >&2; exit 1; }
+  # A release de antes de 2026-11-07 tem os PDFs com o nome antigo
+  # (diff-<base>.<tag>.pdf), e os links para eles já circulam: trocá-los
+  # pelos de nome novo os apagaria. Ela se edita à mão no GitHub.
+  if gh release view "$tag" --json assets -q '.assets[].name' 2>/dev/null |
+      grep -q '^diff-'; then
+    echo "$tag: a release tem os PDFs de nome antigo (diff-*); não os troco" >&2
+    exit 1
+  fi
 
   notas=$(mktemp)
   bin/anotar-latexdiff.py corpo "$paginas" "$tag" "$base" "$REPO" >"$notas"
@@ -54,9 +62,9 @@ for tag; do
   fi
   rm -f "$notas"
 
-  # O GitHub tira o ".." dos nomes (diff-v0.8.v0.9.pdf); o rótulo diz o intervalo.
-  arquivos=("$texto#Texto ($tag)" "$diff#Diff desde $base")
-  [ ! -f "$paginas.pdf" ] || arquivos+=("$paginas.pdf#Diff desde $base, só as páginas alteradas")
+  # O GitHub tira o ".." dos nomes (latexdiff-v0.8.v0.9.pdf); o rótulo diz o intervalo.
+  arquivos=("$texto#Texto ($tag)" "$latexdiff#latexdiff desde $base")
+  [ ! -f "$paginas.pdf" ] || arquivos+=("$paginas.pdf#latexdiff desde $base, só as páginas alteradas")
   gh release upload "$tag" --clobber "${arquivos[@]}"
 
   # Fica só o que acabou de subir, com o nome que o GitHub deu a cada um.
