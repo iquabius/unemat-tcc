@@ -838,11 +838,14 @@ Trechos que saíram da introdução ou não couberam nela, guardados em
 Levantadas em 2026-10-13.
 
 Conclusão: "mudança" é o termo da engenharia de software acadêmica em
-português para *change*, e fica para o que o OpenSpec chama de *change*
-(`GLOSSARY.md`, Mudança); "alteração" é o das ferramentas de versão em
-português; os dicionários dão as três palavras como sinônimas. Três
-subagentes, em 2026-10-13; as contagens e os trechos são deles, sem
-reconferência, salvo onde se diz.
+português para *change* e, no projeto, o termo geral: um objetivo que
+começa falso e termina verdadeiro, no código ou na especificação, com a
+mudança do OpenSpec como um dos casos (decisão do autor em 2026-11-06;
+`docs/duas-comparacoes.md`, seção "O que cada fonte sustenta", cuidado
+"Mudança"). "Alteração" é o termo das ferramentas de versão em
+português e, no projeto, o do estado; os dicionários dão as três
+palavras como sinônimas. Três subagentes, em 2026-10-13; as contagens e
+os trechos são deles, sem reconferência, salvo onde se diz.
 
 | Onde | Termo | Evidência |
 |---|---|---|
@@ -861,10 +864,11 @@ acontece com a diferença de uma rodada a outra" (`texto/intro.org`,
 2026-10-13). O nome das rodadas não usa nenhuma das palavras: elas se
 chamam pelo ordinal, "a segunda rodada" (`GLOSSARY.md`, Rodada).
 
-Com "mudança" fixada para o OpenSpec, o estado ficou com "alteração", e
-a tela com "atualização" (decisão do autor em 2026-10-13): o evento altera
-o estado, e o ambiente de execução atualiza os valores derivados e a
-tela, ou, na propagação manual, o programador escreve a atualização.
+Com "mudança" fixada para o OpenSpec (até 2026-11-06, quando passou a
+termo geral), o estado ficou com "alteração", e a tela com
+"atualização" (decisão do autor em 2026-10-13): o evento altera o
+estado, e o ambiente de execução atualiza os valores derivados e a tela,
+ou, na propagação manual, o programador escreve a atualização.
 "Atualização do estado" faria o nome que o terceiro modelo de
 programação tinha até 2026-10-30, o declarativo por atualização
 granular, ler-se também como o estado que se atualiza aos poucos, e
