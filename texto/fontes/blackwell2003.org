@@ -146,7 +146,7 @@
   dos modelos entre si. Até 2026-10-31, a tabela abria a análise, que
   seguia por DC; com a análise por interface (ADR 0017), ela a fecha.
 - Conferido: 2026-10-26.
-* [[file:../comparacao.org::Na segunda e na terceira \[\[gls:rodada\]\], o /diff/][comparacao: Na segunda e na terceira rodada, o diff]], p. 115 (viscosidade)
+* [[file:../comparacao.org::Na segunda e na terceira \[\[gls:rodada\]\], as linhas][comparacao: Na segunda e na terceira rodada, as linhas]], p. 115 (viscosidade)
 - Frase: “mostra quantas ações ela pede, e quantas outras restauram a
   consistência (Blackwell; Green, 2003, p. 115).”
 - Trecho: “A viscous system needs many user actions to accomplish one

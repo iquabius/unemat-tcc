@@ -618,20 +618,20 @@ listagem em vez de repetir o trecho, com “sem diferença” quando os
 \glspl{modelo-prog} não diferem nela.
 Em cada \gls{dc}, a análise aponta se a diferença está na
 \gls{coordenacao}, na \gls{montagem} da tela ou na ligação entre as duas.
-Na mesma seção ficam as \glspl{rodada} da interface: a segunda, com o \emph{diff}
-de cada mudança, e, na Busca, no Login e no Placar ao Vivo, a terceira, com os
-cinco passos.
-Cada passo entra como \emph{diff} quando ele é mais curto que a listagem nova,
-senão como a listagem nova inteira, com as linhas que mudaram realçadas, e o
-\gls{entorno} segue a mesma regra depois da análise.
+Na mesma seção ficam as \glspl{rodada} da interface: a segunda, com as
+linhas que cada mudança tira e acrescenta, e, na Busca, no Login e no Placar
+ao Vivo, a terceira, com os cinco passos.
+Cada passo entra só com as linhas que tira e acrescenta, quando elas são menos
+que a listagem nova, senão como a listagem nova inteira, com as linhas que
+mudaram realçadas, e o \gls{entorno} segue a mesma regra depois da análise.
 O anexo guarda só o domínio de cada interface.
 Como as sete interfaces se leem inteiras, o avaliador não escolhe a interface
 que dá a evidência de cada \gls{dc}, nem antes nem depois de ver o código.
 
-Na segunda e na terceira \gls{rodada}, o \emph{diff} de cada mudança apoia a
-viscosidade: a mesma mudança, preparada antes e feita em cada implementação,
-como no teste de \textcite[p. 162]{green1996d}, mostra quantas ações ela
-pede, e quantas outras restauram a consistência
+Na segunda e na terceira \gls{rodada}, as linhas que cada mudança tira e
+acrescenta apoiam a viscosidade: a mesma mudança, preparada antes e feita em
+cada implementação, como no teste de \textcite[p. 162]{green1996d}, mostra
+quantas ações ela pede, e quantas outras restauram a consistência
 \cite[p. 115]{blackwell2003}.
 A concisão tem ainda o apoio de uma contagem das linhas não vazias e sem
 comentários de cada implementação, sem o domínio e o estilo, e com a
