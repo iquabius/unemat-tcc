@@ -69,7 +69,7 @@ tecnologia não se repete entre as três irmãs, porque as capturas da
 interface ficam numa pasta só; `fora/` mantém, com os testes, código
 que nenhum texto lê;
 o código do Android, do *desktop* e do Qt só se lê no `git log`; o
-`bin/gerar-versao.sh` e o `bin/anotar-diff.py` carregam as duas
+`bin/gerar-versao.sh` e o `bin/anotar-latexdiff.py` carregam as duas
 estruturas de pastas do LaTeX enquanto houver marco antigo a compilar.
 
 Fontes: `latexdiff --flatten` e `latexmk -cd` testados no host em

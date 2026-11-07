@@ -3,7 +3,7 @@
 2026-10-25. O orientador, que lê o corpo da release, e o autor ou um
 agente, que voltam a `docs/adr/` semanas depois, leem títulos de várias
 linhas e dois nomes para o mesmo ADR: a nota de rodapé que o
-`bin/anotar-diff.py` monta para cada ADR citado traz o título da
+`bin/anotar-latexdiff.py` monta para cada ADR citado traz o título da
 primeira linha do arquivo, e 15 dos 33 títulos passavam de 120
 caracteres (o do 0042, de 291), enquanto o chat já citava 32 deles por
 outro nome, o do arquivo em palavras. O mais longo, o 0029, chegava a
