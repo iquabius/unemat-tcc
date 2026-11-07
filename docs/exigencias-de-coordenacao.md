@@ -126,7 +126,7 @@ exigência decidida pelo autor.
   biblioteca de busca de dados na Busca, a forma de ecossistema mais
   medida (298 milhões de downloads de 2026-09-12 a 2026-10-11), nos
   trabalhos futuros desde 2026-10-31 (ADR 0042). Custo: um ramo a mais,
-  cinco diffs e uma subseção.
+  cinco saídas do `git diff` e uma subseção.
 
 Candidatas a irmãs dos ramos da terceira rodada (a biblioteca do
 ecossistema e o padrão de projeto), anotadas na tarefa tcc-l7qe: o

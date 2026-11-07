@@ -48,7 +48,7 @@ Em vez de: um balão com a forma longa pelo `pdfcomment`; mostra a
 definição sem sair do lugar, mas é anotação de PDF, que o leitor do
 Firefox e muitos de celular não mostram, e cada sigla vira um ícone ou
 um retângulo, que a NBR 14724 não prevê (falha o quinto).
-Custo: o `.org` e o diff em palavras mostram `[[gls:pr]]`, e só o PDF
+Custo: o `.org` e o `git diff` em palavras mostram `[[gls:pr]]`, e só o PDF
 mostra onde a definição caiu; o `metricas_texto.py` da skill
 `escrita-academica` expande os links como o PDF os imprime desde
 2026-10-05; completar `gls:` no Emacs depende do `init.el` do autor; a
@@ -74,7 +74,7 @@ decidem a saída:
   como comando seguro, o `\gls` apagado gastaria a primeira ocorrência.
   Contorno: o `bin/latexdiff-tcc.sh` troca os comandos por versões que
   riscam a sigla curta sem gastá-la, e a definição cai onde cai no PDF
-  sem diff (conferido nos dois sentidos).
+  sem as marcas do latexdiff (conferido nos dois sentidos).
 
 Critério de saída: se L1, L2 ou L5 não se contornarem nas rodadas de
 revisão, troca-se para `acrshort`: um `sed` de `[[gls:`, `[[glspl:` e

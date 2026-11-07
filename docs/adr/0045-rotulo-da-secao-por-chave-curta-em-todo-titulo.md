@@ -8,7 +8,7 @@ avaliação") citava a 2.6 por `sec:dimensoes-cognitivas`, e mudar o
 título da 2.6 quebraria a referência; c4a5ff5f lhe deu um `CUSTOM_ID`
 junto do título novo. Até 2026-10-26, antes do rótulo pelo
 título, o Org sorteava o `\label` de cada título a cada exportação, e
-essas linhas enchiam o diff de cada commit do texto.
+essas linhas enchiam a saída do `git diff` de cada commit do texto.
 
 Critérios:
 

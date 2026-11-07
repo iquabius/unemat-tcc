@@ -179,8 +179,8 @@ requisitos da segunda rodada".
   `casos/busca-com-sugestoes/react/src/main.tsx:29-58`, onde o estado
   `pedido` existe por causa dela). Ela ocupa cerca de 4 linhas de
   coordenação no Web Component, 9 no React e 5 no Solid; tirá-la muda a
-  linha de base da primeira rodada e o diff da segunda rodada. No React,
-  saíram com ela o `pedido` e o `useEffect`.
+  linha de base da primeira rodada e a saída do `git diff` da segunda
+  rodada. No React, saíram com ela o `pedido` e o `useEffect`.
 
 ## 2026-10-13, Quadro de tarefas na web (commits `39d85b9` e seguinte)
 

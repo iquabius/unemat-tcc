@@ -35,8 +35,9 @@ construção de controle do par imperativo × granular, sai antes da
 v0.13: é raro nos programas reais, e o Solid já ocupa a coluna
 granular; o código dele fica no repositório, em `fora/` (ADR 0025;
 decisões do autor em 2026-10-31).
-O Cycle.js entra no corpo, junto da análise dele, como diff quando ele é
-mais curto que a listagem, senão como a listagem inteira com as linhas
+O Cycle.js entra no corpo, junto da análise dele, como a saída do `git
+diff` quando ela é mais curta que a listagem, senão como a listagem
+inteira com as linhas
 mudadas realçadas (ADR 0017). O código vai à pasta `entorno/` da
 interface, ao lado da `nucleo/` (ADR 0025), e passa pelo teste de
 conformidade e pelas capturas da interface. A estrutura de pares se

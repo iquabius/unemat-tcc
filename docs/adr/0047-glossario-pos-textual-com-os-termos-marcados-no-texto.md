@@ -26,7 +26,7 @@ termos: os de sentido próprio do trabalho, sem sigla, sem as 14 DCs, que têm
 seção própria, e sem os termos do processo.
 
 Em vez de: o `\glsaddall`, que imprime todas as entradas sem marcar nada; o
-`.org` e o diff ficam como estão, mas o glossário não dá as páginas de cada
+`.org` e o `git diff` ficam como estão, mas o glossário não dá as páginas de cada
 termo nem há prévia, e o termo que sai do texto continua na lista (falham o
 primeiro, o segundo e o terceiro).
 Em vez de: marcar só a definição e a primeira ocorrência de cada capítulo; o
@@ -35,7 +35,7 @@ outras ocorrências e a lista engana quem a lê como completa (falham o primeiro
 e o segundo).
 Em vez de: o trabalho sem glossário; é o que dá menos trabalho e a norma
 permite, mas a definição fica só onde o texto a dá (falha o primeiro).
-Custo: o `.org` e o diff em palavras mostram `[[gls:notacao]]`, e os termos
+Custo: o `.org` e o `git diff` em palavras mostram `[[gls:notacao]]`, e os termos
 mais usados têm listas longas de páginas; a forma que a entrada não imprime
 fica sem marca; o termo escrito sem link fica fora das páginas, e nada avisa; o
 link de busca de `texto/fontes/<chave>.org` para um parágrafo que abre com um
