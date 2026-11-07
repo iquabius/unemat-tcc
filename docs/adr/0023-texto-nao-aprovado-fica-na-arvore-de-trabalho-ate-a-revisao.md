@@ -42,7 +42,7 @@ segundo).
 Em vez de: revisar depois do commit, como em 2026-09-27; mais rápido,
 mas deixou a metodologia passar (falha o primeiro).
 Em vez de: um ramo por bloco; separaria o autor do agente, mas o Emacs
-e o diff ao vivo trocariam de ramo a cada bloco, e o ramo principal receberia
+e o latexdiff ao vivo trocariam de ramo a cada bloco, e o ramo principal receberia
 commits não revisados ou um squash que apagaria a separação (falha o
 primeiro e o terceiro).
 Em vez de: um orçamento de 2.500 palavras na introdução (decisão de
@@ -59,6 +59,7 @@ agente, que só o diff mostra; sem meta, o bloco pode crescer de novo
 com as ilustrações, e cada fonte que sai pode deixar outra afirmação
 sem apoio.
 
-Fontes: `bin/diff-ao-vivo.sh` (commits `b846bfd` e `858d488`); tarefas
+Fontes: `bin/latexdiff-ao-vivo.sh` (commits `b846bfd` e `858d488`, com o
+nome antigo); tarefas
 tcc-8m2k, tcc-0b4 e tcc-pkw; tcc-5t5 (as métricas da introdução em
 2026-10-04 e 2026-10-07).
