@@ -296,9 +296,9 @@ estado se define de novo sobre o fluxo de eventos; o modo de escrevê-la é
 o eixo da orquestração. Os valores derivados e a tela se atualizam
 depois, pelo programador ou pelo ambiente de execução: o evento altera o
 estado, e a atualização o leva à tela.
-_Avoid_: mudança de estado (mudança é a do OpenSpec); atualização do
-estado (atualização é a dos derivados e da tela); modificação (a
-atividade das DCs)
+_Avoid_: mudança de estado (o estado se altera; mudança é o objetivo que
+o código ou a especificação cumpre); atualização do estado (atualização é
+a dos derivados e da tela); modificação (a atividade das DCs)
 
 **Atualização**:
 O que leva uma alteração de estado aos valores derivados e à tela: na
@@ -645,8 +645,9 @@ _Avoid_: conclusão (o termo até 2026-10-14; fica para o uso comum e para o
 capítulo); veredito e juízo (dizem qual é melhor); aumenta e diminui para
 a posição (rótulos até 2026-10-14); resultado (nome do capítulo 4);
 interação para o que acontece com a diferença entre rodadas (termo da
-estatística, que o trabalho não testa); mudança entre rodadas (mudança é a
-do OpenSpec)
+estatística, que o trabalho não testa); mudança entre rodadas para o que
+acontece com a diferença (a mudança entre rodadas é cada funcionalidade e
+requisito da segunda rodada, verbete Mudança)
 
 **Perfil**:
 O conjunto das posições de um modelo de programação nas 14 DCs, a coluna
