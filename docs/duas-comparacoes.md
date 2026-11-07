@@ -403,7 +403,7 @@ Lidas nas páginas citadas em 2026-11-06. Página impressa, salvo onde se diz PD
 | Roast e Siddiqi 1996 | um objetivo perturba outro; a ordem, sem a ótima | p. 5 | conferido |
 | Roast e Siddiqi 1996 | a definição não se aplica como está; a contagem 3, 13 e 9; os objetivos sobre as convenções do programa | p. 7 | conferido |
 | Roast e Siddiqi 1996 | as perturbações; cenários individuais; nesses exemplos, as duas viscosidades não se correlacionam | p. 8-9 | conferido |
-| Kölling e McKay 2016 (sem entrada) | renomear um objeto ou um método como viscosidade de efeito dominó; a função de refatoração dos ambientes maiores | p. 39:16 do manuscrito | conferido |
+| Kölling e McKay 2016 (sem entrada) | renomear um objeto ou um método como viscosidade de efeito dominó; a função de refatoração dos ambientes maiores | p. 12:15 | conferido na versão publicada em 2026-11-07 |
 | Kruchten, McNutt e McGuffin 2023 (sem entrada) | a viscosidade como distância entre especificações da mesma notação, por compressão | PDF p. 5 | conferido |
 | Kruchten, McNutt e McGuffin 2023 | a medida é aproximação, e a relação com o esforço cognitivo fica para trabalho futuro | PDF p. 9 | conferido |
 
@@ -418,9 +418,10 @@ Cuidados:
   que comenta a tabela diz o contrário da tabela, e o fim concorda com ela:
   cita-se a tabela. A palavra *refactoring* não aparece no artigo.
 - **Kölling e McKay (2016).** Cópia em
-  `acervo/artigos/kolling2016-novice-heuristics.pdf`, o manuscrito aceito, com a
-  paginação provisória 39:16 e sem a da revista; heurísticas para sistemas de
-  programação de iniciantes. O renomear é exemplo, sem medida.
+  `acervo/artigos/kolling2016-novice-heuristics.publicada.pdf`, a versão
+  publicada, na p. 12:15 (no manuscrito aceito, na mesma pasta, é a 39:16);
+  heurísticas para sistemas de programação de iniciantes. O renomear é
+  exemplo, sem medida.
 - **Kruchten, McNutt e McGuffin (2023).** Cópia em
   `acervo/artigos/kruchten2023-visualization-notations.pdf`, a versão v1 do arXiv,
   sem a paginação da revista (a versão publicada:
@@ -439,7 +440,7 @@ Cuidados:
   a modificação pode mudar a estrutura sem conteúdo novo (Green e Blackwell 1998,
   p. 10), a da estrutura pede pouca viscosidade (Blackwell e Green 2003, p.
   108-109), e renomear um objeto ou um método é o exemplo de efeito dominó de
-  Kölling e McKay (2016, p. 39:16 do manuscrito), que citam a função de refatoração
+  Kölling e McKay (2016, p. 12:15), que citam a função de refatoração
   dos ambientes maiores. Que tudo isso valha para as refatorações daqui é leitura
   nossa.
 - **Os nomes.** Nenhuma fonte lida separa as duas comparações por esses nomes, que
