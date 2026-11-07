@@ -30,7 +30,7 @@ Evince estão só no host: tudo que os usa vai por `distrobox-host-exec`.
    acervo/<chave>-*` acha (ADR 0038). Mapas de estrutura,
    variantes e checagens ficam em `tmp/revisao/`, que o git ignora. O
    texto não passa mais por `tmp/rascunho-*.org`.
-4. Latexdiff ao vivo rodando no host contra HEAD. Conferir e, se não estiver,
+4. O latexdiff ao vivo rodando no host contra HEAD. Conferir e, se não estiver,
    iniciar (ele mesmo abre o Evince e, a cada PDF novo, o leva à última
    edição salva):
 
@@ -59,7 +59,7 @@ Evince estão só no host: tudo que os usa vai por `distrobox-host-exec`.
 Tudo que se mostra ao autor sobre o texto vai em markdown no chat,
 legível no celular: nunca widget, nem caminho de arquivo para abrir; o
 Emacs do host, só a pedido. As correções da porta aberta vão todas
-de uma vez no diff (passo 6 da porta aberta). O formato abaixo vale para
+de uma vez no `git diff` (passo 6 da porta aberta). O formato abaixo vale para
 as alternativas a escolher antes de editar: o passo 4 da passada de
 corte, o passo 4 da porta aberta e os passos 5 e 6 da checagem
 adversarial.
@@ -191,7 +191,7 @@ sobra vai à passada por bloco. As técnicas e as fontes estão em
    - as costuras, com o texto e o motivo;
    - o total de palavras antes e depois.
 
-   O autor revisa no diff e desfaz o movimento que recusar, com a costura
+   O autor revisa no `git diff` e desfaz o movimento que recusar, com a costura
    dele.
 6. **Conferir.** Meça de novo. Depois:
    - `auditar_bib.py`: a entrada que saiu do texto aparece como nunca
@@ -220,7 +220,7 @@ sobra vai à passada por bloco. As técnicas e as fontes estão em
      `prog.org`, e a notação imperativa fora do parágrafo do desenho.
 7. **Quarentena.** O bloco commitado só volta a ser lido no PDF numa
    sessão seguinte, e não na mesma do corte. Primeiro se procura o que
-   falta e o que sobra; só então a frase. No aprovo do diff (passo 8 da
+   falta e o que sobra; só então a frase. No aprovo do `git diff` (passo 8 da
    porta aberta), o autor lê em voz alta os trechos de sentido.
 
 ## Porta fechada: o autor escreve
@@ -230,7 +230,7 @@ conferida nem agente: é texto não aprovado, e o `git diff HEAD --
 texto/` o mostra. Pode ficar dias sem commit.
 
 Pelo chat, inclusive no celular, o autor pede edições, e o agente edita
-direto o `.org`, sem `tmp/`. Na resposta vai o trecho do diff em
+direto o `.org`, sem `tmp/`. Na resposta vai o trecho do `git diff` em
 palavras, que se lê no celular:
 
 ```bash
@@ -262,14 +262,14 @@ modo:
   com a fonte e as palavras do autor a que se refere, com a linha;
 - nenhuma frase proposta, nem alternativa de redação;
 - o autor escreve no Emacs ou dita a frase no chat, e o agente a copia
-  letra por letra no `.org` e mostra o diff em palavras;
+  letra por letra no `.org` e mostra o `git diff` em palavras;
 - o pedido de ajuda vira pergunta; se o autor pedir que o agente
   escreva, o modo acaba, e a frase passa pela porta aberta.
 
 Na passada de corte, o teste do silêncio do passo 3 também se faz em
 perguntas, e então o autor dá o rótulo.
 
-## Porta aberta: a passada sobre o diff
+## Porta aberta: a passada sobre o `git diff`
 
 1. **Versão do autor no índice.** Com o autor de acordo, `git add texto/<capítulo>.org`,
    antes de qualquer correção do agente. Daí em diante, `git diff --cached`
@@ -343,7 +343,7 @@ perguntas, e então o autor dá o rótulo.
    implementação nova"); o que faltar entra como correção de sentido.
 6. **Correções por cima, todas de uma vez.** O agente aplica no `.org`
    todas as correções da passada, sem commit, com a entrada de cada fonte
-   conferida já na matriz. O autor revisa no diff, e não no chat (ADR
+   conferida já na matriz. O autor revisa no `git diff`, e não no chat (ADR
    0023). A resposta separa as duas classes:
    - **mecânicas**, que não mudam o que a frase afirma: página, ano,
      grafia de nome, chave, DOI ou link, sigla sem link, concordância,
@@ -390,14 +390,14 @@ perguntas, e então o autor dá o rótulo.
    linha impressa quer dizer que o trecho se repete: use mais palavras.
    Sem `.synctex.gz`, ele imprime o `evince -p` da página, pelo número
    impresso.
-8. **Aprovo no diff.** O autor lê o diff inteiro de uma vez, no Magit,
-   no Cursor ou no PDF do latexdiff ao vivo, que compara com o HEAD e por isso
-   mostra a versão do autor e as correções juntas, e lê em voz alta os trechos
-   de sentido. Desfaz o hunk que recusar (passo 1), e o agente tira da
-   matriz a entrada da correção desfeita. Pedido de outra versão volta ao
-   passo 6; correção dele que vale para o texto todo entra nas
-   preferências de `texto/AGENTS.md`. Cada grupo espera o seu aprovo e sai no
-   seu commit ("Fechar e commitar").
+8. **Aprovo no `git diff`.** O autor lê de uma vez o `git diff` inteiro,
+   no Magit ou no Cursor, ou o PDF do latexdiff ao vivo, que compara com o
+   HEAD e por isso mostra a versão do autor e as correções juntas, e lê em
+   voz alta os trechos de sentido. Desfaz o hunk que recusar (passo 1), e
+   o agente tira da matriz a entrada da correção desfeita. Pedido de outra
+   versão volta ao passo 6; correção dele que vale para o texto todo entra
+   nas preferências de `texto/AGENTS.md`. Cada grupo espera o seu aprovo e
+   sai no seu commit ("Fechar e commitar").
 
 ## Fechar e commitar
 
@@ -485,7 +485,7 @@ fim, com o comando da seção "Tarefas" do `AGENTS.md`.
    distrobox-host-exec bash -lc 'cd "<checkout>" && latexmk -cd -outdir=../pdf/build/arvore -pvc- -view=none -interaction=nonstopmode latex/tcc.tex'
    ```
 
-5. A mensagem vai ao autor junto do diff, no mesmo pedido de aprovo: o
+5. A mensagem vai ao autor junto do `git diff`, no mesmo pedido de aprovo: o
    "pode commitar" aprova as duas. Antes, a mensagem proposta, escrita com a
    skill `mensagem-de-commit`, passa pela conferência de cada fato (`AGENTS.md`,
    seção "Commits"): a fonte citada por autor e ano contra o `author` e
@@ -513,7 +513,7 @@ fim, com o comando da seção "Tarefas" do `AGENTS.md`.
 
 ## Checagem adversarial, antes de cada marco de fase
 
-Por que existe: a porta aberta confere a fonte só das frases do diff
+Por que existe: a porta aberta confere a fonte só das frases do `git diff`
 (ADR 0023). Afirmação antiga sem fonte, número errado, contradição entre
 seções e salto causal passam enquanto ninguém mexer na frase. Antes do
 marco de uma fase (ADR 0024; `docs/processo/versoes.md`), cada capítulo que a
@@ -562,7 +562,7 @@ da skill `escrita-academica`, o cartucho do capítulo, que a
      formato de "Alternativas no chat", sem frase nova (passo 4 da porta
      aberta).
 
-   O autor revisa no diff e desfaz o que recusar. A passada não sai num
+   O autor revisa no `git diff` e desfaz o que recusar. A passada não sai num
    commit só, cuja mensagem listaria todas as correções: sai em vários
    commits semânticos, um por grupo, cada um pelos passos de "Fechar e
    commitar".
@@ -583,17 +583,18 @@ da skill `escrita-academica`, o cartucho do capítulo, que a
    primeira. A extração se refaz sobre o texto corrigido, com subagentes
    novos, em `tmp/revisao/<data>-checagem-<capítulo>/passada-2.md`. As
    mensagens dos commits da passada 1 servem só para conferir que cada
-   correção aprovada está no HEAD. Antes do diff, além das socráticas do
-   passo 4, vêm as perguntas de informação e de decisão, uma por uma ou
-   em grupos relacionados (o mesmo parágrafo ou o mesmo elo), e não numa
-   mensagem só com todas numeradas. Cada opção vai com o texto inteiro e
-   o diff marcado, no formato de "Alternativas no chat", e os mesmos
-   grupos viram os commits do passo 5:
+   correção aprovada está no HEAD. Antes de as correções entrarem no
+   `.org`, além das socráticas do passo 4, vêm as perguntas de informação
+   e de decisão, uma por uma ou em grupos relacionados (o mesmo parágrafo
+   ou o mesmo elo), e não numa mensagem só com todas numeradas. Cada opção
+   vai com o texto inteiro e a troca marcada num bloco `diff`, no formato
+   de "Alternativas no chat", e os mesmos grupos viram os commits do passo
+   5:
    - de informação, para a afirmação sem fonte: de onde ela veio, antes
      do marcador;
    - de decisão, com as alternativas e sempre "manter como está", para o
      enganoso, a contradição e o achado que desfaz ou refaz uma correção
-     aprovada na passada 1, que nunca entra direto no diff.
+     aprovada na passada 1, que nunca entra direto no `.org`.
 
    O resto, mecânico ou fato novo, segue o passo 5.
 7. **Marco.** Sai depois dos commits da segunda passada. O que ficou com

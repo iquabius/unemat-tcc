@@ -96,7 +96,7 @@
    =\label{sec:delineamento}=. O título repetido no documento leva antes o
    do ancestral mais próximo que não se repete (=sec:contador-concisao=).
    Sem isso, o Org sorteava o rótulo a cada exportação, e todo
-   =\label{sec:org...}= mudava no diff.
+   =\label{sec:org...}= mudava no PDF do =latexdiff=.
 
    Para citar uma seção, de qualquer capítulo, =Ctrl-u Ctrl-c ]= lista os
    títulos do documento e os rótulos do =tcc.tex= e dos apêndices. Escolher
@@ -140,7 +140,7 @@
    O [[https://gitlab.com/git-latexdiff/git-latexdiff][git-latexdiff]] é a junção do Git com o [[https://github.com/ftilmann/latexdiff][latexdiff]] que permite visualizar o
    antes e o depois das alterações direto no PDF:
 
-   #+caption: Exemplo de diff depois de uma alteração.
+   #+caption: Exemplo do =latexdiff= depois de uma edição.
    [[https://3142.nl/latex-diff/screenshot.png]]
 
    O ambiente do =minted= ainda não é suportado pelo =latexdiff=:
@@ -179,10 +179,10 @@
      --exclude-safecmd=realce \
      --config="PICTUREENV=(?:picture|DIFnomarkup|minted|tikzpicture)[\w\d*@]*" \
      --no-view \
-     --output pdf/diff.pdf \
+     --output pdf/latexdiff.pdf \
      --latexmk \
      --latexopt "-pvc- -view=none" \
-     HEAD --                       # diff entre último commit e alterações locais
+     HEAD --                       # o último commit contra a árvore de trabalho
    #+end_src
    # https://tex.stackexchange.com/a/73649/103967
    # https://tex.stackexchange.com/a/305562/103967
@@ -191,7 +191,7 @@
    apagado, as siglas do glossaries somem, a quebra de parágrafo inserida
    ou removida sai sem o ¶, o trecho que só ganhou o realce sai apagado
    e reescrito, um =\emph= apagado pode casar com outro acrescentado
-   parágrafos adiante, num diff que não compila, e a figura TikZ que
+   parágrafos adiante, numa saída que não compila, e a figura TikZ que
    mudou sai igual a uma que não mudou.
 
 ** Exportar pelo terminal
@@ -262,13 +262,13 @@
 
 ** Acompanhar o latexdiff ao vivo
 
-   O =bin/latexdiff-ao-vivo.sh= mantém um PDF com o =latexdiff= de um commit
-   contra a árvore de trabalho e o refaz a cada mudança em =texto/*.org=,
-   =texto/refs.bib= ou =latex/tcc.tex=: espera 2 s sem mudança, exporta os =.org= que
-   mudaram com o =bin/exportar-org.sh=, gera o diff com
-   =latexdiff --flatten=, compila com o =latexmk= e o Evince recarrega o
-   PDF sozinho. Da edição ao PDF novo, cerca de 9 s (medido em
-   2026-09-28).
+   O =bin/latexdiff-ao-vivo.sh= mantém um PDF com o =latexdiff= de um
+   commit contra a árvore de trabalho e o refaz a cada mudança em
+   =texto/*.org=, =texto/refs.bib= ou =latex/tcc.tex=: espera 2 s sem
+   mudança, exporta os =.org= que mudaram com o =bin/exportar-org.sh=,
+   gera o =.tex= marcado com =latexdiff --flatten=, compila com o
+   =latexmk= e o Evince recarrega o PDF sozinho. Da edição ao PDF novo,
+   cerca de 9 s (medido em 2026-09-28).
 
    #+begin_src fish
    bin/latexdiff-ao-vivo.sh            # compara com HEAD, que acompanha os commits
@@ -278,18 +278,19 @@
    #+end_src
 
    A cada PDF novo, o Evince vai sozinho até a última edição salva e a
-   destaca: o script compila com SyncTeX, acha a primeira linha do diff que
-   mudou desde o PDF anterior e a passa ao Evince pelo D-Bus (=SyncView=, com
-   o =gdbus=). Na comparação não entram os comentários, porque o cabeçalho do
-   =latexdiff= traz a hora dos arquivos, nem os rótulos que o Org ainda
-   sorteia a cada exportação (=org1a2b3c4=, o da nota de rodapé citada mais
-   de uma vez ou posta numa tabela, no termo de um item ou noutra nota; os
-   títulos têm rótulo fixo, seção "Referência a uma seção"). O salto espera
-   1,5 s pela recarga do PDF; com várias edições entre dois PDFs, vai para
-   a primeira (testado em 2026-10-04).
+   destaca: o script compila com SyncTeX, acha a primeira linha do =.tex=
+   do =latexdiff= que mudou desde o PDF anterior e a passa ao Evince pelo
+   D-Bus (=SyncView=, com o =gdbus=). Na comparação não entram os
+   comentários, porque o cabeçalho do =latexdiff= traz a hora dos
+   arquivos, nem os rótulos que o Org ainda sorteia a cada exportação
+   (=org1a2b3c4=, o da nota de rodapé citada mais de uma vez ou posta numa
+   tabela, no termo de um item ou noutra nota; os títulos têm rótulo fixo,
+   seção "Referência a uma seção"). O salto espera 1,5 s pela recarga do
+   PDF; com várias edições entre dois PDFs, vai para a primeira (testado
+   em 2026-10-04).
 
-   Rode no host, num terminal próprio; Ctrl-C para. De outro terminal, ou do
-   container por =distrobox-host-exec=, pare com
+   Rode no host, num terminal próprio; Ctrl-C para. De outro terminal, ou
+   do container por =distrobox-host-exec=, pare com
    =pkill -f '[b]in/latexdiff-ao-vivo.sh'=: os colchetes impedem o padrão de casar
    com o próprio comando do =pkill=.
 
@@ -312,39 +313,42 @@
    sem gastar a primeira ocorrência (ADR 0027, L5). A quebra de parágrafo
    inserida ou removida, que o =latexdiff= não marca, sai como um ¶ no fim
    do parágrafo que ela fecha, azul e sublinhado na inserida, vermelho e
-   riscado na removida, pelo =bin/marcar-quebras.py=, que diz por quê; as duas
-   quebras continuam no PDF, como no diff do git. Depois de um título, de
-   uma tabela ou de uma lista, onde a linha em branco não fecha parágrafo,
-   nada sai. O trecho que só ganhou o =\realce= de uma nota sai sem marca
-   de mudança e realçado, pelo =bin/realce-no-latexdiff.py=; o trecho realçado em
-   que uma palavra mudou sai com as marcas do diff e sem o realce. O termo
-   simples de =\emph=, =\textbf=, =\textit= ou =\texttt= conta como uma
-   palavra só, pelo =bin/fonte-no-latexdiff.py=: o que mudou sai apagado e
-   reescrito inteiro, e o que não mudou, colado a uma mudança, pode entrar
-   no bloco dela. A figura TikZ que mudou sai duas vezes, pelo
-   =bin/figura-no-latexdiff.py=: a velha numa moldura vermelha tracejada e a
-   nova numa azul, com as palavras dos nós que saíram e entraram pintadas;
-   a figura inteira nova ou apagada sai na moldura dela. Antes, ele compila
-   o diff inteiro com essas figuras (uns 4,3 s em 2026-10-29, a cada PDF,
-   enquanto houver figura mudada). Se não compila e o diff sem as figuras
-   compila, o filtro compila cada versão de cada figura sozinha (uns 2,4 s
-   cada): a figura pintada que não compila sai sem pintura, a velha que
-   nem assim compila fica no comentário, e a nova sai como "figura
-   alterada"; se o diff ainda falha, ele sai sem as figuras; cada
-   recusa deixa uma linha no =latexdiff.log=. O diff que não compila nem
-   sem as figuras, como o de um =.org= no meio de uma edição, sai com elas.
+   riscado na removida, pelo =bin/marcar-quebras.py=, que diz por quê; as
+   duas quebras continuam no PDF, como no =git diff=. Depois de um título,
+   de uma tabela ou de uma lista, onde a linha em branco não fecha
+   parágrafo, nada sai. O trecho que só ganhou o =\realce= de uma nota sai
+   sem marca de mudança e realçado, pelo =bin/realce-no-latexdiff.py=; o
+   trecho realçado em que uma palavra mudou sai com as marcas do
+   =latexdiff= e sem o realce. O termo simples de =\emph=, =\textbf=,
+   =\textit= ou =\texttt= conta como uma palavra só, pelo
+   =bin/fonte-no-latexdiff.py=: o que mudou sai apagado e reescrito
+   inteiro, e o que não mudou, colado a uma mudança, pode entrar no bloco
+   dela. A figura TikZ que mudou sai duas vezes, pelo
+   =bin/figura-no-latexdiff.py=: a velha numa moldura vermelha tracejada e
+   a nova numa azul, com as palavras dos nós que saíram e entraram
+   pintadas; a figura inteira nova ou apagada sai na moldura dela. Antes,
+   ele compila a saída inteira do =latexdiff= com essas figuras (uns 4,3 s
+   em 2026-10-29, a cada PDF, enquanto houver figura mudada). Se não
+   compila e a saída sem as figuras compila, o filtro compila cada versão
+   de cada figura sozinha (uns 2,4 s cada): a figura pintada que não
+   compila sai sem pintura, a velha que nem assim compila fica no
+   comentário, e a nova sai como "figura alterada"; se a saída ainda
+   falha, ela sai sem as figuras; cada recusa deixa uma linha no
+   =latexdiff.log=. A saída que não compila nem sem as figuras, como a de
+   um =.org= no meio de uma edição, sai com elas.
 
-   Tudo fica em =pdf/ao-vivo/=, fora do git: o PDF =latexdiff-ao-vivo.pdf=,
-   a compilação em =build/= e os logs =emacs.log=, =latexdiff.log=,
-   =latexmk.log= e =troca.log=, o da troca da BASE. Os
-   =latex/capitulos/*.tex= da árvore não são tocados: capítulo cujo =.org=
-   não mudou entra pelo =.tex= da árvore. A compilação roda em =build/=
-   e o PDF só é copiado para =latexdiff-ao-vivo.pdf= quando ela termina sem erro;
-   um =.org= no meio de uma edição ou um =refs.bib= quebrado deixam no Evince
-   o último PDF bom, e a correção recompila sozinha (testado em 2026-09-29).
-   O =--shell-escape= do =minted= vem do =latexmkrc= do usuário; sem ele,
-   acrescente =-pdflatex='pdflatex --shell-escape %O %S'= à linha do =latexmk=
-   no script.
+   Tudo fica em =pdf/ao-vivo/=, fora do git: o PDF
+   =latexdiff-ao-vivo.pdf=, a compilação em =build/= e os logs
+   =emacs.log=, =latexdiff.log=, =latexmk.log= e =troca.log=, o da troca
+   da BASE. Os =latex/capitulos/*.tex= da árvore não são tocados: capítulo
+   cujo =.org= não mudou entra pelo =.tex= da árvore. A compilação roda em
+   =build/= e o PDF só é copiado para =latexdiff-ao-vivo.pdf= quando ela
+   termina sem erro; um =.org= no meio de uma edição ou um =refs.bib=
+   quebrado deixam no Evince o último PDF bom, e a correção recompila
+   sozinha (testado em 2026-09-29). O =--shell-escape= do =minted= vem do
+   =latexmkrc= do usuário; sem ele, acrescente
+   =-pdflatex='pdflatex --shell-escape %O %S'= à linha do =latexmk= no
+   script.
 
    Para levar o Evince a um trecho, o =bin/pagina-no-pdf.py= acha a página com
    o =pdftotext= e a linha no =latexdiff-ao-vivo.tex=, e imprime um comando por
@@ -361,114 +365,118 @@
    o comando cai para o =evince -p=, pelo número impresso no topo da página
    (o índice físico =-i= fica um à frente, porque a capa não tem número).
 
-   Use poucas palavras seguidas que o diff não mudou: no PDF do diff, o texto
-   apagado fica intercalado com o novo. O comando impresso roda no host ou no
-   container, onde cai para o =distrobox-host-exec=.
+   Use poucas palavras seguidas que o =latexdiff= não mudou: no PDF dele,
+   o texto apagado fica intercalado com o novo. O comando impresso roda no
+   host ou no container, onde cai para o =distrobox-host-exec=.
 
 ** Gerar os PDFs de uma versão
 
    Cada marco tem uma tag =v0.N= (ADR 0024). O =bin/gerar-versao.sh= gera,
-   dos fontes commitados, o PDF do texto do marco e o PDF do diff desde o
-   marco anterior, os dois que vão para a release. Os marcos até a =v0.9= têm o
-   =tcc.tex= na raiz, e o script compila cada versão no diretório do
-   =tcc.tex= dela:
+   dos fontes commitados, o PDF do texto do marco e o PDF do =latexdiff=
+   desde o marco anterior, os dois que vão para a release. Os marcos até a
+   =v0.9= têm o =tcc.tex= na raiz, e o script compila cada versão no
+   diretório do =tcc.tex= dela:
 
    #+begin_src fish
    bin/gerar-versao.sh v0.9          # tcc-v0.9.pdf e latexdiff-v0.8..v0.9.pdf
-   bin/gerar-versao.sh v0.9 v0.5     # diff de um intervalo maior
+   bin/gerar-versao.sh v0.9 v0.5     # latexdiff de um intervalo maior
    bin/gerar-versao.sh HEAD          # tcc-<hash>.pdf e latexdiff-v0.9..<hash>.pdf
    bin/gerar-versao.sh --sem-latexdiff v0.2
    #+end_src
 
-   Os PDFs ficam em =pdf/versoes/=, fora do git, e cada versão é
-   extraída com =git archive= e compilada em =pdf/build/<tag>/=, com
-   os auxiliares do =latexmk= à parte: a árvore de trabalho não é tocada e o
-   Emacs não entra, porque os =.tex= dos capítulos vêm do próprio commit. A
-   data nos metadados do PDF é a do commit. Às versões anteriores a
-   =e45ecd1= o script aplica esse commit, que só conserta o nome do estilo
-   do Pygments; sem ele, o =minted= para a compilação de 2020. O diff carrega
-   também o =refs.bib= da versão base, para a citação riscada de uma
-   referência que saiu não ficar indefinida.
+   Os PDFs ficam em =pdf/versoes/=, fora do git, e cada versão é extraída
+   com =git archive= e compilada em =pdf/build/<tag>/=, com os auxiliares
+   do =latexmk= à parte: a árvore de trabalho não é tocada e o Emacs não
+   entra, porque os =.tex= dos capítulos vêm do próprio commit. A data nos
+   metadados do PDF é a do commit. Às versões anteriores a =e45ecd1= o
+   script aplica esse commit, que só conserta o nome do estilo do
+   Pygments; sem ele, o =minted= para a compilação de 2020. A compilação
+   do =latexdiff= carrega também o =refs.bib= da versão base, para a
+   citação riscada de uma referência que saiu não ficar indefinida.
 
-   O diff abre com um resumo, em numeração romana, escrito para quem lê o
-   PDF sem o repositório: o nome do marco e a mensagem da tag, como na
-   release; as páginas alteradas por capítulo e seção, com as palavras e as
-   fontes que entraram e saíram e, na linha do capítulo, a parte nova, os
-   parágrafos, as citações e as figuras, cada número de página com link para
-   ela; e os commits do intervalo que mudaram os =.tex= dos capítulos e
-   apêndices ou o =refs.bib=, sem data nem hash. Em cada commit,
-   "reescrito:" e as páginas (roxo) em que o texto saiu e entrou no mesmo
-   lugar, e, das outras, as de onde saiu (vermelho), uma seta e as em que
-   entrou (azul), ou, com um lado só, o nome dele; o rótulo ("reescrito:",
-   "saiu:", "entrou:") vai na cor das páginas dele. As páginas, agrupadas
-   por seção e, as seguidas, num intervalo, são links para o trecho (no
-   intervalo, só as pontas), e as fontes do =refs.bib= que ele mudou, por
-   autor e ano depois de "Referências:", levam à entrada nas referências; o
-   commit que não deixou trecho no diff nem mudou uma entrada que as
-   referências mostram fica de fora. A release traz só o total das páginas e
-   das medidas. O =bin/anotar-latexdiff.py= atribui o que entrou pelo =git blame=
-   do =.tex=, e o que saiu ao commit em cujo diff a linha some do arquivo,
-   seguida de pai para filho; a linha que só mudou de lugar vai ao commit
-   que a moveu, e a cópia de uma linha repetida, a quem tirou a outra cópia,
-   mesmo que um commit a tenha movido; a linha que chega à versão nova sem
-   que um commit a movesse nem tirasse uma cópia dela não saiu. A âncora vai
-   no lado novo, que o =latexdiff= deixa fora do =\DIFadd=; a página e a
-   seção saem do =.aux= da primeira compilação. O trecho reescrito por um
-   commit posterior fica com o commit posterior. Num capítulo que mudou de
-   pasta no intervalo, como os de =texto/= para =latex/capitulos/= (ADR
-   0025), o que saiu se procura pelos nomes que ele teve. A capa continua na
-   página 1, como no PDF do texto.
+   O PDF do =latexdiff= abre com um resumo, em numeração romana, escrito
+   para quem lê o PDF sem o repositório: o nome do marco e a mensagem da
+   tag, como na release; as páginas alteradas por capítulo e seção, com as
+   palavras e as fontes que entraram e saíram e, na linha do capítulo, a
+   parte nova, os parágrafos, as citações e as figuras, cada número de
+   página com link para ela; e os commits do intervalo que mudaram os
+   =.tex= dos capítulos e apêndices ou o =refs.bib=, sem data nem hash. Em
+   cada commit, "reescrito:" e as páginas (roxo) em que o texto saiu e
+   entrou no mesmo lugar, e, das outras, as de onde saiu (vermelho), uma
+   seta e as em que entrou (azul), ou, com um lado só, o nome dele; o
+   rótulo ("reescrito:", "saiu:", "entrou:") vai na cor das páginas dele.
+   As páginas, agrupadas por seção e, as seguidas, num intervalo, são
+   links para o trecho (no intervalo, só as pontas), e as fontes do
+   =refs.bib= que ele mudou, por autor e ano depois de "Referências:",
+   levam à entrada nas referências; o commit que não deixou trecho no PDF
+   do =latexdiff= nem mudou uma entrada que as referências mostram fica de
+   fora. A release traz só o total das páginas e das medidas. O
+   =bin/anotar-latexdiff.py= atribui o que entrou pelo =git blame= do
+   =.tex=, e o que saiu ao commit em cuja comparação com o pai a linha
+   some do arquivo, seguida de pai para filho; a linha que só mudou de
+   lugar vai ao commit que a moveu, e a cópia de uma linha repetida, a
+   quem tirou a outra cópia, mesmo que um commit a tenha movido; a linha
+   que chega à versão nova sem que um commit a movesse nem tirasse uma
+   cópia dela não saiu. A âncora vai no lado novo, que o =latexdiff= deixa
+   fora do =\DIFadd=; a página e a seção saem do =.aux= da primeira
+   compilação. O trecho reescrito por um commit posterior fica com o
+   commit posterior. Num capítulo que mudou de pasta no intervalo, como os
+   de =texto/= para =latex/capitulos/= (ADR 0025), o que saiu se procura
+   pelos nomes que ele teve. A capa continua na página 1, como no PDF do
+   texto.
 
    No lugar do ano, a capa e a folha de rosto dos dois PDFs dizem
-   =U Boneque=, a versão (no diff, o intervalo), o nome do marco e a data
-   dele, como "U Boneque v0.9 --- Dois eixos, antes do corte da intro ---
-   04/10/2026". O script passa
-   isso ao =latexmk -usepretex=, sem mexer no =tcc.tex= de cada versão, e
-   compila com =-g=, porque o =latexmk= não vê mudança no código de
-   pré-TeX. Os marcos =v1.x= ficam com o =\ano= do =tcc.tex=, que até a banca
-   aceitar o trabalho também diz =U Boneque= (ADR 0024).
+   =U Boneque=, a versão (no PDF do =latexdiff=, o intervalo), o nome do
+   marco e a data dele, como "U Boneque v0.9 --- Dois eixos, antes do
+   corte da intro --- 04/10/2026". O script passa isso ao
+   =latexmk -usepretex=, sem mexer no =tcc.tex= de cada versão, e compila
+   com =-g=, porque o =latexmk= não vê mudança no código de pré-TeX. Os
+   marcos =v1.x= ficam com o =\ano= do =tcc.tex=, que até a banca aceitar
+   o trabalho também diz =U Boneque= (ADR 0024).
 
-   Cada marca do =latexdiff= grava no =.aux= a página física e a impressa, e
-   o lugar dela sai das entradas do sumário, que o =.aux= traz na mesma
+   Cada marca do =latexdiff= grava no =.aux= a página física e a impressa,
+   e o lugar dela sai das entradas do sumário, que o =.aux= traz na mesma
    ordem: o capítulo, a seção e a subseção numerados, ou as pré-textuais,
    as referências e os apêndices. Com elas, o script gera um terceiro PDF,
-   =latexdiff-<base>..<tag>-paginas.pdf=, só com o resumo, as páginas que têm
-   marca e a bibliografia (a que as citações e as chaves do resumo levam), e um =.json= ao lado com a página e o lugar de cada uma e as
+   =latexdiff-<base>..<tag>-paginas.pdf=, só com o resumo, as páginas que
+   têm marca e a bibliografia (a que as citações e as chaves do resumo
+   levam), e um =.json= ao lado com a página e o lugar de cada uma e as
    medidas do texto por lugar, contadas no =.tex= do =latexdiff=: as
-   palavras, os parágrafos, as citações e as fontes que entraram e
-   saíram, as figuras, tabelas e listagens que entraram ou saíram e se o
-   lugar é novo, e o número de páginas do resumo, que o resumo grava no
-   =.aux=, o corte usa e a release exige no =.json=. O corte é do =qpdf=,
-   que mantém os objetos das páginas: os links do resumo continuam
-   levando ao trecho. O =pdfunite=, o =pdfjam= e o Ghostscript
-   (=gs -sPageList=) perdem esses links ou os mandam para a página errada
-   (testado em 2026-10-05). Links para páginas que ficaram de fora, como os
-   do sumário, só funcionam no diff completo.
+   palavras, os parágrafos, as citações e as fontes que entraram e saíram,
+   as figuras, tabelas e listagens que entraram ou saíram e se o lugar é
+   novo, e o número de páginas do resumo, que o resumo grava no =.aux=, o
+   corte usa e a release exige no =.json=. O corte é do =qpdf=, que mantém
+   os objetos das páginas: os links do resumo continuam levando ao trecho.
+   O =pdfunite=, o =pdfjam= e o Ghostscript (=gs -sPageList=) perdem esses
+   links ou os mandam para a página errada (testado em 2026-10-05). Links
+   para páginas que ficaram de fora, como os do sumário, só funcionam no
+   PDF completo do =latexdiff=.
 
 ** Preparar a release
 
-   O =bin/preparar-release.sh= cria ou atualiza a release de cada marco como
-   rascunho, com o que o =bin/gerar-versao.sh= deixou em =pdf/versoes/=: o
-   título pelo nome do marco; o corpo com a mensagem da tag em itens, um
-   por parágrafo, os links dos PDFs e o total das páginas alteradas, com
-   as medidas, cujo detalhe por capítulo e seção fica no resumo do diff, e
-   cada ADR citado numa nota de rodapé com o título e o link para ele na
-   tag; e como arquivos o PDF do texto, o diff completo e o diff só das
-   páginas alteradas. Numa release que já existe, troca os arquivos e tira
-   os que não são mais gerados, salvo na que ainda tem os PDFs de nome
-   antigo (=diff-*=, até 2026-11-07), que ele recusa para não quebrar os
-   links publicados. Não publica: o autor confere o rascunho e publica no
-   GitHub. A tag precisa estar no GitHub antes, e o =gh= precisa de login
-   (=gh auth login=, no host).
+   O =bin/preparar-release.sh= cria ou atualiza a release de cada marco
+   como rascunho, com o que o =bin/gerar-versao.sh= deixou em
+   =pdf/versoes/=: o título pelo nome do marco; o corpo com a mensagem da
+   tag em itens, um por parágrafo, os links dos PDFs e o total das páginas
+   alteradas, com as medidas, cujo detalhe por capítulo e seção fica no
+   resumo do PDF do =latexdiff=, e cada ADR citado numa nota de rodapé com
+   o título e o link para ele na tag; e como arquivos o PDF do texto, o do
+   =latexdiff= e o mesmo só com as páginas alteradas. Numa release que já
+   existe, troca os arquivos e tira os que não são mais gerados, salvo na
+   que ainda tem os PDFs de nome antigo (=diff-*=, até 2026-11-07), que
+   ele recusa para não quebrar os links publicados. Não publica: o autor
+   confere o rascunho e publica no GitHub. A tag precisa estar no GitHub
+   antes, e o =gh= precisa de login (=gh auth login=, no host).
 
    #+begin_src fish
    bin/gerar-versao.sh v0.9 && bin/preparar-release.sh v0.9
    #+end_src
 
-   Várias versões compilam em paralelo; dentro de cada uma, o texto, o diff
-   e o diff só das páginas saem em sequência. A base do diff de uma versão é
-   a versão nova de outra, e uma trava (=flock=) por versão impede que as
-   duas extraiam na mesma pasta ao mesmo tempo:
+   Várias versões compilam em paralelo; dentro de cada uma, o PDF do
+   texto, o do =latexdiff= e o só das páginas saem em sequência. A base do
+   =latexdiff= de uma versão é a versão nova de outra, e uma trava
+   (=flock=) por versão impede que as duas extraiam na mesma pasta ao
+   mesmo tempo:
 
    #+begin_src fish
    printf '%s\n' v0.2 v0.3 v0.4 v0.5 v0.6 v0.7 v0.8 v0.9 | xargs -P 8 -n 1 bin/gerar-versao.sh

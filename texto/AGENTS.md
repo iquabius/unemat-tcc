@@ -9,20 +9,21 @@ as regras que valem também fora da pasta: o texto não aprovado, o
 exemplos.
 
 - **Porta fechada.** O autor escreve no Emacs, ou pede edições pelo chat,
-  e o agente edita direto o `.org` e mostra o diff em palavras. Nada passa
-  por `tmp/`. No meio-termo, o Modo 4 da `escrita-academica`, o agente só
-  pergunta, uma pergunta por vez, e o autor escreve: no Emacs, ou ditando
-  a frase, que o agente copia letra por letra.
+  e o agente edita direto o `.org` e mostra o `git diff` em palavras.
+  Nada passa por `tmp/`. No meio-termo, o Modo 4 da `escrita-academica`,
+  o agente só pergunta, uma pergunta por vez, e o autor escreve: no
+  Emacs, ou ditando a frase, que o agente copia letra por letra.
 - **Porta aberta.** Nenhuma frase nova ou alterada entra num commit sem a
   passada sobre o `git diff HEAD -- texto/`:
   - a versão do autor vai para o índice antes de qualquer correção, e
     o agente aplica todas as correções da passada por cima, no `git diff`:
     as mecânicas (página, ano, grafia, link, sigla, norma culta) numa
     linha cada, as de sentido com o motivo e a fonte;
-  - o autor revisa no diff (Magit, Cursor ou PDF ao vivo) e desfaz o hunk
-    que recusar; uma decisão por mensagem só quando ele escreve ou edita
-    frases uma a uma; antes de aplicar, pergunta-se a decisão de método,
-    a correção que derruba uma conclusão e o corte que tira um elo;
+  - o autor revisa no `git diff` (Magit, Cursor) ou no PDF do latexdiff
+    ao vivo e desfaz o hunk que recusar; uma decisão por mensagem só quando
+    ele escreve ou edita frases uma a uma; antes de aplicar, pergunta-se a
+    decisão de método, a correção que derruba uma conclusão e o corte que
+    tira um elo;
   - cada afirmação apoiada numa fonte é conferida no PDF, com o trecho e a
     página, e entra em `texto/fontes/<chave>.org` (ADR 0035), que
     `bin/conferir-fontes.py --desde HEAD` confere contra as citações;
@@ -41,7 +42,7 @@ um rótulo: manter, condensar, mover ou cortar. A frase que ilustra fica
 quando torna concreto um elo, e sai quando só enfeita. O agente aplica de uma vez os
 movimentos que deixam de pé a cadeia do bloco (na introdução, problema,
 justificativa, pergunta, objetivos, método e limitações), com a costura,
-e o autor os revisa no diff; o "de uma vez" é da aplicação e da
+e o autor os revisa no `git diff`; o "de uma vez" é da aplicação e da
 releitura, e cada movimento sai num commit próprio. O movimento que
 tira ou enfraquece um elo se pergunta antes.
 
@@ -99,7 +100,7 @@ tira ou enfraquece um elo se pergunta antes.
   `special-block` está em `org-latex-caption-above` no
   `.dir-locals.el`; as bibliotecas TikZ ficam no `latex/tcc.tex`. O
   latexdiff não marca dentro do `tikzpicture` (`PICTUREENV` do
-  `bin/latexdiff-tcc.sh`, pesquisa de 2026-10-24), e no PDF do diff o
+  `bin/latexdiff-tcc.sh`, pesquisa de 2026-10-24), e no PDF do latexdiff o
   `bin/figura-no-latexdiff.py` mostra a figura alterada duas vezes, a velha
   na moldura vermelha tracejada e a nova na azul, com as palavras dos
   nós que saíram e entraram pintadas (escolha de 2026-10-29). As cores

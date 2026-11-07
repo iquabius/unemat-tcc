@@ -51,7 +51,7 @@ Em outra distro só muda o gerenciador — os nomes CTAN são os mesmos.
     ser registrado no init com =ispell-hunspell-add-multi-dic=.
 
   A revisão do texto (ADR 0023) usa mais três, opcionais: =poppler-tools=
-  (=pdftotext=, para ler as fontes e achar a página no PDF do diff),
+  (=pdftotext=, para ler as fontes e achar a página no PDF do =latexdiff=),
   =pdfgrep= e =evince=, que o =bin/latexdiff-ao-vivo.sh= abre, recarrega e leva
   à última edição pelo =gdbus= (=glib2-tools=, que o GNOME já traz):
 
@@ -103,7 +103,7 @@ Em outra distro só muda o gerenciador — os nomes CTAN são os mesmos.
    O =bin/gerar-versao.sh= passa o rc ao latexmk (=-r=), para a árvore de
    um commit que ainda não o tem. O pdflatex chamado direto não lê o rc e
    para no estilo; o =bin/figura-no-latexdiff.py=, que o chama assim para
-   conferir as figuras do diff, faz a mesma busca. O =git latexdiff= do
+   conferir as figuras do =latexdiff=, faz a mesma busca. O =git latexdiff= do
    =readme.org= compila em =/tmp=, fora do alcance da busca, e leva o
    =PYTHONPATH= no comando.
 

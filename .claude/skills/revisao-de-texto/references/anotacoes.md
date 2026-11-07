@@ -28,7 +28,7 @@ PDF.
   é só do autor, sem lugar no PDF, vai num `\notaproxima` (a da conclusão,
   em 2dfb7963).
 - A página "Assuntos" fica no `latex/tcc.tex`, antes da `\capa`, e no
-  PDF do diff logo depois do resumo da versão. Um parágrafo diz que as
+  PDF do latexdiff logo depois do resumo da versão. Um parágrafo diz que as
   notas são para o orientador e saem da versão entregue, que as azuis
   são todas do assunto 1 e como fica o trecho realçado; uma nota azul e
   uma laranja em `[inline]` servem de amostra; embaixo vem a lista. A
@@ -56,7 +56,7 @@ PDF.
 
 A nota é lida fria, na margem, longe da frase, por quem leu o projeto de
 2017 e nenhuma versão intermediária. Cada nota criada ou alterada passa
-por duas leituras antes de ir ao diff, e o que elas acham se corrige na
+por duas leituras antes de ir ao `git diff`, e o que elas acham se corrige na
 mesma passada:
 
 - **Texto** (lente da skill `revisao-de-usabilidade`, `references/texto.md` e
@@ -122,28 +122,29 @@ nos controles".
   e as citações dele ficam sem entrada. Realce a partir da segunda ou
   terceira palavra (2026-10-09, §15 da introdução).
 
-## No latexdiff ao vivo e no diff das versões
+## No latexdiff ao vivo e no latexdiff entre marcos
 
 - `\todo` e os comandos de nota de um argumento só entram no
   `\DIFaddbegin`, fora do `\DIFadd`, e compilam.
-- O trecho que só ganhou o realce sai no diff sem marca de mudança e em
-  laranja, salvo o de uma ou duas palavras (abaixo). O
+- O trecho que só ganhou o realce sai no PDF do latexdiff sem marca de
+  mudança e em laranja, salvo o de uma ou duas palavras (abaixo). O
   `bin/latexdiff-tcc.sh` troca cada `\realce{X}` por dois marcadores antes
-  do latexdiff (`bin/realce-no-latexdiff.py`), e as palavras de X entram no diff
-  como palavras; depois, devolve `\realce{X}` onde X saiu sem marca. Se uma
-  palavra de X mudou, o trecho sai com as marcas do diff e sem o laranja: o
-  `\hl` não aceita o `\DIFadd` dentro. Isso inclui a frase nova que já entra
-  realçada, que só ganha o laranja no diff depois do commit, e o realce que
-  cresce sobre palavras que já estavam no texto. Escolha do autor em
-  2026-10-10. O realce que sai do texto não deixa marca, salvo o de uma ou
-  duas palavras, porque tirá-lo não muda as palavras, e o diff só marca
-  palavras. O trecho com um comentário (`%`) dentro também sai sem o
-  laranja, porque o `\hl` não aceita o comentário.
+  do latexdiff (`bin/realce-no-latexdiff.py`), e as palavras de X entram
+  no latexdiff como palavras; depois, devolve `\realce{X}` onde X saiu sem
+  marca. Se uma palavra de X mudou, o trecho sai com as marcas do
+  latexdiff e sem o laranja: o `\hl` não aceita o `\DIFadd` dentro. Isso
+  inclui a frase nova que já entra realçada, que só ganha o laranja no PDF
+  do latexdiff depois do commit, e o realce que cresce sobre palavras que
+  já estavam no texto. Escolha do autor em 2026-10-10. O realce que sai do
+  texto não deixa marca, salvo o de uma ou duas palavras, porque tirá-lo
+  não muda as palavras, e o latexdiff só marca palavras. O trecho com um
+  comentário (`%`) dentro também sai sem o laranja, porque o `\hl` não
+  aceita o comentário.
 - O realce de uma ou duas palavras que entra ou sai do texto aparece apagado
   e reescrito, sem o laranja: o latexdiff 1.4.0 junta à mudança vizinha o
   trecho igual com menos de três palavras (`MINWORDSBLOCK=3`), e os
   marcadores contam como mudança. Baixar o `MINWORDSBLOCK` resolveria, mas
-  picotaria o diff inteiro em blocos menores (2026-10-10).
+  picotaria a saída inteira do latexdiff em blocos menores (2026-10-10).
 - O `git latexdiff` do `readme.org` não passa pelo `bin/latexdiff-tcc.sh` e
   usa `--exclude-safecmd=realce`, que deixa o `\realce` fora do `\DIFadd`:
   compila, e o trecho que só ganhou o realce sai apagado e reescrito, em
@@ -167,8 +168,8 @@ nos controles".
   linha e passa da margem, e o trecho segue apagado e reescrito; tirar o
   `\realce` das duas versões sem devolvê-lo deixa o trecho sem marca de
   mudança e perde o laranja.
-- O negrito dentro da nota sai no diff: a nota fica fora do `\DIFadd`
-  (2026-10-10).
+- O negrito dentro da nota sai no PDF do latexdiff: a nota fica fora do
+  `\DIFadd` (2026-10-10).
 - Um comando com dois argumentos obrigatórios, como o `\hlfix` da
   documentação do todonotes (1.8.13), realce e nota numa chamada só, cai
   inteiro no `\DIFadd`, e o `\todo` dentro do ulem não compila. Por isso
@@ -202,5 +203,5 @@ O `texdoc` do host não tem a documentação local.
 
 Os testes ficaram em `tmp/prototipos/2026-10-09-anotacoes/` do checkout principal:
 `prova.org` (todas as formas, exportado pelo `bin/exportar-org.sh -o`),
-`amostra.tex` (o esquema sobre parágrafos da introdução) e os diffs pelo
-`bin/latexdiff-tcc.sh`.
+`amostra.tex` (o esquema sobre parágrafos da introdução) e os PDFs do
+latexdiff pelo `bin/latexdiff-tcc.sh`.
