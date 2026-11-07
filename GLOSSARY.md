@@ -173,7 +173,8 @@ por um grafo que o usuário escreve e, na segunda rodada, nos dois
 sentidos), assincronia, ciclo de vida de requisições, relógios, conexões e
 envios, lista derivada (com a montagem dos itens na tela), estado
 compartilhado, histórico e, na segunda rodada, o arraste, um gesto feito de
-vários eventos do ponteiro (ADR 0002). Cada interface tem uma proporção
+vários eventos do ponteiro (ADR 0002). É a perspectiva da programação; o
+que a interface deve fazer é o requisito. Cada interface tem uma proporção
 própria dos dois eixos, como a aplicação real que ela reproduz.
 _Avoid_: problema de coordenação (até 2026-10-14: "problema" fica para o
 de usabilidade e o de pesquisa); requisito de coordenação (confunde-se com
@@ -529,7 +530,9 @@ especificação (é a apresentação da interface)
 
 **Requisito**:
 Uma regra da especificação, que a interface deve cumprir, com um ou mais
-cenários.
+cenários. É o que se decide ao desenhar a interface, como na engenharia de
+software; o que ela pede ao modelo de programação é a exigência de
+coordenação.
 _Avoid_: requisito sozinho para o que a segunda rodada acrescenta (funcionalidade ou
 requisito de combinação de eventos); restrição, que só o 7GUIs usa
 
