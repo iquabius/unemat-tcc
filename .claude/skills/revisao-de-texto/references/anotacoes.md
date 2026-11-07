@@ -122,7 +122,7 @@ nos controles".
   e as citações dele ficam sem entrada. Realce a partir da segunda ou
   terceira palavra (2026-10-09, §15 da introdução).
 
-## No diff ao vivo e no diff das versões
+## No latexdiff ao vivo e no diff das versões
 
 - `\todo` e os comandos de nota de um argumento só entram no
   `\DIFaddbegin`, fora do `\DIFadd`, e compilam.

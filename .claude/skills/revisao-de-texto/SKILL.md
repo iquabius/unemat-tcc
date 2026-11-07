@@ -1,6 +1,6 @@
 ---
 name: revisao-de-texto
-description: Passo a passo da escrita e da revisão do texto do TCC (texto/*.org) — porta fechada (o autor escreve no .org, pede edições pelo chat, sem checagem, ou responde a perguntas socráticas e escreve ele mesmo) e porta aberta (passada sobre o git diff contra HEAD, com a versão do autor no índice e as correções do agente por cima, fonte lida no PDF, matriz de fontes, métricas, aprovo, diff ao vivo no Evince, exportação, compilação e commit); antes, a passada de corte, que simplifica a leitura; antes de cada marco de fase, a checagem adversarial de fatos e de lógica do capítulo inteiro. Use sempre que for escrever, reescrever, editar ou corrigir uma frase de texto/*.org, inclusive a pedido do autor pelo chat ou pelo celular, revisar o que o autor escreveu, aplicar uma proposta de texto já discutida, acrescentar entrada ao refs.bib para citar no texto, cortar ou encurtar um bloco do texto, fechar uma fase com um marco, numa sabatina (grilling, /grill-with-docs) sobre o texto, ou quando o autor pedir para "revisar pelo processo", "me pergunte", "não reescreva por mim", "cortar", "checar os fatos", "mostrar no PDF" ou "abrir no Evince".
+description: Passo a passo da escrita e da revisão do texto do TCC (texto/*.org) — porta fechada (o autor escreve no .org, pede edições pelo chat, sem checagem, ou responde a perguntas socráticas e escreve ele mesmo) e porta aberta (passada sobre o git diff contra HEAD, com a versão do autor no índice e as correções do agente por cima, fonte lida no PDF, matriz de fontes, métricas, aprovo, latexdiff ao vivo no Evince, exportação, compilação e commit); antes, a passada de corte, que simplifica a leitura; antes de cada marco de fase, a checagem adversarial de fatos e de lógica do capítulo inteiro. Use sempre que for escrever, reescrever, editar ou corrigir uma frase de texto/*.org, inclusive a pedido do autor pelo chat ou pelo celular, revisar o que o autor escreveu, aplicar uma proposta de texto já discutida, acrescentar entrada ao refs.bib para citar no texto, cortar ou encurtar um bloco do texto, fechar uma fase com um marco, numa sabatina (grilling, /grill-with-docs) sobre o texto, ou quando o autor pedir para "revisar pelo processo", "me pergunte", "não reescreva por mim", "cortar", "checar os fatos", "mostrar no PDF" ou "abrir no Evince".
 ---
 
 # Passada de revisão de texto no TCC
@@ -30,13 +30,13 @@ Evince estão só no host: tudo que os usa vai por `distrobox-host-exec`.
    acervo/<chave>-*` acha (ADR 0038). Mapas de estrutura,
    variantes e checagens ficam em `tmp/revisao/`, que o git ignora. O
    texto não passa mais por `tmp/rascunho-*.org`.
-4. Diff ao vivo rodando no host contra HEAD. Conferir e, se não estiver,
+4. Latexdiff ao vivo rodando no host contra HEAD. Conferir e, se não estiver,
    iniciar (ele mesmo abre o Evince e, a cada PDF novo, o leva à última
    edição salva):
 
    ```bash
-   distrobox-host-exec pgrep -af '[b]in/diff-ao-vivo.sh'
-   distrobox-host-exec bash -lc 'cd "<checkout>" && setsid bin/diff-ao-vivo.sh . HEAD >pdf/diff-ao-vivo.out 2>&1 &'
+   distrobox-host-exec pgrep -af '[b]in/latexdiff-ao-vivo.sh'
+   distrobox-host-exec bash -lc 'cd "<checkout>" && setsid bin/latexdiff-ao-vivo.sh . HEAD >pdf/latexdiff-ao-vivo.out 2>&1 &'
    ```
 
    Contra HEAD, a BASE acompanha os commits: o commit da passada, que leva
@@ -44,14 +44,14 @@ Evince estão só no host: tudo que os usa vai por `distrobox-host-exec`.
    que entrou, sem reiniciar (a saída diz "BASE agora é <sha>"); o commit
    do `.org` de um capítulo sem o `.tex` dele deixa a marca, e a saída
    avisa. Para mostrar a passada inteira depois do commit, pare-o e inicie
-   de novo com um sha (`bin/diff-ao-vivo.sh . <sha>`), cuja BASE fica
+   de novo com um sha (`bin/latexdiff-ao-vivo.sh . <sha>`), cuja BASE fica
    parada (o nome de um ramo acompanha a ponta dele, como HEAD acompanha
    os commits); dois ao mesmo tempo escreveriam no mesmo `pdf/ao-vivo/`.
-   Parar: `distrobox-host-exec pkill -f '[b]in/diff-ao-vivo.sh'`, num
+   Parar: `distrobox-host-exec pkill -f '[b]in/latexdiff-ao-vivo.sh'`, num
    comando sozinho. Os colchetes evitam que o padrão case com o próprio
    `pkill`, mas o container vê os processos do host e vice-versa: se a
    mesma linha de comando citar o script de outro jeito (um `cp
-   bin/diff-ao-vivo.sh ...`), o `pkill` mata o shell da própria sessão.
+   bin/latexdiff-ao-vivo.sh ...`), o `pkill` mata o shell da própria sessão.
    Sem edição, o PDF não tem marcas: não há diferença a mostrar.
 
 ## Alternativas no chat
@@ -369,29 +369,29 @@ perguntas, e então o autor dá o rótulo.
    no PDF estão em `references/anotacoes.md`. Cada nota criada ou alterada
    passa pela lente do texto da `revisao-de-usabilidade` e pela de escrita da
    `escrita-academica`, com o núcleo em negrito (mesma referência, "O
-   texto da nota"). Confira no `pdftotext` do diff ao vivo que ela saiu
+   texto da nota"). Confira no `pdftotext` do latexdiff ao vivo que ela saiu
    inteira, com as aspas no lugar. Antes de responder, cheque nas correções de
    sentido e nas notas `\todo` as marcas de texto gerado por IA
    (`references/marcas-de-ia.md` da `escrita-academica`); a lista vale
    para o que o agente escreve, e não para a versão do autor.
-7. **Links para o trecho.** Espere o "PDF atualizado" do diff ao vivo
-   (`pdf/diff-ao-vivo.out`, uns 10 s; "compilação falhou" deixa
+7. **Links para o trecho.** Espere o "PDF atualizado" do latexdiff ao vivo
+   (`pdf/latexdiff-ao-vivo.out`, uns 10 s; "compilação falhou" deixa
    o PDF anterior e aponta o log). Para cada correção de sentido, rode
    `bin/pagina-no-pdf.py "poucas palavras do texto novo"` e ponha na
    resposta a página que ele dá (`# p. 9`) e um bloco `bash` com a linha
    que ele imprime:
 
    ```bash
-   <checkout>/bin/evince-na-linha.sh <checkout>/pdf/ao-vivo/diff-ao-vivo.pdf 433
+   <checkout>/bin/evince-na-linha.sh <checkout>/pdf/ao-vivo/latexdiff-ao-vivo.pdf 433
    ```
 
-   O script leva o Evince à linha do `diff-ao-vivo.tex` pelo SyncTeX e
+   O script leva o Evince à linha do `latexdiff-ao-vivo.tex` pelo SyncTeX e
    destaca o trecho; abre o PDF se a janela estiver fechada. Mais de uma
    linha impressa quer dizer que o trecho se repete: use mais palavras.
    Sem `.synctex.gz`, ele imprime o `evince -p` da página, pelo número
    impresso.
 8. **Aprovo no diff.** O autor lê o diff inteiro de uma vez, no Magit,
-   no Cursor ou no PDF do diff ao vivo, que compara com o HEAD e por isso
+   no Cursor ou no PDF do latexdiff ao vivo, que compara com o HEAD e por isso
    mostra a versão do autor e as correções juntas, e lê em voz alta os trechos
    de sentido. Desfaz o hunk que recusar (passo 1), e o agente tira da
    matriz a entrada da correção desfeita. Pedido de outra versão volta ao

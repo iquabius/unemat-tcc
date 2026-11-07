@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """pagina-no-pdf.py — acha um trecho no PDF e imprime o comando que leva o
 Evince até ele: à linha, pelo SyncTeX (bin/evince-na-linha.sh), quando o PDF
-tem ao lado o .tex e o .synctex.gz, como o do diff ao vivo; senão, à página,
+tem ao lado o .tex e o .synctex.gz, como o do latexdiff ao vivo; senão, à página,
 pelo número impresso (evince -p N).
 
     uso: bin/pagina-no-pdf.py "trecho" ["outro trecho" ...] [--pdf ARQUIVO]
-         padrão: pdf/ao-vivo/diff-ao-vivo.pdf da raiz do repositório
+         padrão: pdf/ao-vivo/latexdiff-ao-vivo.pdf da raiz do repositório
 
 Compara sem pontuação, sem maiúsculas e com os hífens de fim de linha
 desfeitos, então o trecho pode vir do .org. No PDF do diff, o texto apagado
@@ -71,7 +71,7 @@ def main():
                           capture_output=True, text=True).stdout.strip() or "."
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("trechos", nargs="+")
-    ap.add_argument("--pdf", default=str(Path(raiz, "pdf/ao-vivo/diff-ao-vivo.pdf")))
+    ap.add_argument("--pdf", default=str(Path(raiz, "pdf/ao-vivo/latexdiff-ao-vivo.pdf")))
     args = ap.parse_args()
     pdf = str(Path(args.pdf).resolve())
 

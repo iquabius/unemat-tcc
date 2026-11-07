@@ -16,7 +16,7 @@
 # escreve: o commit grava o que foi revisado. Fica de fora o commit que conclui um
 # merge: o trecho resolvido à mão só se confere no commit seguinte do capítulo.
 # Ele diz os comandos do preenchimento e da exportação, porque o .tex muda com as
-# quebras, mas não recusa o .org sem o .tex, que o diff ao vivo só avisa.
+# quebras, mas não recusa o .org sem o .tex, que o latexdiff ao vivo só avisa.
 #
 # Sem Emacs, o --editado e o --staged avisam e saem com 0, porque o que só mantém a
 # largura não pode travar o trabalho de quem não o tem.

@@ -4,7 +4,7 @@
 #
 #   uso: bin/evince-na-linha.sh [--se-aberto] PDF LINHA
 #        LINHA é do .tex de mesmo nome ao lado do PDF, que precisa do
-#        .synctex.gz (latexmk -synctex=1), como o do bin/diff-ao-vivo.sh.
+#        .synctex.gz (latexmk -synctex=1), como o do bin/latexdiff-ao-vivo.sh.
 #        --se-aberto  com o PDF fechado, não faz nada
 #
 # Com o PDF já aberto, só manda a janela pular: não sobe processo novo, e o

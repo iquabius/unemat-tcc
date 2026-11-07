@@ -1,18 +1,18 @@
 #!/usr/bin/env bash
-# diff-ao-vivo.sh — PDF com o latexdiff de BASE contra a árvore de trabalho,
+# latexdiff-ao-vivo.sh — PDF com o latexdiff de BASE contra a árvore de trabalho,
 # refeito a cada mudança em texto/*.org, texto/refs.bib ou latex/tcc.tex.
 # Roda no host (Emacs + TeX Live).
 #
-#   uso:   bin/diff-ao-vivo.sh [REPO] [BASE]  (padrão: diretório atual, HEAD)
+#   uso:   bin/latexdiff-ao-vivo.sh [REPO] [BASE]  (padrão: diretório atual, HEAD)
 #          BASE é o commit contra o qual se compara: HEAD mostra só o que
 #          ainda não foi commitado, e acompanha os commits (abaixo), como
 #          o nome de um ramo acompanha a ponta dele; um sha ou uma tag
 #          fica parado e mostra o trabalho de um bloco, tarefa ou branch
 #          inteiros.
-#   parar: Ctrl-C, ou de outro terminal: pkill -f '[b]in/diff-ao-vivo.sh'
-#   PDF:   REPO/pdf/ao-vivo/diff-ao-vivo.pdf, aberto no Evince
-#   VIEW=none diff-ao-vivo.sh  não abre o Evince (abra o PDF à mão)
-#   SEGUIR=none diff-ao-vivo.sh  não leva o Evince à última edição
+#   parar: Ctrl-C, ou de outro terminal: pkill -f '[b]in/latexdiff-ao-vivo.sh'
+#   PDF:   REPO/pdf/ao-vivo/latexdiff-ao-vivo.pdf, aberto no Evince
+#   VIEW=none latexdiff-ao-vivo.sh  não abre o Evince (abra o PDF à mão)
+#   SEGUIR=none latexdiff-ao-vivo.sh  não leva o Evince à última edição
 #
 # A cada PDF novo, leva o Evince (SyncTeX, pelo D-Bus) à primeira linha do
 # diff que mudou desde o PDF anterior: a última edição salva.
@@ -27,7 +27,7 @@
 # muda o .org de um capítulo sem o .tex dele não tira a marca do que
 # entrou, porque o .tex da BASE continua velho, e o script avisa.
 #
-# Compila em ao-vivo/build/ e só copia o PDF para diff-ao-vivo.pdf quando a
+# Compila em ao-vivo/build/ e só copia o PDF para latexdiff-ao-vivo.pdf quando a
 # compilação termina sem erro: um .org no meio de uma edição ou um refs.bib
 # quebrado deixam no Evince o último PDF bom. Não escreve nada fora de
 # pdf/ao-vivo/: os .tex exportados vão para ao-vivo/novo/latex/capitulos/,
@@ -48,7 +48,7 @@ ARVORE_BASE=$(git -C "$REPO" rev-parse "$BASE:latex")
 FALHOU_EM=  # o commit da última troca da BASE que falhou
 OUT=$REPO/pdf/ao-vivo
 BUILD=$OUT/build
-JOB=diff-ao-vivo
+JOB=latexdiff-ao-vivo
 PDF=$OUT/$JOB.pdf
 ANTERIOR=$OUT/$JOB.tex.anterior  # o diff do último PDF bom, para seguir()
 

@@ -144,7 +144,7 @@ NOVA = re.compile(
 # do bin/latexdiff-tcc.sh, e não num comentário do preâmbulo.
 DOCUMENTO = re.compile(r"(?m)^\\begin\{document\}")
 # Segundos de cada compilação de teste: a do diff do TCC leva uns 4,3 s, e
-# o limite só segura o pdflatex que trava, sem prender o diff ao vivo.
+# o limite só segura o pdflatex que trava, sem prender o latexdiff ao vivo.
 LIMITE = 60
 # O \label, que identifica a figura no pareamento.
 ROTULO = re.compile(r"\\label\{([^}]*)\}")

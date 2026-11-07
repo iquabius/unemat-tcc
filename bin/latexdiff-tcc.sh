@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # latexdiff-tcc.sh — o latexdiff --flatten com as opções do TCC, o mesmo no
-# diff ao vivo (bin/diff-ao-vivo.sh) e no diff das versões
+# latexdiff ao vivo (bin/latexdiff-ao-vivo.sh) e no diff das versões
 # (bin/gerar-versao.sh). Roda no host (TeX Live).
 #
 #   uso:  bin/latexdiff-tcc.sh VELHO.tex NOVO.tex >diff.tex
@@ -56,7 +56,7 @@
 # (o texto não aprovado no meio de uma edição) sai com elas. Recebe
 # daqui o PICTUREENV, para deixar como está a figura de dentro de uma
 # listagem, e os diretórios em que compila: o do NOVO.tex e o latex/ deste
-# repositório, que no diff ao vivo tem a classe e o ../texto/ das imagens
+# repositório, que no latexdiff ao vivo tem a classe e o ../texto/ das imagens
 # que o NOVO.tex de lá não tem.
 #
 # Quebra de parágrafo inserida ou removida: o latexdiff a trata como comando

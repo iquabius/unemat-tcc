@@ -52,7 +52,7 @@ Em outra distro só muda o gerenciador — os nomes CTAN são os mesmos.
 
   A revisão do texto (ADR 0023) usa mais três, opcionais: =poppler-tools=
   (=pdftotext=, para ler as fontes e achar a página no PDF do diff),
-  =pdfgrep= e =evince=, que o =bin/diff-ao-vivo.sh= abre, recarrega e leva
+  =pdfgrep= e =evince=, que o =bin/latexdiff-ao-vivo.sh= abre, recarrega e leva
   à última edição pelo =gdbus= (=glib2-tools=, que o GNOME já traz):
 
   #+begin_src sh
