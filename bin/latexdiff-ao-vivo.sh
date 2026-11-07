@@ -167,9 +167,16 @@ seguir() {
   # guarda o diff. Com a janela fechada, nada acontece.
   local linha
   if [ "${SEGUIR:-sim}" != none ] && [ -f "$ANTERIOR" ]; then
-    linha=$(diff --unchanged-line-format= --old-line-format= \
-      --new-line-format='%dn:%L' "$ANTERIOR" <(sem_rotulos "$OUT/$JOB.tex") |
-      grep -v '^[0-9]*:%' | head -1 | cut -d: -f1 || true)
+    # O número, no .tex novo, da primeira linha acrescentada que não é
+    # comentário: cada @@ diz onde o trecho começa no novo, e cada linha
+    # com + soma um. O --inter-hunk-context=0 e o --no-ext-diff tiram as
+    # linhas de contexto que a configuração do git poria entre os trechos,
+    # e que a conta não pula.
+    linha=$(git diff --no-index --no-ext-diff --inter-hunk-context=0 \
+        --no-color -U0 -- "$ANTERIOR" <(sem_rotulos "$OUT/$JOB.tex") |
+      awk '/^@@/ { split($3, a, ","); n = substr(a[1], 2); dentro = 1; next }
+           dentro && /^\+/ { if (substr($0, 2, 1) != "%") { print n; exit }; n++ }' ||
+      true)
   fi
   sem_rotulos "$OUT/$JOB.tex" >"$ANTERIOR"
   [ -n "${linha:-}" ] || return 0
