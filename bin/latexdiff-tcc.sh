@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 # latexdiff-tcc.sh — o latexdiff --flatten com as opções do TCC, o mesmo no
-# latexdiff ao vivo (bin/latexdiff-ao-vivo.sh) e no diff das versões
+# latexdiff ao vivo (bin/latexdiff-ao-vivo.sh) e no latexdiff entre marcos
 # (bin/gerar-versao.sh). Roda no host (TeX Live).
 #
-#   uso:  bin/latexdiff-tcc.sh VELHO.tex NOVO.tex >diff.tex
+#   uso:  bin/latexdiff-tcc.sh VELHO.tex NOVO.tex >latexdiff.tex
 #
 # --flatten resolve os \input pelo diretório de cada tcc.tex;
 # --packages=biblatex, porque a classe carrega o biblatex e o latexdiff não a
@@ -49,10 +49,10 @@
 # "depois", com as palavras dos nós que saíram e entraram pintadas, só na
 # cor; a figura inteira nova ganha a moldura azul, e a apagada sai do
 # comentário, na vermelha (escolha do autor de 2026-10-29, entre quatro
-# protótipos). Ele vem por último para compilar no pdflatex o diff inteiro,
+# protótipos). Ele vem por último para compilar no pdflatex o .tex inteiro,
 # como sai daqui: se não compila, a figura pintada que não compila sai sem
-# pintura e a velha que nem assim compila fica no comentário, e, se o diff
-# ainda falha, ele sai sem as figuras; o diff que não compila nem sem elas
+# pintura e a velha que nem assim compila fica no comentário, e, se o .tex
+# ainda falha, ele sai sem as figuras; o .tex que não compila nem sem elas
 # (o texto não aprovado no meio de uma edição) sai com elas. Recebe
 # daqui o PICTUREENV, para deixar como está a figura de dentro de uma
 # listagem, e os diretórios em que compila: o do NOVO.tex e o latex/ deste
@@ -72,7 +72,7 @@
 # troca o termo simples por \TCCemph{termo}, um comando seguro que o
 # latexdiff não divide (--append-safecmd), e depois devolve o nome.
 set -euo pipefail
-[ $# -eq 2 ] || { echo "uso: $0 VELHO.tex NOVO.tex >diff.tex" >&2; exit 2; }
+[ $# -eq 2 ] || { echo "uso: $0 VELHO.tex NOVO.tex >latexdiff.tex" >&2; exit 2; }
 
 # O bin/anotar-latexdiff.py lê o PICTUREENV desta linha, na forma
 # PICT='PICTUREENV=...', para não pôr âncora dentro desses ambientes nem
@@ -92,7 +92,7 @@ copiar() {  # os .tex do diretório de $1 em $2, com os subdiretórios
 copiar "$1" "$TMP/velho"
 copiar "$2" "$TMP/novo"
 # De dentro do temporário, para o erro dar o arquivo como ./velho/... ou
-# ./novo/...: o lado do diff, e depois dele o caminho a partir do tcc.tex.
+# ./novo/...: o lado do latexdiff, e depois dele o caminho a partir do tcc.tex.
 (cd "$TMP" && find . -name '*.tex' -exec "$BIN/realce-no-latexdiff.py" antes {} +)
 find "$TMP" -name '*.tex' -exec "$BIN/fonte-no-latexdiff.py" antes {} +
 

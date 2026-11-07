@@ -15,7 +15,7 @@
 #   SEGUIR=none latexdiff-ao-vivo.sh  não leva o Evince à última edição
 #
 # A cada PDF novo, leva o Evince (SyncTeX, pelo D-Bus) à primeira linha do
-# diff que mudou desde o PDF anterior: a última edição salva.
+# .tex do latexdiff que mudou desde o PDF anterior: a última edição salva.
 #
 # Com BASE em HEAD, o commit de uma passada leva a BASE ao HEAD novo: o laço
 # confere a cada segundo o HEAD (ou a ponta do ramo) e, quando um commit
@@ -50,7 +50,7 @@ OUT=$REPO/pdf/ao-vivo
 BUILD=$OUT/build
 JOB=latexdiff-ao-vivo
 PDF=$OUT/$JOB.pdf
-ANTERIOR=$OUT/$JOB.tex.anterior  # o diff do último PDF bom, para seguir()
+ANTERIOR=$OUT/$JOB.tex.anterior  # o .tex do último PDF bom, para seguir()
 
 cd "$REPO"
 VIGIADOS=(texto/*.org texto/refs.bib latex/tcc.tex)
@@ -62,7 +62,7 @@ mkdir -p "$OUT/novo" "$BUILD"
 # base_andou() a move. O latexdiff --flatten resolve os \input pelo
 # diretório de cada tcc.tex, por isso base e novo reproduzem o latex/
 # inteiro. Extrai em base.tmp/ e só troca no sucesso, para a falha não
-# deixar o diff sem versão antiga.
+# deixar o latexdiff ao vivo sem a versão antiga.
 extrair_base() {
   rm -rf "$OUT/base.tmp" && mkdir -p "$OUT/base.tmp" &&
     git archive "$1" latex | tar -x -C "$OUT/base.tmp" &&
@@ -91,7 +91,7 @@ base_andou() {
   # esquece a árvore da BASE, porque base/ pode já ser a do commit novo, e
   # se tenta de novo na volta seguinte, mesmo que o commit volte a ser o
   # anterior, e refaz base/ e novo/; a falha se anuncia uma vez enquanto o
-  # commit não muda. Sem o diff anterior, seguir() não leva o Evince ao que
+  # commit não muda. Sem o .tex anterior, seguir() não leva o Evince ao que
   # só perdeu a marca.
   local cabeca arvore
   [ -n "$ACOMPANHA" ] || return 1
@@ -158,13 +158,13 @@ compilar() {
 sem_rotulos() { sed -E 's/org[0-9a-f]{7}/org/g' "$1"; }
 
 seguir() {
-  # Leva o Evince à primeira linha do diff que mudou desde o PDF anterior.
+  # Leva o Evince à primeira linha do .tex que mudou desde o PDF anterior.
   # Não contam os comentários, porque o cabeçalho do latexdiff traz a hora
   # dos arquivos, nem os rótulos que o Org ainda sorteia a cada exportação
   # (org1a2b3c4, o da nota de rodapé citada mais de uma vez ou posta numa
   # tabela, no termo de um item ou noutra nota; os títulos têm rótulo fixo,
   # pelo título). A primeira compilação não tem com o que comparar e só
-  # guarda o diff. Com a janela fechada, nada acontece.
+  # guarda o .tex. Com a janela fechada, nada acontece.
   local linha
   if [ "${SEGUIR:-sim}" != none ] && [ -f "$ANTERIOR" ]; then
     # O número, no .tex novo, da primeira linha acrescentada que não é
@@ -196,11 +196,11 @@ estado() { stat -c '%n %.9Y' "${VIGIADOS[@]}" 2>/dev/null || true; }
 
 novo_da_arvore() {
   # Os .tex da árvore servem para os capítulos que não mudaram; põe em orgs
-  # só o .org mais novo que o próprio .tex, para não pôr no diff diferenças
+  # só o .org mais novo que o próprio .tex, para não pôr no latexdiff diferenças
   # de exportação. Roda na partida e a cada BASE nova, porque o commit que
   # move a BASE pode trazer à árvore o .tex de um capítulo cujo .org não
   # mudou (o .tex reexportado), e novo/ ficaria com o capítulo da partida,
-  # que sairia no diff ao contrário. As siglas, os estilos e as figuras o
+  # que sairia no latexdiff ao contrário. As siglas, os estilos e as figuras o
   # pdflatex lê da árvore, em latex/.
   rm -rf "$OUT/novo/latex" && cp -r latex "$OUT/novo/" || return 1
   orgs=()

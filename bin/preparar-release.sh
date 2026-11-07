@@ -10,9 +10,9 @@
 #   como abertura, e os outros em itens (até a v0.10, todos em itens),
 #   com cada ADR citado numa nota de rodapé que traz o título e leva ao
 #   arquivo na tag; os links dos PDFs; e o total das páginas que mudaram,
-#   com as medidas, cujo detalhe por capítulo e seção abre o PDF do diff
+#   com as medidas, cujo detalhe por capítulo e seção abre o PDF do latexdiff
 #   (bin/anotar-latexdiff.py corpo).
-# Arquivos: o PDF do texto, o do diff desde a tag anterior e o mesmo diff só
+# Arquivos: o PDF do texto, o do latexdiff desde a tag anterior e o mesmo só
 #   com o resumo e as páginas alteradas. Numa release que já existe, os
 #   arquivos são trocados, e os que não são mais gerados (os PNGs de uma
 #   versão anterior deste script) saem.

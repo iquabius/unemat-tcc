@@ -8,7 +8,7 @@ pelo número impresso (evince -p N).
          padrão: pdf/ao-vivo/latexdiff-ao-vivo.pdf da raiz do repositório
 
 Compara sem pontuação, sem maiúsculas e com os hífens de fim de linha
-desfeitos, então o trecho pode vir do .org. No PDF do diff, o texto apagado
+desfeitos, então o trecho pode vir do .org. No PDF do latexdiff, o texto apagado
 fica intercalado com o novo: use poucas palavras seguidas que não mudaram, ou
 só do texto novo. O número impresso é o da primeira linha da página (onde o
 abnTeX2 o põe); a capa e a folha de rosto não têm, e aí o comando usa o
@@ -86,7 +86,7 @@ def main():
         achadas = [p for p in todas if alvo in p[3]]
         print(f"# {trecho}")
         if not achadas:
-            print("# não achado; tente menos palavras, sem as que o diff mudou")
+            print("# não achado; tente menos palavras, sem as que o latexdiff marcou")
             faltou = True
         for i, total, impresso, _ in achadas:
             rotulo = f"p. {impresso} ({i} de {total})" if impresso else f"{i} de {total}, sem número impresso"

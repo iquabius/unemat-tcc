@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Testes do bin/figura-no-latexdiff.py, sem o latexdiff: os trechos de diff vêm
+"""Testes do bin/figura-no-latexdiff.py, sem o latexdiff: os trechos vêm
 da saída do latexdiff 1.4.0 (2026-10-29), com o PICTUREENV do
 bin/latexdiff-tcc.sh, para uma figura com um nó trocado e uma linha em
 branco dentro, uma figura inteira acrescentada e outra apagada, duas
@@ -44,10 +44,10 @@ def compila_tudo(documento):
     return True
 
 
-def figuras(diff, compila=compila_tudo):
+def figuras(tex, compila=compila_tudo):
     """A saída do filtro; o que ele escreve no stderr fica em figuras.erros."""
     with contextlib.redirect_stderr(io.StringIO()) as erros:
-        saida = fd.figuras(diff, PICTUREENV, compila)
+        saida = fd.figuras(tex, PICTUREENV, compila)
     figuras.erros = erros.getvalue()
     return saida
 
@@ -148,28 +148,28 @@ class Alterada(unittest.TestCase):
                         self.saida.index("\\begin{document}"))
 
     def test_so_comentario_ou_espaco_mudou_fica_como_estava(self):
-        diff = alterada(novo="Beta", comentario="  % outro comentário")
-        self.assertEqual(figuras(diff), diff)
+        tex = alterada(novo="Beta", comentario="  % outro comentário")
+        self.assertEqual(figuras(tex), tex)
 
     def test_opcoes_da_figura_ficam_depois_do_estilo(self):
-        diff = alterada().replace("\\begin{tikzpicture}\n", "\\begin{tikzpicture}[x=2cm]\n")
-        saida = figuras(diff)
+        tex = alterada().replace("\\begin{tikzpicture}\n", "\\begin{tikzpicture}[x=2cm]\n")
+        saida = figuras(tex)
         self.assertIn("\\begin{tikzpicture}[DIFdelfigura=antes, x=2cm]\n", saida)
         self.assertIn("\\begin{tikzpicture}[DIFaddfigura=depois, x=2cm]\n", saida)
 
     def test_end_comentado_nao_fecha_a_figura(self):
-        diff = alterada().replace("{Alfa};\n", "{Alfa}; % \\end{tikzpicture}\n")
-        saida = figuras(diff)
+        tex = alterada().replace("{Alfa};\n", "{Alfa}; % \\end{tikzpicture}\n")
+        saida = figuras(tex)
         self.assertIn("\\draw (a) -- (b);\n\\end{tikzpicture}\\ifmmode\\else\\endgraf\\fi}\\ifmmode\\else\\medskip\\fi\n", saida)
         self.assertIn("[DIFaddfigura=depois]", saida)
 
     def test_opcoes_na_linha_seguinte_ficam_depois_do_estilo(self):
-        diff = alterada().replace(
+        tex = alterada().replace(
             "%DIFDELCMD < \\begin{tikzpicture}\n",
             "%DIFDELCMD < \\begin{tikzpicture}\n%DIFDELCMD < [x=2cm]\n").replace(
             "\\DIFaddbeginFL \\begin{tikzpicture}\n",
             "\\DIFaddbeginFL \\begin{tikzpicture}\n[x=2cm]\n")
-        saida = figuras(diff)
+        saida = figuras(tex)
         self.assertIn("\\begin{tikzpicture}[DIFdelfigura=antes, x=2cm]\n", saida)
         self.assertIn("\\begin{tikzpicture}[DIFaddfigura=depois, x=2cm]\n", saida)
 
@@ -189,11 +189,11 @@ class Alterada(unittest.TestCase):
                       "\\node[right=of a] (b) {Gama};", saida)
         self.assertIn("(b) {\\DIFdelfig{Beta}};", saida)
 
-    def test_compila_o_diff_inteiro_uma_vez(self):
+    def test_compila_o_tex_inteiro_uma_vez(self):
         documentos = []
         saida = figuras(alterada(), lambda d: documentos.append(d) or True)
         self.assertEqual(len(documentos), 1)
-        # O diff como sai, com a \difancora do diff das versões definida.
+        # O .tex como sai, com a \difancora do latexdiff entre marcos definida.
         self.assertEqual(documentos[0].replace(fd.DIFANCORA, ""), saida)
 
     def test_figuras_que_so_quebram_no_documento_saem_como_sem_o_filtro(self):
@@ -206,15 +206,15 @@ class Alterada(unittest.TestCase):
             return not (ativo(documento, "[DIFdelfigura")
                         and ativo(documento, "[DIFaddfigura"))
 
-        diff = alterada()
-        self.assertEqual(figuras(diff, compila), diff)
-        # O diff com as figuras, o diff sem elas, cada versão sozinha (a
-        # velha pintada e sem pintura e a nova pintada) e o diff com as
+        tex = alterada()
+        self.assertEqual(figuras(tex, compila), tex)
+        # O .tex com as figuras, o .tex sem elas, cada versão sozinha (a
+        # velha pintada e sem pintura e a nova pintada) e o .tex com as
         # que passaram.
         self.assertEqual(chamadas, [True, True, False, False, False, True])
         self.assertIn("não compila com as figuras", figuras.erros)
 
-    def test_diff_que_nao_compila_nem_sem_as_figuras_sai_com_elas(self):
+    def test_tex_que_nao_compila_nem_sem_as_figuras_sai_com_elas(self):
         # O texto não aprovado no meio de uma edição: o erro não é das
         # figuras.
         chamadas = []
@@ -224,31 +224,31 @@ class Alterada(unittest.TestCase):
 
     def test_sem_pdflatex_sai_sem_as_figuras(self):
         # compila() devolve None quando não roda: nada se confere.
-        diff = alterada()
-        self.assertEqual(figuras(diff, lambda d: None), diff)
+        tex = alterada()
+        self.assertEqual(figuras(tex, lambda d: None), tex)
 
     def test_codigo_em_linha_com_figura_fica(self):
         exemplo = "|\\begin{tikzpicture}\\node{A};\\end{tikzpicture}|"
         for comando in ("\\verb", "\\lstinline"):
-            diff = PREAMBULO + DOC + (
+            tex = PREAMBULO + DOC + (
                 "\\DIFaddbegin " + comando + exemplo + "\n\\DIFaddend ") + FIM
-            self.assertEqual(figuras(diff), diff, comando)
+            self.assertEqual(figuras(tex), tex, comando)
             # Apagado, o latexdiff o comenta, e ele não se parte.
-            diff = PREAMBULO + DOC + (
+            tex = PREAMBULO + DOC + (
                 "\\DIFdelbegin %DIFDELCMD < " + comando + exemplo
                 + "\n%DIFDELCMD < %%%\n\\DIFdelend ") + FIM
-            self.assertEqual(figuras(diff), diff, comando)
+            self.assertEqual(figuras(tex), tex, comando)
 
     def test_linha_em_branco_no_no_e_mudanca(self):
-        diff = alterada(novo="Beta").replace("(b) {Beta};\n\\draw (a) -- (b);\n\\end",
-                                             "(b) {Be\n\nta};\n\\draw (a) -- (b);\n\\end")
-        saida = figuras(diff)
+        tex = alterada(novo="Beta").replace("(b) {Beta};\n\\draw (a) -- (b);\n\\end",
+                                            "(b) {Be\n\nta};\n\\draw (a) -- (b);\n\\end")
+        saida = figuras(tex)
         self.assertIn("[DIFdelfigura=antes]", saida)
         self.assertIn("[DIFaddfigura=depois]", saida)
 
     def test_documento_comentado_no_preambulo_nao_e_o_comeco(self):
-        diff = alterada().replace(PREAMBULO, "% antes do \\begin{document}\n" + PREAMBULO)
-        saida = figuras(diff)
+        tex = alterada().replace(PREAMBULO, "% antes do \\begin{document}\n" + PREAMBULO)
+        saida = figuras(tex)
         self.assertTrue(saida.startswith("% antes do \\begin{document}\n" + PREAMBULO))
         self.assertLess(saida.index("%DIF FIGURAS TIKZ"),
                         saida.index("\n\\begin{document}"))
@@ -261,44 +261,44 @@ class Alterada(unittest.TestCase):
         self.assertIn("[DIFaddfigura=depois]", saida)
 
     def test_comando_definido_no_documento_e_de_texto(self):
-        diff = alterada(velho="\\rodada{Beta}", novo="\\rodada{Gama}").replace(
+        tex = alterada(velho="\\rodada{Beta}", novo="\\rodada{Gama}").replace(
             PREAMBULO, PREAMBULO + "\\newcommand{\\rodada}[1]{#1}\n")
-        self.assertIn("(b) {\\rodada{\\DIFaddfig{Gama}}};", figuras(diff))
+        self.assertIn("(b) {\\rodada{\\DIFaddfig{Gama}}};", figuras(tex))
 
     def test_opcoes_depois_de_comentario_ficam_depois_do_estilo(self):
-        diff = alterada().replace(
+        tex = alterada().replace(
             "\\DIFaddbeginFL \\begin{tikzpicture}\n",
             "\\DIFaddbeginFL \\begin{tikzpicture}% escala\n[x=2cm]\n")
         self.assertIn("\\begin{tikzpicture}[DIFaddfigura=depois, x=2cm]\n",
-                      figuras(diff))
+                      figuras(tex))
 
     def test_marca_do_latexdiff_num_comentario_ou_listagem_fica(self):
         bloco = "\\DIFaddbegin " + fig("Exemplo").replace("\n", " ") + "\\DIFaddend\n"
-        diff = PREAMBULO + DOC + "% " + bloco + FIM
-        self.assertEqual(figuras(diff), diff)
-        diff = PREAMBULO + DOC + "\\begin{verbatim}\n" + bloco + "\\end{verbatim}\n" + FIM
-        self.assertEqual(figuras(diff), diff)
+        tex = PREAMBULO + DOC + "% " + bloco + FIM
+        self.assertEqual(figuras(tex), tex)
+        tex = PREAMBULO + DOC + "\\begin{verbatim}\n" + bloco + "\\end{verbatim}\n" + FIM
+        self.assertEqual(figuras(tex), tex)
 
     def test_espaco_antes_de_comando_conta(self):
-        diff = alterada(velho="A \\textbf{B}", novo="A\\textbf{B}")
-        self.assertIn("[DIFdelfigura=antes]", figuras(diff))
+        tex = alterada(velho="A \\textbf{B}", novo="A\\textbf{B}")
+        self.assertIn("[DIFdelfigura=antes]", figuras(tex))
 
     def test_quebra_de_linha_entre_argumentos_nao_conta(self):
         # O \rodada da figura da cadeia quebra a linha antes do último
         # argumento; juntar as linhas não muda o que se imprime.
         # A velha, de duas linhas, vem comentada linha a linha.
-        diff = alterada(velho="\\rodada{A}\n%DIFDELCMD <     {B}", novo="\\rodada{A}{B}")
-        self.assertEqual(figuras(diff), diff)
-        diff = alterada(velho="\\textbf{A}\n%DIFDELCMD < \\emph{B}",
-                        novo="\\textbf{A}\\emph{B}")
-        self.assertEqual(figuras(diff), diff)
+        tex = alterada(velho="\\rodada{A}\n%DIFDELCMD <     {B}", novo="\\rodada{A}{B}")
+        self.assertEqual(figuras(tex), tex)
+        tex = alterada(velho="\\textbf{A}\n%DIFDELCMD < \\emph{B}",
+                       novo="\\textbf{A}\\emph{B}")
+        self.assertEqual(figuras(tex), tex)
 
     def test_label_comentado_nao_identifica_a_figura(self):
-        diff = PREAMBULO + DOC + (
+        tex = PREAMBULO + DOC + (
             "\\DIFdelbegin " + comentada(fig("Alfa % \\label{b}") + fig("Beta"))
             + "%%%\n\\DIFdelend \\DIFaddbegin " + fig("Alfa novo")
             + fig("Beta novo\\label{b}") + "\\DIFaddend ") + FIM
-        saida = figuras(diff)
+        saida = figuras(tex)
         self.assertIn("\\node (a) {Alfa \\DIFaddfig{novo}};", saida)
         self.assertIn("\\node (a) {Beta \\DIFaddfig{novo}\\label{b}};", saida)
 
@@ -308,38 +308,38 @@ class Alterada(unittest.TestCase):
                          {0: 0})
 
     def test_verbatim_comentado_nao_esconde_a_figura(self):
-        diff = alterada().replace("\\begin{figure}\n", "% \\begin{verbatim}\n\\begin{figure}\n") \
+        tex = alterada().replace("\\begin{figure}\n", "% \\begin{verbatim}\n\\begin{figure}\n") \
             .replace("\\end{figure}\n", "\\end{figure}\n% \\end{verbatim}\n")
-        self.assertIn("[DIFdelfigura=antes]", figuras(diff))
+        self.assertIn("[DIFdelfigura=antes]", figuras(tex))
 
     def test_espaco_entre_palavras_conta_e_o_do_comentario_nao(self):
         # "A B" se imprime com espaço; "A%" com "B" na linha seguinte, sem.
-        diff = alterada(velho="A B", novo="A%\nB")
-        self.assertIn("[DIFdelfigura=antes]", figuras(diff))
-        diff = alterada(velho="AB", novo="A%\nB")
-        self.assertEqual(figuras(diff), diff)
+        tex = alterada(velho="A B", novo="A%\nB")
+        self.assertIn("[DIFdelfigura=antes]", figuras(tex))
+        tex = alterada(velho="AB", novo="A%\nB")
+        self.assertEqual(figuras(tex), tex)
 
     def test_figura_comentada_ou_no_verb_fica(self):
-        diff = PREAMBULO + DOC + (
+        tex = PREAMBULO + DOC + (
             "\\DIFaddbegin % " + fig("Alfa").replace("\n", " ") + "\n\\DIFaddend ") + FIM
-        self.assertEqual(figuras(diff), diff)
-        diff = PREAMBULO + DOC + (
+        self.assertEqual(figuras(tex), tex)
+        tex = PREAMBULO + DOC + (
             "\\DIFaddbegin \\verb[\\begin{tikzpicture}\\end{tikzpicture}[\n"
             "\\DIFaddend ") + FIM
-        self.assertEqual(figuras(diff), diff)
+        self.assertEqual(figuras(tex), tex)
 
-    def test_ancoras_do_diff_das_versoes_ficam_antes_da_nova(self):
-        diff = alterada().replace("\\DIFaddbeginFL \\begin{tikzpicture}",
-                                  "\\DIFaddbeginFL \\difancora{1}\\difancora{2}\\begin{tikzpicture}")
-        saida = figuras(diff)
+    def test_ancoras_do_latexdiff_entre_marcos_ficam_antes_da_nova(self):
+        tex = alterada().replace("\\DIFaddbeginFL \\begin{tikzpicture}",
+                                 "\\DIFaddbeginFL \\difancora{1}\\difancora{2}\\begin{tikzpicture}")
+        saida = figuras(tex)
         self.assertIn("[DIFdelfigura=antes]", saida)
         self.assertIn("\\DIFaddbeginFL \\difancora{1}\\difancora{2}"
                       "\\begin{tikzpicture}[DIFaddfigura=depois]\n", saida)
 
     def test_so_marca_mudou_mostra_as_duas_sem_pintar(self):
-        diff = alterada(novo="Beta").replace("\\draw (a) -- (b);\n\\end",
-                                             "\\draw[->] (a) -- (b);\n\\end")
-        saida = figuras(diff)
+        tex = alterada(novo="Beta").replace("\\draw (a) -- (b);\n\\end",
+                                            "\\draw[->] (a) -- (b);\n\\end")
+        saida = figuras(tex)
         self.assertIn("[DIFdelfigura=antes]", saida)
         self.assertIn("[DIFaddfigura=depois]", saida)
         self.assertNotIn("fig{", saida.split("\\begin{document}")[1])
@@ -361,8 +361,8 @@ class SemPar(unittest.TestCase):
                       "%DIFDELCMD < %%%\n%DIFDELCMD < \\caption{%\n", saida)
 
     def test_figura_que_nao_mudou_e_documento_sem_figura_ficam(self):
-        diff = PREAMBULO + DOC + "\\begin{tikzpicture}\n\\node {A};\n\\end{tikzpicture}\n" + FIM
-        self.assertEqual(figuras(diff), diff)
+        tex = PREAMBULO + DOC + "\\begin{tikzpicture}\n\\node {A};\n\\end{tikzpicture}\n" + FIM
+        self.assertEqual(figuras(tex), tex)
         self.assertEqual(figuras(PREAMBULO + DOC + FIM), PREAMBULO + DOC + FIM)
 
     def test_sem_documento_fica(self):
@@ -374,14 +374,14 @@ class SemPar(unittest.TestCase):
         self.assertIn("\\RequirePackage{tikz}\n", figuras(APAGADA))
 
     def test_figura_dentro_de_listagem_fica(self):
-        diff = PREAMBULO + DOC + (
+        tex = PREAMBULO + DOC + (
             "\\DIFaddbegin \\begin{minted}{latex}\n" + fig("Alfa") + "\\end{minted}\n\n"
             "\\DIFaddend ") + FIM
-        self.assertEqual(figuras(diff), diff)
-        diff = PREAMBULO + DOC + (
+        self.assertEqual(figuras(tex), tex)
+        tex = PREAMBULO + DOC + (
             "\\DIFdelbegin " + comentada("\\begin{minted}{latex}\n" + fig("Alfa")
                                          + "\\end{minted}") + "\n\\DIFdelend ") + FIM
-        self.assertEqual(figuras(diff), diff)
+        self.assertEqual(figuras(tex), tex)
 
 
 class Varias(unittest.TestCase):
@@ -454,8 +454,8 @@ class Varias(unittest.TestCase):
         # "AB" e "A%" seguido de "B" imprimem o mesmo: o par se forma, e a
         # figura fica como o latexdiff a deixou; com outra palavra mudada,
         # o par se forma e só ela se pinta.
-        diff = self.bloco(["AB"], ["A%\nB"])
-        self.assertEqual(figuras(diff), diff)
+        tex = self.bloco(["AB"], ["A%\nB"])
+        self.assertEqual(figuras(tex), tex)
         saida = figuras(self.bloco(["AB C"], ["A%\nB D"]))
         self.assertIn("[DIFaddfigura=depois]\n\\node (a) {A%\nB \\DIFaddfig{D}};", saida)
 
@@ -478,12 +478,12 @@ class Varias(unittest.TestCase):
         self.assertIn("\\DIFaddbegin \\begin{tikzpicture}[DIFaddfigura=depois]", saida)
 
     def test_par_dentro_de_resizebox(self):
-        diff = PREAMBULO + DOC + (
+        tex = PREAMBULO + DOC + (
             "\\DIFdelbeginFL " + comentada("\\resizebox{\\linewidth}{!}{%\n"
                                            + fig("Alfa") + "}\n%%%")
             + "\n\\DIFdelendFL \\DIFaddbeginFL \\resizebox{\\linewidth}{!}{%\n"
             + fig("Alfa Beta") + "}\n\\DIFaddendFL ") + FIM
-        saida = figuras(diff)
+        saida = figuras(tex)
         self.assertIn(" %DIFDELCMD < \\resizebox{\\linewidth}{!}{%\n{\\ifmmode\\else\\endgraf\\centering\\fi\n"
                       "\\begin{tikzpicture}[DIFdelfigura=antes]\n\\node (a) {Alfa};\n"
                       "\\end{tikzpicture}\\ifmmode\\else\\endgraf\\fi}\\ifmmode\\else\\medskip\\fi\n%DIFDELCMD < }\n", saida)

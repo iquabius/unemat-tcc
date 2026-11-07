@@ -3,7 +3,7 @@
 latexdiff sem marcar como trocado o trecho que só ganhou o realce em volta.
 
     bin/realce-no-latexdiff.py antes ARQ.tex...     reescreve os .tex no lugar
-    latexdiff ... | bin/realce-no-latexdiff.py depois >diff.tex
+    latexdiff ... | bin/realce-no-latexdiff.py depois >latexdiff.tex
 
 O latexdiff compara \\realce{X} como um token só, diferente das palavras de
 X: o trecho que ganha o realce sai apagado e reescrito. E o latexdiff 1.4.0
@@ -13,17 +13,18 @@ dentro do \\DIFadd, um \\uwave do ulem, onde o \\hl do soul não compila.
 
 O passo "antes" troca cada \\realce{X} por \\REALCEinicio{}X\\REALCEfim{}, nas
 cópias dos .tex que o bin/latexdiff-tcc.sh passa ao latexdiff: as palavras
-de X entram no diff como palavras, e os marcadores, comandos que o latexdiff
+de X entram no latexdiff como palavras, e os marcadores, comandos que ele
 não conhece, ficam fora do \\DIFadd. O \\realce num comentário fica. Um
 \\realce dentro de outro, que o \\hl não aceita, fica dentro de X como está.
 
-O passo "depois" devolve \\realce{X} quando X sai sem marca do diff. Quando
-uma palavra de X mudou, ou X tem um comentário, o trecho sai com as marcas
-do diff e sem o realce, e os marcadores somem: o \\hl não aceita o \\DIFadd
-nem o comentário dentro. Também somem os marcadores de um realce que saiu,
-que o latexdiff deixa comentados, e o realce que sai não deixa marca. Com
-uma ou duas palavras em X, o latexdiff junta X aos marcadores, que contam
-como mudança (MINWORDSBLOCK=3), e o trecho sai como mudado.
+O passo "depois" devolve \\realce{X} quando X sai sem marca do latexdiff.
+Quando uma palavra de X mudou, ou X tem um comentário, o trecho sai com as
+marcas do latexdiff e sem o realce, e os marcadores somem: o \\hl não
+aceita o \\DIFadd nem o comentário dentro. Também somem os marcadores de
+um realce que saiu, que o latexdiff deixa comentados, e o realce que sai
+não deixa marca. Com uma ou duas palavras em X, o latexdiff junta X aos
+marcadores, que contam como mudança (MINWORDSBLOCK=3), e o trecho sai
+como mudado.
 """
 import re
 import sys
@@ -31,7 +32,7 @@ import sys
 REALCE = re.compile(r"\\realce(?![A-Za-z@])\s*\{")
 INICIO = r"\REALCEinicio{}"
 FIM = r"\REALCEfim{}"
-# X sem marca do diff: cada \ com o caractere seguinte, menos \DIF... e
+# X sem marca do latexdiff: cada \ com o caractere seguinte, menos \DIF... e
 # outro marcador, ou um caractere que não abre comentário (o \% passa, e o
 # \\% da quebra de linha seguida de comentário, não). Quando o realce é
 # novo, o latexdiff põe os marcadores em blocos \DIFaddbegin...\DIFaddend
@@ -103,7 +104,7 @@ def marcar(texto):
 
 
 def devolver(texto):
-    """Devolve \\realce{X} onde X saiu sem marca do diff e tira os outros marcadores."""
+    """Devolve \\realce{X} onde X saiu sem marca do latexdiff e tira os outros marcadores."""
     texto = DEVOLVER.sub(r"\1\\realce{\2}\3", texto)
     return SOBRA.sub("", texto)
 
@@ -125,7 +126,7 @@ def main():
         sys.stdout.write(devolver(sys.stdin.read()))
     else:
         sys.exit("uso: realce-no-latexdiff.py antes ARQ.tex... "
-                 "| realce-no-latexdiff.py depois <diff.tex")
+                 "| realce-no-latexdiff.py depois <latexdiff.tex")
 
 
 if __name__ == "__main__":

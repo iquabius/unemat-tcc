@@ -21,7 +21,7 @@ inteira acrescentada e apagada, cada uma na moldura dela. O sétimo são
 duas figuras trocadas no mesmo float, que o latexdiff põe num bloco só, e
 o oitavo, uma figura trocada fora de float, sem as marcas FL. Os sete
 últimos são figuras que o filtro tem de devolver como estavam, ou quase,
-para o diff compilar: a velha que usa um estilo TikZ que a nova tirou do
+para o .tex compilar: a velha que usa um estilo TikZ que a nova tirou do
 preâmbulo, sem e com o minted do TCC, que pede o shell escape na
 compilação de teste, a pintada no argumento de cor de um comando do
 documento, a de dentro da matemática, a que aloca um comprimento, que só
@@ -120,7 +120,7 @@ def sem_comentarios(tex):
 
 
 @unittest.skipUnless(TEX, "sem latexdiff ou pdflatex no host")
-class Diff(unittest.TestCase):
+class Latexdiff(unittest.TestCase):
     CASO = None
 
     @classmethod
@@ -131,54 +131,54 @@ class Diff(unittest.TestCase):
         for lado, texto in zip(("velho", "novo"), cls.CASO):
             (cls.dir / lado).mkdir()
             (cls.dir / lado / "tcc.tex").write_text(texto, encoding="utf-8")
-        diff = subprocess.run(
+        latexdiff = subprocess.run(
             HOST + [str(SCRIPT), str(cls.dir / "velho/tcc.tex"),
                     str(cls.dir / "novo/tcc.tex")],
             capture_output=True, text=True)
-        if diff.returncode != 0:
+        if latexdiff.returncode != 0:
             raise RuntimeError(
-                f"{SCRIPT.name} saiu com {diff.returncode}:\n{diff.stderr}")
-        cls.diff = diff.stdout
-        cls.erros = diff.stderr
-        (cls.dir / "diff.tex").write_text(cls.diff, encoding="utf-8")
+                f"{SCRIPT.name} saiu com {latexdiff.returncode}:\n{latexdiff.stderr}")
+        cls.tex = latexdiff.stdout
+        cls.erros = latexdiff.stderr
+        (cls.dir / "latexdiff.tex").write_text(cls.tex, encoding="utf-8")
 
     def compila(self):
-        """Compila o diff e devolve o .log."""
+        """Compila o .tex e devolve o .log."""
         pdf = subprocess.run(
             HOST + ["sh", "-c", 'cd "$1" && exec pdflatex -interaction=nonstopmode '
-                    '-halt-on-error diff.tex', "sh", str(self.dir)],
+                    '-halt-on-error latexdiff.tex', "sh", str(self.dir)],
             capture_output=True, text=True)
         erros = [linha for linha in pdf.stdout.splitlines() if linha.startswith("!")]
         self.assertEqual(pdf.returncode, 0, erros)
-        return (self.dir / "diff.log").read_text(encoding="utf-8", errors="replace")
+        return (self.dir / "latexdiff.log").read_text(encoding="utf-8", errors="replace")
 
 
-class EmphEntreParagrafos(Diff):
+class EmphEntreParagrafos(Latexdiff):
     CASO = PARAGRAFO
 
-    def test_diff_compila(self):
+    def test_compila(self):
         self.compila()
 
     def test_termo_enfatizado_apagado_fica_no_texto(self):
         # O --exclude-textcmd=emph o levaria para um comentário %DIFDELCMD.
-        texto = sem_comentarios(self.diff)
+        texto = sem_comentarios(self.tex)
         for termo, vezes in (("inside-out", 1), ("toolkit", 1), ("Observer", 2)):
             self.assertEqual(texto.count(termo), vezes, termo)
 
 
-class EmphComNota(Diff):
+class EmphComNota(Latexdiff):
     CASO = NOTA
 
-    def test_diff_compila(self):
+    def test_compila(self):
         self.compila()
 
     def test_termo_simples_entra_na_marca_sem_dividir_o_comando(self):
-        texto = sem_comentarios(self.diff)
+        texto = sem_comentarios(self.tex)
         self.assertIn("\\textbf{tempo}", texto)
         self.assertIn("\\textbf{execução}", texto)
 
 
-class EmphLongoApagado(Diff):
+class EmphLongoApagado(Latexdiff):
     CASO = (documento("""\
         Uma alternativa ao \\emph{callback} é a \\emph{Programação Funcional Reativa,
         que modela o comportamento do programa como valores que variam no tempo e
@@ -187,18 +187,18 @@ class EmphLongoApagado(Diff):
         Uma alternativa ao \\emph{callback}, como mostram os exemplos.
         """))
 
-    def test_diff_compila_sem_sair_pela_margem(self):
+    def test_compila_sem_sair_pela_margem(self):
         self.assertNotIn("Overfull \\hbox", self.compila())
 
 
-class FiguraTikzAlterada(Diff):
+class FiguraTikzAlterada(Latexdiff):
     CASO = FIGURA
 
-    def test_diff_compila(self):
+    def test_compila(self):
         self.compila()
 
     def test_figura_velha_e_nova_com_a_palavra_trocada_pintada(self):
-        texto = sem_comentarios(self.diff)
+        texto = sem_comentarios(self.tex)
         self.assertNotIn("Gama", sem_comentarios(self.CASO[0]))
         self.assertIn("\\begin{tikzpicture}[DIFdelfigura=antes]", texto)
         self.assertIn("\\node[right=of a] (b) {\\DIFdelfig{Beta}};", texto)
@@ -213,25 +213,25 @@ SEM_FIGURA = documento("""\
     """, "\\usepackage{tikz}\n\\usetikzlibrary{positioning}\n")
 
 
-class FiguraTikzAcrescentada(Diff):
+class FiguraTikzAcrescentada(Latexdiff):
     CASO = (SEM_FIGURA, figura("Beta"))
 
-    def test_diff_compila(self):
+    def test_compila(self):
         self.compila()
 
     def test_figura_nova_na_moldura(self):
         self.assertIn("\\begin{tikzpicture}[DIFaddfigura=figura nova]",
-                      sem_comentarios(self.diff))
+                      sem_comentarios(self.tex))
 
 
-class FiguraTikzApagada(Diff):
+class FiguraTikzApagada(Latexdiff):
     CASO = (figura("Beta"), SEM_FIGURA)
 
-    def test_diff_compila(self):
+    def test_compila(self):
         self.compila()
 
     def test_figura_apagada_sai_do_comentario_na_moldura(self):
-        texto = sem_comentarios(self.diff)
+        texto = sem_comentarios(self.tex)
         self.assertIn("\\begin{tikzpicture}[DIFdelfigura=figura apagada]", texto)
         self.assertIn("\\node[right=of a] (b) {Beta};", texto)
 
@@ -244,27 +244,27 @@ def duas(um, dois, flutuante=True):
     return documento("Antes.\n\n" + figuras + "\nDepois.\n", "\\usepackage{tikz}\n")
 
 
-class DuasFigurasNoMesmoFloat(Diff):
+class DuasFigurasNoMesmoFloat(Latexdiff):
     CASO = (duas("Alfa um", "Beta um"), duas("Alfa dois", "Beta dois"))
 
-    def test_diff_compila(self):
+    def test_compila(self):
         self.compila()
 
     def test_cada_figura_no_seu_par(self):
-        texto = sem_comentarios(self.diff)
+        texto = sem_comentarios(self.tex)
         self.assertEqual(texto.count("[DIFdelfigura=antes]"), 2)
         self.assertEqual(texto.count("[DIFaddfigura=depois]"), 2)
 
 
-class FigurasForaDeFloat(Diff):
+class FigurasForaDeFloat(Latexdiff):
     CASO = (duas("Alfa", "Beta um", flutuante=False),
             duas("Alfa", "Beta dois", flutuante=False))
 
-    def test_diff_compila(self):
+    def test_compila(self):
         self.compila()
 
     def test_par_fora_de_float(self):
-        texto = sem_comentarios(self.diff)
+        texto = sem_comentarios(self.tex)
         self.assertIn("\\node (a) {Beta \\DIFdelfig{um}};", texto)
         self.assertIn("\\node (a) {Beta \\DIFaddfig{dois}};", texto)
 
@@ -283,24 +283,24 @@ def com_estilo(nome, minted=False):
     """ + listagem, f"\\usepackage{{tikz}}\n{preambulo}\\tikzset{{{nome}/.style={{draw}}}}\n")
 
 
-class EstiloTiradoDoPreambulo(Diff):
+class EstiloTiradoDoPreambulo(Latexdiff):
     """A figura velha usa um estilo que a versão nova tirou do preâmbulo:
     fora do comentário, ela pararia o pdflatex ("I do not know the key
     '/tikz/caixa'")."""
     CASO = (com_estilo("caixa"), com_estilo("bloco"))
 
-    def test_diff_compila(self):
+    def test_compila(self):
         self.compila()
 
     def test_velha_fica_comentada(self):
-        texto = sem_comentarios(self.diff)
+        texto = sem_comentarios(self.tex)
         self.assertNotIn("DIFdelfigura=", texto)
         self.assertIn("[DIFaddfigura=figura alterada]", texto)
 
 
 class EstiloTiradoComMinted(EstiloTiradoDoPreambulo):
     """O mesmo, com o minted no preâmbulo, como no TCC: sem o shell escape
-    na compilação de teste do filtro, o diff sem as figuras também falhava,
+    na compilação de teste do filtro, o .tex sem as figuras também falhava,
     e a velha voltava sem conferência."""
     CASO = (com_estilo("caixa", minted=True), com_estilo("bloco", minted=True))
 
@@ -313,31 +313,31 @@ def rotulo(cor, matematica=False):
                      "\\usepackage{tikz}\n\\newcommand{\\rotulo}[2]{\\textcolor{#1}{#2}}\n")
 
 
-class ArgumentoQueNaoETexto(Diff):
+class ArgumentoQueNaoETexto(Latexdiff):
     """O nome da cor, argumento de um comando do documento, pintado parava
     o pdflatex ("Use of \\@undeclaredcolor doesn't match its definition"):
     a compilação de teste devolve as figuras sem pintura."""
     CASO = (rotulo("red"), rotulo("blue"))
 
-    def test_diff_compila(self):
+    def test_compila(self):
         self.compila()
 
     def test_figuras_sem_pintura(self):
-        texto = sem_comentarios(self.diff)
+        texto = sem_comentarios(self.tex)
         self.assertIn("\\rotulo{blue}{Alfa}", texto)
         self.assertIn("[DIFdelfigura=antes]", texto)
 
 
-class FiguraNaMatematica(Diff):
+class FiguraNaMatematica(Latexdiff):
     """Na matemática, o \\par do parágrafo da figura velha não cabe."""
     CASO = (rotulo("red", matematica=True), rotulo("blue", matematica=True))
 
-    def test_diff_compila(self):
+    def test_compila(self):
         self.compila()
 
     def test_velha_e_nova_a_mostra(self):
-        # Sem o \ifmmode, o filtro recuaria para o diff sem as figuras.
-        self.assertIn("[DIFdelfigura=antes]", sem_comentarios(self.diff))
+        # Sem o \ifmmode, o filtro recuaria para o .tex sem as figuras.
+        self.assertIn("[DIFdelfigura=antes]", sem_comentarios(self.tex))
 
 
 def com_largura(texto):
@@ -352,17 +352,17 @@ def com_largura(texto):
     """, "\\usepackage{tikz}\n")
 
 
-class AlocacaoNaFigura(Diff):
+class AlocacaoNaFigura(Latexdiff):
     """O \\newlength da figura compila na velha e na nova, cada uma sozinha,
-    e não nas duas juntas ("Command \\largura already defined"): o diff sai
+    e não nas duas juntas ("Command \\largura already defined"): o .tex sai
     como sem o filtro."""
     CASO = (com_largura("quatro vertentes"), com_largura("quatro bibliotecas"))
 
-    def test_diff_compila(self):
+    def test_compila(self):
         self.compila()
 
     def test_figura_como_sem_o_filtro(self):
-        self.assertNotIn("figura=", sem_comentarios(self.diff))
+        self.assertNotIn("figura=", sem_comentarios(self.tex))
         # Pelo recuo do filtro, e não por uma exceção dele.
         self.assertIn("não compila com as figuras", self.erros)
 
@@ -372,23 +372,23 @@ def em_negrito(texto):
                      "\\end{tikzpicture}}\n\nDepois.\n", "\\usepackage{tikz}\n")
 
 
-class FiguraNoArgumentoDeUmComando(Diff):
+class FiguraNoArgumentoDeUmComando(Latexdiff):
     """No argumento do \\textbf, que não é \\long, o \\par do parágrafo da
     figura velha parava o pdflatex ("Paragraph ended before
     \\text@command was complete")."""
     CASO = (em_negrito("quatro vertentes"), em_negrito("quatro bibliotecas"))
 
-    def test_diff_compila(self):
+    def test_compila(self):
         self.compila()
 
     def test_velha_e_nova_a_mostra(self):
-        # Com o \par, o filtro recuaria para o diff sem as figuras.
-        texto = sem_comentarios(self.diff)
+        # Com o \par, o filtro recuaria para o .tex sem as figuras.
+        texto = sem_comentarios(self.tex)
         self.assertIn("[DIFdelfigura=antes]", texto)
         self.assertIn("quatro \\DIFaddfig{bibliotecas}", texto)
 
 
-class DeclaracaoQueSaiuDaFigura(Diff):
+class DeclaracaoQueSaiuDaFigura(Latexdiff):
     """O \\newlength sai de dentro da figura para antes dela: a velha à
     mostra o declararia de novo ("Command \\largura already defined"), o
     que só o documento inteiro mostra."""
@@ -405,12 +405,12 @@ class DeclaracaoQueSaiuDaFigura(Diff):
         \\node[draw, minimum width=\\largura] {quatro bibliotecas};\\end{tikzpicture}
         """, "\\usepackage{tikz}\n"))
 
-    def test_diff_compila(self):
+    def test_compila(self):
         self.compila()
 
-    def test_diff_sai_sem_as_figuras(self):
+    def test_sai_sem_as_figuras(self):
         # Cada versão compila sozinha, e o documento com elas, não.
-        self.assertNotIn("figura=", sem_comentarios(self.diff))
+        self.assertNotIn("figura=", sem_comentarios(self.tex))
         self.assertIn("não compila com as figuras", self.erros)
 
 
@@ -451,7 +451,7 @@ class CorDaPalavraPintada(unittest.TestCase):
                           "del-claro": "FFC8C8", "del-escuro": "A80000"})
 
 
-del Diff
+del Latexdiff
 
 if __name__ == "__main__":
     unittest.main()

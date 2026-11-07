@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
-"""Testes do bin/marcar-quebras.py, sem o latexdiff: os trechos de diff vêm
+"""Testes do bin/marcar-quebras.py, sem o latexdiff: os trechos vêm
 da saída do latexdiff 1.4.0 (2026-10-08) para dois parágrafos fundidos, um
 dividido, um apagado inteiro e um inserido inteiro, uma sequência de linhas
 em branco inserida, uma listagem minted inserida e outra apagada e uma
 figura tikzpicture inserida e outra apagada (construídas pelo rastro do
 minted). O trecho
 do float é construído: o latexdiff abre a tabela com \\DIFaddbegin, sem FL,
-e usa \\DIFaddFL só no conteúdo; o teste cobre os blocos FL dos diffs
-antigos (v0.1..v0.4).
+e usa \\DIFaddFL só no conteúdo; o teste cobre os blocos FL do latexdiff
+entre os marcos antigos (v0.1..v0.4).
 
     python3 -m unittest discover -s bin -p 'test_*.py'
 """
@@ -48,13 +48,13 @@ class Marcar(unittest.TestCase):
     def test_quebra_removida_ganha_pilcrow_riscado_antes_da_linha_em_branco(self):
         # O \\ifhmode cala o ¶ depois de título, tabela ou lista, onde a linha
         # em branco não fecha parágrafo: o TeX decide, não o filtro.
-        diff = PREAMBULO + """Alfa beta gama.
+        tex = PREAMBULO + """Alfa beta gama.
 \\DIFdelbegin %DIFDELCMD < 
 
 %DIFDELCMD < %%%
 \\DIFdelend Delta epsilon zeta.
 """
-        self.assertEqual(marcar(diff), PREAMBULO + """Alfa beta gama.
+        self.assertEqual(marcar(tex), PREAMBULO + """Alfa beta gama.
 \\DIFdelbegin %DIFDELCMD < 
 \\ifhmode\\DIFdel{\\P}\\fi
 
@@ -63,12 +63,12 @@ class Marcar(unittest.TestCase):
 """)
 
     def test_quebra_inserida_ganha_pilcrow_sublinhado_antes_da_linha_em_branco(self):
-        diff = PREAMBULO + """Eta teta
+        tex = PREAMBULO + """Eta teta
 \\DIFaddbegin 
 
 \\DIFaddend iota kapa.
 """
-        self.assertEqual(marcar(diff), PREAMBULO + """Eta teta
+        self.assertEqual(marcar(tex), PREAMBULO + """Eta teta
 \\DIFaddbegin 
 \\ifhmode\\DIFadd{\\P}\\fi
 
@@ -76,7 +76,7 @@ class Marcar(unittest.TestCase):
 """)
 
     def test_paragrafo_apagado_e_outro_inserido_na_mesma_mudanca(self):
-        diff = PREAMBULO + """Um dois.
+        tex = PREAMBULO + """Um dois.
 
 \\DIFdelbegin \\DIFdel{Tres quatro.
 }%DIFDELCMD < 
@@ -87,7 +87,7 @@ class Marcar(unittest.TestCase):
 
 \\DIFadd{Sete oito}\\DIFaddend .
 """
-        self.assertEqual(marcar(diff), PREAMBULO + """Um dois.
+        self.assertEqual(marcar(tex), PREAMBULO + """Um dois.
 
 \\DIFdelbegin \\DIFdel{Tres quatro.
 }%DIFDELCMD < 
@@ -102,25 +102,25 @@ class Marcar(unittest.TestCase):
 """)
 
     def test_linha_em_branco_fora_dos_blocos_e_no_preambulo_fica(self):
-        diff = PREAMBULO + """Um dois.
+        tex = PREAMBULO + """Um dois.
 
 \\DIFaddbegin \\DIFadd{tres }\\DIFaddend quatro.
 
 Cinco.
 """
-        self.assertEqual(marcar(diff), diff)
+        self.assertEqual(marcar(tex), tex)
 
     def test_sequencia_de_linhas_em_branco_e_uma_quebra_so(self):
         # O latexdiff deixa as linhas em branco extras junto do \\PAR, dentro
         # do bloco; o LaTeX as lê como uma quebra só.
-        diff = PREAMBULO + """A b c.
+        tex = PREAMBULO + """A b c.
 \\DIFaddbegin 
 
 
 
 \\DIFaddend D e f.
 """
-        self.assertEqual(marcar(diff), PREAMBULO + """A b c.
+        self.assertEqual(marcar(tex), PREAMBULO + """A b c.
 \\DIFaddbegin 
 \\ifhmode\\DIFadd{\\P}\\fi
 
@@ -132,7 +132,7 @@ Cinco.
     def test_linha_em_branco_dentro_de_minted_inserido_e_codigo(self):
         # O PICTUREENV do latexdiff-tcc.sh faz o latexdiff inserir a listagem
         # inteira, sem marcação por dentro.
-        diff = PREAMBULO + """Antes.
+        tex = PREAMBULO + """Antes.
 \\DIFaddbegin \\begin{minted}{js}
 let a = 1;
 
@@ -141,7 +141,7 @@ let b = 2;
 
 \\DIFadd{Depois.}\\DIFaddend
 """
-        self.assertEqual(marcar(diff), PREAMBULO + """Antes.
+        self.assertEqual(marcar(tex), PREAMBULO + """Antes.
 \\DIFaddbegin \\begin{minted}{js}
 let a = 1;
 
@@ -156,7 +156,7 @@ let b = 2;
         # O latexdiff comenta a listagem apagada linha a linha, menos a linha
         # em branco, que sai crua; o \\begin{minted} comentado basta para
         # reconhecê-la como código. A quebra de depois da listagem leva o ¶.
-        diff = PREAMBULO + """Quatro cinco.
+        tex = PREAMBULO + """Quatro cinco.
 
 \\DIFdelbegin %DIFDELCMD < \\begin{minted}{js}
 %DIFDELCMD < let a = 1;
@@ -169,7 +169,7 @@ let b = 2;
 %DIFDELCMD < %%%
 \\DIFdelend \\begin{table}[h]
 """
-        self.assertEqual(marcar(diff), PREAMBULO + """Quatro cinco.
+        self.assertEqual(marcar(tex), PREAMBULO + """Quatro cinco.
 
 \\DIFdelbegin %DIFDELCMD < \\begin{minted}{js}
 %DIFDELCMD < let a = 1;
@@ -187,7 +187,7 @@ let b = 2;
     def test_linha_em_branco_dentro_de_tikzpicture_inserido_fica_sem_marca(self):
         # O tikzpicture também está no PICTUREENV: a figura entra inteira, e
         # um ¶ entre dois caminhos quebraria o TikZ.
-        diff = PREAMBULO + """Antes.
+        tex = PREAMBULO + """Antes.
 \\DIFaddbegin \\begin{tikzpicture}
 \\node (a) {Alfa};
 
@@ -196,7 +196,7 @@ let b = 2;
 
 \\DIFadd{Depois.}\\DIFaddend
 """
-        self.assertEqual(marcar(diff), PREAMBULO + """Antes.
+        self.assertEqual(marcar(tex), PREAMBULO + """Antes.
 \\DIFaddbegin \\begin{tikzpicture}
 \\node (a) {Alfa};
 
@@ -211,7 +211,7 @@ let b = 2;
         # Como no minted apagado: o \\begin{tikzpicture} comentado basta, a
         # linha em branco crua entre os caminhos fica, e a quebra de depois
         # da figura leva o ¶.
-        diff = PREAMBULO + """Um dois.
+        tex = PREAMBULO + """Um dois.
 
 \\DIFdelbegin %DIFDELCMD < \\begin{tikzpicture}
 %DIFDELCMD < \\node (a) {Alfa};
@@ -224,7 +224,7 @@ let b = 2;
 %DIFDELCMD < %%%
 \\DIFdelend Três quatro.
 """
-        self.assertEqual(marcar(diff), PREAMBULO + """Um dois.
+        self.assertEqual(marcar(tex), PREAMBULO + """Um dois.
 
 \\DIFdelbegin %DIFDELCMD < \\begin{tikzpicture}
 %DIFDELCMD < \\node (a) {Alfa};
@@ -243,7 +243,7 @@ let b = 2;
         # O picture está no PICTUREENV desde que ele entrou no
         # bin/latexdiff-tcc.sh, mas a lista que o filtro repetia à mão não o
         # tinha, e o ¶ caía entre dois \\put.
-        diff = PREAMBULO + """Antes.
+        tex = PREAMBULO + """Antes.
 \\DIFaddbegin \\begin{picture}(10,10)
 \\put(0,0){Alfa}
 
@@ -252,7 +252,7 @@ let b = 2;
 
 \\DIFadd{Depois.}\\DIFaddend
 """
-        self.assertEqual(marcar(diff), PREAMBULO + """Antes.
+        self.assertEqual(marcar(tex), PREAMBULO + """Antes.
 \\DIFaddbegin \\begin{picture}(10,10)
 \\put(0,0){Alfa}
 
@@ -270,7 +270,7 @@ let b = 2;
         self.assertIn("uso:", p.stderr)
 
     def test_bloco_FL_de_float_recebe_o_mesmo_marcador(self):
-        diff = PREAMBULO + """\\begin{figure}
+        tex = PREAMBULO + """\\begin{figure}
 \\DIFaddbeginFL 
 
 \\DIFaddendFL \\DIFdelbeginFL %DIFDELCMD < 
@@ -279,7 +279,7 @@ let b = 2;
 \\DIFdelendFL
 \\end{figure}
 """
-        self.assertEqual(marcar(diff), PREAMBULO + """\\begin{figure}
+        self.assertEqual(marcar(tex), PREAMBULO + """\\begin{figure}
 \\DIFaddbeginFL 
 \\ifhmode\\DIFadd{\\P}\\fi
 

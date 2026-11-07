@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Testes do bin/fonte-no-latexdiff.py, sem o latexdiff: os trechos de diff vêm
+"""Testes do bin/fonte-no-latexdiff.py, sem o latexdiff: os trechos vêm
 da saída do latexdiff 1.4.0 (2026-10-15) com --append-safecmd='TCC[a-z]+',
 para um \\TCCemph acrescentado, um apagado num bloco de float e um igual.
 O caso com o latexdiff e o pdflatex está no test_latexdiff_tcc.py.
@@ -44,24 +44,24 @@ class Devolver(unittest.TestCase):
             "é o \\emph{Observer\nPattern} \\cite{a}.\n")
 
     def test_termo_acrescentado_sai_um_comando_por_palavra(self):
-        diff = ("\\DIFaddbegin \\DIFadd{\\TCCemph{Observer Pattern}, que separa"
-                "}\\DIFaddend , e o \\TCCemph{callback} fica.\n")
-        self.assertEqual(fd.devolver(diff), (
+        tex = ("\\DIFaddbegin \\DIFadd{\\TCCemph{Observer Pattern}, que separa"
+               "}\\DIFaddend , e o \\TCCemph{callback} fica.\n")
+        self.assertEqual(fd.devolver(tex), (
             "\\DIFaddbegin \\DIFadd{\\emph{Observer} \\emph{Pattern}, que separa"
             "}\\DIFaddend , e o \\emph{callback} fica.\n"))
 
     def test_termo_apagado_em_float_quebra_tambem_na_linha(self):
-        diff = ("\\DIFdelbeginFL \\DIFdelFL{a \\TCCtextbf{Programação Funcional\n"
-                "Reativa}}\\DIFdelendFL \\TCCtexttt{x y}\n")
-        self.assertEqual(fd.devolver(diff), (
+        tex = ("\\DIFdelbeginFL \\DIFdelFL{a \\TCCtextbf{Programação Funcional\n"
+               "Reativa}}\\DIFdelendFL \\TCCtexttt{x y}\n")
+        self.assertEqual(fd.devolver(tex), (
             "\\DIFdelbeginFL \\DIFdelFL{a \\textbf{Programação} \\textbf{Funcional}\n"
             "\\textbf{Reativa}}\\DIFdelendFL \\texttt{x y}\n"))
 
     def test_preambulo_com_as_marcas_nao_muda_o_texto(self):
-        diff = ("\\providecommand{\\DIFaddbegin}{} %DIF PREAMBLE\n"
-                "\\providecommand{\\DIFaddend}{} %DIF PREAMBLE\n"
-                "\\begin{document}\n\\TCCemph{a b}\n")
-        self.assertEqual(fd.devolver(diff), diff.replace("\\TCCemph", "\\emph"))
+        tex = ("\\providecommand{\\DIFaddbegin}{} %DIF PREAMBLE\n"
+               "\\providecommand{\\DIFaddend}{} %DIF PREAMBLE\n"
+               "\\begin{document}\n\\TCCemph{a b}\n")
+        self.assertEqual(fd.devolver(tex), tex.replace("\\TCCemph", "\\emph"))
 
     def test_ida_e_volta_fora_dos_blocos_e_identidade(self):
         texto = "\\emph{a b} \\textit{c} \\emph{d\\footnote{e}} \\emph{}\n"

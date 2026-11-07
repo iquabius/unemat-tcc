@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Testes do bin/realce-no-latexdiff.py, sem o latexdiff: os trechos de diff vêm
+"""Testes do bin/realce-no-latexdiff.py, sem o latexdiff: os trechos vêm
 da saída do latexdiff 1.4.0 (2026-10-10) para um realce acrescentado em
 volta de um trecho igual, um realce que ficou, um trecho realçado com uma
 palavra nova dentro e um realce que saiu. Os de comentário e de realce
@@ -88,11 +88,11 @@ class Marcar(unittest.TestCase):
 
 class Devolver(unittest.TestCase):
     def test_realce_acrescentado_volta_sem_marca_de_troca(self):
-        diff = ("o trabalho é \\DIFaddbegin \\REALCEinicio{}\\DIFaddend "
-                "uma avaliação qualitativa"
-                "\\DIFaddbegin \\REALCEfim{}\\notapergunta[list]{nota \\textbf{x}?}"
-                "\\DIFaddend , pelas DCs, de\n")
-        self.assertEqual(rd.devolver(diff), (
+        tex = ("o trabalho é \\DIFaddbegin \\REALCEinicio{}\\DIFaddend "
+               "uma avaliação qualitativa"
+               "\\DIFaddbegin \\REALCEfim{}\\notapergunta[list]{nota \\textbf{x}?}"
+               "\\DIFaddend , pelas DCs, de\n")
+        self.assertEqual(rd.devolver(tex), (
             "o trabalho é \\DIFaddbegin \\DIFaddend "
             "\\realce{uma avaliação qualitativa}"
             "\\DIFaddbegin \\notapergunta[list]{nota \\textbf{x}?}"
@@ -112,10 +112,10 @@ class Devolver(unittest.TestCase):
             "qualitativa, pelas.\n")
 
     def test_realce_que_saiu_perde_os_marcadores_comentados(self):
-        diff = ("Dois: \\DIFdelbegin %DIFDELCMD < \\REALCEinicio{}%%%\n"
-                "\\DIFdelend Como a avaliação cabe ao autor\\DIFdelbegin "
-                "%DIFDELCMD < \\REALCEfim{}%%%\n\\DIFdelend , fim.\n")
-        self.assertEqual(rd.devolver(diff), (
+        tex = ("Dois: \\DIFdelbegin %DIFDELCMD < \\REALCEinicio{}%%%\n"
+               "\\DIFdelend Como a avaliação cabe ao autor\\DIFdelbegin "
+               "%DIFDELCMD < \\REALCEfim{}%%%\n\\DIFdelend , fim.\n")
+        self.assertEqual(rd.devolver(tex), (
             "Dois: \\DIFdelbegin %DIFDELCMD < %%%\n"
             "\\DIFdelend Como a avaliação cabe ao autor\\DIFdelbegin "
             "%DIFDELCMD < %%%\n\\DIFdelend , fim.\n"))

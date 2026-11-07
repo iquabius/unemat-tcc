@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
-"""anotar-latexdiff.py — página de abertura do diff de versões, com o que mudou,
-as páginas e as medidas de cada lugar e cada commit do intervalo, com links
-para as páginas e os trechos. Chamado pelo bin/gerar-versao.sh, em quatro
-passos:
+"""anotar-latexdiff.py — página de abertura do latexdiff entre marcos, com o
+que mudou, as páginas e as medidas de cada lugar e cada commit do
+intervalo, com links para as páginas e os trechos. Chamado pelo
+bin/gerar-versao.sh, em quatro passos:
 
   ancorar REPO BASE REF DIR [MAIN]
                               antes do latexdiff: põe \\difancora{N} nos .tex
                               de DIR (cópia da árvore de REF) e grava
                               difancoras.json ao lado de MAIN, o tcc.tex
                               (latex/tcc.tex; tcc.tex até a v0.9)
-  montar DIFF.tex             depois do latexdiff: define \\difancora e o
+  montar LATEXDIFF.tex        depois do latexdiff: define \\difancora e o
                               destino de cada página (difpag.N) no
                               preâmbulo e abre o documento com difresumo.tex
   resumo DIR AUX JOB BASE_NOME REF_NOME
@@ -18,7 +18,7 @@ passos:
                               medidas do DIR/JOB.tex; DIR é o diretório do
                               tcc.tex
   paginas DIR AUX JOB PDF SAIDA
-                              depois da última compilação: SAIDA.pdf, o diff
+                              depois da última compilação: SAIDA.pdf, o PDF
                               só com o resumo e as páginas com marca do
                               latexdiff (qpdf), e SAIDA.json com a página, o
                               capítulo, a seção e a subseção de cada uma,
@@ -32,11 +32,12 @@ passos:
                               (bin/preparar-release.sh)
 
 O trecho que entrou é atribuído pelo git blame BASE..REF do .tex de REF; o
-que saiu, ao commit em cujo diff a linha de BASE some do arquivo, seguida
-de pai para filho (quem_tirou()); a linha que só mudou de lugar, ao
-commit que a moveu. A linha que o diff de BASE a REF dá como tirada e que
-chega a REF é a cópia de uma linha repetida, quando esses diffs tiram a
-outra cópia, e vai a quem a tirou, mesmo que um commit a tenha movido;
+que saiu, ao commit em cuja comparação com o pai a linha de BASE some
+do arquivo, seguida de pai para filho (quem_tirou()); a linha que só
+mudou de lugar, ao commit que a moveu. A linha que a comparação de BASE
+a REF dá como tirada e que chega a REF é a cópia de uma linha repetida,
+quando as comparações de commit a commit tiram a outra cópia, e vai a
+quem a tirou, mesmo que um commit a tenha movido;
 sem cópia tirada, vai a quem a moveu, ou, sem movimento, não saiu e não
 leva âncora. A que nenhum commit tirou nem levou a REF vai pelo git
 blame --reverse. A âncora vai para o ponto de REF onde o trecho estava.
@@ -235,11 +236,12 @@ def nomes_do_arquivo(repo, base, ref, arq, velho):
 
 
 def casar(atual, novo):
-    """{posição em atual -> posição em novo} das linhas que o diff casa, e o
-    conjunto das que só casam com uma cópia igual que entrou no mesmo
-    diff: o bloco que mudou de lugar, que o diff mostra como tirado e posto.
-    O par do bloco movido se faz pelo texto, na ordem, e uma linha repetida
-    (um \\item) que sai pode casar com outra cópia que entrou noutro ponto."""
+    """{posição em atual -> posição em novo} das linhas que a comparação
+    casa, e o conjunto das que só casam com uma cópia igual que entrou na
+    mesma comparação: o bloco que mudou de lugar, que ela mostra como
+    tirado e posto. O par do bloco movido se faz pelo texto, na ordem, e
+    uma linha repetida (um \\item) que sai pode casar com outra cópia que
+    entrou noutro ponto."""
     casa = {}
     for a, b, k in SequenceMatcher(None, atual, novo, autojunk=False).get_matching_blocks():
         casa.update((a + d, b + d) for d in range(k))
@@ -405,9 +407,9 @@ def ancorar(repo, base, ref, dir_, main="tcc.tex"):
             trechos = SequenceMatcher(None, antigas, linhas, autojunk=False).get_opcodes()
             tiradas = {i for op, i1, i2, _, _ in trechos if op in ("delete", "replace")
                        for i in range(i1, i2)}
-            # As cópias que os diffs de commit a commit tiram e que o de BASE
-            # a REF dá como ficadas, por texto, na ordem: cada uma vai a uma
-            # só cópia igual que ele dá como tirada e que chega a REF.
+            # As cópias que as comparações de commit a commit tiram e que a
+            # de BASE a REF dá como ficadas, por texto, na ordem: cada uma vai
+            # a uma só cópia igual que ela dá como tirada e que chega a REF.
             sobram = {}
             for j, q in sorted(tirou.items()):
                 if j not in tiradas:
@@ -419,12 +421,12 @@ def ancorar(repo, base, ref, dir_, main="tcc.tex"):
                 for i in range(i1, i2):
                     if not visivel(antigas[i]):
                         continue
-                    # A linha que o diff de BASE a REF dá como tirada e que
-                    # chega a REF só mudou de lugar: fica com o commit que
-                    # a moveu. A que chega a REF sem que nenhum commit a
-                    # movesse é a cópia de uma linha repetida, quando os
-                    # diffs de commit a commit tiram a outra cópia, e fica
-                    # com quem a tirou (sobram); sem cópia tirada, o diff
+                    # A linha que a comparação de BASE a REF dá como tirada
+                    # e que chega a REF só mudou de lugar: fica com o commit
+                    # que a moveu. A que chega a REF sem que nenhum commit a
+                    # movesse é a cópia de uma linha repetida, quando as
+                    # comparações de commit a commit tiram a outra cópia, e
+                    # fica com quem a tirou (sobram); sem cópia tirada, a
                     # de BASE a REF só a dá como tirada porque outras se
                     # moveram em volta, e ela fica sem âncora. A cópia tirada
                     # vem antes do movimento: a cópia que chega e que um
@@ -512,7 +514,7 @@ PREAMBULO = r"""
 \DeclareRobustCommand*\dif@pagina{\@bsphack\protected@write\@auxout{}{\string\difpagina
   {\noexpand\the\ReadonlyShipoutCounter}{\thepage}%
   {\expandafter\detokenize\expandafter{\@currentlabelname}}}\@esphack}
-% O começo e o fim da bibliografia, para o diff só das páginas alteradas
+% O começo e o fim da bibliografia, para o PDF só com as páginas alteradas
 % levar junto as referências a que as citações e o resumo levam.
 \providecommand*\difbiblio[1]{}
 \newcommand*\difbibmarca{\@bsphack\protected@write\@auxout{}{\string\difbiblio
@@ -553,8 +555,8 @@ PREAMBULO = r"""
 """
 
 
-def montar(diff_tex):
-    t = Path(diff_tex).read_text()
+def montar(tex):
+    t = Path(tex).read_text()
     t = t.replace("\\begin{document}", PREAMBULO + "\\begin{document}\n\\input{difresumo}\n", 1)
     # O primeiro \printbibliography fora de comentário: quando a linha dele
     # muda entre as versões, o latexdiff deixa a antiga num %DIFDELCMD.
@@ -562,7 +564,7 @@ def montar(diff_tex):
         if sem_comentario(t[t.rfind("\n", 0, m.start()) + 1:m.end()]).endswith(m.group(0)):
             t = t[:m.start()] + "\\difbibmarca" + m.group(0) + "\\difbibmarca" + t[m.end():]
             break
-    Path(diff_tex).write_text(t)
+    Path(tex).write_text(t)
 
 
 def esc(s):
@@ -638,7 +640,7 @@ def secoes(aux):
     figura e de tabela também o muda. Valem as entradas do sumário, que o
     .aux traz na mesma ordem das marcas: o capítulo, com número ou sem
     (a introdução até a v0.9), e a seção e a subseção numeradas, pelo
-    título, sem o número, que no diff conta também as seções apagadas e
+    título, sem o número, que no latexdiff conta também as seções apagadas e
     por isso não é o do texto; a subsubseção e o parágrafo ficam na
     subseção. Antes do primeiro capítulo,
     "pré-textuais"; da bibliografia (\\difbiblio) em diante, "referências";
@@ -839,7 +841,7 @@ def resumo(dir_, aux, job, base_nome, ref_nome):
         if chaves:
             partes.append("Referências: " + "; ".join(chaves))
             formas.add("referências")
-        # O commit sem trecho próprio no diff (refeito por um posterior, ou
+        # O commit sem trecho próprio no PDF (refeito por um posterior, ou
         # só rótulos ou fontes que o PDF não mostra) não leva a lugar nenhum.
         if partes:
             itens_dos_commits.append(f"\\item {esc(c['assunto'])}\\\\ " + ". ".join(partes) + ".")
@@ -873,7 +875,7 @@ def resumo(dir_, aux, job, base_nome, ref_nome):
                        if "saiu" in formas else []))
                    + "; o capítulo que o commit apagou ou esvaziou não entra na conta. "
                    if formas & {"entrou", "saiu"} else "")
-                + "Cada página leva ao trecho no diff"
+                + "Cada página leva ao trecho no PDF"
                 + (r", e cada fonte depois de \enquote{Referências:}, à entrada dela"
                    if "referências" in formas else "")
                 + r".\par}",
@@ -1118,7 +1120,7 @@ def metricas(tex):
 
 
 def paginas(dir_, aux, job, pdf, saida):
-    """O diff só com o resumo e as páginas que têm marca do latexdiff, em
+    """O PDF só com o resumo e as páginas que têm marca do latexdiff, em
     SAIDA.pdf, e SAIDA.json com as páginas, a impressa, o capítulo, a
     seção e a subseção de cada uma (secoes()), as medidas do texto de
     cada lugar e os títulos que saíram, do JOB.tex (metricas()), e o
@@ -1308,7 +1310,7 @@ def juntar(nomes):
 
 def tabela_por_lugar(dados):
     """As páginas alteradas por lugar, em LaTeX, na ordem do documento,
-    para o resumo do diff: um elemento por parágrafo de capítulo, por
+    para o resumo do PDF: um elemento por parágrafo de capítulo, por
     \\begin e \\end de lista e por item.
 
     Cada capítulo abre por um parágrafo com o nome em negrito e o resumo
@@ -1400,7 +1402,7 @@ def tabela_por_lugar(dados):
 def visao_geral(dados, titulo=markdown, medida=lambda s: s):
     """O total das medidas: as palavras, as fontes, as seções novas e o que
     saiu; em Markdown, para a release, ou, com titulo=esc e
-    medida=tex_medida, em LaTeX, para o resumo do diff, antes da tabela
+    medida=tex_medida, em LaTeX, para o resumo do PDF, antes da tabela
     por lugar."""
     soma = somar(dados["lugares"])
     novos = Counter(max(n for n, p in enumerate((m["capitulo"], m["secao"], m["subsecao"])) if p)
@@ -1435,7 +1437,7 @@ def versao(tag):
 
 
 def com_abertura(tag):
-    """Se a mensagem da tag abre por um parágrafo de abertura; o diff até
+    """Se a mensagem da tag abre por um parágrafo de abertura; o latexdiff até
     um commit sem tag não tem mensagem, e a resposta não importa."""
     try:
         return versao(tag) >= ABERTURA_DESDE
@@ -1451,7 +1453,7 @@ def corpo(saida, tag, base, repo):
     dele, da linha "# NNNN. Título" do arquivo, e leva ao arquivo na tag;
     os PDFs; e o total das páginas que mudaram desde a base, com as
     medidas do texto (visao_geral()). O detalhe por capítulo e seção fica
-    no resumo do diff (tabela_por_lugar()), onde cada página é um link."""
+    no resumo do PDF (tabela_por_lugar()), onde cada página é um link."""
     mensagem = git(".", "tag", "-l", "--format=%(contents:body)", tag)
     adrs = {}
     for caminho in git(".", "ls-tree", "--name-only", tag, "docs/adr/").split():
@@ -1474,18 +1476,18 @@ def corpo(saida, tag, base, repo):
     if Path(saida + ".json").exists():
         with open(saida + ".json") as f:
             dados = json.load(f)
-        # O JSON sem o "resumo" é de um diff de antes da tabela por lugar:
+        # O JSON sem o "resumo" é de um PDF de antes da tabela por lugar:
         # a release mandaria a um resumo que não tem a tabela.
         if not isinstance(dados, dict) or "lugares" not in dados or "resumo" not in dados:
-            sys.exit(f"{saida}.json é de um diff sem a tabela por lugar no resumo: "
+            sys.exit(f"{saida}.json é de um PDF sem a tabela por lugar no resumo: "
                      f"rode bin/gerar-versao.sh {tag}")
         linhas += [f"- [Só as páginas alteradas]({baixar}{latexdiff}-paginas.pdf), "
                    "com o resumo na frente", ""]
-        # O total numa linha só: o detalhe por lugar fica no resumo do diff.
+        # O total numa linha só: o detalhe por lugar fica no resumo do PDF.
         geral = visao_geral(dados)
         linhas += [f"**{paginas_alteradas_desde(dados, base)}**"
                    + (f" · {geral}" if geral else ""), ""]
-        linhas.append("O resumo que abre o diff diz onde: as páginas e as medidas por "
+        linhas.append("O resumo que abre o PDF do latexdiff diz onde: as páginas e as medidas por "
                       "capítulo e seção, com um link em cada número de página, e os "
                       "commits, com links para os trechos.")
     if notas:

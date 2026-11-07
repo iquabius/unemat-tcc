@@ -1,14 +1,15 @@
 #!/usr/bin/env bash
-# gerar-versao.sh — PDF do texto de um commit ou tag e PDF do diff desde a
-# versão anterior, compilados dos fontes commitados, sem tocar a árvore.
+# gerar-versao.sh — PDF do texto de um commit ou tag e PDF do latexdiff
+# desde a versão anterior, compilados dos fontes commitados, sem tocar a
+# árvore.
 #
 #   uso:  bin/gerar-versao.sh [--sem-latexdiff] REF [BASE]
 #         bin/gerar-versao.sh v0.9          # tcc-v0.9.pdf e latexdiff-v0.8..v0.9.pdf
-#         bin/gerar-versao.sh v0.9 v0.5     # diff de um intervalo maior
+#         bin/gerar-versao.sh v0.9 v0.5     # latexdiff de um intervalo maior
 #         bin/gerar-versao.sh HEAD          # tcc-<hash>.pdf e latexdiff-v0.9..<hash>.pdf
 #   BASE  padrão: a tag anterior a REF (git describe); sem tag anterior,
 #         só o PDF do texto.
-#   PDFs: pdf/versoes/tcc-<nome>.pdf, latexdiff-<base>..<nome>.pdf e o mesmo diff
+#   PDFs: pdf/versoes/tcc-<nome>.pdf, latexdiff-<base>..<nome>.pdf e o mesmo PDF
 #         só com as páginas alteradas, latexdiff-<base>..<nome>-paginas.pdf, em que
 #         <nome> é a tag, se REF for exatamente uma, ou o hash curto.
 #
@@ -16,8 +17,8 @@
 # compilada ali, no diretório do tcc.tex dela (latex/, ou a raiz nas versões
 # até a v0.9), com os auxiliares do latexmk em aux-*/. Os .tex dos capítulos
 # vêm do próprio commit, como foram exportados na época: o Emacs não entra.
-# O diff é o do bin/latexdiff-tcc.sh, entre os tcc.tex achatados das duas
-# versões, compilado na árvore de REF (refs.bib, figuras e classe de REF).
+# O .tex marcado sai do bin/latexdiff-tcc.sh, entre os tcc.tex achatados das
+# duas versões, e se compila na árvore de REF (refs.bib, figuras e classe de REF).
 # SOURCE_DATE_EPOCH é a data do commit de REF, que vai para os metadados do
 # PDF.
 #
@@ -48,9 +49,9 @@ CAMINHOS=(latex texto tcc.tex tex pos fig refs.bib)
 # existe, para "rrt"; sem ele, o minted para a compilação de 2020.
 CONSERTOS=(e45ecd1)
 # A capa e a folha de rosto mostram, no lugar do ano, o prefixo, a versão (ou
-# o intervalo, no diff), o nome do marco e a data dele (DD/MM/AAAA). O ano
-# entra só na versão aceita pela banca: as tags v1.x e seguintes ficam com o
-# \ano do tcc.tex.
+# o intervalo, no PDF do latexdiff), o nome do marco e a data dele (DD/MM/AAAA). O
+# ano entra só na versão aceita pela banca: as tags v1.x e seguintes ficam com
+# o \ano do tcc.tex.
 PREFIXO="U Boneque"
 
 nome() {  # a tag exata do commit, ou o hash curto
@@ -70,8 +71,9 @@ extrair() {  # extrai o commit $1 em $BUILD/<nome>/fonte, se ainda não estiver
   commit=$(git rev-parse "$1^{commit}")
   dir=$BUILD/$(nome "$1")/fonte
   mkdir -p "$BUILD"
-  # Com várias versões em paralelo, a base do diff de uma é a versão nova de
-  # outra: a trava impede que as duas extraiam na mesma pasta ao mesmo tempo.
+  # Com várias versões em paralelo, a base do latexdiff de uma é a versão
+  # nova de outra: a trava impede que as duas extraiam na mesma pasta ao
+  # mesmo tempo.
   exec 9>"$BUILD/.$(nome "$1").lock"
   flock 9
   if [ "$(cat "$dir/.commit" 2>/dev/null)" != "$commit" ]; then
@@ -147,18 +149,18 @@ BASE_NOME=$(nome "$base_ref")
 base=$(extrair "$base_ref")
 
 job=latexdiff-$BASE_NOME..$REF_NOME
-# O diff se monta numa cópia da árvore de REF, porque as âncoras do
+# O .tex marcado se monta numa cópia da árvore de REF, porque as âncoras do
 # anotar-latexdiff.py entram nos .tex dos capítulos.
 dir=$BUILD/$REF_NOME/$job
 rm -rf "$dir" && mkdir -p "$dir"
 (cd "$novo" && cp -r "${CAMINHOS[@]}" "$OLDPWD/$dir/" 2>/dev/null) || true
-dir_tex=$dir/$(dirname "$REF_MAIN")  # o diff se compila ao lado do tcc.tex
+dir_tex=$dir/$(dirname "$REF_MAIN")  # o $job.tex se compila ao lado do tcc.tex
 bin/anotar-latexdiff.py ancorar . "$base_ref" "$1" "$dir" "$REF_MAIN"
 bin/latexdiff-tcc.sh "$base/$(principal "$base_ref")" "$dir/$REF_MAIN" \
   >"$dir_tex/$job.tex" 2>"$dir/latexdiff.log" ||
   { echo "latexdiff falhou: $dir/latexdiff.log" >&2; exit 1; }
 bin/anotar-latexdiff.py montar "$dir_tex/$job.tex"
-# A citação apagada continua no diff, riscada, mas a chave pode ter saído do
+# A citação apagada continua no PDF, riscada, mas a chave pode ter saído do
 # refs.bib de REF: o refs.bib de BASE entra como segundo arquivo, e o biber
 # fica com a primeira entrada de cada chave repetida.
 cp "$base/$(bib "$base_ref")" "$dir_tex/refs-$BASE_NOME.bib"
@@ -178,5 +180,5 @@ compilar "$dir_tex" "$job.tex" aux "$pre"
 cp "$dir_tex/aux/$job.pdf" "$SAIDA/$job.pdf"
 echo "latexdiff: $SAIDA/$job.pdf"
 # Um terceiro PDF, só com o resumo e as páginas com marca do latexdiff, para
-# ler o que mudou sem rolar o diff inteiro; os links do resumo continuam.
+# ler o que mudou sem rolar o PDF inteiro; os links do resumo continuam.
 bin/anotar-latexdiff.py paginas "$dir_tex" aux "$job" "$SAIDA/$job.pdf" "$SAIDA/$job-paginas"

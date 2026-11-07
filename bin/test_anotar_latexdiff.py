@@ -3,7 +3,7 @@
 Live: no host, direto; no distrobox, pelo distrobox-host-exec. Sem o TeX
 Live no host, os testes são pulados.
 
-O caso vem do diff v0.9..v0.10 de 2026-10-25: com o título de seção
+O caso vem do latexdiff v0.9..v0.10 de 2026-10-25: com o título de seção
 alterado, o hyperref e o titlesec da classe, a compilação parava em "TeX
 capacity exceeded", porque o \\pdfstringdef do hyperref expandia a gravação
 da página de cada marca (\\dif@pagina) ao fazer do título o marcador do
@@ -75,19 +75,19 @@ class TituloAlterado(unittest.TestCase):
         for lado, texto in zip(("velho", "novo"), TITULOS):
             (cls.dir / lado).mkdir()
             (cls.dir / lado / "tcc.tex").write_text(texto, encoding="utf-8")
-        diff = subprocess.run(
+        latexdiff = subprocess.run(
             HOST + [str(LATEXDIFF), str(cls.dir / "velho/tcc.tex"),
                     str(cls.dir / "novo/tcc.tex")],
             capture_output=True, text=True)
-        if diff.returncode != 0:
-            raise RuntimeError(f"{LATEXDIFF.name} saiu com {diff.returncode}:\n{diff.stderr}")
-        cls.tex = cls.dir / "diff.tex"
-        cls.tex.write_text(diff.stdout, encoding="utf-8")
+        if latexdiff.returncode != 0:
+            raise RuntimeError(f"{LATEXDIFF.name} saiu com {latexdiff.returncode}:\n{latexdiff.stderr}")
+        cls.tex = cls.dir / "latexdiff.tex"
+        cls.tex.write_text(latexdiff.stdout, encoding="utf-8")
         (cls.dir / "difresumo.tex").write_text("", encoding="utf-8")
         subprocess.run([str(ANOTAR), "montar", str(cls.tex)], check=True)
         pdf = subprocess.run(
             HOST + ["sh", "-c", 'cd "$1" && exec pdflatex -interaction=nonstopmode '
-                    '-halt-on-error diff.tex', "sh", str(cls.dir)],
+                    '-halt-on-error latexdiff.tex', "sh", str(cls.dir)],
             capture_output=True, text=True)
         cls.pdflatex = pdf.returncode
         cls.erros = [linha for linha in pdf.stdout.splitlines() if linha.startswith("!")]
@@ -96,36 +96,36 @@ class TituloAlterado(unittest.TestCase):
         titulos = re.findall(r"\\(?:sub)?section\{.*\\DIF.*\}", self.tex.read_text())
         self.assertGreaterEqual(len(titulos), 2, titulos)
 
-    def test_diff_compila_e_grava_a_pagina_das_marcas(self):
+    def test_compila_e_grava_a_pagina_das_marcas(self):
         self.assertEqual(self.pdflatex, 0, self.erros)
-        aux = (self.dir / "diff.aux").read_text(encoding="utf-8", errors="replace")
+        aux = (self.dir / "latexdiff.aux").read_text(encoding="utf-8", errors="replace")
         self.assertIn("\\difpagina", aux)
 
     def test_destino_em_cada_página_pela_posição(self):
         self.assertEqual(self.pdflatex, 0, self.erros)
-        destinos = subprocess.run(HOST + ["pdfinfo", "-dests", str(self.dir / "diff.pdf")],
+        destinos = subprocess.run(HOST + ["pdfinfo", "-dests", str(self.dir / "latexdiff.pdf")],
                                   capture_output=True, text=True, check=True).stdout
         self.assertEqual(sorted(re.findall(r'"(difpag\.\w+)"', destinos)),
                          ["difpag.1", "difpag.2"])
 
     def test_marcador_do_pdf_leva_o_titulo_como_ficou(self):
         self.assertEqual(self.pdflatex, 0, self.erros)
-        out = (self.dir / "diff.out").read_text(encoding="latin-1")
+        out = (self.dir / "latexdiff.out").read_text(encoding="latin-1")
         self.assertEqual(marcadores(out), [
             "Programação", "Linguagens de programação",
             "Paradigmas e modelos de programação", "Trabalhos relacionados"])
 
 
 class MarcaDaBibliografia(unittest.TestCase):
-    """No diff v0.9..v0.10, a linha do \\printbibliography mudou, o latexdiff
-    deixou a antiga num %DIFDELCMD, e a marca da bibliografia caiu nela: o
-    .aux ficou sem \\difbiblio, e o PDF das páginas alteradas, sem as
-    referências."""
+    """No latexdiff v0.9..v0.10, a linha do \\printbibliography mudou, o
+    latexdiff deixou a antiga num %DIFDELCMD, e a marca da bibliografia caiu
+    nela: o .aux ficou sem \\difbiblio, e o PDF das páginas alteradas, sem
+    as referências."""
 
     def test_marca_o_printbibliography_fora_de_comentario(self):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
-        tex = Path(tmp.name) / "diff.tex"
+        tex = Path(tmp.name) / "latexdiff.tex"
         tex.write_text("\\begin{document}\n"
                        "%DIFDELCMD < \\printbibliography[title=\\refname]\n"
                        "\\DIFaddbegin \\printbibliography[title=REFERÊNCIAS]\n"
@@ -360,9 +360,9 @@ class QuemTirou(unittest.TestCase):
                                                                "b.tex", "b.tex"))
         self.assertEqual(tirou, {0: troca, 3: fim})
 
-    def test_nome_de_base_pela_renomeação_que_o_diff_não_vê(self):
-        # O capítulo muda de pasta e depois é quase todo reescrito: o git
-        # diff -M de BASE a REF não vê a renomeação, e o nome de BASE vem do
+    def test_nome_de_base_pela_renomeação_que_o_git_diff_não_vê(self):
+        # O capítulo muda de pasta e depois é quase todo reescrito: o
+        # git diff -M de BASE a REF não vê a renomeação, e o nome de BASE vem do
         # git log --follow.
         self.novo_ramo()
         (self.repo / "texto").mkdir()
@@ -402,8 +402,9 @@ class QuemTirou(unittest.TestCase):
 
 class CopiaRepetida(unittest.TestCase):
     """Na v0.12, a introdução da v0.11 tinha duas cópias de uma citação, e
-    o commit que tirou uma delas não ganhava o lado do que saiu: o diff da
-    v0.11 à v0.12 dá como tirada a outra cópia, que chega à v0.12."""
+    o commit que tirou uma delas não ganhava o lado do que saiu: a
+    comparação da v0.11 à v0.12 dá como tirada a outra cópia, que chega à
+    v0.12."""
 
     def ancoras(self, versoes):
         """Os shas das versões, commitadas em tags v0, v1..., e os pares
@@ -438,8 +439,8 @@ class CopiaRepetida(unittest.TestCase):
         return shas, [(a["tipo"], a["commit"]) for a in ancoras]
 
     def test_cópia_que_chega_fica_com_quem_tirou_a_outra(self):
-        # c1 tira o primeiro X; c2 tira o B e o C. De v0 a v2, o diff casa
-        # o primeiro X com o que ficou e dá o segundo como tirado.
+        # c1 tira o primeiro X; c2 tira o B e o C. De v0 a v2, a comparação
+        # casa o primeiro X com o que ficou e dá o segundo como tirado.
         shas, ancoras = self.ancoras([["A.", "X.", "B.", "C.", "X.", "D."],
                                       ["A.", "B.", "C.", "X.", "D."],
                                       ["A.", "X.", "D."]])
@@ -466,7 +467,7 @@ class CopiaRepetida(unittest.TestCase):
 
 
 class AncoraForaDaFigura(unittest.TestCase):
-    """No diff v0.10..v0.11 de 2026-10-26, o ancorar pôs \\difancora nas
+    """No latexdiff v0.10..v0.11 de 2026-10-26, o ancorar pôs \\difancora nas
     opções do \\begin{tikzpicture}[...] e antes do \\node, nas linhas
     mudadas da figura da cadeia, e o pdflatex parou em "Undefined control
     sequence" no \\dif@href: o latexdiff deixa o ambiente fora da marcação
@@ -558,7 +559,7 @@ spec = importlib.util.spec_from_file_location("anotar_latexdiff", ANOTAR)
 anotar = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(anotar)
 
-# Trechos adaptados do .aux do diff v0.9..v0.10 de 2026-10-25, na ordem
+# Trechos adaptados do .aux do latexdiff v0.9..v0.10 de 2026-10-25, na ordem
 # em que vieram, com títulos encurtados e o \difbiblio que a marca da
 # bibliografia grava. O corpo da release publicada listava, como seção,
 # a legenda da Figura 1 e a da tabela do apêndice, e não listava as
@@ -639,9 +640,9 @@ class SecoesDoAux(unittest.TestCase):
         # A capa e a folha de rosto imprimem as duas 1: a conta das páginas
         # do resumo vem do \difresumo, e não da primeira página impressa.
         with tempfile.TemporaryDirectory() as d:
-            (Path(d) / "diff.tex").write_text("\\begin{document}\n\\end{document}\n")
-            self.assertEqual(anotar.medidas(d, AUX + "\\difresumo{3}\n", "diff")["resumo"], 3)
-            self.assertEqual(anotar.medidas(d, AUX, "diff")["resumo"], 0)
+            (Path(d) / "latexdiff.tex").write_text("\\begin{document}\n\\end{document}\n")
+            self.assertEqual(anotar.medidas(d, AUX + "\\difresumo{3}\n", "latexdiff")["resumo"], 3)
+            self.assertEqual(anotar.medidas(d, AUX, "latexdiff")["resumo"], 0)
 
     def test_titulo_em_texto(self):
         self.assertEqual(anotar.texto_simples(
@@ -710,11 +711,11 @@ class CorpoDaRelease(unittest.TestCase):
                       "(https://github.com/dono/repo/blob/v0.10/docs/adr/0022-corte.md)", corpo)
         self.assertIn("(https://github.com/dono/repo/releases/download/v0.10/"
                       "latexdiff-v0.9.v0.10-paginas.pdf)", corpo)
-        # Só o total: o detalhe por lugar fica no resumo do diff.
+        # Só o total: o detalhe por lugar fica no resumo do PDF.
         self.assertIn("pdf), com o resumo na frente\n\n"
                       "**2 páginas alteradas desde a v0.9** · "
                       "+20 −5 palavras · +1 fonte · saiu: Resultados (capítulo)\n\n"
-                      "O resumo que abre o diff diz onde", corpo)
+                      "O resumo que abre o PDF do latexdiff diz onde", corpo)
         self.assertNotIn("Introdução", corpo)
         self.assertNotIn("Só marcação", corpo)
 
@@ -858,10 +859,10 @@ class TabelaPorLugar(unittest.TestCase):
             r"\hyperlink{difpag.2}{1}–\hyperlink{difpag.3}{2}\par"])
 
 
-class ResumoDoDiff(unittest.TestCase):
-    """O difresumo.tex de um diff com três commits: um que leva texto da
+class ResumoDoLatexdiff(unittest.TestCase):
+    """O difresumo.tex de um latexdiff com três commits: um que leva texto da
     introdução ao delineamento, um que só põe texto e um sem trecho
-    próprio no diff."""
+    próprio no PDF."""
 
     AUX = textwrap.dedent(r"""
         \@writefile{toc}{\contentsline {chapter}{Introdução}{9}{chapter*.5}}
@@ -898,12 +899,12 @@ class ResumoDoDiff(unittest.TestCase):
         d = Path(tmp.name)
         (d / "aux").mkdir()
         (d / "difancoras.json").write_text(json.dumps(ancoras or self.ANCORAS))
-        (d / "diff.tex").write_text(self.TEX)
+        (d / "latexdiff.tex").write_text(self.TEX)
         if com_aux:
-            (d / "aux" / "diff.aux").write_text(aux or self.AUX)
-            (d / "aux" / "diff.bbl").write_text(r"\entry{novo2020}{book}{}"
-                                                r"\entry{outro2015}{book}{}")
-        anotar.resumo(str(d), "aux", "diff", "v0.11", "v0.12")
+            (d / "aux" / "latexdiff.aux").write_text(aux or self.AUX)
+            (d / "aux" / "latexdiff.bbl").write_text(r"\entry{novo2020}{book}{}"
+                                                     r"\entry{outro2015}{book}{}")
+        anotar.resumo(str(d), "aux", "latexdiff", "v0.11", "v0.12")
         return (d / "difresumo.tex").read_text()
 
     def test_mensagem_da_tag_como_na_release(self):
@@ -1084,10 +1085,10 @@ def lugar(cap, sec="", sub=""):
             "fontes_sairam": [], "floats": {}}
 
 
-# Um diff do latexdiff reduzido, com o que a v0.10 tem: título só com
+# Uma saída do latexdiff reduzida, com o que a v0.10 tem: título só com
 # maiúscula trocada, seção nova, seção apagada que é a mesma renomeada,
 # capítulo que saiu, citações, parágrafos (\P), figura nova, código.
-DIFF = r"""
+MARCADO = r"""
 \documentclass{report}
 \begin{document}
 \DIFdelbegin %DIFDELCMD < \chapter*{Introdução}%%%
@@ -1121,7 +1122,7 @@ Texto antigo de seis palavras aqui.
 
 class Metricas(unittest.TestCase):
     def setUp(self):
-        self.lugares, self.sairam = anotar.metricas(DIFF)
+        self.lugares, self.sairam = anotar.metricas(MARCADO)
 
     def test_palavras_paragrafos_e_citacoes(self):
         m = self.lugares[("Introdução", "", "")]

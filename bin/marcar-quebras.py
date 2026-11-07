@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""marcar-quebras.py — põe um pilcrow (¶) na cor das mudanças onde o diff do
+"""marcar-quebras.py — põe um pilcrow (¶) na cor das mudanças onde o
 latexdiff inseriu ou removeu uma quebra de parágrafo.
 
-    latexdiff ... | bin/marcar-quebras.py PICTUREENV >diff.tex
+    latexdiff ... | bin/marcar-quebras.py PICTUREENV >latexdiff.tex
 
 O latexdiff troca a primeira linha em branco de cada bloco pelo token
-\\PAR, que entra no diff como comando, e o tira no fim (latexdiff 1.4.0,
+\\PAR, que entra na comparação como comando, e o tira no fim (latexdiff 1.4.0,
 sub postprocess, "remove all \\PAR tokens"): o \\PAR apagado sai comentado,
 "%DIFDELCMD < " seguido de uma linha em branco e de "%DIFDELCMD < %%%",
 dentro do bloco \\DIFdelbegin...\\DIFdelend; o inserido sai como linha em
@@ -40,7 +40,7 @@ do latexdiff marca a quebra, porque o \\PAR nunca entra em \\DIFadd nem em
 dois comandos (testado em 2026-10-08). Uma palavra invisível no fim de
 cada parágrafo dos .tex de entrada usaria só o comportamento documentado
 do latexdiff, mas pediria uma cópia das duas árvores de .tex antes de cada
-diff, porque o --flatten lê os \\input do disco. Fundir no PDF os
+latexdiff, porque o --flatten lê os \\input do disco. Fundir no PDF os
 parágrafos cuja quebra saiu, com o ¶ no meio, mostraria a paginação nova,
 mas deixaria o parágrafo apagado dentro do novo, assimétrico com a quebra
 inserida, que já sai pela paginação nova. O custo: o filtro depende da forma
@@ -63,7 +63,7 @@ def ambientes_literais(picturenv):
 
 
 def marcar(linhas, ambientes):
-    """Gera as linhas do diff com os marcadores de quebra de parágrafo; a
+    """Gera as linhas do .tex com os marcadores de quebra de parágrafo; a
     regex ambientes é a de ambientes_literais()."""
     corpo = False
     aberto = None  # "add" ou "del": o bloco em que a linha anterior terminou
@@ -87,7 +87,7 @@ def marcar(linhas, ambientes):
 
 def main():
     if len(sys.argv) != 2:
-        sys.exit("uso: marcar-quebras.py PICTUREENV <diff.tex >saida.tex")
+        sys.exit("uso: marcar-quebras.py PICTUREENV <latexdiff.tex >saida.tex")
     sys.stdout.writelines(marcar(sys.stdin, ambientes_literais(sys.argv[1])))
 
 

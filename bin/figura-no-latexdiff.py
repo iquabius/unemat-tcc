@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""figura-no-latexdiff.py — mostra no diff do latexdiff a figura TikZ que mudou.
+"""figura-no-latexdiff.py — mostra no PDF do latexdiff a figura TikZ que mudou.
 
-    latexdiff ... | bin/figura-no-latexdiff.py PICTUREENV DIR... >diff.tex
+    latexdiff ... | bin/figura-no-latexdiff.py PICTUREENV DIR... >latexdiff.tex
 
 O latexdiff deixa o tikzpicture fora da marcação (o PICTUREENV do
 bin/latexdiff-tcc.sh): marcando dentro do nó, parava o pdflatex ("A node
@@ -13,8 +13,8 @@ igual a uma figura que não mudou.
 
 O filtro tira a velha do comentário e mostra as duas, uma depois da outra,
 cada uma inteira: a velha numa moldura vermelha tracejada, "antes", e a
-nova numa moldura azul, "depois", as cores do \\DIFdel e do \\DIFadd. Um
-diff palavra a palavra entre as duas pinta as palavras apagadas na velha
+nova numa moldura azul, "depois", as cores do \\DIFdel e do \\DIFadd. A
+comparação palavra a palavra entre as duas pinta as palavras apagadas na velha
 (\\DIFdelfig, vermelho escuro) e as acrescentadas na nova (\\DIFaddfig,
 azul), só na cor: o \\sout e o \\uwave do ulem não se testaram dentro dos
 nós. O vermelho é mais escuro que o do \\DIFdel, que se perderia nos fundos
@@ -42,25 +42,25 @@ apagada e nova. A figura dentro de um comentário, de um código em linha
 ambientes_literais() do bin/marcar-quebras.py menos o tikzpicture: o
 minted, o verbatim, o lstlisting) é texto e fica como está.
 
-Antes de soltar, o filtro compila no pdflatex o diff inteiro, como sai,
+Antes de soltar, o filtro compila no pdflatex o .tex inteiro, como sai,
 com os DIR no TEXINPUTS (compilador()); por isso ele é o último do pipe do
 bin/latexdiff-tcc.sh. A velha volta com o preâmbulo da versão nova, e o
 que mudou nele (um estilo, um comando, uma cor que saiu, a aridade de um
 comando) pode deixá-la sem compilar; a palavra pintada num argumento que
 não é texto também, e a figura no contexto dela (no argumento de um
-\\textbf, depois de um \\newlength que saiu dela). Se o diff com as
-figuras não compila e o diff sem elas compila, o filtro compila cada
+\\textbf, depois de um \\newlength que saiu dela). Se o .tex com as
+figuras não compila e o .tex sem elas compila, o filtro compila cada
 versão de cada figura num documento só com ela (a velha pintada, a velha
 sem pintura, a nova pintada, a velha sem par): a velha que não compila
 fica no comentário, e a nova sai como "figura alterada"; a nova pintada
 que não compila sai sem pintura; cada recusa vira uma linha no stderr.
-Depois, o diff inteiro com o que passou; se ainda falha, o diff sai como
-sem o filtro. O diff que não compila nem sem as figuras, como o texto não
+Depois, o .tex inteiro com o que passou; se ainda falha, o .tex sai como
+sem o filtro. O .tex que não compila nem sem as figuras, como o texto não
 aprovado no meio de uma edição, sai com elas, porque o erro é de outro lugar; sem
-o pdflatex, nada se confere, e o diff sai sem as figuras. A
-compilação do diff do TCC leva uns 4,3 s (2026-10-29), uma vez a cada
-diff com figura mudada; quando ela falha, mais uma do diff sem as
-figuras, uma de uns 2,4 s por versão e outra do diff inteiro.
+o pdflatex, nada se confere, e o .tex sai sem as figuras. A
+compilação do latexdiff do TCC leva uns 4,3 s (2026-10-29), uma vez a
+cada .tex com figura mudada; quando ela falha, mais uma do .tex sem as
+figuras, uma de uns 2,4 s por versão e outra do .tex inteiro.
 
 Só se pinta palavra do texto de um nó: dentro de um grupo {...} que não
 está em [...] nem (...) e que não vem depois de = nem de "in" (as opções,
@@ -75,7 +75,7 @@ se pinta, nem o ponto e vírgula, a medida (2.9cm), a palavra colada num
 comando (\\enspace·, o \\'a) ou num # e o argumento sem letra nenhuma (o
 ângulo do \\rotatebox{30}). A moldura e o rótulo vêm do estilo DIFaddfigura
 ou DIFdelfigura, posto nas opções do tikzpicture e definido no preâmbulo,
-com o \\RequirePackage{tikz}, só quando o diff tem figura marcada.
+com o \\RequirePackage{tikz}, só quando o .tex tem figura marcada.
 
 O custo: o filtro lê o rastro do latexdiff 1.4.0 (os comentários
 %DIFDELCMD < e as marcas de bloco). Se o rastro mudar, a figura deixa de
@@ -87,7 +87,7 @@ altura das duas, e a figura de mais de meia página sai sozinha numa
 página, ou com "Float too large". A palavra pintada num argumento de
 comando do documento que não é texto, mas não para o pdflatex (a chave de
 um \\cite dentro de um comando próprio, o argumento de um \\detokenize),
-sai errada no diff. O \\label da legenda, fora do tikzpicture, não
+sai errada no PDF. O \\label da legenda, fora do tikzpicture, não
 identifica a figura no pareamento. O código em linha com mais de três
 níveis de chaves não conta como literal. A figura sem \\label em comum
 que troca quase todo o texto fica sem par, apagada e nova: a de uma só
@@ -97,7 +97,7 @@ havia nenhum, a que passa o texto para o argumento de um comando que não
 não a do fundo: o texto escuro num fundo escuro sai em azul ou
 vermelho escuro, um pouco pior que no vermelho do \\DIFdel, e o claro
 num fundo claro, no tom claro, e os dois se leem mal como já se liam
-sem o diff. O \\DIFfigcor não lê a cor de texto que o
+sem o latexdiff. O \\DIFfigcor não lê a cor de texto que o
 pacote color definiu antes de o xcolor carregar ("Undefined color
 model"), e a figura que a usa sai sem pintura.
 """
@@ -143,15 +143,17 @@ NOVA = re.compile(
 # O \begin{document} no começo da linha, como o procura o awk das siglas
 # do bin/latexdiff-tcc.sh, e não num comentário do preâmbulo.
 DOCUMENTO = re.compile(r"(?m)^\\begin\{document\}")
-# Segundos de cada compilação de teste: a do diff do TCC leva uns 4,3 s, e
-# o limite só segura o pdflatex que trava, sem prender o latexdiff ao vivo.
+# Segundos de cada compilação de teste: a do latexdiff do TCC leva uns
+# 4,3 s, e o limite só segura o pdflatex que trava, sem prender o latexdiff
+# ao vivo.
 LIMITE = 60
 # O \label, que identifica a figura no pareamento.
 ROTULO = re.compile(r"\\label\{([^}]*)\}")
 # Os caminhos do \graphicspath, que só resolvem no diretório certo.
 CAMINHOS = re.compile(r"\\graphicspath\{((?:\{[^}]*\})*)\}")
-# A definição de \difancora que o bin/anotar-latexdiff.py montar põe no diff das
-# versões depois deste filtro: a compilação de teste precisa dela antes.
+# A definição de \difancora que o bin/anotar-latexdiff.py montar põe no
+# latexdiff entre marcos depois deste filtro: a compilação de teste precisa
+# dela antes.
 DIFANCORA = "\\providecommand{\\difancora}[1]{}\n"
 # Um grupo {...} numa linha, com até três níveis de chaves, os de uma
 # figura no código em linha (\begin{tikzpicture}, o texto do nó).
@@ -355,7 +357,7 @@ def texto(toks, comandos=TEXTO):
 
 def faixas(a, b):
     """As faixas de tokens que mudaram de a para b, em (ia, fa, ib, fb), pelo
-    diff só dos tokens de código: o espaço e o comentário não casam nem
+    comparação só dos tokens de código: o espaço e o comentário não casam nem
     contam como mudança, só o que codigo() diz que se imprime."""
     ca, cb = codigo(a), codigo(b)
     sm = difflib.SequenceMatcher(None, [v for _, _, v in ca],
@@ -655,9 +657,10 @@ def compilador(diretorios):
     latex/src_code.sty chama o latexminted: sem ele, o preâmbulo do TCC
     para ("Missing definition for highlighting style"), e nenhuma
     compilação de teste passava. Ele roda no primeiro diretório em que os caminhos
-    do \\graphicspath do documento existem: o latex/ do repositório no diff
-    ao vivo, cujo NOVO.tex fica em pdf/ao-vivo/novo/latex/, sem o ../texto/
-    das imagens; o do NOVO.tex no diff das versões, uma cópia da árvore."""
+    do \\graphicspath do documento existem: o latex/ do repositório no
+    latexdiff ao vivo, cujo NOVO.tex fica em pdf/ao-vivo/novo/latex/, sem o
+    ../texto/ das imagens; o do NOVO.tex no latexdiff entre marcos, uma
+    cópia da árvore."""
     site = site_do_venv(Path(__file__).parent)
     pythonpath = ":".join(filter(None, [site, os.environ.get("PYTHONPATH")]))
 
@@ -691,27 +694,27 @@ def compilador(diretorios):
     return compila
 
 
-def figuras(diff, picturenv, compila):
-    """O diff com as figuras TikZ alteradas, novas e apagadas à mostra, e as
+def figuras(tex, picturenv, compila):
+    """O .tex com as figuras TikZ alteradas, novas e apagadas à mostra, e as
     definições delas no preâmbulo, se houver alguma; picturenv é a regex do
     PICTUREENV, e compila é a de compilador()."""
-    inicio = DOCUMENTO.search(diff)
+    inicio = DOCUMENTO.search(tex)
     if not inicio:
-        return diff
+        return tex
     k = inicio.start()
     literal = ambientes_literais(picturenv)
-    comandos = TEXTO | {a or b for a, b in DEFINIDO.findall(diff)}
-    corpo = diff[k:]
+    comandos = TEXTO | {a or b for a, b in DEFINIDO.findall(tex)}
+    corpo = tex[k:]
 
-    def documento(novo):  # o diff com as figuras, como sai
-        return diff[:k] + PREAMBULO + novo
+    def documento(novo):  # o .tex com as figuras, como sai
+        return tex[:k] + PREAMBULO + novo
 
     def testavel(texto):  # o documento com a \difancora definida
         i = DOCUMENTO.search(texto).start()
         return texto[:i] + DIFANCORA + texto[i:]
 
     def sozinha(figura):  # o documento só com a figura
-        return testavel(diff[:k] + PREAMBULO + "\\begin{document}\n"
+        return testavel(tex[:k] + PREAMBULO + "\\begin{document}\n"
                         + figura + "\n\\end{document}\n")
 
     # Um \DIFaddbegin escrito à mão num comentário, num \verb ou numa
@@ -734,20 +737,20 @@ def figuras(diff, picturenv, compila):
 
         return BLOCO.sub(troca, corpo)
 
-    # Primeiro, o diff inteiro com todas as figuras pintadas e à mostra. Se
-    # não compila e o diff sem elas compila, cada versão de cada figura
-    # sozinha, e o diff inteiro com o que passou, de novo: a figura no
+    # Primeiro, o .tex inteiro com todas as figuras pintadas e à mostra. Se
+    # não compila e o .tex sem elas compila, cada versão de cada figura
+    # sozinha, e o .tex inteiro com o que passou, de novo: a figura no
     # contexto (num \textbf, depois de um \newlength que saiu dela) quebra
-    # onde ela sozinha passa. O diff que não compila nem sem as figuras (o
+    # onde ela sozinha passa. O .tex que não compila nem sem as figuras (o
     # texto não aprovado no meio de uma edição) sai com elas, sem mais
     # compilações.
     novo = passada(lambda figura: True)
     if novo == corpo:
-        return diff
+        return tex
     compilou = compila(testavel(documento(novo)))
     if compilou is None:  # sem o pdflatex, nada se confere: sai sem as figuras
-        return diff
-    if compilou or not compila(testavel(diff)):
+        return tex
+    if compilou or not compila(testavel(tex)):
         return documento(novo)
     candidatas = []
 
@@ -767,23 +770,23 @@ def figuras(diff, picturenv, compila):
     novo = passada(lambda figura: figura in aprovadas)
     if novo != corpo and compila(testavel(documento(novo))):
         return documento(novo)
-    print("figura-no-latexdiff.py: o diff não compila com as figuras; sai sem "
+    print("figura-no-latexdiff.py: o .tex não compila com as figuras; sai sem "
           "elas", file=sys.stderr)
-    return diff
+    return tex
 
 
 def main():
     if len(sys.argv) < 2:
-        sys.exit("uso: figura-no-latexdiff.py PICTUREENV DIR... <diff.tex >saida.tex")
+        sys.exit("uso: figura-no-latexdiff.py PICTUREENV DIR... <latexdiff.tex >saida.tex")
     # Em bytes, com os que não são UTF-8 devolvidos como vieram: a leitura
     # nunca falha.
-    diff = sys.stdin.buffer.read().decode("utf-8", "surrogateescape")
+    tex = sys.stdin.buffer.read().decode("utf-8", "surrogateescape")
     try:
-        saida = figuras(diff, sys.argv[1], compilador(sys.argv[2:]))
-    except Exception as erro:  # o filtro com defeito não derruba o diff
-        print("figura-no-latexdiff.py: %r; o diff sai sem as figuras" % erro,
+        saida = figuras(tex, sys.argv[1], compilador(sys.argv[2:]))
+    except Exception as erro:  # o filtro com defeito não derruba o latexdiff
+        print("figura-no-latexdiff.py: %r; o .tex sai sem as figuras" % erro,
               file=sys.stderr)
-        saida = diff
+        saida = tex
     sys.stdout.buffer.write(saida.encode("utf-8", "surrogateescape"))
 
 
