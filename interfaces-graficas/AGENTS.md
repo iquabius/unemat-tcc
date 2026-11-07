@@ -463,9 +463,10 @@ Todo o código de `interfaces-graficas/`, menos o que a lista de exclusões
 abaixo deixa de fora, passa pelo Prettier 3.9.10, fixado em
 `interfaces-graficas/package.json`, com 80 colunas
 (`interfaces-graficas/.editorconfig`) e o resto no padrão dele (tcc-6wha,
-2026-10-12). Duas razões: a contagem de linhas da concisão e o diff da
-segunda rodada (ADRs 0017 e 0029) não podem depender de como o código foi
-quebrado à mão, e 80 colunas cabem numa coluna do PDF em 8 pt.
+2026-10-12). Duas razões: a contagem de linhas da concisão e a saída do
+`git diff` da segunda rodada (ADRs 0017 e 0029) não podem depender de
+como o código foi quebrado à mão, e 80 colunas cabem numa coluna do
+PDF em 8 pt.
 
 - O Prettier formata TS, TSX, HTML, CSS e JSON. O HTML do Web Component,
   num *template literal*, leva o comentário `/* HTML */` antes da crase, a

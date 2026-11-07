@@ -298,10 +298,10 @@ não juntado é provisório, e a história dele se condensa antes do merge
    `bin/testes-da-revisao.py` (a linha `teste:` do `.config/revisao`),
    que confere as mensagens da série (`bin/conferir-commit.py --serie`:
    as regras mecânicas e os shas, caminhos, tarefas e ADRs citados) e
-   escolhe pelo diff do ramo a `unittest` da pasta mudada, o teste de
-   conformidade e as capturas das interfaces mudadas, a especificação e
-   a formatação, e dá à worktree o `npm ci` que falta; se ele falha, a
-   ponta fica sem marca.
+   escolhe, pelos arquivos que o ramo muda, a `unittest` da pasta
+   mudada, o teste de conformidade e as capturas das interfaces mudadas, a
+   especificação e a formatação, e dá à worktree o `npm ci` que falta;
+   se ele falha, a ponta fica sem marca.
    Achado que o autor decide deixar de pé, ou teste que não dá para
    rodar: `git revisao excecao -m "<motivo do autor>"`, que só o autor
    decide. Nenhum commit `fixup!` chega ao ramo principal, e o que já está
@@ -405,8 +405,9 @@ próprio (no texto, uma mudança lógica é uma decisão do autor ou um
 grupo do mesmo elo, e a carona vai num commit próprio); nada que um commit seguinte corrija (o que corrige um commit do
 ramo entra nele: `--amend` no último, `--fixup` nos outros, que o passo
 5 de "Código: ramo, revisão, merge" condensa); a mensagem diz o
-problema, o porquê e como foi conferida, sem descrever o diff; nenhum
-banner de IA no assunto nem no corpo, só o trailer `Co-Authored-By`.
+problema, o porquê e como foi conferida, sem descrever a mudança;
+nenhum banner de IA no assunto nem no corpo, só o trailer
+`Co-Authored-By`.
 Antes de mostrar a mensagem, confere cada fato dela pelo comando que o
 prova, com a saída na mão e sem subagente (skill `checagem-de-fatos`,
 cartucho `cartuchos-de-fatos/mensagem-de-commit.md` da
@@ -426,12 +427,12 @@ O commit feito direto no ramo principal (o texto, as tarefas) não passa pela
 revisão de um ramo, e a conferência do agente que escreveu a mensagem é
 cega para o erro que ele mesmo trouxe, como o nome de autor copiado de
 uma tarefa (2026-10-26). Antes dele, um subagente read-only, sem o
-contexto da sessão, confere a mensagem proposta contra o diff
-preparado (cartucho `cartuchos-de-fatos/mensagem-de-commit.md` da
+contexto da sessão, confere a mensagem proposta contra a mudança
+preparada (cartucho `cartuchos-de-fatos/mensagem-de-commit.md` da
 `mensagem-de-commit`, momento 1b, com a
 instrução de subagente dele) e devolve os achados, que o agente conserta
 antes de mostrar a mensagem; no commit do texto, a mensagem vai ao autor
-junto do diff, no mesmo aprovo.
+junto do `git diff`, no mesmo aprovo.
 
 Esse é o momento em que o conserto é de graça. Depois do commit, no
 ramo, o passo 4 de "Código: ramo, revisão, merge"; no ramo principal, o
