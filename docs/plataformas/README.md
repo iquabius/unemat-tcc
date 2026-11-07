@@ -58,7 +58,10 @@ As notas:
 - `websocket-e-sse.md`: o WebSocket (RFC 6455) e os Server-Sent Events
   (EventSource) pelas fontes primárias, e o que cada um dá de nascença
   ao Placar ao Vivo; desde 2026-10-31, o SSE vale em todas as rodadas
-  (ADR 0029).
+  (ADR 0029);
+- `alternativas.md`: as tecnologias web fora do TCC que contam no estado
+  da arte, com a célula, as fontes do acervo e o que falta para cada
+  uma entrar, para os trabalhos futuros (desde 2026-11-07).
 
 ## Android e *desktop*, nos trabalhos futuros
 

@@ -289,7 +289,10 @@ argumento a favor e o contra, as fontes e o tipo de evidência. Na
 análise ficam o Web Component, o Web Component com *signals*, o React e
 o Solid, nas sete interfaces; o Lit e o Angular com *signals* saíram em
 2026-10-19, e o que valia para eles até 2026-10-18 fica com a data; o
-jQuery, o Angular com RxJS, o Svelte e o Vue continuam fora.
+jQuery, o Angular com RxJS, o Svelte e o Vue continuam fora. As fontes
+revisadas de cada tecnologia fora do TCC, com a célula e o que falta
+para ela entrar, estão em `docs/plataformas/alternativas.md` (desde
+2026-11-07).
 
 - **Web Component como a imperativa sem biblioteca**
   - *pró*: É a plataforma: padrão WHATWG, *baseline* desde 2020-01,

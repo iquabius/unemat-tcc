@@ -142,6 +142,10 @@ Em `docs/plataformas/`, as tecnologias, com a data de cada observação:
   pelas fontes primárias, característica por característica, e o que
   cada um atende de nascença nas exigências do Placar ao Vivo; a
   reconexão é do programador no primeiro e do navegador no segundo;
+- `alternativas.md` (Fontes): as tecnologias web fora do TCC que contam
+  no estado da arte (o Astro, o Elm, o Svelte, o Preact, o Qwik, o Vue,
+  o Angular e o Foldkit), com a célula de cada uma, as fontes do acervo
+  com a página e o que falta para entrar;
 - `android.md` e `desktop.md` (Referência): as plataformas que saíram
   da análise em 2026-10-17 (ADR 0001), como referência para os
   trabalhos futuros; no Android, também a escolha do Kotlin, com o
