@@ -102,8 +102,11 @@ class Escolha(unittest.TestCase):
 
 
 class Mudados(unittest.TestCase):
-    """O `git diff` de verdade, num repositório descartável com a forma do
-    TCC."""
+    """O script num repositório git descartável com a forma do TCC: os
+    arquivos que mudam, pelo `git diff` e, sem ponta, também os novos,
+    pelo `git ls-files --others`; a especificação mudada fora do commit;
+    e o que o main faz com isso: a recusa ou o aceite no pronto, o plano
+    no --mostrar e a chamada da conferência das mensagens da série."""
 
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
