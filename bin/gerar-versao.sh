@@ -148,16 +148,16 @@ base=$(extrair "$base_ref")
 
 job=diff-$BASE_NOME..$REF_NOME
 # O diff se monta numa cópia da árvore de REF, porque as âncoras do
-# anotar-diff.py entram nos .tex dos capítulos.
+# anotar-latexdiff.py entram nos .tex dos capítulos.
 dir=$BUILD/$REF_NOME/$job
 rm -rf "$dir" && mkdir -p "$dir"
 (cd "$novo" && cp -r "${CAMINHOS[@]}" "$OLDPWD/$dir/" 2>/dev/null) || true
 dir_tex=$dir/$(dirname "$REF_MAIN")  # o diff se compila ao lado do tcc.tex
-bin/anotar-diff.py ancorar . "$base_ref" "$1" "$dir" "$REF_MAIN"
+bin/anotar-latexdiff.py ancorar . "$base_ref" "$1" "$dir" "$REF_MAIN"
 bin/latexdiff-tcc.sh "$base/$(principal "$base_ref")" "$dir/$REF_MAIN" \
   >"$dir_tex/$job.tex" 2>"$dir/latexdiff.log" ||
   { echo "latexdiff falhou: $dir/latexdiff.log" >&2; exit 1; }
-bin/anotar-diff.py montar "$dir_tex/$job.tex"
+bin/anotar-latexdiff.py montar "$dir_tex/$job.tex"
 # A citação apagada continua no diff, riscada, mas a chave pode ter saído do
 # refs.bib de REF: o refs.bib de BASE entra como segundo arquivo, e o biber
 # fica com a primeira entrada de cada chave repetida.
@@ -169,14 +169,14 @@ sed -i "s|^\\\\addbibresource{[^}]*}|&\\\\addbibresource{refs-$BASE_NOME.bib}|" 
 # tem numeração romana e devolve a página 1 à capa, então os números
 # impressos não mudam da primeira para a segunda; a página física muda,
 # porque o resumo cresce, e os links da tabela vão pela posição depois do
-# resumo (o PREAMBULO do bin/anotar-diff.py).
-bin/anotar-diff.py resumo "$dir_tex" aux "$job" "$BASE_NOME" "$REF_NOME"
+# resumo (o PREAMBULO do bin/anotar-latexdiff.py).
+bin/anotar-latexdiff.py resumo "$dir_tex" aux "$job" "$BASE_NOME" "$REF_NOME"
 pre=$(capa "$BASE_NOME..$REF_NOME")
 compilar "$dir_tex" "$job.tex" aux "$pre"
-bin/anotar-diff.py resumo "$dir_tex" aux "$job" "$BASE_NOME" "$REF_NOME"
+bin/anotar-latexdiff.py resumo "$dir_tex" aux "$job" "$BASE_NOME" "$REF_NOME"
 compilar "$dir_tex" "$job.tex" aux "$pre"
 cp "$dir_tex/aux/$job.pdf" "$SAIDA/$job.pdf"
 echo "diff:  $SAIDA/$job.pdf"
 # Um terceiro PDF, só com o resumo e as páginas com marca do latexdiff, para
 # ler o que mudou sem rolar o diff inteiro; os links do resumo continuam.
-bin/anotar-diff.py paginas "$dir_tex" aux "$job" "$SAIDA/$job.pdf" "$SAIDA/$job-paginas"
+bin/anotar-latexdiff.py paginas "$dir_tex" aux "$job" "$SAIDA/$job.pdf" "$SAIDA/$job-paginas"

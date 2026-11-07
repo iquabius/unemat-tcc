@@ -102,7 +102,7 @@ Em outra distro só muda o gerenciador — os nomes CTAN são os mesmos.
    =.claude/worktrees/= sem =.venv= próprio usa o do checkout principal.
    O =bin/gerar-versao.sh= passa o rc ao latexmk (=-r=), para a árvore de
    um commit que ainda não o tem. O pdflatex chamado direto não lê o rc e
-   para no estilo; o =bin/figura-no-diff.py=, que o chama assim para
+   para no estilo; o =bin/figura-no-latexdiff.py=, que o chama assim para
    conferir as figuras do diff, faz a mesma busca. O =git latexdiff= do
    =readme.org= compila em =/tmp=, fora do alcance da busca, e leva o
    =PYTHONPATH= no comando.

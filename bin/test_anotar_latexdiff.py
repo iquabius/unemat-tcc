@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Testes do bin/anotar-diff.py montar, com o latexdiff e o pdflatex do TeX
+"""Testes do bin/anotar-latexdiff.py montar, com o latexdiff e o pdflatex do TeX
 Live: no host, direto; no distrobox, pelo distrobox-host-exec. Sem o TeX
 Live no host, os testes são pulados.
 
@@ -29,7 +29,7 @@ from pathlib import Path
 
 BIN = Path(__file__).resolve().parent
 LATEXDIFF = BIN / "latexdiff-tcc.sh"
-ANOTAR = Path(os.environ.get("ANOTAR_DIFF_SCRIPT", BIN / "anotar-diff.py")).resolve()
+ANOTAR = Path(os.environ.get("ANOTAR_LATEXDIFF_SCRIPT", BIN / "anotar-latexdiff.py")).resolve()
 
 HOST = [] if shutil.which("latexdiff") and shutil.which("pdflatex") \
     else ["distrobox-host-exec"]
@@ -554,7 +554,7 @@ def marcadores(out):
     return titulos
 
 
-spec = importlib.util.spec_from_file_location("anotar_diff", ANOTAR)
+spec = importlib.util.spec_from_file_location("anotar_latexdiff", ANOTAR)
 anotar = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(anotar)
 

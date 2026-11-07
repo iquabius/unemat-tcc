@@ -316,13 +316,13 @@
    quebras continuam no PDF, como no diff do git. Depois de um título, de
    uma tabela ou de uma lista, onde a linha em branco não fecha parágrafo,
    nada sai. O trecho que só ganhou o =\realce= de uma nota sai sem marca
-   de mudança e realçado, pelo =bin/realce-no-diff.py=; o trecho realçado em
+   de mudança e realçado, pelo =bin/realce-no-latexdiff.py=; o trecho realçado em
    que uma palavra mudou sai com as marcas do diff e sem o realce. O termo
    simples de =\emph=, =\textbf=, =\textit= ou =\texttt= conta como uma
-   palavra só, pelo =bin/fonte-no-diff.py=: o que mudou sai apagado e
+   palavra só, pelo =bin/fonte-no-latexdiff.py=: o que mudou sai apagado e
    reescrito inteiro, e o que não mudou, colado a uma mudança, pode entrar
    no bloco dela. A figura TikZ que mudou sai duas vezes, pelo
-   =bin/figura-no-diff.py=: a velha numa moldura vermelha tracejada e a
+   =bin/figura-no-latexdiff.py=: a velha numa moldura vermelha tracejada e a
    nova numa azul, com as palavras dos nós que saíram e entraram pintadas;
    a figura inteira nova ou apagada sai na moldura dela. Antes, ele compila
    o diff inteiro com essas figuras (uns 4,3 s em 2026-10-29, a cada PDF,
@@ -406,7 +406,7 @@
    autor e ano depois de "Referências:", levam à entrada nas referências; o
    commit que não deixou trecho no diff nem mudou uma entrada que as
    referências mostram fica de fora. A release traz só o total das páginas e
-   das medidas. O =bin/anotar-diff.py= atribui o que entrou pelo =git blame=
+   das medidas. O =bin/anotar-latexdiff.py= atribui o que entrou pelo =git blame=
    do =.tex=, e o que saiu ao commit em cujo diff a linha some do arquivo,
    seguida de pai para filho; a linha que só mudou de lugar vai ao commit
    que a moveu, e a cópia de uma linha repetida, a quem tirou a outra cópia,

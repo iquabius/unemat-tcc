@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Testes do bin/fonte-no-diff.py, sem o latexdiff: os trechos de diff vêm
+"""Testes do bin/fonte-no-latexdiff.py, sem o latexdiff: os trechos de diff vêm
 da saída do latexdiff 1.4.0 (2026-10-15) com --append-safecmd='TCC[a-z]+',
 para um \\TCCemph acrescentado, um apagado num bloco de float e um igual.
 O caso com o latexdiff e o pdflatex está no test_latexdiff_tcc.py.
@@ -11,9 +11,9 @@ import os
 import unittest
 from pathlib import Path
 
-SCRIPT = Path(os.environ.get("FONTE_NO_DIFF_SCRIPT",
-                             Path(__file__).with_name("fonte-no-diff.py")))
-spec = importlib.util.spec_from_file_location("fonte_no_diff", SCRIPT)
+SCRIPT = Path(os.environ.get("FONTE_NO_LATEXDIFF_SCRIPT",
+                             Path(__file__).with_name("fonte-no-latexdiff.py")))
+spec = importlib.util.spec_from_file_location("fonte_no_latexdiff", SCRIPT)
 fd = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(fd)
 

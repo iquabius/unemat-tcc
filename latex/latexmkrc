@@ -10,7 +10,7 @@
 # o bin/gerar-versao.sh extrai em pdf/build/. Dentro do repositório, a
 # busca para no checkout principal, a pasta com o .git de diretório (o da
 # worktree é arquivo), e não pega o .venv de uma pasta acima dele. É a
-# mesma busca do site_do_venv() do bin/figura-no-diff.py: mude as duas.
+# mesma busca do site_do_venv() do bin/figura-no-latexdiff.py: mude as duas.
 use Cwd 'getcwd';
 use File::Glob 'bsd_glob';
 {

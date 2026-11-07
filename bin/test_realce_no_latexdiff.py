@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Testes do bin/realce-no-diff.py, sem o latexdiff: os trechos de diff vêm
+"""Testes do bin/realce-no-latexdiff.py, sem o latexdiff: os trechos de diff vêm
 da saída do latexdiff 1.4.0 (2026-10-10) para um realce acrescentado em
 volta de um trecho igual, um realce que ficou, um trecho realçado com uma
 palavra nova dentro e um realce que saiu. Os de comentário e de realce
@@ -15,9 +15,9 @@ import unittest
 from unittest import mock
 from pathlib import Path
 
-SCRIPT = Path(os.environ.get("REALCE_NO_DIFF_SCRIPT",
-                             Path(__file__).with_name("realce-no-diff.py")))
-spec = importlib.util.spec_from_file_location("realce_no_diff", SCRIPT)
+SCRIPT = Path(os.environ.get("REALCE_NO_LATEXDIFF_SCRIPT",
+                             Path(__file__).with_name("realce-no-latexdiff.py")))
+spec = importlib.util.spec_from_file_location("realce_no_latexdiff", SCRIPT)
 rd = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(rd)
 
@@ -63,7 +63,7 @@ class Marcar(unittest.TestCase):
         """Roda o main() do "antes" sobre um .tex com texto; devolve o .tex."""
         arq = Path(self.enterContext(tempfile.TemporaryDirectory()), nome)
         arq.write_text(texto, encoding="utf-8")
-        with mock.patch.object(sys, "argv", ["realce-no-diff.py", "antes", str(arq)]):
+        with mock.patch.object(sys, "argv", ["realce-no-latexdiff.py", "antes", str(arq)]):
             rd.main()
         return arq
 
@@ -76,11 +76,11 @@ class Marcar(unittest.TestCase):
         with self.assertRaises(SystemExit) as erro:
             self.antes("ruim.tex", "a\n\\realce{b\n")
         self.assertRegex(str(erro.exception.code),
-                         r"^realce-no-diff\.py: .*ruim\.tex:2: "
+                         r"^realce-no-latexdiff\.py: .*ruim\.tex:2: "
                          r"\\realce sem a chave que fecha")
 
     def test_antes_sem_arquivo_para(self):
-        with mock.patch.object(sys, "argv", ["realce-no-diff.py", "antes"]):
+        with mock.patch.object(sys, "argv", ["realce-no-latexdiff.py", "antes"]):
             with self.assertRaises(SystemExit) as erro:
                 rd.main()
         self.assertNotEqual(erro.exception.code, 0)

@@ -129,7 +129,7 @@ nos controles".
 - O trecho que só ganhou o realce sai no diff sem marca de mudança e em
   laranja, salvo o de uma ou duas palavras (abaixo). O
   `bin/latexdiff-tcc.sh` troca cada `\realce{X}` por dois marcadores antes
-  do latexdiff (`bin/realce-no-diff.py`), e as palavras de X entram no diff
+  do latexdiff (`bin/realce-no-latexdiff.py`), e as palavras de X entram no diff
   como palavras; depois, devolve `\realce{X}` onde X saiu sem marca. Se uma
   palavra de X mudou, o trecho sai com as marcas do diff e sem o laranja: o
   `\hl` não aceita o `\DIFadd` dentro. Isso inclui a frase nova que já entra

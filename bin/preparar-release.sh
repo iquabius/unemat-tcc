@@ -11,7 +11,7 @@
 #   com cada ADR citado numa nota de rodapé que traz o título e leva ao
 #   arquivo na tag; os links dos PDFs; e o total das páginas que mudaram,
 #   com as medidas, cujo detalhe por capítulo e seção abre o PDF do diff
-#   (bin/anotar-diff.py corpo).
+#   (bin/anotar-latexdiff.py corpo).
 # Arquivos: o PDF do texto, o do diff desde a tag anterior e o mesmo diff só
 #   com o resumo e as páginas alteradas. Numa release que já existe, os
 #   arquivos são trocados, e os que não são mais gerados (os PNGs de uma
@@ -46,7 +46,7 @@ for tag; do
     { echo "$tag: faltam os PDFs; rode bin/gerar-versao.sh $tag" >&2; exit 1; }
 
   notas=$(mktemp)
-  bin/anotar-diff.py corpo "$paginas" "$tag" "$base" "$REPO" >"$notas"
+  bin/anotar-latexdiff.py corpo "$paginas" "$tag" "$base" "$REPO" >"$notas"
   if gh release view "$tag" >/dev/null 2>&1; then
     gh release edit "$tag" --title "$tag: $nome" --notes-file "$notas" >/dev/null
   else

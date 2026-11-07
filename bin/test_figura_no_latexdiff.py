@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Testes do bin/figura-no-diff.py, sem o latexdiff: os trechos de diff vêm
+"""Testes do bin/figura-no-latexdiff.py, sem o latexdiff: os trechos de diff vêm
 da saída do latexdiff 1.4.0 (2026-10-29), com o PICTUREENV do
 bin/latexdiff-tcc.sh, para uma figura com um nó trocado e uma linha em
 branco dentro, uma figura inteira acrescentada e outra apagada, duas
@@ -20,9 +20,9 @@ import tempfile
 import unittest
 from pathlib import Path
 
-SCRIPT = Path(os.environ.get("FIGURA_NO_DIFF_SCRIPT",
-                             Path(__file__).with_name("figura-no-diff.py")))
-spec = importlib.util.spec_from_file_location("figura_no_diff", SCRIPT)
+SCRIPT = Path(os.environ.get("FIGURA_NO_LATEXDIFF_SCRIPT",
+                             Path(__file__).with_name("figura-no-latexdiff.py")))
+spec = importlib.util.spec_from_file_location("figura_no_latexdiff", SCRIPT)
 fd = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(fd)
 

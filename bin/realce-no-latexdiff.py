@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""realce-no-diff.py — leva o \\realce das notas para o orientador ao PDF do
+"""realce-no-latexdiff.py — leva o \\realce das notas para o orientador ao PDF do
 latexdiff sem marcar como trocado o trecho que só ganhou o realce em volta.
 
-    bin/realce-no-diff.py antes ARQ.tex...     reescreve os .tex no lugar
-    latexdiff ... | bin/realce-no-diff.py depois >diff.tex
+    bin/realce-no-latexdiff.py antes ARQ.tex...     reescreve os .tex no lugar
+    latexdiff ... | bin/realce-no-latexdiff.py depois >diff.tex
 
 O latexdiff compara \\realce{X} como um token só, diferente das palavras de
 X: o trecho que ganha o realce sai apagado e reescrito. E o latexdiff 1.4.0
@@ -116,7 +116,7 @@ def main():
             try:
                 novo = marcar(texto)
             except RealceSemPar as erro:
-                sys.exit(f"realce-no-diff.py: {nome}:{erro.n}: "
+                sys.exit(f"realce-no-latexdiff.py: {nome}:{erro.n}: "
                          f"\\realce sem a chave que fecha: {erro.linha!r}")
             if novo != texto:
                 with open(nome, "w", encoding="utf-8", errors="surrogateescape") as f:
@@ -124,8 +124,8 @@ def main():
     elif sys.argv[1:] == ["depois"]:
         sys.stdout.write(devolver(sys.stdin.read()))
     else:
-        sys.exit("uso: realce-no-diff.py antes ARQ.tex... "
-                 "| realce-no-diff.py depois <diff.tex")
+        sys.exit("uso: realce-no-latexdiff.py antes ARQ.tex... "
+                 "| realce-no-latexdiff.py depois <diff.tex")
 
 
 if __name__ == "__main__":

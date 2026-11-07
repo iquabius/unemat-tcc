@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""figura-no-diff.py — mostra no diff do latexdiff a figura TikZ que mudou.
+"""figura-no-latexdiff.py — mostra no diff do latexdiff a figura TikZ que mudou.
 
-    latexdiff ... | bin/figura-no-diff.py PICTUREENV DIR... >diff.tex
+    latexdiff ... | bin/figura-no-latexdiff.py PICTUREENV DIR... >diff.tex
 
 O latexdiff deixa o tikzpicture fora da marcação (o PICTUREENV do
 bin/latexdiff-tcc.sh): marcando dentro do nó, parava o pdflatex ("A node
@@ -150,7 +150,7 @@ LIMITE = 60
 ROTULO = re.compile(r"\\label\{([^}]*)\}")
 # Os caminhos do \graphicspath, que só resolvem no diretório certo.
 CAMINHOS = re.compile(r"\\graphicspath\{((?:\{[^}]*\})*)\}")
-# A definição de \difancora que o bin/anotar-diff.py montar põe no diff das
+# A definição de \difancora que o bin/anotar-latexdiff.py montar põe no diff das
 # versões depois deste filtro: a compilação de teste precisa dela antes.
 DIFANCORA = "\\providecommand{\\difancora}[1]{}\n"
 # Um grupo {...} numa linha, com até três níveis de chaves, os de uma
@@ -210,7 +210,7 @@ PISO = 0.22
 # \DIFdel (#FF0000) tem 2,4:1 no azul-acinzentado dos cantos da grade
 # (#CBC8D6), e o escuro (#A80000), 4,8:1, contra 5,2:1 do azul; 6,6:1 no
 # pêssego (#FBE8D8) e 7,9:1 no branco.
-PREAMBULO = r"""%DIF FIGURAS TIKZ (bin/figura-no-diff.py)
+PREAMBULO = r"""%DIF FIGURAS TIKZ (bin/figura-no-latexdiff.py)
 \RequirePackage{tikz}
 \definecolor{DIFaddfigclaro}{HTML}{A8DCFF}
 \definecolor{DIFdelfigescuro}{HTML}{A80000}
@@ -681,11 +681,11 @@ def compilador(diretorios):
                     cwd=onde or tmp, env=ambiente,
                     capture_output=True, timeout=LIMITE).returncode == 0
             except subprocess.TimeoutExpired:
-                print("figura-no-diff.py: o pdflatex passou de %d s" % LIMITE,
+                print("figura-no-latexdiff.py: o pdflatex passou de %d s" % LIMITE,
                       file=sys.stderr)
                 return False
             except OSError as erro:  # sem o pdflatex: None, nem sim nem não
-                print("figura-no-diff.py: sem compilar (%s)" % erro, file=sys.stderr)
+                print("figura-no-latexdiff.py: sem compilar (%s)" % erro, file=sys.stderr)
                 return None
 
     return compila
@@ -761,27 +761,27 @@ def figuras(diff, picturenv, compila):
         if compila(sozinha(figura)):
             aprovadas.add(figura)
         else:
-            print("figura-no-diff.py: não compila; sai sem pintura ou como o "
+            print("figura-no-latexdiff.py: não compila; sai sem pintura ou como o "
                   "latexdiff a deixou: " + figura.split("\n")[0][:80],
                   file=sys.stderr)
     novo = passada(lambda figura: figura in aprovadas)
     if novo != corpo and compila(testavel(documento(novo))):
         return documento(novo)
-    print("figura-no-diff.py: o diff não compila com as figuras; sai sem "
+    print("figura-no-latexdiff.py: o diff não compila com as figuras; sai sem "
           "elas", file=sys.stderr)
     return diff
 
 
 def main():
     if len(sys.argv) < 2:
-        sys.exit("uso: figura-no-diff.py PICTUREENV DIR... <diff.tex >saida.tex")
+        sys.exit("uso: figura-no-latexdiff.py PICTUREENV DIR... <diff.tex >saida.tex")
     # Em bytes, com os que não são UTF-8 devolvidos como vieram: a leitura
     # nunca falha.
     diff = sys.stdin.buffer.read().decode("utf-8", "surrogateescape")
     try:
         saida = figuras(diff, sys.argv[1], compilador(sys.argv[2:]))
     except Exception as erro:  # o filtro com defeito não derruba o diff
-        print("figura-no-diff.py: %r; o diff sai sem as figuras" % erro,
+        print("figura-no-latexdiff.py: %r; o diff sai sem as figuras" % erro,
               file=sys.stderr)
         saida = diff
     sys.stdout.buffer.write(saida.encode("utf-8", "surrogateescape"))

@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""fonte-no-diff.py — leva ao diff do latexdiff os comandos de fonte (\\emph,
+"""fonte-no-latexdiff.py — leva ao diff do latexdiff os comandos de fonte (\\emph,
 \\textbf, \\textit, \\texttt) com o termo inteiro dentro da marca da mudança.
 
-    bin/fonte-no-diff.py antes ARQ.tex...     reescreve os .tex no lugar
-    latexdiff --append-safecmd='TCC[a-z]+' ... | bin/fonte-no-diff.py depois >diff.tex
+    bin/fonte-no-latexdiff.py antes ARQ.tex...     reescreve os .tex no lugar
+    latexdiff --append-safecmd='TCC[a-z]+' ... | bin/fonte-no-latexdiff.py depois >diff.tex
 
 Como comandos de texto, o latexdiff 1.4.0 divide \\emph{termo} em \\emph{, as
 palavras e }, e pode casar a abertura de um \\emph apagado com a de outro
@@ -74,8 +74,8 @@ def main():
     elif sys.argv[1:] == ["depois"]:
         sys.stdout.write(devolver(sys.stdin.read()))
     else:
-        sys.exit("uso: fonte-no-diff.py antes ARQ.tex... "
-                 "| fonte-no-diff.py depois <diff.tex")
+        sys.exit("uso: fonte-no-latexdiff.py antes ARQ.tex... "
+                 "| fonte-no-latexdiff.py depois <diff.tex")
 
 
 if __name__ == "__main__":

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""anotar-diff.py — página de abertura do diff de versões, com o que mudou,
+"""anotar-latexdiff.py — página de abertura do diff de versões, com o que mudou,
 as páginas e as medidas de cada lugar e cada commit do intervalo, com links
 para as páginas e os trechos. Chamado pelo bin/gerar-versao.sh, em quatro
 passos:
@@ -111,7 +111,7 @@ def picturenv():
     sh = Path(__file__).resolve().parent / "latexdiff-tcc.sh"
     m = re.search(r"^PICT='PICTUREENV=(.*)'$", sh.read_text(), re.M)
     if not m:
-        sys.exit(f"anotar-diff.py: sem a linha PICT='PICTUREENV=...' em {sh}")
+        sys.exit(f"anotar-latexdiff.py: sem a linha PICT='PICTUREENV=...' em {sh}")
     return re.compile(m.group(1))
 
 
@@ -1138,7 +1138,7 @@ def paginas(dir_, aux, job, pdf, saida):
     # duas 1. Sem o \difresumo, o resumo não entrou na compilação.
     resumo = dados["resumo"]
     if not resumo:
-        sys.exit(f"anotar-diff.py: sem \\difresumo em {aux}/{job}.aux; o difresumo.tex "
+        sys.exit(f"anotar-latexdiff.py: sem \\difresumo em {aux}/{job}.aux; o difresumo.tex "
                  "não entrou na compilação")
     paginas_pdf = list(range(1, resumo + 1)) + [p["fisica"] for p in lista]
     biblio = [int(n) for n in re.findall(r"\\difbiblio\{(\d+)\}", texto)]

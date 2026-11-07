@@ -145,7 +145,7 @@ protótipo com o preâmbulo do trabalho (seção "O protótipo"); 1 cm =
     só se vê na página renderizada em cinza.
 12. **Texto do nó legível pelo diff.** No PDF do diff (ao vivo e das
     versões), a figura alterada sai duas vezes, a velha numa moldura
-    vermelha tracejada e a nova numa azul, e o `bin/figura-no-diff.py`
+    vermelha tracejada e a nova numa azul, e o `bin/figura-no-latexdiff.py`
     pinta as palavras que saíram e entraram só quando estão no texto de
     um nó ou da matriz, ou no argumento de um comando de texto do LaTeX
     (`\textbf`, `\emph`) ou de um comando definido por `\newcommand` no

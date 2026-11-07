@@ -11,7 +11,7 @@
 # tikzpicture na lista, o latexdiff marca dentro do nó da figura, o que na
 # figura da cadeia parou o pdflatex ("A node must have a (possibly empty)
 # label text", pesquisa de 2026-10-24); com ele, a figura velha sai
-# comentada e a nova inteira, e o bin/figura-no-diff.py mostra as duas
+# comentada e a nova inteira, e o bin/figura-no-latexdiff.py mostra as duas
 # (abaixo). O git latexdiff do readme.org repete o --packages e o
 # PICTUREENV, sem as siglas, as figuras, o ¶ das quebras, os marcadores do
 # realce e a troca dos comandos de fonte; lá, o --exclude-safecmd=realce
@@ -37,14 +37,14 @@
 # Realce das notas para o orientador (\realce, no latex/tcc.tex): o latexdiff
 # marcaria o trecho que só ganhou o realce como apagado e reescrito, e o
 # levaria para dentro do \DIFadd, onde o \hl não compila. O
-# bin/realce-no-diff.py troca o \realce por dois marcadores nas cópias dos
+# bin/realce-no-latexdiff.py troca o \realce por dois marcadores nas cópias dos
 # .tex, em VELHO e NOVO, antes do latexdiff, e o devolve depois, onde o
 # trecho saiu sem marca. As cópias são dos .tex dos diretórios dos dois
 # tcc.tex, onde o --flatten resolve os \input, sem os auxiliares aux-*/ do
 # bin/gerar-versao.sh, que outra versão pode estar compilando ao mesmo tempo.
 #
 # Figuras TikZ: sem marca dentro do tikzpicture, a figura que mudou saía no
-# PDF igual a uma que não mudou. O bin/figura-no-diff.py, no fim, mostra a
+# PDF igual a uma que não mudou. O bin/figura-no-latexdiff.py, no fim, mostra a
 # velha numa moldura vermelha tracejada, "antes", e a nova numa azul,
 # "depois", com as palavras dos nós que saíram e entraram pintadas, só na
 # cor; a figura inteira nova ganha a moldura azul, e a apagada sai do
@@ -68,15 +68,15 @@
 # Comandos de fonte (\emph, \textbf, \textit, \texttt): o latexdiff os
 # divide como comandos de texto e pode casar a abertura de um \emph apagado
 # com a de outro acrescentado parágrafos adiante, com um \par dentro do
-# argumento, que não compila. O bin/fonte-no-diff.py, antes do latexdiff,
+# argumento, que não compila. O bin/fonte-no-latexdiff.py, antes do latexdiff,
 # troca o termo simples por \TCCemph{termo}, um comando seguro que o
 # latexdiff não divide (--append-safecmd), e depois devolve o nome.
 set -euo pipefail
 [ $# -eq 2 ] || { echo "uso: $0 VELHO.tex NOVO.tex >diff.tex" >&2; exit 2; }
 
-# O bin/anotar-diff.py lê o PICTUREENV desta linha, na forma
+# O bin/anotar-latexdiff.py lê o PICTUREENV desta linha, na forma
 # PICT='PICTUREENV=...', para não pôr âncora dentro desses ambientes nem
-# contar as palavras deles; o bin/figura-no-diff.py e o
+# contar as palavras deles; o bin/figura-no-latexdiff.py e o
 # bin/marcar-quebras.py o recebem no pipe.
 PICT='PICTUREENV=(?:picture|DIFnomarkup|minted|tikzpicture)[\w\d*@]*'
 SIGLAS='CUSTOMDIFCMD=[gG]ls(?:pl)?(?![a-zA-Z])'
@@ -93,14 +93,14 @@ copiar "$1" "$TMP/velho"
 copiar "$2" "$TMP/novo"
 # De dentro do temporário, para o erro dar o arquivo como ./velho/... ou
 # ./novo/...: o lado do diff, e depois dele o caminho a partir do tcc.tex.
-(cd "$TMP" && find . -name '*.tex' -exec "$BIN/realce-no-diff.py" antes {} +)
-find "$TMP" -name '*.tex' -exec "$BIN/fonte-no-diff.py" antes {} +
+(cd "$TMP" && find . -name '*.tex' -exec "$BIN/realce-no-latexdiff.py" antes {} +)
+find "$TMP" -name '*.tex' -exec "$BIN/fonte-no-latexdiff.py" antes {} +
 
 latexdiff --flatten --packages=biblatex --config="$PICT" --config="$SIGLAS" \
     --append-safecmd='TCC[a-z]+' \
     "$TMP/velho/$(basename "$1")" "$TMP/novo/$(basename "$2")" |
-  "$BIN/fonte-no-diff.py" depois |
-  "$BIN/realce-no-diff.py" depois |
+  "$BIN/fonte-no-latexdiff.py" depois |
+  "$BIN/realce-no-latexdiff.py" depois |
   awk '/^\\begin\{document\}/ && !feito {
     print "%DIF SIGLAS DO GLOSSARIES (bin/latexdiff-tcc.sh)"
     print "\\providecommand{\\ADDgls}[2][]{{\\protect\\color{blue}\\gls[#1]{#2}}}"
@@ -117,5 +117,5 @@ latexdiff --flatten --packages=biblatex --config="$PICT" --config="$SIGLAS" \
   { print }
   END { if (!feito) { print "latexdiff-tcc.sh: sem \\begin{document} na saída do latexdiff" > "/dev/stderr"; exit 1 } }' |
   "$BIN/marcar-quebras.py" "${PICT#PICTUREENV=}" |
-  "$BIN/figura-no-diff.py" "${PICT#PICTUREENV=}" \
+  "$BIN/figura-no-latexdiff.py" "${PICT#PICTUREENV=}" \
     "$(cd "$(dirname "$2")" && pwd)" "$BIN/../latex"

@@ -15,7 +15,7 @@ figura em TikZ com um nó alterado: sem o tikzpicture no PICTUREENV, o
 latexdiff marca dentro do nó (nesta figura mínima o pdflatex ainda
 compila; na figura da cadeia, em 2026-10-24, parou com "A node must have
 a (possibly empty) label text"); com ele, a figura velha sai comentada e
-a nova inteira, e o bin/figura-no-diff.py mostra as duas, com a palavra
+a nova inteira, e o bin/figura-no-latexdiff.py mostra as duas, com a palavra
 trocada pintada em cada uma. O quinto e o sexto são a mesma figura
 inteira acrescentada e apagada, cada uma na moldura dela. O sétimo são
 duas figuras trocadas no mesmo float, que o latexdiff põe num bloco só, e
@@ -418,12 +418,12 @@ class DeclaracaoQueSaiuDaFigura(Diff):
 class CorDaPalavraPintada(unittest.TestCase):
     """A palavra pintada no nó de texto branco, como na caixa roxa do
     núcleo, sai no tom claro, e no de texto preto, no azul ou no vermelho
-    escuro: o \\DIFfigcor do preâmbulo do bin/figura-no-diff.py, compilado,
+    escuro: o \\DIFfigcor do preâmbulo do bin/figura-no-latexdiff.py, compilado,
     escreve no .log a cor em que cada palavra sai."""
 
     def test_tom_claro_so_no_texto_claro(self):
         spec = importlib.util.spec_from_file_location(
-            "figura_no_diff", SCRIPT.with_name("figura-no-diff.py"))
+            "figura_no_latexdiff", SCRIPT.with_name("figura-no-latexdiff.py"))
         filtro = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(filtro)
         nos = "".join(

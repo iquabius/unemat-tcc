@@ -100,7 +100,7 @@ tira ou enfraquece um elo se pergunta antes.
   `.dir-locals.el`; as bibliotecas TikZ ficam no `latex/tcc.tex`. O
   latexdiff não marca dentro do `tikzpicture` (`PICTUREENV` do
   `bin/latexdiff-tcc.sh`, pesquisa de 2026-10-24), e no PDF do diff o
-  `bin/figura-no-diff.py` mostra a figura alterada duas vezes, a velha
+  `bin/figura-no-latexdiff.py` mostra a figura alterada duas vezes, a velha
   na moldura vermelha tracejada e a nova na azul, com as palavras dos
   nós que saíram e entraram pintadas (escolha de 2026-10-29). As cores
   e os estilos das figuras também ficam no `latex/tcc.tex`, e a figura
