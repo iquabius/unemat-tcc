@@ -478,7 +478,7 @@ amostra (a amostra de tarefas são as interfaces do *benchmark* de
 notação)
 
 **Passo**:
-A mudança de uma implementação para a seguinte, a partir de outra que já
+A passagem de uma implementação para a seguinte, a partir de outra que já
 existe: no núcleo, muda no máximo um modo de um eixo; no entorno, parte
 de uma implementação do núcleo, e o passo que muda mais de uma coisa se
 declara sem controle (ADRs 0013 e 0042). O quadrado é o conjunto de
@@ -552,15 +552,18 @@ _Avoid_: cena (o estado a capturar); cenário como sinônimo de interface;
 caso de teste
 
 **Mudança**:
-O que se propõe e se arquiva no OpenSpec para a especificação (*change*):
-a especificação de uma interface nova e cada funcionalidade e requisito de
-combinação de eventos da segunda rodada (ADR 0030). A correção dentro de uma
-rodada, como a retirada da espera da Busca na primeira, edita a
-especificação direto, sem mudança no OpenSpec. É o termo da engenharia de
-software em português para *change* (gerência de mudanças, análise de
-impacto de mudanças) e o da viscosidade, "resistência à mudança"
-(`docs/paradigma-modelo-e-notacao.md`, seção "Mudança, alteração e
-modificação").
+Um objetivo que começa falso e termina verdadeiro, no código ou na
+especificação; o commit é o que cada tecnologia escreve para cumpri-lo.
+Os casos têm nome: a mudança entre rodadas, cada funcionalidade e
+requisito de combinação de eventos da segunda rodada; a mudança dentro de
+uma rodada, que edita a especificação direto; a mudança no OpenSpec
+(*change*), que se propõe e se arquiva, a entre rodadas e a especificação
+de uma interface nova (ADR 0030); e a refatoração, em que o comportamento
+fica igual. É o termo da engenharia de software em português para
+*change* (gerência de mudanças, análise de impacto de mudanças) e o da
+viscosidade, "resistência à mudança" (`docs/paradigma-modelo-e-notacao.md`,
+seção "Mudança, alteração e modificação"; `docs/duas-comparacoes.md`,
+cuidados "Mudança" e "A refatoração como mudança").
 _Avoid_: alteração (é a do estado; o Git, o VS Code e o GitHub em
 português chamam assim o que entra num commit, e o trabalho diz commit);
 modificação (a atividade das DCs); acréscimo (não cobre a refatoração da
