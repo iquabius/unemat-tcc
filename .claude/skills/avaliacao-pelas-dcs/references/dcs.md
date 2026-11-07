@@ -23,7 +23,7 @@ da implementação, não o exemplo.
    com "bom" ou "ruim", para que atividade.
 3. **Não é *checklist* nem métrica**: "simply as a checklist" e "rough and
    sketchy evaluation" (Blackwell e Green 2003, p. 109). Linhas e trechos
-   do diff são apoio, não a conclusão.
+   da mudança são apoio, não a conclusão.
 4. **Medir o que a interface exige em vez da notação.** O que a
    especificação impõe a todas as tecnologias (três campos, dois
    relógios, uma requisição) não diferencia notações. Conte o que muda
@@ -58,7 +58,7 @@ da implementação, não o exemplo.
 
 O perfil de atividade guia como ler cada DC, e nunca seleciona quais
 ler: as 14 se percorrem em toda rodada, sem seleção prévia por perfil,
-porque a leitura dirigida deixaria sem resposta, no diff, as DCs fora
+porque a leitura dirigida deixaria sem resposta, na mudança, as DCs fora
 do perfil (ADR 0017, decisão do autor de 2026-10-24). O que o perfil
 muda é o peso e a pergunta de cada DC na rodada; a DC sem linha na
 tabela se lê com a mesma ficha, sem o peso publicado.
@@ -73,9 +73,9 @@ tabela se lê com a mesma ficha, sem o peso publicado.
 - **Segunda e terceira rodadas: modificação.** Na figura 19 (p. 42), para a modificação,
   viscosidade e dependências ocultas são "harmful", compromisso
   prematuro "harmful", visibilidade "important" e notação secundária "v.
-  useful"; as outras oito DCs não têm linha. O objeto é o diff de cada
-  mudança, com a viscosidade de repetição e de efeito dominó (Blackwell e
-  Green 2003, p. 115) e o teste de Green e Petre (1996, p. 162).
+  useful"; as outras oito DCs não têm linha. O objeto é a saída do
+  `git diff` de cada mudança, com a viscosidade de repetição e de efeito
+  dominó (Blackwell e Green 2003, p. 115) e o teste de Green e Petre (1996, p. 162).
 
 ## 1. Nível de abstração
 
@@ -218,9 +218,9 @@ tabela se lê com a mesma ficha, sem o peso publicado.
   actions are required to restore consistency" (Blackwell e Green 2003,
   p. 115).
 - Sinal: na primeira rodada, só a pergunta presa ao trecho (quantos lugares mudariam
-  se...); na segunda e na terceira, os trechos do diff de cada mudança, separados em
+  se...); na segunda e na terceira, os trechos que cada mudança toca, separados em
   repetição (o mesmo trecho em vários lugares) e efeito dominó (o que
-  muda para manter a consistência), com a regra do menor diff.
+  muda para manter a consistência), com a regra da menor edição.
 - Parte: separe as três; a reindentação do JSX conta à parte (seção
   "*Benchmark* de notação e requisitos da segunda rodada" de
   `docs/metodo-da-avaliacao.md`).
