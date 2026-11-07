@@ -272,6 +272,14 @@ sessão do agente em `tmp/`, sugere texto que o agente redige); texto não
 revisado (a passada sobre o `git diff` não basta, falta o aprovo do autor);
 texto do autor (o agente também edita o `.org`, a pedido do autor)
 
+**Latexdiff ao vivo**:
+O PDF do `latexdiff` do HEAD, ou de outro commit, contra a árvore de
+trabalho, que o `bin/latexdiff-ao-vivo.sh` refaz a cada mudança salva
+no texto e abre no Evince, na última edição: contra o HEAD, mostra,
+marcado, o texto não aprovado.
+_Avoid_: diff ao vivo (o nome até 2026-11-07: "diff" fica para o `git
+diff`, o formato `.diff` e o nome do `latexdiff`)
+
 **Estado**:
 O que o programa guarda sobre os eventos anteriores e consulta, junto com
 o evento que chega, para calcular a saída; cada evento pode alterá-lo
