@@ -28,7 +28,7 @@ autor em 2026-11-04).
 - fora: entorno +14
 
 **Resumo, detalhes:**
-- Análise: com as listagens e os diffs do núcleo no corpo
+- Análise: com as listagens e as saídas do `git diff` do núcleo no corpo
 - Anexo de código: só o domínio; o código do núcleo vai ao corpo, junto
   da análise (ADR 0017)
 - Delineamento: o núcleo, nove células; a 1.ª rodada nas sete interfaces,
@@ -37,8 +37,9 @@ autor em 2026-11-04).
 - Em aberto: o entorno do núcleo depois da análise, só o Cycle.js, fora
   da conta acima e o primeiro a sair no corte: PDF sem anexo +14, análise
   +14, anexo 0, PDF com anexo +14
-- Em aberto: o Solid na 1.ª rodada, do diff do React à listagem inteira:
-  +7 no PDF sem anexo, na análise e no PDF com anexo, 0 no anexo
+- Em aberto: o Solid na 1.ª rodada, da saída do `git diff` contra o React
+  à listagem inteira: +7 no PDF sem anexo, na análise e no PDF com
+  anexo, 0 no anexo
 
 ## A forma do Resumo
 
@@ -99,8 +100,8 @@ e que os da linha "Fora da conta" estão no "Em aberto".
   (a Reserva de Passagem e o Placar ao Vivo na forma do ecossistema).
   Uma coluna de tecnologia a mais ≈ 1 página por interface-rodada (a
   listagem enxuta e as células das DCs); um par interface-vertente a
-  mais na terceira rodada ≈ 3 páginas (os diffs e as DCs lidas pelo
-  diff). A conta por delineamento está na seção seguinte.
+  mais na terceira rodada ≈ 3 páginas (as saídas do `git diff` e as
+  DCs lidas nelas). A conta por delineamento está na seção seguinte.
 - **Anexo de código:** a listagem inteira do módulo principal de cada
   implementação (`src/main.ts` ou `src/main.tsx`), sem os `import`, como
   Kiss (2014), a ≈ 40 linhas por página de listagem (medido em
@@ -151,8 +152,8 @@ módulo principal nem domínio mudou desde então (`git log --since=2026-11-04
 
 | Parte do núcleo | Código no corpo | Prosa | Total |
 |---|---|---|---|
-| 1.ª rodada, sete interfaces em quatro tecnologias | Web Component e React, 1.488 linhas ≈ 37; Lit, 790 ≈ 20; Solid, 626, em diff do React ≈ 9 ou em listagem ≈ 16; soma ≈ 66 a 73 | ≈ 4 por interface no Web Component e no React ≈ 28; ≈ 1 por interface no Lit e no Solid ≈ 14; soma ≈ 42 | ≈ 108 a 115 |
-| 2.ª rodada, 13 mudanças em quatro tecnologias, 52 diffs | ≈ 45 linhas por diff ≈ 59 | ≈ 3 por interface no Web Component e no React ≈ 21; ≈ 1 por interface no Lit e no Solid ≈ 14; soma ≈ 35 | ≈ 94 |
+| 1.ª rodada, sete interfaces em quatro tecnologias | Web Component e React, 1.488 linhas ≈ 37; Lit, 790 ≈ 20; Solid, 626, na saída do `git diff` contra o React ≈ 9 ou em listagem ≈ 16; soma ≈ 66 a 73 | ≈ 4 por interface no Web Component e no React ≈ 28; ≈ 1 por interface no Lit e no Solid ≈ 14; soma ≈ 42 | ≈ 108 a 115 |
+| 2.ª rodada, 13 mudanças em quatro tecnologias, 52 commits | ≈ 45 linhas do `git diff` por commit ≈ 59 | ≈ 3 por interface no Web Component e no React ≈ 21; ≈ 1 por interface no Lit e no Solid ≈ 14; soma ≈ 35 | ≈ 94 |
 | 3.ª rodada, oito leituras em três interfaces, 24 no total | as 21 fora do Effect, ≈ 70 linhas cada, ≈ 37; as 3 do Effect, como as do Effection em 2026-10-31, ≈ 8; soma ≈ 45 | as 21, ≈ 1,5 cada, ≈ 31; as 3 do Effect ≈ 6; soma ≈ 37 | ≈ 82 |
 | Análise do núcleo | | | ≈ 284 a 291 |
 
@@ -180,8 +181,8 @@ vez, pelas mesmas frações (estimativa do agente):
 | 5. o Solid na segunda rodada | ≈ −22, menos ≈ 10 do passo do React ao Solid que volta à terceira |
 | 6. o Web Component com Effect | ≈ −14 |
 | 7. o Solid na primeira rodada | ≈ −16 a −23 |
-| 8. o bolão | ≈ −5, os quatro diffs; a prosa, por interface, fica |
-| 9. o "lembrar meu nome" | ≈ −5, os quatro diffs; a prosa, por interface, fica |
+| 8. o bolão | ≈ −5, os quatro commits; a prosa, por interface, fica |
+| 9. o "lembrar meu nome" | ≈ −5, os quatro commits; a prosa, por interface, fica |
 | 10. o Login na terceira rodada | ≈ −27 |
 
 ## A conta de 2026-11-04: o delineamento e o glossário
@@ -242,13 +243,13 @@ soma.
 As linhas são as não vazias e sem `import` do módulo principal
 (`src/main.ts` ou `src/main.tsx`), contadas por um script da sessão em
 2026-10-31, a 40 linhas por página. As frações por página de prosa, as
-linhas de diff por mudança e por passo e o quanto o diff encurta o Web
-Component com *signals* e o Solid são do agente, sem fonte.
+linhas do `git diff` por mudança e por passo e o quanto o `git diff`
+encurta o Web Component com *signals* e o Solid são do agente, sem fonte.
 
 | Parte do núcleo | Código no corpo | Prosa | Total |
 |---|---|---|---|
 | 1.ª rodada, sete interfaces | 1.488 linhas (Web Component 811, React 677) ≈ 37 | ≈ 4 por interface ≈ 28 | ≈ 65 |
-| 2.ª rodada, treze mudanças em duas tecnologias | ≈ 45 linhas de diff por mudança ≈ 29 | ≈ 3 por interface ≈ 21 | ≈ 50 |
+| 2.ª rodada, treze mudanças em duas tecnologias | ≈ 45 linhas do `git diff` por mudança ≈ 29 | ≈ 3 por interface ≈ 21 | ≈ 50 |
 | 3.ª rodada, cinco passos em três interfaces | ≈ 70 linhas por passo ≈ 26 | ≈ 1,5 por passo ≈ 22 | ≈ 48 |
 | Análise do núcleo | | | ≈ 163 |
 
@@ -257,10 +258,10 @@ do ADR 0013 de 2026-10-18, que já contavam os trechos.
 
 | Entorno, na ordem de corte | Código | Prosa | Total |
 |---|---|---|---|
-| ~~Web Component com *signals* (863 linhas), em diff do Web Component~~, fora desde 2026-10-31 | ≈ 13 a 22 | ≈ 7 | ≈ 20 a 29, fora da soma |
+| ~~Web Component com *signals* (863 linhas), na saída do `git diff` contra o Web Component~~, fora desde 2026-10-31 | ≈ 13 a 22 | ≈ 7 | ≈ 20 a 29, fora da soma |
 | Lit (790 linhas), listagem | ≈ 20 | ≈ 7 | ≈ 27 |
 | Web Component com Effection, três interfaces | ≈ 8 | ≈ 6 | ≈ 14 |
-| Solid (626 linhas), em diff do React | ≈ 9 a 16 | ≈ 7 | ≈ 16 a 23 |
+| Solid (626 linhas), na saída do `git diff` contra o React | ≈ 9 a 16 | ≈ 7 | ≈ 16 a 23 |
 | Cycle.js, três interfaces | ≈ 8 | ≈ 6 | ≈ 14 |
 | Entorno inteiro | | | ≈ 71 a 78 |
 
@@ -367,12 +368,12 @@ foi implementada: `interfaces-graficas/openspec/changes/archive/` não tem
 commits em quatro tecnologias, 65 com o Lit; a conta abaixo é de antes
 do Lit e com 11 mudanças, sem o bolão e o "lembrar meu nome") e as
 refatorações da terceira (24 a 28; 30 a 35 com o Lit) aparecem no corpo
-como trechos do diff, já contados nas páginas da análise. As versões
-inteiras de cada rodada no anexo estão fora de cogitação (decisão do
-autor em 2026-10-25): a segunda rodada cresceria ≈ 30 linhas por
+como trechos da saída do `git diff`, já contados nas páginas da
+análise. As versões inteiras de cada rodada no anexo estão fora de
+cogitação (decisão do autor em 2026-10-25): a segunda rodada cresceria ≈ 30 linhas por
 mudança por implementação (suposição do agente pelos protótipos de
 2026-10-12 e 2026-10-13, `docs/metodo-da-avaliacao.md`, seção
-"*Benchmark* de notação e requisitos da segunda rodada"), 44 diffs × 30
+"*Benchmark* de notação e requisitos da segunda rodada"), 44 commits × 30
 ≈ +1.320 linhas, as 28 versões dela ≈ 115 páginas; as 24 a 28 versões
 da terceira, cada uma do tamanho da segunda, ≈ 129 a 160; e o anexo
 iria a 82 + 115 + 129 a 160 ≈ 330 a 360 páginas, o quádruplo das ≈ 82

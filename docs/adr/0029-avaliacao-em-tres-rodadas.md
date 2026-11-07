@@ -51,10 +51,10 @@ seção "Requisitos típicos de interface para a segunda rodada"), na
 ordem da lista abaixo, fixada antes da análise. As 13 mudanças se fazem
 primeiro no Web Component e no React, depois no Solid e por último no
 Lit, que sai antes do Solid no corte. Latências, tentativas, prazos e intervalos
-ficam fixos no domínio, e o menor diff de cada mudança mede a
+ficam fixos no domínio, e a menor edição de cada mudança mede a
 viscosidade de repetição e de efeito dominó (Blackwell e Green 2003, p.
 115), no desenho do *straw test* de Green e Petre (1996, p. 162), com o
-diff no lugar do tempo de edição; a terceira rodada se mede igual. São
+`git diff` no lugar do tempo de edição; a terceira rodada se mede igual. São
 13 mudanças, 52 commits:
 
 - Contador: a lista de contadores, com a remoção e o total derivado;
@@ -149,7 +149,7 @@ bem menos, mas o único passo da propagação nas duas primeiras rodadas
 mudava também a montagem e o modelo de componente, com o controle fora do
 núcleo, no Lit do entorno (falha o primeiro).
 Em vez de: o corte também pelo resultado da leitura, com um critério
-escrito antes dela, em que o Lit pararia se os diffs dele e do React
+escrito antes dela, em que o Lit pararia se as mudanças dele e as do React
 tocassem os mesmos trechos; pouparia a leitura que nada acrescenta, mas a
 parada dependeria do que se leu, e o critério pediria defesa própria
 (falha o quinto).

@@ -244,7 +244,7 @@ dele)
 
 **Passada**:
 Uma leitura inteira de um bloco do texto, ou de um ramo, com um fim só:
-a passada de corte, a passada sobre o diff antes do commit, a primeira e
+a passada de corte, a passada sobre o `git diff` antes do commit, a primeira e
 a segunda passada da checagem adversarial, a de cada revisão do ramo.
 _Avoid_: rodada (é da avaliação; "rodada de corte", "rodada sobre o
 diff" e as rodadas da revisão do ramo até 2026-10-26); revisão sozinha
@@ -264,12 +264,12 @@ ramo)
 **Texto não aprovado**:
 O que o `git diff HEAD -- texto/` mostra no checkout principal: o que o
 autor escreveu, ou pediu ao agente que editasse, e ainda não passou pela
-passada sobre o diff nem pelo aprovo dele (ADR 0023). O HEAD é o texto
+passada sobre o `git diff` nem pelo aprovo dele (ADR 0023). O HEAD é o texto
 aprovado; a parte que o autor escreveu, posta no índice antes das
 correções do agente, é a versão do autor.
 _Avoid_: rascunho (o nome até 2026-11-01, herdado dos arquivos de
 sessão do agente em `tmp/`, sugere texto que o agente redige); texto não
-revisado (a passada sobre o diff não basta, falta o aprovo do autor);
+revisado (a passada sobre o `git diff` não basta, falta o aprovo do autor);
 texto do autor (o agente também edita o `.org`, a pedido do autor)
 
 **Estado**:
@@ -557,9 +557,9 @@ _Avoid_: alteração (é a do estado; o Git, o VS Code e o GitHub em
 português chamam assim o que entra num commit, e o trabalho diz commit);
 modificação (a atividade das DCs); acréscimo (não cobre a refatoração da
 terceira rodada); proposta para a mudança inteira (a proposta é o
-documento do porquê); versão; mudança para o diff de uma tecnologia (é o
-commit dela); mudança para o que acontece com a diferença entre rodadas. O
-estranho não é o substantivo, e sim o que o cerca: "onze mudanças,
+documento do porquê); versão; mudança para o que se escreve numa
+tecnologia (é o commit dela); mudança para o que acontece com a
+diferença entre rodadas. O estranho não é o substantivo, e sim o que o cerca: "onze mudanças,
 acrescentadas uma por commit" (mudança acrescentada), que virou "feitas";
 "os nomes da mudança entre rodadas", que virou "o que acontece com a
 diferença de uma rodada a outra" (2026-10-13)

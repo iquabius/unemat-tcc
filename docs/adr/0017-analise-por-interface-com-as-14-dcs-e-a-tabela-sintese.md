@@ -28,11 +28,11 @@ os `import`, e depois as 14 DCs, cada uma em poucas linhas, citando as
 linhas da listagem em vez de repetir o trecho, e com "sem diferença"
 quando os modelos de programação não diferem nela, onde Kiss omite a
 dimensão (p. 12). Dentro da seção ficam as rodadas da interface: a
-segunda, com o diff de cada mudança, e, na Busca, no Login e no Placar
-ao Vivo, a terceira, com os cinco passos do ADR 0029. Cada passo entra
-no corpo, junto da análise dele, como diff quando o diff é mais curto
-que a listagem nova, senão como a listagem nova inteira, com as linhas
-que mudaram realçadas; o entorno segue a mesma regra (ADR 0042). O
+segunda, com a saída do `git diff` de cada mudança, e, na Busca, no
+Login e no Placar ao Vivo, a terceira, com os cinco passos do ADR 0029.
+Cada passo entra no corpo, junto da análise dele, como a saída do `git
+diff` quando ela é mais curta que a listagem nova, senão como a listagem
+nova inteira, com as linhas que mudaram realçadas; o entorno segue a mesma regra (ADR 0042). O
 anexo guarda só o domínio de cada interface (ADR 0010), que as
 listagens chamam e que o leitor consulta sem ler em sequência; o estilo,
 o HTML, a configuração e os testes ficam no repositório, citado pela
@@ -89,8 +89,8 @@ Em vez de: nas rodadas que modificam o código, só as DCs do perfil de
 modificação, pela "tentative tabulation" de Green e Blackwell (1998)
 que Blackwell e Green (2003, p. 118) citam (proposta de 2026-10-24);
 pouparia texto, mas a tabela é tentativa, o tutorial não tem entrada no
-`refs.bib`, e as DCs fora do perfil ficariam sem resposta no diff
-(falha o segundo).
+`refs.bib`, e as DCs fora do perfil ficariam sem resposta na saída do
+`git diff` (falha o segundo).
 Em vez de: as 14 mais as candidatas propostas depois (Blackwell et al.
 2001, p. 335-336; Green et al. 2006, p. 336-337); cobriria mais, mas as
 próprias fontes as declaram candidatas (falha o segundo).
@@ -101,7 +101,7 @@ implementações, com cenas e capturas, na primeira e na segunda rodada,
 mais as refatorações da terceira, e o prazo só se ajusta pela ordem de
 corte do ADR 0029; a conclusão de cada DC se espalha pelas seções até a
 síntese; as quatro DCs do ambiente de edição podem render pouco no
-código, e muitas DCs repetem "sem sinal no diff" até a revisão do
+código, e muitas DCs repetem "sem sinal na mudança" até a revisão do
 texto; "sem diferença", "anulada" e "surgida" dependem da leitura do
 mesmo avaliador, e os seis valores da linha não vêm de fonte
 (`docs/metodo-da-avaliacao.md`, seção "O que muda entre rodadas:

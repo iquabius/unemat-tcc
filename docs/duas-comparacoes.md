@@ -443,8 +443,9 @@ Cuidados:
   dos ambientes maiores. Que tudo isso valha para as refatorações daqui é leitura
   nossa.
 - **Os nomes.** Nenhuma fonte lida separa as duas comparações por esses nomes, que
-  são deste trabalho. "Diff" fica só para o comando `git diff`, a saída dele e o
-  formato `.diff` (decisão do autor em 2026-11-06).
+  são deste trabalho. "Diff" fica só para o comando `git diff`, o formato
+  `.diff` e o nome do `latexdiff` (decisões do autor em 2026-11-06 e
+  2026-11-07).
 
 ## Histórico
 
