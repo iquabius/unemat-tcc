@@ -53,11 +53,11 @@ perguntas". É o mecanismo das siglas, que já dá o link e a prévia (ADR
 perguntas a NBR 14724 não menciona (falha o quarto).
 Em vez de: o enunciado escrito em `intro.org` e copiado num arquivo de
 `latex/` para o balão, com um teste que confira as duas versões. O
-diff em palavras e o `metricas_texto.py` continuam vendo a frase, mas cada
+`git diff` em palavras e o `metricas_texto.py` continuam vendo a frase, mas cada
 mudança da pergunta se escreve duas vezes (falha o terceiro).
 Custo:
 
-- o `.org` e o diff em palavras mostram `{{{enun-p1}}}` na introdução, e
+- o `.org` e o `git diff` em palavras mostram `{{{enun-p1}}}` na introdução, e
   não a frase, que se revisa em `texto/perguntas.setup`; o
   `metricas_texto.py` não mede o enunciado, nem na introdução nem no
   arquivo dos macros, cujas linhas `#+MACRO` ele pula;

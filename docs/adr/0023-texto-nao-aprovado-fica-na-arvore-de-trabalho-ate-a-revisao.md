@@ -19,17 +19,18 @@ Critérios:
 
 O texto não aprovado fica na árvore de trabalho do `texto/*.org` no
 checkout principal, onde o autor escreve, até a revisão: o HEAD é o
-texto aprovado, e só a passada sobre o diff e o aprovo do autor levam
-uma frase ao commit (decisões do autor em 2026-10-04 e, para a revisão
-no diff, em 2026-10-06; o nome, em 2026-11-01). A versão do autor vai
-para o índice, o agente aplica por cima, de uma vez, as correções da passada, a mecânica numa
-linha e a de sentido com o motivo e a fonte lida no PDF, e o autor lê
-o diff inteiro e desfaz o hunk que recusar. Antes vem a passada de
-corte, aplicada e revisada do mesmo modo e, desde 2026-10-07, sem meta
-de palavras. Antes de aplicar, pergunta-se só a decisão do autor
-(método, rótulo, recorte, critério), a correção que derruba uma
-conclusão e o movimento que tira ou enfraquece um elo. O procedimento
-está em `texto/AGENTS.md` e na skill `revisao-de-texto`.
+texto aprovado, e só a passada sobre o `git diff` e o aprovo do autor
+levam uma frase ao commit (decisões do autor em 2026-10-04 e, para a
+revisão no `git diff`, em 2026-10-06; o nome, em 2026-11-01). A versão
+do autor vai para o índice, o agente aplica por cima, de uma vez, as
+correções da passada, a mecânica numa linha e a de sentido com o
+motivo e a fonte lida no PDF, e o autor lê o `git diff` inteiro e
+desfaz o hunk que recusar. Antes vem a passada de corte, aplicada e
+revisada do mesmo modo e, desde 2026-10-07, sem meta de palavras. Antes
+de aplicar, pergunta-se só a decisão do autor (método, rótulo, recorte,
+critério), a correção que derruba uma conclusão e o movimento que tira
+ou enfraquece um elo. O procedimento está em `texto/AGENTS.md` e na
+skill `revisao-de-texto`.
 
 Em vez de: cada correção e cada movimento do corte no chat, uma decisão
 por mensagem (decisão de 2026-10-04); nada passa sem aprovo explícito,
@@ -52,10 +53,10 @@ II, X, p. 15, só põe a metodologia na introdução), e as últimas palavras
 custavam um elo (falha o quinto).
 Em vez de: cortar dentro da passada da frase; nada sairia sem o autor
 ver, mas a frase que sai seria revisada com fonte (falha o quarto).
-Custo: a correção de sentido que o autor não notar no diff entra; o
+Custo: a correção de sentido que o autor não notar no `git diff` entra; o
 checkout principal guarda texto não aprovado por dias, e os commits ali
 nomeiam os arquivos; se um movimento enfraquece um elo é julgamento do
-agente, que só o diff mostra; sem meta, o bloco pode crescer de novo
+agente, que só o `git diff` mostra; sem meta, o bloco pode crescer de novo
 com as ilustrações, e cada fonte que sai pode deixar outra afirmação
 sem apoio.
 
