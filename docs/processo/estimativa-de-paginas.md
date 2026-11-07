@@ -28,7 +28,7 @@ autor em 2026-11-04).
 - fora: entorno +14
 
 **Resumo, detalhes:**
-- Análise: com as listagens e as saídas do `git diff` do núcleo no corpo
+- Análise: o código e as mudanças do núcleo no corpo
 - Anexo de código: só o domínio; o código do núcleo vai ao corpo, junto
   da análise (ADR 0017)
 - Delineamento: o núcleo, nove células; a 1.ª rodada nas sete interfaces,
@@ -37,8 +37,8 @@ autor em 2026-11-04).
 - Em aberto: o entorno do núcleo depois da análise, só o Cycle.js, fora
   da conta acima e o primeiro a sair no corte: PDF sem anexo +14, análise
   +14, anexo 0, PDF com anexo +14
-- Em aberto: o Solid na 1.ª rodada, da saída do `git diff` contra o React
-  à listagem inteira: +7 no PDF sem anexo, na análise e no PDF com
+- Em aberto: o Solid na 1.ª rodada, do `git diff` do React à
+  listagem inteira: +7 no PDF sem anexo, na análise e no PDF com
   anexo, 0 no anexo
 
 ## A forma do Resumo
