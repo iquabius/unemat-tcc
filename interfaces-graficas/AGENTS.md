@@ -129,9 +129,10 @@ para a especificação ser revisada antes do código:
 
 ### Mudança numa especificação
 
-A mudança entre rodadas, cada funcionalidade e requisito de orquestração
-da segunda rodada, entra como *delta spec*, pelos passos abaixo, e o
-delta arquivado é o que o texto cita como a mudança da rodada (ADR 0030).
+A mudança entre rodadas, cada funcionalidade e requisito de combinação
+de eventos da segunda rodada, entra como *delta spec*, pelos passos
+abaixo, e o delta arquivado é o que o texto cita como a mudança da
+rodada (ADR 0030).
 
 A mudança dentro de uma rodada (correção, redação, as regras e os
 controles novos da primeira rodada, como o envio que ignora o reenvio)
