@@ -518,6 +518,13 @@ conferidas.
   2026-11-04). Sem elas, a conferência acusa as imagens com texto, com o
   código intacto. A fonte que um `estilo.css` novo pedir por nome genérico
   entra nesse arquivo.
+- A pasta de destino de um `git mv` pode já existir com os restos não
+  versionados de outra árvore (`dist/`, `node_modules/`), como depois de
+  um `git reset --hard`, e então o `git mv a/lit b/lit` põe o projeto em
+  `b/lit/lit/` (2026-10-31). Antes do movimento, confira com `git
+  ls-files <destino>` que o destino não tem nada versionado e apague-o
+  se só tiver restos; depois, confira que nenhum `package.json` ficou um
+  nível abaixo do esperado.
 
 ## Autorais e o que sai da análise
 
