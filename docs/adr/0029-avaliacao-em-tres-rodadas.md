@@ -110,7 +110,7 @@ RxJS, e não o xstream, que o Cycle.js usa: o RxJS teve
 465.671.414 downloads de 2026-09-12 a 2026-10-11, contra 1.080.953, e o
 xstream não tem versão nova desde a 11.14.0, de 2020; o xstream entra
 no entorno, junto do Cycle.js (ADR 0042). A biblioteca do ecossistema,
-a máquina de estados tipada (o XState), a API nova da plataforma (o
+o Effect no React e no Solid (ADR 0013), a máquina de estados tipada (o XState), a API nova da plataforma (o
 `Observable` do WICG) e os padrões de projeto (o *Command* no desfazer
 do Desenhador de Círculos) vão aos trabalhos futuros da conclusão, com o peso
 do *toolkit* que Kiss achou (p. 56); a medida das bibliotecas fica em

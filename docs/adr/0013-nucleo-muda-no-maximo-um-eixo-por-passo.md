@@ -111,6 +111,21 @@ recomendação do agente em 2026-11-06; é uma biblioteca de concorrência
 estruturada e efeitos, com a espera escrita como `yield*`, mas teve
 68.080 downloads de 2026-09-30 a 2026-10-29, contra 204.640.395 do `effect` (decisão do
 autor).
+Em vez de: o React com Effect na célula sequencial, no lugar do Web
+Component com Effect ou como sétimo passo, a partir do React ou do
+Solid (proposta de 2026-11-08); a coluna da re-renderização teria os
+quatro modos da orquestração, mas a documentação do `effect` 4.1.2 não
+mostra a ponte entre o laço que espera o evento e a tela, e o estado
+sairia do componente para um `SubscriptionRef`; os átomos oficiais
+(`@effect/atom-react` e `@effect/atom-solid` 4.1.2, todos `unstable`)
+deixam o React e o Solid nas células que eles já ocupam, ou nas do
+RxJS, e mudariam a biblioteca, e não o modo; a troca tiraria o Web
+Component da terceira rodada, e o passo a mais custaria cerca de 17
+páginas, as da linha "4. o Web Component com Effect" de
+`docs/processo/estimativa-de-paginas.md`, estimativa do agente (falha
+o último critério; decisões do autor). O Effect no React e no Solid
+vai aos trabalhos futuros da conclusão, como estudo das bibliotecas
+(tcc-iitg).
 Em vez de: o redux-saga na linha sequencial; é o representante popular
 (5.610.681 downloads de 2026-09-30 a 2026-10-29), mas o passo traz o
 *store* do Redux junto, e a saga põe em sequência os efeitos, com o estado
@@ -149,6 +164,8 @@ quadrado testa só nas três interfaces da terceira rodada.
 Fontes: downloads na API do npm (2026-09-30 a 2026-10-29); a documentação
 do Effection e do redux-saga, lida em 2026-10-31; a documentação e o
 `dist/` do `effect` 4.1.2 e a documentação do React, "Legacy React APIs",
-lidos em 2026-11-06; os tipos do `solid-js` 1.9.15;
+lidos em 2026-11-06; a referência da API do Effect v4 e o código do
+`effect`, do `@effect/atom-react` e do `@effect/atom-solid` 4.1.2,
+lidos em 2026-11-08; os tipos do `solid-js` 1.9.15;
 `tmp/pesquisas/2026-10-29-celulas-dos-eixos/levantamento.md` (fora do
 git), com o esboço C e a grade; tarefas tcc-uji5, tcc-dpci e tcc-uzy0.
