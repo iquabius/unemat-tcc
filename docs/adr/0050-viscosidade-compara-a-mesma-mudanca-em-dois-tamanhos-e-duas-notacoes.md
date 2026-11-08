@@ -57,6 +57,11 @@ A saída do `git diff` apaga a ordem (`docs/duas-comparacoes.md`, seção
 "O que o `git diff` apaga: a ordem"), e as duas viscosidades podem
 andar em sentidos opostos (Roast e Siddiqi 1996, p. 9).
 
+Cada versão, um nó do grafo das versões, é uma pasta, com o teste dela.
+A saída de cada comparação vem do `git diff
+--no-index` entre duas pastas e se grava num `.diff`, sem commit nem
+ramo por versão no repositório do TCC.
+
 A saída que conta é a menor que se achou no uso recomendado:
 
 - a base é fixa: o código da primeira rodada com o contrato de
@@ -73,7 +78,8 @@ A saída que conta é a menor que se achou no uso recomendado:
 
 Decisões do autor em 2026-11-06, a saída que conta, em 2026-11-07, as
 duas bases, a ordem nova e os dois rótulos, e em 2026-11-08, o passo a
-partir da versão anterior à mudança e o lugar no corte.
+partir da versão anterior à mudança, o lugar no corte e a pasta por
+versão.
 
 Em vez de: a menor edição de cada mudança, no código em que ela se faz,
 para as duas viscosidades, e a terceira rodada medida igual (ADR 0029,
@@ -95,6 +101,10 @@ Em vez de: a mudança imaginada, como em Kiss (2014, p. 47), que supõe
 o arrastar e o salvar como requisitos novos e descreve a edição nas
 duas soluções sem fazê-la; não pede código, mas o juízo do avaliador
 fica no lugar da edição (falha o primeiro).
+Em vez de: cada versão num commit ou num ramo do repositório do TCC;
+a medida passaria a depender de ramos e commits reais no repositório
+do texto ("Melhor não depender de ramos ou commits reais no
+repositório do tcc", o autor em 2026-11-08).
 Em vez de: só a viscosidade de repetição, como Bayrak et al. (2017, p.
 466-467), que limitam a medida a ela porque a de efeito dominó é mais
 difícil de examinar; é mais simples, mas um rótulo só esconde uma das
@@ -107,10 +117,16 @@ Em vez de: a saída na forma que a documentação descreve, sem buscar a
 menor; fica mais perto do código real, mas, onde a documentação admite
 duas formas, o número depende de quem escreveu (falha o terceiro).
 
-Custo: 12 commits a mais na segunda rodada (três interfaces e quatro
-tecnologias) e 18 na terceira (um em cada uma das seis colunas novas
+Custo: 12 versões a mais na segunda rodada (três interfaces e quatro
+tecnologias) e 18 na terceira (uma em cada uma das seis colunas novas
 das três interfaces), com 42 saídas do `git diff` lidas só na
-viscosidade e um registro da ordem para cada uma; o Contador, a Reserva
+viscosidade e um registro da ordem para cada uma; uma pasta por versão
+dá 128 pastas, contra 46 com uma por implementação (as 28 da primeira
+rodada e as 18 colunas novas da terceira), e o teste de cada versão é
+código novo, que a proposta do agente faz escolher os cenários pela
+lista das mudanças que a pasta traz; se as pastas não bastarem,
+o código vai a um repositório git à parte, como artefato da pesquisa;
+o Contador, a Reserva
 de Passagem, a Planilha e o Desenhador de Círculos ficam sem rótulo de
 viscosidade da primeira à segunda rodada; a ordem registrada é a de
 quem implementou, um caminho entre outros, e a relação entre os
