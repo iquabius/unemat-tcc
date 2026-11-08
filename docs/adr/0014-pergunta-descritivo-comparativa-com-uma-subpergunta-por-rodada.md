@@ -20,7 +20,8 @@ A pergunta é descritivo-comparativa, com uma subpergunta por rodada
 de eventos" no lugar de "requisitos de orquestração", porque
 orquestração passou a nomear o eixo do código, `GLOSSARY.md`; revista
 em 2026-11-03, com os derivados na glosa da propagação e o "código
-estendido" no lugar do "código da segunda rodada"):
+estendido" no lugar do "código da segunda rodada", e em 2026-11-08, com
+as quatro tecnologias do núcleo na P1.1, ADR 0013):
 
 - (P1) Pelas DCs, como difere a usabilidade da notação do código de
   interfaces gráficas entre modelos de programação que vão do
@@ -28,7 +29,7 @@ estendido" no lugar do "código da segunda rodada"):
   tela, e na orquestração, do evento ao estado?
 - (P1.1) Como muda essa diferença quando o código cresce, com
   funcionalidades e requisitos de combinação de eventos acrescentados a
-  cada interface, iguais no Web Component e no React?
+  cada interface, iguais nas quatro tecnologias?
 - (P1.2) E como ela muda quando o código estendido se refatora, sem
   mudar o comportamento, um modo de cada vez, até a orquestração por
   acumulação e a propagação por combinadores?
@@ -37,7 +38,7 @@ estendido" no lugar do "código da segunda rodada"):
 diferenças, como as DCs, que "are not good or bad in themselves"
 (Blackwell e Green 2003, cópia). A P1 diz o espectro em vez de contar
 os modelos, porque o modelo de programação é a célula dos dois eixos, e
-o núcleo e o entorno passam por oito delas (ADR 0021). Os rótulos
+a análise lê nove delas, todas no núcleo (ADRs 0013 e 0021). Os rótulos
 hierárquicos dizem a subordinação, sem frase que só conte as
 subperguntas: num levantamento de 2026-10-13, dos 13 trabalhos (entre
 25) com perguntas em dois níveis, dez marcam o nível pela numeração
@@ -48,7 +49,8 @@ escala" fica na motivação.
 O objetivo geral compara, segundo as DCs, a usabilidade das notações de
 modelos de programação que vão do imperativo ao declarativo, em
 interfaces típicas da web, em TypeScript (ADR 0001). Os específicos
-implementam as sete interfaces no Web Component e no React, estendem-nas
+implementam as sete interfaces no Web Component, no Lit, no React e no
+Solid, estendem-nas
 na segunda rodada e refatoram três delas na terceira, um modo por passo
 (ADRs 0002, 0013 e 0029), avaliam-nas pelas 14 DCs em cada rodada (ADR
 0017) e sintetizam, por exigência de coordenação, o que cada modelo de
