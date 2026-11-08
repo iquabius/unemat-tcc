@@ -117,30 +117,29 @@ do *toolkit* que Kiss achou (p. 56); a medida das bibliotecas fica em
 
 Só o prazo corta; o resultado da leitura não tira nada, e o texto declara
 até onde cada leitura foi. Se o prazo apertar, sai nesta ordem, fixada
-antes da análise (decisões do autor em 2026-10-24, 2026-10-25, 2026-10-31
-e 2026-11-06); nos itens 1 a 7, o que sai primeiro se faz por último, e o
-bolão, o "lembrar meu nome" e o Login ficam fora dessa regra:
+antes da análise (decisões do autor em 2026-10-24, 2026-10-25,
+2026-10-31, 2026-11-06 e 2026-11-07); nos itens 1 a 5, o que sai
+primeiro se faz por último, e o bolão, o "lembrar meu nome" e o Login
+ficam fora dessa regra:
 
 1. o Cycle.js, o entorno (ADR 0042);
-2. a leitura do React com `useReducer` contra o Solid com mensagem;
-3. o Solid com mensagem: o lado do React se lê direto, do React ao React
-   com RxJS, e o Solid com RxJS se escreve com o mesmo *reducer* no `scan`;
-4. o Lit na segunda rodada, até onde o prazo deixar, na ordem da lista: ele
+2. o Lit na segunda rodada, até onde o prazo deixar, na ordem da lista: ele
    fica na primeira;
-5. o Solid na segunda rodada: ele fica na primeira e na terceira, que volta
+3. o Solid na segunda rodada: ele fica na primeira e na terceira, que volta
    a ter o passo do React ao Solid;
-6. o Web Component com Effect, e a fileira sequencial fica sem código;
-7. o Solid na primeira rodada: ele fica só na terceira, como refatoração
+4. o Web Component com Effect, e a fileira sequencial fica sem código;
+5. o Solid na primeira rodada: ele fica só na terceira, como refatoração
    do React;
-8. o bolão;
-9. o "lembrar meu nome";
-10. o Login na terceira rodada.
+6. o bolão;
+7. o "lembrar meu nome";
+8. o Login na terceira rodada.
 
 O bolão e o "lembrar meu nome" saem inteiros, em todas as tecnologias, e o
 que sai vai aos trabalhos futuros da conclusão. Não saem o Web Component, o Lit e o React na primeira rodada,
 o Web Component e o React na segunda, a Busca e o Placar ao Vivo na
-terceira nem o tipo de exigência que só uma mudança traz: a lista de
-contadores (a remoção com a identidade dos que ficam) e o campo do
+terceira, o Solid com mensagem e a leitura dele contra o React com
+`useReducer` (decisão do autor em 2026-11-07) nem o tipo de exigência
+que só uma mudança traz: a lista de contadores (a remoção com a identidade dos que ficam) e o campo do
 diâmetro (os dois sentidos).
 
 Em vez de: o desenho de 2026-10-31, com o Web Component e o React na
@@ -154,6 +153,12 @@ escrito antes dela, em que o Lit pararia se as mudanças dele e as do React
 tocassem os mesmos trechos; pouparia a leitura que nada acrescenta, mas a
 parada dependeria do que se leu, e o critério pediria defesa própria
 (falha o quinto).
+Em vez de: a leitura do React com `useReducer` contra o Solid com
+mensagem e o Solid com mensagem logo depois do Cycle.js no corte
+(decisão de 2026-11-06); o primeiro passo de código a sair seria o do
+*reducer* sobre um sinal, que não tem primitiva no `solid-js` nem
+protótipo (ADR 0013), mas o quadrado perderia o lado da orquestração por mensagem, e a
+P1.2 ficaria sem ele (falha o quinto).
 Em vez de: a terceira rodada na biblioteca que o ecossistema de cada
 tecnologia mais usa, na Reserva de Passagem e no Placar ao Vivo, em 2
 pares e 10 refatorações (decisão de 2026-10-29, com a medida do ADR

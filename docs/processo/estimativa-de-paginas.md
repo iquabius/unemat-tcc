@@ -170,20 +170,20 @@ dizer a forma das outras duas.
 PDF sem o anexo = 72 + análise; PDF com o anexo = PDF sem o anexo + 20.
 
 O que cada item do corte do ADR 0029 tira da conta inteira, um de cada
-vez, pelas mesmas frações (estimativa do agente):
+vez, pelas mesmas frações (estimativa do agente). A leitura do React com
+`useReducer` contra o Solid com mensagem e o Solid com mensagem, ≈ 10
+páginas cada um, saíram do corte em 2026-11-07:
 
 | Corte | Páginas |
 |---|---|
 | 1. o Cycle.js | −14, fora da conta |
-| 2. a leitura do React com `useReducer` contra o Solid com mensagem | ≈ −10 |
-| 3. o Solid com mensagem | ≈ −10 |
-| 4. o Lit na segunda rodada | até ≈ −22 |
-| 5. o Solid na segunda rodada | ≈ −22, menos ≈ 10 do passo do React ao Solid que volta à terceira |
-| 6. o Web Component com Effect | ≈ −14 |
-| 7. o Solid na primeira rodada | ≈ −16 a −23 |
-| 8. o bolão | ≈ −5, os quatro commits; a prosa, por interface, fica |
-| 9. o "lembrar meu nome" | ≈ −5, os quatro commits; a prosa, por interface, fica |
-| 10. o Login na terceira rodada | ≈ −27 |
+| 2. o Lit na segunda rodada | até ≈ −22 |
+| 3. o Solid na segunda rodada | ≈ −22, menos ≈ 10 do passo do React ao Solid que volta à terceira |
+| 4. o Web Component com Effect | ≈ −14 |
+| 5. o Solid na primeira rodada | ≈ −16 a −23 |
+| 6. o bolão | ≈ −5, os quatro commits; a prosa, por interface, fica |
+| 7. o "lembrar meu nome" | ≈ −5, os quatro commits; a prosa, por interface, fica |
+| 8. o Login na terceira rodada | ≈ −27 |
 
 ## A conta de 2026-11-04: o delineamento e o glossário
 
