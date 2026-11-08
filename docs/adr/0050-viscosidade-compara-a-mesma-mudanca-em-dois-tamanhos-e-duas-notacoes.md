@@ -1,4 +1,4 @@
-# 0050. A viscosidade se mede na mesma mudança feita em duas bases
+# 0050. A viscosidade compara a mesma mudança em dois tamanhos e duas notações
 
 2026-11-08. O leitor da viscosidade não sabe de onde vem a diferença
 entre as tecnologias. Pelo ADR 0029, a menor edição de cada mudança,
@@ -22,9 +22,9 @@ Critérios:
   rodada;
 - a regra decide antes da leitura, e não pelo resultado dela.
 
-A viscosidade se mede na mesma mudança feita em duas bases. Em cada
-interface da terceira rodada, a mudança medida é a última da segunda,
-por uma ordem nova:
+A viscosidade compara a mesma mudança em dois tamanhos e duas
+notações. Em cada interface da terceira rodada, a mudança medida é a
+última da segunda, por uma ordem nova:
 
 - na Busca, a espera de 300 ms, depois do *combobox*;
 - no Login, a quarentena depois de três falhas, depois do "lembrar meu
