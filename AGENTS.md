@@ -441,6 +441,18 @@ aprovar o conteúdo; o texto fica na árvore, para a sessão do texto".
 que a sessão não commita tem dono no pedido: a sessão, pelo título, que
 o commitará.
 
+As sessões em paralelo andam numa ordem que mantém as decisões
+coerentes (decisão de 2026-10-12): antes de abri-las, cruze o que cada
+tarefa muda com o que os ramos em curso mudam (`git worktree list`,
+`git log main..<ramo>`) e registre a ordem no `bd` (`bd dep add
+--blocked-by`). O pedido de cada uma confere no início que o
+pré-requisito já está no ramo principal, e não só fechado no `bd`, e
+para se não estiver. O pedido não manda criar worktree, porque o app
+pode já abrir a sessão numa: manda conferir `pwd` e `git worktree list`
+e seguir o passo 1 de "Código: ramo, revisão, merge". O estado das
+sessões se diz pelos ramos, pelas worktrees e pelo `bd`, porque uma
+sessão nova pode estar só começando.
+
 Antes de dizer ao autor que terminou, que não há nada em aberto ou que
 a sessão pode ser arquivada, e em todo relatório final a outra sessão,
 a sessão lista o que escreveu e ainda está fora do HEAD: cada caminho e
