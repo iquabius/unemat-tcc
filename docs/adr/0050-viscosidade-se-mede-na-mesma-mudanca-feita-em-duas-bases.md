@@ -37,14 +37,14 @@ mudança nas duas bases, o código pequeno e o que cresceu. Green e
 Petre (1996, p. 162) esperam que a viscosidade cresça com o programa,
 sem medir, e as buscas de 2026-11-06 não acharam, pelo título e pelo
 resumo, fonte que faça a mesma mudança em dois tamanhos do mesmo
-programa. Na terceira rodada, a mudança se tira do código refatorado
-de cada coluna nova e se faz de novo na notação dela, e a viscosidade a
-compara com a mesma mudança na coluna de que o passo parte. É a mesma
-tarefa de manutenção em versões de comportamento igual, como em
-Prechelt et al. (2001, p. 1135), Vokáč et al. (2004, p. 151) e
-Ammerlaan et al. (2015, p. 505). Como a mudança é a última, o código
-sem ela tem o comportamento do penúltimo commit, que o teste desse
-commit confere.
+programa. Na terceira rodada, cada passo refatora o código da coluna de
+origem na versão anterior a essa mudança, e a coluna nova faz a mudança
+na notação dela; a viscosidade a compara com a mesma mudança na coluna
+de origem. É a mesma tarefa de manutenção em versões de comportamento
+igual, como em Prechelt et al. (2001, p. 1135), Vokáč et al. (2004, p.
+151) e Ammerlaan et al. (2015, p. 505). Como a mudança é a última, a
+versão anterior a ela é a penúltima da segunda rodada, cujo teste serve
+de rede ao passo, e nada se tira do código refatorado.
 
 Cada mudança medida leva dois rótulos, um por viscosidade:
 
@@ -60,8 +60,9 @@ andar em sentidos opostos (Roast e Siddiqi 1996, p. 9).
 A saída que conta é a menor que se achou no uso recomendado:
 
 - a base é fixa: o código da primeira rodada com o contrato de
-  responsabilidades (ADR 0048) e, na terceira, o código refatorado de
-  cada coluna, e nenhum se reescreve para encurtar a saída;
+  responsabilidades (ADR 0048) e, na terceira, o de cada coluna nova,
+  refatorado até a versão anterior à mudança, e nenhum se reescreve para
+  encurtar a saída;
 - valem só as formas com o que a tecnologia traz, no uso que a
   documentação dela recomenda, e o contrato continua valendo depois da
   mudança;
@@ -70,8 +71,9 @@ A saída que conta é a menor que se achou no uso recomendado:
 - se outra forma mudar a ordem entre as tecnologias, o texto registra
   as duas, e a DC não atribui a diferença ao modelo de programação.
 
-Decisões do autor em 2026-11-06, a saída que conta, e em 2026-11-07, as
-duas bases, a ordem nova e os dois rótulos.
+Decisões do autor em 2026-11-06, a saída que conta, em 2026-11-07, as
+duas bases, a ordem nova e os dois rótulos, e em 2026-11-08, o passo a
+partir da versão anterior à mudança.
 
 Em vez de: a menor edição de cada mudança, no código em que ela se faz,
 para as duas viscosidades, e a terceira rodada medida igual (ADR 0029,
@@ -79,6 +81,12 @@ para as duas viscosidades, e a terceira rodada medida igual (ADR 0029,
 crescimento do código, o passo da terceira rodada mede a ida de uma
 notação a outra, e a ordem do efeito dominó se perde (falha o primeiro
 e o segundo critério).
+Em vez de: o passo a partir do código inteiro da segunda rodada, com a
+mudança tirada do código refatorado e feita de novo (decisão de
+2026-11-07); o passo leva todo o código da segunda rodada, mas pede 36
+commits, e quem tira a mudança escolhe a base da medida e pode deixá-la
+pronta para a nova, uma edição a mais, fora das regras do passo, que
+não se separa da conta (falha o terceiro).
 Em vez de: uma mudança nova, feita igual em todas as bases (24 commits
 na segunda rodada e 30 na terceira); a ordem das 13 mudanças ficaria
 como estava, mas pede especificação, teste e capturas novos (falha o
@@ -100,7 +108,7 @@ menor; fica mais perto do código real, mas, onde a documentação admite
 duas formas, o número depende de quem escreveu (falha o terceiro).
 
 Custo: 12 commits a mais na segunda rodada (três interfaces e quatro
-tecnologias) e 36 na terceira (dois em cada uma das seis colunas novas
+tecnologias) e 18 na terceira (um em cada uma das seis colunas novas
 das três interfaces), com 42 saídas do `git diff` lidas só na
 viscosidade e um registro da ordem para cada uma; o Contador, a Reserva
 de Passagem, a Planilha e o Desenhador de Círculos ficam sem rótulo de
@@ -109,14 +117,16 @@ quem implementou, um caminho entre outros, e a relação entre os
 objetivos indica a ordem sem dar a ótima (Roast e Siddiqi 1996, p. 5);
 outro desenho do programa muda a conta, como o Prolog de 13 a 9
 inserções ou trocas de linha (p. 7), e "o menor que se achou" não prova
-que é o menor possível; quem tira a mudança do código refatorado pode deixá-lo pronto para a nova,
-e o teste do penúltimo commit reduz o risco sem tirá-lo; a mudança
-feita de novo em cada coluna nova sai no corte junto da coluna, e o
-lugar da mudança na primeira base, na ordem de corte do ADR 0029, ainda
-não tem decisão.
+que é o menor possível; o passo refatora a versão anterior à mudança, e
+não o código inteiro da segunda rodada, e a mudança não se refatora:
+escreve-se na notação nova, por quem já sabe que ela vem, como na
+coluna de origem; a mudança feita em cada coluna nova sai no corte
+junto da coluna, e o lugar da mudança na primeira base, na ordem de
+corte do ADR 0029, ainda não tem decisão.
 
 Fontes: `tmp/revisao/2026-11-05-elos-da-cadeia/elo-4.md`, decisões 1 e
-3, `elo-5.md`, decisões 1 e 4, e `elo-6.md`, decisão 5 (fora do git);
+3, `elo-5.md`, decisões 1 e 4 e as decisões de 2026-11-08, e
+`elo-6.md`, decisão 5 (fora do git);
 `tmp/revisao/2026-11-05-elos-da-cadeia/buscas/elo4/` (fora do git), as
 buscas de 2026-11-06; Blackwell e Green (2003, p. 115); Green e Petre
 (1996, p. 162); Roast e Siddiqi (1996, p. 5, 7 e 9), em

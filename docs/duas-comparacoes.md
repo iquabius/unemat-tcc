@@ -119,17 +119,16 @@ flowchart TB
     R0 -->|espera| A["{espera}<br>sobre a 1.ª rodada"]
   end
   subgraph reducer["React com useReducer"]
-    U2["{combobox, espera}<br>refatoração"] -->|espera tirada| U1["{combobox}<br>não se lê"]
-    U1 -->|espera| U3["{combobox, espera}<br>na notação nova"]
+    U1["{combobox}<br>refatoração"] -->|espera| U3["{combobox, espera}<br>na notação nova"]
   end
-  R2 -.-> U2
+  R1 -.-> U1
   classDef cinza fill:#F1EFE8,stroke:#5F5E5A,color:#2C2C2A
   classDef teal fill:#E1F5EE,stroke:#0F6E56,color:#085041
   classDef coral fill:#FAECE7,stroke:#993C1D,color:#712B13
-  class R0,R1,R2,U2,U1 cinza
+  class R0,R1,R2,U1 cinza
   class A teal
   class U3 coral
-  linkStyle 1,2,4 stroke:#D85A30,stroke-width:2px
+  linkStyle 1,2,3 stroke:#D85A30,stroke-width:2px
 ```
 
 O exemplo do Contador, na seção seguinte, e a ilustração do passo da

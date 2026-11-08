@@ -90,9 +90,10 @@ por passo, em seis passos por interface:
 - React com RxJS → React com derivados no RxJS: a propagação dos
   derivados, do corpo do componente aos combinadores.
 
-São 18 refatorações e, por interface, oito leituras. Em cada coluna
-nova, a última mudança da segunda rodada se tira do código refatorado e
-se faz de novo na notação dela, para a viscosidade (ADR 0050). Além dos seis
+São 18 refatorações e, por interface, oito leituras. Cada passo
+refatora o código na versão anterior à última mudança da segunda rodada,
+e a coluna nova faz essa mudança na notação dela e chega ao
+comportamento da origem, para a viscosidade (ADR 0050). Além dos seis
 passos, duas leituras atravessam a propagação sem código novo, pelo `git diff --no-index` entre
 as pastas: o React com `useReducer` contra o Solid com mensagem, e o React
 com RxJS contra o Solid com RxJS, que fecha o quadrado do React, do Solid
@@ -193,7 +194,7 @@ sem resposta, e o corte deixado para o fim é o risco de Kiss: "The time
 unfortunately ran out" (p. 96) (falha o quinto).
 
 Custo: o prazo, com as rodadas antes do fechamento em 2026-11-20; 28
-implementações, 64 commits na segunda rodada, 18 refatorações e os 36
+implementações, 64 commits na segunda rodada, 18 refatorações e os 18
 commits da viscosidade na terceira, no núcleo, sem código ainda
 no RxJS nem no Effect; o passo do Web Component ao Lit muda também parte
 da montagem, e o do Lit ao React, a montagem e o modelo de componente
