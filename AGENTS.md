@@ -249,6 +249,13 @@ não juntado é provisório, e a história dele se condensa antes do merge
    solta: o trabalho em código começa numa sessão aberta no checkout
    principal. Uma tarefa por ramo, com um nome que a diga. A worktree
    usa o banco do `bd` do checkout principal (seção "Tarefas").
+   Nunca `git switch -c` no checkout principal: o ramo ali desvia para
+   ele os commits das outras sessões e do Emacs, como o ADR que caiu num
+   ramo em 2026-10-17. Antes de criar um ramo, confira `pwd` e `git
+   worktree list`, sem confiar no pedido: em 2026-10-24, um pedido disse
+   que a sessão rodava numa worktree, e ela estava no checkout
+   principal. Se o autor pedir o ramo ali, avise do risco antes; se
+   aparecer no ramo um commit alheio, diga a ele na hora.
 2. **Primeira versão commitada** assim que roda e as conferências passam
    (as capturas de `interfaces-graficas/AGENTS.md`, os testes de `bin/`).
    `GIT_REVISAO_BASE=$(git merge-base main HEAD)
