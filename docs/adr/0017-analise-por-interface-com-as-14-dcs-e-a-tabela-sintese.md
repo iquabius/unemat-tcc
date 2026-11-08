@@ -1,6 +1,6 @@
 # 0017. A análise por interface, com as 14 DCs e a tabela-síntese
 
-2026-10-31. O leitor do texto desconfia da evidência que o avaliador
+2026-11-08. O leitor do texto desconfia da evidência que o avaliador
 escolheu: escolher antes o que analisar exige prever qual interface e
 qual DC mostram cada diferença, e escolher depois, com o código pronto,
 parece escolha a dedo (Ledo et al. 2018). Lendo tudo, a análise precisa
@@ -18,26 +18,29 @@ Critérios:
 - a repetição entre rodadas e DCs sai na revisão da análise.
 
 A análise é por interface, com as 14 DCs e a tabela-síntese. As
-implementações do núcleo entram todas, as 14 da primeira rodada
-(ADR 0013), sem implementação a escolher. O capítulo da comparação
-(`texto/comparacao.org`) tem uma seção por interface, como o capítulo 3 de
-Kiss (2014, p. 17-55), com a especificação curta, as cenas, a captura
-da tela e, logo abaixo dela, em largura total e com as linhas
-numeradas, o módulo principal inteiro do Web Component e do React, sem
-os `import`, e depois as 14 DCs, cada uma em poucas linhas, citando as
-linhas da listagem em vez de repetir o trecho, e com "sem diferença"
-quando os modelos de programação não diferem nela, onde Kiss omite a
-dimensão (p. 12). Dentro da seção ficam as rodadas da interface: a
-segunda, com a saída do `git diff` de cada mudança, e, na Busca, no
-Login e no Placar ao Vivo, a terceira, com os cinco passos do ADR 0029.
-Cada passo entra no corpo, junto da análise dele, como a saída do `git
-diff` quando ela é mais curta que a listagem nova, senão como a listagem
-nova inteira, com as linhas que mudaram realçadas; o entorno segue a mesma regra (ADR 0042). O
-anexo guarda só o domínio de cada interface (ADR 0010), que as
-listagens chamam e que o leitor consulta sem ler em sequência; o estilo,
-o HTML, a configuração e os testes ficam no repositório, citado pela
-tag da versão (decisões do autor em 2026-10-31). A organização por
-interface é de 2026-10-17.
+implementações do núcleo entram todas, as 28 da primeira rodada
+(ADR 0013 e ADR 0029), sem implementação a escolher. O capítulo da
+comparação (`texto/comparacao.org`) tem uma seção por interface, como
+o capítulo 3 de Kiss (2014, p. 17-55), com a especificação curta, as
+cenas, a captura da tela e, logo abaixo dela, em largura total e com
+as linhas numeradas, o módulo principal inteiro do Web Component e do
+React, sem os `import`, e depois as 14 DCs, cada uma em poucas
+linhas, citando as linhas da listagem em vez de repetir o trecho, e
+com "sem diferença" quando os modelos de programação não diferem nela,
+onde Kiss omite a dimensão (p. 12). Dentro da seção ficam as rodadas
+da interface: a segunda, com a saída do `git diff` de cada mudança e,
+na Busca, no Login e no Placar ao Vivo, também a da última mudança
+feita sobre o código da primeira rodada (ADR 0050); e, nessas três
+interfaces, a terceira, com os seis passos e as duas leituras sem
+código novo do ADR 0029. Cada passo entra no corpo, junto da análise
+dele, como a saída do `git diff` quando ela é mais curta que a
+listagem nova, senão como a listagem nova inteira, com as linhas que
+mudaram realçadas; o entorno segue a mesma regra (ADR 0042). O anexo
+guarda só o domínio de cada interface (ADR 0010), que as listagens
+chamam e que o leitor consulta sem ler em sequência; o estilo, o HTML,
+a configuração e os testes ficam no repositório, citado pela tag da
+versão (decisões do autor em 2026-10-31). A organização por interface
+é de 2026-10-17.
 
 As DCs são as 14 canônicas, as 13 de Green e Petre (1996, p. 138-139)
 mais a provisoriedade (Green e Blackwell 1998, p. 11), com a face
@@ -53,14 +56,16 @@ script a versionar (tcc-hlh7).
 
 A síntese fecha o capítulo, no papel da seção 3.10 de Kiss (p. 56): uma
 tabela com uma coluna por modelo de programação, a célula dos dois
-eixos (ADR 0021), duas na primeira e na segunda rodada e seis com a
-terceira, em que a célula da tabela diz a posição do modelo na DC e de
-que interface vem cada evidência; a mesma tabela se lê por exigência de
-coordenação. Da primeira rodada para as outras, a linha de cada DC diz
-se a diferença entre os modelos fica mantida, ampliada, reduzida,
-anulada, invertida ou surgida, e a célula da tabela, se a posição sobe,
-desce ou fica igual. Posição é onde o modelo "lies on each dimension",
-e a coluna, o perfil dele (Blackwell e Green 2003, p. 108 e 118).
+eixos (ADR 0021), três na primeira e na segunda rodada, a de
+atribuição × re-renderização em duas subcolunas, Lit e React (ADR
+0013), e nove com a terceira, em que a célula da tabela diz a posição
+do modelo na DC e de que interface vem cada evidência; a mesma tabela
+se lê por exigência de coordenação. Da
+primeira rodada para as outras, a linha de cada DC diz se a diferença
+entre os modelos fica mantida, ampliada, reduzida, anulada, invertida
+ou surgida, e a célula da tabela, se a posição sobe, desce ou fica
+igual. Posição é onde o modelo "lies on each dimension", e a coluna, o
+perfil dele (Blackwell e Green 2003, p. 108 e 118).
 
 Em vez de: trechos por DC no corpo, com a listagem enxuta, e as
 listagens inteiras da primeira rodada no anexo (decisões de 2026-10-25);
@@ -95,20 +100,20 @@ Em vez de: as 14 mais as candidatas propostas depois (Blackwell et al.
 2001, p. 335-336; Green et al. 2006, p. 336-337); cobriria mais, mas as
 próprias fontes as declaram candidatas (falha o segundo).
 
-Custo: as listagens do núcleo na primeira rodada somam 1.488 linhas,
-cerca de 37 páginas no corpo, e o capítulo fica longo de folhear; 14
-implementações, com cenas e capturas, na primeira e na segunda rodada,
-mais as refatorações da terceira, e o prazo só se ajusta pela ordem de
-corte do ADR 0029; a conclusão de cada DC se espalha pelas seções até a
-síntese; as quatro DCs do ambiente de edição podem render pouco no
-código, e muitas DCs repetem "sem sinal na mudança" até a revisão do
-texto; "sem diferença", "anulada" e "surgida" dependem da leitura do
-mesmo avaliador, e os seis valores da linha não vêm de fonte
-(`docs/metodo-da-avaliacao.md`, seção "O que muda entre rodadas:
-vocabulário").
+Custo: as listagens do Web Component e do React na primeira rodada
+somam 1.488 linhas, cerca de 37 páginas no corpo, e o capítulo fica
+longo de folhear; 28 implementações, com cenas e capturas, na primeira
+e na segunda rodada, mais as 18 refatorações da terceira, e o prazo só
+se ajusta pela ordem de corte do ADR 0029; a conclusão de cada DC se
+espalha pelas seções até a síntese; as quatro DCs do ambiente de edição
+podem render pouco no código, e muitas DCs repetem "sem sinal na
+mudança" até a revisão do texto; "sem diferença", "anulada" e
+"surgida" dependem da leitura do mesmo avaliador, e os seis valores da
+linha não vêm de fonte (`docs/metodo-da-avaliacao.md`, seção "O que
+muda entre rodadas: vocabulário").
 
 Fontes: Kiss (2014, p. 12, 17-55 e 56), em `acervo/kiss2014-oo-fp-gui.pdf`; Ledo
 et al. (2018, CHI, p. 9 do PDF), "cherry picking"; Blackwell e Green
 (2003, p. 107-108 e 118); contagem das linhas dos módulos principais em
-2026-10-31 (`docs/processo/estimativa-de-paginas.md`); tarefas tcc-3b6,
-tcc-ey1a, tcc-ie1y e tcc-hlh7.
+2026-10-31 (`docs/processo/estimativa-de-paginas.md`); ADR 0029 e ADR
+0050; tarefas tcc-3b6, tcc-ey1a, tcc-ie1y e tcc-hlh7.
