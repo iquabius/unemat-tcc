@@ -402,19 +402,19 @@ temporário, e a tarefa, pelo comando da seção "Tarefas". A tarefa que
 o trabalho resolve fecha no commit dele. A nota e o ADR saem logo
 depois da decisão que os fecha. Ficam na árvore só o texto de
 `texto/*.org`, que espera a revisão (ADR 0023),
-e a nota cujo conteúdo o autor ainda não aprovou. Nenhum brief proíbe o
+e a nota cujo conteúdo o autor ainda não aprovou. Nenhum pedido proíbe o
 commit do registro, e "commito ao fim da passada" não substitui o
 commit. Em 2026-11-07, 55 linhas da procedência estavam fora do HEAD,
-de sessões que cumpriram briefs que diziam "nada commitado"; em
+de sessões que cumpriram pedidos que diziam "nada commitado"; em
 2026-11-08, três tarefas do banco ainda estavam fora dele, uma à espera
 do fim de uma passada que não terminou.
 
-O brief de uma sessão aberta por outra diz o que ela commita e em que
+O pedido de uma sessão aberta por outra diz o que ela commita e em que
 momento, e não só o que ela não commita: "commite a linha da
 procedência e a tarefa no mesmo turno; a nota, depois que o autor
 aprovar o conteúdo; o texto fica na árvore, para a sessão do texto".
-"Nada commitado" e "sem commit", sozinhos, não se escrevem num brief. O
-que a sessão não commita tem dono no brief: a sessão, pelo título, que
+"Nada commitado" e "sem commit", sozinhos, não se escrevem num pedido. O
+que a sessão não commita tem dono no pedido: a sessão, pelo título, que
 o commitará.
 
 Antes de dizer ao autor que terminou, que não há nada em aberto ou que

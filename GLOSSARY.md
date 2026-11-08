@@ -281,6 +281,14 @@ marcado, o texto não aprovado.
 _Avoid_: diff ao vivo (o nome até 2026-11-07: "diff" fica para o `git
 diff`, o formato `.diff` e o nome do `latexdiff`)
 
+**Pedido**:
+O texto com que uma sessão abre outra ou chama um subagente: o que
+fazer, onde, o que já se sabe e o que a sessão aberta commita e quando
+(`AGENTS.md`, seção "Commits"; decisão do autor em 2026-11-08).
+_Avoid_: brief e briefing (estrangeirismos; "brief" até 2026-11-08);
+instruções (o nome nas skills desde 2026-11-02, que aqui esbarra em
+"instruções para agentes", o `AGENTS.md`)
+
 **Estado**:
 O que o programa guarda sobre os eventos anteriores e consulta, junto com
 o evento que chega, para calcular a saída; cada evento pode alterá-lo
