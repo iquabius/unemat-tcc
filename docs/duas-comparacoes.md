@@ -28,9 +28,11 @@ fora a de efeito dominó, que depende da ordem das ações, que o `git diff` apa
 registro da viscosidade, por isso, pede também a ordem ou os objetivos que a
 primeira ação deixou falsos.
 
-Esta nota não decide como a terceira rodada lê a viscosidade. O ADR 0029 diz
-que a terceira rodada "se mede igual", e `texto/comparacao.org:637-641` estende
-a ela o `git diff` de cada mudança; a redação está em aberto em 2026-11-06.
+Na terceira rodada, a viscosidade se lê pelo ADR 0050: cada coluna nova faz, na
+notação dela, a última mudança da segunda rodada, e a saída do `git diff` dessa
+mudança se compara com a da mesma mudança na coluna de origem, com o registro da
+ordem ao lado. Em 2026-11-08, `texto/comparacao.org:637-641`, que estende à
+terceira rodada o `git diff` de cada mudança, ainda é de antes do ADR 0050.
 
 **Os exemplos são ilustração do instrumento.** A avaliação do autor não começou,
 e nenhum trecho aqui dá posição a um modelo de programação. Os pares foram
