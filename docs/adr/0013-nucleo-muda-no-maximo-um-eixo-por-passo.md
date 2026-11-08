@@ -152,9 +152,12 @@ desenho anterior, deixa de limitar o conjunto, e o limite passa à ordem do
 corte do ADR 0029; o passo do Web Component ao Lit muda também parte da
 montagem; dois Web Components no núcleo; a conclusão sobre cada célula
 vem de uma tecnologia, salvo a de atribuição × re-renderização; o Effect
-não tem tela, e a ponte pelo `Stream.fromEventListener` está por testar,
-sem conferir se aceita um `EventTarget` do DOM e se remove o ouvinte ao
-terminar; o `solid-js` 1.9.15 não tem primitiva como o `useReducer`, e o
+não tem tela, e a ponte pelo `Stream.fromEventListener` está por testar:
+no código do `effect` 4.1.2, ela pede um objeto com `addEventListener`
+e `removeEventListener` nas assinaturas do `Stream.EventListener` e
+tira o ouvinte ao terminar,
+pelo `Effect.acquireRelease`, e o protótipo da tcc-rlxs confere o tipo
+no `tsc` e a limpeza ao sair da tela; o `solid-js` 1.9.15 não tem primitiva como o `useReducer`, e o
 *reducer* do Solid com mensagem se escreve sobre um sinal, sem protótipo;
 o passo do imperativo ao granular com a mesma montagem fica sem leitura;
 o Web Component sem biblioteca é raro na produção, e a ressalva vai às
