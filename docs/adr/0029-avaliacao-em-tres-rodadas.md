@@ -119,15 +119,17 @@ do *toolkit* que Kiss achou (p. 56); a medida das bibliotecas fica em
 Só o prazo corta; o resultado da leitura não tira nada, e o texto declara
 até onde cada leitura foi. Se o prazo apertar, sai nesta ordem, fixada
 antes da análise (decisões do autor em 2026-10-24, 2026-10-25,
-2026-10-31, 2026-11-06 e 2026-11-07); nos itens 1 a 5, o que sai
-primeiro se faz por último, e o bolão, o "lembrar meu nome" e o Login
-ficam fora dessa regra:
+2026-10-31, 2026-11-06, 2026-11-07 e 2026-11-08); nos itens 1 a 5, o
+que sai primeiro se faz por último, e o bolão, o "lembrar meu nome" e
+o Login ficam fora dessa regra:
 
 1. o Cycle.js, o entorno (ADR 0042);
-2. o Lit na segunda rodada, até onde o prazo deixar, na ordem da lista: ele
-   fica na primeira;
-3. o Solid na segunda rodada: ele fica na primeira e na terceira, que volta
-   a ter o passo do React ao Solid;
+2. o Lit na segunda rodada, até onde o prazo deixar, na ordem da lista, e
+   com ele a última mudança feita sobre o código da primeira (ADR 0050):
+   ele fica na primeira;
+3. o Solid na segunda rodada, e com ele a última mudança feita sobre o
+   código da primeira: ele fica na primeira e na terceira, que volta a ter
+   o passo do React ao Solid;
 4. o Web Component com Effect, e a fileira sequencial fica sem código;
 5. o Solid na primeira rodada: ele fica só na terceira, como refatoração
    do React;
@@ -137,9 +139,10 @@ ficam fora dessa regra:
 
 O bolão e o "lembrar meu nome" saem inteiros, em todas as tecnologias, e o
 que sai vai aos trabalhos futuros da conclusão. Não saem o Web Component, o Lit e o React na primeira rodada,
-o Web Component e o React na segunda, a Busca e o Placar ao Vivo na
-terceira, o Solid com mensagem e a leitura dele contra o React com
-`useReducer` (decisão do autor em 2026-11-07) nem o tipo de exigência
+o Web Component e o React na segunda, com a última mudança feita sobre o
+código da primeira (decisão do autor em 2026-11-08), a Busca e o Placar
+ao Vivo na terceira, o Solid com mensagem e a leitura dele contra o
+React com `useReducer` (decisão do autor em 2026-11-07) nem o tipo de exigência
 que só uma mudança traz: a lista de contadores (a remoção com a identidade dos que ficam) e o campo do
 diâmetro (os dois sentidos).
 

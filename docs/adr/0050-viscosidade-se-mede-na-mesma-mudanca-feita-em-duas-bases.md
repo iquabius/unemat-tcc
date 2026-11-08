@@ -73,7 +73,7 @@ A saída que conta é a menor que se achou no uso recomendado:
 
 Decisões do autor em 2026-11-06, a saída que conta, em 2026-11-07, as
 duas bases, a ordem nova e os dois rótulos, e em 2026-11-08, o passo a
-partir da versão anterior à mudança.
+partir da versão anterior à mudança e o lugar no corte.
 
 Em vez de: a menor edição de cada mudança, no código em que ela se faz,
 para as duas viscosidades, e a terceira rodada medida igual (ADR 0029,
@@ -121,8 +121,11 @@ que é o menor possível; o passo refatora a versão anterior à mudança, e
 não o código inteiro da segunda rodada, e a mudança não se refatora:
 escreve-se na notação nova, por quem já sabe que ela vem, como na
 coluna de origem; a mudança feita em cada coluna nova sai no corte
-junto da coluna, e o lugar da mudança na primeira base, na ordem de
-corte do ADR 0029, ainda não tem decisão.
+junto da coluna, e a feita sobre o código da primeira rodada sai com o
+Lit e com o Solid da segunda, mas fica no Web Component e no React
+(ordem de corte do ADR 0029); se o "lembrar meu nome" sair, a
+quarentena se faz no mesmo código nas duas bases, e o Login deixa de
+medir o crescimento.
 
 Fontes: `tmp/revisao/2026-11-05-elos-da-cadeia/elo-4.md`, decisões 1 e
 3, `elo-5.md`, decisões 1 e 4 e as decisões de 2026-11-08, e
