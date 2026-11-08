@@ -64,6 +64,12 @@ tira ou enfraquece um elo se pergunta antes.
   `\nbsp{}---`. O `~` só vira espaço inquebrável antes de `---`, por um
   ajuste da exportação no init do Emacs; antes de qualquer outra coisa
   sai como til no PDF, e o espaço inquebrável ali se escreve `\nbsp{}`.
+- O arquivo de um capítulo ou de uma seção se nomeia por uma palavra
+  que remete ao título e fica fácil de lembrar (`modelos.org`,
+  `comparacao.org`, `conclusao.org`, `intro.org`), e nunca pelo título
+  inteiro em dash-case, que vale para as notas de `docs/` (decisão do
+  autor de 2026-11-01). O agente mostra a lista dos nomes antes de
+  renomear.
 - No `refs.bib`, escapar `%`, `#` e `&` fora de `url` e `doi`, inclusive em
   `annotation`: sem escape, quebram o `.bbl`.
 - Cada entrada do `refs.bib` abre com `peso`, o quanto a fonte pesa no

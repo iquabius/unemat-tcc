@@ -30,6 +30,14 @@ sobre a resolução (`git show --cc HEAD`) e só marque o merge com `git
 revisao pronto` com o "Pronto para o merge" dela; senão, pare e
 pergunte ao autor.
 
+Resolvido o conflito, o merge se conclui com `git commit -m "Junta o
+ramo <ramo>: ..."`, e nunca com `git commit --no-edit`: a limpeza
+padrão da mensagem (o repositório não muda o `commit.cleanup`) deixa
+nela o bloco `# Conflicts:` com os arquivos, como no merge do ramo
+reescrita-dos-adrs em 2026-10-26. Antes de levar o merge ao ramo
+principal, confira `git log -1 --format=%B`: na worktree, o conserto
+ainda é de graça.
+
 ## Ramo com commits além dos dele
 
 Se `git log --oneline main..<tarefa>` listar commits além dos do

@@ -4,7 +4,12 @@ Trabalho de conclusão em Ciência da Computação (UNEMAT), em português: o
 texto em `texto/*.org` (exportado para `latex/capitulos/`), a bibliografia
 em `texto/refs.bib`, o código das implementações em `interfaces-graficas/`
 (instruções próprias em `interfaces-graficas/AGENTS.md`). Os termos do
-projeto estão em `GLOSSARY.md`; use-os.
+projeto estão em `GLOSSARY.md`; use-os. Quem recomenda um nome por estar
+no glossário ou num ADR diz junto de onde ele veio (decisão do autor,
+fonte ou título de uma tarefa), rastreado no git (`git log -S`) e no
+`bd`: em 2026-10-19, "conversor de câmbio" estava no ADR 0002 e no
+glossário, mas nascera do título que um agente deu a uma tarefa, e o
+autor escolheu outro nome.
 
 ## Onde cada coisa vive
 
@@ -17,6 +22,7 @@ projeto estão em `GLOSSARY.md`; use-os.
 | Plano, guia de leitura e revisão do agente na avaliação pelas DCs | `docs/avaliacao/<rodada>-<interface>/` | skill do projeto `avaliacao-pelas-dcs`: o guia sai antes da leitura do autor e sem conclusão, a revisão depois do ditado; cada um num commit no ramo principal; a origem das posições vai numa linha do commit do texto |
 | Convenção de código, pastas ou ambiente | `interfaces-graficas/AGENTS.md` | |
 | Mudança em código (`interfaces-graficas/`, `bin/`, scripts), ferramentas ou `AGENTS.md` | numa worktree, em ramo próprio, que chega ao ramo principal revisado | seção "Código: ramo, revisão, merge" abaixo |
+| Skill do projeto: `escrita-academica`, `revisao-de-texto`, `avaliacao-pelas-dcs` | `.claude/skills/<nome>/`; a `escrita-academica` tem também o link `.agents/skills/escrita-academica`, para o Codex | a mudança segue a seção "Código: ramo, revisão, merge"; a skill pessoal de mesmo nome vence a do projeto, e por isso nenhuma destas se liga num perfil dos dotfiles (o pacote privado da `escrita-academica` saiu em 2026-11-05) |
 | Feedback de escrita e revisão bibliográfica | não vai para o repositório | skill do projeto `escrita-academica`; o que sobra vira tarefa no `bd` ou nota em `docs/` |
 | Frase nova ou alterada em `texto/*.org` | direto no `.org` do checkout principal; o commit espera a revisão | `texto/AGENTS.md` e skill do projeto `revisao-de-texto` (ADR 0023) |
 | Cópia de uma fonte, lida ou só baixada: PDF, página salva, e o texto extraído dela | `acervo/` do checkout principal, fora do git (ADR 0038) | toda cópia entra com o nome `<chave>-<palavras>[.<variante>].<ext>`, com a chave do `refs.bib` ou, na falta dela, autor e ano, e de uma a três palavras, em geral do título, sem acento; a obra com chave sobe à raiz no commit do primeiro arquivo da matriz que a cita, e a variante de uma obra que já está na raiz vai logo para lá; a não lida fica em `candidatas/AAAA-MM-DD-<assunto>/`, e a sem chave, lida, vai à pasta do tipo; de onde cada cópia veio, em `acervo/procedencia.tsv` (ADR 0039; a regra está na seção "Texto"), e o texto extraído aqui segue a linha da cópia; mover uma cópia troca o caminho, na matriz e na tabela, no mesmo commit |
@@ -44,6 +50,14 @@ traz o delineamento, as rodadas ou o tamanho do texto lê antes o Resumo
 na nota, com os detalhes quando traz o delineamento, o entorno ou as
 rodadas da avaliação, e o que traz um ADR lista antes os arquivos de
 `docs/adr/` e copia o nome.
+
+Na escolha das interfaces, dos pares e das tecnologias, o código já
+implementado não é critério: o autor implementa o que for preciso, e
+qualquer interface sai se outro conjunto representar melhor as
+exigências de coordenação (decisão de 2026-10-16). As alternativas se
+comparam pela cobertura e pelo contraste das exigências
+(`docs/exigencias-de-coordenacao.md`); o custo de implementar entra no
+ADR como custo, e não como critério.
 
 ## Tarefas: Beads (`bd`)
 
@@ -102,6 +116,10 @@ As tarefas vivem no [Beads](https://github.com/gastownhall/beads) (`bd`
 - O corpo diz o que decide a tarefa: `arquivo:linha`, o ADR ou o commit de
   origem, o critério de pronto. Datas absolutas; nada de "hoje" ou "atual".
   Mudar: `bd update <id> --body-file -`.
+- No título, no corpo e nas notas da tarefa, e no que se diz ao autor, o
+  ramo se chama "ramo principal", porque o nome envelhece no texto; o
+  comando usa o nome real, `main` desde 2026-11-05. Algumas tarefas
+  abertas antes disso ainda dizem `master`: leia como o ramo principal.
 - Corpo e notas se leem no painel e na extensão do editor, que mostram as
   quebras de linha: parágrafos curtos separados por linha em branco, lista
   com `-` para itens paralelos (trabalhos, critérios, passos, achados),
@@ -139,6 +157,12 @@ As tarefas vivem no [Beads](https://github.com/gastownhall/beads) (`bd`
   são só as do commit, e depois do commit, com `git show HEAD --
   .beads/issues.jsonl`. As outras continuam no banco, e o próximo `bd` as
   regrava no checkout principal.
+- No que se diz ao autor (próximos passos, listas, opções), a tarefa se
+  nomeia pelo título, e o id só entre parênteses: "Reordenar a
+  introdução inteira como justificativa e escrever o porquê, a
+  relevância e a originalidade (tcc-pij)", e não "tcc-pij"
+  (pedido do autor de 2026-10-02). Nos commits e no corpo das tarefas, o
+  id continua.
 - Listar: `bd ready` (abertas e sem bloqueio); `bd list -p 1` (altas);
   `bd list --all -n 0` (todas, com as fechadas); `bd show <id>`.
 - Ao começar uma sessão de trabalho no texto ou no código, leia
@@ -184,10 +208,22 @@ o Claude Code carrega ao ler um arquivo da pasta, e o método, na skill
   disco, com o nome fora da forma ou em pasta de `candidatas/` sem data e
   assunto, e o `bin/conferir-acervo.py` lista o que falta em
   `acervo/candidatas/`.
+- Com o PDF da fonte no disco, o agente lê nele o trecho, com a página,
+  antes de propor qualquer opção para fechar um elo ou uma decisão; o
+  relatório de um subagente ou do Codex acha o trecho, e não basta. Só
+  fica como "não lido" o que não está no disco, com o aviso ao autor
+  (pedido do autor de 2026-11-05).
 - "o quê" e "o como" vão sempre entre aspas, no texto e nos docs:
   `"o quê" contra "o como"`, nunca `o quê contra o como`. O declarativo
   diz "o quê", o resultado e as relações entre as partes; o imperativo
   diz "o como", os passos em ordem.
+- "diff" é só o comando `git diff`, o formato (a extensão `.diff`, o
+  bloco ` ```diff `) e o nome do `latexdiff` e do PDF dele (decisão de
+  2026-11-07), no chat e em todo arquivo: o objeto é "a saída do `git
+  diff`", e as formas de comparar são a "comparação com o mesmo
+  comportamento" e a "comparação com a mesma mudança"
+  (`docs/duas-comparacoes.md`). Fora disso, a palavra se troca onde
+  estiver.
 - "reativo" só para termos sustentados por fontes revisadas por pares e
   dissertações, como a PR, e nunca no nome de um modelo de programação
   nem de um modo da orquestração ou da propagação (ADR 0021).
@@ -249,6 +285,13 @@ não juntado é provisório, e a história dele se condensa antes do merge
    solta: o trabalho em código começa numa sessão aberta no checkout
    principal. Uma tarefa por ramo, com um nome que a diga. A worktree
    usa o banco do `bd` do checkout principal (seção "Tarefas").
+   Nunca `git switch -c` no checkout principal: o ramo ali desvia para
+   ele os commits das outras sessões e do Emacs, como o ADR que caiu num
+   ramo em 2026-10-17. Antes de criar um ramo, confira `pwd` e `git
+   worktree list`, sem confiar no pedido: em 2026-10-24, um pedido disse
+   que a sessão rodava numa worktree, e ela estava no checkout
+   principal. Se o autor pedir o ramo ali, avise do risco antes; se
+   aparecer no ramo um commit alheio, diga a ele na hora.
 2. **Primeira versão commitada** assim que roda e as conferências passam
    (as capturas de `interfaces-graficas/AGENTS.md`, os testes de `bin/`).
    `GIT_REVISAO_BASE=$(git merge-base main HEAD)
@@ -394,6 +437,18 @@ aprovado, salvo o commit por índice temporário montado do `HEAD`, que
 não pega esse índice (`bin/dividir-texto.py`, para um grupo de trechos
 do texto).
 
+O commit por índice temporário avança o HEAD sem tocar o índice
+compartilhado: a versão que este já guardava do arquivo fica, e o `git
+diff --cached` a mostra como a remoção preparada das linhas que acabaram
+de entrar ("MM" no `git status`). Um `git commit` sem caminhos gravaria
+essa remoção. Antes de tratar uma mudança no índice como de outra
+sessão, compare o blob preparado (`git rev-parse :<arquivo>`) com o
+mesmo arquivo nos commits anteriores (`git rev-parse <sha>:<arquivo>`):
+se bater com um HEAD antigo, é resto do índice temporário, e sai com
+`git restore --staged <arquivo>`, com o aprovo do autor. Em 2026-11-07,
+duas sessões preservaram assim no índice uma remoção do
+`acervo/procedencia.tsv` que ninguém fez.
+
 Quem escreve commita. A sessão que muda um arquivo versionado ou uma
 tarefa do `bd` faz o commit dessa mudança assim que a unidade fica
 pronta, e o commit de uma decisão já tomada não espera o autor aprovar
@@ -421,6 +476,18 @@ aprovar o conteúdo; o texto fica na árvore, para a sessão do texto".
 "Nada commitado" e "sem commit", sozinhos, não se escrevem num pedido. O
 que a sessão não commita tem dono no pedido: a sessão, pelo título, que
 o commitará.
+
+As sessões em paralelo andam numa ordem que mantém as decisões
+coerentes (decisão de 2026-10-12): antes de abri-las, cruze o que cada
+tarefa muda com o que os ramos em curso mudam (`git worktree list`,
+`git log main..<ramo>`) e registre a ordem no `bd` (`bd dep add
+--blocked-by`). O pedido de cada uma confere no início que o
+pré-requisito já está no ramo principal, e não só fechado no `bd`, e
+para se não estiver. O pedido não manda criar worktree, porque o app
+pode já abrir a sessão numa: manda conferir `pwd` e `git worktree list`
+e seguir o passo 1 de "Código: ramo, revisão, merge". O estado das
+sessões se diz pelos ramos, pelas worktrees e pelo `bd`, porque uma
+sessão nova pode estar só começando.
 
 Antes de dizer ao autor que terminou, que não há nada em aberto ou que
 a sessão pode ser arquivada, e em todo relatório final a outra sessão,
@@ -498,6 +565,17 @@ levar o texto não aprovado do índice nem da árvore:
 - um commit anterior: o rebase numa worktree destacada no ramo principal,
   que muda as mensagens e mantém as árvores
   (`docs/processo/casos-raros-do-merge.md`).
+
+O conserto que só faz um artefato seguir as convenções do projeto, de
+formatação ou de redação, sai direto, e o agente o conta depois numa
+linha: o corpo requebrado em 72 colunas, o termo trocado pelo do
+`GLOSSARY.md`, a frase refeita pela regra deste arquivo, e também a
+mensagem do commit do ramo principal ainda não enviado, cujo aprovo já
+está dado para esse conserto (decisão de 2026-11-07). Pedem o aprovo o
+que muda um fato ou uma decisão e a frase do `texto/*.org` (ADR 0023);
+o commit enviado continua sem reescrita (parágrafo abaixo). A largura
+de uma linha se conta por caracteres, e não pelo `awk`, que pode contar
+bytes e acusar a letra acentuada como coluna a mais.
 
 O commit enviado não se reescreve: o erro fica como errata na próxima
 mensagem que tocar o assunto. Toda sessão que trabalha no ramo principal anota

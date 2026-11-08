@@ -478,7 +478,9 @@ Cuidados:
 - **Kruchten, McNutt e McGuffin (2023).** Cópia em
   `acervo/artigos/kruchten2023-visualization-notations.pdf`, a versão v1 do arXiv,
   sem a paginação da revista (a versão publicada:
-  https://ieeexplore.ieee.org/document/10294197, não lida); notações de
+  https://ieeexplore.ieee.org/document/10294197, não lida, cuja compra o
+  agente oferece ao autor antes de o artigo entrar numa frase de
+  `texto/*.org`, a pedido dele em 2026-11-06); notações de
   visualização, sem interface gráfica. Eles atribuem a Pu e Kay a ligação entre a
   viscosidade e a distância de edição (PDF p. 3), e Pu e Kay não se leram.
 - **"Mudança".** O termo geral (decisão do autor em 2026-11-06): um objetivo que

@@ -223,6 +223,20 @@ A mudança não se porta para o código de `autorais/`, que é registro.
   interface ainda não está escrito, e o código segue a forma de antes
   dele até a tcc-r08c; os itens do Lit e do Solid, abaixo, dizem o que
   muda.
+- O valor fixo do domínio que imita um dado do mundo, como uma cotação
+  ou uma taxa, vem de uma fonte real, de qualquer data, com a cópia em
+  `acervo/` e a linha em `acervo/procedencia.tsv`, e não de um número
+  escolhido para o teste (decisão do autor de 2026-10-19, quando a
+  cotação do conversor de moedas passou a ser a PTAX do Banco Central de
+  2026-10-16). A fonte se busca antes da proposta, e os cenários se
+  conferem com o valor real.
+- O domínio levado a outra linguagem fica o mais limpo possível: a
+  diferença numa entrada-limite que vem de uma peculiaridade do
+  JavaScript (o `Date` que lê os anos 0 a 99 como 19xx, o `\s` e o
+  `trim()` com os espaços Unicode) não se imita. O agente a relata e
+  propõe registrá-la em `docs/achados-das-implementacoes.md` (decisão do
+  autor de 2026-09-26, quando o código a mais para igualar um porte não
+  compensou).
 - Cada exigência de coordenação que se descreve de uma interface, no
   `README.org`, na especificação ou no texto do TCC, vem com o que ela dá
   ao usuário final, no papel do **ENTÃO** que os cenários já usam
@@ -537,6 +551,13 @@ conferidas.
   2026-11-04). Sem elas, a conferência acusa as imagens com texto, com o
   código intacto. A fonte que um `estilo.css` novo pedir por nome genérico
   entra nesse arquivo.
+- A pasta de destino de um `git mv` pode já existir com os restos não
+  versionados de outra árvore (`dist/`, `node_modules/`), como depois de
+  um `git reset --hard`, e então o `git mv a/lit b/lit` põe o projeto em
+  `b/lit/lit/` (2026-10-31). Antes do movimento, confira com `git
+  ls-files <destino>` que o destino não tem nada versionado e apague-o
+  se só tiver restos; depois, confira que nenhum `package.json` ficou um
+  nível abaixo do esperado.
 
 ## Autorais e o que sai da análise
 
