@@ -98,7 +98,9 @@ o nome ("a interface da Reserva de Passagem") ou o número ("as sete
 interfaces"); o domínio fica no plural ou com "gráfica" ("programar
 interfaces gráficas") (decisão do autor em 2026-10-14). O nome leva
 maiúscula em cada palavra, menos no artigo e na preposição (decisão do
-autor em 2026-10-31).
+autor em 2026-10-31). Em minúscula, "planilha" é a planilha eletrônica
+em geral ("o modelo da planilha eletrônica"), e não a interface
+(decisão do autor em 2026-10-24).
 _Avoid_: tarefa (o termo do 7GUIs e de Sim et al., 2003, até 2026-10-14:
 colide com a tarefa do bd e com a *task* das DCs, o que se faz com a
 notação, que no trabalho seria cada mudança da segunda rodada, Blackwell
