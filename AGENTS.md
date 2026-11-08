@@ -499,6 +499,17 @@ levar o texto não aprovado do índice nem da árvore:
   que muda as mensagens e mantém as árvores
   (`docs/processo/casos-raros-do-merge.md`).
 
+O conserto que só faz um artefato seguir as convenções do projeto, de
+formatação ou de redação, sai direto, e o agente o conta depois numa
+linha: o corpo requebrado em 72 colunas, o termo trocado pelo do
+`GLOSSARY.md`, a frase refeita pela regra deste arquivo, e também a
+mensagem do commit do ramo principal ainda não enviado, cujo aprovo já
+está dado para esse conserto (decisão de 2026-11-07). Pedem o aprovo o
+que muda um fato ou uma decisão e a frase do `texto/*.org` (ADR 0023);
+o commit enviado continua sem reescrita (parágrafo abaixo). A largura
+de uma linha se conta por caracteres, e não pelo `awk`, que pode contar
+bytes e acusar a letra acentuada como coluna a mais.
+
 O commit enviado não se reescreve: o erro fica como errata na próxima
 mensagem que tocar o assunto. Toda sessão que trabalha no ramo principal anota
 a ponta ao começar (`git rev-parse main`) e, antes de cada commit,
