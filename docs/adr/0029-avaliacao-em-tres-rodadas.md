@@ -1,6 +1,6 @@
 # 0029. A avaliação em três rodadas
 
-2026-11-06. A análise que lê cada implementação num tamanho só não diz
+2026-11-08. A análise que lê cada implementação num tamanho só não diz
 se a diferença entre os modelos de programação se mantém quando o
 código cresce ou muda de forma. Interfaces pequenas isolam uma escolha
 de projeto (Green e Blackwell 1998, p. 62), mas a viscosidade aumenta
@@ -51,18 +51,17 @@ seção "Requisitos típicos de interface para a segunda rodada"), na
 ordem da lista abaixo, fixada antes da análise. As 13 mudanças se fazem
 primeiro no Web Component e no React, depois no Solid e por último no
 Lit, que sai antes do Solid no corte. Latências, tentativas, prazos e intervalos
-ficam fixos no domínio, e a menor edição de cada mudança mede a
-viscosidade de repetição e de efeito dominó (Blackwell e Green 2003, p.
-115), no desenho do *straw test* de Green e Petre (1996, p. 162), com o
-`git diff` no lugar do tempo de edição; a terceira rodada se mede igual. São
-13 mudanças, 52 commits:
+ficam fixos no domínio. A última mudança da Busca, do Login e do Placar
+ao Vivo se faz também sobre o código da primeira rodada, e a viscosidade
+das duas rodadas seguintes se mede nela (ADR 0050). São 13 mudanças, 64
+commits:
 
 - Contador: a lista de contadores, com a remoção e o total derivado;
 - Reserva de Passagem: a volta empurrada ao dia seguinte à ida;
-- Busca: a espera de 300 ms depois da última tecla;
 - Busca: o *combobox* operável pelo teclado (WCAG 2.1.1; APG);
-- Login: a quarentena depois de três falhas (Berry e Serrano 2020);
+- Busca: a espera de 300 ms depois da última tecla;
 - Login: o "lembrar meu nome";
+- Login: a quarentena depois de três falhas (Berry e Serrano 2020);
 - Placar ao Vivo: a reconexão depois de queda;
 - Placar ao Vivo: o bolão, com os pontos e o total derivados;
 - Placar ao Vivo: a frequência de 1, 5 ou 10 s, numa requisição à parte;
@@ -91,7 +90,9 @@ por passo, em seis passos por interface:
 - React com RxJS → React com derivados no RxJS: a propagação dos
   derivados, do corpo do componente aos combinadores.
 
-São 18 refatorações e, por interface, oito leituras. Além dos seis
+São 18 refatorações e, por interface, oito leituras. Em cada coluna
+nova, a última mudança da segunda rodada se tira do código refatorado e
+se faz de novo na notação dela, para a viscosidade (ADR 0050). Além dos seis
 passos, duas leituras atravessam a propagação sem código novo, pelo `git diff --no-index` entre
 as pastas: o React com `useReducer` contra o Solid com mensagem, e o React
 com RxJS contra o Solid com RxJS, que fecha o quadrado do React, do Solid
@@ -187,7 +188,8 @@ sem resposta, e o corte deixado para o fim é o risco de Kiss: "The time
 unfortunately ran out" (p. 96) (falha o quinto).
 
 Custo: o prazo, com as rodadas antes do fechamento em 2026-11-20; 28
-implementações, 52 commits e 18 refatorações no núcleo, sem código ainda
+implementações, 64 commits na segunda rodada, 18 refatorações e os 36
+commits da viscosidade na terceira, no núcleo, sem código ainda
 no RxJS nem no Effect; o passo do Web Component ao Lit muda também parte
 da montagem, e o do Lit ao React, a montagem e o modelo de componente
 (ADR 0013); o React com RxJS escreve os derivados no corpo do

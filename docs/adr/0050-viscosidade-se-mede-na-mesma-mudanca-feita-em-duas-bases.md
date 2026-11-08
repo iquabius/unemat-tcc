@@ -1,0 +1,126 @@
+# 0050. A viscosidade se mede na mesma mudança feita em duas bases
+
+2026-11-08. O leitor da viscosidade não sabe de onde vem a diferença
+entre as tecnologias. Pelo ADR 0029, a menor edição de cada mudança,
+no código em que ela se faz, mede a viscosidade, e a terceira rodada se
+mede igual. Desse jeito, a saída do `git diff` não separa o modelo de
+programação do tamanho do código nem da forma que quem implementou
+escolheu. Ela também apaga a ordem das edições, de que a viscosidade de
+efeito dominó depende. Na terceira rodada, a saída do passo mede o
+custo de ir de uma notação a outra, e não o de mudar a de destino.
+
+Critérios:
+
+- a mesma mudança, fixada antes da análise e feita de fato, dos dois
+  lados de cada comparação, que diferem numa coisa só: o tamanho do
+  código ou a notação (ADR 0029);
+- as duas viscosidades de Blackwell e Green (2003, p. 115), relatadas
+  em separado;
+- a forma que quem implementou escolheu pesa o menos possível na
+  conta, e o que dela não se separa se declara;
+- nenhuma especificação nem teste novo além das mudanças da segunda
+  rodada;
+- a regra decide antes da leitura, e não pelo resultado dela.
+
+A viscosidade se mede na mesma mudança feita em duas bases. Em cada
+interface da terceira rodada, a mudança medida é a última da segunda,
+por uma ordem nova:
+
+- na Busca, a espera de 300 ms, depois do *combobox*;
+- no Login, a quarentena depois de três falhas, depois do "lembrar meu
+  nome";
+- no Placar ao Vivo, a frequência de 1, 5 ou 10 s, que já era a última.
+
+Na segunda rodada, essa mudança se faz também sobre o código da
+primeira, nas quatro tecnologias, e a viscosidade compara a mesma
+mudança nas duas bases, o código pequeno e o que cresceu. Green e
+Petre (1996, p. 162) esperam que a viscosidade cresça com o programa,
+sem medir, e as buscas de 2026-11-06 não acharam, pelo título e pelo
+resumo, fonte que faça a mesma mudança em dois tamanhos do mesmo
+programa. Na terceira rodada, a mudança se tira do código refatorado
+de cada coluna nova e se faz de novo na notação dela, e a viscosidade a
+compara com a mesma mudança na coluna de que o passo parte. É a mesma
+tarefa de manutenção em versões de comportamento igual, como em
+Prechelt et al. (2001, p. 1135), Vokáč et al. (2004, p. 151) e
+Ammerlaan et al. (2015, p. 505). Como a mudança é a última, o código
+sem ela tem o comportamento do penúltimo commit, que o teste desse
+commit confere.
+
+Cada mudança medida leva dois rótulos, um por viscosidade:
+
+- a de repetição se lê na saída do `git diff`;
+- a de efeito dominó se lê no registro feito junto com a mudança, com
+  as edições na ordem em que se fizeram, a condição que cada uma deixou
+  falsa e o que a acusou (o `tsc`, o cenário do teste de conformidade).
+
+A saída do `git diff` apaga a ordem (`docs/duas-comparacoes.md`, seção
+"O que o `git diff` apaga: a ordem"), e as duas viscosidades podem
+andar em sentidos opostos (Roast e Siddiqi 1996, p. 9).
+
+A saída que conta é a menor que se achou no uso recomendado:
+
+- a base é fixa: o código da primeira rodada com o contrato de
+  responsabilidades (ADR 0048) e, na terceira, o código refatorado de
+  cada coluna, e nenhum se reescreve para encurtar a saída;
+- valem só as formas com o que a tecnologia traz, no uso que a
+  documentação dela recomenda, e o contrato continua valendo depois da
+  mudança;
+- outro agente tenta encurtar a saída antes da leitura, e o texto diz
+  "o menor que se achou";
+- se outra forma mudar a ordem entre as tecnologias, o texto registra
+  as duas, e a DC não atribui a diferença ao modelo de programação.
+
+Decisões do autor em 2026-11-06, a saída que conta, e em 2026-11-07, as
+duas bases, a ordem nova e os dois rótulos.
+
+Em vez de: a menor edição de cada mudança, no código em que ela se faz,
+para as duas viscosidades, e a terceira rodada medida igual (ADR 0029,
+2026-11-06); não pedia commit a mais, mas a saída não separa o
+crescimento do código, o passo da terceira rodada mede a ida de uma
+notação a outra, e a ordem do efeito dominó se perde (falha o primeiro
+e o segundo critério).
+Em vez de: uma mudança nova, feita igual em todas as bases (24 commits
+na segunda rodada e 30 na terceira); a ordem das 13 mudanças ficaria
+como estava, mas pede especificação, teste e capturas novos (falha o
+quarto).
+Em vez de: a mudança imaginada, como em Kiss (2014, p. 47), que supõe
+o arrastar e o salvar como requisitos novos e descreve a edição nas
+duas soluções sem fazê-la; não pede código, mas o juízo do avaliador
+fica no lugar da edição (falha o primeiro).
+Em vez de: só a viscosidade de repetição, como Bayrak et al. (2017, p.
+466-467), que limitam a medida a ela porque a de efeito dominó é mais
+difícil de examinar; é mais simples, mas um rótulo só esconde uma das
+duas quando elas andam em sentidos opostos (falha o segundo).
+Em vez de: a menor saída que passa no teste de conformidade e nas
+capturas, sem outra restrição; é a regra mais simples de declarar, mas
+pode premiar um atalho que a documentação não recomenda e medir a
+engenhosidade de quem escreveu (falha o terceiro).
+Em vez de: a saída na forma que a documentação descreve, sem buscar a
+menor; fica mais perto do código real, mas, onde a documentação admite
+duas formas, o número depende de quem escreveu (falha o terceiro).
+
+Custo: 12 commits a mais na segunda rodada (três interfaces e quatro
+tecnologias) e 36 na terceira (dois em cada uma das seis colunas novas
+das três interfaces), com 42 saídas do `git diff` lidas só na
+viscosidade e um registro da ordem para cada uma; o Contador, a Reserva
+de Passagem, a Planilha e o Desenhador de Círculos ficam sem rótulo de
+viscosidade da primeira à segunda rodada; a ordem registrada é a de
+quem implementou, um caminho entre outros, e a relação entre os
+objetivos indica a ordem sem dar a ótima (Roast e Siddiqi 1996, p. 5);
+outro desenho do programa muda a conta, como o Prolog de 13 a 9
+inserções ou trocas de linha (p. 7), e "o menor que se achou" não prova
+que é o menor possível; quem tira a mudança do código refatorado pode deixá-lo pronto para a nova,
+e o teste do penúltimo commit reduz o risco sem tirá-lo; a mudança
+feita de novo em cada coluna nova sai no corte junto da coluna, e o
+lugar da mudança na primeira base, na ordem de corte do ADR 0029, ainda
+não tem decisão.
+
+Fontes: `tmp/revisao/2026-11-05-elos-da-cadeia/elo-4.md`, decisões 1 e
+3, `elo-5.md`, decisões 1 e 4, e `elo-6.md`, decisão 5 (fora do git);
+`tmp/revisao/2026-11-05-elos-da-cadeia/buscas/elo4/` (fora do git), as
+buscas de 2026-11-06; Blackwell e Green (2003, p. 115); Green e Petre
+(1996, p. 162); Roast e Siddiqi (1996, p. 5, 7 e 9), em
+`acervo/candidatas/2026-11-05-lacuna/roast1996-formally-assessing-modifiability.pdf`;
+Prechelt et al. (2001, p. 1135), Vokáč et al. (2004, p. 151) e
+Ammerlaan et al. (2015, p. 505); Bayrak et al. (2017, p. 466-467); Kiss (2014, p.
+47); `docs/duas-comparacoes.md`; ADR 0029 e ADR 0048.
