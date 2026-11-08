@@ -118,7 +118,7 @@ controle separaria essa mudança da propagação (falha o primeiro).
 
 Custo: a análise sobe de cerca de 163 páginas a cerca de 284 a 291, e o
 PDF sem anexo, a cerca de 356 a 363 (estimativa do agente, sem fonte,
-provisória até se refazer `docs/processo/estimativa-de-paginas.md`), com
+em `docs/processo/estimativa-de-paginas.md`), com
 o fechamento em 2026-11-20; o tamanho de cada interface, critério do
 desenho anterior, deixa de limitar o conjunto, e o limite passa à ordem do
 corte do ADR 0029; o passo do Web Component ao Lit muda também parte da
