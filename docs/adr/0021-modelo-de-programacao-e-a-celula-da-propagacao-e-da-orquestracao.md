@@ -16,7 +16,7 @@ Critérios:
 
 - um termo para o que se compara e outro para o que as DCs avaliam;
 - o termo usado no sentido de uma definição numa fonte;
-- cada diferença atribuída a um sinal escrito;
+- cada diferença atribuída a uma causa, com o sinal escrito que a mostra;
 - cada implementação num lugar só, pelo que se escreve, e não pelo que
   o ambiente de execução faz;
 - o espectro imperativo-declarativo à vista em cada caminho.
@@ -72,11 +72,22 @@ tecnologia, que muda com as abstrações dela, porque uma abstração
 "changes the notation" (Green e Blackwell 1998, p. 24). Uma diferença
 entre modelos só se atribui a uma DC pelo sinal escrito, critério que
 Green e Petre (1996, p. 150) dão às operações mentais difíceis, "at the
-notational level", e que o trabalho estende a todas as DCs, dizendo se
-ela está na coordenação, na montagem da tela ou na ligação entre as
-duas, como Kiss (2014, p. 56) separa a parte do *layout* do resto.
-"Paradigma" fica para PF, PR e POO, e "reativo", para os termos das
-fontes revisadas por pares e das dissertações, como a PR. As células
+notational level", e que o trabalho estende a todas as DCs. O registro
+por DC diz em que balde está o sinal: a orquestração, a propagação, a
+montagem da tela ou o modelo de componente (decisão do autor em
+2026-11-06). A causa sai do contraste nos dois passos do Web Component
+ao React (ADR 0013): a diferença que aparece no passo ao Lit e fica no
+React vai ao modelo de programação; a que aparece só no passo do Lit ao
+React, à tecnologia; a que aparece no passo ao Lit e some ou se inverte
+no React, a nenhum dos dois, e o texto diz por quê. O lugar do sinal
+mostra onde a causa está escrita, e a discordância entre o lugar e o
+contraste se declara. Só o sinal dos dois eixos conta para o modelo; o
+de montagem ou de modelo de componente leva uma marca na célula da
+tabela-síntese (ADR 0017). Kiss (2014, p. 56) diz caso a caso o que
+pesou, o *toolkit*, a linguagem ou o paradigma, e no quinto caso a parte
+do *layout* pesou pela linguagem e pelo paradigma: a parte do código não
+decide a causa sozinha. "Paradigma" fica para PF, PR e POO, e
+"reativo", para os termos das fontes revisadas por pares e das dissertações, como a PR. As células
 que a análise lê estão no ADR 0013 e no ADR 0042.
 
 Em vez de: três modelos nomeados pela propagação, o imperativo por
@@ -101,6 +112,11 @@ Em vez de: o granular pela execução, o código do componente que roda
 uma vez; é o que explica a família (Lee, Ahn e Yi 2025, p. 289:38,
 Tabela 2), mas define a coluna pelo que o ambiente de execução faz
 (falha o quarto).
+Em vez de: o sinal na coordenação, na montagem da tela ou na ligação
+entre as duas, pelo lugar só (desenho de 2026-10-31); dispensava o
+segundo passo, mas a coordenação junta os dois eixos, a ligação não tinha
+verbete, e o lugar não decide a causa quando o passo muda mais de uma
+coisa, como o do Web Component ao Lit (falha o terceiro).
 Em vez de: notação como o que se compara, com três notações (decisão de
 2026-10-06); seguia a letra das DCs, mas fazia uma notação só de
 tecnologias que escrevem a tela com marcas diferentes, e "notação" no
@@ -121,7 +137,9 @@ forma usual das DCs, que "have little to say about these high-level
 choices" (Green e Petre 1996, p. 139); a grade tem 16 células, e a
 análise lê nove, todas no núcleo, com a conclusão de cada uma tirada de
 uma implementação, salvo a de atribuição × re-renderização, que tem o
-Lit e o React (ADR 0013); "manual", "granular", "por combinadores",
+Lit e o React (ADR 0013); o contraste pede os dois passos, e a rodada
+sem o Lit, se o corte o tirar, atribui só pelo lugar, o que o texto
+declara; "manual", "granular", "por combinadores",
 "sequencial", "por atribuição", "por mensagem" e "por acumulação" são
 nomes do trabalho, e só a *change propagation* tem fonte; a fronteira
 entre a re-renderização e o granular se lê numa família de sinais, e
@@ -148,8 +166,8 @@ al. (2014, p. 564); Lee, Ahn e Yi (2025, p. 289:24 e 289:38); Bahr (2025,
 preprint arXiv, v3 de 2026-08-04, p. 25), conferido no PDF em 2026-10-29; Bainomugisha et al. (2013);
 a documentação do Svelte, `$derived`,
 e a do Solid, *derived signals*, copiadas em `acervo/paginas-web/`;
-`tmp/revisao/2026-11-05-elos-da-cadeia/elo-6.md` (fora do git), com a
-decisão de 2026-11-07;
+`tmp/revisao/2026-11-05-elos-da-cadeia/elo-6.md` (fora do git), com as
+decisões de 2026-11-06 e 2026-11-07;
 `tmp/pesquisas/2026-10-28-dois-declarativos/` (fora do git), com os
 sinais nas sete interfaces; tarefas tcc-0ba, tcc-t1a, tcc-6gg e
 tcc-uji5.

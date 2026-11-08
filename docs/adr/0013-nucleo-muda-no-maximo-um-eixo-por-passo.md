@@ -67,7 +67,8 @@ célula, teve 55.886.526 downloads de 2026-09-30 a 2026-10-29, mas não tem
 modelo de componente, e o passo dele ao Lit mudaria a propagação e o
 modelo de componente juntos; o texto o cita nas limitações. O passo do
 Web Component ao Lit muda também parte da montagem, o que o texto declara;
-a diferença se atribui à propagação pelo sinal escrito (ADR 0021). Se a
+a causa da diferença sai do contraste com o passo do Lit ao React, e o
+sinal mostra onde ela está escrita (ADR 0021). Se a
 análise não conseguir separar a montagem, o jsx-dom é o candidato, a
 decidir na revisão de tcc-uzy0: ele leva a montagem do Web Component ao
 JSX, que o Lit não usa, e a decisão do autor de 2026-10-31 era para o
