@@ -1,32 +1,8 @@
 /pdf
 # o nome antigo de pdf/, que as worktrees de antes de 2026-10-04 ainda usam
 /versoes_pdf
-_minted*
+# os auxiliares do LaTeX ficam em latex/.gitignore
 
-# com template abntex
-*.aux
-*.bbl
-*.blg
-*.brf
-*.fdb_latexmk
-*.fls
-*.idx
-*.ilg
-*.ind
-*.log
-# (List of Listings), produced by the listings package.
-*.lol
-*.out.ps
-*.pdf
-*.synctex.gz
-*.toc
-
-# com o template unemat-comp (derivado do inf-ufg)
-*.bcf
-*.lof
-*.lot
-*.out
-*.run.xml
 # npm (workspaces das implementações)
 node_modules/
 dist/
