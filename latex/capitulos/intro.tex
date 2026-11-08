@@ -134,7 +134,7 @@ Já o código refatorado para ficar mais legível nem sempre se entende melhor
 logo depois, para quem está acostumado com a estrutura antiga
 \cite[p. 507]{ammerlaan2015}.
 
-\alvopergunta{p11}(P1.1) Como muda essa diferença quando o código cresce, com funcionalidades e requisitos de combinação de eventos acrescentados a cada interface, iguais no Web Component e no React?
+\alvopergunta{p11}(P1.1) Como muda essa diferença quando o código cresce, com funcionalidades e requisitos de combinação de eventos acrescentados a cada interface, iguais nas quatro tecnologias?
 
 \alvopergunta{p12}(P1.2) E como ela muda quando o código estendido se refatora, sem mudar o comportamento, um modo de cada vez, até a orquestração por acumulação e a propagação por combinadores?
 \notamudou{\textbf{As duas subperguntas são novas}.}
@@ -150,7 +150,7 @@ declarativo, em interfaces típicas da web, em TypeScript.
 Especificamente:
 
 \begin{itemize}
-\item implementar com Web Component e React sete interfaces gráficas;
+\item implementar com Web Component, Lit, React e Solid sete interfaces gráficas;
 \item estender as sete e refatorar três delas, sem mudar o comportamento, um modo
 de cada vez;
 \item avaliar pelas 14 \glspl{dc} as implementações iniciais, as estendidas e
@@ -190,7 +190,7 @@ declara no Apêndice \ref{apend:ia}.
 
 A avaliação se faz em três \glspl{rodada}.
 A primeira constrói as sete interfaces no \gls{nucleo} e responde à
-\pergunta{p1}{P1}{pelas \glspl{dc}, como difere a usabilidade da notação do código de interfaces gráficas entre modelos de programação que vão do imperativo ao declarativo na propagação, do estado aos derivados e à tela, e na orquestração, do evento ao estado?}; a segunda as estende e responde à \pergunta{p11}{P1.1}{Como muda essa diferença quando o código cresce, com funcionalidades e requisitos de combinação de eventos acrescentados a cada interface, iguais no Web Component e no React?}; a terceira refatora
+\pergunta{p1}{P1}{pelas \glspl{dc}, como difere a usabilidade da notação do código de interfaces gráficas entre modelos de programação que vão do imperativo ao declarativo na propagação, do estado aos derivados e à tela, e na orquestração, do evento ao estado?}; a segunda as estende e responde à \pergunta{p11}{P1.1}{Como muda essa diferença quando o código cresce, com funcionalidades e requisitos de combinação de eventos acrescentados a cada interface, iguais nas quatro tecnologias?}; a terceira refatora
 três delas, a Busca, o Login e o Placar ao Vivo, e responde à \pergunta{p12}{P1.2}{E como ela muda quando o código estendido se refatora, sem mudar o comportamento, um modo de cada vez, até a orquestração por acumulação e a propagação por combinadores?}.
 Em cada \gls{rodada}, a avaliação percorre as 14 \glspl{dc}, e uma
 tabela-síntese reúne o \gls{perfil} de cada \gls{modelo-prog}, que também

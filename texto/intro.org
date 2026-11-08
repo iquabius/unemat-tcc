@@ -152,7 +152,7 @@ desempenho e o tempo de resposta da interface [[cite:khalili2026][p. 2250]].
    declarativo, em interfaces típicas da web, em TypeScript.
    Especificamente:
 
-   - implementar com Web Component e React sete interfaces gráficas;
+   - implementar com Web Component, Lit, React e Solid sete interfaces gráficas;
    - estender as sete e refatorar três delas, sem mudar o comportamento, um modo
      de cada vez;
    - avaliar pelas 14 [[glspl:dc]] as implementações iniciais, as estendidas e
