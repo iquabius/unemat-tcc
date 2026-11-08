@@ -18,18 +18,20 @@ Critérios:
 A pergunta é descritivo-comparativa, com uma subpergunta por rodada
 (redação aceita pelo autor em 2026-10-31, com "requisitos de combinação
 de eventos" no lugar de "requisitos de orquestração", porque
-orquestração passou a nomear o eixo do código, `GLOSSARY.md`):
+orquestração passou a nomear o eixo do código, `GLOSSARY.md`; revista
+em 2026-11-03, com os derivados na glosa da propagação e o "código
+estendido" no lugar do "código da segunda rodada"):
 
 - (P1) Pelas DCs, como difere a usabilidade da notação do código de
   interfaces gráficas entre modelos de programação que vão do
-  imperativo ao declarativo na propagação, do estado à tela, e na
-  orquestração, do evento ao estado?
+  imperativo ao declarativo na propagação, do estado aos derivados e à
+  tela, e na orquestração, do evento ao estado?
 - (P1.1) Como muda essa diferença quando o código cresce, com
   funcionalidades e requisitos de combinação de eventos acrescentados a
   cada interface, iguais no Web Component e no React?
-- (P1.2) E como ela muda quando o código da segunda rodada se refatora,
-  sem mudar o comportamento, um modo de cada vez, até a orquestração
-  por acumulação e a propagação por combinadores?
+- (P1.2) E como ela muda quando o código estendido se refatora, sem
+  mudar o comportamento, um modo de cada vez, até a orquestração por
+  acumulação e a propagação por combinadores?
 
 É o "How does X differ from Y?" de Easterbrook et al. (2008), que pede
 diferenças, como as DCs, que "are not good or bad in themselves"
