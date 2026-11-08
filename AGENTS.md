@@ -447,7 +447,9 @@ amend, com o aprovo do autor.
 Antes de cada commit, o agente carrega a skill `mensagem-de-commit` e
 confere o commit pelos critérios do eixo História da `revisao-rigorosa`: uma
 mudança lógica por commit, com mover, renomear ou reformatar num commit
-próprio (no texto, uma mudança lógica é uma decisão do autor ou um
+próprio quando esconderia a mudança, a reformatação ampla feita por uma
+ferramenta sempre sozinha, e a costura curta que segue a troca de nome
+junto dela (no texto, uma mudança lógica é uma decisão do autor ou um
 grupo do mesmo elo, e a carona vai num commit próprio); nada que um commit seguinte corrija (o que corrige um commit do
 ramo entra nele: `--amend` no último, `--fixup` nos outros, que o passo
 5 de "Código: ramo, revisão, merge" condensa); a mensagem diz o
