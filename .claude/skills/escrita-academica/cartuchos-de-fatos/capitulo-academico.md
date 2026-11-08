@@ -188,13 +188,13 @@ sessão.
 - O lote que volta fora do formato, ou com veredito sem trecho, roda de
   novo, se preciso noutro modelo; o agente principal não preenche o que
   faltou.
-- **Codex.** Cada lote vai também ao Codex, na mesma mensagem, com a
-  instrução abaixo depois do preâmbulo do motor (SKILL.md, "O segundo
+- **Codex.** Cada lote vai também ao Codex, na mesma mensagem, com o
+  pedido abaixo depois do preâmbulo do motor (SKILL.md, "O segundo
   provedor: Codex"). A pasta dos PDFs costuma não ser repositório git:
   o comando leva `--skip-git-repo-check`. A divergência entre os dois
   se decide no PDF, e o que o PDF não decide vai para o autor.
 
-Instrução para o subagente, a adaptar ao projeto (caminhos absolutos):
+Pedido ao subagente, a adaptar ao projeto (caminhos absolutos):
 
 ~~~markdown
 Você confere os fatos de um trabalho acadêmico em português, com os olhos
