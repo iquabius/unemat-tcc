@@ -44,7 +44,7 @@ cumprem sem verificação. No Placar ao Vivo, a fonte simulada manda os
 lotes por SSE em todas as rodadas, e o navegador refaz sozinho a
 conexão que cai.
 
-A segunda muda o comportamento: cada interface recebe, um por commit,
+A segunda muda o comportamento: cada interface recebe, um por versão,
 funcionalidades e requisitos de combinação de eventos que a aplicação
 real que ela reproduz costuma pedir (`docs/metodo-da-avaliacao.md`,
 seção "Requisitos típicos de interface para a segunda rodada"), na
@@ -54,7 +54,7 @@ Lit, que sai antes do Solid no corte. Latências, tentativas, prazos e intervalo
 ficam fixos no domínio. A última mudança da Busca, do Login e do Placar
 ao Vivo se faz também sobre o código da primeira rodada, e a viscosidade
 das duas rodadas seguintes se mede nela (ADR 0050). São 13 mudanças, 64
-commits:
+versões:
 
 - Contador: a lista de contadores, com a remoção e o total derivado;
 - Reserva de Passagem: a volta empurrada ao dia seguinte à ida;
@@ -197,8 +197,8 @@ sem resposta, e o corte deixado para o fim é o risco de Kiss: "The time
 unfortunately ran out" (p. 96) (falha o quinto).
 
 Custo: o prazo, com as rodadas antes do fechamento em 2026-11-20; 28
-implementações, 64 commits na segunda rodada, 18 refatorações e os 18
-commits da viscosidade na terceira, no núcleo, sem código ainda
+implementações, 64 versões na segunda rodada, 18 refatorações e as 18
+versões da viscosidade na terceira, no núcleo, sem código ainda
 no RxJS nem no Effect; o passo do Web Component ao Lit muda também parte
 da montagem, e o do Lit ao React, a montagem e o modelo de componente
 (ADR 0013); o React com RxJS escreve os derivados no corpo do
