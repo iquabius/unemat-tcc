@@ -200,6 +200,13 @@ A mudança não se porta para o código de `autorais/`, que é registro.
   `interfaces-graficas/openspec/specs/<interface>/` (seção acima) e um
   `README.org` com a apresentação. Regras de domínio compartilhadas pelas
   implementações web ficam num `dominio.ts` da interface.
+- O valor fixo do domínio que imita um dado do mundo, como uma cotação
+  ou uma taxa, vem de uma fonte real, de qualquer data, com a cópia em
+  `acervo/` e a linha em `acervo/procedencia.tsv`, e não de um número
+  escolhido para o teste (decisão do autor de 2026-10-19, quando a
+  cotação do conversor de moedas passou a ser a PTAX do Banco Central de
+  2026-10-16). A fonte se busca antes da proposta, e os cenários se
+  conferem com o valor real.
 - Cada exigência de coordenação que se descreve de uma interface, no
   `README.org`, na especificação ou no texto do TCC, vem com o que ela dá
   ao usuário final, no papel do **ENTÃO** que os cenários já usam
