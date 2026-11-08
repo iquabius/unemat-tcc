@@ -104,8 +104,9 @@ quarto).
 Custo: a célula é uma categoria, e não um artefato que se lê, contra a
 forma usual das DCs, que "have little to say about these high-level
 choices" (Green e Petre 1996, p. 139); a grade tem 16 células, e a
-análise lê seis no núcleo e as do entorno, com a conclusão de cada uma
-tirada de uma implementação; "manual", "granular", "por combinadores",
+análise lê nove, todas no núcleo, com a conclusão de cada uma tirada de
+uma implementação, salvo a de atribuição × re-renderização, que tem o
+Lit e o React (ADR 0013); "manual", "granular", "por combinadores",
 "sequencial", "por atribuição", "por mensagem" e "por acumulação" são
 nomes do trabalho, e só a *change propagation* tem fonte; a fronteira
 entre a re-renderização e o granular se lê numa família de sinais, e
