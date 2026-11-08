@@ -20,6 +20,8 @@ spec = importlib.util.spec_from_file_location("conferir_fechamento", SCRIPT)
 cf = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(cf)
 
+import tarefas_jsonl  # noqa: E402, ao lado do script, no sys.path do discover
+
 
 def git(raiz, *args):
     subprocess.run(["git", "-C", str(raiz), *args], check=True, capture_output=True)
@@ -76,10 +78,9 @@ class Base(unittest.TestCase):
                  "cwd": str(self.raiz), "stop_hook_active": ativo, **extra}
 
         def banco_e_head(raiz):
-            head = cf.tarefas(subprocess.run(
-                ["git", "-C", str(raiz), "show", "HEAD:.beads/issues.jsonl"],
-                capture_output=True, text=True).stdout.splitlines())
-            return cf.tarefas(json.dumps(d) for d in self.banco.values()), head
+            head = cf.por_id(cf.ler("HEAD:.beads/issues.jsonl", cwd=raiz))
+            export = "\n".join(json.dumps(d) for d in self.banco.values())
+            return cf.por_id(tarefas_jsonl.linhas(export, "banco")), head
 
         with mock.patch.object(cf, "banco_e_head", banco_e_head):
             return cf.hook(dados)
@@ -229,6 +230,17 @@ class Tarefas(Base):
         self.bash("bd update tcc-aaa --title Outra")
         self.assertIn("tarefa tcc-aaa: difere do HEAD", self.rodar())
 
+    def test_comentario_difere(self):
+        # O bd export leva o comentário no campo comments e conta-o no
+        # comment_count; o comentário não muda o updated_at.
+        comentario = {"id": "c1", "issue_id": "tcc-aaa", "author": "t",
+                      "text": "Um comentário", "created_at": "2026-11-08T22:59:26Z"}
+        self.banco = {"tcc-aaa": {"id": "tcc-aaa", "title": "Velha", "comment_count": 1,
+                                  "comments": [comentario],
+                                  "updated_at": "2026-10-04T15:57:37Z"}}
+        self.bash("bd comments add tcc-aaa 'Um comentário'")
+        self.assertIn("tarefa tcc-aaa: difere do HEAD", self.rodar())
+
     def test_epico_do_parent_nao_conta(self):
         self.banco = {"tcc-aaa": {"id": "tcc-aaa", "title": "Velha"},
                       "tcc-e2e": {"id": "tcc-e2e", "title": "Épico"}}
@@ -263,6 +275,25 @@ class Tarefas(Base):
             banco, head = cf.banco_e_head(self.raiz)
         self.assertEqual(banco, {"tcc-aaa": {"id": "tcc-aaa", "title": "Velha"}})
         self.assertEqual(banco, head)
+
+    def test_export_ruim_segura_pelo_verificar(self):
+        # A leitura estrita recusa o id repetido, e o hook pede o --tarefas.
+        bin_ = Path(self.pasta.name) / "bin"
+        bin_.mkdir()
+        linha = json.dumps({"id": "tcc-aaa", "title": "Velha"})
+        bd = bin_ / "bd"
+        bd.write_text(f"#!/bin/sh\nprintf '%s\\n%s\\n' '{linha}' '{linha}' > \"$3\"\n")
+        bd.chmod(0o755)
+        caminho = f"{bin_}{os.pathsep}{os.environ['PATH']}"
+        with mock.patch.dict(os.environ, {"PATH": caminho}):
+            with self.assertRaises(ValueError):
+                cf.banco_e_head(self.raiz)
+            self.bash("bd close tcc-aaa")
+            self.transcricao.write_text(
+                "".join(json.dumps(e) + "\n" for e in self.eventos))
+            razao = cf.hook({"session_id": "s1", "transcript_path": str(self.transcricao),
+                             "cwd": str(self.raiz), "stop_hook_active": False})
+        self.assertIn(cf.VERIFICAR, razao)
 
 
 class Principal(unittest.TestCase):

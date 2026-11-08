@@ -37,53 +37,12 @@ mudou, sinal de que o export não a trouxe. Diz no stderr o que aplicou.
 """
 
 import argparse
-import json
 import os
 import stat
-import subprocess
 import sys
 import tempfile
 
-
-class EntradaRuim(Exception):
-    pass
-
-
-def ler(fonte):
-    """[(id, linha)] de um arquivo ou de um objeto do git, na ordem dele."""
-    if ":" in fonte:
-        p = subprocess.run(["git", "cat-file", "blob", fonte], capture_output=True)
-        if p.returncode != 0:
-            raise EntradaRuim(f"não li {fonte}: {p.stderr.decode(errors='replace').strip()}")
-        bruto = p.stdout
-    else:
-        try:
-            with open(fonte, "rb") as f:
-                bruto = f.read()
-        except OSError as e:
-            raise EntradaRuim(f"não li {fonte}: {e.strerror}")
-    try:
-        texto = bruto.decode("utf-8")
-    except UnicodeDecodeError as e:
-        raise EntradaRuim(f"{fonte}: não é utf-8 (byte {e.start})")
-    # Só o \n separa as linhas: o splitlines() quebraria também num U+2028
-    # ou num NEL de dentro de uma descrição.
-    linhas, vistos = [], set()
-    for n, l in enumerate(texto.split("\n"), 1):
-        l = l.rstrip("\r")
-        if not l.strip():
-            continue
-        try:
-            i = json.loads(l)["id"]
-        except (ValueError, KeyError, TypeError):
-            i = None
-        if not isinstance(i, str) or not i:
-            raise EntradaRuim(f"{fonte}:{n}: não é uma tarefa em JSON com id")
-        if i in vistos:
-            raise EntradaRuim(f"{fonte}:{n}: tarefa {i} repetida")
-        vistos.add(i)
-        linhas.append((i, l))
-    return linhas
+from tarefas_jsonl import EntradaRuim, ler
 
 
 def conflitos(base, nosso, deles, so=None):

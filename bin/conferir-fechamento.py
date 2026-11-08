@@ -54,6 +54,8 @@ import sys
 import tempfile
 from pathlib import Path
 
+from tarefas_jsonl import ler, linhas as linhas_do_jsonl, por_id
+
 EDICAO = {"Edit", "Write", "MultiEdit", "NotebookEdit"}
 COMANDO = {"Bash", "mcp__terminal__run_in_terminal"}
 SEPARADOR = {"|", "||", "&&", ";", "&", "(", ")", "|&"}
@@ -258,34 +260,16 @@ def arquivos_fora(raiz, escritos):
     return {c: estado[c] for c in nossos if c in estado}
 
 
-def comparavel(tarefa):
-    """A tarefa sem os campos que o bd regrava sem mudança de conteúdo: as
-    contagens derivadas e o updated_at, que muda também quando uma escrita
-    devolve o mesmo valor."""
-    return {k: v for k, v in tarefa.items()
-            if not k.endswith("_count") and k != "updated_at"}
-
-
-def tarefas(linhas):
-    saida = {}
-    for linha in linhas:
-        linha = linha.strip()
-        if not linha:
-            continue
-        d = json.loads(linha)
-        if isinstance(d, dict) and d.get("id"):
-            saida[d["id"]] = comparavel(d)
-    return saida
-
-
 def banco_e_head(raiz):
-    """As tarefas do banco (bd export) e as do jsonl do HEAD."""
+    """As tarefas do banco (bd export) e as do jsonl do HEAD, comparáveis."""
     with tempfile.TemporaryDirectory() as pasta:
         destino = Path(pasta) / "banco.jsonl"
         subprocess.run(["bd", "export", "-o", str(destino)], cwd=raiz,
                        capture_output=True, timeout=30, check=True)
-        banco = tarefas(destino.read_text(encoding="utf-8").splitlines())
-    head = tarefas(git(raiz, "show", f"HEAD:{JSONL}").decode().splitlines())
+        # Pelo texto, e não pelo ler(), que trataria um caminho com ":"
+        # (um TMPDIR, por exemplo) como objeto do git.
+        banco = por_id(linhas_do_jsonl(destino.read_text(encoding="utf-8"), "bd export"))
+    head = por_id(ler(f"HEAD:{JSONL}", cwd=raiz))
     return banco, head
 
 
