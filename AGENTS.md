@@ -394,6 +394,18 @@ aprovado, salvo o commit por índice temporário montado do `HEAD`, que
 não pega esse índice (`bin/dividir-texto.py`, para um grupo de trechos
 do texto).
 
+O commit por índice temporário avança o HEAD sem tocar o índice
+compartilhado: a versão que este já guardava do arquivo fica, e o `git
+diff --cached` a mostra como a remoção preparada das linhas que acabaram
+de entrar ("MM" no `git status`). Um `git commit` sem caminhos gravaria
+essa remoção. Antes de tratar uma mudança no índice como de outra
+sessão, compare o blob preparado (`git rev-parse :<arquivo>`) com o
+mesmo arquivo nos commits anteriores (`git rev-parse <sha>:<arquivo>`):
+se bater com um HEAD antigo, é resto do índice temporário, e sai com
+`git restore --staged <arquivo>`, com o aprovo do autor. Em 2026-11-07,
+duas sessões preservaram assim no índice uma remoção do
+`acervo/procedencia.tsv` que ninguém fez.
+
 Quem escreve commita. A sessão que muda um arquivo versionado ou uma
 tarefa do `bd` faz o commit dessa mudança assim que a unidade fica
 pronta, e o commit de uma decisão já tomada não espera o autor aprovar
