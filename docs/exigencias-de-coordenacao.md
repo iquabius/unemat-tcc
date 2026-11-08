@@ -78,6 +78,42 @@ valor inicial é estado. A tabela não o conta à parte.
 | Planilha | — | — | E2 grafo definido pelo usuário, E4, E6, E7 | a referência circular (E2) |
 | Desenhador de Círculos | — | O1 fila, O5 (o campo do diâmetro), O6 (salvamento), O8 (arrastar) | E1, E4 (diálogo), E7, E8; E6 (leitura nossa) | E1 nos dois sentidos e E4 (o campo do diâmetro), E5, E8, E9 |
 
+## Exigências que dão variedade à comparação
+
+Lista aberta em 2026-11-07, decisão do autor, para escolher as
+interfaces que saem do conjunto e as que ficam, e para pesquisar
+exigências que entrem no lugar de outras. Cada item diz o que a
+exigência precisa ter no conjunto para que a comparação mostre
+resultados diferentes, e o primeiro é obrigatório.
+
+1. **Cada tipo da primeira rodada em pelo menos duas interfaces.** A
+   mesma exigência, lida em duas interfaces, pode dar ao mesmo modelo
+   de programação posições opostas na mesma DC; numa interface só, a
+   discordância nunca aparece, e a posição não se separa da interface.
+   É a replicação literal de Runeson e Höst (2009, p. 140): o caso se
+   escolhe para prever resultado parecido, e a posição que se repete é
+   da exigência. Vem da regra de que o avaliador não escolhe a
+   evidência, nem antes nem depois do resultado (ADR 0017, primeiro
+   critério): quando duas interfaces discordam, a célula da
+   tabela-síntese leva a marca "dividida", e as posições, cada uma com
+   a interface, vão para a tabela por exigência. O tipo que, depois da
+   escolha, ficar numa interface só leva na tabela por exigência a
+   marca "uma interface".
+
+Na primeira rodada, pelo "Mapa por interface", ficam numa interface só:
+
+- os tipos O4, a fonte de fora da interface (Placar ao Vivo), E3, as
+  partes condicionais (Reserva de Passagem), e E6, o estado
+  compartilhado (Planilha; no Desenhador de Círculos, só por leitura
+  nossa);
+- as formas O1 ignorar (Reserva de Passagem), O2 prazo (Login), O3 uma
+  só (Placar ao Vivo) e E2 grafo definido pelo usuário (Planilha).
+
+São as candidatas a passar a outra interface, ou a trocar por uma
+exigência de fora do conjunto (seção "Exigências de rede de aplicação
+real, fora do conjunto"), quando o autor escolher as interfaces que
+saem.
+
 ## Cobertura por par
 
 As cinco tecnologias implementam as sete interfaces (ADR 0013),
