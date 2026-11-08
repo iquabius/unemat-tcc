@@ -29,6 +29,11 @@ Tarefa que mudou dos dois lados de jeitos diferentes é conflito. Com
 novo; sem lado igual, a decisão é do autor, e --nosso ou --deles diz que
 lado fica para cada uma.
 
+A comparação ignora as contagens derivadas (`*_count`) e o `updated_at`,
+como a do bin/conferir-fechamento.py (bin/tarefas_jsonl.py): a tarefa que
+só ganhou carimbo não mudou. A linha gravada é a do lado que fica, com o
+carimbo dele, e a do nosso quando os dois lados chegam ao mesmo conteúdo.
+
 Saída, sem gravar nada fora do 0: 0 se gravou; 1 se há conflito sem
 decisão; 2 se uma entrada não se lê (arquivo, objeto, texto que não é
 utf-8, linha que não é tarefa em JSON com id, tarefa repetida), se a saída
@@ -37,58 +42,17 @@ mudou, sinal de que o export não a trouxe. Diz no stderr o que aplicou.
 """
 
 import argparse
-import json
 import os
 import stat
-import subprocess
 import sys
 import tempfile
 
-
-class EntradaRuim(Exception):
-    pass
-
-
-def ler(fonte):
-    """[(id, linha)] de um arquivo ou de um objeto do git, na ordem dele."""
-    if ":" in fonte:
-        p = subprocess.run(["git", "cat-file", "blob", fonte], capture_output=True)
-        if p.returncode != 0:
-            raise EntradaRuim(f"não li {fonte}: {p.stderr.decode(errors='replace').strip()}")
-        bruto = p.stdout
-    else:
-        try:
-            with open(fonte, "rb") as f:
-                bruto = f.read()
-        except OSError as e:
-            raise EntradaRuim(f"não li {fonte}: {e.strerror}")
-    try:
-        texto = bruto.decode("utf-8")
-    except UnicodeDecodeError as e:
-        raise EntradaRuim(f"{fonte}: não é utf-8 (byte {e.start})")
-    # Só o \n separa as linhas: o splitlines() quebraria também num U+2028
-    # ou num NEL de dentro de uma descrição.
-    linhas, vistos = [], set()
-    for n, l in enumerate(texto.split("\n"), 1):
-        l = l.rstrip("\r")
-        if not l.strip():
-            continue
-        try:
-            i = json.loads(l)["id"]
-        except (ValueError, KeyError, TypeError):
-            i = None
-        if not isinstance(i, str) or not i:
-            raise EntradaRuim(f"{fonte}:{n}: não é uma tarefa em JSON com id")
-        if i in vistos:
-            raise EntradaRuim(f"{fonte}:{n}: tarefa {i} repetida")
-        vistos.add(i)
-        linhas.append((i, l))
-    return linhas
+from tarefas_jsonl import EntradaRuim, ler, por_id
 
 
 def conflitos(base, nosso, deles, so=None):
     """Os ids que mudaram de jeitos diferentes dos dois lados."""
-    b, n, d = dict(base), dict(nosso), dict(deles)
+    b, n, d = por_id(base), por_id(nosso), por_id(deles)
     mudou = {i for i in set(b) | set(d) if b.get(i) != d.get(i)}
     if so is not None:
         mudou &= set(so)
@@ -97,7 +61,7 @@ def conflitos(base, nosso, deles, so=None):
 
 def pelo_banco(nosso, deles, banco, ids):
     """{id: lado} para os ids cujo lado nosso ou deles é igual ao banco."""
-    n, d, k = dict(nosso), dict(deles), dict(banco)
+    n, d, k = por_id(nosso), por_id(deles), por_id(banco)
     fica = {}
     for i in ids:
         if k.get(i) == n.get(i):
@@ -113,7 +77,10 @@ def juntar(base, nosso, deles, so=None, fica=None):
     `fica` é {id: "nosso" | "deles"}, a decisão para um conflito.
     """
     fica = fica or {}
-    b, n, d = dict(base), dict(nosso), dict(deles)
+    # As comparações vão pela tarefa comparável; a linha gravada é a do
+    # lado que fica, com o carimbo dele.
+    b, n, d = por_id(base), por_id(nosso), por_id(deles)
+    linha_deles = dict(deles)
     mudou = {i for i in set(b) | set(d) if b.get(i) != d.get(i)}
     if so is not None:
         mudou &= set(so)
@@ -126,7 +93,9 @@ def juntar(base, nosso, deles, so=None, fica=None):
     mudou -= {i for i in conflito if fica[i] == "nosso"}
     feito = {i: "nova" if i not in n else "apagada" if i not in d else "mudou"
              for i in mudou if n.get(i) != d.get(i)}
-    linhas = [(i, d[i] if i in mudou else l) for i, l in nosso
+    # A tarefa a que os dois lados chegaram igual fica com a linha do nosso.
+    mudou = set(feito)
+    linhas = [(i, linha_deles[i] if i in mudou else l) for i, l in nosso
               if not (i in mudou and i not in d)]
     presentes = {i for i, _ in linhas}
     anterior = None
@@ -201,7 +170,7 @@ def main(argv=None):
     for i in sorted(feito):
         print(f"juntar-tarefas: {i} {feito[i]}", file=sys.stderr)
     if a.so is not None:
-        b, d = dict(lidas[0]), dict(lidas[2])
+        b, d = por_id(lidas[0]), por_id(lidas[2])
         fora = sorted(i for i in set(b) | set(d) if b.get(i) != d.get(i) and i not in a.so)
         if fora and len(a.entradas) == 3:
             print("juntar-tarefas: aviso: o --so deixou de fora mudanças do deles: "

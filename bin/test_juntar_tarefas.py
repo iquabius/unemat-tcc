@@ -164,6 +164,48 @@ class Juntar(unittest.TestCase):
         self.assertEqual(Path(arquivo_de_a).read_text(),
                          jsonl(tarefa("a", status="closed"), tarefa("b")))
 
+    def test_so_o_carimbo_nao_e_mudanca(self):
+        # O --so com a tarefa que só ganhou carimbo para com 3, e o merge
+        # não leva o carimbo novo nem o conta como conflito.
+        velho, novo = "2026-10-04T15:57:37Z", "2026-11-01T15:53:22Z"
+        head = self.arquivo("head", tarefa("a", updated_at=velho))
+        export = self.arquivo("export", tarefa("a", updated_at=novo, comment_count=0))
+        p = self.rodar("--so", "a", head, export)
+        self.assertEqual(p.returncode, 3)
+        self.assertIn("não mudou, e nada foi gravado: a", p.stderr)
+        nosso = self.arquivo("nosso", tarefa("a", status="closed", updated_at=novo))
+        p = self.rodar(head, nosso, export)
+        self.assertEqual(p.returncode, 0, p.stderr)
+        self.assertEqual(p.stdout, jsonl(tarefa("a", status="closed", updated_at=novo)))
+        self.assertEqual(p.stderr, "")
+
+    def test_mesmo_conteudo_com_carimbos_diferentes_fica_o_nosso(self):
+        base = self.arquivo("base", tarefa("a"))
+        nosso = self.arquivo("nosso", tarefa("a", status="closed", updated_at="1"))
+        deles = self.arquivo("deles", tarefa("a", status="closed", updated_at="2"))
+        p = self.rodar(base, nosso, deles)
+        self.assertEqual(p.returncode, 0, p.stderr)
+        self.assertEqual(p.stdout, jsonl(tarefa("a", status="closed", updated_at="1")))
+        self.assertEqual(p.stderr, "")
+
+    def test_conteudo_com_carimbo_leva_a_linha_do_deles(self):
+        velho, novo = "2026-10-04T15:57:37Z", "2026-11-01T15:53:22Z"
+        head = self.arquivo("head", tarefa("a", updated_at=velho))
+        export = self.arquivo("export", tarefa("a", status="closed", updated_at=novo))
+        p = self.rodar("--so", "a", head, export)
+        self.assertEqual(p.returncode, 0, p.stderr)
+        self.assertEqual(p.stdout, jsonl(tarefa("a", status="closed", updated_at=novo)))
+
+    def test_banco_igual_a_um_lado_salvo_o_carimbo_decide(self):
+        base = self.arquivo("base", tarefa("a"))
+        nosso = self.arquivo("nosso", tarefa("a", status="closed", updated_at="1"))
+        deles = self.arquivo("deles", tarefa("a", status="deferred", updated_at="2"))
+        banco = self.arquivo("banco", tarefa("a", status="closed", updated_at="3"))
+        p = self.rodar("--banco", banco, base, nosso, deles)
+        self.assertEqual(p.returncode, 0, p.stderr)
+        self.assertIn("a fica como no nosso, igual ao banco", p.stderr)
+        self.assertEqual(p.stdout, jsonl(tarefa("a", status="closed", updated_at="1")))
+
     def test_banco_decide_o_conflito_pelo_lado_igual_a_ele(self):
         base = self.arquivo("base", tarefa("a"), tarefa("b"))
         nosso = self.arquivo("nosso", tarefa("a", status="closed"), tarefa("b", status="closed"))
