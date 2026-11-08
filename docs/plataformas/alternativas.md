@@ -25,8 +25,10 @@ fontes revisadas como exemplos de uma classificação (Lee; Ahn; Yi,
 código e adoção (Borze et al., 2025; Dymora; Mazurek; Nycz, 2023, e uma
 dezena de TCCs). O Qwik só tem, no acervo, um trabalho de bacharelado
 (Botu, 2026) e uma pré-publicação (Shrinivass, 2025), e o Astro, uma
-menção numa pré-publicação (Bai, 2023, p. 1-2); a pista revisada dos
-dois é Vepsäläinen, Hellas e Vuorimaa (2023), sem PDF. Bhardwaz e Godha
+menção numa pré-publicação (Bai, 2023, p. 1-2); a fonte revisada dos
+dois é Vepsäläinen, Hellas e Vuorimaa (2023), no WEBIST, que descreve as
+ilhas do Astro (p. 235) e a "resumability" do Qwik (p. 237), e não a
+notação. Bhardwaz e Godha
 (2023), sobre o Svelte, não servem de fonte. Na
 grade, o Svelte, o Vue e o Angular com *signals* ficam em atribuição ×
 granular, com o Solid (decisão do autor de 2026-10-29), e o Angular sem
@@ -62,8 +64,8 @@ autor de 2026-11-07).
 | Vue | atribuição × granular | Ollila, Mäkitalo e Mikkonen (2022); Lee, Ahn e Yi (2025); Sperber e Schlegel (2025); Grolaux et al. (2026); Dymora, Mazurek e Nycz (2023) | o mesmo; a tela ainda passa pelo DOM virtual |
 | Angular | atribuição × granular com *signals*; atribuição × re-renderização sem eles | Ollila, Mäkitalo e Mikkonen (2022); Lee, Ahn e Yi (2025); Sperber e Schlegel (2025); Tsukanova e Zabrodin (2026); Dymora, Mazurek e Nycz (2023) | o mesmo; o código de quatro interfaces existiu até 2026-10-25 |
 | Preact | atribuição × re-renderização com *hooks*; com `@preact/signals`, atribuição × granular só se nenhuma leitura relê o componente | Lee, Ahn e Yi (2025); Madsen et al. (2020); Faizah et al. (2026) | nada de novo com *hooks*; com *signals*, um passo de uma coluna só |
-| Qwik | atribuição × re-renderização quando uma leitura fica num ramo do JSX; atribuição × granular só sem isso | nenhuma (Botu, 2026, é bacharelado; Shrinivass, 2025, pré-publicação) | a fonte revisada; a renderização no servidor, que o TCC não tem |
-| Astro | fora da grade | nenhuma (Bai, 2023, pré-publicação, só o menciona) | um eixo de onde e quando o código roda, que o ADR 0021 não tem |
+| Qwik | atribuição × re-renderização quando uma leitura fica num ramo do JSX; atribuição × granular só sem isso | Vepsäläinen, Hellas e Vuorimaa (2023), WEBIST, sobre a "resumability", e não a notação (Botu, 2026, é bacharelado; Shrinivass, 2025, pré-publicação) | uma fonte revisada que compare a notação; a renderização no servidor, que o TCC não tem |
+| Astro | fora da grade | Vepsäläinen, Hellas e Vuorimaa (2023), WEBIST, sobre as ilhas (Bai, 2023, pré-publicação, só o menciona) | um eixo de onde e quando o código roda, que o ADR 0021 não tem |
 | Foldkit (menção honrosa) | mensagem × re-renderização | nenhuma | a versão 1.0 |
 
 ## Elm
@@ -424,15 +426,24 @@ Fontes:
   entre os *frameworks* a que a arquitetura com *signals* serviria (p.
   1 e 9). Conferido em 2026-11-07
   (`acervo/artigos/shrinivass2025-signal-first.pdf`).
-- Pista sem PDF: Vepsäläinen, Hellas e Vuorimaa (2023), *The Rise of
-  Disappearing Frameworks in Web Development*, ICWE 2023, Springer, DOI
+- Vepsäläinen, Hellas e Vuorimaa (2023), *The State of Disappearing
+  Frameworks in 2023*, WEBIST 2023, v. 1, p. 232-241, DOI
+  10.5220/0012174000003584: a "resumability" sobre a hidratação, a
+  divisão automática do código e o *runtime* pequeno do Qwik (p. 237).
+  Conferido em 2026-11-07, na versão publicada
+  (`acervo/candidatas/2026-11-07-alternativas/vepsalainen2023-state-disappearing.publicada.pdf`).
+- Vepsäläinen, Hellas e Vuorimaa (2023), *The Rise of Disappearing
+  Frameworks in Web Development*, ICWE 2023, Springer, DOI
   10.1007/978-3-031-34444-2_23, que Botu cita (p. 34) para a
-  "resumability".
+  "resumability": o manuscrito aceito do arXiv está em
+  `acervo/candidatas/2026-11-07-alternativas/vepsalainen2023-disappearing-frameworks.pdf`,
+  ainda não lido; a versão da Springer não tem cópia.
 
 Literatura cinzenta: Hevery (2023), autor do AngularJS e do Qwik, em
 `docs/plataformas/web.md`, seção "Artigos não acadêmicos mais citados".
 
-**O que falta.** A fonte revisada e a renderização no servidor, porque a vantagem do Qwik
+**O que falta.** Uma fonte revisada que compare a notação e a
+renderização no servidor, porque a vantagem do Qwik
 está no carregamento e na retomada no navegador, e as interfaces do TCC
 se montam no navegador, sem renderização no servidor (leitura nossa).
 
@@ -450,13 +461,15 @@ Documentação lida em 2026-11-07, sem cópia:
 docs.astro.build/en/concepts/islands e
 /en/guides/framework-components.
 
-Fontes: nenhuma revisada no acervo. Bai (2023), pré-publicação no
+Fontes: Bai (2023), pré-publicação no
 arXiv sobre o Million.js, cita o Astro entre os metaframeworks que
 melhoram o carregamento do conteúdo estático (p. 1) e que exploram a
 geração estática e a renderização no servidor com hidratação parcial
 (p. 2). Conferido em 2026-11-07
-(`acervo/candidatas/2026-10-15-pr/bai2023-millionjs.pdf`). Pista sem
-PDF: Vepsäläinen, Hellas e Vuorimaa (2023), na seção "Qwik".
+(`acervo/candidatas/2026-10-15-pr/bai2023-millionjs.pdf`).
+A fonte revisada é Vepsäläinen, Hellas e Vuorimaa (2023), no WEBIST,
+que descrevem as ilhas do Astro e o `client:load` (p. 235), conferido
+em 2026-11-07; as duas cópias estão na seção "Qwik".
 
 **O que falta.** Um eixo novo, ou uma pergunta nova: o Astro compara
 arquiteturas de entrega da página, e não notações do estado.
@@ -516,9 +529,10 @@ citar (ADR 0039).
 
 Citadas pelas fontes acima e ainda fora do acervo:
 
-- Vepsäläinen, Hellas e Vuorimaa (2023), ICWE, sobre os *frameworks* que
-  mandam pouco JavaScript ao navegador (Botu, 2026, p. 34): o Qwik e,
-  talvez, o Astro.
+- Vepsäläinen, Hellas e Vuorimaa (2023), ICWE, na versão da Springer,
+  sobre os *frameworks* que mandam pouco JavaScript ao navegador (Botu,
+  2026, p. 34): o Qwik e, talvez, o Astro; o manuscrito aceito do arXiv
+  está no acervo (seção "Qwik").
 - Putra et al. (2025), *Technical Performance Comparison of Modern
   Frontend Frameworks: Study on Svelte, React, and Vue*, Brilliance,
   v. 5, n. 1, p. 355-364, DOI 10.47709/brilliance.v5i1.6133 (Grolaux et
