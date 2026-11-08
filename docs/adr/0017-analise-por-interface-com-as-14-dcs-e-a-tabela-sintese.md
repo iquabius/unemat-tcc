@@ -68,7 +68,10 @@ primeira rodada para as outras, a linha de cada DC diz se a diferença
 entre os modelos fica mantida, ampliada, reduzida, anulada, invertida
 ou surgida, e a célula da tabela, se a posição sobe, desce ou fica
 igual. Posição é onde o modelo "lies on each dimension", e a coluna, o
-perfil dele (Blackwell e Green 2003, p. 108 e 118).
+perfil dele (Blackwell e Green 2003, p. 108 e 118). A viscosidade
+ocupa duas linhas, a de repetição e a de efeito dominó, cada uma com
+as posições e o valor da linha dela, porque os dois rótulos se relatam
+em separado (ADR 0050; decisão do autor em 2026-11-08).
 
 Em vez de: trechos por DC no corpo, com a listagem enxuta, e as
 listagens inteiras da primeira rodada no anexo (decisões de 2026-10-25);
@@ -90,6 +93,10 @@ inteira, com as linhas que mudaram realçadas (decisões de 2026-10-31);
 mostrava menos linhas, mas os sinais da saída e o realce da listagem
 põem a leitura na edição que leva de uma notação à outra, e não em
 cada notação (falha o terceiro).
+Em vez de: a viscosidade numa linha só, com os dois rótulos na célula;
+a tabela fica uma linha menor, mas a célula teria duas posições, e a
+linha, um só valor para as duas viscosidades, que podem andar em
+sentidos opostos (falha o segundo critério do ADR 0050).
 Em vez de: uma seção por DC, com a interface de cada DC fixada antes da
 análise (versão de 2026-10-14, tcc-7jc) ou com todas as interfaces; o
 texto ficaria curto, ou a conclusão de cada DC num lugar só, mas a seção
