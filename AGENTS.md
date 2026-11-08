@@ -409,6 +409,14 @@ de sessões que cumpriram briefs que diziam "nada commitado"; em
 2026-11-08, três tarefas do banco ainda estavam fora dele, uma à espera
 do fim de uma passada que não terminou.
 
+O brief de uma sessão aberta por outra diz o que ela commita e em que
+momento, e não só o que ela não commita: "commite a linha da
+procedência e a tarefa no mesmo turno; a nota, depois que o autor
+aprovar o conteúdo; o texto fica na árvore, para a sessão do texto".
+"Nada commitado" e "sem commit", sozinhos, não se escrevem num brief. O
+que a sessão não commita tem dono no brief: a sessão, pelo título, que
+o commitará.
+
 O commit que nomeia os arquivos grava cada um inteiro, como está na
 árvore na hora do commit, e não como estava na conferência: o que o
 autor ou outra sessão escreveu no mesmo arquivo nesse meio-tempo entra
