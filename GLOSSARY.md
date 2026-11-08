@@ -217,9 +217,10 @@ terceira, à P1.2 (ADR 0014). Os rótulos ficam para as perguntas, e o
 ordinal, para as rodadas, em todo lugar. A primeira constrói as sete
 interfaces no núcleo e compara a propagação; a segunda muda o
 comportamento, com funcionalidades e requisitos de combinação de eventos
-acrescentados a cada interface; a terceira refatora o código da segunda
-da Busca, do Login e do Placar ao Vivo, um modo por passo, até o
-declarativo nos dois eixos (ADR 0029).
+acrescentados a cada interface; a terceira refatora a Busca, o Login e
+o Placar ao Vivo na versão anterior à última mudança da segunda, um
+modo por passo, até o declarativo nos dois eixos, e cada coluna nova
+faz essa mudança na notação dela (ADRs 0029 e 0050).
 _Avoid_: vertente (até 2026-10-30, a refatoração da terceira rodada para
 a biblioteca do ecossistema, que foi aos trabalhos futuros); fase (é do
 roteiro); iteração (é do *snowballing*); rodada para
