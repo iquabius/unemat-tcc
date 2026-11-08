@@ -207,6 +207,11 @@ o Claude Code carrega ao ler um arquivo da pasta, e o método, na skill
   disco, com o nome fora da forma ou em pasta de `candidatas/` sem data e
   assunto, e o `bin/conferir-acervo.py` lista o que falta em
   `acervo/candidatas/`.
+- Com o PDF da fonte no disco, o agente lê nele o trecho, com a página,
+  antes de propor qualquer opção para fechar um elo ou uma decisão; o
+  relatório de um subagente ou do Codex acha o trecho, e não basta. Só
+  fica como "não lido" o que não está no disco, com o aviso ao autor
+  (pedido do autor de 2026-11-05).
 - "o quê" e "o como" vão sempre entre aspas, no texto e nos docs:
   `"o quê" contra "o como"`, nunca `o quê contra o como`. O declarativo
   diz "o quê", o resultado e as relações entre as partes; o imperativo
