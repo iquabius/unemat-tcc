@@ -137,6 +137,14 @@ de eventos da segunda rodada, entra como *delta spec*, pelos passos
 abaixo, e o delta arquivado é o que o texto cita como a mudança da
 rodada (ADR 0030).
 
+Cada versão, um nó do grafo das versões, é uma pasta, com o teste
+dela, e a saída de cada comparação vem do `git diff --no-index` entre
+duas pastas e se grava num `.diff`, sem commit nem ramo por versão
+(ADR 0050). O nome e o lugar das pastas, o teste de cada versão, os
+`.diff` e o modo como os passos abaixo, de um commit por tecnologia,
+passam às pastas saem da tcc-q8bi, antes da primeira mudança da
+segunda rodada; até lá, os passos abaixo valem como estão.
+
 A mudança dentro de uma rodada (correção, redação, as regras e os
 controles novos da primeira rodada, como o envio que ignora o reenvio)
 edita o `spec.md` direto, sem proposta nem
