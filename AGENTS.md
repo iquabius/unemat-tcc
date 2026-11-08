@@ -216,6 +216,13 @@ o Claude Code carrega ao ler um arquivo da pasta, e o método, na skill
   `"o quê" contra "o como"`, nunca `o quê contra o como`. O declarativo
   diz "o quê", o resultado e as relações entre as partes; o imperativo
   diz "o como", os passos em ordem.
+- "diff" é só o comando `git diff`, o formato (a extensão `.diff`, o
+  bloco ` ```diff `) e o nome do `latexdiff` e do PDF dele (decisão de
+  2026-11-07), no chat e em todo arquivo: o objeto é "a saída do `git
+  diff`", e as formas de comparar são a "comparação com o mesmo
+  comportamento" e a "comparação com a mesma mudança"
+  (`docs/duas-comparacoes.md`). Fora disso, a palavra se troca onde
+  estiver.
 - "reativo" só para termos sustentados por fontes revisadas por pares e
   dissertações, como a PR, e nunca no nome de um modelo de programação
   nem de um modo da orquestração ou da propagação (ADR 0021).
