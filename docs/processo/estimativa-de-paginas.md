@@ -16,15 +16,15 @@ Resumo", quando a mensagem do autor fala do assunto; quando é o agente
 que traz o assunto, ele os lê aqui, pelo mesmo critério (decisão do
 autor em 2026-11-04).
 
-**Resumo (2026-11-06):**
-- PDF sem anexo: ≈ 356 a ≈ 363 páginas
-- Análise: ≈ 284 a ≈ 291
+**Resumo (2026-11-08):**
+- PDF sem anexo: ≈ 397 páginas
+- Análise: ≈ 325
 - Anexo de código: ≈ 20
-- PDF com anexo: ≈ 376 a ≈ 383
+- PDF com anexo: ≈ 417
 - Fora da conta: o entorno, +14
 
 **Resumo curto:**
-- ≈ PDF s/anexo 356 a 363 | análise 284 a 291 | anexo 20 | PDF c/anexo 376 a 383
+- ≈ PDF s/anexo 397 | análise 325 | anexo 20 | PDF c/anexo 417
 - fora: entorno +14
 
 **Resumo, detalhes:**
@@ -32,14 +32,14 @@ autor em 2026-11-04).
 - Anexo de código: só o domínio; o código do núcleo vai ao corpo, junto
   da análise (ADR 0017)
 - Delineamento: o núcleo, nove células; a 1.ª rodada nas sete interfaces,
-  em quatro tecnologias, a 2.ª com treze mudanças, a 3.ª com
-  seis passos e oito leituras na Busca, no Login e no Placar ao Vivo
+  em quatro tecnologias, a 2.ª com treze mudanças, as três últimas
+  também sobre o código da 1.ª, a 3.ª com seis passos e oito leituras
+  na Busca, no Login e no Placar ao Vivo
 - Em aberto: o entorno do núcleo depois da análise, só o Cycle.js, fora
   da conta acima e o primeiro a sair no corte: PDF sem anexo +14, análise
   +14, anexo 0, PDF com anexo +14
-- Em aberto: o Solid na 1.ª rodada, do `git diff` do React à
-  listagem inteira: +7 no PDF sem anexo, na análise e no PDF com
-  anexo, 0 no anexo
+- Em aberto: os passos da 3.ª rodada lado a lado, sem número até a
+  medição no PDF da tcc-k0jn
 
 ## A forma do Resumo
 
@@ -66,9 +66,10 @@ correr os olhos pelos números em vez de ler um parágrafo):
 - o item que não cabe em 72 colunas continua na linha seguinte, com
   recuo, e o hook o junta de volta numa linha só.
 
-As decisões pendentes em 2026-11-06 são o entorno do núcleo, que fica
-fora da conta e é o primeiro a sair no corte (ADR 0042), e a forma do
-Solid na primeira rodada; a regra vale para qualquer outra que as
+As decisões pendentes em 2026-11-08 são o entorno do núcleo, que fica
+fora da conta e é o primeiro a sair no corte (ADR 0042), e o tamanho
+dos passos da terceira rodada lado a lado, que fica sem número até a
+medição da tcc-k0jn; a regra vale para qualquer outra que as
 substitua, sem mexer nas outras linhas. O teste do
 hook confere, na nota, que os números do Resumo e do curto são os mesmos
 e que os da linha "Fora da conta" estão no "Em aberto".
@@ -132,8 +133,68 @@ as páginas de hoje por seção são lidas no sumário. Tudo o mais é do
 agente, sem fonte: as frações "≈ 1 página por coluna" e "≈ 3 por par",
 as páginas projetadas do pré-texto, da introdução, do capítulo 2, da
 conclusão, das referências e dos apêndices, as ≈ 30 linhas por mudança
-da segunda rodada e o tamanho do Lit. Quem refizer a conta troca os
+da segunda rodada, as ≈ 45 por saída do `git diff`, as ≈ 70 por passo
+da terceira e o tamanho do Lit. Quem refizer a conta troca os
 blocos e a data.
+
+## A conta de 2026-11-08: as saídas da viscosidade
+
+Conclusão: com as 30 saídas do `git diff` da viscosidade que o ADR 0050
+acrescenta e o ADR 0017 põe no corpo, 12 na segunda rodada e 18 na
+terceira, a análise vai de ≈ 284 a ≈ 291 para ≈ 325 páginas, o PDF sem
+anexo, de ≈ 356 a ≈ 363 para ≈ 397, e o PDF com anexo, de ≈ 376 a
+≈ 383 para ≈ 417. O intervalo some porque o Solid da primeira rodada
+entra em listagem, lado a lado com as outras três (ADR 0017), no valor
+de cima da conta de 2026-11-06. A parte fixa (72), o anexo (≈ 20) e o
+entorno (+14) ficam como estão.
+
+As saídas contam ≈ 45 linhas cada, como as da segunda rodada (decisão
+do autor em 2026-11-08), e não somam prosa: a conta supõe que a
+viscosidade se lê nas 14 DCs que a prosa de cada rodada já conta
+(suposição do agente, sem fonte). As linhas dos módulos são as
+recontadas em 2026-11-04, porque nenhum módulo principal nem domínio
+mudou desde então (`git log --since=2026-11-04 -- interfaces-graficas`
+só traz mudanças no OpenSpec arquivado e nas instruções dos agentes).
+
+Os passos da terceira rodada saem com as duas listagens lado a lado
+(ADR 0017, decisão do autor em 2026-11-08), e não pela saída do `git
+diff`; a linha da terceira rodada ainda conta as ≈ 70 linhas por passo
+da conta de 2026-10-31, sem número novo até a tarefa tcc-k0jn medir no
+PDF a largura das colunas e os pares.
+
+| Parte do núcleo | Código no corpo | Prosa | Total |
+|---|---|---|---|
+| 1.ª rodada, sete interfaces em quatro tecnologias | Web Component e React, 1.488 linhas ≈ 37; Lit, 790 ≈ 20; Solid, 626 ≈ 16; soma ≈ 73 | ≈ 42, como em 2026-11-06 | ≈ 115 |
+| 2.ª rodada, 13 mudanças em quatro tecnologias, 52 versões, e as três últimas também sobre o código da primeira, 12 versões | ≈ 45 linhas do `git diff` por versão: as 52 ≈ 59, as 12 ≈ 14; soma ≈ 73 | ≈ 35, como em 2026-11-06 | ≈ 108 |
+| 3.ª rodada, oito leituras em três interfaces, 24 no total, e a mudança em cada uma das 18 colunas novas | as 24 ≈ 45, como em 2026-11-06, à espera da tcc-k0jn; as 18 saídas da mudança, ≈ 45 linhas cada, ≈ 20; soma ≈ 65 | ≈ 37, como em 2026-11-06 | ≈ 102 |
+| Análise do núcleo | | | ≈ 325 |
+
+| Entorno | Código | Prosa | Total |
+|---|---|---|---|
+| Cycle.js, três interfaces | ≈ 8 | ≈ 6 | ≈ 14 |
+
+PDF sem o anexo = 72 + análise; PDF com o anexo = PDF sem o anexo + 20.
+
+Cada parcela se arredonda em separado, como nas contas anteriores: as
+64 saídas da segunda rodada juntas dariam ≈ 72, e não ≈ 73, e a prosa
+herdada da terceira arredonda 31,5 para 31; a análise fica a uma página
+de ≈ 325 para cada lado.
+
+O que cada item do corte do ADR 0029 tira da conta inteira, um de cada
+vez, pelas mesmas frações (estimativa do agente). A mudança feita sobre
+o código da primeira rodada sai com o Lit e com o Solid da segunda, e a
+feita em cada coluna nova, com a coluna (ADR 0050):
+
+| Corte | Páginas |
+|---|---|
+| 1. o Cycle.js | −14, fora da conta |
+| 2. o Lit na segunda rodada | até ≈ −25, com as três saídas sobre o código da primeira |
+| 3. o Solid na segunda rodada | ≈ −25, com as três saídas sobre o código da primeira, menos ≈ 10 do passo do React ao Solid que volta à terceira |
+| 4. o Web Component com Effect | ≈ −17, com as três saídas da mudança na coluna nova |
+| 5. o Solid na primeira rodada | ≈ −23 |
+| 6. o bolão | ≈ −5, as quatro versões; a prosa, por interface, fica |
+| 7. o "lembrar meu nome" | ≈ −5, as quatro versões; a prosa, por interface, fica, e as quatro saídas da quarentena sobre o código da primeira ficam, iguais às da segunda (ADR 0050) |
+| 8. o Login na terceira rodada | ≈ −34, com as seis saídas da mudança nas colunas novas |
 
 ## A conta de 2026-11-06: o núcleo de nove células
 
@@ -567,3 +628,9 @@ decisões em aberto, da mesma tabela.
   nove células; os números são os que o ADR 0013 de 2026-11-06 dava como
   provisórios, agora com a conta escrita. As seções anteriores ficam com
   a conta da data delas.
+- 2026-11-08: os blocos passaram à conta de 2026-11-08, com as 30
+  saídas da viscosidade do ADR 0050 e o Solid da primeira rodada em
+  listagem (ADR 0017), decididos pelo autor nesse dia; saiu a linha "Em
+  aberto" do Solid, e entrou a dos passos da terceira rodada lado a
+  lado, sem número. As seções anteriores ficam com a conta da data
+  delas.
