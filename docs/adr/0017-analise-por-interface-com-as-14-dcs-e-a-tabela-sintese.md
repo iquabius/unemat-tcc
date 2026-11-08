@@ -13,7 +13,8 @@ Critérios:
   resultado;
 - todas as DCs que as fontes primárias pedem, em toda rodada;
 - o código de uma interface e as rodadas dela num lugar só, junto da
-  análise que o lê;
+  análise que o lê, cada comparação na forma do que ela fixa
+  (`docs/duas-comparacoes.md`);
 - a posição de cada modelo de programação em cada DC reunida num lugar;
 - a repetição entre rodadas e DCs sai na revisão da análise.
 
@@ -22,25 +23,27 @@ implementações do núcleo entram todas, as 28 da primeira rodada
 (ADR 0013 e ADR 0029), sem implementação a escolher. O capítulo da
 comparação (`texto/comparacao.org`) tem uma seção por interface, como
 o capítulo 3 de Kiss (2014, p. 17-55), com a especificação curta, as
-cenas, a captura da tela e, logo abaixo dela, em largura total e com
-as linhas numeradas, o módulo principal inteiro do Web Component e do
-React, sem os `import`, e depois as 14 DCs, cada uma em poucas
-linhas, citando as linhas da listagem em vez de repetir o trecho, e
-com "sem diferença" quando os modelos de programação não diferem nela,
-onde Kiss omite a dimensão (p. 12). Dentro da seção ficam as rodadas
-da interface: a segunda, com a saída do `git diff` de cada mudança e,
-na Busca, no Login e no Placar ao Vivo, também a da última mudança
-feita sobre o código da primeira rodada (ADR 0050); e, nessas três
-interfaces, a terceira, com os seis passos e as duas leituras sem
-código novo do ADR 0029. Cada passo entra no corpo, junto da análise
-dele, como a saída do `git diff` quando ela é mais curta que a
-listagem nova, senão como a listagem nova inteira, com as linhas que
-mudaram realçadas; o entorno segue a mesma regra (ADR 0042). O anexo
-guarda só o domínio de cada interface (ADR 0010), que as listagens
-chamam e que o leitor consulta sem ler em sequência; o estilo, o HTML,
-a configuração e os testes ficam no repositório, citado pela tag da
-versão (decisões do autor em 2026-10-31). A organização por interface
-é de 2026-10-17.
+cenas, a captura da tela e, logo abaixo dela, com as linhas numeradas,
+o módulo principal inteiro de cada tecnologia, sem os `import`, com as
+listagens lado a lado, como nas outras rodadas, e depois as 14 DCs,
+cada uma em poucas linhas, citando as linhas da listagem em vez de
+repetir o trecho, e com "sem diferença" quando os modelos de
+programação não diferem nela, onde Kiss omite a dimensão (p. 12).
+Dentro da seção ficam as rodadas da interface: a segunda, com a saída
+do `git diff` de cada mudança e, na Busca, no Login e no Placar ao
+Vivo, também a da última mudança feita sobre o código da primeira
+rodada (ADR 0050); e, nessas três interfaces, a terceira, com os seis
+passos e as duas leituras sem código novo do ADR 0029. Cada passo e
+cada leitura entram no corpo, junto da análise, com as duas listagens
+lado a lado, sem o `+`, o `−` nem as cores do `git diff`, e a mudança
+que a coluna nova faz na notação dela, pela saída do `git diff`
+(`docs/duas-comparacoes.md`, seção "Como cada comparação se mostra no
+texto"); o entorno segue a mesma regra (ADR 0042). O anexo guarda só o
+domínio de cada interface (ADR 0010), que as listagens chamam e que o
+leitor consulta sem ler em sequência; o estilo, o HTML, a configuração
+e os testes ficam no repositório, citado pela tag da versão (decisões
+do autor em 2026-10-31, e a forma de cada comparação, em 2026-11-08).
+A organização por interface é de 2026-10-17.
 
 As DCs são as 14 canônicas, as 13 de Green e Petre (1996, p. 138-139)
 mais a provisoriedade (Green e Blackwell 1998, p. 11), com a face
@@ -76,6 +79,17 @@ Em vez de: a captura e a listagem lado a lado; a tela e o código
 ficariam à vista juntos, mas 31% das linhas do Web Component e 24% das
 do React passam de 45 colunas e quebrariam em meia página (contagem de
 2026-10-31) (falha o terceiro).
+Em vez de: na primeira rodada, o módulo do Web Component e o do React
+em largura total, um depois do outro (decisões de 2026-10-31); quebra
+menos linhas, mas a comparação com o mesmo comportamento da primeira
+rodada sairia noutra forma que a das outras, com as duas notações que
+a DC compara uma depois da outra (falha o terceiro).
+Em vez de: cada passo da terceira rodada pela saída do `git diff`
+quando ela é mais curta que a listagem nova, senão pela listagem nova
+inteira, com as linhas que mudaram realçadas (decisões de 2026-10-31);
+mostrava menos linhas, mas os sinais da saída e o realce da listagem
+põem a leitura na edição que leva de uma notação à outra, e não em
+cada notação (falha o terceiro).
 Em vez de: uma seção por DC, com a interface de cada DC fixada antes da
 análise (versão de 2026-10-14, tcc-7jc) ou com todas as interfaces; o
 texto ficaria curto, ou a conclusão de cada DC num lugar só, mas a seção
@@ -100,20 +114,24 @@ Em vez de: as 14 mais as candidatas propostas depois (Blackwell et al.
 2001, p. 335-336; Green et al. 2006, p. 336-337); cobriria mais, mas as
 próprias fontes as declaram candidatas (falha o segundo).
 
-Custo: as listagens do Web Component e do React na primeira rodada
-somam 1.488 linhas, cerca de 37 páginas no corpo, e o capítulo fica
-longo de folhear; 28 implementações, com cenas e capturas, na primeira
-e na segunda rodada, mais as 18 refatorações da terceira, e o prazo só
-se ajusta pela ordem de corte do ADR 0029; a conclusão de cada DC se
-espalha pelas seções até a síntese; as quatro DCs do ambiente de edição
-podem render pouco no código, e muitas DCs repetem "sem sinal na
-mudança" até a revisão do texto; "sem diferença", "anulada" e
-"surgida" dependem da leitura do mesmo avaliador, e os seis valores da
-linha não vêm de fonte (`docs/metodo-da-avaliacao.md`, seção "O que
-muda entre rodadas: vocabulário").
+Custo: as listagens da primeira rodada somam 2.904 linhas, 1.488 do
+Web Component e do React, 790 do Lit e 626 do Solid (contagem de
+2026-11-04), e o capítulo fica longo de folhear; lado a lado, as
+linhas longas quebram, e a largura de cada coluna, os pares e a forma
+ficam com a tarefa tcc-k0jn, que os mede no PDF; 28 implementações,
+com cenas e capturas, na primeira e na segunda rodada, mais as 18
+refatorações da terceira, e o prazo só se ajusta pela ordem de corte
+do ADR 0029; a conclusão de cada DC se espalha pelas seções até a
+síntese; as quatro DCs do ambiente de edição podem render pouco no
+código, e muitas DCs repetem "sem sinal na mudança" até a revisão do
+texto; "sem diferença", "anulada" e "surgida" dependem da leitura do
+mesmo avaliador, e os seis valores da linha não vêm de fonte
+(`docs/metodo-da-avaliacao.md`, seção "O que muda entre rodadas:
+vocabulário").
 
 Fontes: Kiss (2014, p. 12, 17-55 e 56), em `acervo/kiss2014-oo-fp-gui.pdf`; Ledo
 et al. (2018, CHI, p. 9 do PDF), "cherry picking"; Blackwell e Green
 (2003, p. 107-108 e 118); contagem das linhas dos módulos principais em
-2026-10-31 (`docs/processo/estimativa-de-paginas.md`); ADR 0029 e ADR
-0050; tarefas tcc-3b6, tcc-ey1a, tcc-ie1y e tcc-hlh7.
+2026-10-31 e 2026-11-04 (`docs/processo/estimativa-de-paginas.md`);
+`docs/duas-comparacoes.md`; ADR 0029 e ADR 0050; tarefas tcc-3b6,
+tcc-ey1a, tcc-ie1y e tcc-hlh7.
