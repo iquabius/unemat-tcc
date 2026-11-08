@@ -81,7 +81,10 @@ nenhuma do PDF (falha o terceiro critério).
 Em vez de: a captura e a listagem lado a lado; a tela e o código
 ficariam à vista juntos, mas 31% das linhas do Web Component e 24% das
 do React passam de 45 colunas e quebrariam em meia página (contagem de
-2026-10-31) (falha o terceiro).
+2026-10-31), e a quebra só compensa quando põe lado a lado as duas
+notações que a DC compara: ao lado da captura, ela não compara nada
+que a captura logo acima da listagem já não mostre (falha o terceiro;
+decisão do autor em 2026-11-08).
 Em vez de: na primeira rodada, o módulo do Web Component e o do React
 em largura total, um depois do outro (decisões de 2026-10-31); quebra
 menos linhas, mas a comparação com o mesmo comportamento da primeira
