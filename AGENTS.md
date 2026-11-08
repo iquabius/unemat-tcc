@@ -102,6 +102,10 @@ As tarefas vivem no [Beads](https://github.com/gastownhall/beads) (`bd`
 - O corpo diz o que decide a tarefa: `arquivo:linha`, o ADR ou o commit de
   origem, o critério de pronto. Datas absolutas; nada de "hoje" ou "atual".
   Mudar: `bd update <id> --body-file -`.
+- No título, no corpo e nas notas da tarefa, e no que se diz ao autor, o
+  ramo se chama "ramo principal", porque o nome envelhece no texto; o
+  comando usa o nome real, `main` desde 2026-11-05. Algumas tarefas
+  abertas antes disso ainda dizem `master`: leia como o ramo principal.
 - Corpo e notas se leem no painel e na extensão do editor, que mostram as
   quebras de linha: parágrafos curtos separados por linha em branco, lista
   com `-` para itens paralelos (trabalhos, critérios, passos, achados),
