@@ -2,11 +2,13 @@
 
 Cada interface do /benchmark/ de notação tem uma pasta, e cada
 tecnologia uma subpasta, num de três grupos: =nucleo/=, com as
-implementações do núcleo (o Web Component e o React), as que a análise
-lê; =entorno/=, o
-entorno do núcleo (o Lit e o Solid); e =fora/=, o Web Component com
-/signals/, que saiu da análise com o código mantido:
-=interfaces-graficas/<interface>/<grupo>/<tecnologia>/=. Os três ficam
+implementações do núcleo (o Web Component, o Lit, o React e o Solid, e
+as seis da terceira rodada na Busca, no Login e no Placar ao Vivo), as
+que a análise lê; =entorno/=, o entorno do núcleo (o Cycle.js); e
+=fora/=, o Web Component com /signals/, que saiu da análise com o código
+mantido: =interfaces-graficas/<interface>/<grupo>/<tecnologia>/=. O
+código do Lit e do Solid ainda está em =entorno/= até a tarefa
+tcc-tlzt, que o leva a =nucleo/=. Os três ficam
 ao lado do domínio, das cenas, das capturas e do teste de conformidade
 da interface, que valem para eles, e os comandos abaixo percorrem os
 três. Cada subpasta é um projeto completo, com o
@@ -49,14 +51,15 @@ de tarefas e o conversor de moedas) saiu também do repositório em
   | Subpasta                     | Tecnologia                                               |
   |------------------------------+----------------------------------------------------------|
   | =nucleo/web-component=       | DOM puro com /custom element/ (classe)                   |
+  | =nucleo/lit=                 | o Web Component, com o /template/ do Lit e o =render()=  |
   | =nucleo/react=               | React                                                    |
-  | =entorno/lit=                | o Web Component, com o /template/ do Lit e o =render()=  |
-  | =entorno/solid=              | Solid (/signals/)                                        |
+  | =nucleo/solid=               | Solid (/signals/)                                        |
   | =fora/web-component-signals= | o Web Component, com os /signals/ do =solid-js=, sem JSX |
 
-  A terceira rodada e o entorno do núcleo acrescentam, na Busca, no
-  Login e no Placar ao Vivo, uma subpasta por implementação, com a
-  forma dita no [[file:AGENTS.md][interfaces-graficas/AGENTS.md]].
+  O Lit e o Solid ficam em =entorno/lit= e =entorno/solid= até a tarefa
+  tcc-tlzt. A terceira rodada e o entorno do núcleo acrescentam, na
+  Busca, no Login e no Placar ao Vivo, uma subpasta por implementação,
+  com a forma dita no [[file:AGENTS.md][interfaces-graficas/AGENTS.md]].
 
 * Capturas de tela
 

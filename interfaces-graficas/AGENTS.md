@@ -12,13 +12,16 @@ A pasta de cada interface guarda o que vale para todas as tecnologias
 dela (o `dominio.ts`, o `estilo.css`, o `cenas.mts`, as capturas, o
 teste de conformidade e o `README.org`) e uma subpasta por tecnologia em
 três grupos (ADR 0025): `nucleo/`, com as implementações do
-núcleo, as que a análise lê (ADR 0013); `entorno/`, as do entorno do
-núcleo (ADR 0042); e `fora/`, o Web Component com *signals*, que saiu
-da análise e do entorno com o código mantido no repositório (ADR 0042;
-a pasta, decisão do autor em 2026-10-31). Os três passam pelo mesmo
-teste e pelas mesmas cenas, e os comandos daqui percorrem os três:
-`reserva-de-passagem/nucleo/react/`,
-`reserva-de-passagem/entorno/solid/`,
+núcleo, as que a análise lê (ADR 0013), o Web Component, o Lit, o React
+e o Solid nas sete interfaces e as seis da terceira rodada na Busca, no
+Login e no Placar ao Vivo (ADR 0029); `entorno/`, a do entorno do
+núcleo, o Cycle.js (ADR 0042); e `fora/`, o Web Component com
+*signals*, que saiu da análise e do entorno com o código mantido no
+repositório (ADR 0042; a pasta, decisão do autor em 2026-10-31). O
+código do Lit e do Solid ainda está em `entorno/lit/` e
+`entorno/solid/` até a tcc-tlzt, que o leva a `nucleo/`. Os três grupos
+passam pelo mesmo teste e pelas mesmas cenas, e os comandos daqui
+percorrem os três: `reserva-de-passagem/nucleo/react/`,
 `reserva-de-passagem/fora/web-component-signals/`. O nome da tecnologia
 não se repete entre os grupos, porque as capturas de uma interface
 ficam numa pasta só, `capturas/<tecnologia>-<cena>.png`, e o
@@ -257,7 +260,7 @@ A mudança não se porta para o código de `autorais/`, que é registro.
   da versão do Solid (1.9), sem JSX. As regras dessa ligação e as decisões
   por trás delas estão em `docs/processo/web-component-com-signals.md`:
   leia a nota antes de mexer nessas pastas.
-- No Lit (`<interface>/entorno/lit/`), a implementação é a do Web
+- No Lit (`<interface>/nucleo/lit/`), a implementação é a do Web
   Component da interface em tudo que não é a ligação do estado com a tela
   e a cópia do dado (decisões do autor em 2026-10-25, tcc-cp6c e
   tcc-f50c): a mesma classe, registrada
@@ -300,7 +303,7 @@ A mudança não se porta para o código de `autorais/`, que é registro.
     React, porque o Lit compara o `@state()` por referência e a
     documentação dele recomenda os dados imutáveis: o passo do Web
     Component ao Lit muda a propagação com o dado copiado, e o texto o
-    declara (ADR 0042; decisão do autor em 2026-10-25, tcc-f50c). Até a
+    declara (ADR 0013; decisão do autor em 2026-10-25, tcc-f50c). Até a
     tcc-f50c, o Desenhador de Círculos e a Planilha ainda alteram no
     lugar, seguido de `requestUpdate()`.
 
@@ -310,15 +313,15 @@ A mudança não se porta para o código de `autorais/`, que é registro.
   Lit com `@lit-labs/signals` fica fora: o `render()` continua a
   executar, o que poria a re-renderização contra um híbrido, e o pacote
   é experimental (`docs/plataformas/web.md`).
-- O Solid (`<interface>/entorno/solid/`) se lê como um passo a partir do
+- O Solid (`<interface>/nucleo/solid/`) se lê como um passo a partir do
   React da interface, que muda a propagação, de re-renderização a
-  granular, com o JSX num dialeto um pouco diferente (ADR 0042): o
+  granular, com o JSX num dialeto um pouco diferente (ADR 0013): o
   derivado num `createMemo` ou numa função, a leitura do estado por
   chamada, as partes repetidas em `<For>`. O código veio da cadeia de
   pares (até 2026-10-30), em que o Solid partia do Web Component com
   *signals*, e a orquestração dele é a daquele passo, como o
   `createResource` da Busca, que o React não tem; a diferença de
-  orquestração que o passo trouxer se declara (ADR 0042).
+  orquestração que o passo trouxer se declara (ADR 0013).
 
 ## Terceira rodada e entorno do núcleo: uma pasta por implementação
 
@@ -377,19 +380,20 @@ também a limpeza ao sair da tela (ADR 0029). O XState, o `Observable`
 do WICG, o Effection e as bibliotecas do ecossistema não entram: vão aos
 trabalhos futuros da conclusão (ADRs 0013, 0029 e 0042).
 
-No entorno do núcleo, em `entorno/`, cada tecnologia parte de uma
+No entorno do núcleo, em `entorno/`, a tecnologia parte de uma
 implementação do núcleo num passo só, numa pasta própria, e o passo que
-muda mais de uma coisa se declara (ADR 0042). Na primeira rodada, nas
-sete interfaces, o Lit, a partir do Web Component, e o Solid, a partir
-do React (seção anterior). O Lit, o Solid e o Web Component com
-*signals*, de `fora/`, param na primeira rodada (ADR 0042): o commit
-do primeiro *delta spec* da segunda rodada faz o
-`implementacoes-web.mts` percorrer os três só quando o filtro os nomeia,
-e troca as frases que dizem que os comandos percorrem os três grupos
-ou o `fora/` (a primeira e a última seção daqui, o `README.org` e o ADR
-0025); o código deles fica no estado da
-primeira rodada, que o teste do commit anterior ao *delta* confere. Na
-Busca, no Login e no Placar ao Vivo, o `cycle/` parte do React com
+muda mais de uma coisa se declara (ADR 0042). O Lit e o Solid são do
+núcleo e seguem na segunda rodada até onde o corte do ADR 0029 deixar
+(ADR 0013); o código deles, ainda em `entorno/`, muda de pasta na
+tcc-tlzt (primeira seção). O Web
+Component com *signals*, de `fora/`, para na primeira rodada (ADR
+0042): o commit do primeiro *delta spec* da segunda rodada faz o
+`implementacoes-web.mts` percorrê-lo só quando o filtro o nomeia, e
+troca as frases que dizem que os comandos percorrem os três grupos ou
+o `fora/` (a primeira e a última seção daqui, o `README.org` e o ADR
+0025); o código dele fica no estado da primeira rodada, que o teste do
+commit anterior ao *delta* confere. Na Busca, no Login e no Placar ao
+Vivo, o `cycle/` parte do React com
 derivados no RxJS, com o Cycle.js (`@cycle/run` 5.7.0, `@cycle/dom`
 23.1.0, `xstream` 11.14.0): o passo muda de uma vez a biblioteca de
 fluxos, o modelo de componente, os efeitos, que vão a *drivers*, e a
