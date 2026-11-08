@@ -48,7 +48,8 @@ class Base(unittest.TestCase):
         (self.raiz / "texto" / "AGENTS.md").write_text("b\n")
         (self.raiz / ".beads").mkdir()
         (self.raiz / ".beads" / "issues.jsonl").write_text(
-            json.dumps({"id": "tcc-aaa", "title": "Velha", "dependent_count": 1}) + "\n")
+            json.dumps({"id": "tcc-aaa", "title": "Velha", "dependent_count": 1,
+                        "updated_at": "2026-10-04T15:57:37Z"}) + "\n")
         git(self.raiz, "add", "-A")
         git(self.raiz, "commit", "-q", "-m", "início")
         self.transcricao = Path(self.pasta.name) / "sessao.jsonl"
@@ -78,8 +79,7 @@ class Base(unittest.TestCase):
             head = cf.tarefas(subprocess.run(
                 ["git", "-C", str(raiz), "show", "HEAD:.beads/issues.jsonl"],
                 capture_output=True, text=True).stdout.splitlines())
-            return {k: {c: v for c, v in d.items() if not c.endswith("_count")}
-                    for k, d in self.banco.items()}, head
+            return cf.tarefas(json.dumps(d) for d in self.banco.values()), head
 
         with mock.patch.object(cf, "banco_e_head", banco_e_head):
             return cf.hook(dados)
@@ -214,6 +214,18 @@ class Tarefas(Base):
 
     def test_mudada_difere(self):
         self.banco = {"tcc-aaa": {"id": "tcc-aaa", "title": "Outra"}}
+        self.bash("bd update tcc-aaa --title Outra")
+        self.assertIn("tarefa tcc-aaa: difere do HEAD", self.rodar())
+
+    def test_so_o_carimbo_nao_conta(self):
+        self.banco = {"tcc-aaa": {"id": "tcc-aaa", "title": "Velha",
+                                  "updated_at": "2026-11-01T15:53:22Z"}}
+        self.bash("bd update tcc-aaa --notes ''")
+        self.assertIsNone(self.rodar())
+
+    def test_conteudo_com_carimbo_difere(self):
+        self.banco = {"tcc-aaa": {"id": "tcc-aaa", "title": "Outra",
+                                  "updated_at": "2026-11-01T15:53:22Z"}}
         self.bash("bd update tcc-aaa --title Outra")
         self.assertIn("tarefa tcc-aaa: difere do HEAD", self.rodar())
 

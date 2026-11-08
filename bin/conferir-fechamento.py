@@ -35,6 +35,11 @@ Fora do hook, `bin/conferir-fechamento.py --tarefas [id...]` lista as
 tarefas do banco que diferem do HEAD, todas ou só as dadas, e sai com 1 se
 houver alguma e com 2 se o bd ou o git falharem.
 
+A comparação ignora as contagens derivadas (`*_count`) e o `updated_at`: a
+escrita que devolve o mesmo conteúdo, como notas acrescentadas e depois
+zeradas, muda só o carimbo, que o bd não deixa voltar, e não deixa nada a
+commitar.
+
 O hook falha aberto: transcrição que não se lê ou git que falha não seguram
 a parada. O bd que falha entra na lista como um item, que manda rodar o
 --tarefas. O hook sai sempre com 0, e a ordem de seguir vai em JSON no
@@ -253,6 +258,14 @@ def arquivos_fora(raiz, escritos):
     return {c: estado[c] for c in nossos if c in estado}
 
 
+def comparavel(tarefa):
+    """A tarefa sem os campos que o bd regrava sem mudança de conteúdo: as
+    contagens derivadas e o updated_at, que muda também quando uma escrita
+    devolve o mesmo valor."""
+    return {k: v for k, v in tarefa.items()
+            if not k.endswith("_count") and k != "updated_at"}
+
+
 def tarefas(linhas):
     saida = {}
     for linha in linhas:
@@ -261,7 +274,7 @@ def tarefas(linhas):
             continue
         d = json.loads(linha)
         if isinstance(d, dict) and d.get("id"):
-            saida[d["id"]] = {k: v for k, v in d.items() if not k.endswith("_count")}
+            saida[d["id"]] = comparavel(d)
     return saida
 
 
