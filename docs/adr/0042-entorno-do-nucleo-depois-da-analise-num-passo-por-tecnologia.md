@@ -49,8 +49,8 @@ futuros da conclusão, cada um com o par de um passo que formaria: o Elm,
 o Foldkit, o Angular com *signals* e o TanStack Query, do entorno
 anterior; o redux-saga, a forma sequencial que se usa com o React; o
 Effection, o XState, o `Observable` do WICG, o TanStack Form, o *Command*
-e o Backbone. O jsx-dom fica para um passo do núcleo, se a análise
-precisar (ADR 0013).
+e o Backbone. O jsx-dom e o React com classes ficam guardados na
+cadeia C de tcc-uzy0 (ADR 0013).
 
 Em vez de: o entorno de 2026-10-31, com o Lit e o Solid na primeira
 rodada, o Web Component com Effection e o Cycle.js nas três interfaces,
