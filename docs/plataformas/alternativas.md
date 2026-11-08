@@ -28,11 +28,14 @@ dezena de TCCs). O Qwik só tem, no acervo, um trabalho de bacharelado
 menção numa pré-publicação (Bai, 2023, p. 1-2); a pista revisada dos
 dois é Vepsäläinen, Hellas e Vuorimaa (2023), sem PDF. Bhardwaz e Godha
 (2023), sobre o Svelte, não servem de fonte. Na
-grade, o Svelte, o Vue e o Angular ficam em atribuição × granular, com o
-Solid (decisão do autor de 2026-10-29); o Elm e o Foldkit, em mensagem ×
-re-renderização, com o React com `useReducer`; o Preact tem duas
-notações, uma em cada célula; o Qwik cai em atribuição, com a coluna a
-conferir; e o Astro não cabe na grade, porque não tem estado no
+grade, o Svelte, o Vue e o Angular com *signals* ficam em atribuição ×
+granular, com o Solid (decisão do autor de 2026-10-29), e o Angular sem
+*signals*, em atribuição × re-renderização; o Elm e o Foldkit, em
+mensagem × re-renderização, com o React com `useReducer`, e o Elm até a
+0.16 também nos combinadores; o Preact tem duas notações, e com
+*signals* só fica no granular se nenhuma leitura relê o componente; o
+Qwik cai em atribuição × re-renderização sempre que uma leitura fica
+num ramo do JSX; e o Astro não cabe na grade, porque não tem estado no
 navegador: a ilha dele tem a célula do *framework* que roda dentro dela.
 
 **Fontes centrais.** Lee, Ahn e Yi (2025, `lee2025`), Tabela 2, a única
@@ -45,18 +48,21 @@ mede a execução do Angular, do Vue e do Svelte em periódico.
 
 Leitura nossa, conferida na documentação oficial nas datas de cada
 seção. A célula é orquestração × propagação (ADR 0021), pelo que se
-escreve, e não pela execução (decisão do autor de 2026-10-29); o
-granular se define pela família dos *signals*, e a marca da leitura é
-traço dentro da célula (decisão do autor de 2026-11-07).
+escreve, salvo a fronteira entre a re-renderização e o granular, que se
+decide pela releitura do derivado: o código em que se escreve o
+derivado roda de novo a cada renderização? A implementação que relê em
+algum ponto fica na re-renderização, e a marca da leitura é traço
+dentro da célula, efeito da linguagem hospedeira (ADR 0049; decisões do
+autor de 2026-11-07).
 
 | Tecnologia | Célula (orquestração × propagação) | Fonte revisada, tese ou dissertação no acervo | O que falta para entrar |
 |---|---|---|---|
-| Elm | mensagem × re-renderização (o Elm 0.1x, de 2012 a 2016, em acumulação) | Czaplicki e Chong (2013); Kiss (2014); Fowler (2020); Van den Vonder et al. (2020); Jakubovic et al. (2023); Krouse (2018); Sperber e Schlegel (2025) | linguagem própria, fora do TypeScript (ADR 0001) |
+| Elm | mensagem × re-renderização (até a 0.16, também atribuição ou acumulação × combinadores, sobre *signals*) | Czaplicki e Chong (2013); Kiss (2014); Fowler (2020); Van den Vonder et al. (2020); Jakubovic et al. (2023); Krouse (2018); Sperber e Schlegel (2025) | linguagem própria, fora do TypeScript (ADR 0001) |
 | Svelte | atribuição × granular | Ollila, Mäkitalo e Mikkonen (2022); Lee, Ahn e Yi (2025); Sperber e Schlegel (2025); Tsukanova e Zabrodin (2026); Grolaux et al. (2026); Borze et al. (2025) | um passo que mude só a notação dentro da célula do Solid |
 | Vue | atribuição × granular | Ollila, Mäkitalo e Mikkonen (2022); Lee, Ahn e Yi (2025); Sperber e Schlegel (2025); Grolaux et al. (2026); Dymora, Mazurek e Nycz (2023) | o mesmo; a tela ainda passa pelo DOM virtual |
-| Angular | atribuição × granular | Ollila, Mäkitalo e Mikkonen (2022); Lee, Ahn e Yi (2025); Sperber e Schlegel (2025); Tsukanova e Zabrodin (2026); Dymora, Mazurek e Nycz (2023) | o mesmo; o código de quatro interfaces existiu até 2026-10-25 |
-| Preact | atribuição × re-renderização com *hooks*; atribuição × granular com `@preact/signals` | Lee, Ahn e Yi (2025); Madsen et al. (2020); Faizah et al. (2026) | nada de novo com *hooks*; com *signals*, um passo de uma coluna só |
-| Qwik | atribuição × granular ou re-renderização, a conferir | nenhuma (Botu, 2026, é bacharelado; Shrinivass, 2025, pré-publicação) | a coluna; a fonte revisada; a renderização no servidor, que o TCC não tem |
+| Angular | atribuição × granular com *signals*; atribuição × re-renderização sem eles | Ollila, Mäkitalo e Mikkonen (2022); Lee, Ahn e Yi (2025); Sperber e Schlegel (2025); Tsukanova e Zabrodin (2026); Dymora, Mazurek e Nycz (2023) | o mesmo; o código de quatro interfaces existiu até 2026-10-25 |
+| Preact | atribuição × re-renderização com *hooks*; com `@preact/signals`, atribuição × granular só se nenhuma leitura relê o componente | Lee, Ahn e Yi (2025); Madsen et al. (2020); Faizah et al. (2026) | nada de novo com *hooks*; com *signals*, um passo de uma coluna só |
+| Qwik | atribuição × re-renderização quando uma leitura fica num ramo do JSX; atribuição × granular só sem isso | nenhuma (Botu, 2026, é bacharelado; Shrinivass, 2025, pré-publicação) | a fonte revisada; a renderização no servidor, que o TCC não tem |
 | Astro | fora da grade | nenhuma (Bai, 2023, pré-publicação, só o menciona) | um eixo de onde e quando o código roda, que o ADR 0021 não tem |
 | Foldkit (menção honrosa) | mensagem × re-renderização | nenhuma | a versão 1.0 |
 
@@ -67,10 +73,23 @@ programador escreve um `update` que recebe a mensagem e o modelo e devolve
 o modelo seguinte, e uma `view` que constrói a tela inteira a cada
 modelo (Sperber; Schlegel, 2025, p. 31; Fowler, 2020, p. 14:4-14:5). O
 React "re-renders the entire UI on each interaction, just like Elm"
-(Sperber; Schlegel, 2025, p. 32). Até a versão 0.17, de 2016, o Elm
-escrevia o programa com *signals* e `foldp`, e caía em acumulação; o
-levantamento de 2026-10-29 o pôs em acumulação × re-renderização, como
-histórico, com Kiss (2014, p. 81 e 83). Documentação: o tutorial da
+(Sperber; Schlegel, 2025, p. 32).
+
+Até a 0.16, o Elm escrevia também com *signals*, fora da escolha
+(ADR 0049) e só como registro histórico. Kiss (2014) usou o Elm 0.12.3
+(p. 114) e escreve a dependência com `lift` e `<~` sobre *signals*
+que nomeiam a fonte (p. 80 e 82): propagação por combinadores. A
+orquestração depende da implementação: com o *handle* que recebe
+`count + 1`, atribuição (p. 81); com `count clicks.signal`, acumulação
+(p. 82). Conferido em 2026-11-07. O pacote `start-app`, de 2015-05-08,
+já escrevia `update` e `view` sobre mensagens na 0.15, e a 2.0.2
+declara a 0.15 e a 0.16; a 0.17, de 2016-05-10, tirou os *signals*
+("A Farewell to FRP", elm-lang.org/news/farewell-to-frp). Os dois pela
+conferência do Codex de 2026-11-07, sem cópia. Na mesma linguagem, a
+coluna mudou com a biblioteca: é o exemplo de que a hospedeira não
+decide a coluna (ADR 0049).
+
+Documentação: o tutorial da
 arquitetura (`acervo/paginas-web/czaplicki2016-elm-architecture.md`,
 cópia de 2026-10-23).
 
@@ -235,7 +254,9 @@ seção "Connection to Signals", cópia de 2026-10-29). Na execução, a
 tela ainda passa pelo DOM virtual, com o compilador, e o Vapor Mode,
 "Solid-inspired", ainda não é estável (a mesma seção; 3.6.0-rc.9 em
 `docs/plataformas/web.md`, seção "O modelo de reatividade segundo a
-documentação oficial").
+documentação oficial"). O Vue fica no granular pelo derivado em
+`computed`, que roda só quando a dependência muda, e não pela função de
+renderização que o *template* gera (ADR 0049).
 
 Fontes revisadas, teses e dissertações:
 
@@ -283,6 +304,16 @@ quatro interfaces fica no commit anterior ao que tirou
 `fora-da-analise/` (`docs/plataformas/web.md`, seção "Tecnologias por
 modelo de programação").
 
+Sem *signals*, atribuição × re-renderização. O *playground* oficial
+(`acervo/paginas-web/angular2026-control-flow.ts`, cópia de 2026-11-07)
+guarda o estado em campo comum (`todos = []`), altera por atribuição no
+tratador (`this.todos.push(...)`) e lê sem marca no *template*
+(`todo.done`); o derivado se escreve como *getter* ou método, que roda
+de novo a cada detecção de mudança. A classe não roda de novo, mas o
+código do derivado, sim, e a coluna vai pela releitura do derivado (ADR
+0049). Desde a v21, o Angular vem sem ZoneJS por padrão
+(`angular2026-zoneless.md`).
+
 Fontes revisadas, teses e dissertações:
 
 - Ollila, Mäkitalo e Mikkonen (2022), Tabela 2 (p. 798): o Angular
@@ -321,8 +352,11 @@ como o React: o `useState` faz o componente renderizar de novo a partir
 de onde foi usado. Com `@preact/signals`, o estado se declara com
 `signal(0)`, se lê e se altera por `.value`, e o *signal* passado direto
 ao JSX (`{count}`) atualiza o texto sem renderizar o componente de novo,
-enquanto `{count.value}` o renderiza: atribuição × granular, com a
-re-renderização de volta onde o JSX lê o `.value`. Documentação lida em 2026-11-07, sem
+enquanto `{count.value}` o renderiza. Pela releitura do derivado (ADR
+0049), a implementação com *signals* fica em atribuição × granular só
+quando escreve `{count}`, `computed`, `<Show>` e `<For>` em todo lugar,
+e em atribuição × re-renderização quando o JSX lê o `.value`, como no
+`todos.value.map(...)` do próprio guia. Documentação lida em 2026-11-07, sem
 cópia: preactjs.com/guide/v10/hooks e /guide/v10/signals (a página
 avisa que a versão atual é a 11.2.0).
 
@@ -354,19 +388,23 @@ o Preact daria, numa tecnologia e com o mesmo JSX, o passo da
 re-renderização ao granular, que o ADR 0013 recusou ao Lit com
 `@lit-labs/signals` porque o `render()` continua a executar: aqui
 também o componente continua a renderizar quando lê o `.value`, e o
-passo poria a re-renderização contra um híbrido. Falta a fonte revisada
+passo só mudaria a coluna se nenhuma leitura relesse o componente (ADR
+0049). Falta a fonte revisada
 sobre os *signals* do Preact.
 
 ## Qwik
 
-**Célula.** Atribuição, com a coluna a conferir. O estado se declara com
-`useSignal(0)` ou `useStore({...})` e se altera por atribuição no
-tratador (`count.value++`, `state.count++`), e o derivado se escreve com
-`useComputed$`, que a documentação compara ao `memo` de outros
-*frameworks*. A página do estado fala em renderizar de novo os
-componentes que leem o estado, e não em atualizar só o nó; por isso a
-coluna fica entre o granular e a re-renderização, como a do Preact com
-*signals*, até a leitura do mecanismo. O que distingue o Qwik é a
+**Célula.** Atribuição × re-renderização, quase sempre. O estado se
+declara com `useSignal(0)` ou `useStore({...})` e se altera por
+atribuição no tratador (`count.value++`, `state.count++`), e o derivado
+se escreve com `useComputed$`, que a documentação compara ao `memo` de
+outros *frameworks*. Na página do conceito
+(`acervo/paginas-web/qwik2026-reactivity.mdx`), a leitura simples
+atualiza só o nó de texto, e a leitura num ramo do JSX, como no
+`ComplexCounter`, refaz o componente. Pela releitura do derivado (ADR
+0049), a implementação que relê em algum ponto fica na
+re-renderização, e o granular só vale para o código sem leitura em
+ramo. O que distingue o Qwik é a
 "resumability": o servidor serializa no HTML o estado e os tratadores, e
 o navegador retoma sem hidratar, carregando o código de cada tratador
 marcado com `$()` só quando ele é chamado. Documentação lida em
@@ -394,8 +432,7 @@ Fontes:
 Literatura cinzenta: Hevery (2023), autor do AngularJS e do Qwik, em
 `docs/plataformas/web.md`, seção "Artigos não acadêmicos mais citados".
 
-**O que falta.** A coluna, pela leitura da documentação do mecanismo de
-atualização; a fonte revisada; e a renderização no servidor, porque a vantagem do Qwik
+**O que falta.** A fonte revisada e a renderização no servidor, porque a vantagem do Qwik
 está no carregamento e na retomada no navegador, e as interfaces do TCC
 se montam no navegador, sem renderização no servidor (leitura nossa).
 
@@ -495,4 +532,9 @@ Citadas pelas fontes acima e ainda fora do acervo:
 Criada em 2026-11-07, a pedido do autor, com a lista das tecnologias e o
 Foldkit em menção honrosa; o autor escolheu a nota nova, e não uma
 seção de `docs/plataformas/web.md`, porque esta é de Fontes e aquela,
-de Referência.
+de Referência. Ainda em 2026-11-07, a grade passou ao critério do ADR
+0049, a releitura do derivado: o Qwik saiu da coluna a conferir, o
+Preact com *signals* ficou no granular só sem leitura que relê o
+componente, o Angular sem *signals* entrou na
+re-renderização, e o Elm até a 0.16 passou da acumulação ×
+re-renderização aos combinadores.

@@ -311,16 +311,18 @@ re-renderização para toda atualização (é a do React e do Compose)
 O eixo do modelo de programação que diz como se escreve a dependência dos
 valores derivados e da tela em relação ao estado. Quatro modos: manual, em
 que o programador escreve a atualização, o imperativo; por
-re-renderização, em que o componente inteiro é a expressão do estado, a
-leitura do estado é comum e o derivado é uma constante no corpo;
-granular, em que cada derivado e cada trecho da tela é uma função à
-parte, a leitura do estado se marca com uma chamada e o corpo roda uma
-vez; e por combinadores, em que a dependência se escreve com operadores
-sobre fluxos que nomeiam as fontes. Os três últimos são declarativos, e a
-re-renderização e o granular têm o mesmo grau: diferem no tipo, por uma
-família de sinais, e os nomes são os das documentações, definidos pelo
-que se escreve (ADR 0021). É a *change propagation* da PR (Bainomugisha
-et al., 2013).
+re-renderização, em que o código em que se escreve o derivado roda de
+novo a cada renderização, e o derivado é uma constante no componente;
+granular, em que esse código roda só quando a dependência muda, e o
+derivado tem marca própria (`createMemo`, `computed`, `$derived`); e por
+combinadores, em que a dependência se escreve com operadores sobre
+fluxos que nomeiam as fontes. Os três últimos são declarativos, e a
+re-renderização e o granular têm o mesmo grau: diferem no tipo, pela
+releitura do derivado, e a implementação que relê em algum ponto fica
+na re-renderização (ADR 0049). A família de sinais é o que a coluna
+deixa à vista, e a marca da leitura (a chamada, o `.value` ou nenhuma),
+efeito da linguagem hospedeira. Os nomes são os das documentações (ADR
+0021). É a *change propagation* da PR (Bainomugisha et al., 2013).
 _Avoid_: atualização para o eixo (a atualização é o que a propagação leva
 à tela); gerenciamento de estado (é o eixo da exigência de coordenação)
 

@@ -18,7 +18,8 @@ Critérios:
 - o termo usado no sentido de uma definição numa fonte;
 - cada diferença atribuída a uma causa, com o sinal escrito que a mostra;
 - cada implementação num lugar só, pelo que se escreve, e não pelo que
-  o ambiente de execução faz;
+  o ambiente de execução faz, salvo a fronteira entre a re-renderização
+  e o granular (ADR 0049);
 - o espectro imperativo-declarativo à vista em cada caminho.
 
 O modelo de programação é a célula da propagação e da orquestração.
@@ -31,12 +32,11 @@ e 2026-10-31, `GLOSSARY.md`, Propagação e Orquestração):
 - a propagação, do estado à tela, diz como se escreve a dependência dos
   derivados e da tela: manual, em que o programador escreve a
   atualização, o imperativo; por re-renderização, em que o componente
-  inteiro é a expressão do estado, a leitura do estado é comum e o
-  derivado é uma constante; granular, o que se escreve porque a
-  tecnologia executa o código do componente uma vez só, ao criá-lo, e
-  não a cada mudança de estado: o derivado pede uma marca própria
-  (`createMemo`, `computed`, `$derived` ou uma função), e uma constante
-  solta no código do componente não acompanha o estado; e por
+  inteiro é a expressão do estado e o código em que se escreve o
+  derivado roda de novo a cada renderização; granular, em que esse
+  código roda só quando a dependência muda: o derivado pede uma marca
+  própria (`createMemo`, `computed`, `$derived`), e uma constante solta
+  no código do componente não acompanha o estado (ADR 0049); e por
   combinadores, em que a dependência se escreve com operadores sobre fluxos que nomeiam as
   fontes. É a *change propagation* da PR (Bainomugisha et al. 2013);
 - a orquestração, do evento ao estado, diz como se escreve a alteração
@@ -52,15 +52,15 @@ dois: o Web Component é imperativo nos dois eixos (atribuição ×
 manual); o React, só na orquestração (atribuição × re-renderização); o
 React com derivados no RxJS, em nenhum (acumulação × combinadores). A
 re-renderização e o granular têm o mesmo grau e diferem no tipo: a
-coluna se reconhece pela família de sinais que vem de a tecnologia
-executar o código do componente a cada mudança de estado ou uma vez só
-(`const` contra `createMemo`, `&&` e `.map` contra `<Show>` e `<For>`),
-e não por um sinal só. A marca da leitura (a chamada, o `.value` ou
-nenhuma) é traço dentro da célula, e não o que a define: o Solid, o
-Angular, o Vue e o Svelte ficam todos em atribuição × granular (decisão
-do autor de 2026-10-29). Os nomes são os das documentações ("re-render",
-"fine-grained"), e a definição, a do que se escreve (decisões do autor
-em 2026-10-30, 2026-10-31 e 2026-11-07). A
+coluna se decide pela releitura do derivado, e a família de sinais
+(`const` contra `createMemo`, `&&` e `.map` contra `<Show>` e `<For>`)
+é o que ela deixa à vista no código (ADR 0049). A marca da leitura (a
+chamada, o `.value` ou nenhuma) é traço dentro da célula, efeito da
+linguagem hospedeira, e não o que a define: o Solid, o Angular com
+*signals*, o Vue e o Svelte ficam todos em atribuição × granular
+(decisões do autor de 2026-10-29 e 2026-11-07). Os nomes são os das
+documentações ("re-render", "fine-grained"; decisões do autor em
+2026-10-30 e 2026-10-31). A
 tecnologia não impõe a célula: o React escreve a orquestração por
 atribuição (`useState`) ou por mensagem (`useReducer`), e a
 implementação se nomeia então também pelo modo (`GLOSSARY.md`,
@@ -108,10 +108,6 @@ tela numa função à parte e a leitura do estado marcada por uma chamada
 (definição de 2026-10-31); era o sinal mais fácil de apontar, mas o
 Svelte, que lê o estado sem marca e deriva com `$derived`, e o Vue na
 tela não teriam célula (falha o quarto).
-Em vez de: o granular pela execução, o código do componente que roda
-uma vez; é o que explica a família (Lee, Ahn e Yi 2025, p. 289:38,
-Tabela 2), mas define a coluna pelo que o ambiente de execução faz
-(falha o quarto).
 Em vez de: o sinal na coordenação, na montagem da tela ou na ligação
 entre as duas, pelo lugar só (desenho de 2026-10-31); dispensava o
 segundo passo, mas a coordenação junta os dois eixos, a ligação não tinha
@@ -142,8 +138,8 @@ sem o Lit, se o corte o tirar, atribui só pelo lugar, o que o texto
 declara; "manual", "granular", "por combinadores",
 "sequencial", "por atribuição", "por mensagem" e "por acumulação" são
 nomes do trabalho, e só a *change propagation* tem fonte; a fronteira
-entre a re-renderização e o granular se lê numa família de sinais, e
-não num só; o imperativo descreve o que as implementações escrevem, e
+entre a re-renderização e o granular se decide pela execução, que o
+código não mostra sozinho (ADR 0049); o imperativo descreve o que as implementações escrevem, e
 não tudo o que a plataforma oferece; Van Roy (2009, p. 14) exige que a
 linguagem núcleo suporte o paradigma, e os modelos do trabalho se
 constroem em bibliotecas; "modelo de programação" não é termo corrente
@@ -167,7 +163,8 @@ preprint arXiv, v3 de 2026-08-04, p. 25), conferido no PDF em 2026-10-29; Bainom
 a documentação do Svelte, `$derived`,
 e a do Solid, *derived signals*, copiadas em `acervo/paginas-web/`;
 `tmp/revisao/2026-11-05-elos-da-cadeia/elo-6.md` (fora do git), com as
-decisões de 2026-11-06 e 2026-11-07;
+decisões de 2026-11-06 e 2026-11-07; o ADR 0049, com o critério da
+fronteira entre a re-renderização e o granular;
 `tmp/pesquisas/2026-10-28-dois-declarativos/` (fora do git), com os
 sinais nas sete interfaces; tarefas tcc-0ba, tcc-t1a, tcc-6gg e
 tcc-uji5.
