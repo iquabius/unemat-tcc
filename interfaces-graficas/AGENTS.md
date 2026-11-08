@@ -207,6 +207,13 @@ A mudança não se porta para o código de `autorais/`, que é registro.
   cotação do conversor de moedas passou a ser a PTAX do Banco Central de
   2026-10-16). A fonte se busca antes da proposta, e os cenários se
   conferem com o valor real.
+- O domínio levado a outra linguagem fica o mais limpo possível: a
+  diferença numa entrada-limite que vem de uma peculiaridade do
+  JavaScript (o `Date` que lê os anos 0 a 99 como 19xx, o `\s` e o
+  `trim()` com os espaços Unicode) não se imita. O agente a relata e
+  propõe registrá-la em `docs/achados-das-implementacoes.md` (decisão do
+  autor de 2026-09-26, quando o código a mais para igualar um porte não
+  compensou).
 - Cada exigência de coordenação que se descreve de uma interface, no
   `README.org`, na especificação ou no texto do TCC, vem com o que ela dá
   ao usuário final, no papel do **ENTÃO** que os cenários já usam
