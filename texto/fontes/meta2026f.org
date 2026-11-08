@@ -1,0 +1,17 @@
+#+title: meta2026f: Meta Platforms (2026), useMemo
+#+startup: overview
+
+* [[file:../../latex/glossario.tex::newglossaryentry{propagacao}][glossario: propagação]], sem página (o useMemo no corpo)
+- Frase: “mesmo o \texttt{useMemo} do React, que guarda o valor entre
+  renderizações, se escreve nesse corpo, com a lista das dependências
+  escrita pelo programador”.
+- Trecho: “`useMemo` is a React Hook that lets you cache the result of a
+  calculation between re-renders” (l. 7); a lista de dependências “must have
+  a constant number of items and be written inline like `[dep1, dep2,
+  dep3]`” (l. 49); “You should only rely on `useMemo` as a performance
+  optimization” (l. 114).
+- Lido em: =acervo/paginas-web/react2026-usememo.md=.
+- Observação: “nesse corpo” vem do uso, a chamada `useMemo(...)` no corpo do
+  componente, como nos exemplos da página; a fonte não diz que o corpo roda de
+  novo, o que fica com Lee, Ahn e Yi (2025, p. 289:38).
+- Conferido: 2026-11-08.

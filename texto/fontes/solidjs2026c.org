@@ -1,0 +1,15 @@
+#+title: solidjs2026c: SolidJS (2026), Memos
+#+startup: overview
+
+* [[file:../../latex/glossario.tex::newglossaryentry{propagacao}][glossario: propagação]], sem página (o createMemo sem lista)
+- Frase: “como o \texttt{createMemo} do Solid, que acompanha as dependências
+  sem lista”.
+- Trecho: “Any signal or memo accessed within a memo's function is
+  **tracked**. This means that the memo will re-evaluate automatically when
+  these dependencies change.” (l. 58-59); o exemplo `createMemo(() =>
+  count() % 2 === 0)` não passa lista (l. 40).
+- Lido em: =acervo/paginas-web/solidjs2026-memos.mdx=.
+- Observação: a mesma página apresenta o memo como otimização do /derived
+  signal/ (l. 23), que também é granular; por isso o verbete diz “como o
+  =createMemo=”, e não que ele é a marca do granular.
+- Conferido: 2026-11-08.
