@@ -1,0 +1,20 @@
+#+title: kamina2018: Kamina e Aotani (2018), Harmonizing Signals and Events with a Lightweight Extension to Java
+#+startup: overview
+
+* [[file:../comparacao.org::Depois da análise, o \[\[gls:entorno\]\] do \[\[gls:nucleo\]\]][comparacao: Depois da análise, o entorno do núcleo]], p. 5:7 e 5:11 (o signal lido sem marca)
+- Frase: “Numa extensão do Java, ao contrário, o /signal/ se lê sem marca, e o
+  compilador troca cada leitura por uma chamada à biblioteca que o executa
+  (Kamina; Aotani, 2018, p. 5:7 e 5:11).”
+- Trecho: “a signal can be used in the place where a non-signal is expected,
+  and it is evaluated to the current value in such a case” (p. 5:7); “Rewrite
+  each signal use to a method call on that signal that returns the current
+  value of the signal (unlifting)”, com o signal criado pela “runtime library”
+  sobre um Flowable do RxJava2 (p. 5:11).
+- Lido em: =acervo/kamina2018-signals-events-java.pdf=, cópia do arXiv com a
+  paginação do periódico.
+- Observação: sustenta, com o mesmo signal lido com marca na biblioteca e sem
+  ela na extensão compilada, a frase anterior, que a chamada do Solid vem de
+  ele ser biblioteca, e não da propagação granular; a frase anterior fica sem
+  citação, como leitura deste trabalho (decisão do autor de 2026-11-08). O
+  caso é em Java, e o texto o diz.
+- Conferido: 2026-11-08.

@@ -170,6 +170,14 @@ de re-renderização a granular.
 No código, o passo se vê no derivado, que se escreve como uma função
 \cite{solidjs2026a}, e na leitura do estado, que se marca por uma chamada, como
 \texttt{contador()} \cite{solidjs2026b}.
+A chamada vem de o Solid ser uma biblioteca de JavaScript, e não da
+\gls{propagacao} granular.
+\textcite[p. 52:11]{bainomugisha2013} descrevem a mesma leitura escrita nas
+linguagens em que o valor que varia no tempo fica num contêiner: o programador
+escreve a leitura dele antes de usá-lo.
+Numa extensão do Java, ao contrário, o \emph{signal} se lê sem marca, e o
+compilador troca cada leitura por uma chamada à biblioteca que o executa
+\cite[p. 5:7 e 5:11]{kamina2018}.
 A \gls{orquestracao} continua por atribuição: o tratador altera o \emph{signal}
 por uma função, e \textcite[p. 25]{bahr2025} chama de imperativos os
 \emph{frameworks} com \emph{signals} que funcionam assim.

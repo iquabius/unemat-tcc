@@ -304,3 +304,26 @@
   (p. 52:3)
 - Lido em: =acervo/bainomugisha2013-survey-reactive.publicada.pdf=, p. 3 do PDF.
 - Conferido: 2026-11-06.
+* [[file:../comparacao.org::Depois da análise, o \[\[gls:entorno\]\] do \[\[gls:nucleo\]\]][comparacao: Depois da análise, o entorno do núcleo]], p. 52:11 (a chamada vem da biblioteca)
+- Frase: “Bainomugisha et al. (2013, p. 52:11) descrevem a mesma leitura
+  escrita nas linguagens em que o valor que varia no tempo fica num contêiner:
+  o programador escreve a leitura dele antes de usá-lo.”
+- Trecho: as linguagens “primas” da PR “offer “containers” or “cells” of which
+  the value can vary over time. The programmer must manually store values in
+  these cells and manually extract them again” (p. 52:10-52:11, seção 3.7.1);
+  e, sem operações de /lifting/, “the programmer
+  has to manually retrieve a value of a behavior in order to use it with
+  primitive operations”; do Flapjax, “When used as a library, lifting must
+  happen explicitly” (p. 52:11, seção 3.7.3).
+- Lido em: =acervo/bainomugisha2013-survey-reactive.publicada.pdf=, p. 11 do PDF.
+- Observação: a frase anterior do texto, que a chamada vem de o Solid ser uma
+  biblioteca de JavaScript, e não da propagação granular, é leitura deste
+  trabalho (ADR 0049), e fica sem citação (decisão do autor de 2026-11-08).
+  “Contêiner” traduz os “containers” da survey, e não “célula”, que no
+  trabalho é a da grade (decisão do autor de 2026-11-08); a documentação do
+  Vue também chama o signal de “value container”
+  (=acervo/paginas-web/vuejs2026-reactivity-depth.md=, l. 444). O Solid só se
+  aproxima das primas na leitura: as dependências se registram sozinhas, como
+  nas “irmãs”, e por isso a frase diz “a mesma leitura escrita”, e não que o
+  Solid é uma linguagem prima.
+- Conferido: 2026-11-08.
