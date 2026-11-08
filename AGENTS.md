@@ -50,6 +50,14 @@ na nota, com os detalhes quando traz o delineamento, o entorno ou as
 rodadas da avaliação, e o que traz um ADR lista antes os arquivos de
 `docs/adr/` e copia o nome.
 
+Na escolha das interfaces, dos pares e das tecnologias, o código já
+implementado não é critério: o autor implementa o que for preciso, e
+qualquer interface sai se outro conjunto representar melhor as
+exigências de coordenação (decisão de 2026-10-16). As alternativas se
+comparam pela cobertura e pelo contraste das exigências
+(`docs/exigencias-de-coordenacao.md`); o custo de implementar entra no
+ADR como custo, e não como critério.
+
 ## Tarefas: Beads (`bd`)
 
 As tarefas vivem no [Beads](https://github.com/gastownhall/beads) (`bd`
