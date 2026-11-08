@@ -204,6 +204,17 @@ A mudança não se porta para o código de `autorais/`, que é registro.
   `interfaces-graficas/openspec/specs/<interface>/` (seção acima) e um
   `README.org` com a apresentação. Regras de domínio compartilhadas pelas
   implementações web ficam num `dominio.ts` da interface.
+- As escolhas de projeto seguem um contrato de responsabilidades comum
+  às tecnologias da interface, fixado antes da leitura da primeira
+  rodada e mantido depois de cada mudança da segunda (ADR 0048): quem
+  guarda cada estado, onde fica o derivado, quem recebe o evento e
+  altera o estado, de que forma o estado chega à tela e quanto cada
+  componente abrange. A forma comum é a que a documentação de uma das
+  tecnologias descreve, se a outra a escreve sem API a mais; se nenhuma
+  documentação decide, vale a do passo anterior. O contrato de cada
+  interface ainda não está escrito, e o código segue a forma de antes
+  dele até a tcc-r08c; os itens do Lit e do Solid, abaixo, dizem o que
+  muda.
 - Cada exigência de coordenação que se descreve de uma interface, no
   `README.org`, na especificação ou no texto do TCC, vem com o que ela dá
   ao usuário final, no papel do **ENTÃO** que os cenários já usam
@@ -263,7 +274,9 @@ A mudança não se porta para o código de `autorais/`, que é registro.
 - No Lit (`<interface>/nucleo/lit/`), a implementação é a do Web
   Component da interface em tudo que não é a ligação do estado com a tela
   e a cópia do dado (decisões do autor em 2026-10-25, tcc-cp6c e
-  tcc-f50c): a mesma classe, registrada
+  tcc-f50c) e, na Busca, no Login e no Placar ao Vivo, a estrutura do
+  estado, que é a do React, como a documentação dele recomenda (ADR
+  0048): a mesma classe, registrada
   com `customElements.define`, a mesma orquestração e o mesmo gancho de
   montagem da página comum, ou a montagem direta no `index.html` no
   Contador e na Planilha. A forma de cada parte, abaixo, vem das sete
@@ -271,14 +284,17 @@ A mudança não se porta para o código de `autorais/`, que é registro.
   - sem *shadow DOM*: `createRenderRoot()` devolve o próprio elemento,
     para o `estilo.css` comum valer;
   - o estado que a tela mostra é `@state()`, inclusive o que o Web
-    Component guarda como estado da coordenação, como a conexão do
-    Placar e os segundos do Login, com o porquê num comentário; o
+    Component guarda como estado da coordenação, como os segundos do
+    Login, com o porquê num comentário (a conexão do Placar, que o Lit
+    guarda como estado e o React como `pausado`, se decide pelo contrato
+    na tcc-r08c); o
     tratador o altera e o `render()` descreve a tela num *template* do
     `html` do Lit, com o mesmo HTML e as mesmas classes do esqueleto do
     Web Component, menos os atributos que ele só usa para achar o nó,
-    como o `data-erro` da Reserva, porque o *template* já liga o nó; os
-    elementos que o Web Component esconde com `hidden` ficam montados,
-    com `?hidden`;
+    como o `data-erro` da Reserva, porque o *template* já liga o nó; o
+    que some da tela sai pela condição no *template*, como no React
+    (lit.dev, *Conditionals*), e a região de status fica com `hidden`
+    em todas as tecnologias (ADR 0048);
   - as partes repetidas saem de um `map` no *template*, no lugar do laço
     de `createElement`, porque é isso que a re-renderização muda na
     montagem; o `repeat` do Lit, que guarda cada item pela chave, só
@@ -321,7 +337,11 @@ A mudança não se porta para o código de `autorais/`, que é registro.
   pares (até 2026-10-30), em que o Solid partia do Web Component com
   *signals*, e a orquestração dele é a daquele passo, como o
   `createResource` da Busca, que o React não tem; a diferença de
-  orquestração que o passo trouxer se declara (ADR 0013).
+  orquestração que o passo trouxer se declara (ADR 0013). O contrato
+  vale também aqui (ADR 0048): o `createResource` da Busca passa pela
+  regra e, se a documentação do Solid o recomendar, fica declarado; na
+  Planilha, o React passa ao `Map` e aos dependentes guardados, e o
+  Solid, que se lê a partir dele, passa pela mesma regra.
 
 ## Terceira rodada e entorno do núcleo: uma pasta por implementação
 
