@@ -624,12 +624,14 @@
   [[glspl:modelo-prog]] não diferem nela.
   Em cada [[gls:dc]], a análise aponta se a diferença está na
   [[gls:coordenacao]], na [[gls:montagem]] da tela ou na ligação entre as duas.
-  Na mesma seção ficam as [[glspl:rodada]] da interface: a segunda, com as
-  linhas que cada mudança tira e acrescenta, e, na Busca, no Login e no Placar
-  ao Vivo, a terceira, com os cinco passos.
-  Cada passo entra só com as linhas que tira e acrescenta, quando elas são menos
-  que a listagem nova, senão como a listagem nova inteira, com as linhas que
-  mudaram realçadas, e o [[gls:entorno]] segue a mesma regra depois da análise.
+  Na mesma seção ficam as [[glspl:rodada]] da interface: a segunda, com a saída
+  do =git diff= de cada mudança, e, na Busca, no Login e no Placar ao Vivo, a
+  terceira, com os cinco passos.
+  Na mudança que a viscosidade mede, entram também a saída da mesma mudança
+  sobre o código da primeira [[gls:rodada]] e a de cada coluna nova da terceira.
+  Cada passo entra só com a saída do =git diff=, quando ela é menor que a
+  listagem nova, senão como a listagem nova inteira, com as linhas que mudaram
+  realçadas, e o [[gls:entorno]] segue a mesma regra depois da análise.
   O anexo guarda só o domínio de cada interface.
   Como as sete interfaces se leem inteiras, o avaliador não escolhe a interface
   que dá a evidência de cada [[gls:dc]], nem antes nem depois de ver o código.
