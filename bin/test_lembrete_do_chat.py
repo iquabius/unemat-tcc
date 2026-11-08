@@ -314,11 +314,15 @@ class Lembrete(unittest.TestCase):
 
     def test_no_repositorio_sai_curto(self):
         # O lembrete chega a toda mensagem do autor e não pode pesar no
-        # contexto; se as regras, o Resumo ou a lista dos ADRs crescerem
-        # até aqui, encurte-os. Os tetos vêm da saída de 2026-11-04 (496
+        # contexto; se as regras ou o Resumo crescerem até aqui,
+        # encurte-os. Os tetos vêm da saída de 2026-11-04 (496
         # caracteres sem menção, 797 com o Resumo, 1.547 com os detalhes,
-        # 2.156 com os ADRs de então) com uma folga curta, para o teste
-        # acusar o crescimento, e não absorvê-lo.
+        # 2.156 com os 27 ADRs de então) com uma folga curta, para o teste
+        # acusar o crescimento, e não absorvê-lo. A lista dos ADRs cresce
+        # a cada ADR novo: o teto da linha dos ADRs vale para a saída sem
+        # ela (528 caracteres em 2026-11-08), e a lista tem o seu, em média
+        # por ADR (58 caracteres em 2026-11-08, com o "; "), que não segura
+        # um nome sozinho.
         raiz = SCRIPT.resolve().parent.parent
         _, saida = self.rodar(raiz=raiz, prompt="como vai?")
         self.assertNotIn("Páginas (Resumo de ", saida)
@@ -327,7 +331,12 @@ class Lembrete(unittest.TestCase):
         _, saida = self.rodar(raiz=raiz, prompt="qual ADR decide isso?")
         self.assertIn("0023-texto-nao-aprovado-fica-na-arvore", saida)
         self.assertNotIn("Páginas (Resumo de ", saida)
-        self.assertLess(len(saida), 2200)
+        nomes = ldc.adrs(raiz)
+        self.assertTrue(nomes)
+        lista = "; ".join(nomes)
+        self.assertIn(f"Existem (docs/adr/<nome>.md): {lista}.", saida)
+        self.assertLess(len(saida) - len(lista), 600)
+        self.assertLessEqual(len(lista), 64 * len(nomes))
         _, saida = self.rodar(raiz=raiz, prompt="e o tamanho do texto?")
         self.assertIn("Páginas (Resumo de ", saida)
         self.assertNotIn("Existem", saida)

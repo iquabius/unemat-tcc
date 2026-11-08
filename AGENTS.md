@@ -116,8 +116,10 @@ As tarefas vivem no [Beads](https://github.com/gastownhall/beads) (`bd`
   cada escrita, inclusive as feitas no Scotty (`export.auto` e
   `export.interval: 1ms` em `.beads/config.yaml`). Todo commit que cria,
   muda ou fecha uma tarefa leva esse arquivo, e o commit que resolve uma
-  tarefa a fecha. O arquivo é só um retrato, para ler no git: nunca se
-  edita à mão nem se importa de volta.
+  tarefa a fecha. A tarefa que a sessão cria, muda ou fecha a pedido do
+  autor vai ao commit no mesmo turno (seção "Commits"). O arquivo é só
+  um retrato, para ler no git: nunca se edita à mão nem se importa de
+  volta.
 - O retrato leva o banco inteiro, inclusive as tarefas que outras sessões
   mudaram e ainda não commitaram; o commit leva só as dele. Numa worktree
   e no checkout principal, o commit que leva tarefas é um comando só:
@@ -172,7 +174,8 @@ o Claude Code carrega ao ler um arquivo da pasta, e o método, na skill
   colunas).
 - As fontes em PDF ficam em `acervo/` do checkout principal, e de onde
   veio cada uma, em `acervo/procedencia.tsv` (ADR 0039): o agente que
-  baixa uma cópia escreve a linha, com o link e a data, no mesmo passo.
+  baixa uma cópia escreve a linha, com o link e a data, no mesmo passo,
+  e a commita no mesmo turno (seção "Commits").
   A que o autor baixa pode chegar com o nome que vier: quem escreve a
   linha a renomeia antes dela, no mesmo passo, e pergunta o link que
   faltar. A que não tem linha, ou tem o link vazio, como a que o autor
@@ -386,6 +389,49 @@ aprovado, salvo o commit por índice temporário montado do `HEAD`, que
 não pega esse índice (`bin/dividir-texto.py`, para um grupo de trechos
 do texto).
 
+Quem escreve commita. A sessão que muda um arquivo versionado ou uma
+tarefa do `bd` faz o commit dessa mudança assim que a unidade fica
+pronta, e o commit de uma decisão já tomada não espera o autor aprovar
+a mensagem (decisão de 2026-11-08): a mensagem passa pela conferência
+abaixo, e o erro se conserta depois do commit, pela regra desta seção.
+O registro sai no turno em que nasce: a linha de
+`acervo/procedencia.tsv`, no turno em que a cópia entra no acervo, e a
+tarefa que o autor pediu, no turno em que ela é criada, mudada ou
+fechada, cada uma num commit que leva só ela: a linha, por índice
+temporário, e a tarefa, pelo comando da seção "Tarefas". A tarefa que
+o trabalho resolve fecha no commit dele. A nota e o ADR saem logo
+depois da decisão que os fecha. Ficam na árvore só o texto de
+`texto/*.org`, que espera a revisão (ADR 0023),
+e a nota cujo conteúdo o autor ainda não aprovou. Nenhum brief proíbe o
+commit do registro, e "commito ao fim da passada" não substitui o
+commit. Em 2026-11-07, 55 linhas da procedência estavam fora do HEAD,
+de sessões que cumpriram briefs que diziam "nada commitado"; em
+2026-11-08, três tarefas do banco ainda estavam fora dele, uma à espera
+do fim de uma passada que não terminou.
+
+O brief de uma sessão aberta por outra diz o que ela commita e em que
+momento, e não só o que ela não commita: "commite a linha da
+procedência e a tarefa no mesmo turno; a nota, depois que o autor
+aprovar o conteúdo; o texto fica na árvore, para a sessão do texto".
+"Nada commitado" e "sem commit", sozinhos, não se escrevem num brief. O
+que a sessão não commita tem dono no brief: a sessão, pelo título, que
+o commitará.
+
+Antes de dizer ao autor que terminou, que não há nada em aberto ou que
+a sessão pode ser arquivada, e em todo relatório final a outra sessão,
+a sessão lista o que escreveu e ainda está fora do HEAD: cada caminho e
+cada tarefa, com quem os commita e quando. A lista sai do `git status
+--short` e de `bin/conferir-fechamento.py --tarefas`, que dá as tarefas
+do banco que diferem do `.beads/issues.jsonl` do HEAD, e não da memória
+da sessão. O `git status` sozinho não basta: o commit de outra sessão
+pelo `--so` devolve o jsonl da árvore ao HEAD, e a tarefa ainda não
+commitada fica só no banco. "Nada foi commitado" não diz o que ficou;
+com a lista vazia, a frase é "nada desta sessão fora do HEAD". O hook
+`bin/conferir-fechamento.py` (Stop, em `.claude/settings.json`) monta a
+lista ao fim de cada resposta, pela transcrição da sessão, e segura a
+parada quando a mensagem final não nomeia cada item; o docstring dele
+diz de onde sai cada item e o que ele não vê.
+
 O commit que nomeia os arquivos grava cada um inteiro, como está na
 árvore na hora do commit, e não como estava na conferência: o que o
 autor ou outra sessão escreveu no mesmo arquivo nesse meio-tempo entra
@@ -461,8 +507,10 @@ entre aspas ao lado dele. No commit de código, ferramenta ou instrução
 de agente, o agente mostra a mensagem e commita na mesma resposta, sem a
 confirmação que a skill pede: a revisão do ramo e o push, que é do
 autor, já são os pontos de parada, e a skill, exigida em toda sessão,
-travaria a sessão autônoma a cada commit. O commit do texto continua
-esperando o aprovo do autor (`texto/AGENTS.md`).
+travaria a sessão autônoma a cada commit. O commit do registro e o
+de uma decisão já tomada também saem sem ela ("Quem escreve
+commita"). O commit do texto continua esperando o aprovo do autor
+(`texto/AGENTS.md`).
 
 O hook `bin/conferir-commit.py` (PreToolUse do Bash e do terminal do
 app, em `.claude/settings.json`) recusa o `git commit` do agente e o
