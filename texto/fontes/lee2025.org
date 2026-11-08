@@ -151,3 +151,12 @@
 - Observação: a tabela pergunta se o /framework/ relê a especificação do
   componente; aplicá-la ao derivado é leitura deste trabalho (ADR 0049).
 - Conferido: 2026-11-08.
+* [[file:../modelos.org::Nas bibliotecas de \[\[gls:pr\]\] para linguagens][modelos: Nas bibliotecas de PR para linguagens]], p. 289:38 (o Dioxus, com signals, relê)
+- Frase: “Ter /signals/ não garante a propagação granular: o Dioxus, que os
+  usa, executa de novo o componente a cada renderização (Lee; Ahn; Yi,
+  2025, p. 289:38).”
+- Trecho: Tabela 2, “Comparison of reactive UI frameworks”: Dioxus, “Re-read
+  Spec.” “Yes”, “Reactivity Primitives” “Signals” (289:38); a tabela pergunta
+  “whether they re-read component specifications for re-rendering”.
+- Lido em: =acervo/lee2025-react-trace.pdf=, p. 38 do PDF.
+- Conferido: 2026-11-08.

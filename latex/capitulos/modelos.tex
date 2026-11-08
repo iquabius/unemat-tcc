@@ -388,9 +388,11 @@ Nas bibliotecas de \gls{pr} para linguagens de uso geral, as duas
 \glspl{abstracao} aparecem como \emph{signals} e \glspl{fluxo-eventos}.
 O \emph{signal} é um conceito de linguagem para escrever, de forma declarativa, as
 dependências funcionais entre valores \cite[p. 1126]{salvaneschi2017}, e é
-dele que vem a \gls{propagacao} granular, em que cada \emph{signal} guarda a
+nele que se apoia a \gls{propagacao} granular, em que cada \emph{signal} guarda a
 lista das computações que o assinam e as avisa quando se altera
 \cite{solidjs2026}.
+Ter \emph{signals} não garante a \gls{propagacao} granular: o Dioxus, que os usa,
+executa de novo o componente a cada renderização \cite[p. 289:38]{lee2025}.
 Os \glspl{fluxo-eventos} vêm com operadores que os transformam, filtram e
 combinam \cite[p. 1126]{salvaneschi2017}, e deles vêm a \gls{propagacao}
 por combinadores e a \gls{orquestracao} por acumulação, em que o estado é o
