@@ -628,11 +628,15 @@ O anexo guarda só o domínio de cada interface.
 Como as sete interfaces se leem inteiras, o avaliador não escolhe a interface
 que dá a evidência de cada \gls{dc}, nem antes nem depois de ver o código.
 
-Na segunda e na terceira \gls{rodada}, as linhas que cada mudança tira e
-acrescenta apoiam a viscosidade: a mesma mudança, preparada antes e feita em
-cada implementação, como no teste de \textcite[p. 162]{green1996d}, mostra
-quantas ações ela pede, e quantas outras restauram a consistência
-\cite[p. 115]{blackwell2003}.
+Na segunda e na terceira \gls{rodada}, a viscosidade compara a mesma
+mudança, preparada antes e feita de fato, como no teste de
+\textcite[p. 162]{green1996d}, em dois tamanhos do código, na segunda, e em
+duas notações, na terceira.
+Cada mudança leva dois rótulos, um por viscosidade
+\cite[p. 115]{blackwell2003}: a de repetição, quantas ações ela pede, se lê
+nas linhas que a mudança tira e acrescenta, na saída do \texttt{git diff}; a de
+efeito dominó, quantas outras ações restauram a consistência, se lê no
+registro das edições, na ordem em que se fizeram.
 A concisão tem ainda o apoio de uma contagem das linhas não vazias e sem
 comentários de cada implementação, sem o domínio e o estilo, e com a
 \gls{montagem} da tela onde ela estiver: no Web Component, o texto em

@@ -146,15 +146,18 @@
   dos modelos entre si. Até 2026-10-31, a tabela abria a análise, que
   seguia por DC; com a análise por interface (ADR 0017), ela a fecha.
 - Conferido: 2026-10-26.
-* [[file:../comparacao.org::Na segunda e na terceira \[\[gls:rodada\]\], as linhas][comparacao: Na segunda e na terceira rodada, as linhas]], p. 115 (viscosidade)
-- Frase: “mostra quantas ações ela pede, e quantas outras restauram a
-  consistência (Blackwell; Green, 2003, p. 115).”
+* [[file:../comparacao.org::Na segunda e na terceira \[\[gls:rodada\]\], a viscosidade][comparacao: Na segunda e na terceira rodada, a viscosidade]], p. 115 (viscosidade)
+- Frase: “Cada mudança leva dois rótulos, um por viscosidade (Blackwell;
+  Green, 2003, p. 115): a de repetição, quantas ações ela pede, [...]; a de
+  efeito dominó, quantas outras ações restauram a consistência”.
 - Trecho: “A viscous system needs many user actions to accomplish one
   goal. [...] We distinguish repetition viscosity, many actions of the
   same type, from knock-on (or "domino") viscosity, where further actions
   are required to restore consistency.” (p. 115)
 - Lido em: o PDF publicado de Blackwell e Green (2003), p. 13 (p. 115).
-- Conferido: 2026-10-13.
+- Observação: a fonte distingue as duas viscosidades; os dois rótulos e onde
+  cada um se lê são do ADR 0050.
+- Conferido: 2026-10-13; de novo em 2026-11-08.
 * [[file:../../latex/glossario.tex::newglossaryentry{abstracao}][glossario: abstração]], p. 116
 - Frase: “que muda a notação de base”.
 - Trecho: as abstrações mudam a notação subjacente; busca “redefinitions”, p. 116.
