@@ -417,6 +417,21 @@ aprovar o conteúdo; o texto fica na árvore, para a sessão do texto".
 que a sessão não commita tem dono no brief: a sessão, pelo título, que
 o commitará.
 
+Antes de dizer ao autor que terminou, que não há nada em aberto ou que
+a sessão pode ser arquivada, e em todo relatório final a outra sessão,
+a sessão lista o que escreveu e ainda está fora do HEAD: cada caminho e
+cada tarefa, com quem os commita e quando. A lista sai do `git status
+--short` e de `bin/conferir-fechamento.py --tarefas`, que dá as tarefas
+do banco que diferem do `.beads/issues.jsonl` do HEAD, e não da memória
+da sessão. O `git status` sozinho não basta: o commit de outra sessão
+pelo `--so` devolve o jsonl da árvore ao HEAD, e a tarefa ainda não
+commitada fica só no banco. "Nada foi commitado" não diz o que ficou;
+com a lista vazia, a frase é "nada desta sessão fora do HEAD". O hook
+`bin/conferir-fechamento.py` (Stop, em `.claude/settings.json`) monta a
+lista ao fim de cada resposta, pela transcrição da sessão, e segura a
+parada quando a mensagem final não nomeia cada item; o docstring dele
+diz de onde sai cada item e o que ele não vê.
+
 O commit que nomeia os arquivos grava cada um inteiro, como está na
 árvore na hora do commit, e não como estava na conferência: o que o
 autor ou outra sessão escreveu no mesmo arquivo nesse meio-tempo entra
