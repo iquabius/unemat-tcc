@@ -708,8 +708,11 @@ Arquitetura de sistemas:
 - **Pragmática** (o uso, as convenções da comunidade) sem fonte; no TCC,
   fica nos controles, porque as implementações seguem a mesma
   especificação.
-- ***Notional machine*** (du Boulay, O'Shea e Monk 1981; Sorva 2013, sem
-  PDF) pode nomear o que o programador precisa imaginar da execução.
+- ***Notional machine*** (du Boulay, O'Shea e Monk 1981, p. 237; Sorva
+  2013, p. 8:2) nomeia o que o programador precisa imaginar da execução;
+  o ADR 0049 a usa para ligar a célula, que diz como o programa executa,
+  à análise pelas DCs, que diz o que o sinal escrito deixa à vista ou
+  esconde; a ligação é deste trabalho, sem fonte que a faça.
 
 Fontes sem entrada no `refs.bib` usadas aqui, que precisam de entrada
 conferida pelo DOI se forem ao texto: Johnson e Foote 1988; Fayad e
