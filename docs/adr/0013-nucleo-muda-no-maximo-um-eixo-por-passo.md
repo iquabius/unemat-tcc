@@ -38,8 +38,10 @@ na propagação e na montagem:
   Desenhador de Círculos e na Planilha, o que o Web Component altera no
   lugar se troca por uma cópia (ADR 0040), o que o texto declara;
 - Lit → React: nenhum eixo, a mesma célula, com a montagem do *template*
-  ao JSX e o modelo de componente da classe à função. É o controle: o que
-  difere aqui não se atribui ao modelo de programação;
+  ao JSX e o modelo de componente da classe à função; a estrutura do
+  estado e o que some da tela, que também diferiam, o contrato de
+  responsabilidades iguala antes da leitura (ADR 0048). É o controle: o
+  que difere aqui não se atribui ao modelo de programação;
 - React → Solid: a propagação, de re-renderização a granular, com o JSX
   num dialeto um pouco diferente.
 

@@ -26,7 +26,8 @@ a fotografia é uma cópia profunda (`structuredClone`), senão o
 histórico dividiria os círculos com a lista ("deeply copyable", p. 48);
 onde é por cópia, a própria lista é a fotografia. Decisões do autor em
 2026-10-20, no Web Component com *signals* em 2026-10-24 e no Lit em
-2026-10-25 (tcc-cp6c).
+2026-10-25 (tcc-cp6c). O contrato de responsabilidades do ADR 0048 leva
+o segundo critério às outras escolhas de projeto.
 
 Em vez de: o Lit no lugar, seguido de `requestUpdate()` (decisão de
 2026-10-25, revista no mesmo dia); o par Web Component × Lit diferiria
