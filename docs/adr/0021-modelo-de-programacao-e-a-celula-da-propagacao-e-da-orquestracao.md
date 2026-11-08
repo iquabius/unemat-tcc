@@ -1,6 +1,6 @@
 # 0021. O modelo de programação é a célula da propagação e da orquestração
 
-2026-10-31. O leitor do texto precisa saber o que a tabela-síntese
+2026-11-07. O leitor do texto precisa saber o que a tabela-síntese
 compara: as tecnologias web se escrevem na mesma linguagem, o
 TypeScript, e diferem no modo de coordenar evento, estado e tela. Os
 três modelos de 2026-10-25 se nomeavam só pelo caminho do estado à
@@ -32,10 +32,12 @@ e 2026-10-31, `GLOSSARY.md`, Propagação e Orquestração):
   derivados e da tela: manual, em que o programador escreve a
   atualização, o imperativo; por re-renderização, em que o componente
   inteiro é a expressão do estado, a leitura do estado é comum e o
-  derivado é uma constante no corpo; granular, em que cada derivado e
-  cada trecho da tela é uma função à parte, a leitura do estado se marca
-  com uma chamada e o corpo roda uma vez; e por combinadores, em que a
-  dependência se escreve com operadores sobre fluxos que nomeiam as
+  derivado é uma constante; granular, o que se escreve porque a
+  tecnologia executa o código do componente uma vez só, ao criá-lo, e
+  não a cada mudança de estado: o derivado pede uma marca própria
+  (`createMemo`, `computed`, `$derived` ou uma função), e uma constante
+  solta no código do componente não acompanha o estado; e por
+  combinadores, em que a dependência se escreve com operadores sobre fluxos que nomeiam as
   fontes. É a *change propagation* da PR (Bainomugisha et al. 2013);
 - a orquestração, do evento ao estado, diz como se escreve a alteração
   de estado: sequencial, o código que espera o próximo evento e segue
@@ -50,11 +52,15 @@ dois: o Web Component é imperativo nos dois eixos (atribuição ×
 manual); o React, só na orquestração (atribuição × re-renderização); o
 React com derivados no RxJS, em nenhum (acumulação × combinadores). A
 re-renderização e o granular têm o mesmo grau e diferem no tipo: a
-coluna se reconhece pela família de sinais que vem do corpo que se
-refaz ou não (`const` contra `createMemo`, a leitura por chamada, `&&`
-e `.map` contra `<Show>` e `<For>`), e não por um sinal só; os nomes
-são os das documentações ("re-render", "fine-grained"), e a definição,
-a do que se escreve (decisões do autor em 2026-10-30 e 2026-10-31). A
+coluna se reconhece pela família de sinais que vem de a tecnologia
+executar o código do componente a cada mudança de estado ou uma vez só
+(`const` contra `createMemo`, `&&` e `.map` contra `<Show>` e `<For>`),
+e não por um sinal só. A marca da leitura (a chamada, o `.value` ou
+nenhuma) é traço dentro da célula, e não o que a define: o Solid, o
+Angular, o Vue e o Svelte ficam todos em atribuição × granular (decisão
+do autor de 2026-10-29). Os nomes são os das documentações ("re-render",
+"fine-grained"), e a definição, a do que se escreve (decisões do autor
+em 2026-10-30, 2026-10-31 e 2026-11-07). A
 tecnologia não impõe a célula: o React escreve a orquestração por
 atribuição (`useState`) ou por mensagem (`useReducer`), e a
 implementação se nomeia então também pelo modo (`GLOSSARY.md`,
@@ -86,6 +92,15 @@ simples, e o núcleo não passa pela coluna granular, mas o Solid
 dividiria a célula com o React, e a diferença que as DCs acham entre os
 dois, a leitura marcada e o derivado como função, ficaria sem eixo que
 a explique (falha o quarto).
+Em vez de: o granular pela marca, com cada derivado e cada trecho da
+tela numa função à parte e a leitura do estado marcada por uma chamada
+(definição de 2026-10-31); era o sinal mais fácil de apontar, mas o
+Svelte, que lê o estado sem marca e deriva com `$derived`, e o Vue na
+tela não teriam célula (falha o quarto).
+Em vez de: o granular pela execução, o código do componente que roda
+uma vez; é o que explica a família (Lee, Ahn e Yi 2025, p. 289:38,
+Tabela 2), mas define a coluna pelo que o ambiente de execução faz
+(falha o quarto).
 Em vez de: notação como o que se compara, com três notações (decisão de
 2026-10-06); seguia a letra das DCs, mas fazia uma notação só de
 tecnologias que escrevem a tela com marcas diferentes, e "notação" no
@@ -129,8 +144,12 @@ trechos com página; Van Roy e Haridi (2004, p. xiii e 406); Van Roy
 (2009, p. 10 e 14); Green e Blackwell (1998, p. 8 e 24); Green e Petre
 (1996, p. 139 e 150); Kiss (2014, p. 56); Sperber e Schlegel (2025, p.
 28 e 32); Krishnamurthi e Fisler (2019, rascunho, p. 1); Salvaneschi et
-al. (2014, p. 564); Lee, Ahn e Yi (2025, p. 289:24); Bahr (2025,
+al. (2014, p. 564); Lee, Ahn e Yi (2025, p. 289:24 e 289:38); Bahr (2025,
 preprint arXiv, v3 de 2026-08-04, p. 25), conferido no PDF em 2026-10-29; Bainomugisha et al. (2013);
+a documentação do Svelte, `$derived`,
+e a do Solid, *derived signals*, copiadas em `acervo/paginas-web/`;
+`tmp/revisao/2026-11-05-elos-da-cadeia/elo-6.md` (fora do git), com a
+decisão de 2026-11-07;
 `tmp/pesquisas/2026-10-28-dois-declarativos/` (fora do git), com os
 sinais nas sete interfaces; tarefas tcc-0ba, tcc-t1a, tcc-6gg e
 tcc-uji5.
