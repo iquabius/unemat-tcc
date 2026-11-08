@@ -419,8 +419,9 @@ a esconde no `bind`; a do Solid, com o `from` que vem no `solid-js`; e
 a do Web Component ao Effect, com o `Stream.fromEventListener`. Um
 protótipo confere cada ponte antes da rodada, e o do Effect confere
 também a limpeza ao sair da tela (ADR 0029). O XState, o `Observable`
-do WICG, o Effection e as bibliotecas do ecossistema não entram: vão aos
-trabalhos futuros da conclusão (ADRs 0013, 0029 e 0042).
+do WICG, o Effection, o Effect no React e no Solid e as bibliotecas do
+ecossistema não entram: vão aos trabalhos futuros da conclusão (ADRs
+0013, 0029 e 0042).
 
 No entorno do núcleo, em `entorno/`, a tecnologia parte de uma
 implementação do núcleo num passo só, numa pasta própria, e o passo que
