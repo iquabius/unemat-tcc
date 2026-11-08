@@ -144,7 +144,7 @@ cada.
 |---|---|---|---|
 | atribuição × manual | Web Component (núcleo) | o *callback* registrado atribui o estado, e o programador escreve a atualização da tela passo a passo | HTML num texto, atribuído ao `innerHTML` uma vez, e `createElement` nas partes repetidas |
 | atribuição × re-renderização | Lit e React (núcleo) | o *callback* chama o *setter*; o componente inteiro é a expressão do estado, que o ambiente de execução reexecuta a cada alteração (no Lit, o `render()`), e o derivado é uma constante no corpo | JSX, no React; *template* `html`, no Lit |
-| atribuição × granular | Solid (núcleo) | o *callback* chama o *setter*; cada derivado e cada trecho da tela é uma função à parte, a leitura do estado se marca com uma chamada, e o corpo roda uma vez | JSX numa função, num dialeto um pouco diferente |
+| atribuição × granular | Solid (núcleo) | o *callback* chama o *setter*; o código em que se escreve o derivado roda só quando a dependência muda (`createMemo` ou uma função lida num trecho da tela), e a leitura se marca com uma chamada, traço do Solid (ADR 0049) | JSX numa função, num dialeto um pouco diferente |
 | sequencial × manual | Web Component com Effect (núcleo, terceira rodada) | o código espera o próximo evento, com `yield*`, e segue em ordem | a do Web Component |
 | mensagem × re-renderização | React com `useReducer` (núcleo, terceira rodada) | o evento vira uma mensagem, tratada por uma função `update` pura | JSX |
 | mensagem × granular | Solid com mensagem (núcleo, terceira rodada) | o evento vira uma mensagem, tratada por um *reducer* escrito sobre um sinal | JSX numa função |
@@ -205,8 +205,8 @@ listas de dependências do `useEffect` e do `useMemo` e as regras dos
 *hooks* no React; a leitura por chamada, a proibição de desestruturar
 `props`, `<Show>` e `<For>` no Solid. O `const` contra o derivado como
 função, a leitura por chamada e `&&` e `.map` contra `<Show>` e `<For>`
-formam a família de sinais pela qual a coluna granular se distingue da
-re-renderização (ADR 0021).
+formam a família de sinais que a coluna deixa à vista; a coluna se
+decide pela releitura do derivado (ADR 0049).
 
 ## Os vizinhos: biblioteca, *framework*, *toolkit*, documentações
 
@@ -635,19 +635,23 @@ Arquitetura de sistemas:
   p. 115) pedem que uma subnotação seja analisada à parte; no TCC, os
   dois ficam no núcleo, e a tabela-síntese divide a coluna deles em duas
   subcolunas, Lit e React (ADR 0013).
-- **A fronteira entre a re-renderização e o granular se lê numa família
-  de sinais escritos**, decisão do autor de 2026-10-31 (ADR 0021): o
-  `const` contra o `createMemo`, a leitura por chamada, `&&` e `.map`
-  contra `<Show>` e `<For>`, e não um sinal só. Lee, Ahn e Yi (2025,
-  289:38) ficam para o que o ambiente de execução faz: na Tabela 2
-  deles, "Re-read Spec." é *Yes* no React e *No* no Solid, o componente
-  que reexecuta ou não, que explica por que os sinais diferem, mas não
-  define a coluna, que se define pelo que se escreve. Sperber e
+- **A fronteira entre a re-renderização e o granular se decide pela
+  releitura do derivado**, decisão do autor de 2026-11-07 (ADR 0049): o
+  código em que se escreve o derivado roda de novo a cada renderização?
+  É a pergunta de Lee, Ahn e Yi (2025, p. 289:38), em cuja Tabela 2
+  "Re-read Spec." é *Yes* no React e *No* no Solid, aplicada ao
+  derivado, o que é leitura deste trabalho; a implementação que relê em
+  algum ponto fica na re-renderização. A família de sinais (o `const`
+  contra o `createMemo`, `&&` e `.map` contra `<Show>` e `<For>`) é o
+  que a coluna deixa à vista, e a marca da leitura (a chamada, o
+  `.value` ou nenhuma), efeito da linguagem hospedeira e de a
+  tecnologia ser biblioteca ou compilador. Sperber e
   Schlegel (2025, p. 32) também não servem para a fronteira: os
   exemplos deles são o Angular, o Svelte e o Vue, e o critério, um
   pré-processador que gera a atualização a partir do código que monta a
   tela. De 2026-10-20 a 2026-10-30, a fronteira se apoiava em Lee, Ahn e
-  Yi, pelo que o ambiente de execução faz (decisão do autor).
+  Yi, pelo que o ambiente de execução faz (decisão do autor), e de
+  2026-10-31 a 2026-11-07, na família de sinais escritos (ADR 0021).
 - **Por que o granular é o Solid, e não o Angular, mais usado**: o
   autor decidiu em 2026-10-20 guardar Sperber e Schlegel (2025, p. 32)
   para a fundamentação ou a metodologia. Eles põem o Angular entre os
@@ -979,3 +983,9 @@ categorias", "As tecnologias por modelo de programação" e três itens de
 e do React, o passo único entre os dois e o entorno com o Lit, o Solid e
 o Effection, e a linha de Sperber e Schlegel na tabela das fontes citava
 a seção do entorno.
+
+Em 2026-11-07, a fronteira entre a re-renderização e o granular voltou
+a Lee, Ahn e Yi (2025), agora pela releitura do derivado (ADR 0049): a
+linha do Solid na tabela das tecnologias, o exemplo que separa o React
+e o Solid e o item de "Tensões que o texto precisa enfrentar" diziam a
+família de sinais escritos como o que define a coluna.
