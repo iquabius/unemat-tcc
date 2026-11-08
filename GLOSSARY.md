@@ -461,7 +461,20 @@ _Avoid_: *toolkit* como sinônimo de biblioteca; kit de ferramentas
 Uma interface numa tecnologia: na primeira e na segunda rodada, as sete
 interfaces em cada tecnologia do núcleo; na terceira, a Busca, o Login e
 o Placar ao Vivo refatorados para outro modo de orquestração (ADR 0029).
-_Avoid_: versão, exemplo; solução (pede "problema" para a interface)
+_Avoid_: versão (é o nó do grafo, com um conjunto de mudanças), exemplo;
+solução (pede "problema" para a interface)
+
+**Versão**:
+Uma interface numa coluna, com um conjunto das mudanças da segunda
+rodada: um nó do grafo das versões da interface, nomeado pela coluna e
+por esse conjunto, como "o React em {combobox, espera}" (decisões do
+autor em 2026-11-08). Cada versão é uma pasta, com o teste dela, e cada
+comparação sai do `git diff --no-index` entre duas versões (ADR 0050).
+_Avoid_: número de versão (v1.0, v2.1: a versão em {espera}, feita
+sobre o código da primeira rodada, fica fora da linha, e o corte
+desloca os números); implementação para cada nó (a implementação é a
+interface numa tecnologia ou numa coluna nova, e as versões são os nós
+dela no grafo); commit ou ramo por versão (ADR 0050)
 
 **Núcleo**:
 As tecnologias que a análise lê nas três rodadas, o Web Component, o
@@ -555,7 +568,8 @@ caso de teste
 
 **Mudança**:
 Um objetivo que começa falso e termina verdadeiro, no código ou na
-especificação; o commit é o que cada tecnologia escreve para cumpri-lo.
+especificação; a versão nova é o que cada tecnologia escreve para
+cumpri-lo.
 Os casos têm nome: a mudança entre rodadas, cada funcionalidade e
 requisito de combinação de eventos da segunda rodada; a mudança dentro de
 uma rodada, que edita a especificação direto; a mudança no OpenSpec
@@ -570,8 +584,8 @@ _Avoid_: alteração (é a do estado; o Git, o VS Code e o GitHub em
 português chamam assim o que entra num commit, e o trabalho diz commit);
 modificação (a atividade das DCs); acréscimo (não cobre a refatoração da
 terceira rodada); proposta para a mudança inteira (a proposta é o
-documento do porquê); versão; mudança para o que se escreve numa
-tecnologia (é o commit dela); mudança para o que acontece com a
+documento do porquê); versão (é o nó do grafo, e a mudança, a aresta);
+mudança para o que se escreve numa tecnologia (é a versão nova dela); mudança para o que acontece com a
 diferença entre rodadas. O estranho não é o substantivo, e sim o que o cerca: "onze mudanças,
 acrescentadas uma por commit" (mudança acrescentada), que virou "feitas";
 "os nomes da mudança entre rodadas", que virou "o que acontece com a

@@ -103,9 +103,9 @@ A forma segue o que cada comparação fixa (decisão do autor em
   responsabilidades do contrato (ADR 0048), como o estado, o derivado,
   quem recebe o evento e altera o estado, e o caminho do estado à tela.
 
-No grafo de uma interface, cada nó é uma implementação, nomeada pela
-coluna e pelo conjunto de mudanças que ela tem (decisão do autor em
-2026-11-08), e a regra se lê nas arestas: a mudança, em linha cheia, vai
+No grafo de uma interface, cada nó é uma versão, nomeada pela coluna e
+pelo conjunto de mudanças que ela tem (decisões do autor em 2026-11-08,
+`GLOSSARY.md`), e a regra se lê nas arestas: a mudança, em linha cheia, vai
 pela saída do `git diff`; a refatoração, tracejada, e todo par de
 colunas, lado a lado. O grafo da Busca abaixo segue o ADR 0050 e mostra
 só uma das colunas novas; a espera, em coral, é a mesma mudança em três
