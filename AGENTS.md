@@ -143,6 +143,12 @@ As tarefas vivem no [Beads](https://github.com/gastownhall/beads) (`bd`
   são só as do commit, e depois do commit, com `git show HEAD --
   .beads/issues.jsonl`. As outras continuam no banco, e o próximo `bd` as
   regrava no checkout principal.
+- No que se diz ao autor (próximos passos, listas, opções), a tarefa se
+  nomeia pelo título, e o id só entre parênteses: "Reordenar a
+  introdução inteira como justificativa e escrever o porquê, a
+  relevância e a originalidade (tcc-pij)", e não "tcc-pij"
+  (pedido do autor de 2026-10-02). Nos commits e no corpo das tarefas, o
+  id continua.
 - Listar: `bd ready` (abertas e sem bloqueio); `bd list -p 1` (altas);
   `bd list --all -n 0` (todas, com as fechadas); `bd show <id>`.
 - Ao começar uma sessão de trabalho no texto ou no código, leia
