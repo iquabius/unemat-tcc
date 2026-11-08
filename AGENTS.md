@@ -4,7 +4,12 @@ Trabalho de conclusão em Ciência da Computação (UNEMAT), em português: o
 texto em `texto/*.org` (exportado para `latex/capitulos/`), a bibliografia
 em `texto/refs.bib`, o código das implementações em `interfaces-graficas/`
 (instruções próprias em `interfaces-graficas/AGENTS.md`). Os termos do
-projeto estão em `GLOSSARY.md`; use-os.
+projeto estão em `GLOSSARY.md`; use-os. Quem recomenda um nome por estar
+no glossário ou num ADR diz junto de onde ele veio (decisão do autor,
+fonte ou título de uma tarefa), rastreado no git (`git log -S`) e no
+`bd`: em 2026-10-19, "conversor de câmbio" estava no ADR 0002 e no
+glossário, mas nascera do título que um agente deu a uma tarefa, e o
+autor escolheu outro nome.
 
 ## Onde cada coisa vive
 
