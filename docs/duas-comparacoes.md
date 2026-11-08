@@ -2,9 +2,10 @@
 
 Fontes. Diz o que separa a comparação de duas notações com o mesmo
 comportamento da comparação de uma mesma mudança feita em cada notação, com
-código, saídas do `git diff` e amostras de registro pelas DCs. Os trechos de
-outras fontes sobre a viscosidade e as rodadas estão em
-`docs/metodo-da-avaliacao.md`, seção "Rodadas e crescimento do código".
+código, saídas do `git diff` e amostras de registro pelas DCs, e como cada
+comparação se mostra no texto. Os trechos de outras fontes sobre a
+viscosidade e as rodadas estão em `docs/metodo-da-avaliacao.md`, seção
+"Rodadas e crescimento do código".
 
 **Conclusão.** Em 2026-11-06, o delineamento compara as implementações de
 duas formas, que respondem a perguntas diferentes, e o que as separa é o que
@@ -85,6 +86,57 @@ mediana dessas distâncias em cada uma. Nos nomes desta nota, ela fica do lado
 da mesma mudança, apesar da palavra (leitura nossa). Eles a tratam como
 aproximação e deixam para trabalho futuro a relação com o esforço cognitivo
 (PDF p. 9).
+
+## Como cada comparação se mostra no texto
+
+A forma segue o que cada comparação fixa (decisão do autor em
+2026-11-08):
+
+- a **comparação com a mesma mudança** mostra cada lado pela saída do
+  `git diff`, com o `+`, o `−` e as cores: o antes e o depois são o mesmo
+  código, na mesma notação, e as saídas das notações se comparam entre si;
+- a **comparação com o mesmo comportamento** põe as duas listagens lado a
+  lado, sem `+`, `−` nem cores: o que se lê é cada notação, e não a edição
+  que leva de uma à outra, e os sinais poriam a leitura na edição. Vale
+  também para o passo da terceira rodada, embora o destino saia da
+  refatoração da origem. Os blocos ficam um em frente ao outro, pelas
+  responsabilidades do contrato (ADR 0048), como o estado, o derivado,
+  quem recebe o evento e altera o estado, e o caminho do estado à tela.
+
+No grafo de uma interface, cada nó é uma implementação, nomeada pela
+coluna e pelo conjunto de mudanças que ela tem (decisão do autor em
+2026-11-08), e a regra se lê nas arestas: a mudança, em linha cheia, vai
+pela saída do `git diff`; a refatoração, tracejada, e todo par de
+colunas, lado a lado. O grafo da Busca abaixo segue o ADR 0050 e mostra
+só uma das colunas novas; a espera, em coral, é a mesma mudança em três
+lugares:
+
+```mermaid
+flowchart TB
+  subgraph react["React"]
+    R0["{ }<br>1.ª rodada"] -->|combobox| R1["{combobox}<br>2.ª rodada"]
+    R1 -->|espera| R2["{combobox, espera}<br>2.ª rodada"]
+    R0 -->|espera| A["{espera}<br>sobre a 1.ª rodada"]
+  end
+  subgraph reducer["React com useReducer"]
+    U2["{combobox, espera}<br>refatoração"] -->|espera tirada| U1["{combobox}<br>não se lê"]
+    U1 -->|espera| U3["{combobox, espera}<br>na notação nova"]
+  end
+  R2 -.-> U2
+  classDef cinza fill:#F1EFE8,stroke:#5F5E5A,color:#2C2C2A
+  classDef teal fill:#E1F5EE,stroke:#0F6E56,color:#085041
+  classDef coral fill:#FAECE7,stroke:#993C1D,color:#712B13
+  class R0,R1,R2,U2,U1 cinza
+  class A teal
+  class U3 coral
+  linkStyle 1,2,4 stroke:#D85A30,stroke-width:2px
+```
+
+O exemplo do Contador, na seção seguinte, e a ilustração do passo da
+terceira rodada, adiante, usam a saída do `git diff` para contar as
+linhas; no texto, os dois pares vão lado a lado. A largura, a fonte, a
+quebra das linhas e a numeração das listagens lado a lado ficam na tarefa
+"Experimentar a forma das listagens lado a lado no PDF" (tcc-k0jn).
 
 ## Com o mesmo comportamento: o Contador com e sem *signals*
 
