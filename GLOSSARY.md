@@ -461,7 +461,8 @@ _Avoid_: *toolkit* como sinônimo de biblioteca; kit de ferramentas
 **Implementação**:
 Uma interface numa tecnologia: na primeira e na segunda rodada, as sete
 interfaces em cada tecnologia do núcleo; na terceira, a Busca, o Login e
-o Placar ao Vivo refatorados para outro modo de orquestração (ADR 0029).
+o Placar ao Vivo refatorados para outra célula do modelo de programação
+(ADRs 0013 e 0029).
 _Avoid_: versão (é o nó do grafo, com um conjunto de mudanças), exemplo;
 solução (pede "problema" para a interface)
 
