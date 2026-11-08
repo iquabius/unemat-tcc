@@ -86,16 +86,16 @@ Entrada: a interface e a rodada. Saída: `plano.md` (modelo em
 1. `bd ready` e a tarefa do bd da rodada; o sha do ramo principal que se lê.
 2. **Implementações.** As do núcleo (ADR 0013), em
    `interfaces-graficas/<interface>/nucleo/`: na primeira e na
-   segunda rodada, o Web Component e o React, em todas as interfaces; na
-   terceira, na Busca, no Login e no Placar ao Vivo, as quatro
-   implementações novas dos cinco passos, o Web Component com RxJS, o
-   React com `useReducer`, o React com RxJS e o React com derivados no
-   RxJS (ADR 0029). O entorno do núcleo (o Lit, o Solid, o Web
-   Component com Effection e o Cycle.js, em `entorno/`) se lê só depois
-   da análise, cada tecnologia contra a
-   implementação de que parte (ADR 0042), e o que está em `fora/` não se
-   lê. Para cada uma, os arquivos da notação e os que ficam fora
-   (domínio, estilo, testes, configuração), pelo
+   segunda rodada, o Web Component, o Lit, o React e o Solid, em todas as
+   interfaces; na terceira, na Busca, no Login e no Placar ao Vivo, as
+   seis implementações novas dos seis passos, o Web Component com Effect,
+   o React com `useReducer`, o React com RxJS, o Solid com mensagem, o
+   Solid com RxJS e o React com derivados no RxJS (ADR 0029). O código
+   do Lit e do Solid ainda está em `entorno/` até a tcc-tlzt. O entorno
+   do núcleo (o Cycle.js, em `entorno/`) se lê só depois da análise,
+   contra o React com derivados no RxJS, de que parte (ADR 0042), e o
+   que está em `fora/` não se lê. Para cada uma, os arquivos da notação e
+   os que ficam fora (domínio, estilo, testes, configuração), pelo
    `references/tecnologias.md`.
 3. **Atividade** (Blackwell e Green 2003, tabela 5.1, p. 113), que diz
    como ler cada DC, e nunca quais ler: as 14 DCs se percorrem em toda
@@ -108,12 +108,23 @@ Entrada: a interface e a rodada. Saída: `plano.md` (modelo em
      (especificação em
      `interfaces-graficas/openspec/specs/<interface>/spec.md`) e entende
      como as partes se ligam.
-   - Segunda e terceira rodadas: modificação. Na segunda, o objeto é a
-     saída do `git diff` de cada mudança, um commit por mudança, na mesma
-     ordem nas duas tecnologias; na terceira, a de cada passo, da pasta de que ele
-     parte à dele, que refatora o código da segunda rodada da Busca, do
-     Login e do Placar ao Vivo pelo eixo da orquestração, sem mudar o
-     comportamento (ADR 0029).
+   - Segunda e terceira rodadas: modificação. Cada versão é uma pasta, e
+     a saída de cada comparação vem do `git diff --no-index` entre duas
+     pastas, gravada num `.diff` (ADR 0050). Na segunda, o objeto é a
+     saída de cada mudança, uma versão por mudança, na ordem da lista do
+     ADR 0029, feita primeiro no Web Component e no React, depois no
+     Solid e por último no Lit; na terceira, a de cada passo, da pasta de
+     que ele parte à dele, que refatora o código da segunda rodada da
+     Busca, do Login e do Placar ao Vivo, na versão anterior à última
+     mudança, sem mudar o comportamento (ADR 0029).
+   - Viscosidade, na segunda e na terceira rodada: a última mudança da
+     Busca, do Login e do Placar ao Vivo se compara em dois tamanhos, a
+     feita sobre o código da primeira rodada contra a feita sobre o da
+     segunda, e em duas notações, a feita na coluna nova de cada passo
+     contra a feita na coluna de origem. Cada uma leva dois rótulos, a
+     viscosidade de repetição, lida na saída do `git diff`, e a de efeito
+     dominó, lida no registro das edições na ordem em que se fizeram
+     (ADR 0050).
 4. **Perguntas de leitura**, uma por exigência de coordenação da interface:
    onde a notação escreve o evento que muda o estado, o derivado, a tela,
    a assincronia e a limpeza ao sair da tela. Na segunda rodada, uma por mudança: que
@@ -121,19 +132,24 @@ Entrada: a interface e a rodada. Saída: `plano.md` (modelo em
 5. **Comparações da rodada**: as células do modelo de programação, a
    combinação de um modo da propagação e um da orquestração (ADR 0021),
    e os passos do núcleo, cada um com o modo que muda (ADR 0013). Na
-   primeira e na segunda rodada, o passo do Web Component ao React muda
-   a propagação, de manual a re-renderização, e também a montagem da
-   tela e o modelo de componente, que o texto declara: atribua a
-   diferença à propagação pelo sinal escrito (ADR 0021). Na terceira,
-   os cinco passos, entre eles o do Web Component com RxJS ao React com
-   RxJS, que fecha o quadrado: a diferença num eixo se lê nos dois lados
-   do quadrado, para ver se depende do modo no outro (ADR 0029).
+   primeira e na segunda rodada, três passos: o do Web Component ao Lit
+   muda a propagação, de manual a re-renderização, e também parte da
+   montagem da tela, que o texto declara; o do Lit ao React não muda
+   eixo, e é o controle: o que difere nele não se atribui ao modelo de
+   programação, e o contraste com ele diz a causa da diferença do passo
+   anterior; o do React ao Solid muda a propagação, de re-renderização a
+   granular. Atribua cada diferença pelo sinal escrito (ADR 0021). Na
+   terceira, os seis passos e as duas leituras sem código novo, o React
+   com `useReducer` contra o Solid com mensagem e o React com RxJS contra
+   o Solid com RxJS, oito leituras por interface. O React, o Solid e os
+   dois com RxJS formam o quadrado: a diferença num eixo se lê nos dois
+   lados do quadrado, para ver se depende do modo no outro (ADRs 0013 e
+   0029).
 6. **Apoio medido**: linhas por implementação, com o script do ADR 0017
    (tcc-hlh7) quando existir, senão `git diff --stat`/`wc -l` marcados
-   como provisórios; na segunda, o `git diff --stat` de cada commit da
-   mudança, e na terceira, o `git diff --no-index --stat` entre o `src/`
-   da pasta de que o passo parte e o da dele, que deixa de fora o
-   `dist/` do *build*, fora do git, e a configuração.
+   como provisórios; na segunda e na terceira, o `git diff --no-index
+   --stat` entre o `src/` das duas pastas da comparação, que deixa de
+   fora o `dist/` do *build*, fora do git, e a configuração.
 
 Mostre o plano ao autor antes do guia; ele pode tirar ou acrescentar
 pergunta.

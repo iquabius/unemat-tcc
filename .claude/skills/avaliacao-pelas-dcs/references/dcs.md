@@ -75,7 +75,9 @@ tabela se lê com a mesma ficha, sem o peso publicado.
   prematuro "harmful", visibilidade "important" e notação secundária "v.
   useful"; as outras oito DCs não têm linha. O objeto é a saída do
   `git diff` de cada mudança, com a viscosidade de repetição e de efeito
-  dominó (Blackwell e Green 2003, p. 115) e o teste de Green e Petre (1996, p. 162).
+  dominó (Blackwell e Green 2003, p. 115), a segunda lida no registro
+  das edições na ordem em que se fizeram (ADR 0050), e o teste de Green
+  e Petre (1996, p. 162).
 
 ## 1. Nível de abstração
 
@@ -219,8 +221,10 @@ tabela se lê com a mesma ficha, sem o peso publicado.
   p. 115).
 - Sinal: na primeira rodada, só a pergunta presa ao trecho (quantos lugares mudariam
   se...); na segunda e na terceira, os trechos que cada mudança toca, separados em
-  repetição (o mesmo trecho em vários lugares) e efeito dominó (o que
-  muda para manter a consistência), com a regra da menor edição.
+  repetição (o mesmo trecho em vários lugares), na saída do `git diff`,
+  e efeito dominó (o que muda para manter a consistência), no registro
+  das edições, com a saída que conta, a menor que se achou no uso
+  recomendado (ADR 0050).
 - Parte: separe as três; a reindentação do JSX conta à parte (seção
   "*Benchmark* de notação e requisitos da segunda rodada" de
   `docs/metodo-da-avaliacao.md`).

@@ -33,11 +33,12 @@ Commit lido: <sha> (<data>). Atividade: <busca e compreensão | modificação>
 
 ## Comparações
 - Células (ADR 0021): <tecnologia> (<orquestração> × <propagação>), ...
-- Passos do núcleo (ADR 0013): <WC → React | WC → WC com RxJS | React →
-  React com useReducer | React com useReducer → React com RxJS | WC com
-  RxJS → React com RxJS | React com RxJS → React com derivados no RxJS>,
-  com o modo que cada passo muda nesta interface e o que ele muda além
-  dele.
+- Passos do núcleo (ADR 0013): na primeira e na segunda rodada, <WC →
+  Lit | Lit → React | React → Solid>; na terceira (ADR 0029), <WC → WC
+  com Effect | React → React com useReducer | React com useReducer →
+  React com RxJS | Solid → Solid com mensagem | Solid com mensagem →
+  Solid com RxJS | React com RxJS → React com derivados no RxJS>, com o
+  modo que cada passo muda nesta interface e o que ele muda além dele.
 ```
 
 ## guia.md

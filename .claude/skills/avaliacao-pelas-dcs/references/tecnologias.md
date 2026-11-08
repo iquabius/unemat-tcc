@@ -21,14 +21,15 @@ da página", no Login do React) são notação secundária escrita por quem
 implementou, não pela tecnologia. Servem ao leitor para se orientar e
 não entram como sinal de nenhuma DC.
 
-O núcleo do ADR 0013 são o Web Component e o React, na primeira e na
-segunda rodada, e, na terceira, as quatro implementações que os cinco
-passos da Busca, do Login e do Placar ao Vivo trazem a partir deles
-(ADR 0029), em `nucleo/`. O entorno do núcleo (ADR 0042), em
-`entorno/`, se lê depois da análise. O título de cada seção diz a
-célula, a orquestração × a propagação (ADR 0021), menos o do Cycle.js,
-que se lê sem controle. A forma de cada implementação está no
-`interfaces-graficas/AGENTS.md`.
+O núcleo do ADR 0013 são o Web Component, o Lit, o React e o Solid, na
+primeira e na segunda rodada, e, na terceira, as seis implementações
+que os seis passos da Busca, do Login e do Placar ao Vivo trazem a
+partir deles (ADR 0029), em `nucleo/`; o código do Lit e do Solid ainda
+está em `entorno/` até a tcc-tlzt. O entorno do núcleo, o Cycle.js (ADR
+0042), em `entorno/`, se lê depois da análise. O título de cada seção
+diz a célula, a orquestração × a propagação (ADR 0021), menos o do
+Cycle.js, que se lê sem controle. A forma de cada implementação e o
+nome da pasta estão no `interfaces-graficas/AGENTS.md`.
 
 ## Web Component (atribuição × manual)
 
@@ -48,9 +49,19 @@ que se lê sem controle. A forma de cada implementação está no
 - Montagem: o esqueleto em *template literal* marcado `/* HTML */`,
   atribuído ao `innerHTML` uma vez; as partes repetidas e os filhos com
   `createElement` e `append` (`interfaces-graficas/AGENTS.md`). O passo
-  ao React muda também a montagem, ao JSX, e o modelo de componente, à
-  função (ADR 0013).
+  ao Lit muda também parte da montagem (ADR 0013).
 - Documentação: developer.mozilla.org, "Using custom elements".
+
+## Lit (atribuição × re-renderização)
+
+A partir do Web Component: a mesma classe e a mesma orquestração; o
+`@state()` e o `render()` com o *template* do `html` no lugar das
+escritas na tela, e o dado trocado por uma cópia; até a tcc-f50c, o
+Desenhador de Círculos e a Planilha ainda alteram no lugar, seguido de
+`requestUpdate()`, e o guia lê o código como ele está. O passo do Lit ao
+React é o controle, na mesma célula, e muda a montagem, do *template* ao
+JSX, e o modelo de componente, da classe à função (ADR 0013).
+Documentação: lit.dev.
 
 ## React (atribuição × re-renderização)
 
@@ -66,56 +77,51 @@ que se lê sem controle. A forma de cada implementação está no
 - Documentação: react.dev (pt-br.react.dev para os termos em
   português).
 
-## Terceira rodada: as quatro implementações novas
+## Solid (atribuição × granular)
 
-As implementações ainda não têm código (2026-10-31): cada ponto vem do
-ADR 0029 e fica "a conferir" no código da interface antes do guia.
+A partir do React: o componente executa uma vez; o estado em
+`createSignal`, lido chamando (`contador()`); o derivado numa função que
+lê o *signal* ou num `createMemo`, porque uma constante (`const dobro =
+contador() * 2`) nunca atualiza (ADR 0021); as expressões do JSX que
+leem *signals* se atualizam sozinhas, e as *props* não se
+desestruturam, para não perder a leitura; a limpeza no `onCleanup`; o
+JSX num dialeto um pouco diferente (`class`, `<Show>`, `<For>`). O
+código veio da cadeia de pares (até 2026-10-30), e a orquestração da
+Busca (`createResource`) difere da do React. Documentação:
+docs.solidjs.com.
 
-- **Web Component com RxJS** (`web-component-rxjs/`, acumulação ×
-  manual): os eventos viram fluxos do RxJS, e o estado se define sobre
-  eles com `scan`, sem *setter*; os derivados e a tela continuam
-  escritos à mão no *listener* do `subscribe`, com a montagem do Web
-  Component. Documentação: rxjs.dev.
-- **React com `useReducer`** (`react-reducer/`, mensagem ×
-  re-renderização): o tratador despacha uma ação, e um *reducer* puro
-  devolve o estado novo, pela receita de react.dev, "Extracting State
-  Logic into a Reducer".
-- **React com RxJS** (`react-rxjs/`, acumulação × re-renderização): o
-  mesmo *reducer* no `scan` de um fluxo de ações; o estado chega ao
-  componente pelo `useSyncExternalStore`, a ponte escrita no código, e
-  os derivados ficam no corpo do componente, como no React.
-- **React com derivados no RxJS** (`react-rxjs-derivados/`, acumulação ×
-  combinadores): os derivados saem do corpo do componente para os
-  operadores do RxJS, que nomeiam as fontes; o declarativo nos dois
-  eixos.
+## Terceira rodada: as seis implementações novas
+
+As implementações ainda não têm código (2026-11-08): cada ponto vem dos
+ADRs 0013 e 0029 e fica "a conferir" no código da interface antes do
+guia.
+
+- **Web Component com Effect** (sequencial × manual), a partir do Web
+  Component: o código espera o próximo evento e segue em ordem, com a
+  espera escrita como `yield*`; a montagem e a propagação ficam as do
+  Web Component. A ponte pelo `Stream.fromEventListener` e a limpeza ao
+  sair da tela estão por conferir num protótipo (ADR 0029).
+  Documentação: effect.website.
+- **React com `useReducer`** (mensagem × re-renderização): o tratador
+  despacha uma ação, e um *reducer* puro devolve o estado novo, pela
+  receita de react.dev, "Extracting State Logic into a Reducer".
+- **React com RxJS** (acumulação × re-renderização): o mesmo *reducer*
+  no `scan` de um fluxo de ações; o estado chega ao componente pelo
+  `useSyncExternalStore`, a ponte escrita no código, e os derivados
+  ficam no corpo do componente, como no React. Documentação: rxjs.dev.
+- **Solid com mensagem** (mensagem × granular): o *reducer* escrito
+  sobre um sinal, porque o `solid-js` não tem primitiva como o
+  `useReducer` (ADR 0013).
+- **Solid com RxJS** (acumulação × granular): o mesmo *reducer* no
+  `scan`, com a ponte pelo `from` que vem no `solid-js` (ADR 0029).
+- **React com derivados no RxJS** (acumulação × combinadores): os
+  derivados saem do corpo do componente para os operadores do RxJS, que
+  nomeiam as fontes; o declarativo nos dois eixos.
 
 ## Entorno do núcleo
 
-Lido depois da análise, cada tecnologia contra a implementação de que
-parte (ADR 0042).
+Lido depois da análise, contra a implementação de que parte (ADR 0042).
 
-- **Lit** (`entorno/lit/`, atribuição × re-renderização), a partir do
-  Web Component: a mesma classe e a mesma orquestração; o `@state()` e o
-  `render()` com o *template* do `html` no lugar das escritas na tela,
-  e o dado trocado por uma cópia; até a tcc-f50c, o Desenhador de
-  Círculos e a Planilha ainda alteram no lugar, seguido de
-  `requestUpdate()`, e o guia lê o código como ele está. Documentação: lit.dev.
-- **Solid** (`entorno/solid/`, atribuição × granular), a partir do
-  React: o componente executa uma vez; o estado em `createSignal`, lido
-  chamando (`contador()`); o derivado numa função que lê o *signal* ou
-  num `createMemo`, porque uma constante (`const dobro = contador() *
-  2`) nunca atualiza (ADR 0021); as expressões do JSX que leem
-  *signals* se atualizam sozinhas, e as *props* não se desestruturam,
-  para não perder a leitura; a limpeza no `onCleanup`; o JSX num
-  dialeto um pouco diferente (`class`, `<Show>`, `<For>`). O código
-  veio da cadeia de pares (até 2026-10-30), e a orquestração da Busca
-  (`createResource`) difere da do React. Documentação: docs.solidjs.com.
-- **Web Component com Effection** (`entorno/web-component-effection/`,
-  sequencial × manual), a partir do Web Component da segunda rodada: o
-  código espera o próximo evento e segue em ordem, com a espera escrita
-  como `yield*`; a montagem e a propagação são as do Web Component. Sem
-  código ainda (2026-10-31): "a conferir". Documentação: a do
-  Effection 4.
 - **Cycle.js** (`entorno/cycle/`), a partir do React com derivados no
   RxJS: a `main` recebe as fontes e devolve fluxos para os *drivers*,
   que fazem os efeitos e a tela (`@cycle/dom`), com o `xstream` no lugar
