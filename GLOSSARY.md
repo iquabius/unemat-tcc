@@ -286,8 +286,8 @@ O texto com que uma sessão abre outra ou chama um subagente: o que
 fazer, onde, o que já se sabe e o que a sessão aberta commita e quando
 (`AGENTS.md`, seção "Commits"; decisão do autor em 2026-11-08).
 _Avoid_: brief e briefing (estrangeirismos; "brief" até 2026-11-08);
-instruções (o nome nas skills desde 2026-11-02, que aqui esbarra em
-"instruções para agentes", o `AGENTS.md`)
+instruções (o nome nas skills de 2026-11-02 a 2026-11-08, que esbarra
+em "instruções para agentes", o `AGENTS.md`)
 
 **Estado**:
 O que o programa guarda sobre os eventos anteriores e consulta, junto com

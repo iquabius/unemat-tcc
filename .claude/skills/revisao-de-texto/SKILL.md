@@ -518,7 +518,7 @@ Por que existe: a porta aberta confere a fonte só das frases do `git diff`
 seções e salto causal passam enquanto ninguém mexer na frase. Antes do
 marco de uma fase (ADR 0024; `docs/processo/versoes.md`), cada capítulo que a
 fase mudou é lido inteiro por um crítico hostil de fatos e de lógica. O
-método, os vereditos, a escada de fontes, a instrução dos subagentes e o
+método, os vereditos, a escada de fontes, o pedido aos subagentes e o
 formato do relatório estão em `cartuchos-de-fatos/capitulo-academico.md`
 da skill `escrita-academica`, o cartucho do capítulo, que a
 `checagem-de-fatos` carrega; leia-o antes.
@@ -536,8 +536,8 @@ da skill `escrita-academica`, o cartucho do capítulo, que a
    implementações), `interfaces-graficas/` e `GLOSSARY.md`. A cadeia do
    mapa é a da passada de corte, passo 3. As contradições se procuram
    também nos outros capítulos e contra os termos do `GLOSSARY.md`.
-3. **Passada 1.** Um subagente por lote, todos na mesma mensagem, com a
-   instrução da referência e os caminhos absolutos dos PDFs em
+3. **Passada 1.** Um subagente por lote, todos na mesma mensagem, com o
+   pedido do cartucho e os caminhos absolutos dos PDFs em
    `acervo/` do checkout principal. Enquanto rodam, a auditoria
    lógica. O relatório vai para o arquivo do passo 2, e o resumo, para a
    conversa.

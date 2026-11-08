@@ -262,7 +262,12 @@ não juntado é provisório, e a história dele se condensa antes do merge
    instrução ou documentação de ferramenta (`AGENTS.md`, `readme.org`)
    dispensa a revisão, mas não o ramo. ADR, nota de `docs/` e tarefa
    seguem o trabalho que as gera: com o texto, no ramo principal; com o código,
-   no ramo. Em todo ramo, com código ou sem, as mensagens de `git log
+   no ramo. O lote de ADRs e notas, vários commits de documentação
+   seguidos que não acompanham o texto (vários ADRs alinhados a uma
+   decisão, por exemplo), vai num ramo numa worktree, como um ramo só de
+   instrução, e cada pedaço chega ao ramo principal por fast-forward
+   assim que a checagem de fatos abaixo dá pronto, para o ramo principal
+   andar logo (decisão de 2026-11-08). Em todo ramo, com código ou sem, as mensagens de `git log
    $(git merge-base main HEAD)..HEAD` passam pela checagem de fatos da
    skill `checagem-de-fatos` (cartucho
    `cartuchos-de-fatos/mensagem-de-commit.md` da `mensagem-de-commit`): na
