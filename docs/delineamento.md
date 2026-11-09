@@ -49,7 +49,7 @@ que se confunde com o desenho da tela (`GLOSSARY.md`, Delineamento).
 | Versões | fixadas no `package-lock.json`; o `solid-js` na 1.9 | `texto/comparacao.org`, nota `versoes`; ADR 0013 | controlado |
 | DCs | as 14, percorridas em cada interface e em cada rodada | ADR 0017 | controlado desde 2026-10-11 |
 | Mudança da segunda rodada | a mesma funcionalidade ou o mesmo requisito de combinação de eventos, um por versão, primeiro no Web Component e no React, depois no Solid e por último no Lit; latências, tentativas, prazos e intervalos fixos no domínio | ADR 0029 | a fazer; 13 mudanças, 64 versões |
-| Interfaces por tecnologia | o Web Component, o Lit, o React e o Solid implementam as sete interfaces; a terceira rodada, a Busca, o Login e o Placar ao Vivo; o prazo só corta pela ordem fixada antes | ADRs 0013 e 0029 | 28 implementações na primeira rodada, com o código do Lit e do Solid ainda em `entorno/` (situação de 2026-11-06) |
+| Interfaces por tecnologia | o Web Component, o Lit, o React e o Solid implementam as sete interfaces; a terceira rodada, a Busca, o Login e o Placar ao Vivo; o prazo só corta pela ordem fixada antes | ADRs 0013 e 0029 | 28 implementações na primeira rodada, em `nucleo/` |
 
 ## O que um passo isola
 

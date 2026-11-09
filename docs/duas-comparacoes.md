@@ -219,7 +219,7 @@ B, e não o que custa mudar B (leitura nossa).
 Um par real, fora das 13 mudanças. O commit 1cb5200e, de 2026-10-17, faz o mesmo
 em duas implementações da Busca: a função `buscar()` passa a receber o termo já
 sem os espaços das pontas. O Solid está hoje em
-`interfaces-graficas/busca-com-sugestoes/entorno/solid/src/main.tsx:43` e `:86`,
+`interfaces-graficas/busca-com-sugestoes/nucleo/solid/src/main.tsx:43` e `:86`,
 e o Angular com *signals* saiu do repositório no commit 836c6115.
 
 Os objetivos, à maneira de Roast e Siddiqi (1996, p. 4):

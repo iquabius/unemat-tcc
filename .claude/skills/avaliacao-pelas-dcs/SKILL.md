@@ -95,8 +95,7 @@ Entrada: a interface e a rodada. Saída: `plano.md` (modelo em
    interfaces; na terceira, na Busca, no Login e no Placar ao Vivo, as
    seis implementações novas dos seis passos, o Web Component com Effect,
    o React com `useReducer`, o React com RxJS, o Solid com mensagem, o
-   Solid com RxJS e o React com derivados no RxJS (ADR 0029). O código
-   do Lit e do Solid ainda está em `entorno/` até a tcc-tlzt. O entorno
+   Solid com RxJS e o React com derivados no RxJS (ADR 0029). O entorno
    do núcleo (o Cycle.js, em `entorno/`) se lê só depois da análise,
    contra o React com derivados no RxJS, de que parte (ADR 0042), e o
    que está em `fora/` não se lê. Para cada uma, os arquivos da notação e

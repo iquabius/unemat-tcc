@@ -24,10 +24,9 @@ não entram como sinal de nenhuma DC.
 O núcleo do ADR 0013 são o Web Component, o Lit, o React e o Solid, na
 primeira e na segunda rodada, e, na terceira, as seis implementações
 que os seis passos da Busca, do Login e do Placar ao Vivo trazem a
-partir deles (ADR 0029), em `nucleo/`; o código do Lit e do Solid ainda
-está em `entorno/` até a tcc-tlzt. O entorno do núcleo, o Cycle.js (ADR
-0042), em `entorno/`, se lê depois da análise. O título de cada seção
-diz a célula, a orquestração × a propagação (ADR 0021), menos o do
+partir deles (ADR 0029), em `nucleo/`. O entorno do núcleo, o
+Cycle.js (ADR 0042), em `entorno/`, se lê depois da análise. O título
+de cada seção diz a célula, a orquestração × a propagação (ADR 0021), menos o do
 Cycle.js, que se lê sem controle. A forma de cada implementação e o
 nome da pasta estão no `interfaces-graficas/AGENTS.md`.
 

@@ -17,11 +17,9 @@ e o Solid nas sete interfaces e as seis da terceira rodada na Busca, no
 Login e no Placar ao Vivo (ADR 0029); `entorno/`, a do entorno do
 núcleo, o Cycle.js (ADR 0042); e `fora/`, o Web Component com
 *signals*, que saiu da análise e do entorno com o código mantido no
-repositório (ADR 0042; a pasta, decisão do autor em 2026-10-31). O
-código do Lit e do Solid ainda está em `entorno/lit/` e
-`entorno/solid/` até a tcc-tlzt, que o leva a `nucleo/`. Os três grupos
-passam pelo mesmo teste e pelas mesmas cenas, e os comandos daqui
-percorrem os três: `reserva-de-passagem/nucleo/react/`,
+repositório (ADR 0042; a pasta, decisão do autor em 2026-10-31). Os
+três grupos passam pelo mesmo teste e pelas mesmas cenas, e os
+comandos daqui percorrem os três: `reserva-de-passagem/nucleo/react/`,
 `reserva-de-passagem/fora/web-component-signals/`. O nome da tecnologia
 não se repete entre os grupos, porque as capturas de uma interface
 ficam numa pasta só, `capturas/<tecnologia>-<cena>.png`, e o
@@ -427,8 +425,7 @@ No entorno do núcleo, em `entorno/`, a tecnologia parte de uma
 implementação do núcleo num passo só, numa pasta própria, e o passo que
 muda mais de uma coisa se declara (ADR 0042). O Lit e o Solid são do
 núcleo e seguem na segunda rodada até onde o corte do ADR 0029 deixar
-(ADR 0013); o código deles, ainda em `entorno/`, muda de pasta na
-tcc-tlzt (primeira seção). O Web
+(ADR 0013), em `nucleo/`. O Web
 Component com *signals*, de `fora/`, para na primeira rodada (ADR
 0042): o commit do primeiro *delta spec* da segunda rodada faz o
 `implementacoes-web.mts` percorrê-lo só quando o filtro o nomeia, e
