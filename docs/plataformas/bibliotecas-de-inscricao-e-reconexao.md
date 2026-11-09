@@ -159,8 +159,8 @@ Downloads das tecnologias na mesma janela, para a escala: `react`
 ## Medida de 2026-10-25: eixos a mais e janelas
 
 Medida de 2026-10-25 pelo método de `medida-das-bibliotecas.md` (os
-eixos, as janelas, o filtro e as variantes de regra estão lá; os dados
-brutos, em `tmp/pesquisas/2026-10-25-medida-das-bibliotecas/`). As
+eixos, as janelas, o filtro e as variantes de regra estão lá; os
+scripts e as tabelas, em `scripts-da-medida/`). As
 candidatas são só as de WebSocket, porque a vertente do ecossistema
 troca o SSE pelo WebSocket (ADR 0031): no React, as nove da seção
 "Candidatas medidas" que não são de EventSource; no Solid, o

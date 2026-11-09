@@ -138,6 +138,9 @@ Em `docs/plataformas/`, as tecnologias, com a data de cada observação:
   downloads, a janela de cada eixo, o filtro de depreciação e manutenção
   e as variantes de regra, com a sensibilidade da escolha por interface e
   tecnologia e as medidas das vertentes sem nota própria;
+- `scripts-da-medida/` (Referência): o código que mediu o uso das
+  candidatas, com o registro das consultas e as tabelas de onde as notas
+  copiaram os números;
 - `websocket-e-sse.md` (Referência): o WebSocket e os Server-Sent Events
   pelas fontes primárias, característica por característica, e o que
   cada um atende de nascença nas exigências do Placar ao Vivo; a

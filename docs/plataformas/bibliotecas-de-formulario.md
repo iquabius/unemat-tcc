@@ -114,8 +114,8 @@ Downloads das tecnologias na mesma janela, para a escala: `react`
 
 Medida de 2026-10-25, sobre as mesmas candidatas da seção "Candidatas
 medidas", pelo método de `medida-das-bibliotecas.md` (os eixos, as
-janelas, o filtro e as variantes de regra estão lá; os dados brutos, em
-`tmp/pesquisas/2026-10-25-medida-das-bibliotecas/`). Três janelas de
+janelas, o filtro e as variantes de regra estão lá; os scripts e as
+tabelas, em `scripts-da-medida/`). Três janelas de
 downloads: a nova, 2026-09-25 a 2026-10-24, que a API do npm zera em 9
 dos 30 dias; a do ADR, 2026-09-12 a 2026-10-11 (2 dias zerados); e a
 limpa, 2026-07-27 a 2026-08-25 (1 dia zerado). A mediana é das quatro

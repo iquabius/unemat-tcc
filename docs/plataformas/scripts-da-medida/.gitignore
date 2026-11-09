@@ -1,0 +1,4 @@
+dados/
+__pycache__/
+.venv-trends/
+log-*.txt

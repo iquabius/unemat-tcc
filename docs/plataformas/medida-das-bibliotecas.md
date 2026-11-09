@@ -14,8 +14,8 @@ vertentes e a biblioteca do ecossistema foram aos trabalhos futuros
 (ADR 0029), e o ADR 0031 saiu (`docs/processo/historico-dos-adrs.md`):
 a nota fica como a medida que a conclusão cita. Cada afirmação sobre ferramenta, versão ou
 contagem leva a data em que foi observada; tudo o que não diz outra data
-foi medido em 2026-10-25, com os dados brutos em
-`tmp/pesquisas/2026-10-25-medida-das-bibliotecas/` (fora do git).
+foi medido em 2026-10-25, com os scripts, o registro das consultas e
+as tabelas em `scripts-da-medida/` e os dados brutos fora do git.
 
 **Conclusão (2026-10-25).** A regra do ADR 0031, a maioria dos downloads
 das candidatas, escolhe o mesmo que escolheu em 2026-10 em três dos
@@ -333,7 +333,7 @@ downloads são da janela nova, salvo onde a coluna diz outra; a última
 coluna aplica o filtro de manutenção (a depreciada ou arquivada sai e a
 sem versão há 24 meses sai) antes da maioria dos downloads. As tabelas
 inteiras, com as três rodadas de filtro em cada variante, estão em
-`tmp/pesquisas/2026-10-25-medida-das-bibliotecas/tabelas.md`. A escolha
+`scripts-da-medida/tabelas.md`. A escolha
 muda de uma coluna para outra onde a linha tem dois nomes.
 
 Vertente do ecossistema:
@@ -493,8 +493,8 @@ mozilla.github.io/standards-positions (`merged-data.json`) e as issues
 945 e 76, WebKit/standards-positions (`summary.json`) e a issue 292,
 `@mdn/browser-compat-data` 8.1.7 (2026-10-22), 2026-10-25; Kiss (2014,
 p. 41 e 44), em `acervo/kiss2014-oo-fp-gui.pdf`; ADRs 0029, 0031 e 0038; a tarefa
-tcc-l7qe. Os dados brutos, a lista de consultas (`consultas.tsv`) e os
-scripts estão em `tmp/pesquisas/2026-10-25-medida-das-bibliotecas/`.
+tcc-l7qe. A lista de consultas (`consultas.tsv`), as tabelas e os
+scripts estão em `scripts-da-medida/`; os dados brutos, fora do git.
 
 ## Histórico
 
