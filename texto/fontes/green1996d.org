@@ -50,3 +50,36 @@
   stages. First one author (TG) constructed a modification” (p. 162)
 - Lido em: o mesmo PDF, p. 32 (p. 162).
 - Conferido: 2026-10-13; de novo em 2026-11-08.
+* [[file:../comparacao.org::Das três atividades, só a modificação][comparacao: Das três atividades, só a modificação]], p. 136 (critério)
+- Frase: “A compreensão depende de a estrutura da notação combinar com a
+  pergunta que se faz ao código (Green; Petre, 1996, p. 136).”
+- Trecho: “the understandability of a programming language depends on the
+  match between the way it is structured and the type of question to be
+  answered” (p. 136)
+- Lido em: =acervo/green1996d-cds-vpl.pdf=, p. 6 do PDF (p. 136).
+- Observação: é a premissa do critério da primeira rodada, que é do
+  trabalho; a fonte não fala de DC nesta página.
+- Conferido: 2026-11-09.
+* [[file:../comparacao.org::Das três atividades, só a modificação][comparacao: Das três atividades, só a modificação]], p. 158 (expressividade de papel)
+- Frase: “A expressividade de papel mede quão fácil é dizer para que serve
+  cada parte (Green; Petre, 1996, p. 158).”
+- Trecho: “The dimension of role-expressiveness is intended to describe how
+  easy it is to answer the question ‘what is this bit for?’” (p. 158)
+- Lido em: o mesmo PDF, p. 28 (p. 158).
+- Conferido: 2026-11-09.
+* [[file:../comparacao.org::Das três atividades, só a modificação][comparacao: Das três atividades, só a modificação]], p. 155 e 162 (trilha)
+- Frase: “Seguir uma dependência custa mais quando a trilha é longa e
+  ramificada, e a trilha longa até um trecho piora a visibilidade (Green;
+  Petre, 1996, p. 155 e 162; Green; Blackwell, 1998, p. 17).”
+- Trecho: “to discover which method calls a given method, and thereby to
+  determine its preconditions, can require an extensive search” (p. 155);
+  “Long or intricate search trails make poor visibility. (Contrast with
+  hidden dependencies. Visibility measures the number of steps needed to
+  make a given item visible, hidden dependencies describes whether
+  relationships are manifest.)” (p. 162)
+- Lido em: o mesmo PDF, p. 25 (p. 155) e p. 32 (p. 162).
+- Observação: a p. 155 está na seção das dependências ocultas e dá o custo
+  da busca; o comprimento e as ramificações da trilha são do tutorial
+  (Green e Blackwell 1998, p. 17). Na p. 162, a trilha longa piora a
+  visibilidade, e as dependências ocultas dizem se a relação está à vista.
+- Conferido: 2026-11-09.

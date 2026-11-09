@@ -1,0 +1,32 @@
+#+title: green1998: Green e Blackwell (1998), Cognitive Dimensions of Information Artefacts: A Tutorial
+#+startup: overview
+
+* [[file:../comparacao.org::Das três atividades, só a modificação][comparacao: Das três atividades, só a modificação]], p. 42
+- Frase: “Das três atividades, só a modificação tem perfil publicado, numa
+  tabulação que os autores das DCs chamam de provisória e que cobre seis
+  das 14 DCs (Blackwell; Green, 2003, p. 118; Green; Blackwell, 1998,
+  p. 42).”
+- Trecho: “The columns give desirable profiles of dimensions for each of
+  the types of user activity” (p. 42); a fig. 19, “Table of user
+  activities”, tem as colunas transcription, incrementation, modification
+  e exploration, e as linhas viscosity, hidden dependencies, premature
+  commitment, abstraction barrier, abstraction hunger, secondary notation e
+  visibility / juxtaposability.
+- Lido em: =acervo/green1998-cds-tutorial.pdf=, p. 42.
+- Observação: sete linhas e seis DCs, porque a barreira e a fome de
+  abstração são o nível de abstração. As quatro atividades são as da fig. 2
+  (p. 7), e a coluna “exploration” é o projeto exploratório; a procura e a
+  compreensão não têm coluna. Tutorial sem revisão por pares, citado ao
+  lado de Blackwell e Green (2003, p. 118).
+- Conferido: 2026-11-09.
+* [[file:../comparacao.org::Das três atividades, só a modificação][comparacao: Das três atividades, só a modificação]], p. 17 (trilha)
+- Frase: “Seguir uma dependência custa mais quando a trilha é longa e
+  ramificada [...] (Green; Petre, 1996, p. 155 e 162; Green; Blackwell,
+  1998, p. 17).”
+- Trecho: “Search cost is a function of the length of the trail, the
+  amount of branching, and the effort required to follow each link.”
+  (p. 17)
+- Lido em: =acervo/green1998-cds-tutorial.pdf=, p. 17.
+- Observação: está na seção das dependências ocultas; citado ao lado de
+  Green e Petre (1996), que é revisado por pares.
+- Conferido: 2026-11-09.

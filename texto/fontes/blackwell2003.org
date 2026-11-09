@@ -202,3 +202,24 @@
 - Trecho: as dimensões descrevem propriedades e não são boas nem más em si; busca “good or bad”, p. 109.
 - Lido em: =acervo/blackwell2003-notational-systems.livro.pdf=, p. 7 do PDF.
 - Conferido: 2026-11-04.
+* [[file:../comparacao.org::Das três atividades, só a modificação][comparacao: Das três atividades, só a modificação]], p. 118
+- Frase: “Das três atividades, só a modificação tem perfil publicado, numa
+  tabulação que os autores das DCs chamam de provisória e que cobre seis
+  das 14 DCs (Blackwell; Green, 2003, p. 118; Green; Blackwell, 1998,
+  p. 42).”
+- Trecho: “A tentative tabulation of the support required for each generic
+  activity can be found in Green and Blackwell (1998).” (p. 118)
+- Lido em: =acervo/blackwell2003-notational-systems.livro.pdf=, p. 16 do
+  PDF (p. 118).
+- Observação: “provisória” traduz “tentative”; as seis DCs e a coluna da
+  modificação são do tutorial (green1998, p. 42).
+- Conferido: 2026-11-09.
+* [[file:../latex/glossario.tex::newglossaryentry{adequacao}][glossario: adequação à atividade]], p. 112
+- Frase: “Responde à pergunta das DCs, se as atividades pretendidas são
+  ‘adequately supported’ pela estrutura do artefato (Blackwell; Green,
+  2003, p. 112).”
+- Trecho: “Are the users' intended activities adequately supported by the
+  structure of the information artifact?” (p. 112)
+- Lido em: =acervo/blackwell2003-notational-systems.livro.pdf=, p. 10 do
+  PDF (p. 112).
+- Conferido: 2026-11-09.
