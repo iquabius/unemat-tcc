@@ -41,7 +41,8 @@ data e assunto, e o `bin/conferir-acervo.py` lista o que falta em
 
 O exemplar de uso exclusivo de outra instituição tem na tabela a linha
 com o `link` vazio e a observação que aponta para
-`acervo/procedencia-local.tsv`, com as mesmas colunas, fora do git, onde
+`acervo/procedencia-local.tsv`, com as mesmas colunas, fora do git do
+TCC (no repositório privado do acervo, ADR 0052), onde
 ficam o link e o titular da licença. A fonte aberta que sustenta o mesmo
 conteúdo tem linha própria e é a que o repositório aponta.
 
