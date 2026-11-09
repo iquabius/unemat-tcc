@@ -30,9 +30,9 @@ trabalhos relacionados.
 
   Nem todo evento vem do usuário: a chegada de um pacote da rede e o tique do
   relógio também são eventos, e cada evento faz rodar a parte do programa que
-  responde a ele [[cite:krishnamurthi2019][p. 8]].
+  responde a ele [[cite:krishnamurthi2019][p. 382]].
   O desafio do programador é escrever, no código, como o estado passa de um
-  evento a outro [[cite:krishnamurthi2019][p. 8]].
+  evento a outro [[cite:krishnamurthi2019][p. 382]].
 
   O programa também precisa ser robusto: tratar qualquer entrada sem parar de
   funcionar e, como o usuário espera, permitir que ele cancele e desfaça a
@@ -233,10 +233,10 @@ trabalhos relacionados.
   Para [[textcite:krishnamurthi2019][p. 1]], a literatura se perde num conceito
   mal definido e até confuso.
   As linguagens não se organizam em taxonomias, porque as mais usadas misturam
-  conceitos de vários [[glspl:paradigma]] [[cite:krishnamurthi2019][p. 7]].
+  conceitos de vários [[glspl:paradigma]] [[cite:krishnamurthi2019][p. 381]].
   Ser imperativo também não impede ser reativo: a reatividade diz como o
   programa se comporta quando um valor se altera, e não como ele se organiza
-  [[cite:krishnamurthi2019][p. 7]].
+  [[cite:krishnamurthi2019][p. 381]].
   Na comparação de [[textcite:kiss2014][p. 23 e 56]] entre a [[gls:poo]] e a
   [[gls:pf]] em sete interfaces, o /toolkit/ teve o papel principal, e as
   diferenças de [[gls:paradigma]] e de linguagem pesaram menos.
