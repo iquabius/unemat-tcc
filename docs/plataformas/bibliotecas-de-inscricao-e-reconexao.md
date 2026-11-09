@@ -18,11 +18,12 @@ Component por decisão do autor (ADRs 0013 e 0031). O Placar fala SSE na
 primeira e na segunda rodada (ADR 0029), e a vertente troca o
 protocolo, a reconexão do navegador e a requisição à parte da
 frequência pela biblioteca. A medida de 2026-10-25, que registra pela
-primeira vez a do Web Component, está na seção "Medida de 2026-10-25:
-eixos a mais e janelas". As tabelas de 2026-10-19 davam ao Web Component
-e ao Web Component com *signals* a API da plataforma, o `WebSocket` do
-navegador, por decisão do autor, com o Placar em WebSocket desde a
-primeira rodada, e as duas decisões mudaram em 2026-10-25 (tcc-jjzc).
+primeira vez a do Web Component, refeita em 2026-11-08, está na seção
+"Medida de 2026-11-08: eixos a mais e janelas". As tabelas de
+2026-10-19 davam ao Web Component e ao Web Component com *signals* a
+API da plataforma, o `WebSocket` do navegador, por decisão do autor,
+com o Placar em WebSocket desde a primeira rodada, e as duas decisões
+mudaram em 2026-10-25 (tcc-jjzc).
 
 ## A regra
 
@@ -156,11 +157,11 @@ Downloads das tecnologias na mesma janela, para a escala: `react`
   WebSocket, e, na vertente do ecossistema, o protocolo comum às cinco
   tecnologias é o WebSocket (ADR 0031).
 
-## Medida de 2026-10-25: eixos a mais e janelas
+## Medida de 2026-11-08: eixos a mais e janelas
 
-Medida de 2026-10-25 pelo método de `medida-das-bibliotecas.md` (os
-eixos, as janelas, o filtro e as variantes de regra estão lá; os dados
-brutos, em `tmp/pesquisas/2026-10-25-medida-das-bibliotecas/`). As
+Medida de 2026-11-08 pelo método de `medida-das-bibliotecas.md` (os
+eixos, as janelas, o filtro e as variantes de regra estão lá; os
+scripts e as tabelas, em `scripts-da-medida/`). As
 candidatas são só as de WebSocket, porque a vertente do ecossistema
 troca o SSE pelo WebSocket (ADR 0031): no React, as nove da seção
 "Candidatas medidas" que não são de EventSource; no Solid, o
@@ -171,28 +172,28 @@ busca do npm ("reconnecting websocket", "websocket client reconnect",
 `websocket-ts`, `sockette`, `robust-websocket` e `sturdy-websocket`; os
 *forks* do `reconnecting-websocket` (`@opensumi/reconnecting-websocket`,
 `reconnecting`, `reconnecting-websocket-ts`, `ts-reconnecting-websocket`,
-`@slite/reconnecting-websocket`) somam 2.906 downloads na janela nova e
-não mudam nenhuma fração. Três janelas de downloads: a nova, 2026-09-25 a
-2026-10-24, que a API do npm zera em 9 dos 30 dias; a do ADR, 2026-09-12
-a 2026-10-11 (2 dias zerados); e a limpa, 2026-07-27 a 2026-08-25 (1 dia
-zerado). A mediana é das quatro semanas inteiras da janela nova. O filtro
-marca `24m` a candidata sem versão há mais de 24 meses; nenhuma está
-depreciada ou arquivada.
+`@slite/reconnecting-websocket`) somam 3.482 downloads na janela nova e
+não mudam nenhuma maioria. Três janelas de downloads: a nova,
+2026-10-09 a 2026-11-07, que a API do npm zera em 5 dos 30 dias; a do ADR, 2026-09-12
+a 2026-10-11 (2 dias zerados); e a limpa, 2026-07-27 a 2026-08-25
+(nenhum dia zerado). A mediana é das quatro semanas inteiras da janela
+nova. O filtro marca `24m` a candidata sem versão há mais de 24 meses;
+nenhuma está depreciada ou arquivada.
 
 **O que muda.** No React e no Solid, nada: o `react-use-websocket` tem a
-maioria em todos os eixos (96,1% dos downloads na janela nova, 59,1% dos
-dependentes publicados, 68,5% dos repositórios dependentes, 93,3% dos
+maioria em todos os eixos (93,8% dos downloads na janela nova, 59,1% dos
+dependentes publicados, 68,5% dos repositórios dependentes, 87,6% dos
 *hits* do jsDelivr), e o `@solid-primitives/websocket` é candidata única.
 No Web Component, a medida que faltava dá a maioria dos downloads ao
-`partysocket` nas três janelas (79,7%, 77,9% e 90,4%) e pela mediana
-(81,0%); a API da plataforma, que a tabela de 2026-10-19 lhe dá "por
+`partysocket` nas três janelas (83,1%, 77,9% e 90,4%) e pela mediana
+(83,1%); a API da plataforma, que a tabela de 2026-10-19 lhe dá "por
 decisão (ADR 0029)", não sai da regra do ADR 0031 medida. Os eixos de uso
 indireto discordam: pelos dependentes publicados (83,3%) e pelo jsDelivr
-(96,8%) o líder é o `reconnecting-websocket`, sem versão desde
+(97,1%) o líder é o `reconnecting-websocket`, sem versão desde
 2020-02-07; pelos repositórios dependentes ninguém tem maioria (o
 `sturdy-websocket`, 40,3%, com 3.290 repositórios e 0.2.1 de 2019). Com o
 filtro das candidatas sem versão há 24 meses, sobram o `partysocket` e o
-`websocket-ts`, e o `partysocket` fica com 99,1% dos downloads, 64,0% dos
+`websocket-ts`, e o `partysocket` fica com 99,2% dos downloads, 64,0% dos
 dependentes e 60,6% dos repositórios.
 
 ### O `partysocket` e o `agents`
@@ -200,48 +201,48 @@ dependentes e 60,6% dos repositórios.
 A checagem de fatos de 2026-10-24 registrou que 59% dos downloads do
 `partysocket` viriam de um dependente só, o `agents@0.30.1`. O número
 veio da resposta de um assistente de busca (o AI Mode), relatada por um
-subagente sem conferência registrada e sem a conta. A conta refeita em 2026-10-25: o
-`agents` (o SDK de agentes da Cloudflare, `cloudflare/agents`, 0.30.1 de
-2026-10-23) depende do `partysocket` 1.3.0, e teve 7.028.934 downloads na
-janela nova contra 11.430.889 do `partysocket`, 61,5%; na janela do ADR,
+subagente sem conferência registrada e sem a conta. A conta refeita em 2026-11-08: o
+`agents` (o SDK de agentes da Cloudflare, `cloudflare/agents`, 0.33.0 de
+2026-11-03) depende do `partysocket` 1.3.0, e teve 10.856.800 downloads na
+janela nova contra 16.596.170 do `partysocket`, 65,4%; na janela do ADR,
 8.240.609 contra 13.865.429, 59,4%. É um limite superior da fatia do
 dependente, porque um `npm install` do `agents` baixa o `partysocket` uma
 vez ou nenhuma (*lockfile* e *cache*), e não o mede por versão: os 59% de
 2026-10-24 não são por versão nem de uma fonte registrada. Descontados
 os downloads do `agents`, o `partysocket` ainda tem a maioria das seis
-candidatas: 60,2% na janela nova (4.401.955 de 7.309.898), 58,9% na do
+candidatas: 62,9% na janela nova (5.739.370 de 9.120.262), 58,9% na do
 ADR e 88,8% na limpa. O índice de dependentes do ecosyste.ms não lista o
 `agents` entre os dependentes publicados do `partysocket` (16 pela
 contagem do índice, 18 nomes na lista; o maior que lista é o
 `@kentcdodds/workshop-app`, 568 downloads no mês), o que mostra
-o atraso do eixo 2. Na última semana até 2026-10-25, 52,1% dos downloads
-do `partysocket` são da versão 1.3.0 e 12,5% da 1.1.16; a janela limpa
-tem 39.163.763 downloads do `partysocket`, 3,4 vezes a janela nova, um
+o atraso do eixo 2. Na última semana até 2026-11-08, 51,3% dos downloads
+do `partysocket` são da versão 1.3.0 e 8,7% da 1.1.16; a janela limpa
+tem 40.602.597 downloads do `partysocket`, 2,4 vezes a janela nova, um
 pico que a mediana da janela limpa não foi calculada para mostrar.
 
 ### React
 
 | Pacote | Downloads nova (fração) | ADR | Limpa | Mediana semanal | Dep. pacotes | Repos dependentes | jsDelivr mês | Última versão (data) | Versões 12/24 m | Estrelas | Filtro |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| `react-use-websocket` | 1.702.474 (96,1%) | 2.271.812 | 2.035.076 | 397.228 | 75 | 1.268 | 4.627 | 4.13.0 (2025-02-04) | 0/5 | 1.886 | |
-| `react-use-websocket-lite` | 59.966 (3,4%) | 64.380 | 38.370 | 14.512 | 0 | 2 | 45 | 1.1.1 (2026-06-11) | 2/4 | 19 | |
-| `react-websocket` | 6.760 (0,4%) | 6.298 | 5.459 | 1.592 | 50 | 575 | 206 | 4.21.0 (2026-10-24) | 14/14 | 344 | |
-| `react-ws-context` | 1.005 (0,1%) | 1.449 | — (publicado em 2026-08-28) | 150 | 0 | 1 | 19 | 0.12.0 (2026-10-15) | 22/22 | 0 | |
-| `@custom-react-hooks/use-websocket` | 356 (0,0%) | 548 | 94 | 76,5 | 0 | 1 | 5 | 1.0.0 (2025-09-13) | 0/1 | 41 | |
-| `use-websocket` | 74 (0,0%) | 225 | 119 | 20 | 1 | 4 | 32 | 0.2.0 (2024-01-14) | 0/0 | 12 | 24m |
-| `react-websocket-kit` | 11 (0,0%) | 17 | 29 | 2 | — | — | 0 | 1.0.3 (2026-06-10) | 4/4 | — | |
-| `@lawcket/react-websocket` | 8 (0,0%) | 20 | 33 | 2 | 1 | 1 | 18 | 0.2.2 (2019-05-04) | 0/0 | 0 | 24m |
-| `react-websocket-hook` | 5 (0,0%) | 12 | 11 | 1 | 0 | — | 6 | 0.9.1 (2021-09-07) | 0/0 | 1 | 24m |
+| `react-use-websocket` | 2.289.618 (93,8%) | 2.271.812 | 2.111.464 | 546.525 | 75 | 1.268 | 4.400 | 4.13.0 (2025-02-04) | 0/4 | 1.884 | |
+| `react-use-websocket-lite` | 142.506 (5,8%) | 64.380 | 39.886 | 31.453 | 0 | 2 | 35 | 1.1.1 (2026-06-11) | 2/4 | 20 | |
+| `react-websocket` | 8.768 (0,4%) | 6.298 | 5.662 | 1.920 | 50 | 575 | 476 | 4.22.1 (2026-11-01) | 16/16 | 346 | |
+| `@custom-react-hooks/use-websocket` | 451 (0,0%) | 548 | 97 | 94,5 | 0 | 1 | 13 | 1.0.0 (2025-09-13) | 0/1 | 41 | |
+| `use-websocket` | 243 (0,0%) | 225 | 119 | 55 | 1 | 4 | 55 | 0.2.0 (2024-01-14) | 0/0 | 12 | 24m |
+| `react-ws-context` | 173 (0,0%) | 1.449 | — (publicado em 2026-08-28) | 28,5 | 0 | 1 | 23 | 0.12.0 (2026-10-15) | 22/22 | 0 | |
+| `@lawcket/react-websocket` | 46 (0,0%) | 20 | 33 | 10 | 1 | 1 | 19 | 0.2.2 (2019-05-04) | 0/0 | 0 | 24m |
+| `react-websocket-kit` | 21 (0,0%) | 17 | 29 | 3,5 | — | — | 0 | 1.0.3 (2026-06-10) | 4/4 | — | |
+| `react-websocket-hook` | 8 (0,0%) | 12 | 11 | 1,5 | 0 | — | 3 | 0.9.1 (2021-09-07) | 0/0 | 1 | 24m |
 
-O `react` teve 642.034.744 downloads na janela nova: o
+O `react` teve 836.594.751 downloads na janela nova: o
 `react-use-websocket` é 0,3% dele, e a variante da fração mínima de 1%
 o tiraria. O Snyk Advisor lhe dá 53/100 ("Popular"; manutenção
-"Inactive"; comunidade "Limited"): a última versão é de 2025-02-04, 20
+"Inactive"; comunidade "Limited"): a última versão é de 2025-02-04, 21
 meses antes da medida, dentro do corte de 24 meses. Nenhuma candidata tem
-tag no Stack Overflow (consultada em 2026-10-25 a `react-use-websocket`,
-que não existe); a tag `websocket` tem 28.130 perguntas (5.143 desde
-2021-10-25, 59 no último ano). No OpenAlex, "WebSocket reconnection"
-devolve 14 trabalhos desde 2021 e "reconnecting WebSocket client", 7. O
+tag no Stack Overflow (consultada em 2026-11-08 a `react-use-websocket`,
+que não existe); a tag `websocket` tem 28.129 perguntas (5.057 desde
+2021-11-08, 52 no último ano). No OpenAlex, "WebSocket reconnection"
+devolve 14 trabalhos desde 2021 e "reconnecting WebSocket client", 8. O
 State of JS 2024 e 2025 pergunta pelo WebSocket entre as APIs do
 navegador (*browser_api_features*), não por bibliotecas.
 
@@ -249,33 +250,33 @@ navegador (*browser_api_features*), não por bibliotecas.
 
 | Pacote | Downloads nova (fração) | ADR | Limpa | Mediana semanal | Dep. pacotes | Repos dependentes | jsDelivr mês | Última versão (data) | Versões 12/24 m | Estrelas | Filtro |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| `@solid-primitives/websocket` | 544.762 (100%) | 806.489 | 246.292 | 129.250 | 3 | 63 | 153 | 1.4.0 (2026-06-04) | 6/8 | 1.560 | |
+| `@solid-primitives/websocket` | 569.186 (100%) | 806.489 | 254.549 | 122.984 | 3 | 63 | 582 | 1.4.0 (2026-06-04) | 6/8 | 1.563 | |
 
-É 2,3% dos 23.765.155 downloads do `solid-js` na janela nova. Na última
-semana até 2026-10-25, 87,0% dos downloads são da versão 1.3.1 e 12,8% da
+É 1,6% dos 35.607.313 downloads do `solid-js` na janela nova. Na última
+semana até 2026-11-08, 81,4% dos downloads são da versão 1.3.1 e 17,9% da
 1.4.0 (em 2026-10-19 eram 104.796 contra 1.992). Os 806.489 da janela do
-ADR contra 246.292 da limpa e 544.762 da nova mostram a variação de que a
+ADR contra 254.549 da limpa e 569.186 da nova mostram a variação de que a
 ressalva "Versão antiga no Solid" já falava. O Snyk Advisor não dá nota
 ao pacote; o repositório `solidjs-community/solid-primitives` tem 123
-contribuidores e 1.560 estrelas, mas é a coleção inteira.
+contribuidores e 1.563 estrelas, mas é a coleção inteira.
 
 ### Web Component
 
 | Pacote | Downloads nova (fração) | ADR | Limpa | Mediana semanal | Dep. pacotes | Repos dependentes | jsDelivr mês | Última versão (data) | Versões 12/24 m | Estrelas | Contrib. | Filtro |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| `partysocket` | 11.430.889 (79,7%) | 13.865.429 | 39.163.763 | 2.764.506 | 16 | 725 | 14.539 | 1.3.0 (2026-06-23) | 15/123 | 1.295 | 28 | |
-| `reconnecting-websocket` | 2.361.854 (16,5%) | 3.199.236 | 3.454.212 | 526.959 | 523 | 3.054 | 552.051 | 4.4.0 (2020-02-07) | 0/0 | 1.314 | 21 | 24m |
-| `sturdy-websocket` | 343.527 (2,4%) | 459.425 | 497.671 | 78.299 | 12 | 3.290 | 334 | 0.2.1 (2019-09-10) | 0/0 | 27 | — | 24m |
-| `websocket-ts` | 108.719 (0,8%) | 142.833 | 89.125 | 25.416 | 9 | 471 | 467 | 3.0.0 (2026-09-29) | 2/4 | 158 | 3 | |
-| `sockette` | 70.617 (0,5%) | 88.056 | 83.212 | 14.239 | 52 | 546 | 527 | 2.0.6 (2019-06-16) | 0/0 | 2.467 | 10 | 24m |
-| `robust-websocket` | 23.226 (0,2%) | 33.572 | 49.371 | 3.542 | 16 | 71 | 2.353 | 1.0.0 (2018-11-12) | 0/0 | 169 | — | 24m |
+| `partysocket` | 16.596.170 (83,1%) | 13.865.429 | 40.602.597 | 4.027.056 | 16 | 725 | 13.676 | 1.3.0 (2026-06-23) | 14/123 | 1.299 | 28 | |
+| `reconnecting-websocket` | 2.648.952 (13,3%) | 3.199.236 | 3.578.738 | 651.970 | 523 | 3.054 | 590.475 | 4.4.0 (2020-02-07) | 0/0 | 1.314 | 21 | 24m |
+| `sturdy-websocket` | 489.761 (2,5%) | 459.425 | 518.622 | 109.017 | 12 | 3.290 | 633 | 0.2.1 (2019-09-10) | 0/0 | 27 | — | 24m |
+| `websocket-ts` | 134.155 (0,7%) | 142.833 | 93.348 | 31.220 | 9 | 471 | 874 | 3.0.0 (2026-09-29) | 2/4 | 158 | 3 | |
+| `sockette` | 86.209 (0,4%) | 88.056 | 87.105 | 19.626 | 52 | 546 | 585 | 2.0.6 (2019-06-16) | 0/0 | 2.467 | 10 | 24m |
+| `robust-websocket` | 21.815 (0,1%) | 34.930 | 50.907 | 5.152 | 16 | 71 | 2.148 | 1.0.0 (2018-11-12) | 0/0 | 175 | — | 24m |
 
 O Snyk Advisor dá 80/100 ao `partysocket` ("Influential project";
-manutenção e comunidade "Sustainable") e 56/100 ao
+manutenção e comunidade "Sustainable") e 66/100 ao
 `reconnecting-websocket` ("Popular"; manutenção "Inactive"). O tópico
 `reconnecting-websocket` no GitHub tem 12 repositórios e `partysocket`,
 1; no dev.to, nenhum artigo com a tag `partysocket`. Nenhuma tem tag no
-Stack Overflow (consultadas em 2026-10-25 `partysocket`,
+Stack Overflow (consultadas em 2026-11-08 `partysocket`,
 `reconnecting-websocket`, `websocket-ts` e `sockette`). O `partysocket` é parte do PartyKit, da Cloudflare
 (`cloudflare/partykit`), e a fila de mensagens dele já está na nota
 `docs/exigencias-de-coordenacao.md`; o que o enquadramento diz é que a
@@ -292,28 +293,29 @@ plataforma.
 
 | Tecnologia | Downloads, nova | Downloads, ADR | Downloads, limpa | Mediana semanal | Dependentes publicados | Repositórios dependentes | jsDelivr | Descontado o maior dependente | Com filtro (24 m) |
 |---|---|---|---|---|---|---|---|---|---|
-| React | `react-use-websocket` 96,1% | 96,9% | 97,9% | 96,0% | 59,1% | 68,5% | 93,3% | 96,2% | 96,2% |
+| React | `react-use-websocket` 93,8% | 96,9% | 97,9% | 94,2% | 59,1% | 68,5% | 87,6% | 93,8% | 93,8% |
 | Solid | `@solid-primitives/websocket` 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% |
-| Web Component | `partysocket` 79,7% (a tabela de 2026-10-19 diz API, por decisão) | `partysocket` 77,9% | `partysocket` 90,4% | `partysocket` 81,0% | `reconnecting-websocket` 83,3% | API (`sturdy-websocket` 40,3%) | `reconnecting-websocket` 96,8% | `partysocket` 60,2% (descontado o `agents`) | `partysocket` 99,1% |
+| Web Component | `partysocket` 83,1% (a tabela de 2026-10-19 diz API, por decisão) | `partysocket` 77,9% | `partysocket` 90,4% | `partysocket` 83,1% | `reconnecting-websocket` 83,3% | API (`sturdy-websocket` 40,3%) | `reconnecting-websocket` 97,1% | `partysocket` 62,9% (descontado o `agents`) | `partysocket` 99,2% |
 
 ### Busca de código e Google Trends
 
-Medidos em 2026-10-25 pelo método de `medida-das-bibliotecas.md`
+Medidos em 2026-11-08 pelo método de `medida-das-bibliotecas.md`
 (seção "Busca de código e Google Trends"). Os `package.json` do GitHub
 que declaram cada candidata (`gh api search/code`, sem janela) dão a
-maioria ao `react-use-websocket` no React (5.840 de 6.345 arquivos,
-92,0%) e ao `@solid-primitives/websocket` no Solid (410, candidata
+maioria ao `react-use-websocket` no React (6.496 de 7.012 arquivos,
+92,6%) e ao `@solid-primitives/websocket` no Solid (407, candidata
 única). No Web Component, ninguém tem a maioria: o
-`reconnecting-websocket` tem 2.224 dos 4.544 arquivos (48,9%) e o
-`partysocket`, 1.816 (40,0%); sem as candidatas sem versão há 24 meses,
-o `partysocket` fica com 91,3%. O `agents` aparece em 6.656 arquivos,
+`reconnecting-websocket` tem 2.304 dos 4.785 arquivos (48,2%) e o
+`partysocket`, 1.940 (40,5%); sem as candidatas sem versão há 24 meses,
+o `partysocket` fica com 91,6%. O `agents` aparece em 7.336 arquivos,
 mais que o `partysocket`, e cada um puxa o `partysocket` como dependência
 transitiva, que a busca não conta. No
-Google Trends, o `react-use-websocket` tem 95,7% do grupo do React em
+Google Trends, o `react-use-websocket` tem 76,7% do grupo do React em
 cinco anos e 100% em doze meses. No grupo do Web Component, o termo
-`sockette`, que não se conferiu buscar o pacote, tem de 76% a 83%; sem
-ele, o `reconnecting-websocket` lidera (49,7% em cinco anos, 80,7% em
-doze meses), e o `partysocket` fica com 26,7% e 19,3%.
+`sockette`, que não se conferiu buscar o pacote, tem de 82% a 90%; sem
+ele, o `reconnecting-websocket` lidera (63,6% em cinco anos, 70,3% em
+doze meses), o `sturdy-websocket` vem em segundo (36,4% e 29,7%), e o
+`partysocket` fica com zero nos dois períodos.
 
 ## Guardado para o entorno: o TanStack Query
 
@@ -360,3 +362,10 @@ dependentes), 2026-10-19.
   a citar o ADR 0031, e não o 0029, e a seção do TanStack Query, a dizer
   que ele entrou no entorno da cadeia (ADR 0042), que então se chamava
   contraste.
+- 2026-11-08: a medida foi refeita pelos mesmos scripts, e os números
+  de 2026-10-25 passaram aos de 2026-11-08; os de 2026-10-25 estão em
+  `scripts-da-medida/2026-10-25/tabelas.md`. No Google Trends, o
+  `partysocket` passou de segundo do grupo do Web Component sem o
+  `sockette` (26,7% e 19,3%) a zero nos dois períodos, e o
+  `sturdy-websocket` ficou em segundo; as maiorias da regra e dos outros
+  eixos não mudaram.

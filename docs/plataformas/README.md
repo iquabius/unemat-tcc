@@ -54,7 +54,10 @@ As notas:
   variantes de regra com que se mede a forma de cada vertente da
   terceira rodada, a sensibilidade da escolha e as medidas da máquina de
   estados, da API nova da plataforma e dos padrões de projeto (medida de
-  2026-10-25);
+  2026-11-08);
+- `scripts-da-medida/`: o código que fez essa medida e a de 2026-10-25,
+  o registro das consultas e as tabelas de onde as notas copiaram os
+  números;
 - `websocket-e-sse.md`: o WebSocket (RFC 6455) e os Server-Sent Events
   (EventSource) pelas fontes primárias, e o que cada um dá de nascença
   ao Placar ao Vivo; desde 2026-10-31, o SSE vale em todas as rodadas
