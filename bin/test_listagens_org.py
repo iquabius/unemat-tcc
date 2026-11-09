@@ -189,5 +189,29 @@ class Fonte(Base):
         self.assertIn("sem legenda", err)
 
 
+class DirLocals(Base):
+    """O .dir-locals.el de verdade carrega o listagens-org.el da árvore."""
+
+    def test_exporta_com_trecho_e_fonte_sem_carregar_a_mao(self):
+        shutil.copy2(EL.parent.parent / ".dir-locals.el", self.tmp)
+        (self.tmp / "bin").mkdir()
+        shutil.copy2(EL, self.tmp / "bin")
+        f = self.tmp / "texto" / "teste.org"
+        tex = self.tmp / "teste.tex"
+        f.write_text("* T\n\n  #+CAPTION: O clique.\n"
+                     '  #+ATTR_LATEX: :fonte "elaborado pelo autor."\n'
+                     + include("clique").split("\n\n", 1)[1])
+        r = subprocess.run(
+            [*EMACS, "-Q", "--batch", "--eval",
+             f"""(progn (require 'ox-latex) (setq enable-local-variables :all)
+                   (find-file "{f}")
+                   (org-export-to-file 'latex "{tex}" nil nil nil t))"""],
+            capture_output=True, text=True)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        saida = tex.read_text()
+        self.assertIn("Fonte: elaborado pelo autor.", saida)
+        self.assertNotIn("declare", saida)
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -20,8 +20,9 @@
 ;; repetido ou vazio interrompe a exportação, em vez de sair uma listagem
 ;; errada.
 ;;
-;; O gancho e o advice do :fonte (abaixo) são globais e não fazem nada no
-;; buffer sem :trecho nem no bloco sem :fonte.
+;; O .dir-locals.el carrega este arquivo ao abrir um Org de texto/, e o
+;; bin/exportar-org.sh, com -l. O gancho e o advice do :fonte (abaixo)
+;; são globais e não fazem nada no buffer sem :trecho nem no bloco sem :fonte.
 
 ;;; Code:
 
