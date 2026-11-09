@@ -164,5 +164,30 @@ class Trecho(Base):
         self.assertIn("não existe", err)
 
 
+class Fonte(Base):
+    def test_fonte_entra_antes_do_fim_do_listing(self):
+        rc, tex, err = self.exportar(
+            "* T\n\n  #+CAPTION: O clique.\n  #+NAME: code:clique\n"
+            '  #+ATTR_LATEX: :fonte "elaborado pelo autor."\n'
+            + include("clique").split("\n\n", 1)[1])
+        self.assertEqual(rc, 0, err)
+        self.assertIn("\\end{minted}\n{\\centering\\small Fonte: elaborado pelo"
+                      " autor.\\par}\n\\end{listing}", tex)
+
+    def test_bloco_sem_fonte_fica_como_o_ox_latex_faz(self):
+        rc, tex, err = self.exportar(
+            "* T\n\n  #+CAPTION: O clique.\n"
+            + include("clique").split("\n\n", 1)[1])
+        self.assertEqual(rc, 0, err)
+        self.assertIn("\\end{minted}\n\\end{listing}", tex)
+        self.assertNotIn("Fonte", tex)
+
+    def test_fonte_sem_legenda_interrompe(self):
+        rc, tex, err = self.exportar(
+            include("clique", '#+ATTR_LATEX: :fonte "x."\n  '))
+        self.assertNotEqual(rc, 0)
+        self.assertIn("sem legenda", err)
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -20,7 +20,8 @@
 ;; repetido ou vazio interrompe a exportação, em vez de sair uma listagem
 ;; errada.
 ;;
-;; O gancho é global e não faz nada no buffer sem :trecho.
+;; O gancho e o advice do :fonte (abaixo) são globais e não fazem nada no
+;; buffer sem :trecho nem no bloco sem :fonte.
 
 ;;; Code:
 
@@ -86,6 +87,35 @@ os includes. Só conta a linha que o Org expandiria, como ele mesmo faz: o
 
 (add-hook 'org-export-before-processing-functions
           #'listagens-org-expandir-trechos)
+
+;; A ABNT pede a fonte embaixo de toda ilustração, e o ox-latex exporta o
+;; bloco src com legenda num \begin{listing} sem lugar para ela. O atributo
+;;
+;;   #+ATTR_LATEX: :fonte "elaborado pelo autor."
+;;
+;; põe "{\centering\small Fonte: elaborado pelo autor.\par}" antes do
+;; \end{listing}, centrada como a das figuras, que têm \centering. O valor
+;; vai ao LaTeX como está, sem passar pelo Org: um %, um & ou uma citação
+;; se escrevem em LaTeX (\%, \cite{...}). O bloco sem o atributo sai como o
+;; ox-latex o faz; com o atributo e sem legenda, não há listing, e a
+;; exportação para.
+
+(defun listagens-org--fonte (exportar bloco conteudo info)
+  "Chama EXPORTAR (`org-latex-src-block') e põe a fonte do BLOCO no listing."
+  (let ((saida (funcall exportar bloco conteudo info))
+        (fonte (org-export-read-attribute :attr_latex bloco :fonte)))
+    (if (not fonte)
+        saida
+      ;; O Org devolve o valor com as aspas.
+      (setq fonte (replace-regexp-in-string "\\`\"\\(.*\\)\"\\'" "\\1" fonte))
+      ;; listing* é o do :float multicolumn.
+      (unless (string-match "\\\\end{listing\\*?}[ \t\n]*\\'" saida)
+        (user-error "Listagem: :fonte \"%s\" num bloco sem legenda" fonte))
+      (concat (substring saida 0 (match-beginning 0))
+              "{\\centering\\small Fonte: " fonte "\\par}\n"
+              (substring saida (match-beginning 0))))))
+
+(advice-add 'org-latex-src-block :around #'listagens-org--fonte)
 
 (provide 'listagens-org)
 
