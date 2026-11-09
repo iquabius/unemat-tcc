@@ -1,46 +1,72 @@
-# Scripts da medida das bibliotecas de 2026-10-25
+# Scripts da medida das bibliotecas
 
-Referência. Cópia do código que mediu, em 2026-10-25, o uso das
-candidatas a forma de cada vertente da terceira rodada (tcc-l7qe), com
-o registro das consultas e as tabelas que as notas copiaram. As
-conclusões estão em `docs/plataformas/medida-das-bibliotecas.md` e nas
-seções de 2026-10-25 de `bibliotecas-de-formulario.md` e de
+Referência. Aqui se refaz ou se confere a medida do uso das candidatas
+a forma de cada vertente da terceira rodada: o código, e o registro das
+consultas e as tabelas que as notas copiaram, de 2026-10-25. A medida
+serviu à tarefa tcc-l7qe. As conclusões estão em
+`docs/plataformas/medida-das-bibliotecas.md` e nas seções de
+2026-10-25 de `bibliotecas-de-formulario.md` e de
 `bibliotecas-de-inscricao-e-reconexao.md`.
 
-Os scripts ficam como rodaram em 2026-10-25: as janelas, as candidatas e
-os termos estão no topo do `coletar.py`, e o eixo `openalex` chama o
-`buscar_literatura.py` pelo caminho da skill pessoal de então
-(`~/.claude/skills/escrita-academica/`). As APIs devolvem os números do
-dia da consulta: rodar de novo dá outros números, e o que prova os de
-2026-10-25 são o `consultas.tsv` e o `tabelas.md`. As respostas brutas
-(`dados/`, 257 MB) ficaram fora do git, em
+Cada medida tem uma pasta com a data dela: o `consultas.tsv`, o
+`tabelas.md` e, fora do git, as respostas brutas em `dados/`. As APIs
+devolvem os números do dia da consulta: rodar de novo dá outros
+números, e o que prova os de uma data são o `consultas.tsv` e o
+`tabelas.md` dela. As respostas brutas de 2026-10-25 (257 MB) estão em
 `tmp/pesquisas/2026-10-25-medida-das-bibliotecas/dados/` do checkout
-principal.
+principal; com um link para lá em `2026-10-25/dados`, o `analisar.py
+--data 2026-10-25` refaz o `tabelas.md` daquela data igual, salvo
+quatro linhas. A do título. A do título do dev.to e a da tag `react`,
+que passa de 4.000 a 3.990 artigos, porque o `analisar.py` conta uma
+vez o artigo que a paginação devolve em duas páginas. E, na
+"Sensibilidade: v2-maquina / solid", a dos dependentes publicados sem
+as paradas há 24 meses, que dizia "API da plataforma" com 0,0% e passa
+a dizer que a métrica soma zero nas candidatas.
 
-## Os arquivos
+## Como medir
 
-- `coletar.py`: baixa cada fonte e grava a resposta bruta em
-  `dados/<eixo>/`, com uma linha em `consultas.tsv` por consulta;
-  `python3 coletar.py <eixo>...`, só biblioteca padrão. Os eixos
-  `repetir`, `repetir_repos`, `devto2` e `npm_limpa` refazem as
-  consultas que voltaram 429, 500 ou 403, e o `trends` é a tentativa
-  direta no Google Trends, que voltou 429.
+As janelas que dependem da data (a janela nova, de 30 dias até a
+véspera, as quatro semanas da mediana e os cortes de um, dois e cinco
+anos) saem do `--data`; a janela do ADR 0031 e a janela limpa, de
+2026-10, são as mesmas em toda medida. As candidatas, os termos, as
+tags e os tópicos estão no topo do `coletar.py`.
+
+```sh
+python3 coletar.py --data AAAA-MM-DD          # todos os eixos de PADRAO
+python3 coletar.py --data AAAA-MM-DD repetir  # o que ainda falhou
+distrobox-host-exec python3 coletar_gh_code.py --data AAAA-MM-DD
+distrobox-host-exec .venv-trends/bin/python coletar_trends.py --data AAAA-MM-DD
+python3 analisar.py --data AAAA-MM-DD > AAAA-MM-DD/tabelas.md
+python3 -m unittest discover -s docs/plataformas/scripts-da-medida
+```
+
+- `coletar.py`: baixa cada fonte, só com a biblioteca padrão; o eixo
+  `openalex` chama o `buscar_literatura.py` da skill `escrita-academica`
+  do repositório.
 - `coletar_gh_code.py`: a busca de código do GitHub (os `package.json`
-  que declaram cada candidata), pelo `gh` autenticado do host
-  (`distrobox-host-exec python3 coletar_gh_code.py`).
+  que declaram cada candidata), pelo `gh` autenticado do host.
 - `coletar_trends.py`: o Google Trends pelo `pytrends` 4.9.2, biblioteca
-  não oficial, num ambiente próprio no host
-  (`distrobox-host-exec .venv-trends/bin/python coletar_trends.py
-  [grupo...]`).
-- `analisar.py`: lê `dados/` e imprime as tabelas
-  (`python3 analisar.py > tabelas.md`).
-- `consultas.tsv`: uma linha por consulta: a data-hora UTC, o eixo, a
-  URL (ou o comando do `buscar_literatura.py`), o arquivo gravado e o
-  status HTTP (ou `rc=` e `n=`, para o script). 1.400 consultas.
-- `tabelas.md`: a saída do `analisar.py` em 2026-10-25, de onde as
-  notas copiaram os números.
+  não oficial, num ambiente próprio no host (`.venv-trends/`, fora do
+  git).
+- `analisar.py`: lê `<data>/dados/` e imprime as tabelas.
+- `test_medida.py`: os testes sem rede; um deles confere que as janelas
+  de 2026-10-25 saem do `--data` iguais às que estavam fixas no código.
 
-## De onde veio cada pasta de `dados/`
+O `consultas.tsv` tem uma linha por consulta: a data-hora UTC, o eixo, a
+URL (ou o comando do `buscar_literatura.py`), o arquivo gravado, relativo
+à pasta da data, e o status HTTP (ou `rc=` e `n=`, para os scripts).
+
+## As medidas
+
+- `2026-10-25/`: 1.400 consultas. Os scripts de então estão no commit
+  b77143d9 ("Guarda no repositório os scripts da medida das
+  bibliotecas"), com as janelas fixas no código; os eixos `npm_limpa`,
+  `devto2`, `repetir` e `repetir_repos` refizeram as consultas que
+  voltaram 429, 500 ou 403, e o `trends` direto voltou 429.
+
+## De onde vem cada pasta de `dados/`
+
+As datas da tabela são as da medida de 2026-10-25.
 
 | Pasta | Fonte | Consulta |
 |---|---|---|

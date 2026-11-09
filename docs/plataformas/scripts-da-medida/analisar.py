@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""Lê dados/ (coletar.py) e imprime as tabelas em Markdown (tabelas.md).
+"""Lê <data>/dados/ (coletar.py) e imprime as tabelas em Markdown.
 
-Só biblioteca padrão. Uso: python3 analisar.py > tabelas.md
+Só biblioteca padrão. Uso:
+  python3 analisar.py --data AAAA-MM-DD > AAAA-MM-DD/tabelas.md
 """
 import datetime as dt
 import glob
@@ -12,17 +13,12 @@ import statistics
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from coletar import CANDIDATAS, JANELA_NOVA, JANELA_ADR, JANELA_LIMPA, slug  # noqa: E402
-
-AQUI = os.path.dirname(os.path.abspath(__file__))
-DADOS = os.path.join(AQUI, "dados")
-HOJE = dt.date(2026, 10, 25)
-SEMANAS = [("2026-09-27", "2026-10-03"), ("2026-10-04", "2026-10-10"),
-           ("2026-10-11", "2026-10-17"), ("2026-10-18", "2026-10-24")]
+import coletar as c  # noqa: E402
+from coletar import CANDIDATAS, JANELA_ADR, JANELA_LIMPA, slug  # noqa: E402
 
 
 def ler(eixo, nome):
-    caminho = os.path.join(DADOS, eixo, nome)
+    caminho = os.path.join(c.DADOS, eixo, nome)
     if not os.path.exists(caminho):
         return None
     with open(caminho, encoding="utf-8") as f:
@@ -58,7 +54,7 @@ def downloads(p, janela="nova"):
     dias = d["downloads"]
     soma = sum(x["downloads"] for x in dias)
     semanas = []
-    for ini, fim in SEMANAS:
+    for ini, fim in c.SEMANAS:
         semanas.append(sum(x["downloads"] for x in dias if ini <= x["day"] <= fim))
     mediana = statistics.median(semanas) if semanas else None
     zeros = [x["day"] for x in dias if x["downloads"] == 0]
@@ -101,8 +97,8 @@ def registro(p):
     tempo = d.get("time", {})
     data_latest = (tempo.get(latest) or "")[:10]
     versoes = [(v, (t or "")[:10]) for v, t in tempo.items() if v not in ("created", "modified")]
-    v12 = sum(1 for v, t in versoes if t >= "2025-10-25")
-    v24 = sum(1 for v, t in versoes if t >= "2024-10-25")
+    v12 = sum(1 for v, t in versoes if t >= c.UM_ANO)
+    v24 = sum(1 for v, t in versoes if t >= c.DOIS_ANOS)
     vl = d.get("versions", {}).get(latest, {})
     deprec = vl.get("deprecated") or d.get("deprecated")
     repo = vl.get("repository") or d.get("repository")
@@ -111,13 +107,6 @@ def registro(p):
     return {"latest": latest, "data": data_latest, "v12": v12, "v24": v24,
             "deprecated": bool(deprec), "deprecated_msg": deprec if isinstance(deprec, str) else "",
             "repo": repo or "", "criado": (tempo.get("created") or "")[:10]}
-
-
-def meses_desde(data):
-    if not data:
-        return None
-    d = dt.date.fromisoformat(data)
-    return (HOJE.year - d.year) * 12 + HOJE.month - d.month - (1 if HOJE.day < d.day else 0)
 
 
 def github_meta(p):
@@ -138,7 +127,7 @@ def ficha(p):
             and not re.search(r"@everything-registry/|/nolb-", d.get("name", ""))]
     maior = deps[0] if deps else None
     maior_dl = maior.get("downloads") if maior else None  # last-month do ecosyste.ms
-    cinco_anos = sum(1 for r in repos if ((r.get("repository") or {}).get("pushed_at") or "") >= "2021-10-25")
+    cinco_anos = sum(1 for r in repos if ((r.get("repository") or {}).get("pushed_at") or "") >= c.CINCO_ANOS)
     diretos = sum(1 for r in repos if r.get("direct"))
     gh, contrib = github_meta(p)
     return {
@@ -164,8 +153,21 @@ def ficha(p):
 
 # ------------------------------------------------------------ regras
 
+AVISOS_DADOS = set()  # os avisos de métrica sem dado já dados nesta execução
+TOTAL_ZERO = "nenhuma: a métrica soma zero nas candidatas"
+
 def escolha(fichas, chave, limiar=0.5):
-    """Maioria simples da métrica `chave` entre as fichas; devolve (vencedor, fração, segundo)."""
+    """Maioria simples da métrica `chave` entre as fichas; devolve (vencedor, fração, segundo).
+
+    A ficha sem a métrica conta como 0 e sai num aviso no stderr, uma vez por
+    métrica e lista: uma consulta que falhou tira a candidata do denominador,
+    e quem roda tem de ver isso. Sem total, devolve (None, None, None).
+    """
+    faltam = [f["pacote"] for f in fichas if f.get(chave) is None]
+    aviso = f"aviso: {chave} sem dado para {', '.join(faltam)}; conta como 0"
+    if faltam and aviso not in AVISOS_DADOS:
+        AVISOS_DADOS.add(aviso)
+        print(aviso, file=sys.stderr)
     vals = [(f["pacote"], f.get(chave) or 0) for f in fichas]
     total = sum(v for _, v in vals)
     if not total:
@@ -183,11 +185,15 @@ def filtro(f, regra):
         return True
     if f.get("deprecated") or f.get("arquivado"):
         return False
-    if regra == "24m":
-        m = meses_desde(f.get("data_latest"))
-        if m is None or m > 24:
-            return False
+    if regra == "24m" and parada(f) is not False:
+        return False
     return True
+
+
+def parada(f):
+    """Se a última versão é de antes do mesmo dia dois anos antes da medida; None sem data."""
+    d = f.get("data_latest")
+    return None if not d else d < c.DOIS_ANOS
 
 
 def marcas(f):
@@ -196,15 +202,14 @@ def marcas(f):
         m.append("D")
     if f.get("arquivado"):
         m.append("A")
-    meses = meses_desde(f.get("data_latest"))
-    if meses is not None and meses > 24:
+    if parada(f):
         m.append("24m")
     return " ".join(m)
 
 
 def tabela_fichas(titulo, fichas, escala=None):
     print(f"\n### {titulo}\n")
-    print("| Pacote | Downloads (janela nova) | Mediana semanal | Downloads (janela do ADR) | Downloads (janela limpa) | Dep. pacotes | Dep. repos (pkg) | Dep. repos (usage) | Repos com push ≥ 2021-10-25 / amostra lida | Maior dependente (downloads no último mês, ecosyste.ms) | jsDelivr mês | jsDelivr ano | Última versão (data) | Versões 12/24 m | Estrelas | Issues | Contrib. | Filtro |")
+    print(f"| Pacote | Downloads (janela nova) | Mediana semanal | Downloads (janela do ADR) | Downloads (janela limpa) | Dep. pacotes | Dep. repos (pkg) | Dep. repos (usage) | Repos com push ≥ {c.CINCO_ANOS} / amostra lida | Maior dependente (downloads no último mês, ecosyste.ms) | jsDelivr mês | jsDelivr ano | Última versão (data) | Versões 12/24 m | Estrelas | Issues | Contrib. | Filtro |")
     print("|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|")
     total = sum(f["downloads"] or 0 for f in fichas)
     for f in fichas:
@@ -235,17 +240,18 @@ def tabela_sensibilidade(titulo, fichas, framework=None):
                               ("maioria dos hits do jsDelivr (mês)", "jsdelivr_mes")):
             v, frac, razao = escolha(fs, chave)
             lider = max(fs, key=lambda f: f.get(chave) or 0)["pacote"]
-            linhas.append((nome_f, nome_r, f"{'`' + v + '`' if v else 'API da plataforma'} (líder `{lider}`, {pct(frac or 0, 1)}, {fmt(razao)}× a segunda)"))
+            linhas.append((nome_f, nome_r, TOTAL_ZERO if frac is None else
+                           f"{'`' + v + '`' if v else 'API da plataforma'} (líder `{lider}`, {pct(frac, 1)}, {fmt(razao)}× a segunda)"))
         # dobro da segunda
         v, frac, razao = escolha(fs, "downloads", 0.0)
         lider = max(fs, key=lambda f: f.get("downloads") or 0)["pacote"]
-        ok = (razao is None or razao >= 2) and frac > 0.5
-        linhas.append((nome_f, "dobro da segunda e maioria (rejeitada no ADR 0031)",
+        ok = frac is not None and frac > 0.5 and (razao is None or razao >= 2)
+        linhas.append((nome_f, "dobro da segunda e maioria (rejeitada no ADR 0031)", TOTAL_ZERO if frac is None else
                        f"{'`' + lider + '`' if ok else 'API da plataforma'} ({fmt(razao)}×)"))
         if fw:
             for lim in (0.01, 0.05):
-                ok = frac > 0.5 and (max(fs, key=lambda f: f.get("downloads") or 0)["downloads"] or 0) >= lim * fw
-                linhas.append((nome_f, f"maioria e ≥ {int(lim*100)}% dos downloads do framework (rejeitada no ADR 0031)",
+                ok = frac is not None and frac > 0.5 and (max(fs, key=lambda f: f.get("downloads") or 0)["downloads"] or 0) >= lim * fw
+                linhas.append((nome_f, f"maioria e ≥ {int(lim*100)}% dos downloads do framework (rejeitada no ADR 0031)", TOTAL_ZERO if frac is None else
                                f"{'`' + lider + '`' if ok else 'API da plataforma'} ({pct(max(fs, key=lambda f: f.get('downloads') or 0)['downloads'] or 0, fw)} do framework)"))
         # uso direto estimado: downloads menos os do maior dependente
         fs2 = []
@@ -255,8 +261,8 @@ def tabela_sensibilidade(titulo, fichas, framework=None):
             fs2.append(g)
         v, frac, razao = escolha(fs2, "diretos_est")
         lider = max(fs2, key=lambda f: f["diretos_est"])["pacote"]
-        linhas.append((nome_f, "maioria dos downloads descontado o maior dependente",
-                       f"{'`' + v + '`' if v else 'API da plataforma'} (líder `{lider}`, {pct(frac or 0, 1)})"))
+        linhas.append((nome_f, "maioria dos downloads descontado o maior dependente", TOTAL_ZERO if frac is None else
+                       f"{'`' + v + '`' if v else 'API da plataforma'} (líder `{lider}`, {pct(frac, 1)})"))
     print("| Filtro | Regra | Resultado |")
     print("|---|---|---|")
     for a, b, c in linhas:
@@ -282,31 +288,38 @@ def contagens_literatura():
         print(f"| {t} | " + " | ".join(vals) + " |")
 
 
+def artigos_devto(tag):
+    """Os artigos da tag, um por id: a paginação do dev.to devolve às vezes o mesmo artigo em duas páginas."""
+    arts = {}
+    for f in sorted(glob.glob(os.path.join(c.DADOS, "devto", f"artigos-{tag}-p*.json"))):
+        d = ler("devto", os.path.basename(f))
+        if isinstance(d, list):
+            for a in d:
+                arts.setdefault(a.get("id"), a)
+    return list(arts.values())
+
+
 def contagens_informais():
     from coletar import TAGS_SO, TAGS_DEVTO, TOPICOS_GH
     print("\n## Eixo 5: Stack Overflow (perguntas por tag)\n")
     info = ler("so", "tags-info.json") or {}
     totais = {t["name"]: t["count"] for t in info.get("items", [])}
-    print("| Tag | Total (sem janela) | 2021-10-25 a 2026-10-25 | Último ano |")
+    print(f"| Tag | Total (sem janela) | {c.CINCO_ANOS} a {c.DATA} | Último ano |")
     print("|---|---|---|---|")
     for t in TAGS_SO:
         a = ler("so", f"questoes-5anos-{slug(t)}.json") or {}
         b = ler("so", f"questoes-1ano-{slug(t)}.json") or {}
         print(f"| {t} | {fmt(totais.get(t))} | {fmt(a.get('total'))} | {fmt(b.get('total'))} |")
-    print("\n## Eixo 5: dev.to (artigos por tag; a API devolve no máximo 100 por página e 40 páginas foram lidas: 4.000 é o teto)\n")
-    print("| Tag | Artigos devolvidos | Desde 2021-10-25 | Último ano |")
+    print("\n## Eixo 5: dev.to (artigos por tag; a API devolve no máximo 100 por página e 40 páginas foram lidas: 4.000 é o teto; o artigo que volta em duas páginas conta uma vez)\n")
+    print(f"| Tag | Artigos devolvidos | Desde {c.CINCO_ANOS} | Último ano |")
     print("|---|---|---|---|")
     for t in TAGS_DEVTO:
-        arts = []
-        for f in sorted(glob.glob(os.path.join(DADOS, "devto", f"artigos-{t}-p*.json"))):
-            d = ler("devto", os.path.basename(f))
-            if isinstance(d, list):
-                arts += d
-        n5 = sum(1 for a in arts if (a.get("published_at") or "") >= "2021-10-25")
-        n1 = sum(1 for a in arts if (a.get("published_at") or "") >= "2025-10-25")
+        arts = artigos_devto(t)
+        n5 = sum(1 for a in arts if (a.get("published_at") or "") >= c.CINCO_ANOS)
+        n1 = sum(1 for a in arts if (a.get("published_at") or "") >= c.UM_ANO)
         print(f"| {t} | {fmt(len(arts))} | {fmt(n5)} | {fmt(n1)} |")
     print("\n## Eixo 5: GitHub (repositórios por tópico)\n")
-    print("| Tópico | Total | Criados desde 2021-10-25 | Push desde 2021-10-25 |")
+    print(f"| Tópico | Total | Criados desde {c.CINCO_ANOS} | Push desde {c.CINCO_ANOS} |")
     print("|---|---|---|---|")
     for t in TOPICOS_GH:
         vals = []
@@ -347,10 +360,14 @@ def plataforma():
                 print(f"- WebKit summary.json: {k}: {json.dumps(v, ensure_ascii=False)[:400]}")
 
 
-def main():
-    print(f"# Tabelas da medida das bibliotecas (gerado em {dt.datetime.now().isoformat(timespec='minutes')})\n")
-    print(f"Janela nova: {JANELA_NOVA[0]} a {JANELA_NOVA[1]}; janela do ADR 0031: {JANELA_ADR[0]} a {JANELA_ADR[1]}. "
-          f"Mediana semanal sobre as quatro semanas {SEMANAS[0][0]} a {SEMANAS[-1][1]}.")
+def main(argv):
+    data, resto = c.ler_argumentos(argv)
+    if resto:
+        sys.exit(f"argumento desconhecido: {' '.join(resto)}; o único é --data AAAA-MM-DD")
+    c.definir_data(data)
+    print(f"# Tabelas da medida das bibliotecas de {c.DATA} (gerado em {dt.datetime.now().isoformat(timespec='minutes')})\n")
+    print(f"Janela nova: {c.JANELA_NOVA[0]} a {c.JANELA_NOVA[1]}; janela do ADR 0031: {JANELA_ADR[0]} a {JANELA_ADR[1]}. "
+          f"Mediana semanal sobre as quatro semanas {c.SEMANAS[0][0]} a {c.SEMANAS[-1][1]}.")
     r, _, zeros = downloads("react", "nova")
     print(f"Dias com zero downloads do `react` na janela nova: {zeros or 'nenhum'}.")
     r, _, zeros = downloads("react", "adr")
@@ -432,4 +449,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    main(sys.argv[1:])

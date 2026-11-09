@@ -333,7 +333,7 @@ downloads são da janela nova, salvo onde a coluna diz outra; a última
 coluna aplica o filtro de manutenção (a depreciada ou arquivada sai e a
 sem versão há 24 meses sai) antes da maioria dos downloads. As tabelas
 inteiras, com as três rodadas de filtro em cada variante, estão em
-`scripts-da-medida/tabelas.md`. A escolha
+`scripts-da-medida/2026-10-25/tabelas.md`. A escolha
 muda de uma coluna para outra onde a linha tem dois nomes.
 
 Vertente do ecossistema:
