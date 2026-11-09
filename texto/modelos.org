@@ -477,8 +477,8 @@ const formatados = precos
   preferência pelo fluxo de dados sobre o fluxo de controle
   [[cite:salvaneschi2017][p. 1126]].
   A divisão que segue é leitura deste trabalho, e não da fonte.
-  O Web Component não aplica nenhum deles: o programador escreve a atualização
-  de tudo o que depende de um valor.
+  O Web Component, com ou sem o Effect, não aplica nenhum deles: o programador
+  escreve a atualização de tudo o que depende de um valor.
   O Lit e o React aplicam a abstração da [[gls:propagacao]] e, em parte, a
   declaratividade, porque a tela se escreve em função do estado, mas a
   dependência entre os valores não se escreve.
