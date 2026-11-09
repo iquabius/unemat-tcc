@@ -18,7 +18,11 @@ iteração; no Google Acadêmico, consultado em 2026-10-13, os citantes de
 Kiss (2014) e do 7GUIs não trouxeram incluído (seção "Terceiro ciclo").
 O quarto ciclo, de 2026-10-26, não toca a lacuna: busca os contras dos
 modelos declarativos, que a problematização dos *callbacks* não dizia, e
-achou 36 trabalhos (seção "Quarto ciclo").
+achou 36 trabalhos (seção "Quarto ciclo"). O quinto, de 2026-11-05 e
+2026-11-06, buscou à mão na ACM DL, na IEEE Xplore e no Google Acadêmico
+e incluiu 30 trabalhos; os mais próximos avaliam pelas DCs uma notação
+própria para a interação na web, contra a prática corrente, e a lacuna
+se mantém (seção "Quinto ciclo").
 
 **Fontes centrais.** Nenhuma: o protocolo se apoia em Wohlin (2014,
 `wohlin2014`, `apoio`), para o *snowballing*. As centrais que a busca
@@ -33,7 +37,9 @@ contagem de citações ficaram; para reler um resumo,
 segundo ciclo, de 2026-10-02, tem as saídas nos arquivos 69 a 79 da
 mesma pasta (seção "Segundo ciclo"), o terceiro, de 2026-10-09, nos
 arquivos 80 a 86 (seção "Terceiro ciclo"), e o quarto, de
-2026-10-26, nos arquivos 87a a 91i (seção "Quarto ciclo"). As ações que a revisão pediu
+2026-10-26, nos arquivos 87a a 91i (seção "Quarto ciclo"), e o quinto,
+de 2026-11-05 e 2026-11-06, nos arquivos 92a a 96c (seção "Quinto
+ciclo"). As ações que a revisão pediu
 estão nas tarefas do `bd`.
 
 ## Protocolo e primeiro ciclo
@@ -397,6 +403,144 @@ Limitações:
   leituras obsoletas e inconsistências transitórias no React, e Holst e
   Dobslaw (2021, arXiv 2110.15246).
 
+## Quinto ciclo
+
+Em 2026-11-05 e 2026-11-06, para a auditoria da cadeia do argumento
+(tarefa tcc-yb1g).
+
+O ciclo achou um gênero que os quatro primeiros não tinham lido: quem
+propõe uma notação para a interação na web e a avalia pelas DCs, contra
+a prática corrente. Satyanarayan, Wongsuphasawat e Heer (2014), Wu et
+al. (2022) e Chen et al. (2022) avaliam assim a própria notação, por um
+subconjunto das DCs escolhido por eles e sem escrever a mesma interface
+dos dois lados. Bandt (2019) escreve o mesmo aplicativo móvel em C# e em
+F# e compara as duas notações pelas DCs, fora da web. Nenhum dos 30
+incluídos compara, sobre as mesmas interfaces e em tecnologias web,
+modelos de programação do imperativo ao declarativo: a lacuna se mantém,
+com os casos mais próximos citados na introdução.
+
+- **Motivo.** A auditoria da cadeia do argumento conferiu cada elo nas
+  fontes, e a busca direta na ACM DL, na IEEE Xplore e no Google
+  Acadêmico, que os quatro primeiros ciclos quase não fizeram (abaixo),
+  pedia um ciclo próprio.
+- **Perguntas**, uma por eixo:
+  1. a lacuna: quem compara tecnologias web de interface sobre a mesma
+     aplicação, e quem aplica as DCs a uma notação de interface;
+  2. PR e React: o que liga a PR ao React e à interface na web;
+  3. os textos das DCs: como as fontes das DCs agrupam as dimensões por
+     atividade, e o que dizem da viscosidade;
+  4. viscosidade e modificabilidade: quem mede a mesma mudança em dois
+     tamanhos do mesmo programa ou em duas notações;
+  5. separação das causas: como uma comparação entre duas tecnologias
+     separa o que vem do modelo do que vem do *toolkit*, da montagem ou
+     do idioma de quem escreveu.
+- **Critérios.** No eixo 1, os três tipos do protocolo (seção "Protocolo
+  e primeiro ciclo"), com revisão por pares, tese ou dissertação; Bandt
+  (2019), trabalho de bacharelado, entra por exceção, decidida pelo
+  autor em 2026-11-09, porque o desenho é o mais próximo do deste
+  trabalho. Nos eixos 2 a 5, entra o trabalho que nenhum ciclo tinha
+  lido, revisado por pares, tese ou dissertação, lido no texto completo
+  e guardado como fonte numa nota da auditoria. Os incluídos são decisão
+  do autor de 2026-11-09.
+- **Bases.** OpenAlex (palavras-chave e citantes) e BDTD, pelo
+  `buscar_literatura.py` da skill `escrita-academica`; à mão, no eixo 1,
+  ACM DL, IEEE Xplore e Google Acadêmico, em 2026-11-05.
+- **Saídas.** `buscas/92a` a `96c`, sem resumos: uma linha por trabalho
+  nas listas do OpenAlex e da BDTD, e as notas da busca à mão como foram
+  escritas.
+
+Etapas e registros:
+
+| Eixo | Consultas | Registros, com duplicatas | Lidos no resumo ou no texto | Incluídos |
+|---|---|---|---|---|
+| 1, a lacuna, OpenAlex e BDTD (`buscas/92a` a `92d`) | 87 | 1.442; 766 títulos únicos | cerca de 48, com os da busca à mão | 17 |
+| 1, a lacuna, à mão (`buscas/92e` a `92j`) | 38 | cerca de 660 títulos vistos | | |
+| 2, PR e React (`buscas/93a` a `93c`) | 26 | 202 | 19 | 2 |
+| 3, os textos das DCs (`buscas/94a` a `94c`) | 27 | 727 | 43 | 7 |
+| 4, viscosidade (`buscas/95a` a `95c`) | 19 | 249 | 13 | 1 |
+| 5, separação das causas (`buscas/96a` a `96c`) | 21 | 231 | 27 | 3 |
+| Total | 218 | 2.851, mais os vistos à mão | cerca de 105 trabalhos distintos | 30 |
+
+- **A contagem.** As consultas e os registros são os arquivos e as
+  linhas de resultado das saídas, recontados por programa em
+  2026-11-09. No eixo 3, 14 das 41 tentativas falharam por erro de
+  argumento e foram refeitas; as 27 da tabela são as que rodaram. No
+  eixo 1, duas consultas (24 e 27 das saídas brutas) receberam HTTP 429
+  e ficaram sem resultado. Os títulos únicos são os da triagem
+  (`buscas/92d`). Os lidos saem das notas de cada eixo e se repetem
+  entre eixos; o total distinto conta autor e ano, e é estimativa.
+- **A busca à mão.** Na ACM DL, 10 consultas, com 2.170 resultados
+  informados e cerca de 340 títulos vistos, os das primeiras páginas; na
+  IEEE Xplore, 16 (14 na tabela de `buscas/92f` e a C1 e a C2 no texto
+  dela), com 713 resultados informados e 141 títulos nas
+  listas salvas, mais os vistos sem lista; no Google Acadêmico, 12, com
+  cerca de 133 mil resultados informados, pelo termo amplo, e 180
+  títulos nas nove listas salvas. Os cerca de 660 títulos vistos somam
+  essas três contagens, e os vistos sem lista na IEEE ficam fora: é
+  estimativa. As páginas salvas da ACM são a verificação da Cloudflare,
+  e as da IEEE, a página sem a lista, que entra por JavaScript; nenhuma
+  entra como registro.
+- **Incluídos do eixo 1.** Satyanarayan, Wongsuphasawat e Heer (2014,
+  UIST), Wu et al. (2022, TVCG, DIEL), Chen et al. (2022, TVCG, Nebula)
+  e Bandt (2019, IUBH), do terceiro tipo; Hoffswell, Satyanarayan e
+  Heer (2016, *Computer Graphics Forum*), que mostram a dificuldade de
+  depurar a interação reativa do Vega, sem DCs; e 12 que comparam
+  tecnologias web de interface ou sustentam o peso da compreensão, sem
+  DCs: Droń e Szandała (2026, IEEE Software), Mosemann e Schlesinger
+  (2026, GI), Pronina e Kyrychenko (2022, COLINS), Faizah et al. (2026,
+  IJAI), Dymora, Mazurek e Nycz (2023, JETACOMPS), Pawelec (2018, JCSI),
+  Słupny e Łukasik (2024, JCSI), Borze et al. (2025, EMES), Graziotin e
+  Abrahamsson (2013, PROFES), Novac et al. (2024, ECAI), a dissertação
+  de Kunduraci (2026, Tampere) e Xia et al. (2018, TSE). Satyanarayan
+  et al. (2014) estava entre os citantes que o segundo, o terceiro e o
+  quarto ciclos listaram (`buscas/70`, `80` e `87a`), sem ser incluído.
+  Pawelec,
+  Mosemann e Schlesinger e Borze et al. já apareciam em saídas de
+  ciclos anteriores, sem leitura.
+- **Incluídos dos eixos 2 a 5.** Eixo 2: Nishizu e Kamina (2022,
+  *Journal of Information Processing*) e Oeyen, De Koster e De Meuter
+  (2022, FTfJP). Eixo 3: Siddiqi e Roast (1997, *IEE Proceedings —
+  Software Engineering*), Roast e Siddiqi (1996, OzCHI), Roast, Khazaei
+  e Siddiqi (2000, IEEE VL), Henley e Fleming (2016, VL/HCC), Moody
+  (2009, VL/HCC), Bayrak, Ocker e Vogel-Heuser (2017, JSEA) e
+  Bellingham, Holland e Mulholland (2014, PPIG). Eixo 4: Roast e
+  Siddiqi (1996, FAC, *Electronic Workshops in Computing*). Eixo 5:
+  Prechelt (2011, TSE, Plat_Forms), Ollila, Mäkitalo e Mikkonen (2022,
+  *Journal of Web Engineering*) e Karagkasidis (2008, EuroPLoP).
+- **Lidos e não incluídos.** Zong et al. (2020, TVCG, Lyra 2) avaliam
+  pelas DCs uma ferramenta gráfica, que cria a interação por
+  demonstração, contra a especificação textual em Vega: fora do
+  terceiro tipo. Botu (2026) e Dinser (2021), de bacharelado, Almeida
+  (2022) e Scotti (2019), de especialização, Krouse (2018), rascunho de
+  oficina, e os *preprints* de Kruchten, McNutt e McGuffin (2023) e
+  Fuksa, Speth e Becker (2025) ficam fora pelo tipo de publicação.
+  Guaigua Albarracín (2024) só descreve Leandersson (2022). Evergreen
+  (2023), Niskanen e Nyström (2016), Mousavi (2017), Prechelt et al.
+  (2001), Vokáč (2004) e Hundt (2011) foram vistos só no resumo ou no
+  sumário.
+- **Cópias.** As dos incluídos que estão no disco ficam em
+  `acervo/candidatas/2026-11-05-lacuna/`, com a linha em
+  `acervo/procedencia.tsv`, salvo as que o autor guardou fora do git;
+  Satyanarayan et al. (2014) já subiu à raiz do acervo.
+
+Limitações:
+
+- até o quarto ciclo, a IEEE Xplore não tinha consulta registrada e a
+  ACM DL tinha uma, no segundo; este ciclo fez as duas, e o Google
+  Acadêmico além dos citantes de Kiss e do 7GUIs, mas só pelas primeiras
+  páginas, por título e resumo, sem texto completo;
+- o Google Acadêmico devolve a verificação contra robôs a cada uma ou
+  duas consultas, e a ACM, o HTTP 403 ao agente: as consultas dessas
+  bases foram digitadas ou salvas pelo autor;
+- dois trabalhos do DiVA que aplicam as DCs a *framework* de interface,
+  fora da web, ficaram sem cópia, porque o repositório não abriu em
+  2026-11-05: Leandersson (2022), Flutter e React Native, e Loor (2021),
+  SwiftUI; só o trecho do buscador foi visto;
+- parte das leituras dos eixos 3 e 5 veio de relatórios de subagentes e
+  do Codex; De Smet et al. (2014), Syromiatnikov e Weyns (2014), Wilson
+  et al. (2022) e Stärk et al. (2012), lidos só por subagente, não
+  contam.
+
 ## Vistos e descartados
 
 *React: a detailed survey* (IJEECS, 2022): descritivo, veículo fraco. Holst &
@@ -461,3 +605,6 @@ Apêndice A (tcc-adhv), e os nomes de arquivo em `buscas/` que diziam
 `scripts-terceiro-ciclo/`). O conteúdo das saídas guardadas em
 `buscas/` fica como foi escrito, com "rodada", porque registra a busca
 como ela se fez; só os caminhos dos arquivos renomeados mudaram nelas.
+Em 2026-11-09, ganhou a seção "Quinto ciclo", com as saídas da auditoria
+da cadeia do argumento juntadas em `buscas/92a` a `96c`; nas notas da
+busca à mão, só os caminhos que apontam umas às outras mudaram.

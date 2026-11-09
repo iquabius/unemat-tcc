@@ -1,0 +1,44 @@
+# Quinto ciclo (2026-11-05 a 2026-11-06), eixo 2, PR e React: citantes
+
+Saída do `buscar_literatura.py` da skill `escrita-academica`, reescrita uma linha por trabalho; os resumos foram tirados.
+
+<!-- saidas/015-citantes-10-1145-2635868-2635895-user-interface.txt -->
+## Trabalhos que citam: An empirical study on program comprehension with reactive programming (2014)
+## Total: 5 (mostrando 5) | filtro: 'user interface'
+- Towards a Reactive Game Engine (2019) | João Paulo Oliveira Marum, J. Adam Jones, H. Conrad Cunningham — IEEE SoutheastCon [conference-paper] | DOI: 10.1109/southeastcon42311.2019.9020527 | citações: 4 | https://openalex.org/W3011398976
+- Interacto: A Modern User Interaction Processing Model (2021) | Arnaud Blouin, Jean‐Marc Jezéquél — IEEE Transactions on Software Engineering [article] | DOI: 10.1109/tse.2021.3083321 | citações: 3 | https://openalex.org/W3164464611
+- Unified Library for Dependency-graph Reactivity on Web and Desktop User Interfaces (2020) | João Paulo Oliveira Marum, H. Conrad Cunningham, J. Adam Jones — ACM Southeast Regional Conference (ACMSE) [conference-paper] | DOI: 10.1145/3374135.3385278 | citações: 1 | https://openalex.org/W3028932906
+- UAX: Measuring the Usability of TypeScript APIs (2024) | Carlos Zimmerle, Kiev Santos da Gama — Simpósio Brasileiro de Engenharia de Software (SBES) [conference-paper] | DOI: 10.5753/sbes.2024.3658 | citações: 1 | https://openalex.org/W4403585108
+- Design and evaluation of software framework that improves the management of reactive dependencies in development of object-oriented applications (2021) | Marko Mijač — — [dissertation] | DOI: sem DOI | citações: 0 | https://openalex.org/W3194954552
+
+<!-- saidas/016-citantes-10-1109-tse-2017-2655524-interface.txt -->
+## Trabalhos que citam: On the Positive Effect of Reactive Programming on Software Comprehension: An Empirical Study (2017)
+## Total: 2 (mostrando 2) | filtro: 'interface'
+- Reactive Server Interface Design for Real-Time Data Exchange in Multiple Data Source and Clients (2018) | Dong-cheol Jeon, Dae-Hyung Lee, HeeJoung Hwang — International Conference on Information and Communication Technology Convergence (ICTC) [conference-paper] | DOI: 10.1109/ictc.2018.8539585 | citações: 2 | https://openalex.org/W2900980382
+- UAX: Measuring the Usability of TypeScript APIs (2024) | Carlos Zimmerle, Kiev Santos da Gama — Simpósio Brasileiro de Engenharia de Software (SBES) [conference-paper] | DOI: 10.5753/sbes.2024.3658 | citações: 1 | https://openalex.org/W4403585108
+
+<!-- saidas/017-citantes-10-1109-tse-2017-2655524-web.txt -->
+## Trabalhos que citam: On the Positive Effect of Reactive Programming on Software Comprehension: An Empirical Study (2017)
+## Total: 4 (mostrando 4) | filtro: 'web'
+- A fault-tolerant programming model for distributed interactive applications (2019) | Ragnar Mogk, Joscha Drechsler, Guido Salvaneschi et al. — Proceedings of the ACM on Programming Languages [article] | DOI: 10.1145/3360570 | citações: 18 | https://openalex.org/W2979761551
+- Comparative analysis of reactive and imperative approach in Java web application development (2022) | Sebastian Iwanowski, Grzegorz Kozieł — Journal of Computer Sciences Institute [article] | DOI: 10.35784/jcsi.2999 | citações: 4 | https://openalex.org/W4298144008
+- Examination of the performance and scalability of a web application in a reactive and imperative approach using the Spring Framework (2024) | Karol Lis, Jakub Smółka — Journal of Computer Sciences Institute [article] | DOI: 10.35784/jcsi.6291 | citações: 1 | https://openalex.org/W4402977666
+- Performance Analysis of Web Server Side Reactive Programming (2024) | Haojie Li, Xu Guo — Lecture notes of the Institute for Computer Sciences, Social Informatics and Telecommunications Engineering [conference-paper] | DOI: 10.1007/978-3-031-53404-1_9 | citações: 1 | https://openalex.org/W4392719747
+
+<!-- saidas/018-citantes-10-1145-1640089-1640091-react.txt -->
+## Trabalhos que citam: Flapjax (2009)
+## Total: 14 (mostrando 14) | filtro: 'React'
+- Distributed system development with ScalaLoci (2018) | Pascal Weisenburger, Mirko Köhler, Guido Salvaneschi — Proceedings of the ACM on Programming Languages [article] | DOI: 10.1145/3276499 | citações: 39 | https://openalex.org/W2898179350
+- Reactive imperative programming with dataflow constraints (2011) | Camil Demetrescu, Irene Finocchi, Andrea Ribichini — Conference on Object-Oriented Programming Systems, Languages, and Applications [conference-paper] | DOI: 10.1145/2048066.2048100 | citações: 30 | https://openalex.org/W2119772607
+- Implementing Micro Frontends Using Signal-based Web Components (2022) | Yuma Nishizu, Tetsuo Kamina — Journal of Information Processing [article] | DOI: 10.2197/ipsjjip.30.505 | citações: 12 | https://openalex.org/W4291517574
+- Million.js: A Fast Compiler-Augmented Virtual DOM for the Web (2023) | Aiden Bai — ACM Symposium on Applied Computing [conference-paper] | DOI: 10.1145/3555776.3577683 | citações: 6 | https://openalex.org/W4313527124
+- Reactive imperative programming with dataflow constraints (2011) | Camil Demetrescu, Irene Finocchi, Andrea Ribichini — ACM SIGPLAN Notices [article] | DOI: 10.1145/2076021.2048100 | citações: 6 | https://openalex.org/W2950190313
+- Reactive Programming without Functions (2024) | Bjarno Oeyen, Joeri De Koster, Wolfgang De Meuter — The Art Science and Engineering of Programming [article] | DOI: 10.22152/programming-journal.org/2024/8/11 | citações: 3 | https://openalex.org/W4392389978
+- Enabling the Automation of Handler Bindings in Event-Driven Programming (2015) | YungYu Zhuang, Shigeru Chiba — IEEE Annual International Computer Software and Applications Conference (COMPSAC) [conference-paper] | DOI: 10.1109/compsac.2015.48 | citações: 3 | https://openalex.org/W1638459424
+- A Graph-Based Formal Semantics of Reactive Programming from First Principles (2022) | Bjarno Oeyen, Joeri De Koster, Wolfgang De Meuter — Formal Techniques for Java-like Programs [conference-paper] | DOI: 10.1145/3611096.3611101 | citações: 2 | https://openalex.org/W4387683215
+- Formal Verification of Graphical Properties of Interactive Systems (2022) | Daniel Prun, Pascal Béger — Proceedings of the ACM on Human-Computer Interaction [article] | DOI: 10.1145/3534521 | citações: 2 | https://openalex.org/W4283026871
+- React-tRace: A Semantics for Understanding React Hooks: An Operational Semantics and a Visualizer for Clarifying React Hooks (2025) | Jaeho Lee, Joongwon Ahn, Kwangkeun Yi — Proceedings of the ACM on Programming Languages [article] | DOI: 10.1145/3763067 | citações: 2 | https://openalex.org/W4414977261
+- Reactive Imperative Programming with Dataflow Constraints (2014) | Camil Demetrescu, Irene Finocchi, Andrea Ribichini — ACM Transactions on Programming Languages and Systems [article] | DOI: 10.1145/2623200 | citações: 2 | https://openalex.org/W2017385491
+- Expanding Event Systems to Support Signals by Enabling the Automation of Handler Bindings (2016) | YungYu Zhuang, Shigeru Chiba — Journal of Information Processing [article] | DOI: 10.2197/ipsjjip.24.620 | citações: 2 | https://openalex.org/W2471106584
+- Multitier reactive abstractions (2016) | Pascal Weisenburger — ACM SIGPLAN International Conference on Systems, Programming, Languages, and Applications: Software for Humanity (SPLASH) [conference-paper] | DOI: 10.1145/2984043.2984051 | citações: 0 | https://openalex.org/W2537859421
+- Proceedings of the 10th ACM SIGPLAN International Workshop on Reactive and Event-Based Languages and Systems (2023) | autoria não informada — — [paratext] | DOI: 10.1145/3623506 | citações: 0 | https://openalex.org/W4387781772

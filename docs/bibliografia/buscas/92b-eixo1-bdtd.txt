@@ -1,0 +1,159 @@
+# Quinto ciclo (2026-11-05 a 2026-11-06), eixo 1, a lacuna: bdtd
+
+Saída do `buscar_literatura.py` da skill `escrita-academica`, reescrita uma linha por trabalho; os resumos foram tirados.
+
+<!-- elo1/29-bdtd-gerenciamento-de-estado-react.txt -->
+## BDTD: 'gerenciamento de estado React' — 22 resultados (mostrando 20)
+## A BDTD não filtra por área aqui: descarte o que for de outro campo.
+- Gerenciamento de riscos em projetos na indústria da construção no Estado do Rio Grande do Sul (2014) | Albarello, Cristiane Botezini — UFRGS [dissertação] | http://hdl.handle.net/10183/109014
+- GESTÃO SOCIAL OU GESTÃO ESTRATÉGICA: UM ESTUDO SOBRE AS PRÁTICAS GERENCIAIS EM COOPERATIVAS SOCIAIS DO CEARÁ (2017) | MARQUES, GUARANY OLIVEIRA — UECE [dissertação] | https://siduece.uece.br/siduece/trabalhoAcademicoPublico.jsf?id=82827
+- Prevendo e identificando fluxos elefantes em redes de ponto de troca de tráfego com suporte à programabilidade (2019) | Silva, Marcus Vinicius Brito da — UFRGS [dissertação] | http://hdl.handle.net/10183/193530
+- Role-based self-appointment for resource management in distributed environments (2014) | Endo, Patricia Takako — UFPE [tese] | https://repositorio.ufpe.br/handle/123456789/12423
+- Earnings management and real activities manipulation in M&A (2016) | Kuijper, Ruben Daniël — FGV [dissertação] | https://hdl.handle.net/10438/17781
+- Modelo construtivista de apoio à gestão de risco das unidades gestoras municipais para o Tribunal de Contas do Estado de Santa Catarina (2019) | Garcia, Hemerson José — Ânima [dissertação] | https://repositorio.animaeducacao.com.br/handle/ANIMA/2868
+- Mecanismos para resiliência na cadeia de suprimentos: uma análise sob a ótica da indústria processadora de carnes (2018) | Santos, Márcio Gonçalves dos — UFSCAR [tese] | https://repositorio.ufscar.br/handle/20.500.14289/10324
+- Viabilidade de uso do modelo IPH2 como ferramenta de apoio a gestão hídrica da sub-bacia hidrográfica do Rio Poxim-Açu, Sergipe (2014) | Rocha, Ricardo Monteiro — UFS [dissertação] | https://ri.ufs.br/handle/riufs/4239
+- Riversense: um sistema para monitoramento de rios através de redes de sensores sem fio (2013) | Martins Júnior, Cládio José — UFSC [dissertação] | https://repositorio.ufsc.br/handle/123456789/107449
+- Essays on government ownership in publicly traded companies in Brazil (2022) | Bianchi, Martha Regina Meira — USP [tese] | —
+- Desenvolvimento de uma ferramenta informatizada para utilização da escala Modified Early Warning Scoring – MEWS na emergência adulto (2020) | Henrique, Jefferson D’Avila — UFRGS [dissertação] | http://hdl.handle.net/10183/213383
+- “Plataforma de Gamificação: uma proposta de modelagem didática metodológica para docentes do ensino médio” (2022) | Protásio, Leonardo Braga — UNEB [dissertação] | https://saberaberto.uneb.br/handle/123456789/4682
+- Um middleware para internet das coisas com suporte ao processamento distribuído do contexto (2017) | Souza, Rodrigo Santos de — UFRGS [tese] | http://hdl.handle.net/10183/171395
+- Uma abordagem VAR/VECM dos determinantes macroeconômicos no risco do setor bancário brasileiro (2019) | Guimarães, Marcos Alonso — UERJ [dissertação] | http://www.bdtd.uerj.br/handle/1/18355
+- Clínica vegetal na palma da mão: plataforma para diagnóstico fitossanitário (2022) | Santos, Fernanda Balbino Garcia dos — UFRRJ [dissertação] | https://rima.ufrrj.br/jspui/handle/20.500.14407/16076
+- Otimização da comunicação na alocação dinâmica de tarefas em enxame de robôs (2018) | Ribeiro, Luigi Maciel — UERJ [dissertação] | http://www.bdtd.uerj.br/handle/1/11871
+- O Efeito Moderador da Reatância na Relação entre o Transporte pela Narrativa e o paradigma EOR: uma análise no contexto de visitas virtuais a museus (2024) | Napoli, Walkiria Hiromi Usui — USP [dissertação] | —
+- Avaliação do potencial de biometano de residuos sólidos urbanos para uso em transporte urbano: caso de Foz do Iguaçu (2017) | Samek, Rayana — UNIOESTE [dissertação] | http://tede.unioeste.br/handle/tede/3559
+- Emoções na escola : um estudo sobre as emoções no processo de ensino-aprendizagem (2022) | Villar, Lara dos Santos — CP2 [dissertação] | https://petrus.cp2.g12.br/handle/123456789/1987
+- Análise da governança na resiliência regional para os municípios do Quadrilátero Ferrífero em Minas Gerais (2004- 2019). (2022) | Correa, Beatriz Cunha Freitas — UFOP [dissertação] | http://www.repositorio.ufop.br/jspui/handle/123456789/15577
+
+<!-- elo1/30-bdtd-compara-o-frameworks-front-end.txt -->
+## BDTD: 'comparação frameworks front-end' — 0 resultados (mostrando 0)
+## A BDTD não filtra por área aqui: descarte o que for de outro campo.
+
+<!-- elo1/31-bdtd-redux.txt -->
+## BDTD: 'Redux' — 13 resultados (mostrando 13)
+## A BDTD não filtra por área aqui: descarte o que for de outro campo.
+- Euro Crisis Redux? Debt Sustainability of the PIIGS Countries (2023) | Garcez, João Gabriel Rodrigues — FGV [dissertação] | https://hdl.handle.net/10438/34498
+- Proposta de uma arquitetura de gerenciamento de estados para as aplicações frontend do Tribunal de Contas do Estado do Rio Grande do Norte (2022) | Almeida, Vitor Araújo de — UFRN [dissertação] | https://repositorio.ufrn.br/handle/123456789/48385
+- Identificação, isolamento e síntese de bactéria nitrificante para compor protótipo de produto biotecnológico comercial: Biophyago redux – bioativação e saúde em filtros biológicos e bioflocos (2025) | MELO, Kárita Roberta da Silva — UFOPA [dissertação] | https://repositorio.ufopa.edu.br/handle/123456789/3272
+- Transmissão dos efeitos de política fiscal : uma análise "New Open Economy Macroeconomics" (2016) | Schlögl, Bruno — UFPR [dissertação] | http://hdl.handle.net/1884/42420
+- Revisão taxonômica e análise filogenética de Basiceros Schulz, 1906 (Formicidae, Myrmicinae, Basicerotini) (2015) | Probst, Rodolfo da Silva — USP [dissertação] | —
+- AgDataBox-Map 5.0: modernização do front-end – migração de Angular para React com foco em desempenho, manutenibilidade e paridade funcional (2025) | Bellincanta Filho, Nelson — UNIOESTE [tese] | https://tede.unioeste.br/handle/tede/8291
+- Interpretação sísmica e geocronológica do magmatismo na porção centro-norte da Bacia do Parnaíba, Brasil (2020) | Michelon, Diogo — UERJ [dissertação] | http://www.bdtd.uerj.br/handle/1/19815
+- Eros e Dionísio: o problema da vontade em Freud e Nietzsche (2025) | Pêpe, Pedro Teixeira de Castro — UFBA [dissertação] | https://repositorio.ufba.br/handle/ri/42777
+- A construção da teoria e da prática da restauração ecológica e a emergência de novas perspectivas sobre as relações entre natureza(s) e sociedade(s) (2017) | Rodrigues, Daniel Delatin — UFRRJ [tese] | https://rima.ufrrj.br/jspui/handle/20.500.14407/9484
+- De soldado Medeiros à Maria Quitéria: a construção de uma memória histórica nos séculos XIX-XX. (2024) | Farias, Marianna Teixeira — UFBA [dissertação] | https://repositorio.ufba.br/handle/ri/41092
+- Morbimortalidade por COVID-19 no estado da Bahia: uma análise interseccional (2024) | Ferreira, Ricardo Bruno Santos — UFBA [tese] | https://repositorio.ufba.br/handle/ri/42172
+- Proposta de um Índice de Qualidade da Estrutura da Remuneração da Alta Administração alinhado às melhores práticas de Governança Corporativa São Caetano do Sul 2025 (2025) | Teixeira, Edilson Gonçalves — USCS [tese] | https://repositorio.uscs.edu.br/handle/123456789/1515
+- Ativismos alimentares do sul e do norte global: MST, slow food e os mundos da crítica em torno da alimentação. (2024) | Tanaka, Jennifer Harumi — UFRRJ [tese] | https://rima.ufrrj.br/jspui/handle/20.500.14407/23302
+
+<!-- elo1/32-bdtd-programa-o-declarativa-interface-web.txt -->
+## BDTD: 'programação declarativa interface web' — 0 resultados (mostrando 0)
+## A BDTD não filtra por área aqui: descarte o que for de outro campo.
+
+<!-- elo1/33-bdtd-dimens-es-cognitivas-nota-o.txt -->
+## BDTD: 'dimensões cognitivas notação' — 3 resultados (mostrando 3)
+## A BDTD não filtra por área aqui: descarte o que for de outro campo.
+- Humana vox: as dimensões manuscritas, performáticas e poéticas da monodia vocal (2020) | Abreu, Tiago Éric de — UFU [dissertação] | https://repositorio.ufu.br/handle/123456789/29812
+- AStar : a modeling language for document-oriented geospatial data warehouses (2022) | FERRO, Márcio Robério da Costa — UFPE [tese] | https://repositorio.ufpe.br/handle/123456789/45964
+- VioLED : instrumento musical aumentado + software como serviço para adesão e engajamento do público no aprendizado musical (2022) | SILVA, Eduardo Santos — UFPE [tese] | https://repositorio.ufpe.br/handle/123456789/48818
+
+<!-- elo1/132-bdtd-react.txt -->
+## BDTD: 'React' — 1057 resultados (mostrando 20)
+## A BDTD não filtra por área aqui: descarte o que for de outro campo.
+- Catálogo e ferramenta de detecção de Bad smells de desempenho em sistemas React (2023) | Barros, Aryclenio Xavier — UFRN [dissertação] | https://repositorio.ufrn.br/handle/123456789/54772
+- How does the stock market react to CFO turnover? (2025) | Oliveira, Alexandre Cipriano do Carmo de — FGV [dissertação] | https://hdl.handle.net/10438/37433
+- PersonaReAct: personalização de respostas em modelos de linguagem com base no Paradigma ReAct (2025) | Rêgo, Luís Gustavo Coutinho do — UFC [tese] | http://repositorio.ufc.br/handle/riufc/82398
+- GEOLAB: um protótipo de aplicativo educacional para o ensino de mecânica dos solos nos cursos de engenharia (2024) | Dutra, Fernanda Andrade — UFVJM [tese] | http://localhost:4000/handle/123456789/3712
+- The determinants of Brazilian corporate credit ratings: how did the market react to sovereign downgrades? (2017) | Rocca, Nicolò — FGV [dissertação] | https://hdl.handle.net/10438/17983
+- How do taxes react to changes in prices and economic activity? A case study for the State of Ceará (2024) | Dantas, Gabriel Costa Santos — UFC [dissertação] | http://repositorio.ufc.br/handle/riufc/77189
+- How Amazon trees growth are affected and react to forest fragmentation and climate changes? A dendrochronology approach (2019) | Albiero Junior, Alci — USP [tese] | —
+- AgDataBox-Map 5.0: modernização do front-end – migração de Angular para React com foco em desempenho, manutenibilidade e paridade funcional (2025) | Bellincanta Filho, Nelson — UNIOESTE [tese] | https://tede.unioeste.br/handle/tede/8291
+- Assisting JavaScript Front-End Developers in Maintaining and Evolving React-Based Applications: Code Smells and Refactoring Operations (2023) | Fábio da Silva Ferreira — UFMG [tese] | https://hdl.handle.net/1843/59120
+- Efeitos de um treinamento físico no tempo de frenagem no simulador de direção veicular em taxistas idosos da cidade de São Paulo (2025) | Maluly, Ana Carolina Sauma — USP [tese] | —
+- Arquivos em movimento, um estudo de caso sobre a preservação e difusão digital do SRTV / Embrafilme (2025) | Hollanda, Pedro Alencar Carvana de — FGV [dissertação] | https://hdl.handle.net/10438/37726
+- Integração de LLMs na otimização e planejamento de sistemas multiagentes IoRT e interação conversacional (2025) | Bolivar Huayhua, Ervin Alain, 1993- — UNICAMP [dissertação] | https://hdl.handle.net/20.500.12733/35588
+- Desenvolvimento e avaliação de um sistema de baixo custo para caracterização da eficiência fotocatalítica na degradação de corantes orgânicos (2025) | Ott, Yuri Werner — UTFPR [dissertação] | http://repositorio.utfpr.edu.br/jspui/handle/1/39893
+- Arquitetura de micro-frontends baseada em princípios de microsserviços para o PDSA - RS (2024) | Perlin, Rodrigo — UFSM [dissertação] | http://repositorio.ufsm.br/handle/1/33555
+- Simulating Behavior Diversity in BioCrowds (2018) | Knob, Paulo Ricardo — PUC_RS [dissertação] | http://tede2.pucrs.br/tede2/handle/tede/8311
+- Desenvolvimento de um aplicativo, em formato de jogo educativo, como forma de apoio ao ensino e democratização da educação ambiental. (2023) | Souza, Lucas de — UDESC [dissertação] | https://repositorio.udesc.br/handle/UDESC/23090
+- Síntese de 3 e 4-(organosselenil)-quinolinas via reações de ciclização intramolecular (2024) | Silva, Guilherme Lutz da — UFSM [tese] | http://repositorio.ufsm.br/handle/1/31836
+- Enfrentando o estresse: um estudo comportamental e fisiológico em macacos-prego (Sapajus libidinosus) cativos (2017) | Ferreira, Vitor Hugo Bessa — UFRN [dissertação] | https://repositorio.ufrn.br/jspui/handle/123456789/23564
+- Desenvolvimento de aplicativo para captura de imagens de pé diabético (2021) | Monteiro, Fabio Teixeira — UECE [dissertação] | https://siduece.uece.br/siduece/trabalhoAcademicoPublico.jsf?id=101257
+- Estudo sobre o comportamento do acionista quanto a responsabilidade e irresponsabilidade social da empresa em relação aos demais Stakeholders (2023) | NEMEC, Fernando — FECAP [dissertação] | http://tede.fecap.br:8080/handle/123456789/980
+
+<!-- elo1/133-bdtd-front-end.txt -->
+## BDTD: 'front-end' — 161 resultados (mostrando 20)
+## A BDTD não filtra por área aqui: descarte o que for de outro campo.
+- Proposição de um framework conceitual do front end da inovação para universidades (2021) | Lopes, Cristina Lúcia Janini — UFSCAR [tese] | https://repositorio.ufscar.br/handle/20.500.14289/15586
+- Front-end of innovation: roles and integration mechanisms (2018) | Schreiner, Lilian Cristina — USP [tese] | —
+- S4FE : sequential feature frequency filter - front-end for SLAM (2016) | Franco, Guilherme Schvarcz — UFRGS [dissertação] | http://hdl.handle.net/10183/134342
+- Front-end de RF baseado em tecnologias fotônicas para redes 5G (2017) | Muniz, André Luiz Marques (André Luiz Marques Muniz) — INATEL [dissertação] | http://biblioteca.inatel.br/cict/acervo%20publico/sumarios/Dissertações/2017/André Luiz Marques Muniz/Dissertação-2017-André_Luiz_Marques_Muniz.pdf
+- Proposta de um Front-end em Java para sintetizador de voz baseado no MBROLA (2015) | Moreira, Nícolas de Araújo — UFC [dissertação] | http://www.repositorio.ufc.br/handle/riufc/21091
+- Avaliação da influência da consultoria em iniciativas da fase Fuzzy Front End (2017) | Vigna, Claudio Marcos — USP [tese] | —
+- Bluetooth low energy RF front-end for low-voltage applications in CMOS technology. (2019) | Silva, Roberto Rangel da — USP [dissertação] | —
+- Creation of product-service systems (PSS) proposals in the fuzzy front-end (2015) | Barquet, Ana Paula Bezerra — USP [tese] | —
+- Fuzzy Front End de inovações sistêmicas: quadro conceitual e estudo de casos. (2016) | Takey, Silvia Mayumi — USP [dissertação] | —
+- Front End da inovação de processo: proposta de um modelo para uma empresa do ramo de mineração (2018) | Junior Freire Coelho — UFMG [dissertação] | https://hdl.handle.net/1843/35070
+- Front End da inovação de processo: proposta de um modelo para uma empresa do ramo de mineração (2018) | Junior Freire Coelho — UFMG [dissertação] | https://hdl.handle.net/1843/ICBB-BDSRU4
+- Automação de um frontend de RMN para controle de periféricos de baixa velocidade (2023) | Montes, Rafael Silva — USP [dissertação] | —
+- A gênese da inovação em startups, unicórnios e empresas altamente inovadoras (2020) | Del Rey, Alexandre — USP [tese] | —
+- A 130nm CMOS UHF satellite receiver front-end for the Brazilian environmental data collecting system (2019) | Timbó, Renê Moreno — UFRGS [dissertação] | http://hdl.handle.net/10183/200160
+- “Front end” do protótipo funcional de um sistema internacional de acreditação para profissionais de saúde – Uma validação conceitual por estudo de caso instrumental (2021) | Cavalcante, Carlos Eduardo Alves — UFT [dissertação] | http://hdl.handle.net/11612/3117
+- Planejamento de pré-projetos de centros tecnológicos: proposição do método FRONTI4.0 – front-end planning for industry 4.0 projects (2025) | Machado, Edicley Vander — UNINOVE [tese] | http://bibliotecatede.uninove.br/handle/tede/3868
+- O front-end of innovation em sistemas produto-serviço em empresas fabricantes de equipamentos médico-hospitalares: análise do processo de decisão (2019) | Braga, Francisco Andrea Simões — UFSCAR [dissertação] | https://repositorio.ufscar.br/handle/20.500.14289/12272
+- Segmentação de estimativas no desenvolvimento ágil de software: uma análise empírica de times Scrum com especialistas em back-end e front-end. (2024) | Morais, Diego de — USP [dissertação] | —
+- Padrões e Guidelines para Escritórios de Projetos(PMO) em Projetos de Desenvolvimento Ágil de Software com foco nos aspectos de front end (2024) | Silva, André Luís Monteiro da — USP [dissertação] | —
+- Noise and PSRR improvement technique for TPC readout front-end in CMOS. technology. (2015) | Hernández Herrera, Hugo Daniel — USP [tese] | —
+
+<!-- elo1/134-bdtd-frameworks-web-compara-o.txt -->
+## BDTD: 'frameworks web comparação' — 18 resultados (mostrando 18)
+## A BDTD não filtra por área aqui: descarte o que for de outro campo.
+- QuickML Creator: uma ferramenta de low code independente de plataforma para desenvolvimento de aplicações web portadas de modelos IA (2025) | Rodrigues, Thanize Assunção — UFSM [dissertação] | http://repositorio.ufsm.br/handle/1/36983
+- Uma arquitetura para utilização de frameworks reflexivos na parte comportamental de modelos de objetos adaptativos (2019) | Antonio de Oliveira Dias — INPE [dissertação] | http://urlib.net/sid.inpe.br/mtc-m21c/2019/02.19.00.12
+- Um web crawler focado no rastreamento e catalogação de web feature Services (WFS) e web map services (WMS) (2020) | Alexandrino, Víctor Macêdo — UFV [dissertação] | https://locus.ufv.br//handle/123456789/30982
+- Lean Construction : proposição de um framework integrativo para sua adoção. (2022) | Severino, Antônio Matsumura — UFOP [dissertação] | http://www.repositorio.ufop.br/jspui/handle/123456789/15803
+- 3SW : um modelo adaptado do CIS Controls v8.1 para mitigação de ameaças a servidores Web (2025) | Silva, Tássio Correia da — UNB [dissertação] | http://repositorio.unb.br/handle/10482/53499
+- OpenMLPerf - graphical domain-specific modeling language for performance testing in web systems (2023) | Carbonell, João Batista Pedroso — UNIPAMPA [dissertação] | https://repositorio.unipampa.edu.br/jspui/handle/riu/9184
+- Técnicas de recobrimento cerâmico de infraestruturas de Y-TZP: influência no comportamento mecânico (2018) | Marchionatti, Ana Maria Estivalete — UFSM [tese] | http://repositorio.ufsm.br/handle/1/21537
+- Forensic entomotoxicology in Calliphoridae: sample preparation, thematic structure, and experimental validation of the effect of chlorpyrifos on PMImin estimation (2026) | Ugalde, Gustavo Andrade — UFSM [tese] | http://repositorio.ufsm.br/handle/1/38475
+- Expressão de citocinas no fluido crevicular de pacientes com doença periodontal e diabetes mellitus : uma revisão sistemática (2025) | Tavares, Maria Luiza dos Santos Stangherlin — UNB [dissertação] | http://repositorio.unb.br/handle/10482/53279
+- CROPTEST : data-drive test automation for crop modeling systems (2018) | Nicolau, Marcio — UPF [dissertação] | https://repositorio.upf.br/handle/123456789/1762
+- Desenvolvimento de serviços compostos autoadaptativos: um framework baseado em implantação dinâmica, métricas de QoS e informação semântica (2020) | Passini, William Filisbino [UNESP] — UNESP [dissertação] | http://hdl.handle.net/11449/192811
+- Ferramenta on-line para consulta e estimativa de recarga aquífera (FOCER): desenvolvimento e aplicação (2022) | Santos, Hermes Luis Barros — UFBA [dissertação] | https://repositorio.ufba.br/handle/ri/37691
+- Consensualidade e gerenciamento do processo: a conciliação e a mediação como instrumentos de fomento ao gerenciamento consensual do processo (2021) | Cobo, Felipe Forte — USP [tese] | —
+- Desenvolvimento de um aplicativo híbrido para projetar equipamentos de separação sólido-fluido no campo gravitacional e no campo centrífugo (2019) | LIMA, Giselle Marcelino de — UFTM [dissertação] | http://bdtd.uftm.edu.br/handle/tede/891
+- Educação e currículos escolares: um olhar sobre a importância do ensino agrícola nas escolas do campo do município de Tabatinga,AM (2016) | Oliveira, Elenilson Silva de — UFRRJ [dissertação] | https://rima.ufrrj.br/jspui/handle/20.500.14407/12872
+- Uso da modelagem de qualidade da água na gestão dos recursos hídricos aplicada à bacia do Rio Santa Bárbara-MG (2024) | ROCHA, Heverton Ferreira — UNIFEI [dissertação] | https://repositorio.unifei.edu.br/jspui/handle/123456789/4228
+- Tecnologias da Indústria 4.0 aplicadas à segurança do trabalho na fiscalização de obras públicas no IFAM (2023) | Pereira, Edy da Silva — UFRRJ [dissertação] | https://rima.ufrrj.br/jspui/handle/20.500.14407/15279
+- Educação em disputa: uma análise sobre os conflitos decorrentes da reforma do ensino médio no Brasil sob o prisma do modelo de coalizões de defesa (2019) | Carvalho, José Mauricio Avilla — UFRRJ [dissertação] | https://rima.ufrrj.br/jspui/handle/20.500.14407/10331
+
+<!-- elo1/135-bdtd-gerenciamento-de-estados-frontend.txt -->
+## BDTD: 'gerenciamento de estados frontend' — 2 resultados (mostrando 2)
+## A BDTD não filtra por área aqui: descarte o que for de outro campo.
+- Proposta de uma arquitetura de gerenciamento de estados para as aplicações frontend do Tribunal de Contas do Estado do Rio Grande do Norte (2022) | Almeida, Vitor Araújo de — UFRN [dissertação] | https://repositorio.ufrn.br/handle/123456789/48385
+- Clínica vegetal na palma da mão: plataforma para diagnóstico fitossanitário (2022) | Santos, Fernanda Balbino Garcia dos — UFRRJ [dissertação] | https://rima.ufrrj.br/jspui/handle/20.500.14407/16076
+
+<!-- elo1/136-bdtd-programa-o-reativa.txt -->
+## BDTD: 'programação reativa' — 132 resultados (mostrando 20)
+## A BDTD não filtra por área aqui: descarte o que for de outro campo.
+- ASYNCRFJ: uma abordagem assíncrona à programação orientada a objeto reativa (2018) | Cardoso, Diogo João — UFSM [dissertação] | http://repositorio.ufsm.br/handle/1/16315
+- Algoritmo genético com operador de transgenia para minimização de makespan da programação reativa da produção (2016) | Viana, Monique Simplicio — UFSCAR [dissertação] | https://repositorio.ufscar.br/handle/20.500.14289/9087
+- Reactive methodologies to infinite text processing (2021) | João Saffran de Rezende — UFMG [dissertação] | https://hdl.handle.net/1843/58695
+- Unveiling the usability of reactive programming APIs: findings, tools, and recommendations (2024) | LIMA, Carlos Eduardo Zimmerle de — UFPE [tese] | https://repositorio.ufpe.br/handle/123456789/64485
+- Abordagens Heurísticas para otimização de um serviço de transporte reativo a demanda (2016) | Viana, Renan José dos Santos — UFV [dissertação] | http://www.locus.ufv.br/handle/123456789/9514
+- Despacho ótimo de geração e controle de potência reativa no sistema elétrico de potência (2019) | Yamaguti, Lucas do Carmo [UNESP] — UNESP [dissertação] | http://hdl.handle.net/11449/183534
+- Um GRASP reativo para o problema de sequenciamento de máquinas paralelas não relacionadas com recurso escasso adicional (2023) | Oliveira, Cesar Augusto Souza de — CEFET [dissertação] | https://repositorio.cefetmg.br//handle/123456789/880
+- Planejamento de reativos em sistemas elétricos de potência multi-área através de modelos estocásticos (2014) | López Quizhpi, Julio César [UNESP] — UNESP [tese] | http://hdl.handle.net/11449/123362
+- Uma abordagem para construção de microsserviços reativos baseadas em filas assíncronas (2018) | Brilhante, Jonathan Lincoln Gandhi Andrade Pires — UFPB [dissertação] | https://repositorio.ufpb.br/jspui/handle/123456789/13820
+- Uma estrutura de vizinhança baseada em árvore de cobertura aplicada em uma colaboração de algoritmo genético e VNS para a minimização de makespan em problemas de programação reativa da produção (2015) | Tuma, Carlos Cesar Mansur — UFSCAR [tese] | https://repositorio.ufscar.br/handle/20.500.14289/7522
+- Modelo integrado reativo a perturbações em tempo real da programação da produção e controle avançado para um CSTR (2017) | Costa, Eugênio Pacceli — UFSCAR [tese] | https://repositorio.ufscar.br/handle/20.500.14289/9435
+- Programação do despacho termo-eólico por fluxo de potência ótimo ativo/reativo solucionado por métodos de pontos interiores/exteriores. (2020) | Souza, Rafael Ramos de [UNESP] — UNESP [tese] | http://hdl.handle.net/11449/194337
+- Modelos e métodos para alocação ótima de instalações de armazenamento de energia em sistemas elétricos de potência (2018) | Rocha, Samuel Pereira da — PUC_MINS [tese] | http://bib.pucminas.br/teses/EngEletrica_RochaSP_1.pdf
+- Funções penalidade para o tratamento das variáveis discretas do problema de fluxo de potência ótimo reativo (2016) | Silva, Daisy Paes [UNESP] — UNESP [dissertação] | http://hdl.handle.net/11449/138757
+- [en] A COMPARISON OF THE STRUCTURED REACTIVE PROGRAMMING AND REACTIVEX MODELS IN SOFT REAL TIME APPLICATIONS (2021) | THIAGO DUARTE NAVES — PUC_RIO [tese] | https://www.maxwell.vrac.puc-rio.br/colecao.php?strSecao=resultado&nrSeq=53553&idi=1
+- Uma abordagem primal-dual de reescalamento não-linear integrado para problemas de programação matemática discreta-mista com restrições de equilíbrio e suas aplicações ao problema de fluxo de potência ótimo reativo (2017) | Pinheiro, Ricardo Bento Nogueira Mori — USP [tese] | —
+- Método da barreira modificada via reescalonamento não linear aplicado ao fluxo de potência reativa ótimo (2013) | Silva, Iara da Cunha Ribeiro da, 1983- — UNICAMP [tese] | https://hdl.handle.net/20.500.12733/1620859
+- O efeito da hiperglicemia materna sobre a geração de espécies reativas de oxigênio e o estresse do retículo endoplasmático em ilhotas pancreáticas isoladas da prole de ratas (2017) | Carvalho, Diego Soares [UNIFESP] — UNIFESP [tese] | http://repositorio.unifesp.br/handle/11600/50063
+- O fluxo de potência ótimo reativo com variáveis de controle discretas e restrições de atuação de dispositivos de controle de tensão (2013) | Lage, Guilherme Guimarães — USP [tese] | —
+- [pt] PROGRAMANDO REDES DE SENSORES SEM FIO COM SCRIPTS SOBRE COMPONENTES CUSTOMIZADOS (2016) | ADRIANO FRANCISCO BRANCO — PUC_RIO [tese] | https://www.maxwell.vrac.puc-rio.br/colecao.php?strSecao=resultado&nrSeq=26573&idi=1

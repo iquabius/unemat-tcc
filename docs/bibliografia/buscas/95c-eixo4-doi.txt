@@ -1,0 +1,51 @@
+# Quinto ciclo (2026-11-05 a 2026-11-06), eixo 4, viscosidade e modificabilidade: doi
+
+Saída do `buscar_literatura.py` da skill `escrita-academica`, reescrita uma linha por trabalho; os resumos foram tirados.
+
+<!-- elo4/15-doi-a-controlled-experiment-in-maintenance-compa.txt -->
+## doi A Controlled Experiment in Maintenance Comparing Design Patterns to Simpler Solutions
+## Candidatos para 'A Controlled Experiment in Maintenance Comparing Design Patterns to Simpler Solutions'
+## Confira título, autores e ano antes de aceitar um DOI. Relatórios técnicos,
+## livros antigos e páginas web muitas vezes não têm DOI.
+## OpenAlex
+- A controlled experiment in maintenance: comparing design patterns to simpler solutions (2001) | Lutz Prechelt, Barbara W. Unger, Walter F. Tichy et al. — IEEE Transactions on Software Engineering [article] | DOI: 10.1109/32.988711 | citações: 197 | https://openalex.org/W2159328242
+## Crossref
+- A controlled experiment in maintenance: comparing design patterns to simpler solutions (2001) — Prechelt, Unger, Tichy — IEEE Transactions on Software Engineering [journal-article] | DOI: 10.1109/32.988711 | score: 50.0
+- Readability of Domain-Specific Languages: A Controlled Experiment Comparing (Declarative) Inference Rules with (Imperative) Java Source Code in Programming Language Design (2024) — Klanten, Hanenberg, Gries — Proceedings of the 19th International Conference on Software Technologies [proceedings-article] | DOI: 10.5220/0012857800003753 | score: 26.3
+- A controlled experiment: Do Visitor patterns improve design simplicity? (2014) — Nanthaamornphong, Wetprasit — 2014 8th. Malaysian Software Engineering Conference (MySEC) [proceedings-article] | DOI: 10.1109/mysec.2014.6985995 | score: 25.4
+
+<!-- elo4/16-doi-plat-forms-a-web-development-platform-compar.txt -->
+## doi Plat_Forms: A Web Development Platform Comparison by an Exploratory Experiment Searching for Emergent Platform Properties --autor Prechelt
+## Candidatos para 'Plat_Forms: A Web Development Platform Comparison by an Exploratory Experiment Searching for Emergent Platform Properties'
+## Confira título, autores e ano antes de aceitar um DOI. Relatórios técnicos,
+## livros antigos e páginas web muitas vezes não têm DOI.
+## OpenAlex
+- Plat_Forms: A Web Development Platform Comparison by an Exploratory Experiment Searching for Emergent Platform Properties (2010) | Lutz Prechelt — IEEE Transactions on Software Engineering [article] | DOI: 10.1109/tse.2010.22 | citações: 26 | https://openalex.org/W2114827655
+## Crossref
+- Plat_Forms: A Web Development Platform Comparison by an Exploratory Experiment Searching for Emergent Platform Properties (2011) — Prechelt — IEEE Transactions on Software Engineering [journal-article] | DOI: 10.1109/tse.2010.22 | score: 82.2
+- Plat_Forms 2011 (2012) — Stärk, Prechelt, Jolevski — Proceedings of the ACM-IEEE international symposium on Empirical software engineering and measurement [proceedings-article] | DOI: 10.1145/2372251.2372273 | score: 36.7
+- Self-Encapsulated 2D Electrenes: A Promising Platform for Various Emergent Properties (None) —  — — [component] | DOI: 10.1021/acsnano.5c13653.s001 | score: 35.5
+
+<!-- elo4/17-doi-formally-assessing-software-modifiability.txt -->
+## doi Formally Assessing Software Modifiability --autor Roast
+## Candidatos para 'Formally Assessing Software Modifiability'
+## Confira título, autores e ano antes de aceitar um DOI. Relatórios técnicos,
+## livros antigos e páginas web muitas vezes não têm DOI.
+## OpenAlex
+- Formally Assessing Software Modifiability (1996) | Chris Roast, Jawed Siddiqi — Electronic workshops in computing [conference-paper] | DOI: 10.14236/ewic/fac1996.12 | citações: 7 | https://openalex.org/W19269311
+## Crossref
+- Formally Assessing Software Modifiability (1996) — Roast, Siddiqi — Electronic Workshops in Computing [proceedings-article] | DOI: 10.14236/ewic/fac1996.12 | score: 61.0
+- Relating knock-on viscosity to software modifiability (None) — Roast, Siddiqi — Proceedings Sixth Australian Conference on Computer-Human Interaction [proceedings-article] | DOI: 10.1109/ozchi.1996.560014 | score: 37.6
+- Viscosity as a metaphor for measuring modifiability (1997) — Siddiqi, Roast — IEE Proceedings - Software Engineering [journal-article] | DOI: 10.1049/ip-sen:19971515 | score: 33.8
+
+<!-- elo4/18-doi-usability-analysis-of-visual-programming-env.txt -->
+## doi Usability analysis of visual programming environments: a cognitive dimensions framework --autor Green
+## Candidatos para 'Usability analysis of visual programming environments: a cognitive dimensions framework'
+## Confira título, autores e ano antes de aceitar um DOI. Relatórios técnicos,
+## livros antigos e páginas web muitas vezes não têm DOI.
+## OpenAlex
+- Usability Analysis of Visual Programming Environments: A ‘Cognitive Dimensions’ Framework (1996) | T. R. G. Green, Marian Petre — Journal of Visual Languages & Computing [article] | DOI: 10.1006/jvlc.1996.0009 | citações: 1250 | https://openalex.org/W2064189581
+## Crossref
+- Usability Analysis of Visual Programming Environments: A ‘Cognitive Dimensions’ Framework (1996) — Green, Petre — Journal of Visual Languages &amp; Computing [journal-article] | DOI: 10.1006/jvlc.1996.0009 | score: 56.7
+- A Usability Analysis of Blocks-based Programming Editors using Cognitive Dimensions (2018) — Holwerda, Hermans — 2018 IEEE Symposium on Visual Languages and Human-Centric Computing (VL/HCC) [proceedings-article] | DOI: 10.1109/vlhcc.2018.8506483 | score: 38.4
+- Task Analysis and Cognitive Model as a Framework to Analyse Environments for Learning Programming (1993) — Rogalski, Samurçay — NATO ASI Series [book-chapter] | DOI: 10.1007/978-3-662-11334-9_2 | score: 32.9

@@ -1,0 +1,31 @@
+# Quinto ciclo (2026-11-05 a 2026-11-06), eixo 3, os textos das DCs: bdtd
+
+Saída do `buscar_literatura.py` da skill `escrita-academica`, reescrita uma linha por trabalho; os resumos foram tirados.
+
+<!-- saidas/024-bdtd-dimens-es-cognitivas.txt -->
+## BDTD: 'dimensões cognitivas' — 1689 resultados (mostrando 20)
+## A BDTD não filtra por área aqui: descarte o que for de outro campo.
+- Uma análise do design em tempos de hipermodernismo: do contexto político às dimensões cognitivas e comunicativas (2013) | Arruda, Marina Silveira — PUC_SP [dissertação] | https://tede2.pucsp.br/handle/handle/4496
+- Formas de recategorização e transcategorização em narrativas orais amazônicas: dimensões cognitivo-culturais (2024) | SOUZA, Carla Daniele Baia de — UFOPA [dissertação] | https://repositorio.ufopa.edu.br/jspui/handle/123456789/1725
+- Representação do conhecimento em biblioteca virtual temática em saúde: dimensões cognitivas do processo de conceitualização de tema (2012) | Esteves, Marcia Cristina Silva — MB [dissertação] | http://www.repositorio.mar.mil.br/handle/ripcmb/844786
+- Representação do conhecimento em biblioteca virtual temática em saúde: dimensões cognitivas do processo de conceitualização de tema (2012) | Esteves, Marcia Cristina Silva — IBICT [dissertação] | http://ridi.ibict.br/handle/123456789/775
+- Dimensões ambientais, comportamentais e cognitivas: um estudo sobre efetividade de aprendizagem em língua portuguesa em Escolas Municipais de Santa Rita/PB (2025) | Silva, Maria Juscilene Nestor da — UFPB [dissertação] | https://repositorio.ufpb.br/jspui/handle/123456789/37231
+- Teste de percepção de dimensões emocionais do medo (TPDE-M) : um estudo de construção e evidências de validade (2020) | ALBUQUERQUE, Emily Souza Gaião e — UFPE [tese] | https://repositorio.ufpe.br/handle/123456789/40010
+- Jorge Amado, cacau... e o que mais ilhéus tem?: um estudo das dimensões da imagem do destino turístico (2016) | Lílian Dominguez Santana — UFMG [dissertação] | https://hdl.handle.net/1843/BUBD-A9WEYR
+- Estudo da associação do alelo E4 da apolipoproteína E (APOE) com o comprometimento cognitivo e com as dimensões da cognição em idososvivendo em comunidade: projeto Bambuí (2014) | Santos, Sandra Regina Quintino dos — FIOCRUZ [tese] | https://arca.fiocruz.br/handle/icict/10047
+- Viver na terceira idade: dimensões de componentes cognitivos e valorativos de atitudes, identificadas em pessoas idosas do sexo feminino (2010) | Oliveira, Lupercio Luiz de — USP [tese] | —
+- O estilo cognitivo verbal e das imagens objeto/espacial: Três dimensões psicológicas apontando caminhos para a compreensão de aspectos da resolução de problemas matemáticos. (2013) | Pacheco, Auxiliadora Baraldi — UFPE [tese] | https://repositorio.ufpe.br/handle/123456789/10457
+- Geometria das dimensões e quadridimensionalidade (2019) | Souza, Samuel de — PUC_SP [tese] | https://tede2.pucsp.br/handle/handle/22934
+- Trajetórias individuais no mercado de trabalho e habilidades: uma análise estrutural (2024) | Rosa, João Pedro de Andrade — USP [dissertação] | —
+- Habilidades linguística, cognitiva, sociocultural e socioemocional no currículo paulista de língua inglesa para os anos iniciais do ensino fundamental: uma análise crítico-reflexiva à luz de dimensões do letramento (2025) | Buto, Marcia Yoshiko — UFSCAR [dissertação] | https://hdl.handle.net/20.500.14289/22795
+- Em direção a agentes pedagógicos com dimensões afetivas (2001) | Bercht, Magda — UFRGS [tese] | http://hdl.handle.net/10183/1329
+- Habilidades cognitivas em idosas usuárias de benzodiazepínicos (2007) | Bicca, Mônica Giaretton — PUC_RS [dissertação] | http://tede2.pucrs.br/tede2/handle/tede/802
+- O sistema de comunicação mãe-bebê: estudo das dimensões que compõem as trocas mediadas por objetos (2004) | Christine Chaves da Silva, Emmanuelle — UFPE [dissertação] | https://repositorio.ufpe.br/handle/123456789/8768
+- Dimensões de sintomas e funcionamento executivo em indivíduos com esquizofrenia (2019) | Franco, Ana Luiza de Mello [UNIFESP] — UNIFESP [dissertação] | https://sucupira.capes.gov.br/sucupira/public/consultas/coleta/trabalhoConclusao/viewTrabalhoConclusao.jsf?popup=true&id_trabalho=7690624
+- Dimensões da satisfação do paciente geriátrico com a assistência fisioterapêutica (2009) | Diógenes, Talita Pascalle Macedo — UFRN [dissertação] | https://repositorio.ufrn.br/jspui/handle/123456789/13251
+- Estilos cognitivos de universitarios e iniciação cientifica (1998) | Bariani, Isabel Cristina Dib — UNICAMP [tese] | https://hdl.handle.net/20.500.12733/1585609
+- Arte na Escola: Praticas Pedagogicas e Dimensoes Interdisciplinares (2009) | Cavalcante, Maria Jossilene Vidal — UECE [dissertação] | https://siduece.uece.br/siduece/trabalhoAcademicoPublico.jsf?id=57422
+
+<!-- saidas/045-bdtd-dimens-es-cognitivas-nota-o.txt -->
+## BDTD: '"dimensões cognitivas" notação' — 0 resultados (mostrando 0)
+## A BDTD não filtra por área aqui: descarte o que for de outro campo.

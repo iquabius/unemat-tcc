@@ -1,0 +1,36 @@
+# Quinto ciclo (2026-11-05 a 2026-11-06), eixo 5, separar o modelo do toolkit: doi
+
+Saída do `buscar_literatura.py` da skill `escrita-academica`, reescrita uma linha por trabalho; os resumos foram tirados.
+
+<!-- saidas/19-doi-Plat-Forms-A-Web-Development-Platform-Comparison-.txt -->
+== doi Plat_Forms: A Web Development Platform Comparison --autor Prechelt
+## Candidatos para 'Plat_Forms: A Web Development Platform Comparison'
+## Confira título, autores e ano antes de aceitar um DOI. Relatórios técnicos,
+## livros antigos e páginas web muitas vezes não têm DOI.
+## OpenAlex
+- Plat_Forms: A Web Development Platform Comparison by an Exploratory Experiment Searching for Emergent Platform Properties (2010) | Lutz Prechelt — IEEE Transactions on Software Engineering [article] | DOI: 10.1109/tse.2010.22 | citações: 26 | https://openalex.org/W2114827655
+- Plat_Forms -- a contest: The web development platform comparison (2008) | Lutz Prechelt — arXiv (Cornell University) [preprint] | DOI: 10.48550/arxiv.0805.0650 | citações: 3 | https://openalex.org/W1797201115
+- Plat_Forms 2007: The Web Development Platform Comparison — Evaluation and Results (2007) | Lutz Prechelt — — [article] | DOI: sem DOI | citações: 4 | https://openalex.org/W2184939666
+## Crossref
+- Plat_Forms: A Web Development Platform Comparison by an Exploratory Experiment Searching for Emergent Platform Properties (2011) — Prechelt — IEEE Transactions on Software Engineering [journal-article] | DOI: 10.1109/tse.2010.22 | score: 38.0
+- Plat_Forms (2010) — Prechelt — Communications of the ACM [journal-article] | DOI: 10.1145/1787234.1787271 | score: 26.1
+- Plat-Arch-204 Salesforce Platform Architect Prep Guide (2026) — Bultoc — — [report] | DOI: 10.55277/researchhub.zmry4ts1 | score: 24.0
+
+<!-- saidas/20-doi-Using-Cognitive-Dimensions-to-Compare-Prototyping-.txt -->
+== doi Using Cognitive Dimensions to Compare Prototyping Techniques
+## Candidatos para 'Using Cognitive Dimensions to Compare Prototyping Techniques'
+## Confira título, autores e ano antes de aceitar um DOI. Relatórios técnicos,
+## livros antigos e páginas web muitas vezes não têm DOI.
+## OpenAlex
+- Using cognitive dimensions to compare prototyping techniques (2003) | Andy Dearden, Jawed Siddiqi, Amir M. Naghsh — — [article] | DOI: sem DOI | citações: 4 | https://openalex.org/W2181982105
+## Crossref
+- DEMOCRATIZING DEEP-SEA TECHNOLOGY DEVELOPMENT USING RAPID PROTOTYPING TECHNIQUES (None) — Motsenbocker — — [dissertation] | DOI: 10.23860/diss-4464 | score: 24.5
+- A Quantitative Assessment to Compare the Dimensions of the Alveolar Ridge Width Using Different Techniques for Implant Placement (2023) — Mulla, Pandey, Gaur — Cureus [journal-article] | DOI: 10.7759/cureus.46611 | score: 23.9
+- SOC Prototyping and Debug Techniques (2018) — Taraate — Advanced HDL Synthesis and SOC Prototyping [book-chapter] | DOI: 10.1007/978-981-10-8776-9_15 | score: 23.4
+
+<!-- saidas/21-doi-Using-the-cognitive-dimensions-framework-to-evalua.txt -->
+== doi Using the cognitive dimensions framework to evaluate the usability of a class library --autor Clarke
+## Candidatos para 'Using the cognitive dimensions framework to evaluate the usability of a class library'
+## Confira título, autores e ano antes de aceitar um DOI. Relatórios técnicos,
+## livros antigos e páginas web muitas vezes não têm DOI.
+Erro HTTP 429 em https://api.openalex.org/works?filter=title.search%3AUsing+the+cognitive+dimensions+framework+to+evaluate+the+usability+of+a+class+library&per-page=3&select=id%2Cdoi%2Cdisplay_name%2Cpublication_year%2Ccited_by_count%2Ctype%2Cprimary_location%2Cauthorships%2Cabstract_inverted_index: {"error":"Rate limit exceeded","message":"Insufficient budget. This request has no API key, so it counts against the free daily budget shared by everyone on your network's IP address, and that budget is used up ($0.0009 remaining; resets at midnight UTC). Use your own key instead: add ?api_key=YOUR_

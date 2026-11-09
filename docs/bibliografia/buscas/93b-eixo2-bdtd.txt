@@ -1,0 +1,25 @@
+# Quinto ciclo (2026-11-05 a 2026-11-06), eixo 2, PR e React: bdtd
+
+Saída do `buscar_literatura.py` da skill `escrita-academica`, reescrita uma linha por trabalho; os resumos foram tirados.
+
+<!-- saidas/013-bdtd-programa-o-reativa.txt -->
+## BDTD: '"programação reativa"' — 14 resultados (mostrando 14)
+## A BDTD não filtra por área aqui: descarte o que for de outro campo.
+- Uma abordagem ACO para a programação reativa da produção (2010) | Fonseca, Marcos Abraão de Souza — UFSCAR [dissertação] | https://repositorio.ufscar.br/handle/20.500.14289/454
+- Estratégia de modelagem da tarefa de programação reativa da produção (2009) | Montoro, Flavio Aldrovandi — UFSCAR [dissertação] | https://repositorio.ufscar.br/handle/20.500.14289/483
+- Proposta de um procedimento de programação reativa online de FMS (1996) | Politano, Paulo Rogério — USP [tese] | —
+- Algoritmo genético com operador de transgenia para minimização de makespan da programação reativa da produção (2016) | Viana, Monique Simplicio — UFSCAR [dissertação] | https://repositorio.ufscar.br/handle/20.500.14289/9087
+- Algoritmo genético-tabu para a programação reativa da produção em um sistema de manufatura com recursos compartilhados (2009) | Duarte, Ageu Morais — UFSCAR [dissertação] | https://repositorio.ufscar.br/handle/20.500.14289/440
+- Unveiling the usability of reactive programming APIs: findings, tools, and recommendations (2024) | LIMA, Carlos Eduardo Zimmerle de — UFPE [tese] | https://repositorio.ufpe.br/handle/123456789/64485
+- Reactive methodologies to infinite text processing (2021) | João Saffran de Rezende — UFMG [dissertação] | https://hdl.handle.net/1843/58695
+- Estratégia de modelagem por algoritmo genético adaptativo para programação reativa da produção de produtos com uso simultâneo de máquinas e sistemas de transporte em sistemas de manufatura (2008) | Sanches, Danilo Sipoli — UFSCAR [dissertação] | https://repositorio.ufscar.br/handle/20.500.14289/387
+- Uma estrutura de vizinhança baseada em árvore de cobertura aplicada em uma colaboração de algoritmo genético e VNS para a minimização de makespan em problemas de programação reativa da produção (2015) | Tuma, Carlos Cesar Mansur — UFSCAR [tese] | https://repositorio.ufscar.br/handle/20.500.14289/7522
+- Um método de busca usando algoritmo genético para programação reativa da produção de sistemas de manufatura com recursos compartilhados (2007) | Deriz, Ana Claudia — UFSCAR [dissertação] | https://repositorio.ufscar.br/handle/20.500.14289/462
+- [en] A COMPARISON OF THE STRUCTURED REACTIVE PROGRAMMING AND REACTIVEX MODELS IN SOFT REAL TIME APPLICATIONS (2021) | THIAGO DUARTE NAVES — PUC_RIO [tese] | https://www.maxwell.vrac.puc-rio.br/colecao.php?strSecao=resultado&nrSeq=53553&idi=1
+- ASYNCRFJ: uma abordagem assíncrona à programação orientada a objeto reativa (2018) | Cardoso, Diogo João — UFSM [dissertação] | http://repositorio.ufsm.br/handle/1/16315
+- Uma abordagem para construção de microsserviços reativos baseadas em filas assíncronas (2018) | Brilhante, Jonathan Lincoln Gandhi Andrade Pires — UFPB [dissertação] | https://repositorio.ufpb.br/jspui/handle/123456789/13820
+- SQLStreamify: middleware baseado em microsserviços fornecendo transações de leitura de fluxo de dados em SGBDs (2021) | Silva, Aurélio Carlos Prado [UNESP] — UNESP [dissertação] | http://hdl.handle.net/11449/217042
+
+<!-- saidas/014-bdtd-react-programa-o-declarativa-interface.txt -->
+## BDTD: 'React programação declarativa interface' — 0 resultados (mostrando 0)
+## A BDTD não filtra por área aqui: descarte o que for de outro campo.
