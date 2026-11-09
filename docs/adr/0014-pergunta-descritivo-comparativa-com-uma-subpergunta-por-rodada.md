@@ -4,16 +4,21 @@
 resposta da introdução de 2017, com a pergunta em três formulações, uma
 sobre software em larga escala, que interfaces pequenas não respondem, e
 um objetivo geral sem critério. Com a avaliação em três rodadas (ADR
-0029), a segunda e a terceira ficariam sem pergunta.
+0029), a segunda e a terceira ficariam sem pergunta. E o objetivo da
+síntese prometia o que cada modelo de programação facilita, sem dizer
+em que atividade, um juízo que as DCs não fazem sozinhas (Blackwell e
+Green 2003, p. 115).
 
 Critérios:
 
 - a pergunta pede diferenças, e não qual é melhor, como as DCs;
 - diz a unidade comparada, o modelo de programação, e onde está a
   evidência, a notação do código (ADR 0021);
-- cada rodada responde a uma pergunta subordinada à principal;
+- cada rodada, das três do ADR 0029, responde a uma pergunta
+  subordinada à principal;
 - cada objetivo específico é um passo para responder à pergunta;
-- as rodadas são as três do ADR 0029.
+- a síntese diz a quem escolhe uma tecnologia o que a diferença pesa
+  numa atividade dita, separável do que as DCs descrevem.
 
 A pergunta é descritivo-comparativa, com uma subpergunta por rodada
 (redação aceita pelo autor em 2026-10-31, com "requisitos de combinação
@@ -53,12 +58,51 @@ implementam as sete interfaces no Web Component, no Lit, no React e no
 Solid, estendem-nas
 na segunda rodada e refatoram três delas na terceira, um modo por passo
 (ADRs 0002, 0013 e 0029), avaliam-nas pelas 14 DCs em cada rodada (ADR
-0017) e sintetizam, por exigência de coordenação, o que cada modelo de
-programação facilita e o que dificulta, e não as vantagens e
-desvantagens, um juízo que as DCs não fazem (decisões do autor em
-2026-10-09). Os programas de processamento de listas, que não são passo
-para o objetivo geral, vão para a fundamentação (`modelos.org`).
+0017) e sintetizam em duas camadas (decisão do autor em 2026-11-07). Os
+programas de processamento de listas, que não são passo para o objetivo
+geral, vão para a fundamentação (`modelos.org`).
 
+A primeira camada, a central, dá por exigência de coordenação a posição
+de cada modelo de programação nas DCs e as trocas entre elas, o que as
+DCs servem para descrever (Moody 2009, p. 152), e responde à P1 e às
+subperguntas. A segunda, separável e marcada, é a adequação à
+atividade: o que essa posição facilita ou dificulta na procura, na
+compreensão e na modificação, por DC, sem saldo entre DCs e fora da
+tabela-síntese. Ela responde à pergunta fundamental das DCs, se as
+atividades pretendidas são "adequately supported" (Blackwell e Green
+2003, p. 112), pelo confronto dos perfis (p. 118). Na segunda e na
+terceira rodada, o perfil é o da modificação (Green e Blackwell 1998,
+p. 42, fig. 19), que Blackwell e Green (2003, p. 118) chamam de
+"tentative"; na primeira, sem perfil publicado da procura nem da
+compreensão, o critério é do trabalho, declarado e fixado no plano antes
+da leitura, e só nas DCs que ele cobre: a compreensão depende de a
+estrutura da notação combinar com a pergunta (Green e Petre 1996, p.
+136), e seguir uma dependência custa mais com a trilha longa e
+ramificada (Green e Blackwell 1998, p. 17). Onde as fontes se
+contradizem, o texto o diz: Moody critica o uso das DCs como critério
+de avaliação, e a objeção cai sobretudo no critério da primeira rodada.
+A separação é do trabalho: Kiss (2014, p. 97) traz os dois tipos de
+afirmação, misturados.
+
+Em vez de: sintetizar, por exigência, o que cada modelo facilita e o
+que dificulta, sem nomear a atividade (decisão do autor em 2026-10-09,
+no lugar de "vantagens e desvantagens"); fugia das vantagens, um juízo
+que as DCs não fazem, mas facilitar sem atividade ainda é juízo, e a
+síntese não separava a posição dele (falha o quinto critério).
+Em vez de: o "facilita" numa camada só, pelo perfil da modificação na
+segunda e na terceira rodada e por critério declarado na primeira;
+mantém a promessa a quem escolhe, mas a posição e o juízo dividem a
+célula, e o leitor que recusa o critério do trabalho perde a síntese
+inteira (falha o quinto).
+Em vez de: só descrever na primeira rodada e dizer o que facilita só na
+modificação, pelo perfil publicado; usa só critério de fonte, mas a
+primeira rodada, que lê as sete interfaces nas quatro tecnologias do
+núcleo, não diria nada a quem escolhe, e "usabilidade" mudaria de sentido entre as rodadas (falha o
+quinto).
+Em vez de: só a posição, sem o "facilita" em rodada nenhuma; é o que
+as DCs sustentam sem objeção (Moody 2009, p. 152), mas o problema da
+introdução traz afirmações com direção, e o leitor ficaria sem a
+atividade em que a diferença pesa (falha o quinto).
 Em vez de: a P1 entre "os três modelos de programação" e a P1.2 sobre a
 biblioteca que o ecossistema de cada tecnologia mais usa (decisões de
 2026-10-25 e 2026-10-29); a P1 nomeava os modelos, e a P1.2 media o
@@ -83,11 +127,19 @@ gerenciamento de estado; a P1 diz um espectro, mais longo de ler que
 três nomes; o que não aparece no código, como o desempenho, fica fora;
 o título, a introdução e a análise do Contador em `comparacao.org` se
 reescrevem, e a mudança, a segunda desde a v0.12, se justifica ao curso
-e aos orientadores.
+e aos orientadores. A adequação à atividade da primeira rodada vem de
+critério do trabalho, e não de perfil publicado; o perfil da
+modificação cobre seis das 14 DCs e é tentativo; a relevância promete
+menos que o "facilita" de 2026-10-09; e o capítulo da comparação ganha
+uma subseção e uma tabela da segunda camada.
 
 Fontes: `texto/fontes/easterbrook2008.org`; revisão da introdução de
 2026-09-23 (Wazlawick); `docs/processo/projeto-de-2017.md`;
 `tmp/pesquisas/2026-10-13-rotulos-subperguntas.md` (fora do git);
+Blackwell e Green (2003, p. 112, 115 e 118); Green e Blackwell (1998,
+p. 17 e 42); Green e Petre (1996, p. 136); Moody (2009, p. 152); Kiss
+(2014, p. 97); `tmp/revisao/2026-11-05-elos-da-cadeia/elo-3.md` e as
+revisões em `buscas/elo3/` (fora do git), decisões 1 e 6a;
 `docs/paradigma-modelo-e-notacao.md`, seção "Unidade comparada e
 evidência: o TCC compara categorias"; tarefas tcc-xep, tcc-vgrx e
 tcc-uji5.
