@@ -1,0 +1,25 @@
+#+title: xia2018: Xia et al. (2018), Measuring Program Comprehension: A Large-Scale Field Study with Professionals
+#+startup: overview
+
+* [[file:../intro.org::O desenvolvimento de interfaces gráficas é difícil][intro: O desenvolvimento de interfaces gráficas é difícil]], p. 951
+- Frase: “E a compreensão pesa no trabalho: num estudo de campo com 78
+  desenvolvedores profissionais, as atividades de compreensão do programa,
+  que incluem ler tutoriais no navegador, ocuparam em média 58% do tempo
+  deles (Xia et al., 2018, p. 951).”
+- Trecho: “we can perform a more realistic investigation of program
+  comprehension activities, through a field study of program comprehension
+  in practice across a total of seven real projects, on 78 professional
+  developers, and amounting to 3,148 working hours” e “on average
+  developers spend 58 percent of their time on program comprehension
+  activities” (resumo, p. 951); a compreensão inclui “reading and
+  understanding tutorials in web browsers” (p. 951).
+- Lido em: =acervo/xia2018-program-comprehension.pdf=, p. 1 do PDF.
+- Observação: os 58% não são só leitura de código: o estudo conta também
+  o que se lê no navegador (soluções de bugs, sugestões de implementação,
+  guias de instalação) e os documentos de projeto lidos em editores de
+  texto (RQ2, na seção 3). A frase diz só os tutoriais no navegador, que
+  o resumo da p. 951 nomeia; a documentação, que o estudo põe nos
+  editores de texto, saiu dela em 2026-11-08. O estudo não trata de interfaces gráficas; a frase só
+  motiva o peso da compreensão, que Fischer et al. (2007), na frase
+  anterior, dizem que o estilo orientado a eventos complica.
+- Conferido: 2026-11-08.

@@ -15,6 +15,10 @@ sub-rotinas que o /toolkit/ chama quando ocorrem ações do usuário
 [[cite:myers1994][p. 75 e 79]].
 Esse estilo, orientado a eventos, complica muito a compreensão e a manutenção do
 programa [[cite:fischer2007][p. 134]].
+E a compreensão pesa no trabalho: num estudo de campo com 78 desenvolvedores
+profissionais, as atividades de compreensão do programa, que incluem ler
+tutoriais no navegador, ocuparam em média 58% do tempo deles
+[[cite:xia2018][p. 951]].
 Como [[textcite:kiss2014][p. 5]], este trabalho não aborda, apesar da
 importância, o projeto da interface gráfica e a usabilidade dela para quem a
 usa, e trata do desenvolvimento de interfaces do ponto de vista da programação.
