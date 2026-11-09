@@ -49,7 +49,7 @@
 * [[file:../modelos.org::avaliaram com usuários duas][modelos: avaliaram com usuários duas]], p. 677 (o resultado)
 - Frase: “Os signals escondem quais eventos disparam cada mudança da
   tela, uma dependência oculta, e o ambiente de execução do Vega dificulta
-  depurar no navegador, o que tira visibilidade; para os autores, a
+  depurar no navegador, o que tira visibilidade, mas, para os autores, a
   consistência maior e a viscosidade menor compensam essas perdas
   (Satyanarayan et al., 2014, p. 677).”
 - Trecho: “Abstracting streams and signals also introduces hidden
