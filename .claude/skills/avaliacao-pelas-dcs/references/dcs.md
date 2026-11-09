@@ -68,8 +68,14 @@ tabela se lê com a mesma ficha, sem o peso publicado.
   function is called" e "discovering structure or algorithm". Nenhuma
   fonte publica o perfil ideal dessas duas atividades; a figura 19 de
   Green e Blackwell (1998, p. 42) cobre transcrição, incrementação,
-  modificação e exploração. Por isso a primeira rodada descreve, e não compara com
-  perfil.
+  modificação e exploração. Por isso a primeira rodada não compara com
+  perfil publicado: a adequação à atividade segue um critério do
+  trabalho, declarado no plano, que vale só em três DCs. Nas
+  dependências ocultas e na visibilidade, a trilha longa e ramificada
+  custa mais (Green e Petre 1996, p. 155 e 162; Green e Blackwell 1998,
+  p. 17); na expressividade de papel, conta quão fácil é dizer para que
+  serve cada parte (Green e Petre 1996, p. 158); e a compreensão depende
+  de a estrutura da notação combinar com a pergunta (p. 136).
 - **Segunda e terceira rodadas: modificação.** Na figura 19 (p. 42), para a modificação,
   viscosidade e dependências ocultas são "harmful", compromisso
   prematuro "harmful", barreira de abstração "harmful", fome de
@@ -179,11 +185,26 @@ tabela se lê com a mesma ficha, sem o peso publicado.
   classe ou o atributo do esqueleto HTML que o `querySelector` procura);
   a lista de dependências escrita à mão (no React, a do `useEffect` e a
   do `useMemo`).
+- Trilha: por exigência, as três perguntas do plano, adaptadas de
+  Courtney (2003, p. 119): o que um evento faz ao estado (para a
+  frente), que partes alteram um estado (para trás) e como uma parte
+  afeta outra. A resposta é a trilha de linhas que o leitor segue, com
+  o comprimento (quantas linhas e arquivos) e as ramificações, porque
+  "Search cost is a function of the length of the trail, the amount of
+  branching, and the effort required to follow each link" (Green e
+  Blackwell 1998, p. 17). O trecho em que a trilha passa pelo que a
+  tecnologia executa sem estar escrito (a re-renderização, o
+  agendamento) conta como dependência oculta e se aponta entre as duas
+  linhas escritas que o cercam. Na segunda rodada, a trilha se refaz na
+  saída do `git diff` de cada mudança; na terceira, em cada passo.
 - Parte: ligação entre coordenação e tela.
 - Armadilhas: confundir com visibilidade: "Visibility measures the number
   of steps needed to make a given item visible, hidden dependencies
   describes whether relationships are manifest" (Green e Petre 1996,
-  p. 162); contar dependências que a interface impõe (armadilha geral 4).
+  p. 162); contar dependências que a interface impõe (armadilha geral 4);
+  levar das perguntas de Courtney o veredito dele, de que no imperativo
+  o raciocínio "is simply not tractable" (p. 119), tirado do diagrama da
+  especificação, e não do código.
 
 ## 7. Expressividade de papel
 

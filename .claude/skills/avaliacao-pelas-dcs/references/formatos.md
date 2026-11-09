@@ -26,9 +26,19 @@ Commit lido: <sha> (<data>). Atividade: <busca e compreensão | modificação>
   provisório>).
 - ...
 
+Perfil ou critério da adequação à atividade: <fig. 19 de Green e
+Blackwell 1998, p. 42, com Blackwell e Green 2003, p. 118 | critério do
+trabalho, nas dependências ocultas, na visibilidade e na expressividade
+de papel>.
+
 ## Perguntas de leitura
+Fixadas antes da leitura; não mudam depois de ver o código.
+
 1. <exigência de coordenação ou mudança>: onde cada tecnologia escreve
    <...>?
+   - DC 6 (Courtney 2003, p. 119, adaptadas): o que <evento> faz a
+     <estado>? Que partes alteram <estado>? Como <parte> afeta
+     <outra parte>?
 2. ...
 
 ## Comparações
@@ -158,13 +168,15 @@ Commit lido: <sha>. Texto revisado: `texto/<capítulo>.org`, linhas
 2. [armadilha: <nome>] ...
 3. [contradição] ...
 4. [lacuna] ...
-5. [termo] ...
+5. [camadas] ...
+6. [termo] ...
 
 (DC sem apontamento: "nada a apontar".)
 
 ## Origem das posições
-- <DC>, <modelo de programação>: autor | autor, depois da revisão
-  (apontamento <n>) | agente, aceito pelo autor.
+- <DC>, <modelo de programação>, <exigência>: <posição | dividida
+  (<interface>: <posição>; <interface>: <posição>)>; autor | autor,
+  depois da revisão (apontamento <n>) | agente, aceito pelo autor.
 ```
 
 A linha do commit do texto resume a lista: `Origem das posições: autor

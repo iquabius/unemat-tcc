@@ -38,6 +38,11 @@ Referências desta skill:
    melhor. A revisão aponta e pergunta; não reescreve a conclusão. Assim o
    autor não lê a conclusão do agente antes da própria (ancoragem), e a
    declaração de uso de IA (tcc-gjw) pode dizer que a avaliação é dele.
+   Vale para as duas camadas da síntese (`texto/comparacao.org`, "Por
+   isso, a síntese tem duas camadas"): a posição de cada modelo de
+   programação em cada DC, que vai à tabela-síntese, e a adequação à
+   atividade, o que essa posição facilita ou dificulta numa atividade,
+   fora dela. O guia não antecipa nenhuma das duas.
 2. **Sinal escrito.** Uma diferença entre modelos de programação só conta
    numa DC quando se aponta o sinal escrito na notação, com `arquivo:linha`
    (ADR 0021, a partir de Green e Petre 1996, p. 150). Diferença de
@@ -102,7 +107,9 @@ Entrada: a interface e a rodada. Saída: `plano.md` (modelo em
    rodada, sem seleção prévia por perfil de atividade (ADR 0017, decisão
    do autor de 2026-10-24); o perfil só muda o peso e a pergunta de cada
    uma (`references/dcs.md`, "Atividade da rodada"; só a modificação tem
-   perfil publicado):
+   perfil publicado, e a procura e a compreensão têm o critério do
+   trabalho, em três DCs). O plano diz a atividade e de onde vem o perfil
+   ou o critério, que a adequação à atividade cita:
    - Primeira rodada: busca e compreensão exploratória. O leitor procura
      onde o código escreve cada exigência de coordenação da interface
      (especificação em
@@ -128,7 +135,13 @@ Entrada: a interface e a rodada. Saída: `plano.md` (modelo em
 4. **Perguntas de leitura**, uma por exigência de coordenação da interface:
    onde a notação escreve o evento que muda o estado, o derivado, a tela,
    a assincronia e a limpeza ao sair da tela. Na segunda rodada, uma por mudança: que
-   trechos a mudança toca, quantos e por quê.
+   trechos a mudança toca, quantos e por quê. As perguntas ficam fixadas
+   no plano, antes da leitura, e não mudam depois de ver o código. Na DC
+   6, cada exigência ganha as três perguntas adaptadas de Courtney (2003,
+   p. 119), com o evento no lugar do botão e a parte no lugar do
+   componente: o que um evento faz ao estado, que partes alteram um
+   estado e como uma parte afeta outra (`references/dcs.md`, DC 6). Do
+   Courtney fica só a pergunta, e não o veredito dele sobre o imperativo.
 5. **Comparações da rodada**: as células do modelo de programação, a
    combinação de um modo da propagação e um da orquestração (ADR 0021),
    e os passos do núcleo, cada um com o modo que muda (ADR 0013). Na
@@ -284,6 +297,14 @@ O autor lê o código com o guia e dita a análise pelo Wispr Flow, por DC.
   diferença entre os modelos fica mantida, ampliada, reduzida, anulada,
   invertida ou surgida (ADR 0017; `docs/metodo-da-avaliacao.md`, seção
   "O que muda entre rodadas: vocabulário").
+- Em cada DC, o registro diz a exigência de coordenação em que a
+  diferença aparece e a parte da notação (coordenação, montagem da tela
+  ou ligação), como o `texto/comparacao.org` pede ("Em cada DC, a
+  análise aponta a exigência"); é por ele que se monta a segunda tabela,
+  por exigência.
+- A adequação à atividade, quando o autor a dita, vai à parte da
+  posição, DC a DC, com a atividade e de onde vem o perfil ou o
+  critério.
 - Se o autor pedir a opinião do agente numa DC, dê-a marcada como do
   agente, depois de ele ter ditado a dele, e registre a origem (passo 4).
 
@@ -304,8 +325,21 @@ cada DC do texto ditado:
    com o outro modo no outro eixo), outro passo do núcleo ou outra
    interface contradizem a conclusão? (ADRs 0013, 0017 e 0029.)
 4. **Lacunas**: DC sem posição ditada, tecnologia da rodada sem
-   menção, célula sem o valor da mudança entre rodadas.
-5. **Termos**: palavras que o `GLOSSARY.md` manda evitar ("paradigma"
+   menção, célula sem o valor da mudança entre rodadas, diferença sem a
+   exigência em que aparece.
+5. **Camadas**: a adequação à atividade nomeia a atividade e a fonte do
+   perfil (Blackwell e Green 2003, p. 118, ao lado de Green e Blackwell
+   1998, fig. 19, p. 42, na modificação) ou o critério do trabalho (na
+   procura e na compreensão, só nas três DCs dele), e não entra na
+   célula nem faz saldo entre DCs. Quando duas interfaces apontam em
+   sentidos opostos para o mesmo modelo na mesma DC, a célula leva a
+   marca "dividida" no lugar da posição, e as duas posições vão à
+   segunda tabela, cada uma com a interface; "sem diferença" numa
+   interface não conta como sentido oposto. A exigência que só uma
+   interface traz leva "uma interface"; nas colunas da terceira rodada,
+   a que a Busca, o Login e o Placar ao Vivo não trazem, "fora da
+   rodada" (`texto/comparacao.org`, a tabela-síntese e a segunda tabela).
+6. **Termos**: palavras que o `GLOSSARY.md` manda evitar ("paradigma"
    para o que se compara, "expressividade" sozinha, "reativo" no nome de
    um modelo de programação).
 
