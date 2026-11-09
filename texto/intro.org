@@ -368,15 +368,15 @@ desempenho e o tempo de resposta da interface [[cite:khalili2026][p. 2250]].
   impacto que um adotado por uma comunidade [[cite:sim2003][p. 76]].
 
   O delineamento compara categorias, e não artefatos: cada [[gls:modelo-prog]]
-  tem uma [[gls:tecnologia]] no [[gls:nucleo]], e o [[gls:perfil]] dele
-  generaliza a partir dela.
-  Os passos também isolam pouco: o do Web Component ao React muda também a
-  [[gls:montagem]] e o [[gls:modelo-compon]], de uma classe a uma função, e a
-  análise separa pelo [[gls:sinal-escrito]] na [[gls:notacao]] o que vem de cada
-  mudança.
+  tem uma [[gls:tecnologia]] no [[gls:nucleo]], ou duas, no caso do Lit e do
+  React, e o [[gls:perfil]] dele generaliza a partir delas.
+  Os passos também isolam pouco: o do Web Component ao Lit muda também a
+  [[gls:montagem]] das partes repetidas e, em duas interfaces, a alteração do
+  estado, do lugar à cópia.
+  A análise separa pelo [[gls:sinal-escrito]] na [[gls:notacao]] o que vem de
+  cada mudança.
   Atribuir as diferenças aos passos supõe que eles se somam, o que só o quadrado
-  do Web Component, do React e dos dois com RxJS testa, na terceira
-  [[gls:rodada]].
+  do React, do Solid e dos dois com RxJS testa, na terceira [[gls:rodada]].
 
   Além desta introdução, o texto tem três seções.
   A seção ref:chap:prog reúne os conceitos em que o trabalho se apoia, dos
