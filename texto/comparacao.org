@@ -737,12 +737,32 @@
   A coluna do modelo do Lit e do React, a mesma célula, se divide em duas, uma
   por [[gls:tecnologia]], para ficar à vista onde as duas discordam.
   Cada célula dá a [[gls:posicao]] do modelo na [[gls:dc]] e de que interface
-  vem a evidência, e a mesma tabela se lê por [[gls:exigencia]].
+  vem a evidência.
+  Quando duas interfaces apontam em sentidos opostos para o mesmo modelo na
+  mesma [[gls:dc]], a célula leva a marca /dividida/ no lugar da
+  [[gls:posicao]]; “sem diferença” numa interface não conta como sentido oposto.
   Da primeira [[gls:rodada]] para as outras duas, a linha de cada [[gls:dc]] diz
   se a diferença entre os [[glspl:modelo-prog]] fica /mantida/, /ampliada/,
   /reduzida/, /anulada/, /invertida/ ou /surgida/, e a célula diz se a
   [[gls:posicao]] do modelo /sobe/, /desce/ ou /fica igual/.
-  Esses rótulos são deste trabalho, e não de uma fonte.
+
+  Uma segunda tabela, com uma linha por [[gls:exigencia]] e uma coluna por
+  modelo, diz em que [[glspl:dc]] cada modelo difere nela, com a
+  [[gls:posicao]].
+  Nela ficam as posições de uma célula /dividida/, cada uma com a interface, e o
+  movimento dessa célula entre as rodadas se lê por [[gls:exigencia]].
+  A [[gls:exigencia]] que só uma interface traz leva a marca /uma interface/,
+  porque ali a [[gls:posicao]] não se separa da interface.
+  Nas colunas da terceira [[gls:rodada]], a que a Busca, o Login e o Placar ao
+  Vivo não trazem leva /fora da rodada/.
+  Esses rótulos e marcas são deste trabalho, e não de uma fonte.
+
+  A [[gls:adequacao]] fica fora das duas tabelas, numa subseção própria, depois
+  delas, com uma tabela de uma linha por [[gls:exigencia]] e uma coluna por
+  atividade.
+  Cada célula diz, [[gls:dc]] a [[gls:dc]], o que a [[gls:posicao]] facilita ou
+  dificulta naquela atividade e de onde vem o perfil ou o critério, sem saldo
+  entre as [[glspl:dc]].
 
   Quem avalia pelas [[glspl:dc]] o que construiu tem conflito de interesse e,
   num sistema implementado ao longo de muito tempo, tende a não ver os problemas
