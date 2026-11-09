@@ -13,7 +13,7 @@ recortado rente ao desenho.
 | =rx.pdf=        | RxJS           | https://raw.githubusercontent.com/ReactiveX/rxjs/master/resources/CI-CD/logo/svg/RxJs_Logo_Basic_Outline.svg | a variante oficial com contorno       |
 | =lit.pdf=       | Lit            | https://lit.dev/images/flame.svg                                                                          |                                       |
 | =solid.pdf=     | Solid          | https://www.solidjs.com/img/logo/without-wordmark/logo.svg                                                |                                       |
-| =effection.pdf= | Effection      | https://frontside.com/effection/assets/images/icon-effection.svg                                          |                                       |
+| =effect.pdf=    | Effect         | https://effect.website/_astro/effect-logo-white.Yu0soJEa.svg                                              | a variante oficial para fundo escuro, só o símbolo, sem a palavra; baixado em 2026-11-08 |
 | =cycle.pdf=     | Cycle.js       | https://cycle.js.org/img/cyclejs_logo.svg                                                                 |                                       |
 
 O uso se apoia no art. 132, IV, da Lei 9.279/1996, a citação da marca em obra

@@ -183,14 +183,18 @@
   Na terceira [[gls:rodada]], na Busca, no Login e no Placar ao Vivo, o
   [[gls:nucleo]] anda também na [[gls:orquestracao]], sem trocar de
   [[gls:tecnologia]].
+  O Effect leva o Web Component à [[gls:orquestracao]] sequencial, em que o
+  código espera o próximo evento e segue em ordem.
   O =useReducer= leva o React à [[gls:orquestracao]] por mensagem: cada evento
   vira uma ação, e uma função pura, o /reducer/, recebe o estado e a ação e
   devolve o estado seguinte cite:meta2026d.
-  O RxJS leva o Web Component e o React à [[gls:orquestracao]] por acumulação,
-  em que o estado se define sobre o [[gls:fluxo-eventos]], e, no último passo,
-  leva os derivados do React aos combinadores, em que a dependência se escreve
-  com operadores sobre [[glspl:fluxo-eventos]] que nomeiam as fontes, como o
-  =combineLatest= cite:reactivex2026.
+  No Solid, o mesmo /reducer/ se escreve sobre um /signal/.
+  O RxJS leva o React e o Solid, a partir da mensagem, à [[gls:orquestracao]]
+  por acumulação, em que o estado se define sobre o [[gls:fluxo-eventos]], com o
+  mesmo /reducer/ no =scan=.
+  No último passo, o RxJS leva os derivados do React aos combinadores, em que a
+  dependência se escreve com operadores sobre [[glspl:fluxo-eventos]] que
+  nomeiam as fontes, como o =combineLatest= cite:reactivex2026.
 
   Depois da análise, o [[gls:entorno]] do [[gls:nucleo]], o Cycle.js, parte do
   React com os derivados no RxJS, o último passo da terceira [[gls:rodada]], na
@@ -209,34 +213,36 @@
   \centering
   \begin{tikzpicture}[grade]
     % As tecnologias, uma linha da matriz por fileira de caixas: sequencial;
-    % atribuição em duas (empilhadas na célula); mensagem; acumulação em
-    % duas. As colunas: manual, por re-renderização, granular, por
-    % combinadores.
+    % atribuição em duas (o Web Component e o Lit; o React e o Solid);
+    % mensagem; acumulação em duas (o Solid com RxJS e o Cycle.js; o React com RxJS
+    % e os derivados). As colunas: manual, por re-renderização, granular,
+    % por combinadores.
     \matrix[celulas] (g) {
-      |[entorno, largo] (eff)| \nagradecom{Web Component}{com Effection} & & & \\
-      & |[entorno] (lit)| \nagrade{Lit} & & \\
+      |[nucleo, largo] (eff)| \nagradecom{Web Component}{com Effect} & & & \\
       |[nucleo, largo] (wc)| \nagrade{Web Component} &
-        |[nucleo] (react)| \nagrade{React} &
-        |[entorno, estreito] (solid)| \nagrade{Solid} & \\
-      & |[nucleo] (usered)| \nagradecom{React}{com \texttt{useReducer}} & & \\
-      |[nucleo, largo] (wcrx)| \nagradecom{Web Component}{com RxJS} &
-        |[nucleo] (reactrx)| \nagradecom{React}{com RxJS} & &
+        |[nucleo] (lit)| \nagrade{Lit} & & \\
+      & |[nucleo] (react)| \nagrade{React} &
+        |[nucleo, medio] (solid)| \nagrade{Solid} & \\
+      & |[nucleo] (usered)| \nagradecom{React}{com \texttt{useReducer}} &
+        |[nucleo, medio] (solidmsg)| \nagradecom{Solid}{com mensagem} & \\
+      & & |[nucleo, medio] (solidrx)| \nagradecom{Solid}{com RxJS} &
+        |[entorno, maislargo] (cycle)| \nagrade{Cycle.js} \\
+      & |[nucleo] (reactrx)| \nagradecom{React}{com RxJS} & &
         |[nucleo, maislargo] (reactder)| \nagradecom{React}{com derivados no RxJS} \\
-      & & & |[entorno, maislargo] (cycle)| \nagrade{Cycle.js} \\
     };
 
     % As bordas das células, tiradas das caixas: o meio de cada vão entre
     % colunas e entre fileiras, e 0,18 cm além das caixas nas bordas.
-    \coordinate (x0) at ([xshift=-0.18cm]wc.west);
-    \path (wc.east) -- (react.west) coordinate[midway] (x1);
+    \coordinate (x0) at ([xshift=-0.08cm]wc.west);
+    \path (wc.east) -- (lit.west) coordinate[midway] (x1);
     \path (react.east) -- (solid.west) coordinate[midway] (x2);
-    \path (solid.east) -- (solid.east -| reactder.west) coordinate[midway] (x3);
-    \coordinate (x4) at ([xshift=0.18cm]reactder.east);
+    \path (solidrx.east) -- (cycle.west) coordinate[midway] (x3);
+    \coordinate (x4) at ([xshift=0.08cm]reactder.east);
     \coordinate (y0) at ([yshift=0.3cm]eff.north);
-    \coordinate (y1) at ([yshift=0.3cm]lit.north);
-    \path (wc.south) -- (wc.south |- usered.north) coordinate[midway] (y2);
-    \path (usered.south) -- (reactrx.north) coordinate[midway] (y3);
-    \coordinate (y4) at ([yshift=-0.3cm]cycle.south);
+    \path (eff.south) -- (wc.north) coordinate[midway] (y1);
+    \path (react.south) -- (usered.north) coordinate[midway] (y2);
+    \path (usered.south) -- (solidrx.north) coordinate[midway] (y3);
+    \coordinate (y4) at ([yshift=-0.3cm]reactder.south);
 
     % Os tons dos cantos e as linhas, atrás das caixas.
     \begin{scope}[on background layer]
@@ -266,12 +272,11 @@
     \path (x0 |- y1) -- (x0 |- y2) coordinate[midway] (fatr);
     \path (x0 |- y2) -- (x0 |- y3) coordinate[midway] (fmsg);
     \path (x0 |- y3) -- (x0 |- y4) coordinate[midway] (facu);
-    \node[modoesq] at (fseq) {sequencial};
-    \node[modoesq] at (fatr) {por atribuição};
-    \node[modoesq] at (fmsg) {por mensagem};
-    \node[modoesq] (acu) at (facu) {por acumulação};
-    % A linha de base do lado girado, logo à esquerda do modo mais largo.
-    \coordinate (xl) at ([xshift=-0.15cm]acu.west);
+    \node[modoesq] (seq) at (fseq) {sequencial};
+    \node[modoesq, align=right] at (fatr) {por\\atribuição};
+    \node[modoesq, align=right] at (fmsg) {por\\mensagem};
+    \node[modoesq, align=right] (acu) at (facu) {por\\acumulação};
+    \coordinate (xl) at ([xshift=-0.06cm]acu.west);
     \path (xl |- y0) -- (xl |- y2) coordinate[midway] (ladoimp);
     \path (xl |- y2) -- (xl |- y4) coordinate[midway] (ladodec);
     \path (xl |- y0) -- (xl |- y4) coordinate[midway] (ladoeixo);
@@ -279,23 +284,24 @@
     \node[ladoesq] at (ladodec) {declarativo};
     \node[eixoesq] at (ladoeixo) {Orquestração (do evento ao estado)};
 
-    % As divisas entre o imperativo e o declarativo, que atravessam os
-    % rótulos dos lados.
+    % As divisas entre o imperativo e o declarativo.
     \draw[divisa] (x1 |- y4) -- ([yshift=0.95cm]x1 |- y0);
     \draw[divisa] (x4 |- y2) -- ([xshift=-0.3cm]xl |- y2);
 
     % 1.ª e 2.ª rodadas.
-    \draw[primeiras] (wc) -- (react);
-    % 3.ª rodada.
-    \draw[terceira] (wc) -- (wcrx);
+    \draw[primeiras] (wc) -- (lit);
+    \draw[primeiras] (lit) -- (react);
+    \draw[primeiras] (react) -- (solid);
+    % 3.ª rodada: os seis passos e as duas leituras sem código novo.
+    \draw[terceira] (wc) -- (eff);
     \draw[terceira] (react) -- (usered);
     \draw[terceira] (usered) -- (reactrx);
-    \draw[terceira] (wcrx) -- (reactrx);
+    \draw[terceira] (solid) -- (solidmsg);
+    \draw[terceira] (solidmsg) -- (solidrx);
     \draw[terceira] (reactrx) -- (reactder);
+    \draw[leitura] (usered) -- (solidmsg);
+    \draw[leitura] (reactrx.north east) -- (solidrx.south west);
     % Entorno.
-    \draw[doentorno] (wc) -- (eff);
-    \draw[doentorno] ([xshift=-0.15cm]wc.north east) -- ([xshift=0.15cm]lit.south west);
-    \draw[doentorno] (react) -- (solid);
     \draw[doentorno] (reactder) -- (cycle);
 
     % Legenda, em duas linhas centradas sob a grade.
@@ -315,9 +321,15 @@
       |[amostra]| {} & passo da 3.ª rodada &[0.45cm]
       |[amostra]| {} & passo do entorno \\
     };
+    \matrix[matrix of nodes, anchor=north, column sep=3pt, inner sep=0pt,
+        nodes={anchor=base west, font=\scriptsize}] (leg3)
+        at ([yshift=-0.25cm]leg2.south) {
+      |[amostra]| {} & leitura da 3.ª rodada, sem código novo \\
+    };
     \draw[primeiras] (leg2-1-1.west) -- (leg2-1-1.east);
     \draw[terceira] (leg2-1-3.west) -- (leg2-1-3.east);
     \draw[doentorno] (leg2-1-5.west) -- (leg2-1-5.east);
+    \draw[leitura] (leg3-1-1.west) -- (leg3-1-1.east);
   \end{tikzpicture}
 
   \small Fonte: elaborado pelo autor.
@@ -333,33 +345,32 @@
   crescimento do código; a terceira, a [[gls:orquestracao]] (Figura
   [[ref:fig:interfaces-por-rodada]]).
 
-  #+CAPTION: As sete interfaces rodada a rodada: a primeira constrói as 14 implementações e a segunda acrescenta de uma a três mudanças por interface, 13 ao todo, no mesmo passo do Web Component ao React; a terceira refatora o código da segunda na Busca com Sugestões, no Login com Quarentena e no Placar ao Vivo, nos cinco passos da Figura [[ref:fig:grade-do-nucleo-e-do-entorno]]. A caixa tracejada dá a ordem do que sai se o prazo apertar.
+  #+CAPTION: As sete interfaces rodada a rodada: a primeira constrói as 28 implementações e a segunda acrescenta de uma a três mudanças por interface, 13 ao todo, nas quatro tecnologias do núcleo; a terceira refatora o código da segunda na Busca com Sugestões, no Login com Quarentena e no Placar ao Vivo, nos seis passos da Figura [[ref:fig:grade-do-nucleo-e-do-entorno]], com duas leituras sem código novo. As caixas tracejadas dão a ordem do que sai se o prazo apertar.
   #+NAME: fig:interfaces-por-rodada
   #+ATTR_LATEX: :options [htbp]
   #+begin_figure
   #+begin_export latex
   \centering
-  % A figura das rodadas, variante B revista para o par com a grade: as
-  % interfaces na ordem de 3.1.1 (o Contador; as três em que pesa a
-  % combinação de eventos; as três em que pesa o gerenciamento de estado),
-  % as caixas do alto iguais às da grade e a seta grossa na legenda.
-  % A ordem de saída no corte, numa caixa tracejada depois do nome.
-  \newcommand{\corte}[1]{\tikz[baseline=(c.base)]\node[corte] (c) {#1};}
+  % A figura das rodadas com o núcleo de quatro tecnologias: as interfaces
+  % na ordem de 3.1.1, as caixas do alto iguais às da grade, os seis passos
+  % e as duas leituras da 3.ª rodada num bloco só, e a ordem do corte do
+  % ADR 0029 em caixas tracejadas onde cada item sai.
+  \newcommand{\corte}[1]{\tikz[baseline=(c.base)]\node[corte] (c) {#1};}%
   \begin{tikzpicture}[grade,
       tabela/.style={matrix of nodes, nodes in empty cells, row sep=0pt,
         column sep=0pt, inner sep=0pt, outer sep=0pt,
         nodes={anchor=center, inner sep=0.06cm, minimum height=0.62cm,
           text width=0.4cm, align=center, font=\footnotesize,
           execute at begin node={\hyphenpenalty=10000 }},
-        column 1/.style={nodes={text width=2.8cm, align=left}},
+        column 1/.style={nodes={text width=2.45cm, align=left}},
         column 2/.style={nodes={text width=1.9cm}},
-        column 3/.style={nodes={text width=3.75cm, align=left}},
-        column 5/.style={nodes={text width=6.1cm, align=left}},
+        column 3/.style={nodes={text width=4.45cm, align=left}},
+        column 5/.style={nodes={text width=6.0cm, align=left}},
         row 1/.style={nodes={font=\scriptsize}},
-        row 4/.style={nodes={minimum height=1.0cm}},
-        row 9/.style={nodes={font=\scriptsize, minimum height=0.85cm}}},
-      % A marca é um círculo preto, e não a cor do núcleo, que diz a
-      % tecnologia.
+        row 3/.style={nodes={minimum height=1.15cm}},
+        row 4/.style={nodes={minimum height=1.35cm}},
+        row 5/.style={nodes={minimum height=1.35cm}},
+        row 9/.style={nodes={font=\scriptsize, minimum height=1.0cm}}},
       marca/.style={circle, fill=black, minimum size=5.5pt, inner sep=0pt},
       corte/.style={rounded corners=1pt, draw=black, line width=0.5pt,
         dash pattern=on 1.2pt off 0.8pt, inner sep=1pt, minimum size=0pt,
@@ -368,21 +379,21 @@
       regua/.style={draw=black!15},
       forte/.style={draw=black!60},
       divisao/.style={draw=black!40},
-      % Pela linha de base da última linha, para os títulos alinharem com
-      % ou sem descendente.
       rodada/.style={anchor=base, yshift=0.3cm, inner sep=0pt, align=center,
         font=\footnotesize},
     ]
     \matrix[tabela] (m) {
-      & implementa & mudanças & & os cinco passos, em cada interface \\
+      & implementa & mudanças & & seis passos e duas leituras por interface \\
       Contador & & lista de contadores & & \\
       Busca com Sugestões & & espera de 300 ms\par \emph{combobox} pelo teclado & & \\
-      Login com Quarentena & & quarentena\par \enquote{lembrar meu nome}\,\corte{2.º} & & \\
-      Placar ao Vivo & & reconexão\par bolão\,\corte{1.º}\par frequência de 1, 5 ou 10\,s & & \\
+      Login com Quarentena & & quarentena\par \enquote{lembrar meu nome}\,\corte{7.º} & & \\
+      Placar ao Vivo & & reconexão\par bolão\,\corte{6.º}\par frequência de 1, 5 ou 10\,s & & \\
       Reserva de Passagem & & volta empurrada pela ida & & \\
       Planilha & & referência circular & & \\
       Desenhador de Círculos & & arraste dos círculos\par salvar no servidor\par campo do diâmetro & & \\
-      ao todo & 14 implementações & 13 mudanças, 26 \emph{commits} & & 15 refatorações \\
+      ao todo & 28\par implementações\par sai o Solid\,\corte{5.º} &
+        13 mudanças, 64 versões\par saem o Lit\,\corte{2.º} e o Solid\,\corte{3.º} & &
+        18 refatorações \\
     };
     % Os títulos das rodadas sobre as colunas de cada uma.
     \path (m-1-2.north west) -- (m-1-2.north east)
@@ -391,14 +402,19 @@
       node[midway, rodada] {\textbf{2.ª rodada}\\\scriptsize crescimento · P1.1};
     \path (m-1-4.north west) -- (m-1-5.north east)
       node[midway, rodada] {\textbf{3.ª rodada}\\\scriptsize orquestração · P1.2};
-    % O passo das duas primeiras rodadas, no alto delas, com as caixas e a
-    % seta da grade.
-    \path (m-1-2.west) -- (m-1-3.east) coordinate[midway] (meio);
-    \node[nucleo, largo, anchor=south east, xshift=-0.25cm] (wc)
-      at ([yshift=0.35cm]meio |- r1.north) {\nagrade{Web Component}};
-    \node[nucleo, anchor=south west, xshift=0.25cm] (react)
-      at ([yshift=0.35cm]meio |- r1.north) {\nagrade{React}};
-    \draw[primeiras] (wc) -- (react);
+    % Os passos das duas primeiras rodadas, alinhados à esquerda da tabela,
+    % com as caixas e a seta da grade.
+    \coordinate (alto) at ([yshift=0.35cm]m-1-1.west |- r1.north);
+    \node[nucleo, largo, anchor=south west] (wc) at (alto) {\nagrade{Web Component}};
+    \node[nucleo, estreito, anchor=south west, xshift=0.5cm] (lit)
+      at (wc.south east) {\nagrade{Lit}};
+    \node[nucleo, estreito, anchor=south west, xshift=0.5cm] (react)
+      at (lit.south east) {\nagrade{React}};
+    \node[nucleo, estreito, anchor=south west, xshift=0.5cm] (solid)
+      at (react.south east) {\nagrade{Solid}};
+    \draw[primeiras] (wc) -- (lit);
+    \draw[primeiras] (lit) -- (react);
+    \draw[primeiras] (react) -- (solid);
     % Réguas: forte sob os títulos e sobre o total, leve entre as
     % interfaces, na base da célula mais alta da linha, a das mudanças.
     \draw[forte] (m-1-1.west |- m-1-3.south) -- (m-1-5.east |- m-1-3.south);
@@ -410,29 +426,32 @@
     % As marcas.
     \foreach \r in {2,...,8} \node[marca] at (m-\r-2) {};
     \foreach \r in {3,5} \node[marca] at (m-\r-4) {};
-    \node[corte, anchor=center] at (m-4-4) {3.º};
-    % Os cinco passos, num bloco só, porque valem iguais nas três.
+    \node[corte, anchor=center] at (m-4-4) {8.º};
+    % Os seis passos e as duas leituras, num bloco só, porque valem iguais
+    % nas três.
     \path ([yshift=-0.08cm]m-3-5.west |- m-3-3.north) coordinate (pa)
           ([yshift=0.08cm]m-5-5.east |- m-5-3.south) coordinate (pb);
     \draw[passos, fill=white] ([xshift=0.04cm]pa) rectangle ([xshift=-0.02cm]pb);
     \path (pa) -- (pb) coordinate[midway] (pm);
-    \node[anchor=center, inner sep=0pt, text width=6.0cm, align=left,
+    \node[anchor=center, inner sep=0pt, text width=5.8cm, align=left,
         font=\scriptsize, execute at begin node={\hyphenpenalty=10000 }]
         (lista) at (pm) {%
       \textit{orquestração}\par
-      Web Component → Web Component com RxJS\par
-      React → React com \texttt{useReducer}\par
-      React com \texttt{useReducer} → React com RxJS\par\smallskip
+      Web Component → com Effect\,\corte{4.º}\par
+      React → com \texttt{useReducer} → com RxJS\par
+      Solid → com mensagem → com RxJS\par\smallskip
       \textit{propagação}\par
-      Web Component com RxJS → React com RxJS\par
-      React com RxJS → React com derivados no RxJS};
+      React com RxJS → com derivados no RxJS\par\smallskip
+      \textit{leituras sem código novo}\par
+      React com \texttt{useReducer} × Solid com mensagem\par
+      React com RxJS × Solid com RxJS};
 
     % Legenda.
     \matrix[matrix of nodes, anchor=north west, column sep=3pt, inner sep=0pt,
         nodes={anchor=base west, font=\scriptsize}] (leg)
         at ([yshift=-0.35cm]m-9-1.south west) {
       |[marca, yshift=0.5ex]| {} & a interface entra na rodada &[0.45cm]
-      |[corte]| {1.º} & sai primeiro se o prazo apertar &[0.45cm]
+      |[corte]| {2.º} & ordem em que sai se o prazo apertar; o 1.º é o entorno &[0.45cm]
       |[amostra]| {} & passo da 1.ª e da 2.ª rodadas \\
     };
     \draw[primeiras] (leg-1-5.west) -- (leg-1-5.east);
@@ -500,31 +519,46 @@
   [[gls:combinacao]] pesa.
   O comportamento não muda, e o teste de conformidade e as cenas da segunda
   [[gls:rodada]] servem de rede.
-  São cinco passos por interface, cada um num modo de um eixo, 15 refatorações
-  ao todo:
+  São seis passos por interface, cada um num modo de um eixo, 18 refatorações ao
+  todo:
 
-  - do Web Component ao Web Component com RxJS, a [[gls:orquestracao]], de
-    atribuição a acumulação, com os derivados ainda escritos à mão no
-    /listener/;
+  - do Web Component ao Web Component com Effect, a [[gls:orquestracao]], de
+    atribuição a sequencial;
   - do React ao React com =useReducer=, a [[gls:orquestracao]], de atribuição a
     mensagem;
   - do React com =useReducer= ao React com RxJS, a [[gls:orquestracao]], de
     mensagem a acumulação, com o mesmo /reducer/ no =scan=;
-  - do Web Component com RxJS ao React com RxJS, a [[gls:propagacao]], de manual
-    a re-renderização;
+  - do Solid ao Solid com mensagem, a [[gls:orquestracao]], de atribuição a
+    mensagem, com o /reducer/ do React escrito sobre um /signal/;
+  - do Solid com mensagem ao Solid com RxJS, a [[gls:orquestracao]], de mensagem
+    a acumulação, com o mesmo /reducer/ no =scan=;
   - do React com RxJS ao React com os derivados no RxJS, a [[gls:propagacao]]
     dos derivados, do corpo do componente aos combinadores.
 
-  O Web Component, o React e os dois com RxJS formam um quadrado, em que se lê
-  se a diferença num eixo depende do modo no outro.
+  Duas leituras atravessam a [[gls:propagacao]] sem código novo, pela saída do
+  =git diff= entre as implementações: o React com =useReducer= contra o Solid
+  com mensagem, e o React com RxJS contra o Solid com RxJS.
+  O React, o Solid e os dois com RxJS formam um quadrado, em que se lê se a
+  diferença num eixo depende do modo no outro, e o lado do React contra o Solid
+  vem da segunda [[gls:rodada]].
+  Por interface, são oito leituras, os seis passos e as duas sem código novo.
   No React com RxJS, os derivados ficam no corpo do componente, forma escolhida
   para que o passo seguinte mude só os derivados.
 
-  Se o prazo apertar, depois do [[gls:entorno]] saem, nesta ordem, fixada antes
-  da análise: o bolão, o "lembrar meu nome" e o Login na terceira
-  [[gls:rodada]].
-  Cada mudança sai inteira, nas duas [[glspl:tecnologia]].
-  Não saem a primeira [[gls:rodada]] nem a Busca e o Placar ao Vivo na terceira.
+  Se o prazo apertar, sai nesta ordem, fixada antes da análise: o
+  [[gls:entorno]]; o Lit na segunda [[gls:rodada]], até onde o prazo deixar, e
+  com ele a última mudança feita sobre o código da primeira; o Solid na segunda
+  [[gls:rodada]], do mesmo modo; o Web Component com Effect, e a fileira
+  sequencial fica sem código; o Solid na primeira [[gls:rodada]], que fica só na
+  terceira, como refatoração do React; o bolão; o "lembrar meu nome"; e o Login
+  na terceira [[gls:rodada]].
+  Até o Solid na primeira [[gls:rodada]], o que sai primeiro se faz por último.
+  O bolão e o "lembrar meu nome" saem inteiros, em todas as
+  [[glspl:tecnologia]].
+  Não saem o Web Component, o Lit e o React na primeira [[gls:rodada]], o Web
+  Component e o React na segunda, com a última mudança feita sobre o código da
+  primeira, a Busca e o Placar ao Vivo na terceira, nem o Solid com mensagem e a
+  leitura dele contra o React com =useReducer=.
   Também ficam a lista de contadores e o campo do diâmetro, as únicas mudanças
   que trazem a remoção com a identidade dos que ficam e a ligação nos dois
   sentidos.
@@ -544,8 +578,8 @@
   e dados, e cada mudança da segunda [[gls:rodada]] entra na especificação antes
   do código.
   Cada implementação usa só o que a [[gls:tecnologia]] traz, sem bibliotecas
-  além das que fazem parte dela: o RxJS nos passos da terceira [[gls:rodada]] e,
-  no [[gls:entorno]], o Cycle.js.
+  além das que fazem parte dela: o RxJS e o Effect nos passos da terceira
+  [[gls:rodada]] e, no [[gls:entorno]], o Cycle.js.
   As regras que não dependem da tela, como o formato das datas, as mensagens, os
   servidores simulados e a análise das fórmulas da Planilha, ficam num /domínio/
   comum às implementações de cada interface; o Contador não tem nenhuma.
@@ -636,7 +670,7 @@
   [[gls:coordenacao]], na [[gls:montagem]] da tela ou na ligação entre as duas.
   Na mesma seção ficam as [[glspl:rodada]] da interface: a segunda, com a saída
   do =git diff= de cada mudança, e, na Busca, no Login e no Placar ao Vivo, a
-  terceira, com os cinco passos.
+  terceira, com os seis passos e as duas leituras sem código novo.
   Na mudança que a viscosidade mede, entram também a saída da mesma mudança
   sobre o código da primeira [[gls:rodada]] e a de cada coluna nova da terceira.
   Cada passo entra só com a saída do =git diff=, quando ela é menor que a

@@ -215,37 +215,37 @@ desempenho e o tempo de resposta da interface [[cite:khalili2026][p. 2250]].
   #+begin_figure
   #+begin_export latex
   \centering
-  % A grade da introdução, só com o núcleo: as 16 células da orquestração e
-  % da propagação, com a fileira sequencial e a coluna granular vazias, as
-  % seis caixas do núcleo e as setas das três rodadas. Tirada da
-  % fig:grade-do-nucleo de texto/intro.org (2026-10-31), sem o entorno.
   \begin{tikzpicture}[grade]
-    % As tecnologias, uma linha da matriz por fileira de caixas: sequencial
-    % (vazia, com uma caixa invisível que dá a altura); atribuição; mensagem;
-    % acumulação. As colunas: manual, por re-renderização, granular (vazia,
-    % com uma caixa invisível que dá a largura), por combinadores.
+    % As tecnologias, uma linha da matriz por fileira de caixas: sequencial;
+    % atribuição em duas (o Web Component e o Lit; o React e o Solid);
+    % mensagem; acumulação em duas (o Solid com RxJS; o React com RxJS
+    % e os derivados). As colunas: manual, por re-renderização, granular,
+    % por combinadores.
     \matrix[celulas] (g) {
-      |[minimum width=2.98cm, minimum height=0.35cm] (seq)| {} & & & \\
+      |[nucleo, largo] (eff)| \nagradecom{Web Component}{com Effect} & & & \\
       |[nucleo, largo] (wc)| \nagrade{Web Component} &
-        |[nucleo] (react)| \nagrade{React} &
-        |[minimum width=1.75cm] (gra)| {} & \\
-      & |[nucleo] (usered)| \nagradecom{React}{com \texttt{useReducer}} & & \\
-      |[nucleo, largo] (wcrx)| \nagradecom{Web Component}{com RxJS} &
-        |[nucleo] (reactrx)| \nagradecom{React}{com RxJS} & &
+        |[nucleo] (lit)| \nagrade{Lit} & & \\
+      & |[nucleo] (react)| \nagrade{React} &
+        |[nucleo, medio] (solid)| \nagrade{Solid} & \\
+      & |[nucleo] (usered)| \nagradecom{React}{com \texttt{useReducer}} &
+        |[nucleo, medio] (solidmsg)| \nagradecom{Solid}{com mensagem} & \\
+      & & |[nucleo, medio] (solidrx)| \nagradecom{Solid}{com RxJS} &
+        \\
+      & |[nucleo] (reactrx)| \nagradecom{React}{com RxJS} & &
         |[nucleo, maislargo] (reactder)| \nagradecom{React}{com derivados no RxJS} \\
     };
 
     % As bordas das células, tiradas das caixas: o meio de cada vão entre
     % colunas e entre fileiras, e 0,18 cm além das caixas nas bordas.
-    \coordinate (x0) at ([xshift=-0.18cm]wc.west);
-    \path (wc.east) -- (react.west) coordinate[midway] (x1);
-    \path (react.east) -- (gra.west) coordinate[midway] (x2);
-    \path (gra.east) -- (gra.east -| reactder.west) coordinate[midway] (x3);
-    \coordinate (x4) at ([xshift=0.18cm]reactder.east);
-    \coordinate (y0) at ([yshift=0.3cm]seq.north);
-    \path (seq.south) -- (wc.north) coordinate[midway] (y1);
-    \path (wc.south) -- (wc.south |- usered.north) coordinate[midway] (y2);
-    \path (usered.south) -- (reactrx.north) coordinate[midway] (y3);
+    \coordinate (x0) at ([xshift=-0.08cm]wc.west);
+    \path (wc.east) -- (lit.west) coordinate[midway] (x1);
+    \path (react.east) -- (solid.west) coordinate[midway] (x2);
+    \path (solidrx.east) -- (solidrx.east -| reactder.west) coordinate[midway] (x3);
+    \coordinate (x4) at ([xshift=0.08cm]reactder.east);
+    \coordinate (y0) at ([yshift=0.3cm]eff.north);
+    \path (eff.south) -- (wc.north) coordinate[midway] (y1);
+    \path (react.south) -- (usered.north) coordinate[midway] (y2);
+    \path (usered.south) -- (solidrx.north) coordinate[midway] (y3);
     \coordinate (y4) at ([yshift=-0.3cm]reactder.south);
 
     % Os tons dos cantos e as linhas, atrás das caixas.
@@ -265,7 +265,7 @@ desempenho e o tempo de resposta da interface [[cite:khalili2026][p. 2250]].
     \path (x1 |- y0) -- (x4 |- y0) coordinate[midway] (topodec);
     \node[modoalto] at (wc |- y0) {manual};
     \node[modoalto] at (react |- y0) {por re-renderização};
-    \node[modoalto] at (gra |- y0) {granular};
+    \node[modoalto] at (solid |- y0) {granular};
     \node[modoalto] at (reactder |- y0) {por combinadores};
     \node[ladoalto] at (topoimp) {imperativo};
     \node[ladoalto] at (topodec) {declarativo};
@@ -276,12 +276,11 @@ desempenho e o tempo de resposta da interface [[cite:khalili2026][p. 2250]].
     \path (x0 |- y1) -- (x0 |- y2) coordinate[midway] (fatr);
     \path (x0 |- y2) -- (x0 |- y3) coordinate[midway] (fmsg);
     \path (x0 |- y3) -- (x0 |- y4) coordinate[midway] (facu);
-    \node[modoesq] at (fseq) {sequencial};
-    \node[modoesq] at (fatr) {por atribuição};
-    \node[modoesq] at (fmsg) {por mensagem};
-    \node[modoesq] (acu) at (facu) {por acumulação};
-    % A linha de base do lado girado, logo à esquerda do modo mais largo.
-    \coordinate (xl) at ([xshift=-0.15cm]acu.west);
+    \node[modoesq] (seq) at (fseq) {sequencial};
+    \node[modoesq, align=right] at (fatr) {por\\atribuição};
+    \node[modoesq, align=right] at (fmsg) {por\\mensagem};
+    \node[modoesq, align=right] (acu) at (facu) {por\\acumulação};
+    \coordinate (xl) at ([xshift=-0.06cm]acu.west);
     \path (xl |- y0) -- (xl |- y2) coordinate[midway] (ladoimp);
     \path (xl |- y2) -- (xl |- y4) coordinate[midway] (ladodec);
     \path (xl |- y0) -- (xl |- y4) coordinate[midway] (ladoeixo);
@@ -289,22 +288,25 @@ desempenho e o tempo de resposta da interface [[cite:khalili2026][p. 2250]].
     \node[ladoesq] at (ladodec) {declarativo};
     \node[eixoesq] at (ladoeixo) {Orquestração (do evento ao estado)};
 
-    % As divisas entre o imperativo e o declarativo, que atravessam os
-    % rótulos dos lados.
+    % As divisas entre o imperativo e o declarativo.
     \draw[divisa] (x1 |- y4) -- ([yshift=0.95cm]x1 |- y0);
     \draw[divisa] (x4 |- y2) -- ([xshift=-0.3cm]xl |- y2);
 
     % 1.ª e 2.ª rodadas.
-    \draw[primeiras] (wc) -- (react);
-    % 3.ª rodada.
-    \draw[terceira] (wc) -- (wcrx);
+    \draw[primeiras] (wc) -- (lit);
+    \draw[primeiras] (lit) -- (react);
+    \draw[primeiras] (react) -- (solid);
+    % 3.ª rodada: os seis passos e as duas leituras sem código novo.
+    \draw[terceira] (wc) -- (eff);
     \draw[terceira] (react) -- (usered);
     \draw[terceira] (usered) -- (reactrx);
-    \draw[terceira] (wcrx) -- (reactrx);
+    \draw[terceira] (solid) -- (solidmsg);
+    \draw[terceira] (solidmsg) -- (solidrx);
     \draw[terceira] (reactrx) -- (reactder);
+    \draw[leitura] (usered) -- (solidmsg);
+    \draw[leitura] (reactrx.north east) -- (solidrx.south west);
 
-    % Legenda, em duas linhas centradas sob a grade, como a da grade
-    % inteira, sem o núcleo e o entorno: todas as caixas são do núcleo.
+    % Legenda, em duas linhas centradas sob a grade.
     \path (x0 |- y4) -- (x4 |- y4) coordinate[midway] (base);
     \matrix[matrix of nodes, anchor=north, column sep=3pt, inner sep=0pt,
         nodes={anchor=base west, font=\scriptsize}] (leg1)
@@ -316,10 +318,12 @@ desempenho e o tempo de resposta da interface [[cite:khalili2026][p. 2250]].
         nodes={anchor=base west, font=\scriptsize}] (leg2)
         at ([yshift=-0.25cm]leg1.south) {
       |[amostra]| {} & passo da 1.ª e da 2.ª rodadas &[0.45cm]
-      |[amostra]| {} & passo da 3.ª rodada \\
+      |[amostra]| {} & passo da 3.ª rodada &[0.45cm]
+      |[amostra]| {} & leitura da 3.ª rodada, sem código novo \\
     };
     \draw[primeiras] (leg2-1-1.west) -- (leg2-1-1.east);
     \draw[terceira] (leg2-1-3.west) -- (leg2-1-3.east);
+    \draw[leitura] (leg2-1-5.west) -- (leg2-1-5.east);
   \end{tikzpicture}
 
   \small Fonte: elaborado pelo autor.
