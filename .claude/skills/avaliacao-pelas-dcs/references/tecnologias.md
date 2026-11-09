@@ -55,9 +55,8 @@ nome da pasta estão no `interfaces-graficas/AGENTS.md`.
 
 A partir do Web Component: a mesma classe e a mesma orquestração; o
 `@state()` e o `render()` com o *template* do `html` no lugar das
-escritas na tela, e o dado trocado por uma cópia; até a tcc-f50c, o
-Desenhador de Círculos e a Planilha ainda alteram no lugar, seguido de
-`requestUpdate()`, e o guia lê o código como ele está. O passo do Lit ao
+escritas na tela, e o dado trocado por uma cópia, como a lista do
+Desenhador de Círculos e os mapas da Planilha. O passo do Lit ao
 React é o controle, na mesma célula, e muda a montagem, do *template* ao
 JSX, e o modelo de componente, da classe à função (ADR 0013).
 Documentação: lit.dev.

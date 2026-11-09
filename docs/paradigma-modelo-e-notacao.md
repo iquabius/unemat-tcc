@@ -182,10 +182,10 @@ re-renderização, com o componente ainda numa classe e a orquestração
 escrita do mesmo jeito: o `render()` que o ambiente de execução chama a
 cada alteração de estado, com o que ele muda na montagem (o *template*
 `html` e o `map`), e, no Desenhador de Círculos e na Planilha, a lista e
-os mapas ainda alterados no lugar, com o `requestUpdate()`, até a
-tcc-f50c (ADRs 0013 e 0040). O passo do Lit ao React, o controle, muda a
-montagem e o modelo de componente, sem mudar a célula, e o que difere
-nele não se atribui ao modelo de programação (ADR 0013). A atribuição
+os mapas trocados por uma cópia (ADRs 0013 e 0040). O passo do Lit ao
+React, o controle, muda a montagem e o modelo de componente, sem
+mudar a célula, e o que difere nele não se atribui ao modelo de
+programação (ADR 0013). A atribuição
 supõe que os passos se somam, o que falha quando um passo muda a leitura de outro,
 como a montagem em JSX pode mudar a leitura da propagação (ADR 0013).
 Até 2026-10-18, o par
