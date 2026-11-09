@@ -1,0 +1,21 @@
+#+title: moody2009: Moody (2009), Theory Development in Visual Language Research: Beyond the Cognitive Dimensions of Notations
+#+startup: overview
+
+* [[file:../intro.org::Para \[\[textcite:moody2009\]\[p. 152\]\], as][intro: Para Moody (2009, p. 152), as]], p. 152
+- Frase: “Para Moody (2009, p. 152), as DCs são gerais demais para fazer
+  previsões refutáveis: servem para analisar e descrever, e não como
+  critérios para julgar uma notação.”
+- Trecho: “Falsifiability: the level of generality of the CDs framework
+  precludes specific predictions, meaning that it is unfalsifiable [13].”
+  E: “This suggests that is a Type I theory: a theory for analysing and
+  describing. However, it has been frequently misinterpreted and
+  misapplied as a higher level (Type IV or V) theory: researchers and
+  practitioners often interpret the dimensions as evaluation criteria or
+  design guidelines [2, 4].” (p. 152)
+- Lido em: a versão publicada no IEEE Xplore,
+  https://ieeexplore.ieee.org/document/5295275, p. 2 do PDF (p. 152); o
+  artigo é pago e está disponível pelo Portal de Periódicos da CAPES.
+- Observação: “refutáveis” traduz “falsifiable”; “critérios para julgar”,
+  “evaluation criteria”. Moody fala do arcabouço como teoria, e o tipo I
+  é da taxonomia de Gregor que ele adota.
+- Conferido: 2026-11-09.

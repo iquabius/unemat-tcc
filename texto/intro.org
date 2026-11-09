@@ -363,16 +363,31 @@ desempenho e o tempo de resposta da interface [[cite:khalili2026][p. 2250]].
   Por isso, a análise compara os [[glspl:modelo-prog]] pelos detalhes que a
   [[gls:notacao]] de cada [[gls:tecnologia]] exige no código-fonte.
 
+  Para [[textcite:moody2009][p. 152]], as [[glspl:dc]] são gerais demais para
+  fazer previsões refutáveis: servem para analisar e descrever, e não como
+  critérios para julgar uma [[gls:notacao]].
+  Os autores das [[glspl:dc]], ao contrário, avaliam uma [[gls:notacao]] pelo
+  que pedem as atividades que ela apoia, numa tabulação que chamam de provisória
+  [[cite:blackwell2003][p. 118]].
+  O trabalho segue Moody na síntese e os autores das [[glspl:dc]] à parte.
+  O que cada diferença facilita ou dificulta segue o perfil da modificação na
+  segunda e na terceira [[gls:rodada]]; na primeira, a procura e a compreensão
+  não têm perfil publicado, e o critério é do trabalho, declarado na seção
+  ref:chap:cases.
+
   Mesmo na segunda [[gls:rodada]], as implementações continuam pequenas, um
   elemento artificial do delineamento, como os sistemas de brinquedo
   [[cite:stol2018][p. 11:10]], e o que só aparece em programas de grande porte
   ou ao longo da manutenção fica de fora.
+  O desempenho também fica fora, porque não aparece no código-fonte.
   O autor reuniu as interfaces gráficas do [[gls:benchmark]] para este trabalho,
   seis delas adaptadas de fontes publicadas que a seção ref:chap:cases
   apresenta, e escolheu as mudanças da segunda [[gls:rodada]] com protótipos e
   parte das implementações da primeira, antes da avaliação.
   Um /benchmark/ criado por um pesquisador só e pouco usado tende a ter menos
   impacto que um adotado por uma comunidade [[cite:sim2003][p. 76]].
+  Uma [[gls:exigencia]] que só uma interface traz fica marcada na síntese,
+  porque ali a [[gls:posicao]] não se separa da interface.
 
   O delineamento compara categorias, e não artefatos: cada [[gls:modelo-prog]]
   tem uma [[gls:tecnologia]] no [[gls:nucleo]], ou duas, no caso do Lit e do
