@@ -72,8 +72,13 @@ tabela se lê com a mesma ficha, sem o peso publicado.
   perfil.
 - **Segunda e terceira rodadas: modificação.** Na figura 19 (p. 42), para a modificação,
   viscosidade e dependências ocultas são "harmful", compromisso
-  prematuro "harmful", visibilidade "important" e notação secundária "v.
-  useful"; as outras oito DCs não têm linha. O objeto é a saída do
+  prematuro "harmful", barreira de abstração "harmful", fome de
+  abstração "useful", visibilidade "important" e notação secundária "v.
+  useful". São sete linhas e seis DCs, porque a barreira e a fome são o
+  nível de abstração; as outras oito DCs não têm linha. Os autores chamam
+  a tabulação de "tentative" (Blackwell e Green 2003, p. 118), e o
+  tutorial não é revisado por pares: cite-o ao lado de Blackwell e
+  Green (2003). O objeto é a saída do
   `git diff` de cada mudança, com a viscosidade de repetição e de efeito
   dominó (Blackwell e Green 2003, p. 115), a segunda lida no registro
   das edições na ordem em que se fizeram (ADR 0050), e o teste de Green
