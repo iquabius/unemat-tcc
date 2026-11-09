@@ -37,7 +37,7 @@
 - Observação: a referência [30] de Kiss é o relatório técnico de Myers de
   1993, a versão anterior de Myers (1994).
 - Conferido: 2026-10-12.
-* [[file:../intro.org::Para discutir o quanto uma \[\[gls:notacao\]\] facilita][intro: Para discutir o quanto uma notação facilita]], p. 104
+* [[file:../intro.org::Para descrever as propriedades de uma \[\[gls:notacao\]\]][intro: Para descrever as propriedades de uma notação]], p. 104
 - Frase: “[...] e Kiss (2014, p. 104) deixou como trabalho futuro comparar
   os /frameworks/ de interface do navegador.” Até 2026-11-01, “Kiss (2014,
   p. v, 11 e 104) comparou a POO e a PF em sete interfaces gráficas, com
@@ -70,7 +70,7 @@
   outra estratégia, a dos casos bem maiores, que este trabalho não segue,
   com a ressalva que vale só para ela, e o parágrafo se dividiu entre a
   lacuna e as subperguntas (decisão do autor). O “também” retoma a p. 104
-  do parágrafo anterior, “Para discutir o quanto uma notação facilita”.
+  do parágrafo anterior, “Para descrever as propriedades de uma notação”.
 - Trecho: “The following additional aspects could be taken into
   consideration for an extended resp. modified set of case studies: • An
   asynchronous requirement [...]” (p. 103); “Of course, the difficulty lies
