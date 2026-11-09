@@ -926,7 +926,7 @@
 }
 
 % Lista de siglas: as siglas marcadas no texto com \gls, \glspl ou \acrshort
-% (glossaries, entradas em latex/siglas.tex), em ordem alfabética.
+% (glossaries, entradas em texto/latex/siglas.tex), em ordem alfabética.
 \newcommand{\siglas}{%
  \begingroup\singlespacing
  \printnoidxglossary[type=\acronymtype, style=siglas, title={Lista de siglas}]%
@@ -935,7 +935,7 @@
 
 % Glossário, pós-textual e entre as Referências e os apêndices (NBR
 % 14724:2024, 4.2.3.2): os termos marcados no texto com \gls ou \glspl
-% (entradas em latex/glossario.tex), em ordem alfabética, cada um com as
+% (entradas em texto/latex/glossario.tex), em ordem alfabética, cada um com as
 % páginas em que aparece. A opção toc=false do pacote vale para todos os
 % glossários, e a entrada do sumário se escreve aqui. O ambiente termos é a
 % lista description com outro nome, para o paragrafos.sty, que numera os itens

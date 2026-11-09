@@ -19,8 +19,8 @@ o começo do trecho; `-v` mostra o trecho inteiro. Os trechos são os do
 `git diff -U0`, mais o arquivo novo ainda fora do git como um trecho só. A
 inserção que traz mais de um título de primeiro nível do Org (as entradas
 de `texto/fontes/<chave>.org`, `* `) ou mais de uma entrada do `.bib` se
-divide em um trecho por título ou entrada. O `.tex` de `latex/capitulos/`
-não se lista: sai da exportação.
+divide em um trecho por título ou entrada. O `texto/latex/` não se lista:
+o `.tex` dos capítulos sai da exportação, e o resto é o LaTeX do documento.
 
 O id é um hash do caminho e das linhas que saem e entram, e não a posição
 no HEAD: depois do commit de um grupo, os trechos dos outros costumam
@@ -35,10 +35,10 @@ o trecho único.
 cada arquivo do grupo pelo HEAD com os trechos escolhidos e exporta cada
 capítulo (`texto/*.org`) que mudou ou que puxa um arquivo de `texto/codigo/`
 do grupo (o `"codigo/<nome>"` entre aspas), pelo
-`bin/exportar-org.sh -o`, a partir de uma cópia de `.dir-locals.el`,
-`texto/` e `latex/` desse índice, no mesmo diretório, onde o Emacs do
-host a enxerga; o `.tex` vai para
-`latex/capitulos/` do índice, e o capítulo apagado leva junto o `.tex`.
+`bin/exportar-org.sh -o`, a partir de uma cópia de `.dir-locals.el` e
+`texto/` desse índice, no mesmo diretório, onde o Emacs do host a
+enxerga; o `.tex` vai para `texto/latex/` do índice, e o capítulo apagado
+leva junto o `.tex`.
 `--exportar` troca o exportador, para o teste rodar sem o Emacs. Imprime
 o caminho do índice, e no stderr os ids que aplicou em cada arquivo e
 quantos trechos ficam na árvore. Grava o blob no índice
@@ -187,11 +187,11 @@ def dividir(trecho):
 
 
 def coletar(ref="HEAD"):
-    """Os trechos de texto/ contra a ref, com o id de cada um."""
+    """Os trechos de texto/ contra a ref, fora o texto/latex/, com o id de cada um."""
     mudados = git("diff", "--name-only", "-z", "--no-renames", ref, "--",
-                  "texto/").decode().split("\0")
+                  "texto/", ":(exclude)texto/latex/").decode().split("\0")
     novos = git("ls-files", "-z", "--others", "--exclude-standard", "--",
-                "texto/").decode().split("\0")
+                "texto/", ":(exclude)texto/latex/").decode().split("\0")
     trechos = []
     for caminho in sorted(filter(None, mudados)):
         diff = git("diff", "-U0", "--inter-hunk-context=0", "--no-renames",
@@ -235,9 +235,9 @@ def pasta_de_trabalho():
 
 
 def tex_do_capitulo(caminho):
-    """O .tex de latex/capitulos/ do capítulo, ou None se o caminho não é um."""
+    """O .tex de texto/latex/ do capítulo, ou None se o caminho não é um."""
     if re.fullmatch(r"texto/[^/]+\.org", caminho):
-        return f"latex/capitulos/{Path(caminho).stem}.tex"
+        return f"texto/latex/{Path(caminho).stem}.tex"
     return None
 
 
@@ -262,7 +262,7 @@ def exportar(capitulos, indice, pasta, comando):
     for d in (arvore, saida):
         shutil.rmtree(d, ignore_errors=True)
     saida.mkdir(parents=True)
-    lista = git("ls-files", "-z", "--", ".dir-locals.el", "texto", "latex", indice=indice)
+    lista = git("ls-files", "-z", "--", ".dir-locals.el", "texto", indice=indice)
     git("checkout-index", "--stdin", "-z", f"--prefix={arvore}/", entrada=lista,
         indice=indice)
     p = subprocess.run([str(comando), "-o", str(saida),

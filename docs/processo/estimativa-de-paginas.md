@@ -76,7 +76,7 @@ e que os da linha "Fora da conta" estão no "Em aberto".
 
 ## Como se conta
 
-- **PDF de hoje:** `pdfinfo pdf/build/arvore/tcc.pdf` (a compilação da
+- **PDF de hoje:** `pdfinfo texto/pdf/tcc.pdf` (a compilação da
   árvore; `readme.org`, "Gerar PDF com LatexMk"), com as páginas por
   seção lidas no sumário (`pdftotext -layout -f 1 -l 12`). Em 2026-10-24
   (PDF compilado em 2026-10-23): 53 páginas: pré-texto 8, introdução 6,

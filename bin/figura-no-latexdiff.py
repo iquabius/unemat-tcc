@@ -69,7 +69,7 @@ do \\foreach), o primeiro grupo depois de um node ou de uma matrix no
 mesmo comando (o texto do nó e o corpo da matriz, e não o grupo de um
 caminho nem o tipo de um \\pic), e, dentro dele, o grupo sem comando ou
 argumento de um comando de texto do LaTeX (TEXTO) ou de um comando
-definido no próprio documento, como o \\tecnologia do latex/tcc.tex. O
+definido no próprio documento, como o \\tecnologia do texto/latex/tcc.tex. O
 argumento de outro comando (o contador do \\roman, a chave do \\cite) não
 se pinta, nem o ponto e vírgula, a medida (2.9cm), a palavra colada num
 comando (\\enspace·, o \\'a) ou num # e o argumento sem letra nenhuma (o
@@ -631,16 +631,18 @@ def emendar(m, grupos):
 
 
 def site_do_venv(inicio):
-    """O site-packages do .venv mais próximo subindo de inicio, ou None: a
-    mesma busca do latex/latexmkrc, que este filtro não lê, porque chama o
-    pdflatex sem o latexmk. É lá que está o pygments-styles do
-    requirements.txt, de onde vem o estilo do latex/src_code.sty; sem ele
-    no PYTHONPATH, o latexminted para ("Pygments style ... was not
-    found"). Da worktree sem .venv, a busca chega ao do checkout
-    principal, e para nele, a pasta com o .git de diretório. Mudar uma
-    busca é mudar as duas."""
+    """O site-packages do .venv mais próximo subindo de inicio, em cada
+    pasta e no texto/ dela, ou None: a mesma busca do
+    texto/latex/latexmkrc, que este filtro não lê, porque chama o pdflatex
+    sem o latexmk. É lá que está o pygments-styles do
+    texto/requirements.txt, de onde vem o estilo do
+    texto/latex/src_code.sty; sem ele no PYTHONPATH, o latexminted para
+    ("Pygments style ... was not found"). Da worktree sem .venv, a busca
+    chega ao do checkout principal, e para nele, a pasta com o .git de
+    diretório. Mudar uma busca é mudar as duas."""
     for pasta in [Path(inicio).resolve(), *Path(inicio).resolve().parents]:
-        site = sorted(p for p in pasta.glob(".venv/lib/python3.*/site-packages")
+        site = sorted(p for venv in (".venv", "texto/.venv")
+                      for p in pasta.glob(f"{venv}/lib/python3.*/site-packages")
                       if p.is_dir())
         if site:
             return str(site[0])
@@ -654,13 +656,13 @@ def compilador(diretorios):
     não há pdflatex para rodar), com os
     auxiliares num temporário e os diretórios à frente do TEXINPUTS (a
     classe e os estilos), e o shell escape restrito, em que o minted 3 do
-    latex/src_code.sty chama o latexminted: sem ele, o preâmbulo do TCC
-    para ("Missing definition for highlighting style"), e nenhuma
-    compilação de teste passava. Ele roda no primeiro diretório em que os caminhos
-    do \\graphicspath do documento existem: o latex/ do repositório no
-    latexdiff ao vivo, cujo NOVO.tex fica em pdf/ao-vivo/novo/latex/, sem o
-    ../texto/ das imagens; o do NOVO.tex no latexdiff entre marcos, uma
-    cópia da árvore."""
+    texto/latex/src_code.sty chama o latexminted: sem ele, o preâmbulo do
+    TCC para ("Missing definition for highlighting style"), e nenhuma
+    compilação de teste passava. Ele roda no primeiro diretório em que os
+    caminhos do \\graphicspath do documento existem, o do NOVO.tex: no
+    latexdiff ao vivo, texto/pdf/ao-vivo/novo/latex/, cujo ../fig é um link
+    para o texto/fig da árvore; no latexdiff entre marcos, uma cópia da
+    árvore. O texto/latex/ do repositório vem depois, como reserva."""
     site = site_do_venv(Path(__file__).parent)
     pythonpath = ":".join(filter(None, [site, os.environ.get("PYTHONPATH")]))
 

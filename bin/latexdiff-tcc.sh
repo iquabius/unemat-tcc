@@ -34,7 +34,7 @@
 # acrescentado; o de inserção depois do rótulo (\gls{pr}[s]) não é tratado
 # e sairia como texto, mas a exportação do org-ref não o produz.
 #
-# Realce das notas para o orientador (\realce, no latex/tcc.tex): o latexdiff
+# Realce das notas para o orientador (\realce, no texto/latex/tcc.tex): o latexdiff
 # marcaria o trecho que só ganhou o realce como apagado e reescrito, e o
 # levaria para dentro do \DIFadd, onde o \hl não compila. O
 # bin/realce-no-latexdiff.py troca o \realce por dois marcadores nas cópias dos
@@ -55,9 +55,9 @@
 # ainda falha, ele sai sem as figuras; o .tex que não compila nem sem elas
 # (o texto não aprovado no meio de uma edição) sai com elas. Recebe
 # daqui o PICTUREENV, para deixar como está a figura de dentro de uma
-# listagem, e os diretórios em que compila: o do NOVO.tex e o latex/ deste
-# repositório, que no latexdiff ao vivo tem a classe e o ../texto/ das imagens
-# que o NOVO.tex de lá não tem.
+# listagem, e os diretórios em que compila: o do NOVO.tex, que tem a classe e
+# o ../fig das imagens (no latexdiff ao vivo, por um link), e o texto/latex/
+# deste repositório, como reserva.
 #
 # Quebra de parágrafo inserida ou removida: o latexdiff a trata como comando
 # e não a marca. O bin/marcar-quebras.py, antes do filtro das figuras, põe
@@ -118,4 +118,4 @@ latexdiff --flatten --packages=biblatex --config="$PICT" --config="$SIGLAS" \
   END { if (!feito) { print "latexdiff-tcc.sh: sem \\begin{document} na saída do latexdiff" > "/dev/stderr"; exit 1 } }' |
   "$BIN/marcar-quebras.py" "${PICT#PICTUREENV=}" |
   "$BIN/figura-no-latexdiff.py" "${PICT#PICTUREENV=}" \
-    "$(cd "$(dirname "$2")" && pwd)" "$BIN/../latex"
+    "$(cd "$(dirname "$2")" && pwd)" "$BIN/../texto/latex"

@@ -1010,7 +1010,7 @@ def problemas_das_fontes(texto, entradas):
     se distingue de um coautor errado: escreve-se sem o parêntese
     ("Salvaneschi e Mezini, de 2014").
     O et al. vale com três autores ou mais, como as mensagens o escrevem,
-    embora o PDF liste os três (maxcitenames=3 no latex/unemat-comp.cls):
+    embora o PDF liste os três (maxcitenames=3 no texto/latex/unemat-comp.cls):
     a abreviação não troca nenhum nome. Sem essa entrada, é uma fonte fora do
     refs.bib, que uma nota de docs/ pode citar, ou um ano errado, que
     fica com o agente; o sobrenome de um coautor (Clarke, em "Stylos,

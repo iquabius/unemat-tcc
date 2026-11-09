@@ -47,7 +47,7 @@ class DividirTexto(unittest.TestCase):
         self.escrever("texto/intro.org", INTRO)
         self.escrever("texto/fontes/a2020.org", FONTE)
         self.escrever("texto/refs.bib", "@book{a2020,\n}\n")
-        self.escrever("latex/capitulos/intro.tex", "% exportado\n" + INTRO)
+        self.escrever("texto/latex/intro.tex", "% exportado\n" + INTRO)
         self.git("add", ".")
         self.git("commit", "-qm", "base")
 
@@ -104,7 +104,7 @@ class DividirTexto(unittest.TestCase):
         indice = self.montar(ids["texto/intro.org:3"])
         esperado = INTRO.replace("Parágrafo 2 do", "Parágrafo 2 corrigido do")
         org = self.git("show", ":texto/intro.org", env={"GIT_INDEX_FILE": indice})
-        tex = self.git("show", ":latex/capitulos/intro.tex",
+        tex = self.git("show", ":texto/latex/intro.tex",
                        env={"GIT_INDEX_FILE": indice})
         self.assertEqual(org, esperado)
         self.assertEqual(tex, "% exportado\n" + esperado)
@@ -119,7 +119,8 @@ class DividirTexto(unittest.TestCase):
         self.assertEqual(self.git("show", "HEAD:texto/intro.org"), arvore)
         self.assertEqual(self.git("show", "HEAD~1:texto/intro.org"),
                          INTRO.replace("Parágrafo 2 do", "Parágrafo 2 corrigido do"))
-        self.assertEqual(self.git("status", "--porcelain", "--", "texto"), "")
+        self.assertEqual(self.git("status", "--porcelain", "--", "texto",
+                                  ":(exclude)texto/latex"), "")
 
     def test_sincronizar_leva_o_indice_ao_head_e_deixa_a_versao_do_autor(self):
         self.corrigir_dois_paragrafos()
@@ -143,8 +144,8 @@ class DividirTexto(unittest.TestCase):
         indice = self.montar(ids["texto/fontes/a2020.org:8"])
         fonte = self.git("show", ":texto/fontes/a2020.org", env={"GIT_INDEX_FILE": indice})
         self.assertEqual(fonte, FONTE + novas.split("\n\n")[1])
-        self.assertEqual(self.git("ls-files", "latex", env={"GIT_INDEX_FILE": indice}),
-                         "latex/capitulos/intro.tex\n")
+        self.assertEqual(self.git("ls-files", "texto/latex", env={"GIT_INDEX_FILE": indice}),
+                         "texto/latex/intro.tex\n")
 
     def test_arquivo_novo_fora_do_git_entra_inteiro(self):
         self.escrever("texto/fontes/b2021.org", "#+title: b2021\n")
@@ -152,6 +153,11 @@ class DividirTexto(unittest.TestCase):
         indice = self.montar(ids["texto/fontes/b2021.org:1"])
         self.assertEqual(self.git("show", ":texto/fontes/b2021.org",
                                   env={"GIT_INDEX_FILE": indice}), "#+title: b2021\n")
+
+    def test_latex_de_texto_nao_se_lista(self):
+        self.escrever("texto/latex/intro.tex", "% reexportado\n" + INTRO)
+        self.escrever("texto/latex/siglas.tex", "% nova\n")
+        self.assertEqual(self.ids(), {})
 
     def test_ultima_linha_sem_quebra(self):
         self.escrever("texto/intro.org", INTRO + "Fim sem quebra")
@@ -205,7 +211,7 @@ class DividirTexto(unittest.TestCase):
     def test_capitulo_apagado_leva_o_tex(self):
         (self.raiz / "texto/intro.org").unlink()
         indice = self.montar(*self.ids().values())
-        self.assertEqual(self.git("ls-files", "texto/intro.org", "latex",
+        self.assertEqual(self.git("ls-files", "texto/intro.org", "texto/latex",
                                   env={"GIT_INDEX_FILE": indice}), "")
 
     def test_insercao_de_duas_entradas_no_bib_se_divide(self):
@@ -243,7 +249,7 @@ class DividirTexto(unittest.TestCase):
                       '#+INCLUDE: "codigo/a.ts" src typescript :trecho "listagem"\n')
         self.escrever("texto/codigo/a.ts", "let a = 1;\n")
         self.escrever("texto/codigo/b.ts", "let b = 1;\n")
-        self.escrever("latex/capitulos/modelos.tex", "velho\n")
+        self.escrever("texto/latex/modelos.tex", "velho\n")
         self.git("add", ".")
         self.git("commit", "-qm", "listagem")
 
@@ -255,11 +261,11 @@ class DividirTexto(unittest.TestCase):
         self.assertEqual(indice.returncode, 0, indice.stderr)
         env = {"GIT_INDEX_FILE": indice.stdout.strip()}
         self.assertEqual(self.git("show", ":texto/codigo/a.ts", env=env), "let a = 2;\n")
-        self.assertTrue(self.git("show", ":latex/capitulos/modelos.tex", env=env)
+        self.assertTrue(self.git("show", ":texto/latex/modelos.tex", env=env)
                         .startswith("% exportado\n"))
-        self.assertEqual(self.git("show", ":latex/capitulos/intro.tex", env=env),
+        self.assertEqual(self.git("show", ":texto/latex/intro.tex", env=env),
                          "% exportado\n" + INTRO)
-        self.assertIn("latex/capitulos/modelos.tex: exportado", indice.stderr)
+        self.assertIn("texto/latex/modelos.tex: exportado", indice.stderr)
         self.assertNotIn("intro.tex: exportado", indice.stderr)
 
     def test_codigo_que_nenhum_capitulo_puxa_nao_exporta(self):

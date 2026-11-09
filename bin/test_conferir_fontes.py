@@ -23,7 +23,7 @@ def chaves(texto):
 
 
 CAPITULO = textwrap.dedent("""\
-    #+EXPORT_FILE_NAME: ../latex/capitulos/intro
+    #+EXPORT_FILE_NAME: latex/intro
 
     Primeiro parágrafo, sem fonte.
 
@@ -404,12 +404,12 @@ class Glossario(unittest.TestCase):
         self.assertEqual(self.citadas("Texto.\n\n\\cite{real}"), ["real"])
 
     def conferir(self, matriz, todas=False, anterior=None):
-        cap = cf.Capitulo("latex/glossario.tex", GLOSSARIO, afirmacoes(matriz),
+        cap = cf.Capitulo("texto/latex/glossario.tex", GLOSSARIO, afirmacoes(matriz),
                           anterior, todas, cf.entradas_do_glossario)
         return [(tipo, arquivo) for tipo, arquivo, _, _ in cap.problemas]
 
     def link(self, rotulo):
-        return ("* [[file:../../latex/glossario.tex::newglossaryentry{"
+        return ("* [[file:../latex/glossario.tex::newglossaryentry{"
                 + rotulo + "}][glossario: x]], p. 1\n")
 
     def test_busca_pelo_rotulo(self):
@@ -532,21 +532,21 @@ class Script(unittest.TestCase):
                       r.stdout)
 
     def escrever_glossario(self):
-        (self.raiz / "latex").mkdir()
-        (self.raiz / "latex/glossario.tex").write_text(GLOSSARIO)
-        self.escrever("blackwell2003", "* [[file:../../latex/glossario.tex::"
+        (self.raiz / "texto/latex").mkdir(parents=True)
+        (self.raiz / "texto/latex/glossario.tex").write_text(GLOSSARIO)
+        self.escrever("blackwell2003", "* [[file:../latex/glossario.tex::"
                                        "newglossaryentry{notacao}]], p. 108\n")
 
     def test_glossario_entra_no_padrao(self):
         self.escrever_glossario()
         r = self.rodar()
         self.assertEqual(r.returncode, 0, r.stdout)
-        self.assertIn("latex/glossario.tex: 3 parágrafos, 1 afirmações; "
+        self.assertIn("texto/latex/glossario.tex: 3 parágrafos, 1 afirmações; "
                       "matriz em dia", r.stdout)
 
     def test_glossario_na_linha_de_comando_le_a_matriz_de_texto(self):
         self.escrever_glossario()
-        r = self.rodar("latex/glossario.tex")
+        r = self.rodar("texto/latex/glossario.tex")
         self.assertEqual(r.returncode, 0, r.stdout)
         self.assertIn("1 afirmações", r.stdout)
         self.assertNotIn("intro.org", r.stdout)
@@ -554,19 +554,19 @@ class Script(unittest.TestCase):
     def test_glossario_com_o_caminho_relativo_a_latex(self):
         self.escrever_glossario()
         r = subprocess.run([sys.executable, str(SCRIPT), "glossario.tex"],
-                           cwd=self.raiz / "latex", capture_output=True,
+                           cwd=self.raiz / "texto/latex", capture_output=True,
                            text=True)
         self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
         self.assertIn("1 afirmações", r.stdout)
 
     def test_outro_tex_nao_conta_como_glossario(self):
-        (self.raiz / "latex").mkdir()
-        (self.raiz / "latex/siglas.tex").write_text(GLOSSARIO)
-        self.assertEqual(self.rodar("--todas", "latex/siglas.tex").returncode, 0)
+        (self.raiz / "texto/latex").mkdir(parents=True)
+        (self.raiz / "texto/latex/siglas.tex").write_text(GLOSSARIO)
+        self.assertEqual(self.rodar("--todas", "texto/latex/siglas.tex").returncode, 0)
 
     def test_entrada_do_glossario_sem_citacao(self):
         self.escrever_glossario()
-        self.escrever("blackwell2003", "* [[file:../../latex/glossario.tex::"
+        self.escrever("blackwell2003", "* [[file:../latex/glossario.tex::"
                                        "newglossaryentry{nucleo}]], p. 108\n")
         r = self.rodar()
         self.assertEqual(r.returncode, 1)

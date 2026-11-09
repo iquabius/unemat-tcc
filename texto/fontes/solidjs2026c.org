@@ -1,7 +1,7 @@
 #+title: solidjs2026c: SolidJS (2026), Memos
 #+startup: overview
 
-* [[file:../../latex/glossario.tex::newglossaryentry{propagacao}][glossario: propagação]], sem página (o createMemo sem lista)
+* [[file:../latex/glossario.tex::newglossaryentry{propagacao}][glossario: propagação]], sem página (o createMemo sem lista)
 - Frase: “como o \texttt{createMemo} do Solid, que acompanha as dependências
   sem lista”.
 - Trecho: “Any signal or memo accessed within a memo's function is

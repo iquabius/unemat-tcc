@@ -28,7 +28,7 @@
   culprit here is not JavaScript, but the use of callbacks and their effect
   on program structure”.
 - Conferido: 2026-10-15.
-* [[file:../../latex/glossario.tex::newglossaryentry{combinacao}][glossario: combinação de eventos (as fontes)]], p. 1 e 4
+* [[file:../latex/glossario.tex::newglossaryentry{combinacao}][glossario: combinação de eventos (as fontes)]], p. 1 e 4
 - Frase: “juntar no tempo eventos de várias fontes”.
 - Trecho: “Uniformity is possible when treating both external events (those
   from remote machines) and internal ones (those from local devices such as
@@ -36,7 +36,7 @@
   que salva a cada minuto ou a cada clique (p. 4)
 - Lido em: =acervo/meyerovich2009-flapjax.pdf=.
 - Conferido: 2026-11-04.
-* [[file:../../latex/glossario.tex::newglossaryentry{combinacao}][glossario: combinação de eventos (as teclas e as respostas)]], p. 5
+* [[file:../latex/glossario.tex::newglossaryentry{combinacao}][glossario: combinação de eventos (as teclas e as respostas)]], p. 5
 - Frase: “como as teclas digitadas e as respostas de uma busca”.
 - Trecho: “So far, we have seen event streams of keystrokes and network
   requests” (p. 5)
@@ -44,7 +44,7 @@
 - Observação: a busca inteira, da caixa de texto à resposta do Flickr, está
   na fig. 6, p. 7.
 - Conferido: 2026-11-04.
-* [[file:../../latex/glossario.tex::newglossaryentry{combinacao}][glossario: combinação de eventos (a espera)]], p. 8
+* [[file:../latex/glossario.tex::newglossaryentry{combinacao}][glossario: combinação de eventos (a espera)]], p. 8
 - Frase: “a espera depois da última tecla”.
 - Trecho: “By calming an event stream associated with a buffer’s keystrokes
   for a second, the developer can keep the system from responding to every
@@ -54,7 +54,7 @@
   Meijer (2012, p. 72); aqui, =switchE= (p. 5) aparece em arrastar e soltar,
   e não numa busca.
 - Conferido: 2026-11-04.
-* [[file:../../latex/glossario.tex::newglossaryentry{fluxo-eventos}][glossario: fluxo de eventos (os cliques e as respostas)]], p. 4
+* [[file:../latex/glossario.tex::newglossaryentry{fluxo-eventos}][glossario: fluxo de eventos (os cliques e as respostas)]], p. 4
 - Frase: “como os cliques ou as respostas de um servidor”.
 - Trecho: “button clicks are event streams”; “A server is simply a function
   that consumes an event stream of requests and produces an event stream of

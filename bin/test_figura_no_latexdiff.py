@@ -591,6 +591,16 @@ class Venv(unittest.TestCase):
         (worktree / ".git").write_text("gitdir: ../../.git/worktrees/ramo\n")
         self.assertEqual(fd.site_do_venv(worktree / "bin"), str(self.site))
 
+    def test_worktree_acha_o_texto_venv_do_checkout_principal(self):
+        repo = self.raiz / "repo"
+        (repo / ".git").mkdir(parents=True)
+        site = repo / "texto/.venv/lib/python3.13/site-packages"
+        site.mkdir(parents=True)
+        worktree = repo / ".claude/worktrees/ramo"
+        (worktree / "bin").mkdir(parents=True)
+        (worktree / ".git").write_text("gitdir: ../../.git/worktrees/ramo\n")
+        self.assertEqual(fd.site_do_venv(worktree / "bin"), str(site))
+
     def test_pdflatex_recebe_o_venv_no_pythonpath(self):
         chamadas = []
 

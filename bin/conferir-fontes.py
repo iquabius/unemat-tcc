@@ -2,9 +2,9 @@
 """conferir-fontes.py — confere a matriz de fontes (texto/fontes/<chave>.org,
 um arquivo por chave do refs.bib, ADR 0035) contra as citações do texto
 (texto/<capítulo>.org), parágrafo por parágrafo, e das definições do
-glossário (latex/glossario.tex), entrada por entrada.
+glossário (texto/latex/glossario.tex), entrada por entrada.
 
-    uso: bin/conferir-fontes.py [texto/<capítulo>.org latex/glossario.tex ...]
+    uso: bin/conferir-fontes.py [texto/<capítulo>.org texto/latex/glossario.tex ...]
                                 [--desde REV | --todas] [--paragrafos]
          padrão: cada capítulo de texto/ e o glossário
 
@@ -35,7 +35,7 @@ vírgula, e a forma do org-ref 3 com a página de cada chave,
 
 No glossário, cada \\newglossaryentry conta como um parágrafo, até a
 seguinte, o link busca pelo rótulo, sem a barra invertida
-(file:../../latex/glossario.tex::newglossaryentry{notacao}), e valem as
+(file:../latex/glossario.tex::newglossaryentry{notacao}), e valem as
 citações do LaTeX (\\cite[p. N]{chave}, \\cites[p. N]{a}[p. M]{b},
 \\citeauthor{chave}, \\citeyear{chave} e os outros de PARTE_TEX,
 \\footcitetext{chave}, \\apud[p. N]{a}[p. M]{b}, \\volcite{volume}{chave}),
@@ -224,7 +224,7 @@ def trechos(texto):
 
 
 def entradas_do_glossario(texto):
-    """As entradas do latex/glossario.tex, sem os comentários e sem a barra
+    """As entradas do texto/latex/glossario.tex, sem os comentários e sem a barra
     invertida do comando, que o link não leva; cada uma vai até a seguinte."""
     saida, atual, inicio = [], [], 0
 
@@ -419,9 +419,9 @@ def texto_em(rev, caminho):
 
 
 def pasta_da_matriz(capitulo):
-    """texto/fontes, vista do capítulo ou de latex/glossario.tex."""
+    """texto/fontes, vista do capítulo ou de texto/latex/glossario.tex."""
     pai = Path(os.path.abspath(capitulo)).parent
-    return os.path.realpath(pai.parent / "texto/fontes"
+    return os.path.realpath(pai.parent / "fontes"
                             if e_glossario(capitulo) else pai / "fontes")
 
 
@@ -444,8 +444,8 @@ def main():
         str(c) for c in sorted(Path(raiz, "texto").glob("*.org"))]
     if not capitulos:
         sys.exit("conferir-fontes: nenhum capítulo em texto/")
-    if not args.capitulos and Path(raiz, "latex/glossario.tex").exists():
-        capitulos.append(str(Path(raiz, "latex/glossario.tex")))
+    if not args.capitulos and Path(raiz, "texto/latex/glossario.tex").exists():
+        capitulos.append(str(Path(raiz, "texto/latex/glossario.tex")))
 
     por_pasta = {}  # pasta da matriz -> [Afirmacao]
     for capitulo in capitulos:

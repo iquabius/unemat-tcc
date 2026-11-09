@@ -218,12 +218,12 @@
   (observables)”; passou a 2017, revisado por pares e já citado na seção, na varredura das
   fontes, e a de 2015 saiu do refs.bib.
 - Conferido: 2026-11-02.
-* [[file:../../latex/glossario.tex::newglossaryentry{aplicacao}][glossario: aplicação interativa]], p. 1125
+* [[file:../latex/glossario.tex::newglossaryentry{aplicacao}][glossario: aplicação interativa]], p. 1125
 - Frase: “essas aplicações também se chamam reativas”.
 - Trecho: as aplicações reativas incluem software interativo, como as GUIs; busca “user-interactive”, p. 1125.
 - Lido em: =acervo/salvaneschi2017-comprehension-effect.pdf=, p. 1 do PDF.
 - Conferido: 2026-11-04.
-* [[file:../../latex/glossario.tex::newglossaryentry{fluxo-eventos}][glossario: fluxo de eventos]], p. 1126
+* [[file:../latex/glossario.tex::newglossaryentry{fluxo-eventos}][glossario: fluxo de eventos]], p. 1126
 - Frase: “operadores filtram, transformam e combinam”.
 - Trecho: fluxos e operadores que os compõem; busca “operators”, p. 1126.
 - Lido em: =acervo/salvaneschi2017-comprehension-effect.pdf=, p. 2 do PDF.

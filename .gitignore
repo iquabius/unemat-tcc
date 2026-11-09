@@ -1,7 +1,9 @@
+/texto/pdf/
+# os lugares antigos de texto/pdf/, que as worktrees de antes de 2026-11-09
+# e de antes de 2026-10-04 ainda usam
 /pdf
-# o nome antigo de pdf/, que as worktrees de antes de 2026-10-04 ainda usam
 /versoes_pdf
-# os auxiliares do LaTeX ficam em latex/.gitignore
+# os auxiliares do LaTeX ficam em texto/latex/.gitignore
 
 # npm (workspaces das implementações)
 node_modules/
@@ -22,5 +24,7 @@ dist/
 /acervo/*
 !/acervo/procedencia.tsv
 __pycache__/
-# o venv do requirements.txt (setup.org, "O estilo das listagens")
+# o venv do texto/requirements.txt (setup.org, "O estilo das listagens"),
+# e o lugar antigo dele, de antes de 2026-11-09
+/texto/.venv/
 /.venv/

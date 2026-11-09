@@ -8,7 +8,8 @@ bin/gerar-versao.sh, em quatro passos:
                               antes do latexdiff: põe \\difancora{N} nos .tex
                               de DIR (cópia da árvore de REF) e grava
                               difancoras.json ao lado de MAIN, o tcc.tex
-                              (latex/tcc.tex; tcc.tex até a v0.9)
+                              (texto/latex/tcc.tex; latex/tcc.tex antes
+                              de 2026-11-09; tcc.tex até a v0.9)
   montar LATEXDIFF.tex        depois do latexdiff: define \\difancora e o
                               destino de cada página (difpag.N) no
                               preâmbulo e abre o documento com difresumo.tex
@@ -73,9 +74,16 @@ from collections import Counter
 from difflib import SequenceMatcher
 from pathlib import Path
 
-# Onde ficam os .tex dos capítulos e apêndices, e o refs.bib: o leiaute do
-# ADR 0025 e o anterior, até a v0.9.
-PASTAS_TEX = ("latex/capitulos/", "latex/apendices/", "texto/", "pos/")
+# Onde ficam os .tex dos capítulos e apêndices, e o refs.bib: o leiaute de
+# 2026-11-09, o do ADR 0025 e o anterior, até a v0.9. Na pasta texto/latex/
+# ficam também o tcc.tex, as siglas e o glossário: os .tex ancorados são só
+# os que o tcc.tex puxa com \input.
+PASTAS_TEX = ("texto/latex/", "texto/latex/apendices/", "latex/capitulos/",
+              "latex/apendices/", "texto/", "pos/")
+# Os .tex de texto/latex/ que não são capítulo, fora da lista dos commits
+# que mudaram o texto, como ficavam em latex/.
+TEX_SEM_TEXTO = ("texto/latex/tcc.tex", "texto/latex/siglas.tex",
+                 "texto/latex/glossario.tex")
 BIBS = ("texto/refs.bib", "refs.bib")
 
 VERB = {"minted", "verbatim", "Verbatim", "lstlisting", "comment"}
@@ -340,8 +348,6 @@ def ancorar(repo, base, ref, dir_, main="tcc.tex"):
     ordem = git(repo, "rev-list", "--reverse", f"{base}..{ref}").split()
     pos = {c: k for k, c in enumerate(ordem)}
     pos[base] = -1
-    arquivos = [p for p in git(repo, "ls-tree", "-r", "--name-only", ref).split()
-                if p.endswith(".tex") and p.startswith(PASTAS_TEX)]
     # O capítulo de cada arquivo: o \chapter de dentro dele (apêndices) ou o
     # último do tcc.tex antes do \input dele, como o da introdução, que não
     # tem número e por isso não dá título ao \nameref. Os \input são
@@ -355,6 +361,8 @@ def ancorar(repo, base, ref, dir_, main="tcc.tex"):
         for m in re.finditer(r"\\input\{([^}]+)\}", l):
             arq = os.path.normpath(pasta_main / m.group(1).removesuffix(".tex"))
             capitulos[arq + ".tex"] = ultimo_cap
+    arquivos = [p for p in git(repo, "ls-tree", "-r", "--name-only", ref).split()
+                if p.startswith(PASTAS_TEX) and p in capitulos]
     figura = picturenv()
     ancoras, n = [], 0
     for arq in arquivos:
@@ -390,7 +398,8 @@ def ancorar(repo, base, ref, dir_, main="tcc.tex"):
 
         # O que saiu: linhas de BASE que não estão em REF. O arquivo que
         # mudou de pasta no intervalo, como texto/intro.tex, que virou
-        # latex/capitulos/intro.tex (ADR 0025), tem em BASE o nome que o git
+        # latex/capitulos/intro.tex (ADR 0025) e depois texto/latex/intro.tex,
+        # tem em BASE o nome que o git
         # log --follow dá; o git diff -M de BASE a REF não vê a renomeação
         # quando o texto também mudou muito. O blame segue o arquivo pelo
         # nome antigo também no --reverse.
@@ -460,6 +469,7 @@ def ancorar(repo, base, ref, dir_, main="tcc.tex"):
     commits = []
     for linha in git(repo, "log", "--reverse", "--format=%H%x09%s",
                      f"{base}..{ref}", "--", *[f":(glob){p}*.tex" for p in PASTAS_TEX],
+                     *[f":(exclude){p}" for p in TEX_SEM_TEXTO],
                      *BIBS).splitlines():
         h, assunto = linha.split("\t", 1)
         commits.append({"commit": h, "assunto": assunto, "chaves": chaves_mudadas(repo, h)})
