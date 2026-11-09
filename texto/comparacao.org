@@ -687,8 +687,9 @@
   Seguem as 14 [[glspl:dc]], cada uma em poucas linhas, que citam as linhas da
   listagem em vez de repetir o trecho, com “sem diferença” quando os
   [[glspl:modelo-prog]] não diferem nela.
-  Em cada [[gls:dc]], a análise aponta se a diferença está na
-  [[gls:coordenacao]], na [[gls:montagem]] da tela ou na ligação entre as duas.
+  Em cada [[gls:dc]], a análise aponta a [[gls:exigencia]] em que a diferença
+  aparece e se ela está na [[gls:coordenacao]], na [[gls:montagem]] da tela ou
+  na ligação entre as duas.
   Na mesma seção ficam as [[glspl:rodada]] da interface: a segunda, com a saída
   do =git diff= de cada mudança, e, na Busca, no Login e no Placar ao Vivo, a
   terceira, com os seis passos e as duas leituras sem código novo.
@@ -700,6 +701,19 @@
   O anexo guarda só o domínio de cada interface.
   Como as sete interfaces se leem inteiras, o avaliador não escolhe a interface
   que dá a evidência de cada [[gls:dc]], nem antes nem depois de ver o código.
+
+  Nas dependências ocultas, a leitura responde, por [[gls:exigencia]], a três
+  perguntas adaptadas de [[textcite:courtney2003][p. 119]]: o que um evento faz
+  ao estado, que partes alteram um estado e como uma parte afeta outra.
+  As perguntas ficam fixadas no plano da [[gls:rodada]], antes da leitura.
+  A resposta é a trilha de linhas que o leitor segue, com o comprimento e as
+  ramificações dela, que pesam no custo de seguir a dependência.
+  O trecho em que a trilha passa pelo que a [[gls:tecnologia]] executa sem estar
+  escrito, como a re-renderização ou o agendamento, conta como dependência
+  oculta e se aponta entre as duas linhas escritas que o cercam.
+  Courtney responde às perguntas pelo diagrama da especificação funcional e
+  conclui que, no imperativo, esse raciocínio não é tratável; o trabalho usa só
+  as perguntas, e não o veredito.
 
   Na segunda e na terceira [[gls:rodada]], a viscosidade compara a mesma
   mudança, preparada antes e feita de fato, como no teste de

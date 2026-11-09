@@ -20,3 +20,23 @@
   O /toolkit/ se chama Fruit, “Functional Reactive User Interface
   Toolkit”, e a frase não usa o nome.
 - Conferido: 2026-11-03.
+* [[file:../comparacao.org::Nas dependências ocultas, a leitura responde][comparacao: Nas dependências ocultas, a leitura responde]], p. 119
+- Frase: “Nas dependências ocultas, a leitura responde, por exigência de
+  coordenação, a três perguntas adaptadas de Courtney (2003, p. 119): o que
+  um evento faz ao estado, que partes alteram um estado e como uma
+  parte afeta outra.” E: “Courtney responde às perguntas pelo diagrama da
+  especificação funcional e conclui que, no imperativo, esse raciocínio
+  não é tratável”.
+- Trecho: “(forward reasoning): ‘What effect does pressing the ‘Play’
+  button have on the program state?’ [...] (backwards/dependency
+  reasoning): ‘What GUI components affect the state?’ [...] (component
+  interactions): ‘How does the ‘Play’ button affect the ‘Pause’ button?’
+  This is determined by tracing the directed path from the first component
+  to the second.” E: “In an imperative setting (even an object-oriented
+  one), this kind of reasoning is simply not tractable.” (p. 119)
+- Lido em: =acervo/courtney2003-functional-ui.publicada.pdf=, p. 13 do PDF
+  (p. 119).
+- Observação: a adaptação ao código (evento no lugar do botão, parte no
+  lugar do componente) e a ligação às dependências ocultas são do
+  trabalho; Courtney não fala de DCs.
+- Conferido: 2026-11-09.
