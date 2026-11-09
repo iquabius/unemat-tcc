@@ -20,12 +20,12 @@
   as operações mentais difíceis e a viscosidade (nota, seção
   “Autoavaliações pelas DCs de bibliotecas de controles”).
 - Conferido: 2026-11-01.
-* [[file:../intro.org::Nenhum desses trabalhos compara, sobre as mesmas interfaces][intro: Nenhum desses trabalhos compara, sobre as mesmas interfaces]] (o caso mais próximo)
-- Frase: “O caso mais próximo avalia pelas DCs a notação de um conjunto de
-  controles de interface que os próprios autores escreveram em Angular e
-  estenderam depois em React, e não a notação do React, em que esses
-  controles se escrevem (Narechania et al., 2025; Verma; Odak;
-  Narechania, 2026).”
+* [[file:../intro.org::Nenhum desses trabalhos compara, sobre as mesmas interfaces][intro: Nenhum desses trabalhos compara, sobre as mesmas interfaces]] (os casos mais próximos)
+- Frase: “Os casos mais próximos avaliam pelas DCs, na web, uma notação
+  proposta pelos próprios autores. [...] O outro é um conjunto de
+  controles de interface escrito em Angular e estendido depois em React,
+  e não a notação do React, em que esses controles se escrevem
+  (Narechania et al., 2025; Verma; Odak; Narechania, 2026).”
 - Trecho: “We present ProvenanceWidgets, a Javascript library of UI
   control elements such as radio buttons, checkboxes, and [...]” (resumo,
   p. 1 da cópia); “We self-assess our library from a developer standpoint

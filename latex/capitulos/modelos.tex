@@ -563,8 +563,8 @@ A seção \ref{sec:as-dimensoes} define as 14 dimensões, e a seção
 \label{sec:org7942073}
 
 Três trabalhos compararam formas de programar pelas \glspl{dc}, ou por
-questionários derivados delas, e dois avaliaram por elas uma biblioteca de
-controles de interface.
+questionários derivados delas, e três avaliaram por elas uma notação proposta
+pelos próprios autores.
 \textcite{mernik2009} compararam pelas \glspl{dc}, com as respostas de 36
 estudantes de graduação a perguntas sobre os dois, uma linguagem de domínio
 específico para descrever interfaces gráficas, o \gls{xaml}, e uma
@@ -585,6 +585,17 @@ ocultas e a propensão a erros, por outro lado, diminuíram
 bibliotecas de \gls{pr} para JavaScript, RxJS e Bacon.js, em tarefas de
 requisições \gls{http}, sem interface gráfica, por um questionário que mede
 cinco dimensões tiradas das \glspl{dc} \cite[p. 1507]{zimmerle2025}.
+\textcite[p. 669 e 676-677]{satyanarayan2014} avaliam por um subconjunto das
+\glspl{dc} a extensão que propuseram à gramática de visualização Vega, que
+roda no navegador.
+Nela, a interação se escreve com \emph{signals}, no modelo da \gls{pfr}, e não
+com \emph{callbacks} imperativos.
+Os \emph{signals} escondem quais eventos disparam cada mudança da tela, uma
+dependência oculta, e o \gls{ambiente} do Vega dificulta depurar no
+navegador, o que tira visibilidade; para os autores, a consistência maior e a
+viscosidade menor compensam essas perdas \cite[p. 677]{satyanarayan2014}.
+A comparação é com a prática corrente, o D3 com \emph{callbacks}, descrita em prosa
+e sem o código do mesmo exemplo.
 \textcite{narechania2025} e \textcite{verma2026} avaliam pelas
 \glspl{dc} a \gls{notacao} da própria biblioteca de controles, feita em
 Angular e em React, numa autoavaliação dos autores.
