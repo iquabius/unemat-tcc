@@ -482,16 +482,17 @@ const formatados = precos
   O React aplica a abstração da [[gls:propagacao]] e, em parte, a
   declaratividade, porque a tela se escreve em função do estado, mas a
   dependência entre os valores não se escreve.
-  O RxJS aplica a composição e o fluxo de dados, no Web Component e no React.
-  Com os derivados escritos com operadores, a dependência entre os valores passa
-  a se escrever, e o React com RxJS aplica também o resto da declaratividade.
-  O =useReducer= fica fora dessa divisão: a [[gls:orquestracao]] por mensagem
-  vem da arquitetura do Elm, linguagem que deixou a [[gls:pfr]] por ela
-  [[cite:lee2025][p. 289:25]], e serve de controle, porque muda a
-  [[gls:orquestracao]] sem trazer outro princípio.
   O Solid aplica a abstração da [[gls:propagacao]] e a declaratividade inteira,
   porque, com os /signals/, a dependência entre os valores se escreve
   [[cite:salvaneschi2017][p. 1126]].
+  O RxJS aplica a composição e o fluxo de dados, no React e no Solid.
+  Com os derivados escritos com operadores, a dependência entre os valores passa
+  a se escrever, e o React com RxJS aplica também o resto da declaratividade.
+  O =useReducer= do React e o /reducer/ do Solid com mensagem, escrito sobre um
+  /signal/, ficam fora dessa divisão: a [[gls:orquestracao]] por mensagem vem da
+  arquitetura do Elm, linguagem que deixou a [[gls:pfr]] por ela
+  [[cite:lee2025][p. 289:25]], e servem de controle, porque mudam a
+  [[gls:orquestracao]] sem trazer outro princípio.
 
   #+BEGIN_EXPORT latex
   \begin{listing}[htbp]
