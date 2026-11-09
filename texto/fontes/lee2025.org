@@ -52,7 +52,7 @@
   mudou na checagem adversarial: a citação ganhou a p. 289:2, sobre a
   criação e a atualização da tela.
 - Conferido: 2026-10-24; de novo em 2026-10-28 e 2026-11-02.
-* [[file:../comparacao.org::O \[\[gls:nucleo\]\] tem duas \[\[glspl:tecnologia\]\]][comparacao: O núcleo tem duas tecnologias]] (o React reexecuta), p. 289:38
+* [[file:../comparacao.org::No React, a tela se monta em JSX][comparacao: No React, a tela se monta em JSX]] (o React reexecuta), p. 289:38
 - Frase: “quando o estado se altera, o React reexecuta o componente
   inteiro (Lee; Ahn; Yi, 2025, p. 289:38), a propagação por
   re-renderização.”
@@ -67,7 +67,7 @@
   component”), que saiu na varredura das fontes: o “inteiro” fica com a
   especificação do componente que o React relê, a da tabela.
 - Conferido: 2026-10-09; de novo em 2026-10-31.
-* [[file:../comparacao.org::Depois da análise, o \[\[gls:entorno\]\] do \[\[gls:nucleo\]\]][comparacao: Depois da análise, o entorno do núcleo]] (o Solid não reexecuta), p. 289:38
+* [[file:../comparacao.org::No Solid, a tela também se monta em JSX][comparacao: No Solid, a tela também se monta em JSX]] (o Solid não reexecuta), p. 289:38
 - Frase: “No Solid, a tela também se monta em JSX, mas o componente não se
   reexecuta, e a alteração de um /signal/ atualiza só os trechos da tela
   que dependem dele (Lee; Ahn; Yi, 2025, p. 289:38; SolidJS, 2026)”.
@@ -75,7 +75,7 @@
 - Lido em: =acervo/lee2025-react-trace.pdf=, p. 38 do PDF (apêndice C).
 - Conferido: 2026-10-31.
 
-* [[file:../comparacao.org::O \[\[gls:nucleo\]\] tem duas \[\[glspl:tecnologia\]\]][comparacao: O núcleo tem duas tecnologias]] (o contador do React), p. 289:2 e 289:4
+* [[file:../comparacao.org::No React, a tela se monta em JSX][comparacao: No React, a tela se monta em JSX]] (o contador do React), p. 289:2 e 289:4
 - Frase: “Num contador, o tratador do clique soma um ao estado pela função
   que o =useState= devolve, e não por atribuição a uma variável, e o
   componente devolve o botão com o valor novo (Lee; Ahn; Yi, 2025,

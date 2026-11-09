@@ -1,7 +1,7 @@
 #+title: kamina2018: Kamina e Aotani (2018), Harmonizing Signals and Events with a Lightweight Extension to Java
 #+startup: overview
 
-* [[file:../comparacao.org::Depois da análise, o \[\[gls:entorno\]\] do \[\[gls:nucleo\]\]][comparacao: Depois da análise, o entorno do núcleo]], p. 5:7 e 5:11 (o signal lido sem marca)
+* [[file:../comparacao.org::No Solid, a tela também se monta em JSX][comparacao: No Solid, a tela também se monta em JSX]], p. 5:7 e 5:11 (o signal lido sem marca)
 - Frase: “Numa extensão do Java, ao contrário, o /signal/ se lê sem marca, e o
   compilador troca cada leitura por uma chamada à biblioteca que o executa
   (Kamina; Aotani, 2018, p. 5:7 e 5:11).”

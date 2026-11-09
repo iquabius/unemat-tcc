@@ -1,7 +1,7 @@
 #+title: google2026e: Google (2026e), Reactive properties
 #+startup: overview
 
-* [[file:../comparacao.org::Depois da análise, o \[\[gls:entorno\]\] do \[\[gls:nucleo\]\]][comparacao: Depois da análise, o entorno do núcleo]] (a alteração no lugar)
+* [[file:../comparacao.org::O Lit se constrói sobre o Web Component][comparacao: O Lit se constrói sobre o Web Component]] (a alteração no lugar)
 - Frase: “Alterar um objeto ou uma lista sem trocar a referência não
   dispara a atualização. A documentação recomenda, na maioria das
   aplicações, tratar os dados como imutáveis, mas admite, quando o dado
@@ -15,9 +15,13 @@
   requestUpdate(), if you prefer.”
 - Lido em: =acervo/google2026e-lit-properties.html=, seção “Mutating object and array
   properties”.
-- Observação: que o Lit do Desenhador de Círculos e da Planilha altera a
-  lista e os mapas no lugar e chama =requestUpdate()= é do código
+- Observação: a frase seguinte, “As implementações seguem a recomendação:
+  no Desenhador de Círculos e na Planilha, a lista e os mapas, que no Web
+  Component se alteram no lugar, se trocam por uma cópia, como no React”,
+  é do delineamento (ADRs 0013 e 0040), e não da fonte. Até 2026-11-08,
+  o texto dizia o contrário, que o Lit dessas duas interfaces altera no
+  lugar e chama =requestUpdate()=, como o código ainda faz
   (=interfaces-graficas/desenho-de-circulos/entorno/lit/src/main.ts= e
-  =interfaces-graficas/planilha/entorno/lit/src/main.ts=), e não da fonte.
-  O ADR 0042 diz o contrário, “o dado trocado por uma cópia”.
+  =interfaces-graficas/planilha/entorno/lit/src/main.ts=), até a tarefa
+  tcc-f50c.
 - Conferido: 2026-10-31.

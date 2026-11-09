@@ -77,8 +77,9 @@ o refazer de cada passo, para o usuário corrigir o desenho sem recomeçar
 \subsection{As tecnologias e os passos}
 \label{sec:as-tecnologias-e-os-passos}
 
-O \gls{nucleo} tem duas \glspl{tecnologia}, o Web Component e o React, que
-implementam as sete interfaces na primeira e na segunda \gls{rodada}.
+O \gls{nucleo} tem quatro \glspl{tecnologia}, o Web Component, o Lit, o
+React e o Solid, que implementam as sete interfaces na primeira e na segunda
+\gls{rodada} (Figura \ref{fig:grade-do-nucleo-e-do-entorno}).
 O Web Component é a forma do próprio navegador de criar elementos
 personalizados, sem biblioteca: uma classe que estende \texttt{HTMLElement} e que o
 navegador chama \cite{mozilla2026}.
@@ -90,6 +91,21 @@ monta uma vez e depois se altera a cada atualização, as duas tarefas que
 Num cronômetro escrito assim, o tratador do botão que zera o tempo altera o
 valor guardado, mas não o leva à tela, e, até o próximo tique do relógio, o
 tempo exibido não corresponde ao valor guardado \cite[p. 3]{meyerovich2009}.
+
+O Lit se constrói sobre o Web Component: o componente continua uma classe que
+o navegador chama como elemento personalizado, mas a alteração de uma
+propriedade reativa agenda um ciclo de atualização, que chama de novo o
+\texttt{render()} e atualiza a tela pelo \emph{template} \cite{google2026d}, a
+\gls{propagacao} por re-renderização.
+Alterar um objeto ou uma lista sem trocar a referência não dispara a
+atualização.
+A documentação recomenda, na maioria das aplicações, tratar os dados como
+imutáveis, mas admite, quando o dado serve a um componente só, alterá-lo no
+lugar e pedir a atualização com \texttt{requestUpdate()} \cite{google2026e}.
+As implementações seguem a recomendação: no Desenhador de Círculos e na
+Planilha, a lista e os mapas, que no Web Component se alteram no lugar, se
+trocam por uma cópia, como no React.
+
 No React, a tela se monta em JSX, marcação parecida com \gls{html} escrita
 dentro do JavaScript \cite{meta2026c}.
 O tratador também atribui o valor novo ao estado, mas não escreve a
@@ -106,68 +122,10 @@ Sem o React Compiler, a memoização se escreve com \texttt{memo}, \texttt{useMe
 fácil de errar \cite{meta2026e}.
 \notamudou{\textbf{Provisória}: vai para junto da listagem de uma interface.}
 
-O passo do Web Component ao React muda a \gls{propagacao}, de manual a
-re-renderização, e deixa a \gls{orquestracao} por atribuição nos dois.
-O nome de cada modo diz como a alteração do estado chega à tela, e não como a
-tela se monta, e o mesmo passo muda duas coisas que o delineamento não
-controla.
-Uma é a \gls{montagem} da tela.
-Nas implementações deste trabalho, o esqueleto da tela do Web Component fica
-em \gls{html} num texto, e só as partes que o estado repete ou põe e tira da
-tela se montam elemento a elemento, com \texttt{createElement}.
-No React, a tela inteira se monta em JSX.
-A outra é o \gls{modelo-compon}, de uma classe a uma função.
-O \emph{\gls{sinal-escrito}} é o que se lê no código-fonte, como uma palavra, um
-operador ou uma chamada.
-A análise atribui cada diferença por esse sinal: se ele está na
-\gls{coordenacao}, na \gls{montagem} da tela ou na ligação entre as duas.
-
-O Web Component entra no \gls{nucleo} como o extremo imperativo controlado,
-sem biblioteca, e não como o representante do que se usa na prática.
-Na pesquisa do Stack Overflow de 2025, o React é a segunda \gls{tecnologia}
-web mais usada entre quem respondeu à questão, com 44,7\%, e o jQuery, na mesma
-célula do Web Component, a terceira, com 23,4\% \cite{stackoverflow2025}.
-Os respondentes vêm sobretudo dos canais do próprio site, o que favorece os
-usuários mais ativos \cite{stackoverflow2025}.
-O jQuery ficou de fora porque não organiza a tela em componentes: o passo dele
-ao React acrescentaria um componente onde não havia nenhum.
-
-Na terceira \gls{rodada}, na Busca, no Login e no Placar ao Vivo, o
-\gls{nucleo} anda também na \gls{orquestracao}, sem trocar de
-\gls{tecnologia}.
-O \texttt{useReducer} leva o React à \gls{orquestracao} por mensagem: cada evento
-vira uma ação, e uma função pura, o \emph{reducer}, recebe o estado e a ação e
-devolve o estado seguinte \cite{meta2026d}.
-O RxJS leva o Web Component e o React à \gls{orquestracao} por acumulação,
-em que o estado se define sobre o \gls{fluxo-eventos}, e, no último passo,
-leva os derivados do React aos combinadores, em que a dependência se escreve
-com operadores sobre \glspl{fluxo-eventos} que nomeiam as fontes, como o
-\texttt{combineLatest} \cite{reactivex2026}.
-
-Depois da análise, o \gls{entorno} do \gls{nucleo} situa as células
-vizinhas, com cada \gls{tecnologia} num passo a partir de uma implementação
-do \gls{nucleo} (Figura \ref{fig:grade-do-nucleo-e-do-entorno}).
-Na primeira \gls{rodada}, nas sete interfaces, o Lit parte do Web Component,
-e o Solid, do React.
-O Lit se constrói sobre o Web Component: o componente continua uma classe que
-o navegador chama como elemento personalizado, mas a alteração de uma
-propriedade reativa agenda um ciclo de atualização, que chama de novo o
-\texttt{render()} e atualiza a tela pelo \emph{template} \cite{google2026d}.
-O passo muda a \gls{propagacao}, de manual a re-renderização, e, com ela, a
-\gls{montagem} das partes repetidas, que passa do \texttt{createElement} ao \texttt{map}
-no \emph{template}.
-Alterar um objeto ou uma lista sem trocar a referência não dispara a
-atualização.
-A documentação recomenda, na maioria das aplicações, tratar os dados como
-imutáveis, mas admite, quando o dado serve a um componente só, alterá-lo no
-lugar e pedir a atualização com \texttt{requestUpdate()} \cite{google2026e}.
-É o que fazem o Desenhador de Círculos e a Planilha, que alteram a lista e os
-mapas no lugar, como no Web Component.
 No Solid, a tela também se monta em JSX, mas o componente não se reexecuta, e
 a alteração de um \emph{signal} atualiza só os trechos da tela que dependem dele
-\cites[][ p. 289:38]{lee2025}{solidjs2026}: o passo muda a \gls{propagacao},
-de re-renderização a granular.
-No código, o passo se vê no derivado, que se escreve como uma função
+\cites[][ p. 289:38]{lee2025}{solidjs2026}, a \gls{propagacao} granular.
+No código, a diferença se vê no derivado, que se escreve como uma função
 \cite{solidjs2026a}, e na leitura do estado, que se marca por uma chamada, como
 \texttt{contador()} \cite{solidjs2026b}.
 A chamada vem de o Solid ser uma biblioteca de JavaScript, e não da
@@ -181,6 +139,63 @@ compilador troca cada leitura por uma chamada à biblioteca que o executa
 A \gls{orquestracao} continua por atribuição: o tratador altera o \emph{signal}
 por uma função, e \textcite[p. 25]{bahr2025} chama de imperativos os
 \emph{frameworks} com \emph{signals} que funcionam assim.
+
+Os três passos entre as quatro \glspl{tecnologia} deixam a
+\gls{orquestracao} por atribuição.
+O passo do Web Component ao Lit muda a \gls{propagacao}, de manual a
+re-renderização, e, com ela, a \gls{montagem} das partes repetidas, que
+passa do \texttt{createElement} ao \texttt{map} no \emph{template}, e a alteração do estado no
+Desenhador de Círculos e na Planilha, do lugar à cópia.
+O passo do Lit ao React não muda nenhum eixo, porque os dois ficam na mesma
+célula, e serve de controle.
+Ele muda a \gls{montagem} da tela, do \emph{template} ao JSX, e o
+\gls{modelo-compon}, de uma classe a uma função, e o que difere nele não se
+atribui ao \gls{modelo-prog}.
+O passo do React ao Solid muda a \gls{propagacao}, de re-renderização a
+granular.
+
+O nome de cada modo diz como a alteração do estado chega à tela, e não como a
+tela se monta.
+Nas implementações deste trabalho, o esqueleto da tela do Web Component fica
+em \gls{html} num texto, e só as partes que o estado repete ou põe e tira da
+tela se montam elemento a elemento, com \texttt{createElement}.
+No Lit, a tela inteira se monta pelo \emph{template}, e, no React e no Solid, em
+JSX.
+O \emph{\gls{sinal-escrito}} é o que se lê no código-fonte, como uma palavra, um
+operador ou uma chamada.
+A análise atribui cada diferença por esse sinal: se ele está na
+\gls{coordenacao}, na \gls{montagem} da tela ou na ligação entre as duas.
+
+O Web Component entra no \gls{nucleo} como o extremo imperativo controlado,
+sem biblioteca, e não como o representante do que se usa na prática.
+Na pesquisa do Stack Overflow de 2025, o React é a segunda \gls{tecnologia}
+web mais usada entre quem respondeu à questão, com 44,7\%, e o jQuery, na mesma
+célula do Web Component, a terceira, com 23,4\% \cite{stackoverflow2025}.
+Os respondentes vêm sobretudo dos canais do próprio site, o que favorece os
+usuários mais ativos \cite{stackoverflow2025}.
+O jQuery ficou de fora porque não organiza a tela em componentes: o passo dele
+ao Lit acrescentaria um componente onde não havia nenhum.
+
+Na terceira \gls{rodada}, na Busca, no Login e no Placar ao Vivo, o
+\gls{nucleo} anda também na \gls{orquestracao}, sem trocar de
+\gls{tecnologia}.
+O \texttt{useReducer} leva o React à \gls{orquestracao} por mensagem: cada evento
+vira uma ação, e uma função pura, o \emph{reducer}, recebe o estado e a ação e
+devolve o estado seguinte \cite{meta2026d}.
+O RxJS leva o Web Component e o React à \gls{orquestracao} por acumulação,
+em que o estado se define sobre o \gls{fluxo-eventos}, e, no último passo,
+leva os derivados do React aos combinadores, em que a dependência se escreve
+com operadores sobre \glspl{fluxo-eventos} que nomeiam as fontes, como o
+\texttt{combineLatest} \cite{reactivex2026}.
+
+Depois da análise, o \gls{entorno} do \gls{nucleo}, o Cycle.js, parte do
+React com os derivados no RxJS, o último passo da terceira \gls{rodada}, na
+Busca, no Login e no Placar ao Vivo, e muda de uma vez a biblioteca de fluxos,
+o \gls{modelo-compon}, os efeitos e a \gls{montagem} da tela.
+A diferença nesse passo não se atribui a uma variável só, como nos casos de
+\textcite[p. 23]{kiss2014}, em que o \emph{toolkit} pesou mais que o
+\gls{paradigma}.
+Se o prazo não der para tudo, o \gls{entorno} sai antes do resto.
 
 \begin{figure}[htbp]
 \caption{\label{fig:grade-do-nucleo-e-do-entorno}O núcleo, da Figura \ref{fig:grade-do-nucleo}, e o entorno na grade dos modos de orquestração e de propagação, com uma seta por passo.}
@@ -300,22 +315,6 @@ por uma função, e \textcite[p. 25]{bahr2025} chama de imperativos os
 
 \small Fonte: elaborado pelo autor.
 \end{figure}
-
-Na Busca, no Login e no Placar ao Vivo, o Web Component com a biblioteca
-Effection, que não troca a \gls{tecnologia}, parte do Web Component da
-segunda \gls{rodada} e muda a \gls{orquestracao}, de atribuição a
-sequencial.
-Na \gls{orquestracao} sequencial, o código espera o próximo evento e segue
-em ordem.
-O Cycle.js parte do React com os derivados no RxJS, o último passo da terceira
-\gls{rodada}, e muda de uma vez a biblioteca de fluxos, o
-\gls{modelo-compon}, os efeitos e a \gls{montagem} da tela.
-A diferença nesse passo não se atribui a uma variável só, como nos casos de
-\textcite[p. 23]{kiss2014}, em que o \emph{toolkit} pesou mais que o
-\gls{paradigma}.
-Se o prazo não der para tudo, o \gls{entorno} sai antes do resto, um passo
-por vez, nesta ordem: o Lit, na mesma célula do React; o Web Component com
-Effection; o Solid; e o Cycle.js.
 \subsection{As rodadas}
 \label{sec:as-rodadas}
 
@@ -431,11 +430,12 @@ crescimento do código; a terceira, a \gls{orquestracao} (Figura
 \small Fonte: elaborado pelo autor.
 \end{figure}
 
-Na primeira \gls{rodada}, o Web Component e o React implementam as sete
-interfaces, 14 implementações, cada uma só com o que a \gls{tecnologia}
+Na primeira \gls{rodada}, as quatro \glspl{tecnologia} implementam as sete
+interfaces, 28 implementações, cada uma só com o que a \gls{tecnologia}
 traz.
-A \gls{orquestracao} é por atribuição nas duas, e a diferença entre elas
-está na \gls{propagacao}, manual numa e por re-renderização na outra.
+A \gls{orquestracao} é por atribuição nas quatro, e a \gls{propagacao} é
+manual no Web Component, por re-renderização no Lit e no React e granular no
+Solid.
 
 A segunda \gls{rodada} muda o comportamento e faz o código crescer, porque é
 nos problemas grandes que os efeitos da viscosidade mais aparecem
@@ -447,8 +447,10 @@ mas sem a análise detalhada de cada um, com métricas estatísticas.
 Cada interface recebe funcionalidades, que mudam o que o usuário percebe ou
 pode fazer, e requisitos de \gls{combinacao}, que deixam a tela igual e
 mudam só como os eventos se combinam.
-São 13 mudanças, numa ordem fixada antes da análise, cada uma num \emph{commit} no
-Web Component e depois num no React, 26 \emph{commits} ao todo:
+São 13 mudanças, numa ordem fixada antes da análise, cada uma feita primeiro
+no Web Component e no React, depois no Solid e por último no Lit.
+A última mudança da Busca, do Login e do Placar ao Vivo se faz também sobre o
+código da primeira \gls{rodada}, 64 versões ao todo:
 
 \begin{description}
 \item[{Contador:}] a lista de contadores, com a remoção de um deles e o total
@@ -480,8 +482,8 @@ desenho não se perder; e o campo numérico do diâmetro, ligado ao \emph{slider
 nos dois sentidos, para o usuário digitar o diâmetro exato.
 \end{description}
 
-Latências, tentativas, prazos e intervalos ficam fixos no domínio, iguais nas
-duas \glspl{tecnologia}.
+Latências, tentativas, prazos e intervalos ficam fixos no domínio, iguais em
+todas as \glspl{tecnologia}.
 
 A terceira \gls{rodada} muda só a forma: refatora o código da segunda
 \gls{rodada} da Busca, do Login e do Placar ao Vivo, as interfaces em que a
@@ -535,7 +537,7 @@ e dados, e cada mudança da segunda \gls{rodada} entra na especificação antes
 do código.
 Cada implementação usa só o que a \gls{tecnologia} traz, sem bibliotecas
 além das que fazem parte dela: o RxJS nos passos da terceira \gls{rodada} e,
-no \gls{entorno}, o Effection e o Cycle.js.
+no \gls{entorno}, o Cycle.js.
 As regras que não dependem da tela, como o formato das datas, as mensagens, os
 servidores simulados e a análise das fórmulas da Planilha, ficam num \emph{domínio}
 comum às implementações de cada interface; o Contador não tem nenhuma.
@@ -619,8 +621,8 @@ terceira, a modificação \cite[p. 113]{blackwell2003}.
 A análise é por interface, como os casos de \textcite[p. 17-55]{kiss2014},
 um por seção.
 A seção de cada interface traz a especificação curta, as cenas, a captura da
-tela e, logo abaixo, o módulo principal do Web Component e do React, inteiro
-menos os \texttt{import}, com as linhas numeradas.
+tela e, logo abaixo, o módulo principal de cada \gls{tecnologia} do
+\gls{nucleo}, inteiro menos os \texttt{import}, com as linhas numeradas.
 Seguem as 14 \glspl{dc}, cada uma em poucas linhas, que citam as linhas da
 listagem em vez de repetir o trecho, com “sem diferença” quando os
 \glspl{modelo-prog} não diferem nela.
@@ -650,12 +652,15 @@ lê no registro das edições, na ordem em que se fizeram.
 A concisão tem ainda o apoio de uma contagem das linhas não vazias e sem
 comentários de cada implementação, sem o domínio e o estilo, e com a
 \gls{montagem} da tela onde ela estiver: no Web Component, o texto em
-\gls{html} e os \texttt{createElement}; no React, o JSX.
+\gls{html} e os \texttt{createElement}; no Lit, o \emph{template}; no React e no Solid,
+o JSX.
 
 A comparação fecha numa tabela-síntese, que reúne o \gls{perfil} de cada
 \gls{modelo-prog} nas \glspl{dc} \cite[p. 107-108 e 118]{blackwell2003},
-com uma linha por \gls{dc} e uma coluna por modelo: duas na primeira e na
-segunda \gls{rodada}, e seis com a terceira.
+com uma linha por \gls{dc} e uma coluna por modelo: três na primeira e na
+segunda \gls{rodada}, e nove com a terceira.
+A coluna do modelo do Lit e do React, a mesma célula, se divide em duas, uma
+por \gls{tecnologia}, para ficar à vista onde as duas discordam.
 Cada célula dá a \gls{posicao} do modelo na \gls{dc} e de que interface
 vem a evidência, e a mesma tabela se lê por \gls{exigencia}.
 Da primeira \gls{rodada} para as outras duas, a linha de cada \gls{dc} diz

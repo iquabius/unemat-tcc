@@ -304,7 +304,7 @@
   (p. 52:3)
 - Lido em: =acervo/bainomugisha2013-survey-reactive.publicada.pdf=, p. 3 do PDF.
 - Conferido: 2026-11-06.
-* [[file:../comparacao.org::Depois da análise, o \[\[gls:entorno\]\] do \[\[gls:nucleo\]\]][comparacao: Depois da análise, o entorno do núcleo]], p. 52:11 (a chamada vem da biblioteca)
+* [[file:../comparacao.org::No Solid, a tela também se monta em JSX][comparacao: No Solid, a tela também se monta em JSX]], p. 52:11 (a chamada vem da biblioteca)
 - Frase: “Bainomugisha et al. (2013, p. 52:11) descrevem a mesma leitura
   escrita nas linguagens em que o valor que varia no tempo fica num contêiner:
   o programador escreve a leitura dele antes de usá-lo.”

@@ -1,7 +1,7 @@
 #+title: sperber2025: Sperber e Schlegel (2025), Evolution of Functional UI Paradigms
 #+startup: overview
 
-* [[file:../comparacao.org::O \[\[gls:nucleo\]\] tem duas \[\[glspl:tecnologia\]\]][comparacao: O núcleo tem duas tecnologias]] (a propagação manual), p. 28
+* [[file:../comparacao.org::O \[\[gls:nucleo\]\] tem quatro \[\[glspl:tecnologia\]\]][comparacao: O núcleo tem quatro tecnologias]] (a propagação manual), p. 28
 - Frase: “a orquestração por atribuição e a propagação manual: a tela se
   monta uma vez e depois se altera a cada atualização, as duas tarefas
   que Sperber e Schlegel (2025, p. 28) descrevem no MVC.”
@@ -21,7 +21,7 @@
   cortadas.
 - Conferido: 2026-11-02.
 
-* [[file:../comparacao.org::O \[\[gls:nucleo\]\] tem duas \[\[glspl:tecnologia\]\]][comparacao: O núcleo tem duas tecnologias]] (o React), p. 32
+* [[file:../comparacao.org::No React, a tela se monta em JSX][comparacao: No React, a tela se monta em JSX]] (o React), p. 32
 - Frase: “O tratador também atribui o valor novo ao estado, mas não
   escreve a atualização da tela, porque uma função só descreve a
   montagem, sem lógica à parte para a atualização (Sperber; Schlegel,

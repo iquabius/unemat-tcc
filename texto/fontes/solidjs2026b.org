@@ -1,7 +1,7 @@
 #+title: solidjs2026b: SolidJS (2026), Signals
 #+startup: overview
 
-* [[file:../comparacao.org::Depois da análise, o \[\[gls:entorno\]\] do \[\[gls:nucleo\]\]][comparacao: Depois da análise, o entorno do núcleo]] (a leitura por chamada)
+* [[file:../comparacao.org::No Solid, a tela também se monta em JSX][comparacao: No Solid, a tela também se monta em JSX]] (a leitura por chamada)
 - Frase: “e na leitura do estado, que se marca por uma chamada, como
   =contador()= (SolidJS, 2026b).”
 - Trecho: “The getter function returned by `createSignal` is used to access
