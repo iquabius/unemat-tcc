@@ -489,10 +489,9 @@ const formatados = precos
   vem da arquitetura do Elm, linguagem que deixou a [[gls:pfr]] por ela
   [[cite:lee2025][p. 289:25]], e serve de controle, porque muda a
   [[gls:orquestracao]] sem trazer outro princípio.
-  Os /signals/, que aplicam a dependência escrita com a [[gls:propagacao]]
-  granular, ficam fora do [[gls:nucleo]], e só o [[gls:entorno]] os lê, no
-  Solid.
-  @@latex:\notapergunta{\textbf{Esta divisão depende do núcleo.} Com o Solid e o Solid com RxJS no núcleo, os \emph{signals} entrariam nela, e a divisão se refaria.}@@
+  O Solid aplica a abstração da [[gls:propagacao]] e a declaratividade inteira,
+  porque, com os /signals/, a dependência entre os valores se escreve
+  [[cite:salvaneschi2017][p. 1126]].
 
   #+BEGIN_EXPORT latex
   \begin{listing}[htbp]
