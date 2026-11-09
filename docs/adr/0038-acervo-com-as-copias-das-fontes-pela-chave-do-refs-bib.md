@@ -24,7 +24,7 @@ Critérios:
 
 O acervo guarda as cópias das fontes pela chave do `refs.bib`, seguida do
 mínimo de palavras que distingue a obra: elas ficam em `acervo/`, na raiz
-do repositório, fora do git (`/acervo/*` no `.gitignore`), à parte do
+do repositório, fora do git do TCC (`/acervo/*` no `.gitignore`), à parte do
 `tmp/`, porque são o que o texto cita, e não material de trabalho. A obra
 com entrada no `refs.bib` que a matriz cita fica na raiz como
 `<chave>-<palavras>[.<variante>].<ext>`: de uma a três palavras, em geral
@@ -47,7 +47,9 @@ A obra que ganha chave sobe para a raiz no commit do
 primeiro arquivo da matriz que a cita; até lá, fica onde está, com a
 chave no nome. A variante de uma obra que já está na raiz vai logo para
 lá, para `ls acervo/<chave>-*` achar todas. De onde veio cada cópia fica em
-`acervo/procedencia.tsv`, a única coisa versionada da pasta (ADR 0039).
+`acervo/procedencia.tsv`, a única coisa da pasta versionada no
+repositório do TCC (ADR 0039); o resto, menos os PDFs, vai a um
+repositório privado (ADR 0052).
 
 Em vez de: o nome só com a chave, como de 2026-10-17 a 2026-11-03; o
 caminho saía da chave sem nem precisar procurar, mas o nome não dizia a
