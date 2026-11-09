@@ -2,7 +2,7 @@
 \label{apend:2}
 
 A revisão bibliográfica, por palavras-chave e \textit{snowballing}
-\cite[p.~3-4]{wohlin2014}, teve quatro ciclos, em setembro e outubro de
+\cite[p.~3-4]{wohlin2014}, teve cinco ciclos, de setembro a novembro de
 2026, no OpenAlex, no Crossref, no Semantic Scholar, no Google
 Acadêmico, na ACM Digital Library, na IEEE Xplore, na SBC-OpenLib e na
 \gls{bdtd}.
@@ -41,11 +41,19 @@ a \gls{pr} e os \textit{signals}, a re-renderização, a \gls{pf}, os
 estudos empíricos e os trabalhos do Brasil.
 Os três primeiros ciclos julgaram só pelo título 355 registros sem
 resumo; no quarto, três trabalhos sem resumo ficaram sem triagem.
-Uma busca complementar, em novembro de 2026, por palavras-chave no
-OpenAlex, na ACM Digital Library, na IEEE Xplore e no Google Acadêmico,
-inclui \textcite{satyanarayan2014}, que o segundo e o terceiro ciclos
-tinham listado entre os citantes de \textcite{bainomugisha2013} sem
-incluí-lo.
+O quinto ciclo, em novembro de 2026, segue cinco eixos, por
+palavras-chave e citantes no OpenAlex e na \gls{bdtd}: a lacuna, a
+ligação da \gls{pr} ao React, os textos que apresentam as \glspl{dc}, a
+viscosidade e a separação entre o que vem do modelo de programação e o
+que vem do \textit{toolkit}.
+No eixo da lacuna, a busca vai também à ACM Digital Library, à IEEE
+Xplore e ao Google Acadêmico, pelas primeiras páginas de cada consulta,
+e valem os três tipos acima, com teses e dissertações de qualquer
+repositório.
+Nos outros eixos, entram os trabalhos que nenhum ciclo tinha, lidos no
+texto completo.
+O ciclo inclui \textcite{satyanarayan2014}, que o segundo, o terceiro e
+o quarto ciclos tinham listado entre os citantes sem incluí-lo.
 
 Entre os trabalhos incluídos, os mais próximos deste aplicam as \glspl{dc}
 a linguagens e bibliotecas de interface ou de \gls{pr}:
@@ -55,6 +63,10 @@ a linguagens e bibliotecas de interface ou de \gls{pr}:
 \textcite{satyanarayan2014} avaliam por um subconjunto das \glspl{dc} a
 extensão que propuseram à gramática de visualização Vega, em que a
 interação se escreve com \textit{signals}.
+\textcite{wu2022} e \textcite{chen2022} fazem o mesmo com as notações
+que propuseram para a visualização interativa na web.
+\textcite{bandt2019} escreve o mesmo aplicativo móvel em C\# e em F\# e
+compara as duas notações pelas \glspl{dc}.
 \textcite{narechania2025} avaliam pelas \glspl{dc} a notação de uma
 biblioteca de controles de interface que fizeram em Angular.
 A extensão dela, feita em React, passou pela mesma autoavaliação
@@ -69,8 +81,12 @@ O quarto ciclo não muda a lacuna: os 36 trabalhos que ele inclui
 registram custos dos modelos declarativos, como o comportamento
 implícito e a depuração difícil, e nenhum mostra o declarativo perdendo
 para o imperativo em interfaces.
+O quinto também não a muda: dos trabalhos que ele inclui, os que
+aplicam as \glspl{dc} a uma notação de interface avaliam a notação
+proposta pelos próprios autores, por um subconjunto das dimensões, ou
+ficam fora da web, como o de \textcite{bandt2019}.
 
-As tabelas a seguir dão os números de cada etapa dos quatro ciclos.
+As tabelas a seguir dão os números de cada etapa dos cinco ciclos.
 
 \begin{table}[htbp]
 \centering
@@ -155,4 +171,26 @@ Incluídos & 36, dos quais 3 já na base \\
 \end{tabular}
 
 Fonte: o autor, com as buscas de 26 de outubro de 2026.
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{\label{tab:revisaoRodada5}Quinto ciclo da revisão bibliográfica: a lacuna, com busca à mão, e quatro eixos de apoio.}
+\small
+\begin{tabular}{p{0.55\textwidth}p{0.35\textwidth}}
+\hline
+Etapa & Registros \\
+\hline
+Eixo 1, a lacuna: OpenAlex e \gls{bdtd} (87 consultas) & 1.442; 766 títulos únicos \\
+Eixo 1, a lacuna: ACM Digital Library, IEEE Xplore e Google Acadêmico (38 consultas) & cerca de 660 títulos vistos \\
+Eixo 2: \gls{pr} e React (26 consultas) & 202 \\
+Eixo 3: textos das \glspl{dc} (27 consultas) & 727 \\
+Eixo 4: viscosidade (19 consultas) & 249 \\
+Eixo 5: separação entre o modelo e o \textit{toolkit} (21 consultas) & 231 \\
+Lidos no resumo ou no texto completo & cerca de 105 \\
+Incluídos & 30 \\
+\hline
+\end{tabular}
+
+Fonte: o autor, com as buscas de 5 e 6 de novembro de 2026.
 \end{table}
