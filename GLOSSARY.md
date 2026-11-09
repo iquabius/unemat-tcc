@@ -670,7 +670,9 @@ que saíram em 2026-10-08
 Onde um modelo de programação fica numa DC, pela notação de cada
 tecnologia, com a interface de onde vem a evidência: o que a avaliação diz
 dele na dimensão, "how it lies on each dimension" (Blackwell e Green,
-2003). É a célula da tabela-síntese. Da primeira rodada para as outras
+2003). É a célula da tabela-síntese, salvo onde ela leva a marca
+"dividida", quando duas interfaces apontam em sentidos opostos, que
+não é posição (ADR 0017). Da primeira rodada para as outras
 duas, a posição sobe, desce ou fica igual, e a diferença entre os modelos
 na DC fica mantida, ampliada, reduzida, anulada, invertida ou surgida (ADR
 0017). Subir não é melhorar: nenhuma dimensão é boa ou má em si.

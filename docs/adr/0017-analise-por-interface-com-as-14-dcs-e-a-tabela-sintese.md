@@ -1,6 +1,6 @@
 # 0017. A análise por interface, com as 14 DCs e a tabela-síntese
 
-2026-11-08. O leitor do texto desconfia da evidência que o avaliador
+2026-11-09. O leitor do texto desconfia da evidência que o avaliador
 escolheu: escolher antes o que analisar exige prever qual interface e
 qual DC mostram cada diferença, e escolher depois, com o código pronto,
 parece escolha a dedo (Ledo et al. 2018). Lendo tudo, a análise precisa
@@ -15,7 +15,8 @@ Critérios:
 - o código de uma interface e as rodadas dela num lugar só, junto da
   análise que o lê, cada comparação na forma do que ela fixa
   (`docs/duas-comparacoes.md`);
-- a posição de cada modelo de programação em cada DC reunida num lugar;
+- a posição de cada modelo de programação em cada DC reunida num lugar,
+  e legível por exigência de coordenação;
 - a repetição entre rodadas e DCs sai na revisão da análise.
 
 A análise é por interface, com as 14 DCs e a tabela-síntese. As
@@ -62,12 +63,28 @@ tabela com uma coluna por modelo de programação, a célula dos dois
 eixos (ADR 0021), três na primeira e na segunda rodada, a de
 atribuição × re-renderização em duas subcolunas, Lit e React (ADR
 0013), e nove com a terceira, em que a célula da tabela diz a posição
-do modelo na DC e de que interface vem cada evidência; a mesma tabela
-se lê por exigência de coordenação. Da
+do modelo na DC e de que interface vem cada evidência, ou a marca
+"dividida" quando duas interfaces apontam em sentidos opostos para o
+mesmo modelo na mesma DC, e a marca não é posição; "sem diferença"
+numa interface não é discordância (regra proposta pelo agente, sem
+objeção do autor). Uma segunda tabela, com uma
+linha por tipo de exigência de coordenação (os tipos de
+`docs/exigencias-de-coordenacao.md`, proposta do agente, sem objeção
+do autor) e uma coluna por modelo, diz em
+que DCs cada modelo difere naquela exigência, com a posição e, onde a
+célula diz "dividida", as posições com a interface de cada uma. O tipo
+que só uma interface traz leva a marca "uma interface", porque ali a
+posição não se separa da interface, e, nas colunas da terceira rodada,
+o que a Busca, o Login e o Placar ao Vivo não trazem leva "fora da
+rodada"; o Contador, sem exigência, fica só na tabela por DC (decisões
+do autor em 2026-11-07). A adequação à atividade (ADR 0014) fica fora
+das duas tabelas, numa subseção e numa tabela próprias, com uma linha
+por exigência e uma coluna por atividade. Da
 primeira rodada para as outras, a linha de cada DC diz se a diferença
 entre os modelos fica mantida, ampliada, reduzida, anulada, invertida
 ou surgida, e a célula da tabela, se a posição sobe, desce ou fica
-igual. Posição é onde o modelo "lies on each dimension", e a coluna, o
+igual; o movimento de uma célula "dividida" se lê na tabela por
+exigência. Posição é onde o modelo "lies on each dimension", e a coluna, o
 perfil dele (Blackwell e Green 2003, p. 108 e 118). A viscosidade
 ocupa duas linhas, a de repetição e a de efeito dominó, cada uma com
 as posições e o valor da linha dela, porque os dois rótulos se relatam
@@ -100,6 +117,19 @@ Em vez de: a viscosidade numa linha só, com os dois rótulos na célula;
 a tabela fica uma linha menor, mas a célula teria duas posições, e a
 linha, um só valor para as duas viscosidades, que podem andar em
 sentidos opostos (falha o segundo critério do ADR 0050).
+Em vez de: a mesma tabela lida por exigência, sem campo que a diga
+(versão de 2026-11-08); uma tabela só, mas nenhuma regra dizia como
+ler, e a síntese por exigência do ADR 0014 ficava sem lugar (falha o
+quarto).
+Em vez de: na discordância, a posição da maioria, com a contagem; a
+célula teria sempre uma posição, mas nenhuma fonte dá a regra, cada
+interface valeria o mesmo, por mais diferentes que sejam as
+exigências, e a posição que some seria escolha do avaliador (falha o
+primeiro).
+Em vez de: a tabela por exigência só com as exigências de duas
+interfaces ou mais; toda linha separaria a posição da interface, mas a
+síntese perderia o estado compartilhado, que o mapa por interface de
+`docs/exigencias-de-coordenacao.md` dá só à Planilha (falha o quarto).
 Em vez de: uma seção por DC, com a interface de cada DC fixada antes da
 análise (versão de 2026-10-14, tcc-7jc) ou com todas as interfaces; o
 texto ficaria curto, ou a conclusão de cada DC num lugar só, mas a seção
@@ -137,11 +167,16 @@ código, e muitas DCs repetem "sem sinal na mudança" até a revisão do
 texto; "sem diferença", "anulada" e "surgida" dependem da leitura do
 mesmo avaliador, e os seis valores da linha não vêm de fonte
 (`docs/metodo-da-avaliacao.md`, seção "O que muda entre rodadas:
-vocabulário").
+vocabulário"); a segunda tabela soma cerca de uma página (estimativa
+de 2026-11-07), a célula "dividida" manda o leitor à outra tabela, e
+a linha "uma interface" fica sem separar a posição da interface.
 
 Fontes: Kiss (2014, p. 12, 17-55 e 56), em `acervo/kiss2014-oo-fp-gui.pdf`; Ledo
 et al. (2018, CHI, p. 9 do PDF), "cherry picking"; Blackwell e Green
 (2003, p. 107-108 e 118); contagem das linhas dos módulos principais em
 2026-10-31 e 2026-11-04 (`docs/processo/estimativa-de-paginas.md`);
 `docs/duas-comparacoes.md`; ADR 0029 e ADR 0050; tarefas tcc-3b6,
-tcc-ey1a, tcc-ie1y e tcc-hlh7.
+tcc-ey1a, tcc-ie1y, tcc-hlh7 e tcc-kbtu; Green e Petre (1996, p.
+164), a mesma DC descrita pelo contexto, sem média; Runeson e Höst (2009, p. 140), as unidades escolhidas pela
+variação a comparar; `tmp/revisao/2026-11-05-elos-da-cadeia/elo-3.md`
+(fora do git), decisões 2 a 4.
