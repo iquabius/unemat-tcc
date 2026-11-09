@@ -210,6 +210,31 @@
    O Emacs e o TeX Live ficam no host. De dentro do container (distrobox), o
    script se chama de novo pelo =distrobox-host-exec=.
 
+** Listagens de código
+
+   O código de cada listagem vai num arquivo em =texto/codigo/=, e o capítulo o
+   puxa com =#+INCLUDE=:
+
+   #+begin_example
+   ,#+CAPTION: O contador com a orquestração por atribuição.
+   ,#+NAME: code:contador-atribuicao
+   ,#+ATTR_LATEX: :fonte "elaborado pelo autor."
+   ,#+INCLUDE: "codigo/contador-atribuicao.ts" src typescript :trecho "listagem"
+   #+end_example
+
+   Um arquivo por listagem, com o nome do rótulo. O =:trecho= é o que fica entre
+   as linhas =// #region listagem= e =// #endregion listagem= do arquivo, que
+   saem de fora; o resto do arquivo (as declarações que o exemplo usa, por
+   exemplo) não aparece no texto. O =:fonte= escreve a linha "Fonte:" da ABNT,
+   centrada, antes do =\end{listing}=; o valor vai ao LaTeX como está. Trecho
+   que falta, repetido ou vazio, caminho ou =:trecho= sem aspas, =:trecho= com
+   =:lines= e =:fonte= num bloco sem =#+CAPTION= param a exportação. Os dois vêm
+   de =bin/listagens-org.el=, que o =.dir-locals.el= carrega ao abrir um Org de
+   =texto/= e o =bin/exportar-org.sh= carrega por conta própria. O latexdiff ao
+   vivo e o =bin/dividir-texto.py montar= reexportam o capítulo quando só o
+   código muda. Testes: =python3 -m unittest discover -s bin -p
+   'test_listagens_org.py'=.
+
 ** Preencher os capítulos
 
    Os quatro capítulos se preenchem em 80 colunas, com cada frase começando numa
@@ -265,8 +290,9 @@
 
    O =bin/latexdiff-ao-vivo.sh= mantém um PDF com o =latexdiff= de um
    commit contra a árvore de trabalho e o refaz a cada mudança em
-   =texto/*.org=, =texto/refs.bib= ou =latex/tcc.tex=: espera 2 s sem
-   mudança, exporta os =.org= que mudaram com o =bin/exportar-org.sh=,
+   =texto/*.org=, =texto/codigo/=, =texto/refs.bib= ou =latex/tcc.tex=:
+   espera 2 s sem mudança, exporta os =.org= que mudaram (e os que puxam o
+   código que mudou) com o =bin/exportar-org.sh=,
    gera o =.tex= marcado com =latexdiff --flatten=, compila com o
    =latexmk= e o Evince recarrega o PDF sozinho. Da edição ao PDF novo,
    cerca de 9 s (medido em 2026-09-28).

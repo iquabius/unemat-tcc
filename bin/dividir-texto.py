@@ -33,9 +33,11 @@ o trecho único.
 
 `montar` lê o HEAD num índice em `<git-dir>/dividir-texto/indice`, troca
 cada arquivo do grupo pelo HEAD com os trechos escolhidos e exporta cada
-capítulo (`texto/*.org`) que mudou, pelo `bin/exportar-org.sh -o`, a partir
-de uma cópia de `.dir-locals.el`, `texto/` e `latex/` desse índice, no
-mesmo diretório, onde o Emacs do host a enxerga; o `.tex` vai para
+capítulo (`texto/*.org`) que mudou ou que puxa um arquivo de `texto/codigo/`
+do grupo (o `"codigo/<nome>"` entre aspas), pelo
+`bin/exportar-org.sh -o`, a partir de uma cópia de `.dir-locals.el`,
+`texto/` e `latex/` desse índice, no mesmo diretório, onde o Emacs do
+host a enxerga; o `.tex` vai para
 `latex/capitulos/` do índice, e o capítulo apagado leva junto o `.tex`.
 `--exportar` troca o exportador, para o teste rodar sem o Emacs. Imprime
 o caminho do índice, e no stderr os ids que aplicou em cada arquivo e
@@ -239,6 +241,21 @@ def tex_do_capitulo(caminho):
     return None
 
 
+def capitulos_que_puxam(codigos, indice):
+    """Os capítulos do índice que citam, entre aspas, um dos arquivos de código.
+
+    A listagem puxa o arquivo de `texto/codigo/` por `#+INCLUDE: "codigo/<nome>"`
+    (readme.org, "Listagens de código"), e o `.tex` do capítulo carrega o código:
+    o trecho só do código tem de reexportar quem o puxa, como o latexdiff ao vivo.
+    """
+    nomes = [f'"{Path(c).relative_to("texto")}"' for c in codigos]
+    if not nomes:
+        return []
+    caps = git("ls-files", "-z", "--", "texto", indice=indice).decode().split("\0")
+    return [c for c in caps if tex_do_capitulo(c) and any(
+        n in utf8(git("show", f":{c}", indice=indice), c) for n in nomes)]
+
+
 def exportar(capitulos, indice, pasta, comando):
     """Exporta os capítulos do índice; devolve {caminho do .tex: bytes}."""
     arvore, saida = pasta / "arvore", pasta / "tex"
@@ -311,6 +328,11 @@ def montar(args):
             print(f"{caminho}: o índice do checkout guarda outra versão, que o "
                   "sincronizar deixa como está", file=sys.stderr)
 
+    codigos = [c for c in dict.fromkeys(t.caminho for t in escolhidos)
+               if c.startswith("texto/codigo/")]
+    for c in capitulos_que_puxam(codigos, indice):
+        if c not in capitulos:
+            capitulos.append(c)
     if capitulos:
         for tex, dados in exportar(capitulos, indice, pasta, args.exportar).items():
             gravar(tex, dados, indice)

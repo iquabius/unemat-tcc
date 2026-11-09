@@ -24,6 +24,16 @@
                                                  default-directory ".dir-locals.el"))
                                                t t)
                                      (preencher-org-mode 1)))
+                           ;; O :trecho do #+INCLUDE e o :fonte das listagens
+                           ;; (readme.org, "Listagens de código"). Sem o
+                           ;; arquivo, o Emacs só avisa e abre o Org, que
+                           ;; ignoraria o :trecho e puxaria o arquivo inteiro;
+                           ;; o bin/exportar-org.sh o carrega por conta própria.
+                           (eval . (load (expand-file-name
+                                          "bin/listagens-org.el"
+                                          (locate-dominating-file
+                                           default-directory ".dir-locals.el"))
+                                         nil t))
                            ;; Só a chave: os campos do modelo saem no formato da
                            ;; APA ("Myers, Brad ({1994})"), e a referência curta
                            ;; se completa à mão.

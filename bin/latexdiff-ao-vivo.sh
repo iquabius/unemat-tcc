@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # latexdiff-ao-vivo.sh — PDF com o latexdiff de BASE contra a árvore de trabalho,
-# refeito a cada mudança em texto/*.org, texto/refs.bib ou latex/tcc.tex.
+# refeito a cada mudança em texto/*.org, texto/codigo/, texto/refs.bib ou
+# latex/tcc.tex.
 # Roda no host (Emacs + TeX Live).
 #
 #   uso:   bin/latexdiff-ao-vivo.sh [REPO] [BASE]  (padrão: diretório atual, HEAD)
@@ -53,7 +54,6 @@ PDF=$OUT/$JOB.pdf
 ANTERIOR=$OUT/$JOB.tex.anterior  # o .tex do último PDF bom, para seguir()
 
 cd "$REPO"
-VIGIADOS=(texto/*.org texto/refs.bib latex/tcc.tex)
 CAPITULOS=$OUT/novo/latex/capitulos
 rm -rf "$OUT/novo" "$ANTERIOR"
 mkdir -p "$OUT/novo" "$BUILD"
@@ -192,7 +192,25 @@ gerar() {
   compilar && seguir
 }
 
-estado() { stat -c '%n %.9Y' "${VIGIADOS[@]}" 2>/dev/null || true; }
+# Os arquivos vigiados, com os globs expandidos a cada volta, para um
+# arquivo novo entrar sem reiniciar. O código das listagens (texto/codigo/)
+# entra pelo capítulo que o puxa com #+INCLUDE: mudar só o código reexporta
+# esse capítulo.
+estado() {
+  stat -c '%n %.9Y' texto/*.org texto/codigo/* texto/refs.bib latex/tcc.tex \
+    2>/dev/null || true
+}
+
+# Os capítulos que puxam o arquivo $1 de texto/codigo/ ("codigo/<nome>" no
+# #+INCLUDE).
+capitulos_de() { grep -lF "\"codigo/$(basename "$1")\"" texto/*.org || true; }
+
+# Tira de orgs os repetidos: o exportar-org.sh renomeia o .tex de cada um, e
+# o segundo não acharia o próprio .tex.tmp.
+sem_repetir() {
+  [ ${#orgs[@]} -gt 0 ] || return 0
+  mapfile -t orgs < <(printf '%s\n' "${orgs[@]}" | sort -u)
+}
 
 novo_da_arvore() {
   # Os .tex da árvore servem para os capítulos que não mudaram; põe em orgs
@@ -207,6 +225,13 @@ novo_da_arvore() {
   for f in texto/*.org; do
     if [ "$f" -nt "latex/capitulos/$(basename "${f%.org}").tex" ]; then orgs+=("$f"); fi
   done
+  for c in texto/codigo/*; do
+    [ -f "$c" ] || continue
+    for f in $(capitulos_de "$c"); do
+      if [ "$c" -nt "latex/capitulos/$(basename "${f%.org}").tex" ]; then orgs+=("$f"); fi
+    done
+  done
+  sem_repetir
 }
 
 novo_da_arvore
@@ -218,7 +243,7 @@ if [ "${VIEW:-pdf}" != none ] && [ -f "$PDF" ]; then
   visor=1
 fi
 trap 'pkill -P $$ 2>/dev/null; exit' INT TERM
-echo "vigiando texto/*.org, texto/refs.bib e latex/tcc.tex contra $BASE${ACOMPANHA:+, que acompanha ${ACOMPANHA#refs/*/}}; Ctrl-C para parar"
+echo "vigiando texto/*.org, texto/codigo/, texto/refs.bib e latex/tcc.tex contra $BASE${ACOMPANHA:+, que acompanha ${ACOMPANHA#refs/*/}}; Ctrl-C para parar"
 
 while sleep 1; do
   agora=$(estado)
@@ -227,17 +252,29 @@ while sleep 1; do
     # espera os arquivos pararem de mudar por 2 s antes de exportar
     while sleep 2; do n=$(estado); [ "$n" = "$agora" ] && break; agora=$n; done
     mudados=$(grep -Fvxf <(printf '%s\n' "$ultimo") <<<"$agora" | cut -d' ' -f1 || true)
+    # O arquivo de código apagado também reexporta quem o puxa, para a
+    # exportação acusar o include sem arquivo, em vez de o PDF ficar com o
+    # código velho.
+    mudados+=$'\n'$(grep -Fvxf <(printf '%s\n' "$agora") <<<"$ultimo" | cut -d' ' -f1 |
+      grep '^texto/codigo/' || true)
     ultimo=$agora
     mudou=1
   fi
   # Com BASE nova, base_andou() já pôs em orgs o .org que mudou, mais novo
-  # que o .tex da árvore.
+  # que o .tex da árvore; os mudados entram por cima, porque o código
+  # apagado não tem data para o novo_da_arvore() comparar.
   if ! base_andou; then
     [ -n "$mudou" ] || continue
     orgs=()
+  fi
+  if [ -n "$mudou" ]; then
     for f in $mudados; do
-      case $f in *.org) orgs+=("$f") ;; esac
+      case $f in
+        texto/codigo/*) mapfile -t -O "${#orgs[@]}" orgs < <(capitulos_de "$f") ;;
+        *.org) orgs+=("$f") ;;
+      esac
     done
+    sem_repetir
   fi
   gerar "${orgs[@]}" || true
   if [ "${VIEW:-pdf}" != none ] && [ -z "$visor" ] && [ -f "$PDF" ]; then
