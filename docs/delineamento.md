@@ -58,7 +58,7 @@ Cada passo do núcleo muda no máximo um modo de um eixo (ADRs 0013 e
 
 | Passo | Rodada | Muda | Fica igual | De onde vem |
 |---|---|---|---|---|
-| Web Component → Lit | primeira e segunda, nas sete interfaces | a propagação, de manual a re-renderização; com ela, parte da montagem (o *template* `html` e o `map`) e, no Desenhador de Círculos e na Planilha, o que o Web Component altera no lugar se troca por uma cópia (até a tcc-f50c, o código altera no lugar e chama o `requestUpdate()`) | o modelo de componente (classe que estende `HTMLElement`) e a orquestração por atribuição | ADRs 0013 e 0040 |
+| Web Component → Lit | primeira e segunda, nas sete interfaces | a propagação, de manual a re-renderização; com ela, parte da montagem (o *template* `html` e o `map`) e, no Desenhador de Círculos e na Planilha, o que o Web Component altera no lugar se troca por uma cópia | o modelo de componente (classe que estende `HTMLElement`) e a orquestração por atribuição | ADRs 0013 e 0040 |
 | Lit → React | primeira e segunda, nas sete interfaces | nenhum eixo: é o controle, com a montagem do *template* ao JSX e o modelo de componente da classe à função | a célula (atribuição × re-renderização), a especificação, o domínio | ADR 0013 |
 | React → Solid | primeira e segunda, nas sete interfaces | a propagação, de re-renderização a granular | o JSX, num dialeto um pouco diferente, e a orquestração por atribuição | ADR 0013; [`plataformas/web.md`](plataformas/web.md#tecnologias-por-modelo-de-programação) |
 | Web Component → Web Component com Effect | terceira | a orquestração, de atribuição a sequencial, com a espera escrita como `yield*` | a propagação manual e a montagem | ADR 0029 |

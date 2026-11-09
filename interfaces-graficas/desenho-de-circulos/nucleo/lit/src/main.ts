@@ -24,13 +24,13 @@ class AreaDeDesenho extends LitElement {
   @query(".menu") private menu!: HTMLDivElement;
   @query("dialog") private dialogo!: HTMLDialogElement;
 
-  // O estado: a lista de círculos, que se altera no lugar, e o histórico,
-  // uma cópia profunda da lista a cada passo, com o cursor na de agora: o
-  // híbrido de Kiss (2014, p. 48, ADR 0040). O ajuste altera o círculo sem
-  // passo, até o diálogo fechar. Alterar um @state() agenda o render() de
-  // novo; a alteração no lugar o Lit não vê, e o requestUpdate() o pede.
-  @state() private circulos: Circulo[] = [];
-  @state() private historico: Circulo[][] = [[]];
+  // O estado: a lista de círculos, trocada por uma cópia a cada alteração,
+  // porque o Lit compara o @state() por referência e só agenda o render()
+  // de novo quando ela muda, e o histórico, uma fotografia da lista a cada
+  // passo, com o cursor na de agora (ADR 0040). O ajuste troca a lista sem
+  // passo, até o diálogo fechar.
+  @state() private circulos: readonly Circulo[] = [];
+  @state() private historico: (readonly Circulo[])[] = [[]];
   @state() private cursor = 0;
   @state() private situacao = "";
   // O controle de diálogo: o índice do círculo escolhido pelo botão
@@ -76,12 +76,11 @@ class AreaDeDesenho extends LitElement {
     return circuloSob(this.circulos, this.ponteiro);
   }
 
-  // Um passo novo descarta os desfeitos. A cópia é profunda: o histórico
-  // não pode dividir os círculos com a lista, que se altera no lugar.
+  // Um passo novo descarta os desfeitos.
   private registrarPasso() {
     this.historico = [
       ...this.historico.slice(0, this.cursor + 1),
-      structuredClone(this.circulos),
+      this.circulos,
     ];
     this.cursor++;
   }
@@ -89,8 +88,10 @@ class AreaDeDesenho extends LitElement {
   private criar(ponto: Ponto) {
     this.ponteiro = ponto;
     if (this.selecionado() === undefined) {
-      this.circulos.push({ ...ponto, diametro: DIAMETRO_INICIAL });
-      this.requestUpdate();
+      this.circulos = [
+        ...this.circulos,
+        { ...ponto, diametro: DIAMETRO_INICIAL },
+      ];
       this.registrarPasso();
       this.situacao = mensagemDeCriado(ponto);
     }
@@ -125,10 +126,13 @@ class AreaDeDesenho extends LitElement {
     this.menu.hidePopover();
   }
 
+  // Sem mutação: o círculo ajustado volta à lista como cópia, no índice
+  // guardado (Kiss 2014, p. 46).
   private ajustar(evento: Event) {
-    const slider = evento.target as HTMLInputElement;
-    this.circulos[this.escolhido!].diametro = Number(slider.value);
-    this.requestUpdate();
+    const diametro = Number((evento.target as HTMLInputElement).value);
+    this.circulos = this.circulos.map((circulo, i) =>
+      i === this.escolhido ? { ...circulo, diametro } : circulo,
+    );
   }
 
   private fecharAjuste() {
@@ -151,8 +155,7 @@ class AreaDeDesenho extends LitElement {
     if (this.cursor === 0) return;
     this.fecharMenu();
     this.cursor--;
-    // Uma cópia, senão a próxima alteração mudaria o passo guardado.
-    this.circulos = structuredClone(this.historico[this.cursor]);
+    this.circulos = this.historico[this.cursor];
     this.situacao = MENSAGENS.desfeito;
   }
 
@@ -160,7 +163,7 @@ class AreaDeDesenho extends LitElement {
     if (this.cursor === this.historico.length - 1) return;
     this.fecharMenu();
     this.cursor++;
-    this.circulos = structuredClone(this.historico[this.cursor]);
+    this.circulos = this.historico[this.cursor];
     this.situacao = MENSAGENS.refeito;
   }
 

@@ -14,12 +14,13 @@ import "../../../estilo.css";
 class OrcamentoDoMes extends LitElement {
   // O estado: a fórmula e o valor de cada célula, as células que citam cada
   // uma (as arestas do grafo, refeitas quando uma fórmula muda), a
-  // selecionada e o rascunho, o texto do campo. Alterar um @state() agenda
-  // o render() de novo; os mapas se alteram no lugar, como no Web
-  // Component, e o Lit não vê a alteração: o requestUpdate() pede o
-  // render().
-  @state() private formulas = new Map<string, string>();
-  @state() private valores = new Map<string, Valor>();
+  // selecionada e o rascunho, o texto do campo. Os mapas da fórmula e do
+  // valor se trocam por uma cópia a cada alteração, porque o Lit compara
+  // o @state() por referência e só agenda o render() de novo quando ela
+  // muda. As arestas não aparecem na tela, não são @state() e se alteram
+  // no lugar, como no Web Component.
+  @state() private formulas: ReadonlyMap<string, string> = new Map();
+  @state() private valores: ReadonlyMap<string, Valor> = new Map();
   private dependentes = new Map<string, Set<string>>();
   @state() private selecionada = CELULAS[0].nome;
   @state() private rascunho = "";
@@ -31,24 +32,28 @@ class OrcamentoDoMes extends LitElement {
 
   override connectedCallback() {
     super.connectedCallback();
+    const formulas = new Map<string, string>();
     for (const { nome, inicial } of CELULAS) {
-      this.formulas.set(nome, inicial);
+      formulas.set(nome, inicial);
       this.dependentes.set(nome, new Set());
     }
-    for (const [nome, formula] of this.formulas) {
+    for (const [nome, formula] of formulas) {
       for (const citada of referencias(formula)) {
         this.dependentes.get(citada)!.add(nome);
       }
     }
     // Na abertura, cada célula se avalia uma vez: a que cita outra ainda não
     // avaliada avalia aquela antes.
+    const valores = new Map<string, Valor>();
     const calcular = (nome: string): Valor => {
-      if (!this.valores.has(nome)) {
-        this.valores.set(nome, avaliar(this.formulas.get(nome)!, calcular));
+      if (!valores.has(nome)) {
+        valores.set(nome, avaliar(formulas.get(nome)!, calcular));
       }
-      return this.valores.get(nome)!;
+      return valores.get(nome)!;
     };
-    for (const nome of this.formulas.keys()) calcular(nome);
+    for (const nome of formulas.keys()) calcular(nome);
+    this.formulas = formulas;
+    this.valores = valores;
     this.selecionar(this.selecionada);
   }
 
@@ -71,12 +76,11 @@ class OrcamentoDoMes extends LitElement {
     for (const citada of referencias(this.formulas.get(nome)!)) {
       this.dependentes.get(citada)!.delete(nome);
     }
-    this.formulas.set(nome, formula);
+    this.formulas = new Map(this.formulas).set(nome, formula);
     for (const citada of referencias(formula)) {
       this.dependentes.get(citada)!.add(nome);
     }
     this.propagar(nome);
-    this.requestUpdate();
   }
 
   // Avalia a célula e, na ordem das dependências, cada dependente uma vez, e
@@ -92,6 +96,7 @@ class OrcamentoDoMes extends LitElement {
     };
     visitar(origem);
 
+    const valores = new Map(this.valores);
     const mudaram = new Set<string>();
     for (const nome of ordem) {
       const formula = this.formulas.get(nome)!;
@@ -101,11 +106,12 @@ class OrcamentoDoMes extends LitElement {
       ) {
         continue;
       }
-      const valor = avaliar(formula, (citada) => this.valores.get(citada)!);
-      if (valor === this.valores.get(nome)) continue;
-      this.valores.set(nome, valor);
+      const valor = avaliar(formula, (citada) => valores.get(citada)!);
+      if (valor === valores.get(nome)) continue;
+      valores.set(nome, valor);
       mudaram.add(nome);
     }
+    this.valores = valores;
   }
 
   override render() {

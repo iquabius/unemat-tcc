@@ -339,9 +339,9 @@ A mudança não se porta para o código de `autorais/`, que é registro.
     React, porque o Lit compara o `@state()` por referência e a
     documentação dele recomenda os dados imutáveis: o passo do Web
     Component ao Lit muda a propagação com o dado copiado, e o texto o
-    declara (ADR 0013; decisão do autor em 2026-10-25, tcc-f50c). Até a
-    tcc-f50c, o Desenhador de Círculos e a Planilha ainda alteram no
-    lugar, seguido de `requestUpdate()`.
+    declara (ADR 0013; decisão do autor em 2026-10-25, tcc-f50c). As
+    arestas da Planilha, que a tela não mostra, não são `@state()` e se
+    alteram no lugar, como no Web Component.
 
   Os decoradores são os do TypeScript (`experimentalDecorators` e
   `useDefineForClassFields: false` no `tsconfig.json` da

@@ -57,8 +57,7 @@ de conformidade pega; no Desenhador de Círculos e na Planilha, a alteração mu
 com a ligação no par Web Component × Lit, como no Solid × React, porque
 a re-renderização compara o estado por referência, e a análise separa o
 que vem dela só pelas linhas da alteração, o sinal escrito (ADR 0021;
-decisão do autor em 2026-10-26); até a tcc-f50c, o código do Lit ainda
-altera no lugar.
+decisão do autor em 2026-10-26).
 
 Fontes: Kiss (2014, §3.8, p. 41-48), em `acervo/kiss2014-oo-fp-gui.txt`;
 `interfaces-graficas/desenho-de-circulos/nucleo/lit/src/main.ts`;
