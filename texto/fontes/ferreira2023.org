@@ -2,12 +2,12 @@
 #+startup: overview
 
 * [[file:../modelos.org::A \[\[gls:notacao\]\] do React também tem][modelos: A notação do React também tem]], p. 56 e 71-72
-- Frase: “Dos doze /code smells/ de React que Ferreira (2023, p. 56 e
-  71-72) catalogou, cinco são próprios do React, entre eles forçar a
-  atualização do componente e manipular o DOM diretamente, duas saídas
-  imperativas dentro do modelo declarativo; nos dez projetos React mais
-  populares do GitHub, o primeiro aparece 41 vezes, em sete projetos, e o
-  segundo, 26 vezes, em cinco.”
+- Frase: “Dos doze /code smells/ de React que Ferreira (2023, p. 56)
+  catalogou, cinco são próprios do React, entre eles forçar a atualização
+  do componente e manipular o DOM diretamente, duas saídas imperativas
+  dentro do modelo declarativo. Nos dez projetos React mais populares do
+  GitHub, o primeiro aparece 41 vezes, em sete projetos, e o segundo, 26
+  vezes, em cinco (Ferreira, 2023, p. 71-72).”
 - Trecho: “We claim our list includes five novel smells: Force Update,
   Direct DOM Manipulation, Uncontrolled Components, Props in Initial
   State, and JSX Outside the Render Method. They refer to features very
@@ -21,4 +21,4 @@
   leitura deste trabalho, e não de Ferreira (decisão do autor de
   2026-11-03). As 2.565 ocorrências da tese cobrem nove dos doze smells,
   a maioria tradicionais (p. 72 e 79), e ficaram fora da frase.
-- Conferido: 2026-11-03.
+- Conferido: 2026-11-09.

@@ -412,12 +412,13 @@ trabalhos relacionados.
   Quando o efeito de um componente filho altera o estado do componente pai, o
   comportamento da aplicação fica difícil de prever
   [[cite:hwang2026][p. 2 e 4]].
-  Dos doze /code smells/ de React que [[textcite:ferreira2023][p. 56 e 71-72]]
+  Dos doze /code smells/ de React que [[textcite:ferreira2023][p. 56]]
   catalogou, cinco são próprios do React, entre eles forçar a atualização do
   componente e manipular o [[gls:dom]] diretamente, duas saídas imperativas
-  dentro do modelo declarativo; nos dez projetos React mais populares do GitHub,
-  o primeiro aparece 41 vezes, em sete projetos, e o segundo, 26 vezes, em
-  cinco.
+  dentro do modelo declarativo.
+  Nos dez projetos React mais populares do GitHub, o primeiro aparece 41 vezes,
+  em sete projetos, e o segundo, 26 vezes, em cinco
+  [[cite:ferreira2023][p. 71-72]].
 
   Um contador mostra os três modos da [[gls:orquestracao]] que o [[gls:nucleo]]
   percorre, com a tela escrita do mesmo jeito nos três, para só a
