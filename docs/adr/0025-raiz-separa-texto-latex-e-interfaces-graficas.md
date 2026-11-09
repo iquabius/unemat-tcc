@@ -39,7 +39,9 @@ repositório por `git rm`, como a pasta `fora-da-analise/` em
 2026-10-25 (ADR 0001). Os marcos até a `v0.9` ficam com o `tcc.tex` na
 raiz e o código em `casos/`, e a `v0.10`, com o código em
 `implementacoes/` (decisões do autor em 2026-10-14 e, para o código, em
-2026-10-25). O detalhe está no `interfaces-graficas/AGENTS.md`.
+2026-10-25). O detalhe está no `interfaces-graficas/AGENTS.md`. A
+parte do LaTeX foi substituída em 2026-11-09: ele fica em
+`texto/latex/`, ao lado dos capítulos (ADR 0051).
 
 Em vez de: `implementacoes/<interface>/<tecnologia>/`, a decisão de
 2026-10-14; o nome diz o que a pasta guarda, mas o entorno ficaria ao

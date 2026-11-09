@@ -264,8 +264,8 @@
 % entregue o desliga com \usepackage[disable]{paragrafos}.
 \usepackage{paragrafos}
 
-\addbibresource{../texto/refs.bib}
-\graphicspath{{../texto/}}  % as figuras citadas nos capítulos como ./fig/...
+\addbibresource{../refs.bib}
+\graphicspath{{../}}        % as figuras citadas nos capítulos como ./fig/...
 \loadglsentries{siglas}     % as siglas do texto (ADR 0027)
 \loadglsentries{glossario}  % os termos do glossário pós-textual
 \glsunsetall[main]          % o termo sai com link já na primeira ocorrência
@@ -374,19 +374,19 @@
 % Introdução ---------------------------------------------------------------
 % Numerada como as outras seções primárias (NBR 14724:2024, 4.2.2; ADR 0026)
 \chapter{Introdução}\label{chap:intro}
-\input{capitulos/intro}
+\input{intro}
 
 % Fundamentação: os modelos de programação e as DCs ------------------------
 \chapter{Modelos de Programação e Dimensões Cognitivas}\label{chap:prog}
-\input{capitulos/modelos}
+\input{modelos}
 
 % Desenvolvimento: o delineamento, as implementações e a análise -----------
 \chapter{Comparação dos Modelos de Programação}\label{chap:cases}
-\input{capitulos/comparacao}
+\input{comparacao}
 
 % Conclusão ----------------------------------------------------------------
 \chapter{Conclusão}\label{chap:conclusion}
-\input{capitulos/conclusao}
+\input{conclusao}
 
 
 %------------------------------------------------------------- REFERÊNCIAS %

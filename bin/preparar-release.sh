@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # preparar-release.sh — cria ou atualiza, como rascunho, a release de cada tag
-# (ADR 0024), com o que o bin/gerar-versao.sh deixou em pdf/versoes/.
+# (ADR 0024), com o que o bin/gerar-versao.sh deixou em texto/pdf/versoes/.
 #
 #   uso:  bin/preparar-release.sh v0.9 [v0.10 ...]
 #
@@ -39,9 +39,9 @@ for tag; do
   base=$(git describe --tags --abbrev=0 "$tag^")
   nome=$(git tag -l --format='%(contents:subject)' "$tag")
   job=latexdiff-$base..$tag
-  texto=pdf/versoes/tcc-$tag.pdf
-  latexdiff=pdf/versoes/$job.pdf
-  paginas=pdf/versoes/$job-paginas
+  texto=texto/pdf/versoes/tcc-$tag.pdf
+  latexdiff=texto/pdf/versoes/$job.pdf
+  paginas=texto/pdf/versoes/$job-paginas
   [ -f "$texto" ] && [ -f "$latexdiff" ] ||
     { echo "$tag: faltam os PDFs; rode bin/gerar-versao.sh $tag" >&2; exit 1; }
   # A release de antes de 2026-11-07 tem os PDFs com o nome antigo

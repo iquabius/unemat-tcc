@@ -270,7 +270,7 @@ class FigurasForaDeFloat(Latexdiff):
 
 
 def com_estilo(nome, minted=False):
-    # Com o minted do latex/src_code.sty e uma listagem, o documento só
+    # Com o minted do texto/latex/src_code.sty e uma listagem, o documento só
     # compila com o shell escape restrito, que chama o latexminted.
     preambulo = "\\usepackage{minted}\n\\setminted{style=bw}\n" if minted else ""
     listagem = "\\begin{minted}{python}\nx = 1\n\\end{minted}\n" if minted else ""

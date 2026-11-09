@@ -1,4 +1,4 @@
-#+EXPORT_FILE_NAME: ../latex/capitulos/intro
+#+EXPORT_FILE_NAME: latex/intro
 #+SETUPFILE: perguntas.setup
 
 Cada toque num aplicativo de celular, clique num programa de computador ou tecla

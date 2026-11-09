@@ -71,12 +71,12 @@
   of “programming paradigm.”” (p. xiii)
 - Lido em: o mesmo PDF, p. 14.
 - Conferido: 2026-10-09.
-* [[file:../../latex/glossario.tex::newglossaryentry{modelo-comput}][glossario: modelo de computação]], p. xiii e 29
+* [[file:../latex/glossario.tex::newglossaryentry{modelo-comput}][glossario: modelo de computação]], p. xiii e 29
 - Frase: “sistema formal que define uma linguagem e como se executam os programas escritos nela”.
 - Trecho: o modelo de programação se constrói sobre um modelo de computação; busca “programming model”, p. xiii e 29.
 - Lido em: =acervo/vanroy2004-ctm.pdf=, p. 14 e 60 do PDF.
 - Conferido: 2026-11-04.
-* [[file:../../latex/glossario.tex::newglossaryentry{modelo-prog}][glossario: modelo de programação]], p. xiii e 29
+* [[file:../latex/glossario.tex::newglossaryentry{modelo-prog}][glossario: modelo de programação]], p. xiii e 29
 - Frase: “as técnicas e os princípios de projeto tornados possíveis pelo modelo de computação”.
 - Trecho: o que o termo designa na obra; busca “programming model”, p. xiii e 29.
 - Lido em: =acervo/vanroy2004-ctm.pdf=, p. 14 e 60 do PDF.

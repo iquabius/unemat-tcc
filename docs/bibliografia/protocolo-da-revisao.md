@@ -2,7 +2,7 @@
 
 Fontes. Diz como a revisão bibliográfica do TCC foi feita, em cada
 ciclo de busca, com os números de cada etapa e os incluídos; serve à
-metodologia da revisão, que o Apêndice II (`latex/apendices/apend_II.tex`)
+metodologia da revisão, que o Apêndice II (`texto/latex/apendices/apend_II.tex`)
 resume. A lacuna que a revisão sustenta está em
 `docs/trabalhos-relacionados-e-lacuna.md`. Cada afirmação sobre
 ferramenta leva a data em que foi observada.

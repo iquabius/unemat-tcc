@@ -36,7 +36,7 @@ Evince estão só no host: tudo que os usa vai por `distrobox-host-exec`.
 
    ```bash
    distrobox-host-exec pgrep -af '[b]in/latexdiff-ao-vivo.sh'
-   distrobox-host-exec bash -lc 'cd "<checkout>" && setsid bin/latexdiff-ao-vivo.sh . HEAD >pdf/latexdiff-ao-vivo.out 2>&1 &'
+   distrobox-host-exec bash -lc 'cd "<checkout>" && setsid bin/latexdiff-ao-vivo.sh . HEAD >texto/pdf/latexdiff-ao-vivo.out 2>&1 &'
    ```
 
    Contra HEAD, a BASE acompanha os commits: o commit da passada, que leva
@@ -46,7 +46,7 @@ Evince estão só no host: tudo que os usa vai por `distrobox-host-exec`.
    avisa. Para mostrar a passada inteira depois do commit, pare-o e inicie
    de novo com um sha (`bin/latexdiff-ao-vivo.sh . <sha>`), cuja BASE fica
    parada (o nome de um ramo acompanha a ponta dele, como HEAD acompanha
-   os commits); dois ao mesmo tempo escreveriam no mesmo `pdf/ao-vivo/`.
+   os commits); dois ao mesmo tempo escreveriam no mesmo `texto/pdf/ao-vivo/`.
    Parar: `distrobox-host-exec pkill -f '[b]in/latexdiff-ao-vivo.sh'`, num
    comando sozinho. Os colchetes evitam que o padrão case com o próprio
    `pkill`, mas o container vê os processos do host e vice-versa: se a
@@ -375,14 +375,14 @@ perguntas, e então o autor dá o rótulo.
    (`references/marcas-de-ia.md` da `escrita-academica`); a lista vale
    para o que o agente escreve, e não para a versão do autor.
 7. **Links para o trecho.** Espere o "PDF atualizado" do latexdiff ao vivo
-   (`pdf/latexdiff-ao-vivo.out`, uns 10 s; "compilação falhou" deixa
+   (`texto/pdf/latexdiff-ao-vivo.out`, uns 10 s; "compilação falhou" deixa
    o PDF anterior e aponta o log). Para cada correção de sentido, rode
    `bin/pagina-no-pdf.py "poucas palavras do texto novo"` e ponha na
    resposta a página que ele dá (`# p. 9`) e um bloco `bash` com a linha
    que ele imprime:
 
    ```bash
-   <checkout>/bin/evince-na-linha.sh <checkout>/pdf/ao-vivo/latexdiff-ao-vivo.pdf 433
+   <checkout>/bin/evince-na-linha.sh <checkout>/texto/pdf/ao-vivo/latexdiff-ao-vivo.pdf 433
    ```
 
    O script leva o Evince à linha do `latexdiff-ao-vivo.tex` pelo SyncTeX e
@@ -482,7 +482,7 @@ fim, com o comando da seção "Tarefas" do `AGENTS.md`.
    log é latin-1; `readme.org`, "Gerar PDF com LatexMk"):
 
    ```bash
-   distrobox-host-exec bash -lc 'cd "<checkout>" && latexmk -cd -outdir=../pdf/build/arvore -pvc- -view=none -interaction=nonstopmode latex/tcc.tex'
+   distrobox-host-exec bash -lc 'cd "<checkout>" && latexmk -cd -r texto/latex/latexmkrc -pvc- -view=none -interaction=nonstopmode texto/latex/tcc.tex'
    ```
 
 5. A mensagem vai ao autor junto do `git diff`, no mesmo pedido de aprovo: o
@@ -495,7 +495,8 @@ fim, com o comando da seção "Tarefas" do `AGENTS.md`.
    Depois, pelo subagente read-only sem o contexto da sessão, que a
    mesma seção pede para todo commit direto no ramo principal.
    O commit, depois do aprovo, leva
-   `texto/*.org`, `latex/capitulos/*.tex`, `texto/fontes/*.org`, `texto/refs.bib` e, se
+   `texto/*.org`, `texto/latex/*.tex` dos capítulos, `texto/fontes/*.org`,
+   `texto/refs.bib` e, se
    a passada fecha ou muda tarefa, o `.beads/issues.jsonl` com só as
    tarefas da passada: ele é o banco inteiro, e leva as tarefas que outras
    sessões mudaram e não commitaram, então o commit é o comando único da

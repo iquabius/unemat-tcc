@@ -8,7 +8,7 @@ latexdiff sem marcar como trocado o trecho que só ganhou o realce em volta.
 O latexdiff compara \\realce{X} como um token só, diferente das palavras de
 X: o trecho que ganha o realce sai apagado e reescrito. E o latexdiff 1.4.0
 (sub add_safe_commands) põe o \\realce na lista de comandos seguros, porque
-o latex/tcc.tex o define como {#1} com o todonotes desligado, e o leva para
+o texto/latex/tcc.tex o define como {#1} com o todonotes desligado, e o leva para
 dentro do \\DIFadd, um \\uwave do ulem, onde o \\hl do soul não compila.
 
 O passo "antes" troca cada \\realce{X} por \\REALCEinicio{}X\\REALCEfim{}, nas

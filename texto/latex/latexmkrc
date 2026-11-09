@@ -1,0 +1,37 @@
+# O estilo das listagens (texto/latex/src_code.sty) vem do pacote
+# pygments-styles, instalado no texto/.venv pelo texto/requirements.txt
+# (setup.org, "O estilo das listagens"). O latexminted roda no python3 do
+# sistema, que não enxerga o venv: este arquivo põe o site-packages dele no
+# PYTHONPATH que o pdflatex passa ao latexminted.
+#
+# O .venv se procura subindo a partir do diretório corrente, em cada pasta
+# e no texto/ dela, porque o latexmk roda em texto/latex/ do checkout, de
+# uma worktree em .claude/worktrees/ (que acha o do checkout principal
+# quando não tem o seu) e das árvores que o bin/gerar-versao.sh extrai em
+# texto/pdf/build/. Dentro do repositório, a busca para no checkout
+# principal, a pasta com o .git de diretório (o da worktree é arquivo), e
+# não pega o .venv de uma pasta acima dele. É a mesma busca do
+# site_do_venv() do bin/figura-no-latexdiff.py: mude as duas.
+use Cwd 'getcwd';
+use File::Glob 'bsd_glob';
+{
+  my $dir = getcwd();
+  while (1) {
+    my @site = grep { -d } map { bsd_glob("$dir/$_/lib/python3.*/site-packages") }
+      ('.venv', 'texto/.venv');
+    if (@site) {
+      $ENV{PYTHONPATH} = join(':', $site[0], grep { length } $ENV{PYTHONPATH} // '');
+      last;
+    }
+    last if -d "$dir/.git" || $dir eq '/' || $dir eq '';
+    $dir =~ s{/[^/]*$}{};
+  }
+}
+
+# O PDF vai para texto/pdf/, e os auxiliares, para texto/pdf/auxiliares/,
+# relativos a texto/latex/, onde o latexmk roda (o -cd e o AUCTeX). Quem
+# compila noutro lugar passa os dois, -outdir e -auxdir: só o -outdir
+# deixaria os auxiliares no aux_dir daqui.
+$out_dir = '../pdf';
+$aux_dir = '../pdf/auxiliares';
+1;

@@ -466,6 +466,45 @@ class CopiaRepetida(unittest.TestCase):
         self.assertEqual(set(ancoras), {("saiu", s) for s in shas[1:]})
 
 
+class AncoraNoLeiauteDeTexto(unittest.TestCase):
+    """Desde 2026-11-09, os capítulos ficam em texto/latex/, ao lado do
+    tcc.tex, das siglas e do glossário: só os .tex que o tcc.tex puxa com
+    \\input ganham âncora, e só eles põem o commit na lista do resumo."""
+
+    def test_so_o_capitulo_ganha_ancora(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        repo = Path(tmp.name)
+        env = {"GIT_CONFIG_GLOBAL": os.devnull, "GIT_CONFIG_NOSYSTEM": "1",
+               "GIT_AUTHOR_NAME": "t", "GIT_AUTHOR_EMAIL": "t@t",
+               "GIT_COMMITTER_NAME": "t", "GIT_COMMITTER_EMAIL": "t@t"}
+
+        def git(*args):
+            return subprocess.run(["git", *args], cwd=repo, env={**os.environ, **env},
+                                  check=True, capture_output=True, text=True).stdout.strip()
+
+        pasta = repo / "texto/latex"
+        pasta.mkdir(parents=True)
+        tcc = ("\\loadglsentries{siglas}\n\\begin{document}\n\\chapter{Introdução}\n"
+               "\\input{intro}\n\\end{document}\n")
+        git("init", "-q")
+        for k in range(3):
+            (pasta / "tcc.tex").write_text(tcc + "%" * k + "\n", encoding="utf-8")
+            (pasta / "siglas.tex").write_text(f"Sigla {k}.\n", encoding="utf-8")
+            if k < 2:
+                (pasta / "intro.tex").write_text(f"Frase {k}.\n", encoding="utf-8")
+            git("add", ".")
+            git("commit", "-qm", f"v{k}")
+            git("tag", f"v{k}")
+        with mock.patch.dict(os.environ, env):
+            anotar.ancorar(str(repo), "v0", "v2", str(repo), "texto/latex/tcc.tex")
+        dados = json.loads((pasta / "difancoras.json").read_text())
+        self.assertEqual({a["arquivo"] for a in dados["ancoras"]}, {"texto/latex/intro.tex"})
+        self.assertEqual([c["assunto"] for c in dados["commits"]], ["v1"])
+        self.assertNotIn("difancora", (pasta / "siglas.tex").read_text())
+        self.assertNotIn("difancora", (pasta / "tcc.tex").read_text())
+
+
 class AncoraForaDaFigura(unittest.TestCase):
     """No latexdiff v0.10..v0.11 de 2026-10-26, o ancorar pôs \\difancora nas
     opções do \\begin{tikzpicture}[...] e antes do \\node, nas linhas

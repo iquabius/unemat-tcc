@@ -1,7 +1,7 @@
 # Instruções para agentes: TCC (`unemat-tcc`)
 
 Trabalho de conclusão em Ciência da Computação (UNEMAT), em português: o
-texto em `texto/*.org` (exportado para `latex/capitulos/`), a bibliografia
+texto em `texto/*.org` (exportado para `texto/latex/`), a bibliografia
 em `texto/refs.bib`, o código das implementações em `interfaces-graficas/`
 (instruções próprias em `interfaces-graficas/AGENTS.md`). Os termos do
 projeto estão em `GLOSSARY.md`; use-os. Quem recomenda um nome por estar
@@ -84,7 +84,7 @@ As tarefas vivem no [Beads](https://github.com/gastownhall/beads) (`bd`
   | `texto/conclusao.org`, o título, o texto do resumo | Fase 4: fechamento (`tcc-y8x`) |
   | `interfaces-graficas/`: código, especificação, testes de conformidade, capturas | Código das interfaces (`tcc-3jg`) |
   | `texto/refs.bib`, `acervo/`, `docs/bibliografia/protocolo-da-revisao.md` | Bibliografia (`tcc-bkm`) |
-  | `latex/`, pré-textuais, margens, legendas | Formatação do documento (`tcc-juu`) |
+  | `texto/latex/`, pré-textuais, margens, legendas | Formatação do documento (`tcc-juu`) |
   | `bin/`, skills, Beads, PDFs, `AGENTS.md`, `readme.org` | Ferramentas e processo (`tcc-qko`) |
 
   A descrição de cada épico diz o que entra e o que não entra; leia-a
@@ -183,9 +183,10 @@ As tarefas vivem no [Beads](https://github.com/gastownhall/beads) (`bd`
 
 As regras de escrever e revisar o texto estão em `texto/AGENTS.md`, que
 o Claude Code carrega ao ler um arquivo da pasta, e o método, na skill
-`revisao-de-texto`. Leia esse arquivo antes de editar `texto/`,
-`latex/siglas.tex`, `latex/glossario.tex` ou as notas e as figuras do
-`latex/tcc.tex`. Aqui ficam as regras que valem também fora da pasta:
+`revisao-de-texto`. Leia esse arquivo antes de editar `texto/`, as
+siglas e o glossário (`texto/latex/siglas.tex` e `glossario.tex`)
+inclusive, ou as notas e as figuras do `texto/latex/tcc.tex`. Aqui
+ficam as regras que valem também fora da pasta:
 
 - O texto não aprovado fica na árvore de trabalho do `texto/*.org` no
   checkout principal, e o HEAD é o texto aprovado (ADR 0023). A sessão
@@ -399,8 +400,10 @@ não juntado é provisório, e a história dele se condensa antes do merge
      ramo, não faça o merge (`git merge --abort`, se ele já começou): a
      mesma nota traz o cherry-pick que leva só os do ramo.
    - O ramo não mexe em `texto/`, salvo `texto/AGENTS.md` e o link
-     `texto/CLAUDE.md`, que são instrução de agente; se mexer em outra
-     coisa ali, pare e pergunte ao autor.
+     `texto/CLAUDE.md`, que são instrução de agente, e o LaTeX que
+     compila o texto (`texto/latex/`, `texto/latexmkrc` e
+     `texto/requirements.txt`); se mexer em outra coisa ali, pare e
+     pergunte ao autor.
    - Commit marcado reescrito com a mesma árvore e as mesmas árvores dos
      pais (uma mensagem refeita) herda a marca. O que
      muda algum arquivo, nele ou no pai, como o reaplicado sobre um

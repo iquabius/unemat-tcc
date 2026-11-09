@@ -1,6 +1,6 @@
 # De onde veio a classe LaTeX do documento
 
-Referência. A classe `latex/unemat-comp.cls` é uma adaptação, de
+Referência. A classe `texto/latex/unemat-comp.cls` é uma adaptação, de
 2017, da `inf-ufg.cls`, do Instituto de Informática da Universidade
 Federal de Goiás, copiada de https://gitlab.com/fernandodsf/TCC, que deu
 404 em 2026-11-01; o original está em
@@ -15,7 +15,7 @@ agentes de IA a ajustaram à ABNT vigente e ao regimento de TCC do curso
   o `biblatex-abnt.bib`, em `tex/`. A mensagem diz que o template e a
   classe são "modificações do template e classe ‘inf-ufg’, copiados do
   repositório https://gitlab.com/fernandodsf/TCC".
-- O cabeçalho de `latex/unemat-comp.cls` confirma: "Adapted from
+- O cabeçalho de `texto/latex/unemat-comp.cls` confirma: "Adapted from
   `inf-ufg.cls'", "Instituto de Informática - Universidade Federal de
   Goiás", "Author: Humberto Longo".
 - Em 2026-11-01, https://gitlab.com/fernandodsf/TCC dá 404. O original

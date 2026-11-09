@@ -1,6 +1,6 @@
 # Regras de layout das figuras em TikZ
 
-A figura em TikZ do texto usa as cores e os estilos do `latex/tcc.tex`,
+A figura em TikZ do texto usa as cores e os estilos do `texto/latex/tcc.tex`,
 cabe nos 16 cm do texto, se monta numa grade de 15,6 cm, de colunas iguais
 e caixas de altura fixa, e compila num protótipo, medida no log e vista em
 cinza, antes de ir ao `.org`. Regras aprovadas pelo autor em 2026-10-26,
@@ -18,7 +18,7 @@ protótipo com o preâmbulo do trabalho (seção "O protótipo"); 1 cm =
 28,45 pt.
 
 1. **Estilos num lugar só.** As cores e os estilos TikZ das figuras
-   ficam no `latex/tcc.tex`, e a figura só cita os nomes: o estilo
+   ficam no `texto/latex/tcc.tex`, e a figura só cita os nomes: o estilo
    `grade` e, dentro dele, `celulas`, `tec`, `nucleo`, `entorno`, as
    larguras `largo`, `maislargo` e `estreito`, as setas `primeiras`,
    `terceira` e `doentorno`, `linha`, `divisa`, `cantoimp`, `cantodec`, os
@@ -54,7 +54,7 @@ protótipo com o preâmbulo do trabalho (seção "O protótipo"); 1 cm =
    numa coluna. As cinco colunas iguais são das figuras do delineamento;
    na grade, cada coluna tem a largura da caixa mais larga dela (`largo`,
    `maislargo` e `estreito`, com o porquê no comentário do
-   `latex/tcc.tex`), e a posição pela matriz vale igual.
+   `texto/latex/tcc.tex`), e a posição pela matriz vale igual.
 4. **Altura fixa por fileira.** O conteúdo de cada caixa, rótulo e faixa
    vai em espaços de altura fixa (`\parbox[t][altura][t]`), alinhados no
    alto: todas as caixas da fileira com a mesma altura e as mesmas linhas
@@ -160,7 +160,7 @@ protótipo com o preâmbulo do trabalho (seção "O protótipo"); 1 cm =
     com as figuras, com o preâmbulo da versão nova. Se não compila e a
     saída sem elas compila, a pintada que não compila sai sem pintura, e a
     velha que nem assim compila (porque usa um estilo, comando ou cor que
-    o `latex/tcc.tex` mudou no mesmo intervalo) fica no comentário, e a
+    o `texto/latex/tcc.tex` mudou no mesmo intervalo) fica no comentário, e a
     nova sai como "figura alterada"; se a saída ainda não compila, sai sem
     as figuras.
     A saída que não compila nem sem elas (o `.org` no meio de uma edição)
@@ -172,7 +172,7 @@ protótipo com o preâmbulo do trabalho (seção "O protótipo"); 1 cm =
     fio, à mesma distância da borda visível. A faixa tem 15,6 pt, o logo
     tem 7,8 pt de altura e fica a 3 pt dos lados dela, e o texto começa
     3 pt depois. O logo acompanha o nome e o modo: `\iconegrade` liga o texto da caixa ao
-    arquivo em `latex/img/grade/`, e a figura cita só o texto (regra 12).
+    arquivo em `texto/latex/img/grade/`, e a figura cita só o texto (regra 12).
     O logo novo entra com a origem no `README.org` da pasta, e nenhum se
     recolore: no núcleo, a variante oficial para fundo escuro, onde há.
     Por quê: sobre o índigo, o preto do logo do Web Component (#010101)
@@ -184,10 +184,10 @@ protótipo com o preâmbulo do trabalho (seção "O protótipo"); 1 cm =
 
 O protótipo fica em `tmp/prototipos/AAAA-MM-DD-<assunto>/`, no checkout
 principal e fora do git, como todo o `tmp/`. O preâmbulo repete o que a
-classe `unemat-comp` e o `latex/tcc.tex` carregam e muda a figura: 12 pt,
+classe `unemat-comp` e o `texto/latex/tcc.tex` carregam e muda a figura: 12 pt,
 A4, margens de 3 cm à esquerda e 2 cm à direita, `pslatex` (Times,
 Helvetica, Courier), T1, babel, `caption` no alto com travessão, o TikZ
-com as bibliotecas da classe e do `latex/tcc.tex`, e as cores e os estilos
+com as bibliotecas da classe e do `texto/latex/tcc.tex`, e as cores e os estilos
 copiados dele. As duas macros de medida escrevem no log, em pt:
 
 ```latex

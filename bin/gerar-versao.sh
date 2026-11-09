@@ -9,13 +9,14 @@
 #         bin/gerar-versao.sh HEAD          # tcc-<hash>.pdf e latexdiff-v0.9..<hash>.pdf
 #   BASE  padrão: a tag anterior a REF (git describe); sem tag anterior,
 #         só o PDF do texto.
-#   PDFs: pdf/versoes/tcc-<nome>.pdf, latexdiff-<base>..<nome>.pdf e o mesmo PDF
+#   PDFs: texto/pdf/versoes/tcc-<nome>.pdf, latexdiff-<base>..<nome>.pdf e o mesmo PDF
 #         só com as páginas alteradas, latexdiff-<base>..<nome>-paginas.pdf, em que
 #         <nome> é a tag, se REF for exatamente uma, ou o hash curto.
 #
-# Cada versão é extraída com git archive em pdf/build/<nome>/fonte/ e
-# compilada ali, no diretório do tcc.tex dela (latex/, ou a raiz nas versões
-# até a v0.9), com os auxiliares do latexmk em aux-*/. Os .tex dos capítulos
+# Cada versão é extraída com git archive em texto/pdf/build/<nome>/fonte/ e
+# compilada ali, no diretório do tcc.tex dela (texto/latex/; latex/ nas
+# versões de antes de 2026-11-09, e a raiz até a v0.9), com os auxiliares do
+# latexmk em aux-*/. Os .tex dos capítulos
 # vêm do próprio commit, como foram exportados na época: o Emacs não entra.
 # O .tex marcado sai do bin/latexdiff-tcc.sh, entre os tcc.tex achatados das
 # duas versões, e se compila na árvore de REF (refs.bib, figuras e classe de REF).
@@ -36,13 +37,13 @@ if [ "${1:-}" = --sem-latexdiff ]; then latexdiff=; shift; fi
 [ $# -ge 1 ] && [ $# -le 2 ] || { echo "uso: $0 [--sem-latexdiff] REF [BASE]" >&2; exit 2; }
 
 cd "$(git rev-parse --show-toplevel)"
-RC=; [ -f latex/latexmkrc ] && RC=$PWD/latex/latexmkrc
-SAIDA=pdf/versoes
-BUILD=pdf/build
+RC=; [ -f texto/latex/latexmkrc ] && RC=$PWD/texto/latex/latexmkrc
+SAIDA=texto/pdf/versoes
+BUILD=texto/pdf/build
 # Só o que a compilação lê: o código (interfaces-graficas/, antes
-# implementacoes/ e casos/), docs/ e .beads/ ficam de fora.
-# Os quatro últimos são do leiaute até a v0.9, com o tcc.tex na raiz (ADR
-# 0025).
+# implementacoes/ e casos/), docs/ e .beads/ ficam de fora. O latex/ é do
+# leiaute de antes de 2026-11-09, e os quatro últimos, do leiaute até a
+# v0.9, com o tcc.tex na raiz (ADR 0025).
 CAMINHOS=(latex texto tcc.tex tex pos fig refs.bib)
 # Commits que só consertam a compilação, aplicados às versões anteriores a
 # eles: o texto não muda. e45ecd1: o estilo "rtt" do Pygments, que não
@@ -58,8 +59,12 @@ nome() {  # a tag exata do commit, ou o hash curto
   git describe --tags --exact-match "$1" 2>/dev/null || git rev-parse --short "$1"
 }
 
-principal() {  # o tcc.tex do commit $1: latex/tcc.tex, ou tcc.tex até a v0.9
-  if git cat-file -e "$1:latex/tcc.tex" 2>/dev/null; then echo latex/tcc.tex; else echo tcc.tex; fi
+principal() {  # o tcc.tex do commit $1, no leiaute dele
+  local c
+  for c in texto/latex/tcc.tex latex/tcc.tex; do
+    git cat-file -e "$1:$c" 2>/dev/null && { echo "$c"; return; }
+  done
+  echo tcc.tex
 }
 
 bib() {  # o refs.bib do commit $1
@@ -111,12 +116,13 @@ compilar() {  # compilar DIR ARQUIVO.tex AUX [PRETEX]: compila DIR/ARQUIVO.tex c
   local dir=$1 tex=$2 aux=$3 pre=${4:-} job
   job=$(basename "${2%.tex}")
   # -g: o latexmk não vê mudança no -usepretex e daria a versão por feita.
-  # -r: o latex/latexmkrc deste checkout, que põe o .venv no PYTHONPATH do
-  # latexminted, também na árvore de um commit que ainda não tem o seu (na
-  # que tem, o latexmk lê os dois, e o site-packages entra duas vezes).
+  # -r: o texto/latex/latexmkrc deste checkout, que põe o .venv no
+  # PYTHONPATH do latexminted, também na árvore de um commit que ainda não
+  # tem o seu (na que tem, o latexmk lê os dois, e o site-packages entra duas
+  # vezes). -auxdir junto do -outdir: o rc põe os auxiliares noutra pasta.
   if ! (cd "$dir" && latexmk -pdf -g -pvc- -view=none -shell-escape \
           ${RC:+-r "$RC"} ${pre:+"-usepretex=$pre"} \
-          -interaction=nonstopmode -halt-on-error -outdir="$aux" "$tex" \
+          -interaction=nonstopmode -halt-on-error -outdir="$aux" -auxdir="$aux" "$tex" \
           >"$aux.latexmk.log" 2>&1 </dev/null); then
     echo "compilação falhou: $dir/$aux.latexmk.log e $dir/$aux/$job.log" >&2
     return 1

@@ -12,11 +12,11 @@ Em outra distro só muda o gerenciador — os nomes CTAN são os mesmos.
 
   | Metade | O que faz | Precisa de |
   |--------+-----------+------------|
-  | Org -> LaTeX | exporta =texto/*.org= para =latex/capitulos/*.tex= | Emacs + org-ref |
-  | LaTeX -> PDF | compila =latex/tcc.tex=, que inclui os =latex/capitulos/*.tex= | TeX Live + Pygments |
+  | Org -> LaTeX | exporta =texto/*.org= para =texto/latex/*.tex= | Emacs + org-ref |
+  | LaTeX -> PDF | compila =texto/latex/tcc.tex=, que inclui os capítulos exportados ao lado dele | TeX Live + Pygments |
 
-  Os =latex/capitulos/*.tex= estão versionados, então quem só quer o PDF não precisa de
-  Emacs nenhum.
+  Os capítulos exportados (=texto/latex/<capítulo>.tex=) estão
+  versionados, então quem só quer o PDF não precisa de Emacs nenhum.
 
 * 1. Pacotes do sistema
 
@@ -62,7 +62,7 @@ Em outra distro só muda o gerenciador — os nomes CTAN são os mesmos.
   Em outra distro, pergunte ao próprio documento o que ele carrega:
 
   #+begin_src sh
-  grep -hoE '\\(usepackage|RequirePackage)(\[[^]]*\])?\{[^}]*\}' latex/*.cls latex/*.sty latex/tcc.tex
+  grep -hoE '\\(usepackage|RequirePackage)(\[[^]]*\])?\{[^}]*\}' texto/latex/*.cls texto/latex/*.sty texto/latex/tcc.tex
   zypper se --provides 'tex(texnames.sty)'   # no openSUSE cada pacote declara o que fornece
   #+end_src
 
@@ -79,27 +79,28 @@ Em outra distro só muda o gerenciador — os nomes CTAN são os mesmos.
 ** O estilo das listagens
 
    As listagens de código saem no estilo =github-light-high-contrast=
-   (=\usemintedstyle= no =latex/src_code.sty=), que não vem no Pygments: é
+   (=\usemintedstyle= no =texto/latex/src_code.sty=), que não vem no Pygments: é
    do pacote =pygments-styles= (PyPI). Sem ele, a compilação para com
    ~Pygments style "github-light-high-contrast" was not found~. O minted
    acha o estilo pelo Python que roda o =latexminted= (o =python3.13= do
    sistema), e esse Python precisa enxergar o pacote.
 
-   O pacote está no =requirements.txt= e vai num =.venv= na raiz do
-   repositório, fora do git, sem dependências: o Pygments que roda é o
-   que o =latexminted= traz, à frente do caminho, e o do PyPI ficaria sem
-   uso. Na raiz:
+   O pacote está no =texto/requirements.txt= e vai num =.venv= em
+   =texto/=, fora do git, sem dependências: o Pygments que roda é o que o
+   =latexminted= traz, à frente do caminho, e o do PyPI ficaria sem uso.
+   Em =texto/=:
 
    #+begin_src sh
    python3.13 -m venv .venv
    .venv/bin/pip install --no-deps -r requirements.txt
    #+end_src
 
-   O =latex/latexmkrc= (e o =latexmkrc= da raiz, que o carrega) põe o
+   O =texto/latex/latexmkrc= (e o =texto/latexmkrc=, que o carrega) põe o
    /site-packages/ do =.venv= no =PYTHONPATH= que o pdflatex passa ao
    =latexminted=. Ele procura o =.venv= subindo do diretório em que o
-   latexmk roda, até o checkout principal, e por isso uma worktree em
-   =.claude/worktrees/= sem =.venv= próprio usa o do checkout principal.
+   latexmk roda, em cada pasta e no =texto/= dela, até o checkout
+   principal, e por isso uma worktree em =.claude/worktrees/= sem =.venv=
+   próprio usa o do checkout principal.
    O =bin/gerar-versao.sh= passa o rc ao latexmk (=-r=), para a árvore de
    um commit que ainda não o tem. O pdflatex chamado direto não lê o rc e
    para no estilo; o =bin/figura-no-latexdiff.py=, que o chama assim para
@@ -111,7 +112,7 @@ Em outra distro só muda o gerenciador — os nomes CTAN são os mesmos.
    da seção 2, conferida pela seção 4):
 
    #+begin_src sh
-   PYTHONPATH=$(echo .venv/lib/python3.*/site-packages) python3.13 -c "from pygments.styles import get_style_by_name as g; print(g('github-light-high-contrast'))"
+   PYTHONPATH=$(echo texto/.venv/lib/python3.*/site-packages) python3.13 -c "from pygments.styles import get_style_by_name as g; print(g('github-light-high-contrast'))"
    #+end_src
 
    Em outra distro, o =python3= do =latexminted= é o do cabeçalho dele
@@ -120,19 +121,22 @@ Em outra distro só muda o gerenciador — os nomes CTAN são os mesmos.
 * 2. Compilar
 
   #+begin_src sh
-  latexmk -cd -outdir=../pdf/build/arvore -pvc- -view=none latex/tcc.tex
+  latexmk -cd -r texto/latex/latexmkrc -pvc- -view=none texto/latex/tcc.tex
   #+end_src
 
-  O =-cd= compila em =latex/=, onde os caminhos do documento são relativos,
-  e o =-outdir= conta a partir dali. O =-pvc-= desliga o modo contínuo, ligado por padrão no
+  O =-cd= compila em =texto/latex/=, onde os caminhos do documento são
+  relativos, e o =-r= dá o =latexmkrc= de lá, que o latexmk só lê sozinho
+  do diretório em que é chamado: ele põe o =.venv= no =PYTHONPATH= e manda
+  o PDF para =texto/pdf/= e os auxiliares para =texto/pdf/auxiliares/=. O
+  =-pvc-= desliga o modo contínuo, ligado por padrão no
   =~/.config/latexmk/latexmkrc= desta máquina — o mesmo arquivo que passa
   =--shell-escape= ao pdflatex, que o *minted exige*. Sem latexmkrc:
 
   #+begin_src sh
-  latexmk -cd -pdf -pdflatex='pdflatex --shell-escape %O %S' -outdir=../pdf/build/arvore latex/tcc.tex
+  latexmk -cd -r texto/latex/latexmkrc -pdf -pdflatex='pdflatex --shell-escape %O %S' texto/latex/tcc.tex
   #+end_src
 
-  Limpar: =latexmk -cd -c -outdir=../pdf/build/arvore latex/tcc.tex=.
+  Limpar: =latexmk -cd -r texto/latex/latexmkrc -c texto/latex/tcc.tex=.
 
 * 3. Exportar os capítulos (só se for editar o texto)
 
@@ -151,8 +155,8 @@ Em outra distro só muda o gerenciador — os nomes CTAN são os mesmos.
   Exportar *body-only*: =C-c C-e= , =C-b= para ligar "body only", depois =l l=.
   Pelo terminal, um ou mais capítulos: =bin/exportar-org.sh texto/intro.org=
   (=readme.org=, "Exportar pelo terminal"). No Emacs, o =#+EXPORT_FILE_NAME=
-  de cada capítulo manda o =.tex= para =latex/capitulos/=.
-  Os =latex/capitulos/*.tex= são fragmentos que o =tcc.tex= puxa com =\input=; uma
+  de cada capítulo manda o =.tex= para =texto/latex/=.
+  Os =.tex= dos capítulos são fragmentos que o =tcc.tex= puxa com =\input=; uma
   exportação normal escreveria um documento completo, com preâmbulo próprio, e
   a compilação quebraria.
 
@@ -165,18 +169,18 @@ Em outra distro só muda o gerenciador — os nomes CTAN são os mesmos.
 * 4. Conferir
 
   #+begin_src sh
-  pdfinfo pdf/build/arvore/tcc.pdf | grep Pages                          # 30
-  tr -d '\n' < pdf/build/arvore/tcc.log | grep -c undefined              # 0
-  ls pdf/build/arvore/tcc.bbl                                            # o biber rodou
-  ls pdf/build/arvore/_minted | head -3                                  # o Pygments rodou
-  pdftotext pdf/build/arvore/tcc.pdf - | grep -c "REFER"                 # a lista de referências saiu
+  pdfinfo texto/pdf/tcc.pdf | grep Pages                                  # 30
+  tr -d '\n' < texto/pdf/auxiliares/tcc.log | grep -c undefined          # 0
+  ls texto/pdf/auxiliares/tcc.bbl                                        # o biber rodou
+  ls texto/pdf/auxiliares/_minted | head -3                              # o Pygments rodou
+  pdftotext texto/pdf/tcc.pdf - | grep -c "REFER"                         # a lista de referências saiu
   #+end_src
 
 * Armadilhas
 
   - *O log do TeX quebra linha em 79 colunas.* =grep= por ~Citation ... undefined~
     não acha nada mesmo quando está lá. Achate antes:
-    =tr -d '\n' < pdf/build/arvore/tcc.log | grep ...=
+    =tr -d '\n' < texto/pdf/auxiliares/tcc.log | grep ...=
   - *O latexmk pode sair com 0 e mesmo assim ter falhado.* Já aconteceu aqui: PDF
     gerado, 24 páginas, sem capítulos e sem nenhuma citação resolvida. PDF
     existir não prova nada — confira o número de páginas e as citações.

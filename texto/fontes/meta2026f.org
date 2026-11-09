@@ -1,7 +1,7 @@
 #+title: meta2026f: Meta Platforms (2026), useMemo
 #+startup: overview
 
-* [[file:../../latex/glossario.tex::newglossaryentry{propagacao}][glossario: propagação]], sem página (o useMemo no corpo)
+* [[file:../latex/glossario.tex::newglossaryentry{propagacao}][glossario: propagação]], sem página (o useMemo no corpo)
 - Frase: “mesmo o \texttt{useMemo} do React, que guarda o valor entre
   renderizações, se escreve nesse corpo, com a lista das dependências
   escrita pelo programador”.

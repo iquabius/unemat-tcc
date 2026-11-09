@@ -1,4 +1,4 @@
-#+EXPORT_FILE_NAME: ../latex/capitulos/conclusao
+#+EXPORT_FILE_NAME: latex/conclusao
 Blá blá blá…
 
 # TODO: Comentar que em linguagem com tipagem forte há um balanço entre

@@ -1,7 +1,7 @@
 # Formas de anotar o texto para o orientador
 
 As notas para o orientador usam o todonotes, em três comandos do
-`latex/tcc.tex` que dizem a função de cada nota pela cor, com o realce do
+`texto/latex/tcc.tex` que dizem a função de cada nota pela cor, com o realce do
 soul na frase a que uma pergunta se refere e a página "Assuntos", que abre
 o PDF antes da capa. Escolha do autor em 2026-10-09, depois de mapear e
 testar as formas abaixo na classe do TCC (pdflatex: a classe carrega
@@ -27,7 +27,7 @@ PDF.
   (`orange`), fora do esquema. A nota que
   é só do autor, sem lugar no PDF, vai num `\notaproxima` (a da conclusão,
   em 2dfb7963).
-- A página "Assuntos" fica no `latex/tcc.tex`, antes da `\capa`, e no
+- A página "Assuntos" fica no `texto/latex/tcc.tex`, antes da `\capa`, e no
   PDF do latexdiff logo depois do resumo da versão. Um parágrafo diz que as
   notas são para o orientador e saem da versão entregue, que as azuis
   são todas do assunto 1 e como fica o trecho realçado; uma nota azul e
@@ -35,7 +35,7 @@ PDF.
   capa continua na página 1, porque o `titlepage` reinicia o contador.
   A legenda das cores fica só nessa página: a caixa cinza do
   `\notalegenda`, que abria a introdução, saiu em be02ecc2, e o comando
-  ficou definido no `latex/tcc.tex` sem uso.
+  ficou definido no `texto/latex/tcc.tex` sem uso.
 - Lista de assuntos: o padrão é `nolist`. A primeira nota de cada assunto
   passa `[list,prepend,caption={\textbf{N. Assunto}}]`, com o número e o
   título do assunto nas mensagens ao orientador; o rótulo abre a nota e é
@@ -104,7 +104,7 @@ nos controles".
   2026-10-07); vai para o corpo.
 - A nota de margem que passa da borda inferior da página sai cortada, e o
   todonotes não a move sozinho. Ela sobe com a opção `acima` do
-  `latex/tcc.tex`, `\notapergunta[acima=2cm]{...}`, e a linha até a frase
+  `texto/latex/tcc.tex`, `\notapergunta[acima=2cm]{...}`, e a linha até a frase
   acompanha (2026-11-04, notas 2 e 3 da introdução). A medida se escolhe à
   mão e se confere de novo no PDF quando o texto muda de lugar na página.
 - O realce não cobre citação nem sigla. Com `\textcite`, `\cite` ou `\gls`

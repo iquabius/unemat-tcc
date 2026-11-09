@@ -1,12 +1,12 @@
 # Instruções para agentes: o texto do TCC (`texto/`)
 
 Regras de quem escreve ou revisa `texto/*.org` e `texto/refs.bib`, e de
-quem mexe nas siglas (`latex/siglas.tex`), nos termos do glossário
-(`latex/glossario.tex`) e nas notas e figuras (`latex/tcc.tex`); o método
-está na skill `revisao-de-texto`. O `AGENTS.md` da raiz, seção "Texto", tem
-as regras que valem também fora da pasta: o texto não aprovado, o
-`acervo/` e as quatro de escrita sobre código, que aqui só ganham os
-exemplos.
+quem mexe nas siglas (`texto/latex/siglas.tex`), nos termos do glossário
+(`texto/latex/glossario.tex`) e nas notas e figuras
+(`texto/latex/tcc.tex`); o método está na skill `revisao-de-texto`. O
+`AGENTS.md` da raiz, seção "Texto", tem as regras que valem também fora
+da pasta: o texto não aprovado, o `acervo/` e as quatro de escrita sobre
+código, que aqui só ganham os exemplos.
 
 - **Porta fechada.** O autor escreve no Emacs, ou pede edições pelo chat,
   e o agente edita direto o `.org` e mostra o `git diff` em palavras.
@@ -104,22 +104,23 @@ tira ou enfraquece um elo se pergunta antes.
   `.dir-locals.el`, e o `#+CAPTION` sobre o `#+begin_export` é
   ignorado. A legenda sai em cima, como a das imagens, porque o
   `special-block` está em `org-latex-caption-above` no
-  `.dir-locals.el`; as bibliotecas TikZ ficam no `latex/tcc.tex`. O
+  `.dir-locals.el`; as bibliotecas TikZ ficam no `texto/latex/tcc.tex`. O
   latexdiff não marca dentro do `tikzpicture` (`PICTUREENV` do
   `bin/latexdiff-tcc.sh`, pesquisa de 2026-10-24), e no PDF do latexdiff o
   `bin/figura-no-latexdiff.py` mostra a figura alterada duas vezes, a velha
   na moldura vermelha tracejada e a nova na azul, com as palavras dos
   nós que saíram e entraram pintadas (escolha de 2026-10-29). As cores
-  e os estilos das figuras também ficam no `latex/tcc.tex`, e a figura
+  e os estilos das figuras também ficam no `texto/latex/tcc.tex`, e a figura
   segue as regras de layout de `references/figuras.md` da skill
   `revisao-de-texto`, conferidas num protótipo em `tmp/prototipos/`
   antes de ir ao `.org`.
 - Siglas pelo glossaries (ADR 0027): no `.org`, `[[gls:pr]]`,
   `[[glspl:dc]]` no plural e `[[Gls:pf]]` no começo de frase, nunca a
-  definição escrita à mão; cada sigla tem entrada em `latex/siglas.tex`. O
-  pacote define na primeira ocorrência de cada seção primária, na forma
-  "/nome em português/ (sigla), do inglês /nome em inglês/" quando o texto
-  usa o nome em português (DC), senão "sigla (/nome em inglês/)" (API).
+  definição escrita à mão; cada sigla tem entrada em
+  `texto/latex/siglas.tex`. O pacote define na primeira ocorrência de
+  cada seção primária, na forma "/nome em português/ (sigla), do inglês
+  /nome em inglês/" quando o texto usa o nome em português (DC), senão
+  "sigla (/nome em inglês/)" (API).
   Sigla corrente da área (HTTP, HTML, XML) entra na lista sem definição;
   sigla dentro de nome próprio (State of JS, IEEE Xplore) fica sem link.
   Sem link em nota `\todo`, título e legenda, onde a definição cairia
@@ -127,16 +128,16 @@ tira ou enfraquece um elo se pergunta antes.
   primeira sigla da seção pode estar numa frase que não foi escrita para
   definir.
 - Termos do glossário (ADR 0047): no corpo dos capítulos, cada ocorrência
-  de um termo de `latex/glossario.tex` se escreve `[[gls:notacao]]`,
+  de um termo de `texto/latex/glossario.tex` se escreve `[[gls:notacao]]`,
   `[[glspl:notacao]]` no plural e `[[Gls:notacao]]` no começo de frase,
   porque só o link dá a prévia no PDF e as páginas da entrada. Sem link em
   título, legenda, nota, realce e citação direta, nem na forma que a
   entrada não imprime (o termo noutro sentido, a forma derivada).
-- A citação de uma definição de `latex/glossario.tex` entra em
+- A citação de uma definição de `texto/latex/glossario.tex` entra em
   `texto/fontes/<chave>.org`, como a de um parágrafo, com o link
-  `file:../../latex/glossario.tex::newglossaryentry{notacao}`.
+  `file:../latex/glossario.tex::newglossaryentry{notacao}`.
 - Notas para o orientador (todonotes) ficam no `.org`, senão somem na
-  próxima exportação, num comando do `latex/tcc.tex` por função:
+  próxima exportação, num comando do `texto/latex/tcc.tex` por função:
   `\notamudou` (azul), o que mudou desde o projeto de 2017;
   `\notapergunta` (laranja), a decisão pedida; `\notaproxima`, a nota de
   uma reunião seguinte, que fica no `.org` e não sai no PDF; nunca o
@@ -160,7 +161,7 @@ tira ou enfraquece um elo se pergunta antes.
   para não entrar nas referências; aspas em `\enquote{...}`, porque o `"`
   cru é atalho do babel e cola na palavra seguinte. A versão entregue
   desliga as notas, a página "Assuntos" e o realce com
-  `\usepackage[disable]{todonotes}` no `latex/tcc.tex`. O mapa das formas
+  `\usepackage[disable]{todonotes}` no `texto/latex/tcc.tex`. O mapa das formas
   de anotar está na skill `revisao-de-texto`
   (`references/anotacoes.md`).
 - Nota de rodapé só para o que, no texto, quebraria a leitura, como uma

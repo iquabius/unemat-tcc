@@ -19,5 +19,5 @@ do autor.
 Os três PDFs de uma versão (o texto, o do latexdiff e o mesmo só com as
 páginas alteradas) saem do `bin/gerar-versao.sh <tag>`, e a release, como
 rascunho, do `bin/preparar-release.sh <tag>`; publicar é do autor. Até a banca aceitar o trabalho, a capa diz "U Boneque" no lugar do
-ano, sempre assim, no gênero neutro: o `\ano` do `latex/tcc.tex` e o
+ano, sempre assim, no gênero neutro: o `\ano` do `texto/latex/tcc.tex` e o
 `PREFIXO` do `gerar-versao.sh`.
