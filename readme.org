@@ -230,8 +230,9 @@
    que falta, repetido ou vazio, caminho ou =:trecho= sem aspas, =:trecho= com
    =:lines= e =:fonte= num bloco sem =#+CAPTION= param a exportação. Os dois vêm
    de =bin/listagens-org.el=, que o =.dir-locals.el= carrega ao abrir um Org de
-   =texto/= e o =bin/exportar-org.sh= carrega por conta própria. Testes:
-   =python3 -m unittest discover -s bin -p 'test_listagens_org.py'=.
+   =texto/= e o =bin/exportar-org.sh= carrega por conta própria. O latexdiff ao
+   vivo reexporta o capítulo quando só o código muda. Testes: =python3 -m
+   unittest discover -s bin -p 'test_listagens_org.py'=.
 
 ** Preencher os capítulos
 
@@ -288,8 +289,9 @@
 
    O =bin/latexdiff-ao-vivo.sh= mantém um PDF com o =latexdiff= de um
    commit contra a árvore de trabalho e o refaz a cada mudança em
-   =texto/*.org=, =texto/refs.bib= ou =latex/tcc.tex=: espera 2 s sem
-   mudança, exporta os =.org= que mudaram com o =bin/exportar-org.sh=,
+   =texto/*.org=, =texto/codigo/=, =texto/refs.bib= ou =latex/tcc.tex=:
+   espera 2 s sem mudança, exporta os =.org= que mudaram (e os que puxam o
+   código que mudou) com o =bin/exportar-org.sh=,
    gera o =.tex= marcado com =latexdiff --flatten=, compila com o
    =latexmk= e o Evince recarrega o PDF sozinho. Da edição ao PDF novo,
    cerca de 9 s (medido em 2026-09-28).
