@@ -19,8 +19,8 @@ Solid e o TanStack React Form 1.33.5 no React, pela regra do par. O Lit
 e o Web Component com *signals* seguem o Web Component por decisão do
 autor, e não pela medida, para o passo até cada um, que já muda a
 ligação do estado com a tela, não mudar também a biblioteca (ADRs 0013
-e 0031). A medida de 2026-10-25, com eixos a mais e três janelas, está
-na seção "Medida de 2026-10-25: eixos a mais e janelas". A de
+e 0031). A medida de 2026-11-08, com eixos a mais e três janelas, está
+na seção "Medida de 2026-11-08: eixos a mais e janelas". A de
 2026-10-12, sem o filtro, dava o `react-hook-form` 7.90.0 ao React
 (84,6% das candidatas) e a API de validação de restrições da plataforma
 ao Web Component, porque nenhuma candidata sem *framework* somava a
@@ -110,65 +110,69 @@ Downloads das tecnologias na mesma janela, para a escala: `react`
   a lista de candidatas; a linhagem Modular Forms e Formisch, somada, tem
   37,5%.
 
-## Medida de 2026-10-25: eixos a mais e janelas
+## Medida de 2026-11-08: eixos a mais e janelas
 
-Medida de 2026-10-25, sobre as mesmas candidatas da seção "Candidatas
+Medida de 2026-11-08, sobre as mesmas candidatas da seção "Candidatas
 medidas", pelo método de `medida-das-bibliotecas.md` (os eixos, as
 janelas, o filtro e as variantes de regra estão lá; os scripts e as
 tabelas, em `scripts-da-medida/`). Três janelas de
-downloads: a nova, 2026-09-25 a 2026-10-24, que a API do npm zera em 9
+downloads: a nova, 2026-10-09 a 2026-11-07, que a API do npm zera em 5
 dos 30 dias; a do ADR, 2026-09-12 a 2026-10-11 (2 dias zerados); e a
-limpa, 2026-07-27 a 2026-08-25 (1 dia zerado). A mediana é das quatro
-semanas inteiras da janela nova. Dependentes publicados e repositórios
-dependentes pelo ecosyste.ms, *hits* do mês no jsDelivr, versão e data
-pelo registro, tudo no retrato de 2026-10-25. O filtro marca `24m` a
-candidata sem versão há mais de 24 meses; nenhuma está depreciada ou
-arquivada.
+limpa, 2026-07-27 a 2026-08-25 (nenhum dia zerado). A mediana é das
+quatro semanas inteiras da janela nova. Dependentes publicados e
+repositórios dependentes pelo ecosyste.ms, *hits* do mês no jsDelivr,
+versão e data pelo registro, tudo no retrato de 2026-11-08. O filtro
+marca `24m` a candidata sem versão há mais de 24 meses; nenhuma está
+depreciada ou arquivada.
 
 **O que muda.** No React, nada: o `react-hook-form` tem a maioria dos
-downloads nas três janelas (83,9%, 84,6% e 85,8%) e dos *hits* do
-jsDelivr (79,4%); só não a tem pelos dependentes publicados (42,9%) nem
+downloads nas três janelas (80,9%, 84,6% e 85,8%) e dos *hits* do
+jsDelivr (77,8%); só não a tem pelos dependentes publicados (42,9%) nem
 pelos repositórios dependentes, em que o `formik` lidera por 106.319 a
-105.160 (42,8%). No Solid, a maioria do TanStack Solid Form depende da
-janela: 52,9% na do ADR, 52,0% na limpa e 47,0% na nova, em que o
-`@solid-primitives/form` subiu de 26.621 para 39.298 downloads; pelos
-repositórios dependentes a maioria é do `@modular-forms/solid` (60,1%),
-e pelos dependentes publicados, do `@felte/solid` (70,0%, 7 pacotes). No
-Web Component, o resíduo refeito na janela nova dá ao `final-form` 49,3%
-(49,2% em 2026-10-12, e 49,2% com os downloads da janela do ADR baixados
-de novo em 2026-10-25), e a API da plataforma fica nessas duas janelas;
-mas na janela limpa o resíduo do `final-form` é 51,2% (485.872 de
-949.350), e, tirando as quatro candidatas sem versão há mais de 24 meses
-(`hyperform`, `just-validate`, `pristinejs` e `form-associated-helpers`),
-62,7% na janela nova (382.894 de 610.581), 64,5% na do ADR e 61,0% na
-limpa: a API da plataforma no Web Component depende da janela e do
-filtro tanto quanto o TanStack Solid Form no Solid. Os adaptadores e o
-devtools do TanStack (13.890.580) somam mais que o `@tanstack/form-core`
-(13.704.508), de modo que o resíduo dele é zero nas três janelas. O eixo que mais diverge
-é o jsDelivr: o `pristinejs` e o `just-validate`, sem versão desde 2023,
-têm 3.191.371 e 2.965.017 *hits* por mês com 14.660 e 41.349 downloads,
-que é o uso em páginas sem *bundler* que o npm não vê.
+105.160 (42,8%). Na janela nova, o `@tanstack/react-form` passa o
+`formik` por 1.780 downloads. No Solid, a maioria do TanStack Solid
+Form depende da janela: 52,7% na do ADR, 52,0% na limpa e 26,6% na
+nova, em que o `@solid-primitives/form` subiu de 28.088 para 272.824
+downloads e lidera com 48,4%, sem maioria; pelos repositórios
+dependentes a maioria é do `@modular-forms/solid` (60,1%), e pelos
+dependentes publicados, do `@felte/solid` (70,0%, 7 pacotes). No Web
+Component, o resíduo refeito na janela nova dá ao `final-form` 53,2%
+(523.935 de 985.764), a maioria; na do ADR, 49,2% (49,2% em 2026-10-12,
+e 49,2% com os downloads da janela do ADR baixados de novo em
+2026-11-08), e a API da plataforma fica só nessa janela; na janela
+limpa, o resíduo do `final-form` é 51,1% (502.973 de 983.819), e,
+tirando as cinco candidatas sem versão há mais de 24 meses
+(`hyperform`, `just-validate`, `pristinejs`, `form-associated-helpers`
+e `@felte/element`), 66,8% na janela nova (523.935 de 784.070), 64,6%
+na do ADR e 60,9% na limpa: a API da plataforma no Web Component
+depende da janela e do filtro tanto quanto o TanStack Solid Form no
+Solid. Os adaptadores e o
+devtools do TanStack (21.582.391) somam mais que o `@tanstack/form-core`
+(21.448.112), de modo que o resíduo dele é zero nas três janelas. O eixo
+que mais diverge é o jsDelivr: o `just-validate` e o `pristinejs`, sem
+versão desde 2023, têm 3.021.858 e 2.539.827 *hits* por mês com 71.424 e
+18.352 downloads, que é o uso em páginas sem *bundler* que o npm não vê.
 
 ### React
 
 | Pacote | Downloads nova (fração) | ADR | Limpa | Mediana semanal | Dep. pacotes | Repos dependentes | jsDelivr mês | Última versão (data) | Versões 12/24 m | Estrelas | Filtro |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| `react-hook-form` | 191.279.933 (83,9%) | 255.298.395 | 246.756.060 | 43.588.303 | 3.937 | 105.160 | 650.081 | 7.91.0 (2026-10-23) | 38/73 | 44.861 | |
-| `formik` | 15.397.147 (6,8%) | 20.301.562 | 19.047.458 | 3.612.703 | 3.368 | 106.319 | 14.189 | 2.4.9 (2025-11-10) | 2/2 | 34.307 | |
-| `@tanstack/react-form` | 12.513.770 (5,5%) | 14.950.345 | 11.174.178 | 3.041.962 | 0 | 1.835 | 19.979 | 1.33.5 (2026-08-11) | 36/148 | 6.734 | |
-| `@rc-component/form` | 4.305.655 (1,9%) | 5.496.573 | 4.686.464 | 1.028.552 | 0 | 0 | 123.383 | 1.8.6 (2026-07-27) | 15/21 | 1.028 | |
-| `react-final-form` | 1.791.750 (0,8%) | 2.446.029 | 2.609.242 | 421.976 | 698 | 10.605 | 2.364 | 7.0.1 (2026-05-05) | 1/3 | 7.435 | |
-| `redux-form` | 1.706.469 (0,7%) | 2.251.900 | 2.155.269 | 388.556 | 1.158 | 23.023 | 7.740 | 8.3.10 (2023-03-28) | 0/0 | 12.473 | 24m |
-| `@conform-to/react` | 952.798 (0,4%) | 1.198.726 | 1.026.328 | 237.688 | 6 | 1.471 | 1.294 | 1.21.2 (2026-10-11) | 21/42 | 2.583 | |
+| `react-hook-form` | 216.446.337 (80,9%) | 255.298.395 | 255.814.825 | 52.269.350 | 3.937 | 105.160 | 631.744 | 7.91.0 (2026-10-23) | 37/73 | 44.898 | |
+| `@tanstack/react-form` | 19.557.798 (7,3%) | 14.950.345 | 11.605.978 | 4.546.476 | 0 | 1.835 | 31.979 | 1.33.5 (2026-08-11) | 36/145 | 6.760 | |
+| `formik` | 19.556.018 (7,3%) | 20.301.562 | 19.779.789 | 4.791.322 | 3.368 | 106.319 | 14.492 | 2.4.9 (2025-11-10) | 1/2 | 34.303 | |
+| `@rc-component/form` | 6.089.362 (2,3%) | 5.496.573 | 4.850.817 | 1.351.980 | 0 | 0 | 123.580 | 1.8.6 (2026-07-27) | 14/21 | 1.028 | |
+| `react-final-form` | 2.285.510 (0,9%) | 2.446.029 | 2.697.733 | 558.522 | 698 | 10.605 | 3.191 | 7.0.1 (2026-05-05) | 1/3 | 7.438 | |
+| `redux-form` | 2.172.750 (0,8%) | 2.251.900 | 2.237.940 | 531.770 | 1.158 | 23.023 | 6.153 | 8.3.10 (2023-03-28) | 0/0 | 12.472 | 24m |
+| `@conform-to/react` | 1.312.637 (0,5%) | 1.198.726 | 1.064.381 | 307.944 | 6 | 1.471 | 825 | 1.21.3 (2026-10-31) | 20/43 | 2.587 | |
 
-O `react` teve 642.034.744 downloads na janela nova: o `react-hook-form` é
-29,8% dele. O Snyk Advisor dá 90/100 ao `react-hook-form` ("Key ecosystem
+O `react` teve 836.594.751 downloads na janela nova: o `react-hook-form` é
+25,9% dele. O Snyk Advisor dá 90/100 ao `react-hook-form` ("Key ecosystem
 project"; manutenção "Sustainable"; comunidade "Active"). A tag
-`react-hook-form` tem 2.560 perguntas no Stack Overflow (1.714 desde
-2021-10-25, 11 no último ano) e a `formik`, 2.838 (1.003, 0); o tópico
-`react-hook-form` no GitHub tem 6.330 repositórios (5.901 criados desde
-2021-10-25) e `formik`, 2.974 (2.075); no dev.to, 50 artigos com a tag
-`reacthookform` (39 desde 2021-10-25) e 52 com `formik` (31). O State of React 2024 e 2025 pergunta
+`react-hook-form` tem 2.560 perguntas no Stack Overflow (1.677 desde
+2021-11-08, 10 no último ano) e a `formik`, 2.838 (978, 0); o tópico
+`react-hook-form` no GitHub tem 6.384 repositórios (5.934 criados desde
+2021-11-08) e `formik`, 2.977 (2.060); no dev.to, 50 artigos com a tag
+`reacthookform` (39 desde 2021-11-08) e 52 com `formik` (30). O State of React 2024 e 2025 pergunta
 pelas bibliotecas de formulário (`react_hook_form`, `formik`,
 `react_final_form`, `redux_form`, `react_json_schema_form`, `formily`,
 `mantine_forms`; em 2025, também `conform` e `tanstack_form`), e o
@@ -179,25 +183,25 @@ e 0,7%; entre as escolhas das candidatas, o `react-hook-form` tem 47,8%
 em 2025 e 51,6% em 2024 (`medida-das-bibliotecas.md`, seção "Pesquisa
 de uso: o State of React"). O Developer Survey do Stack Overflow não
 pergunta por nenhuma. No OpenAlex,
-"react-hook-form" devolve 53 trabalhos desde 2021 e "formik form
+"react-hook-form" devolve 60 trabalhos desde 2021 e "formik form
 library", 2.
 
 ### Solid
 
 | Pacote | Downloads nova (fração) | ADR | Limpa | Mediana semanal | Dep. pacotes | Repos dependentes | jsDelivr mês | Última versão (data) | Versões 12/24 m | Estrelas | Filtro |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| `@tanstack/solid-form` | 145.546 (47,0%) | 213.307 | 195.218 | 30.056 | 0 | 39 | 482 | 1.33.5 (2026-08-11) | 36/134 | 6.734 | |
-| `@modular-forms/solid` | 86.860 (28,1%) | 122.737 | 138.873 | 19.184 | 3 | 137 | 925 | 0.25.1 (2025-03-01) | 0/2 | 1.210 | |
-| `@solid-primitives/form` | 39.298 (12,7%) | 26.621 | 1.951 | 9.332 | 0 | 1 | 239 | 1.0.0-next.5 (2026-10-14) | 5/5 | 1.560 | |
-| `@formisch/solid` | 28.979 (9,4%) | 28.310 | 11.738 | 7.615 | 0 | 1 | 836 | 1.1.0 (2026-09-08) | 24/31 | 1.205 | |
-| `@felte/solid` | 8.694 (2,8%) | 11.998 | 27.448 | 2.138 | 7 | 50 | 58 | 1.2.14 (2024-10-29) | 0/1 | 1.088 | |
+| `@solid-primitives/form` | 272.824 (48,4%) | 28.088 | 1.987 | 50.524 | 0 | 1 | 288 | 1.0.0-next.5 (2026-10-14) | 5/5 | 1.563 | |
+| `@tanstack/solid-form` | 149.825 (26,6%) | 213.307 | 204.215 | 37.320 | 0 | 39 | 974 | 1.33.5 (2026-08-11) | 36/131 | 6.762 | |
+| `@modular-forms/solid` | 98.893 (17,6%) | 122.737 | 144.697 | 18.874 | 3 | 137 | 715 | 0.25.1 (2025-03-01) | 0/2 | 1.211 | |
+| `@formisch/solid` | 29.184 (5,2%) | 28.310 | 12.428 | 7.168 | 0 | 1 | 616 | 1.3.0 (2026-10-31) | 24/33 | 1.216 | |
+| `@felte/solid` | 12.434 (2,2%) | 11.998 | 29.323 | 2.966 | 7 | 50 | 329 | 1.2.14 (2024-10-29) | 0/0 | 1.088 | 24m |
 
-O `solid-js` teve 23.765.155 downloads na janela nova: o TanStack Solid
-Form é 0,6% dele. O Snyk Advisor não dá nota ao `@tanstack/solid-form`.
+O `solid-js` teve 35.607.313 downloads na janela nova: o TanStack Solid
+Form é 0,4% dele. O Snyk Advisor não dá nota ao `@tanstack/solid-form`.
 Nenhuma candidata tem tag própria no Stack Overflow (consultadas em
-2026-10-25 `tanstack-form`, `modular-forms`, `felte`, `formisch` e
+2026-11-08 `tanstack-form`, `modular-forms`, `felte`, `formisch` e
 `solid-primitives`; só a tag genérica `tanstack` existe, com 184
-perguntas); o tópico `tanstack-form` no GitHub tem 153 repositórios (151 criados desde 2021-10-25), sem separar
+perguntas); o tópico `tanstack-form` no GitHub tem 160 repositórios (158 criados desde 2021-11-08), sem separar
 o adaptador do Solid; no dev.to, 1 artigo com `tanstackform`. No
 OpenAlex, "TanStack Form" devolve 0 trabalhos.
 
@@ -205,24 +209,24 @@ OpenAlex, "TanStack Form" devolve 0 trabalhos.
 
 | Pacote | Downloads nova (fração bruta) | ADR | Limpa | Resíduo na janela nova | Dep. pacotes | Repos dependentes | jsDelivr mês | Última versão (data) | Versões 12/24 m | Estrelas | Filtro |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| `@tanstack/form-core` | 13.704.508 (79,6%) | 16.396.448 | 12.477.227 | 0 (os adaptadores e o devtools somam 13.890.580) | 2 | 835 | 15.219 | 1.33.5 (2026-08-11) | 36/132 | 6.734 | |
-| `final-form` | 2.174.644 (12,6%) | 2.979.315 | 3.095.114 | 382.894 (descontado o `react-final-form`), 49,3% | 704 | 11.066 | 3.505 | 5.0.1 (2026-05-05) | 1/6 | 3.048 | |
-| `@conform-to/dom` | 997.383 (5,8%) | 1.255.082 | 1.082.860 | 44.585 (descontado o `@conform-to/react`) | 3 | 1.098 | 1.171 | 1.21.2 (2026-10-11) | 21/42 | 2.583 | |
-| `vest` | 182.863 (1,1%) | 236.222 | 253.597 | 182.863, 23,5% | 18 | 104 | 35.607 | 6.3.4 (2026-10-03) | 289/295 | 2.670 | |
-| `hyperform` | 98.347 (0,6%) | 172.977 | 50.443 | 98.347 | 18 | 560 | 661 | 0.12.1 (2022-07-26) | 0/0 | 734 | 24m |
-| `just-validate` | 41.349 (0,2%) | 51.706 | 50.706 | 41.349 | 4 | 475 | 2.965.017 | 4.3.0 (2023-11-13) | 0/0 | 591 | 24m |
-| `pristinejs` | 14.660 (0,1%) | 17.797 | 15.615 | 14.660 | 6 | 135 | 3.191.371 | 1.1.0 (2023-04-01) | 0/0 | 436 | 24m |
-| `form-associated-helpers` | 11.906 (0,1%) | 16.209 | 36.227 | 11.906 | 0 | 1 | 507 | 0.0.11 (2024-07-13) | 0/0 | 11 | 24m |
-| `@felte/element` | 239 (0,0%) | 347 | 358 | 239 | 1 | 2 | 36 | 0.5.14 (2024-10-29) | 0/1 | 1.088 | |
+| `@tanstack/form-core` | 21.448.112 (82,4%) | 16.396.448 | 12.959.711 | 0 (os adaptadores e o devtools somam 21.582.391) | 2 | 835 | 10.814 | 1.33.5 (2026-08-11) | 36/130 | 6.762 | |
+| `final-form` | 2.809.445 (10,8%) | 2.979.315 | 3.200.706 | 523.935 (descontado o `react-final-form`), 53,2% | 704 | 11.066 | 5.522 | 5.0.1 (2026-05-05) | 1/6 | 3.049 | |
+| `@conform-to/dom` | 1.388.583 (5,3%) | 1.255.082 | 1.123.299 | 75.946 (descontado o `@conform-to/react`) | 3 | 1.098 | 840 | 1.21.3 (2026-10-31) | 20/43 | 2.587 | |
+| `vest` | 184.189 (0,7%) | 236.222 | 264.020 | 184.189, 18,7% | 18 | 104 | 28.040 | 6.3.4 (2026-10-03) | 303/309 | 2.669 | |
+| `hyperform` | 95.742 (0,4%) | 172.977 | 52.150 | 95.742 | 18 | 560 | 1.174 | 0.12.1 (2022-07-26) | 0/0 | 733 | 24m |
+| `just-validate` | 71.424 (0,3%) | 51.706 | 52.137 | 71.424 | 4 | 475 | 3.021.858 | 4.3.0 (2023-11-13) | 0/0 | 591 | 24m |
+| `pristinejs` | 18.352 (0,1%) | 17.797 | 16.211 | 18.352 | 6 | 135 | 2.539.827 | 1.1.0 (2023-04-01) | 0/0 | 436 | 24m |
+| `form-associated-helpers` | 15.745 (0,1%) | 16.209 | 37.050 | 15.745 | 0 | 1 | 295 | 0.0.11 (2024-07-13) | 0/0 | 11 | 24m |
+| `@felte/element` | 431 (0,0%) | 347 | 360 | 431 | 1 | 2 | 211 | 0.5.14 (2024-10-29) | 0/0 | 1.088 | 24m |
 
-O resíduo total é 776.843. Os adaptadores na janela nova:
-`@tanstack/react-form` 12.513.770, `@tanstack/vue-form` 209.649,
-`@tanstack/solid-form` 145.546, `@tanstack/svelte-form` 93.304,
-`@tanstack/angular-form` 10.580, `@tanstack/lit-form` 9.128 e
-`@tanstack/form-devtools` 908.603. Pelos dependentes publicados o
+O resíduo total é 985.764. Os adaptadores na janela nova:
+`@tanstack/react-form` 19.557.798, `@tanstack/vue-form` 292.764,
+`@tanstack/solid-form` 149.825, `@tanstack/svelte-form` 116.325,
+`@tanstack/lit-form` 16.115, `@tanstack/angular-form` 12.648 e
+`@tanstack/form-devtools` 1.436.916. Pelos dependentes publicados o
 `final-form` tem 93,1% das nove candidatas e pelos repositórios
-dependentes, 77,5%; pelo jsDelivr, o `pristinejs` tem 51,4% e, tirando os
-pacotes sem versão há 24 meses, o `vest`, 64,1%.
+dependentes, 77,5%; pelo jsDelivr, o `just-validate` tem 53,9% e,
+tirando os pacotes sem versão há 24 meses, o `vest`, 62,0%.
 
 ### Sensibilidade
 
@@ -232,28 +236,32 @@ plataforma.
 
 | Tecnologia | Downloads, nova | Downloads, ADR | Downloads, limpa | Mediana semanal | Dependentes publicados | Repositórios dependentes | jsDelivr | Com filtro (24 m) |
 |---|---|---|---|---|---|---|---|---|
-| React | `react-hook-form` 83,9% | 84,6% | 85,8% | 83,3% | API (42,9%) | API (`formik` 42,8%) | `react-hook-form` 79,4% | `react-hook-form` 84,5% |
-| Solid | API (`@tanstack/solid-form` 47,0%) | `@tanstack/solid-form` 52,9% | `@tanstack/solid-form` 52,0% | API (`@tanstack/solid-form` 44,0%) | `@felte/solid` 70,0% | `@modular-forms/solid` 60,1% | API (`@modular-forms/solid` 36,4%) | API (`@tanstack/solid-form` 47,0%) |
-| Web Component (pelo resíduo) | API (`final-form` 49,3%) | API (`final-form` 49,2%) | `final-form` 51,2% | — | `final-form` 93,1% | `final-form` 77,5% | `pristinejs` 51,4% | `final-form` 62,7% |
+| React | `react-hook-form` 80,9% | 84,6% | 85,8% | 81,2% | API (42,9%) | API (`formik` 42,8%) | `react-hook-form` 77,8% | `react-hook-form` 81,6% |
+| Solid | API (`@solid-primitives/form` 48,4%) | `@tanstack/solid-form` 52,7% | `@tanstack/solid-form` 52,0% | API (`@solid-primitives/form` 43,2%) | `@felte/solid` 70,0% | `@modular-forms/solid` 60,1% | API (`@tanstack/solid-form` 33,3%) | API (`@solid-primitives/form` 49,5%) |
+| Web Component (pelo resíduo) | `final-form` 53,2% | API (`final-form` 49,2%) | `final-form` 51,1% | — | `final-form` 93,1% | `final-form` 77,5% | `just-validate` 53,9% | `final-form` 66,8% |
 
 ### Busca de código e Google Trends
 
-Medidos em 2026-10-25 pelo método de `medida-das-bibliotecas.md`
+Medidos em 2026-11-08 pelo método de `medida-das-bibliotecas.md`
 (seção "Busca de código e Google Trends"). Os `package.json` do GitHub
 que declaram cada candidata (`gh api search/code`, sem janela) dão a
-maioria ao `react-hook-form` no React (993.280 de 1.147.256 arquivos,
-86,6%; o `formik`, 124.928, 10,9%), a ninguém no Solid (o
-`@modular-forms/solid` tem 219 dos 520, 42,1%, e o TanStack Solid Form,
-190, 36,5%) e ao `final-form` no Web Component (3.536 de 4.882, 72,4%;
-88,7% sem as candidatas sem versão há 24 meses). No Google Trends, o
+maioria ao `react-hook-form` no React (983.040 de 1.143.268 arquivos,
+86,0%; o `formik`, 130.816, 11,4%), a ninguém no Solid (o
+`@modular-forms/solid` tem 225 dos 535, 42,1%, e o TanStack Solid Form,
+196, 36,6%) e ao `final-form` no Web Component (3.704 de 5.063, 73,2%).
+Sem as candidatas sem versão há 24 meses, o `@modular-forms/solid`
+passa a ter a maioria no Solid (225 de 445, 50,6%), e o `final-form`
+fica com 88,8% no Web Component (3.704 de 4.169). No Google Trends, o
 `react hook form` tem 51,8% do grupo das cinco do React em cinco anos e
-48,0% em doze meses, em que o `tanstack form` sobe a 15,4%; o termo
+47,7% em doze meses, em que o `tanstack form` sobe a 15,5%; o termo
 junta o TanStack Form de todos os *frameworks*, e sem ele o `react hook
-form` tem 56,8%. Os termos do Solid ficam no ruído (médias abaixo de 2;
-"modular forms" sozinho é assunto de matemática), e os do Web Component
-não dão maioria a ninguém, com o `final-form` em 10,2% e 12,2%, atrás de
-`hyperform` e `vest validation`, que não se conferiu buscarem os
-pacotes.
+form` tem 56,5%. Os termos do Solid ficam no ruído (médias abaixo de 2,
+salvo o `modular forms solid` em doze meses, 4,9, que vem de três
+semanas isoladas; "modular forms" sozinho é assunto de matemática). Os
+do Web Component dão a maioria ao `vest validation` em doze meses
+(51,7%) e a ninguém em cinco anos, com o `final-form` em 9,1% e 12,0%,
+atrás de `hyperform` e `vest validation`, que não se conferiu buscarem
+os pacotes.
 
 ## Tecnologias fora da análise (medida de 2026-10-12)
 
@@ -453,3 +461,13 @@ repositório em 2026-10-25).
   Solid e no React); antes, a conclusão dava o `react-hook-form` ao
   React e a API da plataforma ao Web Component, pela medida de
   2026-10-12, que ficou nas tabelas.
+- 2026-11-08: a medida foi refeita pelos mesmos scripts, e os números
+  de 2026-10-25 passaram aos de 2026-11-08; os de 2026-10-25 estão em
+  `scripts-da-medida/2026-10-25/tabelas.md`. Na janela nova, o
+  `final-form` passou a ter a maioria do resíduo no Web Component (de
+  49,3% a 53,2%), e a API da plataforma ficou só na janela do ADR; no
+  Solid, a líder passou do TanStack Solid Form (47,0%) ao
+  `@solid-primitives/form` (48,4%), ainda sem maioria; no jsDelivr do
+  Web Component, a líder passou do `pristinejs` ao `just-validate`; no
+  Google Trends, o `vest validation` passou a ter a maioria do grupo do
+  Web Component em doze meses. As decisões de 2026-10-25 ficaram.

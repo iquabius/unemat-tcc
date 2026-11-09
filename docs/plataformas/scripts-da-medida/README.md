@@ -2,10 +2,10 @@
 
 Referência. Aqui se refaz ou se confere a medida do uso das candidatas
 a forma de cada vertente da terceira rodada: o código, e o registro das
-consultas e as tabelas que as notas copiaram, de 2026-10-25. A medida
-serviu à tarefa tcc-l7qe. As conclusões estão em
-`docs/plataformas/medida-das-bibliotecas.md` e nas seções de
-2026-10-25 de `bibliotecas-de-formulario.md` e de
+consultas e as tabelas que as notas copiaram, de 2026-10-25 e de
+2026-11-08. A medida serviu à tarefa tcc-l7qe. As conclusões estão em
+`docs/plataformas/medida-das-bibliotecas.md`, em
+`bibliotecas-de-formulario.md` e em
 `bibliotecas-de-inscricao-e-reconexao.md`.
 
 Cada medida tem uma pasta com a data dela: o `consultas.tsv`, o
@@ -63,6 +63,14 @@ URL (ou o comando do `buscar_literatura.py`), o arquivo gravado, relativo
   bibliotecas"), com as janelas fixas no código; os eixos `npm_limpa`,
   `devto2`, `repetir` e `repetir_repos` refizeram as consultas que
   voltaram 429, 500 ou 403, e o `trends` direto voltou 429.
+- `2026-11-08/`: 1.488 linhas no registro, com as tentativas de novo e
+  os eixos `devto`, `so`, `surveys2` e `plataforma` rodados duas vezes
+  (a segunda já com as consultas que em 2026-10-25 foram à mão); janela
+  nova de 2026-10-09 a 2026-11-07. Das consultas sem 200 na última
+  tentativa, a da API GraphQL da Devographics voltou 400 (502 em
+  2026-10-25), e as outras, 404 (`cdn`, `repos`, `ecosystems` e
+  `plataforma`); os resultados das pesquisas vêm do `page-data.json`,
+  nas duas medidas.
 
 ## De onde vem cada pasta de `dados/`
 
