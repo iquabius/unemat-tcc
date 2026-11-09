@@ -107,19 +107,6 @@
   button” (p. 1132). A fonte não diz “desktop”; o termo vem do Swing.
 - Conferido: 2026-10-15; de novo em 2026-10-30 e em 2026-11-03.
 
-* [[file:../intro.org::Nenhum desses trabalhos compara][intro: Nenhum desses trabalhos compara]], p. 1128 e 1133 (a lacuna na web)
-- Frase: “Fica sem essa comparação, assim, a aplicação interativa na
-  web, do mesmo tipo das que, no desktop, não mostraram ganho
-  significativo da PR (Salvaneschi et al., 2017, p. 1128 e 1133).”
-- Trecho: o mesmo da entrada do parágrafo “A PR foi proposta como”
-  (as aplicações interativas, p. 1128 e 1133), com o Swing da Figura 2
-  (p. 1128) e da tarefa 8 (p. 1132).
-- Lido em: =acervo/salvaneschi2017-comprehension-effect.pdf=, p. 3, 4, 8 e 9 do PDF (p. 1127,
-  1128, 1132 e 1133).
-- Observação: retoma na lacuna o nicho do parágrafo da PR, com o lugar
-  do experimento (o desktop) contra o da comparação deste trabalho (a
-  web) (decisão do autor de 2026-11-03).
-- Conferido: 2026-11-03.
 * [[file:../intro.org::A \[\[gls:pr\]\] foi proposta como][intro: A PR foi proposta como]], p. 1125-1134 (o experimento)
 - Frase: “A forma de escrever o programa pode pesar na compreensão: num
   experimento controlado, quem leu programas escritos com PR os
