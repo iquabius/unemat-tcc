@@ -4,9 +4,10 @@
 * [[file:../modelos.org::A \[\[gls:notacao\]\] do React também tem][modelos: A notação do React também tem]], p. 2 (os 82%)
 - Frase: “O /hook/ =useState= guarda os dados do componente, e o
   =useEffect= define como ele responde quando um valor de que depende se
-  altera; as perguntas sobre esses dois /hooks/ fundamentais somam 82% das
-  perguntas sobre /hooks/ no Stack Overflow de 2020 a 2024, o que, para os
-  autores, indica dificuldade frequente (Hwang et al., 2026, p. 2).”
+  altera (Hwang et al., 2026, p. 2). As perguntas sobre esses dois /hooks/
+  fundamentais somam 82% das perguntas sobre /hooks/ no Stack Overflow de
+  2020 a 2024, o que, para os autores, indica dificuldade frequente (Hwang
+  et al., 2026, p. 2).”
 - Trecho: “we focus on two fundamental Hooks: State and Effect. [...] our
   analysis of Stack Overflow posts from 2020 to 2024 reveals that questions
   about these two Hooks account for 82% of all Hooks-related posts,
@@ -15,7 +16,7 @@
 - Observação: as páginas são as do preprint; o artigo saiu no PacificVis
   2026, cuja versão não está no acervo. O que o =useState= e o =useEffect=
   fazem segue a descrição da mesma página.
-- Conferido: 2026-11-03.
+- Conferido: 2026-11-09.
 * [[file:../modelos.org::A \[\[gls:notacao\]\] do React também tem][modelos: A notação do React também tem]], p. 2 e 4 (o efeito no componente pai)
 - Frase: “Quando o efeito de um componente filho altera o estado do
   componente pai, o comportamento da aplicação fica difícil de prever

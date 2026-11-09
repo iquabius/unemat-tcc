@@ -404,10 +404,11 @@ trabalhos relacionados.
 
   A [[gls:notacao]] do React também tem pontos difíceis.
   O /hook/ =useState= guarda os dados do componente, e o =useEffect= define como
-  ele responde quando um valor de que depende se altera; as perguntas sobre
-  esses dois /hooks/ fundamentais somam 82% das perguntas sobre /hooks/ no Stack
-  Overflow de 2020 a 2024, o que, para os autores, indica dificuldade frequente
+  ele responde quando um valor de que depende se altera
   [[cite:hwang2026][p. 2]].
+  As perguntas sobre esses dois /hooks/ fundamentais somam 82% das perguntas
+  sobre /hooks/ no Stack Overflow de 2020 a 2024, o que, para os autores, indica
+  dificuldade frequente [[cite:hwang2026][p. 2]].
   Quando o efeito de um componente filho altera o estado do componente pai, o
   comportamento da aplicação fica difícil de prever
   [[cite:hwang2026][p. 2 e 4]].
