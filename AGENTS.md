@@ -489,6 +489,15 @@ e seguir o passo 1 de "Código: ramo, revisão, merge". O estado das
 sessões se diz pelos ramos, pelas worktrees e pelo `bd`, porque uma
 sessão nova pode estar só começando.
 
+A sessão que coordena outras só coordena (decisão de 2026-11-08):
+cada tarefa de texto, código ou nota vai a uma sessão nova
+(`start_session` "fresh", com um pedido que diga o que ela commita e
+quando), e não se faz ali. A coordenadora confere no git o que as
+sessões relatam, commita o registro que ela mesma cria e responde ao
+autor; a leitura curta para responder fica nela. A coordenação acumula
+o contexto de muitas sessões, e o trabalho feito nela a deixa mais
+longa e mais cara a cada chamada.
+
 Antes de dizer ao autor que terminou, que não há nada em aberto ou que
 a sessão pode ser arquivada, e em todo relatório final a outra sessão,
 a sessão lista o que escreveu e ainda está fora do HEAD: cada caminho e
