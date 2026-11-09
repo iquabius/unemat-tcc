@@ -1,6 +1,6 @@
 # Triagem da iteração 1 da terceira rodada (tcc-lf9, 2026-10-09)
 
-Critérios: os do Apêndice II e de `69-criterios-segundo-ciclo.md` (I1 a I5, E, NICHO).
+Critérios: os do apêndice da revisão e de `69-criterios-segundo-ciclo.md` (I1 a I5, E, NICHO).
 Registros: os citantes de 2013 em diante, de `80-citantes-terceiro-ciclo.txt`, ainda não vistos nas rodadas anteriores.
 Total: 374 (75 sem resumo, julgados pelo título); incluídos: 2.
 

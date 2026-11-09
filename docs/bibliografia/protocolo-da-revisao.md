@@ -2,8 +2,8 @@
 
 Fontes. Diz como a revisão bibliográfica do TCC foi feita, em cada
 ciclo de busca, com os números de cada etapa e os incluídos; serve à
-metodologia da revisão, que o Apêndice II (`texto/latex/apendices/apend_II.tex`)
-resume. A lacuna que a revisão sustenta está em
+metodologia da revisão, que o apêndice da revisão
+(`texto/latex/apendices/revisao.tex`) resume. A lacuna que a revisão sustenta está em
 `docs/trabalhos-relacionados-e-lacuna.md`. Cada afirmação sobre
 ferramenta leva a data em que foi observada.
 
@@ -225,7 +225,7 @@ em 2026-10-13 (`buscas/86`).
   aberto: os citantes de Kiss (2014), fora do OpenAlex; os de Green (1989)
   e de Blackwell e Green (2003), não vistos; a iteração 3 do segundo
   ciclo, parcial.
-- **Critérios.** Os do Apêndice II e de `buscas/69-criterios-segundo-ciclo.md`
+- **Critérios.** Os do apêndice da revisão e de `buscas/69-criterios-segundo-ciclo.md`
   (I1 a I5). Segue para a iteração seguinte, nos dois sentidos (Wohlin,
   2014, p. 3-4), o incluído que aplica as DCs a notação, linguagem ou
   biblioteca de interface ou de PR, ou que compara notações de interface

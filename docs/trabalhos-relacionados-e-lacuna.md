@@ -108,8 +108,8 @@ revistas em 2026-10-02, depois do segundo ciclo de busca
 Em `texto/intro.org`, o parágrafo dos trabalhos relacionados fecha com
 a lacuna ("Nenhum desses trabalhos compara, sobre as mesmas interfaces e
 em tecnologias web, modelos de programação do imperativo ao declarativo
-nos dois eixos"), restrita ao que encontrou a revisão bibliográfica do
-Apêndice II, e a pergunta P1 pergunta como difere, pelas DCs, a
+nos dois eixos"), restrita ao que encontrou a revisão bibliográfica descrita
+no apêndice, e a pergunta P1 pergunta como difere, pelas DCs, a
 usabilidade da notação entre modelos de programação que vão do
 imperativo ao declarativo na propagação e na orquestração (ADR 0014). A
 seção "Trabalhos relacionados" de `texto/modelos.org` tem o trecho que
@@ -311,7 +311,7 @@ em português e em inglês, que uma busca rápida na web achou em
 2026-10-10, mais os que as fontes já tinham. Os comparativos comparam
 tecnologias web por popularidade e desempenho; nenhum usa as DCs nem
 trata dos *signals*. Não são revisados por pares e ficam fora dos
-critérios da revisão (Apêndice II), que só admitem, além dos revisados,
+critérios da revisão (`texto/latex/apendices/revisao.tex`), que só admitem, além dos revisados,
 dissertações e teses da BDTD: servem de termo de comparação para o
 delineamento do TCC e de modelo do gênero. "Grau" diz de onde vem o
 bacharelado: da folha de rosto, da página do repositório ou de uma

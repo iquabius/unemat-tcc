@@ -242,7 +242,7 @@ primeiro, o segundo e o terceiro ciclo. Dentro do ciclo, cada passo do
 uma consulta.
 _Avoid_: rodada (é da avaliação; "rodada de busca" até 2026-10-26); busca
 para o ciclo inteiro (as buscas por palavras-chave e pela lacuna ficam
-dentro dele); etapa (é o título do Apêndice II e a coluna das tabelas
+dentro dele); etapa (é o título do apêndice da revisão e a coluna das tabelas
 dele)
 
 **Passada**:

@@ -5,7 +5,7 @@ da revisão bibliográfica (tcc-lf9, 2026-10-09), recriada em 2026-10-14
 (tcc-ds6j), porque os originais não foram guardados no repositório. O
 protocolo e os números estão em
 `docs/bibliografia/protocolo-da-revisao.md`, seção "Terceiro ciclo", e
-no Apêndice II.
+no apêndice da revisão.
 
 Os três scripts de então (um auxiliar de acesso à API, um de citantes e
 um de referências) viram um módulo só, o `coleta.py`, com um subcomando
@@ -34,7 +34,7 @@ iguais.
 | 86 | nada: o Google Acadêmico, pelas capturas do autor (2026-10-13) | tudo |
 
 Contagens: a saída 83 dá as referências resolvidas (51 e 38), e o
-Apêndice II e a nota da revisão contam os ids que o OpenAlex lista como
+apêndice da revisão e a nota da revisão contam os ids que o OpenAlex lista como
 referências (56 e 41, total 97); alguns ids não se resolvem pelo filtro
 `openalex_id`.
 

@@ -28,7 +28,7 @@ achar as fontes que mais pesam, pela tabela "Fontes centrais".
 | Capítulo de programação | `texto/modelos.org` | `docs/paradigma-modelo-e-notacao.md`, `docs/bibliografia/programacao-funcional-e-reativa.md`, `docs/estado-eventos-e-complexidade.md` |
 | Tecnologias e plataformas | ADRs 0001, 0013 e 0042 | `docs/plataformas/README.md`, e dali `web.md`, `bibliotecas-de-formulario.md`, `bibliotecas-de-inscricao-e-reconexao.md` e `medida-das-bibliotecas.md`; o Android e o *desktop*, fora da análise, em `android.md` e `desktop.md` |
 | Forma da introdução | `texto/intro.org` | `docs/bibliografia/escrita-da-introducao.md` |
-| Como a busca foi feita | Apêndice II | `docs/bibliografia/protocolo-da-revisao.md` |
+| Como a busca foi feita | Apêndice da revisão | `docs/bibliografia/protocolo-da-revisao.md` |
 
 ## Fontes centrais
 
