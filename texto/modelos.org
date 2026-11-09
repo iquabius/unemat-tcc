@@ -297,44 +297,15 @@ trabalhos relacionados.
   Nas respostas abertas, sete participantes preferem o código procedural por ser
   mais fácil de depurar [[cite:zid2024][p. 9]].
 
-  #+BEGIN_EXPORT latex
-  \begin{listing}[htbp]
-    \centering
-    \caption{Os preços positivos formatados com o laço \texttt{for}.}
-    \begin{minted}{typescript}
-function formatarPreco(preco: number): string {
-  return "R$ " + preco.toFixed(2).replace(".", ",");
-}
+  #+CAPTION: Os preços positivos formatados com o laço \texttt{for}.
+  #+NAME: code:precos-for
+  #+ATTR_LATEX: :fonte "elaborado pelo autor."
+  #+INCLUDE: "codigo/precos-for.ts" src typescript :trecho "listagem"
 
-const precos = [50.45, 0, 20.99, 3.44];
-const formatados: string[] = [];
-for (let i = 0; i < precos.length; i++) {
-  if (precos[i] > 0) {
-    formatados.push(formatarPreco(precos[i]));
-  }
-}
-    \end{minted}
-    \small Fonte: elaborado pelo autor.\par
-    \label{code:precos-for}
-  \end{listing}
-  #+END_EXPORT
-
-  #+BEGIN_EXPORT latex
-  \begin{listing}[htbp]
-    \centering
-    \caption{Os mesmos preços formatados com o \texttt{filter} e o
-      \texttt{map}, com a \texttt{formatarPreco} do
-      Código~\ref{code:precos-for}.}
-    \begin{minted}{typescript}
-const precos = [50.45, 0, 20.99, 3.44];
-const formatados = precos
-  .filter((preco) => preco > 0)
-  .map(formatarPreco);
-    \end{minted}
-    \small Fonte: elaborado pelo autor.\par
-    \label{code:precos-map}
-  \end{listing}
-  #+END_EXPORT
+  #+CAPTION: Os mesmos preços formatados com o \texttt{filter} e o \texttt{map}, com a \texttt{formatarPreco} do Código\nbsp{}\ref{code:precos-for}.
+  #+NAME: code:precos-map
+  #+ATTR_LATEX: :fonte "elaborado pelo autor."
+  #+INCLUDE: "codigo/precos-map.ts" src typescript :trecho "listagem"
 
 * Programação reativa
 
@@ -494,64 +465,20 @@ const formatados = precos
   [[cite:lee2025][p. 289:25]], e servem de controle, porque mudam a
   [[gls:orquestracao]] sem trazer outro princípio.
 
-  #+BEGIN_EXPORT latex
-  \begin{listing}[htbp]
-    \centering
-    \caption{O contador com a orquestração por atribuição.}
-    \begin{minted}{typescript}
-let valor = 0;
-botao.addEventListener("click", () => {
-  valor = valor + 1;
-  caixa.textContent = String(valor);
-});
-    \end{minted}
-    \small Fonte: elaborado pelo autor.\par
-    \label{code:contador-atribuicao}
-  \end{listing}
-  #+END_EXPORT
+  #+CAPTION: O contador com a orquestração por atribuição.
+  #+NAME: code:contador-atribuicao
+  #+ATTR_LATEX: :fonte "elaborado pelo autor."
+  #+INCLUDE: "codigo/contador-atribuicao.ts" src typescript :trecho "listagem"
 
-  #+BEGIN_EXPORT latex
-  \begin{listing}[htbp]
-    \centering
-    \caption{O contador com a orquestração por mensagem.}
-    \begin{minted}{typescript}
-type Mensagem = { tipo: "incrementar" };
+  #+CAPTION: O contador com a orquestração por mensagem.
+  #+NAME: code:contador-mensagem
+  #+ATTR_LATEX: :fonte "elaborado pelo autor."
+  #+INCLUDE: "codigo/contador-mensagem.ts" src typescript :trecho "listagem"
 
-function atualizar(valor: number, mensagem: Mensagem): number {
-  switch (mensagem.tipo) {
-    case "incrementar":
-      return valor + 1;
-  }
-}
-
-let valor = 0;
-botao.addEventListener("click", () => {
-  valor = atualizar(valor, { tipo: "incrementar" });
-  caixa.textContent = String(valor);
-});
-    \end{minted}
-    \small Fonte: elaborado pelo autor.\par
-    \label{code:contador-mensagem}
-  \end{listing}
-  #+END_EXPORT
-
-  #+BEGIN_EXPORT latex
-  \begin{listing}[htbp]
-    \centering
-    \caption{O contador com a orquestração por acumulação, no RxJS.}
-    \begin{minted}{typescript}
-import { fromEvent, scan } from "rxjs";
-
-fromEvent(botao, "click")
-  .pipe(scan((valor) => valor + 1, 0))
-  .subscribe((valor) => {
-    caixa.textContent = String(valor);
-  });
-    \end{minted}
-    \small Fonte: elaborado pelo autor.\par
-    \label{code:contador-acumulacao}
-  \end{listing}
-  #+END_EXPORT
+  #+CAPTION: O contador com a orquestração por acumulação, no RxJS.
+  #+NAME: code:contador-acumulacao
+  #+ATTR_LATEX: :fonte "elaborado pelo autor."
+  #+INCLUDE: "codigo/contador-acumulacao.ts" src typescript :trecho "listagem"
 
 * Dimensões Cognitivas de Notações
   :PROPERTIES:

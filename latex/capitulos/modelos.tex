@@ -7,7 +7,7 @@ e da \gls{pr}, de que vêm os modos de cada eixo.
 Termina pelas \glspl{dc}, com que a análise descreve a diferença, e pelos
 trabalhos relacionados.
 \section{Eventos, estado e \emph{callbacks}}
-\label{sec:eventos-estado-e-callbacks}
+\label{sec:org13aa2a3}
 
 Um programa orientado a eventos reage ao que acontece no ambiente externo: o
 clique num botão, a tecla digitada, a mensagem do servidor
@@ -122,7 +122,7 @@ a linha seguinte espera o clique em iniciar \cite[p. 9-10]{grolaux2026}.
 A ordem das linhas acompanha, assim, o comportamento da interface
 \cite[p. 10]{grolaux2026}.
 \section{Imperativo e declarativo}
-\label{sec:imperativo-e-declarativo}
+\label{sec:org11cd891}
 
 Nas linguagens imperativas, o estado é implícito e muda por comandos, como a
 atribuição de um valor a uma variável, e essas alterações são os \emph{efeitos
@@ -187,7 +187,7 @@ atuais é imperativa, porque o estado é mutável e compartilhado, e os
 Por isso, este trabalho dá o grau a cada eixo do \gls{modelo-prog}, e não à
 \gls{tecnologia}.
 \section{Paradigma e modelo de programação}
-\label{sec:paradigma-e-modelo-de-programacao}
+\label{sec:org7cf505f}
 
 O termo \emph{\gls{modelo-prog}} vem de \textcite[p. xiii e 29]{vanroy2004},
 para quem ele são as técnicas e os princípios de projeto tornados possíveis
@@ -246,7 +246,7 @@ os trechos da tela que dependem dele
 Por isso, a mesma \gls{montagem} da tela pode pertencer a dois
 \glspl{modelo-prog}.
 \section{Programação funcional}
-\label{sec:programacao-funcional}
+\label{sec:org5d7b0a2}
 
 A \gls{pf} se chama assim porque o programa consiste inteiramente de funções
 \cite[p. 1]{hughes1990}.
@@ -291,10 +291,9 @@ significativa \cite[p. 6-7]{zid2024}.
 Nas respostas abertas, sete participantes preferem o código procedural por ser
 mais fácil de depurar \cite[p. 9]{zid2024}.
 
-  \begin{listing}[htbp]
-    \centering
-    \caption{Os preços positivos formatados com o laço \texttt{for}.}
-    \begin{minted}{typescript}
+\begin{listing}[htbp]
+\caption{\label{code:precos-for}Os preços positivos formatados com o laço \texttt{for}.}
+\begin{minted}[]{typescript}
 function formatarPreco(preco: number): string {
   return "R$ " + preco.toFixed(2).replace(".", ",");
 }
@@ -306,27 +305,22 @@ for (let i = 0; i < precos.length; i++) {
     formatados.push(formatarPreco(precos[i]));
   }
 }
-    \end{minted}
-    \small Fonte: elaborado pelo autor.\par
-    \label{code:precos-for}
-  \end{listing}
+\end{minted}
+{\centering\small Fonte: elaborado pelo autor.\par}
+\end{listing}
 
-  \begin{listing}[htbp]
-    \centering
-    \caption{Os mesmos preços formatados com o \texttt{filter} e o
-      \texttt{map}, com a \texttt{formatarPreco} do
-      Código~\ref{code:precos-for}.}
-    \begin{minted}{typescript}
+\begin{listing}[htbp]
+\caption{\label{code:precos-map}Os mesmos preços formatados com o \texttt{filter} e o \texttt{map}, com a \texttt{formatarPreco} do Código~\ref{code:precos-for}.}
+\begin{minted}[]{typescript}
 const precos = [50.45, 0, 20.99, 3.44];
 const formatados = precos
   .filter((preco) => preco > 0)
   .map(formatarPreco);
-    \end{minted}
-    \small Fonte: elaborado pelo autor.\par
-    \label{code:precos-map}
-  \end{listing}
+\end{minted}
+{\centering\small Fonte: elaborado pelo autor.\par}
+\end{listing}
 \section{Programação reativa}
-\label{sec:programacao-reativa}
+\label{sec:org40930cd}
 
 O \emph{Observer Pattern} separa os observadores, que consomem os eventos, dos
 observáveis, que os produzem \cite[p. 1127]{salvaneschi2017}.
@@ -484,24 +478,21 @@ arquitetura do Elm, linguagem que deixou a \gls{pfr} por ela
 \cite[p. 289:25]{lee2025}, e servem de controle, porque mudam a
 \gls{orquestracao} sem trazer outro princípio.
 
-  \begin{listing}[htbp]
-    \centering
-    \caption{O contador com a orquestração por atribuição.}
-    \begin{minted}{typescript}
+\begin{listing}[htbp]
+\caption{\label{code:contador-atribuicao}O contador com a orquestração por atribuição.}
+\begin{minted}[]{typescript}
 let valor = 0;
 botao.addEventListener("click", () => {
   valor = valor + 1;
   caixa.textContent = String(valor);
 });
-    \end{minted}
-    \small Fonte: elaborado pelo autor.\par
-    \label{code:contador-atribuicao}
-  \end{listing}
+\end{minted}
+{\centering\small Fonte: elaborado pelo autor.\par}
+\end{listing}
 
-  \begin{listing}[htbp]
-    \centering
-    \caption{O contador com a orquestração por mensagem.}
-    \begin{minted}{typescript}
+\begin{listing}[htbp]
+\caption{\label{code:contador-mensagem}O contador com a orquestração por mensagem.}
+\begin{minted}[]{typescript}
 type Mensagem = { tipo: "incrementar" };
 
 function atualizar(valor: number, mensagem: Mensagem): number {
@@ -516,15 +507,13 @@ botao.addEventListener("click", () => {
   valor = atualizar(valor, { tipo: "incrementar" });
   caixa.textContent = String(valor);
 });
-    \end{minted}
-    \small Fonte: elaborado pelo autor.\par
-    \label{code:contador-mensagem}
-  \end{listing}
+\end{minted}
+{\centering\small Fonte: elaborado pelo autor.\par}
+\end{listing}
 
-  \begin{listing}[htbp]
-    \centering
-    \caption{O contador com a orquestração por acumulação, no RxJS.}
-    \begin{minted}{typescript}
+\begin{listing}[htbp]
+\caption{\label{code:contador-acumulacao}O contador com a orquestração por acumulação, no RxJS.}
+\begin{minted}[]{typescript}
 import { fromEvent, scan } from "rxjs";
 
 fromEvent(botao, "click")
@@ -532,10 +521,9 @@ fromEvent(botao, "click")
   .subscribe((valor) => {
     caixa.textContent = String(valor);
   });
-    \end{minted}
-    \small Fonte: elaborado pelo autor.\par
-    \label{code:contador-acumulacao}
-  \end{listing}
+\end{minted}
+{\centering\small Fonte: elaborado pelo autor.\par}
+\end{listing}
 \section{Dimensões Cognitivas de Notações}
 \label{sec:dcs}
 As \glspl{dc}, propostas por \textcite[p. 443]{green1989}, tratam as
@@ -572,7 +560,7 @@ que esses estudos \cite{dagit2006}.
 A seção \ref{sec:as-dimensoes} define as 14 dimensões, e a seção
 \ref{sec:a-avaliacao} diz como este trabalho as aplica.
 \section{Trabalhos relacionados}
-\label{sec:trabalhos-relacionados}
+\label{sec:org7942073}
 
 Três trabalhos compararam formas de programar pelas \glspl{dc}, ou por
 questionários derivados delas, e dois avaliaram por elas uma biblioteca de
