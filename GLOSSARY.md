@@ -641,21 +641,26 @@ _Avoid_: critério, métrica; expressividade sozinha (confunde-se com o
 poder de expressão da linguagem, Kiss, 2014, p. 98)
 
 **Usabilidade**:
-A da notação: o quanto ela facilita ou dificulta ao programador entender
-e mudar o programa, o que as DCs descrevem. A usabilidade da interface que
-o programa produz, inclusive a *affordance* e o *signifier* de Norman,
-fica fora do trabalho, como em Kiss (2014, p. 5).
+A da notação: as propriedades dela que pesam quando o programador entende
+e muda o programa, o que as DCs descrevem, sem que ela seja simplesmente
+melhor ou pior, porque o quanto serve depende do uso (Green e Petre, 1996,
+p. 134); o que ela facilita ou dificulta numa atividade dita é a
+adequação à atividade. A usabilidade da interface que o programa produz,
+inclusive a *affordance* e o *signifier* de Norman, fica fora do
+trabalho, como em Kiss (2014, p. 5).
 _Avoid_: usabilidade sozinha onde o leitor possa entender a da tela;
-ergonomia
+ergonomia; o quanto ela facilita, sem a atividade (a definição até
+2026-11-07)
 
 **Avaliação**:
 O ato de aplicar as DCs ao código das implementações, feito pelo autor,
 dimensão a dimensão e em cada rodada, sem participantes: uma avaliação
 analítica, feita por especialista (Blandford e Green, 2008), como a de
-Kiss (2014). Descreve o que cada notação facilita e o que dificulta, sem
-dizer qual é melhor, porque as dimensões "are not good or bad in
-themselves" (Blackwell e Green, 2003). Comparar fica para o objetivo e
-para a análise.
+Kiss (2014). Descreve a posição de cada notação em cada DC, sem dizer
+qual é melhor, porque as dimensões "are not good or bad in themselves"
+(Blackwell e Green, 2003); o que a posição facilita ou dificulta numa
+atividade fica à parte, na adequação à atividade. Comparar fica para o
+objetivo e para a análise.
 _Avoid_: juízo; análise (a seção que compara os modelos de programação);
 avaliação para o que ela encontra (posição); avaliar no lugar de
 comparar (ADR 0014); *feature analysis* e triagem de Kitchenham (1996),
@@ -683,6 +688,18 @@ da tabela-síntese; comparável ao perfil que cada atividade pede (Green e
 Petre, 1996; Blackwell e Green, 2003).
 _Avoid_: perfil para uma DC só (posição); perfil do programador (as
 *personas* das DCs, Green et al., 2006)
+
+**Adequação à atividade**:
+O que a posição de um modelo de programação numa DC facilita ou dificulta
+numa atividade dita, a procura, a compreensão ou a modificação, pelo perfil
+dela ou pelo critério declarado da primeira rodada; diz-se por DC, sem
+saldo entre DCs, e fica à parte da tabela-síntese (decisão do autor em
+2026-11-07). Vem da pergunta fundamental das DCs, se as atividades
+pretendidas são "adequately supported" pela estrutura da notação
+(Blackwell e Green, 2003, p. 112), e do confronto dos perfis (p. 118).
+_Avoid_: ajuste à atividade (traduz o *fit* do ajuste cognitivo e se lê
+como o ato de ajustar); efeito na atividade (sugere medida); juízo pela
+atividade; facilita ou dificulta sem dizer a atividade
 
 **Conceito**:
 Elemento primitivo de programação de que se compõem os paradigmas (Van Roy,
