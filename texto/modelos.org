@@ -230,8 +230,9 @@ trabalhos relacionados.
   atitude certa do programador [[cite:vanroy2009][p. 10]].
 
   A própria noção de [[gls:paradigma]] é contestada.
-  Para [[textcite:krishnamurthi2019][p. 1]], a literatura se perde num conceito
-  mal definido e até confuso.
+  Para [[textcite:krishnamurthi2019][p. 377 e 382]], a noção fica mais difícil
+  de sustentar à medida que as linguagens evoluem, e o termo, sem definição
+  clara, gera confusão.
   As linguagens não se organizam em taxonomias, porque as mais usadas misturam
   conceitos de vários [[glspl:paradigma]] [[cite:krishnamurthi2019][p. 381]].
   Ser imperativo também não impede ser reativo: a reatividade diz como o
