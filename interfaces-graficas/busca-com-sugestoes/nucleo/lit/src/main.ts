@@ -1,4 +1,4 @@
-import { LitElement, html } from "lit";
+import { LitElement, html, nothing } from "lit";
 import { state } from "lit/decorators.js";
 import {
   MENSAGENS,
@@ -11,13 +11,26 @@ import {
 import { hospedar } from "../../../../pagina";
 import "../../../estilo.css";
 
+type Estado =
+  | { tipo: "vazio" }
+  | { tipo: "buscando" }
+  | { tipo: "sugestoes"; cidades: Cidade[] }
+  | { tipo: "nenhuma" }
+  | { tipo: "falha" };
+
+const MENSAGEM_DO_ESTADO: Partial<Record<Estado["tipo"], string>> = {
+  buscando: MENSAGENS.buscando,
+  nenhuma: MENSAGENS.nenhuma,
+  falha: MENSAGENS.falha,
+};
+
 class BuscaDeDestino extends LitElement {
   // Estado da tela: alterá-lo agenda o render() de novo. O texto do campo,
-  // a mensagem da situação, as sugestões e a cidade escolhida.
+  // a situação da busca, com as cidades sugeridas, e a cidade escolhida,
+  // na estrutura do React (contrato.md).
   @state() private texto = "";
-  @state() private situacao = "";
-  @state() private sugestoes: Cidade[] = [];
-  @state() private escolha?: Cidade;
+  @state() private estado: Estado = { tipo: "vazio" };
+  @state() private escolha: string | null = null;
 
   // Estado da coordenação: a requisição em andamento e o último termo
   // buscado.
@@ -41,54 +54,49 @@ class BuscaDeDestino extends LitElement {
   }
 
   private tratarTecla(evento: KeyboardEvent) {
-    if (evento.key === "Escape") {
-      this.cancelar();
-      this.limpar();
-    }
+    if (evento.key === "Escape") this.cancelar();
   }
 
   private buscar(termo: string) {
     if (termo === this.ultimoTermo) return;
     this.ultimoTermo = termo;
     this.controlador?.abort();
-    this.limpar();
-    if (termo.length < MINIMO_DE_LETRAS) return;
+    if (termo.length < MINIMO_DE_LETRAS) {
+      this.estado = { tipo: "vazio" };
+      return;
+    }
 
     const controlador = new AbortController();
     this.controlador = controlador;
-    this.situacao = MENSAGENS.buscando;
+    this.estado = { tipo: "buscando" };
     buscarCidades(termo, controlador.signal).then(
       (cidades) => {
-        this.limpar();
-        if (cidades.length === 0) this.situacao = MENSAGENS.nenhuma;
-        else this.sugestoes = cidades;
+        this.estado =
+          cidades.length === 0
+            ? { tipo: "nenhuma" }
+            : { tipo: "sugestoes", cidades };
       },
       (erro) => {
-        if (foiCancelada(erro)) return;
-        this.limpar();
-        this.situacao = MENSAGENS.falha;
+        if (!foiCancelada(erro)) this.estado = { tipo: "falha" };
       },
     );
   }
 
   private cancelar() {
     this.controlador?.abort();
-  }
-
-  private limpar() {
-    this.situacao = "";
-    this.sugestoes = [];
+    this.estado = { tipo: "vazio" };
   }
 
   // Alterar o texto por código não dispara "input": nenhuma busca nova.
   private escolher(cidade: Cidade) {
     this.cancelar();
-    this.limpar();
     this.texto = rotulo(cidade);
-    this.escolha = cidade;
+    this.escolha = rotulo(cidade);
   }
 
   override render() {
+    const mensagem = MENSAGEM_DO_ESTADO[this.estado.tipo];
+
     return html`
       <section class="painel">
         <label>
@@ -102,23 +110,32 @@ class BuscaDeDestino extends LitElement {
             @keydown=${this.tratarTecla}
           />
         </label>
-        <p class="situacao" role="status" ?hidden=${!this.situacao}>
-          ${this.situacao}
-        </p>
-        <ul class="sugestoes" ?hidden=${this.sugestoes.length === 0}>
-          ${this.sugestoes.map(
-            (cidade) => html`
-              <li>
-                <button type="button" @click=${() => this.escolher(cidade)}>
-                  ${rotulo(cidade)}
-                </button>
-              </li>
-            `,
-          )}
-        </ul>
-        <p class="escolha" ?hidden=${!this.escolha}>
-          ${this.escolha ? `Destino: ${rotulo(this.escolha)}` : ""}
-        </p>
+        <p class="situacao" role="status" ?hidden=${!mensagem}>${mensagem}</p>
+        ${
+          this.estado.tipo === "sugestoes"
+            ? html`
+                <ul class="sugestoes">
+                  ${this.estado.cidades.map(
+                    (cidade) => html`
+                      <li>
+                        <button
+                          type="button"
+                          @click=${() => this.escolher(cidade)}
+                        >
+                          ${rotulo(cidade)}
+                        </button>
+                      </li>
+                    `,
+                  )}
+                </ul>
+              `
+            : nothing
+        }
+        ${
+          this.escolha
+            ? html`<p class="escolha">Destino: ${this.escolha}</p>`
+            : nothing
+        }
       </section>
     `;
   }
