@@ -467,7 +467,7 @@
    compilação. O trecho reescrito por um commit posterior fica com o
    commit posterior. Num capítulo que mudou de pasta no intervalo, como os
    de =texto/= para =latex/capitulos/= (ADR 0025) e de lá para
-   =texto/latex/=, o que saiu se procura
+   =texto/latex/= (ADR 0051), o que saiu se procura
    pelos nomes que ele teve. A capa continua na página 1, como no PDF do
    texto.
 
