@@ -495,8 +495,7 @@ passo muda no máximo um modo de um eixo do modelo de programação (ADR
 0013). As implementações do núcleo, em
 `interfaces-graficas/<interface>/nucleo/`, são as que a análise pelas
 DCs lê, e as de `entorno/` e de `fora/`, ao lado, ficam de fora (ADR
-0025), salvo o Lit e o Solid, que têm o código em `entorno/` até a
-mudança das pastas.
+0025).
 _Avoid_: cadeia de pares (o desenho até 2026-10-30, com cinco
 tecnologias em fila); conjunto analisado para as implementações do
 núcleo (o nome até 2026-11-03, que não dizia conjunto de quê);
