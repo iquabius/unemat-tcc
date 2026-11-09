@@ -1,6 +1,22 @@
 #+title: xia2018: Xia et al. (2018), Measuring Program Comprehension: A Large-Scale Field Study with Professionals
 #+startup: overview
 
+* [[file:../intro.org::Conhecer essas diferenças pode ajudar][intro: Conhecer essas diferenças pode ajudar]], p. 971
+- Frase: “na manutenção, a compreensão ocupa 63% do tempo dos
+  profissionais, contra 54% no desenvolvimento novo (Xia et al., 2018,
+  p. 971).”
+- Trecho: “developers of projects in the new development phase and those
+  in the maintenance phase spend 53.54 and 63.22 percent of their time on
+  program comprehension activities” (RQ5, p. 971), com a diferença
+  testada por ANOVA de um fator (tabela 24).
+- Lido em: =acervo/xia2018-program-comprehension.pdf=, p. 21 do PDF.
+- Observação: a frase arredonda 63,22% e 53,54%. A compreensão do estudo
+  inclui o que se lê fora do código (navegador, documentos), como diz a
+  entrada do problema; o estudo não trata de interfaces gráficas nem de
+  notação, e a frase só dá peso à compreensão na manutenção, que a
+  segunda e a terceira rodada leem como modificação.
+- Conferido: 2026-11-09.
+
 * [[file:../intro.org::O desenvolvimento de interfaces gráficas é difícil][intro: O desenvolvimento de interfaces gráficas é difícil]], p. 951
 - Frase: “E a compreensão pesa no trabalho: num estudo de campo com 78
   desenvolvedores profissionais, as atividades de compreensão do programa,
