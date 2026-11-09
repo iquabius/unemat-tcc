@@ -237,6 +237,38 @@ class DividirTexto(unittest.TestCase):
         self.assertEqual(p.stdout, "")
         self.assertIn("o HEAD andou", p.stderr)
 
+    def com_listagem(self):
+        """modelos.org puxa codigo/a.ts; o .tex commitado é o de antes."""
+        self.escrever("texto/modelos.org",
+                      '#+INCLUDE: "codigo/a.ts" src typescript :trecho "listagem"\n')
+        self.escrever("texto/codigo/a.ts", "let a = 1;\n")
+        self.escrever("texto/codigo/b.ts", "let b = 1;\n")
+        self.escrever("latex/capitulos/modelos.tex", "velho\n")
+        self.git("add", ".")
+        self.git("commit", "-qm", "listagem")
+
+    def test_trecho_so_do_codigo_reexporta_o_capitulo_que_o_puxa(self):
+        self.com_listagem()
+        self.escrever("texto/codigo/a.ts", "let a = 2;\n")
+        indice = self.rodar("montar", self.ids()["texto/codigo/a.ts:1"],
+                            "--exportar", str(self.exportador))
+        self.assertEqual(indice.returncode, 0, indice.stderr)
+        env = {"GIT_INDEX_FILE": indice.stdout.strip()}
+        self.assertEqual(self.git("show", ":texto/codigo/a.ts", env=env), "let a = 2;\n")
+        self.assertTrue(self.git("show", ":latex/capitulos/modelos.tex", env=env)
+                        .startswith("% exportado\n"))
+        self.assertEqual(self.git("show", ":latex/capitulos/intro.tex", env=env),
+                         "% exportado\n" + INTRO)
+        self.assertIn("latex/capitulos/modelos.tex: exportado", indice.stderr)
+        self.assertNotIn("intro.tex: exportado", indice.stderr)
+
+    def test_codigo_que_nenhum_capitulo_puxa_nao_exporta(self):
+        self.com_listagem()
+        self.escrever("texto/codigo/b.ts", "let b = 2;\n")
+        p = self.rodar("montar", self.ids()["texto/codigo/b.ts:1"], "--exportar", "false")
+        self.assertEqual(p.returncode, 0, p.stderr)
+        self.assertNotIn("exportado", p.stderr)
+
     def test_arquivo_que_nao_e_utf8_sai_com_2(self):
         (self.raiz / "texto/fig.org").write_bytes(b"\xff\xfe\n")
         p = self.rodar("listar")

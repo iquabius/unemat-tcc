@@ -231,8 +231,9 @@
    =:lines= e =:fonte= num bloco sem =#+CAPTION= param a exportação. Os dois vêm
    de =bin/listagens-org.el=, que o =.dir-locals.el= carrega ao abrir um Org de
    =texto/= e o =bin/exportar-org.sh= carrega por conta própria. O latexdiff ao
-   vivo reexporta o capítulo quando só o código muda. Testes: =python3 -m
-   unittest discover -s bin -p 'test_listagens_org.py'=.
+   vivo e o =bin/dividir-texto.py montar= reexportam o capítulo quando só o
+   código muda. Testes: =python3 -m unittest discover -s bin -p
+   'test_listagens_org.py'=.
 
 ** Preencher os capítulos
 
