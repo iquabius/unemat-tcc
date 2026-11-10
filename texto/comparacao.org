@@ -29,7 +29,7 @@
   [[glspl:dc]].
   A representatividade da amostra é desejável, mas a escolha das interfaces,
   pelas [[glspl:exigencia]] que cada uma traz, e a comparação entre os
-  [[glspl:modelo-prog]] passam na frente dela.
+  [[glspl:modelo-prog]] têm prioridade.
   @@latex:\notamudou{As seções do projeto sobre a revisão do JavaScript, o processamento de listas e a coordenação de eventos \textbf{saem}; no lugar delas vêm as DCs, na seção \ref{sec:as-dimensoes}, e a análise de cada interface.}@@
 
   Das sete interfaces, quatro adaptam casos do 7GUIs: o Contador, o /Counter/; a
