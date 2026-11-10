@@ -40,7 +40,7 @@ anunciam sem receber o foco (WCAG 2.2, critério 4.1.3), e vale a
 limpeza ao sair da tela (Shahoor et al. 2023; Vilk e Berger 2018, p.
 15). O teste de conformidade confere as duas, a segunda pela página
 comum (ADR 0043), menos no Contador e na Planilha, que nada abrem e a
-cumprem sem verificação. No Placar ao Vivo, a fonte simulada manda os
+cumprem sem verificação. No Placar ao Vivo, a fonte simulada envia os
 lotes por SSE em todas as rodadas, e o navegador refaz sozinho a
 conexão que cai.
 
