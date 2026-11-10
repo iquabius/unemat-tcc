@@ -81,8 +81,10 @@ um sentido vizinho, e o vizinho é justamente o da área (dados). O
 revisor tem de olhar o sujeito, e não só o dicionário (Michaelis).
 
 **Decalque trocado:** "a fonte que empurra lotes", do inglês *push*,
-virou "a fonte que manda um lote por segundo". Para o leitor, "empurrar"
-não diz mandar dados. Preferência do autor (2026-10-16).
+virou "a fonte que envia um lote por segundo". Para o leitor, "empurrar"
+não diz enviar dados. Preferência do autor (2026-10-16); em 2026-11-10,
+"manda" passou a "envia", porque "mandar" é informal e também quer dizer
+ordenar.
 
 **Decalque de *scratchpad*: "O rascunho é a árvore de trabalho".**
 Origem: o título de um ADR do TCC, que tirou de `tmp/` o texto ainda não
