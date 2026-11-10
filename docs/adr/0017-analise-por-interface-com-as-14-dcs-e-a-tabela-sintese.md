@@ -32,7 +32,7 @@ repetir o trecho, e com "sem diferença" quando os modelos de
 programação não diferem nela, onde Kiss omite a dimensão (p. 12).
 Dentro da seção ficam as rodadas da interface: a segunda, com a saída
 do `git diff` de cada mudança e, na Busca, no Login e no Placar ao
-Vivo, também a da última mudança feita sobre o código da primeira
+Vivo, também a da mudança comparada feita sobre o código da primeira
 rodada (ADR 0050); e, nessas três interfaces, a terceira, com os seis
 passos e as duas leituras sem código novo do ADR 0029. Cada passo e
 cada leitura entram no corpo, junto da análise, com as duas listagens

@@ -52,8 +52,9 @@ ordem da lista abaixo, fixada antes da análise. As 13 mudanças se fazem
 primeiro no Web Component e no React, depois no Solid e por último no
 Lit, que sai antes do Solid no corte. Latências, tentativas, prazos e intervalos
 ficam fixos no domínio. A última mudança da Busca, do Login e do Placar
-ao Vivo se faz também sobre o código da primeira rodada, e a viscosidade
-das duas rodadas seguintes se mede nela (ADR 0050). São 13 mudanças, 64
+ao Vivo, a mudança comparada, se faz também sobre o código da primeira
+rodada, e a viscosidade das duas rodadas seguintes se mede nela (ADR
+0050). São 13 mudanças, 64
 versões:
 
 - Contador: a lista de contadores, com a remoção e o total derivado;
@@ -91,9 +92,9 @@ por passo, em seis passos por interface:
   derivados, do corpo do componente aos combinadores.
 
 São 18 refatorações e, por interface, oito leituras. Cada passo
-refatora o código na versão anterior à última mudança da segunda rodada,
-e a coluna nova faz essa mudança na notação dela e chega ao
-comportamento da origem, para a viscosidade (ADR 0050). Além dos seis
+refatora o código na versão anterior à mudança comparada, a última da
+segunda rodada, e a coluna nova faz a mudança comparada na notação
+dela e chega ao comportamento da origem, para a viscosidade (ADR 0050). Além dos seis
 passos, duas leituras atravessam a propagação sem código novo, pelo `git diff --no-index` entre
 as pastas: o React com `useReducer` contra o Solid com mensagem, e o React
 com RxJS contra o Solid com RxJS, que fecha o quadrado do React, do Solid
@@ -125,9 +126,9 @@ o Login ficam fora dessa regra:
 
 1. o Cycle.js, o entorno (ADR 0042);
 2. o Lit na segunda rodada, até onde o prazo deixar, na ordem da lista, e
-   com ele a última mudança feita sobre o código da primeira (ADR 0050):
+   com ele a mudança comparada feita sobre o código da primeira (ADR 0050):
    ele fica na primeira;
-3. o Solid na segunda rodada, e com ele a última mudança feita sobre o
+3. o Solid na segunda rodada, e com ele a mudança comparada feita sobre o
    código da primeira: ele fica na primeira e na terceira, que volta a ter
    o passo do React ao Solid;
 4. o Web Component com Effect, e a fileira sequencial fica sem código;
@@ -139,7 +140,7 @@ o Login ficam fora dessa regra:
 
 O bolão e o "lembrar meu nome" saem inteiros, em todas as tecnologias, e o
 que sai vai aos trabalhos futuros da conclusão. Não saem o Web Component, o Lit e o React na primeira rodada,
-o Web Component e o React na segunda, com a última mudança feita sobre o
+o Web Component e o React na segunda, com a mudança comparada feita sobre o
 código da primeira (decisão do autor em 2026-11-08), a Busca e o Placar
 ao Vivo na terceira, o Solid com mensagem e a leitura dele contra o
 React com `useReducer` (decisão do autor em 2026-11-07) nem o tipo de exigência

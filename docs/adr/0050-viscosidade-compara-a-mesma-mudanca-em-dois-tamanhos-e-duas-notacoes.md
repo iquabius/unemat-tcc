@@ -23,7 +23,7 @@ Critérios:
 - a regra decide antes da leitura, e não pelo resultado dela.
 
 A viscosidade compara a mesma mudança em dois tamanhos e duas
-notações. Em cada interface da terceira rodada, a mudança medida é a
+notações. Em cada interface da terceira rodada, a mudança comparada é a
 última da segunda, por uma ordem nova:
 
 - na Busca, a espera de 300 ms, depois do *combobox*;
@@ -46,7 +46,7 @@ igual, como em Prechelt et al. (2001, p. 1135), Vokáč et al. (2004, p.
 versão anterior a ela é a penúltima da segunda rodada, cujo teste serve
 de rede ao passo, e nada se tira do código refatorado.
 
-Cada mudança medida leva dois rótulos, um por viscosidade:
+Cada mudança comparada leva dois rótulos, um por viscosidade:
 
 - a de repetição se lê na saída do `git diff`;
 - a de efeito dominó se lê no registro feito junto com a mudança, com
@@ -79,7 +79,7 @@ A saída que conta é a menor que se achou no uso recomendado:
 Decisões do autor em 2026-11-06, a saída que conta, em 2026-11-07, as
 duas bases, a ordem nova e os dois rótulos, e em 2026-11-08, o passo a
 partir da versão anterior à mudança, o lugar no corte e a pasta por
-versão.
+versão, e em 2026-11-09, o nome da mudança comparada.
 
 Em vez de: a menor edição de cada mudança, no código em que ela se faz,
 para as duas viscosidades, e a terceira rodada medida igual (ADR 0029,

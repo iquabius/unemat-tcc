@@ -123,8 +123,9 @@ Entrada: a interface e a rodada. Saída: `plano.md` (modelo em
      que ele parte à dele, que refatora o código da segunda rodada da
      Busca, do Login e do Placar ao Vivo, na versão anterior à última
      mudança, sem mudar o comportamento (ADR 0029).
-   - Viscosidade, na segunda e na terceira rodada: a última mudança da
-     Busca, do Login e do Placar ao Vivo se compara em dois tamanhos, a
+   - Viscosidade, na segunda e na terceira rodada: a mudança comparada,
+     a última da Busca, do Login e do Placar ao Vivo, se compara em dois
+     tamanhos, a
      feita sobre o código da primeira rodada contra a feita sobre o da
      segunda, e em duas notações, a feita na coluna nova de cada passo
      contra a feita na coluna de origem. Cada uma leva dois rótulos, a
