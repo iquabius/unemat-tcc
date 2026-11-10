@@ -334,7 +334,7 @@ crescimento do código; a terceira, a \gls{orquestracao} (Figura
 \ref{fig:interfaces-por-rodada}).
 
 \begin{figure}[htbp]
-\caption{\label{fig:interfaces-por-rodada}As sete interfaces rodada a rodada: a primeira constrói as 28 implementações e a segunda acrescenta de uma a três mudanças por interface, 13 ao todo, nas quatro tecnologias do núcleo; a terceira refatora o código da segunda na Busca com Sugestões, no Login com Quarentena e no Placar ao Vivo, nos seis passos da Figura \ref{fig:grade-do-nucleo-e-do-entorno}, com duas leituras sem código novo. As caixas tracejadas dão a ordem do que sai se o prazo apertar.}
+\caption{\label{fig:interfaces-por-rodada}As cinco interfaces rodada a rodada: a primeira constrói as 20 implementações e a segunda acrescenta de duas a quatro mudanças por interface, 12 ao todo, nas quatro tecnologias do núcleo; a terceira refatora o código da segunda no Login com Quarentena e no Placar ao Vivo, nos seis passos da Figura \ref{fig:grade-do-nucleo-e-do-entorno}, com duas leituras sem código novo. As caixas tracejadas dão a ordem do que sai se o prazo apertar.}
 \centering
 % A figura das rodadas com o núcleo de quatro tecnologias: as interfaces
 % na ordem de 3.1.1, as caixas do alto iguais às da grade, os seis passos
@@ -352,10 +352,12 @@ crescimento do código; a terceira, a \gls{orquestracao} (Figura
       column 3/.style={nodes={text width=4.45cm, align=left}},
       column 5/.style={nodes={text width=6.0cm, align=left}},
       row 1/.style={nodes={font=\scriptsize}},
-      row 3/.style={nodes={minimum height=1.15cm}},
-      row 4/.style={nodes={minimum height=1.35cm}},
-      row 5/.style={nodes={minimum height=1.35cm}},
-      row 9/.style={nodes={font=\scriptsize, minimum height=1.0cm}}},
+      row 2/.style={nodes={minimum height=0.95cm}},
+      row 3/.style={nodes={minimum height=1.35cm}},
+      row 4/.style={nodes={minimum height=2.2cm}},
+      row 5/.style={nodes={minimum height=0.95cm}},
+      row 6/.style={nodes={minimum height=0.95cm}},
+      row 7/.style={nodes={font=\scriptsize, minimum height=1.0cm}}},
     marca/.style={circle, fill=black, minimum size=5.5pt, inner sep=0pt},
     corte/.style={rounded corners=1pt, draw=black, line width=0.5pt,
       dash pattern=on 1.2pt off 0.8pt, inner sep=1pt, minimum size=0pt,
@@ -369,16 +371,14 @@ crescimento do código; a terceira, a \gls{orquestracao} (Figura
   ]
   \matrix[tabela] (m) {
     & implementa & mudanças & & seis passos e duas leituras por interface \\
-    Contador & & lista de contadores & & \\
-    Busca com Sugestões & & espera de 300 ms\par \emph{combobox} pelo teclado & & \\
-    Login com Quarentena & & quarentena\par \enquote{lembrar meu nome}\,\corte{7.º} & & \\
-    Placar ao Vivo & & reconexão\par bolão\,\corte{6.º}\par frequência de 1, 5 ou 10\,s & & \\
-    Reserva de Passagem & & volta empurrada pela ida & & \\
-    Planilha & & referência circular & & \\
-    Desenhador de Círculos & & arraste dos círculos\par salvar no servidor\par campo do diâmetro & & \\
-    ao todo & 28\par implementações\par sai o Solid\,\corte{5.º} &
-      13 mudanças, 64 versões\par saem o Lit\,\corte{2.º} e o Solid\,\corte{3.º} & &
-      18 refatorações \\
+    Contador & & lista de contadores\par reordenação dos contadores & & \\
+    Login com Quarentena & & \enquote{lembrar meu nome}\,\corte{7.º}\par quarentena & & \\
+    Placar ao Vivo & & reconexão\par bolão\,\corte{6.º}\par frequência de 1, 5 ou 10\,s\par filtro dos jogos de um time & & \\
+    Reserva de Passagem & & volta empurrada pela ida\par duração da viagem em dias & & \\
+    Planilha & & referência circular\par salvar cada célula no servidor & & \\
+    ao todo & 20\par implementações\par sai o Solid\,\corte{5.º} &
+      12 mudanças, 56 versões\par saem o Lit\,\corte{2.º} e o Solid\,\corte{3.º} & &
+      12 refatorações \\
   };
   % Os títulos das rodadas sobre as colunas de cada uma.
   \path (m-1-2.north west) -- (m-1-2.north east)
@@ -403,19 +403,18 @@ crescimento do código; a terceira, a \gls{orquestracao} (Figura
   % Réguas: forte sob os títulos e sobre o total, leve entre as
   % interfaces, na base da célula mais alta da linha, a das mudanças.
   \draw[forte] (m-1-1.west |- m-1-3.south) -- (m-1-5.east |- m-1-3.south);
-  \foreach \r in {2,...,7}
+  \foreach \r in {2,...,5}
     \draw[regua] (m-\r-1.west |- m-\r-3.south) -- (m-\r-5.east |- m-\r-3.south);
-  \draw[forte] (m-8-1.west |- m-8-3.south) -- (m-8-5.east |- m-8-3.south);
+  \draw[forte] (m-6-1.west |- m-6-3.south) -- (m-6-5.east |- m-6-3.south);
   \foreach \c in {2,3,4}
-    \draw[divisao] (m-1-\c.west |- m-1-3.north) -- (m-9-\c.west |- m-9-3.south);
+    \draw[divisao] (m-1-\c.west |- m-1-3.north) -- (m-7-\c.west |- m-7-3.south);
   % As marcas.
-  \foreach \r in {2,...,8} \node[marca] at (m-\r-2) {};
-  \foreach \r in {3,5} \node[marca] at (m-\r-4) {};
-  \node[corte, anchor=center] at (m-4-4) {8.º};
+  \foreach \r in {2,...,6} \node[marca] at (m-\r-2) {};
+  \foreach \r in {3,4} \node[marca] at (m-\r-4) {};
   % Os seis passos e as duas leituras, num bloco só, porque valem iguais
-  % nas três.
+  % nas duas.
   \path ([yshift=-0.08cm]m-3-5.west |- m-3-3.north) coordinate (pa)
-        ([yshift=0.08cm]m-5-5.east |- m-5-3.south) coordinate (pb);
+        ([yshift=0.08cm]m-4-5.east |- m-4-3.south) coordinate (pb);
   \draw[passos, fill=white] ([xshift=0.04cm]pa) rectangle ([xshift=-0.02cm]pb);
   \path (pa) -- (pb) coordinate[midway] (pm);
   \node[anchor=center, inner sep=0pt, text width=5.8cm, align=left,
@@ -434,7 +433,7 @@ crescimento do código; a terceira, a \gls{orquestracao} (Figura
   % Legenda.
   \matrix[matrix of nodes, anchor=north west, column sep=3pt, inner sep=0pt,
       nodes={anchor=base west, font=\scriptsize}] (leg)
-      at ([yshift=-0.35cm]m-9-1.south west) {
+      at ([yshift=-0.35cm]m-7-1.south west) {
     |[marca, yshift=0.5ex]| {} & a interface entra na rodada &[0.45cm]
     |[corte]| {2.º} & ordem em que sai se o prazo apertar; o 1.º é o entorno &[0.45cm]
     |[amostra]| {} & passo da 1.ª e da 2.ª rodadas \\
