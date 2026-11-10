@@ -37,8 +37,9 @@ for f; do
 done
 
 # O :trecho e o :fonte das listagens (readme.org, "Listagens de código"), do
-# bin/ deste script: o .dir-locals.el também os carrega, mas só avisa quando
-# falha, e a cópia de texto/ que o bin/dividir-texto.py exporta não tem bin/.
+# bin/ deste script: o .dir-locals.el também os carrega, mas pula o arquivo
+# que falta, e a cópia de texto/ que o bin/dividir-texto.py exporta não tem
+# bin/.
 listagens=$(dirname "$(realpath "$0")")/listagens-org.el
 
 emacs --batch -l ~/.config/emacs/early-init.el --eval '(package-initialize)' \

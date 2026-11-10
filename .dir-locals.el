@@ -26,14 +26,20 @@
                                      (preencher-org-mode 1)))
                            ;; O :trecho do #+INCLUDE e o :fonte das listagens
                            ;; (readme.org, "Listagens de código"). Sem o
-                           ;; arquivo, o Emacs só avisa e abre o Org, que
-                           ;; ignoraria o :trecho e puxaria o arquivo inteiro;
-                           ;; o bin/exportar-org.sh o carrega por conta própria.
+                           ;; arquivo, como na cópia de texto/ sem bin/ que
+                           ;; o bin/dividir-texto.py exporta, o load não dá
+                           ;; erro: o erro num eval faz o Emacs parar de
+                           ;; aplicar as variáveis seguintes, e a
+                           ;; gambi/org-document-files, que dá o rótulo de
+                           ;; cada seção, não chegaria ao buffer. O preço: no
+                           ;; C-c C-e de uma árvore assim, o Org ignora o
+                           ;; :trecho e puxa o arquivo inteiro, sem aviso. O
+                           ;; bin/exportar-org.sh o carrega por conta própria.
                            (eval . (load (expand-file-name
                                           "bin/listagens-org.el"
                                           (locate-dominating-file
                                            default-directory ".dir-locals.el"))
-                                         nil t))
+                                         t t))
                            ;; Só a chave: os campos do modelo saem no formato da
                            ;; APA ("Myers, Brad ({1994})"), e a referência curta
                            ;; se completa à mão.
