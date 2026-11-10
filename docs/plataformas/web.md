@@ -523,7 +523,7 @@ web.dev e a especificação.
 **Conclusão.** Não há convenção única, mas há um padrão. O esqueleto
 fixo do elemento se escreve em HTML: um `<template>` clonado (Firefox,
 Thunderbird, Chromium), um texto atribuído a `innerHTML` (barras de
-ferramentas do Trix e do Lexxy) ou o HTML que o servidor já mandou, que o
+ferramentas do Trix e do Lexxy) ou o HTML que o servidor já enviou, que o
 elemento só aprimora (GitHub, Gitea, Turbo, Jellyfin). As partes
 repetidas montadas no cliente saem de `createElement` por item (Firefox,
 Thunderbird, Chromium, Trix, Lexxy, Forgejo), às vezes de um elemento
@@ -729,7 +729,7 @@ O que cada família escreve:
 
 - **Aprimoram o HTML da página** (elementos de aplicação, quase todos em
   *light DOM*): o `auto-complete-element` põe no `innerHTML` o HTML que o
-  servidor mandou
+  servidor enviou
   ([`autocomplete.ts#L205-L210`](https://github.com/github/auto-complete-element/blob/e00d834d187498e8b6ed4169f220dd988353ffc0/src/autocomplete.ts#L205-L210));
   o `markdown-toolbar-element` e o `file-attachment-element` não têm
   `createElement`, `innerHTML`, `cloneNode` nem `attachShadow` em `src/`
