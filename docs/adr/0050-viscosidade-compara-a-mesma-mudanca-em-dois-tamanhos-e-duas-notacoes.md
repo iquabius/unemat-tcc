@@ -1,6 +1,6 @@
 # 0050. A viscosidade compara a mesma mudança em dois tamanhos e duas notações
 
-2026-11-08. O leitor da viscosidade não sabe de onde vem a diferença
+2026-11-09. O leitor da viscosidade não sabe de onde vem a diferença
 entre as tecnologias. Pelo ADR 0029, a menor edição de cada mudança,
 no código em que ela se faz, mede a viscosidade, e a terceira rodada se
 mede igual. Desse jeito, a saída do `git diff` não separa o modelo de
@@ -26,10 +26,17 @@ A viscosidade compara a mesma mudança em dois tamanhos e duas
 notações. Em cada interface da terceira rodada, a mudança comparada é a
 última da segunda, por uma ordem nova:
 
-- na Busca, a espera de 300 ms, depois do *combobox*;
 - no Login, a quarentena depois de três falhas, depois do "lembrar meu
   nome";
-- no Placar ao Vivo, a frequência de 1, 5 ou 10 s, que já era a última.
+- no Placar ao Vivo, o filtro dos jogos de um time, pedido ao servidor
+  300 ms depois da última tecla, com o pedido anterior cancelado,
+  depois da frequência de 1, 5 ou 10 s.
+
+Com o filtro, a espera de 300 ms, que saiu do conjunto com a Busca com
+Sugestões (ADR 0002), se mede nas duas bases e em cada coluna da
+terceira rodada, e o passo do Web Component ao Effect, com a espera
+escrita como `yield*` (ADR 0029), volta a ter o caso. O número de
+mudanças comparadas continua um por interface.
 
 Na segunda rodada, essa mudança se faz também sobre o código da
 primeira, nas quatro tecnologias, e a viscosidade compara a mesma
@@ -79,7 +86,8 @@ A saída que conta é a menor que se achou no uso recomendado:
 Decisões do autor em 2026-11-06, a saída que conta, em 2026-11-07, as
 duas bases, a ordem nova e os dois rótulos, e em 2026-11-08, o passo a
 partir da versão anterior à mudança, o lugar no corte e a pasta por
-versão, e em 2026-11-09, o nome da mudança comparada.
+versão, e em 2026-11-09, o nome da mudança comparada e o filtro dos
+jogos no lugar da frequência como a do Placar ao Vivo.
 
 Em vez de: a menor edição de cada mudança, no código em que ela se faz,
 para as duas viscosidades, e a terceira rodada medida igual (ADR 0029,
@@ -89,14 +97,15 @@ notação a outra, e a ordem do efeito dominó se perde (falha o primeiro
 e o segundo critério).
 Em vez de: o passo a partir do código inteiro da segunda rodada, com a
 mudança tirada do código refatorado e feita de novo (decisão de
-2026-11-07); o passo leva todo o código da segunda rodada, mas pede 36
-commits, e quem tira a mudança escolhe a base da medida e pode deixá-la
-pronta para a nova, uma edição a mais, fora das regras do passo, que
-não se separa da conta (falha o terceiro).
+2026-11-07); o passo leva todo o código da segunda rodada, mas pedia 36
+commits na conta de 2026-11-08, com três interfaces na terceira rodada,
+e quem tira a mudança escolhe a base da medida e pode deixá-la pronta
+para a nova, uma edição a mais, fora das regras do passo, que não se
+separa da conta (falha o terceiro).
 Em vez de: uma mudança nova, feita igual em todas as bases (24 commits
-na segunda rodada e 30 na terceira); a ordem das 13 mudanças ficaria
-como estava, mas pede especificação, teste e capturas novos (falha o
-quarto).
+na segunda rodada e 30 na terceira, na mesma conta de 2026-11-08); a
+ordem das mudanças ficaria como estava, mas pede especificação, teste
+e capturas novos (falha o quarto).
 Em vez de: a mudança imaginada, como em Kiss (2014, p. 47), que supõe
 o arrastar e o salvar como requisitos novos e descreve a edição nas
 duas soluções sem fazê-la; não pede código, mas o juízo do avaliador
@@ -117,17 +126,17 @@ Em vez de: a saída na forma que a documentação descreve, sem buscar a
 menor; fica mais perto do código real, mas, onde a documentação admite
 duas formas, o número depende de quem escreveu (falha o terceiro).
 
-Custo: 12 versões a mais na segunda rodada (três interfaces e quatro
-tecnologias) e 18 na terceira (uma em cada uma das seis colunas novas
-das três interfaces), com 42 saídas do `git diff` lidas só na
+Custo: 8 versões a mais na segunda rodada (duas interfaces e quatro
+tecnologias) e 12 na terceira (uma em cada uma das seis colunas novas
+das duas interfaces), com 28 saídas do `git diff` lidas só na
 viscosidade e um registro da ordem para cada uma; uma pasta por versão
-dá 128 pastas, contra 46 com uma por implementação (as 28 da primeira
-rodada e as 18 colunas novas da terceira), e o teste de cada versão é
+dá 100 pastas, contra 32 com uma por implementação (as 20 da primeira
+rodada e as 12 colunas novas da terceira), e o teste de cada versão é
 código novo, que a proposta do agente faz escolher os cenários pela
 lista das mudanças que a pasta traz; se as pastas não bastarem,
 o código vai a um repositório git à parte, como artefato da pesquisa;
 o Contador, a Reserva
-de Passagem, a Planilha e o Desenhador de Círculos ficam sem rótulo de
+de Passagem e a Planilha ficam sem rótulo de
 viscosidade da primeira à segunda rodada; a ordem registrada é a de
 quem implementou, um caminho entre outros, e a relação entre os
 objetivos indica a ordem sem dar a ótima (Roast e Siddiqi 1996, p. 5);
