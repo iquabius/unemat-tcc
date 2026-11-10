@@ -3,7 +3,7 @@
 Cada interface do /benchmark/ de notação tem uma pasta, e cada
 tecnologia uma subpasta, num de três grupos: =nucleo/=, com as
 implementações do núcleo (o Web Component, o Lit, o React e o Solid, e
-as seis da terceira rodada na Busca, no Login e no Placar ao Vivo), as
+as seis da terceira rodada no Login e no Placar ao Vivo), as
 que a análise lê; =entorno/=, o entorno do núcleo (o Cycle.js); e
 =fora/=, o Web Component com /signals/, que saiu da análise com o código
 mantido: =interfaces-graficas/<interface>/<grupo>/<tecnologia>/=. Os
@@ -18,7 +18,9 @@ implementações, fica congelado em
 saiu da análise (a Lista filtrável, o Carrinho, o jQuery, o Angular, o
 JavaFX, o Qt, o Android, o desktop, o Lit do conjunto antigo, o Quadro
 de tarefas e o conversor de moedas) saiu também do repositório em
-2026-10-25, e o =git log= o recupera.
+2026-10-25. A Busca com Sugestões e o Desenhador de Círculos saíram do
+conjunto em 2026-11-09 e do repositório em 2026-11-10. O =git log=
+recupera tudo.
 
 * Pré-requisito: Node.js
 
@@ -54,8 +56,8 @@ de tarefas e o conversor de moedas) saiu também do repositório em
   | =nucleo/solid=               | Solid (/signals/)                                        |
   | =fora/web-component-signals= | o Web Component, com os /signals/ do =solid-js=, sem JSX |
 
-  A terceira rodada e o entorno do núcleo acrescentam, na
-  Busca, no Login e no Placar ao Vivo, uma subpasta por implementação,
+  A terceira rodada e o entorno do núcleo acrescentam, no Login e no
+  Placar ao Vivo, uma subpasta por implementação,
   com a forma dita no [[file:AGENTS.md][interfaces-graficas/AGENTS.md]].
 
 * Capturas de tela
