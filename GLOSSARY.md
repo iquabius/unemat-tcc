@@ -90,11 +90,12 @@ _Avoid_: montagem (a montagem diz quais elementos há); leiaute;
 disposição como termo à parte
 
 **Interface**:
-Uma das sete interfaces gráficas especificadas que todas as implementações
-seguem: Contador, Reserva de Passagem, Busca com Sugestões, Login com
-Quarentena, Placar ao Vivo, Planilha e Desenhador de Círculos (ADR 0002; o
-conversor de moedas saiu da análise em 2026-10-22). Onde "a interface" puder ser qualquer interface gráfica, leva
-o nome ("a interface da Reserva de Passagem") ou o número ("as sete
+Uma das cinco interfaces gráficas especificadas que todas as implementações
+seguem: Contador, Reserva de Passagem, Login com Quarentena, Placar ao
+Vivo e Planilha (ADR 0002; o conversor de moedas saiu da análise em
+2026-10-22, e a Busca com Sugestões e o Desenhador de Círculos, em
+2026-11-09). Onde "a interface" puder ser qualquer interface gráfica, leva
+o nome ("a interface da Reserva de Passagem") ou o número ("as cinco
 interfaces"); o domínio fica no plural ou com "gráfica" ("programar
 interfaces gráficas") (decisão do autor em 2026-10-14). O nome leva
 maiúscula em cada palavra, menos no artigo e na preposição (decisão do
@@ -125,7 +126,7 @@ Planilha (até 2026-10-19: o orçamento do mês é o tema dela, e não o
 nome)
 
 ***Benchmark* de notação**:
-O conjunto das sete interfaces, implementadas em cada tecnologia e
+O conjunto das cinco interfaces, implementadas em cada tecnologia e
 avaliadas pelas DCs: o *notational benchmark* de Kiss (2014, p. 114), na
 definição de *benchmark* de Sim, Easterbrook e Holt (2003, p. 76), em que
 as interfaces são a amostra de tarefas (*task sample*) e a avaliação é a
@@ -216,11 +217,11 @@ Uma das três etapas da avaliação, cada uma mais estreita que a anterior,
 chamadas pelo ordinal: a primeira, a segunda e a terceira rodada. A
 primeira responde à pergunta de pesquisa, a P1; a segunda, à P1.1; a
 terceira, à P1.2 (ADR 0014). Os rótulos ficam para as perguntas, e o
-ordinal, para as rodadas, em todo lugar. A primeira constrói as sete
+ordinal, para as rodadas, em todo lugar. A primeira constrói as cinco
 interfaces no núcleo e compara a propagação; a segunda muda o
 comportamento, com funcionalidades e requisitos de combinação de eventos
-acrescentados a cada interface; a terceira refatora a Busca, o Login e
-o Placar ao Vivo na versão anterior à mudança comparada, a última da
+acrescentados a cada interface; a terceira refatora o Login e o Placar
+ao Vivo na versão anterior à mudança comparada, a última da
 segunda, um modo por passo, até o declarativo nos dois eixos, e cada
 coluna nova faz a mudança comparada na notação dela (ADRs 0029 e 0050).
 _Avoid_: vertente (até 2026-10-30, a refatoração da terceira rodada para
@@ -360,7 +361,7 @@ tela); requisito não funcional para a acessibilidade
 **Requisito de combinação de eventos**:
 O que a segunda rodada acrescenta a uma interface e deixa as cenas
 iguais, mudando como se combinam eventos de várias fontes, como a espera de
-300 ms da Busca.
+300 ms do filtro dos jogos no Placar ao Vivo.
 _Avoid_: requisito de orquestração (o nome até 2026-10-30: a orquestração
 é o modo de escrever, e o requisito é o que a interface pede); requisito
 não funcional (a mudança é de comportamento)
@@ -469,9 +470,9 @@ o Compose se apresenta assim.
 _Avoid_: *toolkit* como sinônimo de biblioteca; kit de ferramentas
 
 **Implementação**:
-Uma interface numa tecnologia: na primeira e na segunda rodada, as sete
-interfaces em cada tecnologia do núcleo; na terceira, a Busca, o Login e
-o Placar ao Vivo refatorados para outra célula do modelo de programação
+Uma interface numa tecnologia: na primeira e na segunda rodada, as cinco
+interfaces em cada tecnologia do núcleo; na terceira, o Login e o Placar
+ao Vivo refatorados para outra célula do modelo de programação
 (ADRs 0013 e 0029).
 _Avoid_: versão (é o nó do grafo, com um conjunto de mudanças), exemplo;
 solução (pede "problema" para a interface)
@@ -479,10 +480,10 @@ solução (pede "problema" para a interface)
 **Versão**:
 Uma interface numa coluna, com um conjunto das mudanças da segunda
 rodada: um nó do grafo das versões da interface, nomeado pela coluna e
-por esse conjunto, como "o React em {combobox, espera}" (decisões do
+por esse conjunto, como "o React em {reconexão, bolão}" (decisões do
 autor em 2026-11-08). Cada versão é uma pasta, com o teste dela, e cada
 comparação sai do `git diff --no-index` entre duas versões (ADR 0050).
-_Avoid_: número de versão (v1.0, v2.1: a versão em {espera}, feita
+_Avoid_: número de versão (v1.0, v2.1: a versão em {filtro}, feita
 sobre o código da primeira rodada, fica fora da linha, e o corte
 desloca os números); implementação para cada nó (a implementação é a
 interface numa tecnologia ou numa coluna nova, e as versões são os nós
@@ -518,8 +519,8 @@ nos esboços de 2026-10-29 e 2026-10-30)
 
 **Entorno**:
 A tecnologia fora do núcleo, o Cycle.js, num passo a partir de uma
-implementação dele, o React com derivados no RxJS, na Busca, no Login e
-no Placar ao Vivo, com as implementações lidas depois da análise para
+implementação dele, o React com derivados no RxJS, no Login e no
+Placar ao Vivo, com as implementações lidas depois da análise para
 mostrar a reescrita da interface inteira numa tecnologia de fluxos (ADR
 0042). O código dela são as implementações do entorno. Na primeira
 menção de cada seção, "o entorno do núcleo"; depois, "o entorno".
@@ -586,8 +587,8 @@ requisito de combinação de eventos da segunda rodada; a mudança dentro de
 uma rodada, que edita a especificação direto; a mudança no OpenSpec
 (*change*), que se propõe e se arquiva, a entre rodadas e a especificação
 de uma interface nova (ADR 0030); a refatoração, em que o comportamento
-fica igual; e a mudança comparada, a última da segunda rodada na Busca,
-no Login e no Placar ao Vivo (a espera, a quarentena e a frequência),
+fica igual; e a mudança comparada, a última da segunda rodada no Login
+e no Placar ao Vivo (a quarentena e o filtro dos jogos),
 feita também sobre o código da primeira rodada e em cada coluna nova da
 terceira, em que a viscosidade se lê (ADR 0050; o nome, decisão do autor
 em 2026-11-09). É o termo da engenharia de software em português para
