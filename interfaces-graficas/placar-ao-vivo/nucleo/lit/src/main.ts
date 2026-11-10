@@ -17,19 +17,19 @@ import { hospedar } from "../../../../pagina";
 import "../../../estilo.css";
 
 class PainelDePlacares extends LitElement {
-  // Estado da tela: alterá-lo agenda o render() de novo. A conexão aberta
-  // (nenhuma em pausa), que o Web Component guarda como estado da
-  // coordenação, entra aqui porque a tela mostra se ela está aberta, no
-  // botão e na situação; os dois últimos lotes, que dão o placar e os gols
-  // novos; a hora em que o último chegou e a do último tique do relógio.
-  @state() private conexao?: EventSource;
-  @state() private anterior?: Lote;
-  @state() private ultimo?: Lote;
+  // Estado da tela: alterá-lo agenda o render() de novo. A pausa; os dois
+  // últimos lotes, que mudam juntos: o atual dá o placar, o anterior, os
+  // gols novos; a hora em que o último chegou e a do último tique do
+  // relógio. É a estrutura do React (contrato.md): a tela mostra a pausa,
+  // e não a conexão.
+  @state() private pausado = false;
+  @state() private lotes: { anterior?: Lote; atual?: Lote } = {};
   @state() private chegada?: number;
   @state() private agora = Date.now();
 
-  // Estado da coordenação: o relógio, que vive com o painel, e não com a
-  // conexão.
+  // Estado da coordenação: a conexão aberta, nenhuma em pausa, e o
+  // relógio, que vive com o painel, e não com a conexão.
+  private conexao?: EventSource;
   private pararRelogio?: () => void;
 
   // Sem shadow DOM, como o Web Component, para o estilo.css valer.
@@ -39,7 +39,7 @@ class PainelDePlacares extends LitElement {
 
   override connectedCallback() {
     super.connectedCallback();
-    this.conectar();
+    if (!this.pausado) this.conectar();
     this.pararRelogio = iniciarRelogio(() => (this.agora = Date.now()));
   }
 
@@ -58,28 +58,26 @@ class PainelDePlacares extends LitElement {
     );
   }
 
+  // O tratador abre e fecha a conexão, como no Web Component.
   private alternarPausa() {
-    if (this.conexao) {
-      this.conexao.close();
-      this.conexao = undefined;
-    } else {
+    if (this.pausado) {
       this.conectar();
+    } else {
+      this.conexao?.close();
+      this.conexao = undefined;
     }
+    this.pausado = !this.pausado;
   }
 
-  // A hora de agora muda a cada lote e a cada tique: o mesmo texto da
-  // atualização muda pelos dois.
   private receber(lote: Lote) {
-    this.anterior = this.ultimo;
-    this.ultimo = lote;
+    this.lotes = { anterior: this.lotes.atual, atual: lote };
     this.chegada = Date.now();
-    this.agora = this.chegada;
   }
 
   override render() {
-    const situacao = !this.conexao
+    const situacao = this.pausado
       ? MENSAGENS.pausado
-      : this.ultimo
+      : this.lotes.atual
         ? ""
         : MENSAGENS.aguardando;
 
@@ -101,13 +99,15 @@ class PainelDePlacares extends LitElement {
           </thead>
           <tbody>
             ${JOGOS.map((jogo) => {
-              const placar = this.ultimo?.[jogo.codigo];
+              const placar = this.lotes.atual?.[jogo.codigo];
               return html`
                 <tr class=${noPalpite(jogo, placar) ? "alerta" : nothing}>
                   <td>${jogo.codigo}</td>
                   <td>${formatarPlacar(placar)}</td>
                   <td>${formatarTempo(placar)}</td>
-                  <td>${golsNovos(this.anterior?.[jogo.codigo], placar)}</td>
+                  <td>
+                    ${golsNovos(this.lotes.anterior?.[jogo.codigo], placar)}
+                  </td>
                   <td>${formatarPlacar(jogo.palpite)}</td>
                 </tr>
               `;
@@ -115,7 +115,7 @@ class PainelDePlacares extends LitElement {
           </tbody>
         </table>
         <button type="button" class="pausa" @click=${this.alternarPausa}>
-          ${this.conexao ? "Pausar" : "Retomar"}
+          ${this.pausado ? "Retomar" : "Pausar"}
         </button>
       </section>
     `;

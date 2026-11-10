@@ -110,6 +110,34 @@ das verificações são os dos cenários da especificação viva; o de
 `autorais/` não é conferido. Rode-o antes de cada
 commit que mexa numa especificação ou num teste de conformidade.
 
+### Contrato de responsabilidades
+
+O contrato de cada interface (ADR 0048) fica em
+`interfaces-graficas/openspec/specs/<interface>/contrato.md`, ao lado do
+`spec.md`. O OpenSpec não o lê: o `openspec validate` e o `archive` o
+deixam como está (conferido em 2026-11-09, com o arquivamento de um
+delta numa cópia), e por isso ele não entra no `spec.md`, onde uma seção
+a mais dependeria de o `archive` a manter. A forma segue a do `spec.md`
+onde as duas se parecem:
+
+- o título é o da especificação, seguido de ": contrato de
+  responsabilidades", e o parágrafo de abertura, no papel do
+  `## Purpose`, diz o que o arquivo fixa;
+- uma seção por pergunta do ADR, nesta ordem e com estes cabeçalhos:
+  `## Estado`, `## Derivado`, `## Eventos`, `## Tela` e `## Componentes`,
+  e, quando há, `## Declarado`, com a diferença que a regra deixa entre
+  as tecnologias e que o texto do TCC declara;
+- cada seção abre com a regra comum, um parágrafo com "deve", como o
+  requisito, e segue, onde a forma muda, numa lista com a tecnologia em
+  negrito, como as palavras dos cenários: `- **Lit**: ...`; a seção
+  Declarado, que não tem forma comum, é só a lista;
+- a fonte da forma comum vai entre parênteses, como no ADR: a página da
+  documentação (react.dev, *Choosing the State Structure*) ou o ADR.
+
+A mudança de uma especificação que muda o contrato edita o
+`contrato.md` no commit do teste de conformidade, sem delta, e o código
+de cada tecnologia o segue no commit dela.
+
 ### Interface nova
 
 A interface nova entra como *delta spec*,
@@ -122,7 +150,8 @@ para a especificação ser revisada antes do código:
    põe a interface em `### New Capabilities`.
 2. Commit da proposta, que o autor revisa.
 3. Um commit com o `dominio.ts`, o teste de conformidade da web (um
-   `conferir` por cenário), o `README.org` da interface e o arquivamento,
+   `conferir` por cenário), o `README.org` e o `contrato.md` da
+   interface e o arquivamento,
    que cria `interfaces-graficas/openspec/specs/<interface>/spec.md`;
    troque o título que o `archive` escreve (`# <interface> Specification`)
    pelo nome da interface.
@@ -218,9 +247,10 @@ A mudança não se porta para o código de `autorais/`, que é registro.
   componente abrange. A forma comum é a que a documentação de uma das
   tecnologias descreve, se a outra a escreve sem API a mais; se nenhuma
   documentação decide, vale a do passo anterior. O contrato de cada
-  interface ainda não está escrito, e o código segue a forma de antes
-  dele até a tcc-r08c; os itens do Lit e do Solid, abaixo, dizem o que
-  muda.
+  interface está no `contrato.md` da especificação (seção "Contrato de
+  responsabilidades", acima), e o código das quatro tecnologias o segue;
+  os itens do Lit e do Solid, abaixo, dizem onde o contrato os afasta do
+  passo anterior.
 - O valor fixo do domínio que imita um dado do mundo, como uma cotação
   ou uma taxa, vem de uma fonte real, de qualquer data, com a cópia em
   `acervo/` e a linha em `acervo/procedencia.tsv`, e não de um número
@@ -305,9 +335,9 @@ A mudança não se porta para o código de `autorais/`, que é registro.
     para o `estilo.css` comum valer;
   - o estado que a tela mostra é `@state()`, inclusive o que o Web
     Component guarda como estado da coordenação, como os segundos do
-    Login, com o porquê num comentário (a conexão do Placar, que o Lit
-    guarda como estado e o React como `pausado`, se decide pelo contrato
-    na tcc-r08c); o
+    Login, com o porquê num comentário; a conexão do Placar, não: a tela
+    mostra a pausa, que o Lit guarda em `pausado`, como o React, e o
+    tratador abre e fecha a conexão, como no Web Component; o
     tratador o altera e o `render()` descreve a tela num *template* do
     `html` do Lit, com o mesmo HTML e as mesmas classes do esqueleto do
     Web Component, menos os atributos que ele só usa para achar o nó,
@@ -358,10 +388,11 @@ A mudança não se porta para o código de `autorais/`, que é registro.
   *signals*, e a orquestração dele é a daquele passo, como o
   `createResource` da Busca, que o React não tem; a diferença de
   orquestração que o passo trouxer se declara (ADR 0013). O contrato
-  vale também aqui (ADR 0048): o `createResource` da Busca passa pela
-  regra e, se a documentação do Solid o recomendar, fica declarado; na
-  Planilha, o React passa ao `Map` e aos dependentes guardados, e o
-  Solid, que se lê a partir dele, passa pela mesma regra.
+  vale também aqui (ADR 0048): o `createResource` da Busca, que a
+  documentação do Solid recomenda para buscar dados, fica e se declara;
+  na Planilha, as fórmulas e os memos ficam em `Map`, como os mapas do
+  React, e os dependentes ficam com os memos, que o Solid mantém, e se
+  declaram (o `contrato.md` de cada interface).
 
 ## Terceira rodada e entorno do núcleo: uma pasta por implementação
 

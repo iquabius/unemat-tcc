@@ -1,4 +1,4 @@
-import { LitElement, html } from "lit";
+import { LitElement, html, nothing } from "lit";
 import { state } from "lit/decorators.js";
 import {
   DURACAO_DA_SESSAO,
@@ -12,15 +12,17 @@ import {
 import { hospedar } from "../../../../pagina";
 import "../../../estilo.css";
 
+type Situacao = keyof typeof MENSAGENS;
+
 class PainelDeLogin extends LitElement {
   // Estado da tela: alterá-lo agenda o render() de novo. O que se digitou,
-  // que habilita o Entrar; a situação; se há sessão; e os segundos dela,
+  // que habilita o Entrar; a situação, cuja chave "conectado" é a sessão
+  // aberta, na estrutura do React (contrato.md); e os segundos da sessão,
   // que o Web Component guarda como estado da coordenação e que entram
   // aqui porque a tela mostra o tempo de sessão.
   @state() private nome = "";
   @state() private senha = "";
-  @state() private situacao: string = MENSAGENS.desconectado;
-  @state() private emSessao = false;
+  @state() private situacao: Situacao = "desconectado";
   @state() private segundos = 0;
 
   // Estado da coordenação: a tentativa em andamento e o relógio da sessão.
@@ -41,36 +43,28 @@ class PainelDeLogin extends LitElement {
 
   private tentar() {
     this.controlador?.abort();
-    this.pararSessao();
+    this.pararRelogio?.();
     const controlador = new AbortController();
     this.controlador = controlador;
-    this.situacao = MENSAGENS.conectando;
+    this.situacao = "conectando";
     autenticar(this.nome, this.senha, controlador.signal).then((valida) => {
       if (valida) this.iniciarSessao();
-      else this.situacao = MENSAGENS.falha;
+      else this.situacao = "falha";
     }, ignorarCancelamento);
   }
 
   private iniciarSessao() {
     this.segundos = 0;
-    this.situacao = MENSAGENS.conectado;
-    this.emSessao = true;
+    this.situacao = "conectado";
     this.pararRelogio = iniciarRelogio(() => {
       this.segundos += 1;
       if (this.segundos >= DURACAO_DA_SESSAO) this.encerrarSessao();
     });
   }
 
-  // Sem mexer na situação: a tentativa nova escreve a dela, e a região
-  // anunciada não recebe "Desconectado." antes de "Conectando…".
-  private pararSessao() {
-    this.pararRelogio?.();
-    this.emSessao = false;
-  }
-
   private encerrarSessao() {
-    this.pararSessao();
-    this.situacao = MENSAGENS.desconectado;
+    this.pararRelogio?.();
+    this.situacao = "desconectado";
   }
 
   override render() {
@@ -103,18 +97,21 @@ class PainelDeLogin extends LitElement {
         >
           Entrar
         </button>
-        <p class="situacao" role="status">${this.situacao}</p>
-        <p class="relogio" ?hidden=${!this.emSessao}>
-          ${tempoDeSessao(this.segundos)}
-        </p>
-        <button
-          type="button"
-          class="sair"
-          ?hidden=${!this.emSessao}
-          @click=${this.encerrarSessao}
-        >
-          Sair
-        </button>
+        <p class="situacao" role="status">${MENSAGENS[this.situacao]}</p>
+        ${
+          this.situacao === "conectado"
+            ? html`
+                <p class="relogio">${tempoDeSessao(this.segundos)}</p>
+                <button
+                  type="button"
+                  class="sair"
+                  @click=${this.encerrarSessao}
+                >
+                  Sair
+                </button>
+              `
+            : nothing
+        }
       </section>
     `;
   }

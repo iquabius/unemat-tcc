@@ -1,4 +1,4 @@
-import { LitElement, html } from "lit";
+import { LitElement, html, nothing } from "lit";
 import { state } from "lit/decorators.js";
 import {
   MENSAGENS,
@@ -90,7 +90,7 @@ class ReservaDePassagem extends LitElement {
                 (this.ida = (evento.target as HTMLInputElement).value)}
             />
           </label>
-          <p class="erro" ?hidden=${!erroIda}>${erroIda}</p>
+          ${erroIda ? html`<p class="erro">${erroIda}</p>` : nothing}
 
           <label>
             Data de volta
@@ -104,7 +104,7 @@ class ReservaDePassagem extends LitElement {
                 (this.volta = (evento.target as HTMLInputElement).value)}
             />
           </label>
-          <p class="erro" ?hidden=${!erroNaVolta}>${erroNaVolta}</p>
+          ${erroNaVolta ? html`<p class="erro">${erroNaVolta}</p>` : nothing}
 
           <button type="submit" ?disabled=${temErro}>Reservar</button>
         </form>
