@@ -1,6 +1,6 @@
 ---
 name: avaliacao-pelas-dcs
-description: Planeja, pré-analisa e revisa a avaliação do TCC pelas 14 Dimensões Cognitivas (DCs), interface por interface e rodada por rodada (primeira, segunda e terceira) — o plano da rodada, o guia de leitura do código por DC, factual e sem conclusão, que o agente entrega antes de o autor ler, e a revisão da análise que o autor ditou (Wispr Flow), conferida contra os trechos e as armadilhas, com a origem de cada posição registrada. Use sempre que for avaliar, analisar, pré-analisar ou ler uma implementação ou uma mudança de interfaces-graficas/ pelas DCs, preparar a leitura de uma tecnologia que o autor conhece pouco (o Web Component), revisar uma posição por DC, preencher a tabela-síntese ou dizer se a diferença entre os modelos de programação ficou mantida, ampliada, reduzida, anulada, invertida ou surgida — mesmo que o pedido não diga "DC", como "vamos ler a Reserva de Passagem no Web Component", "o que olhar na viscosidade da segunda rodada" ou "confere minha análise da Busca". Não use para escrever ou revisar a frase do texto (revisao-de-texto) nem para implementar uma das interfaces.
+description: Planeja, pré-analisa e revisa a avaliação do TCC pelas 14 Dimensões Cognitivas (DCs), interface por interface e rodada por rodada (primeira, segunda e terceira) — o plano da rodada, o guia de leitura do código por DC, factual e sem conclusão, que o agente entrega antes de o autor ler, e a revisão da análise que o autor ditou (Wispr Flow), conferida contra os trechos e as armadilhas, com a origem de cada posição registrada. Use sempre que for avaliar, analisar, pré-analisar ou ler uma implementação ou uma mudança de interfaces-graficas/ pelas DCs, preparar a leitura de uma tecnologia que o autor conhece pouco (o Web Component), revisar uma posição por DC, preencher a tabela-síntese ou dizer se a diferença entre os modelos de programação ficou mantida, ampliada, reduzida, anulada, invertida ou surgida — mesmo que o pedido não diga "DC", como "vamos ler a Reserva de Passagem no Web Component", "o que olhar na viscosidade da segunda rodada" ou "confere minha análise do Login". Não use para escrever ou revisar a frase do texto (revisao-de-texto) nem para implementar uma das interfaces.
 ---
 
 # Avaliação pelas DCs: plano, guia de leitura e revisão
@@ -59,9 +59,9 @@ Referências desta skill:
    resto fica marcado "a conferir". Não explique uma API de memória ao
    autor.
 5. **Registro versionado em `docs/avaliacao/<rodada>-<interface>/`**
-   (`primeira-rodada-reserva-de-passagem`, `segunda-rodada-busca`; as
-   rodadas pelo ordinal, como no `GLOSSARY.md`): `plano.md`, `guia.md`,
-   `revisao.md` (decisão do autor de 2026-10-13). Cada um entra num commit
+   (`primeira-rodada-reserva-de-passagem`,
+   `segunda-rodada-login-com-quarentena`; as rodadas pelo ordinal, como
+   no `GLOSSARY.md`): `plano.md`, `guia.md`, `revisao.md` (decisão do autor de 2026-10-13). Cada um entra num commit
    próprio no ramo principal, no checkout principal, assim que é entregue: o
    guia antes do ditado do autor, a revisão depois, para que o histórico
    mostre o que o agente entregou antes da leitura do autor. São notas de
@@ -92,7 +92,7 @@ Entrada: a interface e a rodada. Saída: `plano.md` (modelo em
 2. **Implementações.** As do núcleo (ADR 0013), em
    `interfaces-graficas/<interface>/nucleo/`: na primeira e na
    segunda rodada, o Web Component, o Lit, o React e o Solid, em todas as
-   interfaces; na terceira, na Busca, no Login e no Placar ao Vivo, as
+   interfaces; na terceira, no Login e no Placar ao Vivo, as
    seis implementações novas dos seis passos, o Web Component com Effect,
    o React com `useReducer`, o React com RxJS, o Solid com mensagem, o
    Solid com RxJS e o React com derivados no RxJS (ADR 0029). O entorno
@@ -120,11 +120,11 @@ Entrada: a interface e a rodada. Saída: `plano.md` (modelo em
      saída de cada mudança, uma versão por mudança, na ordem da lista do
      ADR 0029, feita primeiro no Web Component e no React, depois no
      Solid e por último no Lit; na terceira, a de cada passo, da pasta de
-     que ele parte à dele, que refatora o código da segunda rodada da
-     Busca, do Login e do Placar ao Vivo, na versão anterior à última
+     que ele parte à dele, que refatora o código da segunda rodada do
+     Login e do Placar ao Vivo, na versão anterior à última
      mudança, sem mudar o comportamento (ADR 0029).
    - Viscosidade, na segunda e na terceira rodada: a mudança comparada,
-     a última da Busca, do Login e do Placar ao Vivo, se compara em dois
+     a última do Login e a do Placar ao Vivo, se compara em dois
      tamanhos, a
      feita sobre o código da primeira rodada contra a feita sobre o da
      segunda, e em duas notações, a feita na coluna nova de cada passo
@@ -337,7 +337,7 @@ cada DC do texto ditado:
    segunda tabela, cada uma com a interface; "sem diferença" numa
    interface não conta como sentido oposto. A exigência que só uma
    interface traz leva "uma interface"; nas colunas da terceira rodada,
-   a que a Busca, o Login e o Placar ao Vivo não trazem, "fora da
+   a que o Login e o Placar ao Vivo não trazem, "fora da
    rodada" (`texto/comparacao.org`, a tabela-síntese e a segunda tabela).
 6. **Termos**: palavras que o `GLOSSARY.md` manda evitar ("paradigma"
    para o que se compara, "expressividade" sozinha, "reativo" no nome de

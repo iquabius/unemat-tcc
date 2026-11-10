@@ -13,8 +13,8 @@ dela (o `dominio.ts`, o `estilo.css`, o `cenas.mts`, as capturas, o
 teste de conformidade e o `README.org`) e uma subpasta por tecnologia em
 três grupos (ADR 0025): `nucleo/`, com as implementações do
 núcleo, as que a análise lê (ADR 0013), o Web Component, o Lit, o React
-e o Solid nas sete interfaces e as seis da terceira rodada na Busca, no
-Login e no Placar ao Vivo (ADR 0029); `entorno/`, a do entorno do
+e o Solid nas cinco interfaces e as seis da terceira rodada no Login e
+no Placar ao Vivo (ADR 0029); `entorno/`, a do entorno do
 núcleo, o Cycle.js (ADR 0042); e `fora/`, o Web Component com
 *signals*, que saiu da análise e do entorno com o código mantido no
 repositório (ADR 0042; a pasta, decisão do autor em 2026-10-31). Os
@@ -72,7 +72,7 @@ A especificação de cada interface é
 `interfaces-graficas/openspec/specs/<interface>/spec.md`, no esquema
 *spec-driven* do OpenSpec 1.14.1, fixado em `package.json` (ADR 0030).
 `<interface>` é o nome da pasta da interface em `interfaces-graficas/`
-(`reserva-de-passagem`, `busca-com-sugestoes`), a "capacidade" do OpenSpec. O
+(`reserva-de-passagem`, `login-com-quarentena`), a "capacidade" do OpenSpec. O
 `README.org` da interface fica com a apresentação (a origem, onde está o
 domínio, como rodar os testes) e aponta para o `spec.md`, sem repetir regra
 nem mensagem. O fluxo de agente do OpenSpec fica de fora: nada de
@@ -305,7 +305,8 @@ A mudança não se porta para o código de `autorais/`, que é registro.
   atributos e `hidden` nos nós já montados, e a coleção que muda se
   esvazia e se remonta (`replaceChildren`); quando uma regra de
   `display` do `estilo.css` venceria o `hidden`, o mesmo arquivo traz
-  `[hidden] { display: none !important; }`, como na Busca. Nenhum dado
+  `[hidden] { display: none !important; }`, como o da Busca, que saiu em
+  2026-11-09 (ADR 0002). Nenhum dado
   entra no `innerHTML`: o texto vai por `textContent`, e o tratador de
   um item, por `addEventListener` no elemento criado, e não por
   delegação com `data-*`. É a forma mais comum em programas reais sem
@@ -324,7 +325,7 @@ A mudança não se porta para o código de `autorais/`, que é registro.
 - No Lit (`<interface>/nucleo/lit/`), a implementação é a do Web
   Component da interface em tudo que não é a ligação do estado com a tela
   e a cópia do dado (decisões do autor em 2026-10-25, tcc-cp6c e
-  tcc-f50c) e, na Busca, no Login e no Placar ao Vivo, a estrutura do
+  tcc-f50c) e, no Login e no Placar ao Vivo, a estrutura do
   estado, que é a do React, como a documentação dele recomenda (ADR
   0048): a mesma classe, registrada
   com `customElements.define`, a mesma orquestração e o mesmo gancho de
@@ -348,15 +349,17 @@ A mudança não se porta para o código de `autorais/`, que é registro.
   - as partes repetidas saem de um `map` no *template*, no lugar do laço
     de `createElement`, porque é isso que a re-renderização muda na
     montagem; o `repeat` do Lit, que guarda cada item pela chave, só
-    onde os itens se reordenam, o que nenhuma das sete faz;
+    onde os itens se reordenam, o que nenhuma das cinco faz na primeira
+    rodada;
   - o campo de texto leva o estado pelo `.value` quando o programa troca
-    o texto dele depois de o usuário o editar, como a escolha da Busca e
-    o Esc da Planilha, porque, depois da edição, o atributo `value` já
-    não muda o texto mostrado; a Reserva, que só escreve a data de hoje
-    ao abrir, usa o mesmo `.value`. O Lit só escreve no campo o valor
-    que mudou desde o último `render()`, e por isso o tratador do
-    `@input` copia cada tecla para o estado; o campo que só se lê, como
-    o nome e a senha do Login, só copia, sem `.value`;
+    o texto dele depois de o usuário o editar, como o Esc da Planilha e,
+    até 2026-11-09, a escolha da Busca, porque, depois da edição, o
+    atributo `value` já não muda o texto mostrado; a Reserva, que só
+    escreve a data de hoje ao abrir, usa o mesmo `.value`. O Lit só
+    escreve no campo o valor que mudou desde o último `render()`, e por
+    isso o tratador do `@input` copia cada tecla para o estado; o campo
+    que só se lê, como o nome e a senha do Login, só copia, sem
+    `.value`;
   - a orquestração (a requisição, o relógio, a conexão, o ouvinte) se
     escreve como no Web Component, no tratador, no `connectedCallback`
     e no `disconnectedCallback`, que chamam o `super`, e não como no
@@ -364,14 +367,14 @@ A mudança não se porta para o código de `autorais/`, que é registro.
   - o elemento que um tratador chama (o `showModal()` de um diálogo) vem
     de `@query`, e o que o *template* não monta, como o desenho no
     canvas, se faz no `updated()`;
-  - o que o Web Component altera no lugar, como a lista do Desenhador
-    de Círculos e os mapas da Planilha, se troca por uma cópia, como no
-    React, porque o Lit compara o `@state()` por referência e a
-    documentação dele recomenda os dados imutáveis: o passo do Web
-    Component ao Lit muda a propagação com o dado copiado, e o texto o
-    declara (ADR 0013; decisão do autor em 2026-10-25, tcc-f50c). As
-    arestas da Planilha, que a tela não mostra, não são `@state()` e se
-    alteram no lugar, como no Web Component.
+  - o que o Web Component altera no lugar, como os mapas da Planilha e,
+    até 2026-11-09, a lista do Desenhador de Círculos, se troca por uma
+    cópia, como no React, porque o Lit compara o `@state()` por
+    referência e a documentação dele recomenda os dados imutáveis: o
+    passo do Web Component ao Lit muda a propagação com o dado copiado,
+    e o texto o declara (ADR 0013; decisão do autor em 2026-10-25,
+    tcc-f50c). As arestas da Planilha, que a tela não mostra, não são
+    `@state()` e se alteram no lugar, como no Web Component.
 
   Os decoradores são os do TypeScript (`experimentalDecorators` e
   `useDefineForClassFields: false` no `tsconfig.json` da
@@ -385,19 +388,20 @@ A mudança não se porta para o código de `autorais/`, que é registro.
   derivado num `createMemo` ou numa função, a leitura do estado por
   chamada, as partes repetidas em `<For>`. O código veio da cadeia de
   pares (até 2026-10-30), em que o Solid partia do Web Component com
-  *signals*, e a orquestração dele é a daquele passo, como o
-  `createResource` da Busca, que o React não tem; a diferença de
-  orquestração que o passo trouxer se declara (ADR 0013). O contrato
-  vale também aqui (ADR 0048): o `createResource` da Busca, que a
-  documentação do Solid recomenda para buscar dados, fica e se declara;
-  na Planilha, as fórmulas e os memos ficam em `Map`, como os mapas do
-  React, e os dependentes ficam com os memos, que o Solid mantém, e se
-  declaram (o `contrato.md` de cada interface).
+  *signals*, e a orquestração dele é a daquele passo, como era o
+  `createResource` da Busca, que o React não tem, até ela sair em
+  2026-11-09; a diferença de orquestração que o passo trouxer se declara
+  (ADR 0013). O contrato vale também aqui (ADR 0048): o
+  `createResource`, que a documentação do Solid recomenda para buscar
+  dados, fica onde houver e se declara; na Planilha, as fórmulas e os
+  memos ficam em `Map`, como os mapas do React, e os dependentes ficam
+  com os memos, que o Solid mantém, e se declaram (o `contrato.md` de
+  cada interface).
 
 ## Terceira rodada e entorno do núcleo: uma pasta por implementação
 
-A terceira rodada refatora o código da segunda da Busca, do Login e do
-Placar ao Vivo, um modo de um eixo por passo, sem mudar o
+A terceira rodada refatora o código da segunda do Login e do Placar ao
+Vivo, um modo de um eixo por passo, sem mudar o
 comportamento: cada passo chega a uma implementação nova, numa subpasta
 própria ao lado da de que parte, porque as leituras entre as pastas
 comparam o React, o Solid e os dois com RxJS lado a lado (ADRs 0013 e
@@ -463,8 +467,8 @@ Component com *signals*, de `fora/`, para na primeira rodada (ADR
 troca as frases que dizem que os comandos percorrem os três grupos ou
 o `fora/` (a primeira e a última seção daqui, o `README.org` e o ADR
 0025); o código dele fica no estado da primeira rodada, que o teste do
-commit anterior ao *delta* confere. Na Busca, no Login e no Placar ao
-Vivo, o `cycle/` parte do React com
+commit anterior ao *delta* confere. No Login e no Placar ao Vivo, o
+`cycle/` parte do React com
 derivados no RxJS, com o Cycle.js (`@cycle/run` 5.7.0, `@cycle/dom`
 23.1.0, `xstream` 11.14.0): o passo muda de uma vez a biblioteca de
 fluxos, o modelo de componente, os efeitos, que vão a *drivers*, e a
@@ -512,12 +516,12 @@ O `bin/testes-da-revisao.py` o roda nas interfaces que o ramo muda.
 - **Escoar.** O React faz a tela e roda os efeitos em mensagens de
   `MessageChannel`, fora do relógio falso: entre um disparo e outro, e
   depois de cada clique ou digitação, o teste espera quatro voltas do
-  `MessageChannel`; os da Busca e da Reserva esperam em tempo real, por
-  `setTimeout`. Com o React 19.3, o teste falha com duas e passa com
-  três (medido em 2026-10-12). Se uma versão nova do React falhar só em
-  verificações logo depois de um efeito, meça de novo.
-- **Região de status.** A mensagem de status ("Buscando…", a falha, a
-  confirmação da reserva) fica num mesmo elemento com `role="status"`,
+  `MessageChannel`; o da Reserva espera em tempo real, por `setTimeout`,
+  como o da Busca até 2026-11-09. Com o React 19.3, o teste falha com
+  duas e passa com três (medido em 2026-10-12). Se uma versão nova do
+  React falhar só em verificações logo depois de um efeito, meça de novo.
+- **Região de status.** A mensagem de status (a falha, a confirmação da
+  reserva) fica num mesmo elemento com `role="status"`,
   presente desde a abertura, vazio ou escondido com `hidden` enquanto
   não há mensagem, que só muda de texto: o leitor de tela anuncia o texto que
   muda numa região que já existe, e não uma região que nasce já com o

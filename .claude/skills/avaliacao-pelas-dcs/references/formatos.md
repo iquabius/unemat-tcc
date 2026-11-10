@@ -1,7 +1,7 @@
 # Modelos do plano, do guia e da revisão
 
 Os três arquivos ficam em `docs/avaliacao/<rodada>-<interface>/`
-(`primeira-rodada-reserva-de-passagem`, `segunda-rodada-busca`,
+(`primeira-rodada-reserva-de-passagem`, `segunda-rodada-login-com-quarentena`,
 `terceira-rodada-placar-ao-vivo`), versionados, cada um no seu commit
 (SKILL.md, regra 5; a interface fora da análise fica em `tmp/`, regra
 6). Como toda nota de `docs/`, cada um diz o tipo na primeira linha

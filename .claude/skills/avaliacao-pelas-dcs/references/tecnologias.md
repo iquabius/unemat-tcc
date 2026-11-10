@@ -23,7 +23,7 @@ não entram como sinal de nenhuma DC.
 
 O núcleo do ADR 0013 são o Web Component, o Lit, o React e o Solid, na
 primeira e na segunda rodada, e, na terceira, as seis implementações
-que os seis passos da Busca, do Login e do Placar ao Vivo trazem a
+que os seis passos do Login e do Placar ao Vivo trazem a
 partir deles (ADR 0029), em `nucleo/`. O entorno do núcleo, o
 Cycle.js (ADR 0042), em `entorno/`, se lê depois da análise. O título
 de cada seção diz a célula, a orquestração × a propagação (ADR 0021), menos o do
@@ -55,10 +55,11 @@ nome da pasta estão no `interfaces-graficas/AGENTS.md`.
 
 A partir do Web Component: a mesma classe e a mesma orquestração; o
 `@state()` e o `render()` com o *template* do `html` no lugar das
-escritas na tela, e o dado trocado por uma cópia, como a lista do
-Desenhador de Círculos e os mapas da Planilha. O passo do Lit ao
-React é o controle, na mesma célula, e muda a montagem, do *template* ao
-JSX, e o modelo de componente, da classe à função (ADR 0013).
+escritas na tela, e o dado trocado por uma cópia, como os mapas da
+Planilha e, até 2026-11-09, a lista do Desenhador de Círculos. O passo
+do Lit ao React é o controle, na mesma célula, e muda a montagem, do
+*template* ao JSX, e o modelo de componente, da classe à função (ADR
+0013).
 Documentação: lit.dev.
 
 ## React (atribuição × re-renderização)
@@ -85,8 +86,8 @@ leem *signals* se atualizam sozinhas, e as *props* não se
 desestruturam, para não perder a leitura; a limpeza no `onCleanup`; o
 JSX num dialeto um pouco diferente (`class`, `<Show>`, `<For>`). O
 código veio da cadeia de pares (até 2026-10-30), e a orquestração da
-Busca (`createResource`) difere da do React. Documentação:
-docs.solidjs.com.
+Busca (`createResource`), que saiu em 2026-11-09, diferia da do React.
+Documentação: docs.solidjs.com.
 
 ## Terceira rodada: as seis implementações novas
 
