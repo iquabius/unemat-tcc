@@ -69,12 +69,9 @@ class PainelDePlacares extends LitElement {
     this.pausado = !this.pausado;
   }
 
-  // A hora de agora muda a cada lote e a cada tique: o mesmo texto da
-  // atualização muda pelos dois.
   private receber(lote: Lote) {
     this.lotes = { anterior: this.lotes.atual, atual: lote };
     this.chegada = Date.now();
-    this.agora = this.chegada;
   }
 
   override render() {
