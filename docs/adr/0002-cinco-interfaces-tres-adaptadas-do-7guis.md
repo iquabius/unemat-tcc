@@ -1,21 +1,27 @@
 # 0002. Cinco interfaces, três adaptadas do 7GUIs
 
-2026-10-22. A análise, que lê os modelos de programação interface
-por interface, perde a comparação com as posições de Kiss (2014) e um
-dos dois eixos da coordenação quando as interfaces não vêm de aplicações
-reais nem do 7GUIs. O conjunto de 2026-10-15 tinha um Quadro de tarefas
-sem fonte e um Formulário que absorvia exigências para cobrir o resto, e
-o de 2026-10-19 deixava a primeira leitura sem a base que o *Counter* dá
-em Kiss (p. 18).
+2026-11-09. Quem lê a tabela-síntese não separa a posição de um modelo
+de programação da interface em que ela apareceu quando a exigência
+aparece numa interface só: a mesma exigência, lida em duas interfaces,
+pode dar ao mesmo modelo posições opostas, e numa só a discordância
+nunca aparece. No conjunto de sete interfaces de 2026-10-22, três tipos
+de exigência da primeira rodada ficavam numa interface só (O4, E3 e
+E6), e a análise tinha ≈ 325 páginas (conta de 2026-11-08,
+estimativa do agente).
 
 Critérios:
 
 - cada interface vem de uma aplicação real ou de um caso do 7GUIs, com
-  as exigências de coordenação que ele costuma ter;
-- as posições se comparam com as de Kiss;
+  as exigências de coordenação que ele costuma ter, e as posições se
+  comparam com as de Kiss (2014);
 - a orquestração de eventos e o gerenciamento de estado pesam no mesmo
   número de interfaces;
-- uma base registra o básico de cada tecnologia no tamanho mínimo.
+- uma base registra o básico de cada tecnologia no tamanho mínimo;
+- cada tipo de exigência da primeira rodada aparece em pelo menos duas
+  interfaces, a replicação literal de Runeson e Höst (2009, p. 140): o
+  caso se escolhe para prever resultado parecido, e a posição que se
+  repete é da exigência; vem da regra de que o avaliador não escolhe a
+  evidência (ADR 0017, primeiro critério).
 
 Cinco interfaces, três adaptadas do 7GUIs:
 
@@ -24,57 +30,98 @@ Cinco interfaces, três adaptadas do 7GUIs:
   cada tecnologia, como em Kiss (p. 18);
 - Reserva de Passagem, o *Flight Booker* (§3.5, p. 25) para a passagem
   de ônibus;
-- Busca com Sugestões, o caso assíncrono que Kiss sugere (p. 77, nota
-  26);
 - Login com Quarentena, o painel de Berry e Serrano (2020, p. 534-539);
 - Placar ao Vivo, as cotações de Meijer (2012, p. 66-67) como placares
   de jogos;
 - Planilha, o *Cells* (§3.9, p. 49) em oito células, e não em 100 linhas
   por 26 colunas, porque a grade dominaria o código: Kiss achou "very
-  verbose" a customização da tabela (p. 54);
-- Desenhador de Círculos, o *Circle Drawer* (§3.8, p. 40), nome
-  traduzido por decisão do autor em 2026-10-31.
+  verbose" a customização da tabela (p. 54).
 
-A orquestração pesa na Busca, no Login e no Placar ao Vivo; o
-gerenciamento de estado, na Reserva de Passagem, na Planilha e no Desenhador
-de Círculos (decisão do autor em 2026-10-22). As exigências de cada uma, por
-tipo e rodada, estão em `docs/exigencias-de-coordenacao.md`; o que a
-segunda rodada acrescenta, como a lista de contadores e o campo numérico
-do diâmetro, é do ADR 0029. Saem da análise o conversor de moedas, cujo
-derivado nos dois sentidos passa a esse campo; o Quadro, cujo estado
-compartilhado passa à barra de fórmula; a Lista filtrável, a menos densa
-em coordenação (0,12 das linhas, medido em 2026-10-12); e o Carrinho,
-que forçava o desfazer. O código deles saiu do repositório em 2026-10-25
-(ADR 0025).
+A orquestração pesa no Login e no Placar ao Vivo; o gerenciamento de
+estado, na Reserva de Passagem e na Planilha; o Contador é a base
+(decisão do autor em 2026-11-09). Saem a Busca com Sugestões e o
+Desenhador de Círculos, o *Circle Drawer* (§3.8, p. 40), o mais longo
+do conjunto: 708 linhas do módulo principal nas quatro tecnologias,
+não vazias, sem `import` e sem comentários, contra 482 da Planilha, a
+segunda, recontadas em 2026-11-09.
 
-Em vez de: as sete de 2026-10-19, com o conversor de moedas, o
-*Temperature Converter* (§3.4, p. 21), no lugar do Contador; trazia o
-"bidirectional dataflow" de Kiss (p. 21), mas a primeira leitura ficava
-sem base, e o estado pesava em quatro interfaces contra três (falha o
-terceiro e o quarto critério).
-Em vez de: o Contador como leitura de base, fora das sete interfaces e
-da tabela-síntese, só na primeira rodada (decisão de 2026-10-20);
-mantinha o conversor, mas tirava da síntese a interface que calibra a
-comparação, ao contrário de Kiss, em que o *Counter* é um dos sete casos
-(falha o segundo).
-Em vez de: o 7GUIs inteiro, com o conversor, o *Timer* (§3.6, p. 30) e
-o *Crud* (§3.7, p. 34) no lugar da Busca, do Login e do Placar ao Vivo;
-tudo se compararia com Kiss, mas nenhum dos sete casos testa a
-assincronia, o próprio Kiss sugere trocar o *Timer* por um caso
-assíncrono (p. 77, nota 26), e no protótipo de 2026-10-12 a coordenação
-do *Timer* ficou abaixo da montagem da tela (falha o terceiro).
+As exigências que só elas traziam passam às que ficam, e cada tipo da
+primeira rodada fica em duas interfaces (decisões do autor em
+2026-11-09):
 
-Custo: o derivado nos dois sentidos só entra na segunda rodada, e com a
-identidade no lugar da fórmula com inversa; as células do Contador na
+- O4, a fonte de fora da interface: no Login, o "Sair" feito numa aba
+  encerra a sessão das outras abas da mesma origem, pelo
+  `BroadcastChannel`, uma API do navegador, ao lado dos lotes do SSE do
+  Placar ao Vivo;
+- E4, o estado de interação: no Login, o botão que mostra e esconde a
+  senha, que começa oculta, ao lado da célula selecionada da Planilha;
+- E6, o estado compartilhado: no Placar ao Vivo, a seleção do jogo, lida
+  e alterada pela lista e por um painel de detalhe com "anterior" e
+  "próximo", ao lado da grade e da barra de fórmula da Planilha, com a
+  mesma estrutura, uma seleção e duas vistas (Satyanarayan et al. 2014,
+  p. 674-675, o *Overview+Detail*);
+- E3, as partes condicionais, fica no Login por releitura: o "Sair" e o
+  tempo de sessão só aparecem na sessão, como no modelo de Oney, Myers e
+  Brandt (2012, p. 235), com a saudação quando conectado;
+- O6, a falha e a recuperação, ganha no Login o cenário "a tentativa
+  seguinte funciona", ao lado do envio da Reserva de Passagem; O2, o
+  tempo, continua no Login e no Placar ao Vivo.
+
+As mudanças da segunda rodada são do ADR 0029; as que as formas da
+Busca e do Desenhador pedem nas que ficam, decididas em 2026-11-09 (a
+duração da viagem na Reserva de Passagem, nos dois sentidos com a
+volta, o salvamento em fila na Planilha, a reordenação da lista de
+contadores e o filtro dos jogos no Placar ao Vivo), estão nas notas da
+tarefa tcc-kbtu. As exigências de cada interface, por
+tipo e rodada, estão em `docs/exigencias-de-coordenacao.md`.
+
+Em vez de: as sete interfaces de 2026-10-22, com a Busca e o Desenhador
+de Círculos; quatro casos do 7GUIs se comparariam com Kiss, e a Busca
+respondia à sugestão dele de trocar um dos casos por um caso
+assíncrono (p. 77, nota 26), mas O4, E3 e E6 ficavam numa interface só
+(falha o quarto critério).
+Em vez de: tirar o Login e manter a Busca, ficando também cinco (a
+primeira resposta do autor em 2026-11-09); guardaria a espera de 300 ms
+e o *combobox* pelo teclado, mas O2 ficaria numa interface só, e O4, E3,
+E4 e E6 iriam quase todos ao Placar ao Vivo, com o O4 na Reserva de
+Passagem por um precedente fraco (falha o quarto).
+Em vez de: manter os tipos que ficam numa interface só, com a marca
+"uma interface" na tabela por exigência; não pediria funcionalidade
+nova, mas a posição desses tipos não se separaria da interface (falha
+o quarto).
+Em vez de: o 7GUIs inteiro, com o *Temperature Converter* (§3.4, p.
+21), o *Timer* (§3.6, p. 30), o *Crud* (§3.7, p. 34) e o *Circle
+Drawer* no lugar do Login e do Placar ao Vivo; tudo se compararia com
+Kiss, mas nenhum dos sete casos testa a assincronia, o próprio Kiss sugere trocar o *Timer* por um
+caso assíncrono (p. 77, nota 26), e no protótipo de 2026-10-12 a
+coordenação do *Timer* ficou abaixo da montagem da tela (falha o
+segundo).
+
+Custo: o Login ganha na primeira rodada duas funcionalidades sem
+especificação (a sessão encerrada noutra aba e a senha mostrada) e um
+cenário (a tentativa seguinte), e o Placar ao Vivo, uma funcionalidade
+(a seleção do jogo), com o código a refazer nas quatro tecnologias; o
+domínio fixa o nome do canal, e o teste de conformidade abre duas
+páginas no mesmo contexto do navegador; a espera de 300 ms só volta na
+segunda rodada, no filtro do Placar ao Vivo, e o *combobox* sai; na
+primeira rodada, as formas O1 substituição e O2 prazo (o Login), O1
+ignorar (a Reserva de Passagem), O3 uma só (o Placar ao Vivo) e E2
+grafo definido pelo usuário (a Planilha) ficam numa interface só, e O7
+e O8 só aparecem na segunda rodada; a P1.2 se conclui de duas
+interfaces, o Login e o Placar ao Vivo, e a conclusão sobre cada eixo
+vem de duas interfaces e da base; as células do Contador na
 tabela-síntese medem sobretudo a montagem e o modelo de componente
-("dominated by the toolkit(s)", p. 20); o *canvas* não tem texto que o
-teste de conformidade leia, e o desenho, "o como" em todas as tecnologias,
-pode dominar o código; a Busca, o Login e o Placar ao Vivo se sobrepõem
-no cancelamento, cada um com uma política; a conclusão sobre cada eixo
-vem de três ou quatro interfaces.
+("dominated by the toolkit(s)", p. 20).
 
 Fontes: Kiss (2014, p. 17-21, 25, 30, 34, 40, 49, 54 e 77), conferido em
 `acervo/kiss2014-oo-fp-gui.pdf`; Berry e Serrano (2020), em
 `texto/fontes/berry2020.org`; Meijer (2012), em
-`texto/fontes/meijer2012.org`; o commit `77dac67e`, a decisão de
-2026-10-22; tarefas tcc-5y5g, tcc-j150 e tcc-z6tg.
+`texto/fontes/meijer2012.org`; Runeson e Höst (2009, p. 140); Oney,
+Myers e Brandt (2012, p. 235) e Satyanarayan et al. (2014, p. 674-675), lidos
+no PDF do acervo em 2026-11-09; o `BroadcastChannel` na MDN e no blog do
+Chrome (`acervo/paginas-web/mdn2025-broadcast-channel.html` e
+`bidelman2016-broadcastchannel.html`); a senha mostrada no
+`@govbr-ds/core` 3.7.0 e na GOV.UK
+(`acervo/paginas-web/govbr2026-input-buttons.html` e
+`govuk2026-password-input.html`); o commit `77dac67e`, a decisão de
+2026-10-22; tarefas tcc-5y5g, tcc-j150, tcc-z6tg e tcc-kbtu.
