@@ -26,7 +26,7 @@ As sementes são linhas "chave referência", em que a referência é um id do
 OpenAlex (W...) ou um DOI; "#" começa comentário. Cada semente gera
 cit-<chave>.json e ref-<chave>.json na pasta dada.
 
-Só a biblioteca padrão. Não manda e-mail nem chave: a API recebe só o
+Só a biblioteca padrão. Não envia e-mail nem chave: a API recebe só o
 User-Agent "tcc-revisao". HTTP 429 (o limite diário) e os outros erros
 4xx param na hora; 5xx e falha de rede tentam de novo até cinco vezes
 (os originais tentavam de novo também nos 4xx). As linhas
