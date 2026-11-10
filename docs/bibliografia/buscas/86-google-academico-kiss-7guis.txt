@@ -3,7 +3,7 @@
 O Google Acadêmico tem a dissertação de Kiss e o 7GUIs como registros de
 citação, sem texto. A busca pelo título exato, entre aspas ou não, volta
 vazia; os citantes aparecem pelo "Pesquisar nos artigos de citação" de
-cada registro. Consultado pelo autor, que mandou as capturas de tela em
+cada registro. Consultado pelo autor, que enviou as capturas de tela em
 2026-10-13, com todos os citantes de cada lista, depois da verificação anti-robô; o navegador do agente recebeu
 "tráfego incomum" depois de cinco consultas e não chegou às listas.
 

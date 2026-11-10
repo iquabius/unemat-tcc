@@ -167,7 +167,7 @@ texto; "sem diferença", "anulada" e "surgida" dependem da leitura do
 mesmo avaliador, e os seis valores da linha não vêm de fonte
 (`docs/metodo-da-avaliacao.md`, seção "O que muda entre rodadas:
 vocabulário"); a segunda tabela soma cerca de uma página (estimativa
-de 2026-11-07), a célula "dividida" manda o leitor à outra tabela, e
+de 2026-11-07), a célula "dividida" remete o leitor à outra tabela, e
 a linha "uma interface" fica sem separar a posição da interface.
 
 Fontes: Kiss (2014, p. 12, 17-55 e 56), em `acervo/kiss2014-oo-fp-gui.pdf`; Ledo

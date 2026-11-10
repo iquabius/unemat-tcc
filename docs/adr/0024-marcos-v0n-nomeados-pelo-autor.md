@@ -36,7 +36,7 @@ consulta, mas sem ordem própria (falha o segundo).
 Em vez de: a data de criação da tag; as oito, da `v0.2` à `v0.9`,
 empatariam em 2026-10-04 (falha o terceiro).
 Em vez de: o Ghostscript (`-sPageList`), ou as páginas em PNG no corpo
-da release, como em 2026-10-05; o Ghostscript manda os links para a
+da release, como em 2026-10-05; o Ghostscript leva os links à
 página errada, e as imagens não carregam no rascunho (falha o quarto).
 Em vez de: o ano de 2019 na capa, como estava; não pede nada no
 script, mas data como de 2019 uma versão de 2026 (falha o quinto).
