@@ -334,9 +334,9 @@ A mudança não se porta para o código de `autorais/`, que é registro.
     para o `estilo.css` comum valer;
   - o estado que a tela mostra é `@state()`, inclusive o que o Web
     Component guarda como estado da coordenação, como os segundos do
-    Login, com o porquê num comentário (a conexão do Placar, que o Lit
-    guarda como estado e o React como `pausado`, se decide pelo contrato
-    na tcc-r08c); o
+    Login, com o porquê num comentário; a conexão do Placar, não: a tela
+    mostra a pausa, que o Lit guarda em `pausado`, como o React, e o
+    tratador abre e fecha a conexão, como no Web Component; o
     tratador o altera e o `render()` descreve a tela num *template* do
     `html` do Lit, com o mesmo HTML e as mesmas classes do esqueleto do
     Web Component, menos os atributos que ele só usa para achar o nó,
