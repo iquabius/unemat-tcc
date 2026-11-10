@@ -379,6 +379,9 @@ trabalhos relacionados.
   combinam [[cite:salvaneschi2017][p. 1126]], e deles vêm a [[gls:propagacao]]
   por combinadores e a [[gls:orquestracao]] por acumulação, em que o estado é o
   /fold/ dos eventos.
+  Os eventos de um fluxo não precisam vir da tela: a mesma [[gls:abstracao]]
+  serve aos /tweets/, às cotações de ações e à posição do GPS que uma fonte de
+  fora envia [[cite:meijer2012][p. 73]].
 
   [[textcite:salvaneschi2014][p. 564]] põem o React entre as bibliotecas que
   implementam princípios da [[gls:pr]].

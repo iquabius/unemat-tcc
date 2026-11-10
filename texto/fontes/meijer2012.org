@@ -9,8 +9,44 @@
 - Lido em: =acervo/meijer2012-mouse-database.pdf=, p. 1 do PDF (p. 66).
 - Observação: os Dados ao Vivo trocaram as cotações por placares
   (ADR 0002, 2026-10-15); Meijer fica como a origem adaptada, como o
-  /Flight Booker/ de Kiss no Formulário.
-- Conferido: 2026-10-15.
+  /Flight Booker/ de Kiss no Formulário. Em 2026-11-10, “as cotações”
+  passou a “as cotações de ações”, o /stock quotes/ da fonte, para o
+  leitor saber de que cotação se trata (decisão do autor), e “manda”, a
+  “envia”, como no verbete do fluxo de eventos.
+- Conferido: 2026-10-15; a frase, em 2026-11-10.
+* [[file:../modelos.org::Nas bibliotecas de \[\[gls:pr\]\] para][modelos: Nas bibliotecas de PR para]], p. 73
+- Frase: “Os eventos de um fluxo não precisam vir da tela: a mesma
+  abstração serve aos /tweets/, às cotações de ações e à posição do GPS
+  que uma fonte de fora envia (Meijer, 2012, p. 73).”
+- Trecho: “the IObservable<T> interface is not restricted to UI events
+  and asynchronous computations but applies equally well to any
+  push-based data stream such as tweets, stock stickers, and GPS
+  position” (p. 73)
+- Lido em: =acervo/meijer2012-mouse-database.pdf=, p. 8 do PDF (p. 73).
+- Observação: como a frase traduz a fonte, decidido com o autor em
+  2026-11-10.
+  - “não precisam vir da tela” traduz o /not restricted to UI events/.
+  - “a mesma abstração” traduz a /IObservable<T> interface/: “interface”
+    seria lida como a interface gráfica, e o fluxo de eventos é uma das
+    duas abstrações do parágrafo.
+  - “envia” traduz o /push-based/: “empurrar” é decalque de /push/ e
+    deu lugar a “mandar”, nas notas em 2026-10-16 e no capítulo de
+    modelos em 2026-11-04; “mandar” é informal e também quer dizer
+    ordenar, e deu lugar a “enviar” em 2026-11-10 (decisão do autor), no
+    texto e no verbete do fluxo de eventos.
+  - “uma fonte de fora” não está na fonte: diz que a fonte não é a tela,
+    o contraste com os /UI events/, e antecipa a “fonte de fora” que o
+    capítulo seguinte põe no Placar ao Vivo e no Login.
+  - “cotações de ações” traduz o /stock stickers/, erro de digitação da
+    fonte por /stock tickers/, e retoma o /stock quotes/ da p. 66, a
+    origem do Placar ao Vivo.
+  - Ficaram de fora o par produtor e consumidor, que daria um segundo
+    nome ao que o texto já diz com a fonte e com quem recebe, e o “sem
+    o usuário pedir”, que fica como ilustração no item do Placar ao
+    Vivo, onde o contraste com o pedido do Login o pede.
+  - A fonte é um artigo de prática da /Communications of the ACM/:
+    ilustra a ideia e não sustenta sozinha uma afirmação da análise.
+- Conferido: 2026-11-10.
 * [[file:../latex/glossario.tex::newglossaryentry{combinacao}][glossario: combinação de eventos]], p. 67
 - Frase: “juntar no tempo eventos de várias fontes”.
 - Trecho: orquestrar fluxos de eventos e assíncronos; busca “orchestrate”, p. 67.
