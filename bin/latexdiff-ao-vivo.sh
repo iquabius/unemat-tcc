@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # latexdiff-ao-vivo.sh — PDF com o latexdiff de BASE contra a árvore de trabalho,
-# refeito a cada mudança em texto/*.org, texto/codigo/, texto/refs.bib ou
-# texto/latex/tcc.tex.
+# refeito a cada mudança em texto/*.org, texto/codigo/, texto/refs.bib,
+# texto/latex/tcc.tex ou texto/latex/glossario.tex.
 # Roda no host (Emacs + TeX Live).
 #
 #   uso:   bin/latexdiff-ao-vivo.sh [REPO] [BASE]  (padrão: diretório atual, HEAD)
@@ -218,7 +218,7 @@ gerar() {
 # esse capítulo.
 estado() {
   stat -c '%n %.9Y' texto/*.org texto/codigo/* texto/refs.bib texto/latex/tcc.tex \
-    2>/dev/null || true
+    texto/latex/glossario.tex 2>/dev/null || true
 }
 
 # Os capítulos que puxam o arquivo $1 de texto/codigo/ ("codigo/<nome>" no
@@ -266,7 +266,7 @@ if [ "${VIEW:-pdf}" != none ] && [ -f "$PDF" ]; then
   visor=1
 fi
 trap 'pkill -P $$ 2>/dev/null; exit' INT TERM
-echo "vigiando texto/*.org, texto/codigo/, texto/refs.bib e texto/latex/tcc.tex contra $BASE${ACOMPANHA:+, que acompanha ${ACOMPANHA#refs/*/}}; Ctrl-C para parar"
+echo "vigiando texto/*.org, texto/codigo/, texto/refs.bib, texto/latex/tcc.tex e texto/latex/glossario.tex contra $BASE${ACOMPANHA:+, que acompanha ${ACOMPANHA#refs/*/}}; Ctrl-C para parar"
 
 while sleep 1; do
   agora=$(estado)

@@ -305,7 +305,8 @@
 
    O =bin/latexdiff-ao-vivo.sh= mantém um PDF com o =latexdiff= de um
    commit contra a árvore de trabalho e o refaz a cada mudança em
-   =texto/*.org=, =texto/codigo/=, =texto/refs.bib= ou =texto/latex/tcc.tex=:
+   =texto/*.org=, =texto/codigo/=, =texto/refs.bib=, =texto/latex/tcc.tex=
+   ou =texto/latex/glossario.tex=:
    espera 2 s sem mudança, exporta os =.org= que mudaram (e os que puxam o
    código que mudou) com o =bin/exportar-org.sh=,
    gera o =.tex= marcado com =latexdiff --flatten=, compila com o
