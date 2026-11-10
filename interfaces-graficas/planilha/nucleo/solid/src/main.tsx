@@ -19,31 +19,37 @@ import {
 import "../../../estilo.css";
 
 function OrcamentoDoMes() {
-  const celulas: Record<
+  // A fórmula de cada célula, num sinal, no Map pelo nome da célula, como
+  // os mapas do React e do Lit.
+  const celulas = new Map<
     string,
     { formula: Accessor<string>; alterar: Setter<string> }
-  > = {};
+  >();
   for (const { nome, inicial } of CELULAS) {
     const [formula, alterar] = createSignal(inicial);
-    celulas[nome] = { formula, alterar };
+    celulas.set(nome, { formula, alterar });
   }
 
   // O valor de cada célula é um memo que relê as células que a avaliação
-  // leu: as dependências mudam sozinhas com a fórmula, e o memo para no
-  // valor igual. O memo se cria na primeira leitura, porque avalia ao ser
-  // criado, e o de A7 lê o de A8; o dono é o componente, e não o memo que
-  // o leu primeiro, para não ser descartado quando aquele reavaliar.
+  // leu: o Solid guarda os dependentes, que mudam sozinhos com a fórmula,
+  // e o memo para no valor igual. O memo se cria na primeira leitura,
+  // porque avalia ao ser criado, e o de A7 lê o de A8; o dono é o
+  // componente, e não o memo que o leu primeiro, para não ser descartado
+  // quando aquele reavaliar.
   const dono = getOwner();
-  const memos: Record<string, Accessor<Valor>> = {};
+  const memos = new Map<string, Accessor<Valor>>();
   const valor = (nome: string): Valor => {
-    memos[nome] ??= runWithOwner(dono, () =>
-      createMemo(() => avaliar(celulas[nome].formula(), valor)),
-    )!;
-    return memos[nome]();
+    if (!memos.has(nome)) {
+      const memo = runWithOwner(dono, () =>
+        createMemo(() => avaliar(celulas.get(nome)!.formula(), valor)),
+      )!;
+      memos.set(nome, memo);
+    }
+    return memos.get(nome)!();
   };
 
   const [selecionada, setSelecionada] = createSignal(CELULAS[0].nome);
-  const formula = () => celulas[selecionada()].formula();
+  const formula = () => celulas.get(selecionada())!.formula();
   const [rascunho, setRascunho] = createSignal(formula());
 
   // Mostrar a fórmula da célula descarta o rascunho.
@@ -64,7 +70,7 @@ function OrcamentoDoMes() {
           onInput={(evento) => setRascunho(evento.currentTarget.value)}
           onKeyDown={(evento) => {
             if (evento.key === "Enter")
-              celulas[selecionada()].alterar(rascunho());
+              celulas.get(selecionada())!.alterar(rascunho());
             else if (evento.key === "Escape") setRascunho(formula());
           }}
         />

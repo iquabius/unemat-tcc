@@ -248,8 +248,9 @@ A mudança não se porta para o código de `autorais/`, que é registro.
   tecnologias descreve, se a outra a escreve sem API a mais; se nenhuma
   documentação decide, vale a do passo anterior. O contrato de cada
   interface está no `contrato.md` da especificação (seção "Contrato de
-  responsabilidades", acima), e o código segue a forma de antes dele até
-  a tcc-r08c; os itens do Lit e do Solid, abaixo, dizem o que muda.
+  responsabilidades", acima), e o código das quatro tecnologias o segue;
+  os itens do Lit e do Solid, abaixo, dizem onde o contrato os afasta do
+  passo anterior.
 - O valor fixo do domínio que imita um dado do mundo, como uma cotação
   ou uma taxa, vem de uma fonte real, de qualquer data, com a cópia em
   `acervo/` e a linha em `acervo/procedencia.tsv`, e não de um número
@@ -389,8 +390,9 @@ A mudança não se porta para o código de `autorais/`, que é registro.
   orquestração que o passo trouxer se declara (ADR 0013). O contrato
   vale também aqui (ADR 0048): o `createResource` da Busca, que a
   documentação do Solid recomenda para buscar dados, fica e se declara;
-  na Planilha, o React passa ao `Map` e aos dependentes guardados, e o
-  Solid, que se lê a partir dele, passa pela mesma regra.
+  na Planilha, as fórmulas e os memos ficam em `Map`, como os mapas do
+  React, e os dependentes ficam com os memos, que o Solid mantém, e se
+  declaram (o `contrato.md` de cada interface).
 
 ## Terceira rodada e entorno do núcleo: uma pasta por implementação
 
