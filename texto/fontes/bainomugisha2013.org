@@ -165,7 +165,7 @@
 * [[file:../modelos.org::Na \[\[gls:pr\]\], a ordem das atualizações][modelos: Na PR, a ordem das atualizações]], p. 52:6-52:7 (push e pull)
 - Frase: “As fontes descrevem também como essa propagação se executa: no
   modelo /pull/, a computação que precisa do valor o busca na fonte, e no
-  /push/, a fonte manda o valor novo às computações que dependem dele —
+  /push/, a fonte envia o valor novo às computações que dependem dele —
   e há linguagens que combinam os dois (Bainomugisha et al., 2013,
   p. 52:6-52:7).” Até 2026-11-01, “p. 52:5-52:6”, a paginação da
   versão dos autores; na publicada, o modelo /pull/ e o /push/ ficam na

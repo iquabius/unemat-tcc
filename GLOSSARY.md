@@ -810,14 +810,15 @@ Pattern*, em que o observador se registra no observável (Salvaneschi et
 al., 2017)
 
 **Fluxo de eventos**:
-Sequência de valores que chegam com o tempo, mandados pela fonte; os
+Sequência de valores que chegam com o tempo, enviados pela fonte; os
 operadores de coleção, como filtrar e transformar, aplicam-se a ela
 (Bainomugisha et al., 2013, p. 52:4; Banken, Meijer e Gousios, 2018,
 p. 753; Leger, Fukuda e Figueroa, 2021, p. 962; Meyerovich et al., 2009,
 p. 4; Salvaneschi et al., 2017, p. 1126).
 _Avoid_: *stream* sem tradução; fluxo de dados (é a computação guiada
 pelos valores, não o valor); empurrar e empurrados (até 2026-10-16:
-decalque de *push*; a fonte manda)
+decalque de *push*); mandar e mandados (de 2026-10-16 a 2026-11-10:
+informal, e "mandar" também é ordenar; a fonte envia)
 
 **Composição de funções**:
 Liga a saída de uma função à entrada de outra (Hughes, 1990). O verbo é

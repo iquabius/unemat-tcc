@@ -339,7 +339,7 @@ trabalhos relacionados.
   [[cite:bainomugisha2013][p. 52:4 e 52:7]].
   As fontes descrevem também como essa [[gls:propagacao]] se executa.
   No modelo /pull/, a computação que precisa do valor o busca na fonte, e no
-  /push/, a fonte manda o valor novo às computações que dependem dele~--- e há
+  /push/, a fonte envia o valor novo às computações que dependem dele~--- e há
   linguagens que combinam os dois [[cite:bainomugisha2013][p. 52:6-52:7]].
   Este trabalho não classifica os modos por essa execução, e sim pelo que o
   código escreve.
