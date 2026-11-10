@@ -220,9 +220,9 @@ ordinal, para as rodadas, em todo lugar. A primeira constrói as sete
 interfaces no núcleo e compara a propagação; a segunda muda o
 comportamento, com funcionalidades e requisitos de combinação de eventos
 acrescentados a cada interface; a terceira refatora a Busca, o Login e
-o Placar ao Vivo na versão anterior à última mudança da segunda, um
-modo por passo, até o declarativo nos dois eixos, e cada coluna nova
-faz essa mudança na notação dela (ADRs 0029 e 0050).
+o Placar ao Vivo na versão anterior à mudança comparada, a última da
+segunda, um modo por passo, até o declarativo nos dois eixos, e cada
+coluna nova faz a mudança comparada na notação dela (ADRs 0029 e 0050).
 _Avoid_: vertente (até 2026-10-30, a refatoração da terceira rodada para
 a biblioteca do ecossistema, que foi aos trabalhos futuros); fase (é do
 roteiro); iteração (é do *snowballing*); rodada para
@@ -585,8 +585,12 @@ Os casos têm nome: a mudança entre rodadas, cada funcionalidade e
 requisito de combinação de eventos da segunda rodada; a mudança dentro de
 uma rodada, que edita a especificação direto; a mudança no OpenSpec
 (*change*), que se propõe e se arquiva, a entre rodadas e a especificação
-de uma interface nova (ADR 0030); e a refatoração, em que o comportamento
-fica igual. É o termo da engenharia de software em português para
+de uma interface nova (ADR 0030); a refatoração, em que o comportamento
+fica igual; e a mudança comparada, a última da segunda rodada na Busca,
+no Login e no Placar ao Vivo (a espera, a quarentena e a frequência),
+feita também sobre o código da primeira rodada e em cada coluna nova da
+terceira, em que a viscosidade se lê (ADR 0050; o nome, decisão do autor
+em 2026-11-09). É o termo da engenharia de software em português para
 *change* (gerência de mudanças, análise de impacto de mudanças) e o da
 viscosidade, "resistência à mudança" (`docs/paradigma-modelo-e-notacao.md`,
 seção "Mudança, alteração e modificação"; `docs/duas-comparacoes.md`,
@@ -600,7 +604,11 @@ mudança para o que se escreve numa tecnologia (é a versão nova dela); mudanç
 diferença entre rodadas. O estranho não é o substantivo, e sim o que o cerca: "onze mudanças,
 acrescentadas uma por commit" (mudança acrescentada), que virou "feitas";
 "os nomes da mudança entre rodadas", que virou "o que acontece com a
-diferença de uma rodada a outra" (2026-10-13)
+diferença de uma rodada a outra" (2026-10-13); última mudança e mudança
+medida para a mudança comparada (a primeira diz a posição na ordem, e
+não o papel; a segunda sugere número; os nomes até 2026-11-09); a volta
+de X e a mudança refeita (os nomes de trabalho até 2026-11-08, quando a
+mudança ainda se tirava do código refatorado antes de se refazer)
 
 **Delta spec**:
 A parte de uma mudança que diz, requisito a requisito, o que se
