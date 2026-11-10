@@ -1,9 +1,9 @@
 #+title: meijer2012: Meijer (2012), Your Mouse Is a Database
 #+startup: overview
 
-* [[file:../comparacao.org::Das sete interfaces, quatro adaptam][comparacao: Das sete interfaces, quatro adaptam]], p. 66
-- Frase: “e o Placar ao Vivo adapta a placares de jogos as cotações que
-  uma fonte manda aos clientes, de Meijer (2012, p. 66).”
+* [[file:../comparacao.org::Das cinco interfaces, três adaptam][comparacao: Das cinco interfaces, três adaptam]], p. 66
+- Frase: “e o Placar ao Vivo adapta a placares de jogos as cotações de
+  ações que uma fonte envia aos clientes, de Meijer (2012, p. 66).”
 - Trecho: “source asynchronously pushing data to its clients”; “push-based
   streams of stock quotes” (p. 66)
 - Lido em: =acervo/meijer2012-mouse-database.pdf=, p. 1 do PDF (p. 66).

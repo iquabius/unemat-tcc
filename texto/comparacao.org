@@ -32,14 +32,13 @@
   [[glspl:modelo-prog]] têm prioridade.
   @@latex:\notamudou{As seções do projeto sobre a revisão do JavaScript, o processamento de listas e a coordenação de eventos \textbf{saem}; no lugar delas vêm as DCs, na seção \ref{sec:as-dimensoes}, e a análise de cada interface.}@@
 
-  Das sete interfaces, quatro adaptam casos do 7GUIs: o Contador, o /Counter/; a
+  Das cinco interfaces, três adaptam casos do 7GUIs: o Contador, o /Counter/; a
   Reserva de Passagem, o /Flight Booker/, com a viagem de ônibus no lugar do
-  voo; a Planilha, o /Cells/; e o Desenhador de Círculos, o /Circle Drawer/
-  [[cite:kiss2014][p. 17, 25, 40 e 49]].
+  voo; e a Planilha, o /Cells/ [[cite:kiss2014][p. 17, 25 e 49]].
   O Login segue o painel de [[textcite:berry2020][p. 534]], e o Placar ao Vivo
-  adapta a placares de jogos as cotações que uma fonte manda aos clientes, de
-  [[textcite:meijer2012][p. 66]].
-  A Busca traz o cancelamento de uma requisição já começada, cuja resposta
+  adapta a placares de jogos as cotações de ações que uma fonte envia aos
+  clientes, de [[textcite:meijer2012][p. 66]].
+  O Login traz o cancelamento de uma tentativa já começada, cuja resposta
   atrasada nunca aparece, comportamento assíncrono que nenhum dos casos do 7GUIs
   testa, como reconhece [[textcite:kiss2014][p. 77]].
   Cada interface exige da [[gls:coordenacao]] o que segue, com o que isso dá ao
@@ -48,20 +47,22 @@
   - Contador: :: um número e um botão que soma um a ele, sem [[gls:exigencia]]
     própria, a estrutura básica que cada [[gls:tecnologia]] pede para uma
     interface [[cite:kiss2014][p. 17]];
-  - Busca com Sugestões: :: um campo de destino que sugere cidades a cada termo
-    novo de duas letras ou mais e cancela a busca do termo anterior, para o
-    usuário nunca ver as sugestões de um termo que já mudou (assincronia, ciclo
-    de vida da requisição, lista derivada e histórico);
   - Login com Quarentena: :: um painel de nome e senha em que um novo clique em
     Entrar cancela a tentativa anterior, para o usuário que errou a senha tentar
-    de novo sem esperar a resposta dela, e a sessão que expira sozinha, com um
-    relógio que para quando ela se encerra (assincronia, ciclo de vida do
-    relógio e estado derivado);
+    de novo sem esperar a resposta dela; um botão que mostra e esconde a senha,
+    que começa oculta, para o usuário conferir o que digitou; e a sessão que
+    expira sozinha, com um relógio que para quando ela se encerra, e que o
+    "Sair" feito noutra aba também encerra, para a conta não ficar aberta numa
+    aba esquecida (assincronia, ciclo de vida do relógio, estado derivado,
+    partes condicionais, estado de interação e uma fonte de fora, a outra aba);
   - Placar ao Vivo: :: um painel de placares que uma fonte envia sem o usuário
     pedir, numa conexão aberta ao entrar na página, para ele seguir os jogos, e
     fechada ao pausar e ao sair dela, para ele ler a tabela parada e não gastar
-    rede com o que não vê (assincronia de uma fonte de fora, ciclo de vida da
-    conexão, estado derivado, lista derivada e histórico);
+    rede com o que não vê; e o jogo selecionado na lista, que um painel de
+    detalhe mostra, com "anterior" e "próximo", e que continua selecionado a
+    cada lote, para o usuário acompanhar um jogo sem perder a lista (assincronia
+    de uma fonte de fora, ciclo de vida da conexão, estado derivado, estado
+    compartilhado entre a lista e o painel, lista derivada e histórico);
   - Reserva de Passagem: :: um formulário de passagem de ônibus com o tipo de
     viagem e duas datas, em que a data de volta só se habilita em ida e volta e
     se marca como inválida quando é anterior à ida, para o usuário saber por que
@@ -72,11 +73,7 @@
     fórmula, em que a alteração de uma célula se propaga só às que dependem
     dela, para o usuário ver o saldo na hora em que muda um gasto (estado
     derivado por um grafo que o usuário escreve, estado compartilhado entre a
-    grade e a barra e lista derivada);
-  - Desenhador de Círculos: :: um /canvas/ em que o clique desenha um círculo, o
-    diâmetro ajustado num diálogo que guarda o círculo escolhido e o desfazer e
-    o refazer de cada passo, para o usuário corrigir o desenho sem recomeçar
-    (histórico, lista derivada e estado derivado).
+    grade e a barra e lista derivada).
 
 ** As tecnologias e os passos
 

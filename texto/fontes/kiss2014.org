@@ -183,25 +183,23 @@
 - Observação: as sete interfaces estão na p. 11 (entrada do §17); Kiss as
   chama de /case studies/, e o 7GUIs, de /tasks/.
 - Conferido: 2026-10-06.
-* [[file:../comparacao.org::Das sete interfaces, quatro adaptam][comparacao: Das sete interfaces, quatro adaptam]] (os quatro casos), p. 17, 25, 40 e 49
-- Frase: “Das sete interfaces, quatro adaptam casos do 7GUIs: o Contador,
-  o /Counter/; a Reserva de Passagem, o /Flight Booker/ [...]; a
-  Planilha, o /Cells/; e o Desenhador de Círculos, o /Circle Drawer/
-  (Kiss, 2014, p. 17, 25, 40 e 49).”
+* [[file:../comparacao.org::Das cinco interfaces, três adaptam][comparacao: Das cinco interfaces, três adaptam]] (os três casos), p. 17, 25 e 49
+- Frase: “Das cinco interfaces, três adaptam casos do 7GUIs: o Contador,
+  o /Counter/; a Reserva de Passagem, o /Flight Booker/ [...]; e a
+  Planilha, o /Cells/ (Kiss, 2014, p. 17, 25 e 49).”
 - Trecho: “3.3 Counter / Challenges: understanding the basic ideas of a
   language/toolkit and the essential scaffolding” (p. 17); “3.5 Flight
-  Booker / Challenges: working with constraints” (p. 25); “3.8 Circle
-  Drawer / Challenges: implementing undo/redo functionality, custom
-  drawing, implementing dialog control” (p. 40); “3.9 Cells /
+  Booker / Challenges: working with constraints” (p. 25); “3.9 Cells /
   Challenges: implementing change propagation” (p. 49).
-- Lido em: =acervo/kiss2014-oo-fp-gui.pdf=, p. 23, 31, 46 e 55 do PDF.
+- Lido em: =acervo/kiss2014-oo-fp-gui.pdf=, p. 23, 31 e 55 do PDF.
 - Observação: o nome 7GUIs é o do repositório da dissertação (Apêndice
   A, p. 114). Até 2026-10-31, a frase dizia o Formulário e o /Flight
-  Booker/ com a p. 11, a dos sete casos, e as outras três adaptações
-  entraram com o conjunto de 2026-10-22 (ADR 0002).
-- Conferido: 2026-10-31.
-* [[file:../comparacao.org::Das sete interfaces, quatro adaptam][comparacao: Das sete interfaces, quatro adaptam]] (a assincronia), p. 77
-- Frase: “A Busca traz o cancelamento de uma requisição já começada,
+  Booker/ com a p. 11, a dos sete casos, e as outras adaptações
+  entraram com o conjunto de 2026-10-22; o /Circle Drawer/ (p. 40) saiu
+  com o conjunto de cinco, em 2026-11-09 (ADR 0002).
+- Conferido: 2026-10-31; a frase, em 2026-11-10.
+* [[file:../comparacao.org::Das cinco interfaces, três adaptam][comparacao: Das cinco interfaces, três adaptam]] (a assincronia), p. 77
+- Frase: “O Login traz o cancelamento de uma tentativa já começada,
   cuja resposta atrasada nunca aparece, comportamento assíncrono que
   nenhum dos casos do 7GUIs testa, como reconhece Kiss (2014, p. 77).”
 - Trecho: “It could be held against our case studies that none of them
@@ -210,9 +208,10 @@
   Timer) with a case study similar to this example” (nota 26, p. 77).
 - Lido em: =acervo/kiss2014-oo-fp-gui.pdf=, p. 83 do PDF.
 - Observação: o exemplo da nota é o realce de sintaxe que cancela a
-  computação anterior a cada texto novo, como a Busca cancela a busca
-  anterior a cada tecla.
-- Conferido: 2026-10-31.
+  computação anterior a cada texto novo, como o Login cancela a tentativa
+  anterior a cada clique em Entrar; até 2026-11-09, a frase era da Busca,
+  que saiu do conjunto (ADR 0002).
+- Conferido: 2026-10-31; a frase, em 2026-11-10, no PDF, p. 83.
 * [[file:../comparacao.org::A avaliação se faz em três \[\[glspl:rodada\]\]][comparacao: A avaliação se faz em três rodadas]], p. 3
 - Frase: “A avaliação se faz em três rodadas, cada uma mais estreita que
   a anterior, como as de Kiss (2014, p. 3): a primeira responde à P1, e a
