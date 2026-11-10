@@ -143,7 +143,9 @@ exportar() {
 
 montar() {
   # Versão nova: os fontes da árvore, com os .tex exportados por exportar().
-  cp texto/latex/tcc.tex "$OUT/novo/latex/"
+  # O glossario.tex vem junto, porque o bin/latexdiff-tcc.sh o lê ao lado do
+  # tcc.tex de cada lado.
+  cp texto/latex/tcc.tex texto/latex/glossario.tex "$OUT/novo/latex/"
   cp -r texto/latex/apendices "$OUT/novo/latex/"
   "$REPO/bin/latexdiff-tcc.sh" "$OUT/base/latex/tcc.tex" "$OUT/novo/latex/tcc.tex" \
     >"$OUT/$JOB.tex.tmp" 2>"$OUT/latexdiff.log" &&
