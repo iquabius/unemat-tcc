@@ -23,15 +23,16 @@ fontes"). As interfaces pequenas isolam uma escolha de projeto, mas não
 mostram o que só aparece em programa grande (seção "Programas de
 brinquedo: isolar uma escolha e o limite do tamanho").
 
-Em 2026-11-06, a análise fica na web, com quatro tecnologias (Web
-Component, Lit, React e Solid) nas sete interfaces, 28 implementações
+Em 2026-11-10, a análise fica na web, com quatro tecnologias (Web
+Component, Lit, React e Solid) nas cinco interfaces, 20 implementações
 (ADRs 0002 e 0013), em três rodadas (ADR 0029): a primeira constrói as
-sete; a segunda tem 13 mudanças de comportamento, entre funcionalidades
-e requisitos de combinação de eventos; a terceira muda só a forma, e a
-descrição dela nesta nota, na Reserva de Passagem e no Placar ao Vivo, para a
-biblioteca que o ecossistema de cada tecnologia mais usa, é de
-2026-10-29, anterior ao ADR 0029 de 2026-11-06 (seção "A terceira rodada
-e os trabalhos futuros"). Antes,
+cinco; a segunda tem 12 mudanças de comportamento, entre funcionalidades
+e requisitos de combinação de eventos; a terceira muda só a forma, no
+Login com Quarentena e no Placar ao Vivo, em seis passos por interface,
+e a descrição dela nesta nota, na Reserva de Passagem e no Placar ao
+Vivo, para a biblioteca que o ecossistema de cada tecnologia mais usa, é
+de 2026-10-29, anterior ao ADR 0029 de 2026-11-10 (seção "A terceira
+rodada e os trabalhos futuros"). Antes,
 em 2026-10-11, o autor decidiu avaliar em três rodadas e percorrer as 14
 DCs; em 2026-10-12, trocou as interfaces e levou a segunda rodada às
 cinco de então, pela realidade de cada uma (seção "*Benchmark* de
@@ -76,7 +77,7 @@ coisa.
 | Fonte | O que sustenta | Onde |
 |---|---|---|
 | SIM, S. E.; EASTERBROOK, S.; HOLT, R. C. *Using benchmarking to advance research: a challenge to software engineering*. ICSE 2003, p. 74-83. DOI 10.1109/icse.2003.1201189 | *Benchmark* é "um teste ou conjunto de testes usado para comparar o desempenho de ferramentas ou técnicas alternativas", com três componentes: comparação motivadora, amostra de tarefas ("representativa" das tarefas da prática, como substitutas) e medidas de desempenho, que "podem ser quantitativas ou qualitativas", feitas "por um computador ou por uma pessoa". Um conjunto de testes sem medida de desempenho é um proto-*benchmark*, às vezes chamado de "estudos de caso ou exemplares" | §3.2; a cópia do autor (cs.toronto.edu) e a do ResearchGate são o mesmo arquivo, sem a paginação dos anais (p. 74-83); a do IEEE (`acervo/sim2003-benchmarking.pdf`) também não a imprime, mas tem as dez páginas dos anais, e a p. 3 dela, com a *Task Sample*, é a p. 76 (conferido em 2026-10-14) |
-| idem | **Ressalva a declarar nas limitações:** a teoria trata de *benchmarks* criados e usados por uma comunidade de pesquisa; os "criados por um único indivíduo ou laboratório e pouco usados" tendem a não ter o mesmo impacto. Em 2026-10-19, as sete interfaces do TCC são de um só autor; quatro partem do 7GUIs, que tem implementações de terceiros, e três não (ADR 0002) | §3.1 |
+| idem | **Ressalva a declarar nas limitações:** a teoria trata de *benchmarks* criados e usados por uma comunidade de pesquisa; os "criados por um único indivíduo ou laboratório e pouco usados" tendem a não ter o mesmo impacto. Em 2026-11-09, as cinco interfaces do TCC são de um só autor; três partem do 7GUIs, que tem implementações de terceiros, e duas não (ADR 0002) | §3.1 |
 | STOL, K.-J.; FITZGERALD, B. *The ABC of software engineering research*. ACM TOSEM, v. 27, n. 3, art. 11, 2018. DOI 10.1145/3241743 | Estudos de *benchmarking* que comparam técnicas por critérios predefinidos pertencem à estratégia de experimento de laboratório, porque o pesquisador monta um ambiente artificial (*contrived*); limitações inerentes: contexto abstrato ou irreal e validade interna à custa da externa. Serve para enquadrar o delineamento e as limitações, não como rótulo: os autores pensam em dados quantitativos | p. 11:15 e Tabela 5, p. 11:13-14 (versão publicada; na aceita, p. 1:13 e 1:15-16) |
 | RUNESON, P.; HÖST, M. *Guidelines for conducting and reporting case study research in software engineering*. Empirical Software Engineering, v. 14, n. 2, 2009. DOI 10.1007/s10664-008-9102-8 | As definições de estudo de caso que reúnem (Robson, Yin, Benbasat et al.) concordam em método empírico sobre fenômeno contemporâneo no seu contexto; estudos com "*toy programs*" ficam excluídos "por falta de contexto real" | p. 134 (§2.1) e p. 139 |
 | KITCHENHAM, B. A. *Evaluating software engineering methods and tool, part 1: the evaluation context and evaluation methods*. ACM SIGSOFT Software Engineering Notes, v. 21, n. 1, p. 11-15, 1996. DOI 10.1145/381790.381795 | Na DESMET, toda avaliação é comparativa (p. 11). *Benchmarking* é rodar testes padronizados com ferramentas alternativas e medir o desempenho relativo; a escolha dos testes é subjetiva, as medidas costumam ser objetivas, e é mais útil quando a ferramenta "não exige perícia humana" (p. 14). Por esse critério, o TCC não é *benchmarking*. A avaliação qualitativa ou subjetiva (p. 12), característica por característica, é a *feature analysis*, que "pode ser feita por uma única pessoa" (p. 14); nessa forma é a triagem (*qualitative screening*): um só indivíduo escolhe as características e a escala e avalia, em geral com base na literatura sobre as ferramentas, e não no uso delas (p. 15). O TCC fica entre a triagem e o estudo de caso qualitativo, feito após o uso num projeto real (p. 15): o avaliador usa as notações, mas em interfaces pequenas | p. 11, 12, 14 e 15; partes 2 e 3 (v. 21, n. 2 e n. 4) tratam da escolha do método |
@@ -95,32 +96,40 @@ coisa.
   capítulo 3, escolhidos para refletir desafios "fundamentais" da
   programação de interfaces, simples e baseados em exemplos existentes
   (p. 11).
-- Em 2026-10-22, quatro das sete interfaces vêm do 7GUIs (ADR 0002): o
+- Em 2026-11-09, três das cinco interfaces vêm do 7GUIs (ADR 0002): o
   Contador, o *Counter* (§3.3, p. 17), a base em que a primeira leitura
   registra o básico de cada tecnologia; a Reserva de Passagem, o *Flight
-  Booker* (§3.5, p. 25) levado à passagem de ônibus; a planilha, o
-  *Cells* (§3.9, p. 49) em oito células numa coluna; e o Desenhador de Círculos
-  (§3.8, p. 40). De 2026-10-19 a 2026-10-22, o conversor de moedas, o
-  *Temperature Converter* (§3.4, p. 21), ocupava o lugar do Contador, e
-  a coordenação nos dois sentidos dele passou ao campo do diâmetro do
-  Desenhador de Círculos, na segunda rodada (ADR 0029). A Busca, o Login com Quarentena e o
-  Placar ao Vivo não vêm do 7GUIs: o Login adapta Berry e Serrano
-  (2020), e o Placar, Meijer (2012). Até 2026-10-11, três interfaces
+  Booker* (§3.5, p. 25) levado à passagem de ônibus; e a planilha, o
+  *Cells* (§3.9, p. 49) em oito células numa coluna. O Login com
+  Quarentena e o Placar ao Vivo não vêm do 7GUIs: o Login adapta Berry e
+  Serrano (2020), e o Placar, Meijer (2012). De 2026-10-22 a 2026-11-09,
+  eram sete, com o Desenhador de Círculos (§3.8, p. 40), do 7GUIs, e a
+  Busca com Sugestões, sem fonte única. De 2026-10-19 a 2026-10-22, o
+  conversor de moedas, o *Temperature Converter* (§3.4, p. 21), ocupava
+  o lugar do Contador; a coordenação nos dois sentidos dele passou ao
+  campo do diâmetro do Desenhador de Círculos e, com a saída do
+  Desenhador, à duração da viagem na Reserva de Passagem, na segunda
+  rodada (ADR 0029). Até 2026-10-11, três interfaces
   partiam do 7GUIs: o Contador, o *Counter* (§3.3, p. 17); o Formulário,
   do *Flight Booker*; e a Lista filtrável, com o filtro por prefixo do
   *Crud* (§3.7, p. 34); de 2026-10-12 a 2026-10-19, só o Formulário.
 - Assincronia: o *Timer* (§3.6, p. 30) trata de concorrência entre o
   relógio e o usuário; nenhuma das sete do 7GUIs tem requisição com
-  respostas fora de ordem e cancelamento, como a Busca, e o próprio Kiss
-  sugere trocar o *Timer* por uma interface assíncrona (p. 77, nota 26).
+  respostas fora de ordem e cancelamento, como o filtro dos jogos do
+  Placar ao Vivo na segunda rodada (a Busca até 2026-11-09), e o próprio
+  Kiss sugere trocar o *Timer* por uma interface assíncrona (p. 77, nota
+  26).
 - Estado compartilhado: o *Cells* (§3.9, p. 49) propaga alterações entre
   células; na planilha, a barra de fórmula lê e altera a célula
   selecionada junto com a grade (ADR 0002). Até 2026-10-11, o estado
   compartilhado vinha do Carrinho e, de 2026-10-12 a 2026-10-19, do
   Quadro de tarefas.
-- Desfazer e controle de diálogo: o Desenhador de Círculos (§3.8, p. 40) traz o
-  desfazer e o refazer e o diálogo que ajusta o diâmetro do círculo
-  escolhido (ADR 0002); o desfazer estava antes no Carrinho e no Quadro.
+- Desfazer e controle de diálogo: o Desenhador de Círculos (§3.8, p. 40)
+  trazia o desfazer e o refazer e o diálogo que ajusta o diâmetro do
+  círculo escolhido; saiu do conjunto em 2026-11-09 (ADR 0002), e o
+  desfazer não está nas exigências das cinco interfaces
+  (`docs/exigencias-de-coordenacao.md`); antes dele, o desfazer estava no
+  Carrinho e no Quadro.
 
 ## As DCs de Kiss e as 14 do TCC
 
@@ -261,7 +270,7 @@ antes, em cada versão. Trechos conferidos no PDF; página impressa.
 | Kiss 2014 | a lacuna da 2.ª rodada abre o capítulo dela: a FRP é jovem, e "not enough experience applying it to GUI programming has been gathered" | p. 58 | onde fica a lacuna de cada rodada |
 | Kiss 2014 | "The time unfortunately ran out for the other case studies" | p. 96 | risco: o prazo escolhe as interfaces da rodada estreita |
 | Kiss 2014 | trabalho futuro: requisito assíncrono, animações, arrastar e soltar; "the difficulty lies in incorporating these additional aspects [...] without bloating them up too much"; tarefas maiores "would not be examined comprehensively in detail" | p. 103-104 | precedente da segunda rodada e o limite dela |
-| Kiss 2014 | "none of them really tests such an asynchronous behavior which is a fair criticism"; propõe trocar o Timer | p. 77, nota 26 | a Busca e a troca de interfaces |
+| Kiss 2014 | "none of them really tests such an asynchronous behavior which is a fair criticism"; propõe trocar o Timer | p. 77, nota 26 | a troca de interfaces; a Busca respondia a ela até 2026-11-09 (ADR 0002) |
 | Kiss 2014 | "the toolkit in general played the most crucial role"; "A good toolkit can cover potential deficits in the paradigm and/or language"; o *toolkit* dominou Counter, Temperature Converter, Flight Booker e Timer, o paradigma o Circle Drawer | p. 56 | diferença: Kiss mede num tamanho dado; o TCC acompanha o crescimento |
 | Kiss 2014 | os construtos especiais do *toolkit* "would probably not sustain more complex interactions" | p. 57 | hipótese da segunda rodada |
 | Kiss 2014 | EasyBind evitado, porque "we would have needed to introduce another library" | p. 55, nota 32 | controle das dependências (ADR 0013) |
@@ -366,7 +375,9 @@ fonte em 2026-10-25.
 Conclusão: literatura, repositórios e comunidades convergem nos
 requisitos de combinação de eventos da Busca: esperar a pausa, cancelar
 a requisição em andamento, mostrar só a resposta mais recente, tratar
-falha e nova tentativa e guardar respostas. O desfazer e o controle de
+falha e nova tentativa e guardar respostas. A Busca saiu do conjunto em
+2026-11-09, e a espera e o cancelamento passaram ao filtro dos jogos do
+Placar ao Vivo, na segunda rodada (ADRs 0002 e 0029). O desfazer e o controle de
 diálogo têm apoio na literatura e nos repositórios, e pouco nas
 comunidades. A pesquisa foi de três subagentes; em 2026-10-25, cada
 número se releu na fonte e cada página no PDF de `acervo/`.
@@ -434,14 +445,17 @@ lista.
 
 Protótipos de 2026-10-12.
 
-Conclusão: em 2026-10-22, a segunda rodada tem as 13 mudanças do ADR
-0029 nas sete interfaces do ADR 0002: a lista de contadores no
-Contador; a volta empurrada pela ida na Reserva de Passagem; a espera
-de 300 ms e o *combobox* na Busca; a quarentena e o "lembrar meu nome"
-no Login com Quarentena; a reconexão, o bolão e a frequência de
-atualização no Placar ao Vivo; a referência circular na planilha; e
-arrastar, salvar e o campo do diâmetro no Desenhador de Círculos. Até
-2026-10-22, eram 12, com a escolha da moeda no conversor de moedas. A Reserva de Passagem perdeu o
+Conclusão: em 2026-11-09, a segunda rodada tem as 12 mudanças do ADR
+0029 nas cinco interfaces do ADR 0002: a lista de contadores e a
+reordenação deles no Contador; a volta empurrada pela ida e a duração
+da viagem na Reserva de Passagem; o "lembrar meu nome" e a quarentena
+no Login com Quarentena; a reconexão, o bolão, a frequência de
+atualização e o filtro dos jogos, com a espera de 300 ms, no Placar ao
+Vivo; e a referência circular e o salvamento de cada célula na
+planilha. De 2026-10-22 a 2026-11-09, eram 13, com a espera de 300 ms
+e o *combobox* na Busca e o arrastar, o salvar e o campo do diâmetro no
+Desenhador de Círculos; até 2026-10-22, 12, com a escolha da moeda no
+conversor de moedas. A Reserva de Passagem perdeu o
 assistente, a verificação do e-mail e as poltronas, e o Quadro de
 tarefas saiu do conjunto. Os protótipos de 2026-10-12 sustentaram o
 passo anterior: o conjunto de então deixava a orquestração de eventos só
@@ -476,11 +490,13 @@ eles e não reconferidos. Código e números em
 | Passageiros dinâmicos na Reserva de Passagem (então Formulário) | +55/+61/+61; uma armadilha de identidade diferente por notação, invisível ao `tsc` | fica fora (ADR 0029) |
 | Filtro no Quadro | +25/+30/+24; não interfere no desfazer | fica fora (ADR 0029); o Quadro saiu do conjunto em 2026-10-19 (ADR 0002) |
 
-Acessibilidade: em 2026-10-19, os dois requisitos de acessibilidade da
+Acessibilidade: em 2026-11-09, os dois requisitos de acessibilidade da
 segunda rodada e a regra das mensagens de status da primeira vêm da WCAG
-2.2 (W3C, 2024-12-12): 2.1.1 e o padrão *Combobox* do WAI-ARIA APG na
-Busca, 2.2.2 na frequência de atualização do Placar ao Vivo e 4.1.3 nas
-mensagens de status (ADR 0029). O terceiro de 2026-10-12, 2.4.3 e 3.3.1
+2.2 (W3C, 2024-12-12): 2.5.7 e o *listbox* reordenável do WAI-ARIA APG
+na reordenação dos contadores, 2.2.2 na frequência de atualização do
+Placar ao Vivo e 4.1.3 nas mensagens de status (ADR 0029). De
+2026-10-19 a 2026-11-09, o primeiro era 2.1.1 e o padrão *Combobox* do
+APG na Busca, que saiu com ela. O terceiro de 2026-10-12, 2.4.3 e 3.3.1
 no assistente com foco gerenciado da Reserva de Passagem (então
 Formulário), saiu com o assistente. Nos protótipos, o foco foi o ponto
 em que os declarativos voltam ao imperativo (`useRef` com `useEffect` no
@@ -705,3 +721,12 @@ na Reserva de Passagem e no Placar ao Vivo (ADR 0029), e o parágrafo do
 estado da análise mudou com ela. Entrou a seção "A terceira rodada e os
 trabalhos futuros", com as fontes da busca de 2026-10-27 que a P1.2 não
 cita e que a conclusão pode usar.
+
+Em 2026-11-10, a nota passou às cinco interfaces de 2026-11-09, sem a
+Busca com Sugestões e o Desenhador de Círculos (ADR 0002), e às rodadas
+do ADR 0029 de 2026-11-10: o parágrafo do estado da análise, a ressalva
+de Sim et al. na tabela do rótulo, a seção "O 7GUIs e as interfaces", a
+conclusão de "Requisitos típicos de interface para a segunda rodada", a
+conclusão e a acessibilidade de "*Benchmark* de notação e requisitos da
+segunda rodada" e a linha da nota 26 de Kiss. As tabelas dos protótipos
+e as entradas deste histórico ficam como estavam.

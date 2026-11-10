@@ -4,7 +4,7 @@ Referência. A diferença entre o WebSocket (RFC 6455; a API `WebSocket`
 do WebSockets Standard da WHATWG) e os *Server-Sent Events* (a API
 `EventSource` do HTML Standard da WHATWG), pelas fontes primárias, e o
 que cada um atende de nascença nas exigências de coordenação do Placar
-ao Vivo, a única das sete interfaces com conexão viva. Serviu à decisão
+ao Vivo, a única das cinco interfaces com conexão viva. Serviu à decisão
 do protocolo do Placar ao Vivo (tcc-jjzc; ADRs 0029 e 0031) e serve ao
 texto onde a diferença couber. Em 2026-10-31, a biblioteca do
 ecossistema foi aos trabalhos futuros, o Placar ao Vivo ficou no SSE em
@@ -147,3 +147,6 @@ Em 2026-10-28, a seção "Consequência para o delineamento" ganhou a
 decisão de 2026-10-25 e a data em que o código a seguiu, e, depois da
 conclusão, entrou o parágrafo da decisão, que aponta para ela; a
 abertura passou a dizer que a nota serviu à decisão.
+
+Em 2026-11-10, a abertura passou às cinco interfaces do ADR 0002 de
+2026-11-09.

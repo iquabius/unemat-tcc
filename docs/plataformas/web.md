@@ -285,9 +285,10 @@ tecnologias.
 ## Prós e contras de cada escolha do ADR 0013
 
 Cada tecnologia que o ADR 0013 pôs na análise ou deixou fora, com o
-argumento a favor e o contra, as fontes e o tipo de evidência. Na
-análise ficam o Web Component, o Web Component com *signals*, o React e
-o Solid, nas sete interfaces; o Lit e o Angular com *signals* saíram em
+argumento a favor e o contra, as fontes e o tipo de evidência. Em
+2026-10-19, na análise ficavam o Web Component, o Web Component com
+*signals*, o React e o Solid, nas sete interfaces de então (cinco desde
+2026-11-09, ADR 0002); o Lit e o Angular com *signals* saíram em
 2026-10-19, e o que valia para eles até 2026-10-18 fica com a data; o
 jQuery, o Angular com RxJS, o Svelte e o Vue continuam fora. As fontes
 revisadas de cada tecnologia fora do TCC, com a célula e o que falta
@@ -505,8 +506,9 @@ para ela entrar, estão em `docs/plataformas/alternativas.md` (desde
    somam e falha quando um muda a leitura de outro, como a montagem em
    JSX pode mudar a leitura da ligação; a parte que vem só da
    re-renderização se lê no passo do Web Component ao Lit, que muda com a
-   ligação também a montagem e, no Desenhador de Círculos e na Planilha, a
-   alteração por cópia (ADRs 0013 e 0040). No Web Component com
+   ligação também a montagem e, na Planilha, a alteração por cópia, como
+   no Desenhador de Círculos até ele sair, em 2026-11-09 (ADRs 0002, 0013
+   e 0040). No Web Component com
    *signals*, o corpo de cada efeito ainda é uma escrita no DOM, e o
    texto precisa mostrar o sinal escrito do granular para o leitor não o
    tomar por imperativo (ADR 0021).
@@ -905,7 +907,8 @@ tem um `estilo.css` que as tecnologias importam e citam por classes, e o
 tecnologias prontas, e no tamanho do *canvas*, no domínio. Ali o dialeto
 difere: `style={{ left: posicaoDoMenu.x }}` no React, com o número que
 ganha `px` sozinho; `` left: `${posicaoDoMenu().x}px` `` no Solid; e
-`this.menu.style.left` no Web Component. O que o `estilo.css` comum
+`this.menu.style.left` no Web Component. Esse `style` sai com o
+Desenhador de Círculos, que deixou o conjunto em 2026-11-09 (ADR 0002). O que o `estilo.css` comum
 deixa de fora é o idioma do ecossistema, o Tailwind no JSX e o `<style>`
 no *shadow root* dos *widgets*, e as DCs não veem a mistura de estilo e
 componente (ADR 0041).
@@ -1019,3 +1022,10 @@ oficial", o par Web Component × Lit e o Lit e o React como um modelo
 com duas notações (ADR 0021), a entrada do Lit em "Prós e contras de
 cada escolha do ADR 0013" e o item 9 de "Desvantagens a reconhecer no
 texto", que dizia o imperativo contra a re-renderização sem par direto.
+
+Em 2026-11-10, a nota passou às cinco interfaces do ADR 0002 de
+2026-11-09, sem a Busca com Sugestões e o Desenhador de Círculos: a
+abertura de "Prós e contras de cada escolha do ADR 0013" ganhou a data
+de 2026-10-19, o item 9 de "Desvantagens a reconhecer no texto" deixa a
+alteração por cópia na Planilha, e "No TCC", de "Onde ficam o estilo e
+o *layout*", diz que o `style` do menu sai com o Desenhador.

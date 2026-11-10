@@ -7,7 +7,7 @@ comparação se mostra no texto. Os trechos de outras fontes sobre a
 viscosidade e as rodadas estão em `docs/metodo-da-avaliacao.md`, seção
 "Rodadas e crescimento do código".
 
-**Conclusão.** Em 2026-11-06, o delineamento compara as implementações de
+**Conclusão.** Em 2026-11-10, o delineamento compara as implementações de
 duas formas, que respondem a perguntas diferentes, e o que as separa é o que
 fica fixo:
 
@@ -17,7 +17,7 @@ fica fixo:
   lido sozinho, e a das duas leituras que atravessam a propagação (ADR 0029);
 - a **comparação com a mesma mudança** fixa um objetivo e o cumpre em cada
   notação: é o teste de viscosidade de Green e Petre (1996, p. 162), com o
-  `git diff` no lugar do tempo de edição (ADR 0029). É a das 13 mudanças da
+  `git diff` no lugar do tempo de edição (ADR 0029). É a das 12 mudanças da
   segunda rodada; os dois lances que se repetem nas escadas da terceira,
   comparados entre si, têm a mesma forma (seção "Um passo da terceira rodada:
   ilustração").
@@ -38,10 +38,11 @@ estende à terceira rodada o `git diff` de cada mudança, ainda é de antes do A
 **Os exemplos são ilustração do instrumento.** A avaliação do autor não começou,
 e nenhum trecho aqui dá posição a um modelo de programação. Os pares foram
 escolhidos para ficar longe da leitura: um passo que o núcleo não lê, uma
-refatoração fora das 13 mudanças, em que uma das tecnologias saiu da análise, e
-um passo que não existe no repositório. O histórico guarda também a retirada da
-espera de 300 ms da Busca, o inverso de uma das 13 mudanças; ela fica de fora,
-porque anteciparia a leitura da segunda rodada.
+refatoração fora das 12 mudanças, numa interface e numa tecnologia que saíram
+da análise, e um passo que não existe no repositório. O histórico guarda também
+a retirada da espera de 300 ms da Busca, o inverso da espera que, em 2026-11-09,
+passou ao filtro dos jogos do Placar ao Vivo, uma das 12 mudanças (ADR 0050); ela
+fica de fora, porque anteciparia a leitura da segunda rodada.
 
 **Fontes centrais.** Green e Petre 1996 (`green1996d`), a mesma mudança em cada
 versão; Blackwell e Green 2003 (`blackwell2003`), as duas viscosidades; e, sem
@@ -64,7 +65,7 @@ Com o mesmo comportamento:
 Com a mesma mudança:
 
 - o que fica fixo: um objetivo que começa falso, termina verdadeiro e se diz
-  sem nomear a notação; o comportamento muda nas 13 mudanças da segunda rodada
+  sem nomear a notação; o comportamento muda nas 12 mudanças da segunda rodada
   e pode ficar igual, como no exemplo abaixo;
 - os dois lados: o antes e o depois, na mesma notação;
 - quantas saídas do `git diff`: uma por notação, e a comparação é entre elas;
@@ -110,19 +111,19 @@ No grafo de uma interface, cada nó é uma versão, nomeada pela coluna e
 pelo conjunto de mudanças que ela tem (decisões do autor em 2026-11-08,
 `GLOSSARY.md`), e a regra se lê nas arestas: a mudança, em linha cheia, vai
 pela saída do `git diff`; a refatoração, tracejada, e todo par de
-colunas, lado a lado. O grafo da Busca abaixo segue o ADR 0050 e mostra
-só uma das colunas novas; a espera, em coral, é a mesma mudança em três
-lugares:
+colunas, lado a lado. O grafo do Placar ao Vivo abaixo segue o ADR 0050,
+mostra só uma das colunas novas e põe as três primeiras mudanças numa
+aresta só; o filtro dos jogos, em coral, é a mesma mudança em três lugares:
 
 ```mermaid
 flowchart TB
   subgraph react["React"]
-    R0["{ }<br>1.ª rodada"] -->|combobox| R1["{combobox}<br>2.ª rodada"]
-    R1 -->|espera| R2["{combobox, espera}<br>2.ª rodada"]
-    R0 -->|espera| A["{espera}<br>sobre a 1.ª rodada"]
+    R0["{ }<br>1.ª rodada"] -->|reconexão, bolão, frequência| R1["{reconexão, bolão, frequência}<br>2.ª rodada"]
+    R1 -->|filtro| R2["{reconexão, bolão, frequência, filtro}<br>2.ª rodada"]
+    R0 -->|filtro| A["{filtro}<br>sobre a 1.ª rodada"]
   end
   subgraph reducer["React com useReducer"]
-    U1["{combobox}<br>refatoração"] -->|espera| U3["{combobox, espera}<br>na notação nova"]
+    U1["{reconexão, bolão, frequência}<br>refatoração"] -->|filtro| U3["{reconexão, bolão, frequência, filtro}<br>na notação nova"]
   end
   R1 -.-> U1
   classDef cinza fill:#F1EFE8,stroke:#5F5E5A,color:#2C2C2A
@@ -217,11 +218,12 @@ B, e não o que custa mudar B (leitura nossa).
 
 ## Com a mesma mudança: o termo da Busca no Solid e no Angular
 
-Um par real, fora das 13 mudanças. O commit 1cb5200e, de 2026-10-17, faz o mesmo
+Um par real, fora das 12 mudanças. O commit 1cb5200e, de 2026-10-17, faz o mesmo
 em duas implementações da Busca: a função `buscar()` passa a receber o termo já
-sem os espaços das pontas. O Solid está hoje em
+sem os espaços das pontas. Em 2026-11-10, o Solid está em
 `interfaces-graficas/busca-com-sugestoes/nucleo/solid/src/main.tsx:43` e `:86`,
-e o Angular com *signals* saiu do repositório no commit 836c6115.
+que sai do repositório com a Busca (ADR 0002), e o Angular com *signals* saiu
+no commit 836c6115.
 
 Os objetivos, à maneira de Roast e Siddiqi (1996, p. 4):
 
@@ -232,7 +234,7 @@ Os objetivos, à maneira de Roast e Siddiqi (1996, p. 4):
   e quem a chama passa o termo pronto.
 
 O comportamento fica igual neste par, e a mudança é da organização do código:
-uma refatoração, fora das 18 da terceira rodada. O que a faz a mesma mudança é o
+uma refatoração, fora das 12 da terceira rodada. O que a faz a mesma mudança é o
 objetivo que começa falso e que se diz com as mesmas palavras nas duas notações
 (leitura nossa).
 
@@ -407,7 +409,7 @@ Publicada, em BASIC e Prolog, sem interface gráfica:
 Ilustração do instrumento, sem posição, sobre o commit 1cb5200e:
 
 - mudança: `buscar()` recebe o termo pronto, com as duas condições acima;
-- nível: troca de assinatura, fora das 13 mudanças;
+- nível: troca de assinatura, fora das 12 mudanças;
 - repetição: 2 lugares no Solid, 2 no Angular com *signals*; as 2 linhas a mais do
   Angular são da formatação;
 - efeito dominó: depende da ordem; com o `trim()` de dentro apagado primeiro, a
@@ -487,10 +489,11 @@ Cuidados:
 - **"Mudança".** O termo geral (decisão do autor em 2026-11-06): um objetivo que
   começa falso e termina verdadeiro, no código ou na especificação; o commit é o
   que cada tecnologia escreve para cumpri-lo. Os casos têm nome: a mudança entre
-  rodadas, as 13 da segunda; a mudança dentro de uma rodada; a mudança no OpenSpec,
+  rodadas, as 12 da segunda; a mudança dentro de uma rodada; a mudança no OpenSpec,
   que é a entre rodadas e a interface nova; e a refatoração, em que o comportamento
-  fica igual. As 13 e as 18 não têm a mesma unidade: as 13 são objetivos, feitos em
-  cada tecnologia, e as 18 são 6 passos em 3 interfaces. Em 2026-11-06, o verbete
+  fica igual. As 12 mudanças e as 12 refatorações não têm a mesma unidade: as
+  mudanças são objetivos, feitos em cada tecnologia, e as refatorações são 6 passos
+  em 2 interfaces. Em 2026-11-06, o verbete
   do `GLOSSARY.md` ainda abre pela mudança do OpenSpec.
 - **A refatoração como mudança.** Roast e Siddiqi não a tratam. O apoio é indireto:
   a modificação pode mudar a estrutura sem conteúdo novo (Green e Blackwell 1998,
@@ -511,3 +514,9 @@ Escrita em 2026-11-06, a partir do achado Q3 de
 de Roast e Siddiqi em
 `tmp/revisao/2026-11-05-elos-da-cadeia/fichamento-roast-bhardwaz-courtney.md`,
 ambos fora do git.
+
+Em 2026-11-10, a nota passou às cinco interfaces do ADR 0002 e às rodadas
+do ADR 0029 de 2026-11-10: 12 mudanças na segunda rodada e 12 refatorações
+na terceira, em duas interfaces, e o grafo das versões, da Busca ao Placar
+ao Vivo, com o filtro dos jogos como a mudança comparada (ADR 0050). O par
+do termo da Busca fica como ilustração.
