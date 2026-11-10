@@ -1,4 +1,4 @@
-# 0002. Sete interfaces, quatro adaptadas do 7GUIs
+# 0002. Cinco interfaces, três adaptadas do 7GUIs
 
 2026-10-22. A análise, que lê os modelos de programação interface
 por interface, perde a comparação com as posições de Kiss (2014) e um
@@ -17,7 +17,7 @@ Critérios:
   número de interfaces;
 - uma base registra o básico de cada tecnologia no tamanho mínimo.
 
-Sete interfaces, quatro adaptadas do 7GUIs:
+Cinco interfaces, três adaptadas do 7GUIs:
 
 - Contador, o *Counter* (§3.3, p. 17), a base: "the essential
   scaffolding" (p. 17), em que a primeira leitura registra o básico de
