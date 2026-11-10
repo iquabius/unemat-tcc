@@ -305,7 +305,8 @@
 
    O =bin/latexdiff-ao-vivo.sh= mantém um PDF com o =latexdiff= de um
    commit contra a árvore de trabalho e o refaz a cada mudança em
-   =texto/*.org=, =texto/codigo/=, =texto/refs.bib= ou =texto/latex/tcc.tex=:
+   =texto/*.org=, =texto/codigo/=, =texto/refs.bib=, =texto/latex/tcc.tex=
+   ou =texto/latex/glossario.tex=:
    espera 2 s sem mudança, exporta os =.org= que mudaram (e os que puxam o
    código que mudou) com o =bin/exportar-org.sh=,
    gera o =.tex= marcado com =latexdiff --flatten=, compila com o
@@ -365,7 +366,11 @@
    =\textit= ou =\texttt= conta como uma palavra só, pelo
    =bin/fonte-no-latexdiff.py=: o que mudou sai apagado e reescrito
    inteiro, e o que não mudou, colado a uma mudança, pode entrar no bloco
-   dela. A figura TikZ que mudou sai duas vezes, pelo
+   dela. O verbete do glossário pós-textual cuja descrição mudou sai com
+   ela inteira duas vezes, a velha em vermelho e a nova em azul, só na
+   cor, pelo =bin/glossario-no-latexdiff.py=: o glossário entra pelo
+   =\loadglsentries= do preâmbulo, que o =latexdiff= não expande nem
+   marca. A figura TikZ que mudou sai duas vezes, pelo
    =bin/figura-no-latexdiff.py=: a velha numa moldura vermelha tracejada e
    a nova numa azul, com as palavras dos nós que saíram e entraram
    pintadas; a figura inteira nova ou apagada sai na moldura dela. Antes,

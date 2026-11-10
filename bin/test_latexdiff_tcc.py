@@ -26,8 +26,11 @@ preâmbulo, sem e com o minted do TCC, que pede o shell escape na
 compilação de teste, a pintada no argumento de cor de um comando do
 documento, a de dentro da matemática, a que aloca um comprimento, que só
 compila uma vez, a do argumento do \\textbf e a cujo \\newlength saiu
-dela. O CorDaPalavraPintada, sem o latexdiff, confere a cor da palavra
-pintada no nó de texto branco e no de texto preto.
+dela. O GlossarioMudado é um verbete do glossário com outra descrição e
+outro que saiu junto do uso dele, que o bin/glossario-no-latexdiff.py
+marca no lugar do \\loadglsentries, e a marca chama o \\dif@pagina do
+bin/anotar-latexdiff.py. O CorDaPalavraPintada, sem o latexdiff, confere
+a cor da palavra pintada no nó de texto branco e no de texto preto.
 
     python3 -m unittest discover -s bin -p 'test_*.py'
 """
@@ -122,15 +125,18 @@ def sem_comentarios(tex):
 @unittest.skipUnless(TEX, "sem latexdiff ou pdflatex no host")
 class Latexdiff(unittest.TestCase):
     CASO = None
+    GLOSSARIO = (None, None)  # o glossario.tex ao lado de cada tcc.tex
 
     @classmethod
     def setUpClass(cls):
         tmp = tempfile.TemporaryDirectory()
         cls.addClassCleanup(tmp.cleanup)
         cls.dir = Path(tmp.name)
-        for lado, texto in zip(("velho", "novo"), cls.CASO):
+        for lado, texto, gloss in zip(("velho", "novo"), cls.CASO, cls.GLOSSARIO):
             (cls.dir / lado).mkdir()
             (cls.dir / lado / "tcc.tex").write_text(texto, encoding="utf-8")
+            if gloss is not None:
+                (cls.dir / lado / "glossario.tex").write_text(gloss, encoding="utf-8")
         latexdiff = subprocess.run(
             HOST + [str(SCRIPT), str(cls.dir / "velho/tcc.tex"),
                     str(cls.dir / "novo/tcc.tex")],
@@ -142,14 +148,16 @@ class Latexdiff(unittest.TestCase):
         cls.erros = latexdiff.stderr
         (cls.dir / "latexdiff.tex").write_text(cls.tex, encoding="utf-8")
 
-    def compila(self):
-        """Compila o .tex e devolve o .log."""
-        pdf = subprocess.run(
-            HOST + ["sh", "-c", 'cd "$1" && exec pdflatex -interaction=nonstopmode '
-                    '-halt-on-error latexdiff.tex', "sh", str(self.dir)],
-            capture_output=True, text=True)
-        erros = [linha for linha in pdf.stdout.splitlines() if linha.startswith("!")]
-        self.assertEqual(pdf.returncode, 0, erros)
+    def compila(self, vezes=1):
+        """Compila o .tex e devolve o .log; o glossário só sai na segunda."""
+        for _ in range(vezes):
+            pdf = subprocess.run(
+                HOST + ["sh", "-c", 'cd "$1" && exec pdflatex -interaction=nonstopmode '
+                        '-halt-on-error latexdiff.tex', "sh", str(self.dir)],
+                capture_output=True, text=True)
+            erros = [linha for linha in pdf.stdout.splitlines()
+                     if linha.startswith("!")]
+            self.assertEqual(pdf.returncode, 0, erros)
         return (self.dir / "latexdiff.log").read_text(encoding="utf-8", errors="replace")
 
 
@@ -412,6 +420,49 @@ class DeclaracaoQueSaiuDaFigura(Latexdiff):
         # Cada versão compila sozinha, e o documento com elas, não.
         self.assertNotIn("figura=", sem_comentarios(self.tex))
         self.assertIn("não compila com as figuras", self.erros)
+
+
+def verbete(rotulo, descricao):
+    return (f"\\newglossaryentry{{{rotulo}}}{{name={{{rotulo}}},\n"
+            f"  description={{{descricao}}}}}\n")
+
+
+# O \dif@pagina faz as vezes do que o bin/anotar-latexdiff.py define.
+GLOSSARIES = ("\\usepackage{glossaries}\n\\makenoidxglossaries\n"
+              "\\loadglsentries{glossario}  % os termos\n"
+              "\\makeatletter\\newcommand\\dif@pagina{\\typeout{DIF-PAGINA}}"
+              "\\makeatother\n")
+
+
+class GlossarioMudado(Latexdiff):
+    """O verbete do núcleo muda de descrição, e o do entorno sai, junto do
+    único uso dele no texto: a descrição velha e a nova saem no glossário,
+    e o \\DELgls do texto apagado acha o rótulo que saiu."""
+    CASO = (documento("""\
+        O \\gls{nucleo} e o \\gls{entorno}.
+
+        \\printnoidxglossaries
+        """, GLOSSARIES), documento("""\
+        O \\gls{nucleo}.
+
+        \\printnoidxglossaries
+        """, GLOSSARIES))
+    GLOSSARIO = (verbete("nucleo", "As \\emph{sete} interfaces.")
+                 + verbete("entorno", "O Cycle.js."),
+                 verbete("nucleo", "As \\emph{cinco} interfaces."))
+
+    def test_compila_e_marca_a_pagina(self):
+        # Uma chamada por descrição marcada que sai no glossário: a do
+        # núcleo, com a velha e a nova; o entorno, sem uso, não sai.
+        self.assertEqual(self.compila(vezes=2).count("DIF-PAGINA"), 2)
+
+    def test_descricao_velha_e_nova_no_lugar_do_loadglsentries(self):
+        texto = sem_comentarios(self.tex)
+        self.assertNotIn("\\loadglsentries{glossario}", texto)
+        self.assertIn("\\DIFglsdel{As \\emph{sete} interfaces.} "
+                      "\\DIFglsadd{As \\emph{cinco} interfaces.}", texto)
+        self.assertIn("\\DIFglsdel{O Cycle.js.}", texto)
+        self.assertIn("\\DELgls{entorno}", texto)
 
 
 @unittest.skipUnless(TEX, "sem latexdiff ou pdflatex no host")

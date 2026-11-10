@@ -65,6 +65,16 @@
 # listagens e as figuras: recebe daqui o PICTUREENV, a que junta o verbatim
 # e o lstlisting.
 #
+# Glossário pós-textual (ADR 0047): ele entra pelo \loadglsentries do
+# preâmbulo, que o --flatten não expande, e o latexdiff não marca no PDF o
+# que muda no preâmbulo; o pdflatex lia o glossario.tex do diretório em que
+# compila, e o verbete mudado saía sem marca. O bin/glossario-no-latexdiff.py
+# põe no lugar da linha os verbetes do glossario.tex do lado de NOVO, com a
+# descrição mudada inteira, a velha em vermelho e a nova em azul. Ele lê os
+# dois glossario.tex dos diretórios de VELHO e NOVO, e não das cópias do
+# temporário, porque nelas o \emph e o \realce já foram trocados, e a troca
+# só se desfaz no que sai do latexdiff.
+#
 # Comandos de fonte (\emph, \textbf, \textit, \texttt): o latexdiff os
 # divide como comandos de texto e pode casar a abertura de um \emph apagado
 # com a de outro acrescentado parágrafos adiante, com um \par dentro do
@@ -116,6 +126,8 @@ latexdiff --flatten --packages=biblatex --config="$PICT" --config="$SIGLAS" \
   }
   { print }
   END { if (!feito) { print "latexdiff-tcc.sh: sem \\begin{document} na saída do latexdiff" > "/dev/stderr"; exit 1 } }' |
+  "$BIN/glossario-no-latexdiff.py" "$(dirname "$1")/glossario.tex" \
+    "$(dirname "$2")/glossario.tex" |
   "$BIN/marcar-quebras.py" "${PICT#PICTUREENV=}" |
   "$BIN/figura-no-latexdiff.py" "${PICT#PICTUREENV=}" \
     "$(cd "$(dirname "$2")" && pwd)" "$BIN/../texto/latex"
