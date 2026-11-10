@@ -48,7 +48,7 @@
   é a terceira das dez, contada a partir da 74 (conferido em 2026-11-01).
 - Conferido: 2026-10-06; de novo em 2026-11-03.
 * [[file:../latex/glossario.tex::newglossaryentry{benchmark}][glossario: benchmark de notação]], p. 76
-- Frase: “as sete interfaces são a amostra de tarefas, e a avaliação é a medida de desempenho”.
+- Frase: “as cinco interfaces são a amostra de tarefas, e a avaliação é a medida de desempenho”.
 - Trecho: a amostra de tarefas e as medidas de desempenho do /benchmark/; busca “Task Sample” e “Performance Measures”, p. 76.
 - Lido em: =acervo/sim2003-benchmarking.pdf=, p. 3 do PDF.
 - Conferido: 2026-11-04.
