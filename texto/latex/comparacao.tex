@@ -75,7 +75,7 @@ grade e a barra e lista derivada).
 \label{sec:as-tecnologias-e-os-passos}
 
 O \gls{nucleo} tem quatro \glspl{tecnologia}, o Web Component, o Lit, o
-React e o Solid, que implementam as sete interfaces na primeira e na segunda
+React e o Solid, que implementam as cinco interfaces na primeira e na segunda
 \gls{rodada} (Figura \ref{fig:grade-do-nucleo-e-do-entorno}).
 O Web Component é a forma do próprio navegador de criar elementos
 personalizados, sem biblioteca: uma classe que estende \texttt{HTMLElement} e que o
@@ -99,9 +99,9 @@ atualização.
 A documentação recomenda, na maioria das aplicações, tratar os dados como
 imutáveis, mas admite, quando o dado serve a um componente só, alterá-lo no
 lugar e pedir a atualização com \texttt{requestUpdate()} \cite{google2026e}.
-As implementações seguem a recomendação: no Desenhador de Círculos e na
-Planilha, a lista e os mapas, que no Web Component se alteram no lugar, se
-trocam por uma cópia, como no React.
+As implementações seguem a recomendação: na Planilha, os mapas das fórmulas e
+dos valores, que no Web Component se alteram no lugar, se trocam por uma
+cópia, como no React.
 
 No React, a tela se monta em JSX, marcação parecida com \gls{html} escrita
 dentro do JavaScript \cite{meta2026c}.
@@ -141,8 +141,8 @@ Os três passos entre as quatro \glspl{tecnologia} deixam a
 \gls{orquestracao} por atribuição.
 O passo do Web Component ao Lit muda a \gls{propagacao}, de manual a
 re-renderização, e, com ela, a \gls{montagem} das partes repetidas, que
-passa do \texttt{createElement} ao \texttt{map} no \emph{template}, e a alteração do estado no
-Desenhador de Círculos e na Planilha, do lugar à cópia.
+passa do \texttt{createElement} ao \texttt{map} no \emph{template}, e a alteração do estado na
+Planilha, do lugar à cópia.
 O passo do Lit ao React não muda nenhum eixo, porque os dois ficam na mesma
 célula, e serve de controle.
 Ele muda a \gls{montagem} da tela, do \emph{template} ao JSX, e o
@@ -173,9 +173,8 @@ usuários mais ativos \cite{stackoverflow2025}.
 O jQuery ficou de fora porque não organiza a tela em componentes: o passo dele
 ao Lit acrescentaria um componente onde não havia nenhum.
 
-Na terceira \gls{rodada}, na Busca, no Login e no Placar ao Vivo, o
-\gls{nucleo} anda também na \gls{orquestracao}, sem trocar de
-\gls{tecnologia}.
+Na terceira \gls{rodada}, no Login e no Placar ao Vivo, o \gls{nucleo}
+anda também na \gls{orquestracao}, sem trocar de \gls{tecnologia}.
 O Effect leva o Web Component à \gls{orquestracao} sequencial, em que o
 código espera o próximo evento e segue em ordem.
 O \texttt{useReducer} leva o React à \gls{orquestracao} por mensagem: cada evento
@@ -190,9 +189,9 @@ dependência se escreve com operadores sobre \glspl{fluxo-eventos} que
 nomeiam as fontes, como o \texttt{combineLatest} \cite{reactivex2026}.
 
 Depois da análise, o \gls{entorno} do \gls{nucleo}, o Cycle.js, parte do
-React com os derivados no RxJS, o último passo da terceira \gls{rodada}, na
-Busca, no Login e no Placar ao Vivo, e muda de uma vez a biblioteca de fluxos,
-o \gls{modelo-compon}, os efeitos e a \gls{montagem} da tela.
+React com os derivados no RxJS, o último passo da terceira \gls{rodada}, no
+Login e no Placar ao Vivo, e muda de uma vez a biblioteca de fluxos, o
+\gls{modelo-compon}, os efeitos e a \gls{montagem} da tela.
 A diferença nesse passo não se atribui a uma variável só, como nos casos de
 \textcite[p. 23]{kiss2014}, em que o \emph{toolkit} pesou mais que o
 \gls{paradigma}.
