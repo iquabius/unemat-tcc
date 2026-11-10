@@ -54,9 +54,9 @@ escala" fica na motivação.
 O objetivo geral compara, segundo as DCs, a usabilidade das notações de
 modelos de programação que vão do imperativo ao declarativo, em
 interfaces típicas da web, em TypeScript (ADR 0001). Os específicos
-implementam as sete interfaces no Web Component, no Lit, no React e no
+implementam as cinco interfaces no Web Component, no Lit, no React e no
 Solid, estendem-nas
-na segunda rodada e refatoram três delas na terceira, um modo por passo
+na segunda rodada e refatoram duas delas na terceira, um modo por passo
 (ADRs 0002, 0013 e 0029), avaliam-nas pelas 14 DCs em cada rodada (ADR
 0017) e sintetizam em duas camadas (decisão do autor em 2026-11-07). Os
 programas de processamento de listas, que não são passo para o objetivo
@@ -96,7 +96,7 @@ célula, e o leitor que recusa o critério do trabalho perde a síntese
 inteira (falha o quinto).
 Em vez de: só descrever na primeira rodada e dizer o que facilita só na
 modificação, pelo perfil publicado; usa só critério de fonte, mas a
-primeira rodada, que lê as sete interfaces nas quatro tecnologias do
+primeira rodada, que lê as cinco interfaces nas quatro tecnologias do
 núcleo, não diria nada a quem escolhe, e "usabilidade" mudaria de sentido entre as rodadas (falha o
 quinto).
 Em vez de: só a posição, sem o "facilita" em rodada nenhuma; é o que
@@ -122,8 +122,8 @@ distinguia os modos de cada eixo, a pergunta tripla não era
 verificável, e as listas não são passo para o objetivo geral (falha o
 segundo e o quarto).
 
-Custo: a resposta da P1.2 sai de três interfaces, sem as de
-gerenciamento de estado; a P1 diz um espectro, mais longo de ler que
+Custo: a resposta da P1.2 sai de duas interfaces, o Login e o Placar ao
+Vivo, sem as de gerenciamento de estado; a P1 diz um espectro, mais longo de ler que
 três nomes; o que não aparece no código, como o desempenho, fica fora;
 o título, a introdução e a análise do Contador em `comparacao.org` se
 reescrevem, e a mudança, a segunda desde a v0.12, se justifica ao curso

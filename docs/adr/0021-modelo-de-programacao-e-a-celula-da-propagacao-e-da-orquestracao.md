@@ -166,5 +166,5 @@ e a do Solid, *derived signals*, copiadas em `acervo/paginas-web/`;
 decisões de 2026-11-06 e 2026-11-07; o ADR 0049, com o critério da
 fronteira entre a re-renderização e o granular;
 `tmp/pesquisas/2026-10-28-dois-declarativos/` (fora do git), com os
-sinais nas sete interfaces; tarefas tcc-0ba, tcc-t1a, tcc-6gg e
+sinais em cada interface do conjunto de 2026-10-28; tarefas tcc-0ba, tcc-t1a, tcc-6gg e
 tcc-uji5.

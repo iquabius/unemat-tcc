@@ -20,7 +20,7 @@ Critérios:
 - a repetição entre rodadas e DCs sai na revisão da análise.
 
 A análise é por interface, com as 14 DCs e a tabela-síntese. As
-implementações do núcleo entram todas, as 28 da primeira rodada
+implementações do núcleo entram todas, as 20 da primeira rodada
 (ADR 0013 e ADR 0029), sem implementação a escolher. O capítulo da
 comparação (`texto/comparacao.org`) tem uma seção por interface, como
 o capítulo 3 de Kiss (2014, p. 17-55), com a especificação curta, as
@@ -31,9 +31,9 @@ cada uma em poucas linhas, citando as linhas da listagem em vez de
 repetir o trecho, e com "sem diferença" quando os modelos de
 programação não diferem nela, onde Kiss omite a dimensão (p. 12).
 Dentro da seção ficam as rodadas da interface: a segunda, com a saída
-do `git diff` de cada mudança e, na Busca, no Login e no Placar ao
-Vivo, também a da mudança comparada feita sobre o código da primeira
-rodada (ADR 0050); e, nessas três interfaces, a terceira, com os seis
+do `git diff` de cada mudança e, no Login e no Placar ao Vivo, também
+a da mudança comparada feita sobre o código da primeira rodada (ADR
+0050); e, nessas duas interfaces, a terceira, com os seis
 passos e as duas leituras sem código novo do ADR 0029. Cada passo e
 cada leitura entram no corpo, junto da análise, com as duas listagens
 lado a lado, sem o `+`, o `−` nem as cores do `git diff`, e a mudança
@@ -75,8 +75,7 @@ que DCs cada modelo difere naquela exigência, com a posição e, onde a
 célula diz "dividida", as posições com a interface de cada uma. O tipo
 que só uma interface traz leva a marca "uma interface", porque ali a
 posição não se separa da interface, e, nas colunas da terceira rodada,
-o que a Busca, o Login e o Placar ao Vivo não trazem leva "fora da
-rodada"; o Contador, sem exigência, fica só na tabela por DC (decisões
+o que o Login e o Placar ao Vivo não trazem leva "fora da rodada"; o Contador, sem exigência, fica só na tabela por DC (decisões
 do autor em 2026-11-07). A adequação à atividade (ADR 0014) fica fora
 das duas tabelas, numa subseção e numa tabela próprias, com uma linha
 por exigência e uma coluna por atividade. Da
@@ -154,12 +153,12 @@ Em vez de: as 14 mais as candidatas propostas depois (Blackwell et al.
 2001, p. 335-336; Green et al. 2006, p. 336-337); cobriria mais, mas as
 próprias fontes as declaram candidatas (falha o segundo).
 
-Custo: as listagens da primeira rodada somam 2.904 linhas, 1.488 do
-Web Component e do React, 790 do Lit e 626 do Solid (contagem de
-2026-11-04), e o capítulo fica longo de folhear; lado a lado, as
+Custo: as listagens da primeira rodada somam 1.734 linhas, 916 do
+Web Component e do React, 474 do Lit e 344 do Solid (contagem de
+2026-11-10, em `docs/processo/estimativa-de-paginas.md`), e o capítulo fica longo de folhear; lado a lado, as
 linhas longas quebram, e a largura de cada coluna, os pares e a forma
-ficam com a tarefa tcc-k0jn, que os mede no PDF; 28 implementações,
-com cenas e capturas, na primeira e na segunda rodada, mais as 18
+ficam com a tarefa tcc-k0jn, que os mede no PDF; 20 implementações,
+com cenas e capturas, na primeira e na segunda rodada, mais as 12
 refatorações da terceira, e o prazo só se ajusta pela ordem de corte
 do ADR 0029; a conclusão de cada DC se espalha pelas seções até a
 síntese; as quatro DCs do ambiente de edição podem render pouco no

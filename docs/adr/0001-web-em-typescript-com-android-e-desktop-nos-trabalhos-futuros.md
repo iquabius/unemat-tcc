@@ -11,7 +11,7 @@ Critérios:
 - a linguagem não muda dentro de um par, e cada par difere no mínimo
   (ADR 0013);
 - o que as DCs medem é a notação, e não o desempenho;
-- todas as tecnologias nas sete interfaces (ADR 0017), sem multiplicar
+- todas as tecnologias nas cinco interfaces (ADR 0017), sem multiplicar
   as implementações por plataforma;
 - o código já escrito nas implementações continua valendo.
 

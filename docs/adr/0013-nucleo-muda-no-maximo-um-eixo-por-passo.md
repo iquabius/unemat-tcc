@@ -15,7 +15,7 @@ Critérios:
   mesma célula, para a diferença ter uma causa;
 - o conjunto lido atravessa o espectro nos dois eixos, do imperativo nos
   dois ao declarativo nos dois, sem depender do que sai primeiro no corte;
-- as mesmas tecnologias nas sete interfaces na primeira e na segunda
+- as mesmas tecnologias nas cinco interfaces na primeira e na segunda
   rodada (ADR 0017);
 - tecnologias estáveis, no uso que a documentação recomenda.
 
@@ -29,14 +29,15 @@ do autor em 2026-11-06), com duas tecnologias numa delas:
 | mensagem | | React com `useReducer` | Solid com mensagem | |
 | acumulação | | React com RxJS | Solid com RxJS | React com derivados no RxJS |
 
-Na primeira e na segunda rodada, quatro tecnologias implementam as sete
+Na primeira e na segunda rodada, quatro tecnologias implementam as cinco
 interfaces (ADR 0002), com a orquestração por atribuição, em três passos
 na propagação e na montagem:
 
 - Web Component → Lit (3.3.3): a propagação, de manual a re-renderização,
-  e parte da montagem da tela; o componente fica numa classe, e, no
-  Desenhador de Círculos e na Planilha, o que o Web Component altera no
-  lugar se troca por uma cópia (ADR 0040), o que o texto declara;
+  e parte da montagem da tela; o componente fica numa classe, e, na
+  Planilha, o que o Web Component altera no lugar se troca por uma cópia,
+  como no Desenhador de Círculos até 2026-11-09 (ADR 0040), o que o
+  texto declara;
 - Lit → React: nenhum eixo, a mesma célula, com a montagem do *template*
   ao JSX e o modelo de componente da classe à função; a estrutura do
   estado e o que some da tela, que também diferiam, o contrato de
@@ -45,8 +46,8 @@ na propagação e na montagem:
 - React → Solid: a propagação, de re-renderização a granular, com o JSX
   num dialeto um pouco diferente.
 
-Na terceira rodada, os passos do ADR 0029 levam o código da Busca, do
-Login e do Placar ao Vivo às outras seis células. O React, o Solid
+Na terceira rodada, os passos do ADR 0029 levam o código do Login e do
+Placar ao Vivo às outras seis células. O React, o Solid
 e os dois com RxJS formam o quadrado, em que se lê se a diferença num
 eixo depende do modo no outro. As escadas do React e do Solid descem a
 orquestração com os mesmos lances, de atribuição a mensagem e a
@@ -120,7 +121,7 @@ sairia do componente para um `SubscriptionRef`; os átomos oficiais
 (`@effect/atom-react` e `@effect/atom-solid` 4.1.2, todos `unstable`)
 deixam o React e o Solid nas células que eles já ocupam, ou nas do
 RxJS, e mudariam a biblioteca, e não o modo; a troca tiraria o Web
-Component da terceira rodada, e o passo a mais custaria cerca de 17
+Component da terceira rodada, e o passo a mais custaria cerca de 11
 páginas, as da linha "4. o Web Component com Effect" de
 `docs/processo/estimativa-de-paginas.md`, estimativa do agente (falha
 o último critério; decisões do autor). O Effect no React e no Solid
@@ -162,7 +163,7 @@ no `tsc` e a limpeza ao sair da tela; o `solid-js` 1.9.15 não tem primitiva com
 o passo do imperativo ao granular com a mesma montagem fica sem leitura;
 o Web Component sem biblioteca é raro na produção, e a ressalva vai às
 limitações; a atribuição pelos passos supõe que eles se somam, o que o
-quadrado testa só nas três interfaces da terceira rodada.
+quadrado testa só nas duas interfaces da terceira rodada.
 
 Fontes: downloads na API do npm (2026-09-30 a 2026-10-29); a documentação
 do Effection e do redux-saga, lida em 2026-10-31; a documentação e o

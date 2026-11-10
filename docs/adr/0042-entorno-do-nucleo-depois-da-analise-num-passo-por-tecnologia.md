@@ -18,8 +18,8 @@ Critérios:
 
 O entorno do núcleo vem depois da análise, num passo por tecnologia, só
 onde o ponto de partida já existe, e fica com uma tecnologia (decisões do
-autor em 2026-10-31 e 2026-11-06): na Busca, no Login e no Placar ao Vivo,
-React com derivados no RxJS → Cycle.js (`@cycle/run` 5.7.0, `@cycle/dom`
+autor em 2026-10-31 e 2026-11-06): no Login e no Placar ao Vivo, as duas
+interfaces da terceira rodada (ADR 0029), React com derivados no RxJS → Cycle.js (`@cycle/run` 5.7.0, `@cycle/dom`
 23.1.0, `xstream` 11.14.0), sobre o último passo da terceira rodada.
 
 O passo ao Cycle.js muda de uma vez a biblioteca de fluxos, o modelo de
@@ -29,7 +29,7 @@ e a montagem da tela, e o texto o declara sem controle, como os casos
 de Kiss (2014), em que "the toolkit dominated this evaluation and the
 paradigms did not come into play" (p. 23), com a exceção do sexto caso
 (p. 48). O contraste com os passos do núcleo mostra a diferença dessa
-troca conjunta. São três implementações.
+troca conjunta. São duas implementações.
 O Web Component com *signals*, que a cadeia antiga tinha como
 construção de controle do par imperativo × granular, sai antes da
 v0.13: é raro nos programas reais, e o Solid já ocupa a coluna
@@ -80,8 +80,8 @@ programas reais (11 arquivos com o `solid-js` na busca de código do
 GitHub, em TypeScript, em 2026-10-17), e somaria de 20 a 29 páginas
 (falha o terceiro).
 
-Custo: cerca de 14 páginas (estimativa do agente, na tabela do entorno de
-`docs/processo/estimativa-de-paginas.md`), fora do Resumo da nota; três
+Custo: cerca de 9 páginas (estimativa do agente, na tabela do entorno de
+`docs/processo/estimativa-de-paginas.md`), fora do Resumo da nota; duas
 implementações novas, depois da análise principal e antes do fechamento em 2026-11-20; o
 Cycle.js está parado desde 2022 e não tem artigo revisado por pares; a
 diferença no passo ao Cycle.js não se atribui a uma variável só; e ele só
