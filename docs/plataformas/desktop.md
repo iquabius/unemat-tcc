@@ -280,7 +280,7 @@ ficou fora (ADR 0013).
 
 **Evento → estado → tela (Formulário).** No Qt Widgets, cada campo liga o
 *signal* `textChanged` ao *slot* `validar`, que relê os textos dos campos,
-recalcula todos os erros e manda o resultado para a tela
+recalcula todos os erros e envia o resultado para a tela
 (`mostrarErro`, `setEnabled`). É a forma do Web Component e do Views:
 um tratador que revalida o formulário inteiro e escreve em cada
 elemento. A

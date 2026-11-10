@@ -530,7 +530,7 @@ citar (ADR 0039).
 Citadas pelas fontes acima e ainda fora do acervo:
 
 - Vepsäläinen, Hellas e Vuorimaa (2023), ICWE, na versão da Springer,
-  sobre os *frameworks* que mandam pouco JavaScript ao navegador (Botu,
+  sobre os *frameworks* que enviam pouco JavaScript ao navegador (Botu,
   2026, p. 34): o Qwik e, talvez, o Astro; o manuscrito aceito do arXiv
   está no acervo (seção "Qwik").
 - Putra et al. (2025), *Technical Performance Comparison of Modern
