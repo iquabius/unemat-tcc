@@ -288,6 +288,17 @@
   planilha eletrônica lhe dá; que a Planilha acusa o erro sem avaliar o
   ciclo é da especificação do trabalho (ADR 0029).
 - Conferido: 2026-10-31.
+* [[file:../comparacao.org::Contador: :: a lista de contadores][comparacao: a lista das mudanças da segunda rodada]] (a duração nos dois sentidos), p. 21
+- Frase: “e a duração da viagem em dias, ligada à volta nos dois sentidos,
+  como as duas temperaturas do /Temperature Converter/ (Kiss, 2014,
+  p. 21)”.
+- Trecho: “3.4 Temperature Converter / Challenges: working with
+  bidirectional dataflow, working with user-provided text input” (p. 21)
+- Lido em: =acervo/kiss2014-oo-fp-gui.pdf=, p. 27 do PDF (p. 21).
+- Observação: a duração é decisão do autor de 2026-11-09 (ADR 0029);
+  Kiss dá a forma, os dois valores derivados um do outro, e não o
+  domínio da passagem.
+- Conferido: 2026-11-10.
 
 * [[file:../comparacao.org::A análise é por interface][comparacao: A análise é por interface]] (um caso por seção), p. 17-55
 - Frase: “A análise é por interface, como os casos de Kiss (2014,

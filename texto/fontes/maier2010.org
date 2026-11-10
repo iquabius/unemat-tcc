@@ -1,0 +1,16 @@
+#+title: maier2010: Maier, Rompf e Odersky (2010), Deprecating the Observer Pattern
+#+startup: overview
+
+* [[file:../comparacao.org::Contador: :: a lista de contadores][comparacao: a lista das mudanças da segunda rodada]] (a reordenação arrastando), p. 1
+- Frase: “e a reordenação dos contadores, arrastando, o exemplo com que
+  Maier, Rompf e Odersky (2010, p. 1) mostram os problemas do
+  /Observer/”.
+- Trecho: “To illustrate the precise problems of the observer pattern, we
+  start with a simple and ubiquitous example: mouse dragging.” (p. 1)
+- Lido em: =acervo/maier2010-deprecating-observer.pdf=, p. 1 do PDF.
+- Observação: o exemplo de Maier, Rompf e Odersky arrasta para traçar um
+  caminho, e não para reordenar uma lista; o que a reordenação tira dele é
+  o gesto, feito de vários eventos do ponteiro, com o estado entre eles
+  (o O8 de =docs/exigencias-de-coordenacao.md=). A mudança é a decisão do
+  autor de 2026-11-09 (ADR 0029).
+- Conferido: 2026-11-10.
