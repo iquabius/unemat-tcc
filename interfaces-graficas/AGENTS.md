@@ -167,10 +167,41 @@ rodada (ADR 0030).
 Cada versão, um nó do grafo das versões, é uma pasta, com o teste
 dela, e a saída de cada comparação vem do `git diff --no-index` entre
 duas pastas e se grava num `.diff`, sem commit nem ramo por versão
-(ADR 0050). O nome e o lugar das pastas, o teste de cada versão, os
-`.diff` e o modo como os passos abaixo, de um commit por tecnologia,
-passam às pastas saem da tcc-q8bi, antes da primeira mudança da
-segunda rodada; até lá, os passos abaixo valem como estão.
+(ADR 0050). As regras abaixo são decisões do autor de 2026-11-10
+(tcc-q8bi); os scripts passam a segui-las com a tcc-p5s6, e nenhuma
+pasta de versão se cria antes dela.
+
+- **A pasta.** A versão fica ao lado da pasta da tecnologia, no mesmo
+  grupo, com as mudanças que ela tem depois de "+", na ordem da lista
+  do ADR 0029: `login-com-quarentena/nucleo/react+lembrar/`,
+  `nucleo/react+lembrar+quarentena/`, a mudança comparada sobre o
+  código da primeira rodada em `nucleo/react+quarentena/`, e, na
+  terceira rodada, `nucleo/react-reducer+lembrar/` e
+  `nucleo/react-reducer+lembrar+quarentena/`. A primeira rodada fica
+  em `nucleo/<tecnologia>/`. Na mesma profundidade, os caminhos
+  relativos ao `dominio.ts`, ao `estilo.css` e à `pagina.ts` não
+  mudam, e a saída do `git diff` mostra só a mudança. O nome curto de
+  cada mudança, uma palavra sem acento, se fixa na tcc-p5s6.
+- **O que fica na interface.** O `dominio.ts` e o `estilo.css` são um
+  por interface e só crescem: a regra que uma mudança altera ganha um
+  nome novo, e o antigo fica enquanto uma pasta o usar.
+- **O teste de cada versão.** O `teste-de-conformidade.js` guarda só a
+  parte que executa (o relógio falso, o escoar, os ajudantes e o
+  `conferir`), e os cenários vão a um módulo por mudança, em
+  `<interface>/cenarios/`: o `base.js`, com os da primeira rodada, e um
+  por mudança (`lembrar.js`), cada um uma função async que recebe os
+  ajudantes. A pasta roda a base e os módulos das mudanças do nome
+  dela, e o módulo da mudança que altera um cenário da base diz qual
+  ele substitui. O `npm run conformidade` junta a parte que executa e
+  os módulos, e o `--montar <interface>/<pasta>` imprime o texto que se
+  cola no console. As cenas seguem os cenários: `cenas/<mudança>.mts`.
+- **As capturas.** `capturas/<pasta>-<cena>.png`, e o aviso de captura
+  diferente compara só as pastas com as mesmas mudanças.
+- **Os `.diff`.** `<interface>/comparacoes/<origem>..<destino>.diff`
+  (`react..react+lembrar.diff`), gravados por um script a partir da
+  lista das arestas do grafo, só com os arquivos versionados (sem
+  `dist/` nem `node_modules/`), e conferidos por um `--conferir`, como
+  as capturas; cada um entra no commit da pasta de destino.
 
 A mudança dentro de uma rodada (correção, redação, as regras e os
 controles novos da primeira rodada, como o envio que ignora o reenvio)
@@ -221,15 +252,17 @@ Passos do *delta spec*:
    - sem `design.md`: decisão de método vai para um ADR.
 2. `npm run conferir-especificacao` e commit da proposta, que o autor
    revisa antes do resto.
-3. Um commit que muda o teste de conformidade em
-   `interfaces-graficas/<interface>/`, e os arquivos da interface que
-   citam a regra, e arquiva a mudança:
+3. Um commit com o módulo de cenários da mudança
+   (`<interface>/cenarios/<mudança>.js`), as cenas dela e os arquivos
+   da interface que citam a regra, que arquiva a mudança:
    `npm run openspec -- archive <nome> --yes` funde o delta em `specs/` e
    move a pasta para `changes/archive/AAAA-MM-DD-<nome>/`. Assim a
-   especificação viva diz sempre o que os testes conferem, e as
-   implementações ainda não mudadas falham no teste até o commit delas.
-4. Um commit por tecnologia, na mesma ordem em todas (ADR 0029), cada um
-   passando no teste de conformidade e com as capturas conferidas.
+   especificação viva diz sempre o que os testes conferem; nenhuma
+   pasta tem a mudança ainda, e todas continuam passando.
+4. Um commit por tecnologia, na mesma ordem em todas (ADR 0029), que
+   copia a pasta da versão anterior para a da nova, faz a mudança nela
+   e grava o `.diff` da aresta, com o teste de conformidade passando e
+   as capturas conferidas; a pasta anterior fica como estava.
 
 A mudança não se porta para o código de `autorais/`, que é registro.
 
@@ -398,21 +431,25 @@ A mudança não se porta para o código de `autorais/`, que é registro.
   com os memos, que o Solid mantém, e se declaram (o `contrato.md` de
   cada interface).
 
-## Terceira rodada e entorno do núcleo: uma pasta por implementação
+## Terceira rodada e entorno do núcleo: uma pasta por versão
 
 A terceira rodada refatora o código da segunda do Login e do Placar ao
 Vivo, um modo de um eixo por passo, sem mudar o
 comportamento: cada passo chega a uma implementação nova, numa subpasta
 própria ao lado da de que parte, porque as leituras entre as pastas
 comparam o React, o Solid e os dois com RxJS lado a lado (ADRs 0013 e
-0029; os nomes, decisões do autor em 2026-10-31 e 2026-11-08). Os seis
-passos dão seis pastas, e cada passo parte da versão anterior à última
-mudança da segunda rodada, que a pasta nova faz na notação dela, para a
-viscosidade (ADR 0050). Cada pasta passa no teste de
-conformidade e nas cenas da segunda rodada, e o nome dela entra no
-`TECNOLOGIAS` do `implementacoes-web.mts` no commit da primeira
-implementação; os *workspaces* do `package.json` já cobrem toda subpasta
-dos três grupos. Em `nucleo/`:
+0029; os nomes, decisões do autor em 2026-10-31 e 2026-11-08). Cada
+passo parte da versão anterior à última mudança da segunda rodada e dá
+duas pastas por interface, a refatoração e a mesma mudança feita na
+notação nova, para a viscosidade (ADR 0050): no Login,
+`react-reducer+lembrar/` e `react-reducer+lembrar+quarentena/`, 24
+pastas nos seis passos das duas interfaces (seção "Mudança numa
+especificação"). Cada pasta passa no teste de
+conformidade e nas cenas da segunda rodada, e o nome da coluna
+(`react-reducer`) entra no `TECNOLOGIAS` do `implementacoes-web.mts` no
+commit da primeira pasta dela; os *workspaces* do `package.json` já
+cobrem toda subpasta dos três grupos. As colunas, em `nucleo/`, que
+nas pastas levam as mudanças depois do "+":
 
 - `web-component-effect/`, a partir do Web Component: a orquestração,
   de atribuição a sequencial, com o Effect: o código espera o próximo
@@ -496,9 +533,8 @@ tiver teste. Ele só avalia o arquivo, com a página em pt-BR e sem outra
 preparação, então o que o teste precisa (o relógio falso, as esperas)
 fica no próprio teste, que continua colável no console. Rode-o antes de
 cada commit que mude uma implementação, o `dominio.ts` ou o teste da
-interface. No commit que muda o teste antes das implementações (passo 3
-do *delta spec*), as que ainda não mudaram falham de propósito: rode-o
-só nas que já seguem o teste novo.
+interface. No commit do módulo de cenários de uma mudança (passo 3 do
+*delta spec*), nenhuma pasta tem a mudança, e todas passam.
 
 O `bin/testes-da-revisao.py` o roda nas interfaces que o ramo muda.
 

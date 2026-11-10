@@ -67,7 +67,14 @@ andar em sentidos opostos (Roast e Siddiqi 1996, p. 9).
 Cada versão, um nó do grafo das versões, é uma pasta, com o teste dela.
 A saída de cada comparação vem do `git diff
 --no-index` entre duas pastas e se grava num `.diff`, sem commit nem
-ramo por versão no repositório do TCC.
+ramo por versão no repositório do TCC. A pasta da versão fica ao lado
+da pasta da tecnologia, no mesmo grupo, com as mudanças que ela tem
+depois de "+" (`nucleo/react+lembrar+quarentena/`), e a da primeira
+rodada fica onde está: na mesma profundidade, os caminhos relativos ao
+domínio, ao estilo e à página comum não mudam, e a saída mostra só a
+mudança. Os cenários do teste vão a um módulo por mudança, comum às
+pastas que a têm, e a pasta roda os da base e os das mudanças do nome
+dela.
 
 A saída que conta é a menor que se achou no uso recomendado:
 
@@ -86,8 +93,10 @@ A saída que conta é a menor que se achou no uso recomendado:
 Decisões do autor em 2026-11-06, a saída que conta, em 2026-11-07, as
 duas bases, a ordem nova e os dois rótulos, e em 2026-11-08, o passo a
 partir da versão anterior à mudança, o lugar no corte e a pasta por
-versão, e em 2026-11-09, o nome da mudança comparada e o filtro dos
-jogos no lugar da frequência como a do Placar ao Vivo.
+versão, em 2026-11-09, o nome da mudança comparada e o filtro dos
+jogos no lugar da frequência como a do Placar ao Vivo, e em
+2026-11-10, o lugar e o nome das pastas e os cenários por mudança
+(tcc-q8bi).
 
 Em vez de: a menor edição de cada mudança, no código em que ela se faz,
 para as duas viscosidades, e a terceira rodada medida igual (ADR 0029,
@@ -114,6 +123,15 @@ Em vez de: cada versão num commit ou num ramo do repositório do TCC;
 a medida passaria a depender de ramos e commits reais no repositório
 do texto ("Melhor não depender de ramos ou commits reais no
 repositório do tcc", o autor em 2026-11-08).
+Em vez de: uma pasta por conjunto de mudanças, com a cópia da
+interface inteira, ou a versão numa subpasta da tecnologia; a primeira
+guarda o domínio de cada versão, mas a saída traz o domínio, igual em
+todas as tecnologias, e as duas mudam a profundidade e, com ela, os
+caminhos relativos, que entram na saída (falha o terceiro).
+Em vez de: a cópia dos cenários em cada pasta, como o autor propôs em
+2026-11-10, para lê-los junto do código; os mesmos cenários ficariam
+em cada pasta que tem a mudança, e as cópias teriam de se conferir
+umas com as outras.
 Em vez de: só a viscosidade de repetição, como Bayrak et al. (2017, p.
 466-467), que limitam a medida a ela porque a de efeito dominó é mais
 difícil de examinar; é mais simples, mas um rótulo só esconde uma das
@@ -131,9 +149,10 @@ tecnologias) e 12 na terceira (uma em cada uma das seis colunas novas
 das duas interfaces), com 28 saídas do `git diff` lidas só na
 viscosidade e um registro da ordem para cada uma; uma pasta por versão
 dá 100 pastas, contra 32 com uma por implementação (as 20 da primeira
-rodada e as 12 colunas novas da terceira), e o teste de cada versão é
-código novo, que a proposta do agente faz escolher os cenários pela
-lista das mudanças que a pasta traz; se as pastas não bastarem,
+rodada e as 12 colunas novas da terceira), e o teste de cada versão
+pede código novo, que divide os testes de hoje na parte que executa e
+nos módulos de cenários e escolhe os módulos pelo nome da pasta; se as
+pastas não bastarem,
 o código vai a um repositório git à parte, como artefato da pesquisa;
 o Contador, a Reserva
 de Passagem e a Planilha ficam sem rótulo de
