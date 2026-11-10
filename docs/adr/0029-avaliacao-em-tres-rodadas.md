@@ -1,6 +1,6 @@
 # 0029. A avaliação em três rodadas
 
-2026-11-08. A análise que lê cada implementação num tamanho só não diz
+2026-11-10. A análise que lê cada implementação num tamanho só não diz
 se a diferença entre os modelos de programação se mantém quando o
 código cresce ou muda de forma. Interfaces pequenas isolam uma escolha
 de projeto (Green e Blackwell 1998, p. 62), mas a viscosidade aumenta
@@ -30,8 +30,8 @@ Cada rodada lê um eixo: a primeira, a propagação; a segunda, o
 crescimento; a terceira, a orquestração (decisão do autor em
 2026-10-31).
 
-A primeira constrói as sete interfaces (ADR 0002) em quatro tecnologias
-do núcleo, o Web Component, o Lit, o React e o Solid (ADR 0013), 28
+A primeira constrói as cinco interfaces (ADR 0002) em quatro tecnologias
+do núcleo, o Web Component, o Lit, o React e o Solid (ADR 0013), 20
 implementações, com a orquestração por atribuição nas quatro e a
 propagação manual, por re-renderização e granular. Cada implementação usa só o que a tecnologia traz,
 sem bibliotecas além das que fazem parte dela (`GLOSSARY.md`,
@@ -48,32 +48,45 @@ A segunda muda o comportamento: cada interface recebe, um por versão,
 funcionalidades e requisitos de combinação de eventos que a aplicação
 real que ela reproduz costuma pedir (`docs/metodo-da-avaliacao.md`,
 seção "Requisitos típicos de interface para a segunda rodada"), na
-ordem da lista abaixo, fixada antes da análise. As 13 mudanças se fazem
+ordem da lista abaixo, fixada antes da análise. As 12 mudanças se fazem
 primeiro no Web Component e no React, depois no Solid e por último no
 Lit, que sai antes do Solid no corte. Latências, tentativas, prazos e intervalos
-ficam fixos no domínio. A última mudança da Busca, do Login e do Placar
-ao Vivo, a mudança comparada, se faz também sobre o código da primeira
-rodada, e a viscosidade das duas rodadas seguintes se mede nela (ADR
-0050). São 13 mudanças, 64
-versões:
+ficam fixos no domínio. A última mudança do Login e do Placar ao Vivo,
+a mudança comparada, se faz também sobre o código da primeira rodada,
+e a viscosidade das duas rodadas seguintes se mede nela (ADR 0050).
+São 12 mudanças, 56 versões:
 
 - Contador: a lista de contadores, com a remoção e o total derivado;
+- Contador: a reordenação dos contadores, arrastando (Maier, Rompf e
+  Odersky 2010, p. 1-2) e pelos botões "subir" e "descer" (WCAG 2.2,
+  critério 2.5.7), com o foco no contador movido (APG, *listbox*
+  reordenável);
 - Reserva de Passagem: a volta empurrada ao dia seguinte à ida;
-- Busca: o *combobox* operável pelo teclado (WCAG 2.1.1; APG);
-- Busca: a espera de 300 ms depois da última tecla;
+- Reserva de Passagem: a duração da viagem em dias, nos dois sentidos
+  com a volta, na forma do *Temperature Converter* (Kiss, p. 21);
 - Login: o "lembrar meu nome";
 - Login: a quarentena depois de três falhas (Berry e Serrano 2020);
 - Placar ao Vivo: a reconexão depois de queda;
 - Placar ao Vivo: o bolão, com os pontos e o total derivados;
 - Placar ao Vivo: a frequência de 1, 5 ou 10 s, numa requisição à parte;
+- Placar ao Vivo: o filtro dos jogos de um time, pedido ao servidor 300
+  ms depois da última tecla, com o pedido anterior cancelado (Fritz et
+  al. 2016, p. 62, com 400 ms);
 - Planilha: a referência circular, sem avaliar o ciclo (Kiss, p. 54);
-- Desenhador de Círculos: arrastar os círculos, com o arraste no desfazer;
-- Desenhador de Círculos: salvar num servidor simulado, na ordem das mudanças;
-- Desenhador de Círculos: o campo numérico do diâmetro, nos dois sentidos.
+- Planilha: salvar cada célula editada num servidor simulado, na ordem
+  das edições (Day-Richter 2010, no blog do Google Drive), com
+  "Salvando…", "Salvo" e a falha.
 
-A terceira muda só a forma: refatora o código da segunda rodada da
-Busca, do Login e do Placar ao Vivo, as interfaces em que a combinação
-de eventos pesa, com o teste e as cenas da segunda como rede, um modo
+A segunda rodada fecha com a releitura da listagem final de cada
+implementação, 20 leituras: a posição nas 13 DCs além da viscosidade
+sai do mesmo objeto da primeira rodada, o programa, e o texto cita o
+trecho que sustenta cada posição pelo caminho e pela linha da listagem,
+que fica no repositório e não vai inteira ao PDF (decisão do autor em
+2026-11-09, que repesa a de 2026-11-07).
+
+A terceira muda só a forma: refatora o código da segunda rodada do
+Login e do Placar ao Vivo, as interfaces em que a combinação de
+eventos pesa, com o teste e as cenas da segunda como rede, um modo
 por passo, em seis passos por interface:
 
 - Web Component → Web Component com Effect: a orquestração, de atribuição
@@ -91,7 +104,7 @@ por passo, em seis passos por interface:
 - React com RxJS → React com derivados no RxJS: a propagação dos
   derivados, do corpo do componente aos combinadores.
 
-São 18 refatorações e, por interface, oito leituras. Cada passo
+São 12 refatorações e, por interface, oito leituras. Cada passo
 refatora o código na versão anterior à mudança comparada, a última da
 segunda rodada, e a coluna nova faz a mudança comparada na notação
 dela e chega ao comportamento da origem, para a viscosidade (ADR 0050). Além dos seis
@@ -113,16 +126,17 @@ xstream não tem versão nova desde a 11.14.0, de 2020; o xstream entra
 no entorno, junto do Cycle.js (ADR 0042). A biblioteca do ecossistema,
 o Effect no React e no Solid (ADR 0013), a máquina de estados tipada (o XState), a API nova da plataforma (o
 `Observable` do WICG) e os padrões de projeto (o *Command* no desfazer
-do Desenhador de Círculos) vão aos trabalhos futuros da conclusão, com o peso
+do Desenhador de Círculos, que saiu do conjunto em 2026-11-09) vão aos
+trabalhos futuros da conclusão, com o peso
 do *toolkit* que Kiss achou (p. 56); a medida das bibliotecas fica em
 `docs/plataformas/medida-das-bibliotecas.md`.
 
 Só o prazo corta; o resultado da leitura não tira nada, e o texto declara
 até onde cada leitura foi. Se o prazo apertar, sai nesta ordem, fixada
 antes da análise (decisões do autor em 2026-10-24, 2026-10-25,
-2026-10-31, 2026-11-06, 2026-11-07 e 2026-11-08); nos itens 1 a 5, o
-que sai primeiro se faz por último, e o bolão, o "lembrar meu nome" e
-o Login ficam fora dessa regra:
+2026-10-31, 2026-11-06, 2026-11-07, 2026-11-08 e 2026-11-10); nos
+itens 1 a 5, o que sai primeiro se faz por último, e o bolão e o
+"lembrar meu nome" ficam fora dessa regra:
 
 1. o Cycle.js, o entorno (ADR 0042);
 2. o Lit na segunda rodada, até onde o prazo deixar, na ordem da lista, e
@@ -135,17 +149,18 @@ o Login ficam fora dessa regra:
 5. o Solid na primeira rodada: ele fica só na terceira, como refatoração
    do React;
 6. o bolão;
-7. o "lembrar meu nome";
-8. o Login na terceira rodada.
+7. o "lembrar meu nome".
 
 O bolão e o "lembrar meu nome" saem inteiros, em todas as tecnologias, e o
 que sai vai aos trabalhos futuros da conclusão. Não saem o Web Component, o Lit e o React na primeira rodada,
 o Web Component e o React na segunda, com a mudança comparada feita sobre o
-código da primeira (decisão do autor em 2026-11-08), a Busca e o Placar
-ao Vivo na terceira, o Solid com mensagem e a leitura dele contra o
-React com `useReducer` (decisão do autor em 2026-11-07) nem o tipo de exigência
-que só uma mudança traz: a lista de contadores (a remoção com a identidade dos que ficam) e o campo do
-diâmetro (os dois sentidos).
+código da primeira (decisão do autor em 2026-11-08), o Login e o Placar
+ao Vivo na terceira (decisão do autor em 2026-11-10, que tirou o Login
+da ordem de corte), o Solid com mensagem e a leitura dele contra o
+React com `useReducer` (decisão do autor em 2026-11-07) nem o tipo de
+exigência que só uma mudança traz: a lista de contadores (a remoção com
+a identidade dos que ficam), a reordenação dos contadores (O7 e O8) e a
+duração da viagem (os dois sentidos).
 
 Em vez de: o desenho de 2026-10-31, com o Web Component e o React na
 primeira e na segunda rodada, 14 implementações e 26 commits, e cinco
@@ -181,10 +196,10 @@ Em vez de: o Redux no lugar do `useReducer`, com os derivados no
 `createSelector`; é a forma mais usada da orquestração por mensagem,
 mas o passo mudaria o lugar do estado, no *store*, e a escrita dos
 derivados ao mesmo tempo (falha o primeiro).
-Em vez de: a terceira rodada nas sete interfaces; não teria interface a
-escolher, mas o Contador, a Reserva, a Planilha e o Desenhador de Círculos pesam
-no gerenciamento de estado, e a orquestração deles quase não tem o que
-mudar (falha o quarto).
+Em vez de: a terceira rodada nas cinco interfaces; não teria interface a
+escolher, mas a orquestração da Reserva quase não tem o que mudar, e a
+do Contador e a da Planilha é uma mudança da segunda rodada cada, pouco
+para seis passos (falha o quarto).
 Em vez de: uma rodada só, com as interfaces no tamanho da primeira, como
 Kiss num tamanho dado; mais barata, mas não mostra a diferença quando o
 código cresce, onde a viscosidade "will be most apparent" (Green e
@@ -196,11 +211,22 @@ Em vez de: cortar a terceira rodada primeiro, ou não fixar a ordem;
 protegeria a segunda, ou daria flexibilidade, mas a P1.2 poderia ficar
 sem resposta, e o corte deixado para o fim é o risco de Kiss: "The time
 unfortunately ran out" (p. 96) (falha o quinto).
+Em vez de: o Login na terceira rodada como último item do corte (ordem
+de 2026-11-08); daria ao prazo mais um item a cortar, mas a P1.2
+poderia sair de uma interface só (falha o quinto).
+Em vez de: a posição da segunda rodada nas 13 DCs só onde a saída do
+`git diff` de uma mudança mostra o sinal escrito da DC, com a marca
+"sem sinal na rodada" nas outras (guardada em 2026-11-07); não pede
+leitura nova, mas a posição da segunda rodada sairia de outro objeto
+que a da primeira, e o movimento entre as duas não se separaria da
+troca de objeto (falha o primeiro).
 
-Custo: o prazo, com as rodadas antes do fechamento em 2026-11-20; 28
-implementações, 64 versões na segunda rodada, 18 refatorações e as 18
-versões da viscosidade na terceira, no núcleo, sem código ainda
-no RxJS nem no Effect; o passo do Web Component ao Lit muda também parte
+Custo: o prazo, com as rodadas antes do fechamento em 2026-11-20; 20
+implementações, 56 versões na segunda rodada, com 20 releituras da
+listagem final, 12 refatorações e as 12 versões da viscosidade na
+terceira, no núcleo, sem código ainda no RxJS nem no Effect; as
+mudanças que entraram em 2026-11-09 (a reordenação, a duração, o
+filtro e o salvamento) ainda sem especificação; o passo do Web Component ao Lit muda também parte
 da montagem, e o do Lit ao React, a montagem e o modelo de componente
 (ADR 0013); o React com RxJS escreve os derivados no corpo do
 componente, uma forma que nenhuma documentação mostra, para que o passo
@@ -208,7 +234,7 @@ seguinte mude só os derivados; as pontes pelo `useSyncExternalStore`,
 pelo `from` do `solid-js` e pelo `Stream.fromEventListener` estão por
 testar; o corte só pelo prazo pode ler até o fim o Lit que já não
 acrescentava; os requisitos escolhidos antes da análise, mas com parte
-das implementações prontas; a P1.2 concluída de três interfaces, sem as
+das implementações prontas; a P1.2 concluída de duas interfaces, sem as
 de gerenciamento de estado; o custo de manter a dependência ao longo
 do tempo e o tempo de aprender a biblioteca, que a análise pela notação
 não mede; a acessibilidade conferida pelos atributos e pelo foco, sem
@@ -220,5 +246,15 @@ código" e "Requisitos típicos de interface para a segunda rodada"; WCAG
 539); o HTML Standard, seção 9.2 (2026-10-24); a documentação do React,
 "Extracting State Logic into a Reducer" e `useSyncExternalStore`;
 downloads do RxJS e do xstream na API do npm (2026-09-12 a 2026-10-11);
-`texto/fontes/kiss2014.org`; tarefas tcc-vgrx, tcc-l7qe, tcc-jjzc,
-tcc-o5er, tcc-wx05, tcc-uji5 e tcc-uzy0.
+`texto/fontes/kiss2014.org`; para as mudanças de 2026-11-09, Maier,
+Rompf e Odersky (2010, p. 1-2), em `acervo/`, Fritz et al. (2016, p.
+62), em `acervo/candidatas/2026-11-04-cancelamento-busca/`, e, em
+`acervo/paginas-web/`, a WCAG 2.2, critério 2.5.7
+(`w3c2026-dragging-movements.html`), o APG
+(`w3c2025-listbox-rearrangeable.html`), a Decolar
+(`decolar2026-passagens-aereas.txt`), Day-Richter (2010,
+`dayrichter2010-new-google-docs.feed.xml`) e o TanStack DB
+(`tanstack2026-queue-strategy.md`); a releitura da listagem final,
+`tmp/revisao/2026-11-05-elos-da-cadeia/elo-4.md`, decisão 2 (fora do
+git); tarefas tcc-vgrx, tcc-l7qe, tcc-jjzc, tcc-o5er, tcc-wx05,
+tcc-uji5, tcc-uzy0 e tcc-kbtu.
