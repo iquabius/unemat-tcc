@@ -16,28 +16,29 @@ Resumo", quando a mensagem do autor fala do assunto; quando é o agente
 que traz o assunto, ele os lê aqui, pelo mesmo critério (decisão do
 autor em 2026-11-04).
 
-**Resumo (2026-11-08):**
-- PDF sem anexo: ≈ 397 páginas
-- Análise: ≈ 325
-- Anexo de código: ≈ 20
-- PDF com anexo: ≈ 417
-- Fora da conta: o entorno, +14
+**Resumo (2026-11-10):**
+- PDF sem anexo: ≈ 312 páginas
+- Análise: ≈ 240
+- Anexo de código: ≈ 12
+- PDF com anexo: ≈ 324
+- Fora da conta: o entorno, +9
 
 **Resumo curto:**
-- ≈ PDF s/anexo 397 | análise 325 | anexo 20 | PDF c/anexo 417
-- fora: entorno +14
+- ≈ PDF s/anexo 312 | análise 240 | anexo 12 | PDF c/anexo 324
+- fora: entorno +9
 
 **Resumo, detalhes:**
 - Análise: o código e as mudanças do núcleo no corpo
 - Anexo de código: só o domínio; o código do núcleo vai ao corpo, junto
   da análise (ADR 0017)
-- Delineamento: o núcleo, nove células; a 1.ª rodada nas sete interfaces,
-  em quatro tecnologias, a 2.ª com treze mudanças, as três últimas
-  também sobre o código da 1.ª, a 3.ª com seis passos e oito leituras
-  na Busca, no Login e no Placar ao Vivo
+- Delineamento: o núcleo, nove células; a 1.ª rodada nas cinco
+  interfaces, em quatro tecnologias, a 2.ª com doze mudanças, a última
+  do Login e a do Placar também sobre o código da 1.ª, e a releitura da
+  listagem final, a 3.ª com seis passos e oito leituras no Login e no
+  Placar ao Vivo
 - Em aberto: o entorno do núcleo depois da análise, só o Cycle.js, fora
-  da conta acima e o primeiro a sair no corte: PDF sem anexo +14, análise
-  +14, anexo 0, PDF com anexo +14
+  da conta acima e o primeiro a sair no corte: PDF sem anexo +9, análise
+  +9, anexo 0, PDF com anexo +9
 - Em aberto: os passos da 3.ª rodada lado a lado, sem número até a
   medição no PDF da tcc-k0jn
 
@@ -136,6 +137,63 @@ conclusão, das referências e dos apêndices, as ≈ 30 linhas por mudança
 da segunda rodada, as ≈ 45 por saída do `git diff`, as ≈ 70 por passo
 da terceira e o tamanho do Lit. Quem refizer a conta troca os
 blocos e a data.
+
+## A conta de 2026-11-10: as cinco interfaces
+
+Conclusão: com as cinco interfaces do ADR 0002 de 2026-11-09 e as
+rodadas do ADR 0029 de 2026-11-10, a análise cai de ≈ 325 para ≈ 240
+páginas, o PDF sem anexo, de ≈ 397 para ≈ 312, o anexo, de ≈ 20 para
+≈ 12, e o PDF com anexo, de ≈ 417 para ≈ 324. O entorno cai de +14
+para +9, porque o Cycle.js passa de três interfaces a duas. A parte
+fixa (72) fica como está. As notas de 2026-11-09 da tarefa tcc-kbtu
+davam ≈ 236, ≈ 308, ≈ 13 e ≈ 321, somando à conta da troca as
+estimativas de cada funcionalidade nova; esta conta aplica as frações
+de 2026-11-08 a cada parcela, e as mudanças novas da segunda rodada
+contam ≈ 45 linhas por versão, como as outras.
+
+A conta só aplica as frações da conta de 2026-11-08, todas do agente,
+sem fonte, e não mede nada novo: não há código das exigências que
+passaram em 2026-11-09 nem no RxJS e no Effect. As linhas são as
+recontadas em 2026-11-10 no `src/main.ts*` de cada tecnologia, não
+vazias e sem `import`, inclusive o de várias linhas, com os
+comentários, como em 2026-10-31, nas cinco interfaces: Web Component
+507 e React 409, soma 916; Lit 474; Solid 344. O domínio das
+cinco tem 498 linhas não vazias (as 785 de 2026-10-31 menos as 145 da
+Busca e as 142 do Desenhador), e o Contador não tem domínio.
+
+| Parte do núcleo | Código no corpo | Prosa | Total |
+|---|---|---|---|
+| 1.ª rodada, cinco interfaces em quatro tecnologias | Web Component e React, 916 linhas ≈ 23; Lit, 474 ≈ 12; Solid, 344 ≈ 9; soma ≈ 44; as três funcionalidades que passaram (a sessão encerrada noutra aba, a senha mostrada, a seleção do jogo) ≈ 9, a estimativa das notas de tcc-kbtu (≈ 3,5, ≈ 2 e ≈ 3,5) | ≈ 4 por interface no Web Component e no React ≈ 20; ≈ 1 por interface no Lit e no Solid ≈ 10; soma ≈ 30 | ≈ 83 |
+| 2.ª rodada, 12 mudanças em quatro tecnologias, 48 versões, e a última do Login e a do Placar ao Vivo também sobre o código da primeira, 8 versões | ≈ 45 linhas do `git diff` por versão: as 48 ≈ 54, as 8 ≈ 9; soma ≈ 63 | ≈ 3 por interface no Web Component e no React ≈ 15; ≈ 1 por interface no Lit e no Solid ≈ 10; soma ≈ 25 | ≈ 88 |
+| 3.ª rodada, oito leituras em duas interfaces, 16 no total, e a mudança em cada uma das 12 colunas novas | as 14 fora do Effect, ≈ 70 linhas cada, ≈ 25; as 2 do Effect, ≈ 8 por três, ≈ 5; as 12 saídas da mudança, ≈ 45 linhas cada, ≈ 14; soma ≈ 44 | as 14, ≈ 1,5 cada, ≈ 21; as 2 do Effect, ≈ 2 cada, ≈ 4; soma ≈ 25 | ≈ 69 |
+| Análise do núcleo | | | ≈ 240 |
+
+A releitura da listagem final no fim da segunda rodada, 20 leituras,
+não soma páginas: a listagem fica no repositório e o texto cita o
+trecho pelo caminho e pela linha (ADR 0029). Levada inteira ao PDF,
+seriam ≈ 2.300 a 2.600 linhas, ≈ 58 a 65 páginas a 40 linhas por
+página (estimativa das notas de tcc-kbtu).
+
+| Entorno | Código | Prosa | Total |
+|---|---|---|---|
+| Cycle.js, duas interfaces | ≈ 5, dois terços das ≈ 8 de três | ≈ 4, dois terços das ≈ 6 | ≈ 9 |
+
+PDF sem o anexo = 72 + análise; PDF com o anexo = PDF sem o anexo +
+12, as 498 linhas do domínio a 40 por página.
+
+O que cada item do corte do ADR 0029 tira da conta inteira, um de cada
+vez, pelas mesmas frações (estimativa do agente). O Login na terceira
+rodada saiu do corte em 2026-11-10:
+
+| Corte | Páginas |
+|---|---|
+| 1. o Cycle.js | −9, fora da conta |
+| 2. o Lit na segunda rodada | até ≈ −21: as 12 versões ≈ 13,5, as duas saídas sobre o código da primeira ≈ 2, a prosa ≈ 5 |
+| 3. o Solid na segunda rodada | ≈ −21, como o Lit, menos ≈ 7 do passo do React ao Solid que volta à terceira, nas duas interfaces |
+| 4. o Web Component com Effect | ≈ −11: as duas leituras ≈ 9 e as duas saídas da mudança na coluna nova ≈ 2 |
+| 5. o Solid na primeira rodada | ≈ −14: as 344 linhas ≈ 9 e a prosa ≈ 5 |
+| 6. o bolão | ≈ −5, as quatro versões; a prosa, por interface, fica |
+| 7. o "lembrar meu nome" | ≈ −5, as quatro versões; a prosa, por interface, fica, e as quatro saídas da quarentena sobre o código da primeira ficam, iguais às da segunda (ADR 0050) |
 
 ## A conta de 2026-11-08: as saídas da viscosidade
 
