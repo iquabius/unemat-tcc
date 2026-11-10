@@ -13,8 +13,9 @@ compila, e o verbete que mudou saía no PDF com o texto novo e sem marca.
 Este filtro troca a linha do \\loadglsentries{glossario} da saída do
 latexdiff pelos verbetes de NOVO.tex, e a descrição que mudou sai inteira
 duas vezes: a velha em vermelho e a nova em azul, as cores do latexdiff,
-só na cor (sem o \\sout e o \\uwave, que não aceitam o \\cite e o \\enquote
-das descrições). O verbete novo sai com a descrição em azul, e o que saiu
+só na cor, por escolha do autor: a marca por palavra poria o \\sout e o
+\\uwave do estilo UNDERLINE em descrições com \\cite e \\enquote, o que
+não se testou. O verbete novo sai com a descrição em azul, e o que saiu
 continua definido, com ela em vermelho, para o \\DELgls do texto apagado
 achar o rótulo; ele só aparece no glossário se o texto novo ainda o usar.
 Só a description se marca: no name, a cor iria para o título do verbete,
