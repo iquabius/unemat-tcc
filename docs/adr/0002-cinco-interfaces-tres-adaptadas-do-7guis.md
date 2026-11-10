@@ -59,7 +59,7 @@ primeira rodada fica em duas interfaces (decisões do autor em
   e alterada pela lista e por um painel de detalhe com "anterior" e
   "próximo", ao lado da grade e da barra de fórmula da Planilha, com a
   mesma estrutura, uma seleção e duas vistas (Satyanarayan et al. 2014,
-  p. 674-675, o *Overview+Detail*);
+  p. 674-675, o *Brushing & Linking* e o *Overview+Detail*);
 - E3, as partes condicionais, fica no Login por releitura: o "Sair" e o
   tempo de sessão só aparecem na sessão, como no modelo de Oney, Myers e
   Brandt (2012, p. 235), com a saudação quando conectado;
