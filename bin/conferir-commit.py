@@ -208,7 +208,8 @@ def heredocs(cmd):
 
 
 def separador(palavra):
-    return all(ch in PONTUACAO for ch in palavra)
+    # a palavra vazia é um argumento ("" em git -C ""), e não separador
+    return palavra != "" and all(ch in PONTUACAO for ch in palavra)
 
 
 def palavras(cmd):

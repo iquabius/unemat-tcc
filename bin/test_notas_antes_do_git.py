@@ -152,6 +152,10 @@ class Comandos(Base):
     def test_atribuicao_antes_do_comando_vale_so_para_ele(self):
         self.assertIn("casos-raros", self.claude(
             f'D={self.raiz}; D={self.fora} true && git -C "$D" merge x', cwd=self.fora))
+
+    def test_git_c_vazio_e_o_diretorio_corrente(self):
+        self.assertIn("casos-raros", self.claude('git -C "" merge x'))
+
     def test_git_c_para_este_repositorio(self):
         self.assertIn("casos-raros", self.claude(f"git -C {self.raiz} merge x",
                                                  cwd=self.fora))

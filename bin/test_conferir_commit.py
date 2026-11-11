@@ -452,6 +452,9 @@ class Mensagem(Base):
         self.assertIn("prefixo", self.conferir("git -C sub commit -am 'fix: x'"))
         self.assertIn("prefixo", self.conferir("cd sub && GIT_AUTHOR_DATE=1 git commit --message='fix: x'"))
 
+    def test_git_C_vazio_e_o_diretorio_corrente(self):
+        self.assertIn("prefixo", self.conferir("git -C '' commit -m 'fix: x'"))
+
     def test_formas_do_agents_md(self):
         # a forma de commit que o AGENTS.md manda usar, com -- e && na
         # quebra de linha
