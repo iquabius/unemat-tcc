@@ -24,10 +24,17 @@
 // o contém, o que fica fora de todas se acusa, e um requisito dentro de
 // outro também. O it.<nome> e o it[...] (it.only, it.skip, it.each,
 // it["only"]) se acusam: o Vitest pula o cenário, roda só ele ou o repete.
-// Parênteses, !, as, satisfies, <T>it e it<T> não escondem o nome, nem no
-// acesso nem na chamada: (it)("x") é it("x"). Nos testes, o nome it fica
-// com o Vitest: o it.textContent de uma variável it também se acusa. O
-// código de autorais/, que não é de nenhuma interface, não é conferido.
+// Pelo mesmo motivo, o it tem de levar, depois do nome, a função escrita
+// ali, uma arrow ou uma function sem *, e, se vier, só o tempo limite como
+// número literal: o it("x", { only: true }, fn) e o it("x"), um todo, se
+// acusam. O it("x", f), com a função ou as opções numa variável, também,
+// porque a árvore sintática não diz se f é uma função ou um objeto de
+// opções. O que a função faz ao rodar, como o ctx.skip() do contexto do
+// teste, não se confere. Parênteses, !, as, satisfies, <T>it e it<T> não
+// escondem o nome, nem no acesso nem na chamada, nem a função e o tempo
+// limite: (it)("x") é it("x"). Nos testes, o nome it fica com o Vitest:
+// o it.textContent de uma variável it também se acusa. O código de
+// autorais/, que não é de nenhuma interface, não é conferido.
 
 import { spawnSync } from "node:child_process";
 import { existsSync } from "node:fs";
@@ -104,9 +111,10 @@ async function arquivos(pasta: string): Promise<string[]> {
   return saida;
 }
 
-// O nome do identificador sob parênteses, !, as, satisfies, <T>it e it<T>,
-// que não mudam o valor: (it).only e it!.only são o it.only.
-function nomeDe(expressao: ts.Expression): string | null {
+// A expressão sob parênteses, !, as, satisfies, <T>it e it<T>, que não
+// mudam o valor: (it).only e it!.only são o it.only, e o it com a função
+// entre parênteses ainda a leva escrita ali.
+function desembrulhar(expressao: ts.Expression): ts.Expression {
   let e = expressao;
   while (
     ts.isParenthesizedExpression(e) ||
@@ -118,6 +126,12 @@ function nomeDe(expressao: ts.Expression): string | null {
   ) {
     e = e.expression;
   }
+  return e;
+}
+
+// O nome do identificador desembrulhado, ou null.
+function nomeDe(expressao: ts.Expression): string | null {
+  const e = desembrulhar(expressao);
   return ts.isIdentifier(e) ? e.text : null;
 }
 
@@ -209,6 +223,28 @@ for (const gui of guis) {
           );
         } else if (funcao === "it") {
           its.push([nome.text, req]);
+          // it(nome, opções, fn) e it(nome) mudam o que roda: as opções
+          // trazem only, skip, todo, fails, concurrent, repeats, retry e
+          // tags, e o it sem função é um todo. O cenário é it(nome, fn),
+          // com a função escrita ali, e só o tempo limite em número pode
+          // vir depois dela. A function* devolve um iterador, que o Vitest
+          // aprova sem rodar o corpo.
+          const [, segundo, tempo, ...resto] = no.arguments;
+          const corpo = segundo && desembrulhar(segundo);
+          const funcaoEscrita =
+            corpo !== undefined &&
+            (ts.isArrowFunction(corpo) ||
+              (ts.isFunctionExpression(corpo) && !corpo.asteriskToken));
+          if (
+            !funcaoEscrita ||
+            (tempo !== undefined &&
+              !ts.isNumericLiteral(desembrulhar(tempo))) ||
+            resto.length > 0
+          ) {
+            achados.push(
+              `${relativo}:${linha}: it("${nome.text}", ...) fora da forma it(nome, função[, tempo em número])`,
+            );
+          }
         } else if (req !== null) {
           achados.push(
             `${relativo}:${linha}: o requisito "${nome.text}" está dentro do "${req}"`,
