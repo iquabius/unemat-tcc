@@ -13,18 +13,12 @@ import {
 import path from "node:path";
 
 export const IMPLEMENTACOES = import.meta.dirname;
-// As tecnologias, na ordem em que os scripts as percorrem: as do núcleo, as
-// do entorno e a que saiu dos dois com o código mantido.
-export const TECNOLOGIAS = [
-  "web-component",
-  "react",
-  "lit",
-  "solid",
-  "web-component-signals",
-];
-// As pastas da interface com uma subpasta por tecnologia: o núcleo, o
-// entorno do núcleo e o código fora dos dois.
-const GRUPOS = ["nucleo", "entorno", "fora"];
+// As tecnologias, na ordem em que os scripts as percorrem: as do núcleo e as
+// do entorno.
+export const TECNOLOGIAS = ["web-component", "react", "lit", "solid"];
+// As pastas da interface com uma subpasta por tecnologia: o núcleo e o
+// entorno do núcleo.
+const GRUPOS = ["nucleo", "entorno"];
 
 // O projeto da implementação, no grupo em que ela está, ou undefined se a
 // interface não a tem. As capturas de uma interface ficam numa pasta só,

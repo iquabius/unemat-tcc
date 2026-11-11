@@ -5,22 +5,21 @@ tecnologias, para comparação no TCC. As decisões de escopo (interfaces,
 tecnologias) estão em `docs/adr/`; os termos, em `GLOSSARY.md` na
 raiz; instalação e uso, em `interfaces-graficas/README.org`. O código que
 o autor escreveu à mão fica congelado em `autorais/`, e o que sai da
-análise sai do repositório, menos o Web Component com *signals* (última
-seção).
+análise sai do repositório (última seção).
 
 A pasta de cada interface guarda o que vale para todas as tecnologias
 dela (o `dominio.ts`, o `estilo.css`, o `cenas.mts`, as capturas, o
 teste de conformidade e o `README.org`) e uma subpasta por tecnologia em
-três grupos (ADR 0025): `nucleo/`, com as implementações do
+dois grupos (ADR 0025): `nucleo/`, com as implementações do
 núcleo, as que a análise lê (ADR 0013), o Web Component, o Lit, o React
 e o Solid nas cinco interfaces e as seis da terceira rodada no Login e
-no Placar ao Vivo (ADR 0029); `entorno/`, a do entorno do
-núcleo, o Cycle.js (ADR 0042); e `fora/`, o Web Component com
-*signals*, que saiu da análise e do entorno com o código mantido no
-repositório (ADR 0042; a pasta, decisão do autor em 2026-10-31). Os
-três grupos passam pelo mesmo teste e pelas mesmas cenas, e os
-comandos daqui percorrem os três: `reserva-de-passagem/nucleo/react/`,
-`reserva-de-passagem/fora/web-component-signals/`. O nome da tecnologia
+no Placar ao Vivo (ADR 0029); e `entorno/`, a do entorno do
+núcleo, o Cycle.js (ADR 0042). O terceiro grupo, `fora/`, guardava o
+Web Component com *signals*, que saiu da análise e do entorno (ADR
+0042), e saiu do repositório em 2026-11-10, por decisão do autor (última
+seção). Os dois grupos passam pelo mesmo teste e pelas mesmas cenas, e
+os comandos daqui percorrem os dois, como em
+`reserva-de-passagem/nucleo/react/`. O nome da tecnologia
 não se repete entre os grupos, porque as capturas de uma interface
 ficam numa pasta só, `capturas/<tecnologia>-<cena>.png`, e o
 `implementacoes-web.mts` recusa o nome que está em dois.
@@ -432,9 +431,9 @@ vai precisar deles.
   interface no contêiner `#raiz` em qualquer rota, inclusive sem hash, e a
   tira da página em `#/`. O `main` de cada implementação termina em
   `hospedar(montar)`, com o par montar e desmontar no idioma da
-  tecnologia: no Web Component, no Web Component com *signals* e no
-  Lit, o `createElement` e o `append` do elemento, e o `remove()`, que
-  dispara o `disconnectedCallback`; no React, o
+  tecnologia: no Web Component e no Lit, o `createElement` e o
+  `append` do elemento, e o `remove()`, que dispara o
+  `disconnectedCallback`; no React, o
   `createRoot(conteiner).render(...)` e o `unmount()` da raiz; no Solid,
   o `render(...)`, que já devolve o `dispose`. O `index.html` traz o
   contêiner, `<main id="raiz" class="<classe do layout>">`. A limpeza
@@ -465,15 +464,6 @@ vai precisar deles.
   biblioteca (`docs/plataformas/web.md`, seção "Como Web Components sem
   biblioteca montam a tela"), e o ADR 0037 diz as alternativas e o
   custo.
-- No Web Component com *signals*
-  (`<interface>/fora/web-component-signals/`), que não se lê na análise
-  nem no entorno do núcleo (ADR 0042), a montagem da tela é
-  a do Web Component da interface, letra por letra: a mesma classe, o
-  mesmo esqueleto, os mesmos `querySelector` e `createElement`. Mudam a
-  ligação do estado com a tela e a orquestração, escritas com o `solid-js`
-  da versão do Solid (1.9), sem JSX. As regras dessa ligação e as decisões
-  por trás delas estão em `docs/processo/web-component-com-signals.md`:
-  leia a nota antes de mexer nessas pastas.
 - No Lit (`<interface>/nucleo/lit/`), a implementação é a do Web
   Component da interface em tudo que não é a ligação do estado com a tela
   e a cópia do dado (decisões do autor em 2026-10-25, tcc-cp6c e
@@ -567,7 +557,7 @@ especificação"). Cada pasta passa no teste de
 conformidade e nas cenas da segunda rodada, e o nome da coluna
 (`react-reducer`) entra no `TECNOLOGIAS` do `implementacoes-web.mts` no
 commit da primeira pasta dela; os *workspaces* do `package.json` já
-cobrem toda subpasta dos três grupos. As colunas, em `nucleo/`, que
+cobrem toda subpasta dos dois grupos. As colunas, em `nucleo/`, que
 nas pastas levam as mudanças depois do "+":
 
 - `web-component-effect/`, a partir do Web Component: a orquestração,
@@ -628,14 +618,7 @@ No entorno do núcleo, em `entorno/`, a tecnologia parte de uma
 implementação do núcleo num passo só, numa pasta própria, e o passo que
 muda mais de uma coisa se declara (ADR 0042). O Lit e o Solid são do
 núcleo e seguem na segunda rodada até onde o corte do ADR 0029 deixar
-(ADR 0013), em `nucleo/`. O Web
-Component com *signals*, de `fora/`, para na primeira rodada (ADR
-0042): o commit do primeiro *delta spec* da segunda rodada faz o
-`implementacoes-web.mts` percorrê-lo só quando o filtro o nomeia, e
-troca as frases que dizem que os comandos percorrem os três grupos ou
-o `fora/` (a primeira e a última seção daqui, o `README.org` e o ADR
-0025); o código dele fica no estado da primeira rodada, que o teste do
-commit anterior ao *delta* confere. No Login e no Placar ao Vivo, o
+(ADR 0013), em `nucleo/`. No Login e no Placar ao Vivo, o
 `cycle/` parte do React com
 derivados no RxJS, com o Cycle.js (`@cycle/run` 5.7.0, `@cycle/dom`
 23.1.0, `xstream` 11.14.0): o passo muda de uma vez a biblioteca de
@@ -852,9 +835,11 @@ de onde veio cada pasta.
 
 Código que sai da análise sai do repositório, com `git rm`, num commit
 só de remoção, com as capturas da tecnologia, que cita o ADR que o tirou
-(decisão do autor em 2026-10-25). A exceção é o Web Component com
-*signals*, que o autor mandou guardar em `fora/` (primeira seção), onde
-continua nos comandos daqui (decisão de 2026-10-31). Até 2026-10-25, o
+(decisão do autor em 2026-10-25). O Web Component com *signals*, que o
+autor mandou guardar em `fora/` com o código mantido nos comandos daqui
+(decisão de 2026-10-31), saiu do repositório em 2026-11-10, por decisão
+do autor, com as capturas; o commit anterior ao da remoção o tem, com
+as pastas `<interface>/fora/web-component-signals/`. Até 2026-10-25, o
 código que saía ia para uma pasta
 `fora-da-analise/`, congelado; a pasta saiu inteira, com a Lista
 filtrável, o Carrinho, o Quadro de tarefas, o conversor de moedas, o

@@ -145,12 +145,13 @@ quebra das linhas e a numeração das listagens lado a lado ficam na tarefa
 
 Um par real, fora do que o núcleo lê: o ADR 0013 registra que o passo do
 imperativo ao granular com a mesma montagem fica sem leitura, e o Web Component
-com *signals* fica em `fora/`.
+com *signals* ficou em `fora/` até sair do repositório, em 2026-11-10. O par se
+lê no último commit que o tem, 605d7e7a:
 
 ```sh
-git diff --no-index \
-  interfaces-graficas/contador/nucleo/web-component/src/main.ts \
-  interfaces-graficas/contador/fora/web-component-signals/src/main.ts
+git diff \
+  605d7e7a:interfaces-graficas/contador/nucleo/web-component/src/main.ts \
+  605d7e7a:interfaces-graficas/contador/fora/web-component-signals/src/main.ts
 ```
 
 Saída em 2026-11-06, sem os comentários, que viram `⋮`:
