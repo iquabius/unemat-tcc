@@ -82,8 +82,10 @@ protótipo com o preâmbulo do trabalho (seção "O protótipo"); 1 cm =
    `@solid-primitives/websocket` 3,87 cm, mais que os 2,58 cm de texto de
    uma coluna da grade: as bibliotecas foram para a
    `tab:bibliotecas-do-ecossistema`.
-7. **Setas visíveis e iguais.** Vão de pelo menos 0,5 cm entre caixas,
-   para o corpo da seta aparecer além da ponta de 5 pt; as setas de uma
+7. **Setas visíveis e iguais.** Vão de pelo menos 0,5 cm entre as caixas
+   de uma fileira e de pelo menos 0,35 cm (10 pt) entre fileiras, para o corpo da
+   seta aparecer além da ponta de 5 pt; o vão menor entre fileiras baixa
+   a grade do núcleo (decisão do autor em 2026-11-10); as setas de uma
    fileira com o mesmo comprimento, pela distância do estilo; traço
    próprio para o que não é passo (o ramo, tracejado). Por quê: o vão
    entre as caixas da cadeia era de 1,56 pt, a ponta cobria a seta
