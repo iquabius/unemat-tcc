@@ -31,11 +31,14 @@ O que muda escolhe o que roda:
 - interfaces-graficas/<interface>/: o teste de conformidade e as capturas
   (--conferir) dela, a especificação, a formatação e o lint;
 - interfaces-graficas/openspec/: a especificação;
+- interfaces-graficas/ast-grep/ e o sgconfig.yml: as regras do ast-grep
+  (o ast-grep test), a especificação, que as usa, a formatação e o lint,
+  que roda sempre com ela (interfaces-graficas/AGENTS.md, "Formatação");
 - interfaces-graficas/autorais/: nada, porque o código dali está
   congelado;
 - o resto de interfaces-graficas/ (package.json, capturar.mts...): o teste
-  de conformidade e as capturas de todas as interfaces, a especificação,
-  a formatação e o lint;
+  de conformidade e as capturas de todas as interfaces, as regras do
+  ast-grep, a especificação, a formatação e o lint;
 - .dir-locals.el: a unittest de bin/;
 - .config/revisao, .tool-versions, ou nenhuma base: tudo.
 
@@ -54,7 +57,10 @@ IMPL = "interfaces-graficas"
 OPENSPEC = f"{IMPL}/openspec"
 TUDO = {".config/revisao", ".tool-versions"}
 DEPENDENCIAS = {f"{IMPL}/package.json", f"{IMPL}/package-lock.json"}
+AST_GREP = f"{IMPL}/ast-grep"
+SGCONFIG = f"{IMPL}/sgconfig.yml"
 
+REGRAS = ("regras do ast-grep", IMPL, ["npm", "run", "-s", "testar-regras"])
 ESPECIFICACAO = ("especificação", IMPL, ["npm", "run", "-s", "conferir-especificacao"])
 FORMATACAO = ("formatação", IMPL, ["npm", "run", "-s", "conferir-formatacao"])
 LINT = ("lint", IMPL, ["npm", "run", "-s", "lint"])
@@ -166,7 +172,7 @@ def escolher(arquivos, testes, guis, tudo=False):
     ou quando um arquivo muda o que todos usam, roda tudo.
     """
     pastas, guis_mudadas = set(), set()
-    spec = impl = todas = False
+    spec = regras = impl = todas = False
     for a in arquivos:
         pasta_impl = a.split("/")[1] if a.startswith(f"{IMPL}/") and a.count("/") > 1 else None
         if a in TUDO:
@@ -175,6 +181,8 @@ def escolher(arquivos, testes, guis, tudo=False):
             pastas.add("bin")
         elif a.startswith(f"{OPENSPEC}/"):
             spec = True
+        elif a == SGCONFIG or a.startswith(f"{AST_GREP}/"):
+            regras = True
         elif pasta_impl == "autorais":
             pass  # congelado: não compila, não se testa nem se captura
         elif pasta_impl in guis:
@@ -189,11 +197,14 @@ def escolher(arquivos, testes, guis, tudo=False):
     if tudo:
         pastas, impl, todas = set(testes), True, True
     plano = [unittest(p) for p in sorted(pastas)]
-    if impl or spec:
+    if regras or todas:
+        plano.append(REGRAS)
+    if impl or spec or regras:
         plano.append(ESPECIFICACAO)
-    if impl:
+    if impl or regras:
         plano.append(FORMATACAO)
         plano.append(LINT)
+    if impl:
         escolhidas = [] if todas else sorted(guis_mudadas)
         plano.append(conformidade(escolhidas))
         plano.append(capturas(escolhidas))

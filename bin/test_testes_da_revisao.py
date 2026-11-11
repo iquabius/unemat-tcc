@@ -70,9 +70,18 @@ class Escolha(unittest.TestCase):
             with self.subTest(arquivo=arquivo):
                 self.assertEqual(
                     rotulos(arquivo, "interfaces-graficas/formulario/cenas.mts"),
-                    ["especificação", "formatação", "lint",
+                    ["regras do ast-grep", "especificação", "formatação", "lint",
                      "teste de conformidade de todas as interfaces",
                      "capturas de todas as interfaces"])
+
+    def test_regras_do_ast_grep_rodam_o_teste_delas_a_especificacao_a_formatacao_e_o_lint(self):
+        for arquivo in ("interfaces-graficas/ast-grep/regras/cenario.yml",
+                        "interfaces-graficas/ast-grep/testes/cenario-test.yml",
+                        "interfaces-graficas/sgconfig.yml"):
+            with self.subTest(arquivo=arquivo):
+                self.assertEqual(rotulos(arquivo),
+                                 ["regras do ast-grep", "especificação", "formatação",
+                                  "lint"])
 
     def test_autorais_nao_roda_nada(self):
         self.assertEqual(
@@ -80,7 +89,7 @@ class Escolha(unittest.TestCase):
 
     def test_lista_de_codigo_e_versoes_rodam_tudo(self):
         tudo = [f"unittest {SKILL}/tests", "unittest bin", "unittest docs/buscas",
-                "especificação", "formatação", "lint",
+                "regras do ast-grep", "especificação", "formatação", "lint",
                 "teste de conformidade de todas as interfaces",
                 "capturas de todas as interfaces"]
         self.assertEqual(rotulos(".config/revisao"), tudo)
