@@ -66,10 +66,8 @@ depuradores feitos para o código imperativo levam o programador a recorrer à
 implementação imperativa, mais fácil de depurar [[cite:ramson2024][p. 2]].
 
   Uma [[gls:tecnologia]] de interface não precisa aplicar todos os conceitos de
-  um [[gls:paradigma]].
-  Em quase todo problema, cada parte pede o seu conjunto de conceitos
-  [[cite:vanroy2009][p. 10]], e o React toma conceitos da [[gls:pfr]], mas os
-  implementa de outro modo [[cite:lee2025][p. 289:24]].
+  um [[gls:paradigma]]: em quase todo problema, cada parte pede o seu conjunto
+  de conceitos [[cite:vanroy2009][p. 10]].
   Comparar [[glspl:paradigma]], assim, não mostra o que muda entre essas
   [[glspl:tecnologia]].
 
