@@ -5,7 +5,8 @@ trata do delineamento, das rodadas da avaliação ou do tamanho do texto,
 com os quatro números (decisão do autor em 2026-10-24): o total de
 páginas do PDF sem o anexo de código, as páginas só do texto da
 análise, as páginas do anexo com o código, se ele entrar, e o total
-com o anexo; mais uma linha com o que fica fora da conta. O bloco
+com o anexo; e, quando houver, uma linha com o que fica fora da conta,
+que em 2026-11-10 não tem nada. O bloco
 "Resumo, detalhes" traz o que qualifica a análise e o anexo, o
 delineamento e as decisões em aberto, e sai só quando a mensagem do autor
 fala do delineamento, do entorno do núcleo ou das rodadas da avaliação,
@@ -21,11 +22,9 @@ autor em 2026-11-04).
 - Análise: ≈ 240
 - Anexo de código: ≈ 12
 - PDF com anexo: ≈ 324
-- Fora da conta: o entorno, +9
 
 **Resumo curto:**
 - ≈ PDF s/anexo 312 | análise 240 | anexo 12 | PDF c/anexo 324
-- fora: entorno +9
 
 **Resumo, detalhes:**
 - Análise: o código e as mudanças do núcleo no corpo
@@ -36,9 +35,6 @@ autor em 2026-11-04).
   do Login e a do Placar também sobre o código da 1.ª, e a releitura da
   listagem final, a 3.ª com seis passos e oito leituras no Login e no
   Placar ao Vivo
-- Em aberto: o entorno do núcleo depois da análise, só o Cycle.js, fora
-  da conta acima e o primeiro a sair no corte: PDF sem anexo +9, análise
-  +9, anexo 0, PDF com anexo +9
 - Em aberto: os passos da 3.ª rodada lado a lado, sem número até a
   medição no PDF da tcc-k0jn
 
@@ -49,16 +45,17 @@ correr os olhos pelos números em vez de ler um parágrafo):
 
 - a linha `**Resumo (AAAA-MM-DD):**`, com a data da conta, e embaixo um
   item por linha, sempre nesta ordem: PDF sem anexo, análise, anexo de
-  código, PDF com anexo e, por fim, uma linha "Fora da conta" com o que
-  uma decisão pendente pode somar, do menor ao maior valor; o rótulo vem
+  código, PDF com anexo e, por fim, quando houver, uma linha "Fora da
+  conta" com o que uma decisão pendente pode somar, do menor ao maior
+  valor; o rótulo vem
   antes do número, e as alternativas de um mesmo número ficam na linha
   dele, separadas por "·", com o nome de cada uma entre parênteses, ou,
   quando só diferem pelo que uma linha "Em aberto" diz, como intervalo
   (`≈ 356 a ≈ 363`);
-- o bloco `**Resumo curto:**`, de dois itens, para a sessão com a skill
-  `i-have-adhd` ligada: o primeiro com os quatro números e as
-  alternativas, separadas por "·" como no Resumo, o segundo com o que
-  fica fora da conta; os rótulos abreviados ao mínimo que ainda
+- o bloco `**Resumo curto:**`, para a sessão com a skill `i-have-adhd`
+  ligada: o primeiro item com os quatro números e as alternativas,
+  separadas por "·" como no Resumo, e, quando houver a linha "Fora da
+  conta", um segundo com o que fica fora dela; os rótulos abreviados ao mínimo que ainda
   identifica cada número;
 - o bloco `**Resumo, detalhes:**`, um só para as duas formas: o que
   qualifica a análise e o anexo, o delineamento e uma linha "Em aberto"
@@ -67,10 +64,10 @@ correr os olhos pelos números em vez de ler um parágrafo):
 - o item que não cabe em 72 colunas continua na linha seguinte, com
   recuo, e o hook o junta de volta numa linha só.
 
-As decisões pendentes em 2026-11-08 são o entorno do núcleo, que fica
-fora da conta e é o primeiro a sair no corte (ADR 0042), e o tamanho
-dos passos da terceira rodada lado a lado, que fica sem número até a
-medição da tcc-k0jn; a regra vale para qualquer outra que as
+A decisão pendente em 2026-11-10 é o tamanho dos passos da terceira
+rodada lado a lado, que fica sem número até a medição da tcc-k0jn; o
+entorno do núcleo, que ficava fora da conta, saiu em 2026-11-10 (ADR
+0042). A regra vale para qualquer outra que as
 substitua, sem mexer nas outras linhas. O teste do
 hook confere, na nota, que os números do Resumo e do curto são os mesmos
 e que os da linha "Fora da conta" estão no "Em aberto".
@@ -143,8 +140,9 @@ blocos e a data.
 Conclusão: com as cinco interfaces do ADR 0002 de 2026-11-09 e as
 rodadas do ADR 0029 de 2026-11-10, a análise cai de ≈ 325 para ≈ 240
 páginas, o PDF sem anexo, de ≈ 397 para ≈ 312, o anexo, de ≈ 20 para
-≈ 12, e o PDF com anexo, de ≈ 417 para ≈ 324. O entorno cai de +14
-para +9, porque o Cycle.js passa de três interfaces a duas. A parte
+≈ 12, e o PDF com anexo, de ≈ 417 para ≈ 324. O entorno, que caíra de
++14 para +9 com o Cycle.js em duas interfaces, saiu em 2026-11-10 (ADR
+0042), e com ele o primeiro item do corte. A parte
 fixa (72) fica como está. As notas de 2026-11-09 da tarefa tcc-kbtu
 davam ≈ 236, ≈ 308, ≈ 13 e ≈ 321, somando à conta da troca as
 estimativas de cada funcionalidade nova; esta conta aplica as frações
@@ -174,10 +172,6 @@ trecho pelo caminho e pela linha (ADR 0029). Levada inteira ao PDF,
 seriam ≈ 2.300 a 2.600 linhas, ≈ 58 a 65 páginas a 40 linhas por
 página (estimativa das notas de tcc-kbtu).
 
-| Entorno | Código | Prosa | Total |
-|---|---|---|---|
-| Cycle.js, duas interfaces | ≈ 5, dois terços das ≈ 8 de três | ≈ 4, dois terços das ≈ 6 | ≈ 9 |
-
 PDF sem o anexo = 72 + análise; PDF com o anexo = PDF sem o anexo +
 12, as 498 linhas do domínio a 40 por página.
 
@@ -187,13 +181,12 @@ rodada saiu do corte em 2026-11-10:
 
 | Corte | Páginas |
 |---|---|
-| 1. o Cycle.js | −9, fora da conta |
-| 2. o Lit na segunda rodada | até ≈ −21: as 12 versões ≈ 13,5, as duas saídas sobre o código da primeira ≈ 2, a prosa ≈ 5 |
-| 3. o Solid na segunda rodada | ≈ −21, como o Lit, menos ≈ 7 do passo do React ao Solid que volta à terceira, nas duas interfaces |
-| 4. o Web Component com Effect | ≈ −11: as duas leituras ≈ 9 e as duas saídas da mudança na coluna nova ≈ 2 |
-| 5. o Solid na primeira rodada | ≈ −14: as 344 linhas ≈ 9 e a prosa ≈ 5 |
-| 6. o bolão | ≈ −5, as quatro versões; a prosa, por interface, fica |
-| 7. o "lembrar meu nome" | ≈ −5, as quatro versões; a prosa, por interface, fica, e as quatro saídas da quarentena sobre o código da primeira ficam, iguais às da segunda (ADR 0050) |
+| 1. o Lit na segunda rodada | até ≈ −21: as 12 versões ≈ 13,5, as duas saídas sobre o código da primeira ≈ 2, a prosa ≈ 5 |
+| 2. o Solid na segunda rodada | ≈ −21, como o Lit, menos ≈ 7 do passo do React ao Solid que volta à terceira, nas duas interfaces |
+| 3. o Web Component com Effect | ≈ −11: as duas leituras ≈ 9 e as duas saídas da mudança na coluna nova ≈ 2 |
+| 4. o Solid na primeira rodada | ≈ −14: as 344 linhas ≈ 9 e a prosa ≈ 5 |
+| 5. o bolão | ≈ −5, as quatro versões; a prosa, por interface, fica |
+| 6. o "lembrar meu nome" | ≈ −5, as quatro versões; a prosa, por interface, fica, e as quatro saídas da quarentena sobre o código da primeira ficam, iguais às da segunda (ADR 0050) |
 
 ## A conta de 2026-11-08: as saídas da viscosidade
 
