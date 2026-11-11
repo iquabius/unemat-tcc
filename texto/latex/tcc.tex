@@ -68,7 +68,7 @@
   },
 }
 
-% A grade do núcleo e do entorno (fig:grade-do-nucleo, na introdução):
+% A grade do núcleo (fig:grade-do-nucleo, na introdução):
 % as tecnologias nas células da orquestração × propagação, com uma seta
 % por passo. A biblioteca backgrounds põe os tons das células atrás das
 % caixas e das setas. Protótipo em tmp/prototipos/2026-10-31-grade-do-nucleo/.
@@ -77,17 +77,13 @@
 % Decisão do autor em 2026-11-05: a caixa do núcleo, cheia, no índigo vivo do
 % brasão da UNEMAT (#291770), com o texto branco a 14,5:1, e a faixa dos logos
 % numa violeta sóbria (#403275), a 1,33:1 do índigo, em que os logos para fundo
-% escuro se leem; a caixa do entorno numa lavanda pálida (#DAD5EE), o índigo
-% clareado, que dá cor ao furo do logo do Cycle.js e deixa o entorno claro e o
-% núcleo escuro na mesma família; o canto imperativo num azul claro (#EAF3FB) e
-% o declarativo num salmão claro (#F9CFC8), para a lavanda se destacar deles. O
-% núcleo se destaca nos dois cantos, a 12,9:1 e 10,2:1, e o par frio em cima e
-% quente embaixo diz a divisão. O texto preto a 18,7:1 e 14,8:1 nos cantos e a
-% 14,7:1 na lavanda; em cinza, luminosidade L* 100 (célula sem tom), 95 (canto
-% imperativo), 86 (canto declarativo e entorno), 26 (faixa) e 17 (núcleo).
+% escuro se leem; o canto imperativo num azul claro (#EAF3FB) e o declarativo
+% num salmão claro (#F9CFC8). O núcleo se destaca nos dois cantos, a 12,9:1 e
+% 10,2:1, e o par frio em cima e quente embaixo diz a divisão. O texto preto a
+% 18,7:1 e 14,8:1 nos cantos; em cinza, luminosidade L* 100 (célula sem tom),
+% 95 (canto imperativo), 86 (canto declarativo), 26 (faixa) e 17 (núcleo).
 \definecolor{cornucleo}{HTML}{291770}
 \definecolor{corfaixa}{HTML}{403275}
-\definecolor{corentorno}{HTML}{DAD5EE}
 \definecolor{corcantoimp}{HTML}{EAF3FB}
 \definecolor{corcantodec}{HTML}{F9CFC8}
 
@@ -106,7 +102,6 @@
 \iconegrade{React}{react}
 \iconegrade{Lit}{lit}
 \iconegrade{Solid}{solid}
-\iconegrade{Cycle.js}{cycle}
 \iconegrade[8.2pt]{com Effect}{effect}
 \iconegrade{com RxJS}{rx}
 \iconegrade{com derivados no RxJS}{rx}
@@ -234,26 +229,12 @@
     maislargo/.style={minimum width=\caixamaislarga, text width=\textomaislargo},
     medio/.style={minimum width=2.64cm, text width=2.5cm},
     estreito/.style={minimum width=1.75cm, text width=1.61cm},
-    % A faixa dos logos: de violeta no núcleo, encostada na borda, sem traço em
-    % volta; no entorno, só um fio. O núcleo sem traço leva os 0,3 pt que o traço
-    % do entorno põe para fora no inner sep, e o fio se mede do caminho, 0,3 pt
-    % para dentro da borda visível. A amostra da legenda repete as duas formas.
+    % A faixa dos logos, de violeta, encostada na borda, sem traço em volta;
+    % sem traço, a caixa leva 0,3 pt a mais no inner sep.
     nucleo/.style={tec, fill=cornucleo, draw=none, inner sep=2.3pt,
       outer sep=0pt, text=white, path picture={\fill[corfaixa]
         (path picture bounding box.south west) rectangle
         ([xshift=15.6pt]path picture bounding box.north west);}},
-    entorno/.style={tec, fill=corentorno, draw=black!75, line width=0.6pt,
-      path picture={\draw[black!75, line width=0.4pt]
-        ([xshift=15.3pt]path picture bounding box.south west) --
-        ([xshift=15.3pt]path picture bounding box.north west);}},
-    amostranucleo/.style={amostra, rounded corners=2pt, fill=cornucleo,
-      draw=none, path picture={\fill[corfaixa]
-        (path picture bounding box.south west) rectangle
-        ([xshift=4pt]path picture bounding box.north west);}},
-    amostraentorno/.style={amostra, rounded corners=2pt, fill=corentorno,
-      draw=black!75, line width=0.6pt, path picture={\draw[black!75, line width=0.4pt]
-        ([xshift=4pt]path picture bounding box.south west) --
-        ([xshift=4pt]path picture bounding box.north west);}},
     % Um passo por seta, o traço pela rodada.
     primeiras/.style={-{Stealth[length=7pt, width=6pt]}, line width=1.6pt},
     terceira/.style={->, line width=0.8pt},
@@ -261,8 +242,6 @@
     % ponta, porque não tem sentido, e tracejada, para não se ler como passo.
     leitura/.style={{Circle[length=3pt]}-{Circle[length=3pt]},
       line width=0.6pt, dash pattern=on 2.5pt off 1.5pt},
-    doentorno/.style={-{Stealth[length=4.5pt]}, line width=0.5pt,
-      densely dotted},
     % As células: as linhas da grade, a divisa entre o imperativo e o
     % declarativo em cada eixo, e os tons dos dois cantos.
     % A linha translúcida acompanha o fundo e fica com quase o mesmo contraste

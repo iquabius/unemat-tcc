@@ -12,8 +12,7 @@
   role. Still, there were situations where they lead to different
   results.” (3.10, “Verdict”, p. 56)
 - Lido em: =acervo/kiss2014-oo-fp-gui.pdf=, p. 29 e 62 do PDF (p. 23 e 56).
-- Observação: a introdução cita a p. 23 para o passo do entorno ao
-  Cycle.js; aqui, a mesma página sustenta que o paradigma não é a unidade
+- Observação: a p. 23 sustenta que o paradigma não é a unidade
   comparada. Na p. 56, o Circle Drawer é o caso em que o paradigma
   dominou.
 - Conferido: 2026-11-01.
@@ -264,15 +263,6 @@
   dele; a 3.1.6 define as 14 pela fonte primária e toma de Kiss só a
   forma, a definição com um exemplo.
 - Conferido: 2026-11-01.
-
-* [[file:../comparacao.org::Depois da análise, o \[\[gls:entorno\]\] do \[\[gls:nucleo\]\]][comparacao: Depois da análise, o entorno do núcleo]] (o passo sem controle), p. 23
-- Frase: “A diferença nesse passo não se atribui a uma variável só, como
-  nos casos de Kiss (2014, p. 23), em que o /toolkit/ pesou mais que o
-  paradigma.”
-- Trecho: “As before, the toolkit dominated this evaluation and the
-  paradigms did not come into play once again.”
-- Lido em: =acervo/kiss2014-oo-fp-gui.pdf=, p. 29 do PDF.
-- Conferido: 2026-10-31.
 
 * [[file:../comparacao.org::Contador: :: a lista de contadores][comparacao: a lista das mudanças da segunda rodada]] (a referência circular), p. 54
 - Frase: “a referência circular, que a Planilha acusa sem avaliar o

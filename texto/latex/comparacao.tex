@@ -76,7 +76,7 @@ grade e a barra e lista derivada).
 
 O \gls{nucleo} tem quatro \glspl{tecnologia}, o Web Component, o Lit, o
 React e o Solid, que implementam as cinco interfaces na primeira e na segunda
-\gls{rodada} (Figura \ref{fig:grade-do-nucleo-e-do-entorno}).
+\gls{rodada} (Figura \ref{fig:grade-do-nucleo}).
 O Web Component é a forma do próprio navegador de criar elementos
 personalizados, sem biblioteca: uma classe que estende \texttt{HTMLElement} e que o
 navegador chama \cite{mozilla2026}.
@@ -187,143 +187,6 @@ mesmo \emph{reducer} no \texttt{scan}.
 No último passo, o RxJS leva os derivados do React aos combinadores, em que a
 dependência se escreve com operadores sobre \glspl{fluxo-eventos} que
 nomeiam as fontes, como o \texttt{combineLatest} \cite{reactivex2026}.
-
-Depois da análise, o \gls{entorno} do \gls{nucleo}, o Cycle.js, parte do
-React com os derivados no RxJS, o último passo da terceira \gls{rodada}, no
-Login e no Placar ao Vivo, e muda de uma vez a biblioteca de fluxos, o
-\gls{modelo-compon}, os efeitos e a \gls{montagem} da tela.
-A diferença nesse passo não se atribui a uma variável só, como nos casos de
-\textcite[p. 23]{kiss2014}, em que o \emph{toolkit} pesou mais que o
-\gls{paradigma}.
-Se o prazo não der para tudo, o \gls{entorno} sai antes do resto.
-
-\begin{figure}[htbp]
-\caption{\label{fig:grade-do-nucleo-e-do-entorno}O núcleo, da Figura \ref{fig:grade-do-nucleo}, e o entorno na grade dos modos de orquestração e de propagação, com uma seta por passo.}
-\centering
-\begin{tikzpicture}[grade]
-  % As tecnologias, uma linha da matriz por fileira de caixas: sequencial;
-  % atribuição em duas (o Web Component e o Lit; o React e o Solid);
-  % mensagem; acumulação em duas (o Solid com RxJS e o Cycle.js; o React com RxJS
-  % e os derivados). As colunas: manual, por re-renderização, granular,
-  % por combinadores.
-  \matrix[celulas] (g) {
-    |[nucleo, largo] (eff)| \nagradecom{Web Component}{com \textbf{Effect}} & & & \\
-    |[nucleo, largo] (wc)| \nagrade{Web Component} &
-      |[nucleo] (lit)| \nagrade{Lit} & & \\
-    & |[nucleo] (react)| \nagrade{React} &
-      |[nucleo, medio] (solid)| \nagrade{Solid} & \\
-    & |[nucleo] (usered)| \nagradecom[com]{React}{\texttt{useReducer}} &
-      |[nucleo, medio] (solidmsg)| \nagradecom[com]{Solid}{mensagem} & \\
-    & & |[nucleo, medio] (solidrx)| \nagradecom[com]{Solid}{\textbf{RxJS}} &
-      |[entorno, maislargo] (cycle)| \nagrade{Cycle.js} \\
-    & |[nucleo] (reactrx)| \nagradecom[com]{React}{\textbf{RxJS}} & &
-      |[nucleo, maislargo] (reactder)| \nagradecom[com]{React}{derivados no \textbf{RxJS}} \\
-  };
-
-  % As bordas das células, tiradas das caixas: o meio de cada vão entre
-  % colunas e entre fileiras; nas bordas da esquerda e da direita, 0,25 cm
-  % além das caixas, a metade do vão entre colunas, como dentro da grade.
-  \coordinate (x0) at ([xshift=-0.25cm]wc.west);
-  \path (wc.east) -- (lit.west) coordinate[midway] (x1);
-  \path (react.east) -- (solid.west) coordinate[midway] (x2);
-  \path (solidrx.east) -- (cycle.west) coordinate[midway] (x3);
-  \coordinate (x4) at ([xshift=0.25cm]reactder.east);
-  \coordinate (y0) at ([yshift=0.3cm]eff.north);
-  \path (eff.south) -- (wc.north) coordinate[midway] (y1);
-  \path (react.south) -- (usered.north) coordinate[midway] (y2);
-  \path (usered.south) -- (solidrx.north) coordinate[midway] (y3);
-  \coordinate (y4) at ([yshift=-0.3cm]reactder.south);
-
-  % Os tons dos cantos e as linhas, atrás das caixas.
-  \begin{scope}[on background layer]
-    \fill[cantoimp] (x0 |- y0) rectangle (x1 |- y2);
-    \fill[cantodec] (x1 |- y2) rectangle (x4 |- y4);
-    \draw[linha] (x0 |- y1) -- (x4 |- y1);
-    \draw[linha] (x0 |- y3) -- (x4 |- y3);
-    \draw[linha] (x2 |- y0) -- (x2 |- y4);
-    \draw[linha] (x3 |- y0) -- (x3 |- y4);
-    \draw[linha] (x0 |- y0) rectangle (x4 |- y4);
-  \end{scope}
-
-  % Propagação, no alto: o título, os lados e os modos.
-  \path (x0 |- y0) -- (x4 |- y0) coordinate[midway] (topo);
-  \path (x0 |- y0) -- (x1 |- y0) coordinate[midway] (topoimp);
-  \path (x1 |- y0) -- (x4 |- y0) coordinate[midway] (topodec);
-  \node[modoalto] at (wc |- y0) {manual};
-  \node[modoalto] at (react |- y0) {por re-renderização};
-  \node[modoalto] at (solid |- y0) {granular};
-  \node[modoalto] at (reactder |- y0) {por combinadores};
-  \node[ladoalto] at (topoimp) {imperativo};
-  \node[ladoalto] at (topodec) {declarativo};
-  \node[eixoalto] at (topo) {Propagação (do estado à tela)};
-
-  % Orquestração, à esquerda: os modos, os lados e o título, girados.
-  \path (x0 |- y0) -- (x0 |- y1) coordinate[midway] (fseq);
-  \path (x0 |- y1) -- (x0 |- y2) coordinate[midway] (fatr);
-  \path (x0 |- y2) -- (x0 |- y3) coordinate[midway] (fmsg);
-  \path (x0 |- y3) -- (x0 |- y4) coordinate[midway] (facu);
-  \node[modoesq] (seq) at (fseq) {sequencial};
-  \node[modoesq, align=right] at (fatr) {por\\atribuição};
-  \node[modoesq, align=right] at (fmsg) {por\\mensagem};
-  \node[modoesq, align=right] (acu) at (facu) {por\\acumulação};
-  \coordinate (xl) at ([xshift=-0.06cm]acu.west);
-  \path (xl |- y0) -- (xl |- y2) coordinate[midway] (ladoimp);
-  \path (xl |- y2) -- (xl |- y4) coordinate[midway] (ladodec);
-  \path (xl |- y0) -- (xl |- y4) coordinate[midway] (ladoeixo);
-  \node[ladoesq] at (ladoimp) {imperativo};
-  \node[ladoesq] at (ladodec) {declarativo};
-  \node[eixoesq] at (ladoeixo) {Orquestração (do evento ao estado)};
-
-  % As divisas entre o imperativo e o declarativo.
-  \draw[divisa] (x1 |- y4) -- ([yshift=0.95cm]x1 |- y0);
-  \draw[divisa] (x4 |- y2) -- ([xshift=-0.3cm]xl |- y2);
-
-  % 1.ª e 2.ª rodadas.
-  \draw[primeiras] (wc) -- (lit);
-  \draw[primeiras] (lit) -- (react);
-  \draw[primeiras] (react) -- (solid);
-  % 3.ª rodada: os seis passos e as duas leituras sem código novo.
-  \draw[terceira] (wc) -- (eff);
-  \draw[terceira] (react) -- (usered);
-  \draw[terceira] (usered) -- (reactrx);
-  \draw[terceira] (solid) -- (solidmsg);
-  \draw[terceira] (solidmsg) -- (solidrx);
-  \draw[terceira] (reactrx) -- (reactder);
-  \draw[leitura] (usered) -- (solidmsg);
-  \draw[leitura] (reactrx.north east) -- (solidrx.south west);
-  % Entorno.
-  \draw[doentorno] (reactder) -- (cycle);
-
-  % Legenda, em duas linhas centradas sob a grade.
-  \path (x0 |- y4) -- (x4 |- y4) coordinate[midway] (base);
-  \matrix[matrix of nodes, anchor=north, column sep=3pt, inner sep=0pt,
-      nodes={anchor=base west, font=\scriptsize}] (leg1)
-      at ([yshift=-0.35cm]base) {
-    |[amostranucleo]| {} & núcleo &[0.45cm]
-    |[amostraentorno]| {} & entorno &[0.45cm]
-    |[amostra, fill=corcantoimp, draw=black!25]| {} & imperativo nos dois eixos &[0.45cm]
-    |[amostra, cantodec, draw=black!25]| {} & declarativo nos dois eixos \\
-  };
-  \matrix[matrix of nodes, anchor=north, column sep=3pt, inner sep=0pt,
-      nodes={anchor=base west, font=\scriptsize}] (leg2)
-      at ([yshift=-0.25cm]leg1.south) {
-    |[amostra]| {} & passo da 1.ª e da 2.ª rodadas &[0.45cm]
-    |[amostra]| {} & passo da 3.ª rodada &[0.45cm]
-    |[amostra]| {} & passo do entorno \\
-  };
-  \matrix[matrix of nodes, anchor=north, column sep=3pt, inner sep=0pt,
-      nodes={anchor=base west, font=\scriptsize}] (leg3)
-      at ([yshift=-0.25cm]leg2.south) {
-    |[amostra]| {} & leitura da 3.ª rodada, sem código novo \\
-  };
-  \draw[primeiras] (leg2-1-1.west) -- (leg2-1-1.east);
-  \draw[terceira] (leg2-1-3.west) -- (leg2-1-3.east);
-  \draw[doentorno] (leg2-1-5.west) -- (leg2-1-5.east);
-  \draw[leitura] (leg3-1-1.west) -- (leg3-1-1.east);
-\end{tikzpicture}
-
-\small Fonte: elaborado pelo autor.
-\end{figure}
 \subsection{As rodadas}
 \label{sec:as-rodadas}
 
@@ -335,7 +198,7 @@ crescimento do código; a terceira, a \gls{orquestracao} (Figura
 \ref{fig:interfaces-por-rodada}).
 
 \begin{figure}[htbp]
-\caption{\label{fig:interfaces-por-rodada}As cinco interfaces rodada a rodada: a primeira constrói as 20 implementações e a segunda acrescenta de duas a quatro mudanças por interface, 12 ao todo, nas quatro tecnologias do núcleo; a terceira refatora o código da segunda no Login com Quarentena e no Placar ao Vivo, nos seis passos da Figura \ref{fig:grade-do-nucleo-e-do-entorno}, com duas leituras sem código novo. As caixas tracejadas dão a ordem do que sai se o prazo apertar.}
+\caption{\label{fig:interfaces-por-rodada}As cinco interfaces rodada a rodada: a primeira constrói as 20 implementações e a segunda acrescenta de duas a quatro mudanças por interface, 12 ao todo, nas quatro tecnologias do núcleo; a terceira refatora o código da segunda no Login com Quarentena e no Placar ao Vivo, nos seis passos da Figura \ref{fig:grade-do-nucleo}, com duas leituras sem código novo. As caixas tracejadas dão a ordem do que sai se o prazo apertar.}
 \centering
 % A figura das rodadas com o núcleo de quatro tecnologias: as interfaces
 % na ordem de 3.1.1, as caixas do alto iguais às da grade, os seis passos
@@ -373,12 +236,12 @@ crescimento do código; a terceira, a \gls{orquestracao} (Figura
   \matrix[tabela] (m) {
     & implementa & mudanças & & seis passos e duas leituras por interface \\
     Contador & & lista de contadores\par reordenação dos contadores & & \\
-    Login com Quarentena & & \enquote{lembrar meu nome}\,\corte{7.º}\par quarentena & & \\
-    Placar ao Vivo & & reconexão\par bolão\,\corte{6.º}\par frequência de 1, 5 ou 10\,s\par filtro dos jogos de um time & & \\
+    Login com Quarentena & & \enquote{lembrar meu nome}\,\corte{6.º}\par quarentena & & \\
+    Placar ao Vivo & & reconexão\par bolão\,\corte{5.º}\par frequência de 1, 5 ou 10\,s\par filtro dos jogos de um time & & \\
     Reserva de Passagem & & volta empurrada pela ida\par duração da viagem em dias & & \\
     Planilha & & referência circular\par salvar cada célula no servidor & & \\
-    ao todo & 20\par implementações\par sai o Solid\,\corte{5.º} &
-      12 mudanças, 56 versões\par saem o Lit\,\corte{2.º} e o Solid\,\corte{3.º} & &
+    ao todo & 20\par implementações\par sai o Solid\,\corte{4.º} &
+      12 mudanças, 56 versões\par saem o Lit\,\corte{1.º} e o Solid\,\corte{2.º} & &
       12 refatorações \\
   };
   % Os títulos das rodadas sobre as colunas de cada uma.
@@ -422,7 +285,7 @@ crescimento do código; a terceira, a \gls{orquestracao} (Figura
       font=\scriptsize, execute at begin node={\hyphenpenalty=10000 }]
       (lista) at (pm) {%
     \textit{orquestração}\par
-    Web Component → com Effect\,\corte{4.º}\par
+    Web Component → com Effect\,\corte{3.º}\par
     React → com \texttt{useReducer} → com RxJS\par
     Solid → com mensagem → com RxJS\par\smallskip
     \textit{propagação}\par
@@ -436,7 +299,7 @@ crescimento do código; a terceira, a \gls{orquestracao} (Figura
       nodes={anchor=base west, font=\scriptsize}] (leg)
       at ([yshift=-0.35cm]m-7-1.south west) {
     |[marca, yshift=0.5ex]| {} & a interface entra na rodada &[0.45cm]
-    |[corte]| {2.º} & ordem em que sai se o prazo apertar; o 1.º é o entorno &[0.45cm]
+    |[corte]| {1.º} & ordem em que sai se o prazo apertar &[0.45cm]
     |[amostra]| {} & passo da 1.ª e da 2.ª rodadas \\
   };
   \draw[primeiras] (leg-1-5.west) -- (leg-1-5.east);
@@ -541,13 +404,12 @@ Por interface, são oito leituras, os seis passos e as duas sem código novo.
 No React com RxJS, os derivados ficam no corpo do componente, forma escolhida
 para que o passo seguinte mude só os derivados.
 
-Se o prazo apertar, sai nesta ordem, fixada antes da análise: o
-\gls{entorno}; o Lit na segunda \gls{rodada}, até onde o prazo deixar, e
-com ele a mudança comparada feita sobre o código da primeira; o Solid na
-segunda \gls{rodada}, do mesmo modo, e ele fica na primeira e na terceira; o
-Web Component com Effect, e a fileira sequencial fica sem código; o Solid na
-primeira \gls{rodada}, que fica só na terceira, como refatoração do React; o
-bolão; e o “lembrar meu nome”.
+Se o prazo apertar, sai nesta ordem, fixada antes da análise: o Lit na segunda
+\gls{rodada}, até onde o prazo deixar, e com ele a mudança comparada feita
+sobre o código da primeira; o Solid na segunda \gls{rodada}, do mesmo modo,
+e ele fica na primeira e na terceira; o Web Component com Effect, e a fileira
+sequencial fica sem código; o Solid na primeira \gls{rodada}, que fica só na
+terceira, como refatoração do React; o bolão; e o “lembrar meu nome”.
 Até o Solid na primeira \gls{rodada}, o que sai primeiro se faz por último.
 O bolão e o “lembrar meu nome” saem inteiros, em todas as
 \glspl{tecnologia}.
@@ -575,7 +437,7 @@ e dados, e cada mudança da segunda \gls{rodada} entra na especificação antes
 do código.
 Cada implementação usa só o que a \gls{tecnologia} traz, sem bibliotecas
 além das que fazem parte dela: o RxJS e o Effect nos passos da terceira
-\gls{rodada} e, no \gls{entorno}, o Cycle.js.
+\gls{rodada}.
 As regras que não dependem da tela, como o formato das datas, as mensagens, os
 servidores simulados e a análise das fórmulas da Planilha, ficam num \emph{domínio}
 comum às implementações de cada interface~--- o Contador não tem nenhuma.
@@ -695,7 +557,7 @@ Na mudança comparada, entram também a saída da mesma mudança sobre o código
 primeira \gls{rodada} e a de cada coluna nova da terceira.
 Cada passo entra só com a saída do \texttt{git diff}, quando ela é menor que a
 listagem nova, senão como a listagem nova inteira, com as linhas que mudaram
-realçadas, e o \gls{entorno} segue a mesma regra depois da análise.
+realçadas.
 O anexo guarda só o domínio de cada interface.
 Como as cinco interfaces se leem inteiras, o avaliador não escolhe a interface
 que dá a evidência de cada \gls{dc}, nem antes nem depois de ver o código.

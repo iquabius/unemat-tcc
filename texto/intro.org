@@ -209,10 +209,6 @@ desempenho e o tempo de resposta da interface [[cite:khalili2026][p. 2250]].
   Em cada [[gls:rodada]], a avaliação percorre as 14 [[glspl:dc]], e uma
   tabela-síntese reúne o [[gls:perfil]] de cada [[gls:modelo-prog]], que também
   se lê por [[gls:exigencia]].
-  Depois da análise, o [[gls:entorno]] do [[gls:nucleo]] mostra a reescrita das
-  mesmas três interfaces numa tecnologia de fluxos, o Cycle.js, num passo a
-  partir do React com os derivados no RxJS (Figura
-  [[ref:fig:grade-do-nucleo-e-do-entorno]]).
   @@latex:\notamudou{\textbf{As três rodadas são novas}; o projeto não as previa.}@@
   A seção ref:chap:cases detalha o delineamento, e as implementações, os testes
   de conformidade e as capturas ficam em https://github.com/iquabius/unemat-tcc.
