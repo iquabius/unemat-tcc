@@ -31,12 +31,10 @@ uma rodada edita o =spec.md= direto (=interfaces-graficas/AGENTS.md=).
 
 * Teste
 
-  O =teste-de-conformidade.js= percorre a especificação: cada verificação
-  tem o nome de um cenário do =spec.md=, e =npm run conferir-especificacao=
-  confere a ligação. Com uma implementação aberta no navegador, cole o
-  arquivo no console. O teste troca os temporizadores e o =Date.now= da
-  página por um relógio falso, que só anda quando ele manda, e por isso
-  roda em menos de um segundo; como a conexão da abertura usa os
-  temporizadores de verdade, ele começa saindo da tela e voltando, pela
-  rota da página comum. Depois do teste, recarregue a página para os
-  lotes voltarem. As cenas das capturas ficam em =cenas.mts=.
+  O =conformidade.test.ts= percorre a especificação: cada =it= tem o nome
+  de um cenário do =spec.md=, e =npm run conferir-especificacao= confere
+  a ligação. O teste troca os temporizadores e o =Date.now= da página,
+  antes dos scripts dela, por um relógio falso, que começa às 10:00:00
+  UTC de 2026-10-12 e só anda quando ele manda, e por isso não espera os
+  lotes; roda com =npm run conformidade -- placar-ao-vivo=. As cenas das
+  capturas ficam em =cenas.mts=.

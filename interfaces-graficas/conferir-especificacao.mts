@@ -8,21 +8,32 @@
 // MUST: os requisitos são escritos em português, com "deve" (tcc-wlx). Os
 // outros avisos aparecem, e um item inválido faz o script falhar.
 //
-// O nome do cenário (#### Scenario: <nome> em
-// openspec/specs/<interface>/spec.md) é o nome da verificação
-// (conferir("<nome>", ...)) nos testes de interfaces-graficas/<interface>/.
-// Cada arquivo de teste tem de ter todos os cenários e só eles. Sai com erro e
-// lista as diferenças.
+// O nome do requisito (### Requirement: <nome> em
+// openspec/specs/<interface>/spec.md) é o de um requisito("<nome>", ...) no
+// teste de conformidade da interface, e o nome de cada cenário do requisito
+// (#### Scenario: <nome>) é o de um it("<nome>", ...) dentro dele. Cada
+// arquivo de teste tem de ter todos os requisitos e cenários, só eles, e
+// cada cenário no seu requisito, e a pasta da interface tem de ter um teste
+// no primeiro nível. Sai com erro e lista as diferenças.
 //
-// Teste é todo arquivo da pasta da interface que chama conferir(...); cada
-// chamada tem de ter o nome como texto literal entre aspas duplas, senão o
-// script acusa. O código de autorais/, que não é de nenhuma interface, não
-// é conferido.
+// Teste é todo arquivo .js, .ts ou .mts da pasta da interface e das
+// subpastas dela, menos node_modules/, dist/, capturas/ e .angular/, que
+// chama requisito(...); cada chamada de requisito e de it tem de ter o nome
+// como texto literal, senão o script acusa. O script lê o arquivo pela
+// árvore sintática do TypeScript: o it pertence à chamada de requisito que
+// o contém, o que fica fora de todas se acusa, e um requisito dentro de
+// outro também. O it.<nome> e o it[...] (it.only, it.skip, it.each,
+// it["only"]) se acusam: o Vitest pula o cenário, roda só ele ou o repete.
+// Parênteses, !, as, satisfies, <T>it e it<T> não escondem o nome, nem no
+// acesso nem na chamada: (it)("x") é it("x"). Nos testes, o nome it fica
+// com o Vitest: o it.textContent de uma variável it também se acusa. O
+// código de autorais/, que não é de nenhuma interface, não é conferido.
 
 import { spawnSync } from "node:child_process";
 import { existsSync } from "node:fs";
 import { readFile, readdir } from "node:fs/promises";
 import path from "node:path";
+import ts from "typescript";
 
 const IMPLEMENTACOES = import.meta.dirname;
 const SPECS = path.join(IMPLEMENTACOES, "openspec", "specs");
@@ -31,9 +42,7 @@ const EXTENSOES = new Set([".js", ".ts", ".mts"]);
 const FORA = new Set(["node_modules", "dist", "capturas", ".angular"]);
 
 const semShallNemMust = /should contain SHALL or MUST/;
-const cenario = /^####\s+Scenario:\s*(.+?)\s*$/gm;
-const verificacao = /\bconferir\(\s*"((?:[^"\\]|\\.)*)"/g;
-const chamada = /\bconferir\(/g;
+const titulo = /^(###|####)\s+(Requirement|Scenario):\s*(.+?)\s*$/gm;
 
 type Validacao = {
   items: {
@@ -95,11 +104,26 @@ async function arquivos(pasta: string): Promise<string[]> {
   return saida;
 }
 
+// O nome do identificador sob parênteses, !, as, satisfies, <T>it e it<T>,
+// que não mudam o valor: (it).only e it!.only são o it.only.
+function nomeDe(expressao: ts.Expression): string | null {
+  let e = expressao;
+  while (
+    ts.isParenthesizedExpression(e) ||
+    ts.isNonNullExpression(e) ||
+    ts.isAsExpression(e) ||
+    ts.isSatisfiesExpression(e) ||
+    ts.isTypeAssertionExpression(e) ||
+    ts.isExpressionWithTypeArguments(e)
+  ) {
+    e = e.expression;
+  }
+  return ts.isIdentifier(e) ? e.text : null;
+}
+
 const repetidos = (nomes: string[]) => [
   ...new Set(nomes.filter((nome, i) => nomes.indexOf(nome) !== i)),
 ];
-const contar = (texto: string, padrao: RegExp) =>
-  [...texto.matchAll(padrao)].length;
 
 const guis = (await readdir(SPECS, { withFileTypes: true }))
   .filter((item) => item.isDirectory())
@@ -115,50 +139,134 @@ for (const gui of guis) {
     continue;
   }
   const spec = await readFile(arquivoSpec, "utf8");
-  const cenarios = [...spec.matchAll(cenario)].map((m) => m[1]);
-  for (const nome of repetidos(cenarios)) {
+  // Cada cenário com o requisito em que está.
+  const requisitos: string[] = [];
+  const cenarios = new Map<string, string>();
+  const nomesDosCenarios: string[] = [];
+  for (const [, , tipo, nome] of spec.matchAll(titulo)) {
+    if (tipo === "Requirement") requisitos.push(nome);
+    else {
+      nomesDosCenarios.push(nome);
+      cenarios.set(nome, requisitos.at(-1) ?? "");
+    }
+  }
+  for (const nome of repetidos(nomesDosCenarios)) {
     problemas.push(`${gui}: cenário repetido no spec.md: "${nome}"`);
   }
 
-  const testes: { arquivo: string; nomes: string[] }[] = [];
+  // De cada it, o nome e o requisito que o contém (null, fora de todos).
+  const testes: {
+    arquivo: string;
+    its: [string, string | null][];
+    reqs: string[];
+  }[] = [];
   for (const arquivo of (
     await arquivos(path.join(IMPLEMENTACOES, gui))
   ).sort()) {
     const texto = await readFile(arquivo, "utf8");
-    const chamadas = contar(texto, chamada);
-    if (chamadas === 0) continue;
     const relativo = path.relative(IMPLEMENTACOES, arquivo);
-    // O escape (\") vale o caractere que vem depois.
-    const nomes = [...texto.matchAll(verificacao)].map((m) =>
-      m[1].replace(/\\(.)/g, "$1"),
+    const fonte = ts.createSourceFile(
+      arquivo,
+      texto,
+      ts.ScriptTarget.Latest,
+      true,
     );
-    if (nomes.length !== chamadas) {
-      problemas.push(
-        `${relativo}: ${chamadas - nomes.length} chamadas de conferir sem o nome entre aspas duplas`,
-      );
-    }
-    testes.push({ arquivo: relativo, nomes });
+    const its: [string, string | null][] = [];
+    const reqs: string[] = [];
+    const achados: string[] = [];
+    let chamaRequisito = false;
+    // O requisito de cada it é a chamada de requisito que o contém na
+    // árvore sintática, e não a última escrita antes dele.
+    const visitar = (no: ts.Node, req: string | null) => {
+      let dentro = req;
+      if (
+        (ts.isPropertyAccessExpression(no) ||
+          ts.isElementAccessExpression(no)) &&
+        nomeDe(no.expression) === "it"
+      ) {
+        // it.only, it.skip, it.each, it["only"]: o Vitest pula o cenário,
+        // roda só ele ou o repete, e o nome dele não é o de um it(...)
+        // simples. O it.<nome> e o it[...] se acusam, chamados ou não, com
+        // template ou sem.
+        const linha =
+          fonte.getLineAndCharacterOfPosition(no.getStart()).line + 1;
+        achados.push(
+          `${relativo}:${linha}: ${no.getText(fonte)} no lugar de it(...)`,
+        );
+      }
+      const funcao = ts.isCallExpression(no) ? nomeDe(no.expression) : null;
+      if (
+        ts.isCallExpression(no) &&
+        (funcao === "requisito" || funcao === "it")
+      ) {
+        if (funcao === "requisito") chamaRequisito = true;
+        const [nome] = no.arguments;
+        const linha =
+          fonte.getLineAndCharacterOfPosition(no.getStart()).line + 1;
+        if (!nome || !ts.isStringLiteralLike(nome)) {
+          achados.push(
+            `${relativo}:${linha}: ${funcao}(...) sem o nome como texto literal`,
+          );
+        } else if (funcao === "it") {
+          its.push([nome.text, req]);
+        } else if (req !== null) {
+          achados.push(
+            `${relativo}:${linha}: o requisito "${nome.text}" está dentro do "${req}"`,
+          );
+        } else {
+          reqs.push(nome.text);
+          dentro = nome.text;
+        }
+      }
+      ts.forEachChild(no, (filho) => visitar(filho, dentro));
+    };
+    visitar(fonte, null);
+    // O texto "requisito(" num comentário ou numa string não faz do
+    // arquivo um teste: só a chamada.
+    if (!chamaRequisito) continue;
+    problemas.push(...achados);
+    testes.push({ arquivo: relativo, its, reqs });
   }
 
   if (!testes.some((t) => path.dirname(t.arquivo) === gui)) {
     problemas.push(`${gui}: falta o teste de conformidade em ${gui}/`);
   }
-  for (const { arquivo, nomes } of testes) {
-    const faltam = cenarios.filter((c) => !nomes.includes(c));
-    const sobram = nomes.filter((n) => !cenarios.includes(n));
-    for (const nome of faltam) {
-      problemas.push(`${arquivo}: falta a verificação "${nome}"`);
+  for (const { arquivo, its, reqs } of testes) {
+    const nomes = its.map(([nome]) => nome);
+    for (const nome of requisitos.filter((r) => !reqs.includes(r))) {
+      problemas.push(`${arquivo}: falta o requisito "${nome}"`);
     }
-    for (const nome of sobram) {
-      problemas.push(`${arquivo}: verificação sem cenário: "${nome}"`);
+    for (const nome of reqs.filter((r) => !requisitos.includes(r))) {
+      problemas.push(
+        `${arquivo}: requisito que a especificação não tem: "${nome}"`,
+      );
+    }
+    for (const nome of repetidos(reqs)) {
+      problemas.push(`${arquivo}: requisito repetido: "${nome}"`);
+    }
+    for (const nome of nomesDosCenarios.filter((c) => !nomes.includes(c))) {
+      problemas.push(`${arquivo}: falta o cenário "${nome}"`);
+    }
+    for (const [nome, req] of its) {
+      if (!cenarios.has(nome)) {
+        problemas.push(`${arquivo}: it sem cenário: "${nome}"`);
+      } else if (req === null) {
+        problemas.push(
+          `${arquivo}: o cenário "${nome}" está fora de todo requisito, e não no "${cenarios.get(nome)}"`,
+        );
+      } else if (cenarios.get(nome) !== req) {
+        problemas.push(
+          `${arquivo}: o cenário "${nome}" está no requisito "${req}", e não no "${cenarios.get(nome)}"`,
+        );
+      }
     }
     for (const nome of repetidos(nomes)) {
-      problemas.push(`${arquivo}: verificação repetida: "${nome}"`);
+      problemas.push(`${arquivo}: cenário repetido: "${nome}"`);
     }
   }
 
   console.log(
-    `${gui}: ${cenarios.length} cenários, ${testes.length} testes de conformidade`,
+    `${gui}: ${requisitos.length} requisitos, ${nomesDosCenarios.length} cenários, ${testes.length} testes de conformidade`,
   );
 }
 

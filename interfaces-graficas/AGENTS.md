@@ -94,21 +94,23 @@ pelo `npm run openspec -- <comando>`, que desliga a telemetria; o
   esconde só esse aviso.
 - Cenário: `**DADO**` quando o estado anterior importa, `**QUANDO**`,
   `**ENTÃO**` e `**E**`, com os dados que o teste usa.
-- **O nome do cenário é o nome de uma verificação** do teste de
-  conformidade, letra por letra: `#### Scenario: 2 data inexistente`
-  é o `conferir("2 data inexistente", ...)` do teste. Um cenário por
-  verificação, sem sobra dos dois lados; o número do nome é o passo do
-  teste, não o do requisito. Regra que nenhuma verificação confere (uma
-  latência, um termo do domínio) entra no texto do requisito que a usa,
-  ou ganha verificação.
+- **O nome do cenário é o nome de um `it`** do teste de conformidade,
+  letra por letra, dentro do `requisito(...)` com o nome do requisito:
+  `#### Scenario: 2 data inexistente` é o `it("2 data inexistente",
+  ...)` do teste. Um cenário por `it`, sem sobra dos dois lados; o
+  número do nome é o passo em que o teste o conferia até 2026-11-10,
+  quando era uma jornada só, e não o do requisito. Regra que nenhum
+  cenário confere (uma latência, um termo do domínio) entra no texto do
+  requisito que a usa, ou ganha cenário.
 - Cenário não é cena: a cena é um estado a capturar (`cenas.mts`).
 
 `npm run conferir-especificacao`, de `interfaces-graficas/`, roda o
 `openspec validate --all` e confere, em todo arquivo de
-`interfaces-graficas/<interface>/` que chama `conferir(...)`, que os nomes
-das verificações são os dos cenários da especificação viva; o de
-`autorais/` não é conferido. Rode-o antes de cada
-commit que mexa numa especificação ou num teste de conformidade.
+`interfaces-graficas/<interface>/` que chama `requisito(...)`, que os
+requisitos e os `it` são os requisitos e os cenários da especificação
+viva, cada cenário no seu requisito; o de `autorais/` não é conferido.
+Rode-o antes de cada commit que mexa numa especificação ou num teste de
+conformidade.
 
 ### Contrato de responsabilidades
 
@@ -150,7 +152,7 @@ para a especificação ser revisada antes do código:
    põe a interface em `### New Capabilities`.
 2. Commit da proposta, que o autor revisa.
 3. Um commit com o `dominio.ts`, o teste de conformidade da web (um
-   `conferir` por cenário), o `README.org` e o `contrato.md` da
+   `it` por cenário), o `README.org` e o `contrato.md` da
    interface e o arquivamento,
    que cria `interfaces-graficas/openspec/specs/<interface>/spec.md`;
    troque o título que o `archive` escreve (`# <interface> Specification`)
@@ -514,48 +516,69 @@ porque o Cycle.js não tem um oficial para ele.
 
 ## Teste de conformidade na web
 
-O `teste-de-conformidade.js` da interface se cola no console do navegador,
-com a implementação aberta, e devolve uma linha por verificação, sem
-Playwright nem biblioteca.
+O teste de conformidade da interface é o `<interface>/conformidade.test.ts`,
+em TypeScript, no Vitest (decisões do autor de 2026-11-10). Ele roda no
+Node e dirige o Chromium pela biblioteca do Playwright, sobre o build de
+cada implementação, e só age pela página, sem importar o código de uma
+tecnologia, para o mesmo arquivo servir a todas. A base comum, com os
+passos que leem e mexem na página, fica em
+`interfaces-graficas/conformidade/tela.ts`, e cada interface estende a
+classe `Tela` com os dela.
 
-De `interfaces-graficas/`, o mesmo arquivo roda por um comando, com os
-filtros do `npm run capturas`:
+Os cenários se escrevem em *Given-When-Then*, com os blocos do Vitest e
+sem biblioteca de BDD:
+
+- `requisito("<nome>", ...)` é o `### Requirement` do `spec.md`, um
+  `describe`;
+- `dado`, `quando` e `e` são `describe` aninhados, com a descrição do
+  **DADO**, do **QUANDO** e do **E** e o passo no `beforeEach`, que o
+  Vitest roda antes de cada `it` de dentro, de fora para dentro: o
+  caminho comum a vários cenários se escreve uma vez;
+- `it("<nome>", ...)` é o `#### Scenario`, com o **ENTÃO** nos `expect`,
+  sobre uma página nova: cada cenário fica isolado dos outros. O
+  cenário cujos valores só fecham com as mudanças de antes, como os de
+  "Só as dependentes" da Planilha, se encadeia num `e` dentro do
+  anterior;
+- `test(...)` fica para a verificação técnica avulsa, como uma função
+  pura do domínio, e não para um cenário.
+
+De `interfaces-graficas/`, o teste roda por um comando, com os filtros
+do `npm run capturas`:
 
 ```sh
 npm run conformidade -- <interface>[/<tecnologia>] ...
 ```
 
-Sem filtro, roda todas as interfaces. O comando constrói cada
-implementação, abre o build no Chromium do Playwright, avalia o teste na
-página e imprime as linhas; sai com erro se alguma disser `FALHOU`, se
-nenhuma disser `ok`, se o teste lançar erro ou se a interface não
-tiver teste. Ele só avalia o arquivo, com a página em pt-BR e sem outra
-preparação, então o que o teste precisa (o relógio falso, as esperas)
-fica no próprio teste, que continua colável no console. Rode-o antes de
-cada commit que mude uma implementação, o `dominio.ts` ou o teste da
+Sem filtro, roda todas as interfaces. O comando passa os filtros ao
+Vitest (`conformidade.mts`), que constrói e serve cada implementação uma
+vez e abre, antes de cada cenário, uma página nova em pt-BR, com o
+relógio falso; sai com erro se um cenário falhar, se uma implementação
+escolhida ficar sem cenário aprovado ou se a interface escolhida não
+tiver teste. O teste não se cola mais no console. Rode-o antes de cada
+commit que mude uma implementação, o `dominio.ts` ou o teste da
 interface. No commit do módulo de cenários de uma mudança (passo 3 do
 *delta spec*), nenhuma pasta tem a mudança, e todas passam.
 
 O `bin/testes-da-revisao.py` o roda nas interfaces que o ramo muda.
 
-- **Relógio falso.** Na interface com prazos de segundos (a sessão do Login,
-  os lotes do Placar ao Vivo), o teste não espera em tempo real: no
-  começo, troca `setTimeout`, `setInterval`, `clearTimeout` e
-  `clearInterval` da página por um relógio falso, que só anda com
-  `avancar(ms)`, e o desinstala num `finally`. Copie o
-  `instalarRelogioFalso` de `login-com-quarentena/teste-de-conformidade.js`
-  (decisão do autor em 2026-10-12, contra o `page.clock` do Playwright,
-  que tiraria o teste do console, e contra o tempo real, que no Login
-  esperaria 27,5 s). Ele só controla os temporizadores criados depois de
-  instalado, e não troca o `Date.now`: a interface que lê a hora (o placar
-  do Placar ao Vivo) acrescenta o `Date.now` ao relógio falso.
+- **Relógio falso.** O teste não espera em tempo real a latência de um
+  servidor simulado nem os segundos de uma sessão: o
+  `conformidade/relogio-falso.ts` vai à página antes dos scripts dela
+  (`page.addInitScript`) e troca `setTimeout`, `setInterval`,
+  `clearTimeout` e `clearInterval` por um relógio que só anda com
+  `avancar(ms)`. Com o `inicio` das opções, troca também o `Date.now`,
+  como no Placar ao Vivo, que lê a hora. O relógio é o do teste, que
+  escoa antes de cada disparo (item seguinte), e não o `page.clock` do
+  Playwright, cuja espera entre os disparos não se mediu com o React, nem
+  o `vi.useFakeTimers` do Vitest, que troca os temporizadores do Node, e
+  não os da página (decisões do autor de 2026-10-12 e de 2026-11-10; no
+  Login, o tempo real esperaria 27,5 s).
 - **Escoar.** O React faz a tela e roda os efeitos em mensagens de
-  `MessageChannel`, fora do relógio falso: entre um disparo e outro, e
-  depois de cada clique ou digitação, o teste espera quatro voltas do
-  `MessageChannel`; o da Reserva espera em tempo real, por `setTimeout`,
-  como o da Busca até 2026-11-09. Com o React 19.3, o teste falha com
-  duas e passa com três (medido em 2026-10-12). Se uma versão nova do
-  React falhar só em verificações logo depois de um efeito, meça de novo.
+  `MessageChannel`, fora do relógio falso: depois de cada clique ou
+  digitação, e antes de cada disparo do relógio, o teste espera quatro
+  voltas do `MessageChannel`. Com o React 19.3, o teste falha com duas e
+  passa com três (medido em 2026-10-12). Se uma versão nova do React
+  falhar só em cenários logo depois de um efeito, meça de novo.
 - **Região de status.** A mensagem de status (a falha, a confirmação da
   reserva) fica num mesmo elemento com `role="status"`,
   presente desde a abertura, vazio ou escondido com `hidden` enquanto
@@ -563,9 +586,9 @@ O `bin/testes-da-revisao.py` o roda nas interfaces que o ramo muda.
   muda numa região que já existe, e não uma região que nasce já com o
   texto (WCAG 2.2, critério 4.1.3). No JSX, isso proíbe a montagem
   condicional (`{mensagem && <p role="status">}`, `<Show>`): o `<p>`
-  fica sempre montado, com `hidden={!mensagem}`. O teste guarda o
-  elemento na abertura e, no fim, confere que a mensagem está nele e
-  que ele tem o papel.
+  fica sempre montado, com `hidden={!mensagem}`. O cenário guarda o
+  elemento na abertura (`tela.guardar`), muda a mensagem e confere que
+  o seletor ainda dá nele (`tela.mesmo`) e que ele tem o papel.
 - **Limpeza ao sair da tela.** Na interface que abre requisições, relógios
   ou inscrições (todas menos o Contador e a Planilha, ADR 0029), o
   `dominio.ts` conta o que está aberto numa função em `globalThis`, como o
@@ -579,7 +602,7 @@ O `bin/testes-da-revisao.py` o roda nas interfaces que o ramo muda.
   que deve cancelar, como a tentativa nova do Login.
 - Confira que o teste pega erros: introduza na implementação um defeito
   de cada regra (sem o `abort()`, sem a limpeza do efeito, sem o
-  `disconnectedCallback`) e veja a verificação certa falhar no `npm run
+  `disconnectedCallback`) e veja o cenário certo falhar no `npm run
   conformidade`.
 
 ## Formatação

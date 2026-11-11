@@ -1,28 +1,21 @@
 // Roda o teste de conformidade das implementações web
-// (interfaces-graficas/<interface>/teste-de-conformidade.js) no Chromium do
-// Playwright, como quem o cola no console com a implementação aberta.
+// (interfaces-graficas/<interface>/conformidade.test.ts) pelo Vitest, que
+// dirige o Chromium do Playwright.
 //
 // Uso: npm run conformidade [-- <interface>[/<tecnologia>] ...]
 //   npm run conformidade                                todas as interfaces
 //   npm run conformidade -- reserva-de-passagem         uma interface
 //   npm run conformidade -- reserva-de-passagem/react   uma implementação
 //
-// Imprime as linhas que o teste devolve, sob o nome de cada implementação,
-// e reprova a implementação cuja interface não tem teste, cujo teste lança
-// erro ou não devolve nenhuma linha "ok", ou que tem uma linha
-// FALHOU; sai com erro se houver alguma reprovada. O teste continua
-// colável no console: o script só o avalia na página, aberta do build em
-// pt-BR, sem o relógio do Playwright nem a data fixa das capturas.
+// Os filtros são os do npm run capturas. O script reprova a interface
+// escolhida que não tem teste, passa os filtros ao teste pela variável
+// CONFORMIDADE_FILTROS e sai com erro se algum cenário falhar ou se uma
+// implementação escolhida ficar sem cenário aprovado.
 
 import { existsSync } from "node:fs";
-import { readFile } from "node:fs/promises";
 import path from "node:path";
-import { chromium } from "playwright";
-import {
-  IMPLEMENTACOES,
-  construirEServir,
-  implementacoes,
-} from "./implementacoes-web.mts";
+import { startVitest } from "vitest/node";
+import { IMPLEMENTACOES, implementacoes } from "./implementacoes-web.mts";
 
 const filtros = process.argv.slice(2);
 const lista = await implementacoes(filtros);
@@ -31,45 +24,46 @@ if (lista.length === 0) {
   process.exit(1);
 }
 
-const reprovadas: string[] = [];
-const navegador = await chromium.launch();
-try {
-  for (const [gui, tecnologia] of lista) {
-    const nome = `${gui}/${tecnologia}`;
-    const teste = path.join(IMPLEMENTACOES, gui, "teste-de-conformidade.js");
-    if (!existsSync(teste)) {
-      console.log(`\n${nome}\nERRO: a interface não tem teste de conformidade`);
-      reprovadas.push(nome);
-      continue;
-    }
-    const { endereco, servidor } = await construirEServir(gui, tecnologia);
-    const contexto = await navegador.newContext({ locale: "pt-BR" });
-    try {
-      const pagina = await contexto.newPage();
-      await pagina.goto(endereco);
-      await pagina.waitForLoadState("networkidle");
-      const linhas = String(
-        await pagina.evaluate(await readFile(teste, "utf8")),
-      );
-      console.log(`\n${nome}\n${linhas}`);
-      if (!/^ok /m.test(linhas) || /^FALHOU/m.test(linhas))
-        reprovadas.push(nome);
-    } catch (erro) {
-      console.log(`\n${nome}\nERRO: ${erro}`);
-      reprovadas.push(nome);
-    } finally {
-      await contexto.close();
-      servidor.close();
-    }
-  }
-} finally {
-  await navegador.close();
-}
+const guis = [...new Set(lista.map(([gui]) => gui))];
+const semTeste = guis.filter(
+  (gui) => !existsSync(path.join(IMPLEMENTACOES, gui, "conformidade.test.ts")),
+);
+for (const gui of semTeste)
+  console.error(`ERRO: ${gui} não tem teste de conformidade`);
 
-if (reprovadas.length === 0) {
-  console.log(`\nAs ${lista.length} implementações passaram.`);
-} else {
-  console.log(`\nReprovadas (${reprovadas.length}):`);
-  for (const nome of reprovadas) console.log(`  ${nome}`);
-  process.exitCode = 1;
+// Sem pasta, o Vitest rodaria os testes de todas as interfaces.
+const pastas = guis
+  .filter((gui) => !semTeste.includes(gui))
+  .map((gui) => `${gui}/`);
+if (pastas.length === 0) process.exit(1);
+
+process.env.CONFORMIDADE_FILTROS = JSON.stringify(filtros);
+const vitest = await startVitest("test", pastas, {
+  root: IMPLEMENTACOES,
+  run: true,
+  watch: false,
+});
+// A implementação sem nenhum cenário aprovado também reprova: o teste que
+// não chega a nenhum it dela não pode passar como conformidade. O teste
+// abre um describe por tecnologia na raiz do arquivo da interface.
+const comAprovado = new Set<string>();
+for (const modulo of vitest?.state.getTestModules() ?? []) {
+  const gui = path.basename(path.dirname(modulo.moduleId));
+  for (const suite of modulo.children.suites())
+    if (!suite.children.allTests("passed").next().done)
+      comAprovado.add(`${gui}/${suite.name}`);
 }
+const semAprovado = lista
+  .filter(([gui]) => !semTeste.includes(gui))
+  .map(([gui, tecnologia]) => `${gui}/${tecnologia}`)
+  .filter((nome) => !comAprovado.has(nome));
+if (vitest)
+  for (const nome of semAprovado)
+    console.error(`ERRO: nenhum cenário de ${nome} passou`);
+const falhou =
+  !vitest ||
+  semAprovado.length > 0 ||
+  vitest.state.getCountOfFailedTests() > 0 ||
+  vitest.state.getUnhandledErrors().length > 0;
+await vitest?.close();
+if (semTeste.length > 0 || falhou) process.exitCode = 1;
