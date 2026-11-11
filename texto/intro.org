@@ -162,9 +162,8 @@ implementação imperativa, mais fácil de depurar [[cite:ramson2024][p. 2]].
   [[gls:combinacao]] pesam no Login com Quarentena e no Placar ao Vivo, e as de
   [[gls:gerenciamento]], na Reserva de Passagem e na Planilha.
 
-  As cinco interfaces são implementadas na web por quatro [[glspl:tecnologia]],
-  o Web Component, o Lit, o React e o Solid, que formam o [[gls:nucleo]], em
-  passos que mudam um modo de um eixo de cada vez.
+  As quatro [[glspl:tecnologia]] formam o [[gls:nucleo]], em passos que mudam um
+  modo de um eixo de cada vez.
   O uso de agentes de inteligência artificial no código e na revisão do texto se
   declara no Apêndice ref:apend:ia.
 
