@@ -1,0 +1,201 @@
+#+TITLE: Placar ao Vivo, React: a seleção do jogo
+
+Registro do passo que deu a esta pasta a seleção do jogo, o painel de
+detalhe e a barra "Anterior"/"Próximo", na primeira rodada (tcc-n2nx),
+pela regra de =interfaces-graficas/AGENTS.md=, seção "Receita, fontes e
+registro de cada passo". O código anterior da pasta é de antes da regra
+e não tem registro. O passo do Web Component, que veio antes e mudou o
+domínio e o =estilo.css=, está em =../web-component/README.org=.
+
+* Receita
+
+  Escrita em 2026-11-10, antes da primeira tecnologia, igual nas quatro
+  (Web Component, Lit, React e Solid, nessa ordem; tcc-n2nx).
+
+** Objetivo
+
+   O painel guarda o código do jogo selecionado, nenhum na abertura, e
+   a tabela e o painel de detalhe leem e alteram essa seleção: o clique
+   numa linha, o Enter ou o Espaço com o foco nela, e o "Anterior" e o
+   "Próximo" de uma barra logo depois da tabela. A seleção fica presa ao
+   código, e não à posição da linha, e sai com o painel.
+
+** Cenários que a conferem
+
+   Do =conformidade.test.ts= da interface, pelo nome do =it=:
+
+   - Seleção do jogo: "3 voltar começa sem jogo selecionado", "4 clique
+     na linha seleciona o jogo", "4 clique na linha selecionada a
+     mantém", "5 Enter na linha seleciona o jogo", "5 Espaço na linha
+     seleciona o jogo, sem rolar a página", "9 voltar depois de sair
+     esquece a seleção";
+   - Painel de detalhe: "3 o painel de detalhe começa sem jogo", "4 o
+     painel de detalhe mostra o jogo selecionado", "5 o painel de
+     detalhe acompanha o lote", "6 em pausa o painel de detalhe não
+     muda", "7 o painel de detalhe mostra os gols da pausa";
+   - Anterior e próximo: "3 sem jogo selecionado anterior e próximo
+     ficam desabilitados", "3 anterior e próximo ficam na barra depois
+     da tabela", "5 próximo seleciona o jogo de baixo", "5 no último
+     jogo o próximo fica desabilitado", "5 anterior seleciona o jogo de
+     cima", "5 no primeiro jogo o anterior fica desabilitado", "5 o
+     próximo que fica desabilitado passa o foco ao anterior", "5 o
+     anterior que fica desabilitado passa o foco ao próximo".
+
+   Os outros 19 cenários continuam passando.
+
+** Passos, na ordem
+
+   1. O domínio (só na primeira tecnologia): a mensagem "Nenhum jogo
+      selecionado." em =MENSAGENS= e uma função que dá o código do jogo
+      vizinho nos =JOGOS=, o de cima ou o de baixo, ou nenhum na ponta e
+      sem seleção, que o "Anterior", o "Próximo" e o =disabled= deles
+      usam.
+   2. O estado: o código do jogo selecionado, nenhum na abertura, no
+      lugar que o contrato dá a cada tecnologia.
+   3. As linhas da tabela: =tabindex="0"=, =aria-current="true"= só na
+      do jogo selecionado, e o clique e o =keydown= do Enter e do Espaço
+      guardam o código dela; o Espaço e o Enter chamam o
+      =preventDefault()=, para a página não rolar.
+   4. A barra logo depois da tabela, com "↑ Anterior" e "↓ Próximo", a
+      seta num =<span aria-hidden="true">=: cada botão guarda o código do
+      vizinho e fica desabilitado sem ele; o botão com o foco que fica
+      sem vizinho passa o foco ao outro, no tratador.
+   5. O painel de detalhe, depois do botão de pausa: o código do jogo
+      selecionado, ou "Nenhum jogo selecionado.", e, só com jogo
+      selecionado, uma lista de definições com "Placar", "Tempo", "Gols
+      novos" e "Palpite", pelas funções do domínio que a linha usa.
+   6. O =estilo.css= (só na primeira tecnologia): a marca da linha
+      selecionada, a barra colada na tabela e o painel de detalhe.
+   7. A limpeza ao sair da tela: nada a acrescentar, porque a seleção
+      vive no componente, que sai inteiro da página; o cenário "9 voltar
+      depois de sair esquece a seleção" o confere.
+
+* Desvio da receita
+
+  Nenhum. Os passos 1 e 6 já estavam feitos pelo Web Component, e o
+  React só usa o =vizinho()=, a =MENSAGENS.semJogo= e as classes novas do
+  =estilo.css=.
+
+* Passos feitos
+
+  1. Leitura da página "Choosing the State Structure" do react.dev, que
+     guarda o id do item selecionado, e não o item, e do Lit já com a
+     seleção, que tem a mesma estrutura de estado.
+  2. A conformidade antes da mudança: os mesmos 19 cenários dos três
+     requisitos novos falhavam.
+  3. O estado: =useState<string>()= para o código selecionado, o quinto
+     estado do =contrato.md=, e dois =useRef= para os botões.
+  4. O JSX: o =tabIndex=, o =aria-current= e os dois tratadores em cada
+     =<tr>= do =map=; a barra com o =disabled= de cada botão; o painel de
+     detalhe com o =dl= pelo =&&=.
+  5. Os tratadores: =teclarNaLinha()= e =andar()=, com a mesma lógica do
+     Web Component e do Lit.
+  6. Conformidade: 38 de 38, na primeira execução depois do código.
+
+* Decisões e APIs
+
+  - A seleção é o código do jogo, e o jogo e o placar selecionados saem
+    no corpo do componente, por =JOGOS.find=, como a página do react.dev
+    faz com o =selectedId= (=contrato.md=, Derivado).
+  - O =aria-current= recebe ="true"= na linha selecionada e =undefined=
+    nas outras, como o =className= do destaque já fazia; o tipo do
+    atributo aceita o =undefined= (=@types/react= 19.3.0,
+    =index.d.ts:2636=).
+  - O foco passa no tratador do clique, pelo =ref.current.focus()=, com
+    o ref de =useRef<HTMLButtonElement>(null)=, que tem o tipo
+    =RefObject<T | null>= (=@types/react= 19.3.0, =index.d.ts:1756=), e
+    não num efeito: há um evento em que fazê-lo, e o botão que recebe o
+    foco já está habilitado antes e depois da seleção. O tratador lê o
+    =document.activeElement= antes do =setSelecionado()=, que só muda a
+    tela depois.
+  - O =dl= do detalhe sai da página pelo =&&=, a forma de "Conditional
+    rendering" para mostrar algo ou nada; a condição é um objeto ou
+    =undefined=, e não um número, o que a armadilha da página evita.
+  - As linhas têm =key= pelo código do jogo, como já tinham.
+
+* Fontes
+
+  Lidas em 2026-11-10, no nível 1 da ordem (react.dev, que documenta o
+  React 19, a versão maior do =react= 19.3.0 fixado). O texto de
+  react.dev está sob CC BY 4.0 (=LICENSE-DOCS.md= do repositório
+  =reactjs/react.dev=), que o =README.md= dele estende a todo o
+  conteúdo do site, os exemplos de código incluídos; o repositório não
+  tem outra licença (a API do GitHub dá só esse arquivo, conferido em
+  2026-11-10). Nenhum trecho foi copiado; só os links.
+
+  - react.dev, "Choosing the State Structure",
+    [[https://react.dev/learn/choosing-the-state-structure#avoid-duplication-in-state]]:
+    o =selectedId= no estado e o item achado no render. Valida o passo 2
+    da receita e o derivado do painel de detalhe.
+  - react.dev, "Manipulating the DOM with Refs",
+    [[https://react.dev/learn/manipulating-the-dom-with-refs#example-focusing-a-text-input]]
+    e =#when-react-attaches-the-refs=: o =useRef=, o =ref= no elemento e
+    o =focus()= no tratador, que é onde em geral se usa o ref. Valida a
+    passagem do foco.
+  - react.dev, "Responding to Events",
+    [[https://react.dev/learn/responding-to-events#preventing-default-behavior]]:
+    o =e.preventDefault()=. Valida o Espaço que não rola a página.
+  - react.dev, componentes comuns,
+    [[https://react.dev/reference/react-dom/components/common#handling-keyboard-events]]
+    e =#common-props=: o =onKeyDown= com o =e.key=, o =tabIndex= e os
+    atributos =aria-*= com os nomes do HTML. Valida o tratador da linha.
+  - react.dev, "Conditional Rendering",
+    [[https://react.dev/learn/conditional-rendering#logical-and-operator-]]:
+    o =&&= que mostra algo ou nada. Valida o =dl= do detalhe.
+  - react.dev, "Rendering Lists",
+    [[https://react.dev/learn/rendering-lists#keeping-list-items-in-order-with-key]]:
+    a =key= estável de cada linha.
+  - As fontes do MDN do =../web-component/README.org= (o =tabindex=, o
+    =KeyboardEvent.key=, o =aria-hidden=) valem aqui para o mesmo HTML.
+
+* Onde a fonte diverge da especificação
+
+  As mesmas duas do Web Component, do MDN: o =aria-selected= no lugar
+  do =aria-current= numa =row=, e o =tabindex= em conteúdo não
+  interativo. Vale a especificação (=../web-component/README.org=).
+
+  A entrada de 2026-11-10 da seleção do jogo no Placar ao Vivo, em
+  =docs/achados-das-implementacoes.md=, as registra para toda pasta da
+  mudança, e o quadro da mesma mudança em
+  =docs/implementacoes-de-referencia.md= dá as fontes desta pasta.
+
+* O que o teste pegou
+
+  A conformidade passou na primeira execução. Os defeitos introduzidos
+  de propósito, um por vez, cada um com o cenário que falhou:
+
+  - a linha sem =tabIndex=: "3 voltar começa sem jogo selecionado";
+  - o Enter que não seleciona: "5 Enter na linha seleciona o jogo";
+  - o Espaço sem =preventDefault()=: "5 Espaço na linha seleciona o jogo,
+    sem rolar a página";
+  - a seleção guardada fora do componente, em =globalThis=, e reposta no
+    valor inicial do =useState=: "9 voltar depois de sair esquece a
+    seleção";
+  - os gols novos do detalhe calculados do lote atual contra ele mesmo:
+    os quatro cenários "4", "5", "6" e "7" do painel de detalhe;
+  - o "Próximo" sempre habilitado: "3 sem jogo selecionado anterior e
+    próximo ficam desabilitados" e "5 no último jogo o próximo fica
+    desabilitado";
+  - o "Anterior" que anda para baixo: "5 anterior seleciona o jogo de
+    cima" e "5 o anterior que fica desabilitado passa o foco ao próximo";
+  - o tratador sem a passagem do foco: os dois cenários do foco;
+  - o =dl= do detalhe que nunca entra na página: os quatro cenários do
+    detalhe com jogo e "5 próximo seleciona o jogo de baixo";
+  - o efeito da conexão sem a limpeza, que já existia e a seleção não
+    mudou: 13 cenários, entre eles "6 em pausa o painel de detalhe não
+    muda" e "7 o painel de detalhe mostra os gols da pausa", que o
+    detalhe acrescentou à pausa.
+
+* Para o autor confirmar
+
+  Nada.
+
+* Ambiente da mudança
+
+  - Agente: Claude Code, no Opus 5.5 com esforço médio, sem servidor de
+    linguagem (a tcc-z1k2 ainda não o ligou): os erros de tipo vêm só do
+    =tsc= do build.
+  - React e React DOM 19.3.0, TypeScript 6.0.3, Vite 8.3.1, Vitest 5.0.5
+    e Playwright 1.63.0, do =interfaces-graficas/package-lock.json=; Node
+    24.21.0.
+  - Base: o commit do Lit, "Seleciona o jogo no Placar ao Vivo do Lit".
