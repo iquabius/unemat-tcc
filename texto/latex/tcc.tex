@@ -111,6 +111,9 @@
 \iconegrade{com RxJS}{rx}
 \iconegrade{com derivados no RxJS}{rx}
 \iconegrade{no RxJS}{rx}
+\iconegrade[8.2pt]{com \textbf{Effect}}{effect}
+\iconegrade{\textbf{RxJS}}{rx}
+\iconegrade{derivados no \textbf{RxJS}}{rx}
 % O logo largo não passa de 8,6 pt (3 mm) de largura e fica mais baixo, na
 % mesma proporção: o do Web Component e o do Effect, de 9,6 e 9,8 pt na
 % altura cheia, pesavam mais que os outros, de 6,3 a 8,6 pt (decisão do
@@ -119,10 +122,15 @@
 % centram na mesma vaga (decisão do autor em 2026-11-10).
 \newlength{\larguraicone}
 \setlength{\larguraicone}{8.6pt}
-\newcommand{\imagemgrade}[1]{\ifcsname iconegrade@\detokenize{#1}\endcsname
-  \includegraphics[height=\alturaicone, keepaspectratio,
-    width=\csname larguragrade@\detokenize{#1}\endcsname]%
-    {img/grade/\csname iconegrade@\detokenize{#1}\endcsname}\fi}
+% A chave vira texto puro antes de o \includegraphics a ler, porque o nome
+% com \textbf (o "com \textbf{Effect}") não sobrevive à expansão do nome do
+% arquivo.
+\newcommand{\imagemgrade}[1]{\edef\chavegrade{\detokenize{#1}}%
+  \ifcsname iconegrade@\chavegrade\endcsname
+    \edef\arquivograde{\csname iconegrade@\chavegrade\endcsname}%
+    \edef\larguragrade{\csname larguragrade@\chavegrade\endcsname}%
+    \includegraphics[height=\alturaicone, keepaspectratio,
+      width=\larguragrade]{img/grade/\arquivograde}\fi}
 
 % O nome de uma tecnologia na grade, em 8 pt e negrito, numa linha de altura
 % fixa; com o modo, \nagradecom põe o que a implementação acrescenta ("com
@@ -155,9 +163,11 @@
   \parbox[c][10.2pt][t]{\linewidth}{\offinterlineskip\scriptsize
     \vspace*{\dimexpr\vaologo-2.3pt\relax}%
     \linhalogo{\logoum}{\bfseries #1}\vss}}
-% O argumento opcional continua o nome na primeira linha, sem negrito, para
-% o modo longo não ocupar a segunda linha inteira:
-% \nagradecom[com derivados]{React}{no RxJS} (decisão do autor em 2026-11-10).
+% O argumento opcional continua o nome na primeira linha, sem negrito:
+% \nagradecom[com]{React}{\textbf{RxJS}} põe "React com" em cima e "RxJS"
+% embaixo, e só o "com Effect" fica inteiro na segunda linha, porque o
+% "Web Component" já ocupa a primeira; a tecnologia secundária (Effect,
+% RxJS) vai em negrito, como o nome (decisão do autor em 2026-11-10).
 \newcommand{\nomegrade}[2]{{\bfseries #2}%
   \if\relax\detokenize{#1}\relax\else\ {\mdseries #1}\fi}
 \newcommand{\nagradecom}[3][]{%
