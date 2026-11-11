@@ -2,9 +2,9 @@
 """testes-da-revisao.py — o teste que o git revisao pronto roda antes de
 marcar a ponta (a linha "teste:" do .config/revisao): a conferência das
 mensagens da série e, escolhidos pelos arquivos que mudam de
-GIT_REVISAO_BASE a GIT_REVISAO_PONTA nos caminhos de código da lista e na
-especificação (interfaces-graficas/openspec/, que a lista deixa de fora
-por ser .md), os testes do que mudou.
+GIT_REVISAO_BASE a GIT_REVISAO_PONTA nos caminhos de código da lista da
+base ou da ponta e na especificação (interfaces-graficas/openspec/, que a
+lista deixa de fora por ser .md), os testes do que mudou.
 
     uso: bin/testes-da-revisao.py [--mostrar]
          --mostrar: diz o que rodaria, sem rodar
@@ -69,22 +69,33 @@ def nomes(saida):
     return [a for a in saida.split("\0") if a]
 
 
-def caminhos_de_codigo():
-    """Os pathspecs do .config/revisao, sem comentários nem a linha teste:."""
-    linhas = (RAIZ / ".config" / "revisao").read_text().splitlines()
-    return [l.strip() for l in linhas
-            if l.strip() and not l.strip().startswith(("#", "teste:"))]
+def caminhos_de_codigo(rev=None):
+    """Os pathspecs do .config/revisao de `rev`, sem comentários nem a
+    linha teste:. Sem `rev`, o da árvore de trabalho; sem o arquivo, falha."""
+    if rev:
+        texto = git("show", f"{rev}:.config/revisao")
+    else:
+        texto = (RAIZ / ".config" / "revisao").read_text()
+    linhas = [l.strip() for l in texto.splitlines()]
+    return [l for l in linhas if l and not l.startswith(("#", "teste:"))]
 
 
 def mudados(base, ponta=None):
     """Os arquivos de código e de especificação que mudam de base a ponta.
 
-    Sem ponta, até a árvore de trabalho, com os arquivos novos. A
-    especificação vai num pathspec à parte, porque o :!*.md da lista a
-    tiraria de qualquer outro.
+    Sem ponta, até a árvore de trabalho, com os arquivos novos. Cada
+    lista de pathspecs vale sozinha, e o arquivo de qualquer uma conta: a
+    da base, a da ponta e a da especificação. Num pathspec só, a exclusão
+    de uma valeria para as outras: o :!*.md da lista tiraria a
+    especificação, e o :!x que o ramo acrescenta tiraria o x que a lista
+    da base conta.
     """
+    listas = [caminhos_de_codigo(base), caminhos_de_codigo(ponta), [OPENSPEC]]
+    # A lista vazia sai: o git diff sem pathspec daria todos os arquivos. A
+    # repetida também, porque daria os mesmos.
+    listas = [s for i, s in enumerate(listas) if s and s not in listas[:i]]
     arquivos = []
-    for specs in (caminhos_de_codigo(), [OPENSPEC]):
+    for specs in listas:
         if ponta:
             arquivos += nomes(git("diff", "--name-only", "-z", base, ponta, "--", *specs))
         else:

@@ -155,6 +155,23 @@ class Mudados(unittest.TestCase):
         self.assertEqual(tr.mudados(self.base, "HEAD"),
                          ["bin/x.py", "interfaces-graficas/formulario/a.ts"])
 
+    def test_exclusao_nova_nao_tira_o_que_a_lista_da_base_conta(self):
+        lista = (tr.RAIZ / ".config/revisao").read_text()
+        self.escreve(".config/revisao", lista + ":!bin/x.py\n")
+        self.git("commit", "-qam", "exclui bin/x.py")
+        self.commita("bin/x.py")
+        self.assertEqual(tr.mudados(self.base, "HEAD"), ["bin/x.py"])
+        self.escreve("bin/x.py", "2\n")
+        self.assertEqual(tr.mudados(self.base), ["bin/x.py"])
+
+    def test_lista_que_falta_e_falha_e_nao_lista_vazia(self):
+        self.git("rm", "-q", ".config/revisao")
+        self.git("commit", "-qm", "sem lista")
+        with self.assertRaises(subprocess.CalledProcessError):
+            tr.mudados(self.base, "HEAD")
+        with self.assertRaises(FileNotFoundError):
+            tr.mudados(self.base)
+
     def test_especificacao_solta_aparece_e_codigo_solto_nao(self):
         self.escreve("interfaces-graficas/openspec/specs/formulario/spec.md", "1\n")
         self.escreve("interfaces-graficas/openspec/changes/nova/proposal.md", "0\n")
