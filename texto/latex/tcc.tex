@@ -120,16 +120,22 @@
 % modo, \nagradecom põe o que a implementação acrescenta ("com RxJS") na
 % segunda linha, menor, para todas as caixas de duas linhas terem a mesma
 % altura (decisão do autor em 2026-10-31). A segunda linha sem logo deixa o
-% da primeira no meio da faixa, sem meia faixa vazia.
+% da primeira no meio da faixa, sem meia faixa vazia. As duas linhas ficam a
+% 10,5 pt de uma linha de base à outra, a entrelinha de 12 pt do \footnotesize
+% menos 1,5 pt, para a caixa ficar mais baixa (decisão do autor em 2026-11-10):
+% sobram uns 3 pt entre o "p" de "Component" e o "f" de "Effect", e 3,4 pt
+% entre os dois logos. O \parbox de 24 pt guarda a folga de 2,25 pt que o
+% de 27 pt deixava às linhas de 13,5 pt, e as margens dos logos até o topo e
+% a base da caixa não mudam.
 \newcommand{\nagrade}[1]{\parbox[c][15pt][c]{\linewidth}{\linhagrade{#1}}}
-\newcommand{\nagradecom}[2]{\parbox[c][27pt][c]{\linewidth}{%
+\newcommand{\nagradecom}[2]{\parbox[c][24pt][c]{\linewidth}{%
   \ifcsname iconegrade@\detokenize{#2}\endcsname
-    \linhagrade{#1}\par\vspace{1.5pt}{\scriptsize\mdseries\linhagrade{#2}}%
+    \linhagrade{#1}\par\vspace{-1.5pt}{\scriptsize\mdseries\linhagrade{#2}}%
   \else
     \makebox[\linewidth][l]{\hspace*{0.7pt}%
       \parbox[c]{9.6pt}{\centering\imagemgrade{#1}}\hspace*{6pt}%
       \parbox[c]{\dimexpr\linewidth-16.3pt}{\strut #1\par
-        \vspace{1.5pt}{\scriptsize\mdseries\strut #2}}}%
+        \vspace{-1.5pt}{\scriptsize\mdseries\strut #2}}}%
   \fi}}
 
 % A grade: quatro colunas com 0,5 cm entre elas, a coluna dos rótulos à
