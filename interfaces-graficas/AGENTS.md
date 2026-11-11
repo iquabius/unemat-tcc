@@ -631,6 +631,23 @@ conferir-formatacao` falha se algum arquivo estiver fora do padrão. Rode o
 formatação vai num commit à parte, sem lógica, com as capturas
 conferidas.
 
+O lint é o ESLint 10.14.0, com o `typescript-eslint` 8.72.2, fixados
+em `interfaces-graficas/package.json` (decisões do autor de
+2026-11-10, tcc-fnov). A configuração,
+`interfaces-graficas/eslint.config.mjs`, liga:
+
+- o `recommendedTypeChecked` do `typescript-eslint`, as regras que leem
+  os tipos, nos testes de conformidade, em `conformidade/` e nos scripts
+  `.mts` da raiz, pelo `interfaces-graficas/tsconfig.json`, que só
+  existe para eles e pede o `@types/node` 24.19.2, também fixado no
+  `package.json`; as implementações ficam de fora, porque são o
+  código que a análise lê, e a regra mudaria o que se compara, e o
+  `dist/` e `autorais/` também; o comentário `eslint-disable` que não
+  desliga nada é erro (`reportUnusedDisableDirectives`).
+
+De `interfaces-graficas/`, `npm run lint` falha em qualquer erro ou
+aviso. Rode-o antes de cada commit de código, com o `formatar`.
+
 ## Ambiente
 
 - Node pelo asdf, na versão do `.tool-versions` da raiz. Se `node` não
@@ -657,10 +674,10 @@ conferidas.
 antes das implementações, uma pasta por *sandbox*, com o nome dele. É
 registro congelado: não se edita, não compila, não se testa, não se
 formata nem se captura. Os *workspaces*, o `npm run capturas`, o `npm
-run conformidade` e o `npm run conferir-especificacao` não o alcançam,
-e a contagem de linhas da concisão (ADR 0017), quando for escrita,
-também o deixa de fora. O `README.org` de lá diz de onde veio cada
-pasta.
+run conformidade`, o `npm run conferir-especificacao` e o `npm run
+lint` não o alcançam, e a contagem de linhas da concisão (ADR 0017),
+quando for escrita, também o deixa de fora. O `README.org` de lá diz
+de onde veio cada pasta.
 
 Código que sai da análise sai do repositório, com `git rm`, num commit
 só de remoção, com as capturas da tecnologia, que cita o ADR que o tirou

@@ -110,6 +110,8 @@ export class Tela {
       ([s, texto, evento]) => {
         const el = document.querySelector<HTMLInputElement>(s);
         if (!el) throw new Error(`nada em ${s}`);
+        // O setter do protótipo se chama com o el de this, pelo call.
+        // eslint-disable-next-line @typescript-eslint/unbound-method
         const setter = Object.getOwnPropertyDescriptor(
           Object.getPrototypeOf(el),
           "value",
@@ -182,9 +184,9 @@ export class Tela {
 // variável CONFORMIDADE_FILTROS (os filtros do comando, em JSON); sem ela,
 // todas.
 async function tecnologiasDe(gui: string): Promise<string[]> {
-  const filtros: string[] = JSON.parse(
+  const filtros = JSON.parse(
     process.env.CONFORMIDADE_FILTROS ?? "[]",
-  );
+  ) as string[];
   return (await implementacoes(filtros))
     .filter(([g]) => g === gui)
     .map(([, tecnologia]) => tecnologia);

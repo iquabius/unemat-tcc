@@ -11,6 +11,7 @@
     "capturas": "node capturar.mts",
     "formatar": "prettier --write .",
     "conferir-formatacao": "prettier --check .",
+    "lint": "eslint --max-warnings 0",
     "openspec": "OPENSPEC_TELEMETRY=0 openspec",
     "conferir-especificacao": "node conferir-especificacao.mts",
     "conformidade": "node conformidade.mts"
@@ -20,9 +21,12 @@
   },
   "devDependencies": {
     "@fission-ai/openspec": "1.14.1",
+    "@types/node": "24.19.2",
+    "eslint": "10.14.0",
     "playwright": "^1.63.0",
     "prettier": "3.9.10",
     "typescript": "6.0.3",
+    "typescript-eslint": "8.72.2",
     "vitest": "5.0.5"
   }
 }

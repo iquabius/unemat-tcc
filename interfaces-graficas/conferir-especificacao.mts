@@ -79,7 +79,7 @@ if (validate.error) {
 }
 let validacao: Validacao;
 try {
-  validacao = JSON.parse(validate.stdout);
+  validacao = JSON.parse(validate.stdout) as Validacao;
 } catch {
   console.error(
     `openspec validate saiu com ${validate.status} sem JSON:`,

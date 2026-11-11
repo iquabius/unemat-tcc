@@ -20,7 +20,6 @@ export type Relogio = {
 };
 
 declare global {
-  // eslint-disable-next-line no-var
   var relogioDoTeste: Relogio;
 }
 
