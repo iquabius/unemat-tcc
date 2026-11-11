@@ -1,7 +1,7 @@
 #+title: khalili2026: Khalili et al. (2026), Remediating Superfluous Re-Rendering in React Applications
 #+startup: overview
 
-* [[file:../intro.org::As \[\[glspl:abstracao\]\] também têm custo][intro: As abstrações também têm custo]], p. 2250
+* [[file:../comparacao.org::Mesmo na segunda \[\[gls:rodada\]\], as implementações][comparacao: Mesmo na segunda rodada, as implementações]], p. 2250 (complexa e sutil)
 - Frase: “A semântica do React é complexa e sutil, e o programador muitas
   vezes escreve um código que faz o React re-renderizar componentes sem
   necessidade, o que piora o desempenho e o tempo de resposta da interface
@@ -11,7 +11,29 @@
   re-rendering, which hurts performance and responsiveness.” (resumo,
   p. 2250)
 - Lido em: =acervo/khalili2026-re-rendering.pdf=, p. 1 do PDF (p. 2250).
-- Conferido: 2026-11-03.
+- Observação: até 2026-11-11, a frase fechava o parágrafo da introdução
+  sobre o custo das abstrações; foi para as limitações do delineamento,
+  ao lado do desempenho, que fica fora.
+- Conferido: 2026-11-03; de novo em 2026-11-11.
+* [[file:../comparacao.org::Mesmo na segunda \[\[gls:rodada\]\], as implementações][comparacao: Mesmo na segunda rodada, as implementações]], p. 2253 e 2259 (a causa no código, o custo na execução)
+- Frase: “Uma análise estática acha no código os lugares prováveis dessas
+  re-renderizações, mas o custo delas se mede com o programa em execução e
+  aparece sobretudo quando a aplicação cresce (Khalili et al., 2026,
+  p. 2253 e 2259).”
+- Trecho: a consulta CodeQL acha componentes “representing likely
+  scenarios with needless re-rendering” (seção 4.1, p. 2253); “To assess
+  the impact of the transformations on the number of rendering
+  operations, we needed to observe the dynamic execution behavior of the
+  subject applications.” e “The impact of needless re-renders manifests
+  itself particularly as applications scale” (p. 2259)
+- Lido em: =acervo/khalili2026-re-rendering.pdf=, p. 4 e 10 do PDF
+  (p. 2253 e 2259).
+- Observação: na p. 2253, um repositório só entra na análise manual
+  quando o perfilador mostra a re-renderização; na p. 2257, o tempo vem do
+  Chrome Developer React Profiling Tools. “Embora dependa em parte do que
+  se escreve”, na frase anterior, é leitura do trabalho, sustentada por
+  esta.
+- Conferido: 2026-11-11.
 * [[file:../modelos.org::Reexecutar o componente tem custo][modelos: Reexecutar o componente tem custo]], p. 2257 (a prevalência)
 - Frase: “Em 92,1% de 7.758 projetos do GitHub em React, o código tem ao
   menos um de cinco antipadrões que costumam levar o React a re-renderizar

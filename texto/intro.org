@@ -73,9 +73,6 @@ Os depuradores feitos para o código imperativo, que percorrem o programa passo 
 passo, dificultam acompanhar as dependências entre os dados, e isso leva o
 programador a recorrer à implementação imperativa, menos concisa e mais propensa
 a erros, mas mais fácil de depurar [[cite:ramson2024][p. 2]].
-A semântica do React é complexa e sutil, e o programador muitas vezes escreve um
-código que faz o React re-renderizar componentes sem necessidade, o que piora o
-desempenho e o tempo de resposta da interface [[cite:khalili2026][p. 2250]].
 
   Uma [[gls:tecnologia]] de interface não precisa aplicar todos os conceitos de
   um [[gls:paradigma]].

@@ -33,7 +33,7 @@
   é a terceira das dez, contada a partir da 74; os trechos ficam a 17%,
   29% e 45% dela, longe das bordas (conferido em 2026-11-01).
 - Conferido: 2026-10-14; de novo em 2026-10-30.
-* [[file:../comparacao.org::Mesmo na segunda \[\[gls:rodada\]\], as implementações continuam pequenas][comparacao: Mesmo na segunda rodada, as implementações continuam pequenas]], p. 76
+* [[file:../comparacao.org::O autor reuniu as interfaces gráficas do][comparacao: O autor reuniu as interfaces gráficas do]], p. 76
 - Frase: “Um /benchmark/ criado por um pesquisador só e pouco usado tende
   a ter menos impacto que um adotado por uma comunidade.”
 - Observação: a frase anterior, “O autor reuniu as interfaces gráficas do

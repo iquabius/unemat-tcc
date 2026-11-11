@@ -781,7 +781,17 @@ Mesmo na segunda \gls{rodada}, as implementações continuam pequenas, um
 elemento artificial do delineamento, como os sistemas de brinquedo
 \cite[p. 11:10]{stol2018}, e o que só aparece em programas de grande porte
 ou ao longo da manutenção fica de fora.
-O desempenho também fica fora, porque não aparece no código-fonte.
+O desempenho do programa em execução também fica fora, embora dependa em parte
+do que se escreve.
+A semântica do React é complexa e sutil, e o programador muitas vezes escreve
+um código que faz o React re-renderizar componentes sem necessidade, o que
+piora o desempenho e o tempo de resposta da interface
+\cite[p. 2250]{khalili2026}.
+Uma análise estática acha no código os lugares prováveis dessas
+re-renderizações, mas o custo delas se mede com o programa em execução e
+aparece sobretudo quando a aplicação cresce
+\cite[p. 2253 e 2259]{khalili2026}.
+
 O autor reuniu as interfaces gráficas do \gls{benchmark} para este trabalho,
 todas adaptadas de fontes publicadas, e escolheu as mudanças da segunda
 \gls{rodada} com protótipos e parte das implementações da primeira, antes da
