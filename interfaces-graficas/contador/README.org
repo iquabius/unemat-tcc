@@ -20,9 +20,9 @@ o =spec.md= direto (=interfaces-graficas/AGENTS.md=).
 
 * Teste
 
-  O =teste-de-conformidade.js= percorre a especificação: cada verificação
-  tem o nome de um cenário do =spec.md=, e =npm run conferir-especificacao=
-  confere a ligação. Com uma implementação recém-aberta no navegador,
-  cole o arquivo no console; ele clica no botão e confere o valor, sem
-  esperar tempo. As cenas das capturas ficam em =cenas.mts=: =inicial= (o
-  valor 0) e =tres-cliques= (o valor 3).
+  O =conformidade.test.ts= percorre a especificação: cada =it= tem o nome
+  de um cenário do =spec.md=, e =npm run conferir-especificacao= confere
+  a ligação. Ele clica no botão e confere o valor, sem esperar tempo, e
+  roda com =npm run conformidade -- contador=. As cenas das capturas
+  ficam em =cenas.mts=: =inicial= (o valor 0) e =tres-cliques= (o valor
+  3).
