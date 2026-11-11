@@ -1,0 +1,23 @@
+id: cenario
+valid:
+  - it("fora", () => {});
+  - requisito("R", () => { it(nome, () => {}); });
+  - requisito("R", () => { it(`a ${b}`, () => {}); });
+  - requisito("R", () => { it.only("focado", () => {}); });
+  - requisito("R", () => { it.skip("pulado", () => {}); });
+  - requisito("R", () => { it.each([1])("x", () => {}); });
+  - requisito("R", () => { test("técnico", () => {}); });
+  # O requisito sem nome literal já se acusa no sem-nome-literal.
+  - requisito(nome, () => { it("c", () => {}); });
+  - requisito("R", () => { it!("c", () => {}); });
+  - requisito("R", () => { (it)("c", () => {}); });
+  # Sem a função, não é cenário: o cenário c sai como faltando.
+  - requisito("R", () => { it("c"); });
+invalid:
+  - requisito("R", () => { it("c", () => {}); });
+  - requisito("R", () => { dado("d", () => { it("c", async () => {}); }); });
+  - requisito("R", () => { it('c', () => {}); });
+  - requisito("R", () => { it(`c`, () => {}); });
+  - requisito("R", () => { it("c", () => {}, 5000); });
+  # O requisito do cenário é o mais próximo (o __snapshots__ guarda qual).
+  - requisito("R", () => { requisito("S", () => { it("c", () => {}); }); });

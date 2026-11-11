@@ -1,0 +1,22 @@
+# O requisito(...) ou o it(...) cujo primeiro argumento não é o nome como
+# texto literal, que não se liga a nenhum nome do spec.md.
+id: sem-nome-literal
+language: TypeScript
+severity: error
+message: $F(...) sem o nome como texto literal
+rule:
+  pattern: $F($$$)
+  not:
+    has:
+      field: arguments
+      has:
+        nthChild:
+          position: 1
+          ofRule:
+            not:
+              kind: comment
+        matches: nome-literal
+constraints:
+  F:
+    kind: identifier
+    regex: ^(it|requisito)$

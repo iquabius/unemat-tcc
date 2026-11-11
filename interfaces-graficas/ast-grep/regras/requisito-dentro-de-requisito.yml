@@ -1,0 +1,13 @@
+# O requisito dentro de outro, que o spec.md não tem.
+id: requisito-dentro-de-requisito
+language: TypeScript
+severity: error
+message: o requisito $NOME está dentro do $REQ
+rule:
+  pattern: requisito($NOME, $$$)
+  inside:
+    pattern: requisito($REQ, $$$)
+    stopBy: end
+constraints:
+  NOME:
+    matches: nome-literal

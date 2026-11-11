@@ -1,0 +1,22 @@
+id: requisito-dentro-de-requisito
+snapshots:
+  'requisito("R", () => { dado("d", () => { requisito("dentro", () => {}); }); });':
+    labels:
+      - source: requisito("dentro", () => {})
+        style: primary
+        start: 41
+        end: 70
+      - source: requisito("R", () => { dado("d", () => { requisito("dentro", () => {}); }); })
+        style: secondary
+        start: 0
+        end: 78
+  'requisito("R", () => { requisito("dentro", () => {}); });':
+    labels:
+      - source: requisito("dentro", () => {})
+        style: primary
+        start: 23
+        end: 52
+      - source: requisito("R", () => { requisito("dentro", () => {}); })
+        style: secondary
+        start: 0
+        end: 56

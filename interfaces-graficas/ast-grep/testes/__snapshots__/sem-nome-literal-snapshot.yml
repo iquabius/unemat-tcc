@@ -1,0 +1,32 @@
+id: sem-nome-literal
+snapshots:
+  it();:
+    labels:
+      - source: it()
+        style: primary
+        start: 0
+        end: 4
+  "it(`c ${n}`, () => {});":
+    labels:
+      - source: it(`c ${n}`, () => {})
+        style: primary
+        start: 0
+        end: 22
+  "it(nome, () => {});":
+    labels:
+      - source: it(nome, () => {})
+        style: primary
+        start: 0
+        end: 18
+  "requisito(() => {});":
+    labels:
+      - source: requisito(() => {})
+        style: primary
+        start: 0
+        end: 19
+  "requisito(nome, () => {});":
+    labels:
+      - source: requisito(nome, () => {})
+        style: primary
+        start: 0
+        end: 25

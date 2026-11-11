@@ -1,0 +1,15 @@
+# O requisito("<nome>", ...) de fora de todo outro: o ### Requirement do
+# spec.md.
+id: requisito
+language: TypeScript
+severity: hint
+message: requisito $NOME
+rule:
+  pattern: requisito($NOME, $$$)
+  not:
+    inside:
+      pattern: requisito($$$)
+      stopBy: end
+constraints:
+  NOME:
+    matches: nome-literal

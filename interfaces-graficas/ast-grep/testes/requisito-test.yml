@@ -1,0 +1,12 @@
+id: requisito
+valid:
+  - requisito(nome, () => {});
+  - requisito(`R ${n}`, () => {});
+  - // requisito("comentário", () => {});
+  - const texto = 'requisito("string", () => {})';
+invalid:
+  - requisito("R", () => {});
+  - requisito(`R`, () => {});
+  - emCadaImplementacao(() => { requisito("R", () => {}); });
+  # Só o de fora (o __snapshots__ guarda qual).
+  - requisito("R", () => { requisito("dentro", () => {}); });

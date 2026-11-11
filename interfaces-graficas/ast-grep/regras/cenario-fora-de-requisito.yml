@@ -1,0 +1,14 @@
+# O it("<nome>", ...) fora de todo requisito.
+id: cenario-fora-de-requisito
+language: TypeScript
+severity: hint
+message: cenário $NOME fora de todo requisito
+rule:
+  pattern: it($NOME, $$$)
+  not:
+    inside:
+      pattern: requisito($$$)
+      stopBy: end
+constraints:
+  NOME:
+    matches: nome-literal

@@ -1,0 +1,26 @@
+id: requisito
+snapshots:
+  'emCadaImplementacao(() => { requisito("R", () => {}); });':
+    labels:
+      - source: requisito("R", () => {})
+        style: primary
+        start: 28
+        end: 52
+  'requisito("R", () => { requisito("dentro", () => {}); });':
+    labels:
+      - source: requisito("R", () => { requisito("dentro", () => {}); })
+        style: primary
+        start: 0
+        end: 56
+  'requisito("R", () => {});':
+    labels:
+      - source: requisito("R", () => {})
+        style: primary
+        start: 0
+        end: 24
+  "requisito(`R`, () => {});":
+    labels:
+      - source: requisito(`R`, () => {})
+        style: primary
+        start: 0
+        end: 24
