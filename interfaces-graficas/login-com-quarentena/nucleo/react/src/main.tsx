@@ -17,6 +17,7 @@ type Situacao = keyof typeof MENSAGENS;
 function PainelDeLogin() {
   const [nome, setNome] = useState("");
   const [senha, setSenha] = useState("");
+  const [senhaVisivel, setSenhaVisivel] = useState(false);
   const [situacao, setSituacao] = useState<Situacao>("desconectado");
   const [segundos, setSegundos] = useState(0);
   const controlador = useRef<AbortController | null>(null);
@@ -38,6 +39,7 @@ function PainelDeLogin() {
   useEffect(() => () => controlador.current?.abort(), []);
 
   function tentar() {
+    setSenhaVisivel(false);
     controlador.current?.abort();
     const atual = new AbortController();
     controlador.current = atual;
@@ -62,16 +64,28 @@ function PainelDeLogin() {
           onChange={(e) => setNome(e.target.value)}
         />
       </label>
-      <label>
-        Senha{" "}
-        <input
-          name="senha"
-          type="password"
-          autoComplete="current-password"
-          value={senha}
-          onChange={(e) => setSenha(e.target.value)}
-        />
-      </label>
+      <div className="senha">
+        <label>
+          Senha{" "}
+          <input
+            name="senha"
+            type={senhaVisivel ? "text" : "password"}
+            autoComplete="current-password"
+            value={senha}
+            onChange={(e) => setSenha(e.target.value)}
+          />
+        </label>
+        <button
+          type="button"
+          className="exibir"
+          role="switch"
+          aria-checked={senhaVisivel}
+          aria-label="Exibir senha"
+          onClick={() => setSenhaVisivel(!senhaVisivel)}
+        >
+          Exibir
+        </button>
+      </div>
       <button
         type="button"
         className="entrar"
