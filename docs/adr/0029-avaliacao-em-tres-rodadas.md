@@ -126,8 +126,8 @@ Effect, pelo `Stream.fromEventListener`, com a limpeza ao sair da tela
 (tcc-uhhg e tcc-rlxs). A biblioteca é o
 RxJS, e não o xstream, que o Cycle.js usa: o RxJS teve
 465.671.414 downloads de 2026-09-12 a 2026-10-11, contra 1.080.953, e o
-xstream não tem versão nova desde a 11.14.0, de 2020; o xstream entra
-no entorno, junto do Cycle.js (ADR 0042). A biblioteca do ecossistema,
+xstream não tem versão nova desde a 11.14.0, de 2020; o xstream vai
+aos trabalhos futuros, junto do Cycle.js (ADR 0042). A biblioteca do ecossistema,
 o Effect no React e no Solid (ADR 0013), a máquina de estados tipada (o XState), a API nova da plataforma (o
 `Observable` do WICG) e os padrões de projeto (o *Command* no desfazer
 do Desenhador de Círculos, que saiu do conjunto em 2026-11-09) vão aos
@@ -139,21 +139,21 @@ Só o prazo corta; o resultado da leitura não tira nada, e o texto declara
 até onde cada leitura foi. Se o prazo apertar, sai nesta ordem, fixada
 antes da análise (decisões do autor em 2026-10-24, 2026-10-25,
 2026-10-31, 2026-11-06, 2026-11-07, 2026-11-08 e 2026-11-10); nos
-itens 1 a 5, o que sai primeiro se faz por último, e o bolão e o
-"lembrar meu nome" ficam fora dessa regra:
+itens 1 a 4, o que sai primeiro se faz por último, e o bolão e o
+"lembrar meu nome" ficam fora dessa regra. O Cycle.js, o entorno, que
+abria a lista, saiu em 2026-11-10 (ADR 0042):
 
-1. o Cycle.js, o entorno (ADR 0042);
-2. o Lit na segunda rodada, até onde o prazo deixar, na ordem da lista, e
+1. o Lit na segunda rodada, até onde o prazo deixar, na ordem da lista, e
    com ele a mudança comparada feita sobre o código da primeira (ADR 0050):
    ele fica na primeira;
-3. o Solid na segunda rodada, e com ele a mudança comparada feita sobre o
+2. o Solid na segunda rodada, e com ele a mudança comparada feita sobre o
    código da primeira: ele fica na primeira e na terceira, que volta a ter
    o passo do React ao Solid;
-4. o Web Component com Effect, e a fileira sequencial fica sem código;
-5. o Solid na primeira rodada: ele fica só na terceira, como refatoração
+3. o Web Component com Effect, e a fileira sequencial fica sem código;
+4. o Solid na primeira rodada: ele fica só na terceira, como refatoração
    do React;
-6. o bolão;
-7. o "lembrar meu nome".
+5. o bolão;
+6. o "lembrar meu nome".
 
 O bolão e o "lembrar meu nome" saem inteiros, em todas as tecnologias, e o
 que sai vai aos trabalhos futuros da conclusão. Não saem o Web Component, o Lit e o React na primeira rodada,

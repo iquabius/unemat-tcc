@@ -17,7 +17,7 @@ Critérios:
 
 A análise fica na web, em TypeScript, com o Android e o *desktop* nos
 trabalhos futuros da conclusão (tcc-dpci, decisão do autor em
-2026-10-17): as tecnologias do núcleo e do entorno (ADRs 0013 e 0042)
+2026-10-17): as tecnologias do núcleo (ADR 0013)
 se escrevem em TypeScript `strict`, sobre o mesmo modelo de computação,
 e o par que só o *desktop* tinha, o imperativo contra o granular com a
 mesma montagem da tela, ficou sem leitura na web em 2026-10-31, quando

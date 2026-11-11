@@ -73,9 +73,8 @@ Web Component ao Lit muda também parte da montagem, o que o texto declara;
 a causa da diferença sai do contraste com o passo do Lit ao React, e o
 sinal mostra onde ela está escrita (ADR 0021). Nenhum passo de controle
 a mais entra no núcleo: o jsx-dom e o React com classes ficam guardados
-na cadeia C de tcc-uzy0 (decisão do autor em 2026-11-07). O Cycle.js
-fica no entorno (ADR 0042), e o Angular, nos trabalhos futuros
-(tcc-dpci).
+na cadeia C de tcc-uzy0 (decisão do autor em 2026-11-07). O Cycle.js e
+o Angular vão aos trabalhos futuros (ADR 0042 e tcc-dpci).
 
 Em vez de: o desenho de 2026-10-31, com o quadrado nas colunas manual e
 re-renderização (o Web Component, o React e os dois com RxJS) e o Lit, o

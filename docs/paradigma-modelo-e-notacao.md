@@ -52,7 +52,7 @@ Do mais abstrato ao mais concreto:
 | Modelo de computação | "a formal system that defines a language and how sentences of the language [...] are executed by an abstract machine" | Van Roy e Haridi 2004, p. 29 | o mesmo nas tecnologias web (TypeScript) |
 | Modelo de programação | "the programming techniques and design principles made possible by the computation model"; "always built on top of a computation model" | Van Roy e Haridi 2004, p. xiii e 29 | o que se compara: o modo de coordenar evento, estado e tela, a célula de um modo de orquestração e um de propagação |
 | Arquitetura, padrão | a organização da aplicação (MVC, MVU) ou de uma relação entre objetos (*Observer*) | Sperber e Schlegel 2025, p. 28 e 32; Van Roy e Haridi 2004, p. 534 (padrão de projeto) | vizinho: organiza a aplicação, e não o modo de escrever o estado, os derivados e a tela |
-| Tecnologia | o produto que se instala, que a documentação chama de biblioteca, *framework*, *toolkit* ou plataforma | seção "Os vizinhos: biblioteca, *framework*, *toolkit*, documentações" | no núcleo, Web Component, Lit, React e Solid, com os passos da terceira rodada (ADR 0013); no entorno, Cycle.js (ADR 0042); fora da análise, Web Component com *signals*, Angular, Views e Compose |
+| Tecnologia | o produto que se instala, que a documentação chama de biblioteca, *framework*, *toolkit* ou plataforma | seção "Os vizinhos: biblioteca, *framework*, *toolkit*, documentações" | no núcleo, Web Component, Lit, React e Solid, com os passos da terceira rodada (ADR 0013); fora da análise, Web Component com *signals*, Cycle.js (ADR 0042), Angular, Views e Compose |
 | Notação | "the perceived marks or symbols that are combined to build an information structure"; "what the user sees and edits" | Green e Blackwell 1998, p. 8; Blackwell e Green 2003, p. 114 | a forma escrita de um modelo de programação numa tecnologia |
 | Abstração | o que "changes the notation", quase sempre por expansão; a linguística ganha sintaxe própria, traduzida para a linguagem núcleo | Green e Blackwell 1998, p. 24; Van Roy e Haridi 2004, p. 38-40 | o *callback* registrado, o componente reexecutado, o *signal*, o *hook* |
 
@@ -77,7 +77,7 @@ comparada**, que vira coluna na tabela-síntese e de que fala a
 conclusão, e **onde se observa a evidência**, que nas DCs é sempre a
 notação. No TCC, a unidade é o modelo de programação, a célula da
 propagação e da orquestração (ADR 0021): a grade tem 16 células, e a
-análise lê nove no núcleo, e o entorno fica numa delas. A evidência está
+análise lê nove no núcleo. A evidência está
 na notação de cada tecnologia, todas na web. Daí a pergunta (ADR 0014): pelas DCs,
 "como difere a usabilidade da notação do código de interfaces gráficas
 entre modelos de programação que vão do imperativo ao declarativo na
@@ -131,9 +131,9 @@ RxJS) lê se a diferença num eixo depende do modo no outro; as escadas do
 React e do Solid descem a orquestração, de atribuição a mensagem e a
 acumulação; a linha da acumulação chega aos combinadores (o React com
 derivados no RxJS); e o Web Component com Effect fica na ponta da fileira
-sequencial, a um passo do Web Component. O entorno do núcleo, o Cycle.js,
-lido depois da análise, parte de uma implementação do núcleo num passo
-(ADR 0042). Até 2026-10-18,
+sequencial, a um passo do Web Component. O Cycle.js, que seria o
+entorno do núcleo, foi aos trabalhos futuros em 2026-11-10 (ADR 0042).
+Até 2026-10-18,
 os pares eram quatro, Web Component × Lit, React × Solid, React × Lit e
 Solid × Angular com *signals*, com o Lit e o Angular em três interfaces
 cada.
@@ -154,12 +154,7 @@ cada.
 
 No núcleo, a primeira e a segunda rodada leem a célula do Web Component,
 a do Lit e do React e a do Solid; a terceira acrescenta as seis dos
-passos, na Busca, no Login e no Placar ao Vivo (ADRs 0013 e 0029). O
-entorno só existe onde o ponto de partida existe: o Cycle.js nas três
-interfaces da terceira (ADR 0042). O passo ao Cycle.js, a partir do
-React com derivados no RxJS, troca de uma vez a biblioteca de fluxos, o
-modelo de componente, os efeitos e a montagem da tela, e o texto o
-declara sem controle (ADR 0042).
+passos, na Busca, no Login e no Placar ao Vivo (ADRs 0013 e 0029).
 
 O Solid e o React diferem também no dialeto do JSX (`className` e
 `class`) e em `&&` e `.map` contra `<Show>` e `<For>`. Até 2026-10-18, o modelo com duas
@@ -992,3 +987,9 @@ a Lee, Ahn e Yi (2025), agora pela releitura do derivado (ADR 0049): a
 linha do Solid na tabela das tecnologias, o exemplo que separa o React
 e o Solid e o item de "Tensões que o texto precisa enfrentar" diziam a
 família de sinais escritos como o que define a coluna.
+
+Em 2026-11-10, o entorno saiu, e o Cycle.js foi aos trabalhos futuros
+(ADR 0042): a tabela dos termos, "Unidade comparada e evidência: o TCC
+compara categorias" e "As tecnologias por modelo de programação" diziam
+o Cycle.js lido depois da análise, num passo sem controle a partir do
+React com derivados no RxJS.

@@ -39,7 +39,7 @@ cada leitura entram no corpo, junto da análise, com as duas listagens
 lado a lado, sem o `+`, o `−` nem as cores do `git diff`, e a mudança
 que a coluna nova faz na notação dela, pela saída do `git diff`
 (`docs/duas-comparacoes.md`, seção "Como cada comparação se mostra no
-texto"); o entorno segue a mesma regra (ADR 0042). O anexo guarda só o
+texto"). O anexo guarda só o
 domínio de cada interface (ADR 0010), que as listagens chamam e que o
 leitor consulta sem ler em sequência; o estilo, o HTML, a configuração
 e os testes ficam no repositório, citado pela tag da versão (decisões
