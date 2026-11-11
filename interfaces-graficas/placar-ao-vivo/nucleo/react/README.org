@@ -106,9 +106,10 @@ domínio e o =estilo.css=, está em =../web-component/README.org=. O
      são a assinatura com a escolha dos botões, as duas chamadas, e a
      conformidade e as capturas, que não mudam. Aqui, o tratador lê o
      =.current= dos dois =useRef=, e as chamadas são os dois =onClick=.
-     Nenhuma fonte da forma idiomática se buscou: a mudança só leva a
-     escolha dos botões para dentro do =andar()=, sem API nova da
-     tecnologia. Conformidade: 38 de 38, e as capturas ficaram iguais às
+     Nenhuma fonte da forma idiomática se buscou na mudança, que só leva
+     a escolha dos botões para dentro do =andar()=, sem API nova da
+     tecnologia; a busca saiu depois, em 2026-11-11 (seção Fontes).
+     Conformidade: 38 de 38, e as capturas ficaram iguais às
      versionadas.
 
 * Decisões e APIs
@@ -120,11 +121,12 @@ domínio e o =estilo.css=, está em =../web-component/README.org=. O
     nas outras, como o =className= do destaque já fazia; o tipo do
     atributo aceita o =undefined= (=@types/react= 19.3.0,
     =index.d.ts:2636=).
-  - O foco passa no tratador do clique, pelo =ref.current.focus()=, com
-    o ref de =useRef<HTMLButtonElement>(null)=, que tem o tipo
-    =RefObject<T | null>= (=@types/react= 19.3.0, =index.d.ts:1756=), e
-    não num efeito: há um evento em que fazê-lo, e o botão que recebe o
-    foco já está habilitado antes e depois da seleção. O tratador lê o
+  - O foco passa no tratador do clique, pelo =focus()= do outro botão,
+    lido do =.current= do ref de =useRef<HTMLButtonElement>(null)=, que
+    tem o tipo =RefObject<T | null>= (=@types/react= 19.3.0,
+    =index.d.ts:1756=) e por isso leva o =?.=, e não num efeito: há um
+    evento em que fazê-lo, e o botão que recebe o foco já está
+    habilitado antes e depois da seleção. O tratador lê o
     =document.activeElement= antes do =setSelecionado()=, que só muda a
     tela depois.
   - O =dl= do detalhe sai da página pelo =&&=, a forma de "Conditional
@@ -164,6 +166,16 @@ domínio e o =estilo.css=, está em =../web-component/README.org=. O
   - react.dev, "Rendering Lists",
     [[https://react.dev/learn/rendering-lists#keeping-list-items-in-order-with-key]]:
     a =key= estável de cada linha.
+  - react.dev, "Manipulating the DOM with Refs",
+    [[https://react.dev/learn/manipulating-the-dom-with-refs#how-to-manage-a-list-of-refs-using-a-ref-callback]],
+    lida em 2026-11-11: três botões chamam o mesmo tratador, cada um com
+    o seu argumento num =onClick= com /arrow function/, e o tratador
+    acha pelo argumento, dentro dele, o nó em que age. Valida o
+    =andar(passo)=, que escolhe pelo passo os dois botões dentro do
+    tratador, e as chamadas =() => andar(-1)= e =() => andar(1)=. O
+    exemplo anterior da mesma página,
+    =#example-scrolling-to-an-element=, escreve um tratador por botão,
+    cada um com o seu ref.
   - As fontes do MDN do =../web-component/README.org= (o =tabindex=, o
     =KeyboardEvent.key=, o =aria-hidden=) valem aqui para o mesmo HTML.
 
