@@ -13,7 +13,9 @@ leva o título como ficou, sem o texto apagado e sem o nome da cor que o
 \\color deixava nele. O MarcaEmVariasPaginas e o MarcaAbertaForaDoTexto
 conferem as páginas que a marca que atravessa a quebra de página grava:
 a do meio e a do fim, sem a que só tem o fim da marca, a de floats e as
-que vêm depois de uma nota marcada.
+que vêm depois de uma nota marcada. O AvisoDeMarcaAberta confere o aviso
+do log no documento com um \\DIFaddbegin sem o \\DIFaddend, e a falta
+dele no documento com as marcas fechadas.
 
     python3 -m unittest discover -s bin -p 'test_*.py'
 """
@@ -252,6 +254,37 @@ class MarcaAbertaForaDoTexto(unittest.TestCase):
         self.assertEqual([("novo" in p, "F0" in p or "F1" in p) for p in paginas[:4]],
                          [(True, False), (False, True), (False, True), (True, False)])
         self.assertEqual(alteradas, [1, 4])
+
+
+AVISO = "Marcas do latexdiff abertas no fim"
+
+
+@unittest.skipUnless(TEX, "sem latexdiff ou pdflatex no host")
+class AvisoDeMarcaAberta(unittest.TestCase):
+    """O \\DIFaddbegin sem o \\DIFaddend deixa a conta das marcas acima de
+    zero até o fim, e todas as páginas depois dele entrariam no PDF só com
+    as páginas alteradas: o fim do documento avisa no log. O documento com
+    as marcas fechadas não avisa."""
+
+    def log(self, corpo):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        dir_ = Path(tmp.name)
+        (dir_ / "latexdiff.tex").write_text(
+            "\\documentclass{report}\n\\usepackage{hyperref}\n" + MARCAS
+            + "\n\\begin{document}\n" + corpo + "\n\\end{document}\n", encoding="utf-8")
+        saida, erros = montar_e_compilar(dir_)
+        self.assertEqual(saida, 0, erros)
+        return " ".join((dir_ / "latexdiff.log").read_text(
+            encoding="utf-8", errors="replace").split())
+
+    def test_marca_sem_fim_avisa(self):
+        self.assertIn(AVISO, self.log("Antes. \\DIFaddbegin \\DIFadd{novo}\n\nDepois."))
+
+    def test_marcas_fechadas_não_avisam(self):
+        self.assertNotIn(AVISO, self.log(
+            "Antes. \\DIFaddbegin \\DIFadd{novo}\\footnote{\\DIFadd{nota}} "
+            "\\DIFaddend\n\nDepois."))
 
 
 class MarcaDaBibliografia(unittest.TestCase):
