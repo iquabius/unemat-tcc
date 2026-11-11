@@ -12,7 +12,6 @@ import {
   quando,
   requisito,
 } from "../conformidade/tela.ts";
-import { instalarRelogioFalso } from "../conformidade/relogio-falso.ts";
 
 const EXIBIR = 'button[role="switch"][aria-label="Exibir senha"]';
 // O prazo do aviso do "Sair" no sairNa, contado no Node.
@@ -60,17 +59,6 @@ class Login extends Tela {
   // o botão sem eles não passar.
   exibida = () => this.atributo(EXIBIR, "aria-checked");
   exibir = () => this.clicar(EXIBIR);
-  // A outra aba: uma página nova no mesmo contexto do navegador, na mesma
-  // origem, com o relógio falso dela; o contexto a fecha com o cenário.
-  async outraAba(): Promise<Login> {
-    const pagina = await this.pagina.context().newPage();
-    await pagina.addInitScript(instalarRelogioFalso, null);
-    await pagina.goto(this.pagina.url(), { waitUntil: "load" });
-    const outra = new Login();
-    outra.pagina = pagina;
-    await outra.escoar();
-    return outra;
-  }
   // O "Sair" da outra aba, e a espera do aviso nesta. O canal do teste abre
   // depois do da interface, e o BroadcastChannel entrega aos canais na ordem
   // em que se criaram: quando o do teste recebe, o da interface já recebeu.

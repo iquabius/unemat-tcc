@@ -45,6 +45,7 @@ export type Opcoes = {
 // classe com os dela.
 export class Tela {
   #pagina: Page | undefined;
+  #inicio: number | null = null;
 
   get pagina(): Page {
     if (!this.#pagina) throw new Error("a página só existe dentro de um it");
@@ -52,6 +53,35 @@ export class Tela {
   }
   set pagina(pagina: Page | undefined) {
     this.#pagina = pagina;
+  }
+
+  // Abre o endereço na página, com o relógio falso antes dos scripts dela e
+  // o Date.now no início dado (null, o de verdade), e a toma como a página
+  // da tela. O build é estático, e o script de módulo roda antes do load.
+  async abrir(
+    pagina: Page,
+    endereco: string,
+    inicio: number | null,
+  ): Promise<void> {
+    await pagina.addInitScript(instalarRelogioFalso, inicio);
+    await pagina.goto(endereco, { waitUntil: "load" });
+    this.#inicio = inicio;
+    this.pagina = pagina;
+    await this.escoar();
+  }
+
+  // Outra aba: uma página nova no mesmo contexto do navegador, no mesmo
+  // endereço e com o relógio falso do mesmo início; o contexto a fecha com o
+  // cenário. A tela da outra aba é da mesma classe que esta, e por isso a
+  // subclasse que a usa tem o construtor sem argumentos.
+  async outraAba(): Promise<this> {
+    const outra = new (this.constructor as new () => this)();
+    await outra.abrir(
+      await this.pagina.context().newPage(),
+      this.pagina.url(),
+      this.#inicio,
+    );
+    return outra;
   }
 
   // Roda a função na página, com o argumento serializado. A função vai como
@@ -221,12 +251,11 @@ export async function emCadaImplementacao<T extends Tela>(
       afterAll(() => fechar());
       beforeEach(async () => {
         contexto = await navegador.newContext({ locale: "pt-BR" });
-        const pagina = await contexto.newPage();
-        await pagina.addInitScript(instalarRelogioFalso, opcoes.inicio ?? null);
-        // O build é estático, e o script de módulo roda antes do load.
-        await pagina.goto(endereco, { waitUntil: "load" });
-        tela.pagina = pagina;
-        await tela.escoar();
+        await tela.abrir(
+          await contexto.newPage(),
+          endereco,
+          opcoes.inicio ?? null,
+        );
       });
       afterEach(async () => {
         tela.pagina = undefined;
