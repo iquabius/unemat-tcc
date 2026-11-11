@@ -52,9 +52,7 @@ A [[gls:pr]] foi proposta como solução para as aplicações orientadas a event
 em que coordenar os /callbacks/ é difícil, com [[glspl:abstracao]] próprias para
 os eventos e para as alterações de estado [[cite:bainomugisha2013][p. 52:2]].
 Ela é um /[[gls:paradigma]] de programação/ [[cite:bainomugisha2013][p. 52:3]],
-ou seja, uma abordagem da programação baseada numa teoria matemática ou num
-conjunto coerente de princípios, que se define por um conjunto de conceitos
-[[cite:vanroy2009][p. 10 e 12]].
+que se define por um conjunto de conceitos [[cite:vanroy2009][p. 12]].
 A forma de escrever o programa pode pesar na compreensão: num experimento
 controlado, quem leu programas escritos com [[gls:pr]] os compreendeu melhor do
 que quem leu as versões dos mesmos programas com o /Observer Pattern/
