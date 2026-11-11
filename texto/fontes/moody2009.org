@@ -1,7 +1,18 @@
 #+title: moody2009: Moody (2009), Theory Development in Visual Language Research: Beyond the Cognitive Dimensions of Notations
 #+startup: overview
 
-* [[file:../intro.org::Para \[\[textcite:moody2009\]\[p. 152\]\], as][intro: Para Moody (2009, p. 152), as]], p. 152
+* [[file:../intro.org::O delineamento tem limitações em quatro pontos][intro: O delineamento tem limitações em quatro pontos]], p. 152
+- Frase: “Para Moody (2009, p. 152), as DCs servem para descrever, e não
+  como critérios para julgar uma notação.”
+- Trecho: “This suggests that is a Type I theory: a theory for analysing
+  and describing. [...] researchers and practitioners often interpret the
+  dimensions as evaluation criteria or design guidelines [2, 4].” (p. 152)
+- Lido em: a versão publicada no IEEE Xplore,
+  https://ieeexplore.ieee.org/document/5295275, p. 2 do PDF (p. 152).
+- Observação: a frase resume a da seção 3 (comparacao.org, “As
+  limitações”), que traz também a falta de previsões refutáveis.
+- Conferido: 2026-11-11, pela entrada abaixo.
+* [[file:../comparacao.org::Para \[\[textcite:moody2009\]\[p. 152\]\], as][comparacao: Para Moody (2009, p. 152), as]], p. 152
 - Frase: “Para Moody (2009, p. 152), as DCs são gerais demais para fazer
   previsões refutáveis: servem para analisar e descrever, e não como
   critérios para julgar uma notação.”

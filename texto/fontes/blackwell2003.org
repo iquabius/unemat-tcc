@@ -38,24 +38,6 @@
   e quatro é do trabalho (comparacao.org, seção "Dimensões de avaliação"),
   e não da fonte.
 - Conferido: 2026-10-13.
-* [[file:../intro.org::Para \[\[textcite:moody2009\]\[p. 152\]\], as][intro: Para Moody (2009, p. 152), as]], p. 118
-- Frase: “Os autores das DCs, ao contrário, avaliam uma notação pelo que
-  pedem as atividades que ela apoia, numa tabulação que chamam de
-  provisória (Blackwell; Green, 2003, p. 118).”
-- Trecho: “In the CDs framework, evaluation has two steps. The first step
-  is to decide what generic activities a system is desired to support.
-  [...] If the two profiles match, all is well. A tentative tabulation of
-  the support required for each generic activity can be found in Green
-  and Blackwell (1998).” (p. 118)
-- Lido em: =acervo/blackwell2003-notational-systems.livro.pdf=, p. 16 do
-  PDF (p. 118).
-- Observação: “provisória” traduz “tentative”. A tabulação é a fig. 19 do
-  tutorial de Green e Blackwell (1998, p. 42), que cobre a transcrição, a
-  incrementação, a modificação e o projeto exploratório; a procura e a
-  compreensão não têm coluna nela, e por isso o texto diz que não têm
-  perfil publicado. O tutorial não é revisado por pares e fica fora da
-  introdução (decisão do autor em 2026-11-09).
-- Conferido: 2026-11-09.
 * [[file:../comparacao.org::Nenhuma dimensão é boa ou má em si][comparacao: Nenhuma dimensão é boa ou má em si]], p. 115 (atividade)
 - Frase: “Nenhuma dimensão é boa ou má em si, e a avaliação sempre leva em
   conta a atividade a apoiar (Blackwell; Green, 2003, p. 115).”

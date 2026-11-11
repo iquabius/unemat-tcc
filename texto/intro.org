@@ -197,66 +197,21 @@ desempenho e o tempo de resposta da interface [[cite:khalili2026][p. 2250]].
   de conformidade e as capturas ficam em https://github.com/iquabius/unemat-tcc.
   @@latex:\notaproxima[inline]{Termos: \enquote{comparar} fica para o objetivo, \enquote{avaliação} para a aplicação das DCs ao código e \enquote{análise} para a parte que apresenta os resultados. Considerar um termo só, \enquote{avaliação}, para a atividade toda. A favor: uma palavra por conceito, sem o leitor se perguntar se são três atividades. Contra: mudam mais frases, e o objetivo geral perde o verbo \enquote{comparar}, que diz o que se faz entre os modelos de programação.}@@
 
-  O delineamento tem limitações em quatro pontos: quem avalia, o instrumento, o
-  objeto e a comparação.
+  O delineamento tem limitações em quatro pontos, que a seção ref:sec:limitacoes
+  discute com as fontes.
   @@latex:\realce{@@Como a avaliação cabe ao autor, nenhum outro avaliador
   confere as
   posições@@latex:}\notapergunta[acima=3.5cm,list,prepend,caption={\textbf{3. Avaliador único}}]{o texto só declara o risco. \textbf{Entra um avaliador externo}, que aplique duas DCs a parte das implementações para comparar as leituras? \textbf{Conhece alguém} que revise o código de uma tecnologia ou faça uma segunda análise de um par?}@@
-  em cada dimensão.
-  Em métodos de inspeção, avaliadores diferentes acham problemas bem diferentes
-  na mesma interface [[cite:hertzum2003][p. 183]].
-  A familiaridade do autor com as [[glspl:tecnologia]] é desigual, maior com o
-  React.
-  Na avaliação, que é subjetiva, esse desnível pode favorecer a [[gls:notacao]]
-  do React.
-
-  Por ser analítica, e não um experimento, a avaliação pelas [[glspl:dc]] aponta
-  diferenças que convém testar depois com programadores
-  [[cite:kiss2014][p. 103]], com tarefas de programação e um questionário
-  derivado das [[glspl:dc]] [[cite:zimmerle2025][p. 1506]].
-  As [[glspl:dc]] também dizem pouco das escolhas de alto nível, como o
-  [[gls:modelo-comput]], que é o mesmo nas [[glspl:tecnologia]] web deste
-  trabalho, e a relevância delas começa quando se definem os detalhes
-  [[cite:green1996d][p. 139]].
-  Por isso, a análise compara os [[glspl:modelo-prog]] pelos detalhes que a
-  [[gls:notacao]] de cada [[gls:tecnologia]] exige no código-fonte.
-
-  Para [[textcite:moody2009][p. 152]], as [[glspl:dc]] são gerais demais para
-  fazer previsões refutáveis: servem para analisar e descrever, e não como
-  critérios para julgar uma [[gls:notacao]].
-  Os autores das [[glspl:dc]], ao contrário, avaliam uma [[gls:notacao]] pelo
-  que pedem as atividades que ela apoia, numa tabulação que chamam de provisória
-  [[cite:blackwell2003][p. 118]].
-  O trabalho segue Moody na síntese e os autores das [[glspl:dc]] à parte.
-  O que cada diferença facilita ou dificulta segue o perfil da modificação na
-  segunda e na terceira [[gls:rodada]]; na primeira, a procura e a compreensão
-  não têm perfil publicado, e o critério é do trabalho, declarado na seção
-  ref:chap:cases.
-
-  Mesmo na segunda [[gls:rodada]], as implementações continuam pequenas, um
-  elemento artificial do delineamento, como os sistemas de brinquedo
-  [[cite:stol2018][p. 11:10]], e o que só aparece em programas de grande porte
-  ou ao longo da manutenção fica de fora.
-  O desempenho também fica fora, porque não aparece no código-fonte.
-  O autor reuniu as interfaces gráficas do [[gls:benchmark]] para este trabalho,
-  todas adaptadas de fontes publicadas que a seção ref:chap:cases apresenta, e
-  escolheu as mudanças da segunda [[gls:rodada]] com protótipos e parte das
-  implementações da primeira, antes da avaliação.
-  Um /benchmark/ criado por um pesquisador só e pouco usado tende a ter menos
-  impacto que um adotado por uma comunidade [[cite:sim2003][p. 76]].
-  Uma [[gls:exigencia]] que só uma interface traz fica marcada na síntese,
-  porque ali a [[gls:posicao]] não se separa da interface.
-
-  O delineamento compara categorias, e não artefatos: cada [[gls:modelo-prog]]
-  tem uma [[gls:tecnologia]] no [[gls:nucleo]], ou duas, no caso do Lit e do
-  React, e o [[gls:perfil]] dele generaliza a partir delas.
-  Os passos também isolam pouco: o do Web Component ao Lit muda também a
-  [[gls:montagem]] das partes repetidas e, na Planilha, a alteração do estado,
-  do lugar à cópia.
-  A análise separa pelo [[gls:sinal-escrito]] na [[gls:notacao]] o que vem de
-  cada mudança.
-  Atribuir as diferenças aos passos supõe que eles se somam, o que só o quadrado
-  do React, do Solid e dos dois com RxJS testa, na terceira [[gls:rodada]].
+  em cada dimensão, e a familiaridade dele com as [[glspl:tecnologia]] é
+  desigual, maior com o React.
+  O instrumento é analítico: aponta diferenças que convém testar depois com
+  programadores [[cite:kiss2014][p. 103]].
+  Para [[textcite:moody2009][p. 152]], as [[glspl:dc]] servem para descrever, e
+  não como critérios para julgar uma [[gls:notacao]].
+  O objeto são implementações pequenas de um [[gls:benchmark]] que o autor
+  reuniu, e ficam fora o que só aparece em programas de grande porte ou ao longo
+  da manutenção e o desempenho do programa em execução.
+  A comparação é entre categorias, e não artefatos, por passos que isolam pouco.
 
   Além desta introdução, o texto tem três seções.
   A seção ref:chap:prog reúne os conceitos em que o trabalho se apoia, dos

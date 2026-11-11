@@ -12,7 +12,7 @@
   termina na p. 137.
 - Conferido: 2026-11-01.
 
-* [[file:../intro.org::Por ser analítica, e não um experimento][intro: Por ser analítica, e não um experimento]], p. 139
+* [[file:../comparacao.org::Por ser analítica, e não um experimento][comparacao: Por ser analítica, e não um experimento]], p. 139
 - Frase: “As DCs também dizem pouco das escolhas de alto nível, como o
   modelo de computação, que é o mesmo nas tecnologias web deste trabalho,
   e a relevância delas começa quando se definem os detalhes (Green;

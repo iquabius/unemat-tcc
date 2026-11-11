@@ -82,7 +82,7 @@
   a tese de onde o artigo saiu, com o mesmo balanço; passou ao artigo,
   revisado por pares, na varredura das fontes, e Lima saiu do refs.bib.
 - Conferido: 2026-11-02.
-* [[file:../intro.org::Por ser analítica, e não um experimento][intro: Por ser analítica, e não um experimento]], p. 1506 (tarefas e questionário)
+* [[file:../comparacao.org::Por ser analítica, e não um experimento][comparacao: Por ser analítica, e não um experimento]], p. 1506 (tarefas e questionário)
 - Frase: “Por ser analítica, e não um experimento, a avaliação pelas DCs
   aponta diferenças que convém testar depois com programadores (Kiss,
   2014, p. 103), com tarefas de programação e um questionário derivado

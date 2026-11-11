@@ -1,7 +1,7 @@
 #+title: hertzum2003: Hertzum e Jacobsen (2003), The Evaluator Effect: A Chilling Fact About Usability Evaluation Methods
 #+startup: overview
 
-* [[file:../intro.org::O delineamento tem limitações em quatro pontos][intro: O delineamento tem limitações em quatro pontos]], p. 183
+* [[file:../comparacao.org::O delineamento tem limitações em quatro pontos][comparacao: O delineamento tem limitações em quatro pontos]], p. 183
 - Frase: “Em métodos de inspeção, avaliadores diferentes acham problemas bem
   diferentes na mesma interface (Hertzum; Jacobsen, 2003, p. 183).”
 - Trecho: “multiple evaluators evaluating the same interface with the same

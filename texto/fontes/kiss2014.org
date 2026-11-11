@@ -236,7 +236,17 @@
   usability of ‘information artifacts’”
 - Lido em: =acervo/kiss2014-oo-fp-gui.pdf=, p. 14 do PDF (p. 8 impressa).
 - Conferido: 2026-10-06; de novo em 2026-11-01.
-* [[file:../intro.org::Por ser analítica, e não um experimento][intro: Por ser analítica, e não um experimento]], p. 103
+* [[file:../intro.org::O delineamento tem limitações em quatro pontos][intro: O delineamento tem limitações em quatro pontos]], p. 103
+- Frase: “O instrumento é analítico: aponta diferenças que convém testar
+  depois com programadores (Kiss, 2014, p. 103).”
+- Trecho: “After first insights have been gained in an analytical fashion,
+  it would make sense to follow up with empirical studies to give results
+  more meaningfulness.” (p. 103)
+- Lido em: =acervo/kiss2014-oo-fp-gui.pdf=, p. 109 do PDF (p. 103 impressa).
+- Observação: a frase resume a da seção 3 (comparacao.org, “As
+  limitações”, entrada abaixo).
+- Conferido: 2026-11-11, pela entrada abaixo.
+* [[file:../comparacao.org::Por ser analítica, e não um experimento][comparacao: Por ser analítica, e não um experimento]], p. 103
 - Frase: “Por ser analítica, e não um experimento, a avaliação pelas DCs
   aponta diferenças que convém testar depois com programadores (Kiss, 2014,
   p. 103).”

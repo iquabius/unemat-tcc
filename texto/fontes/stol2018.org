@@ -1,7 +1,7 @@
 #+title: stol2018: Stol e Fitzgerald (2018), The ABC of Software Engineering Research
 #+startup: overview
 
-* [[file:../intro.org::Mesmo na segunda \[\[gls:rodada\]\], as implementações][intro: Mesmo na segunda rodada, as implementações]], p. 11:10
+* [[file:../comparacao.org::Mesmo na segunda \[\[gls:rodada\]\], as implementações][comparacao: Mesmo na segunda rodada, as implementações]], p. 11:10
 - Frase: “Mesmo na segunda rodada, as implementações continuam pequenas,
   um elemento artificial do delineamento, como os sistemas de brinquedo
   (Stol; Fitzgerald, 2018, p. 11:10), e o que só aparece em programas de
