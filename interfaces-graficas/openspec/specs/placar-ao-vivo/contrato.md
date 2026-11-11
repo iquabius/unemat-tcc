@@ -60,6 +60,10 @@ página, numa barra logo depois da tabela. O painel de detalhe fica
 sempre na página, com o código do jogo selecionado ou a mensagem da
 falta dele, e os valores e os rótulos só com jogo selecionado.
 
+- **Web Component**: o `dl` do detalhe fica na página com `hidden`,
+  porque o esqueleto se monta uma vez.
+- **Lit**, **React** e **Solid**: o `dl` sai da página pela condição.
+
 ## Componentes
 
 Um componente deve abranger a interface inteira, com a situação, o
