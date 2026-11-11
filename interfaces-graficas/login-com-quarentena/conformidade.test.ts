@@ -59,6 +59,27 @@ class Login extends Tela {
   // o botão sem eles não passar.
   exibida = () => this.atributo(EXIBIR, "aria-checked");
   exibir = () => this.clicar(EXIBIR);
+  // Conta, daqui em diante, as mensagens que a página manda pelo canal do
+  // aviso: o postMessage do protótipo do BroadcastChannel, que o canal da
+  // interface herda, passa a somar antes de mandar.
+  async contarAvisos() {
+    await this.avaliar((nome) => {
+      const pagina = globalThis as unknown as { avisos: number };
+      pagina.avisos = 0;
+      // O original se chama com o canal de this, pelo call.
+      // eslint-disable-next-line @typescript-eslint/unbound-method
+      const mandar = BroadcastChannel.prototype.postMessage;
+      BroadcastChannel.prototype.postMessage = function (mensagem: unknown) {
+        if (this.name === nome) pagina.avisos++;
+        mandar.call(this, mensagem);
+      };
+    }, "login-com-quarentena");
+  }
+  avisos = () =>
+    this.avaliar(
+      () => (globalThis as unknown as { avisos: number }).avisos,
+      null,
+    );
   // Abre na página um canal do teste, depois do da interface, que guarda a
   // chegada do próximo aviso.
   async ouvirAviso() {
@@ -525,6 +546,86 @@ await emCadaImplementacao("login-com-quarentena", tela, {}, () => {
             );
           },
         );
+      },
+    );
+
+    dado(
+      "esta aba desconectada, como abriu, e uma sessão noutra",
+      async () => {
+        outra = await tela.outraAba();
+        await outra.sessaoDe(0);
+      },
+      () => {
+        quando(
+          'o usuário clica no "Sair" da outra aba',
+          () => tela.sairNa(outra),
+          () => {
+            it("17 Sair noutra aba não muda esta desconectada", async () => {
+              expect(await tela.situacao()).toBe("Desconectado.");
+            });
+          },
+        );
+      },
+    );
+
+    dado(
+      'a tentativa desta aba com a senha "errada", recusada, e uma sessão noutra',
+      async () => {
+        outra = await tela.outraAba();
+        await outra.sessaoDe(0);
+        await tela.tentar("errada");
+        await tela.avancar(1000);
+      },
+      () => {
+        quando(
+          'o usuário clica no "Sair" da outra aba',
+          () => tela.sairNa(outra),
+          () => {
+            it("17 Sair noutra aba não muda a falha desta", async () => {
+              expect(await tela.situacao()).toBe("Nome ou senha incorretos.");
+            });
+          },
+        );
+      },
+    );
+
+    dado(
+      "uma sessão de 9 s",
+      async () => {
+        await tela.sessaoDe(9);
+        await tela.contarAvisos();
+      },
+      () => {
+        quando(
+          "passa 1 s",
+          () => tela.avancar(1000),
+          () => {
+            it("17 expiração não avisa as outras abas", async () => {
+              expect([await tela.situacao(), await tela.avisos()]).toEqual([
+                "Desconectado.",
+                0,
+              ]);
+            });
+          },
+        );
+      },
+    );
+
+    dado(
+      'uma sessão em andamento, com a senha "segredo"',
+      async () => {
+        await tela.sessaoDe(0);
+        await tela.contarAvisos();
+      },
+      () => {
+        quando('o usuário clica no "Entrar"', tela.entrar, () => {
+          it("17 Entrar na sessão não avisa as outras abas", async () => {
+            expect([await tela.situacao(), await tela.avisos()]).toEqual([
+              "Conectando…",
+              0,
+            ]);
+          });
+        });
       },
     );
   });
