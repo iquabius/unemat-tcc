@@ -368,12 +368,16 @@ do `bd` só aponta para ele. É outro arquivo que o `README.org` da
 interface, que fica com a apresentação (seção "Especificação:
 OpenSpec").
 
-O `README.org` registra só o passo que criou a pasta: a pasta copiada
-da versão anterior começa um arquivo novo, que aponta para o da
-anterior. Ele não é notação: a contagem de linhas da concisão (ADR
-0017) e os `.diff` das comparações o deixam de fora. As pastas feitas
-antes de 2026-11-10 não o têm, e o passo seguinte que parte de uma
-delas o escreve na pasta dele.
+Na pasta copiada da versão anterior, por uma mudança entre rodadas ou
+por um passo da terceira rodada, o `README.org` registra só o que a
+criou: ele começa um arquivo novo, que aponta para o da anterior. Na
+primeira rodada, a pasta se edita no lugar, e o `README.org` ganha uma
+seção por mudança dentro da rodada, na ordem dos commits, com o título
+"Mudança: <o que muda>", e não "Passo", que no `GLOSSARY.md` é a
+passagem de uma implementação a outra. O arquivo não é notação: a
+contagem de linhas da concisão (ADR 0017) e os `.diff` das comparações
+o deixam de fora. As pastas feitas antes de 2026-11-10 não o têm, e a
+mudança seguinte que parte de uma delas o escreve na pasta dele.
 
 O que ele registra, em toda pasta:
 

@@ -17,7 +17,7 @@ contrato de responsabilidades, o =contrato.md= ao lado dela.
   de tipo. Node 24.21.0, TypeScript 6.0.3, Solid 1.9.15, Playwright
   1.63.0.
 
-* Passo 1: o botão Exibir (E4, tcc-4n6j)
+* Mudança: o botão Exibir (E4, tcc-4n6j)
 
 ** Receita, escrita antes da primeira tecnologia
 
@@ -124,7 +124,7 @@ contrato de responsabilidades, o =contrato.md= ao lado dela.
      versão 1 do Solid, e a documentação não declara licença: o registro
      fica só com os links, sem trecho.
 
-* Passo 2: o Sair noutra aba (O4, tcc-4n6j)
+* Mudança: o Sair noutra aba (O4, tcc-4n6j)
 
 ** Receita, escrita antes da primeira tecnologia
 
@@ -179,22 +179,24 @@ contrato de responsabilidades, o =contrato.md= ao lado dela.
      tentativa, fecha o canal.
    - As declarações, no =solid-js= 1.9.15: o =onCleanup= em
      =solid-js/types/reactive/signal.d.ts:458= e o =onMount= recusado em
-     =:449=; as do canal, no =../web-component/README.org=, passo 2.
+     =:449=; as do canal, no =../web-component/README.org=, mudança do
+     Sair noutra aba.
 
 ** Fontes
 
    - docs.solidjs.com, =onCleanup=,
      https://docs.solidjs.com/reference/lifecycle/on-cleanup, lida em
      2026-11-10, nível 1, com o rótulo "Latest", sem a versão no texto
-     lido e sem licença declarada (passo 1). Valida a limpeza que roda
-     quando o componente sai, no exemplo que tira um ouvinte do
+     lido e sem licença declarada (mudança do Exibir). Valida a limpeza
+     que roda quando o componente sai, no exemplo que tira um ouvinte do
      =document=.
    - docs.solidjs.com, =onMount=,
      https://docs.solidjs.com/reference/lifecycle/on-mount, lida em
      2026-11-10, idem. Diz que ele roda depois da primeira renderização;
      fundamenta a rota não tomada.
    - MDN, /Broadcast Channel API/ e /BroadcastChannel: message event/,
-     lidas em 2026-11-10 (=../web-component/README.org=, passo 2).
+     lidas em 2026-11-10 (=../web-component/README.org=, mudança do
+     Sair noutra aba).
 
 ** O que o teste pegou
 

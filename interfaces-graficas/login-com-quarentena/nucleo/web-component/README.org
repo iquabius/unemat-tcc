@@ -16,7 +16,7 @@ contrato de responsabilidades, o =contrato.md= ao lado dela.
   que o =npm run conformidade= roda antes dos cenários, mostrava os erros
   de tipo. Node 24.21.0, TypeScript 6.0.3, Playwright 1.63.0.
 
-* Passo 1: o botão Exibir (E4, tcc-4n6j)
+* Mudança: o botão Exibir (E4, tcc-4n6j)
 
 ** Receita, escrita antes da primeira tecnologia
 
@@ -134,7 +134,7 @@ contrato de responsabilidades, o =contrato.md= ao lado dela.
    - O texto do botão fica "Exibir" também com a senha visível, como
      pede a especificação, e o estado vai só no =aria-checked=.
 
-* Passo 2: o Sair noutra aba (O4, tcc-4n6j)
+* Mudança: o Sair noutra aba (O4, tcc-4n6j)
 
 ** Receita, escrita antes da primeira tecnologia
 
