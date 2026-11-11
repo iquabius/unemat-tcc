@@ -121,11 +121,15 @@ domínio e o =estilo.css=, está em =../web-component/README.org=.
   - Rota recusada: o =createSelector=, que a documentação do Solid dá
     justamente para marcar o item selecionado numa lista e que só
     atualiza as linhas que entram ou saem da seleção (=solid-js= 1.9.15,
-    =types/reactive/signal.d.ts:383=). Ele é uma API que
-    o React não tem, e o item do Solid em =interfaces-graficas/AGENTS.md=
-    lê o passo do React ao Solid como a mudança da propagação, com o
-    derivado numa função ou num =createMemo=; o autor decide se ele
-    entra (abaixo).
+    =types/reactive/signal.d.ts:383=). O autor decidiu em 2026-11-11
+    manter a comparação de cada linha com o =selecionado()=: pelo ADR
+    0048, a forma comum é a que a documentação de uma das tecnologias
+    descreve, se a outra a escreve sem API a mais, e o =createSelector=
+    é uma API que o React não tem; com tão poucas linhas (os quatro
+    jogos do =dominio.ts=), o ganho dele não aparece. A ressalva: o
+    passo do React ao Solid é o da propagação granular, e a
+    documentação do Solid recomenda o =createSelector= para este caso;
+    sem ele, o Solid fica menos granular que a forma idiomática dele.
 
 * Fontes
 
@@ -206,8 +210,7 @@ domínio e o =estilo.css=, está em =../web-component/README.org=.
 
 * Para o autor confirmar
 
-  - Se o =createSelector= entra no Solid, no lugar da comparação de cada
-    linha com o =selecionado()=.
+  Nada.
 
 * Ambiente da mudança
 
