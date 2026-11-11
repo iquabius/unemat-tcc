@@ -57,11 +57,11 @@ function PainelDePlacares() {
 
   // O botão com o foco que fica desabilitado passa o foco ao outro, para
   // quem usa o teclado não o perder na página.
-  function andar(
-    passo: -1 | 1,
-    botao: HTMLButtonElement | null,
-    outro: HTMLButtonElement | null,
-  ) {
+  function andar(passo: -1 | 1) {
+    const [botao, outro] =
+      passo < 0
+        ? [anterior.current, proximo.current]
+        : [proximo.current, anterior.current];
     const codigo = vizinho(selecionado, passo);
     if (codigo === undefined) return;
     const tinhaFoco = document.activeElement === botao;
@@ -122,7 +122,7 @@ function PainelDePlacares() {
           className="anterior"
           ref={anterior}
           disabled={vizinho(selecionado, -1) === undefined}
-          onClick={() => andar(-1, anterior.current, proximo.current)}
+          onClick={() => andar(-1)}
         >
           <span aria-hidden="true">↑</span> Anterior
         </button>
@@ -131,7 +131,7 @@ function PainelDePlacares() {
           className="proximo"
           ref={proximo}
           disabled={vizinho(selecionado, 1) === undefined}
-          onClick={() => andar(1, proximo.current, anterior.current)}
+          onClick={() => andar(1)}
         >
           <span aria-hidden="true">↓</span> Próximo
         </button>
