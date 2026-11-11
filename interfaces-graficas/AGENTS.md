@@ -157,7 +157,9 @@ para a especificação ser revisada antes do código:
    que cria `interfaces-graficas/openspec/specs/<interface>/spec.md`;
    troque o título que o `archive` escreve (`# <interface> Specification`)
    pelo nome da interface.
-4. Um commit por tecnologia, com cenas e capturas (seção acima).
+4. Um commit por tecnologia, com cenas e capturas (seção acima) e o
+   `README.org` da pasta (seção "Receita, fontes e registro de cada
+   passo").
 
 ### Mudança numa especificação
 
@@ -202,8 +204,10 @@ pasta de versão se cria antes dela.
 - **Os `.diff`.** `<interface>/comparacoes/<origem>..<destino>.diff`
   (`react..react+lembrar.diff`), gravados por um script a partir da
   lista das arestas do grafo, só com os arquivos versionados (sem
-  `dist/` nem `node_modules/`), e conferidos por um `--conferir`, como
-  as capturas; cada um entra no commit da pasta de destino.
+  `dist/` nem `node_modules/`) e sem o `README.org` da pasta (seção
+  "Receita, fontes e registro de cada passo"), e conferidos por um
+  `--conferir`, como as capturas; cada um entra no commit da pasta de
+  destino.
 
 A mudança dentro de uma rodada (correção, redação, as regras e os
 controles novos da primeira rodada, como o envio que ignora o reenvio)
@@ -263,10 +267,122 @@ Passos do *delta spec*:
    pasta tem a mudança ainda, e todas continuam passando.
 4. Um commit por tecnologia, na mesma ordem em todas (ADR 0029), que
    copia a pasta da versão anterior para a da nova, faz a mudança nela
-   e grava o `.diff` da aresta, com o teste de conformidade passando e
+   pela receita, escreve o `README.org` da pasta (seção seguinte) e
+   grava o `.diff` da aresta, com o teste de conformidade passando e
    as capturas conferidas; a pasta anterior fica como estava.
 
 A mudança não se porta para o código de `autorais/`, que é registro.
+
+## Receita, fontes e registro de cada passo
+
+O código das interfaces é escrito por agentes de IA, e o caminho de um
+agente não é o de um programador humano. Por isso, todo agente que
+implementa uma interface ou faz nela uma mudança, uma refatoração ou um
+passo da terceira rodada fixa antes o que vai fazer, busca a forma
+numa ordem fixa de fontes e registra o caminho ao lado do código, para
+a análise da fase 2 ter os detalhes de cada passo (decisões do autor de
+2026-11-10, tcc-q6zr).
+
+### O que se mede e o que é achado
+
+A viscosidade se mede na mesma mudança, feita de fato dos dois lados de
+cada comparação (ADR 0050): a de repetição, na saída do `git diff
+--no-index`, e a de efeito dominó, no registro das edições na ordem em
+que se fizeram, com a condição que cada uma deixou falsa e o que a
+acusou. O resto do caminho do agente (o que ele leu, as rotas que
+abandonou, as tentativas) é achado, e não medida: vai ao `README.org`
+da pasta e pode entrar na análise como observação, mas não decide o
+rótulo de uma DC.
+
+### A receita, antes da mudança
+
+Antes de editar, o agente escreve a receita da mudança: o objetivo, os
+cenários do teste de conformidade que a conferem, pelo nome do `it`, e
+a ordem dos passos. A receita é a mesma em todas as tecnologias que
+fazem a mudança: escrita antes da primeira e copiada igual no
+`README.org` de cada pasta da mudança. É como Green e Petre (1996, p. 162) separaram o tempo de
+resolver a mudança do de editá-la: um autor construiu a modificação
+antes, e o usuário experiente cronometrado recebeu o programa original
+e o resultado pronto. O desvio da receita vai ao `README.org`, com o
+motivo, e a receita escrita antes não se reescreve.
+
+### A ordem das fontes da forma idiomática
+
+A forma de cada implementação e de cada mudança se busca nesta ordem, a
+mesma da tcc-gnw9:
+
+1. a documentação oficial da versão fixada no `package.json`
+   (react.dev, docs.solidjs.com, lit.dev, o MDN para o Web Component,
+   effect.website, rxjs.dev);
+2. os exemplos oficiais e os repositórios dos mantenedores, e as
+   implementações públicas das tarefas adaptadas: o 7GUIs
+   (eugenkiss.github.io/7guis), o TodoMVC e o Component Party
+   (component-party.dev);
+3. o texto de alguém do time da tecnologia;
+4. na falta das três, um autor reconhecido pela comunidade da
+   tecnologia, com o motivo dito; a posição no Google não é critério,
+   porque mede a popularidade, e não a correção.
+
+A skill do projeto `forma-idiomatica` aplica essa ordem, com a busca e
+a lente de especialista. Cada fonte usada vai ao `README.org` da pasta, com o link, a
+data, a licença e o que ela valida. A fonte não passa por cima do
+contrato de responsabilidades, que continua valendo depois da mudança
+(ADRs 0048 e 0050): onde a forma da fonte o quebraria, vale o contrato,
+e o `README.org` diz a forma recusada.
+
+### O registro por pasta: `README.org`
+
+Cada pasta de implementação ou de versão
+(`login-com-quarentena/nucleo/react/`, `nucleo/react+lembrar/`,
+`nucleo/web-component-effect/`) tem um `README.org` ao lado do código,
+no git, que entra no commit da pasta. O nome segue a convenção dos
+arquivos de nome padronizado (`README.org`, `AGENTS.md`), e as
+minúsculas ficam para os nomes que o projeto inventa. A nota da tarefa
+do `bd` só aponta para ele. É outro arquivo que o `README.org` da
+interface, que fica com a apresentação (seção "Especificação:
+OpenSpec").
+
+O `README.org` registra só o passo que criou a pasta: a pasta copiada
+da versão anterior começa um arquivo novo, que aponta para o da
+anterior. Ele não é notação: a contagem de linhas da concisão (ADR
+0017) e os `.diff` das comparações o deixam de fora. As pastas feitas
+antes de 2026-11-10 não o têm, e o passo seguinte que parte de uma
+delas o escreve na pasta dele.
+
+O que ele registra, em toda pasta:
+
+- a receita e o desvio dela, com o motivo (acima);
+- os passos que o agente fez, na ordem, com as rotas exploradas e
+  abandonadas e o motivo;
+- as decisões e as APIs, a escolhida e a recusada, com o
+  `arquivo:linha` da biblioteca e a versão;
+- as fontes da forma, com o link, a data, a licença e o que validam
+  (acima);
+- o que o teste pegou, e os defeitos introduzidos de propósito (seção
+  "Teste de conformidade na web", último item) com o resultado;
+- o que ficou para o autor confirmar.
+
+Na mudança da segunda e da terceira rodada, para a viscosidade e as DCs
+da modificação, também:
+
+- cada edição, na ordem, com o arquivo e se ela faz a mudança ou só
+  restaura a consistência que outra quebrou, a de efeito dominó
+  (Blackwell e Green 2003, p. 115), e, nesta, a condição que ficou
+  falsa e o que a acusou, o `tsc` ou o cenário (ADR 0050);
+- as repetições da mesma edição;
+- o que o agente leu ou buscou antes de editar (dependências ocultas e
+  visibilidade);
+- os erros que o `tsc` ou o teste pegaram no meio (propensão a erros);
+- a ordem que a mudança forçou, e se o teste rodava com o código
+  incompleto (compromisso prematuro e avaliação progressiva).
+
+O que vale para mais de uma pasta vai a
+`docs/achados-das-implementacoes.md`, com a data e o commit, e o
+`README.org` de cada pasta aponta para a entrada; o resto fica no
+`README.org` da pasta. O caso que motivou a regra: os detalhes da
+ponte do Web Component ao Effect (tcc-rlxs) ficaram só na nota da
+tarefa e num protótipo fora do git, e a pasta `web-component-effect/`
+vai precisar deles.
 
 ## Interface ou implementação nova
 
