@@ -19,15 +19,15 @@ o que chega a toda mensagem é curto:
   fala de "página", "delineamento", "rodada" ou do tamanho do texto, do
   TCC, do PDF, de um capítulo ou da análise, em qualquer caixa, com acento
   ou sem, e no plural, sai o bloco "Resumo" da nota (as páginas do PDF sem
-  o anexo, da análise, do anexo de código e do PDF com o anexo e o que
-  fica fora da conta, com a data da conta), um item por linha, como está
-  na nota; quando ela fala do delineamento, do entorno do núcleo ou das
-  rodadas da avaliação, ou diz "detalhes" sem "de", "do" ou "da" de
-  outra coisa logo depois ("mostre os detalhes", "os detalhes da conta"),
-  sai também o "Resumo, detalhes" da nota (o que qualifica a análise e o
-  anexo, o delineamento e as decisões em aberto), mesmo sem as outras
-  menções;
-  depois o "Resumo curto" da nota, de dois itens, para a sessão com a
+  o anexo, da análise, do anexo de código e do PDF com o anexo e, quando
+  houver, o que fica fora da conta, com a data da conta), um item por
+  linha, como está na nota; quando ela fala do delineamento, do entorno
+  do núcleo ou das rodadas da avaliação, ou diz "detalhes" sem "de",
+  "do" ou "da" de outra coisa logo depois ("mostre os detalhes", "os
+  detalhes da conta"), sai também o "Resumo, detalhes" da nota (o que
+  qualifica a análise e o anexo, o delineamento e as decisões em
+  aberto), mesmo sem as outras menções;
+  depois o "Resumo curto" da nota, de um ou dois itens, para a sessão com a
   skill i-have-adhd ligada; e quando mostrá-los. Um item começa com "- ";
   a linha que não começa assim continua o item anterior, que a nota
   quebrou em 72 colunas, e volta a uma linha só, para o agente o copiar

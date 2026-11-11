@@ -355,20 +355,24 @@ class Lembrete(unittest.TestCase):
         # lugar, este teste acusa. Os quatro números e as alternativas
         # são os valores com "≈" nos quatro primeiros itens do Resumo,
         # na ordem, e são os números do primeiro item do curto, na mesma
-        # ordem; o que fica fora da conta são os números soltos, com
-        # sinal, do item "Fora da conta", que são os do segundo item do
-        # curto e estão nos itens "Em aberto" dos detalhes.
+        # ordem. A linha "Fora da conta" só existe quando alguma decisão
+        # pendente soma páginas (a nota, seção "A forma do Resumo"): sem
+        # ela, o curto tem um item só; com ela, os números soltos, com
+        # sinal, dela são os do segundo item do curto e estão nos itens
+        # "Em aberto" dos detalhes.
         texto = (SCRIPT.resolve().parent.parent / ldc.NOTA).read_text(
             encoding="utf-8")
         _, completo = ldc.resumo(texto)
         curto = ldc.resumo_curto(texto)
-        self.assertEqual(len(curto), 2)
         paginas = re.findall(r"≈ (\d+)", " ".join(completo[:4]))
         self.assertGreaterEqual(len(paginas), 4)
         self.assertEqual(paginas, re.findall(r"\d+", curto[0]))
         solto = re.compile(r"(?<![\w.])[+−]?\d+(?![\d.])")
         fora = [i for i in completo if i.startswith("- Fora da conta")]
-        self.assertTrue(fora)
+        if not fora:
+            self.assertEqual(len(curto), 1)
+            return
+        self.assertEqual(len(curto), 2)
         diferencas = solto.findall(" ".join(fora))
         self.assertTrue(diferencas)
         self.assertEqual(diferencas, solto.findall(curto[1]))
