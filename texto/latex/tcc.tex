@@ -117,13 +117,6 @@
 \newcommand{\imagemgrade}[1]{\ifcsname iconegrade@\detokenize{#1}\endcsname
   \includegraphics[height=\alturaicone, width=\larguraicone, keepaspectratio]%
     {img/grade/\csname iconegrade@\detokenize{#1}\endcsname}\fi}
-% Uma linha da caixa: uma vaga de 9,6 pt para o logo, no meio da faixa de
-% 15,6 pt, e o texto 3 pt depois dela, o mesmo que separa a vaga da borda da
-% faixa. A área de texto começa 2,3 pt depois da borda visível da caixa. O
-% logo se centra na altura do H pela própria altura, que é menor no logo largo.
-\newcommand{\linhagrade}[1]{\makebox[\linewidth][l]{\strut\hspace*{0.7pt}%
-  \makebox[9.6pt][c]{\raisebox{\dimexpr.5\fontcharht\font`H-.5\height\relax}{%
-    \imagemgrade{#1}}}\hspace*{6pt}#1\hfill}}
 
 % O nome de uma tecnologia na grade, em 8 pt e negrito, numa linha de altura
 % fixa; com o modo, \nagradecom põe o que a implementação acrescenta ("com
@@ -136,17 +129,25 @@
 % abaixo dos logos, são iguais: a sobra dos 25 pt da faixa (o \parbox de
 % 20,4 pt e o inner sep de 2,3 pt de cada lado) dividida por três, de 3,1 pt
 % com os logos de 7,8 pt a 3,65 pt com os do Web Component e do Effect, mais
-% baixos (decisão do autor em 2026-11-10).
-\newcommand{\nagrade}[1]{\parbox[c][15pt][c]{\linewidth}{%
-  \scriptsize\bfseries\linhagrade{#1}}}
+% baixos (decisão do autor em 2026-11-10). A caixa de uma linha tem 14,8 pt
+% de faixa, o logo de 7,8 pt com 3,5 pt acima e abaixo, o mesmo que o separa
+% das bordas da faixa ao lado (decisão do autor em 2026-11-10).
 \newsavebox{\logoum}
 \newsavebox{\logodois}
 \newlength{\vaologo}
-% Uma linha do logo: o logo na linha de base, e o texto, sem altura, subido
-% até o meio do H cair no meio do logo; a linha tem a altura do logo.
+% Uma linha do logo: uma vaga de 9,6 pt para ele, no meio da faixa de
+% 15,6 pt, e o texto 3 pt depois dela, o mesmo que separa a vaga da borda da
+% faixa; a área de texto começa 2,3 pt depois da borda visível da caixa. O
+% logo fica na linha de base, e o texto, sem altura, sobe até o meio do H
+% cair no meio do logo; a linha tem a altura do logo.
 \newcommand{\linhalogo}[2]{\hbox to \linewidth{\hspace*{0.7pt}%
   \hbox to 9.6pt{\hss\usebox{#1}\hss}\hspace*{6pt}%
   \raisebox{\dimexpr.5\ht#1-.5\fontcharht\font`H\relax}[0pt][0pt]{#2}\hss}}
+\newcommand{\nagrade}[1]{\sbox{\logoum}{\imagemgrade{#1}}%
+  \setlength{\vaologo}{\dimexpr(14.8pt-\ht\logoum)/2\relax}%
+  \parbox[c][10.2pt][t]{\linewidth}{\offinterlineskip\scriptsize
+    \vspace*{\dimexpr\vaologo-2.3pt\relax}%
+    \linhalogo{\logoum}{\bfseries #1}\vss}}
 % O argumento opcional continua o nome na primeira linha, sem negrito, para
 % o modo longo não ocupar a segunda linha inteira:
 % \nagradecom[com derivados]{React}{no RxJS} (decisão do autor em 2026-11-10).
