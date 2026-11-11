@@ -28,9 +28,10 @@ documento, a de dentro da matemática, a que aloca um comprimento, que só
 compila uma vez, a do argumento do \\textbf e a cujo \\newlength saiu
 dela. O GlossarioMudado é um verbete do glossário com outra descrição e
 outro que saiu junto do uso dele, que o bin/glossario-no-latexdiff.py
-marca no lugar do \\loadglsentries, e a marca chama o \\dif@pagina do
-bin/anotar-latexdiff.py. O CorDaPalavraPintada, sem o latexdiff, confere
-a cor da palavra pintada no nó de texto branco e no de texto preto.
+marca no lugar do \\loadglsentries, e a marca chama o \\dif@abre e o
+\\dif@fecha do bin/anotar-latexdiff.py. O CorDaPalavraPintada, sem o
+latexdiff, confere a cor da palavra pintada no nó de texto branco e no
+de texto preto.
 
     python3 -m unittest discover -s bin -p 'test_*.py'
 """
@@ -427,11 +428,12 @@ def verbete(rotulo, descricao):
             f"  description={{{descricao}}}}}\n")
 
 
-# O \dif@pagina faz as vezes do que o bin/anotar-latexdiff.py define.
+# O \dif@abre e o \dif@fecha fazem as vezes do que o bin/anotar-latexdiff.py
+# define.
 GLOSSARIES = ("\\usepackage{glossaries}\n\\makenoidxglossaries\n"
               "\\loadglsentries{glossario}  % os termos\n"
-              "\\makeatletter\\newcommand\\dif@pagina{\\typeout{DIF-PAGINA}}"
-              "\\makeatother\n")
+              "\\makeatletter\\newcommand\\dif@abre{\\typeout{DIF-ABRE}}"
+              "\\newcommand\\dif@fecha{\\typeout{DIF-FECHA}}\\makeatother\n")
 
 
 class GlossarioMudado(Latexdiff):
@@ -453,8 +455,10 @@ class GlossarioMudado(Latexdiff):
 
     def test_compila_e_marca_a_pagina(self):
         # Uma chamada por descrição marcada que sai no glossário: a do
-        # núcleo, com a velha e a nova; o entorno, sem uso, não sai.
-        self.assertEqual(self.compila(vezes=2).count("DIF-PAGINA"), 2)
+        # núcleo, com a velha e a nova; o entorno, sem uso, não sai. Cada
+        # uma abre e fecha, para a página da continuação também entrar.
+        log = self.compila(vezes=2)
+        self.assertEqual((log.count("DIF-ABRE"), log.count("DIF-FECHA")), (2, 2))
 
     def test_descricao_velha_e_nova_no_lugar_do_loadglsentries(self):
         texto = sem_comentarios(self.tex)

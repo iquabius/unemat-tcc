@@ -21,8 +21,9 @@ achar o rótulo; ele só aparece no glossário se o texto novo ainda o usar.
 Só a description se marca: no name, a cor iria para o título do verbete,
 no text e no plural, para cada uso no texto, e no sort, para a ordem.
 Descrições que diferem só nos espaços contam como iguais. A marca chama o
-\\dif@pagina do bin/anotar-latexdiff.py, quando ele existe, para a página
-do glossário entrar no PDF só com as páginas alteradas.
+\\dif@abre e o \\dif@fecha do bin/anotar-latexdiff.py, quando eles
+existem, para a página do glossário, e a seguinte quando a descrição
+continua nela, entrarem no PDF só com as páginas alteradas.
 
 Os verbetes e as chaves se procuram numa cópia do glossário com os
 comentários trocados por espaços, da mesma largura, e o texto se corta do
@@ -53,12 +54,12 @@ COMENTARIO_LIDO = re.compile(r"(?<!\\)((?:\\\\)*)%[^\n]*(?:\n[ \t]*)?")
 # Robustos, para o glossaries guardar a chamada e não a expansão dela.
 MACROS = (
     "%DIF GLOSSARIO (bin/glossario-no-latexdiff.py)\n"
-    "\\DeclareRobustCommand{\\DIFglspagina}{\\ifcsname dif@pagina\\endcsname"
-    "\\csname dif@pagina\\endcsname\\fi}\n"
-    "\\DeclareRobustCommand{\\DIFglsdel}[1]{\\DIFglspagina"
-    "{\\color{red}#1}}\n"
-    "\\DeclareRobustCommand{\\DIFglsadd}[1]{\\DIFglspagina"
-    "{\\color{blue}#1}}\n"
+    "\\DeclareRobustCommand{\\DIFglsmarca}[1]{\\ifcsname dif@#1\\endcsname"
+    "\\csname dif@#1\\endcsname\\fi}\n"
+    "\\DeclareRobustCommand{\\DIFglsdel}[1]{\\DIFglsmarca{abre}"
+    "{\\color{red}#1}\\DIFglsmarca{fecha}}\n"
+    "\\DeclareRobustCommand{\\DIFglsadd}[1]{\\DIFglsmarca{abre}"
+    "{\\color{blue}#1}\\DIFglsmarca{fecha}}\n"
 )
 FIM = "%DIF FIM DO GLOSSARIO\n"
 
