@@ -187,7 +187,12 @@ domínio e o =estilo.css=, está em =../web-component/README.org=.
   pede. A =chegada=, outro =@state()= que o mesmo lote altera, agenda o
   =render()=, e a tela sai certa. Sem a =chegada= junto, seis cenários
   dos lotes e do "Atualizado há" falham, mas pela =chegada=, e não pela
-  cópia.
+  cópia. O autor decidiu em 2026-11-11 deixá-lo como limite do teste,
+  sem cenário: o servidor manda um lote por segundo, a =chegada= muda a
+  cada lote e agenda o =render()=, e o teste confere a página, e não o
+  estado do componente, e a página sai certa. Quem garante a cópia é a
+  revisão, pelo item do Lit em =interfaces-graficas/AGENTS.md=, que
+  troca por uma cópia o que o Web Component altera no lugar.
 
   A primeira versão deste defeito do =dl= (a condição trocada por
   =false=) não compilou: o =tsc= do build recusou o =codigo= do jogo
@@ -197,8 +202,7 @@ domínio e o =estilo.css=, está em =../web-component/README.org=.
 
 * Para o autor confirmar
 
-  - Se o defeito dos lotes alterados no lugar, que o teste não vê no
-    Placar, pede um cenário, ou se fica como limite do teste.
+  Nada.
 
 * Ambiente da mudança
 
