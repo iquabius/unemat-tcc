@@ -27,8 +27,9 @@ O botão "Exibir", ao lado do campo "Senha", com `aria-label` "Exibir
 senha" e `role="switch"`, deve alternar o campo entre o texto oculto e o
 visível e dizer em `aria-checked` se a senha está visível
 (`@govbr-ds/core` 3.7.0, *input-buttons*). A senha começa oculta, e o
-"Entrar" a oculta de novo, para ela não ficar à vista durante a sessão
-(GOV.UK Design System, *Password input*).
+"Entrar" a oculta de novo, para o navegador não a guardar como valor já
+digitado e não a oferecer no preenchimento automático de campos que não
+são de senha (GOV.UK Design System, *Password input*).
 
 #### Scenario: 15 senha começa oculta
 
