@@ -685,7 +685,10 @@ liga:
   conformidade e em `conformidade/` (a mesma seção).
 
 De `interfaces-graficas/`, `npm run lint` falha em qualquer erro ou
-aviso. Rode-o antes de cada commit de código, com o `formatar`.
+aviso. Rode-o antes de cada commit de código, com o `formatar`. O
+`bin/testes-da-revisao.py` o roda sempre que roda a formatação, no
+ramo que muda o código de `interfaces-graficas/` fora de `autorais/`,
+porque a configuração e as dependências também mudam o resultado dele.
 
 ## Ambiente
 

@@ -55,7 +55,7 @@ class Escolha(unittest.TestCase):
             rotulos("interfaces-graficas/formulario/nucleo/react/src/App.tsx",
                     "interfaces-graficas/dados-ao-vivo/dominio.ts",
                     "interfaces-graficas/dados-ao-vivo/entorno/solid/src/main.tsx"),
-            ["especificação", "formatação",
+            ["especificação", "formatação", "lint",
              "teste de conformidade de dados-ao-vivo, formulario",
              "capturas de dados-ao-vivo, formulario"])
 
@@ -70,7 +70,7 @@ class Escolha(unittest.TestCase):
             with self.subTest(arquivo=arquivo):
                 self.assertEqual(
                     rotulos(arquivo, "interfaces-graficas/formulario/cenas.mts"),
-                    ["especificação", "formatação",
+                    ["especificação", "formatação", "lint",
                      "teste de conformidade de todas as interfaces",
                      "capturas de todas as interfaces"])
 
@@ -80,7 +80,7 @@ class Escolha(unittest.TestCase):
 
     def test_lista_de_codigo_e_versoes_rodam_tudo(self):
         tudo = [f"unittest {SKILL}/tests", "unittest bin", "unittest docs/buscas",
-                "especificação", "formatação",
+                "especificação", "formatação", "lint",
                 "teste de conformidade de todas as interfaces",
                 "capturas de todas as interfaces"]
         self.assertEqual(rotulos(".config/revisao"), tudo)
@@ -93,6 +93,8 @@ class Escolha(unittest.TestCase):
         self.assertEqual(plano["capturas de formulario"],
                          ("interfaces-graficas",
                           ["npm", "run", "-s", "capturas", "--", "--conferir", "formulario"]))
+        self.assertEqual(plano["lint"],
+                         ("interfaces-graficas", ["npm", "run", "-s", "lint"]))
         self.assertEqual(plano["teste de conformidade de formulario"],
                          ("interfaces-graficas",
                           ["npm", "run", "-s", "conformidade", "--", "formulario"]))
