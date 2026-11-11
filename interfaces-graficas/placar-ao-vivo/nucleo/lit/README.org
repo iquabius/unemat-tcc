@@ -5,7 +5,9 @@ detalhe e a barra "Anterior"/"Próximo", na primeira rodada (tcc-n2nx),
 pela regra de =interfaces-graficas/AGENTS.md=, seção "Receita, fontes e
 registro de cada passo". O código anterior da pasta é de antes da regra
 e não tem registro. O passo do Web Component, que veio antes e mudou o
-domínio e o =estilo.css=, está em =../web-component/README.org=.
+domínio e o =estilo.css=, está em =../web-component/README.org=. O
+último item de "Passos feitos" registra um passo posterior, de
+2026-11-11: o =andar(passo)=.
 
 * Receita
 
@@ -92,6 +94,23 @@ domínio e o =estilo.css=, está em =../web-component/README.org=.
      =andar()=, a mesma do Web Component, que lê o foco antes de
      selecionar e chama o =focus()= do outro botão.
   6. Conformidade: 38 de 38, na primeira execução depois do código.
+  7. Em 2026-11-11, depois da revisão do ramo da seleção do jogo, o
+     =andar(passo, botao, outro)= passou a =andar(passo)=: a chamada com
+     os botões na ordem trocada compilava, porque os dois são
+     =HTMLButtonElement=, e o =andar()= procuraria o foco no botão que
+     não foi clicado: quando o clicado fica desabilitado, o foco não
+     passa ao outro. A receita, igual nas quatro pastas e escrita antes
+     da primeira: o =andar()= escolhe os dois botões pelo passo, e cada
+     chamada passa só o passo; os cenários "5 o próximo que fica
+     desabilitado passa o foco ao anterior" e "5 o anterior que fica
+     desabilitado passa o foco ao próximo" a conferem; os passos são a
+     assinatura com a escolha dos botões, as duas chamadas, e a
+     conformidade e as capturas, que não mudam. Aqui, os dois botões são
+     os do =@query=, e as chamadas, os dois =@click= do /template/.
+     Nenhuma fonte da forma idiomática se buscou: a mudança só leva a
+     escolha dos botões para dentro do =andar()=, sem API nova da
+     tecnologia. Conformidade: 38 de 38, e as capturas ficaram iguais às
+     versionadas.
 
 * Decisões e APIs
 
@@ -187,7 +206,12 @@ domínio e o =estilo.css=, está em =../web-component/README.org=.
   pede. A =chegada=, outro =@state()= que o mesmo lote altera, agenda o
   =render()=, e a tela sai certa. Sem a =chegada= junto, seis cenários
   dos lotes e do "Atualizado há" falham, mas pela =chegada=, e não pela
-  cópia.
+  cópia. O autor decidiu em 2026-11-11 deixá-lo como limite do teste,
+  sem cenário: o servidor manda um lote por segundo, a =chegada= muda a
+  cada lote e agenda o =render()=, e o teste confere a página, e não o
+  estado do componente, e a página sai certa. Quem garante a cópia é a
+  revisão, pelo item do Lit em =interfaces-graficas/AGENTS.md=, que
+  troca por uma cópia o que o Web Component altera no lugar.
 
   A primeira versão deste defeito do =dl= (a condição trocada por
   =false=) não compilou: o =tsc= do build recusou o =codigo= do jogo
@@ -195,10 +219,14 @@ domínio e o =estilo.css=, está em =../web-component/README.org=.
   pulados. O defeito que entrou acima usa uma condição que o =tsc=
   aceita.
 
+  Depois do =andar(passo)= (passo 7 acima), os botões trocados, com o
+  =passo < 0= da escolha trocado por =passo > 0=: só os dois cenários
+  do foco, "5 o próximo que fica desabilitado passa o foco ao anterior"
+  e "5 o anterior que fica desabilitado passa o foco ao próximo".
+
 * Para o autor confirmar
 
-  - Se o defeito dos lotes alterados no lugar, que o teste não vê no
-    Placar, pede um cenário, ou se fica como limite do teste.
+  Nada.
 
 * Ambiente da mudança
 

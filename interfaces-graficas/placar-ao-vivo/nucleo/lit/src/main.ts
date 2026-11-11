@@ -91,11 +91,9 @@ class PainelDePlacares extends LitElement {
 
   // O botão com o foco que fica desabilitado passa o foco ao outro, para
   // quem usa o teclado não o perder na página.
-  private andar(
-    passo: -1 | 1,
-    botao: HTMLButtonElement,
-    outro: HTMLButtonElement,
-  ) {
+  private andar(passo: -1 | 1) {
+    const [botao, outro] =
+      passo < 0 ? [this.anterior, this.proximo] : [this.proximo, this.anterior];
     const codigo = vizinho(this.selecionado, passo);
     if (codigo === undefined) return;
     const tinhaFoco = document.activeElement === botao;
@@ -162,7 +160,7 @@ class PainelDePlacares extends LitElement {
             type="button"
             class="anterior"
             ?disabled=${vizinho(this.selecionado, -1) === undefined}
-            @click=${() => this.andar(-1, this.anterior, this.proximo)}
+            @click=${() => this.andar(-1)}
           >
             <span aria-hidden="true">↑</span> Anterior
           </button>
@@ -170,7 +168,7 @@ class PainelDePlacares extends LitElement {
             type="button"
             class="proximo"
             ?disabled=${vizinho(this.selecionado, 1) === undefined}
-            @click=${() => this.andar(1, this.proximo, this.anterior)}
+            @click=${() => this.andar(1)}
           >
             <span aria-hidden="true">↓</span> Próximo
           </button>

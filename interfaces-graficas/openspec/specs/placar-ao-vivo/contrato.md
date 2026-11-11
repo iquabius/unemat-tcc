@@ -36,6 +36,14 @@ selecionada, o painel de detalhe e o "disabled" do "Anterior" e do
 do domínio. A tabela e o painel de detalhe leem o mesmo código
 selecionado, sem cópia do jogo.
 
+- **Web Component**: cada tratador escreve na tela o derivado que o
+  evento dele muda, pelas mesmas funções do domínio, e não há uma
+  atualização que recalcule tudo. O lote escreve as células da tabela,
+  o alerta do palpite, a situação, o "Atualizado há" e o painel de
+  detalhe; o tique, o "Atualizado há" (seção Declarado); a seleção, a
+  marca da linha, o "disabled" do "Anterior" e do "Próximo" e o painel
+  de detalhe; a pausa, o texto do botão e a situação.
+
 ## Eventos
 
 O lote que chega deve passar o atual a anterior, guardar o novo e a hora
@@ -59,6 +67,10 @@ painel não está em pausa. O "Anterior" e o "Próximo" ficam sempre na
 página, numa barra logo depois da tabela. O painel de detalhe fica
 sempre na página, com o código do jogo selecionado ou a mensagem da
 falta dele, e os valores e os rótulos só com jogo selecionado.
+
+- **Web Component**: o `dl` do detalhe fica na página com `hidden`,
+  porque o esqueleto se monta uma vez.
+- **Lit**, **React** e **Solid**: o `dl` sai da página pela condição.
 
 ## Componentes
 

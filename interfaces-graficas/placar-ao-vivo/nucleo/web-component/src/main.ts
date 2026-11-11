@@ -133,12 +133,8 @@ class PainelDePlacares extends HTMLElement {
     }
 
     this.pausa.addEventListener("click", () => this.alternarPausa());
-    this.anterior.addEventListener("click", () =>
-      this.andar(-1, this.anterior, this.proximo),
-    );
-    this.proximo.addEventListener("click", () =>
-      this.andar(1, this.proximo, this.anterior),
-    );
+    this.anterior.addEventListener("click", () => this.andar(-1));
+    this.proximo.addEventListener("click", () => this.andar(1));
     this.situacao.textContent = MENSAGENS.aguardando;
     this.mostrarDetalhe();
     this.conectar();
@@ -204,11 +200,9 @@ class PainelDePlacares extends HTMLElement {
 
   // O botão com o foco que fica desabilitado passa o foco ao outro, para
   // quem usa o teclado não o perder na página.
-  private andar(
-    passo: -1 | 1,
-    botao: HTMLButtonElement,
-    outro: HTMLButtonElement,
-  ) {
+  private andar(passo: -1 | 1) {
+    const [botao, outro] =
+      passo < 0 ? [this.anterior, this.proximo] : [this.proximo, this.anterior];
     const codigo = vizinho(this.selecionado, passo);
     if (codigo === undefined) return;
     const tinhaFoco = document.activeElement === botao;
