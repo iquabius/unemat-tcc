@@ -4,7 +4,12 @@
 import { execFileSync } from "node:child_process";
 import { existsSync } from "node:fs";
 import { readFile, readdir } from "node:fs/promises";
-import { createServer, type Server } from "node:http";
+import {
+  createServer,
+  type IncomingMessage,
+  type Server,
+  type ServerResponse,
+} from "node:http";
 import path from "node:path";
 
 export const IMPLEMENTACOES = import.meta.dirname;
@@ -65,8 +70,14 @@ export async function implementacoes(
   return lista;
 }
 
-function servir(pasta: string): Promise<Server> {
-  const servidor = createServer(async (pedido, resposta) => {
+// Responde com o arquivo pedido do build, ou com o index.html. O erro,
+// inclusive o do endereço que o decodeURIComponent recusa, vira 404.
+async function responder(
+  pasta: string,
+  pedido: IncomingMessage,
+  resposta: ServerResponse,
+): Promise<void> {
+  try {
     const url = decodeURIComponent(
       new URL(pedido.url ?? "/", "http://x").pathname,
     );
@@ -78,16 +89,23 @@ function servir(pasta: string): Promise<Server> {
     ) {
       arquivo = path.join(pasta, "index.html");
     }
-    try {
-      const conteudo = await readFile(arquivo);
-      resposta.writeHead(200, {
-        "content-type":
-          TIPOS[path.extname(arquivo)] ?? "application/octet-stream",
-      });
-      resposta.end(conteudo);
-    } catch {
-      resposta.writeHead(404).end();
-    }
+    const conteudo = await readFile(arquivo);
+    resposta.writeHead(200, {
+      "content-type":
+        TIPOS[path.extname(arquivo)] ?? "application/octet-stream",
+    });
+    resposta.end(conteudo);
+  } catch {
+    resposta.writeHead(404).end();
+  }
+}
+
+function servir(pasta: string): Promise<Server> {
+  const servidor = createServer((pedido, resposta) => {
+    // O erro que escapa do 404, como o de escrever a resposta, fecha a
+    // conexão, em vez de uma rejeição que ninguém trata e que derrubaria o
+    // processo.
+    responder(pasta, pedido, resposta).catch(() => resposta.destroy());
   });
   return new Promise((resolve) =>
     servidor.listen(0, "127.0.0.1", () => resolve(servidor)),
