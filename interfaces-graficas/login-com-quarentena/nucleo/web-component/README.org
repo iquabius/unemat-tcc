@@ -133,3 +133,109 @@ contrato de responsabilidades, o =contrato.md= ao lado dela.
      Component (acima).
    - O texto do botão fica "Exibir" também com a senha visível, como
      pede a especificação, e o estado vai só no =aria-checked=.
+
+* Passo 2: o Sair noutra aba (O4, tcc-4n6j)
+
+** Receita, escrita antes da primeira tecnologia
+
+   A mesma nas quatro tecnologias, copiada igual no =README.org= de cada
+   pasta.
+
+   - Objetivo: o "Sair" avisa as outras abas da mesma origem pelo
+     =CanalDaSessao= do domínio; a aba em sessão que recebe o aviso a
+     encerra e mostra "Sessão encerrada noutra aba."; o canal abre com a
+     tela e fecha quando ela sai da página.
+   - Cenários que a conferem: os quatro "17" do requisito "Sair noutra
+     aba"; e, pela contagem do canal, "5 tentativa nova cancela a
+     anterior", "8 relógio da sessão encerrada não volta", "10 Sair",
+     "11 expira aos 10 s", "13 sair na sessão fecha o relógio e o canal"
+     e "14 sair na tentativa cancela a requisição".
+   - Passos, nesta ordem:
+     1. abrir o =CanalDaSessao= com a tela, onde o contrato o põe, e
+        fechá-lo na limpeza ao sair da tela;
+     2. o ouvinte de =message= do canal: com o =AVISO_DE_SAIDA= e a
+        situação "conectado", encerrar a sessão como no "Sair", com a
+        situação =encerradaNoutraAba=; em qualquer outra situação, nada;
+     3. o tratador do "Sair" manda o =AVISO_DE_SAIDA= pelo canal depois
+        de encerrar a sessão; a expiração e o "Entrar" não mandam;
+     4. =npm run formatar=, =npm run lint=, =npm run conformidade --
+        login-com-quarentena/<tecnologia>= e a conferência das capturas.
+
+** O que se fez
+
+   A receita se seguiu sem desvio, e nesta ordem. Cada edição faz a
+   mudança; nenhuma restaurou uma consistência que outra quebrou.
+
+   1. =src/main.ts=, o campo privado =canal=, com a coordenação; o
+      =new CanalDaSessao()= no fim do =connectedCallback= e o
+      =this.canal?.close()= no =disconnectedCallback=, ao lado do
+      =abort()= e do relógio.
+   2. =src/main.ts=, o =addEventListener("message", ...)= do canal, que
+      chama o método novo =encerrarPorOutraAba()=; ele volta sem fazer
+      nada se o "Sair" está escondido, a forma do Web Component de saber
+      que não há sessão, e senão para a sessão e escreve a mensagem.
+   3. =src/main.ts=, o tratador do "Sair" passa de
+      =() => this.encerrarSessao()= a uma função que encerra e manda o
+      aviso; o =encerrarSessao()= continua sendo o da expiração, sem
+      aviso.
+
+   Rota recusada: guardar se há sessão num campo booleano para o
+   ouvinte. O Web Component guarda a sessão nos nós já montados
+   (contrato), e o =hidden= do "Sair" já a diz.
+
+** Decisões e APIs
+
+   - =BroadcastChannel=, pela classe =CanalDaSessao= do domínio, que o
+     estende só para contar o canal aberto; =postMessage= para mandar e
+     =addEventListener("message", ...)= para receber, como os outros
+     ouvintes do Web Component, e não o =onmessage=. As declarações, no
+     TypeScript 6.0.3: a interface =BroadcastChannel= em
+     =typescript/lib/lib.dom.d.ts:5142=, com o =close()= em =:5158=, o
+     =postMessage= em =:5164= e o =addEventListener= em =:5165=.
+   - A aba que saiu não recebe o próprio aviso: o cenário "17 a aba que
+     saiu mostra Desconectado" o confere. As páginas do MDN lidas não
+     dizem isso; a regra está no HTML Standard, seção 9.5,
+     https://html.spec.whatwg.org/multipage/web-messaging.html#broadcasting-to-other-browsing-contexts,
+     lida em 2026-11-10, CC-BY-4.0, no passo 7 do =postMessage= ("Remove
+     source from destinations"). Outro objeto do mesmo nome na mesma
+     página recebe, e o passo 8 ordena os da mesma página "in creation
+     order, oldest first", a ordem de que a espera do teste depende.
+
+** Fontes
+
+   - MDN, /Broadcast Channel API/,
+     https://developer.mozilla.org/en-US/docs/Web/API/Broadcast_Channel_API,
+     lida em 2026-11-10, CC-BY-SA 2.5 ou posterior, nível 1. Valida o
+     =new BroadcastChannel(nome)=, o =postMessage= e o =close()= para
+     deixar o canal.
+   - MDN, /BroadcastChannel: message event/,
+     https://developer.mozilla.org/en-US/docs/Web/API/BroadcastChannel/message_event,
+     lida em 2026-11-10, idem. Valida o
+     =channel.addEventListener("message", ...)= do exemplo do receptor.
+   - MDN, /Using custom elements/,
+     https://developer.mozilla.org/en-US/docs/Web/API/Web_components/Using_custom_elements,
+     lida em 2026-11-10, idem. Diz que o =disconnectedCallback= roda
+     quando o elemento sai do documento e recomenda a montagem no
+     =connectedCallback=; não diz que a limpeza vai no
+     =disconnectedCallback=, e o exemplo dele não limpa nada. A limpeza
+     ali segue a forma que o Login já tinha.
+
+** O que o teste pegou
+
+   - Antes do código, os dez cenários da receita falharam no Web
+     Component, e os outros 22 passaram.
+   - Depois do código, 32 de 32.
+   - Defeitos de propósito, juntos numa execução: sem o
+     =this.canal?.close()= no =disconnectedCallback=, falharam o "13
+     sair na sessão fecha o relógio e o canal" e o "14 sair na tentativa
+     cancela a requisição"; sem a volta do =encerrarPorOutraAba()= com o
+     "Sair" escondido, falhou o "17 Sair noutra aba não muda a tentativa
+     desta" ("3 failed | 29 passed"). O "17 a tentativa conecta depois do
+     aviso" passou com o segundo defeito, porque a resposta da tentativa
+     escreve "Conectado." por cima da mensagem.
+   - Capturas: nenhuma mudou; nenhuma cena tem duas abas.
+
+** Para o autor confirmar
+
+   - A limpeza no =disconnectedCallback= não tem fonte de nível 1 a 3
+     no Web Component (acima).

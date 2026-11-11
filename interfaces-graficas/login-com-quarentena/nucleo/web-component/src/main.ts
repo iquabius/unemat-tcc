@@ -1,4 +1,6 @@
 import {
+  AVISO_DE_SAIDA,
+  CanalDaSessao,
   DURACAO_DA_SESSAO,
   MENSAGENS,
   autenticar,
@@ -44,8 +46,10 @@ class PainelDeLogin extends HTMLElement {
   private relogio!: HTMLParagraphElement;
   private sair!: HTMLButtonElement;
 
-  // Estado da coordenação: a tentativa em andamento e o relógio da sessão.
+  // Estado da coordenação: a tentativa em andamento, o relógio da sessão e
+  // o canal do aviso às outras abas.
   private controlador?: AbortController;
+  private canal?: CanalDaSessao;
   private pararRelogio?: () => void;
   private segundos = 0;
 
@@ -65,14 +69,23 @@ class PainelDeLogin extends HTMLElement {
       this.mostrarSenha(this.senha.type === "password"),
     );
     this.entrar.addEventListener("click", () => this.tentar());
-    this.sair.addEventListener("click", () => this.encerrarSessao());
+    this.sair.addEventListener("click", () => {
+      this.encerrarSessao();
+      this.canal!.postMessage(AVISO_DE_SAIDA);
+    });
     this.situacao.textContent = MENSAGENS.desconectado;
+
+    this.canal = new CanalDaSessao();
+    this.canal.addEventListener("message", (evento) => {
+      if (evento.data === AVISO_DE_SAIDA) this.encerrarPorOutraAba();
+    });
   }
 
-  // Sem isto, a tentativa e o relógio continuam fora da página.
+  // Sem isto, a tentativa, o relógio e o canal continuam fora da página.
   disconnectedCallback() {
     this.controlador?.abort();
     this.pararRelogio?.();
+    this.canal?.close();
   }
 
   private habilitarEntrar() {
@@ -125,6 +138,14 @@ class PainelDeLogin extends HTMLElement {
   private encerrarSessao() {
     this.pararSessao();
     this.situacao.textContent = MENSAGENS.desconectado;
+  }
+
+  // Só a sessão em andamento se encerra: sem ela, o Sair está escondido,
+  // e a tentativa e a falha ficam como estão.
+  private encerrarPorOutraAba() {
+    if (this.sair.hidden) return;
+    this.pararSessao();
+    this.situacao.textContent = MENSAGENS.encerradaNoutraAba;
   }
 }
 
