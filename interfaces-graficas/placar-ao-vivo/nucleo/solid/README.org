@@ -150,6 +150,13 @@ domínio e o =estilo.css=, está em =../web-component/README.org=. O
     passo do React ao Solid é o da propagação granular, e a
     documentação do Solid recomenda o =createSelector= para este caso;
     sem ele, o Solid fica menos granular que a forma idiomática dele.
+  - Rota recusada: o array =onClick={[andar, -1]}=, que a página "Event
+    handlers" do Solid mostra para passar o dado ao tratador sem a
+    closure a mais (seção Fontes). O autor decidiu em 2026-11-11 manter
+    o =onClick={() => andar(-1)}=, a mesma /arrow function/ do React:
+    o array é uma otimização, que a página não impõe, e mudaria no
+    passo do React ao Solid a escrita do evento, que não é a
+    propagação que o passo compara (ADR 0013).
 
 * Fontes
 
@@ -189,8 +196,9 @@ domínio e o =estilo.css=, está em =../web-component/README.org=. O
     lida em 2026-11-11: para passar um dado ao tratador, o array
     =onClick={[tratador, dado]}=, que evita a closure a mais; a /arrow
     function/ aparece em =#dynamic-handlers=, sem dado. Valida o
-    =andar(passo)= como tratador que recebe o passo. A escolha dos dois
-    botões pelo passo, dentro do =andar()=, ficou sem fonte.
+    =andar(passo)= como tratador que recebe o passo; o array é rota
+    recusada (acima). A escolha dos dois botões pelo passo, dentro do
+    =andar()=, ficou sem fonte.
   - As fontes do MDN do =../web-component/README.org= (o =tabindex=, o
     =KeyboardEvent.key=, o =aria-hidden= e o =focus()=) valem aqui para o
     mesmo HTML e os mesmos tratadores.
