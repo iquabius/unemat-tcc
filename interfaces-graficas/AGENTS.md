@@ -540,12 +540,36 @@ sem biblioteca de BDD:
   "Só as dependentes" da Planilha, se encadeia num `e` dentro do
   anterior;
 - `test(...)` fica para a verificação técnica avulsa, como uma função
-  pura do domínio, e não para um cenário.
+  pura do domínio, e não para um cenário. Ele se escreve fora do
+  `emCadaImplementacao`: dentro dele, a conferência da execução (abaixo)
+  o reprova como fora da especificação.
 
-O cenário não se foca nem se pula: o `it.only`, o `it.skip`, o
-`it("x", { only: true }, fn)` e o `it` sem função reprovam no `npm run
-lint` (seção "Formatação"), pelas regras `no-focused-tests` e
-`no-disabled-tests` do Vitest.
+O cenário não se foca nem se pula, e nada muda o que conta como
+aprovado. O `it.only`, o `it.skip`, o `it("x", { only: true }, fn)` e o
+`it` sem função reprovam já no `npm run lint` (seção "Formatação"),
+pelas regras `no-focused-tests` e `no-disabled-tests` do Vitest, mas o
+lint lê a sintaxe e deixa passar formas como o `it.todo`, o `skipIf` e
+as opções numa variável. A garantia vem da execução, que vê o que o
+Vitest de fato rodou, em qualquer forma escrita:
+
+- o `allowOnly: false` do `interfaces-graficas/vitest.config.mts` faz
+  falhar o cenário focado;
+- o `conformidade.mts` compara o que rodou com o `spec.md`: em cada
+  tecnologia escolhida, cada cenário (o requisito e o nome) tem de
+  rodar uma vez e terminar aprovado. Isso reprova o cenário pulado
+  (`skip`, `todo`, `skipIf`, `runIf`, o `ctx.skip()`), o que não
+  chegou a rodar e o que nunca se registrou, como o `it` num `if`; o
+  que roda duas vezes, como no `it.for` e no `describe.each`, que não
+  marcam as opções do teste; e o teste que a especificação não tem,
+  como o de nome formatado em cada linha. Reprova também o que leva
+  `fails`, que aprova o que falha, `retry`, que o deixa tentar de novo,
+  `repeats`, que o repete, `each`, que marca o teste que o `it.each`
+  gera, ou `concurrent`, que rodaria os cenários ao mesmo tempo sobre a
+  única página da `Tela`.
+
+A execução não distingue o cenário escrito como `function*`, que o
+Vitest aprova sem rodar o corpo: esse fica com o `npm run
+conferir-especificacao`.
 
 De `interfaces-graficas/`, o teste roda por um comando, com os filtros
 do `npm run capturas`:
@@ -557,12 +581,13 @@ npm run conformidade -- <interface>[/<tecnologia>] ...
 Sem filtro, roda todas as interfaces. O comando passa os filtros ao
 Vitest (`conformidade.mts`), que constrói e serve cada implementação uma
 vez e abre, antes de cada cenário, uma página nova em pt-BR, com o
-relógio falso; sai com erro se um cenário falhar, se uma implementação
-escolhida ficar sem cenário aprovado ou se a interface escolhida não
-tiver teste. O teste não se cola mais no console. Rode-o antes de cada
-commit que mude uma implementação, o `dominio.ts` ou o teste da
-interface. No commit do módulo de cenários de uma mudança (passo 3 do
-*delta spec*), nenhuma pasta tem a mudança, e todas passam.
+relógio falso; sai com erro se um cenário falhar, faltar ou ficar
+fora da forma numa implementação escolhida (os parágrafos acima) ou
+se a interface escolhida não tiver teste. O teste não se cola mais no
+console. Rode-o antes de cada commit que mude uma implementação, o
+`dominio.ts` ou o teste da interface. No commit do módulo de cenários
+de uma mudança (passo 3 do *delta spec*), nenhuma pasta tem a mudança,
+e todas passam.
 
 O `bin/testes-da-revisao.py` o roda nas interfaces que o ramo muda.
 

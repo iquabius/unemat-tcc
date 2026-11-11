@@ -11,5 +11,8 @@ export default defineConfig({
     hookTimeout: 180_000,
     testTimeout: 30_000,
     reporters: ["tree"],
+    // O cenário focado, em qualquer forma escrita (it.only, it!.only, as
+    // opções numa variável), falha, em vez de pular os outros.
+    allowOnly: false,
   },
 });
