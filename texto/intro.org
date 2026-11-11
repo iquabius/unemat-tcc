@@ -55,11 +55,9 @@ Ela é um /[[gls:paradigma]] de programação/ [[cite:bainomugisha2013][p. 52:3]
 que se define por um conjunto de conceitos [[cite:vanroy2009][p. 12]].
 A forma de escrever o programa pode pesar na compreensão: num experimento
 controlado, quem leu programas escritos com [[gls:pr]] os compreendeu melhor do
-que quem leu as versões dos mesmos programas com o /Observer Pattern/
-[[cite:salvaneschi2017][p. 1125-1134]].
-Nas três [[glspl:aplicacao]] do experimento, programas de desktop em Scala,
-porém, a diferença não foi significativa
-[[cite:salvaneschi2017][p. 1128 e 1133]].
+que quem leu as versões com o /Observer Pattern/, salvo nas três
+[[glspl:aplicacao]], programas de desktop em Scala
+[[cite:salvaneschi2017][p. 1125, 1128 e 1133]].
 
 As [[glspl:abstracao]] também têm custo: nos /frameworks/ de interface
 populares, a execução oculta das funções que dependem do estado pode tornar

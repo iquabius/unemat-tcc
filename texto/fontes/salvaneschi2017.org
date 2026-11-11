@@ -66,9 +66,14 @@
   segunda passada da checagem adversarial.
 - Conferido: 2026-10-30.
 * [[file:../intro.org::A \[\[gls:pr\]\] foi proposta como][intro: A PR foi proposta como]], p. 1128 e 1133 (as aplicações interativas)
-- Frase: “Nas três aplicações interativas do experimento, programas de
-  desktop em Scala, porém, a diferença não foi significativa (Salvaneschi
-  et al., 2017, p. 1128 e 1133).” Em 2026-11-03, “e só nelas” e “nem nos
+- Frase: “[...] salvo nas três aplicações interativas, programas de desktop
+  em Scala (Salvaneschi et al., 2017, p. 1125, 1128 e 1133).” Em
+  2026-11-11, no corte da introdução, a ressalva entrou na frase do
+  experimento, numa citação só, e o “não foi significativa” ficou no
+  “salvo”; a medida está na frase de modelos (decisão do autor). Até
+  então, “Nas três aplicações interativas do experimento, programas de
+  desktop em Scala, porém, a diferença não foi significativa
+  (Salvaneschi et al., 2017, p. 1128 e 1133).” Em 2026-11-03, “e só nelas” e “nem nos
   acertos nem no tempo” foram para a frase de modelos, para as duas não se
   repetirem (decisão do autor). Também em 2026-11-03, a frase ganhou
   “programas de desktop em Scala”, para a lacuna retomar o lugar em que o
@@ -110,8 +115,10 @@
 * [[file:../intro.org::A \[\[gls:pr\]\] foi proposta como][intro: A PR foi proposta como]], p. 1125-1134 (o experimento)
 - Frase: “A forma de escrever o programa pode pesar na compreensão: num
   experimento controlado, quem leu programas escritos com PR os
-  compreendeu melhor do que quem leu as versões dos mesmos programas com
-  o /Observer Pattern/ (Salvaneschi et al., 2017, p. 1125-1134).” Até
+  compreendeu melhor do que quem leu as versões com o /Observer Pattern/
+  [...] (Salvaneschi et al., 2017, p. 1125, 1128 e 1133).” Em 2026-11-11,
+  saiu “dos mesmos programas”, que a frase de modelos diz, e a citação
+  passou a uma só com a ressalva (decisão do autor). Até
   2026-11-01, “num experimento controlado com 127 estudantes”; no corte
   da introdução, o número ficou só na 2.7, com o desenho do experimento
   (decisão do autor). Em 2026-10-15, a frase ganhou a abertura, que leva para
