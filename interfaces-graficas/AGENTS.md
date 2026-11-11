@@ -680,7 +680,8 @@ sem biblioteca de BDD:
   sobre uma página nova: cada cenário fica isolado dos outros. O
   cenário cujos valores só fecham com as mudanças de antes, como os de
   "Só as dependentes" da Planilha, se encadeia num `e` dentro do
-  anterior;
+  anterior: o **DADO** dele na especificação resume o caminho dos
+  `describe` de fora, e o `e` leva o **QUANDO** do cenário;
 - `test(...)` fica para a verificação técnica avulsa, como uma função
   pura do domínio, e não para um cenário. Ele se escreve fora do
   `emCadaImplementacao`: dentro dele, a conferência da execução (abaixo)
