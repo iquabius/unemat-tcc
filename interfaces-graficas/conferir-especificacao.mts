@@ -41,15 +41,14 @@ import { existsSync } from "node:fs";
 import { readFile, readdir } from "node:fs/promises";
 import path from "node:path";
 import ts from "typescript";
+import { SPECS, lerEspecificacao } from "./especificacao.mts";
 
 const IMPLEMENTACOES = import.meta.dirname;
-const SPECS = path.join(IMPLEMENTACOES, "openspec", "specs");
 const OPENSPEC = path.join(IMPLEMENTACOES, "node_modules", ".bin", "openspec");
 const EXTENSOES = new Set([".js", ".ts", ".mts"]);
 const FORA = new Set(["node_modules", "dist", "capturas", ".angular"]);
 
 const semShallNemMust = /should contain SHALL or MUST/;
-const titulo = /^(###|####)\s+(Requirement|Scenario):\s*(.+?)\s*$/gm;
 
 type Validacao = {
   items: {
@@ -152,18 +151,13 @@ for (const gui of guis) {
     );
     continue;
   }
-  const spec = await readFile(arquivoSpec, "utf8");
-  // Cada cenário com o requisito em que está.
-  const requisitos: string[] = [];
-  const cenarios = new Map<string, string>();
-  const nomesDosCenarios: string[] = [];
-  for (const [, , tipo, nome] of spec.matchAll(titulo)) {
-    if (tipo === "Requirement") requisitos.push(nome);
-    else {
-      nomesDosCenarios.push(nome);
-      cenarios.set(nome, requisitos.at(-1) ?? "");
-    }
-  }
+  const especificacao = await lerEspecificacao(gui);
+  const { requisitos } = especificacao;
+  // O requisito de cada cenário, pelo nome do cenário.
+  const cenarios = new Map(
+    especificacao.cenarios.map(({ requisito, nome }) => [nome, requisito]),
+  );
+  const nomesDosCenarios = especificacao.cenarios.map(({ nome }) => nome);
   for (const nome of repetidos(nomesDosCenarios)) {
     problemas.push(`${gui}: cenário repetido no spec.md: "${nome}"`);
   }
