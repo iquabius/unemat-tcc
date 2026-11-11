@@ -166,6 +166,25 @@
   \parbox[c][10.2pt][t]{\linewidth}{\offinterlineskip\scriptsize
     \vspace*{\dimexpr\vaologo-2.3pt\relax}%
     \linhalogo{\logoum}{\bfseries #1}\vss}}
+% A caixa ajustada ao texto mais longo: 16,8 pt da vaga do logo e do
+% espaço antes do texto, o texto, e 1,2 pt que, com o inner sep de 2,3 pt,
+% deixam 3,5 pt até a borda direita; a caixa soma os dois inner sep. As
+% larguras se medem no começo do documento, com as fontes da grade.
+\newlength{\textolargo}
+\newlength{\caixalarga}
+\newlength{\textomaislargo}
+\newlength{\caixamaislarga}
+\newlength{\larguramedida}
+\newcommand{\caixaajustada}[3]{% #1 texto, #2 caixa, #3 o texto mais longo
+  \settowidth{#1}{#3}\setlength{#1}{\dimexpr#1+18pt\relax}%
+  \setlength{#2}{\dimexpr#1+4.6pt\relax}}
+\AtBeginDocument{%
+  \caixaajustada{\textolargo}{\caixalarga}{\scriptsize\bfseries Web Component}%
+  \settowidth{\larguramedida}{\scriptsize\textbf{React} com}%
+  \caixaajustada{\textomaislargo}{\caixamaislarga}%
+    {\scriptsize derivados no \textbf{RxJS}}%
+  \ifdim\dimexpr\larguramedida+18pt\relax>\textomaislargo
+    \caixaajustada{\textomaislargo}{\caixamaislarga}{\scriptsize\textbf{React} com}\fi}
 % O argumento opcional continua o nome na primeira linha, sem negrito:
 % \nagradecom[com]{React}{\textbf{RxJS}} põe "React com" em cima e "RxJS"
 % embaixo, e só o "com Effect" fica inteiro na segunda linha, porque o
@@ -205,12 +224,14 @@
       text width=2.64cm, align=center, font=\footnotesize\mdseries,
       execute at begin node={\hyphenpenalty=10000 }},
     % A largura da caixa pelo nome mais longo da coluna: a do Web Component
-    % e a dos combinadores ("com derivados no RxJS", 75,4 pt) um pouco mais
-    % largas; a da coluna granular, com o "com mensagem" (50 pt) numa linha,
-    % um pouco mais estreita; a coluna segue a caixa. A estreita é das
-    % caixas de uma palavra na cadeia da figura das rodadas.
-    largo/.style={minimum width=3.14cm, text width=3cm},
-    maislargo/.style={minimum width=3.42cm, text width=3.28cm},
+    % e a dos combinadores na largura mínima, com o texto mais longo a 3,5 pt
+    % da borda direita, a margem que o separa da faixa dos logos (decisão do
+    % autor em 2026-11-10; as larguras saem do \caixaajustada, abaixo); a da
+    % coluna granular, com o "com mensagem" (50 pt) numa linha, um pouco mais
+    % estreita; a coluna segue a caixa. A estreita é das caixas de uma
+    % palavra na cadeia da figura das rodadas.
+    largo/.style={minimum width=\caixalarga, text width=\textolargo},
+    maislargo/.style={minimum width=\caixamaislarga, text width=\textomaislargo},
     medio/.style={minimum width=2.64cm, text width=2.5cm},
     estreito/.style={minimum width=1.75cm, text width=1.61cm},
     % A faixa dos logos: de violeta no núcleo, encostada na borda, sem traço em
