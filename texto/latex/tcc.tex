@@ -97,25 +97,31 @@
 % Nenhum logo se recolore: no núcleo, a variante oficial para fundo escuro, onde há.
 \newlength{\alturaicone}
 \setlength{\alturaicone}{7.8pt}
-\newcommand{\iconegrade}[2]{%
-  \expandafter\def\csname iconegrade@\detokenize{#1}\endcsname{#2}}
+% O argumento opcional é a largura máxima do logo, quando ele precisa de
+% menos que o \larguraicone (abaixo).
+\newcommand{\iconegrade}[3][\larguraicone]{%
+  \expandafter\def\csname iconegrade@\detokenize{#2}\endcsname{#3}%
+  \expandafter\def\csname larguragrade@\detokenize{#2}\endcsname{#1}}
 \iconegrade{Web Component}{wc}
 \iconegrade{React}{react}
 \iconegrade{Lit}{lit}
 \iconegrade{Solid}{solid}
 \iconegrade{Cycle.js}{cycle}
-\iconegrade{com Effect}{effect}
+\iconegrade[8.2pt]{com Effect}{effect}
 \iconegrade{com RxJS}{rx}
 \iconegrade{com derivados no RxJS}{rx}
 \iconegrade{no RxJS}{rx}
 % O logo largo não passa de 8,6 pt (3 mm) de largura e fica mais baixo, na
 % mesma proporção: o do Web Component e o do Effect, de 9,6 e 9,8 pt na
 % altura cheia, pesavam mais que os outros, de 6,3 a 8,6 pt (decisão do
-% autor em 2026-11-10).
+% autor em 2026-11-10). O do Effect, de massa mais cheia, ainda parecia mais
+% largo que o do Web Component a 8,6 pt e não passa de 8,2 pt; os dois se
+% centram na mesma vaga (decisão do autor em 2026-11-10).
 \newlength{\larguraicone}
 \setlength{\larguraicone}{8.6pt}
 \newcommand{\imagemgrade}[1]{\ifcsname iconegrade@\detokenize{#1}\endcsname
-  \includegraphics[height=\alturaicone, width=\larguraicone, keepaspectratio]%
+  \includegraphics[height=\alturaicone, keepaspectratio,
+    width=\csname larguragrade@\detokenize{#1}\endcsname]%
     {img/grade/\csname iconegrade@\detokenize{#1}\endcsname}\fi}
 
 % O nome de uma tecnologia na grade, em 8 pt e negrito, numa linha de altura
