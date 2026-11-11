@@ -1,4 +1,4 @@
-# 0042. O entorno do núcleo depois da análise, num passo por tecnologia
+# 0042. O núcleo sem entorno, com o Cycle.js nos trabalhos futuros
 
 2026-11-06. O leitor do texto não vê como fica a reescrita da interface
 inteira numa tecnologia de fluxos, como a troca de tecnologia num projeto
