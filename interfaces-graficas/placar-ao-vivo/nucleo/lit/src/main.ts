@@ -1,5 +1,5 @@
 import { LitElement, html, nothing } from "lit";
-import { state } from "lit/decorators.js";
+import { query, state } from "lit/decorators.js";
 import {
   JOGOS,
   MENSAGENS,
@@ -11,6 +11,7 @@ import {
   formatarTempo,
   golsNovos,
   noPalpite,
+  vizinho,
   type Lote,
 } from "../../../dominio";
 import { hospedar } from "../../../../pagina";
@@ -20,17 +21,23 @@ class PainelDePlacares extends LitElement {
   // Estado da tela: alterá-lo agenda o render() de novo. A pausa; os dois
   // últimos lotes, que mudam juntos: o atual dá o placar, o anterior, os
   // gols novos; a hora em que o último chegou e a do último tique do
-  // relógio. É a estrutura do React (contrato.md): a tela mostra a pausa,
-  // e não a conexão.
+  // relógio; e o código do jogo selecionado, nenhum na abertura, que
+  // prende a seleção ao jogo, e não à posição da linha. É a estrutura do
+  // React (contrato.md): a tela mostra a pausa, e não a conexão.
   @state() private pausado = false;
   @state() private lotes: { anterior?: Lote; atual?: Lote } = {};
   @state() private chegada?: number;
   @state() private agora = Date.now();
+  @state() private selecionado?: string;
 
   // Estado da coordenação: a conexão aberta, nenhuma em pausa, e o
   // relógio, que vive com o painel, e não com a conexão.
   private conexao?: EventSource;
   private pararRelogio?: () => void;
+
+  // Os botões que o tratador do outro chama, para passar o foco.
+  @query(".anterior") private anterior!: HTMLButtonElement;
+  @query(".proximo") private proximo!: HTMLButtonElement;
 
   // Sem shadow DOM, como o Web Component, para o estilo.css valer.
   protected override createRenderRoot() {
@@ -74,12 +81,39 @@ class PainelDePlacares extends LitElement {
     this.chegada = Date.now();
   }
 
+  // O Enter e o Espaço com o foco na linha a selecionam como o clique; o
+  // preventDefault() impede o Espaço de rolar a página.
+  private teclarNaLinha(evento: KeyboardEvent, codigo: string) {
+    if (evento.key !== "Enter" && evento.key !== " ") return;
+    evento.preventDefault();
+    this.selecionado = codigo;
+  }
+
+  // O botão com o foco que fica desabilitado passa o foco ao outro, para
+  // quem usa o teclado não o perder na página.
+  private andar(
+    passo: -1 | 1,
+    botao: HTMLButtonElement,
+    outro: HTMLButtonElement,
+  ) {
+    const codigo = vizinho(this.selecionado, passo);
+    if (codigo === undefined) return;
+    const tinhaFoco = document.activeElement === botao;
+    this.selecionado = codigo;
+    if (tinhaFoco && vizinho(codigo, passo) === undefined) outro.focus();
+  }
+
   override render() {
     const situacao = this.pausado
       ? MENSAGENS.pausado
       : this.lotes.atual
         ? ""
         : MENSAGENS.aguardando;
+    const jogoSelecionado = JOGOS.find(
+      ({ codigo }) => codigo === this.selecionado,
+    );
+    const placarSelecionado =
+      jogoSelecionado && this.lotes.atual?.[jogoSelecionado.codigo];
 
     return html`
       <section class="painel">
@@ -101,7 +135,16 @@ class PainelDePlacares extends LitElement {
             ${JOGOS.map((jogo) => {
               const placar = this.lotes.atual?.[jogo.codigo];
               return html`
-                <tr class=${noPalpite(jogo, placar) ? "alerta" : nothing}>
+                <tr
+                  class=${noPalpite(jogo, placar) ? "alerta" : nothing}
+                  tabindex="0"
+                  aria-current=${
+                    jogo.codigo === this.selecionado ? "true" : nothing
+                  }
+                  @click=${() => (this.selecionado = jogo.codigo)}
+                  @keydown=${(evento: KeyboardEvent) =>
+                    this.teclarNaLinha(evento, jogo.codigo)}
+                >
                   <td>${jogo.codigo}</td>
                   <td>${formatarPlacar(placar)}</td>
                   <td>${formatarTempo(placar)}</td>
@@ -114,9 +157,53 @@ class PainelDePlacares extends LitElement {
             })}
           </tbody>
         </table>
+        <div class="navegacao">
+          <button
+            type="button"
+            class="anterior"
+            ?disabled=${vizinho(this.selecionado, -1) === undefined}
+            @click=${() => this.andar(-1, this.anterior, this.proximo)}
+          >
+            <span aria-hidden="true">↑</span> Anterior
+          </button>
+          <button
+            type="button"
+            class="proximo"
+            ?disabled=${vizinho(this.selecionado, 1) === undefined}
+            @click=${() => this.andar(1, this.proximo, this.anterior)}
+          >
+            <span aria-hidden="true">↓</span> Próximo
+          </button>
+        </div>
         <button type="button" class="pausa" @click=${this.alternarPausa}>
           ${this.pausado ? "Retomar" : "Pausar"}
         </button>
+        <section class="detalhe">
+          <p class="detalhe-jogo">
+            ${jogoSelecionado?.codigo ?? MENSAGENS.semJogo}
+          </p>
+          ${
+            jogoSelecionado
+              ? html`
+                  <dl>
+                    <dt>Placar</dt>
+                    <dd>${formatarPlacar(placarSelecionado)}</dd>
+                    <dt>Tempo</dt>
+                    <dd>${formatarTempo(placarSelecionado)}</dd>
+                    <dt>Gols novos</dt>
+                    <dd>
+                      ${golsNovos(
+                        this.lotes.anterior?.[jogoSelecionado.codigo],
+                        placarSelecionado,
+                      )}
+                    </dd>
+                    <dt>Palpite</dt>
+                    <dd>${formatarPlacar(jogoSelecionado.palpite)}</dd>
+                  </dl>
+                `
+              : nothing
+          }
+        </section>
       </section>
     `;
   }

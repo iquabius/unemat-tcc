@@ -17,3 +17,4 @@ da tecnologia (nível 1).
 | Pasta | Fontes | O que a pasta segue delas |
 |---|---|---|
 | `placar-ao-vivo/nucleo/web-component/` | MDN: "Keyboard-navigable JavaScript widgets", `KeyboardEvent.key`, `tabindex`, `aria-hidden`, `aria-current`, `HTMLElement.focus()`, `disabled` | o `tabindex="0"` e o `keydown` na linha, o `preventDefault()` do Espaço, a seta escondida do nome acessível, o foco passado ao botão habilitado |
+| `placar-ao-vivo/nucleo/lit/` | lit.dev: "Expressions", "Events", "Conditionals", "Lists", "Shadow DOM" (`@query`), "Reactive properties"; as do MDN do Web Component | o `?disabled`, o `@click` e o `@keydown` no *template*, o `nothing` no `aria-current` e no `dl` do detalhe, o `map` das linhas, o `@query` dos botões, o `@state()` da seleção |
