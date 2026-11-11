@@ -17,6 +17,7 @@ type Situacao = keyof typeof MENSAGENS;
 function PainelDeLogin() {
   const [nome, setNome] = createSignal("");
   const [senha, setSenha] = createSignal("");
+  const [senhaVisivel, setSenhaVisivel] = createSignal(false);
   const [situacao, setSituacao] = createSignal<Situacao>("desconectado");
   const [segundos, setSegundos] = createSignal(0);
   let controlador: AbortController | undefined;
@@ -41,6 +42,7 @@ function PainelDeLogin() {
   onCleanup(() => controlador?.abort());
 
   function tentar() {
+    setSenhaVisivel(false);
     controlador?.abort();
     const atual = new AbortController();
     controlador = atual;
@@ -62,16 +64,28 @@ function PainelDeLogin() {
           onInput={(e) => setNome(e.currentTarget.value)}
         />
       </label>
-      <label>
-        Senha{" "}
-        <input
-          name="senha"
-          type="password"
-          autocomplete="current-password"
-          value={senha()}
-          onInput={(e) => setSenha(e.currentTarget.value)}
-        />
-      </label>
+      <div class="senha">
+        <label>
+          Senha{" "}
+          <input
+            name="senha"
+            type={senhaVisivel() ? "text" : "password"}
+            autocomplete="current-password"
+            value={senha()}
+            onInput={(e) => setSenha(e.currentTarget.value)}
+          />
+        </label>
+        <button
+          type="button"
+          class="exibir"
+          role="switch"
+          aria-checked={senhaVisivel()}
+          aria-label="Exibir senha"
+          onClick={() => setSenhaVisivel(!senhaVisivel())}
+        >
+          Exibir
+        </button>
+      </div>
       <button
         type="button"
         class="entrar"
