@@ -65,7 +65,21 @@ export const JOGOS: readonly Jogo[] = [
 export const MENSAGENS = {
   aguardando: "Aguardando placares…",
   pausado: "Pausado.",
+  semJogo: "Nenhum jogo selecionado.",
 } as const;
+
+/**
+ * O código do jogo da linha de cima (passo -1) ou da de baixo (passo 1)
+ * nos JOGOS, ou undefined na ponta e sem jogo selecionado: o que o
+ * "Anterior" e o "Próximo" selecionam, e sem o qual ficam desabilitados.
+ */
+export function vizinho(
+  codigo: string | undefined,
+  passo: -1 | 1,
+): string | undefined {
+  const i = JOGOS.findIndex((jogo) => jogo.codigo === codigo);
+  return i < 0 ? undefined : JOGOS[i + passo]?.codigo;
+}
 
 // O relógio da partida anda 1 minuto por segundo, num ciclo de 100 s: do
 // minuto 0 ao 90, e 9 s de "Fim" antes de a partida recomeçar. O placar

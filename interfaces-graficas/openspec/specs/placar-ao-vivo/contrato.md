@@ -18,8 +18,10 @@ coordenação, que a tela não mostra: a tela mostra a pausa, e não a
 conexão.
 
 - **Web Component**: campos privados da classe, com a conexão aberta no
-  lugar da pausa, só o último lote, porque escreve os gols novos na
-  chegada do lote, e sem a hora do tique (seção Declarado).
+  lugar da pausa e sem a hora do tique (seção Declarado). Guarda os dois
+  lotes, como as outras três: escreve os gols novos da tabela na
+  chegada do lote, mas o painel de detalhe os recalcula a cada seleção,
+  também entre dois lotes (decisão do autor de 2026-11-10).
 - **Lit**: `@state()` para os cinco estados da tela, e campos privados
   para a conexão e o relógio.
 - **React**: `useState` para os cinco.

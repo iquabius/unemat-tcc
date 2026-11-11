@@ -106,7 +106,9 @@ Na raiz:
   literatura registra contra a PR, os *signals*, a re-renderização e a
   PF, do quarto ciclo de busca;
 - `docs/achados-das-implementacoes.md` (Achados): o que se observou ao
-  implementar, à espera da análise.
+  implementar, à espera da análise;
+- `docs/implementacoes-de-referencia.md` (Referência): que fonte da
+  forma idiomática cada pasta de implementação seguiu, por mudança.
 
 Em `docs/bibliografia/`, as fontes de apoio e a busca:
 

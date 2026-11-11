@@ -1,0 +1,19 @@
+# Implementações de referência
+
+Referência. Que fonte da forma idiomática cada pasta de
+`interfaces-graficas/` seguiu, por mudança, para a análise ver de
+relance onde duas pastas seguem o mesmo exemplo. O link, a data, a
+licença e o que cada fonte valida ficam no `README.org` da pasta
+(`interfaces-graficas/AGENTS.md`, seção "Receita, fontes e registro de
+cada passo"), e a ordem das fontes, na skill `forma-idiomatica`. As
+pastas feitas antes de 2026-11-10 não têm registro e não entram.
+
+## A seleção do jogo no Placar ao Vivo (tcc-n2nx)
+
+Lidas em 2026-11-10. Nenhuma pasta segue um exemplo oficial nem uma
+implementação pública (nível 2 da ordem): todas param na documentação
+da tecnologia (nível 1).
+
+| Pasta | Fontes | O que a pasta segue delas |
+|---|---|---|
+| `placar-ao-vivo/nucleo/web-component/` | MDN: "Keyboard-navigable JavaScript widgets", `KeyboardEvent.key`, `tabindex`, `aria-hidden`, `aria-current`, `HTMLElement.focus()`, `disabled` | o `tabindex="0"` e o `keydown` na linha, o `preventDefault()` do Espaço, a seta escondida do nome acessível, o foco passado ao botão habilitado |
