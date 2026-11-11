@@ -34,4 +34,21 @@ export default defineConfig(
       "vitest/no-disabled-tests": "error",
     },
   },
+  {
+    // Também em conformidade/, porque o teste pode passar ao it uma
+    // function* declarada ali.
+    files: ["conformidade/*.ts", "*/conformidade.test.ts"],
+    rules: {
+      // O Vitest aprova a function* sem rodar o corpo, porque ela só
+      // devolve um iterador, e nada na execução distingue esse teste.
+      "no-restricted-syntax": [
+        "error",
+        {
+          selector:
+            "FunctionExpression[generator=true], FunctionDeclaration[generator=true]",
+          message: "O Vitest aprova a function* sem rodar o corpo.",
+        },
+      ],
+    },
+  },
 );

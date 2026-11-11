@@ -568,8 +568,11 @@ Vitest de fato rodou, em qualquer forma escrita:
   única página da `Tela`.
 
 A execução não distingue o cenário escrito como `function*`, que o
-Vitest aprova sem rodar o corpo: esse fica com o `npm run
-conferir-especificacao`.
+Vitest aprova sem rodar o corpo: esse fica só com o lint, por um
+`no-restricted-syntax` nos testes de conformidade e em `conformidade/`,
+de onde o teste pode tirar a função que passa ao `it`; a que vem de
+outro arquivo escapa. O `npm run conferir-especificacao` não olha nada
+disso, só a ligação entre os nomes na sintaxe (seção "Formato").
 
 De `interfaces-graficas/`, o teste roda por um comando, com os filtros
 do `npm run capturas`:
@@ -677,7 +680,9 @@ liga:
   desliga nada é erro (`reportUnusedDisableDirectives`);
 - as regras `no-focused-tests` e `no-disabled-tests` do Vitest, como
   erro, nos `<interface>/conformidade.test.ts` (seção "Teste de
-  conformidade na web").
+  conformidade na web");
+- um `no-restricted-syntax` contra a `function*`, nos testes de
+  conformidade e em `conformidade/` (a mesma seção).
 
 De `interfaces-graficas/`, `npm run lint` falha em qualquer erro ou
 aviso. Rode-o antes de cada commit de código, com o `formatar`.
