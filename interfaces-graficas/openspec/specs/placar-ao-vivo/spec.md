@@ -3,7 +3,8 @@
 ## Purpose
 
 Painel de placares de jogos em andamento que um servidor simulado atualiza
-sozinho a cada segundo, com pausa, adaptado das cotações de Meijer (2012,
+sozinho a cada segundo, com pausa e com um jogo selecionado na tabela e
+mostrado num painel de detalhe, adaptado das cotações de Meijer (2012,
 p. 66-67); o servidor é simulado no domínio, que toma o lugar do
 `EventSource` do navegador, o cliente de SSE, só em `URL_DOS_PLACARES`.
 O painel abre a conexão com o servidor ao entrar na página,
@@ -81,6 +82,156 @@ que o palpite está certo.
 - **DADO** o primeiro lote na tela, com o GRE × INT destacado
 - **QUANDO** chega o segundo lote, com o gol do INT
 - **ENTÃO** só a linha do FLA × PAL, com "1 × 0", igual ao palpite, está destacada
+
+### Requirement: Seleção do jogo
+
+O clique numa linha da tabela, ou o Enter ou o Espaço com o foco nela,
+deve selecionar o jogo dela, para o usuário escolher o jogo que quer seguir
+de perto. Cada linha recebe o foco pelo Tab, e só a do jogo selecionado tem
+`aria-current="true"`. O painel abre sem jogo selecionado. A seleção fica
+presa ao jogo, e não à posição da linha: sobrevive aos lotes, à pausa e à
+retomada, e se perde ao sair da tela.
+
+#### Scenario: 3 voltar começa sem jogo selecionado
+
+- **DADO** o painel fora da tela
+- **QUANDO** a página volta à rota com o painel
+- **ENTÃO** nenhuma linha tem `aria-current="true"`
+- **E** as quatro linhas têm `tabindex="0"`, que as põe na ordem do Tab
+
+#### Scenario: 4 clique na linha seleciona o jogo
+
+- **DADO** o primeiro lote na tela, sem jogo selecionado
+- **QUANDO** o usuário clica na linha do GRE × INT
+- **ENTÃO** só a linha do GRE × INT tem `aria-current="true"`
+
+#### Scenario: 4 clique na linha selecionada a mantém
+
+- **DADO** o GRE × INT selecionado
+- **QUANDO** o usuário clica de novo na linha dele
+- **ENTÃO** só a linha do GRE × INT tem `aria-current="true"`
+
+#### Scenario: 5 Enter na linha seleciona o jogo
+
+- **DADO** o FLA × PAL selecionado
+- **QUANDO** o usuário tecla Enter com o foco na linha do COR × SAO
+- **ENTÃO** só a linha do COR × SAO tem `aria-current="true"`
+
+#### Scenario: 5 Espaço na linha seleciona o jogo, sem rolar a página
+
+- **DADO** o COR × SAO selecionado
+- **QUANDO** o usuário tecla Espaço com o foco na linha do FLA × PAL
+- **ENTÃO** só a linha do FLA × PAL tem `aria-current="true"`
+- **E** o Espaço não chega à ação padrão do navegador, que rolaria a página
+
+#### Scenario: 9 voltar depois de sair esquece a seleção
+
+- **DADO** o FLA × PAL selecionado, fora da tela em seguida
+- **QUANDO** a página volta à rota com o painel
+- **ENTÃO** nenhuma linha tem `aria-current="true"`
+- **E** o painel de detalhe mostra "Nenhum jogo selecionado."
+
+### Requirement: Painel de detalhe
+
+O painel de detalhe, abaixo da tabela, deve mostrar o código do jogo
+selecionado e, como na linha dele, o placar, o tempo, os gols novos e o
+palpite, com os rótulos "Placar", "Tempo", "Gols novos" e "Palpite", e
+acompanhar cada lote, para o usuário seguir um jogo sem procurá-lo na
+tabela. Sem jogo selecionado, ele mostra só "Nenhum jogo selecionado.". A
+tabela e o painel de detalhe leem e alteram a mesma seleção: uma seleção e
+duas vistas.
+
+#### Scenario: 3 o painel de detalhe começa sem jogo
+
+- **DADO** o painel fora da tela
+- **QUANDO** a página volta à rota com o painel
+- **ENTÃO** o painel de detalhe mostra "Nenhum jogo selecionado.", sem placar, tempo, gols novos nem palpite
+
+#### Scenario: 4 o painel de detalhe mostra o jogo selecionado
+
+- **DADO** o primeiro lote na tela
+- **QUANDO** o usuário clica na linha do GRE × INT
+- **ENTÃO** o painel de detalhe mostra "GRE × INT", com o placar "1 × 0", o tempo "41'", os gols novos "—" e o palpite "1 × 0"
+- **E** os valores levam os rótulos "Placar", "Tempo", "Gols novos" e "Palpite"
+
+#### Scenario: 5 o painel de detalhe acompanha o lote
+
+- **DADO** o GRE × INT selecionado, com o primeiro lote na tela
+- **QUANDO** chega o segundo lote
+- **ENTÃO** só a linha do GRE × INT tem `aria-current="true"`
+- **E** o painel de detalhe mostra "GRE × INT", com "1 × 1", "42'", "0 × +1" e "1 × 0"
+
+#### Scenario: 6 em pausa o painel de detalhe não muda
+
+- **DADO** o painel pausado com o segundo lote na tela e o FLA × PAL selecionado
+- **QUANDO** passam 7 s
+- **ENTÃO** o painel de detalhe mostra "FLA × PAL", com "1 × 0", "2'", "+1 × 0" e "1 × 0"
+
+#### Scenario: 7 o painel de detalhe mostra os gols da pausa
+
+- **DADO** o painel retomado 7 s depois de pausar, com o FLA × PAL selecionado
+- **QUANDO** passa 1 s, e o lote sai 8 s depois do segundo
+- **ENTÃO** só a linha do FLA × PAL tem `aria-current="true"`
+- **E** o painel de detalhe mostra "FLA × PAL", com "1 × 1", "10'", "0 × +1" e "1 × 0"
+
+### Requirement: Anterior e próximo
+
+O "Anterior" e o "Próximo", numa barra logo depois da tabela, devem
+selecionar o jogo da linha de cima e o da linha de baixo, para o usuário
+ver que eles percorrem as linhas, e mostrar uma seta fora do nome
+acessível. O "Anterior" fica desabilitado no primeiro jogo, o "Próximo",
+no último, e os dois, sem jogo selecionado, para o usuário ver que
+chegou à ponta da lista. O botão que fica desabilitado com o foco o passa ao
+outro, para quem usa o teclado não perder o lugar na página.
+
+#### Scenario: 3 sem jogo selecionado anterior e próximo ficam desabilitados
+
+- **DADO** o painel fora da tela
+- **QUANDO** a página volta à rota com o painel
+- **ENTÃO** o "Anterior" e o "Próximo" estão desabilitados
+
+#### Scenario: 3 anterior e próximo ficam na barra depois da tabela
+
+- **QUANDO** a interface abre
+- **ENTÃO** o elemento logo depois da tabela tem o "Anterior" e o "Próximo", nessa ordem
+- **E** os botões mostram "↑ Anterior" e "↓ Próximo", com a seta em `aria-hidden="true"`, e os nomes "Anterior" e "Próximo"
+
+#### Scenario: 5 próximo seleciona o jogo de baixo
+
+- **DADO** o GRE × INT selecionado, com o segundo lote na tela
+- **QUANDO** o usuário clica no "Próximo"
+- **ENTÃO** só a linha do CAM × CRU tem `aria-current="true"`
+- **E** o painel de detalhe mostra "CAM × CRU", com "2 × 0", "62'", "=" e "2 × 1"
+
+#### Scenario: 5 no último jogo o próximo fica desabilitado
+
+- **DADO** o CAM × CRU, o último jogo, selecionado
+- **QUANDO** o teste lê os botões da barra
+- **ENTÃO** o "Próximo" está desabilitado, e o "Anterior" não
+
+#### Scenario: 5 anterior seleciona o jogo de cima
+
+- **DADO** o CAM × CRU selecionado
+- **QUANDO** o usuário clica três vezes no "Anterior"
+- **ENTÃO** só a linha do FLA × PAL tem `aria-current="true"`
+
+#### Scenario: 5 no primeiro jogo o anterior fica desabilitado
+
+- **DADO** o FLA × PAL, o primeiro jogo, selecionado
+- **QUANDO** o teste lê os botões da barra
+- **ENTÃO** o "Anterior" está desabilitado, e o "Próximo" não
+
+#### Scenario: 5 o próximo que fica desabilitado passa o foco ao anterior
+
+- **DADO** o GRE × INT selecionado, com o foco no "Próximo"
+- **QUANDO** o usuário clica no "Próximo", e o CAM × CRU, o último jogo, fica selecionado
+- **ENTÃO** o foco está no "Anterior"
+
+#### Scenario: 5 o anterior que fica desabilitado passa o foco ao próximo
+
+- **DADO** o COR × SAO selecionado, com o foco no "Anterior"
+- **QUANDO** o usuário clica no "Anterior", e o FLA × PAL, o primeiro jogo, fica selecionado
+- **ENTÃO** o foco está no "Próximo"
 
 ### Requirement: Pausa
 
@@ -182,9 +333,9 @@ tela anunciá-la sem que ela receba o foco (WCAG 2.2, critério 4.1.3).
 Ao sair da tela, o painel deve sair da página sem deixar conexão nem
 relógio aberto, para o usuário não gastar rede e bateria com um painel que
 não vê: `contarConexoes()` e `contarRelogios()`, do domínio, dão 0. Ao
-voltar à tela, ele deve abrir como da primeira vez, sem pausa nem valores. A
-tela é a rota da página que a hospeda: "#/" é a página sem a interface, e
-qualquer outra rota, inclusive sem hash, a tem.
+voltar à tela, ele deve abrir como da primeira vez, sem pausa, valores nem
+seleção. A tela é a rota da página que a hospeda: "#/" é a página sem a
+interface, e qualquer outra rota, inclusive sem hash, a tem.
 
 #### Scenario: 2 sair fecha a conexão e para o relógio
 
