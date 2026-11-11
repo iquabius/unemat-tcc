@@ -26,32 +26,6 @@
   tecnologias”, conferida ali em 2026-10-31.
 - Conferido: 2026-11-01.
 
-* [[file:../intro.org::As cinco interfaces são implementadas na web][intro: As cinco interfaces são implementadas na web]], p. 289:1 e 289:2 (as declarativas)
-- Frase: “Nas declarativas, por re-renderização, granular e por
-  combinadores, ele descreve a tela em função do estado, e o ambiente de
-  execução a mantém atualizada (Lee; Ahn; Yi, 2025, p. 289:1 e 289:2).”
-  Até 2026-11-02, sem os nomes dos três modos, que a frase seguinte
-  glosava um a um; no corte do que vem antes dos objetivos, ficou uma
-  glosa por lado em cada eixo (decisão do autor), e os nomes entraram
-  nesta. A fonte trata do React; nos outros dois modos, a frase é do
-  autor, e a seção 2 diz cada um. Até 2026-11-01, “Nos declarativos, o programador
-  descreve [...] (Lee; Ahn; Yi, 2025, p. 289:1 e 289:2; SolidJS, 2026)”;
-  no corte da introdução, os três parágrafos dos modos viraram um, e o
-  Solid saiu da introdução (decisão do autor).
-- Trecho: “A React component is a function that serves as a declarative
-  specification of a UI, which is read by the React runtime to render the
-  interface.” (289:1); “the same component is called for both creating a new
-  view and updating an existing view” (289:2).
-- Lido em: =acervo/lee2025-react-trace.pdf=, p. 1 e 2 do PDF (paginação da ACM impressa
-  na cópia do arXiv).
-- Observação: substitui Sperber e Schlegel (2025, p. 32), cujo trecho cobria
-  o React pelo MVU e o Angular pelo pré-processador; com o Angular fora da
-  análise, e com a fronteira entre os dois declarativos apoiada em Lee, Ahn
-  e Yi (289:38; decisão do autor de 2026-10-20), a frase fica com o React
-  por esta fonte e o Solid pela documentação dele. Em 2026-10-28, a frase
-  mudou na checagem adversarial: a citação ganhou a p. 289:2, sobre a
-  criação e a atualização da tela.
-- Conferido: 2026-10-24; de novo em 2026-10-28 e 2026-11-02.
 * [[file:../comparacao.org::No React, a tela se monta em JSX][comparacao: No React, a tela se monta em JSX]] (o React reexecuta), p. 289:38
 - Frase: “quando o estado se altera, o React reexecuta o componente
   inteiro (Lee; Ahn; Yi, 2025, p. 289:38), a propagação por

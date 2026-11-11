@@ -16,29 +16,10 @@
 - Lido em: =acervo/disch2025-modal-gui.aceito.pdf=, p. 1 do manuscrito aceito, sem
   a paginação do LNCS; a mesma frase abre a introdução da
   pré-publicação (=acervo/disch2025-modal-gui.pdf=, p. 1). A p. 93 é a primeira do
-  capítulo no LNCS (p. 93-114), como na entrada da introdução.
+  capítulo no LNCS (p. 93-114): o manuscrito aceito tem 22 páginas, como o
+  capítulo, e o trecho fica no meio da primeira (conferido em 2026-11-01);
+  a edição do Springer, paga, não foi vista.
 - Observação: “modelo de programação”, na fonte, é o modo de programar
   dos /frameworks/, e não a célula deste trabalho; a frase do texto evita
   o termo.
 - Conferido: 2026-11-01.
-
-* [[file:../intro.org::As cinco interfaces são implementadas na web][intro: As cinco interfaces são implementadas na web]], p. 93
-- Frase: “Na propagação /manual/, a imperativa, o programador escreve,
-  nos /callbacks/, a alteração do estado e a atualização da tela (Disch;
-  Heegaard; Bahr, 2025, p. 93; Oney; Myers; Brandt, 2012, p. 229).”
-  (Disch sustenta o estado alterado nos /callbacks/.) Até 2026-11-01, a
-  citação tinha também Sperber e Schlegel (2025, p. 28 e 32), que saiu do
-  texto no corte da introdução (decisão do autor). Em 2026-10-15, “por efeitos colaterais” saiu, a pedido
-  do autor, e a frase passou a dizer o que o programador escreve (=AGENTS.md=,
-  “O programador escreve, e o programa executa”).
-- Trecho: “Most modern GUI frameworks use an imperative programming model
-  that is based on shared mutable state that is read and updated via
-  callback functions.” (introdução, logo depois do resumo)
-- Lido em: =acervo/disch2025-modal-gui.aceito.pdf=, p. 1 do manuscrito aceito,
-  conferido em 2026-11-01: ele tem 22 páginas, como o capítulo no LNCS
-  (p. 93-114), e o trecho fica no meio da primeira (linhas 32-34 de 48),
-  igual ao da pré-publicação (=acervo/disch2025-modal-gui.pdf=, p. 1); a edição do
-  Springer, paga, não foi vista.
-- Observação: substitui Meta (2026a), documentação do React, na definição
-  do imperativo (pedido do autor em 2026-10-09).
-- Conferido: 2026-10-09.

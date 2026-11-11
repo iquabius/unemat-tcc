@@ -33,18 +33,6 @@
   palestra), que saiu em 2026-10-09; repõe o custo em defeitos com fonte
   revisada por pares.
 - Conferido: 2026-10-09; de novo em 2026-11-02.
-* [[file:../intro.org::As cinco interfaces são implementadas na web][intro: As cinco interfaces são implementadas na web]], p. 229 (o imperativo)
-- Frase: a mesma do disch2025 acima, na mesma citação; Oney, Myers e
-  Brandt sustentam a atualização da tela escrita nos /callbacks/ (“callbacks
-  that modify the DOM”), como no jQuery e nos Web Components sem
-  biblioteca. “Por efeitos colaterais” saiu da frase em 2026-10-15; em
-  2026-11-01, no corte da introdução, a frase perdeu o fim, “como nos Web
-  Components sem biblioteca” (Mozilla, 2026).
-- Trecho: “JavaScript code defines interactive behaviors with callbacks
-  that modify the DOM using side effects — a paradigm used by most GUI
-  frameworks.” (p. 229)
-- Lido em: =acervo/oney2012-constraintjs.pdf=, p. 1 do PDF (versão da ACM).
-- Conferido: 2026-10-09.
 * [[file:../modelos.org::Um programa orientado a eventos reage ao][modelos: Um programa orientado a eventos reage ao]], p. 230 (barra de ferramentas)
 - Frase: “Uma barra de ferramentas, por exemplo, fica encaixada acima da
   área de trabalho até que o usuário a segure pelo topo, gesto que muda o

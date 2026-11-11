@@ -92,6 +92,128 @@
   valor guardado, mas não o leva à tela, e, até o próximo tique do relógio, o
   tempo exibido não corresponde ao valor guardado [[cite:meyerovich2009][p. 3]].
 
+  #+CAPTION: O núcleo na grade dos modos de orquestração (do evento ao estado) e de propagação (do estado à tela), com uma seta por passo. A linha tracejada separa, em cada eixo, os modos imperativos dos declarativos.
+  #+NAME: fig:grade-do-nucleo
+  #+ATTR_LATEX: :options [htbp]
+  #+begin_figure
+  #+begin_export latex
+  \centering
+  \begin{tikzpicture}[grade]
+    % As tecnologias, uma linha da matriz por fileira de caixas: sequencial;
+    % atribuição em duas (o Web Component e o Lit; o React e o Solid);
+    % mensagem; acumulação em duas (o Solid com RxJS; o React com RxJS
+    % e os derivados). As colunas: manual, por re-renderização, granular,
+    % por combinadores.
+    \matrix[celulas] (g) {
+      |[nucleo, largo] (eff)| \nagradecom{Web Component}{com \textbf{Effect}} & & & \\
+      |[nucleo, largo] (wc)| \nagrade{Web Component} &
+        |[nucleo] (lit)| \nagrade{Lit} & & \\
+      & |[nucleo] (react)| \nagrade{React} &
+        |[nucleo, medio] (solid)| \nagrade{Solid} & \\
+      & |[nucleo] (usered)| \nagradecom[com]{React}{\texttt{useReducer}} &
+        |[nucleo, medio] (solidmsg)| \nagradecom[com]{Solid}{mensagem} & \\
+      & & |[nucleo, medio] (solidrx)| \nagradecom[com]{Solid}{\textbf{RxJS}} &
+        \\
+      & |[nucleo] (reactrx)| \nagradecom[com]{React}{\textbf{RxJS}} & &
+        |[nucleo, maislargo] (reactder)| \nagradecom[com]{React}{derivados no \textbf{RxJS}} \\
+    };
+
+    % As bordas das células, tiradas das caixas: o meio de cada vão entre
+    % colunas e entre fileiras; nas bordas da esquerda e da direita, 0,25 cm
+    % além das caixas, a metade do vão entre colunas, como dentro da grade.
+    \coordinate (x0) at ([xshift=-0.25cm]wc.west);
+    \path (wc.east) -- (lit.west) coordinate[midway] (x1);
+    \path (react.east) -- (solid.west) coordinate[midway] (x2);
+    \path (solidrx.east) -- (solidrx.east -| reactder.west) coordinate[midway] (x3);
+    \coordinate (x4) at ([xshift=0.25cm]reactder.east);
+    \coordinate (y0) at ([yshift=0.3cm]eff.north);
+    \path (eff.south) -- (wc.north) coordinate[midway] (y1);
+    \path (react.south) -- (usered.north) coordinate[midway] (y2);
+    \path (usered.south) -- (solidrx.north) coordinate[midway] (y3);
+    \coordinate (y4) at ([yshift=-0.3cm]reactder.south);
+
+    % Os tons dos cantos e as linhas, atrás das caixas.
+    \begin{scope}[on background layer]
+      \fill[cantoimp] (x0 |- y0) rectangle (x1 |- y2);
+      \fill[cantodec] (x1 |- y2) rectangle (x4 |- y4);
+      \draw[linha] (x0 |- y1) -- (x4 |- y1);
+      \draw[linha] (x0 |- y3) -- (x4 |- y3);
+      \draw[linha] (x2 |- y0) -- (x2 |- y4);
+      \draw[linha] (x3 |- y0) -- (x3 |- y4);
+      \draw[linha] (x0 |- y0) rectangle (x4 |- y4);
+    \end{scope}
+
+    % Propagação, no alto: o título, os lados e os modos.
+    \path (x0 |- y0) -- (x4 |- y0) coordinate[midway] (topo);
+    \path (x0 |- y0) -- (x1 |- y0) coordinate[midway] (topoimp);
+    \path (x1 |- y0) -- (x4 |- y0) coordinate[midway] (topodec);
+    \node[modoalto] at (wc |- y0) {manual};
+    \node[modoalto] at (react |- y0) {por re-renderização};
+    \node[modoalto] at (solid |- y0) {granular};
+    \node[modoalto] at (reactder |- y0) {por combinadores};
+    \node[ladoalto] at (topoimp) {imperativo};
+    \node[ladoalto] at (topodec) {declarativo};
+    \node[eixoalto] at (topo) {Propagação (do estado à tela)};
+
+    % Orquestração, à esquerda: os modos, os lados e o título, girados.
+    \path (x0 |- y0) -- (x0 |- y1) coordinate[midway] (fseq);
+    \path (x0 |- y1) -- (x0 |- y2) coordinate[midway] (fatr);
+    \path (x0 |- y2) -- (x0 |- y3) coordinate[midway] (fmsg);
+    \path (x0 |- y3) -- (x0 |- y4) coordinate[midway] (facu);
+    \node[modoesq] (seq) at (fseq) {sequencial};
+    \node[modoesq, align=right] at (fatr) {por\\atribuição};
+    \node[modoesq, align=right] at (fmsg) {por\\mensagem};
+    \node[modoesq, align=right] (acu) at (facu) {por\\acumulação};
+    \coordinate (xl) at ([xshift=-0.06cm]acu.west);
+    \path (xl |- y0) -- (xl |- y2) coordinate[midway] (ladoimp);
+    \path (xl |- y2) -- (xl |- y4) coordinate[midway] (ladodec);
+    \path (xl |- y0) -- (xl |- y4) coordinate[midway] (ladoeixo);
+    \node[ladoesq] at (ladoimp) {imperativo};
+    \node[ladoesq] at (ladodec) {declarativo};
+    \node[eixoesq] at (ladoeixo) {Orquestração (do evento ao estado)};
+
+    % As divisas entre o imperativo e o declarativo.
+    \draw[divisa] (x1 |- y4) -- ([yshift=0.95cm]x1 |- y0);
+    \draw[divisa] (x4 |- y2) -- ([xshift=-0.3cm]xl |- y2);
+
+    % 1.ª e 2.ª rodadas.
+    \draw[primeiras] (wc) -- (lit);
+    \draw[primeiras] (lit) -- (react);
+    \draw[primeiras] (react) -- (solid);
+    % 3.ª rodada: os seis passos e as duas leituras sem código novo.
+    \draw[terceira] (wc) -- (eff);
+    \draw[terceira] (react) -- (usered);
+    \draw[terceira] (usered) -- (reactrx);
+    \draw[terceira] (solid) -- (solidmsg);
+    \draw[terceira] (solidmsg) -- (solidrx);
+    \draw[terceira] (reactrx) -- (reactder);
+    \draw[leitura] (usered) -- (solidmsg);
+    \draw[leitura] (reactrx.north east) -- (solidrx.south west);
+
+    % Legenda, em duas linhas centradas sob a grade.
+    \path (x0 |- y4) -- (x4 |- y4) coordinate[midway] (base);
+    \matrix[matrix of nodes, anchor=north, column sep=3pt, inner sep=0pt,
+        nodes={anchor=base west, font=\scriptsize}] (leg1)
+        at ([yshift=-0.35cm]base) {
+      |[amostra, fill=corcantoimp, draw=black!25]| {} & imperativo nos dois eixos &[0.45cm]
+      |[amostra, cantodec, draw=black!25]| {} & declarativo nos dois eixos \\
+    };
+    \matrix[matrix of nodes, anchor=north, column sep=3pt, inner sep=0pt,
+        nodes={anchor=base west, font=\scriptsize}] (leg2)
+        at ([yshift=-0.25cm]leg1.south) {
+      |[amostra]| {} & passo da 1.ª e da 2.ª rodadas &[0.45cm]
+      |[amostra]| {} & passo da 3.ª rodada &[0.45cm]
+      |[amostra]| {} & leitura da 3.ª rodada, sem código novo \\
+    };
+    \draw[primeiras] (leg2-1-1.west) -- (leg2-1-1.east);
+    \draw[terceira] (leg2-1-3.west) -- (leg2-1-3.east);
+    \draw[leitura] (leg2-1-5.west) -- (leg2-1-5.east);
+  \end{tikzpicture}
+
+  \small Fonte: elaborado pelo autor.
+  #+end_export
+  #+end_figure
+
   O Lit se constrói sobre o Web Component: o componente continua uma classe que
   o navegador chama como elemento personalizado, mas a alteração de uma
   propriedade reativa agenda um ciclo de atualização, que chama de novo o
