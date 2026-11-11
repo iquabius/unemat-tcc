@@ -234,15 +234,21 @@ edita o `spec.md` direto, sem proposta nem
 arquivamento: um commit que muda a especificação, o teste de conformidade
 e os arquivos da interface que citam a regra, com `npm run
 conferir-especificacao` antes, e depois um commit por tecnologia, na mesma
-ordem em todas (ADR 0029). A troca de um nome do domínio vai num commit
-só, com todas as tecnologias, porque um commit por tecnologia quebraria a
-construção das outras. O nome que sai do domínio quebra a construção do
-mesmo jeito: sai no commit da última tecnologia da análise que o usa, e
-não no da especificação, como o `ESPERA_MS` da Busca em 2026-10-17. O
-`cenas.mts` que muda com a regra nova, com nome que sai ou sem ele, vai
-no commit da última tecnologia, porque, num commit anterior, as cenas
-novas mudariam as capturas das tecnologias que ainda seguem a regra
-antiga. O porquê de cada commit vai na mensagem dele.
+ordem em todas (ADR 0029). O nome novo do domínio entra no commit da
+especificação, que vem antes de todas as tecnologias que o importam, como
+o `CanalDaSessao` e o `AVISO_DE_SAIDA` do Login em 2026-11-11. O estilo
+do controle novo, no `estilo.css`, entra no commit da primeira
+tecnologia que o mostra, como o do Exibir do Login, no do Web
+Component: o `--conferir` desse commit diz se ele mudou as capturas das
+outras. A troca de um nome do domínio vai num commit só, com todas as
+tecnologias, porque um commit por tecnologia quebraria a construção das
+outras. O nome que sai do domínio quebra a construção do mesmo jeito:
+sai no commit da última tecnologia da análise que o usa, e não no da
+especificação, como o `ESPERA_MS` da Busca em 2026-10-17. O `cenas.mts`
+que muda com a regra nova, com nome que sai ou sem ele, vai no commit
+da última tecnologia, porque, num commit anterior, as cenas novas
+mudariam as capturas das tecnologias que ainda seguem a regra antiga. O
+porquê de cada commit vai na mensagem dele.
 
 Passos do *delta spec*:
 
