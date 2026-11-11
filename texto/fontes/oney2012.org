@@ -33,7 +33,7 @@
   palestra), que saiu em 2026-10-09; repõe o custo em defeitos com fonte
   revisada por pares.
 - Conferido: 2026-10-09; de novo em 2026-11-02.
-* [[file:../intro.org::As sete interfaces são implementadas na web][intro: As sete interfaces são implementadas na web]], p. 229 (o imperativo)
+* [[file:../intro.org::As cinco interfaces são implementadas na web][intro: As cinco interfaces são implementadas na web]], p. 229 (o imperativo)
 - Frase: a mesma do disch2025 acima, na mesma citação; Oney, Myers e
   Brandt sustentam a atualização da tela escrita nos /callbacks/ (“callbacks
   that modify the DOM”), como no jQuery e nos Web Components sem

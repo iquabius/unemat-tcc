@@ -22,7 +22,7 @@
   o termo.
 - Conferido: 2026-11-01.
 
-* [[file:../intro.org::As sete interfaces são implementadas na web][intro: As sete interfaces são implementadas na web]], p. 93
+* [[file:../intro.org::As cinco interfaces são implementadas na web][intro: As cinco interfaces são implementadas na web]], p. 93
 - Frase: “Na propagação /manual/, a imperativa, o programador escreve,
   nos /callbacks/, a alteração do estado e a atualização da tela (Disch;
   Heegaard; Bahr, 2025, p. 93; Oney; Myers; Brandt, 2012, p. 229).”

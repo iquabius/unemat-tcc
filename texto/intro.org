@@ -161,28 +161,28 @@ desempenho e o tempo de resposta da interface [[cite:khalili2026][p. 2250]].
    declarativo, em interfaces típicas da web, em TypeScript.
    Especificamente:
 
-   - implementar com Web Component, Lit, React e Solid sete interfaces gráficas;
-   - estender as sete e refatorar três delas, sem mudar o comportamento, um modo
-     de cada vez;
+   - implementar com Web Component, Lit, React e Solid cinco interfaces
+     gráficas;
+   - estender as cinco e refatorar duas delas, sem mudar o comportamento, um
+     modo de cada vez;
    - avaliar pelas 14 [[glspl:dc]] as implementações iniciais, as estendidas e
      as refatoradas;
    - sintetizar, por [[gls:exigencia]], a [[gls:posicao]] de cada
      [[gls:modelo-prog]] nas [[glspl:dc]] e, à parte, a adequação dela à
      procura, à compreensão e à modificação, por critérios declarados.
 
-   @@latex:\notamudou[inline]{No projeto, o objetivo geral era demonstrar e analisar conceitos declarativos de PF e PR, e o primeiro objetivo específico, demonstrar a programação declarativa com a PF, se cumpria com programas de processamento de listas. Esse primeiro objetivo vai para a seção \ref{chap:prog}, porque fundamentar conceitos não responde à pergunta, e \textbf{sai dos objetivos}. Os \enquote{programas concretos} em JavaScript passam a sete interfaces em TypeScript, e as DCs, que o projeto não listava, passam às 14 da lista completa.}@@
+   @@latex:\notamudou[inline]{No projeto, o objetivo geral era demonstrar e analisar conceitos declarativos de PF e PR, e o primeiro objetivo específico, demonstrar a programação declarativa com a PF, se cumpria com programas de processamento de listas. Esse primeiro objetivo vai para a seção \ref{chap:prog}, porque fundamentar conceitos não responde à pergunta, e \textbf{sai dos objetivos}. Os \enquote{programas concretos} em JavaScript passam a cinco interfaces em TypeScript, e as DCs, que o projeto não listava, passam às 14 da lista completa.}@@
 
   A pesquisa, exploratória, é @@latex:\realce{@@uma avaliação
   qualitativa@@latex:}\notapergunta[acima=2cm,list,prepend,caption={\textbf{2. Classificação do método}}]{no projeto, estudo de casos múltiplos (Yin 2001). O estudo de caso pede um fenômeno no seu contexto real (Runeson e Höst 2009), e aqui as interfaces se constroem para a comparação. \textbf{Essa troca configura uma mudança de tema para a coordenação do curso?}}@@,
   pelas [[glspl:dc]], de implementações de um mesmo conjunto de interfaces, um
   [[gls:benchmark]] [[cite:kiss2014][p. 114]].
   Fora o Contador, as interfaces trazem [[glspl:exigencia]]: as de
-  [[gls:combinacao]] pesam na Busca com Sugestões, no Login com Quarentena e no
-  Placar ao Vivo, e as de [[gls:gerenciamento]], na Reserva de Passagem, na
-  Planilha e no Desenhador de Círculos.
+  [[gls:combinacao]] pesam no Login com Quarentena e no Placar ao Vivo, e as de
+  [[gls:gerenciamento]], na Reserva de Passagem e na Planilha.
 
-  As sete interfaces são implementadas na web por quatro [[glspl:tecnologia]], o
-  Web Component, o Lit, o React e o Solid, que formam o [[gls:nucleo]], em
+  As cinco interfaces são implementadas na web por quatro [[glspl:tecnologia]],
+  o Web Component, o Lit, o React e o Solid, que formam o [[gls:nucleo]], em
   passos que mudam um modo de um eixo de cada vez (Figura
   [[ref:fig:grade-do-nucleo]]).
   Na [[gls:propagacao]] /manual/, a imperativa, o programador escreve, nos
@@ -203,9 +203,9 @@ desempenho e o tempo de resposta da interface [[cite:khalili2026][p. 2250]].
   declara no Apêndice ref:apend:ia.
 
   A avaliação se faz em três [[glspl:rodada]].
-  A primeira constrói as sete interfaces no [[gls:nucleo]] e responde à
+  A primeira constrói as cinco interfaces no [[gls:nucleo]] e responde à
   {{{p1}}}; a segunda as estende e responde à {{{p11}}}; a terceira refatora
-  três delas, a Busca, o Login e o Placar ao Vivo, e responde à {{{p12}}}.
+  duas delas, o Login e o Placar ao Vivo, e responde à {{{p12}}}.
   Em cada [[gls:rodada]], a avaliação percorre as 14 [[glspl:dc]], e uma
   tabela-síntese reúne o [[gls:perfil]] de cada [[gls:modelo-prog]], que também
   se lê por [[gls:exigencia]].
@@ -378,9 +378,9 @@ desempenho e o tempo de resposta da interface [[cite:khalili2026][p. 2250]].
   ou ao longo da manutenção fica de fora.
   O desempenho também fica fora, porque não aparece no código-fonte.
   O autor reuniu as interfaces gráficas do [[gls:benchmark]] para este trabalho,
-  seis delas adaptadas de fontes publicadas que a seção ref:chap:cases
-  apresenta, e escolheu as mudanças da segunda [[gls:rodada]] com protótipos e
-  parte das implementações da primeira, antes da avaliação.
+  todas adaptadas de fontes publicadas que a seção ref:chap:cases apresenta, e
+  escolheu as mudanças da segunda [[gls:rodada]] com protótipos e parte das
+  implementações da primeira, antes da avaliação.
   Um /benchmark/ criado por um pesquisador só e pouco usado tende a ter menos
   impacto que um adotado por uma comunidade [[cite:sim2003][p. 76]].
   Uma [[gls:exigencia]] que só uma interface traz fica marcada na síntese,
@@ -390,8 +390,8 @@ desempenho e o tempo de resposta da interface [[cite:khalili2026][p. 2250]].
   tem uma [[gls:tecnologia]] no [[gls:nucleo]], ou duas, no caso do Lit e do
   React, e o [[gls:perfil]] dele generaliza a partir delas.
   Os passos também isolam pouco: o do Web Component ao Lit muda também a
-  [[gls:montagem]] das partes repetidas e, em duas interfaces, a alteração do
-  estado, do lugar à cópia.
+  [[gls:montagem]] das partes repetidas e, na Planilha, a alteração do estado,
+  do lugar à cópia.
   A análise separa pelo [[gls:sinal-escrito]] na [[gls:notacao]] o que vem de
   cada mudança.
   Atribuir as diferenças aos passos supõe que eles se somam, o que só o quadrado
