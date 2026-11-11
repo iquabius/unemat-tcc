@@ -41,7 +41,7 @@ const DATA_FIXA = new Date("2026-09-26T12:00:00");
 async function cenasDo(gui: string): Promise<Cenas> {
   const arquivo = path.join(IMPLEMENTACOES, gui, "cenas.mts");
   if (!existsSync(arquivo)) return { inicial: async () => {} };
-  return (await import(arquivo)).cenas;
+  return ((await import(arquivo)) as { cenas: Cenas }).cenas;
 }
 
 const argumentos = process.argv.slice(2);

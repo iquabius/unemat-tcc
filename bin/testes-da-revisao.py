@@ -29,13 +29,13 @@ O que muda escolhe o que roda:
 - um arquivo de scripts/ com uma pasta tests/ ao lado, como os da skill
   escrita-academica: a unittest de tests/;
 - interfaces-graficas/<interface>/: o teste de conformidade e as capturas
-  (--conferir) dela, a especificação e a formatação;
+  (--conferir) dela, a especificação, a formatação e o lint;
 - interfaces-graficas/openspec/: a especificação;
 - interfaces-graficas/autorais/: nada, porque o código dali está
   congelado;
 - o resto de interfaces-graficas/ (package.json, capturar.mts...): o teste
-  de conformidade e as capturas de todas as interfaces, a especificação
-  e a formatação;
+  de conformidade e as capturas de todas as interfaces, a especificação,
+  a formatação e o lint;
 - .dir-locals.el: a unittest de bin/;
 - .config/revisao, .tool-versions, ou nenhuma base: tudo.
 
@@ -57,6 +57,7 @@ DEPENDENCIAS = {f"{IMPL}/package.json", f"{IMPL}/package-lock.json"}
 
 ESPECIFICACAO = ("especificação", IMPL, ["npm", "run", "-s", "conferir-especificacao"])
 FORMATACAO = ("formatação", IMPL, ["npm", "run", "-s", "conferir-formatacao"])
+LINT = ("lint", IMPL, ["npm", "run", "-s", "lint"])
 
 
 def git(*args):
@@ -181,6 +182,7 @@ def escolher(arquivos, testes, guis, tudo=False):
         plano.append(ESPECIFICACAO)
     if impl:
         plano.append(FORMATACAO)
+        plano.append(LINT)
         escolhidas = [] if todas else sorted(guis_mudadas)
         plano.append(conformidade(escolhidas))
         plano.append(capturas(escolhidas))

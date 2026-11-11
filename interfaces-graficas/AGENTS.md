@@ -540,7 +540,39 @@ sem biblioteca de BDD:
   "Só as dependentes" da Planilha, se encadeia num `e` dentro do
   anterior;
 - `test(...)` fica para a verificação técnica avulsa, como uma função
-  pura do domínio, e não para um cenário.
+  pura do domínio, e não para um cenário. Ele se escreve fora do
+  `emCadaImplementacao`: dentro dele, a conferência da execução (abaixo)
+  o reprova como fora da especificação.
+
+O cenário não se foca nem se pula, e nada muda o que conta como
+aprovado. O `it.only`, o `it.skip`, o `it("x", { only: true }, fn)` e o
+`it` sem função reprovam já no `npm run lint` (seção "Formatação"),
+pelas regras `no-focused-tests` e `no-disabled-tests` do Vitest, mas o
+lint lê a sintaxe e deixa passar formas como o `it.todo`, o `skipIf` e
+as opções numa variável. A garantia vem da execução, que vê o que o
+Vitest de fato rodou, em qualquer forma escrita:
+
+- o `allowOnly: false` do `interfaces-graficas/vitest.config.mts` faz
+  falhar o cenário focado;
+- o `conformidade.mts` compara o que rodou com o `spec.md`: em cada
+  tecnologia escolhida, cada cenário (o requisito e o nome) tem de
+  rodar uma vez e terminar aprovado. Isso reprova o cenário pulado
+  (`skip`, `todo`, `skipIf`, `runIf`, o `ctx.skip()`), o que não
+  chegou a rodar e o que nunca se registrou, como o `it` num `if`; o
+  que roda duas vezes, como no `it.for` e no `describe.each`, que não
+  marcam as opções do teste; e o teste que a especificação não tem,
+  como o de nome formatado em cada linha. Reprova também o que leva
+  `fails`, que aprova o que falha, `retry`, que o deixa tentar de novo,
+  `repeats`, que o repete, `each`, que marca o teste que o `it.each`
+  gera, ou `concurrent`, que rodaria os cenários ao mesmo tempo sobre a
+  única página da `Tela`.
+
+A execução não distingue o cenário escrito como `function*`, que o
+Vitest aprova sem rodar o corpo: esse fica só com o lint, por um
+`no-restricted-syntax` nos testes de conformidade e em `conformidade/`,
+de onde o teste pode tirar a função que passa ao `it`; a que vem de
+outro arquivo escapa. O `npm run conferir-especificacao` não olha nada
+disso, só a ligação entre os nomes na sintaxe (seção "Formato").
 
 De `interfaces-graficas/`, o teste roda por um comando, com os filtros
 do `npm run capturas`:
@@ -552,12 +584,13 @@ npm run conformidade -- <interface>[/<tecnologia>] ...
 Sem filtro, roda todas as interfaces. O comando passa os filtros ao
 Vitest (`conformidade.mts`), que constrói e serve cada implementação uma
 vez e abre, antes de cada cenário, uma página nova em pt-BR, com o
-relógio falso; sai com erro se um cenário falhar, se uma implementação
-escolhida ficar sem cenário aprovado ou se a interface escolhida não
-tiver teste. O teste não se cola mais no console. Rode-o antes de cada
-commit que mude uma implementação, o `dominio.ts` ou o teste da
-interface. No commit do módulo de cenários de uma mudança (passo 3 do
-*delta spec*), nenhuma pasta tem a mudança, e todas passam.
+relógio falso; sai com erro se um cenário falhar, faltar ou ficar
+fora da forma numa implementação escolhida (os parágrafos acima) ou
+se a interface escolhida não tiver teste. O teste não se cola mais no
+console. Rode-o antes de cada commit que mude uma implementação, o
+`dominio.ts` ou o teste da interface. No commit do módulo de cenários
+de uma mudança (passo 3 do *delta spec*), nenhuma pasta tem a mudança,
+e todas passam.
 
 O `bin/testes-da-revisao.py` o roda nas interfaces que o ramo muda.
 
@@ -631,6 +664,32 @@ conferir-formatacao` falha se algum arquivo estiver fora do padrão. Rode o
 formatação vai num commit à parte, sem lógica, com as capturas
 conferidas.
 
+O lint é o ESLint 10.14.0, com o `typescript-eslint` 8.72.2 e o
+`@vitest/eslint-plugin` 1.6.28, fixados em
+`interfaces-graficas/package.json` (decisões do autor de 2026-11-10,
+tcc-fnov). A configuração, `interfaces-graficas/eslint.config.mjs`,
+liga:
+
+- o `recommendedTypeChecked` do `typescript-eslint`, as regras que leem
+  os tipos, nos testes de conformidade, em `conformidade/` e nos scripts
+  `.mts` da raiz, pelo `interfaces-graficas/tsconfig.json`, que só
+  existe para eles e pede o `@types/node` 24.19.2, também fixado no
+  `package.json`; as implementações ficam de fora, porque são o
+  código que a análise lê, e a regra mudaria o que se compara, e o
+  `dist/` e `autorais/` também; o comentário `eslint-disable` que não
+  desliga nada é erro (`reportUnusedDisableDirectives`);
+- as regras `no-focused-tests` e `no-disabled-tests` do Vitest, como
+  erro, nos `<interface>/conformidade.test.ts` (seção "Teste de
+  conformidade na web");
+- um `no-restricted-syntax` contra a `function*`, nos testes de
+  conformidade e em `conformidade/` (a mesma seção).
+
+De `interfaces-graficas/`, `npm run lint` falha em qualquer erro ou
+aviso. Rode-o antes de cada commit de código, com o `formatar`. O
+`bin/testes-da-revisao.py` o roda sempre que roda a formatação, no
+ramo que muda o código de `interfaces-graficas/` fora de `autorais/`,
+porque a configuração e as dependências também mudam o resultado dele.
+
 ## Ambiente
 
 - Node pelo asdf, na versão do `.tool-versions` da raiz. Se `node` não
@@ -657,10 +716,10 @@ conferidas.
 antes das implementações, uma pasta por *sandbox*, com o nome dele. É
 registro congelado: não se edita, não compila, não se testa, não se
 formata nem se captura. Os *workspaces*, o `npm run capturas`, o `npm
-run conformidade` e o `npm run conferir-especificacao` não o alcançam,
-e a contagem de linhas da concisão (ADR 0017), quando for escrita,
-também o deixa de fora. O `README.org` de lá diz de onde veio cada
-pasta.
+run conformidade`, o `npm run conferir-especificacao` e o `npm run
+lint` não o alcançam, e a contagem de linhas da concisão (ADR 0017),
+quando for escrita, também o deixa de fora. O `README.org` de lá diz
+de onde veio cada pasta.
 
 Código que sai da análise sai do repositório, com `git rm`, num commit
 só de remoção, com as capturas da tecnologia, que cita o ADR que o tirou

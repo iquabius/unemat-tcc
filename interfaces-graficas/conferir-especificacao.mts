@@ -22,34 +22,30 @@
 // como texto literal, senão o script acusa. O script lê o arquivo pela
 // árvore sintática do TypeScript: o it pertence à chamada de requisito que
 // o contém, o que fica fora de todas se acusa, e um requisito dentro de
-// outro também. O it.<nome> e o it[...] (it.only, it.skip, it.each,
-// it["only"]) se acusam: o Vitest pula o cenário, roda só ele ou o repete.
-// Pelo mesmo motivo, o it tem de levar, depois do nome, a função escrita
-// ali, uma arrow ou uma function sem *, e, se vier, só o tempo limite como
-// número literal: o it("x", { only: true }, fn) e o it("x"), um todo, se
-// acusam. O it("x", f), com a função ou as opções numa variável, também,
-// porque a árvore sintática não diz se f é uma função ou um objeto de
-// opções. O que a função faz ao rodar, como o ctx.skip() do contexto do
-// teste, não se confere. Parênteses, !, as, satisfies, <T>it e it<T> não
-// escondem o nome, nem no acesso nem na chamada, nem a função e o tempo
-// limite: (it)("x") é it("x"). Nos testes, o nome it fica com o Vitest:
-// o it.textContent de uma variável it também se acusa. O código de
-// autorais/, que não é de nenhuma interface, não é conferido.
+// outro também. Parênteses, !, as, satisfies, <T>it e it<T> não escondem
+// o nome da chamada: (it)("x") é it("x"). O código de autorais/, que não é
+// de nenhuma interface, não é conferido.
+//
+// A forma do it (it.only, it.skip, it.each, as opções) não se confere
+// aqui: o npm run lint acusa o cenário focado ou pulado pela sintaxe, e o
+// npm run conformidade o reprova pelo que o Vitest rodou
+// (interfaces-graficas/AGENTS.md, seção "Teste de conformidade na web").
+// O it.only("x"), o it.skip("x") e o it.each(...)("x") não são chamadas de
+// it: sem outro it("x"), o cenário x sai como faltando.
 
 import { spawnSync } from "node:child_process";
 import { existsSync } from "node:fs";
 import { readFile, readdir } from "node:fs/promises";
 import path from "node:path";
 import ts from "typescript";
+import { SPECS, lerEspecificacao } from "./especificacao.mts";
 
 const IMPLEMENTACOES = import.meta.dirname;
-const SPECS = path.join(IMPLEMENTACOES, "openspec", "specs");
 const OPENSPEC = path.join(IMPLEMENTACOES, "node_modules", ".bin", "openspec");
 const EXTENSOES = new Set([".js", ".ts", ".mts"]);
 const FORA = new Set(["node_modules", "dist", "capturas", ".angular"]);
 
 const semShallNemMust = /should contain SHALL or MUST/;
-const titulo = /^(###|####)\s+(Requirement|Scenario):\s*(.+?)\s*$/gm;
 
 type Validacao = {
   items: {
@@ -79,7 +75,7 @@ if (validate.error) {
 }
 let validacao: Validacao;
 try {
-  validacao = JSON.parse(validate.stdout);
+  validacao = JSON.parse(validate.stdout) as Validacao;
 } catch {
   console.error(
     `openspec validate saiu com ${validate.status} sem JSON:`,
@@ -112,8 +108,7 @@ async function arquivos(pasta: string): Promise<string[]> {
 }
 
 // A expressão sob parênteses, !, as, satisfies, <T>it e it<T>, que não
-// mudam o valor: (it).only e it!.only são o it.only, e o it com a função
-// entre parênteses ainda a leva escrita ali.
+// mudam o valor: (it)("x") e it!("x") são o it("x").
 function desembrulhar(expressao: ts.Expression): ts.Expression {
   let e = expressao;
   while (
@@ -152,18 +147,13 @@ for (const gui of guis) {
     );
     continue;
   }
-  const spec = await readFile(arquivoSpec, "utf8");
-  // Cada cenário com o requisito em que está.
-  const requisitos: string[] = [];
-  const cenarios = new Map<string, string>();
-  const nomesDosCenarios: string[] = [];
-  for (const [, , tipo, nome] of spec.matchAll(titulo)) {
-    if (tipo === "Requirement") requisitos.push(nome);
-    else {
-      nomesDosCenarios.push(nome);
-      cenarios.set(nome, requisitos.at(-1) ?? "");
-    }
-  }
+  const especificacao = await lerEspecificacao(gui);
+  const { requisitos } = especificacao;
+  // O requisito de cada cenário, pelo nome do cenário.
+  const cenarios = new Map(
+    especificacao.cenarios.map(({ requisito, nome }) => [nome, requisito]),
+  );
+  const nomesDosCenarios = especificacao.cenarios.map(({ nome }) => nome);
   for (const nome of repetidos(nomesDosCenarios)) {
     problemas.push(`${gui}: cenário repetido no spec.md: "${nome}"`);
   }
@@ -193,21 +183,6 @@ for (const gui of guis) {
     // árvore sintática, e não a última escrita antes dele.
     const visitar = (no: ts.Node, req: string | null) => {
       let dentro = req;
-      if (
-        (ts.isPropertyAccessExpression(no) ||
-          ts.isElementAccessExpression(no)) &&
-        nomeDe(no.expression) === "it"
-      ) {
-        // it.only, it.skip, it.each, it["only"]: o Vitest pula o cenário,
-        // roda só ele ou o repete, e o nome dele não é o de um it(...)
-        // simples. O it.<nome> e o it[...] se acusam, chamados ou não, com
-        // template ou sem.
-        const linha =
-          fonte.getLineAndCharacterOfPosition(no.getStart()).line + 1;
-        achados.push(
-          `${relativo}:${linha}: ${no.getText(fonte)} no lugar de it(...)`,
-        );
-      }
       const funcao = ts.isCallExpression(no) ? nomeDe(no.expression) : null;
       if (
         ts.isCallExpression(no) &&
@@ -223,28 +198,6 @@ for (const gui of guis) {
           );
         } else if (funcao === "it") {
           its.push([nome.text, req]);
-          // it(nome, opções, fn) e it(nome) mudam o que roda: as opções
-          // trazem only, skip, todo, fails, concurrent, repeats, retry e
-          // tags, e o it sem função é um todo. O cenário é it(nome, fn),
-          // com a função escrita ali, e só o tempo limite em número pode
-          // vir depois dela. A function* devolve um iterador, que o Vitest
-          // aprova sem rodar o corpo.
-          const [, segundo, tempo, ...resto] = no.arguments;
-          const corpo = segundo && desembrulhar(segundo);
-          const funcaoEscrita =
-            corpo !== undefined &&
-            (ts.isArrowFunction(corpo) ||
-              (ts.isFunctionExpression(corpo) && !corpo.asteriskToken));
-          if (
-            !funcaoEscrita ||
-            (tempo !== undefined &&
-              !ts.isNumericLiteral(desembrulhar(tempo))) ||
-            resto.length > 0
-          ) {
-            achados.push(
-              `${relativo}:${linha}: it("${nome.text}", ...) fora da forma it(nome, função[, tempo em número])`,
-            );
-          }
         } else if (req !== null) {
           achados.push(
             `${relativo}:${linha}: o requisito "${nome.text}" está dentro do "${req}"`,

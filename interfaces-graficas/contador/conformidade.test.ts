@@ -52,7 +52,7 @@ await emCadaImplementacao("contador", tela, {}, () => {
             }
           },
           () => {
-            it("2 cada clique soma 1", async () => {
+            it("2 cada clique soma 1", () => {
               expect(valores).toEqual(["1", "2", "3"]);
             });
           },
