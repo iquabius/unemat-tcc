@@ -5,7 +5,9 @@ detalhe e a barra "Anterior"/"Próximo", na primeira rodada (tcc-n2nx),
 pela regra de =interfaces-graficas/AGENTS.md=, seção "Receita, fontes e
 registro de cada passo". O código anterior da pasta é de antes da regra
 e não tem registro. O passo do Web Component, que veio antes e mudou o
-domínio e o =estilo.css=, está em =../web-component/README.org=.
+domínio e o =estilo.css=, está em =../web-component/README.org=. O
+último item de "Passos feitos" registra um passo posterior, de
+2026-11-11: o =andar(passo)=.
 
 * Receita
 
@@ -98,6 +100,23 @@ domínio e o =estilo.css=, está em =../web-component/README.org=.
   7. A cena =selecionado= do =cenas.mts=: os dois lotes e o clique na
      linha do GRE × INT, com a linha marcada, o painel de detalhe e os
      dois botões habilitados, igual nas quatro tecnologias.
+  8. Em 2026-11-11, depois da revisão do ramo da seleção do jogo, o
+     =andar(passo, botao, outro)= passou a =andar(passo)=: a chamada com
+     os botões na ordem trocada compilava, porque os dois são
+     =HTMLButtonElement=, e o =andar()= procuraria o foco no botão que
+     não foi clicado: quando o clicado fica desabilitado, o foco não
+     passa ao outro. A receita, igual nas quatro pastas e escrita antes
+     da primeira: o =andar()= escolhe os dois botões pelo passo, e cada
+     chamada passa só o passo; os cenários "5 o próximo que fica
+     desabilitado passa o foco ao anterior" e "5 o anterior que fica
+     desabilitado passa o foco ao próximo" a conferem; os passos são a
+     assinatura com a escolha dos botões, as duas chamadas, e a
+     conformidade e as capturas, que não mudam. Aqui, os dois botões são
+     as variáveis do =ref=, e as chamadas, os dois =onClick=. Nenhuma
+     fonte da forma idiomática se buscou: a mudança só leva a escolha
+     dos botões para dentro do =andar()=, sem API nova da tecnologia.
+     Conformidade: 38 de 38, e as capturas ficaram iguais às
+     versionadas.
 
 * Decisões e APIs
 
@@ -207,6 +226,11 @@ domínio e o =estilo.css=, está em =../web-component/README.org=.
   - o efeito da conexão sem o =onCleanup=, que já existia e a seleção
     não mudou: 13 cenários, entre eles os dois da pausa no painel de
     detalhe.
+
+  Depois do =andar(passo)= (passo 8 acima), os botões trocados, com o
+  =passo < 0= da escolha trocado por =passo > 0=: só os dois cenários
+  do foco, "5 o próximo que fica desabilitado passa o foco ao anterior"
+  e "5 o anterior que fica desabilitado passa o foco ao próximo".
 
 * Para o autor confirmar
 
