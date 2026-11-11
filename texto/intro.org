@@ -231,17 +231,17 @@ desempenho e o tempo de resposta da interface [[cite:khalili2026][p. 2250]].
     % e os derivados). As colunas: manual, por re-renderização, granular,
     % por combinadores.
     \matrix[celulas] (g) {
-      |[nucleo, largo] (eff)| \nagradecom{Web Component}{com Effect} & & & \\
+      |[nucleo, largo] (eff)| \nagradecom{Web Component}{com \textbf{Effect}} & & & \\
       |[nucleo, largo] (wc)| \nagrade{Web Component} &
         |[nucleo] (lit)| \nagrade{Lit} & & \\
       & |[nucleo] (react)| \nagrade{React} &
         |[nucleo, medio] (solid)| \nagrade{Solid} & \\
-      & |[nucleo] (usered)| \nagradecom{React}{com \texttt{useReducer}} &
-        |[nucleo, medio] (solidmsg)| \nagradecom{Solid}{com mensagem} & \\
-      & & |[nucleo, medio] (solidrx)| \nagradecom{Solid}{com RxJS} &
+      & |[nucleo] (usered)| \nagradecom[com]{React}{\texttt{useReducer}} &
+        |[nucleo, medio] (solidmsg)| \nagradecom[com]{Solid}{mensagem} & \\
+      & & |[nucleo, medio] (solidrx)| \nagradecom[com]{Solid}{\textbf{RxJS}} &
         \\
-      & |[nucleo] (reactrx)| \nagradecom{React}{com RxJS} & &
-        |[nucleo, maislargo] (reactder)| \nagradecom{React}{com derivados no RxJS} \\
+      & |[nucleo] (reactrx)| \nagradecom[com]{React}{\textbf{RxJS}} & &
+        |[nucleo, maislargo] (reactder)| \nagradecom[com]{React}{derivados no \textbf{RxJS}} \\
     };
 
     % As bordas das células, tiradas das caixas: o meio de cada vão entre
