@@ -7,34 +7,43 @@ evento, como o estado chega à tela e quanto cada componente abrange.
 
 ## Estado
 
-O componente deve guardar quatro estados: se o painel está em pausa; os
+O componente deve guardar cinco estados: se o painel está em pausa; os
 dois últimos lotes juntos, o atual e o anterior, que mudam juntos; a hora
-em que chegou o último lote; e a hora do último tique do relógio. É a
+em que chegou o último lote; a hora do último tique do relógio; e o código
+do jogo selecionado, nenhum na abertura, que prende a seleção à identidade
+do jogo, e não à posição da linha (E7). É a
 estrutura do React, que agrupa o que muda junto (react.dev, *Choosing the
 State Structure*). A conexão aberta e o relógio são estado da
 coordenação, que a tela não mostra: a tela mostra a pausa, e não a
 conexão.
 
 - **Web Component**: campos privados da classe, com a conexão aberta no
-  lugar da pausa, só o último lote, porque escreve os gols novos na
-  chegada do lote, e sem a hora do tique (seção Declarado).
-- **Lit**: `@state()` para os quatro estados da tela, e campos privados
+  lugar da pausa e sem a hora do tique (seção Declarado). Guarda os dois
+  lotes, como as outras três: escreve os gols novos da tabela na
+  chegada do lote, mas o painel de detalhe os recalcula a cada seleção,
+  também entre dois lotes (decisão do autor de 2026-11-10).
+- **Lit**: `@state()` para os cinco estados da tela, e campos privados
   para a conexão e o relógio.
-- **React**: `useState` para os quatro.
-- **Solid**: sinais para os quatro.
+- **React**: `useState` para os cinco.
+- **Solid**: sinais para os cinco.
 
 ## Derivado
 
 A situação, o texto do "Atualizado há", o placar, o tempo, os gols novos,
-o alerta do palpite e o texto do botão de pausa devem sair do estado a
-cada atualização da tela, pelas funções do domínio.
+o alerta do palpite, o texto do botão de pausa, a marca da linha
+selecionada, o painel de detalhe e o "disabled" do "Anterior" e do
+"Próximo" devem sair do estado a cada atualização da tela, pelas funções
+do domínio. A tabela e o painel de detalhe leem o mesmo código
+selecionado, sem cópia do jogo.
 
 ## Eventos
 
 O lote que chega deve passar o atual a anterior, guardar o novo e a hora
 da chegada; o tique do relógio guarda a hora; o botão de pausa inverte a
-pausa e fecha ou abre a conexão. A entrada na página abre a conexão e o
-relógio, e a saída fecha os dois.
+pausa e fecha ou abre a conexão; o clique numa linha, e o Enter ou o
+Espaço com o foco nela, guardam o código do jogo dela; o "Anterior" e o
+"Próximo" guardam o do jogo vizinho nos jogos do domínio. A entrada na
+página abre a conexão e o relógio, e a saída fecha os dois.
 
 - **Web Component** e **Lit**: o tratador do botão fecha ou abre a
   conexão, e o `connectedCallback` e o `disconnectedCallback` cuidam da
@@ -46,12 +55,16 @@ relógio, e a saída fecha os dois.
 
 As quatro linhas da tabela devem sair dos jogos do domínio, e a região de
 status fica sempre na página, com a situação vazia quando há lote e o
-painel não está em pausa.
+painel não está em pausa. O "Anterior" e o "Próximo" ficam sempre na
+página, numa barra logo depois da tabela. O painel de detalhe fica
+sempre na página, com o código do jogo selecionado ou a mensagem da
+falta dele, e os valores e os rótulos só com jogo selecionado.
 
 ## Componentes
 
 Um componente deve abranger a interface inteira, com a situação, o
-"Atualizado há", a tabela e o botão de pausa.
+"Atualizado há", a tabela, o botão de pausa e o painel de detalhe, como a
+grade e a barra de fórmula da Planilha.
 
 ## Declarado
 

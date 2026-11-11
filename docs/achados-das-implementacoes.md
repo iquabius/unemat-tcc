@@ -348,3 +348,20 @@ dos trabalhos futuros cita como o que o Android muda em relação à web
   estado a mais na `Activity`, ou o rótulo no último termo antes do
   `setText`, que muda o comportamento: colar de novo, num evento só, o
   termo de antes da escolha voltaria a buscar.
+
+## 2026-11-10, a seleção do jogo no Placar ao Vivo na web (a partir do commit "Seleciona o jogo no Placar ao Vivo do Web Component")
+
+Duas formas do MDN ficam recusadas em toda pasta que implementa a
+seleção, porque a especificação (notas de 2026-11-10 da tcc-n2nx) pede
+outra coisa; o `README.org` de cada pasta aponta para cá. Não servem a
+uma DC, porque os dois atributos são do HTML, e não da notação:
+
+- **A marca da linha selecionada**: o MDN pede o
+  `aria-selected` numa `row` selecionada, e a especificação pede o
+  `aria-current="true"`, que o autor escolheu com a alternativa à vista.
+- **O foco na linha**: o MDN desaconselha o
+  `tabindex` em conteúdo não interativo, e a especificação pede o
+  `tabindex="0"` em cada linha, para o Enter e o Espaço a selecionarem.
+
+O texto que citar a diferença a declara como escolha da especificação,
+e não da notação.

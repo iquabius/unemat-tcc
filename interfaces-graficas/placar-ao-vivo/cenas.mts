@@ -38,4 +38,10 @@ export const cenas: Cenas = {
     await doisLotes(pagina);
     await pagina.getByRole("button", { name: "Pausar" }).click();
   },
+  // O GRE × INT selecionado no segundo lote: a linha marcada, o painel de
+  // detalhe com o gol do INT e os dois botões da barra habilitados.
+  selecionado: async (pagina) => {
+    await doisLotes(pagina);
+    await pagina.getByRole("row", { name: /GRE × INT/ }).click();
+  },
 };
