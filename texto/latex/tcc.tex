@@ -139,14 +139,16 @@
   \fi}}
 
 % A grade: quatro colunas com 0,5 cm entre elas, a coluna dos rótulos à
-% esquerda; o vão de 0,5 cm deixa o corpo da seta à vista além da ponta. O
-% nome vai sem negrito, para a faixa dos logos caber na caixa (decisão do autor
-% em 2026-11-05).
+% esquerda, e 0,35 cm entre as fileiras, para a figura ficar mais baixa
+% (decisão do autor em 2026-11-10); o vão deixa o corpo da seta à vista além
+% da ponta, uns 5 pt além da de 5 pt e 3 pt além da de 7 pt. O nome vai sem
+% negrito, para a faixa dos logos caber na caixa (decisão do autor em
+% 2026-11-05).
 \tikzset{
   grade/.style={
     font=\scriptsize,
     >={Stealth[length=5pt]},
-    celulas/.style={matrix of nodes, column sep=0.5cm, row sep=0.5cm,
+    celulas/.style={matrix of nodes, column sep=0.5cm, row sep=0.35cm,
       inner sep=0pt, outer sep=0pt, nodes={anchor=center}},
     tec/.style={rounded corners=2pt, inner sep=2pt, minimum width=2.78cm,
       text width=2.64cm, align=center, font=\footnotesize\mdseries,
