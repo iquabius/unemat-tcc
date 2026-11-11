@@ -55,7 +55,11 @@ serve as implementações, e as dependências (`package.json` e
 2. Se a saída trouxer `AVISO: <interface>/<cena> difere entre as
    tecnologias`, alguma implementação foge da especificação da interface.
    Corrija antes de seguir: as implementações de uma interface devem gerar
-   imagens idênticas.
+   imagens idênticas. Na mudança dentro de uma rodada, feita num commit por
+   tecnologia (seção "Mudança numa especificação"), o aviso é esperado
+   nos commits do meio da série, pela diferença entre as tecnologias que
+   já têm a mudança e as que ainda não a têm, e a regra vale no commit da
+   última.
 3. Se alguma captura mudou:
    - **mudança intencional:** abra as imagens da pasta temporária que o
      comando indica, confirme que mostram o esperado, rode
@@ -230,15 +234,21 @@ edita o `spec.md` direto, sem proposta nem
 arquivamento: um commit que muda a especificação, o teste de conformidade
 e os arquivos da interface que citam a regra, com `npm run
 conferir-especificacao` antes, e depois um commit por tecnologia, na mesma
-ordem em todas (ADR 0029). A troca de um nome do domínio vai num commit
-só, com todas as tecnologias, porque um commit por tecnologia quebraria a
-construção das outras. O nome que sai do domínio quebra a construção do
-mesmo jeito: sai no commit da última tecnologia da análise que o usa, e
-não no da especificação, como o `ESPERA_MS` da Busca em 2026-10-17. O
-`cenas.mts` que muda com a regra nova, com nome que sai ou sem ele, vai
-no commit da última tecnologia, porque, num commit anterior, as cenas
-novas mudariam as capturas das tecnologias que ainda seguem a regra
-antiga. O porquê de cada commit vai na mensagem dele.
+ordem em todas (ADR 0029). O nome novo do domínio entra no commit da
+especificação, que vem antes de todas as tecnologias que o importam, como
+o `CanalDaSessao` e o `AVISO_DE_SAIDA` do Login em 2026-11-11. O estilo
+do controle novo, no `estilo.css`, entra no commit da primeira
+tecnologia que o mostra, como o do Exibir do Login, no do Web
+Component: o `--conferir` desse commit diz se ele mudou as capturas das
+outras. A troca de um nome do domínio vai num commit só, com todas as
+tecnologias, porque um commit por tecnologia quebraria a construção das
+outras. O nome que sai do domínio quebra a construção do mesmo jeito:
+sai no commit da última tecnologia da análise que o usa, e não no da
+especificação, como o `ESPERA_MS` da Busca em 2026-10-17. O `cenas.mts`
+que muda com a regra nova, com nome que sai ou sem ele, vai no commit
+da última tecnologia, porque, num commit anterior, as cenas novas
+mudariam as capturas das tecnologias que ainda seguem a regra antiga. O
+porquê de cada commit vai na mensagem dele.
 
 Passos do *delta spec*:
 
@@ -358,12 +368,16 @@ do `bd` só aponta para ele. É outro arquivo que o `README.org` da
 interface, que fica com a apresentação (seção "Especificação:
 OpenSpec").
 
-O `README.org` registra só o passo que criou a pasta: a pasta copiada
-da versão anterior começa um arquivo novo, que aponta para o da
-anterior. Ele não é notação: a contagem de linhas da concisão (ADR
-0017) e os `.diff` das comparações o deixam de fora. As pastas feitas
-antes de 2026-11-10 não o têm, e o passo seguinte que parte de uma
-delas o escreve na pasta dele.
+Na pasta copiada da versão anterior, por uma mudança entre rodadas ou
+por um passo da terceira rodada, o `README.org` registra só o que a
+criou: ele começa um arquivo novo, que aponta para o da anterior. Na
+primeira rodada, a pasta se edita no lugar, e o `README.org` ganha uma
+seção por mudança dentro da rodada, na ordem dos commits, com o título
+"Mudança: <o que muda>", e não "Passo", que no `GLOSSARY.md` é a
+passagem de uma implementação a outra. O arquivo não é notação: a
+contagem de linhas da concisão (ADR 0017) e os `.diff` das comparações
+o deixam de fora. As pastas feitas antes de 2026-11-10 não o têm, e a
+mudança seguinte que parte de uma delas o escreve na pasta dele.
 
 O que ele registra, em toda pasta:
 
@@ -666,7 +680,8 @@ sem biblioteca de BDD:
   sobre uma página nova: cada cenário fica isolado dos outros. O
   cenário cujos valores só fecham com as mudanças de antes, como os de
   "Só as dependentes" da Planilha, se encadeia num `e` dentro do
-  anterior;
+  anterior: o **DADO** dele na especificação resume o caminho dos
+  `describe` de fora, e o `e` leva o **QUANDO** do cenário;
 - `test(...)` fica para a verificação técnica avulsa, como uma função
   pura do domínio, e não para um cenário. Ele se escreve fora do
   `emCadaImplementacao`: dentro dele, a conferência da execução (abaixo)

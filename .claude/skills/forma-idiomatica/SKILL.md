@@ -119,10 +119,12 @@ forma: guarde os achados num arquivo em
 `tmp/pesquisas/AAAA-MM-DD-forma-idiomatica-<interface>/` e diga ao autor
 onde estão.
 
-O uso de cada fonte entre as implementações (que pasta segue qual
-exemplo) vai a `docs/implementacoes-de-referencia.md`. Se a nota ainda
-não existir, ela nasce pela regra de `docs/AGENTS.md`, com a entrada em
-`docs/README.md`.
+O `README.org` de cada pasta é o registro, e o cruzamento entre as
+pastas (que pasta segue qual exemplo) sai dos links dele: a mesma URL
+nas fontes de duas pastas diz que as duas seguem o mesmo exemplo.
+Nenhuma nota à parte repete esse cruzamento; a
+`docs/implementacoes-de-referencia.md` guarda só o quadro da seleção do
+jogo no Placar ao Vivo (tcc-n2nx) e não recebe entradas novas.
 
 O registro descreve a fonte; não diz se o código está certo. Isso é o
 passo 4.

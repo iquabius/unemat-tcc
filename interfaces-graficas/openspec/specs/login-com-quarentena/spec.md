@@ -27,8 +27,9 @@ O botão "Exibir", ao lado do campo "Senha", com `aria-label` "Exibir
 senha" e `role="switch"`, deve alternar o campo entre o texto oculto e o
 visível e dizer em `aria-checked` se a senha está visível
 (`@govbr-ds/core` 3.7.0, *input-buttons*). A senha começa oculta, e o
-"Entrar" a oculta de novo, para ela não ficar à vista durante a sessão
-(GOV.UK Design System, *Password input*).
+"Entrar" a oculta de novo, para o navegador não a guardar como valor já
+digitado e não a oferecer no preenchimento automático de campos que não
+são de senha (GOV.UK Design System, *Password input*).
 
 #### Scenario: 15 senha começa oculta
 
@@ -239,6 +240,32 @@ expiração e o "Entrar" não avisam.
 - **DADO** a tentativa desta aba, que recebeu o aviso do "Sair" da outra
 - **QUANDO** passa 1 s
 - **ENTÃO** a situação desta mostra "Conectado."
+
+#### Scenario: 17 Sair noutra aba não muda esta desconectada
+
+- **DADO** esta aba desconectada, como abriu, e uma sessão noutra
+- **QUANDO** o usuário clica no "Sair" da outra aba
+- **ENTÃO** a situação desta continua "Desconectado."
+
+#### Scenario: 17 Sair noutra aba não muda a falha desta
+
+- **DADO** a tentativa desta aba com a senha "errada", recusada, e uma sessão noutra
+- **QUANDO** o usuário clica no "Sair" da outra aba
+- **ENTÃO** a situação desta continua "Nome ou senha incorretos."
+
+#### Scenario: 17 expiração não avisa as outras abas
+
+- **DADO** uma sessão de 9 s
+- **QUANDO** passa 1 s
+- **ENTÃO** a situação mostra "Desconectado."
+- **E** nenhum aviso sai pelo canal "login-com-quarentena"
+
+#### Scenario: 17 Entrar na sessão não avisa as outras abas
+
+- **DADO** uma sessão em andamento, com a senha "segredo"
+- **QUANDO** o usuário clica no "Entrar"
+- **ENTÃO** a situação mostra "Conectando…"
+- **E** nenhum aviso sai pelo canal "login-com-quarentena"
 
 ### Requirement: Expiração
 

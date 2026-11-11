@@ -12,9 +12,10 @@ import {
   quando,
   requisito,
 } from "../conformidade/tela.ts";
-import { instalarRelogioFalso } from "../conformidade/relogio-falso.ts";
 
 const EXIBIR = 'button[role="switch"][aria-label="Exibir senha"]';
+// O prazo do aviso do "Sair" no sairNa, contado no Node.
+const PRAZO_DO_AVISO_MS = 2000;
 
 class Login extends Tela {
   situacao = () => this.texto(".situacao");
@@ -58,23 +59,30 @@ class Login extends Tela {
   // o botão sem eles não passar.
   exibida = () => this.atributo(EXIBIR, "aria-checked");
   exibir = () => this.clicar(EXIBIR);
-  // A outra aba: uma página nova no mesmo contexto do navegador, na mesma
-  // origem, com o relógio falso dela; o contexto a fecha com o cenário.
-  async outraAba(): Promise<Login> {
-    const pagina = await this.pagina.context().newPage();
-    await pagina.addInitScript(instalarRelogioFalso, null);
-    await pagina.goto(this.pagina.url(), { waitUntil: "load" });
-    const outra = new Login();
-    outra.pagina = pagina;
-    await outra.escoar();
-    return outra;
+  // Conta, daqui em diante, as mensagens que a página manda pelo canal do
+  // aviso: o postMessage do protótipo do BroadcastChannel, que o canal da
+  // interface herda, passa a somar antes de mandar.
+  async contarAvisos() {
+    await this.avaliar((nome) => {
+      const pagina = globalThis as unknown as { avisos: number };
+      pagina.avisos = 0;
+      // O original se chama com o canal de this, pelo call.
+      // eslint-disable-next-line @typescript-eslint/unbound-method
+      const mandar = BroadcastChannel.prototype.postMessage;
+      BroadcastChannel.prototype.postMessage = function (mensagem: unknown) {
+        if (this.name === nome) pagina.avisos++;
+        mandar.call(this, mensagem);
+      };
+    }, "login-com-quarentena");
   }
-  // O "Sair" da outra aba, e a espera do aviso nesta. O canal do teste abre
-  // depois do da interface, e o BroadcastChannel entrega aos canais na ordem
-  // em que se criaram: quando o do teste recebe, o da interface já recebeu.
-  // O aviso que não chega em 2 s, contados no Node, porque a página tem o
-  // relógio falso, falha o passo, sem esperar o prazo do gancho do Vitest.
-  async sairNa(outra: Login) {
+  avisos = () =>
+    this.avaliar(
+      () => (globalThis as unknown as { avisos: number }).avisos,
+      null,
+    );
+  // Abre na página um canal do teste, depois do da interface, que guarda a
+  // chegada do próximo aviso.
+  async ouvirAviso() {
     await this.avaliar((nome) => {
       const canal = new BroadcastChannel(nome);
       (globalThis as unknown as { aviso: Promise<void> }).aviso = new Promise(
@@ -86,7 +94,11 @@ class Login extends Tela {
         },
       );
     }, "login-com-quarentena");
-    await outra.clicar(".sair");
+  }
+  // Espera o aviso que o ouvirAviso guardou. O que não chega no
+  // PRAZO_DO_AVISO_MS, contado no Node, porque a página tem o relógio falso,
+  // falha o passo, sem esperar o prazo do gancho do Vitest.
+  async esperarAviso(aba: string) {
     let prazo: ReturnType<typeof setTimeout> | undefined;
     await Promise.race([
       this.avaliar(
@@ -95,13 +107,32 @@ class Login extends Tela {
       ),
       new Promise((_, falhar) => {
         prazo = setTimeout(
-          () => falhar(new Error('nenhum aviso do "Sair" chegou em 2 s')),
-          2000,
+          () =>
+            falhar(
+              new Error(
+                `nenhum aviso do "Sair" chegou à ${aba} em ${PRAZO_DO_AVISO_MS} ms`,
+              ),
+            ),
+          PRAZO_DO_AVISO_MS,
         );
       }),
     ]).finally(() => clearTimeout(prazo));
-    // As duas abas escoam: um aviso que voltasse à que saiu chegaria a ela
-    // antes de o cenário a ler.
+  }
+  // O "Sair" da outra aba, e a espera do aviso nas duas. O BroadcastChannel
+  // entrega a mensagem aos canais de uma página na ordem em que se criaram,
+  // menos ao que a mandou, e o do teste abre depois dos da interface: quando
+  // ele recebe, os da interface já receberam. Nesta aba, é o aviso que o
+  // cenário confere; na que saiu, o que voltasse a ela por outro canal da
+  // interface, que a especificação proíbe. Depois, as duas escoam, para a
+  // tela que o aviso mudou já estar na página quando o cenário a ler.
+  async sairNa(outra: Login) {
+    await this.ouvirAviso();
+    await outra.ouvirAviso();
+    await outra.clicar(".sair");
+    await Promise.all([
+      this.esperarAviso("aba que fica"),
+      outra.esperarAviso("aba que saiu"),
+    ]);
     await this.escoar();
     await outra.escoar();
   }
@@ -515,6 +546,86 @@ await emCadaImplementacao("login-com-quarentena", tela, {}, () => {
             );
           },
         );
+      },
+    );
+
+    dado(
+      "esta aba desconectada, como abriu, e uma sessão noutra",
+      async () => {
+        outra = await tela.outraAba();
+        await outra.sessaoDe(0);
+      },
+      () => {
+        quando(
+          'o usuário clica no "Sair" da outra aba',
+          () => tela.sairNa(outra),
+          () => {
+            it("17 Sair noutra aba não muda esta desconectada", async () => {
+              expect(await tela.situacao()).toBe("Desconectado.");
+            });
+          },
+        );
+      },
+    );
+
+    dado(
+      'a tentativa desta aba com a senha "errada", recusada, e uma sessão noutra',
+      async () => {
+        outra = await tela.outraAba();
+        await outra.sessaoDe(0);
+        await tela.tentar("errada");
+        await tela.avancar(1000);
+      },
+      () => {
+        quando(
+          'o usuário clica no "Sair" da outra aba',
+          () => tela.sairNa(outra),
+          () => {
+            it("17 Sair noutra aba não muda a falha desta", async () => {
+              expect(await tela.situacao()).toBe("Nome ou senha incorretos.");
+            });
+          },
+        );
+      },
+    );
+
+    dado(
+      "uma sessão de 9 s",
+      async () => {
+        await tela.sessaoDe(9);
+        await tela.contarAvisos();
+      },
+      () => {
+        quando(
+          "passa 1 s",
+          () => tela.avancar(1000),
+          () => {
+            it("17 expiração não avisa as outras abas", async () => {
+              expect([await tela.situacao(), await tela.avisos()]).toEqual([
+                "Desconectado.",
+                0,
+              ]);
+            });
+          },
+        );
+      },
+    );
+
+    dado(
+      'uma sessão em andamento, com a senha "segredo"',
+      async () => {
+        await tela.sessaoDe(0);
+        await tela.contarAvisos();
+      },
+      () => {
+        quando('o usuário clica no "Entrar"', tela.entrar, () => {
+          it("17 Entrar na sessão não avisa as outras abas", async () => {
+            expect([await tela.situacao(), await tela.avisos()]).toEqual([
+              "Conectando…",
+              0,
+            ]);
+          });
+        });
       },
     );
   });

@@ -17,7 +17,7 @@ contrato de responsabilidades, o =contrato.md= ao lado dela.
   de tipo. Node 24.21.0, TypeScript 6.0.3, React 19.3.0, Playwright
   1.63.0.
 
-* Passo 1: o botão Exibir (E4, tcc-4n6j)
+* Mudança: o botão Exibir (E4, tcc-4n6j)
 
 ** Receita, escrita antes da primeira tecnologia
 
@@ -84,8 +84,13 @@ contrato de responsabilidades, o =contrato.md= ao lado dela.
      conteúdo de react.dev é CC-BY-4.0, pelo =README.md= do repositório
      =reactjs/react.dev=, lido no mesmo dia. Valida o =useState= e o
      tratador de clique que troca o estado. A linha
-     =setShowMore(!showMore)= veio de um resumo da página, e não do texto
-     literal lido: falta conferir.
+     =setShowMore(!showMore)= está no =handleMoreClick= do exemplo da
+     seção /Giving a component multiple state variables/, que alterna o
+     booleano =showMore= no clique em "Show details", como o
+     =setSenhaVisivel(!senhaVisivel)= do Exibir; conferida em 2026-11-11
+     no texto da página e no fonte dela,
+     =src/content/learn/state-a-components-memory.md= do
+     =reactjs/react.dev=, ramo =main=.
    - react.dev, /Common components (e.g. <div>)/,
      https://react.dev/reference/react-dom/components/common, lida em
      2026-11-10, nível 1, CC-BY-4.0. Valida o =aria-*= no JSX com o
@@ -114,7 +119,7 @@ contrato de responsabilidades, o =contrato.md= ao lado dela.
    - O =README.md= de =reactjs/react.dev= põe o conteúdo em CC-BY-4.0 e
      não diz a licença do código dos exemplos.
 
-* Passo 2: o Sair noutra aba (O4, tcc-4n6j)
+* Mudança: o Sair noutra aba (O4, tcc-4n6j)
 
 ** Receita, escrita antes da primeira tecnologia
 
@@ -176,16 +181,15 @@ contrato de responsabilidades, o =contrato.md= ao lado dela.
    - As declarações, no =@types/react= 19.3.0: o =useEffect= em
      =@types/react/index.d.ts:1792=, o =useRef= com =null= em =:1756= e
      o =SetStateAction=, com a função de atualização, em =:1646=; as do
-     canal, no =../web-component/README.org=, passo 2.
+     canal, no =../web-component/README.org=, mudança do Sair noutra aba.
 
 ** Fontes
 
    - react.dev, /Synchronizing with Effects/,
      https://react.dev/learn/synchronizing-with-effects, lida em
-     2026-11-10, nível 1, sem versão no texto lido, CC-BY-4.0 (passo 1).
-     Valida o
-     =useEffect= com =[]= que conecta e devolve a limpeza que desconecta
-     (o exemplo do =ChatRoom=).
+     2026-11-10, nível 1, sem versão no texto lido, CC-BY-4.0 (mudança
+     do Exibir). Valida o =useEffect= com =[]= que conecta e devolve a
+     limpeza que desconecta (o exemplo do =ChatRoom=).
    - react.dev, =useState=, seção "Updating state based on the previous
      state",
      https://react.dev/reference/react/useState#updating-state-based-on-the-previous-state,
@@ -195,7 +199,8 @@ contrato de responsabilidades, o =contrato.md= ao lado dela.
      em 2026-11-10, nível 1, CC-BY-4.0. Valida o valor guardado que não
      renderiza de novo, como o id de um intervalo.
    - MDN, /Broadcast Channel API/ e /BroadcastChannel: message event/,
-     lidas em 2026-11-10 (=../web-component/README.org=, passo 2).
+     lidas em 2026-11-10 (=../web-component/README.org=, mudança do
+     Sair noutra aba).
 
 ** O que o teste pegou
 
