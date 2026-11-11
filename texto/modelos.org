@@ -203,6 +203,9 @@ trabalhos relacionados.
   distingue.
   Em cada uma, um ou mais [[glspl:modelo-prog]] se escrevem numa [[gls:notacao]]
   própria.
+  @@latex:\notamudou{A montagem da tela, que o projeto deixou de fora, \textbf{passa a fazer parte da notação}.}@@
+  A tela entra na [[gls:notacao]] pela /[[gls:montagem]]/: quais elementos ela
+  tem, em que hierarquia e com que textos.
 
   O [[gls:modelo-prog]] não é o [[gls:paradigma]], noção imprecisa que o
   [[gls:modelo-comput]] torna precisa [[cite:vanroy2004][p. xiii]].
