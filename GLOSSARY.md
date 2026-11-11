@@ -4,7 +4,7 @@ Trabalho de conclusão que compara modelos de programação de interfaces
 gráficas, do imperativo ao declarativo, pelas Dimensões Cognitivas de
 Notações, aplicadas à notação com que cada tecnologia os escreve, com as
 mesmas interfaces implementadas no Web Component, no Lit, no React e no
-Solid, em três rodadas, e um entorno com o Cycle.js. Texto em
+Solid, em três rodadas. Texto em
 `texto/`, código em `interfaces-graficas/`, decisões em `docs/adr/`,
 definições e fontes dos termos em `docs/paradigma-modelo-e-notacao.md`.
 
@@ -495,8 +495,7 @@ Lit, o React e o Solid, com os passos da terceira rodada, em que cada
 passo muda no máximo um modo de um eixo do modelo de programação (ADR
 0013). As implementações do núcleo, em
 `interfaces-graficas/<interface>/nucleo/`, são as que a análise pelas
-DCs lê, e as de `entorno/` e de `fora/`, ao lado, ficam de fora (ADR
-0025).
+DCs lê, e as de `fora/`, ao lado, ficam de fora (ADR 0025).
 _Avoid_: cadeia de pares (o desenho até 2026-10-30, com cinco
 tecnologias em fila); conjunto analisado para as implementações do
 núcleo (o nome até 2026-11-03, que não dizia conjunto de quê);
@@ -506,9 +505,7 @@ notação)
 
 **Passo**:
 A passagem de uma implementação para a seguinte, a partir de outra que já
-existe: no núcleo, muda no máximo um modo de um eixo; no entorno, parte
-de uma implementação do núcleo, e o passo que muda mais de uma coisa se
-declara sem controle (ADRs 0013 e 0042). O quadrado é o conjunto de
+existe, que muda no máximo um modo de um eixo (ADR 0013). O quadrado é o conjunto de
 quatro implementações que cruza dois modos de cada eixo, o React, o Solid
 e os dois com RxJS, e lê se a diferença num eixo depende do modo no
 outro; a escada, os passos seguidos num eixo só.
@@ -516,20 +513,6 @@ _Avoid_: par para o passo do núcleo (o par é o de duas tecnologias da
 cadeia de pares, até 2026-10-30); vertente (a refatoração para a
 biblioteca do ecossistema, até 2026-10-30); espelho (o lado do quadrado
 nos esboços de 2026-10-29 e 2026-10-30)
-
-**Entorno**:
-A tecnologia fora do núcleo, o Cycle.js, num passo a partir de uma
-implementação dele, o React com derivados no RxJS, no Login e no
-Placar ao Vivo, com as implementações lidas depois da análise para
-mostrar a reescrita da interface inteira numa tecnologia de fluxos (ADR
-0042). O código dela são as implementações do entorno. Na primeira
-menção de cada seção, "o entorno do núcleo"; depois, "o entorno".
-_Avoid_: entorno da cadeia (até 2026-10-30); contraste (o nome até
-2026-10-26: em Kiss, 2014, p. 12, "contrast" é a comparação principal, e
-a palavra diz oposição, e não o papel de situar); comparação (a
-comparação é a da análise); controle (o controle é o das variáveis, no
-delineamento); trabalhos futuros (são a seção da conclusão, que recebe o
-Elm, o Angular e o par que sai do corte)
 
 **Código autoral**:
 O código que o autor escreveu à mão no CodeSandbox, em *sandboxes* como
