@@ -29,7 +29,10 @@ compila uma vez, a do argumento do \\textbf e a cujo \\newlength saiu
 dela. O GlossarioMudado é um verbete do glossário com outra descrição e
 outro que saiu junto do uso dele, que o bin/glossario-no-latexdiff.py
 marca no lugar do \\loadglsentries, e a marca chama o \\dif@abre e o
-\\dif@fecha do bin/anotar-latexdiff.py. O CorDaPalavraPintada, sem o
+\\dif@fecha do bin/anotar-latexdiff.py; o GlossarioQueContinua compila
+uma descrição nova que passa à página seguinte com o preâmbulo do montar
+dele, e confere que a página da continuação entra no PDF só com as
+páginas alteradas. O CorDaPalavraPintada, sem o
 latexdiff, confere a cor da palavra pintada no nó de texto branco e no
 de texto preto.
 
@@ -47,6 +50,11 @@ from pathlib import Path
 
 SCRIPT = Path(os.environ.get("LATEXDIFF_TCC_SCRIPT",
                              Path(__file__).with_name("latexdiff-tcc.sh"))).resolve()
+ANOTAR = Path(os.environ.get("ANOTAR_LATEXDIFF_SCRIPT",
+                             Path(__file__).with_name("anotar-latexdiff.py"))).resolve()
+_spec = importlib.util.spec_from_file_location("anotar_latexdiff", ANOTAR)
+anotar = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(anotar)
 
 HOST = [] if shutil.which("latexdiff") and shutil.which("pdflatex") \
     else ["distrobox-host-exec"]
@@ -467,6 +475,51 @@ class GlossarioMudado(Latexdiff):
                       "\\DIFglsadd{As \\emph{cinco} interfaces.}", texto)
         self.assertIn("\\DIFglsdel{O Cycle.js.}", texto)
         self.assertIn("\\DELgls{entorno}", texto)
+
+
+# Uma página e um terço de texto, medida pelo \pagetotal no article, para a
+# descrição que começa no alto da primeira página, depois do título do
+# glossário, continuar na segunda e acabar antes do fim dela.
+DESCRICAO_LONGA = "Nova. " + "palavra " * 600 + "fimdadescricao."
+
+
+class GlossarioQueContinua(Latexdiff):
+    """A descrição nova do verbete começa na primeira página e continua na
+    segunda, e o glossário acaba ali; a terceira página não mudou. Com o
+    preâmbulo do montar do bin/anotar-latexdiff.py, que pede o hyperref,
+    como a classe do TCC o carrega, o \\DIFglsadd abre e
+    fecha a conta das marcas, e a página da continuação também entra no PDF
+    só com as páginas alteradas; a marca que só gravava a página do começo
+    (o \\dif@pagina) deixava a segunda de fora. Os \\dif@abre e \\dif@fecha
+    de teste do GLOSSARIES ficam no preâmbulo, e o do montar, que vem
+    depois, os redefine."""
+    CASO = (documento("""\
+        O \\gls{nucleo}.
+
+        \\printnoidxglossaries
+
+        \\clearpage
+        Depois.
+        """, "\\usepackage{hyperref}\n" + GLOSSARIES), ) * 2
+    GLOSSARIO = (verbete("nucleo", "Curta."), verbete("nucleo", DESCRICAO_LONGA))
+
+    def test_página_da_continuação_entra(self):
+        subprocess.run([str(ANOTAR), "montar", str(self.dir / "latexdiff.tex")],
+                       check=True)
+        (self.dir / "difresumo.tex").write_text("", encoding="utf-8")
+        self.compila(vezes=2)
+        texto = subprocess.run(HOST + ["pdftotext", str(self.dir / "latexdiff.pdf"), "-"],
+                               capture_output=True, text=True, check=True).stdout
+        paginas = texto.split("\f")
+        # O caso só vale se a descrição começa na primeira página, acaba na
+        # segunda e a terceira tem só o Depois.
+        self.assertEqual([("palavra" in p, "fimdadescricao" in p, "Depois" in p)
+                          for p in paginas[:3]],
+                         [(True, False, False), (True, True, False),
+                          (False, False, True)])
+        aux = (self.dir / "latexdiff.aux").read_text(encoding="utf-8", errors="replace")
+        self.assertEqual(sorted({p["fisica"] for p in anotar.paginas_alteradas(aux)}),
+                         [1, 2])
 
 
 @unittest.skipUnless(TEX, "sem latexdiff ou pdflatex no host")

@@ -51,15 +51,19 @@ COMENTARIO = re.compile(r"(?<!\\)((?:\\\\)*)(%[^\n]*)")
 # o recuo da seguinte, e "inter%" com "face" na linha de baixo é "interface".
 COMENTARIO_LIDO = re.compile(r"(?<!\\)((?:\\\\)*)%[^\n]*(?:\n[ \t]*)?")
 
-# Robustos, para o glossaries guardar a chamada e não a expansão dela.
+# Robustos, para o glossaries guardar a chamada e não a expansão dela. O
+# \dif@abre e o \dif@fecha se chamam pelo nome inteiro, que a busca acha,
+# e pelo \csname, porque o @ fora do \makeatletter não é letra.
 MACROS = (
     "%DIF GLOSSARIO (bin/glossario-no-latexdiff.py)\n"
-    "\\DeclareRobustCommand{\\DIFglsmarca}[1]{\\ifcsname dif@#1\\endcsname"
-    "\\csname dif@#1\\endcsname\\fi}\n"
-    "\\DeclareRobustCommand{\\DIFglsdel}[1]{\\DIFglsmarca{abre}"
-    "{\\color{red}#1}\\DIFglsmarca{fecha}}\n"
-    "\\DeclareRobustCommand{\\DIFglsadd}[1]{\\DIFglsmarca{abre}"
-    "{\\color{blue}#1}\\DIFglsmarca{fecha}}\n"
+    "\\DeclareRobustCommand{\\DIFglsabre}{\\ifcsname dif@abre\\endcsname"
+    "\\csname dif@abre\\endcsname\\fi}\n"
+    "\\DeclareRobustCommand{\\DIFglsfecha}{\\ifcsname dif@fecha\\endcsname"
+    "\\csname dif@fecha\\endcsname\\fi}\n"
+    "\\DeclareRobustCommand{\\DIFglsdel}[1]{\\DIFglsabre"
+    "{\\color{red}#1}\\DIFglsfecha}\n"
+    "\\DeclareRobustCommand{\\DIFglsadd}[1]{\\DIFglsabre"
+    "{\\color{blue}#1}\\DIFglsfecha}\n"
 )
 FIM = "%DIF FIM DO GLOSSARIO\n"
 

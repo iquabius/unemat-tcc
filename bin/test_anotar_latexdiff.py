@@ -13,7 +13,9 @@ leva o título como ficou, sem o texto apagado e sem o nome da cor que o
 \\color deixava nele. O MarcaEmVariasPaginas e o MarcaAbertaForaDoTexto
 conferem as páginas que a marca que atravessa a quebra de página grava:
 a do meio e a do fim, sem a que só tem o fim da marca, a de floats e as
-que vêm depois de uma nota marcada.
+que vêm depois de uma nota marcada. O AvisoDeMarcaAberta confere o aviso
+do log no documento com um \\DIFaddbegin sem o \\DIFaddend, e a falta
+dele no documento com as marcas fechadas.
 
     python3 -m unittest discover -s bin -p 'test_*.py'
 """
@@ -138,11 +140,15 @@ class MarcaEmVariasPaginas(unittest.TestCase):
         tmp = tempfile.TemporaryDirectory()
         cls.addClassCleanup(tmp.cleanup)
         cls.dir = Path(tmp.name)
-        enchimento = "\n\n".join(f"Parágrafo {i}. " + "palavra " * 60 for i in range(6))
+        # Medidos como o ENCHIMENTO: quase uma página de texto igual, e o
+        # trecho novo, de uma página e dois terços, que começa no pé da
+        # primeira e acaba na terceira.
+        quase_uma_pagina = "\n\n".join(f"Parágrafo {i}. " + "palavra " * 60
+                                       for i in range(6))
+        pagina_e_dois_tercos = " ".join(f"novo{i}" for i in range(700))
         velho = ("\\documentclass{report}\n\\usepackage{hyperref}\n\\begin{document}\n"
-                 + enchimento + "\n\nFim.\n\n\\newpage\nDepois.\n\\end{document}\n")
-        novo = velho.replace("Fim.", "Fim. " + " ".join(f"novo{i}" for i in range(700))
-                             + "\n\n\\clearpage\n")
+                 + quase_uma_pagina + "\n\nFim.\n\n\\newpage\nDepois.\n\\end{document}\n")
+        novo = velho.replace("Fim.", "Fim. " + pagina_e_dois_tercos + "\n\n\\clearpage\n")
         for lado, texto in (("velho", velho), ("novo", novo)):
             (cls.dir / lado).mkdir()
             (cls.dir / lado / "tcc.tex").write_text(texto, encoding="utf-8")
@@ -172,7 +178,18 @@ MARCAS = "".join(f"\\providecommand{{\\DIF{t}{fl}}}[1]{{#1}}" for t in ("add", "
                  for fl in ("", "FL")) + "".join(
     f"\\providecommand{{\\DIF{t}{p}{fl}}}{{}}" for t in ("add", "del")
     for p in ("begin", "end") for fl in ("", "FL"))
+# Os enchimentos, medidos pelo \pagetotal no report com o hyperref, de 550pt
+# de texto por página: pouco mais de duas páginas de texto igual, o começo
+# dele que enche quatro quintos da primeira página (432pt) e o que enche a
+# metade (264pt).
 ENCHIMENTO = "\n\n".join(f"Igual {i}. " + "palavra " * 60 for i in range(14))
+QUATRO_QUINTOS_DE_PAGINA = ENCHIMENTO[:2500]
+MEIA_PAGINA = ENCHIMENTO[:1500]
+# A nota de quase um terço de página (162pt no \footnotesize), maior que o
+# pé que os quatro quintos deixam, e o trecho novo de pouco mais de meia
+# página (322pt), que da metade da primeira passa às páginas seguintes.
+NOTA_DE_UM_TERCO = "nota " * 300
+MAIS_DE_MEIA_PAGINA = "novo " * 400
 
 
 @unittest.skipUnless(TEX, "sem latexdiff ou pdflatex no host")
@@ -235,7 +252,7 @@ class MarcaAbertaForaDoTexto(unittest.TestCase):
         # A nota nova, longa, começa no pé da primeira página e continua na
         # segunda; a terceira não mudou.
         paginas, alteradas = self.paginas(
-            ENCHIMENTO[:2500] + "\\footnote{\\DIFaddbegin \\DIFadd{" + "nota " * 300
+            QUATRO_QUINTOS_DE_PAGINA + "\\footnote{\\DIFaddbegin \\DIFadd{" + NOTA_DE_UM_TERCO
             + "fimdanota} \\DIFaddend}\n\n" + ENCHIMENTO)
         self.assertEqual([("nota nota" in p, "fimdanota" in p) for p in paginas[:3]],
                          [(True, False), (True, True), (False, False)])
@@ -245,13 +262,44 @@ class MarcaAbertaForaDoTexto(unittest.TestCase):
         figuras = "".join(f"\\begin{{figure}}[p]\\rule{{1cm}}{{15cm}}\\caption{{F{i}}}"
                           "\\end{figure}\n" for i in range(2))
         paginas, alteradas = self.paginas(
-            "Antes.\n\n" + figuras + ENCHIMENTO[:1500] + "\n\n\\DIFaddbegin \\DIFadd{"
-            + "novo " * 400 + "} \\DIFaddend\n\n" + ENCHIMENTO)
+            "Antes.\n\n" + figuras + MEIA_PAGINA + "\n\n\\DIFaddbegin \\DIFadd{"
+            + MAIS_DE_MEIA_PAGINA + "} \\DIFaddend\n\n" + ENCHIMENTO)
         # O trecho novo começa na primeira página e continua na quarta,
         # depois das duas de floats.
         self.assertEqual([("novo" in p, "F0" in p or "F1" in p) for p in paginas[:4]],
                          [(True, False), (False, True), (False, True), (True, False)])
         self.assertEqual(alteradas, [1, 4])
+
+
+AVISO = "Marcas do latexdiff abertas no fim"
+
+
+@unittest.skipUnless(TEX, "sem latexdiff ou pdflatex no host")
+class AvisoDeMarcaAberta(unittest.TestCase):
+    """O \\DIFaddbegin sem o \\DIFaddend deixa a conta das marcas acima de
+    zero até o fim, e todas as páginas depois dele entrariam no PDF só com
+    as páginas alteradas: o fim do documento avisa no log. O documento com
+    as marcas fechadas não avisa."""
+
+    def log(self, corpo):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        dir_ = Path(tmp.name)
+        (dir_ / "latexdiff.tex").write_text(
+            "\\documentclass{report}\n\\usepackage{hyperref}\n" + MARCAS
+            + "\n\\begin{document}\n" + corpo + "\n\\end{document}\n", encoding="utf-8")
+        saida, erros = montar_e_compilar(dir_)
+        self.assertEqual(saida, 0, erros)
+        return " ".join((dir_ / "latexdiff.log").read_text(
+            encoding="utf-8", errors="replace").split())
+
+    def test_marca_sem_fim_avisa(self):
+        self.assertIn(AVISO, self.log("Antes. \\DIFaddbegin \\DIFadd{novo}\n\nDepois."))
+
+    def test_marcas_fechadas_não_avisam(self):
+        self.assertNotIn(AVISO, self.log(
+            "Antes. \\DIFaddbegin \\DIFadd{novo}\\footnote{\\DIFadd{nota}} "
+            "\\DIFaddend\n\nDepois."))
 
 
 class MarcaDaBibliografia(unittest.TestCase):
