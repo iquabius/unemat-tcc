@@ -300,11 +300,12 @@ Antes de editar, o agente escreve a receita da mudança: o objetivo, os
 cenários do teste de conformidade que a conferem, pelo nome do `it`, e
 a ordem dos passos. A receita é a mesma em todas as tecnologias que
 fazem a mudança: escrita antes da primeira e copiada igual no
-`README.org` de cada pasta da mudança. É como Green e Petre (1996, p. 162) separaram o tempo de
-resolver a mudança do de editá-la: um autor construiu a modificação
-antes, e o usuário experiente cronometrado recebeu o programa original
-e o resultado pronto. O desvio da receita vai ao `README.org`, com o
-motivo, e a receita escrita antes não se reescreve.
+`README.org` de cada pasta da mudança. É como Green e Petre (1996, p.
+162) separaram o tempo de resolver a mudança do de editá-la: um autor
+construiu a modificação antes, e o usuário experiente cronometrado
+recebeu o programa original e o resultado pronto. O desvio da receita
+vai ao `README.org`, com o motivo, e a receita escrita antes não se
+reescreve.
 
 ### A ordem das fontes da forma idiomática
 
@@ -324,11 +325,11 @@ mesma da tcc-gnw9:
    porque mede a popularidade, e não a correção.
 
 A skill do projeto `forma-idiomatica` aplica essa ordem, com a busca e
-a lente de especialista. Cada fonte usada vai ao `README.org` da pasta, com o link, a
-data, a licença e o que ela valida. A fonte não passa por cima do
-contrato de responsabilidades, que continua valendo depois da mudança
-(ADRs 0048 e 0050): onde a forma da fonte o quebraria, vale o contrato,
-e o `README.org` diz a forma recusada.
+a lente de especialista. Cada fonte usada vai ao `README.org` da
+pasta, com o link, a data, a licença e o que ela valida. A fonte não
+passa por cima do contrato de responsabilidades, que continua valendo
+depois da mudança (ADRs 0048 e 0050): onde a forma da fonte o
+quebraria, vale o contrato, e o `README.org` diz a forma recusada.
 
 ### O registro por pasta: `README.org`
 
