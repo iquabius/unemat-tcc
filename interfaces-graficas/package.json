@@ -4,8 +4,7 @@
   "description": "Implementações das interfaces gráficas do TCC, um projeto por interface e tecnologia",
   "workspaces": [
     "*/nucleo/*",
-    "*/entorno/*",
-    "*/fora/*"
+    "*/entorno/*"
   ],
   "scripts": {
     "capturas": "node capturar.mts",

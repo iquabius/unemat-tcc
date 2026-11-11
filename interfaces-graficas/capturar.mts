@@ -94,7 +94,7 @@ async function registrar(
 }
 
 // A tecnologia de uma captura é a de nome mais longo que prefixa o arquivo:
-// "web-component-" também prefixa "web-component-signals-inicial.png".
+// "web-component-" também prefixaria "web-component-effect-inicial.png".
 function tecnologiaDa(arquivo: string): string | undefined {
   return TECNOLOGIAS.filter((t) => arquivo.startsWith(`${t}-`)).sort(
     (a, b) => b.length - a.length,
