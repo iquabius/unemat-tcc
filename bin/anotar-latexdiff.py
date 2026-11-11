@@ -764,6 +764,7 @@ def secoes(aux):
         tipo, args = eventos[k]
         if tipo == "toc":
             seguinte = k
+            nivel_seguinte, _titulo, pagina_seguinte, _ancora = args
             continue
         if tipo not in ("marca", "ancora"):
             continue
@@ -771,10 +772,10 @@ def secoes(aux):
         if seguinte is not None and nome and nome == nomes[seguinte]:
             estado = estados[seguinte]
         elif (tipo == "marca" and not nome and seguinte is not None
-              and eventos[seguinte][1][0] == "chapter"
-              and eventos[seguinte][1][2] == args[1]):
-            # A continuação, gravada no \shipout antes do corpo da página, na
-            # página que abre por um capítulo, que sempre a abre.
+              and nivel_seguinte == "chapter" and pagina_seguinte == args[1]):
+            # A continuação vai ao capítulo que abre a página: o \shipout a
+            # grava antes do corpo da página, e o capítulo sempre abre a
+            # página em que começa.
             estado = estados[seguinte]
         if tipo == "marca":
             marcas.append((int(args[0]), args[1]) + estado)
