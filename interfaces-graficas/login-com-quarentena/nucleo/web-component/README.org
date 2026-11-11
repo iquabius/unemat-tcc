@@ -1,0 +1,135 @@
+#+TITLE: Login com Quarentena no Web Component: registro dos passos
+
+O registro dos passos feitos nesta pasta desde 2026-11-10, como pede
+=interfaces-graficas/AGENTS.md=, seção "Receita, fontes e registro de
+cada passo". O código da pasta é anterior: este arquivo começa no
+primeiro passo depois da regra. A especificação é
+=interfaces-graficas/openspec/specs/login-com-quarentena/spec.md=, e o
+contrato de responsabilidades, o =contrato.md= ao lado dela.
+
+* Ambiente
+
+  O agente que fez os passos é o Claude Opus 5.5, no Claude Code, numa
+  worktree do ramo =login-primeira=. O ambiente da mudança não tinha
+  servidor de linguagem do TypeScript (tcc-z1k2): o agente leu o código
+  como texto, e só o =tsc -p .= do =npm run build= de cada implementação,
+  que o =npm run conformidade= roda antes dos cenários, mostrava os erros
+  de tipo. Node 24.21.0, TypeScript 6.0.3, Playwright 1.63.0.
+
+* Passo 1: o botão Exibir (E4, tcc-4n6j)
+
+** Receita, escrita antes da primeira tecnologia
+
+   A mesma nas quatro tecnologias, copiada igual no =README.org= de cada
+   pasta.
+
+   - Objetivo: o botão "Exibir", ao lado do campo "Senha", alterna a
+     senha entre oculta e visível e diz em =aria-checked= se ela está
+     visível; a senha começa oculta, e o "Entrar" a oculta de novo.
+   - Cenários que a conferem, no requisito "Senha oculta ou visível":
+     "15 senha começa oculta", "15 Exibir mostra a senha", "15 Exibir de
+     novo oculta a senha" e "15 Entrar oculta a senha".
+   - Passos, nesta ordem:
+     1. na tela, o rótulo da senha e o botão juntos num =div= com a
+        classe =senha=; o botão com =type="button"=, a classe =exibir=,
+        =role="switch"=, =aria-label= "Exibir senha", o =aria-checked=
+        da senha visível e o texto "Exibir";
+     2. o estado da senha visível, falso na abertura, onde o contrato o
+        põe;
+     3. o tratador do clique no Exibir inverte o estado;
+     4. o =type= do campo (=text= ou =password=) e o =aria-checked= do
+        botão saem do estado;
+     5. o tratador do Entrar oculta a senha antes do resto;
+     6. a regra =.senha= no =estilo.css=, com o campo e o botão lado a
+        lado, no commit da primeira tecnologia;
+     7. =npm run formatar=, =npm run lint=, =npm run conformidade --
+        login-com-quarentena/<tecnologia>= e a conferência das capturas.
+
+** O que se fez
+
+   A receita se seguiu sem desvio, e nesta ordem. Cada edição faz a
+   mudança; nenhuma restaurou uma consistência que outra quebrou.
+
+   1. =src/main.ts=, o esqueleto em HTML: o =div.senha= com o rótulo e o
+      botão, com =aria-checked="false"= escrito no texto, porque é o
+      estado da abertura.
+   2. =src/main.ts=, o campo privado =exibir= e o =querySelector(".exibir")=
+      no =connectedCallback=, ao lado dos outros nós.
+   3. =src/main.ts=, o método =mostrarSenha(visivel)=, que escreve o
+      =type= do campo e o =aria-checked= do botão; o estado não tem
+      campo próprio, como manda o contrato: fica nos nós já montados.
+   4. =src/main.ts=, o =addEventListener("click", ...)= do Exibir, que
+      chama =mostrarSenha= com o contrário do =type= de agora.
+   5. =src/main.ts=, a chamada =mostrarSenha(false)= no começo do
+      =tentar()=, o tratador do Entrar.
+   6. =../../estilo.css=, a regra =.senha=.
+
+   Rota recusada: guardar a senha visível num campo booleano da classe,
+   como os segundos da sessão. O contrato põe os estados da tela do Web
+   Component nos nós já montados, e os segundos só ficam num campo
+   porque a tela os mostra formatados ("Tempo de sessão: 3 s"); o
+   =type= do campo já é o estado, sem cópia.
+
+** Decisões e APIs
+
+   - =HTMLInputElement.type=, a propriedade, para trocar o tipo do
+     campo; =Element.setAttribute("aria-checked", ...)= para o estado do
+     botão, como no exemplo do MDN (abaixo). O =aria-checked= vai como
+     texto, "true" ou "false", por =String(visivel)=. As declarações, no
+     =lib.dom.d.ts= do TypeScript 6.0.3: o =type= do =HTMLInputElement=
+     em =typescript/lib/lib.dom.d.ts:18973= e o =setAttribute= do
+     =Element= em =:13869=.
+   - O botão leva =type="button"=, como o Entrar e o Sair, que também não
+     estão num =form=.
+
+** Fontes
+
+   - MDN, /ARIA: switch role/,
+     https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/switch_role,
+     lida em 2026-11-10, CC-BY-SA 2.5 ou posterior (página de atribuição
+     do MDN), nível 1. Valida o =<button role="switch" aria-checked>= e o
+     tratador do clique que troca o =aria-checked= por =setAttribute=,
+     na seção "Changing the aria-checked attribute".
+   - MDN, =<input type="password">=,
+     https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input/password,
+     lida em 2026-11-10, CC-BY-SA 2.5 ou posterior, nível 1. Não mostra a
+     troca do =type= para mostrar a senha: diz só que alguns navegadores
+     deixam o usuário alternar a exibição. A troca do =type= fica sem
+     fonte de nível 1 a 3 no Web Component; a do GOV.UK, abaixo, é de
+     um sistema de design, e não do time da plataforma.
+   - GOV.UK Design System, /Password input/,
+     https://design-system.service.gov.uk/components/password-input/,
+     lida em 2026-11-10, Open Government Licence v3.0. Não é fonte da
+     forma idiomática do Web Component: é a fonte da regra da
+     especificação (a senha oculta por padrão e o tipo que volta a
+     =password= no envio do formulário).
+   - O =@govbr-ds/core= 3.7.0, /input-buttons/, que a especificação cita,
+     na cópia de =acervo/paginas-web/govbr2026-input-buttons.html=
+     (baixada do unpkg em 2026-11-10; licença MIT, pelo =package.json= do
+     pacote, lido no mesmo dia), linha 6: o botão com =aria-label="Exibir
+     senha" role="switch" aria-checked="false"=; o script do componente,
+     na cópia
+     =govbr2026-input-buttons.input.js=, troca o =type= do campo e o
+     =aria-checked= do botão por =setAttribute= (linhas 49 a 68). Como o
+     GOV.UK, é a fonte da regra da especificação, e não da forma
+     idiomática do Web Component: é de um sistema de design, e não do
+     time da plataforma.
+
+** O que o teste pegou
+
+   - Antes do código, os quatro cenários "15" falharam no Web Component
+     (o seletor =.exibir= não existia), e os outros 24 passaram.
+   - Depois do código, 28 de 28.
+   - Defeito de propósito: sem a chamada =mostrarSenha(false)= no
+     =tentar()=, só o "15 Entrar oculta a senha" falhou ("1 failed | 27
+     passed").
+   - Capturas: as quatro do Web Component mudaram, com o Exibir ao lado
+     do campo da senha; a conferência avisa que elas diferem das outras
+     três tecnologias até o commit de cada uma.
+
+** Para o autor confirmar
+
+   - A troca do =type= do campo não tem fonte de nível 1 a 3 para o Web
+     Component (acima).
+   - O texto do botão fica "Exibir" também com a senha visível, como
+     pede a especificação, e o estado vai só no =aria-checked=.
