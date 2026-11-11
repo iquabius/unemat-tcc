@@ -228,12 +228,13 @@
     };
 
     % As bordas das células, tiradas das caixas: o meio de cada vão entre
-    % colunas e entre fileiras, e 0,18 cm além das caixas nas bordas.
-    \coordinate (x0) at ([xshift=-0.08cm]wc.west);
+    % colunas e entre fileiras; nas bordas da esquerda e da direita, 0,25 cm
+    % além das caixas, a metade do vão entre colunas, como dentro da grade.
+    \coordinate (x0) at ([xshift=-0.25cm]wc.west);
     \path (wc.east) -- (lit.west) coordinate[midway] (x1);
     \path (react.east) -- (solid.west) coordinate[midway] (x2);
     \path (solidrx.east) -- (cycle.west) coordinate[midway] (x3);
-    \coordinate (x4) at ([xshift=0.08cm]reactder.east);
+    \coordinate (x4) at ([xshift=0.25cm]reactder.east);
     \coordinate (y0) at ([yshift=0.3cm]eff.north);
     \path (eff.south) -- (wc.north) coordinate[midway] (y1);
     \path (react.south) -- (usered.north) coordinate[midway] (y2);
