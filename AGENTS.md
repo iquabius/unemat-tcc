@@ -435,6 +435,13 @@ perguntam ao autor antes de `git revisao excecao`. Os outros hooks da
 camada privada têm regras próprias: siga a mensagem de cada um e nunca
 os pule.
 
+O hook `bin/notas-antes-do-git.py` (Claude Code, Codex e Cursor) recusa
+uma vez por sessão, e no Claude Code de novo depois de cada
+compactação, o `git merge`, o `git pull`, o `git cherry-pick`, o
+`git rebase`, o `git tag` que cria e o `bd dolt`, `sync`, `init` e
+`import`, com a nota de `docs/processo/` do comando na razão da recusa:
+leia a nota e rode o comando de novo.
+
 ## Commits
 
 Mensagens em português, no imperativo, sem prefixo, explicando o problema

@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "hooks": {
+    "beforeShellExecution": [
+      {
+        "command": "python3 bin/notas-antes-do-git.py",
+        "timeout": 10
+      }
+    ]
+  }
+}
