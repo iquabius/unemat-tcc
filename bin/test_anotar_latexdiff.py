@@ -10,7 +10,10 @@ da página de cada marca (\\dif@pagina) ao fazer do título o marcador do
 PDF. Neste documento reduzido, o mesmo defeito para em outro erro ("Argument
 of \\ttl@assign@i has an extra }"); sem o titlesec, não aparece. O marcador
 leva o título como ficou, sem o texto apagado e sem o nome da cor que o
-\\color deixava nele.
+\\color deixava nele. O MarcaEmVariasPaginas e o MarcaAbertaForaDoTexto
+conferem as páginas que a marca que atravessa a quebra de página grava:
+a do meio e a do fim, sem a que só tem o fim da marca, a de floats e as
+que vêm depois de uma nota marcada.
 
     python3 -m unittest discover -s bin -p 'test_*.py'
 """
@@ -48,6 +51,18 @@ def documento(corpo):
             + textwrap.dedent(corpo) + "\\end{document}\n")
 
 
+def montar_e_compilar(dir_):
+    """Passa o latexdiff.tex de dir_ pelo montar e pelo pdflatex; devolve o
+    código de saída do pdflatex e as linhas de erro."""
+    (dir_ / "difresumo.tex").write_text("", encoding="utf-8")
+    subprocess.run([str(ANOTAR), "montar", str(dir_ / "latexdiff.tex")], check=True)
+    pdf = subprocess.run(
+        HOST + ["sh", "-c", 'cd "$1" && exec pdflatex -interaction=nonstopmode '
+                '-halt-on-error latexdiff.tex', "sh", str(dir_)],
+        capture_output=True, text=True)
+    return pdf.returncode, [linha for linha in pdf.stdout.splitlines() if linha.startswith("!")]
+
+
 TITULOS = (documento("""\
     \\chapter{Programação}
     \\section{Linguagens de Programação}
@@ -83,14 +98,7 @@ class TituloAlterado(unittest.TestCase):
             raise RuntimeError(f"{LATEXDIFF.name} saiu com {latexdiff.returncode}:\n{latexdiff.stderr}")
         cls.tex = cls.dir / "latexdiff.tex"
         cls.tex.write_text(latexdiff.stdout, encoding="utf-8")
-        (cls.dir / "difresumo.tex").write_text("", encoding="utf-8")
-        subprocess.run([str(ANOTAR), "montar", str(cls.tex)], check=True)
-        pdf = subprocess.run(
-            HOST + ["sh", "-c", 'cd "$1" && exec pdflatex -interaction=nonstopmode '
-                    '-halt-on-error latexdiff.tex', "sh", str(cls.dir)],
-            capture_output=True, text=True)
-        cls.pdflatex = pdf.returncode
-        cls.erros = [linha for linha in pdf.stdout.splitlines() if linha.startswith("!")]
+        cls.pdflatex, cls.erros = montar_e_compilar(cls.dir)
 
     def test_titulos_alterados_tem_marca_do_latexdiff(self):
         titulos = re.findall(r"\\(?:sub)?section\{.*\\DIF.*\}", self.tex.read_text())
@@ -114,6 +122,136 @@ class TituloAlterado(unittest.TestCase):
         self.assertEqual(marcadores(out), [
             "Programação", "Linguagens de programação",
             "Paradigmas e modelos de programação", "Trabalhos relacionados"])
+
+
+@unittest.skipUnless(TEX, "sem latexdiff ou pdflatex no host")
+class MarcaEmVariasPaginas(unittest.TestCase):
+    """O trecho novo vai da primeira página à terceira, e o .aux só gravava
+    a primeira, a do começo da marca: a continuação e a página do meio
+    ficavam fora do PDF só com as páginas alteradas. O trecho acaba num
+    \\clearpage novo, e o \\DIFaddend fica depois dele, no alto da quarta,
+    que não mudou e fica de fora, como a capa depois da página dos
+    assuntos no latexdiff v0.12..0b79ebe5."""
+
+    @classmethod
+    def setUpClass(cls):
+        tmp = tempfile.TemporaryDirectory()
+        cls.addClassCleanup(tmp.cleanup)
+        cls.dir = Path(tmp.name)
+        enchimento = "\n\n".join(f"Parágrafo {i}. " + "palavra " * 60 for i in range(6))
+        velho = ("\\documentclass{report}\n\\usepackage{hyperref}\n\\begin{document}\n"
+                 + enchimento + "\n\nFim.\n\n\\newpage\nDepois.\n\\end{document}\n")
+        novo = velho.replace("Fim.", "Fim. " + " ".join(f"novo{i}" for i in range(700))
+                             + "\n\n\\clearpage\n")
+        for lado, texto in (("velho", velho), ("novo", novo)):
+            (cls.dir / lado).mkdir()
+            (cls.dir / lado / "tcc.tex").write_text(texto, encoding="utf-8")
+        latexdiff = subprocess.run(
+            HOST + [str(LATEXDIFF), str(cls.dir / "velho/tcc.tex"),
+                    str(cls.dir / "novo/tcc.tex")],
+            capture_output=True, text=True, check=True)
+        (cls.dir / "latexdiff.tex").write_text(latexdiff.stdout, encoding="utf-8")
+        cls.pdflatex, cls.erros = montar_e_compilar(cls.dir)
+
+    def test_páginas_da_continuação_entram(self):
+        self.assertEqual(self.pdflatex, 0, self.erros)
+        aux = (self.dir / "latexdiff.aux").read_text(encoding="utf-8", errors="replace")
+        texto = subprocess.run(HOST + ["pdftotext", str(self.dir / "latexdiff.pdf"), "-"],
+                               capture_output=True, text=True, check=True).stdout
+        paginas = texto.split("\f")
+        # O caso só vale se o trecho novo cobre mesmo três páginas.
+        self.assertEqual([("novo" in p, "Depois" in p) for p in paginas[:4]],
+                         [(True, False)] * 3 + [(False, True)])
+        self.assertEqual(sorted({p["fisica"] for p in anotar.paginas_alteradas(aux)}),
+                         [1, 2, 3])
+
+
+# As marcas como o latexdiff as define no preâmbulo, para os casos que se
+# escrevem à mão.
+MARCAS = "".join(f"\\providecommand{{\\DIF{t}{fl}}}[1]{{#1}}" for t in ("add", "del")
+                 for fl in ("", "FL")) + "".join(
+    f"\\providecommand{{\\DIF{t}{p}{fl}}}{{}}" for t in ("add", "del")
+    for p in ("begin", "end") for fl in ("", "FL"))
+ENCHIMENTO = "\n\n".join(f"Igual {i}. " + "palavra " * 60 for i in range(14))
+
+
+@unittest.skipUnless(TEX, "sem latexdiff ou pdflatex no host")
+class MarcaAbertaForaDoTexto(unittest.TestCase):
+    """O bloco aberto conta as marcas de dentro dele, e a conta de cada página
+    vem das marcas do texto. A nota de rodapé vai para o pé da página, depois
+    do fim do bloco: com a marca dela no meio da conta, a página seguinte, e
+    todas depois, entravam no PDF sem mudança. A página só de floats, no meio
+    de um trecho que continua, também não mudou."""
+
+    def paginas(self, corpo):
+        """O texto de cada página e as páginas físicas alteradas."""
+        texto, aux = self.compilar(corpo)
+        return texto, sorted({p["fisica"] for p in anotar.paginas_alteradas(aux)})
+
+    def compilar(self, corpo):
+        """O texto de cada página e o .aux do corpo compilado."""
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        dir_ = Path(tmp.name)
+        (dir_ / "latexdiff.tex").write_text("\\documentclass{report}\n\\usepackage{hyperref}\n" + MARCAS
+                       + "\n\\begin{document}\n" + corpo + "\n\\end{document}\n",
+                       encoding="utf-8")
+        saida, erros = montar_e_compilar(dir_)
+        self.assertEqual(saida, 0, erros)
+        texto = subprocess.run(HOST + ["pdftotext", str(dir_ / "latexdiff.pdf"), "-"],
+                               capture_output=True, text=True, check=True).stdout
+        aux = (dir_ / "latexdiff.aux").read_text(encoding="utf-8", errors="replace")
+        return texto.split("\f")[:-1], aux
+
+    def test_página_que_abre_por_capítulo_fica_só_nele(self):
+        # O bloco novo vai do capítulo Antes ao Depois, que abre a segunda
+        # página: ela não tem nada do Antes.
+        texto, aux = self.compilar(
+            "\\chapter{Antes}\n\\DIFaddbegin \\DIFadd{novo}\n\n\\chapter{Depois}\n"
+            "\\DIFadd{mais}\n\n" + ENCHIMENTO + "\\DIFaddend\n")
+        self.assertEqual([("novo" in p, "Depois" in p) for p in texto[:2]],
+                         [(True, False), (False, True)])
+        self.assertEqual(sorted({(p["fisica"], p["capitulo"])
+                                 for p in anotar.paginas_alteradas(aux)}),
+                         [(1, "Antes"), (2, "Depois"), (3, "Depois"), (4, "Depois")])
+
+    def test_nota_de_rodapé_não_deixa_a_conta_aberta(self):
+        paginas, alteradas = self.paginas(
+            "\\DIFaddbegin \\DIFadd{novo}\\footnote{\\DIFadd{nota nova}} \\DIFaddend\n\n"
+            + ENCHIMENTO)
+        self.assertGreaterEqual(len(paginas), 3)
+        self.assertEqual(alteradas, [1])
+
+    def test_dois_fechamentos_depois_do_clearpage(self):
+        # Os dois blocos acabam na primeira página, e os dois \DIFaddend
+        # ficam no alto da segunda, que não mudou.
+        paginas, alteradas = self.paginas(
+            "\\DIFaddbegin \\DIFaddbegin \\DIFadd{novo}\n\n\\clearpage\n"
+            "\\DIFaddend \\DIFaddend\n\n" + ENCHIMENTO)
+        self.assertGreaterEqual(len(paginas), 2)
+        self.assertEqual(alteradas, [1])
+
+    def test_continuação_da_nota_partida_entra(self):
+        # A nota nova, longa, começa no pé da primeira página e continua na
+        # segunda; a terceira não mudou.
+        paginas, alteradas = self.paginas(
+            ENCHIMENTO[:2500] + "\\footnote{\\DIFaddbegin \\DIFadd{" + "nota " * 300
+            + "fimdanota} \\DIFaddend}\n\n" + ENCHIMENTO)
+        self.assertEqual([("nota nota" in p, "fimdanota" in p) for p in paginas[:3]],
+                         [(True, False), (True, True), (False, False)])
+        self.assertEqual(alteradas, [1, 2])
+
+    def test_página_só_de_floats_fica_de_fora(self):
+        figuras = "".join(f"\\begin{{figure}}[p]\\rule{{1cm}}{{15cm}}\\caption{{F{i}}}"
+                          "\\end{figure}\n" for i in range(2))
+        paginas, alteradas = self.paginas(
+            "Antes.\n\n" + figuras + ENCHIMENTO[:1500] + "\n\n\\DIFaddbegin \\DIFadd{"
+            + "novo " * 400 + "} \\DIFaddend\n\n" + ENCHIMENTO)
+        # O trecho novo começa na primeira página e continua na quarta,
+        # depois das duas de floats.
+        self.assertEqual([("novo" in p, "F0" in p or "F1" in p) for p in paginas[:4]],
+                         [(True, False), (False, True), (False, True), (True, False)])
+        self.assertEqual(alteradas, [1, 4])
 
 
 class MarcaDaBibliografia(unittest.TestCase):

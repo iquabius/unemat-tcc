@@ -524,6 +524,55 @@ PREAMBULO = r"""
 \DeclareRobustCommand*\dif@pagina{\@bsphack\protected@write\@auxout{}{\string\difpagina
   {\noexpand\the\ReadonlyShipoutCounter}{\thepage}%
   {\expandafter\detokenize\expandafter{\@currentlabelname}}}\@esphack}
+% A marca que atravessa a quebra de página muda também as páginas seguintes,
+% e a gravação do começo só diz a primeira. O \dif@abre e o \dif@fecha contam
+% as marcas abertas e põem a conta numa marca do TeX (\InsertMark, que a
+% expande na hora): a página que começa com a conta acima de zero
+% (\TopMark) está dentro de uma marca, e o \shipout grava a página dela,
+% no lugar do alto dela: o gancho do fundo vem antes do texto da página no
+% .aux, e o secoes() a passa ao capítulo que abre a página; a que abre por
+% uma seção fica também na de antes. O nome da seção vai vazio, porque o
+% TeX, que lê adiante, já pode ter passado pelo título da página seguinte.
+% A marca dentro de uma figura ou de uma caixa não chega à página, mas abre
+% e fecha ali dentro, e a conta fica certa. A nota de rodapé vai para o pé da
+% página, depois do texto, e a marca dela, na conta do texto, passaria a
+% valer depois do fim do bloco que a envolve: ela tem uma conta própria
+% (\dif@notas, na classe difnotas), que o LaTeX junta à página com a nota, e
+% a página da continuação da nota partida começa com ela acima de zero.
+% A página só de floats não está no texto da marca e fica de fora.
+% A marca que fecha antes de a página ter o que mostrar (\pagegoal ainda em
+% \maxdimen), como o \DIFaddend depois do \clearpage do bloco que acabou na
+% página anterior, guarda a conta em \dif@alto, e a conta do último desses
+% fechamentos vale, no \shipout seguinte, no lugar da do alto: a página sem
+% nada da marca fica de fora.
+% A conta que não volta a zero no fim do documento (um \DIFaddbegin sem o
+% \DIFaddend) marcaria todas as páginas seguintes, e sai no log.
+\newcount\dif@abertas
+\newcount\dif@notas
+\NewMarkClass{difabertas}
+\NewMarkClass{difnotas}
+\newif\ifdif@nota
+\AtBeginDocument{\let\dif@footnotetext\@footnotetext
+  \long\def\@footnotetext#1{\dif@footnotetext{\dif@notatrue#1}}}
+\AtEndDocument{\ifnum\numexpr\dif@abertas+\dif@notas=\z@\else
+  \PackageWarningNoLine{anotar-latexdiff}{Marcas do latexdiff abertas no fim
+  do documento: as páginas depois da última entram no PDF das alteradas}\fi}
+\gdef\dif@alto{}
+\def\dif@marca#1{\ifdif@nota
+    \global\advance\dif@notas#1\InsertMark{difnotas}{\the\dif@notas}%
+  \else
+    \global\advance\dif@abertas#1\InsertMark{difabertas}{\the\dif@abertas}%
+    \ifnum#1<\z@\ifvmode\ifinner\else\ifdim\pagegoal=\maxdimen
+      \xdef\dif@alto{\the\dif@abertas}\fi\fi\fi\fi
+  \fi}
+\DeclareRobustCommand*\dif@abre{\dif@pagina\@bsphack\dif@marca\@ne\@esphack}
+\DeclareRobustCommand*\dif@fecha{\@bsphack\dif@marca\m@ne\@esphack}
+% A conta vazia, antes da primeira marca, é zero, pelo 0 da frente.
+\AddToHook{shipout/background}{\if@fcolmade\else
+  \ifx\dif@alto\@empty\edef\dif@topo{\TopMark{difabertas}}\else
+    \let\dif@topo\dif@alto\gdef\dif@alto{}\fi
+  \ifnum\numexpr0\dif@topo+0\TopMark{difnotas}\relax>\z@
+    \begingroup\let\@currentlabelname\@empty\dif@pagina\endgroup\fi\fi}
 % O começo e o fim da bibliografia, para o PDF só com as páginas alteradas
 % levar junto as referências a que as citações e o resumo levam.
 \providecommand*\difbiblio[1]{}
@@ -539,16 +588,21 @@ PREAMBULO = r"""
 % escreve quando sabe do hyperref: sem isso, o \color sai do marcador e
 % deixa nele o nome da cor ("Linguagens de redProgramaçãoblueprogramação").
 \pdfstringdefDisableCommands{\let\dif@pagina\@empty
+  \let\dif@abre\@empty \let\dif@fecha\@empty
   \let\DIFadd\@firstofone \let\DIFaddFL\@firstofone
   \let\DIFdel\@gobble \let\DIFdelFL\@gobble}
-\let\dif@DIFadd\DIFadd \DeclareRobustCommand\DIFadd[1]{\dif@pagina\dif@DIFadd{#1}}
-\let\dif@DIFdel\DIFdel \DeclareRobustCommand\DIFdel[1]{\dif@pagina\dif@DIFdel{#1}}
-\let\dif@DIFaddFL\DIFaddFL \DeclareRobustCommand\DIFaddFL[1]{\dif@pagina\dif@DIFaddFL{#1}}
-\let\dif@DIFdelFL\DIFdelFL \DeclareRobustCommand\DIFdelFL[1]{\dif@pagina\dif@DIFdelFL{#1}}
-\let\dif@DIFaddbegin\DIFaddbegin \DeclareRobustCommand\DIFaddbegin{\dif@pagina\dif@DIFaddbegin}
-\let\dif@DIFdelbegin\DIFdelbegin \DeclareRobustCommand\DIFdelbegin{\dif@pagina\dif@DIFdelbegin}
-\let\dif@DIFaddbeginFL\DIFaddbeginFL \DeclareRobustCommand\DIFaddbeginFL{\dif@pagina\dif@DIFaddbeginFL}
-\let\dif@DIFdelbeginFL\DIFdelbeginFL \DeclareRobustCommand\DIFdelbeginFL{\dif@pagina\dif@DIFdelbeginFL}
+\let\dif@DIFadd\DIFadd \DeclareRobustCommand\DIFadd[1]{\dif@abre\dif@DIFadd{#1}\dif@fecha}
+\let\dif@DIFdel\DIFdel \DeclareRobustCommand\DIFdel[1]{\dif@abre\dif@DIFdel{#1}\dif@fecha}
+\let\dif@DIFaddFL\DIFaddFL \DeclareRobustCommand\DIFaddFL[1]{\dif@abre\dif@DIFaddFL{#1}\dif@fecha}
+\let\dif@DIFdelFL\DIFdelFL \DeclareRobustCommand\DIFdelFL[1]{\dif@abre\dif@DIFdelFL{#1}\dif@fecha}
+\let\dif@DIFaddbegin\DIFaddbegin \DeclareRobustCommand\DIFaddbegin{\dif@abre\dif@DIFaddbegin}
+\let\dif@DIFdelbegin\DIFdelbegin \DeclareRobustCommand\DIFdelbegin{\dif@abre\dif@DIFdelbegin}
+\let\dif@DIFaddbeginFL\DIFaddbeginFL \DeclareRobustCommand\DIFaddbeginFL{\dif@abre\dif@DIFaddbeginFL}
+\let\dif@DIFdelbeginFL\DIFdelbeginFL \DeclareRobustCommand\DIFdelbeginFL{\dif@abre\dif@DIFdelbeginFL}
+\let\dif@DIFaddend\DIFaddend \DeclareRobustCommand\DIFaddend{\dif@DIFaddend\dif@fecha}
+\let\dif@DIFdelend\DIFdelend \DeclareRobustCommand\DIFdelend{\dif@DIFdelend\dif@fecha}
+\let\dif@DIFaddendFL\DIFaddendFL \DeclareRobustCommand\DIFaddendFL{\dif@DIFaddendFL\dif@fecha}
+\let\dif@DIFdelendFL\DIFdelendFL \DeclareRobustCommand\DIFdelendFL{\dif@DIFdelendFL\dif@fecha}
 % Um destino no alto de cada página depois do resumo, pela posição dela a
 % partir da capa (difpag.N, com N a página física menos as do resumo), para
 % a tabela do resumo levar à página. O page.N do hyperref, com o
@@ -657,7 +711,11 @@ def secoes(aux):
     nos capítulos de apêndice (âncora appendix.*), "apêndices". O título
     que só tem texto apagado (o capítulo ou a seção que saiu) não muda o
     lugar. No título de seção do titlesec, a marca vem antes da entrada do
-    sumário: a marca cujo nome é o título da próxima entrada fica nela."""
+    sumário: a marca cujo nome é o título da próxima entrada fica nela. A
+    marca sem nome, a da página em que continua uma marca aberta, vem antes
+    das entradas da página: se a próxima é de um capítulo na mesma página,
+    que o capítulo abre, ela fica nele; a página que abre por uma seção fica
+    também na de antes, porque o .aux não diz se havia texto acima dela."""
     eventos = []  # (tipo, argumentos)
     padrao = re.compile(r"\\@writefile\{toc\}\{\\contentsline\s*|\\difpagina\s*"
                         r"|\\newlabel\{difancora-(\d+)\}|\\difbiblio\s*")
@@ -711,6 +769,12 @@ def secoes(aux):
             continue
         nome, estado = texto_simples(args[-1] if tipo == "marca" else args[3]), estados[k]
         if seguinte is not None and nome and nome == nomes[seguinte]:
+            estado = estados[seguinte]
+        elif (tipo == "marca" and not nome and seguinte is not None
+              and eventos[seguinte][1][0] == "chapter"
+              and eventos[seguinte][1][2] == args[1]):
+            # A continuação, gravada no \shipout antes do corpo da página, na
+            # página que abre por um capítulo, que sempre a abre.
             estado = estados[seguinte]
         if tipo == "marca":
             marcas.append((int(args[0]), args[1]) + estado)
