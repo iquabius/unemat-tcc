@@ -12,6 +12,9 @@ import {
   quando,
   requisito,
 } from "../conformidade/tela.ts";
+import { instalarRelogioFalso } from "../conformidade/relogio-falso.ts";
+
+const EXIBIR = 'button[role="switch"][aria-label="Exibir senha"]';
 
 class Login extends Tela {
   situacao = () => this.texto(".situacao");
@@ -50,6 +53,58 @@ class Login extends Tela {
     await this.tentar("segredo");
     await this.avancar(1000 + segundos * 1000);
   }
+  tipoDaSenha = () => this.atributo('[name="senha"]', "type");
+  // O Exibir se acha pelo papel e pelo nome que a especificação pede, para
+  // o botão sem eles não passar.
+  exibida = () => this.atributo(EXIBIR, "aria-checked");
+  exibir = () => this.clicar(EXIBIR);
+  // A outra aba: uma página nova no mesmo contexto do navegador, na mesma
+  // origem, com o relógio falso dela; o contexto a fecha com o cenário.
+  async outraAba(): Promise<Login> {
+    const pagina = await this.pagina.context().newPage();
+    await pagina.addInitScript(instalarRelogioFalso, null);
+    await pagina.goto(this.pagina.url(), { waitUntil: "load" });
+    const outra = new Login();
+    outra.pagina = pagina;
+    await outra.escoar();
+    return outra;
+  }
+  // O "Sair" da outra aba, e a espera do aviso nesta. O canal do teste abre
+  // depois do da interface, e o BroadcastChannel entrega aos canais na ordem
+  // em que se criaram: quando o do teste recebe, o da interface já recebeu.
+  // O aviso que não chega em 2 s, contados no Node, porque a página tem o
+  // relógio falso, falha o passo, sem esperar o prazo do gancho do Vitest.
+  async sairNa(outra: Login) {
+    await this.avaliar((nome) => {
+      const canal = new BroadcastChannel(nome);
+      (globalThis as unknown as { aviso: Promise<void> }).aviso = new Promise(
+        (recebeu) => {
+          canal.onmessage = () => {
+            canal.close();
+            recebeu();
+          };
+        },
+      );
+    }, "login-com-quarentena");
+    await outra.clicar(".sair");
+    let prazo: ReturnType<typeof setTimeout> | undefined;
+    await Promise.race([
+      this.avaliar(
+        () => (globalThis as unknown as { aviso: Promise<void> }).aviso,
+        null,
+      ),
+      new Promise((_, falhar) => {
+        prazo = setTimeout(
+          () => falhar(new Error('nenhum aviso do "Sair" chegou em 2 s')),
+          2000,
+        );
+      }),
+    ]).finally(() => clearTimeout(prazo));
+    // As duas abas escoam: um aviso que voltasse à que saiu chegaria a ela
+    // antes de o cenário a ler.
+    await this.escoar();
+    await outra.escoar();
+  }
 }
 const tela = new Login();
 const desconectado = {
@@ -63,6 +118,47 @@ await emCadaImplementacao("login-com-quarentena", tela, {}, () => {
     it("1 começa desconectado", async () => {
       expect(await tela.estado()).toEqual({ ...desconectado, entrar: false });
     });
+  });
+
+  requisito("Senha oculta ou visível", () => {
+    it("15 senha começa oculta", async () => {
+      expect([await tela.tipoDaSenha(), await tela.exibida()]).toEqual([
+        "password",
+        "false",
+      ]);
+    });
+    dado(
+      'o nome "ana" e a senha "segredo"',
+      () => tela.preencher("ana", "segredo"),
+      () => {
+        quando('o usuário clica no "Exibir"', tela.exibir, () => {
+          it("15 Exibir mostra a senha", async () => {
+            expect([await tela.tipoDaSenha(), await tela.exibida()]).toEqual([
+              "text",
+              "true",
+            ]);
+          });
+          e('o usuário clica de novo no "Exibir"', tela.exibir, () => {
+            it("15 Exibir de novo oculta a senha", async () => {
+              expect([await tela.tipoDaSenha(), await tela.exibida()]).toEqual([
+                "password",
+                "false",
+              ]);
+            });
+          });
+          e('o usuário clica no "Entrar"', tela.entrar, () => {
+            it("15 Entrar oculta a senha", async () => {
+              expect([
+                await tela.tipoDaSenha(),
+                await tela.valor("senha"),
+                await tela.exibida(),
+                await tela.situacao(),
+              ]).toEqual(["password", "segredo", "false", "Conectando…"]);
+            });
+          });
+        });
+      },
+    );
   });
 
   requisito("Entrar habilitado", () => {
@@ -124,7 +220,7 @@ await emCadaImplementacao("login-com-quarentena", tela, {}, () => {
           },
           () => {
             it("5 tentativa nova cancela a anterior", async () => {
-              expect(await tela.abertos()).toBe(1);
+              expect(await tela.abertos()).toBe(2);
             });
             e(
               "passam 600 ms, quando a primeira teria respondido",
@@ -162,7 +258,7 @@ await emCadaImplementacao("login-com-quarentena", tela, {}, () => {
                   await tela.situacao(),
                   await tela.tempo(),
                   await tela.abertos(),
-                ]).toEqual(["Conectando…", null, 1]);
+                ]).toEqual(["Conectando…", null, 2]);
               });
             },
           );
@@ -188,6 +284,24 @@ await emCadaImplementacao("login-com-quarentena", tela, {}, () => {
                 entrar: true,
               });
             });
+            e(
+              'o usuário digita a senha "segredo", clica no "Entrar" e passa 1 s',
+              async () => {
+                await tela.digitarSenha("segredo");
+                await tela.entrar();
+                await tela.avancar(1000);
+              },
+              () => {
+                it("16 tentativa seguinte funciona", async () => {
+                  const { situacao, tempo, sair } = await tela.estado();
+                  expect({ situacao, tempo, sair }).toEqual({
+                    situacao: "Conectado.",
+                    tempo: "Tempo de sessão: 0 s",
+                    sair: true,
+                  });
+                });
+              },
+            );
           },
         );
       },
@@ -315,7 +429,7 @@ await emCadaImplementacao("login-com-quarentena", tela, {}, () => {
                 abertos: await tela.abertos(),
               }).toEqual({
                 ...desconectado,
-                abertos: 0,
+                abertos: 1,
               });
             });
             e(
@@ -327,6 +441,75 @@ await emCadaImplementacao("login-com-quarentena", tela, {}, () => {
                     "Desconectado.",
                     null,
                   ]);
+                });
+              },
+            );
+          },
+        );
+      },
+    );
+  });
+
+  requisito("Sair noutra aba", () => {
+    let outra: Login;
+    dado(
+      "uma sessão em andamento nesta aba e noutra",
+      async () => {
+        outra = await tela.outraAba();
+        await outra.sessaoDe(0);
+        await tela.sessaoDe(0);
+      },
+      () => {
+        quando(
+          'o usuário clica no "Sair" da outra aba',
+          () => tela.sairNa(outra),
+          () => {
+            it("17 Sair noutra aba encerra a sessão desta", async () => {
+              const { situacao, tempo, sair } = await tela.estado();
+              expect({
+                situacao,
+                tempo,
+                sair,
+                abertos: await tela.abertos(),
+              }).toEqual({
+                situacao: "Sessão encerrada noutra aba.",
+                tempo: null,
+                sair: false,
+                abertos: 1,
+              });
+            });
+            it("17 a aba que saiu mostra Desconectado", async () => {
+              expect(await outra.situacao()).toBe("Desconectado.");
+            });
+          },
+        );
+      },
+    );
+
+    dado(
+      'uma tentativa com a senha "segredo" em andamento nesta aba e uma sessão noutra',
+      async () => {
+        outra = await tela.outraAba();
+        await outra.sessaoDe(0);
+        await tela.tentar("segredo");
+      },
+      () => {
+        quando(
+          'o usuário clica no "Sair" da outra aba',
+          () => tela.sairNa(outra),
+          () => {
+            it("17 Sair noutra aba não muda a tentativa desta", async () => {
+              expect([await tela.situacao(), await tela.abertos()]).toEqual([
+                "Conectando…",
+                2,
+              ]);
+            });
+            e(
+              "passa 1 s",
+              () => tela.avancar(1000),
+              () => {
+                it("17 a tentativa conecta depois do aviso", async () => {
+                  expect(await tela.situacao()).toBe("Conectado.");
                 });
               },
             );
@@ -364,7 +547,7 @@ await emCadaImplementacao("login-com-quarentena", tela, {}, () => {
                     abertos: await tela.abertos(),
                   }).toEqual({
                     ...desconectado,
-                    abertos: 0,
+                    abertos: 1,
                   });
                 });
               },
@@ -408,7 +591,7 @@ await emCadaImplementacao("login-com-quarentena", tela, {}, () => {
   requisito("Limpeza ao sair da tela", () => {
     let naSessao: number;
     dado(
-      "uma sessão em andamento, com o relógio aberto",
+      "uma sessão em andamento, com o relógio e o canal abertos",
       async () => {
         await tela.sessaoDe(0);
         naSessao = await tela.abertos();
@@ -418,12 +601,12 @@ await emCadaImplementacao("login-com-quarentena", tela, {}, () => {
           'a página vai à rota "#/", sem a interface',
           tela.sairDaTela,
           () => {
-            it("13 sair na sessão fecha o relógio", async () => {
+            it("13 sair na sessão fecha o relógio e o canal", async () => {
               expect([
                 naSessao,
                 await tela.existe(".painel"),
                 await tela.abertos(),
-              ]).toEqual([1, false, 0]);
+              ]).toEqual([2, false, 0]);
             });
             e(
               "passam 2 s, e a página volta à rota com a interface",
@@ -448,7 +631,7 @@ await emCadaImplementacao("login-com-quarentena", tela, {}, () => {
 
     let naTentativa: number;
     dado(
-      "uma tentativa em andamento, com a requisição aberta",
+      "uma tentativa em andamento, com a requisição e o canal abertos",
       async () => {
         await tela.tentar("segredo");
         naTentativa = await tela.abertos();
@@ -461,7 +644,7 @@ await emCadaImplementacao("login-com-quarentena", tela, {}, () => {
           tela.sairDaTela,
           () => {
             it("14 sair na tentativa cancela a requisição", async () => {
-              expect([naTentativa, await tela.abertos()]).toEqual([1, 0]);
+              expect([naTentativa, await tela.abertos()]).toEqual([2, 0]);
             });
           },
         );

@@ -1,0 +1,214 @@
+#+TITLE: Login com Quarentena no React: registro dos passos
+
+O registro dos passos feitos nesta pasta desde 2026-11-10, como pede
+=interfaces-graficas/AGENTS.md=, seção "Receita, fontes e registro de
+cada passo". O código da pasta é anterior: este arquivo começa no
+primeiro passo depois da regra. A especificação é
+=interfaces-graficas/openspec/specs/login-com-quarentena/spec.md=, e o
+contrato de responsabilidades, o =contrato.md= ao lado dela.
+
+* Ambiente
+
+  O agente que fez os passos é o Claude Opus 5.5, no Claude Code, numa
+  worktree do ramo =login-primeira=. O ambiente da mudança não tinha
+  servidor de linguagem do TypeScript (tcc-z1k2): o agente leu o código
+  como texto, e só o =tsc -p .= do =npm run build= de cada implementação,
+  que o =npm run conformidade= roda antes dos cenários, mostrava os erros
+  de tipo. Node 24.21.0, TypeScript 6.0.3, React 19.3.0, Playwright
+  1.63.0.
+
+* Passo 1: o botão Exibir (E4, tcc-4n6j)
+
+** Receita, escrita antes da primeira tecnologia
+
+   A mesma nas quatro tecnologias, copiada igual no =README.org= de cada
+   pasta.
+
+   - Objetivo: o botão "Exibir", ao lado do campo "Senha", alterna a
+     senha entre oculta e visível e diz em =aria-checked= se ela está
+     visível; a senha começa oculta, e o "Entrar" a oculta de novo.
+   - Cenários que a conferem, no requisito "Senha oculta ou visível":
+     "15 senha começa oculta", "15 Exibir mostra a senha", "15 Exibir de
+     novo oculta a senha" e "15 Entrar oculta a senha".
+   - Passos, nesta ordem:
+     1. na tela, o rótulo da senha e o botão juntos num =div= com a
+        classe =senha=; o botão com =type="button"=, a classe =exibir=,
+        =role="switch"=, =aria-label= "Exibir senha", o =aria-checked=
+        da senha visível e o texto "Exibir";
+     2. o estado da senha visível, falso na abertura, onde o contrato o
+        põe;
+     3. o tratador do clique no Exibir inverte o estado;
+     4. o =type= do campo (=text= ou =password=) e o =aria-checked= do
+        botão saem do estado;
+     5. o tratador do Entrar oculta a senha antes do resto;
+     6. a regra =.senha= no =estilo.css=, com o campo e o botão lado a
+        lado, no commit da primeira tecnologia;
+     7. =npm run formatar=, =npm run lint=, =npm run conformidade --
+        login-com-quarentena/<tecnologia>= e a conferência das capturas.
+
+** O que se fez
+
+   A receita se seguiu sem desvio, e nesta ordem. Cada edição faz a
+   mudança; nenhuma restaurou uma consistência que outra quebrou. O
+   passo 6 saiu no commit do Web Component, a primeira tecnologia, e
+   não se repete aqui.
+
+   1. =src/main.tsx=, no JSX: o =div.senha= com o rótulo e o botão, com
+      as mesmas classes do Web Component.
+   2. =src/main.tsx=, o =useState(false)= da senha visível, ao lado do
+      nome e da senha, como o contrato põe os estados do React.
+   3. =src/main.tsx=, o =onClick= do botão, com
+      =setSenhaVisivel(!senhaVisivel)=.
+   4. =src/main.tsx=, o =type={senhaVisivel ? "text" : "password"}= do
+      campo e o =aria-checked={senhaVisivel}= do botão.
+   5. =src/main.tsx=, =setSenhaVisivel(false)= no começo do =tentar()=,
+      o tratador do Entrar.
+
+   Rota não tomada: o =setSenhaVisivel((v) => !v)=, a função de
+   atualização. O clique só lê o estado da última renderização, e a
+   forma direta é a do exemplo de react.dev (abaixo).
+
+** Decisões e APIs
+
+   - O =aria-checked= recebe o booleano, e o React o escreve como
+     "true" ou "false"; os cenários "15" conferem o texto do atributo.
+   - As declarações, no =@types/react= 19.3.0: o =useState= em
+     =@types/react/index.d.ts:1696=; o =SetStateAction=, que aceita o
+     valor ou a função de atualização recusada, em =:1646=.
+
+** Fontes
+
+   - react.dev, /State: A Component's Memory/,
+     https://react.dev/learn/state-a-components-memory, lida em
+     2026-11-10, nível 1; a página não diz a versão no texto lido, e o
+     conteúdo de react.dev é CC-BY-4.0, pelo =README.md= do repositório
+     =reactjs/react.dev=, lido no mesmo dia. Valida o =useState= e o
+     tratador de clique que troca o estado. A linha
+     =setShowMore(!showMore)= veio de um resumo da página, e não do texto
+     literal lido: falta conferir.
+   - react.dev, /Common components (e.g. <div>)/,
+     https://react.dev/reference/react-dom/components/common, lida em
+     2026-11-10, nível 1, CC-BY-4.0. Valida o =aria-*= no JSX com o
+     mesmo nome do HTML ("all ARIA attribute names are exactly the same as in HTML");
+     não diz como o booleano vira texto.
+   - react.dev, =<input>=,
+     https://react.dev/reference/react-dom/components/input, lida em
+     2026-11-10, nível 1, CC-BY-4.0. Valida o =type= como prop do campo.
+   - MDN, /ARIA: switch role/,
+     https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/switch_role,
+     lida em 2026-11-10, CC-BY-SA 2.5 ou posterior. Valida o
+     =<button role="switch" aria-checked>=.
+
+** O que o teste pegou
+
+   - Antes do código, os quatro cenários "15" falharam no React, e os
+     outros 24 passaram.
+   - Depois do código, 28 de 28.
+   - Defeito de propósito: sem o =setSenhaVisivel(false)= no =tentar()=,
+     só o "15 Entrar oculta a senha" falhou ("1 failed | 27 passed").
+   - Capturas: as quatro do React mudaram, iguais às do Web Component e
+     do Lit.
+
+** Para o autor confirmar
+
+   - O =README.md= de =reactjs/react.dev= põe o conteúdo em CC-BY-4.0 e
+     não diz a licença do código dos exemplos.
+
+* Passo 2: o Sair noutra aba (O4, tcc-4n6j)
+
+** Receita, escrita antes da primeira tecnologia
+
+   A mesma nas quatro tecnologias, copiada igual no =README.org= de cada
+   pasta.
+
+   - Objetivo: o "Sair" avisa as outras abas da mesma origem pelo
+     =CanalDaSessao= do domínio; a aba em sessão que recebe o aviso a
+     encerra e mostra "Sessão encerrada noutra aba."; o canal abre com a
+     tela e fecha quando ela sai da página.
+   - Cenários que a conferem: os quatro "17" do requisito "Sair noutra
+     aba"; e, pela contagem do canal, "5 tentativa nova cancela a
+     anterior", "8 relógio da sessão encerrada não volta", "10 Sair",
+     "11 expira aos 10 s", "13 sair na sessão fecha o relógio e o canal"
+     e "14 sair na tentativa cancela a requisição".
+   - Passos, nesta ordem:
+     1. abrir o =CanalDaSessao= com a tela, onde o contrato o põe, e
+        fechá-lo na limpeza ao sair da tela;
+     2. o ouvinte de =message= do canal: com o =AVISO_DE_SAIDA= e a
+        situação "conectado", encerrar a sessão como no "Sair", com a
+        situação =encerradaNoutraAba=; em qualquer outra situação, nada;
+     3. o tratador do "Sair" manda o =AVISO_DE_SAIDA= pelo canal depois
+        de encerrar a sessão; a expiração e o "Entrar" não mandam;
+     4. =npm run formatar=, =npm run lint=, =npm run conformidade --
+        login-com-quarentena/<tecnologia>= e a conferência das capturas.
+
+** O que se fez
+
+   A receita se seguiu sem desvio, e nesta ordem. Cada edição faz a
+   mudança; nenhuma restaurou uma consistência que outra quebrou.
+
+   1. =src/main.tsx=, um =useEffect= sem dependências que abre o canal e
+      devolve a limpeza que o fecha, como o efeito de conexão de
+      react.dev; o canal fica também num =useRef=, para o tratador do
+      "Sair" o achar.
+   2. =src/main.tsx=, o ouvinte de =message= no mesmo efeito, que passa
+      a situação a =encerradaNoutraAba= só quando ela é "conectado"; o
+      relógio para pela limpeza do efeito que já depende da situação, sem
+      edição nele.
+   3. =src/main.tsx=, o =onClick= do "Sair" passa a uma função que põe a
+      situação em "desconectado" e manda o aviso; a expiração, no efeito
+      do relógio, continua sem aviso.
+
+   Rota recusada: ler a situação direto no ouvinte. O efeito roda uma vez,
+   e a função dele guarda a situação da primeira renderização, sempre
+   "desconectado"; por isso a guarda vai na função de atualização do
+   =setSituacao=, que recebe a situação de agora. Pôr a situação nas
+   dependências do efeito fecharia e reabriria o canal a cada mudança, o
+   que o contrato não pede.
+
+** Decisões e APIs
+
+   - A guarda na função de atualização (=setSituacao((atual) => ...)=)
+     é diferente da do Web Component, do Lit e do Solid, que leem o
+     estado na hora; é a forma de um efeito que roda uma vez ler o
+     estado de agora.
+   - O =useRef= guarda o canal, que a tela não mostra, como já guarda a
+     tentativa.
+   - As declarações, no =@types/react= 19.3.0: o =useEffect= em
+     =@types/react/index.d.ts:1792=, o =useRef= com =null= em =:1756= e
+     o =SetStateAction=, com a função de atualização, em =:1646=; as do
+     canal, no =../web-component/README.org=, passo 2.
+
+** Fontes
+
+   - react.dev, /Synchronizing with Effects/,
+     https://react.dev/learn/synchronizing-with-effects, lida em
+     2026-11-10, nível 1, sem versão no texto lido, CC-BY-4.0 (passo 1).
+     Valida o
+     =useEffect= com =[]= que conecta e devolve a limpeza que desconecta
+     (o exemplo do =ChatRoom=).
+   - react.dev, =useState=, seção "Updating state based on the previous
+     state",
+     https://react.dev/reference/react/useState#updating-state-based-on-the-previous-state,
+     lida em 2026-11-10, nível 1, CC-BY-4.0. Valida a função de
+     atualização.
+   - react.dev, =useRef=, https://react.dev/reference/react/useRef, lida
+     em 2026-11-10, nível 1, CC-BY-4.0. Valida o valor guardado que não
+     renderiza de novo, como o id de um intervalo.
+   - MDN, /Broadcast Channel API/ e /BroadcastChannel: message event/,
+     lidas em 2026-11-10 (=../web-component/README.org=, passo 2).
+
+** O que o teste pegou
+
+   - Antes do código, os dez cenários da receita falharam no React, e os
+     outros 22 passaram.
+   - Depois do código, 32 de 32.
+   - Defeitos de propósito, juntos numa execução: sem a limpeza que
+     fecha o canal, falharam o "13" e o "14"; com o
+     =setSituacao("encerradaNoutraAba")= sem a guarda, falhou o "17 Sair
+     noutra aba não muda a tentativa desta" ("3 failed | 29 passed").
+   - Capturas: nenhuma mudou.
+
+** Para o autor confirmar
+
+   - A guarda pela função de atualização (acima): das quatro
+     tecnologias, só o React lê o estado assim no ouvinte do canal.

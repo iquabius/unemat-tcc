@@ -1,0 +1,213 @@
+#+TITLE: Login com Quarentena no Solid: registro dos passos
+
+O registro dos passos feitos nesta pasta desde 2026-11-10, como pede
+=interfaces-graficas/AGENTS.md=, seção "Receita, fontes e registro de
+cada passo". O código da pasta é anterior: este arquivo começa no
+primeiro passo depois da regra. A especificação é
+=interfaces-graficas/openspec/specs/login-com-quarentena/spec.md=, e o
+contrato de responsabilidades, o =contrato.md= ao lado dela.
+
+* Ambiente
+
+  O agente que fez os passos é o Claude Opus 5.5, no Claude Code, numa
+  worktree do ramo =login-primeira=. O ambiente da mudança não tinha
+  servidor de linguagem do TypeScript (tcc-z1k2): o agente leu o código
+  como texto, e só o =tsc -p .= do =npm run build= de cada implementação,
+  que o =npm run conformidade= roda antes dos cenários, mostrava os erros
+  de tipo. Node 24.21.0, TypeScript 6.0.3, Solid 1.9.15, Playwright
+  1.63.0.
+
+* Passo 1: o botão Exibir (E4, tcc-4n6j)
+
+** Receita, escrita antes da primeira tecnologia
+
+   A mesma nas quatro tecnologias, copiada igual no =README.org= de cada
+   pasta.
+
+   - Objetivo: o botão "Exibir", ao lado do campo "Senha", alterna a
+     senha entre oculta e visível e diz em =aria-checked= se ela está
+     visível; a senha começa oculta, e o "Entrar" a oculta de novo.
+   - Cenários que a conferem, no requisito "Senha oculta ou visível":
+     "15 senha começa oculta", "15 Exibir mostra a senha", "15 Exibir de
+     novo oculta a senha" e "15 Entrar oculta a senha".
+   - Passos, nesta ordem:
+     1. na tela, o rótulo da senha e o botão juntos num =div= com a
+        classe =senha=; o botão com =type="button"=, a classe =exibir=,
+        =role="switch"=, =aria-label= "Exibir senha", o =aria-checked=
+        da senha visível e o texto "Exibir";
+     2. o estado da senha visível, falso na abertura, onde o contrato o
+        põe;
+     3. o tratador do clique no Exibir inverte o estado;
+     4. o =type= do campo (=text= ou =password=) e o =aria-checked= do
+        botão saem do estado;
+     5. o tratador do Entrar oculta a senha antes do resto;
+     6. a regra =.senha= no =estilo.css=, com o campo e o botão lado a
+        lado, no commit da primeira tecnologia;
+     7. =npm run formatar=, =npm run lint=, =npm run conformidade --
+        login-com-quarentena/<tecnologia>= e a conferência das capturas.
+
+** O que se fez
+
+   A receita se seguiu sem desvio, e nesta ordem. Cada edição faz a
+   mudança; nenhuma restaurou uma consistência que outra quebrou. O
+   passo 6 saiu no commit do Web Component, a primeira tecnologia, e
+   não se repete aqui.
+
+   1. =src/main.tsx=, no JSX: o =div.senha= com o rótulo e o botão, com
+      as mesmas classes do Web Component.
+   2. =src/main.tsx=, o =createSignal(false)= da senha visível, ao lado
+      do nome e da senha, como o contrato põe os estados do Solid.
+   3. =src/main.tsx=, o =onClick= do botão, com
+      =setSenhaVisivel(!senhaVisivel())=.
+   4. =src/main.tsx=, o =type={senhaVisivel() ? "text" : "password"}= do
+      campo e o =aria-checked={senhaVisivel()}= do botão, com a leitura
+      do sinal por chamada.
+   5. =src/main.tsx=, =setSenhaVisivel(false)= no começo do =tentar()=,
+      o tratador do Entrar.
+
+   Fora da receita, no mesmo commit, por ser o último da mudança: a cena
+   "senha-visivel" no =../../cenas.mts=, com a senha "segredo" à vista,
+   que gera uma captura nova em cada tecnologia (=interfaces-graficas/
+   AGENTS.md=, seção "Mudança numa especificação": o =cenas.mts= vai no
+   commit da última tecnologia).
+
+** Decisões e APIs
+
+   - O =aria-checked= recebe o booleano do sinal, e o Solid o escreve
+     como "true" ou "false"; os cenários "15" conferem o texto do
+     atributo.
+   - O tratador lê o sinal na hora do clique, =!senhaVisivel()=, como o
+     React lê o estado; o setter com função
+     (=setSenhaVisivel((v) => !v)=), que a página de sinais mostra para
+     somar, não se usou, para o passo do React ao Solid mudar só a
+     leitura por chamada.
+   - A declaração, no =solid-js= 1.9.15: o =createSignal= em
+     =solid-js/types/reactive/signal.d.ts:139=.
+
+** Fontes
+
+   - docs.solidjs.com, /Signals/, https://docs.solidjs.com/concepts/signals,
+     lida em 2026-11-10, nível 1, com o rótulo "Latest" e sem a versão
+     no texto lido; sem licença declarada, nem na página nem no
+     repositório =solidjs/solid-docs=, lido no mesmo dia, que não tem
+     =LICENSE= e cujo =README.md= não fala de licença. Valida o
+     =createSignal= e o setter; a
+     página não mostra a inversão de um booleano.
+   - docs.solidjs.com, /Event handlers/,
+     https://docs.solidjs.com/concepts/components/event-handlers, lida em
+     2026-11-10, nível 1, sem licença declarada. Valida o =onClick={...}=.
+   - docs.solidjs.com, /Understanding JSX/,
+     https://docs.solidjs.com/concepts/understanding-jsx, lida em
+     2026-11-10, nível 1, sem licença declarada. Valida o atributo
+     dinâmico entre chaves, que
+     atualiza só a parte do DOM que muda; não cita o =aria-checked= nem
+     o =type=.
+   - MDN, /ARIA: switch role/,
+     https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/switch_role,
+     lida em 2026-11-10, CC-BY-SA 2.5 ou posterior. Valida o
+     =<button role="switch" aria-checked>=.
+
+** O que o teste pegou
+
+   - Antes do código, os quatro cenários "15" falharam no Solid, e os
+     outros 24 passaram.
+   - Depois do código, 28 de 28.
+   - Defeito de propósito: sem o =setSenhaVisivel(false)= no =tentar()=,
+     só o "15 Entrar oculta a senha" falhou ("1 failed | 27 passed").
+   - Capturas: as quatro do Solid mudaram, iguais às das outras três, e
+     a cena nova deu uma captura em cada tecnologia, sem aviso de
+     diferença.
+
+** Para o autor confirmar
+
+   - As páginas lidas de docs.solidjs.com não dizem que documentam a
+     versão 1 do Solid, e a documentação não declara licença: o registro
+     fica só com os links, sem trecho.
+
+* Passo 2: o Sair noutra aba (O4, tcc-4n6j)
+
+** Receita, escrita antes da primeira tecnologia
+
+   A mesma nas quatro tecnologias, copiada igual no =README.org= de cada
+   pasta.
+
+   - Objetivo: o "Sair" avisa as outras abas da mesma origem pelo
+     =CanalDaSessao= do domínio; a aba em sessão que recebe o aviso a
+     encerra e mostra "Sessão encerrada noutra aba."; o canal abre com a
+     tela e fecha quando ela sai da página.
+   - Cenários que a conferem: os quatro "17" do requisito "Sair noutra
+     aba"; e, pela contagem do canal, "5 tentativa nova cancela a
+     anterior", "8 relógio da sessão encerrada não volta", "10 Sair",
+     "11 expira aos 10 s", "13 sair na sessão fecha o relógio e o canal"
+     e "14 sair na tentativa cancela a requisição".
+   - Passos, nesta ordem:
+     1. abrir o =CanalDaSessao= com a tela, onde o contrato o põe, e
+        fechá-lo na limpeza ao sair da tela;
+     2. o ouvinte de =message= do canal: com o =AVISO_DE_SAIDA= e a
+        situação "conectado", encerrar a sessão como no "Sair", com a
+        situação =encerradaNoutraAba=; em qualquer outra situação, nada;
+     3. o tratador do "Sair" manda o =AVISO_DE_SAIDA= pelo canal depois
+        de encerrar a sessão; a expiração e o "Entrar" não mandam;
+     4. =npm run formatar=, =npm run lint=, =npm run conformidade --
+        login-com-quarentena/<tecnologia>= e a conferência das capturas.
+
+** O que se fez
+
+   A receita se seguiu sem desvio, e nesta ordem. Cada edição faz a
+   mudança; nenhuma restaurou uma consistência que outra quebrou.
+
+   1. =src/main.tsx=, o =new CanalDaSessao()= no corpo do componente, que
+      o Solid executa uma vez, e o =onCleanup(() => canal.close())= ao
+      lado do que cancela a tentativa.
+   2. =src/main.tsx=, o ouvinte de =message=, que lê =situacao()= na hora
+      e passa a situação a =encerradaNoutraAba= só quando ela é
+      "conectado"; o relógio para pela limpeza do efeito que já depende da
+      situação, sem edição nele.
+   3. =src/main.tsx=, o =onClick= do "Sair" passa a uma função que põe a
+      situação em "desconectado" e manda o aviso.
+
+   Rotas não tomadas: o =useRef= e o efeito sem dependências do React. O
+   corpo do componente do Solid roda uma vez, e o canal fica numa
+   constante; e o ouvinte lê o sinal na hora, sem a função de atualização
+   de que o React precisa. O =onMount= também não: a documentação diz que
+   ele roda depois da primeira renderização, e o canal não depende da
+   tela montada.
+
+** Decisões e APIs
+
+   - Nenhuma API nova além das da receita: =onCleanup=, que já fechava a
+     tentativa, fecha o canal.
+   - As declarações, no =solid-js= 1.9.15: o =onCleanup= em
+     =solid-js/types/reactive/signal.d.ts:458= e o =onMount= recusado em
+     =:449=; as do canal, no =../web-component/README.org=, passo 2.
+
+** Fontes
+
+   - docs.solidjs.com, =onCleanup=,
+     https://docs.solidjs.com/reference/lifecycle/on-cleanup, lida em
+     2026-11-10, nível 1, com o rótulo "Latest", sem a versão no texto
+     lido e sem licença declarada (passo 1). Valida a limpeza que roda
+     quando o componente sai, no exemplo que tira um ouvinte do
+     =document=.
+   - docs.solidjs.com, =onMount=,
+     https://docs.solidjs.com/reference/lifecycle/on-mount, lida em
+     2026-11-10, idem. Diz que ele roda depois da primeira renderização;
+     fundamenta a rota não tomada.
+   - MDN, /Broadcast Channel API/ e /BroadcastChannel: message event/,
+     lidas em 2026-11-10 (=../web-component/README.org=, passo 2).
+
+** O que o teste pegou
+
+   - Antes do código, os dez cenários da receita falharam no Solid, e os
+     outros 22 passaram.
+   - Depois do código, 32 de 32.
+   - Defeitos de propósito, juntos numa execução: sem o =onCleanup= que
+     fecha o canal, falharam o "13" e o "14"; sem a leitura de
+     =situacao()= na guarda, falhou o "17 Sair noutra aba não muda a
+     tentativa desta" ("3 failed | 29 passed").
+   - Capturas: nenhuma mudou.
+
+** Para o autor confirmar
+
+   - O canal no corpo do componente, e não num =onMount=; a
+     documentação lida não mostra o caso do canal.

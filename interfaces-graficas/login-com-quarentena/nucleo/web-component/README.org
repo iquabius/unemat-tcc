@@ -1,0 +1,241 @@
+#+TITLE: Login com Quarentena no Web Component: registro dos passos
+
+O registro dos passos feitos nesta pasta desde 2026-11-10, como pede
+=interfaces-graficas/AGENTS.md=, seção "Receita, fontes e registro de
+cada passo". O código da pasta é anterior: este arquivo começa no
+primeiro passo depois da regra. A especificação é
+=interfaces-graficas/openspec/specs/login-com-quarentena/spec.md=, e o
+contrato de responsabilidades, o =contrato.md= ao lado dela.
+
+* Ambiente
+
+  O agente que fez os passos é o Claude Opus 5.5, no Claude Code, numa
+  worktree do ramo =login-primeira=. O ambiente da mudança não tinha
+  servidor de linguagem do TypeScript (tcc-z1k2): o agente leu o código
+  como texto, e só o =tsc -p .= do =npm run build= de cada implementação,
+  que o =npm run conformidade= roda antes dos cenários, mostrava os erros
+  de tipo. Node 24.21.0, TypeScript 6.0.3, Playwright 1.63.0.
+
+* Passo 1: o botão Exibir (E4, tcc-4n6j)
+
+** Receita, escrita antes da primeira tecnologia
+
+   A mesma nas quatro tecnologias, copiada igual no =README.org= de cada
+   pasta.
+
+   - Objetivo: o botão "Exibir", ao lado do campo "Senha", alterna a
+     senha entre oculta e visível e diz em =aria-checked= se ela está
+     visível; a senha começa oculta, e o "Entrar" a oculta de novo.
+   - Cenários que a conferem, no requisito "Senha oculta ou visível":
+     "15 senha começa oculta", "15 Exibir mostra a senha", "15 Exibir de
+     novo oculta a senha" e "15 Entrar oculta a senha".
+   - Passos, nesta ordem:
+     1. na tela, o rótulo da senha e o botão juntos num =div= com a
+        classe =senha=; o botão com =type="button"=, a classe =exibir=,
+        =role="switch"=, =aria-label= "Exibir senha", o =aria-checked=
+        da senha visível e o texto "Exibir";
+     2. o estado da senha visível, falso na abertura, onde o contrato o
+        põe;
+     3. o tratador do clique no Exibir inverte o estado;
+     4. o =type= do campo (=text= ou =password=) e o =aria-checked= do
+        botão saem do estado;
+     5. o tratador do Entrar oculta a senha antes do resto;
+     6. a regra =.senha= no =estilo.css=, com o campo e o botão lado a
+        lado, no commit da primeira tecnologia;
+     7. =npm run formatar=, =npm run lint=, =npm run conformidade --
+        login-com-quarentena/<tecnologia>= e a conferência das capturas.
+
+** O que se fez
+
+   A receita se seguiu sem desvio, e nesta ordem. Cada edição faz a
+   mudança; nenhuma restaurou uma consistência que outra quebrou.
+
+   1. =src/main.ts=, o esqueleto em HTML: o =div.senha= com o rótulo e o
+      botão, com =aria-checked="false"= escrito no texto, porque é o
+      estado da abertura.
+   2. =src/main.ts=, o campo privado =exibir= e o =querySelector(".exibir")=
+      no =connectedCallback=, ao lado dos outros nós.
+   3. =src/main.ts=, o método =mostrarSenha(visivel)=, que escreve o
+      =type= do campo e o =aria-checked= do botão; o estado não tem
+      campo próprio, como manda o contrato: fica nos nós já montados.
+   4. =src/main.ts=, o =addEventListener("click", ...)= do Exibir, que
+      chama =mostrarSenha= com o contrário do =type= de agora.
+   5. =src/main.ts=, a chamada =mostrarSenha(false)= no começo do
+      =tentar()=, o tratador do Entrar.
+   6. =../../estilo.css=, a regra =.senha=.
+
+   Rota recusada: guardar a senha visível num campo booleano da classe,
+   como os segundos da sessão. O contrato põe os estados da tela do Web
+   Component nos nós já montados, e os segundos só ficam num campo
+   porque a tela os mostra formatados ("Tempo de sessão: 3 s"); o
+   =type= do campo já é o estado, sem cópia.
+
+** Decisões e APIs
+
+   - =HTMLInputElement.type=, a propriedade, para trocar o tipo do
+     campo; =Element.setAttribute("aria-checked", ...)= para o estado do
+     botão, como no exemplo do MDN (abaixo). O =aria-checked= vai como
+     texto, "true" ou "false", por =String(visivel)=. As declarações, no
+     =lib.dom.d.ts= do TypeScript 6.0.3: o =type= do =HTMLInputElement=
+     em =typescript/lib/lib.dom.d.ts:18973= e o =setAttribute= do
+     =Element= em =:13869=.
+   - O botão leva =type="button"=, como o Entrar e o Sair, que também não
+     estão num =form=.
+
+** Fontes
+
+   - MDN, /ARIA: switch role/,
+     https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/switch_role,
+     lida em 2026-11-10, CC-BY-SA 2.5 ou posterior (página de atribuição
+     do MDN), nível 1. Valida o =<button role="switch" aria-checked>= e o
+     tratador do clique que troca o =aria-checked= por =setAttribute=,
+     na seção "Changing the aria-checked attribute".
+   - MDN, =<input type="password">=,
+     https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input/password,
+     lida em 2026-11-10, CC-BY-SA 2.5 ou posterior, nível 1. Não mostra a
+     troca do =type= para mostrar a senha: diz só que alguns navegadores
+     deixam o usuário alternar a exibição. A troca do =type= fica sem
+     fonte de nível 1 a 3 no Web Component; a do GOV.UK, abaixo, é de
+     um sistema de design, e não do time da plataforma.
+   - GOV.UK Design System, /Password input/,
+     https://design-system.service.gov.uk/components/password-input/,
+     lida em 2026-11-10, Open Government Licence v3.0. Não é fonte da
+     forma idiomática do Web Component: é a fonte da regra da
+     especificação (a senha oculta por padrão e o tipo que volta a
+     =password= no envio do formulário).
+   - O =@govbr-ds/core= 3.7.0, /input-buttons/, que a especificação cita,
+     na cópia de =acervo/paginas-web/govbr2026-input-buttons.html=
+     (baixada do unpkg em 2026-11-10; licença MIT, pelo =package.json= do
+     pacote, lido no mesmo dia), linha 6: o botão com =aria-label="Exibir
+     senha" role="switch" aria-checked="false"=; o script do componente,
+     na cópia
+     =govbr2026-input-buttons.input.js=, troca o =type= do campo e o
+     =aria-checked= do botão por =setAttribute= (linhas 49 a 68). Como o
+     GOV.UK, é a fonte da regra da especificação, e não da forma
+     idiomática do Web Component: é de um sistema de design, e não do
+     time da plataforma.
+
+** O que o teste pegou
+
+   - Antes do código, os quatro cenários "15" falharam no Web Component
+     (o seletor =.exibir= não existia), e os outros 24 passaram.
+   - Depois do código, 28 de 28.
+   - Defeito de propósito: sem a chamada =mostrarSenha(false)= no
+     =tentar()=, só o "15 Entrar oculta a senha" falhou ("1 failed | 27
+     passed").
+   - Capturas: as quatro do Web Component mudaram, com o Exibir ao lado
+     do campo da senha; a conferência avisa que elas diferem das outras
+     três tecnologias até o commit de cada uma.
+
+** Para o autor confirmar
+
+   - A troca do =type= do campo não tem fonte de nível 1 a 3 para o Web
+     Component (acima).
+   - O texto do botão fica "Exibir" também com a senha visível, como
+     pede a especificação, e o estado vai só no =aria-checked=.
+
+* Passo 2: o Sair noutra aba (O4, tcc-4n6j)
+
+** Receita, escrita antes da primeira tecnologia
+
+   A mesma nas quatro tecnologias, copiada igual no =README.org= de cada
+   pasta.
+
+   - Objetivo: o "Sair" avisa as outras abas da mesma origem pelo
+     =CanalDaSessao= do domínio; a aba em sessão que recebe o aviso a
+     encerra e mostra "Sessão encerrada noutra aba."; o canal abre com a
+     tela e fecha quando ela sai da página.
+   - Cenários que a conferem: os quatro "17" do requisito "Sair noutra
+     aba"; e, pela contagem do canal, "5 tentativa nova cancela a
+     anterior", "8 relógio da sessão encerrada não volta", "10 Sair",
+     "11 expira aos 10 s", "13 sair na sessão fecha o relógio e o canal"
+     e "14 sair na tentativa cancela a requisição".
+   - Passos, nesta ordem:
+     1. abrir o =CanalDaSessao= com a tela, onde o contrato o põe, e
+        fechá-lo na limpeza ao sair da tela;
+     2. o ouvinte de =message= do canal: com o =AVISO_DE_SAIDA= e a
+        situação "conectado", encerrar a sessão como no "Sair", com a
+        situação =encerradaNoutraAba=; em qualquer outra situação, nada;
+     3. o tratador do "Sair" manda o =AVISO_DE_SAIDA= pelo canal depois
+        de encerrar a sessão; a expiração e o "Entrar" não mandam;
+     4. =npm run formatar=, =npm run lint=, =npm run conformidade --
+        login-com-quarentena/<tecnologia>= e a conferência das capturas.
+
+** O que se fez
+
+   A receita se seguiu sem desvio, e nesta ordem. Cada edição faz a
+   mudança; nenhuma restaurou uma consistência que outra quebrou.
+
+   1. =src/main.ts=, o campo privado =canal=, com a coordenação; o
+      =new CanalDaSessao()= no fim do =connectedCallback= e o
+      =this.canal?.close()= no =disconnectedCallback=, ao lado do
+      =abort()= e do relógio.
+   2. =src/main.ts=, o =addEventListener("message", ...)= do canal, que
+      chama o método novo =encerrarPorOutraAba()=; ele volta sem fazer
+      nada se o "Sair" está escondido, a forma do Web Component de saber
+      que não há sessão, e senão para a sessão e escreve a mensagem.
+   3. =src/main.ts=, o tratador do "Sair" passa de
+      =() => this.encerrarSessao()= a uma função que encerra e manda o
+      aviso; o =encerrarSessao()= continua sendo o da expiração, sem
+      aviso.
+
+   Rota recusada: guardar se há sessão num campo booleano para o
+   ouvinte. O Web Component guarda a sessão nos nós já montados
+   (contrato), e o =hidden= do "Sair" já a diz.
+
+** Decisões e APIs
+
+   - =BroadcastChannel=, pela classe =CanalDaSessao= do domínio, que o
+     estende só para contar o canal aberto; =postMessage= para mandar e
+     =addEventListener("message", ...)= para receber, como os outros
+     ouvintes do Web Component, e não o =onmessage=. As declarações, no
+     TypeScript 6.0.3: a interface =BroadcastChannel= em
+     =typescript/lib/lib.dom.d.ts:5142=, com o =close()= em =:5158=, o
+     =postMessage= em =:5164= e o =addEventListener= em =:5165=.
+   - A aba que saiu não recebe o próprio aviso: o cenário "17 a aba que
+     saiu mostra Desconectado" o confere. As páginas do MDN lidas não
+     dizem isso; a regra está no HTML Standard, seção 9.5,
+     https://html.spec.whatwg.org/multipage/web-messaging.html#broadcasting-to-other-browsing-contexts,
+     lida em 2026-11-10, CC-BY-4.0, no passo 7 do =postMessage= ("Remove
+     source from destinations"). Outro objeto do mesmo nome na mesma
+     página recebe, e o passo 8 ordena os da mesma página "in creation
+     order, oldest first", a ordem de que a espera do teste depende.
+
+** Fontes
+
+   - MDN, /Broadcast Channel API/,
+     https://developer.mozilla.org/en-US/docs/Web/API/Broadcast_Channel_API,
+     lida em 2026-11-10, CC-BY-SA 2.5 ou posterior, nível 1. Valida o
+     =new BroadcastChannel(nome)=, o =postMessage= e o =close()= para
+     deixar o canal.
+   - MDN, /BroadcastChannel: message event/,
+     https://developer.mozilla.org/en-US/docs/Web/API/BroadcastChannel/message_event,
+     lida em 2026-11-10, idem. Valida o
+     =channel.addEventListener("message", ...)= do exemplo do receptor.
+   - MDN, /Using custom elements/,
+     https://developer.mozilla.org/en-US/docs/Web/API/Web_components/Using_custom_elements,
+     lida em 2026-11-10, idem. Diz que o =disconnectedCallback= roda
+     quando o elemento sai do documento e recomenda a montagem no
+     =connectedCallback=; não diz que a limpeza vai no
+     =disconnectedCallback=, e o exemplo dele não limpa nada. A limpeza
+     ali segue a forma que o Login já tinha.
+
+** O que o teste pegou
+
+   - Antes do código, os dez cenários da receita falharam no Web
+     Component, e os outros 22 passaram.
+   - Depois do código, 32 de 32.
+   - Defeitos de propósito, juntos numa execução: sem o
+     =this.canal?.close()= no =disconnectedCallback=, falharam o "13
+     sair na sessão fecha o relógio e o canal" e o "14 sair na tentativa
+     cancela a requisição"; sem a volta do =encerrarPorOutraAba()= com o
+     "Sair" escondido, falhou o "17 Sair noutra aba não muda a tentativa
+     desta" ("3 failed | 29 passed"). O "17 a tentativa conecta depois do
+     aviso" passou com o segundo defeito, porque a resposta da tentativa
+     escreve "Conectado." por cima da mensagem.
+   - Capturas: nenhuma mudou; nenhuma cena tem duas abas.
+
+** Para o autor confirmar
+
+   - A limpeza no =disconnectedCallback= não tem fonte de nível 1 a 3
+     no Web Component (acima).
