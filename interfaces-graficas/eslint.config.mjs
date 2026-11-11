@@ -1,12 +1,14 @@
 // O lint de interfaces-graficas/ (npm run lint): as regras do
 // typescript-eslint que leem os tipos, nos testes de conformidade e nos
-// scripts. As implementações ficam de fora: são o código que a análise lê,
-// e a regra mudaria o que se compara.
+// scripts, e as regras do @vitest/eslint-plugin que reprovam o cenário
+// focado ou pulado. As implementações ficam de fora: são o código que a
+// análise lê, e a regra mudaria o que se compara.
 //
 // O arquivo é .mjs, e não .mts como os scripts, porque o ESLint 10 só lê a
 // configuração em TypeScript com a biblioteca jiti ou com uma opção
 // marcada como instável.
 
+import vitest from "@vitest/eslint-plugin";
 import { defineConfig } from "eslint/config";
 import tseslint from "typescript-eslint";
 
@@ -23,5 +25,13 @@ export default defineConfig(
       },
     },
     linterOptions: { reportUnusedDisableDirectives: "error" },
+  },
+  {
+    files: ["*/conformidade.test.ts"],
+    plugins: { vitest },
+    rules: {
+      "vitest/no-focused-tests": "error",
+      "vitest/no-disabled-tests": "error",
+    },
   },
 );

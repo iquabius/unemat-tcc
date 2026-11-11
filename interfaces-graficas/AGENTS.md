@@ -542,6 +542,11 @@ sem biblioteca de BDD:
 - `test(...)` fica para a verificação técnica avulsa, como uma função
   pura do domínio, e não para um cenário.
 
+O cenário não se foca nem se pula: o `it.only`, o `it.skip`, o
+`it("x", { only: true }, fn)` e o `it` sem função reprovam no `npm run
+lint` (seção "Formatação"), pelas regras `no-focused-tests` e
+`no-disabled-tests` do Vitest.
+
 De `interfaces-graficas/`, o teste roda por um comando, com os filtros
 do `npm run capturas`:
 
@@ -631,10 +636,11 @@ conferir-formatacao` falha se algum arquivo estiver fora do padrão. Rode o
 formatação vai num commit à parte, sem lógica, com as capturas
 conferidas.
 
-O lint é o ESLint 10.14.0, com o `typescript-eslint` 8.72.2, fixados
-em `interfaces-graficas/package.json` (decisões do autor de
-2026-11-10, tcc-fnov). A configuração,
-`interfaces-graficas/eslint.config.mjs`, liga:
+O lint é o ESLint 10.14.0, com o `typescript-eslint` 8.72.2 e o
+`@vitest/eslint-plugin` 1.6.28, fixados em
+`interfaces-graficas/package.json` (decisões do autor de 2026-11-10,
+tcc-fnov). A configuração, `interfaces-graficas/eslint.config.mjs`,
+liga:
 
 - o `recommendedTypeChecked` do `typescript-eslint`, as regras que leem
   os tipos, nos testes de conformidade, em `conformidade/` e nos scripts
@@ -643,7 +649,10 @@ em `interfaces-graficas/package.json` (decisões do autor de
   `package.json`; as implementações ficam de fora, porque são o
   código que a análise lê, e a regra mudaria o que se compara, e o
   `dist/` e `autorais/` também; o comentário `eslint-disable` que não
-  desliga nada é erro (`reportUnusedDisableDirectives`).
+  desliga nada é erro (`reportUnusedDisableDirectives`);
+- as regras `no-focused-tests` e `no-disabled-tests` do Vitest, como
+  erro, nos `<interface>/conformidade.test.ts` (seção "Teste de
+  conformidade na web").
 
 De `interfaces-graficas/`, `npm run lint` falha em qualquer erro ou
 aviso. Rode-o antes de cada commit de código, com o `formatar`.

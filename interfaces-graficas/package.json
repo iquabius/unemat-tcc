@@ -22,6 +22,7 @@
   "devDependencies": {
     "@fission-ai/openspec": "1.14.1",
     "@types/node": "24.19.2",
+    "@vitest/eslint-plugin": "1.6.28",
     "eslint": "10.14.0",
     "playwright": "^1.63.0",
     "prettier": "3.9.10",
