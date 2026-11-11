@@ -1,6 +1,8 @@
 import { LitElement, html, nothing } from "lit";
 import { state } from "lit/decorators.js";
 import {
+  AVISO_DE_SAIDA,
+  CanalDaSessao,
   DURACAO_DA_SESSAO,
   MENSAGENS,
   autenticar,
@@ -26,20 +28,31 @@ class PainelDeLogin extends LitElement {
   @state() private situacao: Situacao = "desconectado";
   @state() private segundos = 0;
 
-  // Estado da coordenação: a tentativa em andamento e o relógio da sessão.
+  // Estado da coordenação: a tentativa em andamento, o relógio da sessão e
+  // o canal do aviso às outras abas.
   private controlador?: AbortController;
   private pararRelogio?: () => void;
+  private canal?: CanalDaSessao;
 
   // Sem shadow DOM, como o Web Component, para o estilo.css valer.
   protected override createRenderRoot() {
     return this;
   }
 
-  // Sem isto, a tentativa e o relógio continuam fora da página.
+  override connectedCallback() {
+    super.connectedCallback();
+    this.canal = new CanalDaSessao();
+    this.canal.addEventListener("message", (evento) => {
+      if (evento.data === AVISO_DE_SAIDA) this.encerrarPorOutraAba();
+    });
+  }
+
+  // Sem isto, a tentativa, o relógio e o canal continuam fora da página.
   override disconnectedCallback() {
     super.disconnectedCallback();
     this.controlador?.abort();
     this.pararRelogio?.();
+    this.canal?.close();
   }
 
   private tentar() {
@@ -67,6 +80,19 @@ class PainelDeLogin extends LitElement {
   private encerrarSessao() {
     this.pararRelogio?.();
     this.situacao = "desconectado";
+  }
+
+  private sair() {
+    this.encerrarSessao();
+    this.canal!.postMessage(AVISO_DE_SAIDA);
+  }
+
+  // Só a sessão em andamento se encerra: a tentativa e a falha ficam como
+  // estão.
+  private encerrarPorOutraAba() {
+    if (this.situacao !== "conectado") return;
+    this.pararRelogio?.();
+    this.situacao = "encerradaNoutraAba";
   }
 
   override render() {
@@ -116,11 +142,7 @@ class PainelDeLogin extends LitElement {
           this.situacao === "conectado"
             ? html`
                 <p class="relogio">${tempoDeSessao(this.segundos)}</p>
-                <button
-                  type="button"
-                  class="sair"
-                  @click=${this.encerrarSessao}
-                >
+                <button type="button" class="sair" @click=${this.sair}>
                   Sair
                 </button>
               `

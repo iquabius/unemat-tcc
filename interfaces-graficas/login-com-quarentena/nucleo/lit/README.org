@@ -113,3 +113,86 @@ contrato de responsabilidades, o =contrato.md= ao lado dela.
 ** Para o autor confirmar
 
    - Nada além do que o Web Component já deixou (=../web-component/README.org=).
+
+* Passo 2: o Sair noutra aba (O4, tcc-4n6j)
+
+** Receita, escrita antes da primeira tecnologia
+
+   A mesma nas quatro tecnologias, copiada igual no =README.org= de cada
+   pasta.
+
+   - Objetivo: o "Sair" avisa as outras abas da mesma origem pelo
+     =CanalDaSessao= do domínio; a aba em sessão que recebe o aviso a
+     encerra e mostra "Sessão encerrada noutra aba."; o canal abre com a
+     tela e fecha quando ela sai da página.
+   - Cenários que a conferem: os quatro "17" do requisito "Sair noutra
+     aba"; e, pela contagem do canal, "5 tentativa nova cancela a
+     anterior", "8 relógio da sessão encerrada não volta", "10 Sair",
+     "11 expira aos 10 s", "13 sair na sessão fecha o relógio e o canal"
+     e "14 sair na tentativa cancela a requisição".
+   - Passos, nesta ordem:
+     1. abrir o =CanalDaSessao= com a tela, onde o contrato o põe, e
+        fechá-lo na limpeza ao sair da tela;
+     2. o ouvinte de =message= do canal: com o =AVISO_DE_SAIDA= e a
+        situação "conectado", encerrar a sessão como no "Sair", com a
+        situação =encerradaNoutraAba=; em qualquer outra situação, nada;
+     3. o tratador do "Sair" manda o =AVISO_DE_SAIDA= pelo canal depois
+        de encerrar a sessão; a expiração e o "Entrar" não mandam;
+     4. =npm run formatar=, =npm run lint=, =npm run conformidade --
+        login-com-quarentena/<tecnologia>= e a conferência das capturas.
+
+** O que se fez
+
+   A receita se seguiu sem desvio, e nesta ordem. Cada edição faz a
+   mudança; nenhuma restaurou uma consistência que outra quebrou.
+
+   1. =src/main.ts=, o campo privado =canal=, com a coordenação; um
+      =connectedCallback= novo, que chama o =super= e abre o canal, e o
+      =this.canal?.close()= no =disconnectedCallback=. Como o Web
+      Component, e não no construtor: a classe não tinha
+      =connectedCallback= até aqui.
+   2. =src/main.ts=, o ouvinte do canal e o método =encerrarPorOutraAba()=,
+      que volta sem fazer nada se a situação não é "conectado" e senão
+      para o relógio e passa a situação a =encerradaNoutraAba=; o
+      =render()= tira o tempo e o "Sair" pela condição que já existia.
+   3. =src/main.ts=, o método =sair()=, que encerra e manda o aviso, no
+      =@click= do "Sair", no lugar do =encerrarSessao=, que continua
+      sendo o da expiração. O Prettier juntou o =<button>= do "Sair"
+      numa linha só, porque ele passou a caber em 80 colunas.
+
+** Decisões e APIs
+
+   - A guarda lê o =@state()= =situacao=, e não um nó, porque no Lit a
+     sessão é a situação "conectado" (contrato).
+   - As declarações, no =@lit/reactive-element= 2.1.2: o
+     =connectedCallback()= em
+     =@lit/reactive-element/reactive-element.d.ts:570= e o
+     =disconnectedCallback()= em =:584=; as do canal, no
+     =../web-component/README.org=, passo 2.
+
+** Fontes
+
+   - lit.dev, /Lifecycle/, https://lit.dev/docs/components/lifecycle/,
+     lida em 2026-11-10, documentação em CC-BY-3.0 e código em
+     BSD-3-Clause (rodapé), nível 1; a página não diz a versão no texto
+     lido. Valida o =super.connectedCallback()= antes de ligar um
+     ouvinte fora do elemento, e o desfazer no =disconnectedCallback=,
+     com o =super= ("anything done in connectedCallback() should be
+     undone").
+   - MDN, /Broadcast Channel API/ e /BroadcastChannel: message event/,
+     lidas em 2026-11-10 (=../web-component/README.org=, passo 2).
+
+** O que o teste pegou
+
+   - Antes do código, os dez cenários da receita falharam no Lit, e os
+     outros 22 passaram.
+   - Depois do código, 32 de 32.
+   - Defeitos de propósito, juntos numa execução: sem o
+     =this.canal?.close()=, falharam o "13" e o "14"; sem a guarda da
+     situação, falhou o "17 Sair noutra aba não muda a tentativa desta"
+     ("3 failed | 29 passed").
+   - Capturas: nenhuma mudou.
+
+** Para o autor confirmar
+
+   - Nada além do que o Web Component já deixou.
