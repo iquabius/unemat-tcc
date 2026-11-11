@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import {
+  AVISO_DE_SAIDA,
+  CanalDaSessao,
   DURACAO_DA_SESSAO,
   MENSAGENS,
   autenticar,
@@ -37,6 +39,21 @@ function PainelDeLogin() {
 
   // Sem isto, a tentativa continua fora da página.
   useEffect(() => () => controlador.current?.abort(), []);
+
+  // O canal do aviso às outras abas vive com a tela. O aviso encerra só a
+  // sessão em andamento: a tentativa e a falha ficam como estão.
+  const canal = useRef<CanalDaSessao | null>(null);
+  useEffect(() => {
+    const aberto = new CanalDaSessao();
+    canal.current = aberto;
+    aberto.addEventListener("message", (evento) => {
+      if (evento.data === AVISO_DE_SAIDA)
+        setSituacao((atual) =>
+          atual === "conectado" ? "encerradaNoutraAba" : atual,
+        );
+    });
+    return () => aberto.close();
+  }, []);
 
   function tentar() {
     setSenhaVisivel(false);
@@ -103,7 +120,10 @@ function PainelDeLogin() {
           <button
             type="button"
             className="sair"
-            onClick={() => setSituacao("desconectado")}
+            onClick={() => {
+              setSituacao("desconectado");
+              canal.current!.postMessage(AVISO_DE_SAIDA);
+            }}
           >
             Sair
           </button>
