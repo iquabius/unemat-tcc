@@ -84,8 +84,13 @@ contrato de responsabilidades, o =contrato.md= ao lado dela.
      conteúdo de react.dev é CC-BY-4.0, pelo =README.md= do repositório
      =reactjs/react.dev=, lido no mesmo dia. Valida o =useState= e o
      tratador de clique que troca o estado. A linha
-     =setShowMore(!showMore)= veio de um resumo da página, e não do texto
-     literal lido: falta conferir.
+     =setShowMore(!showMore)= está no =handleMoreClick= do exemplo da
+     seção /Giving a component multiple state variables/, que alterna o
+     booleano =showMore= no clique em "Show details", como o
+     =setSenhaVisivel(!senhaVisivel)= do Exibir; conferida em 2026-11-11
+     no texto da página e no fonte dela,
+     =src/content/learn/state-a-components-memory.md= do
+     =reactjs/react.dev=, ramo =main=.
    - react.dev, /Common components (e.g. <div>)/,
      https://react.dev/reference/react-dom/components/common, lida em
      2026-11-10, nível 1, CC-BY-4.0. Valida o =aria-*= no JSX com o
