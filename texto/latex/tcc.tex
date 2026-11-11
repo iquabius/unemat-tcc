@@ -154,8 +154,11 @@
 % logo de 8,6 pt das bordas dela (decisão do autor em 2026-11-10); a área de
 % texto começa 2,3 pt depois da borda visível da caixa. O logo fica na linha
 % de base, e o texto, sem altura, sobe até o meio do H cair no meio do logo;
-% a linha tem a altura do logo.
-\newcommand{\linhalogo}[2]{\hbox to \linewidth{\hspace*{0.7pt}%
+% a linha tem a altura do logo. O nó do TikZ com text width fixa o espaço
+% entre palavras em 3,33 pt (\spaceskip), largo para a fonte de 8 pt, cujo
+% espaço é de 2 pt: as caixas zeram o \spaceskip e voltam ao da fonte.
+\newcommand{\semespacofixo}{\spaceskip=0pt\xspaceskip=0pt\relax}
+\newcommand{\linhalogo}[2]{\hbox to \linewidth{\semespacofixo\hspace*{0.7pt}%
   \hbox to 9.6pt{\hss\usebox{#1}\hss}\hspace*{6.5pt}%
   \raisebox{\dimexpr.5\ht#1-.5\fontcharht\font`H\relax}[0pt][0pt]{#2}\hss}}
 \newcommand{\nagrade}[1]{\sbox{\logoum}{\imagemgrade{#1}}%
@@ -179,7 +182,7 @@
       \linhalogo{\logoum}{\nomegrade{#1}{#2}}\vskip\vaologo
       \linhalogo{\logodois}{\mdseries #3}\vss}%
   \else
-    \parbox[c][20.4pt][c]{\linewidth}{\scriptsize
+    \parbox[c][20.4pt][c]{\linewidth}{\scriptsize\semespacofixo
       \makebox[\linewidth][l]{\hspace*{0.7pt}%
         \parbox[c]{9.6pt}{\centering\imagemgrade{#2}}\hspace*{6.5pt}%
         \parbox[c]{\dimexpr\linewidth-16.8pt}{\strut\mbox{\nomegrade{#1}{#2}}\par
