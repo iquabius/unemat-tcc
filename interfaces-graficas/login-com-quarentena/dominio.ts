@@ -16,7 +16,13 @@ export const MENSAGENS = {
   conectando: "Conectando…",
   conectado: "Conectado.",
   falha: "Nome ou senha incorretos.",
+  encerradaNoutraAba: "Sessão encerrada noutra aba.",
 } as const;
+
+/** Nome do BroadcastChannel que avisa as outras abas do "Sair". */
+export const CANAL = "login-com-quarentena";
+/** O aviso que o "Sair" manda pelo canal. */
+export const AVISO_DE_SAIDA = "sair";
 
 export const tempoDeSessao = (segundos: number) =>
   `Tempo de sessão: ${segundos} s`;
@@ -27,8 +33,28 @@ export function podeEntrar(nome: string, senha: string): boolean {
   );
 }
 
-// Requisições e relógios abertos agora, para a limpeza ao sair da tela.
+// Requisições, relógios e canais abertos agora, para a limpeza ao sair da
+// tela.
 let abertos = 0;
+
+/**
+ * O canal do aviso às outras abas, com o nome CANAL: um BroadcastChannel
+ * que entra na contagem enquanto está aberto; fechá-lo de novo não conta.
+ */
+export class CanalDaSessao extends BroadcastChannel {
+  private fechado = false;
+  constructor() {
+    super(CANAL);
+    abertos++;
+  }
+  override close(): void {
+    if (!this.fechado) {
+      this.fechado = true;
+      abertos--;
+    }
+    super.close();
+  }
+}
 
 /**
  * Servidor simulado, com a forma de uma chamada fetch: devolve uma Promise
@@ -78,7 +104,7 @@ export function iniciarRelogio(aoTique: () => void): () => void {
   };
 }
 
-/** Requisições e relógios abertos agora, para o teste de conformidade. */
+/** Requisições, relógios e canais abertos, para o teste de conformidade. */
 export function contarAbertos(): number {
   return abertos;
 }

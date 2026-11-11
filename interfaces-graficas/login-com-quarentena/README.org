@@ -13,7 +13,9 @@ O servidor é simulado em =dominio.ts=, com a forma de uma chamada =fetch=:
 repetirem. O relógio da sessão também fica no domínio,
 =iniciarRelogio(aoTique)=, que devolve a função que o para, para a limpeza
 ao sair da tela se conferir pela contagem: =contarAbertos()= diz quantas
-requisições e relógios estão abertos.
+requisições, relógios e canais estão abertos. O canal é o
+=BroadcastChannel= com que o "Sair" avisa as outras abas da mesma
+origem, =CanalDaSessao= no domínio.
 
 As regras, as mensagens e os cenários que o teste de conformidade confere
 estão em
