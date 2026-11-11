@@ -1,0 +1,7 @@
+id: requisito-dentro-de-requisito
+valid:
+  - requisito("R", () => {});
+  - requisito("A", () => {}); requisito("B", () => {});
+invalid:
+  - requisito("R", () => { requisito("dentro", () => {}); });
+  - requisito("R", () => { dado("d", () => { requisito("dentro", () => {}); }); });

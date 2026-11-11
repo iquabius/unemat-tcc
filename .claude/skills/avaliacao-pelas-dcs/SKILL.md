@@ -283,6 +283,26 @@ escrita na tela". Contagem é fato: quantos lugares, quantas linhas,
 quantos arquivos. Comparação de contagem entre tecnologias também é fato,
 mas fica numa linha própria, sem adjetivo.
 
+**A contagem de uma forma do código sai do ast-grep**, fixado no
+`package.json` de `interfaces-graficas/` (decisão do autor de
+2026-11-10, tcc-kyqf), e não do `grep`, que conta também o comentário
+e o texto numa string. O padrão é a forma escrita, com `$NOME` no lugar
+do que varia; de `interfaces-graficas/`, os `createElement` do Web
+Component do Placar ao Vivo, cada um com o `arquivo:linha`:
+
+```sh
+npx ast-grep run --lang ts -p 'document.createElement($TAG)' \
+    placar-ao-vivo/nucleo/web-component
+```
+
+Com `--json=stream | wc -l`, sai só o número. O ast-grep pula o que o
+`.gitignore` deixa de fora (`dist/`, `node_modules/`), lê o JSX com
+`--lang tsx` e não lê o HTML dentro de uma string: o esqueleto do Web
+Component no `innerHTML` (`/* HTML */`) e o *template* do Lit não
+entram na contagem, e o guia que conta elementos nessas tecnologias diz
+isso ao lado do número. Ele só lê: não reescreve o código das
+interfaces.
+
 DC sem trecho que a mostre nessa interface: diga "nenhum trecho achado" e o
 que se procurou. Não force um trecho para preencher a seção: as fontes
 pedem que se pergunte por todas as dimensões, e "sem diferença" também é

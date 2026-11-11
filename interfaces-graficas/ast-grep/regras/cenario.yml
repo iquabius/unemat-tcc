@@ -1,0 +1,19 @@
+# O it("<nome>", ...), o #### Scenario do spec.md, com o requisito mais
+# próximo que o contém. O it.only("x"), o it.skip("x"), o it.each(...)("x"),
+# o (it)("x"), o it!("x"), o it<T>("x") e o it("x") sem função não são
+# chamadas de it: o que a regra não acha, a execução confere
+# (interfaces-graficas/AGENTS.md, seção "Teste de conformidade na web").
+id: cenario
+language: TypeScript
+severity: hint
+message: cenário $NOME no requisito $REQ
+rule:
+  pattern: it($NOME, $$$)
+  inside:
+    pattern: requisito($REQ, $$$)
+    stopBy: end
+constraints:
+  NOME:
+    matches: nome-literal
+  REQ:
+    matches: nome-literal

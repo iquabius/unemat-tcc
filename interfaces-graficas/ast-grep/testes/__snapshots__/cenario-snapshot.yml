@@ -1,0 +1,62 @@
+id: cenario
+snapshots:
+  'requisito("R", () => { dado("d", () => { it("c", async () => {}); }); });':
+    labels:
+      - source: it("c", async () => {})
+        style: primary
+        start: 41
+        end: 64
+      - source: requisito("R", () => { dado("d", () => { it("c", async () => {}); }); })
+        style: secondary
+        start: 0
+        end: 72
+  'requisito("R", () => { it("c", () => {}); });':
+    labels:
+      - source: it("c", () => {})
+        style: primary
+        start: 23
+        end: 40
+      - source: requisito("R", () => { it("c", () => {}); })
+        style: secondary
+        start: 0
+        end: 44
+  'requisito("R", () => { it("c", () => {}, 5000); });':
+    labels:
+      - source: it("c", () => {}, 5000)
+        style: primary
+        start: 23
+        end: 46
+      - source: requisito("R", () => { it("c", () => {}, 5000); })
+        style: secondary
+        start: 0
+        end: 50
+  'requisito("R", () => { it(''c'', () => {}); });':
+    labels:
+      - source: it('c', () => {})
+        style: primary
+        start: 23
+        end: 40
+      - source: requisito("R", () => { it('c', () => {}); })
+        style: secondary
+        start: 0
+        end: 44
+  'requisito("R", () => { it(`c`, () => {}); });':
+    labels:
+      - source: it(`c`, () => {})
+        style: primary
+        start: 23
+        end: 40
+      - source: requisito("R", () => { it(`c`, () => {}); })
+        style: secondary
+        start: 0
+        end: 44
+  'requisito("R", () => { requisito("S", () => { it("c", () => {}); }); });':
+    labels:
+      - source: it("c", () => {})
+        style: primary
+        start: 46
+        end: 63
+      - source: requisito("S", () => { it("c", () => {}); })
+        style: secondary
+        start: 23
+        end: 67

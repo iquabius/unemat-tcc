@@ -1,0 +1,14 @@
+id: cenario-fora-de-requisito
+snapshots:
+  'describe("d", () => { it("solto", () => {}); });':
+    labels:
+      - source: it("solto", () => {})
+        style: primary
+        start: 22
+        end: 43
+  'it("solto", () => {});':
+    labels:
+      - source: it("solto", () => {})
+        style: primary
+        start: 0
+        end: 21

@@ -1,0 +1,17 @@
+id: sem-nome-literal
+valid:
+  - requisito("R", () => {});
+  - it("c", () => {});
+  - it('c', () => {});
+  - it(`c`, () => {});
+  - it.each([1])(nome, () => {});
+  - test(nome, () => {});
+  # O comentário antes do nome não é argumento.
+  - it(/* c */ "c", () => {});
+  - requisito(/* c */ "R", () => {});
+invalid:
+  - it(nome, () => {});
+  - it(`c ${n}`, () => {});
+  - it();
+  - requisito(nome, () => {});
+  - requisito(() => {});

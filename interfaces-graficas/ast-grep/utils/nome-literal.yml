@@ -1,0 +1,11 @@
+# O nome como texto literal: "x", 'x' ou `x` sem ${...}.
+id: nome-literal
+language: TypeScript
+rule:
+  any:
+    - kind: string
+    - all:
+        - kind: template_string
+        - not:
+            has:
+              kind: template_substitution

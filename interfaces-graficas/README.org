@@ -137,6 +137,7 @@ recupera tudo.
 
   #+begin_src sh
   npm run conferir-especificacao          # validate e cenários × testes
+  npm run testar-regras                   # casos das regras do ast-grep
   npm run openspec -- new change <nome>   # cria a pasta de uma mudança
   npm run openspec -- show <nome>         # mostra uma spec ou mudança
   npm run openspec -- archive <nome> --yes

@@ -111,6 +111,22 @@ viva, cada cenário no seu requisito; o de `autorais/` não é conferido.
 Rode-o antes de cada commit que mexa numa especificação ou num teste de
 conformidade.
 
+As chamadas de `requisito` e de `it`, com os nomes, vêm das regras do
+ast-grep 0.51.1 (`@ast-grep/cli`, fixado no `package.json`), em
+`ast-grep/regras/`, com a configuração no `sgconfig.yml`; o
+TypeScript do conferidor só as compara com o `spec.md` (decisão do
+autor de 2026-11-10, tcc-kyqf). Cada regra tem os casos `valid` e
+`invalid` em `ast-grep/testes/`, e o `__snapshots__` de lá guarda o
+trecho que cada caso acha, como o requisito que contém o `it`. Mudou
+uma regra, `npm run testar-regras` confere os casos; o caso novo pede
+`npm run testar-regras -- -U`, que grava o *snapshot*, conferido à mão
+antes do commit. A regra acha só a chamada escrita como `it("<nome>",
+...)`: o `it.only`, o `it.skip`, o `it.each(...)("x")`, o `(it)("x")`, o
+`it!("x")`, o `it<T>("x")` e o `it("x")` sem função não contam, e o
+cenário sai como faltando, sem forma nova na regra (seção "Teste de
+conformidade na web"). O ast-grep não reescreve o código das
+interfaces.
+
 ### Contrato de responsabilidades
 
 O contrato de cada interface (ADR 0048) fica em

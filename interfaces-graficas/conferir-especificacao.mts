@@ -17,33 +17,32 @@
 // no primeiro nível. Sai com erro e lista as diferenças.
 //
 // Teste é todo arquivo .js, .ts ou .mts da pasta da interface e das
-// subpastas dela, menos node_modules/, dist/, capturas/ e .angular/, que
-// chama requisito(...); cada chamada de requisito e de it tem de ter o nome
-// como texto literal, senão o script acusa. O script lê o arquivo pela
-// árvore sintática do TypeScript: o it pertence à chamada de requisito que
-// o contém, o que fica fora de todas se acusa, e um requisito dentro de
-// outro também. Parênteses, !, as, satisfies, <T>it e it<T> não escondem
-// o nome da chamada: (it)("x") é it("x"). O código de autorais/, que não é
-// de nenhuma interface, não é conferido.
+// subpastas dela, menos o que o .gitignore deixa de fora, que chama
+// requisito(...). As chamadas vêm das regras do ast-grep em
+// ast-grep/regras/ (sgconfig.yml), com os casos de cada uma em
+// ast-grep/testes/: o it pertence à chamada de requisito mais próxima que o
+// contém, o que fica fora de todas se acusa, e o requisito dentro de outro
+// e a chamada sem o nome como texto literal, também. O código de
+// autorais/, que não é de nenhuma interface, não é conferido.
 //
 // A forma do it (it.only, it.skip, it.each, as opções) não se confere
 // aqui: o npm run lint acusa o cenário focado ou pulado pela sintaxe, e o
 // npm run conformidade o reprova pelo que o Vitest rodou
 // (interfaces-graficas/AGENTS.md, seção "Teste de conformidade na web").
-// O it.only("x"), o it.skip("x") e o it.each(...)("x") não são chamadas de
-// it: sem outro it("x"), o cenário x sai como faltando.
+// O it.only("x"), o it.skip("x"), o it.each(...)("x"), o (it)("x"), o it!("x"), o
+// it<T>("x") e o it("x") sem função não são chamadas de it: sem outro
+// it("x"), o cenário x sai como faltando.
 
 import { spawnSync } from "node:child_process";
 import { existsSync } from "node:fs";
-import { readFile, readdir } from "node:fs/promises";
+import { readdir } from "node:fs/promises";
 import path from "node:path";
-import ts from "typescript";
 import { SPECS, lerEspecificacao } from "./especificacao.mts";
 
 const IMPLEMENTACOES = import.meta.dirname;
-const OPENSPEC = path.join(IMPLEMENTACOES, "node_modules", ".bin", "openspec");
-const EXTENSOES = new Set([".js", ".ts", ".mts"]);
-const FORA = new Set(["node_modules", "dist", "capturas", ".angular"]);
+const BIN = path.join(IMPLEMENTACOES, "node_modules", ".bin");
+const OPENSPEC = path.join(BIN, "openspec");
+const AST_GREP = path.join(BIN, "ast-grep");
 
 const semShallNemMust = /should contain SHALL or MUST/;
 
@@ -94,40 +93,39 @@ for (const item of validacao.items) {
 }
 console.log(`openspec validate: ${validacao.items.length} itens`);
 
-async function arquivos(pasta: string): Promise<string[]> {
-  const saida: string[] = [];
-  for (const item of await readdir(pasta, { withFileTypes: true })) {
-    const caminho = path.join(pasta, item.name);
-    if (item.isDirectory()) {
-      if (!FORA.has(item.name)) saida.push(...(await arquivos(caminho)));
-    } else if (EXTENSOES.has(path.extname(item.name))) {
-      saida.push(caminho);
-    }
-  }
-  return saida;
-}
+// Um achado do ast-grep scan --json=stream, com o que o script lê.
+type Achado = {
+  ruleId: string;
+  file: string;
+  message: string;
+  range: { start: { line: number } };
+  metaVariables: { single: Record<string, { text: string } | undefined> };
+};
 
-// A expressão sob parênteses, !, as, satisfies, <T>it e it<T>, que não
-// mudam o valor: (it)("x") e it!("x") são o it("x").
-function desembrulhar(expressao: ts.Expression): ts.Expression {
-  let e = expressao;
-  while (
-    ts.isParenthesizedExpression(e) ||
-    ts.isNonNullExpression(e) ||
-    ts.isAsExpression(e) ||
-    ts.isSatisfiesExpression(e) ||
-    ts.isTypeAssertionExpression(e) ||
-    ts.isExpressionWithTypeArguments(e)
-  ) {
-    e = e.expression;
-  }
-  return e;
-}
+// As regras cujo achado faz do arquivo um teste, além do sem-nome-literal
+// de um requisito.
+const DE_REQUISITO = new Set(["requisito", "requisito-dentro-de-requisito"]);
 
-// O nome do identificador desembrulhado, ou null.
-function nomeDe(expressao: ts.Expression): string | null {
-  const e = desembrulhar(expressao);
-  return ts.isIdentifier(e) ? e.text : null;
+// A saída do scan cabe nisto com folga: 64 MiB, e não o 1 MiB do padrão.
+const SAIDA_MAXIMA = 64 * 1024 * 1024;
+
+// O valor do texto literal ("x", 'x' ou `x`, que as regras já só aceitam sem
+// ${...}), e não a escrita que o ast-grep dá: sem barra invertida, o que
+// está entre as aspas; com ela, entre aspas duplas, o JSON.parse, que
+// decodifica \" \\ e \uXXXX como o JavaScript. O escape que ele não lê
+// (\', \x, \u{...}, ou fora das aspas duplas) dá null, que se acusa, em vez
+// de um nome que não bate com o do Vitest. A metavariável que falta é regra
+// quebrada.
+function valorDe(literal: { text: string } | undefined, regra: string) {
+  if (!literal) throw new Error(`a regra ${regra} não deu a metavariável`);
+  const { text } = literal;
+  if (!text.includes("\\")) return text.slice(1, -1);
+  if (!text.startsWith('"')) return null;
+  try {
+    return JSON.parse(text) as string;
+  } catch {
+    return null;
+  }
 }
 
 const repetidos = (nomes: string[]) => [
@@ -138,6 +136,27 @@ const guis = (await readdir(SPECS, { withFileTypes: true }))
   .filter((item) => item.isDirectory())
   .map((item) => item.name)
   .sort();
+
+const scan = spawnSync(
+  AST_GREP,
+  [
+    "scan",
+    "--json=stream",
+    ...guis.filter((gui) => existsSync(path.join(IMPLEMENTACOES, gui))),
+  ],
+  { cwd: IMPLEMENTACOES, encoding: "utf8", maxBuffer: SAIDA_MAXIMA },
+);
+// Sai com 1 quando acha uma regra de severidade error, que vai à lista.
+if (scan.error || (scan.status !== 0 && scan.status !== 1)) {
+  console.error(
+    `ast-grep scan não rodou (${scan.error?.message ?? scan.stderr}); rode npm install em interfaces-graficas/`,
+  );
+  process.exit(1);
+}
+const achados = scan.stdout
+  .split("\n")
+  .filter(Boolean)
+  .map((linha) => JSON.parse(linha) as Achado);
 
 for (const gui of guis) {
   const arquivoSpec = path.join(SPECS, gui, "spec.md");
@@ -164,57 +183,38 @@ for (const gui of guis) {
     its: [string, string | null][];
     reqs: string[];
   }[] = [];
-  for (const arquivo of (
-    await arquivos(path.join(IMPLEMENTACOES, gui))
-  ).sort()) {
-    const texto = await readFile(arquivo, "utf8");
-    const relativo = path.relative(IMPLEMENTACOES, arquivo);
-    const fonte = ts.createSourceFile(
-      arquivo,
-      texto,
-      ts.ScriptTarget.Latest,
-      true,
+  const daGui = achados
+    .filter((a) => a.file.split(path.sep)[0] === gui)
+    .sort((a, b) => a.range.start.line - b.range.start.line);
+  for (const arquivo of [...new Set(daGui.map((a) => a.file))].sort()) {
+    const doArquivo = daGui.filter((a) => a.file === arquivo);
+    // O texto "requisito(" num comentário ou numa string não faz do
+    // arquivo um teste: só a chamada, com o nome literal ou sem ele.
+    const chamaRequisito = doArquivo.some(
+      (a) =>
+        DE_REQUISITO.has(a.ruleId) ||
+        a.metaVariables.single.F?.text === "requisito",
     );
+    if (!chamaRequisito) continue;
     const its: [string, string | null][] = [];
     const reqs: string[] = [];
-    const achados: string[] = [];
-    let chamaRequisito = false;
-    // O requisito de cada it é a chamada de requisito que o contém na
-    // árvore sintática, e não a última escrita antes dele.
-    const visitar = (no: ts.Node, req: string | null) => {
-      let dentro = req;
-      const funcao = ts.isCallExpression(no) ? nomeDe(no.expression) : null;
+    for (const { ruleId, message, range, metaVariables } of doArquivo) {
+      const onde = `${arquivo}:${range.start.line + 1}`;
       if (
-        ts.isCallExpression(no) &&
-        (funcao === "requisito" || funcao === "it")
+        !["requisito", "cenario", "cenario-fora-de-requisito"].includes(ruleId)
       ) {
-        if (funcao === "requisito") chamaRequisito = true;
-        const [nome] = no.arguments;
-        const linha =
-          fonte.getLineAndCharacterOfPosition(no.getStart()).line + 1;
-        if (!nome || !ts.isStringLiteralLike(nome)) {
-          achados.push(
-            `${relativo}:${linha}: ${funcao}(...) sem o nome como texto literal`,
-          );
-        } else if (funcao === "it") {
-          its.push([nome.text, req]);
-        } else if (req !== null) {
-          achados.push(
-            `${relativo}:${linha}: o requisito "${nome.text}" está dentro do "${req}"`,
-          );
-        } else {
-          reqs.push(nome.text);
-          dentro = nome.text;
-        }
+        problemas.push(`${onde}: ${message}`);
+        continue;
       }
-      ts.forEachChild(no, (filho) => visitar(filho, dentro));
-    };
-    visitar(fonte, null);
-    // O texto "requisito(" num comentário ou numa string não faz do
-    // arquivo um teste: só a chamada.
-    if (!chamaRequisito) continue;
-    problemas.push(...achados);
-    testes.push({ arquivo: relativo, its, reqs });
+      const { NOME, REQ } = metaVariables.single;
+      const nome = valorDe(NOME, ruleId);
+      const req = ruleId === "cenario" ? valorDe(REQ, ruleId) : null;
+      if (nome === null || (ruleId === "cenario" && req === null)) {
+        problemas.push(`${onde}: nome com escape que o conferidor não lê`);
+      } else if (ruleId === "requisito") reqs.push(nome);
+      else its.push([nome, req]);
+    }
+    testes.push({ arquivo, its, reqs });
   }
 
   if (!testes.some((t) => path.dirname(t.arquivo) === gui)) {

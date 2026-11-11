@@ -1,0 +1,8 @@
+id: cenario-fora-de-requisito
+valid:
+  - requisito("R", () => { it("c", () => {}); });
+  - requisito("R", () => { dado("d", () => { it("c", () => {}); }); });
+  - it(nome, () => {});
+invalid:
+  - it("solto", () => {});
+  - describe("d", () => { it("solto", () => {}); });

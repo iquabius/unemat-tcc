@@ -1,0 +1,14 @@
+# Configuração do ast-grep (npx ast-grep), fixado em package.json. As
+# regras coletam as chamadas que o conferir-especificacao.mts compara com o
+# spec.md; o ast-grep test confere cada regra pelos casos de
+# ast-grep/testes/.
+ruleDirs:
+  - ast-grep/regras
+utilDirs:
+  - ast-grep/utils
+testConfigs:
+  - testDir: ast-grep/testes
+    snapshotDir: __snapshots__
+# O teste em JavaScript se lê com a gramática do TypeScript, que o contém.
+languageGlobs:
+  typescript: ["*.js"]

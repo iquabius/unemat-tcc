@@ -12,6 +12,7 @@
     "conferir-formatacao": "prettier --check .",
     "lint": "eslint --max-warnings 0",
     "openspec": "OPENSPEC_TELEMETRY=0 openspec",
+    "testar-regras": "ast-grep test",
     "conferir-especificacao": "node conferir-especificacao.mts",
     "conformidade": "node conformidade.mts"
   },
@@ -19,6 +20,7 @@
     "node": "^22.18.0 || >=23.6.0"
   },
   "devDependencies": {
+    "@ast-grep/cli": "0.51.1",
     "@fission-ai/openspec": "1.14.1",
     "@types/node": "24.19.2",
     "@vitest/eslint-plugin": "1.6.28",
