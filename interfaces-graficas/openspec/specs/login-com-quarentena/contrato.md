@@ -8,22 +8,24 @@ abrange.
 
 ## Estado
 
-O componente deve guardar quatro estados: o nome e a senha digitados; a
-situação, uma das chaves das mensagens do domínio (desconectado,
-conectando, conectado, falha); e os segundos da sessão. É a estrutura do
-React, que agrupa o que muda junto e evita estados que se contradizem
-(react.dev, *Choosing the State Structure*): a sessão aberta não é um
-estado à parte, e sim a situação "conectado". A tentativa em andamento e
-o relógio da sessão são estado da coordenação, que a tela não mostra.
+O componente deve guardar cinco estados: o nome e a senha digitados; se
+a senha está visível; a situação, uma das chaves das mensagens do
+domínio (desconectado, conectando, conectado, falha); e os segundos da
+sessão. É a estrutura do React, que agrupa o que muda junto e evita
+estados que se contradizem (react.dev, *Choosing the State Structure*):
+a sessão aberta não é um estado à parte, e sim a situação "conectado".
+A tentativa em andamento e o relógio da sessão são estado da
+coordenação, que a tela não mostra.
 
-- **Web Component**: o nome e a senha nos campos, a situação e a sessão
+- **Web Component**: o nome e a senha nos campos, a senha visível no
+  `type` do campo e no `aria-checked` do Exibir, a situação e a sessão
   nos nós já montados, e os segundos num campo privado, com a
   coordenação.
-- **Lit**: `@state()` para os quatro estados da tela, inclusive os
+- **Lit**: `@state()` para os cinco estados da tela, inclusive os
   segundos, que o Web Component guarda como estado da coordenação e que
   a tela mostra; campos privados para a coordenação.
-- **React**: `useState` para os quatro, e `useRef` para a tentativa.
-- **Solid**: sinais para os quatro, e uma variável para a tentativa.
+- **React**: `useState` para os cinco, e `useRef` para a tentativa.
+- **Solid**: sinais para os cinco, e uma variável para a tentativa.
 
 ## Derivado
 
@@ -33,10 +35,11 @@ sair do estado a cada atualização da tela, pelas funções do domínio.
 ## Eventos
 
 O tratador da digitação deve copiar o texto para o estado; o Entrar
-cancela a tentativa anterior, para a sessão e passa a situação a
-conectando, e a resposta a passa a conectado ou a falha; o Sair e o fim
-da sessão a passam a desconectado. A sessão começa com os segundos em
-zero. A saída da página cancela a tentativa e para o relógio.
+cancela a tentativa anterior, para a sessão, oculta a senha e passa a
+situação a conectando, e a resposta a passa a conectado ou a falha; o
+Exibir alterna a senha visível; o Sair e o fim da sessão a passam a
+desconectado. A sessão começa com os segundos em zero. A saída da página
+cancela a tentativa e para o relógio.
 
 - **Web Component** e **Lit**: o tratador abre e para o relógio, e o
   início da sessão, na resposta, zera os segundos.

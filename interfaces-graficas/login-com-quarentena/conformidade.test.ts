@@ -13,6 +13,8 @@ import {
   requisito,
 } from "../conformidade/tela.ts";
 
+const EXIBIR = 'button[role="switch"][aria-label="Exibir senha"]';
+
 class Login extends Tela {
   situacao = () => this.texto(".situacao");
   tempo = () => this.texto(".relogio");
@@ -50,6 +52,11 @@ class Login extends Tela {
     await this.tentar("segredo");
     await this.avancar(1000 + segundos * 1000);
   }
+  tipoDaSenha = () => this.atributo('[name="senha"]', "type");
+  // O Exibir se acha pelo papel e pelo nome que a especificação pede, para
+  // o botão sem eles não passar.
+  exibida = () => this.atributo(EXIBIR, "aria-checked");
+  exibir = () => this.clicar(EXIBIR);
 }
 const tela = new Login();
 const desconectado = {
@@ -63,6 +70,47 @@ await emCadaImplementacao("login-com-quarentena", tela, {}, () => {
     it("1 começa desconectado", async () => {
       expect(await tela.estado()).toEqual({ ...desconectado, entrar: false });
     });
+  });
+
+  requisito("Senha oculta ou visível", () => {
+    it("15 senha começa oculta", async () => {
+      expect([await tela.tipoDaSenha(), await tela.exibida()]).toEqual([
+        "password",
+        "false",
+      ]);
+    });
+    dado(
+      'o nome "ana" e a senha "segredo"',
+      () => tela.preencher("ana", "segredo"),
+      () => {
+        quando('o usuário clica no "Exibir"', tela.exibir, () => {
+          it("15 Exibir mostra a senha", async () => {
+            expect([await tela.tipoDaSenha(), await tela.exibida()]).toEqual([
+              "text",
+              "true",
+            ]);
+          });
+          e('o usuário clica de novo no "Exibir"', tela.exibir, () => {
+            it("15 Exibir de novo oculta a senha", async () => {
+              expect([await tela.tipoDaSenha(), await tela.exibida()]).toEqual([
+                "password",
+                "false",
+              ]);
+            });
+          });
+          e('o usuário clica no "Entrar"', tela.entrar, () => {
+            it("15 Entrar oculta a senha", async () => {
+              expect([
+                await tela.tipoDaSenha(),
+                await tela.valor("senha"),
+                await tela.exibida(),
+                await tela.situacao(),
+              ]).toEqual(["password", "segredo", "false", "Conectando…"]);
+            });
+          });
+        });
+      },
+    );
   });
 
   requisito("Entrar habilitado", () => {

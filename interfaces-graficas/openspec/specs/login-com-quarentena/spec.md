@@ -21,6 +21,43 @@ A interface deve abrir com a situação "Desconectado.", os campos "Nome" e
 - **E** não há tempo de sessão nem "Sair" na tela
 - **E** o "Entrar" está desabilitado
 
+### Requirement: Senha oculta ou visível
+
+O botão "Exibir", ao lado do campo "Senha", com `aria-label` "Exibir
+senha" e `role="switch"`, deve alternar o campo entre o texto oculto e o
+visível e dizer em `aria-checked` se a senha está visível
+(`@govbr-ds/core` 3.7.0, *input-buttons*). A senha começa oculta, e o
+"Entrar" a oculta de novo, para ela não ficar à vista durante a sessão
+(GOV.UK Design System, *Password input*).
+
+#### Scenario: 15 senha começa oculta
+
+- **QUANDO** a interface abre
+- **ENTÃO** o campo "Senha" é do tipo `password`
+- **E** o "Exibir" tem `aria-checked` "false"
+
+#### Scenario: 15 Exibir mostra a senha
+
+- **DADO** o nome "ana" e a senha "segredo"
+- **QUANDO** o usuário clica no "Exibir"
+- **ENTÃO** o campo "Senha" é do tipo `text`
+- **E** o "Exibir" tem `aria-checked` "true"
+
+#### Scenario: 15 Exibir de novo oculta a senha
+
+- **DADO** a senha "segredo" visível
+- **QUANDO** o usuário clica no "Exibir"
+- **ENTÃO** o campo "Senha" é do tipo `password`
+- **E** o "Exibir" tem `aria-checked` "false"
+
+#### Scenario: 15 Entrar oculta a senha
+
+- **DADO** a senha "segredo" visível
+- **QUANDO** o usuário clica no "Entrar"
+- **ENTÃO** o campo "Senha" é do tipo `password`, com o texto "segredo"
+- **E** o "Exibir" tem `aria-checked` "false"
+- **E** a situação mostra "Conectando…"
+
 ### Requirement: Entrar habilitado
 
 O "Entrar" deve ficar habilitado só quando o nome e a senha têm 2
