@@ -107,9 +107,10 @@ domínio e o =estilo.css=, está em =../web-component/README.org=. O
      assinatura com a escolha dos botões, as duas chamadas, e a
      conformidade e as capturas, que não mudam. Aqui, os dois botões são
      os do =@query=, e as chamadas, os dois =@click= do /template/.
-     Nenhuma fonte da forma idiomática se buscou: a mudança só leva a
-     escolha dos botões para dentro do =andar()=, sem API nova da
-     tecnologia. Conformidade: 38 de 38, e as capturas ficaram iguais às
+     Nenhuma fonte da forma idiomática se buscou na mudança, que só leva
+     a escolha dos botões para dentro do =andar()=, sem API nova da
+     tecnologia; a busca saiu depois, em 2026-11-11 (seção Fontes).
+     Conformidade: 38 de 38, e as capturas ficaram iguais às
      versionadas.
 
 * Decisões e APIs
@@ -163,6 +164,23 @@ domínio e o =estilo.css=, está em =../web-component/README.org=. O
   - lit.dev, "Reactive properties",
     [[https://lit.dev/docs/components/properties/#internal-reactive-state]]:
     o =@state()= para o estado interno. Valida o =selecionado=.
+  - lit.dev, "Expressions",
+    [[https://lit.dev/docs/templates/expressions/#event-listener-expressions]],
+    lida em 2026-11-11: a expressão do =@click= dá o ouvinte, que pode
+    ser uma função simples. Valida as duas /arrow functions/ que chamam
+    =this.andar(-1)= e =this.andar(1)=.
+  - lit.dev, tutorial "Intro to Lit", passo 7, "Styles",
+    [[https://lit.dev/tutorials/intro-to-lit/#7]], exemplo oficial, de
+    nível 2, lido em 2026-11-11, com o código em
+    [[https://github.com/lit/lit.dev/blob/697feba856f5fc9284a7f5e2df52a6a690260aab/packages/lit-dev-content/samples/tutorials/intro-to-lit/06/after/todo-list.ts]]:
+    cada =<li>= da lista chama o mesmo método com o seu item, por uma
+    /arrow function/ no =@click=, e o método muda o item que recebe.
+    Valida as duas chamadas do =andar()=, cada uma com o seu passo. O
+    método age sobre o dado, e não escolhe por ele um elemento; o exemplo do Lit no TodoMVC, de nível 2
+    (=tastejs/todomvc=, =examples/lit/= no commit =1f2bd7f0=, lido na
+    mesma data), em que cada item é um componente com os próprios
+    tratadores, também não. A escolha dos dois botões pelo passo,
+    dentro do =andar()=, ficou sem fonte.
   - As fontes do MDN do =../web-component/README.org= (o =tabindex=, o
     =KeyboardEvent.key=, o =aria-hidden= e o =focus()=) valem aqui para o
     mesmo HTML e os mesmos tratadores.

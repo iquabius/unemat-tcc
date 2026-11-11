@@ -113,8 +113,9 @@ domínio e o =estilo.css=, está em =../web-component/README.org=. O
      assinatura com a escolha dos botões, as duas chamadas, e a
      conformidade e as capturas, que não mudam. Aqui, os dois botões são
      as variáveis do =ref=, e as chamadas, os dois =onClick=. Nenhuma
-     fonte da forma idiomática se buscou: a mudança só leva a escolha
-     dos botões para dentro do =andar()=, sem API nova da tecnologia.
+     fonte da forma idiomática se buscou na mudança, que só leva a
+     escolha dos botões para dentro do =andar()=, sem API nova da
+     tecnologia; a busca saiu depois, em 2026-11-11 (seção Fontes).
      Conformidade: 38 de 38, e as capturas ficaram iguais às
      versionadas.
 
@@ -183,6 +184,13 @@ domínio e o =estilo.css=, está em =../web-component/README.org=. O
   - docs.solidjs.com, =createSelector=,
     [[https://docs.solidjs.com/reference/secondary-primitives/create-selector#basic-usage]]:
     o seletor por id numa lista. Rota recusada (acima).
+  - docs.solidjs.com, "Event handlers",
+    [[https://docs.solidjs.com/concepts/components/event-handlers#binding-events]],
+    lida em 2026-11-11: para passar um dado ao tratador, o array
+    =onClick={[tratador, dado]}=, que evita a closure a mais; a /arrow
+    function/ aparece em =#dynamic-handlers=, sem dado. Valida o
+    =andar(passo)= como tratador que recebe o passo. A escolha dos dois
+    botões pelo passo, dentro do =andar()=, ficou sem fonte.
   - As fontes do MDN do =../web-component/README.org= (o =tabindex=, o
     =KeyboardEvent.key=, o =aria-hidden= e o =focus()=) valem aqui para o
     mesmo HTML e os mesmos tratadores.
