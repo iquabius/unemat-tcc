@@ -1,0 +1,115 @@
+#+TITLE: Login com Quarentena no Lit: registro dos passos
+
+O registro dos passos feitos nesta pasta desde 2026-11-10, como pede
+=interfaces-graficas/AGENTS.md=, seção "Receita, fontes e registro de
+cada passo". O código da pasta é anterior: este arquivo começa no
+primeiro passo depois da regra. A especificação é
+=interfaces-graficas/openspec/specs/login-com-quarentena/spec.md=, e o
+contrato de responsabilidades, o =contrato.md= ao lado dela.
+
+* Ambiente
+
+  O agente que fez os passos é o Claude Opus 5.5, no Claude Code, numa
+  worktree do ramo =login-primeira=. O ambiente da mudança não tinha
+  servidor de linguagem do TypeScript (tcc-z1k2): o agente leu o código
+  como texto, e só o =tsc -p .= do =npm run build= de cada implementação,
+  que o =npm run conformidade= roda antes dos cenários, mostrava os erros
+  de tipo. Node 24.21.0, TypeScript 6.0.3, Lit 3.3.3, Playwright 1.63.0.
+
+* Passo 1: o botão Exibir (E4, tcc-4n6j)
+
+** Receita, escrita antes da primeira tecnologia
+
+   A mesma nas quatro tecnologias, copiada igual no =README.org= de cada
+   pasta.
+
+   - Objetivo: o botão "Exibir", ao lado do campo "Senha", alterna a
+     senha entre oculta e visível e diz em =aria-checked= se ela está
+     visível; a senha começa oculta, e o "Entrar" a oculta de novo.
+   - Cenários que a conferem, no requisito "Senha oculta ou visível":
+     "15 senha começa oculta", "15 Exibir mostra a senha", "15 Exibir de
+     novo oculta a senha" e "15 Entrar oculta a senha".
+   - Passos, nesta ordem:
+     1. na tela, o rótulo da senha e o botão juntos num =div= com a
+        classe =senha=; o botão com =type="button"=, a classe =exibir=,
+        =role="switch"=, =aria-label= "Exibir senha", o =aria-checked=
+        da senha visível e o texto "Exibir";
+     2. o estado da senha visível, falso na abertura, onde o contrato o
+        põe;
+     3. o tratador do clique no Exibir inverte o estado;
+     4. o =type= do campo (=text= ou =password=) e o =aria-checked= do
+        botão saem do estado;
+     5. o tratador do Entrar oculta a senha antes do resto;
+     6. a regra =.senha= no =estilo.css=, com o campo e o botão lado a
+        lado, no commit da primeira tecnologia;
+     7. =npm run formatar=, =npm run lint=, =npm run conformidade --
+        login-com-quarentena/<tecnologia>= e a conferência das capturas.
+
+** O que se fez
+
+   A receita se seguiu sem desvio, e nesta ordem. Cada edição faz a
+   mudança; nenhuma restaurou uma consistência que outra quebrou. O
+   passo 6 saiu no commit do Web Component, a primeira tecnologia, e
+   não se repete aqui.
+
+   1. =src/main.ts=, no =render()=: o =div.senha= com o rótulo e o botão,
+      no mesmo HTML e com as mesmas classes do esqueleto do Web
+      Component.
+   2. =src/main.ts=, o =@state() private senhaVisivel = false=, ao lado
+      do nome e da senha: a tela o mostra, e o contrato põe os estados da
+      tela do Lit em =@state()=.
+   3. =src/main.ts=, o =@click= do botão, que inverte o =senhaVisivel=.
+   4. =src/main.ts=, as expressões de atributo =type=${...}= no campo e
+      =aria-checked=${this.senhaVisivel}= no botão.
+   5. =src/main.ts=, =this.senhaVisivel = false= no começo do =tentar()=,
+      o tratador do Entrar.
+
+   Rota não tomada: o =.type=${...}=, a expressão de propriedade, no
+   lugar do atributo. O =AGENTS.md= das interfaces pede o =.value= só
+   quando o programa troca o texto que o usuário editou; o =type= não é
+   editado pelo usuário, e o atributo muda o campo.
+
+** Decisões e APIs
+
+   - A expressão de atributo põe o booleano no =aria-checked= como
+     texto, "true" ou "false"; a expressão booleana do Lit (=?attr=)
+     tiraria o atributo no falso, e o papel =switch= exige o
+     =aria-checked= sempre presente (MDN, abaixo).
+   - As declarações, no lit-html 3.3.3 e no =@lit/reactive-element=
+     2.1.2: a expressão de atributo escolhida, o =AttributePart=, em
+     =lit-html/lit-html.d.ts:505=; as recusadas, o =PropertyPart= (o
+     =.type=) em =:522= e o =BooleanAttributePart= (o =?attr=) em
+     =:526=; o =@click=, o =EventPart=, em =:541=; o =@state()= em
+     =@lit/reactive-element/decorators/state.d.ts:28=.
+
+** Fontes
+
+   - lit.dev, /Expressions/, seções "Attribute expressions" e "Event
+     listener expressions", https://lit.dev/docs/templates/expressions/,
+     lida em 2026-11-10, documentação em CC-BY-3.0 e código em
+     BSD-3-Clause (rodapé), versão 3 (o caminho =site/docs/v3/= da
+     edição), nível 1. Valida o =type=${...}=, o =aria-checked=${...}= e
+     o =@click=${...}=.
+   - lit.dev, /Reactive properties/, seção "Internal reactive state",
+     https://lit.dev/docs/components/properties/#internal-reactive-state,
+     lida em 2026-11-10, as mesmas licenças e versão, nível 1. Valida o
+     =@state()= do estado interno que a tela mostra.
+   - MDN, /ARIA: switch role/,
+     https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/switch_role,
+     lida em 2026-11-10, CC-BY-SA 2.5 ou posterior, nível 1 para o HTML
+     da plataforma. Valida o =<button role="switch" aria-checked>= com o
+     =aria-checked= obrigatório.
+
+** O que o teste pegou
+
+   - Antes do código, os quatro cenários "15" falharam no Lit, e os
+     outros 24 passaram.
+   - Depois do código, 28 de 28.
+   - Defeito de propósito: sem o =this.senhaVisivel = false= no
+     =tentar()=, só o "15 Entrar oculta a senha" falhou ("1 failed | 27
+     passed").
+   - Capturas: as quatro do Lit mudaram, iguais às do Web Component.
+
+** Para o autor confirmar
+
+   - Nada além do que o Web Component já deixou (=../web-component/README.org=).

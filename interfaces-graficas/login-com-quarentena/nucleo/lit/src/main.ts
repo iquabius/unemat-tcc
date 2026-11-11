@@ -22,6 +22,7 @@ class PainelDeLogin extends LitElement {
   // aqui porque a tela mostra o tempo de sessão.
   @state() private nome = "";
   @state() private senha = "";
+  @state() private senhaVisivel = false;
   @state() private situacao: Situacao = "desconectado";
   @state() private segundos = 0;
 
@@ -42,6 +43,7 @@ class PainelDeLogin extends LitElement {
   }
 
   private tentar() {
+    this.senhaVisivel = false;
     this.controlador?.abort();
     this.pararRelogio?.();
     const controlador = new AbortController();
@@ -79,16 +81,28 @@ class PainelDeLogin extends LitElement {
               (this.nome = (evento.target as HTMLInputElement).value)}
           />
         </label>
-        <label>
-          Senha
-          <input
-            name="senha"
-            type="password"
-            autocomplete="current-password"
-            @input=${(evento: Event) =>
-              (this.senha = (evento.target as HTMLInputElement).value)}
-          />
-        </label>
+        <div class="senha">
+          <label>
+            Senha
+            <input
+              name="senha"
+              type=${this.senhaVisivel ? "text" : "password"}
+              autocomplete="current-password"
+              @input=${(evento: Event) =>
+                (this.senha = (evento.target as HTMLInputElement).value)}
+            />
+          </label>
+          <button
+            type="button"
+            class="exibir"
+            role="switch"
+            aria-checked=${this.senhaVisivel}
+            aria-label="Exibir senha"
+            @click=${() => (this.senhaVisivel = !this.senhaVisivel)}
+          >
+            Exibir
+          </button>
+        </div>
         <button
           type="button"
           class="entrar"
