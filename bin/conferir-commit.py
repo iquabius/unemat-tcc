@@ -118,6 +118,10 @@ ou com 2 se o intervalo não se lê. É o que o testes-da-revisao.py roda no
 git revisao pronto, em todo ramo, porque a mensagem reescrita no rebase
 que condensa o ramo não passa por este hook, que só lê a do comando git
 commit.
+
+O bin/notas-antes-do-git.py carrega este arquivo e usa o parser do
+comando (o docstring dele lista o que usa): quem o muda roda os testes
+dele.
 """
 
 import glob
@@ -204,7 +208,8 @@ def heredocs(cmd):
 
 
 def separador(palavra):
-    return all(ch in PONTUACAO for ch in palavra)
+    # a palavra vazia é um argumento ("" em git -C ""), e não separador
+    return palavra != "" and all(ch in PONTUACAO for ch in palavra)
 
 
 def palavras(cmd):
