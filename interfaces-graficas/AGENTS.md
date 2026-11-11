@@ -605,9 +605,17 @@ A ponte do React ao RxJS se escreve com o `useSyncExternalStore`, que
 vem no React e a deixa no código, como o `subscribe` do Web Component,
 com o estado num `BehaviorSubject`, e não com o `@react-rxjs/core`, que
 a esconde no `bind`; a do Solid, com o `from` que vem no `solid-js`; e
-a do Web Component ao Effect, com o `Stream.fromEventListener`. Um
-protótipo confere cada ponte antes da rodada, e o do Effect confere
-também a limpeza ao sair da tela (ADR 0029). O XState, o `Observable`
+a do Web Component ao Effect, com o `Stream.fromEventListener`. Os
+protótipos do Login testaram em 2026-11-10 a do React e a do Effect,
+com a limpeza ao sair da tela (ADR 0029). Ficam em aberto, nas notas
+das duas tarefas: a contagem das inscrições do RxJS, que o
+`contarAbertos()` do domínio não faz e sem a qual o teste não vê a
+inscrição esquecida, e que a tarefa da rodada escolhe (tcc-uhhg); e o
+agendador por microtarefa do Effect (`Scheduler.MixedScheduler("sync")`
+no `Effect.runFork`), sem o qual o fiber só anda quando o relógio falso
+do teste avança, e 9 das 23 verificações do Login falham, que a nota
+propõe e o autor deve confirmar no começo da rodada (tcc-rlxs);
+a do Solid pelo `from` não teve protótipo. O XState, o `Observable`
 do WICG, o Effection, o Effect no React e no Solid e as bibliotecas do
 ecossistema não entram: vão aos trabalhos futuros da conclusão (ADRs
 0013, 0029 e 0042).

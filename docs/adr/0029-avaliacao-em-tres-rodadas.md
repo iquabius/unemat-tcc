@@ -117,9 +117,11 @@ quadrado, o React contra o Solid, vem da segunda rodada.
 O React se liga ao RxJS pelo `useSyncExternalStore`, que vem no React e
 deixa a ponte escrita no código, e não pelo `@react-rxjs/core`, uma
 biblioteca a mais que a esconde no `bind`; o Solid, pelo `from` que vem
-no `solid-js`. Um protótipo confere cada ponte antes da rodada, a do React
-com o `BehaviorSubject`, e o do Web Component com Effect confere o
-`Stream.fromEventListener` e a limpeza ao sair da tela. A biblioteca é o
+no `solid-js`. Dois protótipos do Login testaram em 2026-11-10 as
+pontes do React e do Web Component: a do React, com o estado num
+`BehaviorSubject` alimentado pelo `scan`, e a do Web Component com
+Effect, pelo `Stream.fromEventListener`, com a limpeza ao sair da tela
+(tcc-uhhg e tcc-rlxs). A biblioteca é o
 RxJS, e não o xstream, que o Cycle.js usa: o RxJS teve
 465.671.414 downloads de 2026-09-12 a 2026-10-11, contra 1.080.953, e o
 xstream não tem versão nova desde a 11.14.0, de 2020; o xstream entra
@@ -230,9 +232,15 @@ filtro e o salvamento) ainda sem especificação; o passo do Web Component ao Li
 da montagem, e o do Lit ao React, a montagem e o modelo de componente
 (ADR 0013); o React com RxJS escreve os derivados no corpo do
 componente, uma forma que nenhuma documentação mostra, para que o passo
-seguinte mude só os derivados; as pontes pelo `useSyncExternalStore`,
-pelo `from` do `solid-js` e pelo `Stream.fromEventListener` estão por
-testar; o corte só pelo prazo pode ler até o fim o Lit que já não
+seguinte mude só os derivados; as pontes pelo `useSyncExternalStore` e
+pelo `Stream.fromEventListener`, testadas no Login em 2026-11-10,
+passam nas 23 verificações do teste de conformidade, mas o teste não vê
+a inscrição do RxJS esquecida, que só a contagem do protótipo acusou,
+porque o `contarAbertos()` do domínio conta só as requisições e os
+relógios, e o Effect pede o agendador por microtarefa
+(`Scheduler.MixedScheduler("sync")`), por causa do relógio falso do
+teste, e o tipo do evento escrito à mão, que o `tsc` não confere; a
+ponte pelo `from` do `solid-js` está por testar; o corte só pelo prazo pode ler até o fim o Lit que já não
 acrescentava; os requisitos escolhidos antes da análise, mas com parte
 das implementações prontas; a P1.2 concluída de duas interfaces, sem as
 de gerenciamento de estado; o custo de manter a dependência ao longo
@@ -257,4 +265,4 @@ Rompf e Odersky (2010, p. 1-2), em `acervo/`, Fritz et al. (2016, p.
 (`tanstack2026-queue-strategy.md`); a releitura da listagem final,
 `tmp/revisao/2026-11-05-elos-da-cadeia/elo-4.md`, decisão 2 (fora do
 git); tarefas tcc-vgrx, tcc-l7qe, tcc-jjzc, tcc-o5er, tcc-wx05,
-tcc-uji5, tcc-uzy0 e tcc-kbtu.
+tcc-uji5, tcc-uzy0, tcc-kbtu, tcc-uhhg e tcc-rlxs.
