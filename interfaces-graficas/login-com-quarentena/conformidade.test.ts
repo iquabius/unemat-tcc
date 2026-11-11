@@ -15,6 +15,8 @@ import {
 import { instalarRelogioFalso } from "../conformidade/relogio-falso.ts";
 
 const EXIBIR = 'button[role="switch"][aria-label="Exibir senha"]';
+// O prazo do aviso do "Sair" no sairNa, contado no Node.
+const PRAZO_DO_AVISO_MS = 2000;
 
 class Login extends Tela {
   situacao = () => this.texto(".situacao");
@@ -72,8 +74,9 @@ class Login extends Tela {
   // O "Sair" da outra aba, e a espera do aviso nesta. O canal do teste abre
   // depois do da interface, e o BroadcastChannel entrega aos canais na ordem
   // em que se criaram: quando o do teste recebe, o da interface já recebeu.
-  // O aviso que não chega em 2 s, contados no Node, porque a página tem o
-  // relógio falso, falha o passo, sem esperar o prazo do gancho do Vitest.
+  // O aviso que não chega no PRAZO_DO_AVISO_MS, contado no Node, porque a
+  // página tem o relógio falso, falha o passo, sem esperar o prazo do gancho
+  // do Vitest.
   async sairNa(outra: Login) {
     await this.avaliar((nome) => {
       const canal = new BroadcastChannel(nome);
@@ -95,8 +98,13 @@ class Login extends Tela {
       ),
       new Promise((_, falhar) => {
         prazo = setTimeout(
-          () => falhar(new Error('nenhum aviso do "Sair" chegou em 2 s')),
-          2000,
+          () =>
+            falhar(
+              new Error(
+                `nenhum aviso do "Sair" chegou em ${PRAZO_DO_AVISO_MS} ms`,
+              ),
+            ),
+          PRAZO_DO_AVISO_MS,
         );
       }),
     ]).finally(() => clearTimeout(prazo));
