@@ -188,6 +188,24 @@ await emCadaImplementacao("login-com-quarentena", tela, {}, () => {
                 entrar: true,
               });
             });
+            e(
+              'o usuário digita a senha "segredo", clica no "Entrar" e passa 1 s',
+              async () => {
+                await tela.digitarSenha("segredo");
+                await tela.entrar();
+                await tela.avancar(1000);
+              },
+              () => {
+                it("16 tentativa seguinte funciona", async () => {
+                  const { situacao, tempo, sair } = await tela.estado();
+                  expect({ situacao, tempo, sair }).toEqual({
+                    situacao: "Conectado.",
+                    tempo: "Tempo de sessão: 0 s",
+                    sair: true,
+                  });
+                });
+              },
+            );
           },
         );
       },

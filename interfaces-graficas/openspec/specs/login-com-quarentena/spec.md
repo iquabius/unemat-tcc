@@ -84,7 +84,8 @@ nome "ana" com a senha "segredo".
 ### Requirement: Falha
 
 Com o nome ou a senha recusados, a situação deve mostrar "Nome ou senha
-incorretos.".
+incorretos.", e a tentativa seguinte segue como a primeira, para o
+usuário que errou a senha corrigi-la e entrar.
 
 #### Scenario: 4 falha
 
@@ -93,6 +94,13 @@ incorretos.".
 - **ENTÃO** a situação mostra "Nome ou senha incorretos."
 - **E** não há tempo de sessão nem "Sair" na tela
 - **E** o "Entrar" está habilitado
+
+#### Scenario: 16 tentativa seguinte funciona
+
+- **DADO** a tentativa com a senha "errada" recusada
+- **QUANDO** o usuário digita a senha "segredo", clica no "Entrar" e passa 1 s
+- **ENTÃO** a situação mostra "Conectado."
+- **E** a tela mostra "Tempo de sessão: 0 s" e o "Sair"
 
 ### Requirement: Sessão
 
