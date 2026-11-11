@@ -55,7 +55,11 @@ serve as implementações, e as dependências (`package.json` e
 2. Se a saída trouxer `AVISO: <interface>/<cena> difere entre as
    tecnologias`, alguma implementação foge da especificação da interface.
    Corrija antes de seguir: as implementações de uma interface devem gerar
-   imagens idênticas.
+   imagens idênticas. Na mudança dentro de uma rodada, feita num commit por
+   tecnologia (seção "Mudança numa especificação"), o aviso é esperado
+   nos commits do meio da série, pela diferença entre as tecnologias que
+   já têm a mudança e as que ainda não a têm, e a regra vale no commit da
+   última.
 3. Se alguma captura mudou:
    - **mudança intencional:** abra as imagens da pasta temporária que o
      comando indica, confirme que mostram o esperado, rode
