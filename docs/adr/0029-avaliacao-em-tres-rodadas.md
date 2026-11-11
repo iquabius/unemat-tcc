@@ -98,7 +98,9 @@ por passo, em seis passos por interface:
   acumulação, com o mesmo *reducer* no `scan` e os derivados no corpo
   do componente;
 - Solid → Solid com mensagem: a orquestração, de atribuição a mensagem,
-  com o *reducer* escrito sobre um sinal;
+  com o estado num *store* sem `reconcile`, que o *reducer* alimenta e
+  que notifica só a chave que mudou, como os sinais do Solid de origem
+  (decisão do autor em 2026-11-10);
 - Solid com mensagem → Solid com RxJS: a orquestração, de mensagem a
   acumulação, com o mesmo *reducer* no `scan`;
 - React com RxJS → React com derivados no RxJS: a propagação dos
@@ -178,8 +180,8 @@ parada dependeria do que se leu, e o critério pediria defesa própria
 Em vez de: a leitura do React com `useReducer` contra o Solid com
 mensagem e o Solid com mensagem logo depois do Cycle.js no corte
 (decisão de 2026-11-06); o primeiro passo de código a sair seria o do
-*reducer* sobre um sinal, que não tem primitiva no `solid-js` nem
-protótipo (ADR 0013), mas o quadrado perderia o lado da orquestração por mensagem, e a
+Solid com mensagem, cujo *reducer* não tem primitiva no `solid-js`
+(ADR 0013), mas o quadrado perderia o lado da orquestração por mensagem, e a
 P1.2 ficaria sem ele (falha o quinto).
 Em vez de: a terceira rodada na biblioteca que o ecossistema de cada
 tecnologia mais usa, na Reserva de Passagem e no Placar ao Vivo, em 2
@@ -198,6 +200,18 @@ Em vez de: o Redux no lugar do `useReducer`, com os derivados no
 `createSelector`; é a forma mais usada da orquestração por mensagem,
 mas o passo mudaria o lugar do estado, no *store*, e a escrita dos
 derivados ao mesmo tempo (falha o primeiro).
+Em vez de: o Solid com mensagem com o estado inteiro num sinal (até
+2026-11-10); um sinal só, sem API do *store*, mas todo leitor passa a
+depender do objeto todo: no protótipo da tcc-9pzo, o efeito da conexão do Placar
+rodou a cada tique e fechou a conexão antes do lote, e o relógio do
+Login reiniciou a cada tecla; com um `createMemo` por dependência, o
+comportamento volta, mas o memo é código de propagação (falha o
+primeiro).
+Em vez de: o *store* com `reconcile`, como no tutorial "Immutable
+Stores" do Solid; compara o estado em toda a profundidade e notifica
+menos, mas a propagação fica mais fina que a do Solid de origem (no
+lote do Placar, 5 expressões contra 18), e o passo mexeria nos dois
+eixos (falha o primeiro).
 Em vez de: a terceira rodada nas cinco interfaces; não teria interface a
 escolher, mas a orquestração da Reserva quase não tem o que mudar, e a
 do Contador e a da Planilha é uma mudança da segunda rodada cada, pouco
@@ -265,4 +279,4 @@ Rompf e Odersky (2010, p. 1-2), em `acervo/`, Fritz et al. (2016, p.
 (`tanstack2026-queue-strategy.md`); a releitura da listagem final,
 `tmp/revisao/2026-11-05-elos-da-cadeia/elo-4.md`, decisão 2 (fora do
 git); tarefas tcc-vgrx, tcc-l7qe, tcc-jjzc, tcc-o5er, tcc-wx05,
-tcc-uji5, tcc-uzy0, tcc-kbtu, tcc-uhhg e tcc-rlxs.
+tcc-uji5, tcc-uzy0, tcc-kbtu, tcc-uhhg, tcc-rlxs e tcc-9pzo.
