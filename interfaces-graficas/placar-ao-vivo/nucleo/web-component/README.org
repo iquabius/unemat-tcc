@@ -66,7 +66,7 @@ regra e não tem registro.
     3. As linhas da tabela: =tabindex="0"=, =aria-current="true"= só na
        do jogo selecionado, e o clique e o =keydown= do Enter e do
        Espaço guardam o código dela; o Espaço e o Enter chamam o
-       =preventDefault()=, para a página não rolar.
+       =preventDefault()=, que impede o Espaço de rolar a página.
     4. A barra logo depois da tabela, com "↑ Anterior" e "↓ Próximo", a
        seta num =<span aria-hidden="true">=: cada botão guarda o código
        do vizinho e fica desabilitado sem ele; o botão com o foco que
@@ -134,10 +134,12 @@ regra e não tem registro.
      daria o valor vazio.
    - O =tabIndex = 0= e o =keydown= com =key= ="Enter"= e =" "= na
      linha; o =preventDefault()= vale para as duas teclas.
-   - O foco passa no tratador do botão, e não depois da tela mudar: o
-     tratador lê o =document.activeElement= antes de selecionar e, se o
-     botão tinha o foco e o jogo novo não tem vizinho naquela direção,
-     chama o =focus()= do outro, que já está habilitado. O =click()= do
+   - O foco passa no tratador do botão, logo depois da tela mudar: o
+     tratador lê o =document.activeElement= antes do
+     =this.selecionar(codigo)=, que muda na hora o =aria-current= das
+     linhas, o =disabled= dos botões e o painel, e, se o botão tinha o
+     foco e o jogo novo não tem vizinho naquela direção, chama depois o
+     =focus()= do outro, que já está habilitado. O =click()= do
      teste não move o foco, e o cenário o põe no botão antes.
    - O =hidden= no =dl= do painel, e não a remoção do nó, pela regra do
      Web Component em =interfaces-graficas/AGENTS.md= (a tela muda por

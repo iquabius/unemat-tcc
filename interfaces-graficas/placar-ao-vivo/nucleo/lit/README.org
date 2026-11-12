@@ -68,7 +68,7 @@ registro dela está em =../web-component/README.org=.
     3. As linhas da tabela: =tabindex="0"=, =aria-current="true"= só na
        do jogo selecionado, e o clique e o =keydown= do Enter e do
        Espaço guardam o código dela; o Espaço e o Enter chamam o
-       =preventDefault()=, para a página não rolar.
+       =preventDefault()=, que impede o Espaço de rolar a página.
     4. A barra logo depois da tabela, com "↑ Anterior" e "↓ Próximo", a
        seta num =<span aria-hidden="true">=: cada botão guarda o código
        do vizinho e fica desabilitado sem ele; o botão com o foco que
@@ -92,7 +92,8 @@ registro dela está em =../web-component/README.org=.
 ** O que se fez
 
    1. Leitura do Web Component já com a seleção, de que o Lit é a mesma
-      classe menos a ligação do estado com a tela e a cópia do dado
+      classe menos a ligação do estado com a tela, a cópia do dado e,
+      no Placar ao Vivo, a estrutura do estado, que é a do React
       (=interfaces-graficas/AGENTS.md=, item do Lit).
    2. A conformidade antes da mudança: os mesmos 19 cenários dos três
       requisitos novos falhavam, como no Web Component.
@@ -103,15 +104,18 @@ registro dela está em =../web-component/README.org=.
       cada botão; o painel de detalhe com o =dl= pela condição no
       /template/.
    5. Os tratadores: =teclarNaLinha=, para o Enter e o Espaço, e
-      =andar=, a mesma do Web Component, que lê o foco antes de
-      selecionar e chama o =focus()= do outro botão.
+      =andar=, com a lógica do Web Component, que lê o foco antes de
+      selecionar e chama o =focus()= do outro botão; no lugar do
+      =this.selecionar(codigo)=, a atribuição
+      =this.selecionado = codigo=.
    6. Conformidade: 38 de 38, na primeira execução depois do código.
 
 ** Decisões e APIs
 
    - A seleção é o =@state() private selecionado?: string;=, o código
-     do jogo; o jogo selecionado e o placar dele saem no =render()=, por
-     =JOGOS.find=, sem cópia (=contrato.md=, Derivado).
+     do jogo; o jogo selecionado sai no =render()=, por =JOGOS.find=, e
+     o placar dele, do lote atual pelo código, sem cópia (=contrato.md=,
+     Derivado).
    - O =aria-current= recebe ="true"= ou o =nothing=, que tira o
      atributo; o =undefined= daria o atributo vazio
      (=lit-html/development/lit-html.d.ts:331-337=, Lit 3.3.3).

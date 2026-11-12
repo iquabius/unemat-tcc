@@ -69,7 +69,7 @@ registro dela está em =../web-component/README.org=.
     3. As linhas da tabela: =tabindex="0"=, =aria-current="true"= só na
        do jogo selecionado, e o clique e o =keydown= do Enter e do
        Espaço guardam o código dela; o Espaço e o Enter chamam o
-       =preventDefault()=, para a página não rolar.
+       =preventDefault()=, que impede o Espaço de rolar a página.
     4. A barra logo depois da tabela, com "↑ Anterior" e "↓ Próximo", a
        seta num =<span aria-hidden="true">=: cada botão guarda o código
        do vizinho e fica desabilitado sem ele; o botão com o foco que

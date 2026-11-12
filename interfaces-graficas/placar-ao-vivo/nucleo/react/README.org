@@ -69,7 +69,7 @@ registro dela está em =../web-component/README.org=.
     3. As linhas da tabela: =tabindex="0"=, =aria-current="true"= só na
        do jogo selecionado, e o clique e o =keydown= do Enter e do
        Espaço guardam o código dela; o Espaço e o Enter chamam o
-       =preventDefault()=, para a página não rolar.
+       =preventDefault()=, que impede o Espaço de rolar a página.
     4. A barra logo depois da tabela, com "↑ Anterior" e "↓ Próximo", a
        seta num =<span aria-hidden="true">=: cada botão guarda o código
        do vizinho e fica desabilitado sem ele; o botão com o foco que
@@ -108,9 +108,10 @@ registro dela está em =../web-component/README.org=.
 
 ** Decisões e APIs
 
-   - A seleção é o código do jogo, e o jogo e o placar selecionados saem
-     no corpo do componente, por =JOGOS.find=, como a página do
-     react.dev faz com o =selectedId= (=contrato.md=, Derivado).
+   - A seleção é o código do jogo, e o jogo selecionado sai no corpo do
+     componente, por =JOGOS.find=, como a página do react.dev faz com o
+     =selectedId=, e o placar dele, do lote atual pelo código
+     (=contrato.md=, Derivado).
    - O =aria-current= recebe ="true"= na linha selecionada e =undefined=
      nas outras, como o =className= do destaque já fazia; o tipo do
      atributo aceita o =undefined= (=@types/react= 19.3.0,
