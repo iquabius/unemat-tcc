@@ -71,6 +71,20 @@ conjunto, *benchmark* de notação, nome que Kiss (2014, p. 114) dá ao
 repositório dele (`GLOSSARY.md`, verbetes Interface e *Benchmark* de
 notação; linha de Kiss na tabela abaixo).
 
+Em 2026-11-12, o rótulo voltou à discussão pela Tabela 5 de Stol e
+Fitzgerald (2018, p. 11:13), que põe os estudos de *benchmarking* no
+experimento de laboratório e o propósito exploratório no estudo de
+campo. A pesquisa continua exploratória quanto aos objetivos, e os
+meios passam a "avaliação analítica e qualitativa", com Blandford e
+Green (2008) e Kiss (2014, p. 8). O experimento de laboratório não
+cabe: a definição de Stol e Fitzgerald pede uma relação quantitativa
+(p. 11:15), o experimento controlado pede uma hipótese a testar
+(Easterbrook et al. 2008, p. 294), e o experimento qualitativo da
+DESMET pede um grupo de usuários (Kitchenham 1996, p. 15). De Stol e
+Fitzgerald, o texto usa o ambiente montado, nas limitações (p. 11:13),
+e a separação entre a estratégia e o propósito, no delineamento
+(p. 11:6).
+
 As fontes foram lidas no texto completo, salvo onde a tabela diz outra
 coisa.
 
