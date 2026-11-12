@@ -49,7 +49,7 @@ que se confunde com o desenho da tela (`GLOSSARY.md`, Delineamento).
 | Aparência e comportamento | capturas de cada cena, idênticas entre as tecnologias; o estilo e o *layout* estáticos ficam no `estilo.css` comum da interface, que a tela cita por classes, em *light DOM*, em todas as rodadas, e só o valor que depende do estado entra na notação (até 2026-11-09, a posição do menu do Desenhador de Círculos) | ADR 0041 | controlado; nenhuma implementação chama `attachShadow`, e o Lit desenha no próprio elemento, pelo `createRenderRoot()` |
 | Versões | fixadas no `package-lock.json`; o `solid-js` na 1.9 | `texto/comparacao.org`, nota `versoes`; ADR 0013 | controlado |
 | DCs | as 14, percorridas em cada interface e em cada rodada | ADR 0017 | controlado desde 2026-10-11 |
-| Mudança da segunda rodada | a mesma funcionalidade ou o mesmo requisito de combinação de eventos, um por versão, primeiro no Web Component e no React, depois no Solid e por último no Lit; latências, tentativas, prazos e intervalos fixos no domínio | ADR 0029 | a fazer; 12 mudanças, 56 versões |
+| Mudança da segunda rodada | a mesma funcionalidade ou o mesmo requisito de combinação de fluxos de eventos, um por versão, primeiro no Web Component e no React, depois no Solid e por último no Lit; latências, tentativas, prazos e intervalos fixos no domínio | ADR 0029 | a fazer; 12 mudanças, 56 versões |
 | Interfaces por tecnologia | o Web Component, o Lit, o React e o Solid implementam as cinco interfaces; a terceira rodada, o Login e o Placar ao Vivo; o prazo só corta pela ordem fixada antes | ADRs 0013 e 0029 | 20 implementações na primeira rodada, em `nucleo/` |
 
 ## O que um passo isola

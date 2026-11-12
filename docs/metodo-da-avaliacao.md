@@ -27,7 +27,7 @@ Em 2026-11-10, a análise fica na web, com quatro tecnologias (Web
 Component, Lit, React e Solid) nas cinco interfaces, 20 implementações
 (ADRs 0002 e 0013), em três rodadas (ADR 0029): a primeira constrói as
 cinco; a segunda tem 12 mudanças de comportamento, entre funcionalidades
-e requisitos de combinação de eventos; a terceira muda só a forma, no
+e requisitos de combinação de fluxos de eventos; a terceira muda só a forma, no
 Login com Quarentena e no Placar ao Vivo, em seis passos por interface,
 e a descrição dela nesta nota, na Reserva de Passagem e no Placar ao
 Vivo, para a biblioteca que o ecossistema de cada tecnologia mais usa, é
@@ -288,7 +288,7 @@ antes, em cada versão. Trechos conferidos no PDF; página impressa.
 | Kiss 2014 | "the toolkit in general played the most crucial role"; "A good toolkit can cover potential deficits in the paradigm and/or language"; o *toolkit* dominou Counter, Temperature Converter, Flight Booker e Timer, o paradigma o Circle Drawer | p. 56 | diferença: Kiss mede num tamanho dado; o TCC acompanha o crescimento |
 | Kiss 2014 | os construtos especiais do *toolkit* "would probably not sustain more complex interactions" | p. 57 | hipótese da segunda rodada |
 | Kiss 2014 | EasyBind evitado, porque "we would have needed to introduce another library" | p. 55, nota 32 | controle das dependências (ADR 0013) |
-| Kiss 2014 | interações "from sensors and remote internet services court for the GUI's attention" | p. 2-3 | requisito de combinação de eventos |
+| Kiss 2014 | interações "from sensors and remote internet services court for the GUI's attention" | p. 2-3 | requisito de combinação de fluxos de eventos |
 | Green e Petre 1996 | "As a straw test of viscosity, we made the same change to each version"; a mudança foi preparada antes, para medir a edição | p. 162 | método da segunda rodada |
 | Green e Petre 1996 | "if the programs were larger we would expect them to increase proportionately (i.e. to increase faster for LabVIEW; slower for Basic)" | p. 162 | a diferença que se amplia |
 | Green e Petre 1996 | "Nobody can do big, hard problems in their heads [...] those are the ones where the effects of viscosity will be most apparent" | p. 161 | por que crescer o código |
@@ -296,7 +296,7 @@ antes, em cada versão. Trechos conferidos no PDF; página impressa.
 | Blackwell e Green 2003 | "A viscous system needs many user actions to accomplish one goal"; viscosidade de repetição e de efeito dominó, "where further actions are required to restore consistency" | p. 115 | contagem dos trechos da saída do `git diff` |
 | Blackwell e Green 2003 | o redesenho que "would lower the viscosity but could readily introduce problems such as hidden dependencies" | p. 109 | a troca a observar na segunda rodada |
 | Blackwell e Green 2003 | seis atividades: incrementação, transcrição, modificação, *design* exploratório, busca, compreensão exploratória (tabela 5.1) | p. 113 | a primeira rodada lê; a segunda e a terceira rodada modificam |
-| Berry e Serrano 2020 | quarentena acrescentada ao login; em JavaScript, "Almost all the initial implementation components need to be modified and re-tested" | p. 539 | um requisito de combinação de eventos acrescentado depois |
+| Berry e Serrano 2020 | quarentena acrescentada ao login; em JavaScript, "Almost all the initial implementation components need to be modified and re-tested" | p. 539 | um requisito de combinação de fluxos de eventos acrescentado depois |
 
 ## A terceira rodada e os trabalhos futuros
 
@@ -387,7 +387,7 @@ Pesquisa de 2026-10-11, com os números e as páginas reconferidos na
 fonte em 2026-10-25.
 
 Conclusão: literatura, repositórios e comunidades convergem nos
-requisitos de combinação de eventos da Busca: esperar a pausa, cancelar
+requisitos de combinação de fluxos de eventos da Busca: esperar a pausa, cancelar
 a requisição em andamento, mostrar só a resposta mais recente, tratar
 falha e nova tentativa e guardar respostas. A Busca saiu do conjunto em
 2026-11-09, e a espera e o cancelamento passaram ao filtro dos jogos do

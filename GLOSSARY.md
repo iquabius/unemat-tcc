@@ -157,7 +157,7 @@ pesquisa é o documento de 2017)
 **Coordenação**:
 A relação que o código de uma interface gráfica estabelece entre os
 eventos, o estado e a tela, tema do trabalho, dividida em dois eixos, a
-combinação de eventos e o gerenciamento de estado. Nas fontes de
+combinação de fluxos de eventos e o gerenciamento de estado. Nas fontes de
 interface gráfica, coordenar cobre os eventos (Meijer, 2012, p. 67;
 Bainomugisha et al., 2013, p. 52:2) e os efeitos sobre o estado (Edwards,
 2009, p. 925); juntar os dois e dividi-los em dois eixos é do trabalho. A
@@ -171,7 +171,7 @@ tratamento de eventos como eixo (é o vocabulário do imperativo)
 
 **Exigência de coordenação**:
 O que uma interface exige do modelo de programação, em dois eixos, a
-combinação de eventos e o gerenciamento de estado: estado derivado (também
+combinação de fluxos de eventos e o gerenciamento de estado: estado derivado (também
 por um grafo que o usuário escreve e, na segunda rodada, nos dois
 sentidos), assincronia, ciclo de vida de requisições, relógios, conexões e
 envios, lista derivada (com a montagem dos itens na tela), estado
@@ -181,7 +181,7 @@ que a interface deve fazer é o requisito. Cada interface tem uma proporção
 própria dos dois eixos, como a aplicação real que ela reproduz.
 _Avoid_: problema de coordenação (até 2026-10-14: "problema" fica para o
 de usabilidade e o de pesquisa); requisito de coordenação (confunde-se com
-o requisito de combinação de eventos); padrão de interface; tratamento de eventos
+o requisito de combinação de fluxos de eventos); padrão de interface; tratamento de eventos
 (é o vocabulário do imperativo, e mediria os modelos de programação com
 a régua de um); tempo de vida (até 2026-10-16: "ciclo de vida" é o
 termo das documentações do Android e do React em português); assinatura e
@@ -189,7 +189,7 @@ assinar, para o *subscribe* (até 2026-10-16: "assinatura" se lê como
 mensalidade de serviço, e a documentação do React em português diz
 "inscrição" e "inscrever")
 
-**Combinação de eventos**:
+**Combinação de fluxos de eventos**:
 O eixo da exigência de coordenação que junta no tempo fluxos de eventos de
 várias fontes, como os das teclas digitadas e os das requisições de rede:
 a espera depois da última tecla, o cancelamento, a ordem das respostas
@@ -223,8 +223,8 @@ primeira responde à pergunta de pesquisa, a P1; a segunda, à P1.1; a
 terceira, à P1.2 (ADR 0014). Os rótulos ficam para as perguntas, e o
 ordinal, para as rodadas, em todo lugar. A primeira constrói as cinco
 interfaces no núcleo e compara a propagação; a segunda muda o
-comportamento, com funcionalidades e requisitos de combinação de eventos
-acrescentados a cada interface; a terceira refatora o Login e o Placar
+comportamento, com funcionalidades e requisitos de combinação de fluxos de
+eventos acrescentados a cada interface; a terceira refatora o Login e o Placar
 ao Vivo na versão anterior à mudança comparada, a última da
 segunda, um modo por passo, até o declarativo nos dois eixos, e cada
 coluna nova faz a mudança comparada na notação dela (ADRs 0029 e 0050).
@@ -354,8 +354,9 @@ ordem, os dois imperativos; por mensagem, tratada por uma função `update`
 pura, e por acumulação, o estado definido sobre o fluxo de eventos, sem
 *setter*, os dois declarativos.
 _Avoid_: alteração para o eixo (a alteração de estado é o que a
-orquestração produz); combinação de eventos (é o eixo da exigência de
-coordenação, que até 2026-10-30 se chamava orquestração de eventos)
+orquestração produz); combinação de fluxos de eventos (é o eixo da
+exigência de coordenação, que se chamou orquestração de eventos até
+2026-10-30 e combinação de eventos até 2026-11-12)
 
 **Funcionalidade**:
 O que a segunda rodada acrescenta a uma interface e muda o que o
@@ -366,13 +367,14 @@ com o critério da WCAG).
 _Avoid_: *feature*; recurso; "o que o usuário vê" (exclui quem não vê a
 tela); requisito não funcional para a acessibilidade
 
-**Requisito de combinação de eventos**:
+**Requisito de combinação de fluxos de eventos**:
 O que a segunda rodada acrescenta a uma interface e deixa as cenas
-iguais, mudando como se combinam eventos de várias fontes, como a espera de
-300 ms do filtro dos jogos no Placar ao Vivo.
+iguais, mudando como se combinam fluxos de eventos de várias fontes, como a
+espera de 300 ms do filtro dos jogos no Placar ao Vivo.
 _Avoid_: requisito de orquestração (o nome até 2026-10-30: a orquestração
 é o modo de escrever, e o requisito é o que a interface pede); requisito
-não funcional (a mudança é de comportamento)
+de combinação de eventos (o nome até 2026-11-12, com o do eixo);
+requisito não funcional (a mudança é de comportamento)
 
 **Limpeza ao sair da tela**:
 Regra comum da primeira rodada: quando a interface sai da tela, ela
@@ -560,7 +562,7 @@ cenários. É o que se decide ao desenhar a interface, como na engenharia de
 software; o que ela pede ao modelo de programação é a exigência de
 coordenação.
 _Avoid_: requisito sozinho para o que a segunda rodada acrescenta (funcionalidade ou
-requisito de combinação de eventos); restrição, que só o 7GUIs usa
+requisito de combinação de fluxos de eventos); restrição, que só o 7GUIs usa
 
 **Cenário**:
 Um exemplo de um requisito, com o estado de partida, a ação e o
@@ -574,7 +576,7 @@ Um objetivo que começa falso e termina verdadeiro, no código ou na
 especificação; a versão nova é o que cada tecnologia escreve para
 cumpri-lo.
 Os casos têm nome: a mudança entre rodadas, cada funcionalidade e
-requisito de combinação de eventos da segunda rodada; a mudança dentro de
+requisito de combinação de fluxos de eventos da segunda rodada; a mudança dentro de
 uma rodada, que edita a especificação direto; a mudança no OpenSpec
 (*change*), que se propõe e se arquiva, a entre rodadas e a especificação
 de uma interface nova (ADR 0030); a refatoração, em que o comportamento

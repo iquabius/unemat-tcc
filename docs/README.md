@@ -40,7 +40,7 @@ de uma fonte mudar, esta tabela muda junto.
 | Elo | Fonte | O que sustenta | Onde |
 |---|---|---|---|
 | Problema | Moseley e Marks 2006 (`moseley2006`) | o estado como maior causa da complexidade acidental | `docs/estado-eventos-e-complexidade.md`, seção "Moseley e Marks (2006)" |
-| Problema | Banken, Meijer e Gousios 2018 (`banken2018`) | a combinação de eventos, um dos dois eixos da coordenação | só `texto/fontes/banken2018.org` e a `annotation` |
+| Problema | Banken, Meijer e Gousios 2018 (`banken2018`) | a combinação de fluxos de eventos, um dos dois eixos da coordenação | só `texto/fontes/banken2018.org` e a `annotation` |
 | Problema | Bainomugisha et al. 2013 (`bainomugisha2013`) | o gerenciamento de estado, o outro eixo, e a PR como solução para coordenar *callbacks* | `docs/estado-eventos-e-complexidade.md`, seções "Estado" e "Coordenação, orquestração e estado nas fontes" |
 | Pergunta | Easterbrook et al. 2008 (`easterbrook2008`) | a pergunta descritivo-comparativa | só `texto/fontes/easterbrook2008.org` e a `annotation` |
 | Lacuna | Kiss 2014 (`kiss2014`) | as DCs já aplicadas a *signals*, na JVM e no Elm | `docs/trabalhos-relacionados-e-lacuna.md`, seção "Trechos dos trabalhos mais próximos"; o método dele, em `docs/metodo-da-avaliacao.md` |

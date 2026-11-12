@@ -25,16 +25,18 @@ A pergunta é descritivo-comparativa, com uma subpergunta por rodada
 de eventos" no lugar de "requisitos de orquestração", porque
 orquestração passou a nomear o eixo do código, `GLOSSARY.md`; revista
 em 2026-11-03, com os derivados na glosa da propagação e o "código
-estendido" no lugar do "código da segunda rodada", e em 2026-11-08, com
-as quatro tecnologias do núcleo na P1.1, ADR 0013):
+estendido" no lugar do "código da segunda rodada", em 2026-11-08, com
+as quatro tecnologias do núcleo na P1.1, ADR 0013, e em 2026-11-12, com
+"combinação de fluxos de eventos" no lugar de "combinação de eventos",
+porque as fontes do eixo combinam fluxos, `GLOSSARY.md`):
 
 - (P1) Pelas DCs, como difere a usabilidade da notação do código de
   interfaces gráficas entre modelos de programação que vão do
   imperativo ao declarativo na propagação, do estado aos derivados e à
   tela, e na orquestração, do evento ao estado?
 - (P1.1) Como muda essa diferença quando o código cresce, com
-  funcionalidades e requisitos de combinação de eventos acrescentados a
-  cada interface, iguais nas quatro tecnologias?
+  funcionalidades e requisitos de combinação de fluxos de eventos
+  acrescentados a cada interface, iguais nas quatro tecnologias?
 - (P1.2) E como ela muda quando o código estendido se refatora, sem
   mudar o comportamento, um modo de cada vez, até a orquestração por
   acumulação e a propagação por combinadores?

@@ -45,8 +45,8 @@ lotes por SSE em todas as rodadas, e o navegador refaz sozinho a
 conexão que cai.
 
 A segunda muda o comportamento: cada interface recebe, um por versão,
-funcionalidades e requisitos de combinação de eventos que a aplicação
-real que ela reproduz costuma pedir (`docs/metodo-da-avaliacao.md`,
+funcionalidades e requisitos de combinação de fluxos de eventos que a
+aplicação real que ela reproduz costuma pedir (`docs/metodo-da-avaliacao.md`,
 seção "Requisitos típicos de interface para a segunda rodada"), na
 ordem da lista abaixo, fixada antes da análise. As 12 mudanças se fazem
 primeiro no Web Component e no React, depois no Solid e por último no
@@ -85,8 +85,8 @@ que fica no repositório e não vai inteira ao PDF (decisão do autor em
 2026-11-09, que repesa a de 2026-11-07).
 
 A terceira muda só a forma: refatora o código da segunda rodada do
-Login e do Placar ao Vivo, as interfaces em que a combinação de
-eventos pesa, com o teste e as cenas da segunda como rede, um modo
+Login e do Placar ao Vivo, as interfaces em que a combinação de fluxos
+de eventos pesa, com o teste e as cenas da segunda como rede, um modo
 por passo, em seis passos por interface:
 
 - Web Component → Web Component com Effect: a orquestração, de atribuição
