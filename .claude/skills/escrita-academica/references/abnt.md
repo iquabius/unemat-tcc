@@ -18,30 +18,39 @@ edição, e como “corrigir” quando a regra for estável.
 
 ## Citações (NBR 10520)
 
-- **Sistema autor-data**: sobrenome, ano e, para citação direta, página:
-  (Salvaneschi *et al.*, 2014, p. 3). Na edição de 2023, a autoria dentro dos
-  parênteses passou a ser grafada em maiúsculas e minúsculas, como fora deles;
-  textos e estilos bibliográficos anteriores usam CAIXA ALTA entre parênteses.
-  O que importa é a consistência com a edição adotada pela instituição.
+- **Sistema autor-data**: sobrenome, ano e, para citação direta, página ou
+  localização, se houver: (Salvaneschi *et al.*, 2014, p. 3). Na edição de
+  2023, a autoria dentro dos parênteses passou a ser grafada em
+  maiúsculas e minúsculas, como fora deles (a sigla de entidade segue em
+  maiúsculas); textos e estilos bibliográficos anteriores usam CAIXA ALTA
+  entre parênteses. O que importa é a consistência com a edição
+  adotada pela instituição.
 - **Citação direta curta (até 3 linhas)**: entre aspas duplas, no corpo do
-  texto, **com página**. A página é a da publicação (paginação dos anais ou do
-  periódico), não a do PDF: “p. 2” em um artigo que ocupa as p. 925–932 dos
-  anais está errado. Compare com o campo `pages` do `.bib`; se não bater, peça
-  ao autor que confira — não calcule nem adivinhe a página.
-- **Citação direta longa (mais de 3 linhas)**: parágrafo próprio, recuo de 4 cm
-  da margem esquerda, fonte menor, espaçamento simples, sem aspas.
+  texto, **com página ou localização, se houver** (“local.” antes do
+  localizador da publicação eletrônica; no documento sem paginação, a
+  localização como consta nele). A página é a da publicação (paginação dos
+  anais ou do periódico), não a do PDF: “p. 2” em um artigo que ocupa as
+  p. 925–932 dos anais está errado. Compare com o campo `pages` do `.bib`; se
+  não bater, peça ao autor que confira — não calcule nem adivinhe a página.
+- **Citação direta longa (mais de 3 linhas)**: parágrafo próprio, com recuo
+  padronizado em relação à margem esquerda (recomenda-se 4 cm, que deixou de
+  ser obrigatório na edição de 2023), fonte menor, espaçamento simples, sem
+  aspas.
 - **Supressões** com `[...]`; **interpolações** entre colchetes; **destaques**
-  com “grifo nosso” ou “grifo do autor”.
-- **Tradução** feita pelo autor do trabalho: indicar “tradução nossa” junto à
-  referência da citação.
+  com “grifo nosso” ou “grifo próprio”, como último elemento da chamada; o
+  destaque que já está no original dispensa a indicação.
+- **Tradução** feita pelo autor do trabalho: “tradução nossa” ou “tradução
+  própria”, como último elemento da chamada da citação.
 - **Citação de citação**: “apud”; use só quando o original for realmente
   inacessível. Só sugira apud se souber, por leitura da fonte, que o dado vem
   de terceiros; do contrário, peça ao autor que confira.
 - **Citação indireta** (paráfrase): página opcional; deve ser paráfrase de
   verdade, não cópia com palavras trocadas.
-- **Vários trabalhos na mesma citação**: separados por ponto e vírgula, em ordem
-  consistente (alfabética ou cronológica, conforme a edição da norma e o manual
-  da instituição). Em biblatex, `sortcites=true` ordena automaticamente.
+- **Vários trabalhos na mesma citação**: nas citações indiretas, os documentos
+  de autores diferentes citados juntos dentro dos parênteses vão separados
+  por ponto e vírgula, e recomenda-se a ordem alfabética; os de uma mesma
+  autoria em anos diferentes levam as datas em ordem cronológica, separadas
+  por vírgula. Em biblatex, `sortcites=true` ordena automaticamente.
 - **Autoria**: até três autores, todos são indicados; com quatro ou mais, pode-se
   usar o primeiro seguido de *et al.* Em biblatex, isso corresponde a
   `maxcitenames=3` (um valor menor gera “et al.” com três autores).
