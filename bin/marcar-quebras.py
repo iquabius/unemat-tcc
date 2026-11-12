@@ -65,7 +65,11 @@ dizer que a mudança é uma quebra.
 Uma palavra invisível no fim de
 cada parágrafo dos .tex de entrada usaria só o comportamento documentado
 do latexdiff, mas pediria uma cópia das duas árvores de .tex antes de cada
-latexdiff, porque o --flatten lê os \\input do disco. O custo: o filtro
+latexdiff, porque o --flatten lê os \\input do disco; desde 2026-10-10, o
+bin/latexdiff-tcc.sh faz essa cópia, que vai ao passo "antes" do realce
+e, desde 2026-10-15, também ao dos comandos de fonte, e esse custo
+deixou de existir sem que a escolha do filtro fosse revista. O custo: o
+filtro
 depende da forma dos dois rastros, um detalhe interno do latexdiff que o
 bin/test_marcar_quebras.py fixa com trechos da saída do 1.4.0 e outros
 construídos sobre o rastro dela; uma versão
