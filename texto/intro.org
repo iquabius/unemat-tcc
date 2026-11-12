@@ -190,8 +190,11 @@ implementação imperativa, mais fácil de depurar [[cite:ramson2024][p. 2]].
   Para [[textcite:moody2009][p. 152]], as [[glspl:dc]] servem para descrever, e
   não como critérios para julgar uma [[gls:notacao]].
   O objeto são implementações pequenas de um [[gls:benchmark]] que o autor
-  reuniu, e ficam fora o que só aparece em programas de grande porte ou ao longo
-  da manutenção e o desempenho do programa em execução.
+  reuniu.
+  Nelas, as [[glspl:rodada]] leem a procura, a compreensão e a modificação do
+  código, atividades que também se fazem na manutenção, mas não o que só aparece
+  em programas de grande porte ou ao longo dela.
+  O desempenho do programa em execução também fica fora.
   A comparação é entre categorias, e não artefatos, por passos que isolam pouco.
 
   Além desta introdução, o texto tem três seções.
