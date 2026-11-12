@@ -19,7 +19,8 @@ Critérios:
 As perguntas pelo rótulo são um link ao enunciado, com um balão que
 mostra a pergunta inteira, por decisão do autor. O enunciado de cada
 pergunta é um `#+MACRO` do Org em `texto/perguntas.setup`, que o
-`intro.org` e o `comparacao.org` leem por `#+SETUPFILE`. A introdução
+`intro.org`, o `modelos.org` e o `comparacao.org` leem por
+`#+SETUPFILE`. A introdução
 imprime o enunciado pelo macro, depois de um alvo (`\alvopergunta`, um
 `\hypertarget` erguido 1,2 linha, para o link chegar ao começo da
 frase), e as menções seguintes saem por outro macro, que exporta
