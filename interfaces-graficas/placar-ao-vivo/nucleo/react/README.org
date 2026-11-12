@@ -4,7 +4,7 @@ Registro das mudanças desta pasta na primeira rodada, uma seção por
 mudança, na ordem dos commits, pela regra de
 =interfaces-graficas/AGENTS.md=, seção "Receita, fontes e registro de
 cada mudança": a seleção do jogo, o painel de detalhe e a barra
-"Anterior"/"Próximo" (tcc-n2nx), e, em 2026-11-11, o =andar()= que
+"Anterior"/"Próximo" (tcc-n2nx), e, em 2026-11-11, o =andar= que
 escolhe os botões pelo passo. O código anterior da pasta é de antes da
 regra e não tem registro. A seleção do jogo se fez antes no Web
 Component, num commit que mudou também o domínio e o =estilo.css=, e o
@@ -28,8 +28,8 @@ registro dela está em =../web-component/README.org=.
 
 *** Objetivo
 
-    O painel guarda o código do jogo selecionado, nenhum na abertura, e
-    a tabela e o painel de detalhe leem e alteram essa seleção: o clique
+    O painel guarda o código do jogo selecionado, nenhum na abertura; a
+    tabela e o painel de detalhe leem essa seleção, e a alteram o clique
     numa linha, o Enter ou o Espaço com o foco nela, e o "Anterior" e o
     "Próximo" de uma barra logo depois da tabela. A seleção fica presa
     ao código, e não à posição da linha, e sai com o painel.
@@ -69,7 +69,7 @@ registro dela está em =../web-component/README.org=.
     3. As linhas da tabela: =tabindex="0"=, =aria-current="true"= só na
        do jogo selecionado, e o clique e o =keydown= do Enter e do
        Espaço guardam o código dela; o Espaço e o Enter chamam o
-       =preventDefault()=, para a página não rolar.
+       =preventDefault()=, que impede o Espaço de rolar a página.
     4. A barra logo depois da tabela, com "↑ Anterior" e "↓ Próximo", a
        seta num =<span aria-hidden="true">=: cada botão guarda o código
        do vizinho e fica desabilitado sem ele; o botão com o foco que
@@ -87,7 +87,7 @@ registro dela está em =../web-component/README.org=.
 ** Desvio da receita
 
    Nenhum. Os passos 1 e 6 já estavam feitos pelo Web Component, e o
-   React só usa o =vizinho()=, a =MENSAGENS.semJogo= e as classes novas
+   React só usa o =vizinho=, a =MENSAGENS.semJogo= e as classes novas
    do =estilo.css=.
 
 ** O que se fez
@@ -102,15 +102,16 @@ registro dela está em =../web-component/README.org=.
    4. O JSX: o =tabIndex=, o =aria-current= e os dois tratadores em cada
       =<tr>= do =map=; a barra com o =disabled= de cada botão; o painel
       de detalhe com o =dl= pelo =&&=.
-   5. Os tratadores: =teclarNaLinha()= e =andar()=, com a mesma lógica
+   5. Os tratadores: =teclarNaLinha= e =andar=, com a mesma lógica
       do Web Component e do Lit.
    6. Conformidade: 38 de 38, na primeira execução depois do código.
 
 ** Decisões e APIs
 
-   - A seleção é o código do jogo, e o jogo e o placar selecionados saem
-     no corpo do componente, por =JOGOS.find=, como a página do
-     react.dev faz com o =selectedId= (=contrato.md=, Derivado).
+   - A seleção é o código do jogo, e o jogo selecionado sai no corpo do
+     componente, por =JOGOS.find=, como a página do react.dev faz com o
+     =selectedId=, e o placar dele, do lote atual pelo código
+     (=contrato.md=, Derivado).
    - O =aria-current= recebe ="true"= na linha selecionada e =undefined=
      nas outras, como o =className= do destaque já fazia; o tipo do
      atributo aceita o =undefined= (=@types/react= 19.3.0,
@@ -121,8 +122,8 @@ registro dela está em =../web-component/README.org=.
      =index.d.ts:1756=) e por isso leva o =?.=, e não num efeito: há um
      evento em que fazê-lo, e o botão que recebe o foco já está
      habilitado antes e depois da seleção. O tratador lê o
-     =document.activeElement= antes do =setSelecionado()=, que só muda a
-     tela depois.
+     =document.activeElement= antes do =setSelecionado(codigo)=, que só
+     muda a tela depois.
    - O =dl= do detalhe sai da página pelo =&&=, a forma de "Conditional
      rendering" para mostrar algo ou nada; a condição é um objeto ou
      =undefined=, e não um número, o que a armadilha da página evita.
@@ -133,8 +134,8 @@ registro dela está em =../web-component/README.org=.
    Lidas em 2026-11-10, no nível 1 da ordem (react.dev, que documenta o
    React 19, a versão maior do =react= 19.3.0 fixado). O texto de
    react.dev está sob CC BY 4.0 (=LICENSE-DOCS.md= do repositório
-   =reactjs/react.dev=), que o =README.md= dele estende a todo o
-   conteúdo do site, os exemplos de código incluídos; o repositório não
+   =reactjs/react.dev=), que o =README.md= dele estende ao conteúdo
+   enviado ao site, sem falar dos exemplos de código; o repositório não
    tem outra licença (a API do GitHub dá só esse arquivo, conferido em
    2026-11-10). Nenhum trecho foi copiado; só os links.
 
@@ -211,18 +212,18 @@ registro dela está em =../web-component/README.org=.
 
    O commit do Lit, "Seleciona o jogo no Placar ao Vivo do Lit".
 
-* Mudança: o andar() escolhe os botões pelo passo
+* Mudança: o andar escolhe os botões pelo passo
 
-  Em 2026-11-11, depois da revisão do ramo da seleção do jogo, o
-  =andar(passo, botao, outro)= passou a =andar(passo)=: a chamada com os
-  botões na ordem trocada compilava, porque os dois são
-  =HTMLButtonElement | null=, e o =andar()= procuraria o foco no botão
-  que não foi clicado: quando o clicado fica desabilitado, o foco não
-  passa ao outro.
+  Em 2026-11-11, depois da revisão do ramo da seleção do jogo, o =andar=
+  deixou de receber os dois botões depois do passo e passou a
+  =andar(passo: -1 | 1)=: a chamada com os botões na ordem trocada
+  compilava, porque os dois são =HTMLButtonElement | null=, e o =andar=
+  procuraria o foco no botão que não foi clicado: quando o clicado fica
+  desabilitado, o foco não passa ao outro.
 
 ** Receita, escrita antes da primeira tecnologia
 
-   Igual nas quatro pastas e escrita antes da primeira: o =andar()=
+   Igual nas quatro pastas e escrita antes da primeira: o =andar=
    escolhe os dois botões pelo passo, e cada chamada passa só o passo;
    os cenários "5 o próximo que fica desabilitado passa o foco ao
    anterior" e "5 o anterior que fica desabilitado passa o foco ao
@@ -234,7 +235,7 @@ registro dela está em =../web-component/README.org=.
 
    Aqui, o tratador lê o =.current= dos dois =useRef=, e as chamadas são
    os dois =onClick=. Nenhuma fonte da forma idiomática se buscou na
-   mudança, que só leva a escolha dos botões para dentro do =andar()=,
+   mudança, que só leva a escolha dos botões para dentro do =andar=,
    sem API nova da tecnologia; a busca saiu depois, em 2026-11-11 (seção
    Fontes, abaixo). Conformidade: 38 de 38, e as capturas ficaram iguais
    às versionadas.
@@ -249,15 +250,16 @@ registro dela está em =../web-component/README.org=.
      lida em 2026-11-11: três botões chamam o mesmo tratador, cada um
      com o seu argumento num =onClick= com /arrow function/, e o
      tratador acha pelo argumento, dentro dele, o nó em que age. Valida
-     o =andar(passo)=, que escolhe pelo passo os dois botões dentro do
-     tratador, e as chamadas =() => andar(-1)= e =() => andar(1)=. O
-     exemplo anterior da mesma página,
+     o =andar(passo: -1 | 1)=, que escolhe pelo passo os dois botões
+     dentro do tratador, e as chamadas =() => andar(-1)= e
+     =() => andar(1)=. O exemplo anterior da mesma página,
      =#example-scrolling-to-an-element=, escreve um tratador por botão,
      cada um com o seu ref.
 
 ** O que o teste pegou
 
-   Depois do =andar(passo)=, os botões trocados, com o =passo < 0= da
-   escolha trocado por =passo > 0=: só os dois cenários do foco, "5 o
-   próximo que fica desabilitado passa o foco ao anterior" e "5 o
-   anterior que fica desabilitado passa o foco ao próximo".
+   Depois do =andar(passo: -1 | 1)=, os botões trocados, com o
+   =passo < 0= da escolha trocado por =passo > 0=: só os dois cenários
+   do foco, "5 o próximo que fica desabilitado passa o foco ao
+   anterior" e "5 o anterior que fica desabilitado passa o foco ao
+   próximo".

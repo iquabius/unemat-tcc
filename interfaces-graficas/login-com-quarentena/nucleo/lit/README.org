@@ -52,7 +52,7 @@ contrato de responsabilidades, o =contrato.md= ao lado dela.
    passo 6 saiu no commit do Web Component, a primeira tecnologia, e
    não se repete aqui.
 
-   1. =src/main.ts=, no =render()=: o =div.senha= com o rótulo e o botão,
+   1. =src/main.ts=, no =render()=: o =<div class="senha">= com o rótulo e o botão,
       no mesmo HTML e com as mesmas classes do esqueleto do Web
       Component.
    2. =src/main.ts=, o =@state() private senhaVisivel = false=, ao lado
@@ -61,7 +61,7 @@ contrato de responsabilidades, o =contrato.md= ao lado dela.
    3. =src/main.ts=, o =@click= do botão, que inverte o =senhaVisivel=.
    4. =src/main.ts=, as expressões de atributo =type=${...}= no campo e
       =aria-checked=${this.senhaVisivel}= no botão.
-   5. =src/main.ts=, =this.senhaVisivel = false= no começo do =tentar()=,
+   5. =src/main.ts=, =this.senhaVisivel = false= no começo do =tentar=,
       o tratador do Entrar.
 
    Rota não tomada: o =.type=${...}=, a expressão de propriedade, no
@@ -106,7 +106,7 @@ contrato de responsabilidades, o =contrato.md= ao lado dela.
      outros 24 passaram.
    - Depois do código, 28 de 28.
    - Defeito de propósito: sem o =this.senhaVisivel = false= no
-     =tentar()=, só o "15 Entrar oculta a senha" falhou ("1 failed | 27
+     =tentar=, só o "15 Entrar oculta a senha" falhou ("1 failed | 27
      passed").
    - Capturas: as quatro do Lit mudaram, iguais às do Web Component.
 
@@ -151,11 +151,11 @@ contrato de responsabilidades, o =contrato.md= ao lado dela.
       =this.canal?.close()= no =disconnectedCallback=. Como o Web
       Component, e não no construtor: a classe não tinha
       =connectedCallback= até aqui.
-   2. =src/main.ts=, o ouvinte do canal e o método =encerrarPorOutraAba()=,
+   2. =src/main.ts=, o ouvinte do canal e o método =encerrarPorOutraAba=,
       que volta sem fazer nada se a situação não é "conectado" e senão
       para o relógio e passa a situação a =encerradaNoutraAba=; o
       =render()= tira o tempo e o "Sair" pela condição que já existia.
-   3. =src/main.ts=, o método =sair()=, que encerra e manda o aviso, no
+   3. =src/main.ts=, o método =sair=, que encerra e manda o aviso, no
       =@click= do "Sair", no lugar do =encerrarSessao=, que continua
       sendo o da expiração. O Prettier juntou o =<button>= do "Sair"
       numa linha só, porque ele passou a caber em 80 colunas.

@@ -50,18 +50,19 @@ contrato de responsabilidades, o =contrato.md= ao lado dela.
    A receita se seguiu sem desvio, e nesta ordem. Cada edição faz a
    mudança; nenhuma restaurou uma consistência que outra quebrou.
 
-   1. =src/main.ts=, o esqueleto em HTML: o =div.senha= com o rótulo e o
+   1. =src/main.ts=, o esqueleto em HTML: o =<div class="senha">= com o rótulo e o
       botão, com =aria-checked="false"= escrito no texto, porque é o
       estado da abertura.
    2. =src/main.ts=, o campo privado =exibir= e o =querySelector(".exibir")=
       no =connectedCallback=, ao lado dos outros nós.
-   3. =src/main.ts=, o método =mostrarSenha(visivel)=, que escreve o
-      =type= do campo e o =aria-checked= do botão; o estado não tem
-      campo próprio, como manda o contrato: fica nos nós já montados.
+   3. =src/main.ts=, o método =mostrarSenha(visivel: boolean)=, que
+      escreve o =type= do campo e o =aria-checked= do botão; o estado
+      não tem campo próprio, como manda o contrato: fica nos nós já
+      montados.
    4. =src/main.ts=, o =addEventListener("click", ...)= do Exibir, que
       chama =mostrarSenha= com o contrário do =type= de agora.
    5. =src/main.ts=, a chamada =mostrarSenha(false)= no começo do
-      =tentar()=, o tratador do Entrar.
+      =tentar=, o tratador do Entrar.
    6. =../../estilo.css=, a regra =.senha=.
 
    Rota recusada: guardar a senha visível num campo booleano da classe,
@@ -121,7 +122,7 @@ contrato de responsabilidades, o =contrato.md= ao lado dela.
      (o seletor =.exibir= não existia), e os outros 24 passaram.
    - Depois do código, 28 de 28.
    - Defeito de propósito: sem a chamada =mostrarSenha(false)= no
-     =tentar()=, só o "15 Entrar oculta a senha" falhou ("1 failed | 27
+     =tentar=, só o "15 Entrar oculta a senha" falhou ("1 failed | 27
      passed").
    - Capturas: as quatro do Web Component mudaram, com o Exibir ao lado
      do campo da senha; a conferência avisa que elas diferem das outras
@@ -171,12 +172,12 @@ contrato de responsabilidades, o =contrato.md= ao lado dela.
       =this.canal?.close()= no =disconnectedCallback=, ao lado do
       =abort()= e do relógio.
    2. =src/main.ts=, o =addEventListener("message", ...)= do canal, que
-      chama o método novo =encerrarPorOutraAba()=; ele volta sem fazer
+      chama o método novo =encerrarPorOutraAba=; ele volta sem fazer
       nada se o "Sair" está escondido, a forma do Web Component de saber
       que não há sessão, e senão para a sessão e escreve a mensagem.
    3. =src/main.ts=, o tratador do "Sair" passa de
       =() => this.encerrarSessao()= a uma função que encerra e manda o
-      aviso; o =encerrarSessao()= continua sendo o da expiração, sem
+      aviso; o =encerrarSessao= continua sendo o da expiração, sem
       aviso.
 
    Rota recusada: guardar se há sessão num campo booleano para o
@@ -228,7 +229,7 @@ contrato de responsabilidades, o =contrato.md= ao lado dela.
    - Defeitos de propósito, juntos numa execução: sem o
      =this.canal?.close()= no =disconnectedCallback=, falharam o "13
      sair na sessão fecha o relógio e o canal" e o "14 sair na tentativa
-     cancela a requisição"; sem a volta do =encerrarPorOutraAba()= com o
+     cancela a requisição"; sem a volta do =encerrarPorOutraAba= com o
      "Sair" escondido, falhou o "17 Sair noutra aba não muda a tentativa
      desta" ("3 failed | 29 passed"). O "17 a tentativa conecta depois do
      aviso" passou com o segundo defeito, porque a resposta da tentativa

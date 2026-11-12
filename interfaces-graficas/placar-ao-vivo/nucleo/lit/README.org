@@ -4,7 +4,7 @@ Registro das mudanças desta pasta na primeira rodada, uma seção por
 mudança, na ordem dos commits, pela regra de
 =interfaces-graficas/AGENTS.md=, seção "Receita, fontes e registro de
 cada mudança": a seleção do jogo, o painel de detalhe e a barra
-"Anterior"/"Próximo" (tcc-n2nx), e, em 2026-11-11, o =andar()= que
+"Anterior"/"Próximo" (tcc-n2nx), e, em 2026-11-11, o =andar= que
 escolhe os botões pelo passo. O código anterior da pasta é de antes da
 regra e não tem registro. A seleção do jogo se fez antes no Web
 Component, num commit que mudou também o domínio e o =estilo.css=, e o
@@ -27,8 +27,8 @@ registro dela está em =../web-component/README.org=.
 
 *** Objetivo
 
-    O painel guarda o código do jogo selecionado, nenhum na abertura, e
-    a tabela e o painel de detalhe leem e alteram essa seleção: o clique
+    O painel guarda o código do jogo selecionado, nenhum na abertura; a
+    tabela e o painel de detalhe leem essa seleção, e a alteram o clique
     numa linha, o Enter ou o Espaço com o foco nela, e o "Anterior" e o
     "Próximo" de uma barra logo depois da tabela. A seleção fica presa
     ao código, e não à posição da linha, e sai com o painel.
@@ -68,7 +68,7 @@ registro dela está em =../web-component/README.org=.
     3. As linhas da tabela: =tabindex="0"=, =aria-current="true"= só na
        do jogo selecionado, e o clique e o =keydown= do Enter e do
        Espaço guardam o código dela; o Espaço e o Enter chamam o
-       =preventDefault()=, para a página não rolar.
+       =preventDefault()=, que impede o Espaço de rolar a página.
     4. A barra logo depois da tabela, com "↑ Anterior" e "↓ Próximo", a
        seta num =<span aria-hidden="true">=: cada botão guarda o código
        do vizinho e fica desabilitado sem ele; o botão com o foco que
@@ -86,32 +86,36 @@ registro dela está em =../web-component/README.org=.
 ** Desvio da receita
 
    Nenhum. Os passos 1 e 6 já estavam feitos pelo Web Component, e o
-   Lit só usa o =vizinho()=, a =MENSAGENS.semJogo= e as classes novas do
+   Lit só usa o =vizinho=, a =MENSAGENS.semJogo= e as classes novas do
    =estilo.css=.
 
 ** O que se fez
 
    1. Leitura do Web Component já com a seleção, de que o Lit é a mesma
-      classe menos a ligação do estado com a tela e a cópia do dado
+      classe menos a ligação do estado com a tela, a cópia do dado e,
+      no Placar ao Vivo, a estrutura do estado, que é a do React
       (=interfaces-graficas/AGENTS.md=, item do Lit).
    2. A conformidade antes da mudança: os mesmos 19 cenários dos três
       requisitos novos falhavam, como no Web Component.
-   3. O estado: =@state() selecionado=, ao lado dos outros quatro
-      =@state()=, como pede o =contrato.md= (Estado).
+   3. O estado: =@state() private selecionado?: string;=, ao lado dos
+      outros quatro =@state()=, como pede o =contrato.md= (Estado).
    4. O =render()=: o =tabindex="0"=, o =aria-current= e os dois
       ouvintes em cada =<tr>= do =map=; a barra com o =?disabled= de
       cada botão; o painel de detalhe com o =dl= pela condição no
       /template/.
-   5. Os tratadores: =teclarNaLinha()=, para o Enter e o Espaço, e
-      =andar()=, a mesma do Web Component, que lê o foco antes de
-      selecionar e chama o =focus()= do outro botão.
+   5. Os tratadores: =teclarNaLinha=, para o Enter e o Espaço, e
+      =andar=, com a lógica do Web Component, que lê o foco antes de
+      selecionar e chama o =focus()= do outro botão; no lugar do
+      =this.selecionar(codigo)=, a atribuição
+      =this.selecionado = codigo=.
    6. Conformidade: 38 de 38, na primeira execução depois do código.
 
 ** Decisões e APIs
 
-   - A seleção é o =@state() selecionado=, o código do jogo; o jogo
-     selecionado e o placar dele saem no =render()=, por =JOGOS.find=,
-     sem cópia (=contrato.md=, Derivado).
+   - A seleção é o =@state() private selecionado?: string;=, o código
+     do jogo; o jogo selecionado sai no =render()=, por =JOGOS.find=, e
+     o placar dele, do lote atual pelo código, sem cópia (=contrato.md=,
+     Derivado).
    - O =aria-current= recebe ="true"= ou o =nothing=, que tira o
      atributo; o =undefined= daria o atributo vazio
      (=lit-html/development/lit-html.d.ts:331-337=, Lit 3.3.3).
@@ -141,20 +145,26 @@ registro dela está em =../web-component/README.org=.
      atributo. Valida o =disabled= dos botões e o =aria-current=.
    - lit.dev, "Events",
      [[https://lit.dev/docs/components/events/#adding-event-listeners-in-the-element-template]]:
-     o =@click= e o =@keydown= no /template/, com o =this= ligado ao
+     os ouvintes com =@= no /template/, como o =@click= (o =@keydown=
+     das linhas segue a mesma forma, que a página não mostra), e, em
+     =#understanding-this-in-event-listeners=, o =this= ligado ao
      componente. Valida os ouvintes das linhas e dos botões.
    - lit.dev, "Conditionals",
      [[https://lit.dev/docs/templates/conditionals/#conditionally-rendering-nothing]]:
-     o ternário com o =nothing=. Valida o =dl= do detalhe.
+     o =nothing=, que não põe nada na página (o exemplo o usa depois do
+     =??=, e o =dl= do detalhe, num ternário). Valida o =dl= do
+     detalhe.
    - lit.dev, "Lists",
      [[https://lit.dev/docs/templates/lists/#when-to-use-map-or-repeat]]:
-     o =map= quando não se reordena nem há estado fora do /template/.
-     Valida o =map= das linhas.
+     o =repeat= quando mover os nós custa menos que atualizá-los ou
+     quando eles guardam estado que nenhuma expressão do /template/
+     controla, e o =map= nos outros casos. Valida o =map= das linhas.
    - lit.dev, "Shadow DOM", [[https://lit.dev/docs/components/shadow-dom/#query]]:
-     o =@query= que devolve um nó do =renderRoot=. Valida os dois botões
-     do tratador. A página não diz como ele se comporta com o
-     =createRenderRoot()= que devolve o próprio elemento; o código da
-     biblioteca (acima) mostra que busca nele.
+     o =@query= que devolve um nó do =renderRoot=, e, em
+     =#implementing-createrenderroot=, o =createRenderRoot()= que
+     devolve o próprio elemento. Valida os dois botões do tratador. A
+     página não mostra os dois juntos; o código da biblioteca (acima)
+     mostra que o =@query= busca no elemento.
    - lit.dev, "Reactive properties",
      [[https://lit.dev/docs/components/properties/#internal-reactive-state]]:
      o =@state()= para o estado interno. Valida o =selecionado=.
@@ -203,7 +213,7 @@ registro dela está em =../web-component/README.org=.
    =render()=, e a tela sai certa. Sem a =chegada= junto, seis cenários
    dos lotes e do "Atualizado há" falham, mas pela =chegada=, e não pela
    cópia. O autor decidiu em 2026-11-11 deixá-lo como limite do teste,
-   sem cenário: o servidor manda um lote por segundo, a =chegada= muda a
+   sem cenário: o servidor envia um lote por segundo, a =chegada= muda a
    cada lote e agenda o =render()=, e o teste confere a página, e não o
    estado do componente, e a página sai certa. Quem garante a cópia é a
    revisão, pelo item do Lit em =interfaces-graficas/AGENTS.md=, que
@@ -224,18 +234,18 @@ registro dela está em =../web-component/README.org=.
    O commit do Web Component, "Seleciona o jogo no Placar ao Vivo do Web
    Component".
 
-* Mudança: o andar() escolhe os botões pelo passo
+* Mudança: o andar escolhe os botões pelo passo
 
-  Em 2026-11-11, depois da revisão do ramo da seleção do jogo, o
-  =andar(passo, botao, outro)= passou a =andar(passo)=: a chamada com os
-  botões na ordem trocada compilava, porque os dois são
-  =HTMLButtonElement=, e o =andar()= procuraria o foco no botão que não
-  foi clicado: quando o clicado fica desabilitado, o foco não passa ao
-  outro.
+  Em 2026-11-11, depois da revisão do ramo da seleção do jogo, o =andar=
+  deixou de receber os dois botões depois do passo e passou a
+  =andar(passo: -1 | 1)=: a chamada com os botões na ordem trocada
+  compilava, porque os dois são =HTMLButtonElement=, e o =andar=
+  procuraria o foco no botão que não foi clicado: quando o clicado fica
+  desabilitado, o foco não passa ao outro.
 
 ** Receita, escrita antes da primeira tecnologia
 
-   Igual nas quatro pastas e escrita antes da primeira: o =andar()=
+   Igual nas quatro pastas e escrita antes da primeira: o =andar=
    escolhe os dois botões pelo passo, e cada chamada passa só o passo;
    os cenários "5 o próximo que fica desabilitado passa o foco ao
    anterior" e "5 o anterior que fica desabilitado passa o foco ao
@@ -248,7 +258,7 @@ registro dela está em =../web-component/README.org=.
    Aqui, os dois botões são os do =@query=, e as chamadas, os dois
    =@click= do /template/. Nenhuma fonte da forma idiomática se buscou
    na mudança, que só leva a escolha dos botões para dentro do
-   =andar()=, sem API nova da tecnologia; a busca saiu depois, em
+   =andar=, sem API nova da tecnologia; a busca saiu depois, em
    2026-11-11 (seção Fontes, abaixo). Conformidade: 38 de 38, e as
    capturas ficaram iguais às versionadas.
 
@@ -267,17 +277,18 @@ registro dela está em =../web-component/README.org=.
      [[https://github.com/lit/lit.dev/blob/697feba856f5fc9284a7f5e2df52a6a690260aab/packages/lit-dev-content/samples/tutorials/intro-to-lit/06/after/todo-list.ts]]:
      cada =<li>= da lista chama o mesmo método com o seu item, por uma
      /arrow function/ no =@click=, e o método muda o item que recebe.
-     Valida as duas chamadas do =andar()=, cada uma com o seu passo. O
+     Valida as duas chamadas do =andar=, cada uma com o seu passo. O
      método age sobre o dado, e não escolhe por ele um elemento; o
      exemplo do Lit no TodoMVC, de nível 2 (=tastejs/todomvc=,
      =examples/lit/= no commit =1f2bd7f0=, lido na mesma data), em que
      cada item é um componente com os próprios tratadores, também não. A
-     escolha dos dois botões pelo passo, dentro do =andar()=, ficou sem
+     escolha dos dois botões pelo passo, dentro do =andar=, ficou sem
      fonte.
 
 ** O que o teste pegou
 
-   Depois do =andar(passo)=, os botões trocados, com o =passo < 0= da
-   escolha trocado por =passo > 0=: só os dois cenários do foco, "5 o
-   próximo que fica desabilitado passa o foco ao anterior" e "5 o
-   anterior que fica desabilitado passa o foco ao próximo".
+   Depois do =andar(passo: -1 | 1)=, os botões trocados, com o
+   =passo < 0= da escolha trocado por =passo > 0=: só os dois cenários
+   do foco, "5 o próximo que fica desabilitado passa o foco ao
+   anterior" e "5 o anterior que fica desabilitado passa o foco ao
+   próximo".

@@ -53,7 +53,7 @@ contrato de responsabilidades, o =contrato.md= ao lado dela.
    passo 6 saiu no commit do Web Component, a primeira tecnologia, e
    não se repete aqui.
 
-   1. =src/main.tsx=, no JSX: o =div.senha= com o rótulo e o botão, com
+   1. =src/main.tsx=, no JSX: o =<div class="senha">= com o rótulo e o botão, com
       as mesmas classes do Web Component.
    2. =src/main.tsx=, o =createSignal(false)= da senha visível, ao lado
       do nome e da senha, como o contrato põe os estados do Solid.
@@ -61,8 +61,8 @@ contrato de responsabilidades, o =contrato.md= ao lado dela.
       =setSenhaVisivel(!senhaVisivel())=.
    4. =src/main.tsx=, o =type={senhaVisivel() ? "text" : "password"}= do
       campo e o =aria-checked={senhaVisivel()}= do botão, com a leitura
-      do sinal por chamada.
-   5. =src/main.tsx=, =setSenhaVisivel(false)= no começo do =tentar()=,
+      do /signal/ por chamada.
+   5. =src/main.tsx=, =setSenhaVisivel(false)= no começo do =tentar=,
       o tratador do Entrar.
 
    Fora da receita, no mesmo commit, por ser o último da mudança: a cena
@@ -73,12 +73,12 @@ contrato de responsabilidades, o =contrato.md= ao lado dela.
 
 ** Decisões e APIs
 
-   - O =aria-checked= recebe o booleano do sinal, e o Solid o escreve
+   - O =aria-checked= recebe o booleano do /signal/, e o Solid o escreve
      como "true" ou "false"; os cenários "15" conferem o texto do
      atributo.
-   - O tratador lê o sinal na hora do clique, =!senhaVisivel()=, como o
+   - O tratador lê o /signal/ na hora do clique, =!senhaVisivel()=, como o
      React lê o estado; o setter com função
-     (=setSenhaVisivel((v) => !v)=), que a página de sinais mostra para
+     (=setSenhaVisivel((v) => !v)=), que a página /Signals/ mostra para
      somar, não se usou, para o passo do React ao Solid mudar só a
      leitura por chamada.
    - A declaração, no =solid-js= 1.9.15: o =createSignal= em
@@ -112,7 +112,7 @@ contrato de responsabilidades, o =contrato.md= ao lado dela.
    - Antes do código, os quatro cenários "15" falharam no Solid, e os
      outros 24 passaram.
    - Depois do código, 28 de 28.
-   - Defeito de propósito: sem o =setSenhaVisivel(false)= no =tentar()=,
+   - Defeito de propósito: sem o =setSenhaVisivel(false)= no =tentar=,
      só o "15 Entrar oculta a senha" falhou ("1 failed | 27 passed").
    - Capturas: as quatro do Solid mudaram, iguais às das outras três, e
      a cena nova deu uma captura em cada tecnologia, sem aviso de
@@ -168,7 +168,7 @@ contrato de responsabilidades, o =contrato.md= ao lado dela.
 
    Rotas não tomadas: o =useRef= e o efeito sem dependências do React. O
    corpo do componente do Solid roda uma vez, e o canal fica numa
-   constante; e o ouvinte lê o sinal na hora, sem a função de atualização
+   constante; e o ouvinte lê o /signal/ na hora, sem a função de atualização
    de que o React precisa. O =onMount= também não: a documentação diz que
    ele roda depois da primeira renderização, e o canal não depende da
    tela montada.

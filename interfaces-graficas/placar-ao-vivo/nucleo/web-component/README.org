@@ -4,7 +4,7 @@ Registro das mudanças desta pasta na primeira rodada, uma seção por
 mudança, na ordem dos commits, pela regra de
 =interfaces-graficas/AGENTS.md=, seção "Receita, fontes e registro de
 cada mudança": a seleção do jogo, o painel de detalhe e a barra
-"Anterior"/"Próximo" (tcc-n2nx), e, em 2026-11-11, o =andar()= que
+"Anterior"/"Próximo" (tcc-n2nx), e, em 2026-11-11, o =andar= que
 escolhe os botões pelo passo. O código anterior da pasta é de antes da
 regra e não tem registro.
 
@@ -25,8 +25,8 @@ regra e não tem registro.
 
 *** Objetivo
 
-    O painel guarda o código do jogo selecionado, nenhum na abertura, e
-    a tabela e o painel de detalhe leem e alteram essa seleção: o clique
+    O painel guarda o código do jogo selecionado, nenhum na abertura; a
+    tabela e o painel de detalhe leem essa seleção, e a alteram o clique
     numa linha, o Enter ou o Espaço com o foco nela, e o "Anterior" e o
     "Próximo" de uma barra logo depois da tabela. A seleção fica presa
     ao código, e não à posição da linha, e sai com o painel.
@@ -66,7 +66,7 @@ regra e não tem registro.
     3. As linhas da tabela: =tabindex="0"=, =aria-current="true"= só na
        do jogo selecionado, e o clique e o =keydown= do Enter e do
        Espaço guardam o código dela; o Espaço e o Enter chamam o
-       =preventDefault()=, para a página não rolar.
+       =preventDefault()=, que impede o Espaço de rolar a página.
     4. A barra logo depois da tabela, com "↑ Anterior" e "↓ Próximo", a
        seta num =<span aria-hidden="true">=: cada botão guarda o código
        do vizinho e fica desabilitado sem ele; o botão com o foco que
@@ -106,7 +106,7 @@ regra e não tem registro.
       todas dos três requisitos novos.
    3. A pergunta do contrato ao autor (seção acima) e as fontes de nível
       1 das quatro tecnologias, lidas antes do código.
-   4. O domínio: =MENSAGENS.semJogo= e =vizinho(codigo, passo)=.
+   4. O domínio: =MENSAGENS.semJogo= e =vizinho=.
    5. O =estilo.css=: o contorno da linha com =aria-current="true"=, a
       =.navegacao= com =margin-top: -0.5rem=, que tira o espaço da grade
       do painel e cola a barra na tabela, o =.detalhe= e o =[hidden] {
@@ -114,11 +114,11 @@ regra e não tem registro.
       do detalhe venceria o =hidden=.
    6. O Web Component: a barra e o painel de detalhe no esqueleto de
       =innerHTML=; o =tabIndex= e os dois ouvintes em cada linha criada
-      por =createElement=; =selecionar()=, que muda o =aria-current= das
-      linhas, o =disabled= dos botões e o painel; =andar()=, o tratador
-      dos dois botões; =mostrarDetalhe()=, chamada a cada lote e a cada
+      por =createElement=; =selecionar=, que muda o =aria-current= das
+      linhas, o =disabled= dos botões e o painel; =andar=, o tratador
+      dos dois botões; =mostrarDetalhe=, chamada a cada lote e a cada
       seleção.
-   7. Rota abandonada: o =mostrarDetalhe()= buscava cada =dd= por uma
+   7. Rota abandonada: o =mostrarDetalhe= buscava cada =dd= por uma
       classe a cada chamada (=querySelector=); passou a guardar os
       quatro nós na montagem, como o Web Component já guarda as células
       da tabela, e os =dd= ficaram sem classe.
@@ -134,10 +134,12 @@ regra e não tem registro.
      daria o valor vazio.
    - O =tabIndex = 0= e o =keydown= com =key= ="Enter"= e =" "= na
      linha; o =preventDefault()= vale para as duas teclas.
-   - O foco passa no tratador do botão, e não depois da tela mudar: o
-     tratador lê o =document.activeElement= antes de selecionar e, se o
-     botão tinha o foco e o jogo novo não tem vizinho naquela direção,
-     chama o =focus()= do outro, que já está habilitado. O =click()= do
+   - O foco passa no tratador do botão, logo depois da tela mudar: o
+     tratador lê o =document.activeElement= antes do
+     =this.selecionar(codigo)=, que muda na hora o =aria-current= das
+     linhas, o =disabled= dos botões e o painel, e, se o botão tinha o
+     foco e o jogo novo não tem vizinho naquela direção, chama depois o
+     =focus()= do outro, que já está habilitado. O =click()= do
      teste não move o foco, e o cenário o põe no botão antes.
    - O =hidden= no =dl= do painel, e não a remoção do nó, pela regra do
      Web Component em =interfaces-graficas/AGENTS.md= (a tela muda por
@@ -164,7 +166,8 @@ regra e não tem registro.
      [[https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/tabindex]]:
      o ="0"= entra na navegação sequencial; a mesma página desaconselha
      o =tabindex= em conteúdo não interativo (seção "Accessibility
-     concerns"), o que fica para o autor confirmar (abaixo).
+     concerns"), o que a especificação recusa (abaixo, "Onde a fonte
+     diverge da especificação").
    - MDN, =aria-hidden=,
      [[https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-hidden#example]]:
      o ícone decorativo fora do nome acessível. Valida a seta em
@@ -172,8 +175,8 @@ regra e não tem registro.
    - MDN, =aria-current=,
      [[https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-current#description]]:
      o valor ="true"=. A mesma seção pede o =aria-selected=, e não o
-     =aria-current=, na linha (=row=) selecionada; fica para o autor
-     confirmar (abaixo).
+     =aria-current=, na linha (=row=) selecionada, o que a especificação
+     recusa (abaixo, "Onde a fonte diverge da especificação").
    - MDN, =HTMLElement.focus()=,
      [[https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/focus]]:
      o =focus()= que passa o foco ao outro botão.
@@ -183,9 +186,12 @@ regra e não tem registro.
      onde o foco vai quando o botão focado é desabilitado: a passagem ao
      outro botão vem da especificação, e não de uma fonte.
 
-   Sem fonte: a barra =.navegacao= colada com a margem negativa e a
-   ordem dos elementos do painel, que vêm da especificação e do
-   =contrato.md= (seção Componentes), e não de uma forma da plataforma.
+   Sem fonte da plataforma: a barra =.navegacao= logo depois da tabela,
+   que vem da especificação e do =contrato.md= (seção Tela), e a ordem
+   dos elementos do painel, da especificação, que põe o painel de
+   detalhe abaixo da tabela, e do passo 5 da receita; a margem negativa
+   que cola a barra na tabela é do =estilo.css=, como a barra colada do
+   Carbon, que as notas de 2026-11-10 da tcc-n2nx citam.
 
 ** O que o teste pegou
 
@@ -198,7 +204,7 @@ regra e não tem registro.
      jogo, sem rolar a página";
    - a seleção guardada fora do componente, em =globalThis=, e reposta
      na montagem: "9 voltar depois de sair esquece a seleção";
-   - o lote que não chama o =mostrarDetalhe()=: "5 o painel de detalhe
+   - o lote que não chama o =mostrarDetalhe=: "5 o painel de detalhe
      acompanha o lote" e "7 o painel de detalhe mostra os gols da
      pausa";
    - os gols novos do detalhe calculados do lote atual contra ele mesmo:
@@ -219,9 +225,9 @@ regra e não tem registro.
 
 ** Onde a fonte diverge da especificação
 
-   Vale a especificação, que o autor decidiu já com a alternativa à
-   vista (notas de 2026-11-10 da tcc-n2nx), e a forma da fonte fica
-   recusada:
+   Vale a especificação, que o autor decidiu nas notas de 2026-11-10 da
+   tcc-n2nx, com a alternativa à vista no =aria-current=, e a forma da
+   fonte fica recusada:
 
    - o MDN pede o =aria-selected=, e não o =aria-current=, numa =row=
      selecionada; a especificação pede o =aria-current="true"=;
@@ -235,25 +241,25 @@ regra e não tem registro.
 
 ** Para o autor confirmar
 
-   Nada além do que a seção acima registra.
+   Nada.
 
 ** Base
 
    O commit da especificação, "Especifica a seleção do jogo na tabela e
    num painel de detalhe".
 
-* Mudança: o andar() escolhe os botões pelo passo
+* Mudança: o andar escolhe os botões pelo passo
 
-  Em 2026-11-11, depois da revisão do ramo da seleção do jogo, o
-  =andar(passo, botao, outro)= passou a =andar(passo)=: a chamada com os
-  botões na ordem trocada compilava, porque os dois são
-  =HTMLButtonElement=, e o =andar()= procuraria o foco no botão que não
-  foi clicado: quando o clicado fica desabilitado, o foco não passa ao
-  outro.
+  Em 2026-11-11, depois da revisão do ramo da seleção do jogo, o =andar=
+  deixou de receber os dois botões depois do passo e passou a
+  =andar(passo: -1 | 1)=: a chamada com os botões na ordem trocada
+  compilava, porque os dois são =HTMLButtonElement=, e o =andar=
+  procuraria o foco no botão que não foi clicado: quando o clicado fica
+  desabilitado, o foco não passa ao outro.
 
 ** Receita, escrita antes da primeira tecnologia
 
-   Igual nas quatro pastas e escrita antes da primeira: o =andar()=
+   Igual nas quatro pastas e escrita antes da primeira: o =andar=
    escolhe os dois botões pelo passo, e cada chamada passa só o passo;
    os cenários "5 o próximo que fica desabilitado passa o foco ao
    anterior" e "5 o anterior que fica desabilitado passa o foco ao
@@ -265,7 +271,7 @@ regra e não tem registro.
 
    Aqui, os dois botões são os campos =anterior= e =proximo=. Nenhuma
    fonte da forma idiomática se buscou na mudança, que só leva a escolha
-   dos botões para dentro do =andar()=, sem API nova da tecnologia; a
+   dos botões para dentro do =andar=, sem API nova da tecnologia; a
    busca saiu depois, em 2026-11-11 (seção Fontes, abaixo).
    Conformidade: 38 de 38, e as capturas ficaram iguais às versionadas.
 
@@ -281,11 +287,12 @@ regra e não tem registro.
      com um texto. Valida as duas chamadas =() => this.andar(-1)= e
      =() => this.andar(1)=. A página não mostra o tratador que escolhe
      pelo dado o elemento em que age, e a escolha dos dois botões pelo
-     passo, dentro do =andar()=, ficou sem fonte.
+     passo, dentro do =andar=, ficou sem fonte.
 
 ** O que o teste pegou
 
-   Depois do =andar(passo)=, os botões trocados, com o =passo < 0= da
-   escolha trocado por =passo > 0=: só os dois cenários do foco, "5 o
-   próximo que fica desabilitado passa o foco ao anterior" e "5 o
-   anterior que fica desabilitado passa o foco ao próximo".
+   Depois do =andar(passo: -1 | 1)=, os botões trocados, com o
+   =passo < 0= da escolha trocado por =passo > 0=: só os dois cenários
+   do foco, "5 o próximo que fica desabilitado passa o foco ao
+   anterior" e "5 o anterior que fica desabilitado passa o foco ao
+   próximo".
