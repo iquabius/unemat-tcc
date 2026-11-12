@@ -321,12 +321,15 @@
    SEGUIR=none bin/latexdiff-ao-vivo.sh  # sem levar o Evince à última edição
    #+end_src
 
-   A cada PDF novo, o Evince vai sozinho até a última edição salva e a
-   destaca: o script compila com SyncTeX, acha a primeira linha do =.tex=
-   do =latexdiff= que mudou desde o PDF anterior e a passa ao Evince pelo
-   D-Bus (=SyncView=, com o =gdbus=). Na comparação não entram os
-   comentários, porque o cabeçalho do =latexdiff= traz a hora dos
-   arquivos, nem os rótulos que o Org ainda sorteia a cada exportação
+   A cada PDF novo, menos o primeiro e o que segue uma troca da BASE
+   (abaixo), o Evince vai sozinho até a última edição salva e a destaca:
+   o script compila com SyncTeX, acha a primeira linha acrescentada ao
+   =.tex= do =latexdiff= desde o PDF anterior e a passa ao Evince pelo
+   D-Bus (=SyncView=, com o =gdbus=); sem linha acrescentada, o Evince
+   fica onde está. Na comparação não entram as
+   linhas acrescentadas que começam por =%=, porque o cabeçalho do
+   =latexdiff= traz a hora dos arquivos, nem os rótulos que o Org ainda
+   sorteia a cada exportação
    (=org1a2b3c4=, o da nota de rodapé citada mais de uma vez ou posta numa
    tabela, no termo de um item ou noutra nota; os títulos têm rótulo fixo,
    seção "Referência a uma seção"). O salto espera 1,5 s pela recarga do
