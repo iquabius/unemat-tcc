@@ -121,8 +121,9 @@ onde estão.
 
 O `README.org` de cada pasta é o registro, e o cruzamento entre as
 pastas (que pasta segue qual exemplo) sai das fontes dele, de duas
-formas. A mesma URL nas fontes de duas pastas diz que as duas seguem o
-mesmo exemplo. A remissão pelo caminho às fontes de outra pasta diz o
+formas. A mesma URL nas fontes de duas pastas diz que as duas têm uma
+fonte em comum, e o que cada uma segue dela está no que a fonte valida
+ali. A remissão pelo caminho às fontes de outra pasta diz o
 mesmo sem repetir a URL: a fonte fica com o link no `README.org` da
 outra pasta, e a remissão nomeia as fontes que valem, como "As fontes
 do MDN do =../web-component/README.org= (o =tabindex=, o
