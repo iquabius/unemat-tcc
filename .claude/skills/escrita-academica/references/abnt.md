@@ -72,12 +72,17 @@ edição, e como “corrigir” quando a regra for estável.
 
 ## Estrutura (NBR 14724)
 
-- Pré-textuais: capa, folha de rosto, (errata), folha de aprovação, (dedicatória,
-  agradecimentos, epígrafe), resumo, abstract, listas, sumário.
+Entre parênteses, os opcionais.
+
+- Parte externa: capa, (lombada).
+- Pré-textuais: folha de rosto, (errata), folha de aprovação, (dedicatória,
+  agradecimentos, epígrafe), resumo na língua vernácula, resumo em língua
+  estrangeira, (listas de ilustrações, de tabelas, de abreviaturas e siglas,
+  de símbolos), sumário.
 - Textuais: introdução, desenvolvimento, conclusão.
 - Pós-textuais: referências, (glossário, apêndices, anexos, índice).
-- Siglas: definidas na primeira ocorrência no texto; lista de siglas se houver
-  muitas.
+- Siglas: definidas na primeira ocorrência no texto; a lista de abreviaturas
+  e siglas é opcional.
 - Ilustrações e tabelas: identificação na parte superior (tipo, número,
   título) e fonte na parte inferior, mesmo que seja “elaborado pelo autor”.
 
