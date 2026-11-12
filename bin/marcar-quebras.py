@@ -5,10 +5,11 @@ quebra removida.
 
     latexdiff ... | bin/marcar-quebras.py PICTUREENV >latexdiff.tex
 
-O latexdiff troca a primeira linha em branco de cada bloco pelo token
-\\PAR, que entra na comparação como comando, e o tira no fim (latexdiff 1.4.0,
-sub postprocess, "remove all \\PAR tokens"): o \\PAR apagado sai comentado,
-"%DIFDELCMD < " seguido de uma linha em branco e de "%DIFDELCMD < %%%",
+O latexdiff troca a primeira linha em branco de cada sequência delas pelo
+token \\PAR, que entra na comparação como comando, e o tira no fim
+(latexdiff 1.4.0, sub postprocess, "remove all \\PAR tokens"): o \\PAR
+apagado sai comentado, "%DIFDELCMD < " seguido de uma linha em branco e
+de "%DIFDELCMD < %%%",
 dentro do bloco \\DIFdelbegin...\\DIFdelend; o inserido sai como linha em
 branco dentro do bloco \\DIFaddbegin...\\DIFaddend. Os dois quebram o
 parágrafo no PDF, e nenhum dos dois ganha marca.
