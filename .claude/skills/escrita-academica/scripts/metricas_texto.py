@@ -7,8 +7,8 @@ Uso: metricas_texto.py ARQUIVO [ARQUIVO...] [--max-palavras 35] [--max-frases-pa
 
 Remove a marcação, divide o texto em parágrafos e frases e relata, com arquivo:linha:
 frases longas, parágrafos longos, voz passiva analítica, nominalizações, expressões
-prolixas, valorativas ou vagas, "o mesmo" anafórico, "onde" não locativo e palavras
-repetidas no mesmo parágrafo. Com --orcamento [N], abre com uma tabela por parágrafo
+prolixas, valorativas ou vagas, "o mesmo" anafórico, todo "onde" do texto corrido
+(para conferir se indica lugar) e palavras repetidas no mesmo parágrafo. Com --orcamento [N], abre com uma tabela por parágrafo
 (palavras e fontes distintas) e o total contra N palavras, para a passada de corte, e
 marca o parágrafo curto ao lado de um longo e as fontes citadas em mais de um
 parágrafo, para o rebalanceamento que a fecha. As fontes se leem pelo
