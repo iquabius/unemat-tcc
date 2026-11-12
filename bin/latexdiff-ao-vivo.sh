@@ -240,9 +240,10 @@ seguir() {
   if [ "${SEGUIR:-sim}" != none ] && [ -f "$ANTERIOR" ]; then
     # O número, no .tex novo, da primeira linha acrescentada que não é
     # comentário: cada @@ diz onde o trecho começa no novo, e cada linha
-    # com + soma um. O --inter-hunk-context=0 e o --no-ext-diff tiram as
-    # linhas de contexto que a configuração do git poria entre os trechos,
-    # e que a conta não pula.
+    # com + soma um. O --inter-hunk-context=0 tira as linhas de contexto
+    # que o diff.interHunkContext da configuração do git poria entre os
+    # trechos, e que a conta não pula; o --no-ext-diff impede que um
+    # programa externo da configuração troque a forma da saída.
     linha=$(git diff --no-index --no-ext-diff --inter-hunk-context=0 \
         --no-color -U0 -- "$ANTERIOR" <(sem_rotulos "$OUT/$JOB.tex") |
       awk '/^@@/ { split($3, a, ","); n = substr(a[1], 2); dentro = 1; next }
