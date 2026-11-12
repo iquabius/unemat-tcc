@@ -22,9 +22,9 @@ edição, e como “corrigir” quando a regra for estável.
   localização, se houver: (Salvaneschi *et al.*, 2014, p. 3). Na edição de
   2023, a autoria dentro dos parênteses passou a ser grafada em
   maiúsculas e minúsculas, como fora deles (a sigla de entidade segue em
-  maiúsculas); textos e estilos bibliográficos anteriores usam CAIXA ALTA
-  entre parênteses. O que importa é a consistência com a edição
-  adotada pela instituição.
+  maiúsculas); textos e estilos bibliográficos anteriores usam
+  CAIXA ALTA entre parênteses. Siga a edição e o manual que a instituição
+  adota, e use a mesma forma no texto inteiro.
 - **Citação direta curta (até 3 linhas)**: entre aspas duplas, no corpo do
   texto, **com página ou localização, se houver** (“local.” antes do
   localizador da publicação eletrônica; no documento sem paginação, a
