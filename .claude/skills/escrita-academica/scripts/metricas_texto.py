@@ -221,7 +221,9 @@ def achar_glossarios(arquivo):
     que existe. Valem só os mestres das pastas mais perto do arquivo, contando as
     pastas que se sobem e se descem de uma à outra, e os empatados juntos: a cópia dos
     fontes que uma ferramenta deixa numa pasta mais longe do arquivo que o original
-    fica de fora."""
+    fica de fora. Pelo mesmo corte, o documento que divide os \\loadglsentries por
+    mestres a distâncias diferentes do arquivo perde os dos mais longe, e os
+    glossários dele vão por --glossario."""
     if GLOSSARIO_OPCAO:
         return GLOSSARIO_OPCAO
     pasta = Path(arquivo).resolve().parent
