@@ -343,8 +343,10 @@ novo_da_arvore() {
   # mudou (o .tex reexportado), e novo/ ficaria com o capítulo da partida,
   # que sairia no latexdiff ao contrário. As siglas, os estilos e as figuras o
   # pdflatex lê da árvore, em texto/latex/. O link fig/ ao lado de
-  # novo/latex/ dá ao \graphicspath{{../}} do tcc.tex as figuras, para o
-  # bin/figura-no-latexdiff.py compilar a figura alterada.
+  # novo/latex/ dá ao \graphicspath{{../}} do tcc.tex as figuras de
+  # texto/fig/, para o bin/figura-no-latexdiff.py compilar a figura
+  # alterada; desde 02c979bf (2026-11-01) a pasta não existe, e o link fica
+  # quebrado até ela voltar.
   rm -rf "$OUT/novo/latex" && cp -rp texto/latex "$OUT/novo/" &&
     ln -sfn "$REPO/texto/fig" "$OUT/novo/fig" || return 1
   orgs=()
