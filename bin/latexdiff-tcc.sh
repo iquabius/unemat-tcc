@@ -52,8 +52,9 @@
 # protótipos). Ele vem por último para compilar no pdflatex o .tex inteiro,
 # como sai daqui: se não compila, a figura pintada que não compila sai sem
 # pintura e a velha que nem assim compila fica no comentário, e, se o .tex
-# ainda falha, ele sai sem as figuras; o .tex que não compila nem sem elas
-# (o texto não aprovado no meio de uma edição) sai com elas. Recebe
+# ainda falha, ele sai como sem o filtro; o .tex que não compila nem sem
+# as figuras (o texto não aprovado no meio de uma edição) sai com
+# elas. Recebe
 # daqui o PICTUREENV, para deixar como está a figura de dentro de uma
 # listagem, e os diretórios em que compila: o do NOVO.tex, que tem a classe e
 # o ../fig das imagens (no latexdiff ao vivo, por um link), e o texto/latex/

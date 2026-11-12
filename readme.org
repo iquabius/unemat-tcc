@@ -388,7 +388,8 @@
    de cada figura sozinha (uns 2,4 s cada): a figura pintada que não
    compila sai sem pintura, a velha que nem assim compila fica no
    comentário, e a nova sai como "figura alterada"; se a saída ainda
-   falha, ela sai sem as figuras; cada recusa deixa uma linha no
+   falha, ela sai como sem o filtro, a velha comentada e a nova sem
+   moldura; cada recusa deixa uma linha no
    =latexdiff.log=. A saída que não compila nem sem as figuras, como a de
    um =.org= no meio de uma edição, sai com elas.
 
