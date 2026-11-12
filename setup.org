@@ -173,7 +173,7 @@ Em outra distro só muda o gerenciador — os nomes CTAN são os mesmos.
 * 4. Conferir
 
   #+begin_src sh
-  pdfinfo texto/pdf/tcc.pdf | grep Pages                                  # 30
+  pdfinfo texto/pdf/tcc.pdf | grep Pages                                  # 61 em 2026-11-12
   tr -d '\n' < texto/pdf/auxiliares/tcc.log | grep -c undefined          # 0
   ls texto/pdf/auxiliares/tcc.bbl                                        # o biber rodou
   ls texto/pdf/auxiliares/_minted | head -3                              # o Pygments rodou
