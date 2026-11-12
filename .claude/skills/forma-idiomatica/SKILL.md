@@ -13,9 +13,10 @@ tecnologia ensina; a comparação pelas DCs mediria então o agente, e não
 a notação. Em 2026-11-10, o autor decidiu quatro camadas contra esse
 viés:
 
-1. a viscosidade se mede pelo resultado, a saída do `git diff` da mesma
-   mudança feita dos dois lados (ADR 0050), e o caminho do agente fica
-   como achado, e não como medida;
+1. a viscosidade se mede na mesma mudança feita dos dois lados
+   (ADR 0050): a de repetição, na saída do `git diff`, e a de efeito
+   dominó, no registro das edições na ordem em que se fizeram; o resto
+   do caminho do agente fica como achado, e não como medida;
 2. a receita escrita antes de cada mudança, igual em todas as
    tecnologias (Green e Petre 1996, p. 162), regra de
    `interfaces-graficas/AGENTS.md`;
@@ -179,8 +180,9 @@ A lente fala de forma idiomática, e não das Dimensões Cognitivas. Ela
 não diz se a notação facilita ou dificulta, nem qual tecnologia se sai
 melhor: a avaliação é do autor (skill `avaliacao-pelas-dcs`), e o
 cartão que antecipasse uma posição por DC ancoraria a leitura dele.
-Também não mede a viscosidade: a medida é a saída do `git diff`
-(ADR 0050), e o que a lente achar sobre o caminho do agente é achado.
+Também não mede a viscosidade: a medida é a saída do `git diff`, na
+de repetição, e o registro das edições, na de efeito dominó (ADR
+0050), e o que a lente achar sobre o caminho do agente é achado.
 
 A lente roda sobre o código commitado e diz o sha; mudança ainda na
 árvore de trabalho não tem sha para citar.
