@@ -213,7 +213,7 @@ registro dela está em =../web-component/README.org=.
    =render()=, e a tela sai certa. Sem a =chegada= junto, seis cenários
    dos lotes e do "Atualizado há" falham, mas pela =chegada=, e não pela
    cópia. O autor decidiu em 2026-11-11 deixá-lo como limite do teste,
-   sem cenário: o servidor manda um lote por segundo, a =chegada= muda a
+   sem cenário: o servidor envia um lote por segundo, a =chegada= muda a
    cada lote e agenda o =render()=, e o teste confere a página, e não o
    estado do componente, e a página sai certa. Quem garante a cópia é a
    revisão, pelo item do Lit em =interfaces-graficas/AGENTS.md=, que

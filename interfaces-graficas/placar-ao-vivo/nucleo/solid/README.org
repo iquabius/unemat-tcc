@@ -100,7 +100,7 @@ registro dela está em =../web-component/README.org=.
    2. A conformidade antes da mudança: os mesmos 19 cenários dos três
       requisitos novos falhavam.
    3. O estado: =createSignal<string>()= para o código selecionado, o
-      quinto sinal do =contrato.md=, e duas variáveis =let= com o =ref=
+      quinto /signal/ do =contrato.md=, e duas variáveis =let= com o =ref=
       de cada botão.
    4. O JSX: o =tabindex=, o =aria-current= e os dois tratadores em cada
       =<tr>= do =<For each={JOGOS}>=; a barra com o =disabled= de cada
@@ -118,12 +118,12 @@ registro dela está em =../web-component/README.org=.
 
 ** Decisões e APIs
 
-   - A seleção é o código do jogo num sinal, e o jogo selecionado é uma
+   - A seleção é o código do jogo num /signal/, e o jogo selecionado é uma
      função derivada, =jogoSelecionado=, sem =createMemo=: a busca em
-     quatro jogos é barata, e a página dos sinais derivados diz que eles
+     quatro jogos é barata, e a página "Derived signals" diz que eles
      não guardam o resultado, o que basta aqui.
-   - O =aria-current= e o =disabled= leem o sinal dentro da expressão do
-     JSX, que o Solid acompanha; o defeito que lê o sinal uma vez, fora
+   - O =aria-current= e o =disabled= leem o /signal/ dentro da expressão do
+     JSX, que o Solid acompanha; o defeito que lê o /signal/ uma vez, fora
      do JSX, deixa a linha sem a marca (seção do teste).
    - O =dl= do detalhe fica num =<Show when={jogoSelecionado()}>=, com o
      filho que recebe o jogo como função, a que dá um =Accessor= do
@@ -214,7 +214,7 @@ registro dela está em =../web-component/README.org=.
    - o Espaço sem =preventDefault()=: "5 Espaço na linha seleciona o
      jogo, sem rolar a página";
    - a seleção guardada fora do componente, em =globalThis=, e reposta
-     no valor inicial do sinal: "9 voltar depois de sair esquece a
+     no valor inicial do /signal/: "9 voltar depois de sair esquece a
      seleção";
    - o =aria-current= lido uma vez, numa constante fora do JSX, que o
      Solid não acompanha: dez cenários, todos os que esperam a marca
