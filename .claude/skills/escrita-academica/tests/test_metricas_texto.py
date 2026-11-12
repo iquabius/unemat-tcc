@@ -349,6 +349,27 @@ class DescobertaDoGlossario(Projeto):
                                                   self.raiz / "termos/termos.tex"])
         self.assertEqual(self.texto(f), ["termo e programação reativa (PR)."])
 
+    def test_rotulo_com_formas_diferentes_nos_empatados_gera_aviso(self):
+        # Os três mestres empatam e se leem pelo nome da pasta; o glossário do meio
+        # (termos/) muda a forma de pr, e vale o último lido (zeta/), que o aviso diz.
+        self.com_glossario()
+        termos = GLOSSARIO.replace(r"first={\emph{programação reativa} (PR)}", "first={PR de termos}")
+        self.assertNotEqual(termos, GLOSSARIO)
+        self.grava("termos/termos.tex", termos)
+        self.grava("termos/mestre.tex", "\\loadglsentries{termos}\n")
+        self.grava("zeta/termos.tex", GLOSSARIO)
+        self.grava("zeta/mestre.tex", "\\loadglsentries{termos}\n")
+        f = self.grava("texto/a.org", "[[gls:pr]].\n")
+        self.assertEqual(self.texto(f), ["programação reativa (PR)."])   # zeta é o último lido
+        b = self.grava("texto/b.org", "[[gls:pr]].\n")
+        rel = mt.analisar([str(f), str(b)], 35, 8)
+        avisos = [l for l in rel.splitlines() if l.startswith("- pr: ")]
+        # um aviso só, com os dois arquivos medidos; as outras entradas têm as mesmas formas
+        self.assertEqual(len(avisos), 1, rel)
+        self.assertNotIn("- dc: ", rel)
+        self.assertRegex(avisos[0], r"^- pr: \S*latex/siglas\.tex, \S*termos/termos\.tex, "
+                                    r"\S*zeta/termos\.tex; vale a de \S*zeta/termos\.tex$")
+
     def test_opcao_glossario_tem_precedencia(self):
         self.com_glossario()
         outro = self.grava("outro.tex", "\\newglossaryentry{x}{text={X}}\n")

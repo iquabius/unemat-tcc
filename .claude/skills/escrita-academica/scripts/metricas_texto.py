@@ -237,14 +237,27 @@ def achar_glossarios(arquivo):
     return list(dict.fromkeys(g for dist, carrega in mestres if dist == perto for g in carrega))
 
 
-def glossario(arquivo):
+def _glossario_e_conflitos(arquivo):
+    """Entradas dos glossários do arquivo, juntas na ordem da busca, e os rótulos que
+    os glossários definem com formas diferentes, como (rótulo, glossários que o
+    definem, na ordem da leitura): o último lido vence, e o glossaries recusa o rótulo
+    repetido no preâmbulo, onde o \\loadglsentries o define."""
     caminhos = tuple(achar_glossarios(arquivo))
-    if caminhos not in _glossarios:
-        entradas = {}
-        for c in caminhos:
-            entradas.update(ler_glossario(c))
-        _glossarios[caminhos] = entradas
+    if caminhos in _glossarios:
+        return _glossarios[caminhos]
+    entradas, definem, em_conflito = {}, {}, set()
+    for c in caminhos:
+        for rotulo, formas in ler_glossario(c).items():
+            if entradas.get(rotulo, formas) != formas:
+                em_conflito.add(rotulo)
+            entradas[rotulo] = formas
+            definem.setdefault(rotulo, []).append(c)
+    _glossarios[caminhos] = entradas, [(r, definem[r]) for r in definem if r in em_conflito]
     return _glossarios[caminhos]
+
+
+def glossario(arquivo):
+    return _glossario_e_conflitos(arquivo)[0]
 
 
 def expandir_siglas(fonte, org, entradas, apagar=False):
@@ -573,10 +586,13 @@ def analisar(arquivos, max_palavras, max_frases_par):
     comprimentos = []
 
     avisos_siglas = {}
+    conflitos = {}   # do glossário, e não do arquivo: um aviso por rótulo e glossários
     for arq in arquivos:
         nome = Path(arq).name
         for titulo, itens, rodape in siglas(arq):
             avisos_siglas.setdefault((titulo, rodape), []).extend(itens)
+        for rotulo, definem in _glossario_e_conflitos(arq)[1]:
+            conflitos[rotulo, tuple(definem)] = None
         for par in paragrafos(arq):
             fs = frases(par)
             if len(fs) > max_frases_par:
@@ -684,6 +700,12 @@ def analisar(arquivos, max_palavras, max_frases_par):
             p(f"## {titulo}\n")
             p("\n".join(f"- {x}" for x in itens))
             p(f"{rodape}\n" if rodape else "")
+    if conflitos:
+        p("## Rótulos com formas diferentes em mais de um glossário\n")
+        for rotulo, definem in conflitos:
+            p(f"- {rotulo}: {', '.join(map(os.path.relpath, definem))}; vale a de {os.path.relpath(definem[-1])}")
+        p("Vale o último lido. Se um dos glossários é cópia ou de outro documento, passe os certos por "
+          "--glossario.\n")
     secao("Palavras repetidas 3+ vezes no mesmo parágrafo", repeticoes,
           lambda x: f"- {x[0]}: " + ", ".join(f"{w} ×{c}" for w, c in x[1]), limite=15)
     return "\n".join(out)
