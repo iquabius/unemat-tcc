@@ -66,9 +66,9 @@ contrato de responsabilidades, o =contrato.md= ao lado dela.
    6. =../../estilo.css=, a regra =.senha=.
 
    Rota recusada: guardar a senha visível num campo booleano da classe,
-   como os segundos da sessão. O contrato põe os estados da tela do Web
-   Component nos nós já montados, e os segundos só ficam num campo
-   porque a tela os mostra formatados ("Tempo de sessão: 3 s"); o
+   como os segundos da sessão. O contrato põe a senha visível do Web
+   Component no =type= do campo e no =aria-checked= do Exibir, nós já
+   montados, e os segundos num campo privado, com a coordenação; o
    =type= do campo já é o estado, sem cópia.
 
 ** Decisões e APIs
