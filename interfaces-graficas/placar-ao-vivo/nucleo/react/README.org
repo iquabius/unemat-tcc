@@ -134,8 +134,8 @@ registro dela está em =../web-component/README.org=.
    Lidas em 2026-11-10, no nível 1 da ordem (react.dev, que documenta o
    React 19, a versão maior do =react= 19.3.0 fixado). O texto de
    react.dev está sob CC BY 4.0 (=LICENSE-DOCS.md= do repositório
-   =reactjs/react.dev=), que o =README.md= dele estende a todo o
-   conteúdo do site, os exemplos de código incluídos; o repositório não
+   =reactjs/react.dev=), que o =README.md= dele estende ao conteúdo
+   enviado ao site, sem falar dos exemplos de código; o repositório não
    tem outra licença (a API do GitHub dá só esse arquivo, conferido em
    2026-11-10). Nenhum trecho foi copiado; só os links.
 

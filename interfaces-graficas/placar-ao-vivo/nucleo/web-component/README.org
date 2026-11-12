@@ -186,9 +186,12 @@ regra e não tem registro.
      onde o foco vai quando o botão focado é desabilitado: a passagem ao
      outro botão vem da especificação, e não de uma fonte.
 
-   Sem fonte: a barra =.navegacao= colada com a margem negativa e a
-   ordem dos elementos do painel, que vêm da especificação e do
-   =contrato.md= (seção Componentes), e não de uma forma da plataforma.
+   Sem fonte da plataforma: a barra =.navegacao= logo depois da tabela,
+   que vem da especificação e do =contrato.md= (seção Tela), e a ordem
+   dos elementos do painel, da especificação, que põe o painel de
+   detalhe abaixo da tabela, e do passo 5 da receita; a margem negativa
+   que cola a barra na tabela é do =estilo.css=, como a barra colada do
+   Carbon, que as notas de 2026-11-10 da tcc-n2nx citam.
 
 ** O que o teste pegou
 

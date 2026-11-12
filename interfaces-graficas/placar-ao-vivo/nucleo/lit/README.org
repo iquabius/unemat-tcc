@@ -145,20 +145,26 @@ registro dela está em =../web-component/README.org=.
      atributo. Valida o =disabled= dos botões e o =aria-current=.
    - lit.dev, "Events",
      [[https://lit.dev/docs/components/events/#adding-event-listeners-in-the-element-template]]:
-     o =@click= e o =@keydown= no /template/, com o =this= ligado ao
+     os ouvintes com =@= no /template/, como o =@click= (o =@keydown=
+     das linhas segue a mesma forma, que a página não mostra), e, em
+     =#understanding-this-in-event-listeners=, o =this= ligado ao
      componente. Valida os ouvintes das linhas e dos botões.
    - lit.dev, "Conditionals",
      [[https://lit.dev/docs/templates/conditionals/#conditionally-rendering-nothing]]:
-     o ternário com o =nothing=. Valida o =dl= do detalhe.
+     o =nothing=, que não põe nada na página (o exemplo o usa depois do
+     =??=, e o =dl= do detalhe, num ternário). Valida o =dl= do
+     detalhe.
    - lit.dev, "Lists",
      [[https://lit.dev/docs/templates/lists/#when-to-use-map-or-repeat]]:
-     o =map= quando não se reordena nem há estado fora do /template/.
-     Valida o =map= das linhas.
+     o =repeat= quando mover os nós custa menos que atualizá-los ou
+     quando eles guardam estado que nenhuma expressão do /template/
+     controla, e o =map= nos outros casos. Valida o =map= das linhas.
    - lit.dev, "Shadow DOM", [[https://lit.dev/docs/components/shadow-dom/#query]]:
-     o =@query= que devolve um nó do =renderRoot=. Valida os dois botões
-     do tratador. A página não diz como ele se comporta com o
-     =createRenderRoot()= que devolve o próprio elemento; o código da
-     biblioteca (acima) mostra que busca nele.
+     o =@query= que devolve um nó do =renderRoot=, e, em
+     =#implementing-createrenderroot=, o =createRenderRoot()= que
+     devolve o próprio elemento. Valida os dois botões do tratador. A
+     página não mostra os dois juntos; o código da biblioteca (acima)
+     mostra que o =@query= busca no elemento.
    - lit.dev, "Reactive properties",
      [[https://lit.dev/docs/components/properties/#internal-reactive-state]]:
      o =@state()= para o estado interno. Valida o =selecionado=.

@@ -144,7 +144,7 @@ registro dela está em =../web-component/README.org=.
      =createSelector= é uma API que o React não tem; com tão poucas
      linhas (os quatro jogos do =dominio.ts=), o ganho dele não aparece.
      A ressalva: o passo do React ao Solid é o da propagação granular, e
-     a documentação do Solid recomenda o =createSelector= para este
+     a documentação do Solid mostra o =createSelector= para este
      caso; sem ele, o Solid fica menos granular que a forma idiomática
      dele.
 
@@ -152,18 +152,21 @@ registro dela está em =../web-component/README.org=.
 
    Lidas em 2026-11-10, no nível 1 da ordem (docs.solidjs.com). O site
    não mostra a versão, e as páginas lidas documentam as APIs da versão
-   1 (a do =solid-js= 1.9.15 fixado), como a nota do =classList= desde o
-   Solid 1.4; nenhuma fala da 2.0. Sem licença declarada: o rodapé do
-   site não a diz, e o repositório =solidjs/solid-docs= não tem arquivo
-   de licença nem campo =license= no =package.json=, e o =README.md= não
-   fala dela (a API do GitHub dá a licença nula, conferido em
-   2026-11-10). Nenhum trecho foi copiado para o código; só os links.
+   1 (a do =solid-js= 1.9.15 fixado), como a nota do =classList= de que
+   o =className= ficou obsoleto no Solid 1.4 em favor do =class=;
+   nenhuma fala da 2.0. Sem licença declarada: o rodapé do site não a diz, e o
+   repositório =solidjs/solid-docs= não tem arquivo de licença nem campo
+   =license= no =package.json=, e o =README.md= não fala dela (a API do
+   GitHub dá a licença nula, conferido em 2026-11-10). Nenhum trecho foi
+   copiado para o código; só os links.
 
    - docs.solidjs.com, "Event handlers",
      [[https://docs.solidjs.com/concepts/components/event-handlers#using-events]]:
-     o =onClick= e o =onKeyDown=, delegados ao =document=. Valida os
-     tratadores da linha e dos botões. A página não fala do
-     =preventDefault()=, que vem do MDN (=../web-component/README.org=).
+     o prefixo =on= do =onClick=, e, em =#event-delegation=, a delegação
+     ao =document= do =click= e do =keydown=, entre outros. Valida os
+     tratadores da linha e dos botões; o =onKeyDown= não aparece na
+     página. A página não fala do =preventDefault()=, que vem do MDN
+     (=../web-component/README.org=).
    - docs.solidjs.com, "Refs",
      [[https://docs.solidjs.com/concepts/refs#refs-in-solid]]: o =let= com o
      =ref=, atribuído na criação, e o =!= no TypeScript. Valida os dois
