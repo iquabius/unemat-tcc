@@ -129,7 +129,12 @@ outra pasta, e a remissão nomeia as fontes que valem, como "As fontes
 do MDN do =../web-component/README.org= (o =tabindex=, o
 =KeyboardEvent.key=, o =aria-hidden= e o =focus()=) valem aqui", no Lit
 e no Solid do Placar ao Vivo. Quem cruza as pastas busca a URL e também
-o caminho do `README.org` da outra pasta.
+o caminho do `README.org` da outra pasta. A busca pelo caminho dá
+candidatas, porque o caminho aparece também em remissões que não são
+de fontes, como a do registro de uma mudança feita antes na outra pasta
+ou a do que ficou para o autor confirmar; só conta como cruzamento o
+item que nomeia fontes da outra pasta, também quando o nome da fonte
+fica numa linha antes da do caminho.
 Nenhuma nota à parte repete esse cruzamento; a
 `docs/implementacoes-de-referencia.md` guarda só o quadro da seleção do
 jogo no Placar ao Vivo (tcc-n2nx) e não recebe entradas novas.
