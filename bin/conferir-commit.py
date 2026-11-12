@@ -5,7 +5,7 @@ O Claude Code chama este script antes de cada comando do Bash e do
 terminal do app (mcp__terminal__run_in_terminal), pelo
 .claude/settings.json, com o JSON do hook na entrada padrão. O git
 commit do agente neste repositório, ou numa worktree dele, e o git merge
-com a mensagem no comando (-m, -F), que cria o commit da junção, são
+com a mensagem no comando (-m, -F), que cria o commit da mesclagem, são
 recusados quando:
 
 - a skill mensagem-de-commit não está no contexto da sessão (ou do
@@ -23,10 +23,10 @@ recusados quando:
     conta;
   - assunto com prefixo (tipo: ou [área]), começado por verbo em inglês,
     em minúscula, com ponto final (fora de abreviação, como et al.) ou
-    com mais de 72 colunas (a junção de ramo, "Mescla o ramo ..." ou o
+    com mais de 72 colunas (a mesclagem de ramo, "Mescla o ramo ..." ou o
     antigo "Junta o ramo ...", fica livre da largura);
   - falta da linha em branco depois do assunto;
-  - falta de corpo, salvo na junção de ramo; os trailers (chave com
+  - falta de corpo, salvo na mesclagem de ramo; os trailers (chave com
     hífen, como Co-Authored-By, ou Refs, Fixes, Closes, Link e Cc) não
     contam como corpo;
   - linha do corpo com mais de 72 colunas, fora as sem espaço e as com
@@ -41,7 +41,7 @@ recusados quando:
     só a partir de uma pasta da raiz (o <chave> de um exemplo e o
     caminho de outro repositório não contam); a tarefa no
     .beads/issues.jsonl do checkout principal; o ADR em docs/adr/. Na
-    junção de ramo, o caminho e o sha valem no ramo juntado, em vez do
+    mesclagem de ramo, o caminho e o sha valem no ramo mesclado, em vez do
     índice: o HEAD é o ramo principal, e o que a mensagem cita veio pelo ramo;
   - fonte citada por autor e ano cujo primeiro sobrenome é o do primeiro
     autor de uma entrada do texto/refs.bib do mesmo ano e cujos outros
@@ -463,7 +463,7 @@ def indice_para_comparar(vars_, dir_):
 
 def commit_do_git(args, corpos, dir_, vars_, escritos):
     """O commit de git args, se o subcomando é commit, ou merge com a
-    mensagem no comando (-m, -F), que cria o commit da junção; o git add só
+    mensagem no comando (-m, -F), que cria o commit da mesclagem; o git add só
     fica anotado em escritos para o commit seguinte. O --git-dir, o
     --work-tree e o GIT_DIR apontam o commit para um repositório que o
     diretório não diz, e o deixam com 'dir' desconhecido."""
@@ -489,7 +489,7 @@ def commit_do_git(args, corpos, dir_, vars_, escritos):
         else:
             levados = [(f"o commit {r}", ["-1", r]) for r in revisoes]
         yield {"mensagens": [], "arquivo": None, "heredoc": None, "reusa": True,
-               "fixup": False, "dir": dir_, "cria_commit": False, "juntados": levados,
+               "fixup": False, "dir": dir_, "cria_commit": False, "mesclados": levados,
                "ramos": []}
         return
     if k < len(args) and args[k] == "add":
@@ -500,7 +500,7 @@ def commit_do_git(args, corpos, dir_, vars_, escritos):
         return
     if k < len(args) and args[k] in ("commit", "merge"):
         c = opcoes_do_commit(args[k + 1:], corpos, vars_)
-        c["juntados"], c["ramos"], c["cria_commit"] = [], [], True
+        c["mesclados"], c["ramos"], c["cria_commit"] = [], [], True
         c["indice"] = vars_.get("GIT_INDEX_FILE", "")
         indice = indice_para_comparar(vars_, dir_)
         c["adicionados"] = [p for i, p in escritos.get(ADICIONADOS, []) if i == indice]
@@ -509,7 +509,7 @@ def commit_do_git(args, corpos, dir_, vars_, escritos):
         if args[k] == "merge":
             c["ramos"] = [r for r in (expande(r, vars_) for r in alvos(args[k + 1:]))
                           if r is not None]
-            c["juntados"] = [(f"o ramo {r}", [f"HEAD..{r}"]) for r in c["ramos"]]
+            c["mesclados"] = [(f"o ramo {r}", [f"HEAD..{r}"]) for r in c["ramos"]]
             c["cria_commit"] = bool(c["mensagens"] or c["arquivo"])
             c["fixup"] = False  # o --squash do merge não prepara rebase
         c["dir"] = dir_
@@ -651,7 +651,7 @@ def problemas_da_mensagem(texto):
     if not linhas or not linhas[0].strip():
         return ["a mensagem está vazia"]
     assunto = linhas[0]
-    juncao = assunto.startswith(("Mescla o ramo ", "Junta o ramo "))
+    mesclagem = assunto.startswith(("Mescla o ramo ", "Junta o ramo "))
     # o bloco de trailers é o último parágrafo, se todas as linhas dele o são
     paragrafos, atual = [], []
     for l in linhas[2:]:
@@ -687,11 +687,11 @@ def problemas_da_mensagem(texto):
         problemas.append("assunto começa em minúscula")
     if assunto.endswith(".") and not ABREVIACAO.search(assunto):
         problemas.append("assunto termina em ponto")
-    if not juncao and len(assunto) > LARGURA:
+    if not mesclagem and len(assunto) > LARGURA:
         problemas.append(f"assunto com {len(assunto)} colunas; o limite é {LARGURA}")
     if len(linhas) > 1 and linhas[1].strip():
         problemas.append("falta a linha em branco entre o assunto e o corpo")
-    if not juncao and not corpo:
+    if not mesclagem and not corpo:
         problemas.append("sem corpo: todo commit do repositório diz o problema, o "
                          "porquê desta solução e como foi conferida")
     for l in corpo:
@@ -1244,7 +1244,7 @@ def conferir(dados):
         return None
     problemas, tabela = [], []
     for c in cs:
-        for nome, revisoes in c["juntados"]:
+        for nome, revisoes in c["mesclados"]:
             if tem_fixup(Path(cwd, c["dir"]), revisoes):
                 problemas.append(f"{nome} traz commit fixup!, squash! ou amend!: condense o "
                                  "ramo antes de levá-lo ao ramo principal (AGENTS.md, passo 5 "
@@ -1259,9 +1259,9 @@ def conferir(dados):
         texto = mensagem(c, cwd)
         if texto is not None:
             problemas += problemas_da_mensagem(texto)
-            # na junção, o que a mensagem cita veio pelo ramo juntado; o HEAD
+            # na mesclagem, o que a mensagem cita veio pelo ramo mesclado; o HEAD
             # é o ramo principal
-            revs, onde = ((c["ramos"] + ["HEAD"], "no ramo juntado, no HEAD nem no disco")
+            revs, onde = ((c["ramos"] + ["HEAD"], "no ramo mesclado, no HEAD nem no disco")
                           if c["ramos"] else (["", "HEAD"], "no índice, no HEAD nem no disco"))
             problemas += problemas_dos_fatos(texto, Path(cwd, c["dir"]), revs, onde)
         if c["confere_tabela"]:

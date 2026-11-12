@@ -213,7 +213,7 @@ def nomes_do_arquivo(repo, base, ref, arq, velho):
     se nenhum commit o mudou. Seguir o
     arquivo pelo nome que ele tem em cada commit, e não pelo primeiro nome
     que existir, evita o outro arquivo que reutiliza um nome antigo. A
-    junção, que o git log --follow não lista, tem o nome que o primeiro
+    mesclagem, que o git log --follow não lista, tem o nome que o primeiro
     commit listado depois dela tinha antes de mudar o arquivo (o nome antigo
     de uma renomeação), ou, sem nenhum, o de REF."""
     nome_em, antes, c = {}, {}, None
@@ -227,15 +227,15 @@ def nomes_do_arquivo(repo, base, ref, arq, velho):
     if antes:
         velho = list(antes.values())[-1]
     nomes = list(dict.fromkeys([velho] + list(nome_em.values())[::-1] + [arq]))
-    filhos, juncoes = {}, []
+    filhos, mesclagens = {}, []
     for linha in git(repo, "rev-list", "--topo-order", "--parents", f"{base}..{ref}",
                      "--", *nomes).splitlines():
         k, *pais = linha.split()
         for p in pais:
             filhos.setdefault(p, []).append(k)
         if len(pais) > 1 and k not in nome_em:
-            juncoes.append(k)
-    for j in juncoes:
+            mesclagens.append(k)
+    for j in mesclagens:
         k = j
         while k not in antes and filhos.get(k):
             k = filhos[k][0]
@@ -276,7 +276,7 @@ def quem_tirou(repo, base, ref, antigas, nomes, nome_em):
     nomes_do_arquivo(): o arquivo, em cada commit, tem o nome de nome_em,
     ou, no commit que não o mudou, o do pai; sem ele, o commit o apagou. O
     git blame --reverse dá o último commit em que a linha existia, e esse
-    pode ser de um ramo juntado depois: o commit seguinte a ele na ordem do
+    pode ser de um ramo mesclado depois: o commit seguinte a ele na ordem do
     rev-list pode não ser o que a tirou."""
     def arquivo(c, nome):
         try:
@@ -315,7 +315,7 @@ def quem_tirou(repo, base, ref, antigas, nomes, nome_em):
                     continue
                 vivas.setdefault(i, casa[j])
                 # Quem moveu a linha é o do pai em que ela não mudou de
-                # lugar: a junção que leva o movimento de um lado não o faz.
+                # lugar: a mesclagem que leva o movimento de um lado não o faz.
                 if j not in so_movidas and i not in herdada:
                     herdada.add(i)
                     if estado[p]["movidas"].get(i):
@@ -325,10 +325,10 @@ def quem_tirou(repo, base, ref, antigas, nomes, nome_em):
                 elif i not in herdada:
                     movidas[i] = c
         # A linha que não está no commit, na ordem: a que um pai já tinha
-        # tirado fica com quem a tirou (a junção que fica com o lado que a
+        # tirado fica com quem a tirou (a mesclagem que fica com o lado que a
         # tirou não a tira); a que estava viva num pai, o commit a tirou; a
         # que nenhum pai tinha (o ramo de antes de BASE) não tem quem a
-        # tirou. A junção que leva a linha por um dos lados a mantém viva.
+        # tirou. A mesclagem que leva a linha por um dos lados a mantém viva.
         mortas = {}
         for i in {i for p in pais for i in (*estado[p]["vivas"], *estado[p]["mortas"])} - vivas.keys():
             quem = next((estado[p]["mortas"][i] for p in pais if estado[p]["mortas"].get(i)), None)
