@@ -40,9 +40,13 @@ recusados quando:
     como 2026101 não contar); o caminho no índice, no HEAD ou no disco,
     só a partir de uma pasta da raiz (o <chave> de um exemplo e o
     caminho de outro repositório não contam); a tarefa no
-    .beads/issues.jsonl do checkout principal; o ADR em docs/adr/. Na
-    mesclagem de ramo, o caminho e o sha valem no ramo mesclado, em vez do
-    índice: o HEAD é o ramo principal, e o que a mensagem cita veio pelo ramo;
+    .beads/issues.jsonl do checkout principal; o ADR em docs/adr/. No
+    git merge com o ramo no comando, o caminho e o sha valem no ramo
+    mesclado, em vez do índice: o HEAD é o ramo principal, e o que a
+    mensagem cita veio pelo ramo. O git commit que conclui a mesclagem
+    com conflito não nomeia o ramo e se confere como os outros: o sha na
+    história do HEAD ou do ramo principal, o caminho no índice, no HEAD ou
+    no disco;
   - fonte citada por autor e ano cujo primeiro sobrenome é o do primeiro
     autor de uma entrada do texto/refs.bib do mesmo ano e cujos outros
     sobrenomes não são os dela, na ordem ("Britton e Jarvis (2001" pela

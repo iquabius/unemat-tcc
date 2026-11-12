@@ -326,11 +326,11 @@ Swing e JavaFX, com a tela do JavaFX em código, no Formulário.
 
 A Busca no Views e no Compose ficou no ramo busca-no-android, que não
 foi mesclado: com o Android fora da análise (ADR 0001), o autor
-pediu em 2026-10-19 que o ramo fosse excluído. Os commits continuam no
-repositório, sem ramo: `5e7b9c0` ("Implementa a Busca com Sugestões no
-Views") e `08673d6` ("Implementa a Busca com Sugestões no Compose"), que
-traz no `docs/achados-das-implementacoes.md` dele mais seis achados da
-Busca no Android. Este, registrado aqui em 2026-10-23, é o que a tarefa
+pediu em 2026-10-19 que o ramo fosse excluído. Eram dois commits,
+`5e7b9c0` ("Implementa a Busca com Sugestões no Views") e `08673d6`
+("Implementa a Busca com Sugestões no Compose"), e o segundo trazia no
+`docs/achados-das-implementacoes.md` dele mais seis achados da Busca no
+Android. Este, registrado aqui em 2026-10-23, é o que a tarefa
 dos trabalhos futuros cita como o que o Android muda em relação à web
 (tcc-dpci):
 
