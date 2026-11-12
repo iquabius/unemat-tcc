@@ -248,8 +248,42 @@ class Mensagem(Base):
         self.assertIsNone(self.conferir(cmd.format(sha)))
         self.assertIn("não existe no ramo mesclado, no HEAD nem no disco: bin/outro.py",
                       self.conferir("git merge --no-ff -m 'Mescla o ramo ramo: o bin/outro.py' ramo"))
-        self.assertIn("história de ramo nem do",
+        self.assertIn("história de ramo, de HEAD nem do",
                       self.conferir(cmd.format("abc1234")))
+
+    def test_mesclagem_do_principal_no_ramo_cita_commit_do_ramo(self):
+        self.commita("bin/x.py")
+        principal = self.git("symbolic-ref", "--short", "HEAD")
+        self.git("switch", "-q", "-c", "ramo")
+        do_ramo = self.commita("bin/ramo.py")
+        self.git("switch", "-q", principal)
+        self.commita("bin/principal.py")
+        self.git("switch", "-q", "ramo")
+        # o HEAD é o ramo da tarefa, que recebe o principal
+        cmd = f"git merge --no-ff -m 'Mescla o ramo {principal}: sobre o {{}}' {principal}"
+        self.assertIsNone(self.conferir(cmd.format(do_ramo)))
+        self.assertIn("sha citado", self.conferir(cmd.format("abc1234")))
+
+    def test_commit_que_conclui_a_mesclagem_cita_commit_do_ramo(self):
+        self.commita("bin/x.py")
+        principal = self.git("symbolic-ref", "--short", "HEAD")
+        self.git("switch", "-q", "-c", "ramo")
+        Path(self.dir.name, "bin/x.py").write_text("ramo\n", encoding="utf-8")
+        self.git("commit", "-qam", "x no ramo")
+        do_ramo = self.citavel(self.git("rev-parse", "--short", "HEAD"))
+        self.git("switch", "-q", principal)
+        Path(self.dir.name, "bin/x.py").write_text("principal\n", encoding="utf-8")
+        self.git("commit", "-qam", "x no principal")
+        self.assertIn("sha citado", self.com(f"Desde {do_ramo} o relatório soma."))
+        conflito = subprocess.run(["git", "merge", "-q", "ramo"], cwd=self.dir.name,
+                                  env=dict(os.environ, **GIT_DE_TESTE), capture_output=True)
+        self.assertNotEqual(conflito.returncode, 0)
+        Path(self.dir.name, "bin/x.py").write_text("ramo\n", encoding="utf-8")
+        self.git("add", "bin/x.py")
+        # durante a mesclagem, o MERGE_HEAD é mais uma ponta
+        self.assertIsNone(self.com(f"Desde {do_ramo} o relatório soma."))
+        self.assertIn("história de HEAD, de MERGE_HEAD nem do",
+                      self.com("Desde abc1234 o relatório soma."))
 
     def test_sha_de_outro_repositorio_se_confere_la(self):
         outro = tempfile.TemporaryDirectory()
