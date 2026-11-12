@@ -178,7 +178,7 @@ para a especificação ser revisada antes do código:
    pelo nome da interface.
 4. Um commit por tecnologia, com cenas e capturas (seção acima) e o
    `README.org` da pasta (seção "Receita, fontes e registro de cada
-   passo").
+   mudança").
 
 ### Mudança numa especificação
 
@@ -224,7 +224,7 @@ pasta de versão se cria antes dela.
   (`react..react+lembrar.diff`), gravados por um script a partir da
   lista das arestas do grafo, só com os arquivos versionados (sem
   `dist/` nem `node_modules/`) e sem o `README.org` da pasta (seção
-  "Receita, fontes e registro de cada passo"), e conferidos por um
+  "Receita, fontes e registro de cada mudança"), e conferidos por um
   `--conferir`, como as capturas; cada um entra no commit da pasta de
   destino.
 
@@ -298,15 +298,15 @@ Passos do *delta spec*:
 
 A mudança não se porta para o código de `autorais/`, que é registro.
 
-## Receita, fontes e registro de cada passo
+## Receita, fontes e registro de cada mudança
 
 O código das interfaces é escrito por agentes de IA, e o caminho de um
 agente não é o de um programador humano. Por isso, todo agente que
-implementa uma interface ou faz nela uma mudança, uma refatoração ou um
-passo da terceira rodada fixa antes o que vai fazer, busca a forma
-numa ordem fixa de fontes e registra o caminho ao lado do código, para
-a análise da fase 2 ter os detalhes de cada passo (decisões do autor de
-2026-11-10, tcc-q6zr).
+implementa uma interface ou faz nela uma mudança, a refatoração e o
+passo da terceira rodada inclusive, fixa antes o que vai fazer, busca a
+forma numa ordem fixa de fontes e registra o caminho ao lado do código,
+para a análise da fase 2 ter os detalhes de cada mudança (decisões do
+autor de 2026-11-10, tcc-q6zr).
 
 ### O que se mede e o que é achado
 
@@ -376,8 +376,9 @@ seção por mudança dentro da rodada, na ordem dos commits, com o título
 "Mudança: <o que muda>", e não "Passo", que no `GLOSSARY.md` é a
 passagem de uma implementação a outra. O arquivo não é notação: a
 contagem de linhas da concisão (ADR 0017) e os `.diff` das comparações
-o deixam de fora. As pastas feitas antes de 2026-11-10 não o têm, e a
-mudança seguinte que parte de uma delas o escreve na pasta dele.
+o deixam de fora. As pastas feitas antes de 2026-11-10 nasceram sem
+ele, e a mudança seguinte que parte de uma delas o escreve na pasta
+dele.
 
 O que ele registra, em toda pasta:
 

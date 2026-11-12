@@ -1,12 +1,13 @@
 # Implementações de referência
 
 Referência. Que fonte da forma idiomática cada pasta de
-`interfaces-graficas/` seguiu, por mudança, para a análise ver de
-relance onde duas pastas seguem o mesmo exemplo. O link, a data, a
-licença e o que cada fonte valida ficam no `README.org` da pasta
-(`interfaces-graficas/AGENTS.md`, seção "Receita, fontes e registro de
-cada passo"), e a ordem das fontes, na skill `forma-idiomatica`. As
-pastas feitas antes de 2026-11-10 não têm registro e não entram.
+`interfaces-graficas/` seguiu na seleção do jogo do Placar ao Vivo
+(tcc-n2nx), para a análise ver de relance onde duas pastas seguem o
+mesmo exemplo. A nota não recebe entradas novas: o registro de cada
+pasta é o `README.org` dela, com o link, a data, a licença e o que cada
+fonte valida (`interfaces-graficas/AGENTS.md`, seção "Receita, fontes e
+registro de cada mudança"), e o cruzamento entre pastas sai das fontes
+dele (skill `forma-idiomatica`, que tem também a ordem das fontes).
 
 ## A seleção do jogo no Placar ao Vivo (tcc-n2nx)
 
@@ -16,7 +17,7 @@ da tecnologia (nível 1).
 
 | Pasta | Fontes | O que a pasta segue delas |
 |---|---|---|
-| `placar-ao-vivo/nucleo/web-component/` | MDN: "Keyboard-navigable JavaScript widgets", `KeyboardEvent.key`, `tabindex`, `aria-hidden`, `aria-current`, `HTMLElement.focus()`, `disabled` | o `tabindex="0"` e o `keydown` na linha, o `preventDefault()` do Espaço, a seta escondida do nome acessível, o foco passado ao botão habilitado |
-| `placar-ao-vivo/nucleo/lit/` | lit.dev: "Expressions", "Events", "Conditionals", "Lists", "Shadow DOM" (`@query`), "Reactive properties"; as do MDN do Web Component | o `?disabled`, o `@click` e o `@keydown` no *template*, o `nothing` no `aria-current` e no `dl` do detalhe, o `map` das linhas, o `@query` dos botões, o `@state()` da seleção |
-| `placar-ao-vivo/nucleo/react/` | react.dev: "Choosing the State Structure", "Manipulating the DOM with Refs", "Responding to Events", componentes comuns, "Conditional Rendering", "Rendering Lists"; as do MDN do Web Component | o código selecionado no estado e o jogo achado no corpo do componente (o `selectedId`), o `useRef` dos botões com o `focus()` no tratador, o `preventDefault()` do Espaço, o `&&` do `dl` do detalhe, a `key` de cada linha |
-| `placar-ao-vivo/nucleo/solid/` | docs.solidjs.com: "Event handlers", "Refs", "Conditional rendering", "List rendering", "Derived signals", `createSelector` (recusado); as do MDN do Web Component | o `onClick` e o `onKeyDown` na linha, o `ref` em variável `let`, o `<Show>` do `dl` do detalhe, o `<For>` das linhas, o jogo selecionado como função derivada |
+| `placar-ao-vivo/nucleo/web-component/` | MDN: "Keyboard-navigable JavaScript widgets", `KeyboardEvent.key`, `tabindex`, `aria-hidden`, `aria-current`, `HTMLElement.focus()`, `disabled` | o `tabIndex = 0` e o `keydown` na linha, o `preventDefault()` do Espaço, a seta escondida do nome acessível, o foco passado ao botão habilitado |
+| `placar-ao-vivo/nucleo/lit/` | lit.dev: "Expressions", "Events", "Conditionals", "Lists", "Shadow DOM" (`@query`), "Reactive properties"; quatro das do MDN do Web Component: `KeyboardEvent.key`, `tabindex`, `aria-hidden`, `HTMLElement.focus()` | o `?disabled`, o `@click` e o `@keydown` no *template*, o `nothing` no `aria-current` e no `dl` do detalhe, o `map` das linhas, o `@query` dos botões, o `@state()` da seleção |
+| `placar-ao-vivo/nucleo/react/` | react.dev: "Choosing the State Structure", "Manipulating the DOM with Refs", "Responding to Events", componentes comuns, "Conditional Rendering", "Rendering Lists"; três das do MDN do Web Component: `KeyboardEvent.key`, `tabindex`, `aria-hidden` | o código selecionado no estado e o jogo achado no corpo do componente (o `selecionado`, o `selectedId` do react.dev), o `useRef` dos botões com o `focus()` no tratador, o `preventDefault()` do Espaço, o `&&` do `dl` do detalhe, a `key` de cada linha |
+| `placar-ao-vivo/nucleo/solid/` | docs.solidjs.com: "Event handlers", "Refs", "Conditional rendering", "List rendering", "Derived signals", `createSelector` (recusado); quatro das do MDN do Web Component: `KeyboardEvent.key`, `tabindex`, `aria-hidden`, `HTMLElement.focus()` | o `onClick` e o `onKeyDown` na linha, o `ref` em variável `let`, o `<Show>` do `dl` do detalhe, o `<For>` das linhas, o jogo selecionado como função derivada |

@@ -253,18 +253,18 @@ autor se ele dita a célula.
 
 **O `README.org` de cada pasta lida.** Antes de escrever o guia, leia o
 `README.org` de cada pasta de implementação ou de versão da rodada, o
-registro do passo que o agente que a fez escreveu
+registro que os agentes que a fizeram ou mudaram escreveram
 (`interfaces-graficas/AGENTS.md`, seção "Receita, fontes e registro de
-cada passo"): a receita e o desvio dela, as APIs escolhidas e
-recusadas, o que o teste pegou e, na mudança, as edições na ordem, com
-o tipo, as repetições, o que se leu antes de editar e os erros pegos no
-meio. Esses fatos entram no guia como fatos citados de outro lugar
-(parágrafo acima), com o caminho do `README.org`, na DC que os usa: a
-ordem das edições e o que as acusou, na viscosidade de efeito dominó
-(ADR 0050), e o caminho do agente, como achado, e não como o sinal
-escrito da regra 2. O juízo que o agente tenha escrito ali não entra,
-pela regra 1. A pasta sem `README.org`, feita antes de 2026-11-10, se
-diz no cabeçalho do guia.
+cada mudança"): a receita e o desvio dela, as APIs escolhidas e
+recusadas, o que o teste pegou e, na mudança da segunda e da terceira
+rodada, as edições na ordem, com o tipo, as repetições, o que se leu
+antes de editar e os erros pegos no meio. Esses fatos entram no guia
+como fatos citados de outro lugar (parágrafo acima), com o caminho do
+`README.org`, na DC que os usa: a ordem das edições e o que as acusou,
+na viscosidade de efeito dominó (ADR 0050), e o caminho do agente, como
+achado, e não como o sinal escrito da regra 2. O juízo que o agente
+tenha escrito ali não entra, pela regra 1. A pasta sem `README.org`,
+feita antes de 2026-11-10, se diz no cabeçalho do guia.
 
 Código em linha até umas 35 colunas, porque o trecho em linha não quebra
 no celular e empurra a frase para fora da tela (medido em 2026-10-14); o

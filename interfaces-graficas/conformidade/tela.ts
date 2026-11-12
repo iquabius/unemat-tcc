@@ -72,10 +72,10 @@ export class Tela {
 
   // Outra aba: uma página nova no mesmo contexto do navegador, no mesmo
   // endereço e com o relógio falso do mesmo início; o contexto a fecha com o
-  // cenário. A tela da outra aba é da mesma classe que esta, e por isso a
-  // subclasse que a usa tem o construtor sem argumentos.
-  async outraAba(): Promise<this> {
-    const outra = new (this.constructor as new () => this)();
+  // cenário. A tela da outra aba vem do criar, que o cenário passa com os
+  // argumentos do construtor da subclasse.
+  async outraAba<T extends Tela>(criar: () => T): Promise<T> {
+    const outra = criar();
     await outra.abrir(
       await this.pagina.context().newPage(),
       this.pagina.url(),

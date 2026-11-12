@@ -1,13 +1,13 @@
 #+TITLE: Placar ao Vivo, Lit: a seleção do jogo
 
-Registro do passo que deu a esta pasta a seleção do jogo, o painel de
+Registro da mudança que deu a esta pasta a seleção do jogo, o painel de
 detalhe e a barra "Anterior"/"Próximo", na primeira rodada (tcc-n2nx),
 pela regra de =interfaces-graficas/AGENTS.md=, seção "Receita, fontes e
-registro de cada passo". O código anterior da pasta é de antes da regra
-e não tem registro. O passo do Web Component, que veio antes e mudou o
-domínio e o =estilo.css=, está em =../web-component/README.org=. O
-último item de "Passos feitos" registra um passo posterior, de
-2026-11-11: o =andar(passo)=.
+registro de cada mudança". O código anterior da pasta é de antes da
+regra e não tem registro. A mudança se fez antes no Web Component, num
+commit que mudou também o domínio e o =estilo.css=, e o registro dela
+está em =../web-component/README.org=. O último item de "Passos feitos"
+registra uma mudança posterior, de 2026-11-11: o =andar(passo)=.
 
 * Receita
 
