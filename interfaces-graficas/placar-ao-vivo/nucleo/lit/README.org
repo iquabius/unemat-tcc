@@ -27,8 +27,8 @@ registro dela está em =../web-component/README.org=.
 
 *** Objetivo
 
-    O painel guarda o código do jogo selecionado, nenhum na abertura, e
-    a tabela e o painel de detalhe leem e alteram essa seleção: o clique
+    O painel guarda o código do jogo selecionado, nenhum na abertura; a
+    tabela e o painel de detalhe leem essa seleção, e a alteram o clique
     numa linha, o Enter ou o Espaço com o foco nela, e o "Anterior" e o
     "Próximo" de uma barra logo depois da tabela. A seleção fica presa
     ao código, e não à posição da linha, e sai com o painel.

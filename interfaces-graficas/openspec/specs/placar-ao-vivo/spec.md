@@ -138,8 +138,8 @@ selecionado e, como na linha dele, o placar, o tempo, os gols novos e o
 palpite, com os rótulos "Placar", "Tempo", "Gols novos" e "Palpite", e
 acompanhar cada lote, para o usuário seguir um jogo sem procurá-lo na
 tabela. Sem jogo selecionado, ele mostra só "Nenhum jogo selecionado.". A
-tabela e o painel de detalhe leem e alteram a mesma seleção: uma seleção e
-duas vistas.
+tabela e o painel de detalhe leem a mesma seleção, que as linhas da tabela
+e a barra alteram: uma seleção e duas vistas.
 
 #### Scenario: 3 o painel de detalhe começa sem jogo
 
