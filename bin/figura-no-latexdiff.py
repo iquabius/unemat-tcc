@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """figura-no-latexdiff.py — mostra no PDF do latexdiff a figura TikZ que mudou.
 
-    latexdiff ... | bin/figura-no-latexdiff.py PICTUREENV DIR... >latexdiff.tex
+    latexdiff ... | bin/figura-no-latexdiff.py [--motor=pdflatex|lualatex] \\
+        PICTUREENV DIR... >latexdiff.tex
 
 O latexdiff deixa o tikzpicture fora da marcação (o PICTUREENV do
 bin/latexdiff-tcc.sh): marcando dentro do nó, parava o pdflatex ("A node
@@ -42,8 +43,10 @@ apagada e nova. A figura dentro de um comentário, de um código em linha
 ambientes_literais() do bin/marcar-quebras.py menos o tikzpicture: o
 minted, o verbatim, o lstlisting) é texto e fica como está.
 
-Antes de soltar, o filtro compila no pdflatex o .tex inteiro, como sai,
-com os DIR no TEXINPUTS (compilador()); por isso ele é o último do pipe do
+Antes de soltar, o filtro compila o .tex inteiro, como sai, com os DIR no
+TEXINPUTS (compilador()), no motor em que o PDF do latexdiff compila, que
+o --motor diz (o pdflatex, se ele falta): o .tex que só um dos motores
+compila passaria no outro. Por isso ele é o último do pipe do
 bin/latexdiff-tcc.sh. A velha volta com o preâmbulo da versão nova, e o
 que mudou nele (um estilo, um comando, uma cor que saiu, a aridade de um
 comando) pode deixá-la sem compilar; a palavra pintada num argumento que
@@ -57,8 +60,8 @@ que não compila sai sem pintura; cada recusa vira uma linha no stderr.
 Depois, o .tex inteiro com o que passou; se ainda falha, o .tex sai como
 sem o filtro. O .tex que não compila nem sem as figuras, como o texto não
 aprovado no meio de uma edição, sai com elas, porque o erro é de outro lugar; sem
-o pdflatex, nada se confere, e o .tex sai sem as figuras. A
-compilação do latexdiff do TCC leva uns 4,3 s (2026-10-29), uma vez a
+o motor, nada se confere, e o .tex sai sem as figuras. A compilação do
+latexdiff do TCC no pdflatex leva uns 4,3 s (2026-10-29), uma vez a
 cada .tex com figura mudada; quando ela falha, mais uma do .tex sem as
 figuras, uma de uns 2,4 s por versão e outra do .tex inteiro.
 
@@ -144,8 +147,8 @@ NOVA = re.compile(
 # do bin/latexdiff-tcc.sh, e não num comentário do preâmbulo.
 DOCUMENTO = re.compile(r"(?m)^\\begin\{document\}")
 # Segundos de cada compilação de teste: a do latexdiff do TCC leva uns
-# 4,3 s, e o limite só segura o pdflatex que trava, sem prender o latexdiff
-# ao vivo.
+# 4,3 s no pdflatex, e o limite só segura o motor que trava, sem prender o
+# latexdiff ao vivo.
 LIMITE = 60
 # O \label, que identifica a figura no pareamento.
 ROTULO = re.compile(r"\\label\{([^}]*)\}")
@@ -633,7 +636,7 @@ def emendar(m, grupos):
 def site_do_venv(inicio):
     """O site-packages do .venv mais próximo subindo de inicio, em cada
     pasta e no texto/ dela, ou None: a mesma busca do
-    texto/latex/latexmkrc, que este filtro não lê, porque chama o pdflatex
+    texto/latex/latexmkrc, que este filtro não lê, porque chama o motor
     sem o latexmk. É lá que está o pygments-styles do
     texto/requirements.txt, de onde vem o estilo do
     texto/latex/src_code.sty; sem ele no PYTHONPATH, o latexminted para
@@ -651,9 +654,10 @@ def site_do_venv(inicio):
     return None
 
 
-def compilador(diretorios):
-    """compila(documento): se o documento compila no pdflatex (None quando
-    não há pdflatex para rodar), com os
+def compilador(diretorios, motor="pdflatex"):
+    """compila(documento): se o documento compila no motor, o pdflatex ou o
+    lualatex em que o PDF do latexdiff compila (None quando não há o motor
+    para rodar), com os
     auxiliares num temporário e os diretórios à frente do TEXINPUTS (a
     classe e os estilos), e o shell escape restrito, em que o minted 3 do
     texto/latex/src_code.sty chama o latexminted: sem ele, o preâmbulo do
@@ -680,16 +684,16 @@ def compilador(diretorios):
                 ambiente["PYTHONPATH"] = pythonpath
             try:
                 return subprocess.run(
-                    ["pdflatex", "-draftmode", "-interaction=batchmode",
+                    [motor, "-draftmode", "-interaction=batchmode",
                      "-halt-on-error", "-shell-restricted",
                      "-output-directory=" + tmp, str(fonte)],
                     cwd=onde or tmp, env=ambiente,
                     capture_output=True, timeout=LIMITE).returncode == 0
             except subprocess.TimeoutExpired:
-                print("figura-no-latexdiff.py: o pdflatex passou de %d s" % LIMITE,
+                print("figura-no-latexdiff.py: o %s passou de %d s" % (motor, LIMITE),
                       file=sys.stderr)
                 return False
-            except OSError as erro:  # sem o pdflatex: None, nem sim nem não
+            except OSError as erro:  # sem o motor: None, nem sim nem não
                 print("figura-no-latexdiff.py: sem compilar (%s)" % erro, file=sys.stderr)
                 return None
 
@@ -750,7 +754,7 @@ def figuras(tex, picturenv, compila):
     if novo == corpo:
         return tex
     compilou = compila(testavel(documento(novo)))
-    if compilou is None:  # sem o pdflatex, nada se confere: sai sem as figuras
+    if compilou is None:  # sem o motor, nada se confere: sai sem as figuras
         return tex
     if compilou or not compila(testavel(tex)):
         return documento(novo)
@@ -777,14 +781,22 @@ def figuras(tex, picturenv, compila):
     return tex
 
 
+MOTORES = ("pdflatex", "lualatex")
+
+
 def main():
-    if len(sys.argv) < 2:
-        sys.exit("uso: figura-no-latexdiff.py PICTUREENV DIR... <latexdiff.tex >saida.tex")
+    args = sys.argv[1:]
+    motor = "pdflatex"
+    if args and args[0].startswith("--motor="):
+        motor = args.pop(0).removeprefix("--motor=")
+    if not args or motor not in MOTORES:
+        sys.exit("uso: figura-no-latexdiff.py [--motor=pdflatex|lualatex] PICTUREENV DIR..."
+                 " <latexdiff.tex >saida.tex")
     # Em bytes, com os que não são UTF-8 devolvidos como vieram: a leitura
     # nunca falha.
     tex = sys.stdin.buffer.read().decode("utf-8", "surrogateescape")
     try:
-        saida = figuras(tex, sys.argv[1], compilador(sys.argv[2:]))
+        saida = figuras(tex, args[0], compilador(args[1:], motor))
     except Exception as erro:  # o filtro com defeito não derruba o latexdiff
         print("figura-no-latexdiff.py: %r; o .tex sai sem as figuras" % erro,
               file=sys.stderr)

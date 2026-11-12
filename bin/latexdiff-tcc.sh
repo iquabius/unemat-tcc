@@ -3,7 +3,10 @@
 # latexdiff ao vivo (bin/latexdiff-ao-vivo.sh) e no latexdiff entre marcos
 # (bin/gerar-versao.sh). Roda no host (TeX Live).
 #
-#   uso:  bin/latexdiff-tcc.sh VELHO.tex NOVO.tex >latexdiff.tex
+#   uso:  bin/latexdiff-tcc.sh VELHO.tex NOVO.tex [MOTOR] >latexdiff.tex
+#
+# MOTOR é o pdflatex (o padrão) ou o lualatex, aquele em que quem chama
+# compila o PDF: o bin/figura-no-latexdiff.py confere nele as figuras.
 #
 # --flatten resolve os \input pelo diretório de cada tcc.tex;
 # --packages=biblatex, porque a classe carrega o biblatex e o latexdiff não a
@@ -50,8 +53,8 @@
 # "depois", com as palavras dos nós que saíram e entraram pintadas, só na
 # cor; a figura inteira nova ganha a moldura azul, e a apagada sai do
 # comentário, na vermelha (escolha do autor de 2026-10-29, entre quatro
-# protótipos). Ele vem por último para compilar no pdflatex o .tex inteiro,
-# como sai daqui: se não compila, a figura pintada que não compila sai sem
+# protótipos). Ele vem por último para compilar o .tex inteiro, como sai
+# daqui, no MOTOR: se não compila, a figura pintada que não compila sai sem
 # pintura e a velha que nem assim compila fica no comentário, e, se o .tex
 # ainda falha, ele sai como sem o filtro; o .tex que não compila nem sem
 # as figuras marcadas (o texto não aprovado no meio de uma edição) sai com
@@ -86,7 +89,11 @@
 # troca o termo simples por \TCCemph{termo}, um comando seguro que o
 # latexdiff não divide (--append-safecmd), e depois devolve o nome.
 set -euo pipefail
-[ $# -eq 2 ] || { echo "uso: $0 VELHO.tex NOVO.tex >latexdiff.tex" >&2; exit 2; }
+MOTOR=${3:-pdflatex}
+case "$#:$MOTOR" in
+  [23]:pdflatex | [23]:lualatex) ;;
+  *) echo "uso: $0 VELHO.tex NOVO.tex [pdflatex|lualatex] >latexdiff.tex" >&2; exit 2 ;;
+esac
 
 # O bin/anotar-latexdiff.py lê o PICTUREENV desta linha, na forma
 # PICT='PICTUREENV=...', para não pôr âncora dentro desses ambientes nem
@@ -133,5 +140,5 @@ latexdiff --flatten --packages=biblatex --config="$PICT" --config="$SIGLAS" \
   "$BIN/glossario-no-latexdiff.py" "$(dirname "$1")/glossario.tex" \
     "$(dirname "$2")/glossario.tex" |
   "$BIN/marcar-quebras.py" "${PICT#PICTUREENV=}" |
-  "$BIN/figura-no-latexdiff.py" "${PICT#PICTUREENV=}" \
+  "$BIN/figura-no-latexdiff.py" --motor="$MOTOR" "${PICT#PICTUREENV=}" \
     "$(cd "$(dirname "$2")" && pwd)" "$BIN/../texto/latex"

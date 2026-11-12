@@ -105,7 +105,7 @@ NOTA = (documento("""\
     """))
 
 
-def figura(no):
+def figura(no, preambulo=""):
     return documento(f"""\
     Antes da figura.
 
@@ -121,7 +121,7 @@ def figura(no):
     \\end{{figure}}
 
     Depois da figura.
-    """, "\\usepackage{tikz}\n\\usetikzlibrary{positioning}\n")
+    """, "\\usepackage{tikz}\n\\usetikzlibrary{positioning}\n" + preambulo)
 
 
 FIGURA = (figura("Beta"), figura("Gama"))
@@ -137,6 +137,7 @@ def sem_comentarios(tex):
 class Latexdiff(unittest.TestCase):
     CASO = None
     GLOSSARIO = (None, None)  # o glossario.tex ao lado de cada tcc.tex
+    MOTOR = None  # o terceiro argumento do script, quando há
 
     @classmethod
     def setUpClass(cls):
@@ -150,7 +151,7 @@ class Latexdiff(unittest.TestCase):
                 (cls.dir / lado / "glossario.tex").write_text(gloss, encoding="utf-8")
         latexdiff = subprocess.run(
             HOST + [str(SCRIPT), str(cls.dir / "velho/tcc.tex"),
-                    str(cls.dir / "novo/tcc.tex")],
+                    str(cls.dir / "novo/tcc.tex")] + ([cls.MOTOR] if cls.MOTOR else []),
             capture_output=True, text=True)
         if latexdiff.returncode != 0:
             raise RuntimeError(
@@ -159,12 +160,12 @@ class Latexdiff(unittest.TestCase):
         cls.erros = latexdiff.stderr
         (cls.dir / "latexdiff.tex").write_text(cls.tex, encoding="utf-8")
 
-    def compila(self, vezes=1):
+    def compila(self, vezes=1, motor="pdflatex"):
         """Compila o .tex e devolve o .log; o glossário só sai na segunda."""
         for _ in range(vezes):
             pdf = subprocess.run(
-                HOST + ["sh", "-c", 'cd "$1" && exec pdflatex -interaction=nonstopmode '
-                        '-halt-on-error latexdiff.tex', "sh", str(self.dir)],
+                HOST + ["sh", "-c", 'cd "$1" && exec "$2" -interaction=nonstopmode '
+                        '-halt-on-error latexdiff.tex', "sh", str(self.dir), motor],
                 capture_output=True, text=True)
             erros = [linha for linha in pdf.stdout.splitlines()
                      if linha.startswith("!")]
@@ -223,6 +224,33 @@ class FiguraTikzAlterada(Latexdiff):
         self.assertIn("\\node[right=of a] (b) {\\DIFdelfig{Beta}};", texto)
         self.assertIn("\\begin{tikzpicture}[DIFaddfigura=depois]", texto)
         self.assertIn("\\node[right=of a] (b) {\\DIFaddfig{Gama}};", texto)
+
+
+# A velha usa o \velho, que o preâmbulo novo só define no LuaLaTeX: à
+# mostra, ela só compila nele.
+SO_NO_LUALATEX = (figura("\\velho", "\\newcommand\\velho{Beta}\n"),
+                  figura("Gama", "\\ifdefined\\directlua\\newcommand\\velho{Beta}\\fi\n"))
+
+
+class FiguraConferidaNoLuaLaTeX(Latexdiff):
+    """O filtro das figuras confere no motor do PDF: no LuaLaTeX, a velha
+    que o pdflatex recusaria sai à mostra."""
+    CASO = SO_NO_LUALATEX
+    MOTOR = "lualatex"
+
+    def test_velha_a_mostra_e_compila(self):
+        self.assertIn("[DIFdelfigura=antes]", sem_comentarios(self.tex))
+        self.compila(motor="lualatex")
+
+
+class FiguraConferidaNoPdflatex(Latexdiff):
+    """Sem o motor, o filtro confere no pdflatex, e a velha que só o
+    LuaLaTeX compila fica no comentário."""
+    CASO = SO_NO_LUALATEX
+
+    def test_velha_no_comentario(self):
+        self.assertNotIn("[DIFdelfigura=antes]", sem_comentarios(self.tex))
+        self.compila()
 
 
 SEM_FIGURA = documento("""\
