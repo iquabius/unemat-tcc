@@ -190,9 +190,10 @@ mensalidade de serviço, e a documentação do React em português diz
 "inscrição" e "inscrever")
 
 **Combinação de eventos**:
-O eixo da exigência de coordenação que combina no tempo eventos de várias
-fontes: a espera depois da última tecla, o cancelamento, a ordem das
-respostas (Banken, Meijer e Gousios, 2018, p. 753 e 758; Garnock-Jones, 2017,
+O eixo da exigência de coordenação que junta no tempo fluxos de eventos de
+várias fontes, como os das teclas digitadas e os das requisições de rede:
+a espera depois da última tecla, o cancelamento, a ordem das respostas
+(Banken, Meijer e Gousios, 2018, p. 753 e 758; Garnock-Jones, 2017,
 p. 224-225; Meijer, 2012, p. 67 e 72; Meyerovich et al., 2009, p. 1, 4, 5 e 8).
 _Avoid_: orquestração de eventos (o nome até 2026-10-30, quando
 orquestração passou a nomear o eixo do modelo de programação: a
@@ -200,7 +201,10 @@ exigência é o que a interface pede, e a orquestração, como o código o
 escreve); coordenação de eventos (coordenar cobre também o estado,
 Edwards, 2009); em curso, para a requisição ou a tentativa que espera
 resposta (até 2026-10-16: "em andamento" é a forma das telas
-brasileiras)
+brasileiras); combinar no tempo, para o verbo da definição (até
+2026-11-12: "juntar" segue o merge de Banken, Meijer e Gousios, 2018,
+p. 753, e o mergeE de Meyerovich et al., 2009, p. 4, e não repete o
+nome do termo)
 
 **Gerenciamento de estado**:
 O eixo da exigência de coordenação que diz quanto depende de cada estado:
