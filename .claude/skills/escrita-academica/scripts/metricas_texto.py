@@ -7,8 +7,8 @@ Uso: metricas_texto.py ARQUIVO [ARQUIVO...] [--max-palavras 35] [--max-frases-pa
 
 Remove a marcação, divide o texto em parágrafos e frases e relata, com arquivo:linha:
 frases longas, parágrafos longos, voz passiva analítica, nominalizações, expressões
-prolixas, valorativas ou vagas, "o mesmo" anafórico, "onde" não locativo e palavras
-repetidas no mesmo parágrafo. Com --orcamento [N], abre com uma tabela por parágrafo
+prolixas, valorativas ou vagas, "o mesmo" anafórico, todo "onde" do texto corrido
+(para conferir se indica lugar) e palavras repetidas no mesmo parágrafo. Com --orcamento [N], abre com uma tabela por parágrafo
 (palavras e fontes distintas) e o total contra N palavras, para a passada de corte, e
 marca o parágrafo curto ao lado de um longo e as fontes citadas em mais de um
 parágrafo, para o rebalanceamento que a fecha. As fontes se leem pelo
@@ -186,6 +186,30 @@ def ler_glossario(caminho):
     return entradas
 
 
+def carregados(mestre):
+    """Arquivos de entradas que existem e que o mestre carrega com \\loadglsentries,
+    relativos à pasta dele, na ordem das linhas, sem o que vem depois de um % sem
+    barra invertida antes; nenhum, se o mestre não se abre em UTF-8."""
+    try:
+        texto = mestre.read_text(encoding="utf-8")
+    except (UnicodeDecodeError, OSError):
+        return []
+    if "\\loadglsentries" not in texto:
+        return []
+    alvos = []
+    for l in texto.splitlines():
+        for m in CARREGA_GLS.finditer(re.sub(r"(?<!\\)%.*$", "", l)):
+            alvo = mestre.parent / m.group(1).strip()
+            alvos.append(alvo if alvo.suffix else alvo.with_suffix(".tex"))
+    return [alvo for alvo in alvos if alvo.is_file()]
+
+
+def distancia(a, b):
+    """Pastas que se sobem de a e se descem até chegar a b."""
+    comum = len(Path(os.path.commonpath([a, b])).parts)
+    return len(a.parts) + len(b.parts) - 2 * comum
+
+
 def achar_glossarios(arquivo):
     """Arquivos de entradas: os de --glossario ou, sem eles, os que os mestres carregam
     com \\loadglsentries, relativos à pasta do mestre.
@@ -197,7 +221,9 @@ def achar_glossarios(arquivo):
     que existe. Valem só os mestres das pastas mais perto do arquivo, contando as
     pastas que se sobem e se descem de uma à outra, e os empatados juntos: a cópia dos
     fontes que uma ferramenta deixa numa pasta mais longe do arquivo que o original
-    fica de fora."""
+    fica de fora. Pelo mesmo corte, o documento que divide os \\loadglsentries por
+    mestres a distâncias diferentes do arquivo perde os dos mais longe, e os
+    glossários dele vão por --glossario."""
     if GLOSSARIO_OPCAO:
         return GLOSSARIO_OPCAO
     pasta = Path(arquivo).resolve().parent
@@ -205,43 +231,35 @@ def achar_glossarios(arquivo):
     mestres = []   # (distância, glossários que os mestres da pasta carregam)
     for d, subs, nomes in os.walk(raiz):
         subs[:] = sorted(s for s in subs if not s.startswith(".") and s not in ("node_modules", "build", "tmp"))
-        carrega = []
-        for nome in sorted(nomes):
-            if not nome.endswith((".tex", ".org")):
-                continue
-            try:
-                texto = (Path(d) / nome).read_text(encoding="utf-8")
-            except (UnicodeDecodeError, OSError):
-                continue
-            if "\\loadglsentries" not in texto:
-                continue
-            for l in texto.splitlines():
-                for m in CARREGA_GLS.finditer(re.sub(r"(?<!\\)%.*$", "", l)):
-                    alvo = Path(d) / m.group(1).strip()
-                    if not alvo.suffix:
-                        alvo = alvo.with_suffix(".tex")
-                    if alvo.is_file() and alvo not in carrega:
-                        carrega.append(alvo)
+        carrega = [g for nome in sorted(nomes) if nome.endswith((".tex", ".org"))
+                   for g in carregados(Path(d) / nome)]
         if carrega:
-            comum = len(Path(os.path.commonpath([pasta, d])).parts)
-            distancia = len(pasta.parts) + len(Path(d).parts) - 2 * comum
-            mestres.append((distancia, carrega))
-    perto = min((distancia for distancia, _ in mestres), default=None)
-    achados = []
-    for distancia, carrega in mestres:
-        if distancia == perto:
-            achados += [a for a in carrega if a not in achados]
-    return achados
+            mestres.append((distancia(pasta, Path(d)), carrega))
+    perto = min((dist for dist, _ in mestres), default=None)
+    return list(dict.fromkeys(g for dist, carrega in mestres if dist == perto for g in carrega))
+
+
+def _glossario_e_conflitos(arquivo):
+    """Entradas dos glossários do arquivo, juntas na ordem da busca, e os rótulos que
+    os glossários definem com formas diferentes, como (rótulo, glossários que o
+    definem, na ordem da leitura): o último lido vence, e o glossaries recusa o rótulo
+    repetido no preâmbulo, onde o \\loadglsentries o define."""
+    caminhos = tuple(achar_glossarios(arquivo))
+    if caminhos in _glossarios:
+        return _glossarios[caminhos]
+    entradas, definem, em_conflito = {}, {}, set()
+    for c in caminhos:
+        for rotulo, formas in ler_glossario(c).items():
+            if entradas.get(rotulo, formas) != formas:
+                em_conflito.add(rotulo)
+            entradas[rotulo] = formas
+            definem.setdefault(rotulo, []).append(c)
+    _glossarios[caminhos] = entradas, [(r, definem[r]) for r in definem if r in em_conflito]
+    return _glossarios[caminhos]
 
 
 def glossario(arquivo):
-    caminhos = tuple(achar_glossarios(arquivo))
-    if caminhos not in _glossarios:
-        entradas = {}
-        for c in caminhos:
-            entradas.update(ler_glossario(c))
-        _glossarios[caminhos] = entradas
-    return _glossarios[caminhos]
+    return _glossario_e_conflitos(arquivo)[0]
 
 
 def expandir_siglas(fonte, org, entradas, apagar=False):
@@ -570,10 +588,13 @@ def analisar(arquivos, max_palavras, max_frases_par):
     comprimentos = []
 
     avisos_siglas = {}
+    conflitos = {}   # do glossário, e não do arquivo: um aviso por rótulo e glossários
     for arq in arquivos:
         nome = Path(arq).name
         for titulo, itens, rodape in siglas(arq):
             avisos_siglas.setdefault((titulo, rodape), []).extend(itens)
+        for rotulo, definem in _glossario_e_conflitos(arq)[1]:
+            conflitos[rotulo, tuple(definem)] = None
         for par in paragrafos(arq):
             fs = frases(par)
             if len(fs) > max_frases_par:
@@ -681,6 +702,12 @@ def analisar(arquivos, max_palavras, max_frases_par):
             p(f"## {titulo}\n")
             p("\n".join(f"- {x}" for x in itens))
             p(f"{rodape}\n" if rodape else "")
+    if conflitos:
+        p("## Rótulos com formas diferentes em mais de um glossário\n")
+        for rotulo, definem in conflitos:
+            p(f"- {rotulo}: {', '.join(map(os.path.relpath, definem))}; vale a de {os.path.relpath(definem[-1])}")
+        p("Vale o último lido. Se um dos glossários é cópia ou de outro documento, passe os certos por "
+          "--glossario.\n")
     secao("Palavras repetidas 3+ vezes no mesmo parágrafo", repeticoes,
           lambda x: f"- {x[0]}: " + ", ".join(f"{w} ×{c}" for w, c in x[1]), limite=15)
     return "\n".join(out)
@@ -948,10 +975,10 @@ def regras_metodologia(arquivos, linhas):
         elif outro:
             out.append(f"⚠ classificação, {nome_c}: o termo só aparece em frase que não fala deste "
                        f"trabalho ({outro[0][0]}, \"{outro[0][1]}\"); a classificação está dita? "
-                       "(Wazlawick, em estrutura-academica.md)")
+                       "(estrutura-academica.md, seção \"Metodologia\")")
         else:
             out.append(f"⚠ classificação, {nome_c}: nenhum termo; só vale com a descrição concreta do "
-                       "que foi feito (Wazlawick, em estrutura-academica.md)")
+                       "que foi feito (estrutura-academica.md, seção \"Metodologia\")")
     for rotulo, padrao, fonte in (
             ("instrumentos e dados", METODO_INSTRUMENTO, "estrutura-academica.md: como os dados foram obtidos"),
             ("critérios de análise", METODO_CRITERIO, "estrutura-academica.md: critérios definidos antes dos resultados"),
@@ -1017,7 +1044,8 @@ def main():
     ap.add_argument("--parte", action="append", choices=PARTES, default=[],
                     help="regras da parte (repetível); troca o relatório geral pelas regras")
     ap.add_argument("--linhas", metavar="INI-FIM",
-                    help="com --parte, só os parágrafos que começam nessas linhas")
+                    help="com --parte, só os parágrafos que começam nessas linhas (a lista do resumo "
+                         "e os itens de objetivo, pelas próprias linhas)")
     a = ap.parse_args()
     for g in a.glossario:
         if not Path(g).is_file():

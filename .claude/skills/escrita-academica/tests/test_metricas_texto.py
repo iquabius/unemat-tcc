@@ -318,6 +318,16 @@ class DescobertaDoGlossario(Projeto):
         self.assertEqual(mt.achar_glossarios(f), [self.raiz / "latex/siglas.tex"])
         self.assertEqual(self.texto(f), ["Dimensão Cognitiva (DC), do inglês Cognitive Dimension."])
 
+    def test_copia_mais_perto_que_o_mestre_vence(self):
+        # A distância é heurística: a cópia na pasta do texto fica mais perto que o
+        # mestre em latex/ e toma o lugar dele.
+        self.com_glossario()
+        self.grava("texto/siglas.tex", "\\newglossaryentry{pr}{text={PR}, first={PR da cópia}}\n")
+        self.grava("texto/tcc.tex", "\\loadglsentries{siglas}\n")
+        f = self.grava("texto/a.org", "[[gls:pr]].\n")
+        self.assertEqual(mt.achar_glossarios(f), [self.raiz / "texto/siglas.tex"])
+        self.assertEqual(self.texto(f), ["PR da cópia."])
+
     def test_cada_documento_usa_o_mestre_mais_perto(self):
         # Dois documentos no mesmo projeto não juntam os glossários.
         self.grava("tese/siglas.tex", "\\newglossaryentry{x}{text={X da tese}}\n")
@@ -338,6 +348,27 @@ class DescobertaDoGlossario(Projeto):
         self.assertEqual(mt.achar_glossarios(f), [self.raiz / "latex/siglas.tex",
                                                   self.raiz / "termos/termos.tex"])
         self.assertEqual(self.texto(f), ["termo e programação reativa (PR)."])
+
+    def test_rotulo_com_formas_diferentes_nos_empatados_gera_aviso(self):
+        # Os três mestres empatam e se leem pelo nome da pasta; o glossário do meio
+        # (termos/) muda a forma de pr, e vale o último lido (zeta/), que o aviso diz.
+        self.com_glossario()
+        termos = GLOSSARIO.replace(r"first={\emph{programação reativa} (PR)}", "first={PR de termos}")
+        self.assertNotEqual(termos, GLOSSARIO)
+        self.grava("termos/termos.tex", termos)
+        self.grava("termos/mestre.tex", "\\loadglsentries{termos}\n")
+        self.grava("zeta/termos.tex", GLOSSARIO)
+        self.grava("zeta/mestre.tex", "\\loadglsentries{termos}\n")
+        f = self.grava("texto/a.org", "[[gls:pr]].\n")
+        self.assertEqual(self.texto(f), ["programação reativa (PR)."])   # zeta é o último lido
+        b = self.grava("texto/b.org", "[[gls:pr]].\n")
+        rel = mt.analisar([str(f), str(b)], 35, 8)
+        avisos = [l for l in rel.splitlines() if l.startswith("- pr: ")]
+        # um aviso só, com os dois arquivos medidos; as outras entradas têm as mesmas formas
+        self.assertEqual(len(avisos), 1, rel)
+        self.assertNotIn("- dc: ", rel)
+        self.assertRegex(avisos[0], r"^- pr: \S*latex/siglas\.tex, \S*termos/termos\.tex, "
+                                    r"\S*zeta/termos\.tex; vale a de \S*zeta/termos\.tex$")
 
     def test_opcao_glossario_tem_precedencia(self):
         self.com_glossario()
@@ -479,6 +510,12 @@ class VerificacaoSemGlossario(Projeto):
         self.assertEqual(self.avisos(f), {
             "Siglas usadas antes da definição entre parênteses": ["a.org:1: PR, definida só na linha 2"],
             "Siglas sem definição entre parênteses no arquivo": ["TCC (a.org:3)"]})
+
+    def test_link_sem_glossario_conta_o_rotulo_e_vale_a_definicao_entre_parenteses(self):
+        f = self.grava("a.org", "Uma [[gls:pr]] e a PR.\n")
+        self.assertEqual(self.texto(f), ["Uma pr e a PR."])
+        self.assertEqual(self.avisos(f), {
+            "Siglas sem definição entre parênteses no arquivo": ["PR (a.org:1)"]})
 
 
 class Relatorios(Projeto):
@@ -662,6 +699,13 @@ class RegrasPorParte(Projeto):
         self.assertIn("não termina em ponto, separadas por vírgula", rel)
         self.assertIn("⚠ r.org:1: primeira pessoa", rel)
 
+    def test_resumo_so_acha_a_primeira_pessoa_pelo_pronome(self):
+        # O verbo sem o pronome passa: a terceira pessoa se confere lendo.
+        f = self.grava("r.org", "Comparamos notações. Nós medimos.\n\nPalavras-chave: um; dois.\n")
+        rel = self.regras(f, "resumo")
+        self.assertIn("primeira pessoa, \"Nós medimos.\"", rel)
+        self.assertEqual(rel.count("primeira pessoa"), 1)
+
     def test_resumo_sem_palavras_chave_e_com_lista(self):
         f = self.grava("r.org", "O resumo:\n- um item\n- outro item\n")
         rel = self.regras(f, "resumo")
@@ -744,6 +788,21 @@ class RegrasPorParte(Projeto):
     def test_linhas_restringem_o_trecho(self):
         f = self.grava("p.org", "Como diferem?\n\nOutro parágrafo.\n")
         self.assertIn("⚠ nenhuma frase com ponto", self.regras(f, "problema", (3, 3)))
+
+    def test_linhas_tomam_o_paragrafo_inteiro_pela_linha_inicial(self):
+        f = self.grava("p.org", "Como diferem?\nE ainda?\n")
+        rel = self.regras(f, "problema", (1, 1))
+        self.assertIn("p.org:1: Como diferem?", rel)
+        self.assertIn("p.org:2: E ainda?", rel)
+        self.assertIn("⚠ nenhuma frase com ponto", self.regras(f, "problema", (2, 2)))
+
+    def test_linhas_na_lista_do_resumo_e_nos_itens_de_objetivo_valem_por_linha(self):
+        r = self.grava("r.org", "O resumo:\n- um item\n\nPalavras-chave: um; dois.\n")
+        self.assertNotIn("✗ lista no resumo", self.regras(r, "resumo", (1, 1)))
+        self.assertIn("✗ lista no resumo", self.regras(r, "resumo", (2, 2)))
+        o = self.grava("o.org", "Os passos:\n- estudar o tema\n")   # sem "objetivo": só o item conta
+        self.assertNotIn("\"estudar\"", self.regras(o, "objetivos", (1, 1)))
+        self.assertIn("\"estudar\"", self.regras(o, "objetivos", (2, 2)))
 
     def test_linha_de_comando_com_partes(self):
         f = self.grava("p.org", "Como diferem?\n")

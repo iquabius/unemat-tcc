@@ -9,61 +9,80 @@ edição, e como “corrigir” quando a regra for estável.
 
 | Norma | Assunto |
 |---|---|
-| NBR 14724:2011 | Estrutura e apresentação de trabalhos acadêmicos |
+| NBR 14724:2024 | Estrutura e apresentação de trabalhos acadêmicos |
 | NBR 10520:2023 | Citações em documentos |
-| NBR 6023:2018 | Referências |
-| NBR 6028:2021 | Resumo e abstract |
+| NBR 6023:2025 | Referências |
+| NBR 6028:2021 | Resumo, resenha e recensão |
 | NBR 6024:2012 | Numeração progressiva das seções |
 | NBR 6027:2012 | Sumário |
 
 ## Citações (NBR 10520)
 
-- **Sistema autor-data**: sobrenome, ano e, para citação direta, página:
-  (Salvaneschi *et al.*, 2014, p. 3). Na edição de 2023, a autoria dentro dos
-  parênteses passou a ser grafada em maiúsculas e minúsculas, como fora deles;
-  textos e estilos bibliográficos anteriores usam CAIXA ALTA entre parênteses.
-  O que importa é a consistência com a edição adotada pela instituição.
+- **Sistema autor-data**: sobrenome, ano e, para citação direta, página ou
+  localização, se houver: (Salvaneschi *et al.*, 2014, p. 3). Na edição de
+  2023, a autoria dentro dos parênteses passou a ser grafada em
+  maiúsculas e minúsculas, como fora deles (a sigla de entidade segue em
+  maiúsculas); textos e estilos bibliográficos anteriores usam
+  CAIXA ALTA entre parênteses. Siga a edição e o manual que a instituição
+  adota, e use a mesma forma no texto inteiro.
 - **Citação direta curta (até 3 linhas)**: entre aspas duplas, no corpo do
-  texto, **com página**. A página é a da publicação (paginação dos anais ou do
-  periódico), não a do PDF: “p. 2” em um artigo que ocupa as p. 925–932 dos
-  anais está errado. Compare com o campo `pages` do `.bib`; se não bater, peça
-  ao autor que confira — não calcule nem adivinhe a página.
-- **Citação direta longa (mais de 3 linhas)**: parágrafo próprio, recuo de 4 cm
-  da margem esquerda, fonte menor, espaçamento simples, sem aspas.
+  texto, **com página ou localização, se houver** (“local.” antes do
+  localizador da publicação eletrônica; no documento sem paginação, a
+  localização como consta nele). A página é a da publicação (paginação dos
+  anais ou do periódico), não a do PDF: “p. 2” em um artigo que ocupa as
+  p. 925–932 dos anais está errado. Compare com o campo `pages` do `.bib`; se
+  não bater, peça ao autor que confira — não calcule nem adivinhe a página.
+- **Citação direta longa (mais de 3 linhas)**: parágrafo próprio, com recuo
+  padronizado em relação à margem esquerda (recomenda-se 4 cm, que deixou de
+  ser obrigatório na edição de 2023), fonte menor, espaçamento simples, sem
+  aspas.
 - **Supressões** com `[...]`; **interpolações** entre colchetes; **destaques**
-  com “grifo nosso” ou “grifo do autor”.
-- **Tradução** feita pelo autor do trabalho: indicar “tradução nossa” junto à
-  referência da citação.
+  com “grifo nosso” ou “grifo próprio”, como último elemento da chamada; o
+  destaque que já está no original dispensa a indicação.
+- **Tradução** feita pelo autor do trabalho: “tradução nossa” ou “tradução
+  própria”, como último elemento da chamada da citação.
 - **Citação de citação**: “apud”; use só quando o original for realmente
   inacessível. Só sugira apud se souber, por leitura da fonte, que o dado vem
   de terceiros; do contrário, peça ao autor que confira.
 - **Citação indireta** (paráfrase): página opcional; deve ser paráfrase de
   verdade, não cópia com palavras trocadas.
-- **Vários trabalhos na mesma citação**: separados por ponto e vírgula, em ordem
-  consistente (alfabética ou cronológica, conforme a edição da norma e o manual
-  da instituição). Em biblatex, `sortcites=true` ordena automaticamente.
+- **Vários trabalhos na mesma citação**: nas citações indiretas, os documentos
+  de autores diferentes citados juntos dentro dos parênteses vão separados
+  por ponto e vírgula, e recomenda-se a ordem alfabética; os de uma mesma
+  autoria em anos diferentes levam as datas em ordem cronológica, separadas
+  por vírgula. Em biblatex, `sortcites=true` ordena automaticamente.
 - **Autoria**: até três autores, todos são indicados; com quatro ou mais, pode-se
-  usar o primeiro seguido de *et al.* Em biblatex, isso corresponde a
-  `maxcitenames=3` (um valor menor gera “et al.” com três autores).
+  usar o primeiro seguido de *et al.* Em biblatex, o limiar se configura com
+  `maxcitenames=3`; confira no PDF a lista que sai.
 
 ## Referências (NBR 6023)
 
-- Todas as obras citadas devem constar nas referências, e só elas (a menos que
-  haja seção de “bibliografia consultada”).
-- Documentos on-line: “Disponível em: <URL>. Acesso em: dd mmm. aaaa.”
-- DOI, quando existir, deve ser informado — também facilita a verificação.
-- Verifique metadados incompletos no .bib: editora, local, páginas, volume e
+- Todas as obras citadas devem constar nas referências, e só elas; na citação
+  de citação (apud), entra só a fonte consultada.
+- Documentos on-line: “Disponível em:” com o endereço, sem `< >` nos exemplos
+  dos guias da edição de 2025, e “Acesso em:” com a data (“Acesso em: 18 mar.
+  2010.”).
+- DOI, se houver: é elemento complementar, e não obrigatório, no guia da
+  Unicamp; o manual da PUC-SP o acrescenta ao artigo de periódico em meio
+  eletrônico. Informe-o quando existir, porque também facilita a verificação.
+- Verifique metadados incompletos no .bib pelos elementos essenciais do tipo
+  de documento, que variam com ele: editora, local, páginas, volume e
   número, edição. URLs de busca (p. ex., links do Google Books com parâmetros
   de consulta) não são endereço estável: prefira DOI ou URL canônica.
 
 ## Estrutura (NBR 14724)
 
-- Pré-textuais: capa, folha de rosto, (errata), folha de aprovação, (dedicatória,
-  agradecimentos, epígrafe), resumo, abstract, listas, sumário.
+Entre parênteses, os opcionais.
+
+- Parte externa: capa, (lombada).
+- Pré-textuais: folha de rosto, (errata), folha de aprovação, (dedicatória,
+  agradecimentos, epígrafe), resumo na língua vernácula, resumo em língua
+  estrangeira, (listas de ilustrações, de tabelas, de abreviaturas e siglas,
+  de símbolos), sumário.
 - Textuais: introdução, desenvolvimento, conclusão.
 - Pós-textuais: referências, (glossário, apêndices, anexos, índice).
-- Siglas: definidas na primeira ocorrência no texto; lista de siglas se houver
-  muitas.
+- Siglas: definidas na primeira ocorrência no texto; a lista de abreviaturas
+  e siglas é opcional.
 - Ilustrações e tabelas: identificação na parte superior (tipo, número,
   título) e fonte na parte inferior, mesmo que seja “elaborado pelo autor”.
 
@@ -77,7 +96,12 @@ edição, e como “corrigir” quando a regra for estável.
   vírgula e terminados por ponto, iniciados em minúscula, exceto nomes
   próprios e científicos (deve).
 - Fonte: guia da UNESP Marília sobre a NBR 6028:2021, p. 5, 10-14 do PDF.
-  `scripts/metricas_texto.py --parte resumo` confere essas regras.
+  `scripts/metricas_texto.py --parte resumo` confere o parágrafo único, a
+  lista, as 150 a 500 palavras, a linha das palavras-chave e o formato
+  dela (lista só com vírgulas, ponto final, inicial maiúscula) e os
+  pronomes de primeira pessoa (eu, nós, meu, nosso e flexões); o verbo
+  na primeira pessoa sem o pronome ("comparamos") passa, e a terceira
+  pessoa se confere lendo.
 
 ## Em LaTeX e Org-mode
 
