@@ -13,10 +13,10 @@
 # label text", pesquisa de 2026-10-24); com ele, a figura velha sai
 # comentada e a nova inteira, e o bin/figura-no-latexdiff.py mostra as duas
 # (abaixo). O git latexdiff do readme.org repete o --packages e o
-# PICTUREENV, sem as siglas, as figuras, o ¶ das quebras, os marcadores do
-# realce e a troca dos comandos de fonte; lá, o --exclude-safecmd=realce
-# deixa o \realce fora do \DIFadd, e o trecho que só ganhou o realce sai
-# apagado e reescrito.
+# PICTUREENV, sem as siglas, as figuras, o ¶ das quebras com a fusão da
+# removida, os marcadores do realce e a troca dos comandos de fonte; lá, o
+# --exclude-safecmd=realce deixa o \realce fora do \DIFadd, e o trecho que
+# só ganhou o realce sai apagado e reescrito.
 #
 # Siglas do glossaries (ADR 0027, L5): o latexdiff não sabe compor \gls,
 # \glspl, \Gls e \Glspl dentro do \DIFdel e os comentava, e a sigla sumia do
@@ -61,9 +61,11 @@
 #
 # Quebra de parágrafo inserida ou removida: o latexdiff a trata como comando
 # e não a marca. O bin/marcar-quebras.py, antes do filtro das figuras, põe
-# um ¶ na cor da mudança no fim do parágrafo que a quebra fecha, e pula as
-# listagens e as figuras: recebe daqui o PICTUREENV, a que junta o verbatim
-# e o lstlisting.
+# um ¶ na cor da mudança onde a quebra entrou ou saiu, e pula as listagens
+# e as figuras: recebe daqui o PICTUREENV, a que junta o verbatim e o
+# lstlisting. A quebra inserida continua quebrando o parágrafo, e a
+# removida sai do PDF, com o ¶ no meio do parágrafo juntado; depois de um
+# título, de uma tabela ou de uma lista, o \ifhmode cala o ¶.
 #
 # Glossário pós-textual (ADR 0047): ele entra pelo \loadglsentries do
 # preâmbulo, que o --flatten não expande, e o latexdiff não marca no PDF o

@@ -4,10 +4,12 @@ da saída do latexdiff 1.4.0 (2026-10-08) para dois parágrafos fundidos, um
 dividido, um apagado inteiro e um inserido inteiro, uma sequência de linhas
 em branco inserida, uma listagem minted inserida e outra apagada e uma
 figura tikzpicture inserida e outra apagada (construídas pelo rastro do
-minted). O trecho
-do float é construído: o latexdiff abre a tabela com \\DIFaddbegin, sem FL,
-e usa \\DIFaddFL só no conteúdo; o teste cobre os blocos FL do latexdiff
-entre os marcos antigos (v0.1..v0.4).
+minted). São construídos sobre esse rastro a sequência de linhas em
+branco apagada e a figura apagada que passa também pelo
+bin/figura-no-latexdiff.py. O trecho do float é construído: o latexdiff
+abre a tabela com \\DIFaddbegin, sem FL, e usa \\DIFaddFL só no
+conteúdo; o teste cobre os blocos FL do latexdiff entre os marcos
+antigos (v0.1..v0.4).
 
     python3 -m unittest discover -s bin -p 'test_*.py'
 """
@@ -45,8 +47,10 @@ def marcar(texto):
 
 
 class Marcar(unittest.TestCase):
-    def test_quebra_removida_ganha_pilcrow_riscado_antes_da_linha_em_branco(self):
-        # O \\ifhmode cala o ¶ depois de título, tabela ou lista, onde a linha
+    def test_quebra_removida_ganha_pilcrow_riscado_no_meio_do_paragrafo(self):
+        # A linha em branco vira "%", e o parágrafo continua, com o ¶ entre
+        # "gama." e "Delta", e o espaço depois dele, o "\\ ". O
+        # \\ifhmode cala o ¶ depois de título, tabela ou lista, onde a linha
         # em branco não fecha parágrafo: o TeX decide, não o filtro.
         tex = PREAMBULO + """Alfa beta gama.
 \\DIFdelbegin %DIFDELCMD < 
@@ -56,10 +60,31 @@ class Marcar(unittest.TestCase):
 """
         self.assertEqual(marcar(tex), PREAMBULO + """Alfa beta gama.
 \\DIFdelbegin %DIFDELCMD < 
-\\ifhmode\\DIFdel{\\P}\\fi
-
+\\ifhmode\\DIFdel{\\P}\\ \\fi
+%
 %DIFDELCMD < %%%
 \\DIFdelend Delta epsilon zeta.
+""")
+
+    def test_sequencia_de_linhas_em_branco_removida_some_inteira(self):
+        # Uma linha em branco que sobrasse da sequência quebraria o
+        # parágrafo sozinha. Trecho construído: o latexdiff 1.4.0 deixa
+        # uma linha só na sequência apagada (2026-11-11), e o filtro não
+        # deve contar com isso.
+        tex = PREAMBULO + """Alfa beta.
+\\DIFdelbegin %DIFDELCMD < 
+
+
+%DIFDELCMD < %%%
+\\DIFdelend Gama delta.
+"""
+        self.assertEqual(marcar(tex), PREAMBULO + """Alfa beta.
+\\DIFdelbegin %DIFDELCMD < 
+\\ifhmode\\DIFdel{\\P}\\ \\fi
+%
+%
+%DIFDELCMD < %%%
+\\DIFdelend Gama delta.
 """)
 
     def test_quebra_inserida_ganha_pilcrow_sublinhado_antes_da_linha_em_branco(self):
@@ -91,8 +116,8 @@ class Marcar(unittest.TestCase):
 
 \\DIFdelbegin \\DIFdel{Tres quatro.
 }%DIFDELCMD < 
-\\ifhmode\\DIFdel{\\P}\\fi
-
+\\ifhmode\\DIFdel{\\P}\\ \\fi
+%
 %DIFDELCMD < %%%
 \\DIFdel{Cinco seis}\\DIFdelend \\DIFaddbegin \\DIFadd{Cinco seis.
 }
@@ -174,12 +199,12 @@ let b = 2;
 \\DIFdelbegin %DIFDELCMD < \\begin{minted}{js}
 %DIFDELCMD < let a = 1;
 %DIFDELCMD < 
-
+%DIFDELCMD < 
 %DIFDELCMD < let b = 2;
 %DIFDELCMD < \\end{minted}
 %DIFDELCMD < 
-\\ifhmode\\DIFdel{\\P}\\fi
-
+\\ifhmode\\DIFdel{\\P}\\ \\fi
+%
 %DIFDELCMD < %%%
 \\DIFdelend \\begin{table}[h]
 """)
@@ -229,12 +254,12 @@ let b = 2;
 \\DIFdelbegin %DIFDELCMD < \\begin{tikzpicture}
 %DIFDELCMD < \\node (a) {Alfa};
 %DIFDELCMD < 
-
+%DIFDELCMD < 
 %DIFDELCMD < \\node[right=of a] (b) {Beta};
 %DIFDELCMD < \\end{tikzpicture}
 %DIFDELCMD < 
-\\ifhmode\\DIFdel{\\P}\\fi
-
+\\ifhmode\\DIFdel{\\P}\\ \\fi
+%
 %DIFDELCMD < %%%
 \\DIFdelend Três quatro.
 """)
@@ -256,8 +281,8 @@ Beta gama.
 Alfa.\\\\% \\begin{minted}
 Beta gama.
 \\DIFdelbegin %DIFDELCMD < 
-\\ifhmode\\DIFdel{\\P}\\fi
-
+\\ifhmode\\DIFdel{\\P}\\ \\fi
+%
 %DIFDELCMD < %%%
 \\DIFdelend Delta.
 """)
@@ -266,7 +291,8 @@ Beta gama.
         # Saída do latexdiff 1.4.0 para uma figura apagada com um comentário
         # dentro: o latexdiff o comenta com "%DIFDELCMD < " como as outras
         # linhas, e o \\end{minted} dele não fecha a figura. A linha em branco
-        # de depois fica sem ¶; só a quebra de depois da figura o leva.
+        # de depois vira um "%DIFDELCMD < " vazio, sem ¶; só a quebra de
+        # depois da figura o leva.
         tex = PREAMBULO + """Um dois.
 
 \\DIFdelbegin %DIFDELCMD < \\begin{tikzpicture}
@@ -287,15 +313,41 @@ Beta gama.
 %DIFDELCMD < \\node (a) {Alfa};
 %DIFDELCMD < % antes era um \\end{minted}
 %DIFDELCMD < 
+%DIFDELCMD < 
+%DIFDELCMD < \\node[right=of a] (b) {Beta};
+%DIFDELCMD < \\end{tikzpicture}
+%DIFDELCMD < 
+\\ifhmode\\DIFdel{\\P}\\ \\fi
+%
+%DIFDELCMD < %%%
+\\DIFdelend Três quatro.
+""")
+
+    def test_figura_apagada_sai_igual_no_filtro_das_figuras(self):
+        # A linha em branco crua de dentro da figura apagada vira um
+        # "%DIFDELCMD < " vazio, e o bin/figura-no-latexdiff.py, que tira
+        # esse prefixo, monta a mesma figura velha que montava antes.
+        spec_f = importlib.util.spec_from_file_location(
+            "figura_no_latexdiff", Path(__file__).with_name("figura-no-latexdiff.py"))
+        fig = importlib.util.module_from_spec(spec_f)
+        spec_f.loader.exec_module(fig)
+        tex = PREAMBULO + """Um dois.
+
+\\DIFdelbegin %DIFDELCMD < \\begin{tikzpicture}
+%DIFDELCMD < \\node (a) {Alfa};
+%DIFDELCMD < 
 
 %DIFDELCMD < \\node[right=of a] (b) {Beta};
 %DIFDELCMD < \\end{tikzpicture}
 %DIFDELCMD < 
-\\ifhmode\\DIFdel{\\P}\\fi
 
 %DIFDELCMD < %%%
 \\DIFdelend Três quatro.
-""")
+"""
+        velhas = [[fig.velha_de(m) for m in fig.VELHA.finditer(t)]
+                  for t in (tex, marcar(tex))]
+        self.assertEqual(len(velhas[0]), 1)
+        self.assertEqual(velhas[1], velhas[0])
 
     def test_linha_em_branco_dentro_de_picture_fica_sem_marca(self):
         # O picture está no PICTUREENV desde que ele entrou no
@@ -342,8 +394,8 @@ Beta gama.
 \\ifhmode\\DIFadd{\\P}\\fi
 
 \\DIFaddendFL \\DIFdelbeginFL %DIFDELCMD < 
-\\ifhmode\\DIFdel{\\P}\\fi
-
+\\ifhmode\\DIFdel{\\P}\\ \\fi
+%
 %DIFDELCMD < %%%
 \\DIFdelendFL
 \\end{figure}
