@@ -231,15 +231,15 @@ gerar() {
 }
 
 # O que a compilação lê de texto/latex/ e não sai de um .org, com o caminho
-# desde a raiz do repositório, pelos globs abaixo, e não pela leitura do
-# tcc.tex: hoje, o tcc.tex; o que ele carrega pelo \loadglsentries
-# (siglas.tex e glossario.tex) e pelo \input dos apêndices
+# desde a raiz do repositório, pelos globs e pelo find abaixo, e não pela
+# leitura do tcc.tex: hoje, o tcc.tex; o que ele carrega pelo
+# \loadglsentries (siglas.tex e glossario.tex) e pelo \input dos apêndices
 # (apendices/*.tex); a classe e os estilos, do \documentclass, dos
-# \usepackage e dos \RequirePackage do tcc.tex e da classe; e os .pdf e .png
-# das pastas de img/, os brasões da capa e os ícones da grade. Ficam fora os
-# capítulos, que saem dos texto/*.org, o latexmkrc, que configura a
-# compilação, o refs/, que nenhum arquivo carrega, e os .cdr de img/brasao/,
-# que o LaTeX não lê.
+# \usepackage e dos \RequirePackage do tcc.tex e da classe; e os .pdf, .png
+# e .jpg de img/, em qualquer pasta dela, os brasões da capa e os ícones da
+# grade. Ficam fora os capítulos, que saem dos texto/*.org, o latexmkrc, que
+# configura a compilação, o refs/, que nenhum arquivo carrega, e os .cdr de
+# img/brasao/, que o LaTeX não lê.
 #
 # O que muda nos apêndices sai marcado, porque o --flatten os expande; no
 # glossário, só a descrição de um verbete sai marcada, pelo
@@ -254,10 +254,13 @@ latex_sem_org() {
   for f in texto/latex/*.tex; do
     if [ -f "$f" ] && ! grep -qxF "$f" <<<"$capitulos"; then echo "$f"; fi
   done
-  for f in texto/latex/apendices/*.tex texto/latex/*.cls texto/latex/*.sty \
-           texto/latex/img/*/*.pdf texto/latex/img/*/*.png; do
+  for f in texto/latex/apendices/*.tex texto/latex/*.cls texto/latex/*.sty; do
     if [ -f "$f" ]; then echo "$f"; fi
   done
+  if [ -d texto/latex/img ]; then
+    find texto/latex/img -type f \( -name '*.pdf' -o -name '*.png' -o -name '*.jpg' \) |
+      LC_ALL=C sort
+  fi
 }
 
 # Os arquivos vigiados, com os globs expandidos a cada volta, para um
