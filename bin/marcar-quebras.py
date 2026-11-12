@@ -15,9 +15,11 @@ branco dentro do bloco \\DIFaddbegin...\\DIFaddend. Os dois quebram o
 parágrafo no PDF, e nenhum dos dois ganha marca.
 
 Os dois rastros têm em comum a linha em branco dentro de um bloco, e é só
-ela que este filtro procura: o \\PAR é a única fonte de linha em branco
-num bloco. Ele põe, antes da primeira linha em branco de cada sequência
-delas (o LaTeX lê a sequência como uma quebra só),
+ela que este filtro procura: fora dos ambientes literais (abaixo) e do
+comment, o VERBATIMENV padrão do latexdiff, que o TCC não usa, o \\PAR,
+com as linhas em branco que vêm junto dele, é a única fonte de linha em
+branco num bloco. Ele põe, antes da primeira linha em branco de cada
+sequência delas (o LaTeX lê a sequência como uma quebra só),
 \\ifhmode\\DIFadd{\\P}\\fi ou \\ifhmode\\DIFdel{\\P}\\ \\fi (QUEBRA), também
 nos blocos FL dos floats, porque o estilo UNDERLINE define \\DIFaddFL como
 \\DIFadd: o ¶ sai azul e sublinhado na quebra inserida, no fim do
