@@ -2,8 +2,9 @@
 #+startup: overview
 
 * [[file:../latex/glossario.tex::newglossaryentry{combinacao}][glossario: combinação de eventos (o cancelamento)]], p. 224-225
-- Frase: “o cancelamento de uma busca já começada”.
-- Trecho: “Each time incrementalSearch is called, the previous search is canceled” (p. 225)
+- Frase: “o cancelamento da busca anterior quando começa outra”.
+- Trecho: “Each time incrementalSearch is called, the previous search is canceled” e
+  “cancellation happens only when a new search replaces the currently-active one” (p. 225)
 - Lido em: =acervo/garnock2017-conversational-concurrency.pdf=, p. 242 e 243 do PDF (p. 224 e 225).
 - Observação: a função é chamada depois de cada tecla que altera o campo de
   busca, e a figura 79 (p. 224) aborta a requisição. A p. 224 dá o motivo: o
@@ -11,4 +12,4 @@
   JavaScript é adaptado da documentação da biblioteca Bluebird, como dizem a
   p. 224 e as legendas, e a seção 9.6 o usa para mostrar o padrão em Syndicate.
   A fonte não trata da espera depois da última tecla nem da ordem das respostas.
-- Conferido: 2026-11-04.
+- Conferido: 2026-11-04; de novo em 2026-11-11.

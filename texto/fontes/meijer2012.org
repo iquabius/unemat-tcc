@@ -48,7 +48,7 @@
     ilustra a ideia e não sustenta sozinha uma afirmação da análise.
 - Conferido: 2026-11-10.
 * [[file:../latex/glossario.tex::newglossaryentry{combinacao}][glossario: combinação de eventos]], p. 67
-- Frase: “juntar no tempo eventos de várias fontes”.
+- Frase: “juntar no tempo fluxos de eventos de várias fontes”.
 - Trecho: orquestrar fluxos de eventos e assíncronos; busca “orchestrate”, p. 67.
 - Lido em: =acervo/meijer2012-mouse-database.pdf=, p. 2 do PDF.
 - Conferido: 2026-11-04.

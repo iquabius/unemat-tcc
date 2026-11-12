@@ -29,21 +29,25 @@
   on program structure”.
 - Conferido: 2026-10-15.
 * [[file:../latex/glossario.tex::newglossaryentry{combinacao}][glossario: combinação de eventos (as fontes)]], p. 1 e 4
-- Frase: “juntar no tempo eventos de várias fontes”.
+- Frase: “juntar no tempo fluxos de eventos de várias fontes”.
 - Trecho: “Uniformity is possible when treating both external events (those
   from remote machines) and internal ones (those from local devices such as
   the mouse)” (p. 1); =mkSaveBox(mergeE(timerE(60000), $E(btn, "click")))=,
   que salva a cada minuto ou a cada clique (p. 4)
 - Lido em: =acervo/meyerovich2009-flapjax.pdf=.
 - Conferido: 2026-11-04.
-* [[file:../latex/glossario.tex::newglossaryentry{combinacao}][glossario: combinação de eventos (as teclas e as respostas)]], p. 5
-- Frase: “como as teclas digitadas e as respostas de uma busca”.
+* [[file:../latex/glossario.tex::newglossaryentry{combinacao}][glossario: combinação de eventos (as teclas e as requisições)]], p. 5
+- Frase: “fluxos de eventos [...], como os das teclas digitadas e os das
+  requisições de rede”.
 - Trecho: “So far, we have seen event streams of keystrokes and network
   requests” (p. 5)
 - Lido em: =acervo/meyerovich2009-flapjax.pdf=.
 - Observação: a busca inteira, da caixa de texto à resposta do Flickr, está
-  na fig. 6, p. 7.
-- Conferido: 2026-11-04.
+  na fig. 6, p. 7. O “event streams” vale para as teclas e para as
+  requisições: a seção 2.3 (p. 4) trata o servidor como função que
+  consome “an event stream of requests”. Até 2026-11-11, a frase dizia
+  “as respostas de uma busca”, que o trecho não diz.
+- Conferido: 2026-11-04; de novo em 2026-11-11.
 * [[file:../latex/glossario.tex::newglossaryentry{combinacao}][glossario: combinação de eventos (a espera)]], p. 8
 - Frase: “a espera depois da última tecla”.
 - Trecho: “By calming an event stream associated with a buffer’s keystrokes
