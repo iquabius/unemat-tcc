@@ -469,8 +469,9 @@ de entrar ("MM" no `git status`). Um `git commit` sem caminhos gravaria
 essa remoção. Antes de tratar uma mudança no índice como de outra
 sessão, compare o blob preparado (`git rev-parse :<arquivo>`) com o
 mesmo arquivo nos commits anteriores (`git rev-parse <sha>:<arquivo>`):
-se bater com um HEAD antigo, é resto do índice temporário, e sai com
-`git restore --staged <arquivo>`, com o aprovo do autor. Em 2026-11-07,
+se bater com um HEAD antigo, provavelmente é resto do índice
+temporário, e sai com `git restore --staged <arquivo>`, com o aprovo do
+autor. Em 2026-11-07,
 duas sessões preservaram assim no índice uma remoção do
 `acervo/procedencia.tsv` que ninguém fez.
 
