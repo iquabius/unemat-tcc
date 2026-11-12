@@ -693,6 +693,13 @@ class RegrasPorParte(Projeto):
         self.assertIn("não termina em ponto, separadas por vírgula", rel)
         self.assertIn("⚠ r.org:1: primeira pessoa", rel)
 
+    def test_resumo_so_acha_a_primeira_pessoa_pelo_pronome(self):
+        # O verbo sem o pronome passa: a terceira pessoa se confere lendo.
+        f = self.grava("r.org", "Comparamos notações. Nós medimos.\n\nPalavras-chave: um; dois.\n")
+        rel = self.regras(f, "resumo")
+        self.assertIn("primeira pessoa, \"Nós medimos.\"", rel)
+        self.assertEqual(rel.count("primeira pessoa"), 1)
+
     def test_resumo_sem_palavras_chave_e_com_lista(self):
         f = self.grava("r.org", "O resumo:\n- um item\n- outro item\n")
         rel = self.regras(f, "resumo")

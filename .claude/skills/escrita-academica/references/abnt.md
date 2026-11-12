@@ -77,7 +77,12 @@ edição, e como “corrigir” quando a regra for estável.
   vírgula e terminados por ponto, iniciados em minúscula, exceto nomes
   próprios e científicos (deve).
 - Fonte: guia da UNESP Marília sobre a NBR 6028:2021, p. 5, 10-14 do PDF.
-  `scripts/metricas_texto.py --parte resumo` confere essas regras.
+  `scripts/metricas_texto.py --parte resumo` confere o parágrafo único, a
+  lista, as 150 a 500 palavras, a linha das palavras-chave e o formato
+  dela (lista só com vírgulas, ponto final, inicial maiúscula) e os
+  pronomes de primeira pessoa (eu, nós, meu, nosso e flexões); o verbo
+  na primeira pessoa sem o pronome ("comparamos") passa, e a terceira
+  pessoa se confere lendo.
 
 ## Em LaTeX e Org-mode
 
