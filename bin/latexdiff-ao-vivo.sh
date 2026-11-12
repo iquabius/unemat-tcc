@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # latexdiff-ao-vivo.sh — PDF com o latexdiff de BASE contra a árvore de trabalho,
-# refeito a cada mudança em texto/*.org, texto/codigo/, texto/refs.bib,
-# texto/latex/tcc.tex ou texto/latex/glossario.tex.
+# refeito a cada mudança em texto/*.org, texto/codigo/, texto/refs.bib ou
+# no que a compilação lê de texto/latex/ e não sai de um .org
+# (latex_sem_org(), abaixo).
 # Roda no host (Emacs + TeX Live).
 #
 #   uso:   bin/latexdiff-ao-vivo.sh [REPO] [BASE]  (padrão: diretório atual, HEAD)
@@ -142,11 +143,14 @@ exportar() {
 }
 
 montar() {
-  # Versão nova: os fontes da árvore, com os .tex exportados por exportar().
-  # O glossario.tex vem junto, porque o bin/latexdiff-tcc.sh o lê ao lado do
-  # tcc.tex de cada lado.
-  cp texto/latex/tcc.tex texto/latex/glossario.tex "$OUT/novo/latex/"
-  cp -r texto/latex/apendices "$OUT/novo/latex/"
+  # Versão nova: o que o novo_da_arvore() pôs em novo/latex/ (os .tex da
+  # árvore dos capítulos que não se reexportaram), os .tex exportados por
+  # exportar() e, da árvore, o que não sai de um .org (latex_sem_org()),
+  # copiado de novo a cada PDF. O --flatten lê os apêndices do lado de
+  # NOVO, o bin/glossario-no-latexdiff.py lê o glossario.tex ao lado do
+  # tcc.tex de cada lado, e o bin/figura-no-latexdiff.py compila em
+  # novo/latex/, com as siglas, a classe e os estilos dali.
+  (cd texto/latex && latex_sem_org | xargs -r cp --parents -t "$OUT/novo/latex")
   "$REPO/bin/latexdiff-tcc.sh" "$OUT/base/latex/tcc.tex" "$OUT/novo/latex/tcc.tex" \
     >"$OUT/$JOB.tex.tmp" 2>"$OUT/latexdiff.log" &&
   mv "$OUT/$JOB.tex.tmp" "$OUT/$JOB.tex"
@@ -214,13 +218,43 @@ gerar() {
   compilar && seguir
 }
 
+# O que a compilação lê de texto/latex/ e não sai de um .org, relativo a
+# ele, pelos globs abaixo, e não pela leitura do tcc.tex: hoje, o tcc.tex;
+# o que ele carrega pelo \loadglsentries (siglas.tex e glossario.tex) e
+# pelo \input dos apêndices (apendices/*.tex); a classe e os estilos, do
+# \documentclass, dos \usepackage e dos \RequirePackage do tcc.tex e da
+# classe; e os .pdf e .png das pastas de img/, os brasões da capa e os
+# ícones da grade. Ficam fora os capítulos, que saem dos texto/*.org, o
+# latexmkrc, que configura a compilação, o refs/, que nenhum arquivo
+# carrega, e os .cdr de img/brasao/, que o LaTeX não lê. Roda em
+# texto/latex/.
+#
+# O que muda nos apêndices sai marcado, porque o --flatten os expande; no
+# glossário, só a descrição de um verbete sai marcada, pelo
+# bin/glossario-no-latexdiff.py. O que muda nas siglas, no resto de um
+# verbete, na classe, nos estilos e nas imagens refaz o PDF sem marca: o
+# --flatten não abre o \loadglsentries, o \documentclass, o \usepackage
+# nem o \RequirePackage, o latexdiff não lê as imagens, e o PDF inteiro,
+# o texto apagado inclusive, sai com o que está na árvore.
+latex_sem_org() {
+  local f
+  for f in *.tex; do
+    if [ -f "$f" ] && [ ! -e "../${f%.tex}.org" ]; then echo "$f"; fi
+  done
+  for f in apendices/*.tex *.cls *.sty img/*/*.pdf img/*/*.png; do
+    if [ -f "$f" ]; then echo "$f"; fi
+  done
+}
+
 # Os arquivos vigiados, com os globs expandidos a cada volta, para um
 # arquivo novo entrar sem reiniciar. O código das listagens (texto/codigo/)
 # entra pelo capítulo que o puxa com #+INCLUDE: mudar só o código reexporta
 # esse capítulo.
 estado() {
-  stat -c '%n %.9Y' texto/*.org texto/codigo/* texto/refs.bib texto/latex/tcc.tex \
-    texto/latex/glossario.tex 2>/dev/null || true
+  {
+    stat -c '%n %.9Y' texto/*.org texto/codigo/* texto/refs.bib
+    (cd texto/latex && latex_sem_org | xargs -r stat -c 'texto/latex/%n %.9Y')
+  } 2>/dev/null || true
 }
 
 # Os capítulos que puxam o arquivo $1 de texto/codigo/ ("codigo/<nome>" no
@@ -268,7 +302,7 @@ if [ "${VIEW:-pdf}" != none ] && [ -f "$PDF" ]; then
   visor=1
 fi
 trap 'pkill -P $$ 2>/dev/null; exit' INT TERM
-echo "vigiando texto/*.org, texto/codigo/, texto/refs.bib, texto/latex/tcc.tex e texto/latex/glossario.tex contra $BASE${ACOMPANHA:+, que acompanha ${ACOMPANHA#refs/*/}}; Ctrl-C para parar"
+echo "vigiando texto/*.org, texto/codigo/, texto/refs.bib e, em texto/latex/, $(cd texto/latex && latex_sem_org | paste -sd' ') contra $BASE${ACOMPANHA:+, que acompanha ${ACOMPANHA#refs/*/}}; Ctrl-C para parar"
 
 while sleep 1; do
   agora=$(estado)
