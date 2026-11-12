@@ -114,7 +114,7 @@
   termo nomeia o conjunto.
 - Conferido: 2026-10-14.
 
-* [[file:../intro.org::A pesquisa, exploratória, é][intro: A pesquisa, exploratória, é]], p. v, 11 e 96 (as sete interfaces e as linguagens)
+* [[file:../intro.org::O \[\[gls:benchmark\]\] de][intro: O benchmark de]], p. v, 11 e 96 (as sete interfaces e as linguagens)
 - Frase: “O /benchmark/ de Kiss (2014, p. v, 11 e 96), o 7GUIs, tem sete
   interfaces, implementadas em Java e em Scala e, quatro delas, em Elm.”
 - Trecho: “The languages and libraries which serve as a practical testbed
