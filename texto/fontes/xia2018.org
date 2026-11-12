@@ -11,31 +11,13 @@
   testada por ANOVA de um fator (tabela 24).
 - Lido em: =acervo/xia2018-program-comprehension.pdf=, p. 21 do PDF.
 - Observação: a frase arredonda 63,22% e 53,54%. A compreensão do estudo
-  inclui o que se lê fora do código (navegador, documentos), como diz a
-  entrada do problema; o estudo não trata de interfaces gráficas nem de
-  notação, e a frase só dá peso à compreensão na manutenção, que a
-  segunda e a terceira rodada leem como modificação.
+  inclui o que se lê fora do código, no navegador e nos editores de
+  documentos (resumo, p. 951; RQ2, na seção 3); o estudo não trata de
+  interfaces gráficas nem de notação, e a frase só dá peso à compreensão
+  na manutenção, que a segunda e a terceira rodada leem como
+  modificação. Até 2026-11-11, o problema da introdução também citava
+  Xia et al., pelos 58% do tempo em compreensão (p. 951); a frase saiu
+  no corte da introdução, porque Fischer et al. (2007) já dão ali o peso
+  da compreensão, e o dado ficou só aqui, onde sustenta a relevância
+  (decisão do autor).
 - Conferido: 2026-11-09.
-
-* [[file:../intro.org::O desenvolvimento de interfaces gráficas é difícil][intro: O desenvolvimento de interfaces gráficas é difícil]], p. 951
-- Frase: “E a compreensão pesa no trabalho: num estudo de campo com 78
-  desenvolvedores profissionais, as atividades de compreensão do programa,
-  que incluem ler tutoriais no navegador, ocuparam em média 58% do tempo
-  deles (Xia et al., 2018, p. 951).”
-- Trecho: “we can perform a more realistic investigation of program
-  comprehension activities, through a field study of program comprehension
-  in practice across a total of seven real projects, on 78 professional
-  developers, and amounting to 3,148 working hours” e “on average
-  developers spend 58 percent of their time on program comprehension
-  activities” (resumo, p. 951); a compreensão inclui “reading and
-  understanding tutorials in web browsers” (p. 951).
-- Lido em: =acervo/xia2018-program-comprehension.pdf=, p. 1 do PDF.
-- Observação: os 58% não são só leitura de código: o estudo conta também
-  o que se lê no navegador (soluções de bugs, sugestões de implementação,
-  guias de instalação) e os documentos de projeto lidos em editores de
-  texto (RQ2, na seção 3). A frase diz só os tutoriais no navegador, que
-  o resumo da p. 951 nomeia; a documentação, que o estudo põe nos
-  editores de texto, saiu dela em 2026-11-08. O estudo não trata de interfaces gráficas; a frase só
-  motiva o peso da compreensão, que Fischer et al. (2007), na frase
-  anterior, dizem que o estilo orientado a eventos complica.
-- Conferido: 2026-11-08.
