@@ -141,8 +141,13 @@ registro dela está em =../web-component/README.org=.
      2026-11-11 manter a comparação de cada linha com o =selecionado()=:
      pelo ADR 0048, a forma comum é a que a documentação de uma das
      tecnologias descreve, se a outra a escreve sem API a mais, e o
-     =createSelector= é uma API que o React não tem; com tão poucas
-     linhas (os quatro jogos do =dominio.ts=), o ganho dele não aparece.
+     =createSelector= é uma API que o React não tem; o ganho dele é
+     pequeno aqui: sem ele, cada seleção executa de novo, nas quatro
+     linhas (os quatro jogos do =dominio.ts=), o efeito que o compilador
+     do Solid monta com o =classList= e o =aria-current= do =<tr>=, e
+     com ele, só nas que entram ou saem da seleção, no máximo duas; o
+     seletor ainda compara o código de cada linha com a seleção nova e
+     com a anterior.
      A ressalva: o passo do React ao Solid é o da propagação granular, e
      a documentação do Solid mostra o =createSelector= para este
      caso; sem ele, o Solid fica menos granular que a forma idiomática
