@@ -108,7 +108,9 @@ Na raiz:
 - `docs/achados-das-implementacoes.md` (Achados): o que se observou ao
   implementar, à espera da análise;
 - `docs/implementacoes-de-referencia.md` (Referência): que fonte da
-  forma idiomática cada pasta de implementação seguiu, por mudança.
+  forma idiomática cada pasta seguiu na seleção do jogo do Placar ao
+  Vivo (tcc-n2nx); não recebe entradas novas, porque o registro de cada
+  pasta é o `README.org` dela.
 
 Em `docs/bibliografia/`, as fontes de apoio e a busca:
 

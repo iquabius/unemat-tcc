@@ -1,12 +1,13 @@
 # Implementações de referência
 
 Referência. Que fonte da forma idiomática cada pasta de
-`interfaces-graficas/` seguiu, por mudança, para a análise ver de
-relance onde duas pastas seguem o mesmo exemplo. O link, a data, a
-licença e o que cada fonte valida ficam no `README.org` da pasta
-(`interfaces-graficas/AGENTS.md`, seção "Receita, fontes e registro de
-cada passo"), e a ordem das fontes, na skill `forma-idiomatica`. As
-pastas feitas antes de 2026-11-10 não têm registro e não entram.
+`interfaces-graficas/` seguiu na seleção do jogo do Placar ao Vivo
+(tcc-n2nx), para a análise ver de relance onde duas pastas seguem o
+mesmo exemplo. A nota não recebe entradas novas: o registro de cada
+pasta é o `README.org` dela, com o link, a data, a licença e o que cada
+fonte valida (`interfaces-graficas/AGENTS.md`, seção "Receita, fontes e
+registro de cada passo"), e o cruzamento entre pastas sai das fontes
+dele (skill `forma-idiomatica`, que tem também a ordem das fontes).
 
 ## A seleção do jogo no Placar ao Vivo (tcc-n2nx)
 
