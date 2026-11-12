@@ -56,9 +56,13 @@ que o latexdiff comenta com "%DIFDELCMD < ", os da listagem ou da
 figura apagada.
 
 Por que um filtro (decisão de 2026-10-08, tarefa tcc-vgl): nenhuma opção
-do latexdiff marca a quebra, porque o \\PAR nunca entra em \\DIFadd nem em
-\\DIFdel, e o estilo CULINECHBAR (--type=CULINECHBAR) só põe barra nesses
-dois comandos (testado em 2026-10-08). Uma palavra invisível no fim de
+do latexdiff marca a quebra no lugar dela, porque o \\PAR nunca entra em
+\\DIFadd nem em \\DIFdel, e o estilo CULINECHBAR (--type=CULINECHBAR) só
+põe barra nesses dois comandos (testado em 2026-10-08); o subtipo MARGIN
+marca na margem o começo de cada bloco fora dos floats, com o tipo dele
+(a[ ou d[, e m[ no ambiente literal mudado), e o fim, com um ], sem
+dizer que a mudança é uma quebra.
+Uma palavra invisível no fim de
 cada parágrafo dos .tex de entrada usaria só o comportamento documentado
 do latexdiff, mas pediria uma cópia das duas árvores de .tex antes de cada
 latexdiff, porque o --flatten lê os \\input do disco. O custo: o filtro
