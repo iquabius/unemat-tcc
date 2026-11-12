@@ -137,8 +137,8 @@ implementação imperativa, mais fácil de depurar [[cite:ramson2024][p. 2]].
    declarativo, em interfaces típicas da web, em TypeScript.
    Especificamente:
 
-   - implementar com Web Component, Lit, React e Solid cinco interfaces
-     gráficas;
+   - implementar cinco interfaces gráficas com Web Component, Lit, React e
+     Solid;
    - estender as cinco e refatorar duas delas, sem mudar o comportamento, um
      modo de cada vez;
    - avaliar pelas 14 [[glspl:dc]] as implementações iniciais, as estendidas e
