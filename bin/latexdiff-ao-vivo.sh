@@ -151,14 +151,23 @@ montar() {
   # Versão nova: o que o novo_da_arvore() pôs em novo/latex/ (os .tex da
   # árvore dos capítulos que não se reexportaram), os .tex exportados por
   # exportar() e, da árvore, o que não sai de um .org (latex_sem_org()),
-  # copiado de novo a cada PDF. O --flatten lê os apêndices do lado de
-  # NOVO, o bin/glossario-no-latexdiff.py lê o glossario.tex ao lado do
-  # tcc.tex de cada lado, e o bin/figura-no-latexdiff.py compila em
-  # novo/latex/, com as siglas, a classe e os estilos dali. A cópia que
-  # falha para aqui, com o erro no latexdiff.log, para o latexdiff não
-  # comparar com o que ficou velho em novo/latex/.
-  if ! latex_sem_org | sed 's|^texto/latex/||' |
-      (cd texto/latex && xargs -r cp --parents -t "$OUT/novo/latex") 2>"$OUT/latexdiff.log"; then
+  # trazido a cada PDF. O --flatten lê os apêndices do lado de NOVO, o
+  # bin/glossario-no-latexdiff.py lê o glossario.tex ao lado do tcc.tex de
+  # cada lado, e o bin/figura-no-latexdiff.py compila em novo/latex/, com
+  # as siglas, a classe e os estilos dali. Só se copia o arquivo cuja data
+  # difere da cópia, para mais ou para menos, como o estado() a vê: o cp -p
+  # dá à cópia a data do original, a imagem que não mudou não se copia de
+  # novo, e o arquivo trocado por um mais velho (cp -p, tar) também chega.
+  # O que sai da árvore fica em novo/latex/ até a próxima troca da BASE. A
+  # cópia que falha para aqui, com o erro no latexdiff.log, para o latexdiff
+  # não comparar com o que ficou velho em novo/latex/.
+  local f d
+  if ! (for f in $(latex_sem_org); do
+          d=$CAPITULOS/${f#texto/latex/}
+          if [ "$f" -nt "$d" ] || [ "$f" -ot "$d" ]; then
+            mkdir -p "${d%/*}" && cp -p "$f" "$d" || exit 1
+          fi
+        done) 2>"$OUT/latexdiff.log"; then
     echo "[$(hora)] a cópia de texto/latex/ para novo/latex/ falhou; ver $OUT/latexdiff.log"
     return 1
   fi
@@ -296,7 +305,7 @@ novo_da_arvore() {
   # pdflatex lê da árvore, em texto/latex/. O link fig/ ao lado de
   # novo/latex/ dá ao \graphicspath{{../}} do tcc.tex as figuras, para o
   # bin/figura-no-latexdiff.py compilar a figura alterada.
-  rm -rf "$OUT/novo/latex" && cp -r texto/latex "$OUT/novo/" &&
+  rm -rf "$OUT/novo/latex" && cp -rp texto/latex "$OUT/novo/" &&
     ln -sfn "$REPO/texto/fig" "$OUT/novo/fig" || return 1
   orgs=()
   for f in texto/*.org; do
