@@ -328,13 +328,16 @@ não juntado é provisório, e a história dele se condensa antes do merge
    `revisao-rigorosa`, é o eixo Fatos; no ramo só de instrução, o subagente
    do cartucho sozinho. Cada sha citado e o que ele fez, caminho e o que
    diz, regra citada do `AGENTS.md` e o verbo dela, número, data, "só
-   comentário" se conferem na árvore, e o achado se conserta no passo 4,
+   comentário" se conferem na árvore, e o achado bloqueante se conserta
+   no passo 4,
    porque no ramo o conserto é de graça, e a mensagem que chega ao
    ramo principal só se reescreve pela regra da seção "Commits" (decisão de
    2026-10-17, revista em 2026-10-26).
-4. **Cada achado vira um conserto** no ramo: `git commit --fixup=<commit
-   que ele corrige>`, ou commit novo quando ele não corrige um commit só.
-   Revise de novo até o veredito **Pronto para o merge**.
+4. **Cada achado bloqueante vira um conserto** no ramo: `git commit
+   --fixup=<commit que ele corrige>`, ou commit novo quando ele não
+   corrige um commit só. Revise de novo até o veredito **Pronto para o
+   merge**. O achado não bloqueante vai ao autor, que decide o destino
+   dele (passo 6 da `revisao-rigorosa`).
 5. **Condense o ramo e marque a ponta** (passo 7 da `revisao-rigorosa`):
    cada conserto entra no commit que ele corrige, e a série fica com uma
    mudança lógica por commit, com as mensagens escritas a partir da
@@ -364,7 +367,7 @@ não juntado é provisório, e a história dele se condensa antes do merge
    mudada, o teste de conformidade e as capturas das interfaces mudadas, a
    especificação, a formatação e o lint, e dá à worktree o `npm ci`
    que falta; se ele falha, a ponta fica sem marca.
-   Achado que o autor decide deixar de pé, ou teste que não dá para
+   Achado bloqueante que o autor decide deixar de pé, ou teste que não dá para
    rodar: `git revisao excecao -m "<motivo do autor>"`, que só o autor
    decide. Nenhum commit `fixup!` chega ao ramo principal, e o que já está
    nele só se reescreve pela regra da seção "Commits".
