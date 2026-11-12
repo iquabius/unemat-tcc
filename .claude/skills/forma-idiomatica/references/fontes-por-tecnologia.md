@@ -1,8 +1,9 @@
 # Onde começa cada nível, por tecnologia
 
-Ponto de partida da busca (passo 2 da skill), e não a lista das
-fontes: cada link se abre e se confere na hora, com a data, porque os
-sites mudam de lugar e de versão. A versão vem sempre do
+Ponto de partida da busca (seção "A busca, nível por nível" da
+skill), e não a lista das fontes: cada link se abre e se confere na
+hora, com a data, porque os sites mudam de lugar e de versão. A versão
+vem sempre do
 `package.json` da implementação e do `interfaces-graficas/package-lock.json`;
 as que aparecem aqui são as de 2026-11-10 e servem só para avisar
 quando um site documentar outra versão maior.

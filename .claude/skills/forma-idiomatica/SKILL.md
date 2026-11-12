@@ -72,7 +72,7 @@ fonte. O que o agente "sabe" da tecnologia é justamente o viés que a
 skill combate: toda forma que ele propuser precisa de uma fonte da
 lista, ou fica marcada "sem fonte".
 
-## Passo 1: a pergunta e a versão
+## 1. A pergunta e a versão
 
 Escreva a pergunta concreta antes de buscar: a construção (o estado, o
 derivado, o evento, a limpeza ao sair da tela, a montagem, a
@@ -85,7 +85,7 @@ Anote a versão fixada (o `package.json` da pasta) e a resolvida (o
 rodada antes da implementação: a versão que a tarefa ou o protótipo
 fixou, e o aviso de que ela pode mudar.
 
-## Passo 2: a busca, nível por nível
+## 2. A busca, nível por nível
 
 Percorra os níveis em ordem e pare no primeiro que responde. Para cada
 fonte lida, guarde:
@@ -109,7 +109,7 @@ Quando as fontes divergem entre si no mesmo nível (dois exemplos
 oficiais com formas diferentes), registre as duas e devolva a escolha ao
 autor; não escolha pela que se parece com o código já escrito.
 
-## Passo 3: o registro
+## 3. O registro
 
 Cada achado vai ao `README.org` da pasta da implementação ou da versão
 que ele valida, ao lado do código, na forma que o
@@ -133,13 +133,13 @@ Nenhuma nota à parte repete esse cruzamento; a
 `docs/implementacoes-de-referencia.md` guarda só o quadro da seleção do
 jogo no Placar ao Vivo (tcc-n2nx) e não recebe entradas novas.
 
-O registro descreve a fonte; não diz se o código está certo. Isso é o
-passo 4.
+O registro descreve a fonte; não diz se o código está certo. Isso é da
+seção "A lente do especialista".
 
-## Passo 4: a lente do especialista
+## 4. A lente do especialista
 
 A lente lê a implementação ou a mudança como um especialista na
-tecnologia leria, contra os achados do passo 3, e aponta onde o código
+tecnologia leria, contra os achados do registro, e aponta onde o código
 se afasta da forma idiomática. Uma tecnologia por vez, porque a forma
 de uma não é a régua da outra.
 
@@ -190,9 +190,9 @@ registro a tome por revisão de especialista.
 
 ## O que a skill entrega
 
-- Busca: os achados, nível por nível, com o registro do passo 3, e a
-  lista do que ficou sem fonte.
-- Lente: os cartões do passo 4, agrupados por tecnologia, com o sha
+- Busca: os achados, nível por nível, gravados no registro da seção "O
+  registro", e a lista do que ficou sem fonte.
+- Lente: os cartões, agrupados por tecnologia, com o sha
   lido, a linha da ressalva e a lista das construções em que o código
   segue a fonte (sem cartão, uma linha cada), para o autor ver que a
   lente as olhou.
