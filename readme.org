@@ -346,7 +346,7 @@
    salva. A BASE acompanha os commits: a cada volta do laço, com um
    segundo de pausa entre uma e outra, o script confere o =HEAD=; quando
    ele muda e o commit novo traz no =texto/latex/= uma árvore diferente
-   da da BASE em uso (o da rodada, com os =.tex= exportados), extrai de
+   da da BASE em uso (o do texto, com os =.tex= exportados), extrai de
    novo a versão antiga, refaz a nova a partir
    da árvore e recompila, sem levar o Evince a lugar nenhum; o PDF fica só
    com o que ainda não foi commitado. Conta só o =texto/latex/=, que é o que a
