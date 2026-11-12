@@ -205,8 +205,9 @@ contrato de responsabilidades, o =contrato.md= ao lado dela.
      https://html.spec.whatwg.org/multipage/web-messaging.html#broadcasting-to-other-browsing-contexts,
      lida em 2026-11-10, CC-BY-4.0, no passo 7 do =postMessage= ("Remove
      source from destinations"). Outro objeto do mesmo nome na mesma
-     página recebe, e o passo 8 ordena os da mesma página "in creation
-     order, oldest first", a ordem de que a espera do teste depende.
+     página recebe, e o passo 8 ordena os do mesmo agente, como os de
+     uma página, "in creation order, oldest first", a ordem de que a
+     espera do teste depende.
 
 ** Fontes
 
