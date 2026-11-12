@@ -42,11 +42,13 @@ recusados quando:
     caminho de outro repositório não contam); a tarefa no
     .beads/issues.jsonl do checkout principal; o ADR em docs/adr/. No
     git merge com o ramo no comando, o caminho e o sha valem no ramo
-    mesclado, em vez do índice: o HEAD é o ramo principal, e o que a
-    mensagem cita veio pelo ramo. O git commit que conclui a mesclagem
-    com conflito não nomeia o ramo e se confere como os outros: o sha na
-    história do HEAD ou do ramo principal, o caminho no índice, no HEAD ou
-    no disco;
+    mesclado, no HEAD e, o sha, no ramo principal, em vez do índice: a
+    mensagem cita o que veio pelo ramo e o que o HEAD já tinha, seja ele
+    o ramo principal (o merge montado na worktree) ou um ramo de tarefa
+    que recebe o principal. O git commit que conclui a mesclagem com
+    conflito não nomeia o ramo, que se lê no MERGE_HEAD: o sha vale
+    também na história dele, e o caminho, no índice, no HEAD ou no
+    disco, como nos outros;
   - fonte citada por autor e ano cujo primeiro sobrenome é o do primeiro
     autor de uma entrada do texto/refs.bib do mesmo ano e cujos outros
     sobrenomes não são os dela, na ordem ("Britton e Jarvis (2001" pela
@@ -850,10 +852,10 @@ def paragrafos(texto):
 
 
 def na_historia(dir_, sha, *pontas):
-    """Se o commit sha é ancestral de alguma das pontas (o HEAD, ou o ramo
-    principal: o ramo da tarefa cita um commit feito no ramo principal depois
-    de sair dali).
-    O commit reescrito por um rebase fica fora das duas, embora o objeto
+    """Se o commit sha é ancestral de alguma das pontas (o HEAD, o ramo
+    mesclado ou o ramo principal: o ramo da tarefa cita um commit feito no
+    ramo principal depois de sair dali).
+    O commit reescrito por um rebase fica fora delas, embora o objeto
     ainda resolva."""
     return any(git_saida(dir_, "merge-base", "--is-ancestor", sha, p) is not None
                for p in pontas if p)
@@ -1065,29 +1067,32 @@ def problemas_das_fontes(texto, entradas):
 LER_BANCO = object()
 
 
-def problemas_dos_fatos(texto, dir_, revs, onde, tarefas=LER_BANCO):
+def problemas_dos_fatos(texto, dir_, revs, onde, tarefas=LER_BANCO, pontas=None):
     """Os shas, caminhos, tarefas e ADRs citados na mensagem que não existem,
     uma frase cada. Além do disco, o caminho e o ADR valem nas árvores de
     revs, que `onde` nomeia na frase: o índice ("") e o HEAD antes do
     commit; o commit e o pai dele na série. O sha tem de estar na
-    história da primeira rev com commit (o HEAD; na série, o próprio
-    commit), porque o objeto de um commit reescrito ainda resolve. Os ids
-    das tarefas se leem do banco, salvo quando a série os passa, lidos
-    uma vez."""
+    história de uma das pontas ou do ramo principal, porque o objeto de
+    um commit reescrito ainda resolve; sem pontas, a ponta é a primeira
+    rev com commit (na série, o próprio commit). Os ids das tarefas se
+    leem do banco, salvo quando a série os passa, lidos uma vez."""
     raiz = git_saida(dir_, "rev-parse", "--show-toplevel")
     if raiz is None:
         return []
-    ponta = next((r for r in revs if r), "HEAD")
+    pontas = pontas or [next((r for r in revs if r), "HEAD")]
     principal = next((r for r in RAMOS_PRINCIPAIS
                       if git_saida(dir_, "rev-parse", "--verify", "-q", f"refs/heads/{r}")), None)
-    historias = f"de {ponta}" + (f" nem do {principal}" if principal else "")
+    nomes = [f"de {p}" for p in pontas]
+    if principal and principal not in pontas:
+        nomes.append(f"do {principal}")
+    historias = (", ".join(nomes[:-1]) + " nem " if len(nomes) > 1 else "") + nomes[-1]
     problemas = []
     for paragrafo in paragrafos(texto):
         # o parágrafo que nomeia outro repositório pode citar commits dele e
         # deste; sem o outro na máquina, o sha que não é daqui fica sem conferir
         outro = next((d for nome, d in OUTROS_REPOSITORIOS if nome.search(paragrafo)), None)
         for sha in dict.fromkeys(SHA_CITADO.findall(paragrafo)):
-            if na_historia(dir_, sha, ponta, principal):
+            if na_historia(dir_, sha, *pontas, principal):
                 continue
             if outro is None:
                 problemas.append(f"sha citado que não está na história {historias}: {sha} (o "
@@ -1263,11 +1268,18 @@ def conferir(dados):
         texto = mensagem(c, cwd)
         if texto is not None:
             problemas += problemas_da_mensagem(texto)
-            # na mesclagem, o que a mensagem cita veio pelo ramo mesclado; o HEAD
-            # é o ramo principal
-            revs, onde = ((c["ramos"] + ["HEAD"], "no ramo mesclado, no HEAD nem no disco")
-                          if c["ramos"] else (["", "HEAD"], "no índice, no HEAD nem no disco"))
-            problemas += problemas_dos_fatos(texto, Path(cwd, c["dir"]), revs, onde)
+            # na mesclagem, a mensagem cita o que veio pelo ramo mesclado e o
+            # que o HEAD já tinha; o commit que conclui a mesclagem com
+            # conflito não nomeia o ramo, que se lê no MERGE_HEAD
+            dir_ = Path(cwd, c["dir"])
+            if c["ramos"]:
+                revs, onde = c["ramos"] + ["HEAD"], "no ramo mesclado, no HEAD nem no disco"
+                pontas = revs
+            else:
+                revs, onde = ["", "HEAD"], "no índice, no HEAD nem no disco"
+                mesclando = git_saida(dir_, "rev-parse", "-q", "--verify", "MERGE_HEAD")
+                pontas = ["HEAD"] + (["MERGE_HEAD"] if mesclando is not None else [])
+            problemas += problemas_dos_fatos(texto, dir_, revs, onde, pontas=pontas)
         if c["confere_tabela"]:
             tabela += problemas_da_tabela(c, cwd)
     problemas = list(dict.fromkeys(problemas))

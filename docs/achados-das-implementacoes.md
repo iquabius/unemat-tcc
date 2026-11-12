@@ -322,13 +322,13 @@ Swing e JavaFX, com a tela do JavaFX em código, no Formulário.
   versionadas, só a `android-compose-inicial` do Formulário mudou, em
   pixels do texto desabilitado, sem diferença visível.
 
-## 2026-10-17, Busca no Android (commits `5e7b9c0` e `08673d6`, fora do ramo principal)
+## 2026-10-17, Busca no Android (commits `5e7b9c0` e `08673d6`, do ramo excluído)
 
 A Busca no Views e no Compose ficou no ramo busca-no-android, que não
 foi mesclado: com o Android fora da análise (ADR 0001), o autor
 pediu em 2026-10-19 que o ramo fosse excluído. Eram dois commits,
-`5e7b9c0` ("Implementa a Busca com Sugestões no Views") e `08673d6`
-("Implementa a Busca com Sugestões no Compose"), e o segundo trazia no
+`5e7b9c0` ("Implementa a Busca com sugestões no Views") e `08673d6`
+("Implementa a Busca com sugestões no Compose"), e o segundo trazia no
 `docs/achados-das-implementacoes.md` dele mais seis achados da Busca no
 Android. Este, registrado aqui em 2026-10-23, é o que a tarefa
 dos trabalhos futuros cita como o que o Android muda em relação à web
