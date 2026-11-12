@@ -795,6 +795,7 @@
   código.
   O que só aparece em programas de grande porte ou ao longo da manutenção fica
   de fora.
+
   O desempenho do programa em execução também fica fora, embora dependa em parte
   do que se escreve.
   A semântica do React é complexa e sutil, e o programador muitas vezes escreve

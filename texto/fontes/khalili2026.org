@@ -1,7 +1,7 @@
 #+title: khalili2026: Khalili et al. (2026), Remediating Superfluous Re-Rendering in React Applications
 #+startup: overview
 
-* [[file:../comparacao.org::Mesmo na segunda \[\[gls:rodada\]\], as implementações][comparacao: Mesmo na segunda rodada, as implementações]], p. 2250 (complexa e sutil)
+* [[file:../comparacao.org::O desempenho do programa em execução também fica fora][comparacao: O desempenho do programa em execução também fica fora]], p. 2250 (complexa e sutil)
 - Frase: “A semântica do React é complexa e sutil, e o programador muitas
   vezes escreve um código que faz o React re-renderizar componentes sem
   necessidade, o que piora o desempenho e o tempo de resposta da interface
@@ -15,7 +15,7 @@
   sobre o custo das abstrações; foi para as limitações do delineamento,
   ao lado do desempenho, que fica fora.
 - Conferido: 2026-11-03; de novo em 2026-11-11.
-* [[file:../comparacao.org::Mesmo na segunda \[\[gls:rodada\]\], as implementações][comparacao: Mesmo na segunda rodada, as implementações]], p. 2253 e 2259 (a causa no código, o custo na execução)
+* [[file:../comparacao.org::O desempenho do programa em execução também fica fora][comparacao: O desempenho do programa em execução também fica fora]], p. 2253 e 2259 (a causa no código, o custo na execução)
 - Frase: “Uma análise estática acha no código os lugares prováveis dessas
   re-renderizações, mas o custo delas se mede com o programa em execução e
   aparece sobretudo quando a aplicação cresce (Khalili et al., 2026,
