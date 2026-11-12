@@ -88,7 +88,8 @@ implementação imperativa, mais fácil de depurar [[cite:ramson2024][p. 2]].
   [[gls:orquestracao]] e por combinadores na [[gls:propagacao]].
 
   Para descrever as propriedades de uma [[gls:notacao]] que pesam na compreensão
-  e na manutenção, há as [[glspl:dc]], propostas por textcite:green1989.
+  e na manutenção, há as [[glspl:dc]], propostas por
+  [[textcite:green1989][p. 443]].
   Trabalhos anteriores compararam por elas, ou por questionários derivados
   delas, [[glspl:paradigma]] e linguagens de programação de interfaces e
   bibliotecas de [[gls:pr]] (seção [[ref:sec:trabalhos-relacionados]]), e
