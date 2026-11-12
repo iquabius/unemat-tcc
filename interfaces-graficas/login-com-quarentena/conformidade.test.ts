@@ -123,16 +123,24 @@ class Login extends Tela {
   // menos ao que a mandou, e o do teste abre depois dos da interface: quando
   // ele recebe, os da interface já receberam. Nesta aba, é o aviso que o
   // cenário confere; na que saiu, o que voltasse a ela por outro canal da
-  // interface, que a especificação proíbe. Depois, as duas escoam, para a
-  // tela que o aviso mudou já estar na página quando o cenário a ler.
+  // interface, que a especificação proíbe. A aba que saiu conta também o
+  // que mandou, e o aviso tem de aparecer na contagem: é o controle de que o
+  // contarAvisos vê o envio da interface, sem o qual os cenários que esperam
+  // 0 passariam com o contador cego. A especificação não diz quantas
+  // mensagens o aviso leva, e o controle pede só uma ou mais; a contagem
+  // que some da página, undefined, também falha. Depois, as duas escoam,
+  // para a tela que o aviso mudou já estar na página quando o cenário a ler.
   async sairNa(outra: Login) {
     await this.ouvirAviso();
     await outra.ouvirAviso();
+    await outra.contarAvisos();
     await outra.clicar(".sair");
     await Promise.all([
       this.esperarAviso("aba que fica"),
       outra.esperarAviso("aba que saiu"),
     ]);
+    if (!((await outra.avisos()) >= 1))
+      throw new Error('a aba que saiu não contou o aviso do "Sair"');
     await this.escoar();
     await outra.escoar();
   }
