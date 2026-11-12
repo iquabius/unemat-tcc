@@ -344,7 +344,8 @@
 
    Contra =HEAD=, o PDF sai sem marcas enquanto a árvore não difere do último
    commit: não há diferença a mostrar. As marcas aparecem na primeira edição
-   salva. A BASE acompanha os commits: a cada volta do laço, com um
+   salva que muda o que o =latexdiff= compara. A BASE acompanha os
+   commits: a cada volta do laço, com um
    segundo de pausa entre uma e outra, o script confere o =HEAD=; quando
    ele muda e o commit novo traz no =texto/latex/= uma árvore diferente
    da da BASE em uso (o do texto, com os =.tex= exportados), extrai de
