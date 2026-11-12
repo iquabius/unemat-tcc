@@ -17,3 +17,23 @@
   no reforço das limitações (decisão do autor, entre Stol, Tichy 1998 e
   Zelkowitz e Wallace 1998).
 - Conferido: 2026-11-11.
+
+* [[file:../comparacao.org::Mesmo na segunda \[\[gls:rodada\]\], as implementações][comparacao: Mesmo na segunda rodada, as implementações]], p. 11:13 (o custo do ambiente)
+- Frase: “É o custo de um ambiente montado para o estudo, /in vitro/, que
+  reduz o problema ao essencial e ganha validade interna à custa da
+  externa (Stol; Fitzgerald, 2018, p. 11:13).”
+- Trecho: Tabela 5, linha do /Laboratory Experiment/: “Contrived setting
+  (in vitro) created specifically for a study, with high degree of
+  control of all measured variables”; limitações inerentes: “Abstract or
+  unrealistic context due to highly artificial setting” e “Typically
+  scope of problem reduced to study the ‘essence,’ optimizing internal
+  validity at cost of external validity”.
+- Lido em: =acervo/stol2018-abc-se-research.pdf=, p. 11:13 (versão publicada).
+- Observação: a tabela dá essas limitações à estratégia do experimento de
+  laboratório, e a frase as aplica só ao ambiente montado, traço que o
+  delineamento tem, sem chamá-lo de experimento: a definição dos autores
+  pede uma relação quantitativa (p. 11:15), que a avaliação analítica e
+  qualitativa não estabelece. “Essencial” traduz o “essence” entre aspas
+  da fonte. Entrou em 2026-11-12, por decisão do autor, que recusou o
+  rótulo de experimento de laboratório.
+- Conferido: 2026-11-12.
