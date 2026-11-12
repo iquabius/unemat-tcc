@@ -310,7 +310,7 @@ não juntado é provisório, e a história dele se condensa antes do merge
    ainda não foi commitado, com a escolha do passo 5; com `--mostrar`, só
    diz quais.
 3. **Revisão do ramo inteiro.** Quando o ramo muda código (os caminhos de
-   `.config/revisao`: `bin/`, scripts, `interfaces-graficas/` menos
+   `.config/revisao`: ele mesmo, `bin/`, scripts, `interfaces-graficas/` menos
    capturas, `.org` e `.md`, o `.dir-locals.el` e o `.tool-versions`), rode a skill
    `revisao-rigorosa` sobre `$(git merge-base main HEAD)...HEAD`. Ramo só de
    instrução ou documentação de ferramenta (`AGENTS.md`, `readme.org`)
@@ -353,13 +353,13 @@ não juntado é provisório, e a história dele se condensa antes do merge
    A série refeita à mão (juntar, dividir, reescrever mensagens) passa
    pelo mesmo `git diff` vazio. Com a árvore igual à revisada, só os
    eixos História e Fatos da `revisao-rigorosa` rodam de novo, sobre a
-   série nova (no ramo só de instrução, só o Fatos), porque o rebase reescreve
-   as mensagens a partir da árvore e troca os shas que elas citam, sem
-   passar pelo hook que as confere no `git commit`; com outra árvore, a
-   revisão do ramo inteiro. Então `git revisao pronto` na ponta
+   série nova (no ramo só de instrução, só o Fatos), porque a condensação
+   reescreve as mensagens a partir da árvore, e a reescrita feita dentro
+   do rebase não passa pelo hook que as confere no `git commit`, e o
+   rebase muda os shas dos commits que elas citam; com outra árvore, a revisão do ramo inteiro. Então `git revisao pronto` na ponta
    nova, na worktree e sem código mudado fora do commit, nem especificação
-   quando o ramo a confere (`interfaces-graficas/openspec/`, que o
-   `.config/revisao` não conta como código). Ele roda antes o
+   quando o ramo a confere (os `.md` de `interfaces-graficas/openspec/`,
+   que o `.config/revisao` não conta como código). Ele roda antes o
    `bin/testes-da-revisao.py` (a linha `teste:` do `.config/revisao`),
    que confere as mensagens da série (`bin/conferir-commit.py --serie`:
    as regras mecânicas e os shas, caminhos, tarefas e ADRs citados) e
@@ -397,8 +397,8 @@ não juntado é provisório, e a história dele se condensa antes do merge
      lá. As tarefas do ramo já estão nos commits dele (seção "Tarefas");
      o que difere no checkout principal, fora do índice, é exportação do
      banco, que continua lá. Se o jsonl estiver no índice (`git diff
-     --cached --quiet -- .beads/issues.jsonl` falha), ele é de um commit
-     que espera o autor: pare e pergunte. Se não, restaure-o com `git
+     --cached --quiet -- .beads/issues.jsonl` falha), ele pode ser de um
+     commit que espera o autor: pare e pergunte. Se não, restaure-o com `git
      checkout HEAD -- .beads/issues.jsonl` e faça o fast-forward; o
      próximo `bd` o regrava.
      Qualquer outro arquivo modificado lá é do autor: pare e pergunte.
@@ -425,16 +425,18 @@ não juntado é provisório, e a história dele se condensa antes do merge
      que mudou.
 7. **O push é do autor.** O agente não faz push.
 
-Portões: o pre-push (`git-revisao`, hook global da camada privada dos
-dotfiles) recusa commit de código no ramo principal sem a marca que o cubra; a
+Portões: o pre-push (`git-revisao`, hook global do pacote `git` dos
+dotfiles públicos) recusa commit de código no ramo principal sem a marca que o cubra; a
 marca é uma nota local em `refs/notes/revisao`, que não vai para o GitHub.
-O pre-commit recusa commit de agente no ramo principal que mexa no código; o
+O pre-commit recusa commit de agente (`CLAUDECODE` no ambiente) no ramo
+principal que mexa no código; o
 git não o chama em `cherry-pick`, `revert` nem `am`, e o que eles
-levarem ao ramo principal só o pre-push pega. Os hooks do Claude da camada
-privada recusam as formas diretas de pular os hooks (`--no-verify`,
+levarem ao ramo principal só o pre-push pega. O guarda do Claude
+(`claude-revisao-guarda`, dos dotfiles públicos, que o `settings.json`
+da camada privada registra) recusa as formas diretas de pular os hooks (`--no-verify`,
 `core.hooksPath`, `hook.*`, a configuração global trocada pelo
 ambiente), escrever as notas da revisão à mão e o merge pelo GitHub, e
-perguntam ao autor antes de `git revisao excecao`. Os outros hooks da
+pergunta ao autor antes de `git revisao excecao`. Os outros hooks da
 camada privada têm regras próprias: siga a mensagem de cada um e nunca
 os pule.
 
@@ -467,8 +469,9 @@ de entrar ("MM" no `git status`). Um `git commit` sem caminhos gravaria
 essa remoção. Antes de tratar uma mudança no índice como de outra
 sessão, compare o blob preparado (`git rev-parse :<arquivo>`) com o
 mesmo arquivo nos commits anteriores (`git rev-parse <sha>:<arquivo>`):
-se bater com um HEAD antigo, é resto do índice temporário, e sai com
-`git restore --staged <arquivo>`, com o aprovo do autor. Em 2026-11-07,
+se bater com um HEAD antigo, provavelmente é resto do índice
+temporário, e sai com `git restore --staged <arquivo>`, com o aprovo do
+autor. Em 2026-11-07,
 duas sessões preservaram assim no índice uma remoção do
 `acervo/procedencia.tsv` que ninguém fez.
 
