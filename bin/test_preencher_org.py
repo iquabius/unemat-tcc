@@ -13,6 +13,8 @@ import tempfile
 import unittest
 from pathlib import Path
 
+import git_isolado  # noqa: F401, tira do ambiente o repositório herdado
+
 BIN = Path(__file__).resolve().parent
 SH = BIN / "preencher-org.sh"
 EL = BIN / "preencher-org.el"

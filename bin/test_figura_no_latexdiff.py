@@ -20,6 +20,8 @@ import tempfile
 import unittest
 from pathlib import Path
 
+import git_isolado  # noqa: F401, tira do ambiente o repositório herdado
+
 SCRIPT = Path(os.environ.get("FIGURA_NO_LATEXDIFF_SCRIPT",
                              Path(__file__).with_name("figura-no-latexdiff.py")))
 spec = importlib.util.spec_from_file_location("figura_no_latexdiff", SCRIPT)

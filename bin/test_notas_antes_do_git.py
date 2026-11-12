@@ -12,6 +12,8 @@ import unittest
 import unittest.mock
 from pathlib import Path
 
+import git_isolado  # noqa: F401, tira do ambiente o repositório herdado
+
 SCRIPT = Path(__file__).with_name("notas-antes-do-git.py")
 spec = importlib.util.spec_from_file_location("notas_antes_do_git", SCRIPT)
 na = importlib.util.module_from_spec(spec)

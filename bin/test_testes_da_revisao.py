@@ -12,6 +12,8 @@ import unittest
 from unittest import mock
 from pathlib import Path
 
+import git_isolado  # noqa: F401, tira do ambiente o repositório herdado
+
 SCRIPT = Path(__file__).with_name("testes-da-revisao.py")
 spec = importlib.util.spec_from_file_location("testes_da_revisao", SCRIPT)
 tr = importlib.util.module_from_spec(spec)
