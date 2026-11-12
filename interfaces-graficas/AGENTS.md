@@ -377,8 +377,9 @@ primeira rodada, a pasta se edita no lugar, e o `README.org` ganha uma
 seção por mudança dentro da rodada, na ordem dos commits, com o título
 "Mudança: <o que muda>", e não "Passo", que no `GLOSSARY.md` é a
 passagem de uma implementação a outra. O arquivo não é notação: a
-contagem de linhas da concisão (ADR 0017) e os `.diff` das comparações
-o deixam de fora. As pastas feitas antes de 2026-11-10 nasceram sem
+contagem de linhas da concisão (ADR 0017, tcc-hlh7) e o script dos
+`.diff` das comparações (tcc-p5s6), quando forem escritos, o deixam de
+fora. As pastas feitas antes de 2026-11-10 nasceram sem
 ele, e a mudança seguinte que parte de uma delas o escreve na pasta
 dele.
 
