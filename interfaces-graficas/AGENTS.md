@@ -376,8 +376,9 @@ seção por mudança dentro da rodada, na ordem dos commits, com o título
 "Mudança: <o que muda>", e não "Passo", que no `GLOSSARY.md` é a
 passagem de uma implementação a outra. O arquivo não é notação: a
 contagem de linhas da concisão (ADR 0017) e os `.diff` das comparações
-o deixam de fora. As pastas feitas antes de 2026-11-10 não o têm, e a
-mudança seguinte que parte de uma delas o escreve na pasta dele.
+o deixam de fora. As pastas feitas antes de 2026-11-10 nasceram sem
+ele, e a mudança seguinte que parte de uma delas o escreve na pasta
+dele.
 
 O que ele registra, em toda pasta:
 
