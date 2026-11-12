@@ -388,7 +388,10 @@
    estilos, que também entram pelo preâmbulo, e nas imagens, que o
    =latexdiff= não lê, refaz o PDF sem marca, e o PDF inteiro, o texto
    apagado inclusive, sai com a versão da árvore; a dos apêndices sai
-   marcada, porque o =--flatten= expande o =\input= deles. A figura TikZ
+   marcada, porque o =--flatten= expande o =\input= deles. A listagem de
+   código que mudou sai sem marca, com a nova inteira e a velha num
+   comentário do =.tex=: o =minted= está no =PICTUREENV= do
+   =bin/latexdiff-tcc.sh=. A figura TikZ
    que mudou além de comentário e espaço, quando a velha e a nova formam
    par, sai duas vezes, pelo
    =bin/figura-no-latexdiff.py=: a velha numa moldura vermelha tracejada e
