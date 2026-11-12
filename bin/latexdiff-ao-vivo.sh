@@ -154,12 +154,18 @@ montar() {
   # copiado de novo a cada PDF. O --flatten lê os apêndices do lado de
   # NOVO, o bin/glossario-no-latexdiff.py lê o glossario.tex ao lado do
   # tcc.tex de cada lado, e o bin/figura-no-latexdiff.py compila em
-  # novo/latex/, com as siglas, a classe e os estilos dali.
-  latex_sem_org | sed 's|^texto/latex/||' |
-    (cd texto/latex && xargs -r cp --parents -t "$OUT/novo/latex")
+  # novo/latex/, com as siglas, a classe e os estilos dali. A cópia que
+  # falha para aqui, com o erro no latexdiff.log, para o latexdiff não
+  # comparar com o que ficou velho em novo/latex/.
+  if ! latex_sem_org | sed 's|^texto/latex/||' |
+      (cd texto/latex && xargs -r cp --parents -t "$OUT/novo/latex") 2>"$OUT/latexdiff.log"; then
+    echo "[$(hora)] a cópia de texto/latex/ para novo/latex/ falhou; ver $OUT/latexdiff.log"
+    return 1
+  fi
   "$REPO/bin/latexdiff-tcc.sh" "$OUT/base/latex/tcc.tex" "$OUT/novo/latex/tcc.tex" \
     >"$OUT/$JOB.tex.tmp" 2>"$OUT/latexdiff.log" &&
-  mv "$OUT/$JOB.tex.tmp" "$OUT/$JOB.tex"
+    mv "$OUT/$JOB.tex.tmp" "$OUT/$JOB.tex" ||
+    { echo "[$(hora)] latexdiff falhou; ver $OUT/latexdiff.log"; return 1; }
 }
 
 falhou=
@@ -220,7 +226,7 @@ gerar() {
   if [ $# -gt 0 ]; then
     exportar "$@" || { echo "[$(hora)] export falhou; ver $OUT/emacs.log"; return 1; }
   fi
-  montar || { echo "[$(hora)] latexdiff falhou; ver $OUT/latexdiff.log"; return 1; }
+  montar || return 1
   compilar && seguir
 }
 
