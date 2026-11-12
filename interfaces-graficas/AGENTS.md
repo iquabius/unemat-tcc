@@ -362,7 +362,7 @@ quebraria, vale o contrato, e o `README.org` diz a forma recusada.
 
 Cada pasta de implementação ou de versão
 (`login-com-quarentena/nucleo/react/`, `nucleo/react+lembrar/`,
-`nucleo/web-component-effect/`) tem um `README.org` ao lado do código,
+`nucleo/web-component-effect+lembrar/`) tem um `README.org` ao lado do código,
 no git, que entra no commit da pasta. O nome segue a convenção dos
 arquivos de nome padronizado (`README.org`, `AGENTS.md`), e as
 minúsculas ficam para os nomes que o projeto inventa. A nota da tarefa
@@ -414,9 +414,10 @@ O que vale para mais de uma pasta vai a
 `docs/achados-das-implementacoes.md`, com a data e o commit, e o
 `README.org` de cada pasta aponta para a entrada; o resto fica no
 `README.org` da pasta. O caso que motivou a regra: os detalhes da
-ponte do Web Component ao Effect (tcc-rlxs) ficaram só na nota da
-tarefa e num protótipo fora do git, e a pasta `web-component-effect/`
-vai precisar deles.
+ponte do Web Component ao Effect (tcc-rlxs) ficaram na nota da
+tarefa e num protótipo fora do git, com só um resumo neste arquivo
+(seção "Terceira rodada e entorno do núcleo: uma pasta por versão"), e
+as pastas da coluna `web-component-effect` vão precisar deles.
 
 ## Interface ou implementação nova
 

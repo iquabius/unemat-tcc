@@ -53,9 +53,9 @@ calam, e nunca contra elas.
 2. **Os exemplos oficiais e os repositórios dos mantenedores**, e as
    implementações públicas das tarefas adaptadas: o 7GUIs
    (eugenkiss.github.io/7guis), o TodoMVC (todomvc.com) e o Component
-   Party (component-party.dev). Nestes três, o exemplo é de terceiros
-   revisado pelo projeto, e não do time da tecnologia: diga quem o
-   escreveu e para que versão.
+   Party (component-party.dev). Os três projetos não são de uma
+   tecnologia só, e o exemplo é de quem o mandou ao projeto, do time
+   da tecnologia ou não: diga quem o escreveu e para que versão.
 3. **O texto de alguém do time da tecnologia**: o blog oficial, a
    palestra, a resposta numa *issue* ou numa discussão do repositório.
 4. **Na falta das três, um autor reconhecido pela comunidade da
@@ -169,10 +169,10 @@ mudança, se houver, segue a receita e o ciclo do
 `interfaces-graficas/AGENTS.md`. A fonte não passa por cima do contrato
 de responsabilidades comum (ADRs 0048 e 0050): onde a forma da fonte o
 quebraria, vale o contrato, e o cartão diz a forma recusada. Um
-afastamento pode também ser de propósito, como a forma que o ADR fixou
-para todas as tecnologias (o
+afastamento pode também ser de propósito, como a forma que um ADR ou o
+`interfaces-graficas/AGENTS.md` fixou para uma tecnologia (o
 `createElement` das partes repetidas no Web Component, ADR 0037; a
-ponte de cada tecnologia ao RxJS e ao Effect, no
+ponte do React e do Solid ao RxJS e a do Web Component ao Effect, no
 `interfaces-graficas/AGENTS.md`): nesse caso, o cartão cita a decisão e
 pergunta só se ela ainda vale.
 
@@ -190,8 +190,9 @@ A lente roda sobre o código commitado e diz o sha; o código ainda na
 ## Ressalva: a lente é de IA
 
 A lente é de um agente de IA, e não do especialista humano da opção (a)
-do ponto A3 da pauta (Nanz et al. 2013). Ela não mitiga o avaliador
-único e entra na declaração de uso de IA (tcc-gjw). A única camada com
+do ponto A3 da pauta da orientação de 2026-10-29 (tcc-y4q; Nanz et al.
+2013). Ela não mitiga o avaliador único e vai à declaração de uso de
+IA, o Apêndice B (tcc-r05g). A única camada com
 um programador humano é a reimplementação do autor (tcc-dnl1). Diga
 isso no relatório da lente, numa linha, para que nenhum leitor do
 registro a tome por revisão de especialista.

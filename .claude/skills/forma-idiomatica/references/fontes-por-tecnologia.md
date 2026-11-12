@@ -25,10 +25,11 @@ busca confere e troca a marca pelo achado.
   tecnologia em `examples/`.
 - Component Party: component-party.dev, a mesma construção pequena lado
   a lado em várias tecnologias, com o repositório
-  `matschik/component-party`.
+  `matschik/component-party.dev`.
 
-Nos três, o exemplo é de terceiros: diga quem o escreveu e para que
-versão, e prefira o exemplo oficial do nível 2 da própria tecnologia
+Os três projetos não são de uma tecnologia só, e o exemplo de cada
+tecnologia é de quem o mandou ao projeto, do time dela ou não: diga
+quem o escreveu e para que versão, e prefira o exemplo oficial do nível 2 da própria tecnologia
 quando houver.
 
 ## Web Component
@@ -51,7 +52,9 @@ quando houver.
 - Versão em 2026-11-10: 3.3.3 (`lit`).
 - Nível 1: lit.dev, "Docs", na versão 3.
 - Nível 2: o *playground* e os exemplos de lit.dev; os repositórios
-  `lit/lit`; 7GUIs, TodoMVC e Component Party, a conferir.
+  `lit/lit`; o TodoMVC, em `examples/lit/` de `tastejs/todomvc` (o
+  `README.org` do Lit no Placar ao Vivo, 2026-11-11); 7GUIs e
+  Component Party, a conferir.
 - Nível 3: o blog de lit.dev e as discussões do repositório `lit/lit`.
 
 ## React
@@ -83,9 +86,10 @@ quando houver.
   fixarem; o pacote ainda não estava no `package-lock.json` em
   2026-11-10.
 - Nível 1: effect.website, na versão maior instalada.
-- Nível 2: os exemplos do repositório `Effect-TS`, a conferir.
+- Nível 2: os exemplos dos repositórios da organização `Effect-TS`, a
+  conferir.
 - Nível 3: o blog de effect.website e as discussões dos repositórios
-  `Effect-TS`.
+  da organização `Effect-TS`.
 - Decisão que fixa a forma: a ponte do Web Component ao Effect, com o
   `Stream.fromEventListener` (`interfaces-graficas/AGENTS.md`).
 
