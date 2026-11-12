@@ -511,6 +511,12 @@ class VerificacaoSemGlossario(Projeto):
             "Siglas usadas antes da definição entre parênteses": ["a.org:1: PR, definida só na linha 2"],
             "Siglas sem definição entre parênteses no arquivo": ["TCC (a.org:3)"]})
 
+    def test_link_sem_glossario_conta_o_rotulo_e_vale_a_definicao_entre_parenteses(self):
+        f = self.grava("a.org", "Uma [[gls:pr]] e a PR.\n")
+        self.assertEqual(self.texto(f), ["Uma pr e a PR."])
+        self.assertEqual(self.avisos(f), {
+            "Siglas sem definição entre parênteses no arquivo": ["PR (a.org:1)"]})
+
 
 class Relatorios(Projeto):
 
