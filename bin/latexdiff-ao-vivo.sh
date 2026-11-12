@@ -34,9 +34,13 @@
 #
 # Compila em ao-vivo/build/ e só copia o PDF para latexdiff-ao-vivo.pdf quando a
 # compilação termina sem erro: um .org no meio de uma edição ou um refs.bib
-# quebrado deixam no Evince o último PDF bom. Não escreve nada fora de
-# texto/pdf/ao-vivo/: os .tex exportados vão para ao-vivo/novo/latex/, e os
-# texto/latex/*.tex da árvore ficam intocados.
+# quebrado deixam no Evince o último PDF bom. No repositório, só escreve
+# em texto/pdf/ao-vivo/ (os .tex exportados vão para ao-vivo/novo/latex/,
+# e os texto/latex/*.tex da árvore ficam intocados) e, pelo Python, o
+# bytecode do bin/marcar-quebras.py, que o bin/figura-no-latexdiff.py
+# carrega, em bin/__pycache__/, fora do git. Fora dele, o
+# bin/latexdiff-tcc.sh e o bin/figura-no-latexdiff.py trabalham em
+# pastas temporárias, que apagam ao sair.
 set -euo pipefail
 
 REPO=$(realpath "${1:-$PWD}")

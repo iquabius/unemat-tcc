@@ -405,10 +405,14 @@
    =latexdiff.log=. A saída que não compila nem sem as figuras marcadas,
    como a de um =.org= no meio de uma edição, sai com elas.
 
-   Tudo fica em =texto/pdf/ao-vivo/=, fora do git: o PDF
+   No repositório, tudo fica em =texto/pdf/ao-vivo/=, fora do git (o
+   =bin/latexdiff-tcc.sh= e o =bin/figura-no-latexdiff.py= trabalham em
+   pastas temporárias, que apagam ao sair): o PDF
    =latexdiff-ao-vivo.pdf=, a compilação em =build/= e os logs
    =emacs.log=, =latexdiff.log=, =latexmk.log= e =troca.log=, o da troca
-   da BASE. Os =texto/latex/*.tex= da árvore não são tocados: na partida
+   da BASE. A exceção é o bytecode do =bin/marcar-quebras.py=, que o
+   =bin/figura-no-latexdiff.py= carrega e o Python guarda em
+   =bin/__pycache__/=, também fora do git. Os =texto/latex/*.tex= da árvore não são tocados: na partida
    e a cada troca da BASE, o capítulo cujo =.org=, cujo código puxado e
    cujo =.setup= puxado não são mais novos que o =.tex= dele entra pelo
    =.tex= da árvore, e o
