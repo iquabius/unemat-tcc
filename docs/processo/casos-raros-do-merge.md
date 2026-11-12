@@ -24,11 +24,7 @@ Confira no stderr que só entram as tarefas do ramo e conclua o merge;
 para refazer, `git checkout -m .beads/issues.jsonl` volta ao
 conflito. A tarefa que mudou dos dois lados sem lado igual ao banco o
 script recusa e lista: pergunte ao autor qual fica e repita com
-`--nosso <id>` (o ramo principal) ou `--deles <id>` (o ramo). Conflito em
-código é código novo que ninguém revisou: rode a `revisao-rigorosa`
-sobre a resolução (`git show --cc HEAD`) e só marque o merge com `git
-revisao pronto` com o "Pronto para o merge" dela; senão, pare e
-pergunte ao autor.
+`--nosso <id>` (o ramo principal) ou `--deles <id>` (o ramo).
 
 Resolvido o conflito, o merge se conclui com `git commit -m "Mescla o
 ramo <ramo>: ..."`, e nunca com `git commit --no-edit`: a limpeza
@@ -37,6 +33,17 @@ nela o bloco `# Conflicts:` com os arquivos, como no merge do ramo
 reescrita-dos-adrs em 2026-10-26. Antes de levar o merge ao ramo
 principal, confira `git log -1 --format=%B`: na worktree, o conserto
 ainda é de graça.
+
+Conflito em código é código novo que ninguém revisou. Concluído o
+merge, ainda na worktree, rode a `revisao-rigorosa` sobre a resolução
+(`git show --remerge-diff HEAD`, que refaz a mesclagem e mostra cada
+arquivo que teve conflito contra os marcadores, inclusive o trecho que
+ficou inteiro com um dos lados). O `git show --cc HEAD` omite esse
+trecho, e com ele a mudança que o outro lado perdeu. Só marque o merge
+com `git revisao pronto` com o "Pronto para o merge" dela; senão, pare
+e pergunte ao autor. Antes do `git commit`, o HEAD ainda é o último
+commit do ramo principal, e o mesmo comando ainda não mostra a
+resolução.
 
 ## Ramo com commits além dos dele
 
