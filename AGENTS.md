@@ -358,8 +358,8 @@ não juntado é provisório, e a história dele se condensa antes do merge
    do rebase não passa pelo hook que as confere no `git commit`, e o
    rebase muda os shas dos commits que elas citam; com outra árvore, a revisão do ramo inteiro. Então `git revisao pronto` na ponta
    nova, na worktree e sem código mudado fora do commit, nem especificação
-   quando o ramo a confere (`interfaces-graficas/openspec/`, que o
-   `.config/revisao` não conta como código). Ele roda antes o
+   quando o ramo a confere (os `.md` de `interfaces-graficas/openspec/`,
+   que o `.config/revisao` não conta como código). Ele roda antes o
    `bin/testes-da-revisao.py` (a linha `teste:` do `.config/revisao`),
    que confere as mensagens da série (`bin/conferir-commit.py --serie`:
    as regras mecânicas e os shas, caminhos, tarefas e ADRs citados) e
