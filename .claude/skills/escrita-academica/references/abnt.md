@@ -52,8 +52,8 @@ edição, e como “corrigir” quando a regra for estável.
   autoria em anos diferentes levam as datas em ordem cronológica, separadas
   por vírgula. Em biblatex, `sortcites=true` ordena automaticamente.
 - **Autoria**: até três autores, todos são indicados; com quatro ou mais, pode-se
-  usar o primeiro seguido de *et al.* Em biblatex, isso corresponde a
-  `maxcitenames=3` (um valor menor gera “et al.” com três autores).
+  usar o primeiro seguido de *et al.* Em biblatex, o limiar se configura com
+  `maxcitenames=3`; confira no PDF a lista que sai.
 
 ## Referências (NBR 6023)
 
