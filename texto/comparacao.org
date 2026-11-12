@@ -459,7 +459,7 @@
   mas sem a análise detalhada de cada um, com métricas estatísticas.
   Cada interface recebe funcionalidades, que mudam o que o usuário percebe ou
   pode fazer, e requisitos de [[gls:combinacao]], que deixam a tela igual e
-  mudam só como os eventos se combinam.
+  mudam só como os fluxos se combinam.
   São 12 mudanças, na ordem da lista abaixo, fixada antes da análise, cada uma
   feita primeiro no Web Component e no React, depois no Solid e por último no
   Lit.

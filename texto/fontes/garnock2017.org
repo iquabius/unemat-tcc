@@ -1,7 +1,7 @@
 #+title: garnock2017: Garnock-Jones (2017), Conversational Concurrency
 #+startup: overview
 
-* [[file:../latex/glossario.tex::newglossaryentry{combinacao}][glossario: combinação de eventos (o cancelamento)]], p. 224-225
+* [[file:../latex/glossario.tex::newglossaryentry{combinacao}][glossario: combinação de fluxos de eventos (o cancelamento)]], p. 224-225
 - Frase: “o cancelamento da busca anterior quando começa outra”.
 - Trecho: “Each time incrementalSearch is called, the previous search is canceled” e
   “cancellation happens only when a new search replaces the currently-active one” (p. 225)

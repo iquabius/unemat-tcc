@@ -1,10 +1,10 @@
 #+title: banken2018: Banken, Meijer e Gousios (2018), Debugging Data Flows in Reactive Programs
 #+startup: overview
 
-* [[file:../intro.org::As interfaces gráficas costumam ter estado][intro: As interfaces gráficas costumam ter estado]], p. 753 (a combinação de eventos)
+* [[file:../intro.org::As interfaces gráficas costumam ter estado][intro: As interfaces gráficas costumam ter estado]], p. 753 (a combinação de fluxos de eventos)
 - Frase: “Essa coordenação, tema desta pesquisa, se divide aqui em dois
-  eixos: a combinação de eventos (Banken; Meijer; Gousios, 2018, p. 753) e
-  o gerenciamento de estado [...]” Até 2026-11-04, com Meijer (2012, p. 67),
+  eixos: a combinação de fluxos de eventos (Banken; Meijer; Gousios, 2018,
+  p. 753) e o gerenciamento de estado [...]” Até 2026-11-04, com Meijer (2012, p. 67),
   da seção “Practice” da CACM, que a regra de fonte revisada da introdução
   não aceita.
 - Trecho: “this might attach event listeners to UI elements, open network
@@ -20,7 +20,7 @@
   digitadas num filtro e das respostas do servidor, que é do trabalho:
   o filtro dos jogos do Placar ao Vivo, na segunda rodada.
 - Conferido: 2026-11-04.
-* [[file:../latex/glossario.tex::newglossaryentry{combinacao}][glossario: combinação de eventos (a ordem das respostas)]], p. 758
+* [[file:../latex/glossario.tex::newglossaryentry{combinacao}][glossario: combinação de fluxos de eventos (a ordem das respostas)]], p. 758
 - Frase: “a ordem das respostas”.
 - Trecho: “In T4, concurrent requests lead to out-of-order processing of
   responses” (p. 758)

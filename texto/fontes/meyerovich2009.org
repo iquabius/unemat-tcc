@@ -28,7 +28,7 @@
   culprit here is not JavaScript, but the use of callbacks and their effect
   on program structure”.
 - Conferido: 2026-10-15.
-* [[file:../latex/glossario.tex::newglossaryentry{combinacao}][glossario: combinação de eventos (as fontes)]], p. 1 e 4
+* [[file:../latex/glossario.tex::newglossaryentry{combinacao}][glossario: combinação de fluxos de eventos (as fontes)]], p. 1 e 4
 - Frase: “juntar no tempo fluxos de eventos de várias fontes”.
 - Trecho: “Uniformity is possible when treating both external events (those
   from remote machines) and internal ones (those from local devices such as
@@ -36,7 +36,7 @@
   que salva a cada minuto ou a cada clique (p. 4)
 - Lido em: =acervo/meyerovich2009-flapjax.pdf=.
 - Conferido: 2026-11-04.
-* [[file:../latex/glossario.tex::newglossaryentry{combinacao}][glossario: combinação de eventos (as teclas e as requisições)]], p. 5
+* [[file:../latex/glossario.tex::newglossaryentry{combinacao}][glossario: combinação de fluxos de eventos (as teclas e as requisições)]], p. 5
 - Frase: “fluxos de eventos [...], como os das teclas digitadas e os das
   requisições de rede”.
 - Trecho: “So far, we have seen event streams of keystrokes and network
@@ -48,7 +48,7 @@
   consome “an event stream of requests”. Até 2026-11-11, a frase dizia
   “as respostas de uma busca”, que o trecho não diz.
 - Conferido: 2026-11-04; de novo em 2026-11-11.
-* [[file:../latex/glossario.tex::newglossaryentry{combinacao}][glossario: combinação de eventos (a espera)]], p. 8
+* [[file:../latex/glossario.tex::newglossaryentry{combinacao}][glossario: combinação de fluxos de eventos (a espera)]], p. 8
 - Frase: “a espera depois da última tecla”.
 - Trecho: “By calming an event stream associated with a buffer’s keystrokes
   for a second, the developer can keep the system from responding to every

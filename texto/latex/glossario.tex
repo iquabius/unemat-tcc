@@ -31,17 +31,17 @@
   text={\emph{benchmark} de notação}, plural={\emph{benchmarks} de notação},
   description={Conjunto de interfaces gráficas, implementadas em cada tecnologia, cujo código se compara pela usabilidade da notação, onde um \emph{benchmark} tradicional compararia o tempo de execução e a memória \cite[p.~11 e 114]{kiss2014}. Na definição de \emph{benchmark} \cite[p.~76]{sim2003}, as cinco interfaces são a amostra de tarefas, e a avaliação pelas DCs, qualitativa e feita por uma pessoa, é a medida de desempenho.}}
 
-\newglossaryentry{combinacao}{name={combinação de eventos}, sort={combinacao de eventos},
-  text={combinação de eventos}, plural={combinações de eventos},
+\newglossaryentry{combinacao}{name={combinação de fluxos de eventos}, sort={combinacao de fluxos de eventos},
+  text={combinação de fluxos de eventos}, plural={combinações de fluxos de eventos},
   description={Um dos dois eixos da coordenação: o que a interface pede para juntar no tempo fluxos de eventos de várias fontes, como os das teclas digitadas e os das requisições de rede. Inclui a espera depois da última tecla, o cancelamento da busca anterior quando começa outra e a ordem das respostas \cites[p.~758]{banken2018}[p.~224-225]{garnock2017}[p.~67 e 72]{meijer2012}[p.~1, 4, 5 e 8]{meyerovich2009}.}}
 
 \newglossaryentry{coordenacao}{name={coordenação}, sort={coordenacao},
   text={coordenação}, plural={coordenações},
-  description={Relação que o código de uma interface gráfica estabelece entre os eventos, o estado e a tela, tema deste trabalho, que a divide em dois eixos: a combinação de eventos e o gerenciamento de estado. Fica fora dela a montagem da tela, que diz quais elementos a tela tem.}}
+  description={Relação que o código de uma interface gráfica estabelece entre os eventos, o estado e a tela, tema deste trabalho, que a divide em dois eixos: a combinação de fluxos de eventos e o gerenciamento de estado. Fica fora dela a montagem da tela, que diz quais elementos a tela tem.}}
 
 \newglossaryentry{exigencia}{name={exigência de coordenação}, sort={exigencia de coordenacao},
   text={exigência de coordenação}, plural={exigências de coordenação},
-  description={O que uma interface gráfica pede ao modelo de programação, como estado derivado, assincronia, ciclo de vida de relógios, conexões e requisições, lista derivada, estado compartilhado e histórico. As exigências se dividem em dois eixos, a combinação de eventos e o gerenciamento de estado, e cada interface tem uma proporção própria deles.}}
+  description={O que uma interface gráfica pede ao modelo de programação, como estado derivado, assincronia, ciclo de vida de relógios, conexões e requisições, lista derivada, estado compartilhado e histórico. As exigências se dividem em dois eixos, a combinação de fluxos de eventos e o gerenciamento de estado, e cada interface tem uma proporção própria deles.}}
 
 \newglossaryentry{fluxo-eventos}{name={fluxo de eventos}, sort={fluxo de eventos},
   text={fluxo de eventos}, plural={fluxos de eventos},
@@ -77,7 +77,7 @@
 
 \newglossaryentry{orquestracao}{name={orquestração}, sort={orquestracao},
   text={orquestração}, plural={orquestrações},
-  description={Eixo do modelo de programação que diz como o código leva o evento ao estado e responde à combinação de eventos. Tem quatro modos. Na atribuição, o \emph{callback} grava o valor no estado ou chama o \emph{setter}. No sequencial, o código espera os eventos em ordem. Na mensagem, uma função pura recebe o estado e a mensagem e devolve o estado seguinte. Na acumulação, o estado se define sobre o fluxo de eventos. Os dois primeiros são imperativos e deixam à vista \enquote{o como}, os passos, e os dois últimos são declarativos e deixam à vista \enquote{o quê}, o estado seguinte como função do evento.}}
+  description={Eixo do modelo de programação que diz como o código leva o evento ao estado e responde à combinação de fluxos de eventos. Tem quatro modos. Na atribuição, o \emph{callback} grava o valor no estado ou chama o \emph{setter}. No sequencial, o código espera os eventos em ordem. Na mensagem, uma função pura recebe o estado e a mensagem e devolve o estado seguinte. Na acumulação, o estado se define sobre o fluxo de eventos. Os dois primeiros são imperativos e deixam à vista \enquote{o como}, os passos, e os dois últimos são declarativos e deixam à vista \enquote{o quê}, o estado seguinte como função do evento.}}
 
 \newglossaryentry{paradigma}{name={paradigma}, sort={paradigma},
   text={paradigma}, plural={paradigmas},
