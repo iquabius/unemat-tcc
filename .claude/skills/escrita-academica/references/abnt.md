@@ -57,11 +57,16 @@ edição, e como “corrigir” quando a regra for estável.
 
 ## Referências (NBR 6023)
 
-- Todas as obras citadas devem constar nas referências, e só elas (a menos que
-  haja seção de “bibliografia consultada”).
-- Documentos on-line: “Disponível em: <URL>. Acesso em: dd mmm. aaaa.”
-- DOI, quando existir, deve ser informado — também facilita a verificação.
-- Verifique metadados incompletos no .bib: editora, local, páginas, volume e
+- Todas as obras citadas devem constar nas referências, e só elas; na citação
+  de citação (apud), entra só a fonte consultada.
+- Documentos on-line: “Disponível em:” com o endereço, sem `< >` nos exemplos
+  dos guias da edição de 2025, e “Acesso em:” com a data (“Acesso em: 18 mar.
+  2010.”).
+- DOI, se houver: é elemento complementar, e não obrigatório, no guia da
+  Unicamp; o manual da PUC-SP o acrescenta ao artigo de periódico em meio
+  eletrônico. Informe-o quando existir, porque também facilita a verificação.
+- Verifique metadados incompletos no .bib pelos elementos essenciais do tipo
+  de documento, que variam com ele: editora, local, páginas, volume e
   número, edição. URLs de busca (p. ex., links do Google Books com parâmetros
   de consulta) não são endereço estável: prefira DOI ou URL canônica.
 
