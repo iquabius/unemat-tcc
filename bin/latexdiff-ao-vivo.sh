@@ -14,10 +14,12 @@
 #   parar: Ctrl-C, ou de outro terminal: pkill -f '[b]in/latexdiff-ao-vivo.sh'
 #   PDF:   REPO/texto/pdf/ao-vivo/latexdiff-ao-vivo.pdf, aberto no Evince
 #   VIEW=none latexdiff-ao-vivo.sh  não abre o Evince (abra o PDF à mão)
-#   SEGUIR=none latexdiff-ao-vivo.sh  não leva o Evince à última edição
+#   SEGUIR=none latexdiff-ao-vivo.sh  não leva o Evince à edição
 #
-# A cada PDF novo, leva o Evince (SyncTeX, pelo D-Bus) à primeira linha do
-# .tex do latexdiff que mudou desde o PDF anterior: a última edição salva.
+# A cada PDF novo, menos o primeiro e o que segue uma troca da BASE, leva o
+# Evince (SyncTeX, pelo D-Bus) à primeira linha acrescentada ao .tex do
+# latexdiff desde o PDF anterior que não começa por %; sem ela, o Evince
+# fica onde está.
 #
 # Com BASE em HEAD, o commit de uma passada leva a BASE ao HEAD novo: o laço
 # confere a cada segundo o HEAD (ou a ponta do ramo) e, quando um commit
@@ -224,9 +226,10 @@ compilar() {
 sem_rotulos() { sed -E 's/org[0-9a-f]{7}/org/g' "$1"; }
 
 seguir() {
-  # Leva o Evince à primeira linha do .tex que mudou desde o PDF anterior.
-  # Não contam os comentários, porque o cabeçalho do latexdiff traz a hora
-  # dos arquivos, nem os rótulos que o Org ainda sorteia a cada exportação
+  # Leva o Evince à primeira linha acrescentada ao .tex desde o PDF
+  # anterior. Não contam as linhas acrescentadas que começam por %, porque
+  # o cabeçalho do latexdiff traz a hora dos arquivos, nem os rótulos que
+  # o Org ainda sorteia a cada exportação
   # (org1a2b3c4, o da nota de rodapé citada mais de uma vez ou posta numa
   # tabela, no termo de um item ou noutra nota; os títulos têm rótulo fixo,
   # pelo título). A primeira compilação não tem com o que comparar e só
