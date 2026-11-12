@@ -494,7 +494,7 @@ await emCadaImplementacao("login-com-quarentena", tela, {}, () => {
     dado(
       "uma sessão em andamento nesta aba e noutra",
       async () => {
-        outra = await tela.outraAba();
+        outra = await tela.outraAba(() => new Login());
         await outra.sessaoDe(0);
         await tela.sessaoDe(0);
       },
@@ -528,7 +528,7 @@ await emCadaImplementacao("login-com-quarentena", tela, {}, () => {
     dado(
       'uma tentativa com a senha "segredo" em andamento nesta aba e uma sessão noutra',
       async () => {
-        outra = await tela.outraAba();
+        outra = await tela.outraAba(() => new Login());
         await outra.sessaoDe(0);
         await tela.tentar("segredo");
       },
@@ -560,7 +560,7 @@ await emCadaImplementacao("login-com-quarentena", tela, {}, () => {
     dado(
       "esta aba desconectada, como abriu, e uma sessão noutra",
       async () => {
-        outra = await tela.outraAba();
+        outra = await tela.outraAba(() => new Login());
         await outra.sessaoDe(0);
       },
       () => {
@@ -579,7 +579,7 @@ await emCadaImplementacao("login-com-quarentena", tela, {}, () => {
     dado(
       'a tentativa desta aba com a senha "errada", recusada, e uma sessão noutra',
       async () => {
-        outra = await tela.outraAba();
+        outra = await tela.outraAba(() => new Login());
         await outra.sessaoDe(0);
         await tela.tentar("errada");
         await tela.avancar(1000);
