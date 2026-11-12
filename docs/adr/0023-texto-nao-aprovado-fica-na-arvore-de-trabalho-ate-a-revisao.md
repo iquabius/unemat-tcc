@@ -49,8 +49,8 @@ primeiro e o terceiro).
 Em vez de: um orçamento de 2.500 palavras na introdução (decisão de
 2026-10-04, `e6a2e4c0`); levou-a de 3.941 a 2.564 palavras (v0.10) em
 três passadas, mas não tinha norma nem fonte (o regimento do curso, Anexo
-II, X, p. 15, só põe a metodologia na introdução), e as últimas palavras
-custavam um elo (falha o quinto).
+II, X, p. 15, diz o que a introdução contém, e não o tamanho dela), e as
+últimas palavras custavam um elo (falha o quinto).
 Em vez de: cortar dentro da passada da frase; nada sairia sem o autor
 ver, mas a frase que sai seria revisada com fonte (falha o quarto).
 Custo: a correção de sentido que o autor não notar no `git diff` entra; o
