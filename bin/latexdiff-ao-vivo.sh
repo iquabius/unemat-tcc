@@ -28,8 +28,9 @@
 # o texto/latex/ conta, porque é o que base/ guarda: os .org entram pelos
 # .tex que a exportação commita junto, e o refs.bib os dois lados leem da
 # árvore. Commit que não muda texto/latex/ deixa a BASE onde está. Uma BASE
-# de antes de 2026-11-09 tem o LaTeX em latex/, com os capítulos em
-# latex/capitulos/: base/latex/ guarda a pasta de cada commit, e o
+# de 19ab817d (2026-10-05) até o pai de eb051bfc (2026-11-09) tem o LaTeX
+# em latex/, com os capítulos em latex/capitulos/: base/latex/ guarda a
+# pasta de cada commit, e o
 # latexdiff --flatten acha os capítulos pelos \input do tcc.tex dela. O commit que
 # muda o .org de um capítulo sem o .tex dele não tira a marca do que
 # entrou, porque o .tex da BASE continua velho, e o script avisa.
@@ -56,7 +57,8 @@ if [ "$ACOMPANHA" != HEAD ]; then
 fi
 CABECA=$(git -C "$REPO" rev-parse "$BASE")
 
-# A pasta do LaTeX no commit $1: texto/latex, ou latex antes de 2026-11-09.
+# A pasta do LaTeX no commit $1: texto/latex, ou latex antes de eb051bfc
+# (2026-11-09).
 pasta_tex() {
   local p
   for p in texto/latex latex; do
