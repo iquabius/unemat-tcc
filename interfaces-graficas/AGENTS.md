@@ -351,7 +351,9 @@ mesma da tcc-gnw9:
 
 A skill do projeto `forma-idiomatica` aplica essa ordem, com a busca e
 a lente de especialista. Cada fonte usada vai ao `README.org` da
-pasta, com o link, a data, a licença e o que ela valida. A fonte não
+pasta, com o link, a data, a licença e o que ela valida, ou, quando a
+fonte já está assim no `README.org` de outra pasta, numa remissão pelo
+caminho a ele que nomeia as fontes que valem. A fonte não
 passa por cima do contrato de responsabilidades, que continua valendo
 depois da mudança (ADRs 0048 e 0050): onde a forma da fonte o
 quebraria, vale o contrato, e o `README.org` diz a forma recusada.
@@ -387,8 +389,8 @@ O que ele registra, em toda pasta:
   abandonadas e o motivo;
 - as decisões e as APIs, a escolhida e a recusada, com o
   `arquivo:linha` da biblioteca e a versão;
-- as fontes da forma, com o link, a data, a licença e o que validam
-  (acima);
+- as fontes da forma, com o link, a data, a licença e o que validam,
+  ou a remissão pelo caminho às de outra pasta (acima);
 - o que o teste pegou, e os defeitos introduzidos de propósito (seção
   "Teste de conformidade na web", último item) com o resultado;
 - o que ficou para o autor confirmar.

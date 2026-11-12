@@ -5,9 +5,11 @@ Referência. Que fonte da forma idiomática cada pasta de
 (tcc-n2nx), para a análise ver de relance onde duas pastas seguem o
 mesmo exemplo. A nota não recebe entradas novas: o registro de cada
 pasta é o `README.org` dela, com o link, a data, a licença e o que cada
-fonte valida (`interfaces-graficas/AGENTS.md`, seção "Receita, fontes e
-registro de cada mudança"), e o cruzamento entre pastas sai das fontes
-dele (skill `forma-idiomatica`, que tem também a ordem das fontes).
+fonte valida ou, na remissão pelo caminho, com as fontes nomeadas e o
+resto no `README.org` da pasta a que ela remete
+(`interfaces-graficas/AGENTS.md`, seção "Receita, fontes e registro de
+cada mudança"), e o cruzamento entre pastas sai das fontes dele (skill
+`forma-idiomatica`, que tem também a ordem das fontes).
 
 ## A seleção do jogo no Placar ao Vivo (tcc-n2nx)
 
