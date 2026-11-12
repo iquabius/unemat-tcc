@@ -57,7 +57,7 @@ figura apagada.
 
 Por que um filtro (decisão de 2026-10-08, tarefa tcc-vgl): nenhuma opção
 do latexdiff marca a quebra, porque o \\PAR nunca entra em \\DIFadd nem em
-\\DIFdel, e o estilo CHANGEBAR (--type=CULINECHBAR) só põe barra nesses
+\\DIFdel, e o estilo CULINECHBAR (--type=CULINECHBAR) só põe barra nesses
 dois comandos (testado em 2026-10-08). Uma palavra invisível no fim de
 cada parágrafo dos .tex de entrada usaria só o comportamento documentado
 do latexdiff, mas pediria uma cópia das duas árvores de .tex antes de cada
