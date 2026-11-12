@@ -36,7 +36,8 @@ dos blocos e tudo antes
 do \\begin{document}, onde o preâmbulo do latexdiff define os próprios
 comandos, ficam como estão, e as de dentro de um ambiente do
 PICTUREENV que o bin/latexdiff-tcc.sh passa (a listagem minted, a figura
-tikzpicture ou picture), de um verbatim ou de um lstlisting não ganham
+tikzpicture ou picture, o DIFnomarkup), de um verbatim ou de um
+lstlisting não ganham
 ¶, porque nele a linha em branco é texto do código, ou nada, entre dois
 caminhos da figura, onde o ¶ quebraria o TikZ. Vale para o ambiente do
 PICTUREENV inserido inteiro e para o apagado inteiro, cujas linhas o
