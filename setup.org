@@ -34,6 +34,8 @@ Em outra distro só muda o gerenciador — os nomes CTAN são os mesmos.
     texlive-minted texlive-minted-bin python313-Pygments texlive-dejavu \
     texlive-babel texlive-babel-portuges texlive-babel-english \
     texlive-hyphen-portuguese \
+    texlive-luatex texlive-luahbtex-bin texlive-luaotfload \
+    texlive-fontspec texlive-tex-gyre \
     hunspell myspell-pt_BR myspell-en_US texlive-git-latexdiff
   #+end_src
 
@@ -49,6 +51,12 @@ Em outra distro só muda o gerenciador — os nomes CTAN são os mesmos.
     =pt_BR,en_US=, para que os termos em inglês do texto não saiam como erro, e
     o aspell só verifica contra um dicionário por vez. O nome combinado precisa
     ser registrado no init com =ispell-hunspell-add-multi-dic=.
+
+  Os pacotes do LuaLaTeX (=texlive-luatex= e os quatro seguintes) servem à
+  classe quando ela compila nele: o motor LuaTeX (o binário =luahbtex= do
+  =lualatex=) e as fontes pelo =fontspec=,
+  a TeX Gyre Termes e a DejaVu Sans Mono do =texlive-dejavu=. O PDF do TCC
+  sai no pdflatex, que não os usa.
 
   A revisão do texto (ADR 0023) usa mais três, opcionais: =poppler-tools=
   (=pdftotext=, para ler as fontes e achar a página no PDF do =latexdiff=),
@@ -71,7 +79,7 @@ Em outra distro só muda o gerenciador — os nomes CTAN são os mesmos.
   #+begin_src sh
   for s in texnames.sty minted.sty biblatex.sty abnt.bbx sansmath.sty \
            subfigure.sty algorithm2e.sty stmaryrd.sty pslatex.sty \
-           DejaVuSansMono.sty; do
+           DejaVuSansMono.sty fontspec.sty iftex.sty; do
     printf '%-18s ' "$s"; kpsewhich "$s" >/dev/null && echo ok || echo FALTANDO
   done
   #+end_src
