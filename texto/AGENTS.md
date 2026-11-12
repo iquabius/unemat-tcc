@@ -118,9 +118,9 @@ tira ou enfraquece um elo se pergunta antes.
   `[[glspl:dc]]` no plural e `[[Gls:pf]]` no começo de frase, nunca a
   definição escrita à mão; cada sigla tem entrada em
   `texto/latex/siglas.tex`. O pacote define na primeira ocorrência de
-  cada seção primária, na forma "/nome em português/ (sigla), do inglês
-  /nome em inglês/" quando o texto usa o nome em português (DC), senão
-  "sigla (/nome em inglês/)" (API).
+  cada seção primária, na forma "/nome em português/ (sigla)", sem o
+  nome em inglês, quando o texto usa o nome em português (DC; decisão
+  do autor de 2026-11-12), senão "sigla (/nome em inglês/)" (API).
   Sigla corrente da área (HTTP, HTML, XML) entra na lista sem definição;
   sigla dentro de nome próprio (State of JS, IEEE Xplore) fica sem link.
   Sem link em nota `\todo`, título e legenda, onde a definição cairia
