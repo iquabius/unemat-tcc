@@ -505,8 +505,8 @@
    No lugar do ano, a capa e a folha de rosto dos dois PDFs dizem
    =U Boneque=, a versão (no PDF do =latexdiff=, o intervalo), o nome do
    marco e a data dele, como "U Boneque v0.9 --- Dois eixos, antes do
-   corte da intro --- 04/10/2026". O script passa isso ao
-   =latexmk -usepretex=, sem mexer no =tcc.tex= de cada versão, e compila
+   corte da intro --- 04/10/2026". O script passa isso à
+   opção =-usepretex= do =latexmk=, sem mexer no =tcc.tex= de cada versão, e compila
    com =-g=, porque o =latexmk= não vê mudança no código de pré-TeX. Os
    marcos =v1.x= ficam com o =\ano= do =tcc.tex=, que até a banca aceitar
    o trabalho também diz =U Boneque= (ADR 0024).
