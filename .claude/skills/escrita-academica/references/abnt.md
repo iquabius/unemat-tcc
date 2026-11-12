@@ -9,9 +9,9 @@ edição, e como “corrigir” quando a regra for estável.
 
 | Norma | Assunto |
 |---|---|
-| NBR 14724:2011 | Estrutura e apresentação de trabalhos acadêmicos |
+| NBR 14724:2024 | Estrutura e apresentação de trabalhos acadêmicos |
 | NBR 10520:2023 | Citações em documentos |
-| NBR 6023:2018 | Referências |
+| NBR 6023:2025 | Referências |
 | NBR 6028:2021 | Resumo e abstract |
 | NBR 6024:2012 | Numeração progressiva das seções |
 | NBR 6027:2012 | Sumário |
