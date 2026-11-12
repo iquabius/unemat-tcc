@@ -14,7 +14,8 @@
 # comentada e a nova inteira, e o bin/figura-no-latexdiff.py mostra as duas
 # (abaixo). O git latexdiff do readme.org repete o --packages e o
 # PICTUREENV, sem as siglas, as figuras, o ¶ das quebras com a fusão da
-# removida, os marcadores do realce e a troca dos comandos de fonte; lá, o
+# removida, os marcadores do realce, a troca dos comandos de fonte e a
+# marca dos verbetes do glossário; lá, o
 # --exclude-safecmd=realce deixa o \realce fora do \DIFadd, e o trecho que
 # só ganhou o realce sai apagado e reescrito.
 #

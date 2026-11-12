@@ -208,8 +208,9 @@
    ou removida sai sem o ¶, a removida ainda quebra o parágrafo, o
    trecho que só ganhou o realce sai apagado e reescrito, um =\emph=
    apagado pode casar com outro acrescentado
-   parágrafos adiante, numa saída que não compila, e a figura TikZ que
-   mudou sai igual a uma que não mudou.
+   parágrafos adiante, numa saída que não compila, a figura TikZ que
+   mudou sai igual a uma que não mudou, e o verbete do glossário
+   pós-textual que mudou sai com a descrição nova e sem marca.
 
 ** Exportar pelo terminal
 
