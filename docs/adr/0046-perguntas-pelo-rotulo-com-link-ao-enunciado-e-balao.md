@@ -19,7 +19,8 @@ Critérios:
 As perguntas pelo rótulo são um link ao enunciado, com um balão que
 mostra a pergunta inteira, por decisão do autor. O enunciado de cada
 pergunta é um `#+MACRO` do Org em `texto/perguntas.setup`, que o
-`intro.org` e o `comparacao.org` leem por `#+SETUPFILE`. A introdução
+`intro.org`, o `modelos.org` e o `comparacao.org` leem por
+`#+SETUPFILE`. A introdução
 imprime o enunciado pelo macro, depois de um alvo (`\alvopergunta`, um
 `\hypertarget` erguido 1,2 linha, para o link chegar ao começo da
 frase), e as menções seguintes saem por outro macro, que exporta
@@ -61,8 +62,6 @@ Custo:
   não a frase, que se revisa em `texto/perguntas.setup`; o
   `metricas_texto.py` não mede o enunciado, nem na introdução nem no
   arquivo dos macros, cujas linhas `#+MACRO` ele pula;
-- o `bin/latexdiff-ao-vivo.sh`, que vigia `texto/*.org`, não vê a mudança de
-  `texto/perguntas.setup`, e os capítulos se exportam de novo à mão;
 - o balão não se conferiu no Okular, no Firefox, no Chrome nem no Adobe,
   e o leitor que não o mostra fica só com o link;
 - cada rótulo citado vira um botão no PDF, sem `/AcroForm` no catálogo

@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # latexdiff-ao-vivo.sh — PDF com o latexdiff de BASE contra a árvore de trabalho,
-# refeito a cada mudança em texto/*.org, texto/codigo/, texto/refs.bib ou
-# no que a compilação lê de texto/latex/ e não sai de um .org
-# (latex_sem_org(), abaixo).
+# refeito a cada mudança em texto/*.org, texto/*.setup, texto/codigo/,
+# texto/refs.bib ou no que a compilação lê de texto/latex/, não sai de um
+# .org e tem uma das formas de nome da latex_sem_org(), abaixo.
 # Roda no host (Emacs + TeX Live).
 #
 #   uso:   bin/latexdiff-ao-vivo.sh [REPO] [BASE]  (padrão: diretório atual, HEAD)
@@ -14,29 +14,37 @@
 #   parar: Ctrl-C, ou de outro terminal: pkill -f '[b]in/latexdiff-ao-vivo.sh'
 #   PDF:   REPO/texto/pdf/ao-vivo/latexdiff-ao-vivo.pdf, aberto no Evince
 #   VIEW=none latexdiff-ao-vivo.sh  não abre o Evince (abra o PDF à mão)
-#   SEGUIR=none latexdiff-ao-vivo.sh  não leva o Evince à última edição
+#   SEGUIR=none latexdiff-ao-vivo.sh  não leva o Evince à edição
 #
-# A cada PDF novo, leva o Evince (SyncTeX, pelo D-Bus) à primeira linha do
-# .tex do latexdiff que mudou desde o PDF anterior: a última edição salva.
+# A cada PDF novo, menos o primeiro e o que segue uma troca da BASE, leva o
+# Evince (SyncTeX, pelo D-Bus) à primeira linha acrescentada ao .tex do
+# latexdiff desde o PDF anterior que não começa por %; sem ela, o Evince
+# fica onde está.
 #
 # Com BASE em HEAD, o commit de uma passada leva a BASE ao HEAD novo: o laço
-# confere a cada segundo o HEAD (ou a ponta do ramo) e, quando um commit
+# confere o HEAD (ou a ponta do ramo) a cada volta, com um segundo de
+# pausa entre elas, e, quando um commit
 # muda a árvore do texto/latex/, extrai de novo base/, refaz novo/ a partir
 # da árvore e recompila, sem reabrir o Evince nem levá-lo a lugar nenhum. Só
 # o texto/latex/ conta, porque é o que base/ guarda: os .org entram pelos
 # .tex que a exportação commita junto, e o refs.bib os dois lados leem da
 # árvore. Commit que não muda texto/latex/ deixa a BASE onde está. Uma BASE
-# de antes de 2026-11-09 tem o LaTeX em latex/, com os capítulos em
-# latex/capitulos/: base/latex/ guarda a pasta de cada commit, e o
+# de 19ab817d (2026-10-05) até o pai de eb051bfc (2026-11-09) tem o LaTeX
+# em latex/, com os capítulos em latex/capitulos/: base/latex/ guarda a
+# pasta de cada commit, e o
 # latexdiff --flatten acha os capítulos pelos \input do tcc.tex dela. O commit que
 # muda o .org de um capítulo sem o .tex dele não tira a marca do que
 # entrou, porque o .tex da BASE continua velho, e o script avisa.
 #
 # Compila em ao-vivo/build/ e só copia o PDF para latexdiff-ao-vivo.pdf quando a
 # compilação termina sem erro: um .org no meio de uma edição ou um refs.bib
-# quebrado deixam no Evince o último PDF bom. Não escreve nada fora de
-# texto/pdf/ao-vivo/: os .tex exportados vão para ao-vivo/novo/latex/, e os
-# texto/latex/*.tex da árvore ficam intocados.
+# quebrado deixam no Evince o último PDF bom. No repositório, só escreve
+# em texto/pdf/ao-vivo/ (os .tex exportados vão para ao-vivo/novo/latex/,
+# e os texto/latex/*.tex da árvore ficam intocados) e, pelo Python, o
+# bytecode do bin/marcar-quebras.py, que o bin/figura-no-latexdiff.py
+# carrega, em bin/__pycache__/, fora do git. Fora dele, o
+# bin/latexdiff-tcc.sh e o bin/figura-no-latexdiff.py trabalham em
+# pastas temporárias, que apagam ao sair.
 set -euo pipefail
 
 REPO=$(realpath "${1:-$PWD}")
@@ -50,7 +58,8 @@ if [ "$ACOMPANHA" != HEAD ]; then
 fi
 CABECA=$(git -C "$REPO" rev-parse "$BASE")
 
-# A pasta do LaTeX no commit $1: texto/latex, ou latex antes de 2026-11-09.
+# A pasta do LaTeX no commit $1: texto/latex, ou latex antes de eb051bfc
+# (2026-11-09).
 pasta_tex() {
   local p
   for p in texto/latex latex; do
@@ -71,6 +80,16 @@ ANTERIOR=$OUT/$JOB.tex.anterior  # o .tex do último PDF bom, para seguir()
 cd "$REPO"
 CAPITULOS=$OUT/novo/latex
 rm -rf "$OUT/novo" "$ANTERIOR"
+# A instância parada no meio do pdflatex (Ctrl-C ou timeout, que matam o
+# grupo) pode deixar o .aux pela metade em build/, e o pdflatex seguinte
+# para nele até alguém o apagar. O compilar() tira a marca compilado antes
+# do latexmk e a põe de novo quando ele termina, com sucesso ou não: o .aux
+# sem a marca vem de uma compilação que não terminou, ou de um script de
+# antes da marca, e build/ se refaz do zero.
+if [ -e "$BUILD/$JOB.aux" ] && [ ! -e "$BUILD/compilado" ]; then
+  echo "a compilação anterior parou no meio; refaço $BUILD do zero"
+  rm -rf "$BUILD"
+fi
 mkdir -p "$OUT/novo" "$BUILD"
 
 # Versão antiga: os fontes TeX do commit BASE, extraídos de novo quando
@@ -89,12 +108,17 @@ extrair_base "$BASE"
 
 hora() { date +%T; }
 
+# O .tex que a exportação faz do capítulo $1 (texto/<nome>.org):
+# texto/latex/<nome>.tex. É a regra que liga o .org ao .tex, aqui e em
+# latex_sem_org(), novo_da_arvore() e avisar_sem_tex().
+tex_de() { echo "texto/latex/$(basename "${1%.org}").tex"; }
+
 avisar_sem_tex() {
   # Avisa de cada .org de capítulo que mudou de $1 para $2 sem o .tex dele:
   # o que entrou nele continua marcado.
   local org
   for org in $(git diff --name-only "$1" "$2" -- ':(glob)texto/*.org'); do
-    if git diff --quiet "$1" "$2" -- "texto/latex/$(basename "${org%.org}").tex"; then
+    if git diff --quiet "$1" "$2" -- "$(tex_de "$org")"; then
       echo "[$(hora)] $org mudou até $(git rev-parse --short "$2") sem o .tex; o que entrou nele continua marcado"
     fi
   done
@@ -146,14 +170,30 @@ montar() {
   # Versão nova: o que o novo_da_arvore() pôs em novo/latex/ (os .tex da
   # árvore dos capítulos que não se reexportaram), os .tex exportados por
   # exportar() e, da árvore, o que não sai de um .org (latex_sem_org()),
-  # copiado de novo a cada PDF. O --flatten lê os apêndices do lado de
-  # NOVO, o bin/glossario-no-latexdiff.py lê o glossario.tex ao lado do
-  # tcc.tex de cada lado, e o bin/figura-no-latexdiff.py compila em
-  # novo/latex/, com as siglas, a classe e os estilos dali.
-  (cd texto/latex && latex_sem_org | xargs -r cp --parents -t "$OUT/novo/latex")
+  # trazido a cada PDF. O --flatten lê os apêndices do lado de NOVO, o
+  # bin/glossario-no-latexdiff.py lê o glossario.tex ao lado do tcc.tex de
+  # cada lado, e o bin/figura-no-latexdiff.py compila em novo/latex/, com
+  # as siglas, a classe e os estilos dali. Só se copia o arquivo cuja data
+  # difere da cópia, para mais ou para menos, como o estado() a vê: o cp -p
+  # dá à cópia a data do original, a imagem que não mudou não se copia de
+  # novo, e o arquivo trocado por um mais velho (cp -p, tar) também chega.
+  # O que sai da árvore fica em novo/latex/ até a próxima troca da BASE. A
+  # cópia que falha para aqui, com o erro no latexdiff.log, para o latexdiff
+  # não comparar com o que ficou velho em novo/latex/.
+  local f d
+  if ! (for f in $(latex_sem_org); do
+          d=$CAPITULOS/${f#texto/latex/}
+          if [ "$f" -nt "$d" ] || [ "$f" -ot "$d" ]; then
+            mkdir -p "${d%/*}" && cp -p "$f" "$d" || exit 1
+          fi
+        done) 2>"$OUT/latexdiff.log"; then
+    echo "[$(hora)] a cópia de texto/latex/ para novo/latex/ falhou; ver $OUT/latexdiff.log"
+    return 1
+  fi
   "$REPO/bin/latexdiff-tcc.sh" "$OUT/base/latex/tcc.tex" "$OUT/novo/latex/tcc.tex" \
     >"$OUT/$JOB.tex.tmp" 2>"$OUT/latexdiff.log" &&
-  mv "$OUT/$JOB.tex.tmp" "$OUT/$JOB.tex"
+    mv "$OUT/$JOB.tex.tmp" "$OUT/$JOB.tex" ||
+    { echo "[$(hora)] latexdiff falhou; ver $OUT/latexdiff.log"; return 1; }
 }
 
 falhou=
@@ -165,11 +205,16 @@ compilar() {
   # -outdir, porque o rc põe os auxiliares noutra pasta. Depois de uma
   # falha, -g força a compilação inteira, para o latexmk não dar por feito o
   # que parou no meio. O .synctex.gz vai antes do PDF: o Evince o relê
-  # quando o PDF muda.
-  if (cd "$REPO/texto/latex" && latexmk -pvc- -view=none -synctex=1 ${falhou:+-g} \
-       -outdir="$BUILD" -auxdir="$BUILD" \
-       -interaction=nonstopmode -halt-on-error "$OUT/$JOB.tex" \
-       >"$OUT/latexmk.log" 2>&1 </dev/null); then
+  # quando o PDF muda. A marca compilado sai de build/ enquanto o latexmk
+  # roda (partida, acima).
+  local ok=
+  rm -f "$BUILD/compilado"
+  (cd "$REPO/texto/latex" && latexmk -pvc- -view=none -synctex=1 ${falhou:+-g} \
+     -outdir="$BUILD" -auxdir="$BUILD" \
+     -interaction=nonstopmode -halt-on-error "$OUT/$JOB.tex" \
+     >"$OUT/latexmk.log" 2>&1 </dev/null) && ok=1
+  : >"$BUILD/compilado"
+  if [ -n "$ok" ]; then
     cp "$BUILD/$JOB.synctex.gz" "$OUT/$JOB.synctex.gz"
     cp "$BUILD/$JOB.pdf" "$PDF.tmp" && mv "$PDF.tmp" "$PDF"
     falhou=
@@ -184,9 +229,10 @@ compilar() {
 sem_rotulos() { sed -E 's/org[0-9a-f]{7}/org/g' "$1"; }
 
 seguir() {
-  # Leva o Evince à primeira linha do .tex que mudou desde o PDF anterior.
-  # Não contam os comentários, porque o cabeçalho do latexdiff traz a hora
-  # dos arquivos, nem os rótulos que o Org ainda sorteia a cada exportação
+  # Leva o Evince à primeira linha acrescentada ao .tex desde o PDF
+  # anterior. Não contam as linhas acrescentadas que começam por %, porque
+  # o cabeçalho do latexdiff traz a hora dos arquivos, nem os rótulos que
+  # o Org ainda sorteia a cada exportação
   # (org1a2b3c4, o da nota de rodapé citada mais de uma vez ou posta numa
   # tabela, no termo de um item ou noutra nota; os títulos têm rótulo fixo,
   # pelo título). A primeira compilação não tem com o que comparar e só
@@ -195,9 +241,10 @@ seguir() {
   if [ "${SEGUIR:-sim}" != none ] && [ -f "$ANTERIOR" ]; then
     # O número, no .tex novo, da primeira linha acrescentada que não é
     # comentário: cada @@ diz onde o trecho começa no novo, e cada linha
-    # com + soma um. O --inter-hunk-context=0 e o --no-ext-diff tiram as
-    # linhas de contexto que a configuração do git poria entre os trechos,
-    # e que a conta não pula.
+    # com + soma um. O --inter-hunk-context=0 tira as linhas de contexto
+    # que o diff.interHunkContext da configuração do git poria entre os
+    # trechos, e que a conta não pula; o --no-ext-diff impede que um
+    # programa externo da configuração troque a forma da saída.
     linha=$(git diff --no-index --no-ext-diff --inter-hunk-context=0 \
         --no-color -U0 -- "$ANTERIOR" <(sem_rotulos "$OUT/$JOB.tex") |
       awk '/^@@/ { split($3, a, ","); n = substr(a[1], 2); dentro = 1; next }
@@ -214,20 +261,23 @@ gerar() {
   if [ $# -gt 0 ]; then
     exportar "$@" || { echo "[$(hora)] export falhou; ver $OUT/emacs.log"; return 1; }
   fi
-  montar || { echo "[$(hora)] latexdiff falhou; ver $OUT/latexdiff.log"; return 1; }
+  montar || return 1
   compilar && seguir
 }
 
-# O que a compilação lê de texto/latex/ e não sai de um .org, relativo a
-# ele, pelos globs abaixo, e não pela leitura do tcc.tex: hoje, o tcc.tex;
-# o que ele carrega pelo \loadglsentries (siglas.tex e glossario.tex) e
-# pelo \input dos apêndices (apendices/*.tex); a classe e os estilos, do
-# \documentclass, dos \usepackage e dos \RequirePackage do tcc.tex e da
-# classe; e os .pdf e .png das pastas de img/, os brasões da capa e os
-# ícones da grade. Ficam fora os capítulos, que saem dos texto/*.org, o
-# latexmkrc, que configura a compilação, o refs/, que nenhum arquivo
-# carrega, e os .cdr de img/brasao/, que o LaTeX não lê. Roda em
-# texto/latex/.
+# O que a compilação lê de texto/latex/ e não sai de um .org, com o
+# caminho desde a raiz do repositório, pela forma do nome, e não pela
+# leitura do tcc.tex: os .tex da pasta sem um capítulo de mesmo nome em
+# texto/ (tex_de()), os de apendices/, a classe e os estilos (.cls e
+# .sty) e as imagens de img/ (.pdf, .png e .jpg), em qualquer pasta
+# dela. Os \input e os \loadglsentries do tcc.tex deixariam de fora a
+# classe, os estilos e as imagens, que entram pelo \documentclass, pelo
+# \usepackage, pelo \RequirePackage e pelo \includegraphics. Fica fora o
+# que não tem uma dessas formas, como o latexmkrc, que configura a
+# compilação, o refs/, que nenhum arquivo carrega, e os .cdr de
+# img/brasao/, que o LaTeX não lê; o arquivo novo que a compilação leia
+# e não tenha uma delas pede uma forma nova aqui. A linha da partida diz
+# quantos arquivos a lista tem.
 #
 # O que muda nos apêndices sai marcado, porque o --flatten os expande; no
 # glossário, só a descrição de um verbete sai marcada, pelo
@@ -237,29 +287,47 @@ gerar() {
 # nem o \RequirePackage, o latexdiff não lê as imagens, e o PDF inteiro,
 # o texto apagado inclusive, sai com o que está na árvore.
 latex_sem_org() {
-  local f
-  for f in *.tex; do
-    if [ -f "$f" ] && [ ! -e "../${f%.tex}.org" ]; then echo "$f"; fi
+  local f capitulos
+  capitulos=$(for f in texto/*.org; do tex_de "$f"; done)
+  for f in texto/latex/*.tex; do
+    if [ -f "$f" ] && ! grep -qxF "$f" <<<"$capitulos"; then echo "$f"; fi
   done
-  for f in apendices/*.tex *.cls *.sty img/*/*.pdf img/*/*.png; do
+  for f in texto/latex/apendices/*.tex texto/latex/*.cls texto/latex/*.sty; do
     if [ -f "$f" ]; then echo "$f"; fi
   done
+  if [ -d texto/latex/img ]; then
+    find texto/latex/img -type f \( -name '*.pdf' -o -name '*.png' -o -name '*.jpg' \) |
+      LC_ALL=C sort
+  fi
 }
 
 # Os arquivos vigiados, com os globs expandidos a cada volta, para um
 # arquivo novo entrar sem reiniciar. O código das listagens (texto/codigo/)
-# entra pelo capítulo que o puxa com #+INCLUDE: mudar só o código reexporta
-# esse capítulo.
+# e os macros dos .setup (os enunciados das perguntas, ADR 0046) entram
+# pelo capítulo que os puxa, com #+INCLUDE e #+SETUPFILE: mudar só o
+# código ou o .setup reexporta esse capítulo (capitulos_de()). Sem o
+# texto/latex/, as linhas dele somem do estado, e a volta seguinte tenta
+# gerar e avisa da falha.
 estado() {
   {
-    stat -c '%n %.9Y' texto/*.org texto/codigo/* texto/refs.bib
-    (cd texto/latex && latex_sem_org | xargs -r stat -c 'texto/latex/%n %.9Y')
+    stat -c '%n %.9Y' texto/*.org texto/*.setup texto/codigo/* texto/refs.bib
+    latex_sem_org | xargs -r stat -c '%n %.9Y'
   } 2>/dev/null || true
 }
 
-# Os capítulos que puxam o arquivo $1 de texto/codigo/ ("codigo/<nome>" no
-# #+INCLUDE).
-capitulos_de() { grep -lF "\"codigo/$(basename "$1")\"" texto/*.org || true; }
+# Os capítulos que puxam o arquivo $1: o de texto/codigo/ pelo
+# "codigo/<nome>" do #+INCLUDE, e o texto/<nome>.setup pelo #+SETUPFILE
+# (a palavra-chave em qualquer caixa, o nome com aspas ou sem, com ./ ou
+# sem).
+capitulos_de() {
+  case $1 in
+    texto/codigo/*) grep -lF "\"codigo/$(basename "$1")\"" texto/*.org || true ;;
+    texto/*.setup)
+      awk -v nome="$(basename "$1")" '
+        tolower($1) == "#+setupfile:" { gsub(/"/, "", $2); sub(/^\.\//, "", $2)
+          if ($2 == nome) { print FILENAME; nextfile } }' texto/*.org ;;
+  esac
+}
 
 # Tira de orgs os repetidos: o exportar-org.sh renomeia o .tex de cada um, e
 # o segundo não acharia o próprio .tex.tmp.
@@ -270,24 +338,27 @@ sem_repetir() {
 
 novo_da_arvore() {
   # Os .tex da árvore servem para os capítulos que não mudaram; põe em orgs
-  # só o .org mais novo que o próprio .tex, para não pôr no latexdiff diferenças
-  # de exportação. Roda na partida e a cada BASE nova, porque o commit que
+  # só o .org mais novo que o próprio .tex, ou cujo código ou .setup puxado
+  # é mais novo que ele, para não pôr no latexdiff diferenças de
+  # exportação. Roda na partida e a cada BASE nova, porque o commit que
   # move a BASE pode trazer à árvore o .tex de um capítulo cujo .org não
   # mudou (o .tex reexportado), e novo/ ficaria com o capítulo da partida,
   # que sairia no latexdiff ao contrário. As siglas, os estilos e as figuras o
   # pdflatex lê da árvore, em texto/latex/. O link fig/ ao lado de
-  # novo/latex/ dá ao \graphicspath{{../}} do tcc.tex as figuras, para o
-  # bin/figura-no-latexdiff.py compilar a figura alterada.
-  rm -rf "$OUT/novo/latex" && cp -r texto/latex "$OUT/novo/" &&
+  # novo/latex/ dá ao \graphicspath{{../}} do tcc.tex as figuras de
+  # texto/fig/, para o bin/figura-no-latexdiff.py compilar a figura
+  # alterada; desde 02c979bf (2026-11-01) a pasta não existe, e o link fica
+  # quebrado até ela voltar.
+  rm -rf "$OUT/novo/latex" && cp -rp texto/latex "$OUT/novo/" &&
     ln -sfn "$REPO/texto/fig" "$OUT/novo/fig" || return 1
   orgs=()
   for f in texto/*.org; do
-    if [ "$f" -nt "texto/latex/$(basename "${f%.org}").tex" ]; then orgs+=("$f"); fi
+    if [ "$f" -nt "$(tex_de "$f")" ]; then orgs+=("$f"); fi
   done
-  for c in texto/codigo/*; do
+  for c in texto/codigo/* texto/*.setup; do
     [ -f "$c" ] || continue
     for f in $(capitulos_de "$c"); do
-      if [ "$c" -nt "texto/latex/$(basename "${f%.org}").tex" ]; then orgs+=("$f"); fi
+      if [ "$c" -nt "$(tex_de "$f")" ]; then orgs+=("$f"); fi
     done
   done
   sem_repetir
@@ -302,7 +373,7 @@ if [ "${VIEW:-pdf}" != none ] && [ -f "$PDF" ]; then
   visor=1
 fi
 trap 'pkill -P $$ 2>/dev/null; exit' INT TERM
-echo "vigiando texto/*.org, texto/codigo/, texto/refs.bib e, em texto/latex/, $(cd texto/latex && latex_sem_org | paste -sd' ') contra $BASE${ACOMPANHA:+, que acompanha ${ACOMPANHA#refs/*/}}; Ctrl-C para parar"
+echo "vigiando texto/*.org, texto/*.setup, texto/codigo/, texto/refs.bib e $(latex_sem_org | wc -l) arquivos de texto/latex/ (latex_sem_org()) contra $BASE${ACOMPANHA:+, que acompanha ${ACOMPANHA#refs/*/}}; Ctrl-C para parar"
 
 while sleep 1; do
   agora=$(estado)
@@ -311,11 +382,11 @@ while sleep 1; do
     # espera os arquivos pararem de mudar por 2 s antes de exportar
     while sleep 2; do n=$(estado); [ "$n" = "$agora" ] && break; agora=$n; done
     mudados=$(grep -Fvxf <(printf '%s\n' "$ultimo") <<<"$agora" | cut -d' ' -f1 || true)
-    # O arquivo de código apagado também reexporta quem o puxa, para a
-    # exportação acusar o include sem arquivo, em vez de o PDF ficar com o
-    # código velho.
+    # O arquivo de código ou o .setup apagado também reexporta quem o puxa,
+    # para a exportação acusar o arquivo que falta, em vez de o PDF ficar
+    # com o que ele tinha.
     mudados+=$'\n'$(grep -Fvxf <(printf '%s\n' "$agora") <<<"$ultimo" | cut -d' ' -f1 |
-      grep '^texto/codigo/' || true)
+      grep -E '^texto/(codigo/|[^/]*\.setup$)' || true)
     ultimo=$agora
     mudou=1
   fi
@@ -329,7 +400,7 @@ while sleep 1; do
   if [ -n "$mudou" ]; then
     for f in $mudados; do
       case $f in
-        texto/codigo/*) mapfile -t -O "${#orgs[@]}" orgs < <(capitulos_de "$f") ;;
+        texto/codigo/* | texto/*.setup) mapfile -t -O "${#orgs[@]}" orgs < <(capitulos_de "$f") ;;
         *.org) orgs+=("$f") ;;
       esac
     done

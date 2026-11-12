@@ -307,11 +307,12 @@
 
    O =bin/latexdiff-ao-vivo.sh= mantém um PDF com o =latexdiff= de um
    commit contra a árvore de trabalho e o refaz a cada mudança em
-   =texto/*.org=, =texto/codigo/=, =texto/refs.bib= ou no que a compilação
-   lê de =texto/latex/= e não sai de um =.org= (o =tcc.tex=, as siglas, o
-   glossário, os apêndices, a classe, os estilos e as imagens de =img/=):
-   espera 2 s sem mudança, exporta os =.org= que mudaram (e os que puxam o
-   código que mudou) com o =bin/exportar-org.sh=,
+   =texto/*.org=, =texto/*.setup=, =texto/codigo/=, =texto/refs.bib= ou no
+   que a compilação lê de =texto/latex/= e não sai de um =.org=, pela forma
+   do nome (a =latex_sem_org()= do script diz quais): espera 2 s sem
+   mudança, exporta os =.org= que
+   mudaram (e os que puxam, por =#+INCLUDE= ou =#+SETUPFILE=, o código ou
+   o =.setup= que mudou) com o =bin/exportar-org.sh=,
    gera o =.tex= marcado com =latexdiff --flatten=, compila com o
    =latexmk= e o Evince recarrega o PDF sozinho. Da edição ao PDF novo,
    cerca de 9 s (medido em 2026-09-28).
@@ -320,15 +321,16 @@
    bin/latexdiff-ao-vivo.sh            # compara com HEAD, que acompanha os commits
    bin/latexdiff-ao-vivo.sh . 19ab817d # compara com um sha fixo, o primeiro com o latex/tcc.tex
    VIEW=none bin/latexdiff-ao-vivo.sh  # sem abrir o Evince
-   SEGUIR=none bin/latexdiff-ao-vivo.sh  # sem levar o Evince ao que mudou
+   SEGUIR=none bin/latexdiff-ao-vivo.sh  # sem levar o Evince à edição
    #+end_src
 
    A cada PDF novo, menos o primeiro e o que segue uma troca da BASE
-   (abaixo), o Evince vai sozinho até o que mudou e o destaca:
-   o script compila com SyncTeX, acha a primeira linha acrescentada ao
-   =.tex= do =latexdiff= desde o PDF anterior e a passa ao Evince pelo
-   D-Bus (=SyncView=, com o =gdbus=); sem linha acrescentada, o Evince
-   fica onde está. Na comparação não entram as
+   (abaixo), o Evince vai sozinho até a primeira linha acrescentada ao
+   =.tex= do =latexdiff= desde o PDF anterior (a marca de um trecho
+   apagado também é linha acrescentada) e a destaca: o script compila
+   com SyncTeX, acha essa linha e a passa ao Evince pelo D-Bus
+   (=SyncView=, com o =gdbus=); sem linha acrescentada, o Evince fica
+   onde está. Na comparação não entram as
    linhas acrescentadas que começam por =%=, porque o cabeçalho do
    =latexdiff= traz a hora dos arquivos, nem os rótulos que o Org ainda
    sorteia a cada exportação
@@ -387,7 +389,10 @@
    estilos, que também entram pelo preâmbulo, e nas imagens, que o
    =latexdiff= não lê, refaz o PDF sem marca, e o PDF inteiro, o texto
    apagado inclusive, sai com a versão da árvore; a dos apêndices sai
-   marcada, porque o =--flatten= expande o =\input= deles. A figura TikZ
+   marcada, porque o =--flatten= expande o =\input= deles. A listagem de
+   código que mudou sai sem marca, com a nova inteira e a velha num
+   comentário do =.tex=: o =minted= está no =PICTUREENV= do
+   =bin/latexdiff-tcc.sh=. A figura TikZ
    que mudou além de comentário e espaço, quando a velha e a nova formam
    par, sai duas vezes, pelo
    =bin/figura-no-latexdiff.py=: a velha numa moldura vermelha tracejada e
@@ -404,22 +409,33 @@
    =latexdiff.log=. A saída que não compila nem sem as figuras marcadas,
    como a de um =.org= no meio de uma edição, sai com elas.
 
-   Tudo fica em =texto/pdf/ao-vivo/=, fora do git: o PDF
+   No repositório, tudo fica em =texto/pdf/ao-vivo/=, fora do git (o
+   =bin/latexdiff-tcc.sh= e o =bin/figura-no-latexdiff.py= trabalham em
+   pastas temporárias, que apagam ao sair): o PDF
    =latexdiff-ao-vivo.pdf=, a compilação em =build/= e os logs
    =emacs.log=, =latexdiff.log=, =latexmk.log= e =troca.log=, o da troca
-   da BASE. Os =texto/latex/*.tex= da árvore não são tocados: na partida
-   e a cada troca da BASE, o capítulo cujo =.org= e cujo código puxado
-   não são mais novos que o =.tex= dele entra pelo =.tex= da árvore, e o
+   da BASE. A exceção é o bytecode do =bin/marcar-quebras.py=, que o
+   =bin/figura-no-latexdiff.py= carrega e o Python guarda em
+   =bin/__pycache__/=, também fora do git. Os =texto/latex/*.tex= da árvore não são tocados: na partida
+   e a cada troca da BASE, o capítulo cujo =.org=, cujo código puxado e
+   cujo =.setup= puxado não são mais novos que o =.tex= dele entra pelo
+   =.tex= da árvore, e o
    que o script exporta de novo fica com essa exportação até a próxima
    troca. A compilação roda em
    =texto/latex/=, com a saída em =build/=, e o PDF só é copiado para
    =latexdiff-ao-vivo.pdf= quando ela termina sem erro; um =.org= no meio
    de uma edição ou um =refs.bib= quebrado deixam no Evince o último PDF
-   bom, e a correção recompila sozinha (testado em 2026-09-29). O
-   =--shell-escape= do =minted= vem do
-   =latexmkrc= do usuário; sem ele, acrescente
-   =-pdflatex='pdflatex --shell-escape %O %S'= à linha do =latexmk= no
-   script.
+   bom, e a correção recompila sozinha (testado em 2026-09-29). A
+   instância parada no meio do =pdflatex= (Ctrl-C ou =timeout=) pode
+   deixar o =.aux= pela metade em =build/=; o script tira a marca =build/compilado=
+   antes do =latexmk= e a põe de novo quando ele termina, e a partida que
+   acha o =.aux= sem a marca refaz o =build/= do zero (testado em
+   2026-11-12). O =latexmkrc= do usuário dá o =$pdf_mode = 1=, que o
+   =texto/latex/latexmkrc= não dá e sem o qual o =latexmk= faz DVI;
+   sem ele, acrescente =-pdf= à linha do =latexmk= no script. O
+   =--shell-escape= que esse =latexmkrc= também passa o =minted= 3 não
+   pede: ele chama o =latexminted= pelo shell escape restrito, que o TeX
+   Live já libera.
 
    Para levar o Evince a um trecho, o =bin/pagina-no-pdf.py= acha a página com
    o =pdftotext= e a linha no =latexdiff-ao-vivo.tex=, e imprime um comando por

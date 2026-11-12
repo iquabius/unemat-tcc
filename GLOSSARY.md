@@ -283,8 +283,12 @@ texto do autor (o agente também edita o `.org`, a pedido do autor)
 **Latexdiff ao vivo**:
 O PDF do `latexdiff` do HEAD, ou de outro commit, contra a árvore de
 trabalho, que o `bin/latexdiff-ao-vivo.sh` refaz a cada mudança salva
-no texto e mostra no Evince: contra o HEAD, mostra,
-marcado, o texto não aprovado.
+no texto e abre no Evince: contra o HEAD, mostra marcado o texto não
+aprovado dos capítulos e dos apêndices. O que se marca à parte (as
+figuras, a descrição de um verbete do glossário) e o que muda sem
+marca, como as listagens, as siglas, o resto de um verbete, a classe,
+os estilos e as imagens, estão no `readme.org`, seção "Acompanhar o
+latexdiff ao vivo".
 _Avoid_: diff ao vivo (o nome até 2026-11-07: "diff" fica para o `git
 diff`, o formato `.diff` e o nome do `latexdiff`)
 
