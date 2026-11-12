@@ -398,8 +398,11 @@
    Tudo fica em =texto/pdf/ao-vivo/=, fora do git: o PDF
    =latexdiff-ao-vivo.pdf=, a compilação em =build/= e os logs
    =emacs.log=, =latexdiff.log=, =latexmk.log= e =troca.log=, o da troca
-   da BASE. Os =texto/latex/*.tex= da árvore não são tocados: capítulo
-   cujo =.org= não mudou entra pelo =.tex= da árvore. A compilação roda em
+   da BASE. Os =texto/latex/*.tex= da árvore não são tocados: na partida
+   e a cada troca da BASE, o capítulo cujo =.org= e cujo código puxado
+   não são mais novos que o =.tex= dele entra pelo =.tex= da árvore, e o
+   que o script exporta de novo fica com essa exportação até a próxima
+   troca. A compilação roda em
    =texto/latex/=, com a saída em =build/=, e o PDF só é copiado para
    =latexdiff-ao-vivo.pdf= quando ela termina sem erro; um =.org= no meio
    de uma edição ou um =refs.bib= quebrado deixam no Evince o último PDF
