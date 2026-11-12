@@ -38,7 +38,7 @@
       "texlive-float": { "versao": "2026.226.1.3dsvn77682-60.2", "porque": "float" },
       "texlive-tools": { "versao": "2026.226.svn76708-59.2", "porque": "longtable, indentfirst" },
       "texlive-pslatex": { "versao": "2026.226.1.3svn67469-59.2", "porque": "pslatex" },
-      "texlive-sansmath": { "versao": "2026.226.1.1svn77682-60.2", "porque": "sansmath" },
+      "texlive-sansmath": { "versao": "2026.226.1.1svn77682-60.2", "porque": "sansmath, na classe dos marcos até a v0.9, que o bin/gerar-versao.sh ainda compila; a classe de hoje não o carrega" },
       "texlive-fancyvrb": { "versao": "2026.226.4.6svn77682-59.2", "porque": "fancyvrb" },
       "texlive-setspace": { "versao": "2026.226.6.7bsvn77682-60.2", "porque": "setspace" },
       "texlive-eso-pic": { "versao": "2026.226.3.0dsvn77682-59.2", "porque": "eso-pic" },
@@ -49,7 +49,7 @@
       "texlive-algorithm2e": { "versao": "2026.226.5.2svn77682-61.3", "porque": "algorithm2e" },
       "texlive-titlesec": { "versao": "2026.226.2.17svn77682-59.2", "porque": "titlesec" },
       "texlive-fancyhdr": { "versao": "2026.226.5.2svn78101-59.2", "porque": "fancyhdr" },
-      "texlive-tocloft": { "versao": "2026.226.2.3jsvn77682-59.2", "porque": "tocloft — há uma cópia em texto/latex/tocloft.sty, mas o pacote da distro é o que carrega" },
+      "texlive-tocloft": { "versao": "2026.226.2.3jsvn77682-59.2", "porque": "tocloft" },
       "texlive-etoolbox": { "versao": "2026.226.2.5msvn77682-59.2", "porque": "etoolbox" },
       "texlive-todonotes": { "versao": "2026.226.1.1.7svn77682-59.2", "porque": "todonotes, carregado no texto/latex/tcc.tex" },
       "texlive-collection-fontsrecommended": { "versao": "2026.222.svn54074-68.2", "porque": "fontes URW que o pslatex usa" }
@@ -57,7 +57,7 @@
     "bibliografia": {
       "texlive-biblatex": { "versao": "2026.226.3.21svn77682-61.3", "porque": "biblatex" },
       "texlive-biblatex-abnt": { "versao": "2026.226.4.0svn72565-61.3", "porque": "style=abnt — as citações no padrão ABNT" },
-      "texlive-csquotes": { "versao": "2026.226.5.2osvn77682-61.2", "porque": "exigido pelo biblatex; fornece \\textelp{}" }
+      "texlive-csquotes": { "versao": "2026.226.5.2osvn77682-61.2", "porque": "csquotes, na classe; o biblatex o recomenda; fornece \\textelp{}" }
     },
     "listagens_de_codigo": {
       "texlive-minted": { "versao": "2026.226.3.7.0svn77682-61.2", "porque": "minted, em texto/latex/src_code.sty" },
@@ -86,8 +86,8 @@
     "opcional": {
       "texlive-git-latexdiff": { "versao": "2026.226.1.7.1svn75878-60.2", "porque": "o PDF do latexdiff entre revisões descrito no readme.org", "opcional": true },
       "qpdf": { "versao": "12.4.1-1.1", "porque": "corta o PDF do latexdiff de uma versão às páginas alteradas sem perder os links do resumo (bin/anotar-latexdiff.py; ADR 0024)", "opcional": true },
-      "poppler-tools": { "versao": "26.09.0-1.1", "porque": "pdftotext: ler as fontes e achar a página no PDF do latexdiff (bin/pagina-no-pdf.py; ADR 0018)", "opcional": true },
-      "pdfgrep": { "versao": null, "porque": "buscar um termo nas fontes em PDF (ADR 0018)", "opcional": true, "nota": "ausente no host em 2026-09-29; a sessão do agente usa o do container" },
+      "poppler-tools": { "versao": "26.09.0-1.1", "porque": "pdftotext: ler as fontes e achar a página no PDF do latexdiff (bin/pagina-no-pdf.py; ADR 0023)", "opcional": true },
+      "pdfgrep": { "versao": null, "porque": "buscar um termo nas fontes em PDF (ADR 0023)", "opcional": true, "nota": "ausente no host em 2026-09-29; a sessão do agente usa o do container" },
       "evince": { "versao": "48.4-2.1", "porque": "mostra e recarrega o PDF do bin/latexdiff-ao-vivo.sh e salta para a última edição ou para um trecho (SyncView pelo D-Bus, bin/evince-na-linha.sh)", "opcional": true },
       "glib2-tools": { "versao": "2.88.3-2.1", "porque": "gdbus: o bin/evince-na-linha.sh leva o Evince a uma linha do .tex", "opcional": true }
     }
