@@ -38,24 +38,34 @@
   rótulo de experimento de laboratório.
 - Conferido: 2026-11-12.
 
-* [[file:../comparacao.org::Quanto aos objetivos, a pesquisa é][comparacao: Quanto aos objetivos, a pesquisa é exploratória]], p. 11:6 e 11:13
-- Frase: “Na tabela das estratégias de pesquisa, o propósito exploratório é
-  o do estudo de campo, em cenário natural, mas a estratégia não diz
-  sozinha o propósito: um estudo de caso pode ser descritivo,
-  exploratório ou avaliativo (Stol; Fitzgerald, 2018, p. 11:6 e 11:13).”
+* [[file:../comparacao.org::Quanto aos objetivos, a pesquisa é][comparacao: Quanto aos objetivos, a pesquisa é exploratória]], p. 11:13 (o exploratório no estudo de campo)
+- Frase: “Entre as estratégias de pesquisa que Stol e Fitzgerald (2018,
+  p. 11:13) distinguem, o propósito exploratório é o do estudo de campo,
+  em cenário natural.”
 - Trecho: Tabela 5, p. 11:13, linha do /Field Study/: “Natural setting
   that exists before the researcher enters it”; propósito “Exploratory,
   to understand what’s going on, how things work, or to generate
-  hypotheses”. P. 11:6: “Limiting a study’s characterization as a ‘case
-  study’ or an ‘experiment’ does not clearly convey the goal of the
-  research. Case studies, for example, can be descriptive, exploratory,
-  or evaluative”.
-- Lido em: =acervo/stol2018-abc-se-research.pdf=, p. 11:6 e 11:13
-  (versão publicada).
+  hypotheses”.
+- Lido em: =acervo/stol2018-abc-se-research.pdf=, p. 11:13 (versão
+  publicada).
 - Observação: na Tabela 5, “Exploratory” só aparece na linha do estudo
-  de campo. “A estratégia não diz sozinha o propósito” é leitura do
-  “does not clearly convey the goal of the research”, e não frase da
-  fonte. Entrou em 2026-11-12, por decisão do autor, para responder à
+  de campo. Entrou em 2026-11-12, por decisão do autor, para responder à
   tensão entre o “exploratória” do delineamento e a tabela, que as
-  limitações citam pela p. 11:13.
+  limitações citam pela p. 11:13; até o conserto do mesmo dia, a frase
+  dizia “Na tabela das estratégias de pesquisa”, sem dizer de quem era
+  a tabela.
+- Conferido: 2026-11-12.
+
+* [[file:../comparacao.org::Quanto aos objetivos, a pesquisa é][comparacao: Quanto aos objetivos, a pesquisa é exploratória]], p. 11:6 (a estratégia e o propósito)
+- Frase: “Para eles, porém, a estratégia não diz sozinha o propósito: um
+  estudo de caso pode ser descritivo, exploratório ou avaliativo (Stol;
+  Fitzgerald, 2018, p. 11:6).”
+- Trecho: “Limiting a study’s characterization as a ‘case study’ or an
+  ‘experiment’ does not clearly convey the goal of the research. Case
+  studies, for example, can be descriptive, exploratory, or evaluative”.
+- Lido em: =acervo/stol2018-abc-se-research.pdf=, p. 11:6 (versão
+  publicada).
+- Observação: “a estratégia não diz sozinha o propósito” é leitura do
+  “does not clearly convey the goal of the research”, e não frase da
+  fonte.
 - Conferido: 2026-11-12.
