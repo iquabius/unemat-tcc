@@ -67,8 +67,18 @@ git branch -f <tarefa> HEAD
 git merge --ff-only "$(git -C .claude/worktrees/<tarefa> rev-parse HEAD)"
 ```
 
-Se o `git diff` não sair vazio, o cherry-pick pode dar conflito, que
-se resolve como na seção "Conflito durante o `--no-ff`". Os commits
+Se o `git diff` não sair vazio, o cherry-pick pode dar conflito. Da
+seção "Conflito durante o `--no-ff`" vale a receita do
+`.beads/issues.jsonl`, porque o índice do cherry-pick tem os mesmos três
+estágios: o `:2:` é o ramo principal com os commits já reaplicados
+(`--nosso`), e o `:3:`, o commit do ramo (`--deles`). O resto muda. O
+commit se conclui com `git cherry-pick --continue`, que mantém a
+mensagem do commit do ramo, e não com `git commit -m "Mescla o ramo
+..."`; o commit reaplicado tem um pai só, e o `--remerge-diff`, que
+refaz uma mesclagem, não se aplica: a resolução se lê no `git show`
+dele, que a mostra como a mudança sobre o novo pai (conferido em
+2026-11-12, com o git 2.56.0). Ela é código novo que ninguém revisou,
+e a série reaplicada passa de novo pela `revisao-rigorosa`. Os commits
 reaplicados ganham sha novo sobre outro pai, e a marca de revisão não os
 acompanha
 (`AGENTS.md`, passo 6 de "Código: ramo, revisão, merge", último item).
