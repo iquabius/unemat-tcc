@@ -783,6 +783,21 @@ class RegrasPorParte(Projeto):
         f = self.grava("p.org", "Como diferem?\n\nOutro parágrafo.\n")
         self.assertIn("⚠ nenhuma frase com ponto", self.regras(f, "problema", (3, 3)))
 
+    def test_linhas_tomam_o_paragrafo_inteiro_pela_linha_inicial(self):
+        f = self.grava("p.org", "Como diferem?\nE ainda?\n")
+        rel = self.regras(f, "problema", (1, 1))
+        self.assertIn("p.org:1: Como diferem?", rel)
+        self.assertIn("p.org:2: E ainda?", rel)
+        self.assertIn("⚠ nenhuma frase com ponto", self.regras(f, "problema", (2, 2)))
+
+    def test_linhas_na_lista_do_resumo_e_nos_itens_de_objetivo_valem_por_linha(self):
+        r = self.grava("r.org", "O resumo:\n- um item\n\nPalavras-chave: um; dois.\n")
+        self.assertNotIn("✗ lista no resumo", self.regras(r, "resumo", (1, 1)))
+        self.assertIn("✗ lista no resumo", self.regras(r, "resumo", (2, 2)))
+        o = self.grava("o.org", "Os passos:\n- estudar o tema\n")   # sem "objetivo": só o item conta
+        self.assertNotIn("\"estudar\"", self.regras(o, "objetivos", (1, 1)))
+        self.assertIn("\"estudar\"", self.regras(o, "objetivos", (2, 2)))
+
     def test_linha_de_comando_com_partes(self):
         f = self.grava("p.org", "Como diferem?\n")
         r = subprocess.run([sys.executable, str(SCRIPTS / "metricas_texto.py"), str(f),

@@ -1044,7 +1044,8 @@ def main():
     ap.add_argument("--parte", action="append", choices=PARTES, default=[],
                     help="regras da parte (repetível); troca o relatório geral pelas regras")
     ap.add_argument("--linhas", metavar="INI-FIM",
-                    help="com --parte, só os parágrafos que começam nessas linhas")
+                    help="com --parte, só os parágrafos que começam nessas linhas (a lista do resumo "
+                         "e os itens de objetivo, pelas próprias linhas)")
     a = ap.parse_args()
     for g in a.glossario:
         if not Path(g).is_file():
