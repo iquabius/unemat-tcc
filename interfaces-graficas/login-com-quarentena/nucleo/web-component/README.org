@@ -90,7 +90,9 @@ contrato de responsabilidades, o =contrato.md= ao lado dela.
      lida em 2026-11-10, CC-BY-SA 2.5 ou posterior (página de atribuição
      do MDN), nível 1. Valida o =<button role="switch" aria-checked>= e o
      tratador do clique que troca o =aria-checked= por =setAttribute=,
-     na seção "Changing the aria-checked attribute".
+     no exemplo da seção "Adding the switch role in ARIA"; o item
+     "Changing the aria-checked attribute", em "Required JavaScript
+     features", só diz que o tratador troca o valor.
    - MDN, =<input type="password">=,
      https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input/password,
      lida em 2026-11-10, CC-BY-SA 2.5 ou posterior, nível 1. Não mostra a
