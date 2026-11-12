@@ -22,7 +22,8 @@
 # fica onde está.
 #
 # Com BASE em HEAD, o commit de uma passada leva a BASE ao HEAD novo: o laço
-# confere a cada segundo o HEAD (ou a ponta do ramo) e, quando um commit
+# confere o HEAD (ou a ponta do ramo) a cada volta, com um segundo de
+# pausa entre elas, e, quando um commit
 # muda a árvore do texto/latex/, extrai de novo base/, refaz novo/ a partir
 # da árvore e recompila, sem reabrir o Evince nem levá-lo a lugar nenhum. Só
 # o texto/latex/ conta, porque é o que base/ guarda: os .org entram pelos
