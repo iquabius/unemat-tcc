@@ -1,265 +1,291 @@
 #+TITLE: Placar ao Vivo, Web Component: a seleção do jogo
 
-Registro da mudança que deu a esta pasta a seleção do jogo, o painel de
-detalhe e a barra "Anterior"/"Próximo", na primeira rodada (tcc-n2nx),
-pela regra de =interfaces-graficas/AGENTS.md=, seção "Receita, fontes e
-registro de cada mudança". O código anterior da pasta é de antes da
-regra e não tem registro. O último item de "Passos feitos" registra
-uma mudança posterior, de 2026-11-11: o =andar(passo)=.
+Registro das mudanças desta pasta na primeira rodada, uma seção por
+mudança, na ordem dos commits, pela regra de
+=interfaces-graficas/AGENTS.md=, seção "Receita, fontes e registro de
+cada mudança": a seleção do jogo, o painel de detalhe e a barra
+"Anterior"/"Próximo" (tcc-n2nx), e, em 2026-11-11, o =andar()= que
+escolhe os botões pelo passo. O código anterior da pasta é de antes da
+regra e não tem registro.
 
-* Receita
-
-  Escrita em 2026-11-10, antes da primeira tecnologia, igual nas quatro
-  (Web Component, Lit, React e Solid, nessa ordem; tcc-n2nx).
-
-** Objetivo
-
-   O painel guarda o código do jogo selecionado, nenhum na abertura, e
-   a tabela e o painel de detalhe leem e alteram essa seleção: o clique
-   numa linha, o Enter ou o Espaço com o foco nela, e o "Anterior" e o
-   "Próximo" de uma barra logo depois da tabela. A seleção fica presa ao
-   código, e não à posição da linha, e sai com o painel.
-
-** Cenários que a conferem
-
-   Do =conformidade.test.ts= da interface, pelo nome do =it=:
-
-   - Seleção do jogo: "3 voltar começa sem jogo selecionado", "4 clique
-     na linha seleciona o jogo", "4 clique na linha selecionada a
-     mantém", "5 Enter na linha seleciona o jogo", "5 Espaço na linha
-     seleciona o jogo, sem rolar a página", "9 voltar depois de sair
-     esquece a seleção";
-   - Painel de detalhe: "3 o painel de detalhe começa sem jogo", "4 o
-     painel de detalhe mostra o jogo selecionado", "5 o painel de
-     detalhe acompanha o lote", "6 em pausa o painel de detalhe não
-     muda", "7 o painel de detalhe mostra os gols da pausa";
-   - Anterior e próximo: "3 sem jogo selecionado anterior e próximo
-     ficam desabilitados", "3 anterior e próximo ficam na barra depois
-     da tabela", "5 próximo seleciona o jogo de baixo", "5 no último
-     jogo o próximo fica desabilitado", "5 anterior seleciona o jogo de
-     cima", "5 no primeiro jogo o anterior fica desabilitado", "5 o
-     próximo que fica desabilitado passa o foco ao anterior", "5 o
-     anterior que fica desabilitado passa o foco ao próximo".
-
-   Os outros 19 cenários continuam passando.
-
-** Passos, na ordem
-
-   1. O domínio (só na primeira tecnologia): a mensagem "Nenhum jogo
-      selecionado." em =MENSAGENS= e uma função que dá o código do jogo
-      vizinho nos =JOGOS=, o de cima ou o de baixo, ou nenhum na ponta e
-      sem seleção, que o "Anterior", o "Próximo" e o =disabled= deles
-      usam.
-   2. O estado: o código do jogo selecionado, nenhum na abertura, no
-      lugar que o contrato dá a cada tecnologia.
-   3. As linhas da tabela: =tabindex="0"=, =aria-current="true"= só na
-      do jogo selecionado, e o clique e o =keydown= do Enter e do Espaço
-      guardam o código dela; o Espaço e o Enter chamam o
-      =preventDefault()=, para a página não rolar.
-   4. A barra logo depois da tabela, com "↑ Anterior" e "↓ Próximo", a
-      seta num =<span aria-hidden="true">=: cada botão guarda o código do
-      vizinho e fica desabilitado sem ele; o botão com o foco que fica
-      sem vizinho passa o foco ao outro, no tratador.
-   5. O painel de detalhe, depois do botão de pausa: o código do jogo
-      selecionado, ou "Nenhum jogo selecionado.", e, só com jogo
-      selecionado, uma lista de definições com "Placar", "Tempo", "Gols
-      novos" e "Palpite", pelas funções do domínio que a linha usa.
-   6. O =estilo.css= (só na primeira tecnologia): a marca da linha
-      selecionada, a barra colada na tabela e o painel de detalhe.
-   7. A limpeza ao sair da tela: nada a acrescentar, porque a seleção
-      vive no componente, que sai inteiro da página; o cenário "9 voltar
-      depois de sair esquece a seleção" o confere.
-
-* Desvio da receita
-
-  Nenhum nos passos. Antes do passo 2, um ponto do contrato: o
-  =contrato.md= dizia que o Web Component guarda só o último lote,
-  porque escreve os gols novos na chegada dele. O painel de detalhe
-  precisa dos gols novos do jogo escolhido também quando a seleção muda
-  entre dois lotes, e só com o último lote o Web Component não os
-  recalcula. O autor escolheu em 2026-11-10, entre três formas, que o Web
-  Component guarde os dois lotes, como as outras três, e o =contrato.md=
-  mudou neste commit. As recusadas: copiar o texto da célula "Gols
-  novos" da linha, que faria do DOM a fonte do painel; e guardar num
-  =Map= os gols novos de cada jogo, um derivado guardado.
-
-* Passos feitos
-
-  1. Leitura da especificação (os requisitos "Seleção do jogo", "Painel
-     de detalhe", "Anterior e próximo" e "Limpeza ao sair da tela"), do
-     =contrato.md=, do =conformidade.test.ts=, que fixa as classes
-     (=.anterior=, =.proximo=, =.detalhe-jogo=, =.detalhe dl=) e lê a
-     barra como o =nextElementSibling= da tabela, e do código anterior das
-     quatro pastas.
-  2. A conformidade antes da mudança: 19 das 38 verificações falhavam,
-     todas dos três requisitos novos.
-  3. A pergunta do contrato ao autor (seção acima) e as fontes de nível
-     1 das quatro tecnologias, lidas antes do código.
-  4. O domínio: =MENSAGENS.semJogo= e =vizinho(codigo, passo)=.
-  5. O =estilo.css=: o contorno da linha com =aria-current="true"=, a
-     =.navegacao= com =margin-top: -0.5rem=, que tira o espaço da grade
-     do painel e cola a barra na tabela, o =.detalhe= e o =[hidden] {
-     display: none !important; }=, porque a regra de =display= do =dl= do
-     detalhe venceria o =hidden=.
-  6. O Web Component: a barra e o painel de detalhe no esqueleto de
-     =innerHTML=; o =tabIndex= e os dois ouvintes em cada linha criada por
-     =createElement=; =selecionar()=, que muda o =aria-current= das
-     linhas, o =disabled= dos botões e o painel; =andar()=, o tratador dos
-     dois botões; =mostrarDetalhe()=, chamada a cada lote e a cada
-     seleção.
-  7. Rota abandonada: o =mostrarDetalhe()= buscava cada =dd= por uma
-     classe a cada chamada (=querySelector=); passou a guardar os quatro
-     nós na montagem, como o Web Component já guarda as células da
-     tabela, e os =dd= ficaram sem classe.
-  8. Conformidade: 38 de 38, na primeira execução depois do código.
-  9. Em 2026-11-11, depois da revisão do ramo da seleção do jogo, o
-     =andar(passo, botao, outro)= passou a =andar(passo)=: a chamada com
-     os botões na ordem trocada compilava, porque os dois são
-     =HTMLButtonElement=, e o =andar()= procuraria o foco no botão que
-     não foi clicado: quando o clicado fica desabilitado, o foco não
-     passa ao outro. A receita, igual nas quatro pastas e escrita antes
-     da primeira: o =andar()= escolhe os dois botões pelo passo, e cada
-     chamada passa só o passo; os cenários "5 o próximo que fica
-     desabilitado passa o foco ao anterior" e "5 o anterior que fica
-     desabilitado passa o foco ao próximo" a conferem; os passos são a
-     assinatura com a escolha dos botões, as duas chamadas, e a
-     conformidade e as capturas, que não mudam. Aqui, os dois botões são
-     os campos =anterior= e =proximo=. Nenhuma fonte da forma idiomática
-     se buscou na mudança, que só leva a escolha dos botões para dentro
-     do =andar()=, sem API nova da tecnologia; a busca saiu depois, em
-     2026-11-11 (seção Fontes). Conformidade: 38 de 38, e as
-     capturas ficaram iguais às versionadas.
-
-* Decisões e APIs
-
-  - A seleção é o código do jogo num campo privado, =selecionado=, e não
-    a linha nem o índice dela (=contrato.md=, Estado).
-  - =aria-current= se põe com =setAttribute("aria-current", "true")= e
-    se tira com =removeAttribute=, porque o valor que a especificação
-    pede é ="true"=, e não a presença do atributo; o =toggleAttribute=
-    daria o valor vazio.
-  - O =tabIndex = 0= e o =keydown= com =key= ="Enter"= e =" "= na linha;
-    o =preventDefault()= vale para as duas teclas.
-  - O foco passa no tratador do botão, e não depois da tela mudar: o
-    tratador lê o =document.activeElement= antes de selecionar e, se o
-    botão tinha o foco e o jogo novo não tem vizinho naquela direção,
-    chama o =focus()= do outro, que já está habilitado. O =click()= do
-    teste não move o foco, e o cenário o põe no botão antes.
-  - O =hidden= no =dl= do painel, e não a remoção do nó, pela regra do
-    Web Component em =interfaces-graficas/AGENTS.md= (a tela muda por
-    =textContent=, atributos e =hidden= nos nós já montados).
-
-* Fontes
-
-  Lidas em 2026-11-10, no nível 1 da ordem (o MDN para o Web Component).
-  O texto do MDN está sob CC-BY-SA 2.5 ou posterior, e os exemplos de
-  código desde 2010-08-20 sob CC0
-  ([[https://developer.mozilla.org/en-US/docs/MDN/Writing_guidelines/Attrib_copyright_license]]).
-  Nenhum trecho foi copiado; só os links.
-
-  - MDN, "Keyboard-navigable JavaScript widgets",
-    [[https://developer.mozilla.org/en-US/docs/Web/Accessibility/Guides/Keyboard-navigable_JavaScript_widgets#using_tabindex]]
-    e =#ensure_that_the_keyboard_can_be_used_to_activate_element=: o
-    =tabindex="0"= põe o elemento na ordem do Tab, e o tratador do mouse
-    vai também ao teclado. Valida o passo 3 da receita.
-  - MDN, =KeyboardEvent.key=,
-    [[https://developer.mozilla.org/en-US/docs/Web/API/KeyboardEvent/key#different_actions_based_on_key_type]]:
-    os valores ="Enter"= e =" "= e o =preventDefault()= depois de tratar
-    a tecla. Valida o =keydown= da linha.
-  - MDN, =tabindex=,
-    [[https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/tabindex]]:
-    o ="0"= entra na navegação sequencial; a mesma página desaconselha o
-    =tabindex= em conteúdo não interativo (seção "Accessibility
-    concerns"), o que fica para o autor confirmar (abaixo).
-  - MDN, =aria-hidden=,
-    [[https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-hidden#example]]:
-    o ícone decorativo fora do nome acessível. Valida a seta em
-    =<span aria-hidden="true">=.
-  - MDN, =aria-current=,
-    [[https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-current#description]]:
-    o valor ="true"=. A mesma seção pede o =aria-selected=, e não o
-    =aria-current=, na linha (=row=) selecionada; fica para o autor
-    confirmar (abaixo).
-  - MDN, =HTMLElement.focus()=,
-    [[https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/focus]]:
-    o =focus()= que passa o foco ao outro botão.
-  - MDN, atributo =disabled=,
-    [[https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes/disabled#attribute_interactions]]:
-    o controle desabilitado não recebe o foco. A página não diz para
-    onde o foco vai quando o botão focado é desabilitado: a passagem ao
-    outro botão vem da especificação, e não de uma fonte.
-  - MDN, "EventTarget: addEventListener() method",
-    [[https://developer.mozilla.org/en-US/docs/Web/API/EventTarget/addEventListener#event_listener_with_an_arrow_function]]
-    e =#getting_data_into_and_out_of_an_event_listener=, lida em
-    2026-11-11: o ouvinte só recebe o evento, e o dado entra por uma
-    closure, como a /arrow function/ do exemplo, que chama outra função
-    com um texto. Valida as duas chamadas =() => this.andar(-1)= e
-    =() => this.andar(1)=. A página não mostra o tratador que escolhe
-    pelo dado o elemento em que age, e a escolha dos dois botões pelo
-    passo, dentro do =andar()=, ficou sem fonte.
-
-  Sem fonte: a barra =.navegacao= colada com a margem negativa e a
-  ordem dos elementos do painel, que vêm da especificação e do
-  =contrato.md= (seção Componentes), e não de uma forma da plataforma.
-
-* O que o teste pegou
-
-  A conformidade passou na primeira execução. Os defeitos introduzidos
-  de propósito, um por vez, cada um com o cenário que falhou:
-
-  - a linha sem =tabIndex=: "3 voltar começa sem jogo selecionado";
-  - o Enter que não seleciona: "5 Enter na linha seleciona o jogo";
-  - o Espaço sem =preventDefault()=: "5 Espaço na linha seleciona o jogo,
-    sem rolar a página";
-  - a seleção guardada fora do componente, em =globalThis=, e reposta na
-    montagem: "9 voltar depois de sair esquece a seleção";
-  - o lote que não chama o =mostrarDetalhe()=: "5 o painel de detalhe
-    acompanha o lote" e "7 o painel de detalhe mostra os gols da pausa";
-  - os gols novos do detalhe calculados do lote atual contra ele mesmo:
-    os quatro cenários "4", "5", "6" e "7" do painel de detalhe;
-  - o "Próximo" sempre habilitado: "5 no último jogo o próximo fica
-    desabilitado";
-  - o "Anterior" que anda para baixo: "5 anterior seleciona o jogo de
-    cima" e "5 o anterior que fica desabilitado passa o foco ao próximo";
-  - o tratador sem a passagem do foco: os dois cenários do foco;
-  - a lista do detalhe sempre escondida (sem a linha do =hidden=): os
-    quatro cenários do detalhe com jogo e "5 próximo seleciona o jogo de
-    baixo".
-
-  O defeito da seleção pela posição, e não pelo código, não se pôde
-  introduzir com efeito: os jogos não mudam de ordem na primeira rodada,
-  e a posição e o código dão a mesma linha.
-
-  Depois do =andar(passo)= (passo 9 acima), os botões trocados, com o
-  =passo < 0= da escolha trocado por =passo > 0=: só os dois cenários
-  do foco, "5 o próximo que fica desabilitado passa o foco ao anterior"
-  e "5 o anterior que fica desabilitado passa o foco ao próximo".
-
-* Onde a fonte diverge da especificação
-
-  Vale a especificação, que o autor decidiu já com a alternativa à vista
-  (notas de 2026-11-10 da tcc-n2nx), e a forma da fonte fica recusada:
-
-  - o MDN pede o =aria-selected=, e não o =aria-current=, numa =row=
-    selecionada; a especificação pede o =aria-current="true"=;
-  - o MDN desaconselha o =tabindex= em conteúdo não interativo; a
-    especificação pede o =tabindex="0"= em cada linha.
-
-  As duas valem para toda pasta da mudança e estão também em
-  =docs/achados-das-implementacoes.md=, na entrada de 2026-11-10 da
-  seleção do jogo no Placar ao Vivo. As fontes desta pasta estão no
-  quadro da mesma mudança em =docs/implementacoes-de-referencia.md=.
-
-* Para o autor confirmar
-
-  Nada além do que a seção acima registra.
-
-* Ambiente da mudança
+* Ambiente
 
   - Agente: Claude Code, no Opus 5.5 com esforço médio, sem servidor de
     linguagem (a tcc-z1k2 ainda não o ligou): os erros de tipo vêm só do
     =tsc= do build.
   - TypeScript 6.0.3, Vite 8.3.1, Vitest 5.0.5 e Playwright 1.63.0, do
     =interfaces-graficas/package-lock.json=; Node 24.21.0.
-  - Base: o commit da especificação, "Especifica a seleção do jogo na
-    tabela e num painel de detalhe".
+
+* Mudança: a seleção do jogo (tcc-n2nx)
+
+** Receita, escrita antes da primeira tecnologia
+
+   Escrita em 2026-11-10, antes da primeira tecnologia, igual nas quatro
+   (Web Component, Lit, React e Solid, nessa ordem; tcc-n2nx).
+
+*** Objetivo
+
+    O painel guarda o código do jogo selecionado, nenhum na abertura, e
+    a tabela e o painel de detalhe leem e alteram essa seleção: o clique
+    numa linha, o Enter ou o Espaço com o foco nela, e o "Anterior" e o
+    "Próximo" de uma barra logo depois da tabela. A seleção fica presa
+    ao código, e não à posição da linha, e sai com o painel.
+
+*** Cenários que a conferem
+
+    Do =conformidade.test.ts= da interface, pelo nome do =it=:
+
+    - Seleção do jogo: "3 voltar começa sem jogo selecionado", "4 clique
+      na linha seleciona o jogo", "4 clique na linha selecionada a
+      mantém", "5 Enter na linha seleciona o jogo", "5 Espaço na linha
+      seleciona o jogo, sem rolar a página", "9 voltar depois de sair
+      esquece a seleção";
+    - Painel de detalhe: "3 o painel de detalhe começa sem jogo", "4 o
+      painel de detalhe mostra o jogo selecionado", "5 o painel de
+      detalhe acompanha o lote", "6 em pausa o painel de detalhe não
+      muda", "7 o painel de detalhe mostra os gols da pausa";
+    - Anterior e próximo: "3 sem jogo selecionado anterior e próximo
+      ficam desabilitados", "3 anterior e próximo ficam na barra depois
+      da tabela", "5 próximo seleciona o jogo de baixo", "5 no último
+      jogo o próximo fica desabilitado", "5 anterior seleciona o jogo de
+      cima", "5 no primeiro jogo o anterior fica desabilitado", "5 o
+      próximo que fica desabilitado passa o foco ao anterior", "5 o
+      anterior que fica desabilitado passa o foco ao próximo".
+
+    Os outros 19 cenários continuam passando.
+
+*** Passos, na ordem
+
+    1. O domínio (só na primeira tecnologia): a mensagem "Nenhum jogo
+       selecionado." em =MENSAGENS= e uma função que dá o código do jogo
+       vizinho nos =JOGOS=, o de cima ou o de baixo, ou nenhum na ponta
+       e sem seleção, que o "Anterior", o "Próximo" e o =disabled= deles
+       usam.
+    2. O estado: o código do jogo selecionado, nenhum na abertura, no
+       lugar que o contrato dá a cada tecnologia.
+    3. As linhas da tabela: =tabindex="0"=, =aria-current="true"= só na
+       do jogo selecionado, e o clique e o =keydown= do Enter e do
+       Espaço guardam o código dela; o Espaço e o Enter chamam o
+       =preventDefault()=, para a página não rolar.
+    4. A barra logo depois da tabela, com "↑ Anterior" e "↓ Próximo", a
+       seta num =<span aria-hidden="true">=: cada botão guarda o código
+       do vizinho e fica desabilitado sem ele; o botão com o foco que
+       fica sem vizinho passa o foco ao outro, no tratador.
+    5. O painel de detalhe, depois do botão de pausa: o código do jogo
+       selecionado, ou "Nenhum jogo selecionado.", e, só com jogo
+       selecionado, uma lista de definições com "Placar", "Tempo", "Gols
+       novos" e "Palpite", pelas funções do domínio que a linha usa.
+    6. O =estilo.css= (só na primeira tecnologia): a marca da linha
+       selecionada, a barra colada na tabela e o painel de detalhe.
+    7. A limpeza ao sair da tela: nada a acrescentar, porque a seleção
+       vive no componente, que sai inteiro da página; o cenário "9
+       voltar depois de sair esquece a seleção" o confere.
+
+** Desvio da receita
+
+   Nenhum nos passos. Antes do passo 2, um ponto do contrato: o
+   =contrato.md= dizia que o Web Component guarda só o último lote,
+   porque escreve os gols novos na chegada dele. O painel de detalhe
+   precisa dos gols novos do jogo escolhido também quando a seleção muda
+   entre dois lotes, e só com o último lote o Web Component não os
+   recalcula. O autor escolheu em 2026-11-10, entre três formas, que o
+   Web Component guarde os dois lotes, como as outras três, e o
+   =contrato.md= mudou neste commit. As recusadas: copiar o texto da
+   célula "Gols novos" da linha, que faria do DOM a fonte do painel; e
+   guardar num =Map= os gols novos de cada jogo, um derivado guardado.
+
+** O que se fez
+
+   1. Leitura da especificação (os requisitos "Seleção do jogo", "Painel
+      de detalhe", "Anterior e próximo" e "Limpeza ao sair da tela"), do
+      =contrato.md=, do =conformidade.test.ts=, que fixa as classes
+      (=.anterior=, =.proximo=, =.detalhe-jogo=, =.detalhe dl=) e lê a
+      barra como o =nextElementSibling= da tabela, e do código anterior
+      das quatro pastas.
+   2. A conformidade antes da mudança: 19 das 38 verificações falhavam,
+      todas dos três requisitos novos.
+   3. A pergunta do contrato ao autor (seção acima) e as fontes de nível
+      1 das quatro tecnologias, lidas antes do código.
+   4. O domínio: =MENSAGENS.semJogo= e =vizinho(codigo, passo)=.
+   5. O =estilo.css=: o contorno da linha com =aria-current="true"=, a
+      =.navegacao= com =margin-top: -0.5rem=, que tira o espaço da grade
+      do painel e cola a barra na tabela, o =.detalhe= e o =[hidden] {
+      display: none !important; }=, porque a regra de =display= do =dl=
+      do detalhe venceria o =hidden=.
+   6. O Web Component: a barra e o painel de detalhe no esqueleto de
+      =innerHTML=; o =tabIndex= e os dois ouvintes em cada linha criada
+      por =createElement=; =selecionar()=, que muda o =aria-current= das
+      linhas, o =disabled= dos botões e o painel; =andar()=, o tratador
+      dos dois botões; =mostrarDetalhe()=, chamada a cada lote e a cada
+      seleção.
+   7. Rota abandonada: o =mostrarDetalhe()= buscava cada =dd= por uma
+      classe a cada chamada (=querySelector=); passou a guardar os
+      quatro nós na montagem, como o Web Component já guarda as células
+      da tabela, e os =dd= ficaram sem classe.
+   8. Conformidade: 38 de 38, na primeira execução depois do código.
+
+** Decisões e APIs
+
+   - A seleção é o código do jogo num campo privado, =selecionado=, e
+     não a linha nem o índice dela (=contrato.md=, Estado).
+   - =aria-current= se põe com =setAttribute("aria-current", "true")= e
+     se tira com =removeAttribute=, porque o valor que a especificação
+     pede é ="true"=, e não a presença do atributo; o =toggleAttribute=
+     daria o valor vazio.
+   - O =tabIndex = 0= e o =keydown= com =key= ="Enter"= e =" "= na
+     linha; o =preventDefault()= vale para as duas teclas.
+   - O foco passa no tratador do botão, e não depois da tela mudar: o
+     tratador lê o =document.activeElement= antes de selecionar e, se o
+     botão tinha o foco e o jogo novo não tem vizinho naquela direção,
+     chama o =focus()= do outro, que já está habilitado. O =click()= do
+     teste não move o foco, e o cenário o põe no botão antes.
+   - O =hidden= no =dl= do painel, e não a remoção do nó, pela regra do
+     Web Component em =interfaces-graficas/AGENTS.md= (a tela muda por
+     =textContent=, atributos e =hidden= nos nós já montados).
+
+** Fontes
+
+   Lidas em 2026-11-10, no nível 1 da ordem (o MDN para o Web
+   Component). O texto do MDN está sob CC-BY-SA 2.5 ou posterior, e os
+   exemplos de código desde 2010-08-20 sob CC0
+   ([[https://developer.mozilla.org/en-US/docs/MDN/Writing_guidelines/Attrib_copyright_license]]).
+   Nenhum trecho foi copiado; só os links.
+
+   - MDN, "Keyboard-navigable JavaScript widgets",
+     [[https://developer.mozilla.org/en-US/docs/Web/Accessibility/Guides/Keyboard-navigable_JavaScript_widgets#using_tabindex]]
+     e =#ensure_that_the_keyboard_can_be_used_to_activate_element=: o
+     =tabindex="0"= põe o elemento na ordem do Tab, e o tratador do
+     mouse vai também ao teclado. Valida o passo 3 da receita.
+   - MDN, =KeyboardEvent.key=,
+     [[https://developer.mozilla.org/en-US/docs/Web/API/KeyboardEvent/key#different_actions_based_on_key_type]]:
+     os valores ="Enter"= e =" "= e o =preventDefault()= depois de
+     tratar a tecla. Valida o =keydown= da linha.
+   - MDN, =tabindex=,
+     [[https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/tabindex]]:
+     o ="0"= entra na navegação sequencial; a mesma página desaconselha
+     o =tabindex= em conteúdo não interativo (seção "Accessibility
+     concerns"), o que fica para o autor confirmar (abaixo).
+   - MDN, =aria-hidden=,
+     [[https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-hidden#example]]:
+     o ícone decorativo fora do nome acessível. Valida a seta em
+     =<span aria-hidden="true">=.
+   - MDN, =aria-current=,
+     [[https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-current#description]]:
+     o valor ="true"=. A mesma seção pede o =aria-selected=, e não o
+     =aria-current=, na linha (=row=) selecionada; fica para o autor
+     confirmar (abaixo).
+   - MDN, =HTMLElement.focus()=,
+     [[https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/focus]]:
+     o =focus()= que passa o foco ao outro botão.
+   - MDN, atributo =disabled=,
+     [[https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes/disabled#attribute_interactions]]:
+     o controle desabilitado não recebe o foco. A página não diz para
+     onde o foco vai quando o botão focado é desabilitado: a passagem ao
+     outro botão vem da especificação, e não de uma fonte.
+
+   Sem fonte: a barra =.navegacao= colada com a margem negativa e a
+   ordem dos elementos do painel, que vêm da especificação e do
+   =contrato.md= (seção Componentes), e não de uma forma da plataforma.
+
+** O que o teste pegou
+
+   A conformidade passou na primeira execução. Os defeitos introduzidos
+   de propósito, um por vez, cada um com o cenário que falhou:
+
+   - a linha sem =tabIndex=: "3 voltar começa sem jogo selecionado";
+   - o Enter que não seleciona: "5 Enter na linha seleciona o jogo";
+   - o Espaço sem =preventDefault()=: "5 Espaço na linha seleciona o
+     jogo, sem rolar a página";
+   - a seleção guardada fora do componente, em =globalThis=, e reposta
+     na montagem: "9 voltar depois de sair esquece a seleção";
+   - o lote que não chama o =mostrarDetalhe()=: "5 o painel de detalhe
+     acompanha o lote" e "7 o painel de detalhe mostra os gols da
+     pausa";
+   - os gols novos do detalhe calculados do lote atual contra ele mesmo:
+     os quatro cenários "4", "5", "6" e "7" do painel de detalhe;
+   - o "Próximo" sempre habilitado: "5 no último jogo o próximo fica
+     desabilitado";
+   - o "Anterior" que anda para baixo: "5 anterior seleciona o jogo de
+     cima" e "5 o anterior que fica desabilitado passa o foco ao
+     próximo";
+   - o tratador sem a passagem do foco: os dois cenários do foco;
+   - a lista do detalhe sempre escondida (sem a linha do =hidden=): os
+     quatro cenários do detalhe com jogo e "5 próximo seleciona o jogo
+     de baixo".
+
+   O defeito da seleção pela posição, e não pelo código, não se pôde
+   introduzir com efeito: os jogos não mudam de ordem na primeira
+   rodada, e a posição e o código dão a mesma linha.
+
+** Onde a fonte diverge da especificação
+
+   Vale a especificação, que o autor decidiu já com a alternativa à
+   vista (notas de 2026-11-10 da tcc-n2nx), e a forma da fonte fica
+   recusada:
+
+   - o MDN pede o =aria-selected=, e não o =aria-current=, numa =row=
+     selecionada; a especificação pede o =aria-current="true"=;
+   - o MDN desaconselha o =tabindex= em conteúdo não interativo; a
+     especificação pede o =tabindex="0"= em cada linha.
+
+   As duas valem para toda pasta da mudança e estão também em
+   =docs/achados-das-implementacoes.md=, na entrada de 2026-11-10 da
+   seleção do jogo no Placar ao Vivo. As fontes desta pasta estão no
+   quadro da mesma mudança em =docs/implementacoes-de-referencia.md=.
+
+** Para o autor confirmar
+
+   Nada além do que a seção acima registra.
+
+** Base
+
+   O commit da especificação, "Especifica a seleção do jogo na tabela e
+   num painel de detalhe".
+
+* Mudança: o andar() escolhe os botões pelo passo
+
+  Em 2026-11-11, depois da revisão do ramo da seleção do jogo, o
+  =andar(passo, botao, outro)= passou a =andar(passo)=: a chamada com os
+  botões na ordem trocada compilava, porque os dois são
+  =HTMLButtonElement=, e o =andar()= procuraria o foco no botão que não
+  foi clicado: quando o clicado fica desabilitado, o foco não passa ao
+  outro.
+
+** Receita, escrita antes da primeira tecnologia
+
+   Igual nas quatro pastas e escrita antes da primeira: o =andar()=
+   escolhe os dois botões pelo passo, e cada chamada passa só o passo;
+   os cenários "5 o próximo que fica desabilitado passa o foco ao
+   anterior" e "5 o anterior que fica desabilitado passa o foco ao
+   próximo" a conferem; os passos são a assinatura com a escolha dos
+   botões, as duas chamadas, e a conformidade e as capturas, que não
+   mudam.
+
+** O que se fez
+
+   Aqui, os dois botões são os campos =anterior= e =proximo=. Nenhuma
+   fonte da forma idiomática se buscou na mudança, que só leva a escolha
+   dos botões para dentro do =andar()=, sem API nova da tecnologia; a
+   busca saiu depois, em 2026-11-11 (seção Fontes, abaixo).
+   Conformidade: 38 de 38, e as capturas ficaram iguais às versionadas.
+
+** Fontes
+
+   A licença do MDN está na seção Fontes da seleção do jogo, acima.
+
+   - MDN, "EventTarget: addEventListener() method",
+     [[https://developer.mozilla.org/en-US/docs/Web/API/EventTarget/addEventListener#event_listener_with_an_arrow_function]]
+     e =#getting_data_into_and_out_of_an_event_listener=, lida em
+     2026-11-11: o ouvinte só recebe o evento, e o dado entra por uma
+     closure, como a /arrow function/ do exemplo, que chama outra função
+     com um texto. Valida as duas chamadas =() => this.andar(-1)= e
+     =() => this.andar(1)=. A página não mostra o tratador que escolhe
+     pelo dado o elemento em que age, e a escolha dos dois botões pelo
+     passo, dentro do =andar()=, ficou sem fonte.
+
+** O que o teste pegou
+
+   Depois do =andar(passo)=, os botões trocados, com o =passo < 0= da
+   escolha trocado por =passo > 0=: só os dois cenários do foco, "5 o
+   próximo que fica desabilitado passa o foco ao anterior" e "5 o
+   anterior que fica desabilitado passa o foco ao próximo".

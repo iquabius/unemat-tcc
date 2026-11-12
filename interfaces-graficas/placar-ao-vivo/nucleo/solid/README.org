@@ -1,258 +1,16 @@
 #+TITLE: Placar ao Vivo, Solid: a seleção do jogo
 
-Registro da mudança que deu a esta pasta a seleção do jogo, o painel de
-detalhe e a barra "Anterior"/"Próximo", na primeira rodada (tcc-n2nx),
-pela regra de =interfaces-graficas/AGENTS.md=, seção "Receita, fontes e
-registro de cada mudança". O código anterior da pasta é de antes da
-regra e não tem registro. A mudança se fez antes no Web Component, num
-commit que mudou também o domínio e o =estilo.css=, e o registro dela
-está em =../web-component/README.org=. O último item de "Passos feitos"
-registra uma mudança posterior, de 2026-11-11: o =andar(passo)=.
+Registro das mudanças desta pasta na primeira rodada, uma seção por
+mudança, na ordem dos commits, pela regra de
+=interfaces-graficas/AGENTS.md=, seção "Receita, fontes e registro de
+cada mudança": a seleção do jogo, o painel de detalhe e a barra
+"Anterior"/"Próximo" (tcc-n2nx), e, em 2026-11-11, o =andar()= que
+escolhe os botões pelo passo. O código anterior da pasta é de antes da
+regra e não tem registro. A seleção do jogo se fez antes no Web
+Component, num commit que mudou também o domínio e o =estilo.css=, e o
+registro dela está em =../web-component/README.org=.
 
-* Receita
-
-  Escrita em 2026-11-10, antes da primeira tecnologia, igual nas quatro
-  (Web Component, Lit, React e Solid, nessa ordem; tcc-n2nx).
-
-** Objetivo
-
-   O painel guarda o código do jogo selecionado, nenhum na abertura, e
-   a tabela e o painel de detalhe leem e alteram essa seleção: o clique
-   numa linha, o Enter ou o Espaço com o foco nela, e o "Anterior" e o
-   "Próximo" de uma barra logo depois da tabela. A seleção fica presa ao
-   código, e não à posição da linha, e sai com o painel.
-
-** Cenários que a conferem
-
-   Do =conformidade.test.ts= da interface, pelo nome do =it=:
-
-   - Seleção do jogo: "3 voltar começa sem jogo selecionado", "4 clique
-     na linha seleciona o jogo", "4 clique na linha selecionada a
-     mantém", "5 Enter na linha seleciona o jogo", "5 Espaço na linha
-     seleciona o jogo, sem rolar a página", "9 voltar depois de sair
-     esquece a seleção";
-   - Painel de detalhe: "3 o painel de detalhe começa sem jogo", "4 o
-     painel de detalhe mostra o jogo selecionado", "5 o painel de
-     detalhe acompanha o lote", "6 em pausa o painel de detalhe não
-     muda", "7 o painel de detalhe mostra os gols da pausa";
-   - Anterior e próximo: "3 sem jogo selecionado anterior e próximo
-     ficam desabilitados", "3 anterior e próximo ficam na barra depois
-     da tabela", "5 próximo seleciona o jogo de baixo", "5 no último
-     jogo o próximo fica desabilitado", "5 anterior seleciona o jogo de
-     cima", "5 no primeiro jogo o anterior fica desabilitado", "5 o
-     próximo que fica desabilitado passa o foco ao anterior", "5 o
-     anterior que fica desabilitado passa o foco ao próximo".
-
-   Os outros 19 cenários continuam passando.
-
-** Passos, na ordem
-
-   1. O domínio (só na primeira tecnologia): a mensagem "Nenhum jogo
-      selecionado." em =MENSAGENS= e uma função que dá o código do jogo
-      vizinho nos =JOGOS=, o de cima ou o de baixo, ou nenhum na ponta e
-      sem seleção, que o "Anterior", o "Próximo" e o =disabled= deles
-      usam.
-   2. O estado: o código do jogo selecionado, nenhum na abertura, no
-      lugar que o contrato dá a cada tecnologia.
-   3. As linhas da tabela: =tabindex="0"=, =aria-current="true"= só na
-      do jogo selecionado, e o clique e o =keydown= do Enter e do Espaço
-      guardam o código dela; o Espaço e o Enter chamam o
-      =preventDefault()=, para a página não rolar.
-   4. A barra logo depois da tabela, com "↑ Anterior" e "↓ Próximo", a
-      seta num =<span aria-hidden="true">=: cada botão guarda o código do
-      vizinho e fica desabilitado sem ele; o botão com o foco que fica
-      sem vizinho passa o foco ao outro, no tratador.
-   5. O painel de detalhe, depois do botão de pausa: o código do jogo
-      selecionado, ou "Nenhum jogo selecionado.", e, só com jogo
-      selecionado, uma lista de definições com "Placar", "Tempo", "Gols
-      novos" e "Palpite", pelas funções do domínio que a linha usa.
-   6. O =estilo.css= (só na primeira tecnologia): a marca da linha
-      selecionada, a barra colada na tabela e o painel de detalhe.
-   7. A limpeza ao sair da tela: nada a acrescentar, porque a seleção
-      vive no componente, que sai inteiro da página; o cenário "9 voltar
-      depois de sair esquece a seleção" o confere.
-
-* Desvio da receita
-
-  Nenhum. Os passos 1 e 6 já estavam feitos pelo Web Component, e o
-  Solid só usa o =vizinho()=, a =MENSAGENS.semJogo= e as classes novas
-  do =estilo.css=. A última tecnologia leva também a cena =selecionado=
-  do =cenas.mts= da interface, que entra neste commit pela regra de
-  =interfaces-graficas/AGENTS.md= (seção "Mudança numa especificação").
-
-* Passos feitos
-
-  1. Leitura do React já com a seleção, de que o Solid é o passo que
-     muda a propagação (=interfaces-graficas/AGENTS.md=, item do Solid).
-  2. A conformidade antes da mudança: os mesmos 19 cenários dos três
-     requisitos novos falhavam.
-  3. O estado: =createSignal<string>()= para o código selecionado, o
-     quinto sinal do =contrato.md=, e duas variáveis =let= com o =ref=
-     de cada botão.
-  4. O JSX: o =tabindex=, o =aria-current= e os dois tratadores em cada
-     =<tr>= do =<For>=; a barra com o =disabled= de cada botão; o painel
-     de detalhe com o =dl= dentro de um =<Show>=.
-  5. Os tratadores: =teclarNaLinha()= e =andar()=, com a mesma lógica das
-     outras três.
-  6. Conformidade: 38 de 38, na primeira execução depois do código. O
-     =JSX.Element= que anotava o filho do =<Show>= saiu antes do teste,
-     porque o =tsc= infere o tipo sem ele.
-  7. A cena =selecionado= do =cenas.mts=: os dois lotes e o clique na
-     linha do GRE × INT, com a linha marcada, o painel de detalhe e os
-     dois botões habilitados, igual nas quatro tecnologias.
-  8. Em 2026-11-11, depois da revisão do ramo da seleção do jogo, o
-     =andar(passo, botao, outro)= passou a =andar(passo)=: a chamada com
-     os botões na ordem trocada compilava, porque os dois são
-     =HTMLButtonElement=, e o =andar()= procuraria o foco no botão que
-     não foi clicado: quando o clicado fica desabilitado, o foco não
-     passa ao outro. A receita, igual nas quatro pastas e escrita antes
-     da primeira: o =andar()= escolhe os dois botões pelo passo, e cada
-     chamada passa só o passo; os cenários "5 o próximo que fica
-     desabilitado passa o foco ao anterior" e "5 o anterior que fica
-     desabilitado passa o foco ao próximo" a conferem; os passos são a
-     assinatura com a escolha dos botões, as duas chamadas, e a
-     conformidade e as capturas, que não mudam. Aqui, os dois botões são
-     as variáveis do =ref=, e as chamadas, os dois =onClick=. Nenhuma
-     fonte da forma idiomática se buscou na mudança, que só leva a
-     escolha dos botões para dentro do =andar()=, sem API nova da
-     tecnologia; a busca saiu depois, em 2026-11-11 (seção Fontes).
-     Conformidade: 38 de 38, e as capturas ficaram iguais às
-     versionadas.
-
-* Decisões e APIs
-
-  - A seleção é o código do jogo num sinal, e o jogo selecionado é uma
-    função derivada, =jogoSelecionado()=, sem =createMemo=: a busca em
-    quatro jogos é barata, e a página dos sinais derivados diz que eles
-    não guardam o resultado, o que basta aqui.
-  - O =aria-current= e o =disabled= leem o sinal dentro da expressão do
-    JSX, que o Solid acompanha; o defeito que lê o sinal uma vez, fora
-    do JSX, deixa a linha sem a marca (seção do teste).
-  - O =dl= do detalhe fica num =<Show when={jogoSelecionado()}>=, com o
-    filho que recebe o jogo como função, a que dá um =Accessor= do valor
-    não nulo (=solid-js= 1.9.15, =types/render/flow.d.ts:44=); o =&&=
-    do React também
-    funcionaria, mas a documentação do Solid mostra o =<Show>= para a
-    condição.
-  - Os refs são variáveis =let anterior!: HTMLButtonElement=, atribuídas
-    na criação do elemento, antes de qualquer clique, pelo =ref= que
-    aceita o próprio elemento (=solid-js= 1.9.15, =types/jsx.d.ts:144=).
-    O foco passa no tratador, como no React.
-  - Rota recusada: o =createSelector=, que a documentação do Solid dá
-    justamente para marcar o item selecionado numa lista e que só
-    atualiza as linhas que entram ou saem da seleção (=solid-js= 1.9.15,
-    =types/reactive/signal.d.ts:383=). O autor decidiu em 2026-11-11
-    manter a comparação de cada linha com o =selecionado()=: pelo ADR
-    0048, a forma comum é a que a documentação de uma das tecnologias
-    descreve, se a outra a escreve sem API a mais, e o =createSelector=
-    é uma API que o React não tem; com tão poucas linhas (os quatro
-    jogos do =dominio.ts=), o ganho dele não aparece. A ressalva: o
-    passo do React ao Solid é o da propagação granular, e a
-    documentação do Solid recomenda o =createSelector= para este caso;
-    sem ele, o Solid fica menos granular que a forma idiomática dele.
-  - Rota recusada: o array =onClick={[andar, -1]}=, que a página "Event
-    handlers" do Solid mostra para passar o dado ao tratador sem a
-    closure a mais (seção Fontes). O autor decidiu em 2026-11-11 manter
-    o =onClick={() => andar(-1)}=, a mesma /arrow function/ do React:
-    o array é uma otimização, que a página não impõe, e mudaria no
-    passo do React ao Solid a escrita do evento, que não é a
-    propagação que o passo compara (ADR 0013).
-
-* Fontes
-
-  Lidas em 2026-11-10, no nível 1 da ordem (docs.solidjs.com). O site não
-  mostra a versão, e as páginas lidas documentam as APIs da versão 1 (a
-  do =solid-js= 1.9.15 fixado), como a nota do =classList= desde o Solid
-  1.4; nenhuma fala da 2.0. Sem licença declarada: o rodapé do site
-  não a diz, e o repositório =solidjs/solid-docs= não tem arquivo de
-  licença nem campo =license= no =package.json=, e o =README.md= não
-  fala dela (a API do GitHub dá a licença nula, conferido em
-  2026-11-10). Nenhum trecho foi copiado; só os links.
-
-  - docs.solidjs.com, "Event handlers",
-    [[https://docs.solidjs.com/concepts/components/event-handlers#using-events]]:
-    o =onClick= e o =onKeyDown=, delegados ao =document=. Valida os
-    tratadores da linha e dos botões. A página não fala do
-    =preventDefault()=, que vem do MDN (=../web-component/README.org=).
-  - docs.solidjs.com, "Refs",
-    [[https://docs.solidjs.com/concepts/refs#refs-in-solid]]: o =let= com o
-    =ref=, atribuído na criação, e o =!= no TypeScript. Valida os dois
-    botões do tratador; a página não mostra o =focus()=.
-  - docs.solidjs.com, "Conditional rendering",
-    [[https://docs.solidjs.com/concepts/control-flow/conditional-rendering#show]]:
-    o =<Show when>=. Valida o =dl= do detalhe.
-  - docs.solidjs.com, "List rendering",
-    [[https://docs.solidjs.com/concepts/control-flow/list-rendering#for]]:
-    o =<For>=, que já fazia as linhas.
-  - docs.solidjs.com, "Derived signals",
-    [[https://docs.solidjs.com/concepts/derived-values/derived-signals]]:
-    o derivado como função, sem guardar o resultado. Valida o
-    =jogoSelecionado()=.
-  - docs.solidjs.com, =createSelector=,
-    [[https://docs.solidjs.com/reference/secondary-primitives/create-selector#basic-usage]]:
-    o seletor por id numa lista. Rota recusada (acima).
-  - docs.solidjs.com, "Event handlers",
-    [[https://docs.solidjs.com/concepts/components/event-handlers#binding-events]],
-    lida em 2026-11-11: para passar um dado ao tratador, o array
-    =onClick={[tratador, dado]}=, que evita a closure a mais; a /arrow
-    function/ aparece em =#dynamic-handlers=, sem dado. Valida o
-    =andar(passo)= como tratador que recebe o passo; o array é rota
-    recusada (acima). A escolha dos dois botões pelo passo, dentro do
-    =andar()=, ficou sem fonte.
-  - As fontes do MDN do =../web-component/README.org= (o =tabindex=, o
-    =KeyboardEvent.key=, o =aria-hidden= e o =focus()=) valem aqui para o
-    mesmo HTML e os mesmos tratadores.
-
-* Onde a fonte diverge da especificação
-
-  As mesmas duas do Web Component, do MDN: o =aria-selected= no lugar
-  do =aria-current= numa =row=, e o =tabindex= em conteúdo não
-  interativo. Vale a especificação (=../web-component/README.org=).
-
-  A entrada de 2026-11-10 da seleção do jogo no Placar ao Vivo, em
-  =docs/achados-das-implementacoes.md=, as registra para toda pasta da
-  mudança, e o quadro da mesma mudança em
-  =docs/implementacoes-de-referencia.md= dá as fontes desta pasta.
-
-* O que o teste pegou
-
-  A conformidade passou na primeira execução. Os defeitos introduzidos
-  de propósito, um por vez, cada um com o cenário que falhou:
-
-  - a linha sem =tabindex=: "3 voltar começa sem jogo selecionado";
-  - o Enter que não seleciona: "5 Enter na linha seleciona o jogo";
-  - o Espaço sem =preventDefault()=: "5 Espaço na linha seleciona o jogo,
-    sem rolar a página";
-  - a seleção guardada fora do componente, em =globalThis=, e reposta no
-    valor inicial do sinal: "9 voltar depois de sair esquece a seleção";
-  - o =aria-current= lido uma vez, numa constante fora do JSX, que o
-    Solid não acompanha: dez cenários, todos os que esperam a marca
-    numa linha depois de uma seleção, como "4 clique na linha seleciona
-    o jogo";
-  - os gols novos do detalhe calculados do lote atual contra ele mesmo:
-    os quatro cenários "4", "5", "6" e "7" do painel de detalhe;
-  - o "Próximo" sempre habilitado: "3 sem jogo selecionado anterior e
-    próximo ficam desabilitados" e "5 no último jogo o próximo fica
-    desabilitado";
-  - o "Anterior" que anda para baixo: "5 anterior seleciona o jogo de
-    cima" e "5 o anterior que fica desabilitado passa o foco ao próximo";
-  - o tratador sem a passagem do foco: os dois cenários do foco;
-  - o =dl= do detalhe que nunca entra na página: os quatro cenários do
-    detalhe com jogo e "5 próximo seleciona o jogo de baixo";
-  - o efeito da conexão sem o =onCleanup=, que já existia e a seleção
-    não mudou: 13 cenários, entre eles os dois da pausa no painel de
-    detalhe.
-
-  Depois do =andar(passo)= (passo 8 acima), os botões trocados, com o
-  =passo < 0= da escolha trocado por =passo > 0=: só os dois cenários
-  do foco, "5 o próximo que fica desabilitado passa o foco ao anterior"
-  e "5 o anterior que fica desabilitado passa o foco ao próximo".
-
-* Para o autor confirmar
-
-  Nada.
-
-* Ambiente da mudança
+* Ambiente
 
   - Agente: Claude Code, no Opus 5.5 com esforço médio, sem servidor de
     linguagem (a tcc-z1k2 ainda não o ligou): os erros de tipo vêm só do
@@ -260,5 +18,276 @@ registra uma mudança posterior, de 2026-11-11: o =andar(passo)=.
   - Solid 1.9.15, TypeScript 6.0.3, Vite 8.3.1, Vitest 5.0.5 e
     Playwright 1.63.0, do =interfaces-graficas/package-lock.json=; Node
     24.21.0.
-  - Base: o commit do React, "Seleciona o jogo no Placar ao Vivo do
-    React".
+
+* Mudança: a seleção do jogo (tcc-n2nx)
+
+** Receita, escrita antes da primeira tecnologia
+
+   Escrita em 2026-11-10, antes da primeira tecnologia, igual nas quatro
+   (Web Component, Lit, React e Solid, nessa ordem; tcc-n2nx).
+
+*** Objetivo
+
+    O painel guarda o código do jogo selecionado, nenhum na abertura, e
+    a tabela e o painel de detalhe leem e alteram essa seleção: o clique
+    numa linha, o Enter ou o Espaço com o foco nela, e o "Anterior" e o
+    "Próximo" de uma barra logo depois da tabela. A seleção fica presa
+    ao código, e não à posição da linha, e sai com o painel.
+
+*** Cenários que a conferem
+
+    Do =conformidade.test.ts= da interface, pelo nome do =it=:
+
+    - Seleção do jogo: "3 voltar começa sem jogo selecionado", "4 clique
+      na linha seleciona o jogo", "4 clique na linha selecionada a
+      mantém", "5 Enter na linha seleciona o jogo", "5 Espaço na linha
+      seleciona o jogo, sem rolar a página", "9 voltar depois de sair
+      esquece a seleção";
+    - Painel de detalhe: "3 o painel de detalhe começa sem jogo", "4 o
+      painel de detalhe mostra o jogo selecionado", "5 o painel de
+      detalhe acompanha o lote", "6 em pausa o painel de detalhe não
+      muda", "7 o painel de detalhe mostra os gols da pausa";
+    - Anterior e próximo: "3 sem jogo selecionado anterior e próximo
+      ficam desabilitados", "3 anterior e próximo ficam na barra depois
+      da tabela", "5 próximo seleciona o jogo de baixo", "5 no último
+      jogo o próximo fica desabilitado", "5 anterior seleciona o jogo de
+      cima", "5 no primeiro jogo o anterior fica desabilitado", "5 o
+      próximo que fica desabilitado passa o foco ao anterior", "5 o
+      anterior que fica desabilitado passa o foco ao próximo".
+
+    Os outros 19 cenários continuam passando.
+
+*** Passos, na ordem
+
+    1. O domínio (só na primeira tecnologia): a mensagem "Nenhum jogo
+       selecionado." em =MENSAGENS= e uma função que dá o código do jogo
+       vizinho nos =JOGOS=, o de cima ou o de baixo, ou nenhum na ponta
+       e sem seleção, que o "Anterior", o "Próximo" e o =disabled= deles
+       usam.
+    2. O estado: o código do jogo selecionado, nenhum na abertura, no
+       lugar que o contrato dá a cada tecnologia.
+    3. As linhas da tabela: =tabindex="0"=, =aria-current="true"= só na
+       do jogo selecionado, e o clique e o =keydown= do Enter e do
+       Espaço guardam o código dela; o Espaço e o Enter chamam o
+       =preventDefault()=, para a página não rolar.
+    4. A barra logo depois da tabela, com "↑ Anterior" e "↓ Próximo", a
+       seta num =<span aria-hidden="true">=: cada botão guarda o código
+       do vizinho e fica desabilitado sem ele; o botão com o foco que
+       fica sem vizinho passa o foco ao outro, no tratador.
+    5. O painel de detalhe, depois do botão de pausa: o código do jogo
+       selecionado, ou "Nenhum jogo selecionado.", e, só com jogo
+       selecionado, uma lista de definições com "Placar", "Tempo", "Gols
+       novos" e "Palpite", pelas funções do domínio que a linha usa.
+    6. O =estilo.css= (só na primeira tecnologia): a marca da linha
+       selecionada, a barra colada na tabela e o painel de detalhe.
+    7. A limpeza ao sair da tela: nada a acrescentar, porque a seleção
+       vive no componente, que sai inteiro da página; o cenário "9
+       voltar depois de sair esquece a seleção" o confere.
+
+** Desvio da receita
+
+   Nenhum. Os passos 1 e 6 já estavam feitos pelo Web Component, e o
+   Solid só usa o =vizinho()=, a =MENSAGENS.semJogo= e as classes novas
+   do =estilo.css=. A última tecnologia leva também a cena =selecionado=
+   do =cenas.mts= da interface, que entra neste commit pela regra de
+   =interfaces-graficas/AGENTS.md= (seção "Mudança numa especificação").
+
+** O que se fez
+
+   1. Leitura do React já com a seleção, de que o Solid é o passo que
+      muda a propagação (=interfaces-graficas/AGENTS.md=, item do
+      Solid).
+   2. A conformidade antes da mudança: os mesmos 19 cenários dos três
+      requisitos novos falhavam.
+   3. O estado: =createSignal<string>()= para o código selecionado, o
+      quinto sinal do =contrato.md=, e duas variáveis =let= com o =ref=
+      de cada botão.
+   4. O JSX: o =tabindex=, o =aria-current= e os dois tratadores em cada
+      =<tr>= do =<For>=; a barra com o =disabled= de cada botão; o
+      painel de detalhe com o =dl= dentro de um =<Show>=.
+   5. Os tratadores: =teclarNaLinha()= e =andar()=, com a mesma lógica
+      das outras três.
+   6. Conformidade: 38 de 38, na primeira execução depois do código. O
+      =JSX.Element= que anotava o filho do =<Show>= saiu antes do teste,
+      porque o =tsc= infere o tipo sem ele.
+   7. A cena =selecionado= do =cenas.mts=: os dois lotes e o clique na
+      linha do GRE × INT, com a linha marcada, o painel de detalhe e os
+      dois botões habilitados, igual nas quatro tecnologias.
+
+** Decisões e APIs
+
+   - A seleção é o código do jogo num sinal, e o jogo selecionado é uma
+     função derivada, =jogoSelecionado()=, sem =createMemo=: a busca em
+     quatro jogos é barata, e a página dos sinais derivados diz que eles
+     não guardam o resultado, o que basta aqui.
+   - O =aria-current= e o =disabled= leem o sinal dentro da expressão do
+     JSX, que o Solid acompanha; o defeito que lê o sinal uma vez, fora
+     do JSX, deixa a linha sem a marca (seção do teste).
+   - O =dl= do detalhe fica num =<Show when={jogoSelecionado()}>=, com o
+     filho que recebe o jogo como função, a que dá um =Accessor= do
+     valor não nulo (=solid-js= 1.9.15, =types/render/flow.d.ts:44=); o
+     =&&= do React também funcionaria, mas a documentação do Solid
+     mostra o =<Show>= para a condição.
+   - Os refs são variáveis =let anterior!: HTMLButtonElement=,
+     atribuídas na criação do elemento, antes de qualquer clique, pelo
+     =ref= que aceita o próprio elemento (=solid-js= 1.9.15,
+     =types/jsx.d.ts:144=). O foco passa no tratador, como no React.
+   - Rota recusada: o =createSelector=, que a documentação do Solid dá
+     justamente para marcar o item selecionado numa lista e que só
+     atualiza as linhas que entram ou saem da seleção (=solid-js=
+     1.9.15, =types/reactive/signal.d.ts:383=). O autor decidiu em
+     2026-11-11 manter a comparação de cada linha com o =selecionado()=:
+     pelo ADR 0048, a forma comum é a que a documentação de uma das
+     tecnologias descreve, se a outra a escreve sem API a mais, e o
+     =createSelector= é uma API que o React não tem; com tão poucas
+     linhas (os quatro jogos do =dominio.ts=), o ganho dele não aparece.
+     A ressalva: o passo do React ao Solid é o da propagação granular, e
+     a documentação do Solid recomenda o =createSelector= para este
+     caso; sem ele, o Solid fica menos granular que a forma idiomática
+     dele.
+
+** Fontes
+
+   Lidas em 2026-11-10, no nível 1 da ordem (docs.solidjs.com). O site
+   não mostra a versão, e as páginas lidas documentam as APIs da versão
+   1 (a do =solid-js= 1.9.15 fixado), como a nota do =classList= desde o
+   Solid 1.4; nenhuma fala da 2.0. Sem licença declarada: o rodapé do
+   site não a diz, e o repositório =solidjs/solid-docs= não tem arquivo
+   de licença nem campo =license= no =package.json=, e o =README.md= não
+   fala dela (a API do GitHub dá a licença nula, conferido em
+   2026-11-10). Nenhum trecho foi copiado; só os links.
+
+   - docs.solidjs.com, "Event handlers",
+     [[https://docs.solidjs.com/concepts/components/event-handlers#using-events]]:
+     o =onClick= e o =onKeyDown=, delegados ao =document=. Valida os
+     tratadores da linha e dos botões. A página não fala do
+     =preventDefault()=, que vem do MDN (=../web-component/README.org=).
+   - docs.solidjs.com, "Refs",
+     [[https://docs.solidjs.com/concepts/refs#refs-in-solid]]: o =let= com o
+     =ref=, atribuído na criação, e o =!= no TypeScript. Valida os dois
+     botões do tratador; a página não mostra o =focus()=.
+   - docs.solidjs.com, "Conditional rendering",
+     [[https://docs.solidjs.com/concepts/control-flow/conditional-rendering#show]]:
+     o =<Show when>=. Valida o =dl= do detalhe.
+   - docs.solidjs.com, "List rendering",
+     [[https://docs.solidjs.com/concepts/control-flow/list-rendering#for]]:
+     o =<For>=, que já fazia as linhas.
+   - docs.solidjs.com, "Derived signals",
+     [[https://docs.solidjs.com/concepts/derived-values/derived-signals]]:
+     o derivado como função, sem guardar o resultado. Valida o
+     =jogoSelecionado()=.
+   - docs.solidjs.com, =createSelector=,
+     [[https://docs.solidjs.com/reference/secondary-primitives/create-selector#basic-usage]]:
+     o seletor por id numa lista. Rota recusada (acima).
+   - As fontes do MDN do =../web-component/README.org= (o =tabindex=, o
+     =KeyboardEvent.key=, o =aria-hidden= e o =focus()=) valem aqui para
+     o mesmo HTML e os mesmos tratadores.
+
+** Onde a fonte diverge da especificação
+
+   As mesmas duas do Web Component, do MDN: o =aria-selected= no lugar
+   do =aria-current= numa =row=, e o =tabindex= em conteúdo não
+   interativo. Vale a especificação (=../web-component/README.org=).
+
+   A entrada de 2026-11-10 da seleção do jogo no Placar ao Vivo, em
+   =docs/achados-das-implementacoes.md=, as registra para toda pasta da
+   mudança, e o quadro da mesma mudança em
+   =docs/implementacoes-de-referencia.md= dá as fontes desta pasta.
+
+** O que o teste pegou
+
+   A conformidade passou na primeira execução. Os defeitos introduzidos
+   de propósito, um por vez, cada um com o cenário que falhou:
+
+   - a linha sem =tabindex=: "3 voltar começa sem jogo selecionado";
+   - o Enter que não seleciona: "5 Enter na linha seleciona o jogo";
+   - o Espaço sem =preventDefault()=: "5 Espaço na linha seleciona o
+     jogo, sem rolar a página";
+   - a seleção guardada fora do componente, em =globalThis=, e reposta
+     no valor inicial do sinal: "9 voltar depois de sair esquece a
+     seleção";
+   - o =aria-current= lido uma vez, numa constante fora do JSX, que o
+     Solid não acompanha: dez cenários, todos os que esperam a marca
+     numa linha depois de uma seleção, como "4 clique na linha seleciona
+     o jogo";
+   - os gols novos do detalhe calculados do lote atual contra ele mesmo:
+     os quatro cenários "4", "5", "6" e "7" do painel de detalhe;
+   - o "Próximo" sempre habilitado: "3 sem jogo selecionado anterior e
+     próximo ficam desabilitados" e "5 no último jogo o próximo fica
+     desabilitado";
+   - o "Anterior" que anda para baixo: "5 anterior seleciona o jogo de
+     cima" e "5 o anterior que fica desabilitado passa o foco ao
+     próximo";
+   - o tratador sem a passagem do foco: os dois cenários do foco;
+   - o =dl= do detalhe que nunca entra na página: os quatro cenários do
+     detalhe com jogo e "5 próximo seleciona o jogo de baixo";
+   - o efeito da conexão sem o =onCleanup=, que já existia e a seleção
+     não mudou: 13 cenários, entre eles os dois da pausa no painel de
+     detalhe.
+
+** Para o autor confirmar
+
+   Nada.
+
+** Base
+
+   O commit do React, "Seleciona o jogo no Placar ao Vivo do React".
+
+* Mudança: o andar() escolhe os botões pelo passo
+
+  Em 2026-11-11, depois da revisão do ramo da seleção do jogo, o
+  =andar(passo, botao, outro)= passou a =andar(passo)=: a chamada com os
+  botões na ordem trocada compilava, porque os dois são
+  =HTMLButtonElement=, e o =andar()= procuraria o foco no botão que não
+  foi clicado: quando o clicado fica desabilitado, o foco não passa ao
+  outro.
+
+** Receita, escrita antes da primeira tecnologia
+
+   Igual nas quatro pastas e escrita antes da primeira: o =andar()=
+   escolhe os dois botões pelo passo, e cada chamada passa só o passo;
+   os cenários "5 o próximo que fica desabilitado passa o foco ao
+   anterior" e "5 o anterior que fica desabilitado passa o foco ao
+   próximo" a conferem; os passos são a assinatura com a escolha dos
+   botões, as duas chamadas, e a conformidade e as capturas, que não
+   mudam.
+
+** O que se fez
+
+   Aqui, os dois botões são as variáveis do =ref=, e as chamadas, os
+   dois =onClick=. Nenhuma fonte da forma idiomática se buscou na
+   mudança, que só leva a escolha dos botões para dentro do =andar()=,
+   sem API nova da tecnologia; a busca saiu depois, em 2026-11-11 (seção
+   Fontes, abaixo). Conformidade: 38 de 38, e as capturas ficaram iguais
+   às versionadas.
+
+** Decisões e APIs
+
+   - Rota recusada: o array =onClick={[andar, -1]}=, que a página "Event
+     handlers" do Solid mostra para passar o dado ao tratador sem a
+     closure a mais (seção Fontes, abaixo). O autor decidiu em
+     2026-11-11 manter o =onClick={() => andar(-1)}=, a mesma
+     /arrow function/ do React: o array é uma otimização, que a página
+     não impõe, e mudaria no passo do React ao Solid a escrita do
+     evento, que não é a propagação que o passo compara (ADR 0013).
+
+** Fontes
+
+   A falta de licença declarada de docs.solidjs.com está na seção Fontes
+   da seleção do jogo, acima.
+
+   - docs.solidjs.com, "Event handlers",
+     [[https://docs.solidjs.com/concepts/components/event-handlers#binding-events]],
+     lida em 2026-11-11: para passar um dado ao tratador, o array
+     =onClick={[tratador, dado]}=, que evita a closure a mais; a /arrow
+     function/ aparece em =#dynamic-handlers=, sem dado. Valida o
+     =andar(passo)= como tratador que recebe o passo; o array é rota
+     recusada (acima). A escolha dos dois botões pelo passo, dentro do
+     =andar()=, ficou sem fonte.
+
+** O que o teste pegou
+
+   Depois do =andar(passo)=, os botões trocados, com o =passo < 0= da
+   escolha trocado por =passo > 0=: só os dois cenários do foco, "5 o
+   próximo que fica desabilitado passa o foco ao anterior" e "5 o
+   anterior que fica desabilitado passa o foco ao próximo".
