@@ -310,7 +310,7 @@ não juntado é provisório, e a história dele se condensa antes do merge
    ainda não foi commitado, com a escolha do passo 5; com `--mostrar`, só
    diz quais.
 3. **Revisão do ramo inteiro.** Quando o ramo muda código (os caminhos de
-   `.config/revisao`: `bin/`, scripts, `interfaces-graficas/` menos
+   `.config/revisao`: ele mesmo, `bin/`, scripts, `interfaces-graficas/` menos
    capturas, `.org` e `.md`, o `.dir-locals.el` e o `.tool-versions`), rode a skill
    `revisao-rigorosa` sobre `$(git merge-base main HEAD)...HEAD`. Ramo só de
    instrução ou documentação de ferramenta (`AGENTS.md`, `readme.org`)
