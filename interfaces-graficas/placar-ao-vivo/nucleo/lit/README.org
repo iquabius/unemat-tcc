@@ -4,7 +4,7 @@ Registro das mudanças desta pasta na primeira rodada, uma seção por
 mudança, na ordem dos commits, pela regra de
 =interfaces-graficas/AGENTS.md=, seção "Receita, fontes e registro de
 cada mudança": a seleção do jogo, o painel de detalhe e a barra
-"Anterior"/"Próximo" (tcc-n2nx), e, em 2026-11-11, o =andar()= que
+"Anterior"/"Próximo" (tcc-n2nx), e, em 2026-11-11, o =andar= que
 escolhe os botões pelo passo. O código anterior da pasta é de antes da
 regra e não tem registro. A seleção do jogo se fez antes no Web
 Component, num commit que mudou também o domínio e o =estilo.css=, e o
@@ -86,7 +86,7 @@ registro dela está em =../web-component/README.org=.
 ** Desvio da receita
 
    Nenhum. Os passos 1 e 6 já estavam feitos pelo Web Component, e o
-   Lit só usa o =vizinho()=, a =MENSAGENS.semJogo= e as classes novas do
+   Lit só usa o =vizinho=, a =MENSAGENS.semJogo= e as classes novas do
    =estilo.css=.
 
 ** O que se fez
@@ -96,22 +96,22 @@ registro dela está em =../web-component/README.org=.
       (=interfaces-graficas/AGENTS.md=, item do Lit).
    2. A conformidade antes da mudança: os mesmos 19 cenários dos três
       requisitos novos falhavam, como no Web Component.
-   3. O estado: =@state() selecionado=, ao lado dos outros quatro
-      =@state()=, como pede o =contrato.md= (Estado).
+   3. O estado: =@state() private selecionado?: string;=, ao lado dos
+      outros quatro =@state()=, como pede o =contrato.md= (Estado).
    4. O =render()=: o =tabindex="0"=, o =aria-current= e os dois
       ouvintes em cada =<tr>= do =map=; a barra com o =?disabled= de
       cada botão; o painel de detalhe com o =dl= pela condição no
       /template/.
-   5. Os tratadores: =teclarNaLinha()=, para o Enter e o Espaço, e
-      =andar()=, a mesma do Web Component, que lê o foco antes de
+   5. Os tratadores: =teclarNaLinha=, para o Enter e o Espaço, e
+      =andar=, a mesma do Web Component, que lê o foco antes de
       selecionar e chama o =focus()= do outro botão.
    6. Conformidade: 38 de 38, na primeira execução depois do código.
 
 ** Decisões e APIs
 
-   - A seleção é o =@state() selecionado=, o código do jogo; o jogo
-     selecionado e o placar dele saem no =render()=, por =JOGOS.find=,
-     sem cópia (=contrato.md=, Derivado).
+   - A seleção é o =@state() private selecionado?: string;=, o código
+     do jogo; o jogo selecionado e o placar dele saem no =render()=, por
+     =JOGOS.find=, sem cópia (=contrato.md=, Derivado).
    - O =aria-current= recebe ="true"= ou o =nothing=, que tira o
      atributo; o =undefined= daria o atributo vazio
      (=lit-html/development/lit-html.d.ts:331-337=, Lit 3.3.3).
@@ -224,18 +224,18 @@ registro dela está em =../web-component/README.org=.
    O commit do Web Component, "Seleciona o jogo no Placar ao Vivo do Web
    Component".
 
-* Mudança: o andar() escolhe os botões pelo passo
+* Mudança: o andar escolhe os botões pelo passo
 
-  Em 2026-11-11, depois da revisão do ramo da seleção do jogo, o
-  =andar(passo, botao, outro)= passou a =andar(passo)=: a chamada com os
-  botões na ordem trocada compilava, porque os dois são
-  =HTMLButtonElement=, e o =andar()= procuraria o foco no botão que não
-  foi clicado: quando o clicado fica desabilitado, o foco não passa ao
-  outro.
+  Em 2026-11-11, depois da revisão do ramo da seleção do jogo, o =andar=
+  deixou de receber os dois botões depois do passo e passou a
+  =andar(passo: -1 | 1)=: a chamada com os botões na ordem trocada
+  compilava, porque os dois são =HTMLButtonElement=, e o =andar=
+  procuraria o foco no botão que não foi clicado: quando o clicado fica
+  desabilitado, o foco não passa ao outro.
 
 ** Receita, escrita antes da primeira tecnologia
 
-   Igual nas quatro pastas e escrita antes da primeira: o =andar()=
+   Igual nas quatro pastas e escrita antes da primeira: o =andar=
    escolhe os dois botões pelo passo, e cada chamada passa só o passo;
    os cenários "5 o próximo que fica desabilitado passa o foco ao
    anterior" e "5 o anterior que fica desabilitado passa o foco ao
@@ -248,7 +248,7 @@ registro dela está em =../web-component/README.org=.
    Aqui, os dois botões são os do =@query=, e as chamadas, os dois
    =@click= do /template/. Nenhuma fonte da forma idiomática se buscou
    na mudança, que só leva a escolha dos botões para dentro do
-   =andar()=, sem API nova da tecnologia; a busca saiu depois, em
+   =andar=, sem API nova da tecnologia; a busca saiu depois, em
    2026-11-11 (seção Fontes, abaixo). Conformidade: 38 de 38, e as
    capturas ficaram iguais às versionadas.
 
@@ -267,17 +267,18 @@ registro dela está em =../web-component/README.org=.
      [[https://github.com/lit/lit.dev/blob/697feba856f5fc9284a7f5e2df52a6a690260aab/packages/lit-dev-content/samples/tutorials/intro-to-lit/06/after/todo-list.ts]]:
      cada =<li>= da lista chama o mesmo método com o seu item, por uma
      /arrow function/ no =@click=, e o método muda o item que recebe.
-     Valida as duas chamadas do =andar()=, cada uma com o seu passo. O
+     Valida as duas chamadas do =andar=, cada uma com o seu passo. O
      método age sobre o dado, e não escolhe por ele um elemento; o
      exemplo do Lit no TodoMVC, de nível 2 (=tastejs/todomvc=,
      =examples/lit/= no commit =1f2bd7f0=, lido na mesma data), em que
      cada item é um componente com os próprios tratadores, também não. A
-     escolha dos dois botões pelo passo, dentro do =andar()=, ficou sem
+     escolha dos dois botões pelo passo, dentro do =andar=, ficou sem
      fonte.
 
 ** O que o teste pegou
 
-   Depois do =andar(passo)=, os botões trocados, com o =passo < 0= da
-   escolha trocado por =passo > 0=: só os dois cenários do foco, "5 o
-   próximo que fica desabilitado passa o foco ao anterior" e "5 o
-   anterior que fica desabilitado passa o foco ao próximo".
+   Depois do =andar(passo: -1 | 1)=, os botões trocados, com o
+   =passo < 0= da escolha trocado por =passo > 0=: só os dois cenários
+   do foco, "5 o próximo que fica desabilitado passa o foco ao
+   anterior" e "5 o anterior que fica desabilitado passa o foco ao
+   próximo".

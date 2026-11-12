@@ -4,7 +4,7 @@ Registro das mudanças desta pasta na primeira rodada, uma seção por
 mudança, na ordem dos commits, pela regra de
 =interfaces-graficas/AGENTS.md=, seção "Receita, fontes e registro de
 cada mudança": a seleção do jogo, o painel de detalhe e a barra
-"Anterior"/"Próximo" (tcc-n2nx), e, em 2026-11-11, o =andar()= que
+"Anterior"/"Próximo" (tcc-n2nx), e, em 2026-11-11, o =andar= que
 escolhe os botões pelo passo. O código anterior da pasta é de antes da
 regra e não tem registro. A seleção do jogo se fez antes no Web
 Component, num commit que mudou também o domínio e o =estilo.css=, e o
@@ -87,7 +87,7 @@ registro dela está em =../web-component/README.org=.
 ** Desvio da receita
 
    Nenhum. Os passos 1 e 6 já estavam feitos pelo Web Component, e o
-   Solid só usa o =vizinho()=, a =MENSAGENS.semJogo= e as classes novas
+   Solid só usa o =vizinho=, a =MENSAGENS.semJogo= e as classes novas
    do =estilo.css=. A última tecnologia leva também a cena =selecionado=
    do =cenas.mts= da interface, que entra neste commit pela regra de
    =interfaces-graficas/AGENTS.md= (seção "Mudança numa especificação").
@@ -103,13 +103,15 @@ registro dela está em =../web-component/README.org=.
       quinto sinal do =contrato.md=, e duas variáveis =let= com o =ref=
       de cada botão.
    4. O JSX: o =tabindex=, o =aria-current= e os dois tratadores em cada
-      =<tr>= do =<For>=; a barra com o =disabled= de cada botão; o
-      painel de detalhe com o =dl= dentro de um =<Show>=.
-   5. Os tratadores: =teclarNaLinha()= e =andar()=, com a mesma lógica
+      =<tr>= do =<For each={JOGOS}>=; a barra com o =disabled= de cada
+      botão; o painel de detalhe com o =dl= dentro de um
+      =<Show when={jogoSelecionado()}>=.
+   5. Os tratadores: =teclarNaLinha= e =andar=, com a mesma lógica
       das outras três.
    6. Conformidade: 38 de 38, na primeira execução depois do código. O
-      =JSX.Element= que anotava o filho do =<Show>= saiu antes do teste,
-      porque o =tsc= infere o tipo sem ele.
+      =JSX.Element= que anotava o filho do
+      =<Show when={jogoSelecionado()}>= saiu antes do teste, porque o
+      =tsc= infere o tipo sem ele.
    7. A cena =selecionado= do =cenas.mts=: os dois lotes e o clique na
       linha do GRE × INT, com a linha marcada, o painel de detalhe e os
       dois botões habilitados, igual nas quatro tecnologias.
@@ -117,7 +119,7 @@ registro dela está em =../web-component/README.org=.
 ** Decisões e APIs
 
    - A seleção é o código do jogo num sinal, e o jogo selecionado é uma
-     função derivada, =jogoSelecionado()=, sem =createMemo=: a busca em
+     função derivada, =jogoSelecionado=, sem =createMemo=: a busca em
      quatro jogos é barata, e a página dos sinais derivados diz que eles
      não guardam o resultado, o que basta aqui.
    - O =aria-current= e o =disabled= leem o sinal dentro da expressão do
@@ -155,7 +157,7 @@ registro dela está em =../web-component/README.org=.
    site não a diz, e o repositório =solidjs/solid-docs= não tem arquivo
    de licença nem campo =license= no =package.json=, e o =README.md= não
    fala dela (a API do GitHub dá a licença nula, conferido em
-   2026-11-10). Nenhum trecho foi copiado; só os links.
+   2026-11-10). Nenhum trecho foi copiado para o código; só os links.
 
    - docs.solidjs.com, "Event handlers",
      [[https://docs.solidjs.com/concepts/components/event-handlers#using-events]]:
@@ -168,14 +170,14 @@ registro dela está em =../web-component/README.org=.
      botões do tratador; a página não mostra o =focus()=.
    - docs.solidjs.com, "Conditional rendering",
      [[https://docs.solidjs.com/concepts/control-flow/conditional-rendering#show]]:
-     o =<Show when>=. Valida o =dl= do detalhe.
+     o =<Show>= com o =when=. Valida o =dl= do detalhe.
    - docs.solidjs.com, "List rendering",
      [[https://docs.solidjs.com/concepts/control-flow/list-rendering#for]]:
      o =<For>=, que já fazia as linhas.
    - docs.solidjs.com, "Derived signals",
      [[https://docs.solidjs.com/concepts/derived-values/derived-signals]]:
      o derivado como função, sem guardar o resultado. Valida o
-     =jogoSelecionado()=.
+     =jogoSelecionado=.
    - docs.solidjs.com, =createSelector=,
      [[https://docs.solidjs.com/reference/secondary-primitives/create-selector#basic-usage]]:
      o seletor por id numa lista. Rota recusada (acima).
@@ -233,18 +235,18 @@ registro dela está em =../web-component/README.org=.
 
    O commit do React, "Seleciona o jogo no Placar ao Vivo do React".
 
-* Mudança: o andar() escolhe os botões pelo passo
+* Mudança: o andar escolhe os botões pelo passo
 
-  Em 2026-11-11, depois da revisão do ramo da seleção do jogo, o
-  =andar(passo, botao, outro)= passou a =andar(passo)=: a chamada com os
-  botões na ordem trocada compilava, porque os dois são
-  =HTMLButtonElement=, e o =andar()= procuraria o foco no botão que não
-  foi clicado: quando o clicado fica desabilitado, o foco não passa ao
-  outro.
+  Em 2026-11-11, depois da revisão do ramo da seleção do jogo, o =andar=
+  deixou de receber os dois botões depois do passo e passou a
+  =andar(passo: -1 | 1)=: a chamada com os botões na ordem trocada
+  compilava, porque os dois são =HTMLButtonElement=, e o =andar=
+  procuraria o foco no botão que não foi clicado: quando o clicado fica
+  desabilitado, o foco não passa ao outro.
 
 ** Receita, escrita antes da primeira tecnologia
 
-   Igual nas quatro pastas e escrita antes da primeira: o =andar()=
+   Igual nas quatro pastas e escrita antes da primeira: o =andar=
    escolhe os dois botões pelo passo, e cada chamada passa só o passo;
    os cenários "5 o próximo que fica desabilitado passa o foco ao
    anterior" e "5 o anterior que fica desabilitado passa o foco ao
@@ -256,7 +258,7 @@ registro dela está em =../web-component/README.org=.
 
    Aqui, os dois botões são as variáveis do =ref=, e as chamadas, os
    dois =onClick=. Nenhuma fonte da forma idiomática se buscou na
-   mudança, que só leva a escolha dos botões para dentro do =andar()=,
+   mudança, que só leva a escolha dos botões para dentro do =andar=,
    sem API nova da tecnologia; a busca saiu depois, em 2026-11-11 (seção
    Fontes, abaixo). Conformidade: 38 de 38, e as capturas ficaram iguais
    às versionadas.
@@ -279,15 +281,16 @@ registro dela está em =../web-component/README.org=.
    - docs.solidjs.com, "Event handlers",
      [[https://docs.solidjs.com/concepts/components/event-handlers#binding-events]],
      lida em 2026-11-11: para passar um dado ao tratador, o array
-     =onClick={[tratador, dado]}=, que evita a closure a mais; a /arrow
+     =onClick={[handler, "Hello!"]}=, que evita a closure a mais; a /arrow
      function/ aparece em =#dynamic-handlers=, sem dado. Valida o
-     =andar(passo)= como tratador que recebe o passo; o array é rota
-     recusada (acima). A escolha dos dois botões pelo passo, dentro do
-     =andar()=, ficou sem fonte.
+     =andar(passo: -1 | 1)= como tratador que recebe o passo; o array é
+     rota recusada (acima). A escolha dos dois botões pelo passo, dentro
+     do =andar=, ficou sem fonte.
 
 ** O que o teste pegou
 
-   Depois do =andar(passo)=, os botões trocados, com o =passo < 0= da
-   escolha trocado por =passo > 0=: só os dois cenários do foco, "5 o
-   próximo que fica desabilitado passa o foco ao anterior" e "5 o
-   anterior que fica desabilitado passa o foco ao próximo".
+   Depois do =andar(passo: -1 | 1)=, os botões trocados, com o
+   =passo < 0= da escolha trocado por =passo > 0=: só os dois cenários
+   do foco, "5 o próximo que fica desabilitado passa o foco ao
+   anterior" e "5 o anterior que fica desabilitado passa o foco ao
+   próximo".

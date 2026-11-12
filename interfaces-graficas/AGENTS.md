@@ -413,6 +413,23 @@ da modificação, também:
 - a ordem que a mudança forçou, e se o teste rodava com o código
   incompleto (compromisso prematuro e avaliação progressiva).
 
+A citação do código da pasta é literal, para se achar por busca no
+código: a declaração ou a chamada como está escrita
+(`andar(passo: -1 | 1)`, `this.selecionar(codigo)`,
+`@state() private selecionado?: string;`), com reticências no trecho
+cortado (`addEventListener("click", ...)`), e, onde a frase só nomeia
+a função, a variável ou o componente, o identificador sem parênteses
+nem atributos (`andar`, `teclarNaLinha`). Vale também na receita, onde
+a forma da citação não muda o plano. O código de antes da mudança e o
+defeito introduzido de propósito se citam como estavam, ou se
+descrevem; a rota recusada, na forma que teria no código da pasta
+(`onClick={[andar, -1]}`); a API de uma biblioteca e a forma que uma
+fonte valida, como a documentação as escreve (`HTMLElement.focus()`,
+`<Show>`); o comando do shell, como se digita, com um marcador no
+lugar do que varia (`npm run conformidade --
+login-com-quarentena/<tecnologia>`); e o elemento do HTML, pela
+etiqueta (`<tr>`) (decisão do autor de 2026-11-11, tcc-j2qd).
+
 O que vale para mais de uma pasta vai a
 `docs/achados-das-implementacoes.md`, com a data e o commit, e o
 `README.org` de cada pasta aponta para a entrada; o resto fica no
