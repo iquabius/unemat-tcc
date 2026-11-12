@@ -975,10 +975,10 @@ def regras_metodologia(arquivos, linhas):
         elif outro:
             out.append(f"⚠ classificação, {nome_c}: o termo só aparece em frase que não fala deste "
                        f"trabalho ({outro[0][0]}, \"{outro[0][1]}\"); a classificação está dita? "
-                       "(Wazlawick, em estrutura-academica.md)")
+                       "(estrutura-academica.md, seção \"Metodologia\")")
         else:
             out.append(f"⚠ classificação, {nome_c}: nenhum termo; só vale com a descrição concreta do "
-                       "que foi feito (Wazlawick, em estrutura-academica.md)")
+                       "que foi feito (estrutura-academica.md, seção \"Metodologia\")")
     for rotulo, padrao, fonte in (
             ("instrumentos e dados", METODO_INSTRUMENTO, "estrutura-academica.md: como os dados foram obtidos"),
             ("critérios de análise", METODO_CRITERIO, "estrutura-academica.md: critérios definidos antes dos resultados"),
