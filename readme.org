@@ -430,11 +430,12 @@
    deixar o =.aux= pela metade em =build/=; o script tira a marca =build/compilado=
    antes do =latexmk= e a põe de novo quando ele termina, e a partida que
    acha o =.aux= sem a marca refaz o =build/= do zero (testado em
-   2026-11-12). O
-   =--shell-escape= do =minted= vem do
-   =latexmkrc= do usuário; sem ele, acrescente
-   =-pdflatex='pdflatex --shell-escape %O %S'= à linha do =latexmk= no
-   script.
+   2026-11-12). O =latexmkrc= do usuário dá o =$pdf_mode = 1=, que o
+   =texto/latex/latexmkrc= não dá e sem o qual o =latexmk= faz DVI;
+   sem ele, acrescente =-pdf= à linha do =latexmk= no script. O
+   =--shell-escape= que esse =latexmkrc= também passa o =minted= 3 não
+   pede: ele chama o =latexminted= pelo shell escape restrito, que o TeX
+   Live já libera.
 
    Para levar o Evince a um trecho, o =bin/pagina-no-pdf.py= acha a página com
    o =pdftotext= e a linha no =latexdiff-ao-vivo.tex=, e imprime um comando por
