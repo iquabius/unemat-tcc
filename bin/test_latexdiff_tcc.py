@@ -499,17 +499,30 @@ class GlossarioMudado(Latexdiff):
         self.assertEqual((log.count("DIF-ABRE"), log.count("DIF-FECHA")), (2, 2))
 
     def test_compila_no_lualatex(self):
-        # O fundo do lua-ul no \DIFdel e no \DELgls do texto.
+        # O fundo do lua-ul no glossário, no \DIFdel e no \DELgls do texto.
         log = self.compila(vezes=2, motor="lualatex")
         self.assertEqual((log.count("DIF-ABRE"), log.count("DIF-FECHA")), (2, 2))
         self.assertIn("lua-ul.sty", log)
 
+    def test_fundo_num_lugar_so(self):
+        # As marcas do texto, da sigla e do glossário passam pelo \DIFfundo,
+        # o único \highLight da saída.
+        texto = sem_comentarios(self.tex)
+        self.assertEqual(texto.count("\\highLight"), 1)
+        self.assertIn("\\providecommand{\\DIFfundo}[2]{{\\protect\\highLight[#1]{#2}}}",
+                      texto)
+
     def test_descricao_velha_e_nova_no_lugar_do_loadglsentries(self):
         texto = sem_comentarios(self.tex)
         self.assertNotIn("\\loadglsentries{glossario}", texto)
-        self.assertIn("\\DIFglsdel{As \\emph{sete} interfaces.} "
-                      "\\DIFglsadd{As \\emph{cinco} interfaces.}", texto)
-        self.assertIn("\\DIFglsdel{O Cycle.js.}", texto)
+        # O \emph{sete} conta como uma palavra, no tom forte; o resto, no claro.
+        self.assertIn("\\DIFglsdel{\\DIFglsdeligual{As }"
+                      "\\DIFglsdelmudou{\\emph{sete}}"
+                      "\\DIFglsdeligual{ interfaces.}} "
+                      "\\DIFglsadd{\\DIFglsaddigual{As }"
+                      "\\DIFglsaddmudou{\\emph{cinco}}"
+                      "\\DIFglsaddigual{ interfaces.}}", texto)
+        self.assertIn("\\DIFglsdel{\\DIFglsdelmudou{O Cycle.js.}}", texto)
         self.assertIn("\\DELgls{entorno}", texto)
 
 

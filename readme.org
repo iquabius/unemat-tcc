@@ -383,9 +383,13 @@
    =bin/fonte-no-latexdiff.py=: o que mudou sai apagado e reescrito
    inteiro, e o que não mudou, colado a uma mudança, pode entrar no bloco
    dela. O verbete do glossário pós-textual cuja descrição mudou além de
-   espaço e comentário sai com ela inteira duas vezes, a velha em
-   vermelho e a nova em azul, só na cor, pelo
-   =bin/glossario-no-latexdiff.py=: o glossário entra pelo
+   espaço e comentário sai com ela inteira duas vezes, a velha no fundo
+   vermelho claro e a nova no verde claro, com as palavras que o =difflib=
+   não casa entre os dois lados no tom forte, salvo a descrição com um
+   comando que a marca não sabe dividir, que sai inteira no tom forte
+   dos dois lados (no =pdflatex=, a velha em
+   vermelho e a nova em azul,
+   só na cor), pelo =bin/glossario-no-latexdiff.py=: o glossário entra pelo
    =\loadglsentries= do preâmbulo, que o =latexdiff= não expande nem
    marca. A figura TikZ que mudou além de comentário e espaço, quando a
    velha e a nova formam par, sai duas vezes, pelo

@@ -46,7 +46,9 @@
 # e sigla dentro; o \hl do soul, no pdflatex, não. No
 # pdflatex, o \ifLuaTeX deixa as marcas do estilo UNDERLINE do latexdiff, o
 # único que este script usa (o azul ondulado e o vermelho riscado), e a
-# sigla acrescentada só em azul.
+# sigla acrescentada só em azul. Os tons claros servem ao glossário
+# (bin/glossario-no-latexdiff.py), que marca a descrição inteira no claro e
+# as palavras mudadas no forte.
 #
 # Realce das notas para o orientador (\realce, no texto/latex/tcc.tex): o latexdiff
 # marcaria o trecho que só ganhou o realce como apagado e reescrito, e o
@@ -88,7 +90,9 @@
 # que muda no preâmbulo; o pdflatex lia o glossario.tex do diretório em que
 # compila, e o verbete mudado saía sem marca. O bin/glossario-no-latexdiff.py
 # põe no lugar da linha os verbetes do glossario.tex do lado de NOVO, com a
-# descrição mudada inteira, a velha em vermelho e a nova em azul. Ele lê os
+# descrição mudada inteira duas vezes, a velha no fundo vermelho claro e a
+# nova no verde claro, com as palavras mudadas no tom forte (no pdflatex,
+# a velha em vermelho e a nova em azul). Ele lê os
 # dois glossario.tex dos diretórios de VELHO e NOVO, e não das cópias do
 # temporário, porque nelas o \emph e o \realce já foram trocados, e a troca
 # só se desfaz no que sai do latexdiff.
@@ -139,10 +143,12 @@ latexdiff --flatten --packages=biblatex --config="$PICT" --config="$SIGLAS" \
     print "\\ifLuaTeX"
     print "\\usepackage{luacolor,lua-ul}"
     # No modelo rgb, que o color do preâmbulo do latexdiff também conhece:
-    # F4A6A6 e 9EDB95, em HTML.
+    # FDE4E4, F4A6A6, E2F5DF e 9EDB95, em HTML.
+    print "\\definecolor{DIFdelclaro}{rgb}{0.992,0.894,0.894}"
     print "\\definecolor{DIFdelforte}{rgb}{0.957,0.651,0.651}"
+    print "\\definecolor{DIFaddclaro}{rgb}{0.886,0.961,0.875}"
     print "\\definecolor{DIFaddforte}{rgb}{0.620,0.859,0.584}"
-    # O fundo de todas as marcas: a cor e o texto.
+    # O fundo de todas as marcas, também as do glossário: a cor e o texto.
     print "\\providecommand{\\DIFfundo}[2]{{\\protect\\highLight[#1]{#2}}}"
     print "\\renewcommand{\\DIFadd}[1]{\\DIFfundo{DIFaddforte}{#1}}"
     print "\\renewcommand{\\DIFdel}[1]{\\DIFfundo{DIFdelforte}{#1}}"

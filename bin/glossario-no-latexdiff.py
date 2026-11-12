@@ -12,12 +12,23 @@ compila, e o verbete que mudou saía no PDF com o texto novo e sem marca.
 
 Este filtro troca a linha do \\loadglsentries{glossario} da saída do
 latexdiff pelos verbetes de NOVO.tex, e a descrição que mudou sai inteira
-duas vezes: a velha em vermelho e a nova em azul, as cores do latexdiff,
-só na cor, por escolha do autor: a marca por palavra poria o \\sout e o
-\\uwave do estilo UNDERLINE em descrições com \\cite e \\enquote, o que
-não se testou. O verbete novo sai com a descrição em azul, e o que saiu
-continua definido, com ela em vermelho, para o \\DELgls do texto apagado
-achar o rótulo; ele só aparece no glossário se o texto novo ainda o usar.
+duas vezes, a velha e depois a nova. No LuaLaTeX, como na comparação do
+Cursor (escolha do autor de 2026-11-12, entre o \\hl do soul e o
+\\highLight do lua-ul, num protótipo): a velha no fundo vermelho claro, a
+nova no verde claro, e em cada uma, no tom forte, as palavras que o
+difflib não casa com as da outra. Um comando com os argumentos (\\cites[p.
+1]{a}[p. 2]{b}) conta como uma palavra só, e o \\highLight aceita o
+comando dentro. A descrição com um comando fora dos que a marca sabe
+dividir (marcavel()), como um ambiente ou uma declaração, sai inteira no
+tom forte, dos dois lados. No pdflatex, que compila o latexdiff dos marcos
+de antes de 2026-11-12 (bin/gerar-versao.sh), a velha sai em vermelho e a
+nova em azul, só na cor, como antes: o \\hl do soul não aceita o \\cite
+dentro, e o \\sout e o \\uwave por palavra não se testaram. O verbete novo
+sai com a descrição no tom forte do verde, ou em azul, e o que saiu
+continua definido, com ela no vermelho forte, ou em vermelho, para o
+\\DELgls do texto apagado achar o rótulo; ele só aparece no glossário se o
+texto novo ainda o usar. Os tons e o \\ifLuaTeX vêm do bloco que o
+bin/latexdiff-tcc.sh põe no fim do preâmbulo.
 Só a description se marca: no name, a cor iria para o título do verbete,
 no text e no plural, para cada uso no texto, e no sort, para a ordem.
 Descrições que diferem só nos espaços contam como iguais. A marca chama o
@@ -36,6 +47,7 @@ Sem a linha na entrada, a saída é a entrada; sem NOVO.tex ou com uma chave
 sem par num dos glossários, também, com um aviso no stderr, para o
 latexdiff sair mesmo assim, com o glossário sem marca.
 """
+import difflib
 import re
 import sys
 from collections import namedtuple
@@ -47,9 +59,11 @@ ENTRADA = re.compile(r"\\newglossaryentry\s*\{([^{}]*)\}\s*\{")
 DESCRICAO = re.compile(r"(?<![\w-])description\s*=\s*\{")
 # As barras pares antes do % ficam; do % ao fim da linha é o comentário.
 COMENTARIO = re.compile(r"(?<!\\)((?:\\\\)*)(%[^\n]*)")
-# Para comparar, como o TeX lê: o comentário leva junto a quebra da linha e
-# o recuo da seguinte, e "inter%" com "face" na linha de baixo é "interface".
-COMENTARIO_LIDO = re.compile(r"(?<!\\)((?:\\\\)*)%[^\n]*(?:\n[ \t]*)?")
+# O comando de letras no fim do que fica antes de um comentário (lido()).
+FIM_EM_COMANDO = re.compile(r"(?<!\\)(?:\\\\)*\\[A-Za-z]+\*?$")
+# Os espaços que o TeX junta, e não o espaço não separável, e o comando de
+# um símbolo, que guarda o espaço do \ (barra e espaço).
+ESPACOS = re.compile(r"\\.|[ \t]+", re.S)
 
 # Robustos, para o glossaries guardar a chamada e não a expansão dela. O
 # \dif@abre e o \dif@fecha se chamam pelo nome inteiro, que a busca acha,
@@ -61,9 +75,19 @@ MACROS = (
     "\\DeclareRobustCommand{\\DIFglsfecha}{\\ifcsname dif@fecha\\endcsname"
     "\\csname dif@fecha\\endcsname\\fi}\n"
     "\\DeclareRobustCommand{\\DIFglsdel}[1]{\\DIFglsabre"
-    "{\\color{red}#1}\\DIFglsfecha}\n"
+    "{\\ifLuaTeX\\else\\color{red}\\fi#1}\\DIFglsfecha}\n"
     "\\DeclareRobustCommand{\\DIFglsadd}[1]{\\DIFglsabre"
-    "{\\color{blue}#1}\\DIFglsfecha}\n"
+    "{\\ifLuaTeX\\else\\color{blue}\\fi#1}\\DIFglsfecha}\n"
+    # O trecho que o difflib casa nos dois lados (claro) e o que ele não
+    # casa (forte), no \DIFfundo do bin/latexdiff-tcc.sh.
+    "\\DeclareRobustCommand{\\DIFglsdeligual}[1]{\\ifLuaTeX"
+    "\\DIFfundo{DIFdelclaro}{#1}\\else#1\\fi}\n"
+    "\\DeclareRobustCommand{\\DIFglsdelmudou}[1]{\\ifLuaTeX"
+    "\\DIFfundo{DIFdelforte}{#1}\\else#1\\fi}\n"
+    "\\DeclareRobustCommand{\\DIFglsaddigual}[1]{\\ifLuaTeX"
+    "\\DIFfundo{DIFaddclaro}{#1}\\else#1\\fi}\n"
+    "\\DeclareRobustCommand{\\DIFglsaddmudou}[1]{\\ifLuaTeX"
+    "\\DIFfundo{DIFaddforte}{#1}\\else#1\\fi}\n"
 )
 FIM = "%DIF FIM DO GLOSSARIO\n"
 
@@ -140,11 +164,215 @@ def valor(texto, v):
 
 
 def mesmo(a, b):
-    """Se a e b dizem o mesmo, lidos como o TeX os lê (COMENTARIO_LIDO) e
-    com os espaços juntos."""
-    def lido(texto):
-        return " ".join(COMENTARIO_LIDO.sub(r"\1", texto).split())
+    """Se a e b dizem o mesmo, lidos como o TeX os lê (lido())."""
     return lido(a) == lido(b)
+
+
+def lido(texto):
+    """O texto como o TeX o lê, linha a linha: cada linha perde o recuo e
+    os espaços do fim, e o fim dela vale um espaço, salvo depois de um
+    comentário, que o tira ("inter%" com "face" embaixo é "interface"); a
+    linha vazia no meio é um \\par, que fica no verbete marcado; o comando
+    de letras antes do comentário ganha um espaço, que o TeX pula, para não
+    se emendar à palavra seguinte (\\par% e "Outro" embaixo dão \\par
+    Outro). Só os espaços e as tabulações se juntam, e o \\ (barra e
+    espaço) guarda o dele: sem ele, no fim, a barra escaparia a chave que
+    fecha a marca."""
+    linhas = texto.split("\n")
+    partes = []
+    for k, linha in enumerate(linhas):
+        m = COMENTARIO.search(linha)
+        if m:
+            linha = linha[:m.start(2)]
+        if 0 < k:
+            linha = linha.lstrip(" \t")
+        if 0 < k < len(linhas) - 1 and not m and not linha.strip(" \t"):
+            if not partes or partes[-1] != " \\par ":
+                partes.append(" \\par ")
+            continue
+        if m:
+            if FIM_EM_COMANDO.search(linha):
+                linha += " "
+        elif k < len(linhas) - 1:
+            linha = linha.rstrip(" \t") + " "
+        partes.append(linha)
+    texto = ESPACOS.sub(lambda e: e.group() if e.group()[0] == "\\" else " ",
+                        "".join(partes)).lstrip(" ")
+    fim = texto.rstrip(" ")
+    if (len(fim) - len(fim.rstrip("\\"))) % 2:
+        fim += " "
+    return fim
+
+
+def palavras(texto):
+    """As palavras de um texto já lido: o que fica entre espaços fora das
+    chaves, e um comando leva junto os argumentos entre colchetes, que podem
+    ter espaço dentro (\\cites[p.~1, 4]{a}), também no meio da palavra
+    ((\\cite[p. 1]{a}), interfaces~\\cite[p. 1]{a}), e a fórmula ($x + y$,
+    \\(x + y\\)) não se divide."""
+    out = []
+    i, n = 0, len(texto)
+    while i < n:
+        if texto[i] == " ":
+            i += 1
+            continue
+        ini = i
+        while i < n and texto[i] != " ":
+            c = texto[i]
+            if c == "$" or texto.startswith(("\\(", "\\["), i):
+                # A fórmula é uma palavra só: o realce que fechasse o grupo
+                # no meio dela deixaria a matemática aberta.
+                i = fim_da_formula(texto, i)
+            elif c == "\\":
+                i = fim_do_comando(texto, i)
+            elif c == "{":
+                i = fecha(texto, i + 1) + 1
+            else:
+                i += 1
+        out.append(texto[ini:i])
+    return out
+
+
+# Os comandos que a marca por palavra sabe dividir: os que levam o
+# argumento entre chaves e não mudam nada além dele, os sem argumento que
+# só imprimem e os de um símbolo de UM_SIMBOLO. Fora deles, a descrição sai
+# marcada inteira (marcavel()).
+COM_ARGUMENTO = {
+    "cite", "cites", "textcite", "textcites", "parencite", "parencites",
+    "autocite", "autocites", "citeauthor", "citeyear",
+    "gls", "glspl", "Gls", "Glspl",
+    "emph", "textbf", "textit", "texttt", "textsc", "textsf", "textrm",
+    "textup", "enquote", "mbox", "url", "href", "ref", "autoref",
+}
+SEM_ARGUMENTO = {"par", "ldots", "dots", "LaTeX", "TeX"}
+# Os comandos de um símbolo que imprimem o símbolo ou o espaço fino (\,),
+# ou que abrem e fecham a fórmula, que palavras() não divide. Os outros de
+# um símbolo ficam fora, e alguns levam o que vem depois, mesmo depois de
+# espaço: o acento leva a letra (\' a), e a quebra de linha, a distância
+# entre colchetes (\\ [2pt]).
+UM_SIMBOLO = set("%&#_${},()[]")
+# Os de COM_ARGUMENTO com mais de um argumento obrigatório entre chaves.
+CHAVES = {"href": 2}
+COMANDO = re.compile(r"\\(?:([A-Za-z]+)\*?|(.))", re.S)
+
+
+def marcavel(texto):
+    """Se a marca por palavra divide o texto já lido sem mudar o que ele
+    imprime: cada comando é dos de COM_ARGUMENTO, terminado no argumento
+    entre chaves e com os obrigatórios (CHAVES) entre chaves, ou dos de
+    SEM_ARGUMENTO ou UM_SIMBOLO. Um ambiente (\\begin) ou uma declaração
+    (\\itshape, \\color{red}) partidos entre duas marcas deixariam a
+    matemática aberta ou perderiam o efeito depois da primeira, e o
+    comando com o argumento sem chaves (\\emph a, \\cite[p. 1] a,
+    \\href{u} a, o acento \\' a, o \\\\ [2pt]) teria o argumento separado
+    dele."""
+    for m in COMANDO.finditer(texto):
+        if m.group(2) is not None:
+            if m.group(2) in UM_SIMBOLO:
+                continue
+            return False
+        nome = m.group(1)
+        if nome in SEM_ARGUMENTO:
+            continue
+        fim, chaves = argumentos(texto, m.start())
+        if (nome not in COM_ARGUMENTO or texto[fim - 1] != "}"
+                or chaves < CHAVES.get(nome, 1)):
+            return False
+    return True
+
+
+def fim_do_comando(texto, i):
+    """O índice logo depois do comando que começa em texto[i], com os
+    argumentos entre chaves e colchetes que vêm colados a ele ou depois de
+    espaços, que o TeX aceita (\\emph {x}, \\cites[p.~1]{a}[p. 2]{b}). O
+    comando de um símbolo só (\\%, \\') termina no símbolo; o que leva
+    argumento sem chaves (o acento, o \\\\ [2pt]) o marcavel() recusa."""
+    return argumentos(texto, i)[0]
+
+
+def argumentos(texto, i):
+    """O fim_do_comando() e quantos argumentos entre chaves ele leu."""
+    n = len(texto)
+    fim = i + 1
+    chaves = 0
+    while fim < n and texto[fim].isalpha():
+        fim += 1
+    if fim == i + 1:
+        return i + 2, 0
+    if fim < n and texto[fim] == "*":
+        fim += 1  # a forma estrelada: \cite*[p. 1]{a}
+    while True:
+        j = fim
+        while j < n and texto[j] == " ":
+            j += 1
+        if j < n and texto[j] == "{":
+            fim = fecha(texto, j + 1) + 1
+            chaves += 1
+        elif j < n and texto[j] == "[":
+            # O \] não fecha o colchete, que o TeX procura como caractere.
+            j += 1
+            while j < n and texto[j] != "]":
+                if texto[j] == "{":
+                    j = fecha(texto, j + 1) + 1
+                else:
+                    j += 2 if texto[j] == "\\" else 1
+            fim = min(j + 1, n)
+        else:
+            return fim, chaves
+
+
+def fim_da_formula(texto, i):
+    """O índice logo depois da fórmula que abre em texto[i] ($, $$, \\( ou
+    \\[), ou o fim do texto, se ela não fechar."""
+    if texto.startswith("$$", i):
+        fim = "$$"
+    elif texto[i] == "$":
+        fim = "$"
+    else:
+        fim = "\\)" if texto[i + 1] == "(" else "\\]"
+    j = i + len(fim)  # a abertura tem a largura do fecho
+    while j < len(texto):
+        if texto.startswith(fim, j):
+            return j + len(fim)
+        j += 2 if texto[j] == "\\" else 1
+    return len(texto)
+
+
+def por_palavra(texto, mudou, igual, forte):
+    """O texto, como lista de palavras com a marca de mudança de cada uma,
+    em corridas de \\<igual>{...} e \\<forte>{...}. O espaço entre duas
+    corridas fica dentro da de tom claro, para o fundo não ter fresta e o
+    tom forte ficar só nas palavras."""
+    corridas = []
+    for w, m in zip(texto, mudou):
+        if corridas and corridas[-1][0] == m:
+            corridas[-1][1].append(w)
+        else:
+            corridas.append((m, [w]))
+    saida = []
+    for k, (m, ws) in enumerate(corridas):
+        corpo = " ".join(ws)
+        if not m:
+            corpo = ((" " if k else "") + corpo
+                     + (" " if k + 1 < len(corridas) else ""))
+        saida.append("\\%s{%s}" % (forte if m else igual, corpo))
+    return "".join(saida)
+
+
+def comparar(velha, nova):
+    """As duas descrições marcadas por palavra: (velha, nova). Se uma delas
+    não é marcavel(), as duas saem inteiras no tom forte."""
+    velha, nova = lido(velha), lido(nova)
+    if not (marcavel(velha) and marcavel(nova)):
+        return "\\DIFglsdelmudou{%s}" % velha, "\\DIFglsaddmudou{%s}" % nova
+    a, b = palavras(velha), palavras(nova)
+    ma, mb = [True] * len(a), [True] * len(b)
+    sm = difflib.SequenceMatcher(None, a, b, autojunk=False)
+    for i, j, n in sm.get_matching_blocks():
+        ma[i:i + n] = [False] * n
+        mb[j:j + n] = [False] * n
+    return (por_palavra(a, ma, "DIFglsdeligual", "DIFglsdelmudou"),
+            por_palavra(b, mb, "DIFglsaddigual", "DIFglsaddmudou"))
 
 
 def marcar(velho, novo):
@@ -162,9 +390,11 @@ def marcar(velho, novo):
         velha = valor(velho, a) if a else None
         if velha is not None and mesmo(velha, nova):
             continue
-        marcada = "\\DIFglsadd{" + nova + "}"
-        if velha is not None:
-            marcada = "\\DIFglsdel{" + velha + "} " + marcada
+        if velha is None:
+            marcada = "\\DIFglsadd{\\DIFglsaddmudou{" + nova + "}}"
+        else:
+            antes, depois = comparar(velha, nova)
+            marcada = ("\\DIFglsdel{" + antes + "} \\DIFglsadd{" + depois + "}")
         partes.append(novo[pos:v.desc[0]])
         partes.append(marcada)
         pos = v.desc[1]
@@ -175,8 +405,8 @@ def marcar(velho, novo):
         trecho = velho[a.ini:a.fim]
         if a.desc:
             ini, fim = a.desc[0] - a.ini, a.desc[1] - a.ini
-            trecho = (trecho[:ini] + "\\DIFglsdel{" + trecho[ini:fim] + "}"
-                      + trecho[fim:])
+            trecho = (trecho[:ini] + "\\DIFglsdel{\\DIFglsdelmudou{"
+                      + trecho[ini:fim] + "}}" + trecho[fim:])
         partes.append("\n%DIF verbete que saiu\n" + trecho + "\n")
     return "".join(partes)
 

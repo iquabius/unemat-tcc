@@ -134,8 +134,13 @@ tira ou enfraquece um elo se pergunta antes.
   porque só o link dá a prévia no PDF e as páginas da entrada. Sem link em
   título, legenda, nota, realce e citação direta, nem na forma que a
   entrada não imprime (o termo noutro sentido, a forma derivada). No PDF
-  do latexdiff, a descrição que mudou sai inteira duas vezes, a velha em
-  vermelho e a nova em azul (`bin/glossario-no-latexdiff.py`); a mudança
+  do latexdiff, que sai no LuaLaTeX, a descrição que mudou sai inteira
+  duas vezes, a velha no fundo vermelho claro e a nova no verde claro,
+  com as palavras que o `difflib` não casa entre os dois lados no tom
+  forte, salvo a descrição com um comando que a marca não sabe dividir,
+  que sai inteira no tom forte dos dois lados
+  (`bin/glossario-no-latexdiff.py`; no pdflatex, a velha em
+  vermelho e a nova em azul, só na cor); a mudança
   só no `name`, no `text`, no `plural` ou no `sort` sai sem marca.
 - A citação de uma definição de `texto/latex/glossario.tex` entra em
   `texto/fontes/<chave>.org`, como a de um parágrafo, com o link
