@@ -263,7 +263,8 @@ gerar() {
 # e .jpg de img/, em qualquer pasta dela, os brasões da capa e os ícones da
 # grade. Ficam fora os capítulos, que saem dos texto/*.org, o latexmkrc, que
 # configura a compilação, o refs/, que nenhum arquivo carrega, e os .cdr de
-# img/brasao/, que o LaTeX não lê.
+# img/brasao/, que o LaTeX não lê. A linha da partida diz quantos arquivos
+# a lista tem.
 #
 # O que muda nos apêndices sai marcado, porque o --flatten os expande; no
 # glossário, só a descrição de um verbete sai marcada, pelo
@@ -357,7 +358,7 @@ if [ "${VIEW:-pdf}" != none ] && [ -f "$PDF" ]; then
   visor=1
 fi
 trap 'pkill -P $$ 2>/dev/null; exit' INT TERM
-echo "vigiando texto/*.org, texto/*.setup, texto/codigo/, texto/refs.bib e, em texto/latex/, $(latex_sem_org | sed 's|^texto/latex/||' | paste -sd' ') contra $BASE${ACOMPANHA:+, que acompanha ${ACOMPANHA#refs/*/}}; Ctrl-C para parar"
+echo "vigiando texto/*.org, texto/*.setup, texto/codigo/, texto/refs.bib e $(latex_sem_org | wc -l) arquivos de texto/latex/ (latex_sem_org()) contra $BASE${ACOMPANHA:+, que acompanha ${ACOMPANHA#refs/*/}}; Ctrl-C para parar"
 
 while sleep 1; do
   agora=$(estado)
