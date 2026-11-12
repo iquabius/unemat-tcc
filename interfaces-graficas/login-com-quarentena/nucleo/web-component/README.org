@@ -132,8 +132,10 @@ contrato de responsabilidades, o =contrato.md= ao lado dela.
 
    - A troca do =type= do campo não tem fonte de nível 1 a 3 para o Web
      Component (acima).
-   - O texto do botão fica "Exibir" também com a senha visível, como
-     pede a especificação, e o estado vai só no =aria-checked=.
+   - O texto do botão fica "Exibir" também com a senha visível, como na
+     receita (passo 1), e o estado vai só no =aria-checked=; a
+     especificação pede o =aria-label= "Exibir senha" e não diz o texto
+     com a senha visível.
 
 * Mudança: o Sair noutra aba (O4, tcc-4n6j)
 
