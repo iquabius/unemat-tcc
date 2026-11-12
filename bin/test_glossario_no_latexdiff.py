@@ -23,6 +23,8 @@ import tempfile
 import unittest
 from pathlib import Path
 
+import git_isolado  # noqa: F401, tira do ambiente o repositório herdado
+
 SCRIPT = Path(__file__).with_name("glossario-no-latexdiff.py")
 spec = importlib.util.spec_from_file_location("glossario", SCRIPT)
 glossario = importlib.util.module_from_spec(spec)

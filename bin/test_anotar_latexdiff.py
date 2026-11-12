@@ -32,6 +32,8 @@ import unittest
 from unittest import mock
 from pathlib import Path
 
+import git_isolado  # noqa: F401, tira do ambiente o repositório herdado
+
 BIN = Path(__file__).resolve().parent
 LATEXDIFF = BIN / "latexdiff-tcc.sh"
 ANOTAR = Path(os.environ.get("ANOTAR_LATEXDIFF_SCRIPT", BIN / "anotar-latexdiff.py")).resolve()

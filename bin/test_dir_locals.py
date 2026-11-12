@@ -17,6 +17,8 @@ import tempfile
 import unittest
 from pathlib import Path
 
+import git_isolado  # noqa: F401, tira do ambiente o repositório herdado
+
 RAIZ = Path(__file__).resolve().parent.parent
 
 if shutil.which("emacs"):

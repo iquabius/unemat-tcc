@@ -15,6 +15,8 @@ import unittest
 from unittest import mock
 from pathlib import Path
 
+import git_isolado  # noqa: F401, tira do ambiente o repositório herdado
+
 SCRIPT = Path(os.environ.get("REALCE_NO_LATEXDIFF_SCRIPT",
                              Path(__file__).with_name("realce-no-latexdiff.py")))
 spec = importlib.util.spec_from_file_location("realce_no_latexdiff", SCRIPT)

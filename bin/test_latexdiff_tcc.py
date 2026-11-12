@@ -48,6 +48,8 @@ import textwrap
 import unittest
 from pathlib import Path
 
+import git_isolado  # noqa: F401, tira do ambiente o repositório herdado
+
 SCRIPT = Path(os.environ.get("LATEXDIFF_TCC_SCRIPT",
                              Path(__file__).with_name("latexdiff-tcc.sh"))).resolve()
 ANOTAR = Path(os.environ.get("ANOTAR_LATEXDIFF_SCRIPT",

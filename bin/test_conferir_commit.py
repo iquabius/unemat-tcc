@@ -15,6 +15,8 @@ import unittest
 import unittest.mock
 from pathlib import Path
 
+import git_isolado  # noqa: F401, tira do ambiente o repositório herdado
+
 SCRIPT = Path(os.environ.get("CONFERIR_COMMIT_SCRIPT",
                             Path(__file__).with_name("conferir-commit.py")))
 spec = importlib.util.spec_from_file_location("conferir_commit", SCRIPT)

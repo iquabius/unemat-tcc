@@ -14,6 +14,8 @@ import unittest
 from pathlib import Path
 from unittest import mock
 
+import git_isolado  # noqa: F401, tira do ambiente o repositório herdado
+
 SCRIPT = Path(__file__).with_name("lembrete-do-chat.py")
 spec = importlib.util.spec_from_file_location("lembrete_do_chat", SCRIPT)
 ldc = importlib.util.module_from_spec(spec)

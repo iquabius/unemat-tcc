@@ -18,6 +18,8 @@ import sys
 import unittest
 from pathlib import Path
 
+import git_isolado  # noqa: F401, tira do ambiente o repositório herdado
+
 SCRIPT = Path(os.environ.get("MARCAR_QUEBRAS_SCRIPT",
                              Path(__file__).with_name("marcar-quebras.py")))
 spec = importlib.util.spec_from_file_location("marcar_quebras", SCRIPT)

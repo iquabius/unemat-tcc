@@ -11,6 +11,8 @@ import tempfile
 import unittest
 from pathlib import Path
 
+import git_isolado  # noqa: F401, tira do ambiente o repositório herdado
+
 SCRIPT = Path(__file__).with_name("tmp-por-data.py")
 spec = importlib.util.spec_from_file_location("tmp_por_data", SCRIPT)
 tpd = importlib.util.module_from_spec(spec)
