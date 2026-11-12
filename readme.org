@@ -404,18 +404,21 @@
 
    Para levar o Evince a um trecho, o =bin/pagina-no-pdf.py= acha a página com
    o =pdftotext= e a linha no =latexdiff-ao-vivo.tex=, e imprime um comando por
-   ocorrência:
+   ocorrência achada no =.tex=, ou por página, quando não a acha:
 
    #+begin_src fish
    bin/pagina-no-pdf.py "duas partes" "as oito DCs"
    #+end_src
 
-   O comando chama o =bin/evince-na-linha.sh=, que leva o Evince à linha pelo
-   SyncTeX e destaca o trecho. Com a janela aberta, só manda a janela pular,
-   sem o aviso "Evince está pronto" que o =evince -p= dá; fechada, abre o PDF
-   e pula (testado em 2026-10-04). Num PDF sem =.tex= e =.synctex.gz= ao lado,
-   o comando cai para o =evince -p=, pelo número impresso no topo da página
-   (o índice físico =-i= fica um à frente, porque a capa não tem número).
+   O comando por ocorrência chama o =bin/evince-na-linha.sh=, que leva o
+   Evince à linha pelo SyncTeX e destaca o trecho. Com a janela aberta, só
+   manda a janela pular, sem o aviso "Evince está pronto" que o =evince -p=
+   dá; fechada, abre o PDF e pula (testado em 2026-10-04). O comando por
+   página, o do trecho que não se acha no =.tex= ou o de um PDF sem =.tex=
+   e =.synctex.gz= ao lado, chama o =evince= direto, com o =-p= e o número
+   impresso no topo da página, ou, na página sem número, como a capa e a
+   folha de rosto, com o índice físico =-i=, contado desde a primeira
+   página do PDF.
 
    Use poucas palavras seguidas que o =latexdiff= não mudou: no PDF dele,
    o texto apagado fica intercalado com o novo. O comando impresso roda no
