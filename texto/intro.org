@@ -192,8 +192,9 @@ implementação imperativa, mais fácil de depurar [[cite:ramson2024][p. 2]].
   O objeto são implementações pequenas de um [[gls:benchmark]] que o autor
   reuniu.
   Nelas, as [[glspl:rodada]] leem a procura, a compreensão e a modificação do
-  código, atividades que também se fazem na manutenção, mas não o que só aparece
-  em programas de grande porte ou ao longo dela.
+  código, atividades que também se fazem na manutenção.
+  O que só aparece em programas de grande porte ou ao longo da manutenção fica
+  de fora.
   O desempenho do programa em execução também fica fora.
   A comparação é entre categorias, e não artefatos, por passos que isolam pouco.
 
