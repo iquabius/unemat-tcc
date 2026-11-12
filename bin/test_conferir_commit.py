@@ -163,6 +163,9 @@ class Mensagem(Base):
     def test_sem_corpo_recusa_e_juncao_passa(self):
         self.assertIn("sem corpo", self.conferir("git commit -m 'Corrige a soma'"))
         self.assertIsNone(self.conferir(
+            "git commit -m 'Mescla o ramo soma-total: soma que ignora a linha de total do relatório'"))
+        # a forma antiga do assunto, dos merges feitos antes da troca de 2026-11-12
+        self.assertIsNone(self.conferir(
             "git commit -m 'Junta o ramo soma-total: soma que ignora a linha de total do relatório'"))
 
     def test_so_trailers_nao_e_corpo(self):
@@ -241,10 +244,10 @@ class Mensagem(Base):
         sha = self.commita("bin/novo.py")
         self.git("switch", "-q", principal)
         # o HEAD é o ramo principal; o caminho e o sha vieram pelo ramo
-        cmd = "git merge --no-ff -m 'Junta o ramo ramo: o bin/novo.py de {}' ramo"
+        cmd = "git merge --no-ff -m 'Mescla o ramo ramo: o bin/novo.py de {}' ramo"
         self.assertIsNone(self.conferir(cmd.format(sha)))
         self.assertIn("não existe no ramo juntado, no HEAD nem no disco: bin/outro.py",
-                      self.conferir("git merge --no-ff -m 'Junta o ramo ramo: o bin/outro.py' ramo"))
+                      self.conferir("git merge --no-ff -m 'Mescla o ramo ramo: o bin/outro.py' ramo"))
         self.assertIn("história de ramo nem do",
                       self.conferir(cmd.format("abc1234")))
 
@@ -655,7 +658,7 @@ class Mensagem(Base):
         self.assertIsNone(self.conferir("git commit -C HEAD"))
 
     def test_merge_com_mensagem(self):
-        juncao = "Junta o ramo soma-total: soma que ignora a linha de total do relatório e o total"
+        juncao = "Mescla o ramo soma-total: soma que ignora a linha de total do relatório e o total"
         cmd = f"git merge --ff-only soma-total || git merge --no-ff -m '{juncao}' soma-total"
         self.assertIsNone(self.conferir(cmd))
         self.assertIn("prefixo", self.conferir("git merge --no-ff -m 'merge: soma' soma-total"))
@@ -682,7 +685,7 @@ class Mensagem(Base):
         git("switch", "-c", "depois")
         git("commit", "--allow-empty", "-m", "Corrige y")
         git("switch", "--detach", "main")
-        juncao = "Junta o ramo {}: soma que ignora a linha de total do relatório"
+        juncao = "Mescla o ramo {}: soma que ignora a linha de total do relatório"
         self.assertIsNone(self.conferir("git merge --ff-only limpo"))
         self.assertIsNone(self.conferir(f"git merge --no-ff -m '{juncao.format('limpo')}' limpo"))
         for cmd in ["git merge --ff-only sujo",
@@ -712,7 +715,7 @@ class Mensagem(Base):
         self.assertIsNone(self.conferir("git merge --ff-only limpo"))
 
     def test_merge_squash_nao_e_fixup(self):
-        juncao = "Junta o ramo soma-total: soma que ignora a linha de total do relatório"
+        juncao = "Mescla o ramo soma-total: soma que ignora a linha de total do relatório"
         self.assertIsNone(self.conferir(f"git merge -m '{juncao}' --squash soma-total"))
 
     def test_sem_commit_passa(self):

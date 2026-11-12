@@ -383,7 +383,7 @@ não juntado é provisório, e a história dele se condensa antes do merge
    # na worktree
    git switch --detach main
    git merge --ff-only <tarefa> ||
-       git merge --no-ff -m "Junta o ramo <tarefa>: <o que o ramo traz>" <tarefa>
+       git merge --no-ff -m "Mescla o ramo <tarefa>: <o que o ramo traz>" <tarefa>
    # ExitWorktree com keep: a sessão volta ao checkout principal
    git merge --ff-only "$(git -C .claude/worktrees/<tarefa> rev-parse HEAD)"
    git revisao pendente   # tem de dizer "nada pendente"

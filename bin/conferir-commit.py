@@ -23,8 +23,8 @@ recusados quando:
     conta;
   - assunto com prefixo (tipo: ou [área]), começado por verbo em inglês,
     em minúscula, com ponto final (fora de abreviação, como et al.) ou
-    com mais de 72 colunas (a junção de ramo, "Junta o ramo ...", fica
-    livre da largura);
+    com mais de 72 colunas (a junção de ramo, "Mescla o ramo ..." ou o
+    antigo "Junta o ramo ...", fica livre da largura);
   - falta da linha em branco depois do assunto;
   - falta de corpo, salvo na junção de ramo; os trailers (chave com
     hífen, como Co-Authored-By, ou Refs, Fixes, Closes, Link e Cc) não
@@ -651,7 +651,7 @@ def problemas_da_mensagem(texto):
     if not linhas or not linhas[0].strip():
         return ["a mensagem está vazia"]
     assunto = linhas[0]
-    juncao = assunto.startswith("Junta o ramo ")
+    juncao = assunto.startswith(("Mescla o ramo ", "Junta o ramo "))
     # o bloco de trailers é o último parágrafo, se todas as linhas dele o são
     paragrafos, atual = [], []
     for l in linhas[2:]:
@@ -682,7 +682,7 @@ def problemas_da_mensagem(texto):
     primeira = assunto.split()[0].lower() if assunto.split() else ""
     if primeira in INGLES:
         problemas.append(f"assunto em inglês ({assunto.split()[0]}); a mensagem é em "
-                         "português, no imperativo do repositório (Corrige, Junta...)")
+                         "português, no imperativo do repositório (Corrige, Mescla...)")
     if assunto[:1].islower():
         problemas.append("assunto começa em minúscula")
     if assunto.endswith(".") and not ABREVIACAO.search(assunto):
