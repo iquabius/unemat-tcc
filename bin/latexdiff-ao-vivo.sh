@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # latexdiff-ao-vivo.sh — PDF com o latexdiff de BASE contra a árvore de trabalho,
 # refeito a cada mudança em texto/*.org, texto/*.setup, texto/codigo/,
-# texto/refs.bib ou no que a compilação lê de texto/latex/ e não sai de
-# um .org (latex_sem_org(), abaixo).
+# texto/refs.bib ou no que a compilação lê de texto/latex/, não sai de um
+# .org e tem uma das formas de nome da latex_sem_org(), abaixo.
 # Roda no host (Emacs + TeX Live).
 #
 #   uso:   bin/latexdiff-ao-vivo.sh [REPO] [BASE]  (padrão: diretório atual, HEAD)
@@ -254,17 +254,19 @@ gerar() {
   compilar && seguir
 }
 
-# O que a compilação lê de texto/latex/ e não sai de um .org, com o caminho
-# desde a raiz do repositório, pelos globs e pelo find abaixo, e não pela
-# leitura do tcc.tex: hoje, o tcc.tex; o que ele carrega pelo
-# \loadglsentries (siglas.tex e glossario.tex) e pelo \input dos apêndices
-# (apendices/*.tex); a classe e os estilos, do \documentclass, dos
-# \usepackage e dos \RequirePackage do tcc.tex e da classe; e os .pdf, .png
-# e .jpg de img/, em qualquer pasta dela, os brasões da capa e os ícones da
-# grade. Ficam fora os capítulos, que saem dos texto/*.org, o latexmkrc, que
-# configura a compilação, o refs/, que nenhum arquivo carrega, e os .cdr de
-# img/brasao/, que o LaTeX não lê. A linha da partida diz quantos arquivos
-# a lista tem.
+# O que a compilação lê de texto/latex/ e não sai de um .org, com o
+# caminho desde a raiz do repositório, pela forma do nome, e não pela
+# leitura do tcc.tex: os .tex da pasta sem um capítulo de mesmo nome em
+# texto/ (tex_de()), os de apendices/, a classe e os estilos (.cls e
+# .sty) e as imagens de img/ (.pdf, .png e .jpg), em qualquer pasta
+# dela. Os \input e os \loadglsentries do tcc.tex deixariam de fora a
+# classe, os estilos e as imagens, que entram pelo \documentclass, pelo
+# \usepackage, pelo \RequirePackage e pelo \includegraphics. Fica fora o
+# que não tem uma dessas formas, como o latexmkrc, que configura a
+# compilação, o refs/, que nenhum arquivo carrega, e os .cdr de
+# img/brasao/, que o LaTeX não lê; o arquivo novo que a compilação leia
+# e não tenha uma delas pede uma forma nova aqui. A linha da partida diz
+# quantos arquivos a lista tem.
 #
 # O que muda nos apêndices sai marcado, porque o --flatten os expande; no
 # glossário, só a descrição de um verbete sai marcada, pelo

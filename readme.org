@@ -308,9 +308,9 @@
    O =bin/latexdiff-ao-vivo.sh= mantém um PDF com o =latexdiff= de um
    commit contra a árvore de trabalho e o refaz a cada mudança em
    =texto/*.org=, =texto/*.setup=, =texto/codigo/=, =texto/refs.bib= ou no
-   que a compilação lê de =texto/latex/= e não sai de um =.org= (o
-   =tcc.tex=, as siglas, o glossário, os apêndices, a classe, os estilos e
-   as imagens de =img/=): espera 2 s sem mudança, exporta os =.org= que
+   que a compilação lê de =texto/latex/= e não sai de um =.org=, pela forma
+   do nome (a =latex_sem_org()= do script diz quais): espera 2 s sem
+   mudança, exporta os =.org= que
    mudaram (e os que puxam, por =#+INCLUDE= ou =#+SETUPFILE=, o código ou
    o =.setup= que mudou) com o =bin/exportar-org.sh=,
    gera o =.tex= marcado com =latexdiff --flatten=, compila com o
