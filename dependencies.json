@@ -80,8 +80,9 @@
         "nota": "precisa ser explícito: nenhum pacote declara tex(english.ldf); aqui veio por uma collection"
       },
       "texlive-hyphen-portuguese": { "versao": "2026.226.svn78069-60.2", "porque": "hifenização em português (entra no formato, não aparece no .fls)" },
-      "aspell": { "versao": "0.60.8.2-1.3", "porque": "correção ortográfica no Emacs", "opcional": true },
-      "aspell-pt_BR": { "versao": "20131030.12.0-4.6", "porque": "dicionário pt_BR do .dir-locals.el", "opcional": true }
+      "hunspell": { "versao": "1.7.2-1.13", "porque": "correção ortográfica no Emacs, com os dois dicionários do pt_BR,en_US do .dir-locals.el (setup.org)", "opcional": true },
+      "myspell-pt_BR": { "versao": "20240321-1.5", "porque": "dicionário pt_BR do hunspell", "opcional": true },
+      "myspell-en_US": { "versao": "20240321-1.5", "porque": "dicionário en_US do hunspell", "opcional": true }
     },
     "opcional": {
       "texlive-git-latexdiff": { "versao": "2026.226.1.7.1svn75878-60.2", "porque": "o PDF do latexdiff entre revisões descrito no readme.org", "opcional": true },
