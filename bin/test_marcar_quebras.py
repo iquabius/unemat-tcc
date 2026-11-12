@@ -239,6 +239,29 @@ let b = 2;
 \\DIFdelend Três quatro.
 """)
 
+    def test_begin_num_comentario_do_texto_nao_abre_ambiente(self):
+        # O \\begin{minted} de um comentário do autor não é listagem: a
+        # quebra removida depois dele ganha o ¶, como as outras. Só o
+        # "%DIFDELCMD < " marca a listagem apagada; o \\\\ antes do % é a
+        # quebra de linha, e o % abre o comentário.
+        tex = PREAMBULO + """% exemplo: \\begin{minted}
+Alfa.\\\\% \\begin{minted}
+Beta gama.
+\\DIFdelbegin %DIFDELCMD < 
+
+%DIFDELCMD < %%%
+\\DIFdelend Delta.
+"""
+        self.assertEqual(marcar(tex), PREAMBULO + """% exemplo: \\begin{minted}
+Alfa.\\\\% \\begin{minted}
+Beta gama.
+\\DIFdelbegin %DIFDELCMD < 
+\\ifhmode\\DIFdel{\\P}\\fi
+
+%DIFDELCMD < %%%
+\\DIFdelend Delta.
+""")
+
     def test_linha_em_branco_dentro_de_picture_fica_sem_marca(self):
         # O picture está no PICTUREENV desde que ele entrou no
         # bin/latexdiff-tcc.sh, mas a lista que o filtro repetia à mão não o
