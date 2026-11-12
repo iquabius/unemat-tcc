@@ -1,4 +1,4 @@
-#+TITLE: Placar ao Vivo, React: a seleção do jogo
+#+TITLE: Placar ao Vivo, React: registro das mudanças
 
 Registro das mudanças desta pasta na primeira rodada, uma seção por
 mudança, na ordem dos commits, pela regra de
