@@ -1,6 +1,6 @@
 ---
 name: forma-idiomatica
-description: Busca, para cada tecnologia de interfaces-graficas/, a forma idiomática de uma implementação ou de uma mudança nas fontes numa ordem fixa (documentação oficial da versão fixada; exemplos oficiais, 7GUIs, TodoMVC e Component Party; texto do time da tecnologia; autor reconhecido, com o motivo), registra cada achado com o link, a data, a licença e o que ele valida, e revisa o código pela lente de um especialista na tecnologia, devolvendo ao autor o que se afasta da forma idiomática para ele decidir. Use sempre que for implementar ou mudar uma interface e precisar saber como a tecnologia escreve aquilo, perguntar "isto é o jeito do React (do Solid, do Lit, do Web Component, do Effect, do RxJS, do Cycle.js)?", procurar uma implementação de referência, conferir se o código do agente segue a documentação ou revisar uma implementação ou uma mudança da rodada "como um especialista" — mesmo que o pedido não diga "idiomático", como "o Solid faria assim?", "acha um exemplo oficial disso" ou "passa a lente no Placar do React". Não use para avaliar o código pelas Dimensões Cognitivas (avaliacao-pelas-dcs), para revisar a saída do `git diff` de um ramo (revisao-rigorosa) nem para escrever a frase do texto (revisao-de-texto).
+description: Busca, para cada tecnologia de interfaces-graficas/, a forma idiomática de uma implementação ou de uma mudança nas fontes numa ordem fixa (documentação oficial da versão fixada; exemplos oficiais, 7GUIs, TodoMVC e Component Party; texto do time da tecnologia; autor reconhecido, com o motivo), registra cada achado com o link, a data, a licença e o que ele valida, e revisa o código pela lente de um especialista na tecnologia, devolvendo ao autor o que se afasta da forma idiomática para ele decidir. Use sempre que for implementar ou mudar uma interface e precisar saber como a tecnologia escreve aquilo, perguntar "isto é o jeito do React (do Solid, do Lit, do Web Component, do Effect, do RxJS)?", procurar uma implementação de referência, conferir se o código do agente segue a documentação ou revisar uma implementação ou uma mudança da rodada "como um especialista" — mesmo que o pedido não diga "idiomático", como "o Solid faria assim?", "acha um exemplo oficial disso" ou "passa a lente no Placar do React". Não use para avaliar o código pelas Dimensões Cognitivas (avaliacao-pelas-dcs), para revisar a saída do `git diff` de um ramo (revisao-rigorosa) nem para escrever a frase do texto (revisao-de-texto).
 ---
 
 # Forma idiomática: as fontes em ordem fixa e a lente do especialista
@@ -26,9 +26,9 @@ viés:
    (tarefa tcc-dnl1).
 
 Leia antes o `GLOSSARY.md` (tecnologia, modelo de programação, notação,
-núcleo, entorno do núcleo, rodada) e use os termos dele, e o
+núcleo, rodada) e use os termos dele, e o
 `interfaces-graficas/AGENTS.md`, que diz quais tecnologias estão no
-núcleo, no entorno e fora e a forma de cada implementação e, depois da
+núcleo e a forma de cada implementação e, depois da
 tarefa tcc-q6zr, a receita e o registro por pasta.
 
 Referência desta skill:

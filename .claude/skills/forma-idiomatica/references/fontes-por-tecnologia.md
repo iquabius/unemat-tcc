@@ -8,7 +8,7 @@ vem sempre do
 as que aparecem aqui são as de 2026-11-10 e servem só para avisar
 quando um site documentar outra versão maior.
 
-Quais tecnologias estão no núcleo, no entorno e fora é do
+Quais tecnologias estão no núcleo é do
 `interfaces-graficas/AGENTS.md`, e não desta lista: tecnologia nova ganha
 uma seção aqui no ramo que a traz.
 
@@ -100,14 +100,3 @@ quando houver.
 - Decisões que fixam a forma: a ponte do React com o
   `useSyncExternalStore` e o `BehaviorSubject`, e a do Solid com o
   `from` do `solid-js` (`interfaces-graficas/AGENTS.md`).
-
-## Cycle.js (entorno do núcleo)
-
-- Versão: a do `interfaces-graficas/AGENTS.md` (`@cycle/run` e
-  `@cycle/dom`), conferida no `package.json` da pasta quando ela
-  existir; o pacote ainda não estava no `package-lock.json` em
-  2026-11-10.
-- Nível 1: cycle.js.org, documentação e referência.
-- Nível 2: os exemplos do repositório `cyclejs/cyclejs`; 7GUIs e
-  TodoMVC, a conferir.
-- Nível 3: os textos de André Staltz, criador do Cycle.js, a conferir.
