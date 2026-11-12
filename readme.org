@@ -396,10 +396,11 @@
    =emacs.log=, =latexdiff.log=, =latexmk.log= e =troca.log=, o da troca
    da BASE. Os =texto/latex/*.tex= da árvore não são tocados: capítulo
    cujo =.org= não mudou entra pelo =.tex= da árvore. A compilação roda em
-   =build/= e o PDF só é copiado para =latexdiff-ao-vivo.pdf= quando ela
-   termina sem erro; um =.org= no meio de uma edição ou um =refs.bib=
-   quebrado deixam no Evince o último PDF bom, e a correção recompila
-   sozinha (testado em 2026-09-29). O =--shell-escape= do =minted= vem do
+   =texto/latex/=, com a saída em =build/=, e o PDF só é copiado para
+   =latexdiff-ao-vivo.pdf= quando ela termina sem erro; um =.org= no meio
+   de uma edição ou um =refs.bib= quebrado deixam no Evince o último PDF
+   bom, e a correção recompila sozinha (testado em 2026-09-29). O
+   =--shell-escape= do =minted= vem do
    =latexmkrc= do usuário; sem ele, acrescente
    =-pdflatex='pdflatex --shell-escape %O %S'= à linha do =latexmk= no
    script.
