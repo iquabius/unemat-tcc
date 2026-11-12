@@ -262,6 +262,41 @@ Beta gama.
 \\DIFdelend Delta.
 """)
 
+    def test_end_num_comentario_da_figura_apagada_nao_fecha_ambiente(self):
+        # Saída do latexdiff 1.4.0 para uma figura apagada com um comentário
+        # dentro: o latexdiff o comenta com "%DIFDELCMD < " como as outras
+        # linhas, e o \\end{minted} dele não fecha a figura. A linha em branco
+        # de depois fica sem ¶; só a quebra de depois da figura o leva.
+        tex = PREAMBULO + """Um dois.
+
+\\DIFdelbegin %DIFDELCMD < \\begin{tikzpicture}
+%DIFDELCMD < \\node (a) {Alfa};
+%DIFDELCMD < % antes era um \\end{minted}
+%DIFDELCMD < 
+
+%DIFDELCMD < \\node[right=of a] (b) {Beta};
+%DIFDELCMD < \\end{tikzpicture}
+%DIFDELCMD < 
+
+%DIFDELCMD < %%%
+\\DIFdelend Três quatro.
+"""
+        self.assertEqual(marcar(tex), PREAMBULO + """Um dois.
+
+\\DIFdelbegin %DIFDELCMD < \\begin{tikzpicture}
+%DIFDELCMD < \\node (a) {Alfa};
+%DIFDELCMD < % antes era um \\end{minted}
+%DIFDELCMD < 
+
+%DIFDELCMD < \\node[right=of a] (b) {Beta};
+%DIFDELCMD < \\end{tikzpicture}
+%DIFDELCMD < 
+\\ifhmode\\DIFdel{\\P}\\fi
+
+%DIFDELCMD < %%%
+\\DIFdelend Três quatro.
+""")
+
     def test_linha_em_branco_dentro_de_picture_fica_sem_marca(self):
         # O picture está no PICTUREENV desde que ele entrou no
         # bin/latexdiff-tcc.sh, mas a lista que o filtro repetia à mão não o

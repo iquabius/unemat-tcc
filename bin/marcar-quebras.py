@@ -33,8 +33,10 @@ inteira, cujas linhas o latexdiff comenta uma a uma com "%DIFDELCMD < ",
 menos a em branco, que sai crua entre elas. Esses ambientes não se
 aninham aqui (um minted dentro de um DIFnomarkup perderia a proteção no
 \\end{minted}); o TCC usa o minted e o tikzpicture. O \\begin e
-o \\end de um deles num comentário do texto não contam; contam os que o
-latexdiff comenta com "%DIFDELCMD < ", os da listagem ou da figura apagada.
+o \\end de um deles depois de um "%" que abre comentário não contam, no
+texto e nas linhas da listagem ou da figura apagada (o filtro lê assim
+também o % do código do minted); contam os que o latexdiff comenta
+com "%DIFDELCMD < ", os da listagem ou da figura apagada.
 
 Por que um filtro (decisão de 2026-10-08, tarefa tcc-vgl): nenhuma opção
 do latexdiff marca a quebra, porque o \\PAR nunca entra em \\DIFadd nem em
@@ -87,8 +89,10 @@ def marcar(linhas, ambientes):
                 aberto = m.group(1) if m.group(2) == "begin" else None
             for m in ambientes.finditer(linha):
                 antes = linha[:m.start()]
-                if "%DIFDELCMD < " not in antes and COMENTARIO.search(antes):
-                    continue  # num comentário do texto: não abre nem fecha nada
+                # o % depois do último prefixo: no texto, ou numa linha da
+                # listagem ou da figura apagada
+                if COMENTARIO.search(antes.rsplit("%DIFDELCMD < ", 1)[-1]):
+                    continue  # num comentário: não abre nem fecha nada
                 literal = m.group(1) == "begin"
         yield linha
 
