@@ -29,8 +29,8 @@ código, que aqui só ganham os exemplos.
     `bin/conferir-fontes.py --desde HEAD` confere contra as citações;
   - `metricas_texto.py` e a leitura com as referências da
     `escrita-academica`;
-  - o latexdiff ao vivo leva o Evince ao trecho de cada alteração
-    (`bin/pagina-no-pdf.py`);
+  - o `bin/pagina-no-pdf.py`, rodado para cada alteração, imprime o
+    comando que leva o Evince ao trecho dela no PDF do latexdiff ao vivo;
   - cada commit leva uma decisão do autor ou um grupo do mesmo elo e
     sai logo depois do aprovo dele (skill `revisao-de-texto`, "Fechar e
     commitar").

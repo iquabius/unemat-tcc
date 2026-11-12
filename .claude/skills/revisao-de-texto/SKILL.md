@@ -31,8 +31,9 @@ Evince estão só no host: tudo que os usa vai por `distrobox-host-exec`.
    variantes e checagens ficam em `tmp/revisao/`, que o git ignora. O
    texto não passa mais por `tmp/rascunho-*.org`.
 4. O latexdiff ao vivo rodando no host contra HEAD. Conferir e, se não estiver,
-   iniciar (ele mesmo abre o Evince e, a cada PDF novo, o leva à última
-   edição salva):
+   iniciar (ele mesmo abre o Evince e, a cada PDF novo, salvo o primeiro
+   e o da troca da BASE, o leva à primeira linha acrescentada desde o
+   PDF anterior, quando há uma):
 
    ```bash
    distrobox-host-exec pgrep -af '[b]in/latexdiff-ao-vivo.sh'
@@ -52,7 +53,8 @@ Evince estão só no host: tudo que os usa vai por `distrobox-host-exec`.
    `pkill`, mas o container vê os processos do host e vice-versa: se a
    mesma linha de comando citar o script de outro jeito (um `cp
    bin/latexdiff-ao-vivo.sh ...`), o `pkill` mata o shell da própria sessão.
-   Sem edição, o PDF não tem marcas: não há diferença a mostrar.
+   Com o texto da árvore igual ao do HEAD, o PDF não tem marcas: não há
+   diferença a mostrar.
 
 ## Alternativas no chat
 

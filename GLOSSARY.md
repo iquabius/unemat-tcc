@@ -283,7 +283,7 @@ texto do autor (o agente também edita o `.org`, a pedido do autor)
 **Latexdiff ao vivo**:
 O PDF do `latexdiff` do HEAD, ou de outro commit, contra a árvore de
 trabalho, que o `bin/latexdiff-ao-vivo.sh` refaz a cada mudança salva
-no texto e abre no Evince, na última edição: contra o HEAD, mostra,
+no texto e mostra no Evince: contra o HEAD, mostra,
 marcado, o texto não aprovado.
 _Avoid_: diff ao vivo (o nome até 2026-11-07: "diff" fica para o `git
 diff`, o formato `.diff` e o nome do `latexdiff`)
