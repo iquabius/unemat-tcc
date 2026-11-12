@@ -205,3 +205,19 @@
 - Lido em: =acervo/blackwell2003-notational-systems.livro.pdf=, p. 10 do
   PDF (p. 112).
 - Conferido: 2026-11-09.
+* [[file:../intro.org::A avaliação se faz em três \[\[glspl:rodada\]\]][intro: A avaliação se faz em três rodadas]], p. 113
+- Frase: “A atividade é a procura e a compreensão do código pronto, na
+  primeira rodada, e a modificação, na segunda e na terceira (Blackwell;
+  Green, 2003, p. 113).”
+- Trecho: tabela 5.1, “Six generic types of notation-use activity”:
+  “searching: hunting for a known target, such as where a function is
+  called”; “exploratory understanding: discovering structure or
+  algorithm”; “modification: [...] modifying a spreadsheet or program for
+  a different problem”; abaixo da tabela, na seção 5.4.1, “the analyst
+  should decide which ones are required” (p. 113).
+- Lido em: =acervo/blackwell2003-notational-systems.livro.pdf=, p. 11 do
+  PDF (p. 113).
+- Observação: a fonte dá as seis atividades; a escolha de três e a divisão
+  por rodada são do trabalho, como em comparacao.org, "Nenhuma dimensão é
+  boa ou má em si".
+- Conferido: 2026-11-11.
