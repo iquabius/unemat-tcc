@@ -330,7 +330,10 @@ fazem a mudança: escrita antes da primeira e copiada igual no
 construiu a modificação antes, e o usuário experiente cronometrado
 recebeu o programa original e o resultado pronto. O desvio da receita
 vai ao `README.org`, com o motivo, e a receita escrita antes não se
-reescreve.
+reescreve, salvo o erro de fato, a frase que diz da mudança o que
+nenhuma pasta dela faz: esse se conserta no lugar, em todas as cópias,
+e na especificação, se ela tiver o mesmo erro (decisão do autor de
+2026-11-11, tcc-j2qd).
 
 ### A ordem das fontes da forma idiomática
 
