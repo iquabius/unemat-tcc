@@ -316,7 +316,7 @@
 
    #+begin_src fish
    bin/latexdiff-ao-vivo.sh            # compara com HEAD, que acompanha os commits
-   bin/latexdiff-ao-vivo.sh . 7975f81  # compara com um sha fixo: o trabalho inteiro
+   bin/latexdiff-ao-vivo.sh . 19ab817d # compara com um sha fixo, o primeiro com o latex/tcc.tex
    VIEW=none bin/latexdiff-ao-vivo.sh  # sem abrir o Evince
    SEGUIR=none bin/latexdiff-ao-vivo.sh  # sem levar o Evince à última edição
    #+end_src
