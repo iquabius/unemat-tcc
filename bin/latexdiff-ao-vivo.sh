@@ -89,12 +89,17 @@ extrair_base "$BASE"
 
 hora() { date +%T; }
 
+# O .tex que a exportação faz do capítulo $1 (texto/<nome>.org):
+# texto/latex/<nome>.tex. É a regra que liga o .org ao .tex, aqui e em
+# latex_sem_org(), novo_da_arvore() e avisar_sem_tex().
+tex_de() { echo "texto/latex/$(basename "${1%.org}").tex"; }
+
 avisar_sem_tex() {
   # Avisa de cada .org de capítulo que mudou de $1 para $2 sem o .tex dele:
   # o que entrou nele continua marcado.
   local org
   for org in $(git diff --name-only "$1" "$2" -- ':(glob)texto/*.org'); do
-    if git diff --quiet "$1" "$2" -- "texto/latex/$(basename "${org%.org}").tex"; then
+    if git diff --quiet "$1" "$2" -- "$(tex_de "$org")"; then
       echo "[$(hora)] $org mudou até $(git rev-parse --short "$2") sem o .tex; o que entrou nele continua marcado"
     fi
   done
@@ -150,7 +155,8 @@ montar() {
   # NOVO, o bin/glossario-no-latexdiff.py lê o glossario.tex ao lado do
   # tcc.tex de cada lado, e o bin/figura-no-latexdiff.py compila em
   # novo/latex/, com as siglas, a classe e os estilos dali.
-  (cd texto/latex && latex_sem_org | xargs -r cp --parents -t "$OUT/novo/latex")
+  latex_sem_org | sed 's|^texto/latex/||' |
+    (cd texto/latex && xargs -r cp --parents -t "$OUT/novo/latex")
   "$REPO/bin/latexdiff-tcc.sh" "$OUT/base/latex/tcc.tex" "$OUT/novo/latex/tcc.tex" \
     >"$OUT/$JOB.tex.tmp" 2>"$OUT/latexdiff.log" &&
   mv "$OUT/$JOB.tex.tmp" "$OUT/$JOB.tex"
@@ -218,16 +224,16 @@ gerar() {
   compilar && seguir
 }
 
-# O que a compilação lê de texto/latex/ e não sai de um .org, relativo a
-# ele, pelos globs abaixo, e não pela leitura do tcc.tex: hoje, o tcc.tex;
-# o que ele carrega pelo \loadglsentries (siglas.tex e glossario.tex) e
-# pelo \input dos apêndices (apendices/*.tex); a classe e os estilos, do
-# \documentclass, dos \usepackage e dos \RequirePackage do tcc.tex e da
-# classe; e os .pdf e .png das pastas de img/, os brasões da capa e os
-# ícones da grade. Ficam fora os capítulos, que saem dos texto/*.org, o
-# latexmkrc, que configura a compilação, o refs/, que nenhum arquivo
-# carrega, e os .cdr de img/brasao/, que o LaTeX não lê. Roda em
-# texto/latex/.
+# O que a compilação lê de texto/latex/ e não sai de um .org, com o caminho
+# desde a raiz do repositório, pelos globs abaixo, e não pela leitura do
+# tcc.tex: hoje, o tcc.tex; o que ele carrega pelo \loadglsentries
+# (siglas.tex e glossario.tex) e pelo \input dos apêndices
+# (apendices/*.tex); a classe e os estilos, do \documentclass, dos
+# \usepackage e dos \RequirePackage do tcc.tex e da classe; e os .pdf e .png
+# das pastas de img/, os brasões da capa e os ícones da grade. Ficam fora os
+# capítulos, que saem dos texto/*.org, o latexmkrc, que configura a
+# compilação, o refs/, que nenhum arquivo carrega, e os .cdr de img/brasao/,
+# que o LaTeX não lê.
 #
 # O que muda nos apêndices sai marcado, porque o --flatten os expande; no
 # glossário, só a descrição de um verbete sai marcada, pelo
@@ -237,11 +243,13 @@ gerar() {
 # nem o \RequirePackage, o latexdiff não lê as imagens, e o PDF inteiro,
 # o texto apagado inclusive, sai com o que está na árvore.
 latex_sem_org() {
-  local f
-  for f in *.tex; do
-    if [ -f "$f" ] && [ ! -e "../${f%.tex}.org" ]; then echo "$f"; fi
+  local f capitulos
+  capitulos=$(for f in texto/*.org; do tex_de "$f"; done)
+  for f in texto/latex/*.tex; do
+    if [ -f "$f" ] && ! grep -qxF "$f" <<<"$capitulos"; then echo "$f"; fi
   done
-  for f in apendices/*.tex *.cls *.sty img/*/*.pdf img/*/*.png; do
+  for f in texto/latex/apendices/*.tex texto/latex/*.cls texto/latex/*.sty \
+           texto/latex/img/*/*.pdf texto/latex/img/*/*.png; do
     if [ -f "$f" ]; then echo "$f"; fi
   done
 }
@@ -249,11 +257,12 @@ latex_sem_org() {
 # Os arquivos vigiados, com os globs expandidos a cada volta, para um
 # arquivo novo entrar sem reiniciar. O código das listagens (texto/codigo/)
 # entra pelo capítulo que o puxa com #+INCLUDE: mudar só o código reexporta
-# esse capítulo.
+# esse capítulo. Sem o texto/latex/, as linhas dele somem do estado, e a
+# volta seguinte tenta gerar e avisa da falha.
 estado() {
   {
     stat -c '%n %.9Y' texto/*.org texto/codigo/* texto/refs.bib
-    (cd texto/latex && latex_sem_org | xargs -r stat -c 'texto/latex/%n %.9Y')
+    latex_sem_org | xargs -r stat -c '%n %.9Y'
   } 2>/dev/null || true
 }
 
@@ -282,12 +291,12 @@ novo_da_arvore() {
     ln -sfn "$REPO/texto/fig" "$OUT/novo/fig" || return 1
   orgs=()
   for f in texto/*.org; do
-    if [ "$f" -nt "texto/latex/$(basename "${f%.org}").tex" ]; then orgs+=("$f"); fi
+    if [ "$f" -nt "$(tex_de "$f")" ]; then orgs+=("$f"); fi
   done
   for c in texto/codigo/*; do
     [ -f "$c" ] || continue
     for f in $(capitulos_de "$c"); do
-      if [ "$c" -nt "texto/latex/$(basename "${f%.org}").tex" ]; then orgs+=("$f"); fi
+      if [ "$c" -nt "$(tex_de "$f")" ]; then orgs+=("$f"); fi
     done
   done
   sem_repetir
@@ -302,7 +311,7 @@ if [ "${VIEW:-pdf}" != none ] && [ -f "$PDF" ]; then
   visor=1
 fi
 trap 'pkill -P $$ 2>/dev/null; exit' INT TERM
-echo "vigiando texto/*.org, texto/codigo/, texto/refs.bib e, em texto/latex/, $(cd texto/latex && latex_sem_org | paste -sd' ') contra $BASE${ACOMPANHA:+, que acompanha ${ACOMPANHA#refs/*/}}; Ctrl-C para parar"
+echo "vigiando texto/*.org, texto/codigo/, texto/refs.bib e, em texto/latex/, $(latex_sem_org | sed 's|^texto/latex/||' | paste -sd' ') contra $BASE${ACOMPANHA:+, que acompanha ${ACOMPANHA#refs/*/}}; Ctrl-C para parar"
 
 while sleep 1; do
   agora=$(estado)
