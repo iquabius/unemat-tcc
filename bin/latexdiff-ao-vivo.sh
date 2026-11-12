@@ -143,11 +143,14 @@ exportar() {
 }
 
 montar() {
-  # Versão nova: os fontes da árvore, com os .tex exportados por exportar().
-  # O glossario.tex vem junto, porque o bin/latexdiff-tcc.sh o lê ao lado do
-  # tcc.tex de cada lado.
-  cp texto/latex/tcc.tex texto/latex/glossario.tex "$OUT/novo/latex/"
-  cp -r texto/latex/apendices "$OUT/novo/latex/"
+  # Versão nova: o que o novo_da_arvore() pôs em novo/latex/ (os .tex da
+  # árvore dos capítulos que não se reexportaram), os .tex exportados por
+  # exportar() e, da árvore, o que não sai de um .org (latex_sem_org()),
+  # copiado de novo a cada PDF. O --flatten lê os apêndices do lado de
+  # NOVO, o bin/glossario-no-latexdiff.py lê o glossario.tex ao lado do
+  # tcc.tex de cada lado, e o bin/figura-no-latexdiff.py compila em
+  # novo/latex/, com as siglas, a classe e os estilos dali.
+  (cd texto/latex && latex_sem_org | xargs -r cp --parents -t "$OUT/novo/latex")
   "$REPO/bin/latexdiff-tcc.sh" "$OUT/base/latex/tcc.tex" "$OUT/novo/latex/tcc.tex" \
     >"$OUT/$JOB.tex.tmp" 2>"$OUT/latexdiff.log" &&
   mv "$OUT/$JOB.tex.tmp" "$OUT/$JOB.tex"
