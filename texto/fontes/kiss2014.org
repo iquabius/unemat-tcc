@@ -95,8 +95,13 @@
   modificar os casos e estudar casos maiores para verificar se a abordagem
   escala.
 - Conferido: 2026-10-13; de novo em 2026-10-28, 2026-10-30 e 2026-11-02.
-* [[file:../intro.org::A pesquisa, exploratória, é][intro: A pesquisa, exploratória, é]], p. 114
-- Frase: “A pesquisa, exploratória, é uma avaliação qualitativa, pelas
+* [[file:../intro.org::A {{{p1}}} é exploratória][intro: A P1 é exploratória]], p. 114
+- Frase: “A pesquisa é uma avaliação qualitativa, pelas DCs, de
+  implementações de um mesmo conjunto de interfaces, um /benchmark/ de
+  notação (Kiss, 2014, p. 114; Sim; Easterbrook; Holt, 2003, p.
+  76-77).” Em 2026-11-12, o “exploratória” passou à P1, numa frase
+  própria com Easterbrook et al. (2008), e Sim et al. entraram ao lado
+  de Kiss (decisão do autor). Antes: “A pesquisa, exploratória, é uma avaliação qualitativa, pelas
   DCs, de implementações de um mesmo conjunto de interfaces, um
   /benchmark/ de notação (Kiss, 2014, p. 114).” Até 2026-11-01, “O
   conjunto é um /benchmark/ de notação (Kiss, 2014, p. 114): testes que

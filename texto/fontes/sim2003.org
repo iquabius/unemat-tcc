@@ -1,6 +1,25 @@
 #+title: sim2003: Sim et al. (2003), Using Benchmarking to Advance Research: A Challenge to Software Engineering
 #+startup: overview
 
+* [[file:../intro.org::A {{{p1}}} é exploratória][intro: A P1 é exploratória]], p. 76-77 (o mesmo conjunto e a medida qualitativa)
+- Frase: “A pesquisa é uma avaliação qualitativa, pelas DCs, de
+  implementações de um mesmo conjunto de interfaces, um /benchmark/ de
+  notação (Kiss, 2014, p. 114; Sim; Easterbrook; Holt, 2003, p.
+  76-77).”
+- Trecho: “A benchmark is a test or set of tests used to compare the
+  performance of alternative tools or techniques.” e as medidas “can be
+  made by a computer or by a human, and can be quantitative or
+  qualitative” (§3.2, p. 76); “all tools and techniques are evaluated
+  using the same tasks and experimental materials” (p. 77)
+- Lido em: =acervo/sim2003-benchmarking.pdf=, p. 3 e 4 do PDF, as p. 76
+  e 77 dos anais, que o PDF não imprime (contadas como na entrada de
+  comparacao).
+- Observação: sustenta o “de um mesmo conjunto” como o texto o diz (p.
+  77) e o “qualitativa” numa versão mais fraca: o /benchmark/ pode ter
+  medida qualitativa feita por uma pessoa (p. 76). Easterbrook é coautor,
+  e por isso easterbrook2008 fica na frase anterior, e não nesta.
+- Conferido: 2026-11-12.
+
 * [[file:../comparacao.org::O conjunto de interfaces é um][comparacao: O conjunto de interfaces é um]], p. 76
 - Frase: “Um /benchmark/ é um conjunto de testes que deve formar uma
   amostra representativa das tarefas da prática e serve para comparar
