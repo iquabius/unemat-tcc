@@ -1,6 +1,6 @@
 ---
 name: forma-idiomatica
-description: Busca, para cada tecnologia de interfaces-graficas/, a forma idiomática de uma implementação ou de uma mudança nas fontes numa ordem fixa (documentação oficial da versão fixada; exemplos oficiais, 7GUIs, TodoMVC e Component Party; texto do time da tecnologia; autor reconhecido, com o motivo), registra cada achado com o link, a data, a licença e o que ele valida, e revisa o código pela lente de um especialista na tecnologia, devolvendo ao autor o que se afasta da forma idiomática para ele decidir. Use sempre que for implementar ou mudar uma interface e precisar saber como a tecnologia escreve aquilo, perguntar "isto é o jeito do React (do Solid, do Lit, do Web Component, do Effect, do RxJS)?", procurar uma implementação de referência, conferir se o código do agente segue a documentação ou revisar uma implementação ou uma mudança da rodada "como um especialista" — mesmo que o pedido não diga "idiomático", como "o Solid faria assim?", "acha um exemplo oficial disso" ou "passa a lente no Placar do React". Não use para avaliar o código pelas Dimensões Cognitivas (avaliacao-pelas-dcs), para revisar a saída do `git diff` de um ramo (revisao-rigorosa) nem para escrever a frase do texto (revisao-de-texto).
+description: Busca, para cada tecnologia de interfaces-graficas/, a forma idiomática de uma implementação ou de uma versão nova nas fontes numa ordem fixa (documentação oficial da versão fixada; exemplos oficiais, 7GUIs, TodoMVC e Component Party; texto do time da tecnologia; autor reconhecido, com o motivo), registra cada achado com o link, a data, a licença e o que ele valida, e revisa o código pela lente de um especialista na tecnologia, devolvendo ao autor o que se afasta da forma idiomática para ele decidir. Use sempre que for implementar ou mudar uma interface e precisar saber como a tecnologia escreve aquilo, perguntar "isto é o jeito do React (do Solid, do Lit, do Web Component, do Effect, do RxJS)?", procurar uma implementação de referência, conferir se o código do agente segue a documentação ou revisar uma implementação ou uma versão nova da rodada "como um especialista" — mesmo que o pedido não diga "idiomático", como "o Solid faria assim?", "acha um exemplo oficial disso" ou "passa a lente no Placar do React". Não use para avaliar o código pelas Dimensões Cognitivas (avaliacao-pelas-dcs), para revisar a saída do `git diff` de um ramo (revisao-rigorosa) nem para escrever a frase do texto (revisao-de-texto).
 ---
 
 # Forma idiomática: as fontes em ordem fixa e a lente do especialista
@@ -145,7 +145,7 @@ seção "A lente do especialista".
 
 ## 4. A lente do especialista
 
-A lente lê a implementação ou a mudança como um especialista na
+A lente lê a implementação ou a versão nova como um especialista na
 tecnologia leria, contra os achados do registro, e aponta onde o código
 se afasta da forma idiomática. Uma tecnologia por vez, porque a forma
 de uma não é a régua da outra.
@@ -184,7 +184,7 @@ Também não mede a viscosidade: a medida é a saída do `git diff`, na
 de repetição, e o registro das edições, na de efeito dominó (ADR
 0050), e o que a lente achar sobre o caminho do agente é achado.
 
-A lente roda sobre o código commitado e diz o sha; mudança ainda na
+A lente roda sobre o código commitado e diz o sha; o código ainda na
 árvore de trabalho não tem sha para citar.
 
 ## Ressalva: a lente é de IA
