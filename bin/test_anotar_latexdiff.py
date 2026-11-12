@@ -454,8 +454,8 @@ class QuemTirou(unittest.TestCase):
                                                                "b.tex", "a.tex"))
         self.assertEqual(tirou, {1: c2})
 
-    def test_junção_não_toma_o_movimento_de_um_lado(self):
-        # Um lado leva o X para o fim; o outro troca o A por AA. A junção
+    def test_mesclagem_não_toma_o_movimento_de_um_lado(self):
+        # Um lado leva o X para o fim; o outro troca o A por AA. A mesclagem
         # leva os dois, e quem moveu o X continua sendo o primeiro lado.
         self.novo_ramo()
         linhas = ["A.\n", "B.\n", "C.\n", "X.\n", "D.\n", "E.\n", "F.\n"]
@@ -466,14 +466,14 @@ class QuemTirou(unittest.TestCase):
         self.commit({"x.tex": ["AA.\n"] + linhas[1:]}, "troca")
         self.git("checkout", "-q", "outro")
         self.git("merge", "-q", "--no-edit", "troca")
-        junta = subprocess.run(["git", "rev-parse", "HEAD"], cwd=self.repo,
-                               capture_output=True, text=True, check=True).stdout.strip()
-        tirou, moveu, _ = anotar.quem_tirou(str(self.repo), base, junta, linhas, ["x.tex"], {})
+        mescla = subprocess.run(["git", "rev-parse", "HEAD"], cwd=self.repo,
+                                capture_output=True, text=True, check=True).stdout.strip()
+        tirou, moveu, _ = anotar.quem_tirou(str(self.repo), base, mescla, linhas, ["x.tex"], {})
         self.assertEqual(moveu, {3: move})
 
-    def test_junção_com_o_nome_do_lado_que_renomeou(self):
+    def test_mesclagem_com_o_nome_do_lado_que_renomeou(self):
         # Um lado renomeia a.tex para b.tex e põe outro arquivo em a.tex; o
-        # outro tira o l2 de a.tex. A junção, que o git log --follow não
+        # outro tira o l2 de a.tex. A mesclagem, que o git log --follow não
         # lista, fica com b.tex: com o nome do primeiro pai, ela tiraria
         # tudo, e com o a.tex novo, também.
         self.novo_ramo()
@@ -485,20 +485,20 @@ class QuemTirou(unittest.TestCase):
         self.git("mv", "a.tex", "b.tex")
         self.commit({"a.tex": ["Outro arquivo.\n"]}, "renomeia")
         self.git("checkout", "-q", "outro")
-        # O git não junta o a.tex mudado de um lado e trocado do outro: o
+        # O git não mescla o a.tex mudado de um lado e trocado do outro: o
         # conflito se resolve com o l2 tirado em b.tex e o a.tex novo.
         with self.assertRaises(subprocess.CalledProcessError):
             self.git("merge", "-q", "--no-edit", "lado")
-        self.commit({"a.tex": ["Outro arquivo.\n"], "b.tex": linhas[:2] + linhas[3:]}, "junta")
+        self.commit({"a.tex": ["Outro arquivo.\n"], "b.tex": linhas[:2] + linhas[3:]}, "mescla")
         fim = self.commit({"b.tex": linhas[:2] + linhas[3:6] + linhas[7:]}, "fim")
         tirou, *_ = anotar.quem_tirou(str(self.repo), base, fim, linhas,
                                       *anotar.nomes_do_arquivo(str(self.repo), base, fim,
                                                                "b.tex", "a.tex"))
         self.assertEqual(tirou, {2: tira, 6: fim})
 
-    def test_junção_com_o_nome_de_volta(self):
+    def test_mesclagem_com_o_nome_de_volta(self):
         # O arquivo vai de a.tex a b.tex; um lado o volta a a.tex e põe
-        # outro arquivo em b.tex, e o outro tira o l2 do b.tex. A junção fica
+        # outro arquivo em b.tex, e o outro tira o l2 do b.tex. A mesclagem fica
         # com o arquivo em a.tex, o nome que casa as linhas dos pais, e não
         # com o b.tex novo, que vem depois em nomes.
         self.novo_ramo()
@@ -516,17 +516,17 @@ class QuemTirou(unittest.TestCase):
             self.git("merge", "-q", "--no-edit", "lado")
         except subprocess.CalledProcessError:
             self.commit({"a.tex": linhas[:2] + linhas[3:], "b.tex": ["Outro arquivo.\n"]},
-                        "junta")
+                        "mescla")
         fim = self.commit({"a.tex": linhas[:2] + linhas[3:6] + linhas[7:]}, "fim")
         tirou, *_ = anotar.quem_tirou(str(self.repo), base, fim, linhas,
                                       *anotar.nomes_do_arquivo(str(self.repo), base, fim,
                                                                "a.tex", "a.tex"))
         self.assertEqual(tirou, {2: tira, 6: fim})
 
-    def test_junção_com_cópia_no_nome_antigo(self):
+    def test_mesclagem_com_cópia_no_nome_antigo(self):
         # Um lado troca o A por AA; o outro renomeia a.tex para b.tex. A
-        # junção fica com o capítulo em b.tex e põe em a.tex uma cópia do
-        # texto de BASE, que casa mais linhas que o b.tex: o nome da junção
+        # mesclagem fica com o capítulo em b.tex e põe em a.tex uma cópia do
+        # texto de BASE, que casa mais linhas que o b.tex: o nome da mesclagem
         # vem do commit seguinte, que mexe no b.tex, e não da cópia.
         self.novo_ramo()
         linhas = ["A.\n", "B.\n", "C.\n", "D.\n", "E.\n", "F.\n"]
@@ -538,9 +538,9 @@ class QuemTirou(unittest.TestCase):
         self.commit({}, "renomeia")
         self.git("checkout", "-q", "outro")
         self.git("merge", "-q", "--no-commit", "lado")
-        junta = self.commit({"a.tex": linhas, "b.tex": ["AA.\n"] + linhas[1:]}, "junta")
+        mescla = self.commit({"a.tex": linhas, "b.tex": ["AA.\n"] + linhas[1:]}, "mescla")
         self.assertEqual(len(subprocess.run(
-            ["git", "rev-list", "--parents", "-1", junta], cwd=self.repo, capture_output=True,
+            ["git", "rev-list", "--parents", "-1", mescla], cwd=self.repo, capture_output=True,
             text=True, check=True).stdout.split()), 3)
         fim = self.commit({"b.tex": ["AA.\n"] + linhas[1:3] + linhas[4:]}, "fim")
         tirou, *_ = anotar.quem_tirou(str(self.repo), base, fim, linhas,
@@ -569,9 +569,9 @@ class QuemTirou(unittest.TestCase):
                                            "latex/a.tex")
         self.assertEqual(nomes[0], "texto/a.tex")
 
-    def test_ramo_juntado_não_tira_o_que_nunca_teve(self):
+    def test_ramo_mesclado_não_tira_o_que_nunca_teve(self):
         # O ramo que saiu de antes de BASE não tem o X que BASE pôs: a
-        # junção o leva pelo lado de BASE, e quem o tira é o commit depois
+        # mesclagem o leva pelo lado de BASE, e quem o tira é o commit depois
         # dela. O Y, o ramo o troca por Z.
         self.novo_ramo()
         resto = ["k1.\n", "k2.\n", "k3.\n"]

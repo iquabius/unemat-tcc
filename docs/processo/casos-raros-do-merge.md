@@ -30,7 +30,7 @@ sobre a resolução (`git show --cc HEAD`) e só marque o merge com `git
 revisao pronto` com o "Pronto para o merge" dela; senão, pare e
 pergunte ao autor.
 
-Resolvido o conflito, o merge se conclui com `git commit -m "Junta o
+Resolvido o conflito, o merge se conclui com `git commit -m "Mescla o
 ramo <ramo>: ..."`, e nunca com `git commit --no-edit`: a limpeza
 padrão da mensagem (o repositório não muda o `commit.cleanup`) deixa
 nela o bloco `# Conflicts:` com os arquivos, como no merge do ramo
