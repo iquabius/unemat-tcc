@@ -166,7 +166,8 @@ regra e não tem registro.
      [[https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/tabindex]]:
      o ="0"= entra na navegação sequencial; a mesma página desaconselha
      o =tabindex= em conteúdo não interativo (seção "Accessibility
-     concerns"), o que fica para o autor confirmar (abaixo).
+     concerns"), o que a especificação recusa (abaixo, "Onde a fonte
+     diverge da especificação").
    - MDN, =aria-hidden=,
      [[https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-hidden#example]]:
      o ícone decorativo fora do nome acessível. Valida a seta em
@@ -174,8 +175,8 @@ regra e não tem registro.
    - MDN, =aria-current=,
      [[https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-current#description]]:
      o valor ="true"=. A mesma seção pede o =aria-selected=, e não o
-     =aria-current=, na linha (=row=) selecionada; fica para o autor
-     confirmar (abaixo).
+     =aria-current=, na linha (=row=) selecionada, o que a especificação
+     recusa (abaixo, "Onde a fonte diverge da especificação").
    - MDN, =HTMLElement.focus()=,
      [[https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/focus]]:
      o =focus()= que passa o foco ao outro botão.
@@ -221,9 +222,9 @@ regra e não tem registro.
 
 ** Onde a fonte diverge da especificação
 
-   Vale a especificação, que o autor decidiu já com a alternativa à
-   vista (notas de 2026-11-10 da tcc-n2nx), e a forma da fonte fica
-   recusada:
+   Vale a especificação, que o autor decidiu nas notas de 2026-11-10 da
+   tcc-n2nx, com a alternativa à vista no =aria-current=, e a forma da
+   fonte fica recusada:
 
    - o MDN pede o =aria-selected=, e não o =aria-current=, numa =row=
      selecionada; a especificação pede o =aria-current="true"=;
@@ -237,7 +238,7 @@ regra e não tem registro.
 
 ** Para o autor confirmar
 
-   Nada além do que a seção acima registra.
+   Nada.
 
 ** Base
 
