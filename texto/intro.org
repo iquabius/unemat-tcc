@@ -157,6 +157,12 @@ implementação imperativa, mais fácil de depurar [[cite:ramson2024][p. 2]].
   Fora o Contador, as interfaces trazem [[glspl:exigencia]]: as de
   [[gls:combinacao]] pesam no Login com Quarentena e no Placar ao Vivo, e as de
   [[gls:gerenciamento]], na Reserva de Passagem e na Planilha.
+  O [[gls:benchmark]] de [[textcite:kiss2014][p. v, 11 e 96]], o 7GUIs, tem sete
+  interfaces, implementadas em Java e em Scala e, quatro delas, em Elm.
+  Aqui são cinco, três delas do 7GUIs: cada interface se implementa e se avalia
+  nas quatro [[glspl:tecnologia]], que se comparam numa linguagem só, o
+  TypeScript, e as [[glspl:exigencia]] das que saem se redistribuem nas que
+  ficam, com cada tipo da primeira rodada em pelo menos duas.
   As quatro [[glspl:tecnologia]] formam o [[gls:nucleo]], em passos que mudam um
   modo de um eixo de cada vez.
 
