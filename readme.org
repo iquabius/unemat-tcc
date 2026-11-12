@@ -365,7 +365,8 @@
    de parágrafo do texto corrido são as do texto novo. Depois de um título,
    de uma tabela ou de uma lista, onde a linha em branco não fecha
    parágrafo, nada sai. O trecho que só ganhou o =\realce= de uma nota sai
-   sem marca de mudança e realçado, pelo =bin/realce-no-latexdiff.py=; o
+   sem marca de mudança e realçado, pelo =bin/realce-no-latexdiff.py=,
+   e o de uma ou duas palavras pode sair como mudado; o
    trecho realçado em que uma palavra mudou sai com as marcas do
    =latexdiff= e sem o realce. O termo simples de =\emph=, =\textbf=,
    =\textit= ou =\texttt= conta como uma palavra só, pelo
