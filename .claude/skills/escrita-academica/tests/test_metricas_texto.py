@@ -318,6 +318,16 @@ class DescobertaDoGlossario(Projeto):
         self.assertEqual(mt.achar_glossarios(f), [self.raiz / "latex/siglas.tex"])
         self.assertEqual(self.texto(f), ["Dimensão Cognitiva (DC), do inglês Cognitive Dimension."])
 
+    def test_copia_mais_perto_que_o_mestre_vence(self):
+        # A distância é heurística: a cópia na pasta do texto fica mais perto que o
+        # mestre em latex/ e toma o lugar dele.
+        self.com_glossario()
+        self.grava("texto/siglas.tex", "\\newglossaryentry{pr}{text={PR}, first={PR da cópia}}\n")
+        self.grava("texto/tcc.tex", "\\loadglsentries{siglas}\n")
+        f = self.grava("texto/a.org", "[[gls:pr]].\n")
+        self.assertEqual(mt.achar_glossarios(f), [self.raiz / "texto/siglas.tex"])
+        self.assertEqual(self.texto(f), ["PR da cópia."])
+
     def test_cada_documento_usa_o_mestre_mais_perto(self):
         # Dois documentos no mesmo projeto não juntam os glossários.
         self.grava("tese/siglas.tex", "\\newglossaryentry{x}{text={X da tese}}\n")
