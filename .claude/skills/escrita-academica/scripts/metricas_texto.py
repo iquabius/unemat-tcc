@@ -186,6 +186,30 @@ def ler_glossario(caminho):
     return entradas
 
 
+def carregados(mestre):
+    """Arquivos de entradas que existem e que o mestre carrega com \\loadglsentries,
+    relativos à pasta dele, na ordem das linhas, sem o que vem depois de um % sem
+    barra invertida antes; nenhum, se o mestre não se abre em UTF-8."""
+    try:
+        texto = mestre.read_text(encoding="utf-8")
+    except (UnicodeDecodeError, OSError):
+        return []
+    if "\\loadglsentries" not in texto:
+        return []
+    alvos = []
+    for l in texto.splitlines():
+        for m in CARREGA_GLS.finditer(re.sub(r"(?<!\\)%.*$", "", l)):
+            alvo = mestre.parent / m.group(1).strip()
+            alvos.append(alvo if alvo.suffix else alvo.with_suffix(".tex"))
+    return [alvo for alvo in alvos if alvo.is_file()]
+
+
+def distancia(a, b):
+    """Pastas que se sobem de a e se descem até chegar a b."""
+    comum = len(Path(os.path.commonpath([a, b])).parts)
+    return len(a.parts) + len(b.parts) - 2 * comum
+
+
 def achar_glossarios(arquivo):
     """Arquivos de entradas: os de --glossario ou, sem eles, os que os mestres carregam
     com \\loadglsentries, relativos à pasta do mestre.
@@ -205,33 +229,12 @@ def achar_glossarios(arquivo):
     mestres = []   # (distância, glossários que os mestres da pasta carregam)
     for d, subs, nomes in os.walk(raiz):
         subs[:] = sorted(s for s in subs if not s.startswith(".") and s not in ("node_modules", "build", "tmp"))
-        carrega = []
-        for nome in sorted(nomes):
-            if not nome.endswith((".tex", ".org")):
-                continue
-            try:
-                texto = (Path(d) / nome).read_text(encoding="utf-8")
-            except (UnicodeDecodeError, OSError):
-                continue
-            if "\\loadglsentries" not in texto:
-                continue
-            for l in texto.splitlines():
-                for m in CARREGA_GLS.finditer(re.sub(r"(?<!\\)%.*$", "", l)):
-                    alvo = Path(d) / m.group(1).strip()
-                    if not alvo.suffix:
-                        alvo = alvo.with_suffix(".tex")
-                    if alvo.is_file() and alvo not in carrega:
-                        carrega.append(alvo)
+        carrega = [g for nome in sorted(nomes) if nome.endswith((".tex", ".org"))
+                   for g in carregados(Path(d) / nome)]
         if carrega:
-            comum = len(Path(os.path.commonpath([pasta, d])).parts)
-            distancia = len(pasta.parts) + len(Path(d).parts) - 2 * comum
-            mestres.append((distancia, carrega))
-    perto = min((distancia for distancia, _ in mestres), default=None)
-    achados = []
-    for distancia, carrega in mestres:
-        if distancia == perto:
-            achados += [a for a in carrega if a not in achados]
-    return achados
+            mestres.append((distancia(pasta, Path(d)), carrega))
+    perto = min((dist for dist, _ in mestres), default=None)
+    return list(dict.fromkeys(g for dist, carrega in mestres if dist == perto for g in carrega))
 
 
 def glossario(arquivo):
