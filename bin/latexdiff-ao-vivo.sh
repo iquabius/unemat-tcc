@@ -71,6 +71,16 @@ ANTERIOR=$OUT/$JOB.tex.anterior  # o .tex do último PDF bom, para seguir()
 cd "$REPO"
 CAPITULOS=$OUT/novo/latex
 rm -rf "$OUT/novo" "$ANTERIOR"
+# A instância parada no meio do pdflatex (Ctrl-C ou timeout, que matam o
+# grupo) pode deixar o .aux pela metade em build/, e o pdflatex seguinte
+# para nele até alguém o apagar. O compilar() tira a marca compilado antes
+# do latexmk e a põe de novo quando ele termina, com sucesso ou não: o .aux
+# sem a marca vem de uma compilação que não terminou, ou de um script de
+# antes da marca, e build/ se refaz do zero.
+if [ -e "$BUILD/$JOB.aux" ] && [ ! -e "$BUILD/compilado" ]; then
+  echo "a compilação anterior parou no meio; refaço $BUILD do zero"
+  rm -rf "$BUILD"
+fi
 mkdir -p "$OUT/novo" "$BUILD"
 
 # Versão antiga: os fontes TeX do commit BASE, extraídos de novo quando
@@ -186,11 +196,16 @@ compilar() {
   # -outdir, porque o rc põe os auxiliares noutra pasta. Depois de uma
   # falha, -g força a compilação inteira, para o latexmk não dar por feito o
   # que parou no meio. O .synctex.gz vai antes do PDF: o Evince o relê
-  # quando o PDF muda.
-  if (cd "$REPO/texto/latex" && latexmk -pvc- -view=none -synctex=1 ${falhou:+-g} \
-       -outdir="$BUILD" -auxdir="$BUILD" \
-       -interaction=nonstopmode -halt-on-error "$OUT/$JOB.tex" \
-       >"$OUT/latexmk.log" 2>&1 </dev/null); then
+  # quando o PDF muda. A marca compilado sai de build/ enquanto o latexmk
+  # roda (partida, acima).
+  local ok=
+  rm -f "$BUILD/compilado"
+  (cd "$REPO/texto/latex" && latexmk -pvc- -view=none -synctex=1 ${falhou:+-g} \
+     -outdir="$BUILD" -auxdir="$BUILD" \
+     -interaction=nonstopmode -halt-on-error "$OUT/$JOB.tex" \
+     >"$OUT/latexmk.log" 2>&1 </dev/null) && ok=1
+  : >"$BUILD/compilado"
+  if [ -n "$ok" ]; then
     cp "$BUILD/$JOB.synctex.gz" "$OUT/$JOB.synctex.gz"
     cp "$BUILD/$JOB.pdf" "$PDF.tmp" && mv "$PDF.tmp" "$PDF"
     falhou=

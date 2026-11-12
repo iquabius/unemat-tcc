@@ -415,7 +415,12 @@
    =texto/latex/=, com a saída em =build/=, e o PDF só é copiado para
    =latexdiff-ao-vivo.pdf= quando ela termina sem erro; um =.org= no meio
    de uma edição ou um =refs.bib= quebrado deixam no Evince o último PDF
-   bom, e a correção recompila sozinha (testado em 2026-09-29). O
+   bom, e a correção recompila sozinha (testado em 2026-09-29). A
+   instância parada no meio do =pdflatex= (Ctrl-C ou =timeout=) pode
+   deixar o =.aux= pela metade em =build/=; o script tira a marca =build/compilado=
+   antes do =latexmk= e a põe de novo quando ele termina, e a partida que
+   acha o =.aux= sem a marca refaz o =build/= do zero (testado em
+   2026-11-12). O
    =--shell-escape= do =minted= vem do
    =latexmkrc= do usuário; sem ele, acrescente
    =-pdflatex='pdflatex --shell-escape %O %S'= à linha do =latexmk= no
