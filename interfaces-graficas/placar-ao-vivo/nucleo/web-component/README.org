@@ -1,11 +1,11 @@
 #+TITLE: Placar ao Vivo, Web Component: a seleção do jogo
 
-Registro do passo que deu a esta pasta a seleção do jogo, o painel de
+Registro da mudança que deu a esta pasta a seleção do jogo, o painel de
 detalhe e a barra "Anterior"/"Próximo", na primeira rodada (tcc-n2nx),
 pela regra de =interfaces-graficas/AGENTS.md=, seção "Receita, fontes e
-registro de cada passo". O código anterior da pasta é de antes da regra
-e não tem registro. O último item de "Passos feitos" registra um passo
-posterior, de 2026-11-11: o =andar(passo)=.
+registro de cada mudança". O código anterior da pasta é de antes da
+regra e não tem registro. O último item de "Passos feitos" registra
+uma mudança posterior, de 2026-11-11: o =andar(passo)=.
 
 * Receita
 

@@ -6,7 +6,7 @@ Referência. Que fonte da forma idiomática cada pasta de
 mesmo exemplo. A nota não recebe entradas novas: o registro de cada
 pasta é o `README.org` dela, com o link, a data, a licença e o que cada
 fonte valida (`interfaces-graficas/AGENTS.md`, seção "Receita, fontes e
-registro de cada passo"), e o cruzamento entre pastas sai das fontes
+registro de cada mudança"), e o cruzamento entre pastas sai das fontes
 dele (skill `forma-idiomatica`, que tem também a ordem das fontes).
 
 ## A seleção do jogo no Placar ao Vivo (tcc-n2nx)

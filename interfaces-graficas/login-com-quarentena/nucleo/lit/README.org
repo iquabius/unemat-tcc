@@ -1,15 +1,15 @@
-#+TITLE: Login com Quarentena no Lit: registro dos passos
+#+TITLE: Login com Quarentena no Lit: registro das mudanças
 
-O registro dos passos feitos nesta pasta desde 2026-11-10, como pede
+O registro das mudanças feitas nesta pasta desde 2026-11-10, como pede
 =interfaces-graficas/AGENTS.md=, seção "Receita, fontes e registro de
-cada passo". O código da pasta é anterior: este arquivo começa no
-primeiro passo depois da regra. A especificação é
+cada mudança". O código da pasta é anterior: este arquivo começa na
+primeira mudança depois da regra. A especificação é
 =interfaces-graficas/openspec/specs/login-com-quarentena/spec.md=, e o
 contrato de responsabilidades, o =contrato.md= ao lado dela.
 
 * Ambiente
 
-  O agente que fez os passos é o Claude Opus 5.5, no Claude Code, numa
+  O agente que fez as mudanças é o Claude Opus 5.5, no Claude Code, numa
   worktree do ramo =login-primeira=. O ambiente da mudança não tinha
   servidor de linguagem do TypeScript (tcc-z1k2): o agente leu o código
   como texto, e só o =tsc -p .= do =npm run build= de cada implementação,
