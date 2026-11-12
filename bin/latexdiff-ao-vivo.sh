@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # latexdiff-ao-vivo.sh — PDF com o latexdiff de BASE contra a árvore de trabalho,
-# refeito a cada mudança em texto/*.org, texto/codigo/, texto/refs.bib ou
-# no que a compilação lê de texto/latex/ e não sai de um .org
-# (latex_sem_org(), abaixo).
+# refeito a cada mudança em texto/*.org, texto/*.setup, texto/codigo/,
+# texto/refs.bib ou no que a compilação lê de texto/latex/ e não sai de
+# um .org (latex_sem_org(), abaixo).
 # Roda no host (Emacs + TeX Live).
 #
 #   uso:   bin/latexdiff-ao-vivo.sh [REPO] [BASE]  (padrão: diretório atual, HEAD)
@@ -289,19 +289,31 @@ latex_sem_org() {
 
 # Os arquivos vigiados, com os globs expandidos a cada volta, para um
 # arquivo novo entrar sem reiniciar. O código das listagens (texto/codigo/)
-# entra pelo capítulo que o puxa com #+INCLUDE: mudar só o código reexporta
-# esse capítulo. Sem o texto/latex/, as linhas dele somem do estado, e a
-# volta seguinte tenta gerar e avisa da falha.
+# e os macros dos .setup (os enunciados das perguntas, ADR 0046) entram
+# pelo capítulo que os puxa, com #+INCLUDE e #+SETUPFILE: mudar só o
+# código ou o .setup reexporta esse capítulo (capitulos_de()). Sem o
+# texto/latex/, as linhas dele somem do estado, e a volta seguinte tenta
+# gerar e avisa da falha.
 estado() {
   {
-    stat -c '%n %.9Y' texto/*.org texto/codigo/* texto/refs.bib
+    stat -c '%n %.9Y' texto/*.org texto/*.setup texto/codigo/* texto/refs.bib
     latex_sem_org | xargs -r stat -c '%n %.9Y'
   } 2>/dev/null || true
 }
 
-# Os capítulos que puxam o arquivo $1 de texto/codigo/ ("codigo/<nome>" no
-# #+INCLUDE).
-capitulos_de() { grep -lF "\"codigo/$(basename "$1")\"" texto/*.org || true; }
+# Os capítulos que puxam o arquivo $1: o de texto/codigo/ pelo
+# "codigo/<nome>" do #+INCLUDE, e o texto/<nome>.setup pelo #+SETUPFILE
+# (a palavra-chave em qualquer caixa, o nome com aspas ou sem, com ./ ou
+# sem).
+capitulos_de() {
+  case $1 in
+    texto/codigo/*) grep -lF "\"codigo/$(basename "$1")\"" texto/*.org || true ;;
+    texto/*.setup)
+      awk -v nome="$(basename "$1")" '
+        tolower($1) == "#+setupfile:" { gsub(/"/, "", $2); sub(/^\.\//, "", $2)
+          if ($2 == nome) { print FILENAME; nextfile } }' texto/*.org ;;
+  esac
+}
 
 # Tira de orgs os repetidos: o exportar-org.sh renomeia o .tex de cada um, e
 # o segundo não acharia o próprio .tex.tmp.
@@ -312,8 +324,9 @@ sem_repetir() {
 
 novo_da_arvore() {
   # Os .tex da árvore servem para os capítulos que não mudaram; põe em orgs
-  # só o .org mais novo que o próprio .tex, para não pôr no latexdiff diferenças
-  # de exportação. Roda na partida e a cada BASE nova, porque o commit que
+  # só o .org mais novo que o próprio .tex, ou cujo código ou .setup puxado
+  # é mais novo que ele, para não pôr no latexdiff diferenças de
+  # exportação. Roda na partida e a cada BASE nova, porque o commit que
   # move a BASE pode trazer à árvore o .tex de um capítulo cujo .org não
   # mudou (o .tex reexportado), e novo/ ficaria com o capítulo da partida,
   # que sairia no latexdiff ao contrário. As siglas, os estilos e as figuras o
@@ -326,7 +339,7 @@ novo_da_arvore() {
   for f in texto/*.org; do
     if [ "$f" -nt "$(tex_de "$f")" ]; then orgs+=("$f"); fi
   done
-  for c in texto/codigo/*; do
+  for c in texto/codigo/* texto/*.setup; do
     [ -f "$c" ] || continue
     for f in $(capitulos_de "$c"); do
       if [ "$c" -nt "$(tex_de "$f")" ]; then orgs+=("$f"); fi
@@ -344,7 +357,7 @@ if [ "${VIEW:-pdf}" != none ] && [ -f "$PDF" ]; then
   visor=1
 fi
 trap 'pkill -P $$ 2>/dev/null; exit' INT TERM
-echo "vigiando texto/*.org, texto/codigo/, texto/refs.bib e, em texto/latex/, $(latex_sem_org | sed 's|^texto/latex/||' | paste -sd' ') contra $BASE${ACOMPANHA:+, que acompanha ${ACOMPANHA#refs/*/}}; Ctrl-C para parar"
+echo "vigiando texto/*.org, texto/*.setup, texto/codigo/, texto/refs.bib e, em texto/latex/, $(latex_sem_org | sed 's|^texto/latex/||' | paste -sd' ') contra $BASE${ACOMPANHA:+, que acompanha ${ACOMPANHA#refs/*/}}; Ctrl-C para parar"
 
 while sleep 1; do
   agora=$(estado)
@@ -353,11 +366,11 @@ while sleep 1; do
     # espera os arquivos pararem de mudar por 2 s antes de exportar
     while sleep 2; do n=$(estado); [ "$n" = "$agora" ] && break; agora=$n; done
     mudados=$(grep -Fvxf <(printf '%s\n' "$ultimo") <<<"$agora" | cut -d' ' -f1 || true)
-    # O arquivo de código apagado também reexporta quem o puxa, para a
-    # exportação acusar o include sem arquivo, em vez de o PDF ficar com o
-    # código velho.
+    # O arquivo de código ou o .setup apagado também reexporta quem o puxa,
+    # para a exportação acusar o arquivo que falta, em vez de o PDF ficar
+    # com o que ele tinha.
     mudados+=$'\n'$(grep -Fvxf <(printf '%s\n' "$agora") <<<"$ultimo" | cut -d' ' -f1 |
-      grep '^texto/codigo/' || true)
+      grep -E '^texto/(codigo/|[^/]*\.setup$)' || true)
     ultimo=$agora
     mudou=1
   fi
@@ -371,7 +384,7 @@ while sleep 1; do
   if [ -n "$mudou" ]; then
     for f in $mudados; do
       case $f in
-        texto/codigo/*) mapfile -t -O "${#orgs[@]}" orgs < <(capitulos_de "$f") ;;
+        texto/codigo/* | texto/*.setup) mapfile -t -O "${#orgs[@]}" orgs < <(capitulos_de "$f") ;;
         *.org) orgs+=("$f") ;;
       esac
     done

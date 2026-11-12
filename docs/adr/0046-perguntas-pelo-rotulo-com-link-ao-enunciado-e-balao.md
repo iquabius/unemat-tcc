@@ -62,8 +62,6 @@ Custo:
   não a frase, que se revisa em `texto/perguntas.setup`; o
   `metricas_texto.py` não mede o enunciado, nem na introdução nem no
   arquivo dos macros, cujas linhas `#+MACRO` ele pula;
-- o `bin/latexdiff-ao-vivo.sh`, que vigia `texto/*.org`, não vê a mudança de
-  `texto/perguntas.setup`, e os capítulos se exportam de novo à mão;
 - o balão não se conferiu no Okular, no Firefox, no Chrome nem no Adobe,
   e o leitor que não o mostra fica só com o link;
 - cada rótulo citado vira um botão no PDF, sem `/AcroForm` no catálogo

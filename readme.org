@@ -307,11 +307,12 @@
 
    O =bin/latexdiff-ao-vivo.sh= mantém um PDF com o =latexdiff= de um
    commit contra a árvore de trabalho e o refaz a cada mudança em
-   =texto/*.org=, =texto/codigo/=, =texto/refs.bib= ou no que a compilação
-   lê de =texto/latex/= e não sai de um =.org= (o =tcc.tex=, as siglas, o
-   glossário, os apêndices, a classe, os estilos e as imagens de =img/=):
-   espera 2 s sem mudança, exporta os =.org= que mudaram (e os que puxam o
-   código que mudou) com o =bin/exportar-org.sh=,
+   =texto/*.org=, =texto/*.setup=, =texto/codigo/=, =texto/refs.bib= ou no
+   que a compilação lê de =texto/latex/= e não sai de um =.org= (o
+   =tcc.tex=, as siglas, o glossário, os apêndices, a classe, os estilos e
+   as imagens de =img/=): espera 2 s sem mudança, exporta os =.org= que
+   mudaram (e os que puxam, por =#+INCLUDE= ou =#+SETUPFILE=, o código ou
+   o =.setup= que mudou) com o =bin/exportar-org.sh=,
    gera o =.tex= marcado com =latexdiff --flatten=, compila com o
    =latexmk= e o Evince recarrega o PDF sozinho. Da edição ao PDF novo,
    cerca de 9 s (medido em 2026-09-28).
@@ -408,8 +409,9 @@
    =latexdiff-ao-vivo.pdf=, a compilação em =build/= e os logs
    =emacs.log=, =latexdiff.log=, =latexmk.log= e =troca.log=, o da troca
    da BASE. Os =texto/latex/*.tex= da árvore não são tocados: na partida
-   e a cada troca da BASE, o capítulo cujo =.org= e cujo código puxado
-   não são mais novos que o =.tex= dele entra pelo =.tex= da árvore, e o
+   e a cada troca da BASE, o capítulo cujo =.org=, cujo código puxado e
+   cujo =.setup= puxado não são mais novos que o =.tex= dele entra pelo
+   =.tex= da árvore, e o
    que o script exporta de novo fica com essa exportação até a próxima
    troca. A compilação roda em
    =texto/latex/=, com a saída em =build/=, e o PDF só é copiado para
