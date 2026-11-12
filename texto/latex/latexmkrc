@@ -2,7 +2,7 @@
 # pygments-styles, instalado no texto/.venv pelo texto/requirements.txt
 # (setup.org, "O estilo das listagens"). O latexminted roda no python3 do
 # sistema, que não enxerga o venv: este arquivo põe o site-packages dele no
-# PYTHONPATH que o pdflatex passa ao latexminted.
+# PYTHONPATH que o pdflatex e o LuaLaTeX passam ao latexminted.
 #
 # O .venv se procura subindo a partir do diretório corrente, em cada pasta
 # e no texto/ dela, porque o latexmk roda em texto/latex/ do checkout, de

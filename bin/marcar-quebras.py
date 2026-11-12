@@ -22,10 +22,12 @@ branco num bloco. Ele põe, antes da primeira linha em branco de cada
 sequência delas (o LaTeX lê a sequência como uma quebra só),
 \\ifhmode\\DIFadd{\\P}\\fi ou \\ifhmode\\DIFdel{\\P}\\ \\fi (QUEBRA), também
 nos blocos FL dos floats, porque o estilo de floats FLOATSAFE define
-\\DIFaddFL como \\DIFadd: o ¶ sai azul e sublinhado na quebra inserida,
-no fim do parágrafo que ela fecha, e vermelho e riscado na removida, como as
-palavras. Na removida, cada linha em branco da sequência vira um "%", que
-não quebra nada, e o parágrafo continua: o ¶ fica entre a última palavra
+\\DIFaddFL como \\DIFadd: o ¶ sai na marca do texto acrescentado na
+quebra inserida, no fim do parágrafo que ela fecha, e na do apagado na
+removida, como as palavras (no LuaLaTeX, o fundo verde e o vermelho; no
+pdflatex, azul e sublinhado, vermelho e riscado). Na removida, cada linha
+em branco da sequência vira um "%", que não quebra nada, e o parágrafo
+continua: o ¶ fica entre a última palavra
 do parágrafo de antes e a primeira do de depois, no mesmo parágrafo, sem
 quebra. Assim as quebras de parágrafo do texto corrido no PDF são as do
 texto novo, nas duas direções. O \\ifhmode cala o ¶ onde a linha em
@@ -79,8 +81,8 @@ Por que fundir os parágrafos da quebra removida (decisão do autor de
 2026-11-11): até então a linha em branco ficava, com o ¶ no fim do
 parágrafo de antes, e a frase que passou a fechar um parágrafo saía no PDF
 como um parágrafo próprio, com o ¶ na linha de cima ou na página
-anterior. Com a fusão, o parágrafo apagado inteiro sai riscado dentro do
-vizinho, junto do ¶ que os separava, quando o latexdiff apaga uma das duas
+anterior. Com a fusão, o parágrafo apagado inteiro sai na marca do apagado
+dentro do vizinho, junto do ¶ que os separava, quando o latexdiff apaga uma das duas
 quebras dele e mantém a outra.
 """
 import re
@@ -96,7 +98,7 @@ COMENTARIO = re.compile(r"(?:^|[^\\])(?:\\\\)*%")
 # parágrafo: o TeX não lê como espaço o fim da linha depois do \fi nem o
 # espaço depois do \DIFdelend. O espaço de antes dele vem, na saída do
 # latexdiff 1.4.0, do fim da última linha de texto antes do \PAR: fora do
-# bloco, ou dentro do \DIFdel, riscado, quando o latexdiff a apaga junto.
+# bloco, ou dentro do \DIFdel, quando o latexdiff a apaga junto.
 QUEBRA = {"add": ("\\ifhmode\\DIFadd{\\P}\\fi\n", None),
           "del": ("\\ifhmode\\DIFdel{\\P}\\ \\fi\n", "%\n")}
 

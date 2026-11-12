@@ -498,6 +498,12 @@ class GlossarioMudado(Latexdiff):
         log = self.compila(vezes=2)
         self.assertEqual((log.count("DIF-ABRE"), log.count("DIF-FECHA")), (2, 2))
 
+    def test_compila_no_lualatex(self):
+        # O fundo do lua-ul no \DIFdel e no \DELgls do texto.
+        log = self.compila(vezes=2, motor="lualatex")
+        self.assertEqual((log.count("DIF-ABRE"), log.count("DIF-FECHA")), (2, 2))
+        self.assertIn("lua-ul.sty", log)
+
     def test_descricao_velha_e_nova_no_lugar_do_loadglsentries(self):
         texto = sem_comentarios(self.tex)
         self.assertNotIn("\\loadglsentries{glossario}", texto)
@@ -560,6 +566,17 @@ class CorDaPalavraPintada(unittest.TestCase):
     escreve no .log a cor em que cada palavra sai."""
 
     def test_tom_claro_so_no_texto_claro(self):
+        self.assertEqual(self.cores("pdflatex"),
+                         {"add-claro": "A8DCFF", "add-escuro": "0000FF",
+                          "del-claro": "FFC8C8", "del-escuro": "A80000"})
+
+    def test_figura_nova_em_verde_no_lualatex(self):
+        # Como o \DIFadd do fundo do bin/latexdiff-tcc.sh.
+        self.assertEqual(self.cores("lualatex"),
+                         {"add-claro": "A8F0A8", "add-escuro": "006400",
+                          "del-claro": "FFC8C8", "del-escuro": "A80000"})
+
+    def cores(self, motor):
         spec = importlib.util.spec_from_file_location(
             "figura_no_latexdiff", SCRIPT.with_name("figura-no-latexdiff.py"))
         filtro = importlib.util.module_from_spec(spec)
@@ -579,14 +596,12 @@ class CorDaPalavraPintada(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             Path(tmp, "cor.tex").write_text(tex, encoding="utf-8")
             pdf = subprocess.run(
-                HOST + ["sh", "-c", 'cd "$1" && exec pdflatex -interaction=nonstopmode '
-                        '-halt-on-error cor.tex', "sh", tmp],
+                HOST + ["sh", "-c", 'cd "$1" && exec "$2" -interaction=nonstopmode '
+                        '-halt-on-error cor.tex', "sh", tmp, motor],
                 capture_output=True, text=True)
             self.assertEqual(pdf.returncode, 0, pdf.stdout[-2000:])
             log = Path(tmp, "cor.log").read_text(encoding="utf-8", errors="replace")
-        self.assertEqual(dict(re.findall(r"^COR (\S+) (\S+)$", log, re.M)),
-                         {"add-claro": "A8DCFF", "add-escuro": "0000FF",
-                          "del-claro": "FFC8C8", "del-escuro": "A80000"})
+        return dict(re.findall(r"^COR (\S+) (\S+)$", log, re.M))
 
 
 del Latexdiff

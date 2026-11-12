@@ -9,7 +9,8 @@ O latexdiff compara \\realce{X} como um token só, diferente das palavras de
 X: o trecho que ganha o realce sai apagado e reescrito. E o latexdiff 1.4.0
 (sub add_safe_commands) põe o \\realce na lista de comandos seguros, porque
 o texto/latex/tcc.tex o define como {#1} com o todonotes desligado, e o leva para
-dentro do \\DIFadd, um \\uwave do ulem, onde o \\hl do soul não compila.
+dentro do \\DIFadd: no pdflatex, um \\uwave do ulem, onde o \\hl do soul
+não compila; no LuaLaTeX, um \\highLight do lua-ul.
 
 O passo "antes" troca cada \\realce{X} por \\REALCEinicio{}X\\REALCEfim{}, nas
 cópias dos .tex que o bin/latexdiff-tcc.sh passa ao latexdiff: as palavras

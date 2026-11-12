@@ -61,5 +61,28 @@ class Capa(unittest.TestCase):
         self.assertIn("{U Boneque v0.1 --- 09/04/2020}", self.capa("v0.1", "v0.1"))
 
 
+class Compilar(unittest.TestCase):
+    """O compilar() chama o latexmk com a opção do motor e as de sempre; um
+    latexmk de mentira, uma função do bash, devolve os argumentos."""
+
+    def argumentos(self, *motor):
+        texto = SCRIPT.read_text()
+        compilar = re.search(r"^compilar\(\) \{.*?^\}$", texto, re.M | re.S).group(0)
+        with tempfile.TemporaryDirectory() as tmp:
+            subprocess.run(
+                ["bash", "-c", "latexmk() { printf '%s\\n' \"$@\"; }\n" + compilar
+                 + '\ncompilar "$1" tcc.tex aux "" "${@:2}"', "_", tmp, *motor],
+                capture_output=True, text=True, check=True)
+            return Path(tmp, "aux.latexmk.log").read_text().split("\n")
+
+    def test_opcao_do_motor(self):
+        for motor, opcao in (((), "-pdf"), (("pdflatex",), "-pdf"),
+                             (("lualatex",), "-lualatex")):
+            args = self.argumentos(*motor)
+            self.assertEqual(args[0], opcao)
+            for fixa in ("-g", "-pvc-", "-view=none", "-shell-escape"):
+                self.assertIn(fixa, args)
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -14,14 +14,14 @@
     "distro": "openSUSE Tumbleweed 20260914",
     "gerenciador": "zypper",
     "texlive": "TeX Live 2026 (pacotes do openSUSE, não o instalador do TUG)",
-    "motor": "pdflatex + biber, via latexmk"
+    "motor": "pdflatex + biber, via latexmk, no PDF do TCC; LuaLaTeX no do latexdiff (bin/latexdiff-ao-vivo.sh e bin/gerar-versao.sh, com o fundo do bin/latexdiff-tcc.sh), salvo nos marcos de antes de 2026-11-12"
   },
 
   "sistema": {
     "motor_e_ferramentas": {
       "texlive-latex": { "versao": "2026.226.svn76924-63.2", "porque": "base LaTeX: ifthen, inputenc, fontenc" },
       "texlive-latex-bin": { "versao": "2026.226.svn77830-63.2", "porque": "pdflatex, e o formato lualatex" },
-      "texlive-latexmk": { "versao": "2026.226.4.87svn75540-61.2", "porque": "orquestra pdflatex + biber" },
+      "texlive-latexmk": { "versao": "2026.226.4.87svn75540-61.2", "porque": "orquestra o pdflatex ou o LuaLaTeX e o biber" },
       "texlive-biber-bin": { "versao": "2026.20260301.svn75738-120.4", "porque": "biber — a classe usa backend=biber" }
     },
     "classe_do_documento": {
@@ -84,12 +84,14 @@
       "aspell-pt_BR": { "versao": "20131030.12.0-4.6", "porque": "dicionário pt_BR do .dir-locals.el", "opcional": true }
     },
     "lualatex": {
-      "$comment": "A classe também compila no LuaLaTeX (o \\ifLuaTeX do texto/latex/unemat-comp.cls); o PDF do TCC sai no pdflatex, que não usa estes (registrado em 2026-11-12).",
+      "$comment": "A classe também compila no LuaLaTeX (o \\ifLuaTeX do texto/latex/unemat-comp.cls); o PDF do TCC sai no pdflatex, que não usa estes, e o do latexdiff, no LuaLaTeX (registrado em 2026-11-12).",
       "texlive-luatex": { "versao": "2026.226.svn78218-59.2", "porque": "os formatos luatex e dviluatex do motor LuaTeX; o formato lualatex vem do texlive-latex-bin" },
       "texlive-luahbtex-bin": { "versao": "2026.20260301.svn78022-120.4", "porque": "o binário luahbtex, que o link lualatex chama" },
       "texlive-luaotfload": { "versao": "2026.226.3.29svn74324-59.2", "porque": "as fontes OpenType e TrueType que o fontspec carrega" },
       "texlive-fontspec": { "versao": "2026.226.2.9gsvn77682-60.2", "porque": "fontspec, na classe" },
-      "texlive-tex-gyre": { "versao": "2026.227.2.501svn68624-62.2", "porque": "TeX Gyre Termes, a fonte do texto no LuaLaTeX" }
+      "texlive-tex-gyre": { "versao": "2026.227.2.501svn68624-62.2", "porque": "TeX Gyre Termes, a fonte do texto no LuaLaTeX" },
+      "texlive-lua-ul": { "versao": "2026.226.0.0.2.1svn77682-59.2", "porque": "o \\highLight, o fundo das mudanças no PDF do latexdiff (bin/latexdiff-tcc.sh)" },
+      "texlive-luacolor": { "versao": "2026.226.1.18svn77682-59.2", "porque": "as cores do \\highLight, que o lua-ul pede" }
     },
     "opcional": {
       "texlive-git-latexdiff": { "versao": "2026.226.1.7.1svn75878-60.2", "porque": "o PDF do latexdiff entre revisões descrito no readme.org", "opcional": true },

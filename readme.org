@@ -359,13 +359,18 @@
    dele do mesmo jeito; com um sha ou uma tag, a BASE fica parada.
 
    As opções do =latexdiff= ficam no =bin/latexdiff-tcc.sh=, o mesmo do
-   =bin/gerar-versao.sh=. Ele também troca =\gls=, =\glspl=, =\Gls= e
+   =bin/gerar-versao.sh=. O PDF compila no LuaLaTeX, e o texto que entra
+   e o que sai ficam em preto, sobre o fundo verde e o vermelho do
+   =\highLight= do =lua-ul=, como na comparação do Cursor; o
+   latexdiff entre marcos de antes de 2026-11-12, cuja classe só compila
+   no =pdflatex=, sai nas marcas de antes, o azul ondulado e o vermelho
+   riscado. Ele também troca =\gls=, =\glspl=, =\Gls= e
    =\Glspl= por versões próprias, para a sigla aparecer no texto apagado
    sem gastar a primeira ocorrência (ADR 0027, L5). A quebra de parágrafo
    inserida ou removida, que o =latexdiff= não marca, sai como um ¶ pelo
-   =bin/marcar-quebras.py=, que diz por quê: azul e sublinhado no fim do
-   parágrafo que a quebra inserida fecha, e vermelho e riscado no meio do
-   parágrafo que a removida juntou, que continua sem quebra. As quebras
+   =bin/marcar-quebras.py=, que diz por quê: na marca do texto que entra
+   no fim do parágrafo que a quebra inserida fecha, e na do que sai no
+   meio do parágrafo que a removida juntou, que continua sem quebra. As quebras
    de parágrafo do texto corrido são as do texto novo. Depois de um título,
    de uma tabela ou de uma lista, onde a linha em branco não fecha
    parágrafo, nada sai. O trecho que só ganhou o =\realce= de uma nota sai
@@ -385,10 +390,13 @@
    marca. A figura TikZ que mudou além de comentário e espaço, quando a
    velha e a nova formam par, sai duas vezes, pelo
    =bin/figura-no-latexdiff.py=: a velha numa moldura vermelha tracejada e
-   a nova numa azul, com as palavras dos nós que saíram e entraram
-   pintadas; a figura inteira nova ou apagada sai na moldura dela. Antes,
-   ele compila a saída inteira do =latexdiff= com essas figuras (uns 4,3 s
-   em 2026-10-29, a cada PDF, enquanto houver figura mudada). Se não
+   a nova numa verde (azul no =pdflatex=), com as palavras dos nós que
+   saíram e entraram pintadas; a figura inteira nova ou apagada sai na
+   moldura dela. Antes,
+   ele compila a saída inteira do =latexdiff= com essas figuras no motor
+   do PDF, que o =bin/latexdiff-tcc.sh= recebe de quem o chama: o
+   LuaLaTeX no latexdiff ao vivo (no pdflatex, uns 4,3 s em 2026-10-29, a
+   cada PDF, enquanto houver figura mudada). Se não
    compila e a saída sem as figuras marcadas compila, o filtro compila
    cada versão de cada figura sozinha (uns 2,4 s cada): a figura pintada
    que não compila sai sem pintura, a velha que nem assim compila fica no
@@ -410,10 +418,11 @@
    =latexdiff-ao-vivo.pdf= quando ela termina sem erro; um =.org= no meio
    de uma edição ou um =refs.bib= quebrado deixam no Evince o último PDF
    bom, e a correção recompila sozinha (testado em 2026-09-29). O
-   =--shell-escape= do =minted= vem do
-   =latexmkrc= do usuário; sem ele, acrescente
-   =-pdflatex='pdflatex --shell-escape %O %S'= à linha do =latexmk= no
-   script.
+   PDF sai no LuaLaTeX, que roda o =latexminted= do =minted= 3 pelo shell
+   escape restrito, como o pdflatex: o =latexminted= está no
+   =shell_escape_commands= do TeX Live (=kpsewhich -var-value
+   shell_escape_commands=), e o script não precisa do =--shell-escape=
+   (testado em 2026-11-12).
 
    Para levar o Evince a um trecho, o =bin/pagina-no-pdf.py= acha a página com
    o =pdftotext= e a linha no =latexdiff-ao-vivo.tex=, e imprime um comando por
@@ -462,7 +471,7 @@
    script aplica esse commit, que só conserta o nome do estilo do
    Pygments; sem ele, o =minted= para a compilação de 2020. A compilação
    do =latexdiff= carrega também o =refs.bib= da versão base, para a
-   citação riscada de uma referência que saiu não ficar indefinida.
+   citação apagada de uma referência que saiu não ficar indefinida.
 
    O PDF do =latexdiff= abre com um resumo, em numeração romana, escrito
    para quem lê o PDF sem o repositório: o nome do marco e a mensagem da

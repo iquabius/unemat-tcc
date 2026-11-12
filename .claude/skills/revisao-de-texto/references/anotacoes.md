@@ -132,7 +132,9 @@ nos controles".
   do latexdiff (`bin/realce-no-latexdiff.py`), e as palavras de X entram
   no latexdiff como palavras; depois, devolve `\realce{X}` onde X saiu sem
   marca. Se uma palavra de X mudou, o trecho sai com as marcas do
-  latexdiff e sem o laranja: o `\hl` não aceita o `\DIFadd` dentro. Isso
+  latexdiff e sem o laranja: no pdflatex, o `\hl` não aceita dentro o
+  `\DIFadd`, um `\uwave` do ulem, e no LuaLaTeX, em que o `\DIFadd` é o
+  `\highLight` do lua-ul, o `\realce` também não volta. Isso
   inclui a frase nova que já entra realçada, que só ganha o laranja no PDF
   do latexdiff depois do commit, e o realce que cresce sobre palavras que
   já estavam no texto. Escolha do autor em 2026-10-10. O realce que sai do
@@ -155,10 +157,10 @@ nos controles".
   `add_safe_commands`) põe na lista de comandos seguros todo
   `\newcommand` do preâmbulo novo cujo corpo só tem comandos seguros: o
   `\newcommand{\realce}[1]{#1}` do ramo `[disable]` passa, e o `\realce`
-  caía dentro do `\DIFadd`, um `\uwave` do ulem, onde o `\hl` não compila
-  ("Leaders not followed by proper glue"). Nas amostras de 2026-10-09, o
-  `\realce` ficou fora do `\DIFadd` só onde o preâmbulo não o definia
-  como `{#1}`.
+  caía dentro do `\DIFadd`, no pdflatex um `\uwave` do ulem, onde o `\hl`
+  não compila ("Leaders not followed by proper glue"). Nas amostras de
+  2026-10-09, o `\realce` ficou fora do `\DIFadd` só onde o preâmbulo não
+  o definia como `{#1}`.
 - Alternativas descartadas em 2026-10-10: nenhuma opção do latexdiff faz
   um envoltório contar como texto igual (`--append-textcmd=realce` dá
   `\realce{\DIFadd{X}}`, e o seguro vence o de texto);
@@ -172,8 +174,8 @@ nos controles".
   `\DIFadd` (2026-10-10).
 - Um comando com dois argumentos obrigatórios, como o `\hlfix` da
   documentação do todonotes (1.8.13), realce e nota numa chamada só, cai
-  inteiro no `\DIFadd`, e o `\todo` dentro do ulem não compila. Por isso
-  são dois comandos seguidos.
+  inteiro no `\DIFadd`, e no pdflatex o `\todo` dentro do ulem não
+  compila. Por isso são dois comandos seguidos.
 
 ## O mapa
 
@@ -181,7 +183,10 @@ Documentação consultada no CTAN em 2026-10-09: todonotes 1.1.7
 (2024-01-05; a do host), soul 3.2 (2026-03-06; host 3.1), lua-ul 0.2.1
 (2024-02-26), changes 4.2.1 (2021-07-15; fora do host), pdfcomment 3.0b
 (2026-06-15; host 2.4a, de 2018) e marginnote 1.5 (2026-06-15; host 1.4d).
-O `texdoc` do host não tem a documentação local.
+O `texdoc` do host não tem a documentação local. Em 2026-11-12, o lua-ul
+passou a dar o fundo das mudanças no PDF do latexdiff, que sai no
+LuaLaTeX (`bin/latexdiff-tcc.sh`), e continua fora do PDF do TCC, que sai
+no pdflatex.
 
 | Forma | Pacote | Como se escreve | Prós | Contras |
 |---|---|---|---|---|
