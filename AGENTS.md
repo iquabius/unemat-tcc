@@ -353,10 +353,10 @@ não juntado é provisório, e a história dele se condensa antes do merge
    A série refeita à mão (juntar, dividir, reescrever mensagens) passa
    pelo mesmo `git diff` vazio. Com a árvore igual à revisada, só os
    eixos História e Fatos da `revisao-rigorosa` rodam de novo, sobre a
-   série nova (no ramo só de instrução, só o Fatos), porque o rebase reescreve
-   as mensagens a partir da árvore e troca os shas que elas citam, sem
-   passar pelo hook que as confere no `git commit`; com outra árvore, a
-   revisão do ramo inteiro. Então `git revisao pronto` na ponta
+   série nova (no ramo só de instrução, só o Fatos), porque a condensação
+   reescreve as mensagens a partir da árvore, e a reescrita feita dentro
+   do rebase não passa pelo hook que as confere no `git commit`, e o
+   rebase muda os shas dos commits que elas citam; com outra árvore, a revisão do ramo inteiro. Então `git revisao pronto` na ponta
    nova, na worktree e sem código mudado fora do commit, nem especificação
    quando o ramo a confere (`interfaces-graficas/openspec/`, que o
    `.config/revisao` não conta como código). Ele roda antes o
