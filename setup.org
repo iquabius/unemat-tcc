@@ -129,11 +129,15 @@ Em outra distro só muda o gerenciador — os nomes CTAN são os mesmos.
   do diretório em que é chamado: ele põe o =.venv= no =PYTHONPATH= e manda
   o PDF para =texto/pdf/= e os auxiliares para =texto/pdf/auxiliares/=. O
   =-pvc-= desliga o modo contínuo, ligado por padrão no
-  =~/.config/latexmk/latexmkrc= desta máquina — o mesmo arquivo que passa
-  =--shell-escape= ao pdflatex, que o *minted exige*. Sem latexmkrc:
+  =~/.config/latexmk/latexmkrc= desta máquina, que também passa
+  =--shell-escape= ao pdflatex. O =minted= 3 não precisa dele: roda o
+  =latexminted= pelo shell escape restrito, porque o TeX Live o põe no
+  =shell_escape_commands= (=kpsewhich -var-value shell_escape_commands=;
+  um documento com =minted= compilou sem a opção em 2026-11-12). Sem o
+  latexmkrc do usuário:
 
   #+begin_src sh
-  latexmk -cd -r texto/latex/latexmkrc -pdf -pdflatex='pdflatex --shell-escape %O %S' texto/latex/tcc.tex
+  latexmk -cd -r texto/latex/latexmkrc -pdf texto/latex/tcc.tex
   #+end_src
 
   Limpar: =latexmk -cd -r texto/latex/latexmkrc -c texto/latex/tcc.tex=.
