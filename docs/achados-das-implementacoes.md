@@ -325,7 +325,7 @@ Swing e JavaFX, com a tela do JavaFX em código, no Formulário.
 ## 2026-10-17, Busca no Android (commits `5e7b9c0` e `08673d6`, fora do ramo principal)
 
 A Busca no Views e no Compose ficou no ramo busca-no-android, que não
-foi juntado: com o Android fora da análise (ADR 0001), o autor
+foi mesclado: com o Android fora da análise (ADR 0001), o autor
 pediu em 2026-10-19 que o ramo fosse excluído. Os commits continuam no
 repositório, sem ramo: `5e7b9c0` ("Implementa a Busca com Sugestões no
 Views") e `08673d6` ("Implementa a Busca com Sugestões no Compose"), que

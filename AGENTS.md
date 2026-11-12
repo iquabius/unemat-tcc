@@ -278,7 +278,7 @@ de agente chega ao ramo principal por um ramo revisado (decisão de 2026-10-07,
 revista em 2026-10-14, a mesma dos dotfiles). O que foi enviado é
 registro e não se reescreve, e o que está no ramo principal só na mensagem,
 antes do push e com o aprovo do autor (seção "Commits"); o ramo ainda
-não juntado é provisório, e a história dele se condensa antes do merge
+não mesclado é provisório, e a história dele se condensa antes do merge
 (passo 5).
 
 1. **Worktree em ramo próprio**, a partir do ramo principal, criada pela sessão
@@ -634,7 +634,7 @@ commita"). O commit do texto continua esperando o aprovo do autor
 
 O hook `bin/conferir-commit.py` (PreToolUse do Bash e do terminal do
 app, em `.claude/settings.json`) recusa o `git commit` do agente e o
-`git merge` que cria o commit da junção quando a skill não está no
+`git merge` que cria o commit da mesclagem quando a skill não está no
 contexto da sessão e quando a mensagem quebra uma regra mecânica, e o
 `git commit` cuja linha nova de `acervo/procedencia.tsv` falha (seção
 "Texto"); o docstring dele é a lista das regras e do que passa sem

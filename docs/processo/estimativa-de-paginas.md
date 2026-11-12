@@ -473,7 +473,7 @@ encurtar as listagens" diz o custo); as outras só a listagem.
 O anexo leva só a primeira rodada, a versão de cada implementação
 antes de qualquer mudança da segunda rodada; as linhas das quatro
 tecnologias de antes do Lit foram contadas no ramo principal de 2026-10-24
-(`967d35f5`, a junção do Desenhador de Círculos no Web Component com *signals*),
+(`967d35f5`, a mesclagem do Desenhador de Círculos no Web Component com *signals*),
 e as do Lit são estimadas (nenhuma mudança da segunda rodada
 foi implementada: `interfaces-graficas/openspec/changes/archive/` não tem
 *delta* de segunda rodada); as mudanças da segunda rodada (13, 52
