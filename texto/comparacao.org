@@ -13,6 +13,10 @@
   [[glspl:modelo-prog]], é do tipo que [[textcite:easterbrook2008][p. 287-288]]
   chamam de descritivo-comparativo, das perguntas sobre como uma coisa difere de
   outra, e põem entre as perguntas exploratórias.
+  Na tabela das estratégias de pesquisa, o propósito exploratório é o do estudo
+  de campo, em cenário natural, mas a estratégia não diz sozinha o propósito: um
+  estudo de caso pode ser descritivo, exploratório ou avaliativo
+  [[cite:stol2018][p. 11:6 e 11:13]].
   Quanto aos meios, o trabalho é uma avaliação analítica e qualitativa, pelas
   [[glspl:dc]], de implementações de um mesmo conjunto de interfaces.
 
