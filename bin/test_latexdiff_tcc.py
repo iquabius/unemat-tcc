@@ -518,12 +518,31 @@ class GlossarioMudado(Latexdiff):
         # O \emph{sete} conta como uma palavra, no tom forte; o resto, no claro.
         self.assertIn("\\DIFglsdel{\\DIFglsdeligual{As }"
                       "\\DIFglsdelmudou{\\emph{sete}}"
-                      "\\DIFglsdeligual{ interfaces.}} "
+                      "\\DIFglsdeligual{ interfaces.}}"
+                      "\\DIFglsrecuo{nucleo}"
                       "\\DIFglsadd{\\DIFglsaddigual{As }"
                       "\\DIFglsaddmudou{\\emph{cinco}}"
                       "\\DIFglsaddigual{ interfaces.}}", texto)
         self.assertIn("\\DIFglsdel{\\DIFglsdelmudou{O Cycle.js.}}", texto)
         self.assertIn("\\DELgls{entorno}", texto)
+
+
+class GlossarioDescricaoNoTexto(Latexdiff):
+    """O \\glsdesc no corpo imprime a descrição marcada fora da lista do
+    glossário: o \\DIFglsrecuo vira um espaço, e não o \\par com o
+    \\makelabel, que fora de uma lista é o erro "Lonely \\item"."""
+    CASO = (documento("""\
+        O \\gls{nucleo}: \\glsdesc{nucleo}
+
+        \\printnoidxglossaries
+        """, GLOSSARIES), ) * 2
+    GLOSSARIO = (verbete("nucleo", "As sete interfaces."),
+                 verbete("nucleo", "As cinco interfaces."))
+
+    def test_compila_nos_dois_motores(self):
+        self.assertIn("\\DIFglsrecuo{nucleo}", self.tex)
+        self.compila(vezes=2)
+        self.compila(vezes=2, motor="lualatex")
 
 
 # Uma página e um terço de texto, medida pelo \pagetotal no article, para a

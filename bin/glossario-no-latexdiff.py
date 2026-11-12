@@ -31,7 +31,11 @@ texto novo ainda o usar. Os tons e o \\ifLuaTeX vêm do bloco que o
 bin/latexdiff-tcc.sh põe no fim do preâmbulo.
 Só a description se marca: no name, a cor iria para o título do verbete,
 no text e no plural, para cada uso no texto, e no sort, para a ordem.
-Descrições que diferem só nos espaços contam como iguais. A marca chama o
+Descrições que diferem só nos espaços contam como iguais. A nova começa
+noutra linha, recuada da largura do título do verbete (\\DIFglsrecuo), e
+quebra as linhas onde o PDF sem marcas as quebra: com o título antes só da
+velha, as duas quebravam em lugares diferentes mesmo com as mesmas
+palavras (escolha do autor de 2026-11-12). A marca chama o
 \\dif@abre e o \\dif@fecha do bin/anotar-latexdiff.py, quando eles
 existem, para a página do glossário, e a seguinte quando a descrição
 continua nela, entrarem no PDF só com as páginas alteradas.
@@ -88,6 +92,20 @@ MACROS = (
     "\\DIFfundo{DIFaddclaro}{#1}\\else#1\\fi}\n"
     "\\DeclareRobustCommand{\\DIFglsaddmudou}[1]{\\ifLuaTeX"
     "\\DIFfundo{DIFaddforte}{#1}\\else#1\\fi}\n"
+    # A nova começa noutra linha, recuada da largura do rótulo do verbete
+    # na lista do glossário (\itemindent mais o \makelabel, como no \item),
+    # para as duas quebrarem as linhas nos mesmos lugares quando têm as
+    # mesmas palavras. Fora do glossário, como no \glsdesc do texto, só um
+    # espaço: o \makelabel existe sempre (o do kernel é o erro "Lonely
+    # \item"), e por isso a marca é o \DIFglsnalista, que o gancho do
+    # ambiente theglossary define só dentro dele.
+    "\\newlength{\\DIFglsrecuolargura}\n"
+    "\\AddToHook{env/theglossary/begin}{\\def\\DIFglsnalista{}}\n"
+    "\\DeclareRobustCommand{\\DIFglsrecuo}[1]{\\ifdefined\\DIFglsnalista"
+    "\\par\\noindent\\settowidth{\\DIFglsrecuolargura}"
+    "{\\makelabel{\\glossentryname{#1}}}"
+    "\\hspace*{\\dimexpr\\itemindent+\\DIFglsrecuolargura\\relax}"
+    "\\else\\space\\fi}\n"
 )
 FIM = "%DIF FIM DO GLOSSARIO\n"
 
@@ -394,7 +412,8 @@ def marcar(velho, novo):
             marcada = "\\DIFglsadd{\\DIFglsaddmudou{" + nova + "}}"
         else:
             antes, depois = comparar(velha, nova)
-            marcada = ("\\DIFglsdel{" + antes + "} \\DIFglsadd{" + depois + "}")
+            marcada = ("\\DIFglsdel{" + antes + "}\\DIFglsrecuo{" + rotulo
+                       + "}\\DIFglsadd{" + depois + "}")
         partes.append(novo[pos:v.desc[0]])
         partes.append(marcada)
         pos = v.desc[1]

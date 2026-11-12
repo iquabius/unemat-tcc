@@ -135,7 +135,8 @@ tira ou enfraquece um elo se pergunta antes.
   título, legenda, nota, realce e citação direta, nem na forma que a
   entrada não imprime (o termo noutro sentido, a forma derivada). No PDF
   do latexdiff, que sai no LuaLaTeX, a descrição que mudou sai inteira
-  duas vezes, a velha no fundo vermelho claro e a nova no verde claro,
+  duas vezes, a velha no fundo vermelho claro, depois do título, e a nova
+  no verde claro, numa linha própria e recuada da largura do título,
   com as palavras que o `difflib` não casa entre os dois lados no tom
   forte, salvo a descrição com um comando que a marca não sabe dividir,
   que sai inteira no tom forte dos dois lados

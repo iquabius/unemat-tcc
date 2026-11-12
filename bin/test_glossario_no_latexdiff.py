@@ -48,9 +48,11 @@ def lado(nome, *corridas):
         "\\DIFgls%s%s{%s}" % (nome, tipo[c[0]], c[1:]) for c in corridas))
 
 
-def troca(velha, nova):
-    """A descrição que muda inteira: a velha e a nova, sem trecho igual."""
-    return lado("del", "+" + velha) + " " + lado("add", "+" + nova)
+def troca(velha, nova, rotulo="a"):
+    """A descrição que muda inteira: a velha, o recuo e a nova, sem trecho
+    igual."""
+    return (lado("del", "+" + velha) + "\\DIFglsrecuo{%s}" % rotulo
+            + lado("add", "+" + nova))
 
 
 TEX = ("\\documentclass{article}\n"
@@ -66,7 +68,8 @@ class Marcar(unittest.TestCase):
         saida = glossario.marcar(velho, novo)
         self.assertIn("description={"
                       + lado("del", "=As ", "+sete",
-                             "= interfaces \\cite[p.~1]{a}.") + " "
+                             "= interfaces \\cite[p.~1]{a}.")
+                      + "\\DIFglsrecuo{nucleo}"
                       + lado("add", "=As ", "+cinco",
                              "= interfaces \\cite[p.~1]{a}.") + "}", saida)
         self.assertIn("name={nucleo}", saida)
@@ -225,7 +228,7 @@ class Marcar(unittest.TestCase):
     def test_porcento_escapado_nao_e_comentario(self):
         velho = verbete("a", "Cem \\% e um.")
         novo = verbete("a", "Cem \\% e dois.")
-        self.assertIn(lado("del", "=Cem \\% e ", "+um.") + " "
+        self.assertIn(lado("del", "=Cem \\% e ", "+um.") + "\\DIFglsrecuo{a}"
                       + lado("add", "=Cem \\% e ", "+dois."),
                       glossario.marcar(velho, novo))
 
