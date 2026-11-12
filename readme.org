@@ -205,10 +205,12 @@
 
    O =git latexdiff= não passa pelo =bin/latexdiff-tcc.sh=: no texto
    apagado, as siglas do glossaries somem, a quebra de parágrafo inserida
-   ou removida sai sem o ¶, o trecho que só ganhou o realce sai apagado
-   e reescrito, um =\emph= apagado pode casar com outro acrescentado
-   parágrafos adiante, numa saída que não compila, e a figura TikZ que
-   mudou sai igual a uma que não mudou.
+   ou removida sai sem o ¶, a removida ainda quebra o parágrafo, o
+   trecho que só ganhou o realce sai apagado e reescrito, um =\emph=
+   apagado pode casar com outro acrescentado
+   parágrafos adiante, numa saída que não compila, a figura TikZ que
+   mudou sai igual a uma que não mudou, e o verbete do glossário
+   pós-textual que mudou sai com a descrição nova e sem marca.
 
 ** Exportar pelo terminal
 
@@ -315,17 +317,20 @@
 
    #+begin_src fish
    bin/latexdiff-ao-vivo.sh            # compara com HEAD, que acompanha os commits
-   bin/latexdiff-ao-vivo.sh . 7975f81  # compara com um sha fixo: o trabalho inteiro
+   bin/latexdiff-ao-vivo.sh . 19ab817d # compara com um sha fixo, o primeiro com o latex/tcc.tex
    VIEW=none bin/latexdiff-ao-vivo.sh  # sem abrir o Evince
    SEGUIR=none bin/latexdiff-ao-vivo.sh  # sem levar o Evince à última edição
    #+end_src
 
-   A cada PDF novo, o Evince vai sozinho até a última edição salva e a
-   destaca: o script compila com SyncTeX, acha a primeira linha do =.tex=
-   do =latexdiff= que mudou desde o PDF anterior e a passa ao Evince pelo
-   D-Bus (=SyncView=, com o =gdbus=). Na comparação não entram os
-   comentários, porque o cabeçalho do =latexdiff= traz a hora dos
-   arquivos, nem os rótulos que o Org ainda sorteia a cada exportação
+   A cada PDF novo, menos o primeiro e o que segue uma troca da BASE
+   (abaixo), o Evince vai sozinho até a última edição salva e a destaca:
+   o script compila com SyncTeX, acha a primeira linha acrescentada ao
+   =.tex= do =latexdiff= desde o PDF anterior e a passa ao Evince pelo
+   D-Bus (=SyncView=, com o =gdbus=); sem linha acrescentada, o Evince
+   fica onde está. Na comparação não entram as
+   linhas acrescentadas que começam por =%=, porque o cabeçalho do
+   =latexdiff= traz a hora dos arquivos, nem os rótulos que o Org ainda
+   sorteia a cada exportação
    (=org1a2b3c4=, o da nota de rodapé citada mais de uma vez ou posta numa
    tabela, no termo de um item ou noutra nota; os títulos têm rótulo fixo,
    seção "Referência a uma seção"). O salto espera 1,5 s pela recarga do
@@ -339,9 +344,12 @@
 
    Contra =HEAD=, o PDF sai sem marcas enquanto a árvore não difere do último
    commit: não há diferença a mostrar. As marcas aparecem na primeira edição
-   salva. A BASE acompanha os commits: a cada segundo o script confere a
-   árvore de =HEAD:texto/latex= e, quando um commit a muda (o da rodada, com os
-   =.tex= exportados), extrai de novo a versão antiga, refaz a nova a partir
+   salva que muda o que o =latexdiff= compara. A BASE acompanha os
+   commits: a cada volta do laço, com um
+   segundo de pausa entre uma e outra, o script confere o =HEAD=; quando
+   ele muda e o commit novo traz no =texto/latex/= uma árvore diferente
+   da da BASE em uso (o do texto, com os =.tex= exportados), extrai de
+   novo a versão antiga, refaz a nova a partir
    da árvore e recompila, sem levar o Evince a lugar nenhum; o PDF fica só
    com o que ainda não foi commitado. Conta só o =texto/latex/=, que é o que a
    versão antiga guarda; o =refs.bib= os dois lados leem da árvore. O
@@ -354,63 +362,76 @@
    =bin/gerar-versao.sh=. Ele também troca =\gls=, =\glspl=, =\Gls= e
    =\Glspl= por versões próprias, para a sigla aparecer no texto apagado
    sem gastar a primeira ocorrência (ADR 0027, L5). A quebra de parágrafo
-   inserida ou removida, que o =latexdiff= não marca, sai como um ¶ no fim
-   do parágrafo que ela fecha, azul e sublinhado na inserida, vermelho e
-   riscado na removida, pelo =bin/marcar-quebras.py=, que diz por quê; as
-   duas quebras continuam no PDF, como no =git diff=. Depois de um título,
+   inserida ou removida, que o =latexdiff= não marca, sai como um ¶ pelo
+   =bin/marcar-quebras.py=, que diz por quê: azul e sublinhado no fim do
+   parágrafo que a quebra inserida fecha, e vermelho e riscado no meio do
+   parágrafo que a removida juntou, que continua sem quebra. As quebras
+   de parágrafo do texto corrido são as do texto novo. Depois de um título,
    de uma tabela ou de uma lista, onde a linha em branco não fecha
    parágrafo, nada sai. O trecho que só ganhou o =\realce= de uma nota sai
-   sem marca de mudança e realçado, pelo =bin/realce-no-latexdiff.py=; o
+   sem marca de mudança e realçado, pelo =bin/realce-no-latexdiff.py=,
+   e o de uma ou duas palavras pode sair como mudado; o
    trecho realçado em que uma palavra mudou sai com as marcas do
-   =latexdiff= e sem o realce. O termo simples de =\emph=, =\textbf=,
-   =\textit= ou =\texttt= conta como uma palavra só, pelo
+   =latexdiff= e sem o realce, e o que tem um comentário sai sem o
+   realce, mesmo sem palavra mudada. O termo simples de
+   =\emph=, =\textbf=, =\textit= ou =\texttt= conta como uma palavra só, pelo
    =bin/fonte-no-latexdiff.py=: o que mudou sai apagado e reescrito
    inteiro, e o que não mudou, colado a uma mudança, pode entrar no bloco
-   dela. O verbete do glossário pós-textual cuja descrição mudou sai com
-   ela inteira duas vezes, a velha em vermelho e a nova em azul, só na
-   cor, pelo =bin/glossario-no-latexdiff.py=: o glossário entra pelo
+   dela. O verbete do glossário pós-textual cuja descrição mudou além de
+   espaço e comentário sai com ela inteira duas vezes, a velha em
+   vermelho e a nova em azul, só na cor, pelo
+   =bin/glossario-no-latexdiff.py=: o glossário entra pelo
    =\loadglsentries= do preâmbulo, que o =latexdiff= não expande nem
-   marca. A figura TikZ que mudou sai duas vezes, pelo
+   marca. A figura TikZ que mudou além de comentário e espaço, quando a
+   velha e a nova formam par, sai duas vezes, pelo
    =bin/figura-no-latexdiff.py=: a velha numa moldura vermelha tracejada e
    a nova numa azul, com as palavras dos nós que saíram e entraram
    pintadas; a figura inteira nova ou apagada sai na moldura dela. Antes,
    ele compila a saída inteira do =latexdiff= com essas figuras (uns 4,3 s
    em 2026-10-29, a cada PDF, enquanto houver figura mudada). Se não
-   compila e a saída sem as figuras compila, o filtro compila cada versão
-   de cada figura sozinha (uns 2,4 s cada): a figura pintada que não
-   compila sai sem pintura, a velha que nem assim compila fica no
+   compila e a saída sem as figuras marcadas compila, o filtro compila
+   cada versão de cada figura sozinha (uns 2,4 s cada): a figura pintada
+   que não compila sai sem pintura, a velha que nem assim compila fica no
    comentário, e a nova sai como "figura alterada"; se a saída ainda
-   falha, ela sai sem as figuras; cada recusa deixa uma linha no
-   =latexdiff.log=. A saída que não compila nem sem as figuras, como a de
-   um =.org= no meio de uma edição, sai com elas.
+   falha, ela sai como sem o filtro, a velha comentada e a nova sem
+   moldura; cada recusa deixa uma linha no
+   =latexdiff.log=. A saída que não compila nem sem as figuras marcadas,
+   como a de um =.org= no meio de uma edição, sai com elas.
 
    Tudo fica em =texto/pdf/ao-vivo/=, fora do git: o PDF
    =latexdiff-ao-vivo.pdf=, a compilação em =build/= e os logs
    =emacs.log=, =latexdiff.log=, =latexmk.log= e =troca.log=, o da troca
-   da BASE. Os =texto/latex/*.tex= da árvore não são tocados: capítulo
-   cujo =.org= não mudou entra pelo =.tex= da árvore. A compilação roda em
-   =build/= e o PDF só é copiado para =latexdiff-ao-vivo.pdf= quando ela
-   termina sem erro; um =.org= no meio de uma edição ou um =refs.bib=
-   quebrado deixam no Evince o último PDF bom, e a correção recompila
-   sozinha (testado em 2026-09-29). O =--shell-escape= do =minted= vem do
+   da BASE. Os =texto/latex/*.tex= da árvore não são tocados: na partida
+   e a cada troca da BASE, o capítulo cujo =.org= e cujo código puxado
+   não são mais novos que o =.tex= dele entra pelo =.tex= da árvore, e o
+   que o script exporta de novo fica com essa exportação até a próxima
+   troca. A compilação roda em
+   =texto/latex/=, com a saída em =build/=, e o PDF só é copiado para
+   =latexdiff-ao-vivo.pdf= quando ela termina sem erro; um =.org= no meio
+   de uma edição ou um =refs.bib= quebrado deixam no Evince o último PDF
+   bom, e a correção recompila sozinha (testado em 2026-09-29). O
+   =--shell-escape= do =minted= vem do
    =latexmkrc= do usuário; sem ele, acrescente
    =-pdflatex='pdflatex --shell-escape %O %S'= à linha do =latexmk= no
    script.
 
    Para levar o Evince a um trecho, o =bin/pagina-no-pdf.py= acha a página com
    o =pdftotext= e a linha no =latexdiff-ao-vivo.tex=, e imprime um comando por
-   ocorrência:
+   ocorrência achada no =.tex=, ou por página, quando não a acha:
 
    #+begin_src fish
    bin/pagina-no-pdf.py "duas partes" "as oito DCs"
    #+end_src
 
-   O comando chama o =bin/evince-na-linha.sh=, que leva o Evince à linha pelo
-   SyncTeX e destaca o trecho. Com a janela aberta, só manda a janela pular,
-   sem o aviso "Evince está pronto" que o =evince -p= dá; fechada, abre o PDF
-   e pula (testado em 2026-10-04). Num PDF sem =.tex= e =.synctex.gz= ao lado,
-   o comando cai para o =evince -p=, pelo número impresso no topo da página
-   (o índice físico =-i= fica um à frente, porque a capa não tem número).
+   O comando por ocorrência chama o =bin/evince-na-linha.sh=, que leva o
+   Evince à linha pelo SyncTeX e destaca o trecho. Com a janela aberta, só
+   manda a janela pular, sem o aviso "Evince está pronto" que o =evince -p=
+   dá; fechada, abre o PDF e pula (testado em 2026-10-04). O comando por
+   página, o do trecho que não se acha no =.tex= ou o de um PDF sem =.tex=
+   e =.synctex.gz= ao lado, chama o =evince= direto, com o =-p= e o número
+   impresso no topo da página, ou, na página sem número, como a capa e a
+   folha de rosto, com o índice físico =-i=, contado desde a primeira
+   página do PDF.
 
    Use poucas palavras seguidas que o =latexdiff= não mudou: no PDF dele,
    o texto apagado fica intercalado com o novo. O comando impresso roda no
