@@ -397,8 +397,8 @@ não juntado é provisório, e a história dele se condensa antes do merge
      lá. As tarefas do ramo já estão nos commits dele (seção "Tarefas");
      o que difere no checkout principal, fora do índice, é exportação do
      banco, que continua lá. Se o jsonl estiver no índice (`git diff
-     --cached --quiet -- .beads/issues.jsonl` falha), ele é de um commit
-     que espera o autor: pare e pergunte. Se não, restaure-o com `git
+     --cached --quiet -- .beads/issues.jsonl` falha), ele pode ser de um
+     commit que espera o autor: pare e pergunte. Se não, restaure-o com `git
      checkout HEAD -- .beads/issues.jsonl` e faça o fast-forward; o
      próximo `bd` o regrava.
      Qualquer outro arquivo modificado lá é do autor: pare e pergunte.
