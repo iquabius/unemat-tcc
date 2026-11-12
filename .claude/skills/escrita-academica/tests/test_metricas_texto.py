@@ -307,6 +307,38 @@ class DescobertaDoGlossario(Projeto):
         f = self.grava("a.org", "x\n")
         self.assertEqual(mt.achar_glossarios(f), [])
 
+    def test_copia_da_compilacao_mais_funda_nao_vence_o_mestre(self):
+        # A compilação copia o mestre e o glossário de antes para uma pasta do
+        # projeto; a cópia velha não pode trocar a forma impressa da sigla.
+        self.com_glossario()
+        self.grava("pdf/ao-vivo/base/latex/siglas.tex",
+                   "\\newglossaryentry{dc}{text={DC}, first={DC velha com mais palavras}}\n")
+        self.grava("pdf/ao-vivo/base/latex/tcc.tex", "\\loadglsentries{siglas}\n")
+        f = self.grava("texto/a.org", "[[gls:dc]].\n")
+        self.assertEqual(mt.achar_glossarios(f), [self.raiz / "latex/siglas.tex"])
+        self.assertEqual(self.texto(f), ["Dimensão Cognitiva (DC), do inglês Cognitive Dimension."])
+
+    def test_cada_documento_usa_o_mestre_mais_perto(self):
+        # Dois documentos no mesmo projeto não juntam os glossários.
+        self.grava("tese/siglas.tex", "\\newglossaryentry{x}{text={X da tese}}\n")
+        self.grava("tese/tese.tex", "\\loadglsentries{siglas}\n")
+        self.grava("artigo/latex/siglas.tex", "\\newglossaryentry{x}{text={X do artigo}}\n")
+        self.grava("artigo/latex/artigo.tex", "\\loadglsentries{siglas}\n")
+        tese = self.grava("tese/cap.org", "[[gls:x]].\n")
+        artigo = self.grava("artigo/cap.org", "[[gls:x]].\n")
+        self.assertEqual(mt.achar_glossarios(tese), [self.raiz / "tese/siglas.tex"])
+        self.assertEqual(mt.achar_glossarios(artigo), [self.raiz / "artigo/latex/siglas.tex"])
+        self.assertEqual(self.texto(artigo), ["X do artigo."])
+
+    def test_mestres_a_mesma_distancia_juntam_os_glossarios(self):
+        self.com_glossario()
+        self.grava("termos/termos.tex", "\\newglossaryentry{t}{text={termo}}\n")
+        self.grava("termos/mestre.tex", "\\loadglsentries{termos}\n")
+        f = self.grava("texto/a.org", "[[gls:t]] e [[gls:pr]].\n")
+        self.assertEqual(mt.achar_glossarios(f), [self.raiz / "latex/siglas.tex",
+                                                  self.raiz / "termos/termos.tex"])
+        self.assertEqual(self.texto(f), ["termo e programação reativa (PR)."])
+
     def test_opcao_glossario_tem_precedencia(self):
         self.com_glossario()
         outro = self.grava("outro.tex", "\\newglossaryentry{x}{text={X}}\n")

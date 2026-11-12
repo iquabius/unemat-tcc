@@ -187,17 +187,26 @@ def ler_glossario(caminho):
 
 
 def achar_glossarios(arquivo):
-    """Arquivos de entradas: os de --glossario ou, sem eles, os que um documento mestre
-    do projeto (a pasta acima do arquivo que tem .git) carrega com \\loadglsentries,
-    num .tex ou num #+LATEX_HEADER de .org, relativos à pasta do mestre."""
+    """Arquivos de entradas: os de --glossario ou, sem eles, os que os mestres carregam
+    com \\loadglsentries, relativos à pasta do mestre.
+
+    A busca desce da raiz do projeto (a primeira pasta com .git, da do arquivo para
+    cima, ou a do arquivo, se nenhuma tiver), sem as pastas que começam com ponto,
+    node_modules, build e tmp, e lê cada .tex e .org que se abre em UTF-8, sem o que
+    vem depois de um % sem barra invertida antes. Mestre é o arquivo que ali carrega um arquivo de entradas
+    que existe. Valem só os mestres das pastas mais perto do arquivo, contando as
+    pastas que se sobem e se descem de uma à outra, e os empatados juntos: a cópia dos
+    fontes que uma ferramenta deixa numa pasta mais longe do arquivo que o original
+    fica de fora."""
     if GLOSSARIO_OPCAO:
         return GLOSSARIO_OPCAO
     pasta = Path(arquivo).resolve().parent
     raiz = next((p for p in [pasta, *pasta.parents] if (p / ".git").exists()), pasta)
-    achados = []
+    mestres = []   # (distância, glossários que os mestres da pasta carregam)
     for d, subs, nomes in os.walk(raiz):
-        subs[:] = [s for s in subs if not s.startswith(".") and s not in ("node_modules", "build", "tmp")]
-        for nome in nomes:
+        subs[:] = sorted(s for s in subs if not s.startswith(".") and s not in ("node_modules", "build", "tmp"))
+        carrega = []
+        for nome in sorted(nomes):
             if not nome.endswith((".tex", ".org")):
                 continue
             try:
@@ -211,8 +220,17 @@ def achar_glossarios(arquivo):
                     alvo = Path(d) / m.group(1).strip()
                     if not alvo.suffix:
                         alvo = alvo.with_suffix(".tex")
-                    if alvo.is_file() and alvo not in achados:
-                        achados.append(alvo)
+                    if alvo.is_file() and alvo not in carrega:
+                        carrega.append(alvo)
+        if carrega:
+            comum = len(Path(os.path.commonpath([pasta, d])).parts)
+            distancia = len(pasta.parts) + len(Path(d).parts) - 2 * comum
+            mestres.append((distancia, carrega))
+    perto = min((distancia for distancia, _ in mestres), default=None)
+    achados = []
+    for distancia, carrega in mestres:
+        if distancia == perto:
+            achados += [a for a in carrega if a not in achados]
     return achados
 
 
@@ -994,7 +1012,8 @@ def main():
                     help="tabela por parágrafo; com N, compara o total com N palavras")
     ap.add_argument("--glossario", action="append", default=[], metavar="ARQUIVO.tex",
                     help="entradas do glossaries (\\newglossaryentry, \\newacronym); sem a opção, "
-                         "as que um .tex do projeto carrega com \\loadglsentries")
+                         "as que o mestre do projeto (.tex ou .org com \\loadglsentries) "
+                         "mais perto do arquivo carrega (os empatados juntos)")
     ap.add_argument("--parte", action="append", choices=PARTES, default=[],
                     help="regras da parte (repetível); troca o relatório geral pelas regras")
     ap.add_argument("--linhas", metavar="INI-FIM",
