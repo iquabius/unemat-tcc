@@ -368,8 +368,9 @@
    sem marca de mudança e realçado, pelo =bin/realce-no-latexdiff.py=,
    e o de uma ou duas palavras pode sair como mudado; o
    trecho realçado em que uma palavra mudou sai com as marcas do
-   =latexdiff= e sem o realce. O termo simples de =\emph=, =\textbf=,
-   =\textit= ou =\texttt= conta como uma palavra só, pelo
+   =latexdiff= e sem o realce, e o que tem um comentário sai sem o
+   realce, mesmo sem palavra mudada. O termo simples de
+   =\emph=, =\textbf=, =\textit= ou =\texttt= conta como uma palavra só, pelo
    =bin/fonte-no-latexdiff.py=: o que mudou sai apagado e reescrito
    inteiro, e o que não mudou, colado a uma mudança, pode entrar no bloco
    dela. O verbete do glossário pós-textual cuja descrição mudou sai com
