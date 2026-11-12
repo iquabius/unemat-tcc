@@ -82,9 +82,9 @@ o Solid cancela a requisição anterior quando chega uma nova?" se busca;
 "como fazer o Login no Solid" não.
 
 Anote a versão fixada (o `package.json` da pasta) e a resolvida (o
-`package-lock.json`). Tecnologia ainda sem pasta, como as da terceira
-rodada antes da implementação: a versão que a tarefa ou o protótipo
-fixou, e o aviso de que ela pode mudar.
+`package-lock.json`). Biblioteca ainda sem pasta, como o Effect e o
+RxJS da terceira rodada antes da implementação: a versão que a tarefa
+ou o protótipo fixou, e o aviso de que ela pode mudar.
 
 ## 2. A busca, nível por nível
 

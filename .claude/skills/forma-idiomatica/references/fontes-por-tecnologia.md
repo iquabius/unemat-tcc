@@ -1,4 +1,4 @@
-# Onde começa cada nível, por tecnologia
+# Onde começa cada nível, por tecnologia e por biblioteca
 
 Ponto de partida da busca (seção "A busca, nível por nível" da
 skill), e não a lista das fontes: cada link se abre e se confere na
@@ -8,9 +8,10 @@ vem sempre do
 as que aparecem aqui são as de 2026-11-10 e servem só para avisar
 quando um site documentar outra versão maior.
 
-Quais tecnologias estão no núcleo é do
-`interfaces-graficas/AGENTS.md`, e não desta lista: tecnologia nova ganha
-uma seção aqui no ramo que a traz.
+Quais tecnologias estão no núcleo, e quais bibliotecas entram na
+terceira rodada, é do `interfaces-graficas/AGENTS.md`, e não desta
+lista: a tecnologia ou a biblioteca nova ganha uma seção aqui no ramo
+que a traz.
 
 Nos níveis 2 a 4, "a conferir" quer dizer que a cobertura daquela
 tecnologia não foi conferida ao escrever esta referência: a primeira
