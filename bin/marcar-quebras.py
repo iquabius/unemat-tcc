@@ -21,9 +21,9 @@ com as linhas em branco que vêm junto dele, é a única fonte de linha em
 branco num bloco. Ele põe, antes da primeira linha em branco de cada
 sequência delas (o LaTeX lê a sequência como uma quebra só),
 \\ifhmode\\DIFadd{\\P}\\fi ou \\ifhmode\\DIFdel{\\P}\\ \\fi (QUEBRA), também
-nos blocos FL dos floats, porque o estilo UNDERLINE define \\DIFaddFL como
-\\DIFadd: o ¶ sai azul e sublinhado na quebra inserida, no fim do
-parágrafo que ela fecha, e vermelho e riscado na removida, como as
+nos blocos FL dos floats, porque o estilo de floats FLOATSAFE define
+\\DIFaddFL como \\DIFadd: o ¶ sai azul e sublinhado na quebra inserida,
+no fim do parágrafo que ela fecha, e vermelho e riscado na removida, como as
 palavras. Na removida, cada linha em branco da sequência vira um "%", que
 não quebra nada, e o parágrafo continua: o ¶ fica entre a última palavra
 do parágrafo de antes e a primeira do de depois, no mesmo parágrafo, sem
