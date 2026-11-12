@@ -1,13 +1,25 @@
 #+title: satyanarayan2014: Satyanarayan, Wongsuphasawat e Heer (2014), Declarative Interaction Design for Data Visualization
 #+startup: overview
 
-* [[file:../intro.org::Nenhum desses trabalhos compara, sobre as mesmas interfaces][intro: Nenhum desses trabalhos compara, sobre as mesmas interfaces]], p. 669 e 676-677 (os casos mais próximos)
+* [[file:../intro.org::Nenhum desses trabalhos compara, sobre as mesmas interfaces][intro: Nenhum desses trabalhos compara, sobre as mesmas interfaces]], p. 669-670 e 676-677 (os casos mais próximos)
 - Frase: “Os casos mais próximos avaliam pelas DCs, na web, uma notação
-  proposta pelos próprios autores. Um é uma gramática de visualização em
-  que a interação se escreve com signals, e não com callbacks
-  imperativos, confrontada de modo geral com a prática corrente
-  (Satyanarayan et al., 2014, p. 669 e 676-677).”
-- Trecho: “a visualization specification to be rendered in a browser
+  proposta pelos próprios autores. Uma é a extensão do Vega, gramática de
+  visualização escrita em JSON, em que a interação se escreve com
+  /signals/ (Satyanarayan et al., 2014, p. 669-670 e 676-677) [...].” Em
+  2026-11-11, no corte da introdução, saíram os /callbacks/ e a prática
+  corrente, que a seção 2 diz, e entraram o nome e o formato, para o
+  leitor não tomar a notação por uma ferramenta visual como o Lyra, que a
+  fonte só cita (decisão do autor, opção B′). Até então: “Um é uma
+  gramática de visualização em que a interação se escreve com signals, e
+  não com callbacks imperativos, confrontada de modo geral com a prática
+  corrente (Satyanarayan et al., 2014, p. 669 e 676-677).”
+- Trecho: “We instantiate this model through reactive extensions to Vega,
+  a JSON-based visualization grammar [36]” (p. 670); “Vega’s declarative
+  format has facilitated integration into a variety of systems, including
+  graphical design tools [34]”, com [34] o Lyra, “an interactive
+  visualization design environment”, e “we also hope to spur study into
+  alternate, non-textual, ways of specifying interactions” (p. 677); e
+  “a visualization specification to be rendered in a browser
   using HTML5 Canvas or Scalable Vector Graphics (SVG)”; “For custom
   interactions, designers must instead author imperative event handling
   callbacks.”; “Interactions can also be composed into arbitrary reactive
@@ -18,13 +30,15 @@
   (p. 676); “our model introduces some hidden dependencies and decreases
   visibility. However, we believe these are outweighed by the increase in
   specification consistency [...] and the decrease in viscosity” (p. 677)
-- Lido em: =acervo/satyanarayan2014-declarative-interaction.pdf=, p. 1, 8 e 9 do PDF (p. 669, 676 e 677).
+- Lido em: =acervo/satyanarayan2014-declarative-interaction.pdf=, p. 1, 2, 8 e 9 do PDF (p. 669, 670, 676 e 677).
 - Observação: “de modo geral” segue o “primarily” e os exemplos: o
   código da seção de discussão é todo em Vega, e o lado do D3 fica em
   prosa (p. 675-677). A avaliação com usuários fica como próximo passo
   (p. 677). Entrou na lacuna pela opção E do elo 1, decisão do autor de
-  2026-11-05, com a redação A de 2026-11-09.
-- Conferido: 2026-11-09.
+  2026-11-05, com a redação A de 2026-11-09. “Escrita em JSON” segue o
+  “JSON-based” e a Figura 1, “A JSON specification for a bar chart”
+  (p. 670).
+- Conferido: 2026-11-09; a p. 670 e a referência ao Lyra, em 2026-11-11.
 * [[file:../modelos.org::avaliaram com usuários duas][modelos: avaliaram com usuários duas]], p. 669 e 676-677 (a notação avaliada)
 - Frase: “Satyanarayan et al. (2014, p. 669 e 676-677) avaliam por um
   subconjunto das DCs a extensão que propuseram à gramática de

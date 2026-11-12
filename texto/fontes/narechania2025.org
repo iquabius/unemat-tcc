@@ -22,10 +22,15 @@
 - Conferido: 2026-11-01.
 * [[file:../intro.org::Nenhum desses trabalhos compara, sobre as mesmas interfaces][intro: Nenhum desses trabalhos compara, sobre as mesmas interfaces]] (os casos mais próximos)
 - Frase: “Os casos mais próximos avaliam pelas DCs, na web, uma notação
-  proposta pelos próprios autores. [...] O outro é um conjunto de
-  controles de interface escrito em Angular e estendido depois em React,
-  e não a notação do React, em que esses controles se escrevem
-  (Narechania et al., 2025; Verma; Odak; Narechania, 2026).”
+  proposta pelos próprios autores. [...]; a outra, um conjunto de
+  controles de interface feito em Angular e em React, que não avalia a
+  notação do React (Narechania et al., 2025; Verma; Odak; Narechania,
+  2026).” Em 2026-11-11, no corte da introdução, “escrito em Angular e
+  estendido depois em React, e não a notação do React, em que esses
+  controles se escrevem” passou a esta forma, que segue a da seção 2,
+  “feita em Angular e em React”; que a versão em React seja uma extensão
+  está na observação da entrada de Verma, Odak e Narechania (2026)
+  (decisão do autor, opção B′).
 - Trecho: “We present ProvenanceWidgets, a Javascript library of UI
   control elements such as radio buttons, checkboxes, and [...]” (resumo,
   p. 1 da cópia); “We self-assess our library from a developer standpoint
