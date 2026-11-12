@@ -253,7 +253,7 @@ autor se ele dita a célula.
 
 **O `README.org` de cada pasta lida.** Antes de escrever o guia, leia o
 `README.org` de cada pasta de implementação ou de versão da rodada, o
-registro que o agente que a fez escreveu
+registro que os agentes que a fizeram ou mudaram escreveram
 (`interfaces-graficas/AGENTS.md`, seção "Receita, fontes e registro de
 cada mudança"): a receita e o desvio dela, as APIs escolhidas e
 recusadas, o que o teste pegou e, na mudança da segunda e da terceira
