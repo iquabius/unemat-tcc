@@ -62,10 +62,10 @@
 - Observação: as sete interfaces estão na p. 11 (entrada do §17); Kiss as
   chama de /case studies/, e o 7GUIs, de /tasks/.
 - Conferido: 2026-10-06.
-* [[file:../intro.org::também propôs, como trabalho futuro][intro: também propôs, como trabalho futuro]], p. 103-104
-- Frase: “Kiss (2014, p. 103-104) também propôs, como trabalho futuro,
-  estender ou modificar as interfaces com requisitos novos, sem inchá-las
-  demais.” “As interfaces” traduz os /case studies/ de Kiss, como o resto
+* [[file:../intro.org::Além de comparar os /frameworks/ do navegador][intro: Além de comparar os frameworks do navegador]], p. 103-104
+- Frase: “Além de comparar os /frameworks/ do navegador, Kiss (2014,
+  p. 103-104) propôs, como trabalho futuro, estender ou modificar as
+  interfaces com requisitos novos, sem inchá-las demais.” “As interfaces” traduz os /case studies/ de Kiss, como o resto
   desta matriz (GLOSSARY.md, Interface). Até 2026-11-02, “Além disso,
   Kiss (2014, p. 103-104) propôs [...], ou, em vez disso, estudar outras
   bem maiores, para ver se uma abordagem escala, estas sem análise
@@ -73,8 +73,12 @@
   trabalhos compara”; no corte do que vem antes dos objetivos, saiu a
   outra estratégia, a dos casos bem maiores, que este trabalho não segue,
   com a ressalva que vale só para ela, e o parágrafo se dividiu entre a
-  lacuna e as subperguntas (decisão do autor). O “também” retoma a p. 104
-  do parágrafo anterior, “Para descrever as propriedades de uma notação”.
+  lacuna e as subperguntas (decisão do autor). Até 2026-11-13, um
+  “também” retomava a p. 104 do parágrafo “Para descrever as propriedades
+  de uma notação”; depois que a ressalva de Kiss (p. 5) foi para logo
+  antes, ele podia soar como somado a ela, e o antecedente passou a vir
+  por extenso, “Além de comparar os /frameworks/ do navegador” (decisão
+  do autor).
 - Trecho: “The following additional aspects could be taken into
   consideration for an extended resp. modified set of case studies: • An
   asynchronous requirement [...]” (p. 103); “Of course, the difficulty lies
