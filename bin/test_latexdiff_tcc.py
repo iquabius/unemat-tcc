@@ -26,9 +26,11 @@ preâmbulo, sem e com o minted do TCC, que pede o shell escape na
 compilação de teste, a pintada no argumento de cor de um comando do
 documento, a de dentro da matemática, a que aloca um comprimento, que só
 compila uma vez, a do argumento do \\textbf e a cujo \\newlength saiu
-dela. O GlossarioMudado é um verbete do glossário com outra descrição e
-outro que saiu junto do uso dele, que o bin/glossario-no-latexdiff.py
-marca no lugar do \\loadglsentries, e a marca chama o \\dif@abre e o
+dela. O EnunciadoDaPerguntaMudado é a P1 reescrita em 626eac41, com
+o \\glspl no enunciado do \\pergunta. O GlossarioMudado é um verbete
+do glossário com outra descrição e outro que saiu junto do uso dele,
+que o bin/glossario-no-latexdiff.py marca no lugar do
+\\loadglsentries, e a marca chama o \\dif@abre e o
 \\dif@fecha do bin/anotar-latexdiff.py; o GlossarioQueContinua compila
 uma descrição nova que passa à página seguinte com o preâmbulo do montar
 dele, e confere que a página da continuação entra no PDF só com as
@@ -459,6 +461,62 @@ class DeclaracaoQueSaiuDaFigura(Latexdiff):
         # Cada versão compila sozinha, e o documento com elas, não.
         self.assertNotIn("figura=", sem_comentarios(self.tex))
         self.assertIn("não compila com as figuras", self.erros)
+
+
+# O \pergunta e o pdfcomment como na classe do TCC (texto/latex/unemat-comp.cls).
+PERGUNTA = ("\\usepackage{hyperref}\n\\usepackage{glossaries}\n"
+            "\\newglossaryentry{dc}{name={DC}, plural={DCs},\n"
+            "  description={dimensão cognitiva}}\n"
+            "\\usepackage{pdfcomment}\n"
+            "\\pdfstringdefDisableCommands{%\n"
+            "  \\def\\gls#1{\\glsentrytext{#1}}\\def\\glspl#1{\\glsentryplural{#1}}}\n"
+            "\\newcommand*{\\pergunta}[3]{\\pdftooltip{\\hyperlink{perg:#1}{#2}}{#3}}\n")
+P1_VELHA = ("pelas \\glspl{dc}, como difere a usabilidade da notação do código "
+            "de interfaces gráficas entre modelos de programação que vão do "
+            "imperativo ao declarativo na propagação, do estado aos derivados e "
+            "à tela, e na orquestração, do evento ao estado?")
+P1_NOVA = ("pelas \\glspl{dc}, como difere a usabilidade da notação do código "
+           "de interfaces gráficas entre modelos de programação que respondem à "
+           "combinação de fluxos de eventos e ao gerenciamento de estado de "
+           "modos que vão do imperativo ao declarativo?")
+
+
+def pergunta(enunciado):
+    return documento(f"""\
+    \\hypertarget{{perg:p1}}{{}}Pergunta-se: \\gls{{dc}}.
+
+    A \\pergunta{{p1}}{{P1}}{{{enunciado}}} é exploratória, e a
+    \\pergunta{{p11}}{{P1.1}}{{Como muda essa diferença?}} também.
+    """, PERGUNTA)
+
+
+class EnunciadoDaPerguntaMudado(Latexdiff):
+    """A P1 de b6b6c796 e a de 626eac41, com o \\glspl no enunciado: o
+    \\pergunta apagado ia para o comentário %DIFDELCMD, de onde o \\DELglspl
+    saía com a chave do fim, e o LuaLaTeX parava em "Too many }'s".
+    Declarado seguro, o \\pergunta velho sai inteiro no \\DIFdel e o novo
+    no \\DIFadd, o que não mudou sai sem marca, e a sigla fica no balão."""
+    CASO = (pergunta(P1_VELHA), pergunta(P1_NOVA))
+    MOTOR = "lualatex"
+
+    def test_compila_nos_dois_motores_com_a_sigla_no_balao(self):
+        # Sem o \pdfstringdefDisableCommands do script, o hyperref tira o
+        # \DELglspl e o \ADDglspl do balão, com este aviso.
+        for motor in ("lualatex", "pdflatex"):
+            log = self.compila(motor=motor)
+            self.assertNotIn("Token not allowed", log, motor)
+
+    def test_velha_e_nova_inteiras_na_marca(self):
+        texto = sem_comentarios(self.tex)
+        self.assertNotIn("DIFDELCMD", self.tex)
+        velha = P1_VELHA.replace("\\glspl", "\\DELglspl")
+        nova = P1_NOVA.replace("\\glspl", "\\ADDglspl")
+        self.assertRegex(texto, r"\\DIFdel\{\\pergunta\{p1\}\{P1\}\{"
+                         + re.escape(velha) + r"\}\s*\}")
+        self.assertRegex(texto, r"\\DIFadd\{\\pergunta\{p1\}\{P1\}\{"
+                         + re.escape(nova) + r"\}\s*\}")
+        self.assertIn("\\pergunta{p11}{P1.1}{Como muda essa diferença?} também",
+                      texto)
 
 
 def verbete(rotulo, descricao):

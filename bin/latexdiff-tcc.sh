@@ -17,8 +17,8 @@
 # comentada e a nova inteira, e o bin/figura-no-latexdiff.py mostra as duas
 # (abaixo). O git latexdiff do readme.org repete o --packages e o
 # PICTUREENV, sem as siglas, as figuras, o ¶ das quebras com a fusão da
-# removida, os marcadores do realce, a troca dos comandos de fonte e a
-# marca dos verbetes do glossário; lá, o
+# removida, os marcadores do realce, a troca dos comandos de fonte, a
+# marca dos verbetes do glossário e o \pergunta seguro; lá, o
 # --exclude-safecmd=realce deixa o \realce fora do \DIFadd, e o trecho que
 # só ganhou o realce sai apagado e reescrito.
 #
@@ -103,6 +103,20 @@
 # argumento, que não compila. O bin/fonte-no-latexdiff.py, antes do latexdiff,
 # troca o termo simples por \TCCemph{termo}, um comando seguro que o
 # latexdiff não divide (--append-safecmd), e depois devolve o nome.
+#
+# Perguntas de pesquisa (\pergunta{p1}{P1}{enunciado}, ADR 0046): como
+# comando que o latexdiff não conhece, a pergunta apagada ia para um
+# comentário %DIFDELCMD, linha por linha, e o \glspl do enunciado, trocado
+# pelo \DELglspl, saía do comentário com a chave do fim, que o TeX não
+# fechava ("Too many }'s"). Declarado seguro (--append-safecmd), o
+# \pergunta entra inteiro no \DIFdel e no \DIFadd: o enunciado que mudou
+# sai como o rótulo apagado, com o balão do velho, e o acrescentado, com
+# o do novo. No balão, uma string do PDF, o \DELgls... e o \ADDgls... fazem
+# o que o \gls... correspondente faz ali; sem isso, o hyperref tiraria o
+# comando ("Token not allowed in a PDF string"), e o balão mostraria o
+# rótulo (dc) no lugar da sigla. A classe só redefine ali o \gls e o
+# \glspl (\pdfstringdefDisableCommands), e o \Gls e o \Glspl continuam
+# dando o rótulo, com ou sem o latexdiff.
 set -euo pipefail
 MOTOR=${3:-pdflatex}
 case "$#:$MOTOR" in
@@ -133,7 +147,7 @@ copiar "$2" "$TMP/novo"
 find "$TMP" -name '*.tex' -exec "$BIN/fonte-no-latexdiff.py" antes {} +
 
 latexdiff --flatten --packages=biblatex --config="$PICT" --config="$SIGLAS" \
-    --append-safecmd='TCC[a-z]+' \
+    --append-safecmd='TCC[a-z]+|pergunta' \
     "$TMP/velho/$(basename "$1")" "$TMP/novo/$(basename "$2")" |
   "$BIN/fonte-no-latexdiff.py" depois |
   "$BIN/realce-no-latexdiff.py" depois |
@@ -166,6 +180,10 @@ latexdiff --flatten --packages=biblatex --config="$PICT" --config="$SIGLAS" \
     print "\\providecommand{\\DELglspl}[2][]{\\DIFdel{\\glsentryplural{#2}}}"
     print "\\providecommand{\\DELGls}[2][]{\\DIFdel{\\Glsentrytext{#2}}}"
     print "\\providecommand{\\DELGlspl}[2][]{\\DIFdel{\\Glsentryplural{#2}}}"
+    # No balão do \pergunta, uma string do PDF, como o \gls... de lá.
+    print "\\ifdefined\\pdfstringdefDisableCommands\\pdfstringdefDisableCommands{%"
+    print "  \\def\\ADDgls{\\gls}\\def\\ADDglspl{\\glspl}\\def\\ADDGls{\\Gls}\\def\\ADDGlspl{\\Glspl}%"
+    print "  \\def\\DELgls{\\gls}\\def\\DELglspl{\\glspl}\\def\\DELGls{\\Gls}\\def\\DELGlspl{\\Glspl}}\\fi"
     print "%DIF FIM DAS SIGLAS"
     feito = 1
   }

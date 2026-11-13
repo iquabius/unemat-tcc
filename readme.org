@@ -209,8 +209,10 @@
    trecho que só ganhou o realce sai apagado e reescrito, um =\emph=
    apagado pode casar com outro acrescentado
    parágrafos adiante, numa saída que não compila, a figura TikZ que
-   mudou sai igual a uma que não mudou, e o verbete do glossário
-   pós-textual que mudou sai com a descrição nova e sem marca.
+   mudou sai igual a uma que não mudou, o verbete do glossário
+   pós-textual que mudou sai com a descrição nova e sem marca, e a
+   pergunta de pesquisa cujo enunciado mudou sai só com o rótulo novo,
+   sem marca, e o velho fica num comentário.
 
 ** Exportar pelo terminal
 
@@ -385,7 +387,13 @@
    =\emph=, =\textbf=, =\textit= ou =\texttt= conta como uma palavra só, pelo
    =bin/fonte-no-latexdiff.py=: o que mudou sai apagado e reescrito
    inteiro, e o que não mudou, colado a uma mudança, pode entrar no bloco
-   dela. O verbete do glossário pós-textual cuja descrição mudou além de
+   dela. A pergunta de pesquisa (=\pergunta=, ADR 0046) cujo enunciado
+   mudou sai com o rótulo duas vezes, o velho apagado, com o balão do
+   enunciado velho, e o novo acrescentado, com o do novo, porque o
+   =bin/latexdiff-tcc.sh= a declara segura: o PDF não mostra quais
+   palavras do enunciado mudaram, que a frase da introdução com a
+   pergunta por extenso mostra. O verbete do glossário pós-textual cuja
+   descrição mudou além de
    espaço e comentário sai com ela inteira duas vezes, a velha no fundo
    vermelho claro, depois do título, e a nova no verde claro, numa linha
    própria e recuada da largura do título, para quebrar as linhas onde o
