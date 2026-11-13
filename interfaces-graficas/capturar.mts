@@ -121,7 +121,8 @@ async function procurarSumidas(
   }
 }
 
-// As fontes vêm do fonts.conf daqui, para a imagem não depender da máquina.
+// As famílias das fontes vêm do fonts.conf daqui, para não dependerem da
+// máquina; o hinting e a versão de cada fonte continuam vindo do sistema.
 const navegador = await chromium.launch({
   env: {
     ...process.env,
