@@ -65,3 +65,19 @@
   responses” (p. 4)
 - Lido em: =acervo/meyerovich2009-flapjax.pdf=.
 - Conferido: 2026-11-04.
+* [[file:../modelos.org::Nas linguagens imperativas, o estado é][modelos: Nas linguagens imperativas, o estado é]], p. 2-3 (o cronômetro com /callbacks/)
+- Frase: “No cronômetro do Código N, o valor só se escreve na tela no
+  /callback/ do relógio, e o /callback/ do botão que zera o tempo altera
+  =elapsedTime= sem escrever a atualização da tela (Meyerovich et al.,
+  2009, p. 2-3).”
+- Trecho: o cronômetro da Figure 1, “Elapsed Time in JavaScript”, em que
+  só =doEverySecond= escreve =curTime= e =resetElapsed= faz
+  =elapsedTime = 0= (p. 2); “the program resets elapsedTime but not does
+  propagate it to the screen” (p. 3)
+- Lido em: =acervo/meyerovich2009-flapjax.pdf=; a cópia da ACM imprime as
+  páginas de 1 a 20, iguais às do PDF.
+- Observação: a listagem =code:cronometro-callbacks=
+  (=texto/codigo/cronometro-callbacks.js=) copia a Figure 1 como está,
+  com o =timerID= declarado e o =timerId= atribuído do original. A legenda
+  dá a fonte pela p. 2.
+- Conferido: 2026-11-13.

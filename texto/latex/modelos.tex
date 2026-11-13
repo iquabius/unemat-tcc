@@ -134,6 +134,10 @@ Numa interface, é o programador quem escreve essa ordem: para cada alteração
 de estado, ele precisa escrever a atualização de tudo o que depende do valor
 alterado, e esse código é complexo e propenso a erros, como o que muda o
 estado na hora errada ou na ordem errada \cite[p. 52:2]{bainomugisha2013}.
+No cronômetro do Código \ref{code:cronometro-callbacks}, o valor só se
+escreve na tela no \emph{callback} do relógio, e o \emph{callback} do botão que zera o
+tempo altera \texttt{elapsedTime} sem escrever a atualização da tela
+\cite[p. 2-3]{meyerovich2009}.
 Numa loja, o código do carrinho que trata o produto novo é também o que manda
 a fatura atualizar os próprios dados \cite[p. 43]{medeiros2016}.
 Na literatura, esse problema de gerenciar os \emph{callbacks} ficou conhecido como
@@ -141,6 +145,29 @@ Na literatura, esse problema de gerenciar os \emph{callbacks} ficou conhecido co
 Para \textcite[p. 929]{edwards2009}, boa parte da sequência que o
 programador escreve poderia ficar a cargo da execução, ao menos nas
 \glspl{aplicacao}.
+
+\begin{listing}[htbp]
+\caption{\label{code:cronometro-callbacks}O cronômetro com \emph{callbacks}, em JavaScript.}
+\begin{minted}[]{javascript}
+var timerID = null;
+var elapsedTime = 0;
+function doEverySecond() {
+  elapsedTime += 1;
+  document.getElementById("curTime")
+    .innerHTML = elapsedTime; }
+function startTimer() {
+  timerId = setInterval("doEverySecond()", 1000); }
+function resetElapsed() {
+  elapsedTime = 0; }
+
+<body onload="startTimer()">
+<input id="reset" type="button" value="Reset"
+  onclick="resetElapsed()"/>
+<div id="curTime"> </div>
+</body>
+\end{minted}
+{\centering\small Fonte: \textcite[p.~2]{meyerovich2009}.\par}
+\end{listing}
 
 O código sequencial tem o problema oposto ao do \emph{callback}: a linguagem obriga
 a fixar a ordem de execução mesmo quando ela não importa, e quem lê precisa

@@ -140,6 +140,10 @@ trabalhos relacionados.
   de estado, ele precisa escrever a atualização de tudo o que depende do valor
   alterado, e esse código é complexo e propenso a erros, como o que muda o
   estado na hora errada ou na ordem errada [[cite:bainomugisha2013][p. 52:2]].
+  No cronômetro do Código [[ref:code:cronometro-callbacks]], o valor só se
+  escreve na tela no /callback/ do relógio, e o /callback/ do botão que zera o
+  tempo altera =elapsedTime= sem escrever a atualização da tela
+  [[cite:meyerovich2009][p. 2-3]].
   Numa loja, o código do carrinho que trata o produto novo é também o que manda
   a fatura atualizar os próprios dados [[cite:medeiros2016][p. 43]].
   Na literatura, esse problema de gerenciar os /callbacks/ ficou conhecido como
@@ -147,6 +151,11 @@ trabalhos relacionados.
   Para [[textcite:edwards2009][p. 929]], boa parte da sequência que o
   programador escreve poderia ficar a cargo da execução, ao menos nas
   [[glspl:aplicacao]].
+
+  #+CAPTION: O cronômetro com /callbacks/, em JavaScript.
+  #+NAME: code:cronometro-callbacks
+  #+ATTR_LATEX: :fonte "\textcite[p.~2]{meyerovich2009}."
+  #+INCLUDE: "codigo/cronometro-callbacks.js" src javascript :trecho "listagem"
 
   O código sequencial tem o problema oposto ao do /callback/: a linguagem obriga
   a fixar a ordem de execução mesmo quando ela não importa, e quem lê precisa
