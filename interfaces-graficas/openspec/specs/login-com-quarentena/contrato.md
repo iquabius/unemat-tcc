@@ -25,8 +25,10 @@ outras abas, que abre com a tela.
 - **Lit**: `@state()` para os cinco estados da tela, inclusive os
   segundos, que o Web Component guarda como estado da coordenação e que
   a tela mostra; campos privados para a coordenação.
-- **React**: `useState` para os cinco, e `useRef` para a tentativa.
-- **Solid**: *signals* para os cinco, e uma variável para a tentativa.
+- **React**: `useState` para os cinco, e `useRef` para a tentativa e o
+  canal.
+- **Solid**: *signals* para os cinco, uma variável para a tentativa e
+  uma constante para o canal.
 
 ## Derivado
 
