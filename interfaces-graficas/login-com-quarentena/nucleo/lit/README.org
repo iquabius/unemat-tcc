@@ -65,9 +65,10 @@ contrato de responsabilidades, o =contrato.md= ao lado dela.
       o tratador do Entrar.
 
    Rota não tomada: o =.type=${...}=, a expressão de propriedade, no
-   lugar do atributo. O =AGENTS.md= das interfaces pede o =.value= só
-   quando o programa troca o texto que o usuário editou; o =type= não é
-   editado pelo usuário, e o atributo muda o campo.
+   lugar do atributo. O =AGENTS.md= das interfaces pede o =.value=
+   quando o programa troca o texto que o usuário editou, e a Reserva o
+   usa também ao abrir; o =type= não é editado pelo usuário, e o
+   atributo muda o campo.
 
 ** Decisões e APIs
 
