@@ -25,7 +25,7 @@ achar as fontes que mais pesam, pela tabela "Fontes centrais".
 | O que se compara: modelo de programação e notação | `texto/intro.org`, `texto/modelos.org` | `docs/paradigma-modelo-e-notacao.md`; os termos, no `GLOSSARY.md` |
 | Método: o rótulo, as DCs, as rodadas, o tamanho das interfaces | `texto/intro.org`, metodologia | `docs/metodo-da-avaliacao.md`; o que se controla, em `docs/delineamento.md`; o que cada interface exige e cada par cobre, em `docs/exigencias-de-coordenacao.md`; as duas comparações e o que apoia a viscosidade, em `docs/duas-comparacoes.md` |
 | Análise por DC | `texto/comparacao.org` | `docs/metodo-da-avaliacao.md`, seção "Como as fontes aplicaram as DCs a código, e as armadilhas"; `docs/achados-das-implementacoes.md`; `docs/exigencias-de-coordenacao.md`, seção "Mapa por interface"; a skill `avaliacao-pelas-dcs` |
-| Capítulo de programação | `texto/modelos.org` | `docs/paradigma-modelo-e-notacao.md`, `docs/bibliografia/programacao-funcional-e-reativa.md`, `docs/estado-eventos-e-complexidade.md` |
+| Capítulo de programação | `texto/modelos.org` | `docs/paradigma-modelo-e-notacao.md`, `docs/bibliografia/programacao-funcional-e-reativa.md`, `docs/estado-eventos-e-complexidade.md`; as listagens que faltam, em `docs/listagens-da-fundamentacao.md` |
 | Tecnologias e plataformas | ADRs 0001, 0013 e 0042 | `docs/plataformas/README.md`, e dali `web.md`, `bibliotecas-de-formulario.md`, `bibliotecas-de-inscricao-e-reconexao.md` e `medida-das-bibliotecas.md`; o Android e o *desktop*, fora da análise, em `android.md` e `desktop.md` |
 | Forma da introdução | `texto/intro.org` | `docs/bibliografia/escrita-da-introducao.md` |
 | Como a busca foi feita | Apêndice da revisão | `docs/bibliografia/protocolo-da-revisao.md` |
@@ -97,6 +97,9 @@ Na raiz:
 - `docs/duas-comparacoes.md` (Fontes): a comparação de duas notações com o
   mesmo comportamento e a comparação da mesma mudança feita em cada uma, com
   código, saídas do `git diff` e amostras de registro pelas DCs;
+- `docs/listagens-da-fundamentacao.md` (Referência): os conceitos que a
+  análise usa e a fundamentação prepara, com a listagem de código que
+  falta a cada um e a amostra;
 - `docs/delineamento.md` (Referência): o que se controla, o que os pares
   isolam e o que fica sem controle;
 - `docs/exigencias-de-coordenacao.md` (Referência): as exigências de
