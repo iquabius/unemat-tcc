@@ -196,4 +196,4 @@ contrato de responsabilidades, o =contrato.md= ao lado dela.
 
 ** Para o autor confirmar
 
-   - Nada além do que o Web Component já deixou.
+   - Nada.

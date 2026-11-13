@@ -222,11 +222,15 @@ contrato de responsabilidades, o =contrato.md= ao lado dela.
      =channel.addEventListener("message", ...)= do exemplo do receptor.
    - MDN, /Using custom elements/,
      https://developer.mozilla.org/en-US/docs/Web/API/Web_components/Using_custom_elements,
-     lida em 2026-11-10, idem. Diz que o =disconnectedCallback= roda
-     quando o elemento sai do documento e recomenda a montagem no
-     =connectedCallback=; não diz que a limpeza vai no
-     =disconnectedCallback=, e o exemplo dele não limpa nada. A limpeza
-     ali segue a forma que o Login já tinha.
+     lida em 2026-11-10, idem, e de novo em 2026-11-12. Diz que o
+     =disconnectedCallback()= roda quando o elemento sai do documento e
+     recomenda a montagem no =connectedCallback()=. Valida a limpeza no
+     =disconnectedCallback=: na seção "Custom element lifecycle
+     callbacks", o =connectedMoveCallback()= existe para evitar o
+     "initialization/cleanup code" do =connectedCallback()= e do
+     =disconnectedCallback()=, e a seção "Lifecycle callbacks and
+     state-preserving moves" diz que eles servem em geral a esse código.
+     O exemplo da página não limpa nada.
 
 ** O que o teste pegou
 
@@ -245,5 +249,5 @@ contrato de responsabilidades, o =contrato.md= ao lado dela.
 
 ** Para o autor confirmar
 
-   - A limpeza no =disconnectedCallback= não tem fonte de nível 1 a 3
-     no Web Component (acima).
+   Nada: a limpeza no =disconnectedCallback= tem a fonte do MDN
+   (acima).
