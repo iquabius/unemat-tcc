@@ -167,8 +167,8 @@ contrato de responsabilidades, o =contrato.md= ao lado dela.
    e a função dele guarda a situação da primeira renderização, sempre
    "desconectado"; por isso a guarda vai na função de atualização do
    =setSituacao=, que recebe a situação de agora. Pôr a situação nas
-   dependências do efeito fecharia e reabriria o canal a cada mudança, o
-   que o contrato não pede.
+   dependências do efeito fecharia e reabriria o canal a cada alteração
+   da situação, o que o contrato não pede.
 
 ** Decisões e APIs
 
