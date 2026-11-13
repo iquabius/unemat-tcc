@@ -98,8 +98,10 @@ contrato de responsabilidades, o =contrato.md= ao lado dela.
      lida em 2026-11-10, CC-BY-SA 2.5 ou posterior, nível 1. Não mostra a
      troca do =type= para mostrar a senha: diz só que alguns navegadores
      deixam o usuário alternar a exibição. A troca do =type= fica sem
-     fonte de nível 1 a 3 no Web Component; a do GOV.UK, abaixo, é de
-     um sistema de design, e não do time da plataforma.
+     fonte que a valide nos níveis 1 a 3 no Web Component, pela busca de
+     2026-11-12 (abaixo), que só no nível 3 a acha como forma de mostrar
+     a senha; a do GOV.UK, abaixo, é de um sistema de design, e não do
+     time da plataforma.
    - GOV.UK Design System, /Password input/,
      https://design-system.service.gov.uk/components/password-input/,
      lida em 2026-11-10, Open Government Licence v3.0. Não é fonte da
@@ -117,6 +119,30 @@ contrato de responsabilidades, o =contrato.md= ao lado dela.
      GOV.UK, é a fonte da regra da especificação, e não da forma
      idiomática do Web Component: é de um sistema de design, e não do
      time da plataforma.
+   - A busca da troca do =type= nos níveis 1 a 3, em 2026-11-12: nenhum
+     nível a recomenda, e só o 3 a descreve como forma de mostrar a senha:
+     - nível 1: o MDN, /HTMLInputElement: type property/,
+       https://developer.mozilla.org/en-US/docs/Web/API/HTMLInputElement/type,
+       só diz que a propriedade reflete o atributo, e o /<input> HTML
+       input element/,
+       https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input#type,
+       só que o atributo diz o tipo do controle, os dois em CC-BY-SA 2.5
+       ou posterior; nenhuma página do repositório do MDN,
+       https://github.com/mdn/content, troca o =type= de um campo de
+       senha; o HTML Standard, /input type change/,
+       https://html.spec.whatwg.org/multipage/input.html#input-type-change,
+       CC-BY-4.0, prevê a troca do =type= e guarda o valor entre o
+       Password e o Text, sem mostrar o botão de exibir;
+     - nível 2: os repositórios do GitHub =mdn/web-components-examples=,
+       =mdn/dom-examples=, =mdn/learning-area=, =eugenkiss/7guis=,
+       =tastejs/todomvc= e =matschik/component-party.dev= não têm campo
+       de senha com botão de exibir;
+     - nível 3: na whatwg/html#7293,
+       https://github.com/whatwg/html/issues/7293#issuecomment-961237031,
+       sem licença declarada, Mason Freed, do Chromium, dá em
+       2021-11-04 a troca do =type= para =text= como exemplo do que os
+       botões dos sites fazem, sem recomendá-la; ele não é editor da
+       especificação.
 
 ** O que o teste pegou
 
@@ -132,8 +158,9 @@ contrato de responsabilidades, o =contrato.md= ao lado dela.
 
 ** Para o autor confirmar
 
-   - A troca do =type= do campo não tem fonte de nível 1 a 3 para o Web
-     Component (acima).
+   - A troca do =type= do campo não tem fonte que a valide nos níveis 1
+     a 3 para o Web Component, pela busca de 2026-11-12 (acima): o nível
+     3 só a descreve como o que os botões dos sites fazem.
    - O texto do botão fica "Exibir" também com a senha visível, como na
      receita (passo 1), e o estado vai só no =aria-checked=; a
      especificação pede o =aria-label= "Exibir senha" e não diz o texto
