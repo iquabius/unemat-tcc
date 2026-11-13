@@ -87,9 +87,7 @@ implementação imperativa, mais fácil de depurar [[cite:ramson2024][p. 2]].
   [[textcite:green1989][p. 443]].
   Trabalhos anteriores compararam por elas, ou por questionários derivados
   delas, [[glspl:paradigma]] e linguagens de programação de interfaces e
-  bibliotecas de [[gls:pr]] (seção [[ref:sec:trabalhos-relacionados]]), e
-  [[textcite:kiss2014][p. 104]] deixou como trabalho futuro comparar os
-  /frameworks/ de interface do navegador.
+  bibliotecas de [[gls:pr]] (seção [[ref:sec:trabalhos-relacionados]]).
 
   Nenhum desses trabalhos compara, sobre as mesmas interfaces e em
   [[glspl:tecnologia]] web, [[glspl:modelo-prog]] do imperativo ao declarativo
@@ -103,6 +101,9 @@ implementação imperativa, mais fácil de depurar [[cite:ramson2024][p. 2]].
   [[cites:&narechania2025;&verma2026]].
   A lacuna vale para o que encontrou a revisão bibliográfica descrita no
   Apêndice ref:apend:revisao.
+  [[textcite:kiss2014][p. 103-104]] deixou como trabalho futuro comparar os
+  /frameworks/ de interface do navegador e estender ou modificar as interfaces
+  dele com requisitos novos, sem inchá-las demais.
 
   {{{alvo(p1)}}}Pergunta-se, então (P1): {{{enun-p1}}}
   @@latex:\notamudou{O projeto perguntava \enquote{Quais os conceitos apropriados para programação de interfaces gráficas?}; \textbf{agora se pergunta como difere a usabilidade da notação}.}@@
@@ -110,12 +111,10 @@ implementação imperativa, mais fácil de depurar [[cite:ramson2024][p. 2]].
   [[textcite:kiss2014][p. 5]], este trabalho não aborda, apesar da importância,
   o projeto da interface e a usabilidade dela para quem a usa.
 
-  Além de comparar os /frameworks/ do navegador,
-  [[textcite:kiss2014][p. 103-104]] propôs, como trabalho futuro, estender ou
-  modificar as interfaces com requisitos novos, sem inchá-las demais.
-  Já o código refatorado para ficar mais legível nem sempre se entende melhor
-  logo depois, para quem está acostumado com a estrutura antiga
-  [[cite:ammerlaan2015][p. 507]].
+  A primeira subpergunta vem da extensão das interfaces.
+  A segunda vem da refatoração: o código refatorado para ficar mais legível nem
+  sempre se entende melhor logo depois, para quem está acostumado com a
+  estrutura antiga [[cite:ammerlaan2015][p. 507]].
 
   {{{alvo(p11)}}}(P1.1) {{{enun-p11}}}
 

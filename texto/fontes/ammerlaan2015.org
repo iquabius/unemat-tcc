@@ -1,11 +1,14 @@
 #+title: ammerlaan2015: Ammerlaan, Veninga e Zaidman (2015), Old Habits Die Hard: Why Refactoring for Understandability Does Not Give Immediate Benefits
 #+startup: overview
 
-* [[file:../intro.org::Além de comparar os /frameworks/ do navegador][intro: Além de comparar os frameworks do navegador]], p. 507
-- Frase: “Já o código refatorado para ficar mais legível nem sempre se
-  entende melhor logo depois, para quem está acostumado com a estrutura antiga (AMMERLAAN; VENINGA;
-  ZAIDMAN, 2015, p. 507).” Justifica a P1.2: o efeito de reescrever o
-  código numa forma considerada melhor não é dado de antemão.
+* [[file:../intro.org::A primeira subpergunta vem da extensão][intro: A primeira subpergunta vem da extensão]], p. 507
+- Frase: “A segunda vem da refatoração: o código refatorado para ficar mais
+  legível nem sempre se entende melhor logo depois, para quem está
+  acostumado com a estrutura antiga (AMMERLAAN; VENINGA; ZAIDMAN, 2015,
+  p. 507).” Justifica a P1.2: o efeito de reescrever o código numa forma
+  considerada melhor não é dado de antemão. Até 2026-11-13, a frase abria
+  por “Já”, depois da extensão proposta por Kiss (2014, p. 103-104), que
+  foi para o fim do parágrafo da lacuna (decisão do autor).
 - Trecho: “In our experiment at Exact, we observed that the productivity
   of developers can be influenced both positively and negatively by code
   that is refactored for understandability when performing small coding
@@ -30,4 +33,5 @@
   refatorado” estendia o achado a toda refatoração, inclusive à da
   terceira rodada.
 - Conferido: 2026-10-29; de novo em 2026-10-30 e 2026-11-02, quando a
-  frase passou ao parágrafo das subperguntas, “também propôs”.
+  frase passou ao parágrafo das subperguntas, “também propôs”; de novo em
+  2026-11-13.
