@@ -161,8 +161,8 @@ contrato de responsabilidades, o =contrato.md= ao lado dela.
      2. o ouvinte de =message= do canal: com o =AVISO_DE_SAIDA= e a
         situação "conectado", encerrar a sessão como no "Sair", com a
         situação =encerradaNoutraAba=; em qualquer outra situação, nada;
-     3. o tratador do "Sair" manda o =AVISO_DE_SAIDA= pelo canal depois
-        de encerrar a sessão; a expiração e o "Entrar" não mandam;
+     3. o tratador do "Sair" envia o =AVISO_DE_SAIDA= pelo canal depois
+        de encerrar a sessão; a expiração e o "Entrar" não enviam;
      4. =npm run formatar=, =npm run lint=, =npm run conformidade --
         login-com-quarentena/<tecnologia>= e a conferência das capturas.
 
@@ -180,7 +180,7 @@ contrato de responsabilidades, o =contrato.md= ao lado dela.
       nada se o "Sair" está escondido, a forma do Web Component de saber
       que não há sessão, e senão para a sessão e escreve a mensagem.
    3. =src/main.ts=, o tratador do "Sair" passa de
-      =() => this.encerrarSessao()= a uma função que encerra e manda o
+      =() => this.encerrarSessao()= a uma função que encerra e envia o
       aviso; o =encerrarSessao= continua sendo o da expiração, sem
       aviso.
 
@@ -191,7 +191,7 @@ contrato de responsabilidades, o =contrato.md= ao lado dela.
 ** Decisões e APIs
 
    - =BroadcastChannel=, pela classe =CanalDaSessao= do domínio, que o
-     estende só para contar o canal aberto; =postMessage= para mandar e
+     estende só para contar o canal aberto; =postMessage= para enviar e
      =addEventListener("message", ...)= para receber, como os outros
      ouvintes do Web Component, e não o =onmessage=. O canal se cria pelo
      =new CanalDaSessao()=, cujo construtor chama =super(CANAL)=. As

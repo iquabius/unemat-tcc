@@ -2,7 +2,7 @@
 
 Painel de placares de jogos em andamento que uma fonte atualiza sozinha,
 sem o usuário pedir. Adapta o caso /push/ de Meijer (2012, p. 66-67), que
-cita as cotações de bolsa mandadas ao cliente e os /WebSockets/ entre as
+cita as cotações de bolsa enviadas ao cliente e os /WebSockets/ entre as
 fontes, como a Reserva de Passagem adapta o /Flight Booker/ (ADR 0002). É a
 interface da conexão presa à tela: o painel abre a conexão com o servidor
 ao entrar na página, para o usuário seguir os jogos sem pedir, e a fecha
@@ -17,7 +17,7 @@ O servidor é simulado em =dominio.ts= e fala SSE (/Server-Sent Events/)
 em todas as rodadas, inclusive nos passos da terceira (ADR 0029): cada
 implementação abre =new EventSource(URL_DOS_PLACARES)= com a API do
 navegador, e o domínio toma o lugar do =EventSource= só nesse endereço,
-com uma conexão que manda os lotes em eventos =message= e para no
+com uma conexão que envia os lotes em eventos =message= e para no
 =close()=; =lerLote(mensagem)= lê o lote. O placar
 depende só do relógio, como num servidor real, para os testes e as
 capturas se repetirem. O relógio do painel, que recalcula o "Atualizado

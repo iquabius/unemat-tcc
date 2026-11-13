@@ -44,7 +44,7 @@ mostram "—", a situação mostra "Aguardando placares…" e o botão de pausa 
 ### Requirement: Lotes da partida
 
 O servidor simulado em `URL_DOS_PLACARES`, aberto com o `EventSource` do
-navegador, deve mandar a cada 1 s um lote com o minuto e os gols de cada
+navegador, deve enviar a cada 1 s um lote com o minuto e os gols de cada
 jogo, pelo segundo em que ele sai: a partida anda 1 minuto por segundo e
 recomeça a cada 100 s. A cada lote, o painel mostra o placar
 ("1 × 0"), o tempo ("41'", "Fim" depois do 90) e os gols novos desde o
