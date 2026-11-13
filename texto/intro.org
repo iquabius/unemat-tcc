@@ -72,17 +72,6 @@ implementação imperativa, mais fácil de depurar [[cite:ramson2024][p. 2]].
   código-fonte da aplicação, o tratamento dos eventos, o estado, os valores
   derivados dele e a tela que os mostra.
 
-  Nas [[glspl:tecnologia]] que este trabalho compara, cada [[gls:modelo-prog]]
-  se descreve por dois eixos: a /[[gls:orquestracao]]/, como o código leva o
-  evento ao estado, e a /[[gls:propagacao]]/, como leva o estado aos valores
-  derivados e à tela.
-  Eles respondem, nessa ordem, à [[gls:combinacao]] e ao [[gls:gerenciamento]],
-  e em cada um o modo de escrever vai do imperativo ao declarativo.
-  O [[gls:modelo-prog]] junta um modo de cada eixo: o Web Component sem
-  biblioteca é imperativo nos dois, e o React com RxJS, com os derivados
-  escritos com operadores, é declarativo nos dois, por acumulação na
-  [[gls:orquestracao]] e por combinadores na [[gls:propagacao]].
-
   Para descrever as propriedades de uma [[gls:notacao]] que pesam na compreensão
   e na manutenção, há as [[glspl:dc]], propostas por
   [[textcite:green1989][p. 443]].
@@ -158,6 +147,12 @@ implementação imperativa, mais fácil de depurar [[cite:ramson2024][p. 2]].
   Fora o Contador, as interfaces trazem [[glspl:exigencia]]: as de
   [[gls:combinacao]] pesam no Login com Quarentena e no Placar ao Vivo, e as de
   [[gls:gerenciamento]], na Reserva de Passagem e na Planilha.
+
+  A /[[gls:orquestracao]]/, como o código leva o evento ao estado, é o eixo do
+  [[gls:modelo-prog]] que responde à [[gls:combinacao]].
+  A /[[gls:propagacao]]/, como o código leva o estado à tela, responde ao
+  [[gls:gerenciamento]].
+  Em cada eixo, os modos vão do imperativo ao declarativo.
   As quatro [[glspl:tecnologia]] formam o [[gls:nucleo]], em passos que mudam um
   modo de um eixo de cada vez.
 
