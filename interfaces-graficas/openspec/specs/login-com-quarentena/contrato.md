@@ -69,7 +69,7 @@ não é "conectado"; a região de status fica sempre na página.
 ## Componentes
 
 Um componente deve abranger a interface inteira, com os campos, o
-Entrar, a situação, o relógio e o Sair.
+Exibir, o Entrar, a situação, o relógio e o Sair.
 
 ## Declarado
 
