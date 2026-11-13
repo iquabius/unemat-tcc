@@ -204,7 +204,10 @@ resposta (até 2026-10-16: "em andamento" é a forma das telas
 brasileiras); combinar no tempo, para o verbo da definição (até
 2026-11-12: "juntar" segue o merge de Banken, Meijer e Gousios, 2018,
 p. 753, e o mergeE de Meyerovich et al., 2009, p. 4, e não repete o
-nome do termo)
+nome do termo); combinadores, para o eixo (são a forma de escrever das
+bibliotecas de fluxos, Mogk, 2015, e servem aos dois eixos: o
+`debounceTime` responde à combinação de fluxos de eventos, e o
+`combineLatest` escreve um derivado da propagação)
 
 **Gerenciamento de estado**:
 O eixo da exigência de coordenação que diz quanto depende de cada estado:
@@ -342,7 +345,11 @@ releitura do derivado, e a implementação que relê em algum ponto fica
 na re-renderização (ADR 0049). A família de sinais é o que a coluna
 deixa à vista, e a marca da leitura (a chamada, o `.value` ou nenhuma),
 efeito da linguagem hospedeira. Os nomes são os das documentações (ADR
-0021). É a *change propagation* da PR (Bainomugisha et al., 2013).
+0021), e "por combinadores" vem da interface de combinadores das
+bibliotecas de PR, em que o derivado se escreve com funções como `map` e
+`lift` (Mogk, 2015, seção 2; Lima, 2024, p. 28-30, que põe o Rx entre
+os combinadores de eventos). É a *change propagation* da PR
+(Bainomugisha et al., 2013).
 _Avoid_: atualização para o eixo (a atualização é o que a propagação leva
 à tela); gerenciamento de estado (é o eixo da exigência de coordenação)
 

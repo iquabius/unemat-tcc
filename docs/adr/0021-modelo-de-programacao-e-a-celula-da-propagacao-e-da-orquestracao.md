@@ -135,9 +135,11 @@ análise lê nove, todas no núcleo, com a conclusão de cada uma tirada de
 uma implementação, salvo a de atribuição × re-renderização, que tem o
 Lit e o React (ADR 0013); o contraste pede os dois passos, e a rodada
 sem o Lit, se o corte o tirar, atribui só pelo lugar, o que o texto
-declara; "manual", "granular", "por combinadores",
-"sequencial", "por atribuição", "por mensagem" e "por acumulação" são
-nomes do trabalho, e só a *change propagation* tem fonte; a fronteira
+declara; "manual", "granular", "sequencial", "por atribuição", "por
+mensagem" e "por acumulação" são nomes do trabalho, e só a *change
+propagation* e "por combinadores" têm fonte, a segunda na interface de
+combinadores das bibliotecas de PR (Mogk 2015, seção 2; Lima 2024,
+p. 28-30); a fronteira
 entre a re-renderização e o granular se decide pela execução, que o
 código não mostra sozinho (ADR 0049); o imperativo descreve o que as implementações escrevem, e
 não tudo o que a plataforma oferece; Van Roy (2009, p. 14) exige que a
