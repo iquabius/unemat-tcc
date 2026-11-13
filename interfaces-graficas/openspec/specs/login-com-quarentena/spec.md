@@ -211,7 +211,7 @@ O "Sair" deve avisar as outras abas da mesma origem por um
 aba em sessão que recebe o aviso a encerra como no "Sair" e mostra
 "Sessão encerrada noutra aba.", para o usuário que saiu num computador
 compartilhado não deixar outra aba conectada. O aviso não muda a aba sem
-sessão nem a tentativa em andamento, e não volta à aba que o mandou. A
+sessão nem a tentativa em andamento, e não volta à aba que o enviou. A
 expiração e o "Entrar" não avisam.
 
 #### Scenario: 17 Sair noutra aba encerra a sessão desta

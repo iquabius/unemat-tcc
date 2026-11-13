@@ -65,9 +65,10 @@ contrato de responsabilidades, o =contrato.md= ao lado dela.
       o tratador do Entrar.
 
    Rota não tomada: o =.type=${...}=, a expressão de propriedade, no
-   lugar do atributo. O =AGENTS.md= das interfaces pede o =.value= só
-   quando o programa troca o texto que o usuário editou; o =type= não é
-   editado pelo usuário, e o atributo muda o campo.
+   lugar do atributo. O =AGENTS.md= das interfaces pede o =.value=
+   quando o programa troca o texto que o usuário editou, e a Reserva o
+   usa também ao abrir; o =type= não é editado pelo usuário, e o
+   atributo muda o campo.
 
 ** Decisões e APIs
 
@@ -125,9 +126,10 @@ contrato de responsabilidades, o =contrato.md= ao lado dela.
      =CanalDaSessao= do domínio; a aba em sessão que recebe o aviso a
      encerra e mostra "Sessão encerrada noutra aba."; o canal abre com a
      tela e fecha quando ela sai da página.
-   - Cenários que a conferem: os quatro "17" do requisito "Sair noutra
-     aba"; e, pela contagem do canal, "5 tentativa nova cancela a
-     anterior", "8 relógio da sessão encerrada não volta", "10 Sair",
+   - Cenários que a conferem: os quatro "17" que o requisito "Sair
+     noutra aba" tinha quando esta receita foi escrita, em 2026-11-11;
+     e, pela contagem do canal, "5 tentativa nova cancela a anterior",
+     "8 relógio da sessão encerrada não volta", "10 Sair",
      "11 expira aos 10 s", "13 sair na sessão fecha o relógio e o canal"
      e "14 sair na tentativa cancela a requisição".
    - Passos, nesta ordem:
@@ -136,8 +138,8 @@ contrato de responsabilidades, o =contrato.md= ao lado dela.
      2. o ouvinte de =message= do canal: com o =AVISO_DE_SAIDA= e a
         situação "conectado", encerrar a sessão como no "Sair", com a
         situação =encerradaNoutraAba=; em qualquer outra situação, nada;
-     3. o tratador do "Sair" manda o =AVISO_DE_SAIDA= pelo canal depois
-        de encerrar a sessão; a expiração e o "Entrar" não mandam;
+     3. o tratador do "Sair" envia o =AVISO_DE_SAIDA= pelo canal depois
+        de encerrar a sessão; a expiração e o "Entrar" não enviam;
      4. =npm run formatar=, =npm run lint=, =npm run conformidade --
         login-com-quarentena/<tecnologia>= e a conferência das capturas.
 
@@ -155,10 +157,11 @@ contrato de responsabilidades, o =contrato.md= ao lado dela.
       que volta sem fazer nada se a situação não é "conectado" e senão
       para o relógio e passa a situação a =encerradaNoutraAba=; o
       =render()= tira o tempo e o "Sair" pela condição que já existia.
-   3. =src/main.ts=, o método =sair=, que encerra e manda o aviso, no
+   3. =src/main.ts=, o método =sair=, que encerra e envia o aviso, no
       =@click= do "Sair", no lugar do =encerrarSessao=, que continua
-      sendo o da expiração. O Prettier juntou o =<button>= do "Sair"
-      numa linha só, porque ele passou a caber em 80 colunas.
+      sendo o da expiração. O Prettier juntou numa linha só a etiqueta
+      de abertura do =<button>= do "Sair", porque ela passou a caber em
+      80 colunas.
 
 ** Decisões e APIs
 
@@ -196,4 +199,4 @@ contrato de responsabilidades, o =contrato.md= ao lado dela.
 
 ** Para o autor confirmar
 
-   - Nada além do que o Web Component já deixou.
+   - Nada.

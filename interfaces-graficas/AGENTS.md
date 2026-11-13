@@ -634,8 +634,8 @@ nas pastas levam as mudanças depois do "+":
   `useReducer`, e o estado fica num *store* sem `reconcile`:
   `const despachar = (acao) => setEstado(reducer(unwrap(estado),
   acao))`, que funde o primeiro nível e notifica só a chave que mudou,
-  como os sinais do Solid de origem. A fusão rasa não apaga a chave que
-  o *reducer* omite, e por isso ele devolve sempre todas as chaves
+  como os *signals* do Solid de origem. A fusão rasa não apaga a chave
+  que o *reducer* omite, e por isso ele devolve sempre todas as chaves
   (decisão do autor em 2026-11-10, no protótipo da tcc-9pzo, ADR 0029);
 - `solid-rxjs/`, a partir do Solid com mensagem: a orquestração, de
   mensagem a acumulação, com o mesmo *reducer* no `scan` de um fluxo de

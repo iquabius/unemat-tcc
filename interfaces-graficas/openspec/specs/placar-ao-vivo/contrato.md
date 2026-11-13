@@ -25,7 +25,7 @@ conexão.
 - **Lit**: `@state()` para os cinco estados da tela, e campos privados
   para a conexão e o relógio.
 - **React**: `useState` para os cinco.
-- **Solid**: sinais para os cinco.
+- **Solid**: *signals* para os cinco.
 
 ## Derivado
 
@@ -75,8 +75,9 @@ falta dele, e os valores e os rótulos só com jogo selecionado.
 ## Componentes
 
 Um componente deve abranger a interface inteira, com a situação, o
-"Atualizado há", a tabela, o botão de pausa e o painel de detalhe, como a
-grade e a barra de fórmula da Planilha.
+"Atualizado há", a tabela, a barra do "Anterior" e do "Próximo", o botão
+de pausa e o painel de detalhe, como a grade e a barra de fórmula da
+Planilha.
 
 ## Declarado
 

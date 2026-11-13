@@ -16,7 +16,7 @@ valor inicial que a página dá, zero (ADR 0048: a mesma forma nas quatro).
   `valor-inicial`.
 - **React**: `useState`, com o valor inicial pela propriedade
   `valorInicial`.
-- **Solid**: um sinal, com o valor inicial pela propriedade
+- **Solid**: um *signal*, com o valor inicial pela propriedade
   `valorInicial`.
 
 ## Derivado

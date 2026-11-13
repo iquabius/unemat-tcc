@@ -77,7 +77,7 @@ contrato de responsabilidades, o =contrato.md= ao lado dela.
      como "true" ou "false"; os cenários "15" conferem o texto do
      atributo.
    - O tratador lê o /signal/ na hora do clique, =!senhaVisivel()=, como o
-     React lê o estado; o setter com função
+     React lê o estado; a função atualizadora
      (=setSenhaVisivel((v) => !v)=), que a página /Signals/ mostra para
      somar, não se usou, para o passo do React ao Solid mudar só a
      leitura por chamada.
@@ -135,9 +135,10 @@ contrato de responsabilidades, o =contrato.md= ao lado dela.
      =CanalDaSessao= do domínio; a aba em sessão que recebe o aviso a
      encerra e mostra "Sessão encerrada noutra aba."; o canal abre com a
      tela e fecha quando ela sai da página.
-   - Cenários que a conferem: os quatro "17" do requisito "Sair noutra
-     aba"; e, pela contagem do canal, "5 tentativa nova cancela a
-     anterior", "8 relógio da sessão encerrada não volta", "10 Sair",
+   - Cenários que a conferem: os quatro "17" que o requisito "Sair
+     noutra aba" tinha quando esta receita foi escrita, em 2026-11-11;
+     e, pela contagem do canal, "5 tentativa nova cancela a anterior",
+     "8 relógio da sessão encerrada não volta", "10 Sair",
      "11 expira aos 10 s", "13 sair na sessão fecha o relógio e o canal"
      e "14 sair na tentativa cancela a requisição".
    - Passos, nesta ordem:
@@ -146,8 +147,8 @@ contrato de responsabilidades, o =contrato.md= ao lado dela.
      2. o ouvinte de =message= do canal: com o =AVISO_DE_SAIDA= e a
         situação "conectado", encerrar a sessão como no "Sair", com a
         situação =encerradaNoutraAba=; em qualquer outra situação, nada;
-     3. o tratador do "Sair" manda o =AVISO_DE_SAIDA= pelo canal depois
-        de encerrar a sessão; a expiração e o "Entrar" não mandam;
+     3. o tratador do "Sair" envia o =AVISO_DE_SAIDA= pelo canal depois
+        de encerrar a sessão; a expiração e o "Entrar" não enviam;
      4. =npm run formatar=, =npm run lint=, =npm run conformidade --
         login-com-quarentena/<tecnologia>= e a conferência das capturas.
 
@@ -164,18 +165,18 @@ contrato de responsabilidades, o =contrato.md= ao lado dela.
       "conectado"; o relógio para pela limpeza do efeito que já depende da
       situação, sem edição nele.
    3. =src/main.tsx=, o =onClick= do "Sair" passa a uma função que põe a
-      situação em "desconectado" e manda o aviso.
+      situação em "desconectado" e envia o aviso.
 
    Rotas não tomadas: o =useRef= e o efeito sem dependências do React. O
    corpo do componente do Solid roda uma vez, e o canal fica numa
-   constante; e o ouvinte lê o /signal/ na hora, sem a função de atualização
+   constante; e o ouvinte lê o /signal/ na hora, sem a função atualizadora
    de que o React precisa. O =onMount= também não: a documentação diz que
    ele roda depois da primeira renderização, e o canal não depende da
    tela montada.
 
 ** Decisões e APIs
 
-   - Nenhuma API nova além das da receita: =onCleanup=, que já fechava a
+   - Nenhuma API nova além das da receita: =onCleanup=, que já cancelava a
      tentativa, fecha o canal.
    - As declarações, no =solid-js= 1.9.15: o =onCleanup= em
      =solid-js/types/reactive/signal.d.ts:458= e o =onMount= recusado em
