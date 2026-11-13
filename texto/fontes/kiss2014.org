@@ -17,11 +17,16 @@
   dominou.
 - Conferido: 2026-11-01.
 
-* [[file:../intro.org::{{{alvo(p1)}}}Pergunta-se, então][intro: Pergunta-se, então (P1)]], p. 5
-- Frase: “A usabilidade é a da notação, para quem programa: como Kiss
-  (2014, p. 5), este trabalho não aborda, apesar da importância, o projeto
-  da interface e a usabilidade dela para quem a usa.” Desde 2026-11-13, a
-  frase vem logo depois da {{{p1}}}, a primeira vez que o texto diz
+* [[file:../intro.org::Para descrever as propriedades de uma \[\[gls:notacao\]\]][intro: Para descrever as propriedades de uma notação]], p. 5
+- Frase: “Essas propriedades são a usabilidade da notação, para quem
+  programa: como Kiss (2014, p. 5), este trabalho não aborda, apesar da
+  importância, o projeto da interface e a usabilidade dela para quem a
+  usa.” Desde 2026-11-13, a frase vem logo depois das DCs de Green (1989,
+  p. 443), antes da {{{p1}}}: a usabilidade da notação se define pelas
+  propriedades que as DCs descrevem (o verbete Usabilidade de
+  =GLOSSARY.md=), e a pergunta chega com ela já posta (decisão do autor).
+  Antes, no mesmo dia, ela abria por “A usabilidade é a da notação” e
+  vinha logo depois da {{{p1}}}, a primeira vez que o texto diz
   “usabilidade”, para separar a da notação, que a pergunta compara, da
   da interface, que fica fora (o verbete Usabilidade de =GLOSSARY.md=).
   Até ali, ela fechava o parágrafo da dificuldade e terminava com “trata
@@ -40,7 +45,7 @@
 - Lido em: =acervo/kiss2014-oo-fp-gui.pdf=, p. 11 do PDF (p. 5).
 - Observação: a referência [30] de Kiss é o relatório técnico de Myers de
   1993, a versão anterior de Myers (1994).
-- Conferido: 2026-10-12.
+- Conferido: 2026-10-12; de novo em 2026-11-13.
 * [[file:../intro.org::Nenhum desses trabalhos compara][intro: Nenhum desses trabalhos compara]], p. 104 (comparar os frameworks do navegador)
 - Frase: “Kiss (2014, p. 103-104) deixou como trabalho futuro comparar os
   /frameworks/ de interface do navegador [...]”. Até 2026-11-13, “[...] e

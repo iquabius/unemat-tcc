@@ -85,9 +85,12 @@ implementação imperativa, mais fácil de depurar [[cite:ramson2024][p. 2]].
   Para descrever as propriedades de uma [[gls:notacao]] que pesam na compreensão
   e na manutenção, há as [[glspl:dc]], propostas por
   [[textcite:green1989][p. 443]].
-  Trabalhos anteriores compararam por elas, ou por questionários derivados
-  delas, [[glspl:paradigma]] e linguagens de programação de interfaces e
-  bibliotecas de [[gls:pr]] (seção [[ref:sec:trabalhos-relacionados]]).
+  Essas propriedades são a usabilidade da [[gls:notacao]], para quem programa:
+  como [[textcite:kiss2014][p. 5]], este trabalho não aborda, apesar da
+  importância, o projeto da interface e a usabilidade dela para quem a usa.
+  Trabalhos anteriores compararam pelas [[glspl:dc]], ou por questionários
+  derivados delas, [[glspl:paradigma]] e linguagens de programação de interfaces
+  e bibliotecas de [[gls:pr]] (seção [[ref:sec:trabalhos-relacionados]]).
 
   Nenhum desses trabalhos compara, sobre as mesmas interfaces e em
   [[glspl:tecnologia]] web, [[glspl:modelo-prog]] do imperativo ao declarativo
@@ -107,9 +110,6 @@ implementação imperativa, mais fácil de depurar [[cite:ramson2024][p. 2]].
 
   {{{alvo(p1)}}}Pergunta-se, então (P1): {{{enun-p1}}}
   @@latex:\notamudou{O projeto perguntava \enquote{Quais os conceitos apropriados para programação de interfaces gráficas?}; \textbf{agora se pergunta como difere a usabilidade da notação}.}@@
-  A usabilidade é a da [[gls:notacao]], para quem programa: como
-  [[textcite:kiss2014][p. 5]], este trabalho não aborda, apesar da importância,
-  o projeto da interface e a usabilidade dela para quem a usa.
 
   A primeira subpergunta vem da extensão das interfaces.
   A segunda vem da refatoração: o código refatorado para ficar mais legível nem
