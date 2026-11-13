@@ -183,7 +183,7 @@ para a especificação ser revisada antes do código:
 ### Mudança numa especificação
 
 A mudança entre rodadas, cada funcionalidade e requisito de combinação
-de eventos da segunda rodada, entra como *delta spec*, pelos passos
+de fluxos de eventos da segunda rodada, entra como *delta spec*, pelos passos
 abaixo, e o delta arquivado é o que o texto cita como a mudança da
 rodada (ADR 0030).
 
