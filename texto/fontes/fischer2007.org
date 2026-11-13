@@ -1,7 +1,7 @@
 #+title: fischer2007: Fischer et al. (2007), Tasks: Language Support for Event-Driven Programming
 #+startup: overview
 
-* [[file:../intro.org::O projeto e a implementação de interfaces gráficas][intro: O projeto e a implementação de interfaces gráficas]], p. 134
+* [[file:../intro.org::A implementação de interfaces gráficas é difícil][intro: A implementação de interfaces gráficas é difícil]], p. 134
 - Frase: “Esse estilo, orientado a eventos, complica muito a compreensão e
   a manutenção do programa (Fischer; Majumdar; Millstein, 2007, p. 134).”
 - Trecho: “the event-driven style severely complicates program maintenance
