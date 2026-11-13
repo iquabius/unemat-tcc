@@ -195,7 +195,10 @@ várias fontes, como os das teclas digitadas e os das requisições de rede:
 a espera depois da última tecla, o cancelamento, a ordem das respostas
 (Banken, Meijer e Gousios, 2018, p. 753 e 758; Garnock-Jones, 2017,
 p. 224-225; Meijer, 2012, p. 67 e 72; Meyerovich et al., 2009, p. 1, 4, 5 e 8).
-_Avoid_: orquestração de eventos (o nome até 2026-10-30, quando
+_Avoid_: combinação de eventos (o nome até 2026-11-12; no processamento
+de eventos complexos, é a formação de um evento complexo a partir de
+eventos primitivos ou complexos, Espírito Santo, 2015, p. 7);
+orquestração de eventos (o nome até 2026-10-30, quando
 orquestração passou a nomear o eixo do modelo de programação: a
 exigência é o que a interface pede, e a orquestração, como o código o
 escreve); coordenação de eventos (coordenar cobre também o estado,
