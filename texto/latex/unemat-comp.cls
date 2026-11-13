@@ -590,6 +590,65 @@
 % A lista de códigos (newfloat, do minted) usa o mesmo formato da de figuras.
 \AtBeginDocument{\let\l@listing\l@figure}
 
+% Link na entrada inteira, no sumário e nas listas: o hyperref liga só o
+% indicativo e o título (linktoc=section), e o clique nos pontos ou no
+% número da página não leva a lugar nenhum. Aqui o link abre antes do
+% indicativo e fecha no \cft<nível>afterpnum do tocloft, que vem depois do
+% número da página e antes do \par; o pdfTeX e o LuaTeX partem o link em
+% um retângulo por linha, e o título que quebra fica ligado em todas as
+% linhas, com os pontos e o número da última. O \Hy@toclinkstart abre um
+% grupo que o \Hy@toclinkend fecha, e o tocloft compõe o título dentro de
+% {\cft<nível>font #1}: o link abre depois de um \egroup que fecha esse
+% grupo, e um \bgroup o reabre com a mesma fonte, para o link abrir e
+% fechar no mesmo nível. Os tipos de entrada fora da tabela
+% @linkinteiro@<tipo> abaixo ficam com o link do hyperref, só no título:
+% a parte, por exemplo, que o tocloft compõe noutra forma. O \contentsline
+% segue o do hyperref, sem o \Hy@linktoc: a opção linktoc deixa de valer.
+% O hyperref define o dele ao carregar, antes daqui; o \AtBeginDocument
+% mantém este depois de um pacote carregado mais tarde que o redefina ao
+% carregar. Com o \contentsline do kernel (\DocumentMetadata, que deixa
+% definido o \hyper@nopatch@toc), nada muda.
+\newif\if@linkdaentrada
+\newcommand*{\@fechalinkdaentrada}{%
+  \if@linkdaentrada
+    \global\@linkdaentradafalse
+    \Hy@toclinkend
+  \fi}
+\@for\@tempa:=chap,sec,subsec,subsubsec,para,subpara,fig,tab\do{%
+  \expandafter\g@addto@macro\csname cft\@tempa afterpnum\endcsname
+    {\@fechalinkdaentrada}}
+% O tipo da entrada e o nível do tocloft que o compõe.
+\@namedef{@linkinteiro@chapter}{chap}
+\@namedef{@linkinteiro@section}{sec}
+\@namedef{@linkinteiro@subsection}{subsec}
+\@namedef{@linkinteiro@subsubsection}{subsubsec}
+\@namedef{@linkinteiro@paragraph}{para}
+\@namedef{@linkinteiro@subparagraph}{subpara}
+\@namedef{@linkinteiro@figure}{fig}
+\@namedef{@linkinteiro@table}{tab}
+\@namedef{@linkinteiro@listing}{fig}
+\AtBeginDocument{%
+  \@ifundefined{hyper@nopatch@toc}{%
+    \def\contentsline#1#2#3#4{%
+      \begingroup
+        \Hy@safe@activestrue
+      \edef\x{\endgroup
+        \def\noexpand\Hy@tocdestname{#4}%
+      }\x
+      \ifx\Hy@tocdestname\@empty
+        \csname l@#1\endcsname{#2}{#3}%
+      \else\ifcsname @linkinteiro@#1\endcsname
+        \edef\@nivelcft{\csname @linkinteiro@#1\endcsname}%
+        \csname l@#1\endcsname{%
+          \egroup
+          \global\@linkdaentradatrue\Hy@toclinkstart
+          \bgroup\csname cft\@nivelcft font\endcsname#2}{#3}%
+      \else
+        \csname l@#1\endcsname{\Hy@toclinkstart{#2}\Hy@toclinkend}{#3}%
+      \fi\fi}%
+  }{}%
+}
+
 %% theorems environments
 %% - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 \renewcommand{\theequation}{\thechapter-\arabic{equation}}
