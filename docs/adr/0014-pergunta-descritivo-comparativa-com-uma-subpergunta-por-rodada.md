@@ -31,7 +31,9 @@ as quatro tecnologias do núcleo na P1.1, ADR 0013, e em 2026-11-12, com
 "combinação de fluxos de eventos" no lugar de "combinação de eventos",
 porque as fontes do eixo combinam fluxos, `GLOSSARY.md`, e em
 2026-11-13, com os eixos da coordenação na P1 no lugar dos eixos do
-modelo de programação):
+modelo de programação, e na P1.2 o estado e a tela escritos sobre
+fluxos de eventos no lugar dos nomes dos modos do fim da escada, a
+acumulação e os combinadores):
 
 - (P1) Pelas DCs, como difere a usabilidade da notação do código de
   interfaces gráficas entre modelos de programação que respondem à
@@ -41,8 +43,8 @@ modelo de programação):
   funcionalidades e requisitos de combinação de fluxos de eventos
   acrescentados a cada interface, iguais nas quatro tecnologias?
 - (P1.2) E como ela muda quando o código estendido se refatora, sem
-  mudar o comportamento, um modo de cada vez, até a orquestração por
-  acumulação e a propagação por combinadores?
+  mudar o comportamento, um modo de cada vez, até o estado e a tela
+  escritos sobre fluxos de eventos?
 
 É o "How does X differ from Y?" de Easterbrook et al. (2008), que pede
 diferenças, como as DCs, que "are not good or bad in themselves"
