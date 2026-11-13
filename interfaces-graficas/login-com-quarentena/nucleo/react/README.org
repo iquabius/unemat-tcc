@@ -64,8 +64,8 @@ contrato de responsabilidades, o =contrato.md= ao lado dela.
    5. =src/main.tsx=, =setSenhaVisivel(false)= no começo do =tentar=,
       o tratador do Entrar.
 
-   Rota não tomada: o =setSenhaVisivel((v) => !v)=, a função de
-   atualização. O clique só lê o estado da última renderização, e a
+   Rota não tomada: o =setSenhaVisivel((v) => !v)=, a função
+   atualizadora. O clique só lê o estado da última renderização, e a
    forma direta é a do exemplo de react.dev (abaixo).
 
 ** Decisões e APIs
@@ -74,7 +74,7 @@ contrato de responsabilidades, o =contrato.md= ao lado dela.
      "true" ou "false"; os cenários "15" conferem o texto do atributo.
    - As declarações, no =@types/react= 19.3.0: o =useState= em
      =@types/react/index.d.ts:1696=; o =SetStateAction=, que aceita o
-     valor ou a função de atualização recusada, em =:1646=.
+     valor ou a função atualizadora recusada, em =:1646=.
 
 ** Fontes
 
@@ -166,14 +166,14 @@ contrato de responsabilidades, o =contrato.md= ao lado dela.
 
    Rota recusada: ler a situação direto no ouvinte. O efeito roda uma vez,
    e a função dele guarda a situação da primeira renderização, sempre
-   "desconectado"; por isso a guarda vai na função de atualização do
+   "desconectado"; por isso a guarda vai na função atualizadora do
    =setSituacao=, que recebe a situação de agora. Pôr a situação nas
    dependências do efeito fecharia e reabriria o canal a cada alteração
    da situação, o que o contrato não pede.
 
 ** Decisões e APIs
 
-   - A guarda na função de atualização (=setSituacao((atual) => ...)=)
+   - A guarda na função atualizadora (=setSituacao((atual) => ...)=)
      é diferente da do Web Component, do Lit e do Solid, que leem o
      estado na hora; é a forma de um efeito que roda uma vez ler o
      estado de agora.
@@ -181,7 +181,7 @@ contrato de responsabilidades, o =contrato.md= ao lado dela.
      tentativa.
    - As declarações, no =@types/react= 19.3.0: o =useEffect= em
      =@types/react/index.d.ts:1792=, o =useRef= com =null= em =:1756= e
-     o =SetStateAction=, com a função de atualização, em =:1646=; as do
+     o =SetStateAction=, com a função atualizadora, em =:1646=; as do
      canal, no =../web-component/README.org=, mudança do Sair noutra aba.
 
 ** Fontes
@@ -194,8 +194,8 @@ contrato de responsabilidades, o =contrato.md= ao lado dela.
    - react.dev, =useState=, seção "Updating state based on the previous
      state",
      https://react.dev/reference/react/useState#updating-state-based-on-the-previous-state,
-     lida em 2026-11-10, nível 1, CC-BY-4.0. Valida a função de
-     atualização.
+     lida em 2026-11-10, nível 1, CC-BY-4.0. Valida a função
+     atualizadora.
    - react.dev, =useRef=, https://react.dev/reference/react/useRef, lida
      em 2026-11-10, nível 1, CC-BY-4.0. Valida o valor guardado que não
      renderiza de novo, como o id de um intervalo.
@@ -216,5 +216,5 @@ contrato de responsabilidades, o =contrato.md= ao lado dela.
 
 ** Para o autor confirmar
 
-   - A guarda pela função de atualização (acima): das quatro
+   - A guarda pela função atualizadora (acima): das quatro
      tecnologias, só o React lê o estado assim no ouvinte do canal.

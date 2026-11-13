@@ -320,6 +320,16 @@ _Avoid_: mudança de estado (o estado se altera; mudança é o objetivo que
 o código ou a especificação cumpre); atualização do estado (atualização é
 a dos derivados e da tela); modificação (a atividade das DCs)
 
+**Função atualizadora**:
+A função que o *setter* recebe no lugar do valor novo e que devolve o
+estado seguinte a partir do anterior, no React e no Solid, como a que o
+`setSituacao((atual) => ...)` do React do Login recebe; é a tradução do
+*updater function* na referência do `useState` em pt-br.react.dev.
+_Avoid_: função de atualização (a forma da documentação antiga do React
+em português; textos brasileiros, como os da Alura e do Hora de Codar,
+chamam o próprio *setter* de "função de atualização de estado", e a
+atualização é a dos derivados e da tela); *updater* sem tradução
+
 **Atualização**:
 O que leva uma alteração de estado aos valores derivados e à tela: na
 propagação manual, o programador a escreve; nas outras, o ambiente de

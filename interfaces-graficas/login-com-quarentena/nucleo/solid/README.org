@@ -77,7 +77,7 @@ contrato de responsabilidades, o =contrato.md= ao lado dela.
      como "true" ou "false"; os cenários "15" conferem o texto do
      atributo.
    - O tratador lê o /signal/ na hora do clique, =!senhaVisivel()=, como o
-     React lê o estado; o setter com função
+     React lê o estado; a função atualizadora
      (=setSenhaVisivel((v) => !v)=), que a página /Signals/ mostra para
      somar, não se usou, para o passo do React ao Solid mudar só a
      leitura por chamada.
@@ -169,7 +169,7 @@ contrato de responsabilidades, o =contrato.md= ao lado dela.
 
    Rotas não tomadas: o =useRef= e o efeito sem dependências do React. O
    corpo do componente do Solid roda uma vez, e o canal fica numa
-   constante; e o ouvinte lê o /signal/ na hora, sem a função de atualização
+   constante; e o ouvinte lê o /signal/ na hora, sem a função atualizadora
    de que o React precisa. O =onMount= também não: a documentação diz que
    ele roda depois da primeira renderização, e o canal não depende da
    tela montada.
