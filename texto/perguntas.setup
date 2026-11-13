@@ -3,7 +3,7 @@
 # enunciado é o macro enun-*, numa linha só: a introdução o imprime depois
 # do alvo ({{{alvo(p1)}}}), e as menções seguintes ({{{p1}}}) imprimem o
 # rótulo como link ao alvo, com o enunciado no balão.
-#+MACRO: enun-p1 pelas [[glspl:dc]], como difere a usabilidade da notação do código de interfaces gráficas entre modelos de programação que vão do imperativo ao declarativo na propagação, do estado aos derivados e à tela, e na orquestração, do evento ao estado?
+#+MACRO: enun-p1 pelas [[glspl:dc]], como difere a usabilidade da notação do código de interfaces gráficas entre modelos de programação que respondem à combinação de fluxos de eventos e ao gerenciamento de estado de modos que vão do imperativo ao declarativo?
 #+MACRO: enun-p11 Como muda essa diferença quando o código cresce, com funcionalidades e requisitos de combinação de fluxos de eventos acrescentados a cada interface, iguais nas quatro tecnologias?
 #+MACRO: enun-p12 E como ela muda quando o código estendido se refatora, sem mudar o comportamento, um modo de cada vez, até a orquestração por acumulação e a propagação por combinadores?
 #+MACRO: alvo @@latex:\alvopergunta{$1}@@

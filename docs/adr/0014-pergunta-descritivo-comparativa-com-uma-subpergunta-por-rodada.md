@@ -13,7 +13,8 @@ Critérios:
 
 - a pergunta pede diferenças, e não qual é melhor, como as DCs;
 - diz a unidade comparada, o modelo de programação, e onde está a
-  evidência, a notação do código (ADR 0021);
+  evidência, a notação do código (ADR 0021), com os termos que a
+  introdução já pôs antes dela;
 - cada rodada, das três do ADR 0029, responde a uma pergunta
   subordinada à principal;
 - cada objetivo específico é um passo para responder à pergunta;
@@ -28,12 +29,14 @@ em 2026-11-03, com os derivados na glosa da propagação e o "código
 estendido" no lugar do "código da segunda rodada", em 2026-11-08, com
 as quatro tecnologias do núcleo na P1.1, ADR 0013, e em 2026-11-12, com
 "combinação de fluxos de eventos" no lugar de "combinação de eventos",
-porque as fontes do eixo combinam fluxos, `GLOSSARY.md`):
+porque as fontes do eixo combinam fluxos, `GLOSSARY.md`, e em
+2026-11-13, com os eixos da coordenação na P1 no lugar dos eixos do
+modelo de programação):
 
 - (P1) Pelas DCs, como difere a usabilidade da notação do código de
-  interfaces gráficas entre modelos de programação que vão do
-  imperativo ao declarativo na propagação, do estado aos derivados e à
-  tela, e na orquestração, do evento ao estado?
+  interfaces gráficas entre modelos de programação que respondem à
+  combinação de fluxos de eventos e ao gerenciamento de estado de modos
+  que vão do imperativo ao declarativo?
 - (P1.1) Como muda essa diferença quando o código cresce, com
   funcionalidades e requisitos de combinação de fluxos de eventos
   acrescentados a cada interface, iguais nas quatro tecnologias?
@@ -44,8 +47,15 @@ porque as fontes do eixo combinam fluxos, `GLOSSARY.md`):
 É o "How does X differ from Y?" de Easterbrook et al. (2008), que pede
 diferenças, como as DCs, que "are not good or bad in themselves"
 (Blackwell e Green 2003, cópia). A P1 diz o espectro em vez de contar
-os modelos, porque o modelo de programação é a célula dos dois eixos, e
-a análise lê nove delas, todas no núcleo (ADRs 0013 e 0021). Os rótulos
+os modelos, porque o modelo de programação é a célula dos dois eixos
+dele, a orquestração e a propagação, e a análise lê nove delas, todas
+no núcleo (ADRs 0013 e 0021). Ela nomeia os eixos da coordenação, que a
+introdução apresenta com as fontes antes da pergunta, e diz o espectro
+pelos "modos" com que o modelo responde a cada um; a orquestração, que
+responde à combinação de fluxos de eventos, e a propagação, que
+responde ao gerenciamento de estado, vão para o método da introdução,
+onde o passo do núcleo muda um modo de um eixo (decisão do autor em
+2026-11-13). Os rótulos
 hierárquicos dizem a subordinação, sem frase que só conte as
 subperguntas: num levantamento de 2026-10-13, dos 13 trabalhos (entre
 25) com perguntas em dois níveis, dez marcam o nível pela numeração
@@ -105,6 +115,13 @@ Em vez de: só a posição, sem o "facilita" em rodada nenhuma; é o que
 as DCs sustentam sem objeção (Moody 2009, p. 152), mas o problema da
 introdução traz afirmações com direção, e o leitor ficaria sem a
 atividade em que a diferença pesa (falha o quinto).
+Em vez de: a P1 nos eixos do modelo de programação, "do imperativo ao
+declarativo na propagação, do estado aos derivados e à tela, e na
+orquestração, do evento ao estado" (2026-11-03 a 2026-11-12; de
+2026-10-31 a 2026-11-03, "do estado à tela"); dizia em que eixo do
+modelo de programação se lê cada grau, mas pedia antes da pergunta um
+parágrafo sem fonte com os dois eixos do modelo, e "eixo" nomeava ali
+dois pares, os da coordenação e os do modelo (falha o segundo).
 Em vez de: a P1 entre "os três modelos de programação" e a P1.2 sobre a
 biblioteca que o ecossistema de cada tecnologia mais usa (decisões de
 2026-10-25 e 2026-10-29); a P1 nomeava os modelos, e a P1.2 media o
@@ -126,7 +143,8 @@ segundo e o quarto).
 
 Custo: a resposta da P1.2 sai de duas interfaces, o Login e o Placar ao
 Vivo, sem as de gerenciamento de estado; a P1 diz um espectro, mais longo de ler que
-três nomes; o que não aparece no código, como o desempenho, fica fora;
+três nomes, e não diz em que modos do código ele se lê, que o leitor
+encontra fora da pergunta; o que não aparece no código, como o desempenho, fica fora;
 o título, a introdução e a análise do Contador em `comparacao.org` se
 reescrevem, e a mudança, a segunda desde a v0.12, se justifica ao curso
 e aos orientadores. A adequação à atividade da primeira rodada vem de
