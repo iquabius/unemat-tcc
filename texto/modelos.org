@@ -387,22 +387,37 @@ trabalhos relacionados.
   cite:solidjs2026.
   Ter /signals/ não garante a [[gls:propagacao]] granular: o Dioxus, que os usa,
   executa de novo o componente a cada renderização [[cite:lee2025][p. 289:38]].
-  No contador do Código [[ref:code:contador-solid]], o dobro, =doubleCount=, se
-  escreve como uma função que lê o /signal/ =count=, e o componente não se
-  executa de novo quando ele se altera: só a expressão da tela que chama
-  =doubleCount()= roda de novo [[cites:&lee2025 p. 289:38;&solidjs2026a]].
+  No Código [[ref:code:cronometro-solid]], um cronômetro como o do Código
+  [[ref:code:cronometro-callbacks]] escrito em Solid, o tempo decorrido,
+  =decorrido=, se escreve como uma função que lê os /signals/ =agora= e
+  =inicio=, e o componente não se executa de novo quando eles se alteram: só a
+  expressão da tela que chama =decorrido()= roda de novo
+  [[cites:&lee2025 p. 289:38;&solidjs2026a]].
   Os [[glspl:fluxo-eventos]] vêm com operadores que os transformam, filtram e
   combinam [[cite:salvaneschi2017][p. 1126]], e deles vêm a [[gls:propagacao]]
   por combinadores e a [[gls:orquestracao]] por acumulação, em que o estado é o
   /fold/ dos eventos.
+  No Código [[ref:code:cronometro-flapjax]], o mesmo cronômetro em Flapjax, os
+  cliques no botão formam um [[gls:fluxo-eventos]], que o =snapshotE= e o
+  =startsWith= transformam no /behavior/ =inicioB=, o valor do relógio no último
+  clique; o tempo decorrido se escreve com o =liftB=, que nomeia as duas fontes,
+  =agoraB= e =inicioB=, e nenhum tratador escreve a atualização da tela
+  [[cite:meyerovich2009][p. 3 e 20]].
+  No RxJS, a dependência de duas fontes se escreve com o =combineLatest=, que
+  calcula cada valor a partir dos últimos de cada fonte cite:reactivex2026.
   Os eventos de um fluxo não precisam vir da tela: a mesma [[gls:abstracao]]
   serve aos /tweets/, às cotações de ações e à posição do GPS que uma fonte de
   fora envia [[cite:meijer2012][p. 73]].
 
-  #+CAPTION: O contador da documentação do Solid, com o dobro como função.
-  #+NAME: code:contador-solid
-  #+ATTR_LATEX: :fonte "adaptado de \textcite{solidjs2026d}."
-  #+INCLUDE: "codigo/contador-solid.jsx" src jsx :trecho "listagem"
+  #+CAPTION: O cronômetro em Solid, com o tempo decorrido como função.
+  #+NAME: code:cronometro-solid
+  #+ATTR_LATEX: :fonte "elaborado pelo autor."
+  #+INCLUDE: "codigo/cronometro-solid.jsx" src jsx :trecho "listagem"
+
+  #+CAPTION: O cronômetro do Código\nbsp{}\ref{code:cronometro-solid} em Flapjax, com a página inteira.
+  #+NAME: code:cronometro-flapjax
+  #+ATTR_LATEX: :fonte "adaptado de \textcite[p.~3]{meyerovich2009}."
+  #+INCLUDE: "codigo/cronometro-flapjax.html" src html :trecho "listagem"
 
   [[textcite:salvaneschi2014][p. 564]] põem o React entre as bibliotecas que
   implementam princípios da [[gls:pr]].
@@ -412,19 +427,18 @@ trabalhos relacionados.
   Desses conceitos vem a [[gls:propagacao]] por re-renderização: o código não
   escreve a dependência entre os valores, e, quando o estado se altera, o
   componente inteiro se reexecuta.
-  O Código [[ref:code:contador-react]] escreve em React o contador do Código
-  [[ref:code:contador-solid]]: o dobro é uma constante no corpo do componente,
-  que roda de novo a cada renderização [[cite:lee2025][p. 289:38]].
+  O Código [[ref:code:cronometro-react]] escreve em React o cronômetro do Código
+  [[ref:code:cronometro-solid]]: o tempo decorrido é uma constante no corpo do
+  componente, que roda de novo a cada renderização [[cite:lee2025][p. 289:38]].
   O tratador do clique não atribui o valor novo a uma variável, porque a
-  atribuição não altera o estado [[cite:lee2025][p. 289:2]]: passa a =setCount=,
-  a função que o =useState= devolve, uma função atualizadora, que recebe o valor
-  anterior e devolve o seguinte, e cada chamada aciona uma nova renderização
-  cite:meta2026g.
+  atribuição não altera o estado [[cite:lee2025][p. 289:2]]: passa o valor de
+  =agora= a =setInicio=, a função que o =useState= devolve, e cada chamada
+  aciona uma nova renderização cite:meta2026g.
 
-  #+CAPTION: O contador do Código\nbsp{}\ref{code:contador-solid} escrito em React.
-  #+NAME: code:contador-react
-  #+ATTR_LATEX: :fonte "elaborado pelo autor."
-  #+INCLUDE: "codigo/contador-react.jsx" src jsx :trecho "listagem"
+  #+CAPTION: O cronômetro do Código\nbsp{}\ref{code:cronometro-solid} escrito em React.
+  #+NAME: code:cronometro-react
+  #+ATTR_LATEX: :fonte "adaptado de \textcite{meta2026i}."
+  #+INCLUDE: "codigo/cronometro-react.jsx" src jsx :trecho "listagem"
 
   Reexecutar o componente tem custo.
   Em 92,1% de 7.758 projetos do GitHub em React, o código tem ao menos um de

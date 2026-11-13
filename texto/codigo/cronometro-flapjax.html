@@ -1,0 +1,40 @@
+<!--
+  O cronômetro de Meyerovich et al. (2009, p. 3, Fig. 2), adaptado pelo
+  autor: os nomes vão em português; o startTm entra no startsWith; a
+  diferença se escreve com o liftB, porque sem o compilador do Flapjax o
+  operador - não se aplica aos behaviors (p. 11); e a página inteira
+  aparece, com a biblioteca carregada por <script src>, porque ela não é
+  módulo CommonJS nem ESM e deixa as funções no objeto global. Formatado
+  pelo Prettier 3.9.10 e rodado no Chromium headless do Playwright de
+  interfaces-graficas/ com a flapjax-2.1.js de
+  https://www.flapjax-lang.org/download/, em 2026-11-13: o mostrador
+  marcou 0, 1001, 2001 e 3001 ms, voltou a 0 no Zerar e seguiu com 1000 e
+  2000.
+-->
+<!-- #region listagem -->
+<html>
+  <head>
+    <script src="flapjax-2.1.js"></script>
+    <script>
+      function loader() {
+        var agoraB = timerB(1000);
+        var inicioB = $E("zerar", "click")
+          .snapshotE(agoraB)
+          .startsWith(agoraB.valueNow());
+        var decorridoB = liftB(
+          function (agora, inicio) {
+            return agora - inicio;
+          },
+          agoraB,
+          inicioB,
+        );
+        insertValueB(decorridoB, "decorrido", "innerHTML");
+      }
+    </script>
+  </head>
+  <body onload="loader()">
+    <div id="decorrido"></div>
+    <input id="zerar" type="button" value="Zerar" />
+  </body>
+</html>
+<!-- #endregion listagem -->

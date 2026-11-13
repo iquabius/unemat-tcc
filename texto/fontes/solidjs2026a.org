@@ -16,11 +16,11 @@
   rastreamento, como uma expressão JSX (“A derived signal is a plain
   function: it runs when you call it”).
 - Conferido: 2026-11-02.
-* [[file:../modelos.org::Nas bibliotecas de \[\[gls:pr\]\] para linguagens][modelos: Nas bibliotecas de PR para linguagens]] (o contador do Solid)
-- Frase: “No contador do Código N, o dobro, =doubleCount=, se escreve como
-  uma função que lê o /signal/ =count=, e o componente não se executa de
-  novo quando ele se altera: só a expressão da tela que chama
-  =doubleCount()= roda de novo (Lee; Ahn; Yi, 2025, p. 289:38; SolidJS,
+* [[file:../modelos.org::Nas bibliotecas de \[\[gls:pr\]\] para linguagens][modelos: Nas bibliotecas de PR para linguagens]] (o cronômetro do Solid)
+- Frase: “[...] o tempo decorrido, =decorrido=, se escreve como uma função
+  que lê os /signals/ =agora= e =inicio=, e o componente não se executa de
+  novo quando eles se alteram: só a expressão da tela que chama
+  =decorrido()= roda de novo (Lee; Ahn; Yi, 2025, p. 289:38; SolidJS,
   2026a).”
 - Trecho: “If you call `double()` inside a tracking scope, such as an
   effect or a JSX expression, that scope tracks the `count()` read and runs

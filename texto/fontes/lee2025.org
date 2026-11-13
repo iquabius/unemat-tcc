@@ -136,13 +136,13 @@
   must be used to update the state” (p. 289:2)
 - Lido em: =acervo/lee2025-react-trace.pdf=, p. 2 do PDF.
 - Observação: o contador da fonte passa ao /setter/ uma função
-  atualizadora, =setS((s) => s+1)=, como o do Código N,
-  =setCount((prev) => prev + 1)=.
+  atualizadora, =setS((s) => s+1)=; o cronômetro do Código N passa um
+  valor, =setInicio(agora)=, e a regra é a mesma.
 - Conferido: 2026-11-13.
 * [[file:../modelos.org::põem o React entre as bibliotecas][modelos: põem o React entre as bibliotecas]], p. 289:38 (a constante roda de novo)
-- Frase: “O Código N escreve em React o contador do Código M: o dobro é uma
-  constante no corpo do componente, que roda de novo a cada renderização
-  (Lee; Ahn; Yi, 2025, p. 289:38).”
+- Frase: “O Código N escreve em React o cronômetro do Código M: o tempo
+  decorrido é uma constante no corpo do componente, que roda de novo a cada
+  renderização (Lee; Ahn; Yi, 2025, p. 289:38).”
 - Trecho: o apêndice C compara as bibliotecas para “check if component
   logic gets re-evaluated every render”; no React, Tabela 2, “Re-read
   Spec.” “Yes”, e, em C.1, “counter gets printed every render” (p. 289:38)
@@ -152,10 +152,10 @@
   é código do mesmo corpo.
 - Conferido: 2026-11-13.
 * [[file:../modelos.org::Nas bibliotecas de \[\[gls:pr\]\] para linguagens][modelos: Nas bibliotecas de PR para linguagens]], p. 289:38 (o componente do Solid não roda de novo)
-- Frase: “No contador do Código N, o dobro, =doubleCount=, se escreve como
-  uma função que lê o /signal/ =count=, e o componente não se executa de
-  novo quando ele se altera: só a expressão da tela que chama
-  =doubleCount()= roda de novo (Lee; Ahn; Yi, 2025, p. 289:38; SolidJS,
+- Frase: “[...] o tempo decorrido, =decorrido=, se escreve como uma função
+  que lê os /signals/ =agora= e =inicio=, e o componente não se executa de
+  novo quando eles se alteram: só a expressão da tela que chama
+  =decorrido()= roda de novo (Lee; Ahn; Yi, 2025, p. 289:38; SolidJS,
   2026a).”
 - Trecho: Tabela 2, “Comparison of reactive UI frameworks”: Solid,
   “Re-read Spec.” “No”, “Reactivity Primitives” “Signals” (p. 289:38)
