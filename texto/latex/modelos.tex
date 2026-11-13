@@ -418,6 +418,10 @@ lista das computações que o assinam e as avisa quando se altera
 \cite{solidjs2026}.
 Ter \emph{signals} não garante a \gls{propagacao} granular: o Dioxus, que os usa,
 executa de novo o componente a cada renderização \cite[p. 289:38]{lee2025}.
+No contador do Código \ref{code:contador-solid}, o dobro, \texttt{doubleCount}, se
+escreve como uma função que lê o \emph{signal} \texttt{count}, e o componente não se
+executa de novo quando ele se altera: só a expressão da tela que chama
+\texttt{doubleCount()} roda de novo \cites[][ p. 289:38]{lee2025}{solidjs2026a}.
 Os \glspl{fluxo-eventos} vêm com operadores que os transformam, filtram e
 combinam \cite[p. 1126]{salvaneschi2017}, e deles vêm a \gls{propagacao}
 por combinadores e a \gls{orquestracao} por acumulação, em que o estado é o
@@ -425,6 +429,32 @@ por combinadores e a \gls{orquestracao} por acumulação, em que o estado é o
 Os eventos de um fluxo não precisam vir da tela: a mesma \gls{abstracao}
 serve aos \emph{tweets}, às cotações de ações e à posição do GPS que uma fonte de
 fora envia \cite[p. 73]{meijer2012}.
+
+\begin{listing}[htbp]
+\caption{\label{code:contador-solid}O contador da documentação do Solid, com o dobro como função.}
+\begin{minted}[]{jsx}
+import { createSignal } from "solid-js";
+
+function Counter() {
+  const [count, setCount] = createSignal(0);
+
+  const increment = () => {
+    setCount((prev) => prev + 1);
+  };
+
+  const doubleCount = () => count() * 2;
+
+  return (
+    <>
+      <div>Current count: {count()}</div>
+      <div>Doubled count: {doubleCount()}</div>
+      <button onClick={increment}>Increment</button>
+    </>
+  );
+}
+\end{minted}
+{\centering\small Fonte: adaptado de \textcite{solidjs2026d}.\par}
+\end{listing}
 
 \textcite[p. 564]{salvaneschi2014} põem o React entre as bibliotecas que
 implementam princípios da \gls{pr}.
@@ -434,60 +464,39 @@ se escreve de forma explícita \cite[p. 289:24]{lee2025}, e a
 Desses conceitos vem a \gls{propagacao} por re-renderização: o código não
 escreve a dependência entre os valores, e, quando o estado se altera, o
 componente inteiro se reexecuta.
-No formulário do Código \ref{code:formulario-react}, o nome completo,
-\texttt{fullName}, depende do nome e do sobrenome e se escreve como constante no
-corpo do componente, que roda de novo a cada renderização
-\cite[p. 289:38]{lee2025}.
-Os tratadores das caixas de texto não atribuem o valor novo a uma variável,
-porque a atribuição não altera o estado \cite[p. 289:2]{lee2025}: chamam
-\texttt{setFirstName} e \texttt{setLastName}, as funções que o \texttt{useState} devolve.
-Cada chamada aciona uma nova renderização, e o nome completo se calcula de
-novo a partir dos dados atualizados \cite{meta2026h}.
+O Código \ref{code:contador-react} escreve em React o contador do Código
+\ref{code:contador-solid}: o dobro é uma constante no corpo do componente,
+que roda de novo a cada renderização \cite[p. 289:38]{lee2025}.
+O tratador do clique não atribui o valor novo a uma variável, porque a
+atribuição não altera o estado \cite[p. 289:2]{lee2025}: passa a \texttt{setCount},
+a função que o \texttt{useState} devolve, uma função atualizadora, que recebe o valor
+anterior e devolve o seguinte, e cada chamada aciona uma nova renderização
+\cite{meta2026g}.
 
 \begin{listing}[htbp]
-\caption{\label{code:formulario-react}O formulário da documentação do React, com o nome completo calculado na renderização.}
+\caption{\label{code:contador-react}O contador do Código~\ref{code:contador-solid} escrito em React.}
 \begin{minted}[]{jsx}
-import { useState } from 'react';
+import { useState } from "react";
 
-export default function Form() {
-  const [firstName, setFirstName] = useState('');
-  const [lastName, setLastName] = useState('');
+function Counter() {
+  const [count, setCount] = useState(0);
 
-  const fullName = firstName + ' ' + lastName;
+  const increment = () => {
+    setCount((prev) => prev + 1);
+  };
 
-  function handleFirstNameChange(e) {
-    setFirstName(e.target.value);
-  }
-
-  function handleLastNameChange(e) {
-    setLastName(e.target.value);
-  }
+  const doubleCount = count * 2;
 
   return (
     <>
-      <h2>Vamos fazer seu check-in</h2>
-      <label>
-        Primeiro nome:{' '}
-        <input
-          value={firstName}
-          onChange={handleFirstNameChange}
-        />
-      </label>
-      <label>
-        Sobrenome:{' '}
-        <input
-          value={lastName}
-          onChange={handleLastNameChange}
-        />
-      </label>
-      <p>
-        Seu ticket será emitido para: <b>{fullName}</b>
-      </p>
+      <div>Current count: {count}</div>
+      <div>Doubled count: {doubleCount}</div>
+      <button onClick={increment}>Increment</button>
     </>
   );
 }
 \end{minted}
-{\centering\small Fonte: \textcite{meta2026h}.\par}
+{\centering\small Fonte: elaborado pelo autor.\par}
 \end{listing}
 
 Reexecutar o componente tem custo.

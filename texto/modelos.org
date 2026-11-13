@@ -387,6 +387,10 @@ trabalhos relacionados.
   cite:solidjs2026.
   Ter /signals/ não garante a [[gls:propagacao]] granular: o Dioxus, que os usa,
   executa de novo o componente a cada renderização [[cite:lee2025][p. 289:38]].
+  No contador do Código [[ref:code:contador-solid]], o dobro, =doubleCount=, se
+  escreve como uma função que lê o /signal/ =count=, e o componente não se
+  executa de novo quando ele se altera: só a expressão da tela que chama
+  =doubleCount()= roda de novo [[cites:&lee2025 p. 289:38;&solidjs2026a]].
   Os [[glspl:fluxo-eventos]] vêm com operadores que os transformam, filtram e
   combinam [[cite:salvaneschi2017][p. 1126]], e deles vêm a [[gls:propagacao]]
   por combinadores e a [[gls:orquestracao]] por acumulação, em que o estado é o
@@ -394,6 +398,11 @@ trabalhos relacionados.
   Os eventos de um fluxo não precisam vir da tela: a mesma [[gls:abstracao]]
   serve aos /tweets/, às cotações de ações e à posição do GPS que uma fonte de
   fora envia [[cite:meijer2012][p. 73]].
+
+  #+CAPTION: O contador da documentação do Solid, com o dobro como função.
+  #+NAME: code:contador-solid
+  #+ATTR_LATEX: :fonte "adaptado de \textcite{solidjs2026d}."
+  #+INCLUDE: "codigo/contador-solid.jsx" src jsx :trecho "listagem"
 
   [[textcite:salvaneschi2014][p. 564]] põem o React entre as bibliotecas que
   implementam princípios da [[gls:pr]].
@@ -403,20 +412,19 @@ trabalhos relacionados.
   Desses conceitos vem a [[gls:propagacao]] por re-renderização: o código não
   escreve a dependência entre os valores, e, quando o estado se altera, o
   componente inteiro se reexecuta.
-  No formulário do Código [[ref:code:formulario-react]], o nome completo,
-  =fullName=, depende do nome e do sobrenome e se escreve como constante no
-  corpo do componente, que roda de novo a cada renderização
-  [[cite:lee2025][p. 289:38]].
-  Os tratadores das caixas de texto não atribuem o valor novo a uma variável,
-  porque a atribuição não altera o estado [[cite:lee2025][p. 289:2]]: chamam
-  =setFirstName= e =setLastName=, as funções que o =useState= devolve.
-  Cada chamada aciona uma nova renderização, e o nome completo se calcula de
-  novo a partir dos dados atualizados cite:meta2026h.
+  O Código [[ref:code:contador-react]] escreve em React o contador do Código
+  [[ref:code:contador-solid]]: o dobro é uma constante no corpo do componente,
+  que roda de novo a cada renderização [[cite:lee2025][p. 289:38]].
+  O tratador do clique não atribui o valor novo a uma variável, porque a
+  atribuição não altera o estado [[cite:lee2025][p. 289:2]]: passa a =setCount=,
+  a função que o =useState= devolve, uma função atualizadora, que recebe o valor
+  anterior e devolve o seguinte, e cada chamada aciona uma nova renderização
+  cite:meta2026g.
 
-  #+CAPTION: O formulário da documentação do React, com o nome completo calculado na renderização.
-  #+NAME: code:formulario-react
-  #+ATTR_LATEX: :fonte "\textcite{meta2026h}."
-  #+INCLUDE: "codigo/formulario-react.jsx" src jsx :trecho "listagem"
+  #+CAPTION: O contador do Código\nbsp{}\ref{code:contador-solid} escrito em React.
+  #+NAME: code:contador-react
+  #+ATTR_LATEX: :fonte "elaborado pelo autor."
+  #+INCLUDE: "codigo/contador-react.jsx" src jsx :trecho "listagem"
 
   Reexecutar o componente tem custo.
   Em 92,1% de 7.758 projetos do GitHub em React, o código tem ao menos um de

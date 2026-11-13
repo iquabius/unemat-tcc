@@ -1,0 +1,20 @@
+#+title: meta2026g: Meta Platforms (2026), useState
+#+startup: overview
+
+* [[file:../modelos.org::põem o React entre as bibliotecas][modelos: põem o React entre as bibliotecas]], sem página (a função atualizadora e a nova renderização)
+- Frase: “passa a =setCount=, a função que o =useState= devolve, uma função
+  atualizadora, que recebe o valor anterior e devolve o seguinte, e cada
+  chamada aciona uma nova renderização”.
+- Trecho: “A função [`set`](#setstate) que permite atualizar o estado para
+  um valor diferente e acionar uma nova renderização” (l. 49); “Se você
+  passar uma função como `nextState`, ela será tratada como uma _função
+  atualizadora_. Ela deve ser pura, deve receber o estado pendente como seu
+  único argumento e deve retornar o próximo estado” (l. 74)
+- Lido em: =acervo/meta2026g-usestate.md=.
+- Observação: tradução em português da documentação oficial
+  (reactjs/pt-br.react.dev, na ponta ac836235 de 2026-11-13). Literatura
+  cinzenta: ilustra; a regra de que a atribuição não altera o estado fica
+  com Lee, Ahn e Yi (2025, p. 289:2). “Valor anterior” traduz o “estado
+  pendente” da página para o contador, em que não há outra atualização na
+  fila.
+- Conferido: 2026-11-13.
