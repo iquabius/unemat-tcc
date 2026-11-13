@@ -126,9 +126,10 @@ contrato de responsabilidades, o =contrato.md= ao lado dela.
      =CanalDaSessao= do domínio; a aba em sessão que recebe o aviso a
      encerra e mostra "Sessão encerrada noutra aba."; o canal abre com a
      tela e fecha quando ela sai da página.
-   - Cenários que a conferem: os quatro "17" do requisito "Sair noutra
-     aba"; e, pela contagem do canal, "5 tentativa nova cancela a
-     anterior", "8 relógio da sessão encerrada não volta", "10 Sair",
+   - Cenários que a conferem: os quatro "17" que o requisito "Sair
+     noutra aba" tinha quando esta receita foi escrita, em 2026-11-11;
+     e, pela contagem do canal, "5 tentativa nova cancela a anterior",
+     "8 relógio da sessão encerrada não volta", "10 Sair",
      "11 expira aos 10 s", "13 sair na sessão fecha o relógio e o canal"
      e "14 sair na tentativa cancela a requisição".
    - Passos, nesta ordem:
