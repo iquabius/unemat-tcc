@@ -158,8 +158,9 @@ contrato de responsabilidades, o =contrato.md= ao lado dela.
       =render()= tira o tempo e o "Sair" pela condição que já existia.
    3. =src/main.ts=, o método =sair=, que encerra e envia o aviso, no
       =@click= do "Sair", no lugar do =encerrarSessao=, que continua
-      sendo o da expiração. O Prettier juntou o =<button>= do "Sair"
-      numa linha só, porque ele passou a caber em 80 colunas.
+      sendo o da expiração. O Prettier juntou numa linha só a etiqueta
+      de abertura do =<button>= do "Sair", porque ela passou a caber em
+      80 colunas.
 
 ** Decisões e APIs
 
