@@ -34,6 +34,9 @@ ignora o clique durante outro envio, passa a situação a enviando e, na
 resposta, à confirmação da reserva que saiu ou à falha. Editar não
 cancela o envio. A saída da página cancela o envio.
 
+- **Web Component**: o campo já é o estado, e o tratador de cada campo
+  só valida e habilita, sem cópia.
+
 ## Tela
 
 A mensagem de erro de cada data deve sair da tela pela condição, enquanto
