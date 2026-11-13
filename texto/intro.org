@@ -2,11 +2,10 @@
 #+SETUPFILE: perguntas.setup
 
 Cada toque num aplicativo de celular, clique num programa de computador ou tecla
-digitada num /site/ gera eventos [[cite:bainomugisha2013][p. 52:1-2]].
-O programa precisa aceitar os eventos a qualquer momento, mesmo enquanto executa
+digitada num /site/ gera eventos, cuja ordem de chegada o programador não
+escolhe nem pode prever [[cite:bainomugisha2013][p. 52:1-2]].
+O programa precisa aceitá-los a qualquer momento, mesmo enquanto executa
 comandos [[cite:myers1994][p. 79]].
-Esses eventos chegam numa ordem que o programador não escolhe nem pode prever
-[[cite:bainomugisha2013][p. 52:2]].
 
 O projeto e a implementação de interfaces gráficas são difíceis por natureza
 [[cite:myers1994][p. 73]].

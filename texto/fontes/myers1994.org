@@ -13,8 +13,10 @@
 - Lido em: =acervo/myers1994-hci-challenges.pdf=, p. 1 do PDF (resumo).
 - Conferido: 2026-10-09; de novo em 2026-10-12.
 * [[file:../intro.org::Cada toque num aplicativo de celular, clique][intro: Cada toque num aplicativo de celular, clique]], p. 79 (eventos a qualquer momento)
-- Frase: “O programa precisa aceitar os eventos a qualquer momento, mesmo
-  enquanto executa comandos (Myers, 1994, p. 79).”
+- Frase: “O programa precisa aceitá-los a qualquer momento, mesmo
+  enquanto executa comandos (Myers, 1994, p. 79).” Desde 2026-11-13, o
+  “-los” retoma os eventos da frase anterior, e a frase fecha o
+  parágrafo.
 - Trecho: “the user interface software must be structured so that it can
   accept input events at all times, even while executing commands” (p. 79)
 - Lido em: =acervo/myers1994-hci-challenges.pdf=, p. 7 do PDF (p. 79).
