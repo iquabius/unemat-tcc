@@ -98,9 +98,9 @@ implementação imperativa, mais fácil de depurar [[cite:ramson2024][p. 2]].
   proposta pelos próprios autores.
   Uma é a extensão do Vega, gramática de visualização escrita em JSON, em que a
   interação se escreve com /signals/
-  [[cite:satyanarayan2014][p. 669-670 e 676-677]]; a outra, um conjunto de
-  controles de interface feito em Angular e em React, que não avalia a
-  [[gls:notacao]] do React [[cites:&narechania2025;&verma2026]].
+  [[cite:satyanarayan2014][p. 669-670 e 676-677]]; a outra, a de um conjunto de
+  controles de interface feito em Angular e em React, e não a do próprio React
+  [[cites:&narechania2025;&verma2026]].
   A lacuna vale para o que encontrou a revisão bibliográfica descrita no
   Apêndice ref:apend:revisao.
 
