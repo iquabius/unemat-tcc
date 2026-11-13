@@ -229,9 +229,11 @@ contrato de responsabilidades, o =contrato.md= ao lado dela.
      =typescript/lib/lib.dom.d.ts:5142=, com o =close()= em =:5158=, o
      =postMessage= em =:5164= e o =addEventListener= em =:5165=, e o
      construtor, =new(name: string): BroadcastChannel=, em =:5173=.
-   - A aba que saiu não recebe o próprio aviso: o cenário "17 a aba que
-     saiu mostra Desconectado" o confere. As páginas do MDN lidas não
-     dizem isso; a regra está no HTML Standard, seção 9.5,
+   - O canal que envia o aviso não o recebe; o cenário "17 a aba que saiu
+     mostra Desconectado" confere só que a aba que saiu fica em
+     "Desconectado.", porque o =encerrarPorOutraAba= volta com o "Sair"
+     escondido. As páginas do MDN lidas não dizem isso; a regra está no
+     HTML Standard, seção 9.5,
      https://html.spec.whatwg.org/multipage/web-messaging.html#broadcasting-to-other-browsing-contexts,
      lida em 2026-11-10, CC-BY-4.0, no passo 7 do =postMessage= ("Remove
      source from destinations"). Outro objeto do mesmo nome na mesma
