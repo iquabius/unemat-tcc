@@ -403,6 +403,20 @@ trabalhos relacionados.
   Desses conceitos vem a [[gls:propagacao]] por re-renderização: o código não
   escreve a dependência entre os valores, e, quando o estado se altera, o
   componente inteiro se reexecuta.
+  No formulário do Código [[ref:code:formulario-react]], o nome completo,
+  =fullName=, depende do nome e do sobrenome e se escreve como constante no
+  corpo do componente, que roda de novo a cada renderização
+  [[cite:lee2025][p. 289:38]].
+  Os tratadores das caixas de texto não atribuem o valor novo a uma variável,
+  porque a atribuição não altera o estado [[cite:lee2025][p. 289:2]]: chamam
+  =setFirstName= e =setLastName=, as funções que o =useState= devolve.
+  Cada chamada aciona uma nova renderização, e o nome completo se calcula de
+  novo a partir dos dados atualizados cite:meta2026h.
+
+  #+CAPTION: O formulário da documentação do React, com o nome completo calculado na renderização.
+  #+NAME: code:formulario-react
+  #+ATTR_LATEX: :fonte "\textcite{meta2026h}."
+  #+INCLUDE: "codigo/formulario-react.jsx" src jsx :trecho "listagem"
 
   Reexecutar o componente tem custo.
   Em 92,1% de 7.758 projetos do GitHub em React, o código tem ao menos um de

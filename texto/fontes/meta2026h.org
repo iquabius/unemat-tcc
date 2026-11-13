@@ -1,0 +1,19 @@
+#+title: meta2026h: Meta Platforms (2026), Escolhendo a Estrutura do Estado
+#+startup: overview
+
+* [[file:../modelos.org::põem o React entre as bibliotecas][modelos: põem o React entre as bibliotecas]], sem página (a nova renderização e o nome completo)
+- Frase: “Cada chamada aciona uma nova renderização, e o nome completo se
+  calcula de novo a partir dos dados atualizados.”
+- Trecho: “Aqui, `fullName` *não* é uma variável de estado. Em vez disso,
+  ela é calculada durante a renderização” (l. 337); “Quando você chama
+  `setFirstName` ou `setLastName`, você dispara uma nova renderização, e
+  então o próximo `fullName` será calculado a partir dos dados
+  atualizados” (l. 343); o formulário da seção “Evite estados
+  redundantes”, l. 290-328, que o Código N copia como está.
+- Lido em: =acervo/meta2026h-estrutura-estado.md=.
+- Observação: tradução em português da documentação oficial
+  (reactjs/pt-br.react.dev, na ponta ac836235 de 2026-11-13). Literatura
+  cinzenta: ilustra a listagem; que o corpo do componente roda de novo a
+  cada renderização fica com Lee, Ahn e Yi (2025, p. 289:38), e a regra
+  da atribuição, com a p. 289:2.
+- Conferido: 2026-11-13.

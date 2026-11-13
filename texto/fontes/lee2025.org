@@ -127,3 +127,32 @@
   “whether they re-read component specifications for re-rendering”.
 - Lido em: =acervo/lee2025-react-trace.pdf=, p. 38 do PDF.
 - Conferido: 2026-11-08.
+* [[file:../modelos.org::põem o React entre as bibliotecas][modelos: põem o React entre as bibliotecas]], p. 289:2 (a atribuição não altera o estado)
+- Frase: “Os tratadores das caixas de texto não atribuem o valor novo a uma
+  variável, porque a atribuição não altera o estado (Lee; Ahn; Yi, 2025,
+  p. 289:2): chamam =setFirstName= e =setLastName=, as funções que o
+  =useState= devolve.”
+- Trecho: “developers cannot use JavaScript (JS) variables and direct
+  assignments to manage a component’s state. In the above example,
+  assigning a new value to s does not update the state of Counter—setS
+  must be used to update the state” (p. 289:2)
+- Lido em: =acervo/lee2025-react-trace.pdf=, p. 2 do PDF.
+- Observação: o exemplo da fonte é um contador, com a função atualizadora
+  =setS((s) => s+1)=; o do Código N é o formulário da documentação do
+  React, que passa o valor, =setFirstName(e.target.value)=. A regra da
+  atribuição vale para os dois.
+- Conferido: 2026-11-13.
+* [[file:../modelos.org::põem o React entre as bibliotecas][modelos: põem o React entre as bibliotecas]], p. 289:38 (a constante roda de novo)
+- Frase: “No formulário do Código N, o nome completo, =fullName=, depende
+  do nome e do sobrenome e se escreve como constante no corpo do
+  componente, que roda de novo a cada renderização (Lee; Ahn; Yi, 2025,
+  p. 289:38).”
+- Trecho: o apêndice C compara as bibliotecas para “check if component
+  logic gets re-evaluated every render”; no React, Tabela 2, “Re-read
+  Spec.” “Yes”, e, em C.1, “counter gets printed every render” (p. 289:38)
+- Lido em: =acervo/lee2025-react-trace.pdf=, p. 38 do PDF.
+- Observação: a fonte mostra o corpo que roda de novo com um
+  =console.log= no corpo do componente, e não com um derivado; a constante
+  é código do mesmo corpo. O nome e o sobrenome como dependências do nome
+  completo vêm do próprio Código N (Meta Platforms, 2026h).
+- Conferido: 2026-11-13.
