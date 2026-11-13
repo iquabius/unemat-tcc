@@ -27,10 +27,23 @@
   cada coisa acontece”, o que se lê do programa declarativo.
 - Conferido: 2026-11-01.
 
-* [[file:../intro.org::Para descrever as propriedades de uma \[\[gls:notacao\]\]][intro: Para descrever as propriedades de uma notação]], p. 443
-- Frase: “há as DCs, propostas por Green (1989, p. 443)”.
+* [[file:../intro.org::comparou a \[\[gls:poo\]\] e a][intro: Kiss comparou a POO e a PF]], p. 443
+- Frase: “Propostas por Green (1989, p. 443), as DCs se aplicam a
+  muitos tipos de linguagem, procedurais ou declarativas, e facilitam a
+  comparação entre interfaces ou linguagens diferentes.” Segue o “apply
+  to” e o “makes it easier to compare” do resumo, que dizem o alcance e
+  o efeito, e não o propósito. Até 2026-11-13: “há as DCs,
+  propostas por Green (1989, p. 443)”, na entrada do parágrafo, que o
+  autor achou seca; “interfaces ou linguagens” segue o “interfaces or
+  languages” do resumo, porque as DCs servem também a interfaces e
+  ambientes, e não só a linguagens (decisão do autor, opção C).
 - Trecho: “‘Cognitive dimensions’ are features of computer languages
-  considered purely as information structures or notations.” (resumo,
+  considered purely as information structures or notations. They
+  therefore apply to many types of language—interactive or programming,
+  high or low level, procedural or declarative, special purpose or general
+  purpose. [...] The dimension analysis makes it easier to compare
+  dissimilar interfaces or languages, and also helps to identify the
+  relationship between support tools and programming languages” (resumo,
   p. 443)
 - Lido em: =acervo/green1989-cds.pdf=, p. 1 do PDF (p. 443).
-- Conferido: 2026-11-12.
+- Conferido: 2026-11-12; de novo em 2026-11-13.

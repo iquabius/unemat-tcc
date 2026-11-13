@@ -17,11 +17,42 @@
   dominou.
 - Conferido: 2026-11-01.
 
-* [[file:../intro.org::Para descrever as propriedades de uma \[\[gls:notacao\]\]][intro: Para descrever as propriedades de uma notação]], p. 5
-- Frase: “Essas propriedades são a usabilidade da notação, para quem
-  programa: como Kiss (2014, p. 5), este trabalho não aborda, apesar da
-  importância, o projeto da interface e a usabilidade dela para quem a
-  usa.” Desde 2026-11-13, a frase vem logo depois das DCs de Green (1989,
+* [[file:../intro.org::comparou a \[\[gls:poo\]\] e a][intro: Kiss comparou a POO e a PF]], p. v, 11 e 12-14 (a comparação por seis das DCs)
+- Frase: “Kiss (2014, p. v, 11 e 12-14) comparou a POO e a PF em sete
+  interfaces gráficas por seis das DCs.” Abre o parágrafo das DCs desde
+  2026-11-13: a troca de assunto, da notação ao instrumento, vem pelo
+  trabalho que comparou paradigmas em interfaces gráficas pelas DCs, e
+  os outros trabalhos fecham o parágrafo, logo antes da lacuna
+  (decisão do autor, opção C).
+- Trecho: “The languages and libraries which serve as a practical testbed
+  for the comparison are Java/JavaFX on the object-oriented side, and
+  Scala/ScalaFX, Scala.Rx, ReactFX and Elm on the functional side.”
+  (resumo, p. v); “seven case studies in increasing complexity are
+  presented. For each case study an object-oriented as well as a
+  functional solution are compared” (p. 11); “As remarked in chapter 2 we
+  base our dimensions on CDs. [...] The designers of CDs recommend to use
+  a subset which fits the particular information artifact at hand.” (3.1,
+  p. 12); as seis dimensões, “Abstraction Level” (p. 12), “Closeness of
+  Mapping”, “Hidden Dependencies” (p. 13), “Error-proneness”,
+  “Diffuseness” e “Viscosity” (p. 14), e o “Commentary”, que “is not so
+  much a dimension”.
+- Lido em: =acervo/kiss2014-oo-fp-gui.pdf=, p. 6, 17 a 20 do PDF (p. v,
+  11 a 14).
+- Conferido: 2026-11-13.
+
+* [[file:../intro.org::comparou a \[\[gls:poo\]\] e a][intro: Kiss comparou a POO e a PF]], p. 5
+- Frase: “Aqui, como em Kiss, descrevem as propriedades da notação que
+  pesam na compreensão e na manutenção: a usabilidade dela, para quem
+  programa. O projeto da interface e a usabilidade dela para quem a usa
+  ficam de fora, apesar da importância (Kiss, 2014, p. 5).” Desde
+  2026-11-13, no parágrafo que abre por Kiss (2014) e pelas DCs, a
+  ressalva passa da citação narrativa (“como Kiss (2014, p. 5), este
+  trabalho não aborda”) à citação no fim, e o “como em Kiss” liga a
+  usabilidade da notação ao “from a programming perspective” (decisão do
+  autor, opção C). Antes, no mesmo dia, a frase era “Essas propriedades
+  são a usabilidade da notação, para quem programa: como Kiss (2014,
+  p. 5), este trabalho não aborda, apesar da importância, o projeto da
+  interface e a usabilidade dela para quem a usa.”, e vinha logo depois das DCs de Green (1989,
   p. 443), antes da {{{p1}}}: a usabilidade da notação se define pelas
   propriedades que as DCs descrevem (o verbete Usabilidade de
   =GLOSSARY.md=), e a pergunta chega com ela já posta (decisão do autor).
