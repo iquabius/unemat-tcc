@@ -148,7 +148,8 @@ contrato de responsabilidades, o =contrato.md= ao lado dela.
 ** O que o teste pegou
 
    - Antes do código, os quatro cenários "15" falharam no Web Component
-     (o seletor =.exibir= não existia), e os outros 24 passaram.
+     (o botão com =role="switch"= e o =aria-label= "Exibir senha" não
+     existia), e os outros 24 passaram.
    - Depois do código, 28 de 28.
    - Defeito de propósito: sem a chamada =mostrarSenha(false)= no
      =tentar=, só o "15 Entrar oculta a senha" falhou ("1 failed | 27
