@@ -76,15 +76,22 @@
   introdução porque a seção 2 e o glossário a dão; a da p. 12 fica, porque o
   parágrafo dos conceitos de um paradigma se apoia nela (decisão do autor).
 - Conferido: 2026-11-06; a p. 12, de novo em 2026-11-10.
-* [[file:../intro.org::Uma \[\[gls:tecnologia\]\] de interface não precisa][intro: Uma tecnologia de interface não precisa]], p. 10 (cada parte pede os seus conceitos)
-- Frase: “Uma tecnologia de interface não precisa aplicar todos os conceitos
-  de um paradigma: em quase todo problema, cada parte pede o seu conjunto de
-  conceitos (Van Roy, 2009, p. 10).” Até 2026-11-11, a frase seguia com o
+* [[file:../intro.org::As \[\[glspl:abstracao\]\] de uma][intro: As abstrações de uma]], p. 10 (cada parte pede os seus conceitos)
+- Frase: “As abstrações de uma tecnologia de interface aplicam conceitos de
+  um paradigma, mas não precisam aplicar todos: em quase todo problema, cada
+  parte pede o seu conjunto de conceitos (Van Roy, 2009, p. 10).” Até
+  2026-11-13, a frase abria por “Uma tecnologia de interface não precisa
+  aplicar todos os conceitos de um paradigma”, que começava em “conceitos”
+  sem ligá-los às abstrações em que o parágrafo anterior termina; a
+  abertura nova diz a ligação, a abstração aplica conceitos do paradigma,
+  como no glossário (abstração e paradigma) (decisão do autor). Até
+  2026-11-11, a frase seguia com o
   React e Lee, Ahn e Yi (2025, p. 289:24), que saíram no corte da
   introdução e ficam em modelos (decisão do autor).
 - Trecho: “All but the smallest toy problems require different sets of concepts
   for different parts.” (p. 10)
 - Lido em: =acervo/vanroy2009-paradigms-dummies.pdf=, p. 2 do PDF.
-- Observação: “não precisa aplicar todos os conceitos” e “comparar paradigmas
-  não mostra o que muda” são leitura do trabalho, e não da fonte.
-- Conferido: 2026-11-06; de novo em 2026-11-11.
+- Observação: “as abstrações aplicam conceitos”, “não precisam aplicar todos”
+  e “comparar paradigmas não mostra o que muda” são leitura do trabalho, e
+  não da fonte.
+- Conferido: 2026-11-06; de novo em 2026-11-11 e 2026-11-13.
