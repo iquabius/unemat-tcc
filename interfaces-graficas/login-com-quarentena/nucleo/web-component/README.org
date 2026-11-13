@@ -74,8 +74,8 @@ contrato de responsabilidades, o =contrato.md= ao lado dela.
 ** Decisões e APIs
 
    - =HTMLInputElement.type=, a propriedade, para trocar o tipo do
-     campo; =Element.setAttribute("aria-checked", ...)= para o estado do
-     botão, como no exemplo do MDN (abaixo). O =aria-checked= vai como
+     campo; =Element.setAttribute()= para o =aria-checked= do botão,
+     como no exemplo do MDN (abaixo). O =aria-checked= vai como
      texto, "true" ou "false", por =String(visivel)=. As declarações, no
      =lib.dom.d.ts= do TypeScript 6.0.3: o =type= do =HTMLInputElement=
      em =typescript/lib/lib.dom.d.ts:18973= e o =setAttribute= do
@@ -88,8 +88,9 @@ contrato de responsabilidades, o =contrato.md= ao lado dela.
    - MDN, /ARIA: switch role/,
      https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/switch_role,
      lida em 2026-11-10, CC-BY-SA 2.5 ou posterior (página de atribuição
-     do MDN), nível 1. Valida o =<button role="switch" aria-checked>= e o
-     tratador do clique que troca o =aria-checked= por =setAttribute=,
+     do MDN), nível 1. Valida o
+     =<button role="switch" aria-checked="true" ...>= e o tratador do
+     clique que troca o =aria-checked= por =setAttribute=,
      no exemplo da seção "Adding the switch role in ARIA"; o item
      "Changing the aria-checked attribute", em "Required JavaScript
      features", só diz que o tratador troca o valor.
@@ -241,8 +242,8 @@ contrato de responsabilidades, o =contrato.md= ao lado dela.
    - MDN, /Broadcast Channel API/,
      https://developer.mozilla.org/en-US/docs/Web/API/Broadcast_Channel_API,
      lida em 2026-11-10, CC-BY-SA 2.5 ou posterior, nível 1. Valida o
-     =new BroadcastChannel(nome)=, o =postMessage= e o =close()= para
-     deixar o canal.
+     =new BroadcastChannel("test_channel")=, o =postMessage= e o
+     =close()= para deixar o canal.
    - MDN, /BroadcastChannel: message event/,
      https://developer.mozilla.org/en-US/docs/Web/API/BroadcastChannel/message_event,
      lida em 2026-11-10, idem. Valida o
