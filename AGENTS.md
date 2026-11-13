@@ -301,8 +301,19 @@ não mesclado é provisório, e a história dele se condensa antes do merge
    ramo em 2026-10-17. Antes de criar um ramo, confira `pwd` e `git
    worktree list`, sem confiar no pedido: em 2026-10-24, um pedido disse
    que a sessão rodava numa worktree, e ela estava no checkout
-   principal. Se o autor pedir o ramo ali, avise do risco antes; se
-   aparecer no ramo um commit alheio, diga a ele na hora.
+   principal. O `claude-revisao-guarda` recusa ao Claude Code, e não ao
+   Codex, as formas diretas de tirar do `main` o HEAD do checkout
+   principal: `git switch` e `git checkout` para um ramo novo, outro
+   ramo ou um commit, `git rebase <base> <ramo>` (também com `--root`),
+   `git stash branch` e `gh pr checkout`, também pelo `-C`, pelo `cd` ou
+   pelo `env -C` vindos de outro diretório; a volta ao `main`, a
+   restauração de arquivos e tudo numa worktree passam, e o que ele não
+   vê está no `pacotes/bin/readme.md` dos dotfiles públicos, seção "O
+   checkout principal fica no ramo principal" (decisão do autor de
+   2026-11-12).
+   Se o autor pedir o ramo ali, avise do risco antes, e quem troca o
+   checkout para ele é o autor; se aparecer no ramo um commit alheio,
+   diga a ele na hora.
 2. **Primeira versão commitada** assim que roda e as conferências passam
    (as capturas de `interfaces-graficas/AGENTS.md`, os testes de `bin/`).
    `GIT_REVISAO_BASE=$(git merge-base main HEAD)
