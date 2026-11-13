@@ -8,16 +8,16 @@ comandos [[cite:myers1994][p. 79]].
 Esses eventos chegam numa ordem que o programador não escolhe nem pode prever
 [[cite:bainomugisha2013][p. 52:2]].
 
-O desenvolvimento de interfaces gráficas é difícil por natureza
+O projeto e a implementação de interfaces gráficas são difíceis por natureza
 [[cite:myers1994][p. 73]].
-Uma das razões é o código escrito do avesso (/inside-out/), dividido em
-sub-rotinas que o /toolkit/ chama quando ocorrem ações do usuário
+Como [[textcite:kiss2014][p. 5]], este trabalho não aborda, apesar da
+importância, o projeto da interface e a usabilidade dela para quem a usa, e
+trata da implementação do ponto de vista da programação.
+Nela, uma das razões da dificuldade é o código escrito do avesso (/inside-out/),
+dividido em sub-rotinas que o /toolkit/ chama quando ocorrem ações do usuário
 [[cite:myers1994][p. 75 e 79]].
 Esse estilo, orientado a eventos, complica muito a compreensão e a manutenção do
 programa [[cite:fischer2007][p. 134]].
-Como [[textcite:kiss2014][p. 5]], este trabalho não aborda, apesar da
-importância, o projeto da interface gráfica e a usabilidade dela para quem a
-usa, e trata do desenvolvimento de interfaces do ponto de vista da programação.
 
 As interfaces gráficas costumam ter estado, e essa é uma das principais
 diferenças entre a programação de interfaces e a dos outros programas: o estado

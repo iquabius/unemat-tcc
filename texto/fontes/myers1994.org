@@ -1,11 +1,13 @@
 #+title: myers1994: Myers (1994), Challenges of HCI Design and Implementation
 #+startup: overview
 
-* [[file:../intro.org::O desenvolvimento de interfaces gráficas é difícil][intro: O desenvolvimento de interfaces gráficas é difícil]], p. 73
-- Frase: “O desenvolvimento de interfaces gráficas é difícil por natureza
-  (Myers, 1994, p. 73).” Em 2026-10-12, a frase deixou de dizer que
-  “continuaria sendo”: sem a atribuição narrativa, o condicional ficaria
-  como previsão do texto, e não de Myers.
+* [[file:../intro.org::O projeto e a implementação de interfaces gráficas][intro: O projeto e a implementação de interfaces gráficas]], p. 73
+- Frase: “O projeto e a implementação de interfaces gráficas são difíceis
+  por natureza (Myers, 1994, p. 73).” Em 2026-10-12, a frase deixou de
+  dizer que “continuaria sendo”: sem a atribuição narrativa, o condicional
+  ficaria como previsão do texto, e não de Myers. Em 2026-11-13, “o
+  desenvolvimento” voltou a ser o par “design and implementation” da
+  fonte, que dá ao recorte de Kiss (2014, p. 5) o antecedente do projeto.
 - Trecho: “user interface design and implementation are inherently
   difficult tasks and will remain so for the foreseeable future.”
 - Lido em: =acervo/myers1994-hci-challenges.pdf=, p. 1 do PDF (resumo).
@@ -27,10 +29,10 @@
 - Conferido: 2026-10-12; dividida em duas frases em 2026-10-13; trecho
   conferido de novo contra a frase nova em 2026-10-14; de novo em
   2026-10-28.
-* [[file:../intro.org::O desenvolvimento de interfaces gráficas é difícil][intro: O desenvolvimento de interfaces gráficas é difícil]], p. 75 e 79 (o código do avesso)
-- Frase: “Uma das razões é o código escrito do avesso (/inside-out/),
-  dividido em sub-rotinas que o /toolkit/ chama quando ocorrem ações do
-  usuário (Myers, 1994, p. 75 e 79).”
+* [[file:../intro.org::O projeto e a implementação de interfaces gráficas][intro: O projeto e a implementação de interfaces gráficas]], p. 75 e 79 (o código do avesso)
+- Frase: “Nela, uma das razões da dificuldade é o código escrito do avesso
+  (/inside-out/), dividido em sub-rotinas que o /toolkit/ chama quando
+  ocorrem ações do usuário (Myers, 1994, p. 75 e 79).”
 - Trecho: na p. 75, no quadro “No Silver Bullet”: “User interfaces are
   especially hard to implement because: [...] they are reactive and must
   be programmed from the ‘inside-out’”. Na p. 79: “One big difference is that modern user interfaces must be
@@ -41,8 +43,8 @@
   something. This is sometimes called ‘event-based programming.’”
 - Lido em: =acervo/myers1994-hci-challenges.pdf=, p. 7 do PDF (páginas 73 a 83 na
   publicação, sem número impresso por página).
-- Observação: a p. 75 sustenta “Uma das razões” (da dificuldade da
-  implementação); a p. 79, a descrição. Em 2026-10-14, a frase saiu do
+- Observação: a p. 75 sustenta “uma das razões” da dificuldade da
+  implementação (“Nela”, desde 2026-11-13); a p. 79, a descrição. Em 2026-10-14, a frase saiu do
   parágrafo do estado, onde era “Outra” das principais diferenças, para o
   da dificuldade. A explicação da inversão de controle foi para prog.org
   na rodada 2 do corte.
