@@ -15,7 +15,8 @@ a alteração reavaliar só os dependentes; os dependentes se guardam e se
 refazem quando uma fórmula muda, para a propagação não varrer as células.
 É a forma do Web Component, que o React escreve sem API a mais.
 
-- **Web Component**: campos privados da classe, alterados no lugar.
+- **Web Component**: campos privados da classe, alterados no lugar, e o
+  rascunho no texto do campo.
 - **Lit**: `@state()` para os mapas da fórmula e do valor, trocados por
   uma cópia (ADR 0040), para a selecionada e para o rascunho; os
   dependentes, que a tela não mostra, num campo privado alterado no
@@ -24,9 +25,10 @@ refazem quando uma fórmula muda, para a propagação não varrer as células.
   uma cópia, para a selecionada e para o rascunho; os dependentes, que a
   tela não mostra, num `useRef` alterado no lugar (react.dev, *Referencing
   Values with Refs*).
-- **Solid**: um *signal* por fórmula, num `Map`, e um `createMemo` por
-  valor; os dependentes e a ordem da propagação ficam com o ambiente de
-  execução (seção Declarado).
+- **Solid**: um *signal* por fórmula, num `Map`, um `createMemo` por
+  valor e *signals* para a selecionada e o rascunho; os dependentes e a
+  ordem da propagação ficam com o ambiente de execução (seção
+  Declarado).
 
 ## Derivado
 
