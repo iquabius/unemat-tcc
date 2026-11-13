@@ -290,12 +290,24 @@ não mesclado é provisório, e a história dele se condensa antes do merge
    ele (`-C`, `cd`, `GIT_DIR`). A escrita em `tmp/` do checkout
    principal, como o dev log, pede o `ExitWorktree` com `keep` e a volta
    pelo `EnterWorktree` com o mesmo `path`. A sessão que o app desktop
-   abre já dentro de uma worktree tem a mesma guarda, sem chave do
+   abre já dentro de uma worktree tem outra guarda, sem chave do
    `settings.json` que a solte (o `worktree.bgIsolation` vale só para as
-   sessões em segundo plano), e não se testou se o `ExitWorktree` a
-   solta: o trabalho em código começa numa sessão aberta no checkout
-   principal. Uma tarefa por ramo, com um nome que a diga. A worktree
-   usa o banco do `bd` do checkout principal (seção "Tarefas").
+   sessões em segundo plano). Medido em 2026-11-12, numa sessão assim:
+   o Write no checkout principal é recusado (o Edit não se testou), o
+   `ExitWorktree` responde que não há sessão do `EnterWorktree` para
+   encerrar, e o git apontado ao checkout principal pelo `-C` passa,
+   com o `status` e com um `merge --ff-only`, também com a ponta lida
+   por `$(git rev-parse ...)`, que não tinha o que avançar. Nessa
+   sessão, cada comando que o passo 6 roda no checkout principal leva
+   o `git -C <checkout principal>`, e o fast-forward é o `git -C
+   <checkout principal> merge --ff-only "$(git rev-parse HEAD)"`, com a
+   ponta lida na própria worktree, sem o `ExitWorktree`; o Write
+   recusado deixa de fora a escrita em `tmp/` do checkout principal,
+   como o dev log; e a remoção da worktree, no fim do passo 6, fica
+   para depois de a sessão terminar, porque a sessão roda dentro dela,
+   e o `git branch -d` vai com ela. Uma tarefa por ramo, com um nome
+   que a diga. A worktree usa o banco do `bd` do checkout principal
+   (seção "Tarefas").
    Nunca `git switch -c` no checkout principal: o ramo ali desvia para
    ele os commits das outras sessões e do Emacs, como o ADR que caiu num
    ramo em 2026-10-17. Antes de criar um ramo, confira `pwd` e `git
@@ -388,7 +400,12 @@ não mesclado é provisório, e a história dele se condensa antes do merge
    preserva, testado em 2026-10-07). O fast-forward roda no checkout
    principal, depois do `ExitWorktree` com `keep`: de outra worktree, o
    git recusa avançar o ramo principal que está em uso nele (`git branch -f` e
-   `git push .`, testados em 2026-10-23):
+   `git push .`, testados em 2026-10-23). Na sessão que o app abre já
+   dentro da worktree, os comandos do checkout principal (o
+   fast-forward, o `git revisao pendente` e os do `.beads/issues.jsonl`
+   no primeiro item abaixo) vão pelo `-C`, sem o `ExitWorktree` nem a
+   volta pelo `EnterWorktree`, e a remoção do fim da receita segue o
+   passo 1:
 
    ```sh
    # na worktree

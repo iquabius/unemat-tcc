@@ -17,6 +17,7 @@
 // uma interface: as implementações seguem a mesma especificação e a mesma
 // aparência, então as imagens deveriam ser idênticas.
 
+import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { existsSync } from "node:fs";
 import { mkdir, mkdtemp, readFile, readdir } from "node:fs/promises";
@@ -121,12 +122,44 @@ async function procurarSumidas(
   }
 }
 
-// As fontes vêm do fonts.conf daqui, para a imagem não depender da máquina.
+// As famílias das fontes vêm do fonts.conf daqui, para não dependerem da
+// máquina; o hinting e a versão de cada fonte continuam vindo do sistema.
+const FONTCONFIG_FILE = path.join(IMPLEMENTACOES, "fonts.conf");
+
+// Sem a DejaVu, o fontconfig troca os nomes genéricos por outra fonte, e as
+// imagens saem diferentes sem erro: confere antes de abrir o navegador.
+const FAMILIAS: Record<string, string> = {
+  "system-ui": "DejaVu Sans",
+  "sans-serif": "DejaVu Sans",
+  "ui-monospace": "DejaVu Sans Mono",
+  monospace: "DejaVu Sans Mono",
+};
+for (const [generico, esperada] of Object.entries(FAMILIAS)) {
+  // No padrão do fc-match, o hífen separa o tamanho: "ui-monospace" sem o
+  // escape seria a família "ui".
+  const padrao = generico.replaceAll("-", "\\-");
+  let familia: string;
+  try {
+    familia = execFileSync("fc-match", ["-f", "%{family}", padrao], {
+      env: { ...process.env, FONTCONFIG_FILE },
+      encoding: "utf8",
+    });
+  } catch {
+    console.error("As capturas pedem o fc-match, do fontconfig.");
+    process.exit(1);
+  }
+  if (!familia.split(",").includes(esperada)) {
+    console.error(
+      `O fonts.conf troca ${generico} pela ${esperada}, mas o fontconfig ` +
+        `deu ${familia || "nada"}: instale a ${esperada}, ou corrija o ` +
+        `erro do fontconfig, se ele acusou um acima.`,
+    );
+    process.exit(1);
+  }
+}
+
 const navegador = await chromium.launch({
-  env: {
-    ...process.env,
-    FONTCONFIG_FILE: path.join(IMPLEMENTACOES, "fonts.conf"),
-  },
+  env: { ...process.env, FONTCONFIG_FILE },
 });
 try {
   for (const [gui, tecnologia] of lista) {

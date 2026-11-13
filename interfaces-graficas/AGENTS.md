@@ -867,9 +867,18 @@ porque a configuração e as dependências também mudam o resultado dele.
   `capturar.mts` aponta ao Chromium o `interfaces-graficas/fonts.conf`,
   que troca por elas os nomes genéricos do `estilo.css`, e a imagem sai
   igual no distrobox e no host sem variável de ambiente (medido em
-  2026-11-04). Sem elas, a conferência acusa as imagens com texto, com o
-  código intacto. A fonte que um `estilo.css` novo pedir por nome genérico
-  entra nesse arquivo.
+  2026-11-04). Antes de abrir o navegador, o `capturar.mts` confere pelo
+  `fc-match`, com o mesmo arquivo, que cada nome genérico da lista
+  `FAMILIAS` dá a fonte que ela diz, e senão para, dizendo qual instalar
+  e que o erro do fontconfig, se houver, sai logo acima; sem o
+  `fc-match`, para dizendo que ele falta. A fonte que um
+  `estilo.css` novo pedir por nome genérico entra nesse arquivo e na
+  lista `FAMILIAS`.
+  A regra do `ui-monospace` mudou as 25 capturas da Planilha, cuja barra
+  de fórmula passou à DejaVu Sans Mono; sem ela, as imagens de antes
+  também saíam iguais no distrobox e no host, e a fonte que elas
+  mostravam não se identificou (medido em 2026-11-04, sem investigação
+  depois, por decisão do autor de 2026-11-12).
 - A pasta de destino de um `git mv` pode já existir com os restos não
   versionados de outra árvore (`dist/`, `node_modules/`), como depois de
   um `git reset --hard`, e então o `git mv a/lit b/lit` põe o projeto em
