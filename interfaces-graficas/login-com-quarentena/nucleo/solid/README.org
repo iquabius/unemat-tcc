@@ -176,7 +176,7 @@ contrato de responsabilidades, o =contrato.md= ao lado dela.
 
 ** Decisões e APIs
 
-   - Nenhuma API nova além das da receita: =onCleanup=, que já fechava a
+   - Nenhuma API nova além das da receita: =onCleanup=, que já cancelava a
      tentativa, fecha o canal.
    - As declarações, no =solid-js= 1.9.15: o =onCleanup= em
      =solid-js/types/reactive/signal.d.ts:458= e o =onMount= recusado em
