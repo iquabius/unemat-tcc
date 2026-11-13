@@ -67,6 +67,11 @@ git branch -f <tarefa> HEAD
 git merge --ff-only "$(git -C .claude/worktrees/<tarefa> rev-parse HEAD)"
 ```
 
+Na sessão que o app abre já dentro da worktree, o `ExitWorktree` não
+faz nada, e o último comando é o `git -C <checkout principal> merge
+--ff-only "$(git rev-parse HEAD)"`, com a ponta lida na própria
+worktree (`AGENTS.md`, passo 1 de "Código: ramo, revisão, merge").
+
 Se o `git diff` não sair vazio, o cherry-pick pode dar conflito. Da
 seção "Conflito durante o `--no-ff`" vale a receita do
 `.beads/issues.jsonl`, porque o índice do cherry-pick tem os mesmos três
