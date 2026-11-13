@@ -60,9 +60,15 @@ def montar_e_compilar(dir_):
     código de saída do pdflatex e as linhas de erro."""
     (dir_ / "difresumo.tex").write_text("", encoding="utf-8")
     subprocess.run([str(ANOTAR), "montar", str(dir_ / "latexdiff.tex")], check=True)
+    return compilar(dir_)
+
+
+def compilar(dir_, motor="pdflatex"):
+    """Compila o latexdiff.tex de dir_ no motor; devolve o código de saída e
+    as linhas de erro."""
     pdf = subprocess.run(
-        HOST + ["sh", "-c", 'cd "$1" && exec pdflatex -interaction=nonstopmode '
-                '-halt-on-error latexdiff.tex', "sh", str(dir_)],
+        HOST + ["sh", "-c", 'cd "$1" && exec "$2" -interaction=nonstopmode '
+                '-halt-on-error latexdiff.tex', "sh", str(dir_), motor],
         capture_output=True, text=True)
     return pdf.returncode, [linha for linha in pdf.stdout.splitlines() if linha.startswith("!")]
 
@@ -116,6 +122,20 @@ class TituloAlterado(unittest.TestCase):
     def test_destino_em_cada_página_pela_posição(self):
         self.assertEqual(self.pdflatex, 0, self.erros)
         destinos = subprocess.run(HOST + ["pdfinfo", "-dests", str(self.dir / "latexdiff.pdf")],
+                                  capture_output=True, text=True, check=True).stdout
+        self.assertEqual(sorted(re.findall(r'"(difpag\.\w+)"', destinos)),
+                         ["difpag.1", "difpag.2"])
+
+    def test_destino_tambem_no_lualatex(self):
+        # O LuaLaTeX, em que o PDF do latexdiff também compila, não tem o
+        # \pdfdest do pdfTeX.
+        lua = self.dir / "lua"
+        lua.mkdir(exist_ok=True)
+        for nome in ("latexdiff.tex", "difresumo.tex"):
+            shutil.copy(self.dir / nome, lua / nome)
+        codigo, erros = compilar(lua, "lualatex")
+        self.assertEqual(codigo, 0, erros)
+        destinos = subprocess.run(HOST + ["pdfinfo", "-dests", str(lua / "latexdiff.pdf")],
                                   capture_output=True, text=True, check=True).stdout
         self.assertEqual(sorted(re.findall(r'"(difpag\.\w+)"', destinos)),
                          ["difpag.1", "difpag.2"])

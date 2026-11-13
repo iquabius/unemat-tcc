@@ -610,11 +610,14 @@ PREAMBULO = r"""
 % da primeira compilação para a segunda; o número impresso se repete (a capa
 % e a folha de rosto são as duas 1). O resumo põe -1 no \dif@resumo, que
 % cala o destino nas páginas dele, e no fim o número das suas páginas, que
-% também grava no .aux (\difresumo), para a tabela achar a posição.
+% também grava no .aux (\difresumo), para a tabela achar a posição. O
+% \pdfdest é do pdfTeX; no LuaLaTeX, o mesmo destino é o \pdfextension dest.
 \providecommand*\difresumo[1]{}
 \gdef\dif@resumo{0}
+\ifdefined\pdfdest \def\dif@destino{\pdfdest}\else
+  \def\dif@destino{\pdfextension dest}\fi
 \AddToHook{shipout/foreground}{\ifnum\dif@resumo<0 \else
-  \put(0,0){\pdfdest name{difpag.\the\numexpr\ReadonlyShipoutCounter-\dif@resumo\relax} xyz}\fi}
+  \put(0,0){\dif@destino name{difpag.\the\numexpr\ReadonlyShipoutCounter-\dif@resumo\relax} xyz}\fi}
 \makeatother
 """
 

@@ -3,7 +3,9 @@
 % A fonte monoespaçada do documento, no lugar da Courier estreitada do
 % pslatex, de traço fino: a DejaVu Sans Mono, base da Menlo, padrão do VS
 % Code no macOS. Na escala de 0.86, 80 colunas cabem no quadro.
-\usepackage[scaled=0.86]{DejaVuSansMono}
+% No LuaLaTeX, a mesma fonte entra pelo fontspec, no unemat-comp.cls.
+\RequirePackage{iftex}
+\ifLuaTeX\else\usepackage[scaled=0.86]{DejaVuSansMono}\fi
 
 % Um estilo só, para todas as linguagens: o GitHub Light de alto contraste,
 % em que toda cor passa de 4,5:1 contra o branco (WCAG 2.2, 1.4.3). Vem do

@@ -108,7 +108,8 @@ tira ou enfraquece um elo se pergunta antes.
   latexdiff não marca dentro do `tikzpicture` (`PICTUREENV` do
   `bin/latexdiff-tcc.sh`, pesquisa de 2026-10-24), e no PDF do latexdiff o
   `bin/figura-no-latexdiff.py` mostra a figura alterada duas vezes, a velha
-  na moldura vermelha tracejada e a nova na azul, com as palavras dos
+  na moldura vermelha tracejada e a nova na verde (azul no pdflatex dos
+  marcos de antes de 2026-11-12), com as palavras dos
   nós que saíram e entraram pintadas (escolha de 2026-10-29). As cores
   e os estilos das figuras também ficam no `texto/latex/tcc.tex`, e a figura
   segue as regras de layout de `references/figuras.md` da skill
@@ -133,8 +134,14 @@ tira ou enfraquece um elo se pergunta antes.
   porque só o link dá a prévia no PDF e as páginas da entrada. Sem link em
   título, legenda, nota, realce e citação direta, nem na forma que a
   entrada não imprime (o termo noutro sentido, a forma derivada). No PDF
-  do latexdiff, a descrição que mudou sai inteira duas vezes, a velha em
-  vermelho e a nova em azul (`bin/glossario-no-latexdiff.py`); a mudança
+  do latexdiff, que sai no LuaLaTeX, a descrição que mudou sai inteira
+  duas vezes, a velha no fundo vermelho claro, depois do título, e a nova
+  no verde claro, numa linha própria e recuada da largura do título,
+  com as palavras que o `difflib` não casa entre os dois lados no tom
+  forte, salvo a descrição com um comando que a marca não sabe dividir,
+  que sai inteira no tom forte dos dois lados
+  (`bin/glossario-no-latexdiff.py`; no pdflatex, a velha em
+  vermelho e a nova em azul, só na cor); a mudança
   só no `name`, no `text`, no `plural` ou no `sort` sai sem marca.
 - A citação de uma definição de `texto/latex/glossario.tex` entra em
   `texto/fontes/<chave>.org`, como a de um parágrafo, com o link

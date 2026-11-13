@@ -105,7 +105,7 @@ NOTA = (documento("""\
     """))
 
 
-def figura(no):
+def figura(no, preambulo=""):
     return documento(f"""\
     Antes da figura.
 
@@ -121,7 +121,7 @@ def figura(no):
     \\end{{figure}}
 
     Depois da figura.
-    """, "\\usepackage{tikz}\n\\usetikzlibrary{positioning}\n")
+    """, "\\usepackage{tikz}\n\\usetikzlibrary{positioning}\n" + preambulo)
 
 
 FIGURA = (figura("Beta"), figura("Gama"))
@@ -137,6 +137,7 @@ def sem_comentarios(tex):
 class Latexdiff(unittest.TestCase):
     CASO = None
     GLOSSARIO = (None, None)  # o glossario.tex ao lado de cada tcc.tex
+    MOTOR = None  # o terceiro argumento do script, quando há
 
     @classmethod
     def setUpClass(cls):
@@ -150,7 +151,7 @@ class Latexdiff(unittest.TestCase):
                 (cls.dir / lado / "glossario.tex").write_text(gloss, encoding="utf-8")
         latexdiff = subprocess.run(
             HOST + [str(SCRIPT), str(cls.dir / "velho/tcc.tex"),
-                    str(cls.dir / "novo/tcc.tex")],
+                    str(cls.dir / "novo/tcc.tex")] + ([cls.MOTOR] if cls.MOTOR else []),
             capture_output=True, text=True)
         if latexdiff.returncode != 0:
             raise RuntimeError(
@@ -159,12 +160,12 @@ class Latexdiff(unittest.TestCase):
         cls.erros = latexdiff.stderr
         (cls.dir / "latexdiff.tex").write_text(cls.tex, encoding="utf-8")
 
-    def compila(self, vezes=1):
+    def compila(self, vezes=1, motor="pdflatex"):
         """Compila o .tex e devolve o .log; o glossário só sai na segunda."""
         for _ in range(vezes):
             pdf = subprocess.run(
-                HOST + ["sh", "-c", 'cd "$1" && exec pdflatex -interaction=nonstopmode '
-                        '-halt-on-error latexdiff.tex', "sh", str(self.dir)],
+                HOST + ["sh", "-c", 'cd "$1" && exec "$2" -interaction=nonstopmode '
+                        '-halt-on-error latexdiff.tex', "sh", str(self.dir), motor],
                 capture_output=True, text=True)
             erros = [linha for linha in pdf.stdout.splitlines()
                      if linha.startswith("!")]
@@ -223,6 +224,33 @@ class FiguraTikzAlterada(Latexdiff):
         self.assertIn("\\node[right=of a] (b) {\\DIFdelfig{Beta}};", texto)
         self.assertIn("\\begin{tikzpicture}[DIFaddfigura=depois]", texto)
         self.assertIn("\\node[right=of a] (b) {\\DIFaddfig{Gama}};", texto)
+
+
+# A velha usa o \velho, que o preâmbulo novo só define no LuaLaTeX: à
+# mostra, ela só compila nele.
+SO_NO_LUALATEX = (figura("\\velho", "\\newcommand\\velho{Beta}\n"),
+                  figura("Gama", "\\ifdefined\\directlua\\newcommand\\velho{Beta}\\fi\n"))
+
+
+class FiguraConferidaNoLuaLaTeX(Latexdiff):
+    """O filtro das figuras confere no motor do PDF: no LuaLaTeX, a velha
+    que o pdflatex recusaria sai à mostra."""
+    CASO = SO_NO_LUALATEX
+    MOTOR = "lualatex"
+
+    def test_velha_a_mostra_e_compila(self):
+        self.assertIn("[DIFdelfigura=antes]", sem_comentarios(self.tex))
+        self.compila(motor="lualatex")
+
+
+class FiguraConferidaNoPdflatex(Latexdiff):
+    """Sem o motor, o filtro confere no pdflatex, e a velha que só o
+    LuaLaTeX compila fica no comentário."""
+    CASO = SO_NO_LUALATEX
+
+    def test_velha_no_comentario(self):
+        self.assertNotIn("[DIFdelfigura=antes]", sem_comentarios(self.tex))
+        self.compila()
 
 
 SEM_FIGURA = documento("""\
@@ -470,13 +498,51 @@ class GlossarioMudado(Latexdiff):
         log = self.compila(vezes=2)
         self.assertEqual((log.count("DIF-ABRE"), log.count("DIF-FECHA")), (2, 2))
 
+    def test_compila_no_lualatex(self):
+        # O fundo do lua-ul no glossário, no \DIFdel e no \DELgls do texto.
+        log = self.compila(vezes=2, motor="lualatex")
+        self.assertEqual((log.count("DIF-ABRE"), log.count("DIF-FECHA")), (2, 2))
+        self.assertIn("lua-ul.sty", log)
+
+    def test_fundo_num_lugar_so(self):
+        # As marcas do texto, da sigla e do glossário passam pelo \DIFfundo,
+        # o único \highLight da saída.
+        texto = sem_comentarios(self.tex)
+        self.assertEqual(texto.count("\\highLight"), 1)
+        self.assertIn("\\providecommand{\\DIFfundo}[2]{{\\protect\\highLight[#1]{#2}}}",
+                      texto)
+
     def test_descricao_velha_e_nova_no_lugar_do_loadglsentries(self):
         texto = sem_comentarios(self.tex)
         self.assertNotIn("\\loadglsentries{glossario}", texto)
-        self.assertIn("\\DIFglsdel{As \\emph{sete} interfaces.} "
-                      "\\DIFglsadd{As \\emph{cinco} interfaces.}", texto)
-        self.assertIn("\\DIFglsdel{O Cycle.js.}", texto)
+        # O \emph{sete} conta como uma palavra, no tom forte; o resto, no claro.
+        self.assertIn("\\DIFglsdel{\\DIFglsdeligual{As }"
+                      "\\DIFglsdelmudou{\\emph{sete}}"
+                      "\\DIFglsdeligual{ interfaces.}}"
+                      "\\DIFglsrecuo{nucleo}"
+                      "\\DIFglsadd{\\DIFglsaddigual{As }"
+                      "\\DIFglsaddmudou{\\emph{cinco}}"
+                      "\\DIFglsaddigual{ interfaces.}}", texto)
+        self.assertIn("\\DIFglsdel{\\DIFglsdelmudou{O Cycle.js.}}", texto)
         self.assertIn("\\DELgls{entorno}", texto)
+
+
+class GlossarioDescricaoNoTexto(Latexdiff):
+    """O \\glsdesc no corpo imprime a descrição marcada fora da lista do
+    glossário: o \\DIFglsrecuo vira um espaço, e não o \\par com o
+    \\makelabel, que fora de uma lista é o erro "Lonely \\item"."""
+    CASO = (documento("""\
+        O \\gls{nucleo}: \\glsdesc{nucleo}
+
+        \\printnoidxglossaries
+        """, GLOSSARIES), ) * 2
+    GLOSSARIO = (verbete("nucleo", "As sete interfaces."),
+                 verbete("nucleo", "As cinco interfaces."))
+
+    def test_compila_nos_dois_motores(self):
+        self.assertIn("\\DIFglsrecuo{nucleo}", self.tex)
+        self.compila(vezes=2)
+        self.compila(vezes=2, motor="lualatex")
 
 
 # Uma página e um terço de texto, medida pelo \pagetotal no article, para a
@@ -532,6 +598,17 @@ class CorDaPalavraPintada(unittest.TestCase):
     escreve no .log a cor em que cada palavra sai."""
 
     def test_tom_claro_so_no_texto_claro(self):
+        self.assertEqual(self.cores("pdflatex"),
+                         {"add-claro": "A8DCFF", "add-escuro": "0000FF",
+                          "del-claro": "FFC8C8", "del-escuro": "A80000"})
+
+    def test_figura_nova_em_verde_no_lualatex(self):
+        # Como o \DIFadd do fundo do bin/latexdiff-tcc.sh.
+        self.assertEqual(self.cores("lualatex"),
+                         {"add-claro": "A8F0A8", "add-escuro": "006400",
+                          "del-claro": "FFC8C8", "del-escuro": "A80000"})
+
+    def cores(self, motor):
         spec = importlib.util.spec_from_file_location(
             "figura_no_latexdiff", SCRIPT.with_name("figura-no-latexdiff.py"))
         filtro = importlib.util.module_from_spec(spec)
@@ -551,14 +628,12 @@ class CorDaPalavraPintada(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             Path(tmp, "cor.tex").write_text(tex, encoding="utf-8")
             pdf = subprocess.run(
-                HOST + ["sh", "-c", 'cd "$1" && exec pdflatex -interaction=nonstopmode '
-                        '-halt-on-error cor.tex', "sh", tmp],
+                HOST + ["sh", "-c", 'cd "$1" && exec "$2" -interaction=nonstopmode '
+                        '-halt-on-error cor.tex', "sh", tmp, motor],
                 capture_output=True, text=True)
             self.assertEqual(pdf.returncode, 0, pdf.stdout[-2000:])
             log = Path(tmp, "cor.log").read_text(encoding="utf-8", errors="replace")
-        self.assertEqual(dict(re.findall(r"^COR (\S+) (\S+)$", log, re.M)),
-                         {"add-claro": "A8DCFF", "add-escuro": "0000FF",
-                          "del-claro": "FFC8C8", "del-escuro": "A80000"})
+        return dict(re.findall(r"^COR (\S+) (\S+)$", log, re.M))
 
 
 del Latexdiff

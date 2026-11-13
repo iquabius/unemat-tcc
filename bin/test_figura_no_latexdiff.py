@@ -16,6 +16,7 @@ import importlib.util
 import io
 import os
 import subprocess
+import sys
 import tempfile
 import unittest
 from pathlib import Path
@@ -618,6 +619,29 @@ class Venv(unittest.TestCase):
         finally:
             fd.site_do_venv, fd.subprocess.run = original_site, original_run
         self.assertEqual(chamadas[0]["PYTHONPATH"].split(":")[0], str(self.site))
+
+    def test_compila_no_motor_dado(self):
+        comandos = []
+
+        def run(cmd, **kw):
+            comandos.append(cmd[0])
+            return subprocess.CompletedProcess(cmd, 0)
+
+        original_run = fd.subprocess.run
+        fd.subprocess.run = run
+        try:
+            fd.compilador([str(self.raiz)])("\\documentclass{article}")
+            fd.compilador([str(self.raiz)], "lualatex")("\\documentclass{article}")
+        finally:
+            fd.subprocess.run = original_run
+        self.assertEqual(comandos, ["pdflatex", "lualatex"])
+
+    def test_motor_desconhecido_recusa(self):
+        saida = subprocess.run(
+            [sys.executable, str(SCRIPT), "--motor=xelatex", "tikzpicture", "."],
+            input="", capture_output=True, text=True)
+        self.assertNotEqual(saida.returncode, 0)
+        self.assertIn("--motor=pdflatex|lualatex", saida.stderr)
 
 
 if __name__ == "__main__":

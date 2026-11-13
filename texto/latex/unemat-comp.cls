@@ -172,8 +172,21 @@
 % Hyphenation
 %% - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 \RequirePackage[english,portuguese,brazil]{babel} % Termos pré-definidos em Português
-\RequirePackage[utf8]{inputenc}                   % Inserção de acentos
-\RequirePackage[T1]{fontenc}                      % Hifenização correta em Português
+% O PDF do latexdiff compila no LuaLaTeX, pelo fundo do lua-ul (tcc-v3hx), e
+% o do TCC, no pdflatex. No LuaLaTeX, as fontes de 8 bits do pslatex perdem
+% os caracteres de código Unicode acima de 255 (as aspas curvas, as
+% reticências, o "ć" de nomes das referências): lá entram a TeX Gyre
+% Termes, o mesmo desenho Times da Nimbus do pslatex, e a DejaVu Sans Mono
+% do src_code.sty, pelo fontspec.
+\RequirePackage{iftex}
+\ifLuaTeX
+  \RequirePackage{fontspec}
+  \setmainfont{TeX Gyre Termes}
+  \setmonofont[Scale=0.86]{DejaVu Sans Mono}
+\else
+  \RequirePackage[utf8]{inputenc}                 % Inserção de acentos
+  \RequirePackage[T1]{fontenc}                    % Hifenização correta em Português
+\fi
 
 % Citations and References
 % biblatex-abnt
@@ -229,7 +242,7 @@
 %% Fontes adicionais
 %% - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 %\RequirePackage{amsfonts}
-\RequirePackage{pslatex}
+\ifLuaTeX\else\RequirePackage{pslatex}\fi
 \newcommand{\arial}{\sf}
 
 %% Verbatim
@@ -260,8 +273,12 @@
 \RequirePackage{lastpage}
 \RequirePackage{ifpdf} % running on pdfTeX?
 \ifpdf
- \RequirePackage[pdftex]{hyperref}
- \pdfadjustspacing=1    %%% force LaTeX-like character spacing
+ \RequirePackage{hyperref}  % o driver (hpdftex ou hluatex), ele escolhe
+ \ifLuaTeX
+  \adjustspacing=1          % o \pdfadjustspacing do pdfTeX
+ \else
+  \pdfadjustspacing=1    %%% force LaTeX-like character spacing
+ \fi
 \else
  \RequirePackage[dvips,breaklinks]{hyperref}
 \fi

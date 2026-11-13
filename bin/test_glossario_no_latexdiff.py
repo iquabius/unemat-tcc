@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Testes do bin/glossario-no-latexdiff.py, sem o TeX Live: a descrição
-mudada sai velha e nova, a igual (ou só com outros espaços) sai como está,
-o verbete novo sai em azul e o que saiu fica definido, em vermelho. O
+mudada sai velha e nova, com o trecho igual no tom claro e as palavras
+que só um lado tem no forte, o comando com os argumentos como uma palavra;
+a igual (ou só com outros espaços) sai como está, o verbete novo sai no
+tom forte e o que saiu fica definido, no forte do vermelho. O
 comentário, com um \\newglossaryentry, uma chave ou uma description dentro,
 não conta, nem a mudança só nele, mas o % no fim da linha, que junta as
 duas linhas no TeX, conta, e o \\% escapado não é comentário. O caso real
@@ -38,6 +40,21 @@ def verbete(rotulo, descricao, nome=None):
                                        rotulo, rotulo, descricao))
 
 
+def lado(nome, *corridas):
+    """\\DIFgls<nome>{...} com as corridas, cada uma "=texto" (igual nos dois
+    lados, tom claro) ou "+texto" (só deste lado, tom forte)."""
+    tipo = {"=": "igual", "+": "mudou"}
+    return "\\DIFgls%s{%s}" % (nome, "".join(
+        "\\DIFgls%s%s{%s}" % (nome, tipo[c[0]], c[1:]) for c in corridas))
+
+
+def troca(velha, nova, rotulo="a"):
+    """A descrição que muda inteira: a velha, o recuo e a nova, sem trecho
+    igual."""
+    return (lado("del", "+" + velha) + "\\DIFglsrecuo{%s}" % rotulo
+            + lado("add", "+" + nova))
+
+
 TEX = ("\\documentclass{article}\n"
        "\\loadglsentries{siglas}\n"
        "\\loadglsentries{glossario}  % os termos\n"
@@ -49,10 +66,105 @@ class Marcar(unittest.TestCase):
         velho = verbete("nucleo", "As sete interfaces \\cite[p.~1]{a}.")
         novo = verbete("nucleo", "As cinco interfaces \\cite[p.~1]{a}.")
         saida = glossario.marcar(velho, novo)
-        self.assertIn("description={\\DIFglsdel{As sete interfaces "
-                      "\\cite[p.~1]{a}.} \\DIFglsadd{As cinco interfaces "
-                      "\\cite[p.~1]{a}.}}", saida)
+        self.assertIn("description={"
+                      + lado("del", "=As ", "+sete",
+                             "= interfaces \\cite[p.~1]{a}.")
+                      + "\\DIFglsrecuo{nucleo}"
+                      + lado("add", "=As ", "+cinco",
+                             "= interfaces \\cite[p.~1]{a}.") + "}", saida)
         self.assertIn("name={nucleo}", saida)
+
+    def test_comando_com_argumentos_e_uma_palavra(self):
+        # O espaço dentro do colchete não divide o \cites, e a chave do
+        # argumento, com espaço dentro, vai junto do comando.
+        cites = "\\cites[p.~1, 4 e 5]{a}[p.~2]{b}"
+        velho = verbete("a", "Os eixos " + cites + ".")
+        novo = verbete("a", "Os dois eixos " + cites + ". \\emph{Fim de} tudo.")
+        saida = glossario.marcar(velho, novo)
+        self.assertIn(lado("del", "=Os eixos " + cites + "."), saida)
+        self.assertIn(lado("add", "=Os ", "+dois", "= eixos " + cites + ". ",
+                           "+\\emph{Fim de} tudo."), saida)
+        self.assertEqual(glossario.palavras("a \\x[b c]{d e}. {f g} h"),
+                         ["a", "\\x[b c]{d e}.", "{f g}", "h"])
+        # O comando no meio da palavra também leva o colchete.
+        self.assertEqual(glossario.palavras("(\\cite[p. 1]{a}) x~\\cite[p. 2]{b}."),
+                         ["(\\cite[p. 1]{a})", "x~\\cite[p. 2]{b}."])
+        # O espaço entre o comando e o argumento não os separa.
+        self.assertEqual(glossario.palavras("Um \\emph {texto velho}. \\par Dois"),
+                         ["Um", "\\emph {texto velho}.", "\\par", "Dois"])
+        # A forma estrelada também leva os argumentos.
+        self.assertEqual(glossario.palavras("a \\cite*[p. 1]{b} c"),
+                         ["a", "\\cite*[p. 1]{b}", "c"])
+        # O colchete que não segue um comando é texto.
+        self.assertEqual(glossario.palavras("[a b] \\% [c"), ["[a", "b]", "\\%", "[c"])
+        # A chave no colchete o esconde, e o \] não o fecha.
+        self.assertEqual(glossario.palavras("a \\cite[{x]y} z]{b} c \\x[d \\] e]{f} g"),
+                         ["a", "\\cite[{x]y} z]{b}", "c", "\\x[d \\] e]{f}", "g"])
+        # O colchete sem fecho vai até o fim do texto.
+        self.assertEqual(glossario.palavras("a \\cite[p. 1"), ["a", "\\cite[p. 1"])
+
+    def test_comando_que_a_marca_nao_divide_marca_inteira(self):
+        # O ambiente partido deixaria a matemática aberta; a declaração
+        # perderia o efeito depois da primeira marca; o argumento sem
+        # chaves sairia separado do comando.
+        for antes, depois in (
+                ("O valor \\begin{math}x + y\\end{math}.",
+                 "O valor \\begin{math}x - y\\end{math}."),
+                ("Texto \\itshape palavra antiga final.",
+                 "Texto \\itshape palavra nova final."),
+                ("Cor \\color{red} antiga.", "Cor \\color{red} nova."),
+                ("o a~\\emph b c", "o a~\\emph d c"),
+                ("Ver \\cite[p. 1] b c.", "Ver \\cite[p. 1] b d."),
+                ("Ver \\href{u} b c.", "Ver \\href{u} b d."),
+                ("Um \\' a b.", "Um \\' a c."),
+                ("Um \\'a b.", "Um \\'a c."),
+                ("a \\\\ [2pt] b", "a \\\\ [3pt] b"),
+                ("a \\\\* [2pt] b", "a \\\\* [3pt] b"),
+                ("Texto antigo\\ ", "Texto novo\\ ")):
+            self.assertEqual(glossario.comparar(antes, depois),
+                             ("\\DIFglsdelmudou{%s}" % antes,
+                              "\\DIFglsaddmudou{%s}" % depois))
+        # O \ (barra e espaço) no fim, também com a quebra de linha no lugar
+        # do espaço, guarda o espaço: sem ele, a barra escaparia a chave.
+        self.assertEqual(glossario.comparar("Texto antigo\\\n", "Texto novo\\\n"),
+                         ("\\DIFglsdelmudou{Texto antigo\\ }",
+                          "\\DIFglsaddmudou{Texto novo\\ }"))
+        # Basta um dos lados: o outro também sai inteiro.
+        self.assertEqual(glossario.comparar("Um \\emph{a}.", "Um \\itshape a."),
+                         ("\\DIFglsdelmudou{Um \\emph{a}.}",
+                          "\\DIFglsaddmudou{Um \\itshape a.}"))
+        # Os sem argumento que só imprimem não impedem a marca por palavra.
+        _, depois = glossario.comparar("Um \\ldots{} dois. \\par Tres",
+                                       "Um \\ldots{} quatro. \\par Tres")
+        self.assertIn("\\DIFglsaddmudou{quatro.}", depois)
+        # Nem os de um símbolo que só imprimem ou dão o espaço fino.
+        _, depois = glossario.comparar("10\\% de a\\,b c", "10\\% de a\\,b d")
+        self.assertIn("\\DIFglsaddmudou{d}", depois)
+
+    def test_formula_e_uma_palavra(self):
+        # O realce fechado no meio da fórmula deixaria a matemática aberta.
+        self.assertEqual(glossario.palavras("O valor $x + y$. E \\(a \\$ b\\) $$c d$$ fim"),
+                         ["O", "valor", "$x + y$.", "E", "\\(a \\$ b\\)", "$$c d$$", "fim"])
+        saida = glossario.marcar(verbete("a", "O valor $x + y$."),
+                                 verbete("a", "O valor $x - y$."))
+        self.assertIn(lado("del", "=O valor ", "+$x + y$."), saida)
+
+    def test_linha_em_branco_fica_como_par(self):
+        saida = glossario.marcar(verbete("a", "Um.\n\nDois."),
+                                 verbete("a", "Um.\n\nTres."))
+        self.assertIn(lado("del", "=Um. \\par ", "+Dois."), saida)
+
+    def test_lido_como_o_tex(self):
+        # O comando antes do comentário não se emenda à linha de baixo; o
+        # comentário antes da linha vazia não tira o \par; o espaço não
+        # separável não é um espaço que o TeX junte.
+        nbsp = chr(0xA0)
+        self.assertEqual(glossario.lido("Texto.\\par% nota\nOutro."),
+                         "Texto.\\par Outro.")
+        self.assertEqual(glossario.lido("a%\n\nb c"), "a \\par b c")
+        self.assertFalse(glossario.mesmo("a%\n\nb c", "a b c"))
+        self.assertEqual(glossario.lido("a" + nbsp + "b  c"), "a" + nbsp + "b c")
+        self.assertFalse(glossario.mesmo("a" + nbsp + "b", "a b"))
 
     def test_descricao_igual_sai_como_esta(self):
         velho = verbete("a", "Um {texto} com chaves.") + verbete("b", "Dois.")
@@ -64,24 +176,24 @@ class Marcar(unittest.TestCase):
         novo = verbete("a", "Igual.", nome="novo")
         self.assertEqual(glossario.marcar(velho, novo), novo)
 
-    def test_verbete_novo_sai_em_azul(self):
+    def test_verbete_novo_sai_no_tom_forte(self):
         novo = verbete("a", "Um.") + verbete("b", "Dois.")
         saida = glossario.marcar(verbete("a", "Um."), novo)
-        self.assertIn("description={\\DIFglsadd{Dois.}}", saida)
+        self.assertIn("description={" + lado("add", "+Dois.") + "}", saida)
         self.assertNotIn("DIFglsdel", saida)
 
-    def test_verbete_que_saiu_fica_definido_em_vermelho(self):
+    def test_verbete_que_saiu_fica_definido_no_tom_forte(self):
         velho = verbete("a", "Um.") + verbete("b", "Dois.")
         saida = glossario.marcar(velho, verbete("a", "Um."))
         self.assertIn("\\newglossaryentry{b}", saida)
-        self.assertIn("description={\\DIFglsdel{Dois.}}", saida)
+        self.assertIn("description={" + lado("del", "+Dois.") + "}", saida)
 
     def test_comentario_com_chave_nao_fecha_o_verbete(self):
         velho = verbete("a", "Um % chave } no comentario\n fim.")
         novo = verbete("a", "Outro % chave } no comentario\n fim.")
         saida = glossario.marcar(velho, novo)
-        self.assertIn("\\DIFglsadd{Outro % chave } no comentario\n fim.}",
-                      saida)
+        # A descrição marcada sai como o TeX a lê, sem o comentário.
+        self.assertIn(lado("add", "+Outro", "= fim.") + "}}", saida)
 
     def test_comentario_entre_os_campos_nao_desvia_a_descricao(self):
         def com_comentario(descricao):
@@ -89,8 +201,7 @@ class Marcar(unittest.TestCase):
                     "  description={" + descricao + "}}\n")
         saida = glossario.marcar(com_comentario("Velha."),
                                  com_comentario("Nova."))
-        self.assertIn("description={\\DIFglsdel{Velha.} \\DIFglsadd{Nova.}}",
-                      saida)
+        self.assertIn("description={" + troca("Velha.", "Nova.") + "}", saida)
         self.assertIn("% } description={falsa}", saida)
 
     def test_verbete_comentado_nao_conta(self):
@@ -99,14 +210,14 @@ class Marcar(unittest.TestCase):
         novo = cabecalho + verbete("a", "Dois.")
         saida = glossario.marcar(velho, novo)
         self.assertTrue(saida.startswith(cabecalho))
-        self.assertIn("\\DIFglsdel{Um.} \\DIFglsadd{Dois.}", saida)
+        self.assertIn(troca("Um.", "Dois."), saida)
         self.assertNotIn("verbete que saiu", saida)
 
     def test_porcento_no_fim_da_linha_junta_as_linhas(self):
         # No TeX, "inter%" e "face" na linha de baixo dão "interface".
         velho = verbete("a", "inter%\n  face.")
         novo = verbete("a", "inter face.")
-        self.assertIn("\\DIFglsdel{inter%\n  face.} \\DIFglsadd{inter face.}",
+        self.assertIn(troca("interface.", "inter face."),
                       glossario.marcar(velho, novo))
 
     def test_so_o_comentario_mudado_nao_marca(self):
@@ -117,7 +228,8 @@ class Marcar(unittest.TestCase):
     def test_porcento_escapado_nao_e_comentario(self):
         velho = verbete("a", "Cem \\% e um.")
         novo = verbete("a", "Cem \\% e dois.")
-        self.assertIn("\\DIFglsdel{Cem \\% e um.} \\DIFglsadd{Cem \\% e dois.}",
+        self.assertIn(lado("del", "=Cem \\% e ", "+um.") + "\\DIFglsrecuo{a}"
+                      + lado("add", "=Cem \\% e ", "+dois."),
                       glossario.marcar(velho, novo))
 
 
@@ -153,12 +265,12 @@ class Filtrar(unittest.TestCase):
         self.assertNotIn("\\loadglsentries{glossario}", saida)
         self.assertIn("\\loadglsentries{siglas}\n", saida)
         self.assertIn("\\DeclareRobustCommand{\\DIFglsadd}", saida)
-        self.assertIn("\\DIFglsdel{Um.} \\DIFglsadd{Dois.}", saida)
+        self.assertIn(troca("Um.", "Dois."), saida)
         self.assertIn("%DIF FIM DO GLOSSARIO\n\\begin{document}", saida)
 
     def test_sem_glossario_velho_tudo_e_novo(self):
         saida = glossario.filtrar(TEX, None, verbete("a", "Um."))
-        self.assertIn("description={\\DIFglsadd{Um.}}", saida)
+        self.assertIn("description={" + lado("add", "+Um.") + "}", saida)
 
     def test_sem_a_linha_ou_sem_o_novo_sai_a_entrada(self):
         sem_linha = TEX.replace("\\loadglsentries{glossario}  % os termos\n",
@@ -219,7 +331,7 @@ class Filtrar(unittest.TestCase):
                 [sys.executable, str(SCRIPT), os.path.join(d, "nao-ha.tex"),
                  novo], input=TEX, capture_output=True, text=True,
                 check=True).stdout
-        self.assertIn("description={\\DIFglsadd{Um.}}", saida)
+        self.assertIn("description={" + lado("add", "+Um.") + "}", saida)
 
 
 if __name__ == "__main__":

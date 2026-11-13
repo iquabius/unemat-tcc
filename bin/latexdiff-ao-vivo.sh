@@ -74,14 +74,18 @@ FALHOU_EM=  # o commit da última troca da BASE que falhou
 OUT=$REPO/texto/pdf/ao-vivo
 BUILD=$OUT/build
 JOB=latexdiff-ao-vivo
+# O motor de compilar(), que o filtro das figuras também usa para conferir
+# o .tex: o fundo das mudanças é do lua-ul (bin/latexdiff-tcc.sh, "Fundo
+# das mudanças").
+MOTOR=lualatex
 PDF=$OUT/$JOB.pdf
 ANTERIOR=$OUT/$JOB.tex.anterior  # o .tex do último PDF bom, para seguir()
 
 cd "$REPO"
 CAPITULOS=$OUT/novo/latex
 rm -rf "$OUT/novo" "$ANTERIOR"
-# A instância parada no meio do pdflatex (Ctrl-C ou timeout, que matam o
-# grupo) pode deixar o .aux pela metade em build/, e o pdflatex seguinte
+# A instância parada no meio do lualatex (Ctrl-C ou timeout, que matam o
+# grupo) pode deixar o .aux pela metade em build/, e o lualatex seguinte
 # para nele até alguém o apagar. O compilar() tira a marca compilado antes
 # do latexmk e a põe de novo quando ele termina, com sucesso ou não: o .aux
 # sem a marca vem de uma compilação que não terminou, ou de um script de
@@ -191,7 +195,7 @@ montar() {
     return 1
   fi
   "$REPO/bin/latexdiff-tcc.sh" "$OUT/base/latex/tcc.tex" "$OUT/novo/latex/tcc.tex" \
-    >"$OUT/$JOB.tex.tmp" 2>"$OUT/latexdiff.log" &&
+    "$MOTOR" >"$OUT/$JOB.tex.tmp" 2>"$OUT/latexdiff.log" &&
     mv "$OUT/$JOB.tex.tmp" "$OUT/$JOB.tex" ||
     { echo "[$(hora)] latexdiff falhou; ver $OUT/latexdiff.log"; return 1; }
 }
@@ -201,7 +205,8 @@ compilar() {
   # Compila em texto/latex/ da árvore: a classe, os estilos, os brasões e
   # os caminhos ../ do preâmbulo resolvem pelo diretório corrente, e o
   # latexmkrc dali põe o .venv no PYTHONPATH. -pvc- desliga o modo contínuo
-  # do latexmkrc do autor, que também passa --shell-escape. -auxdir junto do
+  # do latexmkrc do autor, cujo --shell-escape vale só para o pdflatex; o
+  # latexminted roda pelo shell escape restrito. -auxdir junto do
   # -outdir, porque o rc põe os auxiliares noutra pasta. Depois de uma
   # falha, -g força a compilação inteira, para o latexmk não dar por feito o
   # que parou no meio. O .synctex.gz vai antes do PDF: o Evince o relê
@@ -209,7 +214,7 @@ compilar() {
   # roda (partida, acima).
   local ok=
   rm -f "$BUILD/compilado"
-  (cd "$REPO/texto/latex" && latexmk -pvc- -view=none -synctex=1 ${falhou:+-g} \
+  (cd "$REPO/texto/latex" && latexmk "-$MOTOR" -pvc- -view=none -synctex=1 ${falhou:+-g} \
      -outdir="$BUILD" -auxdir="$BUILD" \
      -interaction=nonstopmode -halt-on-error "$OUT/$JOB.tex" \
      >"$OUT/latexmk.log" 2>&1 </dev/null) && ok=1
@@ -344,7 +349,7 @@ novo_da_arvore() {
   # move a BASE pode trazer à árvore o .tex de um capítulo cujo .org não
   # mudou (o .tex reexportado), e novo/ ficaria com o capítulo da partida,
   # que sairia no latexdiff ao contrário. As siglas, os estilos e as figuras o
-  # pdflatex lê da árvore, em texto/latex/. O link fig/ ao lado de
+  # LuaLaTeX lê da árvore, em texto/latex/. O link fig/ ao lado de
   # novo/latex/ dá ao \graphicspath{{../}} do tcc.tex as figuras de
   # texto/fig/, para o bin/figura-no-latexdiff.py compilar a figura
   # alterada; desde 02c979bf (2026-11-01) a pasta não existe, e o link fica

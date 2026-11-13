@@ -3,7 +3,10 @@
 # latexdiff ao vivo (bin/latexdiff-ao-vivo.sh) e no latexdiff entre marcos
 # (bin/gerar-versao.sh). Roda no host (TeX Live).
 #
-#   uso:  bin/latexdiff-tcc.sh VELHO.tex NOVO.tex >latexdiff.tex
+#   uso:  bin/latexdiff-tcc.sh VELHO.tex NOVO.tex [MOTOR] >latexdiff.tex
+#
+# MOTOR é o pdflatex (o padrão) ou o lualatex, aquele em que quem chama
+# compila o PDF: o bin/figura-no-latexdiff.py confere nele as figuras.
 #
 # --flatten resolve os \input pelo diretório de cada tcc.tex;
 # --packages=biblatex, porque a classe carrega o biblatex e o latexdiff não a
@@ -25,19 +28,31 @@
 # \uwave, onde quebram a divisão das linhas, e o \gls apagado gastaria a
 # primeira ocorrência, que a versão nova perderia. O CUSTOMDIFCMD os troca
 # por \DELgls... no texto apagado e \ADDgls... no acrescentado, definidos no
-# fim do preâmbulo: o apagado mostra a forma curta, riscada, sem gastar a
+# fim do preâmbulo: o apagado mostra a forma curta, na marca do \DIFdel
+# (riscada no pdflatex, no fundo vermelho no LuaLaTeX), sem gastar a
 # primeira ocorrência; o acrescentado é o próprio \gls, que define e gasta
-# a primeira ocorrência, no azul do \DIFadd do estilo padrão do latexdiff
-# (UNDERLINE, o único que este script usa) e sem a onda do \uwave, que não
-# deixaria a definição se dividir entre linhas. Sem a linha do
+# a primeira ocorrência, na marca do \DIFaddsigla (abaixo) e sem a onda do
+# \uwave, que não deixaria a definição se dividir entre linhas. Sem a linha do
 # \begin{document} na saída, o script falha, em vez de deixar o \DELgls
-# indefinido para o pdflatex. O argumento opcional de opções passa ao \gls
+# indefinido para o TeX. O argumento opcional de opções passa ao \gls
 # acrescentado; o de inserção depois do rótulo (\gls{pr}[s]) não é tratado
 # e sairia como texto, mas a exportação do org-ref não o produz.
 #
+# Fundo das mudanças: compilado no LuaLaTeX (bin/latexdiff-ao-vivo.sh, e o
+# bin/gerar-versao.sh quando a classe do marco compila nele), o \DIFadd e o
+# \DIFdel saem com o texto em preto sobre o fundo verde e o vermelho do
+# \highLight do lua-ul, como na comparação do Cursor, e a sigla
+# acrescentada (\DIFaddsigla), no mesmo verde. O \highLight aceita citação
+# e sigla dentro; o \hl do soul, no pdflatex, não. No
+# pdflatex, o \ifLuaTeX deixa as marcas do estilo UNDERLINE do latexdiff, o
+# único que este script usa (o azul ondulado e o vermelho riscado), e a
+# sigla acrescentada só em azul. Os tons claros servem ao glossário
+# (bin/glossario-no-latexdiff.py), que marca a descrição inteira no claro e
+# as palavras mudadas no forte.
+#
 # Realce das notas para o orientador (\realce, no texto/latex/tcc.tex): o latexdiff
 # marcaria o trecho que só ganhou o realce como apagado e reescrito, e o
-# levaria para dentro do \DIFadd, onde o \hl não compila. O
+# levaria para dentro do \DIFadd, onde, no pdflatex, o \hl não compila. O
 # bin/realce-no-latexdiff.py troca o \realce por dois marcadores nas cópias dos
 # .tex, em VELHO e NOVO, antes do latexdiff, e o devolve depois, onde o
 # trecho saiu sem marca. As cópias são dos .tex dos diretórios dos dois
@@ -46,12 +61,13 @@
 #
 # Figuras TikZ: sem marca dentro do tikzpicture, a figura que mudou saía no
 # PDF igual a uma que não mudou. O bin/figura-no-latexdiff.py, no fim, mostra a
-# velha numa moldura vermelha tracejada, "antes", e a nova numa azul,
-# "depois", com as palavras dos nós que saíram e entraram pintadas, só na
-# cor; a figura inteira nova ganha a moldura azul, e a apagada sai do
+# velha numa moldura vermelha tracejada, "antes", e a nova numa azul
+# (verde no LuaLaTeX), "depois", com as palavras dos nós que saíram e
+# entraram pintadas, só na cor; a figura inteira nova ganha a moldura da
+# nova, e a apagada sai do
 # comentário, na vermelha (escolha do autor de 2026-10-29, entre quatro
-# protótipos). Ele vem por último para compilar no pdflatex o .tex inteiro,
-# como sai daqui: se não compila, a figura pintada que não compila sai sem
+# protótipos). Ele vem por último para compilar o .tex inteiro, como sai
+# daqui, no MOTOR: se não compila, a figura pintada que não compila sai sem
 # pintura e a velha que nem assim compila fica no comentário, e, se o .tex
 # ainda falha, ele sai como sem o filtro; o .tex que não compila nem sem
 # as figuras marcadas (o texto não aprovado no meio de uma edição) sai com
@@ -74,7 +90,9 @@
 # que muda no preâmbulo; o pdflatex lia o glossario.tex do diretório em que
 # compila, e o verbete mudado saía sem marca. O bin/glossario-no-latexdiff.py
 # põe no lugar da linha os verbetes do glossario.tex do lado de NOVO, com a
-# descrição mudada inteira, a velha em vermelho e a nova em azul. Ele lê os
+# descrição mudada inteira duas vezes, a velha no fundo vermelho claro e a
+# nova no verde claro, com as palavras mudadas no tom forte (no pdflatex,
+# a velha em vermelho e a nova em azul). Ele lê os
 # dois glossario.tex dos diretórios de VELHO e NOVO, e não das cópias do
 # temporário, porque nelas o \emph e o \realce já foram trocados, e a troca
 # só se desfaz no que sai do latexdiff.
@@ -86,7 +104,11 @@
 # troca o termo simples por \TCCemph{termo}, um comando seguro que o
 # latexdiff não divide (--append-safecmd), e depois devolve o nome.
 set -euo pipefail
-[ $# -eq 2 ] || { echo "uso: $0 VELHO.tex NOVO.tex >latexdiff.tex" >&2; exit 2; }
+MOTOR=${3:-pdflatex}
+case "$#:$MOTOR" in
+  [23]:pdflatex | [23]:lualatex) ;;
+  *) echo "uso: $0 VELHO.tex NOVO.tex [pdflatex|lualatex] >latexdiff.tex" >&2; exit 2 ;;
+esac
 
 # O bin/anotar-latexdiff.py lê o PICTUREENV desta linha, na forma
 # PICT='PICTUREENV=...', para não pôr âncora dentro desses ambientes nem
@@ -116,11 +138,30 @@ latexdiff --flatten --packages=biblatex --config="$PICT" --config="$SIGLAS" \
   "$BIN/fonte-no-latexdiff.py" depois |
   "$BIN/realce-no-latexdiff.py" depois |
   awk '/^\\begin\{document\}/ && !feito {
+    print "%DIF FUNDO NO LUALATEX (bin/latexdiff-tcc.sh)"
+    print "\\usepackage{iftex}"
+    print "\\ifLuaTeX"
+    print "\\usepackage{luacolor,lua-ul}"
+    # No modelo rgb, que o color do preâmbulo do latexdiff também conhece:
+    # FDE4E4, F4A6A6, E2F5DF e 9EDB95, em HTML.
+    print "\\definecolor{DIFdelclaro}{rgb}{0.992,0.894,0.894}"
+    print "\\definecolor{DIFdelforte}{rgb}{0.957,0.651,0.651}"
+    print "\\definecolor{DIFaddclaro}{rgb}{0.886,0.961,0.875}"
+    print "\\definecolor{DIFaddforte}{rgb}{0.620,0.859,0.584}"
+    # O fundo de todas as marcas, também as do glossário: a cor e o texto.
+    print "\\providecommand{\\DIFfundo}[2]{{\\protect\\highLight[#1]{#2}}}"
+    print "\\renewcommand{\\DIFadd}[1]{\\DIFfundo{DIFaddforte}{#1}}"
+    print "\\renewcommand{\\DIFdel}[1]{\\DIFfundo{DIFdelforte}{#1}}"
+    print "\\providecommand{\\DIFaddsigla}[1]{\\DIFfundo{DIFaddforte}{#1}}"
+    print "\\else"
+    print "\\providecommand{\\DIFaddsigla}[1]{{\\protect\\color{blue}#1}}"
+    print "\\fi"
+    print "%DIF FIM DO FUNDO"
     print "%DIF SIGLAS DO GLOSSARIES (bin/latexdiff-tcc.sh)"
-    print "\\providecommand{\\ADDgls}[2][]{{\\protect\\color{blue}\\gls[#1]{#2}}}"
-    print "\\providecommand{\\ADDglspl}[2][]{{\\protect\\color{blue}\\glspl[#1]{#2}}}"
-    print "\\providecommand{\\ADDGls}[2][]{{\\protect\\color{blue}\\Gls[#1]{#2}}}"
-    print "\\providecommand{\\ADDGlspl}[2][]{{\\protect\\color{blue}\\Glspl[#1]{#2}}}"
+    print "\\providecommand{\\ADDgls}[2][]{\\DIFaddsigla{\\gls[#1]{#2}}}"
+    print "\\providecommand{\\ADDglspl}[2][]{\\DIFaddsigla{\\glspl[#1]{#2}}}"
+    print "\\providecommand{\\ADDGls}[2][]{\\DIFaddsigla{\\Gls[#1]{#2}}}"
+    print "\\providecommand{\\ADDGlspl}[2][]{\\DIFaddsigla{\\Glspl[#1]{#2}}}"
     print "\\providecommand{\\DELgls}[2][]{\\DIFdel{\\glsentrytext{#2}}}"
     print "\\providecommand{\\DELglspl}[2][]{\\DIFdel{\\glsentryplural{#2}}}"
     print "\\providecommand{\\DELGls}[2][]{\\DIFdel{\\Glsentrytext{#2}}}"
@@ -133,5 +174,5 @@ latexdiff --flatten --packages=biblatex --config="$PICT" --config="$SIGLAS" \
   "$BIN/glossario-no-latexdiff.py" "$(dirname "$1")/glossario.tex" \
     "$(dirname "$2")/glossario.tex" |
   "$BIN/marcar-quebras.py" "${PICT#PICTUREENV=}" |
-  "$BIN/figura-no-latexdiff.py" "${PICT#PICTUREENV=}" \
+  "$BIN/figura-no-latexdiff.py" --motor="$MOTOR" "${PICT#PICTUREENV=}" \
     "$(cd "$(dirname "$2")" && pwd)" "$BIN/../texto/latex"

@@ -112,15 +112,18 @@ capa() {  # capa VERSÃO: o código que põe "PREFIXO VERSÃO --- nome --- data"
   printf '\\AtBeginDocument{\\def\\ano#1{}\\expandafter\\def\\csname @ano\\endcsname{%s}}' "$rotulo"
 }
 
-compilar() {  # compilar DIR ARQUIVO.tex AUX [PRETEX]: compila DIR/ARQUIVO.tex com saída em DIR/AUX
-  local dir=$1 tex=$2 aux=$3 pre=${4:-} job
+compilar() {  # compilar DIR ARQUIVO.tex AUX [PRETEX] [MOTOR]: compila DIR/ARQUIVO.tex com saída em DIR/AUX
+  # MOTOR: pdflatex (o padrão) ou lualatex, que o latexmk pede como -pdf e
+  # -lualatex.
+  local dir=$1 tex=$2 aux=$3 pre=${4:-} opcao=-pdf job
+  [ "${5:-pdflatex}" = lualatex ] && opcao=-lualatex
   job=$(basename "${2%.tex}")
   # -g: o latexmk não vê mudança no -usepretex e daria a versão por feita.
   # -r: o texto/latex/latexmkrc deste checkout, que põe o .venv no
   # PYTHONPATH do latexminted, também na árvore de um commit que ainda não
   # tem o seu (na que tem, o latexmk lê os dois, e o site-packages entra duas
   # vezes). -auxdir junto do -outdir: o rc põe os auxiliares noutra pasta.
-  if ! (cd "$dir" && latexmk -pdf -g -pvc- -view=none -shell-escape \
+  if ! (cd "$dir" && latexmk "$opcao" -g -pvc- -view=none -shell-escape \
           ${RC:+-r "$RC"} ${pre:+"-usepretex=$pre"} \
           -interaction=nonstopmode -halt-on-error -outdir="$aux" -auxdir="$aux" "$tex" \
           >"$aux.latexmk.log" 2>&1 </dev/null); then
@@ -162,13 +165,23 @@ rm -rf "$dir" && mkdir -p "$dir"
 (cd "$novo" && cp -r "${CAMINHOS[@]}" "$OLDPWD/$dir/" 2>/dev/null) || true
 dir_tex=$dir/$(dirname "$REF_MAIN")  # o $job.tex se compila ao lado do tcc.tex
 bin/anotar-latexdiff.py ancorar . "$base_ref" "$1" "$dir" "$REF_MAIN"
-bin/latexdiff-tcc.sh "$base/$(principal "$base_ref")" "$dir/$REF_MAIN" \
+# O fundo das mudanças é do lua-ul (bin/latexdiff-tcc.sh, "Fundo das
+# mudanças"): no LuaLaTeX quando a classe do marco compila nele; a dos
+# marcos de antes de 2026-11-12 só compila no pdflatex, com as marcas do
+# estilo UNDERLINE.
+# A classe ausente no marco também fica no pdflatex. O latexdiff-tcc.sh
+# recebe o motor, em que o filtro das figuras confere o .tex.
+motor=pdflatex
+if grep -q 'ifLuaTeX' "$dir_tex/unemat-comp.cls" 2>/dev/null; then
+  motor=lualatex
+fi
+bin/latexdiff-tcc.sh "$base/$(principal "$base_ref")" "$dir/$REF_MAIN" "$motor" \
   >"$dir_tex/$job.tex" 2>"$dir/latexdiff.log" ||
   { echo "latexdiff falhou: $dir/latexdiff.log" >&2; exit 1; }
 bin/anotar-latexdiff.py montar "$dir_tex/$job.tex"
-# A citação apagada continua no PDF, riscada, mas a chave pode ter saído do
-# refs.bib de REF: o refs.bib de BASE entra como segundo arquivo, e o biber
-# fica com a primeira entrada de cada chave repetida.
+# A citação apagada continua no PDF, na marca do \DIFdel, mas a chave pode
+# ter saído do refs.bib de REF: o refs.bib de BASE entra como segundo
+# arquivo, e o biber fica com a primeira entrada de cada chave repetida.
 cp "$base/$(bib "$base_ref")" "$dir_tex/refs-$BASE_NOME.bib"
 sed -i "s|^\\\\addbibresource{[^}]*}|&\\\\addbibresource{refs-$BASE_NOME.bib}|" "$dir_tex/$job.tex"
 # Duas compilações: a primeira grava no .aux a página e a seção de cada
@@ -180,9 +193,9 @@ sed -i "s|^\\\\addbibresource{[^}]*}|&\\\\addbibresource{refs-$BASE_NOME.bib}|" 
 # resumo (o PREAMBULO do bin/anotar-latexdiff.py).
 bin/anotar-latexdiff.py resumo "$dir_tex" aux "$job" "$BASE_NOME" "$REF_NOME"
 pre=$(capa "$BASE_NOME..$REF_NOME")
-compilar "$dir_tex" "$job.tex" aux "$pre"
+compilar "$dir_tex" "$job.tex" aux "$pre" "$motor"
 bin/anotar-latexdiff.py resumo "$dir_tex" aux "$job" "$BASE_NOME" "$REF_NOME"
-compilar "$dir_tex" "$job.tex" aux "$pre"
+compilar "$dir_tex" "$job.tex" aux "$pre" "$motor"
 cp "$dir_tex/aux/$job.pdf" "$SAIDA/$job.pdf"
 echo "latexdiff: $SAIDA/$job.pdf"
 # Um terceiro PDF, só com o resumo e as páginas com marca do latexdiff, para
