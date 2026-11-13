@@ -220,7 +220,8 @@ contrato de responsabilidades, o =contrato.md= ao lado dela.
 ** Decisões e APIs
 
    - =BroadcastChannel=, pela classe =CanalDaSessao= do domínio, que o
-     estende só para contar o canal aberto; =postMessage= para enviar e
+     estende para fixar o nome =CANAL= e contar o canal aberto;
+     =postMessage= para enviar e
      =addEventListener("message", ...)= para receber, como os outros
      ouvintes do Web Component, e não o =onmessage=. O canal se cria pelo
      =new CanalDaSessao()=, cujo construtor chama =super(CANAL)=. As
