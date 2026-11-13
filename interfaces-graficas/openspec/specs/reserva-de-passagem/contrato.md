@@ -17,7 +17,7 @@ mostra.
   campo privado só para o envio.
 - **Lit**: `@state()` para os quatro, e um campo privado para o envio.
 - **React**: `useState` para os quatro, e `useRef` para o envio.
-- **Solid**: sinais para os quatro, e uma variável para o envio.
+- **Solid**: *signals* para os quatro, e uma variável para o envio.
 
 ## Derivado
 

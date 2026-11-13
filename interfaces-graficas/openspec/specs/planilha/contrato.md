@@ -24,7 +24,7 @@ refazem quando uma fórmula muda, para a propagação não varrer as células.
   uma cópia, para a selecionada e para o rascunho; os dependentes, que a
   tela não mostra, num `useRef` alterado no lugar (react.dev, *Referencing
   Values with Refs*).
-- **Solid**: um sinal por fórmula, num `Map`, e um `createMemo` por
+- **Solid**: um *signal* por fórmula, num `Map`, e um `createMemo` por
   valor; os dependentes e a ordem da propagação ficam com o ambiente de
   execução (seção Declarado).
 

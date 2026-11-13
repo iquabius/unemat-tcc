@@ -25,7 +25,7 @@ conexão.
 - **Lit**: `@state()` para os cinco estados da tela, e campos privados
   para a conexão e o relógio.
 - **React**: `useState` para os cinco.
-- **Solid**: sinais para os cinco.
+- **Solid**: *signals* para os cinco.
 
 ## Derivado
 
