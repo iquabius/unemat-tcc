@@ -155,23 +155,21 @@ A ordem das linhas acompanha, assim, o comportamento da interface
   <head>
     <script src="streamasync.js"></script>
     <script src="domevents.js"></script>
-    <script>
-      async function loader() {
-        let decorrido = 0;
-        while (true) {
-          for await (const e of stream(
-            { interval: 1000 },
-            { dom: "#parar", event: "click", hint: "parar" },
-          )) {
-            if (e.hint == "parar") break;
-            document.getElementById("decorrido").innerText = decorrido++;
-          }
-          await stream({ dom: "#iniciar", event: "click" }).next();
+    <script type="module">
+      let decorrido = 0;
+      while (true) {
+        for await (const e of stream(
+          { interval: 1000 },
+          { dom: "#parar", event: "click", hint: "parar" },
+        )) {
+          if (e.hint == "parar") break;
+          document.getElementById("decorrido").innerText = decorrido++;
         }
+        await stream({ dom: "#iniciar", event: "click" }).next();
       }
     </script>
   </head>
-  <body onload="loader()">
+  <body>
     <div>Segundos: <span id="decorrido"></span></div>
     <button id="parar">&#9632;</button>
     <button id="iniciar">&#9658;</button>
@@ -536,24 +534,22 @@ function Cronometro() {
 <html>
   <head>
     <script src="flapjax-2.1.js"></script>
-    <script>
-      function loader() {
-        var agoraB = timerB(1000);
-        var inicioB = $E("zerar", "click")
-          .snapshotE(agoraB)
-          .startsWith(agoraB.valueNow());
-        var decorridoB = liftB(
-          function (agora, inicio) {
-            return agora - inicio;
-          },
-          agoraB,
-          inicioB,
-        );
-        insertValueB(decorridoB, "decorrido", "innerHTML");
-      }
+    <script type="module">
+      var agoraB = timerB(1000);
+      var inicioB = $E("zerar", "click")
+        .snapshotE(agoraB)
+        .startsWith(agoraB.valueNow());
+      var decorridoB = liftB(
+        function (agora, inicio) {
+          return agora - inicio;
+        },
+        agoraB,
+        inicioB,
+      );
+      insertValueB(decorridoB, "decorrido", "innerHTML");
     </script>
   </head>
-  <body onload="loader()">
+  <body>
     <div id="decorrido"></div>
     <input id="zerar" type="button" value="Zerar" />
   </body>

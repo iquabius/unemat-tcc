@@ -4,35 +4,36 @@
   diferença se escreve com o liftB, porque sem o compilador do Flapjax o
   operador - não se aplica aos behaviors (p. 11); e a página inteira
   aparece, com a biblioteca carregada por <script src>, porque ela não é
-  módulo CommonJS nem ESM e deixa as funções no objeto global. Formatado
-  pelo Prettier 3.9.10 e rodado no Chromium headless do Playwright de
-  interfaces-graficas/ com a flapjax-2.1.js de
-  https://www.flapjax-lang.org/download/, em 2026-11-13: o mostrador
-  marcou 0, 1001, 2001 e 3001 ms, voltou a 0 no Zerar e seguiu com 1000 e
-  2000.
+  módulo CommonJS nem ESM e deixa as funções no objeto global. O código
+  vai num <script type="module">, que o navegador só roda depois de ler o
+  <body>, no lugar do onload="loader()" do <body> da Fig. 2, que pedia
+  uma função loader() em volta do código. Formatado pelo Prettier 3.9.10
+  e rodado no Chromium headless do Playwright de interfaces-graficas/ com
+  a flapjax-2.1.js de
+  https://www.flapjax-lang.org/download/, em 2026-11-14, já com o módulo:
+  o mostrador marcou 0, 1001, 2000 e 3001 ms, voltou a 0 no Zerar e
+  marcou 999 1 s depois, sem erro no console.
 -->
 <!-- #region listagem -->
 <html>
   <head>
     <script src="flapjax-2.1.js"></script>
-    <script>
-      function loader() {
-        var agoraB = timerB(1000);
-        var inicioB = $E("zerar", "click")
-          .snapshotE(agoraB)
-          .startsWith(agoraB.valueNow());
-        var decorridoB = liftB(
-          function (agora, inicio) {
-            return agora - inicio;
-          },
-          agoraB,
-          inicioB,
-        );
-        insertValueB(decorridoB, "decorrido", "innerHTML");
-      }
+    <script type="module">
+      var agoraB = timerB(1000);
+      var inicioB = $E("zerar", "click")
+        .snapshotE(agoraB)
+        .startsWith(agoraB.valueNow());
+      var decorridoB = liftB(
+        function (agora, inicio) {
+          return agora - inicio;
+        },
+        agoraB,
+        inicioB,
+      );
+      insertValueB(decorridoB, "decorrido", "innerHTML");
     </script>
   </head>
-  <body onload="loader()">
+  <body>
     <div id="decorrido"></div>
     <input id="zerar" type="button" value="Zerar" />
   </body>
