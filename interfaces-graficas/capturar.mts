@@ -167,31 +167,34 @@ try {
     const destino = temporaria ? path.join(temporaria, gui) : versionadas;
     await mkdir(destino, { recursive: true });
 
-    const { endereco, servidor } = await construirEServir(gui, tecnologia);
     const cenas = await cenasDo(gui);
-    for (const [cena, agir] of Object.entries(cenas)) {
-      const contexto = await navegador.newContext({
-        viewport: { width: 480, height: 200 },
-        deviceScaleFactor: 2,
-        locale: "pt-BR",
-      });
-      const pagina = await contexto.newPage();
-      await pagina.clock.setFixedTime(DATA_FIXA);
-      await pagina.goto(endereco);
-      await pagina.waitForLoadState("networkidle");
-      await agir(pagina);
-      await pagina.waitForTimeout(100);
-      const nome = `${tecnologia}-${cena}.png`;
-      const imagem = await pagina.screenshot({
-        path: path.join(destino, nome),
-        fullPage: true,
-      });
-      await contexto.close();
-      await registrar(gui, tecnologia, cena, imagem);
-    }
+    const { endereco, servidor } = await construirEServir(gui, tecnologia);
+    try {
+      for (const [cena, agir] of Object.entries(cenas)) {
+        const contexto = await navegador.newContext({
+          viewport: { width: 480, height: 200 },
+          deviceScaleFactor: 2,
+          locale: "pt-BR",
+        });
+        const pagina = await contexto.newPage();
+        await pagina.clock.setFixedTime(DATA_FIXA);
+        await pagina.goto(endereco);
+        await pagina.waitForLoadState("networkidle");
+        await agir(pagina);
+        await pagina.waitForTimeout(100);
+        const nome = `${tecnologia}-${cena}.png`;
+        const imagem = await pagina.screenshot({
+          path: path.join(destino, nome),
+          fullPage: true,
+        });
+        await contexto.close();
+        await registrar(gui, tecnologia, cena, imagem);
+      }
 
-    await procurarSumidas(gui, tecnologia, Object.keys(cenas));
-    servidor.close();
+      await procurarSumidas(gui, tecnologia, Object.keys(cenas));
+    } finally {
+      servidor.close();
+    }
   }
 } finally {
   await navegador.close();
