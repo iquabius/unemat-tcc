@@ -1,0 +1,43 @@
+diff --git a/web-component/package.json b/web-component+reconexao/package.json
+index ae2e80c..a3a552f 100644
+--- a/web-component/package.json
++++ b/web-component+reconexao/package.json
+@@ -1,5 +1,5 @@
+ {
+-  "name": "placar-ao-vivo-web-component",
++  "name": "placar-ao-vivo-web-component-reconexao",
+   "private": true,
+   "type": "module",
+   "description": "Placar ao Vivo em Web Component (DOM puro, classe e callbacks)",
+diff --git a/web-component/src/main.ts b/web-component+reconexao/src/main.ts
+index 832bf33..e6422f7 100644
+--- a/web-component/src/main.ts
++++ b/web-component+reconexao/src/main.ts
+@@ -1,7 +1,7 @@
+ import {
+   JOGOS,
+   MENSAGENS,
+-  URL_DOS_PLACARES,
++  URL_COM_RECONEXAO,
+   iniciarRelogio,
+   lerLote,
+   formatarAtualizacao,
+@@ -149,10 +149,17 @@ class PainelDePlacares extends HTMLElement {
+   }
+ 
+   private conectar() {
+-    this.conexao = new EventSource(URL_DOS_PLACARES);
++    this.conexao = new EventSource(URL_COM_RECONEXAO);
+     this.conexao.addEventListener("message", (mensagem) =>
+       this.receber(lerLote(mensagem)),
+     );
++    // Na queda, o EventSource tenta de novo sozinho, e os lotes da tabela
++    // ficam até o próximo chegar. O error também sai quando ele desiste,
++    // com o readyState em CLOSED, e aí não há reconexão a anunciar.
++    this.conexao.addEventListener("error", () => {
++      if (this.conexao?.readyState === EventSource.CONNECTING)
++        this.situacao.textContent = MENSAGENS.reconectando;
++    });
+   }
+ 
+   private alternarPausa() {

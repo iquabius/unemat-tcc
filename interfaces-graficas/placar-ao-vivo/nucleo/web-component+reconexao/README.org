@@ -1,0 +1,191 @@
+#+TITLE: Placar ao Vivo, Web Component com reconexão: registro da mudança
+
+Registro da mudança que criou esta pasta, a reconexão depois da queda
+do servidor (a primeira da segunda rodada do Placar ao Vivo), pela
+regra de =interfaces-graficas/AGENTS.md=, seção "Receita, fontes e
+registro de cada mudança". A pasta partiu de uma cópia de
+=../web-component/=, cujo registro está em
+[[file:../web-component/README.org][../web-component/README.org]].
+
+Refeita em 2026-11-14 sobre a pasta de origem, com o =tsc= e o
+=npm run conformidade -- placar-ao-vivo/web-component+reconexao=
+rodados depois de cada edição; as medidas abaixo são dessas execuções.
+
+* Ambiente
+
+- Agente: Claude Code, no Opus 5.5, sem servidor de linguagem: os erros
+  de tipo vêm do =tsc -p placar-ao-vivo/nucleo/<pasta>=, rodado à parte,
+  e do build que o teste faz.
+- TypeScript 6.0.3, Vite 8.3.1, Vitest 5.0.5 e Playwright 1.63.0, do
+  =interfaces-graficas/package-lock.json=; Node 24.21.0.
+
+* Receita, escrita antes da primeira tecnologia
+
+Escrita em 2026-11-14, antes do Web Component, igual nas quatro
+tecnologias (Web Component, React, Solid e Lit, nessa ordem), a partir
+de =openspec/specs/placar-ao-vivo/versoes/reconexao.md= e de
+=placar-ao-vivo/cenarios/reconexao.ts=.
+
+** Objetivo
+
+Depois da queda do servidor simulado, o painel mostra "Reconectando…"
+na situação e mantém o último lote na tabela, enquanto o EventSource
+tenta de novo sozinho; o primeiro lote depois da reconexão apaga o
+aviso, e os gols novos contam desde o último lote mostrado. Pausar ou
+sair da tela cancela a tentativa pendente.
+
+** Cenários que a conferem
+
+Requisito "Reconexão após queda", pelo nome do =it=:
+
+- "queda mantém o último lote enquanto reconecta"
+- "o primeiro lote da reconexão encerra o aviso"
+- "a pausa cancela a tentativa de reconexão"
+- "sair cancela a tentativa de reconexão"
+
+** Passos, na ordem
+
+1. Dar à pasta copiada um nome próprio no =package.json=.
+2. Abrir a conexão em =URL_COM_RECONEXAO=, o endereço do domínio que
+   simula a queda aos =QUEDA_MS=, no lugar de =URL_DOS_PLACARES=.
+3. Ouvir o evento =error= da conexão e mostrar
+   =MENSAGENS.reconectando= na situação, sem tocar nos lotes guardados
+   nem na tabela.
+4. Conferir que a chegada de um lote já apaga a situação e que a pausa
+   e a saída, que chamam =close()=, já cancelam a tentativa pendente;
+   editar só se um cenário acusar.
+
+* Desvio da receita
+
+A edição 5 não estava na receita: a guarda do =readyState= no tratador
+do =error=. Ela veio depois de os 42 cenários passarem, quando comparei
+a pasta com a versão anterior desta mesma pasta (a da integração
+anterior ao refazimento, que este registro substitui) e vi a guarda lá;
+li a especificação HTML (seção "Fontes") e a mantive, porque o =error=
+também sai quando o navegador desiste da conexão, e então não há
+reconexão a anunciar. Nenhum cenário a distingue: o servidor simulado só
+dispara o =error= com o =readyState= em 0.
+
+* O que li antes de editar
+
+- =src/main.ts= da pasta de origem inteiro: =conectar()=,
+  =alternarPausa()=, =receber(lote: Lote)= e =disconnectedCallback()=.
+- =placar-ao-vivo/dominio.ts=: =URL_COM_RECONEXAO= (linha 38),
+  =QUEDA_MS= e =RECONEXAO_MS=, =MENSAGENS.reconectando= (linha 75) e
+  a =ConexaoSimulada= (linhas 137 a 189), para saber que a queda põe o
+  =readyState= em 0 antes do =error= (linhas 155 a 157) e que o
+  =close()= limpa o temporizador da reconexão (linha 185).
+- =placar-ao-vivo/cenarios/reconexao.ts= e
+  =openspec/specs/placar-ao-vivo/versoes/reconexao.md=.
+- Antes de começar, o =README.org= que o =react+reconexao= tinha na
+  integração anterior ao refazimento, para ver o que faltava ao
+  registro; o código das pastas de destino, não, até a comparação da
+  edição 5.
+
+* Edições, na ordem
+
+Cada edição com o arquivo, a classe (mudança, que faz a mudança, ou
+efeito dominó, que só restaura a consistência que outra quebrou), e,
+no dominó, a condição que ficou falsa e o que a acusou. Entre
+parênteses, o resultado do =tsc= e da conformidade (42 cenários)
+rodados logo depois.
+
+0. Cópia de =index.html=, =package.json=, =tsconfig.json= e =src/= da
+   origem, sem =dist/= nem o =README.org= (=tsc= limpo; a conformidade
+   nem construiu: o npm recusou dois *workspaces* com o nome
+   =placar-ao-vivo-web-component=, =EDUPLICATEWORKSPACE=, e os 42
+   cenários ficaram pulados).
+1. =package.json=: =name= passa a
+   =placar-ao-vivo-web-component-reconexao=. Efeito dominó da cópia:
+   a condição "cada *workspace* tem um nome só" ficou falsa, e acusou o
+   npm, no build que o teste faz, e não o =tsc= nem um cenário (=tsc=
+   limpo; 41 aprovados, 1 reprovado: "queda mantém o último lote
+   enquanto reconecta", com =''= no lugar de ="Reconectando…"=).
+2. =src/main.ts=, em =conectar()=: =new EventSource(URL_DOS_PLACARES)=
+   passa a =new EventSource(URL_COM_RECONEXAO)=. Mudança (=tsc=:
+   =error TS2304: Cannot find name 'URL_COM_RECONEXAO'=, linha 152; o
+   build falhou, e os 42 cenários ficaram pulados).
+3. =src/main.ts=, no =import=: =URL_DOS_PLACARES,= passa a
+   =URL_COM_RECONEXAO,=. Efeito dominó da edição 2: a condição "o nome
+   usado está importado" ficou falsa, e acusou o =tsc=. O nome antigo
+   saiu porque nada mais o usa (=tsc= limpo; 41 aprovados, 1
+   reprovado, o mesmo da edição 1).
+4. =src/main.ts=, em =conectar()=:
+   =this.conexao.addEventListener("error", ...)=, que escreve
+   =MENSAGENS.reconectando= na situação. Mudança (=tsc= limpo; 42
+   aprovados).
+5. =src/main.ts=, no mesmo tratador: a guarda
+   =if (this.conexao?.readyState === EventSource.CONNECTING)=, com o
+   comentário que diz por quê. Mudança, fora da receita (seção
+   "Desvio da receita") (=tsc= limpo; 42 aprovados).
+
+O passo 4 da receita não pediu edição: =receber(lote: Lote)= já
+escreve =this.situacao.textContent = "";=, e a pausa já chama
+=this.conexao.close()= (linha 167), e a saída,
+=this.conexao?.close()= (linha 147), que limpam a espera da reconexão
+no domínio.
+
+* Repetições
+
+Nenhuma edição se repetiu dentro da pasta: um =new EventSource(...)=,
+um =import= e um tratador.
+
+* A ordem forçada e a avaliação progressiva
+
+- A cópia só se testa depois do nome novo no =package.json=: antes
+  dele, o teste não constrói nenhuma pasta da interface.
+- A troca do endereço (edição 2) deixou o código sem construir até o
+  =import= (edição 3): nesse intervalo, o teste não rodou.
+- Com a cópia e o nome novo (edição 1), o teste já rodava, com o
+  código sem a mudança, e só um dos quatro cenários da reconexão
+  reprovou. Os outros três passaram sem a mudança: sem a queda, a
+  situação já fica vazia, e não há tentativa a cancelar. Com o
+  endereço novo (edição 3), os mesmos três continuaram passando, porque
+  a tela sem aviso já está vazia e o =close()= do domínio já cancela a
+  espera.
+
+* Decisões e APIs
+
+- O aviso sai do evento =error= do EventSource, ouvido por
+  =addEventListener=, como o =message=; a tentativa nova é a do próprio
+  EventSource (no simulado, =ConexaoSimulada=, =dominio.ts:153-158=),
+  e não um =setTimeout= da pasta que reabrisse a conexão, forma que não
+  tentei, porque a especificação da mudança pede a reconexão do
+  EventSource.
+- =EventSource.CONNECTING=: a constante do TypeScript 6.0.3
+  (=node_modules/typescript/lib/lib.dom.d.ts:14364=), que o domínio
+  também põe no construtor simulado
+  (=Object.assign(EventSourceSimulado, { CONNECTING: 0, OPEN: 1, CLOSED: 2 })=).
+- O =this.conexao?.= no tratador: depois da pausa, =this.conexao= fica
+  =undefined=, e o =tsc= o pede no acesso dentro da função.
+
+* Fontes
+
+- HTML Standard (WHATWG), "Server-sent events", seções
+  [[https://html.spec.whatwg.org/multipage/server-sent-events.html#reestablish-the-connection][reestablish the connection]]
+  e [[https://html.spec.whatwg.org/multipage/server-sent-events.html#fail-the-connection][fail the connection]],
+  e a definição do =readyState= na mesma página; lida em 2026-11-14;
+  CC BY 4.0; nível 1. Valida que, ao tentar de novo, o navegador põe o
+  =readyState= em =CONNECTING= e dispara =error=, e que, ao desistir,
+  o põe em =CLOSED= e dispara o mesmo =error=, sem nova tentativa: a
+  guarda da edição 5. Valida também que a reconexão é do EventSource,
+  e não do código da página.
+- A fonte do MDN do [[file:../web-component/README.org][../web-component/README.org]]
+  sobre o =addEventListener= com função de seta vale aqui.
+
+* O que o teste pegou
+
+- Defeito de propósito: tirei de =receber(lote: Lote)= a linha
+  =this.situacao.textContent = "";=. Reprovaram "o primeiro lote da
+  reconexão encerra o aviso" (="Reconectando…"= no lugar de =''=) e o
+  "4 primeiro lote mostra os placares, sem gols novos" da base. Com a
+  linha de volta, os 42 passaram.
+- Nenhum erro pego no meio além do =EDUPLICATEWORKSPACE= da cópia,
+  pelo npm, e do da edição 2, pelo =tsc=.
+
+* Para o autor confirmar
+
+- A guarda do =readyState= (edição 5), que nenhum cenário confere.
+- Que os três cenários que passam sem a mudança (seção "A ordem forçada
+  e a avaliação progressiva") bastam: só "queda mantém o último lote
+  enquanto reconecta" distingue a versão com a mudança da sem ela.
