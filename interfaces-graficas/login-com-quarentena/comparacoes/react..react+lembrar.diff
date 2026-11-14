@@ -1,0 +1,75 @@
+diff --git a/react/package.json b/react+lembrar/package.json
+index 78f3afb..5e42272 100644
+--- a/react/package.json
++++ b/react+lembrar/package.json
+@@ -1,5 +1,5 @@
+ {
+-  "name": "login-com-quarentena-react",
++  "name": "login-com-quarentena-react-lembrar",
+   "private": true,
+   "type": "module",
+   "description": "Login com Quarentena em React (propagação por re-renderização)",
+diff --git a/react/src/main.tsx b/react+lembrar/src/main.tsx
+index 999e832..c61af09 100644
+--- a/react/src/main.tsx
++++ b/react+lembrar/src/main.tsx
+@@ -6,8 +6,10 @@ import {
+   DURACAO_DA_SESSAO,
+   MENSAGENS,
+   autenticar,
++  guardarNomeLembrado,
+   ignorarCancelamento,
+   iniciarRelogio,
++  lerNomeLembrado,
+   podeEntrar,
+   tempoDeSessao,
+ } from "../../../dominio";
+@@ -17,8 +19,12 @@ import "../../../estilo.css";
+ type Situacao = keyof typeof MENSAGENS;
+ 
+ function PainelDeLogin() {
+-  const [nome, setNome] = useState("");
++  const [nome, setNome] = useState(lerNomeLembrado);
+   const [senha, setSenha] = useState("");
++  const [lembrar, setLembrar] = useState(() => Boolean(nome));
++  // A resposta lê a opção no nó, e não no fecho do clique em Entrar: a
++  // especificação pede a opção marcada quando a resposta chega.
++  const opcao = useRef<HTMLInputElement>(null);
+   const [senhaVisivel, setSenhaVisivel] = useState(false);
+   const [situacao, setSituacao] = useState<Situacao>("desconectado");
+   const [segundos, setSegundos] = useState(0);
+@@ -64,10 +70,10 @@ function PainelDeLogin() {
+     // mostraria por um quadro o tempo da anterior.
+     setSegundos(0);
+     setSituacao("conectando");
+-    autenticar(nome, senha, atual.signal).then(
+-      (valida) => setSituacao(valida ? "conectado" : "falha"),
+-      ignorarCancelamento,
+-    );
++    autenticar(nome, senha, atual.signal).then((valida) => {
++      if (valida && opcao.current?.checked) guardarNomeLembrado(nome);
++      setSituacao(valida ? "conectado" : "falha");
++    }, ignorarCancelamento);
+   }
+ 
+   return (
+@@ -103,6 +109,19 @@ function PainelDeLogin() {
+           Exibir
+         </button>
+       </div>
++      <label className="lembrar">
++        <input
++          type="checkbox"
++          name="lembrar"
++          ref={opcao}
++          checked={lembrar}
++          onChange={(e) => {
++            setLembrar(e.target.checked);
++            if (!e.target.checked) guardarNomeLembrado("");
++          }}
++        />{" "}
++        Lembrar meu nome
++      </label>
+       <button
+         type="button"
+         className="entrar"

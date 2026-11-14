@@ -1,0 +1,223 @@
+#+TITLE: Login com Quarentena, React com o nome lembrado: registro da mudança
+
+Registro da mudança que criou esta pasta, o nome lembrado (a primeira
+da segunda rodada do Login com Quarentena), pela regra de
+=interfaces-graficas/AGENTS.md=, seção "Receita, fontes e registro de
+cada mudança". A pasta partiu de uma cópia de =../react/=, cujo
+registro está em [[file:../react/README.org][../react/README.org]].
+
+Refeita em 2026-11-14 sobre a pasta de origem, depois do Web Component
+([[file:../web-component+lembrar/README.org][../web-component+lembrar/README.org]]),
+com o =tsc= e o =npm run conformidade -- login-com-quarentena/react+lembrar=
+rodados depois de cada edição; as medidas abaixo são dessas execuções.
+O ambiente é o do registro da origem.
+
+* Receita, escrita antes da primeira tecnologia
+
+Escrita em 2026-11-14, antes do Web Component, igual nas quatro
+tecnologias (Web Component, React, Solid e Lit, nessa ordem), a partir
+de =openspec/specs/login-com-quarentena/versoes/lembrar.md=, de
+=login-com-quarentena/cenarios/lembrar.ts=, de
+=login-com-quarentena/cenas/lembrar.mts=, das funções
+=lerNomeLembrado= e =guardarNomeLembrado= do =dominio.ts= e da
+marcação que as capturas versionadas fixam (o registro do Web
+Component, seção "O que li antes de editar").
+
+** Objetivo
+
+A tela ganha a opção "Lembrar meu nome", uma caixa de seleção entre a
+senha e o Entrar. Ao abrir a tela, e ao voltar a ela, o nome salvo
+(=lerNomeLembrado()=) vai ao campo Nome, a opção fica marcada quando
+há nome salvo, a senha fica vazia e o Entrar reflete o nome
+restaurado. Na resposta aceita, se a opção estiver marcada nesse
+momento, o nome enviado na tentativa, e não o que o campo tem agora,
+se guarda (=guardarNomeLembrado=). Desmarcar a opção apaga o
+nome salvo (=guardarNomeLembrado("")=). A falha não salva nada.
+
+** Cenários que a conferem
+
+Requisito "Lembrar meu nome", pelo nome do =it=:
+
+- "restaura só o nome"
+- "senha basta com nome restaurado"
+- "desmarcar esquece o nome"
+- "falha não salva o nome"
+
+E os da base, que não podem quebrar, em especial os da abertura e da
+volta à tela, que o mesmo delta altera: sem nome salvo, o campo Nome
+começa vazio.
+
+** Passos, na ordem
+
+1. Dar à pasta copiada um nome próprio no =package.json=.
+2. Mostrar a opção depois da =<div class="senha">= e antes do Entrar:
+   =<label class="lembrar"><input type="checkbox" name="lembrar" /> Lembrar meu nome</label>=.
+3. Ao abrir, ler o nome salvo para o campo Nome e marcar a opção se
+   houver nome; o Entrar se habilita pelo nome restaurado e pela senha.
+4. Ao desmarcar a opção, apagar o nome salvo.
+5. Na tentativa, guardar o nome enviado; na resposta aceita, com a
+   opção marcada, gravá-lo.
+
+* Desvio da receita
+
+- A opção entrou com o estado dela (edições 2 e 3), porque a caixa
+  controlada do JSX pede o =checked= e o =onChange= já na marcação.
+- A ordem dos passos 4 e 5 se trocou, como no Web Component: a
+  gravação (edições 6 a 8) veio antes do apagamento (edição 9).
+- O passo 3 não pediu nada para o Entrar: o =disabled= sai de
+  =podeEntrar(nome, senha)= a cada render, já com o nome restaurado.
+- A primeira forma do passo 5 leu a opção no fecho do clique em
+  Entrar, e o cenário a acusou (edição 7); a forma final a lê no nó,
+  por um =ref= (edição 8).
+
+* O que li antes de editar
+
+- =src/main.tsx= da origem: os =useState=, os três =useEffect=,
+  =tentar()= e o JSX.
+- O registro do Web Component desta mudança e a saída do =git diff= da
+  aresta dele, para a marcação. O domínio, os cenários e as cenas, não
+  reli.
+- Depois da edição 7, que o cenário acusou, as linhas desta pasta na
+  base da integração que falam da opção (=grep lembrar=): a versão de lá
+  lia o =checked= por um =ref= do nó, e a edição 8 seguiu essa forma
+  (seção "Decisões e APIs"). O resto do código de lá só li depois da
+  última edição, para o relato.
+
+* Edições, na ordem
+
+Cada edição com a classe (mudança, ou efeito dominó, que só restaura a
+consistência que outra quebrou), e, no dominó, a condição que ficou
+falsa e o que a acusou. Todas em =src/main.tsx=, menos a 1. Entre
+parênteses, o =tsc= e a conformidade (40 cenários) logo depois; com o
+=tsc= falhando, o build da conformidade também falha, e os 40 ficam
+pulados.
+
+1. Cópia da origem e =package.json= com =name=
+   =login-com-quarentena-react-lembrar=, medidas juntas. Efeito dominó
+   da cópia, como no Web Component (=tsc= limpo; 36 aprovados, 4
+   reprovados, os do requisito, com =Error: nada em [name="lembrar"]=).
+2. No JSX, depois da =<div className="senha">=: o
+   =<label className="lembrar">= com o
+   =<input type="checkbox" name="lembrar" checked={lembrar} onChange={(e) => setLembrar(e.target.checked)} />=,
+   um ={" "}= e o texto. Mudança, do passo 2 (=tsc=:
+   =error TS2304: Cannot find name 'lembrar'= e o mesmo para
+   =setLembrar=; 40 pulados).
+3. =const [lembrar, setLembrar] = useState(false);=. Efeito dominó da
+   edição 2: "o estado usado existe", acusado pelo =tsc= (=tsc= limpo;
+   38 aprovados, 2 reprovados: "restaura só o nome", com =''= no lugar
+   de ='ana'=, e "senha basta com nome restaurado").
+4. =useState(lerNomeLembrado)= no =nome= e
+   =useState(() => Boolean(nome))= no =lembrar=. Mudança, do passo 3
+   (=tsc=: =error TS2304: Cannot find name 'lerNomeLembrado'=; 40
+   pulados).
+5. No =import=: =lerNomeLembrado,=. Efeito dominó da edição 4, acusado
+   pelo =tsc= (=tsc= limpo; os mesmos 2 reprovados).
+6. Em =tentar()=, a resposta com chaves e
+   =if (valida && lembrar) guardarNomeLembrado(nome);= antes do
+   =setSituacao=. Mudança, do passo 5 (=tsc=:
+   =error TS2304: Cannot find name 'guardarNomeLembrado'=; 40
+   pulados). A edição 7 entrou uma vez antes desta medida e saiu, para
+   a medida ser só desta.
+7. No =import=: =guardarNomeLembrado,=. Efeito dominó da edição 6,
+   acusado pelo =tsc= (=tsc= limpo; 38 aprovados, 2 reprovados:
+   "restaura só o nome", ainda com =''=, porque o =lembrar= do fecho é
+   o do clique em Entrar, desmarcado, e "desmarcar esquece o nome",
+   com ='ana'= no lugar de =''=).
+8. =const opcao = useRef<HTMLInputElement>(null);=, com um comentário,
+   o =ref={opcao}= na caixa e =opcao.current?.checked= no lugar de
+   =lembrar= na resposta: três trechos medidos juntos. Efeito dominó da
+   edição 6: "a resposta lê a opção de quando chega", acusado pelo
+   cenário "restaura só o nome" (=tsc= limpo; 39 aprovados, 1
+   reprovado: "desmarcar esquece o nome").
+9. No =onChange= da caixa:
+   =if (!e.target.checked) guardarNomeLembrado("");= depois do
+   =setLembrar=. Mudança, do passo 4 (=tsc= limpo; 40 aprovados).
+10. =npx prettier --write=: a chamada =autenticar(...).then(...)=
+    passou da forma de um argumento por linha, a da origem, à que o
+    Prettier dá quando a primeira função tem chaves: ela abre na linha
+    da chamada, e o =ignorarCancelamento= fecha depois dela. Efeito
+    dominó da edição 6: "o código
+    segue o Prettier", acusado pelo =prettier --check= (40 aprovados).
+
+* Repetições
+
+- =guardarNomeLembrado= em dois lugares, como no Web Component.
+- A opção marcada fica em dois lugares que andam juntos: o estado
+  =lembrar=, que a tela mostra, e o =checked= do nó, que a resposta
+  lê pelo =ref=.
+- O =import= do domínio pediu duas edições, como no Web Component.
+
+* A ordem forçada e a avaliação progressiva
+
+- A caixa controlada forçou o estado junto da marcação (edições 2 e 3),
+  e o código ficou sem construir em três intervalos (depois das
+  edições 2, 4 e 6).
+- O defeito do fecho (edição 6) só apareceu com o código construindo,
+  pelo cenário, e não pelo =tsc=: o =lembrar= do fecho tem o tipo
+  certo e o valor velho.
+
+* Decisões e APIs
+
+- O nome enviado é o =nome= do fecho de =tentar()=: o fecho guarda o
+  valor do render do clique, e é esse o nome a gravar, sem a constante
+  que o Web Component pede.
+- A opção, ao contrário, se lê na hora da resposta. Rotas
+  consideradas:
+  - o =lembrar= do fecho, recusado: é o do clique (edição 7);
+  - um segundo =useRef(lembrar)= escrito no =onChange=, recusado:
+    duplica o estado num valor que a tela não lê;
+  - o =checked= do nó pelo =ref=, a escolhida: o React escreve o
+    =checked= no nó a cada commit, e a resposta chega depois do commit
+    que marcou a opção; é também a leitura do Web Component.
+- O =useState(lerNomeLembrado)= passa a função, e não a chamada, para
+  o React a chamar só no primeiro render (react.dev, =useState=,
+  "Avoiding recreating the initial state").
+- Ao sair da tela e voltar, a página desmonta a raiz e monta outra, e
+  os =useState= começam de novo com o nome salvo.
+- O ={" "}= depois da caixa repete o espaço da marcação do Web
+  Component; a versão da integração não o tinha, e as capturas não
+  distinguem as duas, porque a regra =.painel .lembrar= do
+  =estilo.css= é =display: flex=, que não mostra o espaço entre os
+  itens.
+
+* Fontes
+
+- react.dev, =useState=,
+  [[https://react.dev/reference/react/useState#avoiding-recreating-the-initial-state]];
+  lida em 2026-11-14; CC BY 4.0; nível 1. Valida a função passada como
+  estado inicial.
+- react.dev, =<input>=, seção "My checkbox doesn't update when I click
+  on it",
+  [[https://react.dev/reference/react-dom/components/input#my-checkbox-doesnt-update-when-i-click-on-it]];
+  lida em 2026-11-14; CC BY 4.0; nível 1. Valida a caixa controlada com
+  =checked= e =onChange= e a leitura de =e.target.checked=.
+- react.dev, "Manipulating the DOM with Refs",
+  [[https://react.dev/learn/manipulating-the-dom-with-refs]]; lida em
+  2026-11-14; CC BY 4.0; nível 1. Valida o =ref= de um nó lido fora do
+  render, num tratador.
+- O MDN =<input type="checkbox">= do registro do Web Component desta
+  mudança
+  ([[file:../web-component+lembrar/README.org][../web-component+lembrar/README.org]])
+  vale aqui para o =checked= e o =change= da caixa.
+
+* O que o teste pegou
+
+- A marcação ausente (edição 1), o nome não restaurado (edições 3 a
+  5), a opção lida no fecho do clique e o nome não apagado (edição 7),
+  nessa ordem (seção "Edições").
+- A opção lida no fecho do clique fez o papel de um defeito, sem
+  querer.
+- Defeito de propósito, na revisão de 2026-11-14: tirei
+  =if (!e.target.checked) guardarNomeLembrado("");= do =onChange=.
+  Reprovou "desmarcar esquece o nome", com ='ana'= no lugar de =''=.
+  Com a linha de volta, os 40 passaram.
+- =npm run capturas -- --conferir login-com-quarentena/react+lembrar=:
+  as seis cenas iguais às versionadas.
+
+* Para o autor confirmar
+
+- A leitura do =checked= pelo =ref=, no lugar de um segundo
+  =useRef= com o valor do estado.
+- O ={" "}= que as capturas não distinguem.
+- A leitura das linhas da opção na base da integração depois da edição
+  7.
