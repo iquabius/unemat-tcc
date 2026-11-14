@@ -15,6 +15,8 @@ a alteração reavaliar só os dependentes; os dependentes se guardam e se
 refazem quando uma fórmula muda, para limitar a avaliação de valores.
 É a forma do Web Component, que o React escreve sem API a mais.
 
+Na versão com salvamento, o componente deve guardar a fila por montagem.
+
 - **Web Component**: campos privados da classe, alterados no lugar, e o
   rascunho no texto do campo.
 - **Lit**: `@state()` para os mapas da fórmula e do valor, trocados por
@@ -47,10 +49,18 @@ Na versão com ciclo, a detecção deve ficar na implementação. O domínio
 fornece a marca e a mensagem. Uma célula que perde a marca deve voltar
 a avaliar mesmo quando os valores das suas referências permanecem iguais.
 
+Na versão com salvamento, o Enter deve enfileirar a edição aplicada.
+A fila chama o servidor simulado do domínio com um pedido por vez. Ao
+sair da tela pela página comum, o componente cancela o pedido ativo e
+descarta a fila.
+
 ## Tela
 
 As oito linhas da tabela devem sair das células do domínio, e a região de
 status fica sempre na página.
+
+Na versão com salvamento, o componente deve anunciar o andamento e o
+resultado em uma região de status própria.
 
 ## Componentes
 

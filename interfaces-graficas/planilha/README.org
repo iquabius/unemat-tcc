@@ -10,8 +10,8 @@ grafo de dependências que o usuário escreve: a fórmula cita outras
 células, e a alteração se propaga só às que dependem da alterada, cada
 uma uma vez, e para na que não mudou de valor, para a planilha grande
 responder na hora. A grade e a barra leem e alteram a célula selecionada
-e a fórmula dela, o estado compartilhado. A referência circular entra na
-segunda rodada.
+e a fórmula dela, o estado compartilhado. A referência circular e o salvamento em
+fila entram na segunda rodada.
 
 O domínio, em =dominio.ts=, traz as células (=CELULAS=), a mensagem e a
 análise das fórmulas, que não entram na comparação: =referencias=
@@ -21,9 +21,10 @@ com a função =ler=, e =formatar= o escreve. A propagação (quem reavaliar, em
 quando parar) fica em cada implementação, porque escrever uma alteração de
 estado é parte da notação (ADR 0010). =contarAvaliacoes()= diz quantas
 vezes o =avaliar= rodou, para o teste conferir que só as dependentes se
-avaliam. A Planilha não abre relógio, requisição nem inscrição, e por isso
-o teste não sai da tela, como o das outras interfaces: a limpeza ao sair
-da tela não tem o que conferir.
+avaliam. Na versão com salvamento, o domínio simula um pedido por edição
+e expõe a contagem de pedidos abertos. O teste sai da tela e confere
+que o pedido ativo foi cancelado e que nenhuma edição da fila chega
+ao servidor.
 
 As regras, as mensagens e os cenários que o teste de conformidade confere
 estão em =interfaces-graficas/openspec/specs/planilha/spec.md=, a
@@ -38,4 +39,5 @@ uma rodada edita o =spec.md= direto (=interfaces-graficas/AGENTS.md=).
   a ligação. Ele clica nos botões da grade, digita na barra, tecla Enter
   e Esc e confere os valores, a barra, a mensagem e a contagem das
   avaliações, sem esperar tempo; roda com =npm run conformidade --
-  planilha=. As cenas das capturas ficam em =cenas.mts=.
+  planilha=. As cenas da primeira rodada ficam em =cenas.mts= e as das
+  mudanças, em =cenas/=.

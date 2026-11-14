@@ -130,6 +130,48 @@ export function contarAvaliacoes(): number {
 
 Object.assign(globalThis, { contarAvaliacoes });
 
+export const TEMPO_DE_SALVAMENTO_MS = 500;
+export const FORMULA_COM_FALHA = "falhar";
+
+export type Edicao = { nome: string; formula: string };
+
+const salvas = new Map<string, string>();
+let pedidosAbertos = 0;
+
+// O servidor guarda as fórmulas aceitas enquanto a página estiver aberta.
+// A Planilha não lê desse mapa na montagem.
+export function salvar(edicao: Edicao, sinal: AbortSignal): Promise<void> {
+  return new Promise((resolve, reject) => {
+    if (sinal.aborted) {
+      reject(sinal.reason);
+      return;
+    }
+    const cancelar = () => {
+      clearTimeout(pedido);
+      pedidosAbertos--;
+      reject(sinal.reason);
+    };
+    pedidosAbertos++;
+    const pedido = setTimeout(() => {
+      sinal.removeEventListener("abort", cancelar);
+      pedidosAbertos--;
+      if (edicao.formula === FORMULA_COM_FALHA) {
+        reject(new Error("Falha ao salvar"));
+        return;
+      }
+      salvas.set(edicao.nome, edicao.formula);
+      resolve();
+    }, TEMPO_DE_SALVAMENTO_MS);
+    sinal.addEventListener("abort", cancelar, { once: true });
+  });
+}
+
+// A conformidade lê o que chegou ao servidor, sem acessar a fila da tela.
+Object.assign(globalThis, {
+  formulaSalva: (nome: string) => salvas.get(nome) ?? null,
+  contarAbertos: () => pedidosAbertos,
+});
+
 /** "3.200,00", "-1.250,00", o rótulo, ERRO, ou "" da célula vazia. */
 export function formatar(valor: Valor): string {
   if (valor === CICLO) return "#CICLO";
