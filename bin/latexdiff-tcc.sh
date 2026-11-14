@@ -18,10 +18,10 @@
 # label text", pesquisa de 2026-10-24); com ele, a figura velha sai
 # comentada e a nova inteira, e o bin/figura-no-latexdiff.py mostra as duas
 # (abaixo). O git latexdiff do readme.org repete o --packages e o
-# PICTUREENV, sem as siglas, as figuras, o ¶ das quebras com a fusão da
-# removida, os marcadores do realce, a troca dos comandos de fonte, a
-# marca dos verbetes do glossário, o \pergunta seguro e o nome do rótulo
-# que saiu no \ref apagado; lá, o
+# PICTUREENV, sem as siglas, as figuras, as listagens, o ¶ das quebras
+# com a fusão da removida, os marcadores do realce, a troca dos comandos
+# de fonte, a marca dos verbetes do glossário, o \pergunta seguro e o
+# nome do rótulo que saiu no \ref apagado; lá, o
 # --exclude-safecmd=realce deixa o \realce fora do \DIFadd, e o trecho que
 # só ganhou o realce sai apagado e reescrito.
 #
@@ -61,6 +61,13 @@
 # trecho saiu sem marca. As cópias são dos .tex dos diretórios dos dois
 # tcc.tex, onde o --flatten resolve os \input, sem os auxiliares aux-*/ do
 # bin/gerar-versao.sh, que outra versão pode estar compilando ao mesmo tempo.
+#
+# Listagens: o minted que mudou saía duas vezes, a velha num comentário,
+# que o PDF não mostra, e a nova igual a uma que não mudou. O
+# bin/listagem-no-latexdiff.py troca o par por uma listagem só, linha a
+# linha, com o número de antes e o de depois (variante escolhida pelo autor
+# em 2026-11-14). Vem antes das figuras, para a compilação delas pegar o
+# .tex com as listagens.
 #
 # Figuras TikZ: sem marca dentro do tikzpicture, a figura que mudou saía no
 # PDF igual a uma que não mudou. O bin/figura-no-latexdiff.py, no fim, mostra a
@@ -224,6 +231,7 @@ latexdiff --flatten --packages=biblatex --config="$PICT" --config="$SIGLAS" \
   END { if (!feito) { print "latexdiff-tcc.sh: sem \\begin{document} na saída do latexdiff" > "/dev/stderr"; exit 1 } }' |
   "$BIN/glossario-no-latexdiff.py" "$(dirname "$1")/glossario.tex" \
     "$(dirname "$2")/glossario.tex" |
+  "$BIN/listagem-no-latexdiff.py" |
   "$BIN/marcar-quebras.py" "${PICT#PICTUREENV=}" |
   "$BIN/figura-no-latexdiff.py" --motor="$MOTOR" "${PICT#PICTUREENV=}" \
     "$(cd "$(dirname "$2")" && pwd)" "$BIN/../texto/latex"

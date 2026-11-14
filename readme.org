@@ -223,7 +223,9 @@
    trecho que só ganhou o realce sai apagado e reescrito, um =\emph=
    apagado pode casar com outro acrescentado
    parágrafos adiante, numa saída que não compila, a figura TikZ que
-   mudou sai igual a uma que não mudou, o verbete do glossário
+   mudou sai igual a uma que não mudou, a listagem de código que mudou
+   sai sem marca, com a nova inteira e a velha num comentário, o
+   verbete do glossário
    pós-textual que mudou sai com a descrição nova e sem marca, e a
    pergunta de pesquisa cujo enunciado mudou sai só com o rótulo novo,
    sem marca, e o velho fica num comentário. A referência apagada a um
@@ -479,15 +481,26 @@
    estilos, que também entram pelo preâmbulo, e nas imagens, que o
    =latexdiff= não lê, refaz o PDF sem marca, e o PDF inteiro, o texto
    apagado inclusive, sai com a versão da árvore; a dos apêndices sai
-   marcada, porque o =--flatten= expande o =\input= deles. A listagem de
-   código que mudou sai sem marca, com a nova inteira e a velha num
-   comentário do =.tex=: o =minted= está no =PICTUREENV= do
-   =bin/latexdiff-tcc.sh=. A referência no texto que o =\DIFdel= marca
-   como apagado, a um rótulo que saiu, como o de uma listagem que trocou
-   de rótulo, mostra o nome do rótulo velho, em fonte de máquina de
-   escrever, e não "??", e a referência apagada a um rótulo que
-   continua, o número dele: no preâmbulo, o
-   =bin/latexdiff-tcc.sh= troca o =\ref= de dentro do =\DIFdel= por um
+   marcada, porque o =--flatten= expande o =\input= deles. O =minted=
+   está no =PICTUREENV= do =bin/latexdiff-tcc.sh=, e a listagem de código
+   que mudou sairia sem marca, com a nova inteira e a velha num
+   comentário do =.tex=; o =bin/listagem-no-latexdiff.py= troca as duas
+   por uma listagem só, linha a linha, com o número de antes e o de
+   depois, a linha apagada no fundo vermelho, a acrescentada no verde e
+   uma faixa no começo da linha que só mudou de recuo. As palavras novas
+   da linha acrescentada saem num verde mais forte, pelo =\highLight= do
+   =lua-ul=; no =pdflatex=, que não o tem, cada trecho realçado vai numa
+   caixa de cor que não se quebra, e a linha longa só quebra fora dele.
+   A listagem inteira nova ou apagada, o par com outra coisa no bloco,
+   com opções no =minted=, com a nova noutra linguagem que a velha ou
+   numa linguagem sem lexer no Pygments, e toda listagem quando falta o
+   Pygments, o =\usemintedstyle= do =texto/latex/src_code.sty= ou o
+   estilo do =pygments-styles= ficam como o =latexdiff= as deixa. A
+   referência no texto que o =\DIFdel= marca como apagado, a um rótulo
+   que saiu, como o de uma listagem que trocou de rótulo, mostra o nome
+   do rótulo velho, em fonte de máquina de escrever, e não "??", e a
+   referência apagada a um rótulo que continua, o número dele: no
+   preâmbulo, o =bin/latexdiff-tcc.sh= troca o =\ref= de dentro do =\DIFdel= por um
    comando que pergunta ao LaTeX se o rótulo existe. A referência
    indefinida no texto que continua ou que entrou segue "??". A figura TikZ
    que mudou além de comentário e espaço, quando a velha e a nova formam
@@ -515,8 +528,10 @@
    =latexdiff-ao-vivo.pdf=, a compilação em =build/= e os logs
    =emacs.log=, =latexdiff.log=, =latexmk.log= e =troca.log=, o da troca
    da BASE. A exceção é o bytecode do =bin/marcar-quebras.py=, que o
-   =bin/figura-no-latexdiff.py= carrega e o Python guarda em
-   =bin/__pycache__/=, também fora do git. Os =texto/latex/*.tex= da árvore não são tocados: na partida
+   =bin/figura-no-latexdiff.py= carrega, e o do próprio
+   =bin/figura-no-latexdiff.py=, que o =bin/listagem-no-latexdiff.py=
+   carrega; o Python os guarda em =bin/__pycache__/=, também fora do
+   git. Os =texto/latex/*.tex= da árvore não são tocados: na partida
    e a cada troca da BASE, o capítulo cujo =.org=, cujo código puxado e
    cujo =.setup= puxado não são mais novos que o =.tex= dele entra pelo
    =.tex= da árvore, e o
