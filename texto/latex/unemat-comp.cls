@@ -289,6 +289,9 @@
  pdfstartview=FitH,
  hypertexnames=false,
  naturalnames=true,
+ % O retângulo do link, e o sublinhado do \linhadocodigo, a meio ponto do
+ % texto, e não a 1pt: perto das letras, sem tocar a perna do g e do p.
+ pdflinkmargin=0.5pt,
 }
 
 \ifthenelse{\boolean{link}}
