@@ -575,12 +575,13 @@ as pastas da coluna `web-component-effect` vão precisar deles.
   - o campo de texto leva o estado pelo `.value` quando o programa troca
     o texto dele depois de o usuário o editar, como o Esc da Planilha e,
     até 2026-11-09, a escolha da Busca, porque, depois da edição, o
-    atributo `value` já não muda o texto mostrado; a Reserva, que só
-    escreve a data de hoje ao abrir, usa o mesmo `.value`. O Lit só
+    atributo `value` já não muda o texto mostrado; a Reserva, que na
+    primeira rodada só escreve a data de hoje ao abrir, usa o mesmo
+    `.value`, como o Login com o nome lembrado. O Lit só
     escreve no campo o valor que mudou desde o último `render()`, e por
     isso o tratador do `@input` copia cada tecla para o estado; o campo
-    que só se lê, como o nome e a senha do Login, só copia, sem
-    `.value`;
+    que só se lê, como a senha do Login e o nome nas versões sem o nome
+    lembrado, só copia, sem `.value`;
   - a orquestração (a requisição, o relógio, a conexão, o ouvinte) se
     escreve como no Web Component, no tratador, no `connectedCallback`
     e no `disconnectedCallback`, que chamam o `super`, e não como no
