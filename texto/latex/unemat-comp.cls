@@ -366,6 +366,31 @@
 
 \usepackage{src_code}
 
+% A linha citada de uma listagem (bin/listagens-org.el, o coderef do Org):
+% \linhadocodigo{code:x}{N} imprime "linha N do Código M", e
+% \linhadocodigo[linha]{code:x}{N}, "linha N", num link só para a linha.
+% O texto fica preto, como os outros links (NBR 14724:2024, 5.1), e o leitor
+% de PDF sublinha o link em preto; o sublinhado é a borda da anotação, que
+% não sai na impressão. O exportador cerca o minted do bloco de um include
+% com :trecho e #+NAME com \listagemalvo, e cada linha numerada ganha a
+% âncora <nome>:<linha>, um pouco acima, para a linha não ficar colada no
+% alto da tela. O número da linha continua como o fancyvrb o escreve.
+\let\listagem@numero\theFancyVerbLine
+\renewcommand{\theFancyVerbLine}{%
+  \ifdefined\listagemalvo
+    \raisebox{1.5\normalbaselineskip}[0pt][0pt]{%
+      \hypertarget{\listagemalvo:\arabic{FancyVerbLine}}{}}%
+  \fi
+  \listagem@numero}
+\newcommand{\linhadocodigo}[3][]{{%
+  \hypersetup{pdfborder={0 0 0.6},pdfborderstyle={/S/U/W 0.6},
+    linkbordercolor={0 0 0}}%
+  \hyperlink{#2:#3}{\ifx\relax#1\relax
+      linha~#3 do \listingname~\ref*{#2}%
+    \else
+      #1~#3%
+    \fi}}}
+
 % Legendas (NBR 14724:2024, 5.8 e 5.9): nome, número de ordem no texto,
 % travessão e título, em espaço simples. A numeração é corrida, como nos
 % modelos do curso, e não reinicia a cada seção primária.

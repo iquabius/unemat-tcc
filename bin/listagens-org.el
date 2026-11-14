@@ -21,12 +21,16 @@
 ;; errada.
 ;;
 ;; O .dir-locals.el carrega este arquivo ao abrir um Org de texto/, e o
-;; bin/exportar-org.sh, com -l. O gancho e o advice do :fonte (abaixo)
-;; são globais e não fazem nada no buffer sem :trecho nem no bloco sem :fonte.
+;; bin/exportar-org.sh, com -l. Os ganchos e os advices (abaixo) são
+;; globais: o do :fonte age em todo bloco com o atributo, e os outros, só
+;; sobre o que vem de um #+INCLUDE com :trecho; o bloco escrito no próprio
+;; Org e o coderef dele saem como o Org os faz, salvo o rótulo que um
+;; desses includes também tem, que para a exportação quando a frase o cita.
 
 ;;; Code:
 
 (require 'ox)
+(require 'org-src)
 
 (defun listagens-org--linhas (arquivo nome)
   "Devolve \"A-B\" para o trecho NOME de ARQUIVO, no formato de :lines.
@@ -57,34 +61,175 @@ A é a linha logo depois do #region, e B a do #endregion, que o :lines exclui."
           "\\(:trecho[ \t]+\"\\([^\"]+\\)\"\\)")
   "O #+INCLUDE com o caminho e o :trecho entre aspas, a forma que se troca.")
 
-(defun listagens-org-expandir-trechos (&rest _)
-  "Troca :trecho \"nome\" por :lines \"A-B\" nos #+INCLUDE do buffer.
-Roda em `org-export-before-processing-functions', antes de o Org expandir
-os includes. Só conta a linha que o Org expandiria, como ele mesmo faz: o
-#+INCLUDE citado dentro de um bloco ou sob um título COMMENT fica como está."
+(defun listagens-org--cada-include (funcao)
+  "Chama FUNCAO em cada #+INCLUDE com :trecho que o Org expandiria.
+Com o ponto no começo da linha e o match-data de `listagens-org--include',
+FUNCAO recebe a linha. O #+INCLUDE citado dentro de um bloco ou sob um
+título COMMENT, que o Org não expande, fica de fora."
   (let ((case-fold-search t))
     (goto-char (point-min))
     (while (re-search-forward "^[ \t]*#\\+include:.*:trecho\\_>" nil t)
       (beginning-of-line)
       (when (and (eq (org-element-type (org-element-at-point)) 'keyword)
                  (not (org-in-commented-heading-p)))
-        (let ((linha (string-trim (buffer-substring (point) (line-end-position)))))
+        (let ((linha (string-trim (buffer-substring-no-properties
+                                   (point) (line-end-position)))))
           ;; Fora dessa forma, ou com :lines junto, o Org ignoraria o :trecho
           ;; e puxaria outro recorte, calado.
           (unless (looking-at listagens-org--include)
             (user-error "Listagem: caminho e :trecho vão entre aspas: %s" linha))
           (when (string-match-p ":lines\\_>" linha)
             (user-error "Listagem: :trecho e :lines no mesmo include: %s" linha))
-          (let ((arquivo (expand-file-name (match-string 1)))
-                (nome (match-string 3))
-                (ini (match-beginning 2))
-                (fim (match-end 2)))
-            ;; A busca no arquivo troca o match-data: ini e fim vêm antes dela.
-            (let ((linhas (listagens-org--linhas arquivo nome)))
-              (delete-region ini fim)
-              (goto-char ini)
-              (insert (format ":lines \"%s\"" linhas))))))
+          (funcall funcao linha)))
       (goto-char (line-end-position)))))
+
+;; Uma linha da listagem se cita pelo coderef do Org, [[(rótulo)]], que
+;; exporta \linhadocodigo{<#+NAME>}{N}: "linha N do Código M" num link só
+;; para a linha (o comando e a âncora de cada linha estão no
+;; unemat-comp.cls). Com descrição, [[(rótulo)][linha]], sai a forma curta,
+;; \linhadocodigo[{linha}]{<#+NAME>}{N}: "linha N", para a frase que já
+;; citou o Código. O rótulo vem de um de dois lugares:
+;;
+;;   - um comentário no fim da linha do arquivo, que o include tira com -r
+;;     e reconhece pelo -l, com a sintaxe de comentário da linguagem:
+;;       return () => clearInterval(intervalo); // (ref:linha-react-limpeza)
+;;       #+INCLUDE: "codigo/x.jsx" src jsx -r -l "// (ref:%s)" :trecho "listagem"
+;;   - um :linha "rótulo" "padrão" no include, para a cópia de uma fonte,
+;;     que não leva comentário: o padrão é texto e casa uma linha só do
+;;     trecho, senão a exportação para.
+;;
+;; Antes de o Org expandir os includes, cada rótulo dos includes com :trecho
+;; entra numa tabela, com o #+NAME do bloco e o número da linha, e só o link
+;; que está nela vira \linhadocodigo; a âncora entra em todo bloco com #+NAME
+;; desses includes. N conta da primeira linha não vazia do trecho, porque o
+;; Org apara as linhas em branco do começo do include, e o minted numera o
+;; que sobra. O bloco do rótulo precisa de #+NAME, de onde saem a âncora e o
+;; \ref do Código, e a forma longa, de #+CAPTION, sem a qual o bloco não ganha
+;; número. O rótulo vale no capítulo exportado, e não no documento inteiro:
+;; o exportador lê um .org por vez.
+
+(defconst listagens-org--linha
+  "[ \t]+:linha[ \t]+\"\\([^\"]+\\)\"[ \t]+\"\\([^\"]+\\)\""
+  "O :linha \"rótulo\" \"padrão\" de um #+INCLUDE com :trecho.")
+
+(defvar listagens-org--rotulos nil
+  "Os rótulos da exportação em curso: (RÓTULO NAME N LEGENDA TIPO).
+N é o número da linha na listagem; LEGENDA diz se o bloco tem #+CAPTION; TIPO é `comentario' ou `padrao'.")
+
+(defvar listagens-org--blocos nil
+  "Os #+NAME dos blocos de #+INCLUDE com :trecho da exportação em curso.")
+
+(defun listagens-org--pares-de-linha (texto)
+  "Os pares (RÓTULO . PADRÃO) dos :linha de TEXTO, na ordem."
+  (let ((inicio 0) pares)
+    (while (string-match listagens-org--linha texto inicio)
+      (push (cons (match-string 1 texto) (match-string 2 texto)) pares)
+      (setq inicio (match-end 0)))
+    (nreverse pares)))
+
+(defun listagens-org--afiliadas ()
+  "(NAME . LEGENDA) do #+INCLUDE no ponto, lidos pelo próprio Org.
+NAME é o #+NAME, ou nil; LEGENDA diz se há #+CAPTION, curta ou não."
+  (let ((elemento (org-element-at-point)))
+    (cons (org-element-property :name elemento)
+          (and (org-element-property :caption elemento) t))))
+
+(defun listagens-org--linhas-do-trecho (arquivo intervalo)
+  "Cada linha do INTERVALO \"A-B\" de ARQUIVO: (LINHA-NO-ARQUIVO N TEXTO).
+N conta da primeira linha não vazia, como a listagem numera; antes dela, nil."
+  (let* ((ab (mapcar #'string-to-number (split-string intervalo "-")))
+         (a (car ab)) primeira linhas)
+    (with-temp-buffer
+      (insert-file-contents arquivo)
+      (goto-char (point-min))
+      (forward-line (1- a))
+      (dotimes (i (- (cadr ab) a))
+        (let ((texto (buffer-substring-no-properties (point) (line-end-position))))
+          (when (and (not primeira) (string-match-p "[^ \t]" texto))
+            (setq primeira (+ a i)))
+          (push (list (+ a i) (and primeira (1+ (- (+ a i) primeira))) texto)
+                linhas))
+        (forward-line 1)))
+    (nreverse linhas)))
+
+(defun listagens-org--rotulos-do-include (arquivo intervalo linha)
+  "Os rótulos do #+INCLUDE de texto LINHA: (RÓTULO LINHA-NO-ARQUIVO N TIPO).
+Lê os comentários do trecho de ARQUIVO no INTERVALO e os :linha da LINHA.
+Para a exportação quando um comentário sairia no PDF: o include sem -r ou
+sem -l, ou o (ref:...) fora do formato do -l."
+  (let* ((linhas (listagens-org--linhas-do-trecho arquivo intervalo))
+         ;; As opções do bloco vêm antes da primeira :propriedade; depois, um
+         ;; "-r" pode ser texto do :trecho ou do padrão de um :linha.
+         (opcoes (let ((case-fold-search t))
+                   (string-match (concat "\\`#\\+include:[ \t]*\"[^\"]*\""
+                                         "\\(\\(?:[ \t]+\\(?:\"[^\"]*\""
+                                         "\\|[^ \t\":][^ \t]*\\)\\)*\\)")
+                                 linha)
+                   (match-string 1 linha)))
+         (fmt (and (string-match "[ \t]-l[ \t]+\"\\([^\"]+\\)\"" opcoes)
+                   (match-string 1 opcoes)))
+         (r (string-match-p "[ \t]-r\\_>" opcoes))
+         rotulos)
+    (dolist (l linhas)
+      (let ((texto (nth 2 l)))
+        (cond
+         ((and fmt (string-match (org-src-coderef-regexp fmt) texto))
+          (unless r
+            (user-error "Listagem: o include do rótulo \"%s\" precisa do -r"
+                        (match-string 3 texto)))
+          (push (list (match-string 3 texto) (nth 0 l) (nth 1 l) 'comentario)
+                rotulos))
+         ;; O rótulo na forma padrão do Org, em qualquer ponto da linha, sem o
+         ;; -l que o casaria inteiro, deixaria o comentário no PDF.
+         ((string-match "(ref:\\([-a-zA-Z0-9_ ]+\\))" texto)
+          (user-error "Listagem: o rótulo \"%s\" de %s está fora do -l do include"
+                      (match-string 1 texto) arquivo)))))
+    (dolist (par (listagens-org--pares-de-linha linha))
+      (let ((achadas (seq-filter (lambda (l) (string-search (cdr par) (nth 2 l)))
+                                 linhas)))
+        (pcase achadas
+          (`(,l) (push (list (car par) (nth 0 l) (nth 1 l) 'padrao) rotulos))
+          ('nil (user-error "Listagem: :linha \"%s\" não casa no trecho de %s"
+                            (cdr par) arquivo))
+          (_ (user-error "Listagem: :linha \"%s\" casa %d linhas do trecho de %s"
+                         (cdr par) (length achadas) arquivo)))))
+    (nreverse rotulos)))
+
+(defun listagens-org-expandir-trechos (&rest _)
+  "Troca :trecho \"nome\" por :lines \"A-B\" nos #+INCLUDE do buffer.
+Roda em `org-export-before-processing-functions', antes de o Org expandir
+os includes, e guarda os rótulos e os #+NAME desses includes."
+  (setq listagens-org--rotulos nil
+        listagens-org--blocos nil)
+  (listagens-org--cada-include
+   (lambda (linha)
+     (let ((arquivo (expand-file-name (match-string 1)))
+           (nome (match-string 3))
+           (ini (match-beginning 2))
+           (fim (match-end 2))
+           (afiliadas (listagens-org--afiliadas)))
+       ;; A busca no arquivo troca o match-data: ini e fim vêm antes dela.
+       (let ((linhas (listagens-org--linhas arquivo nome)))
+         (when (car afiliadas)
+           (push (car afiliadas) listagens-org--blocos))
+         (dolist (rotulo (listagens-org--rotulos-do-include arquivo linhas linha))
+           (unless (car afiliadas)
+             (user-error "Listagem: o rótulo \"%s\" está num include sem #+NAME"
+                         (car rotulo)))
+           (when (assoc (car rotulo) listagens-org--rotulos)
+             (user-error "Listagem: rótulo \"%s\" repetido" (car rotulo)))
+           (push (list (car rotulo) (car afiliadas) (nth 2 rotulo) (cdr afiliadas)
+                       (nth 3 rotulo))
+                 listagens-org--rotulos))
+         (delete-region ini fim)
+         (goto-char ini)
+         (insert (format ":lines \"%s\"" linhas))
+         ;; Sem o :linha, que o Org passaria ao bloco como argumento.
+         (let ((fim-da-linha (copy-marker (line-end-position))))
+           (beginning-of-line)
+           (while (re-search-forward listagens-org--linha fim-da-linha t)
+             (replace-match ""))
+           (set-marker fim-da-linha nil)))))))
 
 (add-hook 'org-export-before-processing-functions
           #'listagens-org-expandir-trechos)
@@ -117,6 +262,77 @@ os includes. Só conta a linha que o Org expandiria, como ele mesmo faz: o
               (substring saida (match-beginning 0))))))
 
 (advice-add 'org-latex-src-block :around #'listagens-org--fonte)
+
+(defun listagens-org--blocos-com-rotulo (rotulo info)
+  "Quantos blocos src do documento têm o coderef ROTULO no código."
+  (length
+   (org-element-map (plist-get info :parse-tree) 'src-block
+     (lambda (bloco)
+       (with-temp-buffer
+         (insert (org-element-property :value bloco))
+         (goto-char (point-min))
+         (and (re-search-forward
+               (org-src-coderef-regexp
+                (or (org-element-property :label-fmt bloco)
+                    org-coderef-label-format)
+                rotulo)
+               nil t)
+              bloco)))
+     info)))
+
+(defun listagens-org--link (exportar link desc info)
+  "No coderef de um include com :trecho, \\linhadocodigo; senão, EXPORTAR."
+  (let ((rotulo (and (string= (org-element-property :type link) "coderef")
+                     (assoc (org-element-property :path link)
+                            listagens-org--rotulos))))
+    (if (not rotulo)
+        (funcall exportar link desc info)
+      (pcase-let ((`(,nome-do-rotulo ,nome ,num ,legenda ,tipo) rotulo))
+        ;; O mesmo rótulo num bloco escrito no próprio Org: o include do
+        ;; comentário é o único bloco que o pode ter, o do :linha, nenhum.
+        (unless (= (listagens-org--blocos-com-rotulo nome-do-rotulo info)
+                   (if (eq tipo 'comentario) 1 0))
+          (user-error "Listagem: rótulo \"%s\" repetido" nome-do-rotulo))
+        ;; Sem #+CAPTION, o bloco não ganha número, e sairia "Código ??".
+        (unless (or desc legenda)
+          (user-error "Listagem: o rótulo \"%s\" está num bloco sem #+CAPTION"
+                      nome-do-rotulo))
+        (if desc
+            (format "\\linhadocodigo[{%s}]{%s}{%d}" desc nome num)
+          (format "\\linhadocodigo{%s}{%d}" nome num))))))
+
+(advice-add 'org-latex-link :around #'listagens-org--link)
+
+(defun listagens-org--alvo (exportar bloco conteudo info)
+  "Chama EXPORTAR e, no BLOCO de um include com :trecho, define
+\\listagemalvo com o #+NAME antes do minted e o apaga depois dele.
+Enquanto ele existe, o unemat-comp.cls põe a âncora <#+NAME>:N em cada
+linha numerada."
+  (let ((saida (funcall exportar bloco conteudo info))
+        (nome (org-element-property :name bloco)))
+    (if (not (and (member nome listagens-org--blocos)
+                  (string-match "\\\\begin{minted}" saida)))
+        saida
+      ;; N conta de 1, e a âncora segue o número do minted: com outro começo
+      ;; (o -n K, o +n, o firstnumber do :options), o texto e o link
+      ;; errariam a linha.
+      (when (and (seq-some (lambda (r) (equal (nth 1 r) nome))
+                           listagens-org--rotulos)
+                 (string-match "\\\\begin{minted}\\[[^]\n]*firstnumber=\\([^],\n]+\\)"
+                               saida)
+                 (not (equal (match-string 1 saida) "1")))
+        (user-error "Listagem: o bloco %s tem rótulo e começa a numeração em %s"
+                    nome (match-string 1 saida)))
+      (string-match "\\\\begin{minted}" saida)
+      (setq saida (concat (substring saida 0 (match-beginning 0))
+                          (format "\\def\\listagemalvo{%s}%%\n" nome)
+                          (substring saida (match-beginning 0))))
+      (string-match "\\\\end{minted}\n?" saida)
+      (concat (substring saida 0 (match-end 0))
+              "\\let\\listagemalvo\\undefined\n"
+              (substring saida (match-end 0))))))
+
+(advice-add 'org-latex-src-block :around #'listagens-org--alvo)
 
 (provide 'listagens-org)
 

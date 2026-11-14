@@ -254,6 +254,55 @@
    código muda. Testes: =python3 -m unittest discover -s bin -p
    'test_listagens_org.py'=.
 
+*** Citar uma linha da listagem
+
+   O texto cita uma linha pelo coderef do Org, e o número sai da exportação:
+
+   #+begin_example
+   No React, o relógio para na [[(linha-react-limpeza)]].
+   Altera o valor guardado ([[(linha-callback-zeradora)][linha]]), mas …
+   #+end_example
+
+   O primeiro sai "linha 11 do Código M", com o M da numeração dos Códigos, e o
+   segundo, com descrição, só "linha 10", para a frase que acabou de citar o
+   Código. O link cobre a expressão, sem os parênteses em volta; o texto fica
+   preto, como os outros links (NBR 14724:2024, 5.1), e o leitor de PDF o
+   sublinha em preto, sem que o sublinhado saia na impressão. A linha conta da
+   primeira linha não vazia do trecho, como o minted numera, e não do arquivo. O
+   rótulo vem de um de dois lugares:
+
+   - de um comentário no fim da linha do arquivo, que o include tira com =-r= e
+     reconhece pelo =-l=, escrito na sintaxe de comentário da linguagem
+     (={/* (ref:%s) */}= dentro do JSX, =<!-- (ref:%s) -->= fora do =<script>=),
+     um formato só por include:
+
+     #+begin_example
+     return () => clearInterval(intervalo); // (ref:linha-react-limpeza)
+     ,#+INCLUDE: "codigo/cronometro-react.jsx" src jsx -r -l "// (ref:%s)" :trecho "listagem"
+     #+end_example
+
+   - de um =:linha "rótulo" "padrão"= no include, para a cópia de uma fonte, que
+     não leva comentário; o padrão é texto, sem aspas dentro, e casa uma linha só
+     do trecho:
+
+     #+begin_example
+     ,#+INCLUDE: "codigo/cronometro-callbacks.js" src javascript :trecho "listagem" :linha "linha-callback-zeradora" "elapsedTime = 0; }"
+     #+end_example
+
+   Por convenção, que a exportação não confere, o rótulo começa por =linha-=. O
+   bloco do rótulo precisa de =#+NAME=, e a forma longa, de =#+CAPTION=. O
+   rótulo vale no capítulo: a frase cita a linha de uma listagem incluída no
+   mesmo =.org=, porque o exportador lê um capítulo por vez. Param a exportação
+   o padrão que não casa ou casa mais de uma linha, o rótulo repetido nos
+   includes do capítulo (ou num bloco escrito no próprio Org, quando a frase o
+   cita), o rótulo num include sem =#+NAME=, a forma longa num bloco sem
+   =#+CAPTION=, o bloco com rótulo que não numera de 1 (=-n K=, =firstnumber=)
+   e o comentário que sairia no PDF: num include sem =-r= ou sem =-l=, ou um
+   =(ref:...)= fora do formato do =-l=. O coderef de um bloco escrito no próprio
+   Org, com um rótulo que nenhum include tem, sai como o Org o faz. O comando
+   =\linhadocodigo= e a âncora de cada linha estão em
+   =texto/latex/unemat-comp.cls=.
+
 ** Preencher os capítulos
 
    Os quatro capítulos se preenchem em 80 colunas, com cada frase começando numa
