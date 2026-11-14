@@ -29,7 +29,11 @@ tirou do preâmbulo, sem e com o minted do TCC, que pede o shell escape
 na compilação de teste, a pintada no argumento de cor de um comando do
 documento, a de dentro da matemática, a que aloca um comprimento, que só
 compila uma vez, a do argumento do \\textbf e a cujo \\newlength saiu
-dela. O EnunciadoDaPerguntaMudado é a P1 reescrita em 626eac41, com
+dela. O RotuloTrocadoNaLegenda é a figura que trocou de rótulo, como a
+listagem do latexdiff ao vivo: no texto apagado, a referência ao rótulo
+que saiu mostra o nome dele, e a ao que continua, o número; fora dele, a
+referência indefinida continua "??", no LuaLaTeX e no pdflatex.
+O EnunciadoDaPerguntaMudado é a P1 reescrita em 626eac41, com
 o \\glspl no enunciado do \\pergunta. O GlossarioMudado é um verbete
 do glossário com outra descrição e outro que saiu junto do uso dele,
 que o bin/glossario-no-latexdiff.py marca no lugar do
@@ -466,6 +470,58 @@ class DeclaracaoQueSaiuDaFigura(Latexdiff):
         # Cada versão compila sozinha, e o documento com elas, não.
         self.assertNotIn("figura=", sem_comentarios(self.tex))
         self.assertIn("não compila com as figuras", self.erros)
+
+
+def legenda(rotulo, texto, citacao=""):
+    return documento(f"""\
+    \\begin{{figure}}\\fbox{{um}}\\caption{{\\label{{fig:primeira}}A primeira.}}\\end{{figure}}
+
+    No Código~\\ref{{{rotulo}}}, {citacao}{texto}.
+
+    Fora do apagado, o \\ref{{code:inexistente}}.
+
+    \\begin{{figure}}\\fbox{{dois}}\\caption{{\\label{{{rotulo}}}{texto}.}}\\end{{figure}}
+    """, "\\usepackage{hyperref}\n")
+
+
+class RotuloTrocadoNaLegenda(Latexdiff):
+    """A figura do contador trocada pela do cronômetro, com outro rótulo,
+    como as listagens do latexdiff ao vivo de 2026-11-14: o \\ref apagado
+    aponta para o rótulo velho, que o latexdiff comenta, e saía "??" ao
+    lado do número novo. O trecho apagado cita também a primeira figura,
+    cujo rótulo continua e dá o número, e o texto que continua cita um
+    rótulo que nunca existiu, que fica "??". O .tex leva o fundo do
+    LuaLaTeX sob o \\ifLuaTeX, e o pdflatex compila o mesmo .tex com as
+    marcas do ulem. O MOTOR lualatex repete o do latexdiff ao vivo; sem
+    tikzpicture no caso, ele não muda o .tex."""
+    CASO = (legenda("code:contador", "o contador",
+                    "que segue a Figura~\\ref{fig:primeira}, "),
+            legenda("code:cronometro", "o cronômetro"))
+    MOTOR = "lualatex"
+
+    def test_os_dois_ref_ficam_no_texto_apagado(self):
+        # O nome e o número saem do LaTeX, e não de uma troca no .tex.
+        texto = sem_comentarios(self.tex)
+        self.assertIn("\\DIFdel{\\ref{code:contador}, que segue a Figura~"
+                      "\\ref{fig:primeira}, o contador}", texto)
+        self.assertNotIn("\\label{code:contador}", texto)
+
+    def test_ref_apagado_mostra_o_nome_ou_o_numero(self):
+        for motor in ("lualatex", "pdflatex"):
+            with self.subTest(motor=motor):
+                log = self.compila(vezes=2, motor=motor)
+                self.assertEqual(re.findall(r"Reference `(.*)' on page .* undefined", log),
+                                 ["code:inexistente"])
+                pdf = subprocess.run(
+                    HOST + ["pdftotext", str(self.dir / "latexdiff.pdf"), "-"],
+                    capture_output=True, text=True, check=True).stdout
+                pdf = " ".join(pdf.split())
+                # Sem o acento, que o pdftotext separa da letra no pdflatex.
+                self.assertIn("code:contador, que segue", pdf)
+                self.assertIn("segue a Figura 1,", pdf)
+                self.assertNotIn("fig:primeira", pdf)
+                self.assertEqual(pdf.count("??"), 1)
+                self.assertIn("Fora do apagado, o ??.", pdf)
 
 
 # O \pergunta e o pdfcomment como na classe do TCC (texto/latex/unemat-comp.cls).

@@ -212,7 +212,9 @@
    mudou sai igual a uma que não mudou, o verbete do glossário
    pós-textual que mudou sai com a descrição nova e sem marca, e a
    pergunta de pesquisa cujo enunciado mudou sai só com o rótulo novo,
-   sem marca, e o velho fica num comentário.
+   sem marca, e o velho fica num comentário. A referência apagada a um
+   rótulo que saiu, como o de uma listagem que trocou de rótulo, sai
+   "??".
 
 ** Exportar pelo terminal
 
@@ -411,7 +413,14 @@
    marcada, porque o =--flatten= expande o =\input= deles. A listagem de
    código que mudou sai sem marca, com a nova inteira e a velha num
    comentário do =.tex=: o =minted= está no =PICTUREENV= do
-   =bin/latexdiff-tcc.sh=. A figura TikZ
+   =bin/latexdiff-tcc.sh=. A referência no texto que o =\DIFdel= marca
+   como apagado, a um rótulo que saiu, como o de uma listagem que trocou
+   de rótulo, mostra o nome do rótulo velho, em fonte de máquina de
+   escrever, e não "??", e a referência apagada a um rótulo que
+   continua, o número dele: no preâmbulo, o
+   =bin/latexdiff-tcc.sh= troca o =\ref= de dentro do =\DIFdel= por um
+   comando que pergunta ao LaTeX se o rótulo existe. A referência
+   indefinida no texto que continua ou que entrou segue "??". A figura TikZ
    que mudou além de comentário e espaço, quando a velha e a nova formam
    par, sai duas vezes, pelo
    =bin/figura-no-latexdiff.py=: a velha numa moldura vermelha tracejada e
