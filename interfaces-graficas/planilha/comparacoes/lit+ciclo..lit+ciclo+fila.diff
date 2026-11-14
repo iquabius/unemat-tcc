@@ -1,0 +1,137 @@
+diff --git a/lit+ciclo/index.html b/lit+ciclo+fila/index.html
+index 926843c..86700ba 100644
+--- a/lit+ciclo/index.html
++++ b/lit+ciclo+fila/index.html
+@@ -6,7 +6,7 @@
+     <title>Planilha com Lit</title>
+   </head>
+   <body>
+-    <orcamento-do-mes></orcamento-do-mes>
++    <div id="raiz"></div>
+     <script type="module" src="/src/main.ts"></script>
+   </body>
+ </html>
+diff --git a/lit+ciclo/package.json b/lit+ciclo+fila/package.json
+index 4503a42..1b7c65a 100644
+--- a/lit+ciclo/package.json
++++ b/lit+ciclo+fila/package.json
+@@ -1,5 +1,5 @@
+ {
+-  "name": "planilha-lit-ciclo",
++  "name": "planilha-lit-ciclo-fila",
+   "private": true,
+   "type": "module",
+   "description": "Planilha em Lit (propagação por re-renderização sobre o Web Component)",
+diff --git a/lit+ciclo/src/main.ts b/lit+ciclo+fila/src/main.ts
+index e3b7bed..4f9bb18 100644
+--- a/lit+ciclo/src/main.ts
++++ b/lit+ciclo+fila/src/main.ts
+@@ -9,9 +9,12 @@ import {
+   avaliar,
+   formatar,
+   referencias,
++  salvar,
++  type Edicao,
+   type Valor,
+ } from "../../../dominio";
+ import "../../../estilo.css";
++import { hospedar } from "../../../../pagina";
+ 
+ class OrcamentoDoMes extends LitElement {
+   // O estado: a fórmula e o valor de cada célula, as células que citam cada
+@@ -27,6 +30,15 @@ class OrcamentoDoMes extends LitElement {
+   @state() private selecionada = CELULAS[0].nome;
+   @state() private rascunho = "";
+ 
++  // O salvamento: o andamento e a última célula cuja gravação falhou, que
++  // a tela mostra, em @state(); as edições à espera e o controlador que
++  // cancela o pedido ao sair da tela, que ela não mostra, em campos
++  // comuns, como no Web Component. Cada montagem cria um elemento.
++  @state() private andamento: "nenhum" | "salvando" | "terminado" = "nenhum";
++  @state() private falha?: string;
++  private fila: Edicao[] = [];
++  private sessao = new AbortController();
++
+   // Sem shadow DOM, como o Web Component, para o estilo.css valer.
+   protected override createRenderRoot() {
+     return this;
+@@ -59,6 +71,13 @@ class OrcamentoDoMes extends LitElement {
+     this.selecionar(this.selecionada);
+   }
+ 
++  // Sair da tela cancela o pedido em andamento e descarta a fila.
++  override disconnectedCallback() {
++    super.disconnectedCallback();
++    this.sessao.abort();
++    this.fila = [];
++  }
++
+   private tratarTecla(evento: KeyboardEvent) {
+     if (evento.key === "Enter") {
+       this.aplicar(this.selecionada, this.rascunho);
+@@ -83,6 +102,32 @@ class OrcamentoDoMes extends LitElement {
+       this.dependentes.get(citada)!.add(nome);
+     }
+     this.propagar(nome);
++    this.enfileirar({ nome, formula });
++  }
++
++  // A edição que encontra a fila parada começa outra rodada, sem a falha
++  // da anterior.
++  private enfileirar(edicao: Edicao) {
++    this.fila.push(edicao);
++    if (this.andamento === "salvando") return;
++    this.falha = undefined;
++    void this.salvarFila();
++  }
++
++  // Um pedido por vez, na ordem da fila. A falha não se refaz; o pedido
++  // cancelado ao sair da tela para a fila sem mexer na tela.
++  private async salvarFila() {
++    this.andamento = "salvando";
++    while (this.fila.length > 0) {
++      const edicao = this.fila.shift()!;
++      try {
++        await salvar(edicao, this.sessao.signal);
++      } catch {
++        if (this.sessao.signal.aborted) return;
++        this.falha = edicao.nome;
++      }
++    }
++    this.andamento = "terminado";
+   }
+ 
+   // Avalia a célula e, na ordem das dependências, cada dependente uma vez, e
+@@ -148,6 +193,15 @@ class OrcamentoDoMes extends LitElement {
+         : valor === ERRO
+           ? MENSAGEM_DE_ERRO
+           : "";
++    const falha = this.falha && `Falha ao salvar ${this.falha}.`;
++    const salvamento =
++      this.andamento === "salvando"
++        ? falha
++          ? `${falha} Salvando…`
++          : "Salvando…"
++        : this.andamento === "terminado"
++          ? falha || "Salvo"
++          : "";
+ 
+     return html`
+       <main class="planilha">
+@@ -192,9 +246,16 @@ class OrcamentoDoMes extends LitElement {
+           </tbody>
+         </table>
+         <p class="mensagem" role="status">${mensagem}</p>
++        <p class="salvamento" role="status">${salvamento}</p>
+       </main>
+     `;
+   }
+ }
+ 
+ customElements.define("orcamento-do-mes", OrcamentoDoMes);
++
++hospedar((conteiner) => {
++  const planilha = document.createElement("orcamento-do-mes");
++  conteiner.append(planilha);
++  return () => planilha.remove();
++});

@@ -1,0 +1,185 @@
+#+TITLE: Planilha, Lit com referência circular e salvamento em fila: registro da mudança
+
+Registro da mudança que criou esta pasta, o salvamento em fila (a
+segunda da segunda rodada da Planilha), pela regra de
+=interfaces-graficas/AGENTS.md=, seção "Receita, fontes e registro de
+cada mudança". A pasta partiu de uma cópia de =../lit+ciclo/=, cujo
+registro está em [[file:../lit+ciclo/README.org][../lit+ciclo/README.org]].
+
+Refeita em 2026-11-14 sobre a pasta de origem, com o =tsc= e o
+=npm run conformidade -- planilha/lit+ciclo+fila= rodados depois de
+cada edição; as medidas abaixo são dessas execuções.
+
+* Receita, escrita antes da primeira tecnologia
+
+Escrita em 2026-11-14, antes do Web Component, igual nas quatro
+tecnologias (Web Component, React, Solid e Lit, nessa ordem), a partir
+de =openspec/specs/planilha/versoes/fila.md=, de
+=planilha/cenarios/fila.ts=, de =planilha/cenas/fila.mts=, do
+=contrato.md= da Planilha, de =dominio.ts=, que já traz =salvar=,
+=Edicao= e a contagem =contarAbertos=, e da marcação que os cenários, o
+=interfaces-graficas/AGENTS.md= e as capturas versionadas fixam
+(seção "O que li antes de editar").
+
+** Objetivo
+
+Cada Enter que altera uma fórmula, depois de atualizar a Planilha, põe
+a edição (=Edicao=, a célula e a fórmula) no fim de uma fila. A fila
+chama =salvar= do domínio, um pedido por vez, na ordem das edições. A
+região =<p class="salvamento" role="status">=, sempre na página,
+depois da =.mensagem=, mostra "Salvando…" enquanto um pedido anda;
+"Salvo" quando a fila esvazia sem falha; "Falha ao salvar <célula>."
+pela última falha, seguida de " Salvando…" enquanto a fila ainda anda.
+A falha não se refaz e não desfaz a edição local. A falha fica no
+texto até a próxima edição que encontre a fila parada. Ao sair da
+tela, o componente cancela o pedido em andamento, pelo
+=AbortController= da montagem, e descarta a fila; ao voltar, a
+Planilha abre com os valores iniciais. Para isso, a montagem passa à
+página comum (=pagina.ts=), com o =<div id="raiz">= no =index.html=.
+
+** Cenários que a conferem
+
+Requisitos "Salvamento em fila" e "Saída durante o salvamento", pelo
+nome do =it=:
+
+- "salva edições em ordem"
+- "a falha mantém a edição local e a fila continua"
+- "sair cancela o pedido e a fila"
+
+E os da base e do ciclo, que não podem quebrar.
+
+** Passos, na ordem
+
+1. Dar à pasta copiada um nome próprio no =package.json=.
+2. Trocar, no =index.html=, o elemento da interface pelo
+   =<div id="raiz"></div>= e montar a interface pela =hospedar= de
+   =pagina.ts=, com o par montar e desmontar da tecnologia.
+3. Pôr a região =<p class="salvamento" role="status"></p>= depois da
+   =.mensagem=.
+4. Guardar o estado do salvamento: as edições à espera, o andamento
+   (nenhum, salvando, terminado), a última célula que falhou e o
+   =AbortController= da montagem.
+5. No Enter que altera a fórmula, pôr a edição na fila e, se nenhum
+   pedido anda, começar a salvar; cada pedido que termina, com
+   sucesso ou falha, passa à edição seguinte.
+6. Escrever o texto da região a partir do andamento e da falha.
+7. Ao sair da tela, cancelar o pedido e esvaziar a fila; o pedido
+   cancelado não muda a tela.
+
+* Desvio da receita
+
+- O primeiro desvio do Web Component: o passo 2 se fez em três
+  edições (o =index.html=, a chamada e o =import=, edições 2 a 4).
+
+* O que li antes de editar
+
+- =src/main.ts= da origem: os =@state()=, =aplicar=, o =render()= e o
+  =customElements.define= do fim.
+- Os registros do Web Component, do React e do Solid desta mudança
+  ([[file:../web-component+ciclo+fila/README.org][../web-component+ciclo+fila/README.org]]
+  e os vizinhos). O fim de =placar-ao-vivo/nucleo/lit/src/main.ts=, a
+  forma do par montar e desmontar do Lit. A seção do Lit em
+  =interfaces-graficas/AGENTS.md=, sobre a orquestração no tratador e
+  no =disconnectedCallback=. O domínio, os cenários e as cenas, não
+  reli.
+
+* Edições, na ordem
+
+Cada edição com a classe (mudança, ou efeito dominó, que só restaura a
+consistência que outra quebrou), e, no dominó, a condição que ficou
+falsa e o que a acusou. Em =src/main.ts=, menos a 1 e a 2. Entre
+parênteses, o =tsc= e a conformidade (29 cenários) logo depois.
+
+1. Cópia da origem e =package.json= com =name=
+   =planilha-lit-ciclo-fila=, medidas juntas. Efeito dominó da cópia:
+   "o nome do workspace é único" (=tsc= limpo; 26 aprovados, 3
+   reprovados, como no Web Component).
+2. =index.html=: =<div id="raiz"></div>= no lugar de
+   =<orcamento-do-mes></orcamento-do-mes>=. Mudança, do passo 2 (=tsc=
+   limpo; 29 reprovados).
+3. No fim: =hospedar((conteiner) => { ... })=, igual à do Web
+   Component. Efeito dominó da edição 2: "a página monta a interface",
+   acusado por todos os cenários (=tsc=:
+   =error TS2304: Cannot find name 'hospedar'= e =error TS7006=; 29
+   pulados).
+4. =import { hospedar } from "../../../../pagina";=. Efeito dominó da
+   edição 3, acusado pelo =tsc= (=tsc= limpo; os 3 reprovados).
+5. No =render()=: =<p class="salvamento" role="status"></p>=. Mudança,
+   do passo 3 (=tsc= limpo; os mesmos 3, agora com =''=).
+6. =@state() private andamento= e =@state() private falha?: string;=,
+   e os campos comuns =fila= e =sessao=. Mudança, do passo 4 (=tsc=:
+   =error TS2304: Cannot find name 'Edicao'=; 29 pulados).
+7. No =import=: =type Edicao,=. Efeito dominó da edição 6, acusado pelo
+   =tsc= (=tsc= limpo; os mesmos 3).
+8. =this.enfileirar({ nome, formula });= no fim de =aplicar=,
+   =enfileirar(edicao: Edicao)= e =async salvarFila()=, sem
+   =mostrarSalvamento()=: a atribuição ao =@state()= agenda o
+   =render()=. Mudança, do passo 5 (=tsc=:
+   =error TS2304: Cannot find name 'salvar'=; 29 pulados).
+9. No =import=: =salvar,=. Efeito dominó da edição 8, acusado pelo
+   =tsc= (=tsc= limpo; os 3 reprovados, e o da saída com 1 pedido
+   aberto).
+10. No =render()=: =const falha= e =const salvamento=, o texto pelo
+    =andamento= e pela =falha=, e =${salvamento}= na região. Mudança, do
+    passo 6 (=tsc= limpo; 28 aprovados, 1 reprovado: o da saída).
+11. =override disconnectedCallback()= com =super.disconnectedCallback();=,
+    =this.sessao.abort();= e =this.fila = [];=. Mudança, do passo 7
+    (=tsc= limpo; 29 aprovados).
+
+O =prettier --check= da pasta passou sem edição.
+
+* Repetições
+
+- As onze edições repetem as do Web Component, menos as três chamadas
+  de =mostrarSalvamento()=, que o =@state()= dispensa, e com o
+  =super.disconnectedCallback()= a mais.
+- O texto da região é o de =mostrarSalvamento()= do Web Component,
+  movido ao =render()=, como a =mensagem=.
+
+* A ordem forçada e a avaliação progressiva
+
+- Como no Web Component: a troca do =index.html= tirou os 29 cenários
+  até a =hospedar= construir (edição 4), e o código ficou sem
+  construir depois das edições 3, 6 e 8.
+- Os dois cenários do salvamento passaram com o texto (edição 10), e o
+  da saída, com a limpeza (edição 11).
+
+* Decisões e APIs
+
+- O andamento e a falha são =@state()=, porque a tela os mostra; a
+  fila e o controlador, campos comuns, como as arestas, porque não
+  aparecem nela. É a regra da seção do Lit em
+  =interfaces-graficas/AGENTS.md=.
+- O texto da região é um texto só (=${salvamento}=), calculado antes
+  do /template/, e não pedaços com expressões no meio: no Placar ao
+  Vivo, o texto partido em vários nós mudou os pixels das capturas
+  (=placar-ao-vivo/nucleo/lit+reconexao+bolao/README.org=).
+- O controlador nasce no campo, como no Web Component: a =hospedar=
+  cria um elemento novo a cada montagem.
+
+* Fontes
+
+- lit.dev, /Lifecycle/, =disconnectedCallback()=,
+  [[https://lit.dev/docs/components/lifecycle/#disconnectedcallback]];
+  lida em 2026-11-14; documentação sob CC-BY-3.0, como diz
+  =placar-ao-vivo/nucleo/lit/README.org=; nível 1. Valida o
+  =disconnectedCallback()= como o sinal de que o elemento saiu do DOM
+  e o lugar de soltar o que ele prendeu fora de si. O =super= vem da
+  seção do Lit em =interfaces-graficas/AGENTS.md=.
+- A fonte do MDN do =AbortController= do
+  [[file:../web-component+ciclo+fila/README.org][../web-component+ciclo+fila/README.org]]
+  vale aqui.
+
+* O que o teste pegou
+
+- O cenário da saída acusou o pedido ainda aberto até a limpeza
+  (edição 11), e a troca do =index.html= tirou os 29 até a =hospedar=.
+- O defeito de propósito ficou no Web Component, a primeira tecnologia
+  da mudança.
+- =npm run capturas -- --conferir planilha/lit+ciclo+fila=: as 8 cenas
+  iguais às versionadas.
+
+* Para o autor confirmar
+
+- O mesmo do Web Component: o texto com duas falhas, quando a falha
+  sai do texto e o =this.fila = [];= que nenhum cenário distingue.
