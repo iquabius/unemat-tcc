@@ -114,6 +114,7 @@ custo de compreensão, pela execução oculta das funções que dependem do esta
 
 \begin{listing}[htbp]
 \caption{\label{code:callbacks-aninhados}O \emph{callback hell}: três chamadas ao jQuery.ajax aninhadas.}
+\def\listagemalvo{code:callbacks-aninhados}%
 \begin{minted}[]{javascript}
 jQuery.ajax({url:"userPreferenceSimpleMode",
   success(response) {
@@ -129,6 +130,7 @@ jQuery.ajax({url:"userPreferenceSimpleMode",
         }})
 }}})
 \end{minted}
+\let\listagemalvo\undefined
 {\centering\small Fonte: \textcite[p.~9]{grolaux2026}.\par}
 \end{listing}
 
@@ -150,6 +152,7 @@ A ordem das linhas acompanha, assim, o comportamento da interface
 
 \begin{listing}[htbp]
 \caption{\label{code:cronometro-sequencial}O cronômetro de parar e retomar na orquestração sequencial, com a StreamAsync.}
+\def\listagemalvo{code:cronometro-sequencial}%
 \begin{minted}[]{html}
 <html>
   <head>
@@ -176,6 +179,7 @@ A ordem das linhas acompanha, assim, o comportamento da interface
   </body>
 </html>
 \end{minted}
+\let\listagemalvo\undefined
 {\centering\small Fonte: adaptado de \textcite[p.~9]{grolaux2026}.\par}
 \end{listing}
 \section{Imperativo e declarativo}
@@ -205,6 +209,7 @@ programador escreve poderia ficar a cargo da execução, ao menos nas
 
 \begin{listing}[htbp]
 \caption{\label{code:cronometro-callbacks}O cronômetro com \emph{callbacks}, em JavaScript.}
+\def\listagemalvo{code:cronometro-callbacks}%
 \begin{minted}[]{javascript}
 var timerID = null;
 var elapsedTime = 0;
@@ -223,6 +228,7 @@ function resetElapsed() {
 <div id="curTime"> </div>
 </body>
 \end{minted}
+\let\listagemalvo\undefined
 {\centering\small Fonte: \textcite[p.~2]{meyerovich2009}.\par}
 \end{listing}
 
@@ -381,6 +387,7 @@ mais fácil de depurar \cite[p. 9]{zid2024}.
 
 \begin{listing}[htbp]
 \caption{\label{code:precos-for}Os preços positivos formatados com o laço \texttt{for}.}
+\def\listagemalvo{code:precos-for}%
 \begin{minted}[]{typescript}
 function formatarPreco(preco: number): string {
   return "R$ " + preco.toFixed(2).replace(".", ",");
@@ -394,17 +401,20 @@ for (let i = 0; i < precos.length; i++) {
   }
 }
 \end{minted}
+\let\listagemalvo\undefined
 {\centering\small Fonte: elaborado pelo autor.\par}
 \end{listing}
 
 \begin{listing}[htbp]
 \caption{\label{code:precos-map}Os mesmos preços formatados com o \texttt{filter} e o \texttt{map}, com a \texttt{formatarPreco} do Código~\ref{code:precos-for}.}
+\def\listagemalvo{code:precos-map}%
 \begin{minted}[]{typescript}
 const precos = [50.45, 0, 20.99, 3.44];
 const formatados = precos
   .filter((preco) => preco > 0)
   .map(formatarPreco);
 \end{minted}
+\let\listagemalvo\undefined
 {\centering\small Fonte: elaborado pelo autor.\par}
 \end{listing}
 \section{Programação reativa}
@@ -499,6 +509,7 @@ fora envia \cite[p. 73]{meijer2012}.
 
 \begin{listing}[htbp]
 \caption{\label{code:cronometro-solid}O cronômetro em Solid, com o tempo decorrido como função.}
+\def\listagemalvo{code:cronometro-solid}%
 \begin{minted}[]{jsx}
 import { createSignal, onCleanup } from "solid-js";
 
@@ -525,11 +536,13 @@ function Cronometro() {
   );
 }
 \end{minted}
+\let\listagemalvo\undefined
 {\centering\small Fonte: elaborado pelo autor.\par}
 \end{listing}
 
 \begin{listing}[htbp]
 \caption{\label{code:cronometro-flapjax}O cronômetro do Código~\ref{code:cronometro-solid} em Flapjax, com a página inteira.}
+\def\listagemalvo{code:cronometro-flapjax}%
 \begin{minted}[]{html}
 <html>
   <head>
@@ -555,6 +568,7 @@ function Cronometro() {
   </body>
 </html>
 \end{minted}
+\let\listagemalvo\undefined
 {\centering\small Fonte: adaptado de \textcite[p.~3]{meyerovich2009}.\par}
 \end{listing}
 
@@ -581,6 +595,7 @@ chamada vai no \texttt{onCleanup}, que roda nesse mesmo momento \cite{solidjs202
 
 \begin{listing}[htbp]
 \caption{\label{code:cronometro-react}O cronômetro do Código~\ref{code:cronometro-solid} escrito em React.}
+\def\listagemalvo{code:cronometro-react}%
 \begin{minted}[]{jsx}
 import { useEffect, useState } from "react";
 
@@ -609,6 +624,7 @@ function Cronometro() {
   );
 }
 \end{minted}
+\let\listagemalvo\undefined
 {\centering\small Fonte: adaptado de \textcite{meta2026i}.\par}
 \end{listing}
 
@@ -710,6 +726,7 @@ arquitetura do Elm, linguagem que deixou a \gls{pfr} por ela
 
 \begin{listing}[htbp]
 \caption{\label{code:cronometro-atribuicao}O cronômetro do Código~\ref{code:cronometro-callbacks} adaptado à orquestração por atribuição.}
+\def\listagemalvo{code:cronometro-atribuicao}%
 \begin{minted}[]{html}
 <html>
   <head>
@@ -737,11 +754,13 @@ arquitetura do Elm, linguagem que deixou a \gls{pfr} por ela
   </body>
 </html>
 \end{minted}
+\let\listagemalvo\undefined
 {\centering\small Fonte: adaptado de \textcite[p.~2]{meyerovich2009}.\par}
 \end{listing}
 
 \begin{listing}[htbp]
 \caption{\label{code:cronometro-sequencial-effect}O cronômetro do Código~\ref{code:cronometro-callbacks} adaptado à orquestração sequencial, com o Effect.}
+\def\listagemalvo{code:cronometro-sequencial-effect}%
 \begin{minted}[]{html}
 <html>
   <head>
@@ -780,11 +799,13 @@ arquitetura do Elm, linguagem que deixou a \gls{pfr} por ela
   </body>
 </html>
 \end{minted}
+\let\listagemalvo\undefined
 {\centering\small Fonte: adaptado de \textcite[p.~2]{meyerovich2009}.\par}
 \end{listing}
 
 \begin{listing}[htbp]
 \caption{\label{code:cronometro-mensagem}O cronômetro do Código~\ref{code:cronometro-callbacks} adaptado à orquestração por mensagem.}
+\def\listagemalvo{code:cronometro-mensagem}%
 \begin{minted}[]{html}
 <html>
   <head>
@@ -819,11 +840,13 @@ arquitetura do Elm, linguagem que deixou a \gls{pfr} por ela
   </body>
 </html>
 \end{minted}
+\let\listagemalvo\undefined
 {\centering\small Fonte: adaptado de \textcite[p.~2]{meyerovich2009}.\par}
 \end{listing}
 
 \begin{listing}[htbp]
 \caption{\label{code:cronometro-acumulacao}O cronômetro do Código~\ref{code:cronometro-callbacks} adaptado à orquestração por acumulação, com o RxJS.}
+\def\listagemalvo{code:cronometro-acumulacao}%
 \begin{minted}[]{html}
 <html>
   <head>
@@ -860,6 +883,7 @@ arquitetura do Elm, linguagem que deixou a \gls{pfr} por ela
   </body>
 </html>
 \end{minted}
+\let\listagemalvo\undefined
 {\centering\small Fonte: adaptado de \textcite[p.~2]{meyerovich2009}.\par}
 \end{listing}
 
@@ -883,6 +907,7 @@ andamento: os dois ficam dentro dos operadores.
 
 \begin{listing}[htbp]
 \caption{\label{code:filtro-combinacao}Um filtro de times com a espera depois da última tecla e o cancelamento da busca anterior, em RxJS.}
+\def\listagemalvo{code:filtro-combinacao}%
 \begin{minted}[]{html}
 <html>
   <head>
@@ -927,6 +952,7 @@ andamento: os dois ficam dentro dos operadores.
   </body>
 </html>
 \end{minted}
+\let\listagemalvo\undefined
 {\centering\small Fonte: adaptado de \textcite[p.~72-73]{meijer2012}.\par}
 \end{listing}
 \section{Dimensões Cognitivas de Notações}
