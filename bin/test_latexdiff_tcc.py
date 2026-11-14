@@ -1,14 +1,16 @@
 #!/usr/bin/env python3
-"""Testes do bin/latexdiff-tcc.sh, com o latexdiff e o pdflatex do TeX Live:
-no host, direto; no distrobox, pelo distrobox-host-exec. Sem o TeX Live no
-host, os testes são pulados.
+"""Testes do bin/latexdiff-tcc.sh, com o latexdiff, o pdflatex e o
+LuaLaTeX do TeX Live: os do PATH, quando o latexdiff e o pdflatex estão
+nele, e senão os do host, pelo distrobox-host-exec. Num host sem o
+latexdiff e sem o pdflatex, os testes são pulados.
 
 O primeiro caso vem da introdução de 2026-10-15, reduzido: um parágrafo com
 \\emph{inside-out} apagado inteiro e, no seguinte, a frase do \\emph{Observer
 Pattern} reescrita. O latexdiff 1.4.0 casava a abertura do \\emph{inside-out}
 com a do \\emph{Observer Pattern}, e o \\emph passava a cobrir o \\par entre
 eles ("Paragraph ended before \\text@command was complete"). O segundo é o
-\\emph com \\footnote do prog.tex, que não pode ir inteiro para o \\DIFdel.
+\\emph com \\footnote do prog.tex (hoje o modelos.tex), que não pode ir
+inteiro para o \\DIFdel.
 O terceiro é um \\emph mais longo que a linha, apagado: dentro do \\sout, ele
 tem de quebrar entre as palavras, sem sair pela margem. O quarto é uma
 figura em TikZ com um nó alterado: sem o tikzpicture no PICTUREENV, o
@@ -16,14 +18,15 @@ latexdiff marca dentro do nó (nesta figura mínima o pdflatex ainda
 compila; na figura da cadeia, em 2026-10-24, parou com "A node must have
 a (possibly empty) label text"); com ele, a figura velha sai comentada e
 a nova inteira, e o bin/figura-no-latexdiff.py mostra as duas, com a palavra
-trocada pintada em cada uma. O quinto e o sexto são a mesma figura
-inteira acrescentada e apagada, cada uma na moldura dela. O sétimo são
-duas figuras trocadas no mesmo float, que o latexdiff põe num bloco só, e
-o oitavo, uma figura trocada fora de float, sem as marcas FL. Os sete
-últimos são figuras que o filtro tem de devolver como estavam, ou quase,
-para o .tex compilar: a velha que usa um estilo TikZ que a nova tirou do
-preâmbulo, sem e com o minted do TCC, que pede o shell escape na
-compilação de teste, a pintada no argumento de cor de um comando do
+trocada pintada em cada uma. O FiguraConferidaNoLuaLaTeX e o
+FiguraConferidaNoPdflatex conferem a figura velha no motor do PDF.
+Seguem a mesma figura inteira acrescentada e apagada, cada uma na
+moldura dela, duas figuras trocadas no mesmo float, que o latexdiff põe
+num bloco só, e uma figura trocada fora de float, sem as marcas FL. Os
+sete seguintes são figuras que o filtro tem de devolver como estavam, ou
+quase, para o .tex compilar: a velha que usa um estilo TikZ que a nova
+tirou do preâmbulo, sem e com o minted do TCC, que pede o shell escape
+na compilação de teste, a pintada no argumento de cor de um comando do
 documento, a de dentro da matemática, a que aloca um comprimento, que só
 compila uma vez, a do argumento do \\textbf e a cujo \\newlength saiu
 dela. O EnunciadoDaPerguntaMudado é a P1 reescrita em 626eac41, com
@@ -31,7 +34,9 @@ o \\glspl no enunciado do \\pergunta. O GlossarioMudado é um verbete
 do glossário com outra descrição e outro que saiu junto do uso dele,
 que o bin/glossario-no-latexdiff.py marca no lugar do
 \\loadglsentries, e a marca chama o \\dif@abre e o
-\\dif@fecha do bin/anotar-latexdiff.py; o GlossarioQueContinua compila
+\\dif@fecha do bin/anotar-latexdiff.py. O GlossarioDescricaoNoTexto
+compila nos dois motores o \\glsdesc do corpo, que imprime a descrição
+marcada fora da lista do glossário. O GlossarioQueContinua compila
 uma descrição nova que passa à página seguinte com o preâmbulo do montar
 dele, e confere que a página da continuação entra no PDF só com as
 páginas alteradas. O CorDaPalavraPintada, sem o
