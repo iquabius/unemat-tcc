@@ -1,0 +1,209 @@
+#+TITLE: Login com Quarentena, Lit com o nome lembrado e a quarentena: registro da mudança
+
+Registro da mudança que criou esta pasta, a quarentena (a segunda da
+segunda rodada do Login com Quarentena), pela regra de
+=interfaces-graficas/AGENTS.md=, seção "Receita, fontes e registro de
+cada mudança". A pasta partiu de uma cópia de =../lit+lembrar/=,
+cujo registro está em
+[[file:../lit+lembrar/README.org][../lit+lembrar/README.org]].
+
+Refeita em 2026-11-14 sobre a pasta de origem, depois do Web Component, do React e do Solid
+([[file:../solid+lembrar+quarentena/README.org][../solid+lembrar+quarentena/README.org]]),
+com o =tsc= e o =npm run conformidade -- login-com-quarentena/lit+lembrar+quarentena=
+rodados depois de cada edição; as medidas abaixo são dessas execuções.
+O ambiente é o do registro da origem.
+
+* Receita, escrita antes da primeira tecnologia
+
+Escrita em 2026-11-14, antes do Web Component com o nome lembrado,
+igual nas oito pastas da mudança: sobre o nome lembrado
+(=<tecnologia>+lembrar+quarentena=) e sobre a primeira rodada
+(=<tecnologia>+quarentena=), nas quatro tecnologias (Web Component,
+React, Solid e Lit, nessa ordem). Parte de
+=openspec/specs/login-com-quarentena/versoes/quarentena.md=, de
+=login-com-quarentena/cenarios/quarentena.ts=, de
+=login-com-quarentena/cenas/quarentena.mts= e de =FALHAS_ATE_A_QUARENTENA=,
+=DURACAO_DA_QUARENTENA=, =mensagemDaQuarentena= e
+=podeEntrarEmQuarentena= do =dominio.ts=. A quarentena não acrescenta
+marcação: a mensagem vai na região de status que já existe.
+
+** Objetivo
+
+A tela conta as respostas recusadas seguidas. A terceira
+(=FALHAS_ATE_A_QUARENTENA=) abre a quarentena: a situação mostra
+=mensagemDaQuarentena=, de 5 s (=DURACAO_DA_QUARENTENA=)
+com um segundo a menos a cada tique do relógio do domínio, e o Entrar
+fica desabilitado mesmo com os campos válidos
+(=podeEntrarEmQuarentena=). No último tique, a quarentena termina: o
+relógio para, as falhas voltam a zero, a situação volta a
+"Desconectado." e o Entrar volta a depender só dos campos. A resposta
+aceita zera as falhas; a tentativa cancelada não conta. Sair da tela
+para o relógio da quarentena, e a volta começa desconectada.
+
+** Cenários que a conferem
+
+Requisito "Quarentena por falhas seguidas", pelo nome do =it=:
+
+- "terceira falha inicia a quarentena"
+- "relógio libera o Entrar"
+- "sucesso zera as falhas"
+- "cancelamento não conta"
+- "sair da tela para a quarentena"
+
+E os da base, que não podem quebrar, em especial a falha, a limpeza
+ao sair da tela e a contagem de =contarAbertos()=; nas pastas sobre o
+nome lembrado, também os do requisito "Lembrar meu nome".
+
+** Passos, na ordem
+
+1. Dar à pasta copiada um nome próprio no =package.json=.
+2. Contar as falhas seguidas: a resposta recusada soma uma, a aceita
+   zera.
+3. Na falha que chega a =FALHAS_ATE_A_QUARENTENA=, abrir a quarentena:
+   os segundos restantes em =DURACAO_DA_QUARENTENA=, a situação com
+   =mensagemDaQuarentena= e o relógio do domínio (=iniciarRelogio=).
+4. A cada tique, um segundo a menos na mensagem; no último, parar o
+   relógio, zerar as falhas e voltar a situação a "Desconectado.".
+5. Desabilitar o Entrar durante a quarentena, por
+   =podeEntrarEmQuarentena=.
+6. Ao sair da tela, parar o relógio da quarentena.
+
+* Desvio da receita
+
+- Nenhum na ordem. O passo 4 se fez em duas vezes, como no Web
+  Component: o relógio que só desconta (edição 4) e o fim no último
+  tique (edição 8).
+
+* O que li antes de editar
+
+- =src/main.ts= da origem, que esta sessão escreveu na mudança
+  anterior, os registros desta mudança nas outras três tecnologias e o
+  =contrato.md= (no Lit, a chave "quarentena" na situação e os
+  segundos num =@state()=, como no React; as falhas e o relógio no
+  tratador, fechado no =disconnectedCallback=, como no Web Component).
+- O código desta pasta na base da integração, só depois da última
+  edição, para o relato; nada dele entrou aqui.
+
+* Edições, na ordem
+
+Cada edição com a classe (mudança, ou efeito dominó, que só restaura a
+consistência que outra quebrou), e, no dominó, a condição que ficou
+falsa e o que a acusou. Todas em =src/main.ts=, menos a 1. Entre
+parênteses, o =tsc= e a conformidade (45 cenários) logo depois; com o
+=tsc= falhando, o build também falha, e os 45 ficam pulados.
+
+1. Cópia da origem e =package.json= com =name=
+   =login-com-quarentena-lit-lembrar-quarentena=, medidas juntas.
+   Efeito dominó da cópia: "o nome do /workspace/ é único", que o npm
+   acusaria (=EDUPLICATEWORKSPACE=) com o nome da origem (=tsc= limpo;
+   41 aprovados, os 4 reprovados das outras três).
+2. Na resposta: =this.falhas = valida ? 0 : this.falhas + 1;=.
+   Mudança, do passo 2 (=tsc=: duas vezes =TS2339= para =falhas=; 45
+   pulados).
+3. =private falhas = 0;= no estado da coordenação, com o comentário.
+   Efeito dominó da edição 2, acusado pelo =tsc= (=tsc= limpo; os
+   mesmos 4 reprovados).
+4. Na recusada, =else if (this.falhas >= FALHAS_ATE_A_QUARENTENA)=
+   com =this.iniciarQuarentena();=; =iniciarQuarentena()=, que põe
+   =DURACAO_DA_QUARENTENA= em =this.restantes=, passa a situação a
+   "quarentena" e guarda em =this.pararQuarentena= o =iniciarRelogio=
+   cujo tique só desconta; e o tipo
+   =type Situacao = keyof typeof MENSAGENS | "quarentena";=. Mudança,
+   do passo 3 e de metade do 4 (=tsc=: =TS2304= para as duas
+   constantes, =TS2339= para =restantes= e =pararQuarentena=, e o
+   =TS7053= do =MENSAGENS[this.situacao]= do /template/; 45 pulados).
+5. =@state() private restantes = 0;=, com um comentário, e
+   =private pararQuarentena?: () => void;=. Efeito dominó da edição 4,
+   acusado pelo =tsc= (ficam os =TS2304= e o =TS7053=; 45 pulados).
+6. Na região de status, o =${...}= em várias linhas, com a condição
+   =this.situacao === "quarentena"= e os ramos
+   =? mensagemDaQuarentena(this.restantes)= e =: MENSAGENS[this.situacao]=.
+   Efeito dominó da edição 4: "a situação indexa as mensagens",
+   acusado pelo =tsc= (=TS2304= para =mensagemDaQuarentena= e as duas
+   constantes; 45 pulados). O =import= da edição 7 entrou uma vez antes
+   desta medida e saiu, para a medida ser só desta.
+7. No =import=: =DURACAO_DA_QUARENTENA,=, =FALHAS_ATE_A_QUARENTENA,= e
+   =mensagemDaQuarentena,=. Efeito dominó das edições 4 e 6, acusado
+   pelo =tsc= (=tsc= limpo; 42 aprovados, 3 reprovados: os dois do
+   Entrar habilitado e "sair da tela para a quarentena", com 1 aberto
+   no lugar de 0).
+8. No tique: =if (this.restantes > 0) return;= e, no último,
+   =this.pararQuarentena!()=, =this.falhas = 0;= e a situação
+   "desconectado". Mudança, do resto do passo 4 (=tsc= limpo; os mesmos
+   3 reprovados).
+9. No Entrar: =?disabled=${!podeEntrarEmQuarentena(=, em várias
+   linhas, com =this.situacao === "quarentena",= no terceiro argumento.
+   Mudança, do passo 5 (=tsc=:
+   =error TS2304: Cannot find name 'podeEntrarEmQuarentena'=; 45
+   pulados).
+10. No =import=: =podeEntrarEmQuarentena,= no lugar de =podeEntrar,=.
+    Efeito dominó da edição 9, acusado pelo =tsc= (=tsc= limpo; 44
+    aprovados, 1 reprovado: "sair da tela para a quarentena").
+11. No =disconnectedCallback()=: =this.pararQuarentena?.();=, e o
+    comentário no plural. Mudança, do passo 6 (=tsc= limpo; 45
+    aprovados; =prettier --check= limpo).
+
+* Repetições
+
+- As edições 3 a 5, 8 e 11 repetem as do Web Component, com o
+  =@state()= nos segundos; a 2, a 4 e as 6, 7, 9 e 10, as do React,
+  com a contagem numa expressão, a chave "quarentena" e o Entrar
+  derivado.
+- =this.situacao === "quarentena"= em dois lugares do /template/.
+
+* A ordem forçada e a avaliação progressiva
+
+- O código ficou sem construir de 4 a 6 e depois da 9.
+- O Entrar se deriva no =render()=, sem as chamadas de
+  =habilitarEntrar()= que o Web Component pediu (edição 10 de lá).
+
+* Decisões e APIs
+
+- O Lit junta as duas formas, como o contrato pede: a quarentena é uma
+  situação, como no React, e o relógio abre no tratador e fecha no
+  =disconnectedCallback=, como no Web Component.
+- O =${...}= da mensagem e o do =?disabled= se escreveram em várias
+  linhas, para o Prettier os formatar e a linha caber em 80 colunas; a
+  versão da integração os tinha numa linha só, mais longa. As capturas
+  não distinguem os espaços em volta do texto da região de status.
+- As decisões do Web Component sobre a guarda de =tentar()= e as
+  falhas zeradas na resposta valem aqui. A marca da quarentena é a
+  situação "quarentena", no Entrar e na mensagem. A primeira forma
+  desta pasta, de 2026-11-14, também apagava o =pararQuarentena= no
+  último tique, como o Web Component de então, sem que nada aqui
+  usasse a presença dele como marca;
+  a revisão do mesmo dia tirou a linha da edição 8 e refez as medidas
+  das edições 8 a 11, que deram os mesmos números.
+
+* Fontes
+
+- lit.dev, "Expressions", seção "Boolean attributes",
+  [[https://lit.dev/docs/templates/expressions/#boolean-attribute-expressions]];
+  lida em 2026-11-14; documentação CC BY 3.0, código BSD-3-Clause;
+  nível 1. Valida o =?disabled= que escreve ou tira o atributo.
+- As fontes do registro do Lit da mudança anterior
+  ([[file:../lit+lembrar/README.org][../lit+lembrar/README.org]]),
+  lit.dev "Expressions" e "Built-in directives", e o MDN
+  =HTMLButtonElement.disabled= do registro do Web Component desta
+  mudança
+  ([[file:../web-component+lembrar+quarentena/README.org][../web-component+lembrar+quarentena/README.org]])
+  valem aqui.
+
+* O que o teste pegou
+
+- A quarentena ausente (edições 1 a 3), a chave nova sem mensagem
+  (edição 4, pelo =tsc=), o Entrar habilitado (edições 7 e 8) e o
+  relógio aberto fora da tela (edições 7 a 10).
+- Defeito de propósito, na revisão de 2026-11-14: tirei
+  =this.falhas = 0;= do último tique. Reprovou "relógio libera o
+  Entrar", com ='Muitas tentativas. Tente de novo em 5 s.'= no lugar de
+  ='Nome ou senha incorretos.'=: a falha seguinte à quarentena reabriu
+  outra. Com a linha de volta, os 45 passaram.
+- =npm run capturas -- --conferir login-com-quarentena/lit+lembrar+quarentena=:
+  as sete cenas iguais às versionadas.
+
+* Para o autor confirmar
+
+- A falta da guarda =if (this.situacao === "quarentena") return;= em
+  =tentar()=, que a base da integração tinha, pelo motivo do Web
+  Component.

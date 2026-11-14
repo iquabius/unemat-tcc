@@ -5,3 +5,4 @@ react+lembrar..react+lembrar+quarentena
 solid..solid+lembrar
 solid+lembrar..solid+lembrar+quarentena
 lit..lit+lembrar
+lit+lembrar..lit+lembrar+quarentena
