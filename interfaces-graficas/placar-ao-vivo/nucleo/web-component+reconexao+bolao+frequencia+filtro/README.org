@@ -1,0 +1,231 @@
+#+TITLE: Placar ao Vivo, Web Component com reconexão, bolão, frequência e filtro: registro da mudança
+
+Registro da mudança que criou esta pasta, o filtro de jogos por time (a
+quarta da segunda rodada do Placar ao Vivo), pela regra de
+=interfaces-graficas/AGENTS.md=, seção "Receita, fontes e registro de
+cada mudança". A pasta partiu de uma cópia de
+=../web-component+reconexao+bolao+frequencia/=, cujo registro está em
+[[file:../web-component+reconexao+bolao+frequencia/README.org][../web-component+reconexao+bolao+frequencia/README.org]].
+
+Refeita em 2026-11-14 sobre a pasta de origem, com o =tsc= e o
+=npm run conformidade -- placar-ao-vivo/web-component+reconexao+bolao+frequencia+filtro=
+rodados depois de cada edição; as medidas abaixo são dessas execuções.
+O ambiente é o do registro da reconexão.
+
+* Receita, escrita antes da primeira tecnologia
+
+Escrita em 2026-11-14, antes do Web Component sobre a frequência, igual
+nas oito pastas do filtro (Web Component, React, Solid e Lit, nessa
+ordem, primeiro sobre a frequência e depois sobre a primeira rodada), a
+partir de =openspec/specs/placar-ao-vivo/versoes/filtro.md=, de
+=placar-ao-vivo/cenarios/filtro.ts=, de =placar-ao-vivo/cenas/filtro.mts=,
+de =pedirJogos=, =ESPERA_FILTRO_MS= e =vizinhoVisivel= do =dominio.ts= e
+da marcação que as capturas versionadas fixam (seção "O que li antes de
+editar").
+
+** Objetivo
+
+O painel ganha o campo Time. 300 ms (=ESPERA_FILTRO_MS=) depois da
+última edição, o painel pede ao servidor simulado os jogos da busca
+(=pedirJogos(time)=, que ignora a caixa e os espaços das pontas e
+conta o pedido), e a tabela passa a mostrar só eles. Uma edição nova e
+a saída da tela cancelam o pedido agendado. O campo vazio pede todos.
+Sem resultado, aparece "Nenhum jogo encontrado.". A seleção de um jogo
+que saiu do resultado se limpa, os botões Anterior e Próximo percorrem
+só o resultado (=vizinhoVisivel=), e os lotes continuam a atualizar as
+linhas que ficam.
+
+** Cenários que a conferem
+
+Requisito "Filtro de jogos por time", pelo nome do =it=:
+
+- "sair cancela a busca pendente"
+- "só a última busca chega à tela após 300 ms"
+- "o filtro limpa a seleção de um jogo que saiu"
+- "a busca vazia restaura os jogos após uma busca sem resultado"
+- "o jogo filtrado continua recebendo placares"
+
+E os das mudanças anteriores da pasta, que não podem quebrar.
+
+** Passos, na ordem
+
+1. Dar à pasta copiada um nome próprio no =package.json=.
+2. Pôr no esqueleto, logo depois de =.atualizacao=, o =<label>= com o
+   texto Time e o =<input>= de classe =filtro=, e o =<p>= de classe
+   =sem-jogos=, escondido, com "Nenhum jogo encontrado."
+3. Guardar no estado do painel os jogos do resultado, iniciados com
+   =JOGOS=, sem pedido na abertura.
+4. A cada edição do campo, cancelar a espera pendente e agendar, em
+   =ESPERA_FILTRO_MS=, o =pedirJogos(time)=, que troca os jogos do
+   resultado.
+5. Cancelar a espera pendente ao sair da tela.
+6. Com os jogos do resultado: mostrar só as linhas deles e a mensagem
+   sem resultado, limpar a seleção do jogo que saiu e trocar o
+   =vizinho= pelo =vizinhoVisivel= na navegação.
+
+* Desvio da receita
+
+- O passo 4 se fez em três edições (5 a 7): o ouvinte do
+  campo, o método que agenda o pedido e os nomes importados.
+- O passo 6 se fez antes do 5 (edições 8 e 9), e a navegação dele, por
+  último (11 e 12), porque nenhum cenário a acusava.
+
+* O que li antes de editar
+
+- =src/main.ts= da origem: o esqueleto =modelo=, o mapa =celulas= com
+  a =linha= de cada jogo, =selecionar(codigo: string)=, =andar(passo: -1 | 1)=,
+  =mostrarDetalhe()= e o =disconnectedCallback()=.
+- =dominio.ts=: =pedirJogos(time: string)=, que conta o pedido em
+  =pedidosDeJogos=, lido por =contarPedidosDeJogos=, =ESPERA_FILTRO_MS=
+  e =vizinhoVisivel=, a variante de =vizinho= (que percorre =JOGOS=)
+  que percorre os jogos recebidos.
+- =openspec/specs/placar-ao-vivo/contrato.md=: com filtro, o estado
+  guarda os jogos que o último pedido devolveu, a edição nova e a saída
+  cancelam o envio agendado, e os lotes ficam completos para o bolão.
+- =cenarios/filtro.ts=, =cenas/filtro.mts= e a captura versionada
+  =capturas/web-component+reconexao+bolao+frequencia+filtro-filtrado.png=.
+- A especificação não diz a marcação do campo Time nem da mensagem sem
+  resultado, e as capturas versionadas a fixam: para a captura sair
+  igual, li na integração anterior ao refazimento só as duas linhas da
+  marcação desta pasta (o =<label>= com o =<input class="filtro" />= e o
+  =<p class="sem-jogos" hidden>=), e não a lógica.
+
+* Edições, na ordem
+
+Cada edição com a classe (mudança, ou efeito dominó, que só restaura a
+consistência que outra quebrou), e, no dominó, a condição que ficou
+falsa e o que a acusou. Todas em =src/main.ts=, menos a 1. Entre
+parênteses, o =tsc= e a conformidade (49 cenários) logo depois.
+
+1. Cópia da origem e =package.json= com =name=
+   =placar-ao-vivo-web-component-reconexao-bolao-frequencia-filtro=,
+   medidas juntas. Efeito dominó da cópia, como na reconexão (=tsc=
+   limpo; 44 aprovados, os 5 do filtro reprovados por tempo, 30 s
+   cada, sem o campo Time).
+2. No =modelo=, depois de =.atualizacao=: o
+   =<label>Time <input class="filtro" /></label>= e o
+   =<p class="sem-jogos" hidden>Nenhum jogo encontrado.</p>=. Mudança
+   (=tsc= limpo; 45 aprovados, 4 reprovados: a tabela continua com 4
+   linhas e a seleção não se limpa).
+3. Os campos =private jogos: readonly Jogo[] = JOGOS;= e
+   =private esperaDoFiltro?: ReturnType<typeof setTimeout>;=. Mudança
+   (=tsc=: =error TS2304: Cannot find name 'Jogo'=; 49 pulados).
+4. No =import=: =type Jogo,=. Efeito dominó da edição 3: "o nome usado
+   está importado", acusado pelo =tsc= (=tsc= limpo; os mesmos 4
+   reprovados).
+5. No =connectedCallback()=: o =filtro.addEventListener("input", () => this.filtrar(filtro.value));=.
+   Mudança (=tsc=:
+   =error TS2339: Property 'filtrar' does not exist on type 'PainelDePlacares'=;
+   49 pulados).
+6. =filtrar(time: string)=, com o =clearTimeout(this.esperaDoFiltro);=
+   e o =setTimeout= que guarda =pedirJogos(time)= em =this.jogos= e
+   chama =this.mostrarFiltro();=. Efeito dominó da edição 5: "o método
+   chamado existe", acusado pelo =tsc=; e mudança, porque faz o passo 4
+   (=tsc=: =TS2304= para =pedirJogos= e =ESPERA_FILTRO_MS= e =TS2339=
+   para =mostrarFiltro=; 49 pulados).
+7. No =import=: =ESPERA_FILTRO_MS,= e =pedirJogos,=. Efeito dominó da
+   edição 6, acusado pelo =tsc= (=tsc=: o =TS2339= de =mostrarFiltro=;
+   49 pulados).
+8. =mostrarFiltro()=, que esconde com =linha.hidden= as linhas fora do
+   resultado, escreve o =hidden= de =.sem-jogos= e chama
+   =this.selecionar(undefined)= quando o selecionado saiu. Efeito dominó
+   da edição 6 e mudança, do passo 6 (=tsc=:
+   =error TS2345: Argument of type 'undefined' is not assignable to parameter of type 'string'=;
+   49 pulados).
+9. =selecionar(codigo: string | undefined)=. Efeito dominó da edição 8:
+   "o argumento cabe no parâmetro", acusado pelo =tsc= (=tsc= limpo; 48
+   aprovados, 1 reprovado: "sair cancela a busca pendente", com 1
+   pedido no lugar de 0).
+10. No =disconnectedCallback()=: =clearTimeout(this.esperaDoFiltro);=.
+    Mudança, do passo 5 (=tsc= limpo; 49 aprovados).
+11. Em =selecionar= e em =andar=: =vizinhoVisivel(this.jogos, ...)= nos
+    quatro usos de =vizinho=, dois em =selecionar= e dois em =andar=, numa
+    edição. Mudança, do passo 6, que nenhum cenário confere (=tsc=:
+    quatro =TS2304= para =vizinhoVisivel=; 49 pulados).
+12. No =import=: =vizinhoVisivel,= no lugar de =vizinho,=. Efeito
+    dominó da edição 11, acusado pelo =tsc= (=tsc= limpo; 49 aprovados).
+13. Em =mostrarFiltro()=, no lugar do =if= que só limpava a seleção
+    que saía: uma chamada só, =this.selecionar(...)=, com
+    =this.selecionado= quando ele está no resultado e =undefined=
+    quando não está, e o comentário do método dizendo que o Anterior e
+    o Próximo se recalculam. Efeito dominó da edição 11: "os botões
+    refletem o vizinho visível da seleção depois de cada resultado"
+    ficava falsa com a seleção que fica no resultado (selecionar o
+    GRE × INT e buscar "GRE" deixava os dois habilitados, sem vizinho),
+    acusada pela revisão do ramo, e não por um cenário (=tsc= limpo; 49
+    aprovados). Um cenário temporário (selecionar o GRE × INT, buscar
+    "GRE" e conferir o Anterior e o Próximo desabilitados) reprovou sem
+    a edição, com os dois habilitados, e passou com ela; saiu antes do
+    commit.
+
+* Repetições
+
+- O =clearTimeout(this.esperaDoFiltro)= em dois lugares: a edição e a
+  saída.
+- O =vizinhoVisivel(this.jogos, ...)= em quatro chamadas, como o
+  =vizinho= de antes.
+- A pertença ao resultado (=this.jogos.some(...)=) em dois lugares de
+  =mostrarFiltro()=: as linhas e a seleção.
+
+* A ordem forçada e a avaliação progressiva
+
+- O código ficou sem construir em três intervalos (edição 3, edições 5
+  a 8 e edição 11): cada nome novo pediu o import ou o método antes de o =tsc=
+  aceitar, e o teste não rodou de 5 a 8.
+- Com o código construindo, os cenários acusaram primeiro a tabela e a
+  seleção (até a edição 8) e depois o pedido depois da saída (9).
+- A navegação pelo resultado (edições 11 e 12) não tem cenário: passou
+  antes e depois. Um cenário temporário (a busca "C", a seleção de
+  COR × SAO e o Próximo, que tem de dar CAM × CRU, pulando o GRE × INT
+  escondido) passou com o código final e saiu antes do commit; a
+  especificação não mudou.
+
+* Decisões e APIs
+
+- As linhas fora do resultado ficam montadas e se escondem com
+  =hidden=, como o =dl= do detalhe: o esqueleto se monta uma vez, e o
+  lote continua a escrever todas as células (o contrato, seção
+  Eventos, manda os lotes ficarem completos).
+- O bolão continua com os quatro jogos: o filtro só muda a tabela, a
+  seleção e a navegação.
+- O painel de detalhe continua a procurar o jogo em =JOGOS=: o jogo
+  selecionado está sempre no resultado, porque =mostrarFiltro()= limpa
+  a seleção que sai.
+- O =clearTimeout= de uma espera já disparada, ou de =undefined= na
+  primeira edição, não faz nada (MDN, seção "Fontes"), e por isso
+  =filtrar= o chama sem condição.
+
+* Fontes
+
+- MDN, =clearTimeout()=,
+  [[https://developer.mozilla.org/en-US/docs/Web/API/Window/clearTimeout#notes]];
+  lida em 2026-11-14; CC BY-SA 2.5 ou posterior (a página diz "a
+  Creative Commons license", e o MDN a nomeia em
+  [[https://developer.mozilla.org/en-US/docs/MDN/Writing_guidelines/Attrib_copyright_license]]);
+  nível 1. Valida o cancelamento do =setTimeout= agendado e que o id
+  que não nomeia uma espera pendente se ignora sem erro.
+- MDN, atributo =hidden=,
+  [[https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/hidden#description]];
+  lida em 2026-11-14; a mesma licença; nível 1. Valida o =hidden= que
+  tira o elemento da tela e que um =display= do CSS venceria; o
+  =estilo.css= traz o =[hidden] { display: none !important; }= para isso.
+- A fonte do MDN do [[file:../web-component/README.org][../web-component/README.org]]
+  sobre o =addEventListener= com função de seta vale aqui.
+
+* O que o teste pegou
+
+- Os cenários acusaram, em sequência, a tabela sem filtro, a seleção
+  que não se limpava e o pedido feito depois da saída (seção
+  "Edições").
+- Defeito de propósito: tirei de =filtrar= a linha
+  =clearTimeout(this.esperaDoFiltro);=. Reprovou "só a última busca
+  chega à tela após 300 ms", com 1 linha no lugar de 4 (a busca FLA
+  chega antes da GRE). Com a linha de volta, os 49 passaram.
+
+* Para o autor confirmar
+
+- Se a especificação ganha um cenário para a navegação pelo resultado,
+  que hoje nenhum confere, nem com a seleção que fica no resultado
+  (edição 13).
+- A leitura da marcação na integração anterior ao refazimento, que a
+  especificação não fixa.
