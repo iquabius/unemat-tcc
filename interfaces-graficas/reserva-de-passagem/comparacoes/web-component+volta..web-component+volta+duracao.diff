@@ -1,0 +1,154 @@
+diff --git a/web-component+volta/package.json b/web-component+volta+duracao/package.json
+index 35c935e..d86bcdf 100644
+--- a/web-component+volta/package.json
++++ b/web-component+volta+duracao/package.json
+@@ -1,5 +1,5 @@
+ {
+-  "name": "reserva-de-passagem-web-component-volta",
++  "name": "reserva-de-passagem-web-component-volta-duracao",
+   "private": true,
+   "type": "module",
+   "description": "Reserva de Passagem em Web Component (DOM puro, classe e callbacks)",
+diff --git a/web-component+volta/src/main.ts b/web-component+volta+duracao/src/main.ts
+index ceb5c87..76a2124 100644
+--- a/web-component+volta/src/main.ts
++++ b/web-component+volta+duracao/src/main.ts
+@@ -1,13 +1,16 @@
+ import {
+   MENSAGENS,
+   confirmacaoDaReserva,
++  diasEntreDatas,
+   enviarReserva,
+   erroDaData,
+   erroDaOrdem,
++  erroDosDias,
+   foiCancelado,
+   hoje,
+   parsearData,
+   somarDias,
++  voltaPelosDias,
+   type TipoDeViagem,
+ } from "../../../dominio";
+ import { hospedar } from "../../../../pagina";
+@@ -30,11 +33,28 @@ const modelo = /* HTML */ `
+       </label>
+       <p class="erro" data-erro="ida" hidden></p>
+ 
+-      <label>
+-        Data de volta
+-        <input name="volta" placeholder="DD/MM/AAAA" disabled />
+-      </label>
+-      <p class="erro" data-erro="volta" hidden></p>
++      <div class="volta-e-dias">
++        <div>
++          <label>
++            Data de volta
++            <input name="volta" placeholder="DD/MM/AAAA" disabled />
++          </label>
++          <p class="erro" data-erro="volta" hidden></p>
++        </div>
++        <div>
++          <label>
++            Dias
++            <input
++              name="dias"
++              value="0"
++              inputmode="numeric"
++              disabled
++              aria-describedby="erro-dias"
++            />
++          </label>
++          <p id="erro-dias" class="erro" data-erro="dias" hidden></p>
++        </div>
++      </div>
+ 
+       <button type="submit">Reservar</button>
+     </form>
+@@ -42,7 +62,7 @@ const modelo = /* HTML */ `
+   </section>
+ `;
+ 
+-type Campo = "ida" | "volta";
++type Campo = "ida" | "volta" | "dias";
+ 
+ class ReservaDePassagem extends HTMLElement {
+   private formulario!: HTMLFormElement;
+@@ -63,13 +83,18 @@ class ReservaDePassagem extends HTMLElement {
+     this.campos = {
+       ida: this.campo("ida"),
+       volta: this.campo("volta"),
++      dias: this.campo("dias"),
+     };
+ 
+     this.campos.ida.value = hoje();
+     this.campos.volta.value = hoje();
+ 
+     this.campos.ida.addEventListener("input", () => this.tratarIda());
+-    this.campos.volta.addEventListener("input", () => this.validar());
++    this.campos.volta.addEventListener("input", () => {
++      this.recalcularDias();
++      this.validar();
++    });
++    this.campos.dias.addEventListener("input", () => this.tratarDias());
+     this.tipo.addEventListener("change", () => this.tratarMudancaDeTipo());
+     this.formulario.addEventListener("submit", (evento) =>
+       this.tratarEnvio(evento),
+@@ -95,11 +120,30 @@ class ReservaDePassagem extends HTMLElement {
+     const dataDeVolta = parsearData(volta.value);
+     if (!volta.disabled && dataDeIda && dataDeVolta && dataDeIda > dataDeVolta)
+       volta.value = somarDias(dataDeIda, 1) ?? volta.value;
++    this.recalcularDias();
++    this.validar();
++  }
++
++  // As datas em ordem dão os dias; as outras os deixam como estão.
++  private recalcularDias() {
++    const { ida, volta, dias } = this.campos;
++    if (!dias.disabled)
++      dias.value = diasEntreDatas(ida.value, volta.value) ?? dias.value;
++  }
++
++  // Os dias válidos dão a volta; os inválidos a deixam como está.
++  private tratarDias() {
++    const { ida, volta, dias } = this.campos;
++    if (!dias.disabled)
++      volta.value = voltaPelosDias(ida.value, dias.value) ?? volta.value;
+     this.validar();
+   }
+ 
+   private tratarMudancaDeTipo() {
+-    this.campos.volta.disabled = this.tipo.value !== "ida-e-volta";
++    const soIda = this.tipo.value !== "ida-e-volta";
++    this.campos.volta.disabled = soIda;
++    this.campos.dias.disabled = soIda;
++    this.recalcularDias();
+     this.validar();
+   }
+ 
+@@ -129,17 +173,22 @@ class ReservaDePassagem extends HTMLElement {
+   // Revalida o formulário inteiro a cada evento: mostra os erros e habilita
+   // o botão só se não houver erro nenhum.
+   private validar() {
+-    const { ida, volta } = this.campos;
++    const { ida, volta, dias } = this.campos;
+     const idaEVolta = !volta.disabled;
+     const erroIda = erroDaData(ida.value);
+     const erroVolta = idaEVolta ? erroDaData(volta.value) : null;
+     const erroOrdem = idaEVolta ? erroDaOrdem(ida.value, volta.value) : null;
++    const erroDias = idaEVolta ? erroDosDias(ida.value, dias.value) : null;
+ 
+     this.mostrarErro("ida", erroIda);
+     this.mostrarErro("volta", erroVolta ?? erroOrdem);
+-    this.botaoDeReservar.disabled = [erroIda, erroVolta, erroOrdem].some(
+-      Boolean,
+-    );
++    this.mostrarErro("dias", erroDias);
++    this.botaoDeReservar.disabled = [
++      erroIda,
++      erroVolta,
++      erroOrdem,
++      erroDias,
++    ].some(Boolean);
+   }
+ 
+   private mostrarErro(campo: Campo, erro: string | null) {
