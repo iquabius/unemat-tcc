@@ -93,7 +93,8 @@ trabalhos relacionados.
   [[cite:berry2020][p. 535 e 538]].
   Escrita com /callbacks/, uma sequência de operações assíncronas fica aninhada,
   um /callback/ dentro do outro, num código difícil de entender que se costuma
-  chamar de /callback hell/.
+  chamar de /callback hell/, como no Código [[ref:code:callbacks-aninhados]]
+  [[cite:grolaux2026][p. 9]].
   Com as /promises/, as reações encadeadas aparecem uma depois da outra, no
   mesmo nível [[cite:madsen2017][p. 86:4]].
   A estrutura aninhada se achata, mas a lógica complexa continua presa em
@@ -113,6 +114,11 @@ trabalhos relacionados.
   As [[glspl:abstracao]] dos /frameworks/ de interface populares têm o mesmo
   custo de compreensão, pela execução oculta das funções que dependem do estado
   [[cite:grolaux2026][p. 13-14]].
+
+  #+CAPTION: O /callback hell/: três chamadas ao jQuery.ajax aninhadas.
+  #+NAME: code:callbacks-aninhados
+  #+ATTR_LATEX: :fonte "\textcite[p.~9]{grolaux2026}."
+  #+INCLUDE: "codigo/callbacks-aninhados.js" src javascript :trecho "listagem"
 
   Os dois modos imperativos da [[gls:orquestracao]] respondem de jeitos
   diferentes a esses custos.

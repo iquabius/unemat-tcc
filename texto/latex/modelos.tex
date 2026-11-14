@@ -87,7 +87,8 @@ globais, o \emph{async} e o \emph{await} não ajudam a coordenar esse estado
 \cite[p. 535 e 538]{berry2020}.
 Escrita com \emph{callbacks}, uma sequência de operações assíncronas fica aninhada,
 um \emph{callback} dentro do outro, num código difícil de entender que se costuma
-chamar de \emph{callback hell}.
+chamar de \emph{callback hell}, como no Código \ref{code:callbacks-aninhados}
+\cite[p. 9]{grolaux2026}.
 Com as \emph{promises}, as reações encadeadas aparecem uma depois da outra, no
 mesmo nível \cite[p. 86:4]{madsen2017}.
 A estrutura aninhada se achata, mas a lógica complexa continua presa em
@@ -107,6 +108,26 @@ que as usa dificulta a compreensão e leva facilmente a erros
 As \glspl{abstracao} dos \emph{frameworks} de interface populares têm o mesmo
 custo de compreensão, pela execução oculta das funções que dependem do estado
 \cite[p. 13-14]{grolaux2026}.
+
+\begin{listing}[htbp]
+\caption{\label{code:callbacks-aninhados}O \emph{callback hell}: três chamadas ao jQuery.ajax aninhadas.}
+\begin{minted}[]{javascript}
+jQuery.ajax({url:"userPreferenceSimpleMode",
+  success(response) {
+    if (response=="true") {
+      jQuery.ajax({url:"getSimpleData",
+        success(response) {
+          display(JSON.parse(response));
+        }})
+    } else {
+      jQuery.ajax({url:"getFullData",
+        success(response) {
+          display(JSON.parse(response));
+        }})
+}}})
+\end{minted}
+{\centering\small Fonte: \textcite[p.~9]{grolaux2026}.\par}
+\end{listing}
 
 Os dois modos imperativos da \gls{orquestracao} respondem de jeitos
 diferentes a esses custos.
