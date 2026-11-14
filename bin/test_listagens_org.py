@@ -370,6 +370,69 @@ class Linha(Base):
         self.assertIn("Na \\linhadocodigo{code:relogio}{3}.", tex)
         self.assertIn("\\begin{minted}[]{javascript}\nconst id", tex)
 
+    def abrir(self, org, rotulo, antes=""):
+        """Segue o link [[(ROTULO)]] no Emacs, depois de rodar ANTES;
+        devolve "arquivo:linha", com a linha contada do começo do arquivo."""
+        f = self.tmp / "texto" / "teste.org"
+        f.write_text(org)
+        r = subprocess.run(
+            [*EMACS, "-Q", "--batch", "-l", str(EL), "--eval",
+             f"""(progn {antes}
+                   (find-file "{f}")
+                   (search-forward "[[({rotulo})")
+                   (org-open-at-point)
+                   (princ (format "%s:%d" (file-name-nondirectory
+                                           buffer-file-name)
+                                  (line-number-at-pos nil t))))"""],
+            capture_output=True, text=True)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        return r.stdout
+
+    def test_no_emacs_o_link_abre_o_codigo_na_linha_do_comentario(self):
+        self.assertEqual(
+            self.abrir(bloco_relogio("Na [[(linha-parar)]]."), "linha-parar"),
+            "relogio.js:6")
+
+    def test_no_emacs_o_link_pula_o_include_citado_num_bloco(self):
+        # O include de exemplo, que a exportação não expande, aponta para um
+        # arquivo que não existe; o link acha o include de verdade, depois.
+        org = ("* T\n\n  #+begin_example\n"
+               '  #+INCLUDE: "nada.js" src js -r -l "// (ref:%s)"'
+               ' :trecho "listagem"\n  #+end_example\n\n'
+               + bloco_relogio("Na [[(linha-parar)]].").split("\n\n", 1)[1])
+        self.assertEqual(self.abrir(org, "linha-parar"), "relogio.js:6")
+
+    def test_no_emacs_include_quebrado_nao_impede_o_coderef_do_org(self):
+        # Um include para um arquivo que não existe; o coderef do bloco
+        # escrito no Org ainda abre, pela busca do próprio Org.
+        org = ('* T\n\n  Na [[(x)]].\n\n'
+               '  #+INCLUDE: "nada.js" src js :trecho "listagem"\n\n'
+               "  #+begin_src js\n  a(); (ref:x)\n  #+end_src\n")
+        self.assertEqual(self.abrir(org, "x"), "teste.org:8")
+
+    def test_no_emacs_include_de_forma_errada_nao_impede_o_coderef_do_org(self):
+        # O :trecho com :lines, que a exportação recusa pela forma.
+        org = ('* T\n\n  Na [[(x)]].\n\n'
+               '  #+INCLUDE: "nada.js" src js :trecho "listagem" :lines "1-2"\n\n'
+               "  #+begin_src js\n  a(); (ref:x)\n  #+end_src\n")
+        self.assertEqual(self.abrir(org, "x"), "teste.org:8")
+
+    def test_no_emacs_o_link_abre_na_linha_o_codigo_ja_aberto_e_estreitado(self):
+        js = self.tmp / "texto" / "codigo" / "relogio.js"
+        antes = (f'(with-current-buffer (find-file-noselect "{js}")'
+                 " (goto-char (point-min)) (forward-line 3)"
+                 " (narrow-to-region (point) (point-max)))")
+        self.assertEqual(
+            self.abrir(bloco_relogio("Na [[(linha-parar)]]."), "linha-parar",
+                       antes),
+            "relogio.js:6")
+
+    def test_no_emacs_o_link_abre_a_copia_na_linha_do_padrao(self):
+        org = bloco_relogio("Na [[(linha-soma)]].").replace(
+            ':trecho "listagem"',
+            ':trecho "listagem" :linha "linha-soma" "clearInterval"')
+        self.assertEqual(self.abrir(org, "linha-soma"), "relogio.js:6")
+
 
 class DirLocals(Base):
     """O .dir-locals.el de verdade carrega o listagens-org.el da árvore."""

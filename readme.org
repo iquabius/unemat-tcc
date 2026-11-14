@@ -299,7 +299,8 @@
    =#+CAPTION=, o bloco com rótulo que não numera de 1 (=-n K=, =firstnumber=)
    e o comentário que sairia no PDF: num include sem =-r= ou sem =-l=, ou um
    =(ref:...)= fora do formato do =-l=. O coderef de um bloco escrito no próprio
-   Org, com um rótulo que nenhum include tem, sai como o Org o faz. O comando
+   Org, com um rótulo que nenhum include tem, sai como o Org o faz. No Emacs, o
+   =C-c C-o= no link abre o arquivo de código na linha do rótulo. O comando
    =\linhadocodigo= e a âncora de cada linha estão em
    =texto/latex/unemat-comp.cls=.
 

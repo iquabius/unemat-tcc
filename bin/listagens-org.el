@@ -61,11 +61,12 @@ A é a linha logo depois do #region, e B a do #endregion, que o :lines exclui."
           "\\(:trecho[ \t]+\"\\([^\"]+\\)\"\\)")
   "O #+INCLUDE com o caminho e o :trecho entre aspas, a forma que se troca.")
 
-(defun listagens-org--cada-include (funcao)
+(defun listagens-org--cada-include (funcao &optional tolerante)
   "Chama FUNCAO em cada #+INCLUDE com :trecho que o Org expandiria.
 Com o ponto no começo da linha e o match-data de `listagens-org--include',
 FUNCAO recebe a linha. O #+INCLUDE citado dentro de um bloco ou sob um
-título COMMENT, que o Org não expande, fica de fora."
+título COMMENT, que o Org não expande, fica de fora. O de forma errada
+para a exportação; com TOLERANTE, fica de fora também."
   (let ((case-fold-search t))
     (goto-char (point-min))
     (while (re-search-forward "^[ \t]*#\\+include:.*:trecho\\_>" nil t)
@@ -76,11 +77,12 @@ título COMMENT, que o Org não expande, fica de fora."
                                    (point) (line-end-position)))))
           ;; Fora dessa forma, ou com :lines junto, o Org ignoraria o :trecho
           ;; e puxaria outro recorte, calado.
-          (unless (looking-at listagens-org--include)
-            (user-error "Listagem: caminho e :trecho vão entre aspas: %s" linha))
-          (when (string-match-p ":lines\\_>" linha)
-            (user-error "Listagem: :trecho e :lines no mesmo include: %s" linha))
-          (funcall funcao linha)))
+          (let ((erro (cond ((not (looking-at listagens-org--include))
+                             "caminho e :trecho vão entre aspas")
+                            ((string-match-p ":lines\\_>" linha)
+                             ":trecho e :lines no mesmo include"))))
+            (cond ((not erro) (funcall funcao linha))
+                  ((not tolerante) (user-error "Listagem: %s: %s" erro linha))))))
       (goto-char (line-end-position)))))
 
 ;; Uma linha da listagem se cita pelo coderef do Org, [[(rótulo)]], que
@@ -333,6 +335,52 @@ linha numerada."
               (substring saida (match-end 0))))))
 
 (advice-add 'org-latex-src-block :around #'listagens-org--alvo)
+
+;; No Emacs, o Org procura o rótulo do [[(rótulo)]] só no próprio .org, e
+;; ele está no arquivo que o include puxa. O gancho abaixo o procura nos
+;; mesmos #+INCLUDE com :trecho que a exportação lê e abre o arquivo de
+;; código na linha.
+
+(defun listagens-org--onde (rotulo)
+  "(ARQUIVO . LINHA) do ROTULO nos #+INCLUDE com :trecho do buffer, ou nil."
+  (catch 'achado
+    (org-with-wide-buffer
+     (listagens-org--cada-include
+      (lambda (linha)
+        ;; O include que a exportação recusaria (o de forma errada, o
+        ;; arquivo que falta, o trecho por escrever) não impede de achar o
+        ;; rótulo nos outros, nem o coderef de um bloco do próprio Org, que o
+        ;; Org procura depois.
+        (let* ((arquivo (expand-file-name (match-string 1)))
+               (r (ignore-error user-error
+                    (assoc rotulo (listagens-org--rotulos-do-include
+                                   arquivo
+                                   (listagens-org--linhas arquivo (match-string 3))
+                                   linha)))))
+          (when r
+            (throw 'achado (cons arquivo (nth 1 r))))))
+      t))
+    nil))
+
+(defun listagens-org-abrir-rotulo (caminho)
+  "Abre o arquivo de código na linha do coderef CAMINHO, se ele vier de um
+#+INCLUDE com :trecho. Fica em `org-open-link-functions'."
+  (let ((link (org-element-context)))
+    (when (and (eq (org-element-type link) 'link)
+               (string= (org-element-property :type link) "coderef")
+               (string= (org-element-property :path link) caminho))
+      (let ((onde (listagens-org--onde caminho)))
+        (when onde
+          (org-mark-ring-push)
+          (find-file (car onde))
+          ;; A linha conta do começo do arquivo, e o buffer já aberto pode
+          ;; estar estreitado.
+          (widen)
+          (goto-char (point-min))
+          (forward-line (1- (cdr onde)))
+          t)))))
+
+(add-hook 'org-open-link-functions #'listagens-org-abrir-rotulo)
 
 (provide 'listagens-org)
 
