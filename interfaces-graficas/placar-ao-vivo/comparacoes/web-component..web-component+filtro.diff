@@ -1,0 +1,130 @@
+diff --git a/web-component/package.json b/web-component+filtro/package.json
+index ae2e80c..742dce0 100644
+--- a/web-component/package.json
++++ b/web-component+filtro/package.json
+@@ -1,5 +1,5 @@
+ {
+-  "name": "placar-ao-vivo-web-component",
++  "name": "placar-ao-vivo-web-component-filtro",
+   "private": true,
+   "type": "module",
+   "description": "Placar ao Vivo em Web Component (DOM puro, classe e callbacks)",
+diff --git a/web-component/src/main.ts b/web-component+filtro/src/main.ts
+index 832bf33..17ac026 100644
+--- a/web-component/src/main.ts
++++ b/web-component+filtro/src/main.ts
+@@ -1,4 +1,5 @@
+ import {
++  ESPERA_FILTRO_MS,
+   JOGOS,
+   MENSAGENS,
+   URL_DOS_PLACARES,
+@@ -9,7 +10,9 @@ import {
+   formatarTempo,
+   golsNovos,
+   noPalpite,
+-  vizinho,
++  pedirJogos,
++  vizinhoVisivel,
++  type Jogo,
+   type Lote,
+ } from "../../../dominio";
+ import { hospedar } from "../../../../pagina";
+@@ -19,6 +22,8 @@ const modelo = /* HTML */ `
+   <section class="painel">
+     <p class="situacao" role="status"></p>
+     <p class="atualizacao"></p>
++    <label>Time <input class="filtro" /></label>
++    <p class="sem-jogos" hidden>Nenhum jogo encontrado.</p>
+     <table>
+       <thead>
+         <tr>
+@@ -85,6 +90,10 @@ class PainelDePlacares extends HTMLElement {
+   // O código do jogo selecionado, nenhum na abertura: a seleção fica presa
+   // ao jogo, e não à posição da linha.
+   private selecionado?: string;
++  // Os jogos do resultado do filtro, todos na abertura, sem pedido, e a
++  // espera da busca agendada, que uma edição nova e a saída cancelam.
++  private jogos: readonly Jogo[] = JOGOS;
++  private esperaDoFiltro?: ReturnType<typeof setTimeout>;
+ 
+   connectedCallback() {
+     this.innerHTML = modelo;
+@@ -132,6 +141,8 @@ class PainelDePlacares extends HTMLElement {
+       this.celulas.set(jogo.codigo, celulas);
+     }
+ 
++    const filtro = this.querySelector<HTMLInputElement>(".filtro")!;
++    filtro.addEventListener("input", () => this.filtrar(filtro.value));
+     this.pausa.addEventListener("click", () => this.alternarPausa());
+     this.anterior.addEventListener("click", () => this.andar(-1));
+     this.proximo.addEventListener("click", () => this.andar(1));
+@@ -144,10 +155,34 @@ class PainelDePlacares extends HTMLElement {
+   // Sem isto, o servidor continua mandando lotes, e o relógio continua
+   // batendo, para um painel fora da página.
+   disconnectedCallback() {
++    clearTimeout(this.esperaDoFiltro);
+     this.conexao?.close();
+     this.pararRelogio?.();
+   }
+ 
++  // Só a última edição pede os jogos, ESPERA_FILTRO_MS depois dela.
++  private filtrar(time: string) {
++    clearTimeout(this.esperaDoFiltro);
++    this.esperaDoFiltro = setTimeout(() => {
++      this.jogos = pedirJogos(time);
++      this.mostrarFiltro();
++    }, ESPERA_FILTRO_MS);
++  }
++
++  // As linhas fora do resultado se escondem, a seleção que sai se limpa,
++  // e o Anterior e o Próximo se recalculam pelo resultado.
++  private mostrarFiltro() {
++    for (const [codigo, { linha }] of this.celulas)
++      linha.hidden = !this.jogos.some((jogo) => jogo.codigo === codigo);
++    this.querySelector<HTMLElement>(".sem-jogos")!.hidden =
++      this.jogos.length > 0;
++    this.selecionar(
++      this.jogos.some(({ codigo }) => codigo === this.selecionado)
++        ? this.selecionado
++        : undefined,
++    );
++  }
++
+   private conectar() {
+     this.conexao = new EventSource(URL_DOS_PLACARES);
+     this.conexao.addEventListener("message", (mensagem) =>
+@@ -187,14 +222,15 @@ class PainelDePlacares extends HTMLElement {
+     this.mostrarDetalhe();
+   }
+ 
+-  private selecionar(codigo: string) {
++  private selecionar(codigo: string | undefined) {
+     this.selecionado = codigo;
+     for (const [codigoDaLinha, { linha }] of this.celulas) {
+       if (codigoDaLinha === codigo) linha.setAttribute("aria-current", "true");
+       else linha.removeAttribute("aria-current");
+     }
+-    this.anterior.disabled = vizinho(codigo, -1) === undefined;
+-    this.proximo.disabled = vizinho(codigo, 1) === undefined;
++    this.anterior.disabled =
++      vizinhoVisivel(this.jogos, codigo, -1) === undefined;
++    this.proximo.disabled = vizinhoVisivel(this.jogos, codigo, 1) === undefined;
+     this.mostrarDetalhe();
+   }
+ 
+@@ -203,11 +239,12 @@ class PainelDePlacares extends HTMLElement {
+   private andar(passo: -1 | 1) {
+     const [botao, outro] =
+       passo < 0 ? [this.anterior, this.proximo] : [this.proximo, this.anterior];
+-    const codigo = vizinho(this.selecionado, passo);
++    const codigo = vizinhoVisivel(this.jogos, this.selecionado, passo);
+     if (codigo === undefined) return;
+     const tinhaFoco = document.activeElement === botao;
+     this.selecionar(codigo);
+-    if (tinhaFoco && vizinho(codigo, passo) === undefined) outro.focus();
++    if (tinhaFoco && vizinhoVisivel(this.jogos, codigo, passo) === undefined)
++      outro.focus();
+   }
+ 
+   // Chamada a cada lote e a cada seleção: o painel de detalhe muda pelos
