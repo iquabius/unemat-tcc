@@ -1,0 +1,207 @@
+# As licenças do repositório pela especificação REUSE 3.3 (ADR 0053).
+# O código e a configuração do autor saem em MIT, e o texto em CC BY 4.0;
+# o material de terceiros fica com a licença de origem ou, sem ela, como
+# citação, como marca ou como obra sem licença conhecida. O cabeçalho
+# SPDX de um arquivo vale sobre a anotação daqui (precedência "closest"),
+# e, entre anotações que casam com o mesmo arquivo, vale a última: a
+# ordem vai do geral para o particular.
+version = 1
+
+# Tudo o que não tem cabeçalho nem anotação mais específica abaixo: a
+# configuração da raiz, .claude/, .config/, interfaces-graficas/ e o resto do
+# código do autor. Por esta anotação, o script novo sem cabeçalho fora das
+# pastas de texto abaixo também sai em MIT (em docs/, em CC BY 4.0, e em
+# docs/bibliografia/buscas/, também como citação), e o reuse lint não o
+# acusa.
+[[annotations]]
+path = "**"
+SPDX-FileCopyrightText = "2017-2026 Josias Duarte Busiquia"
+SPDX-License-Identifier = "MIT"
+
+# O texto e o que se lê como texto: o TCC, as perguntas, as notas, os
+# ADRs, o glossário, as tarefas e as figuras e capturas feitas pelo autor.
+# As passagens de outras obras citadas dentro deles continuam das obras de
+# origem.
+[[annotations]]
+path = [
+    "texto/*.org",
+    "texto/*.setup",
+    "texto/latex/*.tex",
+    "texto/latex/apendices/**",
+    "texto/latex/img/**",
+    "docs/**",
+    "GLOSSARY.md",
+    "readme.org",
+    "setup.org",
+    ".beads/issues.jsonl",
+    "acervo/procedencia.tsv",
+    "interfaces-graficas/*/capturas/**",
+]
+SPDX-FileCopyrightText = "2017-2026 Josias Duarte Busiquia"
+SPDX-License-Identifier = "CC-BY-4.0"
+
+# O arquivo mestre do documento, que é sobretudo preâmbulo, veio em 2017
+# com a classe, do modelo da inf-ufg, e ainda guarda texto dele: fica como
+# a classe (anotação abaixo).
+[[annotations]]
+path = "texto/latex/tcc.tex"
+SPDX-FileCopyrightText = [
+    "Humberto Longo",
+    "Os autores das modificações de gitlab.com/fernandodsf/TCC",
+    "2017-2026 Josias Duarte Busiquia",
+]
+SPDX-License-Identifier = "LicenseRef-sem-licenca-conhecida AND MIT"
+
+# As bibliografias, com os resumos das obras nos campos abstract.
+[[annotations]]
+path = [
+    "texto/*.bib",
+    "texto/latex/refs/**",
+]
+SPDX-FileCopyrightText = [
+    "2017-2026 Josias Duarte Busiquia",
+    "Os autores e as editoras das obras citadas",
+]
+SPDX-License-Identifier = "CC-BY-4.0 AND LicenseRef-citacao"
+
+# A matriz de fontes, com as notas do autor e os trechos literais das
+# fontes, citados com a página (art. 46, III, da Lei 9.610/1998).
+[[annotations]]
+path = "texto/fontes/**"
+SPDX-FileCopyrightText = [
+    "2026 Josias Duarte Busiquia",
+    "Os autores e as editoras das obras citadas",
+]
+SPDX-License-Identifier = "CC-BY-4.0 AND LicenseRef-citacao"
+
+# As buscas bibliográficas: as notas, a triagem e as auditorias do autor,
+# com as listas, os resumos e o BibTeX que as bases devolveram; os scripts
+# delas têm cabeçalho.
+[[annotations]]
+path = "docs/bibliografia/buscas/**"
+SPDX-FileCopyrightText = [
+    "2026 Josias Duarte Busiquia",
+    "Os autores e as editoras das obras listadas",
+]
+SPDX-License-Identifier = "CC-BY-4.0 AND LicenseRef-citacao"
+
+# As listagens copiadas ou adaptadas de artigos, e a que
+# reescreve em RxJS o exemplo do Rx .NET de Meijer (2012).
+[[annotations]]
+path = [
+    "texto/codigo/callbacks-aninhados.js",
+    "texto/codigo/cronometro-sequencial.html",
+]
+SPDX-FileCopyrightText = [
+    "2026 Donatien Grolaux, Thanh-Diane Nguyen e Jean Vanderdonckt",
+    "2026 Josias Duarte Busiquia",
+]
+SPDX-License-Identifier = "LicenseRef-citacao"
+
+[[annotations]]
+path = [
+    "texto/codigo/cronometro-callbacks.js",
+    "texto/codigo/cronometro-flapjax.html",
+]
+SPDX-FileCopyrightText = [
+    "2009 Leo A. Meyerovich et al.",
+    "2026 Josias Duarte Busiquia",
+]
+SPDX-License-Identifier = "LicenseRef-citacao"
+
+[[annotations]]
+path = "texto/codigo/filtro-combinacao.html"
+SPDX-FileCopyrightText = [
+    "2012 Erik Meijer",
+    "2026 Josias Duarte Busiquia",
+]
+SPDX-License-Identifier = "LicenseRef-citacao"
+
+# A listagem adaptada do exemplo da documentação do React, na tradução
+# pt-br.react.dev, e a que a reescreve em Solid. O README de
+# reactjs/react.dev põe o conteúdo em CC BY 4.0 e não diz a licença do
+# código dos exemplos; o da tradução não se conferiu.
+[[annotations]]
+path = [
+    "texto/codigo/cronometro-react.jsx",
+    "texto/codigo/cronometro-solid.jsx",
+]
+SPDX-FileCopyrightText = [
+    "Os autores da documentação do React",
+    "2026 Josias Duarte Busiquia",
+]
+SPDX-License-Identifier = "CC-BY-4.0"
+
+# O que o bd escreveu, do Beads, em MIT, com os ajustes do autor no
+# config.yaml.
+[[annotations]]
+path = [
+    ".beads/README.md",
+    ".beads/config.yaml",
+    ".beads/.gitignore",
+    ".beads/metadata.json",
+]
+SPDX-FileCopyrightText = [
+    "Os autores do Beads",
+    "2026 Josias Duarte Busiquia",
+]
+SPDX-License-Identifier = "MIT"
+
+# A classe veio em 2017 de uma cópia modificada (gitlab.com/fernandodsf/TCC)
+# da inf-ufg.cls de Humberto Longo (INF/UFG), cuja licença não se achou: o
+# cabeçalho copiado não a declara e pede que a versão modificada mude de
+# nome. A origem está no commit fb7f1e19 e em
+# docs/processo/origem-da-classe-latex.md.
+[[annotations]]
+path = "texto/latex/unemat-comp.cls"
+SPDX-FileCopyrightText = [
+    "Humberto Longo",
+    "Os autores das modificações de gitlab.com/fernandodsf/TCC",
+    "2017-2026 Josias Duarte Busiquia",
+]
+SPDX-License-Identifier = "LicenseRef-sem-licenca-conhecida AND MIT"
+
+# Os brasões e os logos, sem licença dos donos. A origem de cada logo está
+# em texto/latex/img/grade/README.org.
+[[annotations]]
+path = "texto/latex/img/brasao/unemat_*"
+SPDX-FileCopyrightText = "Universidade do Estado de Mato Grosso"
+SPDX-License-Identifier = "LicenseRef-marca"
+
+[[annotations]]
+path = "texto/latex/img/brasao/mt_*"
+SPDX-FileCopyrightText = "Estado de Mato Grosso"
+SPDX-License-Identifier = "LicenseRef-marca"
+
+[[annotations]]
+path = "texto/latex/img/grade/*.pdf"
+SPDX-FileCopyrightText = "Os donos das marcas"
+SPDX-License-Identifier = "LicenseRef-marca"
+
+# Os trechos das skills adaptados de outras skills, com a MIT delas, e os
+# textos dessas licenças.
+[[annotations]]
+path = ".claude/skills/escrita-academica/references/marcas-de-ia.md"
+SPDX-FileCopyrightText = [
+    "2025 Siqi Chen",
+    "2026 Josias Duarte Busiquia",
+]
+SPDX-License-Identifier = "MIT"
+
+[[annotations]]
+path = ".claude/skills/escrita-academica/references/LICENSE-humanizer"
+SPDX-FileCopyrightText = "2025 Siqi Chen"
+SPDX-License-Identifier = "MIT"
+
+[[annotations]]
+path = ".claude/skills/escrita-academica/references/portugues-academico.md"
+SPDX-FileCopyrightText = [
+    "2026 Alison Silva (DevAlissu)",
+    "2026 Josias Duarte Busiquia",
+]
+SPDX-License-Identifier = "MIT"
+
+[[annotations]]
+path = ".claude/skills/escrita-academica/references/LICENSE-pesquisador-br"
+SPDX-FileCopyrightText = "2026 Alison Silva (DevAlissu)"
+SPDX-License-Identifier = "MIT"

@@ -1,0 +1,16 @@
+Citação de obra de terceiros
+
+Este arquivo reproduz passagens de obras de terceiros (artigos, livros,
+documentação, resultados de bases bibliográficas) para o estudo e a
+crítica que o TCC faz, com a indicação do autor e da origem, como na citação de
+que trata o art. 46, III, da Lei 9.610/1998 (Lei de Direitos Autorais do
+Brasil). Nas listagens adaptadas ou reescritas, a passagem vai com os
+nomes traduzidos, o código reorganizado ou reescrito noutra biblioteca,
+e o comentário de cada uma diz a origem e o que mudou.
+
+Os direitos sobre as passagens citadas continuam com os autores e as
+editoras das obras originais, e nenhuma licença sobre elas é concedida
+aqui. O que o autor deste repositório escreveu em volta delas
+(comentários, notas) sai na licença indicada ao lado desta, quando
+houver. Quem quiser reutilizar uma passagem citada deve consultar a obra
+original.

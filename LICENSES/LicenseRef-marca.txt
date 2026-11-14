@@ -1,0 +1,11 @@
+Brasão ou marca de terceiros
+
+Este arquivo é um brasão oficial ou o logo de uma tecnologia, de
+terceiros, usado só para identificar a instituição ou a tecnologia de que
+o texto trata, sem conotação comercial. O uso dos logos se apoia no
+art. 132, IV, da Lei 9.279/1996, a citação de marca em obra científica,
+como diz texto/latex/img/grade/README.org, que dá a origem de cada um.
+
+Nenhuma licença sobre o brasão ou a marca é concedida aqui: os direitos
+continuam com os donos, e o uso fora de uma obra como esta segue as
+regras de cada um.

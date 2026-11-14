@@ -2,6 +2,7 @@
   "name": "implementacoes-tcc",
   "private": true,
   "description": "Implementações das interfaces gráficas do TCC, um projeto por interface e tecnologia",
+  "license": "MIT",
   "workspaces": [
     "*/nucleo/*",
     "*/entorno/*"

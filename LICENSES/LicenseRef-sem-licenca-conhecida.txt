@@ -1,0 +1,15 @@
+Obra derivada sem licença conhecida
+
+Este arquivo deriva de uma obra de terceiros cuja licença não se achou:
+a classe unemat-comp.cls e o arquivo mestre tcc.tex vieram, em 2017, de
+uma cópia modificada (gitlab.com/fernandodsf/TCC) do modelo e da classe
+inf-ufg.cls de Humberto Longo (Instituto de Informática da Universidade
+Federal de Goiás). O cabeçalho copiado na classe não declara licença e
+pede que toda versão modificada receba um nome de arquivo diferente de
+unemat-comp.cls.
+
+Até os autores da original e da cópia modificada declararem uma
+licença, nenhuma é concedida sobre a parte que vem delas. As alterações
+feitas neste repositório são de Josias Duarte Busiquia e podem ser
+usadas nos termos da licença MIT, na medida em que se separem da obra
+original.

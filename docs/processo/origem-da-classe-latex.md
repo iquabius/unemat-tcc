@@ -11,10 +11,11 @@ agentes de IA a ajustaram à ABNT vigente e ao regimento de TCC do curso
 ## A origem
 
 - O commit fb7f1e19, de 2017-08-08 ("Add classe LaTeX unemat-comp,
-  modificado de inf-ufg"), traz a classe, o `tocloft.sty`, os brasões e
-  o `biblatex-abnt.bib`, em `tex/`. A mensagem diz que o template e a
-  classe são "modificações do template e classe ‘inf-ufg’, copiados do
-  repositório https://gitlab.com/fernandodsf/TCC".
+  modificado de inf-ufg"), traz o `tcc.tex` do modelo, na raiz, e, em
+  `tex/`, a classe, o `tocloft.sty`, os brasões e o `biblatex-abnt.bib`.
+  A mensagem diz que o template e a classe são "modificações do
+  template e classe ‘inf-ufg’, copiados do repositório
+  https://gitlab.com/fernandodsf/TCC".
 - O cabeçalho de `texto/latex/unemat-comp.cls` confirma: "Adapted from
   `inf-ufg.cls'", "Instituto de Informática - Universidade Federal de
   Goiás", "Author: Humberto Longo".

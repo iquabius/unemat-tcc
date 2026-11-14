@@ -31,6 +31,20 @@
   =GLOSSARY.md=, o =setup.org=, o =dependencies.json= e a configuração sem
   pasta própria.
 
+* Licença
+
+  O código e a configuração escritos para o TCC saem na licença MIT, e o
+  texto, o PDF, as notas de =docs/=, as figuras e as capturas, na CC BY
+  4.0. O material de terceiros fica com a licença de origem ou, sem ela,
+  como citação, como marca ou como obra sem licença conhecida: os
+  trechos de outras skills, a classe
+  =unemat-comp.cls= e o =tcc.tex= (derivados do modelo da =inf-ufg=, sem
+  licença conhecida),
+  os brasões e os logos, e os trechos citados de artigos e de
+  documentação. O =REUSE.toml= diz a licença de cada arquivo que não a
+  traz no cabeçalho, e os textos das licenças ficam em =LICENSES/=
+  (especificação REUSE 3.3, ADR 0053).
+
 * Normas
 
   A formatação segue a ABNT vigente e, onde não diverge dela, o regimento de
