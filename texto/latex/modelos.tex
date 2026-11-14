@@ -54,6 +54,9 @@ respondendo ao usuário, os programadores recorrem às operações assíncronas
 O \emph{callback} de um clique é desse tipo: registrado quando a tela é montada, só
 roda quando o usuário clica, e os eventos do \gls{dom} estão entre as
 operações assíncronas do navegador \cite[p. 5]{gallaba2015}.
+No cronômetro do Código \ref{code:cronometro-callbacks}, o \emph{callback} do
+clique é a função \texttt{resetElapsed}, registrada no próprio botão com
+\texttt{onclick=\textquotedbl{}resetElapsed()\textquotedbl{}}.
 
 Em JavaScript, os \emph{callbacks} são frequentes: num estudo de 138 programas, em
 média uma em cada dez definições de função recebe um \emph{callback}, e a maioria
