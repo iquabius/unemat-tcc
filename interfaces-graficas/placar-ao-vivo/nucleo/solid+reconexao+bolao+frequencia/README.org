@@ -1,0 +1,148 @@
+#+TITLE: Placar ao Vivo, Solid com reconexão, bolão e frequência: registro da mudança
+
+Registro da mudança que criou esta pasta, a frequência dos lotes (a
+terceira da segunda rodada do Placar ao Vivo), pela regra de
+=interfaces-graficas/AGENTS.md=, seção "Receita, fontes e registro de
+cada mudança". A pasta partiu de uma cópia de
+=../solid+reconexao+bolao/=, cujo registro está em
+[[file:../solid+reconexao+bolao/README.org][../solid+reconexao+bolao/README.org]].
+
+Refeita em 2026-11-14 sobre a pasta de origem, depois do Web Component
+e do React
+([[file:../react+reconexao+bolao+frequencia/README.org][../react+reconexao+bolao+frequencia/README.org]]),
+com o =tsc= e o
+=npm run conformidade -- placar-ao-vivo/solid+reconexao+bolao+frequencia=
+rodados depois de cada edição; as medidas abaixo são dessas execuções.
+O ambiente é o do registro da reconexão.
+
+* Receita, escrita antes da primeira tecnologia
+
+Escrita em 2026-11-14, antes do Web Component, igual nas quatro
+tecnologias (Web Component, React, Solid e Lit, nessa ordem), a partir
+de =openspec/specs/placar-ao-vivo/versoes/frequencia.md=, de
+=placar-ao-vivo/cenarios/frequencia.ts=, de
+=placar-ao-vivo/cenas/frequencia.mts=, do =contrato.md= da interface
+(seção "Eventos": a lista manda a escolha ao servidor, que ajusta a
+conexão existente) e da marcação que as capturas versionadas fixam
+(registro do Web Component, seção "O que li antes de editar").
+
+** Objetivo
+
+O painel ganha a lista Frequência, com 1, 5 e 10 s (=FREQUENCIAS= do
+domínio) e 1 s na abertura. A escolha vai ao servidor simulado por um
+pedido separado, =pedirFrequencia=, e o servidor reagenda os
+lotes na mesma conexão, contando o intervalo novo desde o pedido. A
+conexão passa ao endereço que aceita a frequência,
+=URL_COM_FREQUENCIA=, que também simula a queda, como o da reconexão.
+
+** Cenários que a conferem
+
+Requisito "Frequência dos lotes", pelo nome do =it=:
+
+- "a nova frequência mantém a conexão e adia o lote"
+
+E os da reconexão, que o endereço novo não pode quebrar.
+
+** Passos, na ordem
+
+1. Dar à pasta copiada um nome próprio no =package.json=.
+2. Abrir a conexão em =URL_COM_FREQUENCIA= no lugar de
+   =URL_COM_RECONEXAO=.
+3. Pôr entre o botão de pausa e o bolão um =<label>= com o texto
+   Frequência e um =<select>= de classe =frequencia=, com um =<option>=
+   por valor de =FREQUENCIAS=, de texto com o valor seguido de " s".
+4. Na mudança da lista, chamar =pedirFrequencia= com o valor escolhido
+   convertido em número, sem fechar nem abrir a conexão, e sem guardar
+   a escolha no estado do painel (o =contrato.md= não a põe lá).
+
+* Desvio da receita
+
+Os passos não pediam o intervalo de 1 s ao servidor na abertura, que o
+objetivo pede ("1 s na abertura"). A versão da integração anterior ao
+refazimento o pedia, e sem ele o servidor simulado fica no intervalo da
+última escolha depois de sair da tela e voltar, enquanto a lista mostra
+1 s. A edição 6 restaura o pedido; a receita escrita antes não se
+reescreve.
+
+* O que li antes de editar
+
+- =src/main.tsx= da origem, do botão de pausa ao bolão.
+- Os registros da frequência do Web Component e do React. O domínio,
+  os cenários e as cenas, não reli.
+- O código desta pasta na integração anterior ao refazimento, só depois
+  das cinco edições, para o relato final; a edição 6 restaura o pedido
+  de 1 s que essa versão tinha.
+
+* Edições, na ordem
+
+Cada edição com a classe (mudança, ou efeito dominó, que só restaura a
+consistência que outra quebrou), e, no dominó, a condição que ficou
+falsa e o que a acusou. Todas em =src/main.tsx=, menos a 1. Entre
+parênteses, o =tsc= e a conformidade (44 cenários) logo depois.
+
+1. Cópia da origem e =package.json= com =name=
+   =placar-ao-vivo-solid-reconexao-bolao-frequencia=, medidas juntas.
+   Efeito dominó da cópia (=tsc= limpo; 43 aprovados, 1 reprovado por
+   tempo, 30 s: "a nova frequência mantém a conexão e adia o lote").
+2. No efeito: =new EventSource(URL_COM_FREQUENCIA)=. Mudança (=tsc=:
+   =error TS2304: Cannot find name 'URL_COM_FREQUENCIA'=; 44 pulados).
+3. No =import=: =URL_COM_FREQUENCIA,= no lugar de =URL_COM_RECONEXAO,=.
+   Efeito dominó da edição 2, acusado pelo =tsc= (=tsc= limpo; o mesmo
+   reprovado por tempo).
+4. Depois do botão de pausa: o =<label>= com =Frequência{" "}= e o
+   =<select>= com =class="frequencia"=, já sem =defaultValue=, como o
+   React terminou, com o =onChange={(evento) => ...}= que chama
+   =pedirFrequencia(Number(evento.currentTarget.value))=, e as opções
+   num =<For each={FREQUENCIAS}>=. Mudança (=tsc=: dois =TS2304=,
+   =pedirFrequencia= e =FREQUENCIAS=; sem o =TS7006= do
+   React, porque o =<For>= não dependia do tipo para o parâmetro; 44
+   pulados).
+5. Os =import= de =FREQUENCIAS= e =pedirFrequencia=. Efeito dominó da
+   edição 4, acusado pelo =tsc= (=tsc= limpo; 44 aprovados; Prettier e
+   capturas em dia).
+6. No corpo do componente, logo depois do efeito da conexão:
+   =pedirFrequencia(1);=. Mudança, fora dos passos da receita (seção
+   "Desvio da receita"), acusada pela revisão do ramo, e não por um
+   cenário (=tsc= limpo; 44 aprovados).
+
+* Repetições
+
+As edições 2 a 5 repetem as do React, com =class=, o =<For>= e o
+=evento.currentTarget=; a 6 repete a 7 do React, no corpo do
+componente, que o Solid executa uma vez.
+
+* A ordem forçada e a avaliação progressiva
+
+- Nas edições 1 e 3, o cenário da frequência reprovava por tempo, 30 s
+  a cada execução.
+- O código ficou sem construir depois das edições 2 e 4.
+
+* Decisões e APIs
+
+- A lista é não controlada, como no React. O =onChange= segue o
+  prefixo =on= dos tratadores do Solid (seção "Fontes"); que ele
+  dispara na escolha do =selectOption("5")=, o cenário mostra.
+- =<For>= (=node_modules/solid-js/dist/solid.js:1498=, 1.9.15) nas
+  opções, como nas partes repetidas da origem.
+
+* Fontes
+
+- As fontes de docs.solidjs.com do [[file:../solid/README.org][../solid/README.org]]
+  (os tratadores de evento com o prefixo =on= e o =<For>=) valem aqui.
+- A do MDN sobre o =change= no =<select>=, do
+  [[file:../web-component+reconexao+bolao+frequencia/README.org][../web-component+reconexao+bolao+frequencia/README.org]],
+  vale aqui; a do React sobre a primeira opção escolhida, do
+  [[file:../react+reconexao+bolao+frequencia/README.org][../react+reconexao+bolao+frequencia/README.org]],
+  vale para a lista sem =defaultValue=, porque é o navegador que a
+  escolhe.
+
+* O que o teste pegou
+
+O reprovado por tempo, até a lista existir. Sem defeito de propósito
+novo.
+
+* Para o autor confirmar
+
+O mesmo do Web Component: a abertura pede 1 s ao servidor
+(=pedirFrequencia(1);=, edição 6), e a lista abre em 1 s. Nenhum
+cenário confere a sequência escolher, sair e voltar.
