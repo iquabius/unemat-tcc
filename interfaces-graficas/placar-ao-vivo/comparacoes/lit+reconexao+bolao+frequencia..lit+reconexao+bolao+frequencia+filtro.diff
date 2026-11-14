@@ -1,0 +1,200 @@
+diff --git a/lit+reconexao+bolao+frequencia/package.json b/lit+reconexao+bolao+frequencia+filtro/package.json
+index 6d59c72..494bc2b 100644
+--- a/lit+reconexao+bolao+frequencia/package.json
++++ b/lit+reconexao+bolao+frequencia+filtro/package.json
+@@ -1,5 +1,5 @@
+ {
+-  "name": "placar-ao-vivo-lit-reconexao-bolao-frequencia",
++  "name": "placar-ao-vivo-lit-reconexao-bolao-frequencia-filtro",
+   "private": true,
+   "type": "module",
+   "description": "Placar ao Vivo em Lit (propagação por re-renderização sobre o Web Component)",
+diff --git a/lit+reconexao+bolao+frequencia/src/main.ts b/lit+reconexao+bolao+frequencia+filtro/src/main.ts
+index 9f7dd2b..b68c5b9 100644
+--- a/lit+reconexao+bolao+frequencia/src/main.ts
++++ b/lit+reconexao+bolao+frequencia+filtro/src/main.ts
+@@ -1,7 +1,9 @@
+ import { LitElement, html, nothing } from "lit";
+ import { query, state } from "lit/decorators.js";
+ import { live } from "lit/directives/live.js";
++import { repeat } from "lit/directives/repeat.js";
+ import {
++  ESPERA_FILTRO_MS,
+   FREQUENCIAS,
+   JOGOS,
+   MENSAGENS,
+@@ -14,9 +16,11 @@ import {
+   golsNovos,
+   noPalpite,
+   pedirFrequencia,
++  pedirJogos,
+   pontosDoBolao,
+-  vizinho,
++  vizinhoVisivel,
+   type Gols,
++  type Jogo,
+   type Lote,
+ } from "../../../dominio";
+ import { hospedar } from "../../../../pagina";
+@@ -46,6 +50,11 @@ class PainelDePlacares extends LitElement {
+   // relógio, que vive com o painel, e não com a conexão.
+   private conexao?: EventSource;
+   private pararRelogio?: () => void;
++  // Os jogos do resultado do filtro, todos na abertura, sem pedido, que a
++  // tela mostra, e a espera da busca agendada, que uma edição nova e a
++  // saída cancelam e que a tela não mostra.
++  @state() private jogos: readonly Jogo[] = JOGOS;
++  private esperaDoFiltro?: ReturnType<typeof setTimeout>;
+ 
+   // Os botões que o tratador do outro chama, para passar o foco.
+   @query(".anterior") private anterior!: HTMLButtonElement;
+@@ -67,6 +76,7 @@ class PainelDePlacares extends LitElement {
+   // batendo, para um painel fora da página.
+   override disconnectedCallback() {
+     super.disconnectedCallback();
++    clearTimeout(this.esperaDoFiltro);
+     this.conexao?.close();
+     this.pararRelogio?.();
+   }
+@@ -118,6 +128,17 @@ class PainelDePlacares extends LitElement {
+     };
+   }
+ 
++  // Só a última edição pede os jogos, ESPERA_FILTRO_MS depois dela, e a
++  // seleção que sai do resultado se limpa.
++  private filtrar(time: string) {
++    clearTimeout(this.esperaDoFiltro);
++    this.esperaDoFiltro = setTimeout(() => {
++      this.jogos = pedirJogos(time);
++      if (!this.jogos.some((jogo) => jogo.codigo === this.selecionado))
++        this.selecionado = undefined;
++    }, ESPERA_FILTRO_MS);
++  }
++
+   // O Enter e o Espaço com o foco na linha a selecionam como o clique; o
+   // preventDefault() impede o Espaço de rolar a página.
+   private teclarNaLinha(evento: KeyboardEvent, codigo: string) {
+@@ -131,11 +152,12 @@ class PainelDePlacares extends LitElement {
+   private andar(passo: -1 | 1) {
+     const [botao, outro] =
+       passo < 0 ? [this.anterior, this.proximo] : [this.proximo, this.anterior];
+-    const codigo = vizinho(this.selecionado, passo);
++    const codigo = vizinhoVisivel(this.jogos, this.selecionado, passo);
+     if (codigo === undefined) return;
+     const tinhaFoco = document.activeElement === botao;
+     this.selecionado = codigo;
+-    if (tinhaFoco && vizinho(codigo, passo) === undefined) outro.focus();
++    if (tinhaFoco && vizinhoVisivel(this.jogos, codigo, passo) === undefined)
++      outro.focus();
+   }
+ 
+   override render() {
+@@ -163,6 +185,16 @@ class PainelDePlacares extends LitElement {
+         <p class="atualizacao">
+           ${formatarAtualizacao(this.chegada, this.agora)}
+         </p>
++        <label
++          >Time
++          <input
++            class="filtro"
++            @input=${(evento: InputEvent) =>
++              this.filtrar((evento.currentTarget as HTMLInputElement).value)}
++        /></label>
++        <p class="sem-jogos" ?hidden=${this.jogos.length > 0}>
++          Nenhum jogo encontrado.
++        </p>
+         <table>
+           <thead>
+             <tr>
+@@ -174,43 +206,49 @@ class PainelDePlacares extends LitElement {
+             </tr>
+           </thead>
+           <tbody>
+-            ${JOGOS.map((jogo) => {
+-              const placar = this.lotes.atual?.[jogo.codigo];
+-              return html`
+-                <tr
+-                  class=${
+-                    noPalpite(
+-                      { ...jogo, palpite: this.palpites[jogo.codigo] },
+-                      placar,
+-                    )
+-                      ? "alerta"
+-                      : nothing
+-                  }
+-                  tabindex="0"
+-                  aria-current=${
+-                    jogo.codigo === this.selecionado ? "true" : nothing
+-                  }
+-                  @click=${() => (this.selecionado = jogo.codigo)}
+-                  @keydown=${(evento: KeyboardEvent) =>
+-                    this.teclarNaLinha(evento, jogo.codigo)}
+-                >
+-                  <td>${jogo.codigo}</td>
+-                  <td>${formatarPlacar(placar)}</td>
+-                  <td>${formatarTempo(placar)}</td>
+-                  <td>
+-                    ${golsNovos(this.lotes.anterior?.[jogo.codigo], placar)}
+-                  </td>
+-                  <td>${formatarPlacar(this.palpites[jogo.codigo])}</td>
+-                </tr>
+-              `;
+-            })}
++            ${repeat(
++              this.jogos,
++              (jogo) => jogo.codigo,
++              (jogo) => {
++                const placar = this.lotes.atual?.[jogo.codigo];
++                return html`
++                  <tr
++                    class=${
++                      noPalpite(
++                        { ...jogo, palpite: this.palpites[jogo.codigo] },
++                        placar,
++                      )
++                        ? "alerta"
++                        : nothing
++                    }
++                    tabindex="0"
++                    aria-current=${
++                      jogo.codigo === this.selecionado ? "true" : nothing
++                    }
++                    @click=${() => (this.selecionado = jogo.codigo)}
++                    @keydown=${(evento: KeyboardEvent) =>
++                      this.teclarNaLinha(evento, jogo.codigo)}
++                  >
++                    <td>${jogo.codigo}</td>
++                    <td>${formatarPlacar(placar)}</td>
++                    <td>${formatarTempo(placar)}</td>
++                    <td>
++                      ${golsNovos(this.lotes.anterior?.[jogo.codigo], placar)}
++                    </td>
++                    <td>${formatarPlacar(this.palpites[jogo.codigo])}</td>
++                  </tr>
++                `;
++              },
++            )}
+           </tbody>
+         </table>
+         <div class="navegacao">
+           <button
+             type="button"
+             class="anterior"
+-            ?disabled=${vizinho(this.selecionado, -1) === undefined}
++            ?disabled=${
++              vizinhoVisivel(this.jogos, this.selecionado, -1) === undefined
++            }
+             @click=${() => this.andar(-1)}
+           >
+             <span aria-hidden="true">↑</span> Anterior
+@@ -218,7 +256,9 @@ class PainelDePlacares extends LitElement {
+           <button
+             type="button"
+             class="proximo"
+-            ?disabled=${vizinho(this.selecionado, 1) === undefined}
++            ?disabled=${
++              vizinhoVisivel(this.jogos, this.selecionado, 1) === undefined
++            }
+             @click=${() => this.andar(1)}
+           >
+             <span aria-hidden="true">↓</span> Próximo
