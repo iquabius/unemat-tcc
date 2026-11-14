@@ -9,3 +9,4 @@ solid+lembrar..solid+lembrar+quarentena
 solid..solid+quarentena
 lit..lit+lembrar
 lit+lembrar..lit+lembrar+quarentena
+lit..lit+quarentena
