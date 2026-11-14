@@ -1,0 +1,202 @@
+#+TITLE: Login com Quarentena, Lit com o nome lembrado: registro da mudança
+
+Registro da mudança que criou esta pasta, o nome lembrado (a primeira
+da segunda rodada do Login com Quarentena), pela regra de
+=interfaces-graficas/AGENTS.md=, seção "Receita, fontes e registro de
+cada mudança". A pasta partiu de uma cópia de =../lit/=, cujo
+registro está em [[file:../lit/README.org][../lit/README.org]].
+
+Refeita em 2026-11-14 sobre a pasta de origem, depois do Web Component, do React e do Solid
+([[file:../solid+lembrar/README.org][../solid+lembrar/README.org]]),
+com o =tsc= e o =npm run conformidade -- login-com-quarentena/lit+lembrar=
+rodados depois de cada edição; as medidas abaixo são dessas execuções.
+O ambiente é o do registro da origem.
+
+* Receita, escrita antes da primeira tecnologia
+
+Escrita em 2026-11-14, antes do Web Component, igual nas quatro
+tecnologias (Web Component, React, Solid e Lit, nessa ordem), a partir
+de =openspec/specs/login-com-quarentena/versoes/lembrar.md=, de
+=login-com-quarentena/cenarios/lembrar.ts=, de
+=login-com-quarentena/cenas/lembrar.mts=, das funções
+=lerNomeLembrado= e =guardarNomeLembrado= do =dominio.ts= e da
+marcação que as capturas versionadas fixam (o registro do Web
+Component, seção "O que li antes de editar").
+
+** Objetivo
+
+A tela ganha a opção "Lembrar meu nome", uma caixa de seleção entre a
+senha e o Entrar. Ao abrir a tela, e ao voltar a ela, o nome salvo
+(=lerNomeLembrado()=) vai ao campo Nome, a opção fica marcada quando
+há nome salvo, a senha fica vazia e o Entrar reflete o nome
+restaurado. Na resposta aceita, se a opção estiver marcada nesse
+momento, o nome enviado na tentativa, e não o que o campo tem agora,
+se guarda (=guardarNomeLembrado=). Desmarcar a opção apaga o
+nome salvo (=guardarNomeLembrado("")=). A falha não salva nada.
+
+** Cenários que a conferem
+
+Requisito "Lembrar meu nome", pelo nome do =it=:
+
+- "restaura só o nome"
+- "senha basta com nome restaurado"
+- "desmarcar esquece o nome"
+- "falha não salva o nome"
+
+E os da base, que não podem quebrar, em especial os da abertura e da
+volta à tela, que o mesmo delta altera: sem nome salvo, o campo Nome
+começa vazio.
+
+** Passos, na ordem
+
+1. Dar à pasta copiada um nome próprio no =package.json=.
+2. Mostrar a opção depois da =<div class="senha">= e antes do Entrar:
+   =<label class="lembrar"><input type="checkbox" name="lembrar" /> Lembrar meu nome</label>=.
+3. Ao abrir, ler o nome salvo para o campo Nome e marcar a opção se
+   houver nome; o Entrar se habilita pelo nome restaurado e pela senha.
+4. Ao desmarcar a opção, apagar o nome salvo.
+5. Na tentativa, guardar o nome enviado; na resposta aceita, com a
+   opção marcada, gravá-lo.
+
+* Desvio da receita
+
+- Os do Solid: a opção entrou com o =@state()= dela (edições 2 e 3), a
+  ordem dos passos 4 e 5 se trocou, e o passo 3 não pediu nada para o
+  Entrar, cujo =?disabled= lê =this.nome= e =this.senha=.
+- O "ler o nome salvo para o campo Nome" do passo 3 pediu, no Lit, o
+  =.value= no campo (edição 8), que a origem não tinha: na versão sem o
+  nome lembrado, o campo só se lê.
+
+* O que li antes de editar
+
+- =src/main.ts= da origem: os =@state()=, =tentar()= e o =render()=.
+- Os registros desta mudança nas outras três tecnologias e a seção do
+  Lit em =interfaces-graficas/AGENTS.md=, sobre o =.value= do campo
+  que o programa preenche ("como o Login com o nome lembrado") e o que
+  só se lê. O domínio, os cenários e as cenas, não reli.
+- O código desta pasta na base da integração, só depois da última
+  edição, para o relato; nada dele entrou aqui.
+
+* Edições, na ordem
+
+Cada edição com a classe (mudança, ou efeito dominó, que só restaura a
+consistência que outra quebrou), e, no dominó, a condição que ficou
+falsa e o que a acusou. Todas em =src/main.ts=, menos a 1. Entre
+parênteses, o =tsc= e a conformidade (40 cenários) logo depois; com o
+=tsc= falhando, o build também falha, e os 40 ficam pulados.
+
+1. Cópia da origem e =package.json= com =name=
+   =login-com-quarentena-lit-lembrar=, medidas juntas. Efeito dominó da
+   cópia, como no Web Component (=tsc= limpo; 36 aprovados, 4
+   reprovados, os do requisito, com =Error: nada em [name="lembrar"]=).
+2. No =render()=, depois da =<div class="senha">=: o
+   =<label class="lembrar"= com o =><input=, em várias linhas, de
+   =type="checkbox"= e =name="lembrar"=, =.checked=${this.lembrar}= e o
+   =@change= que copia o =checked= para
+   =this.lembrar=, e o texto, na quebra que o Prettier dá à marcação do
+   Web Component. Mudança, do passo 2 (=tsc=: duas vezes
+   =error TS2339: Property 'lembrar' does not exist on type 'PainelDeLogin'=;
+   40 pulados).
+3. =@state() private lembrar = false;=. Efeito dominó da edição 2,
+   acusado pelo =tsc= (=tsc= limpo; 38 aprovados, 2 reprovados:
+   "restaura só o nome", com =''= no lugar de ='ana'=, e "senha basta
+   com nome restaurado").
+4. =@state() private nome = lerNomeLembrado();= e
+   =@state() private lembrar = Boolean(this.nome);=, que lê o campo
+   iniciado na linha de cima. Mudança, do passo 3 (=tsc=:
+   =error TS2304: Cannot find name 'lerNomeLembrado'=; 40 pulados). O
+   =import= da edição 5 entrou uma vez antes desta medida e saiu, para
+   a medida ser só desta.
+5. No =import=: =lerNomeLembrado,=. Efeito dominó da edição 4, acusado
+   pelo =tsc= (=tsc= limpo; os mesmos 2 reprovados: nada se grava
+   ainda).
+6. Em =tentar()=: =const nomeEnviado = this.nome;=, a chamada
+   =autenticar(nomeEnviado, ...)= e, na resposta aceita,
+   =if (this.lembrar) guardarNomeLembrado(nomeEnviado);= antes de
+   =this.iniciarSessao()=. Mudança, do passo 5 (=tsc=:
+   =error TS2304: Cannot find name 'guardarNomeLembrado'=; 40
+   pulados).
+7. No =import=: =guardarNomeLembrado,=. Efeito dominó da edição 6,
+   acusado pelo =tsc= (=tsc= limpo; 38 aprovados, 2 reprovados:
+   "restaura só o nome", ainda com =''=, e "desmarcar esquece o nome",
+   com a opção marcada na reabertura). "senha basta com nome
+   restaurado" passou aqui com o campo Nome vazio na tela: o Entrar
+   lê =this.nome=, que tem o nome salvo.
+8. No campo Nome: =.value=${this.nome}=. Efeito dominó da edição 4:
+   "o campo mostra o nome do estado", acusado por "restaura só o nome"
+   (=tsc= limpo; 39 aprovados, 1 reprovado: "desmarcar esquece o
+   nome", com ='ana'= no lugar de =''=).
+9. =private marcarLembrar(marcada: boolean)=, com
+   =if (!marcada) guardarNomeLembrado("");=, e o =@change= que o chama
+   no lugar da atribuição da edição 2. Mudança, do passo 4 (=tsc=
+   limpo; 40 aprovados; =prettier --check= limpo).
+
+* Repetições
+
+- As edições 2 a 7 e a 9 repetem as do Solid, com o =@state()= e o
+  =this.= no lugar do signal.
+- =guardarNomeLembrado= em dois lugares, como nas outras três.
+
+* A ordem forçada e a avaliação progressiva
+
+- O código ficou sem construir em três intervalos (depois das edições
+  2, 4 e 6), como no React e no Solid.
+- O campo sem =.value= (edições 4 a 7) passou no =tsc= e em "senha
+  basta com nome restaurado": só o cenário que lê o campo o acusou,
+  e só depois que algo se gravava (edição 7).
+
+* Decisões e APIs
+
+- A caixa leva o estado por =.checked=, a expressão de propriedade, e
+  não por =?checked=, que escreve o atributo, que o MDN diz não
+  acompanhar o clique. O =@change= copia o =checked= para o estado, e
+  o Lit escreve no nó só o valor que mudou desde o último =render()=;
+  sem escrita do programa depois da do usuário, não precisa do =live=.
+- O campo Nome ganha o =.value= pela regra do Lit em
+  =interfaces-graficas/AGENTS.md=: o programa o preenche na abertura,
+  e o =@input= já copiava cada tecla para o estado.
+- O apagamento vai num método, =marcarLembrar=, como =tentar= e =sair=,
+  e não numa função de seta com chaves no /template/; a versão da
+  integração o tinha no /template/.
+- A opção e o nome se leem na resposta por =this.lembrar= e pela
+  constante =nomeEnviado=, como no Web Component.
+- O =@state() private lembrar= lê =this.nome= no inicializador: com
+  =useDefineForClassFields: false=, os inicializadores rodam no
+  construtor, na ordem da classe, e =nome= vem antes.
+
+* Fontes
+
+- lit.dev, "Expressions", seção "Property expressions",
+  [[https://lit.dev/docs/templates/expressions/#property-expressions]];
+  lida em 2026-11-14; documentação CC BY 3.0, código BSD-3-Clause;
+  nível 1. Valida a expressão com o prefixo =.=, que escreve a
+  propriedade do nó (o exemplo é =.value=), e, na seção "Boolean
+  attributes", o =?= que escreve o atributo.
+- lit.dev, "Built-in directives", seção "live",
+  [[https://lit.dev/docs/templates/directives/#live]]; lida em
+  2026-11-14; a mesma licença; nível 1. Valida que o =live= compara com
+  o valor do nó para o caso em que o nó muda fora do Lit, o caso que o
+  =@change= e o =@input= desta pasta evitam ao copiar para o estado.
+- O MDN =<input type="checkbox">= do registro do Web Component desta
+  mudança
+  ([[file:../web-component+lembrar/README.org][../web-component+lembrar/README.org]])
+  vale aqui para o =checked= e o =change= da caixa.
+
+* O que o teste pegou
+
+- A marcação ausente (edição 1), o nome não restaurado (edições 3 a
+  7), o campo sem =.value= (edição 7) e o nome não apagado (edição 8),
+  nessa ordem (seção "Edições").
+- Defeito de propósito, na revisão de 2026-11-14: tirei
+  =if (!marcada) guardarNomeLembrado("");= de =marcarLembrar=.
+  Reprovou "desmarcar esquece o nome", com ='ana'= no lugar de =''=.
+  Com a linha de volta, os 40 passaram.
+- =npm run capturas -- --conferir login-com-quarentena/lit+lembrar=:
+  as seis cenas iguais às versionadas.
+
+* Para o autor confirmar
+
+- O método =marcarLembrar=, no lugar da função de seta com chaves no
+  /template/ da base da integração.
+- Que "senha basta com nome restaurado" passa com o campo Nome vazio
+  na tela (edição 7): o cenário confere o Entrar, e não o campo.
