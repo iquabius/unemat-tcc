@@ -256,6 +256,9 @@
    código muda. Testes: =python3 -m unittest discover -s bin -p
    'test_listagens_org.py'=.
 
+   As regras sobre o que entra no arquivo e na linha "Fonte:" estão em
+   =.claude/skills/revisao-de-texto/references/listagens.md=.
+
 *** Citar uma linha da listagem
 
    O texto cita uma linha pelo coderef do Org, e o número sai da exportação:

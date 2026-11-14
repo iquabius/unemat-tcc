@@ -123,6 +123,13 @@ tira ou enfraquece um elo se pergunta antes.
   segue as regras de layout de `references/figuras.md` da skill
   `revisao-de-texto`, conferidas num protótipo em `tmp/prototipos/`
   antes de ir ao `.org`.
+- Listagem de código: num arquivo de `texto/codigo/`, puxado por
+  `#+INCLUDE` com `:trecho` e `:fonte`, e a linha se cita pelo coderef
+  (`readme.org`, seção "Listagens de código"). A cópia de uma fonte fica
+  como no artigo; a adaptação e o código do autor passam pelo Prettier,
+  e a adaptação diz "adaptado de" na fonte; todo exemplo roda antes de
+  ir ao `.org`, com o registro no cabeçalho do arquivo. As regras e o
+  porquê estão em `references/listagens.md` da skill `revisao-de-texto`.
 - Siglas pelo glossaries (ADR 0027): no `.org`, `[[gls:pr]]`,
   `[[glspl:dc]]` no plural e `[[Gls:pf]]` no começo de frase, nunca a
   definição escrita à mão; cada sigla tem entrada em

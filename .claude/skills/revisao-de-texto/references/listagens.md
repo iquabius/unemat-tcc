@@ -1,0 +1,98 @@
+# Regras das listagens de código
+
+A listagem de código do texto vem de um arquivo em `texto/codigo/`, tem
+de rodar antes de ir ao `.org` e diz na linha "Fonte:" se é cópia,
+adaptação ou código do autor. Aqui ficam as regras sobre o que entra no arquivo e na
+fonte, decididas pelo autor de 2026-11-13 a 2026-11-14, quando as
+listagens da fundamentação entraram no `texto/modelos.org` (tarefa
+tcc-9gy2). Como a ferramenta funciona (o `#+INCLUDE` com `:trecho` e
+`:fonte`, o coderef, o `:linha` e o que para a exportação) está no
+`readme.org`, seção "Listagens de código", e a regra curta, no
+`texto/AGENTS.md` (item da listagem de código).
+
+Em 2026-11-14, três listagens do texto ainda não seguem tudo: o
+`precos-for.ts`, o `precos-map.ts` e o `cronometro-callbacks.js` não
+registram no cabeçalho como foram conferidos, e o `precos-map.ts` não
+está como o Prettier o deixa.
+
+## O arquivo
+
+- Um arquivo por listagem, com o nome do `#+NAME` sem o `code:`
+  (`code:cronometro-react` vem de `cronometro-react.jsx`). Uma listagem
+  pode mostrar duas ideias, como a `code:filtro-combinacao`, com a
+  espera e o cancelamento.
+- O cabeçalho, num comentário antes do `#region listagem`, diz de onde o
+  código vem, o que mudou do original e por quê, e como ele foi
+  conferido: a data, o ambiente e o resultado (o que a tela mostrou, ou
+  o `tsc` sem erro). Ele fica fora do texto.
+- Nas adaptações e no código do autor, os nomes de funções e variáveis
+  vão em português, como nas implementações (`decorrido`, `zerar`,
+  `intervalo`); um sufixo da biblioteca, como o `B` dos behaviors do
+  Flapjax, fica.
+- Os exemplos que o texto compara têm os mesmos requisitos: os três
+  cronômetros da propagação e os quatro da orquestração são o mesmo
+  cronômetro com Zerar, de Meyerovich et al., escrito de cada jeito. O sequencial de
+  Grolaux et al. fica com parar e retomar, como no artigo.
+
+## Cópia, adaptação e código do autor
+
+| | Cópia de uma fonte | Adaptação | Código do autor |
+|---|---|---|---|
+| Exemplo | `callbacks-aninhados.js`, `cronometro-callbacks.js` | `cronometro-flapjax.html`, `cronometro-react.jsx` | `cronometro-solid.jsx`, `precos-for.ts` |
+| Forma | como está no artigo: nomes, indentação e chaves do original, sem Prettier | o Prettier do `package.json` de `interfaces-graficas/`, sem `.prettierrc`, com as 80 colunas do `.editorconfig` de lá (`--parser html` no HTML) | Prettier, como na adaptação |
+| `:fonte` | `\textcite[p.~N]{chave}.` | `adaptado de \textcite[p.~N]{chave}.` | `elaborado pelo autor.` |
+| Citar uma linha | `:linha "rótulo" "padrão"` no `#+INCLUDE`, sem tocar o arquivo | comentário `(ref:rótulo)` no fim da linha, na sintaxe de comentário da linguagem | comentário, como na adaptação |
+
+A fonte sem paginação, como uma página de documentação, sai sem o
+`[p.~N]`: `adaptado de \textcite{meta2026i}.` A documentação oficial vem
+antes de um exemplo escrito do zero, adaptada quando os requisitos
+pedem. O "adaptado de" fica na linha "Fonte:", e não na legenda; a
+legenda pode remeter ao código de que a adaptação parte, como a dos
+quatro cronômetros da orquestração, que começa por "O cronômetro do
+Código N adaptado à orquestração", com o N da `code:cronometro-callbacks`,
+seguido do modo. O
+rótulo da linha começa por `linha-`.
+
+## A página HTML
+
+- A página aparece inteira (`<html>`, `<head>`, `<body>`) quando a tela
+  precisa ficar à vista ou a biblioteca não é módulo: os elementos que o
+  código usa se acham pelo id na própria página, pelo `getElementById`
+  ou pelo id passado à biblioteca (o `$E("zerar", "click")` do Flapjax),
+  e não por declarações fora da listagem.
+- O código vai num `<script type="module">` no `<head>`, que o navegador
+  só roda depois de ler o `<body>`, e não numa função `loader()` chamada
+  pelo `onload` do `<body>`, sempre que der (decisão do autor de
+  2026-11-14).
+- A biblioteca que é módulo entra pelo `importmap`, com a versão fixa no
+  endereço (`https://esm.sh/rxjs@7.8.2`, `https://esm.sh/effect@4.1.4`).
+  A que não é módulo, como o Flapjax e a StreamAsync, entra por
+  `<script src>` com o nome do arquivo (`flapjax-2.1.js`), e a cópia
+  fica em `texto/codigo/vendor/`, como veio, com uma linha no
+  `README.md` de lá com a origem, a data, a versão e a licença.
+
+## Rodar antes de ir ao texto
+
+Todo exemplo roda antes de entrar no `.org`, e o autor quer ver a tela:
+mostre a captura.
+
+- **TypeScript e JSX:** `tsc` em modo estrito, com um `tsconfig` no
+  scratchpad e o `node_modules` ligado ao de `interfaces-graficas/`.
+- **HTML:** junte a página e as cópias de `vendor/` de que ela precisa
+  numa pasta do scratchpad, sirva-a por HTTP (`python3 -m http.server`)
+  e abra a página no Chromium headless do Playwright de
+  `interfaces-graficas/`, que lê o mostrador, confere o console e tira a
+  captura. O HTTP serve ao exemplo que faz requisições, como o
+  `jQuery.ajax` de `callbacks-aninhados.js`, que rodou numa página de
+  apoio com o jQuery 3.7.1, e ao painel do app, cuja pré-visualização de
+  arquivo local não carrega os scripts.
+- O que rodou vai para o cabeçalho do arquivo, com a data e o que a tela
+  mostrou ("o mostrador marcou 0, 1, 2 e 3, voltou a 0 no clique em
+  Zerar").
+
+## A escolha do exemplo
+
+Qual exemplo entra, de que fonte e com que requisitos é decisão do autor:
+proponha as opções antes de escrever o arquivo. O código que o agente
+escreve passa antes pela skill `forma-idiomatica`, e a listagem entra no
+texto pela passada da porta aberta, como qualquer frase.
