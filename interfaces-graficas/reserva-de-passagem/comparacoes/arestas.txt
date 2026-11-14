@@ -4,3 +4,4 @@ solid..solid+volta
 lit..lit+volta
 web-component+volta..web-component+volta+duracao
 react+volta..react+volta+duracao
+solid+volta..solid+volta+duracao
