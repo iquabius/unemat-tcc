@@ -1,0 +1,51 @@
+<!--
+  O cronômetro com Zerar de Meyerovich et al. (2009, p. 2-3, Fig. 1 e 2),
+  escrito pelo autor na orquestração por acumulação, com o RxJS 7.8.2 (a
+  versão latest do npm em 2026-11-14) pelo importmap: o merge junta o
+  fluxo dos tiques e o dos cliques, cada um mapeado na mensagem do
+  cronômetro por mensagem (cronometro-mensagem.html), e o scan recebe a
+  mesma função atualizar de lá. Nenhuma variável guarda o tempo, e o
+  subscribe só escreve a tela. O startWith(0) mostra o 0 antes do
+  primeiro tique, como a escrita inicial dos outros cronômetros. O Zerar
+  tem a ressalva da atribuição e da mensagem: não reinicia o interval.
+  Formatado pelo Prettier 3.9.10 de interfaces-graficas/ e rodado por um
+  servidor HTTP local no Chromium headless do Playwright de
+  interfaces-graficas/, em 2026-11-14: o mostrador marcou 0, 1, 2 e 3,
+  voltou a 0 no clique em Zerar e seguiu com 1, 2 e 3.
+-->
+<!-- #region listagem -->
+<html>
+  <head>
+    <script type="importmap">
+      { "imports": { "rxjs": "https://esm.sh/rxjs@7.8.2" } }
+    </script>
+    <script type="module">
+      import { fromEvent, interval, map, merge, scan, startWith } from "rxjs";
+      const botao = document.getElementById("zerar");
+      const caixa = document.getElementById("decorrido");
+
+      function atualizar(decorrido, mensagem) {
+        switch (mensagem.tipo) {
+          case "tique":
+            return decorrido + 1;
+          case "zerar":
+            return 0;
+        }
+      }
+
+      merge(
+        interval(1000).pipe(map(() => ({ tipo: "tique" }))),
+        fromEvent(botao, "click").pipe(map(() => ({ tipo: "zerar" }))),
+      )
+        .pipe(scan(atualizar, 0), startWith(0))
+        .subscribe((decorrido) => {
+          caixa.textContent = String(decorrido);
+        });
+    </script>
+  </head>
+  <body>
+    <div>Segundos: <span id="decorrido"></span></div>
+    <button id="zerar">Zerar</button>
+  </body>
+</html>
+<!-- #endregion listagem -->

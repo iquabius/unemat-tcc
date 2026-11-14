@@ -1,0 +1,55 @@
+<!--
+  O cronômetro com Zerar de Meyerovich et al. (2009, p. 2-3, Fig. 1 e 2),
+  escrito pelo autor na orquestração sequencial com o Effect 4.1.4 (a
+  versão latest do npm em 2026-11-14): o laço espera o que vier primeiro,
+  o segundo seguinte ou o clique, e segue em ordem. O clique interrompe a
+  espera do segundo, e por isso o segundo seguinte conta a partir dele,
+  ao contrário do setInterval da Fig. 1. A API (Effect.callback com a
+  limpeza devolvida, Effect.race, Effect.gen) segue a documentação que
+  acompanha o pacote, em dist/Effect.d.ts. A página inteira aparece, com
+  o Effect pelo importmap, para a tela e os elementos do código ficarem à
+  vista, como no cronômetro sequencial de Grolaux et al.
+  (cronometro-sequencial.html). Conferido com o tsc em modo estrito numa
+  versão em TypeScript, formatado pelo Prettier 3.9.10 e rodado no
+  Chromium headless do Playwright de interfaces-graficas/, em 2026-11-14:
+  o mostrador marcou 0, 1, 2 e 3, voltou a 0 no clique em Zerar e seguiu
+  com 1, 2 e 3.
+-->
+<!-- #region listagem -->
+<html>
+  <head>
+    <script type="importmap">
+      { "imports": { "effect": "https://esm.sh/effect@4.1.4" } }
+    </script>
+    <script type="module">
+      import { Effect } from "effect";
+      const botao = document.getElementById("zerar");
+      const caixa = document.getElementById("decorrido");
+
+      const clique = Effect.callback((resume) => {
+        const tratar = () => resume(Effect.void);
+        botao.addEventListener("click", tratar, { once: true });
+        return Effect.sync(() => botao.removeEventListener("click", tratar));
+      });
+
+      const cronometro = Effect.gen(function* () {
+        let decorrido = 0;
+        while (true) {
+          caixa.textContent = String(decorrido);
+          const evento = yield* Effect.race(
+            Effect.as(Effect.sleep("1 second"), "tique"),
+            Effect.as(clique, "zerar"),
+          );
+          decorrido = evento === "tique" ? decorrido + 1 : 0;
+        }
+      });
+
+      Effect.runFork(cronometro);
+    </script>
+  </head>
+  <body>
+    <div>Segundos: <span id="decorrido"></span></div>
+    <button id="zerar">Zerar</button>
+  </body>
+</html>
+<!-- #endregion listagem -->

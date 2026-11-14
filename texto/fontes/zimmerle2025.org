@@ -16,9 +16,9 @@
 - Conferido: 2026-11-01.
 
 * [[file:../modelos.org::A função =atualizar= tem a assinatura][modelos: A função atualizar tem a assinatura]] (o scan), p. 1530
-- Frase: “No Código [...], o valor se define sobre esse fluxo, com o
-  =scan= do RxJS, uma variação do /fold/ (Zimmerle; Gama, 2025, p. 1530),
-  e nenhuma variável o guarda.”
+- Frase: “[...] o valor se define sobre esse fluxo com o =scan=, uma
+  variação do /fold/ (Zimmerle; Gama, 2025, p. 1530), que recebe a mesma
+  =atualizar=; nenhuma variável o guarda.”
 - Trecho: “users are encouraged to use either reduce or scan, a variation
   of the general FP combinator fold, to express the functionality.”
 - Lido em: =acervo/zimmerle2025-pr-api-usability.pdf=, p. 25 do PDF.

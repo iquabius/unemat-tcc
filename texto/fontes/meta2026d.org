@@ -1,14 +1,14 @@
 #+title: meta2026d: Meta Platforms (2026), useReducer
 #+startup: overview
 
-* [[file:../modelos.org::Um contador mostra os três modos da \[\[gls:orquestracao\]\]][modelos: Um contador mostra os três modos da orquestração]] (o reducer)
-- Frase: “Ela faz o papel da função =update= da arquitetura do Elm [...] e
+* [[file:../modelos.org::Um cronômetro mostra os quatro modos da \[\[gls:orquestracao\]\]][modelos: Um cronômetro mostra os quatro modos da orquestração]] (o reducer)
+- Frase: “A =atualizar= faz o papel da função =update= da arquitetura do Elm [...] e
   do /reducer/ que o =useReducer= do React recebe (Meta Platforms, 2026d).”
 - Trecho: “reducer: The reducer function that specifies how the state gets
   updated. It must be pure, should take the state and action as arguments,
   and should return the next state.”
 - Lido em: =acervo/paginas-web/react2026-usereducer.md=.
-- Observação: o código do contador chama a função pura no /callback/, sem
+- Observação: o código do cronômetro chama a função pura no /callback/, sem
   o =useReducer=, para mudar só a orquestração (decisão 7 do autor,
   2026-11-01).
 - Conferido: 2026-11-01.

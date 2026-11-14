@@ -5,7 +5,7 @@
 - Frase: “A função =atualizar= tem a assinatura da que se passa ao
   =reduce= dos /arrays/, do valor acumulado e de um elemento para o valor
   seguinte (Abramov, 2015, 15 min 44 s), e é essa ideia que a acumulação
-  leva ao fluxo dos cliques.”
+  leva ao fluxo dos eventos.”
 - Trecho: “Flux store is how state is transformed by an action. It takes
   state an action and returns the new state.” (15 min 23 s); “So state
   action to state this looks like a a lot like another signature uh

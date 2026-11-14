@@ -619,26 +619,43 @@ Nos dez projetos React mais populares do GitHub, o primeiro aparece 41 vezes,
 em sete projetos, e o segundo, 26 vezes, em cinco
 \cite[p. 71-72]{ferreira2023}.
 
-Um contador mostra os três modos da \gls{orquestracao} que o \gls{nucleo}
-percorre, com a tela escrita do mesmo jeito nos três, para só a
-\gls{orquestracao} mudar.
-Nos três, \texttt{botao} e \texttt{caixa} são o botão e o elemento que mostra o valor.
-No Código \ref{code:contador-atribuicao}, por atribuição, o \emph{callback} do
-clique soma um à variável.
-No Código \ref{code:contador-mensagem}, por mensagem, o clique vira uma
-mensagem que uma função pura, \texttt{atualizar}, transforma no valor seguinte.
-Ela faz o papel da função \texttt{update} da arquitetura do Elm, que recebe a
-mensagem e o estado anterior e devolve o estado seguinte
+Um cronômetro mostra os quatro modos da \gls{orquestracao} que o
+\gls{nucleo} percorre, com a tela escrita do mesmo jeito nos quatro, para só
+a \gls{orquestracao} mudar.
+É o do Código \ref{code:cronometro-callbacks}: os segundos contam desde que
+a tela abre, e o botão Zerar os leva de volta a zero
+\cite[p. 2]{meyerovich2009}.
+No Código \ref{code:cronometro-atribuicao}, por atribuição, o \emph{callback} do
+relógio soma um à variável \texttt{decorrido}, o do clique a zera, e os dois escrevem
+a tela.
+Nele, e também nos modos por mensagem e por acumulação, o clique não reinicia
+o relógio: o tique seguinte vem no ritmo do \texttt{setInterval}, e a primeira
+contagem depois do Zerar pode vir em menos de um segundo, como no Código
+\ref{code:cronometro-callbacks} \cite[p. 2]{meyerovich2009}.
+No Código \ref{code:cronometro-sequencial-effect}, na sequencial, escrita
+com o Effect, o laço espera, com o \texttt{Effect.race}, o que vier primeiro, o fim
+do segundo ou o clique, e só então a linha seguinte soma um ou zera: como no
+Código \ref{code:cronometro-sequencial}, a ordem das linhas acompanha a do
+comportamento.
+Quando o clique vem primeiro, o Effect interrompe a espera do segundo
+\cite{effect2026}, e a contagem recomeça do clique.
+No Código \ref{code:cronometro-mensagem}, por mensagem, o tique e o clique
+viram mensagens que uma função pura, \texttt{atualizar}, transforma no valor
+seguinte, e só a função \texttt{despachar} grava o valor e escreve a tela.
+A \texttt{atualizar} faz o papel da função \texttt{update} da arquitetura do Elm, que recebe
+a mensagem e o estado anterior e devolve o estado seguinte
 \cite[p. 14:4-14:5]{fowler2020}, e do \emph{reducer} que o \texttt{useReducer} do React
 recebe \cite{meta2026d}.
 
 A função \texttt{atualizar} tem a assinatura da que se passa ao \texttt{reduce} dos
 \emph{arrays}, do valor acumulado e de um elemento para o valor seguinte
 \cite[15 min 44 s]{abramov2015}, e é essa ideia que a acumulação leva ao
-fluxo dos cliques.
-No Código \ref{code:contador-acumulacao}, o valor se define sobre esse
-fluxo, com o \texttt{scan} do RxJS, uma variação do \emph{fold}
-\cite[p. 1530]{zimmerle2025}, e nenhuma variável o guarda.
+fluxo dos eventos.
+No Código \ref{code:cronometro-acumulacao}, o \texttt{merge} do RxJS junta num
+fluxo os tiques e os cliques, já como mensagens, e o valor se define sobre
+esse fluxo com o \texttt{scan}, uma variação do \emph{fold}
+\cite[p. 1530]{zimmerle2025}, que recebe a mesma \texttt{atualizar}; nenhuma
+variável o guarda.
 Para \textcite[19 min 12 s]{staltz2015}, quem quer saber como esse valor
 muda não precisa procurar no código onde se escreve a atualização dele: basta
 ler a declaração.
@@ -667,50 +684,158 @@ arquitetura do Elm, linguagem que deixou a \gls{pfr} por ela
 \gls{orquestracao} sem trazer outro princípio.
 
 \begin{listing}[htbp]
-\caption{\label{code:contador-atribuicao}O contador com a orquestração por atribuição.}
-\begin{minted}[]{typescript}
-let valor = 0;
-botao.addEventListener("click", () => {
-  valor = valor + 1;
-  caixa.textContent = String(valor);
-});
+\caption{\label{code:cronometro-atribuicao}O cronômetro do Código~\ref{code:cronometro-callbacks} adaptado à orquestração por atribuição.}
+\begin{minted}[]{html}
+<html>
+  <head>
+    <script type="module">
+      const botao = document.getElementById("zerar");
+      const caixa = document.getElementById("decorrido");
+
+      let decorrido = 0;
+      caixa.textContent = String(decorrido);
+
+      setInterval(() => {
+        decorrido = decorrido + 1;
+        caixa.textContent = String(decorrido);
+      }, 1000);
+
+      botao.addEventListener("click", () => {
+        decorrido = 0;
+        caixa.textContent = String(decorrido);
+      });
+    </script>
+  </head>
+  <body>
+    <div>Segundos: <span id="decorrido"></span></div>
+    <button id="zerar">Zerar</button>
+  </body>
+</html>
 \end{minted}
-{\centering\small Fonte: elaborado pelo autor.\par}
+{\centering\small Fonte: adaptado de \textcite[p.~2]{meyerovich2009}.\par}
 \end{listing}
 
 \begin{listing}[htbp]
-\caption{\label{code:contador-mensagem}O contador com a orquestração por mensagem.}
-\begin{minted}[]{typescript}
-type Mensagem = { tipo: "incrementar" };
+\caption{\label{code:cronometro-sequencial-effect}O cronômetro do Código~\ref{code:cronometro-callbacks} adaptado à orquestração sequencial, com o Effect.}
+\begin{minted}[]{html}
+<html>
+  <head>
+    <script type="importmap">
+      { "imports": { "effect": "https://esm.sh/effect@4.1.4" } }
+    </script>
+    <script type="module">
+      import { Effect } from "effect";
+      const botao = document.getElementById("zerar");
+      const caixa = document.getElementById("decorrido");
 
-function atualizar(valor: number, mensagem: Mensagem): number {
-  switch (mensagem.tipo) {
-    case "incrementar":
-      return valor + 1;
-  }
-}
+      const clique = Effect.callback((resume) => {
+        const tratar = () => resume(Effect.void);
+        botao.addEventListener("click", tratar, { once: true });
+        return Effect.sync(() => botao.removeEventListener("click", tratar));
+      });
 
-let valor = 0;
-botao.addEventListener("click", () => {
-  valor = atualizar(valor, { tipo: "incrementar" });
-  caixa.textContent = String(valor);
-});
+      const cronometro = Effect.gen(function* () {
+        let decorrido = 0;
+        while (true) {
+          caixa.textContent = String(decorrido);
+          const evento = yield* Effect.race(
+            Effect.as(Effect.sleep("1 second"), "tique"),
+            Effect.as(clique, "zerar"),
+          );
+          decorrido = evento === "tique" ? decorrido + 1 : 0;
+        }
+      });
+
+      Effect.runFork(cronometro);
+    </script>
+  </head>
+  <body>
+    <div>Segundos: <span id="decorrido"></span></div>
+    <button id="zerar">Zerar</button>
+  </body>
+</html>
 \end{minted}
-{\centering\small Fonte: elaborado pelo autor.\par}
+{\centering\small Fonte: adaptado de \textcite[p.~2]{meyerovich2009}.\par}
 \end{listing}
 
 \begin{listing}[htbp]
-\caption{\label{code:contador-acumulacao}O contador com a orquestração por acumulação, no RxJS.}
-\begin{minted}[]{typescript}
-import { fromEvent, scan } from "rxjs";
+\caption{\label{code:cronometro-mensagem}O cronômetro do Código~\ref{code:cronometro-callbacks} adaptado à orquestração por mensagem.}
+\begin{minted}[]{html}
+<html>
+  <head>
+    <script type="module">
+      const botao = document.getElementById("zerar");
+      const caixa = document.getElementById("decorrido");
 
-fromEvent(botao, "click")
-  .pipe(scan((valor) => valor + 1, 0))
-  .subscribe((valor) => {
-    caixa.textContent = String(valor);
-  });
+      function atualizar(decorrido, mensagem) {
+        switch (mensagem.tipo) {
+          case "tique":
+            return decorrido + 1;
+          case "zerar":
+            return 0;
+        }
+      }
+
+      let decorrido = 0;
+      caixa.textContent = String(decorrido);
+
+      function despachar(mensagem) {
+        decorrido = atualizar(decorrido, mensagem);
+        caixa.textContent = String(decorrido);
+      }
+
+      setInterval(() => despachar({ tipo: "tique" }), 1000);
+      botao.addEventListener("click", () => despachar({ tipo: "zerar" }));
+    </script>
+  </head>
+  <body>
+    <div>Segundos: <span id="decorrido"></span></div>
+    <button id="zerar">Zerar</button>
+  </body>
+</html>
 \end{minted}
-{\centering\small Fonte: elaborado pelo autor.\par}
+{\centering\small Fonte: adaptado de \textcite[p.~2]{meyerovich2009}.\par}
+\end{listing}
+
+\begin{listing}[htbp]
+\caption{\label{code:cronometro-acumulacao}O cronômetro do Código~\ref{code:cronometro-callbacks} adaptado à orquestração por acumulação, com o RxJS.}
+\begin{minted}[]{html}
+<html>
+  <head>
+    <script type="importmap">
+      { "imports": { "rxjs": "https://esm.sh/rxjs@7.8.2" } }
+    </script>
+    <script type="module">
+      import { fromEvent, interval, map, merge, scan, startWith } from "rxjs";
+      const botao = document.getElementById("zerar");
+      const caixa = document.getElementById("decorrido");
+
+      function atualizar(decorrido, mensagem) {
+        switch (mensagem.tipo) {
+          case "tique":
+            return decorrido + 1;
+          case "zerar":
+            return 0;
+        }
+      }
+
+      merge(
+        interval(1000).pipe(map(() => ({ tipo: "tique" }))),
+        fromEvent(botao, "click").pipe(map(() => ({ tipo: "zerar" }))),
+      )
+        .pipe(scan(atualizar, 0), startWith(0))
+        .subscribe((decorrido) => {
+          caixa.textContent = String(decorrido);
+        });
+    </script>
+  </head>
+  <body>
+    <div>Segundos: <span id="decorrido"></span></div>
+    <button id="zerar">Zerar</button>
+  </body>
+</html>
+\end{minted}
+{\centering\small Fonte: adaptado de \textcite[p.~2]{meyerovich2009}.\par}
 \end{listing}
 \section{Dimensões Cognitivas de Notações}
 \label{sec:dcs}

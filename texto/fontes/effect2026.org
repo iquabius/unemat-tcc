@@ -1,0 +1,18 @@
+#+title: effect2026: Effect (2026), Basic Concurrency
+#+startup: overview
+
+* [[file:../modelos.org::Um cronômetro mostra os quatro modos da \[\[gls:orquestracao\]\]][modelos: Um cronômetro mostra os quatro modos da orquestração]] (o race interrompe a espera)
+- Frase: “Quando o clique vem primeiro, o Effect interrompe a espera do
+  segundo (Effect, 2026), e a contagem recomeça do clique.”
+- Trecho: “This function takes two effects and runs them concurrently.
+  The first effect that successfully completes will determine the result
+  of the race, and the other effect will be interrupted.” (seção
+  “Racing”, subseção “race”)
+- Lido em: =acervo/effect2026-concorrencia.mdx=, l. 376-382.
+- Observação: a documentação do =race= no =dist/Effect.d.ts= do pacote
+  4.1.4 diz o mesmo: “If one effect succeeds, the other is interrupted”.
+  Que a contagem recomeça do clique é leitura do código
+  (=texto/codigo/cronometro-sequencial-effect.html=): a volta seguinte
+  do laço começa um =Effect.sleep= novo; rodado no Chromium em
+  2026-11-14.
+- Conferido: 2026-11-14.

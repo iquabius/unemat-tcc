@@ -1,0 +1,44 @@
+<!--
+  O cronômetro com Zerar de Meyerovich et al. (2009, p. 2-3, Fig. 1 e 2),
+  escrito pelo autor na orquestração por atribuição: o tratador do tique e
+  o do clique gravam o valor na variável e escrevem a tela, como na Fig. 1
+  (cronometro-callbacks.js), com os nomes e a página do cronômetro
+  sequencial no Effect (cronometro-sequencial-effect.html), para só a
+  orquestração mudar entre os dois. Ao contrário do Effect, o clique em
+  Zerar não reinicia o setInterval: o tique seguinte vem no ritmo dele, e
+  o primeiro segundo depois do Zerar pode durar menos de 1 s, como o da
+  Fig. 1. Ao contrário da Fig. 1, o Zerar escreve o 0 na tela na hora,
+  sem esperar o tique. O script é módulo, que roda depois de
+  o navegador ler o body, como o do Effect. Formatado pelo Prettier
+  3.9.10 de interfaces-graficas/ e rodado por um servidor HTTP local no
+  Chromium headless do Playwright de interfaces-graficas/, em 2026-11-14:
+  o mostrador marcou 0, 1, 2 e 3, voltou a 0 no clique em Zerar e seguiu
+  com 1, 2 e 3.
+-->
+<!-- #region listagem -->
+<html>
+  <head>
+    <script type="module">
+      const botao = document.getElementById("zerar");
+      const caixa = document.getElementById("decorrido");
+
+      let decorrido = 0;
+      caixa.textContent = String(decorrido);
+
+      setInterval(() => {
+        decorrido = decorrido + 1;
+        caixa.textContent = String(decorrido);
+      }, 1000);
+
+      botao.addEventListener("click", () => {
+        decorrido = 0;
+        caixa.textContent = String(decorrido);
+      });
+    </script>
+  </head>
+  <body>
+    <div>Segundos: <span id="decorrido"></span></div>
+    <button id="zerar">Zerar</button>
+  </body>
+</html>
+<!-- #endregion listagem -->
