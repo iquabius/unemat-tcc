@@ -508,11 +508,15 @@ as pastas da coluna `web-component-effect` vão precisar deles.
   `disconnectedCallback`; no React, o
   `createRoot(conteiner).render(...)` e o `unmount()` da raiz; no Solid,
   o `render(...)`, que já devolve o `dispose`. O `index.html` traz o
-  contêiner, `<main id="raiz" class="<classe do layout>">`. A limpeza
-  ao sair da tela (o `disconnectedCallback`, o retorno do `useEffect`, o
-  `onCleanup`) fica na implementação: é o que se compara. O Contador e a
-  Planilha, sem nada a limpar (ADR 0029), montam direto no
-  `index.html`, sem a página.
+  contêiner, `<main id="raiz" class="<classe do layout>">`; no Contador
+  com reordenação, ele é um `<div id="raiz">`, e a implementação monta o
+  próprio `<main>` dentro dele. A limpeza ao sair da tela (o
+  `disconnectedCallback`, o retorno do `useEffect`, o `onCleanup`) fica
+  na implementação: é o que se compara. O Contador até a versão com
+  lista e a Planilha, que nada abrem, como na primeira rodada (ADR
+  0029), montam direto no `index.html`, sem a página. No Contador com
+  reordenação, a página comum permite conferir o cancelamento do
+  arraste ao sair da tela.
 - Crie o `cenas.mts` da interface (estados a capturar), gere as capturas com
   `npm run capturas -- <interface>` e versione-as no mesmo commit.
 - Implementações web em TypeScript, sem bibliotecas além do que cada
@@ -544,7 +548,8 @@ as pastas da coluna `web-component-effect` vão precisar deles.
   0048): a mesma classe, registrada
   com `customElements.define`, a mesma orquestração e o mesmo gancho de
   montagem da página comum, ou a montagem direta no `index.html` no
-  Contador e na Planilha. A forma de cada parte, abaixo, vem das sete
+  Contador até a versão com lista e na Planilha. A forma de cada parte,
+  abaixo, vem das sete
   implementações (2026-10-25):
   - sem *shadow DOM*: `createRenderRoot()` devolve o próprio elemento,
     para o `estilo.css` comum valer;
