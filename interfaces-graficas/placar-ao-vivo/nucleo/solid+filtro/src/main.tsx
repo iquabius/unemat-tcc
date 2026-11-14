@@ -1,0 +1,209 @@
+import { createEffect, createSignal, For, onCleanup, Show } from "solid-js";
+import { render } from "solid-js/web";
+import {
+  ESPERA_FILTRO_MS,
+  JOGOS,
+  MENSAGENS,
+  URL_DOS_PLACARES,
+  iniciarRelogio,
+  lerLote,
+  formatarAtualizacao,
+  formatarPlacar,
+  formatarTempo,
+  golsNovos,
+  noPalpite,
+  pedirJogos,
+  vizinhoVisivel,
+  type Jogo,
+  type Lote,
+} from "../../../dominio";
+import { hospedar } from "../../../../pagina";
+import "../../../estilo.css";
+
+function PainelDePlacares() {
+  const [pausado, setPausado] = createSignal(false);
+  // Os dois últimos lotes: o atual dá o placar, o anterior, os gols novos.
+  const [lotes, setLotes] = createSignal<{ anterior?: Lote; atual?: Lote }>({});
+  // A hora em que chegou o último lote e a do último tique do relógio.
+  const [chegada, setChegada] = createSignal<number>();
+  const [agora, setAgora] = createSignal(Date.now());
+  // O código do jogo selecionado, nenhum na abertura: a seleção fica presa
+  // ao jogo, e não à posição da linha.
+  const [selecionado, setSelecionado] = createSignal<string>();
+  // Os jogos do resultado do filtro, todos na abertura, sem pedido, e a
+  // espera da busca agendada, que uma edição nova e a saída cancelam: a
+  // tela não a mostra, e o componente executa uma vez só, e por isso ela
+  // fica numa variável, fora dos signals.
+  const [jogos, setJogos] = createSignal<readonly Jogo[]>(JOGOS);
+  let esperaDoFiltro: ReturnType<typeof setTimeout> | undefined;
+  // Os botões que o tratador do outro chama, para passar o foco.
+  let anterior!: HTMLButtonElement;
+  let proximo!: HTMLButtonElement;
+
+  // O efeito roda de novo quando pausado se altera; o onCleanup fecha a
+  // conexão antes disso e quando o painel sai da tela.
+  createEffect(() => {
+    if (pausado()) return;
+    const conexao = new EventSource(URL_DOS_PLACARES);
+    conexao.addEventListener("message", (mensagem) => {
+      const lote = lerLote(mensagem);
+      setLotes(({ atual }) => ({ anterior: atual, atual: lote }));
+      setChegada(Date.now());
+    });
+    onCleanup(() => conexao.close());
+  });
+
+  // O relógio vive com o painel, e não com a conexão: fora do efeito, o
+  // onCleanup o para só quando o painel sai da tela.
+  onCleanup(iniciarRelogio(() => setAgora(Date.now())));
+
+  // A busca agendada não sai depois de o painel sair da tela.
+  onCleanup(() => clearTimeout(esperaDoFiltro));
+
+  // O Enter e o Espaço com o foco na linha a selecionam como o clique; o
+  // preventDefault() impede o Espaço de rolar a página.
+  function teclarNaLinha(evento: KeyboardEvent, codigo: string) {
+    if (evento.key !== "Enter" && evento.key !== " ") return;
+    evento.preventDefault();
+    setSelecionado(codigo);
+  }
+
+  // Só a última edição pede os jogos, ESPERA_FILTRO_MS depois dela, e a
+  // seleção que sai do resultado se limpa.
+  function filtrar(time: string) {
+    clearTimeout(esperaDoFiltro);
+    esperaDoFiltro = setTimeout(() => {
+      const resultado = pedirJogos(time);
+      setJogos(resultado);
+      if (!resultado.some((jogo) => jogo.codigo === selecionado()))
+        setSelecionado(undefined);
+    }, ESPERA_FILTRO_MS);
+  }
+
+  // O botão com o foco que fica desabilitado passa o foco ao outro, para
+  // quem usa o teclado não o perder na página.
+  function andar(passo: -1 | 1) {
+    const [botao, outro] =
+      passo < 0 ? [anterior, proximo] : [proximo, anterior];
+    const codigo = vizinhoVisivel(jogos(), selecionado(), passo);
+    if (codigo === undefined) return;
+    const tinhaFoco = document.activeElement === botao;
+    setSelecionado(codigo);
+    if (tinhaFoco && vizinhoVisivel(jogos(), codigo, passo) === undefined)
+      outro.focus();
+  }
+
+  const situacao = () =>
+    pausado() ? MENSAGENS.pausado : lotes().atual ? "" : MENSAGENS.aguardando;
+  const jogoSelecionado = () =>
+    JOGOS.find(({ codigo }) => codigo === selecionado());
+
+  return (
+    <section class="painel">
+      <p class="situacao" role="status">
+        {situacao()}
+      </p>
+      <p class="atualizacao">{formatarAtualizacao(chegada(), agora())}</p>
+      <label>
+        Time{" "}
+        <input
+          class="filtro"
+          onInput={(evento) => filtrar(evento.currentTarget.value)}
+        />
+      </label>
+      <p class="sem-jogos" hidden={jogos().length > 0}>
+        Nenhum jogo encontrado.
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th>Jogo</th>
+            <th>Placar</th>
+            <th>Tempo</th>
+            <th>Gols novos</th>
+            <th>Palpite</th>
+          </tr>
+        </thead>
+        <tbody>
+          <For each={jogos()}>
+            {(jogo) => {
+              const placar = () => lotes().atual?.[jogo.codigo];
+              return (
+                <tr
+                  classList={{ alerta: noPalpite(jogo, placar()) }}
+                  tabindex="0"
+                  aria-current={
+                    jogo.codigo === selecionado() ? "true" : undefined
+                  }
+                  onClick={() => setSelecionado(jogo.codigo)}
+                  onKeyDown={(evento) => teclarNaLinha(evento, jogo.codigo)}
+                >
+                  <td>{jogo.codigo}</td>
+                  <td>{formatarPlacar(placar())}</td>
+                  <td>{formatarTempo(placar())}</td>
+                  <td>
+                    {golsNovos(lotes().anterior?.[jogo.codigo], placar())}
+                  </td>
+                  <td>{formatarPlacar(jogo.palpite)}</td>
+                </tr>
+              );
+            }}
+          </For>
+        </tbody>
+      </table>
+      <div class="navegacao">
+        <button
+          type="button"
+          class="anterior"
+          ref={anterior}
+          disabled={vizinhoVisivel(jogos(), selecionado(), -1) === undefined}
+          onClick={() => andar(-1)}
+        >
+          <span aria-hidden="true">↑</span> Anterior
+        </button>
+        <button
+          type="button"
+          class="proximo"
+          ref={proximo}
+          disabled={vizinhoVisivel(jogos(), selecionado(), 1) === undefined}
+          onClick={() => andar(1)}
+        >
+          <span aria-hidden="true">↓</span> Próximo
+        </button>
+      </div>
+      <button
+        type="button"
+        class="pausa"
+        onClick={() => setPausado(!pausado())}
+      >
+        {pausado() ? "Retomar" : "Pausar"}
+      </button>
+      <section class="detalhe">
+        <p class="detalhe-jogo">
+          {jogoSelecionado()?.codigo ?? MENSAGENS.semJogo}
+        </p>
+        <Show when={jogoSelecionado()}>
+          {(jogo) => {
+            const placar = () => lotes().atual?.[jogo().codigo];
+            return (
+              <dl>
+                <dt>Placar</dt>
+                <dd>{formatarPlacar(placar())}</dd>
+                <dt>Tempo</dt>
+                <dd>{formatarTempo(placar())}</dd>
+                <dt>Gols novos</dt>
+                <dd>
+                  {golsNovos(lotes().anterior?.[jogo().codigo], placar())}
+                </dd>
+                <dt>Palpite</dt>
+                <dd>{formatarPlacar(jogo().palpite)}</dd>
+              </dl>
+            );
+          }}
+        </Show>
+      </section>
+    </section>
+  );
+}
+
+hospedar((conteiner) => render(() => <PainelDePlacares />, conteiner));
