@@ -1,0 +1,241 @@
+#+TITLE: Contador, Solid com lista e reordenação: registro da mudança
+
+Registro da mudança que criou esta pasta, a reordenação (a segunda da
+segunda rodada do Contador), pela regra de
+=interfaces-graficas/AGENTS.md=, seção "Receita, fontes e registro de
+cada mudança". A pasta partiu de uma cópia de =../solid+lista/=, cujo
+registro está em
+[[file:../solid+lista/README.org][../solid+lista/README.org]].
+
+Refeita em 2026-11-14 sobre a pasta de origem, depois do Web Component
+e do React
+([[file:../react+lista+reordenacao/README.org][../react+lista+reordenacao/README.org]]),
+com o =tsc= e o =npm run conformidade -- contador/solid+lista+reordenacao=
+rodados depois de cada edição; as medidas abaixo são dessas execuções.
+O ambiente é o do registro da origem. Cada cenário que espera um
+elemento que ainda não existe cai por tempo, em 30 s.
+
+* Receita, escrita antes da primeira tecnologia
+
+Escrita em 2026-11-14, antes do Web Component, igual nas quatro
+tecnologias (Web Component, React, Solid e Lit, nessa ordem), a partir
+de =openspec/specs/contador/versoes/reordenacao.md=, de
+=openspec/specs/contador/contrato.md=, de
+=contador/cenarios/reordenacao.ts=, de =contador/cenas/reordenacao.mts=,
+do item da página comum no =interfaces-graficas/AGENTS.md= e da
+marcação que as capturas versionadas fixam (o registro do Web
+Component, seção "O que li antes de editar").
+
+** Objetivo
+
+Os contadores da lista mudam de posição de dois jeitos, sem mudar o
+identificador, o valor, a linha (o mesmo elemento) nem o total. Pelos
+botões "Subir" e "Descer" de cada linha, que movem uma posição, ficam
+indisponíveis nos limites e, depois de a ordem nova chegar à tela,
+devolvem o foco ao botão "+" da linha movida. Pelo arraste da alça de
+cada linha, com mouse ou toque: pressionar a alça começa o gesto,
+mover o ponteiro marca a origem e o alvo, e soltar sobre outra linha
+leva a origem à posição do alvo; soltar fora de uma linha, o
+cancelamento do ponteiro pelo navegador e a saída da tela descartam o
+gesto e as marcas.
+
+** Cenários que a conferem
+
+Requisitos "Reordenação por botões" e "Reordenação por arraste", pelo
+nome do =it=:
+
+- "botões movem a linha e devolvem o foco após a atualização"
+- "arraste move um contador ao alvo sem mudar o total"
+- "soltar fora ou cancelar descarta o gesto"
+- "toque reordena os contadores"
+- "sair da tela descarta o gesto"
+
+E os dois da lista, que não podem quebrar. A cena "reordenado" fixa a
+marcação dos botões e da alça.
+
+** Passos, na ordem
+
+1. Dar à pasta copiada um nome próprio no =package.json=.
+2. Montar a interface pela página comum: o =index.html= com o
+   =<div id="raiz">= e o =main= terminado em =hospedar(montar)=, com o
+   par montar e desmontar da tecnologia, para o teste sair da tela e
+   voltar.
+3. Mover um contador na coleção de uma posição a outra, preservando o
+   identificador e o valor.
+4. Acrescentar a cada linha, depois de "Remover", os botões "Subir" e
+   "Descer" (=class="subir"= e =class="descer"=, nomes acessíveis
+   "Subir contador <id>" e "Descer contador <id>"), indisponíveis no
+   primeiro e no último contador, que movem o contador uma posição e
+   depois devolvem o foco ao =.incrementar= da linha movida.
+5. Acrescentar ao fim de cada linha a alça
+   (=<span class="alca" aria-hidden="true">↕</span>=) e o gesto: o
+   =pointerdown= primário na alça guarda o ponteiro e a origem, e a
+   lista captura o ponteiro; o =pointermove= da lista acha o alvo pela
+   linha sob as coordenadas; a origem leva =data-arrastando=, e o alvo,
+   se for outra linha, =data-alvo=.
+6. Concluir ou descartar o gesto: o =pointerup= sobre uma linha move a
+   origem à posição do alvo, e fora dela não move; o =pointercancel=,
+   o =lostpointercapture= e a saída da tela descartam; nos três casos,
+   as marcas saem.
+
+* Desvio da receita
+
+- O passo 6 diz que a saída da tela descarta o gesto, e nenhuma edição
+  o fez: o =dispose= que o =render(...)= devolve à página comum tira o
+  componente da tela, e a volta cria outro, com o /signal/ do gesto em =null=,
+  como no Web Component e no React. "sair da tela descarta o gesto"
+  passou na edição 5.
+- O passo 2 pediu só o =main.tsx=, como no React: o =index.html= da
+  origem já traz o =<div id="raiz">=.
+
+* O que li antes de editar
+
+- =src/main.tsx= da origem, refeita.
+- O =main.tsx= do React refeito, de que o Solid se lê como um passo, e
+  o que o registro do Web Component lista. No Solid, o contrato pede o
+  /signal/ para o gesto e o =createStore= para a coleção.
+- O item da página comum no =interfaces-graficas/AGENTS.md=: no Solid,
+  o =render(...)=, que já devolve o =dispose=.
+- A marcação, pelo Web Component refeito, que a leu na base da
+  integração.
+
+* Edições, na ordem
+
+Cada edição com a classe (mudança, ou efeito dominó, que só restaura a
+consistência que outra quebrou, ou, fora das medidas, o conserto da
+revisão), e, no dominó e no conserto, a condição que ficou
+falsa e o que a acusou. Todas em =src/main.tsx=, menos a 1. Entre
+parênteses, o =tsc= e a conformidade (7 cenários) logo depois.
+
+1. Cópia da origem e =package.json= com =name=
+   =contador-solid-lista-reordenacao=, medidas juntas. Efeito dominó da
+   cópia: "o nome do /workspace/ é único" (=tsc= limpo; 2 aprovados, 5
+   reprovados).
+2. =hospedar((conteiner) => render(() => <Contador valorInicial={0} />, conteiner));=
+   no lugar do =render(..., document.getElementById("raiz")!)=, e
+   =import { hospedar } from "../../../../pagina";=: dois trechos,
+   medidos juntos, porque o =import= que o React pediu depois do =tsc=
+   aqui entrou junto. Mudança, do passo 2 (=tsc= limpo; os mesmos 2 e
+   5).
+3. O =type Item= e =mover(itens: Item[], id: number, destino: number)=,
+   iguais aos do React. Mudança, do passo 3, que nada chama ainda
+   (=tsc= limpo; os mesmos 2 e 5).
+4. No =<For>=, o =indice=; os botões "Subir" e "Descer", com
+   =disabled={indice() === 0}= e
+   =disabled={indice() === estado.itens.length - 1}=; e
+   =moverPorBotao=, que acha a linha pelo botão,
+   chama =setEstado("itens", (atuais) => mover(atuais, id, destino))=
+   e dá o foco ao =.incrementar= da linha: três trechos, medidos juntos.
+   Mudança, do passo 4 (=tsc= limpo; 3 aprovados, 4 reprovados por
+   tempo, os do arraste).
+5. O =type Gesto= e =alvoDoPonteiro=, iguais aos do React;
+   o =createSignal<Gesto | null>(null)=, a variável =lista= com o =ref=,
+   =pressionar= e =deslocar=; na =<ol>=, o =ref= e o
+   =onPointerMove=; no =<li>=, as marcas; a alça com
+   =onPointerDown={(evento) => pressionar(evento, item.id)}=; e
+   =createSignal= no =import=: seis trechos, medidos juntos. Mudança,
+   do passo 5 (=tsc= limpo; 4 aprovados, 3 reprovados, os mesmos do
+   React na edição 7).
+6. =soltar= e =cancelar=, e na =<ol>= o =onPointerUp=,
+   o =onPointerCancel= e o =onLostPointerCapture=. Mudança, do passo 6
+   (=tsc= limpo; 7 aprovados).
+7. Na revisão do ramo, em 2026-11-14: em =mover=, a conferência =origem
+   < 0 ||= de volta à condição que devolve a mesma coleção, como estava
+   na base da integração e como no React. Conserto da revisão, fora das
+   edições medidas, da edição 3, que escreveu =mover= sem a conferência
+   que as edições 5 e 6 pedem (o gesto que guarda a origem pelo
+   identificador e o =soltar= que a passa a =mover=). A condição que
+   ficou falsa: "a origem do gesto é um item da coleção", na remoção do
+   contador durante o arraste; com a origem em -1, o =splice= tirava o
+   último contador e o punha na posição do alvo. Acusado pela leitura da
+   revisão, e não pelo =tsc= nem por cenário, que não removem durante o
+   arraste (=tsc= limpo; 7 aprovados).
+
+* Repetições
+
+- As mesmas do React: =alvoDoPonteiro(lista, evento.clientX, evento.clientY)=
+  em =deslocar= e =soltar=, o =mover= nos botões e no =soltar=.
+- =setEstado("itens", ...)= em mais dois tratadores, além dos três da
+  lista.
+- Nenhuma repetição dos limites: o =disabled= deriva do =indice()=.
+
+* A ordem forçada e a avaliação progressiva
+
+- O =tsc= ficou limpo em todas as edições: o =import= entrou com o
+  código que o pede (edições 2 e 5), que o React tinha recebido do
+  =tsc= uma edição depois.
+- Os cenários que esperam um elemento ausente caem por tempo, como no
+  Web Component.
+
+* Decisões e APIs
+
+- O foco vai logo depois do =setEstado=, sem o =flushSync= do React: o
+  Solid aplica a alteração do /store/ ao DOM na hora, fora de um
+  =batch=, e a ordem nova já está na tela na linha seguinte. A versão
+  da integração fazia o mesmo, com o botão "+" achado por
+  =querySelector<HTMLButtonElement>(...)= na lista; aqui a linha vem do
+  botão clicado, por =closest("li")=, como no
+  React refeito.
+- A reordenação troca o /array/ por uma cópia reordenada com os mesmos
+  itens do /store/, e o =<For>= conserva a linha de cada um, que ele
+  reconhece pela referência (o mesmo motivo do defeito de propósito do
+  =../solid+lista/README.org=).
+- Os eventos do ponteiro na =<ol>= com =onPointerMove=, =onPointerUp=,
+  =onPointerCancel= e =onLostPointerCapture=, os nomes do JSX do Solid,
+  e não com o =on:pointermove= e os outros da versão da integração, que
+  liga o ouvinte direto no elemento, sem a delegação do Solid: os 7
+  cenários passaram com a forma comum, inclusive com o ponteiro
+  capturado. Pelo =DelegatedEvents= de
+  =node_modules/solid-js/web/dist/web.js:119= (=solid-js= 1.9), o
+  =pointerdown=, o =pointermove= e o =pointerup= são delegados ao
+  documento, e o =pointercancel= e o =lostpointercapture=, que não
+  estão na lista, se ligam no próprio elemento. A documentação do Solid
+  ("Event handlers", nas Fontes) diz o mesmo: os nomes do JSX delegam
+  os eventos da lista dela ao documento, e o =on:= liga o ouvinte como
+  está, no elemento.
+- =mover= devolve a mesma coleção com a origem fora dela, como a
+  versão da integração e o React: a edição 3 o copiou do React sem
+  essa conferência, e a edição 7 a devolveu (o registro do Web
+  Component, seção "Decisões e APIs").
+- O =pointerdown= na alça de cada linha, com o =item.id= no tratador,
+  como no Web Component e no React refeitos, e não na lista por
+  =closest= e =dataset.contador=.
+- O gesto num /signal/, como pede o contrato; a lista numa variável com
+  =ref=, porque o =pressionar= da alça captura o ponteiro nela.
+
+* Fontes
+
+- As do [[file:../solid+lista/README.org][../solid+lista/README.org]]
+  (=<For>=, =createStore= e o caminho do /store/) e as do MDN do
+  [[file:../web-component+lista+reordenacao/README.org][../web-component+lista+reordenacao/README.org]]
+  (a captura do ponteiro) valem aqui.
+- docs.solidjs.com, "Event handlers", seções "Event delegation" e
+  "List of delegated events",
+  [[https://docs.solidjs.com/concepts/components/event-handlers#event-delegation]];
+  lida em 2026-11-14, para a revisão do ramo; a página não declara
+  licença; =solid-js= 1.9; nível 1. Valida os tratadores pelos nomes
+  do JSX (=onPointerMove= e os outros), que o Solid liga ao =document=
+  para os eventos da lista, entre eles o =pointerdown=, o
+  =pointermove= e o =pointerup=, e o =on:pointermove= recusado, que
+  liga o ouvinte como está, no próprio elemento.
+
+* O que o teste pegou
+
+- A ordem e as marcas do arraste até a edição 6, pelos cenários; o
+  =tsc= não acusou nada.
+- Defeito de propósito: =cancelar= com =return= no lugar de
+  =setGesto(null)=. Reprovou "soltar fora ou cancelar descarta o
+  gesto", com =true= no lugar de =false= nas marcas depois do
+  =touchCancel=; os outros 6 passaram, porque =soltar= limpa o gesto
+  por conta própria. Com a linha de volta, os 7 passaram.
+- =npm run capturas -- --conferir contador/solid+lista+reordenacao=:
+  as cenas iguais às versionadas.
+
+* Para o autor confirmar
+
+- Os eventos do ponteiro pela delegação do Solid (=onPointerMove=), no
+  lugar do =on:pointermove= da versão da integração.
+- O =pointerdown= na alça, no lugar da delegação na =<ol>=.
+- Se a especificação ganha um cenário para a remoção do contador
+  durante o arraste, o caso da edição 7.
+- A leitura da marcação na base da integração, pelo Web Component.
