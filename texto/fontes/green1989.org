@@ -27,7 +27,7 @@
   cada coisa acontece”, o que se lê do programa declarativo.
 - Conferido: 2026-11-01.
 
-* [[file:../intro.org::comparou a \[\[gls:poo\]\] e a][intro: Kiss comparou a POO e a PF]], p. 443
+* [[file:../intro.org::fez essa comparação entre][intro: Kiss fez essa comparação entre paradigmas]], p. 443
 - Frase: “Propostas por Green (1989, p. 443), as DCs se aplicam a
   muitos tipos de linguagem, procedurais ou declarativas, e facilitam a
   comparação entre interfaces ou linguagens diferentes.” Segue o “apply

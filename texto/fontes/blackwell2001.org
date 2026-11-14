@@ -13,7 +13,7 @@
   pode encurtar agora que a 2.6 a traz.
 - Conferido: 2026-11-01.
 
-* [[file:../intro.org::comparou a \[\[gls:poo\]\] e a][intro: Kiss comparou a POO e a PF]], p. 328
+* [[file:../intro.org::fez essa comparação entre][intro: Kiss fez essa comparação entre paradigmas]], p. 328
 - Frase: “Elas descrevem a notação junto com o ambiente em que ela se
   edita, como o editor (Blackwell et al., 2001, p. 328).”
 - Trecho: “A notational system contains both a notation and an

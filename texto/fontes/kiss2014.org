@@ -17,9 +17,32 @@
   dominou.
 - Conferido: 2026-11-01.
 
-* [[file:../intro.org::comparou a \[\[gls:poo\]\] e a][intro: Kiss comparou a POO e a PF]], p. v, 11 e 12-14 (a comparação por seis das DCs)
-- Frase: “Kiss (2014, p. v, 11 e 12-14) comparou a POO e a PF em sete
-  interfaces gráficas por seis das DCs.” Abre o parágrafo das DCs desde
+* [[file:../intro.org::As \[\[glspl:abstracao\]\] de uma][intro: As abstrações de uma]], p. 23 e 56 (o toolkit pesou mais)
+- Frase: “Numa comparação entre a POO e a PF em interfaces gráficas, o
+  /toolkit/ pesou mais que as diferenças de paradigma e de linguagem
+  (Kiss, 2014, p. 23 e 56).” Dá ao “Comparar paradigmas, assim, não
+  mostra o que muda entre essas tecnologias” uma prova, além de Van Roy
+  (2009, p. 10), e o parágrafo das DCs retoma a comparação (“fez essa
+  comparação entre paradigmas”) como precedente do instrumento (decisão
+  do autor de 2026-11-13, opção A).
+- Trecho: “As before, the toolkit dominated this evaluation and the
+  paradigms did not come into play once again.” (p. 23); “we can conclude
+  that the toolkit in general played the most crucial role in our case
+  studies. [...] Paradigm and language differences played a more minor
+  role. Still, there were situations where they lead to different
+  results.” (3.10, “Verdict”, p. 56)
+- Lido em: =acervo/kiss2014-oo-fp-gui.pdf=, p. 29 e 62 do PDF (p. 23 e 56).
+- Observação: “pesou mais”, e não “só o toolkit pesou”: no Circle Drawer,
+  o paradigma dominou (p. 56). A mesma afirmação, mais longa, está em
+  modelos.org.
+- Conferido: 2026-11-13.
+
+* [[file:../intro.org::fez essa comparação entre][intro: Kiss fez essa comparação entre paradigmas]], p. v, 11 e 12-14 (a comparação por seis das DCs)
+- Frase: “Kiss (2014, p. v, 11 e 12-14) fez essa comparação entre
+  paradigmas em sete interfaces gráficas por seis das DCs.” Até
+  2026-11-13, “comparou a POO e a PF em sete interfaces gráficas por seis
+  das DCs”; a POO e a PF passaram ao parágrafo anterior, com o resultado
+  de Kiss (decisão do autor, opção A). Abre o parágrafo das DCs desde
   2026-11-13: a troca de assunto, da notação ao instrumento, vem pelo
   trabalho que comparou paradigmas em interfaces gráficas pelas DCs, e
   os outros trabalhos fecham o parágrafo, logo antes da lacuna
@@ -40,7 +63,7 @@
   11 a 14).
 - Conferido: 2026-11-13.
 
-* [[file:../intro.org::comparou a \[\[gls:poo\]\] e a][intro: Kiss comparou a POO e a PF]], p. 5
+* [[file:../intro.org::fez essa comparação entre][intro: Kiss fez essa comparação entre paradigmas]], p. 5
 - Frase: “Aqui, como em Kiss, descrevem as propriedades da notação que
   pesam na compreensão e na manutenção: a usabilidade dela, para quem
   programa. O projeto da interface e a usabilidade dela para quem a usa
