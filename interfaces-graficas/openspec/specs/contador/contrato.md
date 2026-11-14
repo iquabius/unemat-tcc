@@ -7,31 +7,37 @@ O comportamento de cada versão está no `spec.md` e em `versoes/`.
 
 Na primeira rodada, o componente deve guardar o valor inicial recebido
 da página. Com a lista, deve guardar a coleção ordenada com
-identificador e valor por contador e o próximo identificador.
+identificador e valor por contador e o próximo identificador. Com a
+reordenação, deve guardar também o ponteiro ativo, a origem e o alvo
+durante o gesto.
 
 - **Web Component**. Campos privados e atributo `valor-inicial`.
 - **Lit**. `@state()` para o estado que chega à tela e atributo
   `valor-inicial`.
 - **React**. `useState` para o estado que chega à tela e propriedade
   `valorInicial`.
-- **Solid**. Sinal para o valor da primeira rodada,
+- **Solid**. Sinal para o valor da primeira rodada e para o gesto,
   `createStore` para a coleção e propriedade `valorInicial`.
 
 ## Derivado
 
 Com a lista, a soma deve derivar dos valores, sem estado próprio
-(React, *You Might Not Need an Effect*).
+(React, *You Might Not Need an Effect*). Com a reordenação, a
+indisponibilidade dos botões deve derivar da posição atual do item.
 
 ## Eventos
 
 O componente deve tratar o incremento e, com a lista, a adição e a
-remoção.
+remoção. Com a reordenação, deve mover o item pelos botões ou pela
+sequência de eventos do ponteiro. A lista deve capturar o ponteiro e
+o alvo deve vir da linha sob as coordenadas (MDN, *Pointer events*).
 
 ## Tela
 
 O valor deve aparecer no `<output>`. Com a lista, o total deve ficar
 em seu próprio `<output>` e cada linha deve acompanhar a identidade
-do contador.
+do contador. Após mover por botão, o foco deve ir ao incremento do
+contador movido depois de a nova ordem chegar ao DOM.
 
 - **Web Component**. Conserva os nós e atualiza o DOM explicitamente.
 - **Lit**. Usa `repeat` com chave pelo identificador.

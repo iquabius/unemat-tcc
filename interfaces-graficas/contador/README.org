@@ -5,9 +5,11 @@ Na primeira rodada, um número e um botão "+". É o /Counter/ do
 estado e à tela, sem exigência de coordenação própria, que mostra o
 mínimo de código que cada tecnologia pede para uma interface: a base da
 primeira leitura (ADR 0002). A segunda rodada acrescenta a lista com
-um total derivado.
+total e a reordenação.
 
 O estado e a coordenação ficam no código de cada implementação.
+A versão com reordenação usa a página comum para que o teste
+possa sair da tela durante o arraste e conferir o cancelamento.
 
 A especificação viva está em
 =interfaces-graficas/openspec/specs/contador/spec.md=. O teste compõe
