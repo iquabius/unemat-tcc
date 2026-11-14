@@ -450,6 +450,11 @@ trabalhos relacionados.
   atribuição não altera o estado [[cite:lee2025][p. 289:2]]: passa o valor de
   =agora= a =setInicio=, a função que o =useState= devolve, e cada chamada
   aciona uma nova renderização cite:meta2026g.
+  Os dois cronômetros encerram o relógio quando o componente sai da tela: no
+  React, no Código [[ref:code:cronometro-react]], a função que o efeito devolve
+  chama o =clearInterval=, e o React a executa quando o componente é desmontado
+  cite:meta2026j; no Solid, no Código [[ref:code:cronometro-solid]], a mesma
+  chamada vai no =onCleanup=, que roda nesse mesmo momento cite:solidjs2026e.
 
   #+CAPTION: O cronômetro do Código\nbsp{}\ref{code:cronometro-solid} escrito em React.
   #+NAME: code:cronometro-react

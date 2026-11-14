@@ -1,0 +1,19 @@
+#+title: meta2026j: Meta Platforms (2026), Sincronizando com Efeitos
+#+startup: overview
+
+* [[file:../modelos.org::põem o React entre as bibliotecas][modelos: põem o React entre as bibliotecas]], sem página (a limpeza do relógio)
+- Frase: “[...] no React, a função que o efeito devolve chama o
+  =clearInterval=, e o React a executa quando o componente é desmontado
+  (Meta Platforms, 2026j) [...]”
+- Trecho: “O React chamará sua função de limpeza cada vez antes que o
+  Efeito seja executado novamente, e uma última vez quando o componente
+  desmontar (for removido).” (etapa 3, “Adicione limpeza, se
+  necessário”); no desafio “Corrigir um intervalo que dispara duas
+  vezes”, o Counter corrigido com =return () =>
+  clearInterval(intervalId);=
+- Lido em: =acervo/meta2026j-sincronizando-efeitos.md=, l. 545 e
+  1407-1423.
+- Observação: que a função devolvida chama o =clearInterval= é leitura
+  do =code:cronometro-react= (=texto/codigo/cronometro-react.jsx=, l.
+  17-21); a fonte sustenta quando o React a executa.
+- Conferido: 2026-11-14.

@@ -1,0 +1,14 @@
+#+title: solidjs2026e: SolidJS (2026), onCleanup
+#+startup: overview
+
+* [[file:../modelos.org::põem o React entre as bibliotecas][modelos: põem o React entre as bibliotecas]], sem página (o onCleanup)
+- Frase: “[...] no Solid, a mesma chamada vai no =onCleanup=, que roda
+  nesse mesmo momento (SolidJS, 2026e).”
+- Trecho: “In a component, the cleanup runs when that component is
+  unmounted.” (seção “Behavior”)
+- Lido em: =acervo/solidjs2026e-on-cleanup.mdx=.
+- Observação: “nesse mesmo momento” retoma “quando o componente é
+  desmontado” da oração do React; o =onCleanup= do
+  =code:cronometro-solid= está em =texto/codigo/cronometro-solid.jsx=,
+  l. 16.
+- Conferido: 2026-11-14.
