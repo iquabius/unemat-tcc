@@ -72,11 +72,32 @@ body {
   text-align: center;
 }
 
-.lista-contadores .remover {
+.lista-contadores .remover,
+.lista-contadores .subir,
+.lista-contadores .descer {
   min-inline-size: 6rem;
 }
 
 .lista-contadores output {
   padding: 0.25rem 0.5rem;
   background: #2e4d24;
+}
+
+.lista-contadores .alca {
+  display: grid;
+  place-items: center;
+  min-width: 2rem;
+  min-height: 2rem;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+
+.lista-contadores [data-arrastando] {
+  opacity: 0.65;
+}
+
+.lista-contadores [data-alvo] {
+  outline: 2px solid #f5d33b;
+  outline-offset: -2px;
 }
