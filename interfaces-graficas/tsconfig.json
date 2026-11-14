@@ -4,5 +4,10 @@
     "allowImportingTsExtensions": true,
     "types": ["node"]
   },
-  "include": ["*.mts", "conformidade", "*/conformidade.test.ts"]
+  "include": [
+    "*.mts",
+    "conformidade",
+    "*/conformidade.test.ts",
+    "*/cenarios/*.ts"
+  ]
 }

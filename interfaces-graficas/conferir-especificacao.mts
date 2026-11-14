@@ -9,7 +9,7 @@
 // outros avisos aparecem, e um item inválido faz o script falhar.
 //
 // O nome do requisito (### Requirement: <nome> em
-// openspec/specs/<interface>/spec.md) é o de um requisito("<nome>", ...) no
+// spec.md ou na especificação do módulo) é o de um requisito("<nome>", ...) no
 // teste de conformidade da interface, e o nome de cada cenário do requisito
 // (#### Scenario: <nome>) é o de um it("<nome>", ...) dentro dele. Cada
 // arquivo de teste tem de ter todos os requisitos e cenários, só eles, e
@@ -37,7 +37,16 @@ import { spawnSync } from "node:child_process";
 import { existsSync } from "node:fs";
 import { readdir } from "node:fs/promises";
 import path from "node:path";
-import { SPECS, lerEspecificacao } from "./especificacao.mts";
+import {
+  SPECS,
+  type Especificacao,
+  chaveDoCenario,
+  comporEspecificacao,
+  especificacaoDoModulo,
+  lerEspecificacao,
+  mudancasDaEspecificacao,
+} from "./especificacao.mts";
+import { implementacoes, mudancasDa } from "./implementacoes-web.mts";
 
 const IMPLEMENTACOES = import.meta.dirname;
 const BIN = path.join(IMPLEMENTACOES, "node_modules", ".bin");
@@ -157,6 +166,7 @@ const achados = scan.stdout
   .split("\n")
   .filter(Boolean)
   .map((linha) => JSON.parse(linha) as Achado);
+const versoes = await implementacoes([]);
 
 for (const gui of guis) {
   const arquivoSpec = path.join(SPECS, gui, "spec.md");
@@ -166,17 +176,6 @@ for (const gui of guis) {
     );
     continue;
   }
-  const especificacao = await lerEspecificacao(gui);
-  const { requisitos } = especificacao;
-  // O requisito de cada cenário, pelo nome do cenário.
-  const cenarios = new Map(
-    especificacao.cenarios.map(({ requisito, nome }) => [nome, requisito]),
-  );
-  const nomesDosCenarios = especificacao.cenarios.map(({ nome }) => nome);
-  for (const nome of repetidos(nomesDosCenarios)) {
-    problemas.push(`${gui}: cenário repetido no spec.md: "${nome}"`);
-  }
-
   // De cada it, o nome e o requisito que o contém (null, fora de todos).
   const testes: {
     arquivo: string;
@@ -195,7 +194,8 @@ for (const gui of guis) {
         DE_REQUISITO.has(a.ruleId) ||
         a.metaVariables.single.F?.text === "requisito",
     );
-    if (!chamaRequisito) continue;
+    if (!chamaRequisito && path.dirname(arquivo) !== path.join(gui, "cenarios"))
+      continue;
     const its: [string, string | null][] = [];
     const reqs: string[] = [];
     for (const { ruleId, message, range, metaVariables } of doArquivo) {
@@ -217,10 +217,82 @@ for (const gui of guis) {
     testes.push({ arquivo, its, reqs });
   }
 
-  if (!testes.some((t) => path.dirname(t.arquivo) === gui)) {
+  if (!existsSync(path.join(IMPLEMENTACOES, gui, "conformidade.test.ts"))) {
     problemas.push(`${gui}: falta o teste de conformidade em ${gui}/`);
   }
+  const pasta = path.join(gui, "cenarios");
+  const ordem = await mudancasDaEspecificacao(gui);
+  const modulos = new Set([
+    "base",
+    ...ordem,
+    ...versoes.filter(([g]) => g === gui).flatMap(([, v]) => mudancasDa(v)),
+  ]);
+  const pastaCenarios = path.join(IMPLEMENTACOES, pasta);
+  if (existsSync(pastaCenarios)) {
+    for (const nome of await readdir(pastaCenarios)) {
+      if (/^[a-z]+\.ts$/.test(nome)) modulos.add(path.basename(nome, ".ts"));
+    }
+  }
+  const pastaVersoes = path.join(SPECS, gui, "versoes");
+  if (existsSync(pastaVersoes)) {
+    for (const nome of await readdir(pastaVersoes)) {
+      if (/^[a-z]+\.md$/.test(nome)) modulos.add(path.basename(nome, ".md"));
+    }
+  }
+  const viva = await lerEspecificacao(gui);
+  const especificacoes = new Map<string, Especificacao>();
+  for (const modulo of modulos) {
+    const arquivo = path.join(pasta, `${modulo}.ts`);
+    if (!testes.some((t) => t.arquivo === arquivo)) {
+      if (!existsSync(path.join(IMPLEMENTACOES, arquivo))) {
+        problemas.push(`${arquivo}: falta o módulo de cenários`);
+        continue;
+      }
+      testes.push({ arquivo, its: [], reqs: [] });
+    }
+    especificacoes.set(arquivo, await especificacaoDoModulo(gui, modulo));
+  }
+  for (const nome of repetidos(viva.cenarios.map((c) => c.nome))) {
+    problemas.push(`${gui}: cenário repetido no spec.md: "${nome}"`);
+  }
+  if (
+    ["base", ...ordem].every((m) =>
+      especificacoes.has(path.join(pasta, `${m}.ts`)),
+    )
+  ) {
+    const composta = await comporEspecificacao(gui, ["base", ...ordem]);
+    const atual = new Set([
+      ...viva.requisitos.map((r) => JSON.stringify([r])),
+      ...viva.cenarios.map(({ requisito, nome }) =>
+        chaveDoCenario(requisito, nome),
+      ),
+    ]);
+    const esperada = new Set(
+      [...composta].flatMap(([req, cenarios]) => [
+        JSON.stringify([req]),
+        ...[...cenarios.keys()].map((nome) => chaveDoCenario(req, nome)),
+      ]),
+    );
+    for (const chave of atual) {
+      if (!esperada.has(chave))
+        problemas.push(`${gui}: só no spec.md: ${chave}`);
+    }
+    for (const chave of esperada) {
+      if (!atual.has(chave))
+        problemas.push(`${gui}: só na composição dos módulos: ${chave}`);
+    }
+  }
   for (const { arquivo, its, reqs } of testes) {
+    const { requisitos, cenarios: lista } = especificacoes.get(arquivo) ?? viva;
+    const cenarios = new Map(
+      lista.map(({ requisito, nome }) => [nome, requisito]),
+    );
+    const nomesDosCenarios = lista.map(({ nome }) => nome);
+    for (const nome of repetidos(nomesDosCenarios)) {
+      problemas.push(
+        `${arquivo}: cenário repetido na especificação: "${nome}"`,
+      );
+    }
     const nomes = its.map(([nome]) => nome);
     for (const nome of requisitos.filter((r) => !reqs.includes(r))) {
       problemas.push(`${arquivo}: falta o requisito "${nome}"`);
@@ -255,7 +327,7 @@ for (const gui of guis) {
   }
 
   console.log(
-    `${gui}: ${requisitos.length} requisitos, ${nomesDosCenarios.length} cenários, ${testes.length} testes de conformidade`,
+    `${gui}: ${viva.requisitos.length} requisitos, ${viva.cenarios.length} cenários, ${testes.length} módulos de conformidade`,
   );
 }
 

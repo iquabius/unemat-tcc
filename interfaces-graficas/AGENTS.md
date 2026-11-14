@@ -110,15 +110,16 @@ pelo `npm run openspec -- <comando>`, que desliga a telemetria; o
 `npm run conferir-especificacao`, de `interfaces-graficas/`, roda o
 `openspec validate --all` e confere, em todo arquivo de
 `interfaces-graficas/<interface>/` que chama `requisito(...)`, que os
-requisitos e os `it` são os requisitos e os cenários da especificação
-viva, cada cenário no seu requisito; o de `autorais/` não é conferido.
+requisitos e os `it` correspondem à especificação do módulo de cenários
+ou à especificação viva nos demais arquivos. Cada cenário fica no seu
+requisito. O comando exclui `autorais/`.
 Rode-o antes de cada commit que mexa numa especificação ou num teste de
 conformidade.
 
 As chamadas de `requisito` e de `it`, com os nomes, vêm das regras do
 ast-grep 0.51.1 (`@ast-grep/cli`, fixado no `package.json`), em
 `ast-grep/regras/`, com a configuração no `sgconfig.yml`; o
-TypeScript do conferidor só as compara com o `spec.md` (decisão do
+TypeScript do conferidor compara os achados com a especificação (decisão do
 autor de 2026-11-10, tcc-kyqf). Cada regra tem os casos `valid` e
 `invalid` em `ast-grep/testes/`, e o `__snapshots__` de lá guarda o
 trecho que cada caso acha, como o requisito que contém o `it`. Mudou
@@ -190,9 +191,8 @@ rodada (ADR 0030).
 Cada versão, um nó do grafo das versões, é uma pasta, com o teste
 dela, e a saída de cada comparação vem do `git diff --no-index` entre
 duas pastas e se grava num `.diff`, sem commit nem ramo por versão
-(ADR 0050). As regras abaixo são decisões do autor de 2026-11-10
-(tcc-q8bi); os scripts passam a segui-las com a tcc-p5s6, e nenhuma
-pasta de versão se cria antes dela.
+(ADR 0050). As regras abaixo seguem as decisões do autor de 2026-11-10
+(tcc-q8bi).
 
 - **A pasta.** A versão fica ao lado da pasta da tecnologia, no mesmo
   grupo, com as mudanças que ela tem depois de "+", na ordem da lista
@@ -208,16 +208,26 @@ pasta de versão se cria antes dela.
 - **O que fica na interface.** O `dominio.ts` e o `estilo.css` são um
   por interface e só crescem: a regra que uma mudança altera ganha um
   nome novo, e o antigo fica enquanto uma pasta o usar.
-- **O teste de cada versão.** O `teste-de-conformidade.js` guarda só a
-  parte que executa (o relógio falso, o escoar, os ajudantes e o
-  `conferir`), e os cenários vão a um módulo por mudança, em
-  `<interface>/cenarios/`: o `base.js`, com os da primeira rodada, e um
-  por mudança (`lembrar.js`), cada um uma função async que recebe os
-  ajudantes. A pasta roda a base e os módulos das mudanças do nome
-  dela, e o módulo da mudança que altera um cenário da base diz qual
-  ele substitui. O `npm run conformidade` junta a parte que executa e
-  os módulos, e o `--montar <interface>/<pasta>` imprime o texto que se
-  cola no console. As cenas seguem os cenários: `cenas/<mudança>.mts`.
+- **O teste de cada versão.** O `conformidade.test.ts` monta a suíte do
+  Vitest com `cenarios/base.ts` e os módulos `cenarios/<mudança>.ts`,
+  na ordem do nome da pasta. Cada módulo exporta por padrão uma
+  função que registra os cenários e recebe a tela e a função
+  `requisito`. Use `requisito("Nome", (it) => { ... })`: o `it` recebido
+  registra os cenários que ainda valem. O Vitest dirige o Chromium
+  pelo Playwright.
+  Rode `npm run conformidade -- <interface>/<pasta>` para uma versão.
+- **A especificação por mudança.** Junto do módulo de cenários, grave
+  os requisitos e cenários que a mudança acrescenta ou altera em
+  `openspec/specs/<interface>/versoes/<mudança>.md`, com os títulos
+  `Requirement` e `Scenario`. Um cenário com os mesmos nomes de
+  requisito e cenário substitui o anterior. Use `#### Remove Scenario:
+  <nome>` sob o requisito para retirar um cenário. Use
+  `### Remove Requirement: <nome>` para retirar um requisito inteiro.
+  Para renomear, retire o nome anterior e registre o novo. Ao arquivar a
+  primeira extensão, preserve a especificação anterior em
+  `versoes/base.md`. Liste as mudanças arquivadas em `versoes/ordem.txt`,
+  uma por linha na ordem de composição que reproduz a especificação
+  viva. O conferidor compara as duas nos nomes dos requisitos e cenários.
 - **As capturas.** `capturas/<pasta>-<cena>.png`, e o aviso de captura
   diferente compara só as pastas com as mesmas mudanças.
 - **Os `.diff`.** `<interface>/comparacoes/<origem>..<destino>.diff`
@@ -284,12 +294,13 @@ Passos do *delta spec*:
 2. `npm run conferir-especificacao` e commit da proposta, que o autor
    revisa antes do resto.
 3. Um commit com o módulo de cenários da mudança
-   (`<interface>/cenarios/<mudança>.js`), as cenas dela e os arquivos
+   (`<interface>/cenarios/<mudança>.ts`), a especificação por mudança,
+   as cenas dela e os arquivos
    da interface que citam a regra, que arquiva a mudança:
    `npm run openspec -- archive <nome> --yes` funde o delta em `specs/` e
-   move a pasta para `changes/archive/AAAA-MM-DD-<nome>/`. Assim a
-   especificação viva diz sempre o que os testes conferem; nenhuma
-   pasta tem a mudança ainda, e todas continuam passando.
+   move a pasta para `changes/archive/AAAA-MM-DD-<nome>/`. A especificação
+   viva já inclui a mudança. As versões anteriores continuam a executar os
+   cenários que correspondem às mudanças nos nomes das suas pastas.
 4. Um commit por tecnologia, na mesma ordem em todas (ADR 0029), que
    copia a pasta da versão anterior para a da nova, faz a mudança nela
    pela receita, escreve o `README.org` da pasta (seção seguinte) e
@@ -695,7 +706,7 @@ classe `Tela` com os dela.
 Os cenários se escrevem em *Given-When-Then*, com os blocos do Vitest e
 sem biblioteca de BDD:
 
-- `requisito("<nome>", ...)` é o `### Requirement` do `spec.md`, um
+- `requisito("<nome>", ...)` é o `### Requirement` da especificação, um
   `describe`;
 - `dado`, `quando` e `e` são `describe` aninhados, com a descrição do
   **DADO**, do **QUANDO** e do **E** e o passo no `beforeEach`, que o
@@ -715,14 +726,15 @@ sem biblioteca de BDD:
 O cenário não se foca nem se pula, e nada muda o que conta como
 aprovado. O `it.only`, o `it.skip`, o `it("x", { only: true }, fn)` e o
 `it` sem função reprovam já no `npm run lint` (seção "Formatação"),
-pelas regras `no-focused-tests` e `no-disabled-tests` do Vitest, mas o
+pelas regras do Vitest e pelas restrições sobre o `it` recebido pelo
+módulo de cenários. O
 lint lê a sintaxe e deixa passar formas como o `it.todo`, o `skipIf` e
 as opções numa variável. A garantia vem da execução, que vê o que o
 Vitest de fato rodou, em qualquer forma escrita:
 
 - o `allowOnly: false` do `interfaces-graficas/vitest.config.mts` faz
   falhar o cenário focado;
-- o `conformidade.mts` compara o que rodou com o `spec.md`: em cada
+- o `conformidade.mts` compara o que rodou com a especificação composta: em cada
   tecnologia escolhida, cada cenário (o requisito e o nome) tem de
   rodar uma vez e terminar aprovado. Isso reprova o cenário pulado
   (`skip`, `todo`, `skipIf`, `runIf`, o `ctx.skip()`), o que não
@@ -746,7 +758,7 @@ De `interfaces-graficas/`, o teste roda por um comando, com os filtros
 do `npm run capturas`:
 
 ```sh
-npm run conformidade -- <interface>[/<tecnologia>] ...
+npm run conformidade -- <interface>[/<pasta>] ...
 ```
 
 Sem filtro, roda todas as interfaces. O comando passa os filtros ao
@@ -847,7 +859,8 @@ liga:
   `dist/` e `autorais/` também; o comentário `eslint-disable` que não
   desliga nada é erro (`reportUnusedDisableDirectives`);
 - as regras `no-focused-tests` e `no-disabled-tests` do Vitest, como
-  erro, nos `<interface>/conformidade.test.ts` (seção "Teste de
+  erro, nos `<interface>/conformidade.test.ts` e em
+  `<interface>/cenarios/*.ts` (seção "Teste de
   conformidade na web");
 - um `no-restricted-syntax` contra a `function*`, nos testes de
   conformidade e em `conformidade/` (a mesma seção).

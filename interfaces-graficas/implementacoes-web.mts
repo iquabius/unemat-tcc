@@ -20,6 +20,10 @@ export const TECNOLOGIAS = ["web-component", "react", "lit", "solid"];
 // entorno do núcleo.
 const GRUPOS = ["nucleo", "entorno"];
 
+export function mudancasDa(versao: string): string[] {
+  return versao.split("+").slice(1);
+}
+
 // O projeto da implementação, no grupo em que ela está, ou undefined se a
 // interface não a tem. As capturas de uma interface ficam numa pasta só,
 // pelo nome da tecnologia, e por isso o nome não pode estar em dois grupos.
@@ -53,12 +57,45 @@ export async function implementacoes(
     // não são interfaces.
     if (!existsSync(path.join(IMPLEMENTACOES, "openspec", "specs", gui)))
       continue;
+    const versoes = new Map<string, string>();
+    const gruposDasTecnologias = new Map<string, string>();
+    for (const grupo of GRUPOS) {
+      const pasta = path.join(IMPLEMENTACOES, gui, grupo);
+      if (!existsSync(pasta)) continue;
+      for (const item of await readdir(pasta, { withFileTypes: true })) {
+        if (
+          !item.isDirectory() ||
+          !existsSync(path.join(pasta, item.name, "package.json"))
+        )
+          continue;
+        const [tecnologia, ...mudancas] = item.name.split("+");
+        if (!TECNOLOGIAS.includes(tecnologia)) continue;
+        if (
+          mudancas.some((m) => !/^[a-z]+$/.test(m) || m === "base") ||
+          new Set(mudancas).size !== mudancas.length
+        )
+          throw new Error(`${gui}/${item.name}: nome de versão inválido`);
+        if (versoes.has(item.name))
+          throw new Error(`${gui}/${item.name} está em mais de um grupo`);
+        if (
+          gruposDasTecnologias.has(tecnologia) &&
+          gruposDasTecnologias.get(tecnologia) !== grupo
+        )
+          throw new Error(
+            `${gui}/${item.name}: versão fora do grupo da tecnologia`,
+          );
+        versoes.set(item.name, tecnologia);
+        gruposDasTecnologias.set(tecnologia, grupo);
+      }
+    }
+    const nomes = [...versoes.keys()].sort();
     for (const tecnologia of TECNOLOGIAS) {
-      if (!projetoDa(gui, tecnologia)) continue;
-      const escolhido =
-        filtros.length === 0 ||
-        filtros.some((f) => f === gui || f === `${gui}/${tecnologia}`);
-      if (escolhido) lista.push([gui, tecnologia]);
+      for (const versao of nomes.filter((v) => versoes.get(v) === tecnologia)) {
+        const escolhido =
+          filtros.length === 0 ||
+          filtros.some((f) => f === gui || f === `${gui}/${versao}`);
+        if (escolhido) lista.push([gui, versao]);
+      }
     }
   }
   return lista;
@@ -116,11 +153,11 @@ export async function construirEServir(
   if (!projeto) throw new Error(`${gui} não tem a implementação ${tecnologia}`);
   execFileSync(
     "npm",
-    ["run", "build", "-w", path.relative(IMPLEMENTACOES, projeto)],
+    ["run", "build", "-w", `./${path.relative(IMPLEMENTACOES, projeto)}`],
     {
       // O package.json dos workspaces fica em interfaces-graficas/.
       cwd: IMPLEMENTACOES,
-      stdio: "ignore",
+      stdio: ["ignore", "ignore", "inherit"],
     },
   );
   const dist = path.join(projeto, "dist");

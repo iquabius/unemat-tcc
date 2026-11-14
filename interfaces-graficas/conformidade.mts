@@ -18,7 +18,12 @@
 import { existsSync } from "node:fs";
 import path from "node:path";
 import { startVitest, type TestCase } from "vitest/node";
-import { SPECS, lerEspecificacao } from "./especificacao.mts";
+import {
+  SPECS,
+  chaveDoCenario,
+  comporEspecificacao,
+  modulosDaVersao,
+} from "./especificacao.mts";
 import { IMPLEMENTACOES, implementacoes } from "./implementacoes-web.mts";
 
 const filtros = process.argv.slice(2);
@@ -54,6 +59,9 @@ const vitest = await startVitest("test", pastas, {
   root: IMPLEMENTACOES,
   run: true,
   watch: false,
+  // Um delta pode deixar um grupo vazio. A conferência abaixo continua
+  // exigindo cada cenário vigente e acusando os que sobrarem.
+  passWithNoTests: true,
 });
 // Todo cenário da especificação tem de rodar uma vez em cada tecnologia
 // escolhida e terminar aprovado, como foi escrito, e nenhum teste da
@@ -81,11 +89,16 @@ function motivo(teste: TestCase): string | null {
 
 // Os cenários de cada interface, como "<requisito> > <cenário>".
 const especificacoes = new Map<string, Set<string>>();
-for (const gui of comTeste) {
-  const { cenarios } = await lerEspecificacao(gui);
+for (const [gui, versao] of lista) {
+  if (!comTeste.includes(gui)) continue;
+  const requisitos = await comporEspecificacao(gui, modulosDaVersao(versao));
   especificacoes.set(
-    gui,
-    new Set(cenarios.map(({ requisito, nome }) => `${requisito} > ${nome}`)),
+    `${gui}/${versao}`,
+    new Set(
+      [...requisitos].flatMap(([requisito, cenarios]) =>
+        [...cenarios.keys()].map((nome) => chaveDoCenario(requisito, nome)),
+      ),
+    ),
   );
 }
 
@@ -100,7 +113,6 @@ const fora: string[] = [];
 const rodados = new Set<string>();
 for (const modulo of vitest?.state.getTestModules() ?? []) {
   const gui = path.basename(path.dirname(modulo.moduleId));
-  const cenarios = especificacoes.get(gui) ?? new Set<string>();
   const avulsos = new Set<string>();
   for (const teste of modulo.children.allTests()) {
     const describes: string[] = [];
@@ -111,9 +123,10 @@ for (const modulo of vitest?.state.getTestModules() ?? []) {
     const [tecnologia, requisito] = describes;
     let porque: string | null;
     if (lista.some(([g, t]) => g === gui && t === tecnologia)) {
-      const cenario = `${requisito} > ${teste.name}`;
+      const cenarios = especificacoes.get(`${gui}/${tecnologia}`);
+      const cenario = chaveDoCenario(requisito, teste.name);
       const chave = `${gui}/${tecnologia} > ${cenario}`;
-      porque = !cenarios.has(cenario)
+      porque = !cenarios?.has(cenario)
         ? "fora da especificação"
         : rodados.has(chave)
           ? "repetido"
@@ -130,9 +143,11 @@ for (const modulo of vitest?.state.getTestModules() ?? []) {
 // vazio) não aparece entre os testes, e o cenário dele falta.
 if (vitest)
   for (const [gui, tecnologia] of lista)
-    for (const cenario of especificacoes.get(gui) ?? [])
+    for (const cenario of especificacoes.get(`${gui}/${tecnologia}`) ?? [])
       if (!rodados.has(`${gui}/${tecnologia} > ${cenario}`))
-        fora.push(`${gui}/${tecnologia} > ${cenario}: não rodou`);
+        fora.push(
+          `${gui}/${tecnologia} > ${(JSON.parse(cenario) as string[]).join(" > ")}: não rodou`,
+        );
 for (const nome of fora) console.error(`ERRO: cenário ${nome}`);
 const falhou =
   !vitest ||

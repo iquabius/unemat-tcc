@@ -24,6 +24,8 @@
 // dentro, de fora para dentro, sobre a página nova: o caminho comum a vários
 // cenários se escreve uma vez, e cada cenário continua isolado dos outros.
 
+import path from "node:path";
+import { pathToFileURL } from "node:url";
 import {
   chromium,
   type Browser,
@@ -31,8 +33,24 @@ import {
   type ElementHandle,
   type Page,
 } from "playwright";
-import { afterAll, afterEach, beforeAll, beforeEach, describe } from "vitest";
-import { construirEServir, implementacoes } from "../implementacoes-web.mts";
+import {
+  afterAll,
+  afterEach,
+  beforeAll,
+  beforeEach,
+  describe,
+  it,
+} from "vitest";
+import {
+  comporEspecificacao,
+  especificacaoDoModulo,
+  modulosDaVersao,
+} from "../especificacao.mts";
+import {
+  IMPLEMENTACOES,
+  construirEServir,
+  implementacoes,
+} from "../implementacoes-web.mts";
 import { instalarRelogioFalso } from "./relogio-falso.ts";
 
 export type Opcoes = {
@@ -229,7 +247,7 @@ export async function emCadaImplementacao<T extends Tela>(
   gui: string,
   tela: T,
   opcoes: Opcoes,
-  corpo: () => void,
+  base: (tela: T, registrar: RegistrarRequisito) => void,
 ): Promise<void> {
   const tecnologias = await tecnologiasDe(gui);
   let navegador: Browser;
@@ -239,6 +257,19 @@ export async function emCadaImplementacao<T extends Tela>(
   afterAll(() => navegador?.close());
 
   for (const tecnologia of tecnologias) {
+    const nomes = modulosDaVersao(tecnologia);
+    const especificacao = await comporEspecificacao(gui, nomes);
+    const declarados = await Promise.all(
+      nomes.map((nome) => especificacaoDoModulo(gui, nome)),
+    );
+    const modulos = new Map([["base", base]]);
+    for (const mudanca of nomes.slice(1)) {
+      const url = pathToFileURL(
+        path.join(IMPLEMENTACOES, gui, "cenarios", `${mudanca}.ts`),
+      );
+      const modulo = (await import(url.href)) as { default: typeof base };
+      modulos.set(mudanca, modulo.default);
+    }
     describe(tecnologia, () => {
       let endereco: string;
       let fechar: () => void = () => {};
@@ -261,10 +292,37 @@ export async function emCadaImplementacao<T extends Tela>(
         tela.pagina = undefined;
         await contexto?.close();
       });
-      corpo();
+      for (const [i, [modulo, registrar]] of [...modulos].entries()) {
+        registrar(tela, (nome, corpo) => {
+          const previstos = especificacao.get(nome);
+          const historicos = new Set(
+            declarados[i].cenarios
+              .filter((c) => c.requisito === nome)
+              .map((c) => c.nome),
+          );
+          const cenario = new Proxy(it, {
+            apply(alvo, contexto, argumentos: unknown[]) {
+              const [titulo] = argumentos;
+              if (
+                typeof titulo === "string" &&
+                historicos.has(titulo) &&
+                previstos?.get(titulo) !== modulo
+              )
+                return;
+              return Reflect.apply(alvo, contexto, argumentos) as unknown;
+            },
+          });
+          requisito(nome, () => corpo(cenario));
+        });
+      }
     });
   }
 }
+
+export type RegistrarRequisito = (
+  nome: string,
+  corpo: (cenario: typeof it) => void,
+) => void;
 
 // Um "### Requirement" da especificação.
 export function requisito(nome: string, corpo: () => void): void {
