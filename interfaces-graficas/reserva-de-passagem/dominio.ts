@@ -56,6 +56,36 @@ function diaEmUTC(data: Date): number {
   return Date.UTC(data.getFullYear(), data.getMonth(), data.getDate());
 }
 
+export function diasEntreDatas(ida: string, volta: string): string | null {
+  const dataDeIda = parsearData(ida);
+  const dataDeVolta = parsearData(volta);
+  if (!dataDeIda || !dataDeVolta || dataDeVolta < dataDeIda) return null;
+  return String((diaEmUTC(dataDeVolta) - diaEmUTC(dataDeIda)) / MS_POR_DIA);
+}
+
+function parsearDias(texto: string): number | null {
+  if (!/^\d+$/.test(texto)) return null;
+  const dias = Number(texto);
+  return Number.isSafeInteger(dias) ? dias : null;
+}
+
+export function voltaPelosDias(ida: string, dias: string): string | null {
+  const dataDeIda = parsearData(ida);
+  const quantidade = parsearDias(dias);
+  return dataDeIda && quantidade !== null
+    ? somarDias(dataDeIda, quantidade)
+    : null;
+}
+
+export function erroDosDias(ida: string, dias: string): string | null {
+  const quantidade = parsearDias(dias);
+  const dataDeIda = parsearData(ida);
+  return quantidade === null ||
+    (dataDeIda && somarDias(dataDeIda, quantidade) === null)
+    ? "Use um número inteiro de dias que resulte em uma data válida."
+    : null;
+}
+
 export function erroDaData(texto: string): string | null {
   return parsearData(texto)
     ? null

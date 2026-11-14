@@ -19,6 +19,10 @@ mostra.
 - **React**: `useState` para os quatro, e `useRef` para o envio.
 - **Solid**: *signals* para os quatro, e uma variável para o envio.
 
+Na versão com duração, Dias guarda o texto editável, inicialmente "0",
+no próprio campo do Web Component e no estado do componente nas outras
+tecnologias, pela mesma primitiva que guarda o texto da volta.
+
 ## Derivado
 
 Os erros das datas, o campo de volta habilitado e o Reservar habilitado
@@ -27,6 +31,9 @@ domínio, e não se guardar à parte.
 
 - **Solid**: num `createMemo` ou numa função, que relê o estado.
 
+Com duração, a disponibilidade de Dias segue a da volta e seu erro
+derivado também entra no cálculo de Reservar.
+
 ## Eventos
 
 O tratador de cada campo deve copiar o valor para o estado; o envio
@@ -34,13 +41,19 @@ ignora o clique durante outro envio, passa a situação a enviando e, na
 resposta, à confirmação da reserva que saiu ou à falha. Editar não
 cancela o envio. A saída da página cancela o envio.
 
-- **Web Component**: o campo já é o estado, e o tratador de cada campo
-  só valida e habilita, sem cópia.
+- **Web Component**: o campo já é o estado. Na primeira rodada, o
+  tratador de cada campo só valida e habilita, sem cópia.
 
 Nas versões com volta empurrada, ao editar a ida, o tratador da ida
 escreve o dia seguinte na volta habilitada se as duas datas forem
 válidas e a ida passar da volta. O domínio só fornece a aritmética de
 calendário.
+
+Com duração, o tratador da ida conserva a regra da volta empurrada.
+Os tratadores da ida, da volta e da ativação de "Ida e volta" calculam
+Dias pelas datas resultantes. O tratador de Dias calcula a volta pela
+ida e pelo texto digitado. Cada tratador preserva o outro campo quando
+o cálculo falha.
 
 ## Tela
 
@@ -51,6 +64,9 @@ não há erro; a região de status fica sempre na página.
 - **Lit**: a condição no *template* (lit.dev, *Conditionals*).
 - **React**: a condição no JSX (react.dev, *Conditional Rendering*).
 - **Solid**: `<Show>`.
+
+Com duração, Dias fica ao lado da volta. Seu erro segue a mesma
+condição de exibição dos erros das datas.
 
 ## Componentes
 

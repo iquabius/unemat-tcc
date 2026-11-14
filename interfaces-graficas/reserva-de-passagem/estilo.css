@@ -24,6 +24,22 @@ body {
   gap: 0.25rem;
 }
 
+.volta-e-dias {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: 0.75rem;
+}
+
+.volta-e-dias > div {
+  display: grid;
+  align-content: start;
+  gap: 0.75rem;
+}
+
+.volta-e-dias input {
+  min-width: 0;
+}
+
 .formulario input,
 .formulario select {
   padding: 0.4rem;
