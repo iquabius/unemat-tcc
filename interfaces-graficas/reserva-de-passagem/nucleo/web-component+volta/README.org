@@ -1,0 +1,182 @@
+#+TITLE: Reserva de Passagem, Web Component com volta empurrada: registro da mudança
+
+Registro da mudança que criou esta pasta, a volta empurrada pela ida
+(a primeira da segunda rodada da Reserva de Passagem), pela regra de
+=interfaces-graficas/AGENTS.md=, seção "Receita, fontes e registro de
+cada mudança". A pasta partiu de uma cópia de =../web-component/=, da
+primeira rodada, que nasceu antes de 2026-11-10 e não tem
+=README.org=; a apresentação da interface está em
+[[file:../../README.org][../../README.org]].
+
+Refeita em 2026-11-14 sobre a pasta de origem, com o =tsc= e o
+=npm run conformidade -- reserva-de-passagem/web-component+volta=
+rodados depois de cada edição; as medidas abaixo são dessas execuções.
+
+* Ambiente
+
+- Agente: Claude Code, no Opus 5.5 com esforço médio, sem servidor de
+  linguagem: os erros de tipo vêm só do =tsc -p= da pasta.
+- TypeScript 6.0.3, Vite 8.3.1, Vitest 5.0.5 e Playwright 1.63.0, do
+  =interfaces-graficas/package-lock.json=; Node 24.21.0.
+
+* Receita, escrita antes da primeira tecnologia
+
+Escrita em 2026-11-14, antes do Web Component, igual nas quatro
+tecnologias (Web Component, React, Solid e Lit, nessa ordem), a partir
+de =openspec/specs/reserva-de-passagem/versoes/volta.md=, de
+=reserva-de-passagem/cenarios/volta.ts=, de
+=reserva-de-passagem/cenas/volta.mts= e da seção "Eventos" de
+=openspec/specs/reserva-de-passagem/contrato.md=.
+
+** Objetivo
+
+Em "Ida e volta", editar a ida para uma data válida posterior à volta
+válida move a volta para o dia seguinte à nova ida, pelo =somarDias=
+do domínio, que devolve =null= quando esse dia não cabe no formato
+DD/MM/AAAA; nesse caso, e em todos os outros (ida igual ou anterior,
+uma das datas inválida, "Só ida"), a volta fica como está. Para o
+usuário, adiar a ida não pede corrigir a volta à mão. Os erros das
+datas e o Reservar continuam saindo da validação de antes, agora sobre
+a volta empurrada.
+
+** Cenários que a conferem
+
+Requisito "Volta empurrada pela ida", pelo nome do =it=:
+
+- "Ida posterior empurra a volta pelo calendário"
+- "Ida anterior ou igual conserva a volta"
+- "Edição da ida conserva uma volta inválida"
+- "Ida inválida conserva a volta"
+- "Só ida conserva a volta desabilitada"
+- "Ida no último dia representável conserva a volta"
+
+E os da base, que não podem quebrar.
+
+** Passos, na ordem
+
+1. Dar à pasta copiada um nome próprio no =package.json=.
+2. Ligar a edição da ida a um tratador próprio, que guarda a ida como
+   antes; a edição da volta continua como estava.
+3. No tratador, com "Ida e volta" ativo, as duas datas válidas
+   (=parsearData=) e a ida depois da volta, escrever na volta
+   =somarDias(dataDeIda, 1)=, ou deixá-la como está se ele der =null=.
+4. Nada muda na validação nem na marcação: a volta empurrada passa
+   pela validação de antes.
+
+* Desvio da receita
+
+Nenhum.
+
+* O que li antes de editar
+
+- =src/main.ts= da origem: o esqueleto =modelo=, o laço que liga o
+  =input= de cada campo a =this.validar()= no =connectedCallback()=,
+  =tratarMudancaDeTipo()= e =validar()=, que lê =volta.disabled= como
+  "Ida e volta".
+- =dominio.ts=: =parsearData(texto: string): Date | null= e
+  =somarDias(data: Date, dias: number): string | null=, que já
+  devolve =null= depois de 31/12/9999 e quando o texto que ela monta
+  não é uma data real.
+- =cenarios/volta.ts=, =cenas/volta.mts=, a seção "Eventos" do
+  =contrato.md= e o =versoes/volta.md=.
+- A mudança não acrescenta marcação, e as capturas da cena
+  =volta-empurrada= saem da marcação da origem: nada li do código desta
+  pasta na base da integração antes das edições.
+
+* Edições, na ordem
+
+Cada edição com a classe (mudança, ou efeito dominó, que só restaura a
+consistência que outra quebrou), e, no dominó, a condição que ficou
+falsa e o que a acusou. Todas em =src/main.ts=, menos a 1. Entre
+parênteses, o =tsc= e a conformidade (28 cenários) logo depois.
+
+1. Cópia da origem (=index.html=, =package.json=, =tsconfig.json= e
+   =src/=) e =package.json= com =name=
+   =reserva-de-passagem-web-component-volta=, medidas juntas. Efeito
+   dominó da cópia: "o nome do workspace é único", que o npm acusaria
+   com =EDUPLICATEWORKSPACE= (=tsc= limpo; 27 aprovados, 1 reprovado:
+   "Ida posterior empurra a volta pelo calendário", com ='27/02/2028'=
+   no lugar de ='29/02/2028'=).
+2. No =connectedCallback()=, o laço
+   =for (const campo of Object.values(this.campos))= sai, e entram
+   =this.campos.ida.addEventListener("input", () => this.tratarIda());=
+   e =this.campos.volta.addEventListener("input", () => this.validar());=.
+   Mudança, do passo 2 (=tsc=:
+   =error TS2339: Property 'tratarIda' does not exist on type 'ReservaDePassagem'=;
+   28 pulados).
+3. =private tratarIda()=, com a condição
+   =if (!volta.disabled && dataDeIda && dataDeVolta && dataDeIda > dataDeVolta)=,
+   a escrita =volta.value = somarDias(dataDeIda, 1) ?? volta.value;= e
+   =this.validar();= no fim. Efeito dominó da edição 2: "o método
+   chamado existe", acusado pelo =tsc=; e mudança, porque faz o passo
+   3 (=tsc=: =error TS2304: Cannot find name 'parsearData'= duas vezes
+   e =Cannot find name 'somarDias'=; 28 pulados).
+4. No =import= do domínio: =parsearData,= e =somarDias,=. Efeito
+   dominó da edição 3: "o nome usado está importado", acusado pelo
+   =tsc= (=tsc= limpo; 28 aprovados).
+
+O =npx prettier --check= da pasta passou depois da edição 4, sem
+edição de formatação.
+
+* Repetições
+
+- A leitura das duas datas por =parsearData= se escreve uma vez, no
+  tratador; a validação continua relendo as datas pelas funções de
+  erro do domínio.
+- Nenhuma edição se repetiu.
+
+* A ordem forçada e a avaliação progressiva
+
+- O código ficou sem construir depois das edições 2 e 3: o ouvinte
+  pediu o método, e o método, o =import=. O teste não rodou entre elas.
+- Com o código construindo depois da cópia, só o cenário do avanço
+  acusava a falta da mudança: os outros cinco do requisito passam com a
+  volta parada, e o "Ida no último dia representável conserva a volta"
+  também, porque a origem não escreve na volta ao editar a ida.
+
+* Decisões e APIs
+
+- O Web Component guarda as datas nos próprios campos (o =contrato.md=,
+  seção "Estado"), e o tratador escreve no =value= da volta, como o
+  =connectedCallback()= já escreve =hoje()=.
+- "Ida e volta" se lê como =!volta.disabled=, como em =validar()=, e
+  não como =this.tipo.value=: o campo desabilitado já é o estado.
+- A escrita na volta vem antes de =this.validar()=, para a validação
+  ver a volta empurrada.
+- O =??= deixa a volta como está quando =somarDias= dá =null=: a
+  condição de caber no formato fica no domínio, e o tratador só decide
+  quando propagar (o =contrato.md=, seção "Eventos").
+
+* Fontes
+
+- MDN, =HTMLInputElement: value property=,
+  [[https://developer.mozilla.org/en-US/docs/Web/API/HTMLInputElement/value]];
+  lida em 2026-11-14; o rodapé diz só "Creative Commons", e o registro
+  da base da integração dava CC BY-SA 2.5; nível 1. Valida a leitura e a
+  escrita do texto do campo pelo =value=.
+- MDN, =Element: input event=,
+  [[https://developer.mozilla.org/en-US/docs/Web/API/Element/input_event]];
+  lida em 2026-11-14; a mesma licença; nível 1. Valida o =input= como
+  o evento de cada edição do usuário, que a origem já usava, e diz que
+  a escrita do =value= por código não o dispara: a volta empurrada não
+  chama o ouvinte da volta, e por isso =tratarIda= chama
+  =this.validar()= ele mesmo.
+
+* O que o teste pegou
+
+- Depois da cópia, o cenário do avanço (seção "Edições").
+- Defeito de propósito: tirei =!volta.disabled &&= da condição de
+  =tratarIda=. Reprovaram "Só ida conserva a volta desabilitada", com
+  ='29/02/2028'= no lugar de ='27/02/2028'=, e, da base, "3 volta antes
+  da ida" (a volta empurrada em "Só ida" deixou de estar antes da ida
+  quando o tipo mudou). Com a condição de volta, os 28 passaram.
+- =npm run capturas -- --conferir reserva-de-passagem/web-component+volta=:
+  as sete cenas iguais às versionadas.
+
+* Para o autor confirmar
+
+- O =!volta.disabled= no lugar de =this.tipo.value === "ida-e-volta"=,
+  que segue =validar()=.
+- O "Ida no último dia representável conserva a volta" passa também
+  sem a mudança (seção "A ordem forçada"): ele só acusa o tratador que
+  escreve na volta quando =somarDias= dá =null=.
