@@ -17,3 +17,4 @@ lit+reconexao+bolao+frequencia..lit+reconexao+bolao+frequencia+filtro
 web-component..web-component+filtro
 react..react+filtro
 solid..solid+filtro
+lit..lit+filtro
