@@ -8,7 +8,7 @@ abrange.
 
 ## Estado
 
-O componente deve guardar cinco estados: o nome e a senha digitados; se
+O componente da primeira rodada deve guardar cinco estados: o nome e a senha digitados; se
 a senha está visível; a situação, uma das chaves das mensagens do
 domínio (desconectado, conectando, conectado, falha, encerrada noutra
 aba); e os segundos da sessão. É a estrutura do React, que agrupa o que
@@ -30,10 +30,20 @@ outras abas, que abre com a tela.
 - **Solid**: *signals* para os cinco, uma variável para a tentativa e
   uma constante para o canal.
 
+Na versão que lembra o nome, o componente deve guardar também a opção.
+No Web Component ela fica no controle nativo. No React, no Solid e no
+Lit, fica em `useState`, num sinal e em `@state()`, respectivamente.
+Na versão com quarentena, a coordenação guarda a contagem de falhas,
+e a tela recebe os segundos restantes. No Web Component os segundos
+ficam num campo privado. React, Solid e Lit usam o estado da tela e
+acrescentam a chave "quarentena" à situação.
+
 ## Derivado
 
 A mensagem da situação, o Entrar habilitado e o tempo de sessão devem
 sair do estado a cada atualização da tela, pelas funções do domínio.
+A versão com quarentena deve derivar o bloqueio e a mensagem dos
+estados da situação e da contagem regressiva.
 
 ## Eventos
 
@@ -58,10 +68,22 @@ tentativa, para o relógio e fecha o canal.
 - **Solid**: o mesmo efeito abre o relógio e zera os segundos; o canal
   abre com o componente e fecha no `onCleanup`.
 
+A montagem deve ler o nome salvo nas versões com a opção. O tratador
+apaga o nome ao desmarcar, e a resposta aceita guarda o nome enviado
+se a opção estiver marcada quando a resposta chegar. As operações de
+armazenamento são comuns.
+
+As falhas devem mudar só na resposta da tentativa ou no fim da
+quarentena. Web Component e Lit abrem o relógio no tratador e o
+fecham ao sair da tela. React e Solid ligam o relógio à situação e
+registram a limpeza no efeito.
+
 ## Tela
 
 O relógio e o Sair devem sair da tela pela condição, enquanto a situação
 não é "conectado"; a região de status fica sempre na página.
+Na versão que lembra o nome, o controle deve aparecer como caixa de
+seleção. A contagem da quarentena deve usar a região de status existente.
 
 - **Web Component**: `hidden` nos nós já montados.
 - **Lit**: a condição no *template* (lit.dev, *Conditionals*).

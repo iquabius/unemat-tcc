@@ -11,8 +11,7 @@ vive só enquanto ela vive.
 
 ### Requirement: Começa desconectado
 
-A interface deve abrir com a situação "Desconectado.", os campos "Nome" e
-"Senha" vazios, o "Entrar" desabilitado e sem tempo de sessão nem "Sair".
+A interface deve abrir com a situação "Desconectado.", o campo "Senha" vazio, o "Entrar" desabilitado e sem tempo de sessão nem "Sair". O campo "Nome" abre vazio quando não há nome salvo.
 
 #### Scenario: 1 começa desconectado
 
@@ -61,8 +60,7 @@ são de senha (GOV.UK Design System, *Password input*).
 
 ### Requirement: Entrar habilitado
 
-O "Entrar" deve ficar habilitado só quando o nome e a senha têm 2
-caracteres ou mais cada um, também durante a tentativa e a sessão.
+O "Entrar" deve ficar habilitado só quando o nome e a senha têm 2 caracteres ou mais cada um e a interface está fora da quarentena, também durante a tentativa e a sessão.
 
 #### Scenario: 2 nome com 1 caractere desabilita o Entrar
 
@@ -121,9 +119,7 @@ nome "ana" com a senha "segredo".
 
 ### Requirement: Falha
 
-Com o nome ou a senha recusados, a situação deve mostrar "Nome ou senha
-incorretos.", e a tentativa seguinte segue como a primeira, para o
-usuário que errou a senha corrigi-la e entrar.
+Com o nome ou a senha recusados fora da terceira falha consecutiva, a situação deve mostrar "Nome ou senha incorretos.", e a tentativa seguinte segue como a primeira, para o usuário que errou a senha corrigi-la e entrar.
 
 #### Scenario: 4 falha
 
@@ -300,12 +296,7 @@ sem que ela receba o foco (WCAG 2.2, critério 4.1.3).
 
 ### Requirement: Limpeza ao sair da tela
 
-Ao sair da tela, a interface deve sair da página sem deixar requisição,
-relógio nem canal aberto, para o usuário não gastar rede e bateria com um
-login que não vê: `contarAbertos()`, do domínio, dá 0. O canal abre com a
-tela. Ao voltar à tela, ela deve abrir como da primeira vez. A tela é a
-rota da página que a hospeda: "#/" é a página sem a interface, e qualquer
-outra rota, inclusive sem hash, a tem.
+Ao sair da tela, a interface deve sair da página sem deixar requisição, relógio nem canal aberto. O canal abre com a tela. Ao voltar, a interface abre como da primeira vez e restaura o nome salvo, se houver. A rota "#/" é a página sem a interface, e qualquer outra rota, inclusive sem hash, a tem.
 
 #### Scenario: 13 sair na sessão fecha o relógio e o canal
 
@@ -326,3 +317,67 @@ outra rota, inclusive sem hash, a tem.
 - **DADO** uma tentativa em andamento, com a requisição e o canal abertos
 - **QUANDO** a página vai à rota "#/", sem a interface
 - **ENTÃO** `contarAbertos()` dá 0
+
+### Requirement: Lembrar meu nome
+
+A opção "Lembrar meu nome" deve guardar somente o nome enviado numa tentativa aceita, se estiver marcada quando a resposta chegar. Ao desmarcar, a interface apaga o nome salvo. Ao abrir com um nome salvo, restaura-o com a opção marcada e com a senha vazia.
+
+#### Scenario: restaura só o nome
+
+- **DADO** a tentativa com "ana" e "segredo", com a opção inicialmente desmarcada
+- **QUANDO** o usuário troca o nome para "bia", marca a opção antes da resposta e abre outra aba após a aceitação
+- **ENTÃO** o nome é "ana", a opção está marcada e a senha está vazia
+
+#### Scenario: senha basta com nome restaurado
+
+- **DADO** a página reaberta com "ana" restaurado
+- **QUANDO** o usuário digita "segredo"
+- **ENTÃO** o "Entrar" está habilitado e permite iniciar a sessão
+
+#### Scenario: desmarcar esquece o nome
+
+- **DADO** o nome restaurado "ana"
+- **QUANDO** o usuário desmarca a opção e a página é reaberta
+- **ENTÃO** o nome está vazio e a opção está desmarcada
+
+#### Scenario: falha não salva o nome
+
+- **DADO** a opção marcada e a tentativa recusada de "ana"
+- **QUANDO** a página é reaberta
+- **ENTÃO** o nome está vazio
+
+### Requirement: Quarentena por falhas seguidas
+
+A terceira resposta recusada seguida deve bloquear o "Entrar" por 5 s, com a situação "Muitas tentativas. Tente de novo em 5 s." e um segundo a menos a cada tique. Ao terminar, volta a "Desconectado." e volta a valer a habilitação pelos campos. O sucesso e o fim da quarentena zeram as falhas. Tentativas canceladas não contam. Sair da tela para o relógio.
+
+#### Scenario: terceira falha inicia a quarentena
+
+- **DADO** duas respostas recusadas
+- **QUANDO** chega a terceira resposta recusada
+- **ENTÃO** a situação mostra "Muitas tentativas. Tente de novo em 5 s." no mesmo elemento de status
+- **E** o "Entrar" fica desabilitado mesmo após editar os campos
+
+#### Scenario: relógio libera o Entrar
+
+- **DADO** o início da quarentena
+- **QUANDO** passam 4 s
+- **ENTÃO** falta 1 s e o "Entrar" continua desabilitado
+- **E** no tique seguinte o "Entrar" é liberado e a próxima falha segue como a primeira
+
+#### Scenario: sucesso zera as falhas
+
+- **DADO** duas falhas e uma tentativa aceita
+- **QUANDO** chega outra resposta recusada
+- **ENTÃO** a situação mostra "Nome ou senha incorretos."
+
+#### Scenario: cancelamento não conta
+
+- **DADO** duas falhas
+- **QUANDO** a terceira tentativa é substituída por outra antes da resposta
+- **ENTÃO** a quarentena só começa com a resposta recusada da nova tentativa
+
+#### Scenario: sair da tela para a quarentena
+
+- **DADO** a quarentena em andamento
+- **QUANDO** a página vai à rota sem a interface
+- **ENTÃO** `contarAbertos()` dá 0 e, ao voltar, a interface está desconectada

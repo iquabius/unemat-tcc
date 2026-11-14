@@ -1,4 +1,6 @@
-## ADDED Requirements
+O Entrar depende da validade dos campos e da ausência de quarentena.
+Nas duas primeiras recusas, vale a mensagem de falha da base. Na
+terceira recusa consecutiva, vale a mensagem da quarentena.
 
 ### Requirement: Quarentena por falhas seguidas
 

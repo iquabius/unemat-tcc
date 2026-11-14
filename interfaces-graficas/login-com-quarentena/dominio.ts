@@ -10,6 +10,38 @@ export const LATENCIA_MS = 1000;
 export const TIQUE_MS = 1000;
 /** Duração da sessão, em tiques (segundos). */
 export const DURACAO_DA_SESSAO = 10;
+export const FALHAS_ATE_A_QUARENTENA = 3;
+export const DURACAO_DA_QUARENTENA = 5;
+
+const CHAVE_DO_NOME = "login-com-quarentena:nome";
+
+export function lerNomeLembrado(): string {
+  try {
+    return localStorage.getItem(CHAVE_DO_NOME) ?? "";
+  } catch {
+    return "";
+  }
+}
+
+export function guardarNomeLembrado(nome: string): void {
+  try {
+    if (nome) localStorage.setItem(CHAVE_DO_NOME, nome);
+    else localStorage.removeItem(CHAVE_DO_NOME);
+  } catch {
+    // O login continua disponível quando o navegador bloqueia a gravação.
+  }
+}
+
+export const mensagemDaQuarentena = (restantes: number) =>
+  `Muitas tentativas. Tente de novo em ${restantes} s.`;
+
+export function podeEntrarEmQuarentena(
+  nome: string,
+  senha: string,
+  emQuarentena: boolean,
+): boolean {
+  return !emQuarentena && podeEntrar(nome, senha);
+}
 
 export const MENSAGENS = {
   desconectado: "Desconectado.",

@@ -1,0 +1,328 @@
+# Login com Quarentena
+
+## Purpose
+
+Painel de login com nome, senha, "Entrar" e "Sair", cuja sessão expira
+sozinha (o *login panel* de Berry e Serrano, 2020, p. 534-535): uma
+tentativa nova cancela a anterior e encerra a sessão, e o relógio da sessão
+vive só enquanto ela vive.
+
+## Requirements
+
+### Requirement: Começa desconectado
+
+A interface deve abrir com a situação "Desconectado.", os campos "Nome" e
+"Senha" vazios, o "Entrar" desabilitado e sem tempo de sessão nem "Sair".
+
+#### Scenario: 1 começa desconectado
+
+- **QUANDO** a interface abre
+- **ENTÃO** a situação mostra "Desconectado."
+- **E** não há tempo de sessão nem "Sair" na tela
+- **E** o "Entrar" está desabilitado
+
+### Requirement: Senha oculta ou visível
+
+O botão "Exibir", ao lado do campo "Senha", com `aria-label` "Exibir
+senha" e `role="switch"`, deve alternar o campo entre o texto oculto e o
+visível e dizer em `aria-checked` se a senha está visível
+(`@govbr-ds/core` 3.7.0, *input-buttons*). A senha começa oculta, e o
+"Entrar" a oculta de novo, para o navegador não a guardar como valor já
+digitado e não a oferecer no preenchimento automático de campos que não
+são de senha (GOV.UK Design System, *Password input*).
+
+#### Scenario: 15 senha começa oculta
+
+- **QUANDO** a interface abre
+- **ENTÃO** o campo "Senha" é do tipo `password`
+- **E** o "Exibir" tem `aria-checked` "false"
+
+#### Scenario: 15 Exibir mostra a senha
+
+- **DADO** o nome "ana" e a senha "segredo"
+- **QUANDO** o usuário clica no "Exibir"
+- **ENTÃO** o campo "Senha" é do tipo `text`
+- **E** o "Exibir" tem `aria-checked` "true"
+
+#### Scenario: 15 Exibir de novo oculta a senha
+
+- **DADO** a senha "segredo" visível
+- **QUANDO** o usuário clica no "Exibir"
+- **ENTÃO** o campo "Senha" é do tipo `password`
+- **E** o "Exibir" tem `aria-checked` "false"
+
+#### Scenario: 15 Entrar oculta a senha
+
+- **DADO** a senha "segredo" visível
+- **QUANDO** o usuário clica no "Entrar"
+- **ENTÃO** o campo "Senha" é do tipo `password`, com o texto "segredo"
+- **E** o "Exibir" tem `aria-checked` "false"
+- **E** a situação mostra "Conectando…"
+
+### Requirement: Entrar habilitado
+
+O "Entrar" deve ficar habilitado só quando o nome e a senha têm 2
+caracteres ou mais cada um, também durante a tentativa e a sessão.
+
+#### Scenario: 2 nome com 1 caractere desabilita o Entrar
+
+- **QUANDO** o usuário digita o nome "a" e a senha "bb"
+- **ENTÃO** o "Entrar" está desabilitado
+
+#### Scenario: 2 senha com 1 caractere desabilita o Entrar
+
+- **QUANDO** o usuário digita o nome "ana" e a senha "s"
+- **ENTÃO** o "Entrar" está desabilitado
+
+#### Scenario: 2 nome e senha com 2 caracteres ou mais habilitam o Entrar
+
+- **QUANDO** o usuário digita o nome "ana" e a senha "errada"
+- **ENTÃO** o "Entrar" está habilitado
+
+### Requirement: Tentativa
+
+Clicar no "Entrar" deve encerrar a sessão em andamento, se houver, cancelar
+pelo `AbortSignal` a tentativa anterior, se houver, e mostrar
+"Conectando…": a resposta de uma tentativa cancelada nunca aparece. O
+servidor simulado (`autenticar` do domínio) responde em 1 s e só aceita o
+nome "ana" com a senha "segredo".
+
+#### Scenario: 3 conectando
+
+- **DADO** o nome "ana" e a senha "errada"
+- **QUANDO** o usuário clica no "Entrar"
+- **ENTÃO** a situação mostra "Conectando…"
+
+#### Scenario: 5 tentativa nova cancela a anterior
+
+- **DADO** a tentativa com a senha "errada" em andamento há 500 ms, com a requisição aberta
+- **QUANDO** o usuário digita a senha "segredo" e clica no "Entrar"
+- **ENTÃO** `contarAbertos()` dá 2, o canal e a requisição da tentativa nova
+
+#### Scenario: 5 resposta da tentativa substituída não aparece
+
+- **DADO** a tentativa com a senha "errada" substituída agora por outra, com a senha "segredo"
+- **QUANDO** passam 600 ms, quando a primeira tentativa teria respondido
+- **ENTÃO** a situação mostra "Conectando…"
+
+#### Scenario: 8 Entrar na sessão a encerra
+
+- **DADO** uma sessão em andamento, com a senha "segredo"
+- **QUANDO** o usuário clica no "Entrar"
+- **ENTÃO** a situação mostra "Conectando…"
+- **E** não há tempo de sessão nem "Sair" na tela
+
+#### Scenario: 8 relógio da sessão encerrada não volta
+
+- **DADO** a sessão encerrada por uma tentativa nova
+- **QUANDO** passam 900 ms, antes da resposta
+- **ENTÃO** a situação continua "Conectando…", sem tempo de sessão
+- **E** `contarAbertos()` dá 2, o canal e a requisição da tentativa
+
+### Requirement: Falha
+
+Com o nome ou a senha recusados, a situação deve mostrar "Nome ou senha
+incorretos.", e a tentativa seguinte segue como a primeira, para o
+usuário que errou a senha corrigi-la e entrar.
+
+#### Scenario: 4 falha
+
+- **DADO** a tentativa com o nome "ana" e a senha "errada"
+- **QUANDO** passa 1 s
+- **ENTÃO** a situação mostra "Nome ou senha incorretos."
+- **E** não há tempo de sessão nem "Sair" na tela
+- **E** o "Entrar" está habilitado
+
+#### Scenario: 16 tentativa seguinte funciona
+
+- **DADO** a tentativa com a senha "errada" recusada
+- **QUANDO** o usuário digita a senha "segredo", clica no "Entrar" e passa 1 s
+- **ENTÃO** a situação mostra "Conectado."
+- **E** a tela mostra "Tempo de sessão: 0 s" e o "Sair"
+
+### Requirement: Sessão
+
+Com o nome e a senha aceitos, a situação deve mostrar "Conectado.", e devem
+aparecer o "Sair" e "Tempo de sessão: 0 s", que soma 1 a cada segundo. Cada
+sessão começa em 0 s.
+
+#### Scenario: 6 sucesso
+
+- **DADO** a tentativa com o nome "ana" e a senha "segredo"
+- **QUANDO** a resposta chega
+- **ENTÃO** a situação mostra "Conectado."
+- **E** a tela mostra "Tempo de sessão: 0 s" e o "Sair"
+
+#### Scenario: 6 tempo de sessão soma 1 por segundo
+
+- **DADO** uma sessão que acaba de começar
+- **QUANDO** passam 3 s
+- **ENTÃO** a tela mostra "Tempo de sessão: 3 s"
+
+#### Scenario: 8 sessão nova começa em 0 s
+
+- **DADO** a tentativa que encerrou uma sessão de 3 s
+- **QUANDO** a resposta chega
+- **ENTÃO** a situação mostra "Conectado."
+- **E** a tela mostra "Tempo de sessão: 0 s"
+
+### Requirement: Edição
+
+Mudar o nome ou a senha deve mudar só o "Entrar": não cancela a tentativa
+nem encerra a sessão.
+
+#### Scenario: 7 edição na sessão só muda o Entrar
+
+- **DADO** uma sessão de 3 s
+- **QUANDO** o usuário digita a senha "x"
+- **ENTÃO** a situação continua "Conectado.", com "Tempo de sessão: 3 s" e o "Sair"
+- **E** o "Entrar" está desabilitado
+
+#### Scenario: 9 edição na tentativa não a muda
+
+- **DADO** uma tentativa com a senha "errada", substituída por outra com a senha "segredo"
+- **QUANDO** o usuário digita a senha "outra" e passa 1 s
+- **ENTÃO** a situação mostra "Conectado."
+- **E** a tela mostra "Tempo de sessão: 0 s"
+
+### Requirement: Sair
+
+O "Sair" deve encerrar a sessão: a situação volta a "Desconectado.", o
+tempo de sessão e o "Sair" somem, e o relógio da sessão para.
+
+#### Scenario: 10 Sair
+
+- **DADO** uma sessão em andamento
+- **QUANDO** o usuário clica no "Sair"
+- **ENTÃO** a situação mostra "Desconectado."
+- **E** não há tempo de sessão nem "Sair" na tela
+- **E** `contarAbertos()` dá 1, o canal
+
+#### Scenario: 10 relógio parado depois de Sair
+
+- **DADO** a sessão encerrada pelo "Sair"
+- **QUANDO** passam 5 s
+- **ENTÃO** a situação continua "Desconectado.", sem tempo de sessão
+
+### Requirement: Sair noutra aba
+
+O "Sair" deve avisar as outras abas da mesma origem por um
+`BroadcastChannel` de nome fixo no domínio, "login-com-quarentena". A
+aba em sessão que recebe o aviso a encerra como no "Sair" e mostra
+"Sessão encerrada noutra aba.", para o usuário que saiu num computador
+compartilhado não deixar outra aba conectada. O aviso não muda a aba sem
+sessão nem a tentativa em andamento, e não volta à aba que o enviou. A
+expiração e o "Entrar" não avisam.
+
+#### Scenario: 17 Sair noutra aba encerra a sessão desta
+
+- **DADO** uma sessão em andamento nesta aba e noutra
+- **QUANDO** o usuário clica no "Sair" da outra aba
+- **ENTÃO** a situação desta mostra "Sessão encerrada noutra aba."
+- **E** não há tempo de sessão nem "Sair" nesta aba
+- **E** `contarAbertos()` desta dá 1, o canal
+
+#### Scenario: 17 a aba que saiu mostra Desconectado
+
+- **DADO** uma sessão em andamento nesta aba e noutra
+- **QUANDO** o usuário clica no "Sair" da outra aba
+- **ENTÃO** a situação da outra mostra "Desconectado."
+
+#### Scenario: 17 Sair noutra aba não muda a tentativa desta
+
+- **DADO** uma tentativa com a senha "segredo" em andamento nesta aba e uma sessão noutra
+- **QUANDO** o usuário clica no "Sair" da outra aba
+- **ENTÃO** a situação desta continua "Conectando…"
+- **E** `contarAbertos()` desta dá 2, o canal e a requisição
+
+#### Scenario: 17 a tentativa conecta depois do aviso
+
+- **DADO** a tentativa desta aba, que recebeu o aviso do "Sair" da outra
+- **QUANDO** passa 1 s
+- **ENTÃO** a situação desta mostra "Conectado."
+
+#### Scenario: 17 Sair noutra aba não muda esta desconectada
+
+- **DADO** esta aba desconectada, como abriu, e uma sessão noutra
+- **QUANDO** o usuário clica no "Sair" da outra aba
+- **ENTÃO** a situação desta continua "Desconectado."
+
+#### Scenario: 17 Sair noutra aba não muda a falha desta
+
+- **DADO** a tentativa desta aba com a senha "errada", recusada, e uma sessão noutra
+- **QUANDO** o usuário clica no "Sair" da outra aba
+- **ENTÃO** a situação desta continua "Nome ou senha incorretos."
+
+#### Scenario: 17 expiração não avisa as outras abas
+
+- **DADO** uma sessão de 9 s
+- **QUANDO** passa 1 s
+- **ENTÃO** a situação mostra "Desconectado."
+- **E** nenhum aviso sai pelo canal "login-com-quarentena"
+
+#### Scenario: 17 Entrar na sessão não avisa as outras abas
+
+- **DADO** uma sessão em andamento, com a senha "segredo"
+- **QUANDO** o usuário clica no "Entrar"
+- **ENTÃO** a situação mostra "Conectando…"
+- **E** nenhum aviso sai pelo canal "login-com-quarentena"
+
+### Requirement: Expiração
+
+Aos 10 s de sessão, a sessão deve se encerrar como no "Sair".
+
+#### Scenario: 11 aos 9 s ainda conectado
+
+- **DADO** uma sessão que acaba de começar
+- **QUANDO** passam 9 s
+- **ENTÃO** a situação mostra "Conectado."
+- **E** a tela mostra "Tempo de sessão: 9 s"
+
+#### Scenario: 11 expira aos 10 s
+
+- **DADO** uma sessão de 9 s
+- **QUANDO** passa 1 s
+- **ENTÃO** a situação mostra "Desconectado."
+- **E** não há tempo de sessão nem "Sair" na tela
+- **E** `contarAbertos()` dá 1, o canal
+
+### Requirement: Situação anunciada
+
+A situação deve ficar num mesmo elemento com `role="status"`, presente
+desde a abertura, que só muda de texto, para o leitor de tela anunciá-la
+sem que ela receba o foco (WCAG 2.2, critério 4.1.3).
+
+#### Scenario: 12 a situação é a mesma região de status
+
+- **DADO** a situação que mudou de texto desde a abertura
+- **QUANDO** o teste a procura na tela
+- **ENTÃO** ela está no mesmo elemento da abertura, com `role="status"`
+
+### Requirement: Limpeza ao sair da tela
+
+Ao sair da tela, a interface deve sair da página sem deixar requisição,
+relógio nem canal aberto, para o usuário não gastar rede e bateria com um
+login que não vê: `contarAbertos()`, do domínio, dá 0. O canal abre com a
+tela. Ao voltar à tela, ela deve abrir como da primeira vez. A tela é a
+rota da página que a hospeda: "#/" é a página sem a interface, e qualquer
+outra rota, inclusive sem hash, a tem.
+
+#### Scenario: 13 sair na sessão fecha o relógio e o canal
+
+- **DADO** uma sessão em andamento, com o relógio e o canal abertos
+- **QUANDO** a página vai à rota "#/", sem a interface
+- **ENTÃO** a interface não está na página
+- **E** `contarAbertos()` dá 0
+
+#### Scenario: 13 voltar começa do zero
+
+- **DADO** a interface fora da tela há 2 s
+- **QUANDO** a página volta à rota com a interface
+- **ENTÃO** a situação mostra "Desconectado.", com os campos vazios e o "Entrar" desabilitado
+- **E** não há tempo de sessão nem "Sair" na tela
+
+#### Scenario: 14 sair na tentativa cancela a requisição
+
+- **DADO** uma tentativa em andamento, com a requisição e o canal abertos
+- **QUANDO** a página vai à rota "#/", sem a interface
+- **ENTÃO** `contarAbertos()` dá 0

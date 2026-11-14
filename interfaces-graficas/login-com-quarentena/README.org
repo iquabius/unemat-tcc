@@ -4,8 +4,8 @@ Painel de login com nome, senha, "Entrar" e "Sair", cuja sessão expira
 sozinha (o /login panel/ de Berry e Serrano, 2020, p. 534-535). É a
 interface das atividades que se cancelam: uma tentativa nova encerra a
 anterior e a sessão em andamento, e o relógio da sessão vive só enquanto
-ela vive. A quarentena depois de falhas seguidas (o "Login Panel 2.0", p. 539)
-entra na segunda rodada.
+ela vive. O nome lembrado e a quarentena depois de falhas seguidas (o
+"Login Panel 2.0", p. 539) entram na segunda rodada.
 
 O servidor é simulado em =dominio.ts=, com a forma de uma chamada =fetch=:
 =autenticar=, que recebe o nome, a senha e o sinal, devolve uma /Promise/ e aceita um
@@ -36,9 +36,12 @@ uma rodada edita o =spec.md= direto (=interfaces-graficas/AGENTS.md=).
 
 * Teste
 
-  O =conformidade.test.ts= percorre a especificação: cada =it= tem o nome
-  de um cenário do =spec.md=, e =npm run conferir-especificacao= confere
-  a ligação. O teste troca os temporizadores da página por um relógio
-  falso, que só anda quando ele manda, e por isso não espera os 10 s da
-  sessão; roda com =npm run conformidade -- login-com-quarentena=. As
-  cenas das capturas ficam em =cenas.mts=.
+  O =conformidade.test.ts= combina os módulos de =cenarios/= pelas
+  mudanças no nome da pasta. Cada =it= corresponde a um cenário da
+  especificação composta em =openspec/specs/login-com-quarentena/versoes/=.
+  =npm run conferir-especificacao= confere a ligação. O relógio falso
+  permite avançar a sessão e a quarentena no teste, que roda com
+  =npm run conformidade -- login-com-quarentena=.
+
+  As capturas combinam =cenas.mts= e os módulos de =cenas/=. As
+  comparações entre pastas ficam em =comparacoes/=.
