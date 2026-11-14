@@ -1,28 +1,25 @@
 #+TITLE: Contador
 
-Um número e um botão "+": cada clique soma 1 ao número. É o /Counter/ do
+Na primeira rodada, um número e um botão "+". É o /Counter/ do
 [[https://eugenkiss.github.io/7guis/tasks/][7GUIs]] (Kiss 2014, §3.3, p. 17), o caminho mais curto do evento ao
 estado e à tela, sem exigência de coordenação própria, que mostra o
 mínimo de código que cada tecnologia pede para uma interface: a base da
-primeira leitura (ADR 0002). A lista de contadores entra na segunda
-rodada.
+primeira leitura (ADR 0002). A segunda rodada acrescenta a lista com
+um total derivado.
 
-Não há =dominio.ts=: a única regra, somar 1, fica no código de cada
-implementação. O Contador não abre relógio, requisição nem inscrição, e
-por isso o teste não sai da tela, como o das outras interfaces: a
-limpeza ao sair da tela não tem o que conferir.
+O estado e a coordenação ficam no código de cada implementação.
 
-As regras e os cenários que o teste de conformidade confere estão em
-=interfaces-graficas/openspec/specs/contador/spec.md=, a especificação
-viva (OpenSpec); a mudança entre rodadas entra como /delta spec/ em
+A especificação viva está em
+=interfaces-graficas/openspec/specs/contador/spec.md=. O teste compõe
+os cenários por versão, a partir de =versoes/base.md= e dos módulos
+seguintes. A mudança entre rodadas entra como /delta spec/ em
 =interfaces-graficas/openspec/changes/=, e a de dentro de uma rodada edita
 o =spec.md= direto (=interfaces-graficas/AGENTS.md=).
 
 * Teste
 
-  O =conformidade.test.ts= percorre a especificação: cada =it= tem o nome
-  de um cenário do =spec.md=, e =npm run conferir-especificacao= confere
-  a ligação. Ele clica no botão e confere o valor, sem esperar tempo, e
-  roda com =npm run conformidade -- contador=. As cenas das capturas
-  ficam em =cenas.mts=: =inicial= (o valor 0) e =tres-cliques= (o valor
-  3).
+  Rode =npm run conformidade -- contador= para conferir as versões.
+  Cada =it= em =cenarios/= corresponde ao cenário do seu módulo em
+  =openspec/specs/contador/versoes/=. O comando
+  =npm run conferir-especificacao= confere essa ligação. As capturas
+  compõem as cenas de =cenas.mts= e dos módulos em =cenas/=.

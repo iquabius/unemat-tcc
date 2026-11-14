@@ -1,36 +1,43 @@
 # Contador: contrato de responsabilidades
 
-As escolhas de projeto que as quatro tecnologias da análise fazem iguais
-no Contador (ADR 0048). O comportamento está no `spec.md`; este arquivo
-diz quem guarda cada estado, onde fica o derivado, quem recebe o evento,
-como o estado chega à tela e quanto cada componente abrange.
+As escolhas comuns às quatro tecnologias da análise (ADR 0048).
+O comportamento de cada versão está no `spec.md` e em `versoes/`.
 
 ## Estado
 
-O componente deve guardar um estado, o valor do contador, que começa no
-valor inicial que a página dá, zero (ADR 0048: a mesma forma nas quatro).
+Na primeira rodada, o componente deve guardar o valor inicial recebido
+da página. Com a lista, deve guardar a coleção ordenada com
+identificador e valor por contador e o próximo identificador.
 
-- **Web Component**: um campo privado da classe, com o valor inicial pelo
-  atributo `valor-inicial`.
-- **Lit**: `@state()`, com o valor inicial pelo atributo
+- **Web Component**. Campos privados e atributo `valor-inicial`.
+- **Lit**. `@state()` para o estado que chega à tela e atributo
   `valor-inicial`.
-- **React**: `useState`, com o valor inicial pela propriedade
+- **React**. `useState` para o estado que chega à tela e propriedade
   `valorInicial`.
-- **Solid**: um *signal*, com o valor inicial pela propriedade
-  `valorInicial`.
+- **Solid**. Sinal para o valor da primeira rodada,
+  `createStore` para a coleção e propriedade `valorInicial`.
 
 ## Derivado
 
-Nenhum.
+Com a lista, a soma deve derivar dos valores, sem estado próprio
+(React, *You Might Not Need an Effect*).
 
 ## Eventos
 
-O clique no botão deve somar um ao valor.
+O componente deve tratar o incremento e, com a lista, a adição e a
+remoção.
 
 ## Tela
 
-O valor deve aparecer no `<output>`.
+O valor deve aparecer no `<output>`. Com a lista, o total deve ficar
+em seu próprio `<output>` e cada linha deve acompanhar a identidade
+do contador.
+
+- **Web Component**. Conserva os nós e atualiza o DOM explicitamente.
+- **Lit**. Usa `repeat` com chave pelo identificador.
+- **React**. Usa `key` com o identificador.
+- **Solid**. Usa `For` com itens de referência estável.
 
 ## Componentes
 
-Um componente deve abranger a interface inteira, com o valor e o botão.
+Um componente deve abranger a interface inteira em cada versão.
