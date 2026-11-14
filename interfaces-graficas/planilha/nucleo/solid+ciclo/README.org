@@ -1,0 +1,233 @@
+#+TITLE: Planilha, Solid com referência circular: registro da mudança
+
+Registro da mudança que criou esta pasta, a referência circular (a
+primeira da segunda rodada da Planilha), pela regra de
+=interfaces-graficas/AGENTS.md=, seção "Receita, fontes e registro de
+cada mudança". A pasta partiu de uma cópia de =../solid/=, da primeira
+rodada, que não tem =README.org=.
+
+Refeita em 2026-11-14 sobre a pasta de origem, com o =tsc= e o
+=npm run conformidade -- planilha/solid+ciclo= rodados depois de cada
+edição; as medidas abaixo são dessas execuções. É a segunda vez no
+mesmo dia: a primeira fazia a marca do ciclo num =createMemo= por
+célula e avaliava uma célula duas vezes numa só aplicação (seção "Rota
+abandonada").
+
+* Receita, escrita antes da primeira tecnologia
+
+Escrita em 2026-11-14, antes do Web Component, igual nas quatro
+tecnologias (Web Component, React, Solid e Lit, nessa ordem), a partir
+de =openspec/specs/planilha/versoes/ciclo.md=, de
+=planilha/cenarios/ciclo.ts=, de =planilha/cenas/ciclo.mts= e de
+=dominio.ts=, que já traz =CICLO= e =MENSAGEM_DE_CICLO=.
+
+** Objetivo
+
+A fórmula que faz uma célula depender de si mesma, direta ou
+indiretamente, se grava. Cada célula do ciclo, a que volta a si
+seguindo as referências, vale =CICLO=, que =formatar= escreve
+"#CICLO", sem chamar =avaliar=. A que cita uma célula do ciclo se
+avalia como antes e dá =ERRO=, porque =avaliar= só soma números. A
+célula que sai do ciclo se avalia de novo, mesmo que nenhuma citada
+tenha mudado de valor. Com uma célula em =CICLO= selecionada, a região
+de status mostra =MENSAGEM_DE_CICLO=. A propagação das outras células
+continua a da primeira rodada: só as dependentes, cada uma uma vez, e
+para na que não mudou de valor.
+
+** Cenários que a conferem
+
+Requisito "Referência circular", pelo nome do =it=:
+
+- "ciclo indireto é gravado sem avaliação"
+- "ciclo direto propaga erro às dependentes"
+- "corrigir a referência volta a avaliar"
+- "sair de um ciclo reavalia mesmo se uma referência continua em ciclo"
+
+E os da base que contam as avaliações e conferem a parada no valor
+igual, que não podem quebrar.
+
+** Passos, na ordem
+
+1. Dar à pasta copiada um nome próprio no =package.json=.
+2. Escrever como se sabe que uma célula está num ciclo: seguindo, pelo
+   grafo das fórmulas, as células ligadas a ela até voltar a ela.
+3. Fazer a célula do ciclo valer =CICLO= sem chamar =avaliar=; ela
+   conta como mudada só se antes não valia =CICLO=.
+4. Fazer a célula que valia =CICLO= e saiu do ciclo se avaliar, mesmo
+   sem citada que mudou de valor.
+5. Mostrar =MENSAGEM_DE_CICLO= na região de status quando a célula
+   selecionada vale =CICLO=.
+
+* Desvio da receita
+
+- O passo 2 se fez em cinco edições (2 a 6): a marca num /signal/ por
+  célula, a função =aplicar= que a calcula, os dois =import= e o Enter
+  que passa a chamar =aplicar=. O Solid da origem não tinha tratador
+  do Enter além do =alterar= da fórmula.
+- O passo 4 não pediu edição própria: saiu na edição 7, com o passo 3.
+  O memo do valor lê a marca da própria
+  célula, e a marca que =celula.marcar(emCiclo(nome));= passa a =false=
+  na que sai do ciclo o faz se avaliar de novo, sem citada que mudou.
+- O passo 2 segue as células que a célula cita, pelas =referencias= das
+  fórmulas, e não as que a citam: no Solid, os dependentes ficam com os
+  memos, e o componente não os guarda (o =contrato.md=, seção Estado).
+
+* O que li antes de editar
+
+- =src/main.tsx= da origem: o =Map= =celulas=, com um /signal/ por
+  fórmula, e =valor=, que cria o memo de cada célula na primeira
+  leitura, com o dono do componente.
+- O registro do Web Component desta mudança
+  ([[file:../web-component+ciclo/README.org][../web-component+ciclo/README.org]]).
+  O domínio, os cenários e as cenas, não reli.
+- O =contrato.md= da Planilha, seções Estado, Eventos e Declarado: os
+  dependentes do Solid ficam com o ambiente de execução, a detecção do
+  ciclo fica na implementação, e "a detecção percorre as fórmulas e
+  atualiza as marcas e a fórmula num mesmo =batch=".
+- O =src/main.tsx= desta pasta na primeira vez que se refez, com o memo
+  do ciclo (seção "Rota abandonada"), e o da versão que ela substituiu,
+  na árvore da base da integração, que já usava a marca em /signal/ e o
+  =batch=: a forma das edições 2 a 7 é a dessa versão.
+
+* Edições, na ordem
+
+Cada edição com a classe (mudança, ou efeito dominó, que só restaura a
+consistência que outra quebrou), e, no dominó, a condição que ficou
+falsa e o que a acusou. Todas em =src/main.tsx=, menos a 1. Entre
+parênteses, o =tsc= e a conformidade (26 cenários) logo depois.
+
+1. Cópia da origem e =package.json= com =name= =planilha-solid-ciclo=,
+   medidas juntas. Efeito dominó da cópia: "o nome do workspace é
+   único" (=tsc= limpo; 22 aprovados, 4 reprovados: "ciclo indireto é
+   gravado sem avaliação", com 333333 avaliações no lugar de 0, "ciclo
+   direto propaga erro às dependentes", com 1 no lugar de 2, "corrigir
+   a referência volta a avaliar", com 0 no lugar de 2, e "sair de um
+   ciclo ...", sem os três "#CICLO"). Os dois memos de A7 e A8, que se
+   leem um ao outro, avaliaram até o Solid parar; não investiguei onde
+   ele para.
+2. No =Map= =celulas=: =ciclo: Accessor<boolean>;= e
+   =marcar: Setter<boolean>;= no tipo, e
+   =const [ciclo, marcar] = createSignal(false);= para cada célula.
+   Mudança, do passo 2 (=tsc= limpo; os mesmos 4 reprovados: nada lê a
+   marca).
+3. =function aplicar()=, que confere se a fórmula mudou, acha com
+   =emCiclo= se cada célula volta a si pelas =referencias= das
+   fórmulas, com a fórmula nova na origem, e, num =batch=, marca as
+   oito e altera a fórmula. Mudança, do passo 2 (=tsc=:
+   =error TS2304: Cannot find name 'referencias'.=,
+   =error TS7006: Parameter 'citada' implicitly has an 'any' type.= e
+   =error TS2304: Cannot find name 'batch'.=; 26 pulados).
+4. No =import= do =solid-js=: =batch,=. Efeito dominó da edição 3,
+   acusado pelo =tsc= (=tsc=: os dois erros de =referencias= e
+   =citada=; 26 pulados).
+5. No =import= do domínio: =referencias,=. Efeito dominó da edição 3,
+   acusado pelo =tsc= (=tsc= limpo; os mesmos 4 reprovados: nada chama
+   =aplicar=).
+6. No Enter: =if (evento.key === "Enter") aplicar();=, no lugar do
+   =alterar= da fórmula. Mudança, do passo 2 (=tsc= limpo; os mesmos 4
+   reprovados, com as mesmas contagens: o memo do valor não lê a
+   marca).
+7. No memo do valor:
+   =return celula.ciclo() ? CICLO : avaliar(celula.formula(), valor);=,
+   com =const celula = celulas.get(nome)!;= antes. Mudança, dos passos 3
+   e 4 (=tsc=: =error TS2304: Cannot find name 'CICLO'.=; 26 pulados).
+8. No =import=: =CICLO,=. Efeito dominó da edição 7, acusado pelo =tsc=
+   (=tsc= limpo; 25 aprovados, 1 reprovado: "ciclo indireto ...", pela
+   mensagem vazia).
+9. No =<p>= da mensagem: o ternário com =MENSAGEM_DE_CICLO= quando
+   =valor(selecionada()) === CICLO=, antes do de =MENSAGEM_DE_ERRO=.
+   Mudança, do passo 5 (=tsc=:
+   =error TS2304: Cannot find name 'MENSAGEM_DE_CICLO'.=; 26 pulados).
+10. No =import=: =MENSAGEM_DE_CICLO,=. Efeito dominó da edição 9,
+    acusado pelo =tsc= (=tsc= limpo; 26 aprovados).
+11. O comentário do =Map= =celulas= passa a dizer a marca, no lugar de
+    um segundo comentário que a edição 2 pôs logo abaixo do primeiro.
+    Só comentário (=tsc= limpo; 26 aprovados).
+
+O =prettier --check= da pasta passou sem edição.
+
+* Repetições
+
+- A busca =volta= repete a do Web Component e a do React, sobre as
+  citadas no lugar das dependentes, e com a fórmula nova na origem,
+  porque ela roda antes de a fórmula mudar.
+- Os =import= de =CICLO= e =MENSAGEM_DE_CICLO= e a mensagem (edições 8
+  a 10) repetem os das outras; =batch= e =referencias=, que a origem do
+  Solid não importava, entraram a mais.
+- =valor(selecionada())= se lê duas vezes no JSX, como no React.
+
+* A ordem forçada e a avaliação progressiva
+
+- Três intervalos sem construir (depois das edições 3, 7 e 9), o
+  primeiro fechado por dois =import= e os outros por um.
+- Nas edições 2, 5 e 6, o teste rodava, mas a mudança não aparecia: a
+  marca existia desde a 2, o Enter passou a calculá-la na 6, e nada a
+  lia até a 7.
+- A edição 7 fez de uma vez os passos 3 e 4, sem construir; com o
+  =import= da edição 8, o cenário da célula que sai do ciclo passou
+  junto com os da contagem.
+- Antes dela, o ciclo indireto não parava sozinho: o teste rodou, mas
+  o cenário contou 333333 avaliações.
+
+* Decisões e APIs
+
+- A marca em /signal/, que =aplicar= grava num =batch= com a fórmula,
+  como o =contrato.md=, seção Declarado, diz. O =batch= do =solid-js=
+  1.9.15 (=node_modules/solid-js/dist/solid.js:452=) adia os memos até
+  o fim da função, e cada um se avalia uma vez, já com a marca e a
+  fórmula novas.
+- =if (nova === formula()) return;= em =aplicar=: o Enter sem mudança
+  não recalcula as marcas. O /signal/ da fórmula já ignora o valor
+  igual; a conferência poupa as oito buscas.
+
+** Rota abandonada: um memo do ciclo por célula
+
+Na primeira vez que se refez a pasta, em 2026-11-14, a marca era um
+=createMemo= por célula, criado na montagem, que seguia as
+=referencias= das fórmulas até voltar à célula, e o memo do valor lia
+esse memo no lugar do /signal/. Ela passava nos 26 cenários e saiu na
+revisão do mesmo dia: o memo da marca e o do valor mudam em momentos
+diferentes da mesma atualização, e uma célula que sai do ciclo se
+avaliava antes de uma citada dela mudar de valor, e de novo depois.
+Na sequência A5 "=A4", A4 "=A8", A2 "=A6+A4", A6 "=A5", A7 "=A2", A8
+"=A6", e depois "5" em A8, a última aplicação avaliava A2 duas vezes,
+sete avaliações no lugar de seis, contra "cada uma uma vez" do
+requisito "Só as dependentes" do =spec.md=. A reprodução foi feita no
+Node, com o =solid-js= 1.9.15 e o =dominio.ts=, com as duas formas do
+componente sem o JSX; nenhum cenário da conformidade passa por essa
+sequência.
+
+* Fontes
+
+- docs.solidjs.com, =batch=,
+  [[https://docs.solidjs.com/reference/reactive-utilities/batch]];
+  lida em 2026-11-14; sem licença declarada na página; nível 1. Valida
+  o =batch= que agrupa as atualizações para as computações que dependem
+  delas rodarem uma vez, ao fim dele, e a leitura do memo atrasado
+  dentro dele, que o atualiza antes de devolver o valor.
+- docs.solidjs.com, =createMemo=,
+  [[https://docs.solidjs.com/reference/basic-reactivity/create-memo]];
+  lida em 2026-11-14; sem licença declarada na página nem no
+  repositório =solidjs/solid-docs=; nível 1. Valida o memo do valor
+  que para no valor igual. A mesma página pede a função do memo pura,
+  sem alterar outro valor reativo: a marca se grava no tratador, e não
+  num memo.
+
+* O que o teste pegou
+
+- Na cópia, o par de memos que se leem um ao outro e as 333333
+  avaliações (edição 1).
+- Defeito de propósito: as marcas e a fórmula fora do =batch=, uma
+  atualização por /signal/. Reprova "corrigir a referência volta a
+  avaliar", com 5 avaliações no lugar de 2. Restaurado, os 26 passam.
+- =npm run capturas -- --conferir planilha/solid+ciclo=: as 6 cenas
+  iguais às versionadas.
+
+* Para o autor confirmar
+
+- O ciclo pelas citadas, e não pelas dependentes, como nas outras três:
+  o contrato deixa os dependentes do Solid com o ambiente de execução.
+- O cenário que pegaria a avaliação dupla da rota abandonada: nenhum
+  dos 26 passa pela sequência da reprodução.
+- O caso da célula que continua no ciclo, que no Solid não pede
+  edição: a marca não muda, e o memo do valor não se avalia.
