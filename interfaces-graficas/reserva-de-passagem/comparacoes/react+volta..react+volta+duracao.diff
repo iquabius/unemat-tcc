@@ -1,0 +1,153 @@
+diff --git a/react+volta/package.json b/react+volta+duracao/package.json
+index 5443d7c..1d2616f 100644
+--- a/react+volta/package.json
++++ b/react+volta+duracao/package.json
+@@ -1,5 +1,5 @@
+ {
+-  "name": "reserva-de-passagem-react-volta",
++  "name": "reserva-de-passagem-react-volta-duracao",
+   "private": true,
+   "type": "module",
+   "description": "Reserva de Passagem em React (propagação por re-renderização)",
+diff --git a/react+volta/src/main.tsx b/react+volta+duracao/src/main.tsx
+index fe2c9d3..f8d988f 100644
+--- a/react+volta/src/main.tsx
++++ b/react+volta+duracao/src/main.tsx
+@@ -3,13 +3,16 @@ import { createRoot } from "react-dom/client";
+ import {
+   MENSAGENS,
+   confirmacaoDaReserva,
++  diasEntreDatas,
+   enviarReserva,
+   erroDaData,
+   erroDaOrdem,
++  erroDosDias,
+   foiCancelado,
+   hoje,
+   parsearData,
+   somarDias,
++  voltaPelosDias,
+   type TipoDeViagem,
+ } from "../../../dominio";
+ import { hospedar } from "../../../../pagina";
+@@ -19,6 +22,7 @@ function ReservaDePassagem() {
+   const [tipo, setTipo] = useState<TipoDeViagem>("ida");
+   const [ida, setIda] = useState(hoje);
+   const [volta, setVolta] = useState(hoje);
++  const [dias, setDias] = useState("0");
+   const [situacao, setSituacao] = useState("");
+   // O envio em andamento, que ignora o reenvio.
+   const controlador = useRef<AbortController | null>(null);
+@@ -32,7 +36,8 @@ function ReservaDePassagem() {
+   const erroVolta = idaEVolta ? erroDaData(volta) : null;
+   const erroOrdem = idaEVolta ? erroDaOrdem(ida, volta) : null;
+   const erroNaVolta = erroVolta ?? erroOrdem;
+-  const temErro = [erroIda, erroVolta, erroOrdem].some(Boolean);
++  const erroDias = idaEVolta ? erroDosDias(ida, dias) : null;
++  const temErro = [erroIda, erroVolta, erroOrdem, erroDias].some(Boolean);
+ 
+   // Com as duas datas válidas, a ida que passa da volta empurra a volta
+   // para o dia seguinte, se ele couber no formato.
+@@ -40,8 +45,37 @@ function ReservaDePassagem() {
+     setIda(texto);
+     const dataDeIda = parsearData(texto);
+     const dataDeVolta = parsearData(volta);
+-    if (idaEVolta && dataDeIda && dataDeVolta && dataDeIda > dataDeVolta)
+-      setVolta(somarDias(dataDeIda, 1) ?? volta);
++    let novaVolta = volta;
++    if (idaEVolta && dataDeIda && dataDeVolta && dataDeIda > dataDeVolta) {
++      novaVolta = somarDias(dataDeIda, 1) ?? volta;
++      setVolta(novaVolta);
++    }
++    if (idaEVolta) recalcularDias(texto, novaVolta);
++  }
++
++  // As datas em ordem dão os dias; as outras os deixam como estão. O
++  // estado só muda na renderização seguinte: as datas vêm do tratador.
++  function recalcularDias(ida: string, volta: string) {
++    const calculados = diasEntreDatas(ida, volta);
++    if (calculados !== null) setDias(calculados);
++  }
++
++  // O idaEVolta desta renderização ainda é o do tipo de antes.
++  function tratarTipo(novoTipo: TipoDeViagem) {
++    setTipo(novoTipo);
++    if (novoTipo === "ida-e-volta") recalcularDias(ida, volta);
++  }
++
++  function tratarVolta(texto: string) {
++    setVolta(texto);
++    recalcularDias(ida, texto);
++  }
++
++  // Os dias válidos dão a volta; os inválidos a deixam como está.
++  function tratarDias(texto: string) {
++    setDias(texto);
++    const calculada = idaEVolta ? voltaPelosDias(ida, texto) : null;
++    if (calculada !== null) setVolta(calculada);
+   }
+ 
+   // O clique durante o envio é ignorado; editar não cancela o envio, e a
+@@ -71,7 +105,7 @@ function ReservaDePassagem() {
+           <select
+             name="tipo"
+             value={tipo}
+-            onChange={(e) => setTipo(e.target.value as TipoDeViagem)}
++            onChange={(e) => tratarTipo(e.target.value as TipoDeViagem)}
+           >
+             <option value="ida">Só ida</option>
+             <option value="ida-e-volta">Ida e volta</option>
+@@ -90,18 +124,41 @@ function ReservaDePassagem() {
+         </label>
+         {erroIda && <p className="erro">{erroIda}</p>}
+ 
+-        <label>
+-          Data de volta
+-          <input
+-            name="volta"
+-            placeholder="DD/MM/AAAA"
+-            value={volta}
+-            disabled={!idaEVolta}
+-            aria-invalid={Boolean(erroNaVolta)}
+-            onChange={(e) => setVolta(e.target.value)}
+-          />
+-        </label>
+-        {erroNaVolta && <p className="erro">{erroNaVolta}</p>}
++        <div className="volta-e-dias">
++          <div>
++            <label>
++              Data de volta
++              <input
++                name="volta"
++                placeholder="DD/MM/AAAA"
++                value={volta}
++                disabled={!idaEVolta}
++                aria-invalid={Boolean(erroNaVolta)}
++                onChange={(e) => tratarVolta(e.target.value)}
++              />
++            </label>
++            {erroNaVolta && <p className="erro">{erroNaVolta}</p>}
++          </div>
++          <div>
++            <label>
++              Dias
++              <input
++                name="dias"
++                inputMode="numeric"
++                value={dias}
++                disabled={!idaEVolta}
++                aria-invalid={Boolean(erroDias)}
++                aria-describedby={erroDias ? "erro-dias" : undefined}
++                onChange={(e) => tratarDias(e.target.value)}
++              />
++            </label>
++            {erroDias && (
++              <p id="erro-dias" className="erro">
++                {erroDias}
++              </p>
++            )}
++          </div>
++        </div>
+ 
+         <button type="submit" disabled={temErro}>
+           Reservar
