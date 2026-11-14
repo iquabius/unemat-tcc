@@ -3,3 +3,4 @@ react..react+lista
 solid..solid+lista
 lit..lit+lista
 web-component+lista..web-component+lista+reordenacao
+react+lista..react+lista+reordenacao

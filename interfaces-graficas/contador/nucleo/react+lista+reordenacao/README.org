@@ -1,0 +1,261 @@
+#+TITLE: Contador, React com lista e reordenação: registro da mudança
+
+Registro da mudança que criou esta pasta, a reordenação (a segunda da
+segunda rodada do Contador), pela regra de
+=interfaces-graficas/AGENTS.md=, seção "Receita, fontes e registro de
+cada mudança". A pasta partiu de uma cópia de =../react+lista/=, cujo
+registro está em
+[[file:../react+lista/README.org][../react+lista/README.org]].
+
+Refeita em 2026-11-14 sobre a pasta de origem, depois do Web Component
+([[file:../web-component+lista+reordenacao/README.org][../web-component+lista+reordenacao/README.org]]),
+com o =tsc= e o =npm run conformidade -- contador/react+lista+reordenacao=
+rodados depois de cada edição; as medidas abaixo são dessas execuções.
+O ambiente é o do registro da origem. Cada cenário que espera um
+elemento que ainda não existe cai por tempo, em 30 s.
+
+* Receita, escrita antes da primeira tecnologia
+
+Escrita em 2026-11-14, antes do Web Component, igual nas quatro
+tecnologias (Web Component, React, Solid e Lit, nessa ordem), a partir
+de =openspec/specs/contador/versoes/reordenacao.md=, de
+=openspec/specs/contador/contrato.md=, de
+=contador/cenarios/reordenacao.ts=, de =contador/cenas/reordenacao.mts=,
+do item da página comum no =interfaces-graficas/AGENTS.md= e da
+marcação que as capturas versionadas fixam (o registro do Web
+Component, seção "O que li antes de editar").
+
+** Objetivo
+
+Os contadores da lista mudam de posição de dois jeitos, sem mudar o
+identificador, o valor, a linha (o mesmo elemento) nem o total. Pelos
+botões "Subir" e "Descer" de cada linha, que movem uma posição, ficam
+indisponíveis nos limites e, depois de a ordem nova chegar à tela,
+devolvem o foco ao botão "+" da linha movida. Pelo arraste da alça de
+cada linha, com mouse ou toque: pressionar a alça começa o gesto,
+mover o ponteiro marca a origem e o alvo, e soltar sobre outra linha
+leva a origem à posição do alvo; soltar fora de uma linha, o
+cancelamento do ponteiro pelo navegador e a saída da tela descartam o
+gesto e as marcas.
+
+** Cenários que a conferem
+
+Requisitos "Reordenação por botões" e "Reordenação por arraste", pelo
+nome do =it=:
+
+- "botões movem a linha e devolvem o foco após a atualização"
+- "arraste move um contador ao alvo sem mudar o total"
+- "soltar fora ou cancelar descarta o gesto"
+- "toque reordena os contadores"
+- "sair da tela descarta o gesto"
+
+E os dois da lista, que não podem quebrar. A cena "reordenado" fixa a
+marcação dos botões e da alça.
+
+** Passos, na ordem
+
+1. Dar à pasta copiada um nome próprio no =package.json=.
+2. Montar a interface pela página comum: o =index.html= com o
+   =<div id="raiz">= e o =main= terminado em =hospedar(montar)=, com o
+   par montar e desmontar da tecnologia, para o teste sair da tela e
+   voltar.
+3. Mover um contador na coleção de uma posição a outra, preservando o
+   identificador e o valor.
+4. Acrescentar a cada linha, depois de "Remover", os botões "Subir" e
+   "Descer" (=class="subir"= e =class="descer"=, nomes acessíveis
+   "Subir contador <id>" e "Descer contador <id>"), indisponíveis no
+   primeiro e no último contador, que movem o contador uma posição e
+   depois devolvem o foco ao =.incrementar= da linha movida.
+5. Acrescentar ao fim de cada linha a alça
+   (=<span class="alca" aria-hidden="true">↕</span>=) e o gesto: o
+   =pointerdown= primário na alça guarda o ponteiro e a origem, e a
+   lista captura o ponteiro; o =pointermove= da lista acha o alvo pela
+   linha sob as coordenadas; a origem leva =data-arrastando=, e o alvo,
+   se for outra linha, =data-alvo=.
+6. Concluir ou descartar o gesto: o =pointerup= sobre uma linha move a
+   origem à posição do alvo, e fora dela não move; o =pointercancel=,
+   o =lostpointercapture= e a saída da tela descartam; nos três casos,
+   as marcas saem.
+
+* Desvio da receita
+
+- O passo 6 diz que a saída da tela descarta o gesto, e nenhuma edição
+  o fez: o =raiz.unmount()=, que a página comum chama ao sair, tira o
+  componente com o estado dele, e a volta monta outro, com =gesto= em =null=, como no Web
+  Component. "sair da tela descarta o gesto" passou na edição 7.
+- O passo 2 pediu, no React, só o =main.tsx=: o =index.html= da origem
+  já traz o =<div id="raiz">=, onde o =createRoot= montava.
+
+* O que li antes de editar
+
+- =src/main.tsx= da origem, refeita.
+- O que o registro do Web Component lista, e o =main.ts= dele refeito,
+  de que o React copia o =alvoDoPonteiro= e o =mover= (este, puro, com
+  a cópia da coleção). No React, o contrato pede o =useState= e a =key=
+  com o identificador.
+- O item da página comum no =interfaces-graficas/AGENTS.md=: no React,
+  o =createRoot(conteiner).render(...)= e o =unmount()= da raiz.
+- A marcação, pelo Web Component refeito, que a leu na base da
+  integração.
+
+* Edições, na ordem
+
+Cada edição com a classe (mudança, ou efeito dominó, que só restaura a
+consistência que outra quebrou, ou, fora das medidas, o conserto da
+revisão), e, no dominó e no conserto, a condição que ficou
+falsa e o que a acusou. Todas em =src/main.tsx=, menos a 1. Entre
+parênteses, o =tsc= e a conformidade (7 cenários) logo depois.
+
+1. Cópia da origem e =package.json= com =name=
+   =contador-react-lista-reordenacao=, medidas juntas. Efeito dominó da
+   cópia: "o nome do /workspace/ é único" (=tsc= limpo; 2 aprovados, 5
+   reprovados).
+2. O =createRoot(document.getElementById("raiz")!).render(...)= trocado
+   por =hospedar((conteiner) => { ... })=, que cria a raiz no
+   contêiner, chama =raiz.render(<Contador valorInicial={0} />)= e
+   devolve =() => raiz.unmount()=. Mudança, do passo 2 (=tsc=:
+   =error TS2304: Cannot find name 'hospedar'.= e um TS7006 do
+   =conteiner=; 7 pulados).
+3. =import { hospedar } from "../../../../pagina";=. Efeito dominó da
+   edição 2, acusado pelo =tsc= (=tsc= limpo; 2 aprovados, 5
+   reprovados).
+4. O =type Item= e a função =mover(itens: Item[], id: number, destino: number)=,
+   fora do componente, que devolve uma cópia reordenada, ou a mesma
+   coleção fora dos limites ou com o destino na própria posição. Mudança, do passo 3, que nada chama ainda
+   (=tsc= limpo; os mesmos 2 e 5).
+5. No =map=, o =indice=; os botões "Subir" e "Descer", com
+   =disabled={indice === 0}= e =disabled={indice === itens.length - 1}=,
+   e =moverPorBotao=, que acha a linha pelo botão
+   clicado, aplica =mover= dentro de =flushSync(...)= e dá o foco ao
+   =.incrementar= da linha: três trechos, medidos juntos. Mudança, do
+   passo 4 (=tsc=: =error TS2315: Type 'MouseEvent' is not generic.=,
+   o =MouseEvent= do DOM sem o do React, e
+   =error TS2304: Cannot find name 'flushSync'.=; 7 pulados).
+6. =type MouseEvent= no =import= de ="react"= e
+   =import { flushSync } from "react-dom";=. Efeito dominó da edição 5,
+   acusado pelo =tsc= (=tsc= limpo; 3 aprovados, 4 reprovados por
+   tempo, os do arraste).
+7. O =type Gesto= e =alvoDoPonteiro=, fora do componente;
+   o =useState<Gesto | null>(null)=, o =useRef<HTMLOListElement>(null)=
+   da lista, =pressionar=, que captura o ponteiro na lista
+   e guarda a origem, e =deslocar=, que troca o alvo; na =<ol>=,
+   o =ref= e o =onPointerMove=; no =<li>=, o =data-arrastando= e o
+   =data-alvo=; a alça com =onPointerDown={(evento) => pressionar(evento, id)}=;
+   e =type PointerEvent= no =import=: seis trechos, medidos juntos.
+   Mudança, do passo 5 (=tsc= limpo; 4 aprovados, 3 reprovados, os
+   mesmos do Web Component na edição 6: a ordem que não muda e as
+   marcas que ficam).
+8. =soltar= e =cancelar=, e na =<ol>= o =onPointerUp=,
+   o =onPointerCancel= e o =onLostPointerCapture=. Mudança, do passo 6
+   (=tsc= limpo; 7 aprovados).
+9. =npx prettier --write= no arquivo, que juntou numa linha o =import=
+   de ="react"= que a edição 7 tinha quebrado em várias. Efeito dominó
+   da edição 7: "o código está no padrão do Prettier", acusado pelo
+   =npx prettier --check= (=tsc= limpo; 7 aprovados).
+10. Na revisão do ramo, em 2026-11-14: em =mover=, a conferência =origem
+    < 0 ||= de volta à condição que devolve a mesma coleção, como estava
+    na base da integração. Conserto da revisão, fora das edições
+    medidas, da edição 4, que escreveu =mover= sem a conferência que as
+    edições 7 e 8 pedem (o gesto que guarda a origem pelo identificador
+    e o =soltar= que a passa a =mover=). A condição que ficou falsa: "a
+    origem do gesto é um item da coleção", na remoção do contador
+    durante o arraste; com a origem em -1, o =splice= tirava o último
+    contador e o punha na posição do alvo. Acusado pela leitura da
+    revisão, e não pelo =tsc= nem por cenário, que não removem durante o
+    arraste (=tsc= limpo; 7 aprovados).
+
+* Repetições
+
+- =alvoDoPonteiro= em =deslocar= e =soltar=, com os mesmos argumentos,
+  como no Web Component.
+- O =mover= em dois tratadores, os botões e o =soltar=; o =import= de
+  ="react"= em três edições (6, 7 e 9).
+- Nenhuma repetição dos limites: o =disabled= deriva do =indice= no
+  JSX, e a remoção, que no Web Component pediu a edição 5 dele, aqui
+  não pede nada.
+
+* A ordem forçada e a avaliação progressiva
+
+- O código ficou sem construir depois das edições 2 e 5, até o =import=
+  seguinte.
+- Os cenários que esperam um elemento ausente caem por tempo, como no
+  Web Component.
+
+* Decisões e APIs
+
+- O foco vai depois de =flushSync(() => setItens(...))=, que aplica a
+  ordem nova ao DOM antes da linha seguinte, e não num
+  =useLayoutEffect= sobre =itens= com um =useRef= do identificador a
+  focar, que a versão da integração usava: a documentação mostra o
+  =flushSync= para mexer no DOM logo depois de uma alteração de estado,
+  e ele deixa o foco no tratador, como no Web Component. A referência
+  da API o diz incomum e capaz de piorar o desempenho, e o teste não
+  distingue as duas formas (seção "O que o teste pegou").
+- O =pointerdown= fica na alça de cada linha, com o =id= no
+  tratador, e não na =<ol>= com a linha achada por =closest= e
+  =dataset.contador=, como a versão da integração fazia; é a forma do
+  Web Component refeito, e a do React com o tratador no elemento.
+- O gesto num =useState=, porque as marcas estão na tela; a lista num
+  =useRef=, porque o =pressionar= da alça captura o ponteiro nela.
+- A indisponibilidade dos botões deriva do =indice= do =map=, como pede
+  a seção "Derivado" do contrato.
+- =mover= é puro e devolve a mesma coleção fora dos limites, com o
+  destino na própria posição ou com a origem fora da coleção, como a
+  versão da integração: a edição 4 o escreveu sem a conferência da
+  origem, e a edição 10 a devolveu (o registro do Web Component, seção
+  "Decisões e APIs").
+- As APIs, na versão fixada (=react= e =react-dom= 19.3.0): o
+  =flushSync= escolhido em
+  =node_modules/react-dom/cjs/react-dom.development.js:141=, e o
+  =useLayoutEffect= recusado em
+  =node_modules/react/cjs/react.development.js:1289=.
+
+* Fontes
+
+- react.dev, "Manipulating the DOM with Refs", seção "Flushing state
+  updates synchronously with flushSync",
+  [[https://react.dev/learn/manipulating-the-dom-with-refs#flushing-state-updates-synchronously-with-flush-sync]];
+  lida em 2026-11-14, para a revisão do ramo; a página não declara
+  licença, e o [[file:../react+lista/README.org][../react+lista/README.org]]
+  dá a documentação do react.dev como CC BY 4.0; React 19.3; nível 1. Valida o =flushSync= que força o React
+  a atualizar o DOM de forma síncrona, para o código seguinte do
+  tratador já o encontrar com a alteração; o exemplo dela rola até o
+  item novo, e não dá o foco.
+- react.dev, =flushSync=,
+  [[https://react.dev/reference/react-dom/flushSync]]; lida em
+  2026-11-14; a página não declara licença (a mesma nota da fonte
+  acima); nível 1. Diz o uso
+  incomum, que pode piorar o desempenho, e que na maior parte das
+  vezes se evita; é o contra da forma escolhida.
+- As fontes de react.dev do
+  [[file:../react+lista/README.org][../react+lista/README.org]]
+  (a =key= estável) e as do MDN do
+  [[file:../web-component+lista+reordenacao/README.org][../web-component+lista+reordenacao/README.org]]
+  (a captura do ponteiro) valem aqui.
+
+* O que o teste pegou
+
+- Os erros de =import= (edições 2 e 5), pelo =tsc=, e a ordem e as
+  marcas do arraste até a edição 8, pelos cenários.
+- Defeito de propósito 1: =setItens(...)= sem o =flushSync=, com o
+  foco logo depois. Os 7 passaram: com a =key=, o botão focado é o
+  mesmo nó antes e depois da re-renderização, e o foco ficou nele, por
+  um motivo que não se investigou. O cenário não distingue o foco
+  antes da ordem nova do foco depois.
+- Defeito de propósito 2: sem a linha
+  =linha.querySelector<HTMLButtonElement>(".incrementar")!.focus();=.
+  Reprovou "botões movem a linha e devolvem o foco após a
+  atualização", com =false= no lugar de =true= no =:focus=. Com a
+  linha de volta, os 7 passaram.
+- =npm run capturas -- --conferir contador/react+lista+reordenacao=:
+  as cenas iguais às versionadas.
+
+* Para o autor confirmar
+
+- O =flushSync= no lugar do =useLayoutEffect= da versão da integração,
+  que o teste não distingue e que a referência da API diz incomum.
+- O =pointerdown= na alça, no lugar da delegação na =<ol>= da versão da
+  integração.
+- Se a especificação ganha um cenário para a remoção do contador
+  durante o arraste, o caso da edição 10.
+- A leitura da marcação na base da integração, pelo Web Component.
