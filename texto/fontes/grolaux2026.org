@@ -147,23 +147,28 @@
 - Lido em: =acervo/grolaux2026-async-await-ui.pdf=, p. 3 do PDF.
 - Conferido: 2026-11-02.
 * [[file:../modelos.org::Os dois modos imperativos da \[\[gls:orquestracao\]\]][modelos: Os dois modos imperativos da orquestração]], p. 9-10 (o cronômetro)
-- Frase: “Num cronômetro na web, que conta os segundos, pausa no botão de
-  parar e retoma no de iniciar, um laço =for await= consome os tiques até o
-  clique em parar, e a linha seguinte espera o clique em iniciar (Grolaux;
-  Nguyen; Vanderdonckt, 2026, p. 9-10).”
-- Trecho: “The example in Listing 4 illustrates a stopwatch, counting up
-  each second. A stop button pauses the current count, and the start button
-  resumes the chronometer.” (p. 9); “for await(...) loops the behavior of
+- Frase: “No cronômetro do Código N, que conta os segundos, pausa no botão
+  de parar e retoma no de iniciar, um laço =for await= consome os tiques
+  até o clique em parar, e a linha seguinte espera o clique em iniciar; os
+  tiques e os cliques vêm da função =stream= da StreamAsync, a biblioteca
+  dos autores
+  (Grolaux; Nguyen; Vanderdonckt, 2026, p. 9-10).”
+- Trecho: “We developed StreamAsync, a library that provides a function for
+  streaming promises of specified events.” (p. 9); “The example in Listing
+  4 illustrates a stopwatch, counting up each second. A stop button pauses
+  the current count, and the start button resumes the chronometer.” (p. 9);
+  “for await(...) loops the behavior of
   incrementing the counter every second, and exiting (break) once the stop
   button is clicked. At line #8, await stream(...).next() extracts a single
   event of the stream; in other words, it waits until the play button is
   clicked.” (p. 10)
 - Lido em: =acervo/grolaux2026-async-await-ui.pdf=, p. 3 e 4 do PDF.
-- Observação: “na web” vem da listagem, que usa o =setInterval= e o clique
-  de um botão do DOM (p. 10); o laço =while (true)= que repete o ciclo fica
-  fora da frase. Entrou em 2026-11-02 no lugar de Blackheath e Jones (2016,
-  p. 16), a pedido do autor.
-- Conferido: 2026-11-02.
+- Observação: o laço =while (true)= que repete o ciclo fica fora da frase.
+  Entrou em 2026-11-02 no lugar de Blackheath e Jones (2016, p. 16), a
+  pedido do autor. Em 2026-11-14, o “na web” saiu, porque a listagem
+  =code:cronometro-sequencial= (=texto/codigo/cronometro-sequencial.html=)
+  mostra a página, adaptada do Listing 4; a legenda dá a fonte pela p. 9.
+- Conferido: 2026-11-14.
 * [[file:../modelos.org::Os dois modos imperativos da \[\[gls:orquestracao\]\]][modelos: Os dois modos imperativos da orquestração]], p. 10 (a ordem das linhas)
 - Frase: “A ordem das linhas acompanha, assim, o comportamento da interface
   (Grolaux; Nguyen; Vanderdonckt, 2026, p. 10).”

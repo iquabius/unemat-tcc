@@ -1,0 +1,46 @@
+<!--
+  O cronômetro de Grolaux, Nguyen e Vanderdonckt (2026, p. 9, Listing 4),
+  adaptado pelo autor: os nomes vão em português; o código vai numa
+  função loader() no <head>, que o onload do <body> chama, como no
+  cronômetro do Flapjax (cronometro-flapjax.html), porque o stream()
+  procura os botões quando o laço começa; e a página inteira aparece, com
+  a biblioteca StreamAsync dos autores carregada por <script src>, porque
+  ela não é módulo e deixa o stream() no escopo global. A biblioteca vem
+  de https://codeberg.org/DonatienGrolaux/StreamAsync, licença MIT, no
+  commit 805742d6: o streamasync.min.js desse commit lança "Cannot access
+  'stream' before initialization" ao carregar, e por isso a página
+  carrega os fontes src/streamasync.js e src/domevents.js, os dois de que
+  o exemplo precisa. Formatado pelo Prettier 3.9.10 e rodado no Chromium
+  headless do Playwright de interfaces-graficas/, em 2026-11-14: o
+  mostrador marcou 0, 1 e 2, ficou em 2 por 2,5 s depois do clique no
+  botão de parar e seguiu com 3 e 4 depois do clique no de iniciar.
+-->
+<!-- #region listagem -->
+<html>
+  <head>
+    <script src="streamasync.js"></script>
+    <script src="domevents.js"></script>
+    <script>
+      async function loader() {
+        let decorrido = 0;
+        while (true) {
+          for await (const e of stream(
+            { interval: 1000 },
+            { dom: "#parar", event: "click", hint: "parar" },
+          )) {
+            if (e.hint == "parar") break;
+            document.getElementById("decorrido").innerText = decorrido++;
+          }
+          await stream({ dom: "#iniciar", event: "click" }).next();
+        }
+      }
+    </script>
+  </head>
+  <body onload="loader()">
+    Segundos: <span id="decorrido"></span>
+    <br />
+    <button id="parar">&#9632;</button>
+    <button id="iniciar">&#9658;</button>
+  </body>
+</html>
+<!-- #endregion listagem -->

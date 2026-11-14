@@ -122,11 +122,18 @@ trabalhos relacionados.
   [[cite:krishnaswami2011][p. 50]].
   Na sequencial, o código espera o próximo evento e segue em ordem, como
   permitem o /async/ e o /await/ [[cite:grolaux2026][p. 9]].
-  Num cronômetro na web, que conta os segundos, pausa no botão de parar e retoma
-  no de iniciar, um laço =for await= consome os tiques até o clique em parar, e
-  a linha seguinte espera o clique em iniciar [[cite:grolaux2026][p. 9-10]].
+  No cronômetro do Código [[ref:code:cronometro-sequencial]], que conta os
+  segundos, pausa no botão de parar e retoma no de iniciar, um laço =for await=
+  consome os tiques até o clique em parar, e a linha seguinte espera o clique em
+  iniciar; os tiques e os cliques vêm da função =stream= da StreamAsync, a
+  biblioteca dos autores [[cite:grolaux2026][p. 9-10]].
   A ordem das linhas acompanha, assim, o comportamento da interface
   [[cite:grolaux2026][p. 10]].
+
+  #+CAPTION: O cronômetro de parar e retomar na orquestração sequencial, com a StreamAsync.
+  #+NAME: code:cronometro-sequencial
+  #+ATTR_LATEX: :fonte "adaptado de \textcite[p.~9]{grolaux2026}."
+  #+INCLUDE: "codigo/cronometro-sequencial.html" src html :trecho "listagem"
 
 * Imperativo e declarativo
 
