@@ -64,7 +64,7 @@ recupera tudo.
 * Capturas de tela
 
   Cada interface guarda capturas versionadas em
-  =interfaces-graficas/<interface>/capturas/=, uma por tecnologia e cena
+  =interfaces-graficas/<interface>/capturas/=, uma por versão e cena
   (=react-inicial.png=, =solid-ordem.png=...). Ao criar ou alterar uma
   implementação, gere-as de novo e inclua no mesmo commit: o =git diff=
   mostra o que mudou na tela.
@@ -84,11 +84,12 @@ recupera tudo.
 
   As cenas de cada interface ficam em
   =interfaces-graficas/<interface>/cenas.mts= (ações do Playwright antes
-  da captura); sem ele, só o estado inicial é capturado. O /script/
+  da captura), com o estado inicial como padrão. As mudanças podem
+  acrescentar ou substituir cenas em =cenas/<mudança>.mts=. O /script/
   ([[file:capturar.mts][interfaces-graficas/capturar.mts]]) faz o /build/,
   serve o resultado, fixa a data em 26/09/2026 (para "hoje" não mudar a
   imagem) e, no fim, avisa se a mesma cena saiu diferente entre as
-  tecnologias de uma interface, o que indica que alguma implementação foge
+  versões com o mesmo conjunto de mudanças, o que indica que alguma foge
   da especificação.
 
   Agentes de código seguem essas regras pelo

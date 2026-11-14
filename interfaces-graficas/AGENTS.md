@@ -21,7 +21,7 @@ seção). Os dois grupos passam pelo mesmo teste e pelas mesmas cenas, e
 os comandos daqui percorrem os dois, como em
 `reserva-de-passagem/nucleo/react/`. O nome da tecnologia
 não se repete entre os grupos, porque as capturas de uma interface
-ficam numa pasta só, `capturas/<tecnologia>-<cena>.png`, e o
+ficam numa pasta só, `capturas/<pasta>-<cena>.png`, e o
 `implementacoes-web.mts` recusa o nome que está em dois.
 
 No código, a variável de uma interface se chama `gui` (`guis` no
@@ -52,10 +52,10 @@ serve as implementações, e as dependências (`package.json` e
    imagens geradas agora com as versionadas em
    `interfaces-graficas/<interface>/capturas/` e sai com erro se alguma
    mudou, é nova ou sumiu.
-2. Se a saída trouxer `AVISO: <interface>/<cena> difere entre as
-   tecnologias`, alguma implementação foge da especificação da interface.
-   Corrija antes de seguir: as implementações de uma interface devem gerar
-   imagens idênticas. Na mudança dentro de uma rodada, feita num commit por
+2. Se o comando avisar que uma cena difere entre versões com as mesmas
+   mudanças, alguma implementação foge da especificação da interface.
+   Corrija antes de seguir: essas versões devem gerar imagens idênticas.
+   Na mudança dentro de uma rodada, feita num commit por
    tecnologia (seção "Mudança numa especificação"), o aviso é esperado
    nos commits do meio da série, pela diferença entre as tecnologias que
    já têm a mudança e as que ainda não a têm, e a regra vale no commit da
@@ -229,7 +229,9 @@ duas pastas e se grava num `.diff`, sem commit nem ramo por versão
   uma por linha na ordem de composição que reproduz a especificação
   viva. O conferidor compara as duas nos nomes dos requisitos e cenários.
 - **As capturas.** `capturas/<pasta>-<cena>.png`, e o aviso de captura
-  diferente compara só as pastas com as mesmas mudanças.
+  diferente compara só as pastas com as mesmas mudanças. Um módulo
+  `cenas/<mudança>.mts` exporta `cenas` e acrescenta ou substitui
+  cenas pelo nome.
 - **Os `.diff`.** `<interface>/comparacoes/<origem>..<destino>.diff`
   (`react..react+lembrar.diff`), gravados por um script a partir da
   lista das arestas do grafo, só com os arquivos versionados (sem

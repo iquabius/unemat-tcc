@@ -26,9 +26,9 @@ import path from "node:path";
 import { chromium, type Page } from "playwright";
 import {
   IMPLEMENTACOES,
-  TECNOLOGIAS,
   construirEServir,
   implementacoes,
+  mudancasDa,
 } from "./implementacoes-web.mts";
 
 export type Cenas = Record<string, (pagina: Page) => Promise<void>>;
@@ -39,16 +39,24 @@ const RAIZ = path.dirname(IMPLEMENTACOES);
 // mesma imagem.
 const DATA_FIXA = new Date("2026-09-26T12:00:00");
 
-async function cenasDo(gui: string): Promise<Cenas> {
+async function cenasDo(gui: string, versao: string): Promise<Cenas> {
   const arquivo = path.join(IMPLEMENTACOES, gui, "cenas.mts");
-  if (!existsSync(arquivo)) return { inicial: async () => {} };
-  return ((await import(arquivo)) as { cenas: Cenas }).cenas;
+  const cenas = existsSync(arquivo)
+    ? { ...((await import(arquivo)) as { cenas: Cenas }).cenas }
+    : { inicial: async () => {} };
+  for (const mudanca of mudancasDa(versao)) {
+    const modulo = path.join(IMPLEMENTACOES, gui, "cenas", `${mudanca}.mts`);
+    if (existsSync(modulo))
+      Object.assign(cenas, ((await import(modulo)) as { cenas: Cenas }).cenas);
+  }
+  return cenas;
 }
 
 const argumentos = process.argv.slice(2);
 const conferir = argumentos.includes("--conferir");
 const filtros = argumentos.filter((a) => !a.startsWith("--"));
-const lista = await implementacoes(filtros);
+const todas = await implementacoes([]);
+const lista = filtros.length ? await implementacoes(filtros) : todas;
 if (lista.length === 0) {
   console.error(`Nenhuma implementação encontrada para: ${filtros.join(" ")}`);
   process.exit(1);
@@ -73,7 +81,8 @@ async function registrar(
   cena: string,
   imagem: Buffer,
 ) {
-  const chave = `${gui}/${cena}`;
+  const mudancas = mudancasDa(tecnologia).sort().join("+");
+  const chave = `${gui}/${cena}${mudancas ? ` (+${mudancas})` : ""}`;
   if (!hashes.has(chave)) hashes.set(chave, new Map());
   hashes
     .get(chave)!
@@ -96,10 +105,11 @@ async function registrar(
 
 // A tecnologia de uma captura é a de nome mais longo que prefixa o arquivo:
 // "web-component-" também prefixaria "web-component-effect-inicial.png".
-function tecnologiaDa(arquivo: string): string | undefined {
-  return TECNOLOGIAS.filter((t) => arquivo.startsWith(`${t}-`)).sort(
-    (a, b) => b.length - a.length,
-  )[0];
+function tecnologiaDa(gui: string, arquivo: string): string | undefined {
+  return todas
+    .filter(([g, versao]) => g === gui && arquivo.startsWith(`${versao}-`))
+    .map(([, versao]) => versao)
+    .sort((a, b) => b.length - a.length)[0];
 }
 
 // Capturas versionadas desta tecnologia que nenhuma cena gerou.
@@ -113,7 +123,7 @@ async function procurarSumidas(
   for (const arquivo of await readdir(versionadas)) {
     const cena = arquivo.slice(tecnologia.length + 1, -".png".length);
     if (
-      tecnologiaDa(arquivo) === tecnologia &&
+      tecnologiaDa(gui, arquivo) === tecnologia &&
       arquivo.endsWith(".png") &&
       !cenas.includes(cena)
     ) {
@@ -167,7 +177,7 @@ try {
     const destino = temporaria ? path.join(temporaria, gui) : versionadas;
     await mkdir(destino, { recursive: true });
 
-    const cenas = await cenasDo(gui);
+    const cenas = await cenasDo(gui, tecnologia);
     const { endereco, servidor } = await construirEServir(gui, tecnologia);
     try {
       for (const [cena, agir] of Object.entries(cenas)) {
@@ -214,7 +224,7 @@ for (const [chave, porTecnologia] of hashes) {
 }
 if (divergentes === 0) {
   console.log(
-    `As ${hashes.size} cenas saíram idênticas em todas as tecnologias de cada interface.`,
+    `Sem divergências nas ${hashes.size} cenas entre versões selecionadas com as mesmas mudanças.`,
   );
 }
 
