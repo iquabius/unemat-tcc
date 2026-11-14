@@ -1,0 +1,152 @@
+diff --git a/lit+reconexao/package.json b/lit+reconexao+bolao/package.json
+index bc2ec84..6056c08 100644
+--- a/lit+reconexao/package.json
++++ b/lit+reconexao+bolao/package.json
+@@ -1,5 +1,5 @@
+ {
+-  "name": "placar-ao-vivo-lit-reconexao",
++  "name": "placar-ao-vivo-lit-reconexao-bolao",
+   "private": true,
+   "type": "module",
+   "description": "Placar ao Vivo em Lit (propagação por re-renderização sobre o Web Component)",
+diff --git a/lit+reconexao/src/main.ts b/lit+reconexao+bolao/src/main.ts
+index be34cfb..bd74abb 100644
+--- a/lit+reconexao/src/main.ts
++++ b/lit+reconexao+bolao/src/main.ts
+@@ -1,5 +1,6 @@
+ import { LitElement, html, nothing } from "lit";
+ import { query, state } from "lit/decorators.js";
++import { live } from "lit/directives/live.js";
+ import {
+   JOGOS,
+   MENSAGENS,
+@@ -11,7 +12,9 @@ import {
+   formatarTempo,
+   golsNovos,
+   noPalpite,
++  pontosDoBolao,
+   vizinho,
++  type Gols,
+   type Lote,
+ } from "../../../dominio";
+ import { hospedar } from "../../../../pagina";
+@@ -31,6 +34,11 @@ class PainelDePlacares extends LitElement {
+   @state() private chegada?: number;
+   @state() private agora = Date.now();
+   @state() private selecionado?: string;
++  // O palpite do bolão de cada jogo, pelo código: começa no do domínio, e
++  // os campos do bolão o editam.
++  @state() private palpites: Record<string, Gols> = Object.fromEntries(
++    JOGOS.map((jogo) => [jogo.codigo, jogo.palpite]),
++  );
+ 
+   // Estado da coordenação: a conexão aberta, nenhuma em pausa, e o
+   // relógio, que vive com o painel, e não com a conexão.
+@@ -93,6 +101,20 @@ class PainelDePlacares extends LitElement {
+     this.reconectando = false;
+   }
+ 
++  // O campo vazio ou negativo vale 0. O palpite se troca por uma cópia,
++  // porque o Lit compara o @state() por referência.
++  private editarPalpite(
++    codigo: string,
++    lado: "mandante" | "visitante",
++    campo: HTMLInputElement,
++  ) {
++    const gols = Math.max(0, Math.trunc(Number(campo.value)) || 0);
++    this.palpites = {
++      ...this.palpites,
++      [codigo]: { ...this.palpites[codigo], [lado]: gols },
++    };
++  }
++
+   // O Enter e o Espaço com o foco na linha a selecionam como o clique; o
+   // preventDefault() impede o Espaço de rolar a página.
+   private teclarNaLinha(evento: KeyboardEvent, codigo: string) {
+@@ -121,6 +143,11 @@ class PainelDePlacares extends LitElement {
+         : this.lotes.atual
+           ? ""
+           : MENSAGENS.aguardando;
++    const total = JOGOS.reduce(
++      (soma, { codigo }) =>
++        soma + pontosDoBolao(this.palpites[codigo], this.lotes.atual?.[codigo]),
++      0,
++    );
+     const jogoSelecionado = JOGOS.find(
+       ({ codigo }) => codigo === this.selecionado,
+     );
+@@ -148,7 +175,14 @@ class PainelDePlacares extends LitElement {
+               const placar = this.lotes.atual?.[jogo.codigo];
+               return html`
+                 <tr
+-                  class=${noPalpite(jogo, placar) ? "alerta" : nothing}
++                  class=${
++                    noPalpite(
++                      { ...jogo, palpite: this.palpites[jogo.codigo] },
++                      placar,
++                    )
++                      ? "alerta"
++                      : nothing
++                  }
+                   tabindex="0"
+                   aria-current=${
+                     jogo.codigo === this.selecionado ? "true" : nothing
+@@ -163,7 +197,7 @@ class PainelDePlacares extends LitElement {
+                   <td>
+                     ${golsNovos(this.lotes.anterior?.[jogo.codigo], placar)}
+                   </td>
+-                  <td>${formatarPlacar(jogo.palpite)}</td>
++                  <td>${formatarPlacar(this.palpites[jogo.codigo])}</td>
+                 </tr>
+               `;
+             })}
+@@ -190,6 +224,38 @@ class PainelDePlacares extends LitElement {
+         <button type="button" class="pausa" @click=${this.alternarPausa}>
+           ${this.pausado ? "Retomar" : "Pausar"}
+         </button>
++        <section class="bolao" aria-label="Bolão">
++          ${JOGOS.map(
++            ({ codigo }) => html`
++              <div>
++                ${codigo}
++                ${(["mandante", "visitante"] as const).map(
++                  (lado) => html`
++                    <input
++                      type="number"
++                      min="0"
++                      aria-label=${`${codigo}: gols do ${lado}`}
++                      .value=${live(String(this.palpites[codigo][lado]))}
++                      @input=${(evento: InputEvent) =>
++                        this.editarPalpite(
++                          codigo,
++                          lado,
++                          evento.currentTarget as HTMLInputElement,
++                        )}
++                    />
++                  `,
++                )}
++                <output
++                  >${`${pontosDoBolao(
++                    this.palpites[codigo],
++                    this.lotes.atual?.[codigo],
++                  )} pontos`}</output
++                >
++              </div>
++            `,
++          )}
++          <output class="total">${`Total: ${total} pontos`}</output>
++        </section>
+         <section class="detalhe">
+           <p class="detalhe-jogo">
+             ${jogoSelecionado?.codigo ?? MENSAGENS.semJogo}
+@@ -210,7 +276,9 @@ class PainelDePlacares extends LitElement {
+                       )}
+                     </dd>
+                     <dt>Palpite</dt>
+-                    <dd>${formatarPlacar(jogoSelecionado.palpite)}</dd>
++                    <dd>
++                      ${formatarPlacar(this.palpites[jogoSelecionado.codigo])}
++                    </dd>
+                   </dl>
+                 `
+               : nothing
