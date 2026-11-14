@@ -1,3 +1,4 @@
 web-component..web-component+ciclo
 react..react+ciclo
 solid..solid+ciclo
+lit..lit+ciclo

@@ -1,0 +1,75 @@
+diff --git a/lit/package.json b/lit+ciclo/package.json
+index b0d7d7d..4503a42 100644
+--- a/lit/package.json
++++ b/lit+ciclo/package.json
+@@ -1,5 +1,5 @@
+ {
+-  "name": "planilha-lit",
++  "name": "planilha-lit-ciclo",
+   "private": true,
+   "type": "module",
+   "description": "Planilha em Lit (propagação por re-renderização sobre o Web Component)",
+diff --git a/lit/src/main.ts b/lit+ciclo/src/main.ts
+index f1eee4b..e3b7bed 100644
+--- a/lit/src/main.ts
++++ b/lit+ciclo/src/main.ts
+@@ -2,7 +2,9 @@ import { LitElement, html } from "lit";
+ import { state } from "lit/decorators.js";
+ import {
+   CELULAS,
++  CICLO,
+   ERRO,
++  MENSAGEM_DE_CICLO,
+   MENSAGEM_DE_ERRO,
+   avaliar,
+   formatar,
+@@ -99,9 +101,18 @@ class OrcamentoDoMes extends LitElement {
+     const valores = new Map(this.valores);
+     const mudaram = new Set<string>();
+     for (const nome of ordem) {
++      // A célula do ciclo não se avalia: vale CICLO.
++      if (this.emCiclo(nome)) {
++        if (valores.get(nome) === CICLO) continue;
++        valores.set(nome, CICLO);
++        mudaram.add(nome);
++        continue;
++      }
++      // A que saiu do ciclo se avalia, mesmo sem citada que mudou.
+       const formula = this.formulas.get(nome)!;
+       if (
+         nome !== origem &&
++        valores.get(nome) !== CICLO &&
+         !referencias(formula).some((citada) => mudaram.has(citada))
+       ) {
+         continue;
+@@ -114,9 +125,29 @@ class OrcamentoDoMes extends LitElement {
+     this.valores = valores;
+   }
+ 
++  // A célula está num ciclo quando, seguindo as que a citam, se volta a ela.
++  private emCiclo(nome: string) {
++    const visitadas = new Set<string>();
++    const volta = (atual: string): boolean => {
++      for (const dependente of this.dependentes.get(atual)!) {
++        if (dependente === nome) return true;
++        if (visitadas.has(dependente)) continue;
++        visitadas.add(dependente);
++        if (volta(dependente)) return true;
++      }
++      return false;
++    };
++    return volta(nome);
++  }
++
+   override render() {
++    const valor = this.valores.get(this.selecionada);
+     const mensagem =
+-      this.valores.get(this.selecionada) === ERRO ? MENSAGEM_DE_ERRO : "";
++      valor === CICLO
++        ? MENSAGEM_DE_CICLO
++        : valor === ERRO
++          ? MENSAGEM_DE_ERRO
++          : "";
+ 
+     return html`
+       <main class="planilha">
