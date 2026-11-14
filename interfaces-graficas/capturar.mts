@@ -112,6 +112,15 @@ function tecnologiaDa(gui: string, arquivo: string): string | undefined {
     .sort((a, b) => b.length - a.length)[0];
 }
 
+async function procurarOrfas(gui: string) {
+  const pasta = path.join(IMPLEMENTACOES, gui, "capturas");
+  if (!existsSync(pasta)) return;
+  for (const arquivo of await readdir(pasta)) {
+    if (arquivo.endsWith(".png") && !tecnologiaDa(gui, arquivo))
+      sumiram.push(path.relative(RAIZ, path.join(pasta, arquivo)));
+  }
+}
+
 // Capturas versionadas desta tecnologia que nenhuma cena gerou.
 async function procurarSumidas(
   gui: string,
@@ -229,6 +238,9 @@ if (divergentes === 0) {
 }
 
 if (conferir) {
+  for (const gui of new Set(lista.map(([g]) => g))) {
+    if (!filtros.length || filtros.includes(gui)) await procurarOrfas(gui);
+  }
   const relatar = (titulo: string, arquivos: string[]) => {
     if (arquivos.length === 0) return;
     console.log(`\n${titulo} (${arquivos.length}):`);
