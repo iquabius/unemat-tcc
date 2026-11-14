@@ -1,0 +1,213 @@
+#+TITLE: Placar ao Vivo, React com reconexão: registro da mudança
+
+Registro da mudança que criou esta pasta, a reconexão depois da queda
+do servidor (a primeira da segunda rodada do Placar ao Vivo), pela
+regra de =interfaces-graficas/AGENTS.md=, seção "Receita, fontes e
+registro de cada mudança". A pasta partiu de uma cópia de =../react/=,
+cujo registro está em [[file:../react/README.org][../react/README.org]].
+
+Refeita em 2026-11-14 sobre a pasta de origem, depois do Web Component
+([[file:../web-component+reconexao/README.org][../web-component+reconexao/README.org]]),
+com o =tsc= e o =npm run conformidade -- placar-ao-vivo/react+reconexao=
+rodados depois de cada edição; as medidas abaixo são dessas execuções.
+
+* Ambiente
+
+- Agente: Claude Code, no Opus 5.5, sem servidor de linguagem: os erros
+  de tipo vêm do =tsc -p placar-ao-vivo/nucleo/<pasta>=, rodado à parte,
+  e do build que o teste faz.
+- React 19.3.0, TypeScript 6.0.3, Vite 8.3.1, Vitest 5.0.5 e Playwright
+  1.63.0, do =interfaces-graficas/package-lock.json=; Node 24.21.0.
+
+* Receita, escrita antes da primeira tecnologia
+
+Escrita em 2026-11-14, antes do Web Component, igual nas quatro
+tecnologias (Web Component, React, Solid e Lit, nessa ordem), a partir
+de =openspec/specs/placar-ao-vivo/versoes/reconexao.md= e de
+=placar-ao-vivo/cenarios/reconexao.ts=.
+
+** Objetivo
+
+Depois da queda do servidor simulado, o painel mostra "Reconectando…"
+na situação e mantém o último lote na tabela, enquanto o EventSource
+tenta de novo sozinho; o primeiro lote depois da reconexão apaga o
+aviso, e os gols novos contam desde o último lote mostrado. Pausar ou
+sair da tela cancela a tentativa pendente.
+
+** Cenários que a conferem
+
+Requisito "Reconexão após queda", pelo nome do =it=:
+
+- "queda mantém o último lote enquanto reconecta"
+- "o primeiro lote da reconexão encerra o aviso"
+- "a pausa cancela a tentativa de reconexão"
+- "sair cancela a tentativa de reconexão"
+
+** Passos, na ordem
+
+1. Dar à pasta copiada um nome próprio no =package.json=.
+2. Abrir a conexão em =URL_COM_RECONEXAO=, o endereço do domínio que
+   simula a queda aos =QUEDA_MS=, no lugar de =URL_DOS_PLACARES=.
+3. Ouvir o evento =error= da conexão e mostrar
+   =MENSAGENS.reconectando= na situação, sem tocar nos lotes guardados
+   nem na tabela.
+4. Conferir que a chegada de um lote já apaga a situação e que a pausa
+   e a saída, que chamam =close()=, já cancelam a tentativa pendente;
+   editar só se um cenário acusar.
+
+* Desvio da receita
+
+- A guarda do =readyState= no tratador do =error= entrou já na edição
+  4, e não depois, porque o Web Component a trouxe como desvio, com a
+  fonte (o registro dele, seção "Desvio da receita").
+- O passo 4 pediu duas edições, e não nenhuma: no React, a situação é
+  derivada no corpo do componente, e o aviso não se apaga com o lote
+  nem ao retomar depois da pausa sem o estado voltar a =false= (edições 7 e 8).
+
+* O que li antes de editar
+
+- =src/main.tsx= da pasta de origem inteiro: o =useEffect= da conexão,
+  com =if (pausado) return;= e =return () => conexao.close();=, e a
+  =situacao= derivada no corpo.
+- O mesmo de =dominio.ts=, =cenarios/reconexao.ts= e da especificação
+  que o Web Component leu (o registro dele, seção "O que li antes de
+  editar"), sem reler.
+- Depois da edição 7, o =alternarPausa()= do
+  =../web-component+reconexao/src/main.ts=, que escreve a situação ao
+  retomar, para saber se a pausa no React apagava o aviso (seção "O
+  que o teste pegou").
+- O código desta pasta na integração anterior ao refazimento, só depois
+  das dez edições, para o relato final; nada dele entrou aqui.
+
+* Edições, na ordem
+
+Cada edição com o arquivo, a classe (mudança, ou efeito dominó, que só
+restaura a consistência que outra quebrou), e, no dominó, a condição
+que ficou falsa e o que a acusou. Entre parênteses, o resultado do
+=tsc= e da conformidade (42 cenários) rodados logo depois.
+
+0. Cópia de =index.html=, =package.json=, =tsconfig.json=,
+   =vite.config.ts= e =src/= da origem, sem =dist/= nem o =README.org=
+   (=tsc= limpo; o npm recusou os dois *workspaces* com o nome
+   =placar-ao-vivo-react=, =EDUPLICATEWORKSPACE=, e os 42 cenários
+   ficaram pulados).
+1. =package.json=: =name= passa a =placar-ao-vivo-react-reconexao=.
+   Efeito dominó da cópia: a condição "cada *workspace* tem um nome só"
+   ficou falsa, e acusou o npm, no build do teste (=tsc= limpo; 41
+   aprovados, 1 reprovado: "queda mantém o último lote enquanto
+   reconecta", com =''= no lugar de ="Reconectando…"=).
+2. =src/main.tsx=, no efeito: =new EventSource(URL_DOS_PLACARES)= passa
+   a =new EventSource(URL_COM_RECONEXAO)=. Mudança (=tsc=:
+   =error TS2304: Cannot find name 'URL_COM_RECONEXAO'=, linha 37; 42
+   pulados).
+3. =src/main.tsx=, no =import=: =URL_DOS_PLACARES,= passa a
+   =URL_COM_RECONEXAO,=. Efeito dominó da edição 2: "o nome usado está
+   importado", acusado pelo =tsc= (=tsc= limpo; o mesmo reprovado da
+   edição 1).
+4. =src/main.tsx=, no efeito: =conexao.addEventListener("error", ...)=
+   com =if (conexao.readyState === EventSource.CONNECTING) setReconectando(true);=.
+   Mudança (=tsc=: =error TS2304: Cannot find name 'setReconectando'=,
+   linha 47; 42 pulados).
+5. =src/main.tsx=, no começo do componente:
+   =const [reconectando, setReconectando] = useState(false);=. Efeito
+   dominó da edição 4: "o nome usado está declarado", acusado pelo
+   =tsc= (=tsc= limpo; o mesmo reprovado da edição 1: o estado muda, e
+   a tela não o lê).
+6. =src/main.tsx=, na =situacao= derivada: o ramo
+   de =reconectando=, com =MENSAGENS.reconectando=, entre a pausa e o
+   aguardo. Mudança (=tsc= limpo; 41 aprovados, 1 reprovado, agora "o
+   primeiro lote da reconexão encerra o aviso", com ="Reconectando…"=
+   no lugar de =''=).
+7. =src/main.tsx=, no tratador do =message=: =setReconectando(false);=.
+   Efeito dominó da edição 6: "o lote apaga o aviso", que valia sem o
+   ramo novo, ficou falsa, e acusou o cenário "o primeiro lote da
+   reconexão encerra o aviso" (=tsc= limpo; 42 aprovados).
+8. =src/main.tsx=, no =onClick= da pausa: o tratador passa a um bloco
+   com =setPausado(!pausado);= e =setReconectando(false);=. Efeito
+   dominó da edição 6: "retomar não anuncia a tentativa que a pausa
+   cancelou" ficou falsa, e acusou um cenário temporário, fora da
+   especificação (seção "O que o teste pegou"), e não um dos 42 (=tsc=
+   limpo; 43 aprovados com o temporário, 42 sem ele).
+9. =src/main.tsx=: o =npx prettier --write= reindentou o ternário da
+   =situacao=, que a edição 6 aninhou. Efeito dominó da edição 6: "o
+   código segue o Prettier", acusado pelo =prettier --check=, e não
+   pelo =tsc= nem por um cenário (=tsc= limpo; 42 aprovados).
+
+* Repetições
+
+- O =setReconectando= se escreveu três vezes, no =error=, no =message=
+  e no clique da pausa; no Web Component, a situação se escreveu uma
+  vez, no =error=, e as outras duas já existiam.
+
+* A ordem forçada e a avaliação progressiva
+
+- A cópia só se testa depois do nome novo no =package.json=.
+- Duas vezes o código ficou sem construir, e o teste não rodou: entre
+  as edições 2 e 3 (o =import=) e entre as edições 4 e 5 (o
+  =useState=).
+- Entre a edição 5 e a 6, o teste rodava com o estado novo e a tela
+  sem lê-lo, com o mesmo cenário reprovado da cópia: a ordem
+  tratador, estado, tela deixa a mudança invisível ao teste até a
+  última das três.
+- Com a cópia e o nome novo (edição 1), três dos quatro cenários da
+  reconexão já passavam, pelo motivo do Web Component (o registro
+  dele, seção "A ordem forçada e a avaliação progressiva").
+
+* Decisões e APIs
+
+- O estado =reconectando= fica no componente, com =useState=
+  (=node_modules/react/cjs/react.development.js:1308=, React 19.3.0),
+  e a =situacao= continua derivada no corpo, pelo contrato da interface
+  (=openspec/specs/placar-ao-vivo/contrato.md=, seção "Derivado").
+- O tratador do =error= fica no mesmo =useEffect=
+  (=react.development.js:1266=) que abre e fecha a conexão, ao lado do
+  =message=.
+- O =false= da pausa vai no tratador do clique, e não na limpeza do
+  efeito (=return () => { conexao.close(); setReconectando(false); }=),
+  rota que não tentei: o aviso some porque o usuário pausou, e a
+  documentação do React manda ao tratador o que roda pela ação do
+  usuário (seção "Fontes").
+- =EventSource.CONNECTING=: a constante do TypeScript 6.0.3
+  (=node_modules/typescript/lib/lib.dom.d.ts:14364=).
+
+* Fontes
+
+- react.dev, referência do =useEffect=, seção "Connecting to an
+  external system",
+  [[https://react.dev/reference/react/useEffect#connecting-to-an-external-system]];
+  lida em 2026-11-14; CC BY 4.0; React 19; nível 1. Valida os
+  tratadores da conexão dentro do efeito que a abre, com a limpeza que a
+  fecha.
+- react.dev, "You Might Not Need an Effect",
+  [[https://react.dev/learn/you-might-not-need-an-effect#sharing-logic-between-event-handlers]];
+  lida em 2026-11-14; CC BY 4.0; React 19; nível 1. Valida o
+  =setReconectando(false)= no clique da pausa: o código que roda porque
+  o usuário apertou o botão vai no tratador, e não num efeito.
+- HTML Standard, a guarda do =readyState=: a do
+  [[file:../web-component+reconexao/README.org][../web-component+reconexao/README.org]]
+  ("reestablish the connection" e "fail the connection") vale aqui.
+- As fontes de react.dev do [[file:../react/README.org][../react/README.org]]
+  (a estrutura do estado sem duplicação) valem aqui.
+
+* O que o teste pegou
+
+- Na edição 6, o cenário "o primeiro lote da reconexão encerra o
+  aviso" pegou o aviso que ficava com o lote: é o defeito que o Web
+  Component recebeu de propósito (sem apagar a situação no lote), aqui
+  pelo caminho da edição, e reprovou o mesmo cenário.
+- Depois da edição 7, li o =alternarPausa()= do Web Component e vi que
+  ele reescreve a situação ao retomar. Escrevi em
+  =cenarios/reconexao.ts= um cenário temporário,
+  ="TEMPORARIO retomar depois da pausa não anuncia a reconexão"=, que
+  pausa e retoma com o painel reconectando e espera a situação vazia:
+  reprovou no React (="Reconectando…"=) e passou no Web Component. Com
+  a edição 8, passou no React; o cenário saiu do arquivo (=git
+  checkout=), e a especificação não mudou.
+
+* Para o autor confirmar
+
+- O caso do cenário temporário (pausar e retomar durante a
+  reconexão), que a especificação não confere: no React ele pediu uma
+  edição que o Web Component não pede, e um cenário na especificação
+  mostraria essa diferença ao teste.
+- A guarda do =readyState=, como no Web Component.

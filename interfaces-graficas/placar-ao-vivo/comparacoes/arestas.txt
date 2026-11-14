@@ -1,1 +1,2 @@
 web-component..web-component+reconexao
+react..react+reconexao
