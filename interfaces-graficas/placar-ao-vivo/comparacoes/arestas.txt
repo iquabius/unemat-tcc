@@ -4,3 +4,4 @@ solid..solid+reconexao
 lit..lit+reconexao
 web-component+reconexao..web-component+reconexao+bolao
 react+reconexao..react+reconexao+bolao
+solid+reconexao..solid+reconexao+bolao

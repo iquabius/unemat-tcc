@@ -1,0 +1,173 @@
+#+TITLE: Placar ao Vivo, Solid com reconexão e bolão: registro da mudança
+
+Registro da mudança que criou esta pasta, o bolão (a segunda da
+segunda rodada do Placar ao Vivo), pela regra de
+=interfaces-graficas/AGENTS.md=, seção "Receita, fontes e registro de
+cada mudança". A pasta partiu de uma cópia de =../solid+reconexao/=,
+cujo registro está em
+[[file:../solid+reconexao/README.org][../solid+reconexao/README.org]].
+
+Refeita em 2026-11-14 sobre a pasta de origem, depois do Web Component
+e do React
+([[file:../react+reconexao+bolao/README.org][../react+reconexao+bolao/README.org]]),
+com o =tsc= e o =npm run conformidade -- placar-ao-vivo/solid+reconexao+bolao=
+rodados depois de cada edição; as medidas abaixo são dessas execuções.
+O ambiente é o do registro da origem.
+
+* Receita, escrita antes da primeira tecnologia
+
+Escrita em 2026-11-14, antes do Web Component, igual nas quatro
+tecnologias (Web Component, React, Solid e Lit, nessa ordem), a partir
+de =openspec/specs/placar-ao-vivo/versoes/bolao.md=, de
+=placar-ao-vivo/cenarios/bolao.ts=, de =placar-ao-vivo/cenas/bolao.mts=
+e da marcação que as capturas versionadas fixam (registro do Web
+Component, seção "O que li antes de editar").
+
+** Objetivo
+
+O painel ganha o bolão: os gols do palpite de cada jogo passam a ser
+editáveis, cada jogo mostra os pontos do palpite contra o último
+placar recebido (=pontosDoBolao= do domínio: 3 pelo placar exato, 1
+pelo vencedor ou empate, 0 nos demais e antes do primeiro lote), e o
+total soma os quatro. O palpite editado é o que a coluna Palpite, o
+destaque da linha e o painel de detalhe mostram. O campo com número
+negativo ou vazio vale 0 e passa a mostrar 0.
+
+** Cenários que a conferem
+
+Requisito "Bolão", pelo nome do =it=:
+
+- "editar o palpite recalcula os pontos e o total"
+
+E os da base que leem o palpite (o destaque e a coluna Palpite), que
+não podem quebrar.
+
+** Passos, na ordem
+
+1. Dar à pasta copiada um nome próprio no =package.json=.
+2. Guardar no estado do painel o palpite de cada jogo, pelo código,
+   iniciado com =jogo.palpite=.
+3. Montar o bolão logo depois do botão de pausa: a
+   =<section class="bolao" aria-label="Bolão">= com uma =<div>= por
+   jogo (o código, os campos =<input>= numéricos com mínimo 0, com o
+   rótulo ="<código>: gols do mandante"= e ="<código>: gols do
+   visitante"=, e um =<output>= com ="<n> pontos"=) e, no fim, o
+   =<output class="total">= com ="Total: <n> pontos"=.
+4. Ao editar um campo, guardar o número (negativo ou vazio vira 0, e o
+   campo mostra o número guardado) e recalcular os pontos do jogo e o
+   total; a cada lote, recalcular também.
+5. Fazer a coluna Palpite, o destaque (=noPalpite=) e o painel de
+   detalhe lerem o palpite editado, e não =jogo.palpite=.
+
+* Desvio da receita
+
+O do React: o recálculo a cada lote não pediu edição, porque o total
+é uma função derivada e os pontos de cada jogo, uma expressão do JSX,
+que o Solid reavalia quando =lotes()= muda.
+
+* O que li antes de editar
+
+- =src/main.tsx= da origem: os =createSignal=, o =<For each={JOGOS}>=
+  da tabela com o =classList={{ alerta: ... }}=, o painel de detalhe
+  com =<Show>= e as funções =situacao= e =jogoSelecionado=.
+- O registro do React do bolão, para a ordem das edições e os textos
+  em template literal. O domínio, os cenários e as cenas, não reli.
+- O código desta pasta na integração anterior ao refazimento, só depois
+  das sete edições, para o relato final; nada dele entrou aqui.
+
+* Edições, na ordem
+
+Cada edição com a classe (mudança, ou efeito dominó, que só restaura a
+consistência que outra quebrou), e, no dominó, a condição que ficou
+falsa e o que a acusou. Todas em =src/main.tsx=, menos a 1. Entre
+parênteses, o =tsc= e a conformidade (43 cenários) logo depois.
+
+1. Cópia da origem e =package.json= com =name=
+   =placar-ao-vivo-solid-reconexao-bolao=, medidas juntas. Efeito
+   dominó da cópia (=tsc= limpo; 42 aprovados, 1 reprovado: "editar o
+   palpite recalcula os pontos e o total", com =null= no lugar de
+   ="Total: 5 pontos"=).
+2. =const [palpites, setPalpites] = createSignal<Record<string, Gols>>(...)=.
+   Mudança (=tsc=: =error TS2304: Cannot find name 'Gols'=; 43
+   pulados).
+3. No =import= do domínio: =type Gols,=. Efeito dominó da edição 2,
+   acusado pelo =tsc= (=tsc= limpo; o mesmo reprovado).
+4. A =<section class="bolao" aria-label="Bolão">= depois do botão de
+   pausa, com um =<For each={JOGOS}>= e, dentro, outro =<For>= dos dois
+   lados num fragmento =<>=, os =<input>= com
+   =value={palpites()[codigo][lado]}= e =onInput=, e os textos já em
+   template literal, como o React os deixou (=`${codigo} `=,
+   =`${pontosDoBolao(...)} pontos`=, =`Total: ${total()} pontos`=).
+   Mudança (=tsc=: três =TS2304=, =editarPalpite=, =pontosDoBolao= e
+   =total=; 43 pulados). O =<>= não pede =import=, e por isso o =tsc=
+   acusou três nomes, e não os cinco do React.
+5. No =import= do domínio: =pontosDoBolao,=. Efeito dominó da edição
+   4, acusado pelo =tsc= (=tsc=: ficam =editarPalpite= e =total=; 43
+   pulados).
+6. =editarPalpite=, com
+   o =Math.max(0, Math.trunc(Number(campo.value)) || 0)= e um
+   =setPalpites= com a cópia do objeto, e =const total = () =>= com o
+   =JOGOS.reduce(...)=.
+   Efeito dominó da edição 4, acusado pelo =tsc=, e mudança (=tsc=
+   limpo; o reprovado passa ao destaque: =[ 'FLA × PAL' ]= no lugar de
+   =[]=).
+7. No =<For>= da tabela:
+   =alerta: noPalpite(...)= com
+   ={ ...jogo, palpite: palpites()[jogo.codigo] }=
+   e =formatarPlacar(palpites()[jogo.codigo])=; no detalhe,
+   =formatarPlacar(palpites()[jogo().codigo])=. Mudança, do passo 5
+   (=tsc= limpo; 43 aprovados; Prettier e capturas em dia).
+
+* Repetições
+
+- As edições 2 a 7 repetem as do React, com =createSignal=, a leitura
+  por chamada (=palpites()=, =lotes()=), o =<For>= no lugar do =map= e
+  o =onInput= no lugar do =onChange=.
+- =palpites()[...]= em seis lugares; =pontosDoBolao= em dois.
+
+* A ordem forçada e a avaliação progressiva
+
+- O código ficou sem construir depois das edições 2, 4 e 5, e o teste
+  só voltou a rodar com a função e o total (edição 6).
+- O cenário do bolão acusou o total ausente (edições 1 a 3) e o
+  destaque (edição 6), como no React.
+- As capturas passaram de primeira, porque os textos já entraram num
+  nó só.
+
+* Decisões e APIs
+
+- O palpite fica num signal com um objeto por código, como o =lotes=,
+  e não num /store/: o =contrato.md= da interface dá ao Solid a
+  estrutura do React.
+- O campo leva =value= e =onInput=. Ensaio: o cenário temporário do
+  React, ="TEMPORARIO -1 num campo já em 0 mostra 0"=, posto de novo em
+  =cenarios/bolao.ts= e tirado depois (=git checkout=), passou: o
+  =setPalpites= cria um objeto novo a cada edição, e o =value= se
+  escreve de novo com 0. Que, sem o objeto novo, o campo ficaria com
+  =-1= é suposição, que não ensaiei.
+- =<For>= (=node_modules/solid-js/dist/solid.js:1498=, 1.9.15) nos
+  dois laços; =createSignal= (=solid.js:198=). Não conferi no código
+  gerado pelo compilador como o =value= se reescreve; o ensaio mostra
+  só que ele se reescreve quando =palpites()= muda.
+
+* Fontes
+
+- As fontes de docs.solidjs.com do [[file:../solid/README.org][../solid/README.org]]
+  (o =<For>=, os tratadores de evento e os signals derivados) valem
+  aqui.
+- A do React do [[file:../react+reconexao+bolao/README.org][../react+reconexao+bolao/README.org]]
+  (o campo controlado) foi a forma que segui; docs.solidjs.com não tem
+  página do campo controlado que eu tenha achado.
+
+* O que o teste pegou
+
+- O cenário do bolão acusou o total ausente e o destaque (edições 1 e
+  6).
+- Sem defeito de propósito novo; o ensaio do =-1= está na seção
+  anterior.
+
+* Para o autor confirmar
+
+- O painel de detalhe com o palpite editado, que nenhum cenário
+  confere.
+- O campo do Solid sem fonte de nível 1 para a forma controlada.

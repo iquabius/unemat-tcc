@@ -1,0 +1,137 @@
+diff --git a/solid+reconexao/package.json b/solid+reconexao+bolao/package.json
+index 4d8d986..d7f8a5a 100644
+--- a/solid+reconexao/package.json
++++ b/solid+reconexao+bolao/package.json
+@@ -1,5 +1,5 @@
+ {
+-  "name": "placar-ao-vivo-solid-reconexao",
++  "name": "placar-ao-vivo-solid-reconexao-bolao",
+   "private": true,
+   "type": "module",
+   "description": "Placar ao Vivo em Solid (propagação granular, com signals)",
+diff --git a/solid+reconexao/src/main.tsx b/solid+reconexao+bolao/src/main.tsx
+index 6c2db7f..4a62cad 100644
+--- a/solid+reconexao/src/main.tsx
++++ b/solid+reconexao+bolao/src/main.tsx
+@@ -11,7 +11,9 @@ import {
+   formatarTempo,
+   golsNovos,
+   noPalpite,
++  pontosDoBolao,
+   vizinho,
++  type Gols,
+   type Lote,
+ } from "../../../dominio";
+ import { hospedar } from "../../../../pagina";
+@@ -29,6 +31,11 @@ function PainelDePlacares() {
+   // O código do jogo selecionado, nenhum na abertura: a seleção fica presa
+   // ao jogo, e não à posição da linha.
+   const [selecionado, setSelecionado] = createSignal<string>();
++  // O palpite do bolão de cada jogo, pelo código: começa no do domínio, e
++  // os campos do bolão o editam.
++  const [palpites, setPalpites] = createSignal<Record<string, Gols>>(
++    Object.fromEntries(JOGOS.map((jogo) => [jogo.codigo, jogo.palpite])),
++  );
+   // Os botões que o tratador do outro chama, para passar o foco.
+   let anterior!: HTMLButtonElement;
+   let proximo!: HTMLButtonElement;
+@@ -65,6 +72,19 @@ function PainelDePlacares() {
+     setSelecionado(codigo);
+   }
+ 
++  // O campo vazio ou negativo vale 0.
++  function editarPalpite(
++    codigo: string,
++    lado: "mandante" | "visitante",
++    campo: HTMLInputElement,
++  ) {
++    const gols = Math.max(0, Math.trunc(Number(campo.value)) || 0);
++    setPalpites((anteriores) => ({
++      ...anteriores,
++      [codigo]: { ...anteriores[codigo], [lado]: gols },
++    }));
++  }
++
+   // O botão com o foco que fica desabilitado passa o foco ao outro, para
+   // quem usa o teclado não o perder na página.
+   function andar(passo: -1 | 1) {
+@@ -85,6 +105,12 @@ function PainelDePlacares() {
+         : lotes().atual
+           ? ""
+           : MENSAGENS.aguardando;
++  const total = () =>
++    JOGOS.reduce(
++      (soma, { codigo }) =>
++        soma + pontosDoBolao(palpites()[codigo], lotes().atual?.[codigo]),
++      0,
++    );
+   const jogoSelecionado = () =>
+     JOGOS.find(({ codigo }) => codigo === selecionado());
+ 
+@@ -110,7 +136,12 @@ function PainelDePlacares() {
+               const placar = () => lotes().atual?.[jogo.codigo];
+               return (
+                 <tr
+-                  classList={{ alerta: noPalpite(jogo, placar()) }}
++                  classList={{
++                    alerta: noPalpite(
++                      { ...jogo, palpite: palpites()[jogo.codigo] },
++                      placar(),
++                    ),
++                  }}
+                   tabindex="0"
+                   aria-current={
+                     jogo.codigo === selecionado() ? "true" : undefined
+@@ -124,7 +155,7 @@ function PainelDePlacares() {
+                   <td>
+                     {golsNovos(lotes().anterior?.[jogo.codigo], placar())}
+                   </td>
+-                  <td>{formatarPlacar(jogo.palpite)}</td>
++                  <td>{formatarPlacar(palpites()[jogo.codigo])}</td>
+                 </tr>
+               );
+             }}
+@@ -162,6 +193,34 @@ function PainelDePlacares() {
+       >
+         {pausado() ? "Retomar" : "Pausar"}
+       </button>
++      <section class="bolao" aria-label="Bolão">
++        <For each={JOGOS}>
++          {({ codigo }) => (
++            <div>
++              {`${codigo} `}
++              <For each={["mandante", "visitante"] as const}>
++                {(lado) => (
++                  <>
++                    <input
++                      type="number"
++                      min="0"
++                      aria-label={`${codigo}: gols do ${lado}`}
++                      value={palpites()[codigo][lado]}
++                      onInput={(evento) =>
++                        editarPalpite(codigo, lado, evento.currentTarget)
++                      }
++                    />{" "}
++                  </>
++                )}
++              </For>
++              <output>
++                {`${pontosDoBolao(palpites()[codigo], lotes().atual?.[codigo])} pontos`}
++              </output>
++            </div>
++          )}
++        </For>
++        <output class="total">{`Total: ${total()} pontos`}</output>
++      </section>
+       <section class="detalhe">
+         <p class="detalhe-jogo">
+           {jogoSelecionado()?.codigo ?? MENSAGENS.semJogo}
+@@ -180,7 +239,7 @@ function PainelDePlacares() {
+                   {golsNovos(lotes().anterior?.[jogo().codigo], placar())}
+                 </dd>
+                 <dt>Palpite</dt>
+-                <dd>{formatarPlacar(jogo().palpite)}</dd>
++                <dd>{formatarPlacar(palpites()[jogo().codigo])}</dd>
+               </dl>
+             );
+           }}
