@@ -7,3 +7,4 @@ react+reconexao..react+reconexao+bolao
 solid+reconexao..solid+reconexao+bolao
 lit+reconexao..lit+reconexao+bolao
 web-component+reconexao+bolao..web-component+reconexao+bolao+frequencia
+react+reconexao+bolao..react+reconexao+bolao+frequencia

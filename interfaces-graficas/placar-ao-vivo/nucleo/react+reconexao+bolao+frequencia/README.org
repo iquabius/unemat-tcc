@@ -1,0 +1,152 @@
+#+TITLE: Placar ao Vivo, React com reconexão, bolão e frequência: registro da mudança
+
+Registro da mudança que criou esta pasta, a frequência dos lotes (a
+terceira da segunda rodada do Placar ao Vivo), pela regra de
+=interfaces-graficas/AGENTS.md=, seção "Receita, fontes e registro de
+cada mudança". A pasta partiu de uma cópia de
+=../react+reconexao+bolao/=, cujo registro está em
+[[file:../react+reconexao+bolao/README.org][../react+reconexao+bolao/README.org]].
+
+Refeita em 2026-11-14 sobre a pasta de origem, depois do Web Component
+([[file:../web-component+reconexao+bolao+frequencia/README.org][../web-component+reconexao+bolao+frequencia/README.org]]),
+com o =tsc= e o
+=npm run conformidade -- placar-ao-vivo/react+reconexao+bolao+frequencia=
+rodados depois de cada edição; as medidas abaixo são dessas execuções.
+O ambiente é o do registro da reconexão.
+
+* Receita, escrita antes da primeira tecnologia
+
+Escrita em 2026-11-14, antes do Web Component, igual nas quatro
+tecnologias (Web Component, React, Solid e Lit, nessa ordem), a partir
+de =openspec/specs/placar-ao-vivo/versoes/frequencia.md=, de
+=placar-ao-vivo/cenarios/frequencia.ts=, de
+=placar-ao-vivo/cenas/frequencia.mts=, do =contrato.md= da interface
+(seção "Eventos": a lista manda a escolha ao servidor, que ajusta a
+conexão existente) e da marcação que as capturas versionadas fixam
+(registro do Web Component, seção "O que li antes de editar").
+
+** Objetivo
+
+O painel ganha a lista Frequência, com 1, 5 e 10 s (=FREQUENCIAS= do
+domínio) e 1 s na abertura. A escolha vai ao servidor simulado por um
+pedido separado, =pedirFrequencia=, e o servidor reagenda os
+lotes na mesma conexão, contando o intervalo novo desde o pedido. A
+conexão passa ao endereço que aceita a frequência,
+=URL_COM_FREQUENCIA=, que também simula a queda, como o da reconexão.
+
+** Cenários que a conferem
+
+Requisito "Frequência dos lotes", pelo nome do =it=:
+
+- "a nova frequência mantém a conexão e adia o lote"
+
+E os da reconexão, que o endereço novo não pode quebrar.
+
+** Passos, na ordem
+
+1. Dar à pasta copiada um nome próprio no =package.json=.
+2. Abrir a conexão em =URL_COM_FREQUENCIA= no lugar de
+   =URL_COM_RECONEXAO=.
+3. Pôr entre o botão de pausa e o bolão um =<label>= com o texto
+   Frequência e um =<select>= de classe =frequencia=, com um =<option>=
+   por valor de =FREQUENCIAS=, de texto com o valor seguido de " s".
+4. Na mudança da lista, chamar =pedirFrequencia= com o valor escolhido
+   convertido em número, sem fechar nem abrir a conexão, e sem guardar
+   a escolha no estado do painel (o =contrato.md= não a põe lá).
+
+* Desvio da receita
+
+Os passos não pediam o intervalo de 1 s ao servidor na abertura, que o
+objetivo pede ("1 s na abertura"). A versão da integração anterior ao
+refazimento o pedia, e sem ele o servidor simulado fica no intervalo da
+última escolha depois de sair da tela e voltar, enquanto a lista mostra
+1 s. A edição 7 restaura o pedido; a receita escrita antes não se
+reescreve.
+
+* O que li antes de editar
+
+- =src/main.tsx= da origem, do botão de pausa ao bolão, e o =useEffect=
+  da conexão.
+- O registro do Web Component da frequência, com o domínio e a
+  marcação. O domínio, os cenários e as cenas, não reli.
+- O código desta pasta na integração anterior ao refazimento, só depois
+  das seis edições, para o relato final; a edição 7 restaura o pedido de
+  1 s que essa versão tinha.
+
+* Edições, na ordem
+
+Cada edição com a classe (mudança, ou efeito dominó, que só restaura a
+consistência que outra quebrou), e, no dominó, a condição que ficou
+falsa e o que a acusou. Todas em =src/main.tsx=, menos a 1. Entre
+parênteses, o =tsc= e a conformidade (44 cenários) logo depois.
+
+1. Cópia da origem e =package.json= com =name=
+   =placar-ao-vivo-react-reconexao-bolao-frequencia=, medidas juntas.
+   Efeito dominó da cópia (=tsc= limpo; 43 aprovados, 1 reprovado por
+   tempo, 30 s: "a nova frequência mantém a conexão e adia o lote").
+2. No efeito: =new EventSource(URL_COM_FREQUENCIA)=. Mudança (=tsc=:
+   =error TS2304: Cannot find name 'URL_COM_FREQUENCIA'=; 44 pulados).
+3. No =import=: =URL_COM_FREQUENCIA,= no lugar de =URL_COM_RECONEXAO,=.
+   Efeito dominó da edição 2, acusado pelo =tsc= (=tsc= limpo; o mesmo
+   reprovado por tempo).
+4. Depois do botão de pausa: o =<label>= com =Frequência{" "}= e o
+   =<select>= com =className="frequencia"=, com
+   =defaultValue={String(FREQUENCIAS[0])}=, o
+   =onChange={(evento) => pedirFrequencia(Number(evento.target.value))}=
+   e as opções num =FREQUENCIAS.map(...)=, com o comentário que diz por
+   que a lista não vai ao estado. Mudança (=tsc=: três =TS2304=,
+   =FREQUENCIAS= duas vezes e =pedirFrequencia=, e um =TS7006=, o
+   =segundos= sem tipo, que é consequência do =FREQUENCIAS= que falta;
+   44 pulados).
+5. Os =import= de =FREQUENCIAS= e =pedirFrequencia=. Efeito dominó da
+   edição 4, acusado pelo =tsc= (=tsc= limpo; 44 aprovados; capturas em
+   dia).
+6. Sai o =defaultValue={String(FREQUENCIAS[0])}=. Mudança de forma,
+   pela fonte (seção "Fontes"): o navegador já escolhe a primeira
+   opção, que é 1 s (=tsc= limpo; 44 aprovados; capturas em dia).
+7. Logo depois do efeito da conexão:
+   =useEffect(() => pedirFrequencia(1), []);=. Mudança, fora dos passos
+   da receita (seção "Desvio da receita"), acusada pela revisão do
+   ramo, e não por um cenário (=tsc= limpo; 44 aprovados).
+
+* Repetições
+
+As edições 2, 3 e 5 repetem as do Web Component; a 4 escreve no JSX o
+que o Web Component escreve no esqueleto e no =connectedCallback()=; a
+7 repete a 7 do Web Component, num efeito sem dependências.
+
+* A ordem forçada e a avaliação progressiva
+
+- Nas edições 1 e 3, o cenário da frequência reprovava por tempo, 30 s
+  a cada execução.
+- O código ficou sem construir depois das edições 2 e 4.
+
+* Decisões e APIs
+
+- A lista é não controlada: sem =value= nem estado, o =<select>=
+  guarda a escolha, e o =onChange= só a manda ao servidor. A rota do
+  =<select>= controlado por um =useState=, que a mesma página de
+  react.dev mostra, não tentei, porque o =contrato.md= não põe a
+  escolha no estado.
+
+* Fontes
+
+- react.dev, =<select>=, seção "Providing an initially selected
+  option",
+  [[https://react.dev/reference/react-dom/components/select#providing-an-initially-selected-option]];
+  lida em 2026-11-14; CC BY 4.0; React 19; nível 1. Valida o =<label>=
+  em volta do =<select>= e que, sem =defaultValue=, o navegador escolhe
+  a primeira opção: a edição 6.
+
+* O que o teste pegou
+
+- O reprovado por tempo, até a lista existir. Sem defeito de propósito
+  novo: o do Web Component (fechar e reabrir a conexão) pede a
+  =conexao=, que é local do efeito, e o =onChange= não a alcança.
+
+* Para o autor confirmar
+
+- O mesmo do Web Component: a abertura pede 1 s ao servidor
+  (=useEffect(() => pedirFrequencia(1), []);=, edição 7), e a lista
+  abre em 1 s. Nenhum cenário confere a sequência escolher, sair e
+  voltar.
