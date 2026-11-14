@@ -5,3 +5,4 @@ lit..lit+lista
 web-component+lista..web-component+lista+reordenacao
 react+lista..react+lista+reordenacao
 solid+lista..solid+lista+reordenacao
+lit+lista..lit+lista+reordenacao
