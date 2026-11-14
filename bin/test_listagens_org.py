@@ -173,7 +173,9 @@ class Fonte(Base):
             '  #+ATTR_LATEX: :fonte "elaborado pelo autor."\n'
             + include("clique").split("\n\n", 1)[1])
         self.assertEqual(rc, 0, err)
-        self.assertIn("\\end{minted}\n{\\centering\\small Fonte: elaborado pelo"
+        # Entre o minted e a fonte, só o fim do \listagemalvo do bloco.
+        self.assertIn("\\end{minted}\n\\let\\listagemalvo\\undefined\n"
+                      "{\\centering\\small Fonte: elaborado pelo"
                       " autor.\\par}\n\\end{listing}", tex)
 
     def test_bloco_sem_fonte_fica_como_o_ox_latex_faz(self):
@@ -189,6 +191,247 @@ class Fonte(Base):
             include("clique", '#+ATTR_LATEX: :fonte "x."\n  '))
         self.assertNotEqual(rc, 0)
         self.assertIn("sem legenda", err)
+
+
+RELOGIO = """\
+// cópia de outro lugar
+
+// #region listagem
+const id = setInterval(tique, 1000);
+function parar() {
+  clearInterval(id); // (ref:linha-parar)
+}
+// #endregion listagem
+"""
+
+
+def bloco_relogio(texto, opcoes='-r -l "// (ref:%s)"', name=True):
+    nome = "  #+NAME: code:relogio\n" if name else ""
+    return (f"* T\n\n  {texto}\n\n  #+CAPTION: O relógio.\n{nome}"
+            f'  #+INCLUDE: "codigo/relogio.js" src javascript {opcoes}'
+            ' :trecho "listagem"\n')
+
+
+class Linha(Base):
+    """A linha citada pelo coderef: [[(rótulo)]] e \\linhadocodigo."""
+
+    def setUp(self):
+        super().setUp()
+        (self.tmp / "texto" / "codigo" / "relogio.js").write_text(RELOGIO)
+
+    def test_comentario_vira_numero_da_linha_e_sai_do_codigo(self):
+        rc, tex, err = self.exportar(bloco_relogio("Na [[(linha-parar)]]."))
+        self.assertEqual(rc, 0, err)
+        self.assertIn("Na \\linhadocodigo{code:relogio}{3}.", tex)
+        self.assertIn("  clearInterval(id);\n}", tex)
+        self.assertNotIn("ref:", tex)
+
+    def test_descricao_da_a_forma_curta(self):
+        rc, tex, err = self.exportar(
+            bloco_relogio("Na ([[(linha-parar)][linha]])."))
+        self.assertEqual(rc, 0, err)
+        self.assertIn("Na (\\linhadocodigo[{linha}]{code:relogio}{3}).", tex)
+
+    def test_bloco_com_name_ganha_o_alvo_em_volta_do_minted(self):
+        rc, tex, err = self.exportar(bloco_relogio("Texto."))
+        self.assertEqual(rc, 0, err)
+        self.assertRegex(tex, r"\\def\\listagemalvo\{code:relogio\}%\n"
+                              r"\\begin\{minted\}")
+        self.assertIn("\\end{minted}\n\\let\\listagemalvo\\undefined\n", tex)
+
+    def test_padrao_no_include_cita_a_copia_sem_comentario(self):
+        # O :linha não chega ao bloco, e a linha conta do começo do trecho.
+        rc, tex, err = self.exportar(bloco_relogio(
+            "Na [[(linha-soma)]].").replace(
+                ':trecho "listagem"', ':trecho "listagem" :linha'
+                ' "linha-soma" "clearInterval"'))
+        self.assertEqual(rc, 0, err)
+        self.assertIn("Na \\linhadocodigo{code:relogio}{3}.", tex)
+        self.assertNotIn(":linha", tex)
+
+    def test_padrao_que_nao_casa_interrompe(self):
+        rc, tex, err = self.exportar(bloco_relogio("Texto.").replace(
+            ':trecho "listagem"', ':trecho "listagem" :linha "x" "nada disso"'))
+        self.assertNotEqual(rc, 0)
+        self.assertIn('"nada disso" não casa', err)
+
+    def test_padrao_que_casa_duas_linhas_interrompe(self):
+        # "id" está na linha 1 e na 3; a cópia de outro lugar, fora do
+        # trecho, não conta.
+        rc, tex, err = self.exportar(bloco_relogio("Texto.").replace(
+            ':trecho "listagem"', ':trecho "listagem" :linha "x" "id"'))
+        self.assertNotEqual(rc, 0)
+        self.assertIn("casa 2 linhas", err)
+
+    def test_padrao_sem_name_interrompe(self):
+        rc, tex, err = self.exportar(bloco_relogio(
+            "Texto.", name=False).replace(
+                ':trecho "listagem"', ':trecho "listagem" :linha "x" "function parar"'))
+        self.assertNotEqual(rc, 0)
+        self.assertIn("sem #+NAME", err)
+
+    def test_comentario_sem_r_interrompe(self):
+        rc, tex, err = self.exportar(bloco_relogio(
+            "Na [[(linha-parar)]].", opcoes='-l "// (ref:%s)"'))
+        self.assertNotEqual(rc, 0)
+        self.assertIn("precisa do -r", err)
+
+    def test_comentario_sem_l_interrompe(self):
+        # Sem o -l, o -r tiraria só o "(ref:...)", e o "//" ficaria no PDF.
+        rc, tex, err = self.exportar(bloco_relogio("Texto.", opcoes="-r"))
+        self.assertNotEqual(rc, 0)
+        self.assertIn("fora do -l", err)
+
+    def test_comentario_sem_r_interrompe_mesmo_sem_citacao(self):
+        rc, tex, err = self.exportar(bloco_relogio(
+            "Texto.", opcoes='-l "// (ref:%s)"'))
+        self.assertNotEqual(rc, 0)
+        self.assertIn("precisa do -r", err)
+
+    def test_r_no_padrao_do_linha_nao_conta_como_opcao(self):
+        # O "-r" depois da primeira :propriedade é texto, não a opção.
+        org = bloco_relogio("Na [[(linha-parar)]].",
+                            opcoes='-l "// (ref:%s)"').replace(
+            ':trecho "listagem"',
+            ':trecho "listagem" :linha "linha-soma" "id -r"')
+        rc, tex, err = self.exportar(org)
+        self.assertNotEqual(rc, 0)
+        self.assertIn("precisa do -r", err)
+
+    def test_rotulo_num_bloco_que_numera_de_outro_valor_interrompe(self):
+        attr = "  #+ATTR_LATEX: :options firstnumber=7\n"
+        for opcao, antes in (("-n 5 ", ""), ("", attr)):
+            with self.subTest(opcao=opcao, antes=antes):
+                rc, tex, err = self.exportar(bloco_relogio(
+                    "Na [[(linha-parar)]].",
+                    opcoes=f'{opcao}-r -l "// (ref:%s)"').replace(
+                        "  #+CAPTION:", antes + "  #+CAPTION:"))
+                self.assertNotEqual(rc, 0)
+                self.assertIn("começa a numeração", err)
+
+    def test_rotulo_num_bloco_com_n_de_1_exporta(self):
+        rc, tex, err = self.exportar(bloco_relogio(
+            "Na [[(linha-parar)]].", opcoes='-n -r -l "// (ref:%s)"'))
+        self.assertEqual(rc, 0, err)
+        self.assertIn("Na \\linhadocodigo{code:relogio}{3}.", tex)
+        self.assertIn("firstnumber=1", tex)
+
+    def test_forma_longa_sem_caption_interrompe(self):
+        rc, tex, err = self.exportar(bloco_relogio("Na [[(linha-parar)]].")
+                                     .replace("  #+CAPTION: O relógio.\n", ""))
+        self.assertNotEqual(rc, 0)
+        self.assertIn("sem #+CAPTION", err)
+
+    def test_coderef_de_outro_bloco_sai_como_o_org_faz(self):
+        # Só o rótulo de um include com :trecho vira \linhadocodigo; o bloco
+        # escrito no próprio Org não ganha o \listagemalvo.
+        rc, tex, err = self.exportar(
+            "* T\n\n  Na [[(x)]].\n\n  #+NAME: code:solto\n"
+            "  #+begin_src js -n -r\n  a(); (ref:x)\n  #+end_src\n")
+        self.assertEqual(rc, 0, err)
+        self.assertIn("Na 1.", tex)
+        self.assertNotIn("linhadocodigo", tex)
+        self.assertNotIn("listagemalvo", tex)
+
+    def test_legenda_curta_conta_e_include_de_baixo_nao_herda_o_name(self):
+        # O #+NAME e a #+CAPTION[curta] vêm do Org; o include empilhado logo
+        # abaixo não os herda e fica sem âncora.
+        org = bloco_relogio("Na [[(linha-parar)]].").replace(
+            "#+CAPTION: O relógio.", "#+CAPTION[curta]: O relógio.")
+        org += '  #+INCLUDE: "codigo/contador.ts" src typescript :trecho "clique"\n'
+        rc, tex, err = self.exportar(org)
+        self.assertEqual(rc, 0, err)
+        self.assertIn("Na \\linhadocodigo{code:relogio}{3}.", tex)
+        self.assertEqual(tex.count("\\def\\listagemalvo"), 1)
+
+    def test_rotulo_repetido_num_bloco_do_org_interrompe(self):
+        org = (bloco_relogio("Na [[(linha-parar)]].")
+               + '\n  #+begin_src js -r -l "// (ref:%s)"\n'
+               "  b(); // (ref:linha-parar)\n  #+end_src\n")
+        rc, tex, err = self.exportar(org)
+        self.assertNotEqual(rc, 0)
+        self.assertIn('rótulo "linha-parar" repetido', err)
+
+    def test_ref_no_meio_da_linha_fora_do_l_interrompe(self):
+        codigo = self.tmp / "texto" / "codigo" / "relogio.js"
+        codigo.write_text(RELOGIO.replace("function parar() {",
+                                          "function parar() { /* (ref:x) */"))
+        rc, tex, err = self.exportar(bloco_relogio("Texto."))
+        self.assertNotEqual(rc, 0)
+        self.assertIn('"x"', err)
+        self.assertIn("fora do -l", err)
+
+    def test_trecho_que_abre_com_linha_em_branco_conta_depois_dela(self):
+        codigo = self.tmp / "texto" / "codigo" / "relogio.js"
+        codigo.write_text(RELOGIO.replace("// #region listagem\n",
+                                          "// #region listagem\n\n"))
+        rc, tex, err = self.exportar(bloco_relogio("Na [[(linha-parar)]]."))
+        self.assertEqual(rc, 0, err)
+        self.assertIn("Na \\linhadocodigo{code:relogio}{3}.", tex)
+        self.assertIn("\\begin{minted}[]{javascript}\nconst id", tex)
+
+    def abrir(self, org, rotulo, antes=""):
+        """Segue o link [[(ROTULO)]] no Emacs, depois de rodar ANTES;
+        devolve "arquivo:linha", com a linha contada do começo do arquivo."""
+        f = self.tmp / "texto" / "teste.org"
+        f.write_text(org)
+        r = subprocess.run(
+            [*EMACS, "-Q", "--batch", "-l", str(EL), "--eval",
+             f"""(progn {antes}
+                   (find-file "{f}")
+                   (search-forward "[[({rotulo})")
+                   (org-open-at-point)
+                   (princ (format "%s:%d" (file-name-nondirectory
+                                           buffer-file-name)
+                                  (line-number-at-pos nil t))))"""],
+            capture_output=True, text=True)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        return r.stdout
+
+    def test_no_emacs_o_link_abre_o_codigo_na_linha_do_comentario(self):
+        self.assertEqual(
+            self.abrir(bloco_relogio("Na [[(linha-parar)]]."), "linha-parar"),
+            "relogio.js:6")
+
+    def test_no_emacs_o_link_pula_o_include_citado_num_bloco(self):
+        # O include de exemplo, que a exportação não expande, aponta para um
+        # arquivo que não existe; o link acha o include de verdade, depois.
+        org = ("* T\n\n  #+begin_example\n"
+               '  #+INCLUDE: "nada.js" src js -r -l "// (ref:%s)"'
+               ' :trecho "listagem"\n  #+end_example\n\n'
+               + bloco_relogio("Na [[(linha-parar)]].").split("\n\n", 1)[1])
+        self.assertEqual(self.abrir(org, "linha-parar"), "relogio.js:6")
+
+    def test_no_emacs_include_quebrado_nao_impede_o_coderef_do_org(self):
+        # Um include para um arquivo que não existe; o coderef do bloco
+        # escrito no Org ainda abre, pela busca do próprio Org.
+        org = ('* T\n\n  Na [[(x)]].\n\n'
+               '  #+INCLUDE: "nada.js" src js :trecho "listagem"\n\n'
+               "  #+begin_src js\n  a(); (ref:x)\n  #+end_src\n")
+        self.assertEqual(self.abrir(org, "x"), "teste.org:8")
+
+    def test_no_emacs_include_de_forma_errada_nao_impede_o_coderef_do_org(self):
+        # O :trecho com :lines, que a exportação recusa pela forma.
+        org = ('* T\n\n  Na [[(x)]].\n\n'
+               '  #+INCLUDE: "nada.js" src js :trecho "listagem" :lines "1-2"\n\n'
+               "  #+begin_src js\n  a(); (ref:x)\n  #+end_src\n")
+        self.assertEqual(self.abrir(org, "x"), "teste.org:8")
+
+    def test_no_emacs_o_link_abre_na_linha_o_codigo_ja_aberto_e_estreitado(self):
+        js = self.tmp / "texto" / "codigo" / "relogio.js"
+        antes = (f'(with-current-buffer (find-file-noselect "{js}")'
+                 " (goto-char (point-min)) (forward-line 3)"
+                 " (narrow-to-region (point) (point-max)))")
+        self.assertEqual(
+            self.abrir(bloco_relogio("Na [[(linha-parar)]]."), "linha-parar",
+                       antes),
+            "relogio.js:6")
+
+    def test_no_emacs_o_link_abre_a_copia_na_linha_do_padrao(self):
+        org = bloco_relogio("Na [[(linha-soma)]].").replace(
+            ':trecho "listagem"',
+            ':trecho "listagem" :linha "linha-soma" "clearInterval"')
+        self.assertEqual(self.abrir(org, "linha-soma"), "relogio.js:6")
 
 
 class DirLocals(Base):
