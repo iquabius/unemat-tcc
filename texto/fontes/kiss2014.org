@@ -39,10 +39,12 @@
 
 * [[file:../intro.org::fez essa comparação entre][intro: Kiss fez essa comparação entre paradigmas]], p. v, 11 e 12-14 (a comparação por seis das DCs)
 - Frase: “Kiss (2014, p. v, 11 e 12-14) fez essa comparação entre
-  paradigmas em sete interfaces gráficas por seis das DCs.” Até
-  2026-11-13, “comparou a POO e a PF em sete interfaces gráficas por seis
-  das DCs”; a POO e a PF passaram ao parágrafo anterior, com o resultado
-  de Kiss (decisão do autor, opção A). Abre o parágrafo das DCs desde
+  paradigmas por seis das DCs.” Até 2026-11-13, “comparou a POO e a PF
+  em sete interfaces gráficas por seis das DCs”; a POO e a PF passaram
+  ao parágrafo anterior, com o resultado de Kiss (decisão do autor,
+  opção A), e as sete interfaces ficam só no parágrafo do benchmark, no
+  método, onde contrastam com as cinco deste trabalho (decisão do autor,
+  opção A). Abre o parágrafo das DCs desde
   2026-11-13: a troca de assunto, da notação ao instrumento, vem pelo
   trabalho que comparou paradigmas em interfaces gráficas pelas DCs, e
   os outros trabalhos fecham o parágrafo, logo antes da lacuna
@@ -52,7 +54,8 @@
   Scala/ScalaFX, Scala.Rx, ReactFX and Elm on the functional side.”
   (resumo, p. v); “seven case studies in increasing complexity are
   presented. For each case study an object-oriented as well as a
-  functional solution are compared” (p. 11); “As remarked in chapter 2 we
+  functional solution are compared in terms of a fixed set of evaluation
+  dimensions” (p. 11); “As remarked in chapter 2 we
   base our dimensions on CDs. [...] The designers of CDs recommend to use
   a subset which fits the particular information artifact at hand.” (3.1,
   p. 12); as seis dimensões, “Abstraction Level” (p. 12), “Closeness of

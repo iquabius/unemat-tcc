@@ -76,7 +76,7 @@ implementação imperativa, mais fácil de depurar [[cite:ramson2024][p. 2]].
   derivados~--- calculados a partir do estado~--- e a tela que os mostra.
 
   [[textcite:kiss2014][p. v, 11 e 12-14]] fez essa comparação entre
-  [[glspl:paradigma]] em sete interfaces gráficas por seis das [[glspl:dc]].
+  [[glspl:paradigma]] por seis das [[glspl:dc]].
   Propostas por [[textcite:green1989][p. 443]], as [[glspl:dc]] se aplicam a
   muitos tipos de linguagem, procedurais ou declarativas, e facilitam a
   comparação entre interfaces ou linguagens diferentes.
