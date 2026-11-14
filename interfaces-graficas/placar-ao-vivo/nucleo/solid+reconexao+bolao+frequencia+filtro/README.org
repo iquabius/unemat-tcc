@@ -1,0 +1,187 @@
+#+TITLE: Placar ao Vivo, Solid com reconexão, bolão, frequência e filtro: registro da mudança
+
+Registro da mudança que criou esta pasta, o filtro de jogos por time (a
+quarta da segunda rodada do Placar ao Vivo), pela regra de
+=interfaces-graficas/AGENTS.md=, seção "Receita, fontes e registro de
+cada mudança". A pasta partiu de uma cópia de
+=../solid+reconexao+bolao+frequencia/=, cujo registro está em
+[[file:../solid+reconexao+bolao+frequencia/README.org][../solid+reconexao+bolao+frequencia/README.org]].
+
+Refeita em 2026-11-14 sobre a pasta de origem, com o =tsc= e o
+=npm run conformidade -- placar-ao-vivo/solid+reconexao+bolao+frequencia+filtro=
+rodados depois de cada edição; as medidas abaixo são dessas execuções.
+O ambiente é o do registro da reconexão.
+
+* Receita, escrita antes da primeira tecnologia
+
+Escrita em 2026-11-14, antes do Web Component sobre a frequência, igual
+nas oito pastas do filtro (Web Component, React, Solid e Lit, nessa
+ordem, primeiro sobre a frequência e depois sobre a primeira rodada), a
+partir de =openspec/specs/placar-ao-vivo/versoes/filtro.md=, de
+=placar-ao-vivo/cenarios/filtro.ts=, de =placar-ao-vivo/cenas/filtro.mts=,
+de =pedirJogos=, =ESPERA_FILTRO_MS= e =vizinhoVisivel= do =dominio.ts= e
+da marcação que as capturas versionadas fixam (seção "O que li antes de
+editar").
+
+** Objetivo
+
+O painel ganha o campo Time. 300 ms (=ESPERA_FILTRO_MS=) depois da
+última edição, o painel pede ao servidor simulado os jogos da busca
+(=pedirJogos(time)=, que ignora a caixa e os espaços das pontas e
+conta o pedido), e a tabela passa a mostrar só eles. Uma edição nova e
+a saída da tela cancelam o pedido agendado. O campo vazio pede todos.
+Sem resultado, aparece "Nenhum jogo encontrado.". A seleção de um jogo
+que saiu do resultado se limpa, os botões Anterior e Próximo percorrem
+só o resultado (=vizinhoVisivel=), e os lotes continuam a atualizar as
+linhas que ficam.
+
+** Cenários que a conferem
+
+Requisito "Filtro de jogos por time", pelo nome do =it=:
+
+- "sair cancela a busca pendente"
+- "só a última busca chega à tela após 300 ms"
+- "o filtro limpa a seleção de um jogo que saiu"
+- "a busca vazia restaura os jogos após uma busca sem resultado"
+- "o jogo filtrado continua recebendo placares"
+
+E os das mudanças anteriores da pasta, que não podem quebrar.
+
+** Passos, na ordem
+
+1. Dar à pasta copiada um nome próprio no =package.json=.
+2. Pôr no esqueleto, logo depois de =.atualizacao=, o =<label>= com o
+   texto Time e o =<input>= de classe =filtro=, e o =<p>= de classe
+   =sem-jogos=, escondido, com "Nenhum jogo encontrado."
+3. Guardar no estado do painel os jogos do resultado, iniciados com
+   =JOGOS=, sem pedido na abertura.
+4. A cada edição do campo, cancelar a espera pendente e agendar, em
+   =ESPERA_FILTRO_MS=, o =pedirJogos(time)=, que troca os jogos do
+   resultado.
+5. Cancelar a espera pendente ao sair da tela.
+6. Com os jogos do resultado: mostrar só as linhas deles e a mensagem
+   sem resultado, limpar a seleção do jogo que saiu e trocar o
+   =vizinho= pelo =vizinhoVisivel= na navegação.
+
+* Desvio da receita
+
+O mesmo do React da mesma mudança
+([[file:../react+reconexao+bolao+frequencia+filtro/README.org][../react+reconexao+bolao+frequencia+filtro/README.org]]),
+pelo mesmo motivo: o passo 2 veio com o tratador e com a condição do
+=hidden=, e o passo 6 se fez em três vezes (a seleção dentro de
+=filtrar=, as linhas antes do passo 5 e a navegação por último).
+
+* O que li antes de editar
+
+- =src/main.tsx= da origem: os =createSignal= do painel, os dois
+  =onCleanup=, =andar(passo: -1 | 1)=, o =<For each={JOGOS}>= do
+  =<tbody>= e o =disabled= dos dois botões.
+- O registro do React da mesma mudança, que o Solid segue edição a
+  edição, e as leituras do =dominio.ts=, do =contrato.md=, dos
+  cenários e das cenas do registro do Web Component.
+- A marcação do campo Time e da mensagem sem resultado se leu na
+  integração anterior ao refazimento, como no Web Component: só as
+  linhas do =<label>=, do =<input>= com =class="filtro"= e do =<p>= com
+  =class="sem-jogos"=.
+
+* Edições, na ordem
+
+Cada edição com a classe (mudança, ou efeito dominó, que só restaura a
+consistência que outra quebrou), e, no dominó, a condição que ficou
+falsa e o que a acusou. Todas em =src/main.tsx=, menos a 1. Entre
+parênteses, o =tsc= e a conformidade (49 cenários) logo depois.
+
+1. Cópia da origem e =package.json= com =name=
+   =placar-ao-vivo-solid-reconexao-bolao-frequencia-filtro=, medidas
+   juntas. Efeito dominó da cópia, como na reconexão (=tsc= limpo; 44
+   aprovados, os 5 do filtro reprovados por tempo, sem o campo Time).
+2. No JSX, depois de =.atualizacao=: o =<label>= com =Time{" "}= e o
+   =<input>= com =class="filtro"= e
+   =onInput={(evento) => filtrar(evento.currentTarget.value)}=, e o
+   =<p class="sem-jogos" hidden={jogos().length > 0}>=. Mudança
+   (=tsc=: =error TS2304: Cannot find name 'filtrar'= e
+   =error TS2552: Cannot find name 'jogos'. Did you mean 'JOGOS'?=; 49
+   pulados).
+3. =const [jogos, setJogos] = createSignal<readonly Jogo[]>(JOGOS);= e
+   =let esperaDoFiltro: ReturnType<typeof setTimeout> | undefined;=.
+   Efeito dominó da edição 2, acusado pelo =tsc=, e mudança, do passo 3
+   (=tsc=: =TS2304= para =Jogo= e o de =filtrar=; 49 pulados).
+4. No =import=: =type Jogo,=. Efeito dominó da edição 3, acusado pelo
+   =tsc= (=tsc=: o de =filtrar=; 49 pulados).
+5. =function filtrar(time: string)=, com o =clearTimeout(esperaDoFiltro);=
+   e o =setTimeout= que chama =setJogos(resultado)= e, se o
+   =selecionado()= saiu, =setSelecionado(undefined)=. Efeito dominó da
+   edição 2 e mudança, dos passos 4 e 6 (=tsc=: =TS2304= para
+   =pedirJogos= e =ESPERA_FILTRO_MS= e o =TS7006= do parâmetro =jogo=,
+   como no React; 49 pulados).
+6. No =import=: =ESPERA_FILTRO_MS,= e =pedirJogos,=. Efeito dominó da
+   edição 5, acusado pelo =tsc= (=tsc= limpo; 45 aprovados, 4
+   reprovados, os mesmos do React nesta edição).
+7. No =<tbody>=: =<For each={jogos()}>= no lugar de
+   =<For each={JOGOS}>=. Mudança, do passo 6 (=tsc= limpo; 48
+   aprovados, 1 reprovado: "sair cancela a busca pendente").
+8. =onCleanup(() => clearTimeout(esperaDoFiltro));=. Mudança, do passo
+   5 (=tsc= limpo; 49 aprovados).
+9. Em =andar= e no =disabled= dos dois botões:
+   =vizinhoVisivel(jogos(), ...)= nos quatro usos de =vizinho=, numa
+   edição. Mudança, do passo 6, que nenhum cenário confere (=tsc=:
+   quatro =TS2304=; 49 pulados).
+10. No =import=: =vizinhoVisivel,= no lugar de =vizinho,=. Efeito
+    dominó da edição 9, acusado pelo =tsc= (=tsc= limpo; 49 aprovados).
+
+* Repetições
+
+As do React: o =vizinhoVisivel(jogos(), ...)= em quatro chamadas e o
+=clearTimeout(esperaDoFiltro)= em dois lugares.
+
+* A ordem forçada e a avaliação progressiva
+
+A do React, na mesma ordem: sem construir da edição 2 à 5 e na 9, e os
+cenários acusaram as linhas e depois o pedido depois da saída. O
+cenário temporário da navegação (a busca "C", COR × SAO e o Próximo,
+que tem de dar CAM × CRU) passou com o código final e saiu antes do
+commit.
+
+* Decisões e APIs
+
+- Como no React, a tabela monta só os jogos do resultado
+  (=<For each={jogos()}>=), e o bolão e o total continuam com =JOGOS=.
+- A espera fica numa variável do componente, e não num signal nem num
+  ref: o corpo do componente do Solid executa uma vez, e a variável
+  vive com ele, como os =let anterior!: HTMLButtonElement;= dos botões.
+- A seleção que sai se limpa lendo =selecionado()= no disparo, e não
+  pela função atualizadora do React: o signal dá o valor da hora em
+  que se lê, e não o da renderização em que o tratador nasceu.
+- O tratador é o =onInput=, como o do campo do bolão desta pasta, e lê
+  =evento.currentTarget.value=.
+- A limpeza na saída é o =onCleanup= no corpo do componente, como a do
+  relógio.
+
+* Fontes
+
+- docs.solidjs.com, =onCleanup=,
+  [[https://docs.solidjs.com/reference/lifecycle/on-cleanup#behavior]];
+  lida em 2026-11-14; sem licença declarada; nível 1. Valida que o
+  =onCleanup= no corpo de um componente roda quando ele sai da tela.
+- A fonte do =react.dev= sobre o ref para o id do intervalo, do
+  registro do React da mesma mudança, não vale aqui: a variável do
+  componente toma o lugar dele.
+- As fontes do MDN sobre o =clearTimeout=, do registro do Web Component
+  da mesma mudança
+  ([[file:../web-component+reconexao+bolao+frequencia+filtro/README.org][../web-component+reconexao+bolao+frequencia+filtro/README.org]]),
+  valem aqui.
+
+* O que o teste pegou
+
+- Os cenários acusaram as linhas sem filtro e o pedido depois da saída
+  (seção "Edições").
+- Defeito de propósito: tirei de =filtrar= as duas linhas que limpam a
+  seleção (o =if= com =selecionado()= e o =setSelecionado(undefined)=).
+  Reprovou "o filtro limpa a seleção de um jogo que saiu": o painel de
+  detalhe continuou com GRE × INT, porque =jogoSelecionado= procura em
+  =JOGOS=. Com as linhas de volta, os 49 passaram.
+
+* Para o autor confirmar
+
+- Se a especificação ganha um cenário para a navegação pelo resultado.
+- A leitura da marcação na integração anterior ao refazimento.
