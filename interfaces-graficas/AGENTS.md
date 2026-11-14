@@ -509,14 +509,16 @@ as pastas da coluna `web-component-effect` vão precisar deles.
   `createRoot(conteiner).render(...)` e o `unmount()` da raiz; no Solid,
   o `render(...)`, que já devolve o `dispose`. O `index.html` traz o
   contêiner, `<main id="raiz" class="<classe do layout>">`; no Contador
-  com reordenação, ele é um `<div id="raiz">`, e a implementação monta o
-  próprio `<main>` dentro dele. A limpeza ao sair da tela (o
-  `disconnectedCallback`, o retorno do `useEffect`, o `onCleanup`) fica
-  na implementação: é o que se compara. O Contador até a versão com
-  lista e a Planilha, que nada abrem, como na primeira rodada (ADR
-  0029), montam direto no `index.html`, sem a página. No Contador com
-  reordenação, a página comum permite conferir o cancelamento do
-  arraste ao sair da tela.
+  com reordenação e na Planilha com salvamento, ele é um
+  `<div id="raiz">`, e a implementação monta o próprio `<main>` dentro
+  dele. A limpeza ao sair da tela (o `disconnectedCallback`, o retorno
+  do `useEffect`, o `onCleanup`) fica na implementação: é o que se
+  compara. O Contador até a versão com lista e a Planilha até a versão
+  com referência circular, que nada abrem, como na primeira rodada (ADR
+  0029), montam direto
+  no `index.html`, sem a página. No Contador com reordenação, a página
+  comum permite conferir o cancelamento do arraste ao sair da tela, e
+  na Planilha com salvamento, o dos pedidos.
 - Crie o `cenas.mts` da interface (estados a capturar), gere as capturas com
   `npm run capturas -- <interface>` e versione-as no mesmo commit.
 - Implementações web em TypeScript, sem bibliotecas além do que cada
@@ -548,7 +550,8 @@ as pastas da coluna `web-component-effect` vão precisar deles.
   0048): a mesma classe, registrada
   com `customElements.define`, a mesma orquestração e o mesmo gancho de
   montagem da página comum, ou a montagem direta no `index.html` no
-  Contador até a versão com lista e na Planilha. A forma de cada parte,
+  Contador até a versão com lista e na Planilha até a versão com
+  referência circular. A forma de cada parte,
   abaixo, vem das sete
   implementações (2026-10-25):
   - sem *shadow DOM*: `createRenderRoot()` devolve o próprio elemento,
@@ -817,7 +820,9 @@ O `bin/testes-da-revisao.py` o roda nas interfaces que o ramo muda.
   elemento na abertura (`tela.guardar`), muda a mensagem e confere que
   o seletor ainda dá nele (`tela.mesmo`) e que ele tem o papel.
 - **Limpeza ao sair da tela.** Na interface que abre requisições, relógios
-  ou inscrições (todas menos o Contador e a Planilha, ADR 0029), o
+  ou inscrições (o Login, o Placar ao Vivo, a Reserva de Passagem e,
+  a partir da versão com salvamento, a Planilha; o Contador e a Planilha
+  da primeira rodada nada abrem, ADR 0029), o
   `dominio.ts` conta o que está aberto numa função em `globalThis`, como o
   `contarAbertos()` do Login, e a página que hospeda a interface
   (`interfaces-graficas/pagina.ts`) a tira da página na rota `#/` e a põe
