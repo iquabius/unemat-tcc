@@ -14,7 +14,8 @@
     "openspec": "OPENSPEC_TELEMETRY=0 openspec",
     "testar-regras": "ast-grep test",
     "conferir-especificacao": "node conferir-especificacao.mts",
-    "conformidade": "node conformidade.mts"
+    "conformidade": "node conformidade.mts",
+    "comparacoes": "node comparar-versoes.mts"
   },
   "engines": {
     "node": "^22.18.0 || >=23.6.0"

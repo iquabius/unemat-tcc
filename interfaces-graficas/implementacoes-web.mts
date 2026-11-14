@@ -101,6 +101,8 @@ export async function implementacoes(
   return lista;
 }
 
+export { projetoDa };
+
 // Responde com o arquivo pedido do build, ou com o index.html. O erro,
 // inclusive o do endereço que o decodeURIComponent recusa, vira 404.
 async function responder(

@@ -237,8 +237,12 @@ duas pastas e se grava num `.diff`, sem commit nem ramo por versão
   lista das arestas do grafo, só com os arquivos versionados (sem
   `dist/` nem `node_modules/`) e sem o `README.org` da pasta (seção
   "Receita, fontes e registro de cada mudança"), e conferidos por um
-  `--conferir`, como as capturas; cada um entra no commit da pasta de
-  destino.
+  `--conferir`, como as capturas. Em `comparacoes/arestas.txt`, escreva
+  uma aresta `origem..destino` por linha. Inclua os arquivos da versão
+  no índice do Git e rode `npm run comparacoes -- <interface>`. O
+  comando lê os arquivos de trabalho que constam do índice. Rode
+  `npm run comparacoes -- --conferir <interface>` para conferir. Cada
+  saída entra no commit da pasta de destino.
 
 A mudança dentro de uma rodada (correção, redação, as regras e os
 controles novos da primeira rodada, como o envio que ignora o reenvio)
