@@ -1,0 +1,124 @@
+diff --git a/react+ciclo/package.json b/react+ciclo+fila/package.json
+index 7626ffb..60df58d 100644
+--- a/react+ciclo/package.json
++++ b/react+ciclo+fila/package.json
+@@ -1,5 +1,5 @@
+ {
+-  "name": "planilha-react-ciclo",
++  "name": "planilha-react-ciclo-fila",
+   "private": true,
+   "type": "module",
+   "description": "Planilha em React (propagação por re-renderização)",
+diff --git a/react+ciclo/src/main.tsx b/react+ciclo+fila/src/main.tsx
+index 47ab054..2af06f1 100644
+--- a/react+ciclo/src/main.tsx
++++ b/react+ciclo+fila/src/main.tsx
+@@ -1,4 +1,4 @@
+-import { useRef, useState } from "react";
++import { useEffect, useRef, useState } from "react";
+ import { createRoot } from "react-dom/client";
+ import {
+   CELULAS,
+@@ -9,9 +9,12 @@ import {
+   avaliar,
+   formatar,
+   referencias,
++  salvar,
++  type Edicao,
+   type Valor,
+ } from "../../../dominio";
+ import "../../../estilo.css";
++import { hospedar } from "../../../../pagina";
+ 
+ type Formulas = ReadonlyMap<string, string>;
+ type Valores = ReadonlyMap<string, Valor>;
+@@ -121,6 +124,28 @@ function OrcamentoDoMes() {
+   const [selecionada, setSelecionada] = useState(CELULAS[0].nome);
+   const [rascunho, setRascunho] = useState(INICIAIS.get(CELULAS[0].nome)!);
+ 
++  // O salvamento: o andamento e a última célula cuja gravação falhou, que
++  // a tela mostra, e as edições à espera e o controlador que cancela o
++  // pedido ao sair da tela, que ela não mostra, em refs.
++  const [andamento, setAndamento] = useState<
++    "nenhum" | "salvando" | "terminado"
++  >("nenhum");
++  const [falha, setFalha] = useState<string>();
++  const fila = useRef<Edicao[]>([]);
++  // Se o laço anda, lido na hora pelo Enter: o andamento da renderização
++  // ainda diria "salvando" entre o fim do laço e a renderização seguinte.
++  const salvando = useRef(false);
++  const sessao = useRef<AbortController | null>(null);
++  // Sair da tela cancela o pedido em andamento e descarta a fila.
++  useEffect(() => {
++    const controlador = new AbortController();
++    sessao.current = controlador;
++    return () => {
++      controlador.abort();
++      fila.current = [];
++    };
++  }, []);
++
+   // Mostrar a fórmula da célula descarta o rascunho.
+   function selecionar(nome: string) {
+     setSelecionada(nome);
+@@ -139,6 +164,35 @@ function OrcamentoDoMes() {
+     const novas = new Map(formulas).set(selecionada, rascunho);
+     setFormulas(novas);
+     setValores(propagar(novas, valores, arestas, selecionada));
++    enfileirar({ nome: selecionada, formula: rascunho });
++  }
++
++  // A edição que encontra a fila parada começa outra rodada, sem a falha
++  // da anterior.
++  function enfileirar(edicao: Edicao) {
++    fila.current.push(edicao);
++    if (salvando.current) return;
++    setFalha(undefined);
++    void salvarFila();
++  }
++
++  // Um pedido por vez, na ordem da fila. A falha não se refaz; o pedido
++  // cancelado ao sair da tela para a fila sem mexer na tela.
++  async function salvarFila() {
++    const sinal = sessao.current!.signal;
++    salvando.current = true;
++    setAndamento("salvando");
++    while (fila.current.length > 0) {
++      const edicao = fila.current.shift()!;
++      try {
++        await salvar(edicao, sinal);
++      } catch {
++        if (sinal.aborted) return;
++        setFalha(edicao.nome);
++      }
++    }
++    salvando.current = false;
++    setAndamento("terminado");
+   }
+ 
+   return (
+@@ -191,8 +245,23 @@ function OrcamentoDoMes() {
+             ? MENSAGEM_DE_ERRO
+             : ""}
+       </p>
++      <p className="salvamento" role="status">
++        {andamento === "salvando"
++          ? falha
++            ? `Falha ao salvar ${falha}. Salvando…`
++            : "Salvando…"
++          : andamento === "terminado"
++            ? falha
++              ? `Falha ao salvar ${falha}.`
++              : "Salvo"
++            : ""}
++      </p>
+     </main>
+   );
+ }
+ 
+-createRoot(document.getElementById("raiz")!).render(<OrcamentoDoMes />);
++hospedar((conteiner) => {
++  const raiz = createRoot(conteiner);
++  raiz.render(<OrcamentoDoMes />);
++  return () => raiz.unmount();
++});

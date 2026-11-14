@@ -3,3 +3,4 @@ react..react+ciclo
 solid..solid+ciclo
 lit..lit+ciclo
 web-component+ciclo..web-component+ciclo+fila
+react+ciclo..react+ciclo+fila
