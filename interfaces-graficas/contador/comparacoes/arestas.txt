@@ -1,2 +1,3 @@
 web-component..web-component+lista
 react..react+lista
+solid..solid+lista

@@ -1,0 +1,94 @@
+diff --git a/solid/package.json b/solid+lista/package.json
+index 43b5571..cb6218e 100644
+--- a/solid/package.json
++++ b/solid+lista/package.json
+@@ -1,5 +1,5 @@
+ {
+-  "name": "contador-solid",
++  "name": "contador-solid-lista",
+   "private": true,
+   "type": "module",
+   "description": "Contador em Solid (propagação granular, com signals)",
+diff --git a/solid/src/main.tsx b/solid+lista/src/main.tsx
+index a7e4118..aa0cf84 100644
+--- a/solid/src/main.tsx
++++ b/solid+lista/src/main.tsx
+@@ -1,19 +1,68 @@
+-import { createSignal } from "solid-js";
++import { For, createMemo } from "solid-js";
++import { createStore } from "solid-js/store";
+ import { render } from "solid-js/web";
+ import "../../../estilo.css";
+ 
+ function Contador(props: { valorInicial: number }) {
+-  const [contador, setContador] = createSignal(props.valorInicial);
++  const [estado, setEstado] = createStore({
++    itens: [{ id: 1, valor: props.valorInicial }],
++  });
++  let proximo = 2;
++  const total = createMemo(() =>
++    estado.itens.reduce((soma, item) => soma + item.valor, 0),
++  );
++
++  function adicionar() {
++    setEstado("itens", estado.itens.length, { id: proximo++, valor: 0 });
++  }
++
++  function incrementar(id: number) {
++    setEstado(
++      "itens",
++      (item) => item.id === id,
++      "valor",
++      (valor) => valor + 1,
++    );
++  }
+ 
+   return (
+-    <main class="contador">
+-      <output>{contador()}</output>
+-      <button
+-        aria-label="Incrementar"
+-        onClick={() => setContador(contador() + 1)}
+-      >
+-        +
+-      </button>
++    <main class="lista-contadores">
++      <div>
++        <button class="adicionar" onClick={adicionar}>
++          Adicionar contador
++        </button>
++      </div>
++      <ol role="list">
++        <For each={estado.itens}>
++          {(item) => (
++            <li data-contador={item.id}>
++              <span>Contador {item.id}</span>
++              <output>{item.valor}</output>
++              <button
++                class="incrementar"
++                aria-label={`Incrementar contador ${item.id}`}
++                onClick={() => incrementar(item.id)}
++              >
++                +
++              </button>
++              <button
++                class="remover"
++                aria-label={`Remover contador ${item.id}`}
++                onClick={() =>
++                  setEstado("itens", (atuais) =>
++                    atuais.filter(({ id }) => id !== item.id),
++                  )
++                }
++              >
++                Remover
++              </button>
++            </li>
++          )}
++        </For>
++      </ol>
++      <div>
++        Total: <output class="total">{total()}</output>
++      </div>
+     </main>
+   );
+ }
