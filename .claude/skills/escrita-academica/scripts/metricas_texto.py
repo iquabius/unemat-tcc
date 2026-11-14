@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: 2026 Josias Duarte Busiquia
+# SPDX-License-Identifier: MIT
 """Métricas heurísticas de escrita acadêmica em português, para Org-mode, LaTeX e Markdown.
 
 Uso: metricas_texto.py ARQUIVO [ARQUIVO...] [--max-palavras 35] [--max-frases-paragrafo 8]

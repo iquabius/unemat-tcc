@@ -1,4 +1,6 @@
 #!/usr/bin/env bash
+# SPDX-FileCopyrightText: 2026 Josias Duarte Busiquia
+# SPDX-License-Identifier: MIT
 # latexdiff-ao-vivo.sh — PDF com o latexdiff de BASE contra a árvore de trabalho,
 # refeito a cada mudança em texto/*.org, texto/*.setup, texto/codigo/,
 # texto/refs.bib ou no que a compilação lê de texto/latex/, não sai de um

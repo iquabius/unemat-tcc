@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: 2026 Josias Duarte Busiquia
+# SPDX-License-Identifier: MIT
 """Testes da capa() do bin/gerar-versao.sh, o código que põe no lugar do
 ano "U Boneque", a versão, o nome do marco e a data da tag (ADR 0024).
 

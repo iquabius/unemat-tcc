@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 Josias Duarte Busiquia
+# SPDX-License-Identifier: MIT
 """Testes do scripts/metricas_texto.py.
 
 Cada teste grava um texto pequeno num diretório temporário e confere o que o

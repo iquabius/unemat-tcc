@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: 2026 Josias Duarte Busiquia
+# SPDX-License-Identifier: MIT
 """Testes do bin/glossario-no-latexdiff.py, sem o TeX Live: a descrição
 mudada sai velha e nova, com o trecho igual no tom claro e as palavras
 que só um lado tem no forte, o comando com os argumentos como uma palavra;

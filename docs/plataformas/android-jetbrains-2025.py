@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: 2026 Josias Duarte Busiquia
+# SPDX-License-Identifier: MIT
 """Kotlin × Java entre quem desenvolve para Android, nos dados brutos do
 JetBrains State of Developer Ecosystem 2025.
 

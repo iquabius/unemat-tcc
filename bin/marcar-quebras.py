@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: 2026 Josias Duarte Busiquia
+# SPDX-License-Identifier: MIT
 """marcar-quebras.py — põe um pilcrow (¶) na cor das mudanças onde o
 latexdiff inseriu ou removeu uma quebra de parágrafo, e tira do PDF a
 quebra removida.

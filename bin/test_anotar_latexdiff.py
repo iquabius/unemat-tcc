@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: 2026 Josias Duarte Busiquia
+# SPDX-License-Identifier: MIT
 """Testes do bin/anotar-latexdiff.py montar, com o latexdiff e o pdflatex do TeX
 Live: no host, direto; no distrobox, pelo distrobox-host-exec. Sem o TeX
 Live no host, os testes são pulados.

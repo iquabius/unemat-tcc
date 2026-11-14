@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 Josias Duarte Busiquia
+# SPDX-License-Identifier: MIT
 """Testes do scripts/auditar_bib.py.
 
 Cada teste grava um .bib e textos pequenos num diretório temporário e confere

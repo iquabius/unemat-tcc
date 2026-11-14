@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: 2026 Josias Duarte Busiquia
+# SPDX-License-Identifier: MIT
 """Busca de literatura no OpenAlex, no Crossref e na BDTD, para revisão bibliográfica.
 
 Subcomandos:

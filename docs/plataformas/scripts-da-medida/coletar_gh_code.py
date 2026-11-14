@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: 2026 Josias Duarte Busiquia
+# SPDX-License-Identifier: MIT
 """Busca de código do GitHub: package.json que declaram cada candidata (eixo 3).
 
 Roda no host, onde o `gh` autenticado está:

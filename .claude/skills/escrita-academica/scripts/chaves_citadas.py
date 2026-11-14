@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 Josias Duarte Busiquia
+# SPDX-License-Identifier: MIT
 """Chaves citadas num texto em LaTeX ou em Org-mode com org-ref.
 
 Lê \\cite, \\textcite, \\parencite, \\autocite, \\citeonline, \\apud e afins no

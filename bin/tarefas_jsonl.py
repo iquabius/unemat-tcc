@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 Josias Duarte Busiquia
+# SPDX-License-Identifier: MIT
 """Leitura e comparação das tarefas do .beads/issues.jsonl.
 
 O bin/juntar-tarefas.py e o bin/conferir-fechamento.py importam daqui, para

@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: 2026 Josias Duarte Busiquia
+# SPDX-License-Identifier: MIT
 """realce-no-latexdiff.py — leva o \\realce das notas para o orientador ao PDF do
 latexdiff sem marcar como trocado o trecho que só ganhou o realce em volta.
 

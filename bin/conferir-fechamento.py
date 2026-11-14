@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: 2026 Josias Duarte Busiquia
+# SPDX-License-Identifier: MIT
 """Lista, ao fim de cada resposta do agente, o que a sessão escreveu e ainda
 está fora do HEAD (hook Stop, em .claude/settings.json).
 

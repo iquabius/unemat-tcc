@@ -1,4 +1,6 @@
 #!/usr/bin/env bash
+# SPDX-FileCopyrightText: 2026 Josias Duarte Busiquia
+# SPDX-License-Identifier: MIT
 # tarefas — abre o Bead Me Up, Scotty no quadro deste repositório, com o
 # envio de uso ao PostHog desligado. O Scotty fica fora do repositório, em
 # ~/.local/share/bead-me-up-scotty (ou em $SCOTTY_HOME).

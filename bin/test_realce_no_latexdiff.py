@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: 2026 Josias Duarte Busiquia
+# SPDX-License-Identifier: MIT
 """Testes do bin/realce-no-latexdiff.py, sem o latexdiff: os trechos vêm
 da saída do latexdiff 1.4.0 (2026-10-10) para um realce acrescentado em
 volta de um trecho igual, um realce que ficou, um trecho realçado com uma

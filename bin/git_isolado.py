@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 Josias Duarte Busiquia
+# SPDX-License-Identifier: MIT
 """Tira do ambiente dos testes as variáveis que o git dá como locais ao
 repositório, entre elas as que o apontam para um.
 

@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: 2026 Josias Duarte Busiquia
+# SPDX-License-Identifier: MIT
 """pagina-no-pdf.py — acha um trecho no PDF e imprime o comando que leva o
 Evince até ele: à linha, pelo SyncTeX (bin/evince-na-linha.sh), quando o PDF
 tem ao lado o .tex e o .synctex.gz, como o do latexdiff ao vivo; senão, à página,

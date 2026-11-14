@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: 2026 Josias Duarte Busiquia
+# SPDX-License-Identifier: MIT
 """Coleta os dados da medida das bibliotecas da terceira rodada.
 
 Cada medida tem uma data, e tudo dela fica em <data>/: a resposta bruta de

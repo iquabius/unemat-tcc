@@ -1,4 +1,6 @@
 #!/usr/bin/env bash
+# SPDX-FileCopyrightText: 2026 Josias Duarte Busiquia
+# SPDX-License-Identifier: MIT
 # preparar-release.sh — cria ou atualiza, como rascunho, a release de cada tag
 # (ADR 0024), com o que o bin/gerar-versao.sh deixou em texto/pdf/versoes/.
 #

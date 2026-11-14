@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: 2026 Josias Duarte Busiquia
+# SPDX-License-Identifier: MIT
 """lembrete-do-chat.py — lembra o agente, a cada mensagem do autor, das
 duas regras de chat que o contexto não segura sozinho: a estimativa de
 páginas e a citação de cada ADR pelo número e pelo nome.

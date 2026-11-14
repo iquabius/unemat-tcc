@@ -1,4 +1,6 @@
 ;;; preencher-org.el --- o M-q do Org como formatador, com travas  -*- lexical-binding: t; -*-
+;; SPDX-FileCopyrightText: 2026 Josias Duarte Busiquia
+;; SPDX-License-Identifier: MIT
 
 ;; As regras do preenchimento dos capítulos: 80 colunas, cada frase começando numa
 ;; linha (fill-paragraph-semlf, do Emacs 31), sem partir abreviatura, link nem

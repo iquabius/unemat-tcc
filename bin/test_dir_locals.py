@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: 2026 Josias Duarte Busiquia
+# SPDX-License-Identifier: MIT
 """Testes do .dir-locals.el da raiz, aberto num Emacs de verdade; sem Emacs,
 saem pulados.
 

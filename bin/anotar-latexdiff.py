@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: 2026 Josias Duarte Busiquia
+# SPDX-License-Identifier: MIT
 """anotar-latexdiff.py — página de abertura do latexdiff entre marcos, com o
 que mudou, as páginas e as medidas de cada lugar e cada commit do
 intervalo, com links para as páginas e os trechos. Chamado pelo

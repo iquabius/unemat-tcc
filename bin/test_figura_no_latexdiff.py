@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: 2026 Josias Duarte Busiquia
+# SPDX-License-Identifier: MIT
 """Testes do bin/figura-no-latexdiff.py, sem o latexdiff: os trechos vêm
 da saída do latexdiff 1.4.0 (2026-10-29), com o PICTUREENV do
 bin/latexdiff-tcc.sh, para uma figura com um nó trocado e uma linha em

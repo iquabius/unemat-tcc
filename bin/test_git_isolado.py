@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: 2026 Josias Duarte Busiquia
+# SPDX-License-Identifier: MIT
 """Testes do bin/git_isolado.py: o import em todo bin/test_*.py antes do
 código do módulo e, num repositório de mentira com uma worktree ligada, o
 efeito dele:

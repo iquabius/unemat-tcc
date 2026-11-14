@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: 2026 Josias Duarte Busiquia
+# SPDX-License-Identifier: MIT
 """conferir-acervo.py — confere o nome e a procedência das cópias do acervo
 (ADR 0038 e ADR 0039).
 

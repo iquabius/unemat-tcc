@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: 2026 Josias Duarte Busiquia
+# SPDX-License-Identifier: MIT
 """fonte-no-latexdiff.py — leva à saída do latexdiff os comandos de fonte
 (\\emph, \\textbf, \\textit, \\texttt) com o termo inteiro dentro da marca da
 mudança.

@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: 2026 Josias Duarte Busiquia
+# SPDX-License-Identifier: MIT
 """figura-no-latexdiff.py — mostra no PDF do latexdiff a figura TikZ que mudou.
 
     latexdiff ... | bin/figura-no-latexdiff.py [--motor=pdflatex|lualatex] \\

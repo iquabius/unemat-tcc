@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: 2026 Josias Duarte Busiquia
+# SPDX-License-Identifier: MIT
 """Testes das listagens por #+INCLUDE (bin/listagens-org.el), exportando um Org
 de verdade com o ox-latex; sem Emacs, saem pulados.
 

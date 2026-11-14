@@ -1,4 +1,6 @@
 #!/usr/bin/env bash
+# SPDX-FileCopyrightText: 2026 Josias Duarte Busiquia
+# SPDX-License-Identifier: MIT
 # preencher-org.sh — o formatador dos capítulos, como o prettier do código: o M-q
 # do Org em cada parágrafo (bin/preencher-org.el), em emacs -Q, com as travas de lá.
 #

@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: 2026 Josias Duarte Busiquia
+# SPDX-License-Identifier: MIT
 """Testes do bin/latexdiff-tcc.sh, com o latexdiff, o pdflatex e o
 LuaLaTeX do TeX Live: os do PATH, quando o latexdiff e o pdflatex estão
 nele, e senão os do host, pelo distrobox-host-exec. Num host sem o

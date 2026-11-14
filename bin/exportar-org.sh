@@ -1,4 +1,6 @@
 #!/usr/bin/env bash
+# SPDX-FileCopyrightText: 2026 Josias Duarte Busiquia
+# SPDX-License-Identifier: MIT
 # exportar-org.sh — exporta capítulos .org para .tex, body only, pelo Emacs
 # com o init do usuário e o org-ref, numa chamada só do Emacs.
 #

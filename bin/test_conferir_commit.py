@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: 2026 Josias Duarte Busiquia
+# SPDX-License-Identifier: MIT
 """Testes do bin/conferir-commit.py, sem Claude Code; cada teste cria um
 repositório git num diretório temporário, que faz as vezes do do TCC:
 

@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: 2026 Josias Duarte Busiquia
+# SPDX-License-Identifier: MIT
 """testes-da-revisao.py — o teste que o git revisao pronto roda antes de
 marcar a ponta (a linha "teste:" do .config/revisao): a conferência das
 mensagens da série e, escolhidos pelos arquivos que mudam de

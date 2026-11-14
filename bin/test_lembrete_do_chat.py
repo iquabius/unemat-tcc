@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: 2026 Josias Duarte Busiquia
+# SPDX-License-Identifier: MIT
 """Testes do bin/lembrete-do-chat.py, sem rede:
 
     python3 -m unittest discover -s bin -p 'test_*.py'

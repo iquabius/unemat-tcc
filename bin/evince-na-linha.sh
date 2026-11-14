@@ -1,4 +1,6 @@
 #!/usr/bin/env bash
+# SPDX-FileCopyrightText: 2026 Josias Duarte Busiquia
+# SPDX-License-Identifier: MIT
 # evince-na-linha.sh — leva o Evince a uma linha do .tex pelo SyncTeX
 # (SyncView no D-Bus): rola até o trecho e o destaca.
 #

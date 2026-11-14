@@ -1,3 +1,5 @@
+;; SPDX-FileCopyrightText: 2020 Josias Duarte Busiquia
+;; SPDX-License-Identifier: MIT
 ((nil . ((ispell-local-dictionary . "pt_BR,en_US")
          (org-export-headline-levels . 5)
          (org-latex-caption-above . (image src-block table special-block))

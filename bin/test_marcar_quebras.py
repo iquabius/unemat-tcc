@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: 2026 Josias Duarte Busiquia
+# SPDX-License-Identifier: MIT
 """Testes do bin/marcar-quebras.py, sem o latexdiff: os trechos vêm
 da saída do latexdiff 1.4.0 (2026-10-08) para dois parágrafos fundidos, um
 dividido, um apagado inteiro e um inserido inteiro, uma sequência de linhas

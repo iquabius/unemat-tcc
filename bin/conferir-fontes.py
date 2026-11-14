@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: 2026 Josias Duarte Busiquia
+# SPDX-License-Identifier: MIT
 """conferir-fontes.py — confere a matriz de fontes (texto/fontes/<chave>.org,
 um arquivo por chave do refs.bib, ADR 0035) contra as citações do texto
 (texto/<capítulo>.org), parágrafo por parágrafo, e das definições do

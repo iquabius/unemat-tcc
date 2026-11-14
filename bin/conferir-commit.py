@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: 2026 Josias Duarte Busiquia
+# SPDX-License-Identifier: MIT
 """Confere o git commit do agente antes de ele rodar (hook PreToolUse).
 
 O Claude Code chama este script antes de cada comando do Bash e do

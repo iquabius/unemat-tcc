@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 Josias Duarte Busiquia
+# SPDX-License-Identifier: MIT
 """Testes sem rede dos scripts da medida: python3 -m unittest discover -s docs/plataformas/scripts-da-medida."""
 import contextlib
 import datetime as dt

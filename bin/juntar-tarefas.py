@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: 2026 Josias Duarte Busiquia
+# SPDX-License-Identifier: MIT
 """Junta o .beads/issues.jsonl tarefa por tarefa, sem levar as de outras sessões.
 
 O `bd export` grava o banco inteiro, inclusive as tarefas que outras sessões

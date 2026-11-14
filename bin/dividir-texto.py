@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: 2026 Josias Duarte Busiquia
+# SPDX-License-Identifier: MIT
 """Monta o commit de um grupo de trechos do texto sem tocar a árvore do autor.
 
 Na passada de corte e nas correções por cima, os grupos que o autor aprova

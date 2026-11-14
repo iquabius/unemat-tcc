@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: 2026 Josias Duarte Busiquia
+# SPDX-License-Identifier: MIT
 """Testes do bin/testes-da-revisao.py, sem rodar os testes que ele escolhe:
 
     python3 -m unittest discover -s bin -p 'test_*.py'

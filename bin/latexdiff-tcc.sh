@@ -1,4 +1,6 @@
 #!/usr/bin/env bash
+# SPDX-FileCopyrightText: 2026 Josias Duarte Busiquia
+# SPDX-License-Identifier: MIT
 # latexdiff-tcc.sh — o latexdiff --flatten com as opções do TCC, o mesmo no
 # latexdiff ao vivo (bin/latexdiff-ao-vivo.sh) e no latexdiff entre marcos
 # (bin/gerar-versao.sh). Roda no host (TeX Live).

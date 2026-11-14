@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 Josias Duarte Busiquia
+# SPDX-License-Identifier: MIT
 """Testes do scripts/buscar_literatura.py, sem rede.
 
 O http_get é trocado por um servidor falso que devolve respostas prontas e

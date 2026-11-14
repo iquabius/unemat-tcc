@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 Josias Duarte Busiquia
+# SPDX-License-Identifier: MIT
 """Testes do scripts/chaves_citadas.py.
 
 As formas de citação se testam pelo que o auditar_bib.py relata

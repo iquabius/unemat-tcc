@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: 2026 Josias Duarte Busiquia
+# SPDX-License-Identifier: MIT
 """glossario-no-latexdiff.py — marca no latexdiff os verbetes do glossário
 pós-textual cuja descrição mudou.
 

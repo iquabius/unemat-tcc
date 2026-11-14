@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: 2026 Josias Duarte Busiquia
+# SPDX-License-Identifier: MIT
 """Auditoria de bibliografia BibTeX/biblatex para revisão bibliográfica.
 
 Uso: auditar_bib.py refs.bib [DIRETÓRIOS_OU_ARQUIVOS_DE_TEXTO...] [--ano-ref ANO]

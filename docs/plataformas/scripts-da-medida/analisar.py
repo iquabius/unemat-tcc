@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: 2026 Josias Duarte Busiquia
+# SPDX-License-Identifier: MIT
 """Lê <data>/dados/ (coletar.py) e imprime as tabelas em Markdown.
 
 Só biblioteca padrão. Uso:

@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: 2026 Josias Duarte Busiquia
+# SPDX-License-Identifier: MIT
 """tmp-por-data.py — lista o material local de tmp/ agrupado por dia, para
 ver juntos o dev log, o mapa da introdução e a pesquisa do mesmo dia, que
 ficam em pastas diferentes (AGENTS.md, a linha do tmp/ na tabela

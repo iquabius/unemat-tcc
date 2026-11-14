@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: 2026 Josias Duarte Busiquia
+# SPDX-License-Identifier: MIT
 """Recusa uma vez o comando do git ou do bd cujo processo mora numa nota
 de docs/processo/, com a nota na razão da recusa (hook antes do shell).
 

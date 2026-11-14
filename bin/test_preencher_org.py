@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: 2026 Josias Duarte Busiquia
+# SPDX-License-Identifier: MIT
 """Testes do formatador dos capítulos (bin/preencher-org.el, bin/preencher-org.sh
 e bin/preencher-apos-edicao.py), com o Emacs de verdade; sem Emacs, saem pulados.
 Cada um trabalha num repositório próprio, num diretório temporário.

@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 Josias Duarte Busiquia
+# SPDX-License-Identifier: MIT
 # O estilo das listagens (texto/latex/src_code.sty) vem do pacote
 # pygments-styles, instalado no texto/.venv pelo texto/requirements.txt
 # (setup.org, "O estilo das listagens"). O latexminted roda no python3 do

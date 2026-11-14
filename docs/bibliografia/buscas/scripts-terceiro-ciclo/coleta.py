@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: 2026 Josias Duarte Busiquia
+# SPDX-License-Identifier: MIT
 """Coleta do terceiro ciclo da revisão no OpenAlex (tcc-lf9, 2026-10-09).
 
 Cópia de referência dos scripts que geraram as saídas 80, 82, 83 e 85

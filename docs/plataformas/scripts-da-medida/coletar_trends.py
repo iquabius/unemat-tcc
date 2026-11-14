@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: 2026 Josias Duarte Busiquia
+# SPDX-License-Identifier: MIT
 """Google Trends pelo pytrends 4.9.2 (biblioteca não oficial), eixo 6.
 
 Roda no host, num ambiente com o pytrends 4.9.2 (.venv-trends/, fora do git):

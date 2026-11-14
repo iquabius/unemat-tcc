@@ -1,4 +1,6 @@
 ;;; listagens-org.el --- listagens de código por #+INCLUDE  -*- lexical-binding: t; -*-
+;; SPDX-FileCopyrightText: 2026 Josias Duarte Busiquia
+;; SPDX-License-Identifier: MIT
 
 ;; O texto puxa cada listagem de um arquivo de código com
 ;;

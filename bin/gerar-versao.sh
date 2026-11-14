@@ -1,4 +1,6 @@
 #!/usr/bin/env bash
+# SPDX-FileCopyrightText: 2026 Josias Duarte Busiquia
+# SPDX-License-Identifier: MIT
 # gerar-versao.sh — PDF do texto de um commit ou tag e PDF do latexdiff
 # desde a versão anterior, compilados dos fontes commitados, sem tocar a
 # árvore.

@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: 2026 Josias Duarte Busiquia
+# SPDX-License-Identifier: MIT
 """Preenche o capítulo que o agente acabou de editar (PostToolUse do Edit e do
 Write, em .claude/settings.json), porque a ferramenta de edição não passa pelo
 M-q. Quem sabe o que é capítulo é o formatador. Quando uma trava recusa, o
