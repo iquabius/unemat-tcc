@@ -1,0 +1,187 @@
+#+TITLE: Contador, React com lista: registro da mudança
+
+Registro da mudança que criou esta pasta, a lista (a primeira da
+segunda rodada do Contador), pela regra de
+=interfaces-graficas/AGENTS.md=, seção "Receita, fontes e registro de
+cada mudança". A pasta partiu de uma cópia de =../react/=, da primeira
+rodada, que nasceu sem =README.org=.
+
+Refeita em 2026-11-14 sobre a pasta de origem, depois do Web Component
+([[file:../web-component+lista/README.org][../web-component+lista/README.org]]),
+com o =tsc= e o =npm run conformidade -- contador/react+lista=
+rodados depois de cada edição; as medidas abaixo são dessas execuções.
+O ambiente é o do registro do Web Component, com o React 19 do
+=package.json= da pasta.
+
+* Receita, escrita antes da primeira tecnologia
+
+Escrita em 2026-11-14, antes do Web Component, igual nas quatro
+tecnologias (Web Component, React, Solid e Lit, nessa ordem), a partir
+de =openspec/specs/contador/versoes/lista.md=, de
+=openspec/specs/contador/contrato.md=, de =contador/cenarios/lista.ts=,
+de =contador/cenas/lista.mts= e da marcação que as capturas
+versionadas fixam (o registro do Web Component, seção "O que li antes
+de editar").
+
+** Objetivo
+
+O contador único vira uma lista de contadores. A lista abre com o
+contador 1 no valor inicial; o botão "Adicionar contador" acrescenta
+ao fim um contador em 0, com o identificador seguinte, que não volta a
+um identificador já usado. Cada linha mostra "Contador <id>", o valor
+num =<output>= e os botões "+" (nome acessível "Incrementar contador
+<id>") e "Remover" ("Remover contador <id>"). Remover um contador
+preserva a linha, o mesmo elemento, e o valor dos outros. O total, num
+=<output class="total">= presente desde a abertura, é a soma dos
+valores, sem estado próprio, e mostra 0 na lista vazia.
+
+** Cenários que a conferem
+
+Requisitos "Coleção de contadores" e "Total derivado", pelo nome do
+=it=:
+
+- "acrescentar e remover preserva os contadores restantes"
+- "total acompanha os incrementos e as remoções"
+
+Os três requisitos da primeira rodada saem com a lista
+(=versoes/lista.md=, =Remove Requirement=); as cenas "inicial",
+"tres-cliques" e "dois-contadores" fixam a marcação.
+
+** Passos, na ordem
+
+1. Dar à pasta copiada um nome próprio no =package.json=.
+2. Trocar o valor único pela coleção ordenada de contadores (o
+   identificador e o valor de cada um) e pelo próximo identificador,
+   com o contador 1 no valor inicial.
+3. Trocar a marcação do contador único pela da lista: o
+   =<main class="lista-contadores">= com o botão "Adicionar contador"
+   (=class="adicionar"=) numa =<div>=, a =<ol role="list">= e, numa
+   =<div>=, o texto "Total: " e o =<output class="total">=.
+4. Mostrar uma linha =<li data-contador="<id>">= por contador, ligada
+   ao identificador, com o =<span>= "Contador <id>", o =<output>= do
+   valor e os botões =.incrementar= e =.remover=.
+5. Ligar a adição, o incremento e a remoção à coleção, sem refazer as
+   linhas que ficam.
+6. Derivar o total da coleção e mostrá-lo.
+
+* Desvio da receita
+
+Nenhum.
+
+* O que li antes de editar
+
+- =src/main.tsx= da origem: =Contador=, com o
+  =useState(valorInicial)= e o =onClick={() => setContador(contador + 1)}=.
+- O que o registro do Web Component lista (a especificação, o contrato,
+  os cenários, as cenas e o estilo). No React, o contrato pede o
+  =useState= para o estado que chega à tela e a =key= com o
+  identificador.
+- A marcação, lida no esqueleto e em =adicionarLinha= do Web Component
+  refeito, que já a tinha lido na base da integração (o registro dele,
+  seção "O que li antes de editar").
+
+* Edições, na ordem
+
+Cada edição com a classe (mudança, ou efeito dominó, que só restaura a
+consistência que outra quebrou), e, no dominó, a condição que ficou
+falsa e o que a acusou. Todas em =src/main.tsx=, menos a 1. Entre
+parênteses, o =tsc= e a conformidade (2 cenários) logo depois.
+
+1. Cópia da origem e =package.json= com =name= =contador-react-lista=,
+   medidas juntas. Efeito dominó da cópia: "o nome do /workspace/ é
+   único" (=tsc= limpo; 2 reprovados, o primeiro com =null= no lugar
+   de ="0"=).
+2. =const [itens, setItens] = useState([{ id: 1, valor: valorInicial }]);=
+   e =const proximo = useRef(2);= no lugar do =useState(valorInicial)=,
+   com =useRef= no =import=: dois trechos, medidos juntos. Mudança, do
+   passo 2 (=tsc=: três =error TS2552= no JSX, dois de =contador= e um
+   de =setContador=; 2 pulados).
+3. O JSX do contador único trocado pelo da lista: o
+   =<main className="lista-contadores">=, o botão =.adicionar=, a
+   =<ol role="list">= vazia e o total com =<output className="total">=
+   vazio. Mudança, do passo 3, e efeito dominó da edição 2: "os nomes
+   lidos no JSX existem", acusado pelo =tsc= (=tsc= limpo; 2
+   reprovados, com =null= no lugar de ="0"=).
+4. Na =<ol>=, =itens.map(({ id, valor }) => ...)= com
+   =<li key={id} data-contador={id}>=, o =<span>=, o =<output>= e os
+   dois botões, sem tratador. Mudança, do passo 4 (=tsc= limpo; 2
+   reprovados, o primeiro com =[ '1' ]= no lugar de =[ '1', '2' ]=:
+   o botão de adicionar não faz nada).
+5. =adicionar()= e =incrementar(id: number)=, com o
+   =setItens((atuais) => ...)=, e os três =onClick=, o da remoção com o
+   =filter= escrito no botão: três trechos, medidos juntos. Mudança,
+   do passo 5 (=tsc= limpo; 1 aprovado, 1 reprovado: "total acompanha
+   os incrementos e as remoções", com =''= no lugar de ='3'=).
+6. =const total = itens.reduce((soma, item) => soma + item.valor, 0);=
+   no corpo do componente e ={total}= no =<output className="total">=.
+   Mudança, do passo 6 (=tsc= limpo; 2 aprovados).
+
+* Repetições
+
+- =setItens((atuais) => ...)= em três tratadores: a adição, o
+  incremento e a remoção.
+- Nenhuma repetição na tela: a soma se escreve uma vez, no corpo, e a
+  re-renderização a leva ao =<output>=.
+
+* A ordem forçada e a avaliação progressiva
+
+- O código ficou sem construir só depois da edição 2, até o JSX deixar
+  de ler =contador=; de 3 em diante, o teste rodou a cada edição, com a
+  marcação montada antes dos tratadores.
+- Com o código construindo, o teste acusou um passo por vez, na ordem
+  da receita: o contador 1 que não existe (3), o contador 2 que não se
+  acrescenta (4) e o total vazio (5).
+- O =tsc= não acusou as variáveis declaradas e ainda não lidas
+  (=itens=, =setItens= e =proximo= depois da edição 3): o =tsconfig.base.json=
+  não liga o =noUnusedLocals=.
+
+* Decisões e APIs
+
+- A coleção num =useState= só, copiada a cada mudança (o =map= com
+  =...item= no incremento, o =filter= na remoção, o espalhamento na
+  adição), pelas funções de atualização, e não pelo valor capturado. O
+  cenário que clica duas vezes no mesmo contador não distingue as duas
+  formas: a tela se atualiza entre um clique e outro.
+- O próximo identificador num =useRef=, e não no estado: a tela não o
+  mostra, e a adição o lê e o incrementa no tratador. A rota recusada é
+  derivá-lo de =itens= (o maior identificador mais um), que voltaria a
+  um identificador removido do fim da lista, contra a especificação.
+- A =key= é o identificador, como pedem o contrato e a documentação;
+  com o índice, o React reaproveitaria o =<li>= de uma posição para o
+  contador seguinte (seção "O que o teste pegou").
+- O total se calcula no corpo do componente, sem estado nem efeito (a
+  seção "Derivado" do contrato).
+- As APIs, na versão fixada (=react= 19.3.0): o =useState= em
+  =node_modules/react/cjs/react.development.js:1308= e o =useRef= em
+  =node_modules/react/cjs/react.development.js:1305=.
+
+* Fontes
+
+- react.dev, "Rendering Lists",
+  [[https://react.dev/learn/rendering-lists]]; e "You Might Not Need an
+  Effect", [[https://react.dev/learn/you-might-not-need-an-effect]];
+  documentação sob CC BY 4.0; React 19.3; nível 1. A primeira valida o
+  =map= com a =key= estável tirada do dado, e não do índice; a
+  segunda, a soma calculada durante a renderização. Lidas em
+  2026-11-13, para a versão da integração; não se releram neste
+  refazimento.
+
+* O que o teste pegou
+
+- O contador que não se acrescenta (edição 4) e o total vazio (edição
+  5), pela ordem da receita.
+- Defeito de propósito: =itens.map(({ id, valor }, indice) => ...)=
+  com =<li key={indice} ...>=. Reprovou "acrescentar e remover preserva
+  os contadores restantes", com =false= no lugar de =true= em
+  =tela.mesmo(segundo, linha(2))=: removido o contador 1, o React deu
+  ao contador 2 o =<li>= da posição 0. Com a =key={id}= de volta, os 2
+  passaram.
+- =npm run capturas -- --conferir contador/react+lista=: as 3 cenas
+  iguais às versionadas.
+
+* Para o autor confirmar
+
+- O código saiu igual ao da base da integração, linha a linha: a saída
+  do =git diff= da aresta não mudou.
+- A leitura da marcação na base da integração, pelo Web Component.
+- As fontes de react.dev, lidas em 2026-11-13 e não relidas.
