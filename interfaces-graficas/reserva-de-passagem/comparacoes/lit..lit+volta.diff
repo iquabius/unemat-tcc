@@ -1,0 +1,52 @@
+diff --git a/lit/package.json b/lit+volta/package.json
+index 1f10ac8..85fc0f7 100644
+--- a/lit/package.json
++++ b/lit+volta/package.json
+@@ -1,5 +1,5 @@
+ {
+-  "name": "reserva-de-passagem-lit",
++  "name": "reserva-de-passagem-lit-volta",
+   "private": true,
+   "type": "module",
+   "description": "Reserva de Passagem em Lit (propagação por re-renderização sobre o Web Component)",
+diff --git a/lit/src/main.ts b/lit+volta/src/main.ts
+index 32c08d5..5f574bc 100644
+--- a/lit/src/main.ts
++++ b/lit+volta/src/main.ts
+@@ -8,6 +8,8 @@ import {
+   erroDaOrdem,
+   foiCancelado,
+   hoje,
++  parsearData,
++  somarDias,
+   type TipoDeViagem,
+ } from "../../../dominio";
+ import { hospedar } from "../../../../pagina";
+@@ -53,6 +55,17 @@ class ReservaDePassagem extends LitElement {
+       .finally(() => (this.controlador = undefined));
+   }
+ 
++  // Com as duas datas válidas, a ida que passa da volta empurra a volta
++  // para o dia seguinte, se ele couber no formato.
++  private tratarIda(evento: Event) {
++    this.ida = (evento.target as HTMLInputElement).value;
++    const dataDeIda = parsearData(this.ida);
++    const dataDeVolta = parsearData(this.volta);
++    const idaEVolta = this.tipo === "ida-e-volta";
++    if (idaEVolta && dataDeIda && dataDeVolta && dataDeIda > dataDeVolta)
++      this.volta = somarDias(dataDeIda, 1) ?? this.volta;
++  }
++
+   // Revalida o formulário inteiro a cada render(): mostra os erros e
+   // habilita o botão só se não houver erro nenhum.
+   override render() {
+@@ -86,8 +99,7 @@ class ReservaDePassagem extends LitElement {
+               placeholder="DD/MM/AAAA"
+               .value=${this.ida}
+               aria-invalid=${erroIda ? "true" : "false"}
+-              @input=${(evento: Event) =>
+-                (this.ida = (evento.target as HTMLInputElement).value)}
++              @input=${this.tratarIda}
+             />
+           </label>
+           ${erroIda ? html`<p class="erro">${erroIda}</p>` : nothing}
