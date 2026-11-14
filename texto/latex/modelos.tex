@@ -858,6 +858,73 @@ arquitetura do Elm, linguagem que deixou a \gls{pfr} por ela
 \end{minted}
 {\centering\small Fonte: adaptado de \textcite[p.~2]{meyerovich2009}.\par}
 \end{listing}
+
+O \texttt{merge} do Código \ref{code:cronometro-acumulacao} já é uma
+\gls{combinacao}: junta num fluxo os eventos de duas fontes, o relógio e o
+botão, como o \texttt{mergeE} do Flapjax junta um relógio e os cliques num botão para
+salvar um rascunho a cada minuto ou a cada clique
+\cite[p. 4]{meyerovich2009}.
+A \gls{combinacao} também espera e descarta.
+Num campo de busca, o programa pode esperar uma pausa na digitação em vez de
+responder a cada tecla \cite[p. 8]{meyerovich2009}, e, com várias buscas em
+andamento, as respostas podem chegar fora de ordem \cite[p. 758]{banken2018}
+e levar à tela o resultado de uma busca antiga \cite[p. 72]{meijer2012}.
+No Código \ref{code:filtro-combinacao}, a busca de
+\textcite[p. 72-73]{meijer2012} adaptada a um filtro de times, o
+\texttt{debounceTime} só deixa passar o termo 300 ms depois da última tecla, e o
+\texttt{switchMap} troca a busca em andamento pela do termo novo, de modo que a
+resposta da anterior não chega à tela.
+O código não guarda em variável o temporizador da espera nem a busca em
+andamento: os dois ficam dentro dos operadores.
+
+\begin{listing}[htbp]
+\caption{\label{code:filtro-combinacao}Um filtro de times com a espera depois da última tecla e o cancelamento da busca anterior, em RxJS.}
+\begin{minted}[]{html}
+<html>
+  <head>
+    <script type="importmap">
+      { "imports": { "rxjs": "https://esm.sh/rxjs@7.8.2" } }
+    </script>
+    <script type="module">
+      import {
+        debounceTime,
+        distinctUntilChanged,
+        fromEvent,
+        map,
+        switchMap,
+        timer,
+      } from "rxjs";
+      const campo = document.getElementById("termo");
+      const lista = document.getElementById("times");
+      const TIMES = ["Flamengo", "Fluminense", "Fortaleza", "Santos"];
+
+      function buscar(termo) {
+        const nomes = TIMES.filter((nome) =>
+          nome.toLowerCase().startsWith(termo.toLowerCase()),
+        );
+        return timer(Math.random() * 1000).pipe(map(() => nomes));
+      }
+
+      fromEvent(campo, "input")
+        .pipe(
+          map(() => campo.value),
+          distinctUntilChanged(),
+          debounceTime(300),
+          switchMap((termo) => buscar(termo)),
+        )
+        .subscribe((nomes) => {
+          lista.textContent = nomes.join(", ");
+        });
+    </script>
+  </head>
+  <body>
+    <input id="termo" />
+    <div>Times: <span id="times"></span></div>
+  </body>
+</html>
+\end{minted}
+{\centering\small Fonte: adaptado de \textcite[p.~72-73]{meijer2012}.\par}
+\end{listing}
 \section{Dimensões Cognitivas de Notações}
 \label{sec:dcs}
 As \glspl{dc}, propostas por \textcite[p. 443]{green1989}, tratam as

@@ -57,3 +57,33 @@
 - Trecho: os operadores Throttle e Switch, com a resposta antiga fora de ordem; busca “Throttle” e “Switch”, p. 72.
 - Lido em: =acervo/meijer2012-mouse-database.pdf=, p. 7 do PDF.
 - Conferido: 2026-11-04.
+* [[file:../modelos.org::O =merge= do Código \[\[ref:code:cronometro-acumulacao\]\] já é uma][modelos: O merge do Código N já é uma]], p. 72 (a busca antiga na tela)
+- Frase: “[...] e levar à tela o resultado de uma busca antiga (Meijer,
+  2012, p. 72).”
+- Trecho: “Without using Switch, there would be multiple outstanding
+  requests to the Completion service, and since the stream is
+  asynchronous, results could come back in arbitrary order, possibly
+  updating the UI with results of older requests” (p. 72)
+- Lido em: =acervo/meijer2012-mouse-database.pdf=, p. 7 do PDF.
+- Conferido: 2026-11-14.
+* [[file:../modelos.org::O =merge= do Código \[\[ref:code:cronometro-acumulacao\]\] já é uma][modelos: O merge do Código N já é uma]], p. 72-73 (a busca da listagem)
+- Frase: “No Código N, a busca de Meijer (2012, p. 72-73) adaptada a um
+  filtro de times, o =debounceTime= só deixa passar o termo 300 ms
+  depois da última tecla, e o =switchMap= troca a busca em andamento
+  pela do termo novo, de modo que a resposta da anterior não chega à
+  tela.” A legenda dá a fonte como “adaptado de” Meijer (2012, p. 72-73).
+- Trecho: o Switch “every time another asynchronous call is made to
+  Completions in response to a change in the input, the result is
+  switched to receive the output of this latest call [...] and the
+  results from all previous calls that are still outstanding are
+  ignored”; o Throttle: “wait at least N milliseconds since the last
+  change” (p. 72); o programa final, =TextChanges(input)
+  .DistinctUntilChanged() .Throttle(TimeSpan.FromMilliSeconds(10))
+  .Select(word=>Completions(word)) .Switch()= (p. 73)
+- Lido em: =acervo/meijer2012-mouse-database.pdf=, p. 7 e 8 do PDF.
+- Observação: a listagem (=texto/codigo/filtro-combinacao.html=) escreve
+  o programa em RxJS 7.8.2, com o =debounceTime= no lugar do Throttle e
+  o =switchMap= no lugar do Select seguido do Switch, e os 300 ms do
+  filtro do Placar ao Vivo no lugar dos 10 ms; o que cada operador do
+  RxJS faz foi conferido na execução da página, e não numa fonte.
+- Conferido: 2026-11-14.

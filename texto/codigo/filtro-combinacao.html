@@ -1,0 +1,64 @@
+<!--
+  O filtro de Meijer (2012, p. 72-73), o "dictionary suggest" do Rx .NET,
+  escrito pelo autor em RxJS 7.8.2 (a versão latest do npm em
+  2026-11-14) pelo importmap, com os times do filtro do Placar ao Vivo
+  no lugar das palavras do dicionário: o distinctUntilChanged descarta o
+  termo repetido, o debounceTime(300) espera 300 ms depois da última
+  tecla (o Throttle do Rx .NET de 2012) e o switchMap troca a busca em
+  andamento pela do termo novo (o Select seguido do Switch), cancelando
+  a inscrição na anterior, cuja resposta nunca chega à tela. A função
+  buscar simula o servidor: devolve os times que começam pelo termo
+  depois de uma espera de até 1 s, num timer, que a perda da inscrição
+  cancela.
+  Formatado pelo Prettier 3.9.10 de interfaces-graficas/ e rodado por um
+  servidor HTTP local no Chromium headless do Playwright de
+  interfaces-graficas/, em 2026-11-14, com o Math.random fixo para a
+  busca de "f" levar 900 ms e a de "flu", 100 ms: a lista ficou vazia
+  antes dos 300 ms, mostrou "Fluminense" e continuou assim depois de a
+  resposta de "f" vencer; com o mergeMap no lugar do switchMap, a de "f"
+  chegou depois e trocou a lista por "Flamengo, Fluminense, Fortaleza".
+-->
+<!-- #region listagem -->
+<html>
+  <head>
+    <script type="importmap">
+      { "imports": { "rxjs": "https://esm.sh/rxjs@7.8.2" } }
+    </script>
+    <script type="module">
+      import {
+        debounceTime,
+        distinctUntilChanged,
+        fromEvent,
+        map,
+        switchMap,
+        timer,
+      } from "rxjs";
+      const campo = document.getElementById("termo");
+      const lista = document.getElementById("times");
+      const TIMES = ["Flamengo", "Fluminense", "Fortaleza", "Santos"];
+
+      function buscar(termo) {
+        const nomes = TIMES.filter((nome) =>
+          nome.toLowerCase().startsWith(termo.toLowerCase()),
+        );
+        return timer(Math.random() * 1000).pipe(map(() => nomes));
+      }
+
+      fromEvent(campo, "input")
+        .pipe(
+          map(() => campo.value),
+          distinctUntilChanged(),
+          debounceTime(300),
+          switchMap((termo) => buscar(termo)),
+        )
+        .subscribe((nomes) => {
+          lista.textContent = nomes.join(", ");
+        });
+    </script>
+  </head>
+  <body>
+    <input id="termo" />
+    <div>Times: <span id="times"></span></div>
+  </body>
+</html>
+<!-- #endregion listagem -->

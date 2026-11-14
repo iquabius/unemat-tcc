@@ -34,3 +34,13 @@
   abstracts over time, in contrast to space like standard collections” (p. 753)
 - Lido em: =acervo/banken2018-debugging-reactive.pdf=, p. 2 do PDF (p. 753).
 - Conferido: 2026-11-04.
+* [[file:../modelos.org::O =merge= do Código \[\[ref:code:cronometro-acumulacao\]\] já é uma][modelos: O merge do Código N já é uma]], p. 758 (as respostas fora de ordem)
+- Frase: “[...] com várias buscas em andamento, as respostas podem chegar
+  fora de ordem (Banken; Meijer; Gousios, 2018, p. 758) [...]”
+- Trecho: “In T4, concurrent requests lead to out-of-order processing of
+  responses” (p. 758)
+- Lido em: =acervo/banken2018-debugging-reactive.pdf=, p. 7 do PDF (p. 758).
+- Observação: é a descrição de uma tarefa do experimento, uma menção de
+  passagem, e vai ao lado de Meijer (2012, p. 72), da seção “Practice”
+  da CACM, que diz o efeito na tela.
+- Conferido: 2026-11-14.

@@ -127,3 +127,24 @@
   série, o mesmo vale para a mensagem e a acumulação, rodadas no Chromium
   em 2026-11-14.
 - Conferido: 2026-11-14.
+* [[file:../modelos.org::O =merge= do Código \[\[ref:code:cronometro-acumulacao\]\] já é uma][modelos: O merge do Código N já é uma]], p. 4 (o mergeE)
+- Frase: “[...] como o =mergeE= do Flapjax junta um relógio e os cliques
+  num botão para salvar um rascunho a cada minuto ou a cada clique
+  (Meyerovich et al., 2009, p. 4).”
+- Trecho: =mkSaveBox(mergeE(timerE(60000), $E(btn, "click")))=;
+  “Respectively, these save every minute, every time the user clicks a
+  button, or when either of these occurs” (p. 4)
+- Lido em: =acervo/meyerovich2009-flapjax.pdf=, p. 4 do PDF.
+- Conferido: 2026-11-14.
+* [[file:../modelos.org::O =merge= do Código \[\[ref:code:cronometro-acumulacao\]\] já é uma][modelos: O merge do Código N já é uma]], p. 8 (a pausa na digitação)
+- Frase: “Num campo de busca, o programa pode esperar uma pausa na
+  digitação em vez de responder a cada tecla (Meyerovich et al., 2009,
+  p. 8) [...]”
+- Trecho: “By calming an event stream associated with a buffer’s
+  keystrokes for a second, the developer can keep the system from
+  responding to every keystroke, waiting for a pause when the user is
+  not typing” (p. 8)
+- Lido em: =acervo/meyerovich2009-flapjax.pdf=.
+- Observação: o =calmE= do artigo serve a um editor com salvamento
+  automático; o campo de busca é o exemplo do trabalho, o da listagem.
+- Conferido: 2026-11-14.
