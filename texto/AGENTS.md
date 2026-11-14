@@ -122,7 +122,9 @@ tira ou enfraquece um elo se pergunta antes.
   e os estilos das figuras também ficam no `texto/latex/tcc.tex`, e a figura
   segue as regras de layout de `references/figuras.md` da skill
   `revisao-de-texto`, conferidas num protótipo em `tmp/prototipos/`
-  antes de ir ao `.org`.
+  antes de ir ao `.org`; a figura adaptada de uma fonte segue o layout,
+  as cores e os textos da original, sem a grade nem a paleta do
+  trabalho (seção "A figura adaptada de uma fonte" da nota).
 - Listagem de código: num arquivo de `texto/codigo/`, puxado por
   `#+INCLUDE` com `:trecho` e `:fonte`, e a linha se cita pelo coderef
   (`readme.org`, seção "Listagens de código"). A cópia de uma fonte fica

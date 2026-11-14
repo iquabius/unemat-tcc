@@ -9,7 +9,10 @@ depois da revisão de design das figuras do delineamento
 texto); em 2026-11-01, a única figura em TikZ do texto é a
 `fig:grade-do-nucleo`, em `texto/intro.org`. A regra curta está no
 `texto/AGENTS.md` (item da figura em TikZ); aqui ficam as regras, o
-porquê e a medida de cada uma.
+porquê e a medida de cada uma. A grade, a altura fixa, a paleta e os
+tipos são das grades e das figuras do delineamento; a figura adaptada
+de uma fonte segue a original, com as regras da seção "A figura
+adaptada de uma fonte".
 
 ## As regras
 
@@ -42,7 +45,9 @@ protótipo com o preâmbulo do trabalho (seção "O protótipo"); 1 cm =
    introdução passava 6,6 pt (461,9 pt), e a de cases.org 3,3 pt, sem
    nenhum *overfull* no log do trabalho; o excesso era o vazio à esquerda
    dos rótulos das rodadas, num `text width=2.5cm` alinhado à direita.
-3. **Grade.** Colunas de largura igual, pela `matrix` do TikZ: 2,72 cm
+3. **Grade.** Nas grades e nas figuras do delineamento, e não na figura
+   adaptada de uma fonte (seção "A figura adaptada de uma fonte"),
+   colunas de largura igual, pela `matrix` do TikZ: 2,72 cm
    com 0,5 cm entre elas, cinco colunas em 15,6 cm, a largura em que o
    "Web Component" em negrito (2,53 cm) cabe numa linha; a faixa cobre as
    cinco, com o rótulo sob a primeira e o conteúdo sob as outras. Posição
@@ -55,7 +60,9 @@ protótipo com o preâmbulo do trabalho (seção "O protótipo"); 1 cm =
    na grade, cada coluna tem a largura da caixa mais larga dela (`largo`,
    `maislargo` e `estreito`, com o porquê no comentário do
    `texto/latex/tcc.tex`), e a posição pela matriz vale igual.
-4. **Altura fixa por fileira.** O conteúdo de cada caixa, rótulo e faixa
+4. **Altura fixa por fileira.** Nas grades e nas figuras do
+   delineamento, e não na figura adaptada, o conteúdo de cada caixa,
+   rótulo e faixa
    vai em espaços de altura fixa (`\parbox[t][altura][t]`), alinhados no
    alto: todas as caixas da fileira com a mesma altura e as mesmas linhas
    de base. O nome cabe em duas linhas, e o subtítulo em duas; a altura é
@@ -97,7 +104,9 @@ protótipo com o preâmbulo do trabalho (seção "O protótipo"); 1 cm =
    os rótulos mediam 23,4 pt (o ramo, duas linhas), 25,1 pt (o 1.º e o
    3.º passos, duas linhas) e 44,1 pt (o 2.º, quatro linhas), e os nomes
    dos passos caíam em alturas diferentes.
-9. **Tipos.** O nome da tecnologia em `\footnotesize` e redondo, sem o
+9. **Tipos.** Nas grades e nas figuras do delineamento, e não na figura
+   adaptada, que leva os tipos da original: o nome da tecnologia em
+   `\footnotesize` e redondo, sem o
    negrito, para a faixa dos logos caber na caixa (regra 13; decisão do
    autor em 2026-11-05), o modelo de programação em `\scriptsize` redondo,
    como o resto; nada menor que `\scriptsize`. Sem itálico nem sem serifa
@@ -106,7 +115,9 @@ protótipo com o preâmbulo do trabalho (seção "O protótipo"); 1 cm =
    quê: os cabeçalhos "L, WC, WS, S, R" da figura de cases.org estavam em
    `\tiny` (6 pt), e um itálico só de forma se confundiria com o itálico
    de sentido do texto.
-10. **Cor.** A cor marca o grupo da tecnologia e o canto da grade; o
+10. **Cor.** Nas grades e nas figuras do delineamento, e não na figura
+    adaptada, que leva as cores da original, inclusive o vermelho e o
+    verde: a cor marca o grupo da tecnologia e o canto da grade; o
     modelo de programação se lê pela célula. Nenhuma cor é vermelha nem
     verde, que dizem certo e errado (e trocam de sentido entre o
     Ocidente e o Oriente), salvo o fundo do canto declarativo, um
@@ -183,6 +194,34 @@ protótipo com o preâmbulo do trabalho (seção "O protótipo"); 1 cm =
     fica a 1,44:1, nenhum fundo leva todas as cores desse logo a 3:1, e a
     variante recolorida seria uma alteração nossa; na faixa, ele fica a
     1,92:1.
+
+## A figura adaptada de uma fonte
+
+A figura que redesenha a de uma fonte, traduzida, segue o layout, as
+cores e a formatação dos textos da original o mais perto possível, e
+não a grade, a altura fixa, a paleta nem os tipos das regras 3, 4, 9 e
+10, escritas para as grades e as figuras do delineamento (decisão do
+autor de 2026-11-14, para a figura "Languages, paradigms, and concepts"
+de Van Roy, 2009, p. 12). A posição pode ser por coordenada, medida na
+imagem da fonte, com a unidade da figura num pixel dela; as cores são
+as tiradas da imagem; o corpo, a família (sem serifa, quando a original
+é) e o itálico dos textos são os da original. Por quê: a figura diz o
+que a fonte diz, e o leitor que conhece a original a reconhece; a
+grade e a paleta do trabalho a transformariam noutra figura, que a
+fonte não desenhou.
+
+Continuam valendo:
+
+- a largura no `\textwidth` (regra 2), medida pelo `\medirfigura`;
+- o protótipo antes do texto (regra 11), em cor e em cinza;
+- as cores e os estilos no `texto/latex/tcc.tex` (regra 1), com nomes
+  próprios da figura, sem redefinir os das outras;
+- o texto dos nós legível pelo latexdiff (regra 12);
+- a linha "Fonte: adaptado de Autor (ano, p. N)." sob a figura.
+
+O caso de referência é o protótipo de
+`tmp/prototipos/2026-11-14-linguagens-paradigmas-conceitos/`, no
+checkout principal, cujo comentário de abertura explica a exceção.
 
 ## O protótipo
 
