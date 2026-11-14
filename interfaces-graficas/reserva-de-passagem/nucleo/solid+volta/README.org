@@ -1,0 +1,157 @@
+#+TITLE: Reserva de Passagem, Solid com volta empurrada: registro da mudança
+
+Registro da mudança que criou esta pasta, a volta empurrada pela ida
+(a primeira da segunda rodada da Reserva de Passagem), pela regra de
+=interfaces-graficas/AGENTS.md=, seção "Receita, fontes e registro de
+cada mudança". A pasta partiu de uma cópia de =../solid/=, da primeira
+rodada, que nasceu antes de 2026-11-10 e não tem =README.org=; a
+apresentação da interface está em [[file:../../README.org][../../README.org]].
+
+Refeita em 2026-11-14 sobre a pasta de origem, depois do Web Component
+e do React ([[file:../react+volta/README.org][../react+volta/README.org]]),
+com o =tsc= e o =npm run conformidade -- reserva-de-passagem/solid+volta=
+rodados depois de cada edição; as medidas abaixo são dessas execuções.
+O ambiente é o do registro do Web Component, mais o =solid-js= 1.9.15.
+
+* Receita, escrita antes da primeira tecnologia
+
+Escrita em 2026-11-14, antes do Web Component, igual nas quatro
+tecnologias (Web Component, React, Solid e Lit, nessa ordem), a partir
+de =openspec/specs/reserva-de-passagem/versoes/volta.md=, de
+=reserva-de-passagem/cenarios/volta.ts=, de
+=reserva-de-passagem/cenas/volta.mts= e da seção "Eventos" de
+=openspec/specs/reserva-de-passagem/contrato.md=.
+
+** Objetivo
+
+Em "Ida e volta", editar a ida para uma data válida posterior à volta
+válida move a volta para o dia seguinte à nova ida, pelo =somarDias=
+do domínio, que devolve =null= quando esse dia não cabe no formato
+DD/MM/AAAA; nesse caso, e em todos os outros (ida igual ou anterior,
+uma das datas inválida, "Só ida"), a volta fica como está. Para o
+usuário, adiar a ida não pede corrigir a volta à mão. Os erros das
+datas e o Reservar continuam saindo da validação de antes, agora sobre
+a volta empurrada.
+
+** Cenários que a conferem
+
+Requisito "Volta empurrada pela ida", pelo nome do =it=:
+
+- "Ida posterior empurra a volta pelo calendário"
+- "Ida anterior ou igual conserva a volta"
+- "Edição da ida conserva uma volta inválida"
+- "Ida inválida conserva a volta"
+- "Só ida conserva a volta desabilitada"
+- "Ida no último dia representável conserva a volta"
+
+E os da base, que não podem quebrar.
+
+** Passos, na ordem
+
+1. Dar à pasta copiada um nome próprio no =package.json=.
+2. Ligar a edição da ida a um tratador próprio, que guarda a ida como
+   antes; a edição da volta continua como estava.
+3. No tratador, com "Ida e volta" ativo, as duas datas válidas
+   (=parsearData=) e a ida depois da volta, escrever na volta
+   =somarDias(dataDeIda, 1)=, ou deixá-la como está se ele der =null=.
+4. Nada muda na validação nem na marcação: a volta empurrada passa
+   pela validação de antes.
+
+* Desvio da receita
+
+Nenhum.
+
+* O que li antes de editar
+
+- =src/main.tsx= da origem: os quatro =createSignal=, os derivados em
+  =createMemo= e em função (=idaEVolta=, =erroNaVolta=) e o
+  =onInput={(e) => setIda(e.currentTarget.value)}= da ida.
+- O registro do React desta mudança, porque o Solid se lê como um
+  passo a partir do React (=interfaces-graficas/AGENTS.md=).
+- Nada do código desta pasta na base da integração antes das edições.
+
+* Edições, na ordem
+
+Cada edição com a classe (mudança, ou efeito dominó, que só restaura a
+consistência que outra quebrou), e, no dominó, a condição que ficou
+falsa e o que a acusou. Todas em =src/main.tsx=, menos a 1. Entre
+parênteses, o =tsc= e a conformidade (28 cenários) logo depois.
+
+1. Cópia da origem (=index.html=, =package.json=, =tsconfig.json=,
+   =vite.config.ts= e =src/=) e =package.json= com =name=
+   =reserva-de-passagem-solid-volta=, medidas juntas. Efeito dominó da
+   cópia, como no Web Component (=tsc= limpo; 27 aprovados, 1
+   reprovado: "Ida posterior empurra a volta pelo calendário", com
+   ='27/02/2028'= no lugar de ='29/02/2028'=).
+2. Na ida: =onInput={(e) => tratarIda(e.currentTarget.value)}=.
+   Mudança, do passo 2 (=tsc=: =error TS2304: Cannot find name 'tratarIda'=;
+   28 pulados).
+3. =function tratarIda(texto: string)=, depois de =temErro=, com
+   =setIda(texto);=, a condição
+   =if (idaEVolta() && dataDeIda && dataDeVolta && dataDeIda > dataDeVolta)=
+   e =setVolta(somarDias(dataDeIda, 1) ?? volta());=. Efeito dominó da
+   edição 2: "a função chamada existe", acusado pelo =tsc=; e mudança,
+   do passo 3 (=tsc=: =error TS2304: Cannot find name 'parsearData'=
+   duas vezes e =Cannot find name 'somarDias'=; 28 pulados).
+4. No =import= do domínio: =parsearData,= e =somarDias,=. Efeito
+   dominó da edição 3, acusado pelo =tsc= (=tsc= limpo; 28 aprovados).
+
+O =npx prettier --check= da pasta passou depois da edição 4, sem
+edição de formatação.
+
+* Repetições
+
+- As edições 2 a 4 repetem as do React, com a leitura por chamada
+  (=volta()=, =idaEVolta()=) no lugar da variável da renderização e,
+  na 2, o =onInput= e o =e.currentTarget= da origem no lugar do
+  =onChange= e do =e.target=.
+- A validação não pediu edição: os memos dos erros releem a ida e a
+  volta novas.
+
+* A ordem forçada e a avaliação progressiva
+
+- O código ficou sem construir depois das edições 2 e 3, como no Web
+  Component e no React.
+- Depois da cópia, só o cenário do avanço acusava a falta da mudança.
+
+* Decisões e APIs
+
+- O tratador escreve nos dois signals no evento, como o React; a
+  regra fica no tratador da ida, como pede o =contrato.md= (seção
+  "Eventos"). A rota recusada é um =createEffect= sobre =ida()= que
+  escreveria na volta: ele dispararia também quando a ida mudasse por
+  outro caminho, e a regra é da edição da ida.
+- =volta()= se lê dentro do tratador, fora de um escopo de rastreio:
+  a leitura não cria dependência, e dá o valor de agora (o
+  =readSignal= do =solid-js= 1.9.15 só registra o observador com um
+  =Listener= ativo: =if (Listener) {=, em
+  =node_modules/solid-js/dist/solid.js:629=).
+- =setIda= e =setVolta= saem sem =batch=, como os da origem: os dois
+  rodam no mesmo tratador, antes de o navegador pintar a tela, e
+  nenhum cenário distingue as duas formas.
+
+* Fontes
+
+- docs.solidjs.com, "Event handlers",
+  [[https://docs.solidjs.com/concepts/components/event-handlers]]; lida
+  em 2026-11-14; a página não declara licença; Solid 1; nível 1. Valida
+  o =onInput=, que dispara logo depois de o valor mudar; a página não
+  fala do =e.currentTarget=, que vem da origem.
+- As fontes do React em [[file:../react+volta/README.org][../react+volta/README.org]]
+  (a atualização feita no evento que a causou) valem para a escolha do
+  tratador, e não do efeito.
+
+* O que o teste pegou
+
+- Depois da cópia, o cenário do avanço (seção "Edições").
+- Defeito de propósito, o mesmo do Web Component (medido em
+  2026-11-14): tirei =idaEVolta() &&= da condição de =tratarIda=.
+  Reprovaram "Só ida conserva a volta desabilitada", com ='29/02/2028'=
+  no lugar de ='27/02/2028'=, e, da base, "3 volta antes da ida". Com a
+  condição de volta, os 28 passaram.
+- =npm run capturas -- --conferir reserva-de-passagem/solid+volta=: as
+  cenas iguais às versionadas.
+
+* Para o autor confirmar
+
+- Nada além do que o registro do Web Component já pede.
