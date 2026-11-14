@@ -1,0 +1,201 @@
+#+TITLE: Login com Quarentena, Solid com o nome lembrado e a quarentena: registro da mudança
+
+Registro da mudança que criou esta pasta, a quarentena (a segunda da
+segunda rodada do Login com Quarentena), pela regra de
+=interfaces-graficas/AGENTS.md=, seção "Receita, fontes e registro de
+cada mudança". A pasta partiu de uma cópia de =../solid+lembrar/=,
+cujo registro está em
+[[file:../solid+lembrar/README.org][../solid+lembrar/README.org]].
+
+Refeita em 2026-11-14 sobre a pasta de origem, depois do Web Component e do React
+([[file:../react+lembrar+quarentena/README.org][../react+lembrar+quarentena/README.org]]),
+com o =tsc= e o =npm run conformidade -- login-com-quarentena/solid+lembrar+quarentena=
+rodados depois de cada edição; as medidas abaixo são dessas execuções.
+O ambiente é o do registro da origem.
+
+* Receita, escrita antes da primeira tecnologia
+
+Escrita em 2026-11-14, antes do Web Component com o nome lembrado,
+igual nas oito pastas da mudança: sobre o nome lembrado
+(=<tecnologia>+lembrar+quarentena=) e sobre a primeira rodada
+(=<tecnologia>+quarentena=), nas quatro tecnologias (Web Component,
+React, Solid e Lit, nessa ordem). Parte de
+=openspec/specs/login-com-quarentena/versoes/quarentena.md=, de
+=login-com-quarentena/cenarios/quarentena.ts=, de
+=login-com-quarentena/cenas/quarentena.mts= e de =FALHAS_ATE_A_QUARENTENA=,
+=DURACAO_DA_QUARENTENA=, =mensagemDaQuarentena= e
+=podeEntrarEmQuarentena= do =dominio.ts=. A quarentena não acrescenta
+marcação: a mensagem vai na região de status que já existe.
+
+** Objetivo
+
+A tela conta as respostas recusadas seguidas. A terceira
+(=FALHAS_ATE_A_QUARENTENA=) abre a quarentena: a situação mostra
+=mensagemDaQuarentena=, de 5 s (=DURACAO_DA_QUARENTENA=)
+com um segundo a menos a cada tique do relógio do domínio, e o Entrar
+fica desabilitado mesmo com os campos válidos
+(=podeEntrarEmQuarentena=). No último tique, a quarentena termina: o
+relógio para, as falhas voltam a zero, a situação volta a
+"Desconectado." e o Entrar volta a depender só dos campos. A resposta
+aceita zera as falhas; a tentativa cancelada não conta. Sair da tela
+para o relógio da quarentena, e a volta começa desconectada.
+
+** Cenários que a conferem
+
+Requisito "Quarentena por falhas seguidas", pelo nome do =it=:
+
+- "terceira falha inicia a quarentena"
+- "relógio libera o Entrar"
+- "sucesso zera as falhas"
+- "cancelamento não conta"
+- "sair da tela para a quarentena"
+
+E os da base, que não podem quebrar, em especial a falha, a limpeza
+ao sair da tela e a contagem de =contarAbertos()=; nas pastas sobre o
+nome lembrado, também os do requisito "Lembrar meu nome".
+
+** Passos, na ordem
+
+1. Dar à pasta copiada um nome próprio no =package.json=.
+2. Contar as falhas seguidas: a resposta recusada soma uma, a aceita
+   zera.
+3. Na falha que chega a =FALHAS_ATE_A_QUARENTENA=, abrir a quarentena:
+   os segundos restantes em =DURACAO_DA_QUARENTENA=, a situação com
+   =mensagemDaQuarentena= e o relógio do domínio (=iniciarRelogio=).
+4. A cada tique, um segundo a menos na mensagem; no último, parar o
+   relógio, zerar as falhas e voltar a situação a "Desconectado.".
+5. Desabilitar o Entrar durante a quarentena, por
+   =podeEntrarEmQuarentena=.
+6. Ao sair da tela, parar o relógio da quarentena.
+
+* Desvio da receita
+
+- Os do React: o passo 6 não pediu edição, porque o =onCleanup= do
+  efeito para o relógio quando o =render= da página é descartado, e o
+  passo 4 entrou inteiro com o efeito (edição 9).
+
+* O que li antes de editar
+
+- =src/main.tsx= da origem, que esta sessão escreveu na mudança
+  anterior, os registros desta mudança no Web Component e no React e
+  o =contrato.md= (no Solid, a mesma forma do React: a chave
+  "quarentena", os segundos num signal, as falhas na coordenação e o
+  relógio num efeito com =onCleanup=).
+- O código desta pasta na base da integração, só depois da última
+  edição, para o relato; nada dele entrou aqui.
+
+* Edições, na ordem
+
+Cada edição com a classe (mudança, ou efeito dominó, que só restaura a
+consistência que outra quebrou), e, no dominó, a condição que ficou
+falsa e o que a acusou. Todas em =src/main.tsx=, menos a 1. Entre
+parênteses, o =tsc= e a conformidade (45 cenários) logo depois; com o
+=tsc= falhando, o build também falha, e os 45 ficam pulados.
+
+1. Cópia da origem e =package.json= com =name=
+   =login-com-quarentena-solid-lembrar-quarentena=, medidas juntas.
+   Efeito dominó da cópia: "o nome do /workspace/ é único", que o npm
+   acusaria (=EDUPLICATEWORKSPACE=) com o nome da origem (=tsc= limpo;
+   41 aprovados, os mesmos 4 reprovados do Web Component).
+2. Na resposta: =falhas = valida ? 0 : falhas + 1;=. Mudança, do passo
+   2 (=tsc=: duas vezes =error TS2304: Cannot find name 'falhas'=; 45
+   pulados).
+3. =let falhas = 0;=, então ao lado do =controlador= (a edição 7 pôs
+   a =mensagem= entre os dois), com um comentário.
+   Efeito dominó da edição 2, acusado pelo =tsc= (=tsc= limpo; os
+   mesmos 4 reprovados).
+4. Na resposta, o =if (falhas >= FALHAS_ATE_A_QUARENTENA)= com
+   =setRestantes(DURACAO_DA_QUARENTENA)= e =setSituacao("quarentena")=,
+   e o tipo =type Situacao = keyof typeof MENSAGENS | "quarentena";=,
+   dois trechos medidos juntos, como no React. Mudança, do passo 3
+   (=tsc=: os mesmos quatro erros do React; 45 pulados).
+5. =const [restantes, setRestantes] = createSignal(0);=. Efeito dominó
+   da edição 4, acusado pelo =tsc= (45 pulados).
+6. No JSX da situação, a mesma expressão do React, com =situacao()= e
+   =restantes()=. Efeito dominó da edição 4, acusado pelo =tsc=; e o
+   =tsc= acusou também a própria edição: o =TS7053= ficou, agora no
+   =MENSAGENS[situacao()]= do ramo de fora (45 pulados).
+7. A função =const mensagem = () => {=, que começa por
+   =const atual = situacao();=, com um comentário, e ={mensagem()}= no JSX. Efeito dominó da edição
+   6: "a situação indexa as mensagens", acusado pelo =tsc=, que não
+   estreita o tipo entre duas chamadas do getter (=TS2304= para
+   =mensagemDaQuarentena= e as duas constantes; 45 pulados).
+8. No =import=: =DURACAO_DA_QUARENTENA,=, =FALHAS_ATE_A_QUARENTENA,= e
+   =mensagemDaQuarentena,=. Efeito dominó das edições 4 e 7, acusado
+   pelo =tsc= (=tsc= limpo; 42 aprovados, os mesmos 3 reprovados do
+   React depois da edição 7 de lá).
+9. O =createEffect= do relógio da quarentena: fora da "quarentena",
+   nada; dentro, o =onCleanup(= em volta do =iniciarRelogio(() => {=,
+   em várias linhas, cujo tique tira um
+   de =faltam=, escreve =setRestantes(faltam)= e, no último, zera
+   =falhas= e passa a situação a "desconectado". Mudança, dos passos 4
+   e 6 (=tsc= limpo; 43 aprovados, 2 reprovados, os dois pelo Entrar
+   habilitado).
+10. No Entrar, o =disabled={= em três linhas, com
+    =!podeEntrarEmQuarentena(nome(), senha(), situacao() === "quarentena")=.
+    Mudança, do passo 5 (=tsc=:
+    =error TS2304: Cannot find name 'podeEntrarEmQuarentena'=; 45
+    pulados).
+11. No =import=: =podeEntrarEmQuarentena,= no lugar de =podeEntrar,=.
+    Efeito dominó da edição 10, acusado pelo =tsc= (=tsc= limpo; 45
+    aprovados; =prettier --check= limpo).
+
+* Repetições
+
+- As edições repetem as do React, com a leitura por chamada, o
+  =let= no lugar do =useRef= e o =onCleanup= no lugar do retorno do
+  efeito.
+- A edição 7 não tem par no React: o JSX do React lê =situacao=, uma
+  variável, que o =tsc= estreita.
+
+* A ordem forçada e a avaliação progressiva
+
+- O código ficou sem construir de 4 a 7 e depois da 10. A edição 6,
+  copiada do React, não restaurou a construção: pediu a 7.
+- O Entrar se deriva, como no React, sem as chamadas que o Web
+  Component pediu.
+
+* Decisões e APIs
+
+- A mensagem numa função do componente, =mensagem=, e não num
+  =createMemo=: é barata, e o =interfaces-graficas/AGENTS.md= (seção
+  "Interface ou implementação nova") põe o derivado do Solid "num
+  =createMemo= ou numa função".
+- =let falhas= como o =controlador=: a coordenação do Solid fica em
+  variáveis do componente, que roda uma vez.
+- =setRestantes(DURACAO_DA_QUARENTENA)= na resposta, como no React, e
+  não no efeito: a escrita na resposta deixa os 5 s certos já na
+  primeira leitura de =mensagem()=, sem depender de quando o efeito
+  roda.
+
+* Fontes
+
+- docs.solidjs.com, =onCleanup=, seção "Behavior",
+  [[https://docs.solidjs.com/reference/lifecycle/on-cleanup#behavior]];
+  lida em 2026-11-14; sem licença declarada; nível 1. Valida que a
+  limpeza registrada num =createEffect= roda quando o efeito roda de
+  novo e quando o escopo é descartado.
+- As fontes do registro do Solid da mudança anterior
+  ([[file:../solid+lembrar/README.org][../solid+lembrar/README.org]]),
+  sobre o =createSignal=, valem aqui.
+
+* O que o teste pegou
+
+- O =tsc= pegou, além dos nomes, o tipo que não se estreita entre duas
+  chamadas do getter (edição 6). Os cenários pegaram o relógio ausente
+  e o Entrar habilitado, como no React.
+- Defeito de propósito, na revisão de 2026-11-14: troquei o
+  =onCleanup(= do relógio por uma função que descarta a parada, e o
+  efeito ficou sem limpeza. Reprovaram "relógio libera o Entrar", com 2
+  abertos no lugar de 1, e "sair da tela para a quarentena", com 1 no
+  lugar de 0. Com o =onCleanup= de volta, os 45 passaram. A limpeza
+  entrou junto do relógio (edição 9), e só este defeito mostra que o
+  teste a cobra.
+- =npm run capturas -- --conferir login-com-quarentena/solid+lembrar+quarentena=:
+  as sete cenas iguais às versionadas.
+
+* Para o autor confirmar
+
+- A falta da guarda =if (situacao() === "quarentena") return;= em
+  =tentar()=, que a base da integração tinha, pelo motivo do Web
+  Component.

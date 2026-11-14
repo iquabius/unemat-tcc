@@ -1,0 +1,116 @@
+diff --git a/solid+lembrar/package.json b/solid+lembrar+quarentena/package.json
+index a7063ca..e05f75e 100644
+--- a/solid+lembrar/package.json
++++ b/solid+lembrar+quarentena/package.json
+@@ -1,5 +1,5 @@
+ {
+-  "name": "login-com-quarentena-solid-lembrar",
++  "name": "login-com-quarentena-solid-lembrar-quarentena",
+   "private": true,
+   "type": "module",
+   "description": "Login com Quarentena em Solid (propagação granular, com signals)",
+diff --git a/solid+lembrar/src/main.tsx b/solid+lembrar+quarentena/src/main.tsx
+index 83a7a33..d869a70 100644
+--- a/solid+lembrar/src/main.tsx
++++ b/solid+lembrar+quarentena/src/main.tsx
+@@ -3,20 +3,23 @@ import { render } from "solid-js/web";
+ import {
+   AVISO_DE_SAIDA,
+   CanalDaSessao,
++  DURACAO_DA_QUARENTENA,
+   DURACAO_DA_SESSAO,
++  FALHAS_ATE_A_QUARENTENA,
+   MENSAGENS,
+   autenticar,
+   guardarNomeLembrado,
+   ignorarCancelamento,
+   iniciarRelogio,
+   lerNomeLembrado,
+-  podeEntrar,
++  mensagemDaQuarentena,
++  podeEntrarEmQuarentena,
+   tempoDeSessao,
+ } from "../../../dominio";
+ import { hospedar } from "../../../../pagina";
+ import "../../../estilo.css";
+ 
+-type Situacao = keyof typeof MENSAGENS;
++type Situacao = keyof typeof MENSAGENS | "quarentena";
+ 
+ function PainelDeLogin() {
+   const [nome, setNome] = createSignal(lerNomeLembrado());
+@@ -25,7 +28,17 @@ function PainelDeLogin() {
+   const [senhaVisivel, setSenhaVisivel] = createSignal(false);
+   const [situacao, setSituacao] = createSignal<Situacao>("desconectado");
+   const [segundos, setSegundos] = createSignal(0);
++  const [restantes, setRestantes] = createSignal(0);
+   let controlador: AbortController | undefined;
++  // Lê a situação uma vez, para o tipo se estreitar entre as duas leituras.
++  const mensagem = () => {
++    const atual = situacao();
++    return atual === "quarentena"
++      ? mensagemDaQuarentena(restantes())
++      : MENSAGENS[atual];
++  };
++  // As falhas seguidas são da coordenação: a tela não as mostra.
++  let falhas = 0;
+ 
+   // O relógio vive enquanto a situação for "conectado": qualquer outra
+   // situação, inclusive uma tentativa nova, e a saída da página o param
+@@ -43,6 +56,24 @@ function PainelDeLogin() {
+     );
+   });
+ 
++  // O relógio da quarentena vive enquanto a situação for "quarentena", como
++  // o da sessão; no último tique, as falhas voltam a zero.
++  createEffect(() => {
++    if (situacao() !== "quarentena") return;
++    let faltam = DURACAO_DA_QUARENTENA;
++    onCleanup(
++      iniciarRelogio(() => {
++        faltam -= 1;
++        if (faltam > 0) {
++          setRestantes(faltam);
++          return;
++        }
++        falhas = 0;
++        setSituacao("desconectado");
++      }),
++    );
++  });
++
+   // Sem isto, a tentativa continua fora da página.
+   onCleanup(() => controlador?.abort());
+ 
+@@ -63,8 +94,12 @@ function PainelDeLogin() {
+     setSituacao("conectando");
+     const nomeEnviado = nome();
+     autenticar(nomeEnviado, senha(), atual.signal).then((valida) => {
++      falhas = valida ? 0 : falhas + 1;
+       if (valida && lembrar()) guardarNomeLembrado(nomeEnviado);
+-      setSituacao(valida ? "conectado" : "falha");
++      if (falhas >= FALHAS_ATE_A_QUARENTENA) {
++        setRestantes(DURACAO_DA_QUARENTENA);
++        setSituacao("quarentena");
++      } else setSituacao(valida ? "conectado" : "falha");
+     }, ignorarCancelamento);
+   }
+ 
+@@ -116,13 +151,15 @@ function PainelDeLogin() {
+       <button
+         type="button"
+         class="entrar"
+-        disabled={!podeEntrar(nome(), senha())}
++        disabled={
++          !podeEntrarEmQuarentena(nome(), senha(), situacao() === "quarentena")
++        }
+         onClick={tentar}
+       >
+         Entrar
+       </button>
+       <p class="situacao" role="status">
+-        {MENSAGENS[situacao()]}
++        {mensagem()}
+       </p>
+       <Show when={situacao() === "conectado"}>
+         <p class="relogio">{tempoDeSessao(segundos())}</p>
