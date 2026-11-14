@@ -1,2 +1,3 @@
 web-component..web-component+lembrar
 react..react+lembrar
+solid..solid+lembrar
