@@ -11,12 +11,14 @@ usuário não gastar rede e bateria com um painel que não vê. É também a
 interface do estado compartilhado: o jogo selecionado na tabela aparece
 num painel de detalhe, uma seleção e duas vistas, presa ao jogo e não à
 posição da linha. A reconexão,
-o bolão e a frequência de atualização entram na segunda rodada.
+o bolão, a frequência de atualização e o filtro por time entram na
+segunda rodada. As pastas com =+filtro= diretamente após a tecnologia
+aplicam o filtro sobre a primeira rodada.
 
 O servidor é simulado em =dominio.ts= e fala SSE (/Server-Sent Events/)
 em todas as rodadas, inclusive nos passos da terceira (ADR 0029): cada
-implementação abre =new EventSource(URL_DOS_PLACARES)= com a API do
-navegador, e o domínio toma o lugar do =EventSource= só nesse endereço,
+implementação abre um =EventSource= com a API do navegador. A versão
+determina o endereço, e o domínio simula o SSE nesses endereços,
 com uma conexão que envia os lotes em eventos =message= e para no
 =close()=; =lerLote(mensagem)= lê o lote. O placar
 depende só do relógio, como num servidor real, para os testes e as
@@ -40,4 +42,5 @@ uma rodada edita o =spec.md= direto (=interfaces-graficas/AGENTS.md=).
   antes dos scripts dela, por um relógio falso, que começa às 10:00:00
   UTC de 2026-10-12 e só anda quando ele manda, e por isso não espera os
   lotes; roda com =npm run conformidade -- placar-ao-vivo=. As cenas das
-  capturas ficam em =cenas.mts=.
+  capturas ficam em =cenas.mts= e =cenas/=, e os módulos de teste em
+  =cenarios/=. As comparações entre as pastas estão em =comparacoes/=.

@@ -96,3 +96,19 @@ body {
   padding: 0.4rem;
   font-size: 1rem;
 }
+
+.bolao {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.bolao div {
+  display: grid;
+  grid-template-columns: 6rem repeat(2, 3rem) auto;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.sem-jogos {
+  margin: 0;
+}

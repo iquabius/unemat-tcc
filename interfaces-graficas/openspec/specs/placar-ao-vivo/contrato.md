@@ -27,6 +27,9 @@ conexão.
 - **React**: `useState` para os cinco.
 - **Solid**: *signals* para os cinco.
 
+No bolão, o painel deve guardar os palpites editados por código de jogo.
+Com filtro, guarda os jogos que o último pedido devolveu.
+
 ## Derivado
 
 A situação, o texto do "Atualizado há", o placar, o tempo, os gols novos,
@@ -35,6 +38,9 @@ selecionada, o painel de detalhe e o "disabled" do "Anterior" e do
 "Próximo" devem sair do estado a cada atualização da tela, pelas funções
 do domínio. A tabela e o painel de detalhe leem o mesmo código
 selecionado, sem cópia do jogo.
+
+Os pontos de cada jogo e o total do bolão devem derivar do palpite e
+do lote atual.
 
 - **Web Component**: cada tratador escreve na tela o derivado que o
   evento dele muda, pelas mesmas funções do domínio, e não há uma
@@ -50,7 +56,7 @@ O lote que chega deve passar o atual a anterior, guardar o novo e a hora
 da chegada; o tique do relógio guarda a hora; o botão de pausa inverte a
 pausa e fecha ou abre a conexão; o clique numa linha, e o Enter ou o
 Espaço com o foco nela, guardam o código do jogo dela; o "Anterior" e o
-"Próximo" guardam o do jogo vizinho nos jogos do domínio. A entrada na
+"Próximo" guardam o do jogo vizinho na lista visível. A entrada na
 página abre a conexão e o relógio, e a saída fecha os dois.
 
 - **Web Component** e **Lit**: o tratador do botão fecha ou abre a
@@ -59,11 +65,18 @@ página abre a conexão e o relógio, e a saída fecha os dois.
 - **React** e **Solid**: um efeito abre a conexão enquanto o painel não
   está em pausa, e a limpeza dele a fecha (seção Declarado).
 
+Com frequência, a lista deve mandar a escolha ao servidor simulado,
+que ajusta o intervalo da conexão existente. Com filtro, o painel deve
+cancelar o envio agendado quando o campo muda de novo ou ao sair.
+O painel aguarda 300 ms antes de pedir o resultado. Os lotes permanecem
+completos para o bolão e para exibir os placares quando o filtro muda.
+
 ## Tela
 
-As quatro linhas da tabela devem sair dos jogos do domínio, e a região de
-status fica sempre na página, com a situação vazia quando há lote e o
-painel não está em pausa. O "Anterior" e o "Próximo" ficam sempre na
+As linhas da tabela devem mostrar todos os jogos até o filtro receber
+uma resposta, e depois mostrar os jogos retornados. A região de status
+fica sempre na página. A situação fica vazia quando há lote e o painel
+está ativo sem reconexão pendente. O "Anterior" e o "Próximo" ficam sempre na
 página, numa barra logo depois da tabela. O painel de detalhe fica
 sempre na página, com o código do jogo selecionado ou a mensagem da
 falta dele, e os valores e os rótulos só com jogo selecionado.
@@ -80,6 +93,11 @@ de pausa e o painel de detalhe, como a grade e a barra de fórmula da
 Planilha.
 
 ## Declarado
+
+- **Reconexão**: o EventSource simulado deve cuidar da nova tentativa.
+  O painel observa o erro com `readyState` em `CONNECTING` e preserva
+  os lotes. No Web Component o tratador escreve a situação. No Lit,
+  no React e no Solid, o tratador atualiza o estado da reconexão.
 
 - **React** e **Solid**: a conexão vive num efeito que depende da pausa,
   e não no tratador, como no Web Component e no Lit. É a orquestração de

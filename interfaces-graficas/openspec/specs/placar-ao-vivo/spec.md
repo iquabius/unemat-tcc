@@ -358,3 +358,85 @@ interface, e qualquer outra rota, inclusive sem hash, a tem.
 - **DADO** o painel na página
 - **QUANDO** a página vai à rota "#/" e volta à rota com o painel três vezes
 - **ENTÃO** `contarConexoes()` e `contarRelogios()` dão 1
+
+### Requirement: Reconexão após queda
+
+Após a queda do servidor simulado, o painel deve mostrar "Reconectando…",
+manter o último lote e aguardar a reconexão do EventSource. O próximo
+lote encerra o aviso e os gols novos contam desde o último lote mostrado.
+Pausar ou sair da tela cancela a tentativa pendente.
+
+#### Scenario: queda mantém o último lote enquanto reconecta
+
+- **DADO** o painel aberto com lotes na tabela
+- **QUANDO** o servidor interrompe a conexão aos 12,5 s
+- **ENTÃO** a situação mostra "Reconectando…" e mantém o último lote
+
+#### Scenario: o primeiro lote da reconexão encerra o aviso
+
+- **DADO** o painel reconectando com frequência de 1 s
+- **QUANDO** chegam o fim da espera de 2 s e o lote 1 s depois
+- **ENTÃO** a situação fica vazia e permanece uma conexão aberta
+
+#### Scenario: a pausa cancela a tentativa de reconexão
+
+- **DADO** o painel reconectando
+- **QUANDO** o usuário pausa e espera 3 s
+- **ENTÃO** a situação mostra "Pausado." e nenhuma conexão fica aberta
+
+#### Scenario: sair cancela a tentativa de reconexão
+
+- **DADO** o painel reconectando
+- **QUANDO** a página vai à rota "#/" e passam 3 s
+- **ENTÃO** nenhuma conexão nem relógio fica aberto
+
+### Requirement: Bolão
+
+O bolão deve permitir editar os gols do palpite de cada jogo. A pontuação deve usar o último placar recebido: três pontos pelo placar exato, um pelo vencedor ou empate correto e zero nos demais casos ou antes do primeiro lote. O total soma os pontos dos quatro jogos.
+
+#### Scenario: editar o palpite recalcula os pontos e o total
+
+- **QUANDO** com o segundo lote na tela, o usuário muda para 1 os gols do PAL no bolão
+- **ENTÃO** o jogo FLA × PAL mostra 0 pontos e o total cai de 5 para 2 pontos
+- **E** o palpite da linha mostra "1 × 1" e a linha perde o destaque
+- **E** ao trocar o valor por -1, o campo e a linha mostram 0 gol do PAL e o total volta a 5 pontos
+
+### Requirement: Frequência dos lotes
+
+A lista Frequência deve oferecer 1, 5 e 10 s, inicialmente 1 s. A escolha deve chegar ao servidor simulado por um pedido separado e reagendar os lotes na mesma conexão, contando o intervalo novo desde o pedido.
+
+#### Scenario: a nova frequência mantém a conexão e adia o lote
+
+- **QUANDO** o usuário escolhe 5 s com o segundo lote na tela
+- **ENTÃO** durante 4 s a tabela fica igual, no quinto segundo o lote muda e a conexão continua aberta
+
+### Requirement: Filtro de jogos por time
+
+O campo Time deve pedir ao servidor os jogos cuja sigla contém a busca, sem distinguir caixa nem espaços nas pontas, 300 ms após a última edição. Uma nova edição e a saída cancelam o pedido anterior. Campo vazio mostra todos. A seleção que sai é limpa, a navegação percorre só os resultados e os lotes continuam atualizando a lista. Sem resultado, mostra “Nenhum jogo encontrado.”.
+
+#### Scenario: sair cancela a busca pendente
+
+- **DADO** o painel aberto há 300 ms sem enviar pedidos antes da primeira edição
+- **DADO** um filtro digitado há 299 ms
+- **QUANDO** o painel sai da tela
+- **ENTÃO** o servidor simulado não recebe o pedido agendado
+
+#### Scenario: só a última busca chega à tela após 300 ms
+
+- **QUANDO** o usuário digita FLA e, 200 ms depois, GRE
+- **ENTÃO** a tabela anterior permanece até 300 ms após a última edição, então mostra só GRE × INT
+
+#### Scenario: o filtro limpa a seleção de um jogo que saiu
+
+- **QUANDO** o usuário seleciona GRE × INT e busca FLA
+- **ENTÃO** o painel mostra “Nenhum jogo selecionado.” e os botões ficam desabilitados
+
+#### Scenario: a busca vazia restaura os jogos após uma busca sem resultado
+
+- **QUANDO** o usuário busca XYZ e depois apaga a busca
+- **ENTÃO** a mensagem de falta de jogos some e as quatro linhas voltam
+
+#### Scenario: o jogo filtrado continua recebendo placares
+
+- **QUANDO** o usuário filtra FLA e chega um novo lote
+- **ENTÃO** a única linha é FLA × PAL e seu placar muda
