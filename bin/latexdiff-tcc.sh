@@ -18,7 +18,8 @@
 # (abaixo). O git latexdiff do readme.org repete o --packages e o
 # PICTUREENV, sem as siglas, as figuras, o ¶ das quebras com a fusão da
 # removida, os marcadores do realce, a troca dos comandos de fonte, a
-# marca dos verbetes do glossário e o \pergunta seguro; lá, o
+# marca dos verbetes do glossário, o \pergunta seguro e o nome do rótulo
+# que saiu no \ref apagado; lá, o
 # --exclude-safecmd=realce deixa o \realce fora do \DIFadd, e o trecho que
 # só ganhou o realce sai apagado e reescrito.
 #
@@ -104,6 +105,20 @@
 # troca o termo simples por \TCCemph{termo}, um comando seguro que o
 # latexdiff não divide (--append-safecmd), e depois devolve o nome.
 #
+# Rótulo trocado (\label na legenda de uma listagem, por exemplo): o
+# latexdiff comenta o \label apagado, e o \ref do trecho apagado, que
+# aponta para o rótulo velho, saía "??" ao lado do número novo. Dentro do
+# \DIFdel (e do \DIFdelFL, que o chama), o \ref vale o \DIFrefapagado,
+# definido no fim do preâmbulo: o rótulo que o .aux define dá o número, e
+# o que falta, o nome do rótulo, em fonte de máquina de escrever. Quem
+# decide se o rótulo existe é o LaTeX, e não um filtro do texto, que teria
+# de separar o LaTeX ativo do literal (\verb, listagens, \label partido
+# entre linhas); o que está num ambiente literal nunca chega a executar o
+# \ref. Na primeira passada, sem o .aux, todo \ref apagado sai com o nome,
+# como o \ref de fora sai "??". O \label velho reativado daria o número da
+# legenda em que o latexdiff o comentou, que pode ser a de outro objeto.
+# Fora do texto apagado, o \ref indefinido continua "??".
+#
 # Perguntas de pesquisa (\pergunta{p1}{P1}{enunciado}, ADR 0046): como
 # comando que o latexdiff não conhece, a pergunta apagada ia para um
 # comentário %DIFDELCMD, linha por linha, e o \glspl do enunciado, trocado
@@ -171,6 +186,22 @@ latexdiff --flatten --packages=biblatex --config="$PICT" --config="$SIGLAS" \
     print "\\providecommand{\\DIFaddsigla}[1]{{\\protect\\color{blue}#1}}"
     print "\\fi"
     print "%DIF FIM DO FUNDO"
+    # Depois do fundo, que redefine o \DIFdel no LuaLaTeX. Pelo \protected,
+    # a legenda apagada vai assim ao .lof; o \DeclareRobustCommand deixaria
+    # um comando interno, que o do bin/anotar-latexdiff.py, de mesmo nome,
+    # redefine, e o \DIFdel chamaria a si mesmo. O \ifx guarda o \ref de
+    # antes só no \DIFdel de fora, para o aninhado não ligar o \ref a ele
+    # mesmo.
+    print "%DIF REFERENCIA APAGADA (bin/latexdiff-tcc.sh)"
+    print "\\makeatletter"
+    print "\\providecommand*{\\DIFrefapagado}{\\@ifstar{\\DIFref@apagado*}{\\DIFref@apagado{}}}"
+    print "\\providecommand*{\\DIFref@apagado}[2]{%"
+    print "  \\@ifundefined{r@#2}{\\texttt{\\detokenize{#2}}}{\\DIFref@ativo#1{#2}}}"
+    print "\\let\\DIFdel@semref\\DIFdel"
+    print "\\protected\\def\\DIFdel#1{{\\ifx\\ref\\DIFrefapagado\\else"
+    print "  \\let\\DIFref@ativo\\ref\\let\\ref\\DIFrefapagado\\fi\\DIFdel@semref{#1}}}"
+    print "\\makeatother"
+    print "%DIF FIM DA REFERENCIA APAGADA"
     print "%DIF SIGLAS DO GLOSSARIES (bin/latexdiff-tcc.sh)"
     print "\\providecommand{\\ADDgls}[2][]{\\DIFaddsigla{\\gls[#1]{#2}}}"
     print "\\providecommand{\\ADDglspl}[2][]{\\DIFaddsigla{\\glspl[#1]{#2}}}"
