@@ -90,8 +90,9 @@ também a atualização de cada elemento da tela que depende dele, a
 \gls{orquestracao} por atribuição e a \gls{propagacao} manual: a tela se
 monta uma vez e depois se altera a cada atualização, as duas tarefas que
 \textcite[p. 28]{sperber2025} descrevem no MVC.
-Num cronômetro escrito assim, o tratador do botão que zera o tempo altera o
-valor guardado, mas não o leva à tela, e, até o próximo tique do relógio, o
+Num cronômetro escrito assim, como o do Código
+\ref{code:cronometro-callbacks}, o tratador do botão que zera o tempo altera
+o valor guardado, mas não o leva à tela, e, até o próximo tique do relógio, o
 tempo exibido não corresponde ao valor guardado \cite[p. 3]{meyerovich2009}.
 
 \begin{figure}[htbp]

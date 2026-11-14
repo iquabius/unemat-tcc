@@ -93,8 +93,9 @@
   [[gls:orquestracao]] por atribuição e a [[gls:propagacao]] manual: a tela se
   monta uma vez e depois se altera a cada atualização, as duas tarefas que
   [[textcite:sperber2025][p. 28]] descrevem no MVC.
-  Num cronômetro escrito assim, o tratador do botão que zera o tempo altera o
-  valor guardado, mas não o leva à tela, e, até o próximo tique do relógio, o
+  Num cronômetro escrito assim, como o do Código
+  [[ref:code:cronometro-callbacks]], o tratador do botão que zera o tempo altera
+  o valor guardado, mas não o leva à tela, e, até o próximo tique do relógio, o
   tempo exibido não corresponde ao valor guardado [[cite:meyerovich2009][p. 3]].
 
   #+CAPTION: O núcleo na grade dos modos de orquestração (do evento ao estado) e de propagação (do estado à tela), com uma seta por passo. A linha tracejada separa, em cada eixo, os modos imperativos dos declarativos.
