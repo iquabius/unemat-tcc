@@ -1,0 +1,79 @@
+diff --git a/web-component+reconexao+bolao/package.json b/web-component+reconexao+bolao+frequencia/package.json
+index 588f4e3..96ba8df 100644
+--- a/web-component+reconexao+bolao/package.json
++++ b/web-component+reconexao+bolao+frequencia/package.json
+@@ -1,5 +1,5 @@
+ {
+-  "name": "placar-ao-vivo-web-component-reconexao-bolao",
++  "name": "placar-ao-vivo-web-component-reconexao-bolao-frequencia",
+   "private": true,
+   "type": "module",
+   "description": "Placar ao Vivo em Web Component (DOM puro, classe e callbacks)",
+diff --git a/web-component+reconexao+bolao/src/main.ts b/web-component+reconexao+bolao+frequencia/src/main.ts
+index 1345a0f..58f2418 100644
+--- a/web-component+reconexao+bolao/src/main.ts
++++ b/web-component+reconexao+bolao+frequencia/src/main.ts
+@@ -1,7 +1,8 @@
+ import {
++  FREQUENCIAS,
+   JOGOS,
+   MENSAGENS,
+-  URL_COM_RECONEXAO,
++  URL_COM_FREQUENCIA,
+   iniciarRelogio,
+   lerLote,
+   formatarAtualizacao,
+@@ -9,6 +10,7 @@ import {
+   formatarTempo,
+   golsNovos,
+   noPalpite,
++  pedirFrequencia,
+   pontosDoBolao,
+   vizinho,
+   type Gols,
+@@ -42,6 +44,10 @@ const modelo = /* HTML */ `
+       </button>
+     </div>
+     <button type="button" class="pausa">Pausar</button>
++    <label
++      >Frequência
++      <select class="frequencia"></select
++    ></label>
+     <section class="bolao" aria-label="Bolão"></section>
+     <section class="detalhe">
+       <p class="detalhe-jogo"></p>
+@@ -99,6 +105,7 @@ class PainelDePlacares extends HTMLElement {
+   );
+ 
+   connectedCallback() {
++    pedirFrequencia(1);
+     this.innerHTML = modelo;
+     this.situacao = this.querySelector(".situacao")!;
+     this.atualizacao = this.querySelector(".atualizacao")!;
+@@ -146,6 +153,17 @@ class PainelDePlacares extends HTMLElement {
+     }
+ 
+     this.montarBolao();
++    // A escolha vai ao servidor num pedido à parte, e a conexão continua.
++    const frequencia = this.querySelector<HTMLSelectElement>(".frequencia")!;
++    for (const segundos of FREQUENCIAS) {
++      const opcao = document.createElement("option");
++      opcao.value = String(segundos);
++      opcao.textContent = `${segundos} s`;
++      frequencia.append(opcao);
++    }
++    frequencia.addEventListener("change", () =>
++      pedirFrequencia(Number(frequencia.value)),
++    );
+     this.pausa.addEventListener("click", () => this.alternarPausa());
+     this.anterior.addEventListener("click", () => this.andar(-1));
+     this.proximo.addEventListener("click", () => this.andar(1));
+@@ -226,7 +244,7 @@ class PainelDePlacares extends HTMLElement {
+   }
+ 
+   private conectar() {
+-    this.conexao = new EventSource(URL_COM_RECONEXAO);
++    this.conexao = new EventSource(URL_COM_FREQUENCIA);
+     this.conexao.addEventListener("message", (mensagem) =>
+       this.receber(lerLote(mensagem)),
+     );
