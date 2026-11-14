@@ -1,5 +1,6 @@
 web-component..web-component+lembrar
 web-component+lembrar..web-component+lembrar+quarentena
+web-component..web-component+quarentena
 react..react+lembrar
 react+lembrar..react+lembrar+quarentena
 solid..solid+lembrar
