@@ -2,7 +2,7 @@
 
 ;; O texto puxa cada listagem de um arquivo de código com
 ;;
-;;   #+INCLUDE: "codigo/contador-atribuicao.ts" src typescript :trecho "listagem"
+;;   #+INCLUDE: "codigo/cronometro-solid.jsx" src jsx :trecho "listagem"
 ;;
 ;; e o trecho é o que fica entre as linhas dos marcadores, que saem de fora:
 ;;

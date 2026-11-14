@@ -237,10 +237,10 @@
    puxa com =#+INCLUDE=:
 
    #+begin_example
-   ,#+CAPTION: O contador com a orquestração por atribuição.
-   ,#+NAME: code:contador-atribuicao
+   ,#+CAPTION: O cronômetro em Solid, com o tempo decorrido como função.
+   ,#+NAME: code:cronometro-solid
    ,#+ATTR_LATEX: :fonte "elaborado pelo autor."
-   ,#+INCLUDE: "codigo/contador-atribuicao.ts" src typescript :trecho "listagem"
+   ,#+INCLUDE: "codigo/cronometro-solid.jsx" src jsx :trecho "listagem"
    #+end_example
 
    Um arquivo por listagem, com o nome do rótulo. O =:trecho= é o que fica entre
