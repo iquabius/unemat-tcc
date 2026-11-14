@@ -1,0 +1,82 @@
+diff --git a/lit/package.json b/lit+reconexao/package.json
+index 0d31690..bc2ec84 100644
+--- a/lit/package.json
++++ b/lit+reconexao/package.json
+@@ -1,5 +1,5 @@
+ {
+-  "name": "placar-ao-vivo-lit",
++  "name": "placar-ao-vivo-lit-reconexao",
+   "private": true,
+   "type": "module",
+   "description": "Placar ao Vivo em Lit (propagação por re-renderização sobre o Web Component)",
+diff --git a/lit/src/main.ts b/lit+reconexao/src/main.ts
+index bdee8ce..be34cfb 100644
+--- a/lit/src/main.ts
++++ b/lit+reconexao/src/main.ts
+@@ -3,7 +3,7 @@ import { query, state } from "lit/decorators.js";
+ import {
+   JOGOS,
+   MENSAGENS,
+-  URL_DOS_PLACARES,
++  URL_COM_RECONEXAO,
+   iniciarRelogio,
+   lerLote,
+   formatarAtualizacao,
+@@ -25,6 +25,8 @@ class PainelDePlacares extends LitElement {
+   // prende a seleção ao jogo, e não à posição da linha. É a estrutura do
+   // React (contrato.md): a tela mostra a pausa, e não a conexão.
+   @state() private pausado = false;
++  // A conexão caiu, e o EventSource tenta de novo até o próximo lote.
++  @state() private reconectando = false;
+   @state() private lotes: { anterior?: Lote; atual?: Lote } = {};
+   @state() private chegada?: number;
+   @state() private agora = Date.now();
+@@ -59,10 +61,17 @@ class PainelDePlacares extends LitElement {
+   }
+ 
+   private conectar() {
+-    this.conexao = new EventSource(URL_DOS_PLACARES);
++    this.conexao = new EventSource(URL_COM_RECONEXAO);
+     this.conexao.addEventListener("message", (mensagem) =>
+       this.receber(lerLote(mensagem)),
+     );
++    // Na queda, o EventSource tenta de novo sozinho, e os lotes ficam até o
++    // próximo chegar. O error também sai quando ele desiste, com o
++    // readyState em CLOSED, e aí não há reconexão a anunciar.
++    this.conexao.addEventListener("error", () => {
++      if (this.conexao?.readyState === EventSource.CONNECTING)
++        this.reconectando = true;
++    });
+   }
+ 
+   // O tratador abre e fecha a conexão, como no Web Component.
+@@ -74,11 +83,14 @@ class PainelDePlacares extends LitElement {
+       this.conexao = undefined;
+     }
+     this.pausado = !this.pausado;
++    // A pausa fecha a conexão e, com ela, a tentativa pendente.
++    this.reconectando = false;
+   }
+ 
+   private receber(lote: Lote) {
+     this.lotes = { anterior: this.lotes.atual, atual: lote };
+     this.chegada = Date.now();
++    this.reconectando = false;
+   }
+ 
+   // O Enter e o Espaço com o foco na linha a selecionam como o clique; o
+@@ -104,9 +116,11 @@ class PainelDePlacares extends LitElement {
+   override render() {
+     const situacao = this.pausado
+       ? MENSAGENS.pausado
+-      : this.lotes.atual
+-        ? ""
+-        : MENSAGENS.aguardando;
++      : this.reconectando
++        ? MENSAGENS.reconectando
++        : this.lotes.atual
++          ? ""
++          : MENSAGENS.aguardando;
+     const jogoSelecionado = JOGOS.find(
+       ({ codigo }) => codigo === this.selecionado,
+     );
