@@ -8,10 +8,10 @@ ela vive. A quarentena depois de falhas seguidas (o "Login Panel 2.0", p. 539)
 entra na segunda rodada.
 
 O servidor é simulado em =dominio.ts=, com a forma de uma chamada =fetch=:
-=autenticar(nome, senha, sinal)= devolve uma /Promise/ e aceita um
+=autenticar=, que recebe o nome, a senha e o sinal, devolve uma /Promise/ e aceita um
 =AbortSignal=, com latência fixa, para os testes e as capturas se
 repetirem. O relógio da sessão também fica no domínio,
-=iniciarRelogio(aoTique)=, que devolve a função que o para, para a limpeza
+=iniciarRelogio=, que recebe a função de cada tique e devolve a função que o para, para a limpeza
 ao sair da tela se conferir pela contagem: =contarAbertos()= diz quantas
 requisições, relógios e canais estão abertos. O canal é o
 =BroadcastChannel= com que o "Sair" avisa as outras abas da mesma

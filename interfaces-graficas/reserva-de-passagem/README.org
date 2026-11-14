@@ -9,7 +9,7 @@ reenvio enquanto espera a resposta (ADRs 0002 e 0029), a política
 /exhaust/, que nenhuma outra interface tem.
 
 O servidor é simulado em =dominio.ts=, com a forma de uma chamada =fetch=:
-=enviarReserva(reserva, sinal)= devolve uma /Promise/ e aceita um
+=enviarReserva=, que recebe a reserva e o sinal, devolve uma /Promise/ e aceita um
 =AbortSignal=, com latência fixa e uma ida que ele recusa, para os
 testes e as capturas se repetirem. =contarAbertos()= diz quantas
 requisições estão abertas, para a limpeza ao sair da tela se conferir

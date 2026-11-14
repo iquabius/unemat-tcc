@@ -14,10 +14,10 @@ e a fórmula dela, o estado compartilhado. A referência circular entra na
 segunda rodada.
 
 O domínio, em =dominio.ts=, traz as células (=CELULAS=), a mensagem e a
-análise das fórmulas, que não entram na comparação: =referencias(formula)=
-lista as células que a conta cita, =avaliar(formula, ler)= devolve o
-valor, em centavos inteiros, lendo o das células citadas com =ler(nome)=,
-e =formatar(valor)= o escreve. A propagação (quem reavaliar, em que ordem,
+análise das fórmulas, que não entram na comparação: =referencias=
+lista as células que a conta cita, =avaliar= devolve o
+valor, com os números em centavos inteiros, lendo o das células citadas
+com a função =ler=, e =formatar= o escreve. A propagação (quem reavaliar, em que ordem,
 quando parar) fica em cada implementação, porque escrever uma alteração de
 estado é parte da notação (ADR 0010). =contarAvaliacoes()= diz quantas
 vezes o =avaliar= rodou, para o teste conferir que só as dependentes se
