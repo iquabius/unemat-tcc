@@ -22,6 +22,10 @@ export const CELULAS: readonly Celula[] = [
 ];
 
 export const ERRO = "#ERRO";
+export const CICLO = Symbol("#CICLO");
+
+export const MENSAGEM_DE_CICLO =
+  "Referência circular: a fórmula depende do próprio valor. Mude uma das células com #CICLO.";
 
 export const MENSAGEM_DE_ERRO =
   "Erro na fórmula ou numa célula citada. Use números, A1 a A8, + e -.";
@@ -31,7 +35,7 @@ export const MENSAGEM_DE_ERRO =
  * flutuante; o texto do rótulo, ou ERRO; null na célula vazia. Valores
  * iguais são ===, para a propagação parar no valor que não mudou.
  */
-export type Valor = number | string | null;
+export type Valor = number | string | typeof CICLO | null;
 
 type Termo = { sinal: 1 | -1 } & ({ centavos: number } | { nome: string });
 
@@ -128,6 +132,7 @@ Object.assign(globalThis, { contarAvaliacoes });
 
 /** "3.200,00", "-1.250,00", o rótulo, ERRO, ou "" da célula vazia. */
 export function formatar(valor: Valor): string {
+  if (valor === CICLO) return "#CICLO";
   if (typeof valor !== "number") return valor ?? "";
   const absoluto = Math.abs(valor);
   const inteiros = String(Math.floor(absoluto / 100)).replace(

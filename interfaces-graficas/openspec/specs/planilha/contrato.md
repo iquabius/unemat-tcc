@@ -12,7 +12,7 @@ pelo nome da célula, os dependentes de cada célula (as que a citam, as
 arestas do grafo), a célula selecionada e o rascunho, o texto do campo.
 Os valores se guardam, e não se derivam a cada atualização da tela, para
 a alteração reavaliar só os dependentes; os dependentes se guardam e se
-refazem quando uma fórmula muda, para a propagação não varrer as células.
+refazem quando uma fórmula muda, para limitar a avaliação de valores.
 É a forma do Web Component, que o React escreve sem API a mais.
 
 - **Web Component**: campos privados da classe, alterados no lugar, e o
@@ -43,6 +43,10 @@ cada dependente uma vez, só o que cita uma célula que mudou de valor. O
 Esc volta o rascunho à fórmula da selecionada, e o clique numa célula a
 seleciona e descarta o rascunho.
 
+Na versão com ciclo, a detecção deve ficar na implementação. O domínio
+fornece a marca e a mensagem. Uma célula que perde a marca deve voltar
+a avaliar mesmo quando os valores das suas referências permanecem iguais.
+
 ## Tela
 
 As oito linhas da tabela devem sair das células do domínio, e a região de
@@ -56,8 +60,10 @@ a tabela e a mensagem.
 ## Declarado
 
 - **Solid**: o `createMemo` de cada valor guarda as células que a
-  avaliação leu e para no valor igual, e o ambiente de execução reavalia
-  só os memos que leram a célula alterada. Guardar os dependentes à mão
+  avaliação leu e para no valor igual. Na versão com ciclo, a detecção
+  percorre as fórmulas e atualiza as marcas e a fórmula num mesmo
+  `batch`. Os memos leem também a marca da própria célula, que pode
+  acionar a reavaliação. Guardar os dependentes à mão
   repetiria o que o Solid faz, contra o que a documentação dele descreve
   para o derivado (docs.solidjs.com, *createMemo*); a propagação granular
   é a mudança do passo do React ao Solid (ADR 0013).
