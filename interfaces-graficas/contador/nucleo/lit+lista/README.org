@@ -1,0 +1,188 @@
+#+TITLE: Contador, Lit com lista: registro da mudança
+
+Registro da mudança que criou esta pasta, a lista (a primeira da
+segunda rodada do Contador), pela regra de
+=interfaces-graficas/AGENTS.md=, seção "Receita, fontes e registro de
+cada mudança". A pasta partiu de uma cópia de =../lit/=, da primeira
+rodada, que nasceu sem =README.org=.
+
+Refeita em 2026-11-14 sobre a pasta de origem, depois do Web Component,
+do React e do Solid
+([[file:../solid+lista/README.org][../solid+lista/README.org]]), com
+o =tsc= e o =npm run conformidade -- contador/lit+lista= rodados
+depois de cada edição; as medidas abaixo são dessas execuções. O
+ambiente é o do registro do Web Component, com o =lit= 3 do
+=package.json= da pasta.
+
+* Receita, escrita antes da primeira tecnologia
+
+Escrita em 2026-11-14, antes do Web Component, igual nas quatro
+tecnologias (Web Component, React, Solid e Lit, nessa ordem), a partir
+de =openspec/specs/contador/versoes/lista.md=, de
+=openspec/specs/contador/contrato.md=, de =contador/cenarios/lista.ts=,
+de =contador/cenas/lista.mts= e da marcação que as capturas
+versionadas fixam (o registro do Web Component, seção "O que li antes
+de editar").
+
+** Objetivo
+
+O contador único vira uma lista de contadores. A lista abre com o
+contador 1 no valor inicial; o botão "Adicionar contador" acrescenta
+ao fim um contador em 0, com o identificador seguinte, que não volta a
+um identificador já usado. Cada linha mostra "Contador <id>", o valor
+num =<output>= e os botões "+" (nome acessível "Incrementar contador
+<id>") e "Remover" ("Remover contador <id>"). Remover um contador
+preserva a linha, o mesmo elemento, e o valor dos outros. O total, num
+=<output class="total">= presente desde a abertura, é a soma dos
+valores, sem estado próprio, e mostra 0 na lista vazia.
+
+** Cenários que a conferem
+
+Requisitos "Coleção de contadores" e "Total derivado", pelo nome do
+=it=:
+
+- "acrescentar e remover preserva os contadores restantes"
+- "total acompanha os incrementos e as remoções"
+
+Os três requisitos da primeira rodada saem com a lista
+(=versoes/lista.md=, =Remove Requirement=); as cenas "inicial",
+"tres-cliques" e "dois-contadores" fixam a marcação.
+
+** Passos, na ordem
+
+1. Dar à pasta copiada um nome próprio no =package.json=.
+2. Trocar o valor único pela coleção ordenada de contadores (o
+   identificador e o valor de cada um) e pelo próximo identificador,
+   com o contador 1 no valor inicial.
+3. Trocar a marcação do contador único pela da lista: o
+   =<main class="lista-contadores">= com o botão "Adicionar contador"
+   (=class="adicionar"=) numa =<div>=, a =<ol role="list">= e, numa
+   =<div>=, o texto "Total: " e o =<output class="total">=.
+4. Mostrar uma linha =<li data-contador="<id>">= por contador, ligada
+   ao identificador, com o =<span>= "Contador <id>", o =<output>= do
+   valor e os botões =.incrementar= e =.remover=.
+5. Ligar a adição, o incremento e a remoção à coleção, sem refazer as
+   linhas que ficam.
+6. Derivar o total da coleção e mostrá-lo.
+
+* Desvio da receita
+
+Nenhum na ordem dos passos. O passo 4 pediu o =import= do =repeat=
+logo depois (edição 5).
+
+* O que li antes de editar
+
+- =src/main.ts= da origem: =@state() private contador = 0;=, o
+  =connectedCallback()= que lê o =valor-inicial=, =tratarClique= e o
+  =render()=.
+- O que o registro do Web Component lista. No Lit, o contrato pede o
+  =@state()= e o =repeat= com a chave pelo identificador, e o
+  =interfaces-graficas/AGENTS.md= admite o =repeat= "onde a identidade
+  do nó de cada item importa", com o Contador com lista de exemplo.
+- O Web Component refeito, de que o Lit copia a classe e a montagem, e
+  o React refeito, de que copia a estrutura do dado copiado; a
+  marcação, pelo Web Component, que a leu na base da integração.
+
+* Edições, na ordem
+
+Cada edição com a classe (mudança, ou efeito dominó, que só restaura a
+consistência que outra quebrou), e, no dominó, a condição que ficou
+falsa e o que a acusou. Todas em =src/main.ts=, menos a 1. Entre
+parênteses, o =tsc= e a conformidade (2 cenários) logo depois.
+
+1. Cópia da origem e =package.json= com =name= =contador-lit-lista=,
+   medidas juntas. Efeito dominó da cópia: "o nome do /workspace/ é
+   único" (=tsc= limpo; 2 reprovados, o primeiro com =null= no lugar
+   de ="0"=).
+2. =@state() private itens: { id: number; valor: number }[] = [];= e
+   =private proximo = 2;= no lugar de =contador=, e no
+   =connectedCallback()= o =this.itens = [= ... =];= e =this.proximo = 2;=:
+   dois trechos, medidos juntos. Mudança, do passo 2 (=tsc=: três
+   =error TS2339: Property 'contador' does not exist on type 'ContadorElemento'=,
+   em =tratarClique= e no =render()=; 2 pulados).
+3. O /template/ do contador único trocado pelo da lista, com a =<ol>= e
+   o =<output class="total">= vazios. Mudança, do passo 3, e efeito
+   dominó da edição 2 no =render()=, acusado pelo =tsc= (=tsc=: os dois
+   TS2339 de =tratarClique=; 2 pulados).
+4. Na =<ol>=, o =repeat= com a chave =(item) => item.id= e o
+   /template/ de cada item, com o =<li data-contador=${id}>=, o =<span>=, o =<output>= e os
+   dois botões, sem tratador. Mudança, do passo 4 (=tsc=:
+   =error TS2304: Cannot find name 'repeat'.=, um TS7006 e dois TS7031
+   dos parâmetros sem tipo, além dos dois de =tratarClique=; 2
+   pulados).
+5. =import { repeat } from "lit/directives/repeat.js";=. Efeito dominó
+   da edição 4, acusado pelo =tsc= (=tsc=: os dois de =tratarClique=; 2
+   pulados).
+6. =tratarClique= vira =adicionar()= e =incrementar(id: number)=, que
+   trocam =this.itens= por uma cópia, e os três =@click=, o da remoção
+   com o =filter= escrito no botão: três trechos, medidos juntos.
+   Mudança, do passo 5, e efeito dominó da edição 2, acusado pelo
+   =tsc= (=tsc= limpo; 1 aprovado, 1 reprovado: "total acompanha os
+   incrementos e as remoções", com =''= no lugar de ='3'=).
+7. =const total = this.itens.reduce((soma, item) => soma + item.valor, 0);=
+   no começo do =render()= e =${total}= no =<output class="total">=.
+   Mudança, do passo 6 (=tsc= limpo; 2 aprovados).
+
+* Repetições
+
+- =this.itens = ...= em três tratadores, cada um com uma cópia, como o
+  =setItens= do React.
+
+* A ordem forçada e a avaliação progressiva
+
+- O código ficou sem construir da edição 2 à 5: o =tratarClique= que
+  lia =contador= ficou até a edição 6, que o trocou pelos tratadores
+  novos; o teste não rodou nesse intervalo, e a linha sem efeito do
+  botão de adicionar, que o React e o Solid mostraram, aqui não chegou
+  a aparecer.
+- Com o código construindo de novo, o teste acusou só o total vazio.
+
+* Decisões e APIs
+
+- O =repeat= com a chave do identificador, e não o =map=: com o =map=,
+  o Lit reaproveita os nós por posição, e a linha do contador 1
+  removido passa a mostrar o contador 2 (seção "O que o teste pegou").
+- Os tratadores trocam a coleção por uma cópia, como no React, porque
+  o Lit compara o =@state()= por referência
+  (=interfaces-graficas/AGENTS.md=, item do Lit).
+- O incremento e a remoção, que precisam do identificador, vão numa
+  /arrow function/ no =@click=; a adição, que não precisa, vai pelo
+  método (=@click=${this.adicionar}=), com o =this= no elemento. O
+  comentário da origem sobre o tratador sem /arrow function/ ficou
+  acima de =adicionar=, que é o caso dele.
+- O próximo identificador num campo sem =@state()=: a tela não o
+  mostra.
+- O total se calcula no =render()=, sem estado próprio.
+- A API, na versão fixada (=lit= 3.3.3, com o =lit-html= 3.3.3): o
+  =repeat= escolhido em
+  =node_modules/lit-html/development/directives/repeat.js:412=, contra
+  o =map= do JavaScript.
+
+* Fontes
+
+- lit.dev, "Lists", [[https://lit.dev/docs/templates/lists/]];
+  documentação sob CC BY 3.0; =lit= 3.3; nível 1. Valida o =repeat=
+  com a função de chave, que mantém o nó de cada item quando a lista
+  muda, contra o =map=, que reaproveita os nós pela posição. Lida em
+  2026-11-13, para a versão da integração; não se releu neste
+  refazimento.
+
+* O que o teste pegou
+
+- Só o total vazio (edição 6): o =tsc= barrou o teste nas edições em
+  que o React e o Solid acusaram o contador que não se acrescenta.
+- Defeito de propósito: =${this.itens.map(({ id, valor }) => ...)}= no
+  lugar do =repeat=. Reprovou "acrescentar e remover preserva os
+  contadores restantes", com =false= no lugar de =true= em
+  =tela.mesmo(segundo, linha(2))=. Com o =repeat= de volta, os 2
+  passaram.
+- =npm run capturas -- --conferir contador/lit+lista=: as 3 cenas
+  iguais às versionadas.
+
+* Para o autor confirmar
+
+- Os três comentários da origem ficaram (o do =@state()=, o do
+  =createRenderRoot()= e o do tratador), que a versão da integração
+  tirava.
+- A leitura da marcação na base da integração, pelo Web Component.
+- A fonte de lit.dev, lida em 2026-11-13 e não relida.
