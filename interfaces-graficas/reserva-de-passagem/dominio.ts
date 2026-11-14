@@ -36,6 +36,26 @@ export function hoje(): string {
   return formatarData(new Date());
 }
 
+export function somarDias(data: Date, dias: number): string | null {
+  const resultado = new Date(diaEmUTC(data) + dias * MS_POR_DIA);
+  if (
+    !Number.isFinite(resultado.getTime()) ||
+    resultado.getUTCFullYear() > 9999
+  )
+    return null;
+  const dia = String(resultado.getUTCDate()).padStart(2, "0");
+  const mes = String(resultado.getUTCMonth() + 1).padStart(2, "0");
+  const ano = String(resultado.getUTCFullYear()).padStart(4, "0");
+  const texto = `${dia}/${mes}/${ano}`;
+  return parsearData(texto) ? texto : null;
+}
+
+const MS_POR_DIA = 86_400_000;
+
+function diaEmUTC(data: Date): number {
+  return Date.UTC(data.getFullYear(), data.getMonth(), data.getDate());
+}
+
 export function erroDaData(texto: string): string | null {
   return parsearData(texto)
     ? null

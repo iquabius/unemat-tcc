@@ -37,6 +37,11 @@ cancela o envio. A saída da página cancela o envio.
 - **Web Component**: o campo já é o estado, e o tratador de cada campo
   só valida e habilita, sem cópia.
 
+Nas versões com volta empurrada, ao editar a ida, o tratador da ida
+escreve o dia seguinte na volta habilitada se as duas datas forem
+válidas e a ida passar da volta. O domínio só fornece a aritmética de
+calendário.
+
 ## Tela
 
 A mensagem de erro de cada data deve sair da tela pela condição, enquanto
