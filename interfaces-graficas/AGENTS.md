@@ -563,8 +563,10 @@ as pastas da coluna `web-component-effect` vão precisar deles.
   - as partes repetidas saem de um `map` no *template*, no lugar do laço
     de `createElement`, porque é isso que a re-renderização muda na
     montagem; o `repeat` do Lit, que guarda cada item pela chave, só
-    onde os itens se reordenam, o que nenhuma das cinco faz na primeira
-    rodada;
+    onde a identidade do nó de cada item importa: onde os itens se
+    reordenam, ou entram e saem do meio da lista, como no Contador com
+    lista, em que o `map` reaproveitaria o nó da linha removida para a
+    seguinte; nenhuma das cinco o pede na primeira rodada;
   - o campo de texto leva o estado pelo `.value` quando o programa troca
     o texto dele depois de o usuário o editar, como o Esc da Planilha e,
     até 2026-11-09, a escolha da Busca, porque, depois da edição, o
