@@ -504,11 +504,11 @@
    A listagem apagada sem par e com código, inteira ou a velha de um par
    com outra coisa no bloco ou com a nova noutra linguagem, sai do
    comentário onde estava, como a figura apagada: as linhas no fundo
-   vermelho, com o número de antes, numa caixa tracejada só em cada
-   página, com o rótulo "listagem apagada". A listagem inteira nova, a
-   listagem ou o par com opções no =minted= ou numa linguagem sem lexer
-   no Pygments, e toda listagem quando falta o Pygments, o
-   =\usemintedstyle= do =texto/latex/src_code.sty= ou o estilo do
+   vermelho, com o número de antes numa coluna só, numa caixa
+   tracejada só em cada página, com o rótulo "listagem apagada". A
+   listagem inteira nova, a listagem ou o par com opções no =minted= ou
+   numa linguagem sem lexer no Pygments, e toda listagem quando falta
+   o Pygments, o =\usemintedstyle= do =texto/latex/src_code.sty= ou o estilo do
    =pygments-styles= ficam como o =latexdiff= as deixa. A
    referência no texto que o =\DIFdel= marca como apagado, a um rótulo
    que saiu, como o de uma listagem que trocou de rótulo, mostra o nome

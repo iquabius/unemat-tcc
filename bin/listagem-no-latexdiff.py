@@ -28,10 +28,11 @@ bin/listagens-org.el em volta ou sem ele. A listagem apagada sem par e
 com código, inteira ou a velha de um par com outra coisa no bloco (a
 legenda, outro comando) ou com a nova noutra linguagem, sai do
 comentário onde estava, como a figura apagada do
-bin/figura-no-latexdiff.py: cada linha com o número de antes, no fundo
-vermelho claro, e a moldura tracejada das linhas apagadas em volta das
-de cada página, no lugar da moldura do minted, com o rótulo "listagem
-apagada" acima do canto direito. A listagem inteira nova fica como o
+bin/figura-no-latexdiff.py: cada linha com o número de antes, numa
+coluna só, sem a vazia do número de depois, no fundo vermelho claro, e
+a moldura tracejada das linhas apagadas em volta das de cada página, no
+lugar da moldura do minted, com o rótulo "listagem apagada" acima do
+canto direito. A listagem inteira nova fica como o
 latexdiff a deixou. Com o \\listagemalvo, cada linha que existe depois
 ganha a âncora <nome>:<linha do depois>, a mesma do
 texto/latex/unemat-comp.cls, e o link do \\linhadocodigo chega à linha
@@ -47,8 +48,9 @@ texto/latex/src_code.sty, que o pygments-styles do .venv traz (setup.org,
 \\usemintedstyle, o .tex sai como veio, com um aviso no stderr; sem o
 latexminted no PATH, vale o Pygments que se importar, com outro aviso.
 A fonte e, no par, a moldura repetem, escritas aqui, as do \\setminted
-do mesmo arquivo; a quebra das linhas longas (breaklines) é deste filtro, e a
-margem esquerda cresce para as duas colunas de números. O par ou a
+do mesmo arquivo; a quebra das linhas longas (breaklines) é deste
+filtro, e a margem esquerda cresce para as duas colunas de números do
+par, ou para a única da listagem sem par. O par ou a
 listagem apagada cujo minted tem opções, ou cuja linguagem não tem lexer
 no Pygments, fica como veio: a listagem montada aqui não leva as opções.
 
@@ -250,10 +252,17 @@ PREAMBULO = r"""%DIF LISTAGENS ALTERADAS (bin/listagem-no-latexdiff.py)
       \else\ifnum\DIFlst@sinal{\value{FancyVerbLine}}=43 DIFlstadd%
       \else white\fi\fi}%
     ##1}}
+% A listagem sem par tem um número só por linha: uma coluna, colada ao
+% sinal, e a margem esquerda à largura dela.
+\newcommand\DIFlst@umacoluna{%
+  \DIFlst@margem=\dimexpr\DIFlst@col+7pt\relax
+  \renewcommand\DIFlst@colunas[3]{%
+    \makebox[\DIFlst@col][r]{##1##2\kern1.5pt}\makebox[6pt]{##3}}}
 % A listagem apagada: no lugar do cabeçalho, o rótulo, como o da figura
 % apagada, acima do canto direito da moldura.
 \newcommand\DIFlstapagada[1]{%
   \DIFlst@unicatrue
+  \DIFlst@umacoluna
   \def\DIFlst@cabecalho{\makebox[\linewidth][r]{%
     \color{DIFlstborda}\scriptsize\sffamily listagem apagada}}%
   \DIFlstinicio{#1}}
