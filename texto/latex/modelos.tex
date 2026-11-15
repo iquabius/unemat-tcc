@@ -29,6 +29,9 @@ e o \texttt{filter}, a função que diz se o preço é positivo.
 A função passada como argumento a outra, que deve chamá-la, é um \emph{callback}
 \cite[p. 2]{gallaba2015}: a \texttt{formatarPreco} é um \emph{callback} que é função
 pura.
+Devolver uma função como resultado é outra técnica de ordem superior
+\cites[][ p. 48-49 e 63]{abelson2022}[][ p. 178]{vanroy2004}, e a função devolvida
+não é, só por isso, um \emph{callback}: nenhuma função a recebeu para chamá-la.
 
 \begin{listing}[htbp]
 \caption{\label{code:precos-for}Os preços positivos formatados com o laço \texttt{for}.}
@@ -39,10 +42,10 @@ function formatarPreco(preco: number): string {
 }
 
 const precos = [50.45, 0, 20.99, 3.44];
-const formatados: string[] = [];
+const precosFormatados: string[] = [];
 for (let i = 0; i < precos.length; i++) {
   if (precos[i] > 0) {
-    formatados.push(formatarPreco(precos[i]));
+    precosFormatados.push(formatarPreco(precos[i]));
   }
 }
 \end{minted}
@@ -55,9 +58,7 @@ for (let i = 0; i < precos.length; i++) {
 \def\listagemalvo{code:precos-map}%
 \begin{minted}[]{typescript}
 const precos = [50.45, 0, 20.99, 3.44];
-const formatados = precos
-  .filter((preco) => preco > 0)
-  .map(formatarPreco);
+const precosFormatados = precos.filter((preco) => preco > 0).map(formatarPreco);
 \end{minted}
 \let\listagemalvo\undefined
 \fonte{elaborado pelo autor.}
@@ -724,9 +725,7 @@ function Cronometro() {
         .snapshotE(agoraB)
         .startsWith(agoraB.valueNow());
       var decorridoB = liftB(
-        function (agora, inicio) {
-          return agora - inicio;
-        },
+        (agora, inicio) => agora - inicio,
         agoraB,
         inicioB,
       );

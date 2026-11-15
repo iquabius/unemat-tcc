@@ -35,6 +35,9 @@ trabalhos relacionados.
   A função passada como argumento a outra, que deve chamá-la, é um /callback/
   [[cite:gallaba2015][p. 2]]: a =formatarPreco= é um /callback/ que é função
   pura.
+  Devolver uma função como resultado é outra técnica de ordem superior
+  [[cites:&abelson2022 p. 48-49 e 63;&vanroy2004 p. 178]], e a função devolvida
+  não é, só por isso, um /callback/: nenhuma função a recebeu para chamá-la.
 
   #+CAPTION: Os preços positivos formatados com o laço \texttt{for}.
   #+NAME: code:precos-for

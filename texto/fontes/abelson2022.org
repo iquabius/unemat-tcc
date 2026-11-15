@@ -1,0 +1,21 @@
+#+title: abelson2022: Abelson e Sussman (2022), Structure and Interpretation of Computer Programs: JavaScript Edition
+#+startup: overview
+
+* [[file:../modelos.org::O Código \[\[ref:code:precos-for\]\] formata][modelos: O Código precos-for formata]], p. 48-49 e 63 (a função devolvida)
+- Frase: “Devolver uma função como resultado é outra técnica de ordem
+  superior (Abelson; Sussman, 2022, p. 48-49 e 63; Van Roy; Haridi, 2004,
+  p. 178), e a função devolvida não é, só por isso, um /callback/: nenhuma
+  função a recebeu para chamá-la.”
+- Trecho: “To express such patterns as concepts, we will need to construct
+  functions that can accept functions as arguments or return functions as
+  values. Functions that manipulate functions are called higher-order
+  functions.” (seção 1.3, p. 48-49); “We can achieve even more expressive
+  power by creating functions whose returned values are themselves
+  functions.” (seção 1.3.4, p. 63)
+- Lido em: =acervo/abelson2022-sicp-javascript.pdf=, p. 80-81 e 95 do PDF.
+- Observação: a fonte sustenta a primeira oração. A segunda, que a função
+  devolvida não é /callback/, é leitura do trabalho pela definição de
+  Gallaba et al. (2015, p. 2), a função passada a outra, que deve chamá-la;
+  o “só por isso” deixa aberto o caso em que a função devolvida é depois
+  passada a outra (decisão 3 do autor, de 2026-11-15).
+- Conferido: 2026-11-15.

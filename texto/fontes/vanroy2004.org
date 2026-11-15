@@ -26,6 +26,16 @@
   Roy e Haridi 2004 e Hughes 1990), é a única que define a ordem superior;
   Van Roy (2009) só a usa, e Hughes a chama de “glue”.
 - Conferido: 2026-11-01.
+* [[file:../modelos.org::O Código \[\[ref:code:precos-for\]\] formata][modelos: O Código precos-for formata]], p. 178 (a instanciação)
+- Frase: “Devolver uma função como resultado é outra técnica de ordem
+  superior (Abelson; Sussman, 2022, p. 48-49 e 63; Van Roy; Haridi, 2004,
+  p. 178), [...].”
+- Trecho: “Instantiation: the ability to return procedure values as
+  results from a procedure call.” (seção 3.6.1, p. 178)
+- Lido em: =acervo/vanroy2004-ctm.pdf=, p. 209 do PDF (p. 178).
+- Observação: a fonte põe a instanciação entre as quatro operações
+  básicas da programação de ordem superior; a frase não usa o nome.
+- Conferido: 2026-11-15.
 * [[file:../modelos.org::Uma função pura, como a função matemática][modelos: Uma função pura, como a função matemática]], p. 190-191 (map e filter)
 - Frase: “Com as listas, a ordem superior toma o lugar do laço: o =map=
   calcula uma lista nova aplicando uma função a cada elemento da antiga, e
