@@ -14,10 +14,12 @@
   ao componente.
 - Conferido: 2026-11-01.
 
-* [[file:../modelos.org::O mesmo texto de programa também pode ter][modelos: O mesmo texto de programa também pode ter]], p. 289:38 (o JSX no React e no Solid)
-- Frase: “o React reexecuta o componente quando o estado se altera, e o
-  Solid atualiza só os trechos da tela que dependem dele (Lee; Ahn; Yi,
-  2025, p. 289:38; SolidJS, 2026).”
+* [[file:../modelos.org::Nem o texto do programa fixa][modelos: Nem o texto do programa fixa]], p. 289:38 (o JSX no React e no Solid)
+- Frase: “No React, ele se traduz em chamadas que descrevem os elementos
+  da tela (Meta, 2020), e o componente as refaz todas quando se
+  reexecuta, a cada alteração do estado (Lee; Ahn; Yi, 2025, p. 289:38).”
+  Até 2026-11-15, “O React reexecuta o componente quando o estado se
+  altera, e o Solid atualiza só os trechos da tela que dependem dele”.
 - Trecho: Tabela 2, “Comparison of reactive UI frameworks”: “Re-read
   Spec.” é “Yes” no React e “No” no Solid; a propriedade é “whether they
   re-read component specifications for re-rendering” (289:38).

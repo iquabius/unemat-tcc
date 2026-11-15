@@ -14,3 +14,14 @@
   Torgersen (2014).
 - Conferido: 2026-11-15.
 
+* [[file:../modelos.org::Nem o texto do programa fixa][modelos: Nem o texto do programa fixa]] (a tradução depende da implementação)
+- Frase: “É o caso do JSX, que se escreve com a mesma sintaxe no React e
+  no Solid e se traduz para JavaScript conforme a implementação
+  (Microsoft, 2026a).”
+- Trecho: o mesmo, “the semantics of that transformation are
+  implementation-specific.”
+- Lido em: a mesma página, em 2026-11-15.
+- Observação: liga o parágrafo ao primeiro da seção (decisão do autor de
+  2026-11-15); o que cada tradução faz vem na frase seguinte, com Lee, Ahn
+  e Yi (2025), revisados.
+- Conferido: 2026-11-15.

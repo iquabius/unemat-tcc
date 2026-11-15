@@ -1,0 +1,20 @@
+#+title: solidjs2026f: SolidJS (2026), Solid
+#+startup: overview
+
+* [[file:../modelos.org::Nem o texto do programa fixa][modelos: Nem o texto do programa fixa]] (o que o JSX do Solid gera)
+- Frase: “No Solid, o compilador tira do JSX um template do DOM, criado
+  uma vez, e embrulha em funções as expressões que leem o estado, para
+  atualizar só os trechos da tela que dependem delas (Carniato, 2026;
+  SolidJS, 2026; SolidJS, 2026f).”
+- Trecho: “Instead of using a Virtual DOM, it compiles its templates to
+  real DOM nodes and updates them with fine-grained reactions.”; “//The
+  compiler pulls out any static HTML”
+- Lido em: https://github.com/solidjs/solid (README), em 2026-11-15.
+- Observação: compilado em 2026-11-15 com o babel-preset-solid 1.9.15, do
+  vite-plugin-solid das implementações, =<p class="total">Total:
+  {contagem()}</p>= vira =_$template(`<p class=total>Total: `)= e
+  =_$insert(_el$, contagem, null)=: o template se cria uma vez, e o
+  =insert= recebe a função =contagem=, sem chamá-la. Literatura cinzenta;
+  a diferença entre reler e não reler o componente é de Lee, Ahn e Yi
+  (2025, p. 289:38), revisados.
+- Conferido: 2026-11-15.

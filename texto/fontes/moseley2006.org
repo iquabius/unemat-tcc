@@ -16,11 +16,14 @@
   relevante”, que vinha da introdução; em 2026-11-01 foi para o parágrafo
   do código sequencial, que já cita a p. 1.
 - Conferido: 2026-11-01.
-* [[file:../modelos.org::O mesmo texto de programa também pode ter][modelos: O mesmo texto de programa também pode ter]], p. 9
-- Frase: “O mesmo texto de programa também pode ter outra semântica. A
-  ordem que ele fixa está na semântica da linguagem, e não no texto, que
-  seria um programa válido numa linguagem que não executasse os comandos
-  na ordem em que se escrevem (Moseley; Marks, 2006, p. 9).”
+* [[file:../modelos.org::Nem o texto do programa fixa][modelos: Nem o texto do programa fixa]], p. 9
+- Frase: “Nem o texto do programa fixa o modelo de programação: o mesmo
+  texto pode ter outra semântica. A ordem que ele fixa está na semântica
+  da linguagem, e não no texto, que seria um programa válido numa
+  linguagem que não executasse os comandos na ordem em que se escrevem
+  (Moseley; Marks, 2006, p. 9).” A abertura, até 2026-11-15 “O mesmo
+  texto de programa também pode ter outra semântica.”, liga o parágrafo
+  às negações da seção (decisão do autor de 2026-11-15).
 - Trecho: “It is important to note that the problem is not in the text of
   the program above [...] it is solely in the semantics of the
   hypothetical imperative language we have assumed. It is possible to

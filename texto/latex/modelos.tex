@@ -484,14 +484,20 @@ troca por uma cópia com o círculo atualizado \cite[p. 46-48]{kiss2014}.
 Neste trabalho, essa forma pertence ao \gls{modelo-prog} de cada
 \gls{tecnologia}.
 
-O mesmo texto de programa também pode ter outra semântica.
+Nem o texto do programa fixa o \gls{modelo-prog}: o mesmo texto pode ter
+outra semântica.
 A ordem que ele fixa está na semântica da linguagem, e não no texto, que seria
 um programa válido numa linguagem que não executasse os comandos na ordem em
 que se escrevem \cite[p. 9]{moseley2006}.
-É o caso do JSX, que se escreve com a mesma sintaxe no React e no Solid: o
-React reexecuta o componente quando o estado se altera, e o Solid atualiza só
-os trechos da tela que dependem dele
-\cites[][ p. 289:38]{lee2025}{solidjs2026}.
+É o caso do JSX, que se escreve com a mesma sintaxe no React e no Solid e se
+traduz para JavaScript conforme a implementação \cite{microsoft2026a}.
+No React, ele se traduz em chamadas que descrevem os elementos da tela
+\cite{meta2020}, e o componente as refaz todas quando se reexecuta, a cada
+alteração do estado \cite[p. 289:38]{lee2025}.
+No Solid, o compilador tira do JSX um template do DOM, criado uma vez, e
+embrulha em funções as expressões que leem o estado, para atualizar só os
+trechos da tela que dependem delas
+\cites{carniato2026}{solidjs2026}{solidjs2026f}.
 Por isso, a mesma \gls{montagem} da tela pode pertencer a dois
 \glspl{modelo-prog}.
 \section{Programação funcional}

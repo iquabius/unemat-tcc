@@ -1,12 +1,17 @@
 #+title: solidjs2026: SolidJS (2026), Fine-Grained Reactivity
 #+startup: overview
 
-* [[file:../modelos.org::O mesmo texto de programa também pode ter][modelos: O mesmo texto de programa também pode ter]] (o JSX no React e no Solid)
-- Frase: “o React reexecuta o componente quando o estado se altera, e o
-  Solid atualiza só os trechos da tela que dependem dele (Lee; Ahn; Yi,
-  2025, p. 289:38; SolidJS, 2026).”
-- Trecho: “In contrast, React would re-execute an entire component for a
-  change in the single attribute”
+* [[file:../modelos.org::Nem o texto do programa fixa][modelos: Nem o texto do programa fixa]] (o JSX no React e no Solid)
+- Frase: “No Solid, o compilador tira do JSX um template do DOM, criado
+  uma vez, e embrulha em funções as expressões que leem o estado, para
+  atualizar só os trechos da tela que dependem delas (Carniato, 2026;
+  SolidJS, 2026; SolidJS, 2026f).” Até 2026-11-15, “O React reexecuta o
+  componente quando o estado se altera, e o Solid atualiza só os trechos
+  da tela que dependem dele”.
+- Trecho: “In Solid, updates are made to the targeted attribute that
+  needs to be changed, avoiding broader and, sometimes unnecessary,
+  updates. In contrast, React would re-execute an entire component for a
+  change in the single attribute” (l. 10)
 - Lido em: =acervo/solidjs2026-reactivity.txt=, l. 10 (página salva).
 - Observação: até 2026-11-02, a mesma afirmação de =comparacao.org=, “O
   núcleo tem duas tecnologias”, citava também esta fonte; lá, a frase só

@@ -1,0 +1,24 @@
+#+title: meta2020: Meta (2020), Introducing the New JSX Transform
+#+startup: overview
+
+* [[file:../modelos.org::Nem o texto do programa fixa][modelos: Nem o texto do programa fixa]] (o que o JSX do React gera)
+- Frase: “No React, ele se traduz em chamadas que descrevem os elementos
+  da tela (Meta, 2020), e o componente as refaz todas quando se reexecuta,
+  a cada alteração do estado (Lee; Ahn; Yi, 2025, p. 289:38).”
+- Trecho: “When you use JSX, the compiler transforms it into React
+  function calls that the browser can understand. The old JSX transform
+  turned JSX into React.createElement(...) calls.”
+- Lido em:
+  https://legacy.reactjs.org/blog/2020/09/22/introducing-the-new-jsx-transform.html,
+  em 2026-11-15.
+- Observação: as implementações em React usam o =jsx= =react-jsx= no
+  =tsconfig.json=, o transformador novo, que chama as funções de
+  =react/jsx-runtime=, e não =React.createElement=. Compilado em
+  2026-11-15 com o TypeScript 6.0.3, =<p class="total">Total:
+  {contagem()}</p>= vira =_jsxs("p", { class: "total", children: ["Total:
+  ", contagem()] })=: a chamada de =contagem()= se refaz a cada execução
+  do componente. Por isso o texto diz “chamadas que descrevem os
+  elementos”, e não o açúcar sintático de Van Roy e Haridi (2004,
+  p. 39-40) para =React.createElement= (decisão do autor de 2026-11-15).
+  Literatura cinzenta, que ilustra ao lado de Lee, Ahn e Yi (2025).
+- Conferido: 2026-11-15.

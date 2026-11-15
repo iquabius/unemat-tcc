@@ -1,0 +1,20 @@
+#+title: carniato2026: Carniato (2026), Babel-Plugin-Jsx-Dom-Expressions
+#+startup: overview
+
+* [[file:../modelos.org::Nem o texto do programa fixa][modelos: Nem o texto do programa fixa]] (as expressões embrulhadas em funções)
+- Frase: “No Solid, o compilador tira do JSX um template do DOM, criado
+  uma vez, e embrulha em funções as expressões que leem o estado, para
+  atualizar só os trechos da tela que dependem delas (Carniato, 2026;
+  SolidJS, 2026; SolidJS, 2026f).”
+- Trecho: “This package aims to convert JSX statements to native DOM
+  statements and wrap JSX expressions with functions that can be
+  implemented with the library of your choice.”; “This library uses a
+  heuristic whether to dynamic wrap expressions based on if they contain
+  function calls or property access.”
+- Lido em:
+  https://github.com/ryansolid/dom-expressions/tree/main/packages/babel-plugin-jsx-dom-expressions
+  (README), em 2026-11-15.
+- Observação: é o compilador que o babel-preset-solid usa; o repositório é
+  de Ryan Carniato (=ryansolid=), o autor do Solid, e o README não traz
+  autor. Literatura cinzenta.
+- Conferido: 2026-11-15.
