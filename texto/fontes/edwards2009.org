@@ -14,6 +14,19 @@
 - Lido em: =acervo/edwards2009-coherent-reaction.pdf=, p. 2 do PDF;
   p. 926 impressa no rodapé (conferida em 2026-10-15).
 - Conferido: 2026-10-06.
+* [[file:../modelos.org::Nas linguagens imperativas, o estado é][modelos: Nas linguagens imperativas, o estado é]], p. 926 (o callback hell)
+- Frase: “Na literatura da PR, o mesmo nome do aninhamento, /callback
+  hell/, designa esse problema de coordenar o estado entre os /callbacks/
+  (Bainomugisha et al., 2013, p. 52:2; Edwards, 2009, p. 926).”
+- Trecho: “Coordinating changes to communal state amidst this chaos can be
+  baffling, and is far from modular. The colloquial description is Callback
+  Hell.” (p. 926)
+- Lido em: =acervo/edwards2009-coherent-reaction.pdf=, p. 2 do PDF;
+  p. 926 impressa no rodapé.
+- Observação: é a fonte que Bainomugisha et al. (2013, p. 52:2) citam para
+  o nome. Em Edwards, o nome vai para a coordenação do estado comum entre
+  os /callbacks/, e não para o aninhamento.
+- Conferido: 2026-11-15.
 * [[file:../modelos.org::Nas linguagens imperativas, o estado é][modelos: Nas linguagens imperativas, o estado é]], p. 929
 - Frase: “Para Edwards (2009, p. 929), boa parte da sequência que o
   programador escreve poderia ficar a cargo da execução, ao menos nas

@@ -76,8 +76,13 @@
   AGENTS.md: o programador escreve, e o programa executa.
 - Conferido: 2026-10-15.
 * [[file:../modelos.org::Nas linguagens imperativas, o estado é][modelos: Nas linguagens imperativas, o estado é]], p. 52:2 (o Callback Hell)
-- Frase: “Na literatura, esse problema de gerenciar os /callbacks/ ficou
-  conhecido como /Callback Hell/ (Bainomugisha et al., 2013, p. 52:2).”
+- Frase: “Na literatura da PR, o mesmo nome do aninhamento, /callback
+  hell/, designa esse problema de coordenar o estado entre os /callbacks/
+  (Bainomugisha et al., 2013, p. 52:2; Edwards, 2009, p. 926).” Até
+  2026-11-15, “Na literatura, esse problema de gerenciar os /callbacks/
+  ficou conhecido como /Callback Hell/”; o primeiro uso do nome, em
+  “Eventos, estado e /callbacks/”, é o aninhamento (Grolaux et al., 2026,
+  p. 9), e a frase passou a dizer que é o mesmo nome noutro sentido.
 - Trecho: “In the literature, the problem of callback management is
   infamously known as Callback Hell [Edwards 2009].” (p. 52:2)
 - Lido em: =acervo/bainomugisha2013-survey-reactive.publicada.pdf=, p. 52:2.
