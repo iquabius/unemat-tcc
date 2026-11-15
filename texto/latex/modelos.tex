@@ -26,6 +26,9 @@ uma lista que começa vazia.
 O Código \ref{code:precos-map} faz o mesmo com o \texttt{filter} e o \texttt{map}, que
 recebem a função a aplicar: o \texttt{map} recebe a \texttt{formatarPreco}, uma função pura,
 e o \texttt{filter}, a função que diz se o preço é positivo.
+A função passada como argumento a outra, que deve chamá-la, é um \emph{callback}
+\cite[p. 2]{gallaba2015}: a \texttt{formatarPreco} é um \emph{callback} que é função
+pura.
 
 \begin{listing}[htbp]
 \caption{\label{code:precos-for}Os preços positivos formatados com o laço \texttt{for}.}
@@ -95,10 +98,9 @@ a norma lista a controlabilidade e a tolerância a erros
 O projeto da interação e a avaliação da usabilidade ficam fora deste trabalho,
 que trata do código com que o programador dá à interface esse comportamento.
 
-O \emph{callback} é uma função passada como argumento a outra, e é síncrono quando
-a função que o recebe o chama antes de retornar, e assíncrono quando sua
-execução fica para algum tempo depois de a função retornar
-\cite[p. 2]{gallaba2015}.
+O \emph{callback} é síncrono quando a função que o recebe o chama antes de
+retornar, e assíncrono quando sua execução fica para algum tempo depois de a
+função retornar \cite[p. 2]{gallaba2015}.
 O navegador executa a aplicação numa \emph{thread} só, e, para que ela continue
 respondendo ao usuário, os programadores recorrem às operações assíncronas
 \cite[p. 368-369]{alimadadi2014}.

@@ -32,6 +32,9 @@ trabalhos relacionados.
   O Código [[ref:code:precos-map]] faz o mesmo com o =filter= e o =map=, que
   recebem a função a aplicar: o =map= recebe a =formatarPreco=, uma função pura,
   e o =filter=, a função que diz se o preço é positivo.
+  A função passada como argumento a outra, que deve chamá-la, é um /callback/
+  [[cite:gallaba2015][p. 2]]: a =formatarPreco= é um /callback/ que é função
+  pura.
 
   #+CAPTION: Os preços positivos formatados com o laço \texttt{for}.
   #+NAME: code:precos-for
@@ -78,10 +81,9 @@ trabalhos relacionados.
   O projeto da interação e a avaliação da usabilidade ficam fora deste trabalho,
   que trata do código com que o programador dá à interface esse comportamento.
 
-  O /callback/ é uma função passada como argumento a outra, e é síncrono quando
-  a função que o recebe o chama antes de retornar, e assíncrono quando sua
-  execução fica para algum tempo depois de a função retornar
-  [[cite:gallaba2015][p. 2]].
+  O /callback/ é síncrono quando a função que o recebe o chama antes de
+  retornar, e assíncrono quando sua execução fica para algum tempo depois de a
+  função retornar [[cite:gallaba2015][p. 2]].
   O navegador executa a aplicação numa /thread/ só, e, para que ela continue
   respondendo ao usuário, os programadores recorrem às operações assíncronas
   [[cite:alimadadi2014][p. 368-369]].

@@ -1,12 +1,13 @@
 #+title: gallaba2015: Gallaba et al. (2015), Don't Call Us, We'll Call You: Characterizing Callbacks in JavaScript
 #+startup: overview
 
-* [[file:../modelos.org::O /callback/ é uma função passada][modelos: O /callback/ é uma função passada]], p. 2
-- Frase: “O /callback/ é uma função passada como argumento a outra, e é
-  síncrono quando a função que o recebe o chama antes de retornar, e
-  assíncrono quando sua execução fica para algum tempo depois de a função
-  retornar (Gallaba; Mesbah; Beschastnikh, 2015, p. 2).” Em 2026-11-01, a
-  definição veio da introdução, no corte dela (decisão do autor).
+* [[file:../modelos.org::O /callback/ é síncrono quando][modelos: O /callback/ é síncrono quando]], p. 2
+- Frase: “O /callback/ é síncrono quando a função que o recebe o chama antes
+  de retornar, e assíncrono quando sua execução fica para algum tempo depois
+  de a função retornar (Gallaba; Mesbah; Beschastnikh, 2015, p. 2).” Em
+  2026-11-01, a definição veio da introdução, no corte dela (decisão do
+  autor); em 2026-11-15, a primeira metade, o que é o /callback/, subiu
+  para o parágrafo do par dos preços, e aqui ficou a classificação.
 - Trecho: “A callback is a function that is passed as an argument to
   another function, which is expected to invoke it either immediately or
   at some point in the future” (p. 2); “A callback passed to a function f can be invoked synchronously
@@ -17,7 +18,21 @@
   along with the provided callback.” (p. 2)
 - Lido em: =acervo/gallaba2015-callbacks-js.pdf=, p. 2.
 - Conferido: 2026-10-07.
-* [[file:../modelos.org::O /callback/ é uma função passada][modelos: O /callback/ é uma função passada]], p. 5
+* [[file:../modelos.org::O Código \[\[ref:code:precos-for\]\] formata][modelos: O Código precos-for formata]], p. 2 (o que é o callback)
+- Frase: “A função passada como argumento a outra, que deve chamá-la, é um
+  /callback/ (Gallaba; Mesbah; Beschastnikh, 2015, p. 2): a =formatarPreco=
+  é um /callback/ que é função pura.”
+- Trecho: “A callback is a function that is passed as an argument to
+  another function, which is expected to invoke it either immediately or
+  at some point in the future.” (p. 2)
+- Lido em: =acervo/gallaba2015-callbacks-js.pdf=, p. 2.
+- Observação: o primeiro degrau do /callback/, sem o “logo ou mais tarde”
+  da fonte, que volta na classificação em síncrono e assíncrono, depois
+  dos eventos (decisão do autor de 2026-11-15). A segunda oração é do
+  trabalho; nenhuma fonte lida diz “/callback/ puro”, e a frase diz “um
+  /callback/ que é função pura”.
+- Conferido: 2026-11-15.
+* [[file:../modelos.org::O /callback/ é síncrono quando][modelos: O /callback/ é síncrono quando]], p. 5
 - Frase: “O /callback/ de um clique é desse tipo: registrado quando a tela é
   montada, só roda quando o usuário clica, e os eventos do DOM estão entre
   as operações assíncronas do navegador.”
