@@ -177,6 +177,155 @@ Parent, que Edwards não reproduz.
 | Já no `refs.bib`: Kambona et al. 2013, Salvaneschi e Mezini 2016, Zimmerle e Gama 2025 (e a tese de Lima 2024) | PR e promises contra o "asynchronous spaghetti"; falta de depuração para PR; usabilidade de APIs de PR | resumo (subagente) |
 | Berry e Serrano 2020 (`berry2020`), PLDI | num formulário de *login* em JavaScript, as variáveis globais de estado criam "invisible global control states" | p. 535, subagente |
 
+## O inferno de *callbacks*
+
+Levantado em 2026-11-15, com cada trecho lido no PDF de `acervo/`, na
+página dada; a busca cobriu os 445 PDFs do acervo (`pdfgrep` por
+"callback hell", "pyramid of doom" e "asynchronous spaghetti").
+
+**Conclusão.** O nome *callback hell* cobre dois problemas. Na
+literatura de JavaScript, é o aninhamento: a sequência de operações
+assíncronas escrita com *callbacks* fica um dentro do outro (Grolaux et
+al., 2026, p. 9; Madsen et al., 2017, p. 86:4). Em Edwards (2009,
+p. 926), a quem Bainomugisha et al. (2013, p. 52:2) remetem o nome na
+literatura da PR, é coordenar o estado comum entre *callbacks* que
+disparam numa ordem que muitas vezes não está documentada. O capítulo 2 já separa os
+dois desde o commit af3fe4bf. O aninhamento aparece de seis formas no
+código, e Leger, Fukuda e Figueroa (2021, Figura 2, p. 965) mostram que
+o problema volta, com outra forma, em cada alternativa que o JavaScript
+ganhou: a mistura de interesses na composição de funções das
+bibliotecas, o aninhamento nos `then` e nos `subscribe` e as
+palavras-chave espalhadas do async/await. A coordenação
+do estado aparece de duas. Agrupar as formas pelos dois sentidos e
+chamar de "formas" o que as fontes descrevem como sintomas é leitura
+deste trabalho.
+
+### Os dois sentidos do nome
+
+| Sentido | Fonte | Página | Trecho |
+|---|---|---|---|
+| O aninhamento | Grolaux, Nguyen e Vanderdonckt 2026 (`grolaux2026`) | 9 (p. 3 do PDF) | "nesting these for sequential operations leads to callback hell [13] (Listing 1), making code difficult to maintain" |
+| O aninhamento | Madsen, Lhoták e Tip 2017 (`madsen2017`) | 86:4 | "traditional event-driven programming leads to deeply nested code that is difficult to understand, a situation that is sometimes referred to as 'callback hell' or the 'pyramid of doom'" |
+| O aninhamento, com o nome dado pelos desenvolvedores | Gallaba, Mesbah e Beschastnikh 2015 (`gallaba2015`) | 2 | "Control-flow composition with nested callbacks increases the complexity of the code. The term 'callback hell' [26] has been coined by developers to voice their common frustration with this complexity"; [26] é o sítio callbackhell.com, de Ogden |
+| A coordenação do estado | Edwards 2009 (`edwards2009`) | 926 (p. 2 do PDF) | "You don't know when you will be called back by your subscriptions, what callbacks have already been called, what callbacks will be subsequently called, and what callbacks will be triggered implicitly within your callback. Coordinating changes to communal state amidst this chaos can be baffling, and is far from modular. The colloquial description is Callback Hell." |
+| A coordenação do estado | Bainomugisha et al. 2013 (`bainomugisha2013`) | 52:2 | os *callbacks* são "numerous isolated code fragments" que manipulam "the same data" numa ordem "unpredictable" e, como em geral não têm valor de retorno, "must perform side-effects in order to affect the application state"; "In the literature, the problem of callback management is infamously known as Callback Hell [Edwards 2009]" |
+
+Os outros nomes do aninhamento: *pyramid of doom* (Madsen et al., 2017,
+p. 86:4; Kambona et al., 2013, p. 1 do PDF) e *asynchronous spaghetti*,
+"deeply-nested callbacks that have dependencies on data that have been
+returned from previous asynchronous invocations" (Kambona et al., 2013,
+p. 1 do PDF).
+
+### As formas do aninhamento, com *callbacks*
+
+As seis formas aparecem no código com *callbacks* puros, o *pure
+callback hell* da Figura 2(a) de Leger et al. (2021, p. 965), cujo
+rodapé diz "Nested callbacks and mixed concerns".
+
+| Forma | Fonte | Página | Trecho | Como aparece no código |
+|---|---|---|---|---|
+| Sequência aninhada: cada operação espera o resultado da anterior, e o código ganha um nível de recuo por operação | Leger, Fukuda e Figueroa 2021 (`leger2021`) | 957 | "we can see nested callbacks because of their dependencies [...] the two nested asynchronous calls can only be invoked when the response of the previous asynchronous operation is available. These callback dependencies, known as callback hell [Ogden, 2019], make it difficult to understand and maintain pieces of code" | o tratador do botão que baixa o livro, os capítulos dele e as imagens de cada capítulo (Listing 3): `asyncRequest(URL + "id=" + idBook, function (book) { ... asyncRequest(chapURL, function (chapter) { ... asyncRequest(imgURL, function (img) { ... }) }) })` |
+| A mesma sequência aninhada | Gallaba et al. 2017 (`gallaba2017`) | 355 | "each callback adds a new function definition and indentation level, this decreases the understandability of the program and is known as 'callback hell' [35]" | o Listing 3, com três níveis: `getUser('jackson', function (error, user) { ... getNewTweets(user, function (error, tweets) { ... updateTimeline(tweets, function (error) { ... }) }) })` |
+| Aninhamento para impor a ordem | Davis, Thekumparampil e Lee 2017 (`davis2017`) | 151 (p. 7 do PDF, que não traz número; pela paginação 145-160 do `refs.bib`) | "To ensure the order between events, delayed is invoked as a callback of update. This style matches that of the Node.js API, but taken to extremes can lead to deeply nested callbacks– 'Callback Hell'" | o conserto de um erro de ordem no módulo KUE (Figure 3): a chamada que tem de vir depois passa a ser o *callback* da que vem antes |
+| Aninhamento condicional | Gallaba, Mesbah e Beschastnikh 2015 | 2 | "This structure becomes more complex when the callbacks need to be conditionally nested" | em Grolaux et al. (2026, p. 9, Listing 1), um `if` dentro do primeiro *callback* escolhe entre duas chamadas aninhadas: `success(response) { if (response=="true") { jQuery.ajax({url:"getSimpleData", success ... }) } else { jQuery.ajax({url:"getFullData", success ... }) } }` |
+| *Callbacks* registrados num laço | Alimadadi, Mesbah e Pattabiraman 2016 (`alimadadi2016`) | 1170 | os *callbacks* são aninhados "or are assigned in loops, which negatively impacts the readers' ability to follow the data and the control flow. This problem is know as the callback hell by developers [8]"; Leger et al. (2021, p. 957) acrescentam "potentially unexpected order of callback executions and unclear control flow" | no Listing 3 de Leger et al. (p. 957), o `forEach` sobre os capítulos dispara um `asyncRequest` por capítulo, e as imagens de um capítulo não podem trocar de ordem nem se misturar às de outro (Figura 1, p. 958) |
+| Mistura de interesses | Leger, Fukuda e Figueroa 2021 | 957 | "these (coupled) callback dependencies eventually end up tangling concerns in complex software. For example, bookButtonHandler now tangles the download and display concerns" | no mesmo tratador, o *callback* que recebe o livro ou um capítulo mostra o que recebeu e já pede o download seguinte |
+| Fluxo de controle partido em funções | Sperber e Schlegel 2025 (`sperber2025`) | 29 (p. 3 do PDF) | o acoplamento do MVC obriga a escrever os *callbacks* "in such a way that their arrangement in the code does not follow the actual sequence of events at run time, creating a style of programming colloquially known as callback hell" | sem exemplo de código no trecho |
+| Fluxo de controle partido em funções | Peelen 2016, dissertação de mestrado da Radboud (fora do `refs.bib`, em `acervo/candidatas/2026-11-13-diagramas-de-fluxos/`) | 6 | a continuação "disrupts the normal control such as loops and if/then statements and causes the program to be spread out over many functions. Loops can be generated but only by recursively calling the continuation function. Programmers often refer to this situation as 'callback hell'" | o laço vira a função de continuação que chama a si mesma; trecho lido em 2026-11-15, o resto da cópia não |
+
+O erro fica ao lado do aninhamento, e não dentro do nome: o `try/catch`
+de quem dispara a operação assíncrona não pega o erro que aparece
+depois, no *callback*, e por isso a convenção reserva ao erro o
+primeiro argumento do *callback*, o *error-first protocol* (Gallaba et
+al., 2015, p. 2-3). Gallaba et al. (2017, p. 362)
+contam o erro e o aninhamento como dois desafios ("inability to properly
+catch and handle errors and callback nesting"), e Madsen et al. (2017,
+p. 86:1) dizem que o código do *callback hell* "is highly error-prone
+due to the non-obvious flow of control and lack of support for error
+handling". No código: `function (error, user) { if (error) {
+handleError(error); } else { ... } }` nos níveis de fora, e o teste
+do erro de novo no último (Gallaba et al., 2017, p. 355, Listing 3).
+
+### O problema que volta nas alternativas
+
+Leger et al. (2021, p. 965-966) desenham na Figura 2 a forma do código em
+cada alternativa ao *callback* e, no "Summary", dizem o que sobra em
+cada uma: "The following two shapes present mixed concerns and nested
+callbacks. A more advanced proposal using specialized constructs for
+callback hell, such as async/await, does not present nested callbacks
+but a mix of concerns through scattered ad-hoc keywords." A Tabela 1
+(p. 966) dá o mesmo por critério: só os construtos especializados
+marcam ao mesmo tempo "No nested callbacks" e "No nested tangled
+concerns", e são os únicos sem a marca de "No scattered (new)
+constructs". A Figura 2(e) é a proposta dos autores, o Sync/cc, com
+continuações e aspectos, sem *callbacks* aninhados, mistura de
+interesses nem palavras-chave espalhadas, e não uma forma do problema.
+
+| Forma | Fonte | Página | Trecho | Como aparece no código |
+|---|---|---|---|---|
+| Composição de funções das bibliotecas, Figura 2(b): "Mixed concerns and boilerplate code" | Leger, Fukuda e Figueroa 2021 | 960 | o `Async.waterfall` usa a passagem de continuações "to visually hide callback dependencies. However, [...] developers must be aware of the dependency chain of callbacks through the use of an artificial function (continuation) and use specialized functions (eachSeries) to enforce an order of callback executions" | o tratador do livro em três funções (`downloadAndDisplayBook`, `downloadAndDisplayChapters`, `downloadAndDisplayImages`), as duas primeiras terminando por `continuation(...)`, passadas em lista a `Async.waterfall` (Listing 4) |
+| `then` aninhados, Figura 2(c): "Nested callbacks (e.g., then) and mixed concerns" | Leger, Fukuda e Figueroa 2021 | 961-962 | "even though the complexity of callback hell is alleviated by using promises, we find that this kind of code has several nested and/or sequential uses of the then method"; com o `Promise.all`, "concerns are no longer tangled, but we still get heavily indented and nested use promises similar to callback hell" | `bookPromise.then(function (book) { ... chapSeqPromise.then(...).then(function (chapter) { ... imgSeqPromise.then(...).then(function (image) { ... }) }) })` (Listing 5, p. 961); o `Promise.all` dentro de `map` dentro de `then` (Listing 6, p. 962) |
+| Cadeia de *promises* dependentes | Kambona, Gonzalez Boix e De Meuter 2013 (`kambona2013`) | p. 7 e 8 do PDF, sem paginação impressa | "nested promise resolve and reject callbacks were still present whenever we had chained promises dependent on results of previous promises" (seção 6); "dependent, chained promises can lead to the pyramid of doom" (seção 7, "Chained Promises Hell") | no editor de desenho colaborativo do artigo (Listing 14), três *promises*, cada uma dependente dos dados da anterior |
+| Lógica presa nas cadeias | Grolaux, Nguyen e Vanderdonckt 2026 | 9 | "Promises [34] improved this by flattening the structure (Listing 2), yet complex logic remains trapped in callback chains" | o Listing 1 reescrito com `fetch(...).then(...)`, em que o `if` entre as duas URLs fica dentro de um `then` (Listing 2) |
+| `subscribe` aninhados nos *observables* | Leger, Fukuda e Figueroa 2021 | 962-963 | "Upon several nested subscriptions, we arrive again at the callback hell problem. In observables, several operators from functional programming (e.g., map and filter) allow developers to create complex customized data streams and enforce an order of callback executions, but developers are still at risk of falling into callback hell" | `httpClient.get(URL + "id=" + idBook).subscribe(function (book) { ... httpClient.get(chapURL).subscribe(function (chapter) { ... }) })` (Listing 7, p. 962) |
+| Palavras-chave espalhadas do async/await, Figura 2(d): "Scattered async/await constructs" | Leger, Fukuda e Figueroa 2021 | 965 | "Constructs are scattered around the function body and the callers of this function, especially if asynchronous and synchronous pieces of code are mixed. For example, these two constructs appear six times in the implementation"; os *generators* com `yield` têm "the same two issues as async/await" | `async function bookButtonHandler_ASYNC_AWAIT() { var book = await asyncRequest(...); var chapters = book.chaptersURL.map(async function (chapURL) { return await asyncRequest(...); }); ... }` (Listing 10) |
+
+Grolaux et al. (2026, p. 9) leem o async/await ao contrário: ele
+"solves this by allowing asynchronous operations to be written in a
+synchronous-like style". As duas leituras não se contradizem: Grolaux
+et al. olham o aninhamento, que some, e Leger et al., a mistura de
+interesses, que fica.
+
+### As formas da coordenação do estado
+
+| Forma | Fonte | Página | Trecho | Como aparece no código |
+|---|---|---|---|---|
+| Estado comum alterado por *callbacks* em ordem desconhecida | Edwards 2009; Bainomugisha et al. 2013 | 926; 52:2 | os trechos da tabela "Os dois sentidos do nome" | sem exemplo de código nos trechos |
+| Alterações de estado e dependências escritas à mão | Kiss 2014 (`kiss2014`), dissertação | 59 (p. 65 do PDF) | os *callbacks* têm "inversion of control and required manual management of state changes and data dependencies which is error-prone [10]. This problem is known as 'Callback Hell' in the programming community [16]" | sem exemplo no trecho |
+| Alterações de estado e dependências escritas à mão | Satyanarayan et al. 2014 (`satyanarayan2014`), UIST | 669 | os *callbacks* "undo the benefits of declarative design by exposing execution details, forcing users to manually maintain state [8] and coordinate interleavings — a complex and error-prone task colloquially referred to as 'callback hell' [12]" | sem exemplo no trecho |
+| Alterações de estado e dependências escritas à mão | Van den Vonder 2022, tese da VUB (fora do `refs.bib`) | 3 (p. 32 do PDF) | "callback hell where the program logic is spread over many callbacks that coordinate via side-effects" | sem exemplo no trecho |
+
+Krishnaswami e Benton (2011, p. 49-50) descrevem o mesmo problema sem o
+nome: a ordem em que um *widget* entrega os eventos depende da ordem em
+que os *callbacks* foram registrados, e o código que se apoia nela fica
+frágil. Ligá-los à coordenação do estado, na primeira forma da tabela,
+é leitura deste trabalho.
+
+### O código do avesso, na origem dos dois sentidos
+
+Myers (1994, p. 79), que a introdução cita pelo código do avesso, não
+usa o nome *callback hell*: "modern user interfaces must be written
+'inside-out.' Rather than structuring the code so that the application
+is in control, [...] the application must instead be structured as many
+subroutines which are called by the user interface tool kit when the
+user does something. This is sometimes called 'event-based
+programming.'" (lido em `acervo/myers1994-hci-challenges.pdf`, p. 7 do
+PDF). O trecho não fala de aninhamento: cada sub-rotina atende a uma
+ação do usuário, e o *toolkit* a chama. Por isso, o código do avesso fica mais
+perto do fluxo de controle partido em funções (Sperber e Schlegel, 2025,
+p. 29; Peelen, 2016, p. 6) do que das formas em que um *callback* fica
+dentro do outro.
+
+Ler o código do avesso como a causa dos dois sentidos, e não como uma
+forma, é leitura deste trabalho: o programa partido em sub-rotinas que o
+*toolkit* chama é a condição do "You don't know when you will be called
+back" de Edwards (2009, p. 926), de onde vem a coordenação do estado. As
+fontes divergem sobre pôr a inversão de controle dentro do nome: Kiss
+(2014, p. 59) chama de "Callback Hell" a inversão de controle junto das
+alterações de estado escritas à mão, e Van den Vonder (2022, p. 3) conta a inversão
+de controle e o *callback hell* como dois problemas.
+
+### Fontes que repetem o nome sem forma nova
+
+Alimadadi et al. 2018 (`alimadadi2018`, p. 162:1, "deeply nested
+counterintuitive control flow"), Gokhale et al. 2021 (`gokhale2021`),
+Lima 2024 (`lima2024`), Zimmerle et al. 2022 e Zimmerle e Gama 2025
+(`zimmerle2022`, `zimmerle2025`, que repetem Kambona et al.), Xavier
+2014 (dissertação, que repete Edwards), Van den Vonder et al. 2020,
+Lohstroh et al. 2020, Souza et al. 2026, Shrinivass 2025, e, ainda em
+`acervo/candidatas/`, Vidal et al. 2018 e Jost 2024. Nenhuma delas tem
+uma forma que a lista acima não tenha.
+
 ## Coordenação, orquestração e estado nas fontes
 
 Levantados em 2026-10-11.
@@ -315,6 +464,9 @@ A cadeia, com a fonte de cada elo:
   como "O poço de alcatrão", e o "Citado por" do Google Scholar do
   artigo de Moseley e Marks.
 - Conferir no PDF os trechos marcados "subagente" antes de citá-los.
+- Entram no `refs.bib`, se o texto os citar: Peelen (2016), ainda em
+  `acervo/candidatas/`, e Van den Vonder (2022), da seção "O inferno de
+  *callbacks*".
 
 ## Histórico
 
@@ -327,4 +479,6 @@ orquestração e estado nas fontes" veio de
 `docs/paradigma-modelo-e-notacao.md`. Em 2026-11-02, a abertura e a
 seção "*Callbacks*, eventos e *promises*" passaram a dizer que o texto
 não cita mais Blackheath e Jones (2016), que ficam como explicação
-coloquial.
+coloquial. Em 2026-11-15, ganhou a seção "O inferno de *callbacks*",
+com as formas do problema a partir da Figura 2 de Leger, Fukuda e
+Figueroa (2021, p. 965), como reserva para o capítulo 2.
