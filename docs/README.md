@@ -135,6 +135,9 @@ Em `docs/plataformas/`, as tecnologias, com a data de cada observação:
   pares;
 - `web.md` (Referência): as tecnologias web, a notação de cada uma e a
   literatura cinzenta sobre elas;
+- `javascript-por-edicao.md` (Referência): a edição da ECMA-262 de cada
+  recurso do JavaScript usado nas listagens e nas implementações, a
+  edição que o texto cita e a `lib` do `tsc` das listagens;
 - `bibliotecas-de-formulario.md` (Referência): a biblioteca de
   formulário de cada tecnologia na Reserva de Passagem, na terceira
   rodada, e as medidas das tecnologias que saíram da análise;

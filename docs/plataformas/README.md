@@ -61,6 +61,10 @@ As notas:
   (EventSource) pelas fontes primárias, e o que cada um dá de nascença
   ao Placar ao Vivo; desde 2026-10-31, o SSE vale em todas as rodadas
   (ADR 0029);
+- `javascript-por-edicao.md`: em que edição da ECMA-262 entrou cada
+  recurso do JavaScript que as listagens e as implementações usam, a
+  edição que o texto cita e a `lib` do `tsc` das listagens (desde
+  2026-11-15);
 - `alternativas.md`: as tecnologias web fora do TCC que contam no estado
   da arte, com a célula, as fontes do acervo e o que falta para cada
   uma entrar, para os trabalhos futuros (desde 2026-11-07).
