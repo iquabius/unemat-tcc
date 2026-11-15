@@ -29,6 +29,15 @@ está como o Prettier o deixa.
   vão em português, como nas implementações (`decorrido`, `zerar`,
   `intervalo`); um sufixo da biblioteca, como o `B` dos behaviors do
   Flapjax, fica.
+- Nas adaptações e no código do autor, a função anônima passada como
+  argumento se escreve como seta, sem chaves quando o corpo é uma
+  expressão (`(preco) => preco > 0`, com os parênteses que o Prettier
+  põe) e com chaves e `return` quando tem
+  comandos; a função com nome e o componente, com a declaração
+  `function` (`function formatarPreco`, `function Cronometro`); o
+  gerador, com `function*`, que não tem forma de seta. A cópia de uma
+  fonte fica como no original (decisão do autor de 2026-11-15). O
+  primeiro exemplo do texto, o par dos preços, explica as duas formas.
 - Os exemplos que o texto compara têm os mesmos requisitos: os três
   cronômetros da propagação e os quatro da orquestração são o mesmo
   cronômetro com Zerar, de Meyerovich et al., escrito de cada jeito. O sequencial de
