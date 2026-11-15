@@ -1,0 +1,8 @@
+{
+  "overrides": [
+    {
+      "files": ["precos-for.ts", "precos-map.ts"],
+      "options": { "printWidth": 48 }
+    }
+  ]
+}
