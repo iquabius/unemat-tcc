@@ -1,0 +1,11 @@
+#+title: v82026: V8 (2026), V8 API: v8::MicrotaskQueue Class Reference
+#+startup: overview
+
+* [[file:../modelos.org::\[fn:motor\] Neste trabalho, o navegador][modelos: nota do motor de execução]] (a fila das microtarefas)
+- Frase: “[...] o V8 executa o JavaScript e guarda a fila das
+  microtarefas (Chromium, 2026; V8, 2026).”
+- Trecho: “Represents the microtask queue, where microtasks are stored and
+  processed.” (“Detailed Description”)
+- Lido em: https://v8.github.io/api/head/classv8_1_1MicrotaskQueue.html,
+  em 2026-11-15.
+- Conferido: 2026-11-15.

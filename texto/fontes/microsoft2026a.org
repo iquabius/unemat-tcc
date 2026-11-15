@@ -1,0 +1,16 @@
+#+title: microsoft2026a: Microsoft (2026), TypeScript: JSX
+#+startup: overview
+
+* [[file:../modelos.org::O termo /\[\[gls:modelo-prog\]\]/ vem de][modelos: O termo modelo de programação vem de]] (o JSX se traduz para JavaScript)
+- Frase: “Entram também as construções sintáticas que se traduzem para
+  JavaScript, como o JSX e os /decorators/ do Lit (Bierman; Abadi;
+  Torgersen, 2014, p. 259; Microsoft, 2026a).”
+- Trecho: “JSX is an embeddable XML-like syntax. It is meant to be
+  transformed into valid JavaScript, though the semantics of that
+  transformation are implementation-specific.”
+- Lido em: https://www.typescriptlang.org/docs/handbook/jsx.html, em
+  2026-11-15.
+- Observação: documentação, que ilustra ao lado de Bierman, Abadi e
+  Torgersen (2014).
+- Conferido: 2026-11-15.
+

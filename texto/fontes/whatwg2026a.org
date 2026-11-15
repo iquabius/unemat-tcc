@@ -1,0 +1,17 @@
+#+title: whatwg2026a: WHATWG (2026), HTML Standard: Event Loops
+#+startup: overview
+
+* [[file:../modelos.org::\[fn:motor\] Neste trabalho, o navegador][modelos: nota do motor de execução]], seção 8.1.7 (quem define o laço)
+- Frase: “O laço de eventos é definido pela especificação HTML (WHATWG,
+  2026, seção 8.1.7) e, no Chromium, implementado pelo escalonador do
+  Blink, que coordena as tarefas; o V8 executa o JavaScript e guarda a
+  fila das microtarefas (Chromium, 2026; V8, 2026).”
+- Trecho: “To coordinate events, user interaction, scripts, rendering,
+  networking, and so forth, user agents must use event loops as described
+  in this section.” (seção 8.1.7.1, “Definitions”)
+- Lido em: https://html.spec.whatwg.org/multipage/webappapis.html, em
+  2026-11-15.
+- Observação: corrige o que o autor lembrava, que o laço ficava no motor
+  de JavaScript; a “thread única” vale dentro de um agente, e os Web
+  Workers abrem outros (nota de fontes).
+- Conferido: 2026-11-15.

@@ -131,7 +131,7 @@ jQuery.ajax({url:"userPreferenceSimpleMode",
 }}})
 \end{minted}
 \let\listagemalvo\undefined
-{\centering\small Fonte: \textcite[p.~9]{grolaux2026}.\par}
+\fonte{\textcite[p.~9]{grolaux2026}.}
 \end{listing}
 
 Os dois modos imperativos da \gls{orquestracao} respondem de jeitos
@@ -180,7 +180,7 @@ A ordem das linhas acompanha, assim, o comportamento da interface
 </html>
 \end{minted}
 \let\listagemalvo\undefined
-{\centering\small Fonte: adaptado de \textcite[p.~9]{grolaux2026}.\par}
+\fonte{adaptado de \textcite[p.~9]{grolaux2026}.}
 \end{listing}
 \section{Imperativo e declarativo}
 \label{sec:imperativo-e-declarativo}
@@ -229,7 +229,7 @@ function resetElapsed() {
 </body>
 \end{minted}
 \let\listagemalvo\undefined
-{\centering\small Fonte: \textcite[p.~2]{meyerovich2009}.\par}
+\fonte{\textcite[p.~2]{meyerovich2009}.}
 \end{listing}
 
 O código sequencial tem o problema oposto ao do \emph{callback}: a linguagem obriga
@@ -283,10 +283,32 @@ O termo \emph{\gls{modelo-prog}} vem de \textcite[p. xiii e 29]{vanroy2004},
 para quem ele são as técnicas e os princípios de projeto tornados possíveis
 pelo \emph{\gls{modelo-comput}}, o sistema formal que define uma linguagem e como
 se executam os programas escritos nela.
-O \gls{modelo-comput} é o mesmo nas \glspl{tecnologia} web e não as
-distingue.
-Em cada uma, um ou mais \glspl{modelo-prog} se escrevem numa \gls{notacao}
-própria.
+O \gls{modelo-comput} das \glspl{tecnologia} comparadas é um só, o do
+JavaScript.
+O TypeScript é um superconjunto sintático dele, os tipos não deixam rastro no
+JavaScript gerado, e o programa se comporta, na execução, como esse JavaScript
+\cite[p. 257, 259 e 273]{bierman2014}.
+O ambiente que o executa e lhe entrega os eventos é o mesmo
+navegador\footnote{Neste trabalho, o navegador é o Chrome Headless Shell 153.0.8010.12,
+o Chromium sem janela que o Playwright 1.63.0 instala, com o motor de JavaScript
+V8 15.3.76.4, no Linux x86-64; o \texttt{tsc} só confere os tipos, e o Vite gera o
+JavaScript que ele executa.
+O laço de eventos é definido pela especificação HTML
+\cite[seção 8.1.7]{whatwg2026a} e, no Chromium, implementado pelo escalonador
+do Blink, que coordena as tarefas; o V8 executa o JavaScript e guarda a fila das
+microtarefas \cites{chromium2026}{v82026}.}: no programa orientado a eventos, é o ambiente, e não a
+linguagem, que comanda \cite[p. 382]{krishnamurthi2019}.
+O navegador entrega os eventos pelo laço de eventos (\emph{event loop}), um de cada
+vez: cada tarefa executa até o fim antes que outra comece
+\cite[seção 8.4]{ecma2015}.
+As semânticas formais do React também modelam um laço de eventos
+\cites[][ p. 289:10]{lee2025}[][ p. 12:11]{madsen2020}.
+Cada \gls{modelo-prog} se constrói sobre esse \gls{modelo-comput}
+\cite[p. 29]{vanroy2004}, pelas bibliotecas e pelos recursos da plataforma.
+Entram também as construções sintáticas que se traduzem para JavaScript, como
+o JSX e os \emph{decorators} do Lit \cites[][ p. 259]{bierman2014}{microsoft2026a}.
+Em cada \gls{tecnologia}, um ou mais \glspl{modelo-prog} se escrevem numa
+\gls{notacao} própria.
 \notamudou{A montagem da tela, que o projeto deixou de fora, \textbf{passa a fazer parte da notação}.}
 A tela entra na \gls{notacao} pela \emph{\gls{montagem}}: quais elementos ela
 tem, em que hierarquia e com que textos.
@@ -402,7 +424,7 @@ for (let i = 0; i < precos.length; i++) {
 }
 \end{minted}
 \let\listagemalvo\undefined
-{\centering\small Fonte: elaborado pelo autor.\par}
+\fonte{elaborado pelo autor.}
 \end{listing}
 
 \begin{listing}[htbp]
@@ -415,7 +437,7 @@ const formatados = precos
   .map(formatarPreco);
 \end{minted}
 \let\listagemalvo\undefined
-{\centering\small Fonte: elaborado pelo autor.\par}
+\fonte{elaborado pelo autor.}
 \end{listing}
 \section{Programação reativa}
 \label{sec:programacao-reativa}
@@ -537,7 +559,7 @@ function Cronometro() {
 }
 \end{minted}
 \let\listagemalvo\undefined
-{\centering\small Fonte: elaborado pelo autor.\par}
+\fonte{elaborado pelo autor.}
 \end{listing}
 
 \begin{listing}[htbp]
@@ -569,7 +591,7 @@ function Cronometro() {
 </html>
 \end{minted}
 \let\listagemalvo\undefined
-{\centering\small Fonte: adaptado de \textcite[p.~3]{meyerovich2009}.\par}
+\fonte{adaptado de \textcite[p.~3]{meyerovich2009}.}
 \end{listing}
 
 \textcite[p. 564]{salvaneschi2014} põem o React entre as bibliotecas que
@@ -625,7 +647,7 @@ function Cronometro() {
 }
 \end{minted}
 \let\listagemalvo\undefined
-{\centering\small Fonte: adaptado de \textcite{meta2026i}.\par}
+\fonte{adaptado de \textcite{meta2026i}.}
 \end{listing}
 
 Reexecutar o componente tem custo.
@@ -755,7 +777,7 @@ arquitetura do Elm, linguagem que deixou a \gls{pfr} por ela
 </html>
 \end{minted}
 \let\listagemalvo\undefined
-{\centering\small Fonte: adaptado de \textcite[p.~2]{meyerovich2009}.\par}
+\fonte{adaptado de \textcite[p.~2]{meyerovich2009}.}
 \end{listing}
 
 \begin{listing}[htbp]
@@ -800,7 +822,7 @@ arquitetura do Elm, linguagem que deixou a \gls{pfr} por ela
 </html>
 \end{minted}
 \let\listagemalvo\undefined
-{\centering\small Fonte: adaptado de \textcite[p.~2]{meyerovich2009}.\par}
+\fonte{adaptado de \textcite[p.~2]{meyerovich2009}.}
 \end{listing}
 
 \begin{listing}[htbp]
@@ -841,7 +863,7 @@ arquitetura do Elm, linguagem que deixou a \gls{pfr} por ela
 </html>
 \end{minted}
 \let\listagemalvo\undefined
-{\centering\small Fonte: adaptado de \textcite[p.~2]{meyerovich2009}.\par}
+\fonte{adaptado de \textcite[p.~2]{meyerovich2009}.}
 \end{listing}
 
 \begin{listing}[htbp]
@@ -884,7 +906,7 @@ arquitetura do Elm, linguagem que deixou a \gls{pfr} por ela
 </html>
 \end{minted}
 \let\listagemalvo\undefined
-{\centering\small Fonte: adaptado de \textcite[p.~2]{meyerovich2009}.\par}
+\fonte{adaptado de \textcite[p.~2]{meyerovich2009}.}
 \end{listing}
 
 O \texttt{merge} do Código \ref{code:cronometro-acumulacao} já é uma
@@ -953,7 +975,7 @@ andamento: os dois ficam dentro dos operadores.
 </html>
 \end{minted}
 \let\listagemalvo\undefined
-{\centering\small Fonte: adaptado de \textcite[p.~72-73]{meijer2012}.\par}
+\fonte{adaptado de \textcite[p.~72-73]{meijer2012}.}
 \end{listing}
 \section{Dimensões Cognitivas de Notações}
 \label{sec:dcs}

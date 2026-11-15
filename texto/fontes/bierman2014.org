@@ -1,0 +1,46 @@
+#+title: bierman2014: Bierman, Abadi e Torgersen (2014), Understanding TypeScript
+#+startup: overview
+
+* [[file:../modelos.org::O termo /\[\[gls:modelo-prog\]\]/ vem de][modelos: O termo modelo de programação vem de]], p. 257, 259 e 273 (o TypeScript sobre o JavaScript)
+- Frase: “O TypeScript é um superconjunto sintático dele, os tipos não
+  deixam rastro no JavaScript gerado, e o programa se comporta, na
+  execução, como esse JavaScript (Bierman; Abadi; Torgersen, 2014, p. 257,
+  259 e 273).” Sustenta a frase anterior, “O modelo de computação das
+  tecnologias comparadas é um só, o do JavaScript.”
+- Trecho: “Syntactically, TypeScript is a superset of EcmaScript 5, so
+  every JavaScript program is a TypeScript program.” (p. 257); “Full
+  erasure: The types of a TypeScript program leave no trace in the
+  JavaScript emitted by the compiler.” (p. 259); “the operational
+  behaviour of TypeScript is just the behaviour of the underlying
+  JavaScript implementation.” (seção 5, p. 273)
+- Lido em: =acervo/bierman2014-understanding-typescript.pdf=, p. 1, 3 e 17
+  do PDF, a versão dos autores, cuja página impressa é 256 mais a do PDF
+  (257 a 281 no Crossref, conferido em 2026-11-15).
+- Observação: a frase tira “o compilador”, porque neste trabalho o =tsc=
+  só confere os tipos (=noEmit: true= em
+  =interfaces-graficas/tsconfig.base.json=) e quem gera o JavaScript é o
+  Vite, dito na nota de rodapé (decisão do autor de 2026-11-15). O artigo
+  estuda o TypeScript 0.9.5 e 1.0, sobre o ES5; o apagamento não vale
+  para o =enum= e o =namespace=, que o código não usa. Chamar de “modelo
+  de computação do JavaScript” o que nenhuma fonte formalizou é inferência
+  do trabalho: para Van Roy e Haridi (2004, p. 37), o modelo de computação
+  núcleo é a linguagem núcleo com as estruturas de dados.
+- Conferido: 2026-11-15.
+
+* [[file:../modelos.org::O termo /\[\[gls:modelo-prog\]\]/ vem de][modelos: O termo modelo de programação vem de]], p. 259 (as construções traduzidas)
+- Frase: “Entram também as construções sintáticas que se traduzem para
+  JavaScript, como o JSX e os /decorators/ do Lit (Bierman; Abadi;
+  Torgersen, 2014, p. 259; Microsoft, 2026a).”
+- Trecho: “The TypeScript compiler implements these constructs by
+  translation to JavaScript” (p. 259)
+- Lido em: =acervo/bierman2014-understanding-typescript.pdf=, p. 3 do PDF.
+- Observação: as construções da fonte são as do TypeScript 1.0 (classes,
+  módulos, funções seta); o JSX e os /decorators/ vieram depois, e a
+  documentação do TypeScript (Microsoft, 2026a) sustenta o JSX. Os
+  /decorators/ do Lit estão em =lit/decorators.js= (=@state= e =@query=,
+  por exemplo em =interfaces-graficas/placar-ao-vivo/nucleo/lit/src/main.ts=).
+  O texto não chama essas construções de abstração linguística nem de
+  açúcar sintático (Van Roy; Haridi, 2004, p. 39-40), porque o JSX do
+  React e o do Solid se traduzem em coisas diferentes (decisão do autor de
+  2026-11-15).
+- Conferido: 2026-11-15.

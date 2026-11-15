@@ -1,0 +1,17 @@
+#+title: ecma2015: Ecma International (2015), ECMAScript 2015 Language Specification
+#+startup: overview
+
+* [[file:../modelos.org::O termo /\[\[gls:modelo-prog\]\]/ vem de][modelos: O termo modelo de programação vem de]], seção 8.4 (cada tarefa até o fim)
+- Frase: “O navegador entrega os eventos pelo laço de eventos (/event
+  loop/), um de cada vez: cada tarefa executa até o fim antes que outra
+  comece (Ecma International, 2015, seção 8.4).”
+- Trecho: “Once execution of a Job is initiated, the Job always executes
+  to completion. No other Job may be initiated until the currently running
+  Job completes.” (seção 8.4, “Jobs and Job Queues”)
+- Lido em: =acervo/ecma2015-ecmascript-2015-spec.pdf=, p. 96 do PDF.
+- Observação: especificação, que sustenta só o “até o fim”, ao lado das
+  semânticas revisadas da frase seguinte. Quem define o laço de eventos
+  do navegador é a especificação HTML (nota de rodapé), e não a ECMA-262,
+  que fala de /jobs/.
+- Conferido: 2026-11-15.
+

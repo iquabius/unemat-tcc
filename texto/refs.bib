@@ -1075,10 +1075,11 @@
 }
 
 @inproceedings{madsen2020,
-  peso = {periferico},
+  peso = {apoio},
   annotation = {Semântica do React: caracteriza-o como declarativo e explica a
     reconciliação. Saiu do texto em 2026-11-01, com a frase do estado que
-    lembra os valores dos campos.},
+    lembra os valores dos campos, e voltou em 2026-11-15, com o laço de
+    eventos que a semântica inclui (p. 12:11).},
   title = {A Semantics for the Essence of {{React}}},
   booktitle = {34th {{European Conference}} on {{Object-Oriented Programming}} ({{ECOOP}} 2020)},
   author = {Madsen, Magnus and Lhoták, Ondřej and Tip, Frank},
@@ -3059,4 +3060,97 @@ More is not better (or worse) than less, just different.
     DCs (p. 25-27, conferido no PDF em 2026-11-09). Trabalho de bacharelado,
     incluído por exceção no quinto ciclo da revisão (decisão do autor de
     2026-11-09).}
+}
+
+@inproceedings{bierman2014,
+  peso = {central},
+  annotation = {O TypeScript como superconjunto do JavaScript, com o
+    apagamento dos tipos e o comportamento do JavaScript na execução (p. 257,
+    259 e 273): o modelo de computação das tecnologias comparadas. Estuda o
+    TypeScript 0.9.5 e 1.0. Lido na versão dos autores, cuja página impressa
+    é 256 mais a do PDF (257 a 281, como no Crossref, conferido em
+    2026-11-15).},
+  title = {Understanding {{TypeScript}}},
+  booktitle = {{{ECOOP}} 2014 -- {{Object-Oriented Programming}}},
+  author = {Bierman, Gavin and Abadi, Martín and Torgersen, Mads},
+  editor = {Jones, Richard},
+  date = {2014},
+  series = {Lecture {{Notes}} in {{Computer Science}}},
+  volume = {8586},
+  pages = {257--281},
+  publisher = {{Springer}},
+  location = {{Berlin, Heidelberg}},
+  doi = {10.1007/978-3-662-44202-9_11},
+  langid = {english}
+}
+
+@manual{ecma2015,
+  peso = {apoio},
+  annotation = {ECMA-262, 6.ª edição: os objetos não se baseiam em classes e
+    herdam do protótipo do construtor, e a sintaxe de classes de 2015 segue o
+    mesmo padrão (seção 4.2.1); cada tarefa executa até o fim (seção 8.4).
+    Especificação, que ilustra ao lado de Wirfs-Brock e Eich (2020).},
+  title = {{{ECMAScript}} 2015 Language Specification},
+  author = {{Ecma International}},
+  date = {2015-06},
+  edition = {6},
+  number = {ECMA-262},
+  location = {{Genebra}},
+  url = {https://www.ecma-international.org/wp-content/uploads/ECMA-262_6th_edition_june_2015.pdf},
+  urldate = {2026-11-15},
+  langid = {english}
+}
+
+@online{microsoft2026a,
+  peso = {apoio},
+  annotation = {Documentação do TypeScript, página "JSX", lida em
+    2026-11-15: "It is meant to be transformed into valid JavaScript, though
+    the semantics of that transformation are implementation-specific". O
+    mesmo JSX no React e no Solid.},
+  title = {{{TypeScript}}: {{JSX}}},
+  author = {{Microsoft}},
+  date = {2026},
+  url = {https://www.typescriptlang.org/docs/handbook/jsx.html},
+  urldate = {2026-11-15},
+  langid = {english}
+}
+
+@online{whatwg2026a,
+  peso = {apoio},
+  annotation = {HTML Standard, seção 8.1.7 Event loops, lida em 2026-11-15:
+    "To coordinate events, user interaction, scripts, rendering,
+    networking, and so forth, user agents must use event loops". Na nota do
+    motor de execução.},
+  title = {{HTML} Standard: Event Loops},
+  author = {{WHATWG}},
+  date = {2026},
+  url = {https://html.spec.whatwg.org/multipage/webappapis.html#event-loops},
+  urldate = {2026-11-15},
+  langid = {english}
+}
+
+@online{chromium2026,
+  peso = {apoio},
+  annotation = {README do escalonador do Blink, lido em 2026-11-15: "the
+    Blink Scheduler, which coordinates task execution in renderer
+    processes". Na nota do motor de execução.},
+  title = {Blink {{Scheduler}}},
+  author = {{Chromium}},
+  date = {2026},
+  url = {https://github.com/chromium/chromium/blob/main/third_party/blink/renderer/platform/scheduler/README.md},
+  urldate = {2026-11-15},
+  langid = {english}
+}
+
+@online{v82026,
+  peso = {apoio},
+  annotation = {API do V8, classe v8::MicrotaskQueue, lida em 2026-11-15:
+    "Represents the microtask queue, where microtasks are stored and
+    processed". Na nota do motor de execução.},
+  title = {{{V8 API}}: {{v8::MicrotaskQueue}} Class Reference},
+  author = {{V8}},
+  date = {2026},
+  url = {https://v8.github.io/api/head/classv8_1_1MicrotaskQueue.html},
+  urldate = {2026-11-15},
+  langid = {english}
 }

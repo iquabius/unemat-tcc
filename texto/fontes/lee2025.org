@@ -25,6 +25,17 @@
 - Observação: a mesma afirmação de =comparacao.org=, “O núcleo tem duas
   tecnologias”, conferida ali em 2026-10-31.
 - Conferido: 2026-11-01.
+* [[file:../modelos.org::O termo /\[\[gls:modelo-prog\]\]/ vem de][modelos: O termo modelo de programação vem de]], p. 289:10 (o laço de eventos)
+- Frase: “As semânticas formais do React também modelam um laço de
+  eventos (Lee; Ahn; Yi, 2025, p. 289:10; Madsen; Lhoták; Tip, 2020,
+  p. 12:11).” “Um laço”, e não “esse laço”: a fonte modela o laço do
+  React, e não o do navegador (decisão do autor de 2026-11-15).
+- Trecho: “We model the React event loop with render step transitions in
+  Fig. 4.” (p. 289:10)
+- Lido em: =acervo/lee2025-react-trace.pdf=, p. 10 do PDF.
+- Observação: a fonte escreve “event loop”, sem hífen, como a
+  especificação HTML.
+- Conferido: 2026-11-15.
 
 * [[file:../comparacao.org::No React, a tela se monta em JSX][comparacao: No React, a tela se monta em JSX]] (o React reexecuta), p. 289:38
 - Frase: “quando o estado se altera, o React reexecuta o componente

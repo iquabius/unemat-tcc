@@ -1,6 +1,17 @@
 #+title: vanroy2004: Van Roy e Haridi (2004), Concepts, Techniques, and Models of Computer Programming
 #+startup: overview
 
+* [[file:../modelos.org::O termo /\[\[gls:modelo-prog\]\]/ vem de][modelos: O termo modelo de programação vem de]], p. 29 (construído sobre o modelo de computação)
+- Frase: “Cada modelo de programação se constrói sobre esse modelo de
+  computação (Van Roy; Haridi, 2004, p. 29), pelas bibliotecas e pelos
+  recursos da plataforma.”
+- Trecho: “A programming model is always built on top of a computation
+  model.” (p. 29)
+- Lido em: =acervo/vanroy2004-ctm.pdf=, p. 60 do PDF (p. 29).
+- Observação: “pelas bibliotecas e pelos recursos da plataforma” é do
+  trabalho; a fonte não fala do JavaScript.
+- Conferido: 2026-11-15.
+
 * [[file:../modelos.org::Uma função também pode receber outra como][modelos: Uma função também pode receber outra como]], p. 177 (ordem superior)
 - Frase: “A função que recebe é de ordem superior, e a programação de ordem
   superior é o conjunto das técnicas que essa possibilidade abre (Van Roy;
