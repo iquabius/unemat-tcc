@@ -306,6 +306,36 @@ _Avoid_: brief e briefing (estrangeirismos; "brief" até 2026-11-08);
 instruções (o nome nas skills de 2026-11-02 a 2026-11-08, que esbarra
 em "instruções para agentes", o `AGENTS.md`)
 
+**Função pura**:
+A função que, chamada com os mesmos argumentos, dá sempre os mesmos
+resultados, como a função matemática, e não muda (Van Roy, 2009, p. 26).
+Não tem estado, que introduz o tempo no programa.
+_Avoid_: função matemática, como sinônimo (é a origem da ideia, não o
+termo); "sem efeito colateral" como a definição (a única fonte lida que
+o diz, Hughes, 1990, p. 2, o põe no resumo de costume da PF, feito de
+ausências, que para ele diz o que ela não é)
+
+**Função de ordem superior**:
+A função que recebe outra como argumento (Van Roy e Haridi, 2004,
+p. 177) ou a devolve como resultado, o que eles chamam de instanciação,
+uma das técnicas da programação de ordem superior (p. 178). A função
+que recebe um *callback* é sempre de ordem superior, mas o próprio
+*callback* pode não ser, e uma função de ordem superior pode nunca ser
+*callback*: a `compose`, que recebe duas funções e devolve outra, é de
+ordem superior, e passa a ser *callback* quando outra função a recebe
+para chamar.
+_Avoid_: *callback* (é o papel da função passada); função de alta ordem
+
+**Callback**:
+A função passada como argumento a outra, que deve chamá-la, logo ou mais
+tarde (Gallaba et al., 2015, p. 2). É o papel da função numa chamada, e
+não um tipo de função: a `formatarPreco` passada ao `map` é *callback*,
+e o `map`, que a recebe, é de ordem superior. É síncrono quando a função
+que o recebe o chama antes de retornar, e assíncrono quando a chamada
+fica para depois (Gallaba et al., 2015, p. 2).
+_Avoid_: função de ordem superior (é a que recebe o *callback*); função
+de retorno, retorno de chamada
+
 **Estado**:
 O que introduz no programa uma noção abstrata de tempo, que a função
 matemática, chamada com os mesmos argumentos, não tem; o estado com nome
