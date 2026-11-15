@@ -16,3 +16,12 @@
   programa de Berry (transacional, interativo, reativo); fica a definição
   do reativo, que mostra por que o trabalho diz “aplicação interativa”.
 - Conferido: 2026-11-01.
+* [[file:../latex/glossario.tex::newglossaryentry{aplicacao}][glossario: aplicação interativa]] (o programa reativo)
+- Frase: “nas linguagens síncronas, é reativo o programa que mantém a
+  interação no ritmo do ambiente”.
+- Trecho: “Reactive programs also maintain a continuous interaction with
+  their environment, but at a speed which is determined by the
+  environment, not by the program itself.”
+- Lido em: =acervo/berry1989-real-time-languages.pdf=, p. 7 do PDF; o
+  relatório não imprime número de página, e a citação fica sem página.
+- Conferido: 2026-11-15.

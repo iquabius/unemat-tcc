@@ -24,3 +24,14 @@
   reativos em geral, e não da linguagem: por isso a frase a atribui aos
   autores da Lustre, e não à Lustre.
 - Conferido: 2026-11-15.
+* [[file:../latex/glossario.tex::newglossaryentry{aplicacao}][glossario: aplicação interativa]], p. 1305 (o sentido estrito de reativo)
+- Frase: “para os autores da Lustre, a interface entre a pessoa e a máquina
+  só o é quando o tempo de resposta exigido é muito curto”.
+- Trecho: “but also to systems such as communication protocols and
+  man-machine interfaces when required response times are very small.”
+  (seção 1, “Introduction”)
+- Lido em: =acervo/halbwachs1991-lustre.pdf=, p. 2 do PDF (p. 1 da versão
+  do HAL).
+- Observação: o mesmo trecho da afirmação de =modelos.org=; o verbete o
+  atribui aos autores, como o capítulo.
+- Conferido: 2026-11-15.
