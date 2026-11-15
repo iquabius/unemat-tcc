@@ -1,0 +1,21 @@
+#+title: reynders2020: Reynders, Piessens e Devriese (2020), Gavial: Programming the Web with Multi-Tier FRP
+#+startup: overview
+
+* [[file:../modelos.org::Na classificação de \[\[textcite:vanroy2009\]\[p. 14\]\]][modelos: Na classificação de Van Roy (2009, p. 14)]], p. 6:1 e 6:21 (a PFR como modelo e como biblioteca)
+- Frase: “A PFR, que nessa classificação é um paradigma (Van Roy, 2009,
+  p. 13), se apresenta como um modelo de programação e se implementa como
+  uma biblioteca (Reynders; Piessens; Devriese, 2020, p. 6:1 e 6:21).”
+- Trecho: “A technique that can be applied to make such programs easier to
+  understand is functional reactive programming. A functional programming
+  model that models an interactive program as compositions between two
+  primitives, behaviors and events.” (resumo, p. 6:1); “Since Gavial is
+  just a library this means that a developer gets nice integration into
+  known production quality Scala tools in comparison to creating a new
+  multi-tier language from scratch.” (p. 6:21)
+- Lido em: =acervo/reynders2020-gavial-frp.pdf=, p. 1 e 21 do PDF, a
+  versão do arXiv, com a paginação do periódico.
+- Observação: a Gavial é biblioteca de Scala, e não de TypeScript; a frase
+  mostra a escolha das bibliotecas fora da linguagem em uso na literatura,
+  sem falar das tecnologias deste trabalho. A releitura de 2026-11-14
+  descartou Maier (2010), que é relatório técnico.
+- Conferido: 2026-11-15.

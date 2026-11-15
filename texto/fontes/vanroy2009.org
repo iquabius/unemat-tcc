@@ -54,10 +54,13 @@
   deste trabalho, que se escrevem todos no TypeScript (ADR 0021).
 - Conferido: 2026-11-01.
 * [[file:../modelos.org::Na classificação de \[\[textcite:vanroy2009\]\[p. 14\]\]][modelos: Na classificação de Van Roy (2009, p. 14)]], p. 10 (a POO em C)
-- Frase: “Entender os conceitos certos melhora a programação mesmo numa
-  linguagem que não os suporta, como a programação orientada a objetos é
-  possível em C, com a atitude certa do programador (Van Roy, 2009,
-  p. 10).”
+- Frase: “Entender os conceitos certos, porém, melhora a programação
+  mesmo numa linguagem que não os suporta diretamente, como a programação
+  orientada a objetos é possível em C, com a atitude certa do programador
+  (Van Roy, 2009, p. 10).” Desde 2026-11-15, antes do “Por isso a unidade
+  comparada”, como premissa dela, e com o “diretamente” do “do not
+  directly support” (decisão do autor de 2026-11-15); antes, depois da
+  conclusão.
 - Trecho: “Nevertheless, understanding the right concepts can help improve
   programming style even in languages that do not directly support them,
   just as object-oriented programming is possible in C with the right
@@ -79,7 +82,33 @@
   support many paradigms.” (p. 10)
 - Lido em: =acervo/vanroy2009-paradigms-dummies.pdf=,
   p. 2 do PDF (p. 10).
-- Conferido: 2026-10-08.
+- Conferido: 2026-10-08; de novo, em 2026-11-15.
+* [[file:../modelos.org::Na classificação de \[\[textcite:vanroy2009\]\[p. 14\]\]][modelos: Na classificação de Van Roy (2009, p. 14)]], p. 13 (a PFR é um paradigma)
+- Frase: “A PFR, que nessa classificação é um paradigma (Van Roy, 2009,
+  p. 13), se apresenta como um modelo de programação e se implementa como
+  uma biblioteca (Reynders; Piessens; Devriese, 2020, p. 6:1 e 6:21).”
+- Trecho: a Figura 2, “Taxonomy of programming paradigms”, tem a caixa
+  “Functional reactive programming (FRP)” entre os paradigmas (p. 13).
+- Lido em: =acervo/vanroy2009-paradigms-dummies.pdf=, p. 5 do PDF (p. 13).
+- Conferido: 2026-11-15.
+* [[file:../modelos.org::Na classificação de \[\[textcite:vanroy2009\]\[p. 14\]\]][modelos: Na classificação de Van Roy (2009, p. 14)]], p. 12 (o JavaScript quase idêntico ao Java)
+- Frase: “Desse ponto de vista, o JavaScript é quase idêntico ao Java, ao
+  C#, ao Ruby e ao Python, porque todos implementam o paradigma orientado
+  a objetos, com diferenças pequenas (Van Roy, 2009, p. 12).” Relê a
+  figura: “No caminho da Figura 1, os modelos de programação deste
+  trabalho partem todos da mesma linguagem e chegam, por ela, aos mesmos
+  paradigmas.”
+- Trecho: “From this viewpoint, such languages as Java, Javascript, C#,
+  Ruby, and Python are all virtually identical: they all implement the
+  object-oriented paradigm with only minor differences, at least from the
+  vantage point of paradigms.” (p. 12)
+- Lido em: =acervo/vanroy2009-paradigms-dummies.pdf=, p. 4 do PDF (p. 12).
+- Observação: o TypeScript não está na lista; a passagem do JavaScript ao
+  TypeScript é a do primeiro parágrafo da seção (Bierman; Abadi;
+  Torgersen, 2014). Uma das diferenças pequenas, a base dos objetos em
+  protótipos, vem na frase seguinte (ECMA-262, 2015; Wirfs-Brock e Eich,
+  2020).
+- Conferido: 2026-11-15.
 * [[file:../latex/glossario.tex::newglossaryentry{paradigma}][glossario: paradigma]], p. 10
 - Frase: “abordagem da programação baseada numa teoria matemática ou num conjunto coerente de princípios”.
 - Trecho: a definição de paradigma; busca “coherent set of principles”, p. 10.

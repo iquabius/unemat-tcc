@@ -1,0 +1,18 @@
+#+title: wirfsbrock2020: Wirfs-Brock e Eich (2020), JavaScript: The First 20 Years
+#+startup: overview
+
+* [[file:../modelos.org::Na classificação de \[\[textcite:vanroy2009\]\[p. 14\]\]][modelos: Na classificação de Van Roy (2009, p. 14)]], p. 77:8 e 77:17 (a delegação do Self)
+- Frase: “Esse modelo vem da delegação do Self (Wirfs-Brock; Eich, 2020,
+  p. 77:8 e 77:17).”, depois da frase dos protótipos.
+- Trecho: “Out of admiration of Self, Eich chose to start with a dynamic
+  object model using delegation with a single prototype link.” (p. 77:8);
+  “That model was inspired by the Self programming language [...] Some
+  JavaScript programmers call this mechanism ‘prototypal inheritance.’ It
+  is a form of delegation.” (p. 77:17)
+- Lido em: =acervo/wirfsbrock2020-javascript-first-years.pdf=, p. 8 e 17
+  do PDF, a versão dos autores corrigida em março de 2021, que numera as
+  páginas sem o “77:” do artigo.
+- Observação: a decisão do autor de 2026-11-15 juntava esta oração à
+  frase dos protótipos; ela saiu numa frase própria para encurtar a
+  primeira, de umas 45 palavras.
+- Conferido: 2026-11-15.

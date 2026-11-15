@@ -15,3 +15,37 @@
   que fala de /jobs/.
 - Conferido: 2026-11-15.
 
+* [[file:../modelos.org::Na classificação de \[\[textcite:vanroy2009\]\[p. 14\]\]][modelos: Na classificação de Van Roy (2009, p. 14)]], seção 4.2.1 (os objetos por protótipo)
+- Frase: “Uma delas está na base dos objetos: os do JavaScript não se
+  baseiam em classes, como os do Java, e cada um herda do protótipo do
+  construtor que o criou (Ecma International, 2015, seção 4.2.1).”
+- Trecho: “Even though ECMAScript includes syntax for class definitions,
+  ECMAScript objects are not fundamentally class-based such as those in
+  C++, Smalltalk, or Java.”; “Each constructor is a function that has a
+  property named "prototype" that is used to implement prototype-based
+  inheritance and shared properties.”; “Every object created by a
+  constructor has an implicit reference (called the object’s prototype)
+  to the value of its constructor’s "prototype" property.” (seção 4.2.1,
+  “Objects”)
+- Lido em: =acervo/ecma2015-ecmascript-2015-spec.pdf=, p. 23 e 24 do PDF.
+- Observação: a especificação ilustra; quem sustenta, ao lado dela, é
+  Wirfs-Brock e Eich (2020), na frase seguinte.
+- Conferido: 2026-11-15.
+
+* [[file:../modelos.org::Na classificação de \[\[textcite:vanroy2009\]\[p. 14\]\]][modelos: Na classificação de Van Roy (2009, p. 14)]], seção 4.2.1 (a sintaxe de classes)
+- Frase: “Desde 2015, a linguagem tem uma sintaxe de classes, que define
+  de forma concisa objetos nesse mesmo padrão de construtores e protótipos
+  (Ecma International, 2015, seção 4.2.1).”
+- Trecho: “Although ECMAScript objects are not inherently class-based, it
+  is often convenient to define class-like abstractions based upon a
+  common pattern of constructor functions, prototype objects, and methods.
+  [...] Beginning with ECMAScript 2015, the ECMAScript language includes
+  syntactic class definitions that permit programmers to concisely define
+  objects that conform to the same class-like abstraction pattern used by
+  the built-in objects.” (seção 4.2.1)
+- Lido em: =acervo/ecma2015-ecmascript-2015-spec.pdf=, p. 24 do PDF.
+- Observação: a especificação não chama a =class= de açúcar sintático, e
+  ela tem regras próprias (o construtor derivado, o =super=, a chamada sem
+  =new=); por isso a frase diz “nesse mesmo padrão”, e não “é só”
+  (decisão do autor de 2026-11-15).
+- Conferido: 2026-11-15.

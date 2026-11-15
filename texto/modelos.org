@@ -353,11 +353,31 @@ trabalhos relacionados.
   haja bibliotecas escritas nela para isso.
   Os [[glspl:modelo-prog]] deste trabalho se escrevem todos na mesma linguagem,
   o TypeScript, e só as bibliotecas e a própria plataforma os separam.
+  A fronteira entre a linguagem e a biblioteca pode ser vaga
+  [[cite:vanroy2004][p. 229]], e este trabalho põe as bibliotecas fora da
+  linguagem: é por elas que os [[glspl:modelo-prog]] se distinguem.
+  A [[gls:pfr]], que nessa classificação é um [[gls:paradigma]]
+  [[cite:vanroy2009][p. 13]], se apresenta como um [[gls:modelo-prog]] e se
+  implementa como uma biblioteca [[cite:reynders2020][p. 6:1 e 6:21]].
+  No caminho da Figura [[ref:fig:linguagens-paradigmas-conceitos]], os
+  [[glspl:modelo-prog]] deste trabalho partem todos da mesma linguagem e chegam,
+  por ela, aos mesmos [[glspl:paradigma]].
+  Desse ponto de vista, o JavaScript é quase idêntico ao Java, ao C#, ao Ruby e
+  ao Python, porque todos implementam o paradigma orientado a objetos, com
+  diferenças pequenas [[cite:vanroy2009][p. 12]].
+  Uma delas está na base dos objetos: os do JavaScript não se baseiam em
+  classes, como os do Java, e cada um herda do protótipo do construtor que o
+  criou [[cite:ecma2015][seção 4.2.1]].
+  Esse modelo vem da delegação do Self [[cite:wirfsbrock2020][p. 77:8 e 77:17]].
+  Desde 2015, a linguagem tem uma sintaxe de classes, que define de forma
+  concisa objetos nesse mesmo padrão de construtores e protótipos
+  [[cite:ecma2015][seção 4.2.1]].
+  Entender os conceitos certos, porém, melhora a programação mesmo numa
+  linguagem que não os suporta diretamente, como a programação orientada a
+  objetos é possível em C, com a atitude certa do programador
+  [[cite:vanroy2009][p. 10]].
   Por isso a unidade comparada é o [[gls:modelo-prog]], e não o
   [[gls:paradigma]].
-  Entender os conceitos certos melhora a programação mesmo numa linguagem que
-  não os suporta, como a programação orientada a objetos é possível em C, com a
-  atitude certa do programador [[cite:vanroy2009][p. 10]].
 
   A própria noção de [[gls:paradigma]] é contestada.
   Para [[textcite:krishnamurthi2019][p. 377 e 382]], a noção fica mais difícil

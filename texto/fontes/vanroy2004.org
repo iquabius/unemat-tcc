@@ -118,3 +118,16 @@
   é o recorte do trabalho. Livro da MIT Press na introdução, que a regra das
   fontes aceita.
 - Conferido: 2026-11-06.
+* [[file:../modelos.org::Na classificação de \[\[textcite:vanroy2009\]\[p. 14\]\]][modelos: Na classificação de Van Roy (2009, p. 14)]], p. 229 (a fronteira entre linguagem e biblioteca)
+- Frase: “A fronteira entre a linguagem e a biblioteca pode ser vaga (Van
+  Roy; Haridi, 2004, p. 229), e este trabalho põe as bibliotecas fora da
+  linguagem: é por elas que os modelos de programação se distinguem.”
+- Trecho: “Depending on the language and the library, the library can be
+  considered as part of the language or as being outside of the language.
+  The dividing line can be quite vague: in almost all cases, many of a
+  language’s basic operations are in fact implemented in libraries.”
+  (p. 229)
+- Lido em: =acervo/vanroy2004-ctm.pdf=, p. 260 do PDF (p. 229).
+- Observação: a segunda oração é escolha do trabalho, dita como tal
+  (decisão do autor de 2026-11-15).
+- Conferido: 2026-11-15.
