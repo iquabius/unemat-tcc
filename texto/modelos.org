@@ -721,6 +721,13 @@ trabalhos relacionados.
   comportamento.
   Quando o clique vem primeiro, o Effect interrompe a espera do segundo
   cite:effect2026, e a contagem recomeça do clique.
+  Para desfazer o registro do clique, a =tratar= vai de novo ao
+  =removeEventListener=, que só tira o registro da mesma função
+  [[cite:whatwg2026b][seção 2.7]], e é por isso que ela tem nome: uma seta
+  escrita de novo ali seria outra função [[cite:ecma2015][seção 14.2.16]], e o
+  registro ficaria.
+  O /callback/ nomeado também se reconhece no /stack trace/ e nos pontos de
+  parada da depuração [[cite:gallaba2015][p. 2]].
   No Código [[ref:code:cronometro-mensagem]], por mensagem, o tique e o clique
   viram mensagens que uma função pura, =atualizar=, transforma no valor
   seguinte, e só a função =despachar= grava o valor e escreve a tela.

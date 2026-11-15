@@ -890,6 +890,13 @@ Código \ref{code:cronometro-sequencial}, a ordem das linhas acompanha a do
 comportamento.
 Quando o clique vem primeiro, o Effect interrompe a espera do segundo
 \cite{effect2026}, e a contagem recomeça do clique.
+Para desfazer o registro do clique, a \texttt{tratar} vai de novo ao
+\texttt{removeEventListener}, que só tira o registro da mesma função
+\cite[seção 2.7]{whatwg2026b}, e é por isso que ela tem nome: uma seta
+escrita de novo ali seria outra função \cite[seção 14.2.16]{ecma2015}, e o
+registro ficaria.
+O \emph{callback} nomeado também se reconhece no \emph{stack trace} e nos pontos de
+parada da depuração \cite[p. 2]{gallaba2015}.
 No Código \ref{code:cronometro-mensagem}, por mensagem, o tique e o clique
 viram mensagens que uma função pura, \texttt{atualizar}, transforma no valor
 seguinte, e só a função \texttt{despachar} grava o valor e escreve a tela.

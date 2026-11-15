@@ -1,0 +1,20 @@
+#+title: whatwg2026b: WHATWG (2026), DOM Standard
+#+startup: overview
+
+* [[file:../modelos.org::Um cronômetro mostra os quatro modos da \[\[gls:orquestracao\]\]][modelos: Um cronômetro mostra os quatro modos da orquestração]], seção 2.7 (o removeEventListener e a mesma função)
+- Frase: “Para desfazer o registro do clique, a =tratar= vai de novo ao
+  =removeEventListener=, que só tira o registro da mesma função (WHATWG,
+  2026a, seção 2.7), e é por isso que ela tem nome: [...].”
+- Trecho: “The removeEventListener(type, callback, options) method steps
+  are: Let capture be the result of flattening options. If this’s event
+  listener list contains an event listener whose type is type, callback
+  is callback, and capture is capture, then remove an event listener with
+  this and that event listener.” (seção 2.7, Interface EventTarget)
+- Lido em: =acervo/whatwg2026b-dom-standard.html=, Living Standard de
+  2026-11-15.
+- Observação: o “mesma função” traduz o “callback is callback”; que a
+  =tratar= vai ao =addEventListener= e ao =removeEventListener= é leitura
+  de =texto/codigo/cronometro-sequencial-effect.html=, l. 30-32. O PDF
+  imprime “WHATWG, 2026a”, porque a letra do ano se dá entre as obras da
+  WHATWG de 2026 que o texto cita.
+- Conferido: 2026-11-15.

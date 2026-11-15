@@ -124,3 +124,15 @@
 - Observação: o “antes de retornar” sai da ordem dos passos: as chamadas
   ficam no laço, e o =Return A= vem depois dele.
 - Conferido: 2026-11-15.
+* [[file:../modelos.org::Um cronômetro mostra os quatro modos da \[\[gls:orquestracao\]\]][modelos: Um cronômetro mostra os quatro modos da orquestração]], seção 14.2.16 (a seta escrita de novo é outra função)
+- Frase: “[...] uma seta escrita de novo ali seria outra função (Ecma
+  International, 2015, seção 14.2.16), e o registro ficaria.”
+- Trecho: “ArrowFunction : ArrowParameters => ConciseBody [...] 4. Let
+  closure be FunctionCreate(Arrow, parameters, ConciseBody, scope,
+  strict). 5. Return closure.” (seção 14.2.16, “Runtime Semantics:
+  Evaluation”)
+- Lido em: =acervo/ecma2015-ecmascript-2015-spec.pdf=, p. 248 impressa.
+- Observação: cada avaliação da seta chama o =FunctionCreate=, que cria
+  um objeto de função; o “e o registro ficaria” junta isso ao “callback is
+  callback” do DOM Standard (whatwg2026b, seção 2.7).
+- Conferido: 2026-11-15.
