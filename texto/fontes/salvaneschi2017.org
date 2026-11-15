@@ -157,15 +157,23 @@
   pesquisa ainda não formulou hipóteses; no mesmo dia, foi da introdução
   para a conclusão, no corte do contorno (decisão do autor).
 - Conferido: 2026-10-07; de novo em 2026-10-28.
-* [[file:../modelos.org::As aplicações orientadas a eventos e][modelos: As aplicações orientadas a eventos e]], p. 1125 (aplicações reativas)
-- Frase: “Na literatura de PR, essas aplicações também se chamam reativas
-  (Salvaneschi et al., 2017, p. 1125) [...]”
+* [[file:../modelos.org::Os programas orientados a eventos que][modelos: Os programas orientados a eventos que]], p. 1125 (aplicações reativas)
+- Frase: “Os programas orientados a eventos que respondem às ações do
+  usuário, na literatura de PR, também se chamam reativos (Salvaneschi et
+  al., 2017, p. 1125) [...]”
 - Trecho: “Reactive applications represent a wide class of software that
   needs to continuously and interactively respond to internal or external
   stimuli”; exemplos incluem “user-interactive software, like GUIs and Web
   applications” (p. 1125).
 - Lido em: =acervo/salvaneschi2017-comprehension-effect.pdf=, p. 1 do PDF.
-- Conferido: 2026-10-09.
+- Observação: em 2026-11-15, o parágrafo subiu da seção da PR para a 2.1,
+  onde os eventos entram (decisão do autor), e “as aplicações orientadas a
+  eventos e interativas” virou “os programas orientados a eventos que
+  respondem às ações do usuário”, o “user-interactive software” do trecho.
+  A classe das “reactive applications” da fonte é mais larga (também as
+  animações, os sensores e os sistemas distribuídos por eventos); a frase
+  afirma só da parte que este trabalho chama de aplicação interativa.
+- Conferido: 2026-11-15.
 * [[file:../modelos.org::testaram uma afirmação repetida][modelos: testaram uma afirmação repetida]], p. 1125-1134
 - Frase: “Num experimento controlado com 127 estudantes, quem leu os
   programas escritos com PR acertou mais perguntas sobre eles do que quem
