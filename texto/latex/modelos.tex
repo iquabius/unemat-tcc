@@ -640,10 +640,11 @@ primeira chamada e, nas outras, com o valor da chamada anterior
 \caption{\label{code:total-for}O total dos preços com o laço \texttt{for} e um acumulador.}
 \def\listagemalvo{code:total-for}%
 \begin{minted}[]{typescript}
-const precos = [50.45, 0, 20.99, 3.44];
+const xs = [50.45, 0, 20.99, 3.44];
 let total = 0;
-for (let i = 0; i < precos.length; i++) {
-  total = total + precos[i];
+let x = xs[0];
+for (let i = 0; i < xs.length; i++, x = xs[i]) {
+  total = total + x;
 }
 \end{minted}
 \let\listagemalvo\undefined
@@ -654,8 +655,11 @@ for (let i = 0; i < precos.length; i++) {
 \caption{\label{code:total-reduce}O mesmo total com o \texttt{reduce}.}
 \def\listagemalvo{code:total-reduce}%
 \begin{minted}[]{typescript}
-const precos = [50.45, 0, 20.99, 3.44];
-const total = precos.reduce((total, preco) => total + preco, 0);
+const xs = [50.45, 0, 20.99, 3.44];
+const total = xs.reduce(
+  (total, x) => total + x,
+  0,
+);
 \end{minted}
 \let\listagemalvo\undefined
 \fonte{elaborado pelo autor.}
