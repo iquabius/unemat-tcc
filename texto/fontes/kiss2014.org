@@ -515,3 +515,18 @@
 - Trecho: o repositório estruturado como /benchmark/ de notação; busca “notational”, p. 114.
 - Lido em: =acervo/kiss2014-oo-fp-gui.pdf=, p. 120 do PDF.
 - Conferido: 2026-11-04.
+* [[file:../modelos.org::O =filter= e o =map= não alteram][modelos: O filter e o map não alteram]], p. 46 (a lista trocada por uma cópia)
+- Frase: “É a diferença que Kiss (2014, p. 46) encontrou entre as duas
+  soluções de um mesmo problema: na orientada a objetos, o círculo
+  selecionado se altera no lugar; na funcional, a lista se troca por uma
+  cópia.”
+- Trecho: “We do not actually change anything but the reference of the
+  variable circles to a newly created circle list whose entry at the
+  previously regained index is replaced with an updated copy of the
+  selected circle [...] The intuitive understanding of directly changing
+  the diameter of the selected circle is not reflected in the FP solution
+  but it is reflected in the OOP solution.” (p. 46)
+- Lido em: =acervo/kiss2014-oo-fp-gui.pdf=, p. 52 do PDF (p. 46).
+- Observação: o mesmo trecho sustenta, na seção do paradigma, a frase “No
+  sexto caso, o que pesou”; aqui ele liga o carrinho à forma da alteração.
+- Conferido: 2026-11-15.

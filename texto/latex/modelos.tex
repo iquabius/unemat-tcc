@@ -681,6 +681,55 @@ lambda complexas; no \texttt{map}, no \texttt{filter} e no \texttt{reduce}, a di
 significativa \cite[p. 6-7]{zid2024}.
 Nas respostas abertas, sete participantes preferem o código procedural por ser
 mais fácil de depurar \cite[p. 9]{zid2024}.
+
+O \texttt{filter} e o \texttt{map} não alteram a lista sobre a qual são chamados
+\cite[seção 22.1.3.7 e 22.1.3.15]{ecma2015}: o par dos preços cria uma lista
+nova e deixa a antiga como estava.
+No Código \ref{code:carrinho-classe}, o método \texttt{adicionar} altera no lugar a
+lista do objeto, porque o \texttt{push} acrescenta o preço ao fim dela
+\cite[seção 22.1.3.17]{ecma2015}.
+No Código \ref{code:carrinho-copia}, a função \texttt{adicionar} devolve outra
+lista, que o literal entre colchetes cria com os itens da antiga e o preço
+\cite[seção 12.2.5.3]{ecma2015}, e a lista recebida não muda.
+É a diferença que \textcite[p. 46]{kiss2014} encontrou entre as duas
+soluções de um mesmo problema: na orientada a objetos, o círculo selecionado
+se altera no lugar; na funcional, a lista se troca por uma cópia.
+
+\begin{listing}[htbp]
+\caption{\label{code:carrinho-classe}O carrinho em classe, cujo método altera a lista do objeto.}
+\def\listagemalvo{code:carrinho-classe}%
+\begin{minted}[]{typescript}
+class Carrinho {
+  itens: number[] = [];
+
+  adicionar(preco: number): void {
+    this.itens.push(preco);
+  }
+}
+
+const carrinho = new Carrinho();
+carrinho.adicionar(50.45);
+carrinho.adicionar(20.99);
+\end{minted}
+\let\listagemalvo\undefined
+\fonte{elaborado pelo autor.}
+\end{listing}
+
+\begin{listing}[htbp]
+\caption{\label{code:carrinho-copia}O carrinho como função que devolve uma lista nova.}
+\def\listagemalvo{code:carrinho-copia}%
+\begin{minted}[]{typescript}
+function adicionar(itens: number[], preco: number): number[] {
+  return [...itens, preco];
+}
+
+const vazio: number[] = [];
+const comUm = adicionar(vazio, 50.45);
+const comDois = adicionar(comUm, 20.99);
+\end{minted}
+\let\listagemalvo\undefined
+\fonte{elaborado pelo autor.}
+\end{listing}
 \section{Programação reativa}
 \label{sec:programacao-reativa}
 
