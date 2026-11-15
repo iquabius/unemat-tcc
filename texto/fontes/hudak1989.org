@@ -50,10 +50,12 @@
 - Observação: veio da introdução, de onde saiu no corte de 2026-10-14;
   “costuma ser descrita” traduz o /is often described/.
 - Conferido: 2026-10-14.
-* [[file:../modelos.org::Uma função também pode receber outra como][modelos: Uma função também pode receber outra como]], p. 383 (o fold)
-- Frase: “O /fold/ combina os elementos num valor só: a soma de uma lista se
-  escreve como um padrão geral de recursão, o /fold/, mais a parte própria
-  do problema, a função que soma dois números (Hudak, 1989, p. 383).”
+* [[file:../modelos.org::Além do =map= e do =filter=, o /fold/][modelos: Além do map e do filter, o fold]], p. 383 (o fold)
+- Frase: “Além do =map= e do =filter=, o /fold/ combina os elementos de uma
+  lista num valor só: a soma de uma lista se escreve como um padrão geral
+  de recursão, o /fold/, mais a parte própria do problema, a função que
+  soma dois números (Hudak, 1989, p. 383).” Até 2026-11-15, o parágrafo
+  abria pela ordem superior, que subiu para o começo do capítulo.
 - Trecho: “But now we notice a repeating pattern and anticipate that we
   might see it again, so we ask ourselves if we can possibly abstract the
   common behavior.”; “Calling the new function fold [...] sum = fold add

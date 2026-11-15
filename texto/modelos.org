@@ -15,6 +15,34 @@ trabalhos relacionados.
 
 * Eventos, estado e /callbacks/
 
+  Uma função pura, como a função matemática, dá sempre os mesmos resultados
+  quando chamada com os mesmos argumentos, e não muda
+  [[cite:vanroy2009][p. 26]].
+  Uma função também pode receber outra como argumento.
+  A função que recebe é de ordem superior, e a programação de ordem superior é o
+  conjunto das técnicas que essa possibilidade abre [[cite:vanroy2004][p. 177]].
+  Com as listas, a ordem superior toma o lugar do laço: o =map= calcula uma
+  lista nova aplicando uma função a cada elemento da antiga, e o =filter= guarda
+  os elementos para os quais uma função dá verdadeiro
+  [[cite:vanroy2004][p. 190-191]].
+
+  O Código [[ref:code:precos-for]] formata os preços positivos de uma lista com
+  o laço, que percorre os índices, testa cada preço e acrescenta o formatado a
+  uma lista que começa vazia.
+  O Código [[ref:code:precos-map]] faz o mesmo com o =filter= e o =map=, que
+  recebem a função a aplicar: o =map= recebe a =formatarPreco=, uma função pura,
+  e o =filter=, a função que diz se o preço é positivo.
+
+  #+CAPTION: Os preços positivos formatados com o laço \texttt{for}.
+  #+NAME: code:precos-for
+  #+ATTR_LATEX: :fonte "elaborado pelo autor."
+  #+INCLUDE: "codigo/precos-for.ts" src typescript :trecho "listagem"
+
+  #+CAPTION: Os mesmos preços formatados com o \texttt{filter} e o \texttt{map}, com a \texttt{formatarPreco} do Código\nbsp{}\ref{code:precos-for}.
+  #+NAME: code:precos-map
+  #+ATTR_LATEX: :fonte "elaborado pelo autor."
+  #+INCLUDE: "codigo/precos-map.ts" src typescript :trecho "listagem"
+
   Um programa orientado a eventos reage ao que acontece no ambiente externo: o
   clique num botão, a tecla digitada, a mensagem do servidor
   [[cite:madsen2017][p. 86:1]].
@@ -444,33 +472,22 @@ trabalhos relacionados.
 
   A [[gls:pf]] se chama assim porque o programa consiste inteiramente de funções
   [[cite:hughes1990][p. 1]].
-  São funções matemáticas: chamadas com os mesmos argumentos, dão sempre os
-  mesmos resultados [[cite:vanroy2009][p. 26]].
+  São funções puras, como a =formatarPreco= do Código [[ref:code:precos-map]]
+  [[cite:vanroy2009][p. 26]].
   O componente do React segue essa ideia: é uma função que, idealmente, chamada
   com os mesmos argumentos, exibe a mesma tela [[cite:lee2025][p. 289:1]].
   A ideia costuma se resumir na fórmula UI = f(state), que não exige que o
   código da tela seja uma função só do estado: diz que o estado atual determina
   a tela cite:abramov2024.
 
-  Uma função também pode receber outra como argumento.
-  A função que recebe é de ordem superior, e a programação de ordem superior é o
-  conjunto das técnicas que essa possibilidade abre [[cite:vanroy2004][p. 177]].
-  O /callback/ é uma delas.
-  Com as listas, a ordem superior toma o lugar do laço: o =map= calcula uma
-  lista nova aplicando uma função a cada elemento da antiga, e o =filter= guarda
-  os elementos para os quais uma função dá verdadeiro
-  [[cite:vanroy2004][p. 190-191]].
-  O /fold/ combina os elementos num valor só: a soma de uma lista se escreve
-  como um padrão geral de recursão, o /fold/, mais a parte própria do problema,
-  a função que soma dois números [[cite:hudak1989][p. 383]].
+  Além do =map= e do =filter=, o /fold/ combina os elementos de uma lista num
+  valor só: a soma de uma lista se escreve como um padrão geral de recursão, o
+  /fold/, mais a parte própria do problema, a função que soma dois números
+  [[cite:hudak1989][p. 383]].
 
-  O laço =for= diz “o como” de uma transformação, e o =map= e o =filter= dizem
-  “o quê”.
-  O Código [[ref:code:precos-for]] formata os preços positivos de uma lista com
-  o laço, que percorre os índices, testa cada preço e acrescenta o formatado a
-  uma lista que começa vazia.
-  O Código [[ref:code:precos-map]] faz o mesmo com o =filter= e o =map=, que
-  recebem a função a aplicar, e a lista nova se define pelo que ela contém.
+  No par dos preços, o laço =for= do Código [[ref:code:precos-for]] diz “o como”
+  da transformação, e o =filter= e o =map= do Código [[ref:code:precos-map]]
+  dizem “o quê”: a lista nova se define pelo que ela contém.
   É um passo de um modo a outro: o resultado não muda, e muda o que o código
   deixa à vista.
 
@@ -484,16 +501,6 @@ trabalhos relacionados.
   significativa [[cite:zid2024][p. 6-7]].
   Nas respostas abertas, sete participantes preferem o código procedural por ser
   mais fácil de depurar [[cite:zid2024][p. 9]].
-
-  #+CAPTION: Os preços positivos formatados com o laço \texttt{for}.
-  #+NAME: code:precos-for
-  #+ATTR_LATEX: :fonte "elaborado pelo autor."
-  #+INCLUDE: "codigo/precos-for.ts" src typescript :trecho "listagem"
-
-  #+CAPTION: Os mesmos preços formatados com o \texttt{filter} e o \texttt{map}, com a \texttt{formatarPreco} do Código\nbsp{}\ref{code:precos-for}.
-  #+NAME: code:precos-map
-  #+ATTR_LATEX: :fonte "elaborado pelo autor."
-  #+INCLUDE: "codigo/precos-map.ts" src typescript :trecho "listagem"
 
 * Programação reativa
 

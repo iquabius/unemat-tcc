@@ -9,6 +9,57 @@ trabalhos relacionados.
 \section{Eventos, estado e \emph{callbacks}}
 \label{sec:eventos-estado-e-callbacks}
 
+Uma função pura, como a função matemática, dá sempre os mesmos resultados
+quando chamada com os mesmos argumentos, e não muda
+\cite[p. 26]{vanroy2009}.
+Uma função também pode receber outra como argumento.
+A função que recebe é de ordem superior, e a programação de ordem superior é o
+conjunto das técnicas que essa possibilidade abre \cite[p. 177]{vanroy2004}.
+Com as listas, a ordem superior toma o lugar do laço: o \texttt{map} calcula uma
+lista nova aplicando uma função a cada elemento da antiga, e o \texttt{filter} guarda
+os elementos para os quais uma função dá verdadeiro
+\cite[p. 190-191]{vanroy2004}.
+
+O Código \ref{code:precos-for} formata os preços positivos de uma lista com
+o laço, que percorre os índices, testa cada preço e acrescenta o formatado a
+uma lista que começa vazia.
+O Código \ref{code:precos-map} faz o mesmo com o \texttt{filter} e o \texttt{map}, que
+recebem a função a aplicar: o \texttt{map} recebe a \texttt{formatarPreco}, uma função pura,
+e o \texttt{filter}, a função que diz se o preço é positivo.
+
+\begin{listing}[htbp]
+\caption{\label{code:precos-for}Os preços positivos formatados com o laço \texttt{for}.}
+\def\listagemalvo{code:precos-for}%
+\begin{minted}[]{typescript}
+function formatarPreco(preco: number): string {
+  return "R$ " + preco.toFixed(2).replace(".", ",");
+}
+
+const precos = [50.45, 0, 20.99, 3.44];
+const formatados: string[] = [];
+for (let i = 0; i < precos.length; i++) {
+  if (precos[i] > 0) {
+    formatados.push(formatarPreco(precos[i]));
+  }
+}
+\end{minted}
+\let\listagemalvo\undefined
+\fonte{elaborado pelo autor.}
+\end{listing}
+
+\begin{listing}[htbp]
+\caption{\label{code:precos-map}Os mesmos preços formatados com o \texttt{filter} e o \texttt{map}, com a \texttt{formatarPreco} do Código~\ref{code:precos-for}.}
+\def\listagemalvo{code:precos-map}%
+\begin{minted}[]{typescript}
+const precos = [50.45, 0, 20.99, 3.44];
+const formatados = precos
+  .filter((preco) => preco > 0)
+  .map(formatarPreco);
+\end{minted}
+\let\listagemalvo\undefined
+\fonte{elaborado pelo autor.}
+\end{listing}
+
 Um programa orientado a eventos reage ao que acontece no ambiente externo: o
 clique num botão, a tecla digitada, a mensagem do servidor
 \cite[p. 86:1]{madsen2017}.
@@ -506,33 +557,22 @@ Por isso, a mesma \gls{montagem} da tela pode pertencer a dois
 
 A \gls{pf} se chama assim porque o programa consiste inteiramente de funções
 \cite[p. 1]{hughes1990}.
-São funções matemáticas: chamadas com os mesmos argumentos, dão sempre os
-mesmos resultados \cite[p. 26]{vanroy2009}.
+São funções puras, como a \texttt{formatarPreco} do Código \ref{code:precos-map}
+\cite[p. 26]{vanroy2009}.
 O componente do React segue essa ideia: é uma função que, idealmente, chamada
 com os mesmos argumentos, exibe a mesma tela \cite[p. 289:1]{lee2025}.
 A ideia costuma se resumir na fórmula UI = f(state), que não exige que o
 código da tela seja uma função só do estado: diz que o estado atual determina
 a tela \cite{abramov2024}.
 
-Uma função também pode receber outra como argumento.
-A função que recebe é de ordem superior, e a programação de ordem superior é o
-conjunto das técnicas que essa possibilidade abre \cite[p. 177]{vanroy2004}.
-O \emph{callback} é uma delas.
-Com as listas, a ordem superior toma o lugar do laço: o \texttt{map} calcula uma
-lista nova aplicando uma função a cada elemento da antiga, e o \texttt{filter} guarda
-os elementos para os quais uma função dá verdadeiro
-\cite[p. 190-191]{vanroy2004}.
-O \emph{fold} combina os elementos num valor só: a soma de uma lista se escreve
-como um padrão geral de recursão, o \emph{fold}, mais a parte própria do problema,
-a função que soma dois números \cite[p. 383]{hudak1989}.
+Além do \texttt{map} e do \texttt{filter}, o \emph{fold} combina os elementos de uma lista num
+valor só: a soma de uma lista se escreve como um padrão geral de recursão, o
+\emph{fold}, mais a parte própria do problema, a função que soma dois números
+\cite[p. 383]{hudak1989}.
 
-O laço \texttt{for} diz “o como” de uma transformação, e o \texttt{map} e o \texttt{filter} dizem
-“o quê”.
-O Código \ref{code:precos-for} formata os preços positivos de uma lista com
-o laço, que percorre os índices, testa cada preço e acrescenta o formatado a
-uma lista que começa vazia.
-O Código \ref{code:precos-map} faz o mesmo com o \texttt{filter} e o \texttt{map}, que
-recebem a função a aplicar, e a lista nova se define pelo que ela contém.
+No par dos preços, o laço \texttt{for} do Código \ref{code:precos-for} diz “o como”
+da transformação, e o \texttt{filter} e o \texttt{map} do Código \ref{code:precos-map}
+dizem “o quê”: a lista nova se define pelo que ela contém.
 É um passo de um modo a outro: o resultado não muda, e muda o que o código
 deixa à vista.
 
@@ -546,39 +586,6 @@ lambda complexas; no \texttt{map}, no \texttt{filter} e no \texttt{reduce}, a di
 significativa \cite[p. 6-7]{zid2024}.
 Nas respostas abertas, sete participantes preferem o código procedural por ser
 mais fácil de depurar \cite[p. 9]{zid2024}.
-
-\begin{listing}[htbp]
-\caption{\label{code:precos-for}Os preços positivos formatados com o laço \texttt{for}.}
-\def\listagemalvo{code:precos-for}%
-\begin{minted}[]{typescript}
-function formatarPreco(preco: number): string {
-  return "R$ " + preco.toFixed(2).replace(".", ",");
-}
-
-const precos = [50.45, 0, 20.99, 3.44];
-const formatados: string[] = [];
-for (let i = 0; i < precos.length; i++) {
-  if (precos[i] > 0) {
-    formatados.push(formatarPreco(precos[i]));
-  }
-}
-\end{minted}
-\let\listagemalvo\undefined
-\fonte{elaborado pelo autor.}
-\end{listing}
-
-\begin{listing}[htbp]
-\caption{\label{code:precos-map}Os mesmos preços formatados com o \texttt{filter} e o \texttt{map}, com a \texttt{formatarPreco} do Código~\ref{code:precos-for}.}
-\def\listagemalvo{code:precos-map}%
-\begin{minted}[]{typescript}
-const precos = [50.45, 0, 20.99, 3.44];
-const formatados = precos
-  .filter((preco) => preco > 0)
-  .map(formatarPreco);
-\end{minted}
-\let\listagemalvo\undefined
-\fonte{elaborado pelo autor.}
-\end{listing}
 \section{Programação reativa}
 \label{sec:programacao-reativa}
 

@@ -1,16 +1,31 @@
 #+title: vanroy2009: Van Roy (2009), Programming Paradigms for Dummies: What Every Programmer Should Know
 #+startup: overview
 
+* [[file:../modelos.org::Uma função pura, como a função matemática][modelos: Uma função pura, como a função matemática]], p. 26 (a função pura)
+- Frase: “Uma função pura, como a função matemática, dá sempre os mesmos
+  resultados quando chamada com os mesmos argumentos, e não muda (Van Roy,
+  2009, p. 26).”
+- Trecho: “Functions are mathematical functions: when called with the same
+  arguments, they always give the same results. Functions do not change.”
+  (p. 26)
+- Lido em: =acervo/vanroy2009-paradigms-dummies.pdf=, p. 18 do PDF (p. 26).
+- Observação: a fonte não diz “função pura”; o nome é o do verbete Função
+  pura do =GLOSSARY.md=, que se define por este trecho. Abre o capítulo
+  desde 2026-11-15, pela escada que o autor decidiu.
+- Conferido: 2026-11-15.
+
 * [[file:../modelos.org::A \[\[gls:pf\]\] se chama assim porque][modelos: A PF se chama assim porque]], p. 26 (funções matemáticas)
-- Frase: “São funções matemáticas: chamadas com os mesmos argumentos, dão
-  sempre os mesmos resultados (Van Roy, 2009, p. 26).”
+- Frase: “São funções puras, como a =formatarPreco= do Código [...] (Van
+  Roy, 2009, p. 26).” Até 2026-11-15, “São funções matemáticas: chamadas
+  com os mesmos argumentos, dão sempre os mesmos resultados”; a definição
+  subiu para o primeiro parágrafo do capítulo.
 - Trecho: “In functional programs, there is no notion of time. Functions
   are mathematical functions: when called with the same arguments, they
   always give the same results.” (p. 26)
 - Lido em: =acervo/vanroy2009-paradigms-dummies.pdf=, p. 18 do PDF (p. 26).
 - Observação: até 2026-11-01, o trecho vinha numa citação em bloco
   traduzida, com o resto do parágrafo (os organismos que crescem).
-- Conferido: 2026-11-01.
+- Conferido: 2026-11-15.
 
 * [[file:../modelos.org::Um /\[\[gls:paradigma\]\] de programação/ é uma abordagem][modelos: Um paradigma de programação é uma abordagem]], p. 10 (definição)
 - Frase: “Um /paradigma de programação/ é uma abordagem da programação
