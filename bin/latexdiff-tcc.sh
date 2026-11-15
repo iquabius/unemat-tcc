@@ -17,11 +17,12 @@
 # figura da cadeia parou o pdflatex ("A node must have a (possibly empty)
 # label text", pesquisa de 2026-10-24); com ele, a figura velha sai
 # comentada e a nova inteira, e o bin/figura-no-latexdiff.py mostra as duas
-# (abaixo). O git latexdiff do readme.org repete o --packages e o
-# PICTUREENV, sem as siglas, as figuras, as listagens, o ¶ das quebras
-# com a fusão da removida, os marcadores do realce, a troca dos comandos
-# de fonte, a marca dos verbetes do glossário, o \pergunta seguro e o
-# nome do rótulo que saiu no \ref apagado; lá, o
+# (abaixo). O git latexdiff do readme.org repete o --packages, o
+# --append-textcmd=fonte e o PICTUREENV, sem as siglas, as figuras, as
+# listagens, a troca da forma antiga da linha da fonte pelo \fonte, o ¶
+# das quebras com a fusão da removida, os marcadores do realce, a troca
+# dos comandos de fonte, a marca dos verbetes do glossário, o \pergunta
+# seguro e o nome do rótulo que saiu no \ref apagado; lá, o
 # --exclude-safecmd=realce deixa o \realce fora do \DIFadd, e o trecho que
 # só ganhou o realce sai apagado e reescrito.
 #
@@ -141,6 +142,12 @@
 # rótulo (dc) no lugar da sigla. A classe só redefine ali o \gls e o
 # \glspl (\pdfstringdefDisableCommands), e o \Gls e o \Glspl continuam
 # dando o rótulo, com ou sem o latexdiff.
+#
+# Linha da fonte (\fonte{...} da unemat-comp.cls): como comando que o
+# latexdiff não conhece, a fonte velha ia para um comentário %DIFDELCMD e
+# sumia do PDF, e só a nova aparecia, sem marca. Declarado comando de texto
+# (--append-textcmd), ele fica fora da marca, e o argumento sai com as
+# palavras apagadas e acrescentadas, como o texto corrido.
 set -euo pipefail
 MOTOR=${3:-pdflatex}
 case "$#:$MOTOR" in
@@ -165,17 +172,34 @@ copiar() {  # os .tex do diretório de $1 em $2, com os subdiretórios
 }
 copiar "$1" "$TMP/velho"
 copiar "$2" "$TMP/novo"
+# A linha da fonte que o bin/listagens-org.el escrevia antes do \fonte,
+# sozinha na linha, passa ao \fonte com o mesmo texto: o .tex exportado
+# antes dele e o exportado depois dizem a mesma fonte, e a diferença de
+# forma junta a fonte ao bloco do minted mudado, e o
+# bin/listagem-no-latexdiff.py deixa de casar o par. Entre duas versões de
+# antes do \fonte, a classe não o define, e o preâmbulo ganha (no awk
+# abaixo) um \fonte que imprime a forma antiga. A troca vale só para a
+# linha seguida de um \end{listing} ou de um \end{listing*}, onde o
+# exportador a punha: na saída dele, o \end{minted} vem antes, e a linha
+# que uma listagem mostra como código fica como está. O script não
+# reconhece os ambientes literais: o código que mostre a linha seguida de
+# um \end{listing} também se troca.
+find "$TMP" -name '*.tex' -exec perl -0777 -i -pe '
+    s/^\{\\centering\\small Fonte: (.*)\\par\}\n(?=\\end\{listing\*?\})/\\fonte{$1}\n/mg' {} +
 # De dentro do temporário, para o erro dar o arquivo como ./velho/... ou
 # ./novo/...: o lado do latexdiff, e depois dele o caminho a partir do tcc.tex.
 (cd "$TMP" && find . -name '*.tex' -exec "$BIN/realce-no-latexdiff.py" antes {} +)
 find "$TMP" -name '*.tex' -exec "$BIN/fonte-no-latexdiff.py" antes {} +
 
 latexdiff --flatten --packages=biblatex --config="$PICT" --config="$SIGLAS" \
-    --append-safecmd='TCC[a-z]+|pergunta' \
+    --append-safecmd='TCC[a-z]+|pergunta' --append-textcmd=fonte \
     "$TMP/velho/$(basename "$1")" "$TMP/novo/$(basename "$2")" |
   "$BIN/fonte-no-latexdiff.py" depois |
   "$BIN/realce-no-latexdiff.py" depois |
   awk '/^\\begin\{document\}/ && !feito {
+    print "%DIF FONTE DE ANTES DO \\fonte (bin/latexdiff-tcc.sh)"
+    print "\\providecommand{\\fonte}[1]{{\\centering\\small Fonte: #1\\par}}"
+    print "%DIF FIM DA FONTE"
     print "%DIF FUNDO NO LUALATEX (bin/latexdiff-tcc.sh)"
     print "\\usepackage{iftex}"
     print "\\ifLuaTeX"

@@ -112,7 +112,12 @@ tira ou enfraquece um elo se pergunta antes.
   `.dir-locals.el`, e o `#+CAPTION` sobre o `#+begin_export` é
   ignorado. A legenda sai em cima, como a das imagens, porque o
   `special-block` está em `org-latex-caption-above` no
-  `.dir-locals.el`; as bibliotecas TikZ ficam no `texto/latex/tcc.tex`. O
+  `.dir-locals.el`; as bibliotecas TikZ ficam no `texto/latex/tcc.tex`. A
+  linha da fonte, dentro do `#+begin_export latex` e depois do
+  `tikzpicture`, é o `\fonte{...}` da `texto/latex/unemat-comp.cls`
+  (`\fonte{elaborado pelo autor.}`, ou `\fonte{adaptado de ...}` na
+  figura adaptada), que lhe dá o mesmo espaço da tabela e do código; o
+  `\small Fonte:` escrito à mão fica mais perto da figura. O
   latexdiff não marca dentro do `tikzpicture` (`PICTUREENV` do
   `bin/latexdiff-tcc.sh`, pesquisa de 2026-10-24), e no PDF do latexdiff o
   `bin/figura-no-latexdiff.py` mostra a figura alterada duas vezes, a velha

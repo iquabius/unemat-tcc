@@ -404,7 +404,32 @@
 % Hifenização de nomes que o padrão quebra errado.
 \hyphenation{Type-Script Java-Script}
 
-\captionsetup{labelsep=endash, font={stretch=1}, position=top}
+% Os espaços em volta da ilustração: a NBR 14724:2024 não os fixa, e os
+% TCCs, as dissertações e as teses brasileiras do acervo, medidos em
+% 2026-11-14, deixam pouco mais de meia linha entre o título e a
+% ilustração e cerca de uma linha simples entre ela e a fonte. O skip do
+% caption dá o primeiro, cerca de 9 pt de branco com o descendente do
+% título (e o \lineskip, fora do quadro do código); o \fonte, o segundo,
+% cerca de 12 pt, em \small e centrada, igual na
+% figura, na tabela e no código, sem o espaço que o minted e o parágrafo
+% deixam antes dela.
+\captionsetup{labelsep=endash, font={stretch=1}, position=top, skip=7pt}
+\newlength{\fonteskip}
+\setlength{\fonteskip}{12pt}
+\newcommand{\fonte}[1]{%
+  \par\removelastskip\nointerlineskip\vspace{\fonteskip}%
+  {\centering\small Fonte: #1\par}}
+% O fancyvrb, sob o minted, cerca o quadro com o \topsep e o \parskip de
+% uma lista, e redefine o \topsep ao montá-la (\@listi), por cima de
+% qualquer \setlength feito antes; dentro do Código, o espaço fica com o
+% skip do caption e o \fonte. O listparameters roda depois que o fancyvrb
+% monta a lista e antes do espaço. O listing* é o do :float multicolumn.
+\RequirePackage{etoolbox}
+\newcommand{\listagem@semlista}{\setminted{listparameters={%
+  \setlength{\topsep}{0pt}\setlength{\partopsep}{0pt}%
+  \setlength{\parskip}{0pt}}}}
+\AtBeginEnvironment{listing}{\listagem@semlista}
+\AtBeginEnvironment{listing*}{\listagem@semlista}
 \DeclareCaptionListFormat{figura}{\figurename~#2~--}
 \DeclareCaptionListFormat{tabela}{\tablename~#2~--}
 \DeclareCaptionListFormat{codigo}{\listingname~#2~--}

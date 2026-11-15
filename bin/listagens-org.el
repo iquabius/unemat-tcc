@@ -243,8 +243,9 @@ os includes, e guarda os rótulos e os #+NAME desses includes."
 ;;
 ;;   #+ATTR_LATEX: :fonte "elaborado pelo autor."
 ;;
-;; põe "{\centering\small Fonte: elaborado pelo autor.\par}" antes do
-;; \end{listing}, centrada como a das figuras, que têm \centering. O valor
+;; põe "\fonte{elaborado pelo autor.}" antes do \end{listing}: o comando da
+;; unemat-comp.cls centra a linha e lhe dá o mesmo espaço acima que na
+;; figura e na tabela, sem o que o minted deixa depois do quadro. O valor
 ;; vai ao LaTeX como está, sem passar pelo Org: um %, um & ou uma citação
 ;; se escrevem em LaTeX (\%, \cite{...}). O bloco sem o atributo sai como o
 ;; ox-latex o faz; com o atributo e sem legenda, não há listing, e a
@@ -262,7 +263,7 @@ os includes, e guarda os rótulos e os #+NAME desses includes."
       (unless (string-match "\\\\end{listing\\*?}[ \t\n]*\\'" saida)
         (user-error "Listagem: :fonte \"%s\" num bloco sem legenda" fonte))
       (concat (substring saida 0 (match-beginning 0))
-              "{\\centering\\small Fonte: " fonte "\\par}\n"
+              "\\fonte{" fonte "}\n"
               (substring saida (match-beginning 0))))))
 
 (advice-add 'org-latex-src-block :around #'listagens-org--fonte)

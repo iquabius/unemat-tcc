@@ -45,7 +45,11 @@ compila nos dois motores o \\glsdesc do corpo, que imprime a descrição
 marcada fora da lista do glossário. O GlossarioQueContinua compila
 uma descrição nova que passa à página seguinte com o preâmbulo do montar
 dele, e confere que a página da continuação entra no PDF só com as
-páginas alteradas. O CorDaPalavraPintada, sem o
+páginas alteradas. O FonteMudada muda o argumento de dois \\fonte, com um
+parágrafo apagado entre eles, e o FonteDaFormaAntigaParaANova é o PDF
+entre dois marcos, com a linha da fonte que passou ao \\fonte; os dois
+compilam nos dois motores, com o \\fonte lido da unemat-comp.cls. O
+CorDaPalavraPintada, sem o
 latexdiff, confere a cor da palavra pintada no nó de texto branco e no
 de texto preto.
 
@@ -222,6 +226,202 @@ class EmphLongoApagado(Latexdiff):
 
     def test_compila_sem_sair_pela_margem(self):
         self.assertNotIn("Overfull \\hbox", self.compila())
+
+
+# O \fonte da unemat-comp.cls, lido dela, com o \par e o \vspace, que não
+# compilariam dentro do \sout se a marca cobrisse o comando inteiro.
+CLASSE = Path(__file__).resolve().parent.parent / "texto/latex/unemat-comp.cls"
+FONTE_PREAMBULO = re.search(
+    r"^\\newlength\{\\fonteskip\}\n.*?\{\\centering\\small Fonte: #1\\par\}\}\n",
+    CLASSE.read_text(encoding="utf-8"), re.M | re.S)[0]
+
+
+def duas_fontes(primeira, meio, segunda):
+    return documento(f"""\
+    \\begin{{figure}}
+    \\caption{{A primeira.}}
+    \\centering
+    Conteúdo da primeira.
+    \\fonte{{{primeira}}}
+    \\end{{figure}}
+    {meio}
+    \\begin{{table}}
+    \\caption{{A segunda.}}
+    \\centering
+    Conteúdo da segunda.
+    \\fonte{{{segunda}}}
+    \\end{{table}}
+    """, FONTE_PREAMBULO)
+
+
+class FonteMudada(Latexdiff):
+    """As duas fontes mudadas e o parágrafo entre elas apagado. Sem o
+    --append-textcmd=fonte, a fonte velha vai para um comentário e some do
+    PDF; com ele, o casamento de comandos de texto que o
+    bin/fonte-no-latexdiff.py descreve poderia pôr o \\par entre as duas
+    dentro do argumento de uma, e o PDF não compilaria."""
+    CASO = (duas_fontes("elaborado pelo autor.",
+                        "\nUm parágrafo que sai inteiro.\n",
+                        "o autor, com as buscas de 2 de outubro."),
+            duas_fontes("adaptado de Fulano (2020, p. 3).", "",
+                        "o autor, com as buscas de 9 de outubro."))
+
+    def test_compila_nos_dois_motores(self):
+        self.compila()
+        self.compila(motor="lualatex")
+
+    def test_so_o_argumento_leva_a_marca(self):
+        texto = sem_comentarios(self.tex)
+        self.assertEqual(texto.count("\\fonte{"), 2)
+        self.assertNotRegex(texto, r"\\DIF(?:add|del)(?:FL)?\{\\fonte")
+        for marca in ("\\DIFdelFL{elaborado pelo autor}",
+                      "\\DIFaddFL{adaptado de Fulano", "\\DIFdelFL{2 }",
+                      "\\DIFaddFL{9 }"):
+            self.assertIn(marca, texto)
+
+
+def tres_fontes(listagem, figura, tabela):
+    return documento(f"""\
+    \\begin{{figure}}
+    \\caption{{O código.}}
+    Conteúdo do código.
+    {listagem}
+    \\end{{figure}}
+    \\begin{{figure}}
+    \\caption{{A figura.}}
+    \\centering
+    Conteúdo da figura.
+
+    {figura}
+    \\end{{figure}}
+    \\begin{{table}}
+    \\caption{{A tabela.}}
+    \\centering
+    Conteúdo da tabela.
+
+    {tabela}
+    \\end{{table}}
+    """, FONTE_PREAMBULO)
+
+
+class FonteDaFormaAntigaParaANova(Latexdiff):
+    """O PDF entre dois marcos: as três formas de antes do \\fonte (a do
+    bin/listagens-org.el, a escrita à mão na figura e a da tabela do
+    apêndice) no lado velho, e o \\fonte com o mesmo texto no novo.
+    Nenhuma das três fica logo antes de um \\end{listing}, e o script não
+    as troca; o caso confere que o documento compila."""
+    CASO = (tres_fontes("{\\centering\\small Fonte: elaborado pelo autor.\\par}",
+                        "\\small Fonte: elaborado pelo autor.",
+                        "Fonte: o autor, com as buscas de 2 de outubro."),
+            tres_fontes("\\fonte{elaborado pelo autor.}",
+                        "\\fonte{elaborado pelo autor.}",
+                        "\\fonte{o autor, com as buscas de 2 de outubro.}"))
+
+    def test_compila_nos_dois_motores(self):
+        self.compila()
+        self.compila(motor="lualatex")
+
+
+def listagem(codigo, fonte, preambulo=FONTE_PREAMBULO):
+    return documento(f"""\
+    \\begin{{listing}}[htbp]
+    \\caption{{O relógio.}}
+    \\begin{{minted}}[]{{html}}
+    <script>
+      let n = {codigo};
+    </script>
+    \\end{{minted}}
+    {fonte}
+    \\end{{listing}}
+    """, "\\usepackage{minted}\n\\usepackage{xcolor}\n\\usepackage{tikz}\n"
+         + preambulo)
+
+
+class ListagemDaFormaAntigaComCodigoMudado(Latexdiff):
+    """A primeira exportação depois do \\fonte: a fonte passa da forma que
+    o bin/listagens-org.el escrevia antes ao \\fonte, e o código muda junto.
+    Sem a troca da forma antiga nas cópias, o latexdiff junta a fonte ao
+    bloco do minted, e o bin/listagem-no-latexdiff.py deixa o código velho
+    num comentário, fora do PDF."""
+    CASO = (listagem("0", "{\\centering\\small Fonte: elaborado pelo autor.\\par}"),
+            listagem("1", "\\fonte{elaborado pelo autor.}"))
+
+    def test_uma_listagem_comparada(self):
+        texto = sem_comentarios(self.tex)
+        self.assertEqual(texto.count("\\DIFlstinicio{"), 1)
+        self.assertNotIn("\\begin{minted}", texto)
+        self.assertEqual(texto.count("\\fonte{elaborado pelo autor.}"), 1)
+
+    def test_compila_nos_dois_motores(self):
+        self.compila()
+        self.compila(motor="lualatex")
+
+
+class FonteAntigaDentroDoCodigo(Latexdiff):
+    """Uma listagem de LaTeX que mostra a linha da forma antiga como
+    código: fora da posição do exportador, logo antes do \\end{listing},
+    a linha fica como está."""
+    CASO = (documento("""\
+        \\begin{minted}{latex}
+        {\\centering\\small Fonte: exemplo.\\par}
+        \\end{minted}
+
+        Texto antes.
+        """, "\\usepackage{minted}\n" + FONTE_PREAMBULO),
+            documento("""\
+        \\begin{minted}{latex}
+        {\\centering\\small Fonte: exemplo.\\par}
+        \\end{minted}
+
+        Texto depois.
+        """, "\\usepackage{minted}\n" + FONTE_PREAMBULO))
+
+    def test_codigo_fica_como_esta(self):
+        self.assertIn("{\\centering\\small Fonte: exemplo.\\par}", self.tex)
+        self.assertNotIn("\\fonte{exemplo.}", self.tex)
+
+
+def listagem_que_mostra_a_fonte(texto):
+    return documento(f"""\
+    \\begin{{listing}}[htbp]
+    \\caption{{O código.}}
+    \\begin{{minted}}[]{{latex}}
+    {{\\centering\\small Fonte: exemplo.\\par}}
+    \\end{{minted}}
+    {{\\centering\\small Fonte: elaborado pelo autor.\\par}}
+    \\end{{listing}}
+
+    {texto}
+    """, "\\usepackage{minted}\n\\usepackage{xcolor}\n\\usepackage{tikz}\n"
+         + FONTE_PREAMBULO)
+
+
+class FonteAntigaNaUltimaLinhaDoCodigo(Latexdiff):
+    """A linha da forma antiga como última linha do código de uma
+    listagem: o \\end{minted} fica entre ela e o \\end{listing}, e só a
+    fonte da listagem passa ao \\fonte."""
+    CASO = (listagem_que_mostra_a_fonte("Texto antes."),
+            listagem_que_mostra_a_fonte("Texto depois."))
+
+    def test_so_a_fonte_da_listagem_trocada(self):
+        self.assertIn("{\\centering\\small Fonte: exemplo.\\par}", self.tex)
+        self.assertNotIn("\\fonte{exemplo.}", self.tex)
+        self.assertIn("\\fonte{elaborado pelo autor.}", self.tex)
+
+
+class ListagemEntreVersoesDeAntesDoFonte(Latexdiff):
+    """Dois marcos de antes do \\fonte: a classe de nenhum dos dois o
+    define, e a forma antiga, trocada pelo \\fonte nas cópias, só compila
+    com o \\fonte que o preâmbulo do latexdiff dá."""
+    CASO = (listagem("0", "{\\centering\\small Fonte: elaborado pelo autor.\\par}", ""),
+            listagem("1", "{\\centering\\small Fonte: elaborado pelo autor.\\par}", ""))
+
+    def test_uma_listagem_comparada(self):
+        self.assertEqual(sem_comentarios(self.tex).count("\\DIFlstinicio{"), 1)
+
+    def test_compila_nos_dois_motores(self):
+        self.compila()
+        self.compila(motor="lualatex")
 
 
 class FiguraTikzAlterada(Latexdiff):

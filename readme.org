@@ -173,7 +173,7 @@
    latexdiff para o minted com a configuração =PICTUREENV=. Além disso
    desativamos a visualização do PDF depois da compilação do =latexmk=.
 
-   Três opções são necessárias:
+   Quatro opções são necessárias:
 
    - =--main texto/latex/tcc.tex=: sem ela o =git-latexdiff= tenta
      adivinhar o arquivo principal e desiste quando encontra mais de um
@@ -190,6 +190,11 @@
      =\DIFadd=, onde o =\hl= do soul para com “Leaders not followed by proper
      glue”. Fora da lista, o trecho realçado compila, mas sai apagado e
      reescrito, mesmo quando só ganhou o realce.
+   - =--append-textcmd=fonte=: o =latexdiff= não conhece o =\fonte= da
+     classe, e, na linha da fonte mudada, a velha iria para um comentário
+     =%DIFDELCMD= e sairia do PDF. Como comando de texto, o
+     =\fonte= fica fora da marca, e o argumento sai com as palavras
+     apagadas e acrescentadas.
 
    O =git-latexdiff= compila numa cópia em =/tmp=, de onde o
    =texto/latex/latexmkrc= não acha o =texto/.venv= do repositório, e o
@@ -207,6 +212,7 @@
      --main texto/latex/tcc.tex \
      --packages=biblatex \
      --exclude-safecmd=realce \
+     --append-textcmd=fonte \
      --config="PICTUREENV=(?:picture|DIFnomarkup|minted|tikzpicture)[\w\d*@]*" \
      --no-view \
      --output texto/pdf/latexdiff.pdf \
@@ -224,8 +230,9 @@
    apagado pode casar com outro acrescentado
    parágrafos adiante, numa saída que não compila, a figura TikZ que
    mudou sai igual a uma que não mudou, a listagem de código que mudou
-   sai sem marca, com a nova inteira e a velha num comentário, o
-   verbete do glossário
+   sai sem marca, com a nova inteira e a velha num comentário, a linha
+   da fonte que passou da forma antiga do exportador ao =\fonte= sai
+   apagada e acrescentada, com o mesmo texto, o verbete do glossário
    pós-textual que mudou sai com a descrição nova e sem marca, e a
    pergunta de pesquisa cujo enunciado mudou sai só com o rótulo novo,
    sem marca, e o velho fica num comentário. A referência apagada a um
@@ -264,10 +271,11 @@
    comentário da linguagem (=// #region listagem=, =<!-- #region listagem -->=),
    que saem de fora; o resto do arquivo (o comentário do cabeçalho, com a origem
    e a conferência do código, ou uma declaração que o exemplo usa, por exemplo)
-   não aparece no texto. O =:fonte= escreve a linha "Fonte:" da ABNT,
-   centrada, antes do =\end{listing}=; o valor vai ao LaTeX como está. Trecho
-   que falta, repetido ou vazio, caminho ou =:trecho= sem aspas, =:trecho= com
-   =:lines= e =:fonte= num bloco sem =#+CAPTION= param a exportação. Os dois vêm
+   não aparece no texto. O =:fonte= escreve a linha "Fonte:" da ABNT pelo
+   =\fonte{...}= da =texto/latex/unemat-comp.cls=, antes do =\end{listing}=;
+   o valor vai ao LaTeX como está. Trecho que falta, repetido ou vazio,
+   caminho ou =:trecho= sem aspas, =:trecho= com =:lines= e =:fonte= num
+   bloco sem =#+CAPTION= param a exportação. Os dois vêm
    de =bin/listagens-org.el=, que o =.dir-locals.el= carrega ao abrir um Org de
    =texto/= e o =bin/exportar-org.sh= carrega por conta própria. O latexdiff ao
    vivo e o =bin/dividir-texto.py montar= reexportam o capítulo quando só o

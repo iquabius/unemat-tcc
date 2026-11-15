@@ -217,7 +217,9 @@ Continuam valendo:
 - as cores e os estilos no `texto/latex/tcc.tex` (regra 1), com nomes
   próprios da figura, sem redefinir os das outras;
 - o texto dos nós legível pelo latexdiff (regra 12);
-- a linha "Fonte: adaptado de Autor (ano, p. N)." sob a figura.
+- a linha "Fonte: adaptado de Autor (ano, p. N)." sob a figura, pelo
+  `\fonte{adaptado de ...}` da `texto/latex/unemat-comp.cls`
+  (`texto/AGENTS.md`).
 
 O caso de referência é o protótipo de
 `tmp/prototipos/2026-11-14-linguagens-paradigmas-conceitos/`, no

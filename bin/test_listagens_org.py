@@ -177,8 +177,8 @@ class Fonte(Base):
         self.assertEqual(rc, 0, err)
         # Entre o minted e a fonte, só o fim do \listagemalvo do bloco.
         self.assertIn("\\end{minted}\n\\let\\listagemalvo\\undefined\n"
-                      "{\\centering\\small Fonte: elaborado pelo"
-                      " autor.\\par}\n\\end{listing}", tex)
+                      "\\fonte{elaborado pelo autor.}\n\\end{listing}",
+                      tex)
 
     def test_bloco_sem_fonte_fica_como_o_ox_latex_faz(self):
         rc, tex, err = self.exportar(
@@ -456,7 +456,7 @@ class DirLocals(Base):
             capture_output=True, text=True)
         self.assertEqual(r.returncode, 0, r.stderr)
         saida = tex.read_text()
-        self.assertIn("Fonte: elaborado pelo autor.", saida)
+        self.assertIn("\\fonte{elaborado pelo autor.}", saida)
         self.assertNotIn("declare", saida)
 
 
