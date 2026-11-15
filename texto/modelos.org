@@ -39,6 +39,19 @@ trabalhos relacionados.
   [[cites:&abelson2022 p. 48-49 e 63;&vanroy2004 p. 178]], e a função devolvida
   não é, só por isso, um /callback/: nenhuma função a recebeu para chamá-la.
 
+  Os dois Códigos escrevem as funções de dois jeitos.
+  A =formatarPreco= se declara com a palavra-chave =function= e um nome, e a
+  função passada ao =filter= é uma função de seta, escrita com ~=>~
+  [[cite:ecma2015][seção 14.2]].
+  O corpo da seta vai entre chaves quando tem comandos, e então o valor se
+  devolve com =return=, como no corpo da =formatarPreco=; sem as chaves, o corpo
+  é uma expressão, cujo valor a seta devolve sozinha, como em ~(preco) => preco
+  > 0~ [[cite:ecma2015][seção 14.2 e 14.2.15]].
+  Nas listagens do autor e nas adaptadas, a função sem nome passada como
+  argumento se escreve com a seta, e sem as chaves quando o corpo é uma
+  expressão; só o gerador, =function*=, que não tem forma de seta
+  [[cite:ecma2015][seção 14.2.1 e 14.4]], se escreve com a palavra-chave.
+
   #+CAPTION: Os preços positivos formatados com o laço \texttt{for}.
   #+NAME: code:precos-for
   #+ATTR_LATEX: :fonte "elaborado pelo autor."

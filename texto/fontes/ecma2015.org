@@ -15,6 +15,48 @@
   que fala de /jobs/.
 - Conferido: 2026-11-15.
 
+* [[file:../modelos.org::Os dois Códigos escrevem as funções][modelos: Os dois Códigos escrevem as funções]], seção 14.2 e 14.2.15 (a função de seta)
+- Frase: “[...] a função passada ao =filter= é uma função de seta, escrita
+  com ~=>~ (Ecma International, 2015, seção 14.2). O corpo da seta vai entre
+  chaves quando tem comandos, e então o valor se devolve com =return=, como
+  no corpo da =formatarPreco=; sem as chaves, o corpo é uma expressão, cujo
+  valor a seta devolve sozinha, como em ~(preco) => preco > 0~ (Ecma
+  International, 2015, seção 14.2 e 14.2.15).”
+- Trecho: “ArrowFunction : ArrowParameters [no LineTerminator here] =>
+  ConciseBody”; “ConciseBody : [lookahead ≠ {] AssignmentExpression | {
+  FunctionBody }” (seção 14.2, “Syntax”); “ConciseBody :
+  AssignmentExpression 1. Let exprRef be the result of evaluating
+  AssignmentExpression. [...] 4. Return Completion{[[type]]: return,
+  [[value]]: exprValue, [[target]]: empty}.” (seção 14.2.15,
+  “EvaluateBody”)
+- Lido em: =acervo/ecma2015-ecmascript-2015-spec.pdf=, p. 244 e 247
+  impressas.
+- Observação: a especificação dá a gramática e a avaliação, e não diz
+  “comandos” nem “expressão” com essas palavras; a frase traduz o
+  =FunctionBody= e o =AssignmentExpression=.
+- Conferido: 2026-11-15.
+
+* [[file:../modelos.org::Os dois Códigos escrevem as funções][modelos: Os dois Códigos escrevem as funções]], seção 14.2.1 e 14.4 (o gerador sem seta)
+- Frase: “Nas listagens do autor e nas adaptadas, a função sem nome passada
+  como argumento se escreve com a seta, e sem as chaves quando o corpo é
+  uma expressão; só o gerador, =function*=, que não tem forma de seta (Ecma
+  International, 2015, seção 14.2.1 e 14.4), se escreve com a
+  palavra-chave.”
+- Trecho: “It is a Syntax Error if ConciseBody Contains YieldExpression is
+  true.” (seção 14.2.1, “Static Semantics: Early Errors”); a gramática do
+  =GeneratorExpression= começa por =function *= (seção 14.4, “Generator
+  Function Definitions”).
+- Lido em: =acervo/ecma2015-ecmascript-2015-spec.pdf=, p. 244 e 250
+  impressas.
+- Observação: a regra das listagens é do trabalho (decisão 9 do autor, de
+  2026-11-15), conferida nos arquivos de =texto/codigo/= fora do
+  =vendor/= em 2026-11-15: nenhum tem =function= anônima, e o único
+  =function*= é o =Effect.gen(function* () {...})= do
+  =cronometro-sequencial-effect.html=. As cópias de fonte usam declarações
+  com nome (=cronometro-callbacks.js=) e o método abreviado
+  (=success(response) {= no =callbacks-aninhados.js=).
+- Conferido: 2026-11-15.
+
 * [[file:../modelos.org::Na classificação de \[\[textcite:vanroy2009\]\[p. 14\]\]][modelos: Na classificação de Van Roy (2009, p. 14)]], seção 4.2.1 (os objetos por protótipo)
 - Frase: “Uma delas está na base dos objetos: os do JavaScript não se
   baseiam em classes, como os do Java, e cada um herda do protótipo do

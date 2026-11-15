@@ -33,6 +33,19 @@ Devolver uma função como resultado é outra técnica de ordem superior
 \cites[][ p. 48-49 e 63]{abelson2022}[][ p. 178]{vanroy2004}, e a função devolvida
 não é, só por isso, um \emph{callback}: nenhuma função a recebeu para chamá-la.
 
+Os dois Códigos escrevem as funções de dois jeitos.
+A \texttt{formatarPreco} se declara com a palavra-chave \texttt{function} e um nome, e a
+função passada ao \texttt{filter} é uma função de seta, escrita com \texttt{=>}
+\cite[seção 14.2]{ecma2015}.
+O corpo da seta vai entre chaves quando tem comandos, e então o valor se
+devolve com \texttt{return}, como no corpo da \texttt{formatarPreco}; sem as chaves, o corpo
+é uma expressão, cujo valor a seta devolve sozinha, como em \texttt{(preco) => preco
+  > 0} \cite[seção 14.2 e 14.2.15]{ecma2015}.
+Nas listagens do autor e nas adaptadas, a função sem nome passada como
+argumento se escreve com a seta, e sem as chaves quando o corpo é uma
+expressão; só o gerador, \texttt{function*}, que não tem forma de seta
+\cite[seção 14.2.1 e 14.4]{ecma2015}, se escreve com a palavra-chave.
+
 \begin{listing}[htbp]
 \caption{\label{code:precos-for}Os preços positivos formatados com o laço \texttt{for}.}
 \def\listagemalvo{code:precos-for}%
