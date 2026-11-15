@@ -1,0 +1,26 @@
+#+title: halbwachs1991: Halbwachs et al. (1991), The Synchronous Data Flow Programming Language LUSTRE
+#+startup: overview
+
+* [[file:../modelos.org::Entre os programas orientados a eventos,][modelos: Entre os programas orientados a eventos,]], p. 1305 (o sentido estrito de reativo)
+- Frase: “Para os autores da linguagem síncrona Lustre, essa interface só
+  é reativa quando o tempo de resposta exigido é muito curto (Halbwachs et
+  al., 1991, p. 1305).”
+- Trecho: “Reactive systems have been defined as computing systems which
+  continuously interact with a given physical environment, when this
+  environment is unable to synchronize logically with the system (for
+  instance it cannot wait). [...] and from interactive systems which
+  interact continuously with environments that possess synchronization
+  capabilities (for instance operating systems). Reactive systems apply
+  mainly to automatic process control and monitoring, and signal
+  processing, — but also to systems such as communication protocols and
+  man-machine interfaces when required response times are very small.”
+  (seção 1, “Introduction”)
+- Lido em: =acervo/halbwachs1991-lustre.pdf=, a versão depositada no HAL,
+  p. 2 do PDF (p. 1 da versão).
+- Observação: a página 1305 é a primeira do artigo nos Proceedings of the
+  IEEE, onde a introdução começa; a versão do HAL tem paginação própria.
+  “Essa interface” retoma a “interface entre a pessoa e a máquina” da
+  frase de Berry (1989). A distinção é da introdução, sobre os sistemas
+  reativos em geral, e não da linguagem: por isso a frase a atribui aos
+  autores da Lustre, e não à Lustre.
+- Conferido: 2026-11-15.
