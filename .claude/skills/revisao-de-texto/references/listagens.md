@@ -10,10 +10,8 @@ tcc-9gy2). Como a ferramenta funciona (o `#+INCLUDE` com `:trecho` e
 `readme.org`, seção "Listagens de código", e a regra curta, no
 `texto/AGENTS.md` (item da listagem de código).
 
-Em 2026-11-14, três listagens do texto ainda não seguem tudo: o
-`precos-for.ts`, o `precos-map.ts` e o `cronometro-callbacks.js` não
-registram no cabeçalho como foram conferidos, e o `precos-map.ts` não
-está como o Prettier o deixa.
+Em 2026-11-15, uma listagem do texto ainda não segue tudo: o
+`cronometro-callbacks.js` não registra no cabeçalho como foi conferido.
 
 ## O arquivo
 
