@@ -726,9 +726,12 @@ atividade; facilita ou dificulta sem dizer a atividade
 
 **Conceito**:
 Elemento primitivo de programação de que se compõem os paradigmas (Van Roy,
-2009): registro, *closure*, estado nomeado, concorrência. Os modelos de
-programação usam os mesmos conceitos; o que muda são as abstrações (ADR
-0021).
+2009, p. 12-13): registro, *closure*, estado nomeado, concorrência. Os
+conceitos são a matéria-prima das abstrações (Van Roy e Haridi, 2004, p.
+xviii), e o trabalho distingue dois níveis: os conceitos que o TypeScript
+oferece, os mesmos em todas as tecnologias, e a parte deles que cada
+modelo de programação usa, com as abstrações que as bibliotecas
+constroem sobre ela (decisão do autor de 2026-11-14).
 _Avoid_: conceito para tema da revisão (tema) ou para recurso de uma
 tecnologia, como a reconciliação do React ou o *signal* (abstração)
 
@@ -738,7 +741,10 @@ muda a notação (Green e Blackwell, 1998): o *callback* registrado, o
 componente reexecutado, o *signal*, o *hook*. A abstração linguística
 ganha sintaxe própria, traduzida para a linguagem núcleo; o *signal* é
 abstração sem sintaxe própria, escrito como chamada de função (Van Roy e
-Haridi, 2004).
+Haridi, 2004); o trabalho o lê como uma abstração de dados com estado
+nomeado, como o objeto de Van Roy (2009, p. 30), e não como um conceito
+da linguagem, embora Salvaneschi et al. (2017) o chamem de "language
+concept" (decisão do autor de 2026-11-14).
 _Avoid_: conceito (o elemento primitivo de que se compõem os paradigmas);
 recurso; abstração para o modelo de programação
 
