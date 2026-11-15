@@ -835,6 +835,28 @@ Trechos que saíram da introdução ou não couberam nela, guardados em
 | Lee, Ahn e Yi 2025 | ao alterar o estado, o React faz o Check "by invoking the component body again. If the state whose setter function is called is actually modified, the component re-renders" | 289:6 | conferido em 2026-10-09 | re-renderização (intro.org, §9); o componente reexecuta, e só re-renderiza se o estado mudou |
 | Lee, Ahn e Yi 2025 | Tabela 2, "Comparison of reactive UI frameworks": "Re-read Spec." é Yes no React, Preact, Dioxus e SwiftUI, e No no Solid, Leptos, Angular, Vue e Svelte; atualização "Queued" no React | 289:38 | conferido em 2026-10-09 | React × Solid (intro.org, §20) |
 
+### O modelo de computação do JavaScript e a contestação
+
+Lidos no PDF em 2026-11-14 e 2026-11-15, na reescrita da seção
+"Paradigma e modelo de programação" de `texto/modelos.org`. São os
+trechos que a seção não cita; os que ela cita estão em
+`texto/fontes/<chave>.org`. Páginas: Kiss 2014, impressa = PDF − 6;
+Michaelson 2020 e Reynders et al. 2020, a paginação do periódico na
+versão do arXiv; Bierman et al. 2014, impressa = PDF + 256.
+
+| Fonte | Trecho | Onde | Uso |
+|---|---|---|---|
+| Van Roy e Haridi 2004 (`vanroy2004`) | o modelo de computação núcleo é "the kernel language and the data structures it manipulates" | p. 37 | chamar de "modelo de computação do JavaScript" o que nenhuma fonte formalizou é inferência do trabalho; o λJS de Guha et al. (2010), núcleo formal do JavaScript, fica **sem PDF** |
+| Van Roy e Haridi 2004 | a abstração linguística se traduz para a linguagem núcleo, com "classes (class)" entre os exemplos; o açúcar sintático "does not provide a new abstraction" | p. 39-40 | por que o texto diz "construções sintáticas que se traduzem para JavaScript", e não abstração linguística nem açúcar: o JSX do React é açúcar para `React.createElement` (subseção "Documentações"), e o do Solid se compila em *templates* do DOM |
+| Van Roy 2009 (`vanroy2009`) | paradigmas que parecem diferentes, como a PF e a POO, "differ by just one concept" | p. 13 | um conjunto diferente de conceitos dá outro paradigma: apoio ao "parte dos conceitos", que é distinção do trabalho |
+| Bierman, Abadi e Torgersen 2014 (`bierman2014`) | o artigo estuda o TypeScript 0.9.5 e 1.0, sobre o ES5; **leitura nossa**: o apagamento dos tipos não vale para o `enum` e o `namespace`, que viram objetos, e o código das interfaces não usa nenhum dos dois | p. 257-259 | ressalva ao "os tipos não deixam rastro" |
+| Madsen, Tip e Lhoták 2015 (`madsen2015`) | "Execution is single-threaded and non-preemptive." | p. 4 da cópia | o laço de eventos um evento por vez; não citado porque o artigo trata do Node.js, e não do navegador |
+| WHATWG, HTML Standard, 8.1.7.1 (`whatwg2026a`, lida em 2026-11-15) | "Each agent has an associated event loop" | seção 8.1.7.1 | a "thread única" vale dentro de um agente; os Web Workers abrem outros, que as interfaces não usam |
+| Kiss 2014 (`kiss2014`) | a POO pela taxonomia de Armstrong e a PF pelos elementos de Backus, mais "cultural or idiomatic observations" que "influence the particular style of programs"; "one can generally encode either paradigm in a language" | p. 4-5 | o paradigma de Kiss começa como conjunto de conceitos e se mede como estilo de codificação, entre o paradigma e o modelo de programação (**leitura nossa**) |
+| Kiss 2014 | o sistema comparado é "the amalgamation of paradigm, language, toolkit and IDE" | p. 12, nota 2 | o *toolkit*, o Swing e o ScalaFX, fica mais perto da tecnologia deste trabalho |
+| Michaelson 2020 (`michaelson2020`) | "on closer inspection, apparently disparate programming paradigms are very strongly connected" | 4:1, resumo | alternativa recusada na contestação, por quase repetir as taxonomias de Krishnamurthi e Fisler (decisão do autor de 2026-11-15) |
+| Michaelson 2020 | Krishnamurthi e Harper "also question the notion of distinct programming paradigms tied strongly to distinct languages" | 4:17 | as duas vozes da contestação se apoiam |
+
 ## Mudança, alteração e modificação
 
 Levantadas em 2026-10-13.
@@ -993,3 +1015,10 @@ Em 2026-11-10, o entorno saiu, e o Cycle.js foi aos trabalhos futuros
 compara categorias" e "As tecnologias por modelo de programação" diziam
 o Cycle.js lido depois da análise, num passo sem controle a partir do
 React com derivados no RxJS.
+
+Em 2026-11-15, a seção "Paradigma e modelo de programação" de
+`texto/modelos.org` passou a dizer o modelo de computação como o do
+JavaScript, com o navegador e o laço de eventos, e a contestar o
+paradigma também com Michaelson (2020) e com a citação direta de Kiss
+(2014, p. 56); os trechos que ela não cita foram para a subseção "O
+modelo de computação do JavaScript e a contestação".
