@@ -19,6 +19,25 @@
   paradigms”, do resumo que o capítulo publicado não tem; o autor
   escolheu juntar as p. 377 e 382 numa citação só (tcc-jbaz).
 - Conferido: 2026-11-09.
+* [[file:../modelos.org::A própria noção de \[\[gls:paradigma\]\] é contestada][modelos: A própria noção de paradigma é contestada]], p. 382 (a simulação de um paradigma)
+- Frase: “Até a simulação de um paradigma numa linguagem que não o
+  suporta, como a PF em C com ponteiros de função, que eles julgam fraca,
+  torna ainda mais difícil entender o que são paradigmas (Krishnamurthi;
+  Fisler, 2019, p. 382).”
+- Trecho: “a C programmer who is passing around function pointers is
+  simulating a superficial level of functional programming, but in the
+  absence of automatic closure construction and corresponding garbage
+  collection, this is a weak and often unsatisfying simulation.
+  Nevertheless, the possibility of such simulations makes it even harder
+  to understand what paradigms are.” (seção 13.4, “Beyond Paradigms”,
+  p. 382)
+- Lido em: =acervo/krishnamurthi2019-paradigms.publicada.pdf=, p. 6 do
+  PDF, a versão publicada.
+- Observação: é a ressalva à “POO em C” de Van Roy (2009, p. 10), posta
+  na contestação, e não junto dela, para o argumento da classificação
+  chegar ao “Por isso” sem desvio (decisão do autor de 2026-11-15). O
+  exemplo da fonte é a PF, e não a POO.
+- Conferido: 2026-11-15.
 * [[file:../modelos.org::O termo /\[\[gls:modelo-prog\]\]/ vem de][modelos: O termo modelo de programação vem de]], p. 382 (o navegador comanda o programa)
 - Frase: “O ambiente que o executa e lhe entrega os eventos é o mesmo
   navegador: no programa orientado a eventos, é o ambiente, e não a

@@ -1,0 +1,28 @@
+#+title: michaelson2020: Michaelson (2020), Programming Paradigms, Turing Completeness and Computational Thinking
+#+startup: overview
+
+* [[file:../modelos.org::A própria noção de \[\[gls:paradigma\]\] é contestada][modelos: A própria noção de paradigma é contestada]], p. 4:17 (paradigmas distintos, anacrônicos nos currículos)
+- Frase: “Para Michaelson (2020, p. 4:17), a noção de paradigmas
+  distintos, em vez de tradições permeáveis, parece hoje anacrônica nos
+  currículos de Ciência da Computação. Para ele, porém, a dissecação
+  sistemática das linguagens feita por Van Roy (2009) oferece uma
+  perspectiva muito útil.”
+- Trecho: “van Roy [33] uses a formal taxonomy, based on both operational
+  properties and types, to identify thirty different programming
+  ‘paradigms’. While the conceptual status of these paradigms is moot, van
+  Roy’s systematic dissection of extant programming languages offers an
+  extremely useful perspective.”; “The notion of distinct programming
+  paradigms, as opposed to permeable traditions of programming languages
+  and methodologies, now seems anachronistic in Computer Science
+  curricula” (p. 4:17)
+- Lido em: =acervo/michaelson2020-paradigms-turing.pdf=, p. 17 do PDF, a
+  versão do arXiv, com a paginação do periódico; a referência [33] é Van
+  Roy (2009).
+- Observação: o “anacrônica” vale para os currículos, e não para a área
+  em geral (decisão do autor de 2026-11-15). A fonte põe primeiro a
+  utilidade de Van Roy e depois o anacronismo; o texto inverte, para o
+  “porém” mostrar por que a seção segue Van Roy depois da contestação. Na
+  mesma página, Michaelson diz que Krishnamurthi e Harper “also question
+  the notion of distinct programming paradigms tied strongly to distinct
+  languages”.
+- Conferido: 2026-11-15.

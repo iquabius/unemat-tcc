@@ -1,21 +1,65 @@
 #+title: kiss2014: Kiss (2014), Comparison of Object-Oriented and Functional Programming for GUI Development
 #+startup: overview
 
-* [[file:../modelos.org::A própria noção de \[\[gls:paradigma\]\] é contestada][modelos: A própria noção de paradigma é contestada]], p. 23 e 56 (o toolkit pesou mais)
-- Frase: “Na comparação de Kiss (2014, p. 23 e 56) entre a POO e a PF em
-  sete interfaces, o /toolkit/ teve o papel principal, e as diferenças de
-  paradigma e de linguagem pesaram menos.”
-- Trecho: “As before, the toolkit dominated this evaluation and the
-  paradigms did not come into play once again.” (p. 23); “we can conclude
-  that the toolkit in general played the most crucial role in our case
-  studies. [...] Paradigm and language differences played a more minor
-  role. Still, there were situations where they lead to different
-  results.” (3.10, “Verdict”, p. 56)
-- Lido em: =acervo/kiss2014-oo-fp-gui.pdf=, p. 29 e 62 do PDF (p. 23 e 56).
-- Observação: a p. 23 sustenta que o paradigma não é a unidade
-  comparada. Na p. 56, o Circle Drawer é o caso em que o paradigma
-  dominou.
-- Conferido: 2026-11-01.
+* [[file:../modelos.org::A própria noção de \[\[gls:paradigma\]\] é contestada][modelos: A própria noção de paradigma é contestada]] (o toolkit teve, em geral, o papel principal)
+- Frase: “Na comparação de Kiss (2014) entre a POO e a PF em sete
+  interfaces, o /toolkit/ teve, em geral, o papel principal:”, que abre a
+  citação longa da p. 56, logo abaixo.
+- Trecho: o da citação (3.10, “Verdict”, p. 56).
+- Lido em: =acervo/kiss2014-oo-fp-gui.pdf=, p. 62 do PDF (p. 56).
+- Observação: até 2026-11-15, a frase citava as p. 23 e 56 e dizia, sem o
+  “em geral”, que as diferenças de paradigma e de linguagem pesaram menos;
+  a exceção do sexto caso e o resto do resultado passaram à citação
+  direta (decisão do autor de 2026-11-15).
+- Conferido: 2026-11-15.
+* [[file:../modelos.org::Vemos que o /toolkit/ dominou][modelos: Vemos que o toolkit dominou]], p. 56 (a citação direta do resultado)
+- Frase: a citação longa, traduzida: “Vemos que o /toolkit/ dominou os
+  quatro primeiros estudos de caso. [...] Ainda assim, houve situações em
+  que elas levaram a resultados diferentes (Kiss, 2014, p. 56, tradução
+  nossa).”
+- Trecho: “We see that the toolkit dominated the first four case studies.
+  In the fifth case study, the part concerned with specifying the layout
+  was dominated by language/paradigm differences but the rest was
+  dominated by the toolkit. In the sixth case study the paradigm
+  differences clearly dominated. And in the seventh case study no single
+  part in particular dominated. [In the introduction we noted that our
+  analysis could result in many possible outcomes in terms of the role of
+  the toolkit, paradigm and language.] Now that the analysis has been
+  completed we can conclude that the toolkit in general played the most
+  crucial role in our case studies. [A good toolkit can cover potential
+  deficits in the paradigm and/or language with special constructs for
+  special but frequent use cases.] Paradigm and language differences
+  played a more minor role. Still, there were situations where they lead
+  to different results.” (3.10, “Verdict”, p. 56); entre colchetes, as
+  duas frases suprimidas.
+- Lido em: =acervo/kiss2014-oo-fp-gui.pdf=, p. 62 do PDF (p. 56).
+- Observação: a primeira citação direta da seção (decisão do autor de
+  2026-11-15). As duas supressões são frases inteiras da mesma página, e
+  nenhuma muda o sentido do que fica; o /toolkit/ fica no original dentro
+  da tradução.
+- Conferido: 2026-11-15.
+* [[file:../modelos.org::No sexto caso, o que pesou][modelos: No sexto caso, o que pesou]], p. 46-48 (a forma da alteração)
+- Frase: “No sexto caso, o que pesou foi a forma da alteração: na solução
+  orientada a objetos, o círculo selecionado se altera no lugar; na
+  funcional, a lista se troca por uma cópia com o círculo atualizado
+  (Kiss, 2014, p. 46-48).”
+- Trecho: “We do not actually change anything but the reference of the
+  variable circles to a newly created circle list whose entry at the
+  previously regained index is replaced with an updated copy of the
+  selected circle [...] The intuitive understanding of directly changing
+  the diameter of the selected circle is not reflected in the FP solution
+  but it is reflected in the OOP solution.” (p. 46); “This time the
+  paradigm differences clearly dominated.” (p. 48)
+- Lido em: =acervo/kiss2014-oo-fp-gui.pdf=, p. 52 e 54 do PDF (p. 46 e
+  48).
+- Observação: Kiss atribui a vantagem do Scala sobretudo ao desfazer
+  (p. 48), e a forma da alteração aparece na p. 46, sob a Proximidade de
+  Mapeamento; o ADR 0040 lê as duas juntas, e por isso a frase diz “o que
+  pesou”, e não “o que dominou”. A frase seguinte, “Neste trabalho, essa
+  forma pertence ao modelo de programação de cada tecnologia.”, é decisão
+  do trabalho (ADR 0010), sem fonte. O sexto caso é o Circle Drawer, que
+  saiu da análise em 2026-11-09, e por isso o texto não o nomeia.
+- Conferido: 2026-11-15.
 
 * [[file:../intro.org::As \[\[glspl:abstracao\]\] de uma][intro: As abstrações de uma]], p. 23 e 56 (o toolkit pesou mais)
 - Frase: “Numa comparação entre a POO e a PF em interfaces gráficas, o

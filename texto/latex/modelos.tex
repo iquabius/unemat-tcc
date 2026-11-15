@@ -445,14 +445,44 @@ A própria noção de \gls{paradigma} é contestada.
 Para \textcite[p. 377 e 382]{krishnamurthi2019}, a noção fica mais difícil
 de sustentar à medida que as linguagens evoluem, e o termo, sem definição
 clara, gera confusão.
+Até a simulação de um \gls{paradigma} numa linguagem que não o suporta, como
+a \gls{pf} em C com ponteiros de função, que eles julgam fraca, torna ainda
+mais difícil entender o que são \glspl{paradigma}
+\cite[p. 382]{krishnamurthi2019}.
 As linguagens não se organizam em taxonomias, porque as mais usadas misturam
 conceitos de vários \glspl{paradigma} \cite[p. 381]{krishnamurthi2019}.
+Para \textcite[p. 4:17]{michaelson2020}, a noção de \glspl{paradigma}
+distintos, em vez de tradições permeáveis, parece hoje anacrônica nos
+currículos de Ciência da Computação.
+Para ele, porém, a dissecação sistemática das linguagens feita por
+\textcite{vanroy2009} oferece uma perspectiva muito útil.
 Ser imperativo também não impede ser reativo: a reatividade diz como o
 programa se comporta quando um valor se altera, e não como ele se organiza
 \cite[p. 381]{krishnamurthi2019}.
-Na comparação de \textcite[p. 23 e 56]{kiss2014} entre a \gls{poo} e a
-\gls{pf} em sete interfaces, o \emph{toolkit} teve o papel principal, e as
-diferenças de \gls{paradigma} e de linguagem pesaram menos.
+Na comparação de \textcite{kiss2014} entre a \gls{poo} e a \gls{pf} em
+sete interfaces, o \emph{toolkit} teve, em geral, o papel principal:
+
+\begin{quote}
+Vemos que o \emph{toolkit} dominou os quatro primeiros estudos de caso.
+No quinto, a parte que trata de especificar o layout foi dominada pelas
+diferenças de linguagem e de paradigma, mas o resto foi dominado pelo
+\emph{toolkit}.
+No sexto, as diferenças de paradigma dominaram claramente.
+E, no sétimo, nenhuma parte em particular dominou.
+{[}\ldots{}]
+Terminada a análise, podemos concluir que o \emph{toolkit}, em geral, teve o papel
+mais decisivo em nossos estudos de caso.
+{[}\ldots{}]
+As diferenças de paradigma e de linguagem tiveram um papel menor.
+Ainda assim, houve situações em que elas levaram a resultados diferentes
+\cite[p. 56, tradução nossa]{kiss2014}.
+\end{quote}
+
+No sexto caso, o que pesou foi a forma da alteração: na solução orientada a
+objetos, o círculo selecionado se altera no lugar; na funcional, a lista se
+troca por uma cópia com o círculo atualizado \cite[p. 46-48]{kiss2014}.
+Neste trabalho, essa forma pertence ao \gls{modelo-prog} de cada
+\gls{tecnologia}.
 
 O mesmo texto de programa também pode ter outra semântica.
 A ordem que ele fixa está na semântica da linguagem, e não no texto, que seria

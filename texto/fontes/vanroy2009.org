@@ -146,3 +146,15 @@
   e “comparar paradigmas não mostra o que muda” são leitura do trabalho, e
   não da fonte.
 - Conferido: 2026-11-06; de novo em 2026-11-11 e 2026-11-13.
+* [[file:../modelos.org::A própria noção de \[\[gls:paradigma\]\] é contestada][modelos: A própria noção de paradigma é contestada]] (a dissecação de Van Roy, segundo Michaelson)
+- Frase: “Para ele, porém, a dissecação sistemática das linguagens feita
+  por Van Roy (2009) oferece uma perspectiva muito útil.”
+- Trecho: a citação é de Michaelson (2020, p. 4:17), cuja referência [33]
+  é esta obra: “Peter van Roy. Programming Paradigms for Dummies: What
+  Every Programmer Should Know. In Gerard Assayag and Andrew Gerzso,
+  editors, New Computational Paradigms for Computer Music, pages 9–47.”
+- Lido em: =acervo/michaelson2020-paradigms-turing.pdf=, lista de
+  referências.
+- Observação: Van Roy entra só como o objeto da avaliação de Michaelson,
+  sem página; o trecho está em =texto/fontes/michaelson2020.org=.
+- Conferido: 2026-11-15.
