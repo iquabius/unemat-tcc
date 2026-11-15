@@ -32,11 +32,15 @@ está como o Prettier o deixa.
 - Nas adaptações e no código do autor, a função anônima passada como
   argumento se escreve como seta, sem chaves quando o corpo é uma
   expressão (`(preco) => preco > 0`, com os parênteses que o Prettier
-  põe) e com chaves e `return` quando tem
-  comandos; a função com nome e o componente, com a declaração
-  `function` (`function formatarPreco`, `function Cronometro`); o
-  gerador, com `function*`, que não tem forma de seta. A cópia de uma
-  fonte fica como no original (decisão do autor de 2026-11-15). O
+  põe) e com chaves e `return` quando tem comandos. A função com nome
+  no nível de cima do arquivo ou do `<script>` e o componente se
+  escrevem com a declaração `function` (`function formatarPreco`,
+  `function Cronometro`, `function atualizar`); dentro de uma função ou
+  de um componente, a função com nome é uma seta atribuída a uma
+  constante (`const zerar = () => ...`, o `decorrido` do Solid, o
+  `tratar` do Effect). O gerador
+  se escreve com `function*`, que não tem forma de seta. A cópia de uma
+  fonte fica como no original (decisões do autor de 2026-11-15). O
   primeiro exemplo do texto, o par dos preços, explica as duas formas.
 - Os exemplos que o texto compara têm os mesmos requisitos: os três
   cronômetros da propagação e os quatro da orquestração são o mesmo
