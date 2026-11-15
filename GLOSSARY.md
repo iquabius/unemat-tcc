@@ -307,9 +307,13 @@ instruções (o nome nas skills de 2026-11-02 a 2026-11-08, que esbarra
 em "instruções para agentes", o `AGENTS.md`)
 
 **Estado**:
-O que o programa guarda sobre os eventos anteriores e consulta, junto com
-o evento que chega, para calcular a saída; cada evento pode alterá-lo
-(Benveniste et al., 2003, p. 65). No imperativo, é implícito e se altera
+O que introduz no programa uma noção abstrata de tempo, que a função
+matemática, chamada com os mesmos argumentos, não tem; o estado com nome
+é uma sequência de valores no tempo com um nome só (Van Roy, 2009,
+p. 26-27). No programa que trata eventos, é o que
+ele guarda sobre os eventos anteriores e consulta, junto com o evento que
+chega, para calcular a saída; cada evento pode alterá-lo (Benveniste et
+al., 2003, p. 65). No imperativo, é implícito e se altera
 por comandos, e por isso a ordem dos comandos importa; no declarativo,
 não há estado implícito (Hudak, 1989, p. 361). Na interface, determina a
 aparência e o comportamento da tela (Oney, Myers e Brandt, 2012, p. 230).
