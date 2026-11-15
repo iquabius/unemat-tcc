@@ -186,6 +186,6 @@
   “Runtime Semantics: Evaluation”)
 - Lido em: =acervo/ecma2015-ecmascript-2015-spec.pdf=, p. 143-144
   impressas.
-- Observação: o =...itens= é um SpreadElement do ElementList; que a lista
+- Observação: o =...xs= é um SpreadElement do ElementList; que a lista
   recebida não muda é leitura do código, que só a lê.
 - Conferido: 2026-11-15.

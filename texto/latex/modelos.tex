@@ -700,10 +700,10 @@ se altera no lugar; na funcional, a lista se troca por uma cópia.
 \def\listagemalvo{code:carrinho-classe}%
 \begin{minted}[]{typescript}
 class Carrinho {
-  itens: number[] = [];
+  xs: number[] = [];
 
-  adicionar(preco: number): void {
-    this.itens.push(preco);
+  adicionar(x: number): void {
+    this.xs.push(x);
   }
 }
 
@@ -719,8 +719,11 @@ carrinho.adicionar(20.99);
 \caption{\label{code:carrinho-copia}O carrinho como função que devolve uma lista nova.}
 \def\listagemalvo{code:carrinho-copia}%
 \begin{minted}[]{typescript}
-function adicionar(itens: number[], preco: number): number[] {
-  return [...itens, preco];
+function adicionar(
+  xs: number[],
+  x: number,
+): number[] {
+  return [...xs, x];
 }
 
 const vazio: number[] = [];

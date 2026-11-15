@@ -3,14 +3,17 @@
 // como a solução orientada a objetos de Kiss (2014, p. 46-48) altera o
 // círculo selecionado. Formatado pelo Prettier 3.9.10 e conferido com o
 // tsc 6.0.3 em modo estrito, de interfaces-graficas/, em 2026-11-15; no
-// node, carrinho.itens ficou [50.45, 20.99].
+// node, carrinho.xs ficou [50.45, 20.99]. Os nomes curtos (xs a
+// lista, x o elemento) e o limite de 48 colunas do .prettierrc.json
+// desta pasta são os do par dos preços (decisão do autor de
+// 2026-11-15).
 
 // #region listagem
 class Carrinho {
-  itens: number[] = [];
+  xs: number[] = [];
 
-  adicionar(preco: number): void {
-    this.itens.push(preco);
+  adicionar(x: number): void {
+    this.xs.push(x);
   }
 }
 

@@ -5,7 +5,10 @@
         "precos-for.ts",
         "precos-map.ts",
         "total-for.ts",
-        "total-reduce.ts"
+        "total-reduce.ts",
+        "carrinho-classe.ts",
+        "carrinho-copia.ts",
+        "precos-cadeia.ts"
       ],
       "options": { "printWidth": 48 }
     }
