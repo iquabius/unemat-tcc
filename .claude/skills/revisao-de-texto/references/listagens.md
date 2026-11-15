@@ -50,7 +50,7 @@ Em 2026-11-15, uma listagem do texto ainda não segue tudo: o
 | | Cópia de uma fonte | Adaptação | Código do autor |
 |---|---|---|---|
 | Exemplo | `callbacks-aninhados.js`, `cronometro-callbacks.js` | `cronometro-flapjax.html`, `cronometro-react.jsx` | `cronometro-solid.jsx`, `precos-for.ts` |
-| Forma | como está no artigo: nomes, indentação e chaves do original, sem Prettier | o Prettier do `package.json` de `interfaces-graficas/`, sem `.prettierrc`, com as 80 colunas do `.editorconfig` de lá (`--parser html` no HTML) | Prettier, como na adaptação |
+| Forma | como está no artigo: nomes, indentação e chaves do original, sem Prettier | o Prettier do `package.json` de `interfaces-graficas/`, com as 80 colunas que ele usa por padrão (`--parser html` no HTML); o `.prettierrc.json` de `texto/codigo/` dá 48 colunas ao `precos-for.ts` e ao `precos-map.ts`, para a cadeia do `map` quebrar um método por linha | Prettier, como na adaptação |
 | `:fonte` | `\textcite[p.~N]{chave}.` | `adaptado de \textcite[p.~N]{chave}.` | `elaborado pelo autor.` |
 | Citar uma linha | `:linha "rótulo" "padrão"` no `#+INCLUDE`, sem tocar o arquivo | comentário `(ref:rótulo)` no fim da linha, na sintaxe de comentário da linguagem | comentário, como na adaptação |
 
