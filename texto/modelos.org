@@ -554,7 +554,7 @@ trabalhos relacionados.
 
   Nas bibliotecas de [[gls:pr]] para linguagens de uso geral, as duas
   [[glspl:abstracao]] aparecem como /signals/ e [[glspl:fluxo-eventos]].
-  O /signal/ é um conceito de linguagem para escrever, de forma declarativa, as
+  O /signal/ é uma [[gls:abstracao]] para escrever, de forma declarativa, as
   dependências funcionais entre valores [[cite:salvaneschi2017][p. 1126]], e é
   nele que se apoia a [[gls:propagacao]] granular, em que cada /signal/ guarda a
   lista das computações que o assinam e as avisa quando se altera
