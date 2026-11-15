@@ -338,6 +338,59 @@ Nenhum artigo revisado por pares de 2015 em diante afirma (a) como tese;
 as duas fontes que a afirmam com todas as letras são de Krishnamurthi.
 Para (c) há vários artigos revisados por pares recentes.
 
+## A escada do capítulo 2: da PF e da POO aos modelos comparados
+
+Leitura nossa, de 2026-11-15, pelas decisões do autor sobre a ordem do
+capítulo 2 (`texto/modelos.org`). O capítulo não apresenta a PF nem a
+POO como paradigmas. Ele sobe por degraus, e cada degrau traz só o
+conceito que o seguinte usa. A PF e a POO entram onde um degrau as
+pede: a PF dá os conceitos gerais de programação sobre os quais a PR
+constrói as suas abstrações, e a POO dá o contraste imperativo mais
+conhecido.
+
+| Degrau | O que traz | O que prepara | Contraste |
+|---|---|---|---|
+| Função pura | os mesmos argumentos dão o mesmo resultado (Van Roy 2009, p. 26) | o *reducer* e a `atualizar`, funções puras do estado | o método que altera o objeto |
+| Ordem superior e *callback* | a função passada a outra para ser chamada (Gallaba et al. 2015, p. 2); receber ou devolver funções (Van Roy e Haridi 2004, p. 177-178) | o `map` e o `filter` do par dos preços; o tratador de evento | o laço `for` |
+| Estado | o estado como noção de tempo (Van Roy 2009, p. 26-27) | o estado que o evento altera | |
+| Evento e *callback* assíncrono | a aplicação interativa; o *callback* chamado depois | os custos dos *callbacks* e a orquestração | |
+| Imperativo e declarativo | "o quê" e "o como" pelo estado implícito (Hudak 1989, p. 361) | o grau de cada eixo do modelo de programação | |
+| Modelo de programação e paradigma | o modelo construído sobre o modelo de computação (Van Roy e Haridi 2004, p. xiii e 29) | a unidade comparada | o JavaScript como linguagem orientada a objetos, por protótipos |
+| Funções sobre listas | `map`, `filter`, *fold* (`reduce`), composição e imutabilidade | o fluxo de eventos como lista no tempo, o `scan` como *fold* e a cadeia de operadores no `pipe` | o carrinho em classe, alterado no lugar, contra a função que devolve uma cópia (Kiss 2014, p. 46-48) |
+| PR | *signals* e fluxos de eventos; a `atualizar` com a assinatura da função do `reduce` (Abramov 2015); os quatro princípios (Salvaneschi et al. 2017, p. 1126) | os modos da propagação e da orquestração | o *Observer Pattern*, o padrão da POO; o `sort` contra o `toSorted` na re-renderização |
+| Os modelos comparados | a orquestração (atribuição, sequencial, mensagem, acumulação) e a propagação (manual, re-renderização, granular, combinadores) | a análise pelas DCs | o Web Component e o Lit, componentes escritos como classes |
+
+As páginas da tabela são as que o texto ou as notas já citam, sem nova
+conferência para esta nota; a de Van Roy (2009, p. 26-27) para o estado
+vem de `docs/estado-eventos-e-complexidade.md`, e Abramov (2015) é um
+vídeo, citado no texto pelo minuto (15 min 44 s). O `sort` contra o
+`toSorted` é decisão de 2026-11-15 para a PR, ainda sem listagem nem
+frase. O registro das decisões está fora do git, nos dev logs
+`tmp/devlogs/2026-11-15-escada-do-capitulo-2.md` e
+`tmp/devlogs/2026-11-15-listagens-da-pf.md`.
+
+### O que fica fora: a PF como paradigma
+
+A seção das listas não apresenta a recursão, a avaliação preguiçosa nem
+a transparência referencial com esse nome. Esses conceitos definem a PF
+como paradigma, e o trabalho compara modelos de programação, e não
+paradigmas (seção "Por que o paradigma não é a unidade de comparação").
+Ficam aqui, para o caso de algum degrau vir a precisar deles:
+
+- **Recursão.** Hudak (1989, p. 383) escreve o *fold* como um padrão
+  geral de recursão; o texto usa o *fold* e não precisa da recursão que
+  o define.
+- **Avaliação preguiçosa.** Para Hughes, a PF é poderosa porque traz
+  "two new kinds of glue: higher-order functions and lazy evaluation";
+  o texto usa só a primeira. Conferido em 2026-11-15 na p. 15 do PDF
+  em `acervo/hughes1990-why-fp.pdf`, que é o memorando de Chalmers, e
+  não o capítulo de 1990 do `refs.bib` (p. 17-42), onde a página ainda
+  está por achar.
+- **Transparência referencial.** É a função pura vista pela expressão,
+  que pode trocar de lugar com o seu valor; o texto diz "função pura",
+  com Van Roy (2009, p. 26), e não precisa do segundo nome. Sem fonte
+  conferida para esta nota.
+
 ## Notação nas DCs: o que conta e onde as DCs param
 
 O que conta como notação:
@@ -959,6 +1012,10 @@ Em 2026-10-23, o custo do pré-processador de Sperber e Schlegel (2025,
 p. 32) ficou sem alvo nas implementações do núcleo, e o trecho saiu da
 análise; a célula "Uso" da seção "Trechos das fontes" dizia que faltava
 decidir se ele valia para o JSX compilado do Solid (decisão do autor).
+
+Em 2026-11-15, entrou a seção "A escada do capítulo 2: da PF e da POO
+aos modelos comparados", com o que fica fora do texto sobre a PF como
+paradigma (pedido do autor).
 
 Também em 2026-10-23, o primeiro passo da cadeia, nas seções "Unidade
 comparada e evidência: o TCC compara categorias" e "As tecnologias por
