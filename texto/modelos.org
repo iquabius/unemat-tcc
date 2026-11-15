@@ -45,8 +45,8 @@ trabalhos relacionados.
   [[cite:ecma2015][seção 14.2]].
   O corpo da seta vai entre chaves quando tem comandos, e então o valor se
   devolve com =return=, como no corpo da =formatarPreco=; sem as chaves, o corpo
-  é uma expressão, cujo valor a seta devolve sozinha, como em ~(preco) => preco
-  > 0~ [[cite:ecma2015][seção 14.2 e 14.2.15]].
+  é uma expressão, cujo valor a seta devolve sozinha, como em ~(x) => x > 0~
+  [[cite:ecma2015][seção 14.2 e 14.2.15]].
   A =formatarPreco= tem nome, e por ele o código pode passá-la a outras funções
   e chamá-la de novo; a seta passada ao =filter= é anônima, um valor de função
   sem nome [[cites:&gallaba2015 p. 2;&krishnamurthi2021 p. 1]], e só o =filter=,

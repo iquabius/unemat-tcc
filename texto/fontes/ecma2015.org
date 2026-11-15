@@ -20,7 +20,7 @@
   com ~=>~ (Ecma International, 2015, seção 14.2). O corpo da seta vai entre
   chaves quando tem comandos, e então o valor se devolve com =return=, como
   no corpo da =formatarPreco=; sem as chaves, o corpo é uma expressão, cujo
-  valor a seta devolve sozinha, como em ~(preco) => preco > 0~ (Ecma
+  valor a seta devolve sozinha, como em ~(x) => x > 0~ (Ecma
   International, 2015, seção 14.2 e 14.2.15).”
 - Trecho: “ArrowFunction : ArrowParameters [no LineTerminator here] =>
   ConciseBody”; “ConciseBody : [lookahead ≠ {] AssignmentExpression | {
