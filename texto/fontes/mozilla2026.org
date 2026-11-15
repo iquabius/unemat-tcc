@@ -1,10 +1,11 @@
 #+title: mozilla2026: Mozilla (2026), Using Custom Elements
 #+startup: overview
 
-* [[file:../modelos.org::O \[\[gls:modelo-prog\]\] não é][modelos: O modelo de programação não é]] (recurso do navegador)
+* [[file:../modelos.org::Cada \[\[gls:modelo-prog\]\] aplica parte dos conceitos][modelos: Cada modelo de programação aplica parte dos conceitos]] (recurso do navegador)
 - Frase: “o Web Component, recurso do próprio navegador (Mozilla, 2026),
   não é nenhum dos dois e tem um modelo de programação como as outras
-  tecnologias.”
+  tecnologias.” Desde 2026-11-15, no parágrafo do “parte dos conceitos”,
+  depois da negação do paradigma (decisão do autor de 2026-11-15).
 - Trecho: “custom elements: that is, HTML elements whose behavior is defined
   by the web developer, that extend the set of elements available in the
   browser.”; “This class will not be called by you, but will be called by

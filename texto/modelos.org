@@ -247,19 +247,106 @@ trabalhos relacionados.
   A tela entra na [[gls:notacao]] pela /[[gls:montagem]]/: quais elementos ela
   tem, em que hierarquia e com que textos.
 
-  O [[gls:modelo-prog]] não é o [[gls:paradigma]], noção imprecisa que o
-  [[gls:modelo-comput]] torna precisa [[cite:vanroy2004][p. xiii]].
-  Também não é a biblioteca nem o /framework/, que classificam o produto: o Web
-  Component, recurso do próprio navegador cite:mozilla2026, não é nenhum dos
-  dois e tem um [[gls:modelo-prog]] como as outras [[glspl:tecnologia]].
-
   Um /[[gls:paradigma]] de programação/ é uma abordagem da programação baseada
   numa teoria matemática ou num conjunto coerente de princípios
   [[cite:vanroy2009][p. 10]].
-  Cada [[gls:modelo-prog]] aplica conceitos de um ou mais [[glspl:paradigma]]:
-  em quase todo problema, cada parte pede o seu conjunto de conceitos
-  [[cite:vanroy2009][p. 10]], e as implementações deste trabalho também os
-  misturam.
+  Essa noção é imprecisa, e é o [[gls:modelo-comput]] que a torna precisa
+  [[cite:vanroy2004][p. xiii]].
+  Cada linguagem implementa um ou mais [[glspl:paradigma]], e cada
+  [[gls:paradigma]] consiste num conjunto de conceitos (Figura
+  [[ref:fig:linguagens-paradigmas-conceitos]]), organizados numa linguagem
+  simples, chamada /linguagem núcleo/ [[cite:vanroy2009][p. 12]].
+
+  #+CAPTION: O caminho das linguagens aos paradigmas e aos conceitos.
+  #+NAME: fig:linguagens-paradigmas-conceitos
+  #+ATTR_LATEX: :options [htbp]
+  #+begin_figure
+  #+begin_export latex
+  \centering
+  \begin{tikzpicture}[vanroy]
+    % A moldura da fonte.
+    \draw[moldura] (0,0) rectangle (2000,982);
+
+    % As linguagens, nas posições da imagem original.
+    \lingua{57}{113}{vrteal}      \lingua{170}{95}{white}
+    \lingua{283}{57}{white}       \lingua{396}{95}{vrindigo}
+    \lingua{509}{19}{vrmenta}
+    \node[lingua, fill=white] (l6) at (566,132) {};
+    \lingua{151}{208}{vrsalvia}   \lingua{264}{170}{vrmostarda}
+    \lingua{358}{208}{vrpessego}  \lingua{471}{208}{vrceu}
+    \lingua{585}{264}{vrcinza}    \lingua{94}{302}{white}
+    \lingua{245}{321}{vrnevoa}    \lingua{377}{340}{vrrosa}
+    \lingua{471}{340}{white}      \lingua{622}{359}{vrlima}
+    \lingua{75}{415}{vrchumbo}    \lingua{302}{434}{vrlavanda}
+    \lingua{415}{453}{vrbroto}    \lingua{189}{491}{vrameixa}
+    \lingua{641}{472}{vrprata}    \lingua{528}{510}{vrlaranja}
+    \lingua{94}{547}{white}       \lingua{283}{547}{vrazulclaro}
+    \lingua{415}{585}{white}      \lingua{641}{604}{white}
+    \lingua{547}{642}{vrgelo}     \lingua{75}{679}{vrcobalto}
+    \lingua{189}{660}{white}      \lingua{321}{679}{vrlilas}
+    \lingua{434}{698}{vrmalva}
+
+    % Os paradigmas.
+    \node[paradigma, fill=vrciano]    (p1) at (1225,38) {};
+    \node[paradigma, fill=vramarelo]  (p2) at (1225,151) {};
+    \node[paradigma, fill=vrmagenta]  (p3) at (1225,264) {};
+    \node[paradigma, fill=vrdamasco]  (p4) at (1225,377) {};
+    \node[paradigma, fill=vrlimao]    (p5) at (1225,490) {};
+    \node[reticencias] at (1264,625) {\dots};
+    \node[paradigma, fill=vrchiclete] (p6) at (1225,697) {};
+
+    % Os conceitos.
+    \node[conceito, fill=vrvermelho] (c1) at (1787,226) {};
+    \node[conceito, fill=vrverde]    (c2) at (1787,336) {};
+    \node[reticencias] at (1829,462) {\dots};
+    \node[conceito, fill=vrazul]     (c3) at (1787,527) {};
+
+    % Uma linguagem implementa três paradigmas; um paradigma tem dois conceitos.
+    \foreach \p in {p1,p3,p4} \draw[liga] (l6.east) -- (\p.west);
+    \foreach \c in {c1,c2} \draw[liga] (p2.east) -- (\c.west);
+
+    % As setas vazadas entre as colunas.
+    % A largura do corpo vem do conteúdo: um fio invisível de 0,32 cm.
+    \node[vazada] at (980,415) {\rule{0pt}{0.32cm}};
+    \node[vazada] at (1545,415) {\rule{0pt}{0.32cm}};
+
+    % A fileira de baixo: os níveis, as setas e as relações.
+    % Os nomes na linha de base e no centro dos da fonte, e as setas nas
+    % pontas medidas nela, a um terço da altura das maiúsculas. A segunda
+    % seta encurta 16 px de cada lado: "Paradigmas" e "Conceitos" são mais
+    % longos que os nomes da fonte, e a folga fica em uns 40 px, perto dos
+    % 42 a 52 da original.
+    \node[nivel] at (397,956) {Linguagens};
+    \node[nivel] at (1271,956) {Paradigmas};
+    \node[nivel] at (1838,956) {Conceitos};
+    \draw[passo] (584,943) -- (1078,943);
+    \draw[passo] (1466,943) -- (1675,943);
+    % As relações, centradas sobre as setas como na fonte. Num nó de
+    % várias linhas, o anchor=base é a base da última: as duas acabam na
+    % mesma altura, 887, logo acima das setas.
+    \node[relacao] at (830,887) {Cada linguagem implementa\\um ou mais paradigmas};
+    \node[relacao] at (1567,887) {Cada paradigma\\consiste num conjunto\\de conceitos};
+  \end{tikzpicture}
+
+  \fonte{adaptado de \textcite[p.~12]{vanroy2009}.}
+  #+end_export
+  #+end_figure
+
+  Cada [[gls:modelo-prog]] aplica parte dos conceitos de um ou mais
+  [[glspl:paradigma]]: em quase todo problema, cada parte dele pede o seu
+  conjunto de conceitos [[cite:vanroy2009][p. 10]], e as implementações deste
+  trabalho também os misturam.
+  O [[gls:modelo-prog]], portanto, não é o [[gls:paradigma]].
+  Os conceitos são a matéria-prima das [[glspl:abstracao]]
+  [[cite:vanroy2004][p. xviii]].
+  Este trabalho distingue dois níveis: os conceitos que o TypeScript oferece, os
+  mesmos em todas as [[glspl:tecnologia]], e a parte deles que cada
+  [[gls:modelo-prog]] usa, com as [[glspl:abstracao]] que as bibliotecas
+  constroem sobre ela.
+  O [[gls:modelo-prog]] também não é a biblioteca nem o /framework/, que
+  classificam o produto: o Web Component, recurso do próprio navegador
+  cite:mozilla2026, não é nenhum dos dois e tem um [[gls:modelo-prog]] como as
+  outras [[glspl:tecnologia]].
 
   Na classificação de [[textcite:vanroy2009][p. 14]], uma linguagem só entra num
   [[gls:paradigma]] quando a linguagem núcleo dela o suporta, e não basta que

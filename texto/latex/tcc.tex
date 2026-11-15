@@ -13,6 +13,85 @@
 % texto (a matriz da cadeia de pares e das rodadas) vão usar estas.
 \usetikzlibrary{positioning,fit,decorations.pathreplacing,arrows.meta,patterns,patterns.meta}
 
+% A figura de Van Roy (2009, p. 12), redesenhada em TikZ em
+% texto/modelos.org (fig:linguagens-paradigmas-conceitos): as setas vazadas
+% entre as colunas são o single arrow da shapes.arrows.
+\usetikzlibrary{shapes.arrows}
+% A fonte usa uma sem serifa (Arial ou Helvetica); a Heros é o desenho
+% Helvetica do TeX Gyre: no LuaLaTeX do latexdiff, pelo fontspec, e no
+% pdflatex do TCC, pela qhv. Em 2026-11-15, nada mais em texto/ usava a
+% \sffamily (só um comentário do src_code.sty), e a troca não muda outra
+% figura.
+\ifLuaTeX
+  \setsansfont{TeX Gyre Heros}
+\else
+  \renewcommand{\sfdefault}{qhv}
+\fi
+% As cores da figura de Van Roy (2009, p. 12), tiradas da imagem da fonte
+% (decisão do autor de 2026-11-14, exceção à regra 10 de figuras.md).
+\definecolor{vrteal}{HTML}{7AABA8}
+\definecolor{vrindigo}{HTML}{4B1B7A}
+\definecolor{vrmenta}{HTML}{A8CFCD}
+\definecolor{vrsalvia}{HTML}{C3CABF}
+\definecolor{vrmostarda}{HTML}{D8D600}
+\definecolor{vrpessego}{HTML}{FDDBD0}
+\definecolor{vrceu}{HTML}{B8CBE2}
+\definecolor{vrcinza}{HTML}{7E7E7E}
+\definecolor{vrnevoa}{HTML}{EEEEEE}
+\definecolor{vrgelo}{HTML}{F4F4F4}
+\definecolor{vrrosa}{HTML}{FF97CC}
+\definecolor{vrlima}{HTML}{E6EC5C}
+\definecolor{vrchumbo}{HTML}{919191}
+\definecolor{vrlavanda}{HTML}{B7ABD6}
+\definecolor{vrbroto}{HTML}{D2E290}
+\definecolor{vrameixa}{HTML}{A866A6}
+\definecolor{vrlaranja}{HTML}{FDA35D}
+\definecolor{vrprata}{HTML}{D3D3D3}
+\definecolor{vrazulclaro}{HTML}{9BD6EC}
+\definecolor{vrcobalto}{HTML}{91AEEB}
+\definecolor{vrlilas}{HTML}{DEDEEE}
+\definecolor{vrmalva}{HTML}{D19DB2}
+\definecolor{vrciano}{HTML}{00FFE6}
+\definecolor{vramarelo}{HTML}{FFE600}
+\definecolor{vrmagenta}{HTML}{FF40FF}
+\definecolor{vrdamasco}{HTML}{FFD9A0}
+\definecolor{vrlimao}{HTML}{EEF97A}
+\definecolor{vrchiclete}{HTML}{FF94C8}
+\definecolor{vrvermelho}{HTML}{FF2A00}
+\definecolor{vrverde}{HTML}{00FF00}
+\definecolor{vrazul}{HTML}{0A32FF}
+% Uma unidade é um pixel da imagem original, com 2000 px em 15,6 cm; o y
+% cresce para baixo, como na imagem, para as medidas entrarem sem conta.
+\tikzset{
+  % As pontas da fonte são abertas, em V: a Straight Barb, com 25 por 26
+  % px na imagem nas setas de baixo.
+  vanroy/.style={x=0.0078cm, y=-0.0078cm,
+    >={Straight Barb[length=0.2cm, width=0.2cm]}, font=\sffamily},
+  moldura/.style={draw=black!76, line width=0.3pt},
+  lingua/.style={draw=black!55, line width=0.5pt, minimum size=0.585cm,
+    inner sep=0pt, anchor=north west},
+  paradigma/.style={draw=black, line width=1.6pt, minimum size=0.56cm,
+    inner sep=0pt, anchor=north west},
+  conceito/.style={draw=black, line width=2.6pt, minimum size=0.6cm,
+    inner sep=0pt, anchor=north west},
+  liga/.style={-{Straight Barb[length=0.17cm, width=0.17cm]}, black!70,
+    line width=0.3pt},
+  vazada/.style={single arrow, draw=black, line width=0.6pt, fill=white,
+    minimum height=0.9cm, minimum width=0.32cm, single arrow head extend=0.16cm,
+    inner sep=0pt},
+  passo/.style={->, line width=0.6pt},
+  % Os corpos na proporção da fonte: "Languages" ocupa 277 dos 2000 px da
+  % imagem, e "Linguagens", com uma letra a mais, fica com uns 300; as
+  % relações, na mesma razão.
+  nivel/.style={font=\sffamily\fontsize{12.5}{14}\selectfont, inner sep=0pt,
+    anchor=base},
+  relacao/.style={font=\sffamily\itshape\fontsize{8.4}{10}\selectfont,
+    align=center, inner sep=0pt, anchor=base},
+  reticencias/.style={font=\sffamily\bfseries\Large, inner sep=0pt},
+}
+% \lingua{x}{y}{cor}: um quadrado de linguagem, pelo canto de cima.
+\newcommand\lingua[3]{\node[lingua, fill=#3] at (#1,#2) {};}
+
 % As cores dos modelos de programação e os estilos das figuras do
 % delineamento, num lugar só: as figuras só citam os nomes.
 

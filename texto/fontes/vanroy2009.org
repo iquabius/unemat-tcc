@@ -22,6 +22,25 @@
 - Observação: até 2026-11-01, a definição vinha numa citação em bloco
   traduzida, com “Programação é uma disciplina extensa” antes.
 - Conferido: 2026-11-01.
+* [[file:../modelos.org::Um /\[\[gls:paradigma\]\] de programação/ é uma abordagem][modelos: Um paradigma de programação é uma abordagem]], p. 12 (linguagens, paradigmas e conceitos)
+- Frase: “Cada linguagem implementa um ou mais paradigmas, e cada
+  paradigma consiste num conjunto de conceitos (Figura 1), organizados
+  numa linguagem simples, chamada /linguagem núcleo/ (Van Roy, 2009,
+  p. 12).” A figura é a da mesma página, redesenhada em TikZ, com a fonte
+  “adaptado de Van Roy (2009, p. 12)” e a legenda “O caminho das
+  linguagens aos paradigmas e aos conceitos.”
+- Trecho: “Each programming language realizes one or more paradigms. Each
+  paradigm is defined by a set of programming concepts, organized into a
+  simple core language called the paradigm’s kernel language.”; “Figure 1
+  shows the path from languages to paradigms and concepts.”; a legenda
+  original, “Figure 1. Languages, paradigms, and concepts” (p. 12)
+- Lido em: =acervo/vanroy2009-paradigms-dummies.pdf=, p. 4 do PDF (p. 12).
+- Observação: “implementa” e “consiste num conjunto de conceitos” são os
+  verbos que o autor escolheu para “realizes” e “is defined by” (decisão
+  de 2026-11-14), também nos rótulos da figura. A legenda segue a frase
+  com que a fonte apresenta a figura, e não o título dela (decisão de
+  2026-11-15).
+- Conferido: 2026-11-15.
 * [[file:../modelos.org::Na classificação de \[\[textcite:vanroy2009\]\[p. 14\]\]][modelos: Na classificação de Van Roy (2009, p. 14)]], p. 14 (linguagem núcleo)
 - Frase: “Na classificação de Van Roy (2009, p. 14), uma linguagem só
   entra num paradigma quando a linguagem núcleo dela o suporta, e não
@@ -47,10 +66,13 @@
 - Observação: até 2026-11-01, sem página, num parágrafo próprio depois da
   defesa do multiparadigma.
 - Conferido: 2026-11-01.
-* [[file:../modelos.org::Um /\[\[gls:paradigma\]\] de programação/ é uma abordagem][modelos: Um paradigma de programação é uma abordagem]], p. 10 (cada parte pede os seus conceitos)
-- Frase: “Em quase todo problema, cada parte pede o seu conjunto de conceitos
-  (Van Roy, 2009, p. 10), e as implementações deste trabalho também os
-  misturam.”
+* [[file:../modelos.org::Cada \[\[gls:modelo-prog\]\] aplica parte dos conceitos][modelos: Cada modelo de programação aplica parte dos conceitos]], p. 10 (cada parte pede os seus conceitos)
+- Frase: “Cada modelo de programação aplica parte dos conceitos de um ou
+  mais paradigmas: em quase todo problema, cada parte dele pede o seu
+  conjunto de conceitos (Van Roy, 2009, p. 10), e as implementações deste
+  trabalho também os misturam.” O “parte dos conceitos” é distinção do
+  trabalho, e não da fonte, cujo sujeito é a parte do problema (decisão do
+  autor de 2026-11-15); até 2026-11-15, no parágrafo da definição.
 - Trecho: “Solving a programming problem requires choosing the right
   concepts. All but the smallest toy problems require different sets of
   concepts for different parts. This is why programming languages should

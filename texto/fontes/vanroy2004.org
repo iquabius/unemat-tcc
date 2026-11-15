@@ -75,13 +75,28 @@
   the language [...] are executed” (decisão do autor).
 - Conferido: 2026-10-09; a definição do modelo de computação, em
   2026-10-28.
-* [[file:../modelos.org::O \[\[gls:modelo-prog\]\] não é][modelos: O modelo de programação não é]], p. xiii (paradigma)
-- Frase: “Ele não é o paradigma, noção imprecisa que o modelo de
-  computação torna precisa (Van Roy; Haridi, 2004, p. xiii) [...]”
+* [[file:../modelos.org::Um /\[\[gls:paradigma\]\] de programação/ é uma abordagem][modelos: Um paradigma de programação é uma abordagem]], p. xiii (paradigma)
+- Frase: “Essa noção é imprecisa, e é o modelo de computação que a torna
+  precisa (Van Roy; Haridi, 2004, p. xiii).” Desde 2026-11-15, logo
+  depois da definição de paradigma, e não mais na negação “O modelo de
+  programação não é o paradigma”, porque a imprecisão é o que justifica o
+  modelo de computação, e não uma contestação (decisão do autor de
+  2026-11-15).
 - Trecho: “The term computation model makes precise the imprecise notion
   of “programming paradigm.”” (p. xiii)
 - Lido em: o mesmo PDF, p. 14.
-- Conferido: 2026-10-09.
+- Conferido: 2026-10-09; de novo, em 2026-11-15.
+* [[file:../modelos.org::Cada \[\[gls:modelo-prog\]\] aplica parte dos conceitos][modelos: Cada modelo de programação aplica parte dos conceitos]], p. xviii (os conceitos e as abstrações)
+- Frase: “Os conceitos são a matéria-prima das abstrações (Van Roy;
+  Haridi, 2004, p. xviii).”
+- Trecho: “We start with programming concepts, which are the raw materials
+  for building abstractions.” (p. xviii)
+- Lido em: =acervo/vanroy2004-ctm.pdf=, p. 19 do PDF (p. xviii).
+- Observação: a frase seguinte, dos dois níveis (os conceitos que o
+  TypeScript oferece e a parte deles que cada modelo usa), é distinção do
+  trabalho e não tem fonte (decisão do autor de 2026-11-15); a mesma está
+  no verbete Conceito do =GLOSSARY.md=.
+- Conferido: 2026-11-15.
 * [[file:../latex/glossario.tex::newglossaryentry{modelo-comput}][glossario: modelo de computação]], p. xiii e 29
 - Frase: “sistema formal que define uma linguagem e como se executam os programas escritos nela”.
 - Trecho: o modelo de programação se constrói sobre um modelo de computação; busca “programming model”, p. xiii e 29.
