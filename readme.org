@@ -272,10 +272,12 @@
    que saem de fora; o resto do arquivo (o comentário do cabeçalho, com a origem
    e a conferência do código, ou uma declaração que o exemplo usa, por exemplo)
    não aparece no texto. O =:fonte= escreve a linha "Fonte:" da ABNT pelo
-   =\fonte{...}= da =texto/latex/unemat-comp.cls=, antes do =\end{listing}=;
-   o valor vai ao LaTeX como está. Trecho que falta, repetido ou vazio,
+   =\fonte{...}= da =texto/latex/unemat-comp.cls=, antes do =\end{listing}=
+   (ou do =\end{listing*}=, no =:float multicolumn=); o valor vai ao LaTeX
+   como está. Trecho que falta, repetido ou vazio,
    caminho ou =:trecho= sem aspas, =:trecho= com =:lines= e =:fonte= num
-   bloco sem =#+CAPTION= param a exportação. Os dois vêm
+   bloco sem =#+CAPTION= nem =:float t= ou =multicolumn= param a exportação.
+   Os dois vêm
    de =bin/listagens-org.el=, que o =.dir-locals.el= carrega ao abrir um Org de
    =texto/= e o =bin/exportar-org.sh= carrega por conta própria. O latexdiff ao
    vivo e o =bin/dividir-texto.py montar= reexportam o capítulo quando só o

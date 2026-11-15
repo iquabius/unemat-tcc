@@ -243,13 +243,14 @@ os includes, e guarda os rótulos e os #+NAME desses includes."
 ;;
 ;;   #+ATTR_LATEX: :fonte "elaborado pelo autor."
 ;;
-;; põe "\fonte{elaborado pelo autor.}" antes do \end{listing}: o comando da
+;; põe "\fonte{elaborado pelo autor.}" antes do \end{listing} (ou do
+;; \end{listing*}, no :float multicolumn): o comando da
 ;; unemat-comp.cls centra a linha e lhe dá o mesmo espaço acima que na
 ;; figura e na tabela, sem o que o minted deixa depois do quadro. O valor
 ;; vai ao LaTeX como está, sem passar pelo Org: um %, um & ou uma citação
 ;; se escrevem em LaTeX (\%, \cite{...}). O bloco sem o atributo sai como o
-;; ox-latex o faz; com o atributo e sem legenda, não há listing, e a
-;; exportação para.
+;; ox-latex o faz; com o atributo, sem legenda e sem :float t ou
+;; multicolumn, não há listing, e a exportação para.
 
 (defun listagens-org--fonte (exportar bloco conteudo info)
   "Chama EXPORTAR (`org-latex-src-block') e põe a fonte do BLOCO no listing."
