@@ -11,17 +11,18 @@
   commit 805742d6: o streamasync.min.js desse commit lança "Cannot access
   'stream' before initialization" ao carregar, e por isso a página
   carrega os fontes src/streamasync.js e src/domevents.js, os dois de que
-  o exemplo precisa. Formatado pelo Prettier 3.9.10 e rodado no Chromium
-  headless do Playwright de interfaces-graficas/, em 2026-11-14, já com o
-  módulo: o mostrador marcou 0 e 1, ficou em 1 por 2,5 s depois do
-  clique no botão de parar e chegou a 3 2,1 s depois do clique no de
-  iniciar, sem erro no console.
+  o exemplo precisa, copiados em vendor/ (vendor/README.md). Formatado
+  pelo Prettier 3.9.10 e rodado no Chromium headless do Playwright de
+  interfaces-graficas/, em 2026-11-14, já com o módulo e servindo
+  texto/codigo/ por HTTP: o mostrador marcou 0 1,5 s depois de abrir,
+  ficou em 0 por 2,5 s depois do clique no botão de parar e chegou a 2
+  2,1 s depois do clique no de iniciar, sem erro no console.
 -->
 <!-- #region listagem -->
 <html>
   <head>
-    <script src="streamasync.js"></script>
-    <script src="domevents.js"></script>
+    <script src="vendor/streamasync.js"></script>
+    <script src="vendor/domevents.js"></script>
     <script type="module">
       let decorrido = 0;
       while (true) {

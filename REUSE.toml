@@ -117,6 +117,28 @@ SPDX-FileCopyrightText = [
 ]
 SPDX-License-Identifier = "LicenseRef-citacao"
 
+# As bibliotecas que duas listagens carregam, copiadas como vieram, com a
+# licença de origem (texto/codigo/vendor/README.md), e o README do autor
+# que diz de onde veio cada uma.
+[[annotations]]
+path = "texto/codigo/vendor/flapjax-2.1.js"
+SPDX-FileCopyrightText = "2006-2009 The Flapjax Team"
+SPDX-License-Identifier = "BSD-3-Clause"
+
+[[annotations]]
+path = [
+    "texto/codigo/vendor/streamasync.js",
+    "texto/codigo/vendor/domevents.js",
+    "texto/codigo/vendor/LICENSE-streamasync.txt",
+]
+SPDX-FileCopyrightText = "2026 Donatien Grolaux"
+SPDX-License-Identifier = "MIT"
+
+[[annotations]]
+path = "texto/codigo/vendor/README.md"
+SPDX-FileCopyrightText = "2026 Josias Duarte Busiquia"
+SPDX-License-Identifier = "CC-BY-4.0"
+
 # A listagem adaptada do exemplo da documentação do React, na tradução
 # pt-br.react.dev, e a que a reescreve em Solid. O README de
 # reactjs/react.dev põe o conteúdo em CC BY 4.0 e não diz a licença do

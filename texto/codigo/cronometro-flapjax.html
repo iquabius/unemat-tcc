@@ -9,15 +9,15 @@
   <body>, no lugar do onload="loader()" do <body> da Fig. 2, que pedia
   uma função loader() em volta do código. Formatado pelo Prettier 3.9.10
   e rodado no Chromium headless do Playwright de interfaces-graficas/ com
-  a flapjax-2.1.js de
-  https://www.flapjax-lang.org/download/, em 2026-11-14, já com o módulo:
-  o mostrador marcou 0, 1001, 2000 e 3001 ms, voltou a 0 no Zerar e
-  marcou 999 1 s depois, sem erro no console.
+  a flapjax-2.1.js de https://www.flapjax-lang.org/download/, copiada em
+  vendor/ (vendor/README.md), em 2026-11-14, já com o módulo e servindo
+  texto/codigo/ por HTTP: o mostrador marcou 1000, 2000 e 3000 ms,
+  voltou a 0 no Zerar e marcou 1000 1 s depois, sem erro no console.
 -->
 <!-- #region listagem -->
 <html>
   <head>
-    <script src="flapjax-2.1.js"></script>
+    <script src="vendor/flapjax-2.1.js"></script>
     <script type="module">
       var agoraB = timerB(1000);
       var inicioB = $E("zerar", "click")
