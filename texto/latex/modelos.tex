@@ -57,15 +57,16 @@ expressão; só o gerador, \texttt{function*}, que não tem forma de seta
 \caption{\label{code:precos-for}Os preços positivos formatados com o laço \texttt{for}.}
 \def\listagemalvo{code:precos-for}%
 \begin{minted}[]{typescript}
-function formatarPreco(preco: number): string {
-  return "R$ " + preco.toFixed(2).replace(".", ",");
+function formatarPreco(x: number): string {
+  return "R$ " + x.toFixed(2).replace(".", ",");
 }
 
-const precos = [50.45, 0, 20.99, 3.44];
-const precosFormatados: string[] = [];
-for (let i = 0; i < precos.length; i++) {
-  if (precos[i] > 0) {
-    precosFormatados.push(formatarPreco(precos[i]));
+const xs = [50.45, 0, 20.99, 3.44];
+const xsF: string[] = [];
+let x = xs[0];
+for (let i = 0; i < xs.length; i++, x = xs[i]) {
+  if (x > 0) {
+    xsF.push(formatarPreco(x));
   }
 }
 \end{minted}
@@ -77,8 +78,10 @@ for (let i = 0; i < precos.length; i++) {
 \caption{\label{code:precos-map}Os mesmos preços formatados com o \texttt{filter} e o \texttt{map}, com a \texttt{formatarPreco} do Código~\ref{code:precos-for}.}
 \def\listagemalvo{code:precos-map}%
 \begin{minted}[]{typescript}
-const precos = [50.45, 0, 20.99, 3.44];
-const precosFormatados = precos.filter((preco) => preco > 0).map(formatarPreco);
+const xs = [50.45, 0, 20.99, 3.44];
+const xsF = xs
+  .filter((x) => x > 0)
+  .map(formatarPreco);
 \end{minted}
 \let\listagemalvo\undefined
 \fonte{elaborado pelo autor.}
@@ -130,6 +133,15 @@ que trata do código com que o programador dá à interface esse comportamento.
 O \emph{callback} é síncrono quando a função que o recebe o chama antes de
 retornar, e assíncrono quando sua execução fica para algum tempo depois de a
 função retornar \cite[p. 2]{gallaba2015}.
+Os \emph{callbacks} do par dos preços são síncronos: o \texttt{filter} chama a seta e o
+\texttt{map} chama a \texttt{formatarPreco} uma vez para cada elemento, e só depois devolvem
+a lista nova \cite[seção 22.1.3.7 e 22.1.3.15]{ecma2015}.
+Nem toda fonte dá o nome aos dois casos: \textcite[p. 32]{alves2022} chama
+de \emph{callback} só a função executada depois que a função que a recebeu termina,
+e conta à parte, entre as funções de ordem superior, as que se passam ao
+\texttt{map}, ao \texttt{filter} e aos outros métodos que percorrem a lista.
+Este trabalho segue a definição de \textcite[p. 2]{gallaba2015}, que abrange
+os dois.
 O navegador executa a aplicação numa \emph{thread} só, e, para que ela continue
 respondendo ao usuário, os programadores recorrem às operações assíncronas
 \cite[p. 368-369]{alimadadi2014}.

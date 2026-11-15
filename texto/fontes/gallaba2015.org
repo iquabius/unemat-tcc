@@ -18,6 +18,16 @@
   along with the provided callback.” (p. 2)
 - Lido em: =acervo/gallaba2015-callbacks-js.pdf=, p. 2.
 - Conferido: 2026-10-07.
+* [[file:../modelos.org::O /callback/ é síncrono quando][modelos: O /callback/ é síncrono quando]], p. 2 (a definição que abrange os dois)
+- Frase: “Este trabalho segue a definição de Gallaba, Mesbah e
+  Beschastnikh (2015, p. 2), que abrange os dois.”
+- Trecho: “A callback is a function that is passed as an argument to
+  another function, which is expected to invoke it either immediately or
+  at some point in the future.” (p. 2)
+- Lido em: =acervo/gallaba2015-callbacks-js.pdf=, p. 2.
+- Observação: o “imediatamente” da definição cobre o /callback/ do =map= e
+  do =filter=, que Alves (2022, p. 32) deixa de fora.
+- Conferido: 2026-11-15.
 * [[file:../modelos.org::Os dois Códigos escrevem as funções][modelos: Os dois Códigos escrevem as funções]], p. 2 (o callback nomeado e o anônimo)
 - Frase: “A =formatarPreco= tem nome, e por ele o código pode passá-la a
   outras funções e chamá-la de novo; a seta passada ao =filter= é anônima,

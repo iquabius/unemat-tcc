@@ -1,0 +1,22 @@
+#+title: alves2022: Alves (2022), On the Usage of Functional Programming Concepts in JavaScript Programs
+#+startup: overview
+
+* [[file:../modelos.org::O /callback/ é síncrono quando][modelos: O /callback/ é síncrono quando]], p. 32
+- Frase: “Nem toda fonte dá o nome aos dois casos: Alves (2022, p. 32)
+  chama de /callback/ só a função executada depois que a função que a
+  recebeu termina, e conta à parte, entre as funções de ordem superior, as
+  que se passam ao =map=, ao =filter= e aos outros métodos que percorrem a
+  lista.”
+- Trecho: “we divide functions as values into two groups: higher-order
+  functions (HOFs) and callbacks & promises. When parsing for HOFs, [...]
+  The first scenario occurs when a function takes another function as an
+  argument and uses it to traverse a list applying it to each component of
+  the list [...] native functions from Array.prototype (every, filter,
+  find, [...] map, reduce, reduceRight and some)”; “Callbacks are
+  functions passed as an argument to another (parent) function and they
+  are typically used in asynchronous calls [...]. Callbacks are executed
+  after the parent function has completed its execution” (p. 32)
+- Lido em: =acervo/alves2022-functional-javascript.pdf=, p. 33 do PDF.
+- Observação: Alves atribui a definição a Fard e Mesbah (2013) e a Scott
+  (2016); a divisão é a do método de medição da dissertação.
+- Conferido: 2026-11-15.

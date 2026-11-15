@@ -115,6 +115,15 @@ trabalhos relacionados.
   O /callback/ é síncrono quando a função que o recebe o chama antes de
   retornar, e assíncrono quando sua execução fica para algum tempo depois de a
   função retornar [[cite:gallaba2015][p. 2]].
+  Os /callbacks/ do par dos preços são síncronos: o =filter= chama a seta e o
+  =map= chama a =formatarPreco= uma vez para cada elemento, e só depois devolvem
+  a lista nova [[cite:ecma2015][seção 22.1.3.7 e 22.1.3.15]].
+  Nem toda fonte dá o nome aos dois casos: [[textcite:alves2022][p. 32]] chama
+  de /callback/ só a função executada depois que a função que a recebeu termina,
+  e conta à parte, entre as funções de ordem superior, as que se passam ao
+  =map=, ao =filter= e aos outros métodos que percorrem a lista.
+  Este trabalho segue a definição de [[textcite:gallaba2015][p. 2]], que abrange
+  os dois.
   O navegador executa a aplicação numa /thread/ só, e, para que ela continue
   respondendo ao usuário, os programadores recorrem às operações assíncronas
   [[cite:alimadadi2014][p. 368-369]].
