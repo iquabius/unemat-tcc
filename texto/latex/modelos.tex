@@ -628,6 +628,38 @@ Além do \texttt{map} e do \texttt{filter}, o \emph{fold} combina os elementos d
 valor só: a soma de uma lista se escreve como um padrão geral de recursão, o
 \emph{fold}, mais a parte própria do problema, a função que soma dois números
 \cite[p. 383]{hudak1989}.
+O Código \ref{code:total-for} soma os preços com o laço e um acumulador, que
+começa em zero e recebe cada preço.
+No Código \ref{code:total-reduce}, o \emph{fold} se escreve com o \texttt{reduce}, que
+recebe a função que soma o total acumulado a um preço e o valor inicial do
+total, e chama a função uma vez para cada elemento, com o valor inicial na
+primeira chamada e, nas outras, com o valor da chamada anterior
+\cite[seção 22.1.3.18]{ecma2015}.
+
+\begin{listing}[htbp]
+\caption{\label{code:total-for}O total dos preços com o laço \texttt{for} e um acumulador.}
+\def\listagemalvo{code:total-for}%
+\begin{minted}[]{typescript}
+const precos = [50.45, 0, 20.99, 3.44];
+let total = 0;
+for (let i = 0; i < precos.length; i++) {
+  total = total + precos[i];
+}
+\end{minted}
+\let\listagemalvo\undefined
+\fonte{elaborado pelo autor.}
+\end{listing}
+
+\begin{listing}[htbp]
+\caption{\label{code:total-reduce}O mesmo total com o \texttt{reduce}.}
+\def\listagemalvo{code:total-reduce}%
+\begin{minted}[]{typescript}
+const precos = [50.45, 0, 20.99, 3.44];
+const total = precos.reduce((total, preco) => total + preco, 0);
+\end{minted}
+\let\listagemalvo\undefined
+\fonte{elaborado pelo autor.}
+\end{listing}
 
 No par dos preços, o laço \texttt{for} do Código \ref{code:precos-for} diz “o como”
 da transformação, e o \texttt{filter} e o \texttt{map} do Código \ref{code:precos-map}

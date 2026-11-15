@@ -542,6 +542,23 @@ trabalhos relacionados.
   valor só: a soma de uma lista se escreve como um padrão geral de recursão, o
   /fold/, mais a parte própria do problema, a função que soma dois números
   [[cite:hudak1989][p. 383]].
+  O Código [[ref:code:total-for]] soma os preços com o laço e um acumulador, que
+  começa em zero e recebe cada preço.
+  No Código [[ref:code:total-reduce]], o /fold/ se escreve com o =reduce=, que
+  recebe a função que soma o total acumulado a um preço e o valor inicial do
+  total, e chama a função uma vez para cada elemento, com o valor inicial na
+  primeira chamada e, nas outras, com o valor da chamada anterior
+  [[cite:ecma2015][seção 22.1.3.18]].
+
+  #+CAPTION: O total dos preços com o laço \texttt{for} e um acumulador.
+  #+NAME: code:total-for
+  #+ATTR_LATEX: :fonte "elaborado pelo autor."
+  #+INCLUDE: "codigo/total-for.ts" src typescript :trecho "listagem"
+
+  #+CAPTION: O mesmo total com o \texttt{reduce}.
+  #+NAME: code:total-reduce
+  #+ATTR_LATEX: :fonte "elaborado pelo autor."
+  #+INCLUDE: "codigo/total-reduce.ts" src typescript :trecho "listagem"
 
   No par dos preços, o laço =for= do Código [[ref:code:precos-for]] diz “o como”
   da transformação, e o =filter= e o =map= do Código [[ref:code:precos-map]]
