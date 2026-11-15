@@ -14,6 +14,26 @@
   desde 2026-11-15, pela escada que o autor decidiu.
 - Conferido: 2026-11-15.
 
+* [[file:../modelos.org::A =formatarPreco= não guarda nada][modelos: A formatarPreco não guarda nada]], p. 26-27 (o estado pelo tempo)
+- Frase: “O /estado/ introduz no programa uma noção abstrata de tempo, que
+  a função pura não tem: o estado com nome é uma sequência de valores no
+  tempo com um nome só, e o componente que o tem pode se comportar de outro
+  jeito a cada chamada com os mesmos argumentos, conforme o valor que o
+  estado guarda (Van Roy, 2009, p. 26-27).”
+- Trecho: “State introduces an abstract notion of time in programs. In
+  functional programs, there is no notion of time.” (p. 26); “This
+  abstract time is simply a sequence of values in time that has a single
+  name. We call this sequence a named state. [...] Component A can have
+  different behaviors each time it is called, if it contains a different
+  value in its named state.” (p. 27)
+- Lido em: =acervo/vanroy2009-paradigms-dummies.pdf=, p. 18-19 do PDF
+  (p. 26-27).
+- Observação: a definição do verbete Estado do =GLOSSARY.md= (commit
+  7193deb8), que vem antes do evento, pela escada que o autor decidiu em
+  2026-11-15 (decisão 2). A primeira frase do parágrafo, a =formatarPreco=
+  sem estado, é exemplo do trabalho.
+- Conferido: 2026-11-15.
+
 * [[file:../modelos.org::A \[\[gls:pf\]\] se chama assim porque][modelos: A PF se chama assim porque]], p. 26 (funções matemáticas)
 - Frase: “São funções puras, como a =formatarPreco= do Código [...] (Van
   Roy, 2009, p. 26).” Até 2026-11-15, “São funções matemáticas: chamadas

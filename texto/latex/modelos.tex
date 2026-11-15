@@ -84,6 +84,14 @@ const precosFormatados = precos.filter((preco) => preco > 0).map(formatarPreco);
 \fonte{elaborado pelo autor.}
 \end{listing}
 
+A \texttt{formatarPreco} não guarda nada de uma chamada para a outra: chamada com o
+mesmo preço, devolve o mesmo texto.
+O \emph{estado} introduz no programa uma noção abstrata de tempo, que a função pura
+não tem: o estado com nome é uma sequência de valores no tempo com um nome só,
+e o componente que o tem pode se comportar de outro jeito a cada chamada com
+os mesmos argumentos, conforme o valor que o estado guarda
+\cite[p. 26-27]{vanroy2009}.
+
 Um programa orientado a eventos reage ao que acontece no ambiente externo: o
 clique num botão, a tecla digitada, a mensagem do servidor
 \cite[p. 86:1]{madsen2017}.
@@ -92,7 +100,7 @@ Os eventos entram numa fila, e o programa os trata um de cada vez
 interação depende de eventos externos, que podem ocorrer em qualquer ordem,
 entender o programa exige seguir várias cadeias de causa e efeito
 \cite[p. 125]{martin2022}.
-Cada evento pode alterar o \emph{estado} da aplicação.
+Cada evento pode alterar o estado da aplicação.
 Uma barra de ferramentas, por exemplo, fica encaixada acima da área de
 trabalho até que o usuário a segure pelo topo, gesto que muda o estado dela: a
 barra se solta e passa a seguir o mouse \cite[p. 230]{oney2012}.
