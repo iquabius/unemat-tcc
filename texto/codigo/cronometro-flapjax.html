@@ -2,7 +2,9 @@
   O cronômetro de Meyerovich et al. (2009, p. 3, Fig. 2), adaptado pelo
   autor: os nomes vão em português; o startTm entra no startsWith; a
   diferença se escreve com o liftB, porque sem o compilador do Flapjax o
-  operador - não se aplica aos behaviors (p. 11); e a página inteira
+  operador - não se aplica aos behaviors (p. 11), com a função que ele
+  recebe escrita como seta, como toda função anônima passada como
+  argumento nas listagens do autor; e a página inteira
   aparece, com a biblioteca carregada por <script src>, porque ela não é
   módulo CommonJS nem ESM e deixa as funções no objeto global. O código
   vai num <script type="module">, que o navegador só roda depois de ler o
@@ -13,6 +15,8 @@
   vendor/ (vendor/README.md), em 2026-11-14, já com o módulo e servindo
   texto/codigo/ por HTTP: o mostrador marcou 1000, 2000 e 3000 ms,
   voltou a 0 no Zerar e marcou 1000 1 s depois, sem erro no console.
+  Com a seta, em 2026-11-15, do mesmo jeito: 1001, 2001 e 3000 ms, 0 no
+  Zerar e 1000 1 s depois, sem erro no console.
 -->
 <!-- #region listagem -->
 <html>
@@ -24,9 +28,7 @@
         .snapshotE(agoraB)
         .startsWith(agoraB.valueNow());
       var decorridoB = liftB(
-        function (agora, inicio) {
-          return agora - inicio;
-        },
+        (agora, inicio) => agora - inicio,
         agoraB,
         inicioB,
       );
