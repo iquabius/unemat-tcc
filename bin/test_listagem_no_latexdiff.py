@@ -177,7 +177,9 @@ class Listagens(unittest.TestCase):
         saida = ld.listagens(DOC % (com_legenda + PAR), self.pygments)
         self.assertIn("\\caption{Legenda nova}", saida)
         self.assertIn("Texto entre as duas.", saida)
-        self.assertIn("let a = 1;", saida)  # o primeiro par fica como veio
+        # A velha do primeiro par sai apagada, e a nova, como veio.
+        self.assertIn("\\DIFlstapagada{DIFlst1}%", saida)
+        self.assertIn("\\begin{minted}[]{js}\nlet a = 2;", saida)
         self.assertEqual(saida.count("\\DIFlstinicio{DIFlst"), 1)
 
     def test_espaco_do_fim_na_linha_velha_chega_a_comparacao(self):
@@ -192,10 +194,79 @@ class Listagens(unittest.TestCase):
         self.assertIn("{1}{}{-}{45}{}%", saida)
         self.assertIn("{}{1}{+}{43}{}%", saida)
 
-    def test_linguagens_diferentes_ficam_como_vieram(self):
+    def test_linguagens_diferentes_nao_formam_par(self):
+        # A velha sai apagada, e a nova, como veio.
         outro = PAR.replace("\\begin{minted}[]{html}\n<html>",
                             "\\begin{minted}[]{xml}\n<html>")
-        self.assertEqual(ld.listagens(DOC % outro, self.pygments), DOC % outro)
+        saida = ld.listagens(DOC % outro, self.pygments)
+        self.assertIn("\\DIFlstapagada{DIFlst1}%", saida)
+        self.assertIn("\\begin{minted}[]{xml}\n<html>", saida)
+        self.assertNotIn("\\DIFlstinicio{DIFlst", saida)
+
+    def test_listagem_apagada_inteira_sai_do_comentario(self):
+        # A forma do float apagado inteiro que o latexdiff 1.4.0 deu à
+        # listagem do laço for em 2026-11-15, encurtada.
+        apagado = (
+            "\\DIFdelbegin %DIFDELCMD < \n"
+            "%DIFDELCMD < \\begin{listing}[htbp]\n"
+            "%DIFDELCMD < \\caption{%\n{%DIFAUXCMD\n"
+            "\\DIFdel{O laço.}}\n%DIFAUXCMD\n"
+            "%DIFDELCMD < \\def\\listagemalvo{code:laco}%%%\n%DIF < \n"
+            "%DIFDELCMD < \\begin{minted}[]{typescript}\n"
+            "%DIFDELCMD < for (let i = 0; i < n; i++) {\n"
+            "%DIFDELCMD < \n"
+            "%DIFDELCMD <   f(i);\n"
+            "%DIFDELCMD < }\n"
+            "%DIFDELCMD < \\end{minted}\n"
+            "%DIFDELCMD < \\let\\listagemalvo\\undefined\n"
+            "%DIFDELCMD < %%%\n\\fonte{\\DIFdel{elaborado pelo autor.}}\n"
+            "%DIFAUXCMD\n%DIFDELCMD < \\end{listing}\n%DIFDELCMD < %%%\n"
+            "\\DIFdelend Texto.\n")
+        saida = ld.listagens(DOC % apagado, self.pygments)
+        corpo = saida.split("\\begin{document}")[1]
+        self.assertNotIn("%DIFDELCMD < \\begin{minted}", corpo)
+        self.assertNotIn("\\listagemalvo{", corpo.split("%DIF < ")[1])
+        self.assertIn("\\DIFlstapagada{DIFlst1}%", corpo)
+        # Cada linha apagada, só com o número de antes; a linha em branco
+        # também.
+        for k in range(1, 5):
+            self.assertIn(f"{{{k}}}{{{k}}}{{}}{{-}}{{45}}{{}}%", corpo)
+        self.assertIn("frame=none,", corpo)
+        self.assertIn("highlightlines={1-4}]", corpo)
+        # O resto do bloco continua no comentário, como veio.
+        self.assertIn("\\endgroup%\n%DIFDELCMD < \\let\\listagemalvo\\undefined",
+                      corpo)
+        self.assertIn("listagem apagada", saida)
+
+    def test_listagem_apagada_com_opcoes_fica_como_veio_e_avisa(self):
+        apagado = ("\\DIFdelbegin %DIFDELCMD < \n"
+                   "%DIFDELCMD < \\begin{minted}[firstnumber=5]{js}\n"
+                   "%DIFDELCMD < let a = 1;\n%DIFDELCMD < \\end{minted}\n"
+                   "\\DIFdelend Texto.\n")
+        erro = io.StringIO()
+        with contextlib.redirect_stderr(erro):
+            saida = ld.listagens(DOC % apagado, self.pygments)
+        self.assertEqual(saida, DOC % apagado)
+        self.assertIn("minted com opções; a listagem sai como o latexdiff a "
+                      "deixou: let a = 1;", erro.getvalue())
+
+    def test_minted_literal_dentro_de_uma_listagem_fica_como_veio(self):
+        # A listagem que continua e mostra a saída do latexdiff é texto.
+        literal = ("\\begin{minted}{text}\n"
+                   "%DIFDELCMD < \\begin{minted}{js}\n"
+                   "%DIFDELCMD < let a = 1;\n%DIFDELCMD < \\end{minted}\n"
+                   "\\end{minted}\n")
+        self.assertEqual(ld.listagens(DOC % literal, self.pygments),
+                         DOC % literal)
+
+    def test_begin_num_verb_nao_esconde_a_listagem_apagada(self):
+        apagado = ("O \\verb|\\begin{minted}| abre a listagem.\n"
+                   "\\DIFdelbegin %DIFDELCMD < \n"
+                   "%DIFDELCMD < \\begin{minted}{js}\n"
+                   "%DIFDELCMD < let a = 1;\n%DIFDELCMD < \\end{minted}\n"
+                   "\\DIFdelend \\begin{minted}{text}\nfim\n\\end{minted}\n")
+        self.assertIn("\\DIFlstapagada{DIFlst1}%",
+                      ld.listagens(DOC % apagado, self.pygments))
 
 
 if __name__ == "__main__":

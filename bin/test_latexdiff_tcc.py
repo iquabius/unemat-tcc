@@ -150,6 +150,12 @@ def sem_comentarios(tex):
                      for linha in tex.splitlines())
 
 
+def corpo(tex):
+    """O .tex depois do \\begin{document}: o preâmbulo do
+    bin/listagem-no-latexdiff.py também chama o \\DIFlstinicio."""
+    return tex.split("\\begin{document}", 1)[1]
+
+
 @unittest.skipUnless(TEX, "sem latexdiff ou pdflatex no host")
 class Latexdiff(unittest.TestCase):
     CASO = None
@@ -347,7 +353,7 @@ class ListagemDaFormaAntigaComCodigoMudado(Latexdiff):
             listagem("1", "\\fonte{elaborado pelo autor.}"))
 
     def test_uma_listagem_comparada(self):
-        texto = sem_comentarios(self.tex)
+        texto = sem_comentarios(corpo(self.tex))
         self.assertEqual(texto.count("\\DIFlstinicio{"), 1)
         self.assertNotIn("\\begin{minted}", texto)
         self.assertEqual(texto.count("\\fonte{elaborado pelo autor.}"), 1)
@@ -417,7 +423,7 @@ class ListagemEntreVersoesDeAntesDoFonte(Latexdiff):
             listagem("1", "{\\centering\\small Fonte: elaborado pelo autor.\\par}", ""))
 
     def test_uma_listagem_comparada(self):
-        self.assertEqual(sem_comentarios(self.tex).count("\\DIFlstinicio{"), 1)
+        self.assertEqual(sem_comentarios(corpo(self.tex)).count("\\DIFlstinicio{"), 1)
 
     def test_compila_nos_dois_motores(self):
         self.compila()
