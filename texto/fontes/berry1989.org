@@ -1,7 +1,7 @@
 #+title: berry1989: Berry (1989), Real Time Programming: Special Purpose or General Purpose Languages
 #+startup: overview
 
-* [[file:../modelos.org::Os programas orientados a eventos que][modelos: Os programas orientados a eventos que]] (o programa reativo)
+* [[file:../modelos.org::Entre os programas orientados a eventos,][modelos: Entre os programas orientados a eventos,]] (o programa reativo)
 - Frase: “Para Berry (1989), reativo é o programa que mantém a interação
   com o ambiente no ritmo do ambiente, e não no próprio, como os que
   tratam a interface entre a pessoa e a máquina.”

@@ -157,10 +157,10 @@
   pesquisa ainda não formulou hipóteses; no mesmo dia, foi da introdução
   para a conclusão, no corte do contorno (decisão do autor).
 - Conferido: 2026-10-07; de novo em 2026-10-28.
-* [[file:../modelos.org::Os programas orientados a eventos que][modelos: Os programas orientados a eventos que]], p. 1125 (aplicações reativas)
-- Frase: “Os programas orientados a eventos que respondem às ações do
-  usuário, na literatura de PR, também se chamam reativos (Salvaneschi et
-  al., 2017, p. 1125) [...]”
+* [[file:../modelos.org::Entre os programas orientados a eventos,][modelos: Entre os programas orientados a eventos,]], p. 1125 (aplicações reativas)
+- Frase: “Entre os programas orientados a eventos, os que respondem às
+  ações do usuário, na literatura de PR, também se chamam reativos
+  (Salvaneschi et al., 2017, p. 1125) [...]”
 - Trecho: “Reactive applications represent a wide class of software that
   needs to continuously and interactively respond to internal or external
   stimuli”; exemplos incluem “user-interactive software, like GUIs and Web

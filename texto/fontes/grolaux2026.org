@@ -1,7 +1,7 @@
 #+title: grolaux2026: Grolaux et al. (2026), Async/Await Is an Effective Paradigm for Event Management of User Interfaces
 #+startup: overview
 
-* [[file:../modelos.org::Os programas orientados a eventos que][modelos: Os programas orientados a eventos que]], p. 13
+* [[file:../modelos.org::Entre os programas orientados a eventos,][modelos: Entre os programas orientados a eventos,]], p. 13
 - Frase: “[...] e já nomeia tecnologias como o React (Grolaux;
   Nguyen; Vanderdonckt, 2026, p. 13).”
 - Trecho: “Common reactive systems like React or Vue rely on a virtual DOM
@@ -127,7 +127,7 @@
   computações sobre os dados, separadas do “reactive template”, a tela.
   “As funções que dependem do estado” traduz
   “reactive function” sem usar “reativo”, que este trabalho reserva à PR
-  (modelos.org, “Os programas orientados a eventos que”). Entre os
+  (modelos.org, “Entre os programas orientados a eventos,”). Entre os
   “reactive frameworks”, o artigo nomeia o React e o Vue, com DOM
   virtual, e o Svelte, que “relies on direct DOM mutations instead of
   virtual DOM” (p. 13); o Solid e os /signals/ não aparecem, e estender

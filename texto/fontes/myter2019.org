@@ -1,7 +1,7 @@
 #+title: myter2019: Myter et al. (2019), Distributed Reactive Programming for Reactive Distributed Systems
 #+startup: overview
 
-* [[file:../modelos.org::Os programas orientados a eventos que][modelos: Os programas orientados a eventos que]], 5:1
+* [[file:../modelos.org::Entre os programas orientados a eventos,][modelos: Entre os programas orientados a eventos,]], 5:1
 - Frase: “[...] mas a palavra tem sentidos diferentes em linguagens de
   programação e em sistemas distribuídos (Myter; Scholliers; De Meuter,
   2019, p. 5:1) [...]” Em 2026-11-01, a citação ganhou o “p.”, como a
