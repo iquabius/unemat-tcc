@@ -202,8 +202,8 @@
    "O estilo das listagens"). O comando roda na raiz do checkout
    principal, onde estão o texto não aprovado e o =texto/.venv=; sem o
    =texto/.venv= ali, o fish para no glob ("No matches for wildcard").
-   O ~-outdir=. -auxdir=.~ devolve à pasta do =tcc.tex= da cópia o PDF que
-   o =latexmkrc= de lá manda para =../pdf=, onde o =git-latexdiff= o
+   O ~-outdir=. -auxdir=.~ devolve o PDF que o =latexmkrc= de lá manda
+   para =../pdf= à pasta do =tcc.tex= da cópia, onde o =git-latexdiff= o
    procura:
 
    #+begin_src fish
