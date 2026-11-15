@@ -112,7 +112,8 @@ tira ou enfraquece um elo se pergunta antes.
   `.dir-locals.el`, e o `#+CAPTION` sobre o `#+begin_export` é
   ignorado. A legenda sai em cima, como a das imagens, porque o
   `special-block` está em `org-latex-caption-above` no
-  `.dir-locals.el`; as bibliotecas TikZ ficam no `texto/latex/tcc.tex`. A
+  `.dir-locals.el`; as bibliotecas TikZ das figuras ficam no
+  `texto/latex/tcc.tex`, e a classe carrega só o `matrix` e o `arrows`. A
   linha da fonte, dentro do `#+begin_export latex` e depois do
   `tikzpicture`, é o `\fonte{...}` da `texto/latex/unemat-comp.cls`
   (`\fonte{elaborado pelo autor.}`, ou `\fonte{adaptado de ...}` na
