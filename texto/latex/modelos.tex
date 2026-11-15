@@ -41,6 +41,13 @@ O corpo da seta vai entre chaves quando tem comandos, e então o valor se
 devolve com \texttt{return}, como no corpo da \texttt{formatarPreco}; sem as chaves, o corpo
 é uma expressão, cujo valor a seta devolve sozinha, como em \texttt{(preco) => preco
   > 0} \cite[seção 14.2 e 14.2.15]{ecma2015}.
+A \texttt{formatarPreco} tem nome, e por ele o código pode passá-la a outras funções
+e chamá-la de novo; a seta passada ao \texttt{filter} é anônima, um valor de função
+sem nome \cites[][ p. 2]{gallaba2015}[][ p. 1]{krishnamurthi2021}, e só o \texttt{filter},
+que a recebe, guarda a referência a ela.
+Atribuída a uma variável, como em \texttt{const nome = (...)
+  => ...}, a seta ganha o nome da variável \cite[seção 13.3.1.4]{ecma2015}, e
+é assim que as listagens dão nome à função escrita dentro de outra função.
 Nas listagens do autor e nas adaptadas, a função sem nome passada como
 argumento se escreve com a seta, e sem as chaves quando o corpo é uma
 expressão; só o gerador, \texttt{function*}, que não tem forma de seta

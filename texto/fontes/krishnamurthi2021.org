@@ -1,0 +1,20 @@
+#+title: krishnamurthi2021: Krishnamurthi e Fisler (2021), Developing Behavioral Concepts of Higher-Order Functions
+#+startup: overview
+
+* [[file:../modelos.org::Os dois Códigos escrevem as funções][modelos: Os dois Códigos escrevem as funções]], p. 1 (a função anônima)
+- Frase: “[...] a seta passada ao =filter= é anônima, um valor de função sem
+  nome (Gallaba; Mesbah; Beschastnikh, 2015, p. 2; Krishnamurthi; Fisler,
+  2021, p. 1), e só o =filter=, que a recebe, guarda a referência a ela.”
+- Trecho: “there are two related concepts here, anonymous and higher-order
+  functions. The former (usually called “lambda”s in many languages [...])
+  create function-values without names. The latter are functions that
+  accept function-values. [...] However, hofs can exist without anonymous
+  functions. Indeed, some learning progressions pass named functions to
+  hofs before teaching anonymous functions.” (seção 1, p. 1)
+- Lido em: =acervo/krishnamurthi2021-hof-behavioral.pdf=, p. 1 do PDF, a
+  versão dos autores, sem a paginação dos anais.
+- Observação: a fonte sustenta o “valor de função sem nome”. O “só o
+  =filter= guarda a referência” é leitura do trabalho (decisão 11 do autor,
+  de 2026-11-15). A ordem do texto, a nomeada antes da anônima, é a que a
+  fonte relata em alguns cursos, sem dizer que é melhor.
+- Conferido: 2026-11-15.

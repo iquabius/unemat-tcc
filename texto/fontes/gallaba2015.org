@@ -18,6 +18,19 @@
   along with the provided callback.” (p. 2)
 - Lido em: =acervo/gallaba2015-callbacks-js.pdf=, p. 2.
 - Conferido: 2026-10-07.
+* [[file:../modelos.org::Os dois Códigos escrevem as funções][modelos: Os dois Códigos escrevem as funções]], p. 2 (o callback nomeado e o anônimo)
+- Frase: “A =formatarPreco= tem nome, e por ele o código pode passá-la a
+  outras funções e chamá-la de novo; a seta passada ao =filter= é anônima,
+  um valor de função sem nome (Gallaba; Mesbah; Beschastnikh, 2015, p. 2;
+  Krishnamurthi; Fisler, 2021, p. 1), [...].”
+- Trecho: “JavaScript callbacks can be named functions or anonymous
+  functions [...]. Each approach has its tradeoffs. Named callbacks can be
+  reused and are easily identified in stack traces or breakpoints during
+  debugging activities.” (p. 2)
+- Lido em: =acervo/gallaba2015-callbacks-js.pdf=, p. 2.
+- Observação: a fonte sustenta a nomeada que se reusa e a anônima; o “só o
+  =filter= guarda a referência” é leitura do trabalho.
+- Conferido: 2026-11-15.
 * [[file:../modelos.org::O Código \[\[ref:code:precos-for\]\] formata][modelos: O Código precos-for formata]], p. 2 (o que é o callback)
 - Frase: “A função passada como argumento a outra, que deve chamá-la, é um
   /callback/ (Gallaba; Mesbah; Beschastnikh, 2015, p. 2): a =formatarPreco=

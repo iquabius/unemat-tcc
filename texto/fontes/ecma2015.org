@@ -36,6 +36,23 @@
   =FunctionBody= e o =AssignmentExpression=.
 - Conferido: 2026-11-15.
 
+* [[file:../modelos.org::Os dois Códigos escrevem as funções][modelos: Os dois Códigos escrevem as funções]], seção 13.3.1.4 (a seta com nome)
+- Frase: “Atribuída a uma variável, como em ~const nome = (...) => ...~, a
+  seta ganha o nome da variável (Ecma International, 2015, seção
+  13.3.1.4), e é assim que as listagens dão nome à função escrita dentro de
+  outra função.”
+- Trecho: “LexicalBinding : BindingIdentifier Initializer [...] 6. If
+  IsAnonymousFunctionDefinition(Initializer) is true, then [...] c. If
+  hasNameProperty is false, perform SetFunctionName(value, bindingId).”
+  (seção 13.3.1.4, “Runtime Semantics: Evaluation”)
+- Lido em: =acervo/ecma2015-ecmascript-2015-spec.pdf=, p. 195-196
+  impressas.
+- Observação: a segunda oração é a regra das listagens do trabalho
+  (decisão 12 do autor, de 2026-11-15): dentro de uma função ou de um
+  componente, a função com nome é =const= com a seta; a declaração
+  =function= fica no nível do arquivo.
+- Conferido: 2026-11-15.
+
 * [[file:../modelos.org::Os dois Códigos escrevem as funções][modelos: Os dois Códigos escrevem as funções]], seção 14.2.1 e 14.4 (o gerador sem seta)
 - Frase: “Nas listagens do autor e nas adaptadas, a função sem nome passada
   como argumento se escreve com a seta, e sem as chaves quando o corpo é
