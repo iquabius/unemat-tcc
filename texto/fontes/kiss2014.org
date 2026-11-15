@@ -61,25 +61,26 @@
   saiu da análise em 2026-11-09, e por isso o texto não o nomeia.
 - Conferido: 2026-11-15.
 
-* [[file:../intro.org::As \[\[glspl:abstracao\]\] de uma][intro: As abstrações de uma]], p. 23 e 56 (o toolkit pesou mais)
+* [[file:../intro.org::As \[\[glspl:abstracao\]\] de uma][intro: As abstrações de uma]], p. 48 e 56 (o toolkit pesou mais)
 - Frase: “Numa comparação entre a POO e a PF em interfaces gráficas, o
-  /toolkit/ pesou mais que as diferenças de paradigma e de linguagem
-  (Kiss, 2014, p. 23 e 56).” Dá ao “Comparar paradigmas, assim, não
+  /toolkit/ pesou, em geral, mais que as diferenças de paradigma e de
+  linguagem, salvo num dos sete casos (Kiss, 2014, p. 48 e 56).” O “em
+  geral” e a exceção entraram em 2026-11-15, com a p. 48 do sexto caso no
+  lugar da p. 23 (decisão do autor de 2026-11-15). Dá ao “Comparar paradigmas, assim, não
   mostra o que muda entre essas tecnologias” uma prova, além de Van Roy
   (2009, p. 10), e o parágrafo das DCs retoma a comparação (“fez essa
   comparação entre paradigmas”) como precedente do instrumento (decisão
   do autor de 2026-11-13, opção A).
-- Trecho: “As before, the toolkit dominated this evaluation and the
-  paradigms did not come into play once again.” (p. 23); “we can conclude
-  that the toolkit in general played the most crucial role in our case
-  studies. [...] Paradigm and language differences played a more minor
-  role. Still, there were situations where they lead to different
-  results.” (3.10, “Verdict”, p. 56)
-- Lido em: =acervo/kiss2014-oo-fp-gui.pdf=, p. 29 e 62 do PDF (p. 23 e 56).
+- Trecho: “This time the paradigm differences clearly dominated.”
+  (p. 48); “In the sixth case study the paradigm differences clearly
+  dominated. [...] we can conclude that the toolkit in general played the
+  most crucial role in our case studies. [...] Paradigm and language
+  differences played a more minor role.” (3.10, “Verdict”, p. 56)
+- Lido em: =acervo/kiss2014-oo-fp-gui.pdf=, p. 54 e 62 do PDF (p. 48 e 56).
 - Observação: “pesou mais”, e não “só o toolkit pesou”: no Circle Drawer,
-  o paradigma dominou (p. 56). A mesma afirmação, mais longa, está em
-  modelos.org.
-- Conferido: 2026-11-13.
+  o sexto caso, o paradigma dominou (p. 48 e 56). Em modelos.org, o mesmo
+  resultado vai numa citação direta da p. 56.
+- Conferido: 2026-11-13; o sexto caso, em 2026-11-15.
 
 * [[file:../intro.org::fez essa comparação entre][intro: Kiss fez essa comparação entre paradigmas]], p. v, 11 e 12-14 (a comparação por seis das DCs)
 - Frase: “Kiss (2014, p. v, 11 e 12-14) fez essa comparação entre

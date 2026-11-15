@@ -61,8 +61,8 @@ implementação imperativa, mais fácil de depurar [[cite:ramson2024][p. 2]].
   todo problema, cada parte pede o seu conjunto de conceitos
   [[cite:vanroy2009][p. 10]].
   Numa comparação entre a [[gls:poo]] e a [[gls:pf]] em interfaces gráficas, o
-  /toolkit/ pesou mais que as diferenças de [[gls:paradigma]] e de linguagem
-  [[cite:kiss2014][p. 23 e 56]].
+  /toolkit/ pesou, em geral, mais que as diferenças de [[gls:paradigma]] e de
+  linguagem, salvo num dos sete casos [[cite:kiss2014][p. 48 e 56]].
   Comparar [[glspl:paradigma]], assim, não mostra o que muda entre essas
   [[glspl:tecnologia]].
 
