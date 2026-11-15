@@ -1,6 +1,6 @@
 # 0021. O modelo de programação é a célula da propagação e da orquestração
 
-2026-11-07. O leitor do texto precisa saber o que a tabela-síntese
+2026-11-07, revisto em 2026-11-15. O leitor do texto precisa saber o que a tabela-síntese
 compara: as tecnologias web se escrevem na mesma linguagem, o
 TypeScript, e diferem no modo de coordenar evento, estado e tela. Os
 três modelos de 2026-10-25 se nomeavam só pelo caminho do estado à
@@ -87,7 +87,14 @@ tabela-síntese (ADR 0017). Kiss (2014, p. 56) diz caso a caso o que
 pesou, o *toolkit*, a linguagem ou o paradigma, e no quinto caso a parte
 do *layout* pesou pela linguagem e pelo paradigma: a parte do código não
 decide a causa sozinha. "Paradigma" fica para PF, PR e POO, e
-"reativo", para os termos das fontes revisadas por pares e das dissertações, como a PR. As células
+"reativo", para os termos das fontes revisadas por pares e das dissertações, como a PR.
+O programa que responde às ações do usuário se chama aplicação
+interativa, e não reativa, pela PR e pelas linguagens síncronas: nelas,
+reativo é o programa que mantém a interação no ritmo do ambiente
+(Berry 1989), e, para os autores da Lustre, a interface entre a pessoa
+e a máquina só é reativa "when required response times are very small"
+(Halbwachs et al. 1991, p. 1305); a palavra se confundiria com a PR e com esse sentido estrito
+(decisão do autor de 2026-11-15). As células
 que a análise lê estão no ADR 0013 e no ADR 0042.
 
 Em vez de: três modelos nomeados pela propagação, o imperativo por
@@ -153,7 +160,10 @@ React implementa princípios da PR (Salvaneschi et al. 2014, p. 564) e
 toma conceitos da PFR (Lee, Ahn e Yi 2025, p. 289:24) sem que o código
 escreva a dependência entre os valores, de modo que "reativo" fica fora
 do nome do modelo sem que o React fique fora da PR (decisão do autor de
-2026-11-05).
+2026-11-05); e "aplicação interativa" se afasta da PR e de parte da
+IHC, que chamam de reativo o software de interface
+(`docs/paradigma-modelo-e-notacao.md`, seção "Aplicação interativa e
+aplicação reativa").
 
 Fontes: `docs/paradigma-modelo-e-notacao.md`, com as definições e os
 trechos com página; Van Roy e Haridi (2004, p. xiii e 406); Van Roy
@@ -162,6 +172,8 @@ trechos com página; Van Roy e Haridi (2004, p. xiii e 406); Van Roy
 28 e 32); Krishnamurthi e Fisler (2019, rascunho, p. 1); Salvaneschi et
 al. (2014, p. 564); Lee, Ahn e Yi (2025, p. 289:24 e 289:38); Bahr (2025,
 preprint arXiv, v3 de 2026-08-04, p. 25), conferido no PDF em 2026-10-29; Bainomugisha et al. (2013);
+Berry (1989) e Halbwachs et al. (1991, p. 1305), conferidos nos PDFs
+(`texto/fontes/berry1989.org` e `texto/fontes/halbwachs1991.org`);
 a documentação do Svelte, `$derived`,
 e a do Solid, *derived signals*, copiadas em `acervo/paginas-web/`;
 `tmp/revisao/2026-11-05-elos-da-cadeia/elo-6.md` (fora do git), com as

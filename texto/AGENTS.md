@@ -99,7 +99,13 @@ tira ou enfraquece um elo se pergunta antes.
   ao lado uma fonte revisada. Os critérios de inclusão de
   `docs/bibliografia/protocolo-da-revisao.md` filtram as buscas da
   revisão sistemática, e não a escolha da fonte de cada frase; o
-  "reativo" (na raiz) pede fonte revisada em qualquer seção.
+  "reativo" (na raiz) pede fonte revisada em qualquer seção, e a
+  aplicação interativa não se chama reativa, para a palavra não se
+  confundir com a PR nem com o sentido das linguagens síncronas, em que
+  reativo é o programa que segue o ritmo do ambiente (Berry 1989) e,
+  para os autores da Lustre, a interface entre a pessoa e a máquina só
+  o é com tempo de resposta muito curto (Halbwachs et al. 1991, p.
+  1305; regra na raiz).
 - Duas ou mais fontes na mesma citação, com a página de cada uma:
   `[[cites:&disch2025 p. 93;&oney2012 p. 229]]`. O link exporta `\cites`
   e imprime um parêntese só, com as fontes separadas por ponto e vírgula,

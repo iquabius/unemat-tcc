@@ -238,7 +238,14 @@ ficam as regras que valem também fora da pasta:
   estiver.
 - "reativo" só para termos sustentados por fontes revisadas por pares e
   dissertações, como a PR, e nunca no nome de um modelo de programação
-  nem de um modo da orquestração ou da propagação (ADR 0021).
+  nem de um modo da orquestração ou da propagação (ADR 0021). O
+  programa que responde às ações do usuário é a aplicação interativa,
+  e não a reativa: nas linguagens síncronas, reativo é o programa que
+  mantém a interação no ritmo do ambiente (Berry 1989), e, para os
+  autores da Lustre, a interface entre a pessoa e a máquina só é
+  reativa quando o tempo de resposta exigido é muito curto (Halbwachs
+  et al. 1991, p. 1305); a palavra se confundiria com a PR e com esse
+  sentido estrito.
 - A tecnologia é sujeito só do que ela faz em tempo de execução; o que
   se escreve no código vai para a passiva sintética ou para um sujeito
   que seja o código (ADR 0032).
