@@ -229,7 +229,9 @@
    trecho que só ganhou o realce sai apagado e reescrito, um =\emph=
    apagado pode casar com outro acrescentado
    parágrafos adiante, numa saída que não compila, a figura TikZ que
-   mudou sai igual a uma que não mudou, a listagem de código que mudou
+   mudou sai igual a uma que não mudou, a tabela inteira nova sai só com
+   as palavras marcadas, e a apagada fica no comentário, com as palavras
+   das células soltas no texto, a listagem de código que mudou
    sai sem marca, com a nova inteira e a velha num comentário, a linha
    da fonte que passou da forma antiga do exportador ao =\fonte= sai
    apagada e acrescentada, com o mesmo texto, o verbete do glossário
@@ -510,11 +512,24 @@
    do mesmo jeito, em verde também no =pdflatex=: as linhas no fundo
    verde, com o número de depois, na moldura do float novo, com o rótulo
    "listagem nova". A moldura do float novo ou apagado é uma só, na
-   figura e na listagem sem par: a linha tracejada das linhas apagadas,
-   verde no novo e vermelha no apagado, na largura da linha. Na
-   listagem, ela vai da margem esquerda do texto à direita, com os
+   figura, na tabela e na listagem sem par: a linha tracejada das linhas
+   apagadas, verde no novo e vermelha no apagado, na largura da linha.
+   Na listagem, ela vai da margem esquerda do texto à direita, com os
    números dentro; na figura, fica centrada no desenho, e o desenho
-   mais a folga dos dois lados, quando passa da linha, a alarga.
+   mais a folga dos dois lados, quando passa da linha, a alarga; na
+   tabela, o =tabular= mais largo que a linha a alarga. A tabela inteira
+   nova (num =tabular=, =tabular*= ou =tabularx=) ganha a moldura verde,
+   "tabela nova", e a apagada sai do comentário onde estava, na vermelha,
+   "tabela apagada", pelo
+   =bin/tabela-no-latexdiff.py=, salvo a que tem uma linha =%DIFAUXCMD=
+   dentro do =tabular=, que fica no comentário. O filtro compila o
+   =.tex= com as tabelas, como o das figuras: se ele não compila e o
+   =.tex= sem elas compila, a tabela que não compila sozinha (uma
+   apagada que usa um =\newcolumntype= que saiu do preâmbulo) fica como
+   o =latexdiff= a deixou, e, se as que passaram ainda não compilam
+   juntas, ficam todas; o =.tex= que não compila nem sem elas sai com
+   elas, e, sem o motor, como veio. A tabela que só mudou algumas
+   células fica com as células marcadas.
    A listagem com opções no =minted= ou numa linguagem sem lexer no
    Pygments, e toda listagem quando falta o Pygments, o
    =\usemintedstyle= do =texto/latex/src_code.sty= ou o estilo do
@@ -551,13 +566,15 @@
    como a de um =.org= no meio de uma edição, sai com elas.
 
    No repositório, tudo fica em =texto/pdf/ao-vivo/=, fora do git (o
-   =bin/latexdiff-tcc.sh= e o =bin/figura-no-latexdiff.py= trabalham em
-   pastas temporárias, que apagam ao sair): o PDF
+   =bin/latexdiff-tcc.sh=, o =bin/tabela-no-latexdiff.py= e o
+   =bin/figura-no-latexdiff.py= trabalham em pastas temporárias, que apagam ao sair): o PDF
    =latexdiff-ao-vivo.pdf=, a compilação em =build/= e os logs
    =emacs.log=, =latexdiff.log=, =latexmk.log= e =troca.log=, o da troca
    da BASE. A exceção é o bytecode do =bin/marcar-quebras.py=, que o
    =bin/figura-no-latexdiff.py= carrega, e o do próprio
-   =bin/figura-no-latexdiff.py=, que o =bin/listagem-no-latexdiff.py=
+   =bin/figura-no-latexdiff.py=, que o =bin/listagem-no-latexdiff.py= e
+   o =bin/tabela-no-latexdiff.py= carregam, e o do
+   =bin/listagem-no-latexdiff.py=, que o =bin/tabela-no-latexdiff.py=
    carrega; o Python os guarda em =bin/__pycache__/=, também fora do
    git. Os =texto/latex/*.tex= da árvore não são tocados: na partida
    e a cada troca da BASE, o capítulo cujo =.org=, cujo código puxado e

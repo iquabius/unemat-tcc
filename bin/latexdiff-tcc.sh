@@ -8,7 +8,8 @@
 #   uso:  bin/latexdiff-tcc.sh VELHO.tex NOVO.tex [MOTOR] >latexdiff.tex
 #
 # MOTOR é o pdflatex (o padrão) ou o lualatex, aquele em que quem chama
-# compila o PDF: o bin/figura-no-latexdiff.py confere nele as figuras.
+# compila o PDF: o bin/tabela-no-latexdiff.py e o
+# bin/figura-no-latexdiff.py conferem nele as tabelas e as figuras.
 #
 # --flatten resolve os \input pelo diretório de cada tcc.tex;
 # --packages=biblatex, porque a classe carrega o biblatex e o latexdiff não a
@@ -72,12 +73,23 @@
 # nova sem par que ele sabe pintar na moldura do float novo. Vem antes das
 # figuras, para a compilação delas pegar o .tex com as listagens.
 #
-# A moldura do float novo ou apagado (figura, listagem sem par) é
+# Tabelas: a tabela inteira nova saía igual a uma que não mudou, e a
+# apagada, no comentário, com as palavras das células soltas no texto. O
+# bin/tabela-no-latexdiff.py põe o tabular da nova na moldura verde,
+# "tabela nova", e tira o da apagada do comentário, na vermelha, "tabela
+# apagada". Também antes das figuras, pelo mesmo motivo. Como o filtro
+# das figuras, ele compila o .tex no MOTOR, com os mesmos diretórios: se
+# o .tex com as tabelas não compila e o .tex sem elas compila, deixa como
+# o latexdiff a deixou a tabela que não compila sozinha (uma apagada que
+# usa um \newcolumntype que saiu do preâmbulo).
+#
+# A moldura do float novo ou apagado (figura, tabela, listagem sem par) é
 # uma só, a MOLDURA do bin/figura-no-latexdiff.py: a linha tracejada das
 # linhas apagadas da listagem, verde no novo e vermelha no apagado, e a
 # folga (escolhas do autor em 2026-11-16). Cada filtro a desenha na
 # largura da linha; na figura, centrada no desenho, e mais larga quando
-# o desenho mais a folga dos dois lados passa da linha.
+# o desenho mais a folga dos dois lados passa da linha; na tabela, mais
+# larga quando o tabular passa dela.
 #
 # Figuras TikZ: sem marca dentro do tikzpicture, a figura que mudou saía no
 # PDF igual a uma que não mudou. O bin/figura-no-latexdiff.py, no fim, mostra a
@@ -211,6 +223,11 @@ latexdiff --flatten --packages=biblatex --config="$PICT" --config="$SIGLAS" \
     print "%DIF FUNDO NO LUALATEX (bin/latexdiff-tcc.sh)"
     print "\\usepackage{iftex}"
     print "\\ifLuaTeX"
+    # O xcolor antes do luacolor: carregado depois, pelo tikz da moldura
+    # dos filtros (a MOLDURA do bin/figura-no-latexdiff.py) num documento
+    # que não o tem, ele muda a cor que o \highLight lê, e o LuaLaTeX para
+    # na primeira marca, com um erro do lua-ul.
+    print "\\usepackage{xcolor}"
     print "\\usepackage{luacolor,lua-ul}"
     # No modelo rgb, que o color do preâmbulo do latexdiff também conhece:
     # FDE4E4, F4A6A6, E2F5DF e 9EDB95, em HTML.
@@ -264,6 +281,8 @@ latexdiff --flatten --packages=biblatex --config="$PICT" --config="$SIGLAS" \
   "$BIN/glossario-no-latexdiff.py" "$(dirname "$1")/glossario.tex" \
     "$(dirname "$2")/glossario.tex" |
   "$BIN/listagem-no-latexdiff.py" |
+  "$BIN/tabela-no-latexdiff.py" --motor="$MOTOR" \
+    "$(cd "$(dirname "$2")" && pwd)" "$BIN/../texto/latex" |
   "$BIN/marcar-quebras.py" "${PICT#PICTUREENV=}" |
   "$BIN/figura-no-latexdiff.py" --motor="$MOTOR" "${PICT#PICTUREENV=}" \
     "$(cd "$(dirname "$2")" && pwd)" "$BIN/../texto/latex"

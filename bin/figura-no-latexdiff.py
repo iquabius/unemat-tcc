@@ -16,11 +16,11 @@ igual a uma figura que não mudou.
 
 O filtro tira a velha do comentário e mostra as duas, uma depois da outra,
 cada uma inteira: a velha na moldura vermelha, "antes", e a nova na
-verde, "depois". É a MOLDURA do float apagado e do novo, que a listagem
-sem par repete: a linha tracejada das linhas apagadas da listagem, na
-largura da linha, ou na do desenho mais a folga, se essa for maior
-(escolhas do autor em 2026-11-16). A comparação palavra a palavra entre
-as duas pinta as palavras
+verde, "depois". É a MOLDURA do float apagado e do novo, que a tabela e
+a listagem sem par repetem: a linha tracejada das linhas apagadas da
+listagem, na largura da linha, ou na do desenho mais a folga, se essa
+for maior (escolhas do autor em 2026-11-16). A comparação palavra a
+palavra entre as duas pinta as palavras
 apagadas na velha (\\DIFdelfig, vermelho escuro) e as acrescentadas na nova
 (\\DIFaddfig, azul), só na cor: o \\sout e o \\uwave do ulem não se testaram
 dentro dos nós. O vermelho é mais escuro que o do \\DIFdel do pdflatex, que
@@ -327,8 +327,9 @@ Grupo = namedtuple("Grupo", "fecha texto dono inicio")
 # (de 0,12 a 0,20; 0,155 entre a cadeia e a grade do núcleo, 2026-10-31).
 PISO = 0.22
 
-# A moldura do float novo ou apagado, a mesma da figura e da listagem sem
-# par (o bin/listagem-no-latexdiff.py a põe no próprio preâmbulo): a linha
+# A moldura do float novo ou apagado, a mesma da figura, da tabela e da
+# listagem sem par (o bin/tabela-no-latexdiff.py e o
+# bin/listagem-no-latexdiff.py a põem no próprio preâmbulo): a linha
 # tracejada das linhas apagadas da listagem, verde no novo e vermelha no
 # apagado, as bordas da listagem (escolhas do autor em 2026-11-16); a
 # folga entre o conteúdo e a moldura, o framesep do \setminted do

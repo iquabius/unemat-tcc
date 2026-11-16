@@ -122,7 +122,9 @@ Em outra distro só muda o gerenciador — os nomes CTAN são os mesmos.
    pdflatex ou o lualatex para conferir as figuras do =latexdiff=, faz a
    mesma busca, e o =bin/listagem-no-latexdiff.py=, que pinta as
    listagens do =latexdiff= com o Pygments que o TeX Live traz ao lado
-   do =latexminted=, a reusa para achar o estilo. O =git latexdiff= do
+   do =latexminted=, a reusa para achar o estilo; o
+   =bin/tabela-no-latexdiff.py= compila as tabelas do =latexdiff= pelo
+   mesmo compilador, com a mesma busca. O =git latexdiff= do
    =readme.org= compila em =/tmp=, fora do alcance da busca, e leva o
    =PYTHONPATH= no comando.
 

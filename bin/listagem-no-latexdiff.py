@@ -35,7 +35,7 @@ coluna só, sem a vazia do número de depois, no fundo vermelho claro, e
 a moldura do float apagado em volta das de cada página, no lugar da
 moldura do minted, com o rótulo "listagem apagada" acima do canto
 direito. A moldura é a MOLDURA do bin/figura-no-latexdiff.py, a mesma
-da figura: a linha tracejada das linhas apagadas, da margem
+da figura e da tabela: a linha tracejada das linhas apagadas, da margem
 esquerda do texto à direita, com os números dentro, e com a folga do
 minted entre ela e os números, e entre ela e o código (escolhas do
 autor em 2026-11-16). A listagem nova sem par e com código, inteira ou
@@ -382,7 +382,7 @@ FIM_DO_PREAMBULO = "%DIF FIM DAS LISTAGENS\n"
 @functools.cache
 def figura():
     """O bin/figura-no-latexdiff.py, de que este filtro usa a busca do
-    .venv e o reconhecimento do código em linha."""
+    .venv, o reconhecimento do código em linha e a MOLDURA."""
     spec = importlib.util.spec_from_file_location(
         "figura_no_latexdiff", BIN / "figura-no-latexdiff.py")
     modulo = importlib.util.module_from_spec(spec)
