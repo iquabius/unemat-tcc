@@ -1247,6 +1247,10 @@ fluxo os tiques e os cliques, já como mensagens, e o valor se define sobre
 esse fluxo com o \texttt{scan}, uma variação do \emph{fold}
 \cite[p. 1530]{zimmerle2025}, que recebe a mesma \texttt{atualizar}; nenhuma
 variável o guarda.
+A Figura \ref{fig:acumulacao-bolinhas} mostra esse cronômetro no tempo: o
+\texttt{merge} junta num fluxo as mensagens dos tiques e do clique, e o \texttt{scan} dá, a
+cada mensagem, o valor seguinte do tempo decorrido; os \texttt{map} que fazem de cada
+fonte uma mensagem ficam fora do desenho.
 Para \textcite[19 min 12 s]{staltz2015}, quem quer saber como esse valor
 muda não precisa procurar no código onde se escreve a atualização dele: basta
 ler a declaração.
@@ -1436,6 +1440,46 @@ arquitetura do Elm, linguagem que deixou a \gls{pfr} por ela
 \let\listagemalvo\undefined
 \fonte{adaptado de \textcite[p.~2]{meyerovich2009}.}
 \end{listing}
+
+\begin{figure}[htbp]
+\caption{\label{fig:acumulacao-bolinhas}O cronômetro por acumulação no tempo: o \texttt{merge} junta os tiques e os cliques, e o \texttt{scan} acumula o valor.}
+\centering
+\begin{tikzpicture}[bolinhas, x=2.1cm]
+  % Uma unidade é 1 s; as linhas do tempo vão de 0 a 5,6 s. O tique
+  % (t) a cada segundo e o clique em Zerar (z) aos 3,4 s.
+  \def\fim{5.6}
+
+  \node[fluxo] at (-0.25,0) {tiques};
+  \draw[tempo] (0,0) -- (\fim,0);
+  \foreach \t in {1,...,5} \node[bola] at (\t,0) {t};
+
+  \node[fluxo] at (-0.25,-0.8) {cliques};
+  \draw[tempo] (0,-0.8) -- (\fim,-0.8);
+  \node[bola] at (3.4,-0.8) {z};
+
+  % O merge junta as mensagens das duas fontes num fluxo só.
+  \node[operador] at (2.8,-1.55) {merge};
+  \node[fluxo] at (-0.25,-2.3) {mensagens};
+  \draw[tempo] (0,-2.3) -- (\fim,-2.3);
+  \foreach \t in {1,...,5} \node[bola] at (\t,-2.3) {t};
+  \node[bola] at (3.4,-2.3) {z};
+
+  % O scan aplica a atualizar ao valor anterior e a cada mensagem; o
+  % startWith dá o 0 do começo.
+  \node[operador] at (2.8,-3.05) {scan(atualizar, 0)};
+  \node[fluxo] at (-0.25,-3.8) {decorrido};
+  \draw[tempo] (0,-3.8) -- (\fim,-3.8);
+  \foreach \t/\v in {0/0, 1/1, 2/2, 3/3, 3.4/0, 4/1, 5/2}
+    \node[bola] at (\t,-3.8) {\v};
+
+  % Os valores das bolinhas das mensagens.
+  \node[nota, anchor=north west, align=left] at (0,-4.3)
+    {\texttt{t}: o tique do relógio, a cada segundo\\
+     \texttt{z}: o clique em Zerar};
+\end{tikzpicture}
+
+\fonte{elaborado pelo autor.}
+\end{figure}
 
 O \texttt{merge} do Código \ref{code:cronometro-acumulacao} já é uma
 \gls{combinacao}: junta num fluxo os eventos de duas fontes, o relógio e o
