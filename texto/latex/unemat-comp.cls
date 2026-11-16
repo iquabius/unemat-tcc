@@ -763,8 +763,48 @@
 % subtítulo, nos tamanhos que o documento der, e no cabeçalho, em 10 pt, como
 % no modelo de monografia do curso, para o texto não encostar nos brasões; só
 % os itens do Anexo II, I: instituição, autor, título, subtítulo, local e ano.
-\newcommand{\@cabecalhodacapa}[1]{\textoC{1}{\fontsize{10}{12}\selectfont
- \MakeUppercase{#1}}}
+%
+% O cabeçalho é uma linha só, com o brasão do estado, as linhas do texto e o
+% da UNEMAT centrados juntos: os brasões ficam junto do texto, como na tese
+% de Machado (2015), em vez de presos às margens; aqui, a \vaodobrasao dele
+% e no meio da altura das linhas. Os dois brasões vão em caixas da largura
+% do mais largo, para o texto ficar no meio da mancha. A altura, 2,67 cm, é
+% a do brasão da UFRN na capa dela; as cinco linhas, a 15 pt, ficam um pouco
+% mais baixas que ele, como lá. O estado, a secretaria e o departamento
+% entram só quando o documento os dá.
+\def\estado#1{\def\@estado{#1}}                 \estado{}
+\def\secretaria#1{\def\@secretaria{#1}}         \secretaria{}
+\newlength{\alturadobrasao}\setlength{\alturadobrasao}{2.67cm}
+\newlength{\vaodobrasao}\setlength{\vaodobrasao}{0.25cm}
+\newlength{\@larguradobrasao}
+\newsavebox{\@brasaoesquerdo}
+\newsavebox{\@brasaodireito}
+\def\@linhasdacapa{}
+\newcommand{\@poelinhadacapa}[1]{%
+ \ifx#1\@empty\else
+  \ifx\@linhasdacapa\@empty\else\g@addto@macro\@linhasdacapa{\\}\fi
+  \g@addto@macro\@linhasdacapa{\MakeUppercase{#1}}%
+ \fi}
+\newcommand{\@nomeio}[1]{$\vcenter{\hbox{#1}}$}
+\newcommand{\@cabecalhodacapa}{%
+ \gdef\@linhasdacapa{}%
+ \@poelinhadacapa\@estado
+ \@poelinhadacapa\@secretaria
+ \@poelinhadacapa\@universidade
+ \@poelinhadacapa\@unidade
+ \@poelinhadacapa\@departamento
+ \sbox{\@brasaoesquerdo}{\includegraphics[height=\alturadobrasao]{img/brasao/mt_cor.png}}%
+ \sbox{\@brasaodireito}{\includegraphics[height=\alturadobrasao]{img/brasao/unemat_cor.png}}%
+ \setlength{\@larguradobrasao}{\wd\@brasaoesquerdo}%
+ \ifdim\wd\@brasaodireito>\@larguradobrasao
+  \setlength{\@larguradobrasao}{\wd\@brasaodireito}\fi
+ \par\noindent\makebox[\linewidth]{%
+  \makebox[\@larguradobrasao][r]{\@nomeio{\usebox{\@brasaoesquerdo}}}%
+  \hspace{\vaodobrasao}%
+  {\fontsize{10}{15}\selectfont
+   \begin{tabular}{@{}c@{}}\@linhasdacapa\end{tabular}}%
+  \hspace{\vaodobrasao}%
+  \makebox[\@larguradobrasao][l]{\@nomeio{\usebox{\@brasaodireito}}}}\par}
 \newcommand{\capa}{%
  \ifpdf
   \pdfbookmark[0]{Elementos Pré-Textuais}{pretexto}
@@ -783,23 +823,7 @@
  \modelo%
  \singlespacing%
  \begin{titlepage}%
-   % Os brasões têm a altura e a distância à borda esquerda dos da amostra de
-   % Arquitetura e Urbanismo; o topo acompanha a primeira linha do cabeçalho,
-   % como lá, e aqui ela fica mais abaixo, na margem de 3 cm.
-   \begin{textblock}{5}(16.55,3.09)
-     \noindent\includegraphics[height=2.07cm]{img/brasao/unemat_cor.png}
-   \end{textblock}
-   \begin{textblock}{5}(2.16,3.09)
-     \noindent\includegraphics[height=2.05cm]{img/brasao/mt_cor.png}
-   \end{textblock}
-  \@cabecalhodacapa{\@universidade}%
-  \vspace*{\stretch{-0.8}}%
-  \@cabecalhodacapa{Campus Universitário de \@cidade}%
-  \vspace*{\stretch{-0.8}}%
-  \@cabecalhodacapa{\@unidade}%
-  \ifthenelse{\equal{\@departamento}{}}{}{%
-   \vspace*{\stretch{-0.8}}%
-   \@cabecalhodacapa{\@departamento}}%
+  \@cabecalhodacapa%
   \vspace*{\stretch{3}}%
   \textoC{1}{\MakeUppercase{\@autor}}%
   \vspace*{\stretch{4}}%
