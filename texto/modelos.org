@@ -611,20 +611,24 @@ trabalhos relacionados.
   #+ATTR_LATEX: :fonte "elaborado pelo autor."
   #+INCLUDE: "codigo/total-reduce.ts" src typescript :trecho "listagem"
 
-  Os três se encadeiam.
-  No Código [[ref:code:precos-cadeia]], o desconto que um cupom de 10% dá nos
-  itens a partir de R$ 10 se escreve numa cadeia: o =filter= guarda os itens que
-  o cupom cobre, o =map= calcula o desconto de cada um e o =reduce= soma os
-  descontos, e cada passo recebe a lista nova que o anterior devolve
-  [[cite:ecma2015][seção 22.1.3.7 e 22.1.3.15]].
+  Os três se encadeiam, também com outras funções sobre listas.
+  No Código [[ref:code:precos-cadeia]], o cupom de 10% vale só para os dois
+  itens mais baratos, e o desconto se escreve numa cadeia: o =filter= deixa o
+  brinde de fora, o =toSorted= devolve a lista em ordem crescente de preço
+  [[cite:ecma2023][p. 616]], o =slice= guarda os dois primeiros
+  [[cite:ecma2015][seção 22.1.3.22]], o =map= calcula o desconto de cada um e o
+  =reduce= soma os descontos, e cada passo recebe a lista nova que o anterior
+  devolve [[cite:ecma2015][seção 22.1.3.7 e 22.1.3.15]].
+  Sem o =filter=, o brinde, o item mais barato, tomaria uma das duas vagas do
+  cupom.
   Para [[textcite:hughes1990][p. 3-4 e 15]], o modo de dividir um problema
   depende do modo de colar as soluções, e as funções de ordem superior são uma
   das duas colas novas que as linguagens funcionais trazem (a outra é a
   avaliação preguiçosa): elas colam funções simples em outras mais complexas.
-  Na cadeia, as partes são as três setas, e a cola são as três funções de ordem
-  superior que as recebem.
+  Na cadeia, as partes são as três setas e a =descontoDe=, e a cola são as
+  quatro funções de ordem superior que as recebem.
 
-  #+CAPTION: O desconto de um cupom, com o \texttt{filter}, o \texttt{map} e o \texttt{reduce} encadeados.
+  #+CAPTION: O desconto de um cupom nos dois itens mais baratos, com o \texttt{filter}, o \texttt{toSorted}, o \texttt{slice}, o \texttt{map} e o \texttt{reduce} encadeados.
   #+NAME: code:precos-cadeia
   #+ATTR_LATEX: :fonte "elaborado pelo autor."
   #+INCLUDE: "codigo/precos-cadeia.ts" src typescript :trecho "listagem"

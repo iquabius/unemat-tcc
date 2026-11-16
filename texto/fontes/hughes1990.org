@@ -14,7 +14,7 @@
   argumentos”, o que a cópia não diz.
 - Conferido: 2026-11-01.
 
-* [[file:../modelos.org::Os três se encadeiam.][modelos: Os três se encadeiam.]], p. 3-4 e 15
+* [[file:../modelos.org::Os três se encadeiam,][modelos: Os três se encadeiam,]], p. 3-4 e 15
 - Frase: “Para Hughes (1990, p. 3-4 e 15), o modo de dividir um problema
   depende do modo de colar as soluções, e as funções de ordem superior
   são uma das duas colas novas que as linguagens funcionais trazem (a

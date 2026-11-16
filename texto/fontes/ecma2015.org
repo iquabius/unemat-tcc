@@ -190,11 +190,10 @@
   recebida não muda é leitura do código, que só a lê.
 - Conferido: 2026-11-15.
 
-* [[file:../modelos.org::Os três se encadeiam.][modelos: Os três se encadeiam.]], seção 22.1.3.7 e 22.1.3.15 (cada passo recebe a lista nova)
-- Frase: “[...] o =filter= guarda os itens que o cupom cobre, o =map=
-  calcula o desconto de cada um e o =reduce= soma os descontos, e cada
-  passo recebe a lista nova que o anterior devolve (Ecma International,
-  2015, seção 22.1.3.7 e 22.1.3.15).”
+* [[file:../modelos.org::Os três se encadeiam,][modelos: Os três se encadeiam,]], seção 22.1.3.7 e 22.1.3.15 (cada passo recebe a lista nova)
+- Frase: “[...] o =map= calcula o desconto de cada um e o =reduce=
+  soma os descontos, e cada passo recebe a lista nova que o anterior
+  devolve (Ecma International, 2015, seção 22.1.3.7 e 22.1.3.15).”
 - Trecho: “filter calls callbackfn once for each element in the array,
   in ascending order, and constructs a new array of all the values for
   which callbackfn returns true.” (seção 22.1.3.7, NOTE 1); “map calls
@@ -204,5 +203,15 @@
   impressas.
 - Observação: o =reduce= não devolve lista, e por isso a citação fica
   nas duas seções que a criam; o =reduce= já tem a 22.1.3.18 no
-  parágrafo do /fold/.
-- Conferido: 2026-11-15.
+  parágrafo do /fold/. Até 2026-11-16, a frase começava pelo =filter=
+  que guardava os itens a partir de R$ 10; o cupom passou aos dois itens
+  mais baratos, e o =filter=, ao brinde.
+- Conferido: 2026-11-16.
+* [[file:../modelos.org::Os três se encadeiam,][modelos: Os três se encadeiam,]], seção 22.1.3.22 (o slice)
+- Frase: “o =slice= guarda os dois primeiros (Ecma International, 2015,
+  seção 22.1.3.22)”
+- Trecho: “The slice method takes two arguments, start and end, and
+  returns an array containing the elements of the array from element
+  start up to, but not including, element end” (seção 22.1.3.22, NOTE 1)
+- Lido em: =acervo/ecma2015-ecmascript-2015-spec.pdf=, p. 417 impressa.
+- Conferido: 2026-11-16.
