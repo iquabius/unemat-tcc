@@ -17,8 +17,9 @@
 % texto/modelos.org (fig:linguagens-paradigmas-conceitos): as setas vazadas
 % entre as colunas são o single arrow da shapes.arrows.
 \usetikzlibrary{shapes.arrows}
-% A linha das buscas do diagrama de bolinhas (fig:filtro-bolinhas): uma
-% caixa de dados por busca (decisão do autor de 2026-11-15, contra os
+% A linha das buscas e das esperas dos diagramas de bolinhas
+% (fig:filtro-bolinhas e fig:sequencial-bolinhas): uma caixa de dados
+% por busca ou por espera (decisão do autor de 2026-11-15, contra os
 % segmentos).
 \usepackage{tikz-timing}
 % A fonte usa uma sem serifa (Arial ou Helvetica); a Heros é o desenho
@@ -251,6 +252,24 @@
     nota/.style={font=\scriptsize, inner sep=1pt},
     fluxo/.style={anchor=east, font=\scriptsize, align=right,
       inner sep=0pt},
+  },
+}
+
+% O ciclo da orquestração por mensagem (fig:ciclo-mensagem): a função
+% pura atualizar na borda dupla dos derivados, e o despachar como o grupo
+% das etapas que ele faz.
+\tikzset{
+  ciclo/.style={
+    >={Stealth[length=4pt]},
+    caixa/.style={draw=black, rounded corners=1.5pt, minimum height=15pt,
+      inner xsep=4.5pt, inner ysep=2.5pt, fill=white,
+      font=\scriptsize\ttfamily},
+    pura/.style={caixa, double, double distance=1pt},
+    passo/.style={->, semithick},
+    evento/.style={font=\scriptsize, inner sep=2pt},
+    grupo/.style={draw=black!60, rounded corners=3pt, inner sep=7pt},
+    rotulogrupo/.style={font=\scriptsize\ttfamily, inner sep=1pt,
+      anchor=south west, yshift=2.5pt},
   },
 }
 

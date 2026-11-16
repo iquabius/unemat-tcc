@@ -924,6 +924,10 @@ trabalhos relacionados.
   comportamento.
   Quando o clique vem primeiro, o Effect interrompe a espera do segundo
   cite:effect2026, e a contagem recomeça do clique.
+  A Figura [[ref:fig:sequencial-bolinhas]] compara, num diagrama de bolinhas, o
+  mesmo clique em Zerar na sequencial e nos outros três modos: nos três, o tique
+  seguinte vem no ritmo do =setInterval=, menos de um segundo depois do clique;
+  na sequencial, a espera interrompida dá lugar a uma nova, de um segundo.
   Para desfazer o registro do clique, a =tratar= vai de novo ao
   =removeEventListener=, que só tira o registro da mesma função
   [[cite:whatwg2026b][seção 2.7]], e é por isso que ela tem nome: uma seta
@@ -934,10 +938,95 @@ trabalhos relacionados.
   No Código [[ref:code:cronometro-mensagem]], por mensagem, o tique e o clique
   viram mensagens que uma função pura, =atualizar=, transforma no valor
   seguinte, e só a função =despachar= grava o valor e escreve a tela.
+  A Figura [[ref:fig:ciclo-mensagem]] mostra esse ciclo: o tique e o clique em
+  Zerar viram mensagens, a =atualizar= dá o valor seguinte, e a =despachar= o
+  grava e escreve a tela, onde o próximo clique recomeça o ciclo.
   A =atualizar= faz o papel da função =update= da arquitetura do Elm, que recebe
   a mensagem e o estado anterior e devolve o estado seguinte
   [[cite:fowler2020][p. 14:4-14:5]], e do /reducer/ que o =useReducer= do React
   recebe cite:meta2026d.
+
+  #+CAPTION: O mesmo clique em Zerar na orquestração sequencial e nas outras três.
+  #+NAME: fig:sequencial-bolinhas
+  #+ATTR_LATEX: :options [htbp]
+  #+begin_figure
+  #+begin_export latex
+  \centering
+  \begin{tikzpicture}[bolinhas, x=2.1cm]
+    % Uma unidade é 1 s; as linhas do tempo vão de 0 a 5,8 s; o clique
+    % em Zerar aos 3,4 s.
+    \def\fim{5.8}
+
+    \node[fluxo] at (-0.25,0) {cliques};
+    \draw[tempo] (0,0) -- (\fim,0);
+    \node[bola] at (3.4,0) {z};
+    \begin{scope}[on background layer]
+      \draw[densely dashed, black!40] (3.4,-0.3) -- (3.4,-4.95);
+    \end{scope}
+
+    % Atribuição, mensagem e acumulação: o relógio do setInterval segue o
+    % próprio ritmo, e o clique só zera o valor.
+    \node[fluxo] at (-0.25,-1.0) {tiques do\\\texttt{setInterval}};
+    \draw[tempo] (0,-1.0) -- (\fim,-1.0);
+    \foreach \t in {1,...,5} \node[bola] at (\t,-1.0) {t};
+    \node[fluxo] at (-0.25,-2.05) {decorrido, por\\atribuição, mensagem\\e acumulação};
+    \draw[tempo] (0,-2.05) -- (\fim,-2.05);
+    \foreach \t/\v in {0/0, 1/1, 2/2, 3/3, 3.4/0, 4/1, 5/2}
+      \node[bola] at (\t,-2.05) {\v};
+    \draw[decorate, decoration={brace, mirror, amplitude=3pt}]
+      (3.4,-2.4) -- node[nota, below=3pt] {menos de 1 s} (4,-2.4);
+
+    % Sequencial: cada volta do laço espera 1 s ou o clique, o que vier
+    % primeiro; o clique interrompe a espera, e a seguinte começa dele.
+    \node[fluxo] at (-0.25,-3.45) {esperas do\\\texttt{Effect.race}};
+    % Uma caixa por espera, um caractere por 0,1 s; o texto das caixas,
+    % que o tikz-timing põe a 60% e sem serifa, no \scriptsize das notas.
+    \timing[timing/xunit=0.21cm, timing/yunit=0.4cm,
+      timing/d/text/.style={scale=1, font=\scriptsize}]
+      at (0,-3.6) {0.01Z 10D{1 s} 10D{1 s} 10D{1 s} 4D{} 10D{1 s} 10D{1 s} 0.01Z};
+    \draw[cancela] (3.33,-3.6) -- (3.47,-3.2) (3.33,-3.2) -- (3.47,-3.6);
+    \node[nota, anchor=south, text=cornucleo] at (3.2,-3.15) {interrompida};
+    \node[fluxo] at (-0.25,-4.4) {decorrido,\\sequencial};
+    \draw[tempo] (0,-4.4) -- (\fim,-4.4);
+    \foreach \t/\v in {0/0, 1/1, 2/2, 3/3, 3.4/0, 4.4/1, 5.4/2}
+      \node[bola] at (\t,-4.4) {\v};
+    \draw[decorate, decoration={brace, mirror, amplitude=3pt}]
+      (3.4,-4.75) -- node[nota, below=3pt] {1 s} (4.4,-4.75);
+  \end{tikzpicture}
+
+  \fonte{elaborado pelo autor.}
+  #+end_export
+  #+end_figure
+
+  #+CAPTION: O ciclo da orquestração por mensagem no cronômetro.
+  #+NAME: fig:ciclo-mensagem
+  #+ATTR_LATEX: :options [htbp]
+  #+begin_figure
+  #+begin_export latex
+  \centering
+  \begin{tikzpicture}[ciclo]
+    \node[caixa] (m) at (0,0) {mensagem};
+    \node[pura] (a) at (3.7,0) {atualizar(decorrido, mensagem)};
+    \node[caixa] (d) at (9.1,0) {decorrido};
+    \node[caixa, font=\scriptsize] (t) at (11.4,0) {tela};
+    \begin{scope}[on background layer]
+      \node[grupo, fit=(a)(d)(t)] (g) {};
+    \end{scope}
+    \node[rotulogrupo] at (g.north west) {despachar};
+
+    % O tique entra por cima; o clique na tela fecha o ciclo por baixo.
+    \draw[passo] (0,1.3) node[evento, above] {tique do \texttt{setInterval}}
+      -- node[evento, left] {\texttt{\{ tipo: "tique"\ \}}} (m);
+    \draw[passo] (m) -- (a);
+    \draw[passo] (a) -- node[evento, below] {valor seguinte} (d);
+    \draw[passo] (d) -- (t);
+    \draw[passo] (t.south) -- ++(0,-1.1) -| node[evento, pos=0.25, below]
+      {clique em Zerar: \texttt{\{ tipo: "zerar"\ \}}} (m.south);
+  \end{tikzpicture}
+
+  \fonte{elaborado pelo autor.}
+  #+end_export
+  #+end_figure
 
   A função =atualizar= tem a assinatura da que se passa ao =reduce= dos
   /arrays/, do valor acumulado e de um elemento para o valor seguinte
