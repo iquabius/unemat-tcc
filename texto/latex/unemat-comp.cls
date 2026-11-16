@@ -100,6 +100,11 @@
 \def\@tamanhodosubtitulo{}
 \def\vaodosubtitulo#1{\def\@vaodosubtitulo{#1}}  \vaodosubtitulo{1cm}
 \def\autor#1{\def\@autor{#1}}                   \autor{}
+% O nome do autor na capa, na folha de rosto e na de aprovação: em negrito,
+% na caixa em que o documento o escreve e no \tamanhodoautor (ADR 0026).
+\def\tamanhodoautor#1#2{\def\@tamanhodoautor{\fontsize{#1}{#2}\selectfont}}
+\def\@tamanhodoautor{}
+\newcommand{\@nomedoautor}{\textoC{1}{\@tamanhodoautor\textbf{\@autor}}}
 \def\autorR#1{\def\@autorR{#1}}                 \autorR{}
 \def\orientador#1{\def\@orientador{#1}}         \orientador{}
 \def\orientadora#1{\def\@orientadora{#1}}       \orientadora{}
@@ -842,7 +847,7 @@
   % título, medido na tinta; com 3 e 4, o primeiro saía 1,4 cm menor.
   % Mudar o tamanho do título ou do autor pede medir de novo.
   \vspace*{\stretch{3.78}}%
-  \textoC{1}{\@autor}%
+  \@nomedoautor%
   \vspace*{\stretch{3.22}}%
   \@blocodotitulo%
   \vspace*{\stretch{9}}%
@@ -877,10 +882,10 @@
 
 %% Folha de rosto
 %% - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-% Na ordem e na forma do regimento (Anexo II, II): autor em negrito e caixa
-% alta no alto da mancha, a 3 cm da borda; título e subtítulo em negrito, na
-% caixa da capa, e não em caixa alta (ADR 0026); natureza; orientador; local
-% em caixa alta e ano. O orientador
+% Na ordem e na forma do regimento (Anexo II, II): autor em negrito no alto
+% da mancha, a 3 cm da borda; título e subtítulo em negrito; autor, título e
+% subtítulo na caixa da capa, e não em caixa alta (ADR 0026); natureza;
+% orientador; local em caixa alta e ano. O orientador
 % entra no bloco da natureza, alinhado à esquerda dele, como nos modelos do
 % curso e na amostra de Arquitetura e Urbanismo, e não centrado na mancha.
 \newcommand{\rosto}{%
@@ -888,7 +893,7 @@
   \pdfbookmark[1]{Folha de Rosto}{pretexto.3}
  \fi
  \singlespacing%
- \textoC{1}{\textbf{\MakeUppercase{\@autor}}}%
+ \@nomedoautor%
  \vspace*{\stretch{3}}%
  \@blocodotitulo%
  \vspace*{\stretch{3}}%
@@ -930,7 +935,7 @@
   \pdfbookmark[1]{Folha de Aprovação}{pretexto.4}
  \fi
  \singlespacing%
- \textoC{1}{\textbf{\MakeUppercase{\@autor}}}%
+ \@nomedoautor%
  \vspace*{\stretch{1}}%
  \@blocodotitulo%
  \vspace*{\stretch{1}}%
