@@ -1,6 +1,7 @@
 # 0026. A formatação pela ABNT vigente, e não pelos modelos do curso
 
-2026-11-04. O autor, que formata o trabalho para a banca, tem do curso
+2026-11-04, revisto em 2026-11-16 no título das folhas pré-textuais. O
+autor, que formata o trabalho para a banca, tem do curso
 dois modelos de TCC II (`modelo-tcc2-unemat-estrutura.doc` e
 `modelo-tcc2-unemat-monografia-exemplo.docx`, em `acervo/normas/brasil/unemat/`) que
 divergem das normas ABNT listadas na página da disciplina. A Resolução
@@ -39,8 +40,11 @@ numeração corrida das ilustrações e o orientador no bloco da natureza,
 onde o Anexo II diz "centralizado" sem dizer em relação a quê.
 
 Contra o regimento, por escolha do autor, o título e o subtítulo saem em
-13 pt, e não nos 12 pt do Anexo II, item 3, que a NBR 14724:2024, 5.1,
-também recomenda para o texto, inclusive a capa. O vão de 1 cm entre os dois, que o Anexo
+16 pt, e não nos 12 pt do Anexo II, item 3, que a NBR 14724:2024, 5.1,
+também recomenda para o texto, inclusive a capa, e na caixa em que estão
+escritos, como na capa da tese de Machado (2015), e não nas letras
+versais que o Anexo II, II, pede na folha de rosto: o mesmo na capa, na
+folha de rosto e na de aprovação. O vão de 1 cm entre os dois, que o Anexo
 II, II, pede na folha de rosto, vale também na capa e na folha de
 aprovação.
 
@@ -56,12 +60,18 @@ não está acima dele; o sumário antes das listas contraria a ABNT e fica
 longe dos modelos do curso, que põem as listas antes. A recusa depende
 da leitura do Art. 25, I, que o primeiro critério adota, e não de uma
 hierarquia entre as normas.
+Em vez de: o título e o subtítulo em 13 pt e em caixa alta nas três
+folhas, como até 2026-11-16, mais perto do regimento no tamanho e igual a
+ele na caixa da folha de rosto; ao lado do cabeçalho em versalete da capa,
+o título ficava pequeno, e o autor quis as três folhas na forma da capa de
+Machado (2015), em que 16 pt em maiúsculas quebrariam o título em
+"INTERFACES / GRÁFICAS" e deixariam "NOTAÇÕES" sozinha numa linha.
 Custo: sem a resolução acima do regimento, a precedência da ABNT é
 leitura do Art. 25, I, que a banca ou o colegiado pode não aceitar; o
 regimento é adotado sem confirmação, nas fontes examinadas, de que vale
 depois da 047/2025, embora seu Art. 47 diga obedecer à Resolução
 030/2012, e um regulamento novo do curso reabre esta decisão; a banca
-pode estranhar o PDF e cobrar o tamanho do título e do subtítulo; as remissões
+pode estranhar o PDF e cobrar o tamanho e a caixa do título e do subtítulo; as remissões
 passam de "o capítulo N" a "a seção N"; a ficha catalográfica (NBR 14724:2024,
 4.2.1.1.2) depende da biblioteca, pergunta em aberto (tcc-xyb).
 
@@ -78,4 +88,6 @@ fonte aberta, o manual da PUC-SP de 2025, nas páginas do PDF: as listas
 antes do sumário, p. 3, o tamanho 12 na capa, p. 7, e as seções sem
 capítulos, p. 24
 (`acervo/normas/brasil/pucsp2025-trabalhos-academicos-manual.pdf`); `w:pgMar` e
-`w:header` da `modelo-tcc2-unemat-monografia-exemplo.docx`.
+`w:header` da `modelo-tcc2-unemat-monografia-exemplo.docx`; a capa da tese
+de Machado (2015), p. 1
+(`acervo/candidatas/2026-11-07-nome-da-segunda-camada/machado2015-descricao-arquitetural.pdf`).

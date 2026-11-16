@@ -94,22 +94,10 @@
 \def\titulo#1{\def\@titulo{#1}}                 \titulo{}
 \def\subtitulo#1{\def\@subtitulo{#1}}           \subtitulo{}
 \def\larguradotitulo#1{\def\@larguradotitulo{#1}} \larguradotitulo{\textwidth}
-% Na capa, o título vai em caixa mista, mais estreito que nas maiúsculas da
-% folha de rosto, e quebra noutro lugar na mesma largura: sem esta, a capa
-% usa a \larguradotitulo.
-\def\larguradotitulodacapa#1{\def\@larguradotitulodacapa{#1}}
-\larguradotitulodacapa{\@larguradotitulo}
 \def\tamanhodotitulo#1#2{\def\@tamanhodotitulo{\fontsize{#1}{#2}\selectfont}}
 \def\@tamanhodotitulo{}
 \def\tamanhodosubtitulo#1#2{\def\@tamanhodosubtitulo{\fontsize{#1}{#2}\selectfont}}
 \def\@tamanhodosubtitulo{}
-% Na capa, o título e o subtítulo podem ter outro tamanho: em caixa mista
-% cabem maiores que nas maiúsculas da folha de rosto. Sem estes, a capa usa
-% os de lá.
-\def\tamanhodotitulodacapa#1#2{\def\@tamanhodotitulodacapa{\fontsize{#1}{#2}\selectfont}}
-\def\@tamanhodotitulodacapa{}
-\def\tamanhodosubtitulodacapa#1#2{\def\@tamanhodosubtitulodacapa{\fontsize{#1}{#2}\selectfont}}
-\def\@tamanhodosubtitulodacapa{}
 \def\vaodosubtitulo#1{\def\@vaodosubtitulo{#1}}  \vaodosubtitulo{1cm}
 \def\autor#1{\def\@autor{#1}}                   \autor{}
 \def\autorR#1{\def\@autorR{#1}}                 \autorR{}
@@ -761,14 +749,14 @@
 % lugar só: os tamanhos, a largura e o vão vêm do documento (\tamanhodotitulo,
 % \tamanhodosubtitulo, \larguradotitulo e \vaodosubtitulo). O \addvspace toma o
 % lugar do espaço do center, e o \nointerlineskip tira a entrelinha que o TeX
-% somaria a ele, para o vão ser o branco pedido. O argumento opcional é a
-% caixa: em maiúsculas, como a folha de rosto pede (regimento, Anexo II,
-% II), e na capa, com \@firstofone, como o documento o escreve.
-\newcommand{\@blocodotitulo}[1][\MakeUppercase]{%
- \textoT{\textbf{#1{\@titulo}}}%
+% somaria a ele, para o vão ser o branco pedido. A caixa é a que o documento
+% escreve, nas três folhas, como na capa de Machado (2015), e não as letras
+% versais que o regimento, Anexo II, II, pede na folha de rosto (ADR 0026).
+\newcommand{\@blocodotitulo}{%
+ \textoT{\textbf{\@titulo}}%
  \ifthenelse{\equal{\@subtitulo}{}}{}{%
   \addvspace{\@vaodosubtitulo}%
-  \textoC{1}{\nointerlineskip\@tamanhodosubtitulo\textbf{#1{\@subtitulo}}}}}
+  \textoC{1}{\nointerlineskip\@tamanhodosubtitulo\textbf{\@subtitulo}}}}
 \newcommand{\textoF}[1]{\begin{minipage}[top]{12.0cm}#1\end{minipage}}
 \newcommand{\textoD}[1]{\margem{\begin{flushright}#1\end{flushright}}}
 \newcommand{\margemD}[1]{\hspace{3.5cm}\begin{minipage}[top]{10cm}#1\end{minipage}}
@@ -856,12 +844,7 @@
   \vspace*{\stretch{3.78}}%
   \textoC{1}{\@autor}%
   \vspace*{\stretch{3.22}}%
-  {\edef\@larguradotitulo{\@larguradotitulodacapa}%
-   \ifx\@tamanhodotitulodacapa\@empty\else
-    \let\@tamanhodotitulo\@tamanhodotitulodacapa\fi
-   \ifx\@tamanhodosubtitulodacapa\@empty\else
-    \let\@tamanhodosubtitulo\@tamanhodosubtitulodacapa\fi
-   \@blocodotitulo[\@firstofone]}%
+  \@blocodotitulo%
   \vspace*{\stretch{9}}%
   \textoC{1}{\@cidade\ifx\@siglaestado\@empty\else\ - \@siglaestado\fi
    \\[\vaodolocal] \@ano}%
@@ -895,8 +878,9 @@
 %% Folha de rosto
 %% - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 % Na ordem e na forma do regimento (Anexo II, II): autor em negrito e caixa
-% alta no alto da mancha, a 3 cm da borda; título e subtítulo em negrito e
-% caixa alta; natureza; orientador; local em caixa alta e ano. O orientador
+% alta no alto da mancha, a 3 cm da borda; título e subtítulo em negrito, na
+% caixa da capa, e não em caixa alta (ADR 0026); natureza; orientador; local
+% em caixa alta e ano. O orientador
 % entra no bloco da natureza, alinhado à esquerda dele, como nos modelos do
 % curso e na amostra de Arquitetura e Urbanismo, e não centrado na mancha.
 \newcommand{\rosto}{%
