@@ -1319,6 +1319,8 @@ trabalhos relacionados.
   #+end_export
   #+end_figure
 
+  #+LATEX: \FloatBarrier
+
 * Dimensões Cognitivas de Notações
   :PROPERTIES:
   :CUSTOM_ID: sec:dcs
