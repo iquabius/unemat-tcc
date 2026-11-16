@@ -850,9 +850,12 @@
  \singlespacing%
  \begin{titlepage}%
   \@cabecalhodacapa%
-  \vspace*{\stretch{3}}%
+  % Os pesos deixam o mesmo branco do cabeçalho ao autor e do autor ao
+  % título, medido na tinta; com 3 e 4, o primeiro saía 1,4 cm menor.
+  % Mudar o tamanho do título ou do autor pede medir de novo.
+  \vspace*{\stretch{3.78}}%
   \textoC{1}{\@autor}%
-  \vspace*{\stretch{4}}%
+  \vspace*{\stretch{3.22}}%
   {\edef\@larguradotitulo{\@larguradotitulodacapa}%
    \ifx\@tamanhodotitulodacapa\@empty\else
     \let\@tamanhodotitulo\@tamanhodotitulodacapa\fi
