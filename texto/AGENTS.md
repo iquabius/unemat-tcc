@@ -128,9 +128,9 @@ tira ou enfraquece um elo se pergunta antes.
   latexdiff não marca dentro do `tikzpicture` (`PICTUREENV` do
   `bin/latexdiff-tcc.sh`, pesquisa de 2026-10-24), e no PDF do latexdiff o
   `bin/figura-no-latexdiff.py` mostra a figura alterada duas vezes, a velha
-  na moldura vermelha tracejada e a nova na verde (azul no pdflatex dos
-  marcos de antes de 2026-11-12), com as palavras dos
-  nós que saíram e entraram pintadas (escolha de 2026-10-29). As cores
+  na moldura vermelha e a nova na verde, as duas tracejadas, com as
+  palavras dos nós que saíram e entraram pintadas (as duas figuras,
+  escolha de 2026-10-29; a moldura, de 2026-11-16). As cores
   e os estilos das figuras também ficam no `texto/latex/tcc.tex`, e a figura
   segue as regras de layout de `references/figuras.md` da skill
   `revisao-de-texto`, conferidas num protótipo em `tmp/prototipos/`

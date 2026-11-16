@@ -477,6 +477,88 @@ class ListagemNovaInteira(Latexdiff):
         self.compila(motor="lualatex")
 
 
+def com_tabela(linha):
+    """Um documento com a tabela de uma linha de células, ou sem ela."""
+    tabela = "" if linha is None else f"""\
+    \\begin{{table}}[htbp]
+    \\caption{{\\label{{tab:x}}A tabela.}}
+    \\centering
+    \\begin{{tabular}}{{ll}}
+    \\hline
+    Modelo & Exemplo \\\\
+    \\hline
+    {linha} \\\\
+    \\hline
+    \\end{{tabular}}
+    \\end{{table}}
+
+    """
+    return documento(f"""\
+    Choveu forte durante toda a madrugada sobre as montanhas do sul.
+
+    {tabela}Os gatos dormem empilhados perto do fogão de lenha aceso.
+    """)
+
+
+class TabelaApagadaInteira(Latexdiff):
+    """O float da tabela apagado inteiro: o bin/tabela-no-latexdiff.py tira
+    o tabular do comentário, na moldura do float apagado."""
+    CASO = (com_tabela("Imperativo & for"), com_tabela(None))
+
+    def test_tabular_sai_do_comentario(self):
+        texto = sem_comentarios(corpo(self.tex))
+        self.assertIn("\\DIFmolduradatabela{DIFmolduraapagada}{tabela apagada}", texto)
+        self.assertIn("\\begin{tabular}{ll}", texto)
+
+    def test_compila_nos_dois_motores(self):
+        self.compila()
+        self.compila(motor="lualatex")
+
+
+class TabelaApagadaQueNaoCompila(Latexdiff):
+    """A tabela apagada que usa o \\newcolumntype que saiu do preâmbulo:
+    fora do comentário, ela derrubaria o PDF, e fica nele."""
+    CASO = (documento("""\
+        Choveu forte durante toda a madrugada sobre as montanhas do sul.
+
+        \\begin{table}[htbp]
+        \\caption{\\label{tab:x}A tabela.}
+        \\centering
+        \\begin{tabular}{Y}
+        Modelo \\\\
+        \\end{tabular}
+        \\end{table}
+
+        Os gatos dormem empilhados perto do fogão de lenha aceso.
+        """, "\\usepackage{array}\n\\newcolumntype{Y}{l}\n"),
+            documento("""\
+        Choveu forte durante toda a madrugada sobre as montanhas do sul.
+
+        Os gatos dormem empilhados perto do fogão de lenha aceso.
+        """, "\\usepackage{array}\n"))
+
+    def test_tabular_fica_no_comentario(self):
+        self.assertNotIn("{tabela apagada}", sem_comentarios(corpo(self.tex)))
+        self.assertIn("tabela-no-latexdiff.py: não compila", self.erros)
+
+    def test_compila(self):
+        self.compila()
+
+
+class TabelaNovaInteira(Latexdiff):
+    """O float da tabela acrescentado inteiro: o tabular na moldura do
+    float novo."""
+    CASO = (com_tabela(None), com_tabela("Declarativo & map"))
+
+    def test_tabular_na_moldura(self):
+        texto = sem_comentarios(corpo(self.tex))
+        self.assertIn("\\DIFmolduradatabela{DIFmolduranova}{tabela nova}", texto)
+
+    def test_compila_nos_dois_motores(self):
+        self.compila()
+        self.compila(motor="lualatex")
+
+
 class FiguraTikzAlterada(Latexdiff):
     CASO = FIGURA
 
@@ -1008,6 +1090,77 @@ class CorDaPalavraPintada(unittest.TestCase):
             self.assertEqual(pdf.returncode, 0, pdf.stdout[-2000:])
             log = Path(tmp, "cor.log").read_text(encoding="utf-8", errors="replace")
         return dict(re.findall(r"^COR (\S+) (\S+)$", log, re.M))
+
+
+@unittest.skipUnless(TEX, "sem latexdiff ou pdflatex no host")
+class MolduraDaFigura(unittest.TestCase):
+    """A moldura da figura (o \\DIFmolduradafigura do PREAMBULO do
+    bin/figura-no-latexdiff.py), compilada: o
+    tikzpicture marcado sai na largura da linha, e o mesmo retângulo
+    desenhado com scale=.5 sai na mesma caixa que o desenhado na metade do
+    tamanho, sem a folga dobrada nem a moldura deslocada."""
+
+    def test_largura_da_linha_e_scale(self):
+        spec = importlib.util.spec_from_file_location(
+            "figura_no_latexdiff", SCRIPT.with_name("figura-no-latexdiff.py"))
+        filtro = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(filtro)
+        figuras = {
+            "meia": "[DIFaddfigura=nova]\\draw (0,0) rectangle (2,1);",
+            "escala": "[DIFaddfigura=nova, scale=.5]\\draw (0,0) rectangle (4,2);",
+            "x": "[DIFdelfigura=nova, x=.5cm, y=.5cm]\\draw (0,0) rectangle (4,2);",
+        }
+        corpo = "".join(
+            f"\\sbox0{{\\begin{{tikzpicture}}{fig}\\end{{tikzpicture}}}}"
+            f"\\typeout{{CAIXA {nome} \\the\\wd0/\\the\\ht0}}\n"
+            for nome, fig in figuras.items())
+        tex = documento(corpo + "\\typeout{LINHA \\the\\linewidth}\n",
+                        "\\usepackage{tikz}\n" + filtro.PREAMBULO)
+        with tempfile.TemporaryDirectory() as tmp:
+            Path(tmp, "moldura.tex").write_text(tex, encoding="utf-8")
+            pdf = subprocess.run(
+                HOST + ["sh", "-c", 'cd "$1" && exec pdflatex -interaction=nonstopmode '
+                        '-halt-on-error moldura.tex', "sh", tmp],
+                capture_output=True, text=True)
+            self.assertEqual(pdf.returncode, 0, pdf.stdout[-2000:])
+            log = Path(tmp, "moldura.log").read_text(encoding="utf-8", errors="replace")
+        caixas = {nome: (float(wd), float(ht)) for nome, wd, ht in
+                  re.findall(r"^CAIXA (\S+) ([\d.]+)pt/([\d.]+)pt$", log, re.M)}
+        linha = float(re.search(r"^LINHA ([\d.]+)pt$", log, re.M)[1])
+        # O traço por dentro da caixa arredonda a largura em centésimos de pt.
+        self.assertAlmostEqual(caixas["meia"][0], linha, delta=.01)
+        self.assertAlmostEqual(caixas["escala"][0], caixas["meia"][0], delta=.01)
+        self.assertAlmostEqual(caixas["escala"][1], caixas["meia"][1], delta=.01)
+        self.assertAlmostEqual(caixas["x"][0], linha, delta=.01)
+        self.assertAlmostEqual(caixas["x"][1], caixas["meia"][1], delta=.01)
+
+
+@unittest.skipUnless(TEX, "sem latexdiff ou pdflatex no host")
+class MolduraDaTabela(unittest.TestCase):
+    """A moldura da tabela (o \\DIFmolduradatabela do PREAMBULO do
+    bin/tabela-no-latexdiff.py), compilada: a tabela estreita sai na
+    largura da linha, sem o Overfull que as âncoras do nó dariam."""
+
+    def test_largura_da_linha(self):
+        modulos = {}
+        for nome in ("figura", "tabela"):
+            spec = importlib.util.spec_from_file_location(
+                nome, SCRIPT.with_name(f"{nome}-no-latexdiff.py"))
+            modulos[nome] = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(modulos[nome])
+        tabela = ("\\DIFmolduradatabela{DIFmolduranova}{tabela nova}"
+                  "{\\begin{tabular}{ll}a&b\\end{tabular}}")
+        tex = documento(tabela + "\n", "\\usepackage{tikz}\n" + modulos["figura"].MOLDURA
+                        + modulos["tabela"].PREAMBULO)
+        with tempfile.TemporaryDirectory() as tmp:
+            Path(tmp, "tabela.tex").write_text(tex, encoding="utf-8")
+            pdf = subprocess.run(
+                HOST + ["sh", "-c", 'cd "$1" && exec pdflatex -interaction=nonstopmode '
+                        '-halt-on-error tabela.tex', "sh", tmp],
+                capture_output=True, text=True)
+            self.assertEqual(pdf.returncode, 0, pdf.stdout[-2000:])
+            log = Path(tmp, "tabela.log").read_text(encoding="utf-8", errors="replace")
+        self.assertNotIn("Overfull", log)
 
 
 del Latexdiff

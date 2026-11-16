@@ -17,10 +17,10 @@
 
   | Pasta | O que tem |
   |-------+-----------|
-  | =texto/= | o que o autor escreve: os capítulos =.org=, =fontes/=, =refs.bib= e =fig/=; e o LaTeX que os compila |
+  | =texto/= | o que o autor escreve: os capítulos =.org=, =fontes/=, =refs.bib= e =codigo/= (o código das listagens); e o LaTeX que os compila |
   | =texto/latex/= | o que o =latexmk= lê: =tcc.tex=, os capítulos exportados, classe, estilos, siglas, glossário, brasões e =apendices/= |
   | =texto/pdf/= | o que sai, fora do git: =tcc.pdf=, =auxiliares/=, =build/=, =versoes/= e =ao-vivo/= |
-  | =interfaces-graficas/= | as implementações de cada interface (=nucleo/=, =entorno/= e =fora/=), a especificação (=openspec/=), o código que o autor escreveu à mão (=autorais/=) e o =package.json= dos =workspaces= |
+  | =interfaces-graficas/= | as implementações de cada interface (=nucleo/=), a especificação (=openspec/=), o código que o autor escreveu à mão (=autorais/=) e o =package.json= dos =workspaces= |
   | =docs/= | decisões (=adr/=) e notas, com entrada em =docs/README.md=: o argumento na raiz, o apoio em =bibliografia/=, =plataformas/= e =processo/= |
   | =bin/= | scripts |
 
@@ -233,7 +233,9 @@
    trecho que só ganhou o realce sai apagado e reescrito, um =\emph=
    apagado pode casar com outro acrescentado
    parágrafos adiante, numa saída que não compila, a figura TikZ que
-   mudou sai igual a uma que não mudou, a listagem de código que mudou
+   mudou sai igual a uma que não mudou, a tabela inteira nova sai só com
+   as palavras marcadas, e a apagada fica no comentário, com as palavras
+   das células soltas no texto, a listagem de código que mudou
    sai sem marca, com a nova inteira e a velha num comentário, a linha
    da fonte que passou da forma antiga do exportador ao =\fonte= sai
    apagada e acrescentada, com o mesmo texto, o verbete do glossário
@@ -508,12 +510,30 @@
    A listagem apagada sem par e com código, inteira ou a velha de um par
    com outra coisa no bloco ou com a nova noutra linguagem, sai do
    comentário onde estava, como a figura apagada: as linhas no fundo
-   vermelho, com o número de antes numa coluna só, numa caixa
-   tracejada só em cada página, com a folga da moldura do =minted= até
-   o código, e com o rótulo "listagem apagada". A listagem nova sem par
-   e com código, inteira ou a nova desse par, sai do mesmo jeito, em
-   verde também no =pdflatex=: as linhas no fundo verde, com o número
-   de depois, numa caixa tracejada verde, com o rótulo "listagem nova".
+   vermelho, com o número de antes numa coluna só, na moldura do float
+   apagado, uma só em cada página, e com o rótulo "listagem apagada". A
+   listagem nova sem par e com código, inteira ou a nova desse par, sai
+   do mesmo jeito, em verde também no =pdflatex=: as linhas no fundo
+   verde, com o número de depois, na moldura do float novo, com o rótulo
+   "listagem nova". A moldura do float novo ou apagado é uma só, na
+   figura, na tabela e na listagem sem par: a linha tracejada das linhas
+   apagadas, verde no novo e vermelha no apagado, na largura da linha.
+   Na listagem, ela vai da margem esquerda do texto à direita, com os
+   números dentro; na figura, fica centrada no desenho, e o desenho
+   mais a folga dos dois lados, quando passa da linha, a alarga; na
+   tabela, o =tabular= mais largo que a linha a alarga. A tabela inteira
+   nova (num =tabular=, =tabular*= ou =tabularx=) ganha a moldura verde,
+   "tabela nova", e a apagada sai do comentário onde estava, na vermelha,
+   "tabela apagada", pelo
+   =bin/tabela-no-latexdiff.py=, salvo a que tem uma linha =%DIFAUXCMD=
+   dentro do =tabular=, que fica no comentário. O filtro compila o
+   =.tex= com as tabelas, como o das figuras: se ele não compila e o
+   =.tex= sem elas compila, a tabela que não compila sozinha (uma
+   apagada que usa um =\newcolumntype= que saiu do preâmbulo) fica como
+   o =latexdiff= a deixou, e, se as que passaram ainda não compilam
+   juntas, ficam todas; o =.tex= que não compila nem sem elas sai com
+   elas, e, sem o motor, como veio. A tabela que só mudou algumas
+   células fica com as células marcadas.
    A listagem com opções no =minted= ou numa linguagem sem lexer no
    Pygments, e toda listagem quando falta o Pygments, o
    =\usemintedstyle= do =texto/latex/src_code.sty= ou o estilo do
@@ -532,9 +552,9 @@
    indefinida no texto que continua ou que entrou segue "??". A figura TikZ
    que mudou além de comentário e espaço, quando a velha e a nova formam
    par, sai duas vezes, pelo
-   =bin/figura-no-latexdiff.py=: a velha numa moldura vermelha tracejada e
-   a nova numa verde (azul no =pdflatex=), com as palavras dos nós que
-   saíram e entraram pintadas; a figura inteira nova ou apagada sai na
+   =bin/figura-no-latexdiff.py=: a velha na moldura vermelha e a nova na
+   verde, com as palavras dos nós que saíram e entraram pintadas (as
+   novas em azul no =pdflatex=); a figura inteira nova ou apagada sai na
    moldura dela. Antes,
    ele compila a saída inteira do =latexdiff= com essas figuras no motor
    do PDF, que o =bin/latexdiff-tcc.sh= recebe de quem o chama: o
@@ -550,13 +570,15 @@
    como a de um =.org= no meio de uma edição, sai com elas.
 
    No repositório, tudo fica em =texto/pdf/ao-vivo/=, fora do git (o
-   =bin/latexdiff-tcc.sh= e o =bin/figura-no-latexdiff.py= trabalham em
-   pastas temporárias, que apagam ao sair): o PDF
+   =bin/latexdiff-tcc.sh=, o =bin/tabela-no-latexdiff.py= e o
+   =bin/figura-no-latexdiff.py= trabalham em pastas temporárias, que apagam ao sair): o PDF
    =latexdiff-ao-vivo.pdf=, a compilação em =build/= e os logs
    =emacs.log=, =latexdiff.log=, =latexmk.log= e =troca.log=, o da troca
    da BASE. A exceção é o bytecode do =bin/marcar-quebras.py=, que o
    =bin/figura-no-latexdiff.py= carrega, e o do próprio
-   =bin/figura-no-latexdiff.py=, que o =bin/listagem-no-latexdiff.py=
+   =bin/figura-no-latexdiff.py=, que o =bin/listagem-no-latexdiff.py= e
+   o =bin/tabela-no-latexdiff.py= carregam, e o do
+   =bin/listagem-no-latexdiff.py=, que o =bin/tabela-no-latexdiff.py=
    carrega; o Python os guarda em =bin/__pycache__/=, também fora do
    git. Os =texto/latex/*.tex= da árvore não são tocados: na partida
    e a cada troca da BASE, o capítulo cujo =.org=, cujo código puxado e
@@ -605,14 +627,15 @@
 
    Cada marco tem uma tag =v0.N= (ADR 0024). O =bin/gerar-versao.sh= gera,
    dos fontes commitados, o PDF do texto do marco e o PDF do =latexdiff=
-   desde o marco anterior, os dois que vão para a release. Os marcos até a
+   desde o marco anterior, dois dos PDFs que vão para a release (o
+   terceiro, só com as páginas alteradas, vem abaixo). Os marcos até a
    =v0.9= têm o =tcc.tex= na raiz, e o script compila cada versão no
    diretório do =tcc.tex= dela:
 
    #+begin_src fish
    bin/gerar-versao.sh v0.9          # tcc-v0.9.pdf e latexdiff-v0.8..v0.9.pdf
    bin/gerar-versao.sh v0.9 v0.5     # latexdiff de um intervalo maior
-   bin/gerar-versao.sh HEAD          # tcc-<hash>.pdf e latexdiff-v0.9..<hash>.pdf
+   bin/gerar-versao.sh HEAD          # tcc-<hash>.pdf e latexdiff-<última tag>..<hash>.pdf
    bin/gerar-versao.sh --sem-latexdiff v0.2
    #+end_src
 
@@ -689,19 +712,21 @@
 
 ** Preparar a release
 
-   O =bin/preparar-release.sh= cria ou atualiza a release de cada marco
-   como rascunho, com o que o =bin/gerar-versao.sh= deixou em
-   =texto/pdf/versoes/=: o título pelo nome do marco; o corpo com a mensagem da
-   tag em itens, um por parágrafo, os links dos PDFs e o total das páginas
-   alteradas, com as medidas, cujo detalhe por capítulo e seção fica no
-   resumo do PDF do =latexdiff=, e cada ADR citado numa nota de rodapé com
-   o título e o link para ele na tag; e como arquivos o PDF do texto, o do
-   =latexdiff= e o mesmo só com as páginas alteradas. Numa release que já
-   existe, troca os arquivos e tira os que não são mais gerados, salvo na
-   que ainda tem os PDFs de nome antigo (=diff-*=, até 2026-11-07), que
-   ele recusa para não quebrar os links publicados. Não publica: o autor
-   confere o rascunho e publica no GitHub. A tag precisa estar no GitHub
-   antes, e o =gh= precisa de login (=gh auth login=, no host).
+   O =bin/preparar-release.sh= cria a release de cada marco como rascunho,
+   ou atualiza a que já existe, com o que o =bin/gerar-versao.sh= deixou em
+   =texto/pdf/versoes/=: o título pelo nome do marco; o corpo com a
+   mensagem da tag sem a primeira linha, o primeiro parágrafo dela como
+   abertura e os outros em itens, um por parágrafo (até a v0.10, todos em
+   itens), os links dos PDFs e o total das páginas alteradas, com as
+   medidas, cujo detalhe por capítulo e seção fica no resumo do PDF do
+   =latexdiff=, e cada ADR citado numa nota de rodapé com o título e o link
+   para ele na tag; e como arquivos o PDF do texto, o do =latexdiff= e o
+   mesmo só com as páginas alteradas. Numa release que já existe, troca os
+   arquivos e tira os que não são mais gerados, salvo na que ainda tem os
+   PDFs de nome antigo (=diff-*=, até 2026-11-07), que ele recusa para não
+   quebrar os links publicados. Não publica: o autor confere o rascunho e
+   publica no GitHub. A tag precisa estar no GitHub antes, e o =gh= precisa
+   de login (=gh auth login=, no host).
 
    #+begin_src fish
    bin/gerar-versao.sh v0.9 && bin/preparar-release.sh v0.9

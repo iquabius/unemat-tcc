@@ -32,14 +32,18 @@ legenda, outro comando) ou com a nova noutra linguagem, sai do
 comentário onde estava, como a figura apagada do
 bin/figura-no-latexdiff.py: cada linha com o número de antes, numa
 coluna só, sem a vazia do número de depois, no fundo vermelho claro, e
-a moldura tracejada das linhas apagadas em volta das de cada página, no
-lugar da moldura do minted e com a mesma folga até o código, com o
-rótulo "listagem apagada" acima do canto direito. A listagem nova sem
-par e com código, inteira ou a nova do par que não se compara, sai do
-mesmo jeito, nas cores das linhas acrescentadas, em verde também no
-pdflatex: o número de depois, o fundo verde claro, a moldura tracejada
-verde e o rótulo "listagem nova". Com o \\listagemalvo, cada linha que
-existe depois ganha a âncora <nome>:<linha do depois>, a mesma do
+a moldura do float apagado em volta das de cada página, no lugar da
+moldura do minted, com o rótulo "listagem apagada" acima do canto
+direito. A moldura é a MOLDURA do bin/figura-no-latexdiff.py, a mesma
+da figura e da tabela: a linha tracejada das linhas apagadas, da margem
+esquerda do texto à direita, com os números dentro, e com a folga do
+minted entre ela e os números, e entre ela e o código (escolhas do
+autor em 2026-11-16). A listagem nova sem par e com código, inteira ou
+a nova do par que não se compara, sai do mesmo jeito, nas cores das
+linhas acrescentadas, em verde também no pdflatex: o número de depois,
+o fundo verde claro, a moldura verde e o rótulo "listagem nova". Com o
+\\listagemalvo, cada linha que existe depois ganha a âncora <nome>:<linha
+do depois>, a mesma do
 texto/latex/unemat-comp.cls, e o link do \\linhadocodigo chega à linha
 certa.
 
@@ -149,18 +153,18 @@ def fim_literal(ambiente):
 PREAMBULO = r"""%DIF LISTAGENS ALTERADAS (bin/listagem-no-latexdiff.py)
 \usepackage{zref-abspage}
 \definecolor{DIFlstdel}{rgb}{0.980,0.910,0.910}
-\definecolor{DIFlstborda}{rgb}{0.522,0.302,0.302}
+\colorlet{DIFlstborda}{DIFmolduraapagada}
 \definecolor{DIFlstadd}{rgb}{0.839,0.914,0.855}
 \definecolor{DIFlstaddforte}{rgb}{0.639,0.784,0.678}
 \colorlet{DIFlstmenos}{DIFlstdel!65!DIFlstborda}% a do protótipo
 \definecolor{DIFlstmais}{rgb}{0.435,0.655,0.494}
-\definecolor{DIFlstbordamais}{rgb}{0.247,0.420,0.290}
+\colorlet{DIFlstbordamais}{DIFmolduranova}
 \ifdefined\highLight
   \newcommand{\DIFlstrealce}[1]{\highLight[DIFlstaddforte]{#1}}
 \else
   \newcommand{\DIFlstrealce}[1]{{\setlength{\fboxsep}{0pt}\colorbox{DIFlstaddforte}{\strut#1}}}
 \fi
-\tikzset{DIFlstremocao/.style={draw=DIFlstborda,line width=.3pt,dash pattern=on 1.2pt off .8pt}}
+\tikzset{DIFlstremocao/.style={DIFmoldura,draw=DIFlstborda}}
 \makeatletter
 \newsavebox\DIFlst@caixa
 \newsavebox\DIFlst@antes
@@ -286,8 +290,17 @@ PREAMBULO = r"""%DIF LISTAGENS ALTERADAS (bin/listagem-no-latexdiff.py)
   \fi
   \ifnum\DIFlst@moldura=1
     \rlap{\tikz[overlay,baseline=0pt]{%
-      \def\DIFlst@esq{\dimexpr.3pt-\DIFlst@folga\relax}%
-      \def\DIFlst@dir{\dimexpr\wd\DIFlst@caixa+\DIFlst@folga-.3pt\relax}%
+      % Na listagem sem par, a moldura do float novo ou apagado: da margem
+      % esquerda do texto à direita, com os números dentro, na largura da
+      % linha. Na comparada, a caixa das linhas apagadas, só em volta do
+      % código.
+      \ifDIFlst@unica
+        \def\DIFlst@esq{\dimexpr.15pt-\DIFlst@margem\relax}%
+        \def\DIFlst@dir{\dimexpr\wd\DIFlst@caixa+\DIFlst@folga-.15pt\relax}%
+      \else
+        \def\DIFlst@esq{\dimexpr.3pt-\DIFlst@folga\relax}%
+        \def\DIFlst@dir{\dimexpr\wd\DIFlst@caixa+\DIFlst@folga-.3pt\relax}%
+      \fi
       \draw[DIFlstremocao,draw=\DIFlst@caixacor] (\DIFlst@esq,\DIFlst@topo) -- (\DIFlst@esq,\DIFlst@base)
         \ifnum\DIFlst@abaixo=0 -- \fi (\DIFlst@dir,\DIFlst@base)
         -- (\DIFlst@dir,\DIFlst@topo)
@@ -325,12 +338,14 @@ PREAMBULO = r"""%DIF LISTAGENS ALTERADAS (bin/listagem-no-latexdiff.py)
       \else white\fi\fi}%
     ##1}}
 % A listagem sem par tem um número só por linha: uma coluna, colada ao
-% sinal, e a margem esquerda à largura dela. Entre o código e a moldura,
-% a folga do framesep do minted, nos quatro lados.
+% sinal, e a margem esquerda à largura dela e da folga. Entre o código e
+% a moldura, a folga do framesep do minted, nos quatro lados; a moldura
+% vai da margem esquerda do texto à direita, e a folga da esquerda fica
+% antes dos números.
 \newcommand\DIFlst@umacoluna{%
   \DIFlst@folga=\DIFlst@framesep
   \DIFlst@numsep=\dimexpr1pt+\DIFlst@folga\relax
-  \DIFlst@margem=\dimexpr\DIFlst@col+6pt+\DIFlst@numsep\relax
+  \DIFlst@margem=\dimexpr\DIFlst@folga+\DIFlst@col+6pt+\DIFlst@numsep\relax
   \renewcommand\DIFlst@colunas[3]{%
     \makebox[\DIFlst@col][r]{##1##2\kern1.5pt}\makebox[6pt]{##3}}}
 % A listagem apagada: no lugar do cabeçalho, o rótulo, como o da figura
@@ -367,7 +382,7 @@ FIM_DO_PREAMBULO = "%DIF FIM DAS LISTAGENS\n"
 @functools.cache
 def figura():
     """O bin/figura-no-latexdiff.py, de que este filtro usa a busca do
-    .venv e o reconhecimento do código em linha."""
+    .venv, o reconhecimento do código em linha e a MOLDURA."""
     spec = importlib.util.spec_from_file_location(
         "figura_no_latexdiff", BIN / "figura-no-latexdiff.py")
     modulo = importlib.util.module_from_spec(spec)
@@ -715,7 +730,7 @@ def listagens(tex, pygments):
     estilo = formatador.get_style_defs()
     # Como no minted, só quando o Pygments os define com o \char.
     remendos = REMENDOS if all(d in estilo for d in DEFINICOES_REMENDADAS) else ""
-    return (tex[:k] + PREAMBULO + estilo + "\n" + remendos
+    return (tex[:k] + figura().MOLDURA + PREAMBULO + estilo + "\n" + remendos
             + FIM_DO_PREAMBULO + corpo)
 
 

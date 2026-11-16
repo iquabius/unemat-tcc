@@ -15,9 +15,12 @@ float, as marcas terminam em FL. Sem este filtro, o PDF mostra só a nova,
 igual a uma figura que não mudou.
 
 O filtro tira a velha do comentário e mostra as duas, uma depois da outra,
-cada uma inteira: a velha numa moldura vermelha tracejada, "antes", e a
-nova numa moldura azul, "depois", as cores do \\DIFdel e do \\DIFadd no
-pdflatex. A comparação palavra a palavra entre as duas pinta as palavras
+cada uma inteira: a velha na moldura vermelha, "antes", e a nova na
+verde, "depois". É a MOLDURA do float apagado e do novo, que a tabela e
+a listagem sem par repetem: a linha tracejada das linhas apagadas da
+listagem, na largura da linha, ou na do desenho mais a folga, se essa
+for maior (escolhas do autor em 2026-11-16). A comparação palavra a
+palavra entre as duas pinta as palavras
 apagadas na velha (\\DIFdelfig, vermelho escuro) e as acrescentadas na nova
 (\\DIFaddfig, azul), só na cor: o \\sout e o \\uwave do ulem não se testaram
 dentro dos nós. O vermelho é mais escuro que o do \\DIFdel do pdflatex, que
@@ -26,7 +29,7 @@ grade do núcleo. No nó de texto claro, como o branco sobre o roxo do
 núcleo, a cor escura se perderia no fundo, e a palavra sai num tom claro da
 mesma cor, azul-claro ou rosa-claro (o \\DIFfigcor do PREAMBULO, escolhas
 do autor em 2026-10-31). No LuaLaTeX, em que o \\DIFadd sai no fundo verde,
-a moldura, a palavra e o tom claro da figura nova saem em verde. A figura
+a palavra e o tom claro da figura nova saem em verde. A figura
 inteira acrescentada ganha a moldura da nova, "figura nova"; a apagada sai
 do comentário, na moldura vermelha, "figura apagada", onde estava. A figura
 em que só mudou comentário ou espaço fica como o latexdiff a deixou.
@@ -48,8 +51,8 @@ minted, o verbatim, o lstlisting) é texto e fica como está.
 
 Antes de soltar, o filtro compila o .tex inteiro, como sai, com os DIR no
 TEXINPUTS (compilador()), no motor em que o PDF do latexdiff compila, que
-o --motor diz (o pdflatex, se ele falta): o .tex que só um dos motores
-compila passaria no outro. Por isso ele é o último do pipe do
+o --motor diz (o pdflatex, se ele falta): conferido no outro motor, o
+.tex que só um deles compila passaria. Por isso ele é o último do pipe do
 bin/latexdiff-tcc.sh. A velha volta com o preâmbulo da versão nova, e o
 que mudou nele (um estilo, um comando, uma cor que saiu, a aridade de um
 comando) pode deixá-la sem compilar; a palavra pintada num argumento que
@@ -324,6 +327,27 @@ Grupo = namedtuple("Grupo", "fecha texto dono inicio")
 # (de 0,12 a 0,20; 0,155 entre a cadeia e a grade do núcleo, 2026-10-31).
 PISO = 0.22
 
+# A moldura do float novo ou apagado, a mesma da figura, da tabela e da
+# listagem sem par (o bin/tabela-no-latexdiff.py e o
+# bin/listagem-no-latexdiff.py a põem no próprio preâmbulo): a linha
+# tracejada das linhas apagadas da listagem, verde no novo e vermelha no
+# apagado, as bordas da listagem (escolhas do autor em 2026-11-16); a
+# folga entre o conteúdo e a moldura, o framesep do \setminted do
+# texto/latex/src_code.sty; o rótulo acima do canto direito. Os
+# preâmbulos dos filtros a repetem: as cores e a folga ficam na primeira
+# (\providecolor, \providecommand), e o \tikzset se refaz igual.
+MOLDURA = r"""%DIF MOLDURA (bin/figura-no-latexdiff.py)
+\RequirePackage{tikz}
+\providecolor{DIFmolduranova}{rgb}{0.247,0.420,0.290}
+\providecolor{DIFmolduraapagada}{rgb}{0.522,0.302,0.302}
+\providecommand{\DIFmolduraesp}{2mm}
+\tikzset{
+  DIFmoldura/.style={line width=.3pt, dash pattern=on 1.2pt off .8pt},
+  DIFmoldurarotulo/.style={anchor=south east, inner sep=1pt, font=\scriptsize\sffamily},
+}
+%DIF FIM DA MOLDURA
+"""
+
 # A cor da palavra pintada sai do \DIFfigcor: no texto claro (o cinza do
 # xcolor, 0,3 R + 0,59 G + 0,11 B, acima de 0,5), que pede fundo escuro, o
 # tom claro da marca, e no escuro, o azul do \DIFadd do pdflatex e um
@@ -333,11 +357,11 @@ PISO = 0.22
 # \DIFdel do pdflatex (#FF0000) tem 2,4:1 no azul-acinzentado dos cantos da
 # grade (#CBC8D6), e o escuro (#A80000), 4,8:1, contra 5,2:1 do azul; 6,6:1 no
 # pêssego (#FBE8D8) e 7,9:1 no branco.
-# No LuaLaTeX, a figura nova sai em verde, como o \DIFadd do fundo do
-# bin/latexdiff-tcc.sh: o escuro tem 4,5:1 no azul-acinzentado, 6,2:1 no
-# pêssego e 7,4:1 no branco, e o claro, 5,0:1 no roxo.
-PREAMBULO = r"""%DIF FIGURAS TIKZ (bin/figura-no-latexdiff.py)
-\RequirePackage{tikz}
+# No LuaLaTeX, a palavra pintada da figura nova sai em verde, como o
+# \DIFadd do fundo do bin/latexdiff-tcc.sh: o escuro tem 4,5:1 no
+# azul-acinzentado, 6,2:1 no pêssego e 7,4:1 no branco, e o claro, 5,0:1
+# no roxo.
+PREAMBULO = MOLDURA + r"""%DIF FIGURAS TIKZ (bin/figura-no-latexdiff.py)
 \RequirePackage{iftex}
 \ifLuaTeX
   \definecolor{DIFaddfigescuro}{HTML}{006400}
@@ -355,19 +379,32 @@ PREAMBULO = r"""%DIF FIGURAS TIKZ (bin/figura-no-latexdiff.py)
   \ifdim\DIFfigcinza pt>0.5pt \color{#2}\else\color{#1}\fi}
 \providecommand{\DIFaddfig}[1]{{\protect\DIFfigcor{DIFaddfigescuro}{DIFaddfigclaro}#1}}
 \providecommand{\DIFdelfig}[1]{{\protect\DIFfigcor{DIFdelfigescuro}{DIFdelfigclaro}#1}}
+% A moldura da figura, desenhada no fim do tikzpicture: centrada no
+% desenho, na largura da linha, ou na do desenho mais a folga dos dois
+% lados, se essa for maior, e com a folga em cima e embaixo. A
+% transformação zerada antes de ler as âncoras deixa as medidas e o
+% desenho da moldura fora do x, do y e do scale da figura.
+% O traço vai por dentro da caixa, que fica com a largura exata da moldura.
+\newdimen\DIFmolduraxa \newdimen\DIFmolduraya
+\newdimen\DIFmolduraxb \newdimen\DIFmolduravb
+\newdimen\DIFmolduram
+\newcommand{\DIFmolduradafigura}[2]{{%
+  \pgftransformreset
+  \pgfextractx\DIFmolduraxa{\pgfpointanchor{current bounding box}{south west}}%
+  \pgfextracty\DIFmolduraya{\pgfpointanchor{current bounding box}{south west}}%
+  \pgfextractx\DIFmolduraxb{\pgfpointanchor{current bounding box}{north east}}%
+  \pgfextracty\DIFmolduravb{\pgfpointanchor{current bounding box}{north east}}%
+  \DIFmolduram=\dimexpr(\DIFmolduraxb-\DIFmolduraxa)/2+\DIFmolduraesp\relax
+  \ifdim\DIFmolduram<.5\linewidth \DIFmolduram=.5\linewidth\fi
+  \DIFmolduraxa=\dimexpr(\DIFmolduraxa+\DIFmolduraxb)/2-\DIFmolduram+.15pt\relax
+  \DIFmolduraxb=\dimexpr\DIFmolduraxa+2\DIFmolduram-.3pt\relax
+  \DIFmolduraya=\dimexpr\DIFmolduraya-\DIFmolduraesp\relax
+  \DIFmolduravb=\dimexpr\DIFmolduravb+\DIFmolduraesp\relax
+  \draw[DIFmoldura, color=#1] (\DIFmolduraxa,\DIFmolduraya)
+    rectangle (\DIFmolduraxb,\DIFmolduravb) node[DIFmoldurarotulo] {#2};}}
 \tikzset{
-  DIFaddfigura/.style={execute at end picture={
-    \draw[DIFaddfigescuro, thick, rounded corners=2pt]
-      ([shift={(-4pt,-4pt)}]current bounding box.south west) rectangle
-      ([shift={(4pt,4pt)}]current bounding box.north east)
-      node[anchor=south east, inner sep=1pt, font=\scriptsize\sffamily]
-      {#1};}},
-  DIFdelfigura/.style={execute at end picture={
-    \draw[red, thick, dashed, rounded corners=2pt]
-      ([shift={(-4pt,-4pt)}]current bounding box.south west) rectangle
-      ([shift={(4pt,4pt)}]current bounding box.north east)
-      node[anchor=south east, inner sep=1pt, font=\scriptsize\sffamily]
-      {#1};}},
+  DIFaddfigura/.style={execute at end picture={\DIFmolduradafigura{DIFmolduranova}{#1}}},
+  DIFdelfigura/.style={execute at end picture={\DIFmolduradafigura{DIFmolduraapagada}{#1}}},
 }
 %DIF FIM DAS FIGURAS TIKZ
 """

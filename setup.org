@@ -134,10 +134,11 @@ Em outra distro só muda o gerenciador — os nomes CTAN são os mesmos.
    mesma busca, a partir da pasta =bin/= dele, e o
    =bin/listagem-no-latexdiff.py=, que pinta as listagens do =latexdiff=
    com o Pygments que o TeX Live traz ao lado do =latexminted=, a reusa
-   para achar o estilo; o =TCC_VENV= vale também ali, quando a busca a
-   partir de =bin/= falha. O =git latexdiff= do =readme.org= compila em
-   =/tmp=, fora do alcance da busca do rc, e leva o =TCC_VENV= no
-   comando.
+   para achar o estilo; o =bin/tabela-no-latexdiff.py= compila as
+   tabelas do =latexdiff= pelo mesmo compilador, com a mesma busca; o
+   =TCC_VENV= vale também ali, quando a busca a partir de =bin/= falha.
+   O =git latexdiff= do =readme.org= compila em =/tmp=, fora do alcance
+   da busca do rc, e leva o =TCC_VENV= no comando.
 
    Conferir que o =.venv= tem o estilo (quem prova o resto é a compilação
    da seção 2, conferida pela seção 4):
