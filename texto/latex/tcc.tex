@@ -22,11 +22,13 @@
 % por busca ou por espera (decisão do autor de 2026-11-15, contra os
 % segmentos).
 \usepackage{tikz-timing}
-% O \FloatBarrier segura os flutuantes antes de uma seção: em
-% modelos.org, o Código e a Figura do filtro de times saíam dentro da
-% seção das DCs (decisão do autor de 2026-11-16, contra a opção section
-% do pacote, que a tarefa dos flutuantes reconsidera).
-\usepackage{placeins}
+% A opção section põe um \FloatBarrier antes de cada \section: nenhum
+% flutuante passa ao título da seção seguinte, como o Código e a Figura
+% do filtro de times, que saíam dentro da seção das DCs. Decisão do autor
+% de 2026-11-16, no lugar da barreira só antes dessa seção: em
+% 2026-11-16, as duas davam as mesmas páginas, e a opção segura também os
+% flutuantes que vierem. Ela não age antes de \subsection.
+\usepackage[section]{placeins}
 % A fonte usa uma sem serifa (Arial ou Helvetica); a Heros é o desenho
 % Helvetica do TeX Gyre: no LuaLaTeX do latexdiff, pelo fontspec, e no
 % pdflatex do TCC, pela qhv. Em 2026-11-15, nada mais em texto/ usava a
