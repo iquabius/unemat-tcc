@@ -29,10 +29,10 @@ Em 2026-11-15, uma listagem do texto ainda não segue tudo: o
   Flapjax, fica.
 - Nas adaptações e no código do autor, a função anônima passada como
   argumento se escreve como seta, sem chaves quando o corpo é uma
-  expressão (`(preco) => preco > 0`, com os parênteses que o Prettier
+  expressão (`(x) => x > 0`, com os parênteses que o Prettier
   põe) e com chaves e `return` quando tem comandos. A função com nome
   no nível de cima do arquivo ou do `<script>` e o componente se
-  escrevem com a declaração `function` (`function formatarPreco`,
+  escrevem com a declaração `function` (`function descontoDe`,
   `function Cronometro`, `function atualizar`); dentro de uma função ou
   de um componente, a função com nome é uma seta atribuída a uma
   constante (`const zerar = () => ...`, o `decorrido` do Solid, o
