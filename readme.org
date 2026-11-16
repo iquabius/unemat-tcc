@@ -505,11 +505,11 @@
    com outra coisa no bloco ou com a nova noutra linguagem, sai do
    comentário onde estava, como a figura apagada: as linhas no fundo
    vermelho, com o número de antes numa coluna só, numa caixa
-   tracejada só em cada página, com o rótulo "listagem apagada". A
-   listagem nova sem par e com código, inteira ou a nova desse par, sai
-   do mesmo jeito, em verde também no =pdflatex=: as linhas no fundo
-   verde, com o número de depois, numa caixa tracejada verde, com o
-   rótulo "listagem nova".
+   tracejada só em cada página, com a folga da moldura do =minted= até
+   o código, e com o rótulo "listagem apagada". A listagem nova sem par
+   e com código, inteira ou a nova desse par, sai do mesmo jeito, em
+   verde também no =pdflatex=: as linhas no fundo verde, com o número
+   de depois, numa caixa tracejada verde, com o rótulo "listagem nova".
    A listagem com opções no =minted= ou numa linguagem sem lexer no
    Pygments, e toda listagem quando falta o Pygments, o
    =\usemintedstyle= do =texto/latex/src_code.sty= ou o estilo do

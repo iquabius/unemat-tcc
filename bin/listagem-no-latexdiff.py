@@ -33,14 +33,15 @@ comentário onde estava, como a figura apagada do
 bin/figura-no-latexdiff.py: cada linha com o número de antes, numa
 coluna só, sem a vazia do número de depois, no fundo vermelho claro, e
 a moldura tracejada das linhas apagadas em volta das de cada página, no
-lugar da moldura do minted, com o rótulo "listagem apagada" acima do
-canto direito. A listagem nova sem par e com código, inteira ou a nova
-do par que não se compara, sai do mesmo jeito, nas cores das linhas
-acrescentadas, em verde também no pdflatex: o número de depois, o fundo
-verde claro, a moldura tracejada verde e o rótulo "listagem nova". Com
-o \\listagemalvo, cada linha que existe depois ganha a âncora
-<nome>:<linha do depois>, a mesma do texto/latex/unemat-comp.cls, e o
-link do \\linhadocodigo chega à linha certa.
+lugar da moldura do minted e com a mesma folga até o código, com o
+rótulo "listagem apagada" acima do canto direito. A listagem nova sem
+par e com código, inteira ou a nova do par que não se compara, sai do
+mesmo jeito, nas cores das linhas acrescentadas, em verde também no
+pdflatex: o número de depois, o fundo verde claro, a moldura tracejada
+verde e o rótulo "listagem nova". Com o \\listagemalvo, cada linha que
+existe depois ganha a âncora <nome>:<linha do depois>, a mesma do
+texto/latex/unemat-comp.cls, e o link do \\linhadocodigo chega à linha
+certa.
 
 As linhas se alinham pelo conteúdo sem o espaço do começo (difflib): a
 que só mudou o espaço do fim sai apagada e acrescentada. As palavras
@@ -167,6 +168,13 @@ PREAMBULO = r"""%DIF LISTAGENS ALTERADAS (bin/listagem-no-latexdiff.py)
 \newdimen\DIFlst@base
 \newlength\DIFlst@col
 \newlength\DIFlst@margem
+% O framesep do \setminted do texto/latex/src_code.sty, que a moldura da
+% listagem comparada repete; a folga entre o código e a moldura da
+% listagem sem par, o mesmo valor (zero na comparada, cuja moldura é a do
+% Verbatim); e a distância dos números ao código, que passa por fora dela.
+\newlength\DIFlst@framesep \DIFlst@framesep=2mm
+\newlength\DIFlst@folga
+\newlength\DIFlst@numsep \DIFlst@numsep=1pt
 \newif\ifDIFlst@unica
 % A coluna de cada número cabe três algarismos; a margem esquerda, as duas
 % colunas, a do sinal e o numbersep. Os números de antes encostam à
@@ -226,6 +234,7 @@ PREAMBULO = r"""%DIF LISTAGENS ALTERADAS (bin/listagem-no-latexdiff.py)
 % vermelha, e, na listagem nova, as acrescentadas, na verde.
 \def\DIFlst@caixasinal{45}
 \def\DIFlst@caixacor{DIFlstborda}
+\def\DIFlst@caixafundo{DIFlstdel}% o fundo da folga, o das linhas da caixa
 % O fundo de cada linha, a moldura tracejada, aberta embaixo quando a
 % linha de baixo também a tem e está na mesma página, e a faixa do recuo,
 % no começo da linha, por cima do fundo.
@@ -233,20 +242,9 @@ PREAMBULO = r"""%DIF LISTAGENS ALTERADAS (bin/listagem-no-latexdiff.py)
   \sbox\DIFlst@caixa{\DIFlst@original{#1}}%
   \DIFlst@topo=\ht\DIFlst@caixa \DIFlst@base=-\dp\DIFlst@caixa
   \leavevmode
-  \rlap{\usebox\DIFlst@caixa}% a faixa vem depois, por cima do fundo branco
-  \edef\DIFlst@r{\DIFlst@recuo{\value{FancyVerbLine}}}%
-  \ifx\DIFlst@r\@empty\else
-    \rlap{\tikz[overlay,baseline=0pt]{%
-      \ifx\DIFlst@r\DIFlst@menos\def\DIFlst@cor{DIFlstmenos}\def\DIFlst@traco{DIFlstborda}%
-      \else\def\DIFlst@cor{DIFlstmais}\def\DIFlst@traco{DIFlstbordamais}\fi
-      \fill[\DIFlst@cor] (0pt,\DIFlst@base) rectangle (2.2pt,\DIFlst@topo);
-      \draw[DIFlstremocao,draw=\DIFlst@traco] (.15pt,\DIFlst@base) -- (.15pt,\DIFlst@topo)
-        \ifnum\DIFlst@emenda{\value{FancyVerbLine}-1}=1 (2.05pt,\DIFlst@topo)
-        \else -- (2.05pt,\DIFlst@topo)\fi
-        -- (2.05pt,\DIFlst@base)
-        \ifnum\DIFlst@emenda{\value{FancyVerbLine}+1}=0 -- (.15pt,\DIFlst@base)\fi;}}%
-  \fi
+  \def\DIFlst@moldura{0}%
   \ifnum\DIFlst@sinal{\value{FancyVerbLine}}=\DIFlst@caixasinal\relax
+    \def\DIFlst@moldura{1}%
     \def\DIFlst@abaixo{0}%
     \ifnum\DIFlst@sinal{\value{FancyVerbLine}+1}=\DIFlst@caixasinal\relax
       \ifnum\DIFlst@pagina{\value{FancyVerbLine}+1}=\DIFlst@pagina{\value{FancyVerbLine}}\relax
@@ -263,13 +261,37 @@ PREAMBULO = r"""%DIF LISTAGENS ALTERADAS (bin/listagem-no-latexdiff.py)
         \fi
       \fi
     \fi
-    \ifnum\DIFlst@acima=0 \advance\DIFlst@topo by -.3pt\fi
-    \ifnum\DIFlst@abaixo=0 \advance\DIFlst@base by 1pt\fi
+    % A folga entre o código e a moldura, nos quatro lados da caixa; a
+    % caixa que continua na outra página fecha com a folga também.
+    \ifnum\DIFlst@acima=0 \advance\DIFlst@topo by \dimexpr\DIFlst@folga-.3pt\relax\fi
+    \ifnum\DIFlst@abaixo=0 \advance\DIFlst@base by \dimexpr1pt-\DIFlst@folga\relax\fi
+    \ifdim\DIFlst@folga>\z@
+      \rlap{\tikz[overlay,baseline=0pt]{%
+        \fill[\DIFlst@caixafundo] (-\DIFlst@folga,\DIFlst@base)
+          rectangle (\dimexpr\wd\DIFlst@caixa+\DIFlst@folga\relax,\DIFlst@topo);}}%
+    \fi
+  \fi
+  \rlap{\usebox\DIFlst@caixa}% a faixa vem depois, por cima do fundo branco
+  \edef\DIFlst@r{\DIFlst@recuo{\value{FancyVerbLine}}}%
+  \ifx\DIFlst@r\@empty\else
     \rlap{\tikz[overlay,baseline=0pt]{%
-      \draw[DIFlstremocao,draw=\DIFlst@caixacor] (.3pt,\DIFlst@topo) -- (.3pt,\DIFlst@base)
-        \ifnum\DIFlst@abaixo=0 -- \fi (\dimexpr\wd\DIFlst@caixa-.3pt\relax,\DIFlst@base)
-        -- (\dimexpr\wd\DIFlst@caixa-.3pt\relax,\DIFlst@topo)
-        \ifnum\DIFlst@acima=0 -- (.3pt,\DIFlst@topo)\fi;}}%
+      \ifx\DIFlst@r\DIFlst@menos\def\DIFlst@cor{DIFlstmenos}\def\DIFlst@traco{DIFlstborda}%
+      \else\def\DIFlst@cor{DIFlstmais}\def\DIFlst@traco{DIFlstbordamais}\fi
+      \fill[\DIFlst@cor] (0pt,\DIFlst@base) rectangle (2.2pt,\DIFlst@topo);
+      \draw[DIFlstremocao,draw=\DIFlst@traco] (.15pt,\DIFlst@base) -- (.15pt,\DIFlst@topo)
+        \ifnum\DIFlst@emenda{\value{FancyVerbLine}-1}=1 (2.05pt,\DIFlst@topo)
+        \else -- (2.05pt,\DIFlst@topo)\fi
+        -- (2.05pt,\DIFlst@base)
+        \ifnum\DIFlst@emenda{\value{FancyVerbLine}+1}=0 -- (.15pt,\DIFlst@base)\fi;}}%
+  \fi
+  \ifnum\DIFlst@moldura=1
+    \rlap{\tikz[overlay,baseline=0pt]{%
+      \def\DIFlst@esq{\dimexpr.3pt-\DIFlst@folga\relax}%
+      \def\DIFlst@dir{\dimexpr\wd\DIFlst@caixa+\DIFlst@folga-.3pt\relax}%
+      \draw[DIFlstremocao,draw=\DIFlst@caixacor] (\DIFlst@esq,\DIFlst@topo) -- (\DIFlst@esq,\DIFlst@base)
+        \ifnum\DIFlst@abaixo=0 -- \fi (\DIFlst@dir,\DIFlst@base)
+        -- (\DIFlst@dir,\DIFlst@topo)
+        \ifnum\DIFlst@acima=0 -- (\DIFlst@esq,\DIFlst@topo)\fi;}}%
   \fi
   \hspace{\wd\DIFlst@caixa}\hss}
 % O listparameters do Verbatim, depois do \@listi da classe, que o
@@ -282,8 +304,9 @@ PREAMBULO = r"""%DIF LISTAGENS ALTERADAS (bin/listagem-no-latexdiff.py)
   \par\noindent\DIFlst@cabecalho\par\nobreak
   % O cabeçalho a 3pt da moldura, colado às colunas que ele nomeia: sem o
   % espaço entre as linhas nem o que a lista do Verbatim põe antes de si
-  % (o vspace e o \DIFlst@lista).
-  \nointerlineskip\vskip3pt\nobreak
+  % (o vspace e o \DIFlst@lista). Na listagem sem par, a moldura sobe a
+  % folga acima da primeira linha.
+  \nointerlineskip\vskip\dimexpr3pt+\DIFlst@folga\relax\nobreak
   \parskip=\z@
   % O breakanywhere também dentro do \DIFPY (o PREFIXO), como o minted faz
   % com o \PYG: sem isso, um token longo passa da moldura. O gancho é
@@ -302,9 +325,12 @@ PREAMBULO = r"""%DIF LISTAGENS ALTERADAS (bin/listagem-no-latexdiff.py)
       \else white\fi\fi}%
     ##1}}
 % A listagem sem par tem um número só por linha: uma coluna, colada ao
-% sinal, e a margem esquerda à largura dela.
+% sinal, e a margem esquerda à largura dela. Entre o código e a moldura,
+% a folga do framesep do minted, nos quatro lados.
 \newcommand\DIFlst@umacoluna{%
-  \DIFlst@margem=\dimexpr\DIFlst@col+7pt\relax
+  \DIFlst@folga=\DIFlst@framesep
+  \DIFlst@numsep=\dimexpr1pt+\DIFlst@folga\relax
+  \DIFlst@margem=\dimexpr\DIFlst@col+6pt+\DIFlst@numsep\relax
   \renewcommand\DIFlst@colunas[3]{%
     \makebox[\DIFlst@col][r]{##1##2\kern1.5pt}\makebox[6pt]{##3}}}
 % A listagem apagada: no lugar do cabeçalho, o rótulo, como o da figura
@@ -321,6 +347,7 @@ PREAMBULO = r"""%DIF LISTAGENS ALTERADAS (bin/listagem-no-latexdiff.py)
   \DIFlst@unicatrue
   \DIFlst@umacoluna
   \def\DIFlst@caixasinal{43}\def\DIFlst@caixacor{DIFlstbordamais}%
+  \def\DIFlst@caixafundo{DIFlstadd}%
   \def\DIFlst@cabecalho{\makebox[\linewidth][r]{%
     \color{DIFlstbordamais}\scriptsize\sffamily listagem nova}}%
   \DIFlstinicio{#1}}
@@ -620,13 +647,18 @@ def verbatim(nome, linhas, tok_velho, tok_novo, formatador, alvo=None,
         codigo.append(pintar(formatador, tokens, trechos) or r"\relax{}")
     partes.append(
         "\\begin{Verbatim}[commandchars=\\\\\\{\\},fontsize=\\footnotesize,numbers=left,"
-        "xleftmargin=\\csname DIFlst@margem\\endcsname,numbersep=1pt,"
+        "xleftmargin=\\csname DIFlst@margem\\endcsname,"
+        "xrightmargin=\\csname DIFlst@folga\\endcsname,"
+        "numbersep=\\csname DIFlst@numsep\\endcsname,"
         f"frame={moldura},"
-        "framesep=2mm,vspace=0pt,listparameters=\\csname DIFlst@lista\\endcsname,"
+        "framesep=\\csname DIFlst@framesep\\endcsname,vspace=0pt,listparameters=\\csname DIFlst@lista\\endcsname,"
         "breaklines,"
         f"breakanywhere,highlightlines={{1-{len(linhas)}}}]")
     partes += codigo
-    partes += ["\\end{Verbatim}", "\\endgroup%", ""]
+    partes.append("\\end{Verbatim}")
+    if moldura == "none":  # a moldura desce a folga abaixo da última linha
+        partes.append("\\vskip\\csname DIFlst@folga\\endcsname")
+    partes += ["\\endgroup%", ""]
     return "\n".join(partes)
 
 

@@ -112,8 +112,9 @@ class Listagens(unittest.TestCase):
         self.assertIn("{7}{6}{5}{}{32}{-}%", corpo)
         self.assertIn("highlightlines={1-10}]", corpo)
         self.assertIn("\\DIFlstrealce{", corpo)
-        # A fonte que vinha logo depois do \DIFaddend continua lá.
-        self.assertIn("\\endgroup%\n{\\centering\\small Fonte", corpo)
+        # A fonte que vinha logo depois do \DIFaddend continua lá, sem a
+        # folga da listagem sem par, que a moldura do Verbatim dispensa.
+        self.assertIn("\\end{Verbatim}\n\\endgroup%\n{\\centering\\small Fonte", corpo)
 
     def test_listagem_so_acrescentada_sai_como_nova(self):
         nova = ("\\DIFaddbegin \\begin{minted}[]{html}\n<p></p>\n<br>\n"
@@ -450,6 +451,9 @@ class Listagens(unittest.TestCase):
         for k in range(1, 5):
             self.assertIn(f"{{{k}}}{{{k}}}{{}}{{-}}{{45}}{{}}%", corpo)
         self.assertIn("frame=none,", corpo)
+        # A folga abaixo da última linha, que a moldura desenha por fora.
+        self.assertIn("\\end{Verbatim}\n\\vskip\\csname DIFlst@folga\\endcsname\n"
+                      "\\endgroup%", corpo)
         self.assertIn("highlightlines={1-4}]", corpo)
         # O resto do bloco continua no comentário, como veio.
         self.assertIn("\\endgroup%\n%DIFDELCMD < \\let\\listagemalvo\\undefined",
