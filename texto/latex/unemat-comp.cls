@@ -794,7 +794,7 @@
 \def\siglaestado#1{\def\@siglaestado{#1}}       \siglaestado{}
 \newlength{\alturadobrasao}\setlength{\alturadobrasao}{2.4cm}
 \newlength{\vaodolocal}\setlength{\vaodolocal}{3pt}
-\newlength{\vaodobrasao}\setlength{\vaodobrasao}{0.25cm}
+\newlength{\vaodobrasao}\setlength{\vaodobrasao}{0.5cm}
 \newlength{\@larguradobrasao}
 \newsavebox{\@brasaoesquerdo}
 \newsavebox{\@brasaodireito}
