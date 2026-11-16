@@ -250,20 +250,25 @@ class Alterada(unittest.TestCase):
                  "\\node{\\a{\\b{\\c{A}}}};\\end{tikzpicture}}")
         tex = PREAMBULO + DOC + "\\DIFaddbegin " + fundo + "\n\\DIFaddend " + FIM
         self.assertEqual(figuras(tex), tex)
-        # O \mintinline que passa da linha, com chaves ou com delimitador,
-        # e a quebra de linha antes do código.
+        # A letra por delimitador depois do espaço, e o \mintinline que
+        # passa da linha, com chaves ou com delimitador.
         figura = "\\begin{tikzpicture}\\node{A};\\end{tikzpicture}"
-        for exemplo in ("\\mintinline{latex}{\\a{\n" + figura + "\n}}",
+        for exemplo in ("\\verb x" + figura + "x",
+                        "\\lstinline x" + figura + "x",
+                        "\\mintinline{latex}x" + figura + "x",
+                        "\\mintinline{latex}{\\a{\n" + figura + "\n}}",
                         "\\mintinline{latex}|\\a{\n" + figura + "\n|",
                         "\\verb\n|" + figura + "|",
-                        "\\mintinline[]\n{latex}\n|" + figura + "|"):
+                        "\\mintinline[]\n{latex}\n|" + figura + "|",
+                        "\\mintinline{latex}[" + figura + "["):
             tex = PREAMBULO + DOC + "\\DIFaddbegin " + exemplo + "\n\\DIFaddend " + FIM
             self.assertEqual(figuras(tex), tex, exemplo)
 
     def test_codigo_em_linha_ate_onde_o_latex_o_aceita(self):
         achados = [m.span() for m in fd.VERB.finditer(
-            "\\lstinline{a\nb} \\verb|a\nb|")]
-        # O \lstinline e o \verb não passam da linha.
+            "\\verbx|a| \\lstinline{a\nb} \\verb|a\nb| \\lstinlinex|a|")]
+        # O \verbx e o \lstinlinex são outros comandos; o \lstinline e o
+        # \verb não passam da linha.
         self.assertEqual(achados, [])
 
     def test_linha_em_branco_no_no_e_mudanca(self):

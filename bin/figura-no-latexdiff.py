@@ -166,17 +166,20 @@ DIFANCORA = "\\providecommand{\\difancora}[1]{}\n"
 # escolhe, e o \lstinline e o \mintinline até a chave que abre o código ou
 # até o fim do código entre o delimitador que escolhem. Podem vir espaços,
 # com uma quebra de linha no meio, depois do nome do comando, que o TeX
-# pula, depois das opções e da linguagem e antes do código. O código do
-# \verb e do \lstinline acaba na mesma linha, e o do \mintinline pode
-# passar dela, como o pdflatex aceita (conferido em 2026-11-15).
+# pula, depois das opções e da linguagem e antes do código. O delimitador
+# não é espaço, só não pode ser letra colado ao nome do comando, de que
+# ela faria parte, e não é [ no \lstinline, em que o [ abre as opções. O
+# código do \verb e do \lstinline acaba na mesma linha, e o do
+# \mintinline pode passar dela, como o pdflatex aceita (conferido em
+# 2026-11-15).
 ESPACO = r"[ \t]*(?:\n[ \t]*)?"
 INICIO_VERB = re.compile(
-    rf"\\verb{ESPACO}\*?(?P<d>[^a-zA-Z\s*])[^\n]*?(?P=d)"
-    rf"|\\lstinline{ESPACO}(?:\[[^\]\n]*\]{ESPACO})?"
-    r"(?:(?P<chave>\{)|(?P<e>[^a-zA-Z\s{\[])[^\n]*?(?P=e))"
-    rf"|\\mintinline{ESPACO}(?:\[[^\]\n]*\]{ESPACO})?"
+    rf"\\verb(?![a-zA-Z]){ESPACO}\*?(?P<d>[^\s*])[^\n]*?(?P=d)"
+    rf"|\\lstinline(?![a-zA-Z]){ESPACO}(?:\[[^\]\n]*\]{ESPACO})?"
+    r"(?:(?P<chave>\{)|(?P<e>[^\s{\[])[^\n]*?(?P=e))"
+    rf"|\\mintinline(?![a-zA-Z]){ESPACO}(?:\[[^\]\n]*\]{ESPACO})?"
     rf"\{{[^}}\n]*\}}{ESPACO}"
-    r"(?:(?P<mchave>\{)|(?P<f>[^a-zA-Z\s{\[])[\s\S]*?(?P=f))")
+    r"(?:(?P<mchave>\{)|(?P<f>[^\s{])[\s\S]*?(?P=f))")
 
 
 @dataclasses.dataclass(frozen=True)
