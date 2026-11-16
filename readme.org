@@ -631,7 +631,7 @@
    #+begin_src fish
    bin/gerar-versao.sh v0.9          # tcc-v0.9.pdf e latexdiff-v0.8..v0.9.pdf
    bin/gerar-versao.sh v0.9 v0.5     # latexdiff de um intervalo maior
-   bin/gerar-versao.sh HEAD          # tcc-<hash>.pdf e latexdiff-v0.9..<hash>.pdf
+   bin/gerar-versao.sh HEAD          # tcc-<hash>.pdf e latexdiff-<última tag>..<hash>.pdf
    bin/gerar-versao.sh --sem-latexdiff v0.2
    #+end_src
 
