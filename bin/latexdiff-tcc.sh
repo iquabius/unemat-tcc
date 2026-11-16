@@ -67,8 +67,9 @@
 # que o PDF não mostra, e a nova igual a uma que não mudou. O
 # bin/listagem-no-latexdiff.py troca o par por uma listagem só, linha a
 # linha, com o número de antes e o de depois (variante escolhida pelo autor
-# em 2026-11-14), e tira do comentário a listagem apagada que ele sabe
-# pintar, numa caixa tracejada, como a figura apagada. Vem antes das
+# em 2026-11-14), tira do comentário a listagem apagada que ele sabe
+# pintar, numa caixa tracejada, como a figura apagada, e marca a nova
+# sem par que ele sabe pintar numa caixa tracejada verde. Vem antes das
 # figuras, para a compilação delas pegar o .tex com as listagens.
 #
 # Figuras TikZ: sem marca dentro do tikzpicture, a figura que mudou saía no

@@ -19,8 +19,10 @@ fundos: vermelha quando o recuo diminuiu, verde quando aumentou. Acima
 da listagem, o cabeçalho diz qual coluna de números é a de antes e qual
 a de depois. Ele não se repete no alto de outra página: as listagens do
 texto ficam no float listing, que não quebra, e só a sem legenda, que a
-exportação do Org não põe no float, e a apagada inteira, que sai do
-float comentado, podem quebrar e seguir sem ele.
+exportação do Org não põe no float, pode quebrar e seguir sem ele. A
+listagem sem par leva um rótulo no lugar do cabeçalho, que também não
+se repete; dela, a apagada inteira, que sai do float comentado, também
+quebra.
 
 O par é o bloco apagado que só tem um minted e o bloco acrescentado logo
 depois, que só tem um minted da mesma linguagem, com o \\listagemalvo do
@@ -28,12 +30,16 @@ bin/listagens-org.el em volta ou sem ele. A listagem apagada sem par e
 com código, inteira ou a velha de um par com outra coisa no bloco (a
 legenda, outro comando) ou com a nova noutra linguagem, sai do
 comentário onde estava, como a figura apagada do
-bin/figura-no-latexdiff.py: cada linha com o número de antes, no fundo
-vermelho claro, e a moldura tracejada das linhas apagadas em volta das
-de cada página, no lugar da moldura do minted, com o rótulo "listagem
-apagada" acima do canto direito. A listagem inteira nova fica como o
-latexdiff a deixou. Com o \\listagemalvo, cada linha que existe depois
-ganha a âncora <nome>:<linha do depois>, a mesma do
+bin/figura-no-latexdiff.py: cada linha com o número de antes, numa
+coluna só, sem a vazia do número de depois, no fundo vermelho claro, e
+a moldura tracejada das linhas apagadas em volta das de cada página, no
+lugar da moldura do minted e com a mesma folga até o código, com o
+rótulo "listagem apagada" acima do canto direito. A listagem nova sem
+par e com código, inteira ou a nova do par que não se compara, sai do
+mesmo jeito, nas cores das linhas acrescentadas, em verde também no
+pdflatex: o número de depois, o fundo verde claro, a moldura tracejada
+verde e o rótulo "listagem nova". Com o \\listagemalvo, cada linha que
+existe depois ganha a âncora <nome>:<linha do depois>, a mesma do
 texto/latex/unemat-comp.cls, e o link do \\linhadocodigo chega à linha
 certa.
 
@@ -47,17 +53,23 @@ texto/latex/src_code.sty, que o pygments-styles do .venv traz (setup.org,
 \\usemintedstyle, o .tex sai como veio, com um aviso no stderr; sem o
 latexminted no PATH, vale o Pygments que se importar, com outro aviso.
 A fonte e, no par, a moldura repetem, escritas aqui, as do \\setminted
-do mesmo arquivo; a quebra das linhas longas (breaklines) é deste filtro, e a
-margem esquerda cresce para as duas colunas de números. O par ou a
-listagem apagada cujo minted tem opções, ou cuja linguagem não tem lexer
-no Pygments, fica como veio: a listagem montada aqui não leva as opções.
+do mesmo arquivo; a quebra das linhas longas (breaklines) é deste
+filtro, e a margem esquerda cresce para as duas colunas de números do
+par, ou para a única da listagem sem par. A listagem cujo minted tem
+opções, ou cuja linguagem não tem lexer no Pygments, fica como veio: a
+listagem montada aqui não leva as opções. O par com opções num dos dois
+minted não se compara, e cada lado segue como listagem sem par. Duas
+linhas vazias seguidas no código apagado, o latexdiff as escreve como uma
+só, e o número de antes das linhas seguintes fica uma abaixo do original.
 
 Protótipo em tmp/revisao/2026-11-14-cronometro-latexdiff/ do checkout
 principal, fora do git (a variante "vertical"), com os rótulos de
 antes e depois na horizontal e a faixa do recuo no começo da linha
 (escolhas do autor em 2026-11-14).
 """
+import bisect
 import difflib
+import functools
 import importlib.util
 import itertools
 import re
@@ -73,31 +85,66 @@ PREFIXO = "DIFPY"  # os comandos do Pygments, longe do \PYG do minted
 
 DOCUMENTO = re.compile(r"(?m)^\\begin\{document\}")
 PALAVRAS = re.compile(r"\w+|[^\w\s]")
+# O fim do código: o \end{minted}, que pode vir recuado, como o
+# fim_literal() o aceita, e ter espaços depois, até o fim da linha. O
+# FIM_NOVO vai sem os espaços de depois, para o aceitos() o comparar com o
+# fim do literal do varrer().
+FIM_VELHO = r"%DIFDELCMD < [ \t]*\\end\{minted\}[ \t]*\n"
+FIM_NOVO = r"[ \t]*\\end\{minted\}"
+FIM_DA_LINHA = r"[ \t]*\n"
+# Uma linha do código apagado, até o \end{minted} do bloco. A linha vazia,
+# o latexdiff 1.4.0 a escreve como "%DIFDELCMD < ", e a só de espaços, com
+# os espaços dela depois, cada uma seguida de uma linha vazia de verdade,
+# que não é do código; duas vazias seguidas, ele as escreve como uma só.
+LINHA_VELHA = (rf"(?!{FIM_VELHO})"
+               r"(?:%DIFDELCMD <[ \t]*\n\n?|%DIFDELCMD < .*\n)")
 PAR = re.compile(
     r"\\DIFdelbegin %DIFDELCMD < \\begin\{minted\}(?P<op>\[[^\]\n]*\])?"
     r"\{(?P<lin>[\w+#.-]+)\}\n"
     # O código de cada lado para no primeiro \end{minted}: sem isso, o par
     # com outra coisa no bloco casava com o par seguinte e o engolia.
-    r"(?P<velho>(?:(?!%DIFDELCMD < \\end\{minted\}\n)%DIFDELCMD <(?: .*)?\n)*)"
-    r"%DIFDELCMD < \\end\{minted\}\n(?:%DIFDELCMD < %%%\n)?"
+    rf"(?P<velho>(?:{LINHA_VELHA})*)"
+    rf"{FIM_VELHO}(?:%DIFDELCMD < %%%\n)?"
     r"\\DIFdelend \\DIFaddbegin "
     r"(?:\\def\\listagemalvo\{(?P<alvo>[^{}\n]*)\}%DIF > ?\n)?"
-    r"\\begin\{minted\}(?P<op2>\[[^\]\n]*\])?\{(?P=lin)\}\n"
-    r"(?P<novo>(?:(?!\\end\{minted\}\n).*\n)*)\\end\{minted\}\n"
+    r"(?P<pnovo>\\begin\{minted\})(?P<op2>\[[^\]\n]*\])?\{(?P=lin)\}\n"
+    rf"(?P<novo>(?:(?!{FIM_NOVO}{FIM_DA_LINHA}).*\n)*)"
+    rf"(?P<fimnovo>{FIM_NOVO}){FIM_DA_LINHA}"
     r"(?:\\let\\listagemalvo\\undefined\n)?"
     r"\\DIFaddend ?")
 # O minted que só existe no comentário de um bloco apagado, sem a nova logo
 # depois (o PAR), como o do float apagado inteiro. A COMBINADA tenta o PAR
-# primeiro, na mesma posição: o par que ele recusa não volta como apagado.
+# primeiro: o par que o aceitos() aceita não volta como apagado, e o do
+# par com opções, que ele recusa, volta pela APAGADA.
 APAGADA = (
     r"%DIFDELCMD < \\begin\{minted\}(?P<aop>\[[^\]\n]*\])?"
     r"\{(?P<alin>[\w+#.-]+)\}\n"
-    r"(?P<avelho>(?:(?!%DIFDELCMD < \\end\{minted\}\n)%DIFDELCMD <(?: .*)?\n)*)"
-    r"%DIFDELCMD < \\end\{minted\}\n")
-COMBINADA = re.compile(f"(?:{PAR.pattern})|(?:{APAGADA})")
+    rf"(?P<avelho>(?:{LINHA_VELHA})*){FIM_VELHO}")
+# O minted de um bloco acrescentado sem a velha logo antes, como o do float
+# novo inteiro ou a nova do par que o PAR não casa ou que o aceitos()
+# recusa. Se o \begin é comando, e não comentário, código em linha nem
+# exemplo num ambiente literal, e se está dentro de um bloco acrescentado,
+# o aceitos() decide, pelo varrer() e pelo dentro_de_acrescimo(). O que
+# vem antes dele no bloco (a legenda, o \listagemalvo) fica como veio.
+NOVA = (
+    r"\\begin\{minted\}(?P<nop>\[[^\]\n]*\])?\{(?P<nlin>[\w+#.-]+)\}\n"
+    rf"(?P<nnovo>(?:(?!{FIM_NOVO}{FIM_DA_LINHA}).*\n)*)"
+    rf"(?P<nfim>{FIM_NOVO}){FIM_DA_LINHA}")
+COMBINADA = re.compile(f"(?:{PAR.pattern})|(?:{APAGADA})|(?:{NOVA})")
 # O \begin de um ambiente literal: o que ele guarda é texto, mesmo quando
-# mostra um %DIFDELCMD.
-INICIO_LITERAL = re.compile(r"\\begin\{(minted|Verbatim|verbatim\*?|lstlisting)\}")
+# mostra um %DIFDELCMD. O DIFverbatim é o verbatim que o latexdiff 1.4.0
+# marca como mudado, e o comment, o do VERBATIMENV padrão dele; os outros
+# de [BL]Verbatim a VerbatimOut são os do fancyvrb.
+INICIO_LITERAL = re.compile(
+    r"\\begin\{(minted|[BL]?Verbatim\*?|SaveVerbatim\*?|VerbatimOut\*?|verbatim\*?"
+    r"|DIFverbatim\*?|lstlisting|comment)\}")
+
+
+@functools.cache
+def fim_literal(ambiente):
+    """O \\end do ambiente literal, no começo de uma linha (depois de
+    espaços), onde a exportação do Org o põe."""
+    return re.compile(r"(?m)^[ \t]*\\end\{%s\}" % re.escape(ambiente))
 
 PREAMBULO = r"""%DIF LISTAGENS ALTERADAS (bin/listagem-no-latexdiff.py)
 \usepackage{zref-abspage}
@@ -121,6 +168,13 @@ PREAMBULO = r"""%DIF LISTAGENS ALTERADAS (bin/listagem-no-latexdiff.py)
 \newdimen\DIFlst@base
 \newlength\DIFlst@col
 \newlength\DIFlst@margem
+% O framesep do \setminted do texto/latex/src_code.sty, que a moldura da
+% listagem comparada repete; a folga entre o código e a moldura da
+% listagem sem par, o mesmo valor (zero na comparada, cuja moldura é a do
+% Verbatim); e a distância dos números ao código, que passa por fora dela.
+\newlength\DIFlst@framesep \DIFlst@framesep=2mm
+\newlength\DIFlst@folga
+\newlength\DIFlst@numsep \DIFlst@numsep=1pt
 \newif\ifDIFlst@unica
 % A coluna de cada número cabe três algarismos; a margem esquerda, as duas
 % colunas, a do sinal e o numbersep. Os números de antes encostam à
@@ -175,13 +229,48 @@ PREAMBULO = r"""%DIF LISTAGENS ALTERADAS (bin/listagem-no-latexdiff.py)
   \else0\fi}
 \def\DIFlst@menos{-}
 \let\DIFlst@original\FancyVerbHighlightLineFirst
-% O fundo de cada linha, a moldura tracejada das apagadas, aberta embaixo
-% quando a de baixo também é apagada e está na mesma página, e a faixa do
-% recuo, no começo da linha, por cima do fundo.
+% A moldura tracejada vai em volta das linhas com o sinal
+% \DIFlst@caixasinal, na cor \DIFlst@caixacor: as apagadas, na borda
+% vermelha, e, na listagem nova, as acrescentadas, na verde.
+\def\DIFlst@caixasinal{45}
+\def\DIFlst@caixacor{DIFlstborda}
+\def\DIFlst@caixafundo{DIFlstdel}% o fundo da folga, o das linhas da caixa
+% O fundo de cada linha, a moldura tracejada, aberta embaixo quando a
+% linha de baixo também a tem e está na mesma página, e a faixa do recuo,
+% no começo da linha, por cima do fundo.
 \newcommand\DIFlst@destaque[1]{%
   \sbox\DIFlst@caixa{\DIFlst@original{#1}}%
   \DIFlst@topo=\ht\DIFlst@caixa \DIFlst@base=-\dp\DIFlst@caixa
   \leavevmode
+  \def\DIFlst@moldura{0}%
+  \ifnum\DIFlst@sinal{\value{FancyVerbLine}}=\DIFlst@caixasinal\relax
+    \def\DIFlst@moldura{1}%
+    \def\DIFlst@abaixo{0}%
+    \ifnum\DIFlst@sinal{\value{FancyVerbLine}+1}=\DIFlst@caixasinal\relax
+      \ifnum\DIFlst@pagina{\value{FancyVerbLine}+1}=\DIFlst@pagina{\value{FancyVerbLine}}\relax
+        \def\DIFlst@abaixo{1}%
+      \fi
+    \fi
+    % Na listagem sem par, a moldura também abre em cima, quando a linha
+    % de cima a tem e está na mesma página: as linhas formam uma caixa só.
+    \def\DIFlst@acima{0}%
+    \ifDIFlst@unica
+      \ifnum\DIFlst@sinal{\value{FancyVerbLine}-1}=\DIFlst@caixasinal\relax
+        \ifnum\DIFlst@pagina{\value{FancyVerbLine}-1}=\DIFlst@pagina{\value{FancyVerbLine}}\relax
+          \def\DIFlst@acima{1}%
+        \fi
+      \fi
+    \fi
+    % A folga entre o código e a moldura, nos quatro lados da caixa; a
+    % caixa que continua na outra página fecha com a folga também.
+    \ifnum\DIFlst@acima=0 \advance\DIFlst@topo by \dimexpr\DIFlst@folga-.3pt\relax\fi
+    \ifnum\DIFlst@abaixo=0 \advance\DIFlst@base by \dimexpr1pt-\DIFlst@folga\relax\fi
+    \ifdim\DIFlst@folga>\z@
+      \rlap{\tikz[overlay,baseline=0pt]{%
+        \fill[\DIFlst@caixafundo] (-\DIFlst@folga,\DIFlst@base)
+          rectangle (\dimexpr\wd\DIFlst@caixa+\DIFlst@folga\relax,\DIFlst@topo);}}%
+    \fi
+  \fi
   \rlap{\usebox\DIFlst@caixa}% a faixa vem depois, por cima do fundo branco
   \edef\DIFlst@r{\DIFlst@recuo{\value{FancyVerbLine}}}%
   \ifx\DIFlst@r\@empty\else
@@ -195,30 +284,14 @@ PREAMBULO = r"""%DIF LISTAGENS ALTERADAS (bin/listagem-no-latexdiff.py)
         -- (2.05pt,\DIFlst@base)
         \ifnum\DIFlst@emenda{\value{FancyVerbLine}+1}=0 -- (.15pt,\DIFlst@base)\fi;}}%
   \fi
-  \ifnum\DIFlst@sinal{\value{FancyVerbLine}}=45\relax
-    \def\DIFlst@abaixo{0}%
-    \ifnum\DIFlst@sinal{\value{FancyVerbLine}+1}=45\relax
-      \ifnum\DIFlst@pagina{\value{FancyVerbLine}+1}=\DIFlst@pagina{\value{FancyVerbLine}}\relax
-        \def\DIFlst@abaixo{1}%
-      \fi
-    \fi
-    % Na listagem apagada, a moldura também abre em cima, quando a linha de
-    % cima é apagada e está na mesma página: as linhas formam uma caixa só.
-    \def\DIFlst@acima{0}%
-    \ifDIFlst@unica
-      \ifnum\DIFlst@sinal{\value{FancyVerbLine}-1}=45\relax
-        \ifnum\DIFlst@pagina{\value{FancyVerbLine}-1}=\DIFlst@pagina{\value{FancyVerbLine}}\relax
-          \def\DIFlst@acima{1}%
-        \fi
-      \fi
-    \fi
-    \ifnum\DIFlst@acima=0 \advance\DIFlst@topo by -.3pt\fi
-    \ifnum\DIFlst@abaixo=0 \advance\DIFlst@base by 1pt\fi
+  \ifnum\DIFlst@moldura=1
     \rlap{\tikz[overlay,baseline=0pt]{%
-      \draw[DIFlstremocao] (.3pt,\DIFlst@topo) -- (.3pt,\DIFlst@base)
-        \ifnum\DIFlst@abaixo=0 -- \fi (\dimexpr\wd\DIFlst@caixa-.3pt\relax,\DIFlst@base)
-        -- (\dimexpr\wd\DIFlst@caixa-.3pt\relax,\DIFlst@topo)
-        \ifnum\DIFlst@acima=0 -- (.3pt,\DIFlst@topo)\fi;}}%
+      \def\DIFlst@esq{\dimexpr.3pt-\DIFlst@folga\relax}%
+      \def\DIFlst@dir{\dimexpr\wd\DIFlst@caixa+\DIFlst@folga-.3pt\relax}%
+      \draw[DIFlstremocao,draw=\DIFlst@caixacor] (\DIFlst@esq,\DIFlst@topo) -- (\DIFlst@esq,\DIFlst@base)
+        \ifnum\DIFlst@abaixo=0 -- \fi (\DIFlst@dir,\DIFlst@base)
+        -- (\DIFlst@dir,\DIFlst@topo)
+        \ifnum\DIFlst@acima=0 -- (\DIFlst@esq,\DIFlst@topo)\fi;}}%
   \fi
   \hspace{\wd\DIFlst@caixa}\hss}
 % O listparameters do Verbatim, depois do \@listi da classe, que o
@@ -231,8 +304,9 @@ PREAMBULO = r"""%DIF LISTAGENS ALTERADAS (bin/listagem-no-latexdiff.py)
   \par\noindent\DIFlst@cabecalho\par\nobreak
   % O cabeçalho a 3pt da moldura, colado às colunas que ele nomeia: sem o
   % espaço entre as linhas nem o que a lista do Verbatim põe antes de si
-  % (o vspace e o \DIFlst@lista).
-  \nointerlineskip\vskip3pt\nobreak
+  % (o vspace e o \DIFlst@lista). Na listagem sem par, a moldura sobe a
+  % folga acima da primeira linha.
+  \nointerlineskip\vskip\dimexpr3pt+\DIFlst@folga\relax\nobreak
   \parskip=\z@
   % O breakanywhere também dentro do \DIFPY (o PREFIXO), como o minted faz
   % com o \PYG: sem isso, um token longo passa da moldura. O gancho é
@@ -250,12 +324,32 @@ PREAMBULO = r"""%DIF LISTAGENS ALTERADAS (bin/listagem-no-latexdiff.py)
       \else\ifnum\DIFlst@sinal{\value{FancyVerbLine}}=43 DIFlstadd%
       \else white\fi\fi}%
     ##1}}
+% A listagem sem par tem um número só por linha: uma coluna, colada ao
+% sinal, e a margem esquerda à largura dela. Entre o código e a moldura,
+% a folga do framesep do minted, nos quatro lados.
+\newcommand\DIFlst@umacoluna{%
+  \DIFlst@folga=\DIFlst@framesep
+  \DIFlst@numsep=\dimexpr1pt+\DIFlst@folga\relax
+  \DIFlst@margem=\dimexpr\DIFlst@col+6pt+\DIFlst@numsep\relax
+  \renewcommand\DIFlst@colunas[3]{%
+    \makebox[\DIFlst@col][r]{##1##2\kern1.5pt}\makebox[6pt]{##3}}}
 % A listagem apagada: no lugar do cabeçalho, o rótulo, como o da figura
 % apagada, acima do canto direito da moldura.
 \newcommand\DIFlstapagada[1]{%
   \DIFlst@unicatrue
+  \DIFlst@umacoluna
   \def\DIFlst@cabecalho{\makebox[\linewidth][r]{%
     \color{DIFlstborda}\scriptsize\sffamily listagem apagada}}%
+  \DIFlstinicio{#1}}
+% A listagem nova, como a figura nova: as linhas acrescentadas na moldura
+% verde, com o rótulo "listagem nova".
+\newcommand\DIFlstnova[1]{%
+  \DIFlst@unicatrue
+  \DIFlst@umacoluna
+  \def\DIFlst@caixasinal{43}\def\DIFlst@caixacor{DIFlstbordamais}%
+  \def\DIFlst@caixafundo{DIFlstadd}%
+  \def\DIFlst@cabecalho{\makebox[\linewidth][r]{%
+    \color{DIFlstbordamais}\scriptsize\sffamily listagem nova}}%
   \DIFlstinicio{#1}}
 \makeatother
 """
@@ -270,14 +364,21 @@ DEFINICOES_REMENDADAS = (r"\def\DIFPYZsq{\char`\'}", r"\def\DIFPYZhy{\char`\-}")
 FIM_DO_PREAMBULO = "%DIF FIM DAS LISTAGENS\n"
 
 
-def site_do_venv(inicio):
-    """A busca do .venv do bin/figura-no-latexdiff.py, a mesma do
-    texto/latex/latexmkrc: o estilo do pygments-styles está lá."""
+@functools.cache
+def figura():
+    """O bin/figura-no-latexdiff.py, de que este filtro usa a busca do
+    .venv e o reconhecimento do código em linha."""
     spec = importlib.util.spec_from_file_location(
         "figura_no_latexdiff", BIN / "figura-no-latexdiff.py")
     modulo = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(modulo)
-    return modulo.site_do_venv(inicio)
+    return modulo
+
+
+def site_do_venv(inicio):
+    """A busca do .venv do bin/figura-no-latexdiff.py, a mesma do
+    texto/latex/latexmkrc: o estilo do pygments-styles está lá."""
+    return figura().site_do_venv(inicio)
 
 
 def wheel_do_minted():
@@ -391,9 +492,13 @@ def pintar(formatador, tokens, trechos):
 
 
 def velho_de(bloco):
-    """As linhas da listagem apagada, sem o %DIFDELCMD < de cada uma."""
-    return [re.match(r"%DIFDELCMD <(?: (.*))?$", l)[1] or ""
-            for l in bloco.splitlines()]
+    """As linhas da listagem apagada, sem o %DIFDELCMD < de cada uma e sem
+    a linha vazia de verdade que o latexdiff põe depois da vazia (o
+    LINHA_VELHA). A linha só de espaços sai vazia, como a da nova, de que
+    o latexdiff tira os espaços."""
+    linhas = (re.match(r"%DIFDELCMD <(?: (.*))?$", l)[1] or ""
+              for l in bloco.splitlines() if l)
+    return [l if l.strip() else "" for l in linhas]
 
 
 def listagem(nome, m, lexer, formatador):
@@ -416,6 +521,116 @@ def apagada(nome, m, lexer, formatador):
                            inicio="DIFlstapagada", moldura="none")
 
 
+def nova(nome, m, lexer, formatador):
+    """O LaTeX da listagem nova m, só o minted, sem o que vem antes dele no
+    bloco: cada linha acrescentada, com o número de depois, e a moldura tracejada
+    verde das linhas no lugar da do minted."""
+    novas = m["nnovo"].splitlines()
+    tok_novo = sintaxe(lexer, "\n".join(novas), len(novas))
+    linhas = [("", str(j + 1), "+", None, j, [], "") for j in range(len(novas))]
+    return verbatim(nome, linhas, [], tok_novo, formatador,
+                    inicio="DIFlstnova", moldura="none")
+
+
+ACRESCIMO = re.compile(r"\\DIFadd(begin|end)(?:FL)?\b")
+# Onde a varredura para: o começo de um comentário ou de um comando.
+PARADA = re.compile(r"[%\\]")
+
+
+def varrer(corpo):
+    """Uma varredura só do corpo, da esquerda para a direita, que separa o
+    que é comando do que é texto: (o fim de cada trecho literal pelo
+    início dele, o início de cada comentário, o início de cada comando).
+    O comando começa na barra que não está escapada por outra, nem num
+    comentário (do % não escapado ao fim da linha), nem num código em
+    linha (\\verb, \\Verb, \\lstinline, \\mintinline, pelo VERB do
+    bin/figura-no-latexdiff.py), nem num ambiente literal depois do
+    \\begin, até o fim do \\end de fim_literal(). Cada trecho literal vai
+    do \\begin ao fim do \\end; o \\begin sem \\end não abre trecho, e o
+    que vem depois dele se varre como o resto. O que se pergunta sobre uma posição (se
+    abre um comando, se abre um comentário, onde acaba o literal que ela
+    abre) se responde por esta varredura, e por nenhuma outra regra."""
+    trechos, comentarios, comandos, k = {}, set(), set(), 0
+    while p := PARADA.search(corpo, k):
+        i = p.start()
+        if corpo[i] == "%":
+            fim = corpo.find("\n", i)
+            k = len(corpo) if fim < 0 else fim
+            comentarios.add(i)
+            continue
+        comandos.add(i)
+        if v := figura().VERB.match(corpo, i):
+            k = v.end()
+        elif (m := INICIO_LITERAL.match(corpo, i)) and (
+                f := fim_literal(m[1]).search(corpo, m.end())):
+            trechos[i] = f.end()
+            k = f.end()
+        else:
+            k = i + 2  # a barra e o que ela escapa, como o \% e o \\
+    return trechos, comentarios, comandos
+
+
+def acrescimos(corpo, comandos):
+    """As marcas \\DIFaddbegin e \\DIFaddend, com ou sem o FL, que
+    começam num comando de varrer(), em ordem: (posição, "begin" ou
+    "end"). A de um comentário, a de um código em linha, a de dentro de
+    um ambiente literal, como a de um exemplo, e a que segue um \\\\ são
+    texto."""
+    return [(m.start(), m[1]) for m in ACRESCIMO.finditer(corpo)
+            if m.start() in comandos]
+
+
+def sem_opcoes(*opcoes):
+    """Se nenhum dos minted tem opções além do [] vazio."""
+    return all(op in (None, "[]") for op in opcoes)
+
+
+def aceitos(fonte):
+    """Os casamentos da COMBINADA que são listagem, em ordem e sem se
+    sobrepor. O par começa num comando, não tem opções em nenhum dos
+    dois minted, e a nova dele acaba onde acaba o literal que a
+    varredura abriu nela; a apagada começa num comentário, que é onde o
+    latexdiff a põe; a nova começa num comando, num bloco acrescentado, e acaba
+    onde acaba o literal que a varredura abriu nela. O par com opções
+    deixa a velha à apagada e a nova à nova: o lado com opções fica como
+    veio, com o aviso, e o outro sai como listagem sem par.
+    O casamento que não vale não consome o texto: a busca segue do
+    caractere seguinte, e o minted comentado sem \\end não engole a
+    listagem nova depois dele."""
+    trechos, comentarios, comandos = varrer(fonte)
+    marcas = acrescimos(fonte, comandos)
+    busca = 0
+    while m := COMBINADA.search(fonte, busca):
+        i = m.start()
+        if m["alin"] is not None:
+            vale = i in comentarios
+        elif m["nlin"] is not None:
+            vale = (i in comandos and trechos.get(i) == m.end("nfim")
+                    and dentro_de_acrescimo(marcas, i))
+        else:
+            # A nova do par acaba onde acaba o literal que a varredura
+            # abriu nela, como a NOVA.
+            vale = (i in comandos and sem_opcoes(m["op"], m["op2"])
+                    and trechos.get(m.start("pnovo")) == m.end("fimnovo"))
+        if vale:
+            yield m
+            busca = m.end()
+        else:
+            busca = i + 1
+
+
+def dentro_de_acrescimo(marcas, posicao):
+    """Se a posição está num bloco acrescentado e fechado: a última marca
+    de acrescimos() antes dela é um \\DIFaddbegin, e a primeira depois
+    dela, um \\DIFaddend. O latexdiff fecha todo bloco que abre; o bloco
+    sem o \\DIFaddend vem de uma marca que a varredura leu errado, como a
+    que um código em linha lido além do fim engoliu ou a de dentro de um
+    código em linha que ela não reconheceu."""
+    k = bisect.bisect_left(marcas, (posicao,))
+    return (0 < k < len(marcas) and marcas[k - 1][1] == "begin"
+            and marcas[k][1] == "end")
+
+
 def verbatim(nome, linhas, tok_velho, tok_novo, formatador, alvo=None,
              inicio="DIFlstinicio", moldura="single"):
     """O Verbatim das linhas de comparar(), com o comando inicio antes."""
@@ -432,43 +647,25 @@ def verbatim(nome, linhas, tok_velho, tok_novo, formatador, alvo=None,
         codigo.append(pintar(formatador, tokens, trechos) or r"\relax{}")
     partes.append(
         "\\begin{Verbatim}[commandchars=\\\\\\{\\},fontsize=\\footnotesize,numbers=left,"
-        "xleftmargin=\\csname DIFlst@margem\\endcsname,numbersep=1pt,"
+        "xleftmargin=\\csname DIFlst@margem\\endcsname,"
+        "xrightmargin=\\csname DIFlst@folga\\endcsname,"
+        "numbersep=\\csname DIFlst@numsep\\endcsname,"
         f"frame={moldura},"
-        "framesep=2mm,vspace=0pt,listparameters=\\csname DIFlst@lista\\endcsname,"
+        "framesep=\\csname DIFlst@framesep\\endcsname,vspace=0pt,listparameters=\\csname DIFlst@lista\\endcsname,"
         "breaklines,"
         f"breakanywhere,highlightlines={{1-{len(linhas)}}}]")
     partes += codigo
-    partes += ["\\end{Verbatim}", "\\endgroup%", ""]
+    partes.append("\\end{Verbatim}")
+    if moldura == "none":  # a moldura desce a folga abaixo da última linha
+        partes.append("\\vskip\\csname DIFlst@folga\\endcsname")
+    partes += ["\\endgroup%", ""]
     return "\n".join(partes)
 
 
-def literais(corpo):
-    """Os trechos (início, fim) do corpo que cada ambiente literal guarda,
-    do \\begin ao primeiro \\end do mesmo ambiente no começo de uma linha
-    (depois de espaços), onde a exportação do Org o põe. Só abre trecho o
-    \\begin no começo da linha ou logo depois do \\DIFaddbegin que a abre,
-    onde o latexdiff e a exportação do Org o põem: o comentado, como o do minted
-    apagado, e o de dentro de um \\verb ficam de fora, e o que vem depois
-    de outro texto na linha, como um \\%, fica sem proteção."""
-    trechos, k = [], 0
-    while m := INICIO_LITERAL.search(corpo, k):
-        k = m.end()
-        antes = corpo[corpo.rfind("\n", 0, m.start()) + 1:m.start()].strip()
-        if antes not in ("", "\\DIFaddbegin"):
-            continue
-        fim = re.compile(r"(?m)^[ \t]*\\end\{%s\}" % re.escape(m[1]))
-        f = fim.search(corpo, m.end())
-        if not f:
-            break
-        trechos.append((m.start(), f.end()))
-        k = f.end()
-    return trechos
-
-
 def listagens(tex, pygments):
-    """O .tex com cada par de listagens trocado pela listagem única e cada
-    listagem apagada sem par tirada do comentário, e o preâmbulo delas, se
-    houver alguma troca."""
+    """O .tex com cada par de listagens trocado pela listagem única, cada
+    listagem apagada sem par tirada do comentário e cada listagem nova sem
+    par marcada, e o preâmbulo delas, se houver alguma troca."""
     inicio = DOCUMENTO.search(tex)
     if not inicio or pygments is None:
         return tex
@@ -476,35 +673,44 @@ def listagens(tex, pygments):
     from pygments.util import ClassNotFound
     contador = itertools.count(1)
 
-    def recusa(m, motivo):  # a listagem fica como veio, com uma linha no stderr
-        linhas = (m["novo"].splitlines() if m["alin"] is None
-                  else velho_de(m["avelho"]))
+    def recusa(m, motivo, linhas):  # fica como veio, com uma linha no stderr
         primeira = linhas[0] if linhas else ""
         print(f"listagem-no-latexdiff.py: {motivo}; a listagem sai como o "
               f"latexdiff a deixou: {primeira[:60]}", file=sys.stderr)
         return m[0]
 
     def troca(m):
-        if any(a <= m.start() < b for a, b in trechos):
-            return m[0]  # dentro de uma listagem que continua: é texto
-        so_velha = m["alin"] is not None
-        opcoes = (m["aop"],) if so_velha else (m["op"], m["op2"])
-        if any(op not in (None, "[]") for op in opcoes):
-            return recusa(m, "minted com opções")
-        if so_velha and not m["avelho"]:
-            return m[0]  # o minted apagado sem linha nenhuma
-        linguagem = m["alin"] if so_velha else m["lin"]
+        """A listagem de um casamento de aceitos(), ou o casamento como
+        veio: com aviso, quando o minted tem opções ou a linguagem não tem
+        lexer, e sem aviso, quando a listagem sem par e sem opções não tem
+        linha."""
+        if m["alin"] is not None:
+            opcoes, linguagem, monta = (m["aop"],), m["alin"], apagada
+            linhas = velho_de(m["avelho"])
+        elif m["nlin"] is not None:
+            opcoes, linguagem, monta = (m["nop"],), m["nlin"], nova
+            linhas = m["nnovo"].splitlines()
+        else:
+            opcoes, linguagem, monta = (m["op"], m["op2"]), m["lin"], listagem
+            linhas = m["novo"].splitlines()
+        if not sem_opcoes(*opcoes):
+            return recusa(m, "minted com opções", linhas)
+        if monta is not listagem and not linhas:
+            return m[0]  # o minted sem par e sem linha nenhuma
         try:
             lexer = get_lexer_by_name(linguagem, stripnl=False, ensurenl=False)
         except ClassNotFound:
-            return recusa(m, f"linguagem {linguagem} sem lexer no Pygments")
-        monta = apagada if so_velha else listagem
+            return recusa(m, f"linguagem {linguagem} sem lexer no Pygments", linhas)
         return monta(f"DIFlst{next(contador)}", m, lexer, formatador)
 
     k = inicio.start()
-    trechos = literais(tex[k:])
-    corpo = COMBINADA.sub(troca, tex[k:])
-    if corpo == tex[k:]:
+    fonte = tex[k:]
+    partes, feito = [], 0
+    for m in aceitos(fonte):
+        partes += [fonte[feito:m.start()], troca(m)]
+        feito = m.end()
+    corpo = "".join(partes) + fonte[feito:]
+    if corpo == fonte:
         return tex
     estilo = formatador.get_style_defs()
     # Como no minted, só quando o Pygments os define com o \char.
@@ -518,10 +724,10 @@ def main():
         sys.exit("uso: listagem-no-latexdiff.py <latexdiff.tex >saida.tex")
     tex = sys.stdin.buffer.read().decode("utf-8", "surrogateescape")
     try:
-        # Sem par nem listagem apagada, nada a trocar: o Pygments não
-        # carrega, e o aviso não sai.
+        # Sem listagem a trocar (aceitos()), como no .tex em que só há
+        # minted que não mudou: o Pygments não carrega, e o aviso não sai.
         inicio = DOCUMENTO.search(tex)
-        a_trocar = inicio and COMBINADA.search(tex, inicio.start())
+        a_trocar = inicio and next(aceitos(tex[inicio.start():]), None)
         saida = listagens(tex, carregar_pygments()) if a_trocar else tex
     except Exception as erro:  # o filtro com defeito não derruba o latexdiff
         print("listagem-no-latexdiff.py: %r; as listagens saem como o "

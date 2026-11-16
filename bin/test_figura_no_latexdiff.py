@@ -234,7 +234,9 @@ class Alterada(unittest.TestCase):
 
     def test_codigo_em_linha_com_figura_fica(self):
         exemplo = "|\\begin{tikzpicture}\\node{A};\\end{tikzpicture}|"
-        for comando in ("\\verb", "\\lstinline"):
+        # O espaço que o TeX pula depois do nome e o de antes do código.
+        for comando in ("\\verb", "\\lstinline", "\\verb ", "\\lstinline ",
+                        "\\mintinline{latex} "):
             tex = PREAMBULO + DOC + (
                 "\\DIFaddbegin " + comando + exemplo + "\n\\DIFaddend ") + FIM
             self.assertEqual(figuras(tex), tex, comando)
@@ -243,6 +245,42 @@ class Alterada(unittest.TestCase):
                 "\\DIFdelbegin %DIFDELCMD < " + comando + exemplo
                 + "\n%DIFDELCMD < %%%\n\\DIFdelend ") + FIM
             self.assertEqual(figuras(tex), tex, comando)
+        # Entre chaves, com as do nó em quatro níveis.
+        fundo = ("\\mintinline{latex}{\\begin{tikzpicture}"
+                 "\\node{\\a{\\b{\\c{A}}}};\\end{tikzpicture}}")
+        tex = PREAMBULO + DOC + "\\DIFaddbegin " + fundo + "\n\\DIFaddend " + FIM
+        self.assertEqual(figuras(tex), tex)
+        # A letra por delimitador depois do espaço, e o \mintinline que
+        # passa da linha, com chaves ou com delimitador.
+        figura = "\\begin{tikzpicture}\\node{A};\\end{tikzpicture}"
+        for exemplo in ("\\verb x" + figura + "x",
+                        "\\lstinline x" + figura + "x",
+                        "\\mintinline{latex}x" + figura + "x",
+                        "\\mintinline{latex}{\\a{\n" + figura + "\n}}",
+                        "\\mintinline{latex}|\\a{\n" + figura + "\n|",
+                        "\\verb\n|" + figura + "|",
+                        "\\mintinline[]\n{latex}\n|" + figura + "|",
+                        "\\mintinline{latex}[" + figura + "[",
+                        "\\mintinline[\nbreaklines\n]{latex}|" + figura + "|",
+                        "\\lstinline[language={[LaTeX]TeX}]|" + figura + "|",
+                        "\\Verb|" + figura + "|",
+                        "\\Verb*[commandchars=\\\\\\{\\}]|" + figura + "|",
+                        "\\Verb{" + figura + "}",
+                        "\\lstinline[basicstyle={{{\\ttfamily]}}}]|" + figura + "|",
+                        "\\lstinline[basicstyle={\\def\\a{\\{}}]|" + figura + "|"):
+            tex = PREAMBULO + DOC + "\\DIFaddbegin " + exemplo + "\n\\DIFaddend " + FIM
+            self.assertEqual(figuras(tex), tex, exemplo)
+
+    def test_codigo_em_linha_ate_onde_o_latex_o_aceita(self):
+        achados = [m.span() for m in fd.VERB.finditer(
+            "\\verbx|a| \\lstinline{a\nb} \\verb|a\nb| \\lstinlinex|a|"
+            " \\lstinline\n\n|a| \\Verb\n\n|a|"
+            " \\mintinline{js}\\DIFadd{|g(x)| }\\DIFaddend")]
+        # O \verbx e o \lstinlinex são outros comandos; o \lstinline e o
+        # \verb não passam da linha, e a linha vazia fecha o parágrafo
+        # antes do código. A barra invertida do \DIFadd que o latexdiff põe
+        # no código do \mintinline acrescentado não é delimitador.
+        self.assertEqual(achados, [])
 
     def test_linha_em_branco_no_no_e_mudanca(self):
         tex = alterada(novo="Beta").replace("(b) {Beta};\n\\draw (a) -- (b);\n\\end",

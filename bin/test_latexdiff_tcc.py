@@ -430,6 +430,53 @@ class ListagemEntreVersoesDeAntesDoFonte(Latexdiff):
         self.compila(motor="lualatex")
 
 
+def com_listagem_do_laco(codigo):
+    """O parágrafo e, com o código, o float da listagem depois dele."""
+    float_ = ("\n\\begin{listing}[htbp]\n\\caption{O laço.}\n"
+              f"\\begin{{minted}}[]{{js}}\n{codigo}\\end{{minted}}\n"
+              "\\fonte{elaborado pelo autor.}\n\\end{listing}\n")
+    return documento("Texto.\n" + (float_ if codigo else ""),
+                     "\\usepackage{minted}\n\\usepackage{xcolor}\n"
+                     "\\usepackage{tikz}\n" + FONTE_PREAMBULO)
+
+
+LACO = "for (let i = 0; i < n; i++) {\n  f(i);\n}\n"
+
+
+class ListagemApagadaInteira(Latexdiff):
+    """O float da listagem apagado inteiro, com a legenda, o \\fonte e três
+    linhas de código: o bin/listagem-no-latexdiff.py tira o código do
+    comentário para o \\DIFlstapagada, e as linhas de baixo abrem a
+    moldura em cima (o \\DIFlst@acima do \\DIFlst@destaque)."""
+    CASO = (com_listagem_do_laco(LACO), com_listagem_do_laco(None))
+
+    def test_codigo_sai_do_comentario(self):
+        texto = sem_comentarios(corpo(self.tex))
+        self.assertEqual(texto.count("\\DIFlstapagada{"), 1)
+        self.assertIn("highlightlines={1-3}]", texto)
+
+    def test_compila_nos_dois_motores(self):
+        self.compila()
+        self.compila(motor="lualatex")
+
+
+class ListagemNovaInteira(Latexdiff):
+    """O float da listagem acrescentado inteiro: o código sai no
+    \\DIFlstnova, na moldura verde que abre em cima e embaixo entre as
+    três linhas."""
+    CASO = (com_listagem_do_laco(None), com_listagem_do_laco(LACO))
+
+    def test_codigo_sai_como_nova(self):
+        texto = sem_comentarios(corpo(self.tex))
+        self.assertEqual(texto.count("\\DIFlstnova{"), 1)
+        self.assertNotIn("\\begin{minted}", texto)
+        self.assertIn("highlightlines={1-3}]", texto)
+
+    def test_compila_nos_dois_motores(self):
+        self.compila()
+        self.compila(motor="lualatex")
+
+
 class FiguraTikzAlterada(Latexdiff):
     CASO = FIGURA
 

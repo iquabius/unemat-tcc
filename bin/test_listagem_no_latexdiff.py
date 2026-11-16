@@ -112,13 +112,246 @@ class Listagens(unittest.TestCase):
         self.assertIn("{7}{6}{5}{}{32}{-}%", corpo)
         self.assertIn("highlightlines={1-10}]", corpo)
         self.assertIn("\\DIFlstrealce{", corpo)
-        # A fonte que vinha logo depois do \DIFaddend continua lá.
-        self.assertIn("\\endgroup%\n{\\centering\\small Fonte", corpo)
+        # A fonte que vinha logo depois do \DIFaddend continua lá, sem a
+        # folga da listagem sem par, que a moldura do Verbatim dispensa.
+        self.assertIn("\\end{Verbatim}\n\\endgroup%\n{\\centering\\small Fonte", corpo)
 
-    def test_listagem_so_acrescentada_fica_como_veio(self):
-        nova = ("\\DIFaddbegin \\begin{minted}[]{html}\n<p></p>\n"
+    def test_listagem_so_acrescentada_sai_como_nova(self):
+        nova = ("\\DIFaddbegin \\begin{minted}[]{html}\n<p></p>\n<br>\n"
+                "\\end{minted}\n\\DIFaddend Texto.\n")
+        corpo = ld.listagens(DOC % nova, self.pygments).split("\\begin{document}")[1]
+        self.assertNotIn("minted", corpo)
+        self.assertIn("\\DIFaddbegin \\begingroup\n\\DIFlstnova{DIFlst1}%", corpo)
+        # Cada linha acrescentada, só com o número de depois.
+        for k in (1, 2):
+            self.assertIn(f"{{{k}}}{{}}{{{k}}}{{+}}{{43}}{{}}%", corpo)
+        self.assertIn("\\endgroup%\n\\DIFaddend Texto.", corpo)
+
+    def test_float_novo_inteiro_sai_como_nova(self):
+        # A forma que o latexdiff 1.4.0 deu ao float novo inteiro em
+        # 2026-11-15: a legenda e o resto do bloco ficam como vieram.
+        novo = ("\\DIFaddbegin \n\\ifhmode\\DIFadd{\\P}\\fi\n\n"
+                "\\begin{listing}[htbp]\n\\caption{\\DIFadd{O laço.}}\n"
+                "\\def\\listagemalvo{code:laco}%DIF > \n"
+                "\\begin{minted}[]{js}\nfor (;;) {\n  f();\n}\n\\end{minted}\n"
+                "\\let\\listagemalvo\\undefined\n"
+                "\\fonte{\\DIFadd{elaborado pelo autor.}}\n\\end{listing}\n"
+                " \\DIFaddend")
+        corpo = ld.listagens(DOC % novo, self.pygments).split("\\begin{document}")[1]
+        self.assertIn("\\caption{\\DIFadd{O laço.}}\n"
+                      "\\def\\listagemalvo{code:laco}%DIF > \n"
+                      "\\begingroup\n\\DIFlstnova{DIFlst1}%", corpo)
+        self.assertIn("highlightlines={1-3}]", corpo)
+        self.assertIn("\\endgroup%\n\\let\\listagemalvo\\undefined\n\\fonte", corpo)
+
+    def test_minted_fora_do_bloco_acrescentado_fica_como_veio(self):
+        # O bloco acrescentado fecha antes do minted, que não mudou.
+        igual = ("\\DIFaddbegin \\DIFadd{Novo.}\\DIFaddend\n"
+                 "\\begin{minted}[]{js}\nlet a = 1;\n\\end{minted}\n")
+        self.assertEqual(ld.listagens(DOC % igual, self.pygments), DOC % igual)
+
+    def test_duas_listagens_no_mesmo_bloco_saem_como_novas(self):
+        # A primeira, com opções, fica como veio; a segunda sai nova.
+        bloco = ("\\DIFaddbeginFL \\begin{minted}[firstnumber=5]{js}\nlet a;\n"
+                 "\\end{minted}\n\\DIFaddFL{Entre.}\n"
+                 "\\begin{minted}[]{js}\nlet b;\n\\end{minted}\n"
+                 "\\begin{minted}[]{js}\nlet c;\n\\end{minted}\n\\DIFaddendFL ")
+        with contextlib.redirect_stderr(io.StringIO()):
+            corpo = ld.listagens(DOC % bloco, self.pygments).split("\\begin{document}")[1]
+        self.assertIn("\\begin{minted}[firstnumber=5]{js}\nlet a;", corpo)
+        self.assertIn("\\DIFlstnova{DIFlst1}%", corpo)
+        self.assertIn("\\DIFlstnova{DIFlst2}%", corpo)
+        self.assertEqual(corpo.count("\\begin{minted}"), 1)
+
+    def test_listagem_nova_colada_ao_texto_acrescentado(self):
+        # A forma do latexdiff 1.4.0: a chave do \DIFadd cola no \begin.
+        nova = ("\\DIFaddbegin \\DIFadd{Veja:\n}\\begin{minted}[]{js}\nlet a;\n"
                 "\\end{minted}\n\\DIFaddend ")
-        self.assertEqual(ld.listagens(DOC % nova, self.pygments), DOC % nova)
+        self.assertIn("}\\begingroup\n\\DIFlstnova{DIFlst1}%",
+                      ld.listagens(DOC % nova, self.pygments))
+        # Num comentário, mesmo dentro do bloco, fica como veio.
+        comentado = ("\\DIFaddbegin \\DIFadd{Veja.}\n% x}\\begin{minted}[]{js}\n"
+                     "let a;\n\\end{minted}\n\\DIFaddend ")
+        self.assertEqual(ld.listagens(DOC % comentado, self.pygments),
+                         DOC % comentado)
+
+    def test_bloco_que_abre_sem_espaco_e_com_fl(self):
+        for abre in ("\\DIFaddbegin\n", "\\DIFaddbeginFL "):
+            nova = abre + "\\begin{minted}[]{js}\nlet a;\n\\end{minted}\n\\DIFaddend "
+            self.assertIn("\\DIFlstnova{DIFlst1}%",
+                          ld.listagens(DOC % nova, self.pygments), abre)
+
+    def test_minted_de_exemplo_num_verbatim_novo_fica_como_veio(self):
+        for abre in ("\\DIFaddbegin ", "\\DIFaddbeginFL "):
+            exemplo = (abre + "\\begin{verbatim}\n"
+                       "\\begin{minted}[]{js}\nlet a;\n\\end{minted}\n"
+                       "\\end{verbatim}\n\\DIFaddend ")
+            self.assertEqual(ld.listagens(DOC % exemplo, self.pygments),
+                             DOC % exemplo, abre)
+
+    def test_marca_comentada_ou_de_exemplo_nao_abre_nem_fecha_o_bloco(self):
+        igual = "\\begin{minted}[]{js}\nlet a;\n\\end{minted}\n"
+        # A marca no comentário e a do exemplo não abrem um bloco: o minted
+        # que não mudou fica como veio.
+        for antes in ("% \\DIFaddbegin\n", "O \\verb|\\DIFaddbegin| abre.\n",
+                      "\\begin{verbatim}\n\\DIFaddbegin\n\\end{verbatim}\n"):
+            tex = DOC % (antes + igual)
+            self.assertEqual(ld.listagens(tex, self.pygments), tex, antes)
+        # O \DIFaddend do exemplo ou do \verb, num bloco acrescentado, não
+        # o fecha.
+        for exemplo in ("\\begin{verbatim}\n\\DIFaddend\n\\end{verbatim}\n",
+                        "\\DIFadd{O \\verb|\\DIFaddend| fecha.}\n"):
+            novo = "\\DIFaddbegin " + exemplo + igual + "\\DIFaddend "
+            self.assertIn("\\DIFlstnova{DIFlst1}%",
+                          ld.listagens(DOC % novo, self.pygments), exemplo)
+
+    def test_codigo_em_linha_e_texto_para_o_comentario_e_o_literal(self):
+        igual = "\\begin{minted}[]{js}\nlet a;\n\\end{minted}\n"
+        # O % do \verb não abre comentário: o bloco abre e fecha.
+        abre = "Use \\verb|%| aqui. \\DIFaddbegin \\DIFadd{Veja:\n}" + igual + "\\DIFaddend "
+        self.assertIn("\\DIFlstnova{DIFlst1}%", ld.listagens(DOC % abre, self.pygments))
+        fecha = "\\DIFaddbegin \\DIFadd{O \\verb|%| marca.}\\DIFaddend \n" + igual
+        self.assertEqual(ld.listagens(DOC % fecha, self.pygments), DOC % fecha)
+        # O \begin de dentro do \verb não abre um literal que esconda o par.
+        par = "O \\verb|}\\begin{minted}| abre.\n\n" + PAR
+        self.assertIn("\\DIFlstinicio{DIFlst1}%", ld.listagens(DOC % par, self.pygments))
+        # O \% escapado não abre comentário: o exemplo do verbatim fica como
+        # veio, e a listagem depois do espaço sai nova.
+        exemplo = ("\\DIFaddbegin \\DIFadd{a\\%}\\begin{verbatim}\n" + igual
+                   + "\\end{verbatim}\n\\DIFaddend ")
+        self.assertEqual(ld.listagens(DOC % exemplo, self.pygments), DOC % exemplo)
+        espaco = "\\DIFaddbegin \\DIFadd{Veja:} " + igual + "\\DIFaddend "
+        self.assertIn("\\DIFlstnova{DIFlst1}%", ld.listagens(DOC % espaco, self.pygments))
+        # O código entre chaves acaba na chave que fecha a dele, em qualquer
+        # profundidade: a marca do meio é texto, e a listagem igual fica.
+        fundo = ("Use \\mintinline{latex}{\\a{\\b{\\c{\\d{x}}}}\\DIFaddbegin} "
+                 "aqui.\n" + igual)
+        self.assertEqual(ld.listagens(DOC % fundo, self.pygments), DOC % fundo)
+        # O que o latexdiff 1.4.0 deixou como veio em 2026-11-15, num
+        # trecho igual dos dois lados: a letra por delimitador depois do
+        # espaço e o \mintinline que passa da linha. A marca de dentro deles
+        # é texto, e a listagem igual depois fica.
+        for exemplo in ("A \\verb x\\DIFaddbegin x igual.\n",
+                        "A \\mintinline{tex}x\\DIFaddbegin x igual.\n",
+                        "A \\mintinline{tex}{\\foo{\n\\DIFaddbegin\n}} igual.\n",
+                        "Use \\mintinline{tex}\n|\\DIFaddbegin| aqui.\n",
+                        "Exemplo \\mintinline{tex}[\\DIFaddbegin[.\n",
+                        "\\mintinline[\nbreaklines\n]{tex}|\\DIFaddbegin|\n",
+                        "Use \\Verb|\\DIFaddbegin| aqui.\n",
+                        "\\lstinline[basicstyle={{{\\ttfamily}}}]|\\DIFaddbegin|\n\n"):
+            tex = DOC % (exemplo + igual)
+            self.assertEqual(ld.listagens(tex, self.pygments), tex, exemplo)
+
+    def test_minted_comentado_nao_engole_a_listagem_nova_seguinte(self):
+        # O casamento recusado não consome o texto: a busca segue do
+        # caractere seguinte e acha o minted novo de verdade.
+        nova = ("\\DIFaddbegin \\DIFadd{Veja.}\n% x}\\begin{minted}[]{js}\n"
+                "\\begin{minted}[]{js}\nlet a;\n\\end{minted}\n\\DIFaddend ")
+        self.assertIn("\\DIFlstnova{DIFlst1}%", ld.listagens(DOC % nova, self.pygments))
+
+    def test_par_com_opcoes_num_lado_segue_como_listagens_sem_par(self):
+        velha = PAR.replace("\\DIFdelbegin %DIFDELCMD < \\begin{minted}[]{html}",
+                            "\\DIFdelbegin %DIFDELCMD < \\begin{minted}[firstnumber=5]{html}")
+        nova = PAR.replace("%DIF >\n\\begin{minted}[]{html}",
+                           "%DIF >\n\\begin{minted}[firstnumber=5]{html}")
+        for tex, fica, sai in ((velha, "[firstnumber=5]{html}\n%DIFDELCMD < <html>",
+                                "\\DIFlstnova{DIFlst1}%"),
+                               (nova, "\\begin{minted}[firstnumber=5]{html}\n<html>",
+                                "\\DIFlstapagada{DIFlst1}%")):
+            erro = io.StringIO()
+            with contextlib.redirect_stderr(erro):
+                saida = ld.listagens(DOC % tex, self.pygments)
+            self.assertIn(fica, saida)
+            self.assertIn(sai, saida)
+            self.assertIn("minted com opções", erro.getvalue())
+
+    def test_so_o_minted_que_nao_mudou_nao_pede_o_pygments(self):
+        # O main() só carrega o Pygments com uma listagem a trocar.
+        igual = "\\begin{minted}[]{js}\nlet a;\n\\end{minted}\n"
+        self.assertIsNone(next(ld.aceitos(igual), None))
+        self.assertIsNotNone(next(ld.aceitos(PAR), None))
+
+    def test_minted_de_exemplo_num_difverbatim_fica_como_veio(self):
+        exemplo = ("\\DIFaddbegin \\begin{DIFverbatim}\n"
+                   "\\begin{minted}[]{js}\nlet a;\n\\end{minted}\n"
+                   "\\end{DIFverbatim}\n\\DIFaddend ")
+        self.assertEqual(ld.listagens(DOC % exemplo, self.pygments), DOC % exemplo)
+
+    def test_marca_no_comment_em_linha_ou_depois_de_quebra_e_texto(self):
+        igual = "\\begin{minted}[]{js}\nlet a;\n\\end{minted}\n"
+        # O comment é literal, como no latexdiff; o \\ antes das letras é
+        # a quebra de linha, e não a barra de uma marca; o \mintinline
+        # aceita espaço antes do código.
+        for antes in ("\\begin{comment}\n\\DIFaddbegin\n\\end{comment}\n",
+                      "Fim.\\\\DIFaddbegin\n",
+                      "\\mintinline{tex} |\\DIFaddbegin|\n"):
+            tex = DOC % (antes + igual)
+            self.assertEqual(ld.listagens(tex, self.pygments), tex, antes)
+
+    def test_end_recuado_nao_engole_a_listagem_nova_seguinte(self):
+        # A NOVA acaba no \end recuado, como a varredura: as duas saem
+        # novas, cada uma com a sua linha.
+        nova = ("\\DIFaddbegin \\begin{minted}[]{js}\nlet a;\n  \\end{minted}\n"
+                "\\begin{minted}[]{js}\nlet b;\n\\end{minted}\n\\DIFaddend ")
+        saida = ld.listagens(DOC % nova, self.pygments)
+        self.assertNotIn("minted", saida.split("\\begin{document}")[1])
+        self.assertEqual(saida.count("\\DIFlstnova{DIFlst"), 2)
+        self.assertEqual(saida.count("{1}{}{1}{+}{43}{}%"), 2)
+
+    def test_bloco_acrescentado_sem_fim_nao_marca_a_listagem(self):
+        # O bloco que a varredura deixasse sem o \DIFaddend não vale, com
+        # o \DIFaddbegin antes da listagem e nenhuma marca depois.
+        self.assertFalse(ld.dentro_de_acrescimo([(0, "begin")], 10))
+        self.assertTrue(ld.dentro_de_acrescimo([(0, "begin"), (20, "end")], 10))
+        # As formas que o latexdiff 1.4.0 deu em 2026-11-16 ao \mintinline
+        # acrescentado com delimitador, cujo código ele põe no \DIFadd, e a
+        # duas entradas iguais com \{ nas opções do \lstinline e uma marca
+        # no código, sozinha ou com outra depois da listagem. A varredura
+        # lê as três sem engolir nem inventar marca, e a listagem que não
+        # mudou fica.
+        minted = "\n\n\\begin{minted}[]{js}\nf(1);\n\\end{minted}\n"
+        lst = "Use \\lstinline[basicstyle={\\ttfamily\\def\\foo{\\{}}]"
+        for antes, depois in (
+                ("Use a \\DIFaddbegin \\mintinline{js}\\DIFadd{|g(x)| }"
+                 "\\DIFaddend chamada e mais.", ""),
+                (lst + "|\\DIFaddbegin| aqui.", ""),
+                (lst + "|\\DIFaddbegin| aqui.", "\n" + lst + "|\\DIFaddend| aqui.\n")):
+            tex = DOC % (antes + minted + depois)
+            self.assertEqual(ld.listagens(tex, self.pygments), tex, antes + depois)
+
+    def test_mintinline_acrescentado_no_bloco_nao_tira_a_marca(self):
+        # As formas que o latexdiff 1.4.0 deu em 2026-11-16 à listagem nova
+        # com um \mintinline com delimitador acrescentado depois e antes
+        # dela, no mesmo bloco: o código dele vai no \DIFadd, e a barra
+        # invertida do \DIFadd não é delimitador.
+        minted = "\\begin{minted}[]{js}\nf(1);\n\\end{minted}\n"
+        for bloco in (
+                "\\DIFaddbegin " + minted + "\\DIFadd{Use }\\mintinline{js}"
+                "\\DIFadd{|h| aqui.\n}\n\n\\DIFaddend Texto dois.\n",
+                "Texto um \\DIFaddbegin \\DIFadd{com }\\mintinline{js}"
+                "\\DIFadd{|f(x)| aqui.\n}\n\n" + minted + "\\DIFaddend \n\nB.\n"):
+            corpo = ld.listagens(DOC % bloco, self.pygments).split("\\begin{document}")[1]
+            self.assertIn("\\DIFlstnova{DIFlst1}%", corpo, bloco)
+            self.assertNotIn("\\begin{minted}", corpo, bloco)
+
+    def test_minted_novo_sem_linha_ou_sem_lexer_fica_como_veio(self):
+        vazia = "\\DIFaddbegin \\begin{minted}[]{js}\n\\end{minted}\n\\DIFaddend "
+        self.assertEqual(ld.listagens(DOC % vazia, self.pygments), DOC % vazia)
+        outra = vazia.replace("{js}\n", "{linguagem-que-nao-existe}\nx\n")
+        erro = io.StringIO()
+        with contextlib.redirect_stderr(erro):
+            self.assertEqual(ld.listagens(DOC % outra, self.pygments), DOC % outra)
+        self.assertIn("sem lexer", erro.getvalue())
+
+    def test_listagem_nova_com_opcoes_fica_como_veio_e_avisa(self):
+        nova = ("\\DIFaddbegin \\begin{minted}[firstnumber=5]{js}\n"
+                "let a = 1;\n\\end{minted}\n\\DIFaddend ")
+        erro = io.StringIO()
+        with contextlib.redirect_stderr(erro):
+            saida = ld.listagens(DOC % nova, self.pygments)
+        self.assertEqual(saida, DOC % nova)
+        self.assertIn("minted com opções; a listagem sai como o latexdiff a "
+                      "deixou: let a = 1;", erro.getvalue())
 
     def test_recuo_que_aumentou_marca_mais(self):
         linhas = ld.comparar(["a {", "x;", "}"], ["a {", "  x;", "}"])
@@ -177,9 +410,11 @@ class Listagens(unittest.TestCase):
         saida = ld.listagens(DOC % (com_legenda + PAR), self.pygments)
         self.assertIn("\\caption{Legenda nova}", saida)
         self.assertIn("Texto entre as duas.", saida)
-        # A velha do primeiro par sai apagada, e a nova, como veio.
+        # A velha do primeiro par sai apagada, e a nova, nova; o par
+        # seguinte se compara.
         self.assertIn("\\DIFlstapagada{DIFlst1}%", saida)
-        self.assertIn("\\begin{minted}[]{js}\nlet a = 2;", saida)
+        self.assertIn("\\DIFaddbegin \\begingroup\n\\DIFlstnova{DIFlst2}%", saida)
+        self.assertIn("\\endgroup%\n\\caption{Legenda nova}", saida)
         self.assertEqual(saida.count("\\DIFlstinicio{DIFlst"), 1)
 
     def test_espaco_do_fim_na_linha_velha_chega_a_comparacao(self):
@@ -195,12 +430,14 @@ class Listagens(unittest.TestCase):
         self.assertIn("{}{1}{+}{43}{}%", saida)
 
     def test_linguagens_diferentes_nao_formam_par(self):
-        # A velha sai apagada, e a nova, como veio.
+        # A velha sai apagada, e a nova, nova, com o \listagemalvo de antes.
         outro = PAR.replace("\\begin{minted}[]{html}\n<html>",
                             "\\begin{minted}[]{xml}\n<html>")
         saida = ld.listagens(DOC % outro, self.pygments)
         self.assertIn("\\DIFlstapagada{DIFlst1}%", saida)
-        self.assertIn("\\begin{minted}[]{xml}\n<html>", saida)
+        self.assertIn("\\def\\listagemalvo{code:relogio}%DIF >\n"
+                      "\\begingroup\n\\DIFlstnova{DIFlst2}%", saida)
+        self.assertNotIn("\\begin{minted}", saida)
         self.assertNotIn("\\DIFlstinicio{DIFlst", saida)
 
     def test_listagem_apagada_inteira_sai_do_comentario(self):
@@ -232,11 +469,105 @@ class Listagens(unittest.TestCase):
         for k in range(1, 5):
             self.assertIn(f"{{{k}}}{{{k}}}{{}}{{-}}{{45}}{{}}%", corpo)
         self.assertIn("frame=none,", corpo)
+        # A folga abaixo da última linha, que a moldura desenha por fora.
+        self.assertIn("\\end{Verbatim}\n\\vskip\\csname DIFlst@folga\\endcsname\n"
+                      "\\endgroup%", corpo)
         self.assertIn("highlightlines={1-4}]", corpo)
         # O resto do bloco continua no comentário, como veio.
         self.assertIn("\\endgroup%\n%DIFDELCMD < \\let\\listagemalvo\\undefined",
                       corpo)
         self.assertIn("listagem apagada", saida)
+
+    def test_par_com_linha_vazia_se_compara(self):
+        # A forma que o latexdiff 1.4.0 deu em 2026-11-15 ao par com uma
+        # linha vazia e uma só de espaços: cada uma vira "%DIFDELCMD < ",
+        # com os espaços, mais uma linha vazia de verdade, e a nova perde
+        # os espaços.
+        par = (
+            "\\begin{listing}[htbp]\n"
+            "\\DIFdelbegin %DIFDELCMD < \\begin{minted}{python}\n"
+            "%DIFDELCMD < def f():\n%DIFDELCMD <     a = 1\n"
+            "%DIFDELCMD <     \n\n%DIFDELCMD <     b = 2\n"
+            "%DIFDELCMD < \n\n%DIFDELCMD < c = 0\n"
+            "%DIFDELCMD < \\end{minted}\n%DIFDELCMD < %%%\n"
+            "\\DIFdelend \\DIFaddbegin \\begin{minted}{python}\n"
+            "def f():\n    a = 1\n\n    b = 3\n\nc = 0\n\\end{minted}\n"
+            "\\DIFaddend \\caption{Uma listagem.}\n\\end{listing}\n")
+        corpo = ld.listagens(DOC % par, self.pygments).split("\\begin{document}")[1]
+        self.assertIn("\\DIFlstinicio{DIFlst1}%", corpo)
+        self.assertNotIn("DIFlstnova", corpo)
+        self.assertNotIn("%DIFDELCMD", corpo)
+        # As duas vazias e o c são comuns; só o b muda.
+        self.assertIn("{3}{3}{3}{}{32}{}%", corpo)
+        self.assertIn("{4}{4}{}{-}{45}{}%", corpo)
+        self.assertIn("{5}{}{4}{+}{43}{}%", corpo)
+        self.assertIn("{6}{5}{5}{}{32}{}%", corpo)
+        self.assertIn("{7}{6}{6}{}{32}{}%", corpo)
+        self.assertIn("highlightlines={1-7}]", corpo)
+
+    def test_minted_de_exemplo_num_literal_do_fancyvrb_fica_como_veio(self):
+        # A forma que o latexdiff 1.4.0 deu em 2026-11-15 ao BVerbatim
+        # acrescentado com um minted de exemplo dentro.
+        for ambiente in ("BVerbatim", "LVerbatim", "Verbatim*", "SaveVerbatim",
+                         "SaveVerbatim*"):
+            exemplo = ("A.\n\n\\DIFaddbegin \\begin{%s}\n\\begin{minted}{python}\n"
+                       "x = 1\n\\end{minted}\n\\end{%s}\n\n\\DIFaddend B.\n"
+                       % (ambiente, ambiente))
+            tex = DOC % exemplo
+            self.assertEqual(ld.listagens(tex, self.pygments), tex, ambiente)
+
+    def test_espacos_depois_do_end_nao_tiram_a_marca(self):
+        # As formas que o latexdiff 1.4.0 deu em 2026-11-15 à listagem nova
+        # e ao par com espaços depois do \end{minted}, que ele mantém.
+        nova = ("\\DIFaddbegin \\begin{minted}{js}\nx();\n\\end{minted}  \n"
+                "\n\\DIFaddend B.\n")
+        corpo = ld.listagens(DOC % nova, self.pygments).split("\\begin{document}")[1]
+        self.assertIn("\\DIFlstnova{DIFlst1}%", corpo)
+        self.assertNotIn("minted", corpo)
+        par = ("\\DIFdelbegin %DIFDELCMD < \\begin{minted}{js}\n%DIFDELCMD < x();\n"
+               "%DIFDELCMD < \\end{minted}  \n%DIFDELCMD < %%%\n"
+               "\\DIFdelend \\DIFaddbegin \\begin{minted}{js}\ny();\n"
+               "\\end{minted}  \n\\DIFaddend \n\nB.\n")
+        corpo = ld.listagens(DOC % par, self.pygments).split("\\begin{document}")[1]
+        self.assertIn("\\DIFlstinicio{DIFlst1}%", corpo)
+        self.assertNotIn("minted", corpo)
+
+    def test_end_recuado_nao_junta_as_duas_novas_do_par(self):
+        # A forma que o latexdiff 1.4.0 deu em 2026-11-15 a uma listagem
+        # trocada por duas, a primeira com o \end recuado: o par não engole
+        # a segunda, e cada uma sai como listagem sem par.
+        troca = (
+            "\\DIFdelbegin %DIFDELCMD < \\begin{minted}{js}\n"
+            "%DIFDELCMD < x();\n%DIFDELCMD < w();\n%DIFDELCMD < \\end{minted}\n"
+            "%DIFDELCMD < %%%\n\\DIFdelend \\DIFaddbegin \\begin{minted}{js}\n"
+            "x();\ny();\n  \\end{minted}\n\\begin{minted}{js}\nz();\n"
+            "\\end{minted}\n\\DIFaddend \n\nB.\n")
+        corpo = ld.listagens(DOC % troca, self.pygments).split("\\begin{document}")[1]
+        self.assertNotIn("DIFlstinicio", corpo)
+        self.assertNotIn("DIFPYZbs", corpo)
+        self.assertNotIn("minted", corpo)
+        self.assertIn("\\DIFlstapagada{DIFlst1}%", corpo)
+        self.assertIn("\\DIFlstnova{DIFlst2}%", corpo)
+        self.assertIn("\\DIFlstnova{DIFlst3}%", corpo)
+
+    def test_listagem_apagada_com_linha_vazia_sai_inteira(self):
+        # A forma que o latexdiff 1.4.0 deu em 2026-11-15 ao float apagado
+        # com uma linha vazia no código.
+        apagado = (
+            "\\DIFdelbegin %DIFDELCMD < \\begin{listing}[htbp]\n"
+            "%DIFDELCMD < \\begin{minted}{python}\n"
+            "%DIFDELCMD < x = 1\n%DIFDELCMD < \n\n%DIFDELCMD < y = 2\n"
+            "%DIFDELCMD < \\end{minted}\n%DIFDELCMD < %%%\n"
+            "%DIFDELCMD < \\caption{%\n{%DIFAUXCMD\n"
+            "\\DIFdel{Uma listagem.}}\n%DIFAUXCMD\n"
+            "%DIFDELCMD < \\end{listing}\n%DIFDELCMD < \n\n"
+            "%DIFDELCMD < %%%\n\\DIFdelend B.\n")
+        corpo = ld.listagens(DOC % apagado, self.pygments).split("\\begin{document}")[1]
+        self.assertIn("\\DIFlstapagada{DIFlst1}%", corpo)
+        self.assertNotIn("%DIFDELCMD < \\begin{minted}", corpo)
+        for k in range(1, 4):
+            self.assertIn(f"{{{k}}}{{{k}}}{{}}{{-}}{{45}}{{}}%", corpo)
+        self.assertNotIn("{4}{4}{}{-}", corpo)
 
     def test_listagem_apagada_com_opcoes_fica_como_veio_e_avisa(self):
         apagado = ("\\DIFdelbegin %DIFDELCMD < \n"
