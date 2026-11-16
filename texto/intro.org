@@ -88,7 +88,7 @@ implementação imperativa, mais fácil de depurar [[cite:ramson2024][p. 2]].
   apesar da importância [[cite:kiss2014][p. 5]].
   Outros trabalhos compararam pelas [[glspl:dc]], ou por questionários baseados
   nelas, linguagens de programação de interfaces e bibliotecas de [[gls:pr]]
-  (seção [[ref:sec:trabalhos-relacionados]]).
+  (seção [[ref:sec:relacionados]]).
 
   Nenhum desses trabalhos compara, sobre as mesmas interfaces e em
   [[glspl:tecnologia]] web, [[glspl:modelo-prog]] do imperativo ao declarativo

@@ -13,7 +13,10 @@ e da [[gls:pr]], de que vêm os modos de cada eixo.
 Termina pelas [[glspl:dc]], com que a análise descreve a diferença, e pelos
 trabalhos relacionados.
 
-* Eventos, estado e /callbacks/
+* /Callbacks/, estado e eventos
+  :PROPERTIES:
+  :CUSTOM_ID: sec:callbacks
+  :END:
 
   Uma função pura, como a função matemática, dá sempre os mesmos resultados
   quando chamada com os mesmos argumentos, e não muda
@@ -210,6 +213,9 @@ trabalhos relacionados.
   #+INCLUDE: "codigo/callbacks-aninhados.js" src javascript :trecho "listagem"
 
 * Imperativo e declarativo
+  :PROPERTIES:
+  :CUSTOM_ID: sec:imperativo
+  :END:
 
   Nas linguagens imperativas, o estado é implícito e muda por comandos, como a
   atribuição de um valor a uma variável, e essas alterações são os /efeitos
@@ -341,7 +347,10 @@ trabalhos relacionados.
   Por isso, este trabalho dá o grau a cada eixo do [[gls:modelo-prog]], e não à
   [[gls:tecnologia]].
 
-* Paradigma e modelo de programação
+* Modelo de programação e paradigma
+  :PROPERTIES:
+  :CUSTOM_ID: sec:modelo
+  :END:
 
   O termo /[[gls:modelo-prog]]/ vem de [[textcite:vanroy2004][p. xiii e 29]],
   para quem ele são as técnicas e os princípios de projeto tornados possíveis
@@ -562,7 +571,10 @@ trabalhos relacionados.
   Por isso, a mesma [[gls:montagem]] da tela pode pertencer a dois
   [[glspl:modelo-prog]].
 
-* Programação funcional
+* Funções sobre listas
+  :PROPERTIES:
+  :CUSTOM_ID: sec:listas
+  :END:
 
   A [[gls:pf]] se chama assim porque o programa consiste inteiramente de funções
   [[cite:hughes1990][p. 1]].
@@ -654,7 +666,10 @@ trabalhos relacionados.
   #+ATTR_LATEX: :fonte "elaborado pelo autor."
   #+INCLUDE: "codigo/carrinho-copia.ts" src typescript :trecho "listagem"
 
-* Programação reativa
+* Programação reativa nas aplicações interativas
+  :PROPERTIES:
+  :CUSTOM_ID: sec:pr
+  :END:
 
   O /Observer Pattern/ separa os observadores, que consomem os eventos, dos
   observáveis, que os produzem [[cite:salvaneschi2017][p. 1127]].
@@ -1336,6 +1351,9 @@ trabalhos relacionados.
   [[ref:sec:a-avaliacao]] diz como este trabalho as aplica.
 
 * Trabalhos relacionados
+  :PROPERTIES:
+  :CUSTOM_ID: sec:relacionados
+  :END:
 
   Três trabalhos compararam formas de programar pelas [[glspl:dc]], ou por
   questionários derivados delas, e três avaliaram por elas uma notação proposta
