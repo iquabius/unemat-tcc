@@ -868,7 +868,9 @@
 
 %% Natureza do trabalho
 %% - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-% Tipo, objetivo, instituição e área de concentração, em espaço simples, do
+% Tipo, objetivo, instituição e linha de pesquisa (o \concentracao, que o
+% regimento, Anexo II, II, chama de área de concentração), em espaço
+% simples, do
 % meio da mancha até a margem direita (NBR 14724:2024, 5.2), na folha de
 % rosto e na de aprovação; o argumento entra no fim do bloco, como a
 % orientação na folha de rosto. O trabalho se apresenta à unidade, e não ao
@@ -881,7 +883,7 @@
   \@universidade\ -- \@uni, como requisito parcial para obten\c c\~ao do
   grau de Bacharel em \@programa.%
   \ifthenelse{\equal{\@concentracao}{}}{}{%
-   \par\medskip \'Area de concentra\c c\~ao: \@concentracao.}%
+   \par\medskip \textit{Linha de pesquisa:} \@concentracao.}%
   #1%
  \end{minipage}\par}
 
