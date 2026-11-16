@@ -521,7 +521,23 @@
    Na listagem, ela vai da margem esquerda do texto à direita, com os
    números dentro; na figura, fica centrada no desenho, e o desenho
    mais a folga dos dois lados, quando passa da linha, a alarga; na
-   tabela, o =tabular= mais largo que a linha a alarga. A tabela inteira
+   tabela, o =tabular= mais largo que a linha a alarga. O rótulo
+   ("figura nova", "listagem apagada") vai numa aba da cor da borda, em
+   negrito branco, uma palavra por linha, alinhado à esquerda, na margem
+   direita: a esquerda na linha da direita da moldura e o alto no alto
+   dela, o canto da moldura reto e o encontro de baixo côncavo, como
+   numa aba de pasta. Na margem, ela não cobre a legenda longa; a caixa
+   que continua noutra página abre sem ela. A ilustração nova toma a
+   mesma altura que sem o =latexdiff=, com a legenda e a fonte nos
+   mesmos lugares: a moldura e a aba flutuam por cima, e a da listagem
+   fica no lugar do quadro do =minted=; a linha longa que o =minted=
+   deixaria passar da margem, a listagem do filtro a quebra
+   (=breaklines=), e a quebra ainda muda a altura. A apagada, que volta
+   fora do float, abre o lugar da folga (pedidos do autor de
+   2026-11-16). O =MesmaAlturaComESemOLatexdiff= de
+   =bin/test_latexdiff_tcc.py= confere a nova: a distância da legenda à
+   fonte na figura, na listagem e na tabela, com a legenda e a fonte já
+   na versão de antes. A tabela inteira
    nova (num =tabular=, =tabular*= ou =tabularx=) ganha a moldura verde,
    "tabela nova", e a apagada sai do comentário onde estava, na vermelha,
    "tabela apagada", pelo

@@ -20,8 +20,8 @@ da listagem, o cabeçalho diz qual coluna de números é a de antes e qual
 a de depois. Ele não se repete no alto de outra página: as listagens do
 texto ficam no float listing, que não quebra, e só a sem legenda, que a
 exportação do Org não põe no float, pode quebrar e seguir sem ele. A
-listagem sem par leva um rótulo no lugar do cabeçalho, que também não
-se repete; dela, a apagada inteira, que sai do float comentado, também
+listagem sem par leva no lugar do cabeçalho a aba da moldura, que também
+não se repete; dela, a apagada inteira, que sai do float comentado, também
 quebra.
 
 O par é o bloco apagado que só tem um minted e o bloco acrescentado logo
@@ -33,15 +33,17 @@ comentário onde estava, como a figura apagada do
 bin/figura-no-latexdiff.py: cada linha com o número de antes, numa
 coluna só, sem a vazia do número de depois, no fundo vermelho claro, e
 a moldura do float apagado em volta das de cada página, no lugar da
-moldura do minted, com o rótulo "listagem apagada" acima do canto
-direito. A moldura é a MOLDURA do bin/figura-no-latexdiff.py, a mesma
+moldura do minted, com a aba "listagem apagada" na margem
+direita. A moldura é a MOLDURA do bin/figura-no-latexdiff.py, a mesma
 da figura e da tabela: a linha tracejada das linhas apagadas, da margem
 esquerda do texto à direita, com os números dentro, e com a folga do
 minted entre ela e os números, e entre ela e o código (escolhas do
 autor em 2026-11-16). A listagem nova sem par e com código, inteira ou
 a nova do par que não se compara, sai do mesmo jeito, nas cores das
 linhas acrescentadas, em verde também no pdflatex: o número de depois,
-o fundo verde claro, a moldura verde e o rótulo "listagem nova". Com o
+o fundo verde claro, a moldura verde e a aba "listagem nova". A nova
+toma a mesma altura que sem o latexdiff: a moldura no lugar do quadro
+do minted, e a aba na margem (pedido do autor de 2026-11-16). Com o
 \\listagemalvo, cada linha que existe depois ganha a âncora <nome>:<linha
 do depois>, a mesma do
 texto/latex/unemat-comp.cls, e o link do \\linhadocodigo chega à linha
@@ -180,6 +182,7 @@ PREAMBULO = r"""%DIF LISTAGENS ALTERADAS (bin/listagem-no-latexdiff.py)
 \newlength\DIFlst@folga
 \newlength\DIFlst@numsep \DIFlst@numsep=1pt
 \newif\ifDIFlst@unica
+\newif\ifDIFlst@abapendente
 % A coluna de cada número cabe três algarismos; a margem esquerda, as duas
 % colunas, a do sinal e o numbersep. Os números de antes encostam à
 % direita e os de depois à esquerda da divisa entre as colunas, como os
@@ -304,7 +307,14 @@ PREAMBULO = r"""%DIF LISTAGENS ALTERADAS (bin/listagem-no-latexdiff.py)
       \draw[DIFlstremocao,draw=\DIFlst@caixacor] (\DIFlst@esq,\DIFlst@topo) -- (\DIFlst@esq,\DIFlst@base)
         \ifnum\DIFlst@abaixo=0 -- \fi (\DIFlst@dir,\DIFlst@base)
         -- (\DIFlst@dir,\DIFlst@topo)
-        \ifnum\DIFlst@acima=0 -- (\DIFlst@esq,\DIFlst@topo)\fi;}}%
+        \ifnum\DIFlst@acima=0 -- (\DIFlst@esq,\DIFlst@topo)\fi;
+      % A aba da listagem sem par, no canto de fora da primeira caixa; a
+      % que continua na outra página abre sem ela.
+      \ifDIFlst@abapendente
+        \DIFmolduraaba{(\dimexpr\DIFlst@dir+.15pt\relax,\dimexpr\DIFlst@topo+.15pt\relax)}%
+          {\DIFlst@caixacor}{\DIFlst@rotulo}%
+        \global\DIFlst@abapendentefalse
+      \fi}}%
   \fi
   \hspace{\wd\DIFlst@caixa}\hss}
 % O listparameters do Verbatim, depois do \@listi da classe, que o
@@ -314,12 +324,21 @@ PREAMBULO = r"""%DIF LISTAGENS ALTERADAS (bin/listagem-no-latexdiff.py)
 % Dentro de um grupo: o que muda vale só para a listagem #1.
 \newcommand\DIFlstinicio[1]{%
   \def\DIFlst@nome{#1}%
-  \par\noindent\DIFlst@cabecalho\par\nobreak
-  % O cabeçalho a 3pt da moldura, colado às colunas que ele nomeia: sem o
-  % espaço entre as linhas nem o que a lista do Verbatim põe antes de si
-  % (o vspace e o \DIFlst@lista). Na listagem sem par, a moldura sobe a
-  % folga acima da primeira linha.
-  \nointerlineskip\vskip\dimexpr3pt+\DIFlst@folga\relax\nobreak
+  \ifDIFlst@unica
+    % A listagem sem par, sem cabeçalho: acima da primeira linha, o espaço
+    % do quadro do minted (\setminted do texto/latex/src_code.sty), a
+    % linha de 0,4pt e o framesep, para a listagem nova tomar a mesma
+    % altura que sem o latexdiff; a aba flutua na margem.
+    \global\DIFlst@abapendentetrue
+    \par\nobreak\nointerlineskip
+    \vskip\dimexpr.4pt+\DIFlst@folga\relax\nobreak
+  \else
+    \par\noindent\DIFlst@cabecalho\par\nobreak
+    % O cabeçalho a 3pt das colunas que ele nomeia: sem o espaço entre as
+    % linhas nem o que a lista do Verbatim põe antes de si (o vspace e o
+    % \DIFlst@lista).
+    \nointerlineskip\vskip3pt\nobreak
+  \fi
   \parskip=\z@
   % O breakanywhere também dentro do \DIFPY (o PREFIXO), como o minted faz
   % com o \PYG: sem isso, um token longo passa da moldura. O gancho é
@@ -348,23 +367,22 @@ PREAMBULO = r"""%DIF LISTAGENS ALTERADAS (bin/listagem-no-latexdiff.py)
   \DIFlst@margem=\dimexpr\DIFlst@folga+\DIFlst@col+6pt+\DIFlst@numsep\relax
   \renewcommand\DIFlst@colunas[3]{%
     \makebox[\DIFlst@col][r]{##1##2\kern1.5pt}\makebox[6pt]{##3}}}
-% A listagem apagada: no lugar do cabeçalho, o rótulo, como o da figura
-% apagada, acima do canto direito da moldura.
+% A listagem apagada: no lugar do cabeçalho, a aba "listagem apagada",
+% como a da figura apagada.
 \newcommand\DIFlstapagada[1]{%
   \DIFlst@unicatrue
+  \DIFmolduraflutuafalse
   \DIFlst@umacoluna
-  \def\DIFlst@cabecalho{\makebox[\linewidth][r]{%
-    \color{DIFlstborda}\scriptsize\sffamily listagem apagada}}%
+  \def\DIFlst@rotulo{listagem apagada}%
   \DIFlstinicio{#1}}
 % A listagem nova, como a figura nova: as linhas acrescentadas na moldura
-% verde, com o rótulo "listagem nova".
+% verde, com a aba "listagem nova".
 \newcommand\DIFlstnova[1]{%
   \DIFlst@unicatrue
   \DIFlst@umacoluna
   \def\DIFlst@caixasinal{43}\def\DIFlst@caixacor{DIFlstbordamais}%
   \def\DIFlst@caixafundo{DIFlstadd}%
-  \def\DIFlst@cabecalho{\makebox[\linewidth][r]{%
-    \color{DIFlstbordamais}\scriptsize\sffamily listagem nova}}%
+  \def\DIFlst@rotulo{listagem nova}%
   \DIFlstinicio{#1}}
 \makeatother
 """
@@ -671,8 +689,11 @@ def verbatim(nome, linhas, tok_velho, tok_novo, formatador, alvo=None,
         f"breakanywhere,highlightlines={{1-{len(linhas)}}}]")
     partes += codigo
     partes.append("\\end{Verbatim}")
-    if moldura == "none":  # a moldura desce a folga abaixo da última linha
-        partes.append("\\vskip\\csname DIFlst@folga\\endcsname")
+    # A moldura desce a folga abaixo da última linha, com a linha de 0,4pt
+    # do quadro do minted: num \kern, que o \removelastskip do \fonte da
+    # classe não tira, como tiraria um \vskip.
+    if moldura == "none":
+        partes.append("\\kern\\dimexpr\\csname DIFlst@folga\\endcsname+.4pt\\relax")
     partes += ["\\endgroup%", ""]
     return "\n".join(partes)
 

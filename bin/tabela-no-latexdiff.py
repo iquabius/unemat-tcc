@@ -15,9 +15,12 @@ apagada do comentário, com as palavras no \\DIFdelFL que o latexdiff
 deixou, na moldura do float apagado, "tabela apagada", onde estava, fora
 do float, como a figura apagada do bin/figura-no-latexdiff.py. A moldura
 usa a MOLDURA desse filtro, a mesma da figura e da listagem sem par (a
-linha tracejada, as cores, a folga e o rótulo acima do canto direito),
-desenhada aqui na largura da linha, ou na da tabela, se ela for mais
-larga, com a folga em cima e embaixo (escolhas do autor em 2026-11-16).
+linha tracejada, as cores, a folga e a aba do rótulo na margem direita),
+desenhada aqui na largura da linha, ou na da tabela, se ela
+for mais larga, com a folga em cima e embaixo (escolhas do autor em
+2026-11-16). Na nova, a moldura flutua por cima do tabular, e a tabela
+toma a mesma altura que sem o latexdiff; a apagada, fora do float, abre
+o lugar da folga (pedido do autor de 2026-11-16).
 
 A tabela nova é o tabular, tabular* ou tabularx cujo \\begin é comando
 (pela varredura do bin/listagem-no-latexdiff.py: não é comentário, código
@@ -70,20 +73,32 @@ PREFIXO = "%DIFDELCMD < "
 
 PREAMBULO = r"""%DIF TABELAS (bin/tabela-no-latexdiff.py)
 \newsavebox\DIFmolduracaixa
-% A moldura da tabela inteira nova ou apagada: o tabular num nó da largura
-% da linha, ou da tabela, se ela for mais larga, com a folga em cima e
-% embaixo, e a linha tracejada por dentro da caixa; sem o outer sep, as
-% âncoras do nó saem meia linha do TikZ para fora, e a caixa, 0,4pt mais
-% larga que a linha.
+\newdimen\DIFmolduratm \newdimen\DIFmolduratx
+% A moldura da tabela inteira nova ou apagada: o tabular centrado na
+% linha, como no \centering do float, e a moldura por cima dele, sem
+% ocupar lugar (overlay), para a tabela nova tomar a mesma altura que
+% sem o latexdiff; a apagada, fora do float (\ifDIFmolduraflutua falso),
+% abre em cima e embaixo o lugar da folga. A moldura
+% vai na largura da linha, ou na da tabela, se ela for mais larga,
+% centrada nela, com a folga em cima e embaixo, e a linha tracejada por
+% dentro. A origem do desenho é o fim do tabular, na linha de base.
 \newcommand{\DIFmolduradatabela}[3]{%
   \sbox\DIFmolduracaixa{#3}%
-  \par\noindent\begin{tikzpicture}
-    \node[inner xsep=0pt, outer sep=0pt, inner ysep=\DIFmolduraesp,
-      minimum width=\linewidth] (DIFm)
-      {\usebox\DIFmolduracaixa};
-    \draw[DIFmoldura, color=#1] ([shift={(.15pt,.15pt)}]DIFm.south west)
-      rectangle ([shift={(-.15pt,-.15pt)}]DIFm.north east) node[DIFmoldurarotulo] {#2};
-  \end{tikzpicture}\par}
+  \par
+  \ifDIFmolduraflutua\else
+    \vspace{\DIFmolduraesp}%
+  \fi
+  \noindent\makebox[\linewidth]{\usebox\DIFmolduracaixa%
+    \DIFmolduratm=\dimexpr\wd\DIFmolduracaixa/2\relax%
+    \ifdim\DIFmolduratm<.5\linewidth \DIFmolduratm=.5\linewidth\fi%
+    \DIFmolduratx=\dimexpr\DIFmolduratm-\wd\DIFmolduracaixa/2\relax%
+    \begin{tikzpicture}[overlay, baseline=0pt]
+      \draw[DIFmoldura, color=#1]
+        ({.15pt-\wd\DIFmolduracaixa-\DIFmolduratx},{.15pt-\dp\DIFmolduracaixa-\DIFmolduraesp})
+        rectangle ({\DIFmolduratx-.15pt},{\ht\DIFmolduracaixa+\DIFmolduraesp-.15pt});
+      \DIFmolduraaba{({\DIFmolduratx},{\ht\DIFmolduracaixa+\DIFmolduraesp})}{#1}{#2}
+    \end{tikzpicture}}\par
+  \ifDIFmolduraflutua\else\vspace{\DIFmolduraesp}\fi}
 %DIF FIM DAS TABELAS
 """
 
@@ -126,8 +141,12 @@ def fim_do_ambiente(texto, ambiente, k, comandos=None):
     return None
 
 
-def moldura(cor, rotulo, tabular):
-    return f"\\DIFmolduradatabela{{{cor}}}{{{rotulo}}}{{%\n{tabular}}}%\n"
+def moldura(cor, rotulo, tabular, flutua=True):
+    """A tabela na moldura; a apagada, fora do float, com flutua=False."""
+    chamada = f"\\DIFmolduradatabela{{{cor}}}{{{rotulo}}}{{%\n{tabular}}}"
+    if flutua:
+        return chamada + "%\n"
+    return "{\\DIFmolduraflutuafalse" + chamada + "}%\n"
 
 
 def restaurar(linhas):
@@ -198,7 +217,8 @@ def tabelas(tex, compila):
         corte = [x for x in regex.finditer(ultima) if x[1] == "end"][-1].end()
         resto = ultima[corte:]
         restauradas[-1] = ultima[:corte]
-        texto = moldura("DIFmolduraapagada", "tabela apagada", "\n".join(restauradas))
+        texto = moldura("DIFmolduraapagada", "tabela apagada", "\n".join(restauradas),
+                     flutua=False)
         if resto.strip():
             texto += PREFIXO + resto
         trocas.append((m.start(), fim, texto.rstrip("\n")))
