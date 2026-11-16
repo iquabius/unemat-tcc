@@ -21,31 +21,32 @@ lista nova aplicando uma função a cada elemento da antiga, e o \texttt{filter}
 os elementos para os quais uma função dá verdadeiro
 \cite[p. 190-191]{vanroy2004}.
 
-O Código \ref{code:precos-for} formata os preços positivos de uma lista com
-o laço, que percorre os índices, testa cada preço e acrescenta o formatado a
-uma lista que começa vazia.
+O Código \ref{code:precos-for} calcula o desconto que um cupom de 10\% dá em
+cada item de um carrinho, menos no brinde, de preço zero, que o cupom não
+cobre.
+O laço percorre os índices, testa cada preço e acrescenta o desconto a uma
+lista que começa vazia.
 O Código \ref{code:precos-map} faz o mesmo com o \texttt{filter} e o \texttt{map}, que
-recebem a função a aplicar: o \texttt{map} recebe a \texttt{formatarPreco}, uma função pura,
-e o \texttt{filter}, a função que diz se o preço é positivo.
+recebem a função a aplicar: o \texttt{map} recebe a \texttt{descontoDe}, uma função pura, e
+o \texttt{filter}, a função que diz se o preço é maior que zero.
 A função passada como argumento a outra, que deve chamá-la, é um \emph{callback}
-\cite[p. 2]{gallaba2015}: a \texttt{formatarPreco} é um \emph{callback} que é função
-pura.
+\cite[p. 2]{gallaba2015}: a \texttt{descontoDe} é um \emph{callback} que é função pura.
 Devolver uma função como resultado é outra técnica de ordem superior
 \cites[][ p. 48-49 e 63]{abelson2022}[][ p. 178]{vanroy2004}, e a função devolvida
 não é, só por isso, um \emph{callback}: nenhuma função a recebeu para chamá-la.
 
 Os dois Códigos escrevem as funções de dois jeitos.
-A \texttt{formatarPreco} se declara com a palavra-chave \texttt{function} e um nome, e a
-função passada ao \texttt{filter} é uma função de seta, escrita com \texttt{=>}
+A \texttt{descontoDe} se declara com a palavra-chave \texttt{function} e um nome, e a função
+passada ao \texttt{filter} é uma função de seta, escrita com \texttt{=>}
 \cite[seção 14.2]{ecma2015}.
 O corpo da seta vai entre chaves quando tem comandos, e então o valor se
-devolve com \texttt{return}, como no corpo da \texttt{formatarPreco}; sem as chaves, o corpo
-é uma expressão, cujo valor a seta devolve sozinha, como em \texttt{(x) => x > 0}
+devolve com \texttt{return}, como no corpo da \texttt{descontoDe}; sem as chaves, o corpo é
+uma expressão, cujo valor a seta devolve sozinha, como em \texttt{(x) => x > 0}
 \cite[seção 14.2 e 14.2.15]{ecma2015}.
-A \texttt{formatarPreco} tem nome, e por ele o código pode passá-la a outras funções
-e chamá-la de novo; a seta passada ao \texttt{filter} é anônima, um valor de função
-sem nome \cites[][ p. 2]{gallaba2015}[][ p. 1]{krishnamurthi2021}, e só o \texttt{filter},
-que a recebe, guarda a referência a ela.
+A \texttt{descontoDe} tem nome, e por ele o código pode passá-la a outras funções e
+chamá-la de novo; a seta passada ao \texttt{filter} é anônima, um valor de função sem
+nome \cites[][ p. 2]{gallaba2015}[][ p. 1]{krishnamurthi2021}, e só o \texttt{filter}, que
+a recebe, guarda a referência a ela.
 Atribuída a uma variável, como em \texttt{const nome = (...)
   => ...}, a seta ganha o nome da variável \cite[seção 13.3.1.4]{ecma2015}, e
 é assim que as listagens dão nome à função escrita dentro de outra função.
@@ -55,19 +56,19 @@ expressão; só o gerador, \texttt{function*}, que não tem forma de seta
 \cite[seção 14.2.1 e 14.4]{ecma2015}, se escreve com a palavra-chave.
 
 \begin{listing}[htbp]
-\caption{\label{code:precos-for}Os preços positivos formatados com o laço \texttt{for}.}
+\caption{\label{code:precos-for}O desconto de cada item, menos o brinde, com o laço \texttt{for}.}
 \def\listagemalvo{code:precos-for}%
 \begin{minted}[]{typescript}
-function formatarPreco(x: number): string {
-  return "R$ " + x.toFixed(2).replace(".", ",");
+function descontoDe(x: number): number {
+  return Math.round(x * 10) / 100;
 }
 
 const xs = [50.45, 0, 20.99, 3.44];
-const xsF: string[] = [];
+const ds: number[] = [];
 let x = xs[0];
 for (let i = 0; i < xs.length; i++, x = xs[i]) {
   if (x > 0) {
-    xsF.push(formatarPreco(x));
+    ds.push(descontoDe(x));
   }
 }
 \end{minted}
@@ -76,20 +77,20 @@ for (let i = 0; i < xs.length; i++, x = xs[i]) {
 \end{listing}
 
 \begin{listing}[htbp]
-\caption{\label{code:precos-map}Os mesmos preços formatados com o \texttt{filter} e o \texttt{map}, com a \texttt{formatarPreco} do Código~\ref{code:precos-for}.}
+\caption{\label{code:precos-map}Os mesmos descontos com o \texttt{filter} e o \texttt{map}, com a \texttt{descontoDe} do Código~\ref{code:precos-for}.}
 \def\listagemalvo{code:precos-map}%
 \begin{minted}[]{typescript}
 const xs = [50.45, 0, 20.99, 3.44];
-const xsF = xs
+const ds = xs
   .filter((x) => x > 0)
-  .map(formatarPreco);
+  .map(descontoDe);
 \end{minted}
 \let\listagemalvo\undefined
 \fonte{elaborado pelo autor.}
 \end{listing}
 
-A \texttt{formatarPreco} não guarda nada de uma chamada para a outra: chamada com o
-mesmo preço, devolve o mesmo texto.
+A \texttt{descontoDe} não guarda nada de uma chamada para a outra: chamada com o
+mesmo preço, devolve o mesmo desconto.
 O \emph{estado} introduz no programa uma noção abstrata de tempo, que a função pura
 não tem: o estado com nome é uma sequência de valores no tempo com um nome só,
 e o componente que o tem pode se comportar de outro jeito a cada chamada com
@@ -151,8 +152,8 @@ O \emph{callback} é síncrono quando a função que o recebe o chama antes de
 retornar, e assíncrono quando sua execução fica para algum tempo depois de a
 função retornar \cite[p. 2]{gallaba2015}.
 Os \emph{callbacks} do par dos preços são síncronos: o \texttt{filter} chama a seta e o
-\texttt{map} chama a \texttt{formatarPreco} uma vez para cada elemento, e só depois devolvem
-a lista nova \cite[seção 22.1.3.7 e 22.1.3.15]{ecma2015}.
+\texttt{map} chama a \texttt{descontoDe} uma vez para cada elemento, e só depois devolvem a
+lista nova \cite[seção 22.1.3.7 e 22.1.3.15]{ecma2015}.
 Nem toda fonte dá o nome aos dois casos: \textcite[p. 32]{alves2022} chama
 de \emph{callback} só a função executada depois que a função que a recebeu termina,
 e conta à parte, entre as funções de ordem superior, as que se passam ao
@@ -646,7 +647,7 @@ Por isso, a mesma \gls{montagem} da tela pode pertencer a dois
 \label{sec:listas}
 A \gls{pf} se chama assim porque o programa consiste inteiramente de funções
 \cite[p. 1]{hughes1990}.
-São funções puras, como a \texttt{formatarPreco} do Código \ref{code:precos-map}
+São funções puras, como a \texttt{descontoDe} do Código \ref{code:precos-map}
 \cite[p. 26]{vanroy2009}.
 O componente do React segue essa ideia: é uma função que, idealmente, chamada
 com os mesmos argumentos, exibe a mesma tela \cite[p. 289:1]{lee2025}.

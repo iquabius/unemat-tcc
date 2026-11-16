@@ -26,7 +26,7 @@
   Roy e Haridi 2004 e Hughes 1990), é a única que define a ordem superior;
   Van Roy (2009) só a usa, e Hughes a chama de “glue”.
 - Conferido: 2026-11-01.
-* [[file:../modelos.org::O Código \[\[ref:code:precos-for\]\] formata][modelos: O Código precos-for formata]], p. 178 (a instanciação)
+* [[file:../modelos.org::O Código \[\[ref:code:precos-for\]\] calcula][modelos: O Código precos-for calcula]], p. 178 (a instanciação)
 - Frase: “Devolver uma função como resultado é outra técnica de ordem
   superior (Abelson; Sussman, 2022, p. 48-49 e 63; Van Roy; Haridi, 2004,
   p. 178), [...].”

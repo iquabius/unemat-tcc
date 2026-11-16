@@ -31,31 +31,32 @@ trabalhos relacionados.
   os elementos para os quais uma função dá verdadeiro
   [[cite:vanroy2004][p. 190-191]].
 
-  O Código [[ref:code:precos-for]] formata os preços positivos de uma lista com
-  o laço, que percorre os índices, testa cada preço e acrescenta o formatado a
-  uma lista que começa vazia.
+  O Código [[ref:code:precos-for]] calcula o desconto que um cupom de 10% dá em
+  cada item de um carrinho, menos no brinde, de preço zero, que o cupom não
+  cobre.
+  O laço percorre os índices, testa cada preço e acrescenta o desconto a uma
+  lista que começa vazia.
   O Código [[ref:code:precos-map]] faz o mesmo com o =filter= e o =map=, que
-  recebem a função a aplicar: o =map= recebe a =formatarPreco=, uma função pura,
-  e o =filter=, a função que diz se o preço é positivo.
+  recebem a função a aplicar: o =map= recebe a =descontoDe=, uma função pura, e
+  o =filter=, a função que diz se o preço é maior que zero.
   A função passada como argumento a outra, que deve chamá-la, é um /callback/
-  [[cite:gallaba2015][p. 2]]: a =formatarPreco= é um /callback/ que é função
-  pura.
+  [[cite:gallaba2015][p. 2]]: a =descontoDe= é um /callback/ que é função pura.
   Devolver uma função como resultado é outra técnica de ordem superior
   [[cites:&abelson2022 p. 48-49 e 63;&vanroy2004 p. 178]], e a função devolvida
   não é, só por isso, um /callback/: nenhuma função a recebeu para chamá-la.
 
   Os dois Códigos escrevem as funções de dois jeitos.
-  A =formatarPreco= se declara com a palavra-chave =function= e um nome, e a
-  função passada ao =filter= é uma função de seta, escrita com ~=>~
+  A =descontoDe= se declara com a palavra-chave =function= e um nome, e a função
+  passada ao =filter= é uma função de seta, escrita com ~=>~
   [[cite:ecma2015][seção 14.2]].
   O corpo da seta vai entre chaves quando tem comandos, e então o valor se
-  devolve com =return=, como no corpo da =formatarPreco=; sem as chaves, o corpo
-  é uma expressão, cujo valor a seta devolve sozinha, como em ~(x) => x > 0~
+  devolve com =return=, como no corpo da =descontoDe=; sem as chaves, o corpo é
+  uma expressão, cujo valor a seta devolve sozinha, como em ~(x) => x > 0~
   [[cite:ecma2015][seção 14.2 e 14.2.15]].
-  A =formatarPreco= tem nome, e por ele o código pode passá-la a outras funções
-  e chamá-la de novo; a seta passada ao =filter= é anônima, um valor de função
-  sem nome [[cites:&gallaba2015 p. 2;&krishnamurthi2021 p. 1]], e só o =filter=,
-  que a recebe, guarda a referência a ela.
+  A =descontoDe= tem nome, e por ele o código pode passá-la a outras funções e
+  chamá-la de novo; a seta passada ao =filter= é anônima, um valor de função sem
+  nome [[cites:&gallaba2015 p. 2;&krishnamurthi2021 p. 1]], e só o =filter=, que
+  a recebe, guarda a referência a ela.
   Atribuída a uma variável, como em ~const nome = (...)
   => ...~, a seta ganha o nome da variável [[cite:ecma2015][seção 13.3.1.4]], e
   é assim que as listagens dão nome à função escrita dentro de outra função.
@@ -64,18 +65,18 @@ trabalhos relacionados.
   expressão; só o gerador, =function*=, que não tem forma de seta
   [[cite:ecma2015][seção 14.2.1 e 14.4]], se escreve com a palavra-chave.
 
-  #+CAPTION: Os preços positivos formatados com o laço \texttt{for}.
+  #+CAPTION: O desconto de cada item, menos o brinde, com o laço \texttt{for}.
   #+NAME: code:precos-for
   #+ATTR_LATEX: :fonte "elaborado pelo autor."
   #+INCLUDE: "codigo/precos-for.ts" src typescript :trecho "listagem"
 
-  #+CAPTION: Os mesmos preços formatados com o \texttt{filter} e o \texttt{map}, com a \texttt{formatarPreco} do Código\nbsp{}\ref{code:precos-for}.
+  #+CAPTION: Os mesmos descontos com o \texttt{filter} e o \texttt{map}, com a \texttt{descontoDe} do Código\nbsp{}\ref{code:precos-for}.
   #+NAME: code:precos-map
   #+ATTR_LATEX: :fonte "elaborado pelo autor."
   #+INCLUDE: "codigo/precos-map.ts" src typescript :trecho "listagem"
 
-  A =formatarPreco= não guarda nada de uma chamada para a outra: chamada com o
-  mesmo preço, devolve o mesmo texto.
+  A =descontoDe= não guarda nada de uma chamada para a outra: chamada com o
+  mesmo preço, devolve o mesmo desconto.
   O /estado/ introduz no programa uma noção abstrata de tempo, que a função pura
   não tem: o estado com nome é uma sequência de valores no tempo com um nome só,
   e o componente que o tem pode se comportar de outro jeito a cada chamada com
@@ -137,8 +138,8 @@ trabalhos relacionados.
   retornar, e assíncrono quando sua execução fica para algum tempo depois de a
   função retornar [[cite:gallaba2015][p. 2]].
   Os /callbacks/ do par dos preços são síncronos: o =filter= chama a seta e o
-  =map= chama a =formatarPreco= uma vez para cada elemento, e só depois devolvem
-  a lista nova [[cite:ecma2015][seção 22.1.3.7 e 22.1.3.15]].
+  =map= chama a =descontoDe= uma vez para cada elemento, e só depois devolvem a
+  lista nova [[cite:ecma2015][seção 22.1.3.7 e 22.1.3.15]].
   Nem toda fonte dá o nome aos dois casos: [[textcite:alves2022][p. 32]] chama
   de /callback/ só a função executada depois que a função que a recebeu termina,
   e conta à parte, entre as funções de ordem superior, as que se passam ao
@@ -580,7 +581,7 @@ trabalhos relacionados.
 
   A [[gls:pf]] se chama assim porque o programa consiste inteiramente de funções
   [[cite:hughes1990][p. 1]].
-  São funções puras, como a =formatarPreco= do Código [[ref:code:precos-map]]
+  São funções puras, como a =descontoDe= do Código [[ref:code:precos-map]]
   [[cite:vanroy2009][p. 26]].
   O componente do React segue essa ideia: é uma função que, idealmente, chamada
   com os mesmos argumentos, exibe a mesma tela [[cite:lee2025][p. 289:1]].

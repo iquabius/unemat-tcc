@@ -1,7 +1,7 @@
 #+title: abelson2022: Abelson e Sussman (2022), Structure and Interpretation of Computer Programs: JavaScript Edition
 #+startup: overview
 
-* [[file:../modelos.org::O Código \[\[ref:code:precos-for\]\] formata][modelos: O Código precos-for formata]], p. 48-49 e 63 (a função devolvida)
+* [[file:../modelos.org::O Código \[\[ref:code:precos-for\]\] calcula][modelos: O Código precos-for calcula]], p. 48-49 e 63 (a função devolvida)
 - Frase: “Devolver uma função como resultado é outra técnica de ordem
   superior (Abelson; Sussman, 2022, p. 48-49 e 63; Van Roy; Haridi, 2004,
   p. 178), e a função devolvida não é, só por isso, um /callback/: nenhuma
