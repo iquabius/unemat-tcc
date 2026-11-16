@@ -191,10 +191,10 @@
 - Conferido: 2026-11-15.
 
 * [[file:../modelos.org::Os três se encadeiam.][modelos: Os três se encadeiam.]], seção 22.1.3.7 e 22.1.3.15 (cada passo recebe a lista nova)
-- Frase: “[...] o =filter= guarda os preços positivos, o =map= aplica o
-  desconto a cada um e o =reduce= soma o que sobra, e cada passo recebe
-  a lista nova que o anterior devolve (Ecma International, 2015, seção
-  22.1.3.7 e 22.1.3.15).”
+- Frase: “[...] o =filter= guarda os itens que o cupom cobre, o =map=
+  calcula o desconto de cada um e o =reduce= soma os descontos, e cada
+  passo recebe a lista nova que o anterior devolve (Ecma International,
+  2015, seção 22.1.3.7 e 22.1.3.15).”
 - Trecho: “filter calls callbackfn once for each element in the array,
   in ascending order, and constructs a new array of all the values for
   which callbackfn returns true.” (seção 22.1.3.7, NOTE 1); “map calls
