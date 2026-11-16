@@ -871,13 +871,15 @@
 % Tipo, objetivo, instituição e área de concentração, em espaço simples, do
 % meio da mancha até a margem direita (NBR 14724:2024, 5.2), na folha de
 % rosto e na de aprovação; o argumento entra no fim do bloco, como a
-% orientação na folha de rosto.
+% orientação na folha de rosto. O trabalho se apresenta à unidade, e não ao
+% curso, para o grau, e não o título, de bacharel; o "à" pede uma unidade
+% de nome feminino, como a Faculdade.
 \newcommand{\@natureza}[1]{%
  \par\hfill\begin{minipage}[t]{.5\textwidth}%
   \singlespacing\raggedright
-  Trabalho de Conclus\~ao de Curso apresentado ao Curso de \@programa\ da
-  \@unidade\ da \@universidade\ -- \@uni, como requisito parcial para
-  obten\c c\~ao do t\'itulo de Bacharel em \@programa.%
+  Trabalho de Conclus\~ao de Curso apresentado \`a \@unidade\ da
+  \@universidade\ -- \@uni, como requisito parcial para obten\c c\~ao do
+  grau de Bacharel em \@programa.%
   \ifthenelse{\equal{\@concentracao}{}}{}{%
    \par\medskip \'Area de concentra\c c\~ao: \@concentracao.}%
   #1%
