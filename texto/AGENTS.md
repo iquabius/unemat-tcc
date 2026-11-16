@@ -139,11 +139,19 @@ tira ou enfraquece um elo se pergunta antes.
   trabalho (seção "A figura adaptada de uma fonte" da nota).
 - Listagem de código: num arquivo de `texto/codigo/`, puxado por
   `#+INCLUDE` com `:trecho` e `:fonte`, e a linha se cita pelo coderef
-  (`readme.org`, seção "Listagens de código"). A cópia de uma fonte fica
-  como no artigo; a adaptação e o código do autor passam pelo Prettier,
-  e a adaptação diz "adaptado de" na fonte; todo exemplo roda antes de
-  ir ao `.org`, com o registro no cabeçalho do arquivo. As regras e o
-  porquê estão em `references/listagens.md` da skill `revisao-de-texto`.
+  (`readme.org`, seção "Listagens de código"). O `[[(rótulo)]]` imprime
+  "linha N do Código M" inteiro, e a frase não põe "linha" antes dele:
+  "depois que a [[(linha-altera)]] altera", e não "depois que a linha
+  [[(linha-altera)]]"; com descrição, `[[(rótulo)][linha]]` imprime só
+  "linha N", para a frase que acabou de citar o Código. O rótulo em
+  comentário pede no `#+INCLUDE` o `-r -l "// (ref:%s)"`, na sintaxe de
+  comentário da linguagem: sem o `-l` que case o comentário, a
+  exportação para com "está fora do -l do include", e sem o `-r`, com
+  "precisa do -r" (`readme.org`, "Citar uma linha da listagem"). A cópia
+  de uma fonte fica como no artigo; a adaptação e o código do autor
+  passam pelo Prettier, e a adaptação diz "adaptado de" na fonte; todo
+  exemplo roda antes de ir ao `.org`, com o registro no cabeçalho do
+  arquivo. As regras e o porquê estão em `references/listagens.md` da skill `revisao-de-texto`.
 - Siglas pelo glossaries (ADR 0027): no `.org`, `[[gls:pr]]`,
   `[[glspl:dc]]` no plural e `[[Gls:pf]]` no começo de frase, nunca a
   definição escrita à mão; cada sigla tem entrada em
