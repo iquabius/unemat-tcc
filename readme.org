@@ -506,13 +506,19 @@
    comentário onde estava, como a figura apagada: as linhas no fundo
    vermelho, com o número de antes numa coluna só, numa caixa
    tracejada só em cada página, com o rótulo "listagem apagada". A
-   listagem inteira nova, a listagem ou o par com opções no =minted= ou
-   numa linguagem sem lexer no Pygments, e toda listagem quando falta
-   o Pygments, o =\usemintedstyle= do =texto/latex/src_code.sty= ou o estilo do
-   =pygments-styles= ficam como o =latexdiff= as deixa. Duas linhas
-   vazias seguidas no código apagado, o =latexdiff= as escreve como uma
-   só: a listagem sai com uma linha vazia a menos do lado de antes, e o
-   número de antes das linhas seguintes fica uma abaixo do original. A
+   listagem nova sem par e com código, inteira ou a nova desse par, sai
+   do mesmo jeito, em verde também no =pdflatex=: as linhas no fundo
+   verde, com o número de depois, numa caixa tracejada verde, com o
+   rótulo "listagem nova".
+   A listagem com opções no =minted= ou numa linguagem sem lexer no
+   Pygments, e toda listagem quando falta o Pygments, o
+   =\usemintedstyle= do =texto/latex/src_code.sty= ou o estilo do
+   =pygments-styles=, ficam como o =latexdiff= as deixa; o par com
+   opções num dos lados não se compara, e o outro lado sai como listagem
+   sem par. Duas linhas vazias seguidas no código apagado, o =latexdiff=
+   as escreve como uma só: a listagem sai com uma linha vazia a menos do
+   lado de antes, e o número de antes das linhas seguintes fica uma
+   abaixo do original. A
    referência no texto que o =\DIFdel= marca como apagado, a um rótulo
    que saiu, como o de uma listagem que trocou de rótulo, mostra o nome
    do rótulo velho, em fonte de máquina de escrever, e não "??", e a

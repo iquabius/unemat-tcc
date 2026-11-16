@@ -460,6 +460,23 @@ class ListagemApagadaInteira(Latexdiff):
         self.compila(motor="lualatex")
 
 
+class ListagemNovaInteira(Latexdiff):
+    """O float da listagem acrescentado inteiro: o código sai no
+    \\DIFlstnova, na moldura verde que abre em cima e embaixo entre as
+    três linhas."""
+    CASO = (com_listagem_do_laco(None), com_listagem_do_laco(LACO))
+
+    def test_codigo_sai_como_nova(self):
+        texto = sem_comentarios(corpo(self.tex))
+        self.assertEqual(texto.count("\\DIFlstnova{"), 1)
+        self.assertNotIn("\\begin{minted}", texto)
+        self.assertIn("highlightlines={1-3}]", texto)
+
+    def test_compila_nos_dois_motores(self):
+        self.compila()
+        self.compila(motor="lualatex")
+
+
 class FiguraTikzAlterada(Latexdiff):
     CASO = FIGURA
 
