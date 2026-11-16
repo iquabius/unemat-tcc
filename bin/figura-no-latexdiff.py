@@ -42,7 +42,7 @@ pares que a grade do núcleo substituiu em 2026-10-31: pareadas, a nova
 saía com quase todas as palavras pintadas. Duas figuras sem \\label que
 trocam de lugar entre si não se cruzam: uma forma par, e a outra sai
 apagada e nova. A figura dentro de um comentário, de um código em linha
-(\\verb, \\lstinline, \\mintinline) ou de um ambiente literal (os do
+(\\verb, \\Verb, \\lstinline, \\mintinline) ou de um ambiente literal (os do
 ambientes_literais() do bin/marcar-quebras.py menos o tikzpicture: o
 minted, o verbatim, o lstlisting) é texto e fica como está.
 
@@ -163,20 +163,21 @@ CAMINHOS = re.compile(r"\\graphicspath\{((?:\{[^}]*\})*)\}")
 # dela antes.
 DIFANCORA = "\\providecommand{\\difancora}[1]{}\n"
 # O começo do código em linha: o \verb inteiro, com o delimitador que ele
-# escolhe, e o \lstinline e o \mintinline até a chave que abre o código ou
-# até o fim do código entre o delimitador que escolhem. Podem vir espaços,
-# com uma quebra de linha no meio, depois do nome do comando, que o TeX
-# pula, depois das opções e da linguagem e antes do código. As opções
-# podem ter chaves em qualquer profundidade, com o ] dentro delas, e
-# quebras de linha (depois_das_opcoes()). O delimitador não é espaço, só
-# não pode ser letra colado ao nome do comando, de que ela faria parte, e
-# não é [ no \lstinline, em que o [ abre as opções. O código do \verb e
-# do \lstinline acaba na mesma linha, e o do \mintinline pode passar
-# dela, como o pdflatex aceita (conferido em 2026-11-15).
+# escolhe, e o \lstinline, o \Verb do fancyvrb e o \mintinline até a chave
+# que abre o código ou até o fim do código entre o delimitador que
+# escolhem. Podem vir espaços, com uma quebra de linha no meio, depois do
+# nome do comando, que o TeX pula, depois das opções e da linguagem e
+# antes do código. As opções podem ter chaves em qualquer profundidade,
+# com o ] dentro delas, e quebras de linha (depois_das_opcoes()). O
+# delimitador não é espaço, só não pode ser letra colado ao nome do
+# comando, de que ela faria parte, e não é [ no \lstinline e no \Verb,
+# em que o [ abre as opções. O código do \verb, do \lstinline e do \Verb
+# acaba na mesma linha, e o do \mintinline pode passar dela, como o
+# pdflatex aceita (conferido em 2026-11-15).
 ESPACO = r"[ \t]*(?:\n[ \t]*)?"
 ESPACOS = re.compile(ESPACO)
 NOME_VERB = re.compile(
-    r"\\(?:(?P<verb>verb)|lstinline|(?P<mint>mintinline))(?![a-zA-Z])")
+    r"\\(?:(?P<verb>verb)|(?P<estrela>Verb)|lstinline|(?P<mint>mintinline))(?![a-zA-Z])")
 CODIGO_VERB = re.compile(r"\*?(?P<d>[^\s*])[^\n]*?(?P=d)")
 CODIGO_LST = re.compile(r"(?:(?P<chave>\{)|(?P<e>[^\s{\[])[^\n]*?(?P=e))")
 LINGUAGEM = re.compile(rf"\{{[^}}\n]*\}}{ESPACO}")
@@ -215,6 +216,8 @@ def inicio_verb(texto, nome):
     k = ESPACOS.match(texto, nome.end()).end()
     if nome["verb"]:
         return CODIGO_VERB.match(texto, k)
+    if nome["estrela"] and texto.startswith("*", k):
+        k = ESPACOS.match(texto, k + 1).end()
     fim = depois_das_opcoes(texto, k)
     if fim is None:
         return None
@@ -245,7 +248,8 @@ class CodigoEmLinha:
     """O código em linha, com o match() e o finditer() de uma regex. O
     código entre chaves acaba na chave que fecha a que o abre, contadas as
     do meio em qualquer profundidade, e não se acha sem ela: no
-    \\lstinline, na mesma linha; no \\mintinline, em qualquer linha."""
+    \\lstinline e no \\Verb, na mesma linha; no \\mintinline, em qualquer
+    linha."""
 
     def _fim(self, texto, nome):
         if nome is None or (m := inicio_verb(texto, nome)) is None:
