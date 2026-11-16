@@ -260,15 +260,21 @@ class Alterada(unittest.TestCase):
                         "\\mintinline{latex}|\\a{\n" + figura + "\n|",
                         "\\verb\n|" + figura + "|",
                         "\\mintinline[]\n{latex}\n|" + figura + "|",
-                        "\\mintinline{latex}[" + figura + "["):
+                        "\\mintinline{latex}[" + figura + "[",
+                        "\\mintinline[\nbreaklines\n]{latex}|" + figura + "|",
+                        "\\lstinline[language={[LaTeX]TeX}]|" + figura + "|",
+                        "\\lstinline[basicstyle={{{\\ttfamily]}}}]|" + figura + "|",
+                        "\\lstinline[basicstyle={\\def\\a{\\{}}]|" + figura + "|"):
             tex = PREAMBULO + DOC + "\\DIFaddbegin " + exemplo + "\n\\DIFaddend " + FIM
             self.assertEqual(figuras(tex), tex, exemplo)
 
     def test_codigo_em_linha_ate_onde_o_latex_o_aceita(self):
         achados = [m.span() for m in fd.VERB.finditer(
-            "\\verbx|a| \\lstinline{a\nb} \\verb|a\nb| \\lstinlinex|a|")]
+            "\\verbx|a| \\lstinline{a\nb} \\verb|a\nb| \\lstinlinex|a|"
+            " \\lstinline\n\n|a|")]
         # O \verbx e o \lstinlinex são outros comandos; o \lstinline e o
-        # \verb não passam da linha.
+        # \verb não passam da linha, e a linha vazia fecha o parágrafo
+        # antes do código.
         self.assertEqual(achados, [])
 
     def test_linha_em_branco_no_no_e_mudanca(self):

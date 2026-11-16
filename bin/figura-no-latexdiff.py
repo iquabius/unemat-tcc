@@ -166,20 +166,65 @@ DIFANCORA = "\\providecommand{\\difancora}[1]{}\n"
 # escolhe, e o \lstinline e o \mintinline até a chave que abre o código ou
 # até o fim do código entre o delimitador que escolhem. Podem vir espaços,
 # com uma quebra de linha no meio, depois do nome do comando, que o TeX
-# pula, depois das opções e da linguagem e antes do código. O delimitador
-# não é espaço, só não pode ser letra colado ao nome do comando, de que
-# ela faria parte, e não é [ no \lstinline, em que o [ abre as opções. O
-# código do \verb e do \lstinline acaba na mesma linha, e o do
-# \mintinline pode passar dela, como o pdflatex aceita (conferido em
-# 2026-11-15).
+# pula, depois das opções e da linguagem e antes do código. As opções
+# podem ter chaves em qualquer profundidade, com o ] dentro delas, e
+# quebras de linha (depois_das_opcoes()). O delimitador não é espaço, só
+# não pode ser letra colado ao nome do comando, de que ela faria parte, e
+# não é [ no \lstinline, em que o [ abre as opções. O código do \verb e
+# do \lstinline acaba na mesma linha, e o do \mintinline pode passar
+# dela, como o pdflatex aceita (conferido em 2026-11-15).
 ESPACO = r"[ \t]*(?:\n[ \t]*)?"
-INICIO_VERB = re.compile(
-    rf"\\verb(?![a-zA-Z]){ESPACO}\*?(?P<d>[^\s*])[^\n]*?(?P=d)"
-    rf"|\\lstinline(?![a-zA-Z]){ESPACO}(?:\[[^\]\n]*\]{ESPACO})?"
-    r"(?:(?P<chave>\{)|(?P<e>[^\s{\[])[^\n]*?(?P=e))"
-    rf"|\\mintinline(?![a-zA-Z]){ESPACO}(?:\[[^\]\n]*\]{ESPACO})?"
-    rf"\{{[^}}\n]*\}}{ESPACO}"
-    r"(?:(?P<mchave>\{)|(?P<f>[^\s{])[\s\S]*?(?P=f))")
+ESPACOS = re.compile(ESPACO)
+NOME_VERB = re.compile(
+    r"\\(?:(?P<verb>verb)|lstinline|(?P<mint>mintinline))(?![a-zA-Z])")
+CODIGO_VERB = re.compile(r"\*?(?P<d>[^\s*])[^\n]*?(?P=d)")
+CODIGO_LST = re.compile(r"(?:(?P<chave>\{)|(?P<e>[^\s{\[])[^\n]*?(?P=e))")
+LINGUAGEM = re.compile(rf"\{{[^}}\n]*\}}{ESPACO}")
+CODIGO_MINT = re.compile(r"(?:(?P<mchave>\{)|(?P<f>[^\s{])[\s\S]*?(?P=f))")
+
+
+def depois_das_opcoes(texto, k):
+    """Onde acabam as opções [...] que começam em k, contadas as chaves,
+    com o ] de dentro delas, em qualquer profundidade; k, sem opções; None,
+    sem o ] que as fecha antes de dois fins de linha seguidos. O caractere
+    depois de uma barra invertida, como a chave do \\{, não conta."""
+    if not texto.startswith("[", k):
+        return k
+    nivel = 0
+    escapado = False
+    for j in range(k + 1, len(texto)):
+        c = texto[j]
+        if escapado:
+            escapado = False
+            continue
+        if c == "\\":
+            escapado = True
+            continue
+        if c == "]" and nivel == 0:
+            return j + 1
+        if c == "\n" and texto.startswith("\n", j + 1):
+            return None
+        nivel += (c == "{") - (c == "}")
+    return None
+
+
+def inicio_verb(texto, nome):
+    """O casamento do código em linha cujo nome é o casamento nome, até a
+    chave que abre o código ou até o fim do código entre o delimitador; ou
+    None."""
+    k = ESPACOS.match(texto, nome.end()).end()
+    if nome["verb"]:
+        return CODIGO_VERB.match(texto, k)
+    fim = depois_das_opcoes(texto, k)
+    if fim is None:
+        return None
+    if fim > k:
+        k = ESPACOS.match(texto, fim).end()
+    if not nome["mint"]:
+        return CODIGO_LST.match(texto, k)
+    if lingua := LINGUAGEM.match(texto, k):
+        return CODIGO_MINT.match(texto, lingua.end())
+    return None
 
 
 @dataclasses.dataclass(frozen=True)
@@ -202,12 +247,13 @@ class CodigoEmLinha:
     do meio em qualquer profundidade, e não se acha sem ela: no
     \\lstinline, na mesma linha; no \\mintinline, em qualquer linha."""
 
-    def _fim(self, texto, m):
-        if m is None:
+    def _fim(self, texto, nome):
+        if nome is None or (m := inicio_verb(texto, nome)) is None:
             return None
-        if m["chave"] is None and m["mchave"] is None:
-            return EmLinha(m.start(), m.end())
-        uma_linha = m["chave"] is not None
+        grupos = m.groupdict()
+        if grupos.get("chave") is None and grupos.get("mchave") is None:
+            return EmLinha(nome.start(), m.end())
+        uma_linha = grupos.get("chave") is not None
         nivel = 1
         for k in range(m.end(), len(texto)):
             c = texto[k]
@@ -215,20 +261,20 @@ class CodigoEmLinha:
                 return None
             nivel += (c == "{") - (c == "}")
             if nivel == 0:
-                return EmLinha(m.start(), k + 1)
+                return EmLinha(nome.start(), k + 1)
         return None
 
     def match(self, texto, pos=0):
-        return self._fim(texto, INICIO_VERB.match(texto, pos))
+        return self._fim(texto, NOME_VERB.match(texto, pos))
 
     def finditer(self, texto):
         pos = 0
-        while m := INICIO_VERB.search(texto, pos):
-            if trecho := self._fim(texto, m):
+        while nome := NOME_VERB.search(texto, pos):
+            if trecho := self._fim(texto, nome):
                 yield trecho
                 pos = trecho.fim
             else:
-                pos = m.start() + 1
+                pos = nome.start() + 1
 
 
 VERB = CodigoEmLinha()
