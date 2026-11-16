@@ -94,8 +94,7 @@ página, ou com "Float too large". A palavra pintada num argumento de
 comando do documento que não é texto, mas não para o pdflatex (a chave de
 um \\cite dentro de um comando próprio, o argumento de um \\detokenize),
 sai errada no PDF. O \\label da legenda, fora do tikzpicture, não
-identifica a figura no pareamento. O código em linha com mais de três
-níveis de chaves não conta como literal. A figura sem \\label em comum
+identifica a figura no pareamento. A figura sem \\label em comum
 que troca quase todo o texto fica sem par, apagada e nova: a de uma só
 palavra que muda, a de uma que passa a nove, a que ganha texto onde não
 havia nenhum, a que passa o texto para o argumento de um comando que não
@@ -108,6 +107,7 @@ sem o latexdiff. O \\DIFfigcor não lê a cor de texto que o
 pacote color definiu antes de o xcolor carregar ("Undefined color
 model"), e a figura que a usa sai sem pintura.
 """
+import dataclasses
 import difflib
 import importlib.util
 import os
@@ -162,18 +162,67 @@ CAMINHOS = re.compile(r"\\graphicspath\{((?:\{[^}]*\})*)\}")
 # latexdiff entre marcos depois deste filtro: a compilação de teste precisa
 # dela antes.
 DIFANCORA = "\\providecommand{\\difancora}[1]{}\n"
-# Um grupo {...} numa linha, com até três níveis de chaves, os de uma
-# figura no código em linha (\begin{tikzpicture}, o texto do nó).
-CHAVES = r"\{(?:[^{}\n]|\{(?:[^{}\n]|\{[^{}\n]*\})*\})*\}"
-# O código em linha, numa linha só: o \verb e o \lstinline, com o
-# delimitador que escolhem, e o \lstinline e o \mintinline com chaves. O
-# espaço depois do nome do comando, que o TeX pula, e o de antes do
-# código, que o minted aceita, podem vir.
-VERB = re.compile(
+# O começo do código em linha: o \verb inteiro, com o delimitador que ele
+# escolhe, e o \lstinline e o \mintinline até a chave que abre o código ou
+# até o fim do código entre o delimitador que escolhem. O espaço depois do
+# nome do comando, que o TeX pula, e o de antes do código, que o minted
+# aceita, podem vir.
+INICIO_VERB = re.compile(
     r"\\verb[ \t]*\*?(?P<d>[^a-zA-Z\s*])[^\n]*?(?P=d)"
     r"|\\(?:lstinline[ \t]*(?:\[[^\]\n]*\][ \t]*)?"
     r"|mintinline[ \t]*(?:\[[^\]\n]*\][ \t]*)?\{[^}\n]*\}[ \t]*)"
-    r"(?:" + CHAVES + r"|(?P<e>[^a-zA-Z\s{\[])[^\n]*?(?P=e))")
+    r"(?:(?P<chave>\{)|(?P<e>[^a-zA-Z\s{\[])[^\n]*?(?P=e))")
+
+
+@dataclasses.dataclass(frozen=True)
+class EmLinha:
+    """Um código em linha achado pelo VERB, com o span() e o end() de um
+    re.Match, os que os chamadores usam."""
+    inicio: int
+    fim: int
+
+    def span(self):
+        return self.inicio, self.fim
+
+    def end(self):
+        return self.fim
+
+
+class CodigoEmLinha:
+    """O código em linha, numa linha só, com o match() e o finditer() de
+    uma regex. O código entre chaves acaba na chave que fecha a que o abre,
+    contadas as do meio em qualquer profundidade, e não se acha sem ela na
+    mesma linha."""
+
+    def _fim(self, texto, m):
+        if m is None:
+            return None
+        if m["chave"] is None:
+            return EmLinha(m.start(), m.end())
+        nivel = 1
+        for k in range(m.end(), len(texto)):
+            c = texto[k]
+            if c == "\n":
+                return None
+            nivel += (c == "{") - (c == "}")
+            if nivel == 0:
+                return EmLinha(m.start(), k + 1)
+        return None
+
+    def match(self, texto, pos=0):
+        return self._fim(texto, INICIO_VERB.match(texto, pos))
+
+    def finditer(self, texto):
+        pos = 0
+        while m := INICIO_VERB.search(texto, pos):
+            if trecho := self._fim(texto, m):
+                yield trecho
+                pos = trecho.fim
+            else:
+                pos = m.start() + 1
+
+
+VERB = CodigoEmLinha()
 # Onde separar() parte a linha: antes de um \begin com algo antes dele e
 # depois de um \end com algo depois.
 ANTES_DO_BEGIN = re.compile(r"(?<=\S)(?=\\begin\{tikzpicture\})")

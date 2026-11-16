@@ -245,6 +245,11 @@ class Alterada(unittest.TestCase):
                 "\\DIFdelbegin %DIFDELCMD < " + comando + exemplo
                 + "\n%DIFDELCMD < %%%\n\\DIFdelend ") + FIM
             self.assertEqual(figuras(tex), tex, comando)
+        # Entre chaves, com as do nó em quatro níveis.
+        fundo = ("\\mintinline{latex}{\\begin{tikzpicture}"
+                 "\\node{\\a{\\b{\\c{A}}}};\\end{tikzpicture}}")
+        tex = PREAMBULO + DOC + "\\DIFaddbegin " + fundo + "\n\\DIFaddend " + FIM
+        self.assertEqual(figuras(tex), tex)
 
     def test_linha_em_branco_no_no_e_mudanca(self):
         tex = alterada(novo="Beta").replace("(b) {Beta};\n\\draw (a) -- (b);\n\\end",
