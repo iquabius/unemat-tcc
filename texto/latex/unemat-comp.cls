@@ -120,6 +120,8 @@
     Julho\or Agosto\or Setembro\or
     Outubro\or Novembro\or Dezembro\fi}
 \def\ano#1{\def\@ano{#1}}                       \ano{}
+% A data da compilação, em DD/MM/AAAA, para o \ano das versões de trabalho.
+\newcommand{\datadacompilacao}{\two@digits{\day}/\two@digits{\month}/\the\year}
 \def\cidade#1{\def\@cidade{#1}}                 \cidade{Goi\^ania}
 \def\departamento#1{\def\@departamento{#1}}     \departamento{}
 \def\unidadeco#1{\def\@unidadeco{#1}}           \unidadeco{Instituto de Inform\'atica}
