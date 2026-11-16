@@ -84,17 +84,18 @@ PREFIXO = "DIFPY"  # os comandos do Pygments, longe do \PYG do minted
 
 DOCUMENTO = re.compile(r"(?m)^\\begin\{document\}")
 PALAVRAS = re.compile(r"\w+|[^\w\s]")
-# O fim do código da listagem nova: o \end{minted}, que pode vir recuado,
-# como o fim_literal() o aceita, e ter espaços depois, até o fim da linha.
-# O FIM_NOVO vai sem os espaços de depois, para o aceitos() o comparar com
-# o fim do literal do varrer().
+# O fim do código: o \end{minted}, que pode vir recuado, como o
+# fim_literal() o aceita, e ter espaços depois, até o fim da linha. O
+# FIM_NOVO vai sem os espaços de depois, para o aceitos() o comparar com o
+# fim do literal do varrer().
+FIM_VELHO = r"%DIFDELCMD < [ \t]*\\end\{minted\}[ \t]*\n"
 FIM_NOVO = r"[ \t]*\\end\{minted\}"
 FIM_DA_LINHA = r"[ \t]*\n"
 # Uma linha do código apagado, até o \end{minted} do bloco. A linha vazia,
 # o latexdiff 1.4.0 a escreve como "%DIFDELCMD < ", e a só de espaços, com
 # os espaços dela depois, cada uma seguida de uma linha vazia de verdade,
 # que não é do código; duas vazias seguidas, ele as escreve como uma só.
-LINHA_VELHA = (r"(?!%DIFDELCMD < \\end\{minted\}\n)"
+LINHA_VELHA = (rf"(?!{FIM_VELHO})"
                r"(?:%DIFDELCMD <[ \t]*\n\n?|%DIFDELCMD < .*\n)")
 PAR = re.compile(
     r"\\DIFdelbegin %DIFDELCMD < \\begin\{minted\}(?P<op>\[[^\]\n]*\])?"
@@ -102,11 +103,12 @@ PAR = re.compile(
     # O código de cada lado para no primeiro \end{minted}: sem isso, o par
     # com outra coisa no bloco casava com o par seguinte e o engolia.
     rf"(?P<velho>(?:{LINHA_VELHA})*)"
-    r"%DIFDELCMD < \\end\{minted\}\n(?:%DIFDELCMD < %%%\n)?"
+    rf"{FIM_VELHO}(?:%DIFDELCMD < %%%\n)?"
     r"\\DIFdelend \\DIFaddbegin "
     r"(?:\\def\\listagemalvo\{(?P<alvo>[^{}\n]*)\}%DIF > ?\n)?"
-    r"\\begin\{minted\}(?P<op2>\[[^\]\n]*\])?\{(?P=lin)\}\n"
-    r"(?P<novo>(?:(?!\\end\{minted\}\n).*\n)*)\\end\{minted\}\n"
+    r"(?P<pnovo>\\begin\{minted\})(?P<op2>\[[^\]\n]*\])?\{(?P=lin)\}\n"
+    rf"(?P<novo>(?:(?!{FIM_NOVO}{FIM_DA_LINHA}).*\n)*)"
+    rf"(?P<fimnovo>{FIM_NOVO}){FIM_DA_LINHA}"
     r"(?:\\let\\listagemalvo\\undefined\n)?"
     r"\\DIFaddend ?")
 # O minted que só existe no comentário de um bloco apagado, sem a nova logo
@@ -116,8 +118,7 @@ PAR = re.compile(
 APAGADA = (
     r"%DIFDELCMD < \\begin\{minted\}(?P<aop>\[[^\]\n]*\])?"
     r"\{(?P<alin>[\w+#.-]+)\}\n"
-    rf"(?P<avelho>(?:{LINHA_VELHA})*)"
-    r"%DIFDELCMD < \\end\{minted\}\n")
+    rf"(?P<avelho>(?:{LINHA_VELHA})*){FIM_VELHO}")
 # O minted de um bloco acrescentado sem a velha logo antes, como o do float
 # novo inteiro ou a nova do par que o PAR não casa ou que o aceitos()
 # recusa. Se o \begin é comando, e não comentário, código em linha nem
@@ -559,9 +560,10 @@ def sem_opcoes(*opcoes):
 
 def aceitos(fonte):
     """Os casamentos da COMBINADA que são listagem, em ordem e sem se
-    sobrepor. O par começa num comando e não tem opções em nenhum dos
-    dois minted; a apagada começa num comentário, que é onde o latexdiff
-    a põe; a nova começa num comando, num bloco acrescentado, e acaba
+    sobrepor. O par começa num comando, não tem opções em nenhum dos
+    dois minted, e a nova dele acaba onde acaba o literal que a
+    varredura abriu nela; a apagada começa num comentário, que é onde o
+    latexdiff a põe; a nova começa num comando, num bloco acrescentado, e acaba
     onde acaba o literal que a varredura abriu nela. O par com opções
     deixa a velha à apagada e a nova à nova: o lado com opções fica como
     veio, com o aviso, e o outro sai como listagem sem par.
@@ -579,7 +581,10 @@ def aceitos(fonte):
             vale = (i in comandos and trechos.get(i) == m.end("nfim")
                     and dentro_de_acrescimo(marcas, i))
         else:
-            vale = i in comandos and sem_opcoes(m["op"], m["op2"])
+            # A nova do par acaba onde acaba o literal que a varredura
+            # abriu nela, como a NOVA.
+            vale = (i in comandos and sem_opcoes(m["op"], m["op2"])
+                    and trechos.get(m.start("pnovo")) == m.end("fimnovo"))
         if vale:
             yield m
             busca = m.end()

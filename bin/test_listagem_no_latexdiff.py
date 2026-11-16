@@ -495,13 +495,38 @@ class Listagens(unittest.TestCase):
             self.assertEqual(ld.listagens(tex, self.pygments), tex, ambiente)
 
     def test_espacos_depois_do_end_nao_tiram_a_marca(self):
-        # A forma que o latexdiff 1.4.0 deu em 2026-11-15 à listagem nova
-        # com espaços depois do \end{minted}, que ele mantém.
+        # As formas que o latexdiff 1.4.0 deu em 2026-11-15 à listagem nova
+        # e ao par com espaços depois do \end{minted}, que ele mantém.
         nova = ("\\DIFaddbegin \\begin{minted}{js}\nx();\n\\end{minted}  \n"
                 "\n\\DIFaddend B.\n")
         corpo = ld.listagens(DOC % nova, self.pygments).split("\\begin{document}")[1]
         self.assertIn("\\DIFlstnova{DIFlst1}%", corpo)
         self.assertNotIn("minted", corpo)
+        par = ("\\DIFdelbegin %DIFDELCMD < \\begin{minted}{js}\n%DIFDELCMD < x();\n"
+               "%DIFDELCMD < \\end{minted}  \n%DIFDELCMD < %%%\n"
+               "\\DIFdelend \\DIFaddbegin \\begin{minted}{js}\ny();\n"
+               "\\end{minted}  \n\\DIFaddend \n\nB.\n")
+        corpo = ld.listagens(DOC % par, self.pygments).split("\\begin{document}")[1]
+        self.assertIn("\\DIFlstinicio{DIFlst1}%", corpo)
+        self.assertNotIn("minted", corpo)
+
+    def test_end_recuado_nao_junta_as_duas_novas_do_par(self):
+        # A forma que o latexdiff 1.4.0 deu em 2026-11-15 a uma listagem
+        # trocada por duas, a primeira com o \end recuado: o par não engole
+        # a segunda, e cada uma sai como listagem sem par.
+        troca = (
+            "\\DIFdelbegin %DIFDELCMD < \\begin{minted}{js}\n"
+            "%DIFDELCMD < x();\n%DIFDELCMD < w();\n%DIFDELCMD < \\end{minted}\n"
+            "%DIFDELCMD < %%%\n\\DIFdelend \\DIFaddbegin \\begin{minted}{js}\n"
+            "x();\ny();\n  \\end{minted}\n\\begin{minted}{js}\nz();\n"
+            "\\end{minted}\n\\DIFaddend \n\nB.\n")
+        corpo = ld.listagens(DOC % troca, self.pygments).split("\\begin{document}")[1]
+        self.assertNotIn("DIFlstinicio", corpo)
+        self.assertNotIn("DIFPYZbs", corpo)
+        self.assertNotIn("minted", corpo)
+        self.assertIn("\\DIFlstapagada{DIFlst1}%", corpo)
+        self.assertIn("\\DIFlstnova{DIFlst2}%", corpo)
+        self.assertIn("\\DIFlstnova{DIFlst3}%", corpo)
 
     def test_listagem_apagada_com_linha_vazia_sai_inteira(self):
         # A forma que o latexdiff 1.4.0 deu em 2026-11-15 ao float apagado
