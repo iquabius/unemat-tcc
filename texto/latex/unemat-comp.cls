@@ -882,8 +882,10 @@
   Trabalho de Conclus\~ao de Curso apresentado \`a \@unidade\ da
   \@universidade\ -- \@uni, como requisito parcial para obten\c c\~ao do
   grau de Bacharel em \@programa.%
-  \ifthenelse{\equal{\@concentracao}{}}{}{%
-   \par\medskip \textit{Linha de pesquisa:} \@concentracao.}%
+  % A linha de pesquisa fica fora do PDF, por escolha do autor, e só aqui,
+  % no fonte; para mostrá-la, tire os comentários das duas linhas abaixo.
+  % \ifthenelse{\equal{\@concentracao}{}}{}{%
+  %  \par\medskip \textit{Linha de pesquisa:} \@concentracao.}%
   #1%
  \end{minipage}\par}
 
