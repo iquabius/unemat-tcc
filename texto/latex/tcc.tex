@@ -17,6 +17,10 @@
 % texto/modelos.org (fig:linguagens-paradigmas-conceitos): as setas vazadas
 % entre as colunas são o single arrow da shapes.arrows.
 \usetikzlibrary{shapes.arrows}
+% A linha das buscas do diagrama de bolinhas (fig:filtro-bolinhas): uma
+% caixa de dados por busca (decisão do autor de 2026-11-15, contra os
+% segmentos).
+\usepackage{tikz-timing}
 % A fonte usa uma sem serifa (Arial ou Helvetica); a Heros é o desenho
 % Helvetica do TeX Gyre: no LuaLaTeX do latexdiff, pelo fontspec, e no
 % pdflatex do TCC, pela qhv. Em 2026-11-15, nada mais em texto/ usava a
@@ -222,6 +226,33 @@
 }
 % \modo{nome do modo}{tecnologia}: o rótulo da linha, o modo em cima.
 \newcommand\modo[2]{\parbox[c]{2.7cm}{\scriptsize #1\par\footnotesize #2}}
+
+% O diagrama de bolinhas (fig:filtro-bolinhas): uma linha do tempo por
+% fluxo de eventos, o operador numa caixa entre a entrada e a saída
+% (Banken, Meijer e Gousios, 2018, p. 753). O índigo do núcleo marca a
+% busca que o switchMap cancela, e as hachuras, o valor velho, como na
+% fig:propagacao-quatro-modos.
+\tikzset{
+  bolinhas/.style={
+    x=0.95cm, y=1cm, >={Stealth[length=4pt]},
+    tempo/.style={->, semithick},
+    bola/.style={circle, draw=black, fill=white, semithick,
+      minimum size=15pt, inner sep=0pt, font=\scriptsize\ttfamily},
+    operador/.style={draw=black, rounded corners=1.5pt, fill=white,
+      minimum height=13pt, inner xsep=4.5pt, inner ysep=2.5pt,
+      font=\scriptsize\ttfamily},
+    liga/.style={->, densely dotted},
+    busca/.style={semithick},
+    cancela/.style={line width=1.4pt, cornucleo},
+    sobra/.style={densely dashed, black!50},
+    velho/.style={preaction={fill=white},
+      pattern={Lines[angle=45, distance=3.5pt, line width=0.4pt]},
+      pattern color=black!35},
+    nota/.style={font=\scriptsize, inner sep=1pt},
+    fluxo/.style={anchor=east, font=\scriptsize, align=right,
+      inner sep=0pt},
+  },
+}
 
 % O logo de cada tecnologia, pelo texto escrito na caixa, com 7,8 pt de altura,
 % um pouco acima do H do nome (6,5 pt), porque o logo, de contorno irregular,

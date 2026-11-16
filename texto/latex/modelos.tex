@@ -1373,6 +1373,13 @@ No Código \ref{code:filtro-combinacao}, a busca de
 resposta da anterior não chega à tela.
 O código não guarda em variável o temporizador da espera nem a busca em
 andamento: os dois ficam dentro dos operadores.
+A Figura \ref{fig:filtro-bolinhas} mostra o filtro num diagrama de bolinhas,
+com uma linha do tempo por fluxo e os eventos que entram e saem de cada
+operador \cite[p. 753]{banken2018}: o \texttt{switchMap} cancela a busca de \texttt{fl}
+quando chega \texttt{flu}, e, sem ele, a resposta de \texttt{fl} chegaria depois e ficaria
+na tela.
+O \texttt{map} e o \texttt{distinctUntilChanged} do Código ficam fora do desenho, porque não
+mudam o tempo.
 
 \begin{listing}[htbp]
 \caption{\label{code:filtro-combinacao}Um filtro de times com a espera depois da última tecla e o cancelamento da busca anterior, em RxJS.}
@@ -1424,6 +1431,70 @@ andamento: os dois ficam dentro dos operadores.
 \let\listagemalvo\undefined
 \fonte{adaptado de \textcite[p.~72-73]{meijer2012}.}
 \end{listing}
+
+\begin{figure}[htbp]
+\caption{\label{fig:filtro-bolinhas}O filtro de times no tempo, com a espera depois da última tecla e o cancelamento da busca anterior.}
+\centering
+\begin{tikzpicture}[bolinhas]
+  % Uma unidade é 100 ms; as linhas do tempo vão de 0 a 1,2 s.
+  \def\fim{12.5}
+
+  % As teclas: f e l, uma pausa, e u.
+  \node[fluxo] at (-0.3,0) {teclas};
+  \draw[tempo] (0,0) -- (\fim,0);
+  \foreach \t/\c in {1/f, 2/l, 6/u} \node[bola] (k\t) at (\t,0) {\c};
+  \draw[decorate, decoration={brace, amplitude=3pt}]
+    (2,0.4) -- node[nota, above=3pt] {300 ms sem tecla} (5,0.4);
+  \draw[decorate, decoration={brace, amplitude=3pt}]
+    (6,0.4) -- node[nota, above=3pt] {300 ms sem tecla} (9,0.4);
+
+  % O debounceTime deixa passar o termo 300 ms depois da última tecla.
+  \node[operador] at (7,-0.75) {debounceTime(300)};
+  \node[fluxo] at (-0.3,-1.5) {termo};
+  \draw[tempo] (0,-1.5) -- (\fim,-1.5);
+  \node[bola, minimum size=19pt] (t1) at (5,-1.5) {fl};
+  \node[bola, minimum size=19pt] (t2) at (9,-1.5) {flu};
+
+  % O switchMap abre uma busca por termo e cancela a anterior.
+  \node[operador] at (7,-2.25) {switchMap(buscar)};
+  % Uma caixa do tikz-timing por busca, do termo à resposta, um
+  % caractere por 50 ms; o
+  % 0.01Z de cada lado fecha as pontas. A de fl, que o switchMap
+  % cancela quando chega flu, segue tracejada até onde chegaria sem ele.
+  \node[fluxo] at (-0.3,-3.25) {buscas};
+  \timing[timing/xunit=0.475cm, timing/yunit=0.4cm,
+    timing/d/text/.style={scale=1, font=\scriptsize}]
+    at (5,-3.2) {0.01Z 8D{\texttt{fl}} 0.01Z};
+  \draw[sobra] (9,-3.0) -- (11.5,-3.0);
+  \draw[cancela] (8.86,-3.2) -- (9.14,-2.8) (8.86,-2.8) -- (9.14,-3.2);
+  \node[nota, anchor=south west, text=cornucleo] at (9.2,-2.95) {cancelada};
+  \timing[timing/xunit=0.475cm, timing/yunit=0.4cm,
+    timing/d/text/.style={scale=1, font=\scriptsize}]
+    at (9,-3.75) {0.01Z 3D{\texttt{flu}} 0.01Z};
+  \draw[liga] (t1) -- (5,-2.8);
+  \draw[liga] (t2) -- (9,-3.35);
+
+  % Os times: só a resposta de flu chega à tela.
+  \node[fluxo] at (-0.3,-4.6) {times};
+  \draw[tempo] (0,-4.6) -- (\fim,-4.6);
+  \node[bola] (r2) at (10.5,-4.6) {B};
+  \draw[liga] (10.5,-3.75) -- (r2);
+
+  % Sem o switchMap, a resposta de fl chega depois e fica na tela.
+  \node[fluxo] at (-0.3,-5.5) {times, sem\\o \texttt{switchMap}};
+  \draw[tempo, black!50] (0,-5.5) -- (\fim,-5.5);
+  \node[bola] at (10.5,-5.5) {B};
+  \node[bola, velho] (r1) at (11.5,-5.5) {A};
+  \draw[liga, black!50] (11.5,-3.0) -- (r1);
+
+  % Os valores das bolinhas das respostas.
+  \node[nota, anchor=north west, align=left] at (0,-6.1)
+    {\texttt{A}: Flamengo, Fluminense (a resposta de \texttt{fl})\\
+     \texttt{B}: Fluminense (a resposta de \texttt{flu})};
+\end{tikzpicture}
+
+\fonte{elaborado pelo autor, na forma de \textcite[p.~753]{banken2018}.}
+\end{figure}
 \section{Dimensões Cognitivas de Notações}
 \label{sec:dcs}
 As \glspl{dc}, propostas por \textcite[p. 443]{green1989}, tratam as
