@@ -65,7 +65,7 @@ a ausência do `toSorted`, ela não foi conferida.
 | `?.` e `??` | 11.ª (2020) | só nas implementações e nos scripts |
 | campos de classe e `#privados` | 13.ª (2022) | as implementações; `#privados` só em `interfaces-graficas/conformidade/tela.ts` |
 | `await` no nível do módulo | 13.ª (2022) | `texto/codigo/cronometro-sequencial.html` e `interfaces-graficas/conformidade.mts` |
-| `toSorted` | 14.ª (2023) | só `texto/codigo/precos-ordenados.ts`, que o compara com o `sort`, desde 2026-11-16 |
+| `toSorted` | 14.ª (2023) | `texto/codigo/precos-ordenados.ts`, que o compara com o `sort`, e `texto/codigo/precos-cadeia.ts`, desde 2026-11-16 |
 
 Ficam fora da ECMA-262: o `setTimeout`, o `addEventListener`, o
 `customElements` e o `EventSource`, que são do HTML e do DOM; o JSX; e
@@ -111,4 +111,6 @@ Criada em 2026-11-15, com o levantamento das edições, a decisão do autor
 de citar a edição em que entrou o recurso e a `lib` do `tsc` da listagem
 do `toSorted`. Em 2026-11-16, a listagem entrou no texto como
 `texto/codigo/precos-ordenados.ts`, a `ecma2023` no `refs.bib`, e a
-cópia da 14.ª edição subiu à raiz do acervo.
+cópia da 14.ª edição subiu à raiz do acervo. No mesmo dia, o `toSorted`
+entrou também na cadeia de `texto/codigo/precos-cadeia.ts`, conferida
+com o `tsc` na mesma `lib`.
