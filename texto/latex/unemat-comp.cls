@@ -103,6 +103,13 @@
 \def\@tamanhodotitulo{}
 \def\tamanhodosubtitulo#1#2{\def\@tamanhodosubtitulo{\fontsize{#1}{#2}\selectfont}}
 \def\@tamanhodosubtitulo{}
+% Na capa, o título e o subtítulo podem ter outro tamanho: em caixa mista
+% cabem maiores que nas maiúsculas da folha de rosto. Sem estes, a capa usa
+% os de lá.
+\def\tamanhodotitulodacapa#1#2{\def\@tamanhodotitulodacapa{\fontsize{#1}{#2}\selectfont}}
+\def\@tamanhodotitulodacapa{}
+\def\tamanhodosubtitulodacapa#1#2{\def\@tamanhodosubtitulodacapa{\fontsize{#1}{#2}\selectfont}}
+\def\@tamanhodosubtitulodacapa{}
 \def\vaodosubtitulo#1{\def\@vaodosubtitulo{#1}}  \vaodosubtitulo{1cm}
 \def\autor#1{\def\@autor{#1}}                   \autor{}
 \def\autorR#1{\def\@autorR{#1}}                 \autorR{}
@@ -847,6 +854,10 @@
   \textoC{1}{\@autor}%
   \vspace*{\stretch{4}}%
   {\edef\@larguradotitulo{\@larguradotitulodacapa}%
+   \ifx\@tamanhodotitulodacapa\@empty\else
+    \let\@tamanhodotitulo\@tamanhodotitulodacapa\fi
+   \ifx\@tamanhodosubtitulodacapa\@empty\else
+    \let\@tamanhodosubtitulo\@tamanhodosubtitulodacapa\fi
    \@blocodotitulo[\@firstofone]}%
   \vspace*{\stretch{9}}%
   \textoC{1}{\@cidade\ifx\@siglaestado\@empty\else\ - \@siglaestado\fi
