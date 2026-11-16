@@ -12,22 +12,32 @@
 # quando não tem o seu) e das árvores que o bin/gerar-versao.sh extrai em
 # texto/pdf/build/. Dentro do repositório, a busca para no checkout
 # principal, a pasta com o .git de diretório (o da worktree é arquivo), e
-# não pega o .venv de uma pasta acima dele. É a mesma busca do
-# site_do_venv() do bin/figura-no-latexdiff.py: mude as duas.
-use Cwd 'getcwd';
+# não pega o .venv de uma pasta acima dele. Uma cópia do texto/ fora do
+# repositório (a do git latexdiff, em /tmp) não alcança o .venv do
+# repositório: se a busca falha, vale o .venv da variável TCC_VENV, quando
+# ela existe, tornado absoluto, e o rc avisa quando ele não tem
+# site-packages. É a mesma busca do site_do_venv() do
+# bin/figura-no-latexdiff.py: mude as duas.
+use Cwd qw(getcwd abs_path);
 use File::Glob 'bsd_glob';
 {
   my $dir = getcwd();
+  my @site;
   while (1) {
-    my @site = grep { -d } map { bsd_glob("$dir/$_/lib/python3.*/site-packages") }
+    @site = grep { -d } map { bsd_glob("$dir/$_/lib/python3.*/site-packages") }
       ('.venv', 'texto/.venv');
-    if (@site) {
-      $ENV{PYTHONPATH} = join(':', $site[0], grep { length } $ENV{PYTHONPATH} // '');
-      last;
-    }
-    last if -d "$dir/.git" || $dir eq '/' || $dir eq '';
+    last if @site || -d "$dir/.git" || $dir eq '/' || $dir eq '';
     $dir =~ s{/[^/]*$}{};
   }
+  my $venv = $ENV{TCC_VENV} // '';
+  if (!@site && length $venv) {
+    # O caminho entra no padrão do glob: os metacaracteres dele vão escapados.
+    (my $base = abs_path($venv) // $venv) =~ s/([\\\[\]{}*?~])/\\$1/g;
+    @site = grep { -d } bsd_glob("$base/lib/python3.*/site-packages");
+    warn "latexmkrc: TCC_VENV=$venv sem lib/python3.*/site-packages\n" unless @site;
+  }
+  $ENV{PYTHONPATH} = join(':', $site[0], grep { length } $ENV{PYTHONPATH} // '')
+    if @site;
 }
 
 # O PDF vai para texto/pdf/, e os auxiliares, para texto/pdf/auxiliares/,

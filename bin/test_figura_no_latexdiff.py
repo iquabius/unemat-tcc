@@ -596,15 +596,124 @@ class Texto(unittest.TestCase):
         self.assertEqual(pintadas("node {a b\nc}"), "node {\\X{a b}\n\\X{c}}")
 
 
+LATEXMKRC = Path(__file__).resolve().parent.parent / "texto/latex/latexmkrc"
+
+
 class Venv(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
         self.raiz = Path(self.tmp.name).resolve()
         self.site = self.raiz / ".venv/lib/python3.13/site-packages"
         self.site.mkdir(parents=True)
+        # O TCC_VENV de quem roda os testes não entra nas buscas.
+        self.ambiente = {k: v for k, v in os.environ.items()
+                         if k not in ("TCC_VENV", "PYTHONPATH")}
+        self.tcc_venv = os.environ.pop("TCC_VENV", None)
 
     def tearDown(self):
+        os.environ.pop("TCC_VENV", None)
+        if self.tcc_venv is not None:
+            os.environ["TCC_VENV"] = self.tcc_venv
         self.tmp.cleanup()
+
+    def copia_fora(self):
+        """Uma cópia do texto/ fora do repositório e de qualquer .venv,
+        como a do git latexdiff em /tmp."""
+        copia = self.raiz / "fora/copia/texto/latex"
+        copia.mkdir(parents=True)
+        (self.raiz / "fora/.git").mkdir()  # a busca para antes do .venv da raiz
+        return copia
+
+    def pythonpath_do_rc(self, cwd, **ambiente):
+        """O PYTHONPATH que o texto/latex/latexmkrc deixa, lido em cwd."""
+        try:
+            saida = subprocess.run(
+                ["perl", "-e", 'do $ARGV[0] or die $@ || $!; print $ENV{PYTHONPATH} // ""',
+                 str(LATEXMKRC)],
+                cwd=cwd, env=dict(self.ambiente, **ambiente),
+                capture_output=True, text=True, check=True)
+        except FileNotFoundError:
+            self.skipTest("sem perl")
+        return saida.stdout
+
+    def test_copia_fora_usa_o_tcc_venv(self):
+        copia = self.copia_fora()
+        self.assertIsNone(fd.site_do_venv(copia))
+        os.environ["TCC_VENV"] = str(self.raiz / ".venv")
+        self.assertEqual(fd.site_do_venv(copia), str(self.site))
+
+    def test_venv_achado_vence_o_tcc_venv(self):
+        outro = self.raiz / "outro/lib/python3.13/site-packages"
+        outro.mkdir(parents=True)
+        os.environ["TCC_VENV"] = str(self.raiz / "outro")
+        self.assertEqual(fd.site_do_venv(self.raiz / "outro"), str(self.site))
+
+    def test_tcc_venv_sem_site_packages_none_com_aviso(self):
+        copia = self.copia_fora()
+        os.environ["TCC_VENV"] = str(self.raiz / "fora")
+        erro = io.StringIO()
+        with contextlib.redirect_stderr(erro):
+            self.assertIsNone(fd.site_do_venv(copia))
+        self.assertIn("TCC_VENV=", erro.getvalue())
+
+    def test_tcc_venv_relativo_sai_absoluto(self):
+        # O motor roda noutro diretório: o caminho relativo não serviria lá.
+        copia = self.copia_fora()
+        original = os.getcwd()
+        os.chdir(self.raiz / "fora")
+        try:
+            os.environ["TCC_VENV"] = "../.venv"
+            self.assertEqual(fd.site_do_venv(copia), str(self.site))
+        finally:
+            os.chdir(original)
+
+    def venv_com_colchete(self):
+        site = self.raiz / "a[1]/.venv/lib/python3.13/site-packages"
+        site.mkdir(parents=True)
+        return site
+
+    def test_tcc_venv_com_colchete(self):
+        site = self.venv_com_colchete()
+        os.environ["TCC_VENV"] = str(site.parents[2])
+        self.assertEqual(fd.site_do_venv(self.copia_fora()), str(site))
+
+    def test_rc_copia_fora_usa_o_tcc_venv(self):
+        copia = self.copia_fora()
+        self.assertEqual(self.pythonpath_do_rc(copia), "")
+        self.assertEqual(
+            self.pythonpath_do_rc(copia, TCC_VENV=str(self.raiz / ".venv")),
+            str(self.site))
+
+    def test_rc_tcc_venv_relativo_sai_absoluto(self):
+        copia = self.copia_fora()  # raiz/fora/copia/texto/latex
+        self.assertEqual(
+            self.pythonpath_do_rc(copia, TCC_VENV="../../../../.venv"),
+            str(self.site))
+
+    def test_rc_tcc_venv_com_colchete(self):
+        site = self.venv_com_colchete()
+        self.assertEqual(
+            self.pythonpath_do_rc(self.copia_fora(), TCC_VENV=str(site.parents[2])),
+            str(site))
+
+    def test_rc_tcc_venv_sem_site_packages_avisa(self):
+        copia = self.copia_fora()
+        try:
+            saida = subprocess.run(
+                ["perl", "-e", 'do $ARGV[0] or die $@ || $!', str(LATEXMKRC)],
+                cwd=copia, env=dict(self.ambiente, TCC_VENV=str(self.raiz / "fora")),
+                capture_output=True, text=True, check=True)
+        except FileNotFoundError:
+            self.skipTest("sem perl")
+        self.assertIn("TCC_VENV=", saida.stderr)
+
+    def test_rc_venv_achado_vence_o_tcc_venv(self):
+        outro = self.raiz / "outro/lib/python3.13/site-packages"
+        outro.mkdir(parents=True)
+        self.assertEqual(
+            self.pythonpath_do_rc(self.raiz, TCC_VENV=str(self.raiz / "outro"),
+                                  PYTHONPATH="/x"),
+            str(self.site) + ":/x")
 
     def test_acha_o_venv_subindo_das_pastas(self):
         worktree = self.raiz / ".claude/worktrees/ramo/bin"

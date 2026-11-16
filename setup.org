@@ -115,16 +115,29 @@ Em outra distro só muda o gerenciador — os nomes CTAN são os mesmos.
    passam ao =latexminted=. Ele procura o =.venv= subindo do diretório em que o
    latexmk roda, em cada pasta e no =texto/= dela, até o checkout
    principal, e por isso uma worktree em =.claude/worktrees/= sem =.venv=
-   próprio usa o do checkout principal.
+   próprio usa o do checkout principal. Uma cópia do =texto/= fora do
+   repositório (em =/tmp=, por exemplo) não alcança subindo o =.venv= do
+   repositório, e para ela vale o =.venv= da variável =TCC_VENV=, quando
+   a busca falha e a cópia traz o rc que a lê; com a variável sem
+   /site-packages/, o rc avisa. Na raiz do checkout principal, para que
+   a variável fique no ambiente (o =readme.org= a passa só no comando do
+   =git latexdiff=):
+
+   #+begin_src fish
+   set -Ux TCC_VENV $PWD/texto/.venv
+   #+end_src
+
    O =bin/gerar-versao.sh= passa o rc ao latexmk (=-r=), para a árvore de
    um commit que ainda não o tem. O motor chamado direto não lê o rc e
    para no estilo; o =bin/figura-no-latexdiff.py=, que chama assim o
    pdflatex ou o lualatex para conferir as figuras do =latexdiff=, faz a
-   mesma busca, e o =bin/listagem-no-latexdiff.py=, que pinta as
-   listagens do =latexdiff= com o Pygments que o TeX Live traz ao lado
-   do =latexminted=, a reusa para achar o estilo. O =git latexdiff= do
-   =readme.org= compila em =/tmp=, fora do alcance da busca, e leva o
-   =PYTHONPATH= no comando.
+   mesma busca, a partir da pasta =bin/= dele, e o
+   =bin/listagem-no-latexdiff.py=, que pinta as listagens do =latexdiff=
+   com o Pygments que o TeX Live traz ao lado do =latexminted=, a reusa
+   para achar o estilo; o =TCC_VENV= vale também ali, quando a busca a
+   partir de =bin/= falha. O =git latexdiff= do =readme.org= compila em
+   =/tmp=, fora do alcance da busca do rc, e leva o =TCC_VENV= no
+   comando.
 
    Conferir que o =.venv= tem o estilo (quem prova o resto é a compilação
    da seção 2, conferida pela seção 4):

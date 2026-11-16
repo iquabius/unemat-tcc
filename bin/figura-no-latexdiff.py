@@ -770,16 +770,30 @@ def site_do_venv(inicio):
     texto/latex/src_code.sty; sem ele no PYTHONPATH, o latexminted para
     ("Pygments style ... was not found"). Da worktree sem .venv, a busca
     chega ao do checkout principal, e para nele, a pasta com o .git de
-    diretório. Mudar uma busca é mudar as duas."""
-    for pasta in [Path(inicio).resolve(), *Path(inicio).resolve().parents]:
-        site = sorted(p for venv in (".venv", "texto/.venv")
-                      for p in pasta.glob(f"{venv}/lib/python3.*/site-packages")
+    diretório. Se a busca falha, vale o .venv da variável TCC_VENV, quando
+    ela existe, tornado absoluto, porque o motor roda noutro diretório; sem
+    site-packages nele, um aviso no stderr. Mudar uma busca é mudar as
+    duas."""
+    def sites(venvs):
+        return sorted(p for venv in venvs
+                      for p in venv.glob("lib/python3.*/site-packages")
                       if p.is_dir())
+
+    for pasta in [Path(inicio).resolve(), *Path(inicio).resolve().parents]:
+        site = sites([pasta / ".venv", pasta / "texto/.venv"])
         if site:
             return str(site[0])
         if (pasta / ".git").is_dir():
-            return None
-    return None
+            break
+    venv = os.environ.get("TCC_VENV")
+    if not venv:
+        return None
+    site = sites([Path(venv).resolve()])
+    if not site:
+        print("figura-no-latexdiff.py: TCC_VENV=%s sem lib/python3.*/site-packages"
+              % venv, file=sys.stderr)
+        return None
+    return str(site[0])
 
 
 def compilador(diretorios, motor="pdflatex"):
