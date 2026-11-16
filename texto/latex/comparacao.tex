@@ -1,6 +1,5 @@
 \section{Delineamento}
 \label{sec:delineamento}
-
 Quanto aos objetivos, a pesquisa é \emph{exploratória}: busca compreensão nova
 \notamudou{O projeto também classificava a pesquisa como exploratória, com Leal (2011), e de natureza aplicada; \textbf{a natureza sai}.}
 e gera ideias e hipóteses para outras pesquisas \cite[p. 135]{runeson2009}.
@@ -16,8 +15,7 @@ pode ser descritivo, exploratório ou avaliativo \cite[p. 11:6]{stol2018}.
 Quanto aos meios, o trabalho é uma avaliação analítica e qualitativa, pelas
 \glspl{dc}, de implementações de um mesmo conjunto de interfaces.
 \subsection{As interfaces e as exigências de coordenação}
-\label{sec:as-interfaces-e-as-exigencias-de-coordenacao}
-
+\label{sec:interfaces}
 O conjunto de interfaces é um \gls{benchmark}, como os \emph{benchmarks} de
 resultado qualitativo do projeto de linguagens \cite[p. 35]{erdweg2015},
 entre os quais está o 7GUIs \cite[p. 8:20]{lu2021}.
@@ -30,7 +28,7 @@ Aqui, as técnicas são os \glspl{modelo-prog}, e a medida, a avaliação pelas
 A representatividade da amostra é desejável, mas a escolha das interfaces,
 pelas \glspl{exigencia} que cada uma traz, e a comparação entre os
 \glspl{modelo-prog} têm prioridade.
-\notamudou{As seções do projeto sobre a revisão do JavaScript, o processamento de listas e a coordenação de eventos \textbf{saem}; no lugar delas vêm as DCs, na seção \ref{sec:as-dimensoes}, e a análise de cada interface.}
+\notamudou{As seções do projeto sobre a revisão do JavaScript, o processamento de listas e a coordenação de eventos \textbf{saem}; no lugar delas vêm as DCs, na seção \ref{sec:dimensoes}, e a análise de cada interface.}
 
 Das cinco interfaces, três adaptam casos do 7GUIs: o Contador, o \emph{Counter}; a
 Reserva de Passagem, o \emph{Flight Booker}, com a viagem de ônibus no lugar do
@@ -77,8 +75,7 @@ derivado por um grafo que o usuário escreve, estado compartilhado entre a
 grade e a barra e lista derivada).
 \end{description}
 \subsection{As tecnologias e os passos}
-\label{sec:as-tecnologias-e-os-passos}
-
+\label{sec:tecnologias}
 O \gls{nucleo} tem quatro \glspl{tecnologia}, o Web Component, o Lit, o
 React e o Solid, que implementam as cinco interfaces na primeira e na segunda
 \gls{rodada} (Figura \ref{fig:grade-do-nucleo}).
@@ -312,8 +309,7 @@ No último passo, o RxJS leva os derivados do React aos combinadores, em que a
 dependência se escreve com operadores sobre \glspl{fluxo-eventos} que
 nomeiam as fontes, como o \texttt{combineLatest} \cite{reactivex2026}.
 \subsection{As rodadas}
-\label{sec:as-rodadas}
-
+\label{sec:rodadas}
 A avaliação se faz em três \glspl{rodada}, cada uma mais estreita que a
 anterior, como as de \textcite[p. 3]{kiss2014}: a primeira responde à
 \pergunta{p1}{P1}{pelas \glspl{dc}, como difere a usabilidade da notação do código de interfaces gráficas entre modelos de programação que respondem à combinação de fluxos de eventos e ao gerenciamento de estado de modos que vão do imperativo ao declarativo?}, e a segunda e a terceira, à \pergunta{p11}{P1.1}{Como muda essa diferença quando o código cresce, com funcionalidades e requisitos de combinação de fluxos de eventos acrescentados a cada interface, iguais nas quatro tecnologias?} e à \pergunta{p12}{P1.2}{E como ela muda quando o código estendido se refatora, sem mudar o comportamento, um modo de cada vez, até o estado e a tela escritos sobre fluxos de eventos?}.
@@ -545,8 +541,7 @@ Também ficam a lista de contadores, a reordenação dos contadores e a duraçã
 da viagem, as únicas mudanças que trazem a remoção com a identidade dos que
 ficam, o arraste com a alternativa pelos botões e a ligação nos dois sentidos.
 \subsection{Os controles e o teste de conformidade}
-\label{sec:os-controles-e-o-teste-de-conformidade}
-
+\label{sec:conformidade}
 Seis coisas poderiam diferenciar as implementações sem ser o
 \gls{modelo-prog} nem a \gls{notacao}, e as seis ficam fixas: a linguagem,
 a especificação, as dependências, o domínio, a aparência e as versões.
@@ -611,15 +606,14 @@ junto do componente, no próprio código que monta a tela.
 Também não chega às dependências ocultas que \textcite[p. 342]{green2006}
 acham no sistema formado pelo \gls{html} e pelo \gls{css}.
 \subsection{A avaliação}
-\label{sec:a-avaliacao}
-
+\label{sec:avaliacao}
 A avaliação cabe ao autor, que examina o código das implementações dimensão a
 dimensão, sem participantes, pelas \glspl{dc}, apresentadas na seção
 \ref{sec:dcs}.
 
 Em cada \gls{rodada}, a avaliação percorre as 14 \glspl{dc} da lista
 completa \cite[p. 115-118]{blackwell2003}, definidas na seção
-\ref{sec:as-dimensoes}, e não um subconjunto escolhido antes, porque a escolha
+\ref{sec:dimensoes}, e não um subconjunto escolhido antes, porque a escolha
 prévia pode atrapalhar, e o conjunto inteiro traz resultados inesperados e
 úteis \cite[p. 332]{blackwell2001}.
 Para a análise, o trabalho as agrupa pelo que descrevem.
@@ -824,7 +818,7 @@ cada mudança.
 Atribuir as diferenças aos passos supõe que eles se somam, o que só o quadrado
 do React, do Solid e dos dois com RxJS testa, na terceira \gls{rodada}.
 \subsection{As dimensões}
-\label{sec:as-dimensoes}
+\label{sec:dimensoes}
 Cada uma das 14 \glspl{dc} vem abaixo com a definição curta e a explicação
 de \textcite[p. 115-118]{blackwell2003}, na ordem do agrupamento de “A
 avaliação”, com a página de cada uma.

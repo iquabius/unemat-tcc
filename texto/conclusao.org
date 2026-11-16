@@ -5,6 +5,9 @@ Blá blá blá…
 # usabilidade e _________ (não encontrei a palavra).
 
 * Considerações finais
+  :PROPERTIES:
+  :CUSTOM_ID: sec:consideracoes
+  :END:
   @@latex:\notaproxima{Trecho vindo da introdução no corte de outubro de 2026, ainda por integrar a esta seção.}@@
   Uma forma de conferir as conclusões de quem avalia é compará-las com as
   respostas dos usuários, como no estudo de

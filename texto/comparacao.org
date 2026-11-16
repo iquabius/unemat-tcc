@@ -5,6 +5,9 @@
 # header-args is needed to use src_js{} for inline source code
 
 * Delineamento
+  :PROPERTIES:
+  :CUSTOM_ID: sec:delineamento
+  :END:
 
   Quanto aos objetivos, a pesquisa é /exploratória/: busca compreensão nova
   @@latex:\notamudou{O projeto também classificava a pesquisa como exploratória, com Leal (2011), e de natureza aplicada; \textbf{a natureza sai}.}@@
@@ -22,6 +25,9 @@
   [[glspl:dc]], de implementações de um mesmo conjunto de interfaces.
 
 ** As interfaces e as exigências de coordenação
+   :PROPERTIES:
+   :CUSTOM_ID: sec:interfaces
+   :END:
 
   O conjunto de interfaces é um [[gls:benchmark]], como os /benchmarks/ de
   resultado qualitativo do projeto de linguagens [[cite:erdweg2015][p. 35]],
@@ -35,7 +41,7 @@
   A representatividade da amostra é desejável, mas a escolha das interfaces,
   pelas [[glspl:exigencia]] que cada uma traz, e a comparação entre os
   [[glspl:modelo-prog]] têm prioridade.
-  @@latex:\notamudou{As seções do projeto sobre a revisão do JavaScript, o processamento de listas e a coordenação de eventos \textbf{saem}; no lugar delas vêm as DCs, na seção \ref{sec:as-dimensoes}, e a análise de cada interface.}@@
+  @@latex:\notamudou{As seções do projeto sobre a revisão do JavaScript, o processamento de listas e a coordenação de eventos \textbf{saem}; no lugar delas vêm as DCs, na seção \ref{sec:dimensoes}, e a análise de cada interface.}@@
 
   Das cinco interfaces, três adaptam casos do 7GUIs: o Contador, o /Counter/; a
   Reserva de Passagem, o /Flight Booker/, com a viagem de ônibus no lugar do
@@ -81,6 +87,9 @@
     grade e a barra e lista derivada).
 
 ** As tecnologias e os passos
+   :PROPERTIES:
+   :CUSTOM_ID: sec:tecnologias
+   :END:
 
   O [[gls:nucleo]] tem quatro [[glspl:tecnologia]], o Web Component, o Lit, o
   React e o Solid, que implementam as cinco interfaces na primeira e na segunda
@@ -321,6 +330,9 @@
   nomeiam as fontes, como o =combineLatest= cite:reactivex2026.
 
 ** As rodadas
+   :PROPERTIES:
+   :CUSTOM_ID: sec:rodadas
+   :END:
 
   A avaliação se faz em três [[glspl:rodada]], cada uma mais estreita que a
   anterior, como as de [[textcite:kiss2014][p. 3]]: a primeira responde à
@@ -554,6 +566,9 @@
   ficam, o arraste com a alternativa pelos botões e a ligação nos dois sentidos.
 
 ** Os controles e o teste de conformidade
+   :PROPERTIES:
+   :CUSTOM_ID: sec:conformidade
+   :END:
 
   Seis coisas poderiam diferenciar as implementações sem ser o
   [[gls:modelo-prog]] nem a [[gls:notacao]], e as seis ficam fixas: a linguagem,
@@ -618,6 +633,9 @@
   acham no sistema formado pelo [[gls:html]] e pelo [[gls:css]].
 
 ** A avaliação
+   :PROPERTIES:
+   :CUSTOM_ID: sec:avaliacao
+   :END:
 
   A avaliação cabe ao autor, que examina o código das implementações dimensão a
   dimensão, sem participantes, pelas [[glspl:dc]], apresentadas na seção
@@ -625,7 +643,7 @@
 
   Em cada [[gls:rodada]], a avaliação percorre as 14 [[glspl:dc]] da lista
   completa [[cite:blackwell2003][p. 115-118]], definidas na seção
-  ref:sec:as-dimensoes, e não um subconjunto escolhido antes, porque a escolha
+  ref:sec:dimensoes, e não um subconjunto escolhido antes, porque a escolha
   prévia pode atrapalhar, e o conjunto inteiro traz resultados inesperados e
   úteis [[cite:blackwell2001][p. 332]].
   Para a análise, o trabalho as agrupa pelo que descrevem.
@@ -836,7 +854,7 @@
 
 ** As dimensões
    :PROPERTIES:
-   :CUSTOM_ID: sec:as-dimensoes
+   :CUSTOM_ID: sec:dimensoes
    :END:
 
   Cada uma das 14 [[glspl:dc]] vem abaixo com a definição curta e a explicação
