@@ -299,13 +299,16 @@ class Listagens(unittest.TestCase):
         self.assertEqual(saida.count("{1}{}{1}{+}{43}{}%"), 2)
 
     def test_bloco_acrescentado_sem_fim_nao_marca_a_listagem(self):
+        # O bloco que a varredura deixasse sem o \DIFaddend não vale, com
+        # o \DIFaddbegin antes da listagem e nenhuma marca depois.
+        self.assertFalse(ld.dentro_de_acrescimo([(0, "begin")], 10))
+        self.assertTrue(ld.dentro_de_acrescimo([(0, "begin"), (20, "end")], 10))
         # As formas que o latexdiff 1.4.0 deu em 2026-11-16 ao \mintinline
         # acrescentado com delimitador, cujo código ele põe no \DIFadd, e a
         # duas entradas iguais com \{ nas opções do \lstinline e uma marca
         # no código, sozinha ou com outra depois da listagem. A varredura
-        # que lesse o primeiro código além do \DIFaddend, ou contasse a
-        # chave escapada, deixaria o bloco sem fim ou fecharia um falso; a
-        # listagem que não mudou fica.
+        # lê as três sem engolir nem inventar marca, e a listagem que não
+        # mudou fica.
         minted = "\n\n\\begin{minted}[]{js}\nf(1);\n\\end{minted}\n"
         lst = "Use \\lstinline[basicstyle={\\ttfamily\\def\\foo{\\{}}]"
         for antes, depois in (
@@ -315,6 +318,21 @@ class Listagens(unittest.TestCase):
                 (lst + "|\\DIFaddbegin| aqui.", "\n" + lst + "|\\DIFaddend| aqui.\n")):
             tex = DOC % (antes + minted + depois)
             self.assertEqual(ld.listagens(tex, self.pygments), tex, antes + depois)
+
+    def test_mintinline_acrescentado_no_bloco_nao_tira_a_marca(self):
+        # As formas que o latexdiff 1.4.0 deu em 2026-11-16 à listagem nova
+        # com um \mintinline com delimitador acrescentado depois e antes
+        # dela, no mesmo bloco: o código dele vai no \DIFadd, e a barra
+        # invertida do \DIFadd não é delimitador.
+        minted = "\\begin{minted}[]{js}\nf(1);\n\\end{minted}\n"
+        for bloco in (
+                "\\DIFaddbegin " + minted + "\\DIFadd{Use }\\mintinline{js}"
+                "\\DIFadd{|h| aqui.\n}\n\n\\DIFaddend Texto dois.\n",
+                "Texto um \\DIFaddbegin \\DIFadd{com }\\mintinline{js}"
+                "\\DIFadd{|f(x)| aqui.\n}\n\n" + minted + "\\DIFaddend \n\nB.\n"):
+            corpo = ld.listagens(DOC % bloco, self.pygments).split("\\begin{document}")[1]
+            self.assertIn("\\DIFlstnova{DIFlst1}%", corpo, bloco)
+            self.assertNotIn("\\begin{minted}", corpo, bloco)
 
     def test_minted_novo_sem_linha_ou_sem_lexer_fica_como_veio(self):
         vazia = "\\DIFaddbegin \\begin{minted}[]{js}\n\\end{minted}\n\\DIFaddend "

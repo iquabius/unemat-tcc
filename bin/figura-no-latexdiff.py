@@ -169,19 +169,21 @@ DIFANCORA = "\\providecommand{\\difancora}[1]{}\n"
 # nome do comando, que o TeX pula, depois das opções e da linguagem e
 # antes do código. As opções podem ter chaves em qualquer profundidade,
 # com o ] dentro delas, e quebras de linha (depois_das_opcoes()). O
-# delimitador não é espaço, só não pode ser letra colado ao nome do
-# comando, de que ela faria parte, e não é [ no \lstinline e no \Verb,
-# em que o [ abre as opções. O código do \verb, do \lstinline e do \Verb
-# acaba na mesma linha, e o do \mintinline pode passar dela, como o
-# pdflatex aceita (conferido em 2026-11-15).
+# delimitador não é espaço nem a barra invertida, que no .tex do
+# latexdiff começa uma marca (o \mintinline{js}\DIFadd{|x|} do código
+# acrescentado), só não pode ser letra colado ao nome do comando, de que
+# ela faria parte, e não é [ no \lstinline e no \Verb, em que o [ abre as
+# opções. O código do \verb, do \lstinline e do \Verb acaba na mesma
+# linha, e o do \mintinline pode passar dela, como o pdflatex aceita
+# (conferido em 2026-11-15).
 ESPACO = r"[ \t]*(?:\n[ \t]*)?"
 ESPACOS = re.compile(ESPACO)
 NOME_VERB = re.compile(
     r"\\(?:(?P<verb>verb)|(?P<estrela>Verb)|lstinline|(?P<mint>mintinline))(?![a-zA-Z])")
-CODIGO_VERB = re.compile(r"\*?(?P<d>[^\s*])[^\n]*?(?P=d)")
-CODIGO_LST = re.compile(r"(?:(?P<chave>\{)|(?P<e>[^\s{\[])[^\n]*?(?P=e))")
+CODIGO_VERB = re.compile(r"\*?(?P<d>[^\s*\\])[^\n]*?(?P=d)")
+CODIGO_LST = re.compile(r"(?:(?P<chave>\{)|(?P<e>[^\s{\[\\])[^\n]*?(?P=e))")
 LINGUAGEM = re.compile(rf"\{{[^}}\n]*\}}{ESPACO}")
-CODIGO_MINT = re.compile(r"(?:(?P<mchave>\{)|(?P<f>[^\s{])[\s\S]*?(?P=f))")
+CODIGO_MINT = re.compile(r"(?:(?P<mchave>\{)|(?P<f>[^\s{\\])[\s\S]*?(?P=f))")
 
 
 def depois_das_opcoes(texto, k):

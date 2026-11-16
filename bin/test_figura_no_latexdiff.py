@@ -274,10 +274,12 @@ class Alterada(unittest.TestCase):
     def test_codigo_em_linha_ate_onde_o_latex_o_aceita(self):
         achados = [m.span() for m in fd.VERB.finditer(
             "\\verbx|a| \\lstinline{a\nb} \\verb|a\nb| \\lstinlinex|a|"
-            " \\lstinline\n\n|a| \\Verb\n\n|a|")]
+            " \\lstinline\n\n|a| \\Verb\n\n|a|"
+            " \\mintinline{js}\\DIFadd{|g(x)| }\\DIFaddend")]
         # O \verbx e o \lstinlinex são outros comandos; o \lstinline e o
         # \verb não passam da linha, e a linha vazia fecha o parágrafo
-        # antes do código.
+        # antes do código. A barra invertida do \DIFadd que o latexdiff põe
+        # no código do \mintinline acrescentado não é delimitador.
         self.assertEqual(achados, [])
 
     def test_linha_em_branco_no_no_e_mudanca(self):
