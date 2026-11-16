@@ -164,14 +164,19 @@ CAMINHOS = re.compile(r"\\graphicspath\{((?:\{[^}]*\})*)\}")
 DIFANCORA = "\\providecommand{\\difancora}[1]{}\n"
 # O começo do código em linha: o \verb inteiro, com o delimitador que ele
 # escolhe, e o \lstinline e o \mintinline até a chave que abre o código ou
-# até o fim do código entre o delimitador que escolhem. O espaço depois do
-# nome do comando, que o TeX pula, e o de antes do código, que o minted
-# aceita, podem vir.
+# até o fim do código entre o delimitador que escolhem. Podem vir espaços,
+# com uma quebra de linha no meio, depois do nome do comando, que o TeX
+# pula, depois das opções e da linguagem e antes do código. O código do
+# \verb e do \lstinline acaba na mesma linha, e o do \mintinline pode
+# passar dela, como o pdflatex aceita (conferido em 2026-11-15).
+ESPACO = r"[ \t]*(?:\n[ \t]*)?"
 INICIO_VERB = re.compile(
-    r"\\verb[ \t]*\*?(?P<d>[^a-zA-Z\s*])[^\n]*?(?P=d)"
-    r"|\\(?:lstinline[ \t]*(?:\[[^\]\n]*\][ \t]*)?"
-    r"|mintinline[ \t]*(?:\[[^\]\n]*\][ \t]*)?\{[^}\n]*\}[ \t]*)"
-    r"(?:(?P<chave>\{)|(?P<e>[^a-zA-Z\s{\[])[^\n]*?(?P=e))")
+    rf"\\verb{ESPACO}\*?(?P<d>[^a-zA-Z\s*])[^\n]*?(?P=d)"
+    rf"|\\lstinline{ESPACO}(?:\[[^\]\n]*\]{ESPACO})?"
+    r"(?:(?P<chave>\{)|(?P<e>[^a-zA-Z\s{\[])[^\n]*?(?P=e))"
+    rf"|\\mintinline{ESPACO}(?:\[[^\]\n]*\]{ESPACO})?"
+    rf"\{{[^}}\n]*\}}{ESPACO}"
+    r"(?:(?P<mchave>\{)|(?P<f>[^a-zA-Z\s{\[])[\s\S]*?(?P=f))")
 
 
 @dataclasses.dataclass(frozen=True)
@@ -189,20 +194,21 @@ class EmLinha:
 
 
 class CodigoEmLinha:
-    """O código em linha, numa linha só, com o match() e o finditer() de
-    uma regex. O código entre chaves acaba na chave que fecha a que o abre,
-    contadas as do meio em qualquer profundidade, e não se acha sem ela na
-    mesma linha."""
+    """O código em linha, com o match() e o finditer() de uma regex. O
+    código entre chaves acaba na chave que fecha a que o abre, contadas as
+    do meio em qualquer profundidade, e não se acha sem ela: no
+    \\lstinline, na mesma linha; no \\mintinline, em qualquer linha."""
 
     def _fim(self, texto, m):
         if m is None:
             return None
-        if m["chave"] is None:
+        if m["chave"] is None and m["mchave"] is None:
             return EmLinha(m.start(), m.end())
+        uma_linha = m["chave"] is not None
         nivel = 1
         for k in range(m.end(), len(texto)):
             c = texto[k]
-            if c == "\n":
+            if c == "\n" and uma_linha:
                 return None
             nivel += (c == "{") - (c == "}")
             if nivel == 0:
