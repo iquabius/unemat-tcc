@@ -92,6 +92,21 @@
 % \lingua{x}{y}{cor}: um quadrado de linguagem, pelo canto de cima.
 \newcommand\lingua[3]{\node[lingua, fill=#3] at (#1,#2) {};}
 
+% A figura 1 de Bainomugisha et al. (2013, p. 52:3), redesenhada em
+% texto/modelos.org (fig:grafo-var3): uma unidade é um pixel da página
+% renderizada (1545 px de largura), e o y cresce para baixo; as pontas
+% são triângulos cheios, e os textos, sem serifa, como na original.
+\tikzset{
+  bainomugisha/.style={x=0.02cm, y=-0.02cm, font=\sffamily,
+    >={Triangle[length=0.3cm, width=0.25cm]}},
+  bvalor/.style={circle, draw=black, line width=0.5pt,
+    minimum size=0.8cm, inner sep=0pt, font=\sffamily\small},
+  bnome/.style={font=\sffamily\scriptsize, inner sep=0pt, anchor=north},
+  bsoma/.style={draw=black, line width=0.5pt, minimum size=0.62cm,
+    inner sep=0pt, font=\sffamily\small},
+  bliga/.style={->, line width=0.5pt},
+}
+
 % As cores dos modelos de programação e os estilos das figuras do
 % delineamento, num lugar só: as figuras só citam os nomes.
 

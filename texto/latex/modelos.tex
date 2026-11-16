@@ -790,12 +790,36 @@ Na \gls{pr}, a ordem das atualizações não se escreve: o \gls{ambiente}
 propaga a alteração de um valor às computações que dependem dele e as
 recalcula na ordem do grafo de dependências, cada uma depois das que ela usa
 \cite[p. 52:4 e 52:7]{bainomugisha2013}.
+A Figura \ref{fig:grafo-var3} mostra o grafo da soma \texttt{var3 = var1 + var2}:
+\texttt{var3} depende de \texttt{var1} e de \texttt{var2}.
 As fontes descrevem também como essa \gls{propagacao} se executa.
 No modelo \emph{pull}, a computação que precisa do valor o busca na fonte, e no
 \emph{push}, a fonte envia o valor novo às computações que dependem dele~--- e há
 linguagens que combinam os dois \cite[p. 52:6-52:7]{bainomugisha2013}.
 Este trabalho não classifica os modos por essa execução, e sim pelo que o
 código escreve.
+
+\begin{figure}[htbp]
+\caption{\label{fig:grafo-var3}A dependência de \texttt{var3} em relação a \texttt{var1} e \texttt{var2}.}
+\centering
+\begin{tikzpicture}[bainomugisha]
+  \node[bvalor] (v1) at (626,318) {1};
+  \node[bnome] at (626,341) {var1};
+  \node[bvalor] (v2) at (626,431) {2};
+  \node[bnome] at (626,454) {var2};
+  \node[bsoma] (s) at (785,375) {+};
+  \node[bvalor] (v3) at (908,375) {3};
+  \node[bnome] at (908,398) {var3};
+
+  % Cada fonte sai na horizontal e desce, ou sobe, em diagonal até a
+  % soma, como na original.
+  \draw[bliga] (v1.east) -- (748,318) -- (s.north);
+  \draw[bliga] (v2.east) -- (748,431) -- (s.south);
+  \draw[bliga] (s.east) -- (v3.west);
+\end{tikzpicture}
+
+\fonte{\textcite[p.~52:3]{bainomugisha2013}.}
+\end{figure}
 
 Deixar a ordem a cargo da execução tem custo para quem programa.
 Nas entrevistas com 13 desenvolvedores iOS que usam o RxSwift, uma biblioteca
