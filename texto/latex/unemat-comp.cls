@@ -94,6 +94,11 @@
 \def\titulo#1{\def\@titulo{#1}}                 \titulo{}
 \def\subtitulo#1{\def\@subtitulo{#1}}           \subtitulo{}
 \def\larguradotitulo#1{\def\@larguradotitulo{#1}} \larguradotitulo{\textwidth}
+% Na capa, o título vai em caixa mista, mais estreito que nas maiúsculas da
+% folha de rosto, e quebra noutro lugar na mesma largura: sem esta, a capa
+% usa a \larguradotitulo.
+\def\larguradotitulodacapa#1{\def\@larguradotitulodacapa{#1}}
+\larguradotitulodacapa{\@larguradotitulo}
 \def\tamanhodotitulo#1#2{\def\@tamanhodotitulo{\fontsize{#1}{#2}\selectfont}}
 \def\@tamanhodotitulo{}
 \def\tamanhodosubtitulo#1#2{\def\@tamanhodosubtitulo{\fontsize{#1}{#2}\selectfont}}
@@ -749,12 +754,14 @@
 % lugar só: os tamanhos, a largura e o vão vêm do documento (\tamanhodotitulo,
 % \tamanhodosubtitulo, \larguradotitulo e \vaodosubtitulo). O \addvspace toma o
 % lugar do espaço do center, e o \nointerlineskip tira a entrelinha que o TeX
-% somaria a ele, para o vão ser o branco pedido.
-\newcommand{\@blocodotitulo}{%
- \textoT{\textbf{\MakeUppercase{\@titulo}}}%
+% somaria a ele, para o vão ser o branco pedido. O argumento opcional é a
+% caixa: em maiúsculas, como a folha de rosto pede (regimento, Anexo II,
+% II), e na capa, com \@firstofone, como o documento o escreve.
+\newcommand{\@blocodotitulo}[1][\MakeUppercase]{%
+ \textoT{\textbf{#1{\@titulo}}}%
  \ifthenelse{\equal{\@subtitulo}{}}{}{%
   \addvspace{\@vaodosubtitulo}%
-  \textoC{1}{\nointerlineskip\@tamanhodosubtitulo\textbf{\MakeUppercase{\@subtitulo}}}}}
+  \textoC{1}{\nointerlineskip\@tamanhodosubtitulo\textbf{#1{\@subtitulo}}}}}
 \newcommand{\textoF}[1]{\begin{minipage}[top]{12.0cm}#1\end{minipage}}
 \newcommand{\textoD}[1]{\margem{\begin{flushright}#1\end{flushright}}}
 \newcommand{\margemD}[1]{\hspace{3.5cm}\begin{minipage}[top]{10cm}#1\end{minipage}}
@@ -774,8 +781,16 @@
 % a do brasão da UFRN na capa dela; as cinco linhas, a 15 pt, ficam um pouco
 % mais baixas que ele, como lá. O estado, a secretaria e o departamento
 % entram só quando o documento os dá.
+%
+% A caixa segue a da capa de Machado (2015), já que o regimento, Anexo II,
+% I, não a fixa para a capa: o cabeçalho em versalete, com as maiúsculas em
+% 10 pt e as outras letras menores; o autor, o título e o subtítulo como o
+% documento os escreve, em Title Case; e o local com a sigla do estado,
+% separada por hífen, como nos endereços dos Correios ("Barra do Bugres -
+% MT").
 \def\estado#1{\def\@estado{#1}}                 \estado{}
 \def\secretaria#1{\def\@secretaria{#1}}         \secretaria{}
+\def\siglaestado#1{\def\@siglaestado{#1}}       \siglaestado{}
 \newlength{\alturadobrasao}\setlength{\alturadobrasao}{2.67cm}
 \newlength{\vaodobrasao}\setlength{\vaodobrasao}{0.25cm}
 \newlength{\@larguradobrasao}
@@ -785,7 +800,7 @@
 \newcommand{\@poelinhadacapa}[1]{%
  \ifx#1\@empty\else
   \ifx\@linhasdacapa\@empty\else\g@addto@macro\@linhasdacapa{\\}\fi
-  \g@addto@macro\@linhasdacapa{\MakeUppercase{#1}}%
+  \g@addto@macro\@linhasdacapa{#1}%
  \fi}
 \newcommand{\@nomeio}[1]{$\vcenter{\hbox{#1}}$}
 \newcommand{\@cabecalhodacapa}{%
@@ -803,7 +818,7 @@
  \par\noindent\makebox[\linewidth]{%
   \makebox[\@larguradobrasao][r]{\@nomeio{\usebox{\@brasaoesquerdo}}}%
   \hspace{\vaodobrasao}%
-  {\fontsize{10}{15}\selectfont
+  {\fontsize{10}{15}\selectfont\scshape
    \begin{tabular}{@{}c@{}}\@linhasdacapa\end{tabular}}%
   \hspace{\vaodobrasao}%
   \makebox[\@larguradobrasao][l]{\@nomeio{\usebox{\@brasaodireito}}}}\par}
@@ -827,11 +842,13 @@
  \begin{titlepage}%
   \@cabecalhodacapa%
   \vspace*{\stretch{3}}%
-  \textoC{1}{\MakeUppercase{\@autor}}%
+  \textoC{1}{\@autor}%
   \vspace*{\stretch{4}}%
-  \@blocodotitulo%
+  {\edef\@larguradotitulo{\@larguradotitulodacapa}%
+   \@blocodotitulo[\@firstofone]}%
   \vspace*{\stretch{9}}%
-  \textoC{1}{\MakeUppercase{\@cidade} \\ \@ano}%
+  \textoC{1}{\@cidade\ifx\@siglaestado\@empty\else\ - \@siglaestado\fi
+   \\ \@ano}%
  \end{titlepage}%
  \onehalfspacing%
  \normalfont%
