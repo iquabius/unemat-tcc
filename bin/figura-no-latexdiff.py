@@ -166,10 +166,13 @@ DIFANCORA = "\\providecommand{\\difancora}[1]{}\n"
 # figura no código em linha (\begin{tikzpicture}, o texto do nó).
 CHAVES = r"\{(?:[^{}\n]|\{(?:[^{}\n]|\{[^{}\n]*\})*\})*\}"
 # O código em linha, numa linha só: o \verb e o \lstinline, com o
-# delimitador que escolhem, e o \lstinline e o \mintinline com chaves.
+# delimitador que escolhem, e o \lstinline e o \mintinline com chaves. O
+# espaço depois do nome do comando, que o TeX pula, e o de antes do
+# código, que o minted aceita, podem vir.
 VERB = re.compile(
-    r"\\verb\*?(?P<d>[^a-zA-Z\s*])[^\n]*?(?P=d)"
-    r"|\\(?:lstinline(?:\[[^\]\n]*\])?|mintinline(?:\[[^\]\n]*\])?\{[^}\n]*\})"
+    r"\\verb[ \t]*\*?(?P<d>[^a-zA-Z\s*])[^\n]*?(?P=d)"
+    r"|\\(?:lstinline[ \t]*(?:\[[^\]\n]*\][ \t]*)?"
+    r"|mintinline[ \t]*(?:\[[^\]\n]*\][ \t]*)?\{[^}\n]*\}[ \t]*)"
     r"(?:" + CHAVES + r"|(?P<e>[^a-zA-Z\s{\[])[^\n]*?(?P=e))")
 # Onde separar() parte a linha: antes de um \begin com algo antes dele e
 # depois de um \end com algo depois.

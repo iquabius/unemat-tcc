@@ -234,7 +234,9 @@ class Alterada(unittest.TestCase):
 
     def test_codigo_em_linha_com_figura_fica(self):
         exemplo = "|\\begin{tikzpicture}\\node{A};\\end{tikzpicture}|"
-        for comando in ("\\verb", "\\lstinline"):
+        # O espaço que o TeX pula depois do nome e o de antes do código.
+        for comando in ("\\verb", "\\lstinline", "\\verb ", "\\lstinline ",
+                        "\\mintinline{latex} "):
             tex = PREAMBULO + DOC + (
                 "\\DIFaddbegin " + comando + exemplo + "\n\\DIFaddend ") + FIM
             self.assertEqual(figuras(tex), tex, comando)
