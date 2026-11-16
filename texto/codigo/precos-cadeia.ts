@@ -8,12 +8,14 @@
 // desta pasta são os do par dos preços (decisão do autor de
 // 2026-11-15). O cupom no lugar do total dos preços positivos, em que
 // o filter não mudava a soma, e os comentários das linhas do filter e
-// do map são decisões do autor de 2026-11-15.
+// do map são decisões do autor de 2026-11-15. Os comentários da
+// listagem ficam sem cifrão, que o mathescape do src_code.sty leria
+// como matemática.
 
 // #region listagem
 const xs = [50.45, 0, 20.99, 3.44];
 const desconto = xs
-  .filter((x) => x >= 10) // a partir de R$ 10
+  .filter((x) => x >= 10) // 10 reais ou mais
   .map((x) => x * 0.1) // 10% de x
   .reduce((total, x) => total + x, 0);
 // #endregion listagem

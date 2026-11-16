@@ -684,7 +684,7 @@ superior que as recebem.
 \begin{minted}[]{typescript}
 const xs = [50.45, 0, 20.99, 3.44];
 const desconto = xs
-  .filter((x) => x >= 10) // a partir de R$ 10
+  .filter((x) => x >= 10) // 10 reais ou mais
   .map((x) => x * 0.1) // 10% de x
   .reduce((total, x) => total + x, 0);
 \end{minted}
