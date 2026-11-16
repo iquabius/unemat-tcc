@@ -53,6 +53,9 @@ filtro, e a margem esquerda cresce para as duas colunas de números do
 par, ou para a única da listagem sem par. O par ou a
 listagem apagada cujo minted tem opções, ou cuja linguagem não tem lexer
 no Pygments, fica como veio: a listagem montada aqui não leva as opções.
+Duas linhas vazias seguidas no código apagado, o latexdiff as escreve
+como uma só, e o número de antes das linhas seguintes fica uma abaixo do
+original.
 
 Protótipo em tmp/revisao/2026-11-14-cronometro-latexdiff/ do checkout
 principal, fora do git (a variante "vertical"), com os rótulos de
@@ -75,12 +78,18 @@ PREFIXO = "DIFPY"  # os comandos do Pygments, longe do \PYG do minted
 
 DOCUMENTO = re.compile(r"(?m)^\\begin\{document\}")
 PALAVRAS = re.compile(r"\w+|[^\w\s]")
+# Uma linha do código apagado, até o \end{minted} do bloco. A linha vazia,
+# o latexdiff 1.4.0 a escreve como "%DIFDELCMD < ", e a só de espaços, com
+# os espaços dela depois, cada uma seguida de uma linha vazia de verdade,
+# que não é do código; duas vazias seguidas, ele as escreve como uma só.
+LINHA_VELHA = (r"(?!%DIFDELCMD < \\end\{minted\}\n)"
+               r"(?:%DIFDELCMD <[ \t]*\n\n?|%DIFDELCMD < .*\n)")
 PAR = re.compile(
     r"\\DIFdelbegin %DIFDELCMD < \\begin\{minted\}(?P<op>\[[^\]\n]*\])?"
     r"\{(?P<lin>[\w+#.-]+)\}\n"
     # O código de cada lado para no primeiro \end{minted}: sem isso, o par
     # com outra coisa no bloco casava com o par seguinte e o engolia.
-    r"(?P<velho>(?:(?!%DIFDELCMD < \\end\{minted\}\n)%DIFDELCMD <(?: .*)?\n)*)"
+    rf"(?P<velho>(?:{LINHA_VELHA})*)"
     r"%DIFDELCMD < \\end\{minted\}\n(?:%DIFDELCMD < %%%\n)?"
     r"\\DIFdelend \\DIFaddbegin "
     r"(?:\\def\\listagemalvo\{(?P<alvo>[^{}\n]*)\}%DIF > ?\n)?"
@@ -94,7 +103,7 @@ PAR = re.compile(
 APAGADA = (
     r"%DIFDELCMD < \\begin\{minted\}(?P<aop>\[[^\]\n]*\])?"
     r"\{(?P<alin>[\w+#.-]+)\}\n"
-    r"(?P<avelho>(?:(?!%DIFDELCMD < \\end\{minted\}\n)%DIFDELCMD <(?: .*)?\n)*)"
+    rf"(?P<avelho>(?:{LINHA_VELHA})*)"
     r"%DIFDELCMD < \\end\{minted\}\n")
 COMBINADA = re.compile(f"(?:{PAR.pattern})|(?:{APAGADA})")
 # O \begin de um ambiente literal: o que ele guarda é texto, mesmo quando
@@ -400,9 +409,13 @@ def pintar(formatador, tokens, trechos):
 
 
 def velho_de(bloco):
-    """As linhas da listagem apagada, sem o %DIFDELCMD < de cada uma."""
-    return [re.match(r"%DIFDELCMD <(?: (.*))?$", l)[1] or ""
-            for l in bloco.splitlines()]
+    """As linhas da listagem apagada, sem o %DIFDELCMD < de cada uma e sem
+    a linha vazia de verdade que o latexdiff põe depois da vazia (o
+    LINHA_VELHA). A linha só de espaços sai vazia, como a da nova, de que
+    o latexdiff tira os espaços."""
+    linhas = (re.match(r"%DIFDELCMD <(?: (.*))?$", l)[1] or ""
+              for l in bloco.splitlines() if l)
+    return [l if l.strip() else "" for l in linhas]
 
 
 def listagem(nome, m, lexer, formatador):

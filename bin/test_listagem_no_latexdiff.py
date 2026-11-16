@@ -238,6 +238,52 @@ class Listagens(unittest.TestCase):
                       corpo)
         self.assertIn("listagem apagada", saida)
 
+    def test_par_com_linha_vazia_se_compara(self):
+        # A forma que o latexdiff 1.4.0 deu em 2026-11-15 ao par com uma
+        # linha vazia e uma só de espaços: cada uma vira "%DIFDELCMD < ",
+        # com os espaços, mais uma linha vazia de verdade, e a nova perde
+        # os espaços.
+        par = (
+            "\\begin{listing}[htbp]\n"
+            "\\DIFdelbegin %DIFDELCMD < \\begin{minted}{python}\n"
+            "%DIFDELCMD < def f():\n%DIFDELCMD <     a = 1\n"
+            "%DIFDELCMD <     \n\n%DIFDELCMD <     b = 2\n"
+            "%DIFDELCMD < \n\n%DIFDELCMD < c = 0\n"
+            "%DIFDELCMD < \\end{minted}\n%DIFDELCMD < %%%\n"
+            "\\DIFdelend \\DIFaddbegin \\begin{minted}{python}\n"
+            "def f():\n    a = 1\n\n    b = 3\n\nc = 0\n\\end{minted}\n"
+            "\\DIFaddend \\caption{Uma listagem.}\n\\end{listing}\n")
+        corpo = ld.listagens(DOC % par, self.pygments).split("\\begin{document}")[1]
+        self.assertIn("\\DIFlstinicio{DIFlst1}%", corpo)
+        self.assertNotIn("DIFlstnova", corpo)
+        self.assertNotIn("%DIFDELCMD", corpo)
+        # As duas vazias e o c são comuns; só o b muda.
+        self.assertIn("{3}{3}{3}{}{32}{}%", corpo)
+        self.assertIn("{4}{4}{}{-}{45}{}%", corpo)
+        self.assertIn("{5}{}{4}{+}{43}{}%", corpo)
+        self.assertIn("{6}{5}{5}{}{32}{}%", corpo)
+        self.assertIn("{7}{6}{6}{}{32}{}%", corpo)
+        self.assertIn("highlightlines={1-7}]", corpo)
+
+    def test_listagem_apagada_com_linha_vazia_sai_inteira(self):
+        # A forma que o latexdiff 1.4.0 deu em 2026-11-15 ao float apagado
+        # com uma linha vazia no código.
+        apagado = (
+            "\\DIFdelbegin %DIFDELCMD < \\begin{listing}[htbp]\n"
+            "%DIFDELCMD < \\begin{minted}{python}\n"
+            "%DIFDELCMD < x = 1\n%DIFDELCMD < \n\n%DIFDELCMD < y = 2\n"
+            "%DIFDELCMD < \\end{minted}\n%DIFDELCMD < %%%\n"
+            "%DIFDELCMD < \\caption{%\n{%DIFAUXCMD\n"
+            "\\DIFdel{Uma listagem.}}\n%DIFAUXCMD\n"
+            "%DIFDELCMD < \\end{listing}\n%DIFDELCMD < \n\n"
+            "%DIFDELCMD < %%%\n\\DIFdelend B.\n")
+        corpo = ld.listagens(DOC % apagado, self.pygments).split("\\begin{document}")[1]
+        self.assertIn("\\DIFlstapagada{DIFlst1}%", corpo)
+        self.assertNotIn("%DIFDELCMD < \\begin{minted}", corpo)
+        for k in range(1, 4):
+            self.assertIn(f"{{{k}}}{{{k}}}{{}}{{-}}{{45}}{{}}%", corpo)
+        self.assertNotIn("{4}{4}{}{-}", corpo)
+
     def test_listagem_apagada_com_opcoes_fica_como_veio_e_avisa(self):
         apagado = ("\\DIFdelbegin %DIFDELCMD < \n"
                    "%DIFDELCMD < \\begin{minted}[firstnumber=5]{js}\n"
