@@ -760,6 +760,118 @@ trabalhos relacionados.
   #+ATTR_LATEX: :fonte "adaptado de \textcite{meta2026i}."
   #+INCLUDE: "codigo/cronometro-react.jsx" src jsx :trecho "listagem"
 
+  Com o React, os quatro modos da [[gls:propagacao]] já apareceram, cada um num
+  cronômetro, e a Figura [[ref:fig:propagacao-quatro-modos]] os põe lado a lado,
+  depois do clique em Zerar, do imperativo ao declarativo.
+  No modo manual, do Código [[ref:code:cronometro-callbacks]], o tratador do
+  clique altera =elapsedTime= e não escreve a tela, que mostra o valor velho até
+  o /callback/ do relógio.
+  No modo por re-renderização, do Código [[ref:code:cronometro-react]], o estado
+  alterado faz o componente inteiro rodar de novo, e com ele o =decorrido=.
+  No modo granular, do Código [[ref:code:cronometro-solid]], rodam de novo só o
+  =decorrido= e o trecho da tela que o lê.
+  No modo por combinadores, do Código [[ref:code:cronometro-flapjax]], nenhum
+  tratador altera o estado: o =inicioB= sai do fluxo dos cliques.
+  Nos três últimos, o código não escreve a atualização da tela, e a
+  re-renderização e o granular diferem pelo que roda de novo.
+
+  #+CAPTION: Os quatro modos da propagação no cronômetro, depois do clique em Zerar.
+  #+NAME: fig:propagacao-quatro-modos
+  #+ATTR_LATEX: :options [htbp]
+  #+begin_figure
+  #+begin_export latex
+  \centering
+  \begin{tikzpicture}[propagacao]
+    % As colunas: o evento, o estado, o derivado e a tela; uma linha por
+    % modo, a 1,9 cm uma da outra.
+    \def\cev{0} \def\ces{3.3} \def\cde{6.2} \def\cte{10.1}
+
+    % Manual: o tratador altera a variável e não escreve a tela; a tela
+    % só muda no callback do relógio.
+    \begin{scope}[yshift=0cm]
+      \node[modo] at (-3.4,0) {\modo{manual}{JavaScript}};
+      \node[evento] (c) at (\cev,0) {clique};
+      \node[estado, altera] (e) at (\ces,0) {elapsedTime};
+      \node[tela, velho] (t) at (\cte,0) {tela};
+      \draw[escrita] (c) -- node[nome] {resetElapsed} (e);
+      \draw[escrita] (e) -- node[nome] {doEverySecond} (t);
+      \node[nota, below=4pt of t, align=center] {valor velho\\até o tique};
+    \end{scope}
+
+    % Por re-renderização: o estado alterado faz o componente inteiro
+    % rodar de novo; a dependência do derivado não se escreve.
+    \begin{scope}[yshift=-1.9cm]
+      \node[modo] at (-3.4,0) {\modo{por re-renderização}{React}};
+      \node[evento] (c) at (\cev,-0.45) {clique};
+      \node[estado] (a) at (\ces,0.45) {agora};
+      \node[estado, altera] (i) at (\ces,-0.45) {inicio};
+      \node[derivado, roda, dentro, double=cornucleo] (d) at (\cde,0) {decorrido};
+      \node[tela, roda, dentro] (t) at (\cte,0) {tela};
+      \begin{scope}[on background layer]
+        \node[componenteroda, fit=(d)(t)] (k) {};
+      \end{scope}
+      \node[rotulocomp] at (k.north west) {Cronometro};
+      \draw[escrita] (c) -- node[nome] {zerar} (i);
+      % As duas setas entram na caixa, e não no rótulo de cima.
+      \draw[dep] (a) -- ([yshift=5pt]k.west);
+      \draw[dep] (i) -- ([yshift=-5pt]k.west);
+    \end{scope}
+
+    % Granular: só o derivado e o trecho da tela que o lê rodam de novo.
+    \begin{scope}[yshift=-3.8cm]
+      \node[modo] at (-3.4,0) {\modo{granular}{Solid}};
+      \node[evento] (c) at (\cev,-0.45) {clique};
+      \node[estado] (a) at (\ces,0.45) {agora};
+      \node[estado, altera] (i) at (\ces,-0.45) {inicio};
+      \node[derivado, roda] (d) at (\cde,0) {decorrido};
+      \node[tela, roda] (t) at (\cte,0) {tela};
+      \begin{scope}[on background layer]
+        \node[componente, fit=(d)(t)] (k) {};
+      \end{scope}
+      \node[rotulocomp] at (k.north west) {Cronometro};
+      \draw[escrita] (c) -- node[nome] {zerar} (i);
+      \draw[dep] (a) -- (d);
+      \draw[dep] (i) -- (d);
+      \draw[dep] (d) -- (t);
+    \end{scope}
+
+    % Por combinadores: o estado sai do fluxo dos cliques, sem tratador
+    % que o altere.
+    \begin{scope}[yshift=-5.7cm]
+      \node[modo] at (-3.4,0) {\modo{por combinadores}{Flapjax}};
+      \node[evento] (c) at (\cev,-0.45) {clique};
+      \node[estado] (a) at (\ces,0.45) {agoraB};
+      \node[estado, roda] (i) at (\ces,-0.45) {inicioB};
+      \node[derivado, roda] (d) at (\cde,0) {decorridoB};
+      \node[tela, roda] (t) at (\cte,0) {tela};
+      \draw[dep] (c) -- node[nome] {snapshotE} (i);
+      \draw[dep] (a) -- (i);
+      \draw[dep] (a) -- (d);
+      \draw[dep] (i) -- (d);
+      \draw[dep] (d) -- node[nome] {insertValueB} (t);
+    \end{scope}
+
+    % A legenda, numa linha.
+    \begin{scope}[yshift=-7.0cm]
+      \node[estado, altera, minimum width=0.5cm] (l1) at (-3.15,0) {};
+      \node[nota, right=2pt of l1] (t1) {o tratador altera};
+      \node[estado, roda, minimum width=0.5cm, right=8pt of t1] (l2) {};
+      \node[nota, right=2pt of l2] (t2) {roda de novo};
+      \node[tela, velho, minimum width=0.5cm, right=8pt of t2] (l3) {};
+      \node[nota, right=2pt of l3] (t3) {valor velho};
+      \node[derivado, minimum width=0.5cm, right=8pt of t3] (l4) {};
+      \node[nota, right=2pt of l4] (t4) {derivado};
+      \draw[escrita] ([xshift=8pt]t4.east) -- ++(0.6,0) coordinate (l5);
+      \node[nota, right=2pt of l5] (t5) {escrita no tratador};
+      \draw[dep] ([xshift=8pt]t5.east) -- ++(0.6,0) coordinate (l6);
+      \node[nota, right=2pt of l6] {dependência};
+    \end{scope}
+  \end{tikzpicture}
+
+  \fonte{elaborado pelo autor.}
+  #+end_export
+  #+end_figure
+
   Reexecutar o componente tem custo.
   Em 92,1% de 7.758 projetos do GitHub em React, o código tem ao menos um de
   cinco antipadrões que costumam levar o React a re-renderizar componentes sem

@@ -181,6 +181,48 @@
 \definecolor{corcantoimp}{HTML}{EAF3FB}
 \definecolor{corcantodec}{HTML}{F9CFC8}
 
+% A figura dos quatro modos da propagação (fig:propagacao-quatro-modos):
+% um grafo por modo, depois do clique em Zerar. O índigo do núcleo, o tom
+% mais forte, marca o que roda de novo, o assunto da figura, e o salmão
+% do canto declarativo, o estado que o tratador altera (escolha do autor
+% de 2026-11-15, contra a ordem inversa, que punha a ênfase no clique);
+% a borda grossa, a dupla e as hachuras repetem a diferença em preto e
+% branco, e a legenda diz o que cada uma marca.
+\tikzset{
+  propagacao/.style={
+    x=1cm, y=1cm, >={Stealth[length=4pt]},
+    no/.style={draw=black, rounded corners=1.5pt, minimum height=13pt,
+      inner xsep=4.5pt, inner ysep=2.5pt, fill=white, font=\scriptsize\ttfamily},
+    evento/.style={no, rounded corners=6pt, font=\scriptsize},
+    estado/.style={no},
+    % A borda dupla, e não a tracejada, que some no fundo cheio.
+    derivado/.style={no, double, double distance=1pt},
+    tela/.style={no, font=\scriptsize, minimum width=1.1cm},
+    altera/.style={fill=corcantodec, line width=1.2pt},
+    roda/.style={fill=cornucleo, draw=cornucleo, text=white},
+    velho/.style={preaction={fill=white},
+      pattern={Lines[angle=45, distance=3.5pt, line width=0.4pt]},
+      pattern color=black!35},
+    componente/.style={draw=black!60, rounded corners=3pt, inner sep=5pt},
+    % O componente que roda de novo inteiro leva o índigo do roda, que a
+    % legenda já explica, e as caixas dentro dele, a borda branca, para
+    % se separarem do fundo do mesmo tom (escolha do autor de 2026-11-15,
+    % contra o fundo pálido sem entrada na legenda).
+    componenteroda/.style={componente, draw=cornucleo, fill=cornucleo},
+    dentro/.style={draw=white},
+    rotulocomp/.style={font=\scriptsize\ttfamily, inner sep=1pt,
+      anchor=south west, yshift=2.5pt},
+    escrita/.style={->, densely dotted, semithick},
+    dep/.style={->, semithick},
+    nome/.style={font=\scriptsize\ttfamily, inner sep=1.5pt, above=2.5pt,
+      midway},
+    nota/.style={font=\scriptsize, inner sep=1pt},
+    modo/.style={anchor=west, inner sep=0pt, align=left},
+  },
+}
+% \modo{nome do modo}{tecnologia}: o rótulo da linha, o modo em cima.
+\newcommand\modo[2]{\parbox[c]{2.7cm}{\scriptsize #1\par\footnotesize #2}}
+
 % O logo de cada tecnologia, pelo texto escrito na caixa, com 7,8 pt de altura,
 % um pouco acima do H do nome (6,5 pt), porque o logo, de contorno irregular,
 % parece menor que a letra; a origem dos arquivos está em img/grade/README.org.
