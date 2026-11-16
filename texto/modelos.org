@@ -614,11 +614,12 @@ trabalhos relacionados.
   Os três se encadeiam, também com outras funções sobre listas.
   No Código [[ref:code:precos-cadeia]], o cupom de 10% vale só para os dois
   itens mais baratos, e o desconto se escreve numa cadeia: o =filter= deixa o
-  brinde de fora, o =toSorted= devolve a lista em ordem crescente de preço
-  [[cite:ecma2023][p. 616]], o =slice= guarda os dois primeiros
-  [[cite:ecma2015][seção 22.1.3.22]], o =map= calcula o desconto de cada um e o
-  =reduce= soma os descontos, e cada passo recebe a lista nova que o anterior
-  devolve [[cite:ecma2015][seção 22.1.3.7 e 22.1.3.15]].
+  brinde de fora, o =toSorted=, da edição de 2023 da especificação, devolve a
+  lista em ordem crescente de preço [[cite:ecma2023][p. 616]], o =slice= guarda
+  os dois primeiros [[cite:ecma2015][seção 22.1.3.22]], o =map= calcula o
+  desconto de cada um e o =reduce= soma os descontos, e cada passo recebe a
+  lista nova que o anterior devolve
+  [[cite:ecma2015][seção 22.1.3.7 e 22.1.3.15]].
   Sem o =filter=, o brinde, o item mais barato, tomaria uma das duas vagas do
   cupom.
   Para [[textcite:hughes1990][p. 3-4 e 15]], o modo de dividir um problema
@@ -838,8 +839,8 @@ trabalhos relacionados.
   cite:meta2026g.
   Para ordenar uma lista guardada no estado, o código passa a ele uma lista
   nova: o =sort= ordena a própria lista e a devolve [[cite:ecma2023][p. 611]], e
-  o React não veria a mudança; o =toSorted=, da edição de 2023 da especificação,
-  devolve outra lista [[cite:ecma2023][p. 616]].
+  o React não veria a mudança; o =toSorted= devolve outra lista
+  [[cite:ecma2023][p. 616]].
   O Código [[ref:code:precos-ordenados]] mostra a diferença na lista dos preços:
   o =toSorted= devolve outra lista, e o =sort=, a mesma.
 
