@@ -811,6 +811,21 @@ trabalhos relacionados.
   #+ATTR_LATEX: :fonte "adaptado de \textcite{meta2026i}."
   #+INCLUDE: "codigo/cronometro-react.jsx" src jsx :trecho "listagem"
 
+  O React compara o valor passado à função que o =useState= devolve com o estado
+  atual, por =Object.is=, e ignora a atualização quando os dois são iguais
+  cite:meta2026g.
+  Para ordenar uma lista guardada no estado, o código passa a ele uma lista
+  nova: o =sort= ordena a própria lista e a devolve [[cite:ecma2023][p. 611]], e
+  o React não veria a mudança; o =toSorted=, da edição de 2023 da especificação,
+  devolve outra lista [[cite:ecma2023][p. 616]].
+  O Código [[ref:code:precos-ordenados]] mostra a diferença na lista dos preços:
+  o =toSorted= devolve outra lista, e o =sort=, a mesma.
+
+  #+CAPTION: O \texttt{toSorted} e o \texttt{sort} na lista dos preços.
+  #+NAME: code:precos-ordenados
+  #+ATTR_LATEX: :fonte "elaborado pelo autor."
+  #+INCLUDE: "codigo/precos-ordenados.ts" src typescript :trecho "listagem"
+
   Com o React, os quatro modos da [[gls:propagacao]] já apareceram, cada um num
   cronômetro, e a Figura [[ref:fig:propagacao-quatro-modos]] os põe lado a lado,
   depois do clique em Zerar, do imperativo ao declarativo.

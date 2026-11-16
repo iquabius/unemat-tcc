@@ -14,3 +14,18 @@
   cronômetro, em 2026-11-13, a frase falava também da função atualizadora
   (l. 74), que o cronômetro não usa.
 - Conferido: 2026-11-13.
+* [[file:../modelos.org::O React compara o valor passado à função][modelos: O React compara o valor passado à função]], sem página (a comparação por Object.is)
+- Frase: “O React compara o valor passado à função que o =useState=
+  devolve com o estado atual, por =Object.is=, e ignora a atualização
+  quando os dois são iguais”.
+- Trecho: “O React irá **ignorar sua atualização se o próximo estado for
+  igual ao estado anterior,** conforme determinado por uma comparação
+  [`Object.is`]” (l. 1183); “Isso geralmente acontece quando você altera
+  um objeto ou um array no estado diretamente” (l. 1183).
+- Lido em: =acervo/meta2026g-usestate.md=.
+- Observação: a l. 84 diz o mesmo da função set (“Se o novo valor que
+  você fornecer for idêntico ao `state` atual, como determinado por uma
+  comparação [`Object.is`] [...]”). Literatura cinzenta: descreve o
+  comportamento do React; o que o sort e o toSorted devolvem fica com a
+  ECMA-262 (ecma2023).
+- Conferido: 2026-11-16.

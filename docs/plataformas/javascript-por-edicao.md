@@ -11,9 +11,10 @@ edição (ES2022), a do `target` e da `lib` de
 `interfaces-graficas/tsconfig.base.json`. O texto cita a edição em que o
 recurso entrou, e não a mais recente (decisão do autor de 2026-11-15):
 a `ecma2015` do `texto/refs.bib` para a seta, a `class` e os *jobs*, e
-a 14.ª edição (ES2023) para o `toSorted` da listagem que compara o
-`sort` com ele, cuja cópia está em
-`acervo/candidatas/2026-11-15-ecma-262/`. O `tsc` dessa listagem roda
+a `ecma2023`, da 14.ª edição (ES2023), para o `toSorted` da listagem
+que compara o `sort` com ele (`texto/codigo/precos-ordenados.ts`),
+cuja cópia está em `acervo/ecma2023-ecmascript-2023-spec.pdf`. O `tsc`
+dessa listagem roda
 com `target` ES2022 e `lib` `["ES2023", "DOM"]`, porque o TypeScript
 6.0.3 de `interfaces-graficas/` só declara o `Array.prototype.toSorted`
 em `lib.es2023.array.d.ts`; o `tsconfig.base.json` das interfaces não
@@ -58,13 +59,13 @@ a ausência do `toSorted`, ela não foi conferida.
 | `class` | 6.ª (2015) | as implementações do Lit e do Web Component |
 | geradores (`function*`, `yield*`) | 6.ª (2015) | só `texto/codigo/cronometro-sequencial-effect.html` |
 | `map`, `filter`, `reduce` de *Array* | 5.ª (2009) | `texto/codigo/precos-map.ts` e as implementações |
-| `sort` | 1.ª (1997), estável desde a 10.ª (2019) | `interfaces-graficas/capturar.mts` |
+| `sort` | 1.ª (1997), estável desde a 10.ª (2019) | `interfaces-graficas/capturar.mts`; `texto/codigo/precos-ordenados.ts`, desde 2026-11-16 |
 | `async`/`await` | 8.ª (2017) | só nas implementações e nos scripts |
 | `for await` | 9.ª (2018) | só `texto/codigo/cronometro-sequencial.html` |
 | `?.` e `??` | 11.ª (2020) | só nas implementações e nos scripts |
 | campos de classe e `#privados` | 13.ª (2022) | as implementações; `#privados` só em `interfaces-graficas/conformidade/tela.ts` |
 | `await` no nível do módulo | 13.ª (2022) | `texto/codigo/cronometro-sequencial.html` e `interfaces-graficas/conformidade.mts` |
-| `toSorted` | 14.ª (2023) | nenhum arquivo em 2026-11-15; a listagem que o compara com o `sort` vai usá-lo |
+| `toSorted` | 14.ª (2023) | só `texto/codigo/precos-ordenados.ts`, que o compara com o `sort`, desde 2026-11-16 |
 
 Ficam fora da ECMA-262: o `setTimeout`, o `addEventListener`, o
 `customElements` e o `EventSource`, que são do HTML e do DOM; o JSX; e
@@ -91,7 +92,7 @@ Standard, seção 8.1.7 "Event loops" (`whatwg2026a`).
 - ECMA-262, 6.ª edição, PDF em `acervo/ecma2015-ecmascript-2015-spec.pdf`:
   seções 4.2.1 e 8.4 lidas em 2026-11-15.
 - ECMA-262, 14.ª edição, PDF em
-  `acervo/candidatas/2026-11-15-ecma-262/ecma2023-ecmascript-2023-spec.pdf`:
+  `acervo/ecma2023-ecmascript-2023-spec.pdf`:
   seções 23.1.3.30 (`sort`, p. 611) e 23.1.3.34 (`toSorted`, p. 616)
   lidas em 2026-11-15.
 - ECMA-262, 13.ª edição, HTML em <https://262.ecma-international.org/13.0/>:
@@ -108,4 +109,6 @@ Standard, seção 8.1.7 "Event loops" (`whatwg2026a`).
 
 Criada em 2026-11-15, com o levantamento das edições, a decisão do autor
 de citar a edição em que entrou o recurso e a `lib` do `tsc` da listagem
-do `toSorted`.
+do `toSorted`. Em 2026-11-16, a listagem entrou no texto como
+`texto/codigo/precos-ordenados.ts`, a `ecma2023` no `refs.bib`, e a
+cópia da 14.ª edição subiu à raiz do acervo.

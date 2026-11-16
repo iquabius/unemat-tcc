@@ -1057,6 +1057,30 @@ function Cronometro() {
 \fonte{adaptado de \textcite{meta2026i}.}
 \end{listing}
 
+O React compara o valor passado à função que o \texttt{useState} devolve com o estado
+atual, por \texttt{Object.is}, e ignora a atualização quando os dois são iguais
+\cite{meta2026g}.
+Para ordenar uma lista guardada no estado, o código passa a ele uma lista
+nova: o \texttt{sort} ordena a própria lista e a devolve \cite[p. 611]{ecma2023}, e
+o React não veria a mudança; o \texttt{toSorted}, da edição de 2023 da especificação,
+devolve outra lista \cite[p. 616]{ecma2023}.
+O Código \ref{code:precos-ordenados} mostra a diferença na lista dos preços:
+o \texttt{toSorted} devolve outra lista, e o \texttt{sort}, a mesma.
+
+\begin{listing}[htbp]
+\caption{\label{code:precos-ordenados}O \texttt{toSorted} e o \texttt{sort} na lista dos preços.}
+\def\listagemalvo{code:precos-ordenados}%
+\begin{minted}[]{typescript}
+const xs = [50.45, 0, 20.99, 3.44];
+const ys = xs.toSorted((x, y) => x - y);
+console.log(ys === xs); // false: outra lista
+const zs = xs.sort((x, y) => x - y);
+console.log(zs === xs); // true: a mesma lista
+\end{minted}
+\let\listagemalvo\undefined
+\fonte{elaborado pelo autor.}
+\end{listing}
+
 Com o React, os quatro modos da \gls{propagacao} já apareceram, cada um num
 cronômetro, e a Figura \ref{fig:propagacao-quatro-modos} os põe lado a lado,
 depois do clique em Zerar, do imperativo ao declarativo.
