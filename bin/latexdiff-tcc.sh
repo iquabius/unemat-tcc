@@ -68,23 +68,29 @@
 # bin/listagem-no-latexdiff.py troca o par por uma listagem só, linha a
 # linha, com o número de antes e o de depois (variante escolhida pelo autor
 # em 2026-11-14), tira do comentário a listagem apagada que ele sabe
-# pintar, numa caixa tracejada, como a figura apagada, e marca a nova
-# sem par que ele sabe pintar numa caixa tracejada verde. Vem antes das
+# pintar, na moldura do float apagado, como a figura apagada, e marca a
+# nova sem par que ele sabe pintar na moldura do float novo. Vem antes das
 # figuras, para a compilação delas pegar o .tex com as listagens.
+#
+# A moldura do float novo ou apagado (figura, listagem sem par) é
+# uma só, a MOLDURA do bin/figura-no-latexdiff.py: a linha tracejada das
+# linhas apagadas da listagem, verde no novo e vermelha no apagado, e a
+# folga (escolhas do autor em 2026-11-16). Cada filtro a desenha na
+# largura da linha; na figura, centrada no desenho, e mais larga quando
+# o desenho mais a folga dos dois lados passa da linha.
 #
 # Figuras TikZ: sem marca dentro do tikzpicture, a figura que mudou saía no
 # PDF igual a uma que não mudou. O bin/figura-no-latexdiff.py, no fim, mostra a
-# velha numa moldura vermelha tracejada, "antes", e a nova numa azul
-# (verde no LuaLaTeX), "depois", com as palavras dos nós que saíram e
-# entraram pintadas, só na cor; a figura inteira nova ganha a moldura da
-# nova, e a apagada sai do
-# comentário, na vermelha (escolha do autor de 2026-10-29, entre quatro
-# protótipos). Ele vem por último para compilar o .tex inteiro, como sai
-# daqui, no MOTOR: se não compila, a figura pintada que não compila sai sem
-# pintura e a velha que nem assim compila fica no comentário, e, se o .tex
-# ainda falha, ele sai como sem o filtro; o .tex que não compila nem sem
-# as figuras marcadas (o texto não aprovado no meio de uma edição) sai com
-# elas. Recebe
+# velha na moldura vermelha, "antes", e a nova na verde, "depois", com as
+# palavras dos nós que saíram e entraram pintadas, só na cor; a figura
+# inteira nova ganha a moldura da nova, e a apagada sai do comentário, na
+# vermelha (as duas figuras, escolha do autor de 2026-10-29, entre quatro
+# protótipos; a moldura, de 2026-11-16). Ele vem por último para compilar
+# o .tex inteiro, como sai daqui, no MOTOR: se não compila, a figura
+# pintada que não compila sai sem pintura e a velha que nem assim compila
+# fica no comentário, e, se o .tex ainda falha, ele sai como sem o filtro;
+# o .tex que não compila nem sem as figuras marcadas (o texto não aprovado
+# no meio de uma edição) sai com elas. Recebe
 # daqui o PICTUREENV, para deixar como está a figura de dentro de uma
 # listagem, e os diretórios em que compila: o do NOVO.tex, que tem a classe e
 # o ../fig das imagens (no latexdiff ao vivo, por um link), e o texto/latex/

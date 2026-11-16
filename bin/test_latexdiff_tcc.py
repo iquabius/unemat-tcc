@@ -1010,6 +1010,49 @@ class CorDaPalavraPintada(unittest.TestCase):
         return dict(re.findall(r"^COR (\S+) (\S+)$", log, re.M))
 
 
+@unittest.skipUnless(TEX, "sem latexdiff ou pdflatex no host")
+class MolduraDaFigura(unittest.TestCase):
+    """A moldura da figura (o \\DIFmolduradafigura do PREAMBULO do
+    bin/figura-no-latexdiff.py), compilada: o
+    tikzpicture marcado sai na largura da linha, e o mesmo retângulo
+    desenhado com scale=.5 sai na mesma caixa que o desenhado na metade do
+    tamanho, sem a folga dobrada nem a moldura deslocada."""
+
+    def test_largura_da_linha_e_scale(self):
+        spec = importlib.util.spec_from_file_location(
+            "figura_no_latexdiff", SCRIPT.with_name("figura-no-latexdiff.py"))
+        filtro = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(filtro)
+        figuras = {
+            "meia": "[DIFaddfigura=nova]\\draw (0,0) rectangle (2,1);",
+            "escala": "[DIFaddfigura=nova, scale=.5]\\draw (0,0) rectangle (4,2);",
+            "x": "[DIFdelfigura=nova, x=.5cm, y=.5cm]\\draw (0,0) rectangle (4,2);",
+        }
+        corpo = "".join(
+            f"\\sbox0{{\\begin{{tikzpicture}}{fig}\\end{{tikzpicture}}}}"
+            f"\\typeout{{CAIXA {nome} \\the\\wd0/\\the\\ht0}}\n"
+            for nome, fig in figuras.items())
+        tex = documento(corpo + "\\typeout{LINHA \\the\\linewidth}\n",
+                        "\\usepackage{tikz}\n" + filtro.PREAMBULO)
+        with tempfile.TemporaryDirectory() as tmp:
+            Path(tmp, "moldura.tex").write_text(tex, encoding="utf-8")
+            pdf = subprocess.run(
+                HOST + ["sh", "-c", 'cd "$1" && exec pdflatex -interaction=nonstopmode '
+                        '-halt-on-error moldura.tex', "sh", tmp],
+                capture_output=True, text=True)
+            self.assertEqual(pdf.returncode, 0, pdf.stdout[-2000:])
+            log = Path(tmp, "moldura.log").read_text(encoding="utf-8", errors="replace")
+        caixas = {nome: (float(wd), float(ht)) for nome, wd, ht in
+                  re.findall(r"^CAIXA (\S+) ([\d.]+)pt/([\d.]+)pt$", log, re.M)}
+        linha = float(re.search(r"^LINHA ([\d.]+)pt$", log, re.M)[1])
+        # O traço por dentro da caixa arredonda a largura em centésimos de pt.
+        self.assertAlmostEqual(caixas["meia"][0], linha, delta=.01)
+        self.assertAlmostEqual(caixas["escala"][0], caixas["meia"][0], delta=.01)
+        self.assertAlmostEqual(caixas["escala"][1], caixas["meia"][1], delta=.01)
+        self.assertAlmostEqual(caixas["x"][0], linha, delta=.01)
+        self.assertAlmostEqual(caixas["x"][1], caixas["meia"][1], delta=.01)
+
+
 del Latexdiff
 
 if __name__ == "__main__":
