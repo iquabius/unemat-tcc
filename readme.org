@@ -708,20 +708,21 @@
 
 ** Preparar a release
 
-   O =bin/preparar-release.sh= cria a release de cada marco como
-   rascunho, ou atualiza a que já existe, com o que o
-   =bin/gerar-versao.sh= deixou em =texto/pdf/versoes/=: o título pelo
-   nome do marco; o corpo com a mensagem da tag em itens, um por
-   parágrafo, os links dos PDFs e o total das páginas alteradas, com as
-   medidas, cujo detalhe por capítulo e seção fica no
-   resumo do PDF do =latexdiff=, e cada ADR citado numa nota de rodapé com
-   o título e o link para ele na tag; e como arquivos o PDF do texto, o do
-   =latexdiff= e o mesmo só com as páginas alteradas. Numa release que já
-   existe, troca os arquivos e tira os que não são mais gerados, salvo na
-   que ainda tem os PDFs de nome antigo (=diff-*=, até 2026-11-07), que
-   ele recusa para não quebrar os links publicados. Não publica: o autor
-   confere o rascunho e publica no GitHub. A tag precisa estar no GitHub
-   antes, e o =gh= precisa de login (=gh auth login=, no host).
+   O =bin/preparar-release.sh= cria a release de cada marco como rascunho,
+   ou atualiza a que já existe, com o que o =bin/gerar-versao.sh= deixou em
+   =texto/pdf/versoes/=: o título pelo nome do marco; o corpo com a
+   mensagem da tag sem a primeira linha, o primeiro parágrafo dela como
+   abertura e os outros em itens, um por parágrafo (até a v0.10, todos em
+   itens), os links dos PDFs e o total das páginas alteradas, com as
+   medidas, cujo detalhe por capítulo e seção fica no resumo do PDF do
+   =latexdiff=, e cada ADR citado numa nota de rodapé com o título e o link
+   para ele na tag; e como arquivos o PDF do texto, o do =latexdiff= e o
+   mesmo só com as páginas alteradas. Numa release que já existe, troca os
+   arquivos e tira os que não são mais gerados, salvo na que ainda tem os
+   PDFs de nome antigo (=diff-*=, até 2026-11-07), que ele recusa para não
+   quebrar os links publicados. Não publica: o autor confere o rascunho e
+   publica no GitHub. A tag precisa estar no GitHub antes, e o =gh= precisa
+   de login (=gh auth login=, no host).
 
    #+begin_src fish
    bin/gerar-versao.sh v0.9 && bin/preparar-release.sh v0.9
