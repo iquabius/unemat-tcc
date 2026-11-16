@@ -284,6 +284,12 @@ trabalhos relacionados.
   biblioteca dos autores [[cite:grolaux2026][p. 9-10]].
   A ordem das linhas acompanha, assim, o comportamento da interface
   [[cite:grolaux2026][p. 10]].
+  A Figura [[ref:fig:maquina-de-estados]] desenha a máquina de estados desse
+  cronômetro, com círculos para os estados e setas para as transições, cada uma
+  com o evento que a dispara [[cite:martin2022][p. 136]]: na atribuição, o
+  programador a escreveria; na sequencial, cada estado é um trecho do código, o
+  laço =for await= no estado contando e o =await= do clique em iniciar no
+  pausado.
   Os dois mostram os passos que alteram o estado, e a mensagem e a acumulação, o
   estado seguinte como função do evento.
 
@@ -291,6 +297,36 @@ trabalhos relacionados.
   #+NAME: code:cronometro-sequencial
   #+ATTR_LATEX: :fonte "adaptado de \textcite[p.~9]{grolaux2026}."
   #+INCLUDE: "codigo/cronometro-sequencial.html" src html :trecho "listagem"
+
+  #+CAPTION: A máquina de estados do cronômetro de parar e retomar.
+  #+NAME: fig:maquina-de-estados
+  #+ATTR_LATEX: :options [htbp]
+  #+begin_figure
+  #+begin_export latex
+  \centering
+  \begin{tikzpicture}[estados]
+    \node[estado] (c) at (0,0) {contando};
+    \node[estado] (p) at (5,0) {pausado};
+
+    % O estado inicial.
+    \draw[transicao] (-1.8,0) -- (c);
+
+    % As transições, com o evento que as dispara.
+    \draw[transicao] (c) to[bend left=25]
+      node[evento, above] {clique em parar} (p);
+    \draw[transicao] (p) to[bend left=25]
+      node[evento, below] {clique em iniciar} (c);
+    \draw[transicao] (c.120) to[out=110, in=70, looseness=5]
+      node[evento, above] {tique: mostra e soma 1} (c.60);
+
+    % O trecho do Código cronometro-sequencial que implementa cada estado.
+    \node[trecho, below=0.75cm of c] {o laço \texttt{for await}\\dos tiques e do parar};
+    \node[trecho, below=0.75cm of p] {o \texttt{await} do\\clique em iniciar};
+  \end{tikzpicture}
+
+  \fonte{elaborado pelo autor, na forma de \textcite[p.~136]{martin2022}.}
+  #+end_export
+  #+end_figure
 
   O grau também se dá a cada parte do código, e não à [[gls:tecnologia]]
   inteira.

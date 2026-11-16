@@ -15,3 +15,17 @@
   máquina de estados (FSM), e a frase diz “o programa”, porque o
   capítulo apresenta o estado só na frase seguinte.
 - Conferido: 2026-10-15.
+
+* [[file:../modelos.org::Os dois modos imperativos da \[\[gls:orquestracao\]\]][modelos: Os dois modos imperativos da orquestração]], p. 136 (círculos e setas)
+- Frase: “A Figura N desenha a máquina de estados desse cronômetro, com
+  círculos para os estados e setas para as transições, cada uma com o
+  evento que a dispara (Martin, 2022, p. 136) [...]”; a linha da fonte da
+  fig:maquina-de-estados diz “elaborado pelo autor, na forma de Martin
+  (2022, p. 136)”.
+- Trecho: “A popular representation of FSMs relies on circles depicting
+  states and arrows depicting transitions, annotated with the event that
+  fires a transition.” (p. 136)
+- Lido em: =acervo/martin2022-informatique-interaction.pdf=, p. 139 do PDF (p. 136).
+- Observação: a ligação de cada estado a um trecho do Código
+  cronometro-sequencial é leitura do trabalho.
+- Conferido: 2026-11-15.

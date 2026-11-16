@@ -255,6 +255,22 @@
   },
 }
 
+% A máquina de estados (fig:maquina-de-estados): círculos para os
+% estados e setas para as transições, com o evento que dispara cada uma
+% (Martin, 2022, p. 136).
+\tikzset{
+  estados/.style={
+    >={Stealth[length=4pt]},
+    estado/.style={circle, draw=black, semithick, minimum size=1.7cm,
+      inner sep=1pt, font=\footnotesize,
+      % A mesma linha de base nos dois nomes, com ou sem descendente.
+      text height=1.6ex, text depth=0.25ex},
+    transicao/.style={->, semithick},
+    evento/.style={font=\scriptsize, inner sep=2pt},
+    trecho/.style={font=\scriptsize, inner sep=1pt, align=center},
+  },
+}
+
 % O ciclo da orquestração por mensagem (fig:ciclo-mensagem): a função
 % pura atualizar na borda dupla dos derivados, e o despachar como o grupo
 % das etapas que ele faz.

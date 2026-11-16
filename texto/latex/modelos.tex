@@ -339,6 +339,12 @@ iniciar; os tiques e os cliques vêm da função \texttt{stream} da StreamAsync,
 biblioteca dos autores \cite[p. 9-10]{grolaux2026}.
 A ordem das linhas acompanha, assim, o comportamento da interface
 \cite[p. 10]{grolaux2026}.
+A Figura \ref{fig:maquina-de-estados} desenha a máquina de estados desse
+cronômetro, com círculos para os estados e setas para as transições, cada uma
+com o evento que a dispara \cite[p. 136]{martin2022}: na atribuição, o
+programador a escreveria; na sequencial, cada estado é um trecho do código, o
+laço \texttt{for await} no estado contando e o \texttt{await} do clique em iniciar no
+pausado.
 Os dois mostram os passos que alteram o estado, e a mensagem e a acumulação, o
 estado seguinte como função do evento.
 
@@ -374,6 +380,32 @@ estado seguinte como função do evento.
 \let\listagemalvo\undefined
 \fonte{adaptado de \textcite[p.~9]{grolaux2026}.}
 \end{listing}
+
+\begin{figure}[htbp]
+\caption{\label{fig:maquina-de-estados}A máquina de estados do cronômetro de parar e retomar.}
+\centering
+\begin{tikzpicture}[estados]
+  \node[estado] (c) at (0,0) {contando};
+  \node[estado] (p) at (5,0) {pausado};
+
+  % O estado inicial.
+  \draw[transicao] (-1.8,0) -- (c);
+
+  % As transições, com o evento que as dispara.
+  \draw[transicao] (c) to[bend left=25]
+    node[evento, above] {clique em parar} (p);
+  \draw[transicao] (p) to[bend left=25]
+    node[evento, below] {clique em iniciar} (c);
+  \draw[transicao] (c.120) to[out=110, in=70, looseness=5]
+    node[evento, above] {tique: mostra e soma 1} (c.60);
+
+  % O trecho do Código cronometro-sequencial que implementa cada estado.
+  \node[trecho, below=0.75cm of c] {o laço \texttt{for await}\\dos tiques e do parar};
+  \node[trecho, below=0.75cm of p] {o \texttt{await} do\\clique em iniciar};
+\end{tikzpicture}
+
+\fonte{elaborado pelo autor, na forma de \textcite[p.~136]{martin2022}.}
+\end{figure}
 
 O grau também se dá a cada parte do código, e não à \gls{tecnologia}
 inteira.
