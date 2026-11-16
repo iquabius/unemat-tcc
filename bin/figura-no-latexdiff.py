@@ -48,8 +48,8 @@ minted, o verbatim, o lstlisting) é texto e fica como está.
 
 Antes de soltar, o filtro compila o .tex inteiro, como sai, com os DIR no
 TEXINPUTS (compilador()), no motor em que o PDF do latexdiff compila, que
-o --motor diz (o pdflatex, se ele falta): o .tex que só um dos motores
-compila passaria no outro. Por isso ele é o último do pipe do
+o --motor diz (o pdflatex, se ele falta): conferido no outro motor, o
+.tex que só um deles compila passaria. Por isso ele é o último do pipe do
 bin/latexdiff-tcc.sh. A velha volta com o preâmbulo da versão nova, e o
 que mudou nele (um estilo, um comando, uma cor que saiu, a aridade de um
 comando) pode deixá-la sem compilar; a palavra pintada num argumento que
