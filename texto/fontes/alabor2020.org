@@ -1,0 +1,20 @@
+#+title: alabor2020: Alabor e Stolze (2020), Debugging of RxJS-Based Applications
+#+startup: overview
+
+* [[file:../modelos.org::Deixar a ordem a cargo da execução][modelos: Deixar a ordem a cargo da execução]], p. 20 (a forma da pilha)
+- Frase: “[...] e as dez do meio são do RxJS, como na pilha que Alabor e
+  Stolze (2020, p. 20) mostram num ponto de parada dentro de um map.” A
+  linha "Fonte:" do Código pilha-var3 diz o mesmo: “elaborado pelo
+  autor, na forma de Alabor e Stolze (2020, p. 20).”
+- Trecho: “Rather than representing the logical flow implemented using
+  the DSL, the call stack as shown in Listing 5 points deep into RxJS’
+  internal implementation.” Legenda da Listagem 5: “A call stack showing
+  the internal RxJS execution stack for a breakpoint in the arrow
+  function on Line 2 in Listing 4.” (p. 20)
+- Lido em: =acervo/alabor2020-debugging-rxjs.pdf=, p. 6 do PDF.
+- Observação: a Listagem 5 mostra a pilha do RxJS 6.5.2 num ponto de
+  parada dentro da seta de um =map=; o Código pilha-var3 segue a forma
+  (o nome da função e o arquivo de cada quadro) com a pilha que o
+  depurador do Node 22.17.1 deu na soma do Código var3-rxjs, no RxJS
+  7.8.2.
+- Conferido: 2026-11-15.

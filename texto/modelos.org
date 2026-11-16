@@ -728,6 +728,21 @@ trabalhos relacionados.
   comum salta do ponto que altera um valor para dentro da biblioteca de
   [[gls:pr]], que recalcula os dependentes, e mostra os detalhes internos dela
   em vez das dependências entre os dados [[cite:ramson2024][p. 2]].
+  O Código [[ref:code:pilha-var3]] mostra a pilha de chamadas quando a execução
+  para dentro da soma, depois que a [[(linha-altera)]] altera =var1=: das doze
+  linhas, só a primeira e a última são do programa, e as dez do meio são do
+  RxJS, como na pilha que [[textcite:alabor2020][p. 20]] mostram num ponto de
+  parada dentro de um =map=.
+
+  #+CAPTION: A soma \texttt{var3 = var1 + var2} no RxJS.
+  #+NAME: code:var3-rxjs
+  #+ATTR_LATEX: :fonte "elaborado pelo autor."
+  #+INCLUDE: "codigo/var3-rxjs.mjs" src javascript -r -l "// (ref:%s)" :trecho "listagem"
+
+  #+CAPTION: A pilha de chamadas num ponto de parada na soma do Código \ref{code:var3-rxjs}, depois de \texttt{var1.next(5)}.
+  #+NAME: code:pilha-var3
+  #+ATTR_LATEX: :fonte "elaborado pelo autor, na forma de \textcite[p.~20]{alabor2020}." :options highlightlines={1,12},highlightcolor=vrnevoa
+  #+INCLUDE: "codigo/pilha-var3.txt" src text
 
   Nas bibliotecas de [[gls:pr]] para linguagens de uso geral, as duas
   [[glspl:abstracao]] aparecem como /signals/ e [[glspl:fluxo-eventos]].

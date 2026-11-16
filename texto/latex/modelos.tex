@@ -863,6 +863,49 @@ Quando o programador tenta acompanhar esse momento passo a passo, o depurador
 comum salta do ponto que altera um valor para dentro da biblioteca de
 \gls{pr}, que recalcula os dependentes, e mostra os detalhes internos dela
 em vez das dependências entre os dados \cite[p. 2]{ramson2024}.
+O Código \ref{code:pilha-var3} mostra a pilha de chamadas quando a execução
+para dentro da soma, depois que a \linhadocodigo{code:var3-rxjs}{10} altera \texttt{var1}: das doze
+linhas, só a primeira e a última são do programa, e as dez do meio são do
+RxJS, como na pilha que \textcite[p. 20]{alabor2020} mostram num ponto de
+parada dentro de um \texttt{map}.
+
+\begin{listing}[htbp]
+\caption{\label{code:var3-rxjs}A soma \texttt{var3 = var1 + var2} no RxJS.}
+\def\listagemalvo{code:var3-rxjs}%
+\begin{minted}[]{javascript}
+import { BehaviorSubject, combineLatest, map } from "rxjs";
+
+const var1 = new BehaviorSubject(1);
+const var2 = new BehaviorSubject(2);
+const var3 = combineLatest([var1, var2]).pipe(
+  map(([a, b]) => a + b),
+);
+var3.subscribe((valor) => console.log("var3 =", valor));
+
+var1.next(5);
+\end{minted}
+\let\listagemalvo\undefined
+\fonte{elaborado pelo autor.}
+\end{listing}
+
+\begin{listing}[htbp]
+\caption{\label{code:pilha-var3}A pilha de chamadas num ponto de parada na soma do Código \ref{code:var3-rxjs}, depois de \texttt{var1.next(5)}.}
+\begin{minted}[,highlightlines={1,12},highlightcolor=vrnevoa]{text}
+(anonymous)                     var3-rxjs.mjs:6
+(anonymous)                     rxjs/internal/operators/map.js:10
+OperatorSubscriber._this._next  rxjs/internal/operators/OperatorSubscriber.js:33
+Subscriber.next                 rxjs/internal/Subscriber.js:51
+(anonymous)                     rxjs/internal/observable/combineLatest.js:51
+OperatorSubscriber._this._next  rxjs/internal/operators/OperatorSubscriber.js:33
+Subscriber.next                 rxjs/internal/Subscriber.js:51
+(anonymous)                     rxjs/internal/Subject.js:69
+errorContext                    rxjs/internal/util/errorContext.js:22
+Subject.next                    rxjs/internal/Subject.js:59
+BehaviorSubject.next            rxjs/internal/BehaviorSubject.js:48
+(anonymous)                     var3-rxjs.mjs:10
+\end{minted}
+\fonte{elaborado pelo autor, na forma de \textcite[p.~20]{alabor2020}.}
+\end{listing}
 
 Nas bibliotecas de \gls{pr} para linguagens de uso geral, as duas
 \glspl{abstracao} aparecem como \emph{signals} e \glspl{fluxo-eventos}.

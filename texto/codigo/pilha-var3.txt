@@ -1,0 +1,12 @@
+(anonymous)                     var3-rxjs.mjs:6
+(anonymous)                     rxjs/internal/operators/map.js:10
+OperatorSubscriber._this._next  rxjs/internal/operators/OperatorSubscriber.js:33
+Subscriber.next                 rxjs/internal/Subscriber.js:51
+(anonymous)                     rxjs/internal/observable/combineLatest.js:51
+OperatorSubscriber._this._next  rxjs/internal/operators/OperatorSubscriber.js:33
+Subscriber.next                 rxjs/internal/Subscriber.js:51
+(anonymous)                     rxjs/internal/Subject.js:69
+errorContext                    rxjs/internal/util/errorContext.js:22
+Subject.next                    rxjs/internal/Subject.js:59
+BehaviorSubject.next            rxjs/internal/BehaviorSubject.js:48
+(anonymous)                     var3-rxjs.mjs:10
