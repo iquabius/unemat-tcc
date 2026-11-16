@@ -777,21 +777,23 @@
 % da UNEMAT centrados juntos: os brasões ficam junto do texto, como na tese
 % de Machado (2015), em vez de presos às margens; aqui, a \vaodobrasao dele
 % e no meio da altura das linhas. Os dois brasões vão em caixas da largura
-% do mais largo, para o texto ficar no meio da mancha. A altura, 2,67 cm, é
-% a do brasão da UFRN na capa dela; as cinco linhas, a 15 pt, ficam um pouco
-% mais baixas que ele, como lá. O estado, a secretaria e o departamento
-% entram só quando o documento os dá.
+% do mais largo, para o texto ficar no meio da mancha. A altura, 2,4 cm, fica
+% abaixo dos 2,67 cm do brasão da UFRN na capa dela, por escolha do autor,
+% perto da altura das cinco linhas, a 15 pt. O estado, a secretaria e o
+% departamento entram só quando o documento os dá.
 %
 % A caixa segue a da capa de Machado (2015), já que o regimento, Anexo II,
 % I, não a fixa para a capa: o cabeçalho em versalete, com as maiúsculas em
 % 10 pt e as outras letras menores; o autor, o título e o subtítulo como o
 % documento os escreve, em Title Case; e o local com a sigla do estado,
 % separada por hífen, como nos endereços dos Correios ("Barra do Bugres -
-% MT").
+% MT"). Entre o local e o ano, \vaodolocal a mais que a entrelinha
+% simples, abaixo dos 19,5 pt de uma linha à outra na capa dela.
 \def\estado#1{\def\@estado{#1}}                 \estado{}
 \def\secretaria#1{\def\@secretaria{#1}}         \secretaria{}
 \def\siglaestado#1{\def\@siglaestado{#1}}       \siglaestado{}
-\newlength{\alturadobrasao}\setlength{\alturadobrasao}{2.67cm}
+\newlength{\alturadobrasao}\setlength{\alturadobrasao}{2.4cm}
+\newlength{\vaodolocal}\setlength{\vaodolocal}{3pt}
 \newlength{\vaodobrasao}\setlength{\vaodobrasao}{0.25cm}
 \newlength{\@larguradobrasao}
 \newsavebox{\@brasaoesquerdo}
@@ -848,7 +850,7 @@
    \@blocodotitulo[\@firstofone]}%
   \vspace*{\stretch{9}}%
   \textoC{1}{\@cidade\ifx\@siglaestado\@empty\else\ - \@siglaestado\fi
-   \\ \@ano}%
+   \\[\vaodolocal] \@ano}%
  \end{titlepage}%
  \onehalfspacing%
  \normalfont%
