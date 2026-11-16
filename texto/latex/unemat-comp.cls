@@ -794,6 +794,10 @@
 \def\siglaestado#1{\def\@siglaestado{#1}}       \siglaestado{}
 \newlength{\alturadobrasao}\setlength{\alturadobrasao}{2.4cm}
 \newlength{\vaodolocal}\setlength{\vaodolocal}{3pt}
+% O local e o ano, iguais na capa e na folha de rosto (ADR 0026).
+\newcommand{\@localeano}{\textoC{1}{%
+ \@cidade\ifx\@siglaestado\@empty\else\ - \@siglaestado\fi
+ \\[\vaodolocal] \@ano}}
 \newlength{\vaodobrasao}\setlength{\vaodobrasao}{0.5cm}
 \newlength{\@larguradobrasao}
 \newsavebox{\@brasaoesquerdo}
@@ -851,8 +855,7 @@
   \vspace*{\stretch{3.22}}%
   \@blocodotitulo%
   \vspace*{\stretch{9}}%
-  \textoC{1}{\@cidade\ifx\@siglaestado\@empty\else\ - \@siglaestado\fi
-   \\[\vaodolocal] \@ano}%
+  \@localeano%
  \end{titlepage}%
  \onehalfspacing%
  \normalfont%
@@ -885,7 +888,8 @@
 % Na ordem e na forma do regimento (Anexo II, II): autor em negrito no alto
 % da mancha, a 3 cm da borda; título e subtítulo em negrito; autor, título e
 % subtítulo na caixa da capa, e não em caixa alta (ADR 0026); natureza;
-% orientador; local em caixa alta e ano. O orientador
+% orientador; local e ano, como na capa, e não o local em caixa alta (ADR
+% 0026). O orientador
 % entra no bloco da natureza, alinhado à esquerda dele, como nos modelos do
 % curso e na amostra de Arquitetura e Urbanismo, e não centrado na mancha.
 \newcommand{\rosto}{%
@@ -908,7 +912,7 @@
     {\par\smallskip \textbf{Coorientadora:} Profa. \@coorientadora}}
    {\par\smallskip \textbf{Coorientador:} Prof. \@coorientador}}%
  \vspace*{\stretch{7}}%
- \textoC{1}{\MakeUppercase{\@cidade} \\ \@ano}%
+ \@localeano%
  \onehalfspacing%
  \normalfont%
  \clearpage%

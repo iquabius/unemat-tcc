@@ -1,7 +1,7 @@
 # 0026. A formatação pela ABNT vigente, e não pelos modelos do curso
 
-2026-11-04, revisto em 2026-11-16 no título e no nome do autor das folhas
-pré-textuais. O autor, que formata o trabalho para a banca, tem do curso
+2026-11-04, revisto em 2026-11-16 no título, no nome do autor e no
+local das folhas pré-textuais. O autor, que formata o trabalho para a banca, tem do curso
 dois modelos de TCC II (`modelo-tcc2-unemat-estrutura.doc` e
 `modelo-tcc2-unemat-monografia-exemplo.docx`, em `acervo/normas/brasil/unemat/`) que
 divergem das normas ABNT listadas na página da disciplina. A Resolução
@@ -45,7 +45,11 @@ também recomenda para o texto, inclusive a capa, e na caixa em que estão
 escritos, como na capa da tese de Machado (2015), e não nas letras
 versais que o Anexo II, II, pede na folha de rosto: o mesmo na capa, na
 folha de rosto e na de aprovação. O nome do autor sai nas três em 14 pt
-e em negrito, também na caixa em que está escrito. O vão de 1 cm entre os dois, que o Anexo
+e em negrito, também na caixa em que está escrito, e o local da folha de
+rosto, que o Anexo II, II, também pede em letras versais, sai como o da
+capa: "Barra do Bugres - MT", com a sigla do estado que o "Local (cidade)"
+do anexo não pede e o ano um pouco abaixo. O vão de 1 cm entre o título e
+o subtítulo, que o Anexo
 II, II, pede na folha de rosto, vale também na capa e na folha de
 aprovação.
 
