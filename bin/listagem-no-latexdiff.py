@@ -14,8 +14,8 @@ antes, o de depois ou os dois, a linha apagada no fundo vermelho claro e a
 acrescentada no verde claro, cada uma na própria caixa tracejada, na cor
 do lado, com as palavras novas num verde mais forte, e as cores da sintaxe do minted. A linha que
 só mudou de recuo sai uma vez, com o recuo novo, e uma faixa estreita
-com o contorno tracejado no começo da linha, onde começam os outros
-fundos: vermelha quando o recuo diminuiu, verde quando aumentou; na
+no começo da linha, cada uma na própria caixa tracejada, sem a borda
+esquerda: vermelha quando o recuo diminuiu, verde quando aumentou; na
 coluna do sinal, o ‹ ou o ›, para a direção não ficar só na cor. As
 duas colunas de números não têm cabeçalho: a cor, o sinal e a coluna que
 tem o número dizem o lado de cada linha, como nas ferramentas de
@@ -84,7 +84,8 @@ linguagem, ou com outras linhas, ficam as do comentário.
 Protótipo em tmp/revisao/2026-11-14-cronometro-latexdiff/ do checkout
 principal, fora do git (a variante "vertical"), com a faixa do recuo no
 começo da linha (escolhas do autor em 2026-11-14); os rótulos de antes
-e depois do protótipo saíram em 2026-11-17.
+e depois do protótipo saíram, e a faixa ganhou a caixa tracejada, em
+2026-11-17.
 """
 import difflib
 import itertools
@@ -180,17 +181,15 @@ PREAMBULO = r"""%DIF LISTAGENS ALTERADAS (bin/listagem-no-latexdiff.py)
 \newsavebox\DIFlst@caixa
 \newdimen\DIFlst@topo
 \newdimen\DIFlst@base
-% O contorno fino da faixa do recuo, e não o da moldura, que dos dois
-% lados quase a cobriria, com o passo do tracejado da moldura na
-% proporção dele para \DIFmolduraespessura; os lados ficam por dentro,
-% meio traço para dentro. E a largura da faixa.
-\def\DIFlst@contorno{.3pt}
-\tikzset{DIFlstfino/.style={DIFlstremocao,line width=\DIFlst@contorno,
-    dash pattern=on \DIFmolduratraco*\DIFlst@contorno/\DIFmolduraespessura
-      off \DIFmolduravao*\DIFlst@contorno/\DIFmolduraespessura}}
+% A faixa do recuo, no começo da linha, onde começam as caixas das
+% linhas mudadas, com 2,2pt de largura: estreita, para não cobrir o
+% código quando o recuo que saiu é maior que o que ficou. Cada linha tem
+% a própria caixa, com o traço e o tracejado das caixas das linhas (o
+% DIFlstremocao), em cima, à direita e embaixo, com a borda de fora
+% rente à beira da faixa; a esquerda fica sem traço, como a do realce do
+% espaço removido na comparação do Cursor (escolhas do autor em
+% 2026-11-17).
 \def\DIFlst@faixa{2.2pt}
-\def\DIFlst@faixaesq{\DIFlst@contorno/2}
-\def\DIFlst@faixadir{\DIFlst@faixa-\DIFlst@contorno/2}
 \newlength\DIFlst@col
 \newlength\DIFlst@sinallarg
 % O framesep do \setminted do texto/latex/src_code.sty, que a moldura da
@@ -274,16 +273,6 @@ PREAMBULO = r"""%DIF LISTAGENS ALTERADAS (bin/listagem-no-latexdiff.py)
     \csname DIFlst@r\number\numexpr#1\relax\endcsname\fi}
 \newcommand\DIFlst@pagina[1]{%
   \zref@extractdefault{\DIFlst@nome-\number\numexpr#1\relax}{abspage}{0}}
-% 1 se a linha #1 continua a faixa da linha corrente: o mesmo sentido do
-% recuo (\DIFlst@r) e a mesma página; senão 0, e a faixa fecha ali.
-\newcommand\DIFlst@emenda[1]{%
-  \ifcsname DIFlst@r\number\numexpr#1\relax\endcsname
-    \expandafter\ifx\csname DIFlst@r\number\numexpr#1\relax\endcsname\DIFlst@r
-      % O espaço, e não um \relax, fecha o número: o \relax sobraria no
-      % \ifnum de quem chama.
-      \ifnum\DIFlst@pagina{#1}=\DIFlst@pagina{\value{FancyVerbLine}} 1\else0\fi
-    \else0\fi
-  \else0\fi}
 \def\DIFlst@menos{-}
 \let\DIFlst@original\FancyVerbHighlightLineFirst
 % Na listagem sem par, a moldura tracejada vai em volta das linhas com o
@@ -359,11 +348,11 @@ PREAMBULO = r"""%DIF LISTAGENS ALTERADAS (bin/listagem-no-latexdiff.py)
       % Multiplicado, o fundo fica por baixo da letra da linha sem recuo,
       % que começa na faixa, como no Cursor; no branco, sai a cor dele.
       \fill[\DIFlst@cor,blend mode=multiply] (0pt,\DIFlst@base) rectangle (\DIFlst@faixa,\DIFlst@topo);
-      \draw[DIFlstfino,draw=\DIFlst@traco] (\DIFlst@faixaesq,\DIFlst@base) -- (\DIFlst@faixaesq,\DIFlst@topo)
-        \ifnum\DIFlst@emenda{\value{FancyVerbLine}-1}=1 (\DIFlst@faixadir,\DIFlst@topo)
-        \else -- (\DIFlst@faixadir,\DIFlst@topo)\fi
-        -- (\DIFlst@faixadir,\DIFlst@base)
-        \ifnum\DIFlst@emenda{\value{FancyVerbLine}+1}=0 -- (\DIFlst@faixaesq,\DIFlst@base)\fi;}}%
+      \draw[DIFlstremocao,draw=\DIFlst@traco]
+        (0pt,\dimexpr\DIFlst@topo-\DIFmolduraespessura/2\relax)
+        -- (\dimexpr\DIFlst@faixa-\DIFmolduraespessura/2\relax,\dimexpr\DIFlst@topo-\DIFmolduraespessura/2\relax)
+        -- (\dimexpr\DIFlst@faixa-\DIFmolduraespessura/2\relax,\dimexpr\DIFlst@base+\DIFmolduraespessura/2\relax)
+        -- (0pt,\dimexpr\DIFlst@base+\DIFmolduraespessura/2\relax);}}%
   \fi
   \ifnum\DIFlst@moldura=1
     \rlap{\tikz[overlay,baseline=0pt]{%

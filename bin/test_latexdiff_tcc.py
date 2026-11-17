@@ -1449,12 +1449,13 @@ class TracoDeCimaRenteABeira(Latexdiff):
                              ("DIFmolduranova", "DIFlstadd")):
             cor_da_borda = cor_do_filtro(borda, "figura-no-latexdiff.py")
             cor_do_fundo = cor_do_filtro(fundo, "listagem-no-latexdiff.py")
-            # As caixas das linhas, sem a faixa do recuo, que tem o
-            # contorno fino.
+            # As caixas das linhas, na espessura da moldura, sem as da
+            # faixa do recuo, estreitas.
             caixas = [(a, p, e) for a, p, e in caminhos
                       if mesma_cor(a.get("stroke", ""), cor_da_borda)
                       and "stroke-dasharray" in a
-                      and abs(float(a["stroke-width"]) * e - espessura) < .02]
+                      and abs(float(a["stroke-width"]) * e - espessura) < .02
+                      and extremos(p)[2] - extremos(p)[0] > 100]
             fundos = [extremos(p) for a, p, _ in caminhos
                       if mesma_cor(a.get("fill", ""), cor_do_fundo)
                       and extremos(p)[2] - extremos(p)[0] > 100]
