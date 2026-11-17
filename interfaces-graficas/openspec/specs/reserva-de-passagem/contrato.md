@@ -28,15 +28,19 @@ tecnologias, pela mesma primitiva que guarda o texto da volta.
 Os erros das datas, o campo de volta habilitado e o Reservar habilitado
 devem sair do estado a cada atualização da tela, pela regra do domínio,
 e não se guardar à parte; o caminho do estado até a tela se escreve no
-componente (ADR 0010). O campo de volta fica habilitado só com o tipo
+componente (ADR 0010). O erro da ida sai de `erroDaData`, e o da
+volta, de `erroDaVolta`, que junta o da data e o da ordem e dá `null`
+com a volta desabilitada (requisito "Campo desabilitado não conta"). O
+campo de volta fica habilitado só com o tipo
 `TIPOS_DE_VIAGEM.idaEVolta`, pela comparação com o tipo, e as opções do
 campo do tipo levam os valores da mesma tabela; o Reservar, só sem
-nenhum dos erros que o domínio dá, juntados no componente.
+nenhum dos dois erros, juntados no componente.
 
 - **Solid**: num `createMemo` ou numa função, que relê o estado.
 
-Com duração, a disponibilidade de Dias segue a da volta e seu erro
-derivado também entra no cálculo de Reservar.
+Com duração, a disponibilidade de Dias segue a da volta, e seu erro,
+de `erroDosDiasHabilitados`, que dá `null` com Dias desabilitado,
+também entra no cálculo de Reservar.
 
 ## Eventos
 

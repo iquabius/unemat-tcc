@@ -107,6 +107,29 @@ export function erroDaOrdem(ida: string, volta: string): string | null {
   return dataDeVolta < dataDeIda ? "A volta não pode ser antes da ida." : null;
 }
 
+/**
+ * Erro da volta: o da data e, com ela válida, o da ordem; `null` com o
+ * campo desabilitado, que não conta.
+ */
+export function erroDaVolta(
+  habilitada: boolean,
+  ida: string,
+  volta: string,
+): string | null {
+  if (!habilitada) return null;
+  return erroDaData(volta) ?? erroDaOrdem(ida, volta);
+}
+
+/** Erro de Dias; `null` com o campo desabilitado, que não conta. */
+export function erroDosDiasHabilitados(
+  habilitado: boolean,
+  ida: string,
+  dias: string,
+): string | null {
+  if (!habilitado) return null;
+  return erroDosDias(ida, dias);
+}
+
 export function confirmacaoDaReserva(reserva: Reserva): string {
   const { tipo, ida, volta } = reserva;
   return tipo === TIPOS_DE_VIAGEM.ida
