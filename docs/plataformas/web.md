@@ -341,7 +341,8 @@ para ela entrar, estão em `docs/plataformas/alternativas.md` (desde
     no modelo de componente (a classe com o `connectedCallback` e o
     `disconnectedCallback` contra a função com o `onCleanup`). Desde
     2026-10-31, o Web Component com *signals* fica fora da análise e do
-    entorno, com o código em `fora/` (ADR 0042). O `solid-js` fica na
+    entorno (ADR 0042), com o código em `fora/` até sair do
+    repositório, por decisão do autor de 2026-11-10. O `solid-js` fica na
     1.9, porque a 2.0 muda o `createEffect`, e no Node, sem a condição
     `browser`, resolve para o *build* do servidor, em que os efeitos não
     rodam e nada avisa. Fontes: ADRs 0013, 0021, 0037 e 0042;

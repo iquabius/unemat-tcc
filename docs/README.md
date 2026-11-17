@@ -184,7 +184,8 @@ Em `docs/processo/`, o projeto e as ferramentas:
 - `historico-dos-adrs.md` (Referência): os ADRs que saíram de
   `docs/adr/`, com o commit e o ADR que absorveu cada um;
 - `web-component-com-signals.md` (Referência): como se escreve o Web
-  Component com *signals*, que fica em `fora/`, e as decisões por trás
+  Component com *signals*, que ficou em `fora/` até sair do repositório,
+  por decisão do autor de 2026-11-10, e as decisões por trás
   das regras;
 - `origem-da-classe-latex.md` (Referência): de onde veio a classe
   LaTeX do documento, a `inf-ufg` da UFG, copiada de

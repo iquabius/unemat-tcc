@@ -1,10 +1,11 @@
 # O Web Component com signals: como se escreve
 
-Referência. Diz como se escreve o Web Component com *signals*, em
-`interfaces-graficas/<interface>/fora/web-component-signals/`: a montagem
+Referência. Diz como se escreve o Web Component com *signals*, que
+ficou em `interfaces-graficas/<interface>/fora/web-component-signals/`
+até sair do repositório, por decisão do autor de 2026-11-10: a montagem
 da tela é a do Web Component da interface, e a ligação do estado com a
 tela e a orquestração se escrevem com o `solid-js` 1.9, sem JSX. O código
-não se lê na análise nem no entorno do núcleo (ADR 0042).
+não se lia na análise nem no entorno do núcleo (ADR 0042).
 
 ## As regras
 

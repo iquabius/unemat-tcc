@@ -168,8 +168,9 @@ cada alteração de estado, e variam na montagem da tela (o *template*
 se escreve como no Web Component (decisão do autor em 2026-10-25, ADRs
 0013 e 0021). O Angular com *signals* vai aos trabalhos futuros (ADR
 0042), como o Android e o *desktop* desde 2026-10-17 (ADR 0001), e o
-Web Component com *signals* saiu da análise, com o código em `fora/`
-(ADR 0042). O que o Android e o *desktop* acrescentavam está em
+Web Component com *signals* saiu da análise (ADR 0042), com o código
+em `fora/` até sair do repositório, por decisão do autor de
+2026-11-10. O que o Android e o *desktop* acrescentavam está em
 `docs/plataformas/android.md` e `docs/plataformas/desktop.md`.
 
 O passo do Web Component ao Lit muda a propagação, de manual a

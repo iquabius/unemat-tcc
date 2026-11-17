@@ -26,9 +26,10 @@ de um passo que formaria: o Elm, o Foldkit, o Angular com *signals* e o
 TanStack Query; o redux-saga, a forma sequencial que se usa com o React;
 o Effection, o XState, o `Observable` do WICG, o TanStack Form, o
 *Command* e o Backbone. O jsx-dom e o React com classes ficam guardados
-na cadeia C de tcc-uzy0 (ADR 0013), e o Web Component com *signals*, em
-`fora/` (ADR 0025). A estrutura de pares se demonstra na fundamentação,
-com o `for` contra o `map` e o `filter` e um contador nos modos de
+na cadeia C de tcc-uzy0 (ADR 0013), e o Web Component com *signals*
+ficou em `fora/` (ADR 0025) até sair do repositório, por decisão do
+autor de 2026-11-10. A estrutura de pares se demonstra na
+fundamentação, com o `for` contra o `map` e o `filter` e um contador nos modos de
 orquestração, sem as DCs.
 
 Em vez de: o entorno de 2026-11-06, o Cycle.js depois da análise, no
