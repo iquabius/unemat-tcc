@@ -185,8 +185,9 @@ Documentação consultada no CTAN em 2026-10-09: todonotes 1.1.7
 (2026-06-15; host 2.4a, de 2018) e marginnote 1.5 (2026-06-15; host 1.4d).
 O `texdoc` do host não tem a documentação local. Em 2026-11-12, o lua-ul
 passou a dar o fundo das mudanças no PDF do latexdiff, que sai no
-LuaLaTeX (`bin/latexdiff-tcc.sh`), e continua fora do PDF do TCC, que sai
-no pdflatex.
+LuaLaTeX (`bin/latexdiff-ao-vivo.sh`, pelo `bin/latexdiff-tcc.sh`),
+e continua fora do PDF do TCC, que sai no pdflatex. Entre marcos, o latexdiff sai no pdflatex quando a classe
+da versão nova não tem o `\ifLuaTeX` (`bin/gerar-versao.sh`).
 
 | Forma | Pacote | Como se escreve | Prós | Contras |
 |---|---|---|---|---|

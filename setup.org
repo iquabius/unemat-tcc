@@ -58,7 +58,9 @@ Em outra distro só muda o gerenciador — os nomes CTAN são os mesmos.
   a TeX Gyre Termes e a DejaVu Sans Mono do =texlive-dejavu=. O PDF do TCC
   sai no pdflatex, que não os usa. O =texlive-lua-ul= e o =texlive-luacolor=
   dão o fundo colorido das mudanças no PDF do latexdiff, que sai no
-  LuaLaTeX (=bin/latexdiff-tcc.sh=).
+  LuaLaTeX (=bin/latexdiff-ao-vivo.sh=, pelo =bin/latexdiff-tcc.sh=),
+  salvo entre marcos cuja classe não tem o =\ifLuaTeX=, que saem no
+  pdflatex (=bin/gerar-versao.sh=).
 
   A revisão do texto (ADR 0023) usa mais quatro, opcionais: =poppler-tools=
   (=pdftotext=, para ler as fontes e achar a página no PDF do =latexdiff=),
