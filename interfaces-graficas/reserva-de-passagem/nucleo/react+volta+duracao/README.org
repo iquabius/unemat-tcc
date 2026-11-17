@@ -259,3 +259,13 @@ tratadores e para os valores da renderização dentro deles.
   [[file:../react/README.org][../react/README.org]], seção
   "Mudança: o tipo da viagem sai do domínio". Conformidade desta pasta:
   36 de 36, e as capturas ficaram iguais às versionadas.
+
+* Mudança: o erro da volta e o de Dias saem do domínio
+
+  Em 2026-11-17, a mesma troca da pasta da primeira rodada: o erro da
+  volta passou a =erroDaVolta= e, com duração, o de Dias, a
+  =erroDosDiasHabilitados=, as duas do =dominio.ts=. A receita, o que
+  se fez e o que o teste pegou estão em
+  [[file:../react/README.org][../react/README.org]], seção
+  "Mudança: o erro da volta e o de Dias saem do domínio". Conformidade
+  desta pasta: 36 de 36, e as capturas ficaram iguais às versionadas.

@@ -6,7 +6,7 @@ import {
   confirmacaoDaReserva,
   enviarReserva,
   erroDaData,
-  erroDaOrdem,
+  erroDaVolta,
   foiCancelado,
   hoje,
   parsearData,
@@ -30,10 +30,8 @@ function ReservaDePassagem() {
   // Os erros são derivados do estado a cada renderização.
   const idaEVolta = tipo === TIPOS_DE_VIAGEM.idaEVolta;
   const erroIda = erroDaData(ida);
-  const erroVolta = idaEVolta ? erroDaData(volta) : null;
-  const erroOrdem = idaEVolta ? erroDaOrdem(ida, volta) : null;
-  const erroNaVolta = erroVolta ?? erroOrdem;
-  const temErro = [erroIda, erroVolta, erroOrdem].some(Boolean);
+  const erroNaVolta = erroDaVolta(idaEVolta, ida, volta);
+  const temErro = [erroIda, erroNaVolta].some(Boolean);
 
   // Com as duas datas válidas, a ida que passa da volta empurra a volta
   // para o dia seguinte, se ele couber no formato.
