@@ -22,8 +22,9 @@ bin/gerar-versao.sh, em quatro passos:
                               tcc.tex
   paginas DIR AUX JOB PDF SAIDA
                               depois da última compilação: SAIDA.pdf, o PDF
-                              só com o resumo e as páginas com marca do
-                              latexdiff (qpdf), e SAIDA.json com a página, o
+                              só com o resumo, as páginas com marca do
+                              latexdiff e as da bibliografia (qpdf), e
+                              SAIDA.json com a página, o
                               capítulo, a seção e a subseção de cada uma,
                               as medidas do texto de cada lugar, do JOB.tex,
                               e o número de páginas do resumo
@@ -1200,7 +1201,8 @@ def metricas(tex):
 
 
 def paginas(dir_, aux, job, pdf, saida):
-    """O PDF só com o resumo e as páginas que têm marca do latexdiff, em
+    """O PDF só com o resumo, as páginas que têm marca do latexdiff e as
+    da bibliografia, em
     SAIDA.pdf, e SAIDA.json com as páginas, a impressa, o capítulo, a
     seção e a subseção de cada uma (secoes()), as medidas do texto de
     cada lugar e os títulos que saíram, do JOB.tex (metricas()), e o

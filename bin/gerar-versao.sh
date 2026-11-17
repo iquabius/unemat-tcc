@@ -12,7 +12,8 @@
 #   BASE  padrão: a tag anterior a REF (git describe); sem tag anterior,
 #         só o PDF do texto.
 #   PDFs: texto/pdf/versoes/tcc-<nome>.pdf, latexdiff-<base>..<nome>.pdf e o mesmo PDF
-#         só com as páginas alteradas, latexdiff-<base>..<nome>-paginas.pdf, em que
+#         só com o resumo, as páginas alteradas e as da bibliografia,
+#         latexdiff-<base>..<nome>-paginas.pdf, em que
 #         <nome> é a tag, se REF for exatamente uma, ou o hash curto.
 #
 # Cada versão é extraída com git archive em texto/pdf/build/<nome>/fonte/ e
@@ -200,6 +201,7 @@ bin/anotar-latexdiff.py resumo "$dir_tex" aux "$job" "$BASE_NOME" "$REF_NOME"
 compilar "$dir_tex" "$job.tex" aux "$pre" "$motor"
 cp "$dir_tex/aux/$job.pdf" "$SAIDA/$job.pdf"
 echo "latexdiff: $SAIDA/$job.pdf"
-# Um terceiro PDF, só com o resumo e as páginas com marca do latexdiff, para
+# Um terceiro PDF, só com o resumo, as páginas com marca do latexdiff e as da
+# bibliografia, para
 # ler o que mudou sem rolar o PDF inteiro; os links do resumo continuam.
 bin/anotar-latexdiff.py paginas "$dir_tex" aux "$job" "$SAIDA/$job.pdf" "$SAIDA/$job-paginas"

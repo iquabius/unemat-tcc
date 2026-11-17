@@ -655,7 +655,8 @@
    Cada marco tem uma tag =v0.N= (ADR 0024). O =bin/gerar-versao.sh= gera,
    dos fontes commitados, o PDF do texto do marco e o PDF do =latexdiff=
    desde o marco anterior, dois dos PDFs que vão para a release (o
-   terceiro, só com as páginas alteradas, vem abaixo). Os marcos até a
+   terceiro, só com o resumo, as páginas alteradas e as da bibliografia,
+   vem abaixo). Os marcos até a
    =v0.9= têm o =tcc.tex= na raiz, e o script compila cada versão no
    diretório do =tcc.tex= dela:
 
@@ -751,8 +752,8 @@
    =latexdiff=, e cada ADR citado que existe em =docs/adr/= na tag numa
    nota de rodapé com o título e o link para ele (o que não existe fica
    sem nota, com um aviso); e como arquivos o PDF do texto, o do
-   =latexdiff= e, quando alguma página mudou, o mesmo só com as páginas
-   alteradas. Numa release que já existe, troca os
+   =latexdiff= e, quando alguma página mudou, o mesmo só com o resumo,
+   as páginas alteradas e as da bibliografia. Numa release que já existe, troca os
    arquivos e tira os que não são mais gerados, salvo na que ainda tem os
    PDFs de nome antigo (=diff-*=, até 2026-11-07), que ele recusa para não
    quebrar os links publicados. Não publica: o autor confere o rascunho e
