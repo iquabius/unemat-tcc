@@ -2,6 +2,7 @@ import { LitElement, html, nothing } from "lit";
 import { state } from "lit/decorators.js";
 import {
   MENSAGENS,
+  TIPOS_DE_VIAGEM,
   confirmacaoDaReserva,
   diasEntreDatas,
   enviarReserva,
@@ -20,7 +21,7 @@ import "../../../estilo.css";
 
 class ReservaDePassagem extends LitElement {
   // Estado da tela: alterá-lo agenda o render() de novo.
-  @state() private tipo: TipoDeViagem = "ida";
+  @state() private tipo: TipoDeViagem = TIPOS_DE_VIAGEM.ida;
   @state() private ida = hoje();
   @state() private volta = hoje();
   @state() private dias = "0";
@@ -65,7 +66,7 @@ class ReservaDePassagem extends LitElement {
     this.ida = (evento.target as HTMLInputElement).value;
     const dataDeIda = parsearData(this.ida);
     const dataDeVolta = parsearData(this.volta);
-    const idaEVolta = this.tipo === "ida-e-volta";
+    const idaEVolta = this.tipo === TIPOS_DE_VIAGEM.idaEVolta;
     if (idaEVolta && dataDeIda && dataDeVolta && dataDeIda > dataDeVolta)
       this.volta = somarDias(dataDeIda, 1) ?? this.volta;
     this.recalcularDias();
@@ -73,7 +74,7 @@ class ReservaDePassagem extends LitElement {
 
   // As datas em ordem dão os dias; as outras os deixam como estão.
   private recalcularDias() {
-    if (this.tipo === "ida-e-volta")
+    if (this.tipo === TIPOS_DE_VIAGEM.idaEVolta)
       this.dias = diasEntreDatas(this.ida, this.volta) ?? this.dias;
   }
 
@@ -90,14 +91,14 @@ class ReservaDePassagem extends LitElement {
   // Os dias válidos dão a volta; os inválidos a deixam como está.
   private tratarDias(evento: Event) {
     this.dias = (evento.target as HTMLInputElement).value;
-    if (this.tipo === "ida-e-volta")
+    if (this.tipo === TIPOS_DE_VIAGEM.idaEVolta)
       this.volta = voltaPelosDias(this.ida, this.dias) ?? this.volta;
   }
 
   // Revalida o formulário inteiro a cada render(): mostra os erros e
   // habilita o botão só se não houver erro nenhum.
   override render() {
-    const idaEVolta = this.tipo === "ida-e-volta";
+    const idaEVolta = this.tipo === TIPOS_DE_VIAGEM.idaEVolta;
     const erroIda = erroDaData(this.ida);
     const erroVolta = idaEVolta ? erroDaData(this.volta) : null;
     const erroOrdem = idaEVolta ? erroDaOrdem(this.ida, this.volta) : null;
@@ -111,8 +112,8 @@ class ReservaDePassagem extends LitElement {
           <label>
             Tipo de viagem
             <select name="tipo" @change=${this.tratarTipo}>
-              <option value="ida">Só ida</option>
-              <option value="ida-e-volta">Ida e volta</option>
+              <option value=${TIPOS_DE_VIAGEM.ida}>Só ida</option>
+              <option value=${TIPOS_DE_VIAGEM.idaEVolta}>Ida e volta</option>
             </select>
           </label>
 

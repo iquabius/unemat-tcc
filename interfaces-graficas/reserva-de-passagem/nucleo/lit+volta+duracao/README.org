@@ -228,3 +228,15 @@ para o
 * Para o autor confirmar
 
 - Nada além do que os registros do Web Component e do React já pedem.
+
+* Mudança: o tipo da viagem sai do domínio
+
+  Em 2026-11-17, a mesma troca da pasta da primeira rodada: os
+  literais "ida" e "ida-e-volta" do tipo da viagem passaram a
+  =TIPOS_DE_VIAGEM.ida= e =TIPOS_DE_VIAGEM.idaEVolta=, nas quatro
+  trocas de lá e, aqui, também nas comparações do =tratarIda=, do
+  =recalcularDias= e do =tratarDias=, sete ao todo. A receita, o que se
+  fez e as fontes estão em
+  [[file:../lit/README.org][../lit/README.org]], seção
+  "Mudança: o tipo da viagem sai do domínio". Conformidade desta pasta:
+  36 de 36, e as capturas ficaram iguais às versionadas.

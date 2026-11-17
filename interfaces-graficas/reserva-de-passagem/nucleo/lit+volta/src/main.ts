@@ -2,6 +2,7 @@ import { LitElement, html, nothing } from "lit";
 import { state } from "lit/decorators.js";
 import {
   MENSAGENS,
+  TIPOS_DE_VIAGEM,
   confirmacaoDaReserva,
   enviarReserva,
   erroDaData,
@@ -17,7 +18,7 @@ import "../../../estilo.css";
 
 class ReservaDePassagem extends LitElement {
   // Estado da tela: alterá-lo agenda o render() de novo.
-  @state() private tipo: TipoDeViagem = "ida";
+  @state() private tipo: TipoDeViagem = TIPOS_DE_VIAGEM.ida;
   @state() private ida = hoje();
   @state() private volta = hoje();
   @state() private situacao = "";
@@ -61,7 +62,7 @@ class ReservaDePassagem extends LitElement {
     this.ida = (evento.target as HTMLInputElement).value;
     const dataDeIda = parsearData(this.ida);
     const dataDeVolta = parsearData(this.volta);
-    const idaEVolta = this.tipo === "ida-e-volta";
+    const idaEVolta = this.tipo === TIPOS_DE_VIAGEM.idaEVolta;
     if (idaEVolta && dataDeIda && dataDeVolta && dataDeIda > dataDeVolta)
       this.volta = somarDias(dataDeIda, 1) ?? this.volta;
   }
@@ -69,7 +70,7 @@ class ReservaDePassagem extends LitElement {
   // Revalida o formulário inteiro a cada render(): mostra os erros e
   // habilita o botão só se não houver erro nenhum.
   override render() {
-    const idaEVolta = this.tipo === "ida-e-volta";
+    const idaEVolta = this.tipo === TIPOS_DE_VIAGEM.idaEVolta;
     const erroIda = erroDaData(this.ida);
     const erroVolta = idaEVolta ? erroDaData(this.volta) : null;
     const erroOrdem = idaEVolta ? erroDaOrdem(this.ida, this.volta) : null;
@@ -87,8 +88,8 @@ class ReservaDePassagem extends LitElement {
                 (this.tipo = (evento.target as HTMLSelectElement)
                   .value as TipoDeViagem)}
             >
-              <option value="ida">Só ida</option>
-              <option value="ida-e-volta">Ida e volta</option>
+              <option value=${TIPOS_DE_VIAGEM.ida}>Só ida</option>
+              <option value=${TIPOS_DE_VIAGEM.idaEVolta}>Ida e volta</option>
             </select>
           </label>
 
