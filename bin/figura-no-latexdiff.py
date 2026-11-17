@@ -249,13 +249,17 @@ MOLDURA = r"""%DIF MOLDURA (bin/figura-no-latexdiff.py)
     dash pattern=on \DIFmolduratraco off \DIFmolduravao},
   DIFmolduracamada/.code={\ifDIFmolduraflutua\tikzset{overlay}\fi},
   DIFmolduraaba/.style={anchor=north west, inner xsep=3pt, inner ysep=3pt,
-    outer sep=0pt, font=\scriptsize\fontfamily{lmss}\fontseries{sbc}\selectfont,
+    outer sep=0pt,
+    font=\linespread{1}\scriptsize\fontfamily{lmss}\fontseries{sbc}\selectfont,
     align=left},
 }
 % O rótulo numa aba da cor da borda, com o texto em branco, no
 % semi-negrito condensado (sbc) da Latin Modern Sans, e não na sem
 % serifa do documento: a Heros do texto/latex/tcc.tex só tem a regular
-% e o negrito, e o LaTeX trocaria o sbc pela regular. Uma linha por
+% e o negrito, e o LaTeX trocaria o sbc pela regular. Um tamanho só, o
+% \scriptsize, com o espaço entre as linhas do tamanho, e não o
+% \onehalfspacing do corpo do texto da unemat-comp.cls, que afastava as
+% linhas da aba (escolha do autor em 2026-11-17). Uma linha por
 % trecho entre espaços (o til prende o "p/~a~p.~N" da movida), na
 % margem direita, encostada no canto de fora #1 da
 % moldura, o de cima à direita: a esquerda na linha da direita, que ela
