@@ -1437,6 +1437,13 @@ class Metricas(unittest.TestCase):
         trecho = "Texto \\DIFmovida{nova}{figura}{fig:a-1}antes. Fim"
         self.assertEqual(anotar.palavras(trecho), 3)
 
+    def test_legenda_da_movida_conta_só_o_texto(self):
+        # O \DIFmovidalegenda leva o float e o rótulo, que não contam, e o
+        # texto da legenda apagada, que conta.
+        trecho = ("Texto \\DIFmovidalegenda{listing}{code:a-1}"
+                  "{A listagem velha.} Fim")
+        self.assertEqual(anotar.palavras(trecho), 5)
+
     def test_o_que_entra_numa_nota_não_conta(self):
         lugares, _ = anotar.metricas("\\begin{document}\\chapter{A}\nVelho. "
                                      "\\notamudou{nota \\DIFadd{nova demais}}\n")

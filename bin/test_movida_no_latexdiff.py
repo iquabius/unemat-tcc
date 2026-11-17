@@ -5,8 +5,8 @@
 floats vêm da forma que o bin/latexdiff-tcc.sh lhes deu em 2026-11-16,
 antes deste filtro, num article com uma figura, uma listagem e uma tabela
 que passaram do começo do texto ao fim, reduzidos ao que o filtro lê. A
-aba compilada, com as páginas e o link, está no Movidas do
-bin/test_latexdiff_tcc.py.
+aba compilada, com as páginas e o link, e a legenda do lugar velho
+estão no Movidas e no MovidasComCaption do bin/test_latexdiff_tcc.py.
 
     python3 -m unittest discover -s bin -p 'test_*.py'
 """
@@ -127,6 +127,45 @@ class Movidas(unittest.TestCase):
                 self.assertIn("\\DIFmovida{%s}{%s}{%s}%s" % (lado, tipo, rotulo, antes),
                               saida)
         self.assertEqual(saida.count("\\DIFmovida{"), 6)
+
+    def test_legenda_no_lugar_velho(self):
+        saida = md.movidas(documento(
+            figura_apagada() + LISTAGEM_APAGADA + TABELA_APAGADA,
+            figura_nova() + LISTAGEM_NOVA + TABELA_NOVA), PICT)
+        for tipo, rotulo in (("figure", "fig:a"), ("listing", "code:a"),
+                             ("table", "tab:a")):
+            with self.subTest(tipo=tipo):
+                self.assertIn("\\caption{%%\n\\DIFmovidalegenda{%s}{%s}{%%DIFAUXCMD\n"
+                              "%%DIFDELCMD < \\label{%s}" % (tipo, rotulo, rotulo), saida)
+        self.assertEqual(saida.count("\\DIFmovidalegenda"), 3)
+
+    def test_legenda_depois_do_conteudo(self):
+        legenda = ("%DIFDELCMD < \\caption{%\n{%DIFAUXCMD\n"
+                   "%DIFDELCMD < \\label{code:a}%%%\n\\DIFdel{A listagem A.}}\n%DIFAUXCMD\n")
+        apagada = LISTAGEM_APAGADA.replace(legenda, "").replace(
+            "%DIFDELCMD < \\end{listing}", legenda + "%DIFDELCMD < \\end{listing}")
+        saida = md.movidas(documento(apagada, LISTAGEM_NOVA), PICT)
+        self.assertIn("\\DIFmovidalegenda{listing}{code:a}{%DIFAUXCMD", saida)
+
+    def test_legenda_sem_par_fica_como_esta(self):
+        saida = md.movidas(documento(LISTAGEM_APAGADA, TABELA_NOVA), PICT)
+        self.assertNotIn("\\DIFmovidalegenda", saida)
+
+    def test_legenda_com_o_rotulo_fora_dela(self):
+        # O \label fora da legenda: o número sai do rótulo do par.
+        apagada = LISTAGEM_APAGADA.replace("%DIFDELCMD < \\label{code:a}%%%\n", "")
+        apagada = apagada.replace("\\begingroup\n", "\\label{code:a}\\begingroup\n")
+        saida = md.movidas(documento(apagada, LISTAGEM_NOVA), PICT)
+        self.assertIn("\\DIFmovidalegenda{listing}{code:a}{%DIFAUXCMD\n\\DIFdel{", saida)
+
+    def test_legenda_em_outra_forma_fica_como_esta(self):
+        # O \caption com o título curto, que o latexdiff escreve de outro
+        # jeito, fica como ele o deixou.
+        apagada = LISTAGEM_APAGADA.replace("\\caption{%\n{%DIFAUXCMD",
+                                           "\\caption[A.]{%\n{%DIFAUXCMD")
+        saida = md.movidas(documento(apagada, LISTAGEM_NOVA), PICT)
+        self.assertIn("\\DIFmovida{velha}{listagem}{code:a}", saida)
+        self.assertNotIn("\\DIFmovidalegenda", saida)
 
     def test_tipos_diferentes_nao_formam_par(self):
         nova = TABELA_NOVA.replace("tab:a", "fig:a")
