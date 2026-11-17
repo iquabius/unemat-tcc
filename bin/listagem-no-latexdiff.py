@@ -15,14 +15,14 @@ acrescentada no verde claro, cada uma na própria caixa tracejada, na cor
 do lado, com as palavras novas num verde mais forte, e as cores da sintaxe do minted. A linha que
 só mudou de recuo sai uma vez, com o recuo novo, e uma faixa estreita
 com o contorno tracejado no começo da linha, onde começam os outros
-fundos: vermelha quando o recuo diminuiu, verde quando aumentou. Acima
-da listagem, o cabeçalho diz qual coluna de números é a de antes e qual
-a de depois. Ele não se repete no alto de outra página: as listagens do
-texto ficam no float listing, que não quebra, e só a sem legenda, que a
-exportação do Org não põe no float, pode quebrar e seguir sem ele. A
-listagem sem par leva no lugar do cabeçalho a aba da moldura, que também
-não se repete; dela, a apagada inteira, que sai do float comentado, também
-quebra.
+fundos: vermelha quando o recuo diminuiu, verde quando aumentou. As
+duas colunas de números não têm cabeçalho: a cor, o sinal e a coluna que
+tem o número dizem o lado de cada linha, como nas ferramentas de
+comparação (escolha do autor em 2026-11-17). A listagem sem par leva a
+aba da moldura, que não se repete no alto de outra página: as listagens
+do texto ficam no float listing, que não quebra, e só a sem legenda, que
+a exportação do Org não põe no float, e a apagada inteira, que sai do
+float comentado, podem quebrar.
 
 O par é o bloco apagado que só tem um minted e o bloco acrescentado logo
 depois, que só tem um minted da mesma linguagem, com o \\listagemalvo do
@@ -78,9 +78,9 @@ float de rótulo único no .tex velho com um minted só, da mesma
 linguagem, ou com outras linhas, ficam as do comentário.
 
 Protótipo em tmp/revisao/2026-11-14-cronometro-latexdiff/ do checkout
-principal, fora do git (a variante "vertical"), com os rótulos de
-antes e depois na horizontal e a faixa do recuo no começo da linha
-(escolhas do autor em 2026-11-14).
+principal, fora do git (a variante "vertical"), com a faixa do recuo no
+começo da linha (escolhas do autor em 2026-11-14); os rótulos de antes
+e depois do protótipo saíram em 2026-11-17.
 """
 import difflib
 import itertools
@@ -174,14 +174,12 @@ PREAMBULO = r"""%DIF LISTAGENS ALTERADAS (bin/listagem-no-latexdiff.py)
 \tikzset{DIFlstremocao/.style={DIFmoldura,draw=DIFlstborda}}
 \makeatletter
 \newsavebox\DIFlst@caixa
-\newsavebox\DIFlst@antes
 \newdimen\DIFlst@topo
 \newdimen\DIFlst@base
-% O contorno fino da faixa do recuo e da caixinha do "Antes", e não o da
-% moldura, que dos dois lados quase cobriria a faixa e tomaria a folga
-% do "Antes", com o passo do tracejado da moldura na proporção dele para
-% \DIFmolduraespessura; os lados ficam por dentro, meio traço para
-% dentro. E a largura da faixa.
+% O contorno fino da faixa do recuo, e não o da moldura, que dos dois
+% lados quase a cobriria, com o passo do tracejado da moldura na
+% proporção dele para \DIFmolduraespessura; os lados ficam por dentro,
+% meio traço para dentro. E a largura da faixa.
 \def\DIFlst@contorno{.3pt}
 \tikzset{DIFlstfino/.style={DIFlstremocao,line width=\DIFlst@contorno,
     dash pattern=on \DIFmolduratraco*\DIFlst@contorno/\DIFmolduraespessura
@@ -228,8 +226,7 @@ PREAMBULO = r"""%DIF LISTAGENS ALTERADAS (bin/listagem-no-latexdiff.py)
   \fi}
 % A coluna de cada número cabe três algarismos; a margem esquerda, as duas
 % colunas, a do sinal e o numbersep. Os números de antes encostam à
-% direita e os de depois à esquerda da divisa entre as colunas, como os
-% rótulos, que passam da coluna para fora.
+% direita e os de depois à esquerda da divisa entre as colunas.
 \AtBeginDocument{%
   \settowidth\DIFlst@col{\tiny 000\kern3pt}%
   \global\DIFlst@col=\DIFlst@col
@@ -237,18 +234,6 @@ PREAMBULO = r"""%DIF LISTAGENS ALTERADAS (bin/listagem-no-latexdiff.py)
 \newcommand\DIFlst@colunas[3]{%
   \makebox[\DIFlst@col][r]{#1\kern1.5pt}\makebox[\DIFlst@col][l]{\kern1.5pt#2}%
   \makebox[6pt]{#3}}
-% O rótulo da linha de base à altura das maiúsculas, com a mesma folga em
-% cima e embaixo; a perna do p cabe na folga de baixo. O \strut deixava
-% mais espaço embaixo.
-\newcommand\DIFlst@marca[2]{{\setlength{\fboxsep}{1.2pt}%
-  \colorbox{#1}{\vphantom{Ad}\kern.8pt\raisebox{0pt}[\height][0pt]{#2}\kern.8pt}}}
-\newcommand\DIFlst@cabecalho{{\tiny\ttfamily
-  \sbox\DIFlst@antes{\DIFlst@marca{DIFlstdel}{Antes}}%
-  \DIFlst@colunas{\rlap{\usebox\DIFlst@antes}\rlap{\tikz[overlay,baseline=0pt]{
-      \draw[DIFlstfino] (\DIFlst@contorno/2,\dimexpr-\dp\DIFlst@antes+\DIFlst@contorno/2\relax)
-        rectangle (\dimexpr\wd\DIFlst@antes-\DIFlst@contorno/2\relax,\dimexpr\ht\DIFlst@antes-\DIFlst@contorno/2\relax);}}%
-      \hspace{\wd\DIFlst@antes}}%
-    {\DIFlst@marca{DIFlstadd}{Depois}}{}}}
 % Linha #1 da listagem: número de antes, de depois, o sinal à mostra, o
 % código dele (45, 43 ou 32) e o sentido da mudança do recuo (-, + ou
 % nada).
@@ -398,7 +383,7 @@ PREAMBULO = r"""%DIF LISTAGENS ALTERADAS (bin/listagem-no-latexdiff.py)
 \newcommand\DIFlstinicio[1]{%
   \def\DIFlst@nome{#1}%
   \ifDIFlst@unica
-    % A listagem sem par, sem cabeçalho: acima da primeira linha, o espaço
+    % A listagem sem par: acima da primeira linha, o espaço
     % do quadro do minted (\setminted do texto/latex/src_code.sty), a
     % linha de 0,4pt e o framesep, para a listagem nova tomar a mesma
     % altura que sem o latexdiff; a aba flutua na margem.
@@ -406,11 +391,11 @@ PREAMBULO = r"""%DIF LISTAGENS ALTERADAS (bin/listagem-no-latexdiff.py)
     \par\nobreak\nointerlineskip
     \vskip\dimexpr.4pt+\DIFlst@folga\relax\nobreak
   \else
-    \par\noindent\DIFlst@cabecalho\par\nobreak
-    % O cabeçalho a 3pt das colunas que ele nomeia: sem o espaço entre as
-    % linhas nem o que a lista do Verbatim põe antes de si (o vspace e o
-    % \DIFlst@lista).
-    \nointerlineskip\vskip3pt\nobreak
+    % A comparada, sem cabeçalho: a cor, o sinal e a coluna que tem o
+    % número já dizem o lado de cada linha, como nas ferramentas de
+    % comparação (escolha do autor em 2026-11-17). Acima da primeira
+    % linha, o quadro do Verbatim, como o do minted.
+    \par\nobreak\nointerlineskip
   \fi
   \parskip=\z@
   % O breakanywhere também dentro do \DIFPY (o PREFIXO), como o minted faz
@@ -441,7 +426,7 @@ PREAMBULO = r"""%DIF LISTAGENS ALTERADAS (bin/listagem-no-latexdiff.py)
   \DIFlst@margem=\dimexpr\DIFlst@folga+\DIFlst@col+6pt+\DIFlst@numsep\relax
   \renewcommand\DIFlst@colunas[3]{%
     \makebox[\DIFlst@col][r]{##1##2\kern1.5pt}\makebox[6pt]{##3}}}
-% A listagem apagada: no lugar do cabeçalho, a aba "listagem apagada",
+% A listagem apagada: a aba "listagem apagada",
 % como a da figura apagada.
 \newcommand\DIFlstapagada[1]{%
   \DIFlst@unicatrue

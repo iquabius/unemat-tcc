@@ -477,6 +477,21 @@ class ListagemNovaInteira(Latexdiff):
         self.compila(motor="lualatex")
 
 
+class ComparadaSemCabecalho(Latexdiff):
+    """A listagem comparada sai sem o cabeçalho "Antes" e "Depois" sobre
+    as colunas de números: a cor, o sinal e a coluna que tem o número dizem
+    o lado de cada linha (escolha do autor em 2026-11-17)."""
+    CASO = (com_listagem_do_laco(LACO),
+            com_listagem_do_laco(LACO.replace("f(i)", "g(i)")))
+
+    def test_sem_antes_nem_depois(self):
+        self.compila(motor="lualatex")
+        texto = subprocess.run(HOST + ["pdftotext", str(self.dir / "latexdiff.pdf"), "-"],
+                               capture_output=True, text=True, check=True).stdout
+        self.assertIn("g(i);", texto)
+        self.assertFalse({"Antes", "Depois"} & set(texto.split()), texto)
+
+
 def com_tabela(linha):
     """Um documento com a tabela de uma linha de células, ou sem ela."""
     tabela = "" if linha is None else f"""\
@@ -1392,8 +1407,8 @@ class TracoDeCimaRenteABeira(Latexdiff):
                              ("DIFmolduranova", "DIFlstadd")):
             cor_da_borda = cor_do_filtro(borda, "figura-no-latexdiff.py")
             cor_do_fundo = cor_do_filtro(fundo, "listagem-no-latexdiff.py")
-            # As caixas das linhas, sem o "Antes" e a faixa do recuo, que
-            # têm o contorno fino.
+            # As caixas das linhas, sem a faixa do recuo, que tem o
+            # contorno fino.
             caixas = [(a, p, e) for a, p, e in caminhos
                       if mesma_cor(a.get("stroke", ""), cor_da_borda)
                       and "stroke-dasharray" in a
@@ -1417,8 +1432,7 @@ class TracoDeCimaRenteABeira(Latexdiff):
         cor_do_fundo = cor_do_filtro("DIFlstdel", "listagem-no-latexdiff.py")
         espessura = medida_do_filtro("DIFmolduraespessura")
         # Uma das caixas das linhas apagadas, as mais largas das tracejadas
-        # vermelhas (a outra forma é a do "Antes" do cabeçalho), e o fundo
-        # vermelho das linhas.
+        # vermelhas, e o fundo vermelho das linhas.
         caixa, pontos, escala = max(
             ((a, p, e) for a, p, e in caminhos
              if mesma_cor(a.get("stroke", ""), cor_da_borda) and "stroke-dasharray" in a),
