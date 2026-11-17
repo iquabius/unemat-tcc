@@ -210,7 +210,7 @@ parênteses, o =tsc= e a conformidade (43 cenários) logo depois.
 
    Aqui, o =JOGOS.reduce= da função =total= dá lugar a
    =const total = () => totalDoBolao(palpites(), lotes().atual);=; os
-   palpites já estavam no =Record= do sinal. A troca se fez por um script, igual nas três pastas,
+   palpites já estavam no =Record= do /signal/. A troca se fez por um script, igual nas três pastas,
    seguido do Prettier. Conformidade: 43 de 43, e as capturas ficaram
    iguais às versionadas.
 

@@ -41,7 +41,7 @@ registro.
 
 ** O que se fez
 
-   Aqui, as trocas são quatro: o sinal inicial,
+   Aqui, as trocas são quatro: o /signal/ inicial,
    =createSignal<TipoDeViagem>(TIPOS_DE_VIAGEM.ida)=, a comparação na
    função =idaEVolta=, e o =value= das duas opções no JSX,
    =<option value={TIPOS_DE_VIAGEM.ida}>=. A troca se fez por um
