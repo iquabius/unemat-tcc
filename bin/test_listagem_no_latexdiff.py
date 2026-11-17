@@ -21,6 +21,7 @@ from unittest import mock
 from pathlib import Path
 
 import git_isolado  # noqa: F401, tira do ambiente o repositório herdado
+import saida_do_latexdiff as sd
 
 SCRIPT = Path(__file__).with_name("listagem-no-latexdiff.py")
 spec = importlib.util.spec_from_file_location("listagem_no_latexdiff", SCRIPT)
@@ -299,10 +300,11 @@ class Listagens(unittest.TestCase):
         self.assertEqual(saida.count("{1}{}{1}{+}{43}{}%"), 2)
 
     def test_bloco_acrescentado_sem_fim_nao_marca_a_listagem(self):
-        # O bloco que a varredura deixasse sem o \DIFaddend não vale, com
+        # O bloco que a leitura deixasse sem o \DIFaddend não vale, com
         # o \DIFaddbegin antes da listagem e nenhuma marca depois.
-        self.assertFalse(ld.dentro_de_acrescimo([(0, "begin")], 10))
-        self.assertTrue(ld.dentro_de_acrescimo([(0, "begin"), (20, "end")], 10))
+        aberto = "\\DIFaddbegin " + "x" * 10
+        self.assertFalse(sd.ler(aberto, desde=0).dentro(15, 15, "add"))
+        self.assertTrue(sd.ler(aberto + "\\DIFaddend", desde=0).dentro(15, 15, "add"))
         # As formas que o latexdiff 1.4.0 deu em 2026-11-16 ao \mintinline
         # acrescentado com delimitador, cujo código ele põe no \DIFadd, e a
         # duas entradas iguais com \{ nas opções do \lstinline e uma marca

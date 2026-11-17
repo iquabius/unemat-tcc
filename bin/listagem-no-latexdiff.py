@@ -73,7 +73,6 @@ principal, fora do git (a variante "vertical"), com os rótulos de
 antes e depois na horizontal e a faixa do recuo no começo da linha
 (escolhas do autor em 2026-11-14).
 """
-import bisect
 import difflib
 import functools
 import importlib.util
@@ -84,7 +83,7 @@ import sys
 from io import StringIO
 from pathlib import Path
 
-from saida_do_latexdiff import VERB
+import saida_do_latexdiff as sd
 
 BIN = Path(__file__).resolve().parent
 SRC_CODE = BIN.parent / "texto/latex/src_code.sty"
@@ -94,9 +93,9 @@ PREFIXO = "DIFPY"  # os comandos do Pygments, longe do \PYG do minted
 DOCUMENTO = re.compile(r"(?m)^\\begin\{document\}")
 PALAVRAS = re.compile(r"\w+|[^\w\s]")
 # O fim do código: o \end{minted}, que pode vir recuado, como o
-# fim_literal() o aceita, e ter espaços depois, até o fim da linha. O
-# FIM_NOVO vai sem os espaços de depois, para o aceitos() o comparar com o
-# fim do literal do varrer().
+# literal do bin/saida_do_latexdiff.py o aceita, e ter espaços depois, até
+# o fim da linha. O FIM_NOVO vai sem os espaços de depois, para o aceitos()
+# o comparar com o fim do literal da leitura.
 FIM_VELHO = r"%DIFDELCMD < [ \t]*\\end\{minted\}[ \t]*\n"
 FIM_NOVO = r"[ \t]*\\end\{minted\}"
 FIM_DA_LINHA = r"[ \t]*\n"
@@ -132,27 +131,13 @@ APAGADA = (
 # novo inteiro ou a nova do par que o PAR não casa ou que o aceitos()
 # recusa. Se o \begin é comando, e não comentário, código em linha nem
 # exemplo num ambiente literal, e se está dentro de um bloco acrescentado,
-# o aceitos() decide, pelo varrer() e pelo dentro_de_acrescimo(). O que
+# o aceitos() decide, pela leitura do bin/saida_do_latexdiff.py. O que
 # vem antes dele no bloco (a legenda, o \listagemalvo) fica como veio.
 NOVA = (
     r"\\begin\{minted\}(?P<nop>\[[^\]\n]*\])?\{(?P<nlin>[\w+#.-]+)\}\n"
     rf"(?P<nnovo>(?:(?!{FIM_NOVO}{FIM_DA_LINHA}).*\n)*)"
     rf"(?P<nfim>{FIM_NOVO}){FIM_DA_LINHA}")
 COMBINADA = re.compile(f"(?:{PAR.pattern})|(?:{APAGADA})|(?:{NOVA})")
-# O \begin de um ambiente literal: o que ele guarda é texto, mesmo quando
-# mostra um %DIFDELCMD. O DIFverbatim é o verbatim que o latexdiff 1.4.0
-# marca como mudado, e o comment, o do VERBATIMENV padrão dele; os outros
-# de [BL]Verbatim a VerbatimOut são os do fancyvrb.
-INICIO_LITERAL = re.compile(
-    r"\\begin\{(minted|[BL]?Verbatim\*?|SaveVerbatim\*?|VerbatimOut\*?|verbatim\*?"
-    r"|DIFverbatim\*?|lstlisting|comment)\}")
-
-
-@functools.cache
-def fim_literal(ambiente):
-    """O \\end do ambiente literal, no começo de uma linha (depois de
-    espaços), onde a exportação do Org o põe."""
-    return re.compile(r"(?m)^[ \t]*\\end\{%s\}" % re.escape(ambiente))
 
 PREAMBULO = r"""%DIF LISTAGENS ALTERADAS (bin/listagem-no-latexdiff.py)
 \usepackage{zref-abspage}
@@ -567,54 +552,6 @@ def nova(nome, m, lexer, formatador):
                     inicio="DIFlstnova", moldura="none")
 
 
-ACRESCIMO = re.compile(r"\\DIFadd(begin|end)(?:FL)?\b")
-# Onde a varredura para: o começo de um comentário ou de um comando.
-PARADA = re.compile(r"[%\\]")
-
-
-def varrer(corpo):
-    """Uma varredura só do corpo, da esquerda para a direita, que separa o
-    que é comando do que é texto: (o fim de cada trecho literal pelo
-    início dele, o início de cada comentário, o início de cada comando).
-    O comando começa na barra que não está escapada por outra, nem num
-    comentário (do % não escapado ao fim da linha), nem num código em
-    linha (\\verb, \\Verb, \\lstinline, \\mintinline, pelo VERB do
-    bin/saida_do_latexdiff.py), nem num ambiente literal depois do
-    \\begin, até o fim do \\end de fim_literal(). Cada trecho literal vai
-    do \\begin ao fim do \\end; o \\begin sem \\end não abre trecho, e o
-    que vem depois dele se varre como o resto. O que se pergunta sobre uma posição (se
-    abre um comando, se abre um comentário, onde acaba o literal que ela
-    abre) se responde por esta varredura, e por nenhuma outra regra."""
-    trechos, comentarios, comandos, k = {}, set(), set(), 0
-    while p := PARADA.search(corpo, k):
-        i = p.start()
-        if corpo[i] == "%":
-            fim = corpo.find("\n", i)
-            k = len(corpo) if fim < 0 else fim
-            comentarios.add(i)
-            continue
-        comandos.add(i)
-        if v := VERB.match(corpo, i):
-            k = v.end()
-        elif (m := INICIO_LITERAL.match(corpo, i)) and (
-                f := fim_literal(m[1]).search(corpo, m.end())):
-            trechos[i] = f.end()
-            k = f.end()
-        else:
-            k = i + 2  # a barra e o que ela escapa, como o \% e o \\
-    return trechos, comentarios, comandos
-
-
-def acrescimos(corpo, comandos):
-    """As marcas \\DIFaddbegin e \\DIFaddend, com ou sem o FL, que
-    começam num comando de varrer(), em ordem: (posição, "begin" ou
-    "end"). A de um comentário, a de um código em linha, a de dentro de
-    um ambiente literal, como a de um exemplo, e a que segue um \\\\ são
-    texto."""
-    return [(m.start(), m[1]) for m in ACRESCIMO.finditer(corpo)
-            if m.start() in comandos]
-
-
 def sem_opcoes(*opcoes):
     """Se nenhum dos minted tem opções além do [] vazio."""
     return all(op in (None, "[]") for op in opcoes)
@@ -624,46 +561,40 @@ def aceitos(fonte):
     """Os casamentos da COMBINADA que são listagem, em ordem e sem se
     sobrepor. O par começa num comando, não tem opções em nenhum dos
     dois minted, e a nova dele acaba onde acaba o literal que a
-    varredura abriu nela; a apagada começa num comentário, que é onde o
+    leitura abriu nela; a apagada começa num comentário, que é onde o
     latexdiff a põe; a nova começa num comando, num bloco acrescentado, e acaba
-    onde acaba o literal que a varredura abriu nela. O par com opções
+    onde acaba o literal que a leitura abriu nela. O par com opções
     deixa a velha à apagada e a nova à nova: o lado com opções fica como
     veio, com o aviso, e o outro sai como listagem sem par.
     O casamento que não vale não consome o texto: a busca segue do
     caractere seguinte, e o minted comentado sem \\end não engole a
-    listagem nova depois dele."""
-    trechos, comentarios, comandos = varrer(fonte)
-    marcas = acrescimos(fonte, comandos)
+    listagem nova depois dele. O que é comando, comentário, literal e
+    bloco acrescentado diz a leitura do bin/saida_do_latexdiff.py; o
+    bloco sem o \\DIFaddend que o fecha não vale."""
+    leitura = sd.ler(fonte, desde=0)
+
+    def fim_do_literal(k):  # onde acaba o literal que começa em k
+        literal = leitura.comeca(k, "literal")
+        return literal.fim if literal else None
+
     busca = 0
     while m := COMBINADA.search(fonte, busca):
         i = m.start()
         if m["alin"] is not None:
-            vale = i in comentarios
+            vale = leitura.comeca(i, *sd.COMENTARIOS) is not None
         elif m["nlin"] is not None:
-            vale = (i in comandos and trechos.get(i) == m.end("nfim")
-                    and dentro_de_acrescimo(marcas, i))
+            vale = (fim_do_literal(i) == m.end("nfim")
+                    and leitura.dentro(i, i, "add"))
         else:
-            # A nova do par acaba onde acaba o literal que a varredura
+            # A nova do par acaba onde acaba o literal que a leitura
             # abriu nela, como a NOVA.
-            vale = (i in comandos and sem_opcoes(m["op"], m["op2"])
-                    and trechos.get(m.start("pnovo")) == m.end("fimnovo"))
+            vale = (leitura.comando(i) and sem_opcoes(m["op"], m["op2"])
+                    and fim_do_literal(m.start("pnovo")) == m.end("fimnovo"))
         if vale:
             yield m
             busca = m.end()
         else:
             busca = i + 1
-
-
-def dentro_de_acrescimo(marcas, posicao):
-    """Se a posição está num bloco acrescentado e fechado: a última marca
-    de acrescimos() antes dela é um \\DIFaddbegin, e a primeira depois
-    dela, um \\DIFaddend. O latexdiff fecha todo bloco que abre; o bloco
-    sem o \\DIFaddend vem de uma marca que a varredura leu errado, como a
-    que um código em linha lido além do fim engoliu ou a de dentro de um
-    código em linha que ela não reconheceu."""
-    k = bisect.bisect_left(marcas, (posicao,))
-    return (0 < k < len(marcas) and marcas[k - 1][1] == "begin"
-            and marcas[k][1] == "end")
 
 
 def verbatim(nome, linhas, tok_velho, tok_novo, formatador, alvo=None,
