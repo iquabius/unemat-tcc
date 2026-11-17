@@ -17,7 +17,7 @@ igual a uma figura que não mudou.
 O filtro tira a velha do comentário e mostra as duas, uma depois da outra,
 cada uma inteira: a velha na moldura vermelha, "antes", e a nova na
 verde, "depois". É a MOLDURA do float apagado e do novo, que a tabela e
-a listagem sem par repetem: a linha tracejada das linhas apagadas da
+a listagem sem par repetem: a linha tracejada das linhas mudadas da
 listagem, na largura da linha, ou na do desenho mais a folga, se essa
 for maior (escolhas do autor em 2026-11-16), com o rótulo numa aba da
 cor da borda, na margem direita, fundida à linha da direita no canto de
@@ -208,7 +208,7 @@ PISO = 0.22
 # A moldura do float novo ou apagado, a mesma da figura, da tabela e da
 # listagem sem par (o bin/tabela-no-latexdiff.py e o
 # bin/listagem-no-latexdiff.py a põem no próprio preâmbulo): a linha
-# tracejada das linhas apagadas da listagem, verde no novo e vermelha no
+# tracejada das linhas mudadas da listagem, verde no novo e vermelha no
 # apagado, as bordas da listagem (escolhas do autor em 2026-11-16), nos
 # tons da borda tracejada da comparação do Cursor no tema GitHub Light
 # High Contrast (diffEditor.insertedTextBorder, 374E06 em HTML, e

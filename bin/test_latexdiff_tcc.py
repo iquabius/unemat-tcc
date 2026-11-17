@@ -1321,21 +1321,58 @@ class TracoDeCimaRenteABeira(Latexdiff):
     """Na listagem comparada, o traço de cima da caixa das linhas apagadas
     fica rente à beira do fundo da linha, com o traço inteiro por dentro
     dele, como a borda da comparação do Cursor, e não meio traço abaixo,
-    encostado no código. O pdftocairo dá em SVG o traço e o fundo."""
-    CASO = (codigo_js("for (let i = 0; i < n; i++) {\n  f(i);\n  g(i);\n}\n"),
-            codigo_js("for (let i = 0; i < n; i++) {\n    f(i);\n}\nh();\n"))
+    encostado no código. Cada linha apagada ou acrescentada tem a própria
+    caixa, fechada e rente ao fundo dela nos quatro lados, também quando
+    as linhas se seguem. O pdftocairo dá em SVG o traço e o fundo."""
+    CASO = (codigo_js("for (let i = 0; i < n; i++) {\n  f(i);\n  g(i);\n  k(i);\n}\n"),
+            codigo_js("for (let i = 0; i < n; i++) {\n    f(i);\n}\nh();\nm();\n"))
+
+    def caminhos(self):
+        if not hasattr(type(self), "svg"):
+            self.compila()
+            svg = self.dir / "latexdiff.svg"
+            subprocess.run(["pdftocairo", "-svg", "-f", "1", "-l", "1",
+                            str(self.dir / "latexdiff.pdf"), str(svg)], check=True)
+            type(self).svg = svg.read_text(encoding="utf-8")
+        return list(caminhos_do_svg(self.svg))
+
+    def test_uma_caixa_por_linha_rente_nos_quatro_lados(self):
+        espessura = medida_do_filtro("DIFmolduraespessura")
+        def extremos(pontos):
+            xs, ys = [x for x, _ in pontos], [y for _, y in pontos]
+            return min(xs), min(ys), max(xs), max(ys)
+        caminhos = self.caminhos()
+        for borda, fundo in (("DIFmolduraapagada", "DIFlstdel"),
+                             ("DIFmolduranova", "DIFlstadd")):
+            cor_da_borda = cor_do_filtro(borda, "figura-no-latexdiff.py")
+            cor_do_fundo = cor_do_filtro(fundo, "listagem-no-latexdiff.py")
+            # As caixas das linhas, sem o "Antes" e a faixa do recuo, que
+            # têm o contorno fino.
+            caixas = [(a, p, e) for a, p, e in caminhos
+                      if mesma_cor(a.get("stroke", ""), cor_da_borda)
+                      and "stroke-dasharray" in a
+                      and abs(float(a["stroke-width"]) * e - espessura) < .02]
+            fundos = [extremos(p) for a, p, _ in caminhos
+                      if mesma_cor(a.get("fill", ""), cor_do_fundo)
+                      and extremos(p)[2] - extremos(p)[0] > 100]
+            self.assertEqual(len(caixas), 2, borda)
+            for a, pontos, escala in caixas:
+                self.assertIn("Z", a["d"])
+                meio = float(a["stroke-width"]) * escala / 2
+                x0, y0, x1, y1 = extremos(pontos)
+                fora = (x0 - meio, y0 - meio, x1 + meio, y1 + meio)
+                linha = min(fundos, key=lambda f: abs(f[1] - fora[1]))
+                for medida, beira in zip(fora, linha):
+                    self.assertAlmostEqual(medida, beira, delta=.05)
 
     def test_traco_de_cima_rente_ao_fundo(self):
-        self.compila()
-        svg = self.dir / "latexdiff.svg"
-        subprocess.run(["pdftocairo", "-svg", "-f", "1", "-l", "1",
-                        str(self.dir / "latexdiff.pdf"), str(svg)], check=True)
-        caminhos = list(caminhos_do_svg(svg.read_text(encoding="utf-8")))
+        caminhos = self.caminhos()
         cor_da_borda = cor_do_filtro("DIFmolduraapagada", "figura-no-latexdiff.py")
         cor_do_fundo = cor_do_filtro("DIFlstdel", "listagem-no-latexdiff.py")
         espessura = medida_do_filtro("DIFmolduraespessura")
-        # A caixa das apagadas, a mais larga das tracejadas vermelhas (a
-        # outra é a do "Antes" do cabeçalho), e o fundo vermelho das linhas.
+        # Uma das caixas das linhas apagadas, as mais largas das tracejadas
+        # vermelhas (a outra forma é a do "Antes" do cabeçalho), e o fundo
+        # vermelho das linhas.
         caixa, pontos, escala = max(
             ((a, p, e) for a, p, e in caminhos
              if mesma_cor(a.get("stroke", ""), cor_da_borda) and "stroke-dasharray" in a),

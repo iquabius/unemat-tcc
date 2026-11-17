@@ -10,9 +10,9 @@ bin/latexdiff-tcc.sh), e a listagem que muda sai duas vezes: a velha em
 comentários %DIFDELCMD <, que o PDF não mostra, e a nova inteira, igual
 a uma listagem que não mudou. Este filtro troca o par por uma listagem
 só, como a comparação de um editor de código: cada linha com o número de
-antes, o de depois ou os dois, a linha apagada no fundo vermelho claro e numa
-moldura tracejada, a acrescentada no fundo verde claro, com as palavras
-novas num verde mais forte, e as cores da sintaxe do minted. A linha que
+antes, o de depois ou os dois, a linha apagada no fundo vermelho claro e a
+acrescentada no verde claro, cada uma na própria caixa tracejada, na cor
+do lado, com as palavras novas num verde mais forte, e as cores da sintaxe do minted. A linha que
 só mudou de recuo sai uma vez, com o recuo novo, e uma faixa estreita
 com o contorno tracejado no começo da linha, onde começam os outros
 fundos: vermelha quando o recuo diminuiu, verde quando aumentou. Acima
@@ -35,7 +35,7 @@ coluna só, sem a vazia do número de depois, no fundo vermelho claro, e
 a moldura do float apagado em volta das de cada página, no lugar da
 moldura do minted, com a aba "listagem apagada" na margem
 direita. A moldura é a MOLDURA do bin/figura-no-latexdiff.py, a mesma
-da figura e da tabela: a linha tracejada das linhas apagadas, da margem
+da figura e da tabela: a linha tracejada das linhas mudadas, da margem
 esquerda do texto à direita, com os números dentro, e com a folga do
 minted, menos o traço, entre ela e os números, e entre ela e o código
 (escolhas do autor em 2026-11-16). A listagem nova sem par e com código, inteira ou
@@ -268,32 +268,45 @@ PREAMBULO = r"""%DIF LISTAGENS ALTERADAS (bin/listagem-no-latexdiff.py)
   \else0\fi}
 \def\DIFlst@menos{-}
 \let\DIFlst@original\FancyVerbHighlightLineFirst
-% A moldura tracejada vai em volta das linhas com o sinal
-% \DIFlst@caixasinal, na cor \DIFlst@caixacor: as apagadas, na borda
-% vermelha, e, na listagem nova, as acrescentadas, na verde.
+% Na listagem sem par, a moldura tracejada vai em volta das linhas com o
+% sinal \DIFlst@caixasinal, na cor \DIFlst@caixacor: as apagadas, na
+% borda vermelha, e, na listagem nova, as acrescentadas, na verde.
 \def\DIFlst@caixasinal{45}
 \def\DIFlst@caixacor{DIFlstborda}
 \def\DIFlst@caixafundo{DIFlstdel}% o fundo da folga, o das linhas da caixa
-% O fundo de cada linha, a moldura tracejada, aberta embaixo quando a
-% linha de baixo também a tem e está na mesma página, e a faixa do recuo,
-% no começo da linha, por cima do fundo.
+% O fundo de cada linha, a moldura tracejada e a faixa do recuo, no
+% começo da linha, por cima do fundo.
 \newcommand\DIFlst@destaque[1]{%
   \sbox\DIFlst@caixa{\DIFlst@original{#1}}%
   \DIFlst@topo=\ht\DIFlst@caixa \DIFlst@base=-\dp\DIFlst@caixa
   \leavevmode
   \def\DIFlst@moldura{0}%
-  \ifnum\DIFlst@sinal{\value{FancyVerbLine}}=\DIFlst@caixasinal\relax
-    \def\DIFlst@moldura{1}%
-    \def\DIFlst@abaixo{0}%
-    \ifnum\DIFlst@sinal{\value{FancyVerbLine}+1}=\DIFlst@caixasinal\relax
-      \ifnum\DIFlst@pagina{\value{FancyVerbLine}+1}=\DIFlst@pagina{\value{FancyVerbLine}}\relax
-        \def\DIFlst@abaixo{1}%
-      \fi
+  \ifDIFlst@unica
+    \ifnum\DIFlst@sinal{\value{FancyVerbLine}}=\DIFlst@caixasinal\relax
+      \def\DIFlst@moldura{1}%
     \fi
-    % Na listagem sem par, a moldura também abre em cima, quando a linha
-    % de cima a tem e está na mesma página: as linhas formam uma caixa só.
+  \else
+    % Na comparada, cada linha apagada ou acrescentada tem a própria
+    % caixa, na cor do lado, como a borda de cada linha mudada na
+    % comparação do Cursor: duas linhas seguidas dão um traço duplo.
+    \ifnum\DIFlst@sinal{\value{FancyVerbLine}}=45\relax
+      \def\DIFlst@moldura{1}\def\DIFlst@caixacor{DIFlstborda}%
+    \else\ifnum\DIFlst@sinal{\value{FancyVerbLine}}=43\relax
+      \def\DIFlst@moldura{1}\def\DIFlst@caixacor{DIFlstbordamais}%
+    \fi\fi
+  \fi
+  \ifnum\DIFlst@moldura=1
+    % Na listagem sem par, a moldura abre embaixo e em cima, quando a
+    % linha de baixo ou a de cima também a tem e está na mesma página: as
+    % linhas formam uma caixa só.
+    \def\DIFlst@abaixo{0}%
     \def\DIFlst@acima{0}%
     \ifDIFlst@unica
+      \ifnum\DIFlst@sinal{\value{FancyVerbLine}+1}=\DIFlst@caixasinal\relax
+        \ifnum\DIFlst@pagina{\value{FancyVerbLine}+1}=\DIFlst@pagina{\value{FancyVerbLine}}\relax
+          \def\DIFlst@abaixo{1}%
+        \fi
+      \fi
       \ifnum\DIFlst@sinal{\value{FancyVerbLine}-1}=\DIFlst@caixasinal\relax
         \ifnum\DIFlst@pagina{\value{FancyVerbLine}-1}=\DIFlst@pagina{\value{FancyVerbLine}}\relax
           \def\DIFlst@acima{1}%
@@ -301,13 +314,18 @@ PREAMBULO = r"""%DIF LISTAGENS ALTERADAS (bin/listagem-no-latexdiff.py)
       \fi
     \fi
     % A folga entre o código e a borda de fora da moldura, nos quatro
-    % lados da caixa; a caixa que continua na outra página fecha com a
+    % lados da caixa, salvo embaixo na sem par, onde o centro do traço
+    % sobe 1pt da beira; a caixa que continua na outra página fecha com a
     % folga também. A borda de fora do traço de cima fica rente à beira
     % da caixa (a da linha na comparada, a da folga na sem par), como a
     % borda da comparação do Cursor, e não uma espessura para dentro, que
-    % na comparada o encostava no código.
+    % na comparada o encostava no código. Na comparada, o de baixo também
+    % fica rente à beira da linha.
     \ifnum\DIFlst@acima=0 \advance\DIFlst@topo by \dimexpr\DIFlst@folga-\DIFmolduraespessura/2\relax\fi
-    \ifnum\DIFlst@abaixo=0 \advance\DIFlst@base by \dimexpr1pt-\DIFlst@folga\relax\fi
+    \ifnum\DIFlst@abaixo=0
+      \ifDIFlst@unica\advance\DIFlst@base by \dimexpr1pt-\DIFlst@folga\relax
+      \else\advance\DIFlst@base by \dimexpr\DIFmolduraespessura/2\relax\fi
+    \fi
     \ifdim\DIFlst@folga>\z@
       \rlap{\tikz[overlay,baseline=0pt]{%
         \fill[\DIFlst@caixafundo] (-\DIFlst@folga,\DIFlst@base)
@@ -331,15 +349,14 @@ PREAMBULO = r"""%DIF LISTAGENS ALTERADAS (bin/listagem-no-latexdiff.py)
     \rlap{\tikz[overlay,baseline=0pt]{%
       % Na listagem sem par, a moldura do float novo ou apagado: da margem
       % esquerda do texto à direita, com os números dentro, na largura da
-      % linha. Na comparada, a caixa das linhas apagadas, só em volta do
-      % código.
+      % linha. Na comparada, a caixa da linha, só em volta do código, com
+      % a borda de fora do traço rente à beira da linha nos quatro lados.
       \ifDIFlst@unica
         \def\DIFlst@esq{\dimexpr\DIFmolduraespessura/2-\DIFlst@margem\relax}%
-        \def\DIFlst@dir{\dimexpr\wd\DIFlst@caixa+\DIFlst@folga-\DIFmolduraespessura/2\relax}%
       \else
-        \def\DIFlst@esq{\dimexpr\DIFmolduraespessura-\DIFlst@folga\relax}%
-        \def\DIFlst@dir{\dimexpr\wd\DIFlst@caixa+\DIFlst@folga-\DIFmolduraespessura\relax}%
+        \def\DIFlst@esq{\dimexpr\DIFmolduraespessura/2-\DIFlst@folga\relax}%
       \fi
+      \def\DIFlst@dir{\dimexpr\wd\DIFlst@caixa+\DIFlst@folga-\DIFmolduraespessura/2\relax}%
       % A caixa fechada em cima começa embaixo à esquerda, para os traços
       % se juntarem no canto de cima, e a fechada também embaixo fecha
       % com cycle: o caminho que acaba onde começou deixa ali um entalhe
