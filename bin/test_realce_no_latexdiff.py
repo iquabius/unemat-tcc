@@ -135,6 +135,37 @@ class Devolver(unittest.TestCase):
                         "\\DIFdelbegin \\DIFdel{d}\\DIFdelend\\REALCEfim{} e"),
             "\\realce{a} b c \\DIFdelbegin \\DIFdel{d}\\DIFdelend e")
 
+    def test_realce_do_preambulo_volta(self):
+        self.assertEqual(
+            rd.devolver("\\title{\\REALCEinicio{}um título\\REALCEfim{}}\n"
+                        "\\begin{document}\nx\n"),
+            "\\title{\\realce{um título}}\n\\begin{document}\nx\n")
+
+    def test_titulo_mudado_por_dentro_sai_sem_realce(self):
+        # A saída do latexdiff 1.4.0, que marca o \title mudado.
+        self.assertEqual(
+            rd.devolver("\\title{\\REALCEinicio{}um titulo \\DIFdelbegin "
+                        "\\DIFdel{velho }\\DIFdelend \\DIFaddbegin \\DIFadd{novo }"
+                        "\\DIFaddend aqui\\REALCEfim{}}\n\\begin{document}\nx\n"),
+            "\\title{um titulo \\DIFdelbegin \\DIFdel{velho }\\DIFdelend "
+            "\\DIFaddbegin \\DIFadd{novo }\\DIFaddend aqui}\n\\begin{document}\nx\n")
+
+    def test_verbatim_de_uma_definicao_do_preambulo_nao_abre_literal(self):
+        tex = ("\\newenvironment{codigo}{\\VerbatimEnvironment"
+               "\\begin{Verbatim}}{\\end{Verbatim}}\n\\begin{document}\n"
+               "\\REALCEinicio{}a \\DIFaddbegin \\DIFadd{b}\\DIFaddend "
+               "c\\REALCEfim{}\n\\begin{Verbatim}\nx\n\\end{Verbatim}\n")
+        self.assertEqual(rd.devolver(tex), tex.replace(
+            "\\REALCEinicio{}", "").replace("\\REALCEfim{}", ""))
+
+    def test_realce_de_um_literal_volta_como_estava(self):
+        self.assertEqual(
+            rd.devolver("\\begin{document}\n\\begin{verbatim}\n"
+                        "\\REALCEinicio{}a % b\\REALCEfim{}\n\\end{verbatim}\n"
+                        "\\verb|\\REALCEinicio{}c\\REALCEfim{}|\n"),
+            "\\begin{document}\n\\begin{verbatim}\n\\realce{a % b}\n"
+            "\\end{verbatim}\n\\verb|\\realce{c}|\n")
+
 
 if __name__ == "__main__":
     unittest.main()

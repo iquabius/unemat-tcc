@@ -32,21 +32,17 @@ como mudado.
 import re
 import sys
 
+import saida_do_latexdiff as sd
+
 REALCE = re.compile(r"\\realce(?![A-Za-z@])\s*\{")
 INICIO = r"\REALCEinicio{}"
 FIM = r"\REALCEfim{}"
-# X sem marca do latexdiff: cada \ com o caractere seguinte, menos \DIF... e
-# outro marcador, ou um caractere que não abre comentário (o \% passa, e o
-# \\% da quebra de linha seguida de comentário, não). Quando o realce é
-# novo, o latexdiff põe os marcadores em blocos \DIFaddbegin...\DIFaddend
-# próprios, colados em X: o \DIFaddend depois do marcador de início e o
-# \DIFaddbegin antes do de fim ficam fora do \realce, onde estavam.
-DEVOLVER = re.compile(
-    r"\\REALCEinicio\{\}((?:\\DIFaddend\s*)?)"
-    r"((?:\\(?!DIF|REALCE).|[^\\%])*?)"
-    r"((?:\\DIFaddbegin\s*)?)\\REALCEfim\{\}",
-    re.S,
-)
+# Quando o realce é novo, o latexdiff põe os marcadores em blocos
+# \DIFaddbegin...\DIFaddend próprios, colados em X: o \DIFaddend depois do
+# marcador de início e o \DIFaddbegin antes do de fim ficam fora do
+# \realce, onde estavam, com os espaços depois deles.
+ESPACOS = re.compile(r"\s*")
+ANTES_DO_FIM = re.compile(r"\\DIFaddbegin\s*\Z")
 SOBRA = re.compile(r"\\REALCE(?:inicio|fim)\{\}")
 
 
@@ -107,8 +103,74 @@ def marcar(texto):
 
 
 def devolver(texto):
-    """Devolve \\realce{X} onde X saiu sem marca do latexdiff e tira os outros marcadores."""
-    texto = DEVOLVER.sub(r"\1\\realce{\2}\3", texto)
+    """Devolve \\realce{X} onde X saiu sem marca do latexdiff e tira os
+    outros marcadores. X é o que vai de um marcador de início ao de fim
+    seguinte, sem outro marcador entre os dois; sai sem marca quando,
+    pela leitura do bin/saida_do_latexdiff.py, não tem comentário, marca
+    de bloco nem comando \\DIF..., fora o \\DIFaddend do começo e o
+    \\DIFaddbegin do fim. O preâmbulo, onde o latexdiff também marca o
+    \\title mudado, tem uma leitura própria, só dele: o \\begin{Verbatim}
+    de uma definição não abre ali um literal que feche no corpo. Num
+    literal, cujo conteúdo é texto e que a leitura não lê por dentro (o
+    latexdiff compara o verbatim mudado linha a linha, com o %DIF < e o
+    %DIF > dentro do DIFverbatim), \\realce{X} volta como o passo "antes"
+    o achou."""
+    corpo = sd.ler(texto)
+    if corpo is None:  # sem o \begin{document}, o trecho inteiro é corpo
+        leituras = [sd.ler(texto, desde=0)]
+    else:
+        leituras = [sd.ler(texto[:corpo.desde], desde=0), corpo]
+
+    def leitura(k):  # a leitura do trecho, preâmbulo ou corpo, em que está k
+        return leituras[-1] if k >= leituras[-1].desde else leituras[0]
+
+    def marca(k, borda):  # a marca \DIFadd<borda> sem FL que começa em k
+        no = leitura(k).comeca(k, "marca")
+        return no if no and no.lado == "add" and no.borda == borda and not no.fl else None
+
+    def sem_marca(a, b):  # se de a a b, no mesmo trecho, nada é marca do latexdiff
+        lida = leitura(a)
+        if leitura(b) is not lida:
+            return False
+        no = lida.no_em(a)
+        while no is not None and no.inicio < b:
+            if no.tipo in sd.COMENTARIOS or no.tipo == "marca" or (
+                    no.tipo == "comando" and no.nome.startswith(("DIF", "REALCE"))):
+                return False
+            no = lida.no_em(no.fim)
+        return True
+
+    # Cada marcador, com None fora de literal ou com o literal em que está,
+    # que a leitura não lê por dentro; o de um comentário sai pelo SOBRA.
+    marcadores = []
+    for m in SOBRA.finditer(texto):
+        no = leitura(m.start()).no_em(m.start())
+        if no is not None and no.tipo == "comando" and no.inicio == m.start():
+            marcadores.append((m, None))
+        elif (literal := leitura(m.start()).literal_em(m.start())) is not None:
+            marcadores.append((m, literal))
+    partes, feito = [], 0
+    for (ini, onde), (fim, onde_fim) in zip(marcadores, marcadores[1:]):
+        if (ini[0], fim[0]) != (INICIO, FIM):
+            continue
+        if onde is not None or onde_fim is not None:
+            # No literal, o \realce volta como o passo "antes" o achou.
+            if onde == onde_fim:
+                partes += [texto[feito:ini.start()], "\\realce{",
+                           texto[ini.end():fim.start()], "}"]
+                feito = fim.end()
+            continue
+        a, b = ini.end(), fim.start()
+        if no := marca(a, "end"):
+            a = ESPACOS.match(texto, no.fim).end()
+        if (m := ANTES_DO_FIM.search(texto, a, b)) and marca(m.start(), "begin"):
+            b = m.start()
+        if not sem_marca(a, b):
+            continue
+        partes += [texto[feito:ini.start()], texto[ini.end():a], "\\realce{",
+                   texto[a:b], "}", texto[b:fim.start()]]
+        feito = fim.end()
+    texto = "".join(partes) + texto[feito:]
     return SOBRA.sub("", texto)
 
 
