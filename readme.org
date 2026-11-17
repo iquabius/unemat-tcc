@@ -119,9 +119,9 @@
    =sec:dimensoes-cognitivas=), como os nomes dos arquivos e o =chap:prog=
    (ADR 0045). Dê a chave ao escrever o título novo.
 
-   O título que ainda não tem chave sai no =.tex= com o rótulo do próprio
-   título, sem acento e com hífens: =* Delineamento= vira
-   =\label{sec:delineamento}=. O título repetido no documento leva antes o
+   O título novo, enquanto não ganha a chave, sai no =.tex= com o rótulo do
+   próprio título, sem acento e com hífens: um =* Trabalhos futuros= ainda
+   sem =CUSTOM_ID= vira =\label{sec:trabalhos-futuros}=. O título repetido no documento leva antes o
    do ancestral mais próximo que não se repete (=sec:contador-concisao=).
    Sem isso, o Org sorteava o rótulo a cada exportação, e todo
    =\label{sec:org...}= mudava no PDF do =latexdiff=.
