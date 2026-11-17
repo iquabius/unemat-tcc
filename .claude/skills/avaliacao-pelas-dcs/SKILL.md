@@ -96,9 +96,11 @@ Entrada: a interface e a rodada. Saída: `plano.md` (modelo em
    seis implementações novas dos seis passos, o Web Component com Effect,
    o React com `useReducer`, o React com RxJS, o Solid com mensagem, o
    Solid com RxJS e o React com derivados no RxJS (ADR 0029). O entorno
-   do núcleo (o Cycle.js, em `entorno/`) se lê só depois da análise,
-   contra o React com derivados no RxJS, de que parte (ADR 0042), e o
-   que está em `fora/` não se lê. Para cada uma, os arquivos da notação e
+   do núcleo, em `entorno/`, é opcional: em 2026-11-16, nenhuma
+   interface o tem, e o Cycle.js, que partiria do React com derivados no
+   RxJS, foi aos trabalhos futuros (ADR 0042); quando houver, se lê só
+   depois da análise. O que está em `reserva/`, quando houver, não se
+   lê. Para cada uma, os arquivos da notação e
    os que ficam fora (domínio, estilo, testes, configuração), pelo
    `references/tecnologias.md`, e o `README.org` da pasta, que fica fora
    da notação e o guia lê (passo 2).

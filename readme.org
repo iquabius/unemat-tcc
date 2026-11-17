@@ -21,7 +21,7 @@
   | =texto/= | o que o autor escreve: os capítulos =.org=, =fontes/=, =refs.bib= e =codigo/= (o código das listagens); e o LaTeX que os compila |
   | =texto/latex/= | o que o =latexmk= lê: =tcc.tex=, os capítulos exportados, classe, estilos, siglas, glossário, brasões e =apendices/= |
   | =texto/pdf/= | o que sai, fora do git: =tcc.pdf=, =auxiliares/=, =build/=, =versoes/= e =ao-vivo/= |
-  | =interfaces-graficas/= | as implementações de cada interface (=nucleo/=), a especificação (=openspec/=), o código que o autor escreveu à mão (=autorais/=) e o =package.json= dos =workspaces= |
+  | =interfaces-graficas/= | as implementações de cada interface (=nucleo/= e, quando houver, =entorno/= e =reserva/=), a especificação (=openspec/=), o código que o autor escreveu à mão (=autorais/=) e o =package.json= dos =workspaces= |
   | =docs/= | decisões (=adr/=) e notas, com entrada em =docs/README.md=: o argumento na raiz, o apoio em =bibliografia/=, =plataformas/= e =processo/= |
   | =bin/= | scripts |
 

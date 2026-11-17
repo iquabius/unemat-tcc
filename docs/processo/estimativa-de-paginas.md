@@ -111,7 +111,7 @@ e que os da linha "Fora da conta" estão no "Em aberto".
   parte, porque não são notação. Até o script da tcc-hlh7 existir, a
   conta é o script da sessão sobre
   `find interfaces-graficas/<interface>/nucleo/<tecnologia>/src -name '*.ts*'`,
-  sem os testes; a busca já deixa de fora o `entorno/`, o `fora/` e o
+  sem os testes; a busca já deixa de fora o `entorno/`, a `reserva/` e o
   `autorais/`. De 2026-10-25 a 2026-10-31, o caminho era
   `<interface>/analisadas/<tecnologia>/`; até 2026-10-25,
   `implementacoes/<interface>/<tecnologia>/`, e a conta deixava de fora

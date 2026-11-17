@@ -560,7 +560,8 @@ Lit, o React e o Solid, com os passos da terceira rodada, em que cada
 passo muda no máximo um modo de um eixo do modelo de programação (ADR
 0013). As implementações do núcleo, em
 `interfaces-graficas/<interface>/nucleo/`, são as que a análise pelas
-DCs lê, e as de `fora/`, ao lado, ficam de fora (ADR 0025).
+DCs lê, e as de `reserva/`, a pasta opcional ao lado, quando houver,
+ficam de fora (ADR 0025).
 _Avoid_: cadeia de pares (o desenho até 2026-10-30, com cinco
 tecnologias em fila); conjunto analisado para as implementações do
 núcleo (o nome até 2026-11-03, que não dizia conjunto de quê);

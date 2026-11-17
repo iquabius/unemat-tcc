@@ -5,21 +5,29 @@ tecnologias, para comparação no TCC. As decisões de escopo (interfaces,
 tecnologias) estão em `docs/adr/`; os termos, em `GLOSSARY.md` na
 raiz; instalação e uso, em `interfaces-graficas/README.org`. O código que
 o autor escreveu à mão fica congelado em `autorais/`, e o que sai da
-análise sai do repositório (última seção).
+análise sai do repositório, salvo o que o autor manda guardar em
+`reserva/` (última seção).
 
 A pasta de cada interface guarda o que vale para todas as tecnologias
 dela (o `dominio.ts`, o `estilo.css`, o `cenas.mts`, as capturas, o
 teste de conformidade e o `README.org`) e uma subpasta por tecnologia em
-dois grupos (ADR 0025): `nucleo/`, com as implementações do
+até três grupos (ADR 0025): `nucleo/`, com as implementações do
 núcleo, as que a análise lê (ADR 0013), o Web Component, o Lit, o React
 e o Solid nas cinco interfaces e as seis da terceira rodada no Login e
-no Placar ao Vivo (ADR 0029); e `entorno/`, a do entorno do
-núcleo, o Cycle.js (ADR 0042). O terceiro grupo, `fora/`, guardava o
-Web Component com *signals*, que saiu da análise e do entorno (ADR
-0042), e saiu do repositório em 2026-11-10, por decisão do autor (última
-seção). Os dois grupos passam pelo mesmo teste e pelas mesmas cenas, e
-os comandos daqui percorrem os dois, como em
-`reserva-de-passagem/nucleo/react/`. O nome da tecnologia
+no Placar ao Vivo (ADR 0029); e, opcional, `entorno/`, a do entorno
+do núcleo, que nenhuma interface tem desde 2026-11-09, quando o Lit e o
+Solid passaram a `nucleo/`; o Cycle.js, que iria para lá, foi aos
+trabalhos futuros (ADR 0042). O terceiro grupo, `reserva/`, também é
+opcional: guarda o código que sai da análise e do entorno e que o autor
+mandar guardar. Com o nome antigo, `fora/`, ele guardou o Web Component
+com *signals*, que saiu da análise e do entorno (ADR 0042) e do
+repositório por decisão do autor de 2026-11-10 (última seção); desde
+então, nenhuma interface tem a pasta. Os comandos daqui percorrem
+`nucleo/` e `entorno/`, com o mesmo teste e as mesmas cenas, como em
+`reserva-de-passagem/nucleo/react/` (o `GRUPOS` do
+`implementacoes-web.mts` e os *workspaces* do `package.json`); a
+`reserva/` entra nos dois no commit que lhe der código (decisão do
+autor de 2026-11-16). O nome da tecnologia
 não se repete entre os grupos, porque as capturas de uma interface
 ficam numa pasta só, `capturas/<pasta>-<cena>.png`, e o
 `implementacoes-web.mts` recusa o nome que está em dois.
@@ -640,8 +648,8 @@ especificação"). Cada pasta passa no teste de
 conformidade e nas cenas da segunda rodada, e o nome da coluna
 (`react-reducer`) entra no `TECNOLOGIAS` do `implementacoes-web.mts` no
 commit da primeira pasta dela; os *workspaces* do `package.json` já
-cobrem toda subpasta dos dois grupos. As colunas, em `nucleo/`, que
-nas pastas levam as mudanças depois do "+":
+cobrem toda subpasta de `nucleo/` e de `entorno/`. As colunas, em
+`nucleo/`, que nas pastas levam as mudanças depois do "+":
 
 - `web-component-effect/`, a partir do Web Component: a orquestração,
   de atribuição a sequencial, com o Effect: o código espera o próximo
@@ -931,8 +939,9 @@ quando for escrita, também o deixa de fora. O `README.org` de lá diz
 de onde veio cada pasta.
 
 Código que sai da análise sai do repositório, com `git rm`, num commit
-só de remoção, com as capturas da tecnologia, que cita o ADR que o tirou
-(decisão do autor em 2026-10-25). O Web Component com *signals*, que o
+só de remoção, com as capturas da tecnologia, que cita o ADR que o
+tirou (decisão do autor em 2026-10-25). Fica só o que o autor mandar
+guardar em `reserva/` (abertura deste arquivo). O Web Component com *signals*, que o
 autor mandou guardar em `fora/` com o código mantido nos comandos daqui
 (decisão de 2026-10-31), saiu do repositório em 2026-11-10, por decisão
 do autor, com as capturas; o commit anterior ao da remoção o tem, com
