@@ -96,13 +96,14 @@
 # larga quando o tabular passa dela.
 #
 # Figuras TikZ: sem marca dentro do tikzpicture, a figura que mudou saía no
-# PDF igual a uma que não mudou. O bin/figura-no-latexdiff.py, no fim, mostra a
+# PDF igual a uma que não mudou. O bin/figura-no-latexdiff.py mostra a
 # velha na moldura vermelha, "antes", e a nova na verde, "depois", com as
 # palavras dos nós que saíram e entraram pintadas, só na cor; a figura
 # inteira nova ganha a moldura da nova, e a apagada sai do comentário, na
 # vermelha (as duas figuras, escolha do autor de 2026-10-29, entre quatro
-# protótipos; a moldura, de 2026-11-16). Ele vem por último para compilar
-# o .tex inteiro, como sai daqui, no MOTOR: se não compila, a figura
+# protótipos; a moldura, de 2026-11-16). Ele é o último que compila, para
+# compilar no MOTOR o .tex inteiro, com o que os filtros anteriores puseram
+# (depois dele, só entra o \DIFmovida): se não compila, a figura
 # pintada que não compila sai sem pintura e a velha que nem assim compila
 # fica no comentário, e, se o .tex ainda falha, ele sai como sem o filtro;
 # o .tex que não compila nem sem as figuras marcadas (o texto não aprovado
@@ -111,6 +112,17 @@
 # listagem, e os diretórios em que compila: o do NOVO.tex, que tem a classe e
 # o ../fig das imagens (no latexdiff ao vivo, por um link), e o texto/latex/
 # deste repositório, como reserva.
+#
+# Ilustração movida: a figura, a listagem ou a tabela que mudou de lugar
+# sai dos três filtros acima apagada num lugar e nova noutro. O
+# bin/movida-no-latexdiff.py, depois do filtro das figuras, casa as duas
+# pelo \label do float e troca o rótulo das abas, que abre com o tipo,
+# em letra menor: "figura / movida / p/ a p. N" no lugar velho,
+# "figura / movida / da p. N" no novo, ou "figura / movida / nesta p."
+# com os dois na mesma página, cada aba com o link ao outro lugar
+# (escolhas do autor em 2026-11-16). Ele vem depois dos três porque lê as
+# marcas que eles deixam; não compila o .tex, e o \DIFmovida que ele põe
+# fica fora da conferência das figuras.
 #
 # Quebra de parágrafo inserida ou removida: o latexdiff a trata como comando
 # e não a marca. O bin/marcar-quebras.py, antes do filtro das figuras, põe
@@ -181,8 +193,8 @@ esac
 
 # O bin/anotar-latexdiff.py lê o PICTUREENV desta linha, na forma
 # PICT='PICTUREENV=...', para não pôr âncora dentro desses ambientes nem
-# contar as palavras deles; o bin/figura-no-latexdiff.py e o
-# bin/marcar-quebras.py o recebem no pipe.
+# contar as palavras deles; o bin/figura-no-latexdiff.py, o
+# bin/marcar-quebras.py e o bin/movida-no-latexdiff.py o recebem no pipe.
 PICT='PICTUREENV=(?:picture|DIFnomarkup|minted|tikzpicture)[\w\d*@]*'
 SIGLAS='CUSTOMDIFCMD=[gG]ls(?:pl)?(?![a-zA-Z])'
 
@@ -289,4 +301,5 @@ latexdiff --flatten --packages=biblatex --config="$PICT" --config="$SIGLAS" \
     "$(cd "$(dirname "$2")" && pwd)" "$BIN/../texto/latex" |
   "$BIN/marcar-quebras.py" "${PICT#PICTUREENV=}" |
   "$BIN/figura-no-latexdiff.py" --motor="$MOTOR" "${PICT#PICTUREENV=}" \
-    "$(cd "$(dirname "$2")" && pwd)" "$BIN/../texto/latex"
+    "$(cd "$(dirname "$2")" && pwd)" "$BIN/../texto/latex" |
+  "$BIN/movida-no-latexdiff.py" "${PICT#PICTUREENV=}"

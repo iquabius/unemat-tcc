@@ -1046,6 +1046,95 @@ class GlossarioQueContinua(Latexdiff):
                          [1, 2])
 
 
+def movidas(no_comeco, quebra="\\clearpage", palavras=300, hyperref=True):
+    """A figura, a listagem e a tabela no começo do texto, ou no fim,
+    depois da quebra e das palavras: entre as duas versões, elas mudam
+    de lugar. Com poucas palavras, o latexdiff casaria as ilustrações e
+    marcaria o texto como movido."""
+    floats = (
+        "\\begin{figure}[htbp]\n\\caption{\\label{fig:a}A figura.}\n\\centering\n"
+        "\\begin{tikzpicture}\n\\node[draw] {Estado A};\n\\end{tikzpicture}\n"
+        "\\end{figure}\n\n"
+        "\\begin{listing}[htbp]\n\\caption{\\label{code:a}A listagem.}\n"
+        "\\begin{minted}[]{js}\nconst xs = [1, 2, 3];\n\\end{minted}\n"
+        "\\end{listing}\n\n"
+        "\\begin{table}[htbp]\n\\caption{\\label{tab:a}A tabela.}\n\\centering\n"
+        "\\begin{tabular}{ll}\na & b \\\\\n\\end{tabular}\n\\end{table}\n\n")
+    meio = " ".join(f"palavra{i}" for i in range(palavras))
+    return documento(
+        "Texto um.\n\n" + (floats if no_comeco else "") + "Texto dois. " + meio
+        + "\n\n" + quebra + "\nTexto três.\n\n" + ("" if no_comeco else floats),
+        "\\usepackage{minted}\n\\usepackage{tikz}\n"
+        + ("\\usepackage{hyperref}\n" if hyperref else ""))
+
+
+class Movidas(Latexdiff):
+    """A figura, a listagem e a tabela que mudam da primeira página para
+    a terceira: o bin/movida-no-latexdiff.py põe o \\DIFmovida antes da
+    marca de cada uma, nos dois lugares, e a aba diz a página do outro
+    lugar, com o link a ele."""
+    CASO = (movidas(True), movidas(False))
+
+    def test_cada_ilustracao_nos_dois_lugares(self):
+        texto = sem_comentarios(corpo(self.tex))
+        for tipo, rotulo in (("figura", "fig:a"), ("listagem", "code:a"),
+                             ("tabela", "tab:a")):
+            for lado in ("velha", "nova"):
+                self.assertEqual(
+                    texto.count("\\DIFmovida{%s}{%s}{%s}" % (lado, tipo, rotulo)), 1)
+
+    def paginas(self, motor):
+        self.compila(vezes=2, motor=motor)
+        aux = (self.dir / "latexdiff.aux").read_text(encoding="utf-8")
+        return dict(re.findall(r"\\newlabel\{DIFmovida-(\w+-[\w:]+)\}\{\{[^{}]*\}\{(\d+)\}",
+                               aux))
+
+    def test_paginas_e_rotulos_nos_dois_motores(self):
+        for motor in ("pdflatex", "lualatex"):
+            with self.subTest(motor=motor):
+                paginas = self.paginas(motor)
+                for rotulo in ("fig:a", "code:a", "tab:a"):
+                    self.assertEqual(paginas["velha-" + rotulo], "1")
+                    self.assertEqual(paginas["nova-" + rotulo], "3")
+                texto = subprocess.run(
+                    HOST + ["pdftotext", str(self.dir / "latexdiff.pdf"), "-"],
+                    capture_output=True, text=True).stdout
+                # O ActualText dá a aba numa linha, como a busca a acha.
+                for tipo in ("figura", "listagem", "tabela"):
+                    self.assertEqual(texto.count(tipo + " movida p/ a p. 3\n"), 1, texto)
+                    self.assertEqual(texto.count(tipo + " movida da p. 1\n"), 1, texto)
+                self.assertEqual(texto.count("movida"), 6, texto)
+
+
+class MovidasNaMesmaPagina(Latexdiff):
+    """As três mudam de lugar dentro da mesma página: as abas dizem
+    "nesta p.", sem número."""
+    CASO = (movidas(True, quebra="", palavras=60), movidas(False, quebra="", palavras=60))
+
+    def test_nesta_pagina(self):
+        self.compila(vezes=2, motor="lualatex")
+        texto = subprocess.run(
+            HOST + ["pdftotext", str(self.dir / "latexdiff.pdf"), "-"],
+            capture_output=True, text=True).stdout
+        self.assertEqual(texto.count(" movida nesta p.\n"), 6, texto)
+        self.assertNotIn("p/ a p.", texto)
+
+
+class MovidasSemHyperref(Latexdiff):
+    """O documento sem o hyperref: a aba sai sem o link, e o ActualText
+    não depende dele."""
+    CASO = (movidas(True, hyperref=False), movidas(False, hyperref=False))
+
+    def test_compila_nos_dois_motores(self):
+        for motor in ("pdflatex", "lualatex"):
+            with self.subTest(motor=motor):
+                self.compila(vezes=2, motor=motor)
+                texto = subprocess.run(
+                    HOST + ["pdftotext", str(self.dir / "latexdiff.pdf"), "-"],
+                    capture_output=True, text=True).stdout
+                self.assertEqual(texto.count("figura movida p/ a p. 3\n"), 1, texto)
+
+
 @unittest.skipUnless(TEX, "sem latexdiff ou pdflatex no host")
 class CorDaPalavraPintada(unittest.TestCase):
     """A palavra pintada no nó de texto branco, como na caixa roxa do
