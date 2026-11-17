@@ -99,7 +99,7 @@ por passo, em seis passos por interface:
   do componente;
 - Solid → Solid com mensagem: a orquestração, de atribuição a mensagem,
   com o estado num *store* sem `reconcile`, que o *reducer* alimenta e
-  que notifica só a chave que mudou, como os sinais do Solid de origem
+  que notifica só a chave que mudou, como os *signals* do Solid de origem
   (decisão do autor em 2026-11-10);
 - Solid com mensagem → Solid com RxJS: a orquestração, de mensagem a
   acumulação, com o mesmo *reducer* no `scan`;
@@ -200,8 +200,8 @@ Em vez de: o Redux no lugar do `useReducer`, com os derivados no
 `createSelector`; é a forma mais usada da orquestração por mensagem,
 mas o passo mudaria o lugar do estado, no *store*, e a escrita dos
 derivados ao mesmo tempo (falha o primeiro).
-Em vez de: o Solid com mensagem com o estado inteiro num sinal (até
-2026-11-10); um sinal só, sem API do *store*, mas todo leitor passa a
+Em vez de: o Solid com mensagem com o estado inteiro num *signal* (até
+2026-11-10); um *signal* só, sem API do *store*, mas todo leitor passa a
 depender do objeto todo: no protótipo da tcc-9pzo, o efeito da conexão do Placar
 rodou a cada tique e fechou a conexão antes do lote, e o relógio do
 Login reiniciou a cada tecla; com um `createMemo` por dependência, o
