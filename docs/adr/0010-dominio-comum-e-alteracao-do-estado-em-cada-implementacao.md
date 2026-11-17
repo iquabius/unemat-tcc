@@ -60,6 +60,13 @@ numa função do domínio; a regra ficaria num lugar só, mas funções como
 que cresce com a reconexão do Placar sairia dos `.diff` que a
 viscosidade compara (ADR 0050), atrás de uma troca de nome (falha o
 terceiro).
+Em vez de: a soma dos pontos do bolão e o erro da volta escritos em
+cada componente, como a junção dos erros e a conversão para a tela; o
+derivado ficaria inteiro à vista na notação de cada tecnologia, sem uma
+função do domínio no meio, mas o "O total soma os pontos dos quatro
+jogos" do bolão e o requisito "Campo desabilitado não conta" da Reserva
+se escreveriam outra vez em cada pasta que os usa (falha o quarto, que
+o autor fixou em 2026-11-17).
 
 Custo: o domínio comum esconde como as regras se escreveriam em cada
 tecnologia, e põe nele servidores simulados que nenhum programa real tem
