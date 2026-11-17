@@ -199,7 +199,8 @@ Saída em 2026-11-06, sem os comentários, que viram `⋮`:
 O `--stat` dá 16 inserções e 13 remoções, ou 12 e 11 sem os comentários. Os dois
 arquivos seguem a mesma especificação
 (`interfaces-graficas/openspec/specs/contador/spec.md`) e passam pelo mesmo
-teste de conformidade (`interfaces-graficas/AGENTS.md`, primeira seção; o teste
+teste de conformidade (`interfaces-graficas/AGENTS.md`, seção "Teste de
+conformidade na web"; o teste
 não se rodou para esta nota).
 
 Na definição de Roast e Siddiqi (1996, p. 4), uma mudança parte de um estado em
