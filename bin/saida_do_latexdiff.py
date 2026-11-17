@@ -47,7 +47,9 @@ tcc-439w):
 import bisect
 import dataclasses
 import functools
+import importlib.util
 import re
+from pathlib import Path
 
 # O começo do código em linha: o \verb inteiro, com o delimitador que ele
 # escolhe, e o \lstinline, o \Verb do fancyvrb e o \mintinline até a chave
@@ -378,6 +380,19 @@ class Leitura:
                 continue
             return True
         return False
+
+
+@functools.cache
+def script(nome):
+    """O script bin/<nome>.py, cujo nome tem hífen e não se importa,
+    carregado como módulo uma vez por processo: o filtro que usa a
+    MOLDURA do bin/figura-no-latexdiff.py ou o ¶ do bin/marcar-quebras.py
+    o pede aqui."""
+    caminho = Path(__file__).resolve().with_name(nome + ".py")
+    spec = importlib.util.spec_from_file_location(nome.replace("-", "_"), caminho)
+    carregado = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(carregado)
+    return carregado
 
 
 def ler(tex, desde=None):

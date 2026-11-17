@@ -106,10 +106,8 @@ o \\DIFmovidafim, às vezes com um \\par, e a MOLDURA define os três
 sempre que há marca. Na primeira passada, sem o .aux, a legenda diz o
 número 0, o padrão do refcount.
 """
-import importlib.util
 import re
 import sys
-from pathlib import Path
 
 import saida_do_latexdiff as sd
 
@@ -135,19 +133,10 @@ LEGENDA = re.compile(r"%DIFDELCMD < \\caption\{%\n(?P<grupo>)\{%DIFAUXCMD\n")
 AMBIENTE = {"figura": "figure", "listagem": "listing", "tabela": "table"}
 
 
-def modulo(nome):
-    """O script bin/<nome>.py, carregado como módulo."""
-    caminho = Path(__file__).resolve().with_name(nome + ".py")
-    spec = importlib.util.spec_from_file_location(nome.replace("-", "_"), caminho)
-    carregado = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(carregado)
-    return carregado
-
-
 def quebras():
     """O ¶ que o bin/marcar-quebras.py põe onde a quebra entrou ou saiu,
     como ele o escreve, sem o fim da linha."""
-    return [antes.strip() for antes, _ in modulo("marcar-quebras").QUEBRA.values()]
+    return [antes.strip() for antes, _ in sd.script("marcar-quebras").QUEBRA.values()]
 
 
 def movidas(tex, picturenv):

@@ -55,14 +55,11 @@ confere, e o .tex sai como veio. São uns 4,3 s no pdflatex (a medida daquele fi
 de 2026-10-29) a cada .tex com tabela inteira nova ou apagada, e mais
 quando a compilação falha.
 """
-import importlib.util
 import re
 import sys
-from pathlib import Path
 
 import saida_do_latexdiff as sd
 
-BIN = Path(__file__).resolve().parent
 
 DOCUMENTO = re.compile(r"(?m)^\\begin\{document\}")
 AMBIENTE = r"tabular\*?|tabularx"
@@ -102,13 +99,6 @@ PREAMBULO = r"""%DIF TABELAS (bin/tabela-no-latexdiff.py)
   \ifDIFmolduraflutua\else\vspace{\DIFmolduraesp}\fi}
 %DIF FIM DAS TABELAS
 """
-
-
-def modulo(nome, arquivo):
-    spec = importlib.util.spec_from_file_location(nome, BIN / arquivo)
-    carregado = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(carregado)
-    return carregado
 
 
 def moldura(cor, rotulo, tabular, flutua=True):
@@ -184,7 +174,7 @@ def tabelas(tex, compila):
     if not trocas:
         return tex
     trocas.sort()
-    figura = modulo("figura_no_latexdiff", "figura-no-latexdiff.py")
+    figura = sd.script("figura-no-latexdiff")
     preambulo = tex[:k] + figura.MOLDURA + PREAMBULO
 
     def documento(aceitas):  # o .tex com as tabelas aceitas na moldura
@@ -230,7 +220,7 @@ def tabelas(tex, compila):
 
 def main():
     args = sys.argv[1:]
-    figura = modulo("figura_no_latexdiff", "figura-no-latexdiff.py")
+    figura = sd.script("figura-no-latexdiff")
     motor = "pdflatex"
     if args and args[0].startswith("--motor="):
         motor = args.pop(0).removeprefix("--motor=")

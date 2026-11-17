@@ -74,8 +74,6 @@ antes e depois na horizontal e a faixa do recuo no começo da linha
 (escolhas do autor em 2026-11-14).
 """
 import difflib
-import functools
-import importlib.util
 import itertools
 import re
 import shutil
@@ -384,15 +382,10 @@ DEFINICOES_REMENDADAS = (r"\def\DIFPYZsq{\char`\'}", r"\def\DIFPYZhy{\char`\-}")
 FIM_DO_PREAMBULO = "%DIF FIM DAS LISTAGENS\n"
 
 
-@functools.cache
 def figura():
     """O bin/figura-no-latexdiff.py, de que este filtro usa a busca do
-    .venv, o reconhecimento do código em linha e a MOLDURA."""
-    spec = importlib.util.spec_from_file_location(
-        "figura_no_latexdiff", BIN / "figura-no-latexdiff.py")
-    modulo = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(modulo)
-    return modulo
+    .venv e a MOLDURA."""
+    return sd.script("figura-no-latexdiff")
 
 
 def site_do_venv(inicio):
