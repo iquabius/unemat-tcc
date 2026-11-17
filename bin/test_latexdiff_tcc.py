@@ -1129,6 +1129,38 @@ class MovidasComCaption(Latexdiff):
         aux = (self.dir / "latexdiff.aux").read_text(encoding="utf-8")
         self.assertEqual(aux.count("\\@writefile{lof}"), 1, aux)
 
+    def test_espaco_depois_do_lugar_velho(self):
+        # A tabela é a última do lugar velho: do "b" da linha dela ao
+        # "Texto dois.", o entrelinhamento (12pt no article) e o
+        # \intextsep do \DIFmovidafim (12pt menos 2pt de encolhimento).
+        self.compila(vezes=2, motor="lualatex")
+        html = subprocess.run(HOST + ["pdftotext", "-f", "1", "-l", "1", "-bbox",
+                                      str(self.dir / "latexdiff.pdf"), "-"],
+                              capture_output=True, text=True, check=True).stdout
+        palavras = [(float(x), float(y), w) for x, y, w in re.findall(
+            r'<word xMin="([\d.]+)" yMin="([\d.]+)"[^>]*>([^<]*)</word>', html)]
+        i = next(i for i, (_, _, w) in enumerate(palavras) if w == "dois.")
+        b = next(y for _, y, w in reversed(palavras[:i]) if w == "b")
+        self.assertGreaterEqual(palavras[i][1] - b, 12 + 10)
+
+
+class MovidasComAFonteEAQuebraRemovida(Latexdiff):
+    """A tabela termina na "Fonte:", em modo horizontal, como as
+    ilustrações do TCC, e só a versão velha tinha a linha em branco
+    depois dela: o ¶ do bin/marcar-quebras.py sai depois da "Fonte:",
+    antes do \\par do \\DIFmovidafim, que o apagaria."""
+    CASO = tuple(lado.replace("\\end{table}", "Fonte: o autor.\n\\end{table}")
+                 for lado in (movidas(True).replace("Texto um.\n\n", "Texto um.\n"),
+                              movidas(False).replace("Texto um.\n\nTexto dois.",
+                                                     "Texto um.\nTexto dois.")))
+
+    def test_pilcrow_depois_da_fonte(self):
+        self.compila(vezes=2, motor="lualatex")
+        texto = subprocess.run(
+            HOST + ["pdftotext", "-f", "1", "-l", "1", str(self.dir / "latexdiff.pdf"), "-"],
+            capture_output=True, text=True, check=True).stdout
+        self.assertIn("Fonte: o autor. ¶", texto)
+
 
 class MovidasNaMesmaPagina(Latexdiff):
     """As três mudam de lugar dentro da mesma página: as abas dizem

@@ -478,6 +478,11 @@ MOLDURA = r"""%DIF MOLDURA (bin/figura-no-latexdiff.py)
     \centering\DIFmovidanome{#1}~\getrefnumber{#2} -- #3\par
   \fi
   \endgroup}
+% O fim da ilustração movida, no lugar velho, depois do \end do float
+% comentado: o mesmo \intextsep que a legenda abre antes dela, para o
+% parágrafo seguinte não vir logo depois da "Fonte:".
+\providecommand{\DIFmovidafim}{%
+  \par\addvspace{\intextsep}}
 %DIF FIM DA MOLDURA
 """
 

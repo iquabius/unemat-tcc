@@ -2,7 +2,7 @@
 # SPDX-FileCopyrightText: 2026 Josias Duarte Busiquia
 # SPDX-License-Identifier: MIT
 """movida-no-latexdiff.py — dá a aba "movida" e, no lugar velho, a legenda
-numerada à ilustração que mudou de lugar.
+numerada e o espaço de um float à ilustração que mudou de lugar.
 
     latexdiff ... | bin/movida-no-latexdiff.py PICTUREENV >latexdiff.tex
 
@@ -63,7 +63,15 @@ do \\intextsep, com o nome e o número que a ilustração tem no lugar novo
 (pedido do autor de 2026-11-16). Com o pacote caption, é o \\caption*
 do tipo do float, na forma das outras legendas; sem ele, um parágrafo
 centrado. A legenda em outra forma (a com o título curto do
-\\caption[...], por exemplo) fica como o latexdiff a deixou.
+\\caption[...], por exemplo) fica como o latexdiff a deixou. Depois do
+\\end comentado do float, o \\DIFmovidafim fecha a ilustração com o
+mesmo \\intextsep da legenda, o espaço de um float no meio do texto,
+para o parágrafo seguinte não vir logo depois da "Fonte:". Ele vai
+antes do texto que segue a ilustração, depois das linhas sem texto
+(os comentários, o ¶ da quebra removida ou acrescentada, as marcas de
+bloco): o ¶ só sai em modo horizontal, depois da "Fonte:", e o \\par
+do \\DIFmovidafim o apagaria. Ele entra também quando a legenda fica
+como o latexdiff a deixou.
 
 O conteúdo da ilustração movida não se compara: a que mudou de lugar e
 de conteúdo sai inteira nos dois, como o filtro dela a deixou, sem as
@@ -76,11 +84,15 @@ rótulo em dois floats apagados) não forma par.
 
 O custo: o filtro lê as marcas dos outros três e vem depois deles no
 pipe do bin/latexdiff-tcc.sh; a marca que mudar de forma deixa a
-ilustração sem o rótulo de movida, sem erro. Ele não compila o .tex: o
-que ele põe é o \\DIFmovida e o \\DIFmovidalegenda, com um rótulo que o
-.tex já define num \\label, e a MOLDURA define os dois sempre que há
-marca. Na primeira passada, sem o .aux, a legenda diz o número 0, o
-padrão do refcount.
+ilustração sem o rótulo de movida, sem erro. Ele lê também o ¶ do
+bin/marcar-quebras.py, pelas formas que aquele script define (o
+QUEBRA dele), e não por uma cópia, para pulá-lo ao pôr o
+\\DIFmovidafim depois da
+ilustração. Ele não compila o .tex: o que ele põe é o \\DIFmovida e o
+\\DIFmovidalegenda, com um rótulo que o .tex já define num \\label, e
+o \\DIFmovidafim, e a MOLDURA define os três
+sempre que há marca. Na primeira passada, sem o .aux, a legenda diz o
+número 0, o padrão do refcount.
 """
 import importlib.util
 import re
@@ -116,24 +128,37 @@ BLOCO = re.compile(r"\\DIF(add|del)(begin|end)(?:FL)?(?![A-Za-z])")
 MARCACAO = re.compile(r"%[^\n]*|\s+")
 
 
+def modulo(nome):
+    """O script bin/<nome>.py, carregado como módulo."""
+    caminho = Path(__file__).resolve().with_name(nome + ".py")
+    spec = importlib.util.spec_from_file_location(nome.replace("-", "_"), caminho)
+    carregado = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(carregado)
+    return carregado
+
+
 def figura():
     """O bin/figura-no-latexdiff.py, de que este filtro usa o
     reconhecimento do código e dos trechos literais."""
-    caminho = Path(__file__).resolve().with_name("figura-no-latexdiff.py")
-    spec = importlib.util.spec_from_file_location("figura_no_latexdiff", caminho)
-    modulo = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(modulo)
-    return modulo
+    return modulo("figura-no-latexdiff")
+
+
+def quebras():
+    """O ¶ que o bin/marcar-quebras.py põe onde a quebra entrou ou saiu,
+    como ele o escreve, sem o fim da linha."""
+    return [antes.strip() for antes, _ in modulo("marcar-quebras").QUEBRA.values()]
 
 
 def movidas(tex, picturenv):
     """O .tex com o \\DIFmovida antes da marca de cada ilustração movida
-    e o \\DIFmovidalegenda antes da legenda dela no lugar velho;
-    picturenv é a regex do PICTUREENV do bin/latexdiff-tcc.sh."""
+    e o \\DIFmovidalegenda antes da legenda dela e o \\DIFmovidafim
+    depois do \\end do float no lugar velho; picturenv é a regex do
+    PICTUREENV do bin/latexdiff-tcc.sh."""
     inicio = re.search(r"(?m)^\\begin\{document\}", tex)
     if not inicio:
         return tex
     fig = figura()
+    pilcrows = quebras()
     k0 = inicio.end()
     literais = fig.literais(tex[k0:], fig.ambientes_literais(picturenv))
 
@@ -179,6 +204,7 @@ def movidas(tex, picturenv):
         m = ms[0]
         lado = "velha" if m["fdel"] or m["ldel"] or m["tdel"] else "nova"
         lados[lado].setdefault((rotulos.pop(), tipo(m)), []).append(((a, b), m.start()))
+    inicios = [a for a, _ in floats]
     insercoes = []
     for (rotulo, tipo_), velhas in lados["velha"].items():
         novas = lados["nova"].get((rotulo, tipo_), [])
@@ -192,9 +218,44 @@ def movidas(tex, picturenv):
             if legenda:
                 insercoes.append((legenda.start("grupo"), "\\DIFmovidalegenda{%s}{%s}"
                                   % (AMBIENTE[tipo_], rotulo)))
+            # O \end do float apagado está num %DIFDELCMD <: o fim vai
+            # na linha seguinte, fora do comentário. O \end{document}
+            # vem sempre depois, e a quebra sempre existe; sem ela, não
+            # haveria linha fora do comentário onde pô-lo.
+            fim = tex.find("\n", b)
+            if fim >= 0:
+                insercoes.append((antes_do_texto(tex, fim + 1, inicios, pilcrows),
+                                  "\\DIFmovidafim\n"))
     for k, comando in sorted(insercoes, reverse=True):
         tex = tex[:k] + comando + tex[k:]
     return tex
+
+
+def antes_do_texto(tex, k, inicios, pilcrows):
+    """Onde vai o \\DIFmovidafim, a partir da linha k, a seguinte ao
+    \\end do float velho: no começo da primeira linha com texto, da
+    linha em branco ou da linha do float seguinte (inicios, o \\begin
+    de cada float). As linhas sem texto que ficam antes (os
+    comentários, o ¶ da quebra removida ou acrescentada do
+    bin/marcar-quebras.py, as marcas de bloco) só têm o que não sai no
+    PDF ou o que sai em modo horizontal, como o ¶, que o \\par do
+    \\DIFmovidafim apagaria."""
+    while (fim := tex.find("\n", k)) >= 0:
+        linha = tex[k:fim]
+        if (not linha.strip() or not marcacao(linha, pilcrows)
+                or any(k <= a < fim for a in inicios)):
+            break
+        k = fim + 1
+    return k
+
+
+def marcacao(linha, pilcrows):
+    """Se a linha não tem texto: só espaço, comentário, ¶ ou marca de
+    bloco."""
+    for pilcrow in pilcrows:
+        linha = linha.replace(pilcrow, "")
+    resto = BLOCO.sub("", linha).strip()
+    return not resto or resto.startswith("%")
 
 
 def vizinhos(tex, blocos, um, outro):

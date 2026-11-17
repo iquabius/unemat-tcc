@@ -139,6 +139,57 @@ class Movidas(unittest.TestCase):
                               "%%DIFDELCMD < \\label{%s}" % (tipo, rotulo, rotulo), saida)
         self.assertEqual(saida.count("\\DIFmovidalegenda"), 3)
 
+    def test_fim_depois_do_float_velho(self):
+        saida = md.movidas(documento(
+            figura_apagada() + LISTAGEM_APAGADA + TABELA_APAGADA,
+            figura_nova() + LISTAGEM_NOVA + TABELA_NOVA), PICT)
+        for tipo in ("figure", "listing", "table"):
+            with self.subTest(tipo=tipo):
+                # O fim fica depois do \end, só com comentários no meio, e
+                # antes do float seguinte.
+                self.assertRegex(saida, r"%%DIFDELCMD < \\end\{%s\}\n(?:%%[^\n]*\n)*"
+                                 r"\\DIFmovidafim\n(?:%%[^\n]*\n)*"
+                                 r"(?:%%DIFDELCMD < \\begin|\\DIFdelend)" % tipo)
+        self.assertEqual(saida.count("\\DIFmovidafim"), 3)
+
+    def lugar_velho(self, antes, depois):
+        """O .tex com a listagem apagada num bloco, entre o texto de
+        antes e o de depois, e a nova no fim."""
+        return ("\\documentclass{article}\n\\begin{document}\n" + antes
+                + "\\DIFdelbegin " + LISTAGEM_APAGADA + depois
+                + "\n\n\\clearpage\nTexto tres.\n\n\\DIFaddbegin " + LISTAGEM_NOVA
+                + "\\DIFaddend\\end{document}\n")
+
+    def test_fim_antes_do_texto_seguinte(self):
+        # O ¶ do bin/marcar-quebras.py só sai em modo horizontal: depois
+        # do \par do \DIFmovidafim, ele sumiria. O fim vai antes do
+        # texto seguinte, da linha em branco ou do float seguinte,
+        # depois das linhas sem texto: os comentários, o ¶ da quebra
+        # removida ou acrescentada e as marcas de bloco.
+        removida = "\\ifhmode\\DIFdel{\\P}\\ \\fi\n"
+        acrescentada = "\\DIFdelend \\DIFaddbegin \\ifhmode\\DIFadd{\\P}\\fi\n"
+        for antes, depois, esperado in (
+                ("Texto um.\n\n", "%DIFDELCMD < \n" + removida
+                 + "%\n%DIFDELCMD < %%%\n\\DIFdelend Texto dois.",
+                 removida + "%\n%DIFDELCMD < %%%\n\\DIFmovidafim\n\\DIFdelend Texto"),
+                ("Texto um.\n", "%DIFDELCMD < \n" + removida
+                 + "%\n%DIFDELCMD < %%%\n\\DIFdelend Texto dois.",
+                 removida + "%\n%DIFDELCMD < %%%\n\\DIFmovidafim\n\\DIFdelend Texto"),
+                ("Texto um.\n", "%DIFDELCMD < %%%\n" + acrescentada
+                 + "\n\\DIFaddend Texto dois.",
+                 acrescentada + "\\DIFmovidafim\n\n\\DIFaddend Texto"),
+                ("Texto um.\n", "%DIFDELCMD < % nota\n%DIFDELCMD < \n" + removida
+                 + "%\n\\DIFdelend Texto dois.",
+                 removida + "%\n\\DIFmovidafim\n\\DIFdelend Texto")):
+            with self.subTest(depois=depois):
+                saida = md.movidas(self.lugar_velho(antes, depois), PICT)
+                self.assertIn(esperado, saida)
+                self.assertEqual(saida.count("\\DIFmovidafim"), 1)
+
+    def test_fim_sem_par_fica_de_fora(self):
+        saida = md.movidas(documento(LISTAGEM_APAGADA, TABELA_NOVA), PICT)
+        self.assertNotIn("\\DIFmovidafim", saida)
+
     def test_legenda_depois_do_conteudo(self):
         legenda = ("%DIFDELCMD < \\caption{%\n{%DIFAUXCMD\n"
                    "%DIFDELCMD < \\label{code:a}%%%\n\\DIFdel{A listagem A.}}\n%DIFAUXCMD\n")

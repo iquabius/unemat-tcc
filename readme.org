@@ -575,13 +575,17 @@
    página, e o "p. N" em negrito. No lugar velho, a legenda apagada
    sai num parágrafo próprio, com o nome e o número do lugar novo
    ("Código 3 – ") e o texto apagado pintado (pedido do autor de
-   2026-11-16). A busca por "listagem movida" no PDF acha a aba: o
-   texto que o leitor extrai dela é uma linha só,
-   "listagem movida p/ a p. N", pelo =ActualText= do =accsupp=. Cada
-   aba leva um link ao outro lugar: o Evince mostra a prévia ao passar
-   o mouse e vai à página no clique. A página vem do =.aux=, e por isso
-   a primeira passada diz "nesta p." nos dois. O conteúdo da movida não
-   se compara: a que mudou de lugar e de conteúdo sai inteira nos dois
+   2026-11-16). A ilustração leva o espaço de um float no meio do
+   texto antes dessa legenda e, também quando a legenda fica como o
+   =latexdiff= a deixou, depois da "Fonte:" (pedido do autor de
+   2026-11-16) e do ¶ da quebra que mudou ali. A busca por "listagem
+   movida" no PDF acha a aba:
+   o texto que o leitor extrai dela é uma linha só, "listagem movida
+   p/ a p. N", pelo =ActualText= do =accsupp=. Cada aba leva um link
+   ao outro lugar: o Evince mostra a prévia ao passar o mouse e vai à
+   página no clique. A página vem do =.aux=, e por isso a primeira
+   passada diz "nesta p." nos dois. O conteúdo da movida não se
+   compara: a que mudou de lugar e de conteúdo sai inteira nos dois
    (escolhas do autor em 2026-11-16).
    A listagem com opções no =minted= ou numa linguagem sem lexer no
    Pygments, e toda listagem quando falta o Pygments, o
