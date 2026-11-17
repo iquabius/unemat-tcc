@@ -5,8 +5,8 @@ import {
   diasEntreDatas,
   enviarReserva,
   erroDaData,
-  erroDaOrdem,
-  erroDosDias,
+  erroDaVolta,
+  erroDosDiasHabilitados,
   foiCancelado,
   hoje,
   parsearData,
@@ -177,19 +177,15 @@ class ReservaDePassagem extends HTMLElement {
     const { ida, volta, dias } = this.campos;
     const idaEVolta = !volta.disabled;
     const erroIda = erroDaData(ida.value);
-    const erroVolta = idaEVolta ? erroDaData(volta.value) : null;
-    const erroOrdem = idaEVolta ? erroDaOrdem(ida.value, volta.value) : null;
-    const erroDias = idaEVolta ? erroDosDias(ida.value, dias.value) : null;
+    const erroNaVolta = erroDaVolta(idaEVolta, ida.value, volta.value);
+    const erroDias = erroDosDiasHabilitados(idaEVolta, ida.value, dias.value);
 
     this.mostrarErro("ida", erroIda);
-    this.mostrarErro("volta", erroVolta ?? erroOrdem);
+    this.mostrarErro("volta", erroNaVolta);
     this.mostrarErro("dias", erroDias);
-    this.botaoDeReservar.disabled = [
-      erroIda,
-      erroVolta,
-      erroOrdem,
-      erroDias,
-    ].some(Boolean);
+    this.botaoDeReservar.disabled = [erroIda, erroNaVolta, erroDias].some(
+      Boolean,
+    );
   }
 
   private mostrarErro(campo: Campo, erro: string | null) {

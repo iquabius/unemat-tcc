@@ -10,11 +10,11 @@ index 2874708..35c935e 100644
    "type": "module",
    "description": "Reserva de Passagem em Web Component (DOM puro, classe e callbacks)",
 diff --git a/web-component/src/main.ts b/web-component+volta/src/main.ts
-index 9504dcc..e1cbd80 100644
+index 76dcae5..bfee22f 100644
 --- a/web-component/src/main.ts
 +++ b/web-component+volta/src/main.ts
 @@ -7,6 +7,8 @@ import {
-   erroDaOrdem,
+   erroDaVolta,
    foiCancelado,
    hoje,
 +  parsearData,

@@ -4,7 +4,7 @@ import {
   confirmacaoDaReserva,
   enviarReserva,
   erroDaData,
-  erroDaOrdem,
+  erroDaVolta,
   foiCancelado,
   hoje,
   type TipoDeViagem,
@@ -120,14 +120,11 @@ class ReservaDePassagem extends HTMLElement {
     const { ida, volta } = this.campos;
     const idaEVolta = !volta.disabled;
     const erroIda = erroDaData(ida.value);
-    const erroVolta = idaEVolta ? erroDaData(volta.value) : null;
-    const erroOrdem = idaEVolta ? erroDaOrdem(ida.value, volta.value) : null;
+    const erroNaVolta = erroDaVolta(idaEVolta, ida.value, volta.value);
 
     this.mostrarErro("ida", erroIda);
-    this.mostrarErro("volta", erroVolta ?? erroOrdem);
-    this.botaoDeReservar.disabled = [erroIda, erroVolta, erroOrdem].some(
-      Boolean,
-    );
+    this.mostrarErro("volta", erroNaVolta);
+    this.botaoDeReservar.disabled = [erroIda, erroNaVolta].some(Boolean);
   }
 
   private mostrarErro(campo: Campo, erro: string | null) {

@@ -10,7 +10,7 @@ index 35c935e..d86bcdf 100644
    "type": "module",
    "description": "Reserva de Passagem em Web Component (DOM puro, classe e callbacks)",
 diff --git a/web-component+volta/src/main.ts b/web-component+volta+duracao/src/main.ts
-index e1cbd80..529f955 100644
+index bfee22f..1405110 100644
 --- a/web-component+volta/src/main.ts
 +++ b/web-component+volta+duracao/src/main.ts
 @@ -2,13 +2,16 @@ import {
@@ -20,8 +20,8 @@ index e1cbd80..529f955 100644
 +  diasEntreDatas,
    enviarReserva,
    erroDaData,
-   erroDaOrdem,
-+  erroDosDias,
+   erroDaVolta,
++  erroDosDiasHabilitados,
    foiCancelado,
    hoje,
    parsearData,
@@ -125,7 +125,7 @@ index e1cbd80..529f955 100644
      this.validar();
    }
  
-@@ -130,17 +174,22 @@ class ReservaDePassagem extends HTMLElement {
+@@ -130,14 +174,18 @@ class ReservaDePassagem extends HTMLElement {
    // Revalida o formulário inteiro a cada evento: mostra os erros e habilita
    // o botão só se não houver erro nenhum.
    private validar() {
@@ -133,22 +133,16 @@ index e1cbd80..529f955 100644
 +    const { ida, volta, dias } = this.campos;
      const idaEVolta = !volta.disabled;
      const erroIda = erroDaData(ida.value);
-     const erroVolta = idaEVolta ? erroDaData(volta.value) : null;
-     const erroOrdem = idaEVolta ? erroDaOrdem(ida.value, volta.value) : null;
-+    const erroDias = idaEVolta ? erroDosDias(ida.value, dias.value) : null;
+     const erroNaVolta = erroDaVolta(idaEVolta, ida.value, volta.value);
++    const erroDias = erroDosDiasHabilitados(idaEVolta, ida.value, dias.value);
  
      this.mostrarErro("ida", erroIda);
-     this.mostrarErro("volta", erroVolta ?? erroOrdem);
--    this.botaoDeReservar.disabled = [erroIda, erroVolta, erroOrdem].some(
--      Boolean,
--    );
+     this.mostrarErro("volta", erroNaVolta);
+-    this.botaoDeReservar.disabled = [erroIda, erroNaVolta].some(Boolean);
 +    this.mostrarErro("dias", erroDias);
-+    this.botaoDeReservar.disabled = [
-+      erroIda,
-+      erroVolta,
-+      erroOrdem,
-+      erroDias,
-+    ].some(Boolean);
++    this.botaoDeReservar.disabled = [erroIda, erroNaVolta, erroDias].some(
++      Boolean,
++    );
    }
  
    private mostrarErro(campo: Campo, erro: string | null) {
