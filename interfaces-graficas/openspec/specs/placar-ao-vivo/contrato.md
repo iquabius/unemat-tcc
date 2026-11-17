@@ -71,8 +71,15 @@ do lote atual: os pontos, de `pontosDoBolao`, e o total, de
   marca da linha, o "disabled" do "Anterior" e do "Próximo" e o painel
   de detalhe; a pausa, o texto do botão e a situação. No bolão, o lote
   escreve também o palpite da tabela, os pontos e o total, e a edição
-  de um palpite escreve o palpite da tabela, o alerta, os pontos, o
-  total e o painel de detalhe.
+  de um palpite escreve o próprio campo, com o número guardado
+  (`campo.value = String(gols)`), o palpite da tabela, o alerta, os
+  pontos, o total e o painel de detalhe. Com filtro, o tratador do campo
+  (`filtrar`) não escreve na tela: cancela a espera anterior e agenda o
+  pedido. A resposta (`mostrarFiltro`) esconde as linhas fora dela e
+  mostra ou esconde o "Nenhum jogo encontrado."; depois chama sempre o
+  `selecionar`, sem jogo quando o selecionado ficou fora do resultado,
+  e ele escreve a marca da linha, o "disabled" do "Anterior" e do "Próximo",
+  que muda com a lista visível, e o painel de detalhe.
 
 ## Eventos
 
