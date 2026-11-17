@@ -41,9 +41,24 @@ acrescentam a chave "quarentena" à situação.
 ## Derivado
 
 A mensagem da situação, o Entrar habilitado e o tempo de sessão devem
-sair do estado a cada atualização da tela, pelas funções do domínio.
+sair do estado a cada atualização da tela, pela regra do domínio, e o
+caminho do estado até a tela se escreve no componente (ADR 0010): a
+mensagem sai da tabela `MENSAGENS`, escolhida pela situação; o Entrar,
+da negação de `podeEntrar` no `disabled`; o tempo, de `tempoDeSessao`.
 A versão com quarentena deve derivar o bloqueio e a mensagem dos
-estados da situação e da contagem regressiva.
+estados da situação e da contagem regressiva: o bloqueio, de
+`podeEntrarEmQuarentena`, com o terceiro argumento lido do estado que
+diz se a quarentena corre; a mensagem, de `mensagemDaQuarentena`
+enquanto ela corre e de `MENSAGENS` fora dela.
+
+- **Web Component**: cada tratador escreve a mensagem que o evento dele
+  dá, pela constante de `MENSAGENS` ou por `mensagemDaQuarentena`, e o
+  bloqueio lê os segundos restantes.
+- **Lit**, **React** e **Solid**: a mensagem indexa `MENSAGENS` pela
+  situação e, com quarentena, escolhe num ternário entre ela e
+  `mensagemDaQuarentena`; o bloqueio compara a situação com
+  "quarentena". No Solid, o ternário fica numa função, que lê o sinal
+  uma vez para o tipo se estreitar.
 
 ## Eventos
 

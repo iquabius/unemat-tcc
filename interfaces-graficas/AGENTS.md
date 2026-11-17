@@ -471,6 +471,23 @@ as pastas da coluna `web-component-effect` vão precisar deles.
   `interfaces-graficas/openspec/specs/<interface>/` (seção acima) e um
   `README.org` com a apresentação. Regras de domínio compartilhadas pelas
   implementações web ficam num `dominio.ts` da interface.
+- O derivado sai da regra do domínio por um caminho que se escreve no
+  componente (ADR 0010, decisões do autor de 2026-11-16 e 2026-11-17). O
+  domínio guarda as funções e as tabelas de valores fixos; as que
+  nomeiam valores, como as mensagens, o rótulo que muda com o estado e
+  os tipos de viagem da Reserva, vão em objeto literal com `as const`, e
+  não em `enum` (TypeScript Handbook, *Enums*, "Objects vs Enums").
+  Entra no domínio, numa função, a regra que a especificação dá, para se
+  escrever num lugar só, como "O total soma os pontos dos quatro jogos"
+  do bolão e o requisito "Campo desabilitado não conta" da Reserva; a
+  função que só daria nome a um `!`, a um `===` ou a um `.some(Boolean)`
+  não entra. A escolha entre os valores pelo estado
+  (`MENSAGENS[situacao]`), a conversão do resultado para a tela (o
+  `!podeEntrar(...)` do `disabled`, `vizinho(...) === undefined`, a
+  classe do alerta) e a junção de resultados já calculados se escrevem
+  no componente, e o rótulo fixo de um controle fica na marcação. O
+  `contrato.md` do Login, do Placar ao Vivo e da Reserva de Passagem
+  diz, no Derivado, de que regra sai cada derivado.
 - As escolhas de projeto seguem um contrato de responsabilidades comum
   às tecnologias da interface, fixado antes da leitura da primeira
   rodada e mantido depois de cada mudança da segunda (ADR 0048): quem
