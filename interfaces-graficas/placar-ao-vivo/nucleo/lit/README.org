@@ -336,3 +336,14 @@ registro dela está em =../web-component/README.org=.
 
    Com =ROTULOS.pausar= nos dois ramos do ternário: só o cenário "6
    pausar fecha a conexão", 37 de 38.
+
+* Mudança: o comentário da saída diz enviar
+
+** Receita
+
+   Igual no Web Component e no Lit, nas seis pastas de cada um: no
+   comentário que abre o =disconnectedCallback=, "o servidor continua
+   mandando lotes" passa a "o servidor continua enviando lotes"; o
+   código e a tela não mudam, e nenhum cenário confere a troca. Os
+   passos são a troca, a regravação dos =.diff= que mostram o =main.ts=,
+   e a conformidade e as capturas, que não mudam.
