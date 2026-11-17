@@ -43,6 +43,14 @@ tcc-439w):
   ambientes que o latexdiff não compara mas cujo conteúdo é código (o
   tikzpicture, o picture, o DIFnomarkup do PICTUREENV) não são literais:
   o filtro que os quer pergunta por ambientes().
+
+O latexdiff não diz de que posição do .tex velho ou do novo veio cada
+trecho da saída, e o que um filtro decide é quase sempre o que mudou,
+que só a saída tem (docs/processo/decisoes-dos-filtros-do-latexdiff.md).
+O que a saída perde do conteúdo de uma ilustração, o filtro o procura no
+.tex de um dos lados pelo \\label do float: rotulo_do_float() dá o
+rótulo do float em que está uma posição da saída, e float_na_fonte(), o
+float com esse rótulo nos .tex de um diretório, se há um só.
 """
 import bisect
 import dataclasses
@@ -197,6 +205,9 @@ PARADA = re.compile(r"[%\\\n]")
 BRANCAS = re.compile(r"(?:[ \t]*\n)+")
 # Os nós que são comentário: o que o TeX não lê.
 COMENTARIOS = {"comentario", "prefixo", "auxiliar"}
+# O float de uma ilustração, com ou sem a estrela, e o rótulo dele.
+FLOAT = r"(?:figure|table|listing)\*?"
+ROTULO = re.compile(r"\\label\{([^{}\n]+)\}")
 
 
 @functools.cache
@@ -393,6 +404,46 @@ def script(nome):
     carregado = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(carregado)
     return carregado
+
+
+def rotulo_do_float(leitura, k):
+    """O \\label do float em que está a posição k (o figure, o table ou o
+    listing mais de dentro, com o \\begin no código ou no código apagado),
+    ou None, se ele não tem um rótulo só. Conta o \\label cuja barra o TeX
+    lê como comando, no código ou no código apagado, e não a segunda barra
+    de um \\\\ seguido de "label"."""
+    floats = [a for a in leitura.ambientes(FLOAT) if a.inicio < k < a.fim]
+    if not floats:
+        return None
+    a = max(floats, key=lambda a: a.inicio)
+    rotulos = {m[1] for m in ROTULO.finditer(leitura.tex, a.inicio, a.fim)
+               if leitura.comando(m.start(), apagado=True)
+               and not leitura.literal_em(m.start())}
+    return rotulos.pop() if len(rotulos) == 1 else None
+
+
+@functools.cache
+def _leituras(diretorio):
+    """A Leitura de cada .tex de diretorio e das subpastas, menos as
+    pastas aux-* da compilação, em qualquer nível."""
+    raiz = Path(diretorio)
+    return [Leitura(p.read_text("utf-8", "surrogateescape"))
+            for p in sorted(raiz.rglob("*.tex"))
+            if not any(parte.startswith("aux-") for parte in p.relative_to(raiz).parts)]
+
+
+def float_na_fonte(diretorio, rotulo):
+    """O float (do \\begin ao fim do \\end) de um .tex de diretorio cujo
+    único \\label é rotulo, e a Leitura dele, ou None, se não há um só
+    em todos os .tex. É o casamento da posição da saída com a da fonte:
+    o filtro acha o rótulo do float na saída (rotulo_do_float()) e
+    procura o mesmo float no .tex de um dos lados."""
+    achados = []
+    for leitura in _leituras(diretorio):
+        for a in leitura.ambientes(FLOAT):
+            if rotulo_do_float(leitura, a.inicio + 1) == rotulo:
+                achados.append(Leitura(leitura.tex[a.inicio:a.fim]))
+    return achados[0] if len(achados) == 1 else None
 
 
 def ler(tex, desde=None):

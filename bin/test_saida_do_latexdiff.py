@@ -7,7 +7,9 @@ forma da saída do latexdiff 1.4.0 que os testes dos filtros fixam (o
 
     python3 -m unittest discover -s bin -p 'test_*.py'
 """
+import tempfile
 import unittest
+from pathlib import Path
 
 import git_isolado  # noqa: F401, tira do ambiente o repositório herdado
 import saida_do_latexdiff as saida
@@ -168,6 +170,60 @@ class Ambientes(unittest.TestCase):
             ("tabular", 0, "ular}", False), ("tabular", 15, "ular}", False),
             ("figure", tex.index("\\begin{figure}"), "gure}", True)])
         self.assertEqual(leitura.ambientes(r"figure", apagado=False), [])
+
+
+class Fonte(unittest.TestCase):
+    """O rótulo do float na saída e o mesmo float num .tex de um lado."""
+
+    APAGADO = ("\\DIFdelbegin %DIFDELCMD < \\begin{table}[htbp]\n"
+               "%DIFDELCMD < \\label{tab:a}%%%\n"
+               "%DIFDELCMD < \\begin{tabular}{l}\n%DIFDELCMD < \\end{tabular}\n"
+               "%DIFDELCMD < \\end{table}\n%DIFDELCMD < %%%\n\\DIFdelend x\n")
+
+    def pasta(self, **arquivos):
+        pasta = tempfile.TemporaryDirectory()
+        self.addCleanup(pasta.cleanup)
+        for nome, texto in arquivos.items():
+            caminho = Path(pasta.name, nome.replace("__", "/") + ".tex")
+            caminho.parent.mkdir(parents=True, exist_ok=True)
+            caminho.write_text(texto)
+        return pasta.name
+
+    def test_rotulo_do_float_apagado(self):
+        leitura = saida.ler(self.APAGADO, desde=0)
+        k = self.APAGADO.index("\\begin{tabular}")
+        self.assertEqual(saida.rotulo_do_float(leitura, k), "tab:a")
+        self.assertIsNone(saida.rotulo_do_float(leitura, self.APAGADO.index("x\n")))
+
+    def test_dois_rotulos_ou_nenhum(self):
+        for dentro in ("\\label{a}\\label{b}", "% \\label{a}", "\\verb|\\label{a}|"):
+            tex = "\\begin{figure}\n%s\n\\end{figure}\n" % dentro
+            leitura = saida.ler(tex, desde=0)
+            self.assertIsNone(saida.rotulo_do_float(leitura, 1), dentro)
+
+    def test_quebra_de_linha_seguida_de_label_nao_e_rotulo(self):
+        tex = "\\begin{table}\n\\label{t}\nx\\\\label{falso}\n\\end{table}\n"
+        leitura = saida.ler(tex, desde=0)
+        self.assertEqual(saida.rotulo_do_float(leitura, 1), "t")
+
+    def test_vale_o_float_de_dentro(self):
+        tex = ("\\begin{figure}\\label{f}\\begin{table}\\label{t}x\\end{table}"
+               "\\end{figure}")
+        leitura = saida.ler(tex, desde=0)
+        self.assertEqual(saida.rotulo_do_float(leitura, tex.index("x")), "t")
+
+    def test_float_na_fonte_de_um_subdiretorio(self):
+        pasta = self.pasta(tcc="\\input{cap/a}\n",
+                           cap__a="a\n\\begin{table}\\label{tab:a}y\\end{table}\nb\n")
+        achado = saida.float_na_fonte(pasta, "tab:a")
+        self.assertEqual(achado.tex, "\\begin{table}\\label{tab:a}y\\end{table}")
+        self.assertIsNone(saida.float_na_fonte(pasta, "tab:b"))
+
+    def test_float_repetido_ou_na_compilacao_fica_de_fora(self):
+        tabela = "\\begin{table}\\label{tab:a}y\\end{table}\n"
+        self.assertIsNone(saida.float_na_fonte(self.pasta(a=tabela, b=tabela), "tab:a"))
+        pasta = self.pasta(**{"a": tabela, "aux-x__b": tabela.replace("y", "z")})
+        self.assertEqual(saida.float_na_fonte(pasta, "tab:a").tex, tabela.strip())
 
 
 if __name__ == "__main__":

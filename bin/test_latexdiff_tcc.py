@@ -515,6 +515,52 @@ class TabelaApagadaInteira(Latexdiff):
         self.compila(motor="lualatex")
 
 
+class IlustracoesApagadasDoTexVelho(Latexdiff):
+    """A listagem apagada com duas linhas vazias seguidas, que o comentário
+    do latexdiff junta numa: o bin/latexdiff-tcc.sh passa ao filtro o
+    diretório do .tex velho, e ele a lê lá, pelo \\label."""
+    FLOATS = (
+        "\\begin{listing}[htbp]\n\\caption{\\label{code:vazias}O laço.}\n"
+        "\\begin{minted}[]{js}\na();\n\n\nb();\n\\end{minted}\n\\end{listing}\n\n")
+    PREAMBULO = "\\usepackage{minted}\n\\usepackage{xcolor}\n\\usepackage{tikz}\n"
+    CASO = (documento("Texto.\n\n" + FLOATS + "Fim.\n", PREAMBULO),
+            documento("Texto.\n\nFim.\n", PREAMBULO))
+
+    def test_listagem_com_as_quatro_linhas(self):
+        texto = sem_comentarios(corpo(self.tex))
+        self.assertIn("highlightlines={1-4}]", texto)
+
+    def test_compila_nos_dois_motores(self):
+        self.compila()
+        self.compila(motor="lualatex")
+
+
+class TabelaComAuxcmdDoTexVelho(Latexdiff):
+    """A tabela apagada com um \\textbf numa célula, que o %DIFAUXCMD
+    deixa no comentário: o bin/latexdiff-tcc.sh passa ao filtro o
+    diretório do .tex velho, e ele a lê lá, pelo \\label. Sem os pacotes
+    do minted no preâmbulo, que mudam como o latexdiff marca a célula."""
+    FLOATS = (
+        "\\begin{table}[htbp]\n\\caption{\\label{tab:negrito}A tabela.}\n"
+        "\\centering\n"
+        "\\begin{tabular}{ll}\n\\hline\n\\textbf{Modelo} & \\emph{Exemplo} \\\\\n"
+        "\\textit{Um} & \\underline{Dois} \\\\\n"
+        "\\texttt{Tres} & \\textsc{Quatro} \\\\\n"
+        "\\mbox{Cinco} & \\footnote{Seis} \\\\\n"
+        "\\hline\n\\end{tabular}\n\\end{table}\n\n")
+    CASO = (documento("Texto.\n\n" + FLOATS + "Fim.\n"),
+            documento("Texto.\n\nFim.\n"))
+
+    def test_sai_do_comentario(self):
+        texto = sem_comentarios(corpo(self.tex))
+        self.assertIn("{tabela apagada}{\n\\begin{tabular}{ll}\n\\hline\n"
+                      "\\textbf{Modelo} & \\emph{Exemplo}", texto)
+
+    def test_compila_nos_dois_motores(self):
+        self.compila()
+        self.compila(motor="lualatex")
+
+
 class TabelaApagadaQueNaoCompila(Latexdiff):
     """A tabela apagada que usa o \\newcolumntype que saiu do preâmbulo:
     fora do comentário, ela derrubaria o PDF, e fica nele."""
