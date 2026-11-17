@@ -21,18 +21,21 @@
 use Cwd qw(getcwd abs_path);
 use File::Glob 'bsd_glob';
 {
+  # O caminho entra no padrão do glob: os metacaracteres dele vão escapados,
+  # para uma pasta com [, { ou * no nome não virar padrão.
+  my $escapado = sub { (my $c = shift) =~ s/([\\\[\]{}*?~])/\\$1/g; $c };
   my $dir = getcwd();
   my @site;
   while (1) {
-    @site = grep { -d } map { bsd_glob("$dir/$_/lib/python3.*/site-packages") }
+    my $base = $escapado->($dir);
+    @site = grep { -d } map { bsd_glob("$base/$_/lib/python3.*/site-packages") }
       ('.venv', 'texto/.venv');
     last if @site || -d "$dir/.git" || $dir eq '/' || $dir eq '';
     $dir =~ s{/[^/]*$}{};
   }
   my $venv = $ENV{TCC_VENV} // '';
   if (!@site && length $venv) {
-    # O caminho entra no padrão do glob: os metacaracteres dele vão escapados.
-    (my $base = abs_path($venv) // $venv) =~ s/([\\\[\]{}*?~])/\\$1/g;
+    my $base = $escapado->(abs_path($venv) // $venv);
     @site = grep { -d } bsd_glob("$base/lib/python3.*/site-packages");
     warn "latexmkrc: TCC_VENV=$venv sem lib/python3.*/site-packages\n" unless @site;
   }
