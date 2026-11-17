@@ -242,3 +242,12 @@ parênteses, o =tsc= e a conformidade (49 cenários) logo depois.
   [[file:../lit+reconexao+bolao/README.org][../lit+reconexao+bolao/README.org]],
   seção "Mudança: o total do bolão sai do domínio". Conformidade desta
   pasta: 49 de 49, e as capturas ficaram iguais às versionadas.
+
+* Mudança: o comentário da saída diz enviar
+
+  Em 2026-11-17, a mesma troca da pasta da primeira rodada: "o servidor
+  continua mandando lotes", no comentário do =disconnectedCallback=,
+  passou a "o servidor continua enviando lotes". A receita e o que se
+  fez estão em [[file:../lit/README.org][../lit/README.org]], seção
+  "Mudança: o comentário da saída diz enviar". Conformidade desta pasta:
+  49 de 49, e as capturas ficaram iguais às versionadas.

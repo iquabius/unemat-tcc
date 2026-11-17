@@ -10,7 +10,7 @@ index 588f4e3..96ba8df 100644
    "type": "module",
    "description": "Placar ao Vivo em Web Component (DOM puro, classe e callbacks)",
 diff --git a/web-component+reconexao+bolao/src/main.ts b/web-component+reconexao+bolao+frequencia/src/main.ts
-index 17a1434..389b9ec 100644
+index 5e2c934..e2cab6f 100644
 --- a/web-component+reconexao+bolao/src/main.ts
 +++ b/web-component+reconexao+bolao+frequencia/src/main.ts
 @@ -1,8 +1,9 @@

@@ -175,7 +175,7 @@ class PainelDePlacares extends HTMLElement {
     this.pararRelogio = iniciarRelogio(() => this.mostrarAtualizacao());
   }
 
-  // Sem isto, o servidor continua mandando lotes, e o relógio continua
+  // Sem isto, o servidor continua enviando lotes, e o relógio continua
   // batendo, para um painel fora da página.
   disconnectedCallback() {
     this.conexao?.close();

@@ -10,7 +10,7 @@ index 96ba8df..0c81474 100644
    "type": "module",
    "description": "Placar ao Vivo em Web Component (DOM puro, classe e callbacks)",
 diff --git a/web-component+reconexao+bolao+frequencia/src/main.ts b/web-component+reconexao+bolao+frequencia+filtro/src/main.ts
-index 389b9ec..76326f0 100644
+index e2cab6f..f7bba41 100644
 --- a/web-component+reconexao+bolao+frequencia/src/main.ts
 +++ b/web-component+reconexao+bolao+frequencia+filtro/src/main.ts
 @@ -1,4 +1,5 @@
@@ -63,7 +63,7 @@ index 389b9ec..76326f0 100644
      this.anterior.addEventListener("click", () => this.andar(-1));
      this.proximo.addEventListener("click", () => this.andar(1));
 @@ -178,10 +189,34 @@ class PainelDePlacares extends HTMLElement {
-   // Sem isto, o servidor continua mandando lotes, e o relógio continua
+   // Sem isto, o servidor continua enviando lotes, e o relógio continua
    // batendo, para um painel fora da página.
    disconnectedCallback() {
 +    clearTimeout(this.esperaDoFiltro);
