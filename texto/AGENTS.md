@@ -138,7 +138,8 @@ tira ou enfraquece um elo se pergunta antes.
   as cores e os textos da original, sem a grade nem a paleta do
   trabalho (seção "A figura adaptada de uma fonte" da nota).
 - Listagem de código: num arquivo de `texto/codigo/`, puxado por
-  `#+INCLUDE` com `:trecho` e `:fonte`, e a linha se cita pelo coderef
+  `#+INCLUDE` com `:trecho`, com a linha "Fonte:" no `:fonte` do
+  `#+ATTR_LATEX`, e a linha se cita pelo coderef
   (`readme.org`, seção "Listagens de código"). O `[[(rótulo)]]` imprime
   "linha N do Código M" inteiro, e a frase não põe "linha" antes dele:
   "depois que a [[(linha-altera)]] altera", e não "depois que a linha

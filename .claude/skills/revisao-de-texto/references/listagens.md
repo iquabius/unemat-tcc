@@ -5,8 +5,8 @@ de rodar antes de ir ao `.org` e diz na linha "Fonte:" se é cópia,
 adaptação ou código do autor. Aqui ficam as regras sobre o que entra no arquivo e na
 fonte, decididas pelo autor de 2026-11-13 a 2026-11-15, quando as
 listagens da fundamentação entraram no `texto/modelos.org` (tarefa
-tcc-9gy2). Como a ferramenta funciona (o `#+INCLUDE` com `:trecho` e
-`:fonte`, o coderef, o `:linha` e o que para a exportação) está no
+tcc-9gy2). Como a ferramenta funciona (o `#+INCLUDE` com `:trecho`, o
+`:fonte` do `#+ATTR_LATEX`, o coderef, o `:linha` e o que para a exportação) está no
 `readme.org`, seção "Listagens de código", e a regra curta, no
 `texto/AGENTS.md` (item da listagem de código).
 
