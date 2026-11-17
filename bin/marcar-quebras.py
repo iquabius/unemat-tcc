@@ -103,17 +103,6 @@ QUEBRA = {"add": ("\\ifhmode\\DIFadd{\\P}\\fi\n", None),
           "del": ("\\ifhmode\\DIFdel{\\P}\\ \\fi\n", "%\n")}
 
 
-def ambientes_literais(picturenv):
-    """O \\begin e o \\end dos ambientes em que a linha em branco é texto,
-    ou nada: os do PICTUREENV, a regex que o bin/latexdiff-tcc.sh passa
-    (a linha PICT=), e os do VERBATIMLINEENV padrão do latexdiff 1.4.0
-    (lstlisting e verbatim, latexdiff --show-config). Este filtro lê pela
-    leitura do bin/saida_do_latexdiff.py; a regex fica para o
-    bin/movida-no-latexdiff.py, que ainda a usa pelo
-    bin/figura-no-latexdiff.py."""
-    return re.compile(r"\\(begin|end)\{(?:%s|verbatim\*?|lstlisting)\}" % picturenv)
-
-
 def marcar(tex, picturenv):
     """O .tex com os marcadores de quebra de parágrafo; picturenv é a regex
     do PICTUREENV. O bloco de cada linha em branco, o literal e o ambiente

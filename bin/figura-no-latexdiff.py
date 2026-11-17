@@ -121,7 +121,6 @@ pacote color definiu antes de o xcolor carregar ("Undefined color
 model"), e a figura que a usa sai sem pintura.
 """
 import difflib
-import importlib.util
 import os
 import re
 import subprocess
@@ -432,19 +431,6 @@ PREAMBULO = MOLDURA + r"""%DIF FIGURAS TIKZ (bin/figura-no-latexdiff.py)
 """
 
 
-def ambientes_literais(picturenv):
-    """O ambientes_literais() do bin/marcar-quebras.py, a regex do \\begin
-    e do \\end dos ambientes literais. Este filtro lê pelo
-    bin/saida_do_latexdiff.py; o ambientes_literais(), o executavel(), o
-    literais() e o comentado() ficam para o bin/movida-no-latexdiff.py,
-    que ainda os usa."""
-    caminho = Path(__file__).resolve().with_name("marcar-quebras.py")
-    spec = importlib.util.spec_from_file_location("marcar_quebras", caminho)
-    modulo = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(modulo)
-    return modulo.ambientes_literais(picturenv)
-
-
 def tokens(fonte):
     return [(m.lastgroup, m.group()) for m in TOKEN.finditer(fonte)]
 
@@ -720,35 +706,6 @@ def sem_comentarios(fonte):
     return re.sub(r"(?m)^(" + CODIGO + r")%.*$", r"\1", fonte)
 
 
-def executavel(fonte, k):
-    """Se a posição k da fonte é código: fora de comentário, ou no código
-    apagado que o latexdiff comenta com %DIFDELCMD <, e não num
-    comentário dentro dele."""
-    linha = fonte[fonte.rfind("\n", 0, k) + 1:k]
-    apagada = re.match(r"[^%\n]*%DIFDELCMD < ?", linha)
-    if apagada:
-        linha = linha[apagada.end():]
-    return re.match(CODIGO, linha).end() == len(linha)
-
-
-def literais(fonte, literal):
-    """Os trechos (início, fim) da fonte que são texto literal: cada código
-    em linha e cada ambiente que a regex literal casa, menos o tikzpicture,
-    com o \\begin e o \\end no código (executavel())."""
-    trechos = [m.span() for m in VERB.finditer(fonte)]
-    aberto = None
-    for m in literal.finditer(fonte):
-        if not executavel(fonte, m.start()):
-            continue
-        nome = m[0][m[0].index("{") + 1:-1]
-        if aberto is None and m[1] == "begin" and nome != "tikzpicture":
-            aberto = (m.start(), nome)
-        elif aberto and m[1] == "end" and nome == aberto[1]:
-            trechos.append((aberto[0], m.end()))
-            aberto = None
-    return trechos
-
-
 def soltas(fonte, casamentos):
     """Os casamentos que não começam num comentário nem num trecho literal
     da fonte, pela leitura do bin/saida_do_latexdiff.py: começam no código
@@ -759,12 +716,6 @@ def soltas(fonte, casamentos):
             if (leitura.codigo(m.start(), apagado=False)
                 or leitura.comeca(m.start(), *sd.COMENTARIOS))
             and not leitura.literal_em(m.start())]
-
-
-def comentado(fonte, k):
-    """Se a posição k da fonte está depois de um % na linha dela."""
-    linha = fonte[fonte.rfind("\n", 0, k) + 1:k]
-    return re.match(CODIGO, linha).end() < len(linha)
 
 
 def trocar(apagado, acrescentado, comandos, compila):

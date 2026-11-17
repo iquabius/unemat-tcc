@@ -37,9 +37,9 @@ rótulo que há entre os dois; o float com duas marcas, sem \\label ou com
 dois rótulos diferentes fica de fora. Contam a marca que é código e o
 \\begin, o \\end e o \\label que são código ou código apagado (o
 comentário %DIFDELCMD < do latexdiff), fora de um comentário comum e de
-um trecho literal (o código em linha, os ambientes do PICTUREENV menos o
-tikzpicture e os literais do bin/marcar-quebras.py, pelo literais() do
-filtro das figuras); o rótulo vai num nome de \\label e de âncora, e só
+um trecho literal (o código em linha e os ambientes literais, como o
+minted e o verbatim, pela leitura do bin/saida_do_latexdiff.py); o
+rótulo vai num nome de \\label e de âncora, e só
 conta o que tem letras e algarismos ASCII e os sinais :._/+-. A apagada
 e a nova que o filtro delas mostra uma logo depois da outra, sem nada
 do texto de antes entre os dois floats, fora dos blocos que o latexdiff
@@ -111,13 +111,16 @@ import re
 import sys
 from pathlib import Path
 
+import saida_do_latexdiff as sd
+
 # A marca de cada ilustração nova ou apagada sem par, com o lado.
 MARCA = re.compile(
     r"\\begin\{tikzpicture\}\[DIF(?:(?P<fdel>del)figura=figura apagada"
     r"|addfigura=figura nova)"
     r"|\\DIFlst(?:(?P<ldel>apagada)|nova)\{"
     r"|\\DIFmolduradatabela\{DIFmoldura(?:(?P<tdel>apagada)|nova)\}")
-FLOAT = re.compile(r"\\(begin|end)\{(figure|table|listing)(\*?)\}")
+# O nome do ambiente de cada float, com ou sem a estrela.
+FLOAT = r"(?:figure|table|listing)\*?"
 # O rótulo que vai, como está, no nome de um \label e de uma âncora do
 # PDF: sem caractere ativo nem letra fora do ASCII.
 ROTULO = re.compile(r"\\label\{([A-Za-z0-9:._/+-]+)\}")
@@ -130,14 +133,6 @@ LEGENDA = re.compile(r"%DIFDELCMD < \\caption\{%\n(?P<grupo>)\{%DIFAUXCMD\n")
 # O float de cada tipo, que o \captionsetup{type=...} e o nome da legenda
 # (o \DIFmovidanome da MOLDURA) pedem.
 AMBIENTE = {"figura": "figure", "listagem": "listing", "tabela": "table"}
-# As marcas de bloco do latexdiff: tudo o que mudou, o texto e a casca
-# dos comandos, fica entre um \DIF...begin e o \DIF...end do mesmo lado,
-# e o texto que ficou, fora.
-BLOCO = re.compile(r"\\DIF(add|del)(begin|end)(?:FL)?(?![A-Za-z])")
-# O que pode sobrar fora dos blocos entre a apagada e a nova que ficaram
-# no mesmo lugar: os comentários e os espaços (o ¶ do
-# bin/marcar-quebras.py fica dentro dos blocos).
-MARCACAO = re.compile(r"%[^\n]*|\s+")
 
 
 def modulo(nome):
@@ -147,12 +142,6 @@ def modulo(nome):
     carregado = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(carregado)
     return carregado
-
-
-def figura():
-    """O bin/figura-no-latexdiff.py, de que este filtro usa o
-    reconhecimento do código e dos trechos literais."""
-    return modulo("figura-no-latexdiff")
 
 
 def quebras():
@@ -165,42 +154,22 @@ def movidas(tex, picturenv):
     """O .tex com o \\DIFmovida antes da marca de cada ilustração movida
     e o \\DIFmovidalegenda antes da legenda dela e o \\DIFmovidafim
     depois do \\end do float no lugar velho; picturenv é a regex do
-    PICTUREENV do bin/latexdiff-tcc.sh."""
-    inicio = re.search(r"(?m)^\\begin\{document\}", tex)
-    if not inicio:
+    PICTUREENV, que o bin/latexdiff-tcc.sh passa e a leitura do
+    bin/saida_do_latexdiff.py dispensa."""
+    leitura = sd.ler(tex)
+    if leitura is None:
         return tex
-    fig = figura()
-    pilcrows = quebras()
-    k0 = inicio.end()
-    literais = fig.literais(tex[k0:], fig.ambientes_literais(picturenv))
+    k0 = leitura.desde
+    # O ¶ do bin/marcar-quebras.py, em cada lugar em que está
+    pilcrows = [m.span() for p in quebras() for m in re.finditer(re.escape(p), tex)]
 
     def ativo(k, apagado=True):
         """Se a posição k é código, fora de um trecho literal: no código
         apagado que o latexdiff comenta com %DIFDELCMD <, só se apagado."""
-        if any(a <= k - k0 < b for a, b in literais):
-            return False
-        return fig.executavel(tex, k) if apagado else not fig.comentado(tex, k)
+        return not leitura.literal_em(k) and leitura.codigo(k, apagado=apagado)
 
-    floats = []  # (início, fim) de cada float, do \begin ao fim do \end
-    aberto = None
-    for m in FLOAT.finditer(tex, k0):
-        if not ativo(m.start()):
-            continue
-        if m[1] == "begin":
-            aberto = m
-        elif aberto and (m[2], m[3]) == (aberto[2], aberto[3]):
-            floats.append((aberto.start(), m.end()))
-            aberto = None
-    blocos = []  # (início, fim) de cada bloco mudado, das marcas inclusive
-    aberto = None
-    for m in BLOCO.finditer(tex, k0):
-        if not ativo(m.start(), apagado=False):
-            continue
-        if m[2] == "begin":
-            aberto = m
-        elif aberto and m[1] == aberto[1]:
-            blocos.append((aberto.start(), m.end()))
-            aberto = None
+    # (início, fim) de cada float, do \begin ao fim do \end
+    floats = [(a.inicio, a.fim) for a in leitura.ambientes(FLOAT)]
     por_float = {}
     for m in MARCA.finditer(tex, k0):
         if not ativo(m.start(), apagado=False):
@@ -221,7 +190,7 @@ def movidas(tex, picturenv):
     for (rotulo, tipo_), velhas in lados["velha"].items():
         novas = lados["nova"].get((rotulo, tipo_), [])
         if len(velhas) == len(novas) == 1 and not vizinhos(
-                tex, blocos, velhas[0][0], novas[0][0]):
+                leitura, velhas[0][0], novas[0][0]):
             insercoes += [(velhas[0][1], "\\DIFmovida{velha}{%s}{%s}" % (tipo_, rotulo)),
                           (novas[0][1], "\\DIFmovida{nova}{%s}{%s}" % (tipo_, rotulo))]
             (a, b), _ = velhas[0]
@@ -235,10 +204,10 @@ def movidas(tex, picturenv):
             # vem sempre depois, e a quebra sempre existe; sem ela, não
             # haveria linha fora do comentário onde pô-lo.
             fim = tex.find("\n", b)
-            bloco = next(((x, y) for x, y in blocos if x < b < y), None)
+            bloco = leitura.bloco_em(b)
             if fim >= 0:
-                k = antes_do_texto(tex, fim + 1, inicios, pilcrows)
-                par = paragrafo_novo(tex, bloco, blocos, pilcrows) if bloco else None
+                k = antes_do_texto(leitura, fim + 1, inicios, pilcrows)
+                par = paragrafo_novo(leitura, bloco, pilcrows) if bloco else None
                 if par is None:
                     insercoes.append((k, "\\DIFmovidafim\n"))
                 elif par <= k:
@@ -250,7 +219,7 @@ def movidas(tex, picturenv):
     return tex
 
 
-def antes_do_texto(tex, k, inicios, pilcrows):
+def antes_do_texto(leitura, k, inicios, pilcrows):
     """Onde vai o \\DIFmovidafim, a partir da linha k, a seguinte ao
     \\end do float velho: no começo da primeira linha com texto, da
     linha em branco ou da linha do float seguinte (inicios, o \\begin
@@ -259,101 +228,59 @@ def antes_do_texto(tex, k, inicios, pilcrows):
     bin/marcar-quebras.py, as marcas de bloco) só têm o que não sai no
     PDF ou o que sai em modo horizontal, como o ¶, que o \\par do
     \\DIFmovidafim apagaria."""
+    tex = leitura.tex
     while (fim := tex.find("\n", k)) >= 0:
-        linha = tex[k:fim]
-        if (not linha.strip() or not marcacao(linha, pilcrows)
+        if (not tex[k:fim].strip() or leitura.tem_texto(k, fim, ignorar=pilcrows)
                 or any(k <= a < fim for a in inicios)):
             break
         k = fim + 1
     return k
 
 
-def paragrafo_novo(tex, bloco, blocos, pilcrows):
+def paragrafo_novo(leitura, bloco, pilcrows):
     """Onde vai o \\par do parágrafo novo que a versão nova tem no lugar
-    do bloco apagado (início, fim) que leva a ilustração, ou None, se
-    ela continua o parágrafo. O parágrafo novo é uma linha em branco
-    fora do bloco: entre o texto de antes e o \\DIFdelbegin, e a função
-    devolve o início do bloco, o que leva o \\par para logo depois do
-    \\DIFmovidafim, ou entre o \\DIFdelend e o texto de depois, e ela
-    devolve o começo dessa linha. O texto apagado que fica entre a
-    ilustração e o \\DIFdelend continua, na versão velha, o parágrafo
-    dela, e sai sem recuo. O que está dentro de um bloco apagado
-    (blocos, os mudados), deste ou de outro, é da versão velha: a linha
-    em branco dali não conta, nem o texto. Os comentários, o ¶ do
-    bin/marcar-quebras.py (pilcrows, as formas dele) e as marcas de
-    bloco do latexdiff não contam como texto."""
-    inicio, fim = bloco
-    apagados = [(x, y) for x, y in blocos if BLOCO.match(tex, x)[1] == "del"]
-    antes, _ = versao_nova(tex, 0, inicio, apagados)
-    if lado_com_linha_em_branco(antes.split("\n")[::-1], pilcrows) is not None:
-        return inicio
-    depois, no_tex = versao_nova(tex, fim, len(tex), apagados)
-    linhas = depois.split("\n")
-    i = lado_com_linha_em_branco(linhas, pilcrows)
-    return None if i is None else no_tex(sum(len(linha) + 1 for linha in linhas[:i]))
+    do bloco apagado que leva a ilustração, ou None, se ela continua o
+    parágrafo. O parágrafo novo é uma linha em branco fora do bloco,
+    nas linhas da versão nova (linhas_novas() da leitura): entre o
+    texto de antes e o \\DIFdelbegin, e a função devolve o início do
+    bloco, o que leva o \\par para logo depois do \\DIFmovidafim, ou
+    entre o \\DIFdelend e o texto de depois, e ela devolve o começo
+    dessa linha. O texto apagado que fica entre a ilustração e o
+    \\DIFdelend continua, na versão velha, o parágrafo dela, e sai sem
+    recuo. O que está dentro de um bloco apagado, deste ou de outro, é
+    da versão velha: a linha em branco dali não conta, nem o texto. Os
+    comentários, o ¶ do bin/marcar-quebras.py (pilcrows, onde ele
+    está) e as marcas de bloco do latexdiff não contam como texto."""
+    antes = leitura.linhas_novas(leitura.desde, bloco.inicio)[::-1]
+    if lado_com_linha_em_branco(leitura, antes, pilcrows) is not None:
+        return bloco.inicio
+    depois = leitura.linhas_novas(bloco.fim, len(leitura.tex))
+    i = lado_com_linha_em_branco(leitura, depois, pilcrows)
+    return None if i is None else depois[i][0]
 
 
-def versao_nova(tex, a, b, apagados):
-    """O trecho tex[a:b] com cada bloco apagado reduzido às marcas, numa
-    linha só: sai o que só a versão velha tem, e a linha do bloco fica,
-    sem texto e sem ser uma linha em branco. Junto, a função que leva
-    uma posição do trecho, fora das marcas, à do tex."""
-    partes, k, saltos = [], a, []
-    for x, y in apagados:
-        if a <= x and y <= b:
-            partes += [tex[k:x], "\\DIFdelbegin\\DIFdelend"]
-            saltos.append((sum(map(len, partes)), y - x - len(partes[-1])))
-            k = y
-    return ("".join(partes) + tex[k:b],
-            lambda p: a + p + sum(d for q, d in saltos if q <= p))
-
-
-def lado_com_linha_em_branco(linhas, pilcrows):
-    """O índice da linha em branco que, nas linhas de um lado a partir
-    do bloco da ilustração, vem antes do texto, ou None: a primeira é a
-    do \\DIFdelbegin ou do \\DIFdelend, e o texto nela vem antes de
-    qualquer linha em branco daquele lado."""
-    if not marcacao(linhas[0], pilcrows):
-        return None
-    i = linha_em_branco(linhas[1:], pilcrows)
-    return None if i is None else i + 1
-
-
-def marcacao(linha, pilcrows):
-    """Se a linha não tem texto: só espaço, comentário, ¶ ou marca de
-    bloco."""
-    for pilcrow in pilcrows:
-        linha = linha.replace(pilcrow, "")
-    resto = BLOCO.sub("", linha).strip()
-    return not resto or resto.startswith("%")
-
-
-def linha_em_branco(linhas, pilcrows):
-    """O índice da linha em branco que, nas linhas dadas a partir do
-    bloco, vem antes da primeira linha com texto, ou None."""
-    for i, linha in enumerate(linhas):
-        if not linha.strip():
+def lado_com_linha_em_branco(leitura, linhas, pilcrows):
+    """O índice da linha em branco que, nas linhas da versão nova de um
+    lado a partir do bloco da ilustração, vem antes do texto, ou None: a
+    primeira é a do \\DIFdelbegin ou do \\DIFdelend, e o texto nela vem
+    antes de qualquer linha em branco daquele lado. A linha com um bloco
+    apagado não está em branco: as marcas dele ficam nela."""
+    for i, (a, b) in enumerate(linhas):
+        if i and not leitura.tex[a:b].strip():
             return i
-        if not marcacao(linha, pilcrows):
+        if leitura.tem_texto(a, b, pular=("del",), ignorar=pilcrows):
             return None
     return None
 
 
-def vizinhos(tex, blocos, um, outro):
+def vizinhos(leitura, um, outro):
     """Se entre os dois floats nada ficou do texto de antes: fora dos
-    blocos mudados, só o que a MARCACAO tira. A ilustração que o filtro
+    blocos mudados, só comentários e espaços. A ilustração que o filtro
     dela mostra apagada e nova no mesmo lugar, como a listagem do par que
     não se compara, não mudou de lugar, também com a frase ao lado
     reescrita."""
     (_, fim), (inicio, _) = sorted([um, outro])
-    resto, k = [], fim
-    for a, b in sorted(blocos):
-        if b <= k or a >= inicio:
-            continue
-        resto.append(tex[k:max(a, k)])
-        k = min(b, inicio)
-    resto.append(tex[k:inicio])
-    return not MARCACAO.sub("", "".join(resto))
+    return not leitura.tem_texto(fim, inicio, pular=("add", "del"))
 
 
 def tipo(marca):
