@@ -8,6 +8,12 @@ registro.
 
 * Mudança: os comentários dizem signal
 
+  Em 2026-11-17, o comentário da fórmula de cada célula passou de "num
+  sinal" a "num signal", pelo verbete "Sinal escrito" do =GLOSSARY.md=,
+  que manda evitar "sinal" para o /signal/ do Solid; o autor estendeu a
+  troca aos comentários do código em 2026-11-17. As duas pastas de
+  versão do Solid tiveram a mesma troca e apontam para esta seção.
+
 ** Receita
 
    Igual nas três pastas do Solid da Reserva de Passagem e nas três da
@@ -16,3 +22,21 @@ registro.
    não mudam, e nenhum cenário confere a troca. Os passos são a troca, a
    regravação dos =.diff= que mostram o =main.tsx=, e a conformidade e
    as capturas, que não mudam.
+
+** O que se fez
+
+   Aqui, a troca é uma, no comentário da fórmula de cada célula. A troca
+   se fez por um script que substitui o texto exato e confere que ele
+   aparece uma vez em cada arquivo, igual nas três pastas, e o =npm run
+   comparacoes -- planilha reserva-de-passagem= regravou os dois =.diff=
+   do Solid da Planilha: em cada um mudam os hashes do =main.tsx=, no
+   contexto a linha "num signal" e, entre as linhas acrescentadas, a que
+   termina o "noutro signal", partido em duas linhas do comentário, no
+   =solid..solid+ciclo.diff= e a do "em signals" no
+   =solid+ciclo..solid+ciclo+fila.diff=. Conformidade: 22 de 22, e as
+   capturas ficaram iguais às versionadas.
+
+** Fontes
+
+   Nenhuma fonte da forma idiomática: a troca é de termo, num
+   comentário, sem API da tecnologia.
