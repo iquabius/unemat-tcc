@@ -10,7 +10,7 @@ index 26d2357..c241075 100644
    "type": "module",
    "description": "Reserva de Passagem em Solid (propagação granular, com signals)",
 diff --git a/solid+volta/src/main.tsx b/solid+volta+duracao/src/main.tsx
-index 1f535a5..d9cb34e 100644
+index 31c0971..d477778 100644
 --- a/solid+volta/src/main.tsx
 +++ b/solid+volta+duracao/src/main.tsx
 @@ -4,13 +4,16 @@ import {

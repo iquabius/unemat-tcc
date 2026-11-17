@@ -210,7 +210,7 @@ ao valor mostrado, é verdadeira nos dois lados. Pela condição de comportament
 não há mudança nesse sentido, e as linhas da saída dizem quanto as duas notações
 diferem, sem dizer o que uma mudança custaria em cada uma (leitura nossa).
 
-A objeção cabe: "o estado passa a ser um sinal" também é um objetivo, e começa
+A objeção cabe: "o estado passa a ser um *signal*" também é um objetivo, e começa
 falso. Para Roast e Siddiqi, um objetivo é só uma condição a atingir (p. 3), e
 eles têm objetivos sobre as convenções do programa, como todas as contagens
 estarem inicializadas (p. 7), dentro de uma modificação que muda o

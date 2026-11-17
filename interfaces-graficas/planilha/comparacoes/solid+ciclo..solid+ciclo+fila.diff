@@ -10,7 +10,7 @@ index 484e38b..036f674 100644
    "type": "module",
    "description": "Planilha em Solid (propagação granular, com signals)",
 diff --git a/solid+ciclo/src/main.tsx b/solid+ciclo+fila/src/main.tsx
-index 333c4f7..7e245dc 100644
+index 861420f..96aec34 100644
 --- a/solid+ciclo/src/main.tsx
 +++ b/solid+ciclo+fila/src/main.tsx
 @@ -4,6 +4,7 @@ import {
@@ -33,13 +33,13 @@ index 333c4f7..7e245dc 100644
 +import { hospedar } from "../../../../pagina";
  
  function OrcamentoDoMes() {
-   // A fórmula de cada célula, num sinal, no Map pelo nome da célula, como
+   // A fórmula de cada célula, num signal, no Map pelo nome da célula, como
 @@ -66,6 +70,22 @@ function OrcamentoDoMes() {
    const formula = () => celulas.get(selecionada())!.formula();
    const [rascunho, setRascunho] = createSignal(formula());
  
 +  // O salvamento: o andamento e a última célula cuja gravação falhou, que
-+  // a tela mostra, em sinais; as edições à espera e o controlador que
++  // a tela mostra, em signals; as edições à espera e o controlador que
 +  // cancela o pedido ao sair da tela, que ela não mostra, em variáveis do
 +  // componente, criadas a cada montagem.
 +  const [andamento, setAndamento] = createSignal<

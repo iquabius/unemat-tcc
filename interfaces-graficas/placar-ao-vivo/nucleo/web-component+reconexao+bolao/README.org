@@ -275,3 +275,13 @@ parênteses, o =tsc= e a conformidade (43 cenários) logo depois.
    Com =this.lotes.anterior= no lugar do lote atual no argumento de
    =totalDoBolao=: só o cenário "editar o palpite recalcula os pontos e
    o total", 42 de 43.
+
+* Mudança: o comentário da saída diz enviar
+
+  Em 2026-11-17, a mesma troca da pasta da primeira rodada: "o servidor
+  continua mandando lotes", no comentário do =disconnectedCallback=,
+  passou a "o servidor continua enviando lotes". A receita e o que se
+  fez estão em
+  [[file:../web-component/README.org][../web-component/README.org]],
+  seção "Mudança: o comentário da saída diz enviar". Conformidade desta
+  pasta: 43 de 43, e as capturas ficaram iguais às versionadas.

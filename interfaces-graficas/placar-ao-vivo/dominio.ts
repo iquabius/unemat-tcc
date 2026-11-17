@@ -8,7 +8,7 @@ export interface Gols {
 }
 
 /**
- * O que a fonte manda de cada jogo: a partida (o ciclo do relógio em que
+ * O que a fonte envia de cada jogo: a partida (o ciclo do relógio em que
  * ela se joga), o minuto e os gols.
  */
 export interface Placar extends Gols {

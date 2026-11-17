@@ -53,7 +53,7 @@ export const MENSAGENS = {
 
 /** Nome do BroadcastChannel que avisa as outras abas do "Sair". */
 export const CANAL = "login-com-quarentena";
-/** O aviso que o "Sair" manda pelo canal. */
+/** O aviso que o "Sair" envia pelo canal. */
 export const AVISO_DE_SAIDA = "sair";
 
 export const tempoDeSessao = (segundos: number) =>

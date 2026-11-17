@@ -27,7 +27,7 @@ function ReservaDePassagem() {
   // Sem isto, o envio continua fora da página.
   onCleanup(() => controlador?.abort());
 
-  // Cada erro é um valor derivado: recalcula só quando os sinais que ele lê
+  // Cada erro é um valor derivado: recalcula só quando os signals que ele lê
   // se alteram, e atualiza só os pontos da tela que o leem.
   const idaEVolta = () => tipo() === TIPOS_DE_VIAGEM.idaEVolta;
   const erroIda = createMemo(() => erroDaData(ida()));

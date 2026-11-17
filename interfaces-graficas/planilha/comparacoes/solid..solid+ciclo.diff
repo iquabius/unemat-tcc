@@ -10,7 +10,7 @@ index af666eb..484e38b 100644
    "type": "module",
    "description": "Planilha em Solid (propagação granular, com signals)",
 diff --git a/solid/src/main.tsx b/solid+ciclo/src/main.tsx
-index 3d381ae..333c4f7 100644
+index e7dac55..861420f 100644
 --- a/solid/src/main.tsx
 +++ b/solid+ciclo/src/main.tsx
 @@ -1,4 +1,5 @@
@@ -35,10 +35,10 @@ index 3d381ae..333c4f7 100644
  import "../../../estilo.css";
  
  function OrcamentoDoMes() {
-   // A fórmula de cada célula, num sinal, no Map pelo nome da célula, como
+   // A fórmula de cada célula, num signal, no Map pelo nome da célula, como
 -  // os mapas do React e do Lit.
 +  // os mapas do React e do Lit, e ao lado dela a marca do ciclo, noutro
-+  // sinal, que a aplicação atualiza junto da fórmula.
++  // signal, que a aplicação atualiza junto da fórmula.
    const celulas = new Map<
      string,
 -    { formula: Accessor<string>; alterar: Setter<string> }

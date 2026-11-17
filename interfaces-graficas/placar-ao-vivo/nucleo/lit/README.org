@@ -336,3 +336,37 @@ registro dela está em =../web-component/README.org=.
 
    Com =ROTULOS.pausar= nos dois ramos do ternário: só o cenário "6
    pausar fecha a conexão", 37 de 38.
+
+* Mudança: o comentário da saída diz enviar
+
+  Em 2026-11-17, o comentário do =disconnectedCallback= passou de "o
+  servidor continua mandando lotes" a "o servidor continua enviando
+  lotes", pelo verbete "Fluxo de eventos" do =GLOSSARY.md=, que manda
+  evitar "mandar", que também é ordenar, no sentido de enviar; o autor
+  estendeu a troca aos comentários do código em 2026-11-17. As cinco
+  pastas de versão desta tecnologia tiveram a mesma troca e apontam para
+  esta seção.
+
+** Receita
+
+   Igual no Web Component e no Lit, nas seis pastas de cada um: no
+   comentário que abre o =disconnectedCallback=, "o servidor continua
+   mandando lotes" passa a "o servidor continua enviando lotes"; o
+   código e a tela não mudam, e nenhum cenário confere a troca. Os
+   passos são a troca, a regravação dos =.diff= que mostram o =main.ts=,
+   e a conformidade e as capturas, que não mudam.
+
+** O que se fez
+
+   Aqui, a troca é uma, numa linha que não muda de largura. A troca se
+   fez por um script que substitui o texto exato e confere que ele
+   aparece uma vez em cada arquivo, igual nas doze pastas do Web
+   Component e do Lit, e o =npm run comparacoes -- placar-ao-vivo=
+   regravou os cinco =.diff= desta tecnologia, em que mudam os hashes do
+   =main.ts=. Conformidade: 38 de 38, e as capturas ficaram iguais às
+   versionadas.
+
+** Fontes
+
+   Nenhuma fonte da forma idiomática: a troca é de termo, num
+   comentário, sem API da tecnologia.

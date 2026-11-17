@@ -195,3 +195,13 @@ O =prettier --check= da pasta passou sem edição.
 
 - O mesmo do Web Component: o texto com duas falhas, quando a falha
   sai do texto e o =fila = [];= que nenhum cenário distingue.
+
+* Mudança: os comentários dizem signal
+
+  Em 2026-11-17, a mesma troca da pasta da primeira rodada: "num sinal",
+  "noutro sinal" e "em sinais", nos comentários da fórmula de cada
+  célula e do salvamento, passaram a "num signal", "noutro signal" e "em
+  signals". A receita e o que se fez estão em
+  [[file:../solid/README.org][../solid/README.org]], seção
+  "Mudança: os comentários dizem signal". Conformidade desta pasta: 29
+  de 29, e as capturas ficaram iguais às versionadas.

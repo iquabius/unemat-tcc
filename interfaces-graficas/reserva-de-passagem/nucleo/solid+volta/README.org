@@ -174,3 +174,12 @@ edição de formatação.
   estão em [[file:../solid/README.org][../solid/README.org]], seção
   "Mudança: o erro da volta e o de Dias saem do domínio". Conformidade
   desta pasta: 28 de 28, e as capturas ficaram iguais às versionadas.
+
+* Mudança: os comentários dizem signal
+
+  Em 2026-11-17, a mesma troca da pasta da primeira rodada: "os sinais
+  que ele lê", no comentário dos erros, passou a "os signals que ele
+  lê". A receita e o que se fez estão em
+  [[file:../solid/README.org][../solid/README.org]], seção "Mudança: os
+  comentários dizem signal". Conformidade desta pasta: 28 de 28, e as
+  capturas ficaram iguais às versionadas.

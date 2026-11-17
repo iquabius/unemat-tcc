@@ -10,7 +10,7 @@ index ae2e80c..a3a552f 100644
    "type": "module",
    "description": "Placar ao Vivo em Web Component (DOM puro, classe e callbacks)",
 diff --git a/web-component/src/main.ts b/web-component+reconexao/src/main.ts
-index 7655b4d..4cb743b 100644
+index cedad7e..bbd61bc 100644
 --- a/web-component/src/main.ts
 +++ b/web-component+reconexao/src/main.ts
 @@ -2,7 +2,7 @@ import {

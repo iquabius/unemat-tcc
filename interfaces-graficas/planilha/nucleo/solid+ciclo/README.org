@@ -231,3 +231,12 @@ sequência.
   dos 26 passa pela sequência da reprodução.
 - O caso da célula que continua no ciclo, que no Solid não pede
   edição: a marca não muda, e o memo do valor não se avalia.
+
+* Mudança: os comentários dizem signal
+
+  Em 2026-11-17, a mesma troca da pasta da primeira rodada: "num sinal"
+  e "noutro sinal", no comentário da fórmula de cada célula, passaram a
+  "num signal" e "noutro signal". A receita e o que se fez estão em
+  [[file:../solid/README.org][../solid/README.org]], seção "Mudança: os
+  comentários dizem signal". Conformidade desta pasta: 26 de 26, e as
+  capturas ficaram iguais às versionadas.

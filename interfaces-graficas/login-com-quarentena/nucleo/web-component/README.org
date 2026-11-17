@@ -134,10 +134,18 @@ contrato de responsabilidades, o =contrato.md= ao lado dela.
        https://html.spec.whatwg.org/multipage/input.html#input-type-change,
        CC-BY-4.0, prevê a troca do =type= e guarda o valor entre o
        Password e o Text, sem mostrar o botão de exibir;
-     - nível 2: os repositórios do GitHub =mdn/web-components-examples=,
-       =mdn/dom-examples=, =mdn/learning-area=, =eugenkiss/7guis=,
-       =tastejs/todomvc= e =matschik/component-party.dev= não têm campo
-       de senha com botão de exibir;
+     - nível 2: os repositórios do GitHub do MDN,
+       https://github.com/mdn/web-components-examples,
+       https://github.com/mdn/dom-examples e
+       https://github.com/mdn/learning-area, os três em CC0-1.0; o do
+       7GUIs, https://github.com/eugenkiss/7guis, sem licença declarada
+       (nem arquivo de licença nem menção no =README.md=); o do TodoMVC,
+       https://github.com/tastejs/todomvc, MIT, salvo o que disser
+       outra coisa (=license.md=); e o do Component Party,
+       https://github.com/matschik/component-party.dev, MIT. Nenhum tem
+       campo de senha com botão de exibir. As licenças se leram em
+       2026-11-17, no arquivo de licença de cada repositório e pela API
+       do GitHub;
      - nível 3: na whatwg/html#7293,
        https://github.com/whatwg/html/issues/7293#issuecomment-961237031,
        sem licença declarada, Mason Freed, do Chromium, dá em

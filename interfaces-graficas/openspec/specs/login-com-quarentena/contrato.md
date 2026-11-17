@@ -32,7 +32,7 @@ outras abas, que abre com a tela.
 
 Na versão que lembra o nome, o componente deve guardar também a opção.
 No Web Component ela fica no controle nativo. No React, no Solid e no
-Lit, fica em `useState`, num sinal e em `@state()`, respectivamente.
+Lit, fica em `useState`, num *signal* e em `@state()`, respectivamente.
 Na versão com quarentena, a coordenação guarda a contagem de falhas,
 e a tela recebe os segundos restantes. No Web Component os segundos
 ficam num campo privado. React, Solid e Lit usam o estado da tela e
@@ -57,7 +57,7 @@ enquanto ela corre e de `MENSAGENS` fora dela.
 - **Lit**, **React** e **Solid**: a mensagem indexa `MENSAGENS` pela
   situação e, com quarentena, escolhe num ternário entre ela e
   `mensagemDaQuarentena`; o bloqueio compara a situação com
-  "quarentena". No Solid, o ternário fica numa função, que lê o sinal
+  "quarentena". No Solid, o ternário fica numa função, que lê o *signal*
   uma vez para o tipo se estreitar.
 
 ## Eventos

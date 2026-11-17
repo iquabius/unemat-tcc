@@ -10,7 +10,7 @@ index 6d59c72..494bc2b 100644
    "type": "module",
    "description": "Placar ao Vivo em Lit (propagação por re-renderização sobre o Web Component)",
 diff --git a/lit+reconexao+bolao+frequencia/src/main.ts b/lit+reconexao+bolao+frequencia+filtro/src/main.ts
-index 7dae4da..40381e1 100644
+index 83fb15c..e2c4824 100644
 --- a/lit+reconexao+bolao+frequencia/src/main.ts
 +++ b/lit+reconexao+bolao+frequencia+filtro/src/main.ts
 @@ -1,7 +1,9 @@

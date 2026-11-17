@@ -19,7 +19,7 @@ import {
 import "../../../estilo.css";
 
 function OrcamentoDoMes() {
-  // A fórmula de cada célula, num sinal, no Map pelo nome da célula, como
+  // A fórmula de cada célula, num signal, no Map pelo nome da célula, como
   // os mapas do React e do Lit.
   const celulas = new Map<
     string,

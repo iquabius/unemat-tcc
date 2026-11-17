@@ -413,9 +413,10 @@ mesmo título, que diz o que mudou ali e aponta para ela (decisão do
 autor de 2026-11-17). A seção curta não repete a receita, as fontes nem
 o resto do registro, que valem pela completa: é a exceção à cópia da
 receita em cada pasta da mudança (acima) e à lista do que o registro
-leva em toda pasta (abaixo). O arquivo não é notação: a contagem de
-linhas da concisão (ADR 0017, tcc-hlh7) e o script dos `.diff` das
-comparações (tcc-p5s6), quando forem escritos, o deixam de fora. As
+leva em toda pasta (abaixo). O arquivo não é notação: o script dos
+`.diff` das comparações (`npm run comparacoes`) o deixa de fora, e a
+contagem de linhas da concisão (ADR 0017, tcc-hlh7), quando for
+escrita, também. As
 pastas feitas antes de 2026-11-10 nasceram sem ele, e a mudança seguinte
 que parte de uma delas o escreve na pasta dele.
 
@@ -571,26 +572,37 @@ as pastas da coluna `web-component-effect` vão precisar deles.
   quando uma regra de `display` do `estilo.css` venceria o `hidden`, o
   mesmo arquivo traz a regra `[hidden]` com
   `display: none !important`, como o do Placar ao Vivo. Nenhum dado
-  entra no `innerHTML`: o texto vai por `textContent`, e o tratador de
+  entra no `innerHTML`: o texto vai por `textContent` ou pelo `append`
+  de um texto, que também cria um nó de texto, como o código do jogo
+  na linha do bolão do Placar ao Vivo, e o tratador de
   um item, por `addEventListener` no elemento criado, e não por
-  delegação com `data-*`. É a forma mais comum em programas reais sem
-  biblioteca, salvo a coleção que muda, que neles se esvazia e se
-  remonta (`replaceChildren`) (`docs/plataformas/web.md`, seção "Como
-  Web Components sem biblioteca montam a tela"), e o ADR 0037 diz as
-  alternativas e o custo. A constante `as const` do domínio, que não vem do usuário nem
+  delegação com `data-*`. Nas amostras de programas reais sem
+  biblioteca lidas em 2026-10-15 e 2026-10-21
+  (`docs/plataformas/web.md`, seção "Como Web Components sem
+  biblioteca montam a tela"), o HTML num texto é uma das três formas
+  de escrever o esqueleto em HTML, e a atualização muda `textContent`
+  e atributos em nós guardados; na de 2026-10-15, o laço com
+  `createElement`, ou que cria um elemento personalizado, monta doze
+  das dezenove coleções contadas. A coleção que muda, porém, neles se
+  esvazia e se remonta (`replaceChildren`). A nota diz que nenhum levantamento sistemático
+  classifica a forma de montagem, e o ADR 0037 diz as alternativas e o
+  custo. A constante `as const` do domínio, que não vem do usuário nem
   do servidor, não é dado, e entra de um de dois modos, conforme o
   que o esqueleto escreve (decisões do autor de 2026-11-17):
-  - o que o esqueleto já escreve, como o rótulo de um controle ao
-    lado dos rótulos fixos ("Anterior", "Próximo") ou o `value` de
-    uma opção, entra por `${...}`:
+  - o que o esqueleto já escreve, como o rótulo de um controle que
+    muda com o estado, que por isso vem do domínio (os rótulos fixos
+    ao lado, "Anterior" e "Próximo", ficam na marcação), ou o `value`
+    de uma opção, entra por `${...}`:
     `<button type="button" class="pausa">${ROTULOS.pausar}</button>`,
-    no Placar, e `<option value="${TIPOS_DE_VIAGEM.ida}">`, na
+    no Placar, e `<option value="${TIPOS_DE_VIAGEM.ida}">...`, na
     Reserva;
   - o que fica vazio no esqueleto, como a mensagem da região de
-    status, entra pelo `textContent` que o `connectedCallback`
-    escreve, como as que os tratadores escrevem depois:
-    `this.situacao.textContent = MENSAGENS.aguardando;`, no Placar, e
-    `MENSAGENS.desconectado`, no Login.
+    status ou a do painel de detalhe sem jogo, entra pelo
+    `textContent` que o `connectedCallback` escreve ou chama, como as
+    que os tratadores escrevem depois:
+    `this.situacao.textContent = MENSAGENS.aguardando;`, no Placar,
+    `MENSAGENS.desconectado`, no Login, e o `MENSAGENS.semJogo` que o
+    `mostrarDetalhe` escreve, no Placar.
 
   As partes repetidas seguem a regra do começo deste item.
 - No Lit (`<interface>/nucleo/lit/`), a implementação é a do Web

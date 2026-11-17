@@ -162,3 +162,12 @@ temporário da navegação passou aqui também e saiu antes do commit.
   fontes estão em [[file:../lit/README.org][../lit/README.org]],
   seção "Mudança: os rótulos da pausa saem do domínio". Conformidade
   desta pasta: 43 de 43, e as capturas ficaram iguais às versionadas.
+
+* Mudança: o comentário da saída diz enviar
+
+  Em 2026-11-17, a mesma troca da pasta da primeira rodada: "o servidor
+  continua mandando lotes", no comentário do =disconnectedCallback=,
+  passou a "o servidor continua enviando lotes". A receita e o que se
+  fez estão em [[file:../lit/README.org][../lit/README.org]], seção
+  "Mudança: o comentário da saída diz enviar". Conformidade desta pasta:
+  43 de 43, e as capturas ficaram iguais às versionadas.

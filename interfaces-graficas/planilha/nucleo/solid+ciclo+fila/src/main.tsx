@@ -27,9 +27,9 @@ import "../../../estilo.css";
 import { hospedar } from "../../../../pagina";
 
 function OrcamentoDoMes() {
-  // A fórmula de cada célula, num sinal, no Map pelo nome da célula, como
+  // A fórmula de cada célula, num signal, no Map pelo nome da célula, como
   // os mapas do React e do Lit, e ao lado dela a marca do ciclo, noutro
-  // sinal, que a aplicação atualiza junto da fórmula.
+  // signal, que a aplicação atualiza junto da fórmula.
   const celulas = new Map<
     string,
     {
@@ -71,7 +71,7 @@ function OrcamentoDoMes() {
   const [rascunho, setRascunho] = createSignal(formula());
 
   // O salvamento: o andamento e a última célula cuja gravação falhou, que
-  // a tela mostra, em sinais; as edições à espera e o controlador que
+  // a tela mostra, em signals; as edições à espera e o controlador que
   // cancela o pedido ao sair da tela, que ela não mostra, em variáveis do
   // componente, criadas a cada montagem.
   const [andamento, setAndamento] = createSignal<

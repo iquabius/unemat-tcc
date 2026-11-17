@@ -41,7 +41,7 @@ registro.
 
 ** O que se fez
 
-   Aqui, as trocas são quatro: o sinal inicial,
+   Aqui, as trocas são quatro: o /signal/ inicial,
    =createSignal<TipoDeViagem>(TIPOS_DE_VIAGEM.ida)=, a comparação na
    função =idaEVolta=, e o =value= das duas opções no JSX,
    =<option value={TIPOS_DE_VIAGEM.ida}>=. A troca se fez por um
@@ -131,3 +131,35 @@ registro.
    desabilitada não conta" e "7 falha mantém os dados", 16 de 22. Na
    pasta com duração, com =erroDosDiasHabilitados(true, ...)=: "Dias
    desabilitados não contam em só ida", 35 de 36.
+
+* Mudança: os comentários dizem signal
+
+  Em 2026-11-17, o comentário dos erros derivados passou de "os sinais
+  que ele lê" a "os signals que ele lê", pelo verbete "Sinal escrito" do
+  =GLOSSARY.md=, que manda evitar "sinal" para o /signal/ do Solid; o
+  autor estendeu a troca aos comentários do código em 2026-11-17. As
+  duas pastas de versão do Solid tiveram a mesma troca e apontam para
+  esta seção.
+
+** Receita
+
+   Igual nas três pastas do Solid da Reserva de Passagem e nas três da
+   Planilha: nos comentários, "sinal" e "sinais", onde nomeiam o
+   /signal/ do Solid, passam a "signal" e "signals"; o código e a tela
+   não mudam, e nenhum cenário confere a troca. Os passos são a troca, a
+   regravação dos =.diff= que mostram o =main.tsx=, e a conformidade e
+   as capturas, que não mudam.
+
+** O que se fez
+
+   Aqui, a troca é uma, no comentário que abre os erros. A troca se fez
+   por um script que substitui o texto exato e confere que ele aparece
+   uma vez em cada arquivo, igual nas três pastas, e o =npm run
+   comparacoes -- planilha reserva-de-passagem= regravou os dois =.diff=
+   do Solid da Reserva, em que mudam os hashes do =main.tsx=.
+   Conformidade: 22 de 22, e as capturas ficaram iguais às versionadas.
+
+** Fontes
+
+   Nenhuma fonte da forma idiomática: a troca é de termo, num
+   comentário, sem API da tecnologia.
