@@ -75,6 +75,12 @@ export const MENSAGENS = {
   reconectando: "Reconectando…",
 } as const;
 
+/** Os rótulos do botão de pausa, que mudam com a pausa. */
+export const ROTULOS = {
+  pausar: "Pausar",
+  retomar: "Retomar",
+} as const;
+
 /**
  * O código do jogo da linha de cima (passo -1) ou da de baixo (passo 1)
  * nos JOGOS, ou undefined na ponta e sem jogo selecionado: o que o

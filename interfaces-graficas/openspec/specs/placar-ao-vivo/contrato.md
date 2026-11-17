@@ -42,8 +42,8 @@ escolhida pela pausa,
 pela reconexão e pela existência de um lote; o "Atualizado há", o
 placar, o tempo e os gols novos, das funções `formatarAtualizacao`,
 `formatarPlacar`, `formatarTempo` e `golsNovos`; o alerta, de
-`noPalpite`, convertido em classe; o texto do botão, de "Retomar" com o
-painel em pausa e de "Pausar" fora dela; a marca da linha, da
+`noPalpite`, convertido em classe; o texto do botão, da tabela
+`ROTULOS`, escolhido pela pausa; a marca da linha, da
 comparação do código dela com o selecionado; o painel de detalhe, do
 jogo que a busca pelo código selecionado acha em `JOGOS`, com os valores
 pelas mesmas funções do domínio; e o "disabled" do "Anterior" e do
