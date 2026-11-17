@@ -69,7 +69,10 @@ do lote atual: os pontos, de `pontosDoBolao`, e o total, de
   o alerta do palpite, a situação, o "Atualizado há" e o painel de
   detalhe; o tique, o "Atualizado há" (seção Declarado); a seleção, a
   marca da linha, o "disabled" do "Anterior" e do "Próximo" e o painel
-  de detalhe; a pausa, o texto do botão e a situação.
+  de detalhe; a pausa, o texto do botão e a situação. No bolão, o lote
+  escreve também o palpite da tabela, os pontos e o total, e a edição
+  de um palpite escreve o palpite da tabela, o alerta, os pontos, o
+  total e o painel de detalhe.
 
 ## Eventos
 
