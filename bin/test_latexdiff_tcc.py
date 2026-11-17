@@ -1095,10 +1095,12 @@ class CorDaPalavraPintada(unittest.TestCase):
 @unittest.skipUnless(TEX, "sem latexdiff ou pdflatex no host")
 class MolduraDaFigura(unittest.TestCase):
     """A moldura da figura (o \\DIFmolduradafigura do PREAMBULO do
-    bin/figura-no-latexdiff.py), compilada: o
-    tikzpicture marcado sai na largura da linha, e o mesmo retângulo
-    desenhado com scale=.5 sai na mesma caixa que o desenhado na metade do
-    tamanho, sem a folga dobrada nem a moldura deslocada."""
+    bin/figura-no-latexdiff.py), compilada: na figura nova, a moldura e a
+    aba flutuam na altura, e o tikzpicture marcado sai na largura da
+    linha e na altura do desenho sem ela, também com scale=.5; a apagada,
+    que volta fora do float, sai na largura da linha, com a moldura
+    dentro da caixa, também com x e y trocados, sem a folga dobrada nem
+    a moldura deslocada."""
 
     def test_largura_da_linha_e_scale(self):
         spec = importlib.util.spec_from_file_location(
@@ -1106,6 +1108,7 @@ class MolduraDaFigura(unittest.TestCase):
         filtro = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(filtro)
         figuras = {
+            "pura": "\\draw (0,0) rectangle (2,1);",
             "meia": "[DIFaddfigura=nova]\\draw (0,0) rectangle (2,1);",
             "escala": "[DIFaddfigura=nova, scale=.5]\\draw (0,0) rectangle (4,2);",
             "x": "[DIFdelfigura=nova, x=.5cm, y=.5cm]\\draw (0,0) rectangle (4,2);",
@@ -1129,10 +1132,13 @@ class MolduraDaFigura(unittest.TestCase):
         linha = float(re.search(r"^LINHA ([\d.]+)pt$", log, re.M)[1])
         # O traço por dentro da caixa arredonda a largura em centésimos de pt.
         self.assertAlmostEqual(caixas["meia"][0], linha, delta=.01)
+        self.assertAlmostEqual(caixas["meia"][1], caixas["pura"][1], delta=.01)
         self.assertAlmostEqual(caixas["escala"][0], caixas["meia"][0], delta=.01)
         self.assertAlmostEqual(caixas["escala"][1], caixas["meia"][1], delta=.01)
         self.assertAlmostEqual(caixas["x"][0], linha, delta=.01)
-        self.assertAlmostEqual(caixas["x"][1], caixas["meia"][1], delta=.01)
+        # A apagada: o desenho e a folga de 2mm em cima e embaixo.
+        self.assertAlmostEqual(caixas["x"][1], caixas["pura"][1] + 2 * 2 * 72.27 / 25.4,
+                               delta=.5)
 
 
 @unittest.skipUnless(TEX, "sem latexdiff ou pdflatex no host")
@@ -1161,6 +1167,83 @@ class MolduraDaTabela(unittest.TestCase):
             self.assertEqual(pdf.returncode, 0, pdf.stdout[-2000:])
             log = Path(tmp, "tabela.log").read_text(encoding="utf-8", errors="replace")
         self.assertNotIn("Overfull", log)
+
+
+def tres_floats(conteudo):
+    """Um documento da unemat-comp.cls com a figura, o código e a tabela,
+    cada um com a legenda e a fonte; sem o conteúdo, só as legendas e as
+    fontes, que o latexdiff não marca quando o conteúdo entra."""
+    figura = ("\\begin{tikzpicture}\\draw (0,0) rectangle (3,1.5);\\end{tikzpicture}\n"
+              if conteudo else "")
+    codigo = ("\\begin{minted}[]{js}\nfor (let i = 0; i < n; i++) {\n  f(i);\n}\n"
+              "\\end{minted}\n" if conteudo else "")
+    tabela = ("\\begin{tabular}{ll}\n\\hline\nModelo & Exemplo \\\\\n\\hline\n"
+              "Imperativo & for \\\\\n\\hline\n\\end{tabular}\n" if conteudo else "")
+    return ("\\documentclass[relatorio]{unemat-comp}\n\\begin{document}\nTexto antes.\n\n"
+            "\\begin{figure}[h]\n\\caption{Legendafig da figura.}\n\\centering\n"
+            f"{figura}\\fonte{{elaborado pelo autor.}}\n\\end{{figure}}\n\n"
+            "\\begin{listing}[h]\n\\caption{Legendalst da listagem.}\n"
+            f"{codigo}\\fonte{{elaborado pelo autor.}}\n\\end{{listing}}\n\n"
+            "\\begin{table}[h]\n\\caption{Legendatab da tabela.}\n\\centering\n"
+            f"{tabela}\\fonte{{elaborado pelo autor.}}\n\\end{{table}}\n\n"
+            "Texto depois.\n\\end{document}\n")
+
+
+@unittest.skipUnless(TEX and shutil.which("pdftotext"), "sem latexdiff, pdflatex ou pdftotext")
+class MesmaAlturaComESemOLatexdiff(unittest.TestCase):
+    """A figura, o código e a tabela novos tomam no PDF do latexdiff a
+    mesma altura que no PDF sem ele (pedido do autor de 2026-11-16): da
+    palavra que abre a legenda ao "Fonte:", a mesma distância. A moldura
+    e a aba flutuam por cima; a moldura da listagem ocupa o lugar do
+    quadro do minted. Compila na texto/latex/, com a classe, o minted e o
+    latexmkrc do TCC. A legenda e a fonte já estão na versão velha: o
+    realce delas pelo latexdiff muda a altura da linha, e não é da
+    moldura."""
+
+    @classmethod
+    def setUpClass(cls):
+        tmp = tempfile.TemporaryDirectory()
+        cls.addClassCleanup(tmp.cleanup)
+        cls.dir = Path(tmp.name)
+        (cls.dir / "velho.tex").write_text(tres_floats(False), encoding="utf-8")
+        (cls.dir / "novo.tex").write_text(tres_floats(True), encoding="utf-8")
+
+    def distancias(self, nome, motor):
+        pdf = subprocess.run(
+            HOST + ["sh", "-c", 'cd "$1" && exec latexmk -"$2" -pvc- -view=none '
+                    '-outdir="$3" -auxdir="$3" -interaction=nonstopmode -halt-on-error "$3/$4"',
+                    "sh", str(CLASSE.parent), motor, str(self.dir), nome + ".tex"],
+            capture_output=True, text=True)
+        self.assertEqual(pdf.returncode, 0, pdf.stdout[-2000:])
+        html = subprocess.run(["pdftotext", "-bbox", str(self.dir / (nome + ".pdf")), "-"],
+                              capture_output=True, text=True, check=True).stdout
+        palavras = [(float(y), w) for y, w in
+                    re.findall(r'<word xMin="[\d.]+" yMin="([\d.]+)"[^>]*>([^<]*)</word>', html)]
+        return {w: next(y2 for y2, w2 in palavras[i:] if w2 == "Fonte:") - y
+                for i, (y, w) in enumerate(palavras) if w.startswith("Legenda")}
+
+    def mesma_altura(self, motor):
+        latexdiff = subprocess.run(
+            HOST + [str(SCRIPT), str(self.dir / "velho.tex"), str(self.dir / "novo.tex"), motor],
+            capture_output=True, text=True)
+        self.assertEqual(latexdiff.returncode, 0, latexdiff.stderr)
+        texto = sem_comentarios(corpo(latexdiff.stdout))
+        for marca in ("[DIFaddfigura=figura nova]", "\\DIFlstnova{",
+                      "\\DIFmolduradatabela{DIFmolduranova}{tabela nova}"):
+            self.assertIn(marca, texto)
+        (self.dir / f"diff-{motor}.tex").write_text(latexdiff.stdout, encoding="utf-8")
+        (self.dir / f"novo-{motor}.tex").write_text(tres_floats(True), encoding="utf-8")
+        sem = self.distancias(f"novo-{motor}", motor)
+        com = self.distancias(f"diff-{motor}", motor)
+        self.assertEqual(sorted(sem), ["Legendafig", "Legendalst", "Legendatab"])
+        for legenda, distancia in sem.items():
+            self.assertAlmostEqual(com[legenda], distancia, delta=.05, msg=legenda)
+
+    def test_lualatex(self):
+        self.mesma_altura("lualatex")
+
+    def test_pdflatex(self):
+        self.mesma_altura("pdflatex")
 
 
 del Latexdiff

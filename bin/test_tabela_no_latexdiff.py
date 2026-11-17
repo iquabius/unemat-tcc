@@ -130,10 +130,11 @@ class TabelaApagada(unittest.TestCase):
         saida, _ = filtrar(APAGADA)
         self.assertIn(
             "%DIFDELCMD < \\centering\n"
+            "{\\DIFmolduraflutuafalse"
             "\\DIFmolduradatabela{DIFmolduraapagada}{tabela apagada}{%\n"
             "\\begin{tabular}{ll}\n\\hline\n%%%\n"
             "\\DIFdelFL{Modelo }& %%%\n\\DIFdelFL{Exemplo }\\\\\n"
-            "\\hline\n\\end{tabular}}%\n%DIFDELCMD < %%%\n", saida)
+            "\\hline\n\\end{tabular}}}%\n%DIFDELCMD < %%%\n", saida)
 
     def test_legenda_e_float_continuam_no_comentario(self):
         saida, _ = filtrar(APAGADA)

@@ -19,8 +19,14 @@ cada uma inteira: a velha na moldura vermelha, "antes", e a nova na
 verde, "depois". É a MOLDURA do float apagado e do novo, que a tabela e
 a listagem sem par repetem: a linha tracejada das linhas apagadas da
 listagem, na largura da linha, ou na do desenho mais a folga, se essa
-for maior (escolhas do autor em 2026-11-16). A comparação palavra a
-palavra entre as duas pinta as palavras
+for maior (escolhas do autor em 2026-11-16), com o rótulo numa aba da
+cor da borda, na margem direita, fundida à linha da direita no canto de
+cima. A aba flutua sempre por cima (overlay); na figura nova, a
+moldura também, na altura, que a figura toma igual à de sem o
+latexdiff, mas não na largura; na velha (a apagada e a de antes), a
+moldura fica dentro da caixa (pedidos do autor de 2026-11-16). A
+comparação palavra a palavra
+entre as duas pinta as palavras
 apagadas na velha (\\DIFdelfig, vermelho escuro) e as acrescentadas na nova
 (\\DIFaddfig, azul), só na cor: o \\sout e o \\uwave do ulem não se testaram
 dentro dos nós. O vermelho é mais escuro que o do \\DIFdel do pdflatex, que
@@ -82,7 +88,7 @@ definido no próprio documento, como o \\tecnologia do texto/latex/tcc.tex. O
 argumento de outro comando (o contador do \\roman, a chave do \\cite) não
 se pinta, nem o ponto e vírgula, a medida (2.9cm), a palavra colada num
 comando (\\enspace·, o \\'a) ou num # e o argumento sem letra nenhuma (o
-ângulo do \\rotatebox{30}). A moldura e o rótulo vêm do estilo DIFaddfigura
+ângulo do \\rotatebox{30}). A moldura e a aba vêm do estilo DIFaddfigura
 ou DIFdelfigura, posto nas opções do tikzpicture e definido no preâmbulo,
 com o \\RequirePackage{tikz}, só quando o .tex tem figura marcada.
 
@@ -333,18 +339,58 @@ PISO = 0.22
 # tracejada das linhas apagadas da listagem, verde no novo e vermelha no
 # apagado, as bordas da listagem (escolhas do autor em 2026-11-16); a
 # folga entre o conteúdo e a moldura, o framesep do \setminted do
-# texto/latex/src_code.sty; o rótulo acima do canto direito. Os
-# preâmbulos dos filtros a repetem: as cores e a folga ficam na primeira
-# (\providecolor, \providecommand), e o \tikzset se refaz igual.
+# texto/latex/src_code.sty; o rótulo numa aba da cor da borda, na
+# margem direita (\DIFmolduraaba). A moldura flutua no float novo, que
+# toma a mesma altura que sem o latexdiff, e ocupa lugar no apagado,
+# fora do float (\ifDIFmolduraflutua); a aba flutua sempre. Os
+# preâmbulos dos filtros a repetem: as cores, a folga e o \newif ficam
+# na primeira (\providecolor, \providecommand, o \ifx do \csname), e o
+# \tikzset se refaz igual.
 MOLDURA = r"""%DIF MOLDURA (bin/figura-no-latexdiff.py)
 \RequirePackage{tikz}
 \providecolor{DIFmolduranova}{rgb}{0.247,0.420,0.290}
 \providecolor{DIFmolduraapagada}{rgb}{0.522,0.302,0.302}
 \providecommand{\DIFmolduraesp}{2mm}
+% A moldura flutua (overlay) no float novo, que toma a mesma altura que
+% sem o latexdiff; no apagado, que volta fora do float, ocupa lugar. O
+% \newif pelo \csname: na segunda MOLDURA do preâmbulo, o \ifDIF... já
+% definido contaria como um \if aberto no ramo saltado.
+\expandafter\ifx\csname ifDIFmolduraflutua\endcsname\relax
+  \expandafter\newif\csname ifDIFmolduraflutua\endcsname
+  \csname DIFmolduraflutuatrue\endcsname
+\fi
 \tikzset{
   DIFmoldura/.style={line width=.3pt, dash pattern=on 1.2pt off .8pt},
-  DIFmoldurarotulo/.style={anchor=south east, inner sep=1pt, font=\scriptsize\sffamily},
+  DIFmolduracamada/.code={\ifDIFmolduraflutua\tikzset{overlay}\fi},
+  DIFmolduraaba/.style={anchor=north west, inner xsep=3pt, inner ysep=3pt,
+    outer sep=0pt, font=\scriptsize\sffamily\bfseries, align=left},
 }
+% O rótulo numa aba da cor da borda, com o texto em branco, uma palavra
+% por linha, na margem direita, encostada no canto de fora #1 da
+% moldura, o de cima à direita: a esquerda na linha da direita, que ela
+% cobre, e o alto no alto da moldura. O canto da moldura fica reto, os
+% dois da direita, arredondados, e o encontro de baixo com a linha da
+% direita, côncavo, como numa aba de pasta. A aba flutua sempre
+% (overlay): fica na margem, fora da caixa, sem tocar a legenda nem
+% mudar a altura ou a largura da ilustração. O primeiro nó, vazio,
+% mede a aba; o segundo põe o texto por cima do fundo.
+\providecommand{\DIFmolduraaba}[3]{\begin{scope}[overlay]%
+  \path #1 node[DIFmolduraaba, text opacity=0] (DIFaba) {\DIFmolduraabalinhas{#3}};
+  \fill[#2] ([xshift=-.3pt]DIFaba.north west)
+    -- ([xshift=-1.5pt]DIFaba.north east)
+    arc[start angle=90, end angle=0, radius=1.5pt]
+    -- ([yshift=1.5pt]DIFaba.south east)
+    arc[start angle=0, end angle=-90, radius=1.5pt]
+    -- ([xshift=1.5pt]DIFaba.south west)
+    arc[start angle=90, end angle=180, radius=1.5pt]
+    -- ([xshift=-.3pt,yshift=-1.5pt]DIFaba.south west)
+    -- cycle;
+  \path #1 node[DIFmolduraaba, text=white] {\DIFmolduraabalinhas{#3}};\end{scope}}
+% As palavras de #1, uma por linha (o \\ do nó com align); o rótulo
+% que chega numa macro (o \DIFlst@rotulo) se expande antes.
+\providecommand{\DIFmolduraabalinhas}[1]{\expandafter\DIFmolduraabauma#1 \DIFmolduraabafim}
+\def\DIFmolduraabauma#1 #2\DIFmolduraabafim{#1%
+  \if\relax\detokenize{#2}\relax\else\\\DIFmolduraabauma#2\DIFmolduraabafim\fi}
 %DIF FIM DA MOLDURA
 """
 
@@ -400,11 +446,19 @@ PREAMBULO = MOLDURA + r"""%DIF FIGURAS TIKZ (bin/figura-no-latexdiff.py)
   \DIFmolduraxb=\dimexpr\DIFmolduraxa+2\DIFmolduram-.3pt\relax
   \DIFmolduraya=\dimexpr\DIFmolduraya-\DIFmolduraesp\relax
   \DIFmolduravb=\dimexpr\DIFmolduravb+\DIFmolduraesp\relax
-  \draw[DIFmoldura, color=#1] (\DIFmolduraxa,\DIFmolduraya)
-    rectangle (\DIFmolduraxb,\DIFmolduravb) node[DIFmoldurarotulo] {#2};}}
+  \draw[DIFmoldura, color=#1, DIFmolduracamada] (\DIFmolduraxa,\DIFmolduraya)
+    rectangle (\DIFmolduraxb,\DIFmolduravb);
+  % Só a altura flutua: a largura da moldura fica na caixa, como sem o
+  % overlay, por dois pontos na altura do topo do desenho, que já está
+  % nela, por fora do traço; senão a figura fora do float, sem o
+  % \centering, encosta à esquerda com a moldura passando da margem.
+  \path ({\DIFmolduraxa-.15pt},{\DIFmolduravb-\DIFmolduraesp})
+    ({\DIFmolduraxb+.15pt},{\DIFmolduravb-\DIFmolduraesp});
+  \DIFmolduraaba{({\DIFmolduraxb+.15pt},{\DIFmolduravb+.15pt})}{#1}{#2}}}
 \tikzset{
   DIFaddfigura/.style={execute at end picture={\DIFmolduradafigura{DIFmolduranova}{#1}}},
-  DIFdelfigura/.style={execute at end picture={\DIFmolduradafigura{DIFmolduraapagada}{#1}}},
+  DIFdelfigura/.style={execute at end picture={\DIFmolduraflutuafalse
+    \DIFmolduradafigura{DIFmolduraapagada}{#1}}},
 }
 %DIF FIM DAS FIGURAS TIKZ
 """
