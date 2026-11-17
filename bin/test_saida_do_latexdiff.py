@@ -124,6 +124,37 @@ class Blocos(unittest.TestCase):
         self.assertIsNone(leitura.bloco_em(tex.index("c")))
 
 
+class VersaoNova(unittest.TestCase):
+    TEX = ("a\n\\DIFdelbegin \\DIFdel{x}\n\n%DIFDELCMD < \\y\n\\DIFdelend b\n"
+           "\n\\DIFaddbegin \\DIFadd{z}\\DIFaddend\n% c\n")
+
+    def test_quebra_no_bloco_apagado_nao_separa(self):
+        leitura = saida.ler(self.TEX, desde=0)
+        linhas = [self.TEX[a:b] for a, b in leitura.linhas_novas(0, len(self.TEX))]
+        self.assertEqual(linhas, [
+            "a", "\\DIFdelbegin \\DIFdel{x}\n\n%DIFDELCMD < \\y\n\\DIFdelend b", "",
+            "\\DIFaddbegin \\DIFadd{z}\\DIFaddend", "% c", ""])
+
+    def test_tem_texto(self):
+        leitura = saida.ler(self.TEX, desde=0)
+        apagado = self.TEX.index("\\DIFdelbegin")
+        fim = self.TEX.index(" b\n")
+        self.assertTrue(leitura.tem_texto(apagado, fim))
+        self.assertFalse(leitura.tem_texto(apagado, fim, pular=("del",)))
+        self.assertTrue(leitura.tem_texto(apagado, fim + 2, pular=("del",)))
+        comentario = self.TEX.index("% c")
+        self.assertFalse(leitura.tem_texto(comentario, len(self.TEX)))
+        novo = self.TEX.index("\\DIFaddbegin")
+        self.assertTrue(leitura.tem_texto(novo, comentario))
+        self.assertFalse(leitura.tem_texto(novo, comentario, pular=("add",)))
+
+    def test_ignora_o_trecho_dado(self):
+        tex = "\\ifhmode\\DIFadd{\\P}\\fi\n % x\n"
+        leitura = saida.ler(tex, desde=0)
+        self.assertTrue(leitura.tem_texto(0, len(tex)))
+        self.assertFalse(leitura.tem_texto(0, len(tex), ignorar=[(0, tex.index("\n"))]))
+
+
 class Ambientes(unittest.TestCase):
     def test_nivel_e_apagado(self):
         tex = ("\\begin{tabular}\\begin{tabular}\\end{tabular}\\end{tabular}\n"

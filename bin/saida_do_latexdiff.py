@@ -341,6 +341,44 @@ class Leitura:
                 saida.append(Ambiente(m["nome"], b.inicio, m.end(), b.apagado))
         return sorted(saida, key=lambda a: a.inicio)
 
+    def linhas_novas(self, a, b):
+        """As linhas da versão nova de a a b, em (início, fim) no .tex, sem
+        a quebra: a quebra de dentro de um bloco apagado é da versão velha
+        e não separa linhas, e o bloco fica, inteiro, na linha em que
+        começa. O texto dele não conta como texto da linha
+        (tem_texto(pular=("del",)))."""
+        linhas, k, q = [], a, a
+        while (q := self.tex.find("\n", q, b)) >= 0:
+            bloco = self.bloco_em(q)
+            if bloco is None or bloco.lado != "del":
+                linhas.append((k, q))
+                k = q + 1
+            q += 1
+        linhas.append((k, b))
+        return linhas
+
+    def tem_texto(self, a, b, pular=(), ignorar=()):
+        """Se de a a b há o que sai no PDF como texto: um comando, um
+        literal ou um texto que não é só espaço. Não contam as marcas de
+        bloco, os comentários, o código apagado, as linhas em branco, o
+        que está num bloco de um dos lados de pular ("add", "del") nem o
+        nó que está inteiro num dos trechos (início, fim) de ignorar."""
+        i = max(bisect.bisect_right(self._inicios, a) - 1, 0)
+        for no in self.nos[i:]:
+            if no.inicio >= b:
+                break
+            if (no.fim <= a or no.apagado or no.tipo in COMENTARIOS
+                    or no.tipo in ("marca", "branca")
+                    or any(x <= no.inicio and no.fim <= y for x, y in ignorar)):
+                continue
+            bloco = self.bloco_em(no.inicio)
+            if bloco is not None and bloco.lado in pular:
+                continue
+            if no.tipo == "texto" and not self.tex[max(a, no.inicio):min(b, no.fim)].strip():
+                continue
+            return True
+        return False
+
 
 def ler(tex, desde=None):
     """A Leitura do corpo do .tex, do \\begin{document}; com desde, da
