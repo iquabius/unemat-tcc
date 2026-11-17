@@ -580,9 +580,10 @@
    com o tipo: "figura / movida / p/ a p. N" no lugar
    velho, com a página do novo, "figura / movida / da p. N" no novo,
    com a do velho, ou "figura / movida / nesta p." com os dois na mesma
-   página, e o "p. N" em negrito. No lugar velho, a legenda apagada
-   sai num parágrafo próprio, com o nome e o número do lugar novo
-   ("Código 3 – ") e o texto apagado pintado (pedido do autor de
+   página, e o "p. N" em negrito; o "p. N" e o "nesta p." saem
+   sublinhados, como o link do =\linhadocodigo=. No lugar velho, a
+   legenda apagada sai num parágrafo próprio, com o nome e o número do
+   lugar novo ("Código 3 – ") e o texto apagado pintado (pedido do autor de
    2026-11-16). A ilustração leva o espaço de um float no meio do
    texto antes dessa legenda e, também quando a legenda fica como o
    =latexdiff= a deixou, depois da "Fonte:" (pedido do autor de

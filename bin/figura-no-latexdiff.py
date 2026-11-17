@@ -315,12 +315,19 @@ MOLDURA = r"""%DIF MOLDURA (bin/figura-no-latexdiff.py)
 % tipo, "movida" e "p/ a p. N" no velho, "da p. N" no novo, com o
 % "p. N" em negrito, ou "nesta p." com as duas páginas iguais. O tipo
 % vai no tamanho e no peso de "movida", como o "listagem" da aba da
-% listagem nova e da apagada (escolha do autor em 2026-11-17).
+% listagem nova e da apagada (escolha do autor em 2026-11-17). O "p. N"
+% e o "nesta p." vão sublinhados (\DIFmovidalink), como o link do
+% \linhadocodigo da texto/latex/unemat-comp.cls: sem a marca, nada
+% mostrava o link da aba antes de o mouse passar por ela (escolha do
+% autor em 2026-11-17). O sublinhado é traço, e não a borda da anotação:
+% o link toma a aba inteira, e a borda sairia embaixo dela, longe do
+% "p. N".
 % O texto que o leitor de PDF extrai é o \DIFmovidabusca, numa linha só
 % (o ActualText do accsupp): sem ele, o Poppler do Evince lê cada linha
 % da aba num bloco à parte, e a busca por "figura movida" pode não achar
 % a aba; o nó invisível que mede a aba extrai o texto vazio, para ela
-% não sair duas vezes. Sem o hyperref, a aba sai sem o link.
+% não sair duas vezes. Sem o hyperref, a aba sai sem o link e sem o
+% sublinhado.
 \RequirePackage{refcount}
 \providecommand*{\DIFmolduraabaaqui}{}
 \providecommand{\hypersetup}[1]{}
@@ -331,6 +338,13 @@ MOLDURA = r"""%DIF MOLDURA (bin/figura-no-latexdiff.py)
 \providecommand*{\DIFmovidaparavelha}{p/~a}
 \providecommand*{\DIFmovidaparanova}{da}
 \providecommand{\DIFmovidatipo}[1]{#1}
+% O traço a meio ponto da perna do p, na espessura do sublinhado do
+% \linhadocodigo, sem altura nem profundidade: a aba não cresce.
+\providecommand{\DIFmovidalink}[1]{%
+  \ifcsname ver@hyperref.sty\endcsname
+    \setbox0\hbox{#1}%
+    \rlap{\smash{\rule[\dimexpr-\dp0-.5pt-.6pt\relax]{\wd0}{.6pt}}}\box0
+  \else#1\fi}
 \providecommand*{\DIFmovidabuscavelha}{p/ a}
 \providecommand*{\DIFmovidabuscanova}{da}
 \RequirePackage{accsupp}
@@ -340,11 +354,12 @@ MOLDURA = r"""%DIF MOLDURA (bin/figura-no-latexdiff.py)
   \edef\DIFmovidaaqui{\getpagerefnumber{\DIFmolduraabaaqui}}%
   \edef\DIFmovidala{\getpagerefnumber{\DIFmolduraabaalvo}}%
   \ifx\DIFmovidaaqui\DIFmovidala
-    \def\DIFmovidatexto{\DIFmovidatipo{#2} movida nesta~p.}%
+    \def\DIFmovidatexto{\DIFmovidatipo{#2} movida \DIFmovidalink{nesta~p.}}%
     \def\DIFmovidabusca{#2 movida nesta p.}%
   \else
     \def\DIFmovidatexto{\DIFmovidatipo{#2} movida
-      \csname DIFmovidapara#1\endcsname~{\fontseries{bx}\selectfont p.~\DIFmovidala}}%
+      \csname DIFmovidapara#1\endcsname~{\fontseries{bx}\selectfont
+        \DIFmovidalink{p.~\DIFmovidala}}}%
     \edef\DIFmovidabusca{#2 movida \csname DIFmovidabusca#1\endcsname\space
       p. \DIFmovidala}%
   \fi}
