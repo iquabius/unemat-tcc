@@ -2,8 +2,8 @@
 
 A figura em TikZ do texto usa as cores e os estilos do `texto/latex/tcc.tex`,
 menos o estilo que só ela usa (regra 1),
-cabe nos 16 cm do texto, se monta numa grade de 15,6 cm, de caixas de
-altura fixa, e compila num protótipo, medida no log e vista em
+cabe nos 16 cm do texto, se monta numa grade de caixas de altura fixa
+(os 15,6 cm da regra 3 são das figuras do delineamento), e compila num protótipo, medida no log e vista em
 cinza, antes de ir ao `.org`. Regras aprovadas pelo autor em 2026-10-26,
 depois da revisão de design das figuras do delineamento
 (a `fig:cadeia-e-rodadas`, que saiu do texto, e a
@@ -42,7 +42,8 @@ protótipo com o preâmbulo do trabalho (seção "O protótipo"); 1 cm =
    com a cor definida em cada figura, a troca de paleta muda uma figura
    e esquece a outra, e figuras de capítulos diferentes usam o mesmo
    código de cor.
-2. **Largura.** A grade de colunas tem 15,6 cm (regra 3), e a figura
+2. **Largura.** A grade de colunas das figuras do delineamento tem 15,6 cm
+   (regra 3), e a figura
    inteira, com as bordas e os rótulos, cabe no `\textwidth` de 16 cm
    (455,24 pt), medida pelo `\sbox` no protótipo; as duas figuras do
    delineamento medem 447,3 pt (15,72 cm). Nenhum nó com `text width`
