@@ -175,3 +175,12 @@ edição de formatação.
   [[file:../lit/README.org][../lit/README.org]], seção
   "Mudança: o tipo da viagem sai do domínio". Conformidade desta pasta:
   28 de 28, e as capturas ficaram iguais às versionadas.
+
+* Mudança: o erro da volta e o de Dias saem do domínio
+
+  Em 2026-11-17, a mesma troca da pasta da primeira rodada: o erro da
+  volta passou a =erroDaVolta=, do =dominio.ts=; sem duração, esta pasta
+  não tem o erro de Dias. A receita, o que se fez e o que o teste pegou
+  estão em [[file:../lit/README.org][../lit/README.org]], seção
+  "Mudança: o erro da volta e o de Dias saem do domínio". Conformidade
+  desta pasta: 28 de 28, e as capturas ficaram iguais às versionadas.

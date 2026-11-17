@@ -10,7 +10,7 @@ index 85fc0f7..4b17b41 100644
    "type": "module",
    "description": "Reserva de Passagem em Lit (propagação por re-renderização sobre o Web Component)",
 diff --git a/lit+volta/src/main.ts b/lit+volta+duracao/src/main.ts
-index d5bd7ec..5308b02 100644
+index e7a9d81..dc8904e 100644
 --- a/lit+volta/src/main.ts
 +++ b/lit+volta+duracao/src/main.ts
 @@ -4,13 +4,16 @@ import {
@@ -20,8 +20,8 @@ index d5bd7ec..5308b02 100644
 +  diasEntreDatas,
    enviarReserva,
    erroDaData,
-   erroDaOrdem,
-+  erroDosDias,
+   erroDaVolta,
++  erroDosDiasHabilitados,
    foiCancelado,
    hoje,
    parsearData,
@@ -69,13 +69,13 @@ index d5bd7ec..5308b02 100644
    }
  
    // Revalida o formulário inteiro a cada render(): mostra os erros e
-@@ -75,19 +103,15 @@ class ReservaDePassagem extends LitElement {
-     const erroVolta = idaEVolta ? erroDaData(this.volta) : null;
-     const erroOrdem = idaEVolta ? erroDaOrdem(this.ida, this.volta) : null;
-     const erroNaVolta = erroVolta ?? erroOrdem;
--    const temErro = [erroIda, erroVolta, erroOrdem].some(Boolean);
-+    const erroDias = idaEVolta ? erroDosDias(this.ida, this.dias) : null;
-+    const temErro = [erroIda, erroVolta, erroOrdem, erroDias].some(Boolean);
+@@ -73,19 +101,15 @@ class ReservaDePassagem extends LitElement {
+     const idaEVolta = this.tipo === TIPOS_DE_VIAGEM.idaEVolta;
+     const erroIda = erroDaData(this.ida);
+     const erroNaVolta = erroDaVolta(idaEVolta, this.ida, this.volta);
+-    const temErro = [erroIda, erroNaVolta].some(Boolean);
++    const erroDias = erroDosDiasHabilitados(idaEVolta, this.ida, this.dias);
++    const temErro = [erroIda, erroNaVolta, erroDias].some(Boolean);
  
      return html`
        <section class="painel">
@@ -92,7 +92,7 @@ index d5bd7ec..5308b02 100644
                <option value=${TIPOS_DE_VIAGEM.ida}>Só ida</option>
                <option value=${TIPOS_DE_VIAGEM.idaEVolta}>Ida e volta</option>
              </select>
-@@ -105,19 +129,43 @@ class ReservaDePassagem extends LitElement {
+@@ -103,19 +127,43 @@ class ReservaDePassagem extends LitElement {
            </label>
            ${erroIda ? html`<p class="erro">${erroIda}</p>` : nothing}
  

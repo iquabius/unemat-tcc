@@ -10,11 +10,11 @@ index 1f10ac8..85fc0f7 100644
    "type": "module",
    "description": "Reserva de Passagem em Lit (propagação por re-renderização sobre o Web Component)",
 diff --git a/lit/src/main.ts b/lit+volta/src/main.ts
-index cf7947f..d5bd7ec 100644
+index aa7206e..e7a9d81 100644
 --- a/lit/src/main.ts
 +++ b/lit+volta/src/main.ts
 @@ -9,6 +9,8 @@ import {
-   erroDaOrdem,
+   erroDaVolta,
    foiCancelado,
    hoje,
 +  parsearData,
@@ -40,7 +40,7 @@ index cf7947f..d5bd7ec 100644
    // Revalida o formulário inteiro a cada render(): mostra os erros e
    // habilita o botão só se não houver erro nenhum.
    override render() {
-@@ -87,8 +100,7 @@ class ReservaDePassagem extends LitElement {
+@@ -85,8 +98,7 @@ class ReservaDePassagem extends LitElement {
                placeholder="DD/MM/AAAA"
                .value=${this.ida}
                aria-invalid=${erroIda ? "true" : "false"}

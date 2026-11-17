@@ -7,8 +7,8 @@ import {
   diasEntreDatas,
   enviarReserva,
   erroDaData,
-  erroDaOrdem,
-  erroDosDias,
+  erroDaVolta,
+  erroDosDiasHabilitados,
   foiCancelado,
   hoje,
   parsearData,
@@ -100,11 +100,9 @@ class ReservaDePassagem extends LitElement {
   override render() {
     const idaEVolta = this.tipo === TIPOS_DE_VIAGEM.idaEVolta;
     const erroIda = erroDaData(this.ida);
-    const erroVolta = idaEVolta ? erroDaData(this.volta) : null;
-    const erroOrdem = idaEVolta ? erroDaOrdem(this.ida, this.volta) : null;
-    const erroNaVolta = erroVolta ?? erroOrdem;
-    const erroDias = idaEVolta ? erroDosDias(this.ida, this.dias) : null;
-    const temErro = [erroIda, erroVolta, erroOrdem, erroDias].some(Boolean);
+    const erroNaVolta = erroDaVolta(idaEVolta, this.ida, this.volta);
+    const erroDias = erroDosDiasHabilitados(idaEVolta, this.ida, this.dias);
+    const temErro = [erroIda, erroNaVolta, erroDias].some(Boolean);
 
     return html`
       <section class="painel">
