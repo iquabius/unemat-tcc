@@ -13,8 +13,9 @@ dela (o `dominio.ts`, o `estilo.css`, o `cenas.mts`, as capturas, o
 teste de conformidade e o `README.org`) e uma subpasta por tecnologia em
 até três grupos (ADR 0025): `nucleo/`, com as implementações do
 núcleo, as que a análise lê (ADR 0013), o Web Component, o Lit, o React
-e o Solid nas cinco interfaces e as seis da terceira rodada no Login e
-no Placar ao Vivo (ADR 0029); e, opcional, `entorno/`, a do entorno
+e o Solid nas cinco interfaces e, a partir da terceira rodada, as seis
+dela no Login e no Placar ao Vivo (ADR 0029), que em 2026-11-16 ainda
+não têm pasta; e, opcional, `entorno/`, a do entorno
 do núcleo, que nenhuma interface tem desde 2026-11-09, quando o Lit e o
 Solid passaram a `nucleo/`; o Cycle.js, que iria para lá, foi aos
 trabalhos futuros (ADR 0042). O terceiro grupo, `reserva/`, também é
@@ -707,15 +708,16 @@ ecossistema não entram: vão aos trabalhos futuros da conclusão (ADRs
 
 No entorno do núcleo, em `entorno/`, a tecnologia parte de uma
 implementação do núcleo num passo só, numa pasta própria, e o passo que
-muda mais de uma coisa se declara (ADR 0042). O Lit e o Solid são do
-núcleo e seguem na segunda rodada até onde o corte do ADR 0029 deixar
-(ADR 0013), em `nucleo/`. No Login e no Placar ao Vivo, o
-`cycle/` parte do React com
-derivados no RxJS, com o Cycle.js (`@cycle/run` 5.7.0, `@cycle/dom`
-23.1.0, `xstream` 11.14.0): o passo muda de uma vez a biblioteca de
-fluxos, o modelo de componente, os efeitos, que vão a *drivers*, e a
-montagem da tela; o Placar ao Vivo leva um *driver* escrito à mão,
-porque o Cycle.js não tem um oficial para ele.
+muda mais de uma coisa se declara. O Lit e o Solid são do núcleo e
+seguem na segunda rodada até onde o corte do ADR 0029 deixar (ADR
+0013), em `nucleo/`. Nenhuma interface tem `entorno/`: o ADR 0042
+levou aos trabalhos futuros, em 2026-11-10, o `cycle/`, que,
+no Login e no Placar ao Vivo, partiria do React com derivados no RxJS,
+com o Cycle.js (`@cycle/run` 5.7.0, `@cycle/dom` 23.1.0, `xstream`
+11.14.0). O passo mudaria de uma vez a biblioteca de fluxos, o modelo
+de componente, os efeitos, que iriam a *drivers*, e a montagem da
+tela, e o Placar ao Vivo levaria um *driver* escrito à mão, porque o
+Cycle.js não tem um oficial para ele.
 
 ## Teste de conformidade na web
 

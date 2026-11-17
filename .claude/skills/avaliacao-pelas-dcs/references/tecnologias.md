@@ -24,10 +24,12 @@ não entram como sinal de nenhuma DC.
 O núcleo do ADR 0013 são o Web Component, o Lit, o React e o Solid, na
 primeira e na segunda rodada, e, na terceira, as seis implementações
 que os seis passos do Login e do Placar ao Vivo trazem a
-partir deles (ADR 0029), em `nucleo/`. O entorno do núcleo, o
-Cycle.js (ADR 0042), em `entorno/`, se lê depois da análise. O título
-de cada seção diz a célula, a orquestração × a propagação (ADR 0021), menos o do
-Cycle.js, que se lê sem controle. A forma de cada implementação e o
+partir deles (ADR 0029), em `nucleo/`, que em 2026-11-16 ainda não
+têm pasta. O entorno do núcleo, o Cycle.js, foi aos trabalhos futuros
+em 2026-11-10 (ADR 0042), e nenhuma interface tem `entorno/`; o item
+dele, no fim, fica para quando ele voltar. O título de cada seção diz
+a célula, a orquestração × a propagação (ADR 0021), menos o do
+Cycle.js, que se leria sem controle. A forma de cada implementação e o
 nome da pasta estão no `interfaces-graficas/AGENTS.md`.
 
 ## Web Component (atribuição × manual)
@@ -119,11 +121,11 @@ guia.
 
 ## Entorno do núcleo
 
-Lido depois da análise, contra a implementação de que parte (ADR 0042).
+Nos trabalhos futuros desde 2026-11-10 (ADR 0042); quando voltar, se
+lê depois da análise, contra a implementação de que parte.
 
-- **Cycle.js** (`entorno/cycle/`), a partir do React com derivados no
-  RxJS: a `main` recebe as fontes e devolve fluxos para os *drivers*,
-  que fazem os efeitos e a tela (`@cycle/dom`), com o `xstream` no lugar
-  do RxJS; o passo muda várias coisas de uma vez e se lê sem controle.
-  Sem código ainda (2026-10-31): "a conferir". Documentação:
-  cycle.js.org.
+- **Cycle.js** (`entorno/cycle/`, sem código), a partir do React com
+  derivados no RxJS: a `main` receberia as fontes e devolveria fluxos
+  para os *drivers*, que fariam os efeitos e a tela (`@cycle/dom`), com
+  o `xstream` no lugar do RxJS; o passo mudaria várias coisas de uma vez
+  e se leria sem controle. Documentação: cycle.js.org.

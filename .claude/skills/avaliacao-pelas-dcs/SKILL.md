@@ -93,7 +93,8 @@ Entrada: a interface e a rodada. Saída: `plano.md` (modelo em
    `interfaces-graficas/<interface>/nucleo/`: na primeira e na
    segunda rodada, o Web Component, o Lit, o React e o Solid, em todas as
    interfaces; na terceira, no Login e no Placar ao Vivo, as
-   seis implementações novas dos seis passos, o Web Component com Effect,
+   seis implementações novas dos seis passos, que em 2026-11-16 ainda
+   não têm pasta, o Web Component com Effect,
    o React com `useReducer`, o React com RxJS, o Solid com mensagem, o
    Solid com RxJS e o React com derivados no RxJS (ADR 0029). O entorno
    do núcleo, em `entorno/`, é opcional: em 2026-11-16, nenhuma

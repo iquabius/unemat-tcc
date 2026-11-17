@@ -1,14 +1,17 @@
 #+TITLE: Implementações das interfaces
 
 Cada interface do /benchmark/ de notação tem uma pasta, e cada
-tecnologia uma subpasta, num de dois grupos: =nucleo/=, com as
-implementações do núcleo (o Web Component, o Lit, o React e o Solid, e
-as seis da terceira rodada no Login e no Placar ao Vivo), as
-que a análise lê; e =entorno/=, o entorno do núcleo (o Cycle.js):
-=interfaces-graficas/<interface>/<grupo>/<tecnologia>/=. Os
-dois ficam ao lado do domínio, das cenas, das capturas e do teste de
-conformidade da interface, que valem para eles, e os comandos abaixo
-percorrem os dois. Cada subpasta é um projeto completo, com o
+tecnologia uma subpasta em =nucleo/=, com as implementações do núcleo,
+as que a análise lê: o Web Component, o Lit, o React e o Solid, e, a
+partir da terceira rodada, as seis dela no Login e no Placar ao Vivo,
+que em 2026-11-16 ainda não têm pasta
+(=interfaces-graficas/<interface>/nucleo/<tecnologia>/=). Os grupos
+opcionais, =entorno/=, sem interface desde 2026-11-09, com o Cycle.js
+nos trabalhos futuros, e =reserva/=, estão no
+[[file:AGENTS.md][AGENTS.md]]. As implementações ficam ao lado do
+domínio, das cenas, das capturas e do teste de conformidade da
+interface, que valem para elas, e os comandos abaixo percorrem
+=nucleo/= e =entorno/=. Cada subpasta é um projeto completo, com o
 próprio =package.json=, e pode ser lida sozinha. O escopo (interfaces e
 tecnologias) está nas decisões em [[file:../docs/adr/][docs/adr/]]. O
 código que o autor escreveu à mão no CodeSandbox, antes das
