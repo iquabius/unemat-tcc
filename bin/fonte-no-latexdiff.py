@@ -34,13 +34,10 @@ mudou, o termo volta como estava.
 import re
 import sys
 
+import saida_do_latexdiff as sd
+
 FONTE = re.compile(r"\\(emph|textbf|textit|texttt)\{([^{}\\]*)\}")
-# \TCC... ou a marca de início ou de fim de um bloco mudado, inclusive a
-# dos floats (FL).
-DEVOLVER = re.compile(
-    r"\\TCC(?P<cmd>emph|textbf|textit|texttt)\{(?P<arg>[^{}\\]*)\}"
-    r"|\\DIF(?:add|del)(?P<marca>begin|end)(?:FL)?(?![A-Za-z])"
-)
+DEVOLVER = re.compile(r"\\TCC(?P<cmd>emph|textbf|textit|texttt)\{(?P<arg>[^{}\\]*)\}")
 
 
 def marcar(texto):
@@ -49,16 +46,14 @@ def marcar(texto):
 
 
 def devolver(texto):
-    """Devolve o nome; dentro de bloco mudado, um comando por palavra."""
-    dentro = False
+    """Devolve o nome; dentro de bloco mudado, um comando por palavra. O
+    bloco é o da leitura do bin/saida_do_latexdiff.py, do corpo, ou do
+    trecho inteiro, se ele não tem o \\begin{document}."""
+    leitura = sd.ler(texto) or sd.ler(texto, desde=0)
 
     def troca(m):
-        nonlocal dentro
-        if m["marca"]:
-            dentro = m["marca"] == "begin"
-            return m[0]
         cmd, arg = m["cmd"], m["arg"]
-        if dentro:
+        if leitura.bloco_em(m.start()):
             arg = re.sub(r"\s+", lambda e: "}" + e[0] + "\\" + cmd + "{", arg)
         return "\\" + cmd + "{" + arg + "}"
 
