@@ -313,6 +313,21 @@ export function pontosDoBolao(palpite: Gols, placar?: Placar): number {
   return resultado(placar) === resultado(palpite) ? 1 : 0;
 }
 
+/** O palpite editado de cada jogo, pelo código, como o Lote. */
+export type Palpites = Readonly<Record<string, Gols>>;
+
+/** A soma dos pontos do bolão nos jogos, pelo palpite e pelo lote. */
+export function totalDoBolao(
+  palpites: Palpites,
+  lote: Lote | undefined,
+): number {
+  return JOGOS.reduce(
+    (soma, { codigo }) =>
+      soma + pontosDoBolao(palpites[codigo], lote?.[codigo]),
+    0,
+  );
+}
+
 export const FREQUENCIAS = [1, 5, 10] as const;
 const URL_DA_FREQUENCIA = "https://placares.simulado/frequencia";
 

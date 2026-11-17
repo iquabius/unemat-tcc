@@ -27,7 +27,9 @@ conexão.
 - **React**: `useState` para os cinco.
 - **Solid**: *signals* para os cinco.
 
-No bolão, o painel deve guardar os palpites editados por código de jogo.
+No bolão, o painel deve guardar os palpites editados por código de jogo,
+num `Record<string, Gols>` indexado pelo código, a forma do `Palpites`
+do domínio, como o lote, e não num `Map` (ADR 0048).
 Com filtro, guarda os jogos que o último pedido devolveu.
 
 ## Derivado
@@ -52,8 +54,8 @@ o botão fica desabilitado. A tabela e o painel de detalhe leem o mesmo
 código selecionado, sem cópia do jogo.
 
 Os pontos de cada jogo e o total do bolão devem derivar do palpite e
-do lote atual: os pontos, de `pontosDoBolao`, com o texto em volta do
-número escrito na tela.
+do lote atual: os pontos, de `pontosDoBolao`, e o total, de
+`totalDoBolao`, com o texto em volta do número escrito na tela.
 
 - **Web Component**: cada tratador escreve na tela o derivado que o
   evento dele muda, pelas mesmas funções do domínio, e não há uma
