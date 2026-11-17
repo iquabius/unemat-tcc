@@ -42,7 +42,11 @@ Em 2026-11-15, uma listagem do texto ainda não segue tudo: o
   primeiro exemplo do texto, o par dos preços, explica as duas formas.
 - Os exemplos que o texto compara têm os mesmos requisitos: os três
   cronômetros da propagação e os quatro da orquestração são o mesmo
-  cronômetro com Zerar, de Meyerovich et al., escrito de cada jeito. O sequencial de
+  cronômetro com Zerar, de Meyerovich et al., escrito de cada jeito. Eles
+  diferem no instante do primeiro segundo depois do Zerar: o sequencial
+  do Effect recomeça a espera de 1 s no clique, e os outros seguem o
+  relógio (o `setInterval`, o `interval` do RxJS, o `timerB` do
+  Flapjax), em que esse segundo pode vir em menos de 1 s. O sequencial de
   Grolaux et al. fica com parar e retomar, como no artigo.
 
 ## Cópia, adaptação e código do autor
