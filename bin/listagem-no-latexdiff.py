@@ -139,12 +139,17 @@ COMBINADA = re.compile(f"(?:{PAR.pattern})|(?:{APAGADA})|(?:{NOVA})")
 
 PREAMBULO = r"""%DIF LISTAGENS ALTERADAS (bin/listagem-no-latexdiff.py)
 \usepackage{zref-abspage}
-\definecolor{DIFlstdel}{rgb}{0.980,0.910,0.910}
+% Os fundos da comparação do Cursor no tema GitHub Light High Contrast, que têm
+% transparência, compostos sobre o branco: o da linha (removedLine e
+% insertedLineBackground, FFECEB e D9F7DF em HTML) e, por cima dele, o do
+% trecho (removed e insertedTextBackground, F8B2B2 e 8EDEA1), o das
+% palavras novas e o da faixa do recuo (escolha do autor em 2026-11-17).
+\definecolor{DIFlstdel}{rgb}{1.000,0.925,0.922}
 \colorlet{DIFlstborda}{DIFmolduraapagada}
-\definecolor{DIFlstadd}{rgb}{0.839,0.914,0.855}
-\definecolor{DIFlstaddforte}{rgb}{0.639,0.784,0.678}
-\colorlet{DIFlstmenos}{DIFlstdel!65!DIFlstborda}% a do protótipo
-\definecolor{DIFlstmais}{rgb}{0.435,0.655,0.494}
+\definecolor{DIFlstadd}{rgb}{0.851,0.969,0.875}
+\definecolor{DIFlstaddforte}{rgb}{0.557,0.871,0.631}
+\definecolor{DIFlstmenos}{rgb}{0.973,0.698,0.698}
+\colorlet{DIFlstmais}{DIFlstaddforte}
 \colorlet{DIFlstbordamais}{DIFmolduranova}
 \ifdefined\highLight
   \newcommand{\DIFlstrealce}[1]{\highLight[DIFlstaddforte]{#1}}
