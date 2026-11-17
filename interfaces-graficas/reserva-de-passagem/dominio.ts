@@ -2,7 +2,14 @@
 // iguais em todas as implementações web. Nada aqui depende de interface: cada
 // implementação decide quando chamar.
 
-export type TipoDeViagem = "ida" | "ida-e-volta";
+/** Os tipos de viagem, o valor de cada opção do campo do tipo. */
+export const TIPOS_DE_VIAGEM = {
+  ida: "ida",
+  idaEVolta: "ida-e-volta",
+} as const;
+
+export type TipoDeViagem =
+  (typeof TIPOS_DE_VIAGEM)[keyof typeof TIPOS_DE_VIAGEM];
 
 export interface Reserva {
   tipo: TipoDeViagem;
@@ -102,7 +109,7 @@ export function erroDaOrdem(ida: string, volta: string): string | null {
 
 export function confirmacaoDaReserva(reserva: Reserva): string {
   const { tipo, ida, volta } = reserva;
-  return tipo === "ida"
+  return tipo === TIPOS_DE_VIAGEM.ida
     ? `Você reservou uma passagem só de ida para ${ida}.`
     : `Você reservou passagens de ida e volta: ida em ${ida} e volta em ${volta}.`;
 }
