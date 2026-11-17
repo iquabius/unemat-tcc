@@ -165,7 +165,7 @@ que ficou falsa e o que a acusou. Entre parênteses, o resultado do
 - O =false= da pausa vai no tratador do clique, e não na limpeza do
   efeito (=return () => { conexao.close(); setReconectando(false); }=),
   rota que não tentei: o aviso some porque o usuário pausou, e a
-  documentação do React manda ao tratador o que roda pela ação do
+  documentação do React põe no tratador o que roda pela ação do
   usuário (seção "Fontes").
 - =EventSource.CONNECTING=: a constante do TypeScript 6.0.3
   (=node_modules/typescript/lib/lib.dom.d.ts:14364=).

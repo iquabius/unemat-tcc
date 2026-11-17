@@ -19,7 +19,7 @@ tecnologias (Web Component, React, Solid e Lit, nessa ordem), a partir
 de =openspec/specs/placar-ao-vivo/versoes/frequencia.md=, de
 =placar-ao-vivo/cenarios/frequencia.ts=, de
 =placar-ao-vivo/cenas/frequencia.mts=, do =contrato.md= da interface
-(seção "Eventos": a lista manda a escolha ao servidor, que ajusta a
+(seção "Eventos": a lista envia a escolha ao servidor, que ajusta a
 conexão existente) e da marcação que as capturas versionadas fixam
 (registro do Web Component, seção "O que li antes de editar").
 
@@ -64,7 +64,7 @@ reescreve.
 * O que li antes de editar
 
 - =dominio.ts=: =URL_COM_FREQUENCIA= (linha 39), =FREQUENCIAS= (linha
-  310), =pedirFrequencia(segundos: number)= (linha 313), que manda um
+  310), =pedirFrequencia(segundos: number)= (linha 313), que envia um
   =Request= a =receberFrequencia=, e o =reagendar= da =ConexaoSimulada=,
   que troca o intervalo da conexão aberta sem fechá-la.
 - =cenarios/frequencia.ts=, que conta as conexões criadas

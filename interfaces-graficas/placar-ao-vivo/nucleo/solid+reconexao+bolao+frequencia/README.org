@@ -22,7 +22,7 @@ tecnologias (Web Component, React, Solid e Lit, nessa ordem), a partir
 de =openspec/specs/placar-ao-vivo/versoes/frequencia.md=, de
 =placar-ao-vivo/cenarios/frequencia.ts=, de
 =placar-ao-vivo/cenas/frequencia.mts=, do =contrato.md= da interface
-(seção "Eventos": a lista manda a escolha ao servidor, que ajusta a
+(seção "Eventos": a lista envia a escolha ao servidor, que ajusta a
 conexão existente) e da marcação que as capturas versionadas fixam
 (registro do Web Component, seção "O que li antes de editar").
 

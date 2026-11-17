@@ -65,7 +65,7 @@ página abre a conexão e o relógio, e a saída fecha os dois.
 - **React** e **Solid**: um efeito abre a conexão enquanto o painel não
   está em pausa, e a limpeza dele a fecha (seção Declarado).
 
-Com frequência, a lista deve mandar a escolha ao servidor simulado,
+Com frequência, a lista deve enviar a escolha ao servidor simulado,
 que ajusta o intervalo da conexão existente. Com filtro, o painel deve
 cancelar o envio agendado quando o campo muda de novo ou ao sair.
 O painel aguarda 300 ms antes de pedir o resultado. Os lotes permanecem
