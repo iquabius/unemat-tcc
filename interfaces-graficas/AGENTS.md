@@ -574,7 +574,22 @@ as pastas da coluna `web-component-effect` vão precisar deles.
   delegação com `data-*`. É a forma mais comum em programas reais sem
   biblioteca (`docs/plataformas/web.md`, seção "Como Web Components sem
   biblioteca montam a tela"), e o ADR 0037 diz as alternativas e o
-  custo.
+  custo. A constante `as const` do domínio, que não vem do usuário nem
+  do servidor, não é dado, e entra de um de dois modos, conforme o
+  que o esqueleto escreve (decisões do autor de 2026-11-17):
+  - o que o esqueleto já escreve, como o rótulo de um controle ao
+    lado dos rótulos fixos ("Anterior", "Próximo") ou o `value` de
+    uma opção, entra por `${...}`:
+    `<button type="button" class="pausa">${ROTULOS.pausar}</button>`,
+    no Placar, e `<option value="${TIPOS_DE_VIAGEM.ida}">`, na
+    Reserva;
+  - o que fica vazio no esqueleto, como a mensagem da região de
+    status, entra pelo `textContent` que o `connectedCallback`
+    escreve, como as que os tratadores escrevem depois:
+    `this.situacao.textContent = MENSAGENS.aguardando;`, no Placar, e
+    `MENSAGENS.desconectado`, no Login.
+
+  As partes repetidas seguem a regra do começo deste item.
 - No Lit (`<interface>/nucleo/lit/`), a implementação é a do Web
   Component da interface em tudo que não é a ligação do estado com a tela
   e a cópia do dado (decisões do autor em 2026-10-25, tcc-cp6c e
