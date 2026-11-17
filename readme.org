@@ -175,7 +175,9 @@
    #+caption: Exemplo do =latexdiff= depois de uma edição.
    [[https://3142.nl/latex-diff/screenshot.png]]
 
-   O ambiente do =minted= ainda não é suportado pelo =latexdiff=:
+   O ambiente do =minted= não é suportado pelo =latexdiff= até a 1.4.0, de
+   2026-01-02, e o pedido que o suportaria, aberto em 2020, segue em
+   espera (conferido em 2026-11-16):
    https://github.com/ftilmann/latexdiff/pull/193. Portanto desativamos
    latexdiff para o minted com a configuração =PICTUREENV=. Além disso
    desativamos a visualização do PDF depois da compilação do =latexmk=.
