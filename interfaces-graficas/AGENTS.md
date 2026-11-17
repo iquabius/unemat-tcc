@@ -565,16 +565,19 @@ as pastas da coluna `web-component-effect` vão precisar deles.
   montagem cria e põe no contêiner da página comum (item acima). A tela
   muda por `textContent`,
   atributos e `hidden` nos nós já montados, e a coleção que muda se
-  esvazia e se remonta (`replaceChildren`); quando uma regra de
-  `display` do `estilo.css` venceria o `hidden`, o mesmo arquivo traz
-  `[hidden] { display: none !important; }`, como o da Busca, que saiu em
-  2026-11-09 (ADR 0002). Nenhum dado
+  altera no lugar: a linha nova entra por `append`, a que sai, por
+  `remove()`, e a que se move, por `insertBefore`, como no Contador, e
+  a que o filtro tira da vista ganha `hidden`, como no Placar ao Vivo;
+  quando uma regra de `display` do `estilo.css` venceria o `hidden`, o
+  mesmo arquivo traz a regra `[hidden]` com
+  `display: none !important`, como o do Placar ao Vivo. Nenhum dado
   entra no `innerHTML`: o texto vai por `textContent`, e o tratador de
   um item, por `addEventListener` no elemento criado, e não por
   delegação com `data-*`. É a forma mais comum em programas reais sem
-  biblioteca (`docs/plataformas/web.md`, seção "Como Web Components sem
-  biblioteca montam a tela"), e o ADR 0037 diz as alternativas e o
-  custo. A constante `as const` do domínio, que não vem do usuário nem
+  biblioteca, salvo a coleção que muda, que neles se esvazia e se
+  remonta (`replaceChildren`) (`docs/plataformas/web.md`, seção "Como
+  Web Components sem biblioteca montam a tela"), e o ADR 0037 diz as
+  alternativas e o custo. A constante `as const` do domínio, que não vem do usuário nem
   do servidor, não é dado, e entra de um de dois modos, conforme o
   que o esqueleto escreve (decisões do autor de 2026-11-17):
   - o que o esqueleto já escreve, como o rótulo de um controle ao
