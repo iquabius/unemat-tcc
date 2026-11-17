@@ -363,9 +363,13 @@ MOLDURA = r"""%DIF MOLDURA (bin/figura-no-latexdiff.py)
   DIFmoldura/.style={line width=.3pt, dash pattern=on 1.2pt off .8pt},
   DIFmolduracamada/.code={\ifDIFmolduraflutua\tikzset{overlay}\fi},
   DIFmolduraaba/.style={anchor=north west, inner xsep=3pt, inner ysep=3pt,
-    outer sep=0pt, font=\scriptsize\sffamily\bfseries, align=left},
+    outer sep=0pt, font=\scriptsize\fontfamily{lmss}\fontseries{sbc}\selectfont,
+    align=left},
 }
-% O rótulo numa aba da cor da borda, com o texto em branco, uma palavra
+% O rótulo numa aba da cor da borda, com o texto em branco, no
+% semi-negrito condensado (sbc) da Latin Modern Sans, e não na sem
+% serifa do documento: a Heros do texto/latex/tcc.tex só tem a regular
+% e o negrito, e o LaTeX trocaria o sbc pela regular. Uma palavra
 % por linha, na margem direita, encostada no canto de fora #1 da
 % moldura, o de cima à direita: a esquerda na linha da direita, que ela
 % cobre, e o alto no alto da moldura. O canto da moldura fica reto, os
