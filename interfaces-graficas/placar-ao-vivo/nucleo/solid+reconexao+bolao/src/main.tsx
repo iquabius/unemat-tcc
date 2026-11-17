@@ -3,6 +3,7 @@ import { render } from "solid-js/web";
 import {
   JOGOS,
   MENSAGENS,
+  ROTULOS,
   URL_COM_RECONEXAO,
   iniciarRelogio,
   lerLote,
@@ -191,7 +192,7 @@ function PainelDePlacares() {
           setReconectando(false);
         }}
       >
-        {pausado() ? "Retomar" : "Pausar"}
+        {pausado() ? ROTULOS.retomar : ROTULOS.pausar}
       </button>
       <section class="bolao" aria-label="Bolão">
         <For each={JOGOS}>

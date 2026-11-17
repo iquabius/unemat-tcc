@@ -171,3 +171,12 @@ parênteses, o =tsc= e a conformidade (43 cenários) logo depois.
 - O painel de detalhe com o palpite editado, que nenhum cenário
   confere.
 - O campo do Solid sem fonte de nível 1 para a forma controlada.
+
+* Mudança: os rótulos da pausa saem do domínio
+
+  Em 2026-11-17, a mesma troca da pasta da primeira rodada: os
+  literais "Pausar" e "Retomar" do ternário do botão de pausa passaram
+  a =ROTULOS.pausar= e =ROTULOS.retomar=. A receita, o que se fez e as
+  fontes estão em [[file:../solid/README.org][../solid/README.org]],
+  seção "Mudança: os rótulos da pausa saem do domínio". Conformidade
+  desta pasta: 43 de 43, e as capturas ficaram iguais às versionadas.

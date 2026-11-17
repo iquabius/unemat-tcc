@@ -4,6 +4,7 @@ import {
   ESPERA_FILTRO_MS,
   JOGOS,
   MENSAGENS,
+  ROTULOS,
   URL_DOS_PLACARES,
   iniciarRelogio,
   lerLote,
@@ -176,7 +177,7 @@ function PainelDePlacares() {
         class="pausa"
         onClick={() => setPausado(!pausado())}
       >
-        {pausado() ? "Retomar" : "Pausar"}
+        {pausado() ? ROTULOS.retomar : ROTULOS.pausar}
       </button>
       <section class="detalhe">
         <p class="detalhe-jogo">
