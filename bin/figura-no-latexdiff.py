@@ -209,7 +209,12 @@ PISO = 0.22
 # listagem sem par (o bin/tabela-no-latexdiff.py e o
 # bin/listagem-no-latexdiff.py a põem no próprio preâmbulo): a linha
 # tracejada das linhas apagadas da listagem, verde no novo e vermelha no
-# apagado, as bordas da listagem (escolhas do autor em 2026-11-16); a
+# apagado, as bordas da listagem (escolhas do autor em 2026-11-16), nos
+# tons da borda tracejada da comparação do Cursor no tema GitHub Light
+# High Contrast (diffEditor.insertedTextBorder, 374E06 em HTML, e
+# removedTextBorder, AD0707, os padrões do VS Code para os temas claros
+# de alto contraste; escolha do autor em 2026-11-17), com o texto branco
+# da aba a 9,3:1 e 7,5:1; a
 # folga entre o conteúdo e a moldura, o framesep do \setminted do
 # texto/latex/src_code.sty; o rótulo numa aba da cor da borda, na
 # margem direita (\DIFmolduraaba). A moldura flutua no float novo, que
@@ -220,8 +225,8 @@ PISO = 0.22
 # \tikzset se refaz igual.
 MOLDURA = r"""%DIF MOLDURA (bin/figura-no-latexdiff.py)
 \RequirePackage{tikz}
-\providecolor{DIFmolduranova}{rgb}{0.247,0.420,0.290}
-\providecolor{DIFmolduraapagada}{rgb}{0.522,0.302,0.302}
+\providecolor{DIFmolduranova}{rgb}{0.216,0.306,0.024}
+\providecolor{DIFmolduraapagada}{rgb}{0.678,0.027,0.027}
 \providecommand{\DIFmolduraesp}{2mm}
 % A moldura flutua (overlay) no float novo, que toma a mesma altura que
 % sem o latexdiff; no apagado, que volta fora do float, ocupa lugar. O
