@@ -14,9 +14,10 @@
 #   arquivo na tag; os links dos PDFs; e o total das páginas que mudaram,
 #   com as medidas, cujo detalhe por capítulo e seção abre o PDF do latexdiff
 #   (bin/anotar-latexdiff.py corpo).
-# Arquivos: o PDF do texto, o do latexdiff desde a tag anterior e o mesmo só
-#   com o resumo, as páginas alteradas e as da bibliografia. Numa release
-#   que já existe, os
+# Arquivos: o PDF do texto, o do latexdiff desde a tag anterior e, quando
+#   alguma página mudou, o mesmo só com o resumo, as páginas alteradas e
+#   as da bibliografia, que o bin/anotar-latexdiff.py paginas não gera
+#   sem página alterada. Numa release que já existe, os
 #   arquivos são trocados, e os que não são mais gerados (os PNGs de uma
 #   versão anterior deste script) saem.
 #

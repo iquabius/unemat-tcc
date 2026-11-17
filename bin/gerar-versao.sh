@@ -11,8 +11,8 @@
 #         bin/gerar-versao.sh HEAD          # tcc-<hash>.pdf e latexdiff-<tag anterior>..<hash>.pdf
 #   BASE  padrão: a tag anterior a REF (git describe); sem tag anterior,
 #         só o PDF do texto.
-#   PDFs: texto/pdf/versoes/tcc-<nome>.pdf, latexdiff-<base>..<nome>.pdf e o mesmo PDF
-#         só com o resumo, as páginas alteradas e as da bibliografia,
+#   PDFs: texto/pdf/versoes/tcc-<nome>.pdf, latexdiff-<base>..<nome>.pdf e, quando
+#         alguma página mudou, o mesmo PDF só com o resumo, as páginas alteradas e as da bibliografia,
 #         latexdiff-<base>..<nome>-paginas.pdf, em que
 #         <nome> é a tag, se REF for exatamente uma, ou o hash curto.
 #
