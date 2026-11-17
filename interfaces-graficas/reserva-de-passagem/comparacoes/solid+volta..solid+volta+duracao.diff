@@ -10,12 +10,12 @@ index 26d2357..c241075 100644
    "type": "module",
    "description": "Reserva de Passagem em Solid (propagação granular, com signals)",
 diff --git a/solid+volta/src/main.tsx b/solid+volta+duracao/src/main.tsx
-index ca8d53b..d0e05fa 100644
+index 9f7304a..1a89d4b 100644
 --- a/solid+volta/src/main.tsx
 +++ b/solid+volta+duracao/src/main.tsx
-@@ -3,13 +3,16 @@ import { render } from "solid-js/web";
- import {
+@@ -4,13 +4,16 @@ import {
    MENSAGENS,
+   TIPOS_DE_VIAGEM,
    confirmacaoDaReserva,
 +  diasEntreDatas,
    enviarReserva,
@@ -30,15 +30,15 @@ index ca8d53b..d0e05fa 100644
    type TipoDeViagem,
  } from "../../../dominio";
  import { hospedar } from "../../../../pagina";
-@@ -19,6 +22,7 @@ function ReservaDePassagem() {
-   const [tipo, setTipo] = createSignal<TipoDeViagem>("ida");
+@@ -20,6 +23,7 @@ function ReservaDePassagem() {
+   const [tipo, setTipo] = createSignal<TipoDeViagem>(TIPOS_DE_VIAGEM.ida);
    const [ida, setIda] = createSignal(hoje());
    const [volta, setVolta] = createSignal(hoje());
 +  const [dias, setDias] = createSignal("0");
    const [situacao, setSituacao] = createSignal("");
    // O envio em andamento, que ignora o reenvio.
    let controlador: AbortController | undefined;
-@@ -37,8 +41,11 @@ function ReservaDePassagem() {
+@@ -38,8 +42,11 @@ function ReservaDePassagem() {
      idaEVolta() ? erroDaOrdem(ida(), volta()) : null,
    );
    const erroNaVolta = () => erroVolta() ?? erroOrdem();
@@ -51,7 +51,7 @@ index ca8d53b..d0e05fa 100644
    );
  
    // Com as duas datas válidas, a ida que passa da volta empurra a volta
-@@ -49,6 +56,31 @@ function ReservaDePassagem() {
+@@ -50,6 +57,31 @@ function ReservaDePassagem() {
      const dataDeVolta = parsearData(volta());
      if (idaEVolta() && dataDeIda && dataDeVolta && dataDeIda > dataDeVolta)
        setVolta(somarDias(dataDeIda, 1) ?? volta());
@@ -83,16 +83,16 @@ index ca8d53b..d0e05fa 100644
    }
  
    // O clique durante o envio é ignorado; editar não cancela o envio, e a
-@@ -78,7 +110,7 @@ function ReservaDePassagem() {
+@@ -79,7 +111,7 @@ function ReservaDePassagem() {
            <select
              name="tipo"
              value={tipo()}
 -            onChange={(e) => setTipo(e.currentTarget.value as TipoDeViagem)}
 +            onChange={(e) => tratarTipo(e.currentTarget.value as TipoDeViagem)}
            >
-             <option value="ida">Só ida</option>
-             <option value="ida-e-volta">Ida e volta</option>
-@@ -97,20 +129,45 @@ function ReservaDePassagem() {
+             <option value={TIPOS_DE_VIAGEM.ida}>Só ida</option>
+             <option value={TIPOS_DE_VIAGEM.idaEVolta}>Ida e volta</option>
+@@ -98,20 +130,45 @@ function ReservaDePassagem() {
          </label>
          <Show when={erroIda()}>{(erro) => <p class="erro">{erro()}</p>}</Show>
  

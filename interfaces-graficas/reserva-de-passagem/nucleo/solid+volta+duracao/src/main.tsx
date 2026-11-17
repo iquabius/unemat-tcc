@@ -2,6 +2,7 @@ import { createMemo, createSignal, onCleanup, Show } from "solid-js";
 import { render } from "solid-js/web";
 import {
   MENSAGENS,
+  TIPOS_DE_VIAGEM,
   confirmacaoDaReserva,
   diasEntreDatas,
   enviarReserva,
@@ -19,7 +20,7 @@ import { hospedar } from "../../../../pagina";
 import "../../../estilo.css";
 
 function ReservaDePassagem() {
-  const [tipo, setTipo] = createSignal<TipoDeViagem>("ida");
+  const [tipo, setTipo] = createSignal<TipoDeViagem>(TIPOS_DE_VIAGEM.ida);
   const [ida, setIda] = createSignal(hoje());
   const [volta, setVolta] = createSignal(hoje());
   const [dias, setDias] = createSignal("0");
@@ -32,7 +33,7 @@ function ReservaDePassagem() {
 
   // Cada erro é um valor derivado: recalcula só quando os sinais que ele lê
   // se alteram, e atualiza só os pontos da tela que o leem.
-  const idaEVolta = () => tipo() === "ida-e-volta";
+  const idaEVolta = () => tipo() === TIPOS_DE_VIAGEM.idaEVolta;
   const erroIda = createMemo(() => erroDaData(ida()));
   const erroVolta = createMemo(() =>
     idaEVolta() ? erroDaData(volta()) : null,
@@ -112,8 +113,8 @@ function ReservaDePassagem() {
             value={tipo()}
             onChange={(e) => tratarTipo(e.currentTarget.value as TipoDeViagem)}
           >
-            <option value="ida">Só ida</option>
-            <option value="ida-e-volta">Ida e volta</option>
+            <option value={TIPOS_DE_VIAGEM.ida}>Só ida</option>
+            <option value={TIPOS_DE_VIAGEM.idaEVolta}>Ida e volta</option>
           </select>
         </label>
 
