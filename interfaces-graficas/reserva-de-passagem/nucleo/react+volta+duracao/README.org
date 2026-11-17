@@ -248,3 +248,14 @@ tratadores e para os valores da renderização dentro deles.
   no meio, sem que um cenário da especificação os acusasse.
 - O =aria-describedby= condicional aqui e fixo no Web Component, os
   dois lidos na base da integração.
+
+* Mudança: o tipo da viagem sai do domínio
+
+  Em 2026-11-17, a mesma troca da pasta da primeira rodada: os
+  literais "ida" e "ida-e-volta" do tipo da viagem passaram a
+  =TIPOS_DE_VIAGEM.ida= e =TIPOS_DE_VIAGEM.idaEVolta=, nas quatro
+  trocas de lá e, aqui, também na comparação do =tratarTipo=, cinco ao
+  todo. A receita, o que se fez e as fontes estão em
+  [[file:../react/README.org][../react/README.org]], seção
+  "Mudança: o tipo da viagem sai do domínio". Conformidade desta pasta:
+  36 de 36, e as capturas ficaram iguais às versionadas.

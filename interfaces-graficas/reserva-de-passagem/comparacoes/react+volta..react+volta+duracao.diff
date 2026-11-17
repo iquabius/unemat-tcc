@@ -10,12 +10,12 @@ index 5443d7c..1d2616f 100644
    "type": "module",
    "description": "Reserva de Passagem em React (propagação por re-renderização)",
 diff --git a/react+volta/src/main.tsx b/react+volta+duracao/src/main.tsx
-index fe2c9d3..f8d988f 100644
+index 75d7999..707b8d0 100644
 --- a/react+volta/src/main.tsx
 +++ b/react+volta+duracao/src/main.tsx
-@@ -3,13 +3,16 @@ import { createRoot } from "react-dom/client";
- import {
+@@ -4,13 +4,16 @@ import {
    MENSAGENS,
+   TIPOS_DE_VIAGEM,
    confirmacaoDaReserva,
 +  diasEntreDatas,
    enviarReserva,
@@ -30,15 +30,15 @@ index fe2c9d3..f8d988f 100644
    type TipoDeViagem,
  } from "../../../dominio";
  import { hospedar } from "../../../../pagina";
-@@ -19,6 +22,7 @@ function ReservaDePassagem() {
-   const [tipo, setTipo] = useState<TipoDeViagem>("ida");
+@@ -20,6 +23,7 @@ function ReservaDePassagem() {
+   const [tipo, setTipo] = useState<TipoDeViagem>(TIPOS_DE_VIAGEM.ida);
    const [ida, setIda] = useState(hoje);
    const [volta, setVolta] = useState(hoje);
 +  const [dias, setDias] = useState("0");
    const [situacao, setSituacao] = useState("");
    // O envio em andamento, que ignora o reenvio.
    const controlador = useRef<AbortController | null>(null);
-@@ -32,7 +36,8 @@ function ReservaDePassagem() {
+@@ -33,7 +37,8 @@ function ReservaDePassagem() {
    const erroVolta = idaEVolta ? erroDaData(volta) : null;
    const erroOrdem = idaEVolta ? erroDaOrdem(ida, volta) : null;
    const erroNaVolta = erroVolta ?? erroOrdem;
@@ -48,7 +48,7 @@ index fe2c9d3..f8d988f 100644
  
    // Com as duas datas válidas, a ida que passa da volta empurra a volta
    // para o dia seguinte, se ele couber no formato.
-@@ -40,8 +45,37 @@ function ReservaDePassagem() {
+@@ -41,8 +46,37 @@ function ReservaDePassagem() {
      setIda(texto);
      const dataDeIda = parsearData(texto);
      const dataDeVolta = parsearData(volta);
@@ -72,7 +72,7 @@ index fe2c9d3..f8d988f 100644
 +  // O idaEVolta desta renderização ainda é o do tipo de antes.
 +  function tratarTipo(novoTipo: TipoDeViagem) {
 +    setTipo(novoTipo);
-+    if (novoTipo === "ida-e-volta") recalcularDias(ida, volta);
++    if (novoTipo === TIPOS_DE_VIAGEM.idaEVolta) recalcularDias(ida, volta);
 +  }
 +
 +  function tratarVolta(texto: string) {
@@ -88,16 +88,16 @@ index fe2c9d3..f8d988f 100644
    }
  
    // O clique durante o envio é ignorado; editar não cancela o envio, e a
-@@ -71,7 +105,7 @@ function ReservaDePassagem() {
+@@ -72,7 +106,7 @@ function ReservaDePassagem() {
            <select
              name="tipo"
              value={tipo}
 -            onChange={(e) => setTipo(e.target.value as TipoDeViagem)}
 +            onChange={(e) => tratarTipo(e.target.value as TipoDeViagem)}
            >
-             <option value="ida">Só ida</option>
-             <option value="ida-e-volta">Ida e volta</option>
-@@ -90,18 +124,41 @@ function ReservaDePassagem() {
+             <option value={TIPOS_DE_VIAGEM.ida}>Só ida</option>
+             <option value={TIPOS_DE_VIAGEM.idaEVolta}>Ida e volta</option>
+@@ -91,18 +125,41 @@ function ReservaDePassagem() {
          </label>
          {erroIda && <p className="erro">{erroIda}</p>}
  
