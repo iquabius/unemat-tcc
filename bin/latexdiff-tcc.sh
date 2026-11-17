@@ -90,7 +90,8 @@
 # e, da tabela apagada, o tabular com um %DIFAUXCMD dentro, que ele
 # deixa no comentário; o que o envolvia não volta. Os outros filtros não
 # procuram o float no .tex: o que eles decidem é o que mudou, que só a
-# comparação tem; o do glossário lê os dois glossario.tex inteiros (abaixo).
+# comparação tem (docs/processo/decisoes-dos-filtros-do-latexdiff.md); o
+# do glossário lê os dois glossario.tex inteiros (abaixo).
 #
 # A moldura do float novo ou apagado (figura, tabela, listagem sem par) é
 # uma só, a MOLDURA do bin/figura-no-latexdiff.py: a linha tracejada das

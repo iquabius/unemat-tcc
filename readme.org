@@ -642,7 +642,8 @@
    porque o =latexdiff= abre um bloco dentro de um float e o fecha fora
    dele. O docstring do módulo traz as regras, e o
    =bin/test_saida_do_latexdiff.py=, os casos. O que os filtros decidem
-   é quase sempre o que mudou, que só a saída tem; o
+   é quase sempre o que mudou, que só a saída tem
+   (=docs/processo/decisoes-dos-filtros-do-latexdiff.md=); o
    =bin/listagem-no-latexdiff.py= e o =bin/tabela-no-latexdiff.py=
    procuram também no =.tex= velho, pelo =\label= do float, o que o
    comentário do =latexdiff= perde da versão velha: as linhas vazias

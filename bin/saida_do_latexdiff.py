@@ -46,7 +46,7 @@ tcc-439w):
 
 O latexdiff não diz de que posição do .tex velho ou do novo veio cada
 trecho da saída, e o que um filtro decide é quase sempre o que mudou,
-que só a saída tem.
+que só a saída tem (docs/processo/decisoes-dos-filtros-do-latexdiff.md).
 O que a saída perde do conteúdo de uma ilustração, o filtro o procura no
 .tex de um dos lados pelo \\label do float: rotulo_do_float() dá o
 rótulo do float em que está uma posição da saída, e float_na_fonte(), o

@@ -189,7 +189,10 @@ Em `docs/processo/`, o projeto e as ferramentas:
   das regras;
 - `origem-da-classe-latex.md` (Referência): de onde veio a classe
   LaTeX do documento, a `inf-ufg` da UFG, copiada de
-  https://gitlab.com/fernandodsf/TCC, e os ajustes à ABNT de 2026.
+  https://gitlab.com/fernandodsf/TCC, e os ajustes à ABNT de 2026;
+- `decisoes-dos-filtros-do-latexdiff.md` (Referência): que decisões dos
+  filtros do latexdiff em `bin/` saem do `.tex` velho ou do novo, e
+  como se casa a posição da saída com a da fonte.
 
 Registros da avaliação: `docs/avaliacao/<rodada>-<interface>/`.
 Decisões: `docs/adr/`.
