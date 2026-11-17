@@ -478,6 +478,16 @@ MOLDURA = r"""%DIF MOLDURA (bin/figura-no-latexdiff.py)
     \centering\DIFmovidanome{#1}~\getrefnumber{#2} -- #3\par
   \fi
   \endgroup}
+% O fim da ilustração movida, no lugar velho, depois do \end do float
+% comentado: o mesmo \intextsep que a legenda abre antes dela, para o
+% parágrafo seguinte não vir logo depois da "Fonte:". O \@doendpe, o do
+% fim de uma lista, deixa sem recuo o texto que continua o parágrafo da
+% ilustração; quando a versão nova tem ali um parágrafo novo, o filtro
+% põe um \par, que o desfaz, como a linha em branco depois de uma
+% lista: logo depois do \DIFmovidafim ou, com texto apagado antes da
+% linha em branco, no começo dela.
+\providecommand{\DIFmovidafim}{%
+  \par\addvspace{\intextsep}\csname @doendpe\endcsname}
 %DIF FIM DA MOLDURA
 """
 

@@ -1129,6 +1129,76 @@ class MovidasComCaption(Latexdiff):
         aux = (self.dir / "latexdiff.aux").read_text(encoding="utf-8")
         self.assertEqual(aux.count("\\@writefile{lof}"), 1, aux)
 
+    def test_espaco_depois_do_lugar_velho(self):
+        # A tabela é a última do lugar velho: do "b" da linha dela ao
+        # "Texto dois.", o entrelinhamento (12pt no article) e o
+        # \intextsep do \DIFmovidafim (12pt menos 2pt de encolhimento).
+        self.compila(vezes=2, motor="lualatex")
+        html = subprocess.run(HOST + ["pdftotext", "-f", "1", "-l", "1", "-bbox",
+                                      str(self.dir / "latexdiff.pdf"), "-"],
+                              capture_output=True, text=True, check=True).stdout
+        palavras = [(float(x), float(y), w) for x, y, w in re.findall(
+            r'<word xMin="([\d.]+)" yMin="([\d.]+)"[^>]*>([^<]*)</word>', html)]
+        i = next(i for i, (_, _, w) in enumerate(palavras) if w == "dois.")
+        b = next(y for _, y, w in reversed(palavras[:i]) if w == "b")
+        self.assertGreaterEqual(palavras[i][1] - b, 12 + 10)
+        # O "Texto dois." abre um parágrafo novo nas duas versões, e
+        # leva o recuo: o \par depois do \DIFmovidafim desfaz o
+        # \@doendpe.
+        margem = min(x for x, _, w in palavras if w.startswith("palavra"))
+        self.assertGreater(palavras[i - 1][0] - margem, 5)
+
+
+class MovidasNoMeioDoParagrafo(Latexdiff):
+    """As ilustrações sem linha em branco antes da figura nem depois da
+    tabela: na versão nova, o "Texto dois." continua o parágrafo do
+    "Texto um."; na velha, as linhas em branco entre os floats já
+    fecham esse parágrafo, mas ficam dentro do bloco apagado e não
+    contam. No lugar velho, ele sai sem recuo, depois do espaço do
+    \\DIFmovidafim, como na nova."""
+    CASO = (movidas(True).replace("Texto um.\n\n", "Texto um.\n")
+            .replace("\\end{table}\n\nTexto dois.", "\\end{table}\nTexto dois."),
+            movidas(False).replace("Texto um.\n\nTexto dois.", "Texto um.\nTexto dois."))
+
+    def test_continuacao_sem_recuo(self):
+        self.compila(vezes=2, motor="lualatex")
+        html = subprocess.run(HOST + ["pdftotext", "-f", "1", "-l", "1", "-bbox",
+                                      str(self.dir / "latexdiff.pdf"), "-"],
+                              capture_output=True, text=True, check=True).stdout
+        palavras = [(float(x), w) for x, w in
+                    re.findall(r'<word xMin="([\d.]+)"[^>]*>([^<]*)</word>', html)]
+        inicio = [x for (x, w), (_, w2) in zip(palavras, palavras[1:])
+                  if w == "Texto" and w2 == "dois."]
+        self.assertEqual(len(inicio), 1, palavras)
+        # A margem é a menor posição das palavras do parágrafo, que
+        # passam de uma linha; o "Texto" de "Texto dois." começa nela.
+        margem = min(x for x, w in palavras if w.startswith("palavra"))
+        self.assertAlmostEqual(inicio[0], margem, delta=.5)
+
+
+class MovidasComAQuebraRemovida(MovidasNoMeioDoParagrafo):
+    """A versão velha tinha uma linha em branco depois das ilustrações, e
+    a nova continua o parágrafo do "Texto um.": a linha em branco é só
+    do bloco apagado, e o "Texto dois." sai sem recuo, como na nova."""
+    CASO = (movidas(True).replace("Texto um.\n\n", "Texto um.\n"),
+            MovidasNoMeioDoParagrafo.CASO[1])
+
+
+class MovidasComAFonteEAQuebraRemovida(Latexdiff):
+    """A tabela termina na "Fonte:", em modo horizontal, como as
+    ilustrações do TCC, e só a versão velha tinha a linha em branco
+    depois dela: o ¶ do bin/marcar-quebras.py sai depois da "Fonte:",
+    antes do \\par do \\DIFmovidafim, que o apagaria."""
+    CASO = tuple(lado.replace("\\end{table}", "Fonte: o autor.\n\\end{table}")
+                 for lado in MovidasComAQuebraRemovida.CASO)
+
+    def test_pilcrow_depois_da_fonte(self):
+        self.compila(vezes=2, motor="lualatex")
+        texto = subprocess.run(
+            HOST + ["pdftotext", "-f", "1", "-l", "1", str(self.dir / "latexdiff.pdf"), "-"],
+            capture_output=True, text=True, check=True).stdout
+        self.assertIn("Fonte: o autor. ¶", texto)
+
 
 class MovidasNaMesmaPagina(Latexdiff):
     """As três mudam de lugar dentro da mesma página: as abas dizem
