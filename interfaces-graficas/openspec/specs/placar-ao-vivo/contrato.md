@@ -28,9 +28,15 @@ conexão.
 - **Solid**: *signals* para os cinco.
 
 No bolão, o painel deve guardar os palpites editados por código de jogo,
-num `Record<string, Gols>` indexado pelo código, a forma do `Palpites`
-do domínio, como o lote, e não num `Map` (ADR 0048).
-Com filtro, guarda os jogos que o último pedido devolveu.
+num `Record<string, Gols>` indexado pelo código, como o lote, e não num
+`Map` (ADR 0048). O `Palpites` do domínio, que o `totalDoBolao` recebe,
+é esse tipo com `Readonly`.
+
+- **Web Component**: altera o `Record` no lugar a cada edição.
+- **Lit**, **React** e **Solid**: trocam o `Record` por uma cópia a cada
+  edição.
+
+Com filtro, o painel deve guardar os jogos que o último pedido devolveu.
 
 ## Derivado
 
