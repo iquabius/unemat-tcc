@@ -289,10 +289,19 @@ PREAMBULO = r"""%DIF LISTAGENS ALTERADAS (bin/listagem-no-latexdiff.py)
         \def\DIFlst@esq{\dimexpr.3pt-\DIFlst@folga\relax}%
         \def\DIFlst@dir{\dimexpr\wd\DIFlst@caixa+\DIFlst@folga-.3pt\relax}%
       \fi
-      \draw[DIFlstremocao,draw=\DIFlst@caixacor] (\DIFlst@esq,\DIFlst@topo) -- (\DIFlst@esq,\DIFlst@base)
-        \ifnum\DIFlst@abaixo=0 -- \fi (\DIFlst@dir,\DIFlst@base)
-        -- (\DIFlst@dir,\DIFlst@topo)
-        \ifnum\DIFlst@acima=0 -- (\DIFlst@esq,\DIFlst@topo)\fi;
+      % A caixa fechada em cima começa embaixo à esquerda, para os traços
+      % se juntarem no canto de cima, e a fechada também embaixo fecha
+      % com cycle: o caminho que acaba onde começou deixa ali um entalhe
+      % de meio traço.
+      \ifnum\DIFlst@acima=0
+        \draw[DIFlstremocao,draw=\DIFlst@caixacor] (\DIFlst@esq,\DIFlst@base)
+          -- (\DIFlst@esq,\DIFlst@topo) -- (\DIFlst@dir,\DIFlst@topo)
+          -- (\DIFlst@dir,\DIFlst@base) \ifnum\DIFlst@abaixo=0 -- cycle\fi;
+      \else
+        \draw[DIFlstremocao,draw=\DIFlst@caixacor] (\DIFlst@esq,\DIFlst@topo) -- (\DIFlst@esq,\DIFlst@base)
+          \ifnum\DIFlst@abaixo=0 -- \fi (\DIFlst@dir,\DIFlst@base)
+          -- (\DIFlst@dir,\DIFlst@topo);
+      \fi
       % A aba da listagem sem par, no canto de fora da primeira caixa; a
       % que continua na outra página abre sem ela.
       \ifDIFlst@abapendente
