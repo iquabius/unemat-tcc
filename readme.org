@@ -322,8 +322,8 @@
 
    - de um comentário no fim da linha do arquivo, que o include tira com =-r= e
      reconhece pelo =-l=, escrito na sintaxe de comentário da linguagem
-     (={/* (ref:%s) */}= dentro do JSX, =<!-- (ref:%s) -->= fora do =<script>=),
-     um formato só por include:
+     (em 2026-11-16, só o =// (ref:%s)= da listagem do =var3-rxjs.mjs=, em
+     JavaScript), um formato só por include:
 
      #+begin_example
      return () => clearInterval(intervalo); // (ref:linha-react-limpeza)
