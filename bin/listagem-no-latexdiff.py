@@ -84,6 +84,8 @@ import sys
 from io import StringIO
 from pathlib import Path
 
+from saida_do_latexdiff import VERB
+
 BIN = Path(__file__).resolve().parent
 SRC_CODE = BIN.parent / "texto/latex/src_code.sty"
 USEMINTEDSTYLE = re.compile(r"(?m)^\\usemintedstyle\{([^{}\n]+)\}")
@@ -577,7 +579,7 @@ def varrer(corpo):
     O comando começa na barra que não está escapada por outra, nem num
     comentário (do % não escapado ao fim da linha), nem num código em
     linha (\\verb, \\Verb, \\lstinline, \\mintinline, pelo VERB do
-    bin/figura-no-latexdiff.py), nem num ambiente literal depois do
+    bin/saida_do_latexdiff.py), nem num ambiente literal depois do
     \\begin, até o fim do \\end de fim_literal(). Cada trecho literal vai
     do \\begin ao fim do \\end; o \\begin sem \\end não abre trecho, e o
     que vem depois dele se varre como o resto. O que se pergunta sobre uma posição (se
@@ -592,7 +594,7 @@ def varrer(corpo):
             comentarios.add(i)
             continue
         comandos.add(i)
-        if v := figura().VERB.match(corpo, i):
+        if v := VERB.match(corpo, i):
             k = v.end()
         elif (m := INICIO_LITERAL.match(corpo, i)) and (
                 f := fim_literal(m[1]).search(corpo, m.end())):

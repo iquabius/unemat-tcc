@@ -628,7 +628,8 @@
    =bin/figura-no-latexdiff.py= trabalham em pastas temporárias, que apagam ao sair): o PDF
    =latexdiff-ao-vivo.pdf=, a compilação em =build/= e os logs
    =emacs.log=, =latexdiff.log=, =latexmk.log= e =troca.log=, o da troca
-   da BASE. A exceção é o bytecode do =bin/marcar-quebras.py=, que o
+   da BASE. A exceção é o bytecode do =bin/saida_do_latexdiff.py=, que
+   os filtros importam, o do =bin/marcar-quebras.py=, que o
    =bin/figura-no-latexdiff.py= carrega, e o do próprio
    =bin/figura-no-latexdiff.py=, que o =bin/listagem-no-latexdiff.py=,
    o =bin/tabela-no-latexdiff.py= e o =bin/movida-no-latexdiff.py=
