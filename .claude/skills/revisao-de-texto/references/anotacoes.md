@@ -128,7 +128,8 @@ nos controles".
   `\DIFaddbegin`, fora do `\DIFadd`, e compilam.
 - O trecho que só ganhou o realce sai no PDF do latexdiff sem marca de
   mudança e em laranja, salvo o de uma ou duas palavras (abaixo). O
-  `bin/latexdiff-tcc.sh` troca cada `\realce{X}` por dois marcadores antes
+  `bin/latexdiff-tcc.sh` troca cada `\realce{X}` fora de comentário e fora
+  de outro `\realce` por dois marcadores antes
   do latexdiff (`bin/realce-no-latexdiff.py`), e as palavras de X entram
   no latexdiff como palavras; depois, devolve `\realce{X}` onde X saiu sem
   marca. Se uma palavra de X mudou, o trecho sai com as marcas do
