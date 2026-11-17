@@ -544,7 +544,12 @@
    mesmos lugares: a moldura e a aba flutuam por cima, e a da listagem
    fica no lugar do quadro do =minted=; a linha longa que o =minted=
    deixaria passar da margem, a listagem do filtro a quebra
-   (=breaklines=), e a quebra ainda muda a altura. A apagada, que volta
+   (=breaklines=), e a quebra ainda muda a altura. O tamanho da fonte e
+   a altura das linhas da listagem do filtro vêm do =\setminted= global
+   (o de uma linguagem não conta), que ele lê numa lista interna do
+   =minted= 3; sem ela, a listagem sai no
+   tamanho do texto, e o filtro avisa no stderr quando o =minted.sty=
+   que o =kpsewhich= acha não a traz. A apagada, que volta
    fora do float, abre o lugar da folga (pedidos do autor de
    2026-11-16), e a figura apagada, também o do traço, que passa metade
    para fora da folga em cima e embaixo. O =MesmaAlturaComESemOLatexdiff= de

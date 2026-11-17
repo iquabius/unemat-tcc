@@ -58,10 +58,13 @@ texto/latex/src_code.sty, que o pygments-styles do .venv traz (setup.org,
 "O estilo das listagens"); sem o Pygments, o estilo ou o
 \\usemintedstyle, o .tex sai como veio, com um aviso no stderr; sem o
 latexminted no PATH, vale o Pygments que se importar, com outro aviso.
-A fonte e, no par, a moldura repetem, escritas aqui, as do \\setminted
-do mesmo arquivo; a quebra das linhas longas (breaklines) é deste
-filtro, e a margem esquerda cresce para as duas colunas de números do
-par, ou para a única da listagem sem par. A listagem cujo minted tem
+No par, a moldura repete, escrita aqui, o framesep do \\setminted do
+mesmo arquivo; o tamanho da fonte e a altura das linhas, a listagem lê
+do \\setminted global do documento, onde o minted 3 o guarda, e com um
+minted.sty que não o guarda ali sai no tamanho do texto, com outro
+aviso. A quebra das linhas longas (breaklines) é deste filtro, e a
+margem esquerda cresce para as duas colunas de números do par, ou para
+a única da listagem sem par. A listagem cujo minted tem
 opções, ou cuja linguagem não tem lexer no Pygments, fica como veio: a
 listagem montada aqui não leva as opções. O par com opções num dos dois
 minted não se compara, e cada lado segue como listagem sem par. Duas
@@ -77,6 +80,7 @@ import difflib
 import itertools
 import re
 import shutil
+import subprocess
 import sys
 from io import StringIO
 from pathlib import Path
@@ -185,6 +189,32 @@ PREAMBULO = r"""%DIF LISTAGENS ALTERADAS (bin/listagem-no-latexdiff.py)
 \newlength\DIFlst@numsep \DIFlst@numsep=1pt
 \newif\ifDIFlst@unica
 \newif\ifDIFlst@abapendente
+% O tamanho da fonte e a altura das linhas do \setminted global do
+% documento (hoje, o do texto/latex/src_code.sty), para a listagem do
+% filtro, comparada ou sem par, sair como as outras: o minted 3 guarda as
+% opções de fancyvrb do \setminted, como "fontsize={\footnotesize},", em
+% \minted@fvoptlist@global. As outras ficam de fora porque a moldura, os
+% números e as margens (frame, framesep, linenos, xleftmargin) são os da
+% listagem do filtro. Só o \setminted global: o de uma linguagem
+% (\setminted[js]) não se lê, e sem o minted 3 a listagem sai no tamanho
+% do texto, com o aviso de minted_sem_setminted().
+\def\DIFlst@fontsize{fontsize}
+\def\DIFlst@baselinestretch{baselinestretch}
+% A entrada vai inteira ao \fvset, e não "chave={valor}": a chave sem
+% valor ("baselinestretch,") tem o padrão do fancyvrb (auto), que o
+% valor vazio trocaria pelo espaçamento simples.
+\def\DIFlst@opcaodocodigo#1{\DIFlst@opcaodocodigo@i#1=\@nil{#1}}
+\def\DIFlst@opcaodocodigo@i#1=#2\@nil#3{%
+  \def\DIFlst@chave{#1}%
+  \ifx\DIFlst@chave\DIFlst@fontsize\fvset{#3}\fi
+  \ifx\DIFlst@chave\DIFlst@baselinestretch\fvset{#3}\fi}
+\def\DIFlst@opcoesdocodigo{%
+  \ifcsname minted@fvoptlist@global\endcsname
+    \expandafter\let\expandafter\DIFlst@lista@codigo
+      \csname minted@fvoptlist@global\endcsname
+    \expandafter\forcsvlist\expandafter\DIFlst@opcaodocodigo
+      \expandafter{\DIFlst@lista@codigo}%
+  \fi}
 % A coluna de cada número cabe três algarismos; a margem esquerda, as duas
 % colunas, a do sinal e o numbersep. Os números de antes encostam à
 % direita e os de depois à esquerda da divisa entre as colunas, como os
@@ -438,16 +468,37 @@ def wheel_do_minted():
     return None if mais_novo is None else str(mais_novo)
 
 
+def minted_sem_setminted():
+    """True quando o minted.sty que o kpsewhich acha não guarda o
+    \\setminted em \\minted@fvoptlist@... (o minted 3 guarda), de onde a
+    listagem lê o tamanho da fonte e a altura das linhas; False com ele,
+    e também sem o kpsewhich ou sem o minted.sty, que não dizem nada."""
+    kpsewhich = shutil.which("kpsewhich")
+    if kpsewhich is None:
+        return False
+    caminho = subprocess.run([kpsewhich, "minted.sty"], capture_output=True,
+                             text=True).stdout.strip()
+    if not caminho:
+        return False
+    texto = Path(caminho).read_text(encoding="utf-8", errors="replace")
+    return "minted@fvoptlist@" not in texto
+
+
 def carregar_pygments():
     """(get_lexer_by_name, formatador) do Pygments, ou None sem ele. O
     Pygments é o do minted, o que pinta as outras listagens do PDF; o
     .venv entra no caminho, como no PYTHONPATH do latexmkrc, pelo estilo do
     pygments-styles. Sem o latexminted, vale o Pygments que se importar,
-    com um aviso no stderr."""
+    com um aviso no stderr; com um minted.sty que não guarda o \\setminted
+    onde a listagem o lê, sai outro."""
     wheel = wheel_do_minted()
     if wheel is None:
         print("listagem-no-latexdiff.py: sem o Pygments do latexminted; as "
               "cores podem não ser as do minted", file=sys.stderr)
+    if minted_sem_setminted():
+        print("listagem-no-latexdiff.py: o minted.sty não guarda o \\setminted "
+              "onde a listagem o lê (minted 3); as listagens saem no tamanho "
+              "do texto", file=sys.stderr)
     for caminho in (site_do_venv(BIN), wheel):  # o último vai à frente
         if caminho is not None and caminho not in sys.path:
             sys.path.insert(0, caminho)
@@ -635,8 +686,9 @@ def verbatim(nome, linhas, tok_velho, tok_novo, formatador, alvo=None,
                       f"{{{marca}}}{{{ord(sinal)}}}{{{sentido}}}%")
         tokens = tok_velho[i] if i is not None else tok_novo[j]
         codigo.append(pintar(formatador, tokens, trechos) or r"\relax{}")
+    partes.append("\\csname DIFlst@opcoesdocodigo\\endcsname%")
     partes.append(
-        "\\begin{Verbatim}[commandchars=\\\\\\{\\},fontsize=\\footnotesize,numbers=left,"
+        "\\begin{Verbatim}[commandchars=\\\\\\{\\},numbers=left,"
         "xleftmargin=\\csname DIFlst@margem\\endcsname,"
         "xrightmargin=\\csname DIFlst@folga\\endcsname,"
         "numbersep=\\csname DIFlst@numsep\\endcsname,"

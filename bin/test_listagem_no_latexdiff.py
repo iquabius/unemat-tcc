@@ -374,6 +374,19 @@ class Listagens(unittest.TestCase):
             with mock.patch.object(ld.shutil, "which", return_value=None):
                 self.assertIsNone(ld.wheel_do_minted())
 
+    def test_minted_sem_setminted_so_sem_a_lista_do_minted_3(self):
+        with tempfile.TemporaryDirectory() as pasta:
+            sty = Path(pasta) / "minted.sty"
+            pedidos = mock.Mock(return_value=mock.Mock(stdout=f"{sty}\n"))
+            with mock.patch.object(ld.shutil, "which", return_value="kpsewhich"), \
+                    mock.patch.object(ld.subprocess, "run", pedidos):
+                sty.write_text("\\csname minted@fvoptlist@global\\endcsname", encoding="utf-8")
+                self.assertFalse(ld.minted_sem_setminted())
+                sty.write_text("\\ProvidesPackage{minted}[2017/07/19 v2.5]", encoding="utf-8")
+                self.assertTrue(ld.minted_sem_setminted())
+            with mock.patch.object(ld.shutil, "which", return_value=None):
+                self.assertFalse(ld.minted_sem_setminted())
+
     def test_linha_que_abre_o_bloco_reindentado_fica_sem_faixa(self):
         # A regra do protótipo que estendia a faixa à linha que causou o
         # recuo ficou de fora: a faixa é só das linhas comuns.

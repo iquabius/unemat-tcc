@@ -1430,17 +1430,19 @@ class MolduraDaTabela(unittest.TestCase):
         self.assertNotIn("Overfull", log)
 
 
-def tres_floats(conteudo):
+def tres_floats(conteudo, preambulo=""):
     """Um documento da unemat-comp.cls com a figura, o código e a tabela,
     cada um com a legenda e a fonte; sem o conteúdo, só as legendas e as
-    fontes, que o latexdiff não marca quando o conteúdo entra."""
+    fontes, que o latexdiff não marca quando o conteúdo entra. O
+    preâmbulo vai antes do \\begin{document}."""
     figura = ("\\begin{tikzpicture}\\draw (0,0) rectangle (3,1.5);\\end{tikzpicture}\n"
               if conteudo else "")
     codigo = ("\\begin{minted}[]{js}\nfor (let i = 0; i < n; i++) {\n  f(i);\n}\n"
               "\\end{minted}\n" if conteudo else "")
     tabela = ("\\begin{tabular}{ll}\n\\hline\nModelo & Exemplo \\\\\n\\hline\n"
               "Imperativo & for \\\\\n\\hline\n\\end{tabular}\n" if conteudo else "")
-    return ("\\documentclass[relatorio]{unemat-comp}\n\\begin{document}\nTexto antes.\n\n"
+    return ("\\documentclass[relatorio]{unemat-comp}\n"
+            f"{preambulo}\\begin{{document}}\nTexto antes.\n\n"
             "\\begin{figure}[h]\n\\caption{Legendafig da figura.}\n\\centering\n"
             f"{figura}\\fonte{{elaborado pelo autor.}}\n\\end{{figure}}\n\n"
             "\\begin{listing}[h]\n\\caption{Legendalst da listagem.}\n"
@@ -1461,13 +1463,15 @@ class MesmaAlturaComESemOLatexdiff(unittest.TestCase):
     realce delas pelo latexdiff muda a altura da linha, e não é da
     moldura."""
 
+    PREAMBULO = ""
+
     @classmethod
     def setUpClass(cls):
         tmp = tempfile.TemporaryDirectory()
         cls.addClassCleanup(tmp.cleanup)
         cls.dir = Path(tmp.name)
-        (cls.dir / "velho.tex").write_text(tres_floats(False), encoding="utf-8")
-        (cls.dir / "novo.tex").write_text(tres_floats(True), encoding="utf-8")
+        (cls.dir / "velho.tex").write_text(tres_floats(False, cls.PREAMBULO), encoding="utf-8")
+        (cls.dir / "novo.tex").write_text(tres_floats(True, cls.PREAMBULO), encoding="utf-8")
 
     def distancias(self, nome, motor):
         pdf = subprocess.run(
@@ -1493,7 +1497,8 @@ class MesmaAlturaComESemOLatexdiff(unittest.TestCase):
                       "\\DIFmolduradatabela{DIFmolduranova}{tabela nova}"):
             self.assertIn(marca, texto)
         (self.dir / f"diff-{motor}.tex").write_text(latexdiff.stdout, encoding="utf-8")
-        (self.dir / f"novo-{motor}.tex").write_text(tres_floats(True), encoding="utf-8")
+        (self.dir / f"novo-{motor}.tex").write_text(tres_floats(True, self.PREAMBULO),
+                                                     encoding="utf-8")
         sem = self.distancias(f"novo-{motor}", motor)
         com = self.distancias(f"diff-{motor}", motor)
         self.assertEqual(sorted(sem), ["Legendafig", "Legendalst", "Legendatab"])
@@ -1505,6 +1510,14 @@ class MesmaAlturaComESemOLatexdiff(unittest.TestCase):
 
     def test_pdflatex(self):
         self.mesma_altura("pdflatex")
+
+
+class MesmaAlturaComOutroSetminted(MesmaAlturaComESemOLatexdiff):
+    """A mesma altura com outro tamanho de fonte e outra altura de linha no
+    \\setminted do documento: a listagem do latexdiff lê os dois do
+    \\setminted, e não do texto/latex/src_code.sty de hoje."""
+
+    PREAMBULO = "\\setminted{fontsize=\\scriptsize,baselinestretch=1.3}\n"
 
 
 del Latexdiff
