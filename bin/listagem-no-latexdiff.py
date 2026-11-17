@@ -37,8 +37,8 @@ moldura do minted, com a aba "listagem apagada" na margem
 direita. A moldura é a MOLDURA do bin/figura-no-latexdiff.py, a mesma
 da figura e da tabela: a linha tracejada das linhas apagadas, da margem
 esquerda do texto à direita, com os números dentro, e com a folga do
-minted entre ela e os números, e entre ela e o código (escolhas do
-autor em 2026-11-16). A listagem nova sem par e com código, inteira ou
+minted, menos o traço, entre ela e os números, e entre ela e o código
+(escolhas do autor em 2026-11-16). A listagem nova sem par e com código, inteira ou
 a nova do par que não se compara, sai do mesmo jeito, nas cores das
 linhas acrescentadas, em verde também no pdflatex: o número de depois,
 o fundo verde claro, a moldura verde e a aba "listagem nova". A nova
@@ -157,6 +157,18 @@ PREAMBULO = r"""%DIF LISTAGENS ALTERADAS (bin/listagem-no-latexdiff.py)
 \newsavebox\DIFlst@antes
 \newdimen\DIFlst@topo
 \newdimen\DIFlst@base
+% O contorno fino da faixa do recuo e da caixinha do "Antes", e não o da
+% moldura, que dos dois lados quase cobriria a faixa e tomaria a folga
+% do "Antes", com o passo do tracejado da moldura na proporção dele para
+% \DIFmolduraespessura; os lados ficam por dentro, meio traço para
+% dentro. E a largura da faixa.
+\def\DIFlst@contorno{.3pt}
+\tikzset{DIFlstfino/.style={DIFlstremocao,line width=\DIFlst@contorno,
+    dash pattern=on \DIFmolduratraco*\DIFlst@contorno/\DIFmolduraespessura
+      off \DIFmolduravao*\DIFlst@contorno/\DIFmolduraespessura}}
+\def\DIFlst@faixa{2.2pt}
+\def\DIFlst@faixaesq{\DIFlst@contorno/2}
+\def\DIFlst@faixadir{\DIFlst@faixa-\DIFlst@contorno/2}
 \newlength\DIFlst@col
 \newlength\DIFlst@margem
 % O framesep do \setminted do texto/latex/src_code.sty, que a moldura da
@@ -187,8 +199,8 @@ PREAMBULO = r"""%DIF LISTAGENS ALTERADAS (bin/listagem-no-latexdiff.py)
 \newcommand\DIFlst@cabecalho{{\tiny\ttfamily
   \sbox\DIFlst@antes{\DIFlst@marca{DIFlstdel}{Antes}}%
   \DIFlst@colunas{\rlap{\usebox\DIFlst@antes}\rlap{\tikz[overlay,baseline=0pt]{
-      \draw[DIFlstremocao] (.15pt,\dimexpr-\dp\DIFlst@antes+.15pt\relax)
-        rectangle (\dimexpr\wd\DIFlst@antes-.15pt\relax,\dimexpr\ht\DIFlst@antes-.15pt\relax);}}%
+      \draw[DIFlstfino] (\DIFlst@contorno/2,\dimexpr-\dp\DIFlst@antes+\DIFlst@contorno/2\relax)
+        rectangle (\dimexpr\wd\DIFlst@antes-\DIFlst@contorno/2\relax,\dimexpr\ht\DIFlst@antes-\DIFlst@contorno/2\relax);}}%
       \hspace{\wd\DIFlst@antes}}%
     {\DIFlst@marca{DIFlstadd}{Depois}}{}}}
 % Linha #1 da listagem: número de antes, de depois, o sinal à mostra, o
@@ -253,9 +265,13 @@ PREAMBULO = r"""%DIF LISTAGENS ALTERADAS (bin/listagem-no-latexdiff.py)
         \fi
       \fi
     \fi
-    % A folga entre o código e a moldura, nos quatro lados da caixa; a
-    % caixa que continua na outra página fecha com a folga também.
-    \ifnum\DIFlst@acima=0 \advance\DIFlst@topo by \dimexpr\DIFlst@folga-.3pt\relax\fi
+    % A folga entre o código e a borda de fora da moldura, nos quatro
+    % lados da caixa; a caixa que continua na outra página fecha com a
+    % folga também. A borda de fora do traço de cima fica rente à beira
+    % da caixa (a da linha na comparada, a da folga na sem par), como a
+    % borda da comparação do Cursor, e não uma espessura para dentro, que
+    % na comparada o encostava no código.
+    \ifnum\DIFlst@acima=0 \advance\DIFlst@topo by \dimexpr\DIFlst@folga-\DIFmolduraespessura/2\relax\fi
     \ifnum\DIFlst@abaixo=0 \advance\DIFlst@base by \dimexpr1pt-\DIFlst@folga\relax\fi
     \ifdim\DIFlst@folga>\z@
       \rlap{\tikz[overlay,baseline=0pt]{%
@@ -269,12 +285,12 @@ PREAMBULO = r"""%DIF LISTAGENS ALTERADAS (bin/listagem-no-latexdiff.py)
     \rlap{\tikz[overlay,baseline=0pt]{%
       \ifx\DIFlst@r\DIFlst@menos\def\DIFlst@cor{DIFlstmenos}\def\DIFlst@traco{DIFlstborda}%
       \else\def\DIFlst@cor{DIFlstmais}\def\DIFlst@traco{DIFlstbordamais}\fi
-      \fill[\DIFlst@cor] (0pt,\DIFlst@base) rectangle (2.2pt,\DIFlst@topo);
-      \draw[DIFlstremocao,draw=\DIFlst@traco] (.15pt,\DIFlst@base) -- (.15pt,\DIFlst@topo)
-        \ifnum\DIFlst@emenda{\value{FancyVerbLine}-1}=1 (2.05pt,\DIFlst@topo)
-        \else -- (2.05pt,\DIFlst@topo)\fi
-        -- (2.05pt,\DIFlst@base)
-        \ifnum\DIFlst@emenda{\value{FancyVerbLine}+1}=0 -- (.15pt,\DIFlst@base)\fi;}}%
+      \fill[\DIFlst@cor] (0pt,\DIFlst@base) rectangle (\DIFlst@faixa,\DIFlst@topo);
+      \draw[DIFlstfino,draw=\DIFlst@traco] (\DIFlst@faixaesq,\DIFlst@base) -- (\DIFlst@faixaesq,\DIFlst@topo)
+        \ifnum\DIFlst@emenda{\value{FancyVerbLine}-1}=1 (\DIFlst@faixadir,\DIFlst@topo)
+        \else -- (\DIFlst@faixadir,\DIFlst@topo)\fi
+        -- (\DIFlst@faixadir,\DIFlst@base)
+        \ifnum\DIFlst@emenda{\value{FancyVerbLine}+1}=0 -- (\DIFlst@faixaesq,\DIFlst@base)\fi;}}%
   \fi
   \ifnum\DIFlst@moldura=1
     \rlap{\tikz[overlay,baseline=0pt]{%
@@ -283,11 +299,11 @@ PREAMBULO = r"""%DIF LISTAGENS ALTERADAS (bin/listagem-no-latexdiff.py)
       % linha. Na comparada, a caixa das linhas apagadas, só em volta do
       % código.
       \ifDIFlst@unica
-        \def\DIFlst@esq{\dimexpr.15pt-\DIFlst@margem\relax}%
-        \def\DIFlst@dir{\dimexpr\wd\DIFlst@caixa+\DIFlst@folga-.15pt\relax}%
+        \def\DIFlst@esq{\dimexpr\DIFmolduraespessura/2-\DIFlst@margem\relax}%
+        \def\DIFlst@dir{\dimexpr\wd\DIFlst@caixa+\DIFlst@folga-\DIFmolduraespessura/2\relax}%
       \else
-        \def\DIFlst@esq{\dimexpr.3pt-\DIFlst@folga\relax}%
-        \def\DIFlst@dir{\dimexpr\wd\DIFlst@caixa+\DIFlst@folga-.3pt\relax}%
+        \def\DIFlst@esq{\dimexpr\DIFmolduraespessura-\DIFlst@folga\relax}%
+        \def\DIFlst@dir{\dimexpr\wd\DIFlst@caixa+\DIFlst@folga-\DIFmolduraespessura\relax}%
       \fi
       % A caixa fechada em cima começa embaixo à esquerda, para os traços
       % se juntarem no canto de cima, e a fechada também embaixo fecha
@@ -305,7 +321,7 @@ PREAMBULO = r"""%DIF LISTAGENS ALTERADAS (bin/listagem-no-latexdiff.py)
       % A aba da listagem sem par, no canto de fora da primeira caixa; a
       % que continua na outra página abre sem ela.
       \ifDIFlst@abapendente
-        \DIFmolduraaba{(\dimexpr\DIFlst@dir+.15pt\relax,\dimexpr\DIFlst@topo+.15pt\relax)}%
+        \DIFmolduraaba{(\dimexpr\DIFlst@dir+\DIFmolduraespessura/2\relax,\dimexpr\DIFlst@topo+\DIFmolduraespessura/2\relax)}%
           {\DIFlst@caixacor}{\DIFlst@rotulo}%
         \global\DIFlst@abapendentefalse
       \fi}}%
@@ -352,7 +368,8 @@ PREAMBULO = r"""%DIF LISTAGENS ALTERADAS (bin/listagem-no-latexdiff.py)
     ##1}}
 % A listagem sem par tem um número só por linha: uma coluna, colada ao
 % sinal, e a margem esquerda à largura dela e da folga. Entre o código e
-% a moldura, a folga do framesep do minted, nos quatro lados; a moldura
+% a moldura, a folga do framesep do minted, menos o traço, dos lados e em
+% cima; a moldura
 % vai da margem esquerda do texto à direita, e a folga da esquerda fica
 % antes dos números.
 \newcommand\DIFlst@umacoluna{%

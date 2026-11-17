@@ -1275,6 +1275,81 @@ class CorDaPalavraPintada(unittest.TestCase):
         return dict(re.findall(r"^COR (\S+) (\S+)$", log, re.M))
 
 
+def codigo_js(codigo):
+    return documento(
+        "\\begin{listing}[htbp]\n\\caption{O laço.}\n\\begin{minted}[]{js}\n"
+        f"{codigo}\\end{{minted}}\n\\fonte{{elaborado pelo autor.}}\n\\end{{listing}}\n",
+        "\\usepackage{minted}\n\\usepackage{xcolor}\n\\usepackage{tikz}\n"
+        + FONTE_PREAMBULO)
+
+
+def caminhos_do_svg(svg):
+    """Os <path> do SVG do pdftocairo: os atributos, os pontos M e L pelo
+    transform do próprio path e a escala vertical dele."""
+    for atributos in re.findall(r"<path ([^>]*)/>", svg):
+        a = dict(re.findall(r'([\w-]+)="([^"]*)"', atributos))
+        m = [float(n) for n in re.findall(r"[-\d.]+", a.get("transform", ""))] \
+            or [1, 0, 0, 1, 0, 0]
+        pontos = [(m[0] * x + m[2] * y + m[4], m[1] * x + m[3] * y + m[5])
+                  for x, y in ((float(x), float(y)) for x, y in
+                               re.findall(r"[ML] ([-\d.]+) ([-\d.]+)", a.get("d", "")))]
+        if pontos:
+            yield a, pontos, abs(m[3])
+
+
+def cor_do_filtro(nome, filtro):
+    """A cor rgb que o preâmbulo do filtro define, como três frações."""
+    texto = SCRIPT.with_name(filtro).read_text(encoding="utf-8")
+    return tuple(float(n) for n in re.search(
+        rf"\\(?:define|provide)color\{{{nome}\}}\{{rgb\}}\{{([\d.]+),([\d.]+),([\d.]+)\}}",
+        texto).groups())
+
+
+def medida_do_filtro(nome, filtro="figura-no-latexdiff.py"):
+    """A medida em pt que o preâmbulo do filtro dá ao \\providecommand."""
+    texto = SCRIPT.with_name(filtro).read_text(encoding="utf-8")
+    return float(re.search(rf"\\providecommand\{{\\{nome}\}}\{{([\d.]+)pt\}}", texto)[1])
+
+
+def mesma_cor(rgb, cor):
+    pct = [float(n) / 100 for n in re.findall(r"([\d.]+)%", rgb)]
+    return len(pct) == 3 and all(abs(p - c) < .01 for p, c in zip(pct, cor))
+
+
+@unittest.skipUnless(TEX and shutil.which("pdftocairo"), "sem latexdiff, pdflatex ou pdftocairo")
+class TracoDeCimaRenteABeira(Latexdiff):
+    """Na listagem comparada, o traço de cima da caixa das linhas apagadas
+    fica rente à beira do fundo da linha, com o traço inteiro por dentro
+    dele, como a borda da comparação do Cursor, e não meio traço abaixo,
+    encostado no código. O pdftocairo dá em SVG o traço e o fundo."""
+    CASO = (codigo_js("for (let i = 0; i < n; i++) {\n  f(i);\n  g(i);\n}\n"),
+            codigo_js("for (let i = 0; i < n; i++) {\n    f(i);\n}\nh();\n"))
+
+    def test_traco_de_cima_rente_ao_fundo(self):
+        self.compila()
+        svg = self.dir / "latexdiff.svg"
+        subprocess.run(["pdftocairo", "-svg", "-f", "1", "-l", "1",
+                        str(self.dir / "latexdiff.pdf"), str(svg)], check=True)
+        caminhos = list(caminhos_do_svg(svg.read_text(encoding="utf-8")))
+        cor_da_borda = cor_do_filtro("DIFmolduraapagada", "figura-no-latexdiff.py")
+        cor_do_fundo = cor_do_filtro("DIFlstdel", "listagem-no-latexdiff.py")
+        espessura = medida_do_filtro("DIFmolduraespessura")
+        # A caixa das apagadas, a mais larga das tracejadas vermelhas (a
+        # outra é a do "Antes" do cabeçalho), e o fundo vermelho das linhas.
+        caixa, pontos, escala = max(
+            ((a, p, e) for a, p, e in caminhos
+             if mesma_cor(a.get("stroke", ""), cor_da_borda) and "stroke-dasharray" in a),
+            key=lambda c: max(x for x, _ in c[1]) - min(x for x, _ in c[1]))
+        traco = float(caixa["stroke-width"]) * escala
+        self.assertAlmostEqual(traco, espessura, delta=.02)
+        borda = min(y for _, y in pontos) - traco / 2
+        fundos = [min(y for _, y in p) for a, p, _ in caminhos
+                  if mesma_cor(a.get("fill", ""), cor_do_fundo)
+                  and max(x for x, _ in p) - min(x for x, _ in p) > 100]
+        self.assertTrue(fundos)
+        self.assertAlmostEqual(min(fundos, key=lambda y: abs(y - borda)), borda, delta=.05)
+
+
 @unittest.skipUnless(TEX, "sem latexdiff ou pdflatex no host")
 class MolduraDaFigura(unittest.TestCase):
     """A moldura da figura (o \\DIFmolduradafigura do PREAMBULO do
@@ -1319,9 +1394,12 @@ class MolduraDaFigura(unittest.TestCase):
         self.assertAlmostEqual(caixas["escala"][0], caixas["meia"][0], delta=.01)
         self.assertAlmostEqual(caixas["escala"][1], caixas["meia"][1], delta=.01)
         self.assertAlmostEqual(caixas["x"][0], linha, delta=.01)
-        # A apagada: o desenho e a folga de 2mm em cima e embaixo.
-        self.assertAlmostEqual(caixas["x"][1], caixas["pura"][1] + 2 * 2 * 72.27 / 25.4,
-                               delta=.5)
+        # A apagada: o desenho, a folga de 2mm em cima e embaixo e o traço,
+        # que passa metade para fora da folga dos dois lados.
+        traco = medida_do_filtro("DIFmolduraespessura")
+        self.assertAlmostEqual(caixas["x"][1],
+                               caixas["pura"][1] + 2 * 2 * 72.27 / 25.4 + traco,
+                               delta=.1)
 
 
 @unittest.skipUnless(TEX, "sem latexdiff ou pdflatex no host")

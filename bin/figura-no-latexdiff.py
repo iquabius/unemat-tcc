@@ -214,7 +214,12 @@ PISO = 0.22
 # High Contrast (diffEditor.insertedTextBorder, 374E06 em HTML, e
 # removedTextBorder, AD0707, os padrões do VS Code para os temas claros
 # de alto contraste; escolha do autor em 2026-11-17), com o texto branco
-# da aba a 9,3:1 e 7,5:1; a
+# da aba a 9,3:1 e 7,5:1, e na espessura e no passo do tracejado da
+# mesma comparação, medidos na tela contra o código do lado
+# (\DIFmolduraespessura, \DIFmolduratraco e \DIFmolduravao; as medidas
+# da moldura descontam o traço, ou a metade dele: na horizontal, ele
+# fica dentro da largura da moldura, a da linha ou a do desenho mais a
+# folga; na figura, na vertical, passa metade para fora da folga); a
 # folga entre o conteúdo e a moldura, o framesep do \setminted do
 # texto/latex/src_code.sty; o rótulo numa aba da cor da borda, na
 # margem direita (\DIFmolduraaba). A moldura flutua no float novo, que
@@ -228,6 +233,9 @@ MOLDURA = r"""%DIF MOLDURA (bin/figura-no-latexdiff.py)
 \providecolor{DIFmolduranova}{rgb}{0.216,0.306,0.024}
 \providecolor{DIFmolduraapagada}{rgb}{0.678,0.027,0.027}
 \providecommand{\DIFmolduraesp}{2mm}
+\providecommand{\DIFmolduraespessura}{.8pt}
+\providecommand{\DIFmolduratraco}{1.4pt}
+\providecommand{\DIFmolduravao}{.9pt}
 % A moldura flutua (overlay) no float novo, que toma a mesma altura que
 % sem o latexdiff; no apagado, que volta fora do float, ocupa lugar. O
 % \newif pelo \csname: na segunda MOLDURA do preâmbulo, o \ifDIF... já
@@ -237,7 +245,8 @@ MOLDURA = r"""%DIF MOLDURA (bin/figura-no-latexdiff.py)
   \csname DIFmolduraflutuatrue\endcsname
 \fi
 \tikzset{
-  DIFmoldura/.style={line width=.3pt, dash pattern=on 1.2pt off .8pt},
+  DIFmoldura/.style={line width=\DIFmolduraespessura,
+    dash pattern=on \DIFmolduratraco off \DIFmolduravao},
   DIFmolduracamada/.code={\ifDIFmolduraflutua\tikzset{overlay}\fi},
   DIFmolduraaba/.style={anchor=north west, inner xsep=3pt, inner ysep=3pt,
     outer sep=0pt, font=\scriptsize\fontfamily{lmss}\fontseries{sbc}\selectfont,
@@ -270,14 +279,14 @@ MOLDURA = r"""%DIF MOLDURA (bin/figura-no-latexdiff.py)
       \DIFmolduraabalinhas{\DIFmovidatexto}\EndAccSupp{}}%
   \fi
   \path #1 node[DIFmolduraaba, text opacity=0] (DIFaba) {\DIFmolduraabamedida};
-  \fill[#2] ([xshift=-.3pt]DIFaba.north west)
+  \fill[#2] ([xshift=-\DIFmolduraespessura]DIFaba.north west)
     -- ([xshift=-1.5pt]DIFaba.north east)
     arc[start angle=90, end angle=0, radius=1.5pt]
     -- ([yshift=1.5pt]DIFaba.south east)
     arc[start angle=0, end angle=-90, radius=1.5pt]
     -- ([xshift=1.5pt]DIFaba.south west)
     arc[start angle=90, end angle=180, radius=1.5pt]
-    -- ([xshift=-.3pt,yshift=-1.5pt]DIFaba.south west)
+    -- ([xshift=-\DIFmolduraespessura,yshift=-1.5pt]DIFaba.south west)
     -- cycle;
   \path #1 node[DIFmolduraaba, text=white] {\DIFmolduraabaconteudo};
   \ifx\DIFmolduraabaaqui\empty\else
@@ -414,8 +423,8 @@ PREAMBULO = MOLDURA + r"""%DIF FIGURAS TIKZ (bin/figura-no-latexdiff.py)
   \pgfextracty\DIFmolduravb{\pgfpointanchor{current bounding box}{north east}}%
   \DIFmolduram=\dimexpr(\DIFmolduraxb-\DIFmolduraxa)/2+\DIFmolduraesp\relax
   \ifdim\DIFmolduram<.5\linewidth \DIFmolduram=.5\linewidth\fi
-  \DIFmolduraxa=\dimexpr(\DIFmolduraxa+\DIFmolduraxb)/2-\DIFmolduram+.15pt\relax
-  \DIFmolduraxb=\dimexpr\DIFmolduraxa+2\DIFmolduram-.3pt\relax
+  \DIFmolduraxa=\dimexpr(\DIFmolduraxa+\DIFmolduraxb)/2-\DIFmolduram+\DIFmolduraespessura/2\relax
+  \DIFmolduraxb=\dimexpr\DIFmolduraxa+2\DIFmolduram-\DIFmolduraespessura\relax
   \DIFmolduraya=\dimexpr\DIFmolduraya-\DIFmolduraesp\relax
   \DIFmolduravb=\dimexpr\DIFmolduravb+\DIFmolduraesp\relax
   \draw[DIFmoldura, color=#1, DIFmolduracamada] (\DIFmolduraxa,\DIFmolduraya)
@@ -424,9 +433,9 @@ PREAMBULO = MOLDURA + r"""%DIF FIGURAS TIKZ (bin/figura-no-latexdiff.py)
   % overlay, por dois pontos na altura do topo do desenho, que já está
   % nela, por fora do traço; senão a figura fora do float, sem o
   % \centering, encosta à esquerda com a moldura passando da margem.
-  \path ({\DIFmolduraxa-.15pt},{\DIFmolduravb-\DIFmolduraesp})
-    ({\DIFmolduraxb+.15pt},{\DIFmolduravb-\DIFmolduraesp});
-  \DIFmolduraaba{({\DIFmolduraxb+.15pt},{\DIFmolduravb+.15pt})}{#1}{#2}}}
+  \path ({\DIFmolduraxa-\DIFmolduraespessura/2},{\DIFmolduravb-\DIFmolduraesp})
+    ({\DIFmolduraxb+\DIFmolduraespessura/2},{\DIFmolduravb-\DIFmolduraesp});
+  \DIFmolduraaba{({\DIFmolduraxb+\DIFmolduraespessura/2},{\DIFmolduravb+\DIFmolduraespessura/2})}{#1}{#2}}}
 \tikzset{
   DIFaddfigura/.style={execute at end picture={\DIFmolduradafigura{DIFmolduranova}{#1}}},
   DIFdelfigura/.style={execute at end picture={\DIFmolduraflutuafalse

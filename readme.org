@@ -546,7 +546,8 @@
    deixaria passar da margem, a listagem do filtro a quebra
    (=breaklines=), e a quebra ainda muda a altura. A apagada, que volta
    fora do float, abre o lugar da folga (pedidos do autor de
-   2026-11-16). O =MesmaAlturaComESemOLatexdiff= de
+   2026-11-16), e a figura apagada, também o do traço, que passa metade
+   para fora da folga em cima e embaixo. O =MesmaAlturaComESemOLatexdiff= de
    =bin/test_latexdiff_tcc.py= confere a nova: a distância da legenda à
    fonte na figura, na listagem e na tabela, com a legenda e a fonte já
    na versão de antes. A tabela inteira
