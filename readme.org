@@ -531,7 +531,8 @@
    figura, na tabela e na listagem sem par: a linha tracejada das linhas
    mudadas, verde no novo e vermelha no apagado, na largura da linha.
    Na listagem, ela vai da margem esquerda do texto à direita, com os
-   números dentro; na figura, fica centrada no desenho, e o desenho
+   números fora, na margem da página; na figura, fica centrada no
+   desenho, e o desenho
    mais a folga dos dois lados, quando passa da linha, a alarga; na
    tabela, o =tabular= mais largo que a linha a alarga. O rótulo
    ("figura nova", "listagem apagada") vai numa aba da cor da borda, em

@@ -492,6 +492,48 @@ class ComparadaSemCabecalho(Latexdiff):
         self.assertFalse({"Antes", "Depois"} & set(texto.split()), texto)
 
 
+class NumerosNaMargemDaComparada(Latexdiff):
+    """Os números e o sinal da listagem do latexdiff ficam fora da coluna
+    do texto, na margem da página, e no tamanho do código, como na
+    comparação do Cursor (pedido do autor de 2026-11-17). A margem é o
+    começo do "Margem." do parágrafo sem recuo."""
+    CASO = tuple(com_listagem_do_laco(codigo).replace(
+        "Texto.\n", "\\noindent Margem.\n\n")
+        for codigo in (LACO, LACO.replace("f(i)", "g(i)")))
+    # O código de cada linha, e os números e os sinais, que o pdftotext
+    # separa do código pelo vão.
+    CODIGO = ("for", "f(i);", "g(i);", "}")
+
+    def test_numeros_fora_da_coluna_do_texto(self):
+        self.compila(motor="lualatex")
+        html = subprocess.run(HOST + ["pdftotext", "-bbox",
+                                      str(self.dir / "latexdiff.pdf"), "-"],
+                              capture_output=True, text=True, check=True).stdout
+        palavras = [(float(x0), float(y0), float(x1), float(y1), w)
+                    for x0, y0, x1, y1, w in re.findall(
+                        r'<word xMin="([\d.]+)" yMin="([\d.]+)" xMax="([\d.]+)" '
+                        r'yMax="([\d.]+)">([^<]*)</word>', html)]
+        margem = next(x0 for x0, _, _, _, w in palavras if w == "Margem.")
+        codigo = [p for p in palavras if p[4] in self.CODIGO]
+        # Os das linhas do código, e não o número da página.
+        numeros = [p for p in palavras if re.fullmatch(r"\d+[-+]?|[-+]", p[4])
+                   and any(abs(p[1] + p[3] - c[1] - c[3]) < 6 for c in codigo)]
+        self.assertGreaterEqual(len(numeros), 3, palavras)
+        self.assertTrue(codigo, palavras)
+        for x0, y0, x1, y1, w in numeros:
+            self.assertLess(x1, margem, w)
+            # A altura da caixa do pdftotext é a do corpo da fonte.
+            self.assertAlmostEqual(y1 - y0, codigo[0][3] - codigo[0][1], delta=.1, msg=w)
+        for x0, *_ in codigo:
+            self.assertGreater(x0, margem)
+
+
+class NumerosNaMargemDaNova(NumerosNaMargemDaComparada):
+    """O mesmo na listagem nova inteira, cuja moldura começa na margem."""
+    CASO = tuple(com_listagem_do_laco(codigo).replace(
+        "Texto.\n", "\\noindent Margem.\n\n") for codigo in (None, LACO))
+
+
 def com_tabela(linha):
     """Um documento com a tabela de uma linha de células, ou sem ela."""
     tabela = "" if linha is None else f"""\
