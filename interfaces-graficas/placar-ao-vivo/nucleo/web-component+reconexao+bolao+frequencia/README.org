@@ -165,3 +165,13 @@ Nenhuma dentro da pasta.
   [[file:../web-component/README.org][../web-component/README.org]],
   seção "Mudança: os rótulos da pausa saem do domínio". Conformidade
   desta pasta: 44 de 44, e as capturas ficaram iguais às versionadas.
+
+* Mudança: o total do bolão sai do domínio
+
+  Em 2026-11-17, a mesma troca da pasta web-component+reconexao+bolao:
+  os palpites passaram do =Map= ao =Record=, e a soma local do total
+  passou a =totalDoBolao(this.palpites, this.lotes.atual)=. A receita, o
+  que se fez e as fontes estão em
+  [[file:../web-component+reconexao+bolao/README.org][../web-component+reconexao+bolao/README.org]],
+  seção "Mudança: o total do bolão sai do domínio". Conformidade desta
+  pasta: 44 de 44, e as capturas ficaram iguais às versionadas.

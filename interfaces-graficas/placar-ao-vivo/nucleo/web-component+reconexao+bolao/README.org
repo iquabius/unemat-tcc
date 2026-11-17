@@ -219,3 +219,59 @@ parênteses, o =tsc= e a conformidade (43 cenários) logo depois.
   [[file:../web-component/README.org][../web-component/README.org]],
   seção "Mudança: os rótulos da pausa saem do domínio". Conformidade
   desta pasta: 43 de 43, e as capturas ficaram iguais às versionadas.
+
+* Mudança: o total do bolão sai do domínio
+
+  Em 2026-11-17, a soma dos pontos do bolão passou à função
+  =totalDoBolao= do =dominio.ts=, pela decisão do autor de 2026-11-16
+  que o ADR 0010 registra: a soma é a regra "o total soma os pontos dos
+  quatro jogos" do =spec.md=, que se escreve num lugar só. As duas
+  pastas de versão seguintes desta tecnologia tiveram a mesma mudança e
+  apontam para esta seção.
+
+** Receita
+
+   Igual nas quatro tecnologias e nas três pastas com bolão de cada uma:
+   o =import= do domínio ganha =totalDoBolao=; a soma local dá lugar a
+   =totalDoBolao=, com os palpites e o lote atual; no Web Component, os
+   palpites passam do =Map= ao =Record= que as outras três já usam, a
+   forma que o contrato passa a fixar; a tela não muda. O cenário
+   "editar o palpite recalcula os pontos e o total" a confere; os passos
+   são o =import=, a troca, e a conformidade e as capturas, que não
+   mudam.
+
+   Desvio: esta receita se escreveu depois da troca no Web Component, a
+   primeira tecnologia: a troca, mecânica, se fez logo por um script,
+   com o plano na pergunta ao autor e no próprio script, e o registro da
+   pasta, a receita junto, veio depois.
+
+** O que se fez
+
+   Aqui, os palpites passam do =Map= ao =Record=, com
+   =Object.fromEntries=, e os quatro acessos =this.palpites.get(...)=,
+   três deles seguidos de =!=, viram =this.palpites[...]=; a edição
+   continua no lugar, =this.palpites[codigo][lado] = gols=, como o ADR
+   0010 deixa a alteração do estado com cada tecnologia. O acumulador do
+   laço do =mostrarBolao= sai, e o total vem de
+   =const total = totalDoBolao(this.palpites, this.lotes.atual);=, antes
+   de o texto ir ao nó; o laço continua, para as células de cada jogo. A
+   troca se fez por um script, igual nas três pastas, seguida do
+   Prettier e, nas três, de uma edição à mão que separou a chamada no
+   =const total=. Conformidade: 43 de 43, e as capturas ficaram iguais
+   às versionadas.
+
+** Fontes
+
+   - MDN, "Map", seção "Objects vs. Maps",
+     [[https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map#objects_vs._maps]],
+     lida em 2026-11-16 (o texto do MDN está sob CC-BY-SA 2.5 ou
+     posterior): a vantagem do =Map= está nos
+     cenários com inserções e remoções frequentes. Os palpites têm as
+     chaves fixas dos quatro jogos, e por isso ficam no =Record=, como
+     o =Lote= do domínio.
+
+** O que o teste pegou
+
+   Com =this.lotes.anterior= no lugar do lote atual no argumento de
+   =totalDoBolao=: só o cenário "editar o palpite recalcula os pontos e
+   o total", 42 de 43.
