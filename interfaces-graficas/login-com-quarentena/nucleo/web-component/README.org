@@ -141,8 +141,12 @@ contrato de responsabilidades, o =contrato.md= ao lado dela.
        https://github.com/mdn/web-components-examples,
        https://github.com/mdn/dom-examples e
        https://github.com/mdn/learning-area, os três em CC0-1.0; o do
-       7GUIs, https://github.com/eugenkiss/7guis, sem licença declarada
-       (nem arquivo de licença nem menção no =README.md=); o do TodoMVC,
+       7GUIs, https://github.com/eugenkiss/7guis, cujo =README.md= diz
+       que todo o desenvolvimento passou para
+       https://github.com/7guis/7guis (este, lido em 2026-11-17 só pela
+       licença, fica fora da busca), os dois sem licença declarada (nem
+       arquivo de licença na raiz, nem menção no =README.md=, nem
+       licença na API do GitHub, lidos em 2026-11-17); o do TodoMVC,
        https://github.com/tastejs/todomvc, MIT, salvo o que disser
        outra coisa (=license.md=); e o do Component Party,
        https://github.com/matschik/component-party.dev, MIT. Nenhum tem
