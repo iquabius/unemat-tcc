@@ -30,9 +30,9 @@ entre as duas pinta as palavras
 apagadas na velha (\\DIFdelfig, vermelho escuro) e as acrescentadas na nova
 (\\DIFaddfig, azul), só na cor: o \\sout e o \\uwave do ulem não se testaram
 dentro dos nós. O vermelho é mais escuro que o do \\DIFdel do pdflatex, que
-se perderia nos fundos claros de cor, como o azul-acinzentado dos cantos da
-grade do núcleo. No nó de texto claro, como o branco sobre o roxo do
-núcleo, a cor escura se perderia no fundo, e a palavra sai num tom claro da
+se perderia nos fundos claros de cor, como os cantos da grade do núcleo.
+No nó de texto claro, como o branco sobre o índigo vivo do núcleo, a cor
+escura se perderia no fundo, e a palavra sai num tom claro da
 mesma cor, azul-claro ou rosa-claro (o \\DIFfigcor do PREAMBULO, escolhas
 do autor em 2026-10-31). No LuaLaTeX, em que o \\DIFadd sai no fundo verde,
 a palavra e o tom claro da figura nova saem em verde. A figura
