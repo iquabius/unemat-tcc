@@ -128,8 +128,8 @@
 # Ilustração movida: a figura, a listagem ou a tabela que mudou de lugar
 # sai dos três filtros acima apagada num lugar e nova noutro. O
 # bin/movida-no-latexdiff.py, depois do filtro das figuras, casa as duas
-# pelo \label do float e troca o rótulo das abas, que abre com o tipo,
-# em letra menor: "figura / movida / p/ a p. N" no lugar velho,
+# pelo \label do float e troca o rótulo das abas, que abre com o tipo:
+# "figura / movida / p/ a p. N" no lugar velho,
 # "figura / movida / da p. N" no novo, ou "figura / movida / nesta p."
 # com os dois na mesma página, cada aba com o link ao outro lugar
 # (escolhas do autor em 2026-11-16), e põe no lugar velho a legenda com o

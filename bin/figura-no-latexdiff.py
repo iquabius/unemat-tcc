@@ -308,11 +308,13 @@ MOLDURA = r"""%DIF MOLDURA (bin/figura-no-latexdiff.py)
 % ou nova, #2, o tipo (figura, listagem, tabela), e #3, o \label do
 % float. Antes da marca da ilustração, no grupo dela, guarda os nomes
 % do \label deste lado e do outro e o rótulo da aba, em três linhas: o
-% tipo, no \tiny, "movida" e "p/ a p. N" no velho, "da p. N" no novo,
-% com o "p. N" em negrito, ou "nesta p." com as duas páginas iguais.
+% tipo, "movida" e "p/ a p. N" no velho, "da p. N" no novo, com o
+% "p. N" em negrito, ou "nesta p." com as duas páginas iguais. O tipo
+% vai no tamanho e no peso de "movida", como o "listagem" da aba da
+% listagem nova e da apagada (escolha do autor em 2026-11-17).
 % O texto que o leitor de PDF extrai é o \DIFmovidabusca, numa linha só
-% (o ActualText do accsupp): sem ele, o Poppler do Evince lê a linha do
-% \tiny num bloco à parte, e a busca por "figura movida" pode não achar
+% (o ActualText do accsupp): sem ele, o Poppler do Evince lê cada linha
+% da aba num bloco à parte, e a busca por "figura movida" pode não achar
 % a aba; o nó invisível que mede a aba extrai o texto vazio, para ela
 % não sair duas vezes. Sem o hyperref, a aba sai sem o link.
 \RequirePackage{refcount}
@@ -324,7 +326,7 @@ MOLDURA = r"""%DIF MOLDURA (bin/figura-no-latexdiff.py)
 \providecommand*{\DIFmovidaoutronova}{velha}
 \providecommand*{\DIFmovidaparavelha}{p/~a}
 \providecommand*{\DIFmovidaparanova}{da}
-\providecommand{\DIFmovidatipo}[1]{{\tiny #1}}
+\providecommand{\DIFmovidatipo}[1]{#1}
 \providecommand*{\DIFmovidabuscavelha}{p/ a}
 \providecommand*{\DIFmovidabuscanova}{da}
 \RequirePackage{accsupp}

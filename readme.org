@@ -577,7 +577,7 @@
    que o filtro aceita) e algo do texto de antes, fora dos blocos que o
    =latexdiff= marca como mudados, os separa, o
    =bin/movida-no-latexdiff.py= troca o rótulo das duas abas, que abre
-   com o tipo, em letra menor: "figura / movida / p/ a p. N" no lugar
+   com o tipo: "figura / movida / p/ a p. N" no lugar
    velho, com a página do novo, "figura / movida / da p. N" no novo,
    com a do velho, ou "figura / movida / nesta p." com os dois na mesma
    página, e o "p. N" em negrito. No lugar velho, a legenda apagada
