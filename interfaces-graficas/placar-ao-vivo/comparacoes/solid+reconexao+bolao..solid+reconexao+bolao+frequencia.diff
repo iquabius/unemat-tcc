@@ -10,7 +10,7 @@ index d7f8a5a..6e91bf0 100644
    "type": "module",
    "description": "Placar ao Vivo em Solid (propagação granular, com signals)",
 diff --git a/solid+reconexao+bolao/src/main.tsx b/solid+reconexao+bolao+frequencia/src/main.tsx
-index 9f183c6..3474ca0 100644
+index 83d38d0..eddc99b 100644
 --- a/solid+reconexao+bolao/src/main.tsx
 +++ b/solid+reconexao+bolao+frequencia/src/main.tsx
 @@ -1,10 +1,11 @@
@@ -32,9 +32,9 @@ index 9f183c6..3474ca0 100644
    noPalpite,
 +  pedirFrequencia,
    pontosDoBolao,
+   totalDoBolao,
    vizinho,
-   type Gols,
-@@ -45,7 +47,7 @@ function PainelDePlacares() {
+@@ -46,7 +48,7 @@ function PainelDePlacares() {
    // conexão antes disso e quando o painel sai da tela.
    createEffect(() => {
      if (pausado()) return;
@@ -43,7 +43,7 @@ index 9f183c6..3474ca0 100644
      conexao.addEventListener("message", (mensagem) => {
        const lote = lerLote(mensagem);
        setLotes(({ atual }) => ({ anterior: atual, atual: lote }));
-@@ -61,6 +63,8 @@ function PainelDePlacares() {
+@@ -62,6 +64,8 @@ function PainelDePlacares() {
      onCleanup(() => conexao.close());
    });
  
@@ -52,7 +52,7 @@ index 9f183c6..3474ca0 100644
    // O relógio vive com o painel, e não com a conexão: fora do efeito, o
    // onCleanup o para só quando o painel sai da tela.
    onCleanup(iniciarRelogio(() => setAgora(Date.now())));
-@@ -194,6 +198,21 @@ function PainelDePlacares() {
+@@ -190,6 +194,21 @@ function PainelDePlacares() {
        >
          {pausado() ? ROTULOS.retomar : ROTULOS.pausar}
        </button>

@@ -17,6 +17,7 @@ import {
   pedirFrequencia,
   pedirJogos,
   pontosDoBolao,
+  totalDoBolao,
   vizinhoVisivel,
   type Gols,
   type Jogo,
@@ -135,12 +136,7 @@ function PainelDePlacares() {
         : lotes().atual
           ? ""
           : MENSAGENS.aguardando;
-  const total = () =>
-    JOGOS.reduce(
-      (soma, { codigo }) =>
-        soma + pontosDoBolao(palpites()[codigo], lotes().atual?.[codigo]),
-      0,
-    );
+  const total = () => totalDoBolao(palpites(), lotes().atual);
   const jogoSelecionado = () =>
     JOGOS.find(({ codigo }) => codigo === selecionado());
 
