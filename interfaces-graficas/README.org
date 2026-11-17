@@ -61,8 +61,8 @@ recupera tudo.
   | =nucleo/react=               | React                                                    |
   | =nucleo/solid=               | Solid (/signals/)                                        |
 
-  A terceira rodada e o entorno do núcleo acrescentam, no Login e no
-  Placar ao Vivo, uma subpasta por implementação,
+  A terceira rodada acrescenta, no Login e no Placar ao Vivo, uma
+  subpasta por implementação,
   com a forma dita no [[file:AGENTS.md][interfaces-graficas/AGENTS.md]].
 
 * Capturas de tela
