@@ -356,7 +356,9 @@ PREAMBULO = r"""%DIF LISTAGENS ALTERADAS (bin/listagem-no-latexdiff.py)
     \rlap{\tikz[overlay,baseline=0pt]{%
       \ifx\DIFlst@r\DIFlst@menos\def\DIFlst@cor{DIFlstmenos}\def\DIFlst@traco{DIFlstborda}%
       \else\def\DIFlst@cor{DIFlstmais}\def\DIFlst@traco{DIFlstbordamais}\fi
-      \fill[\DIFlst@cor] (0pt,\DIFlst@base) rectangle (\DIFlst@faixa,\DIFlst@topo);
+      % Multiplicado, o fundo fica por baixo da letra da linha sem recuo,
+      % que começa na faixa, como no Cursor; no branco, sai a cor dele.
+      \fill[\DIFlst@cor,blend mode=multiply] (0pt,\DIFlst@base) rectangle (\DIFlst@faixa,\DIFlst@topo);
       \draw[DIFlstfino,draw=\DIFlst@traco] (\DIFlst@faixaesq,\DIFlst@base) -- (\DIFlst@faixaesq,\DIFlst@topo)
         \ifnum\DIFlst@emenda{\value{FancyVerbLine}-1}=1 (\DIFlst@faixadir,\DIFlst@topo)
         \else -- (\DIFlst@faixadir,\DIFlst@topo)\fi
