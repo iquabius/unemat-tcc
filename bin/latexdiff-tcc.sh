@@ -134,8 +134,8 @@
 # Quebra de parágrafo inserida ou removida: o latexdiff a trata como comando
 # e não a marca. O bin/marcar-quebras.py, antes do filtro das figuras, põe
 # um ¶ na cor da mudança onde a quebra entrou ou saiu, e pula as listagens
-# e as figuras: recebe daqui o PICTUREENV, a que junta o verbatim e o
-# lstlisting. A quebra inserida continua quebrando o parágrafo, e a
+# e as figuras: recebe daqui o PICTUREENV, a que junta os literais da
+# leitura do bin/saida_do_latexdiff.py. A quebra inserida continua quebrando o parágrafo, e a
 # removida sai do PDF, com o ¶ no meio do parágrafo juntado; depois de um
 # título, de uma tabela ou de uma lista, o \ifhmode cala o ¶.
 #

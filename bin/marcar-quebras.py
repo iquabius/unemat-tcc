@@ -40,8 +40,9 @@ dos blocos e tudo antes
 do \\begin{document}, onde o preâmbulo do latexdiff define os próprios
 comandos, ficam como estão, e as de dentro de um ambiente do
 PICTUREENV que o bin/latexdiff-tcc.sh passa (a listagem minted, a figura
-tikzpicture ou picture, o DIFnomarkup), de um verbatim ou de um
-lstlisting não ganham
+tikzpicture ou picture, o DIFnomarkup) ou de um ambiente literal da
+leitura do bin/saida_do_latexdiff.py (o verbatim, o lstlisting, os do
+fancyvrb) não ganham
 ¶, porque nele a linha em branco é texto do código, ou nada, entre dois
 caminhos da figura, onde o ¶ quebraria o TikZ. Vale para o ambiente do
 PICTUREENV inserido inteiro e para o apagado inteiro, cujas linhas o
@@ -51,13 +52,12 @@ crua seria um \\par, que quebra o parágrafo se o TeX estiver num, e vira
 outro "%DIFDELCMD < " vazio: o bin/figura-no-latexdiff.py tira esse
 prefixo de cada linha para mostrar a figura velha, e o corpo dela sai
 igual ao que saía sem este filtro.
-Esses ambientes não se aninham aqui (um minted dentro de um
-DIFnomarkup perderia a proteção no \\end{minted}); o TCC usa o minted e o
-tikzpicture. O \\begin e o \\end de um deles depois de um "%" que abre
+O \\begin e o \\end de um deles depois de um "%" que abre
 comentário não contam, no texto e nas linhas da listagem ou da figura
-apagada (o filtro lê assim também o % do código do minted); contam os
-que o latexdiff comenta com "%DIFDELCMD < ", os da listagem ou da
-figura apagada.
+apagada; contam os que o latexdiff comenta com "%DIFDELCMD < ", os da
+listagem ou da figura apagada. A marca de bloco conta só fora de
+comentário e de literal, e o bloco é o da leitura: a marca que abre
+seguida da que fecha.
 
 Por que um filtro (decisão de 2026-10-08, tarefa tcc-vgl): nenhuma opção
 do latexdiff marca a quebra no lugar dela, porque o \\PAR nunca entra em
@@ -90,10 +90,8 @@ quebras dele e mantém a outra.
 import re
 import sys
 
-BLOCO = re.compile(r"\\DIF(add|del)(begin|end)(?:FL)?(?![A-Za-z])")
-# O % que abre um comentário: o que vem depois de um número par de barras
-# (nenhuma, ou o \\ da quebra de linha), e não o \%.
-COMENTARIO = re.compile(r"(?:^|[^\\])(?:\\\\)*%")
+import saida_do_latexdiff as sd
+
 # De cada bloco, o ¶ que entra antes da sequência de linhas em branco e o
 # que fica no lugar de cada uma delas (None: a própria linha). O ¶ da
 # quebra removida leva o espaço que o separa da palavra seguinte, no mesmo
@@ -109,50 +107,56 @@ def ambientes_literais(picturenv):
     """O \\begin e o \\end dos ambientes em que a linha em branco é texto,
     ou nada: os do PICTUREENV, a regex que o bin/latexdiff-tcc.sh passa
     (a linha PICT=), e os do VERBATIMLINEENV padrão do latexdiff 1.4.0
-    (lstlisting e verbatim, latexdiff --show-config)."""
+    (lstlisting e verbatim, latexdiff --show-config). Este filtro lê pela
+    leitura do bin/saida_do_latexdiff.py; a regex fica para o
+    bin/movida-no-latexdiff.py, que ainda a usa pelo
+    bin/figura-no-latexdiff.py."""
     return re.compile(r"\\(begin|end)\{(?:%s|verbatim\*?|lstlisting)\}" % picturenv)
 
 
-def marcar(linhas, ambientes):
-    """Gera as linhas do .tex com os marcadores de quebra de parágrafo; a
-    regex ambientes é a de ambientes_literais()."""
-    corpo = False
-    aberto = None  # "add" ou "del": o bloco em que a linha anterior terminou
+def marcar(tex, picturenv):
+    """O .tex com os marcadores de quebra de parágrafo; picturenv é a regex
+    do PICTUREENV. O bloco de cada linha em branco, o literal e o ambiente
+    do PICTUREENV em volta dela vêm da leitura do
+    bin/saida_do_latexdiff.py."""
+    leitura = sd.ler(tex)
+    if leitura is None:
+        return tex
+    quadros = leitura.ambientes(picturenv)
+
+    def protegida(k):  # o literal ou o ambiente do PICTUREENV em volta de k
+        return leitura.literal_em(k) or next(
+            (a for a in quadros if a.inicio <= k < a.fim), None)
+
+    k = leitura.desde
+    saida = [tex[:k]]
     branca = False  # se a linha anterior era em branco: a sequência é uma quebra só
-    literal = False  # dentro de um ambiente em que a linha em branco é texto
-    comentado = False  # e o \begin dele estava comentado: o ambiente apagado
-    for linha in linhas:
-        if not corpo:
-            corpo = linha.startswith("\\begin{document}")
-        elif not linha.strip():
-            if aberto and not literal:
-                marca, troca = QUEBRA[aberto]
-                if not branca:
-                    yield marca
-                linha = troca or linha
-            elif aberto == "del" and comentado:
-                linha = "%DIFDELCMD < \n"
-            branca = True
-        else:
+    for linha in re.findall(r"[^\n]*\n|[^\n]+\Z", tex[k:]):
+        inicio, k = k, k + len(linha)
+        if linha.strip():
             branca = False
-            for m in BLOCO.finditer(linha):
-                aberto = m.group(1) if m.group(2) == "begin" else None
-            for m in ambientes.finditer(linha):
-                antes = linha[:m.start()]
-                apagado = "%DIFDELCMD < " in antes
-                # o % depois do último prefixo: no texto, ou numa linha da
-                # listagem ou da figura apagada
-                if COMENTARIO.search(antes.rsplit("%DIFDELCMD < ", 1)[-1]):
-                    continue  # num comentário: não abre nem fecha nada
-                literal = m.group(1) == "begin"
-                comentado = literal and apagado
-        yield linha
+            saida.append(linha)
+            continue
+        bloco = leitura.bloco_em(inicio)
+        ambiente = protegida(inicio)
+        if bloco and not ambiente:
+            marca, troca = QUEBRA[bloco.lado]
+            if not branca:
+                saida.append(marca)
+            linha = troca or linha
+        elif bloco and bloco.lado == "del" and ambiente.apagado:
+            linha = "%DIFDELCMD < \n"
+        branca = True
+        saida.append(linha)
+    return "".join(saida)
 
 
 def main():
     if len(sys.argv) != 2:
         sys.exit("uso: marcar-quebras.py PICTUREENV <latexdiff.tex >saida.tex")
-    sys.stdout.writelines(marcar(sys.stdin, ambientes_literais(sys.argv[1])))
+    tex = sys.stdin.buffer.read().decode("utf-8", "surrogateescape")
+    saida = marcar(tex, sys.argv[1])
+    sys.stdout.buffer.write(saida.encode("utf-8", "surrogateescape"))
 
 
 if __name__ == "__main__":

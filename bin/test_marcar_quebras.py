@@ -46,8 +46,7 @@ PREAMBULO = """\\documentclass{article}
 
 
 def marcar(texto):
-    return "".join(mq.marcar(texto.splitlines(keepends=True),
-                             mq.ambientes_literais(PICTUREENV)))
+    return mq.marcar(texto, PICTUREENV)
 
 
 class Marcar(unittest.TestCase):
