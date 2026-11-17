@@ -10,9 +10,9 @@ bin/latexdiff-tcc.sh), e a listagem que muda sai duas vezes: a velha em
 comentários %DIFDELCMD <, que o PDF não mostra, e a nova inteira, igual
 a uma listagem que não mudou. Este filtro troca o par por uma listagem
 só, como a comparação de um editor de código: cada linha com o número de
-antes, o de depois ou os dois, a linha apagada no fundo vermelho claro e numa
-moldura tracejada, a acrescentada no fundo verde claro, com as palavras
-novas num verde mais forte, e as cores da sintaxe do minted. A linha que
+antes, o de depois ou os dois, a linha apagada no fundo vermelho claro e a
+acrescentada no verde claro, cada uma na própria caixa tracejada, na cor
+do lado, com as palavras novas num verde mais forte, e as cores da sintaxe do minted. A linha que
 só mudou de recuo sai uma vez, com o recuo novo, e uma faixa estreita
 com o contorno tracejado no começo da linha, onde começam os outros
 fundos: vermelha quando o recuo diminuiu, verde quando aumentou. Acima
@@ -35,10 +35,10 @@ coluna só, sem a vazia do número de depois, no fundo vermelho claro, e
 a moldura do float apagado em volta das de cada página, no lugar da
 moldura do minted, com a aba "listagem apagada" na margem
 direita. A moldura é a MOLDURA do bin/figura-no-latexdiff.py, a mesma
-da figura e da tabela: a linha tracejada das linhas apagadas, da margem
+da figura e da tabela: a linha tracejada das linhas mudadas, da margem
 esquerda do texto à direita, com os números dentro, e com a folga do
-minted entre ela e os números, e entre ela e o código (escolhas do
-autor em 2026-11-16). A listagem nova sem par e com código, inteira ou
+minted, menos o traço, entre ela e os números, e entre ela e o código
+(escolhas do autor em 2026-11-16). A listagem nova sem par e com código, inteira ou
 a nova do par que não se compara, sai do mesmo jeito, nas cores das
 linhas acrescentadas, em verde também no pdflatex: o número de depois,
 o fundo verde claro, a moldura verde e a aba "listagem nova". A nova
@@ -58,10 +58,13 @@ texto/latex/src_code.sty, que o pygments-styles do .venv traz (setup.org,
 "O estilo das listagens"); sem o Pygments, o estilo ou o
 \\usemintedstyle, o .tex sai como veio, com um aviso no stderr; sem o
 latexminted no PATH, vale o Pygments que se importar, com outro aviso.
-A fonte e, no par, a moldura repetem, escritas aqui, as do \\setminted
-do mesmo arquivo; a quebra das linhas longas (breaklines) é deste
-filtro, e a margem esquerda cresce para as duas colunas de números do
-par, ou para a única da listagem sem par. A listagem cujo minted tem
+No par, a moldura repete, escrita aqui, o framesep do \\setminted do
+mesmo arquivo; o tamanho da fonte e a altura das linhas, a listagem lê
+do \\setminted global do documento, onde o minted 3 o guarda, e com um
+minted.sty que não o guarda ali sai no tamanho do texto, com outro
+aviso. A quebra das linhas longas (breaklines) é deste filtro, e a
+margem esquerda cresce para as duas colunas de números do par, ou para
+a única da listagem sem par. A listagem cujo minted tem
 opções, ou cuja linguagem não tem lexer no Pygments, fica como veio: a
 listagem montada aqui não leva as opções. O par com opções num dos dois
 minted não se compara, e cada lado segue como listagem sem par. Duas
@@ -83,6 +86,7 @@ import difflib
 import itertools
 import re
 import shutil
+import subprocess
 import sys
 from io import StringIO
 from pathlib import Path
@@ -150,12 +154,17 @@ MINTED = re.compile(
 
 PREAMBULO = r"""%DIF LISTAGENS ALTERADAS (bin/listagem-no-latexdiff.py)
 \usepackage{zref-abspage}
-\definecolor{DIFlstdel}{rgb}{0.980,0.910,0.910}
+% Os fundos da comparação do Cursor no tema GitHub Light High Contrast, que têm
+% transparência, compostos sobre o branco: o da linha (removedLine e
+% insertedLineBackground, FFECEB e D9F7DF em HTML) e, por cima dele, o do
+% trecho (removed e insertedTextBackground, F8B2B2 e 8EDEA1), o das
+% palavras novas e o da faixa do recuo (escolha do autor em 2026-11-17).
+\definecolor{DIFlstdel}{rgb}{1.000,0.925,0.922}
 \colorlet{DIFlstborda}{DIFmolduraapagada}
-\definecolor{DIFlstadd}{rgb}{0.839,0.914,0.855}
-\definecolor{DIFlstaddforte}{rgb}{0.639,0.784,0.678}
-\colorlet{DIFlstmenos}{DIFlstdel!65!DIFlstborda}% a do protótipo
-\definecolor{DIFlstmais}{rgb}{0.435,0.655,0.494}
+\definecolor{DIFlstadd}{rgb}{0.851,0.969,0.875}
+\definecolor{DIFlstaddforte}{rgb}{0.557,0.871,0.631}
+\definecolor{DIFlstmenos}{rgb}{0.973,0.698,0.698}
+\colorlet{DIFlstmais}{DIFlstaddforte}
 \colorlet{DIFlstbordamais}{DIFmolduranova}
 \ifdefined\highLight
   \newcommand{\DIFlstrealce}[1]{\highLight[DIFlstaddforte]{#1}}
@@ -168,6 +177,18 @@ PREAMBULO = r"""%DIF LISTAGENS ALTERADAS (bin/listagem-no-latexdiff.py)
 \newsavebox\DIFlst@antes
 \newdimen\DIFlst@topo
 \newdimen\DIFlst@base
+% O contorno fino da faixa do recuo e da caixinha do "Antes", e não o da
+% moldura, que dos dois lados quase cobriria a faixa e tomaria a folga
+% do "Antes", com o passo do tracejado da moldura na proporção dele para
+% \DIFmolduraespessura; os lados ficam por dentro, meio traço para
+% dentro. E a largura da faixa.
+\def\DIFlst@contorno{.3pt}
+\tikzset{DIFlstfino/.style={DIFlstremocao,line width=\DIFlst@contorno,
+    dash pattern=on \DIFmolduratraco*\DIFlst@contorno/\DIFmolduraespessura
+      off \DIFmolduravao*\DIFlst@contorno/\DIFmolduraespessura}}
+\def\DIFlst@faixa{2.2pt}
+\def\DIFlst@faixaesq{\DIFlst@contorno/2}
+\def\DIFlst@faixadir{\DIFlst@faixa-\DIFlst@contorno/2}
 \newlength\DIFlst@col
 \newlength\DIFlst@margem
 % O framesep do \setminted do texto/latex/src_code.sty, que a moldura da
@@ -179,6 +200,32 @@ PREAMBULO = r"""%DIF LISTAGENS ALTERADAS (bin/listagem-no-latexdiff.py)
 \newlength\DIFlst@numsep \DIFlst@numsep=1pt
 \newif\ifDIFlst@unica
 \newif\ifDIFlst@abapendente
+% O tamanho da fonte e a altura das linhas do \setminted global do
+% documento (hoje, o do texto/latex/src_code.sty), para a listagem do
+% filtro, comparada ou sem par, sair como as outras: o minted 3 guarda as
+% opções de fancyvrb do \setminted, como "fontsize={\footnotesize},", em
+% \minted@fvoptlist@global. As outras ficam de fora porque a moldura, os
+% números e as margens (frame, framesep, linenos, xleftmargin) são os da
+% listagem do filtro. Só o \setminted global: o de uma linguagem
+% (\setminted[js]) não se lê, e sem o minted 3 a listagem sai no tamanho
+% do texto, com o aviso de minted_sem_setminted().
+\def\DIFlst@fontsize{fontsize}
+\def\DIFlst@baselinestretch{baselinestretch}
+% A entrada vai inteira ao \fvset, e não "chave={valor}": a chave sem
+% valor ("baselinestretch,") tem o padrão do fancyvrb (auto), que o
+% valor vazio trocaria pelo espaçamento simples.
+\def\DIFlst@opcaodocodigo#1{\DIFlst@opcaodocodigo@i#1=\@nil{#1}}
+\def\DIFlst@opcaodocodigo@i#1=#2\@nil#3{%
+  \def\DIFlst@chave{#1}%
+  \ifx\DIFlst@chave\DIFlst@fontsize\fvset{#3}\fi
+  \ifx\DIFlst@chave\DIFlst@baselinestretch\fvset{#3}\fi}
+\def\DIFlst@opcoesdocodigo{%
+  \ifcsname minted@fvoptlist@global\endcsname
+    \expandafter\let\expandafter\DIFlst@lista@codigo
+      \csname minted@fvoptlist@global\endcsname
+    \expandafter\forcsvlist\expandafter\DIFlst@opcaodocodigo
+      \expandafter{\DIFlst@lista@codigo}%
+  \fi}
 % A coluna de cada número cabe três algarismos; a margem esquerda, as duas
 % colunas, a do sinal e o numbersep. Os números de antes encostam à
 % direita e os de depois à esquerda da divisa entre as colunas, como os
@@ -198,8 +245,8 @@ PREAMBULO = r"""%DIF LISTAGENS ALTERADAS (bin/listagem-no-latexdiff.py)
 \newcommand\DIFlst@cabecalho{{\tiny\ttfamily
   \sbox\DIFlst@antes{\DIFlst@marca{DIFlstdel}{Antes}}%
   \DIFlst@colunas{\rlap{\usebox\DIFlst@antes}\rlap{\tikz[overlay,baseline=0pt]{
-      \draw[DIFlstremocao] (.15pt,\dimexpr-\dp\DIFlst@antes+.15pt\relax)
-        rectangle (\dimexpr\wd\DIFlst@antes-.15pt\relax,\dimexpr\ht\DIFlst@antes-.15pt\relax);}}%
+      \draw[DIFlstfino] (\DIFlst@contorno/2,\dimexpr-\dp\DIFlst@antes+\DIFlst@contorno/2\relax)
+        rectangle (\dimexpr\wd\DIFlst@antes-\DIFlst@contorno/2\relax,\dimexpr\ht\DIFlst@antes-\DIFlst@contorno/2\relax);}}%
       \hspace{\wd\DIFlst@antes}}%
     {\DIFlst@marca{DIFlstadd}{Depois}}{}}}
 % Linha #1 da listagem: número de antes, de depois, o sinal à mostra, o
@@ -232,42 +279,64 @@ PREAMBULO = r"""%DIF LISTAGENS ALTERADAS (bin/listagem-no-latexdiff.py)
   \else0\fi}
 \def\DIFlst@menos{-}
 \let\DIFlst@original\FancyVerbHighlightLineFirst
-% A moldura tracejada vai em volta das linhas com o sinal
-% \DIFlst@caixasinal, na cor \DIFlst@caixacor: as apagadas, na borda
-% vermelha, e, na listagem nova, as acrescentadas, na verde.
+% Na listagem sem par, a moldura tracejada vai em volta das linhas com o
+% sinal \DIFlst@caixasinal, na cor \DIFlst@caixacor: as apagadas, na
+% borda vermelha, e, na listagem nova, as acrescentadas, na verde.
 \def\DIFlst@caixasinal{45}
 \def\DIFlst@caixacor{DIFlstborda}
 \def\DIFlst@caixafundo{DIFlstdel}% o fundo da folga, o das linhas da caixa
-% O fundo de cada linha, a moldura tracejada, aberta embaixo quando a
-% linha de baixo também a tem e está na mesma página, e a faixa do recuo,
-% no começo da linha, por cima do fundo.
+% O fundo de cada linha, a moldura tracejada e a faixa do recuo, no
+% começo da linha, por cima do fundo.
 \newcommand\DIFlst@destaque[1]{%
   \sbox\DIFlst@caixa{\DIFlst@original{#1}}%
   \DIFlst@topo=\ht\DIFlst@caixa \DIFlst@base=-\dp\DIFlst@caixa
   \leavevmode
   \def\DIFlst@moldura{0}%
-  \ifnum\DIFlst@sinal{\value{FancyVerbLine}}=\DIFlst@caixasinal\relax
-    \def\DIFlst@moldura{1}%
-    \def\DIFlst@abaixo{0}%
-    \ifnum\DIFlst@sinal{\value{FancyVerbLine}+1}=\DIFlst@caixasinal\relax
-      \ifnum\DIFlst@pagina{\value{FancyVerbLine}+1}=\DIFlst@pagina{\value{FancyVerbLine}}\relax
-        \def\DIFlst@abaixo{1}%
-      \fi
+  \ifDIFlst@unica
+    \ifnum\DIFlst@sinal{\value{FancyVerbLine}}=\DIFlst@caixasinal\relax
+      \def\DIFlst@moldura{1}%
     \fi
-    % Na listagem sem par, a moldura também abre em cima, quando a linha
-    % de cima a tem e está na mesma página: as linhas formam uma caixa só.
+  \else
+    % Na comparada, cada linha apagada ou acrescentada tem a própria
+    % caixa, na cor do lado, como a borda de cada linha mudada na
+    % comparação do Cursor: duas linhas seguidas dão um traço duplo.
+    \ifnum\DIFlst@sinal{\value{FancyVerbLine}}=45\relax
+      \def\DIFlst@moldura{1}\def\DIFlst@caixacor{DIFlstborda}%
+    \else\ifnum\DIFlst@sinal{\value{FancyVerbLine}}=43\relax
+      \def\DIFlst@moldura{1}\def\DIFlst@caixacor{DIFlstbordamais}%
+    \fi\fi
+  \fi
+  \ifnum\DIFlst@moldura=1
+    % Na listagem sem par, a moldura abre embaixo e em cima, quando a
+    % linha de baixo ou a de cima também a tem e está na mesma página: as
+    % linhas formam uma caixa só.
+    \def\DIFlst@abaixo{0}%
     \def\DIFlst@acima{0}%
     \ifDIFlst@unica
+      \ifnum\DIFlst@sinal{\value{FancyVerbLine}+1}=\DIFlst@caixasinal\relax
+        \ifnum\DIFlst@pagina{\value{FancyVerbLine}+1}=\DIFlst@pagina{\value{FancyVerbLine}}\relax
+          \def\DIFlst@abaixo{1}%
+        \fi
+      \fi
       \ifnum\DIFlst@sinal{\value{FancyVerbLine}-1}=\DIFlst@caixasinal\relax
         \ifnum\DIFlst@pagina{\value{FancyVerbLine}-1}=\DIFlst@pagina{\value{FancyVerbLine}}\relax
           \def\DIFlst@acima{1}%
         \fi
       \fi
     \fi
-    % A folga entre o código e a moldura, nos quatro lados da caixa; a
-    % caixa que continua na outra página fecha com a folga também.
-    \ifnum\DIFlst@acima=0 \advance\DIFlst@topo by \dimexpr\DIFlst@folga-.3pt\relax\fi
-    \ifnum\DIFlst@abaixo=0 \advance\DIFlst@base by \dimexpr1pt-\DIFlst@folga\relax\fi
+    % A folga entre o código e a borda de fora da moldura, nos quatro
+    % lados da caixa, salvo embaixo na sem par, onde o centro do traço
+    % sobe 1pt da beira; a caixa que continua na outra página fecha com a
+    % folga também. A borda de fora do traço de cima fica rente à beira
+    % da caixa (a da linha na comparada, a da folga na sem par), como a
+    % borda da comparação do Cursor, e não uma espessura para dentro, que
+    % na comparada o encostava no código. Na comparada, o de baixo também
+    % fica rente à beira da linha.
+    \ifnum\DIFlst@acima=0 \advance\DIFlst@topo by \dimexpr\DIFlst@folga-\DIFmolduraespessura/2\relax\fi
+    \ifnum\DIFlst@abaixo=0
+      \ifDIFlst@unica\advance\DIFlst@base by \dimexpr1pt-\DIFlst@folga\relax
+      \else\advance\DIFlst@base by \dimexpr\DIFmolduraespessura/2\relax\fi
+    \fi
     \ifdim\DIFlst@folga>\z@
       \rlap{\tikz[overlay,baseline=0pt]{%
         \fill[\DIFlst@caixafundo] (-\DIFlst@folga,\DIFlst@base)
@@ -280,34 +349,42 @@ PREAMBULO = r"""%DIF LISTAGENS ALTERADAS (bin/listagem-no-latexdiff.py)
     \rlap{\tikz[overlay,baseline=0pt]{%
       \ifx\DIFlst@r\DIFlst@menos\def\DIFlst@cor{DIFlstmenos}\def\DIFlst@traco{DIFlstborda}%
       \else\def\DIFlst@cor{DIFlstmais}\def\DIFlst@traco{DIFlstbordamais}\fi
-      \fill[\DIFlst@cor] (0pt,\DIFlst@base) rectangle (2.2pt,\DIFlst@topo);
-      \draw[DIFlstremocao,draw=\DIFlst@traco] (.15pt,\DIFlst@base) -- (.15pt,\DIFlst@topo)
-        \ifnum\DIFlst@emenda{\value{FancyVerbLine}-1}=1 (2.05pt,\DIFlst@topo)
-        \else -- (2.05pt,\DIFlst@topo)\fi
-        -- (2.05pt,\DIFlst@base)
-        \ifnum\DIFlst@emenda{\value{FancyVerbLine}+1}=0 -- (.15pt,\DIFlst@base)\fi;}}%
+      \fill[\DIFlst@cor] (0pt,\DIFlst@base) rectangle (\DIFlst@faixa,\DIFlst@topo);
+      \draw[DIFlstfino,draw=\DIFlst@traco] (\DIFlst@faixaesq,\DIFlst@base) -- (\DIFlst@faixaesq,\DIFlst@topo)
+        \ifnum\DIFlst@emenda{\value{FancyVerbLine}-1}=1 (\DIFlst@faixadir,\DIFlst@topo)
+        \else -- (\DIFlst@faixadir,\DIFlst@topo)\fi
+        -- (\DIFlst@faixadir,\DIFlst@base)
+        \ifnum\DIFlst@emenda{\value{FancyVerbLine}+1}=0 -- (\DIFlst@faixaesq,\DIFlst@base)\fi;}}%
   \fi
   \ifnum\DIFlst@moldura=1
     \rlap{\tikz[overlay,baseline=0pt]{%
       % Na listagem sem par, a moldura do float novo ou apagado: da margem
       % esquerda do texto à direita, com os números dentro, na largura da
-      % linha. Na comparada, a caixa das linhas apagadas, só em volta do
-      % código.
+      % linha. Na comparada, a caixa da linha, só em volta do código, com
+      % a borda de fora do traço rente à beira da linha nos quatro lados.
       \ifDIFlst@unica
-        \def\DIFlst@esq{\dimexpr.15pt-\DIFlst@margem\relax}%
-        \def\DIFlst@dir{\dimexpr\wd\DIFlst@caixa+\DIFlst@folga-.15pt\relax}%
+        \def\DIFlst@esq{\dimexpr\DIFmolduraespessura/2-\DIFlst@margem\relax}%
       \else
-        \def\DIFlst@esq{\dimexpr.3pt-\DIFlst@folga\relax}%
-        \def\DIFlst@dir{\dimexpr\wd\DIFlst@caixa+\DIFlst@folga-.3pt\relax}%
+        \def\DIFlst@esq{\dimexpr\DIFmolduraespessura/2-\DIFlst@folga\relax}%
       \fi
-      \draw[DIFlstremocao,draw=\DIFlst@caixacor] (\DIFlst@esq,\DIFlst@topo) -- (\DIFlst@esq,\DIFlst@base)
-        \ifnum\DIFlst@abaixo=0 -- \fi (\DIFlst@dir,\DIFlst@base)
-        -- (\DIFlst@dir,\DIFlst@topo)
-        \ifnum\DIFlst@acima=0 -- (\DIFlst@esq,\DIFlst@topo)\fi;
+      \def\DIFlst@dir{\dimexpr\wd\DIFlst@caixa+\DIFlst@folga-\DIFmolduraespessura/2\relax}%
+      % A caixa fechada em cima começa embaixo à esquerda, para os traços
+      % se juntarem no canto de cima, e a fechada também embaixo fecha
+      % com cycle: o caminho que acaba onde começou deixa ali um entalhe
+      % de meio traço.
+      \ifnum\DIFlst@acima=0
+        \draw[DIFlstremocao,draw=\DIFlst@caixacor] (\DIFlst@esq,\DIFlst@base)
+          -- (\DIFlst@esq,\DIFlst@topo) -- (\DIFlst@dir,\DIFlst@topo)
+          -- (\DIFlst@dir,\DIFlst@base) \ifnum\DIFlst@abaixo=0 -- cycle\fi;
+      \else
+        \draw[DIFlstremocao,draw=\DIFlst@caixacor] (\DIFlst@esq,\DIFlst@topo) -- (\DIFlst@esq,\DIFlst@base)
+          \ifnum\DIFlst@abaixo=0 -- \fi (\DIFlst@dir,\DIFlst@base)
+          -- (\DIFlst@dir,\DIFlst@topo);
+      \fi
       % A aba da listagem sem par, no canto de fora da primeira caixa; a
       % que continua na outra página abre sem ela.
       \ifDIFlst@abapendente
-        \DIFmolduraaba{(\dimexpr\DIFlst@dir+.15pt\relax,\dimexpr\DIFlst@topo+.15pt\relax)}%
+        \DIFmolduraaba{(\dimexpr\DIFlst@dir+\DIFmolduraespessura/2\relax,\dimexpr\DIFlst@topo+\DIFmolduraespessura/2\relax)}%
           {\DIFlst@caixacor}{\DIFlst@rotulo}%
         \global\DIFlst@abapendentefalse
       \fi}}%
@@ -354,7 +431,8 @@ PREAMBULO = r"""%DIF LISTAGENS ALTERADAS (bin/listagem-no-latexdiff.py)
     ##1}}
 % A listagem sem par tem um número só por linha: uma coluna, colada ao
 % sinal, e a margem esquerda à largura dela e da folga. Entre o código e
-% a moldura, a folga do framesep do minted, nos quatro lados; a moldura
+% a moldura, a folga do framesep do minted, menos o traço, dos lados e em
+% cima; a moldura
 % vai da margem esquerda do texto à direita, e a folga da esquerda fica
 % antes dos números.
 \newcommand\DIFlst@umacoluna{%
@@ -418,16 +496,37 @@ def wheel_do_minted():
     return None if mais_novo is None else str(mais_novo)
 
 
+def minted_sem_setminted():
+    """True quando o minted.sty que o kpsewhich acha não guarda o
+    \\setminted em \\minted@fvoptlist@... (o minted 3 guarda), de onde a
+    listagem lê o tamanho da fonte e a altura das linhas; False com ele,
+    e também sem o kpsewhich ou sem o minted.sty, que não dizem nada."""
+    kpsewhich = shutil.which("kpsewhich")
+    if kpsewhich is None:
+        return False
+    caminho = subprocess.run([kpsewhich, "minted.sty"], capture_output=True,
+                             text=True).stdout.strip()
+    if not caminho:
+        return False
+    texto = Path(caminho).read_text(encoding="utf-8", errors="replace")
+    return "minted@fvoptlist@" not in texto
+
+
 def carregar_pygments():
     """(get_lexer_by_name, formatador) do Pygments, ou None sem ele. O
     Pygments é o do minted, o que pinta as outras listagens do PDF; o
     .venv entra no caminho, como no PYTHONPATH do latexmkrc, pelo estilo do
     pygments-styles. Sem o latexminted, vale o Pygments que se importar,
-    com um aviso no stderr."""
+    com um aviso no stderr; com um minted.sty que não guarda o \\setminted
+    onde a listagem o lê, sai outro."""
     wheel = wheel_do_minted()
     if wheel is None:
         print("listagem-no-latexdiff.py: sem o Pygments do latexminted; as "
               "cores podem não ser as do minted", file=sys.stderr)
+    if minted_sem_setminted():
+        print("listagem-no-latexdiff.py: o minted.sty não guarda o \\setminted "
+              "onde a listagem o lê (minted 3); as listagens saem no tamanho "
+              "do texto", file=sys.stderr)
     for caminho in (site_do_venv(BIN), wheel):  # o último vai à frente
         if caminho is not None and caminho not in sys.path:
             sys.path.insert(0, caminho)
@@ -647,8 +746,9 @@ def verbatim(nome, linhas, tok_velho, tok_novo, formatador, alvo=None,
                       f"{{{marca}}}{{{ord(sinal)}}}{{{sentido}}}%")
         tokens = tok_velho[i] if i is not None else tok_novo[j]
         codigo.append(pintar(formatador, tokens, trechos) or r"\relax{}")
+    partes.append("\\csname DIFlst@opcoesdocodigo\\endcsname%")
     partes.append(
-        "\\begin{Verbatim}[commandchars=\\\\\\{\\},fontsize=\\footnotesize,numbers=left,"
+        "\\begin{Verbatim}[commandchars=\\\\\\{\\},numbers=left,"
         "xleftmargin=\\csname DIFlst@margem\\endcsname,"
         "xrightmargin=\\csname DIFlst@folga\\endcsname,"
         "numbersep=\\csname DIFlst@numsep\\endcsname,"

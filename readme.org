@@ -513,8 +513,9 @@
    que mudou sairia sem marca, com a nova inteira e a velha num
    comentário do =.tex=; o =bin/listagem-no-latexdiff.py= troca as duas
    por uma listagem só, linha a linha, com o número de antes e o de
-   depois, a linha apagada no fundo vermelho, a acrescentada no verde e
-   uma faixa no começo da linha que só mudou de recuo. As palavras novas
+   depois, a linha apagada no fundo vermelho e a acrescentada no verde,
+   cada uma na própria caixa tracejada, da cor do lado, e uma faixa no
+   começo da linha que só mudou de recuo. As palavras novas
    da linha acrescentada saem num verde mais forte, pelo =\highLight= do
    =lua-ul=; no =pdflatex=, que não o tem, cada trecho realçado vai numa
    caixa de cor que não se quebra, e a linha longa só quebra fora dele.
@@ -528,7 +529,7 @@
    verde, com o número de depois, na moldura do float novo, com o rótulo
    "listagem nova". A moldura do float novo ou apagado é uma só, na
    figura, na tabela e na listagem sem par: a linha tracejada das linhas
-   apagadas, verde no novo e vermelha no apagado, na largura da linha.
+   mudadas, verde no novo e vermelha no apagado, na largura da linha.
    Na listagem, ela vai da margem esquerda do texto à direita, com os
    números dentro; na figura, fica centrada no desenho, e o desenho
    mais a folga dos dois lados, quando passa da linha, a alarga; na
@@ -544,9 +545,15 @@
    mesmos lugares: a moldura e a aba flutuam por cima, e a da listagem
    fica no lugar do quadro do =minted=; a linha longa que o =minted=
    deixaria passar da margem, a listagem do filtro a quebra
-   (=breaklines=), e a quebra ainda muda a altura. A apagada, que volta
+   (=breaklines=), e a quebra ainda muda a altura. O tamanho da fonte e
+   a altura das linhas da listagem do filtro vêm do =\setminted= global
+   (o de uma linguagem não conta), que ele lê numa lista interna do
+   =minted= 3; sem ela, a listagem sai no
+   tamanho do texto, e o filtro avisa no stderr quando o =minted.sty=
+   que o =kpsewhich= acha não a traz. A apagada, que volta
    fora do float, abre o lugar da folga (pedidos do autor de
-   2026-11-16). O =MesmaAlturaComESemOLatexdiff= de
+   2026-11-16), e a figura apagada, também o do traço, que passa metade
+   para fora da folga em cima e embaixo. O =MesmaAlturaComESemOLatexdiff= de
    =bin/test_latexdiff_tcc.py= confere a nova: a distância da legenda à
    fonte na figura, na listagem e na tabela, com a legenda e a fonte já
    na versão de antes. A tabela inteira

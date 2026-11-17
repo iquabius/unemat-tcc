@@ -103,8 +103,8 @@ PREAMBULO = r"""%DIF TABELAS (bin/tabela-no-latexdiff.py)
     \DIFmolduratx=\dimexpr\DIFmolduratm-\wd\DIFmolduracaixa/2\relax%
     \begin{tikzpicture}[overlay, baseline=0pt]
       \draw[DIFmoldura, color=#1]
-        ({.15pt-\wd\DIFmolduracaixa-\DIFmolduratx},{.15pt-\dp\DIFmolduracaixa-\DIFmolduraesp})
-        rectangle ({\DIFmolduratx-.15pt},{\ht\DIFmolduracaixa+\DIFmolduraesp-.15pt});
+        ({\DIFmolduraespessura/2-\wd\DIFmolduracaixa-\DIFmolduratx},{\DIFmolduraespessura/2-\dp\DIFmolduracaixa-\DIFmolduraesp})
+        rectangle ({\DIFmolduratx-\DIFmolduraespessura/2},{\ht\DIFmolduracaixa+\DIFmolduraesp-\DIFmolduraespessura/2});
       \DIFmolduraaba{({\DIFmolduratx},{\ht\DIFmolduracaixa+\DIFmolduraesp})}{#1}{#2}
     \end{tikzpicture}}\par
   \ifDIFmolduraflutua\else\vspace{\DIFmolduraesp}\fi}
