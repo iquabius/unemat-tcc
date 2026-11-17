@@ -211,3 +211,12 @@ parênteses, o =tsc= e a conformidade (43 cenários) logo depois.
   confere.
 - Qual dos três textos partidos mudava a captura: a edição 8 mudou os
   três sem isolar.
+
+* Mudança: os rótulos da pausa saem do domínio
+
+  Em 2026-11-17, a mesma troca da pasta da primeira rodada: os
+  literais "Pausar" e "Retomar" do ternário do botão de pausa passaram
+  a =ROTULOS.pausar= e =ROTULOS.retomar=. A receita, o que se fez e as
+  fontes estão em [[file:../react/README.org][../react/README.org]],
+  seção "Mudança: os rótulos da pausa saem do domínio". Conformidade
+  desta pasta: 43 de 43, e as capturas ficaram iguais às versionadas.

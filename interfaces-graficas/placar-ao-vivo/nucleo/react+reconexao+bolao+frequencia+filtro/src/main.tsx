@@ -11,6 +11,7 @@ import {
   FREQUENCIAS,
   JOGOS,
   MENSAGENS,
+  ROTULOS,
   URL_COM_FREQUENCIA,
   iniciarRelogio,
   lerLote,
@@ -232,7 +233,7 @@ function PainelDePlacares() {
           setReconectando(false);
         }}
       >
-        {pausado ? "Retomar" : "Pausar"}
+        {pausado ? ROTULOS.retomar : ROTULOS.pausar}
       </button>
       {/* A escolha vai ao servidor num pedido à parte, e a conexão
           continua: a lista guarda o valor dela, fora do estado. */}

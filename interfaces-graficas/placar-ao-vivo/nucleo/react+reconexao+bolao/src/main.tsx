@@ -9,6 +9,7 @@ import { createRoot } from "react-dom/client";
 import {
   JOGOS,
   MENSAGENS,
+  ROTULOS,
   URL_COM_RECONEXAO,
   iniciarRelogio,
   lerLote,
@@ -193,7 +194,7 @@ function PainelDePlacares() {
           setReconectando(false);
         }}
       >
-        {pausado ? "Retomar" : "Pausar"}
+        {pausado ? ROTULOS.retomar : ROTULOS.pausar}
       </button>
       <section className="bolao" aria-label="Bolão">
         {JOGOS.map(({ codigo }) => (

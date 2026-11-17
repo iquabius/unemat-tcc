@@ -10,19 +10,19 @@ index d377f65..b6b46d9 100644
    "type": "module",
    "description": "Placar ao Vivo em React (propagação por re-renderização)",
 diff --git a/react/src/main.tsx b/react+reconexao/src/main.tsx
-index 22409c0..319e3ef 100644
+index fe183cd..a89fce4 100644
 --- a/react/src/main.tsx
 +++ b/react+reconexao/src/main.tsx
-@@ -3,7 +3,7 @@ import { createRoot } from "react-dom/client";
- import {
+@@ -4,7 +4,7 @@ import {
    JOGOS,
    MENSAGENS,
+   ROTULOS,
 -  URL_DOS_PLACARES,
 +  URL_COM_RECONEXAO,
    iniciarRelogio,
    lerLote,
    formatarAtualizacao,
-@@ -19,6 +19,8 @@ import "../../../estilo.css";
+@@ -20,6 +20,8 @@ import "../../../estilo.css";
  
  function PainelDePlacares() {
    const [pausado, setPausado] = useState(false);
@@ -31,7 +31,7 @@ index 22409c0..319e3ef 100644
    // Os dois últimos lotes: o atual dá o placar, o anterior, os gols novos.
    const [lotes, setLotes] = useState<{ anterior?: Lote; atual?: Lote }>({});
    // A hora em que chegou o último lote e a do último tique do relógio.
-@@ -34,11 +36,18 @@ function PainelDePlacares() {
+@@ -35,11 +37,18 @@ function PainelDePlacares() {
    // A limpeza fecha a conexão ao pausar e ao sair da tela.
    useEffect(() => {
      if (pausado) return;
@@ -51,7 +51,7 @@ index 22409c0..319e3ef 100644
      });
      return () => conexao.close();
    }, [pausado]);
-@@ -71,9 +80,11 @@ function PainelDePlacares() {
+@@ -72,9 +81,11 @@ function PainelDePlacares() {
  
    const situacao = pausado
      ? MENSAGENS.pausado
@@ -66,7 +66,7 @@ index 22409c0..319e3ef 100644
    const jogoSelecionado = JOGOS.find(({ codigo }) => codigo === selecionado);
    const placarSelecionado =
      jogoSelecionado && lotes.atual?.[jogoSelecionado.codigo];
-@@ -139,7 +150,11 @@ function PainelDePlacares() {
+@@ -140,7 +151,11 @@ function PainelDePlacares() {
        <button
          type="button"
          className="pausa"
@@ -77,5 +77,5 @@ index 22409c0..319e3ef 100644
 +          setReconectando(false);
 +        }}
        >
-         {pausado ? "Retomar" : "Pausar"}
+         {pausado ? ROTULOS.retomar : ROTULOS.pausar}
        </button>
