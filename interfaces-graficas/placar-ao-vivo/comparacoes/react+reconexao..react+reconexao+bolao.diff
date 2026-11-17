@@ -10,7 +10,7 @@ index b6b46d9..e4b4317 100644
    "type": "module",
    "description": "Placar ao Vivo em React (propagação por re-renderização)",
 diff --git a/react+reconexao/src/main.tsx b/react+reconexao+bolao/src/main.tsx
-index a89fce4..d7e2169 100644
+index a89fce4..6e1f3f2 100644
 --- a/react+reconexao/src/main.tsx
 +++ b/react+reconexao+bolao/src/main.tsx
 @@ -1,4 +1,10 @@
@@ -25,17 +25,18 @@ index a89fce4..d7e2169 100644
  import { createRoot } from "react-dom/client";
  import {
    JOGOS,
-@@ -12,7 +18,9 @@ import {
+@@ -12,7 +18,10 @@ import {
    formatarTempo,
    golsNovos,
    noPalpite,
 +  pontosDoBolao,
++  totalDoBolao,
    vizinho,
 +  type Gols,
    type Lote,
  } from "../../../dominio";
  import { hospedar } from "../../../../pagina";
-@@ -30,6 +38,11 @@ function PainelDePlacares() {
+@@ -30,6 +39,11 @@ function PainelDePlacares() {
    // O código do jogo selecionado, nenhum na abertura: a seleção fica presa
    // ao jogo, e não à posição da linha.
    const [selecionado, setSelecionado] = useState<string>();
@@ -47,7 +48,7 @@ index a89fce4..d7e2169 100644
    // Os botões que o tratador do outro chama, para passar o foco.
    const anterior = useRef<HTMLButtonElement>(null);
    const proximo = useRef<HTMLButtonElement>(null);
-@@ -65,6 +78,22 @@ function PainelDePlacares() {
+@@ -65,6 +79,22 @@ function PainelDePlacares() {
      setSelecionado(codigo);
    }
  
@@ -70,19 +71,15 @@ index a89fce4..d7e2169 100644
    // O botão com o foco que fica desabilitado passa o foco ao outro, para
    // quem usa o teclado não o perder na página.
    function andar(passo: -1 | 1) {
-@@ -86,6 +115,11 @@ function PainelDePlacares() {
+@@ -86,6 +116,7 @@ function PainelDePlacares() {
        : lotes.atual
          ? ""
          : MENSAGENS.aguardando;
-+  const total = JOGOS.reduce(
-+    (soma, { codigo }) =>
-+      soma + pontosDoBolao(palpites[codigo], lotes.atual?.[codigo]),
-+    0,
-+  );
++  const total = totalDoBolao(palpites, lotes.atual);
    const jogoSelecionado = JOGOS.find(({ codigo }) => codigo === selecionado);
    const placarSelecionado =
      jogoSelecionado && lotes.atual?.[jogoSelecionado.codigo];
-@@ -109,10 +143,13 @@ function PainelDePlacares() {
+@@ -109,10 +140,13 @@ function PainelDePlacares() {
          <tbody>
            {JOGOS.map((jogo) => {
              const placar = lotes.atual?.[jogo.codigo];
@@ -97,7 +94,7 @@ index a89fce4..d7e2169 100644
                  tabIndex={0}
                  aria-current={jogo.codigo === selecionado ? "true" : undefined}
                  onClick={() => setSelecionado(jogo.codigo)}
-@@ -122,7 +159,7 @@ function PainelDePlacares() {
+@@ -122,7 +156,7 @@ function PainelDePlacares() {
                  <td>{formatarPlacar(placar)}</td>
                  <td>{formatarTempo(placar)}</td>
                  <td>{golsNovos(lotes.anterior?.[jogo.codigo], placar)}</td>
@@ -106,7 +103,7 @@ index a89fce4..d7e2169 100644
                </tr>
              );
            })}
-@@ -159,6 +196,30 @@ function PainelDePlacares() {
+@@ -159,6 +193,30 @@ function PainelDePlacares() {
        >
          {pausado ? ROTULOS.retomar : ROTULOS.pausar}
        </button>
@@ -137,7 +134,7 @@ index a89fce4..d7e2169 100644
        <section className="detalhe">
          <p className="detalhe-jogo">
            {jogoSelecionado?.codigo ?? MENSAGENS.semJogo}
-@@ -177,7 +238,7 @@ function PainelDePlacares() {
+@@ -177,7 +235,7 @@ function PainelDePlacares() {
                )}
              </dd>
              <dt>Palpite</dt>

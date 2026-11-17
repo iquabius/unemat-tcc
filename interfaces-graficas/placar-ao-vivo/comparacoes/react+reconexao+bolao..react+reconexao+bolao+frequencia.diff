@@ -10,7 +10,7 @@ index e4b4317..0191017 100644
    "type": "module",
    "description": "Placar ao Vivo em React (propagação por re-renderização)",
 diff --git a/react+reconexao+bolao/src/main.tsx b/react+reconexao+bolao+frequencia/src/main.tsx
-index d7e2169..020f60f 100644
+index 6e1f3f2..0d606d4 100644
 --- a/react+reconexao+bolao/src/main.tsx
 +++ b/react+reconexao+bolao+frequencia/src/main.tsx
 @@ -7,10 +7,11 @@ import {
@@ -32,9 +32,9 @@ index d7e2169..020f60f 100644
    noPalpite,
 +  pedirFrequencia,
    pontosDoBolao,
+   totalDoBolao,
    vizinho,
-   type Gols,
-@@ -50,7 +52,7 @@ function PainelDePlacares() {
+@@ -51,7 +53,7 @@ function PainelDePlacares() {
    // A limpeza fecha a conexão ao pausar e ao sair da tela.
    useEffect(() => {
      if (pausado) return;
@@ -43,7 +43,7 @@ index d7e2169..020f60f 100644
      conexao.addEventListener("message", (mensagem) => {
        const lote = lerLote(mensagem);
        setLotes(({ atual }) => ({ anterior: atual, atual: lote }));
-@@ -66,6 +68,8 @@ function PainelDePlacares() {
+@@ -67,6 +69,8 @@ function PainelDePlacares() {
      return () => conexao.close();
    }, [pausado]);
  
@@ -52,7 +52,7 @@ index d7e2169..020f60f 100644
    // O relógio vive com o painel, e não com a conexão: sem dependências, a
    // limpeza o para só ao sair da tela.
    useEffect(() => iniciarRelogio(() => setAgora(Date.now())), []);
-@@ -196,6 +200,21 @@ function PainelDePlacares() {
+@@ -193,6 +197,21 @@ function PainelDePlacares() {
        >
          {pausado ? ROTULOS.retomar : ROTULOS.pausar}
        </button>

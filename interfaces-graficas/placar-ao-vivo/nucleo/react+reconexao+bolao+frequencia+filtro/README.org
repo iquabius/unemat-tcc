@@ -220,3 +220,12 @@ parênteses, o =tsc= e a conformidade (49 cenários) logo depois.
   fontes estão em [[file:../react/README.org][../react/README.org]],
   seção "Mudança: os rótulos da pausa saem do domínio". Conformidade
   desta pasta: 49 de 49, e as capturas ficaram iguais às versionadas.
+
+* Mudança: o total do bolão sai do domínio
+
+  Em 2026-11-17, a mesma troca da pasta react+reconexao+bolao: a soma
+  local do total passou a =totalDoBolao(palpites, lotes.atual)=. A
+  receita, o que se fez e as fontes estão em
+  [[file:../react+reconexao+bolao/README.org][../react+reconexao+bolao/README.org]],
+  seção "Mudança: o total do bolão sai do domínio". Conformidade desta
+  pasta: 49 de 49, e as capturas ficaram iguais às versionadas.
