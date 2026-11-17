@@ -3,6 +3,7 @@ import { query, state } from "lit/decorators.js";
 import {
   JOGOS,
   MENSAGENS,
+  ROTULOS,
   URL_DOS_PLACARES,
   iniciarRelogio,
   lerLote,
@@ -174,7 +175,7 @@ class PainelDePlacares extends LitElement {
           </button>
         </div>
         <button type="button" class="pausa" @click=${this.alternarPausa}>
-          ${this.pausado ? "Retomar" : "Pausar"}
+          ${this.pausado ? ROTULOS.retomar : ROTULOS.pausar}
         </button>
         <section class="detalhe">
           <p class="detalhe-jogo">

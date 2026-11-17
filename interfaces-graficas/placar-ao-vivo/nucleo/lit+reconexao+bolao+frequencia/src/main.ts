@@ -5,6 +5,7 @@ import {
   FREQUENCIAS,
   JOGOS,
   MENSAGENS,
+  ROTULOS,
   URL_COM_FREQUENCIA,
   iniciarRelogio,
   lerLote,
@@ -225,7 +226,7 @@ class PainelDePlacares extends LitElement {
           </button>
         </div>
         <button type="button" class="pausa" @click=${this.alternarPausa}>
-          ${this.pausado ? "Retomar" : "Pausar"}
+          ${this.pausado ? ROTULOS.retomar : ROTULOS.pausar}
         </button>
         <!-- A escolha vai ao servidor num pedido à parte, e a conexão
              continua: a lista guarda o valor dela, fora do @state(). -->

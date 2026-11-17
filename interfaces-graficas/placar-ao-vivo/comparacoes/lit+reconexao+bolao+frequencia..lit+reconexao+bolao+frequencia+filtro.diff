@@ -10,7 +10,7 @@ index 6d59c72..494bc2b 100644
    "type": "module",
    "description": "Placar ao Vivo em Lit (propagação por re-renderização sobre o Web Component)",
 diff --git a/lit+reconexao+bolao+frequencia/src/main.ts b/lit+reconexao+bolao+frequencia+filtro/src/main.ts
-index 9f7dd2b..b68c5b9 100644
+index f3b1513..4201b96 100644
 --- a/lit+reconexao+bolao+frequencia/src/main.ts
 +++ b/lit+reconexao+bolao+frequencia+filtro/src/main.ts
 @@ -1,7 +1,9 @@
@@ -23,7 +23,7 @@ index 9f7dd2b..b68c5b9 100644
    FREQUENCIAS,
    JOGOS,
    MENSAGENS,
-@@ -14,9 +16,11 @@ import {
+@@ -15,9 +17,11 @@ import {
    golsNovos,
    noPalpite,
    pedirFrequencia,
@@ -36,7 +36,7 @@ index 9f7dd2b..b68c5b9 100644
    type Lote,
  } from "../../../dominio";
  import { hospedar } from "../../../../pagina";
-@@ -46,6 +50,11 @@ class PainelDePlacares extends LitElement {
+@@ -47,6 +51,11 @@ class PainelDePlacares extends LitElement {
    // relógio, que vive com o painel, e não com a conexão.
    private conexao?: EventSource;
    private pararRelogio?: () => void;
@@ -48,7 +48,7 @@ index 9f7dd2b..b68c5b9 100644
  
    // Os botões que o tratador do outro chama, para passar o foco.
    @query(".anterior") private anterior!: HTMLButtonElement;
-@@ -67,6 +76,7 @@ class PainelDePlacares extends LitElement {
+@@ -68,6 +77,7 @@ class PainelDePlacares extends LitElement {
    // batendo, para um painel fora da página.
    override disconnectedCallback() {
      super.disconnectedCallback();
@@ -56,7 +56,7 @@ index 9f7dd2b..b68c5b9 100644
      this.conexao?.close();
      this.pararRelogio?.();
    }
-@@ -118,6 +128,17 @@ class PainelDePlacares extends LitElement {
+@@ -119,6 +129,17 @@ class PainelDePlacares extends LitElement {
      };
    }
  
@@ -74,7 +74,7 @@ index 9f7dd2b..b68c5b9 100644
    // O Enter e o Espaço com o foco na linha a selecionam como o clique; o
    // preventDefault() impede o Espaço de rolar a página.
    private teclarNaLinha(evento: KeyboardEvent, codigo: string) {
-@@ -131,11 +152,12 @@ class PainelDePlacares extends LitElement {
+@@ -132,11 +153,12 @@ class PainelDePlacares extends LitElement {
    private andar(passo: -1 | 1) {
      const [botao, outro] =
        passo < 0 ? [this.anterior, this.proximo] : [this.proximo, this.anterior];
@@ -89,7 +89,7 @@ index 9f7dd2b..b68c5b9 100644
    }
  
    override render() {
-@@ -163,6 +185,16 @@ class PainelDePlacares extends LitElement {
+@@ -164,6 +186,16 @@ class PainelDePlacares extends LitElement {
          <p class="atualizacao">
            ${formatarAtualizacao(this.chegada, this.agora)}
          </p>
@@ -106,7 +106,7 @@ index 9f7dd2b..b68c5b9 100644
          <table>
            <thead>
              <tr>
-@@ -174,43 +206,49 @@ class PainelDePlacares extends LitElement {
+@@ -175,43 +207,49 @@ class PainelDePlacares extends LitElement {
              </tr>
            </thead>
            <tbody>
@@ -187,7 +187,7 @@ index 9f7dd2b..b68c5b9 100644
              @click=${() => this.andar(-1)}
            >
              <span aria-hidden="true">↑</span> Anterior
-@@ -218,7 +256,9 @@ class PainelDePlacares extends LitElement {
+@@ -219,7 +257,9 @@ class PainelDePlacares extends LitElement {
            <button
              type="button"
              class="proximo"

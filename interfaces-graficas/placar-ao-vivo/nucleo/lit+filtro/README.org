@@ -153,3 +153,12 @@ temporário da navegação passou aqui também e saiu antes do commit.
 - O =repeat= na tabela, que nenhum cenário distingue do =map=.
 - Se a especificação ganha um cenário para a navegação pelo resultado.
 - A leitura da marcação na integração anterior ao refazimento.
+
+* Mudança: os rótulos da pausa saem do domínio
+
+  Em 2026-11-17, a mesma troca da pasta da primeira rodada: os
+  literais "Pausar" e "Retomar" do ternário do botão de pausa passaram
+  a =ROTULOS.pausar= e =ROTULOS.retomar=. A receita, o que se fez e as
+  fontes estão em [[file:../lit/README.org][../lit/README.org]],
+  seção "Mudança: os rótulos da pausa saem do domínio". Conformidade
+  desta pasta: 43 de 43, e as capturas ficaram iguais às versionadas.

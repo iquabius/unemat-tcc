@@ -10,19 +10,19 @@ index 0d31690..bc2ec84 100644
    "type": "module",
    "description": "Placar ao Vivo em Lit (propagação por re-renderização sobre o Web Component)",
 diff --git a/lit/src/main.ts b/lit+reconexao/src/main.ts
-index bdee8ce..be34cfb 100644
+index c79ab32..1b685aa 100644
 --- a/lit/src/main.ts
 +++ b/lit+reconexao/src/main.ts
-@@ -3,7 +3,7 @@ import { query, state } from "lit/decorators.js";
- import {
+@@ -4,7 +4,7 @@ import {
    JOGOS,
    MENSAGENS,
+   ROTULOS,
 -  URL_DOS_PLACARES,
 +  URL_COM_RECONEXAO,
    iniciarRelogio,
    lerLote,
    formatarAtualizacao,
-@@ -25,6 +25,8 @@ class PainelDePlacares extends LitElement {
+@@ -26,6 +26,8 @@ class PainelDePlacares extends LitElement {
    // prende a seleção ao jogo, e não à posição da linha. É a estrutura do
    // React (contrato.md): a tela mostra a pausa, e não a conexão.
    @state() private pausado = false;
@@ -31,7 +31,7 @@ index bdee8ce..be34cfb 100644
    @state() private lotes: { anterior?: Lote; atual?: Lote } = {};
    @state() private chegada?: number;
    @state() private agora = Date.now();
-@@ -59,10 +61,17 @@ class PainelDePlacares extends LitElement {
+@@ -60,10 +62,17 @@ class PainelDePlacares extends LitElement {
    }
  
    private conectar() {
@@ -50,7 +50,7 @@ index bdee8ce..be34cfb 100644
    }
  
    // O tratador abre e fecha a conexão, como no Web Component.
-@@ -74,11 +83,14 @@ class PainelDePlacares extends LitElement {
+@@ -75,11 +84,14 @@ class PainelDePlacares extends LitElement {
        this.conexao = undefined;
      }
      this.pausado = !this.pausado;
@@ -65,7 +65,7 @@ index bdee8ce..be34cfb 100644
    }
  
    // O Enter e o Espaço com o foco na linha a selecionam como o clique; o
-@@ -104,9 +116,11 @@ class PainelDePlacares extends LitElement {
+@@ -105,9 +117,11 @@ class PainelDePlacares extends LitElement {
    override render() {
      const situacao = this.pausado
        ? MENSAGENS.pausado

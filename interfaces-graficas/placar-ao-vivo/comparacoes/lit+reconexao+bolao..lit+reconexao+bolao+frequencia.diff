@@ -10,22 +10,23 @@ index 6056c08..6d59c72 100644
    "type": "module",
    "description": "Placar ao Vivo em Lit (propagação por re-renderização sobre o Web Component)",
 diff --git a/lit+reconexao+bolao/src/main.ts b/lit+reconexao+bolao+frequencia/src/main.ts
-index bd74abb..9f7dd2b 100644
+index cc84597..f3b1513 100644
 --- a/lit+reconexao+bolao/src/main.ts
 +++ b/lit+reconexao+bolao+frequencia/src/main.ts
-@@ -2,9 +2,10 @@ import { LitElement, html, nothing } from "lit";
+@@ -2,10 +2,11 @@ import { LitElement, html, nothing } from "lit";
  import { query, state } from "lit/decorators.js";
  import { live } from "lit/directives/live.js";
  import {
 +  FREQUENCIAS,
    JOGOS,
    MENSAGENS,
+   ROTULOS,
 -  URL_COM_RECONEXAO,
 +  URL_COM_FREQUENCIA,
    iniciarRelogio,
    lerLote,
    formatarAtualizacao,
-@@ -12,6 +13,7 @@ import {
+@@ -13,6 +14,7 @@ import {
    formatarTempo,
    golsNovos,
    noPalpite,
@@ -33,7 +34,7 @@ index bd74abb..9f7dd2b 100644
    pontosDoBolao,
    vizinho,
    type Gols,
-@@ -55,6 +57,7 @@ class PainelDePlacares extends LitElement {
+@@ -56,6 +58,7 @@ class PainelDePlacares extends LitElement {
    }
  
    override connectedCallback() {
@@ -41,7 +42,7 @@ index bd74abb..9f7dd2b 100644
      super.connectedCallback();
      if (!this.pausado) this.conectar();
      this.pararRelogio = iniciarRelogio(() => (this.agora = Date.now()));
-@@ -69,7 +72,7 @@ class PainelDePlacares extends LitElement {
+@@ -70,7 +73,7 @@ class PainelDePlacares extends LitElement {
    }
  
    private conectar() {
@@ -50,9 +51,9 @@ index bd74abb..9f7dd2b 100644
      this.conexao.addEventListener("message", (mensagem) =>
        this.receber(lerLote(mensagem)),
      );
-@@ -224,6 +227,23 @@ class PainelDePlacares extends LitElement {
+@@ -225,6 +228,23 @@ class PainelDePlacares extends LitElement {
          <button type="button" class="pausa" @click=${this.alternarPausa}>
-           ${this.pausado ? "Retomar" : "Pausar"}
+           ${this.pausado ? ROTULOS.retomar : ROTULOS.pausar}
          </button>
 +        <!-- A escolha vai ao servidor num pedido à parte, e a conexão
 +             continua: a lista guarda o valor dela, fora do @state(). -->
