@@ -257,3 +257,13 @@ na 5, a lista do Reservar já se escreveu na forma do Prettier.
   =<p>= escondido quando não há erro, lido na base da integração.
 - A leitura da marcação na base da integração, que a especificação não
   fixa.
+
+* Mudança: o tipo da viagem sai do domínio
+
+  Em 2026-11-17, a mesma troca da pasta da primeira rodada: os
+  literais "ida" e "ida-e-volta" do tipo da viagem passaram a
+  =TIPOS_DE_VIAGEM.ida= e =TIPOS_DE_VIAGEM.idaEVolta=. A receita, o que
+  se fez e as fontes estão em
+  [[file:../web-component/README.org][../web-component/README.org]], seção
+  "Mudança: o tipo da viagem sai do domínio". Conformidade desta pasta:
+  36 de 36, e as capturas ficaram iguais às versionadas.

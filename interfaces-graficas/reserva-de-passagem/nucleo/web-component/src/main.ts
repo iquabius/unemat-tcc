@@ -1,5 +1,6 @@
 import {
   MENSAGENS,
+  TIPOS_DE_VIAGEM,
   confirmacaoDaReserva,
   enviarReserva,
   erroDaData,
@@ -17,8 +18,8 @@ const modelo = /* HTML */ `
       <label>
         Tipo de viagem
         <select name="tipo">
-          <option value="ida">Só ida</option>
-          <option value="ida-e-volta">Ida e volta</option>
+          <option value="${TIPOS_DE_VIAGEM.ida}">Só ida</option>
+          <option value="${TIPOS_DE_VIAGEM.idaEVolta}">Ida e volta</option>
         </select>
       </label>
 
@@ -86,7 +87,7 @@ class ReservaDePassagem extends HTMLElement {
   }
 
   private tratarMudancaDeTipo() {
-    this.campos.volta.disabled = this.tipo.value !== "ida-e-volta";
+    this.campos.volta.disabled = this.tipo.value !== TIPOS_DE_VIAGEM.idaEVolta;
     this.validar();
   }
 

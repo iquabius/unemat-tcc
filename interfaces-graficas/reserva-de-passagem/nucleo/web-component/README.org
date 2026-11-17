@@ -1,0 +1,70 @@
+#+TITLE: Reserva de Passagem, Web Component: registro das mudanças
+
+Registro das mudanças desta pasta na primeira rodada, uma seção por
+mudança, na ordem dos commits, pela regra de
+=interfaces-graficas/AGENTS.md=, seção "Receita, fontes e registro de
+cada mudança". O código anterior da pasta é de antes da regra e não tem
+registro.
+
+* Ambiente
+
+  - Agente: Claude Code, no Opus 5.5 com esforço médio, sem servidor de
+    linguagem: os erros de tipo vêm só do =tsc= do build.
+  - TypeScript 6.0.3, Vite 8.3.1, Vitest 5.0.5 e Playwright 1.63.0, do
+    =interfaces-graficas/package-lock.json=; Node 24.21.0.
+
+* Mudança: o tipo da viagem sai do domínio
+
+  Em 2026-11-17, os literais "ida" e "ida-e-volta" do tipo da viagem
+  passaram à tabela =TIPOS_DE_VIAGEM= do =dominio.ts=, pela decisão do
+  autor de 2026-11-16 que o ADR 0010 registra: os valores fixos vêm do
+  domínio, numa tabela em objeto literal com =as const=, e a
+  comparação com o tipo continua no componente. As duas pastas de
+  versão desta tecnologia tiveram a mesma mudança e apontam para esta
+  seção.
+
+** Receita
+
+   Igual nas quatro tecnologias e nas três pastas de cada uma: o
+   =import= do domínio ganha =TIPOS_DE_VIAGEM=; cada literal do tipo da
+   viagem, no estado inicial, nas comparações e no =value= das opções,
+   dá lugar a =TIPOS_DE_VIAGEM.ida= ou =TIPOS_DE_VIAGEM.idaEVolta=; os
+   nomes dos campos, como o "ida" de =name="ida"=, ficam; a tela não
+   muda. Os cenários "1 volta começa desabilitada", "3 volta habilitada"
+   e "6 volta desabilitada não conta" a conferem; os passos são o
+   =import=, as trocas, e a conformidade e as capturas, que não mudam.
+
+   Desvio: esta receita se escreveu depois da troca no Web Component, a
+   primeira tecnologia: a troca, mecânica, se fez logo por um script,
+   com o plano na pergunta ao autor e no próprio script, e o registro da
+   pasta, a receita junto, veio depois.
+
+** O que se fez
+
+   Aqui, as trocas são três: o =value= das duas opções no esqueleto,
+   =<option value="${TIPOS_DE_VIAGEM.ida}">=, pela decisão do autor de
+   2026-11-17 que deixa a constante do domínio entrar no esqueleto
+   (=interfaces-graficas/AGENTS.md=), e a comparação do tratador do
+   tipo, =this.tipo.value !== TIPOS_DE_VIAGEM.idaEVolta=. O
+   =as TipoDeViagem= da reserva enviada fica, porque o =value= do campo
+   é =string=. A troca se fez por um script, igual nas três pastas,
+   seguido do Prettier. Conformidade: 22 de 22, e as capturas ficaram
+   iguais às versionadas.
+
+** Fontes
+
+   - TypeScript Handbook, "Enums", seção "Objects vs Enums",
+     [[https://www.typescriptlang.org/docs/handbook/enums.html#objects-vs-enums]],
+     lida em 2026-11-16 (o texto da documentação é CC BY 4.0, pelo
+     =LICENSE= do repositório =microsoft/TypeScript-Website=, conferido
+     em 2026-11-17): o objeto com =as const= no lugar do =enum=, e o
+     tipo derivado dele. Valida a =TIPOS_DE_VIAGEM= e o =TipoDeViagem=
+     que sai dela.
+
+** O que o teste pegou
+
+   Com =TIPOS_DE_VIAGEM.ida= no lugar de =TIPOS_DE_VIAGEM.idaEVolta= na
+   comparação do tratador do tipo: seis cenários, entre eles "3 volta
+   habilitada" e "6 volta desabilitada não conta", 16 de 22. O "1 volta
+   começa desabilitada" passa, porque a volta começa desabilitada pelo
+   esqueleto.

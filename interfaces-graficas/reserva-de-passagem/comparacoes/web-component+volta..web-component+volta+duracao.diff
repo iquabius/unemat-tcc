@@ -10,12 +10,12 @@ index 35c935e..d86bcdf 100644
    "type": "module",
    "description": "Reserva de Passagem em Web Component (DOM puro, classe e callbacks)",
 diff --git a/web-component+volta/src/main.ts b/web-component+volta+duracao/src/main.ts
-index ceb5c87..76a2124 100644
+index e1cbd80..529f955 100644
 --- a/web-component+volta/src/main.ts
 +++ b/web-component+volta+duracao/src/main.ts
-@@ -1,13 +1,16 @@
- import {
+@@ -2,13 +2,16 @@ import {
    MENSAGENS,
+   TIPOS_DE_VIAGEM,
    confirmacaoDaReserva,
 +  diasEntreDatas,
    enviarReserva,
@@ -30,7 +30,7 @@ index ceb5c87..76a2124 100644
    type TipoDeViagem,
  } from "../../../dominio";
  import { hospedar } from "../../../../pagina";
-@@ -30,11 +33,28 @@ const modelo = /* HTML */ `
+@@ -31,11 +34,28 @@ const modelo = /* HTML */ `
        </label>
        <p class="erro" data-erro="ida" hidden></p>
  
@@ -64,7 +64,7 @@ index ceb5c87..76a2124 100644
  
        <button type="submit">Reservar</button>
      </form>
-@@ -42,7 +62,7 @@ const modelo = /* HTML */ `
+@@ -43,7 +63,7 @@ const modelo = /* HTML */ `
    </section>
  `;
  
@@ -73,7 +73,7 @@ index ceb5c87..76a2124 100644
  
  class ReservaDePassagem extends HTMLElement {
    private formulario!: HTMLFormElement;
-@@ -63,13 +83,18 @@ class ReservaDePassagem extends HTMLElement {
+@@ -64,13 +84,18 @@ class ReservaDePassagem extends HTMLElement {
      this.campos = {
        ida: this.campo("ida"),
        volta: this.campo("volta"),
@@ -93,7 +93,7 @@ index ceb5c87..76a2124 100644
      this.tipo.addEventListener("change", () => this.tratarMudancaDeTipo());
      this.formulario.addEventListener("submit", (evento) =>
        this.tratarEnvio(evento),
-@@ -95,11 +120,30 @@ class ReservaDePassagem extends HTMLElement {
+@@ -96,11 +121,30 @@ class ReservaDePassagem extends HTMLElement {
      const dataDeVolta = parsearData(volta.value);
      if (!volta.disabled && dataDeIda && dataDeVolta && dataDeIda > dataDeVolta)
        volta.value = somarDias(dataDeIda, 1) ?? volta.value;
@@ -117,15 +117,15 @@ index ceb5c87..76a2124 100644
    }
  
    private tratarMudancaDeTipo() {
--    this.campos.volta.disabled = this.tipo.value !== "ida-e-volta";
-+    const soIda = this.tipo.value !== "ida-e-volta";
+-    this.campos.volta.disabled = this.tipo.value !== TIPOS_DE_VIAGEM.idaEVolta;
++    const soIda = this.tipo.value !== TIPOS_DE_VIAGEM.idaEVolta;
 +    this.campos.volta.disabled = soIda;
 +    this.campos.dias.disabled = soIda;
 +    this.recalcularDias();
      this.validar();
    }
  
-@@ -129,17 +173,22 @@ class ReservaDePassagem extends HTMLElement {
+@@ -130,17 +174,22 @@ class ReservaDePassagem extends HTMLElement {
    // Revalida o formulário inteiro a cada evento: mostra os erros e habilita
    // o botão só se não houver erro nenhum.
    private validar() {

@@ -10,10 +10,10 @@ index 2874708..35c935e 100644
    "type": "module",
    "description": "Reserva de Passagem em Web Component (DOM puro, classe e callbacks)",
 diff --git a/web-component/src/main.ts b/web-component+volta/src/main.ts
-index 99143fa..ceb5c87 100644
+index 9504dcc..e1cbd80 100644
 --- a/web-component/src/main.ts
 +++ b/web-component+volta/src/main.ts
-@@ -6,6 +6,8 @@ import {
+@@ -7,6 +7,8 @@ import {
    erroDaOrdem,
    foiCancelado,
    hoje,
@@ -22,7 +22,7 @@ index 99143fa..ceb5c87 100644
    type TipoDeViagem,
  } from "../../../dominio";
  import { hospedar } from "../../../../pagina";
-@@ -66,8 +68,8 @@ class ReservaDePassagem extends HTMLElement {
+@@ -67,8 +69,8 @@ class ReservaDePassagem extends HTMLElement {
      this.campos.ida.value = hoje();
      this.campos.volta.value = hoje();
  
@@ -33,7 +33,7 @@ index 99143fa..ceb5c87 100644
      this.tipo.addEventListener("change", () => this.tratarMudancaDeTipo());
      this.formulario.addEventListener("submit", (evento) =>
        this.tratarEnvio(evento),
-@@ -85,6 +87,17 @@ class ReservaDePassagem extends HTMLElement {
+@@ -86,6 +88,17 @@ class ReservaDePassagem extends HTMLElement {
      return this.querySelector(`input[name="${nome}"]`)!;
    }
  
@@ -49,5 +49,5 @@ index 99143fa..ceb5c87 100644
 +  }
 +
    private tratarMudancaDeTipo() {
-     this.campos.volta.disabled = this.tipo.value !== "ida-e-volta";
+     this.campos.volta.disabled = this.tipo.value !== TIPOS_DE_VIAGEM.idaEVolta;
      this.validar();
