@@ -131,3 +131,14 @@ registro.
    desabilitada não conta" e "7 falha mantém os dados", 16 de 22. Na
    pasta com duração, com =erroDosDiasHabilitados(true, ...)=: "Dias
    desabilitados não contam em só ida", 35 de 36.
+
+* Mudança: os comentários dizem signal
+
+** Receita
+
+   Igual nas três pastas do Solid da Reserva de Passagem e nas três da
+   Planilha: nos comentários, "sinal" e "sinais", onde nomeiam o
+   /signal/ do Solid, passam a "signal" e "signals"; o código e a tela
+   não mudam, e nenhum cenário confere a troca. Os passos são a troca, a
+   regravação dos =.diff= que mostram o =main.tsx=, e a conformidade e
+   as capturas, que não mudam.
