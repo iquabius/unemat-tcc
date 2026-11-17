@@ -1,6 +1,7 @@
 # Regras de layout das figuras em TikZ
 
 A figura em TikZ do texto usa as cores e os estilos do `texto/latex/tcc.tex`,
+menos o estilo que só ela usa (regra 1),
 cabe nos 16 cm do texto, se monta numa grade de 15,6 cm, de caixas de
 altura fixa, e compila num protótipo, medida no log e vista em
 cinza, antes de ir ao `.org`. Regras aprovadas pelo autor em 2026-10-26,
@@ -20,11 +21,15 @@ As medidas são de 2026-10-26, na figura de antes da revisão, num
 protótipo com o preâmbulo do trabalho (seção "O protótipo"); 1 cm =
 28,45 pt.
 
-1. **Estilos num lugar só.** As cores e os estilos TikZ das figuras
-   ficam no `texto/latex/tcc.tex`, e a figura só cita os nomes: os
-   estilos das figuras de `texto/modelos.org` (`vanroy`,
-   `bainomugisha`, `propagacao`, `bolinhas`, `estados` e `ciclo`) e,
-   das grades, o estilo `grade` e, dentro dele, `celulas`, `tec`, `nucleo`, as
+1. **Estilos num lugar só.** As cores e os estilos TikZ que mais de uma
+   figura usa ficam no `texto/latex/tcc.tex`, e a figura só cita os
+   nomes; o estilo que uma figura só usa pode ficar na abertura do
+   `tikzpicture` dela, como o `tabela`, o `marca` e o `corte` da
+   `fig:interfaces-por-rodada`, com o comando `\corte` definido logo
+   antes do `tikzpicture` (decisão do autor de 2026-11-16). No
+   preâmbulo ficam os estilos das figuras de `texto/modelos.org`
+   (`vanroy`, `bainomugisha`, `propagacao`, `bolinhas`, `estados` e
+   `ciclo`) e, das grades, o estilo `grade` e, dentro dele, `celulas`, `tec`, `nucleo`, as
    larguras `largo`, `maislargo`, `medio` e `estreito`, as setas
    `primeiras` e `terceira`, a ligação `leitura`, `linha`, `divisa`,
    `cantoimp`, `cantodec`, os rótulos dos eixos e a `amostra` da legenda;
@@ -229,8 +234,9 @@ Continuam valendo:
 
 - a largura no `\textwidth` (regra 2), medida pelo `\medirfigura`;
 - o protótipo antes do texto (regra 11), em cor e em cinza;
-- as cores e os estilos no `texto/latex/tcc.tex` (regra 1), com nomes
-  próprios da figura, sem redefinir os das outras;
+- as cores e os estilos no `texto/latex/tcc.tex`, ou na figura o
+  estilo que só ela usa (regra 1), com nomes próprios da figura, sem
+  redefinir os das outras;
 - o texto dos nós legível pelo latexdiff (regra 12);
 - a linha "Fonte: adaptado de Autor (ano, p. N)." sob a figura, pelo
   `\fonte{adaptado de ...}` da `texto/latex/unemat-comp.cls`

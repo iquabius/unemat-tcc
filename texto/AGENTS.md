@@ -131,7 +131,8 @@ tira ou enfraquece um elo se pergunta antes.
   na moldura vermelha e a nova na verde, as duas tracejadas, com as
   palavras dos nós que saíram e entraram pintadas (as duas figuras,
   escolha de 2026-10-29; a moldura, de 2026-11-16). As cores
-  e os estilos das figuras também ficam no `texto/latex/tcc.tex`, e a figura
+  e os estilos que mais de uma figura usa também ficam no
+  `texto/latex/tcc.tex`, e o que uma figura só usa pode ficar nela; a figura
   segue as regras de layout de `references/figuras.md` da skill
   `revisao-de-texto`, conferidas num protótipo em `tmp/prototipos/`
   antes de ir ao `.org`; a figura adaptada de uma fonte segue o layout,
