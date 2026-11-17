@@ -296,3 +296,56 @@ regra e não tem registro.
    do foco, "5 o próximo que fica desabilitado passa o foco ao
    anterior" e "5 o anterior que fica desabilitado passa o foco ao
    próximo".
+
+* Mudança: os rótulos da pausa saem do domínio
+
+  Em 2026-11-17, os literais "Pausar" e "Retomar" do botão de pausa
+  passaram à tabela =ROTULOS= do =dominio.ts=, pela decisão do autor de
+  2026-11-16 que o ADR 0010 registra: o rótulo que muda com o estado
+  vem do domínio, numa tabela em objeto literal com =as const=, e a
+  escolha pela pausa continua no componente. As cinco pastas de versão
+  do Web Component tiveram a mesma mudança e apontam para esta seção.
+
+** Receita
+
+   Igual nas quatro tecnologias e nas seis pastas de cada uma: o
+   =import= do domínio ganha =ROTULOS=, e cada literal "Pausar" ou
+   "Retomar" dá lugar a =ROTULOS.pausar= ou =ROTULOS.retomar=; a tela
+   não muda. Os cenários "1 abre com o painel e uma conexão", "6 pausar
+   fecha a conexão" e "7 retomar abre a conexão de novo" a conferem; os
+   passos são o =import=, as trocas, e a conformidade e as capturas, que
+   não mudam.
+
+   Desvio: esta receita se escreveu depois da troca no Web Component, a
+   primeira tecnologia: a troca, mecânica, se fez logo por um script,
+   com o plano na pergunta ao autor e no próprio script, e o registro da
+   pasta, a receita junto, veio depois.
+
+** O que se fez
+
+   Aqui, as trocas são três: o rótulo inicial no esqueleto,
+   =<button type="button" class="pausa">${ROTULOS.pausar}</button>=, e
+   os dois =this.pausa.textContent= do =alternarPausa=. O esqueleto
+   passa a interpolar uma constante do domínio, a primeira
+   interpolação num esqueleto das cinco interfaces: o autor decidiu em
+   2026-11-17 que a constante =as const= do domínio, que não vem do
+   usuário nem do servidor, não é o dado que a regra do =innerHTML=
+   recusa (=interfaces-graficas/AGENTS.md=). A troca se fez por um
+   script, igual nas seis pastas, seguido do Prettier. Conformidade:
+   38 de 38, e as capturas ficaram iguais às versionadas.
+
+** Fontes
+
+   - TypeScript Handbook, "Enums", seção "Objects vs Enums",
+     [[https://www.typescriptlang.org/docs/handbook/enums.html#objects-vs-enums]],
+     lida em 2026-11-16 (o texto da documentação é CC BY 4.0, pelo
+     =LICENSE= do repositório =microsoft/TypeScript-Website=, e o código,
+     MIT, pelo =LICENSE-CODE=, conferidos em 2026-11-17): o objeto com =as const=
+     no lugar do =enum=. Valida a forma da =ROTULOS=, a mesma da
+     =MENSAGENS=.
+
+** O que o teste pegou
+
+   Com =ROTULOS.pausar= no lugar de =ROTULOS.retomar= no ramo da pausa
+   do =alternarPausa=: só o cenário "6 pausar fecha a conexão", 37 de
+   38.

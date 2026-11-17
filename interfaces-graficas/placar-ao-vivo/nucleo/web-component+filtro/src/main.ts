@@ -2,6 +2,7 @@ import {
   ESPERA_FILTRO_MS,
   JOGOS,
   MENSAGENS,
+  ROTULOS,
   URL_DOS_PLACARES,
   iniciarRelogio,
   lerLote,
@@ -44,7 +45,7 @@ const modelo = /* HTML */ `
         <span aria-hidden="true">↓</span> Próximo
       </button>
     </div>
-    <button type="button" class="pausa">Pausar</button>
+    <button type="button" class="pausa">${ROTULOS.pausar}</button>
     <section class="detalhe">
       <p class="detalhe-jogo"></p>
       <dl hidden>
@@ -194,11 +195,11 @@ class PainelDePlacares extends HTMLElement {
     if (this.conexao) {
       this.conexao.close();
       this.conexao = undefined;
-      this.pausa.textContent = "Retomar";
+      this.pausa.textContent = ROTULOS.retomar;
       this.situacao.textContent = MENSAGENS.pausado;
     } else {
       this.conectar();
-      this.pausa.textContent = "Pausar";
+      this.pausa.textContent = ROTULOS.pausar;
       this.situacao.textContent = this.lotes.atual ? "" : MENSAGENS.aguardando;
     }
   }

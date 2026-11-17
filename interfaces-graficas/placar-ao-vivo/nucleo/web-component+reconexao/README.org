@@ -189,3 +189,13 @@ um =import= e um tratador.
 - Que os três cenários que passam sem a mudança (seção "A ordem forçada
   e a avaliação progressiva") bastam: só "queda mantém o último lote
   enquanto reconecta" distingue a versão com a mudança da sem ela.
+
+* Mudança: os rótulos da pausa saem do domínio
+
+  Em 2026-11-17, a mesma troca da pasta da primeira rodada: os
+  literais "Pausar" e "Retomar" do esqueleto e do =alternarPausa=
+  passaram a =ROTULOS.pausar= e =ROTULOS.retomar=. A receita, o que se
+  fez e as fontes estão em
+  [[file:../web-component/README.org][../web-component/README.org]],
+  seção "Mudança: os rótulos da pausa saem do domínio". Conformidade
+  desta pasta: 42 de 42, e as capturas ficaram iguais às versionadas.

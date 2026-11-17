@@ -155,3 +155,13 @@ navegação passou aqui também e saiu antes do commit.
   que hoje nenhum confere, nem com a seleção que fica no resultado
   (edição 13).
 - A leitura da marcação na integração anterior ao refazimento.
+
+* Mudança: os rótulos da pausa saem do domínio
+
+  Em 2026-11-17, a mesma troca da pasta da primeira rodada: os
+  literais "Pausar" e "Retomar" do esqueleto e do =alternarPausa=
+  passaram a =ROTULOS.pausar= e =ROTULOS.retomar=. A receita, o que se
+  fez e as fontes estão em
+  [[file:../web-component/README.org][../web-component/README.org]],
+  seção "Mudança: os rótulos da pausa saem do domínio". Conformidade
+  desta pasta: 43 de 43, e as capturas ficaram iguais às versionadas.

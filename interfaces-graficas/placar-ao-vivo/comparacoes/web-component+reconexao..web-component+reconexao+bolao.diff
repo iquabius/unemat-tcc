@@ -10,10 +10,10 @@ index a3a552f..588f4e3 100644
    "type": "module",
    "description": "Placar ao Vivo em Web Component (DOM puro, classe e callbacks)",
 diff --git a/web-component+reconexao/src/main.ts b/web-component+reconexao+bolao/src/main.ts
-index e6422f7..1345a0f 100644
+index 4cb743b..19eb40a 100644
 --- a/web-component+reconexao/src/main.ts
 +++ b/web-component+reconexao+bolao/src/main.ts
-@@ -9,7 +9,9 @@ import {
+@@ -10,7 +10,9 @@ import {
    formatarTempo,
    golsNovos,
    noPalpite,
@@ -23,15 +23,15 @@ index e6422f7..1345a0f 100644
    type Lote,
  } from "../../../dominio";
  import { hospedar } from "../../../../pagina";
-@@ -40,6 +42,7 @@ const modelo = /* HTML */ `
+@@ -41,6 +43,7 @@ const modelo = /* HTML */ `
        </button>
      </div>
-     <button type="button" class="pausa">Pausar</button>
+     <button type="button" class="pausa">${ROTULOS.pausar}</button>
 +    <section class="bolao" aria-label="Bolão"></section>
      <section class="detalhe">
        <p class="detalhe-jogo"></p>
        <dl hidden>
-@@ -61,6 +64,7 @@ interface Celulas {
+@@ -62,6 +65,7 @@ interface Celulas {
    placar: HTMLTableCellElement;
    tempo: HTMLTableCellElement;
    golsNovos: HTMLTableCellElement;
@@ -39,7 +39,7 @@ index e6422f7..1345a0f 100644
  }
  
  class PainelDePlacares extends HTMLElement {
-@@ -73,6 +77,9 @@ class PainelDePlacares extends HTMLElement {
+@@ -74,6 +78,9 @@ class PainelDePlacares extends HTMLElement {
    private detalheDados!: HTMLDListElement;
    private detalheValores: HTMLElement[] = [];
    private celulas = new Map<string, Celulas>();
@@ -49,7 +49,7 @@ index e6422f7..1345a0f 100644
  
    // Estado da coordenação: a conexão aberta (nenhuma em pausa), os dois
    // últimos lotes, o atual e o anterior, que dão os gols novos da linha e
-@@ -85,6 +92,11 @@ class PainelDePlacares extends HTMLElement {
+@@ -86,6 +93,11 @@ class PainelDePlacares extends HTMLElement {
    // O código do jogo selecionado, nenhum na abertura: a seleção fica presa
    // ao jogo, e não à posição da linha.
    private selecionado?: string;
@@ -61,7 +61,7 @@ index e6422f7..1345a0f 100644
  
    connectedCallback() {
      this.innerHTML = modelo;
-@@ -108,13 +120,14 @@ class PainelDePlacares extends HTMLElement {
+@@ -109,13 +121,14 @@ class PainelDePlacares extends HTMLElement {
          placar: celula(formatarPlacar(undefined)),
          tempo: celula(formatarTempo(undefined)),
          golsNovos: celula(golsNovos(undefined, undefined)),
@@ -77,7 +77,7 @@ index e6422f7..1345a0f 100644
        );
        // A linha entra na ordem do Tab, e o Enter e o Espaço a selecionam
        // como o clique; o preventDefault() impede o Espaço de rolar a
-@@ -132,6 +145,7 @@ class PainelDePlacares extends HTMLElement {
+@@ -133,6 +146,7 @@ class PainelDePlacares extends HTMLElement {
        this.celulas.set(jogo.codigo, celulas);
      }
  
@@ -85,7 +85,7 @@ index e6422f7..1345a0f 100644
      this.pausa.addEventListener("click", () => this.alternarPausa());
      this.anterior.addEventListener("click", () => this.andar(-1));
      this.proximo.addEventListener("click", () => this.andar(1));
-@@ -148,6 +162,69 @@ class PainelDePlacares extends HTMLElement {
+@@ -149,6 +163,69 @@ class PainelDePlacares extends HTMLElement {
      this.pararRelogio?.();
    }
  
@@ -155,7 +155,7 @@ index e6422f7..1345a0f 100644
    private conectar() {
      this.conexao = new EventSource(URL_COM_RECONEXAO);
      this.conexao.addEventListener("message", (mensagem) =>
-@@ -186,12 +263,12 @@ class PainelDePlacares extends HTMLElement {
+@@ -187,12 +264,12 @@ class PainelDePlacares extends HTMLElement {
          this.lotes.anterior?.[jogo.codigo],
          placar,
        );
@@ -169,7 +169,7 @@ index e6422f7..1345a0f 100644
    }
  
    private selecionar(codigo: string) {
-@@ -229,7 +306,7 @@ class PainelDePlacares extends HTMLElement {
+@@ -230,7 +307,7 @@ class PainelDePlacares extends HTMLElement {
        formatarPlacar(placar),
        formatarTempo(placar),
        golsNovos(this.lotes.anterior?.[jogo.codigo], placar),

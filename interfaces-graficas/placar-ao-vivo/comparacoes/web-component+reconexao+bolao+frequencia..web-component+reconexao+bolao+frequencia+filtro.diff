@@ -10,7 +10,7 @@ index 96ba8df..0c81474 100644
    "type": "module",
    "description": "Placar ao Vivo em Web Component (DOM puro, classe e callbacks)",
 diff --git a/web-component+reconexao+bolao+frequencia/src/main.ts b/web-component+reconexao+bolao+frequencia+filtro/src/main.ts
-index 58f2418..99e15d3 100644
+index 283481a..02c4bba 100644
 --- a/web-component+reconexao+bolao+frequencia/src/main.ts
 +++ b/web-component+reconexao+bolao+frequencia+filtro/src/main.ts
 @@ -1,4 +1,5 @@
@@ -19,7 +19,7 @@ index 58f2418..99e15d3 100644
    FREQUENCIAS,
    JOGOS,
    MENSAGENS,
-@@ -11,9 +12,11 @@ import {
+@@ -12,9 +13,11 @@ import {
    golsNovos,
    noPalpite,
    pedirFrequencia,
@@ -32,7 +32,7 @@ index 58f2418..99e15d3 100644
    type Lote,
  } from "../../../dominio";
  import { hospedar } from "../../../../pagina";
-@@ -23,6 +26,8 @@ const modelo = /* HTML */ `
+@@ -24,6 +27,8 @@ const modelo = /* HTML */ `
    <section class="painel">
      <p class="situacao" role="status"></p>
      <p class="atualizacao"></p>
@@ -41,7 +41,7 @@ index 58f2418..99e15d3 100644
      <table>
        <thead>
          <tr>
-@@ -103,6 +108,10 @@ class PainelDePlacares extends HTMLElement {
+@@ -104,6 +109,10 @@ class PainelDePlacares extends HTMLElement {
    private palpites = new Map<string, Gols>(
      JOGOS.map((jogo) => [jogo.codigo, { ...jogo.palpite }]),
    );
@@ -52,7 +52,7 @@ index 58f2418..99e15d3 100644
  
    connectedCallback() {
      pedirFrequencia(1);
-@@ -164,6 +173,8 @@ class PainelDePlacares extends HTMLElement {
+@@ -165,6 +174,8 @@ class PainelDePlacares extends HTMLElement {
      frequencia.addEventListener("change", () =>
        pedirFrequencia(Number(frequencia.value)),
      );
@@ -61,7 +61,7 @@ index 58f2418..99e15d3 100644
      this.pausa.addEventListener("click", () => this.alternarPausa());
      this.anterior.addEventListener("click", () => this.andar(-1));
      this.proximo.addEventListener("click", () => this.andar(1));
-@@ -176,10 +187,34 @@ class PainelDePlacares extends HTMLElement {
+@@ -177,10 +188,34 @@ class PainelDePlacares extends HTMLElement {
    // Sem isto, o servidor continua mandando lotes, e o relógio continua
    // batendo, para um painel fora da página.
    disconnectedCallback() {
@@ -96,7 +96,7 @@ index 58f2418..99e15d3 100644
    // Uma linha por jogo, com o código, os dois campos do palpite e os
    // pontos, e o total no fim.
    private montarBolao() {
-@@ -289,14 +324,15 @@ class PainelDePlacares extends HTMLElement {
+@@ -290,14 +325,15 @@ class PainelDePlacares extends HTMLElement {
      this.mostrarBolao();
    }
  
@@ -115,7 +115,7 @@ index 58f2418..99e15d3 100644
      this.mostrarDetalhe();
    }
  
-@@ -305,11 +341,12 @@ class PainelDePlacares extends HTMLElement {
+@@ -306,11 +342,12 @@ class PainelDePlacares extends HTMLElement {
    private andar(passo: -1 | 1) {
      const [botao, outro] =
        passo < 0 ? [this.anterior, this.proximo] : [this.proximo, this.anterior];
