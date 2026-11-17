@@ -26,7 +26,12 @@ Em 2026-11-15, uma listagem do texto ainda não segue tudo: o
 - Nas adaptações e no código do autor, os nomes de funções e variáveis
   vão em português, como nas implementações (`decorrido`, `zerar`,
   `intervalo`); um sufixo da biblioteca, como o `B` dos behaviors do
-  Flapjax, fica.
+  Flapjax, fica. A variável genérica de lista e a de elemento são curtas
+  também ali, `xs` e `x`, e a lista de outra coisa leva a inicial com o
+  `s` do plural (`ds`, os descontos), como no `sum(x:xs) = add x (sum
+  xs)` de Hudak (1989, p. 383;
+  `acervo/hudak1989-functional-languages.pdf`). O nome
+  do domínio continua em português (decisão do autor de 2026-11-16).
 - Nas adaptações e no código do autor, a função anônima passada como
   argumento se escreve como seta, sem chaves quando o corpo é uma
   expressão (`(x) => x > 0`, com os parênteses que o Prettier
