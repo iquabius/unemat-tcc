@@ -108,11 +108,13 @@ protótipo com o preâmbulo do trabalho (seção "O protótipo"); 1 cm =
    os rótulos mediam 23,4 pt (o ramo, duas linhas), 25,1 pt (o 1.º e o
    3.º passos, duas linhas) e 44,1 pt (o 2.º, quatro linhas), e os nomes
    dos passos caíam em alturas diferentes.
-9. **Tipos.** Nas grades e nas figuras do delineamento, e não na figura
-   adaptada, que leva os tipos da original: o nome da tecnologia em
-   `\footnotesize` e redondo, sem o
-   negrito, para a faixa dos logos caber na caixa (regra 13; decisão do
-   autor em 2026-11-05), o modelo de programação em `\scriptsize` redondo,
+9. **Tipos.** Nas grades, e não nas figuras do delineamento, cujos
+   tipos o `\tecnologia` fixa, nem na figura adaptada, que leva os
+   tipos da original: o nome da tecnologia em
+   `\scriptsize` e negrito, pelo `\nagrade` e pelo `\nagradecom`, e a
+   tecnologia secundária (o Effect, o RxJS) também em negrito, como o
+   nome (decisão do autor em 2026-11-10; a regra de 2026-11-05 pedia o
+   `\footnotesize` redondo, que a figura não segue), o modelo de programação em `\scriptsize` redondo,
    como o resto; nada menor que `\scriptsize`. Sem itálico nem sem serifa
    para diferenciar as partes: o itálico, no texto, marca termo
    estrangeiro, DC e rótulo, e o *signals* do nome continua em itálico por ser termo estrangeiro. Por
