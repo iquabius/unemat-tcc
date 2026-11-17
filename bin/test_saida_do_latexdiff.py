@@ -1,0 +1,143 @@
+#!/usr/bin/env python3
+# SPDX-FileCopyrightText: 2026 Josias Duarte Busiquia
+# SPDX-License-Identifier: MIT
+"""Testes do bin/saida_do_latexdiff.py, sem o latexdiff: os trechos têm a
+forma da saída do latexdiff 1.4.0 que os testes dos filtros fixam (o
+%DIFDELCMD < do código apagado, os blocos com e sem o FL).
+
+    python3 -m unittest discover -s bin -p 'test_*.py'
+"""
+import unittest
+
+import git_isolado  # noqa: F401, tira do ambiente o repositório herdado
+import saida_do_latexdiff as saida
+
+
+def tipos(leitura):
+    return [(n.tipo, leitura.tex[n.inicio:n.fim]) for n in leitura.nos]
+
+
+class Nos(unittest.TestCase):
+    def test_cobrem_o_corpo_sem_buraco(self):
+        tex = ("pre\n\\begin{document}\na \\emph{b} % c\n\n\n"
+               "\\DIFdelbegin %DIFDELCMD < \\x %%%\n\\DIFdelend fim")
+        leitura = saida.ler(tex)
+        self.assertEqual(leitura.nos[0].inicio, tex.index("\\begin{document}"))
+        for a, b in zip(leitura.nos, leitura.nos[1:]):
+            self.assertEqual(a.fim, b.inicio)
+        self.assertEqual(leitura.nos[-1].fim, len(tex))
+
+    def test_sem_begin_document(self):
+        self.assertIsNone(saida.ler("só preâmbulo\n"))
+
+    def test_tipos(self):
+        leitura = saida.ler("a \\x{y} % c\n\n \n\\% \\\\%d\n", desde=0)
+        self.assertEqual(tipos(leitura), [
+            ("texto", "a "), ("comando", "\\x"), ("texto", "{y} "),
+            ("comentario", "% c"), ("texto", "\n"), ("branca", "\n \n"),
+            ("comando", "\\%"), ("texto", " "), ("comando", "\\\\"),
+            ("comentario", "%d"), ("texto", "\n")])
+
+    def test_codigo_apagado_ate_o_fim_da_linha(self):
+        tex = "\\DIFdelbegin %DIFDELCMD < \\begin{x} %c\n\\y"
+        leitura = saida.ler(tex, desde=0)
+        apagados = [(n.tipo, n.apagado) for n in leitura.nos]
+        self.assertEqual(apagados, [
+            ("marca", False), ("texto", False), ("prefixo", False),
+            ("comando", True), ("texto", True), ("comentario", True),
+            ("texto", True), ("comando", False)])
+        self.assertTrue(leitura.codigo(tex.index("\\begin")))
+        self.assertFalse(leitura.codigo(tex.index("\\begin"), apagado=False))
+        self.assertFalse(leitura.codigo(tex.index("%c")))
+        self.assertFalse(leitura.codigo(tex.index("%DIFDELCMD")))
+
+    def test_auxiliar(self):
+        leitura = saida.ler("{%DIFAUXCMD\n\\x%DIF > \n", desde=0)
+        self.assertEqual([n.tipo for n in leitura.nos], [
+            "texto", "auxiliar", "texto", "comando", "auxiliar", "texto"])
+
+    def test_codigo_em_linha_e_literal(self):
+        tex = ("\\verb|%\\DIFaddbegin| x\n\\begin{verbatim}\n\\DIFaddend %\n"
+               "\\end{verbatim}\ny")
+        leitura = saida.ler(tex, desde=0)
+        self.assertEqual([(n.tipo, n.nome) for n in leitura.nos if n.tipo == "literal"],
+                         [("literal", "verb"), ("literal", "verbatim")])
+        self.assertEqual(leitura.marcas, [])
+        self.assertTrue(leitura.literal_em(tex.index("\\DIFaddend")))
+        self.assertTrue(leitura.comando(0))
+
+    def test_literal_sem_end_no_comeco_da_linha_nao_abre(self):
+        tex = "\\begin{verbatim} x \\end{verbatim}\n\\DIFaddbegin"
+        leitura = saida.ler(tex, desde=0)
+        self.assertIsNone(leitura.literal_em(0))
+        self.assertEqual(len(leitura.marcas), 1)
+
+    def test_literal_apagado_fecha_depois_do_prefixo(self):
+        tex = ("\\DIFdelbegin %DIFDELCMD < \\begin{minted}{js}\n"
+               "%DIFDELCMD < \n\n%DIFDELCMD < x %y\n"
+               "%DIFDELCMD < \\end{minted}\n%DIFDELCMD < %%%\n\\DIFdelend ")
+        leitura = saida.ler(tex, desde=0)
+        literal = leitura.literal_em(tex.index("\\begin{minted}"))
+        self.assertEqual((literal.nome, literal.apagado), ("minted", True))
+        self.assertEqual(tex[literal.fim - 12:literal.fim], "\\end{minted}")
+        self.assertEqual(len(leitura.blocos), 1)
+
+    def test_comentado_no_texto_e_no_apagado(self):
+        tex = "a % \\DIFaddbegin\n\\DIFdelbegin %DIFDELCMD < \\DIFaddend\n\\DIFdelend"
+        leitura = saida.ler(tex, desde=0)
+        self.assertEqual([(m.lado, m.borda, m.apagado) for m in leitura.marcas],
+                         [("del", "begin", False), ("add", "end", True),
+                          ("del", "end", False)])
+        self.assertEqual([(b.lado, b.inicio, b.fim) for b in leitura.blocos],
+                         [("del", tex.index("\\DIFdelbegin"), len(tex))])
+
+
+class Blocos(unittest.TestCase):
+    TEX = ("x \\DIFdelbegin \\DIFdel{a}\\DIFdelend \\DIFaddbegin \\DIFadd{b}"
+           "\\DIFaddend \\begin{figure}\\DIFaddbeginFL c\\DIFaddendFL "
+           "\\end{figure}")
+
+    def test_pares_e_fl(self):
+        leitura = saida.ler(self.TEX, desde=0)
+        self.assertEqual([(b.lado, b.fl, self.TEX[b.dentro:b.ate])
+                          for b in leitura.blocos],
+                         [("del", False, " \\DIFdel{a}"),
+                          ("add", False, " \\DIFadd{b}"), ("add", True, " c")])
+
+    def test_bloco_em_e_dentro(self):
+        leitura = saida.ler(self.TEX, desde=0)
+        k = self.TEX.index("\\DIFadd{b}")
+        self.assertEqual(leitura.bloco_em(k).lado, "add")
+        self.assertIsNone(leitura.bloco_em(0))
+        self.assertTrue(leitura.dentro(k, k + 10, "add"))
+        self.assertFalse(leitura.dentro(k, k + 10, "del"))
+        fim = self.TEX.index("\\DIFaddend ")
+        self.assertTrue(leitura.dentro(fim, fim, "add"))
+        self.assertFalse(leitura.dentro(fim, fim + 1, "add"))
+        inicio = self.TEX.index("\\DIFaddbegin ")
+        self.assertFalse(leitura.dentro(inicio, inicio, "add"))
+
+    def test_aninhado_vale_o_de_dentro(self):
+        tex = "\\DIFaddbegin a\\DIFaddbeginFL b\\DIFaddendFL c\\DIFaddend"
+        leitura = saida.ler(tex, desde=0)
+        self.assertEqual([tex[b.dentro:b.ate] for b in leitura.blocos], [" b"])
+        self.assertIsNone(leitura.bloco_em(tex.index("c")))
+
+
+class Ambientes(unittest.TestCase):
+    def test_nivel_e_apagado(self):
+        tex = ("\\begin{tabular}\\begin{tabular}\\end{tabular}\\end{tabular}\n"
+               "\\DIFdelbegin %DIFDELCMD < \\begin{figure} %\\end{figure}\n"
+               "%DIFDELCMD < \\end{figure}\n\\DIFdelend "
+               "% \\begin{table}\n\\begin{table}")
+        leitura = saida.ler(tex, desde=0)
+        achados = [(a.nome, a.inicio, tex[a.fim - 5:a.fim], a.apagado)
+                   for a in leitura.ambientes(r"tabular|figure|table")]
+        self.assertEqual(achados, [
+            ("tabular", 0, "ular}", False), ("tabular", 15, "ular}", False),
+            ("figure", tex.index("\\begin{figure}"), "gure}", True)])
+        self.assertEqual(leitura.ambientes(r"figure", apagado=False), [])
+
+
+if __name__ == "__main__":
+    unittest.main()
