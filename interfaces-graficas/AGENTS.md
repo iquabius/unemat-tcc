@@ -945,8 +945,8 @@ só de remoção, com as capturas da tecnologia, que cita o ADR que o
 tirou (decisão do autor em 2026-10-25). Fica só o que o autor mandar
 guardar em `reserva/` (abertura deste arquivo). O Web Component com *signals*, que o
 autor mandou guardar em `fora/` com o código mantido nos comandos daqui
-(decisão de 2026-10-31), saiu do repositório em 2026-11-10, por decisão
-do autor, com as capturas; o commit anterior ao da remoção o tem, com
+(decisão de 2026-10-31), saiu do repositório em 2026-11-11, por decisão
+do autor de 2026-11-10, com as capturas; o commit anterior ao da remoção o tem, com
 as pastas `<interface>/fora/web-component-signals/`. Até 2026-10-25, o
 código que saía ia para uma pasta
 `fora-da-analise/`, congelado; a pasta saiu inteira, com a Lista
