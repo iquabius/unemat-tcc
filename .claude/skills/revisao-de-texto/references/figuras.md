@@ -1,13 +1,13 @@
 # Regras de layout das figuras em TikZ
 
 A figura em TikZ do texto usa as cores e os estilos do `texto/latex/tcc.tex`,
-cabe nos 16 cm do texto, se monta numa grade de 15,6 cm, de colunas iguais
-e caixas de altura fixa, e compila num protótipo, medida no log e vista em
+cabe nos 16 cm do texto, se monta numa grade de 15,6 cm, de caixas de
+altura fixa, e compila num protótipo, medida no log e vista em
 cinza, antes de ir ao `.org`. Regras aprovadas pelo autor em 2026-10-26,
 depois da revisão de design das figuras do delineamento
-(`fig:cadeia-e-rodadas` e `fig:interfaces-por-rodada`, que saíram do
-texto); em 2026-11-01, a única figura em TikZ do texto é a
-`fig:grade-do-nucleo`, em `texto/intro.org`. A regra curta está no
+(a `fig:cadeia-e-rodadas`, que saiu do texto, e a
+`fig:interfaces-por-rodada`, que em 2026-11-16 está em
+`texto/comparacao.org`, como a `fig:grade-do-nucleo`). A regra curta está no
 `texto/AGENTS.md` (item da figura em TikZ); aqui ficam as regras, o
 porquê e a medida de cada uma. A grade, a altura fixa, a paleta e os
 tipos são das grades e das figuras do delineamento; a figura adaptada
@@ -21,14 +21,15 @@ protótipo com o preâmbulo do trabalho (seção "O protótipo"); 1 cm =
 28,45 pt.
 
 1. **Estilos num lugar só.** As cores e os estilos TikZ das figuras
-   ficam no `texto/latex/tcc.tex`, e a figura só cita os nomes: o estilo
-   `grade` e, dentro dele, `celulas`, `tec`, `nucleo`, `entorno`, as
-   larguras `largo`, `maislargo` e `estreito`, as setas `primeiras`,
-   `terceira` e `doentorno`, `linha`, `divisa`, `cantoimp`, `cantodec`, os
-   rótulos dos eixos e a `amostra`, a `amostranucleo` e a `amostraentorno`
-   da legenda; os comandos `\nagrade`, `\nagradecom` e `\iconegrade`; as
-   cores `cornucleo`, `corfaixa`, `corentorno`, `corcantoimp` e
-   `corcantodec`. O estilo `delineamento` (`imp`, `gra`, `rer`, `caixa`, `seta`, `ramo` e
+   ficam no `texto/latex/tcc.tex`, e a figura só cita os nomes: os
+   estilos das figuras de `texto/modelos.org` (`vanroy`,
+   `bainomugisha`, `propagacao`, `bolinhas`, `estados` e `ciclo`) e,
+   das grades, o estilo `grade` e, dentro dele, `celulas`, `tec`, `nucleo`, as
+   larguras `largo`, `maislargo`, `medio` e `estreito`, as setas
+   `primeiras` e `terceira`, a ligação `leitura`, `linha`, `divisa`,
+   `cantoimp`, `cantodec`, os rótulos dos eixos e a `amostra` da legenda;
+   os comandos `\nagrade`, `\nagradecom` e `\iconegrade`; as cores
+   `cornucleo`, `corfaixa`, `corcantoimp` e `corcantodec`. O estilo `delineamento` (`imp`, `gra`, `rer`, `caixa`, `seta`, `ramo` e
    `cadeia`), os comandos `\tecnologia`, `\imperativo`, `\granular` e
    `\rerender` e as cores dos três modelos (`corimperativo`,
    `corgranular` e `correrender`) continuam no preâmbulo, sem figura do
@@ -51,21 +52,23 @@ protótipo com o preâmbulo do trabalho (seção "O protótipo"); 1 cm =
    com 0,5 cm entre elas, cinco colunas em 15,6 cm, a largura em que o
    "Web Component" em negrito (2,53 cm) cabe numa linha; a faixa cobre as
    cinco, com o rótulo sob a primeira e o conteúdo sob as outras. Posição
-   por `below=… of`, pela matriz ou por `-|`, nunca por coordenada solta
-   (`at (x,y)`), e distância pelo estilo. Por quê: com a posição solta, os
+   pela matriz ou a partir da âncora de um nó (`|-`, `-|`, `xshift` sobre
+   `wc.west`), nunca por coordenada solta (`at (2,1)`), e distância pelo
+   estilo. Por quê: com a posição solta, os
    rótulos das rodadas terminavam em x = −38,4 pt, as faixas começavam em
    −34,8 e as caixas em −36,2, e as faixas ficavam 2,8 pt mais estreitas
    que a fileira das caixas (365,5 contra 368,3 pt): nada se alinhava
    numa coluna. As cinco colunas iguais são das figuras do delineamento;
    na grade, cada coluna tem a largura da caixa mais larga dela (`largo`,
-   `maislargo` e `estreito`, com o porquê no comentário do
+   `maislargo`, `medio` e `estreito`, com o porquê no comentário do
    `texto/latex/tcc.tex`), e a posição pela matriz vale igual.
 4. **Altura fixa por fileira.** Nas grades e nas figuras do
    delineamento, e não na figura adaptada, o conteúdo de cada caixa,
    rótulo e faixa
-   vai em espaços de altura fixa (`\parbox[t][altura][t]`), alinhados no
-   alto: todas as caixas da fileira com a mesma altura e as mesmas linhas
-   de base. O nome cabe em duas linhas, e o subtítulo em duas; a altura é
+   vai em espaços de altura fixa (o `\parbox` com a altura no segundo
+   argumento opcional, como o `[c][20.4pt][t]` do `\nagradecom`), com o
+   mesmo alinhamento em todas as caixas da fileira: todas com a mesma
+   altura e as mesmas linhas de base. O nome cabe em duas linhas, e o subtítulo em duas; a altura é
    a do conteúdo mais longo, conferida no log. Por quê: com a altura
    tirada da quantidade de texto, as caixas da cadeia mediam de 40,6 pt
    (React) a 76,9 pt (Web Component com *signals*), centradas, com topo e
@@ -87,11 +90,12 @@ protótipo com o preâmbulo do trabalho (seção "O protótipo"); 1 cm =
    e chegava a 0,9 pt da borda da terceira faixa. Em
    `\scriptsize\ttfamily`, `react-use-websocket` mede 2,72 cm e
    `@solid-primitives/websocket` 3,87 cm, mais que os 2,58 cm de texto de
-   uma coluna da grade: as bibliotecas foram para a
-   `tab:bibliotecas-do-ecossistema`.
+   uma coluna da grade: as bibliotecas foram para uma tabela, que depois
+   saiu do texto.
 7. **Setas visíveis e iguais.** Vão de pelo menos 0,5 cm entre as caixas
    de uma fileira e de pelo menos 0,35 cm (10 pt) entre fileiras, para o corpo da
-   seta aparecer além da ponta de 5 pt; o vão menor entre fileiras baixa
+   seta aparecer além da ponta (de 5 pt, e de 7 pt nas setas
+   `primeiras` da grade); o vão menor entre fileiras baixa
    a grade do núcleo (decisão do autor em 2026-11-10); as setas de uma
    fileira com o mesmo comprimento, pela distância do estilo; traço
    próprio para o que não é passo (o ramo, tracejado). Por quê: o vão
@@ -163,31 +167,35 @@ protótipo com o preâmbulo do trabalho (seção "O protótipo"); 1 cm =
     `bin/figura-no-latexdiff.py` pinta as palavras que saíram e entraram
     só quando estão no texto de
     um nó ou da matriz, ou no argumento de um comando de texto do LaTeX
-    (`\textbf`, `\emph`) ou de um comando definido por `\newcommand` no
-    documento (`\nagrade`, `\nagradecom`, `\tecnologia`). O texto escrito
+    (`\textbf`, `\emph`) ou de um comando definido no documento
+    (`\nagrade`, `\nagradecom`, `\tecnologia`), por `\newcommand` ou
+    por outra forma de definição (`\renewcommand`, `\providecommand`,
+    `\DeclareRobustCommand`, `\NewDocumentCommand`, `\def`). O texto escrito
     direto no argumento de `\parbox`, `\makebox` ou de outro comando de
     pacote não se pinta; o comando próprio da figura, que recebe o texto
     e monta a caixa (como o `\nagrade`), deixa a palavra legível pelo
     filtro. Por quê: a cor na lista do `\foreach` parou o pdflatex no
     protótipo de 2026-10-29, e o filtro só pinta onde sabe que é texto.
-    A figura que mudou só no comentário ou no espaço sai como antes, uma
-    vez e sem moldura. O filtro compila antes a saída inteira do latexdiff
+    A figura que mudou só no comentário ou num espaço que não se imprime
+    sai como antes, uma vez e sem moldura; a linha em branco, que é um
+    `\par`, conta como mudança. O filtro compila antes a saída inteira do latexdiff
     com as figuras, com o preâmbulo da versão nova. Se não compila e a
     saída sem elas compila, a pintada que não compila sai sem pintura, e a
     velha que nem assim compila (porque usa um estilo, comando ou cor que
     o `texto/latex/tcc.tex` mudou no mesmo intervalo) fica no comentário, e a
-    nova sai como "figura alterada"; se a saída ainda não compila, sai sem
-    as figuras.
+    nova sai como "figura alterada"; se a saída ainda não compila, sai
+    como o latexdiff a deixou, sem as figuras do filtro.
     A saída que não compila nem sem elas (o `.org` no meio de uma edição)
     sai com elas; sem o motor do PDF (o lualatex no latexdiff ao vivo),
-    sai sem elas.
+    sai como o latexdiff a deixou.
 13. **Logos numa faixa.** Na grade, cada caixa traz o logo da tecnologia
     numa faixa à esquerda (decisão do autor em 2026-11-05). No núcleo, a
     faixa é violeta sóbria, #403275 (`corfaixa`), a 1,33:1 do índigo,
     encostada na borda da caixa e sem traço em volta; no entorno, só um
     fio, à mesma distância da borda visível. A faixa tem 15,6 pt, o logo
-    tem 7,8 pt de altura e fica a 3 pt dos lados dela, e o texto começa
-    3 pt depois. O logo acompanha o nome e o modo: `\iconegrade` liga o texto da caixa ao
+    cabe em 7,8 pt de altura e 8,6 pt de largura (`\alturaicone` e
+    `\larguraicone`), na proporção dele, e fica a pelo menos 3,5 pt dos lados dela, e o texto começa
+    3,5 pt depois. O logo acompanha o nome e o modo: `\iconegrade` liga o texto da caixa ao
     arquivo em `texto/latex/img/grade/`, e a figura cita só o texto (regra 12).
     O logo novo entra com a origem no `README.org` da pasta, e nenhum se
     recolore: no núcleo, a variante oficial para fundo escuro, onde há.
@@ -231,8 +239,9 @@ checkout principal, cujo comentário de abertura explica a exceção.
 O protótipo fica em `tmp/prototipos/AAAA-MM-DD-<assunto>/`, no checkout
 principal e fora do git, como todo o `tmp/`. O preâmbulo repete o que a
 classe `unemat-comp` e o `texto/latex/tcc.tex` carregam e muda a figura: 12 pt,
-A4, margens de 3 cm à esquerda e 2 cm à direita, `pslatex` (Times,
-Helvetica, Courier), T1, babel, `caption` no alto com travessão, o TikZ
+A4, margens de 3 cm à esquerda e 2 cm à direita, `pslatex` (Times), a
+Heros na sem serifa (`qhv`, do `texto/latex/tcc.tex`) e a DejaVu Sans
+Mono no `\ttfamily` (do `texto/latex/src_code.sty`), T1, babel, `caption` no alto com travessão, o TikZ
 com as bibliotecas da classe e do `texto/latex/tcc.tex`, e as cores e os estilos
 copiados dele. As duas macros de medida escrevem no log, em pt:
 

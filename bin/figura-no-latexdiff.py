@@ -38,7 +38,8 @@ do autor em 2026-10-31). No LuaLaTeX, em que o \\DIFadd sai no fundo verde,
 a palavra e o tom claro da figura nova saem em verde. A figura
 inteira acrescentada ganha a moldura da nova, "figura nova"; a apagada sai
 do comentário, na moldura vermelha, "figura apagada", onde estava. A figura
-em que só mudou comentário ou espaço fica como o latexdiff a deixou.
+em que só mudou comentário ou espaço que não se imprime fica como o
+latexdiff a deixou; a linha em branco, que é um \\par, conta (codigo()).
 
 O par é a figura velha de um bloco apagado e a nova do bloco acrescentado
 que vem logo depois dele. As duas com o mesmo \\label dentro (fora de
