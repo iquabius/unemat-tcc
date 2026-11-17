@@ -15,7 +15,8 @@ acrescentada no verde claro, cada uma na própria caixa tracejada, na cor
 do lado, com as palavras novas num verde mais forte, e as cores da sintaxe do minted. A linha que
 só mudou de recuo sai uma vez, com o recuo novo, e uma faixa estreita
 com o contorno tracejado no começo da linha, onde começam os outros
-fundos: vermelha quando o recuo diminuiu, verde quando aumentou. As
+fundos: vermelha quando o recuo diminuiu, verde quando aumentou; na
+coluna do sinal, o ‹ ou o ›, para a direção não ficar só na cor. As
 duas colunas de números não têm cabeçalho: a cor, o sinal e a coluna que
 tem o número dizem o lado de cada linha, como nas ferramentas de
 comparação (escolha do autor em 2026-11-17). A listagem sem par leva a
@@ -242,12 +243,22 @@ PREAMBULO = r"""%DIF LISTAGENS ALTERADAS (bin/listagem-no-latexdiff.py)
 \newcommand\DIFlst@medir{%
   \settowidth\DIFlst@col{\FV@FontSize\DIFlst@fonte 000}%
   \settowidth\DIFlst@sinallarg{\FV@FontSize\DIFlst@fonte +}}
+% O sinal da linha que só mudou de recuo, na coluna do sinal: o código
+% foi para a esquerda (‹) ou para a direita (›). Sem ele, a direção
+% ficava só na cor da faixa, e a WCAG 2.2 (1.4.1) pede outro meio além
+% da cor (escolha do autor em 2026-11-17). Na
+% codificação sem o glifo, como a OT1 do pdflatex sem o fontenc, o < e o >.
+\newcommand\DIFlst@seglifo[2]{%
+  \ifcsname\f@encoding\string#1\endcsname#1\else#2\fi}
+\newcommand\DIFlstrecuomenos{\DIFlst@seglifo\guilsinglleft<}
+\newcommand\DIFlstrecuomais{\DIFlst@seglifo\guilsinglright>}
 \newcommand\DIFlst@colunas[3]{%
   \makebox[\DIFlst@col][r]{#1}\kern\DIFlst@sinallarg
   \makebox[\DIFlst@col][r]{#2}\makebox[\DIFlst@sinallarg][l]{#3}}
-% Linha #1 da listagem: número de antes, de depois, o sinal à mostra, o
-% código dele (45, 43 ou 32) e o sentido da mudança do recuo (-, + ou
-% nada).
+% Linha #1 da listagem: número de antes, de depois, o sinal à mostra (o
+% "-", o "+", o ‹ ou o › da linha que só mudou de recuo, ou nada), o
+% código do lado da linha (45 na apagada, 43 na acrescentada, 32 na
+% comum e na de recuo) e o sentido da mudança do recuo (-, + ou nada).
 \newcommand\DIFlst@linha[6]{%
   \expandafter\def\csname DIFlst@n#1\endcsname{\DIFlst@colunas{#2}{#3}{#4}%
     \ifdefined\listagemalvo\ifx\relax#3\relax\else
@@ -462,6 +473,9 @@ REMENDOS = r"""\begingroup\catcode`\'=\active
 \def\DIFPYZhy{\mbox{-}}
 """
 DEFINICOES_REMENDADAS = (r"\def\DIFPYZsq{\char`\'}", r"\def\DIFPYZhy{\char`\-}")
+# O sinal da linha que só mudou de recuo, pelo sentido da mudança: a
+# direção não fica só na cor da faixa (WCAG 2.2, 1.4.1).
+RECUO = {"-": r"\DIFlstrecuomenos", "+": r"\DIFlstrecuomais"}
 FIM_DO_PREAMBULO = "%DIF FIM DAS LISTAGENS\n"
 
 
@@ -735,7 +749,7 @@ def verbatim(nome, linhas, tok_velho, tok_novo, formatador, alvo=None,
     partes.append(f"\\{inicio}{{{nome}}}%")
     codigo = []
     for k, (antes, depois, sinal, i, j, trechos, sentido) in enumerate(linhas, 1):
-        marca = sinal.strip()
+        marca = sinal.strip() or RECUO.get(sentido, "")
         partes.append(f"\\csname DIFlst@linha\\endcsname{{{k}}}{{{antes}}}{{{depois}}}"
                       f"{{{marca}}}{{{ord(sinal)}}}{{{sentido}}}%")
         tokens = tok_velho[i] if i is not None else tok_novo[j]
