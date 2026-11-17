@@ -52,9 +52,10 @@ pares que a grade do núcleo substituiu em 2026-10-31: pareadas, a nova
 saía com quase todas as palavras pintadas. Duas figuras sem \\label que
 trocam de lugar entre si não se cruzam: uma forma par, e a outra sai
 apagada e nova. A figura dentro de um comentário, de um código em linha
-(\\verb, \\Verb, \\lstinline, \\mintinline) ou de um ambiente literal (os do
-ambientes_literais() do bin/marcar-quebras.py menos o tikzpicture: o
-minted, o verbatim, o lstlisting) é texto e fica como está.
+(\\verb, \\Verb, \\lstinline, \\mintinline) ou de um ambiente literal (o
+minted, o verbatim, o lstlisting e os outros da leitura do
+bin/saida_do_latexdiff.py) é texto e fica como está, como a marca de
+bloco que está num deles.
 
 Antes de soltar, o filtro compila o .tex inteiro, como sai, com os DIR no
 TEXINPUTS (compilador()), no motor em que o PDF do latexdiff compila, que
@@ -129,19 +130,9 @@ import tempfile
 from collections import namedtuple
 from pathlib import Path
 
+import saida_do_latexdiff as sd
 from saida_do_latexdiff import VERB
 
-# Um bloco apagado, com o acrescentado que vem logo depois, ou um bloco
-# acrescentado sozinho. O grupo de FL sempre participa, vazio fora do
-# float, para a referência a ele casar.
-BLOCO = re.compile(
-    r"\\DIFdelbegin(?P<fl>(?:FL)?)(?![A-Za-z])(?P<del>.*?)"
-    r"\\DIFdelend(?P=fl)(?![A-Za-z])"
-    r"(?:\s*\\DIFaddbegin(?P=fl)(?![A-Za-z])(?P<add>.*?)"
-    r"\\DIFaddend(?P=fl)(?![A-Za-z]))?"
-    r"|\\DIFaddbegin(?P<fla>(?:FL)?)(?![A-Za-z])(?P<so>.*?)"
-    r"\\DIFaddend(?P=fla)(?![A-Za-z])",
-    re.S)
 # O código de uma linha, até o primeiro % que não seja \%.
 CODIGO = r"(?:[^\n%\\]|\\[^\n])*"
 # A linha de comentário do latexdiff, com o que vem antes dela na mesma
@@ -443,7 +434,10 @@ PREAMBULO = MOLDURA + r"""%DIF FIGURAS TIKZ (bin/figura-no-latexdiff.py)
 
 def ambientes_literais(picturenv):
     """O ambientes_literais() do bin/marcar-quebras.py, a regex do \\begin
-    e do \\end dos ambientes literais."""
+    e do \\end dos ambientes literais. Este filtro lê pelo
+    bin/saida_do_latexdiff.py; o ambientes_literais(), o executavel(), o
+    literais() e o comentado() ficam para o bin/movida-no-latexdiff.py,
+    que ainda os usa."""
     caminho = Path(__file__).resolve().with_name("marcar-quebras.py")
     spec = importlib.util.spec_from_file_location("marcar_quebras", caminho)
     modulo = importlib.util.module_from_spec(spec)
@@ -755,12 +749,16 @@ def literais(fonte, literal):
     return trechos
 
 
-def soltas(fonte, casamentos, literal):
+def soltas(fonte, casamentos):
     """Os casamentos que não começam num comentário nem num trecho literal
-    da fonte."""
-    trechos = literais(fonte, literal)
-    return [m for m in casamentos if not comentado(fonte, m.start())
-            and not any(a <= m.start() < b for a, b in trechos)]
+    da fonte, pela leitura do bin/saida_do_latexdiff.py: começam no código
+    que não foi apagado, ou no % que abre um comentário, como o prefixo
+    da figura velha."""
+    leitura = sd.ler(fonte, desde=0)
+    return [m for m in casamentos
+            if (leitura.codigo(m.start(), apagado=False)
+                or leitura.comeca(m.start(), *sd.COMENTARIOS))
+            and not leitura.literal_em(m.start())]
 
 
 def comentado(fonte, k):
@@ -769,13 +767,13 @@ def comentado(fonte, k):
     return re.match(CODIGO, linha).end() < len(linha)
 
 
-def trocar(apagado, acrescentado, literal, comandos, compila):
+def trocar(apagado, acrescentado, comandos, compila):
     """O texto de um bloco apagado e o do acrescentado que vem logo depois
     dele, cada um "" se não há, com as figuras à mostra. compila(figura)
     diz se a figura que o filtro muda compila."""
     separado = separar(apagado)
-    velhas = soltas(separado, VELHA.finditer(separado), literal)
-    novas = soltas(acrescentado, NOVA.finditer(acrescentado), literal)
+    velhas = soltas(separado, VELHA.finditer(separado))
+    novas = soltas(acrescentado, NOVA.finditer(acrescentado))
     pares = alinhar([velha_de(m) for m in velhas], [m[0] for m in novas],
                     comandos)
 
@@ -820,13 +818,25 @@ def trocar(apagado, acrescentado, literal, comandos, compila):
                                     lambda j, m: saida_novas[j])
 
 
-def emendar(m, grupos):
-    """O texto do casamento m com o de cada grupo trocado pelo de grupos."""
-    saida, k = [], m.start()
-    for nome in sorted(grupos, key=m.start):
-        saida += [m.string[k:m.start(nome)], grupos[nome]]
-        k = m.end(nome)
-    return "".join(saida) + m.string[k:m.end()]
+def trocas(leitura):
+    """Os blocos da leitura que o filtro troca, em (apagado, acrescentado):
+    cada bloco apagado com o acrescentado do mesmo FL que vem logo depois,
+    separado dele só por espaços, ou com None; e cada acrescentado sem o
+    apagado antes, com None no lugar dele."""
+    blocos = leitura.blocos
+    i = 0
+    while i < len(blocos):
+        b = blocos[i]
+        if b.lado == "add":
+            yield None, b
+        elif (i + 1 < len(blocos) and blocos[i + 1].lado == "add"
+                and blocos[i + 1].fl == b.fl
+                and not leitura.tex[b.fim:blocos[i + 1].inicio].strip()):
+            yield b, blocos[i + 1]
+            i += 1
+        else:
+            yield b, None
+        i += 1
 
 
 def site_do_venv(inicio):
@@ -913,12 +923,12 @@ def compilador(diretorios, motor="pdflatex"):
 def figuras(tex, picturenv, compila):
     """O .tex com as figuras TikZ alteradas, novas e apagadas à mostra, e as
     definições delas no preâmbulo, se houver alguma; picturenv é a regex do
-    PICTUREENV, e compila é a de compilador()."""
+    PICTUREENV, que o bin/latexdiff-tcc.sh passa e a leitura do
+    bin/saida_do_latexdiff.py dispensa, e compila é a de compilador()."""
     inicio = DOCUMENTO.search(tex)
     if not inicio:
         return tex
     k = inicio.start()
-    literal = ambientes_literais(picturenv)
     comandos = TEXTO | {a or b for a, b in DEFINIDO.findall(tex)}
     corpo = tex[k:]
 
@@ -934,24 +944,21 @@ def figuras(tex, picturenv, compila):
                         + figura + "\n\\end{document}\n")
 
     # Um \DIFaddbegin escrito à mão num comentário, num \verb ou numa
-    # listagem não é bloco do latexdiff.
-    trechos = literais(corpo, literal)
+    # listagem não é bloco do latexdiff (bin/saida_do_latexdiff.py).
+    grupos = list(trocas(sd.ler(corpo, desde=0)))
 
     def passada(aceita):
-        def troca(m):
-            if comentado(m.string, m.start()) or \
-                    any(a <= m.start() < b for a, b in trechos):
-                return m[0]
-            if m["so"] is not None:
-                _, so = trocar("", m["so"], literal, comandos, aceita)
-                return emendar(m, {"so": so})
-            apagado, acrescentado = trocar(m["del"], m["add"] or "", literal,
-                                           comandos, aceita)
-            if m["add"] is None:
-                return emendar(m, {"del": apagado})
-            return emendar(m, {"del": apagado, "add": acrescentado})
-
-        return BLOCO.sub(troca, corpo)
+        partes, feito = [], 0
+        for apagado, acrescentado in grupos:
+            textos = trocar(
+                corpo[apagado.dentro:apagado.ate] if apagado else "",
+                corpo[acrescentado.dentro:acrescentado.ate] if acrescentado else "",
+                comandos, aceita)
+            for bloco, texto in zip((apagado, acrescentado), textos):
+                if bloco is not None:
+                    partes += [corpo[feito:bloco.dentro], texto]
+                    feito = bloco.ate
+        return "".join(partes) + corpo[feito:]
 
     # Primeiro, o .tex inteiro com todas as figuras pintadas e à mostra. Se
     # não compila e o .tex sem elas compila, cada versão de cada figura

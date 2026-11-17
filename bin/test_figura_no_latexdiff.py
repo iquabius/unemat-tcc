@@ -417,13 +417,15 @@ class SemPar(unittest.TestCase):
         self.assertIn("\\RequirePackage{tikz}\n", figuras(APAGADA))
 
     def test_figura_dentro_de_listagem_fica(self):
+        # O \end{minted} numa linha própria, onde a exportação do Org o
+        # põe e onde a leitura do bin/saida_do_latexdiff.py fecha o literal.
         tex = PREAMBULO + DOC + (
-            "\\DIFaddbegin \\begin{minted}{latex}\n" + fig("Alfa") + "\\end{minted}\n\n"
+            "\\DIFaddbegin \\begin{minted}{latex}\n" + fig("Alfa") + "\n\\end{minted}\n\n"
             "\\DIFaddend ") + FIM
         self.assertEqual(figuras(tex), tex)
         tex = PREAMBULO + DOC + (
             "\\DIFdelbegin " + comentada("\\begin{minted}{latex}\n" + fig("Alfa")
-                                         + "\\end{minted}") + "\n\\DIFdelend ") + FIM
+                                         + "\n\\end{minted}") + "\n\\DIFdelend ") + FIM
         self.assertEqual(figuras(tex), tex)
 
 

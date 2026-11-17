@@ -109,8 +109,9 @@
 # compila fica no comentário, e, se o .tex ainda falha, ele sai como
 # sem o filtro; o .tex que não compila nem sem as figuras marcadas (o
 # texto não aprovado no meio de uma edição) sai com elas. Recebe
-# daqui o PICTUREENV, para deixar como está a figura de dentro de uma
-# listagem, e os diretórios em que compila: o do NOVO.tex, que tem a classe e
+# daqui o PICTUREENV, que não usa (a figura de dentro de uma listagem
+# fica como está porque a listagem é literal na leitura do
+# bin/saida_do_latexdiff.py), e os diretórios em que compila: o do NOVO.tex, que tem a classe e
 # o ../fig das imagens (no latexdiff ao vivo, por um link), e o texto/latex/
 # deste repositório, como reserva.
 #
