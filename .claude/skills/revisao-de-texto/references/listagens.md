@@ -35,7 +35,7 @@ Em 2026-11-15, uma listagem do texto ainda não segue tudo: o
   escrevem com a declaração `function` (`function descontoDe`,
   `function Cronometro`, `function atualizar`); dentro de uma função ou
   de um componente, a função com nome é uma seta atribuída a uma
-  constante (`const zerar = () => ...`, o `decorrido` do Solid, o
+  constante (`const zerar = () => { ... }`, o `decorrido` do Solid, o
   `tratar` do Effect). O gerador
   se escreve com `function*`, que não tem forma de seta. A cópia de uma
   fonte fica como no original (decisões do autor de 2026-11-15). O
