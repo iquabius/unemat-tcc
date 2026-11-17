@@ -147,7 +147,7 @@ cada.
 | atribuição × granular | Solid (núcleo) | o *callback* chama o *setter*; o código em que se escreve o derivado roda só quando a dependência muda (`createMemo` ou uma função lida num trecho da tela), e a leitura se marca com uma chamada, traço do Solid (ADR 0049) | JSX numa função, num dialeto um pouco diferente |
 | sequencial × manual | Web Component com Effect (núcleo, terceira rodada) | o código espera o próximo evento, com `yield*`, e segue em ordem | a do Web Component |
 | mensagem × re-renderização | React com `useReducer` (núcleo, terceira rodada) | o evento vira uma mensagem, tratada por uma função `update` pura | JSX |
-| mensagem × granular | Solid com mensagem (núcleo, terceira rodada) | o evento vira uma mensagem, tratada por um *reducer* escrito sobre um sinal | JSX numa função |
+| mensagem × granular | Solid com mensagem (núcleo, terceira rodada) | o evento vira uma mensagem, tratada por um *reducer* que alimenta um *store* | JSX numa função |
 | acumulação × re-renderização | React com RxJS (núcleo, terceira rodada) | o estado se define sobre o fluxo de eventos, sem *setter* | JSX |
 | acumulação × granular | Solid com RxJS (núcleo, terceira rodada) | idem | JSX numa função |
 | acumulação × combinadores | React com derivados no RxJS (núcleo, terceira rodada) | o estado se define sobre o fluxo de eventos, e os derivados, com operadores sobre fluxos que nomeiam as fontes | JSX |

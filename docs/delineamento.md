@@ -65,7 +65,7 @@ Cada passo do núcleo muda no máximo um modo de um eixo (ADRs 0013 e
 | Web Component → Web Component com Effect | terceira | a orquestração, de atribuição a sequencial, com a espera escrita como `yield*` | a propagação manual e a montagem | ADR 0029 |
 | React → React com `useReducer` | terceira | a orquestração, de atribuição a mensagem | a propagação, os derivados no corpo | ADR 0029 |
 | React com `useReducer` → React com RxJS | terceira | a orquestração, de mensagem a acumulação, o mesmo *reducer* no `scan` | os derivados no corpo | ADR 0029 |
-| Solid → Solid com mensagem | terceira | a orquestração, de atribuição a mensagem, com o *reducer* escrito sobre um sinal | a propagação granular | ADR 0029 |
+| Solid → Solid com mensagem | terceira | a orquestração, de atribuição a mensagem, com o *reducer* que alimenta um *store* | a propagação granular | ADR 0029 |
 | Solid com mensagem → Solid com RxJS | terceira | a orquestração, de mensagem a acumulação, o mesmo *reducer* no `scan` | a propagação granular | ADR 0029 |
 | React com RxJS → React com derivados no RxJS | terceira | a propagação dos derivados, do corpo aos combinadores | a orquestração e a ligação com a tela | ADR 0029 |
 | React com `useReducer` × Solid com mensagem | terceira, leitura sem código novo | a propagação, de re-renderização a granular | a orquestração por mensagem | ADR 0029 |
