@@ -756,8 +756,10 @@
    as páginas alteradas e as da bibliografia. Numa release que já existe, troca os
    arquivos e tira os que não são mais gerados, salvo na que ainda tem os
    PDFs de nome antigo (=diff-*=, até 2026-11-07), que ele recusa para não
-   quebrar os links publicados. Não publica: o autor confere o rascunho e
-   publica no GitHub. A tag precisa estar no GitHub antes, e o =gh= precisa
+   quebrar os links publicados. Não publica o rascunho: o autor o confere
+   e publica no GitHub. Numa release já publicada, que continua
+   publicada, o título, o corpo e os arquivos trocados valem na hora. A
+   tag precisa estar no GitHub antes, e o =gh= precisa
    de login (=gh auth login=, no host).
 
    #+begin_src fish

@@ -21,7 +21,9 @@
 #   arquivos são trocados, e os que não são mais gerados (os PNGs de uma
 #   versão anterior deste script) saem.
 #
-# Não publica: o autor confere o rascunho e publica no GitHub. A tag precisa
+# Não publica o rascunho: o autor o confere e publica no GitHub. Numa
+# release já publicada, que continua publicada, o título, o corpo e os
+# arquivos trocados valem na hora. A tag precisa
 # estar no GitHub antes. O gh com login fica no host: de dentro do container
 # (distrobox), o script se chama de novo pelo distrobox-host-exec.
 set -euo pipefail
