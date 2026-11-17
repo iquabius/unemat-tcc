@@ -575,11 +575,17 @@ as pastas da coluna `web-component-effect` vão precisar deles.
   de um texto, que também cria um nó de texto, como o código do jogo
   na linha do bolão do Placar ao Vivo, e o tratador de
   um item, por `addEventListener` no elemento criado, e não por
-  delegação com `data-*`. É a forma mais comum em programas reais sem
-  biblioteca, salvo a coleção que muda, que neles se esvazia e se
-  remonta (`replaceChildren`) (`docs/plataformas/web.md`, seção "Como
-  Web Components sem biblioteca montam a tela"), e o ADR 0037 diz as
-  alternativas e o custo. A constante `as const` do domínio, que não vem do usuário nem
+  delegação com `data-*`. Nas amostras de programas reais sem
+  biblioteca lidas em 2026-10-15 e 2026-10-21
+  (`docs/plataformas/web.md`, seção "Como Web Components sem
+  biblioteca montam a tela"), o HTML num texto é uma das três formas
+  de escrever o esqueleto em HTML, e a atualização muda `textContent`
+  e atributos em nós guardados; na de 2026-10-15, o laço com
+  `createElement`, ou que cria um elemento personalizado, monta doze
+  das dezenove coleções contadas. A coleção que muda, porém, neles se
+  esvazia e se remonta (`replaceChildren`). A nota diz que nenhum levantamento sistemático
+  classifica a forma de montagem, e o ADR 0037 diz as alternativas e o
+  custo. A constante `as const` do domínio, que não vem do usuário nem
   do servidor, não é dado, e entra de um de dois modos, conforme o
   que o esqueleto escreve (decisões do autor de 2026-11-17):
   - o que o esqueleto já escreve, como o rótulo de um controle que
