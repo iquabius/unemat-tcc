@@ -6,7 +6,7 @@ import {
   confirmacaoDaReserva,
   enviarReserva,
   erroDaData,
-  erroDaOrdem,
+  erroDaVolta,
   foiCancelado,
   hoje,
   type TipoDeViagem,
@@ -29,16 +29,10 @@ function ReservaDePassagem() {
   // se alteram, e atualiza só os pontos da tela que o leem.
   const idaEVolta = () => tipo() === TIPOS_DE_VIAGEM.idaEVolta;
   const erroIda = createMemo(() => erroDaData(ida()));
-  const erroVolta = createMemo(() =>
-    idaEVolta() ? erroDaData(volta()) : null,
+  const erroNaVolta = createMemo(() =>
+    erroDaVolta(idaEVolta(), ida(), volta()),
   );
-  const erroOrdem = createMemo(() =>
-    idaEVolta() ? erroDaOrdem(ida(), volta()) : null,
-  );
-  const erroNaVolta = () => erroVolta() ?? erroOrdem();
-  const temErro = createMemo(() =>
-    [erroIda(), erroVolta(), erroOrdem()].some(Boolean),
-  );
+  const temErro = createMemo(() => [erroIda(), erroNaVolta()].some(Boolean));
 
   // O clique durante o envio é ignorado; editar não cancela o envio, e a
   // confirmação é da reserva que saiu.

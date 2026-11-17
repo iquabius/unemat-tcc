@@ -6,7 +6,7 @@ import {
   confirmacaoDaReserva,
   enviarReserva,
   erroDaData,
-  erroDaOrdem,
+  erroDaVolta,
   foiCancelado,
   hoje,
   parsearData,
@@ -31,16 +31,10 @@ function ReservaDePassagem() {
   // se alteram, e atualiza só os pontos da tela que o leem.
   const idaEVolta = () => tipo() === TIPOS_DE_VIAGEM.idaEVolta;
   const erroIda = createMemo(() => erroDaData(ida()));
-  const erroVolta = createMemo(() =>
-    idaEVolta() ? erroDaData(volta()) : null,
+  const erroNaVolta = createMemo(() =>
+    erroDaVolta(idaEVolta(), ida(), volta()),
   );
-  const erroOrdem = createMemo(() =>
-    idaEVolta() ? erroDaOrdem(ida(), volta()) : null,
-  );
-  const erroNaVolta = () => erroVolta() ?? erroOrdem();
-  const temErro = createMemo(() =>
-    [erroIda(), erroVolta(), erroOrdem()].some(Boolean),
-  );
+  const temErro = createMemo(() => [erroIda(), erroNaVolta()].some(Boolean));
 
   // Com as duas datas válidas, a ida que passa da volta empurra a volta
   // para o dia seguinte, se ele couber no formato.

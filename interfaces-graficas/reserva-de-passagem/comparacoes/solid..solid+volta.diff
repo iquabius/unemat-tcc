@@ -10,11 +10,11 @@ index 03d8662..26d2357 100644
    "type": "module",
    "description": "Reserva de Passagem em Solid (propagação granular, com signals)",
 diff --git a/solid/src/main.tsx b/solid+volta/src/main.tsx
-index ab958b8..9f7304a 100644
+index aa768aa..1f535a5 100644
 --- a/solid/src/main.tsx
 +++ b/solid+volta/src/main.tsx
 @@ -9,6 +9,8 @@ import {
-   erroDaOrdem,
+   erroDaVolta,
    foiCancelado,
    hoje,
 +  parsearData,
@@ -22,9 +22,9 @@ index ab958b8..9f7304a 100644
    type TipoDeViagem,
  } from "../../../dominio";
  import { hospedar } from "../../../../pagina";
-@@ -40,6 +42,16 @@ function ReservaDePassagem() {
-     [erroIda(), erroVolta(), erroOrdem()].some(Boolean),
+@@ -34,6 +36,16 @@ function ReservaDePassagem() {
    );
+   const temErro = createMemo(() => [erroIda(), erroNaVolta()].some(Boolean));
  
 +  // Com as duas datas válidas, a ida que passa da volta empurra a volta
 +  // para o dia seguinte, se ele couber no formato.
@@ -39,7 +39,7 @@ index ab958b8..9f7304a 100644
    // O clique durante o envio é ignorado; editar não cancela o envio, e a
    // confirmação é da reserva que saiu.
    function reservar(evento: SubmitEvent) {
-@@ -81,7 +93,7 @@ function ReservaDePassagem() {
+@@ -75,7 +87,7 @@ function ReservaDePassagem() {
              placeholder="DD/MM/AAAA"
              value={ida()}
              aria-invalid={Boolean(erroIda())}

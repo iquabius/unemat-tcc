@@ -7,8 +7,8 @@ import {
   diasEntreDatas,
   enviarReserva,
   erroDaData,
-  erroDaOrdem,
-  erroDosDias,
+  erroDaVolta,
+  erroDosDiasHabilitados,
   foiCancelado,
   hoje,
   parsearData,
@@ -35,18 +35,14 @@ function ReservaDePassagem() {
   // se alteram, e atualiza só os pontos da tela que o leem.
   const idaEVolta = () => tipo() === TIPOS_DE_VIAGEM.idaEVolta;
   const erroIda = createMemo(() => erroDaData(ida()));
-  const erroVolta = createMemo(() =>
-    idaEVolta() ? erroDaData(volta()) : null,
+  const erroNaVolta = createMemo(() =>
+    erroDaVolta(idaEVolta(), ida(), volta()),
   );
-  const erroOrdem = createMemo(() =>
-    idaEVolta() ? erroDaOrdem(ida(), volta()) : null,
-  );
-  const erroNaVolta = () => erroVolta() ?? erroOrdem();
   const erroDias = createMemo(() =>
-    idaEVolta() ? erroDosDias(ida(), dias()) : null,
+    erroDosDiasHabilitados(idaEVolta(), ida(), dias()),
   );
   const temErro = createMemo(() =>
-    [erroIda(), erroVolta(), erroOrdem(), erroDias()].some(Boolean),
+    [erroIda(), erroNaVolta(), erroDias()].some(Boolean),
   );
 
   // Com as duas datas válidas, a ida que passa da volta empurra a volta

@@ -63,3 +63,71 @@ registro.
    Com =TIPOS_DE_VIAGEM.ida= no lugar de =TIPOS_DE_VIAGEM.idaEVolta= na
    função =idaEVolta=: onze cenários, entre eles "1 volta começa
    desabilitada", 11 de 22.
+
+* Mudança: o erro da volta e o de Dias saem do domínio
+
+  Em 2026-11-17, o erro da volta, que o componente juntava de
+  =erroDaData= e =erroDaOrdem= sob a condição de "Ida e volta", passou à
+  função =erroDaVolta= do =dominio.ts=, e, com duração, o erro de Dias,
+  à =erroDosDiasHabilitados=, pela decisão do autor de 2026-11-16 que o
+  ADR 0010 registra: a regra que a especificação dá, o requisito "Campo
+  desabilitado não conta", vai ao domínio, para se escrever num lugar
+  só, e a comparação com o tipo e a junção dos erros do Reservar
+  continuam no componente. As duas pastas de versão desta tecnologia
+  tiveram a mesma mudança e apontam para esta seção.
+
+** Receita
+
+   Igual nas quatro tecnologias e nas três pastas de cada uma: o
+   =import= do domínio troca =erroDaOrdem= por =erroDaVolta= e, com
+   duração, =erroDosDias= por =erroDosDiasHabilitados=; os dois erros da
+   volta, =erroVolta= e =erroOrdem=, e a escolha
+   =erroVolta ?? erroOrdem= dão lugar a um só, =erroNaVolta=, que sai de
+   =erroDaVolta= com "Ida e volta" no primeiro argumento; o ternário do
+   erro de Dias dá lugar a =erroDosDiasHabilitados=, com o mesmo
+   primeiro argumento; a junção do Reservar passa a
+   =[erroIda, erroNaVolta]= e, com duração, a
+   =[erroIda, erroNaVolta, erroDias]=; a tela não muda. Os cenários "3
+   volta antes da ida", "6 volta desabilitada não conta" e, com duração,
+   "Dias desabilitados não contam em só ida" a conferem; os passos são o
+   =import=, as trocas, e a conformidade e as capturas, que não mudam.
+
+   Desvio: esta receita se escreveu depois da troca no Web Component, a
+   primeira tecnologia: a troca, mecânica, se fez logo por um script,
+   com o plano na pergunta ao autor e no próprio script, e o registro da
+   pasta, a receita junto, veio depois.
+
+** O que se fez
+
+   Aqui, os dois memos =erroVolta= e =erroOrdem= e a função
+   =const erroNaVolta = () => erroVolta() ?? erroOrdem();= dão lugar a
+   um memo só, =const erroNaVolta = createMemo(() =>=, que chama
+   =erroDaVolta(idaEVolta(), ida(), volta())=, como o =erroIda= chama
+   =erroDaData=; o =temErro= continua num =createMemo=. A troca se fez
+   pelo mesmo script do Web Component, seguido do Prettier.
+   Conformidade: 22 de 22, e as capturas ficaram iguais às versionadas.
+   O =.diff= da volta empurrada muda só no contexto, nos hashes e nos
+   números de linha dos trechos; no da duração, o erro da volta, igual
+   nas duas pastas, continua no contexto, agora no =createMemo= de
+   =erroDaVolta=, e o =temErro= passa de uma linha a três.
+
+** Decisões e APIs
+
+   - O =erroNaVolta= passa de função a =createMemo=, como os outros
+     erros, que já eram memos; o contrato aceita os dois (seção
+     Derivado: "num =createMemo= ou numa função"). A função chamaria
+     =erroDaVolta= a cada leitura, e o memo, só quando a ida, a volta
+     ou o tipo mudam.
+
+** Fontes
+
+   Nenhuma nova: a função do domínio e a chamada são TypeScript comum,
+   e o =createMemo= já estava na pasta.
+
+** O que o teste pegou
+
+   Com =erroDaVolta(true, ...)= no lugar de
+   =erroDaVolta(idaEVolta(), ...)=: seis cenários, entre eles "6 volta
+   desabilitada não conta" e "7 falha mantém os dados", 16 de 22. Na
+   pasta com duração, com =erroDosDiasHabilitados(true, ...)=: "Dias
+   desabilitados não contam em só ida", 35 de 36.
