@@ -149,8 +149,17 @@ contrato de responsabilidades, o =contrato.md= ao lado dela.
 
 ** O que se fez
 
-   A receita se seguiu sem desvio, e nesta ordem. Cada edição faz a
-   mudança; nenhuma restaurou uma consistência que outra quebrou.
+   A receita se seguiu nesta ordem, com um desvio no passo 3: o
+   =onClick= do "Sair" chama =setSituacao("desconectado")=, que só
+   agenda a alteração, e logo depois o =postMessage=, e o aviso sai
+   antes de a sessão se encerrar; o relógio para na limpeza do efeito,
+   depois da renderização seguinte. No Web Component e no Lit, o
+   =encerrarSessao= roda antes do =postMessage=, e, no Solid, o
+   =setSituacao= altera a situação na hora, antes dele (o
+   =writeSignal= de =solid-js/dist/solid.js:652=, na 1.9.15). A aba
+   que recebe o aviso só lê a situação dela, e nenhum cenário confere
+   a ordem. Cada edição faz a mudança; nenhuma restaurou uma
+   consistência que outra quebrou.
 
    1. =src/main.tsx=, um =useEffect= sem dependências que abre o canal e
       devolve a limpeza que o fecha, como o efeito de conexão de
