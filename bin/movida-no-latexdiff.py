@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 # SPDX-FileCopyrightText: 2026 Josias Duarte Busiquia
 # SPDX-License-Identifier: MIT
-"""movida-no-latexdiff.py — dá a aba "movida" à ilustração que mudou de lugar.
+"""movida-no-latexdiff.py — dá a aba "movida" e, no lugar velho, a legenda
+numerada à ilustração que mudou de lugar.
 
     latexdiff ... | bin/movida-no-latexdiff.py PICTUREENV >latexdiff.tex
 
@@ -52,6 +53,18 @@ DIFmovida-nova-<rótulo>), e o \\DIFmovida lê a do outro lugar pelo
 \\getpagerefnumber do refcount; na primeira passada, sem o .aux, os dois
 lugares dizem "nesta p.".
 
+A ilustração apagada sai do float, e o latexdiff deixa o \\caption dela
+num comentário e o texto da legenda num grupo solto, que emendava na
+última linha do parágrafo de antes, sem o "Código N –". No lugar velho,
+o filtro põe o \\DIFmovidalegenda{float}{rótulo} antes desse grupo, que
+vira o argumento do texto: a legenda sai num parágrafo próprio, depois
+do \\intextsep, com o nome e o número que a ilustração tem no lugar novo
+("Código 3 – ", o \\getrefnumber do rótulo) e o texto apagado pintado
+(pedido do autor de 2026-11-16). Com o pacote caption, é o \\caption*
+do tipo do float, na forma das outras legendas; sem ele, um parágrafo
+centrado. A legenda em outra forma (a com o título curto do
+\\caption[...], por exemplo) fica como o latexdiff a deixou.
+
 O conteúdo da ilustração movida não se compara: a que mudou de lugar e
 de conteúdo sai inteira nos dois, como o filtro dela a deixou, sem as
 palavras mudadas pintadas (escolha do autor em 2026-11-16); na tabela,
@@ -64,8 +77,10 @@ rótulo em dois floats apagados) não forma par.
 O custo: o filtro lê as marcas dos outros três e vem depois deles no
 pipe do bin/latexdiff-tcc.sh; a marca que mudar de forma deixa a
 ilustração sem o rótulo de movida, sem erro. Ele não compila o .tex: o
-que ele põe é o \\DIFmovida com um rótulo que o .tex já define num
-\\label, e a MOLDURA o define sempre que há marca.
+que ele põe é o \\DIFmovida e o \\DIFmovidalegenda, com um rótulo que o
+.tex já define num \\label, e a MOLDURA define os dois sempre que há
+marca. Na primeira passada, sem o .aux, a legenda diz o número 0, o
+padrão do refcount.
 """
 import importlib.util
 import re
@@ -82,6 +97,15 @@ FLOAT = re.compile(r"\\(begin|end)\{(figure|table|listing)(\*?)\}")
 # O rótulo que vai, como está, no nome de um \label e de uma âncora do
 # PDF: sem caractere ativo nem letra fora do ASCII.
 ROTULO = re.compile(r"\\label\{([A-Za-z0-9:._/+-]+)\}")
+# A legenda do float apagado, como o latexdiff 1.4.0 a deixa: o \caption
+# comentado e o argumento num grupo que ele abre fora do comentário, o
+# "grupo", que vira o argumento do \DIFmovidalegenda. O que vai dentro
+# (o \label comentado, onde estiver, e o texto) não importa: o número sai
+# do rótulo do par.
+LEGENDA = re.compile(r"%DIFDELCMD < \\caption\{%\n(?P<grupo>)\{%DIFAUXCMD\n")
+# O float de cada tipo, que o \captionsetup{type=...} e o nome da legenda
+# (o \DIFmovidanome da MOLDURA) pedem.
+AMBIENTE = {"figura": "figure", "listagem": "listing", "tabela": "table"}
 # As marcas de bloco do latexdiff: tudo o que mudou, o texto e a casca
 # dos comandos, fica entre um \DIF...begin e o \DIF...end do mesmo lado,
 # e o texto que ficou, fora.
@@ -103,7 +127,8 @@ def figura():
 
 
 def movidas(tex, picturenv):
-    """O .tex com o \\DIFmovida antes da marca de cada ilustração movida;
+    """O .tex com o \\DIFmovida antes da marca de cada ilustração movida
+    e o \\DIFmovidalegenda antes da legenda dela no lugar velho;
     picturenv é a regex do PICTUREENV do bin/latexdiff-tcc.sh."""
     inicio = re.search(r"(?m)^\\begin\{document\}", tex)
     if not inicio:
@@ -159,10 +184,16 @@ def movidas(tex, picturenv):
         novas = lados["nova"].get((rotulo, tipo_), [])
         if len(velhas) == len(novas) == 1 and not vizinhos(
                 tex, blocos, velhas[0][0], novas[0][0]):
-            insercoes += [(velhas[0][1], "velha", tipo_, rotulo),
-                          (novas[0][1], "nova", tipo_, rotulo)]
-    for k, lado, tipo_, rotulo in sorted(insercoes, reverse=True):
-        tex = tex[:k] + "\\DIFmovida{%s}{%s}{%s}" % (lado, tipo_, rotulo) + tex[k:]
+            insercoes += [(velhas[0][1], "\\DIFmovida{velha}{%s}{%s}" % (tipo_, rotulo)),
+                          (novas[0][1], "\\DIFmovida{nova}{%s}{%s}" % (tipo_, rotulo))]
+            (a, b), _ = velhas[0]
+            legenda = next((m for m in LEGENDA.finditer(tex, a, b)
+                            if ativo(m.start("grupo"), apagado=False)), None)
+            if legenda:
+                insercoes.append((legenda.start("grupo"), "\\DIFmovidalegenda{%s}{%s}"
+                                  % (AMBIENTE[tipo_], rotulo)))
+    for k, comando in sorted(insercoes, reverse=True):
+        tex = tex[:k] + comando + tex[k:]
     return tex
 
 

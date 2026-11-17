@@ -1046,7 +1046,7 @@ class GlossarioQueContinua(Latexdiff):
                          [1, 2])
 
 
-def movidas(no_comeco, quebra="\\clearpage", palavras=300, hyperref=True):
+def movidas(no_comeco, quebra="\\clearpage", palavras=300, hyperref=True, pacotes=""):
     """A figura, a listagem e a tabela no começo do texto, ou no fim,
     depois da quebra e das palavras: entre as duas versões, elas mudam
     de lugar. Com poucas palavras, o latexdiff casaria as ilustrações e
@@ -1064,7 +1064,7 @@ def movidas(no_comeco, quebra="\\clearpage", palavras=300, hyperref=True):
     return documento(
         "Texto um.\n\n" + (floats if no_comeco else "") + "Texto dois. " + meio
         + "\n\n" + quebra + "\nTexto três.\n\n" + ("" if no_comeco else floats),
-        "\\usepackage{minted}\n\\usepackage{tikz}\n"
+        "\\usepackage{minted}\n\\usepackage{tikz}\n" + pacotes
         + ("\\usepackage{hyperref}\n" if hyperref else ""))
 
 
@@ -1104,6 +1104,30 @@ class Movidas(Latexdiff):
                     self.assertEqual(texto.count(tipo + " movida p/ a p. 3\n"), 1, texto)
                     self.assertEqual(texto.count(tipo + " movida da p. 1\n"), 1, texto)
                 self.assertEqual(texto.count("movida"), 6, texto)
+                # A legenda do lugar velho, numa linha própria, com o
+                # número do novo: sem o caption, o parágrafo centrado.
+                for legenda in ("Figure 1 – A figura.", "Listing 1 – A listagem.",
+                                "Table 1 – A tabela."):
+                    self.assertEqual(texto.count("\n" + legenda + "\n"), 1, texto)
+
+
+class MovidasComCaption(Latexdiff):
+    """O documento com o pacote caption, como o do TCC: a legenda do lugar
+    velho é o \\caption* do tipo, sem entrada na lista."""
+    CASO = (movidas(True, pacotes="\\usepackage{caption}\n"),
+            movidas(False, pacotes="\\usepackage{caption}\n"))
+
+    def test_legenda_no_lugar_velho(self):
+        self.compila(vezes=2, motor="lualatex")
+        texto = subprocess.run(
+            HOST + ["pdftotext", str(self.dir / "latexdiff.pdf"), "-"],
+            capture_output=True, text=True).stdout
+        for legenda in ("Figure 1 – A figura.", "Listing 1 – A listagem.",
+                        "Table 1 – A tabela."):
+            self.assertEqual(texto.count("\n" + legenda + "\n"), 1, texto)
+        # Só a figura nova entra na lista de figuras.
+        aux = (self.dir / "latexdiff.aux").read_text(encoding="utf-8")
+        self.assertEqual(aux.count("\\@writefile{lof}"), 1, aux)
 
 
 class MovidasNaMesmaPagina(Latexdiff):

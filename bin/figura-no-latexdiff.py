@@ -459,6 +459,25 @@ MOLDURA = r"""%DIF MOLDURA (bin/figura-no-latexdiff.py)
     \edef\DIFmovidabusca{#2 movida \csname DIFmovidabusca#1\endcsname\space
       p. \DIFmovidala}%
   \fi}
+% A legenda da ilustração movida, no lugar velho, fora do float: #1, o
+% float (figure, listing, table), #2, o \label, e #3, o texto apagado.
+% Com o caption, o \caption* do tipo, fora do contador e da lista;
+% sem ele, um parágrafo centrado. O número é o do lugar novo, sem link. O
+% nome é o \<float>name ou, no float do pacote float (o minted sem a
+% opção newfloat), o \fname@<float>.
+\providecommand*{\DIFmovidanome}[1]{%
+  \ifcsname #1name\endcsname\csname #1name\endcsname
+  \else\csname fname@#1\endcsname\fi}
+\providecommand{\DIFmovidalegenda}[3]{%
+  \par\addvspace{\intextsep}%
+  \begingroup
+  \ifdefined\captionsetup
+    \captionsetup{type=#1}%
+    \caption*{\DIFmovidanome{#1}~\getrefnumber{#2} -- #3}%
+  \else
+    \centering\DIFmovidanome{#1}~\getrefnumber{#2} -- #3\par
+  \fi
+  \endgroup}
 %DIF FIM DA MOLDURA
 """
 
