@@ -1,11 +1,12 @@
 import {
   MENSAGENS,
+  TIPOS_DE_VIAGEM,
   confirmacaoDaReserva,
   diasEntreDatas,
   enviarReserva,
   erroDaData,
-  erroDaOrdem,
-  erroDosDias,
+  erroDaVolta,
+  erroDosDiasHabilitados,
   foiCancelado,
   hoje,
   parsearData,
@@ -22,8 +23,8 @@ const modelo = /* HTML */ `
       <label>
         Tipo de viagem
         <select name="tipo">
-          <option value="ida">Só ida</option>
-          <option value="ida-e-volta">Ida e volta</option>
+          <option value="${TIPOS_DE_VIAGEM.ida}">Só ida</option>
+          <option value="${TIPOS_DE_VIAGEM.idaEVolta}">Ida e volta</option>
         </select>
       </label>
 
@@ -140,7 +141,7 @@ class ReservaDePassagem extends HTMLElement {
   }
 
   private tratarMudancaDeTipo() {
-    const soIda = this.tipo.value !== "ida-e-volta";
+    const soIda = this.tipo.value !== TIPOS_DE_VIAGEM.idaEVolta;
     this.campos.volta.disabled = soIda;
     this.campos.dias.disabled = soIda;
     this.recalcularDias();
@@ -176,19 +177,15 @@ class ReservaDePassagem extends HTMLElement {
     const { ida, volta, dias } = this.campos;
     const idaEVolta = !volta.disabled;
     const erroIda = erroDaData(ida.value);
-    const erroVolta = idaEVolta ? erroDaData(volta.value) : null;
-    const erroOrdem = idaEVolta ? erroDaOrdem(ida.value, volta.value) : null;
-    const erroDias = idaEVolta ? erroDosDias(ida.value, dias.value) : null;
+    const erroNaVolta = erroDaVolta(idaEVolta, ida.value, volta.value);
+    const erroDias = erroDosDiasHabilitados(idaEVolta, ida.value, dias.value);
 
     this.mostrarErro("ida", erroIda);
-    this.mostrarErro("volta", erroVolta ?? erroOrdem);
+    this.mostrarErro("volta", erroNaVolta);
     this.mostrarErro("dias", erroDias);
-    this.botaoDeReservar.disabled = [
-      erroIda,
-      erroVolta,
-      erroOrdem,
-      erroDias,
-    ].some(Boolean);
+    this.botaoDeReservar.disabled = [erroIda, erroNaVolta, erroDias].some(
+      Boolean,
+    );
   }
 
   private mostrarErro(campo: Campo, erro: string | null) {

@@ -10,30 +10,31 @@ index d7f8a5a..6e91bf0 100644
    "type": "module",
    "description": "Placar ao Vivo em Solid (propagação granular, com signals)",
 diff --git a/solid+reconexao+bolao/src/main.tsx b/solid+reconexao+bolao+frequencia/src/main.tsx
-index 4a62cad..45ba934 100644
+index 83d38d0..eddc99b 100644
 --- a/solid+reconexao+bolao/src/main.tsx
 +++ b/solid+reconexao+bolao+frequencia/src/main.tsx
-@@ -1,9 +1,10 @@
+@@ -1,10 +1,11 @@
  import { createEffect, createSignal, For, onCleanup, Show } from "solid-js";
  import { render } from "solid-js/web";
  import {
 +  FREQUENCIAS,
    JOGOS,
    MENSAGENS,
+   ROTULOS,
 -  URL_COM_RECONEXAO,
 +  URL_COM_FREQUENCIA,
    iniciarRelogio,
    lerLote,
    formatarAtualizacao,
-@@ -11,6 +12,7 @@ import {
+@@ -12,6 +13,7 @@ import {
    formatarTempo,
    golsNovos,
    noPalpite,
 +  pedirFrequencia,
    pontosDoBolao,
+   totalDoBolao,
    vizinho,
-   type Gols,
-@@ -44,7 +46,7 @@ function PainelDePlacares() {
+@@ -46,7 +48,7 @@ function PainelDePlacares() {
    // conexão antes disso e quando o painel sai da tela.
    createEffect(() => {
      if (pausado()) return;
@@ -42,7 +43,7 @@ index 4a62cad..45ba934 100644
      conexao.addEventListener("message", (mensagem) => {
        const lote = lerLote(mensagem);
        setLotes(({ atual }) => ({ anterior: atual, atual: lote }));
-@@ -60,6 +62,8 @@ function PainelDePlacares() {
+@@ -62,6 +64,8 @@ function PainelDePlacares() {
      onCleanup(() => conexao.close());
    });
  
@@ -51,9 +52,9 @@ index 4a62cad..45ba934 100644
    // O relógio vive com o painel, e não com a conexão: fora do efeito, o
    // onCleanup o para só quando o painel sai da tela.
    onCleanup(iniciarRelogio(() => setAgora(Date.now())));
-@@ -193,6 +197,21 @@ function PainelDePlacares() {
+@@ -190,6 +194,21 @@ function PainelDePlacares() {
        >
-         {pausado() ? "Retomar" : "Pausar"}
+         {pausado() ? ROTULOS.retomar : ROTULOS.pausar}
        </button>
 +      {/* A escolha vai ao servidor num pedido à parte, e a conexão
 +          continua: a lista guarda o valor dela, fora do estado. */}

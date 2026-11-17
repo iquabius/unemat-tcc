@@ -2,12 +2,13 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import { createRoot } from "react-dom/client";
 import {
   MENSAGENS,
+  TIPOS_DE_VIAGEM,
   confirmacaoDaReserva,
   diasEntreDatas,
   enviarReserva,
   erroDaData,
-  erroDaOrdem,
-  erroDosDias,
+  erroDaVolta,
+  erroDosDiasHabilitados,
   foiCancelado,
   hoje,
   parsearData,
@@ -19,7 +20,7 @@ import { hospedar } from "../../../../pagina";
 import "../../../estilo.css";
 
 function ReservaDePassagem() {
-  const [tipo, setTipo] = useState<TipoDeViagem>("ida");
+  const [tipo, setTipo] = useState<TipoDeViagem>(TIPOS_DE_VIAGEM.ida);
   const [ida, setIda] = useState(hoje);
   const [volta, setVolta] = useState(hoje);
   const [dias, setDias] = useState("0");
@@ -31,13 +32,11 @@ function ReservaDePassagem() {
   useEffect(() => () => controlador.current?.abort(), []);
 
   // Os erros são derivados do estado a cada renderização.
-  const idaEVolta = tipo === "ida-e-volta";
+  const idaEVolta = tipo === TIPOS_DE_VIAGEM.idaEVolta;
   const erroIda = erroDaData(ida);
-  const erroVolta = idaEVolta ? erroDaData(volta) : null;
-  const erroOrdem = idaEVolta ? erroDaOrdem(ida, volta) : null;
-  const erroNaVolta = erroVolta ?? erroOrdem;
-  const erroDias = idaEVolta ? erroDosDias(ida, dias) : null;
-  const temErro = [erroIda, erroVolta, erroOrdem, erroDias].some(Boolean);
+  const erroNaVolta = erroDaVolta(idaEVolta, ida, volta);
+  const erroDias = erroDosDiasHabilitados(idaEVolta, ida, dias);
+  const temErro = [erroIda, erroNaVolta, erroDias].some(Boolean);
 
   // Com as duas datas válidas, a ida que passa da volta empurra a volta
   // para o dia seguinte, se ele couber no formato.
@@ -63,7 +62,7 @@ function ReservaDePassagem() {
   // O idaEVolta desta renderização ainda é o do tipo de antes.
   function tratarTipo(novoTipo: TipoDeViagem) {
     setTipo(novoTipo);
-    if (novoTipo === "ida-e-volta") recalcularDias(ida, volta);
+    if (novoTipo === TIPOS_DE_VIAGEM.idaEVolta) recalcularDias(ida, volta);
   }
 
   function tratarVolta(texto: string) {
@@ -107,8 +106,8 @@ function ReservaDePassagem() {
             value={tipo}
             onChange={(e) => tratarTipo(e.target.value as TipoDeViagem)}
           >
-            <option value="ida">Só ida</option>
-            <option value="ida-e-volta">Ida e volta</option>
+            <option value={TIPOS_DE_VIAGEM.ida}>Só ida</option>
+            <option value={TIPOS_DE_VIAGEM.idaEVolta}>Ida e volta</option>
           </select>
         </label>
 

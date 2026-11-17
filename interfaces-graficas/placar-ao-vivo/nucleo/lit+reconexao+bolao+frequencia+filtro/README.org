@@ -223,3 +223,22 @@ parênteses, o =tsc= e a conformidade (49 cenários) logo depois.
   distingue do =map=.
 - Se a especificação ganha um cenário para a navegação pelo resultado.
 - A leitura da marcação na integração anterior ao refazimento.
+
+* Mudança: os rótulos da pausa saem do domínio
+
+  Em 2026-11-17, a mesma troca da pasta da primeira rodada: os
+  literais "Pausar" e "Retomar" do ternário do botão de pausa passaram
+  a =ROTULOS.pausar= e =ROTULOS.retomar=. A receita, o que se fez e as
+  fontes estão em [[file:../lit/README.org][../lit/README.org]],
+  seção "Mudança: os rótulos da pausa saem do domínio". Conformidade
+  desta pasta: 49 de 49, e as capturas ficaram iguais às versionadas.
+
+* Mudança: o total do bolão sai do domínio
+
+  Em 2026-11-17, a mesma troca da pasta lit+reconexao+bolao: a soma
+  local do total passou a
+  =totalDoBolao(this.palpites, this.lotes.atual)=. A receita, o que se
+  fez e as fontes estão em
+  [[file:../lit+reconexao+bolao/README.org][../lit+reconexao+bolao/README.org]],
+  seção "Mudança: o total do bolão sai do domínio". Conformidade desta
+  pasta: 49 de 49, e as capturas ficaram iguais às versionadas.

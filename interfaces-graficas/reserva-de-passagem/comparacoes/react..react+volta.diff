@@ -10,11 +10,11 @@ index 78ae000..5443d7c 100644
    "type": "module",
    "description": "Reserva de Passagem em React (propagação por re-renderização)",
 diff --git a/react/src/main.tsx b/react+volta/src/main.tsx
-index 8c92172..fe2c9d3 100644
+index 93dcb0a..0ad35d0 100644
 --- a/react/src/main.tsx
 +++ b/react+volta/src/main.tsx
-@@ -8,6 +8,8 @@ import {
-   erroDaOrdem,
+@@ -9,6 +9,8 @@ import {
+   erroDaVolta,
    foiCancelado,
    hoje,
 +  parsearData,
@@ -22,9 +22,9 @@ index 8c92172..fe2c9d3 100644
    type TipoDeViagem,
  } from "../../../dominio";
  import { hospedar } from "../../../../pagina";
-@@ -32,6 +34,16 @@ function ReservaDePassagem() {
-   const erroNaVolta = erroVolta ?? erroOrdem;
-   const temErro = [erroIda, erroVolta, erroOrdem].some(Boolean);
+@@ -31,6 +33,16 @@ function ReservaDePassagem() {
+   const erroNaVolta = erroDaVolta(idaEVolta, ida, volta);
+   const temErro = [erroIda, erroNaVolta].some(Boolean);
  
 +  // Com as duas datas válidas, a ida que passa da volta empurra a volta
 +  // para o dia seguinte, se ele couber no formato.
@@ -39,7 +39,7 @@ index 8c92172..fe2c9d3 100644
    // O clique durante o envio é ignorado; editar não cancela o envio, e a
    // confirmação é da reserva que saiu.
    function reservar(evento: FormEvent) {
-@@ -73,7 +85,7 @@ function ReservaDePassagem() {
+@@ -72,7 +84,7 @@ function ReservaDePassagem() {
              placeholder="DD/MM/AAAA"
              value={ida}
              aria-invalid={Boolean(erroIda)}

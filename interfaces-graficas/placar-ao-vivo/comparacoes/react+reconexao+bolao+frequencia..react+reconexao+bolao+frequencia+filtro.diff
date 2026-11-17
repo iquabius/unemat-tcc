@@ -10,7 +10,7 @@ index 0191017..2bee5ce 100644
    "type": "module",
    "description": "Placar ao Vivo em React (propagação por re-renderização)",
 diff --git a/react+reconexao+bolao+frequencia/src/main.tsx b/react+reconexao+bolao+frequencia+filtro/src/main.tsx
-index 73628c4..fc67adc 100644
+index 0d606d4..d6cdb5d 100644
 --- a/react+reconexao+bolao+frequencia/src/main.tsx
 +++ b/react+reconexao+bolao+frequencia+filtro/src/main.tsx
 @@ -7,6 +7,7 @@ import {
@@ -21,12 +21,13 @@ index 73628c4..fc67adc 100644
    FREQUENCIAS,
    JOGOS,
    MENSAGENS,
-@@ -19,9 +20,11 @@ import {
+@@ -20,10 +21,12 @@ import {
    golsNovos,
    noPalpite,
    pedirFrequencia,
 +  pedirJogos,
    pontosDoBolao,
+   totalDoBolao,
 -  vizinho,
 +  vizinhoVisivel,
    type Gols,
@@ -34,7 +35,7 @@ index 73628c4..fc67adc 100644
    type Lote,
  } from "../../../dominio";
  import { hospedar } from "../../../../pagina";
-@@ -44,6 +47,11 @@ function PainelDePlacares() {
+@@ -46,6 +49,11 @@ function PainelDePlacares() {
    const [palpites, setPalpites] = useState<Record<string, Gols>>(() =>
      Object.fromEntries(JOGOS.map((jogo) => [jogo.codigo, jogo.palpite])),
    );
@@ -46,7 +47,7 @@ index 73628c4..fc67adc 100644
    // Os botões que o tratador do outro chama, para passar o foco.
    const anterior = useRef<HTMLButtonElement>(null);
    const proximo = useRef<HTMLButtonElement>(null);
-@@ -73,6 +81,9 @@ function PainelDePlacares() {
+@@ -75,6 +83,9 @@ function PainelDePlacares() {
    // limpeza o para só ao sair da tela.
    useEffect(() => iniciarRelogio(() => setAgora(Date.now())), []);
  
@@ -56,7 +57,7 @@ index 73628c4..fc67adc 100644
    // O Enter e o Espaço com o foco na linha a selecionam como o clique; o
    // preventDefault() impede o Espaço de rolar a página.
    function teclarNaLinha(evento: KeyboardEvent, codigo: string) {
-@@ -97,6 +108,19 @@ function PainelDePlacares() {
+@@ -99,6 +110,19 @@ function PainelDePlacares() {
      }));
    }
  
@@ -76,7 +77,7 @@ index 73628c4..fc67adc 100644
    // O botão com o foco que fica desabilitado passa o foco ao outro, para
    // quem usa o teclado não o perder na página.
    function andar(passo: -1 | 1) {
-@@ -104,11 +128,12 @@ function PainelDePlacares() {
+@@ -106,11 +130,12 @@ function PainelDePlacares() {
        passo < 0
          ? [anterior.current, proximo.current]
          : [proximo.current, anterior.current];
@@ -91,7 +92,7 @@ index 73628c4..fc67adc 100644
    }
  
    const situacao = pausado
-@@ -133,6 +158,16 @@ function PainelDePlacares() {
+@@ -131,6 +156,16 @@ function PainelDePlacares() {
          {situacao}
        </p>
        <p className="atualizacao">{formatarAtualizacao(chegada, agora)}</p>
@@ -108,7 +109,7 @@ index 73628c4..fc67adc 100644
        <table>
          <thead>
            <tr>
-@@ -144,7 +179,7 @@ function PainelDePlacares() {
+@@ -142,7 +177,7 @@ function PainelDePlacares() {
            </tr>
          </thead>
          <tbody>
@@ -117,7 +118,7 @@ index 73628c4..fc67adc 100644
              const placar = lotes.atual?.[jogo.codigo];
              const palpite = palpites[jogo.codigo];
              return (
-@@ -173,7 +208,7 @@ function PainelDePlacares() {
+@@ -171,7 +206,7 @@ function PainelDePlacares() {
            type="button"
            className="anterior"
            ref={anterior}
@@ -126,7 +127,7 @@ index 73628c4..fc67adc 100644
            onClick={() => andar(-1)}
          >
            <span aria-hidden="true">↑</span> Anterior
-@@ -182,7 +217,7 @@ function PainelDePlacares() {
+@@ -180,7 +215,7 @@ function PainelDePlacares() {
            type="button"
            className="proximo"
            ref={proximo}

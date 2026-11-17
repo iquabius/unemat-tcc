@@ -10,28 +10,29 @@ index a3a552f..588f4e3 100644
    "type": "module",
    "description": "Placar ao Vivo em Web Component (DOM puro, classe e callbacks)",
 diff --git a/web-component+reconexao/src/main.ts b/web-component+reconexao+bolao/src/main.ts
-index e6422f7..1345a0f 100644
+index 4cb743b..17a1434 100644
 --- a/web-component+reconexao/src/main.ts
 +++ b/web-component+reconexao+bolao/src/main.ts
-@@ -9,7 +9,9 @@ import {
+@@ -10,7 +10,10 @@ import {
    formatarTempo,
    golsNovos,
    noPalpite,
 +  pontosDoBolao,
++  totalDoBolao,
    vizinho,
 +  type Gols,
    type Lote,
  } from "../../../dominio";
  import { hospedar } from "../../../../pagina";
-@@ -40,6 +42,7 @@ const modelo = /* HTML */ `
+@@ -41,6 +44,7 @@ const modelo = /* HTML */ `
        </button>
      </div>
-     <button type="button" class="pausa">Pausar</button>
+     <button type="button" class="pausa">${ROTULOS.pausar}</button>
 +    <section class="bolao" aria-label="Bolão"></section>
      <section class="detalhe">
        <p class="detalhe-jogo"></p>
        <dl hidden>
-@@ -61,6 +64,7 @@ interface Celulas {
+@@ -62,6 +66,7 @@ interface Celulas {
    placar: HTMLTableCellElement;
    tempo: HTMLTableCellElement;
    golsNovos: HTMLTableCellElement;
@@ -39,7 +40,7 @@ index e6422f7..1345a0f 100644
  }
  
  class PainelDePlacares extends HTMLElement {
-@@ -73,6 +77,9 @@ class PainelDePlacares extends HTMLElement {
+@@ -74,6 +79,9 @@ class PainelDePlacares extends HTMLElement {
    private detalheDados!: HTMLDListElement;
    private detalheValores: HTMLElement[] = [];
    private celulas = new Map<string, Celulas>();
@@ -49,19 +50,19 @@ index e6422f7..1345a0f 100644
  
    // Estado da coordenação: a conexão aberta (nenhuma em pausa), os dois
    // últimos lotes, o atual e o anterior, que dão os gols novos da linha e
-@@ -85,6 +92,11 @@ class PainelDePlacares extends HTMLElement {
+@@ -86,6 +94,11 @@ class PainelDePlacares extends HTMLElement {
    // O código do jogo selecionado, nenhum na abertura: a seleção fica presa
    // ao jogo, e não à posição da linha.
    private selecionado?: string;
 +  // O palpite do bolão de cada jogo, pelo código: começa no do domínio, e
 +  // os campos do bolão o editam.
-+  private palpites = new Map<string, Gols>(
++  private palpites: Record<string, Gols> = Object.fromEntries(
 +    JOGOS.map((jogo) => [jogo.codigo, { ...jogo.palpite }]),
 +  );
  
    connectedCallback() {
      this.innerHTML = modelo;
-@@ -108,13 +120,14 @@ class PainelDePlacares extends HTMLElement {
+@@ -109,13 +122,14 @@ class PainelDePlacares extends HTMLElement {
          placar: celula(formatarPlacar(undefined)),
          tempo: celula(formatarTempo(undefined)),
          golsNovos: celula(golsNovos(undefined, undefined)),
@@ -77,7 +78,7 @@ index e6422f7..1345a0f 100644
        );
        // A linha entra na ordem do Tab, e o Enter e o Espaço a selecionam
        // como o clique; o preventDefault() impede o Espaço de rolar a
-@@ -132,6 +145,7 @@ class PainelDePlacares extends HTMLElement {
+@@ -133,6 +147,7 @@ class PainelDePlacares extends HTMLElement {
        this.celulas.set(jogo.codigo, celulas);
      }
  
@@ -85,7 +86,7 @@ index e6422f7..1345a0f 100644
      this.pausa.addEventListener("click", () => this.alternarPausa());
      this.anterior.addEventListener("click", () => this.andar(-1));
      this.proximo.addEventListener("click", () => this.andar(1));
-@@ -148,6 +162,69 @@ class PainelDePlacares extends HTMLElement {
+@@ -149,6 +164,68 @@ class PainelDePlacares extends HTMLElement {
      this.pararRelogio?.();
    }
  
@@ -100,7 +101,7 @@ index e6422f7..1345a0f 100644
 +        const campo = document.createElement("input");
 +        campo.type = "number";
 +        campo.min = "0";
-+        campo.value = String(this.palpites.get(jogo.codigo)![lado]);
++        campo.value = String(this.palpites[jogo.codigo][lado]);
 +        campo.setAttribute("aria-label", `${jogo.codigo}: gols do ${lado}`);
 +        campo.addEventListener("input", () =>
 +          this.editarPalpite(jogo.codigo, lado, campo),
@@ -126,7 +127,7 @@ index e6422f7..1345a0f 100644
 +    campo: HTMLInputElement,
 +  ) {
 +    const gols = Math.max(0, Math.trunc(Number(campo.value)) || 0);
-+    this.palpites.get(codigo)![lado] = gols;
++    this.palpites[codigo][lado] = gols;
 +    campo.value = String(gols);
 +    this.mostrarBolao();
 +    this.mostrarDetalhe();
@@ -135,9 +136,8 @@ index e6422f7..1345a0f 100644
 +  // Chamada a cada lote e a cada edição do palpite: os pontos, o palpite da
 +  // tabela e o destaque mudam pelos dois.
 +  private mostrarBolao() {
-+    let total = 0;
 +    for (const jogo of JOGOS) {
-+      const palpite = this.palpites.get(jogo.codigo)!;
++      const palpite = this.palpites[jogo.codigo];
 +      const placar = this.lotes.atual?.[jogo.codigo];
 +      const celulas = this.celulas.get(jogo.codigo)!;
 +      celulas.palpite.textContent = formatarPlacar(palpite);
@@ -147,15 +147,15 @@ index e6422f7..1345a0f 100644
 +      );
 +      const pontos = pontosDoBolao(palpite, placar);
 +      this.pontos.get(jogo.codigo)!.textContent = `${pontos} pontos`;
-+      total += pontos;
 +    }
++    const total = totalDoBolao(this.palpites, this.lotes.atual);
 +    this.total.textContent = `Total: ${total} pontos`;
 +  }
 +
    private conectar() {
      this.conexao = new EventSource(URL_COM_RECONEXAO);
      this.conexao.addEventListener("message", (mensagem) =>
-@@ -186,12 +263,12 @@ class PainelDePlacares extends HTMLElement {
+@@ -187,12 +264,12 @@ class PainelDePlacares extends HTMLElement {
          this.lotes.anterior?.[jogo.codigo],
          placar,
        );
@@ -169,12 +169,12 @@ index e6422f7..1345a0f 100644
    }
  
    private selecionar(codigo: string) {
-@@ -229,7 +306,7 @@ class PainelDePlacares extends HTMLElement {
+@@ -230,7 +307,7 @@ class PainelDePlacares extends HTMLElement {
        formatarPlacar(placar),
        formatarTempo(placar),
        golsNovos(this.lotes.anterior?.[jogo.codigo], placar),
 -      formatarPlacar(jogo.palpite),
-+      formatarPlacar(this.palpites.get(jogo.codigo)),
++      formatarPlacar(this.palpites[jogo.codigo]),
      ];
      valores.forEach((texto, i) => (this.detalheValores[i].textContent = texto));
    }

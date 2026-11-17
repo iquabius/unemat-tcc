@@ -2,10 +2,11 @@ import { createMemo, createSignal, onCleanup, Show } from "solid-js";
 import { render } from "solid-js/web";
 import {
   MENSAGENS,
+  TIPOS_DE_VIAGEM,
   confirmacaoDaReserva,
   enviarReserva,
   erroDaData,
-  erroDaOrdem,
+  erroDaVolta,
   foiCancelado,
   hoje,
   parsearData,
@@ -16,7 +17,7 @@ import { hospedar } from "../../../../pagina";
 import "../../../estilo.css";
 
 function ReservaDePassagem() {
-  const [tipo, setTipo] = createSignal<TipoDeViagem>("ida");
+  const [tipo, setTipo] = createSignal<TipoDeViagem>(TIPOS_DE_VIAGEM.ida);
   const [ida, setIda] = createSignal(hoje());
   const [volta, setVolta] = createSignal(hoje());
   const [situacao, setSituacao] = createSignal("");
@@ -28,18 +29,12 @@ function ReservaDePassagem() {
 
   // Cada erro é um valor derivado: recalcula só quando os sinais que ele lê
   // se alteram, e atualiza só os pontos da tela que o leem.
-  const idaEVolta = () => tipo() === "ida-e-volta";
+  const idaEVolta = () => tipo() === TIPOS_DE_VIAGEM.idaEVolta;
   const erroIda = createMemo(() => erroDaData(ida()));
-  const erroVolta = createMemo(() =>
-    idaEVolta() ? erroDaData(volta()) : null,
+  const erroNaVolta = createMemo(() =>
+    erroDaVolta(idaEVolta(), ida(), volta()),
   );
-  const erroOrdem = createMemo(() =>
-    idaEVolta() ? erroDaOrdem(ida(), volta()) : null,
-  );
-  const erroNaVolta = () => erroVolta() ?? erroOrdem();
-  const temErro = createMemo(() =>
-    [erroIda(), erroVolta(), erroOrdem()].some(Boolean),
-  );
+  const temErro = createMemo(() => [erroIda(), erroNaVolta()].some(Boolean));
 
   // Com as duas datas válidas, a ida que passa da volta empurra a volta
   // para o dia seguinte, se ele couber no formato.
@@ -80,8 +75,8 @@ function ReservaDePassagem() {
             value={tipo()}
             onChange={(e) => setTipo(e.currentTarget.value as TipoDeViagem)}
           >
-            <option value="ida">Só ida</option>
-            <option value="ida-e-volta">Ida e volta</option>
+            <option value={TIPOS_DE_VIAGEM.ida}>Só ida</option>
+            <option value={TIPOS_DE_VIAGEM.idaEVolta}>Ida e volta</option>
           </select>
         </label>
 

@@ -10,19 +10,19 @@ index 3fc4223..4d8d986 100644
    "type": "module",
    "description": "Placar ao Vivo em Solid (propagação granular, com signals)",
 diff --git a/solid/src/main.tsx b/solid+reconexao/src/main.tsx
-index 7983c87..6c2db7f 100644
+index 754f9d2..0107155 100644
 --- a/solid/src/main.tsx
 +++ b/solid+reconexao/src/main.tsx
-@@ -3,7 +3,7 @@ import { render } from "solid-js/web";
- import {
+@@ -4,7 +4,7 @@ import {
    JOGOS,
    MENSAGENS,
+   ROTULOS,
 -  URL_DOS_PLACARES,
 +  URL_COM_RECONEXAO,
    iniciarRelogio,
    lerLote,
    formatarAtualizacao,
-@@ -19,6 +19,8 @@ import "../../../estilo.css";
+@@ -20,6 +20,8 @@ import "../../../estilo.css";
  
  function PainelDePlacares() {
    const [pausado, setPausado] = createSignal(false);
@@ -31,7 +31,7 @@ index 7983c87..6c2db7f 100644
    // Os dois últimos lotes: o atual dá o placar, o anterior, os gols novos.
    const [lotes, setLotes] = createSignal<{ anterior?: Lote; atual?: Lote }>({});
    // A hora em que chegou o último lote e a do último tique do relógio.
-@@ -35,11 +37,18 @@ function PainelDePlacares() {
+@@ -36,11 +38,18 @@ function PainelDePlacares() {
    // conexão antes disso e quando o painel sai da tela.
    createEffect(() => {
      if (pausado()) return;
@@ -51,7 +51,7 @@ index 7983c87..6c2db7f 100644
      });
      onCleanup(() => conexao.close());
    });
-@@ -69,7 +78,13 @@ function PainelDePlacares() {
+@@ -70,7 +79,13 @@ function PainelDePlacares() {
    }
  
    const situacao = () =>
@@ -66,7 +66,7 @@ index 7983c87..6c2db7f 100644
    const jogoSelecionado = () =>
      JOGOS.find(({ codigo }) => codigo === selecionado());
  
-@@ -139,7 +154,11 @@ function PainelDePlacares() {
+@@ -140,7 +155,11 @@ function PainelDePlacares() {
        <button
          type="button"
          class="pausa"
@@ -77,5 +77,5 @@ index 7983c87..6c2db7f 100644
 +          setReconectando(false);
 +        }}
        >
-         {pausado() ? "Retomar" : "Pausar"}
+         {pausado() ? ROTULOS.retomar : ROTULOS.pausar}
        </button>

@@ -155,3 +155,23 @@ Nenhuma dentro da pasta.
   página; a abertura pede 1 s ao servidor (=pedirFrequencia(1);=, edição
   7), e a lista abre em 1 s. Nenhum cenário confere a sequência
   escolher, sair e voltar.
+
+* Mudança: os rótulos da pausa saem do domínio
+
+  Em 2026-11-17, a mesma troca da pasta da primeira rodada: os
+  literais "Pausar" e "Retomar" do esqueleto e do =alternarPausa=
+  passaram a =ROTULOS.pausar= e =ROTULOS.retomar=. A receita, o que se
+  fez e as fontes estão em
+  [[file:../web-component/README.org][../web-component/README.org]],
+  seção "Mudança: os rótulos da pausa saem do domínio". Conformidade
+  desta pasta: 44 de 44, e as capturas ficaram iguais às versionadas.
+
+* Mudança: o total do bolão sai do domínio
+
+  Em 2026-11-17, a mesma troca da pasta web-component+reconexao+bolao:
+  os palpites passaram do =Map= ao =Record=, e a soma local do total
+  passou a =totalDoBolao(this.palpites, this.lotes.atual)=. A receita, o
+  que se fez e as fontes estão em
+  [[file:../web-component+reconexao+bolao/README.org][../web-component+reconexao+bolao/README.org]],
+  seção "Mudança: o total do bolão sai do domínio". Conformidade desta
+  pasta: 44 de 44, e as capturas ficaram iguais às versionadas.

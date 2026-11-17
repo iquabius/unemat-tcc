@@ -3,6 +3,7 @@ import {
   FREQUENCIAS,
   JOGOS,
   MENSAGENS,
+  ROTULOS,
   URL_COM_FREQUENCIA,
   iniciarRelogio,
   lerLote,
@@ -14,6 +15,7 @@ import {
   pedirFrequencia,
   pedirJogos,
   pontosDoBolao,
+  totalDoBolao,
   vizinhoVisivel,
   type Gols,
   type Jogo,
@@ -48,7 +50,7 @@ const modelo = /* HTML */ `
         <span aria-hidden="true">↓</span> Próximo
       </button>
     </div>
-    <button type="button" class="pausa">Pausar</button>
+    <button type="button" class="pausa">${ROTULOS.pausar}</button>
     <label
       >Frequência
       <select class="frequencia"></select
@@ -105,7 +107,7 @@ class PainelDePlacares extends HTMLElement {
   private selecionado?: string;
   // O palpite do bolão de cada jogo, pelo código: começa no do domínio, e
   // os campos do bolão o editam.
-  private palpites = new Map<string, Gols>(
+  private palpites: Record<string, Gols> = Object.fromEntries(
     JOGOS.map((jogo) => [jogo.codigo, { ...jogo.palpite }]),
   );
   // Os jogos do resultado do filtro, todos na abertura, sem pedido, e a
@@ -226,7 +228,7 @@ class PainelDePlacares extends HTMLElement {
         const campo = document.createElement("input");
         campo.type = "number";
         campo.min = "0";
-        campo.value = String(this.palpites.get(jogo.codigo)![lado]);
+        campo.value = String(this.palpites[jogo.codigo][lado]);
         campo.setAttribute("aria-label", `${jogo.codigo}: gols do ${lado}`);
         campo.addEventListener("input", () =>
           this.editarPalpite(jogo.codigo, lado, campo),
@@ -252,7 +254,7 @@ class PainelDePlacares extends HTMLElement {
     campo: HTMLInputElement,
   ) {
     const gols = Math.max(0, Math.trunc(Number(campo.value)) || 0);
-    this.palpites.get(codigo)![lado] = gols;
+    this.palpites[codigo][lado] = gols;
     campo.value = String(gols);
     this.mostrarBolao();
     this.mostrarDetalhe();
@@ -261,9 +263,8 @@ class PainelDePlacares extends HTMLElement {
   // Chamada a cada lote e a cada edição do palpite: os pontos, o palpite da
   // tabela e o destaque mudam pelos dois.
   private mostrarBolao() {
-    let total = 0;
     for (const jogo of JOGOS) {
-      const palpite = this.palpites.get(jogo.codigo)!;
+      const palpite = this.palpites[jogo.codigo];
       const placar = this.lotes.atual?.[jogo.codigo];
       const celulas = this.celulas.get(jogo.codigo)!;
       celulas.palpite.textContent = formatarPlacar(palpite);
@@ -273,8 +274,8 @@ class PainelDePlacares extends HTMLElement {
       );
       const pontos = pontosDoBolao(palpite, placar);
       this.pontos.get(jogo.codigo)!.textContent = `${pontos} pontos`;
-      total += pontos;
     }
+    const total = totalDoBolao(this.palpites, this.lotes.atual);
     this.total.textContent = `Total: ${total} pontos`;
   }
 
@@ -296,11 +297,11 @@ class PainelDePlacares extends HTMLElement {
     if (this.conexao) {
       this.conexao.close();
       this.conexao = undefined;
-      this.pausa.textContent = "Retomar";
+      this.pausa.textContent = ROTULOS.retomar;
       this.situacao.textContent = MENSAGENS.pausado;
     } else {
       this.conectar();
-      this.pausa.textContent = "Pausar";
+      this.pausa.textContent = ROTULOS.pausar;
       this.situacao.textContent = this.lotes.atual ? "" : MENSAGENS.aguardando;
     }
   }
@@ -361,7 +362,7 @@ class PainelDePlacares extends HTMLElement {
       formatarPlacar(placar),
       formatarTempo(placar),
       golsNovos(this.lotes.anterior?.[jogo.codigo], placar),
-      formatarPlacar(this.palpites.get(jogo.codigo)),
+      formatarPlacar(this.palpites[jogo.codigo]),
     ];
     valores.forEach((texto, i) => (this.detalheValores[i].textContent = texto));
   }

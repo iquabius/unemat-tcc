@@ -184,3 +184,12 @@ que ficou falsa e o que a acusou. Entre parênteses, o resultado do
 
 - O mesmo caso da pausa do React, que a especificação não confere.
 - A guarda do =readyState=, como no Web Component.
+
+* Mudança: os rótulos da pausa saem do domínio
+
+  Em 2026-11-17, a mesma troca da pasta da primeira rodada: os
+  literais "Pausar" e "Retomar" do ternário do botão de pausa passaram
+  a =ROTULOS.pausar= e =ROTULOS.retomar=. A receita, o que se fez e as
+  fontes estão em [[file:../solid/README.org][../solid/README.org]],
+  seção "Mudança: os rótulos da pausa saem do domínio". Conformidade
+  desta pasta: 42 de 42, e as capturas ficaram iguais às versionadas.

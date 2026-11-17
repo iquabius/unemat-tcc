@@ -400,17 +400,24 @@ interface, que fica com a apresentação (seção "Especificação:
 OpenSpec").
 
 Na pasta copiada da versão anterior, por uma mudança entre rodadas ou
-por um passo da terceira rodada, o `README.org` registra só o que a
-criou: ele começa um arquivo novo, que aponta para o da anterior. Na
-primeira rodada, a pasta se edita no lugar, e o `README.org` ganha uma
-seção por mudança dentro da rodada, na ordem dos commits, com o título
-"Mudança: <o que muda>", e não "Passo", que no `GLOSSARY.md` é a
-passagem de uma implementação a outra. O arquivo não é notação: a
-contagem de linhas da concisão (ADR 0017, tcc-hlh7) e o script dos
-`.diff` das comparações (tcc-p5s6), quando forem escritos, o deixam de
-fora. As pastas feitas antes de 2026-11-10 nasceram sem
-ele, e a mudança seguinte que parte de uma delas o escreve na pasta
-dele.
+por um passo da terceira rodada, o `README.org` registra o que a criou,
+e não o da anterior: ele começa um arquivo novo, que aponta para o da
+anterior. Na primeira rodada, a pasta se edita no lugar, e o
+`README.org` ganha uma seção por mudança dentro da rodada, na ordem dos
+commits, com o título "Mudança: <o que muda>", e não "Passo", que no
+`GLOSSARY.md` é a passagem de uma implementação a outra. A mudança
+dentro da rodada que alcança também as pastas de versão as edita no
+lugar: a seção completa fica no `README.org` da primeira pasta que tem o
+código mudado, e o de cada pasta de versão ganha uma seção curta, com o
+mesmo título, que diz o que mudou ali e aponta para ela (decisão do
+autor de 2026-11-17). A seção curta não repete a receita, as fontes nem
+o resto do registro, que valem pela completa: é a exceção à cópia da
+receita em cada pasta da mudança (acima) e à lista do que o registro
+leva em toda pasta (abaixo). O arquivo não é notação: a contagem de
+linhas da concisão (ADR 0017, tcc-hlh7) e o script dos `.diff` das
+comparações (tcc-p5s6), quando forem escritos, o deixam de fora. As
+pastas feitas antes de 2026-11-10 nasceram sem ele, e a mudança seguinte
+que parte de uma delas o escreve na pasta dele.
 
 O que ele registra, em toda pasta:
 
@@ -471,6 +478,23 @@ as pastas da coluna `web-component-effect` vão precisar deles.
   `interfaces-graficas/openspec/specs/<interface>/` (seção acima) e um
   `README.org` com a apresentação. Regras de domínio compartilhadas pelas
   implementações web ficam num `dominio.ts` da interface.
+- O derivado sai da regra do domínio por um caminho que se escreve no
+  componente (ADR 0010, decisões do autor de 2026-11-16 e 2026-11-17). O
+  domínio guarda as funções e as tabelas de valores fixos; as que
+  nomeiam valores, como as mensagens, o rótulo que muda com o estado e
+  os tipos de viagem da Reserva, vão em objeto literal com `as const`, e
+  não em `enum` (TypeScript Handbook, *Enums*, "Objects vs Enums").
+  Entra no domínio, numa função, a regra que a especificação dá, para se
+  escrever num lugar só, como "O total soma os pontos dos quatro jogos"
+  do bolão e o requisito "Campo desabilitado não conta" da Reserva; a
+  função que só daria nome a um `!`, a um `===` ou a um `.some(Boolean)`
+  não entra. A escolha entre os valores pelo estado
+  (`MENSAGENS[situacao]`), a conversão do resultado para a tela (o
+  `!podeEntrar(...)` do `disabled`, `vizinho(...) === undefined`, a
+  classe do alerta) e a junção de resultados já calculados se escrevem
+  no componente, e o rótulo fixo de um controle fica na marcação. O
+  `contrato.md` do Login, do Placar ao Vivo e da Reserva de Passagem
+  diz, no Derivado, de que regra sai cada derivado.
 - As escolhas de projeto seguem um contrato de responsabilidades comum
   às tecnologias da interface, fixado antes da leitura da primeira
   rodada e mantido depois de cada mudança da segunda (ADR 0048): quem
@@ -541,16 +565,34 @@ as pastas da coluna `web-component-effect` vão precisar deles.
   montagem cria e põe no contêiner da página comum (item acima). A tela
   muda por `textContent`,
   atributos e `hidden` nos nós já montados, e a coleção que muda se
-  esvazia e se remonta (`replaceChildren`); quando uma regra de
-  `display` do `estilo.css` venceria o `hidden`, o mesmo arquivo traz
-  `[hidden] { display: none !important; }`, como o da Busca, que saiu em
-  2026-11-09 (ADR 0002). Nenhum dado
+  altera no lugar: a linha nova entra por `append`, a que sai, por
+  `remove()`, e a que se move, por `insertBefore`, como no Contador, e
+  a que o filtro tira da vista ganha `hidden`, como no Placar ao Vivo;
+  quando uma regra de `display` do `estilo.css` venceria o `hidden`, o
+  mesmo arquivo traz a regra `[hidden]` com
+  `display: none !important`, como o do Placar ao Vivo. Nenhum dado
   entra no `innerHTML`: o texto vai por `textContent`, e o tratador de
   um item, por `addEventListener` no elemento criado, e não por
   delegação com `data-*`. É a forma mais comum em programas reais sem
-  biblioteca (`docs/plataformas/web.md`, seção "Como Web Components sem
-  biblioteca montam a tela"), e o ADR 0037 diz as alternativas e o
-  custo.
+  biblioteca, salvo a coleção que muda, que neles se esvazia e se
+  remonta (`replaceChildren`) (`docs/plataformas/web.md`, seção "Como
+  Web Components sem biblioteca montam a tela"), e o ADR 0037 diz as
+  alternativas e o custo. A constante `as const` do domínio, que não vem do usuário nem
+  do servidor, não é dado, e entra de um de dois modos, conforme o
+  que o esqueleto escreve (decisões do autor de 2026-11-17):
+  - o que o esqueleto já escreve, como o rótulo de um controle ao
+    lado dos rótulos fixos ("Anterior", "Próximo") ou o `value` de
+    uma opção, entra por `${...}`:
+    `<button type="button" class="pausa">${ROTULOS.pausar}</button>`,
+    no Placar, e `<option value="${TIPOS_DE_VIAGEM.ida}">`, na
+    Reserva;
+  - o que fica vazio no esqueleto, como a mensagem da região de
+    status, entra pelo `textContent` que o `connectedCallback`
+    escreve, como as que os tratadores escrevem depois:
+    `this.situacao.textContent = MENSAGENS.aguardando;`, no Placar, e
+    `MENSAGENS.desconectado`, no Login.
+
+  As partes repetidas seguem a regra do começo deste item.
 - No Lit (`<interface>/nucleo/lit/`), a implementação é a do Web
   Component da interface em tudo que não é a ligação do estado com a tela
   e a cópia do dado (decisões do autor em 2026-10-25, tcc-cp6c e

@@ -10,11 +10,11 @@ index 1f10ac8..85fc0f7 100644
    "type": "module",
    "description": "Reserva de Passagem em Lit (propagação por re-renderização sobre o Web Component)",
 diff --git a/lit/src/main.ts b/lit+volta/src/main.ts
-index 32c08d5..5f574bc 100644
+index aa7206e..e7a9d81 100644
 --- a/lit/src/main.ts
 +++ b/lit+volta/src/main.ts
-@@ -8,6 +8,8 @@ import {
-   erroDaOrdem,
+@@ -9,6 +9,8 @@ import {
+   erroDaVolta,
    foiCancelado,
    hoje,
 +  parsearData,
@@ -22,7 +22,7 @@ index 32c08d5..5f574bc 100644
    type TipoDeViagem,
  } from "../../../dominio";
  import { hospedar } from "../../../../pagina";
-@@ -53,6 +55,17 @@ class ReservaDePassagem extends LitElement {
+@@ -54,6 +56,17 @@ class ReservaDePassagem extends LitElement {
        .finally(() => (this.controlador = undefined));
    }
  
@@ -32,7 +32,7 @@ index 32c08d5..5f574bc 100644
 +    this.ida = (evento.target as HTMLInputElement).value;
 +    const dataDeIda = parsearData(this.ida);
 +    const dataDeVolta = parsearData(this.volta);
-+    const idaEVolta = this.tipo === "ida-e-volta";
++    const idaEVolta = this.tipo === TIPOS_DE_VIAGEM.idaEVolta;
 +    if (idaEVolta && dataDeIda && dataDeVolta && dataDeIda > dataDeVolta)
 +      this.volta = somarDias(dataDeIda, 1) ?? this.volta;
 +  }
@@ -40,7 +40,7 @@ index 32c08d5..5f574bc 100644
    // Revalida o formulário inteiro a cada render(): mostra os erros e
    // habilita o botão só se não houver erro nenhum.
    override render() {
-@@ -86,8 +99,7 @@ class ReservaDePassagem extends LitElement {
+@@ -85,8 +98,7 @@ class ReservaDePassagem extends LitElement {
                placeholder="DD/MM/AAAA"
                .value=${this.ida}
                aria-invalid=${erroIda ? "true" : "false"}

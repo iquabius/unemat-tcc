@@ -4,6 +4,7 @@ import {
   FREQUENCIAS,
   JOGOS,
   MENSAGENS,
+  ROTULOS,
   URL_COM_FREQUENCIA,
   iniciarRelogio,
   lerLote,
@@ -14,6 +15,7 @@ import {
   noPalpite,
   pedirFrequencia,
   pontosDoBolao,
+  totalDoBolao,
   vizinho,
   type Gols,
   type Lote,
@@ -109,12 +111,7 @@ function PainelDePlacares() {
         : lotes().atual
           ? ""
           : MENSAGENS.aguardando;
-  const total = () =>
-    JOGOS.reduce(
-      (soma, { codigo }) =>
-        soma + pontosDoBolao(palpites()[codigo], lotes().atual?.[codigo]),
-      0,
-    );
+  const total = () => totalDoBolao(palpites(), lotes().atual);
   const jogoSelecionado = () =>
     JOGOS.find(({ codigo }) => codigo === selecionado());
 
@@ -195,7 +192,7 @@ function PainelDePlacares() {
           setReconectando(false);
         }}
       >
-        {pausado() ? "Retomar" : "Pausar"}
+        {pausado() ? ROTULOS.retomar : ROTULOS.pausar}
       </button>
       {/* A escolha vai ao servidor num pedido à parte, e a conexão
           continua: a lista guarda o valor dela, fora do estado. */}

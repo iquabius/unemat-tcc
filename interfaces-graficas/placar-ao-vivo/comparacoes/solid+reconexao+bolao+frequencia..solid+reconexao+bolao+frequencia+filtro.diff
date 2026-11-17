@@ -10,7 +10,7 @@ index 6e91bf0..9bd15a8 100644
    "type": "module",
    "description": "Placar ao Vivo em Solid (propagação granular, com signals)",
 diff --git a/solid+reconexao+bolao+frequencia/src/main.tsx b/solid+reconexao+bolao+frequencia+filtro/src/main.tsx
-index 45ba934..f2911c3 100644
+index eddc99b..4bcf902 100644
 --- a/solid+reconexao+bolao+frequencia/src/main.tsx
 +++ b/solid+reconexao+bolao+frequencia+filtro/src/main.tsx
 @@ -1,6 +1,7 @@
@@ -21,12 +21,13 @@ index 45ba934..f2911c3 100644
    FREQUENCIAS,
    JOGOS,
    MENSAGENS,
-@@ -13,9 +14,11 @@ import {
+@@ -14,10 +15,12 @@ import {
    golsNovos,
    noPalpite,
    pedirFrequencia,
 +  pedirJogos,
    pontosDoBolao,
+   totalDoBolao,
 -  vizinho,
 +  vizinhoVisivel,
    type Gols,
@@ -34,7 +35,7 @@ index 45ba934..f2911c3 100644
    type Lote,
  } from "../../../dominio";
  import { hospedar } from "../../../../pagina";
-@@ -38,6 +41,12 @@ function PainelDePlacares() {
+@@ -40,6 +43,12 @@ function PainelDePlacares() {
    const [palpites, setPalpites] = createSignal<Record<string, Gols>>(
      Object.fromEntries(JOGOS.map((jogo) => [jogo.codigo, jogo.palpite])),
    );
@@ -47,7 +48,7 @@ index 45ba934..f2911c3 100644
    // Os botões que o tratador do outro chama, para passar o foco.
    let anterior!: HTMLButtonElement;
    let proximo!: HTMLButtonElement;
-@@ -68,6 +77,9 @@ function PainelDePlacares() {
+@@ -70,6 +79,9 @@ function PainelDePlacares() {
    // onCleanup o para só quando o painel sai da tela.
    onCleanup(iniciarRelogio(() => setAgora(Date.now())));
  
@@ -57,7 +58,7 @@ index 45ba934..f2911c3 100644
    // O Enter e o Espaço com o foco na linha a selecionam como o clique; o
    // preventDefault() impede o Espaço de rolar a página.
    function teclarNaLinha(evento: KeyboardEvent, codigo: string) {
-@@ -89,16 +101,29 @@ function PainelDePlacares() {
+@@ -91,16 +103,29 @@ function PainelDePlacares() {
      }));
    }
  
@@ -89,7 +90,7 @@ index 45ba934..f2911c3 100644
    }
  
    const situacao = () =>
-@@ -124,6 +149,16 @@ function PainelDePlacares() {
+@@ -121,6 +146,16 @@ function PainelDePlacares() {
          {situacao()}
        </p>
        <p class="atualizacao">{formatarAtualizacao(chegada(), agora())}</p>
@@ -106,7 +107,7 @@ index 45ba934..f2911c3 100644
        <table>
          <thead>
            <tr>
-@@ -135,7 +170,7 @@ function PainelDePlacares() {
+@@ -132,7 +167,7 @@ function PainelDePlacares() {
            </tr>
          </thead>
          <tbody>
@@ -115,7 +116,7 @@ index 45ba934..f2911c3 100644
              {(jogo) => {
                const placar = () => lotes().atual?.[jogo.codigo];
                return (
-@@ -171,7 +206,7 @@ function PainelDePlacares() {
+@@ -168,7 +203,7 @@ function PainelDePlacares() {
            type="button"
            class="anterior"
            ref={anterior}
@@ -124,7 +125,7 @@ index 45ba934..f2911c3 100644
            onClick={() => andar(-1)}
          >
            <span aria-hidden="true">↑</span> Anterior
-@@ -180,7 +215,7 @@ function PainelDePlacares() {
+@@ -177,7 +212,7 @@ function PainelDePlacares() {
            type="button"
            class="proximo"
            ref={proximo}

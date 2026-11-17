@@ -4,6 +4,7 @@ import { live } from "lit/directives/live.js";
 import {
   JOGOS,
   MENSAGENS,
+  ROTULOS,
   URL_COM_RECONEXAO,
   iniciarRelogio,
   lerLote,
@@ -13,6 +14,7 @@ import {
   golsNovos,
   noPalpite,
   pontosDoBolao,
+  totalDoBolao,
   vizinho,
   type Gols,
   type Lote,
@@ -143,11 +145,7 @@ class PainelDePlacares extends LitElement {
         : this.lotes.atual
           ? ""
           : MENSAGENS.aguardando;
-    const total = JOGOS.reduce(
-      (soma, { codigo }) =>
-        soma + pontosDoBolao(this.palpites[codigo], this.lotes.atual?.[codigo]),
-      0,
-    );
+    const total = totalDoBolao(this.palpites, this.lotes.atual);
     const jogoSelecionado = JOGOS.find(
       ({ codigo }) => codigo === this.selecionado,
     );
@@ -222,7 +220,7 @@ class PainelDePlacares extends LitElement {
           </button>
         </div>
         <button type="button" class="pausa" @click=${this.alternarPausa}>
-          ${this.pausado ? "Retomar" : "Pausar"}
+          ${this.pausado ? ROTULOS.retomar : ROTULOS.pausar}
         </button>
         <section class="bolao" aria-label="Bolão">
           ${JOGOS.map(

@@ -10,7 +10,7 @@ index ae2e80c..742dce0 100644
    "type": "module",
    "description": "Placar ao Vivo em Web Component (DOM puro, classe e callbacks)",
 diff --git a/web-component/src/main.ts b/web-component+filtro/src/main.ts
-index 832bf33..17ac026 100644
+index 7655b4d..d4ae6e6 100644
 --- a/web-component/src/main.ts
 +++ b/web-component+filtro/src/main.ts
 @@ -1,4 +1,5 @@
@@ -18,8 +18,8 @@ index 832bf33..17ac026 100644
 +  ESPERA_FILTRO_MS,
    JOGOS,
    MENSAGENS,
-   URL_DOS_PLACARES,
-@@ -9,7 +10,9 @@ import {
+   ROTULOS,
+@@ -10,7 +11,9 @@ import {
    formatarTempo,
    golsNovos,
    noPalpite,
@@ -30,7 +30,7 @@ index 832bf33..17ac026 100644
    type Lote,
  } from "../../../dominio";
  import { hospedar } from "../../../../pagina";
-@@ -19,6 +22,8 @@ const modelo = /* HTML */ `
+@@ -20,6 +23,8 @@ const modelo = /* HTML */ `
    <section class="painel">
      <p class="situacao" role="status"></p>
      <p class="atualizacao"></p>
@@ -39,7 +39,7 @@ index 832bf33..17ac026 100644
      <table>
        <thead>
          <tr>
-@@ -85,6 +90,10 @@ class PainelDePlacares extends HTMLElement {
+@@ -86,6 +91,10 @@ class PainelDePlacares extends HTMLElement {
    // O código do jogo selecionado, nenhum na abertura: a seleção fica presa
    // ao jogo, e não à posição da linha.
    private selecionado?: string;
@@ -50,7 +50,7 @@ index 832bf33..17ac026 100644
  
    connectedCallback() {
      this.innerHTML = modelo;
-@@ -132,6 +141,8 @@ class PainelDePlacares extends HTMLElement {
+@@ -133,6 +142,8 @@ class PainelDePlacares extends HTMLElement {
        this.celulas.set(jogo.codigo, celulas);
      }
  
@@ -59,7 +59,7 @@ index 832bf33..17ac026 100644
      this.pausa.addEventListener("click", () => this.alternarPausa());
      this.anterior.addEventListener("click", () => this.andar(-1));
      this.proximo.addEventListener("click", () => this.andar(1));
-@@ -144,10 +155,34 @@ class PainelDePlacares extends HTMLElement {
+@@ -145,10 +156,34 @@ class PainelDePlacares extends HTMLElement {
    // Sem isto, o servidor continua mandando lotes, e o relógio continua
    // batendo, para um painel fora da página.
    disconnectedCallback() {
@@ -94,7 +94,7 @@ index 832bf33..17ac026 100644
    private conectar() {
      this.conexao = new EventSource(URL_DOS_PLACARES);
      this.conexao.addEventListener("message", (mensagem) =>
-@@ -187,14 +222,15 @@ class PainelDePlacares extends HTMLElement {
+@@ -188,14 +223,15 @@ class PainelDePlacares extends HTMLElement {
      this.mostrarDetalhe();
    }
  
@@ -113,7 +113,7 @@ index 832bf33..17ac026 100644
      this.mostrarDetalhe();
    }
  
-@@ -203,11 +239,12 @@ class PainelDePlacares extends HTMLElement {
+@@ -204,11 +240,12 @@ class PainelDePlacares extends HTMLElement {
    private andar(passo: -1 | 1) {
      const [botao, outro] =
        passo < 0 ? [this.anterior, this.proximo] : [this.proximo, this.anterior];

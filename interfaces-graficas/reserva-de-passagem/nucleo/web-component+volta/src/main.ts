@@ -1,9 +1,10 @@
 import {
   MENSAGENS,
+  TIPOS_DE_VIAGEM,
   confirmacaoDaReserva,
   enviarReserva,
   erroDaData,
-  erroDaOrdem,
+  erroDaVolta,
   foiCancelado,
   hoje,
   parsearData,
@@ -19,8 +20,8 @@ const modelo = /* HTML */ `
       <label>
         Tipo de viagem
         <select name="tipo">
-          <option value="ida">Só ida</option>
-          <option value="ida-e-volta">Ida e volta</option>
+          <option value="${TIPOS_DE_VIAGEM.ida}">Só ida</option>
+          <option value="${TIPOS_DE_VIAGEM.idaEVolta}">Ida e volta</option>
         </select>
       </label>
 
@@ -99,7 +100,7 @@ class ReservaDePassagem extends HTMLElement {
   }
 
   private tratarMudancaDeTipo() {
-    this.campos.volta.disabled = this.tipo.value !== "ida-e-volta";
+    this.campos.volta.disabled = this.tipo.value !== TIPOS_DE_VIAGEM.idaEVolta;
     this.validar();
   }
 
@@ -132,14 +133,11 @@ class ReservaDePassagem extends HTMLElement {
     const { ida, volta } = this.campos;
     const idaEVolta = !volta.disabled;
     const erroIda = erroDaData(ida.value);
-    const erroVolta = idaEVolta ? erroDaData(volta.value) : null;
-    const erroOrdem = idaEVolta ? erroDaOrdem(ida.value, volta.value) : null;
+    const erroNaVolta = erroDaVolta(idaEVolta, ida.value, volta.value);
 
     this.mostrarErro("ida", erroIda);
-    this.mostrarErro("volta", erroVolta ?? erroOrdem);
-    this.botaoDeReservar.disabled = [erroIda, erroVolta, erroOrdem].some(
-      Boolean,
-    );
+    this.mostrarErro("volta", erroNaVolta);
+    this.botaoDeReservar.disabled = [erroIda, erroNaVolta].some(Boolean);
   }
 
   private mostrarErro(campo: Campo, erro: string | null) {

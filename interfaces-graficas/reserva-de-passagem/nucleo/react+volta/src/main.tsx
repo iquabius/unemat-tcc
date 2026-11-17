@@ -2,10 +2,11 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import { createRoot } from "react-dom/client";
 import {
   MENSAGENS,
+  TIPOS_DE_VIAGEM,
   confirmacaoDaReserva,
   enviarReserva,
   erroDaData,
-  erroDaOrdem,
+  erroDaVolta,
   foiCancelado,
   hoje,
   parsearData,
@@ -16,7 +17,7 @@ import { hospedar } from "../../../../pagina";
 import "../../../estilo.css";
 
 function ReservaDePassagem() {
-  const [tipo, setTipo] = useState<TipoDeViagem>("ida");
+  const [tipo, setTipo] = useState<TipoDeViagem>(TIPOS_DE_VIAGEM.ida);
   const [ida, setIda] = useState(hoje);
   const [volta, setVolta] = useState(hoje);
   const [situacao, setSituacao] = useState("");
@@ -27,12 +28,10 @@ function ReservaDePassagem() {
   useEffect(() => () => controlador.current?.abort(), []);
 
   // Os erros são derivados do estado a cada renderização.
-  const idaEVolta = tipo === "ida-e-volta";
+  const idaEVolta = tipo === TIPOS_DE_VIAGEM.idaEVolta;
   const erroIda = erroDaData(ida);
-  const erroVolta = idaEVolta ? erroDaData(volta) : null;
-  const erroOrdem = idaEVolta ? erroDaOrdem(ida, volta) : null;
-  const erroNaVolta = erroVolta ?? erroOrdem;
-  const temErro = [erroIda, erroVolta, erroOrdem].some(Boolean);
+  const erroNaVolta = erroDaVolta(idaEVolta, ida, volta);
+  const temErro = [erroIda, erroNaVolta].some(Boolean);
 
   // Com as duas datas válidas, a ida que passa da volta empurra a volta
   // para o dia seguinte, se ele couber no formato.
@@ -73,8 +72,8 @@ function ReservaDePassagem() {
             value={tipo}
             onChange={(e) => setTipo(e.target.value as TipoDeViagem)}
           >
-            <option value="ida">Só ida</option>
-            <option value="ida-e-volta">Ida e volta</option>
+            <option value={TIPOS_DE_VIAGEM.ida}>Só ida</option>
+            <option value={TIPOS_DE_VIAGEM.idaEVolta}>Ida e volta</option>
           </select>
         </label>
 

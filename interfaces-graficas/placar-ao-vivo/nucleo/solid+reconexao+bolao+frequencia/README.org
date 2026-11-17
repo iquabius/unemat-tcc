@@ -146,3 +146,21 @@ novo.
 O mesmo do Web Component: a abertura pede 1 s ao servidor
 (=pedirFrequencia(1);=, edição 6), e a lista abre em 1 s. Nenhum
 cenário confere a sequência escolher, sair e voltar.
+
+* Mudança: os rótulos da pausa saem do domínio
+
+  Em 2026-11-17, a mesma troca da pasta da primeira rodada: os
+  literais "Pausar" e "Retomar" do ternário do botão de pausa passaram
+  a =ROTULOS.pausar= e =ROTULOS.retomar=. A receita, o que se fez e as
+  fontes estão em [[file:../solid/README.org][../solid/README.org]],
+  seção "Mudança: os rótulos da pausa saem do domínio". Conformidade
+  desta pasta: 44 de 44, e as capturas ficaram iguais às versionadas.
+
+* Mudança: o total do bolão sai do domínio
+
+  Em 2026-11-17, a mesma troca da pasta solid+reconexao+bolao: a soma
+  local do total passou a =totalDoBolao(palpites(), lotes().atual)=. A
+  receita, o que se fez e as fontes estão em
+  [[file:../solid+reconexao+bolao/README.org][../solid+reconexao+bolao/README.org]],
+  seção "Mudança: o total do bolão sai do domínio". Conformidade desta
+  pasta: 44 de 44, e as capturas ficaram iguais às versionadas.

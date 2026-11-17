@@ -27,7 +27,9 @@ conexão.
 - **React**: `useState` para os cinco.
 - **Solid**: *signals* para os cinco.
 
-No bolão, o painel deve guardar os palpites editados por código de jogo.
+No bolão, o painel deve guardar os palpites editados por código de jogo,
+num `Record<string, Gols>` indexado pelo código, a forma do `Palpites`
+do domínio, como o lote, e não num `Map` (ADR 0048).
 Com filtro, guarda os jogos que o último pedido devolveu.
 
 ## Derivado
@@ -35,12 +37,25 @@ Com filtro, guarda os jogos que o último pedido devolveu.
 A situação, o texto do "Atualizado há", o placar, o tempo, os gols novos,
 o alerta do palpite, o texto do botão de pausa, a marca da linha
 selecionada, o painel de detalhe e o "disabled" do "Anterior" e do
-"Próximo" devem sair do estado a cada atualização da tela, pelas funções
-do domínio. A tabela e o painel de detalhe leem o mesmo código
-selecionado, sem cópia do jogo.
+"Próximo" devem sair do estado a cada atualização da tela, pela regra
+do domínio, e o caminho do estado até a tela se escreve no componente
+(ADR 0010). A situação sai da tabela `MENSAGENS`, ou fica vazia,
+escolhida pela pausa,
+pela reconexão e pela existência de um lote; o "Atualizado há", o
+placar, o tempo e os gols novos, das funções `formatarAtualizacao`,
+`formatarPlacar`, `formatarTempo` e `golsNovos`; o alerta, de
+`noPalpite`, convertido em classe; o texto do botão, da tabela
+`ROTULOS`, escolhido pela pausa; a marca da linha, da
+comparação do código dela com o selecionado; o painel de detalhe, do
+jogo que a busca pelo código selecionado acha em `JOGOS`, com os valores
+pelas mesmas funções do domínio; e o "disabled" do "Anterior" e do
+"Próximo", de `vizinho` (com filtro, de `vizinhoVisivel`): sem vizinho,
+o botão fica desabilitado. A tabela e o painel de detalhe leem o mesmo
+código selecionado, sem cópia do jogo.
 
 Os pontos de cada jogo e o total do bolão devem derivar do palpite e
-do lote atual.
+do lote atual: os pontos, de `pontosDoBolao`, e o total, de
+`totalDoBolao`, com o texto em volta do número escrito na tela.
 
 - **Web Component**: cada tratador escreve na tela o derivado que o
   evento dele muda, pelas mesmas funções do domínio, e não há uma

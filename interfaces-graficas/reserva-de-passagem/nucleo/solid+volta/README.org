@@ -155,3 +155,22 @@ edição de formatação.
 * Para o autor confirmar
 
 - Nada além do que o registro do Web Component já pede.
+
+* Mudança: o tipo da viagem sai do domínio
+
+  Em 2026-11-17, a mesma troca da pasta da primeira rodada: os
+  literais "ida" e "ida-e-volta" do tipo da viagem passaram a
+  =TIPOS_DE_VIAGEM.ida= e =TIPOS_DE_VIAGEM.idaEVolta=. A receita, o que
+  se fez e as fontes estão em
+  [[file:../solid/README.org][../solid/README.org]], seção
+  "Mudança: o tipo da viagem sai do domínio". Conformidade desta pasta:
+  28 de 28, e as capturas ficaram iguais às versionadas.
+
+* Mudança: o erro da volta e o de Dias saem do domínio
+
+  Em 2026-11-17, a mesma troca da pasta da primeira rodada: o erro da
+  volta passou a =erroDaVolta=, do =dominio.ts=; sem duração, esta pasta
+  não tem o erro de Dias. A receita, o que se fez e o que o teste pegou
+  estão em [[file:../solid/README.org][../solid/README.org]], seção
+  "Mudança: o erro da volta e o de Dias saem do domínio". Conformidade
+  desta pasta: 28 de 28, e as capturas ficaram iguais às versionadas.

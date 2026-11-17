@@ -2,7 +2,14 @@
 // iguais em todas as implementações web. Nada aqui depende de interface: cada
 // implementação decide quando chamar.
 
-export type TipoDeViagem = "ida" | "ida-e-volta";
+/** Os tipos de viagem, o valor de cada opção do campo do tipo. */
+export const TIPOS_DE_VIAGEM = {
+  ida: "ida",
+  idaEVolta: "ida-e-volta",
+} as const;
+
+export type TipoDeViagem =
+  (typeof TIPOS_DE_VIAGEM)[keyof typeof TIPOS_DE_VIAGEM];
 
 export interface Reserva {
   tipo: TipoDeViagem;
@@ -100,9 +107,32 @@ export function erroDaOrdem(ida: string, volta: string): string | null {
   return dataDeVolta < dataDeIda ? "A volta não pode ser antes da ida." : null;
 }
 
+/**
+ * Erro da volta: o da data e, com ela válida, o da ordem; `null` com o
+ * campo desabilitado, que não conta.
+ */
+export function erroDaVolta(
+  habilitada: boolean,
+  ida: string,
+  volta: string,
+): string | null {
+  if (!habilitada) return null;
+  return erroDaData(volta) ?? erroDaOrdem(ida, volta);
+}
+
+/** Erro de Dias; `null` com o campo desabilitado, que não conta. */
+export function erroDosDiasHabilitados(
+  habilitado: boolean,
+  ida: string,
+  dias: string,
+): string | null {
+  if (!habilitado) return null;
+  return erroDosDias(ida, dias);
+}
+
 export function confirmacaoDaReserva(reserva: Reserva): string {
   const { tipo, ida, volta } = reserva;
-  return tipo === "ida"
+  return tipo === TIPOS_DE_VIAGEM.ida
     ? `Você reservou uma passagem só de ida para ${ida}.`
     : `Você reservou passagens de ida e volta: ida em ${ida} e volta em ${volta}.`;
 }

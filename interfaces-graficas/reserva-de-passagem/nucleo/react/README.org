@@ -1,0 +1,124 @@
+#+TITLE: Reserva de Passagem, React: registro das mudanças
+
+Registro das mudanças desta pasta na primeira rodada, uma seção por
+mudança, na ordem dos commits, pela regra de
+=interfaces-graficas/AGENTS.md=, seção "Receita, fontes e registro de
+cada mudança". O código anterior da pasta é de antes da regra e não tem
+registro.
+
+* Ambiente
+
+  - Agente: Claude Code, no Opus 5.5 com esforço médio, sem servidor de
+    linguagem: os erros de tipo vêm só do =tsc= do build.
+  - TypeScript 6.0.3, Vite 8.3.1, Vitest 5.0.5 e Playwright 1.63.0, do
+    =interfaces-graficas/package-lock.json=; Node 24.21.0.
+
+* Mudança: o tipo da viagem sai do domínio
+
+  Em 2026-11-17, os literais "ida" e "ida-e-volta" do tipo da viagem
+  passaram à tabela =TIPOS_DE_VIAGEM= do =dominio.ts=, pela decisão do
+  autor de 2026-11-16 que o ADR 0010 registra: os valores fixos vêm do
+  domínio, numa tabela em objeto literal com =as const=, e a
+  comparação com o tipo continua no componente. As duas pastas de
+  versão desta tecnologia tiveram a mesma mudança e apontam para esta
+  seção.
+
+** Receita
+
+   Igual nas quatro tecnologias e nas três pastas de cada uma: o
+   =import= do domínio ganha =TIPOS_DE_VIAGEM=; cada literal do tipo da
+   viagem, no estado inicial, nas comparações e no =value= das opções,
+   dá lugar a =TIPOS_DE_VIAGEM.ida= ou =TIPOS_DE_VIAGEM.idaEVolta=; os
+   nomes dos campos, como o "ida" de =name="ida"=, ficam; a tela não
+   muda. Os cenários "1 volta começa desabilitada", "3 volta habilitada"
+   e "6 volta desabilitada não conta" a conferem; os passos são o
+   =import=, as trocas, e a conformidade e as capturas, que não mudam.
+
+   Desvio: esta receita se escreveu depois da troca no Web Component, a
+   primeira tecnologia: a troca, mecânica, se fez logo por um script,
+   com o plano na pergunta ao autor e no próprio script, e o registro da
+   pasta, a receita junto, veio depois.
+
+** O que se fez
+
+   Aqui, as trocas são quatro: o estado inicial,
+   =useState<TipoDeViagem>(TIPOS_DE_VIAGEM.ida)=, a comparação,
+   =const idaEVolta = tipo === TIPOS_DE_VIAGEM.idaEVolta;=, e o =value=
+   das duas opções no JSX, =<option value={TIPOS_DE_VIAGEM.ida}>=. A troca
+   se fez por um script, igual nas três pastas, seguido do Prettier.
+   Conformidade: 22 de 22, e as capturas ficaram iguais às versionadas.
+
+** Fontes
+
+   - TypeScript Handbook, "Enums", seção "Objects vs Enums",
+     [[https://www.typescriptlang.org/docs/handbook/enums.html#objects-vs-enums]],
+     lida em 2026-11-16 (o texto da documentação é CC BY 4.0, pelo
+     =LICENSE= do repositório =microsoft/TypeScript-Website=, conferido
+     em 2026-11-17): o objeto com =as const= no lugar do =enum=, e o
+     tipo derivado dele. Valida a =TIPOS_DE_VIAGEM= e o =TipoDeViagem=
+     que sai dela.
+
+** O que o teste pegou
+
+   Com =TIPOS_DE_VIAGEM.ida= no lugar de =TIPOS_DE_VIAGEM.idaEVolta= na
+   comparação: dez cenários, entre eles "1 volta começa desabilitada",
+   12 de 22.
+
+* Mudança: o erro da volta e o de Dias saem do domínio
+
+  Em 2026-11-17, o erro da volta, que o componente juntava de
+  =erroDaData= e =erroDaOrdem= sob a condição de "Ida e volta", passou à
+  função =erroDaVolta= do =dominio.ts=, e, com duração, o erro de Dias,
+  à =erroDosDiasHabilitados=, pela decisão do autor de 2026-11-16 que o
+  ADR 0010 registra: a regra que a especificação dá, o requisito "Campo
+  desabilitado não conta", vai ao domínio, para se escrever num lugar
+  só, e a comparação com o tipo e a junção dos erros do Reservar
+  continuam no componente. As duas pastas de versão desta tecnologia
+  tiveram a mesma mudança e apontam para esta seção.
+
+** Receita
+
+   Igual nas quatro tecnologias e nas três pastas de cada uma: o
+   =import= do domínio troca =erroDaOrdem= por =erroDaVolta= e, com
+   duração, =erroDosDias= por =erroDosDiasHabilitados=; os dois erros da
+   volta, =erroVolta= e =erroOrdem=, e a escolha
+   =erroVolta ?? erroOrdem= dão lugar a um só, =erroNaVolta=, que sai de
+   =erroDaVolta= com "Ida e volta" no primeiro argumento; o ternário do
+   erro de Dias dá lugar a =erroDosDiasHabilitados=, com o mesmo
+   primeiro argumento; a junção do Reservar passa a
+   =[erroIda, erroNaVolta]= e, com duração, a
+   =[erroIda, erroNaVolta, erroDias]=; a tela não muda. Os cenários "3
+   volta antes da ida", "6 volta desabilitada não conta" e, com duração,
+   "Dias desabilitados não contam em só ida" a conferem; os passos são o
+   =import=, as trocas, e a conformidade e as capturas, que não mudam.
+
+   Desvio: esta receita se escreveu depois da troca no Web Component, a
+   primeira tecnologia: a troca, mecânica, se fez logo por um script,
+   com o plano na pergunta ao autor e no próprio script, e o registro da
+   pasta, a receita junto, veio depois.
+
+** O que se fez
+
+   Aqui, a troca é no corpo do componente, onde os erros se derivam a
+   cada renderização:
+   =const erroNaVolta = erroDaVolta(idaEVolta, ida, volta);= e
+   =const temErro = [erroIda, erroNaVolta].some(Boolean);=. A troca se
+   fez pelo mesmo script do Web Component, seguido do Prettier.
+   Conformidade: 22 de 22, e as capturas ficaram iguais às versionadas.
+   O =.diff= da volta empurrada muda só no contexto, nos hashes e nos
+   números de linha dos trechos; no da duração, o erro da volta, igual
+   nas duas pastas, continua no contexto, agora numa linha só, a de
+   =erroDaVolta=.
+
+** Fontes
+
+   Nenhuma nova: a função do domínio e a chamada são TypeScript comum,
+   sem API de tecnologia.
+
+** O que o teste pegou
+
+   Com =erroDaVolta(true, ...)= no lugar de
+   =erroDaVolta(idaEVolta, ...)=: seis cenários, entre eles "6 volta
+   desabilitada não conta" e "7 falha mantém os dados", 16 de 22. Na
+   pasta com duração, com =erroDosDiasHabilitados(true, ...)=: "Dias
+   desabilitados não contam em só ida", 35 de 36.

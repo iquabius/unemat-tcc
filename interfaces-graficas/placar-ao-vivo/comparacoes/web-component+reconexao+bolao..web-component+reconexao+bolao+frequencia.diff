@@ -10,31 +10,32 @@ index 588f4e3..96ba8df 100644
    "type": "module",
    "description": "Placar ao Vivo em Web Component (DOM puro, classe e callbacks)",
 diff --git a/web-component+reconexao+bolao/src/main.ts b/web-component+reconexao+bolao+frequencia/src/main.ts
-index 1345a0f..58f2418 100644
+index 17a1434..389b9ec 100644
 --- a/web-component+reconexao+bolao/src/main.ts
 +++ b/web-component+reconexao+bolao+frequencia/src/main.ts
-@@ -1,7 +1,8 @@
+@@ -1,8 +1,9 @@
  import {
 +  FREQUENCIAS,
    JOGOS,
    MENSAGENS,
+   ROTULOS,
 -  URL_COM_RECONEXAO,
 +  URL_COM_FREQUENCIA,
    iniciarRelogio,
    lerLote,
    formatarAtualizacao,
-@@ -9,6 +10,7 @@ import {
+@@ -10,6 +11,7 @@ import {
    formatarTempo,
    golsNovos,
    noPalpite,
 +  pedirFrequencia,
    pontosDoBolao,
+   totalDoBolao,
    vizinho,
-   type Gols,
-@@ -42,6 +44,10 @@ const modelo = /* HTML */ `
+@@ -44,6 +46,10 @@ const modelo = /* HTML */ `
        </button>
      </div>
-     <button type="button" class="pausa">Pausar</button>
+     <button type="button" class="pausa">${ROTULOS.pausar}</button>
 +    <label
 +      >Frequência
 +      <select class="frequencia"></select
@@ -42,7 +43,7 @@ index 1345a0f..58f2418 100644
      <section class="bolao" aria-label="Bolão"></section>
      <section class="detalhe">
        <p class="detalhe-jogo"></p>
-@@ -99,6 +105,7 @@ class PainelDePlacares extends HTMLElement {
+@@ -101,6 +107,7 @@ class PainelDePlacares extends HTMLElement {
    );
  
    connectedCallback() {
@@ -50,7 +51,7 @@ index 1345a0f..58f2418 100644
      this.innerHTML = modelo;
      this.situacao = this.querySelector(".situacao")!;
      this.atualizacao = this.querySelector(".atualizacao")!;
-@@ -146,6 +153,17 @@ class PainelDePlacares extends HTMLElement {
+@@ -148,6 +155,17 @@ class PainelDePlacares extends HTMLElement {
      }
  
      this.montarBolao();
@@ -68,7 +69,7 @@ index 1345a0f..58f2418 100644
      this.pausa.addEventListener("click", () => this.alternarPausa());
      this.anterior.addEventListener("click", () => this.andar(-1));
      this.proximo.addEventListener("click", () => this.andar(1));
-@@ -226,7 +244,7 @@ class PainelDePlacares extends HTMLElement {
+@@ -227,7 +245,7 @@ class PainelDePlacares extends HTMLElement {
    }
  
    private conectar() {
