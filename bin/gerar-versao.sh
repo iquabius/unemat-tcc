@@ -8,7 +8,7 @@
 #   uso:  bin/gerar-versao.sh [--sem-latexdiff] REF [BASE]
 #         bin/gerar-versao.sh v0.9          # tcc-v0.9.pdf e latexdiff-v0.8..v0.9.pdf
 #         bin/gerar-versao.sh v0.9 v0.5     # latexdiff de um intervalo maior
-#         bin/gerar-versao.sh HEAD          # tcc-<hash>.pdf e latexdiff-v0.9..<hash>.pdf
+#         bin/gerar-versao.sh HEAD          # tcc-<hash>.pdf e latexdiff-<tag anterior>..<hash>.pdf
 #   BASE  padrão: a tag anterior a REF (git describe); sem tag anterior,
 #         só o PDF do texto.
 #   PDFs: texto/pdf/versoes/tcc-<nome>.pdf, latexdiff-<base>..<nome>.pdf e o mesmo PDF
