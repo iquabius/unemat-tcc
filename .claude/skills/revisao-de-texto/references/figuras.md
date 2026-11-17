@@ -17,9 +17,8 @@ adaptada de uma fonte".
 
 ## As regras
 
-As medidas são de 2026-10-26, na figura de antes da revisão, num
-protótipo com o preâmbulo do trabalho (seção "O protótipo"); 1 cm =
-28,45 pt.
+As primeiras medidas são de 2026-10-26, num protótipo com o preâmbulo
+do trabalho (seção "O protótipo"); 1 cm = 28,45 pt.
 
 1. **Estilos num lugar só.** As cores e os estilos TikZ que mais de uma
    figura usa ficam no `texto/latex/tcc.tex`, e a figura só cita os
@@ -72,7 +71,8 @@ protótipo com o preâmbulo do trabalho (seção "O protótipo"); 1 cm =
    delineamento, e não na figura adaptada, o conteúdo de cada caixa,
    rótulo e faixa
    vai em espaços de altura fixa (o `\parbox` com a altura no segundo
-   argumento opcional, como o `[c][20.4pt][t]` do `\nagradecom`), com o
+   argumento opcional, como o `[c][20.4pt][t]` do `\nagradecom`, de
+   2026-11-10), com o
    mesmo alinhamento em todas as caixas da fileira: todas com a mesma
    altura e as mesmas linhas de base. O nome cabe em duas linhas, e o subtítulo em duas; a altura é
    a do conteúdo mais longo, conferida no log. Por quê: com a altura
@@ -207,7 +207,8 @@ protótipo com o preâmbulo do trabalho (seção "O protótipo"); 1 cm =
     ele entrar (regra 10), só um fio, à mesma distância da borda visível. A faixa tem 15,6 pt, o logo
     cabe em 7,8 pt de altura e 8,6 pt de largura (`\alturaicone` e
     `\larguraicone`), na proporção dele, e fica a pelo menos 3,5 pt dos lados dela, e o texto começa
-    3,5 pt depois. O logo acompanha o nome e o modo: `\iconegrade` liga o texto da caixa ao
+    3,5 pt depois (a largura de 8,6 pt e os 3,5 pt, decisões do autor em
+    2026-11-10). O logo acompanha o nome e o modo: `\iconegrade` liga o texto da caixa ao
     arquivo em `texto/latex/img/grade/`, e a figura cita só o texto (regra 12).
     O logo novo entra com a origem no `README.org` da pasta, e nenhum se
     recolore: no núcleo, a variante oficial para fundo escuro, onde há.
