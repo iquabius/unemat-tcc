@@ -131,7 +131,11 @@ protótipo com o preâmbulo do trabalho (seção "O protótipo"); 1 cm =
     cheia, no índigo vivo do brasão da UNEMAT, #291770 (`cornucleo`), com
     o texto branco a 14,5:1, e a do entorno leva uma lavanda pálida, o
     índigo clareado, #DAD5EE (`corentorno`), com o texto preto a 14,7:1 e
-    a borda preta a 75%. O canto imperativo nos dois eixos leva um azul
+    a borda preta a 75%. O entorno é opcional no delineamento e pode
+    entrar ou não no texto: desde 83f8e745 ("Tira o entorno do núcleo do
+    texto"), está fora dele, e o `texto/latex/tcc.tex` não tem a
+    `corentorno`; as regras do entorno, aqui e na regra 13, valem para
+    quando ele entrar (decisão do autor de 2026-11-16). O canto imperativo nos dois eixos leva um azul
     claro, #EAF3FB (`corcantoimp`), e o declarativo nos dois eixos, o
     salmão, #F9CFC8 (`corcantodec`), sob um padrão de bolinhas
     (`cantodec`), e o texto preto fica a 18,7:1 e 14,8:1 (decisão do autor
@@ -193,8 +197,8 @@ protótipo com o preâmbulo do trabalho (seção "O protótipo"); 1 cm =
 13. **Logos numa faixa.** Na grade, cada caixa traz o logo da tecnologia
     numa faixa à esquerda (decisão do autor em 2026-11-05). No núcleo, a
     faixa é violeta sóbria, #403275 (`corfaixa`), a 1,33:1 do índigo,
-    encostada na borda da caixa e sem traço em volta; no entorno, só um
-    fio, à mesma distância da borda visível. A faixa tem 15,6 pt, o logo
+    encostada na borda da caixa e sem traço em volta; no entorno, quando
+    ele entrar (regra 10), só um fio, à mesma distância da borda visível. A faixa tem 15,6 pt, o logo
     cabe em 7,8 pt de altura e 8,6 pt de largura (`\alturaicone` e
     `\larguraicone`), na proporção dele, e fica a pelo menos 3,5 pt dos lados dela, e o texto começa
     3,5 pt depois. O logo acompanha o nome e o modo: `\iconegrade` liga o texto da caixa ao
