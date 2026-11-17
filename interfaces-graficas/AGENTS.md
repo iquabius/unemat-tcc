@@ -413,9 +413,10 @@ mesmo título, que diz o que mudou ali e aponta para ela (decisão do
 autor de 2026-11-17). A seção curta não repete a receita, as fontes nem
 o resto do registro, que valem pela completa: é a exceção à cópia da
 receita em cada pasta da mudança (acima) e à lista do que o registro
-leva em toda pasta (abaixo). O arquivo não é notação: a contagem de
-linhas da concisão (ADR 0017, tcc-hlh7) e o script dos `.diff` das
-comparações (tcc-p5s6), quando forem escritos, o deixam de fora. As
+leva em toda pasta (abaixo). O arquivo não é notação: o script dos
+`.diff` das comparações (`npm run comparacoes`) o deixa de fora, e a
+contagem de linhas da concisão (ADR 0017, tcc-hlh7), quando for
+escrita, também. As
 pastas feitas antes de 2026-11-10 nasceram sem ele, e a mudança seguinte
 que parte de uma delas o escreve na pasta dele.
 
