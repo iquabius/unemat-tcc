@@ -604,5 +604,79 @@ class Listagens(unittest.TestCase):
                       ld.listagens(DOC % apagado, self.pygments))
 
 
+# A forma que o latexdiff 1.4.0 deu em 2026-11-17 à listagem apagada com
+# duas linhas vazias seguidas, que ele junta numa.
+LACO = r"""\DIFdelbegin %DIFDELCMD < \begin{listing}[htbp]
+%DIFDELCMD < %%%
+%DIFDELCMD < \caption{%
+{%DIFAUXCMD
+%DIFDELCMD < \label{code:laco}%%%
+\DIFdel{O laço.}}
+%DIFAUXCMD
+%DIFDELCMD < \begin{minted}[]{python}
+%DIFDELCMD < x = 1
+%DIFDELCMD <
+
+%DIFDELCMD < y = 2
+%DIFDELCMD < \end{minted}
+%DIFDELCMD < \end{listing}
+%DIFDELCMD < %%%
+\DIFdelend Texto dois.
+"""
+
+LACO_VELHO = """\\begin{listing}[htbp]
+\\caption{\\label{code:laco}O laço.}
+\\begin{minted}[]{python}
+x = 1
+
+
+y = 2
+\\end{minted}
+\\end{listing}
+"""
+
+
+class DaFonte(unittest.TestCase):
+    """As linhas velhas lidas no .tex velho, pelo \\label do float."""
+
+    setUpClass = classmethod(Listagens.setUpClass.__func__)
+    pygments = Listagens.pygments
+
+    def velho(self, capitulo):
+        pasta = tempfile.TemporaryDirectory()
+        self.addCleanup(pasta.cleanup)
+        Path(pasta.name, "tcc.tex").write_text(capitulo)
+        return pasta.name
+
+    def numeros(self, corpo, velho=None):
+        saida = ld.listagens(DOC % corpo, self.pygments, velho)
+        return [k for k in range(1, 6) if f"{{{k}}}{{{k}}}{{}}{{-}}" in saida]
+
+    def test_linhas_vazias_seguidas_voltam(self):
+        self.assertEqual(self.numeros(LACO, self.velho(LACO_VELHO)), [1, 2, 3, 4])
+
+    def test_sem_o_velho_ficam_as_do_comentario(self):
+        self.assertEqual(self.numeros(LACO), [1, 2, 3])
+
+    def test_outras_linhas_ficam_com_o_comentario(self):
+        for velho in (LACO_VELHO.replace("y = 2", "y = 3"),
+                      LACO_VELHO.replace("{python}", "{ruby}"),
+                      LACO_VELHO + LACO_VELHO):
+            self.assertEqual(self.numeros(LACO, self.velho(velho)), [1, 2, 3], velho)
+
+    def test_velha_do_par(self):
+        par = PAR.replace("%DIFDELCMD <       let n = 0;\n%DIFDELCMD <\n",
+                          "%DIFDELCMD <       let n = 0;\n%DIFDELCMD < \n\n")
+        velho = self.velho(
+            "\\begin{listing}[htbp]\n\\caption{\\label{code:relogio}O relógio.}\n"
+            "\\begin{minted}[]{html}\n<html>\n  <script>\n"
+            "    function loader() {\n      let n = 0;\n\n\n      tick(n);\n"
+            "    }\n  </script>\n</html>\n\\end{minted}\n\\end{listing}\n")
+        sem = ld.listagens(DOC % par, self.pygments)
+        com = ld.listagens(DOC % par, self.pygments, velho)
+        self.assertNotIn("DIFlst@linha\\endcsname{11}{", sem)
+        self.assertIn("DIFlst@linha\\endcsname{11}{10}", com)
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -641,7 +641,14 @@
    depois do prefixo =%DIFDELCMD <=. É uma lista, e não uma árvore,
    porque o =latexdiff= abre um bloco dentro de um float e o fecha fora
    dele. O docstring do módulo traz as regras, e o
-   =bin/test_saida_do_latexdiff.py=, os casos.
+   =bin/test_saida_do_latexdiff.py=, os casos. O que os filtros decidem
+   é quase sempre o que mudou, que só a saída tem; o
+   =bin/listagem-no-latexdiff.py= e o =bin/tabela-no-latexdiff.py=
+   procuram também no =.tex= velho, pelo =\label= do float, o que o
+   comentário do =latexdiff= perde da versão velha: as linhas vazias
+   seguidas da listagem apagada e da velha do par e, da tabela
+   apagada, o tabular com um =%DIFAUXCMD=; o que envolvia o tabular (um
+   =\resizebox=, um =\small=) não volta.
 
    No repositório, tudo fica em =texto/pdf/ao-vivo/=, fora do git (o
    =bin/latexdiff-tcc.sh=, o =bin/tabela-no-latexdiff.py= e o

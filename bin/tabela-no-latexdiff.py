@@ -4,7 +4,7 @@
 """tabela-no-latexdiff.py — põe na moldura do float a tabela nova e a apagada.
 
     latexdiff ... | bin/tabela-no-latexdiff.py [--motor=pdflatex|lualatex] \\
-        [DIR...] >latexdiff.tex
+        [--velho=DIR] [DIR...] >latexdiff.tex
 
 O latexdiff marca a tabela que muda célula a célula, mas a tabela inteira
 nova sai como uma tabela que não mudou, só com as palavras marcadas pelo
@@ -30,15 +30,26 @@ acrescentado: a marca antes do \\begin é um \\DIFaddbegin (com ou sem o
 FL), e a primeira depois dele, o \\DIFaddend, vem depois do \\end. A
 apagada é o mesmo tabular em comentários %DIFDELCMD <, inteiro num bloco
 apagado; volta tirando o prefixo de cada linha, e as palavras ficam no
-\\DIFdelFL. A tabela que só mudou algumas células fica como veio.
+\\DIFdelFL, salvo a com %DIFAUXCMD (abaixo). A tabela que só mudou
+algumas células fica como veio.
 
 O custo: o filtro lê o rastro do latexdiff 1.4.0, como os outros. A
 apagada com uma linha %DIFAUXCMD dentro do tabular (o comando de texto
-que o latexdiff abre de novo fora do comentário, como uma \\caption) fica
-no comentário, com um aviso no stderr: tirar o prefixo deixaria as
-chaves desequilibradas. O tabular aninhado em outro se acha pelo \\end do
-mesmo nível. O que envolvia o tabular (um \\resizebox, um \\small antes)
-não volta na apagada.
+que o latexdiff abre de novo fora do comentário, como o \\textbf de uma
+célula) não sai tirando o prefixo, que deixaria as chaves
+desequilibradas. O tabular aninhado em outro se acha pelo \\end do mesmo
+nível. O que envolvia o tabular (um \\resizebox, um \\small antes) não
+volta na apagada: achá-lo no .tex velho pediria ler os argumentos de
+cada comando como o TeX os lê.
+
+Com o --velho=DIR, o diretório do .tex velho, que o
+bin/latexdiff-tcc.sh passa, o filtro procura lá o float da apagada com
+%DIFAUXCMD pelo \\label dele (o rotulo_do_float() e o float_na_fonte()
+do bin/saida_do_latexdiff.py) e, se o float tem um tabular só, do mesmo
+ambiente e com a primeira linha igual à do comentário, a apagada sai
+inteira de lá, sem as palavras no \\DIFdelFL. Sem o --velho, sem um
+float de rótulo único no .tex velho ou com outro tabular, ela fica no
+comentário, com um aviso no stderr.
 
 A apagada volta com o preâmbulo da versão nova, e o que saiu dele (um
 \\newcolumntype, um comando) pode deixá-la sem compilar; a nova, na
@@ -117,10 +128,34 @@ def restaurar(linhas):
     return [linha.replace(PREFIXO, "", 1) for linha in linhas]
 
 
-def tabelas(tex, compila):
+def da_fonte(primeira, nome, velho, leitura, k):
+    """O tabular apagado de k como está no .tex velho, do \\begin ao fim
+    do \\end, ou None, quando não dá para achá-lo lá. O tabular está num float com
+    um \\label só, e o .tex velho, em velho, tem um float só com ele
+    (rotulo_do_float() e float_na_fonte() do bin/saida_do_latexdiff.py),
+    com um tabular só, do mesmo ambiente, cuja primeira linha é a do
+    comentário (primeira, com o prefixo do latexdiff)."""
+    if velho is None:
+        return None
+    rotulo = sd.rotulo_do_float(leitura, k)
+    achado = rotulo and sd.float_na_fonte(velho, rotulo)
+    if not achado:
+        return None
+    tabulares = [a for a in achado.ambientes(AMBIENTE) if not a.apagado]
+    if len(tabulares) != 1 or tabulares[0].nome != nome:
+        return None
+    tabular = tabulares[0]
+    linha = achado.tex[tabular.inicio:].split("\n", 1)[0]
+    if linha.strip() != primeira.removeprefix(PREFIXO).strip():
+        return None
+    return achado.tex[tabular.inicio:tabular.fim]
+
+
+def tabelas(tex, compila, velho=None):
     """O .tex com as tabelas inteiras novas e apagadas na moldura, e o
     preâmbulo delas, se houver alguma; compila é a do compilador() do
-    bin/figura-no-latexdiff.py."""
+    bin/figura-no-latexdiff.py, e velho, o diretório do .tex velho, de
+    onde vem a apagada com %DIFAUXCMD (da_fonte())."""
     inicio = DOCUMENTO.search(tex)
     if not inicio:
         return tex
@@ -154,19 +189,22 @@ def tabelas(tex, compila):
         regex = re.compile(r"\\(begin|end)\{%s\}" % re.escape(m[1]))
         if not leitura.dentro(m.start(), fim, "del"):
             continue
+        # O que vem depois do último \end do ambiente, na última linha,
+        # volta ao comentário.
+        ultima = linhas[-1]
+        corte = [x for x in regex.finditer(ultima) if x[1] == "end"][-1].end()
+        resto = ultima[corte:]
+        linhas[-1] = ultima[:corte]
         restauradas = restaurar(linhas)
-        if restauradas is None:
+        if restauradas is not None:
+            tabular = "\n".join(restauradas)
+        elif (fonte := da_fonte(linhas[0], m[1], velho, leitura, m.start())):
+            tabular = fonte
+        else:
             print("tabela-no-latexdiff.py: tabela apagada com %DIFAUXCMD; "
                   f"fica no comentário: {linhas[0][:60]}", file=sys.stderr)
             continue
-        # O que vem depois do último \end do ambiente, na última linha,
-        # volta ao comentário.
-        ultima = restauradas[-1]
-        corte = [x for x in regex.finditer(ultima) if x[1] == "end"][-1].end()
-        resto = ultima[corte:]
-        restauradas[-1] = ultima[:corte]
-        texto = moldura("DIFmolduraapagada", "tabela apagada", "\n".join(restauradas),
-                     flutua=False)
+        texto = moldura("DIFmolduraapagada", "tabela apagada", tabular, flutua=False)
         if resto.strip():
             texto += PREFIXO + resto
         trocas.append((m.start(), fim, texto.rstrip("\n")))
@@ -224,12 +262,15 @@ def main():
     motor = "pdflatex"
     if args and args[0].startswith("--motor="):
         motor = args.pop(0).removeprefix("--motor=")
+    velho = None
+    if args and args[0].startswith("--velho="):
+        velho = args.pop(0).removeprefix("--velho=")
     if motor not in figura.MOTORES:
-        sys.exit("uso: tabela-no-latexdiff.py [--motor=pdflatex|lualatex] [DIR...]"
-                 " <latexdiff.tex >saida.tex")
+        sys.exit("uso: tabela-no-latexdiff.py [--motor=pdflatex|lualatex] "
+                 "[--velho=DIR] [DIR...] <latexdiff.tex >saida.tex")
     tex = sys.stdin.buffer.read().decode("utf-8", "surrogateescape")
     try:
-        saida = tabelas(tex, figura.compilador(args, motor))
+        saida = tabelas(tex, figura.compilador(args, motor), velho)
     except Exception as erro:  # o filtro com defeito não derruba o latexdiff
         print("tabela-no-latexdiff.py: %r; as tabelas saem como o latexdiff "
               "as deixou" % erro, file=sys.stderr)

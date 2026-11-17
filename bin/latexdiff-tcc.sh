@@ -83,6 +83,15 @@
 # o latexdiff a deixou a tabela que não compila sozinha (uma apagada que
 # usa um \newcolumntype que saiu do preâmbulo).
 #
+# Os dois recebem o diretório do VELHO.tex (--velho), sem as mudanças
+# dos passos "antes", e leem nele, pelo \label do float, o que o
+# comentário do latexdiff perde da versão velha: as linhas vazias
+# seguidas da listagem apagada e da velha do par, que ele junta numa,
+# e, da tabela apagada, o tabular com um %DIFAUXCMD dentro, que ele
+# deixa no comentário; o que o envolvia não volta. Os outros filtros não
+# procuram o float no .tex: o que eles decidem é o que mudou, que só a
+# comparação tem; o do glossário lê os dois glossario.tex inteiros (abaixo).
+#
 # A moldura do float novo ou apagado (figura, tabela, listagem sem par) é
 # uma só, a MOLDURA do bin/figura-no-latexdiff.py: a linha tracejada das
 # linhas apagadas da listagem, verde no novo e vermelha no apagado, e a
@@ -303,8 +312,9 @@ latexdiff --flatten --packages=biblatex --config="$PICT" --config="$SIGLAS" \
   END { if (!feito) { print "latexdiff-tcc.sh: sem \\begin{document} na saída do latexdiff" > "/dev/stderr"; exit 1 } }' |
   "$BIN/glossario-no-latexdiff.py" "$(dirname "$1")/glossario.tex" \
     "$(dirname "$2")/glossario.tex" |
-  "$BIN/listagem-no-latexdiff.py" |
+  "$BIN/listagem-no-latexdiff.py" --velho="$(cd "$(dirname "$1")" && pwd)" |
   "$BIN/tabela-no-latexdiff.py" --motor="$MOTOR" \
+    --velho="$(cd "$(dirname "$1")" && pwd)" \
     "$(cd "$(dirname "$2")" && pwd)" "$BIN/../texto/latex" |
   "$BIN/marcar-quebras.py" "${PICT#PICTUREENV=}" |
   "$BIN/figura-no-latexdiff.py" --motor="$MOTOR" "${PICT#PICTUREENV=}" \

@@ -3,7 +3,7 @@
 # SPDX-License-Identifier: MIT
 """listagem-no-latexdiff.py — mostra linha a linha a listagem que mudou.
 
-    latexdiff ... | bin/listagem-no-latexdiff.py >latexdiff.tex
+    latexdiff ... | bin/listagem-no-latexdiff.py [--velho=DIR] >latexdiff.tex
 
 O latexdiff deixa o minted fora da marcação (o PICTUREENV do
 bin/latexdiff-tcc.sh), e a listagem que muda sai duas vezes: a velha em
@@ -66,7 +66,13 @@ opções, ou cuja linguagem não tem lexer no Pygments, fica como veio: a
 listagem montada aqui não leva as opções. O par com opções num dos dois
 minted não se compara, e cada lado segue como listagem sem par. Duas
 linhas vazias seguidas no código apagado, o latexdiff as escreve como uma
-só, e o número de antes das linhas seguintes fica uma abaixo do original.
+só, e o número de antes das linhas seguintes ficaria uma abaixo do
+original. Com o --velho=DIR, o diretório do .tex velho, que o
+bin/latexdiff-tcc.sh passa, as linhas velhas, as da apagada e as da
+velha do par, vêm de lá (da_fonte()), pelo \\label do float da
+listagem, quando batem com as do comentário salvo nas vazias; sem um
+float de rótulo único no .tex velho com um minted só, da mesma
+linguagem, ou com outras linhas, ficam as do comentário.
 
 Protótipo em tmp/revisao/2026-11-14-cronometro-latexdiff/ do checkout
 principal, fora do git (a variante "vertical"), com os rótulos de
@@ -136,6 +142,11 @@ NOVA = (
     rf"(?P<nnovo>(?:(?!{FIM_NOVO}{FIM_DA_LINHA}).*\n)*)"
     rf"(?P<nfim>{FIM_NOVO}){FIM_DA_LINHA}")
 COMBINADA = re.compile(f"(?:{PAR.pattern})|(?:{APAGADA})|(?:{NOVA})")
+# O minted inteiro no .tex velho, do \begin ao \end, como o literal do
+# bin/saida_do_latexdiff.py o acha: o código vai até a linha do \end.
+MINTED = re.compile(
+    r"\\begin\{minted\}(?:\[[^\]\n]*\])?\{(?P<lin>[\w+#.-]+)\}\n"
+    r"(?P<corpo>(?:.*\n)*?)[ \t]*\\end\{minted\}")
 
 PREAMBULO = r"""%DIF LISTAGENS ALTERADAS (bin/listagem-no-latexdiff.py)
 \usepackage{zref-abspage}
@@ -514,9 +525,41 @@ def velho_de(bloco):
     return [l if l.strip() else "" for l in linhas]
 
 
-def listagem(nome, m, lexer, formatador):
-    """O LaTeX da listagem única que substitui o par m."""
-    velhas = velho_de(m["velho"])
+def colapsadas(linhas):
+    """As linhas com cada sequência de vazias numa só, como o latexdiff
+    1.4.0 as escreve no comentário do código apagado (o LINHA_VELHA)."""
+    return [l for i, l in enumerate(linhas) if l or not i or linhas[i - 1]]
+
+
+def da_fonte(velhas, linguagem, velho, leitura, k):
+    """As linhas da listagem velha como estão no .tex velho, ou velhas,
+    as do comentário (velho_de()), quando não dá para achá-la lá. O
+    minted de k está num float com um \\label só, e o .tex velho, em
+    velho, tem um float só com ele (rotulo_do_float() e float_na_fonte()
+    do bin/saida_do_latexdiff.py), com um minted só, da mesma linguagem,
+    cujas linhas, com cada sequência de vazias numa só, são as do
+    comentário: o que muda é só a linha vazia que o latexdiff junta à de
+    antes. O rótulo que passou a outra listagem fica com o comentário,
+    salvo se as linhas das duas baterem assim."""
+    if velho is None:
+        return velhas
+    rotulo = sd.rotulo_do_float(leitura, k)
+    achado = rotulo and sd.float_na_fonte(velho, rotulo)
+    if not achado:
+        return velhas
+    minted = [n for n in achado.nos if n.tipo == "literal" and n.nome == "minted"]
+    if len(minted) != 1:
+        return velhas
+    m = MINTED.fullmatch(achado.tex, minted[0].inicio, minted[0].fim)
+    if not m or m["lin"] != linguagem:
+        return velhas
+    linhas = [l if l.strip() else "" for l in m["corpo"].splitlines()]
+    return linhas if colapsadas(linhas) == colapsadas(velhas) else velhas
+
+
+def listagem(nome, m, lexer, formatador, velhas):
+    """O LaTeX da listagem única que substitui o par m, com as linhas
+    velhas do par."""
     novas = m["novo"].splitlines()
     tok_velho = sintaxe(lexer, "\n".join(velhas), len(velhas))
     tok_novo = sintaxe(lexer, "\n".join(novas), len(novas))
@@ -524,17 +567,17 @@ def listagem(nome, m, lexer, formatador):
                     formatador, alvo=m["alvo"])
 
 
-def apagada(nome, m, lexer, formatador):
-    """O LaTeX da listagem apagada m, cada linha apagada, com o número de
-    antes, e a moldura tracejada das linhas no lugar da do minted."""
-    velhas = velho_de(m["avelho"])
+def apagada(nome, m, lexer, formatador, velhas):
+    """O LaTeX da listagem apagada m, com as linhas velhas, cada linha
+    apagada, com o número de antes, e a moldura tracejada das linhas no
+    lugar da do minted."""
     tok_velho = sintaxe(lexer, "\n".join(velhas), len(velhas))
     linhas = [(str(i + 1), "", "-", i, None, [], "") for i in range(len(velhas))]
     return "\n" + verbatim(nome, linhas, tok_velho, [], formatador,
                            inicio="DIFlstapagada", moldura="none")
 
 
-def nova(nome, m, lexer, formatador):
+def nova(nome, m, lexer, formatador, _velhas):
     """O LaTeX da listagem nova m, só o minted, sem o que vem antes dele no
     bloco: cada linha acrescentada, com o número de depois, e a moldura tracejada
     verde das linhas no lugar da do minted."""
@@ -624,10 +667,11 @@ def verbatim(nome, linhas, tok_velho, tok_novo, formatador, alvo=None,
     return "\n".join(partes)
 
 
-def listagens(tex, pygments):
+def listagens(tex, pygments, velho=None):
     """O .tex com cada par de listagens trocado pela listagem única, cada
     listagem apagada sem par tirada do comentário e cada listagem nova sem
-    par marcada, e o preâmbulo delas, se houver alguma troca."""
+    par marcada, e o preâmbulo delas, se houver alguma troca; velho é o
+    diretório do .tex velho, de onde vêm as linhas velhas (da_fonte())."""
     inicio = DOCUMENTO.search(tex)
     if not inicio or pygments is None:
         return tex
@@ -646,14 +690,19 @@ def listagens(tex, pygments):
         veio: com aviso, quando o minted tem opções ou a linguagem não tem
         lexer, e sem aviso, quando a listagem sem par e sem opções não tem
         linha."""
+        velhas = []
         if m["alin"] is not None:
             opcoes, linguagem, monta = (m["aop"],), m["alin"], apagada
-            linhas = velho_de(m["avelho"])
+            velhas = da_fonte(velho_de(m["avelho"]), linguagem, velho, leitura,
+                              m.start())
+            linhas = velhas
         elif m["nlin"] is not None:
             opcoes, linguagem, monta = (m["nop"],), m["nlin"], nova
             linhas = m["nnovo"].splitlines()
         else:
             opcoes, linguagem, monta = (m["op"], m["op2"]), m["lin"], listagem
+            velhas = da_fonte(velho_de(m["velho"]), linguagem, velho, leitura,
+                              m.start())
             linhas = m["novo"].splitlines()
         if not sem_opcoes(*opcoes):
             return recusa(m, "minted com opções", linhas)
@@ -663,10 +712,11 @@ def listagens(tex, pygments):
             lexer = get_lexer_by_name(linguagem, stripnl=False, ensurenl=False)
         except ClassNotFound:
             return recusa(m, f"linguagem {linguagem} sem lexer no Pygments", linhas)
-        return monta(f"DIFlst{next(contador)}", m, lexer, formatador)
+        return monta(f"DIFlst{next(contador)}", m, lexer, formatador, velhas)
 
     k = inicio.start()
     fonte = tex[k:]
+    leitura = sd.ler(fonte, desde=0) if velho else None
     partes, feito = [], 0
     for m in aceitos(fonte):
         partes += [fonte[feito:m.start()], troca(m)]
@@ -682,15 +732,18 @@ def listagens(tex, pygments):
 
 
 def main():
-    if sys.argv[1:]:
-        sys.exit("uso: listagem-no-latexdiff.py <latexdiff.tex >saida.tex")
+    args = sys.argv[1:]
+    velho = args.pop(0).removeprefix("--velho=") if args and args[0].startswith(
+        "--velho=") else None
+    if args:
+        sys.exit("uso: listagem-no-latexdiff.py [--velho=DIR] <latexdiff.tex >saida.tex")
     tex = sys.stdin.buffer.read().decode("utf-8", "surrogateescape")
     try:
         # Sem listagem a trocar (aceitos()), como no .tex em que só há
         # minted que não mudou: o Pygments não carrega, e o aviso não sai.
         inicio = DOCUMENTO.search(tex)
         a_trocar = inicio and next(aceitos(tex[inicio.start():]), None)
-        saida = listagens(tex, carregar_pygments()) if a_trocar else tex
+        saida = listagens(tex, carregar_pygments(), velho) if a_trocar else tex
     except Exception as erro:  # o filtro com defeito não derruba o latexdiff
         print("listagem-no-latexdiff.py: %r; as listagens saem como o "
               "latexdiff as deixou" % erro,

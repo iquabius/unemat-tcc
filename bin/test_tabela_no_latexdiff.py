@@ -11,6 +11,7 @@ que saiu e outra que entrou.
 import contextlib
 import importlib.util
 import io
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -76,11 +77,127 @@ ALTERADA = r"""\begin{table}[htbp]
 DOC = "\\documentclass{article}\n\\begin{document}\n%s\\end{document}\n"
 
 
-def filtrar(corpo, compila=lambda documento: True):
+# A forma que o latexdiff 1.4.0 deu em 2026-11-17 às duas tabelas apagadas
+# de VELHO, num article sem elas: a do \resizebox e a com o \textbf e o
+# \emph nas células, que abrem o %DIFAUXCMD dentro do tabular.
+LARGA = r"""\DIFdelbegin %DIFDELCMD < \begin{table}[htbp]
+%DIFDELCMD < %%%
+%DIFDELCMD < \caption{%
+{%DIFAUXCMD
+%DIFDELCMD < \label{tab:larga}%%%
+\DIFdelFL{A tabela larga.}}
+%DIFAUXCMD
+%DIFDELCMD < \centering
+%DIFDELCMD < \small
+%DIFDELCMD < \resizebox{\linewidth}{!}{%
+%DIFDELCMD < \begin{tabular}{ll}
+%DIFDELCMD < \hline
+%DIFDELCMD < Modelo & Exemplo \\
+%DIFDELCMD < \hline
+%DIFDELCMD < \end{tabular}}
+%DIFDELCMD < \end{table}
+%DIFDELCMD < %%%
+\DIFdelend Texto três.
+"""
+
+NEGRITO = r"""\DIFdelbegin %DIFDELCMD < \begin{table}[htbp]
+%DIFDELCMD < %%%
+%DIFDELCMD < \caption{%
+{%DIFAUXCMD
+%DIFDELCMD < \label{tab:negrito}%%%
+\DIFdelFL{A tabela em negrito.}}
+%DIFAUXCMD
+%DIFDELCMD < \centering
+%DIFDELCMD < \begin{tabular}{ll}
+%DIFDELCMD < \hline
+%DIFDELCMD < %%%
+\textbf{\DIFdelFL{Modelo}} %DIFAUXCMD
+%DIFDELCMD < & %%%
+\emph{\DIFdelFL{Exemplo}} %DIFAUXCMD
+%DIFDELCMD < \\
+%DIFDELCMD < \hline
+%DIFDELCMD < \end{tabular}
+%DIFDELCMD < \end{table}
+%DIFDELCMD < %%%
+\DIFdelend Texto quatro.
+"""
+
+# O .tex velho das duas, num capítulo que o tcc.tex puxa pelo \input.
+VELHO = r"""\begin{table}[htbp]
+\caption{\label{tab:larga}A tabela larga.}
+\centering
+\small
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{ll}
+\hline
+Modelo & Exemplo \\
+\hline
+\end{tabular}}
+\end{table}
+
+\begin{table}[htbp]
+\caption{\label{tab:negrito}A tabela em negrito.}
+\centering
+\begin{tabular}{ll}
+\hline
+\textbf{Modelo} & \emph{Exemplo} \\
+\hline
+\end{tabular}
+\end{table}
+"""
+
+
+def filtrar(corpo, compila=lambda documento: True, velho=None):
     erros = io.StringIO()
     with contextlib.redirect_stderr(erros):
-        saida = td.tabelas(DOC % corpo, compila)
+        saida = td.tabelas(DOC % corpo, compila, velho)
     return saida, erros.getvalue()
+
+
+class DaFonte(unittest.TestCase):
+    """A apagada lida no .tex velho, pelo \\label do float."""
+
+    def velho(self, capitulo=VELHO):
+        pasta = tempfile.TemporaryDirectory()
+        self.addCleanup(pasta.cleanup)
+        Path(pasta.name, "tcc.tex").write_text(
+            "\\documentclass{article}\n\\begin{document}\n\\input{cap}\n"
+            "\\end{document}\n")
+        Path(pasta.name, "cap.tex").write_text(capitulo)
+        return pasta.name
+
+    def test_auxcmd_dentro_do_tabular_sai_da_fonte(self):
+        saida, erros = filtrar(NEGRITO, velho=self.velho())
+        self.assertIn(
+            "%DIFDELCMD < \\centering\n{\\DIFmolduraflutuafalse"
+            "\\DIFmolduradatabela{DIFmolduraapagada}{tabela apagada}{%\n"
+            "\\begin{tabular}{ll}\n\\hline\n"
+            "\\textbf{Modelo} & \\emph{Exemplo} \\\\\n\\hline\n"
+            "\\end{tabular}}}%\n%DIFDELCMD < \\end{table}", saida)
+        self.assertEqual(erros, "")
+
+    def test_auxcmd_sem_o_velho_fica_no_comentario(self):
+        saida, erros = filtrar(NEGRITO)
+        self.assertEqual(saida, DOC % NEGRITO)
+        self.assertIn("%DIFAUXCMD", erros)
+
+    def test_envoltorio_fica_no_comentario_mesmo_com_o_velho(self):
+        self.assertEqual(filtrar(LARGA, velho=self.velho())[0], filtrar(LARGA)[0])
+
+    def test_outra_primeira_linha_fica_com_o_comentario(self):
+        velho = self.velho(VELHO.replace("{tabular}{ll}", "{tabular}{lll}"))
+        saida, erros = filtrar(NEGRITO, velho=velho)
+        self.assertEqual(saida, DOC % NEGRITO)
+
+    def test_rotulo_repetido_fica_com_o_comentario(self):
+        saida, _ = filtrar(NEGRITO, velho=self.velho(VELHO + VELHO))
+        self.assertEqual(saida, DOC % NEGRITO)
+
+    def test_rotulo_em_comentario_nao_conta(self):
+        velho = self.velho(VELHO.replace("\\caption{\\label{tab:negrito}",
+                                         "%\\label{tab:negrito}\n\\caption{"))
+        saida, _ = filtrar(NEGRITO, velho=velho)
+        self.assertEqual(saida, DOC % NEGRITO)
 
 
 class Compilacao(unittest.TestCase):
