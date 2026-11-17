@@ -1058,8 +1058,8 @@ FORA_DO_TEXTO = (r"\\(?:notamudou|notapergunta|notaproxima|notalegenda|todo|url|
 def palavras(texto):
     """As palavras de um trecho de LaTeX, sem as citações, as notas ao
     orientador, os rótulos, os nomes de ambiente, as medidas (o 0pt do
-    \\hskip0pt que o latexdiff põe depois da citação) e as marcas de
-    parágrafo; o comentário também fica de fora."""
+    \\hskip0pt que o latexdiff põe depois da citação), as marcas de
+    parágrafo e o \\DIFmovida; o comentário também fica de fora."""
     texto = "\n".join(map(sem_comentario, texto.splitlines()))
     partes, i = [], 0
     for ini, fim, _ in citacoes(texto):
@@ -1068,6 +1068,9 @@ def palavras(texto):
     t = sem_comandos("".join(partes) + texto[i:], FORA_DO_TEXTO)
     t = re.sub(r"\\(?:label|ref|eqref|autoref|difancora|begin|end)\*?\s*\{[^{}]*\}(\[[^\]]*\])?", " ", t)
     t = re.sub(r"\\[hv]skip\s*-?[\d.]+\s*(?:pt|em|ex|mm|cm|in)?|\\P(?![a-zA-Z])", " ", t)
+    # A aba da ilustração movida (bin/movida-no-latexdiff.py): o lado, o
+    # tipo e o rótulo.
+    t = re.sub(r"\\DIFmovida(?:\{[^{}]*\}){3}", " ", t)
     return len(PALAVRA.findall(texto_simples(t)))
 
 

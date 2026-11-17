@@ -1,0 +1,242 @@
+#!/usr/bin/env python3
+# SPDX-FileCopyrightText: 2026 Josias Duarte Busiquia
+# SPDX-License-Identifier: MIT
+"""Testes do bin/movida-no-latexdiff.py, sem o latexdiff nem o LaTeX: os
+floats vêm da forma que o bin/latexdiff-tcc.sh lhes deu em 2026-11-16,
+antes deste filtro, num article com uma figura, uma listagem e uma tabela
+que passaram do começo do texto ao fim, reduzidos ao que o filtro lê. A
+aba compilada, com as páginas e o link, está no Movidas do
+bin/test_latexdiff_tcc.py.
+
+    python3 -m unittest discover -s bin -p 'test_*.py'
+"""
+import importlib.util
+import unittest
+from pathlib import Path
+
+import git_isolado  # noqa: F401, tira do ambiente o repositório herdado
+
+SCRIPT = Path(__file__).with_name("movida-no-latexdiff.py")
+spec = importlib.util.spec_from_file_location("movida_no_latexdiff", SCRIPT)
+md = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(md)
+# O PICTUREENV do bin/latexdiff-tcc.sh, sem o PICTUREENV= da frente.
+PICT = r"(?:picture|DIFnomarkup|minted|tikzpicture)[\w\d*@]*"
+
+
+def figura_apagada(rotulo="fig:a"):
+    return (r"""\DIFdelbegin %DIFDELCMD < \begin{figure}[htbp]
+%DIFDELCMD < %%%
+%DIFDELCMD < \caption{%
+{%DIFAUXCMD
+%DIFDELCMD < \label{""" + rotulo + r"""}%%%
+\DIFdelFL{A figura A.}}
+%DIFAUXCMD
+%DIFDELCMD < \centering
+{\ifmmode\else\endgraf\centering\fi
+\begin{tikzpicture}[DIFdelfigura=figura apagada]
+\node[draw] {Estado A};
+\end{tikzpicture}\ifmmode\else\endgraf\fi}
+%DIFDELCMD < \end{figure}
+""")
+
+
+def figura_nova(rotulo="fig:a"):
+    return (r"""\begin{figure}[htbp]
+\caption{\label{""" + rotulo + r"""}\DIFaddFL{A figura A.}}
+\centering
+\begin{tikzpicture}[DIFaddfigura=figura nova]
+\node[draw] {Estado A};
+\end{tikzpicture}
+\end{figure}
+""")
+
+
+LISTAGEM_APAGADA = r"""%DIFDELCMD < \begin{listing}[htbp]
+%DIFDELCMD < %%%
+%DIFDELCMD < \caption{%
+{%DIFAUXCMD
+%DIFDELCMD < \label{code:a}%%%
+\DIFdel{A listagem A.}}
+%DIFAUXCMD
+\begingroup
+\DIFlstapagada{DIFlst1}%
+\begin{Verbatim}[commandchars=\\\{\}]
+\DIFPY{k+kd}{const}
+\end{Verbatim}
+\endgroup%
+%DIFDELCMD < \end{listing}
+"""
+
+LISTAGEM_NOVA = r"""\begin{listing}[htbp]
+\caption{\label{code:a}\DIFadd{A listagem A.}}
+\begingroup
+\DIFlstnova{DIFlst2}%
+\begin{Verbatim}[commandchars=\\\{\}]
+\DIFPY{k+kd}{const}
+\end{Verbatim}
+\endgroup%
+\end{listing}
+"""
+
+TABELA_APAGADA = r"""%DIFDELCMD < \begin{table}[htbp]
+%DIFDELCMD < %%%
+%DIFDELCMD < \caption{%
+{%DIFAUXCMD
+%DIFDELCMD < \label{tab:a}%%%
+\DIFdelFL{A tabela A.}}
+%DIFAUXCMD
+%DIFDELCMD < \centering
+{\DIFmolduraflutuafalse\DIFmolduradatabela{DIFmolduraapagada}{tabela apagada}{%
+\begin{tabular}{ll}
+\DIFdelFL{a }& \DIFdelFL{b }\\
+\end{tabular}}}%
+%DIFDELCMD < \end{table}
+"""
+
+TABELA_NOVA = r"""\begin{table}[htbp]
+\caption{\label{tab:a}\DIFaddFL{A tabela A.}}
+\centering
+\DIFmolduradatabela{DIFmolduranova}{tabela nova}{%
+\begin{tabular}{ll}
+\DIFaddFL{a }& \DIFaddFL{b }\\
+\end{tabular}}%
+\end{table}
+"""
+
+
+def documento(apagado, acrescentado):
+    return ("\\documentclass{article}\n\\begin{document}\nTexto um.\n\n"
+            + apagado + "\\DIFdelend Texto dois.\n\n\\clearpage\nTexto tres.\n\n"
+            "\\DIFaddbegin " + acrescentado + "\\DIFaddend\\end{document}\n")
+
+
+class Movidas(unittest.TestCase):
+    def test_as_tres_nos_dois_lugares(self):
+        saida = md.movidas(documento(
+            figura_apagada() + LISTAGEM_APAGADA + TABELA_APAGADA,
+            figura_nova() + LISTAGEM_NOVA + TABELA_NOVA), PICT)
+        for antes, lado, tipo, rotulo in (
+                ("\\begin{tikzpicture}[DIFdelfigura", "velha", "figura", "fig:a"),
+                ("\\DIFlstapagada{", "velha", "listagem", "code:a"),
+                ("\\DIFmolduradatabela{DIFmolduraapagada}", "velha", "tabela", "tab:a"),
+                ("\\begin{tikzpicture}[DIFaddfigura", "nova", "figura", "fig:a"),
+                ("\\DIFlstnova{", "nova", "listagem", "code:a"),
+                ("\\DIFmolduradatabela{DIFmolduranova}", "nova", "tabela", "tab:a")):
+            with self.subTest(marca=antes):
+                self.assertIn("\\DIFmovida{%s}{%s}{%s}%s" % (lado, tipo, rotulo, antes),
+                              saida)
+        self.assertEqual(saida.count("\\DIFmovida{"), 6)
+
+    def test_tipos_diferentes_nao_formam_par(self):
+        nova = TABELA_NOVA.replace("tab:a", "fig:a")
+        tex = documento(figura_apagada(), nova)
+        self.assertEqual(md.movidas(tex, PICT), tex)
+
+    def test_rotulos_diferentes_nao_formam_par(self):
+        tex = documento(figura_apagada("fig:a"), figura_nova("fig:b"))
+        self.assertEqual(md.movidas(tex, PICT), tex)
+
+    def test_so_apagada_ou_so_nova_fica_como_esta(self):
+        for tex in (documento(figura_apagada(), ""), documento("", figura_nova())):
+            with self.subTest():
+                self.assertEqual(md.movidas(tex, PICT), tex)
+
+    def test_rotulo_repetido_num_lado_nao_forma_par(self):
+        tex = documento(figura_apagada() + figura_apagada(), figura_nova())
+        self.assertEqual(md.movidas(tex, PICT), tex)
+
+    def test_float_com_duas_marcas_fica_de_fora(self):
+        dupla = figura_nova().replace(
+            "\\end{figure}",
+            "\\begin{tikzpicture}[DIFaddfigura=figura nova]\n\\end{tikzpicture}\n"
+            "\\end{figure}")
+        tex = documento(figura_apagada(), dupla)
+        self.assertEqual(md.movidas(tex, PICT), tex)
+
+    def test_marca_comentada_nao_conta(self):
+        comentada = figura_apagada().replace(
+            "\\begin{tikzpicture}[DIFdelfigura", "% \\begin{tikzpicture}[DIFdelfigura")
+        tex = documento(comentada, figura_nova())
+        self.assertEqual(md.movidas(tex, PICT), tex)
+
+    def test_marca_fora_de_float_fica_de_fora(self):
+        solta = ("{\\ifmmode\\else\\endgraf\\centering\\fi\n"
+                 "\\begin{tikzpicture}[DIFdelfigura=figura apagada]\n"
+                 "\\end{tikzpicture}\\ifmmode\\else\\endgraf\\fi}\n")
+        tex = documento(solta, figura_nova())
+        self.assertEqual(md.movidas(tex, PICT), tex)
+
+    def test_end_num_comentario_nao_fecha_o_float(self):
+        nova = figura_nova().replace(
+            "\\centering\n", "\\centering\n% exemplo: \\end{figure}\n")
+        saida = md.movidas(documento(figura_apagada(), nova), PICT)
+        self.assertEqual(saida.count("\\DIFmovida{"), 2)
+
+    def test_exemplo_literal_fica_como_esta(self):
+        tex = documento("", "\\begin{verbatim}\n" + figura_apagada()
+                        + figura_nova() + "\\end{verbatim}\n")
+        self.assertEqual(md.movidas(tex, PICT), tex)
+
+    def test_apagada_e_nova_no_mesmo_lugar_nao_sao_movidas(self):
+        tex = ("\\documentclass{article}\n\\begin{document}\nTexto.\n\n"
+               + LISTAGEM_APAGADA.replace("%DIFDELCMD < \\begin{listing}",
+                                          "\\DIFdelbegin %DIFDELCMD < \\begin{listing}")
+               + "\\DIFdelend \\DIFaddbegin " + LISTAGEM_NOVA
+               + "\\ifhmode\\DIFadd{\\P}\\fi\n\\DIFaddend Fim.\n\\end{document}\n")
+        self.assertEqual(md.movidas(tex, PICT), tex)
+
+    def test_frase_reescrita_entre_as_duas_nao_as_torna_movidas(self):
+        # A frase ao lado da listagem mudou no mesmo bloco do latexdiff,
+        # com a casca do \emph e do \section fora do \DIFdel, como o
+        # latexdiff 1.4.0 a escreve: nada do texto de antes separa os dois
+        # floats.
+        tex = ("\\documentclass{article}\n\\begin{document}\nTexto.\n\n"
+               "\\DIFdelbegin " + LISTAGEM_APAGADA
+               + "\\DIFdel{Frase }\\emph{\\DIFdel{velha}} %DIFAUXCMD\n"
+               "\\section{\\DIFdel{Velha}}\\addtocounter{section}{-1}"
+               " %DIFAUXCMD\n\\DIFdelend \\DIFaddbegin "
+               + LISTAGEM_NOVA + "\\DIFadd{Frase nova.}\n"
+               "\\ifhmode\\DIFadd{\\P}\\fi\n\\DIFaddend Fim.\n\\end{document}\n")
+        self.assertEqual(md.movidas(tex, PICT), tex)
+
+    def test_duas_trocadas_em_sequencia_nao_sao_movidas(self):
+        # As tabelas A e B trocadas inteiras, na mesma ordem e no mesmo
+        # lugar: entre a velha e a nova de cada uma há a outra, mas tudo
+        # dentro dos blocos mudados.
+        def b(t):
+            return t.replace("tab:a", "tab:b").replace("tabela A", "tabela B")
+        tex = ("\\documentclass{article}\n\\begin{document}\nTexto.\n\n"
+               "\\DIFdelbegin " + TABELA_APAGADA + b(TABELA_APAGADA)
+               + "\\DIFdelend \\DIFaddbegin " + TABELA_NOVA + b(TABELA_NOVA)
+               + "\\DIFaddend Fim.\n\\end{document}\n")
+        self.assertEqual(md.movidas(tex, PICT), tex)
+
+    def test_marca_de_bloco_num_literal_nao_abre_bloco(self):
+        # O \DIFaddbegin num \verb do texto apagado não é marca do
+        # latexdiff e não troca o começo do bloco apagado.
+        tex = ("\\documentclass{article}\n\\begin{document}\nTexto.\n\n"
+               "\\DIFdelbegin " + LISTAGEM_APAGADA
+               + "\\DIFdel{Use }\\verb|\\DIFaddbegin| %DIFAUXCMD\n"
+               "\\DIFdelend \\DIFaddbegin " + LISTAGEM_NOVA
+               + "\\DIFaddend Fim.\n\\end{document}\n")
+        self.assertEqual(md.movidas(tex, PICT), tex)
+
+    def test_texto_que_ficou_entre_as_duas_as_torna_movidas(self):
+        tex = ("\\documentclass{article}\n\\begin{document}\n"
+               "\\DIFdelbegin " + LISTAGEM_APAGADA
+               + "\\DIFdel{Frase velha.}\\DIFdelend Texto que ficou.\n\n"
+               "\\DIFaddbegin " + LISTAGEM_NOVA
+               + "\\DIFaddend Fim.\n\\end{document}\n")
+        self.assertEqual(md.movidas(tex, PICT).count("\\DIFmovida{"), 2)
+
+    def test_rotulo_com_caractere_ativo_fica_de_fora(self):
+        tex = documento(figura_apagada("fig:a~b"), figura_nova("fig:a~b"))
+        self.assertEqual(md.movidas(tex, PICT), tex)
+
+    def test_sem_documento_fica_como_esta(self):
+        self.assertEqual(md.movidas("\\DIFlstnova{x}", PICT), "\\DIFlstnova{x}")
+
+
+if __name__ == "__main__":
+    unittest.main()

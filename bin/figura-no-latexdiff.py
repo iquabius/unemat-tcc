@@ -60,16 +60,18 @@ Antes de soltar, o filtro compila o .tex inteiro, como sai, com os DIR no
 TEXINPUTS (compilador()), no motor em que o PDF do latexdiff compila, que
 o --motor diz (o pdflatex, se ele falta): conferido no outro motor, o
 .tex que só um deles compila passaria. Por isso ele é o último do pipe do
-bin/latexdiff-tcc.sh. A velha volta com o preâmbulo da versão nova, e o
-que mudou nele (um estilo, um comando, uma cor que saiu, a aridade de um
-comando) pode deixá-la sem compilar; a palavra pintada num argumento que
-não é texto também, e a figura no contexto dela (no argumento de um
-\\textbf, depois de um \\newlength que saiu dela). Se o .tex com as
-figuras não compila e o .tex sem elas compila, o filtro compila cada
-versão de cada figura num documento só com ela (a velha pintada, a velha
-sem pintura, a nova pintada, a velha sem par): a velha que não compila
-fica no comentário, e a nova sai como "figura alterada"; a nova pintada
-que não compila sai sem pintura; cada recusa vira uma linha no stderr.
+bin/latexdiff-tcc.sh que compila; depois dele vem só o
+bin/movida-no-latexdiff.py, que não compila. A velha volta com o
+preâmbulo da versão nova, e o que mudou nele (um estilo, um comando,
+uma cor que saiu, a aridade de um comando) pode deixá-la sem compilar;
+a palavra pintada num argumento que não é texto também, e a figura no
+contexto dela (no argumento de um \\textbf, depois de um \\newlength
+que saiu dela). Se o .tex com as figuras não compila e o .tex sem elas
+compila, o filtro compila cada versão de cada figura num documento só
+com ela (a velha pintada, a velha sem pintura, a nova pintada, a velha
+sem par): a velha que não compila fica no comentário, e a nova sai
+como "figura alterada"; a nova pintada que não compila sai sem
+pintura; cada recusa vira uma linha no stderr.
 Depois, o .tex inteiro com o que passou; se ainda falha, o .tex sai como
 sem o filtro. O .tex que não compila nem sem as figuras, como o texto não
 aprovado no meio de uma edição, sai com elas, porque o erro é de outro lugar; sem
@@ -364,19 +366,36 @@ MOLDURA = r"""%DIF MOLDURA (bin/figura-no-latexdiff.py)
   DIFmoldura/.style={line width=.3pt, dash pattern=on 1.2pt off .8pt},
   DIFmolduracamada/.code={\ifDIFmolduraflutua\tikzset{overlay}\fi},
   DIFmolduraaba/.style={anchor=north west, inner xsep=3pt, inner ysep=3pt,
-    outer sep=0pt, font=\scriptsize\sffamily\bfseries, align=left},
+    outer sep=0pt, font=\scriptsize\fontfamily{lmss}\fontseries{sbc}\selectfont,
+    align=left},
 }
-% O rótulo numa aba da cor da borda, com o texto em branco, uma palavra
-% por linha, na margem direita, encostada no canto de fora #1 da
+% O rótulo numa aba da cor da borda, com o texto em branco, no
+% semi-negrito condensado (sbc) da Latin Modern Sans, e não na sem
+% serifa do documento: a Heros do texto/latex/tcc.tex só tem a regular
+% e o negrito, e o LaTeX trocaria o sbc pela regular. Uma linha por
+% trecho entre espaços (o til prende o "p/~a~p.~N" da movida), na
+% margem direita, encostada no canto de fora #1 da
 % moldura, o de cima à direita: a esquerda na linha da direita, que ela
 % cobre, e o alto no alto da moldura. O canto da moldura fica reto, os
 % dois da direita, arredondados, e o encontro de baixo com a linha da
 % direita, côncavo, como numa aba de pasta. A aba flutua sempre
 % (overlay): fica na margem, fora da caixa, sem tocar a legenda nem
-% mudar a altura ou a largura da ilustração. O primeiro nó, vazio,
-% mede a aba; o segundo põe o texto por cima do fundo.
+% mudar a altura ou a largura da ilustração. O primeiro nó, invisível,
+% mede a aba; o segundo põe o texto por cima do fundo. Depois do
+% \DIFmovida, a aba diz o rótulo dele, e não o #3, marca o lugar com
+% a âncora e o \label do lado e leva o link ao outro lado, numa caixa
+% do tamanho da aba, sem a borda do hyperref.
 \providecommand{\DIFmolduraaba}[3]{\begin{scope}[overlay]%
-  \path #1 node[DIFmolduraaba, text opacity=0] (DIFaba) {\DIFmolduraabalinhas{#3}};
+  \ifx\DIFmolduraabaaqui\empty
+    \def\DIFmolduraabaconteudo{\DIFmolduraabalinhas{#3}}%
+    \let\DIFmolduraabamedida\DIFmolduraabaconteudo
+  \else
+    \def\DIFmolduraabaconteudo{\BeginAccSupp{method=escape,
+        ActualText=\DIFmovidabusca}\DIFmolduraabalinhas{\DIFmovidatexto}\EndAccSupp{}}%
+    \def\DIFmolduraabamedida{\BeginAccSupp{ActualText={}}%
+      \DIFmolduraabalinhas{\DIFmovidatexto}\EndAccSupp{}}%
+  \fi
+  \path #1 node[DIFmolduraaba, text opacity=0] (DIFaba) {\DIFmolduraabamedida};
   \fill[#2] ([xshift=-.3pt]DIFaba.north west)
     -- ([xshift=-1.5pt]DIFaba.north east)
     arc[start angle=90, end angle=0, radius=1.5pt]
@@ -386,12 +405,60 @@ MOLDURA = r"""%DIF MOLDURA (bin/figura-no-latexdiff.py)
     arc[start angle=90, end angle=180, radius=1.5pt]
     -- ([xshift=-.3pt,yshift=-1.5pt]DIFaba.south west)
     -- cycle;
-  \path #1 node[DIFmolduraaba, text=white] {\DIFmolduraabalinhas{#3}};\end{scope}}
+  \path #1 node[DIFmolduraaba, text=white] {\DIFmolduraabaconteudo};
+  \ifx\DIFmolduraabaaqui\empty\else
+    \path #1 node[inner sep=0pt]
+      {\hypertarget{\DIFmolduraabaaqui}{}\label{\DIFmolduraabaaqui}};
+    \pgfpointdiff{\pgfpointanchor{DIFaba}{south west}}%
+      {\pgfpointanchor{DIFaba}{north east}}%
+    \pgfgetlastxy\DIFmolduraabal\DIFmolduraabaa
+    \path (DIFaba.south west) node[anchor=south west, inner sep=0pt, outer sep=0pt]
+      {\hypersetup{pdfborder={0 0 0}}\hyperlink{\DIFmolduraabaalvo}%
+        {\hbox to\DIFmolduraabal{\vrule height\DIFmolduraabaa width0pt\hfil}}};
+  \fi\end{scope}}
 % As palavras de #1, uma por linha (o \\ do nó com align); o rótulo
 % que chega numa macro (o \DIFlst@rotulo) se expande antes.
 \providecommand{\DIFmolduraabalinhas}[1]{\expandafter\DIFmolduraabauma#1 \DIFmolduraabafim}
 \def\DIFmolduraabauma#1 #2\DIFmolduraabafim{#1%
   \if\relax\detokenize{#2}\relax\else\\\DIFmolduraabauma#2\DIFmolduraabafim\fi}
+% A ilustração movida (bin/movida-no-latexdiff.py): #1 é o lado, velha
+% ou nova, #2, o tipo (figura, listagem, tabela), e #3, o \label do
+% float. Antes da marca da ilustração, no grupo dela, guarda os nomes
+% do \label deste lado e do outro e o rótulo da aba, em três linhas: o
+% tipo, no \tiny, "movida" e "p/ a p. N" no velho, "da p. N" no novo,
+% com o "p. N" em negrito, ou "nesta p." com as duas páginas iguais.
+% O texto que o leitor de PDF extrai é o \DIFmovidabusca, numa linha só
+% (o ActualText do accsupp): sem ele, o Poppler do Evince lê a linha do
+% \tiny num bloco à parte, e a busca por "figura movida" pode não achar
+% a aba; o nó invisível que mede a aba extrai o texto vazio, para ela
+% não sair duas vezes. Sem o hyperref, a aba sai sem o link.
+\RequirePackage{refcount}
+\providecommand*{\DIFmolduraabaaqui}{}
+\providecommand{\hypersetup}[1]{}
+\providecommand{\hyperlink}[2]{#2}
+\providecommand{\hypertarget}[2]{#2}
+\providecommand*{\DIFmovidaoutrovelha}{nova}
+\providecommand*{\DIFmovidaoutronova}{velha}
+\providecommand*{\DIFmovidaparavelha}{p/~a}
+\providecommand*{\DIFmovidaparanova}{da}
+\providecommand{\DIFmovidatipo}[1]{{\tiny #1}}
+\providecommand*{\DIFmovidabuscavelha}{p/ a}
+\providecommand*{\DIFmovidabuscanova}{da}
+\RequirePackage{accsupp}
+\providecommand{\DIFmovida}[3]{%
+  \edef\DIFmolduraabaaqui{DIFmovida-#1-#3}%
+  \edef\DIFmolduraabaalvo{DIFmovida-\csname DIFmovidaoutro#1\endcsname-#3}%
+  \edef\DIFmovidaaqui{\getpagerefnumber{\DIFmolduraabaaqui}}%
+  \edef\DIFmovidala{\getpagerefnumber{\DIFmolduraabaalvo}}%
+  \ifx\DIFmovidaaqui\DIFmovidala
+    \def\DIFmovidatexto{\DIFmovidatipo{#2} movida nesta~p.}%
+    \def\DIFmovidabusca{#2 movida nesta p.}%
+  \else
+    \def\DIFmovidatexto{\DIFmovidatipo{#2} movida
+      \csname DIFmovidapara#1\endcsname~{\fontseries{bx}\selectfont p.~\DIFmovidala}}%
+    \edef\DIFmovidabusca{#2 movida \csname DIFmovidabusca#1\endcsname\space
+      p. \DIFmovidala}%
+  \fi}
 %DIF FIM DA MOLDURA
 """
 

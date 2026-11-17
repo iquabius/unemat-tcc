@@ -1431,6 +1431,12 @@ class Metricas(unittest.TestCase):
                   " \\href{http://c.d}{site}\\hspace{2pt}")
         self.assertEqual(anotar.palavras(trecho), 4)
 
+    def test_aba_da_movida_não_conta(self):
+        # O \DIFmovida do bin/movida-no-latexdiff.py leva o lado, o tipo e
+        # o rótulo da aba, que não são texto do trabalho.
+        trecho = "Texto \\DIFmovida{nova}{figura}{fig:a-1}antes. Fim"
+        self.assertEqual(anotar.palavras(trecho), 3)
+
     def test_o_que_entra_numa_nota_não_conta(self):
         lugares, _ = anotar.metricas("\\begin{document}\\chapter{A}\nVelho. "
                                      "\\notamudou{nota \\DIFadd{nova demais}}\n")
