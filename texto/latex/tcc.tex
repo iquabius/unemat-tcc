@@ -339,8 +339,9 @@
 
 % O nome de uma tecnologia na grade, em 8 pt e negrito, numa linha de altura
 % fixa; com o modo, \nagradecom põe o que a implementação acrescenta ("com
-% RxJS") na segunda linha, em 8 pt sem negrito, para todas as caixas de duas
-% linhas terem a mesma altura (decisão do autor em 2026-10-31). A segunda
+% RxJS") na segunda linha, em 8 pt, sem negrito salvo a tecnologia
+% secundária (abaixo), para todas as caixas de duas linhas terem a mesma
+% altura (decisão do autor em 2026-10-31). A segunda
 % linha sem logo deixa o da primeira no meio da faixa, sem meia faixa vazia.
 %
 % Na caixa de dois logos, cada linha tem a altura do seu logo, com o texto
@@ -416,9 +417,10 @@
 % A grade: quatro colunas com 0,5 cm entre elas, a coluna dos rótulos à
 % esquerda, e 0,35 cm entre as fileiras, para a figura ficar mais baixa
 % (decisão do autor em 2026-11-10); o vão deixa o corpo da seta à vista além
-% da ponta, uns 5 pt além da de 5 pt e 3 pt além da de 7 pt. O nome vai sem
-% negrito, para a faixa dos logos caber na caixa (decisão do autor em
-% 2026-11-05).
+% da ponta, uns 5 pt além da de 5 pt e 3 pt além da de 7 pt. O tec põe o
+% \footnotesize redondo, que a faixa dos logos pedia (decisão do autor em
+% 2026-11-05); o \nagrade e o \nagradecom o trocam pelo \scriptsize, com o
+% nome em negrito (decisão do autor em 2026-11-10).
 \tikzset{
   grade/.style={
     font=\scriptsize,
