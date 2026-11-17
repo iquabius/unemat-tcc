@@ -400,17 +400,24 @@ interface, que fica com a apresentação (seção "Especificação:
 OpenSpec").
 
 Na pasta copiada da versão anterior, por uma mudança entre rodadas ou
-por um passo da terceira rodada, o `README.org` registra só o que a
-criou: ele começa um arquivo novo, que aponta para o da anterior. Na
-primeira rodada, a pasta se edita no lugar, e o `README.org` ganha uma
-seção por mudança dentro da rodada, na ordem dos commits, com o título
-"Mudança: <o que muda>", e não "Passo", que no `GLOSSARY.md` é a
-passagem de uma implementação a outra. O arquivo não é notação: a
-contagem de linhas da concisão (ADR 0017, tcc-hlh7) e o script dos
-`.diff` das comparações (tcc-p5s6), quando forem escritos, o deixam de
-fora. As pastas feitas antes de 2026-11-10 nasceram sem
-ele, e a mudança seguinte que parte de uma delas o escreve na pasta
-dele.
+por um passo da terceira rodada, o `README.org` registra o que a criou,
+e não o da anterior: ele começa um arquivo novo, que aponta para o da
+anterior. Na primeira rodada, a pasta se edita no lugar, e o
+`README.org` ganha uma seção por mudança dentro da rodada, na ordem dos
+commits, com o título "Mudança: <o que muda>", e não "Passo", que no
+`GLOSSARY.md` é a passagem de uma implementação a outra. A mudança
+dentro da rodada que alcança também as pastas de versão as edita no
+lugar: a seção completa fica no `README.org` da primeira pasta que tem o
+código mudado, e o de cada pasta de versão ganha uma seção curta, com o
+mesmo título, que diz o que mudou ali e aponta para ela (decisão do
+autor de 2026-11-17). A seção curta não repete a receita, as fontes nem
+o resto do registro, que valem pela completa: é a exceção à cópia da
+receita em cada pasta da mudança (acima) e à lista do que o registro
+leva em toda pasta (abaixo). O arquivo não é notação: a contagem de
+linhas da concisão (ADR 0017, tcc-hlh7) e o script dos `.diff` das
+comparações (tcc-p5s6), quando forem escritos, o deixam de fora. As
+pastas feitas antes de 2026-11-10 nasceram sem ele, e a mudança seguinte
+que parte de uma delas o escreve na pasta dele.
 
 O que ele registra, em toda pasta:
 
