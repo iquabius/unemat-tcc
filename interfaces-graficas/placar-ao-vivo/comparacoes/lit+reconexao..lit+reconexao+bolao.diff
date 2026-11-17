@@ -10,7 +10,7 @@ index bc2ec84..6056c08 100644
    "type": "module",
    "description": "Placar ao Vivo em Lit (propagação por re-renderização sobre o Web Component)",
 diff --git a/lit+reconexao/src/main.ts b/lit+reconexao+bolao/src/main.ts
-index 1b685aa..cc84597 100644
+index 1b685aa..255afcf 100644
 --- a/lit+reconexao/src/main.ts
 +++ b/lit+reconexao+bolao/src/main.ts
 @@ -1,5 +1,6 @@
@@ -20,17 +20,18 @@ index 1b685aa..cc84597 100644
  import {
    JOGOS,
    MENSAGENS,
-@@ -12,7 +13,9 @@ import {
+@@ -12,7 +13,10 @@ import {
    formatarTempo,
    golsNovos,
    noPalpite,
 +  pontosDoBolao,
++  totalDoBolao,
    vizinho,
 +  type Gols,
    type Lote,
  } from "../../../dominio";
  import { hospedar } from "../../../../pagina";
-@@ -32,6 +35,11 @@ class PainelDePlacares extends LitElement {
+@@ -32,6 +36,11 @@ class PainelDePlacares extends LitElement {
    @state() private chegada?: number;
    @state() private agora = Date.now();
    @state() private selecionado?: string;
@@ -42,7 +43,7 @@ index 1b685aa..cc84597 100644
  
    // Estado da coordenação: a conexão aberta, nenhuma em pausa, e o
    // relógio, que vive com o painel, e não com a conexão.
-@@ -94,6 +102,20 @@ class PainelDePlacares extends LitElement {
+@@ -94,6 +103,20 @@ class PainelDePlacares extends LitElement {
      this.reconectando = false;
    }
  
@@ -63,19 +64,15 @@ index 1b685aa..cc84597 100644
    // O Enter e o Espaço com o foco na linha a selecionam como o clique; o
    // preventDefault() impede o Espaço de rolar a página.
    private teclarNaLinha(evento: KeyboardEvent, codigo: string) {
-@@ -122,6 +144,11 @@ class PainelDePlacares extends LitElement {
+@@ -122,6 +145,7 @@ class PainelDePlacares extends LitElement {
          : this.lotes.atual
            ? ""
            : MENSAGENS.aguardando;
-+    const total = JOGOS.reduce(
-+      (soma, { codigo }) =>
-+        soma + pontosDoBolao(this.palpites[codigo], this.lotes.atual?.[codigo]),
-+      0,
-+    );
++    const total = totalDoBolao(this.palpites, this.lotes.atual);
      const jogoSelecionado = JOGOS.find(
        ({ codigo }) => codigo === this.selecionado,
      );
-@@ -149,7 +176,14 @@ class PainelDePlacares extends LitElement {
+@@ -149,7 +173,14 @@ class PainelDePlacares extends LitElement {
                const placar = this.lotes.atual?.[jogo.codigo];
                return html`
                  <tr
@@ -91,7 +88,7 @@ index 1b685aa..cc84597 100644
                    tabindex="0"
                    aria-current=${
                      jogo.codigo === this.selecionado ? "true" : nothing
-@@ -164,7 +198,7 @@ class PainelDePlacares extends LitElement {
+@@ -164,7 +195,7 @@ class PainelDePlacares extends LitElement {
                    <td>
                      ${golsNovos(this.lotes.anterior?.[jogo.codigo], placar)}
                    </td>
@@ -100,7 +97,7 @@ index 1b685aa..cc84597 100644
                  </tr>
                `;
              })}
-@@ -191,6 +225,38 @@ class PainelDePlacares extends LitElement {
+@@ -191,6 +222,38 @@ class PainelDePlacares extends LitElement {
          <button type="button" class="pausa" @click=${this.alternarPausa}>
            ${this.pausado ? ROTULOS.retomar : ROTULOS.pausar}
          </button>
@@ -139,7 +136,7 @@ index 1b685aa..cc84597 100644
          <section class="detalhe">
            <p class="detalhe-jogo">
              ${jogoSelecionado?.codigo ?? MENSAGENS.semJogo}
-@@ -211,7 +277,9 @@ class PainelDePlacares extends LitElement {
+@@ -211,7 +274,9 @@ class PainelDePlacares extends LitElement {
                        )}
                      </dd>
                      <dt>Palpite</dt>

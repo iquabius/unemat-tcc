@@ -14,6 +14,7 @@ import {
   golsNovos,
   noPalpite,
   pontosDoBolao,
+  totalDoBolao,
   vizinho,
   type Gols,
   type Lote,
@@ -144,11 +145,7 @@ class PainelDePlacares extends LitElement {
         : this.lotes.atual
           ? ""
           : MENSAGENS.aguardando;
-    const total = JOGOS.reduce(
-      (soma, { codigo }) =>
-        soma + pontosDoBolao(this.palpites[codigo], this.lotes.atual?.[codigo]),
-      0,
-    );
+    const total = totalDoBolao(this.palpites, this.lotes.atual);
     const jogoSelecionado = JOGOS.find(
       ({ codigo }) => codigo === this.selecionado,
     );

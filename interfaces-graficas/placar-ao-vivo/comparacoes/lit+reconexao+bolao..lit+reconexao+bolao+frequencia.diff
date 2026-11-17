@@ -10,7 +10,7 @@ index 6056c08..6d59c72 100644
    "type": "module",
    "description": "Placar ao Vivo em Lit (propagação por re-renderização sobre o Web Component)",
 diff --git a/lit+reconexao+bolao/src/main.ts b/lit+reconexao+bolao+frequencia/src/main.ts
-index cc84597..f3b1513 100644
+index 255afcf..7dae4da 100644
 --- a/lit+reconexao+bolao/src/main.ts
 +++ b/lit+reconexao+bolao+frequencia/src/main.ts
 @@ -2,10 +2,11 @@ import { LitElement, html, nothing } from "lit";
@@ -32,9 +32,9 @@ index cc84597..f3b1513 100644
    noPalpite,
 +  pedirFrequencia,
    pontosDoBolao,
+   totalDoBolao,
    vizinho,
-   type Gols,
-@@ -56,6 +58,7 @@ class PainelDePlacares extends LitElement {
+@@ -57,6 +59,7 @@ class PainelDePlacares extends LitElement {
    }
  
    override connectedCallback() {
@@ -42,7 +42,7 @@ index cc84597..f3b1513 100644
      super.connectedCallback();
      if (!this.pausado) this.conectar();
      this.pararRelogio = iniciarRelogio(() => (this.agora = Date.now()));
-@@ -70,7 +73,7 @@ class PainelDePlacares extends LitElement {
+@@ -71,7 +74,7 @@ class PainelDePlacares extends LitElement {
    }
  
    private conectar() {
@@ -51,7 +51,7 @@ index cc84597..f3b1513 100644
      this.conexao.addEventListener("message", (mensagem) =>
        this.receber(lerLote(mensagem)),
      );
-@@ -225,6 +228,23 @@ class PainelDePlacares extends LitElement {
+@@ -222,6 +225,23 @@ class PainelDePlacares extends LitElement {
          <button type="button" class="pausa" @click=${this.alternarPausa}>
            ${this.pausado ? ROTULOS.retomar : ROTULOS.pausar}
          </button>
