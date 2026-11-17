@@ -9,8 +9,9 @@
   Dimensões Cognitivas de Notações, aplicadas ao código. O /benchmark/ de
   notação são cinco interfaces (Contador, Reserva de Passagem, Login com
   Quarentena, Placar ao Vivo e Planilha), implementadas no Web Component,
-  no Lit, no React e no Solid e avaliadas em três rodadas, a terceira com
-  mais seis modelos de programação no Login e no Placar ao Vivo. Os termos do
+  no Lit, no React e no Solid; a avaliação se planeja em três rodadas, a
+  terceira com mais seis modelos de programação no Login e no Placar ao
+  Vivo. Os termos do
   projeto estão no =GLOSSARY.md=.
 
 * Leiaute
@@ -48,20 +49,25 @@
 * Normas
 
   A formatação segue a ABNT vigente e, onde não diverge dela, o regimento de
-  TCC do curso; dos modelos do curso fica só o que a norma deixa escolher
-  (ADR 0026). Da ABNT, o texto cita só a NBR ISO 9241-210, além da WCAG 2.2
+  TCC do curso; dos modelos do curso fica só o que a norma deixa escolher,
+  e o título e o subtítulo saem em 16 pt, por escolha do autor, contra os
+  12 pt do regimento (ADR 0026). Da ABNT, o texto cita só a NBR ISO
+  9241-210, além da WCAG 2.2
   (=w3c2024=) e do HTML Standard (=whatwg2026=), que são de fora dela; as
   outras NBR regem a classe (=texto/latex/unemat-comp.cls=), o
-  =texto/latex/tcc.tex= e as regras de =texto/AGENTS.md=. O projeto não tem
-  o texto dessas NBR: cada uma se lê por um guia de biblioteca
-  universitária.
+  =texto/latex/tcc.tex= e as regras de =texto/AGENTS.md=. Delas, o acervo
+  tem o texto só da NBR 14724:2024
+  (=unemat/abnt/nbr14724-2024-trabalhos-academicos.ufes.pdf=); as outras se
+  leem por um guia de biblioteca universitária.
 
   As cópias ficam em =acervo/=, fora do git, e os caminhos abaixo partem de
-  =acervo/normas/brasil/=, com o link de cada uma em =acervo/procedencia.tsv=.
+  =acervo/normas/brasil/=, salvo o da NBR ISO 9241-210, que parte da raiz,
+  com a origem de cada uma em =acervo/procedencia.tsv=, onde a cópia sem
+  link público, como a do regimento do curso, tem o link vazio.
 
   | Norma | De que trata | Lida em |
   |-------+--------------+---------|
-  | NBR 14724:2024 | trabalho acadêmico: estrutura, pré-textuais, espaçamento e legendas | =unemat/abnt/nbr14724-2024-uva-trabalhos-academicos.pdf= |
+  | NBR 14724:2024 | trabalho acadêmico: estrutura, pré-textuais, espaçamento e legendas | =unemat/abnt/nbr14724-2024-trabalhos-academicos.ufes.pdf= (a norma), =unemat/abnt/nbr14724-2024-uva-trabalhos-academicos.pdf= |
   | NBR 10520:2023 | citações; a do documento não paginado, como o vídeo, pelos guias da FURB e do IFCE | =unemat/abnt/nbr10520-2023-ufscar-citacoes.pdf=, =unesp-btu-manual-nbr10520-citacoes.pdf=, =furb2026-citacoes-nbr10520-guia-video.pdf=, =ifce2023-atualizacoes-nbr10520-resumo-mudancas.pdf= |
   | NBR 6023:2025 | referências | =unemat/abnt/nbr6023-2025-unicamp-referencias.pdf= |
   | NBR 6024:2012 | numeração das seções e alíneas | =unemat/abnt/nbr6024-2012-ufscar-numeracao-secoes.pdf= |
@@ -90,7 +96,7 @@
 * Emacs Org-mode & LaTeX
 
   Para iniciar o LaTeX, abra o arquivo =texto/latex/tcc.tex= e execute o
-  =TeX-command-master= Ctrl-c Ctrl-c. Escolha a opção “LatexMk”. O PDF sai
+  =TeX-command-master= Ctrl-c Ctrl-c. Escolha a opção “LaTeXMk”. O PDF sai
   em =texto/pdf/tcc.pdf=, e os auxiliares, em =texto/pdf/auxiliares/=
   (=texto/latex/latexmkrc=); o =TeX-output-dir= do =.dir-locals.el= leva o
   =Ctrl-c Ctrl-v= a esse PDF.
@@ -107,7 +113,8 @@
 
 ** Referência a uma seção
 
-   Todo título leva no =CUSTOM_ID= uma chave curta, escrita à mão: um ou dois
+   Todo título de =texto/*.org=, salvo o =* Footnotes= que o Org gera,
+   leva no =CUSTOM_ID= uma chave curta, escrita à mão: um ou dois
    termos, com a sigla quando houver, única no documento (=sec:dcs=, e não
    =sec:dimensoes-cognitivas=), como os nomes dos arquivos e o =chap:prog=
    (ADR 0045). Dê a chave ao escrever o título novo.
@@ -153,7 +160,7 @@
    python3 -c "import re; t = open('texto/pdf/auxiliares/tcc.log', encoding='latin-1').read(); print(sorted(set(re.findall(r\"Citation '([^']+)'\", t))) or 'nenhuma citação indefinida')"
    #+end_src
 
-   Ao contrário do comando =Tex-clean= no Emacs, este deixa alguns arquivos para
+   Ao contrário do comando =TeX-clean= no Emacs, este deixa alguns arquivos para
    trás:
 
    #+begin_src fish
@@ -257,8 +264,9 @@
    bin/exportar-org.sh -o /tmp/saida texto/*.org   # .tex noutro diretório
    #+end_src
 
-   O Emacs e o TeX Live ficam no host. De dentro do container (distrobox), o
-   script se chama de novo pelo =distrobox-host-exec=.
+   O Emacs e o TeX Live ficam no host. Sem =emacs= no =PATH=, como dentro
+   do container (distrobox), o script se chama de novo pelo
+   =distrobox-host-exec=.
 
 ** Listagens de código
 
@@ -378,7 +386,8 @@
 
    O pre-commit só confere, e o capítulo por preencher no índice recusa o commit,
    com os comandos que resolvem: o do preenchimento e o da exportação, porque o
-   =.tex= muda com as quebras. Ele não reescreve, porque o commit grava o que foi
+   =.tex= muda com as quebras. Ele deixa passar o commit que conclui um merge e,
+   sem Emacs, só avisa. Ele não reescreve, porque o commit grava o que foi
    revisado. O hook fica na configuração local, uma vez por clone:
 
    #+begin_src fish
@@ -711,7 +720,8 @@
    Cada marca do =latexdiff= grava no =.aux= a página física e a impressa,
    e o lugar dela sai das entradas do sumário, que o =.aux= traz na mesma
    ordem: o capítulo, a seção e a subseção numerados, ou as pré-textuais,
-   as referências e os apêndices. Com elas, o script gera um terceiro PDF,
+   as referências e os apêndices. Com elas, quando alguma página tem marca,
+   o script gera um terceiro PDF,
    =latexdiff-<base>..<tag>-paginas.pdf=, só com o resumo, as páginas que
    têm marca e a bibliografia (a que as citações e as chaves do resumo
    levam), e um =.json= ao lado com a página e o lugar de cada uma e as
@@ -730,14 +740,17 @@
 
    O =bin/preparar-release.sh= cria a release de cada marco como rascunho,
    ou atualiza a que já existe, com o que o =bin/gerar-versao.sh= deixou em
-   =texto/pdf/versoes/=: o título pelo nome do marco; o corpo com a
+   =texto/pdf/versoes/=: o título pela tag e o nome do marco
+   (=v0.N: nome=); o corpo com a
    mensagem da tag sem a primeira linha, o primeiro parágrafo dela como
    abertura e os outros em itens, um por parágrafo (até a v0.10, todos em
    itens), os links dos PDFs e o total das páginas alteradas, com as
    medidas, cujo detalhe por capítulo e seção fica no resumo do PDF do
-   =latexdiff=, e cada ADR citado numa nota de rodapé com o título e o link
-   para ele na tag; e como arquivos o PDF do texto, o do =latexdiff= e o
-   mesmo só com as páginas alteradas. Numa release que já existe, troca os
+   =latexdiff=, e cada ADR citado que existe em =docs/adr/= na tag numa
+   nota de rodapé com o título e o link para ele (o que não existe fica
+   sem nota, com um aviso); e como arquivos o PDF do texto, o do
+   =latexdiff= e, quando alguma página mudou, o mesmo só com as páginas
+   alteradas. Numa release que já existe, troca os
    arquivos e tira os que não são mais gerados, salvo na que ainda tem os
    PDFs de nome antigo (=diff-*=, até 2026-11-07), que ele recusa para não
    quebrar os links publicados. Não publica: o autor confere o rascunho e
