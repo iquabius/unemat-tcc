@@ -104,7 +104,7 @@
 # protótipos; a moldura, de 2026-11-16). Ele é o último que compila, para
 # compilar no MOTOR o .tex inteiro, com o que os filtros anteriores puseram
 # (depois dele, só entram o \DIFmovida, o \DIFmovidalegenda e o
-# \DIFmovidafim): se não compila, a figura
+# \DIFmovidafim, às vezes com um \par): se não compila, a figura
 # pintada que não compila sai sem pintura e a velha que nem assim
 # compila fica no comentário, e, se o .tex ainda falha, ele sai como
 # sem o filtro; o .tex que não compila nem sem as figuras marcadas (o
@@ -124,7 +124,8 @@
 # (escolhas do autor em 2026-11-16), e põe no lugar velho a legenda com o
 # nome e o número do novo e, depois da ilustração, o espaço de um float.
 # Ele vem depois dos três porque lê as marcas que eles deixam, e depois
-# do bin/marcar-quebras.py, cujo ¶ ele pula ao pôr o espaço depois da
+# do bin/marcar-quebras.py, cujo ¶ ele pula ao procurar a linha em
+# branco em volta do bloco apagado e ao pôr o espaço depois da
 # ilustração; não compila o .tex, e o \DIFmovida,
 # o \DIFmovidalegenda e o \DIFmovidafim que ele põe ficam fora da
 # conferência das figuras.

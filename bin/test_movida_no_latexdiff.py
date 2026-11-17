@@ -145,10 +145,12 @@ class Movidas(unittest.TestCase):
             figura_nova() + LISTAGEM_NOVA + TABELA_NOVA), PICT)
         for tipo in ("figure", "listing", "table"):
             with self.subTest(tipo=tipo):
-                # O fim fica depois do \end, só com comentários no meio, e
-                # antes do float seguinte.
+                # O "Texto um." e a linha em branco antes do bloco: na
+                # versão nova, o "Texto dois." abre outro parágrafo. O fim
+                # fica depois do \end, só com comentários no meio, e antes
+                # do float seguinte.
                 self.assertRegex(saida, r"%%DIFDELCMD < \\end\{%s\}\n(?:%%[^\n]*\n)*"
-                                 r"\\DIFmovidafim\n(?:%%[^\n]*\n)*"
+                                 r"\\DIFmovidafim\\par\n(?:%%[^\n]*\n)*"
                                  r"(?:%%DIFDELCMD < \\begin|\\DIFdelend)" % tipo)
         self.assertEqual(saida.count("\\DIFmovidafim"), 3)
 
@@ -159,6 +161,51 @@ class Movidas(unittest.TestCase):
                 + "\\DIFdelbegin " + LISTAGEM_APAGADA + depois
                 + "\n\n\\clearpage\nTexto tres.\n\n\\DIFaddbegin " + LISTAGEM_NOVA
                 + "\\DIFaddend\\end{document}\n")
+
+    def test_fim_com_paragrafo_novo_fecha_o_paragrafo(self):
+        # A linha em branco fora do bloco apagado, antes ou depois dele,
+        # é da versão nova: o parágrafo novo leva o \par, que desfaz o
+        # \@doendpe.
+        for antes, depois in (
+                ("Texto um.\n\n", "%DIFDELCMD < \n\\ifhmode\\DIFdel{\\P}\\ \\fi\n"
+                                  "%\n%DIFDELCMD < %%%\n\\DIFdelend Texto dois."),
+                ("Texto um.\n", "%DIFDELCMD < %%%\n\\DIFdelend \n\nTexto dois.")):
+            with self.subTest(antes=antes, depois=depois):
+                saida = md.movidas(self.lugar_velho(antes, depois), PICT)
+                self.assertIn("\\DIFmovidafim\\par\n", saida)
+
+    def test_par_na_linha_em_branco_depois_do_texto_apagado(self):
+        # O texto apagado depois da ilustração continua, na versão
+        # velha, o parágrafo dela: sai sem recuo, e o \par do parágrafo
+        # novo vai na linha em branco depois do \DIFdelend. Com a linha
+        # em branco antes do \DIFdelbegin, o parágrafo novo começa antes
+        # da ilustração, e o \par vai junto do \DIFmovidafim.
+        depois = "%DIFDELCMD < %%%\n\\DIFdel{Velho.}\n\\DIFdelend \n\nTexto dois."
+        saida = md.movidas(self.lugar_velho("Texto um.\n", depois), PICT)
+        self.assertIn("%DIFDELCMD < %%%\n\\DIFmovidafim\n\\DIFdel{Velho.}\n"
+                      "\\DIFdelend \n\\par\n\nTexto dois.", saida)
+        saida = md.movidas(self.lugar_velho("Texto um.\n\n", depois), PICT)
+        self.assertIn("%DIFDELCMD < %%%\n\\DIFmovidafim\\par\n\\DIFdel{Velho.}\n"
+                      "\\DIFdelend \n\nTexto dois.", saida)
+        self.assertNotIn("\\par\n\n", saida)
+        # Outro bloco apagado entre o \DIFdelend e a linha em branco é da
+        # versão velha: o \par vai na linha em branco depois dele.
+        depois = ("%DIFDELCMD < %%%\n\\DIFdel{Velho.}\n\\DIFdelend \n"
+                  "\\DIFdelbegin \\DIFdel{velho}\\DIFdelend\n\nTexto dois.")
+        saida = md.movidas(self.lugar_velho("Texto um.\n", depois), PICT)
+        self.assertIn("\\DIFmovidafim\n\\DIFdel{Velho.}\n\\DIFdelend \n\\DIFdelbegin "
+                      "\\DIFdel{velho}\\DIFdelend\n\\par\n\nTexto dois.", saida)
+
+    def test_fim_sem_linha_em_branco_continua_o_paragrafo(self):
+        # A linha em branco de dentro do bloco é da versão velha: a nova
+        # continua o parágrafo, sem o \par.
+        for depois in ("%DIFDELCMD < \n\\ifhmode\\DIFdel{\\P}\\ \\fi\n"
+                       "%\n%DIFDELCMD < %%%\n\\DIFdelend Texto dois.",
+                       "%DIFDELCMD < %%%\n\\DIFdelend Texto dois."):
+            with self.subTest(depois=depois):
+                saida = md.movidas(self.lugar_velho("Texto um.\n", depois), PICT)
+                self.assertIn("\\DIFmovidafim\n", saida)
+                self.assertNotIn("\\DIFmovidafim\\par", saida)
 
     def test_fim_antes_do_texto_seguinte(self):
         # O ¶ do bin/marcar-quebras.py só sai em modo horizontal: depois
@@ -171,13 +218,13 @@ class Movidas(unittest.TestCase):
         for antes, depois, esperado in (
                 ("Texto um.\n\n", "%DIFDELCMD < \n" + removida
                  + "%\n%DIFDELCMD < %%%\n\\DIFdelend Texto dois.",
-                 removida + "%\n%DIFDELCMD < %%%\n\\DIFmovidafim\n\\DIFdelend Texto"),
+                 removida + "%\n%DIFDELCMD < %%%\n\\DIFmovidafim\\par\n\\DIFdelend Texto"),
                 ("Texto um.\n", "%DIFDELCMD < \n" + removida
                  + "%\n%DIFDELCMD < %%%\n\\DIFdelend Texto dois.",
                  removida + "%\n%DIFDELCMD < %%%\n\\DIFmovidafim\n\\DIFdelend Texto"),
                 ("Texto um.\n", "%DIFDELCMD < %%%\n" + acrescentada
                  + "\n\\DIFaddend Texto dois.",
-                 acrescentada + "\\DIFmovidafim\n\n\\DIFaddend Texto"),
+                 acrescentada + "\\DIFmovidafim\\par\n\n\\DIFaddend Texto"),
                 ("Texto um.\n", "%DIFDELCMD < % nota\n%DIFDELCMD < \n" + removida
                  + "%\n\\DIFdelend Texto dois.",
                  removida + "%\n\\DIFmovidafim\n\\DIFdelend Texto")):
@@ -185,6 +232,25 @@ class Movidas(unittest.TestCase):
                 saida = md.movidas(self.lugar_velho(antes, depois), PICT)
                 self.assertIn(esperado, saida)
                 self.assertEqual(saida.count("\\DIFmovidafim"), 1)
+
+    def test_fim_com_outro_bloco_apagado_entre_eles(self):
+        # O texto de outro bloco apagado é da versão velha: entre ele e o
+        # da ilustração, a linha em branco de fora é da nova, e a de
+        # dentro dele não conta.
+        apagado = "\\DIFdelbegin \\DIFdel{velho}\\DIFdelend\n"
+        depois = "%DIFDELCMD < %%%\n\\DIFdelend Texto dois."
+        for antes, par in (
+                ("Texto um.\n\n" + apagado, True),
+                ("Texto um.\n" + apagado + "\n", True),
+                ("Texto um.\n" + apagado, False),
+                ("Texto um.\n\\DIFdelbegin \\DIFdel{velho}\n\n%DIFDELCMD < %%%\n"
+                 "\\DIFdelend\n", False)):
+            with self.subTest(antes=antes):
+                saida = md.movidas(self.lugar_velho(antes, depois), PICT)
+                self.assertIn("\\DIFmovidafim\\par\n" if par else "\\DIFmovidafim\n",
+                              saida)
+                if not par:
+                    self.assertNotIn("\\DIFmovidafim\\par", saida)
 
     def test_fim_sem_par_fica_de_fora(self):
         saida = md.movidas(documento(LISTAGEM_APAGADA, TABELA_NOVA), PICT)

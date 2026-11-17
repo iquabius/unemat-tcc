@@ -578,8 +578,9 @@
    2026-11-16). A ilustração leva o espaço de um float no meio do
    texto antes dessa legenda e, também quando a legenda fica como o
    =latexdiff= a deixou, depois da "Fonte:" (pedido do autor de
-   2026-11-16) e do ¶ da quebra que mudou ali. A busca por "listagem
-   movida" no PDF acha a aba:
+   2026-11-16) e do ¶ da quebra que mudou ali; o texto seguinte sai
+   sem recuo quando continua o parágrafo da ilustração, e com ele
+   quando abre outro. A busca por "listagem movida" no PDF acha a aba:
    o texto que o leitor extrai dela é uma linha só, "listagem movida
    p/ a p. N", pelo =ActualText= do =accsupp=. Cada aba leva um link
    ao outro lugar: o Evince mostra a prévia ao passar o mouse e vai à
