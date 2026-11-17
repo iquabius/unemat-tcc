@@ -587,7 +587,7 @@ as pastas da coluna `web-component-effect` vão precisar deles.
     ao lado, "Anterior" e "Próximo", ficam na marcação), ou o `value`
     de uma opção, entra por `${...}`:
     `<button type="button" class="pausa">${ROTULOS.pausar}</button>`,
-    no Placar, e `<option value="${TIPOS_DE_VIAGEM.ida}">`, na
+    no Placar, e `<option value="${TIPOS_DE_VIAGEM.ida}">...`, na
     Reserva;
   - o que fica vazio no esqueleto, como a mensagem da região de
     status ou a do painel de detalhe sem jogo, entra pelo
