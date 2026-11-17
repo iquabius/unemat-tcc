@@ -910,12 +910,12 @@
  \@natureza{%
   \par\bigskip
   \ifthenelse{\equal{\@orientador}{}}
-   {\textbf{Orientadora:} Profa. \@orientadora}%
+   {\textbf{Orientadora:} Prof.ª \@orientadora}%
    {\textbf{Orientador:} Prof. \@orientador}%
   \ifthenelse{\equal{\@coorientador}{}}
    {\ifthenelse{\equal{\@coorientadora}{}}
     {}
-    {\par\smallskip \textbf{Coorientadora:} Profa. \@coorientadora}}
+    {\par\smallskip \textbf{Coorientadora:} Prof.ª \@coorientadora}}
    {\par\smallskip \textbf{Coorientador:} Prof. \@coorientador}}%
  \vspace*{\stretch{7}}%
  \@localeano%
@@ -955,7 +955,7 @@
  \vspace*{\stretch{1}}%
  \textoC{1}{\textbf{BANCA EXAMINADORA}}%
  \ifthenelse{\equal{\@orientador}{}}
-  {\@assinatura{Profa. \@orientadora}{Orientadora e presidente da banca}{\@universidade}}
+  {\@assinatura{Prof.ª \@orientadora}{Orientadora e presidente da banca}{\@universidade}}
   {\@assinatura{Prof. \@orientador}{Orientador e presidente da banca}{\@universidade}}%
  \@assinatura{\@examinadorUm}{}{\@instexaminadorUm}%
  \@assinatura{\@examinadorDois}{}{\@instexaminadorDois}%
