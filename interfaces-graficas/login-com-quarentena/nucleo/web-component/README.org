@@ -130,7 +130,10 @@ contrato de responsabilidades, o =contrato.md= ao lado dela.
        só que o atributo diz o tipo do controle, os dois em CC-BY-SA 2.5
        ou posterior; nenhuma página do repositório do MDN,
        https://github.com/mdn/content, troca o =type= de um campo de
-       senha; o HTML Standard, /input type change/,
+       senha (o =LICENSE.md= dele, lido em 2026-11-17, põe a prosa em
+       CC-BY-SA 2.5 e os exemplos de código em CC0, os acrescentados a
+       partir de 2010-08-20, ou em MIT, os de antes; o que a busca cita
+       das duas páginas acima é a prosa); o HTML Standard, /input type change/,
        https://html.spec.whatwg.org/multipage/input.html#input-type-change,
        CC-BY-4.0, prevê a troca do =type= e guarda o valor entre o
        Password e o Text, sem mostrar o botão de exibir;
