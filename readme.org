@@ -633,9 +633,7 @@
    =bin/figura-no-latexdiff.py= carrega, e o do próprio
    =bin/figura-no-latexdiff.py=, que o =bin/listagem-no-latexdiff.py=,
    o =bin/tabela-no-latexdiff.py= e o =bin/movida-no-latexdiff.py=
-   carregam, e o do
-   =bin/listagem-no-latexdiff.py=, que o =bin/tabela-no-latexdiff.py=
-   carrega; o Python os guarda em =bin/__pycache__/=, também fora do
+   carregam; o Python os guarda em =bin/__pycache__/=, também fora do
    git. Os =texto/latex/*.tex= da árvore não são tocados: na partida
    e a cada troca da BASE, o capítulo cujo =.org=, cujo código puxado e
    cujo =.setup= puxado não são mais novos que o =.tex= dele entra pelo

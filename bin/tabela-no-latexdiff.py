@@ -23,8 +23,9 @@ toma a mesma altura que sem o latexdiff; a apagada, fora do float, abre
 o lugar da folga (pedido do autor de 2026-11-16).
 
 A tabela nova é o tabular, tabular* ou tabularx cujo \\begin é comando
-(pela varredura do bin/listagem-no-latexdiff.py: não é comentário, código
-em linha nem exemplo num ambiente literal) e que está inteiro num bloco
+(pela leitura do bin/saida_do_latexdiff.py: não é comentário, código
+apagado, código em linha nem exemplo num ambiente literal) e que está
+inteiro num bloco
 acrescentado: a marca antes do \\begin é um \\DIFaddbegin (com ou sem o
 FL), e a primeira depois dele, o \\DIFaddend, vem depois do \\end. A
 apagada é o mesmo tabular em comentários %DIFDELCMD <, inteiro num bloco
@@ -54,11 +55,12 @@ confere, e o .tex sai como veio. São uns 4,3 s no pdflatex (a medida daquele fi
 de 2026-10-29) a cada .tex com tabela inteira nova ou apagada, e mais
 quando a compilação falha.
 """
-import bisect
 import importlib.util
 import re
 import sys
 from pathlib import Path
+
+import saida_do_latexdiff as sd
 
 BIN = Path(__file__).resolve().parent
 
@@ -68,7 +70,6 @@ NOVA = re.compile(r"\\begin\{(%s)\}" % AMBIENTE)
 # O \begin comentado, desde o prefixo do comentário; o que vem antes dele
 # na mesma linha (o \DIFdelbegin, o espaço) fica fora.
 APAGADA = re.compile(r"(?m)%%DIFDELCMD < [ \t]*\\begin\{(%s)\}" % AMBIENTE)
-MARCA = re.compile(r"\\DIF(add|del)(begin|end)(?:FL)?(?![A-Za-z])")
 PREFIXO = "%DIFDELCMD < "
 
 PREAMBULO = r"""%DIF TABELAS (bin/tabela-no-latexdiff.py)
@@ -110,37 +111,6 @@ def modulo(nome, arquivo):
     return carregado
 
 
-def marcas(corpo, comandos):
-    """As marcas de bloco que começam num comando, em ordem: (posição,
-    "add" ou "del", "begin" ou "end")."""
-    return [(m.start(), m[1], m[2]) for m in MARCA.finditer(corpo)
-            if m.start() in comandos]
-
-
-def dentro(lista, tipo, inicio, fim):
-    """Se de inicio a fim está inteiro num bloco do tipo ("add" ou "del"):
-    a marca antes de inicio abre esse bloco, e a primeira depois dele o
-    fecha, depois de fim."""
-    k = bisect.bisect_left(lista, (inicio,))
-    return (0 < k < len(lista) and lista[k - 1][1:] == (tipo, "begin")
-            and lista[k][1:] == (tipo, "end") and lista[k][0] >= fim)
-
-
-def fim_do_ambiente(texto, ambiente, k, comandos=None):
-    """Onde acaba o \\end{ambiente} do mesmo nível do \\begin que acaba
-    em k, ou None. Com comandos, só contam o \\begin e o \\end que começam
-    num deles."""
-    regex = re.compile(r"\\(begin|end)\{%s\}" % re.escape(ambiente))
-    nivel = 1
-    for m in regex.finditer(texto, k):
-        if comandos is not None and m.start() not in comandos:
-            continue
-        nivel += 1 if m[1] == "begin" else -1
-        if nivel == 0:
-            return m.end()
-    return None
-
-
 def moldura(cor, rotulo, tabular, flutua=True):
     """A tabela na moldura; a apagada, fora do float, com flutua=False."""
     chamada = f"\\DIFmolduradatabela{{{cor}}}{{{rotulo}}}{{%\n{tabular}}}"
@@ -164,47 +134,35 @@ def tabelas(tex, compila):
     inicio = DOCUMENTO.search(tex)
     if not inicio:
         return tex
-    listagem = modulo("listagem_no_latexdiff", "listagem-no-latexdiff.py")
     k = inicio.start()
     corpo = tex[k:]
-    _, comentarios, comandos = listagem.varrer(corpo)
-    lista = marcas(corpo, comandos)
+    leitura = sd.ler(corpo, desde=0)
+    fins = {a.inicio: a.fim for a in leitura.ambientes(AMBIENTE, apagado=False)}
+    apagados = {a.inicio: a for a in leitura.ambientes(AMBIENTE) if a.apagado}
     trocas = []  # (início, fim, texto novo)
 
     for m in NOVA.finditer(corpo):
-        if m.start() not in comandos:
+        if not leitura.comando(m.start()):
             continue
-        fim = fim_do_ambiente(corpo, m[1], m.end(), comandos)
-        if fim is not None and dentro(lista, "add", m.start(), fim):
+        fim = fins.get(m.start())
+        if fim is not None and leitura.dentro(m.start(), fim, "add"):
             trocas.append((m.start(), fim, moldura(
                 "DIFmolduranova", "tabela nova", corpo[m.start():fim])))
 
     for m in APAGADA.finditer(corpo):
-        if m.start() not in comentarios:
+        if not leitura.comeca(m.start(), *sd.COMENTARIOS):
             continue
         # As linhas do \begin ao \end comentado do mesmo nível: a primeira a
         # partir dele, e a última inteira. As sem o prefixo (as palavras no
         # \DIFdelFL) vão junto, e só o código comentado conta o nível.
-        inicio_linha = m.start()
-        fim_linha = corpo.find("\n", m.end())
-        linhas = [corpo[inicio_linha:fim_linha if fim_linha >= 0 else len(corpo)]]
-        nivel, ambiente = 1, m[1]
-        regex = re.compile(r"\\(begin|end)\{%s\}" % re.escape(ambiente))
-        nivel -= sum(1 if x[1] == "end" else -1
-                     for x in regex.finditer(linhas[0], len(m[0])))
-        while nivel > 0 and fim_linha >= 0:
-            proxima = corpo.find("\n", fim_linha + 1)
-            linha = corpo[fim_linha + 1:proxima if proxima >= 0 else len(corpo)]
-            if PREFIXO in linha:
-                codigo = linha.split(PREFIXO, 1)[1]
-                nivel += sum(1 if x[1] == "begin" else -1
-                             for x in regex.finditer(codigo))
-            linhas.append(linha)
-            fim_linha = proxima
-        if nivel > 0:
+        ambiente = apagados.get(m.end() - len("\\begin{%s}" % m[1]))
+        if ambiente is None:
             continue
-        fim = (fim_linha if fim_linha >= 0 else len(corpo))
-        if not dentro(lista, "del", m.start(), fim):
+        fim = corpo.find("\n", ambiente.fim)
+        fim = len(corpo) if fim < 0 else fim
+        linhas = corpo[m.start():fim].split("\n")
+        regex = re.compile(r"\\(begin|end)\{%s\}" % re.escape(m[1]))
+        if not leitura.dentro(m.start(), fim, "del"):
             continue
         restauradas = restaurar(linhas)
         if restauradas is None:
