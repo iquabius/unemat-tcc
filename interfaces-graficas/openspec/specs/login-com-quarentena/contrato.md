@@ -71,11 +71,11 @@ passa a situação conectado a encerrada noutra aba e não muda as outras.
 A sessão começa com os segundos em zero. A saída da página cancela a
 tentativa, para o relógio e fecha o canal.
 
-- **Web Component**: o campo já é o estado, e o tratador da digitação
-  só habilita o Entrar, sem cópia.
-- **Web Component** e **Lit**: o tratador abre e para o relógio, e o
-  início da sessão, na resposta, zera os segundos; o canal abre no
-  `connectedCallback` e fecha no `disconnectedCallback`.
+- **Web Component** e **Lit**: o tratador para o relógio, e o início
+  da sessão, na resposta, o abre e zera os segundos; o canal abre no
+  `connectedCallback` e fecha no `disconnectedCallback`. No Web
+  Component, o campo já é o estado, e o tratador da digitação só
+  habilita o Entrar, sem cópia.
 - **React**: um efeito abre o relógio enquanto a situação é
   "conectado", e a limpeza dele o para (seção Declarado); o Entrar zera
   os segundos, porque o efeito roda depois da pintura; um efeito sem
@@ -89,9 +89,9 @@ se a opção estiver marcada quando a resposta chegar. As operações de
 armazenamento são comuns.
 
 As falhas devem mudar só na resposta da tentativa ou no fim da
-quarentena. Web Component e Lit abrem o relógio no tratador e o
-fecham ao sair da tela. React e Solid ligam o relógio à situação e
-registram a limpeza no efeito.
+quarentena. Web Component e Lit abrem o relógio na resposta da
+tentativa e o fecham ao sair da tela. React e Solid ligam o relógio
+à situação e registram a limpeza no efeito.
 
 ## Tela
 
@@ -113,6 +113,6 @@ Exibir, o Entrar, a situação, o relógio e o Sair.
 ## Declarado
 
 - **React** e **Solid**: o relógio vive num efeito que depende da
-  situação, e não no tratador, como no Web Component e no Lit. É a
-  orquestração de cada passo, e a diferença se declara no texto (ADR
-  0013).
+  situação, e não na resposta da tentativa, como no Web Component e no
+  Lit. É a orquestração de cada passo, e a diferença se declara no texto
+  (ADR 0013).

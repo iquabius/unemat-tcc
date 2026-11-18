@@ -418,9 +418,8 @@ receita em cada pasta da mudança (acima) e à lista do que o registro
 leva em toda pasta (abaixo). O arquivo não é notação: o script dos
 `.diff` das comparações (`npm run comparacoes`) o deixa de fora, e a
 contagem de linhas da concisão (ADR 0017, tcc-hlh7), quando for
-escrita, também. As
-pastas feitas antes de 2026-11-10 nasceram sem ele, e a mudança seguinte
-que parte de uma delas o escreve na pasta dele.
+escrita, também. As pastas feitas antes de 2026-11-10 nasceram sem ele,
+e a mudança seguinte que parte de uma delas o escreve na pasta dele.
 
 O que ele registra, em toda pasta:
 
@@ -587,12 +586,14 @@ as pastas da coluna `web-component-effect` vão precisar deles.
   atributos em nós guardados; na de 2026-10-15, o laço com
   `createElement`, ou que cria um elemento personalizado, monta a
   maior parte das coleções, com os números na subseção "Contagens" da
-  mesma seção. A coleção que muda, porém, neles se esvazia e se
-  remonta (`replaceChildren`). A nota diz que nenhum levantamento
+  mesma seção. Na conclusão da seção, porém, a coleção que muda se
+  esvazia e se remonta (`replaceChildren`, `textContent = ""`), com
+  as exceções na tabela dela. A nota diz que nenhum levantamento
   sistemático classifica a forma de montagem, e o ADR 0037 diz as
   alternativas e o custo. A constante `as const` do domínio, que não
   vem do usuário nem do servidor, não é dado, e entra de um de dois
-  modos, conforme o que o esqueleto escreve (decisões do autor de 2026-11-17):
+  modos, conforme o que o esqueleto escreve (decisões do autor de
+  2026-11-17):
   - o que o esqueleto já escreve, como o rótulo de um controle que
     muda com o estado, que por isso vem do domínio (os rótulos fixos
     ao lado, "Anterior" e "Próximo", ficam na marcação), ou o `value`
@@ -727,7 +728,7 @@ cobrem toda subpasta de `nucleo/` e de `entorno/`. As colunas, em
   mensagem, com o tratador que despacha uma ação e o *reducer* puro do
   React com `useReducer`. O `solid-js` não tem primitiva como o
   `useReducer`, e o estado fica num *store* sem `reconcile`:
-  `const despachar = (acao) => setEstado(reducer(unwrap(estado),
+  `const despachar = (acao: Acao) => setEstado(reducer(unwrap(estado),
   acao))`, que funde o primeiro nível e notifica só a chave que mudou,
   como os *signals* do Solid de origem. A fusão rasa não apaga a chave
   que o *reducer* omite, e por isso ele devolve sempre todas as chaves

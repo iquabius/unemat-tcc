@@ -45,8 +45,8 @@ registro.
    =createSignal<TipoDeViagem>(TIPOS_DE_VIAGEM.ida)=, a comparação na
    função =idaEVolta=, e o =value= das duas opções no JSX,
    =<option value={TIPOS_DE_VIAGEM.ida}>=. A troca se fez por um
-   script, igual nas três pastas, seguido do Prettier. Conformidade: 22 de 22, e as
-   capturas ficaram iguais às versionadas.
+   script, igual nas três pastas, seguido do Prettier. Conformidade: 22
+   de 22, e as capturas ficaram iguais às versionadas.
 
 ** Fontes
 

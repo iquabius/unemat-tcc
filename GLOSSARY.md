@@ -369,7 +369,7 @@ estado seguinte a partir do anterior, no React e no Solid, como a que o
 _Avoid_: função de atualização (a forma da documentação antiga do React
 em português; textos brasileiros, como os da Alura e do Hora de Codar,
 chamam o próprio *setter* de "função de atualização de estado", e a
-atualização é a dos derivados e da tela); *updater* sem tradução
+atualização é a dos derivados e da tela)
 
 **Atualização**:
 O que leva uma alteração de estado aos valores derivados e à tela: na

@@ -44,9 +44,10 @@ registro.
    Aqui, as trocas são quatro: o estado inicial,
    =useState<TipoDeViagem>(TIPOS_DE_VIAGEM.ida)=, a comparação,
    =const idaEVolta = tipo === TIPOS_DE_VIAGEM.idaEVolta;=, e o =value=
-   das duas opções no JSX, =<option value={TIPOS_DE_VIAGEM.ida}>=. A troca
-   se fez por um script, igual nas três pastas, seguido do Prettier.
-   Conformidade: 22 de 22, e as capturas ficaram iguais às versionadas.
+   das duas opções no JSX, =<option value={TIPOS_DE_VIAGEM.ida}>=. A
+   troca se fez por um script, igual nas três pastas, seguido do
+   Prettier. Conformidade: 22 de 22, e as capturas ficaram iguais às
+   versionadas.
 
 ** Fontes
 

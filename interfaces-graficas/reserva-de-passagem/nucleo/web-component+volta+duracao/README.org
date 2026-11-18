@@ -83,9 +83,10 @@ E os da base e os da volta empurrada, que não podem quebrar.
 - O "desabilitado com a volta" do passo 2 só entrou na edição 9, depois
   dos passos 4 e 5: a marcação nasceu com =disabled=, como a volta, e a
   troca de tipo ainda não o tirava. Os cenários o acusaram (seção "A
-  ordem forçada").
+  ordem forçada e a avaliação progressiva").
 - O passo 6 se fez em três vezes, uma por tratador (edições 10, 12 e
-  13), cada uma acusada por um cenário.
+  13), cada uma acusada por um cenário, e pediu também o =import= que o
+  =tsc= acusou (edição 11).
 
 * O que li antes de editar
 
@@ -234,7 +235,7 @@ na 5, a lista do Reservar já se escreveu na forma do Prettier.
 * O que o teste pegou
 
 - Os oito cenários da duração, um grupo por edição (seção "A ordem
-  forçada").
+  forçada e a avaliação progressiva").
 - Defeito de propósito 1: em =tratarIda()=, =this.recalcularDias();=
   antes da volta empurrada, e não depois. Os 36 passaram: no "Editar a
   ida recalcula os dias", a ida 01/03/2028 empurra a volta de
@@ -264,9 +265,9 @@ na 5, a lista do Reservar já se escreveu na forma do Prettier.
   literais "ida" e "ida-e-volta" do tipo da viagem passaram a
   =TIPOS_DE_VIAGEM.ida= e =TIPOS_DE_VIAGEM.idaEVolta=. A receita, o que
   se fez e as fontes estão em
-  [[file:../web-component/README.org][../web-component/README.org]], seção
-  "Mudança: o tipo da viagem sai do domínio". Conformidade desta pasta:
-  36 de 36, e as capturas ficaram iguais às versionadas.
+  [[file:../web-component/README.org][../web-component/README.org]],
+  seção "Mudança: o tipo da viagem sai do domínio". Conformidade desta
+  pasta: 36 de 36, e as capturas ficaram iguais às versionadas.
 
 * Mudança: o erro da volta e o de Dias saem do domínio
 
@@ -274,6 +275,7 @@ na 5, a lista do Reservar já se escreveu na forma do Prettier.
   volta passou a =erroDaVolta= e, com duração, o de Dias, a
   =erroDosDiasHabilitados=, as duas do =dominio.ts=. A receita, o que
   se fez e o que o teste pegou estão em
-  [[file:../web-component/README.org][../web-component/README.org]], seção
-  "Mudança: o erro da volta e o de Dias saem do domínio". Conformidade
-  desta pasta: 36 de 36, e as capturas ficaram iguais às versionadas.
+  [[file:../web-component/README.org][../web-component/README.org]],
+  seção "Mudança: o erro da volta e o de Dias saem do domínio".
+  Conformidade desta pasta: 36 de 36, e as capturas ficaram iguais às
+  versionadas.

@@ -173,16 +173,19 @@ parênteses, o =tsc= e a conformidade (40 cenários) logo depois.
 
 - MDN, =<input type="checkbox">=,
   [[https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input/checkbox#checked]];
-  lida em 2026-11-14; CC BY-SA 2.5 ou posterior; nível 1. Valida o
-  =checked= da propriedade IDL como o estado atual da caixa (o
-  atributo de conteúdo não muda com o clique) e o =change= entre os
-  eventos da caixa (seção "Technical summary"), com o
-  =addEventListener("change", ...)= no exemplo.
+  lida em 2026-11-14; a prosa em CC BY-SA 2.5 ou posterior e o exemplo
+  de código em CC0 ou MIT, sem como saber qual (página de atribuição do
+  MDN); nível 1. Valida o =checked= da propriedade IDL como o estado
+  atual da caixa (o atributo de conteúdo não muda com o clique) e o
+  =change= entre os eventos da caixa (seção "Technical summary"), com
+  o =addEventListener("change", ...)= no exemplo.
 - MDN, =Window.localStorage=,
-  [[https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage]];
-  lida em 2026-11-14; CC BY-SA 2.5 ou posterior; nível 1. Valida a
-  gravação que sobrevive à sessão do navegador e o =removeItem=, que o
-  domínio usa; o código desta pasta só chama as funções do domínio.
+  [[https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage#examples]];
+  lida em 2026-11-14; a prosa em CC BY-SA 2.5 ou posterior e o exemplo
+  de código em CC0 ou MIT, sem como saber qual (página de atribuição do
+  MDN); nível 1. Valida a gravação que sobrevive à sessão do navegador
+  e o =removeItem= do exemplo da seção "Examples", que o domínio usa; o
+  código desta pasta só chama as funções do domínio.
 - As fontes do MDN do [[file:../web-component/README.org][../web-component/README.org]]
   valem aqui: "Using custom elements", sobre o =connectedCallback=, e
   "BroadcastChannel: message event", sobre o =addEventListener=.

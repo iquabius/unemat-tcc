@@ -178,8 +178,9 @@ edição de formatação.
 - O =!volta.disabled= no lugar de =this.tipo.value === "ida-e-volta"=,
   que segue =validar()=.
 - O "Ida no último dia representável conserva a volta" passa também
-  sem a mudança (seção "A ordem forçada"): ele só acusa o tratador que
-  escreve na volta quando =somarDias= dá =null=.
+  sem a mudança (seção "A ordem forçada e a avaliação progressiva"):
+  ele só acusa o tratador que escreve na volta quando =somarDias= dá
+  =null=.
 
 * Mudança: o tipo da viagem sai do domínio
 
@@ -187,9 +188,9 @@ edição de formatação.
   literais "ida" e "ida-e-volta" do tipo da viagem passaram a
   =TIPOS_DE_VIAGEM.ida= e =TIPOS_DE_VIAGEM.idaEVolta=. A receita, o que
   se fez e as fontes estão em
-  [[file:../web-component/README.org][../web-component/README.org]], seção
-  "Mudança: o tipo da viagem sai do domínio". Conformidade desta pasta:
-  28 de 28, e as capturas ficaram iguais às versionadas.
+  [[file:../web-component/README.org][../web-component/README.org]],
+  seção "Mudança: o tipo da viagem sai do domínio". Conformidade desta
+  pasta: 28 de 28, e as capturas ficaram iguais às versionadas.
 
 * Mudança: o erro da volta e o de Dias saem do domínio
 

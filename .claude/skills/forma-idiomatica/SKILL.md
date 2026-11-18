@@ -58,6 +58,9 @@ calam, e nunca contra elas.
    da tecnologia ou não: diga quem o escreveu e para que versão.
 3. **O texto de alguém do time da tecnologia**: o blog oficial, a
    palestra, a resposta numa *issue* ou numa discussão do repositório.
+   No Web Component, o time é o da plataforma: os editores das
+   especificações do WHATWG e os engenheiros dos navegadores que
+   discutem nos repositórios delas, como os do Chromium na whatwg/html.
 4. **Na falta das três, um autor reconhecido pela comunidade da
    tecnologia**, com o motivo do reconhecimento dito no registro
    (mantém uma biblioteca do ecossistema, escreveu o livro de
@@ -96,7 +99,10 @@ fonte lida, guarde:
 - a data da leitura;
 - a licença do exemplo ou do texto (a do repositório, ou "sem licença
   declarada"), porque decide se o trecho pode ir ao repositório ou só
-  o link;
+  o link; no MDN, a prosa está em CC-BY-SA 2.5 ou posterior, e o
+  exemplo de código, em CC0 ou MIT, sem como saber qual (página de
+  atribuição do MDN), e a entrada que valida uma forma tirada de um
+  exemplo dá as duas;
 - o que ela valida, numa frase: a construção e a forma que ela mostra;
 - a versão para a qual foi escrita, quando a fonte a diz.
 

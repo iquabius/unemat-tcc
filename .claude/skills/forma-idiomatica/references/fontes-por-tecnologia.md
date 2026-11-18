@@ -43,8 +43,11 @@ quando houver.
   semântica.
 - Nível 2: os exemplos do MDN (repositório `mdn/web-components-examples`);
   7GUIs, TodoMVC e Component Party, a conferir.
-- Nível 3: os editores da especificação e o grupo do WICG que discute
-  os *custom elements*, a conferir.
+- Nível 3: o time da plataforma, pelo critério do `SKILL.md` (nível 3),
+  como o engenheiro do Chromium que a busca de 2026-11-12 do registro
+  do Web Component do Login achou na whatwg/html; o grupo do WICG que
+  discute os *custom elements*, como lugar onde procurar quem atenda ao
+  critério, a conferir.
 - Decisões que fixam a forma: o `createElement` nas partes repetidas
   (ADR 0037) e a página comum que hospeda a interface (ADR 0043).
 
