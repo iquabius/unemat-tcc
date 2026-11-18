@@ -185,7 +185,7 @@ implementação imperativa, mais fácil de depurar [[cite:ramson2024][p. 2]].
   [[gls:rodada]], e a modificação, na segunda e na terceira
   [[cite:blackwell2003][p. 113]].
   @@latex:\notamudou{\textbf{As três rodadas são novas}; o projeto não as previa.}@@
-  A seção ref:chap:cases detalha o delineamento, e as implementações, os testes
+  A seção ref:chap:cases detalha o delineamento; já as implementações, os testes
   de conformidade e as capturas ficam em https://github.com/iquabius/unemat-tcc.
   O uso de agentes de inteligência artificial no código e na revisão do texto se
   declara no Apêndice ref:apend:ia.
