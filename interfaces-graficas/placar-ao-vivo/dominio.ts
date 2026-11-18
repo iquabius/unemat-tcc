@@ -97,7 +97,7 @@ export function vizinho(
 // O relógio da partida anda 1 minuto por segundo, num ciclo de 100 s: do
 // minuto 0 ao 90, e 9 s de "Fim" antes de a partida recomeçar. O placar
 // depende só do segundo em que o lote sai, e não de quando a conexão
-// abre. Cada jogo começou 20 minutos depois do anterior.
+// abre. Cada jogo começou 20 minutos antes do anterior.
 const CICLO_S = 100;
 const DURACAO_MIN = 90;
 const DEFASAGEM_MIN = 20;
