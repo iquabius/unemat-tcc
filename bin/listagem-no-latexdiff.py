@@ -12,18 +12,18 @@ a uma listagem que não mudou. Este filtro troca o par por uma listagem
 só, como a comparação de um editor de código: cada linha com o número de
 antes, o de depois ou os dois, a linha apagada no fundo vermelho claro e a
 acrescentada no verde claro, cada uma na própria caixa tracejada, na cor
-do lado, com as palavras novas num verde mais forte, e as cores da sintaxe do minted. A linha que
-só mudou de recuo sai uma vez, com o recuo novo, e uma faixa estreita
-no começo da linha, cada uma na própria caixa tracejada, sem a borda
-esquerda: vermelha quando o recuo diminuiu, verde quando aumentou; na
-coluna do sinal, o ‹ ou o ›, para a direção não ficar só na cor. As
-duas colunas de números não têm cabeçalho: a cor, o sinal e a coluna que
-tem o número dizem o lado de cada linha, como nas ferramentas de
-comparação (escolha do autor em 2026-11-17). A listagem sem par leva a
-aba da moldura, que não se repete no alto de outra página: as listagens
-do texto ficam no float listing, que não quebra, e só a sem legenda, que
-a exportação do Org não põe no float, e a apagada inteira, que sai do
-float comentado, podem quebrar.
+do lado, com as palavras novas num verde mais forte, e as cores da
+sintaxe do minted. A linha que só mudou de recuo sai uma vez, com o
+recuo novo, e uma faixa estreita no começo da linha, cada uma na própria
+caixa tracejada, sem a borda esquerda: vermelha quando o recuo diminuiu,
+verde quando aumentou; na coluna do sinal, o ‹ ou o ›, para a direção
+não ficar só na cor. As duas colunas de números não têm cabeçalho: a
+cor, o sinal e a coluna que tem o número dizem o lado de cada linha,
+como nas ferramentas de comparação (escolha do autor em 2026-11-17). A
+listagem sem par leva a aba da moldura, que não se repete no alto de
+outra página: as listagens do texto ficam no float listing, que não
+quebra, e só a sem legenda, que a exportação do Org não põe no float, e
+a apagada inteira, que sai do float comentado, podem quebrar.
 
 O par é o bloco apagado que só tem um minted e o bloco acrescentado logo
 depois, que só tem um minted da mesma linguagem, com o \\listagemalvo do
@@ -43,16 +43,15 @@ filtro, os números e o sinal ficam fora da coluna do texto, na margem da
 página, como os do minted sem a xleftmargin, na fonte e no tamanho do
 código, com o sinal na coluna logo depois da do número de depois, ou
 colado ao único número da listagem sem par, como na comparação do Cursor
-(pedido do autor de 2026-11-17). A listagem nova sem par e com código, inteira ou
-a nova do par que não se compara, sai do mesmo jeito, nas cores das
-linhas acrescentadas, em verde também no pdflatex: o número de depois,
-o fundo verde claro, a moldura verde e a aba "listagem nova". A nova
-toma a mesma altura que sem o latexdiff: a moldura no lugar do quadro
-do minted, e a aba na margem (pedido do autor de 2026-11-16). Com o
-\\listagemalvo, cada linha que existe depois ganha a âncora <nome>:<linha
-do depois>, a mesma do
-texto/latex/unemat-comp.cls, e o link do \\linhadocodigo chega à linha
-certa.
+(pedido do autor de 2026-11-17). A listagem nova sem par e com código,
+inteira ou a nova do par que não se compara, sai do mesmo jeito, nas
+cores das linhas acrescentadas, em verde também no pdflatex: o número de
+depois, o fundo verde claro, a moldura verde e a aba "listagem nova". A
+nova toma a mesma altura que sem o latexdiff: a moldura no lugar do
+quadro do minted, e a aba na margem (pedido do autor de 2026-11-16). Com
+o \\listagemalvo, cada linha que existe depois ganha a âncora
+<nome>:<linha do depois>, a mesma do texto/latex/unemat-comp.cls, e o
+link do \\linhadocodigo chega à linha certa.
 
 As linhas se alinham pelo conteúdo sem o espaço do começo (difflib): a
 que só mudou o espaço do fim sai apagada e acrescentada. As palavras
@@ -68,17 +67,16 @@ mesmo arquivo; o tamanho da fonte e a altura das linhas, a listagem lê
 do \\setminted global do documento, onde o minted 3 o guarda, e com um
 minted.sty que não o guarda ali sai no tamanho do texto, com outro
 aviso. A quebra das linhas longas (breaklines) é deste filtro. A
-listagem cujo minted tem
-opções, ou cuja linguagem não tem lexer no Pygments, fica como veio: a
-listagem montada aqui não leva as opções. O par com opções num dos dois
-minted não se compara, e cada lado segue como listagem sem par. Duas
-linhas vazias seguidas no código apagado, o latexdiff as escreve como uma
-só, e o número de antes das linhas seguintes ficaria uma abaixo do
-original. Com o --velho=DIR, o diretório do .tex velho, que o
-bin/latexdiff-tcc.sh passa, as linhas velhas, as da apagada e as da
-velha do par, vêm de lá (da_fonte()), pelo \\label do float da
-listagem, quando batem com as do comentário salvo nas vazias; sem um
-float de rótulo único no .tex velho com um minted só, da mesma
+listagem cujo minted tem opções, ou cuja linguagem não tem lexer no
+Pygments, fica como veio: a listagem montada aqui não leva as opções. O
+par com opções num dos dois minted não se compara, e cada lado segue
+como listagem sem par. Duas linhas vazias seguidas no código apagado, o
+latexdiff as escreve como uma só, e o número de antes das linhas
+seguintes ficaria uma abaixo do original. Com o --velho=DIR, o diretório
+do .tex velho, que o bin/latexdiff-tcc.sh passa, as linhas velhas, as da
+apagada e as da velha do par, vêm de lá (da_fonte()), pelo \\label do
+float da listagem, quando batem com as do comentário salvo nas vazias;
+sem um float de rótulo único no .tex velho com um minted só, da mesma
 linguagem, ou com outras linhas, ficam as do comentário.
 
 Protótipo em tmp/revisao/2026-11-14-cronometro-latexdiff/ do checkout
@@ -235,12 +233,12 @@ PREAMBULO = r"""%DIF LISTAGENS ALTERADAS (bin/listagem-no-latexdiff.py)
   \fi}
 % Os números e o sinal vão na margem da página, fora da coluna do texto,
 % como os do minted sem a xleftmargin, na fonte e no tamanho do código,
-% como na comparação do Cursor (pedido do autor de 2026-11-17). A coluna de
-% cada número cabe três algarismos, e a do sinal, um caractere; as duas
-% colunas de números encostam os números à direita, com um caractere entre
-% elas, e o sinal vem na coluna logo depois da do número de depois. As
-% larguras se medem na família do \DIFlst@fonte e no tamanho do código,
-% que o \DIFlst@opcoesdocodigo põe no \FV@FontSize.
+% como na comparação do Cursor (pedido do autor de 2026-11-17). A coluna
+% de cada número cabe três algarismos, e a do sinal, um caractere; as
+% duas colunas de números encostam os números à direita, com um
+% caractere entre elas, e o sinal vem na coluna logo depois da do número
+% de depois. As larguras se medem na família do \DIFlst@fonte e no
+% tamanho do código, que o \DIFlst@opcoesdocodigo põe no \FV@FontSize.
 \def\DIFlst@fonte{\ttfamily\upshape\mdseries}
 \newcommand\DIFlst@medir{%
   \settowidth\DIFlst@col{\FV@FontSize\DIFlst@fonte 000}%
@@ -248,8 +246,8 @@ PREAMBULO = r"""%DIF LISTAGENS ALTERADAS (bin/listagem-no-latexdiff.py)
 % O sinal da linha que só mudou de recuo, na coluna do sinal: o código
 % foi para a esquerda (‹) ou para a direita (›). Sem ele, a direção
 % ficava só na cor da faixa, e a WCAG 2.2 (1.4.1) pede outro meio além
-% da cor (escolha do autor em 2026-11-17). Na
-% codificação sem o glifo, como a OT1 do pdflatex sem o fontenc, o < e o >.
+% da cor (escolha do autor em 2026-11-17). Na codificação sem o glifo,
+% como a OT1 do pdflatex sem o fontenc, o < e o >.
 \newcommand\DIFlst@seglifo[2]{%
   \ifcsname\f@encoding\string#1\endcsname#1\else#2\fi}
 \newcommand\DIFlstrecuomenos{\DIFlst@seglifo\guilsinglleft<}
@@ -348,8 +346,9 @@ PREAMBULO = r"""%DIF LISTAGENS ALTERADAS (bin/listagem-no-latexdiff.py)
     \rlap{\tikz[overlay,baseline=0pt]{%
       \ifx\DIFlst@r\DIFlst@menos\def\DIFlst@cor{DIFlstmenos}\def\DIFlst@traco{DIFlstborda}%
       \else\def\DIFlst@cor{DIFlstmais}\def\DIFlst@traco{DIFlstbordamais}\fi
-      % Multiplicado, o fundo fica por baixo da letra da linha sem recuo,
-      % que começa na faixa, como no Cursor; no branco, sai a cor dele.
+      % Multiplicado, o fundo fica por baixo da letra da linha
+      % sem recuo, que começa na faixa, como no Cursor; no branco,
+      % sai a cor dele.
       \fill[\DIFlst@cor,blend mode=multiply] (0pt,\DIFlst@base) rectangle (\DIFlst@faixa,\DIFlst@topo);
       \draw[DIFlstremocao,draw=\DIFlst@traco]
         (0pt,\dimexpr\DIFlst@topo-\DIFmolduraespessura/2\relax)
@@ -399,10 +398,10 @@ PREAMBULO = r"""%DIF LISTAGENS ALTERADAS (bin/listagem-no-latexdiff.py)
   \DIFlst@opcoesdocodigo
   \DIFlst@medir
   \ifDIFlst@unica
-    % A listagem sem par: acima da primeira linha, o espaço
-    % do quadro do minted (\setminted do texto/latex/src_code.sty), a
-    % linha de 0,4pt e o framesep, para a listagem nova tomar a mesma
-    % altura que sem o latexdiff; a aba flutua na margem.
+    % A listagem sem par: acima da primeira linha, o espaço do quadro do
+    % minted (\setminted do texto/latex/src_code.sty), a linha de 0,4pt
+    % e o framesep, para a listagem nova tomar a mesma altura que sem o
+    % latexdiff; a aba flutua na margem.
     \global\DIFlst@abapendentetrue
     \par\nobreak\nointerlineskip
     \vskip\dimexpr.4pt+\DIFlst@folga\relax\nobreak
@@ -431,17 +430,17 @@ PREAMBULO = r"""%DIF LISTAGENS ALTERADAS (bin/listagem-no-latexdiff.py)
       \else white\fi\fi}%
     ##1}}
 % A listagem sem par tem um número só por linha: uma coluna, colada ao
-% sinal. Entre o código e a moldura, a folga do framesep do minted, menos
-% o traço, dos lados e em cima; a moldura vai da margem esquerda do texto
-% à direita, e os números ficam fora dela, a um vão da moldura, como na
-% comparada.
+% sinal. Entre o código e a moldura, a folga do framesep do minted,
+% menos o traço, dos lados e em cima; a moldura vai da margem esquerda
+% do texto à direita, e os números ficam fora dela, a um vão da moldura,
+% como na comparada.
 \newcommand\DIFlst@umacoluna{%
   \DIFlst@folga=\DIFlst@framesep
   \DIFlst@numsep=\dimexpr\DIFlst@vao+\DIFlst@folga\relax
   \renewcommand\DIFlst@colunas[3]{%
     \makebox[\DIFlst@col][r]{##1##2}\makebox[\DIFlst@sinallarg][l]{##3}}}
-% A listagem apagada: a aba "listagem apagada",
-% como a da figura apagada.
+% A listagem apagada: a aba "listagem apagada", como a da figura
+% apagada.
 \newcommand\DIFlstapagada[1]{%
   \DIFlst@unicatrue
   \DIFmolduraflutuafalse

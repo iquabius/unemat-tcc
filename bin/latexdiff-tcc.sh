@@ -129,17 +129,16 @@
 # sai dos três filtros acima apagada num lugar e nova noutro. O
 # bin/movida-no-latexdiff.py, depois do filtro das figuras, casa as duas
 # pelo \label do float e troca o rótulo das abas, que abre com o tipo:
-# "figura / movida / p/ a p. N" no lugar velho,
-# "figura / movida / da p. N" no novo, ou "figura / movida / nesta p."
-# com os dois na mesma página, cada aba com o link ao outro lugar
-# (escolhas do autor em 2026-11-16), e põe no lugar velho a legenda com o
-# nome e o número do novo e, depois da ilustração, o espaço de um float.
-# Ele vem depois dos três porque lê as marcas que eles deixam, e depois
-# do bin/marcar-quebras.py, cujo ¶ ele pula ao procurar a linha em
-# branco em volta do bloco apagado e ao pôr o espaço depois da
-# ilustração; não compila o .tex, e o \DIFmovida,
-# o \DIFmovidalegenda e o \DIFmovidafim que ele põe ficam fora da
-# conferência das figuras.
+# "figura / movida / p/ a p. N" no lugar velho, "figura / movida / da
+# p. N" no novo, ou "figura / movida / nesta p." com os dois na mesma
+# página, cada aba com o link ao outro lugar (escolhas do autor em
+# 2026-11-16), e põe no lugar velho a legenda com o nome e o número do
+# novo e, depois da ilustração, o espaço de um float. Ele vem depois dos
+# três porque lê as marcas que eles deixam, e depois do
+# bin/marcar-quebras.py, cujo ¶ ele pula ao procurar a linha em branco
+# em volta do bloco apagado e ao pôr o espaço depois da ilustração; não
+# compila o .tex, e o \DIFmovida, o \DIFmovidalegenda e o \DIFmovidafim
+# que ele põe ficam fora da conferência das figuras.
 #
 # Quebra de parágrafo inserida ou removida: o latexdiff a trata como comando
 # e não a marca. O bin/marcar-quebras.py, antes do filtro das figuras, põe
