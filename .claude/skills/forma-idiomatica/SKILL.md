@@ -99,7 +99,10 @@ fonte lida, guarde:
 - a data da leitura;
 - a licença do exemplo ou do texto (a do repositório, ou "sem licença
   declarada"), porque decide se o trecho pode ir ao repositório ou só
-  o link;
+  o link; no MDN, a prosa está em CC-BY-SA 2.5 ou posterior, e o
+  exemplo de código, em CC0 ou MIT, sem como saber qual (página de
+  atribuição do MDN), e a entrada que valida uma forma tirada de um
+  exemplo dá as duas;
 - o que ela valida, numa frase: a construção e a forma que ela mostra;
 - a versão para a qual foi escrita, quando a fonte a diz.
 
