@@ -1,11 +1,11 @@
 #+title: bainomugisha2013: Bainomugisha et al. (2013), A Survey on Reactive Programming
 #+startup: overview
 
-* [[file:../intro.org::A \[\[gls:pr\]\] foi proposta como][intro: A PR foi proposta como]], p. 52:2 (a PR como solução)
-- Frase: “A PR foi proposta como solução para as aplicações orientadas a
-  eventos, em que coordenar os /callbacks/ é difícil, com abstrações
-  próprias para os eventos e para as alterações de estado (Bainomugisha et
-  al., 2013, p. 52:2).”
+* [[file:../intro.org::A \[\[gls:pr\]\], um][intro: A PR, um]], p. 52:2 (a PR como solução)
+- Frase: “A PR, um /paradigma de programação/, foi proposta como solução
+  para as aplicações orientadas a eventos, em que coordenar os /callbacks/
+  é difícil, com abstrações próprias para os eventos e para as alterações
+  de estado (Bainomugisha et al., 2013, p. 52:2).”
 - Trecho: “coordinating callbacks can be a very daunting task even for
   advanced programmers since numerous isolated code fragments can be
   manipulating the same data and their order of execution is
@@ -31,7 +31,13 @@
   eventos, e não como a origem dela, que na mesma página “descends from
   Fran”, do fim dos anos 1990, para gráficos e mídia interativa (decisão
   do autor).
-- Conferido: 2026-10-15; de novo em 2026-10-30.
+- Observação, 2026-11-18: o aposto “um paradigma de programação” vem do
+  “The reactive programming paradigm” do mesmo trecho; até esta data, a
+  classificação era uma frase própria, “Ela é um paradigma de
+  programação”, com a p. 52:3 (“Reactive programming is a programming
+  paradigm”), e a definição de Van Roy (2009, p. 12) foi para o parágrafo
+  dos conceitos de um paradigma, que se apoia nela (decisão do autor).
+- Conferido: 2026-10-15; de novo em 2026-10-30 e em 2026-11-18.
 * [[file:../modelos.org::Na soma =var3 = var1 + var2=][modelos: Na soma var3 = var1 + var2]], p. 52:2 (a planilha)
 - Frase: “A planilha eletrônica faz o mesmo: cada célula guarda um valor
   ou uma fórmula, e, quando o valor de uma célula se altera, as fórmulas
@@ -312,14 +318,6 @@
 - Lido em: =acervo/bainomugisha2013-survey-reactive.publicada.pdf=, p. 4 do PDF.
 - Observação: a fonte chama o fluxo de “events”.
 - Conferido: 2026-11-04.
-* [[file:../intro.org::A \[\[gls:pr\]\] foi proposta como][intro: A PR foi proposta como]], p. 52:3 (a PR como paradigma)
-- Frase: “Ela é um /paradigma de programação/ (Bainomugisha et al., 2013,
-  p. 52:3)”.
-- Trecho: “Reactive programming is a programming paradigm that is built around
-  the notion of continuous time-varying values and propagation of change.”
-  (p. 52:3)
-- Lido em: =acervo/bainomugisha2013-survey-reactive.publicada.pdf=, p. 3 do PDF.
-- Conferido: 2026-11-06.
 * [[file:../comparacao.org::No Solid, a tela também se monta em JSX][comparacao: No Solid, a tela também se monta em JSX]], p. 52:11 (a chamada vem da biblioteca)
 - Frase: “Bainomugisha et al. (2013, p. 52:11) descrevem a mesma leitura
   escrita nas linguagens em que o valor que varia no tempo fica num contêiner:

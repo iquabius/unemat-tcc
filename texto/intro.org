@@ -40,11 +40,10 @@ Os /callbacks/ que alteram o [[gls:dom]] muitas vezes levam o programador a
 escrever um código interdependente, opaco e propenso a erros, o chamado código
 espaguete [[cite:oney2012][p. 229]].
 
-A [[gls:pr]] foi proposta como solução para as aplicações orientadas a eventos,
-em que coordenar os /callbacks/ é difícil, com [[glspl:abstracao]] próprias para
-os eventos e para as alterações de estado [[cite:bainomugisha2013][p. 52:2]].
-Ela é um /[[gls:paradigma]] de programação/ [[cite:bainomugisha2013][p. 52:3]],
-que se define por um conjunto de conceitos [[cite:vanroy2009][p. 12]].
+A [[gls:pr]], um /[[gls:paradigma]] de programação/, foi proposta como solução
+para as aplicações orientadas a eventos, em que coordenar os /callbacks/ é
+difícil, com [[glspl:abstracao]] próprias para os eventos e para as alterações
+de estado [[cite:bainomugisha2013][p. 52:2]].
 A forma de escrever o programa pode pesar na compreensão: num experimento
 controlado, quem leu programas escritos com [[gls:pr]] os compreendeu melhor do
 que quem leu as versões com o /Observer Pattern/, salvo nas três
@@ -58,9 +57,10 @@ depuradores feitos para o código imperativo levam o programador a recorrer à
 implementação imperativa, mais fácil de depurar [[cite:ramson2024][p. 2]].
 
   As [[glspl:abstracao]] de uma [[gls:tecnologia]] de interface aplicam
-  conceitos de um [[gls:paradigma]], mas não precisam aplicar todos: em quase
-  todo problema, cada parte pede o seu conjunto de conceitos
-  [[cite:vanroy2009][p. 10]].
+  conceitos de um [[gls:paradigma]], e cada [[gls:paradigma]] se define por um
+  conjunto de conceitos [[cite:vanroy2009][p. 12]].
+  Elas não precisam aplicar todos: em quase todo problema, cada parte pede o seu
+  conjunto de conceitos [[cite:vanroy2009][p. 10]].
   Numa comparação entre a [[gls:poo]] e a [[gls:pf]] em interfaces gráficas, o
   /toolkit/ pesou, em geral, mais que as diferenças de [[gls:paradigma]] e de
   linguagem, salvo num dos sete casos [[cite:kiss2014][p. 48 e 56]].

@@ -149,9 +149,13 @@
 - Trecho: a definição de paradigma; busca “coherent set of principles”, p. 10.
 - Lido em: =acervo/vanroy2009-paradigms-dummies.pdf=, p. 2 do PDF.
 - Conferido: 2026-11-04.
-* [[file:../intro.org::A \[\[gls:pr\]\] foi proposta como][intro: A PR foi proposta como]], p. 12 (o paradigma e os conceitos)
-- Frase: “que se define por um conjunto de conceitos (Van Roy, 2009,
-  p. 12).”
+* [[file:../intro.org::As \[\[glspl:abstracao\]\] de uma][intro: As abstrações de uma]], p. 12 (o paradigma e os conceitos)
+- Frase: “As abstrações de uma tecnologia de interface aplicam conceitos
+  de um paradigma, e cada paradigma se define por um conjunto de conceitos
+  (Van Roy, 2009, p. 12).” Até 2026-11-18, a definição ficava no parágrafo
+  da PR, “Ela é um paradigma de programação [...], que se define por um
+  conjunto de conceitos”, e veio para o parágrafo que se apoia nela, para
+  o da PR ir das abstrações à compreensão sem desvio (decisão do autor).
 - Trecho: “Each paradigm is defined by a set of programming concepts”
   (p. 12)
 - Lido em: =acervo/vanroy2009-paradigms-dummies.pdf=, p. 4 do PDF.
@@ -163,9 +167,12 @@
   parágrafo dos conceitos de um paradigma se apoia nela (decisão do autor).
 - Conferido: 2026-11-06; a p. 12, de novo em 2026-11-10.
 * [[file:../intro.org::As \[\[glspl:abstracao\]\] de uma][intro: As abstrações de uma]], p. 10 (cada parte pede os seus conceitos)
-- Frase: “As abstrações de uma tecnologia de interface aplicam conceitos de
-  um paradigma, mas não precisam aplicar todos: em quase todo problema, cada
+- Frase: “Elas não precisam aplicar todos: em quase todo problema, cada
   parte pede o seu conjunto de conceitos (Van Roy, 2009, p. 10).” Até
+  2026-11-18, era a segunda metade de “As abstrações [...] aplicam
+  conceitos de um paradigma, mas não precisam aplicar todos”, que se
+  dividiu para a definição da p. 12 entrar entre as duas sem citar Van
+  Roy duas vezes na mesma frase (decisão do autor). Até
   2026-11-13, a frase abria por “Uma tecnologia de interface não precisa
   aplicar todos os conceitos de um paradigma”, que começava em “conceitos”
   sem ligá-los às abstrações em que o parágrafo anterior termina; a

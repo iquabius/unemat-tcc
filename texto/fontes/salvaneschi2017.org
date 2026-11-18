@@ -70,7 +70,7 @@
   do registro dinâmico; a frase é do autor, na pergunta socrática da
   segunda passada da checagem adversarial.
 - Conferido: 2026-10-30.
-* [[file:../intro.org::A \[\[gls:pr\]\] foi proposta como][intro: A PR foi proposta como]], p. 1128 e 1133 (as aplicações interativas)
+* [[file:../intro.org::A \[\[gls:pr\]\], um][intro: A PR, um]], p. 1128 e 1133 (as aplicações interativas)
 - Frase: “[...] salvo nas três aplicações interativas, programas de desktop
   em Scala (Salvaneschi et al., 2017, p. 1125, 1128 e 1133).” Em
   2026-11-11, no corte da introdução, a ressalva entrou na frase do
@@ -117,7 +117,7 @@
   button” (p. 1132). A fonte não diz “desktop”; o termo vem do Swing.
 - Conferido: 2026-10-15; de novo em 2026-10-30 e em 2026-11-03.
 
-* [[file:../intro.org::A \[\[gls:pr\]\] foi proposta como][intro: A PR foi proposta como]], p. 1125-1134 (o experimento)
+* [[file:../intro.org::A \[\[gls:pr\]\], um][intro: A PR, um]], p. 1125-1134 (o experimento)
 - Frase: “A forma de escrever o programa pode pesar na compreensão: num
   experimento controlado, quem leu programas escritos com PR os
   compreendeu melhor do que quem leu as versões com o /Observer Pattern/
