@@ -58,6 +58,9 @@ calam, e nunca contra elas.
    da tecnologia ou não: diga quem o escreveu e para que versão.
 3. **O texto de alguém do time da tecnologia**: o blog oficial, a
    palestra, a resposta numa *issue* ou numa discussão do repositório.
+   No Web Component, o time é o da plataforma: os editores das
+   especificações do WHATWG e os engenheiros dos navegadores que
+   discutem nos repositórios delas, como os do Chromium na whatwg/html.
 4. **Na falta das três, um autor reconhecido pela comunidade da
    tecnologia**, com o motivo do reconhecimento dito no registro
    (mantém uma biblioteca do ecossistema, escreveu o livro de

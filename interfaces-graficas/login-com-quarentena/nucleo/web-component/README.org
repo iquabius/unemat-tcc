@@ -158,7 +158,8 @@ contrato de responsabilidades, o =contrato.md= ao lado dela.
        sem licença declarada, Mason Freed, do Chromium, dá em
        2021-11-04 a troca do =type= para =text= como exemplo do que os
        botões dos sites fazem, sem recomendá-la; ele não é editor da
-       especificação.
+       especificação, mas conta como do time da plataforma pela regra
+       do nível 3 da skill =forma-idiomatica=.
 
 ** O que o teste pegou
 
