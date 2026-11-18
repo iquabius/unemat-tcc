@@ -418,9 +418,8 @@ receita em cada pasta da mudança (acima) e à lista do que o registro
 leva em toda pasta (abaixo). O arquivo não é notação: o script dos
 `.diff` das comparações (`npm run comparacoes`) o deixa de fora, e a
 contagem de linhas da concisão (ADR 0017, tcc-hlh7), quando for
-escrita, também. As
-pastas feitas antes de 2026-11-10 nasceram sem ele, e a mudança seguinte
-que parte de uma delas o escreve na pasta dele.
+escrita, também. As pastas feitas antes de 2026-11-10 nasceram sem ele,
+e a mudança seguinte que parte de uma delas o escreve na pasta dele.
 
 O que ele registra, em toda pasta:
 
@@ -593,7 +592,8 @@ as pastas da coluna `web-component-effect` vão precisar deles.
   sistemático classifica a forma de montagem, e o ADR 0037 diz as
   alternativas e o custo. A constante `as const` do domínio, que não
   vem do usuário nem do servidor, não é dado, e entra de um de dois
-  modos, conforme o que o esqueleto escreve (decisões do autor de 2026-11-17):
+  modos, conforme o que o esqueleto escreve (decisões do autor de
+  2026-11-17):
   - o que o esqueleto já escreve, como o rótulo de um controle que
     muda com o estado, que por isso vem do domínio (os rótulos fixos
     ao lado, "Anterior" e "Próximo", ficam na marcação), ou o `value`
