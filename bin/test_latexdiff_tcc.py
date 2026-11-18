@@ -1838,9 +1838,9 @@ class NumerosComoOsDoLatexdiff(unittest.TestCase):
                 self.assertIsNotNone(cor, f"{w}: nenhum glifo em x = {x:.2f}")
                 if c.isdigit():
                     digitos += 1
-                    # O numerodalinha, 6E6E6E: 43,1% em cada canal.
+                    # O numerodalinha, 767676: 46,3% em cada canal.
                     for v in cor:
-                        self.assertAlmostEqual(v, 43.14, delta=.1, msg=w)
+                        self.assertAlmostEqual(v, 46.27, delta=.1, msg=w)
                 else:
                     sinais.append(c)
                     self.assertEqual(max(cor), 0, w)

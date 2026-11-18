@@ -13,12 +13,13 @@
 % ele, o minted para com "Pygments style ... was not found".
 \usemintedstyle{github-light-high-contrast}
 
-% Os números das linhas na fonte e no tamanho do código, num cinza neutro
-% de 5,1:1 contra o branco (WCAG 2.2, 1.4.3), o mesmo das listagens do
-% latexdiff (bin/listagem-no-latexdiff.py). Depois do número, a coluna do
-% sinal da listagem do latexdiff, vazia: com o numbersep, o número fica à
-% mesma distância da moldura nas duas.
-\definecolor{numerodalinha}{HTML}{6E6E6E}
+% Os números das linhas na fonte e no tamanho do código, no cinza mais
+% claro que ainda passa de 4,5:1 contra o branco da margem (WCAG 2.2,
+% 1.4.3), o mesmo das listagens do latexdiff (bin/listagem-no-latexdiff.py):
+% o texto cita a linha pelo número. Depois do número, a coluna do sinal
+% da listagem do latexdiff, vazia: com o numbersep, o número fica à mesma
+% distância da moldura nas duas.
+\definecolor{numerodalinha}{HTML}{767676}
 \renewcommand{\theFancyVerbLine}{\ttfamily\upshape\mdseries
   \textcolor{numerodalinha}{\arabic{FancyVerbLine}}\phantom{+}}
 

@@ -175,11 +175,11 @@ PREAMBULO = r"""%DIF LISTAGENS ALTERADAS (bin/listagem-no-latexdiff.py)
 \definecolor{DIFlstmenos}{rgb}{0.973,0.698,0.698}
 \colorlet{DIFlstmais}{DIFlstaddforte}
 \colorlet{DIFlstbordamais}{DIFmolduranova}
-% Os números das linhas no cinza neutro das listagens do texto
-% (\theFancyVerbLine do texto/latex/src_code.sty), de 5,1:1 contra o branco
+% Os números das linhas no cinza das listagens do texto
+% (\theFancyVerbLine do texto/latex/src_code.sty), de 4,5:1 contra o branco
 % da margem (WCAG 2.2, 1.4.3); o sinal fica no preto do código, no
 % contraste mais alto (pedido do autor de 2026-11-17).
-\providecolor{numerodalinha}{HTML}{6E6E6E}
+\providecolor{numerodalinha}{HTML}{767676}
 \ifdefined\highLight
   \newcommand{\DIFlstrealce}[1]{\highLight[DIFlstaddforte]{#1}}
 \else
