@@ -26,7 +26,7 @@ Essa [[gls:coordenacao]], tema desta pesquisa, se divide aqui em dois eixos: a
 [[cite:bainomugisha2013][p. 52:2]].
 O primeiro combina fluxos de eventos de diferentes fontes, como os das teclas
 digitadas num filtro e os das respostas do servidor, e o segundo leva cada
-alteração aos valores que dependem dela e à tela.
+alteração de estado aos valores que dependem dela e à tela.
 
 No navegador, as sub-rotinas desse código do avesso são /callbacks/
 [[cite:gallaba2015][p. 1]].
