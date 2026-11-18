@@ -12,7 +12,7 @@ filtros das três (bin/figura-no-latexdiff.py,
 bin/listagem-no-latexdiff.py, bin/tabela-no-latexdiff.py) a mostram como
 duas: a velha na moldura vermelha, "figura apagada", e a nova na verde,
 "figura nova". Este filtro reconhece o par e troca o rótulo da aba das
-duas, que abre com o tipo, em letra menor ("figura", "listagem",
+duas, que abre com o tipo ("figura", "listagem",
 "tabela"): no lugar velho, "figura / movida / p/ a p. N", com N a página
 do lugar novo, e no novo, "figura / movida / da p. N", com N a do velho;
 quando os dois lugares caem na mesma página, "figura / movida / nesta

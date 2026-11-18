@@ -107,10 +107,11 @@ class Listagens(unittest.TestCase):
         self.assertIn("\\def\\listagemalvo{code:relogio}%", corpo)
         self.assertIn("\\DIFlstinicio{DIFlst1}%", corpo)
         # O let e o tick, com o recuo menor, saem uma vez, com a faixa; a
-        # linha em branco é comum aos dois lados, sem faixa.
-        self.assertIn("{5}{4}{3}{}{32}{-}%", corpo)
+        # linha em branco é comum aos dois lados, sem faixa. As duas com a
+        # faixa levam o sinal do recuo menor, e a em branco, nenhum.
+        self.assertIn("{5}{4}{3}{\\DIFlstrecuomenos}{32}{-}%", corpo)
         self.assertIn("{6}{5}{4}{}{32}{}%", corpo)
-        self.assertIn("{7}{6}{5}{}{32}{-}%", corpo)
+        self.assertIn("{7}{6}{5}{\\DIFlstrecuomenos}{32}{-}%", corpo)
         self.assertIn("highlightlines={1-10}]", corpo)
         self.assertIn("\\DIFlstrealce{", corpo)
         # A fonte que vinha logo depois do \DIFaddend continua lá, sem a
@@ -358,6 +359,12 @@ class Listagens(unittest.TestCase):
     def test_recuo_que_aumentou_marca_mais(self):
         linhas = ld.comparar(["a {", "x;", "}"], ["a {", "  x;", "}"])
         self.assertEqual([l[6] for l in linhas], ["", "+", ""])
+        # Na coluna do sinal, o do recuo maior, só na linha que mudou.
+        get_lexer_by_name, formatador = self.pygments
+        tok = ld.sintaxe(get_lexer_by_name("js"), "a {\n  x;\n}", 3)
+        tex = ld.verbatim("DIFlst1", linhas, tok, tok, formatador)
+        self.assertIn("{1}{1}{1}{}{32}{}%", tex)
+        self.assertIn("{2}{2}{2}{\\DIFlstrecuomais}{32}{+}%", tex)
 
     def test_linha_em_branco_que_ganhou_espacos_fica_sem_faixa(self):
         linhas = ld.comparar(["a", "", "b"], ["a", "    ", "b"])

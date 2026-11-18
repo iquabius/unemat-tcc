@@ -477,6 +477,63 @@ class ListagemNovaInteira(Latexdiff):
         self.compila(motor="lualatex")
 
 
+class ComparadaSemCabecalho(Latexdiff):
+    """A listagem comparada sai sem o cabeçalho "Antes" e "Depois" sobre
+    as colunas de números: a cor, o sinal e a coluna que tem o número dizem
+    o lado de cada linha (escolha do autor em 2026-11-17)."""
+    CASO = (com_listagem_do_laco(LACO),
+            com_listagem_do_laco(LACO.replace("f(i)", "g(i)")))
+
+    def test_sem_antes_nem_depois(self):
+        self.compila(motor="lualatex")
+        texto = subprocess.run(HOST + ["pdftotext", str(self.dir / "latexdiff.pdf"), "-"],
+                               capture_output=True, text=True, check=True).stdout
+        self.assertIn("g(i);", texto)
+        self.assertFalse({"Antes", "Depois"} & set(texto.split()), texto)
+
+
+class NumerosNaMargemDaComparada(Latexdiff):
+    """Os números e o sinal da listagem do latexdiff ficam fora da coluna
+    do texto, na margem da página, e no tamanho do código, como na
+    comparação do Cursor (pedido do autor de 2026-11-17). A margem é o
+    começo do "Margem." do parágrafo sem recuo."""
+    CASO = tuple(com_listagem_do_laco(codigo).replace(
+        "Texto.\n", "\\noindent Margem.\n\n")
+        for codigo in (LACO, LACO.replace("f(i)", "g(i)")))
+    # O código de cada linha, e os números e os sinais, que o pdftotext
+    # separa do código pelo vão.
+    CODIGO = ("for", "f(i);", "g(i);", "}")
+
+    def test_numeros_fora_da_coluna_do_texto(self):
+        self.compila(motor="lualatex")
+        html = subprocess.run(HOST + ["pdftotext", "-bbox",
+                                      str(self.dir / "latexdiff.pdf"), "-"],
+                              capture_output=True, text=True, check=True).stdout
+        palavras = [(float(x0), float(y0), float(x1), float(y1), w)
+                    for x0, y0, x1, y1, w in re.findall(
+                        r'<word xMin="([\d.]+)" yMin="([\d.]+)" xMax="([\d.]+)" '
+                        r'yMax="([\d.]+)">([^<]*)</word>', html)]
+        margem = next(x0 for x0, _, _, _, w in palavras if w == "Margem.")
+        codigo = [p for p in palavras if p[4] in self.CODIGO]
+        # Os das linhas do código, e não o número da página.
+        numeros = [p for p in palavras if re.fullmatch(r"\d+[-+]?|[-+]", p[4])
+                   and any(abs(p[1] + p[3] - c[1] - c[3]) < 6 for c in codigo)]
+        self.assertGreaterEqual(len(numeros), 3, palavras)
+        self.assertTrue(codigo, palavras)
+        for x0, y0, x1, y1, w in numeros:
+            self.assertLess(x1, margem, w)
+            # A altura da caixa do pdftotext é a do corpo da fonte.
+            self.assertAlmostEqual(y1 - y0, codigo[0][3] - codigo[0][1], delta=.1, msg=w)
+        for x0, *_ in codigo:
+            self.assertGreater(x0, margem)
+
+
+class NumerosNaMargemDaNova(NumerosNaMargemDaComparada):
+    """O mesmo na listagem nova inteira, cuja moldura começa na margem."""
+    CASO = tuple(com_listagem_do_laco(codigo).replace(
+        "Texto.\n", "\\noindent Margem.\n\n") for codigo in (None, LACO))
+
+
 def com_tabela(linha):
     """Um documento com a tabela de uma linha de células, ou sem ela."""
     tabela = "" if linha is None else f"""\
@@ -1392,12 +1449,13 @@ class TracoDeCimaRenteABeira(Latexdiff):
                              ("DIFmolduranova", "DIFlstadd")):
             cor_da_borda = cor_do_filtro(borda, "figura-no-latexdiff.py")
             cor_do_fundo = cor_do_filtro(fundo, "listagem-no-latexdiff.py")
-            # As caixas das linhas, sem o "Antes" e a faixa do recuo, que
-            # têm o contorno fino.
+            # As caixas das linhas, na espessura da moldura, sem as da
+            # faixa do recuo, estreitas.
             caixas = [(a, p, e) for a, p, e in caminhos
                       if mesma_cor(a.get("stroke", ""), cor_da_borda)
                       and "stroke-dasharray" in a
-                      and abs(float(a["stroke-width"]) * e - espessura) < .02]
+                      and abs(float(a["stroke-width"]) * e - espessura) < .02
+                      and extremos(p)[2] - extremos(p)[0] > 100]
             fundos = [extremos(p) for a, p, _ in caminhos
                       if mesma_cor(a.get("fill", ""), cor_do_fundo)
                       and extremos(p)[2] - extremos(p)[0] > 100]
@@ -1417,8 +1475,7 @@ class TracoDeCimaRenteABeira(Latexdiff):
         cor_do_fundo = cor_do_filtro("DIFlstdel", "listagem-no-latexdiff.py")
         espessura = medida_do_filtro("DIFmolduraespessura")
         # Uma das caixas das linhas apagadas, as mais largas das tracejadas
-        # vermelhas (a outra forma é a do "Antes" do cabeçalho), e o fundo
-        # vermelho das linhas.
+        # vermelhas, e o fundo vermelho das linhas.
         caixa, pontos, escala = max(
             ((a, p, e) for a, p, e in caminhos
              if mesma_cor(a.get("stroke", ""), cor_da_borda) and "stroke-dasharray" in a),
