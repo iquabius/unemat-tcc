@@ -21,7 +21,7 @@ implementação abre um =EventSource= com a API do navegador. A versão
 determina o endereço, e o domínio simula o SSE nesses endereços,
 com uma conexão que envia os lotes em eventos =message= e para no
 =close()=; =lerLote(mensagem)= lê o lote. O placar
-depende só do relógio, como num servidor real, para os testes e as
+depende só do relógio, não de quando a conexão abre, para os testes e as
 capturas se repetirem. O relógio do painel, que recalcula o "Atualizado
 há" a cada segundo, é o =iniciarRelogio=, que recebe a função de cada tique e devolve a função
 que o para. =contarConexoes()= e =contarRelogios()= dizem quantas conexões e
