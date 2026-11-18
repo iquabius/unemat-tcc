@@ -209,7 +209,10 @@ implementação imperativa, mais fácil de depurar [[cite:ramson2024][p. 2]].
   O que só aparece em programas de grande porte ou ao longo da manutenção fica
   de fora.
   O desempenho do programa em execução também fica fora.
-  A comparação é entre categorias, e não artefatos, por passos que isolam pouco.
+  A conclusão sobre cada [[gls:modelo-prog]] generaliza a partir de uma ou duas
+  [[glspl:tecnologia]].
+  Os passos do [[gls:nucleo]] também isolam pouco: além do modo de um eixo, o do
+  Web Component ao Lit muda a [[gls:montagem]] das partes repetidas.
 
   Além desta introdução, o texto tem três seções.
   A seção ref:chap:prog reúne os conceitos em que o trabalho se apoia, dos
