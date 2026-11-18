@@ -512,11 +512,15 @@
    está no =PICTUREENV= do =bin/latexdiff-tcc.sh=, e a listagem de código
    que mudou sairia sem marca, com a nova inteira e a velha num
    comentário do =.tex=; o =bin/listagem-no-latexdiff.py= troca as duas
-   por uma listagem só, linha a linha, com o número de antes e o de
-   depois, a linha apagada no fundo vermelho e a acrescentada no verde,
-   cada uma na própria caixa tracejada, da cor do lado, e uma faixa no
-   começo da linha que só mudou de recuo. As palavras novas
-   da linha acrescentada saem num verde mais forte, pelo =\highLight= do
+   por uma listagem só, linha a linha, com o número de antes, o de
+   depois e o sinal, a linha apagada no fundo vermelho, com o "-", e a
+   acrescentada no verde, com o "+", cada uma na própria caixa
+   tracejada, da cor do lado. A linha que só mudou de recuo sai uma vez,
+   com o recuo novo, o ‹ ou o › na coluna do sinal (o < ou o > na
+   codificação sem o glifo) e uma faixa no começo da linha, também na
+   própria caixa tracejada, mas sem a borda esquerda, vermelha quando o
+   recuo diminuiu e verde quando aumentou. As palavras novas da linha
+   acrescentada saem num verde mais forte, pelo =\highLight= do
    =lua-ul=; no =pdflatex=, que não o tem, cada trecho realçado vai numa
    caixa de cor que não se quebra, e a linha longa só quebra fora dele.
    A listagem apagada sem par e com código, inteira ou a velha de um par
