@@ -566,11 +566,13 @@
    =tabular*= ou =tabularx=) ganha a moldura verde, "tabela nova", e a
    apagada sai do comentário onde estava, na vermelha, "tabela apagada",
    pelo =bin/tabela-no-latexdiff.py=, salvo a que tem uma linha
-   =%DIFAUXCMD= dentro do =tabular=, que fica no comentário. O filtro
-   compila o =.tex= com as tabelas, como o das figuras: se ele não
-   compila e o =.tex= sem elas compila, a tabela que não compila sozinha
-   (uma apagada que usa um =\newcolumntype= que saiu do preâmbulo) fica
-   como o =latexdiff= a deixou, e, se as que passaram ainda não compilam
+   =%DIFAUXCMD= dentro do =tabular= e não volta do =.tex= velho, pelo
+   =\label= do float, com um =tabular= só, do mesmo ambiente e com a
+   mesma primeira linha: essa fica no comentário. O filtro compila o
+   =.tex= com as tabelas, como o das figuras: se ele não compila e o
+   =.tex= sem elas compila, a tabela que não compila sozinha (uma
+   apagada que usa um =\newcolumntype= que saiu do preâmbulo) fica como
+   o =latexdiff= a deixou, e, se as que passaram ainda não compilam
    juntas, ficam todas; o =.tex= que não compila nem sem elas sai com
    elas, e, sem o motor, como veio. A tabela que só mudou algumas
    células fica com as células marcadas.
