@@ -12,18 +12,18 @@ filtros das três (bin/figura-no-latexdiff.py,
 bin/listagem-no-latexdiff.py, bin/tabela-no-latexdiff.py) a mostram como
 duas: a velha na moldura vermelha, "figura apagada", e a nova na verde,
 "figura nova". Este filtro reconhece o par e troca o rótulo da aba das
-duas, que abre com o tipo ("figura", "listagem",
-"tabela"): no lugar velho, "figura / movida / p/ a p. N", com N a página
-do lugar novo, e no novo, "figura / movida / da p. N", com N a do velho;
-quando os dois lugares caem na mesma página, "figura / movida / nesta
-p.". O texto que o leitor de PDF extrai da aba é uma linha só, "figura
-movida p/ a p. N", e a busca por "figura movida" a acha (o ActualText da
-MOLDURA). Com o hyperref, cada aba leva um link ao outro lugar: o Evince
-mostra a prévia ao passar o mouse e vai à página no clique. As cores da
-moldura e da aba continuam as da apagada e da nova, o texto da aba no
-semi-negrito, e o "p. N", em negrito (escolhas do autor em 2026-11-16,
-sobre o protótipo de tmp/prototipos/2026-11-16-rotulo-movida/ do
-checkout principal, fora do git).
+duas, que abre com o tipo ("figura", "listagem", "tabela"): no lugar
+velho, "figura / movida / p/ a p. N", com N a página do lugar novo, e no
+novo, "figura / movida / da p. N", com N a do velho; quando os dois
+lugares caem na mesma página, "figura / movida / nesta p.". O texto que
+o leitor de PDF extrai da aba é uma linha só, "figura movida p/ a p. N",
+e a busca por "figura movida" a acha (o ActualText da MOLDURA). Com o
+hyperref, cada aba leva um link ao outro lugar: o Evince mostra a prévia
+ao passar o mouse e vai à página no clique. As cores da moldura e da aba
+continuam as da apagada e da nova, o texto da aba no semi-negrito, e o
+"p. N", em negrito (escolhas do autor em 2026-11-16, sobre o protótipo
+de tmp/prototipos/2026-11-16-rotulo-movida/ do checkout principal, fora
+do git).
 
 O par é a ilustração apagada sem par e a nova sem par, do mesmo tipo,
 cujos floats levam o mesmo \\label, um só de cada lado. A ilustração se

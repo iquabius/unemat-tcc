@@ -512,55 +512,57 @@
    está no =PICTUREENV= do =bin/latexdiff-tcc.sh=, e a listagem de código
    que mudou sairia sem marca, com a nova inteira e a velha num
    comentário do =.tex=; o =bin/listagem-no-latexdiff.py= troca as duas
-   por uma listagem só, linha a linha, com o número de antes e o de
-   depois, a linha apagada no fundo vermelho e a acrescentada no verde,
-   cada uma na própria caixa tracejada, da cor do lado, e uma faixa no
-   começo da linha que só mudou de recuo. As palavras novas
-   da linha acrescentada saem num verde mais forte, pelo =\highLight= do
+   por uma listagem só, linha a linha, com o número de antes, o de
+   depois e o sinal, a linha apagada no fundo vermelho, com o "-", e a
+   acrescentada no verde, com o "+", cada uma na própria caixa
+   tracejada, da cor do lado. A linha que só mudou de recuo sai uma vez,
+   com o recuo novo, o ‹ ou o › na coluna do sinal (o < ou o > na
+   codificação sem o glifo) e uma faixa no começo da linha, também na
+   própria caixa tracejada, mas sem a borda esquerda, vermelha quando o
+   recuo diminuiu e verde quando aumentou. As palavras novas da linha
+   acrescentada saem num verde mais forte, pelo =\highLight= do
    =lua-ul=; no =pdflatex=, que não o tem, cada trecho realçado vai numa
    caixa de cor que não se quebra, e a linha longa só quebra fora dele.
    A listagem apagada sem par e com código, inteira ou a velha de um par
    com outra coisa no bloco ou com a nova noutra linguagem, sai do
    comentário onde estava, como a figura apagada: as linhas no fundo
-   vermelho, com o número de antes numa coluna só, na moldura do float
-   apagado, uma só em cada página, e com o rótulo "listagem apagada". A
+   vermelho e na moldura do float apagado, uma só em cada página, com o
+   número de antes numa coluna só e o rótulo "listagem apagada". A
    listagem nova sem par e com código, inteira ou a nova desse par, sai
    do mesmo jeito, em verde também no =pdflatex=: as linhas no fundo
-   verde, com o número de depois, na moldura do float novo, com o rótulo
+   verde e na moldura do float novo, com o número de depois e o rótulo
    "listagem nova". A moldura do float novo ou apagado é uma só, na
    figura, na tabela e na listagem sem par: a linha tracejada das linhas
    mudadas, verde no novo e vermelha no apagado, na largura da linha.
    Na listagem, ela vai da margem esquerda do texto à direita, com os
    números fora, na margem da página; na figura, fica centrada no
-   desenho, e o desenho
-   mais a folga dos dois lados, quando passa da linha, a alarga; na
-   tabela, o =tabular= mais largo que a linha a alarga. O rótulo
-   ("figura nova", "listagem apagada") vai numa aba da cor da borda, em
-   semi-negrito branco da Latin Modern Sans (a Heros do texto não tem
-   semi-negrito), uma palavra por linha, alinhado à esquerda, na margem
-   direita: a esquerda na linha da direita da moldura e o alto no alto
-   dela, o canto da moldura reto e o encontro de baixo côncavo, como
-   numa aba de pasta. Na margem, ela não cobre a legenda longa; a caixa
-   que continua noutra página abre sem ela. A ilustração nova toma a
-   mesma altura que sem o =latexdiff=, com a legenda e a fonte nos
-   mesmos lugares: a moldura e a aba flutuam por cima, e a da listagem
-   fica no lugar do quadro do =minted=; a linha longa que o =minted=
-   deixaria passar da margem, a listagem do filtro a quebra
-   (=breaklines=), e a quebra ainda muda a altura. O tamanho da fonte e
-   a altura das linhas da listagem do filtro vêm do =\setminted= global
-   (o de uma linguagem não conta), que ele lê numa lista interna do
-   =minted= 3; sem ela, a listagem sai no
-   tamanho do texto, e o filtro avisa no stderr quando o =minted.sty=
-   que o =kpsewhich= acha não a traz. A apagada, que volta
-   fora do float, abre o lugar da folga (pedidos do autor de
-   2026-11-16), e a figura apagada, também o do traço, que passa metade
-   para fora da folga em cima e embaixo. O =MesmaAlturaComESemOLatexdiff= de
-   =bin/test_latexdiff_tcc.py= confere a nova: a distância da legenda à
-   fonte na figura, na listagem e na tabela, com a legenda e a fonte já
-   na versão de antes. A tabela inteira
-   nova (num =tabular=, =tabular*= ou =tabularx=) ganha a moldura verde,
-   "tabela nova", e a apagada sai do comentário onde estava, na vermelha,
-   "tabela apagada", pelo
+   desenho, e o desenho mais a folga dos dois lados, quando passa da
+   linha, a alarga; na tabela, o =tabular= mais largo que a linha a
+   alarga. O rótulo ("figura nova", "listagem apagada") vai numa aba da
+   cor da borda, em semi-negrito branco da Latin Modern Sans (a Heros do
+   texto não tem semi-negrito), uma palavra por linha, alinhado à
+   esquerda, na margem direita: a esquerda na linha da direita da
+   moldura e o alto no alto dela, o canto da moldura reto e o encontro
+   de baixo côncavo, como numa aba de pasta. Na margem, ela não cobre a
+   legenda longa; a caixa que continua noutra página abre sem ela. A
+   ilustração nova toma a mesma altura que sem o =latexdiff=, com a
+   legenda e a fonte nos mesmos lugares: a moldura e a aba flutuam por
+   cima, e a da listagem fica no lugar do quadro do =minted=; a linha
+   longa que o =minted= deixaria passar da margem, a listagem do filtro
+   a quebra (=breaklines=), e a quebra ainda muda a altura. O tamanho da
+   fonte e a altura das linhas da listagem do filtro vêm do =\setminted=
+   global (o de uma linguagem não conta), que ele lê numa lista interna
+   do =minted= 3; sem ela, a listagem sai no tamanho do texto, e o
+   filtro avisa no stderr quando o =minted.sty= que o =kpsewhich= acha
+   não a traz. A apagada, que volta fora do float, abre o lugar da folga
+   (pedidos do autor de 2026-11-16), e a figura apagada, também o do
+   traço, que passa metade para fora da folga em cima e embaixo. O
+   =MesmaAlturaComESemOLatexdiff= de =bin/test_latexdiff_tcc.py= confere
+   a nova: a distância da legenda à fonte na figura, na listagem e na
+   tabela, com a legenda e a fonte já na versão de antes. A tabela
+   inteira nova (num =tabular=, =tabular*= ou =tabularx=) ganha a
+   moldura verde, "tabela nova", e a apagada sai do comentário onde
+   estava, na vermelha, "tabela apagada", pelo
    =bin/tabela-no-latexdiff.py=, salvo a que tem uma linha =%DIFAUXCMD=
    dentro do =tabular=, que fica no comentário. O filtro compila o
    =.tex= com as tabelas, como o das figuras: se ele não compila e o
@@ -577,13 +579,13 @@
    que o filtro aceita) e algo do texto de antes, fora dos blocos que o
    =latexdiff= marca como mudados, os separa, o
    =bin/movida-no-latexdiff.py= troca o rótulo das duas abas, que abre
-   com o tipo: "figura / movida / p/ a p. N" no lugar
-   velho, com a página do novo, "figura / movida / da p. N" no novo,
-   com a do velho, ou "figura / movida / nesta p." com os dois na mesma
-   página, e o "p. N" em negrito; o "p. N" e o "nesta p." saem
-   sublinhados, como o link do =\linhadocodigo=. No lugar velho, a
-   legenda apagada sai num parágrafo próprio, com o nome e o número do
-   lugar novo ("Código 3 – ") e o texto apagado pintado (pedido do autor de
+   com o tipo: "figura / movida / p/ a p. N" no lugar velho, com a
+   página do novo, "figura / movida / da p. N" no novo, com a do velho,
+   ou "figura / movida / nesta p." com os dois na mesma página, e o
+   "p. N" em negrito; o "p. N" e o "nesta p." saem sublinhados, como o
+   link do =\linhadocodigo=. No lugar velho, a legenda apagada sai num
+   parágrafo próprio, com o nome e o número do lugar novo
+   ("Código 3 – ") e o texto apagado pintado (pedido do autor de
    2026-11-16). A ilustração leva o espaço de um float no meio do
    texto antes dessa legenda e, também quando a legenda fica como o
    =latexdiff= a deixou, depois da "Fonte:" (pedido do autor de
