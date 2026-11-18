@@ -182,13 +182,16 @@ PREAMBULO = r"""%DIF LISTAGENS ALTERADAS (bin/listagem-no-latexdiff.py)
 \newdimen\DIFlst@topo
 \newdimen\DIFlst@base
 % A faixa do recuo, no começo da linha, onde começam as caixas das
-% linhas mudadas, com 2,2pt de largura: estreita, para não cobrir o
-% código quando o recuo que saiu é maior que o que ficou. Cada linha tem
-% a própria caixa, com o traço e o tracejado das caixas das linhas (o
-% DIFlstremocao), em cima, à direita e embaixo, com a borda de fora
-% rente à beira da faixa; a esquerda fica sem traço, como a do realce do
-% espaço removido na comparação do Cursor (escolhas do autor em
-% 2026-11-17).
+% linhas mudadas, com 2,2pt de largura: estreita, e não da largura do
+% recuo que saiu, que passaria por cima do código quando ele é maior que
+% o que ficou. Na linha sem recuo, ela ainda passa pelo começo do
+% código, onde o fundo multiplicado escurece a letra de cor da sintaxe e
+% o tracejado da direita, que não se multiplica, risca a letra; a
+% largura pequena limita esse trecho. Cada linha tem a própria caixa,
+% com o traço e o tracejado das caixas das linhas (o DIFlstremocao), em
+% cima, à direita e embaixo, com a borda de fora rente à beira da faixa;
+% a esquerda fica sem traço, como a do realce do espaço removido na
+% comparação do Cursor (escolhas do autor em 2026-11-17).
 \def\DIFlst@faixa{2.2pt}
 \newlength\DIFlst@col
 \newlength\DIFlst@sinallarg
