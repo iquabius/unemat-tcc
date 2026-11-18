@@ -298,5 +298,5 @@ contrato de responsabilidades, o =contrato.md= ao lado dela.
 
 ** Para o autor confirmar
 
-   Nada: a limpeza no =disconnectedCallback= tem a fonte do MDN
-   (acima).
+   - Nada: a limpeza no =disconnectedCallback= tem a fonte do MDN
+     (acima).
