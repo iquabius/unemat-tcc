@@ -1,9 +1,10 @@
 #+EXPORT_FILE_NAME: latex/intro
 #+SETUPFILE: perguntas.setup
 
-Cada toque num aplicativo de celular, clique num programa de computador ou tecla
-digitada num /site/ gera eventos, cuja ordem de chegada o programador não
-escolhe nem pode prever [[cite:bainomugisha2013][p. 52:1-2]].
+Cada clique e tecla digitada num /site/ ou programa de computador, cada toque
+num aplicativo de celular e cada notificação do servidor gera eventos, cuja
+ordem de chegada o programador não escolhe nem pode prever
+[[cite:bainomugisha2013][p. 52:1-2]].
 O programa precisa aceitá-los a qualquer momento, mesmo enquanto executa
 comandos [[cite:myers1994][p. 79]].
 

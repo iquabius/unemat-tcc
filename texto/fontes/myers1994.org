@@ -16,7 +16,7 @@
   difficult tasks and will remain so for the foreseeable future.”
 - Lido em: =acervo/myers1994-hci-challenges.pdf=, p. 1 do PDF (resumo).
 - Conferido: 2026-10-09; de novo em 2026-10-12.
-* [[file:../intro.org::Cada toque num aplicativo de celular, clique][intro: Cada toque num aplicativo de celular, clique]], p. 79 (eventos a qualquer momento)
+* [[file:../intro.org::Cada clique e tecla digitada num][intro: Cada clique e tecla digitada num]], p. 79 (eventos a qualquer momento)
 - Frase: “O programa precisa aceitá-los a qualquer momento, mesmo
   enquanto executa comandos (Myers, 1994, p. 79).” Desde 2026-11-13, o
   “-los” retoma os eventos da frase anterior, e a frase fecha o
@@ -32,9 +32,14 @@
 - Observação, 2026-10-14: a frase veio do parágrafo da dificuldade para o do
   caso concreto, no lugar de “que o programa precisa tratar sem deixar de
   responder ao usuário”, que não tinha fonte.
+- Observação, 2026-11-18: com a notificação do servidor na frase
+  anterior, o “-los” vai um pouco além de Myers, cuja fila tem as
+  entradas do teclado e do mouse e o “redraw” do sistema de janelas
+  (p. 79); o “redraw” mostra que entram na fila eventos que não vêm do
+  usuário.
 - Conferido: 2026-10-12; dividida em duas frases em 2026-10-13; trecho
   conferido de novo contra a frase nova em 2026-10-14; de novo em
-  2026-10-28.
+  2026-10-28 e em 2026-11-18.
 * [[file:../intro.org::A implementação de interfaces gráficas é difícil][intro: A implementação de interfaces gráficas é difícil]], p. 75 e 79 (o código do avesso)
 - Frase: “[...] e uma das razões é o código escrito do avesso
   (/inside-out/), dividido em sub-rotinas que o /toolkit/ chama quando

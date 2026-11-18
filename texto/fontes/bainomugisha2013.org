@@ -213,7 +213,7 @@
   a frase não soar como fato de hoje (decisão do autor).
 - Conferido: 2026-10-15; o trecho do Fran, de novo em 2026-11-02, na
   versão publicada.
-* [[file:../intro.org::Cada toque num aplicativo de celular, clique][intro: Cada toque num aplicativo de celular, clique]], p. 52:2 (a ordem de chegada)
+* [[file:../intro.org::Cada clique e tecla digitada num][intro: Cada clique e tecla digitada num]], p. 52:2 (a ordem de chegada)
 - Frase: “[...] gera eventos, cuja ordem de chegada o programador não
   escolhe nem pode prever (Bainomugisha et al., 2013, p. 52:1-2).”
 - Trecho: “it is impossible to predict or control the order of arrival of
@@ -231,11 +231,11 @@
   única dá p. 52:1-2, que inclui a p. 52:2; o parágrafo termina na frase
   de Myers (1994, p. 79), para as duas citações da survey ficarem juntas
   e “eventos” não se repetir (pedido do autor).
-- Conferido: 2026-10-15; de novo em 2026-11-13.
-* [[file:../intro.org::Cada toque num aplicativo de celular, clique][intro: Cada toque num aplicativo de celular, clique]], p. 52:1-2 (os eventos)
-- Frase: “Cada toque num aplicativo de celular, clique num programa de
-  computador ou tecla digitada num /site/ gera eventos, [...]
-  (Bainomugisha et al., 2013, p. 52:1-2).”
+- Conferido: 2026-10-15; de novo em 2026-11-13 e em 2026-11-18.
+* [[file:../intro.org::Cada clique e tecla digitada num][intro: Cada clique e tecla digitada num]], p. 52:1-2 (os eventos)
+- Frase: “Cada clique e tecla digitada num /site/ ou programa de
+  computador, cada toque num aplicativo de celular e cada notificação do
+  servidor gera eventos, [...] (Bainomugisha et al., 2013, p. 52:1-2).”
 - Trecho: “The most interactive part of such applications is usually the
   GUI, which typically needs to react to and coordinate multiple events
   (e.g., mouse clicks, keyboard button presses, multi-touch gestures,
@@ -249,7 +249,14 @@
   os toques como eventos, no plural. O /site/ é exemplo do autor: a fonte
   não fala da web. Segunda passada da checagem adversarial, decisão do
   autor.
-- Conferido: 2026-10-30.
+- Observação, 2026-11-18: entrou a notificação do servidor, exemplo do
+  autor, que a survey cobre pelos eventos do “outside environment”
+  (p. 52:1: “events originating from within the applications and their
+  outside environment”); a survey só fala do servidor na p. 52:17, nas
+  requisições e respostas cliente/servidor do Flapjax. O ambiente externo não entrou na
+  lista: é a categoria que contém o clique, a tecla e o toque (decisão do
+  autor).
+- Conferido: 2026-10-30; de novo em 2026-11-18.
 * [[file:../intro.org::No navegador, as sub-rotinas desse][intro: No navegador, as sub-rotinas desse]], p. 52:2 (os /event handlers/)
 - Frase: “Os /callbacks/, também chamados de /listeners/ ou /event
   handlers/, são um dos mecanismos do /Observer Pattern/ (Bainomugisha et
