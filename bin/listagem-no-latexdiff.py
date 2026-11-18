@@ -74,9 +74,10 @@ do \\setminted global do documento, onde o minted 3 o guarda, e com um
 minted.sty que não o guarda ali sai no tamanho do texto, com outro
 aviso. A quebra das linhas longas (breaklines) é deste filtro. A
 listagem cujo minted tem
-opções, ou cuja linguagem não tem lexer no Pygments, fica como veio: a
-listagem montada aqui não leva as opções. O par com opções num dos dois
-minted não se compara, e cada lado segue como listagem sem par. Duas
+opções além do [] vazio, ou cuja linguagem não tem lexer no Pygments,
+fica como veio: a listagem montada aqui não leva as opções. O par com
+opções num dos dois minted não se compara, e cada lado segue como
+listagem sem par. Duas
 linhas vazias seguidas no código apagado, o latexdiff as escreve como uma
 só, e o número de antes das linhas seguintes ficaria uma abaixo do
 original. Com o --velho=DIR, o diretório do .tex velho, que o
