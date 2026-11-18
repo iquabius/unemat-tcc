@@ -71,11 +71,11 @@ passa a situação conectado a encerrada noutra aba e não muda as outras.
 A sessão começa com os segundos em zero. A saída da página cancela a
 tentativa, para o relógio e fecha o canal.
 
-- **Web Component**: o campo já é o estado, e o tratador da digitação
-  só habilita o Entrar, sem cópia.
 - **Web Component** e **Lit**: o tratador abre e para o relógio, e o
   início da sessão, na resposta, zera os segundos; o canal abre no
-  `connectedCallback` e fecha no `disconnectedCallback`.
+  `connectedCallback` e fecha no `disconnectedCallback`. No Web
+  Component, o campo já é o estado, e o tratador da digitação só
+  habilita o Entrar, sem cópia.
 - **React**: um efeito abre o relógio enquanto a situação é
   "conectado", e a limpeza dele o para (seção Declarado); o Entrar zera
   os segundos, porque o efeito roda depois da pintura; um efeito sem
