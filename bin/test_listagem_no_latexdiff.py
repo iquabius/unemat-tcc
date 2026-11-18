@@ -115,7 +115,7 @@ class Listagens(unittest.TestCase):
         self.assertIn("highlightlines={1-10}]", corpo)
         self.assertIn("\\DIFlstrealce{", corpo)
         # A fonte que vinha logo depois do \DIFaddend continua lá, sem a
-        # folga da listagem sem par, que a moldura do Verbatim dispensa.
+        # folga da listagem sem par, que o fundo do Verbatim dispensa.
         self.assertIn("\\end{Verbatim}\n\\endgroup%\n{\\centering\\small Fonte", corpo)
 
     def test_listagem_so_acrescentada_sai_como_nova(self):
@@ -492,8 +492,7 @@ class Listagens(unittest.TestCase):
             self.assertIn(f"{{{k}}}{{{k}}}{{}}{{-}}{{45}}{{}}%", corpo)
         self.assertIn("frame=none,", corpo)
         # A folga abaixo da última linha, que a moldura desenha por
-        # fora e que já soma a linha do quadro do minted, num \\kern que
-        # o \\fonte não tira.
+        # fora, a do fundo do minted, num \\kern que o \\fonte não tira.
         self.assertIn("\\end{Verbatim}\n"
                       "\\kern\\csname DIFlst@folga\\endcsname\n"
                       "\\endgroup%", corpo)

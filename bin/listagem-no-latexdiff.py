@@ -33,13 +33,13 @@ legenda, outro comando) ou com a nova noutra linguagem, sai do
 comentário onde estava, como a figura apagada do
 bin/figura-no-latexdiff.py: cada linha com o número de antes, numa
 coluna só, sem a vazia do número de depois, no fundo vermelho claro, e
-a moldura do float apagado em volta das de cada página, no lugar da
-moldura do minted, com a aba "listagem apagada" na margem
-direita. A moldura é a MOLDURA do bin/figura-no-latexdiff.py, a mesma
-da figura e da tabela: a linha tracejada das linhas mudadas, da margem
-esquerda do texto à direita, com a folga do quadro do minted (0,4pt
-maior que a da figura e da tabela), menos o traço, entre ela e o código
-(escolhas do autor em 2026-11-16). Em toda listagem do
+a moldura do float apagado em volta das de cada página, no lugar do
+fundo do minted, com a aba "listagem apagada" na margem direita. A
+moldura é a MOLDURA do bin/figura-no-latexdiff.py, a mesma da figura e
+da tabela: a linha tracejada das linhas mudadas, da margem esquerda do
+texto à direita, com a folga do fundo do minted (3pt, menor que a da
+figura e da tabela), menos o traço, entre ela e o código (escolhas do
+autor em 2026-11-16; a folga, em 2026-11-18). Em toda listagem do
 filtro, os números e o sinal ficam fora da coluna do texto, na margem da
 página, como os do minted sem a xleftmargin, na fonte e no tamanho do
 código, com o sinal na coluna logo depois da do número de depois, ou
@@ -51,7 +51,7 @@ código, inteira ou a nova do par que não se compara, sai do mesmo jeito,
 com o número de depois, nas cores das linhas acrescentadas, em verde
 também no pdflatex: o fundo verde claro, a moldura verde e a aba
 "listagem nova". A nova toma a mesma altura que sem o latexdiff: a
-moldura no lugar do quadro do minted, e a aba na margem (pedido do autor
+moldura no lugar do fundo do minted, e a aba na margem (pedido do autor
 de 2026-11-16), também com a linha longa, que a listagem nova e o
 minted do texto quebram nos mesmos pontos (escolha do autor de
 2026-11-17). Com o \\listagemalvo, cada linha que existe depois ganha a
@@ -67,18 +67,19 @@ texto/latex/src_code.sty, que o pygments-styles do .venv traz (setup.org,
 "O estilo das listagens"); sem o Pygments, o estilo ou o
 \\usemintedstyle, o .tex sai como veio, com um aviso no stderr; sem o
 latexminted no PATH, vale o Pygments que se importar, com outro aviso.
-No par, a moldura repete, escrita aqui, o framesep do \\setminted do
-mesmo arquivo; o tamanho da fonte e a altura das linhas, a listagem lê
-do \\setminted global do documento, onde o minted 3 o guarda, e com um
-minted.sty que não o guarda ali sai no tamanho do texto, com outro
-aviso. A quebra das linhas longas (breaklines e breakanywhere) também se
-escreve aqui, igual à do \\setminted do mesmo arquivo. A listagem cujo
-minted tem opções além do [] vazio, ou cuja linguagem não tem lexer no
-Pygments, fica como veio: a listagem montada aqui não leva as opções. O
-par com opções num dos dois minted não se compara, e cada lado segue
-como listagem sem par. Duas linhas vazias seguidas no código
-apagado, o latexdiff as escreve como uma só, e o número de antes das
-linhas seguintes ficaria uma abaixo do original. Com o --velho=DIR, o
+No par, o fundo repete, escritos aqui, a cor e o bgcolorpadding do
+\\setminted do mesmo arquivo; o tamanho da fonte e a altura das linhas,
+a listagem lê do \\setminted global do documento, onde o minted 3 o
+guarda, e com um minted.sty que não o guarda ali sai no tamanho do
+texto, com outro aviso. A quebra das linhas longas (breaklines e
+breakanywhere) também se escreve aqui, igual à do \\setminted do mesmo
+arquivo. A listagem cujo minted tem opções além do [] vazio, ou cuja
+linguagem não tem lexer no Pygments, fica como veio: a listagem
+montada aqui não leva as opções. O par com opções num dos dois minted
+não se compara, e cada lado segue como listagem sem par. Duas linhas
+vazias seguidas no código apagado, o latexdiff as escreve como uma só,
+e o número de antes das linhas seguintes ficaria uma abaixo do
+original. Com o --velho=DIR, o
 diretório do .tex velho, que o bin/latexdiff-tcc.sh passa, as linhas
 velhas, as da apagada e as da velha do par, vêm de lá (da_fonte()), pelo
 \\label do float da listagem, quando batem com as do comentário salvo
@@ -178,8 +179,10 @@ PREAMBULO = r"""%DIF LISTAGENS ALTERADAS (bin/listagem-no-latexdiff.py)
 % Os números das linhas no cinza das listagens do texto
 % (\theFancyVerbLine do texto/latex/src_code.sty), de 4,5:1 contra o branco
 % da margem (WCAG 2.2, 1.4.3); o sinal fica no preto do código, no
-% contraste mais alto (pedido do autor de 2026-11-17).
+% contraste mais alto (pedido do autor de 2026-11-17). A linha que não
+% mudou fica no fundo das listagens do texto.
 \providecolor{numerodalinha}{HTML}{767676}
+\providecolor{fundodocodigo}{HTML}{F6F8FA}
 \ifdefined\highLight
   \newcommand{\DIFlstrealce}[1]{\highLight[DIFlstaddforte]{#1}}
 \else
@@ -204,14 +207,13 @@ PREAMBULO = r"""%DIF LISTAGENS ALTERADAS (bin/listagem-no-latexdiff.py)
 \def\DIFlst@faixa{2.2pt}
 \newlength\DIFlst@col
 \newlength\DIFlst@sinallarg
-% O framesep do \setminted do texto/latex/src_code.sty, que a moldura da
-% listagem comparada repete; a folga entre o código e a moldura da
-% listagem sem par, esse valor mais a linha de 0,4pt do quadro do minted
-% (zero na comparada, cuja moldura é a do Verbatim); o vão entre o sinal
-% e a moldura; e a distância dos números ao começo da linha, que o
-% fancyvrb conta da moldura do Verbatim na comparada e do código na sem
-% par, e por isso passa por fora da folga.
-\newlength\DIFlst@framesep \DIFlst@framesep=2mm
+% O bgcolorpadding do \setminted do texto/latex/src_code.sty, que o
+% fundo da listagem comparada repete; a folga entre o código e a moldura
+% da listagem sem par, o mesmo valor (zero na comparada, cujo fundo é o
+% do Verbatim); o vão entre o sinal e a beira do fundo; e a distância dos
+% números ao começo da linha, que o fancyvrb conta da beira do fundo na
+% comparada e do código na sem par, e por isso passa por fora da folga.
+\newlength\DIFlst@fundosep \DIFlst@fundosep=3pt
 \newlength\DIFlst@folga
 \newlength\DIFlst@vao \DIFlst@vao=4pt
 \newlength\DIFlst@numsep \DIFlst@numsep=\DIFlst@vao
@@ -221,11 +223,11 @@ PREAMBULO = r"""%DIF LISTAGENS ALTERADAS (bin/listagem-no-latexdiff.py)
 % documento (hoje, o do texto/latex/src_code.sty), para a listagem do
 % filtro, comparada ou sem par, sair como as outras: o minted 3 guarda as
 % opções de fancyvrb do \setminted, como "fontsize={\footnotesize},", em
-% \minted@fvoptlist@global. As outras ficam de fora porque a moldura, os
-% números e as margens (frame, framesep, linenos, numbersep, xleftmargin)
-% são os da listagem do filtro. Só o \setminted global: o de uma linguagem
-% (\setminted[js]) não se lê, e sem o minted 3 a listagem sai no tamanho
-% do texto, com o aviso de minted_sem_setminted().
+% \minted@fvoptlist@global. As outras ficam de fora porque o fundo, os
+% números e as margens (bgcolor, bgcolorpadding, linenos, numbersep,
+% xleftmargin) são os da listagem do filtro. Só o \setminted global: o
+% de uma linguagem (\setminted[js]) não se lê, e sem o minted 3 a
+% listagem sai no tamanho do texto, com o aviso de minted_sem_setminted().
 \def\DIFlst@fontsize{fontsize}
 \def\DIFlst@baselinestretch{baselinestretch}
 % A entrada vai inteira ao \fvset, e não "chave={valor}": a chave sem
@@ -297,8 +299,9 @@ PREAMBULO = r"""%DIF LISTAGENS ALTERADAS (bin/listagem-no-latexdiff.py)
 \def\DIFlst@caixafundo{DIFlstdel}% o fundo da folga, o das linhas da caixa
 % O fundo de cada linha, a moldura tracejada e a faixa do recuo, no
 % começo da linha, por cima do fundo.
+\let\DIFlst@strut\relax% o \strut da sem par (\DIFlst@umacoluna)
 \newcommand\DIFlst@destaque[1]{%
-  \sbox\DIFlst@caixa{\DIFlst@original{#1}}%
+  \sbox\DIFlst@caixa{\DIFlst@strut\DIFlst@original{#1}}%
   \DIFlst@topo=\ht\DIFlst@caixa \DIFlst@base=-\dp\DIFlst@caixa
   \leavevmode
   \def\DIFlst@moldura{0}%
@@ -353,15 +356,15 @@ PREAMBULO = r"""%DIF LISTAGENS ALTERADAS (bin/listagem-no-latexdiff.py)
           rectangle (\dimexpr\wd\DIFlst@caixa+\DIFlst@folga\relax,\DIFlst@topo);}}%
     \fi
   \fi
-  \rlap{\usebox\DIFlst@caixa}% a faixa vem depois, por cima do fundo branco
+  \rlap{\usebox\DIFlst@caixa}% a faixa vem depois, por cima do fundo da linha
   \edef\DIFlst@r{\DIFlst@recuo{\value{FancyVerbLine}}}%
   \ifx\DIFlst@r\@empty\else
     \rlap{\tikz[overlay,baseline=0pt]{%
       \ifx\DIFlst@r\DIFlst@menos\def\DIFlst@cor{DIFlstmenos}\def\DIFlst@traco{DIFlstborda}%
       \else\def\DIFlst@cor{DIFlstmais}\def\DIFlst@traco{DIFlstbordamais}\fi
       % Multiplicado, o fundo fica por baixo da letra da linha
-      % sem recuo, que começa na faixa, como no Cursor; no branco,
-      % sai a cor dele.
+      % sem recuo, que começa na faixa, como no Cursor; no fundo
+      % cinza das listagens, sai um pouco mais escura que a cor dele.
       \fill[\DIFlst@cor,blend mode=multiply] (0pt,\DIFlst@base) rectangle (\DIFlst@faixa,\DIFlst@topo);
       \draw[DIFlstremocao,draw=\DIFlst@traco]
         (0pt,\dimexpr\DIFlst@topo-\DIFmolduraespessura/2\relax)
@@ -375,8 +378,8 @@ PREAMBULO = r"""%DIF LISTAGENS ALTERADAS (bin/listagem-no-latexdiff.py)
       % esquerda do texto à direita, com os números fora, na margem da
       % página. Na comparada, a caixa da linha, só em volta do código,
       % com a borda de fora do traço rente à beira da linha nos quatro
-      % lados. A esquerda fica a uma folga do código: o framesep mais a
-      % linha de 0,4pt na sem par e zero na comparada.
+      % lados. A esquerda fica a uma folga do código: a do fundo das
+      % listagens do texto na sem par e zero na comparada.
       \def\DIFlst@esq{\dimexpr\DIFmolduraespessura/2-\DIFlst@folga\relax}%
       \def\DIFlst@dir{\dimexpr\wd\DIFlst@caixa+\DIFlst@folga-\DIFmolduraespessura/2\relax}%
       % A caixa fechada em cima começa embaixo à esquerda, para os traços
@@ -411,10 +414,10 @@ PREAMBULO = r"""%DIF LISTAGENS ALTERADAS (bin/listagem-no-latexdiff.py)
   \DIFlst@opcoesdocodigo
   \DIFlst@medir
   \ifDIFlst@unica
-    % A listagem sem par: acima da primeira linha, o espaço do quadro do
-    % minted (\setminted do texto/latex/src_code.sty), a linha de 0,4pt
-    % e o framesep, que a folga soma, para a listagem nova tomar a mesma
-    % altura que sem o latexdiff; a aba flutua na margem.
+    % A listagem sem par: acima da primeira linha, a folga do fundo do
+    % minted (\setminted do texto/latex/src_code.sty), para a listagem
+    % nova tomar a mesma altura que sem o latexdiff; a aba flutua na
+    % margem.
     \global\DIFlst@abapendentetrue
     \par\nobreak\nointerlineskip
     \vskip\DIFlst@folga\nobreak
@@ -422,13 +425,13 @@ PREAMBULO = r"""%DIF LISTAGENS ALTERADAS (bin/listagem-no-latexdiff.py)
     % A comparada, sem cabeçalho: a cor, o sinal e a coluna que tem o
     % número já dizem o lado de cada linha, como nas ferramentas de
     % comparação (escolha do autor em 2026-11-17). Acima da primeira
-    % linha, o quadro do Verbatim, como o do minted.
+    % linha, a folga do fundo do Verbatim, como a do minted.
     \par\nobreak\nointerlineskip
   \fi
   \parskip=\z@
   % O breakanywhere também dentro do \DIFPY (o PREFIXO), como o minted faz
-  % com o \PYG: sem isso, um token longo passa da moldura. O gancho é
-  % trocado no grupo, e não somado ao global do fvextra.
+  % com o \PYG: sem isso, um token longo passa da moldura ou do fundo. O
+  % gancho é trocado no grupo, e não somado ao global do fvextra.
   \def\FV@PygmentsHook{\FV@VerbatimPygments\DIFPY\DIFPY}%
   \let\FancyVerbHighlightLineFirst\DIFlst@destaque
   \let\FancyVerbHighlightLineMiddle\DIFlst@destaque
@@ -440,17 +443,24 @@ PREAMBULO = r"""%DIF LISTAGENS ALTERADAS (bin/listagem-no-latexdiff.py)
     \edef\FancyVerbHighlightColor{%
       \ifnum\DIFlst@sinal{\value{FancyVerbLine}}=45 DIFlstdel%
       \else\ifnum\DIFlst@sinal{\value{FancyVerbLine}}=43 DIFlstadd%
-      \else white\fi\fi}%
+      \else fundodocodigo\fi\fi}%
     ##1}}
 % A listagem sem par tem um número só por linha: uma coluna, colada ao
 % sinal. Entre o código e a borda de fora da moldura, dos lados e em
-% cima, a folga do quadro do minted: o framesep mais a linha de 0,4pt.
-% Assim o código começa e acaba onde o do minted; a moldura vai da
-% margem esquerda do texto à direita, e os números ficam fora dela, a um
-% vão da moldura, como na comparada.
+% cima, a folga do fundo do minted. Assim o código começa e acaba onde o
+% do minted; a moldura vai da margem esquerda do texto à direita, e os
+% números ficam fora dela, a um vão da moldura, como na comparada. A sem
+% par não tem o fundo do Verbatim, que o fvextra pinta linha a linha por
+% cima da moldura da linha de cima; cada linha leva uma régua invisível
+% como a que o fundo põe nas linhas do minted (\FV@bgcolorstrut, que
+% mede também um \vphantom de letras fixas): a altura do \strut e,
+% embaixo, a sobra do bgcolorboxoverlap, que afasta as linhas, para a
+% listagem nova tomar a mesma altura que sem o latexdiff.
 \newcommand\DIFlst@umacoluna{%
-  \DIFlst@folga=\dimexpr\DIFlst@framesep+.4pt\relax
+  \DIFlst@folga=\DIFlst@fundosep
   \DIFlst@numsep=\dimexpr\DIFlst@vao+\DIFlst@folga\relax
+  \def\DIFlst@strut{\vrule height\ht\strutbox
+    depth\dimexpr\dp\strutbox+\FV@backgroundcolorboxoverlap\relax width\z@}%
   \renewcommand\DIFlst@colunas[3]{%
     \makebox[\DIFlst@col][r]{\color{numerodalinha}##1##2}%
     \makebox[\DIFlst@sinallarg][l]{##3}}}
@@ -685,22 +695,22 @@ def listagem(nome, m, lexer, formatador, velhas):
 def apagada(nome, m, lexer, formatador, velhas):
     """O LaTeX da listagem apagada m, com as linhas velhas, cada linha
     apagada, com o número de antes, e a moldura tracejada das linhas no
-    lugar da do minted."""
+    lugar do fundo do minted."""
     tok_velho = sintaxe(lexer, "\n".join(velhas), len(velhas))
     linhas = [(str(i + 1), "", "-", i, None, [], "") for i in range(len(velhas))]
     return "\n" + verbatim(nome, linhas, tok_velho, [], formatador,
-                           inicio="DIFlstapagada", moldura="none")
+                           inicio="DIFlstapagada", fundo=False)
 
 
 def nova(nome, m, lexer, formatador, _velhas):
     """O LaTeX da listagem nova m, só o minted, sem o que vem antes dele no
     bloco: cada linha acrescentada, com o número de depois, e a moldura tracejada
-    verde das linhas no lugar da do minted."""
+    verde das linhas no lugar do fundo do minted."""
     novas = m["nnovo"].splitlines()
     tok_novo = sintaxe(lexer, "\n".join(novas), len(novas))
     linhas = [("", str(j + 1), "+", None, j, [], "") for j in range(len(novas))]
     return verbatim(nome, linhas, [], tok_novo, formatador,
-                    inicio="DIFlstnova", moldura="none")
+                    inicio="DIFlstnova", fundo=False)
 
 
 def sem_opcoes(*opcoes):
@@ -749,7 +759,7 @@ def aceitos(fonte):
 
 
 def verbatim(nome, linhas, tok_velho, tok_novo, formatador, alvo=None,
-             inicio="DIFlstinicio", moldura="single"):
+             inicio="DIFlstinicio", fundo=True):
     """O Verbatim das linhas de comparar(), com o comando inicio antes."""
     partes = ["\\begingroup"]
     if alvo is not None:
@@ -762,22 +772,28 @@ def verbatim(nome, linhas, tok_velho, tok_novo, formatador, alvo=None,
                       f"{{{marca}}}{{{ord(sinal)}}}{{{sentido}}}%")
         tokens = tok_velho[i] if i is not None else tok_novo[j]
         codigo.append(pintar(formatador, tokens, trechos) or r"\relax{}")
+    # Na comparada, o fundo do minted, que o fvextra desenha como um
+    # quadro de linha zero, preenchido, com a folga dele; na sem par,
+    # nenhum: o fvextra pintaria o fundo de cada linha por cima da moldura
+    # tracejada da linha de cima, e os fundos e a moldura são os do
+    # \DIFlst@destaque.
+    caixa = ("bgcolor=fundodocodigo,"
+             "bgcolorpadding=\\csname DIFlst@fundosep\\endcsname," if fundo
+             else "frame=none,")
     partes.append(
         "\\begin{Verbatim}[commandchars=\\\\\\{\\},numbers=left,"
         "xleftmargin=\\csname DIFlst@folga\\endcsname,"
         "xrightmargin=\\csname DIFlst@folga\\endcsname,"
         "numbersep=\\csname DIFlst@numsep\\endcsname,"
-        f"frame={moldura},"
-        "framesep=\\csname DIFlst@framesep\\endcsname,vspace=0pt,listparameters=\\csname DIFlst@lista\\endcsname,"
+        f"{caixa}vspace=0pt,listparameters=\\csname DIFlst@lista\\endcsname,"
         "breaklines,"
         f"breakanywhere,highlightlines={{1-{len(linhas)}}}]")
     partes += codigo
     partes.append("\\end{Verbatim}")
-    # A moldura desce a folga abaixo da última linha, que já soma a
-    # linha de 0,4pt do quadro do minted (\DIFlst@umacoluna): num \kern,
-    # que o \removelastskip do \fonte da classe não tira, como tiraria
-    # um \vskip.
-    if moldura == "none":
+    # A moldura desce a folga abaixo da última linha (\DIFlst@umacoluna):
+    # num \kern, que o \removelastskip do \fonte da classe não tira, como
+    # tiraria um \vskip.
+    if not fundo:
         partes.append("\\kern\\csname DIFlst@folga\\endcsname")
     partes += ["\\endgroup%", ""]
     return "\n".join(partes)

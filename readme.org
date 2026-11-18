@@ -547,7 +547,7 @@
    legenda longa; a caixa que continua noutra página abre sem ela. A
    ilustração nova toma a mesma altura que sem o =latexdiff=, com a
    legenda e a fonte nos mesmos lugares: a moldura e a aba flutuam por
-   cima, e a da listagem fica no lugar do quadro do =minted=; a linha
+   cima, e a da listagem fica no lugar do fundo do =minted=; a linha
    longa, a listagem nova do filtro e o =minted= do texto a quebram nos
    mesmos pontos (=breaklines= e =breakanywhere=, escritos no filtro e
    no =\setminted= de =texto/latex/src_code.sty=). O tamanho da

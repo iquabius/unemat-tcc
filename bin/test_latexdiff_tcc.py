@@ -1603,7 +1603,7 @@ class MesmaAlturaComESemOLatexdiff(unittest.TestCase):
     mesma altura que no PDF sem ele (pedido do autor de 2026-11-16): da
     palavra que abre a legenda ao "Fonte:", a mesma distância. A moldura
     e a aba flutuam por cima; a moldura da listagem ocupa o lugar do
-    quadro do minted, e a linha longa quebra nos mesmos pontos nos dois
+    fundo do minted, e a linha longa quebra nos mesmos pontos nos dois
     PDFs (escolha do autor de 2026-11-17). Compila na texto/latex/, com
     a classe, o minted e o latexmkrc do TCC. A legenda e a fonte já
     estão na versão velha: o realce delas pelo latexdiff muda a altura
@@ -1746,7 +1746,7 @@ def tres_listagens(nova):
 class NumerosComoOsDoLatexdiff(unittest.TestCase):
     """Na listagem normal do minted (texto/latex/src_code.sty), a coluna
     vazia depois do número da linha acaba onde acaba a coluna do sinal nas
-    listagens do latexdiff, a 4pt da moldura, que começa na margem do
+    listagens do latexdiff, a 4pt do fundo, que começa na margem do
     texto, e o número sai na fonte e no tamanho do código; e os números de
     toda listagem saem no cinza neutro, e o sinal, no preto (pedidos do
     autor de 2026-11-17). Compila no
@@ -1849,19 +1849,24 @@ class NumerosComoOsDoLatexdiff(unittest.TestCase):
 
 
 class MesmoCinzaEMesmoVao(unittest.TestCase):
-    """O cinza dos números e o vão até a moldura estão escritos duas vezes:
-    no texto/latex/src_code.sty e no bin/listagem-no-latexdiff.py, cujo
-    \\providecolor só vale onde o estilo não carrega. Os dois têm de ser
-    iguais, ou a listagem normal e as do latexdiff deixam de bater."""
+    """O cinza dos números, o vão até o fundo, a cor do fundo e a folga
+    dele estão escritos duas vezes: no texto/latex/src_code.sty e no
+    bin/listagem-no-latexdiff.py, cujo \\providecolor só vale onde o
+    estilo não carrega. Os dois têm de ser iguais, ou a listagem normal e
+    as do latexdiff deixam de bater."""
 
     def test_mesmo_cinza_e_mesmo_vao(self):
         estilo = (CLASSE.parent / "src_code.sty").read_text(encoding="utf-8")
         filtro = SCRIPT.with_name("listagem-no-latexdiff.py").read_text(encoding="utf-8")
-        cor = r"color\{numerodalinha\}\{HTML\}\{(\w+)\}"
-        self.assertEqual(re.search(r"\\define" + cor, estilo)[1],
-                         re.search(r"\\provide" + cor, filtro)[1])
+        for nome in ("numerodalinha", "fundodocodigo"):
+            cor = r"color\{" + nome + r"\}\{HTML\}\{(\w+)\}"
+            self.assertEqual(re.search(r"\\define" + cor, estilo)[1],
+                             re.search(r"\\provide" + cor, filtro)[1], nome)
         self.assertEqual(re.search(r"numbersep=([\d.]+pt)", estilo)[1],
                          re.search(r"\\DIFlst@vao=([\d.]+pt)", filtro)[1])
+        self.assertEqual(re.search(r"bgcolorpadding=([\d.]+pt)", estilo)[1],
+                         re.search(r"\\DIFlst@fundosep=([\d.]+pt)", filtro)[1])
+        self.assertIn("bgcolor=fundodocodigo,", estilo)
 
 
 del Latexdiff

@@ -16,10 +16,10 @@ deixou, na moldura do float apagado, "tabela apagada", onde estava, fora
 do float, como a figura apagada do bin/figura-no-latexdiff.py. A moldura
 usa a MOLDURA desse filtro, a mesma da figura e da listagem sem par (a
 linha tracejada, as cores e a aba do rótulo na margem direita, com a
-folga da figura, 0,4pt menor que a da listagem sem par, que soma a linha
-do quadro do minted), desenhada aqui na largura da linha, ou na da
-tabela, se ela for mais larga, com a folga em cima e embaixo (escolhas
-do autor em 2026-11-16). Na nova, a moldura flutua por cima do
+folga da figura, maior que a da listagem sem par, que segue o fundo do
+minted), desenhada aqui na largura da linha, ou na da tabela, se ela
+for mais larga, com a folga em cima e embaixo (escolhas do autor em
+2026-11-16). Na nova, a moldura flutua por cima do
 tabular, e a tabela toma a mesma altura que sem o latexdiff; a apagada,
 fora do float, abre o lugar da folga (pedido do autor de 2026-11-16).
 

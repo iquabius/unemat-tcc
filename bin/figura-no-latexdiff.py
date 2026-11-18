@@ -220,12 +220,13 @@ PISO = 0.22
 # da moldura descontam o traço, ou a metade dele: na horizontal, ele
 # fica dentro da largura da moldura, a da linha ou a do desenho mais a
 # folga; na figura, na vertical, passa metade para fora da folga); a
-# folga entre o conteúdo e a moldura, o framesep do \setminted do
-# texto/latex/src_code.sty (na listagem sem par, mais a linha de 0,4pt
-# do quadro do minted); o rótulo numa aba da cor da borda, na
-# margem direita (\DIFmolduraaba). A moldura flutua no float novo, que
-# toma a mesma altura que sem o latexdiff, e ocupa lugar no apagado,
-# fora do float (\ifDIFmolduraflutua); a aba flutua sempre. Os
+# folga entre o conteúdo e a moldura, de 2mm, o framesep que o
+# \setminted do texto/latex/src_code.sty teve até 2026-11-18 (na
+# listagem sem par, a folga de 3pt do fundo do minted, que o
+# bin/listagem-no-latexdiff.py escreve); o rótulo numa aba da cor da
+# borda, na margem direita (\DIFmolduraaba). A moldura flutua no float
+# novo, que toma a mesma altura que sem o latexdiff, e ocupa lugar no
+# apagado, fora do float (\ifDIFmolduraflutua); a aba flutua sempre. Os
 # preâmbulos dos filtros a repetem: as cores, a folga e o \newif ficam
 # na primeira (\providecolor, \providecommand, o \ifx do \csname), e o
 # \tikzset se refaz igual.

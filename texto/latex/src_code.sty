@@ -2,7 +2,7 @@
 
 % A fonte monoespaçada do documento, no lugar da Courier estreitada do
 % pslatex, de traço fino: a DejaVu Sans Mono, base da Menlo, padrão do VS
-% Code no macOS. Na escala de 0.86, 80 colunas cabem no quadro.
+% Code no macOS. Na escala de 0.86, 80 colunas cabem no fundo.
 % No LuaLaTeX, a mesma fonte entra pelo fontspec, no unemat-comp.cls.
 \RequirePackage{iftex}
 \ifLuaTeX\else\usepackage[scaled=0.86]{DejaVuSansMono}\fi
@@ -18,22 +18,30 @@
 % 1.4.3), o mesmo das listagens do latexdiff (bin/listagem-no-latexdiff.py):
 % o texto cita a linha pelo número. Depois do número, a coluna do sinal
 % da listagem do latexdiff, vazia: com o numbersep, o número fica à mesma
-% distância da moldura nas duas.
+% distância do fundo nas duas.
 \definecolor{numerodalinha}{HTML}{767676}
+% O fundo do código, sem moldura, no cinza do bloco de código do GitHub,
+% em que a cor mais clara do estilo, a do comentário, ainda fica a 4,7:1
+% (WCAG 2.2, 1.4.3). Na maioria das fontes do acervo, a listagem não tem
+% moldura; o fundo marca o bloco com menos folga que o quadro.
+\definecolor{fundodocodigo}{HTML}{F6F8FA}
 \renewcommand{\theFancyVerbLine}{\ttfamily\upshape\mdseries
   \textcolor{numerodalinha}{\arabic{FancyVerbLine}}\phantom{+}}
 
 \setminted{
-  frame=single,
-  framesep=2mm,
+  % O fvextra desenha o fundo com folga como um quadro de linha zero,
+  % preenchido: a folga é o framesep dele, e o numbersep conta da beira
+  % do fundo.
+  bgcolor=fundodocodigo,
+  bgcolorpadding=3pt, % o \DIFlst@fundosep do bin/listagem-no-latexdiff.py
   %baselinestretch=1.2,
   fontsize=\footnotesize, % scriptsize, footnotesize, small
   linenos,
   numbersep=4pt, % o \DIFlst@vao do bin/listagem-no-latexdiff.py
-  % Sem xleftmargin: a moldura começa na margem do texto, e os números
+  % Sem xleftmargin: o fundo começa na margem do texto, e os números
   % ficam na margem da página, como os da listagem do latexdiff.
   mathescape,
-  % A linha longa quebra dentro da moldura, e não passa da página; nos
+  % A linha longa quebra dentro do fundo, e não passa da página; nos
   % mesmos pontos que a listagem nova do bin/listagem-no-latexdiff.py,
   % para a listagem tomar a mesma altura nos dois PDFs.
   breaklines,
