@@ -1660,6 +1660,157 @@ class MesmaAlturaComOutroSetminted(MesmaAlturaComESemOLatexdiff):
     PREAMBULO = "\\setminted{fontsize=\\scriptsize,baselinestretch=1.3}\n"
 
 
+DEZ_LINHAS = "".join(f"let x{k} = {k};\n" for k in range(1, 11))
+# O laço da comparada: o f(i) só muda de recuo (o ›), o h(i) sai (o -) e o
+# g(i) entra (o +).
+LACO_ANTES = "for (let i = 0; i < n; i++) {\n  f(i);\n  h(i);\n}\n"
+LACO_DEPOIS = "for (let i = 0; i < n; i++) {\n    f(i);\n  g(i);\n}\n"
+SINAIS = "-+‹›"
+
+
+def tres_listagens(nova):
+    """Um documento da unemat-comp.cls com a listagem normal de dez linhas,
+    igual nas duas versões, e a do laço, que muda; com a nova, também a
+    listagem nova, de outro código, para o latexdiff não a parear com a do
+    laço. Um parágrafo separa as listagens: sem ele, o latexdiff emenda o
+    float novo ao do laço, e o filtro não compara as duas do laço."""
+    def listagem(legenda, codigo):
+        return ("\\begin{listing}[h]\n"
+                f"\\caption{{{legenda}}}\n\\begin{{minted}}[]{{js}}\n{codigo}"
+                "\\end{minted}\n\\fonte{elaborado pelo autor.}\n\\end{listing}\n\n")
+    return ("\\documentclass[relatorio]{unemat-comp}\n\\begin{document}\n"
+            "\\noindent Margem.\n\n"
+            + listagem("A normal.", DEZ_LINHAS) + "Entre a normal e a do laço.\n\n"
+            + listagem("A comparada.", LACO_DEPOIS if nova else LACO_ANTES)
+            + "Depois da do laço.\n\n"
+            + (listagem("A nova.", "const y = [1, 2];\nconst z = y.map(h);\n")
+               if nova else "")
+            + "\\end{document}\n")
+
+
+@unittest.skipUnless(TEX and shutil.which("pdftotext") and shutil.which("pdftocairo"),
+                     "sem latexdiff, pdflatex, pdftotext ou pdftocairo")
+class NumerosComoOsDoLatexdiff(unittest.TestCase):
+    """Na listagem normal do minted (texto/latex/src_code.sty), a coluna
+    vazia depois do número da linha acaba onde acaba a coluna do sinal nas
+    listagens do latexdiff, a 4pt da moldura, que começa na margem do
+    texto, e o número sai na fonte e no tamanho do código; e os números de
+    toda listagem saem no cinza neutro, e o sinal, no preto (pedidos do
+    autor de 2026-11-17). Compila no
+    LuaLaTeX, na texto/latex/, com a classe, o minted e o latexmkrc do TCC.
+    A margem é o começo do "Margem." do parágrafo sem recuo."""
+
+    @classmethod
+    def setUpClass(cls):
+        tmp = tempfile.TemporaryDirectory()
+        cls.addClassCleanup(tmp.cleanup)
+        cls.dir = Path(tmp.name)
+        for nome, nova in (("velho", False), ("novo", True)):
+            (cls.dir / f"{nome}.tex").write_text(tres_listagens(nova), encoding="utf-8")
+        latexdiff = subprocess.run(
+            HOST + [str(SCRIPT), str(cls.dir / "velho.tex"), str(cls.dir / "novo.tex"),
+                    "lualatex"], capture_output=True, text=True)
+        if latexdiff.returncode != 0:
+            raise RuntimeError(f"{SCRIPT.name} saiu com {latexdiff.returncode}:\n"
+                               f"{latexdiff.stderr}")
+        cls.tex = latexdiff.stdout
+        (cls.dir / "diff.tex").write_text(cls.tex, encoding="utf-8")
+        pdf = subprocess.run(
+            HOST + ["sh", "-c", 'cd "$1" && exec latexmk -lualatex -pvc- -view=none '
+                    '-outdir="$2" -auxdir="$2" -interaction=nonstopmode -halt-on-error '
+                    '"$2/diff.tex"', "sh", str(CLASSE.parent), str(cls.dir)],
+            capture_output=True, text=True)
+        if pdf.returncode != 0:
+            raise RuntimeError(f"latexmk saiu com {pdf.returncode}:\n{pdf.stdout[-2000:]}")
+        html = subprocess.run(["pdftotext", "-f", "1", "-l", "1", "-bbox",
+                               str(cls.dir / "diff.pdf"), "-"],
+                              capture_output=True, text=True, check=True).stdout
+        palavras = [(float(x0), float(y0), float(x1), float(y1), w)
+                    for x0, y0, x1, y1, w in re.findall(
+                        r'<word xMin="([\d.]+)" yMin="([\d.]+)" xMax="([\d.]+)" '
+                        r'yMax="([\d.]+)">([^<]*)</word>', html)]
+        cls.margem = next(x0 for x0, _, _, _, w in palavras if w == "Margem.")
+        # Os números e os sinais na margem da página, à esquerda do texto,
+        # e o "let" do código da normal.
+        cls.numeros = [p for p in palavras if p[2] < cls.margem
+                       and re.fullmatch(f"\\d+[{SINAIS}]?|[{SINAIS}]", p[4])]
+        cls.codigo = [p for p in palavras if p[4] == "let" and p[0] > cls.margem]
+        subprocess.run(["pdftocairo", "-svg", "-f", "1", "-l", "1",
+                        str(cls.dir / "diff.pdf"), str(cls.dir / "diff.svg")],
+                       capture_output=True, check=True)
+        svg = (cls.dir / "diff.svg").read_text(encoding="utf-8")
+        # Cada glifo, com a posição da linha de base e a cor do grupo dele.
+        cls.glifos = [(float(x), float(y), [float(v) for v in re.findall(r"[\d.]+", cor)])
+                      for cor, grupo in re.findall(
+                          r'<g fill="rgb\(([^)]*)\)"[^>]*>(.*?)</g>', svg, re.S)
+                      for x, y in re.findall(r'<use [^>]*x="([\d.]+)" y="([\d.]+)"', grupo)]
+
+    def test_todas_as_listagens_no_pdf(self):
+        sem = sem_comentarios(corpo(self.tex))
+        for marca in ("\\begin{minted}", "\\DIFlstinicio{", "\\DIFlstnova{"):
+            self.assertIn(marca, sem)
+        # As dez da normal, as cinco da comparada e as duas da nova.
+        self.assertEqual(len({round(p[1] + p[3]) for p in self.numeros}), 17,
+                         self.numeros)
+
+    def test_mesma_distancia_da_moldura(self):
+        # Em cada linha, a palavra mais à direita na margem: o número de
+        # depois, com o sinal ou sem ele, ou só o sinal, na linha apagada.
+        # Sem o sinal, a coluna dele, vazia, tem a largura de um caractere.
+        direita = {}
+        for p in self.numeros:
+            linha = round(p[1] + p[3])
+            if linha not in direita or p[2] > direita[linha][2]:
+                direita[linha] = p
+        for x0, _, x1, _, w in direita.values():
+            borda = x1 if w[-1] in SINAIS else x1 + (x1 - x0) / len(w)
+            self.assertAlmostEqual(self.margem - borda, 4, delta=.3, msg=w)
+
+    def test_no_tamanho_do_codigo(self):
+        # Cada caractere da margem com a largura e a altura dos do "let".
+        self.assertEqual(len(self.codigo), 10, self.codigo)
+        x0, y0, x1, y1, _ = self.codigo[0]
+        for nx0, ny0, nx1, ny1, w in self.numeros:
+            self.assertAlmostEqual((nx1 - nx0) / len(w), (x1 - x0) / 3, delta=.05, msg=w)
+            self.assertAlmostEqual(ny1 - ny0, y1 - y0, delta=.05, msg=w)
+
+    def test_numeros_cinza_e_sinal_preto(self):
+        digitos, sinais = 0, []
+        for x0, y0, x1, y1, w in self.numeros:
+            largura = (x1 - x0) / len(w)
+            for k, c in enumerate(w):
+                x = x0 + k * largura
+                cor = next((cor for gx, gy, cor in self.glifos
+                            if abs(gx - x) < .5 and y0 <= gy <= y1 + 1), None)
+                self.assertIsNotNone(cor, f"{w}: nenhum glifo em x = {x:.2f}")
+                if c.isdigit():
+                    digitos += 1
+                    # O numerodalinha, 6E6E6E: 43,1% em cada canal.
+                    for v in cor:
+                        self.assertAlmostEqual(v, 43.14, delta=.1, msg=w)
+                else:
+                    sinais.append(c)
+                    self.assertEqual(max(cor), 0, w)
+        self.assertGreaterEqual(digitos, 17)
+        self.assertEqual(sorted(sinais), sorted("›-+++"))
+
+
+class MesmoCinzaEMesmoVao(unittest.TestCase):
+    """O cinza dos números e o vão até a moldura estão escritos duas vezes:
+    no texto/latex/src_code.sty e no bin/listagem-no-latexdiff.py, cujo
+    \\providecolor só vale onde o estilo não carrega. Os dois têm de ser
+    iguais, ou a listagem normal e as do latexdiff deixam de bater."""
+
+    def test_mesmo_cinza_e_mesmo_vao(self):
+        estilo = (CLASSE.parent / "src_code.sty").read_text(encoding="utf-8")
+        filtro = SCRIPT.with_name("listagem-no-latexdiff.py").read_text(encoding="utf-8")
+        cor = r"color\{numerodalinha\}\{HTML\}\{(\w+)\}"
+        self.assertEqual(re.search(r"\\define" + cor, estilo)[1],
+                         re.search(r"\\provide" + cor, filtro)[1])
+        self.assertEqual(re.search(r"numbersep=([\d.]+pt)", estilo)[1],
+                         re.search(r"\\DIFlst@vao=([\d.]+pt)", filtro)[1])
+
+
 del Latexdiff
 
 if __name__ == "__main__":
