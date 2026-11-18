@@ -96,10 +96,13 @@ contrato de responsabilidades, o =contrato.md= ao lado dela.
      lida em 2026-11-10, as mesmas licenças e versão, nível 1. Valida o
      =@state()= do estado interno que a tela mostra.
    - MDN, /ARIA: switch role/,
-     https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/switch_role,
-     lida em 2026-11-10, CC-BY-SA 2.5 ou posterior, nível 1 para o HTML
-     da plataforma. Valida o =<button role="switch" aria-checked>= com o
-     =aria-checked= obrigatório.
+     https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/switch_role#adding_the_switch_role_in_aria,
+     lida em 2026-11-10, a prosa em CC-BY-SA 2.5 ou posterior e o
+     exemplo de código em CC0 ou MIT, sem como saber qual (página de
+     atribuição do MDN), nível 1 para o HTML da plataforma. Valida o
+     =<button role="switch" aria-checked="true" ...>= do exemplo da
+     seção "Adding the switch role in ARIA", com o =aria-checked=
+     obrigatório.
 
 ** O que o teste pegou
 

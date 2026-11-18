@@ -149,7 +149,8 @@ regra e não tem registro.
 
    Lidas em 2026-11-10, no nível 1 da ordem (o MDN para o Web
    Component). O texto do MDN está sob CC-BY-SA 2.5 ou posterior, e os
-   exemplos de código desde 2010-08-20 sob CC0
+   exemplos de código, sob CC0 os acrescentados desde 2010-08-20 e sob
+   MIT os de antes, sem como saber qual
    ([[https://developer.mozilla.org/en-US/docs/MDN/Writing_guidelines/Attrib_copyright_license]]).
    Nenhum trecho foi copiado; só os links.
 
