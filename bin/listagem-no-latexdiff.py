@@ -43,10 +43,13 @@ filtro, os números e o sinal ficam fora da coluna do texto, na margem da
 página, como os do minted sem a xleftmargin, na fonte e no tamanho do
 código, com o sinal na coluna logo depois da do número de depois, ou
 colado ao único número da listagem sem par, como na comparação do Cursor
-(pedido do autor de 2026-11-17). A listagem nova sem par e com código, inteira ou
-a nova do par que não se compara, sai do mesmo jeito, nas cores das
-linhas acrescentadas, em verde também no pdflatex: o número de depois,
-o fundo verde claro, a moldura verde e a aba "listagem nova". A nova
+(pedido do autor de 2026-11-17). Os números saem no cinza neutro das
+listagens do texto (texto/latex/src_code.sty), e o sinal, no preto do
+código (pedido do autor de 2026-11-17). A listagem nova sem par e com código, inteira ou
+a nova do par que não se compara, sai do mesmo jeito, com o número de
+depois, nas cores das linhas acrescentadas, em verde também no
+pdflatex: o fundo verde claro, a moldura verde e a aba "listagem
+nova". A nova
 toma a mesma altura que sem o latexdiff: a moldura no lugar do quadro
 do minted, e a aba na margem (pedido do autor de 2026-11-16). Com o
 \\listagemalvo, cada linha que existe depois ganha a âncora <nome>:<linha
@@ -171,6 +174,11 @@ PREAMBULO = r"""%DIF LISTAGENS ALTERADAS (bin/listagem-no-latexdiff.py)
 \definecolor{DIFlstmenos}{rgb}{0.973,0.698,0.698}
 \colorlet{DIFlstmais}{DIFlstaddforte}
 \colorlet{DIFlstbordamais}{DIFmolduranova}
+% Os números das linhas no cinza neutro das listagens do texto
+% (\theFancyVerbLine do texto/latex/src_code.sty), de 5,1:1 contra o branco
+% da margem (WCAG 2.2, 1.4.3); o sinal fica no preto do código, no
+% contraste mais alto (pedido do autor de 2026-11-17).
+\providecolor{numerodalinha}{HTML}{6E6E6E}
 \ifdefined\highLight
   \newcommand{\DIFlstrealce}[1]{\highLight[DIFlstaddforte]{#1}}
 \else
@@ -252,8 +260,9 @@ PREAMBULO = r"""%DIF LISTAGENS ALTERADAS (bin/listagem-no-latexdiff.py)
 \newcommand\DIFlstrecuomenos{\DIFlst@seglifo\guilsinglleft<}
 \newcommand\DIFlstrecuomais{\DIFlst@seglifo\guilsinglright>}
 \newcommand\DIFlst@colunas[3]{%
-  \makebox[\DIFlst@col][r]{#1}\kern\DIFlst@sinallarg
-  \makebox[\DIFlst@col][r]{#2}\makebox[\DIFlst@sinallarg][l]{#3}}
+  \makebox[\DIFlst@col][r]{\color{numerodalinha}#1}\kern\DIFlst@sinallarg
+  \makebox[\DIFlst@col][r]{\color{numerodalinha}#2}%
+  \makebox[\DIFlst@sinallarg][l]{#3}}
 % Linha #1 da listagem: número de antes, de depois, o sinal à mostra (o
 % "-", o "+", o ‹ ou o › da linha que só mudou de recuo, ou nada), o
 % código do lado da linha (45 na apagada, 43 na acrescentada, 32 na
@@ -436,7 +445,8 @@ PREAMBULO = r"""%DIF LISTAGENS ALTERADAS (bin/listagem-no-latexdiff.py)
   \DIFlst@folga=\DIFlst@framesep
   \DIFlst@numsep=\dimexpr\DIFlst@vao+\DIFlst@folga\relax
   \renewcommand\DIFlst@colunas[3]{%
-    \makebox[\DIFlst@col][r]{##1##2}\makebox[\DIFlst@sinallarg][l]{##3}}}
+    \makebox[\DIFlst@col][r]{\color{numerodalinha}##1##2}%
+    \makebox[\DIFlst@sinallarg][l]{##3}}}
 % A listagem apagada: a aba "listagem apagada",
 % como a da figura apagada.
 \newcommand\DIFlstapagada[1]{%
