@@ -52,11 +52,11 @@ com o número de depois, nas cores das linhas acrescentadas, em verde
 também no pdflatex: o fundo verde claro, a moldura verde e a aba
 "listagem nova". A nova toma a mesma altura que sem o latexdiff: a
 moldura no lugar do quadro do minted, e a aba na margem (pedido do autor
-de 2026-11-16); com o minted 3, só a linha longa que o minted deixaria
-passar da margem, e que a listagem do filtro quebra, muda a altura. Com
-o \\listagemalvo, cada linha que existe depois ganha a âncora
-<nome>:<linha do depois>, a mesma do texto/latex/unemat-comp.cls, e o
-link do \\linhadocodigo chega à linha certa.
+de 2026-11-16), também com a linha longa, que a listagem nova e o
+minted do texto quebram nos mesmos pontos (escolha do autor de
+2026-11-17). Com o \\listagemalvo, cada linha que existe depois ganha a
+âncora <nome>:<linha do depois>, a mesma do texto/latex/unemat-comp.cls,
+e o link do \\linhadocodigo chega à linha certa.
 
 As linhas se alinham pelo conteúdo sem o espaço do começo (difflib): a
 que só mudou o espaço do fim sai apagada e acrescentada. As palavras
@@ -71,11 +71,12 @@ No par, a moldura repete, escrita aqui, o framesep do \\setminted do
 mesmo arquivo; o tamanho da fonte e a altura das linhas, a listagem lê
 do \\setminted global do documento, onde o minted 3 o guarda, e com um
 minted.sty que não o guarda ali sai no tamanho do texto, com outro
-aviso. A quebra das linhas longas (breaklines) é deste filtro. A
-listagem cujo minted tem opções além do [] vazio, ou cuja linguagem não
-tem lexer no Pygments, fica como veio: a listagem montada aqui não leva
-as opções. O par com opções num dos dois minted não se compara, e cada
-lado segue como listagem sem par. Duas linhas vazias seguidas no código
+aviso. A quebra das linhas longas (breaklines e breakanywhere) também se
+escreve aqui, igual à do \\setminted do mesmo arquivo. A listagem cujo
+minted tem opções além do [] vazio, ou cuja linguagem não tem lexer no
+Pygments, fica como veio: a listagem montada aqui não leva as opções. O
+par com opções num dos dois minted não se compara, e cada lado segue
+como listagem sem par. Duas linhas vazias seguidas no código
 apagado, o latexdiff as escreve como uma só, e o número de antes das
 linhas seguintes ficaria uma abaixo do original. Com o --velho=DIR, o
 diretório do .tex velho, que o bin/latexdiff-tcc.sh passa, as linhas

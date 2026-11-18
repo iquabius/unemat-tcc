@@ -1570,15 +1570,20 @@ class MolduraDaTabela(unittest.TestCase):
         self.assertNotIn("Overfull", log)
 
 
+LINHA_LONGA = ("const pontuacao = calcularPontuacaoFinal(jogadorAtual, partidaEmAndamento, "
+               "regrasDoCampeonato, historicoDePartidas, bonusDaRodada);")
+
+
 def tres_floats(conteudo, preambulo=""):
     """Um documento da unemat-comp.cls com a figura, o código e a tabela,
     cada um com a legenda e a fonte; sem o conteúdo, só as legendas e as
     fontes, que o latexdiff não marca quando o conteúdo entra. O
-    preâmbulo vai antes do \\begin{document}."""
+    preâmbulo vai antes do \\begin{document}. O código tem uma linha
+    mais larga que a moldura, que quebra."""
     figura = ("\\begin{tikzpicture}\\draw (0,0) rectangle (3,1.5);\\end{tikzpicture}\n"
               if conteudo else "")
-    codigo = ("\\begin{minted}[]{js}\nfor (let i = 0; i < n; i++) {\n  f(i);\n}\n"
-              "\\end{minted}\n" if conteudo else "")
+    codigo = ("\\begin{minted}[]{js}\nfor (let i = 0; i < n; i++) {\n  f(i);\n"
+              f"  {LINHA_LONGA}\n}}\n\\end{{minted}}\n" if conteudo else "")
     tabela = ("\\begin{tabular}{ll}\n\\hline\nModelo & Exemplo \\\\\n\\hline\n"
               "Imperativo & for \\\\\n\\hline\n\\end{tabular}\n" if conteudo else "")
     return ("\\documentclass[relatorio]{unemat-comp}\n"
@@ -1598,10 +1603,11 @@ class MesmaAlturaComESemOLatexdiff(unittest.TestCase):
     mesma altura que no PDF sem ele (pedido do autor de 2026-11-16): da
     palavra que abre a legenda ao "Fonte:", a mesma distância. A moldura
     e a aba flutuam por cima; a moldura da listagem ocupa o lugar do
-    quadro do minted. Compila na texto/latex/, com a classe, o minted e o
-    latexmkrc do TCC. A legenda e a fonte já estão na versão velha: o
-    realce delas pelo latexdiff muda a altura da linha, e não é da
-    moldura."""
+    quadro do minted, e a linha longa quebra nos mesmos pontos nos dois
+    PDFs (escolha do autor de 2026-11-17). Compila na texto/latex/, com
+    a classe, o minted e o latexmkrc do TCC. A legenda e a fonte já
+    estão na versão velha: o realce delas pelo latexdiff muda a altura
+    da linha, e não é da moldura."""
 
     PREAMBULO = ""
 
@@ -1632,6 +1638,35 @@ class MesmaAlturaComESemOLatexdiff(unittest.TestCase):
         return {w: next(y2 for _, y2, w2 in palavras[i:] if w2 == "Fonte:") - y
                 for i, (_, y, w) in enumerate(palavras) if w.startswith("Legenda")}
 
+    @staticmethod
+    def linhas_da_longa(palavras):
+        """A LINHA_LONGA como o PDF a quebra: o texto de cada linha,
+        entre a do "const" e a do "}" que fecha o laço, pela posição,
+        porque a ordem de leitura do pdftotext põe as palavras da aba no
+        meio das do código. Uma palavra entra na linha de cima quando o
+        alto dela fica a menos de 3pt do da primeira palavra da linha.
+        Pula o número e o sinal, que têm caracteres fora da LINHA_LONGA,
+        a aba ("listagem nova") e a seta da quebra (o ↪ do fvextra), que
+        o pdftotext lê como ",→" ou como "," seguido de "→"."""
+        letras = set(LINHA_LONGA) - {" "}
+        y0 = next(y for _, y, w in palavras if w == "const")
+        y1 = next(y for _, y, w in palavras if w == "}" and y > y0)
+        linhas = []
+        for y, x, w in sorted((y, x, w) for x, y, w in palavras if y0 - 1 <= y < y1 - 1):
+            if linhas and y - linhas[-1][0] < 3:
+                linhas[-1][1].append((x, w))
+            else:
+                linhas.append((y, [(x, w)]))
+        resultado = []
+        for _, linha in linhas:
+            ws = [w for _, w in sorted(linha)]
+            ws = [w for k, w in enumerate(ws)
+                  if set(w) <= letras and w not in ("listagem", "nova")
+                  and not (w == "," and k + 1 < len(ws) and ws[k + 1].startswith("→"))]
+            if ws:
+                resultado.append(" ".join(ws))
+        return resultado
+
     def mesma_altura(self, motor):
         latexdiff = subprocess.run(
             HOST + [str(SCRIPT), str(self.dir / "velho.tex"), str(self.dir / "novo.tex"), motor],
@@ -1656,6 +1691,12 @@ class MesmaAlturaComESemOLatexdiff(unittest.TestCase):
         x_sem = next(x for x, _, w in palavras_sem if w == "for")
         x_com = next(x for x, _, w in palavras_com if w == "for")
         self.assertAlmostEqual(x_com, x_sem, delta=.05)
+        # A mesma altura não prova a quebra: sem quebra nos dois, a
+        # linha passaria da página nos dois, com a altura igual.
+        linhas = self.linhas_da_longa(palavras_sem)
+        self.assertEqual("".join(linhas).replace(" ", ""), LINHA_LONGA.replace(" ", ""))
+        self.assertGreater(len(linhas), 1, linhas)
+        self.assertEqual(self.linhas_da_longa(palavras_com), linhas)
 
     def test_lualatex(self):
         self.mesma_altura("lualatex")
