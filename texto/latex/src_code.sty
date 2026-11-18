@@ -32,13 +32,21 @@
   % Sem xleftmargin: a moldura começa na margem do texto, e os números
   % ficam na margem da página, como os da listagem do latexdiff.
   mathescape,
+  % A linha longa quebra dentro da moldura, e não passa da página; nos
+  % mesmos pontos que a listagem nova do bin/listagem-no-latexdiff.py,
+  % para a listagem tomar a mesma altura nos dois PDFs.
+  breaklines,
+  breakanywhere,
 }
 
 % Código no meio do texto em preto (NBR 14724, 5.1); as cores ficam nos
-% códigos numerados, que são ilustrações.
+% códigos numerados, que são ilustrações. Sem a quebra das linhas longas
+% do \setminted, que vale também para o \mintinline: o código no meio do
+% texto não quebra.
 \setmintedinline{
   fontsize=\normalsize,
   style=bw,
+  breaklines=false,
 }
 
 \SetupFloatingEnvironment{listing}{

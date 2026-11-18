@@ -548,8 +548,9 @@
    ilustração nova toma a mesma altura que sem o =latexdiff=, com a
    legenda e a fonte nos mesmos lugares: a moldura e a aba flutuam por
    cima, e a da listagem fica no lugar do quadro do =minted=; a linha
-   longa que o =minted= deixaria passar da margem, a listagem do filtro
-   a quebra (=breaklines=), e a quebra ainda muda a altura. O tamanho da
+   longa, a listagem nova do filtro e o =minted= do texto a quebram nos
+   mesmos pontos (=breaklines= e =breakanywhere=, escritos no filtro e
+   no =\setminted= de =texto/latex/src_code.sty=). O tamanho da
    fonte e a altura das linhas da listagem do filtro vêm do =\setminted=
    global (o de uma linguagem não conta), que ele lê numa lista interna
    do =minted= 3; sem ela, a listagem sai no tamanho do texto, e o
@@ -559,12 +560,15 @@
    traço, que passa metade para fora da folga em cima e embaixo. O
    =MesmaAlturaComESemOLatexdiff= de =bin/test_latexdiff_tcc.py= confere
    a nova: a distância da legenda à fonte na figura, na listagem e na
-   tabela, com a legenda e a fonte já na versão de antes. A tabela
-   inteira nova (num =tabular=, =tabular*= ou =tabularx=) ganha a
-   moldura verde, "tabela nova", e a apagada sai do comentário onde
-   estava, na vermelha, "tabela apagada", pelo
-   =bin/tabela-no-latexdiff.py=, salvo a que tem uma linha =%DIFAUXCMD=
-   dentro do =tabular=, que fica no comentário. O filtro compila o
+   tabela, com a legenda e a fonte já na versão de antes, e que o código
+   começa na mesma posição horizontal e a linha longa quebra nos mesmos
+   pontos nos dois PDFs. A tabela inteira nova (num =tabular=,
+   =tabular*= ou =tabularx=) ganha a moldura verde, "tabela nova", e a
+   apagada sai do comentário onde estava, na vermelha, "tabela apagada",
+   pelo =bin/tabela-no-latexdiff.py=, salvo a que tem uma linha
+   =%DIFAUXCMD= dentro do =tabular= e não volta do =.tex= velho, pelo
+   =\label= do float, com um =tabular= só, do mesmo ambiente e com a
+   mesma primeira linha: essa fica no comentário. O filtro compila o
    =.tex= com as tabelas, como o das figuras: se ele não compila e o
    =.tex= sem elas compila, a tabela que não compila sozinha (uma
    apagada que usa um =\newcolumntype= que saiu do preâmbulo) fica como

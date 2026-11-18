@@ -96,7 +96,8 @@
 # A moldura do float novo ou apagado (figura, tabela, listagem sem par) é
 # uma só, a MOLDURA do bin/figura-no-latexdiff.py: a linha tracejada das
 # linhas mudadas da listagem, verde no novo e vermelha no apagado, e a
-# folga (escolhas do autor em 2026-11-16), com o rótulo numa aba da cor
+# folga (escolhas do autor em 2026-11-16), que na listagem sem par soma
+# a linha de 0,4pt do quadro do minted, com o rótulo numa aba da cor
 # da borda na margem direita, que flutua sempre; no float novo, a
 # moldura também flutua, e na listagem ocupa o lugar do quadro do
 # minted, e a ilustração toma a mesma altura que sem o latexdiff. Cada

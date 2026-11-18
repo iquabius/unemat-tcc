@@ -221,7 +221,8 @@ PISO = 0.22
 # fica dentro da largura da moldura, a da linha ou a do desenho mais a
 # folga; na figura, na vertical, passa metade para fora da folga); a
 # folga entre o conteúdo e a moldura, o framesep do \setminted do
-# texto/latex/src_code.sty; o rótulo numa aba da cor da borda, na
+# texto/latex/src_code.sty (na listagem sem par, mais a linha de 0,4pt
+# do quadro do minted); o rótulo numa aba da cor da borda, na
 # margem direita (\DIFmolduraaba). A moldura flutua no float novo, que
 # toma a mesma altura que sem o latexdiff, e ocupa lugar no apagado,
 # fora do float (\ifDIFmolduraflutua); a aba flutua sempre. Os

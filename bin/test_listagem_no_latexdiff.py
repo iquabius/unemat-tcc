@@ -491,10 +491,11 @@ class Listagens(unittest.TestCase):
         for k in range(1, 5):
             self.assertIn(f"{{{k}}}{{{k}}}{{}}{{-}}{{45}}{{}}%", corpo)
         self.assertIn("frame=none,", corpo)
-        # A folga abaixo da última linha, que a moldura desenha por fora, e
-        # a linha do quadro do minted, num \\kern que o \\fonte não tira.
+        # A folga abaixo da última linha, que a moldura desenha por
+        # fora e que já soma a linha do quadro do minted, num \\kern que
+        # o \\fonte não tira.
         self.assertIn("\\end{Verbatim}\n"
-                      "\\kern\\dimexpr\\csname DIFlst@folga\\endcsname+.4pt\\relax\n"
+                      "\\kern\\csname DIFlst@folga\\endcsname\n"
                       "\\endgroup%", corpo)
         self.assertIn("highlightlines={1-4}]", corpo)
         # O resto do bloco continua no comentário, como veio.
