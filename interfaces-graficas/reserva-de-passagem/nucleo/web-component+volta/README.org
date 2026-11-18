@@ -188,9 +188,9 @@ edição de formatação.
   literais "ida" e "ida-e-volta" do tipo da viagem passaram a
   =TIPOS_DE_VIAGEM.ida= e =TIPOS_DE_VIAGEM.idaEVolta=. A receita, o que
   se fez e as fontes estão em
-  [[file:../web-component/README.org][../web-component/README.org]], seção
-  "Mudança: o tipo da viagem sai do domínio". Conformidade desta pasta:
-  28 de 28, e as capturas ficaram iguais às versionadas.
+  [[file:../web-component/README.org][../web-component/README.org]],
+  seção "Mudança: o tipo da viagem sai do domínio". Conformidade desta
+  pasta: 28 de 28, e as capturas ficaram iguais às versionadas.
 
 * Mudança: o erro da volta e o de Dias saem do domínio
 

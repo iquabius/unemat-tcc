@@ -264,9 +264,9 @@ na 5, a lista do Reservar já se escreveu na forma do Prettier.
   literais "ida" e "ida-e-volta" do tipo da viagem passaram a
   =TIPOS_DE_VIAGEM.ida= e =TIPOS_DE_VIAGEM.idaEVolta=. A receita, o que
   se fez e as fontes estão em
-  [[file:../web-component/README.org][../web-component/README.org]], seção
-  "Mudança: o tipo da viagem sai do domínio". Conformidade desta pasta:
-  36 de 36, e as capturas ficaram iguais às versionadas.
+  [[file:../web-component/README.org][../web-component/README.org]],
+  seção "Mudança: o tipo da viagem sai do domínio". Conformidade desta
+  pasta: 36 de 36, e as capturas ficaram iguais às versionadas.
 
 * Mudança: o erro da volta e o de Dias saem do domínio
 
@@ -274,6 +274,7 @@ na 5, a lista do Reservar já se escreveu na forma do Prettier.
   volta passou a =erroDaVolta= e, com duração, o de Dias, a
   =erroDosDiasHabilitados=, as duas do =dominio.ts=. A receita, o que
   se fez e o que o teste pegou estão em
-  [[file:../web-component/README.org][../web-component/README.org]], seção
-  "Mudança: o erro da volta e o de Dias saem do domínio". Conformidade
-  desta pasta: 36 de 36, e as capturas ficaram iguais às versionadas.
+  [[file:../web-component/README.org][../web-component/README.org]],
+  seção "Mudança: o erro da volta e o de Dias saem do domínio".
+  Conformidade desta pasta: 36 de 36, e as capturas ficaram iguais às
+  versionadas.
