@@ -237,11 +237,11 @@ contrato de responsabilidades, o =contrato.md= ao lado dela.
 
    - =BroadcastChannel=, pela classe =CanalDaSessao= do domínio, que o
      estende para fixar o nome =CANAL= e contar o canal aberto;
-     =postMessage= para enviar e
-     =addEventListener("message", ...)= para receber, como os outros
-     ouvintes do Web Component, e não o =onmessage=. O canal se cria pelo
-     =new CanalDaSessao()=, cujo construtor chama =super(CANAL)=. As
-     declarações, no TypeScript 6.0.3: a interface =BroadcastChannel= em
+     =postMessage= para enviar e =addEventListener("message", ...)= para
+     receber, como os outros ouvintes do Web Component, e não o
+     =onmessage=. O canal se cria pelo =new CanalDaSessao()=, cujo
+     construtor chama =super(CANAL)=. As declarações, no TypeScript
+     6.0.3: a interface =BroadcastChannel= em
      =typescript/lib/lib.dom.d.ts:5142=, com o =close()= em =:5158=, o
      =postMessage= em =:5164= e o =addEventListener= em =:5165=, e o
      construtor, =new(name: string): BroadcastChannel=, em =:5173=.
