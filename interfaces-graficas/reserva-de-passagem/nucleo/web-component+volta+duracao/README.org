@@ -85,7 +85,8 @@ E os da base e os da volta empurrada, que não podem quebrar.
   troca de tipo ainda não o tirava. Os cenários o acusaram (seção "A
   ordem forçada e a avaliação progressiva").
 - O passo 6 se fez em três vezes, uma por tratador (edições 10, 12 e
-  13), cada uma acusada por um cenário.
+  13), cada uma acusada por um cenário, e pediu também o =import= que o
+  =tsc= acusou (edição 11).
 
 * O que li antes de editar
 
