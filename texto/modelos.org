@@ -156,6 +156,11 @@ trabalhos relacionados.
   clique é a função =resetElapsed=, registrada no próprio botão com
   @@latex:\texttt{onclick=\textquotedbl{}resetElapsed()\textquotedbl{}}@@.
 
+  #+CAPTION: O cronômetro com /callbacks/, em JavaScript.
+  #+NAME: code:cronometro-callbacks
+  #+ATTR_LATEX: :fonte "\textcite[p.~2]{meyerovich2009}."
+  #+INCLUDE: "codigo/cronometro-callbacks.js" src javascript :trecho "listagem"
+
   Em JavaScript, os /callbacks/ são frequentes: num estudo de 138 programas, em
   média uma em cada dez definições de função recebe um /callback/, e a maioria
   dos /callbacks/ é aninhada [[cite:gallaba2015][p. 1]].
@@ -242,11 +247,6 @@ trabalhos relacionados.
   Para [[textcite:edwards2009][p. 929]], boa parte da sequência que o
   programador escreve poderia ficar a cargo da execução, ao menos nas
   [[glspl:aplicacao]].
-
-  #+CAPTION: O cronômetro com /callbacks/, em JavaScript.
-  #+NAME: code:cronometro-callbacks
-  #+ATTR_LATEX: :fonte "\textcite[p.~2]{meyerovich2009}."
-  #+INCLUDE: "codigo/cronometro-callbacks.js" src javascript :trecho "listagem"
 
   O código sequencial tem o problema oposto ao do /callback/: a linguagem obriga
   a fixar a ordem de execução mesmo quando ela não importa, e quem lê precisa

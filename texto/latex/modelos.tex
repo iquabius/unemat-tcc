@@ -170,6 +170,31 @@ No cronômetro do Código \ref{code:cronometro-callbacks}, o \emph{callback} do
 clique é a função \texttt{resetElapsed}, registrada no próprio botão com
 \texttt{onclick=\textquotedbl{}resetElapsed()\textquotedbl{}}.
 
+\begin{listing}[htbp]
+\caption{\label{code:cronometro-callbacks}O cronômetro com \emph{callbacks}, em JavaScript.}
+\def\listagemalvo{code:cronometro-callbacks}%
+\begin{minted}[]{javascript}
+var timerID = null;
+var elapsedTime = 0;
+function doEverySecond() {
+  elapsedTime += 1;
+  document.getElementById("curTime")
+    .innerHTML = elapsedTime; }
+function startTimer() {
+  timerId = setInterval("doEverySecond()", 1000); }
+function resetElapsed() {
+  elapsedTime = 0; }
+
+<body onload="startTimer()">
+<input id="reset" type="button" value="Reset"
+  onclick="resetElapsed()"/>
+<div id="curTime"> </div>
+</body>
+\end{minted}
+\let\listagemalvo\undefined
+\fonte{\textcite[p.~2]{meyerovich2009}.}
+\end{listing}
+
 Em JavaScript, os \emph{callbacks} são frequentes: num estudo de 138 programas, em
 média uma em cada dez definições de função recebe um \emph{callback}, e a maioria
 dos \emph{callbacks} é aninhada \cite[p. 1]{gallaba2015}.
@@ -269,31 +294,6 @@ designa esse problema de coordenar o estado entre os \emph{callbacks}
 Para \textcite[p. 929]{edwards2009}, boa parte da sequência que o
 programador escreve poderia ficar a cargo da execução, ao menos nas
 \glspl{aplicacao}.
-
-\begin{listing}[htbp]
-\caption{\label{code:cronometro-callbacks}O cronômetro com \emph{callbacks}, em JavaScript.}
-\def\listagemalvo{code:cronometro-callbacks}%
-\begin{minted}[]{javascript}
-var timerID = null;
-var elapsedTime = 0;
-function doEverySecond() {
-  elapsedTime += 1;
-  document.getElementById("curTime")
-    .innerHTML = elapsedTime; }
-function startTimer() {
-  timerId = setInterval("doEverySecond()", 1000); }
-function resetElapsed() {
-  elapsedTime = 0; }
-
-<body onload="startTimer()">
-<input id="reset" type="button" value="Reset"
-  onclick="resetElapsed()"/>
-<div id="curTime"> </div>
-</body>
-\end{minted}
-\let\listagemalvo\undefined
-\fonte{\textcite[p.~2]{meyerovich2009}.}
-\end{listing}
 
 O código sequencial tem o problema oposto ao do \emph{callback}: a linguagem obriga
 a fixar a ordem de execução mesmo quando ela não importa, e quem lê precisa
