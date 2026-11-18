@@ -37,8 +37,9 @@ a moldura do float apagado em volta das de cada página, no lugar da
 moldura do minted, com a aba "listagem apagada" na margem
 direita. A moldura é a MOLDURA do bin/figura-no-latexdiff.py, a mesma
 da figura e da tabela: a linha tracejada das linhas mudadas, da margem
-esquerda do texto à direita, com a folga do minted, menos o traço, entre
-ela e o código (escolhas do autor em 2026-11-16). Em toda listagem do
+esquerda do texto à direita, com a folga do quadro do minted (0,4pt
+maior que a da figura e da tabela), menos o traço, entre ela e o código
+(escolhas do autor em 2026-11-16). Em toda listagem do
 filtro, os números e o sinal ficam fora da coluna do texto, na margem da
 página, como os do minted sem a xleftmargin, na fonte e no tamanho do
 código, com o sinal na coluna logo depois da do número de depois, ou
@@ -204,10 +205,11 @@ PREAMBULO = r"""%DIF LISTAGENS ALTERADAS (bin/listagem-no-latexdiff.py)
 \newlength\DIFlst@sinallarg
 % O framesep do \setminted do texto/latex/src_code.sty, que a moldura da
 % listagem comparada repete; a folga entre o código e a moldura da
-% listagem sem par, o mesmo valor (zero na comparada, cuja moldura é a do
-% Verbatim); o vão entre o sinal e a moldura; e a distância dos números
-% ao começo da linha, que o fancyvrb conta da moldura do Verbatim na
-% comparada e do código na sem par, e por isso passa por fora da folga.
+% listagem sem par, esse valor mais a linha de 0,4pt do quadro do minted
+% (zero na comparada, cuja moldura é a do Verbatim); o vão entre o sinal
+% e a moldura; e a distância dos números ao começo da linha, que o
+% fancyvrb conta da moldura do Verbatim na comparada e do código na sem
+% par, e por isso passa por fora da folga.
 \newlength\DIFlst@framesep \DIFlst@framesep=2mm
 \newlength\DIFlst@folga
 \newlength\DIFlst@vao \DIFlst@vao=4pt
@@ -372,8 +374,8 @@ PREAMBULO = r"""%DIF LISTAGENS ALTERADAS (bin/listagem-no-latexdiff.py)
       % esquerda do texto à direita, com os números fora, na margem da
       % página. Na comparada, a caixa da linha, só em volta do código,
       % com a borda de fora do traço rente à beira da linha nos quatro
-      % lados. A esquerda fica a uma folga do código: o framesep na sem
-      % par e zero na comparada.
+      % lados. A esquerda fica a uma folga do código: o framesep mais a
+      % linha de 0,4pt na sem par e zero na comparada.
       \def\DIFlst@esq{\dimexpr\DIFmolduraespessura/2-\DIFlst@folga\relax}%
       \def\DIFlst@dir{\dimexpr\wd\DIFlst@caixa+\DIFlst@folga-\DIFmolduraespessura/2\relax}%
       % A caixa fechada em cima começa embaixo à esquerda, para os traços
@@ -410,11 +412,11 @@ PREAMBULO = r"""%DIF LISTAGENS ALTERADAS (bin/listagem-no-latexdiff.py)
   \ifDIFlst@unica
     % A listagem sem par: acima da primeira linha, o espaço do quadro do
     % minted (\setminted do texto/latex/src_code.sty), a linha de 0,4pt
-    % e o framesep, para a listagem nova tomar a mesma altura que sem o
-    % latexdiff; a aba flutua na margem.
+    % e o framesep, que a folga soma, para a listagem nova tomar a mesma
+    % altura que sem o latexdiff; a aba flutua na margem.
     \global\DIFlst@abapendentetrue
     \par\nobreak\nointerlineskip
-    \vskip\dimexpr.4pt+\DIFlst@folga\relax\nobreak
+    \vskip\DIFlst@folga\nobreak
   \else
     % A comparada, sem cabeçalho: a cor, o sinal e a coluna que tem o
     % número já dizem o lado de cada linha, como nas ferramentas de
@@ -440,12 +442,13 @@ PREAMBULO = r"""%DIF LISTAGENS ALTERADAS (bin/listagem-no-latexdiff.py)
       \else white\fi\fi}%
     ##1}}
 % A listagem sem par tem um número só por linha: uma coluna, colada ao
-% sinal. Entre o código e a moldura, a folga do framesep do minted,
-% menos o traço, dos lados e em cima; a moldura vai da margem esquerda
-% do texto à direita, e os números ficam fora dela, a um vão da moldura,
-% como na comparada.
+% sinal. Entre o código e a borda de fora da moldura, dos lados e em
+% cima, a folga do quadro do minted: o framesep mais a linha de 0,4pt.
+% Assim o código começa e acaba onde o do minted; a moldura vai da
+% margem esquerda do texto à direita, e os números ficam fora dela, a um
+% vão da moldura, como na comparada.
 \newcommand\DIFlst@umacoluna{%
-  \DIFlst@folga=\DIFlst@framesep
+  \DIFlst@folga=\dimexpr\DIFlst@framesep+.4pt\relax
   \DIFlst@numsep=\dimexpr\DIFlst@vao+\DIFlst@folga\relax
   \renewcommand\DIFlst@colunas[3]{%
     \makebox[\DIFlst@col][r]{\color{numerodalinha}##1##2}%
@@ -769,11 +772,12 @@ def verbatim(nome, linhas, tok_velho, tok_novo, formatador, alvo=None,
         f"breakanywhere,highlightlines={{1-{len(linhas)}}}]")
     partes += codigo
     partes.append("\\end{Verbatim}")
-    # A moldura desce a folga abaixo da última linha, com a linha de 0,4pt
-    # do quadro do minted: num \kern, que o \removelastskip do \fonte da
-    # classe não tira, como tiraria um \vskip.
+    # A moldura desce a folga abaixo da última linha, que já soma a
+    # linha de 0,4pt do quadro do minted (\DIFlst@umacoluna): num \kern,
+    # que o \removelastskip do \fonte da classe não tira, como tiraria
+    # um \vskip.
     if moldura == "none":
-        partes.append("\\kern\\dimexpr\\csname DIFlst@folga\\endcsname+.4pt\\relax")
+        partes.append("\\kern\\csname DIFlst@folga\\endcsname")
     partes += ["\\endgroup%", ""]
     return "\n".join(partes)
 

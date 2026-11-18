@@ -559,7 +559,8 @@
    traço, que passa metade para fora da folga em cima e embaixo. O
    =MesmaAlturaComESemOLatexdiff= de =bin/test_latexdiff_tcc.py= confere
    a nova: a distância da legenda à fonte na figura, na listagem e na
-   tabela, com a legenda e a fonte já na versão de antes. A tabela
+   tabela, com a legenda e a fonte já na versão de antes, e que o código
+   começa na mesma posição horizontal nos dois PDFs. A tabela
    inteira nova (num =tabular=, =tabular*= ou =tabularx=) ganha a
    moldura verde, "tabela nova", e a apagada sai do comentário onde
    estava, na vermelha, "tabela apagada", pelo

@@ -1613,7 +1613,9 @@ class MesmaAlturaComESemOLatexdiff(unittest.TestCase):
         (cls.dir / "velho.tex").write_text(tres_floats(False, cls.PREAMBULO), encoding="utf-8")
         (cls.dir / "novo.tex").write_text(tres_floats(True, cls.PREAMBULO), encoding="utf-8")
 
-    def distancias(self, nome, motor):
+    def palavras(self, nome, motor):
+        """As palavras do PDF compilado, em ordem de leitura, com a
+        esquerda e o alto de cada uma."""
         pdf = subprocess.run(
             HOST + ["sh", "-c", 'cd "$1" && exec latexmk -"$2" -pvc- -view=none '
                     '-outdir="$3" -auxdir="$3" -interaction=nonstopmode -halt-on-error "$3/$4"',
@@ -1622,10 +1624,13 @@ class MesmaAlturaComESemOLatexdiff(unittest.TestCase):
         self.assertEqual(pdf.returncode, 0, pdf.stdout[-2000:])
         html = subprocess.run(["pdftotext", "-bbox", str(self.dir / (nome + ".pdf")), "-"],
                               capture_output=True, text=True, check=True).stdout
-        palavras = [(float(y), w) for y, w in
-                    re.findall(r'<word xMin="[\d.]+" yMin="([\d.]+)"[^>]*>([^<]*)</word>', html)]
-        return {w: next(y2 for y2, w2 in palavras[i:] if w2 == "Fonte:") - y
-                for i, (y, w) in enumerate(palavras) if w.startswith("Legenda")}
+        return [(float(x), float(y), w) for x, y, w in
+                re.findall(r'<word xMin="([\d.]+)" yMin="([\d.]+)"[^>]*>([^<]*)</word>', html)]
+
+    @staticmethod
+    def distancias(palavras):
+        return {w: next(y2 for _, y2, w2 in palavras[i:] if w2 == "Fonte:") - y
+                for i, (_, y, w) in enumerate(palavras) if w.startswith("Legenda")}
 
     def mesma_altura(self, motor):
         latexdiff = subprocess.run(
@@ -1639,11 +1644,18 @@ class MesmaAlturaComESemOLatexdiff(unittest.TestCase):
         (self.dir / f"diff-{motor}.tex").write_text(latexdiff.stdout, encoding="utf-8")
         (self.dir / f"novo-{motor}.tex").write_text(tres_floats(True, self.PREAMBULO),
                                                      encoding="utf-8")
-        sem = self.distancias(f"novo-{motor}", motor)
-        com = self.distancias(f"diff-{motor}", motor)
+        palavras_sem = self.palavras(f"novo-{motor}", motor)
+        palavras_com = self.palavras(f"diff-{motor}", motor)
+        sem, com = self.distancias(palavras_sem), self.distancias(palavras_com)
         self.assertEqual(sorted(sem), ["Legendafig", "Legendalst", "Legendatab"])
         for legenda, distancia in sem.items():
             self.assertAlmostEqual(com[legenda], distancia, delta=.05, msg=legenda)
+        # O código começa na mesma posição horizontal nos dois: a
+        # altura mede a folga de cima e a de baixo da listagem, e não a
+        # dos lados.
+        x_sem = next(x for x, _, w in palavras_sem if w == "for")
+        x_com = next(x for x, _, w in palavras_com if w == "for")
+        self.assertAlmostEqual(x_com, x_sem, delta=.05)
 
     def test_lualatex(self):
         self.mesma_altura("lualatex")
