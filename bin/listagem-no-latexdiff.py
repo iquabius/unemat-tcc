@@ -51,7 +51,9 @@ depois, nas cores das linhas acrescentadas, em verde também no
 pdflatex: o fundo verde claro, a moldura verde e a aba "listagem
 nova". A nova
 toma a mesma altura que sem o latexdiff: a moldura no lugar do quadro
-do minted, e a aba na margem (pedido do autor de 2026-11-16). Com o
+do minted, e a aba na margem (pedido do autor de 2026-11-16); com o
+minted 3, só a linha longa que o minted deixaria passar da margem, e
+que a listagem do filtro quebra, muda a altura. Com o
 \\listagemalvo, cada linha que existe depois ganha a âncora <nome>:<linha
 do depois>, a mesma do
 texto/latex/unemat-comp.cls, e o link do \\linhadocodigo chega à linha
