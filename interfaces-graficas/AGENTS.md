@@ -129,9 +129,11 @@ As chamadas de `requisito` e de `it`, com os nomes, vêm das regras do
 ast-grep 0.51.1 (`@ast-grep/cli`, fixado no `package.json`), em
 `ast-grep/regras/`, com a configuração no `sgconfig.yml`; o
 TypeScript do conferidor compara os achados com a especificação (decisão do
-autor de 2026-11-10, tcc-kyqf). Cada regra tem os casos `valid` e
-`invalid` em `ast-grep/testes/`, e o `__snapshots__` de lá guarda o
-trecho que cada caso acha, como o requisito que contém o `it`. Mudou
+autor de 2026-11-10, tcc-kyqf). A mesma pasta tem as regras dos termos
+nos comentários (seção "Termos nos comentários"). Cada regra tem os
+casos `valid` e `invalid` em `ast-grep/testes/`, e o `__snapshots__`
+de lá guarda o trecho que cada caso acha, como o requisito que
+contém o `it`. Mudou
 uma regra, `npm run testar-regras` confere os casos; o caso novo pede
 `npm run testar-regras -- -U`, que grava o *snapshot*, conferido à mão
 antes do commit. A regra acha só a chamada escrita como `it("<nome>",
@@ -955,6 +957,47 @@ aviso. Rode-o antes de cada commit de código, com o `formatar`. O
 `bin/testes-da-revisao.py` o roda sempre que roda a formatação, no
 ramo que muda o código de `interfaces-graficas/` fora de `autorais/`,
 porque a configuração e as dependências também mudam o resultado dele.
+
+## Termos nos comentários
+
+Os comentários do código de `interfaces-graficas/`, fora de
+`autorais/`, não dizem "mandar" (`GLOSSARY.md`, verbete "Fluxo de
+eventos": "a fonte envia") nem "sinal" para o
+*signal* do Solid (verbete "Sinal escrito"). Quatro regras do ast-grep,
+`ast-grep/regras/termos-nos-comentarios-*.yml`, uma por linguagem
+(TypeScript, TSX, CSS e HTML), leem os nós de comentário e, no
+TypeScript e no TSX, o texto inteiro de um *template* que tem um
+comentário do HTML (`<!--`), como o do `html` do Lit e o do
+`/* HTML */` do Web Component, com os `${...}` e com o texto da tela
+que vier junto. O nome `sinal` do `AbortSignal` e o da fórmula da
+Planilha não é comentário. O código dentro de um `<script>` de um
+`.html` não se lê; os `<script>` dos `.html` das interfaces só trazem o
+`src`.
+
+- "Mandar" não tem exceção: no sentido de ordenar, o comentário diz
+  "pede" ou "exige" (decisão do autor de 2026-11-17, depois de a
+  exceção por aproximação deixar escapar um caso novo a cada rodada da
+  revisão).
+- Escapa o comentário com "sinal" que fala do `AbortSignal` ("abort"
+  em qualquer forma) ou que diz "sinal de mais", "sinal de menos", com
+  espaço ou quebra de linha no meio do mesmo comentário de bloco, ou
+  "1 | -1"; duas linhas `//` são dois comentários. A exceção vale para o
+  comentário inteiro, e o que tem também o "sinal" do Solid escapa
+  junto; no *template*, para o texto inteiro dele, mas não para o
+  comentário dentro de um `${...}`, que se lê sozinho.
+- A exceção vai na regra, e não num comentário `ast-grep-ignore` no
+  código, que a análise lê.
+- O ast-grep não lê os `.diff` das comparações, que saem das pastas;
+  as pastas de versão ele lê, uma a uma, porque a troca vai a todas
+  (seção "O registro por pasta: `README.org`").
+
+De `interfaces-graficas/`, `npm run conferir-termos` falha no comentário
+acusado, e o `bin/testes-da-revisao.py` o roda com o lint. Quem muda
+uma das quatro regras muda as outras e roda `npm run testar-regras`,
+com os casos de `ast-grep/testes/` (seção "Formato"). O `npm run
+conferir-especificacao` passa ao ast-grep só as regras das chamadas
+(`--filter`), para o achado num teste não virar problema da
+especificação.
 
 ## Ambiente
 

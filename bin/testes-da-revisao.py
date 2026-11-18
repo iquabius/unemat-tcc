@@ -31,16 +31,19 @@ O que muda escolhe o que roda:
 - um arquivo de scripts/ com uma pasta tests/ ao lado, como os da skill
   escrita-academica: a unittest de tests/;
 - interfaces-graficas/<interface>/: o teste de conformidade e as capturas
-  (--conferir) dela, a especificação, a formatação e o lint;
+  (--conferir) dela, a especificação, a formatação, o lint e os termos
+  nos comentários (npm run conferir-termos);
 - interfaces-graficas/openspec/: a especificação;
 - interfaces-graficas/ast-grep/ e o sgconfig.yml: as regras do ast-grep
   (o ast-grep test), a especificação, que as usa, a formatação e o lint,
-  que roda sempre com ela (interfaces-graficas/AGENTS.md, "Formatação");
+  que roda sempre com ela (interfaces-graficas/AGENTS.md, "Formatação"),
+  e os termos nos comentários, que são regras do ast-grep;
 - interfaces-graficas/autorais/: nada, porque o código dali está
   congelado;
 - o resto de interfaces-graficas/ (package.json, capturar.mts...): o teste
   de conformidade e as capturas de todas as interfaces, as regras do
-  ast-grep, a especificação, a formatação e o lint;
+  ast-grep, a especificação, a formatação, o lint e os termos nos
+  comentários;
 - .dir-locals.el: a unittest de bin/;
 - .config/revisao, .tool-versions, ou nenhuma base: tudo.
 
@@ -66,6 +69,7 @@ REGRAS = ("regras do ast-grep", IMPL, ["npm", "run", "-s", "testar-regras"])
 ESPECIFICACAO = ("especificação", IMPL, ["npm", "run", "-s", "conferir-especificacao"])
 FORMATACAO = ("formatação", IMPL, ["npm", "run", "-s", "conferir-formatacao"])
 LINT = ("lint", IMPL, ["npm", "run", "-s", "lint"])
+TERMOS = ("termos nos comentários", IMPL, ["npm", "run", "-s", "conferir-termos"])
 
 
 def git(*args):
@@ -206,6 +210,7 @@ def escolher(arquivos, testes, guis, tudo=False):
     if impl or regras:
         plano.append(FORMATACAO)
         plano.append(LINT)
+        plano.append(TERMOS)
     if impl:
         escolhidas = [] if todas else sorted(guis_mudadas)
         plano.append(conformidade(escolhidas))

@@ -1,0 +1,10 @@
+id: termos-nos-comentarios-html
+valid:
+  - <!-- O contêiner da página comum. --><main id="raiz"></main>
+  - <!-- A especificação pede que o campo volte. --><main></main>
+  - <p class="sinal">Mandar</p>
+invalid:
+  - <!-- A especificação manda que o campo volte. --><main></main>
+  - <!-- O servidor manda os lotes. --><main id="raiz"></main>
+  - <!-- A tela lê os sinais. --><main></main>
+  - <!-- O servidor mandou os lotes. --><main></main>

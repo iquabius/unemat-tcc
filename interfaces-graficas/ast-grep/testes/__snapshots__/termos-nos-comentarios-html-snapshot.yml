@@ -1,0 +1,26 @@
+id: termos-nos-comentarios-html
+snapshots:
+  <!-- A especificação manda que o campo volte. --><main></main>:
+    labels:
+      - source: <!-- A especificação manda que o campo volte. -->
+        style: primary
+        start: 0
+        end: 51
+  <!-- A tela lê os sinais. --><main></main>:
+    labels:
+      - source: <!-- A tela lê os sinais. -->
+        style: primary
+        start: 0
+        end: 30
+  <!-- O servidor manda os lotes. --><main id="raiz"></main>:
+    labels:
+      - source: <!-- O servidor manda os lotes. -->
+        style: primary
+        start: 0
+        end: 35
+  <!-- O servidor mandou os lotes. --><main></main>:
+    labels:
+      - source: <!-- O servidor mandou os lotes. -->
+        style: primary
+        start: 0
+        end: 36

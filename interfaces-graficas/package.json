@@ -14,6 +14,7 @@
     "lint": "eslint --max-warnings 0",
     "openspec": "OPENSPEC_TELEMETRY=0 openspec",
     "testar-regras": "ast-grep test",
+    "conferir-termos": "ast-grep scan --filter ^termos-nos-comentarios-",
     "conferir-especificacao": "node conferir-especificacao.mts",
     "conformidade": "node conformidade.mts",
     "comparacoes": "node comparar-versoes.mts"

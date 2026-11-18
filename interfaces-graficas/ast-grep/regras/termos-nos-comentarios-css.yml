@@ -1,0 +1,33 @@
+# A termos-nos-comentarios-typescript.yml, que diz o porquê, nos .css.
+id: termos-nos-comentarios-css
+language: Css
+severity: error
+message: '"mandar" ou "sinal" no comentário: "enviar" ou "pede", e signal'
+note: |
+  "mandar" dá lugar a "enviar" (GLOSSARY.md, verbete "Fluxo de
+  eventos") ou, no sentido de ordenar, a "pede" ou "exige"; "sinal"
+  para o signal do Solid, ao signal (GLOSSARY.md, verbete "Sinal
+  escrito").
+ignores:
+  - autorais/**
+rule:
+  kind: comment
+  any:
+    - all:
+        - regex: |
+            (?xi) \b mand (
+                o | as? | amos | ais | am | ai
+              | ei | aste | ou | astes | aram
+              | ava | avas | ávamos | áveis | avam
+              | ara | aras | áramos | áreis
+              | ar | ares | armos | ardes | arem
+              | arei | arás | ará | aremos | areis | arão
+              | aria | arias | aríamos | aríeis | ariam
+              | e | es | emos | eis | em
+              | asse | asses | ássemos | ásseis | assem
+              | ando | ado | ada | ados | adas | á
+            ) \b
+    - all:
+        - regex: (?i)\bsina(l|is)\b
+        - not:
+            regex: (?i)abort|\bsinal[\s*]+de[\s*]+(mais|menos)\b|1 \| -1

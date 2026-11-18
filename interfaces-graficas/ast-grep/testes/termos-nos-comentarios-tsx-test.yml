@@ -1,0 +1,14 @@
+id: termos-nos-comentarios-tsx
+valid:
+  - // O servidor continua enviando lotes.
+  - // O gol do mandante.
+  - // O sinal do AbortController cancela o pedido.
+  - "const sinal = controlador.signal;"
+  - "const p = <p>{/* O signal da fórmula. */}</p>;"
+invalid:
+  - // O servidor continua mandando lotes.
+  - // A fórmula fica num sinal.
+  - "const p = <p>{/* Os sinais que ele lê. */}</p>;"
+  - // Mandamos o pedido ao servidor.
+  - "const t = html`<!-- O servidor manda o lote. --><p>${x}</p>`;"
+  - // A especificação manda o campo voltar ao padrão.

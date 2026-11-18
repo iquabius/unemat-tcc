@@ -1,0 +1,9 @@
+id: termos-nos-comentarios-css
+valid:
+  - "/* O alerta do lote que chega. */ .alerta { color: red; }"
+  - "/* O gol do mandante. */ .placar { margin: 0; }"
+  - '.sinal::before { content: "+"; }'
+invalid:
+  - "/* O lote que o servidor manda. */ .alerta { color: red; }"
+  - "/* A célula num sinal. */ .celula { margin: 0; }"
+  - "/* O lote que mandávamos. */ .alerta { color: red; }"

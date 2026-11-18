@@ -405,8 +405,9 @@ não mesclado é provisório, e a história dele se condensa antes do merge
    as regras mecânicas e os shas, caminhos, tarefas e ADRs citados) e
    escolhe, pelos arquivos que o ramo muda, a `unittest` da pasta
    mudada, o teste de conformidade e as capturas das interfaces mudadas, a
-   especificação, a formatação e o lint, e dá à worktree o `npm ci`
-   que falta; se ele falha, a ponta fica sem marca.
+   especificação, a formatação, o lint e os termos nos comentários
+   (`interfaces-graficas/AGENTS.md`, "Termos nos comentários"), e dá à
+   worktree o `npm ci` que falta; se ele falha, a ponta fica sem marca.
    Achado bloqueante que o autor decide deixar de pé, ou teste que não dá para
    rodar: `git revisao excecao -m "<motivo do autor>"`, que só o autor
    decide. Nenhum commit `fixup!` chega ao ramo principal, e o que já está

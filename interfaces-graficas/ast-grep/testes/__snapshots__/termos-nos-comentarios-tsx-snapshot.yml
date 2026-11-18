@@ -1,0 +1,38 @@
+id: termos-nos-comentarios-tsx
+snapshots:
+  // A especificação manda o campo voltar ao padrão.:
+    labels:
+      - source: // A especificação manda o campo voltar ao padrão.
+        style: primary
+        start: 0
+        end: 53
+  // A fórmula fica num sinal.:
+    labels:
+      - source: // A fórmula fica num sinal.
+        style: primary
+        start: 0
+        end: 29
+  // Mandamos o pedido ao servidor.:
+    labels:
+      - source: // Mandamos o pedido ao servidor.
+        style: primary
+        start: 0
+        end: 33
+  // O servidor continua mandando lotes.:
+    labels:
+      - source: // O servidor continua mandando lotes.
+        style: primary
+        start: 0
+        end: 38
+  "const p = <p>{/* Os sinais que ele lê. */}</p>;":
+    labels:
+      - source: /* Os sinais que ele lê. */
+        style: primary
+        start: 14
+        end: 42
+  "const t = html`<!-- O servidor manda o lote. --><p>${x}</p>`;":
+    labels:
+      - source: "`<!-- O servidor manda o lote. --><p>${x}</p>`"
+        style: primary
+        start: 14
+        end: 60

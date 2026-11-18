@@ -1,0 +1,42 @@
+id: termos-nos-comentarios-typescript
+valid:
+  - // O servidor continua enviando lotes.
+  - // O AGENTS.md pede que o campo volte a password.
+  - // O gol do mandante e o do visitante.
+  - // A demanda do comando não muda.
+  - // O mandato e o mandamento.
+  - /* O signal do Solid guarda a fórmula. */
+  - // O sinal do AbortController cancela o pedido.
+  - // Sem o abort(), o sinal fica aberto.
+  - // O sinal de menos inverte o termo.
+  - "/* O sinal de\n * menos inverte o termo. */"
+  - "// O sinal do termo: 1 | -1."
+  # O nome de variável não é comentário.
+  - "const sinal = controlador.signal;"
+  - 'const texto = "mandar";'
+  # O template sem comentário do HTML fica de fora.
+  - "const t = html`<p>O mandante</p>`;"
+  - "const t = html`<!-- O lote que se envia. --><p>${x}</p>`;"
+  - "const t = html`<!-- O sinal ${nome} do AbortSignal. -->`;"
+invalid:
+  - // O servidor continua mandando lotes.
+  - // Manda o pedido ao servidor.
+  - /* O lote mandado agora. */
+  - // O servidor mandará o lote.
+  - // Mandamos o pedido ao servidor.
+  - // Os lotes que mandávamos ao cliente.
+  - // Para mandá-lo ao servidor.
+  - // Se eles mandassem o lote.
+  - // Mandai os lotes ao servidor.
+  - // O servidor manda o placar.
+  # Sem exceção para o sentido de ordenar: o comentário diz "pede".
+  - // O AGENTS.md manda trocar o termo.
+  - // A especificação manda que o campo volte a password.
+  - /* O servidor manda lotes. O mandante quer vencer. */
+  - // A fórmula fica num sinal.
+  - /** Os sinais que ele lê. */
+  - // SINAL do Solid.
+  - // O sinal guarda a fórmula, nada de mais.
+  - "const t = html`<!-- O servidor manda o lote. --><p>${x}</p>`;"
+  - "const t = /* HTML */ `<!-- Os sinais da tela. --><p></p>`;"
+  - "const t = html`<!-- ${x} O servidor manda lotes. -->`;"

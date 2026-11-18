@@ -151,6 +151,11 @@ const scan = spawnSync(
   [
     "scan",
     "--json=stream",
+    // Só as regras das chamadas: as dos termos nos comentários são do npm
+    // run conferir-termos, e o achado delas num teste viraria problema da
+    // especificação. A regra nova das chamadas leva um id que comece por
+    // um destes prefixos, senão o scan a deixa de fora.
+    "--filter=^(requisito|cenario|sem-nome-literal)",
     ...guis.filter((gui) => existsSync(path.join(IMPLEMENTACOES, gui))),
   ],
   { cwd: IMPLEMENTACOES, encoding: "utf8", maxBuffer: SAIDA_MAXIMA },

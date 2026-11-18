@@ -1,0 +1,122 @@
+id: termos-nos-comentarios-typescript
+snapshots:
+  /* O lote mandado agora. */:
+    labels:
+      - source: /* O lote mandado agora. */
+        style: primary
+        start: 0
+        end: 27
+  /* O servidor manda lotes. O mandante quer vencer. */:
+    labels:
+      - source: /* O servidor manda lotes. O mandante quer vencer. */
+        style: primary
+        start: 0
+        end: 53
+  /** Os sinais que ele lê. */:
+    labels:
+      - source: /** Os sinais que ele lê. */
+        style: primary
+        start: 0
+        end: 29
+  // A especificação manda que o campo volte a password.:
+    labels:
+      - source: // A especificação manda que o campo volte a password.
+        style: primary
+        start: 0
+        end: 56
+  // A fórmula fica num sinal.:
+    labels:
+      - source: // A fórmula fica num sinal.
+        style: primary
+        start: 0
+        end: 29
+  // Manda o pedido ao servidor.:
+    labels:
+      - source: // Manda o pedido ao servidor.
+        style: primary
+        start: 0
+        end: 30
+  // Mandai os lotes ao servidor.:
+    labels:
+      - source: // Mandai os lotes ao servidor.
+        style: primary
+        start: 0
+        end: 31
+  // Mandamos o pedido ao servidor.:
+    labels:
+      - source: // Mandamos o pedido ao servidor.
+        style: primary
+        start: 0
+        end: 33
+  // O AGENTS.md manda trocar o termo.:
+    labels:
+      - source: // O AGENTS.md manda trocar o termo.
+        style: primary
+        start: 0
+        end: 36
+  // O servidor continua mandando lotes.:
+    labels:
+      - source: // O servidor continua mandando lotes.
+        style: primary
+        start: 0
+        end: 38
+  // O servidor manda o placar.:
+    labels:
+      - source: // O servidor manda o placar.
+        style: primary
+        start: 0
+        end: 29
+  // O servidor mandará o lote.:
+    labels:
+      - source: // O servidor mandará o lote.
+        style: primary
+        start: 0
+        end: 30
+  "// O sinal guarda a fórmula, nada de mais.":
+    labels:
+      - source: // O sinal guarda a fórmula, nada de mais.
+        style: primary
+        start: 0
+        end: 43
+  // Os lotes que mandávamos ao cliente.:
+    labels:
+      - source: // Os lotes que mandávamos ao cliente.
+        style: primary
+        start: 0
+        end: 39
+  // Para mandá-lo ao servidor.:
+    labels:
+      - source: // Para mandá-lo ao servidor.
+        style: primary
+        start: 0
+        end: 30
+  // SINAL do Solid.:
+    labels:
+      - source: // SINAL do Solid.
+        style: primary
+        start: 0
+        end: 18
+  // Se eles mandassem o lote.:
+    labels:
+      - source: // Se eles mandassem o lote.
+        style: primary
+        start: 0
+        end: 28
+  const t = /* HTML */ `<!-- Os sinais da tela. --><p></p>`;:
+    labels:
+      - source: "`<!-- Os sinais da tela. --><p></p>`"
+        style: primary
+        start: 21
+        end: 57
+  "const t = html`<!-- ${x} O servidor manda lotes. -->`;":
+    labels:
+      - source: "`<!-- ${x} O servidor manda lotes. -->`"
+        style: primary
+        start: 14
+        end: 53
+  "const t = html`<!-- O servidor manda o lote. --><p>${x}</p>`;":
+    labels:
+      - source: "`<!-- O servidor manda o lote. --><p>${x}</p>`"
+        style: primary
+        start: 14
+        end: 60

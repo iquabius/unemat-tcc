@@ -1,0 +1,20 @@
+id: termos-nos-comentarios-css
+snapshots:
+  "/* A célula num sinal. */ .celula { margin: 0; }":
+    labels:
+      - source: /* A célula num sinal. */
+        style: primary
+        start: 0
+        end: 26
+  "/* O lote que mandávamos. */ .alerta { color: red; }":
+    labels:
+      - source: /* O lote que mandávamos. */
+        style: primary
+        start: 0
+        end: 29
+  "/* O lote que o servidor manda. */ .alerta { color: red; }":
+    labels:
+      - source: /* O lote que o servidor manda. */
+        style: primary
+        start: 0
+        end: 34
