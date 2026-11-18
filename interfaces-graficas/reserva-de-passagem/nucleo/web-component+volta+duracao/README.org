@@ -83,7 +83,7 @@ E os da base e os da volta empurrada, que não podem quebrar.
 - O "desabilitado com a volta" do passo 2 só entrou na edição 9, depois
   dos passos 4 e 5: a marcação nasceu com =disabled=, como a volta, e a
   troca de tipo ainda não o tirava. Os cenários o acusaram (seção "A
-  ordem forçada").
+  ordem forçada e a avaliação progressiva").
 - O passo 6 se fez em três vezes, uma por tratador (edições 10, 12 e
   13), cada uma acusada por um cenário.
 
@@ -234,7 +234,7 @@ na 5, a lista do Reservar já se escreveu na forma do Prettier.
 * O que o teste pegou
 
 - Os oito cenários da duração, um grupo por edição (seção "A ordem
-  forçada").
+  forçada e a avaliação progressiva").
 - Defeito de propósito 1: em =tratarIda()=, =this.recalcularDias();=
   antes da volta empurrada, e não depois. Os 36 passaram: no "Editar a
   ida recalcula os dias", a ida 01/03/2028 empurra a volta de

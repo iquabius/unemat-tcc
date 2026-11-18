@@ -178,8 +178,9 @@ edição de formatação.
 - O =!volta.disabled= no lugar de =this.tipo.value === "ida-e-volta"=,
   que segue =validar()=.
 - O "Ida no último dia representável conserva a volta" passa também
-  sem a mudança (seção "A ordem forçada"): ele só acusa o tratador que
-  escreve na volta quando =somarDias= dá =null=.
+  sem a mudança (seção "A ordem forçada e a avaliação progressiva"):
+  ele só acusa o tratador que escreve na volta quando =somarDias= dá
+  =null=.
 
 * Mudança: o tipo da viagem sai do domínio
 

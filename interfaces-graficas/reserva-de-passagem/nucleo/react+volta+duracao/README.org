@@ -79,7 +79,8 @@ E os da base e os da volta empurrada, que não podem quebrar.
 
 - Os passos 2 a 4 se fizeram na ordem da receita, mas o JSX do passo 2
   já lia =dias=, =erroDias= e =tratarDias=, e o código só voltou a
-  construir no fim do passo 5 (seção "A ordem forçada").
+  construir no fim do passo 5 (seção "A ordem forçada e a avaliação
+  progressiva").
 - O passo 6 pediu, além de uma edição por tratador, duas que só a
   leitura acusou (edições 9 e 13) e uma que a leitura acusou e um
   cenário temporário confirmou (edição 12).
