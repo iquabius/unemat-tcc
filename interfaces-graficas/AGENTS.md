@@ -727,7 +727,7 @@ cobrem toda subpasta de `nucleo/` e de `entorno/`. As colunas, em
   mensagem, com o tratador que despacha uma ação e o *reducer* puro do
   React com `useReducer`. O `solid-js` não tem primitiva como o
   `useReducer`, e o estado fica num *store* sem `reconcile`:
-  `const despachar = (acao) => setEstado(reducer(unwrap(estado),
+  `const despachar = (acao: Acao) => setEstado(reducer(unwrap(estado),
   acao))`, que funde o primeiro nível e notifica só a chave que mudou,
   como os *signals* do Solid de origem. A fusão rasa não apaga a chave
   que o *reducer* omite, e por isso ele devolve sempre todas as chaves
