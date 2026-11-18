@@ -256,22 +256,23 @@ MOLDURA = r"""%DIF MOLDURA (bin/figura-no-latexdiff.py)
 % O rótulo numa aba da cor da borda, com o texto em branco, no
 % semi-negrito condensado (sbc) da Latin Modern Sans, e não na sem
 % serifa do documento: a Heros do texto/latex/tcc.tex só tem a regular
-% e o negrito, e o LaTeX trocaria o sbc pela regular. Um tamanho só, o
-% \scriptsize, com o espaço entre as linhas do tamanho, e não o
+% e o negrito, e o LaTeX trocaria o sbc pela regular. A aba tem um
+% tamanho só, o \scriptsize (escolha do autor em 2026-11-17). O espaço
+% entre as linhas é o do tamanho (\linespread{1}), e não o
 % \onehalfspacing do corpo do texto da unemat-comp.cls, que afastava as
-% linhas da aba (escolha do autor em 2026-11-17). Uma linha por
-% trecho entre espaços (o til prende o "p/~a~p.~N" da movida), na
-% margem direita, encostada no canto de fora #1 da
-% moldura, o de cima à direita: a esquerda na linha da direita, que ela
-% cobre, e o alto no alto da moldura. O canto da moldura fica reto, os
-% dois da direita, arredondados, e o encontro de baixo com a linha da
-% direita, côncavo, como numa aba de pasta. A aba flutua sempre
-% (overlay): fica na margem, fora da caixa, sem tocar a legenda nem
-% mudar a altura ou a largura da ilustração. O primeiro nó, invisível,
-% mede a aba; o segundo põe o texto por cima do fundo. Depois do
-% \DIFmovida, a aba diz o rótulo dele, e não o #3, marca o lugar com
-% a âncora e o \label do lado e leva o link ao outro lado, numa caixa
-% do tamanho da aba, sem a borda do hyperref.
+% linhas da aba fora de um float (escolha do autor em 2026-11-17). Uma
+% linha por trecho entre espaços (o til prende o "p/~a~p.~N" da movida),
+% na margem direita, encostada no canto de fora #1 da moldura, o de cima
+% à direita: a esquerda na linha da direita, que ela cobre, e o alto no
+% alto da moldura. O canto da moldura fica reto, os dois da direita,
+% arredondados, e o encontro de baixo com a linha da direita, côncavo,
+% como numa aba de pasta. A aba flutua sempre (overlay): fica na margem,
+% fora da caixa, sem tocar a legenda nem mudar a altura ou a largura da
+% ilustração. O primeiro nó, invisível, mede a aba; o segundo põe o
+% texto por cima do fundo. Depois do \DIFmovida, a aba diz o rótulo
+% dele, e não o #3, marca o lugar com a âncora e o \label do lado e leva
+% o link ao outro lado, numa caixa do tamanho da aba, sem a borda do
+% hyperref.
 \providecommand{\DIFmolduraaba}[3]{\begin{scope}[overlay]%
   \ifx\DIFmolduraabaaqui\empty
     \def\DIFmolduraabaconteudo{\DIFmolduraabalinhas{#3}}%
