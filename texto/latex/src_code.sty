@@ -13,9 +13,11 @@
 % ele, o minted para com "Pygments style ... was not found".
 \usemintedstyle{github-light-high-contrast}
 
-%\renewcommand{\theFancyVerbLine}{\sffamily
-%  \textcolor[rgb]{0.5,0.5,1.0}{\tiny
-%    \oldstylenums{\arabic{FancyVerbLine}}}}
+% Os números das linhas na fonte e no tamanho do código. Depois do número,
+% a coluna do sinal da listagem do latexdiff, vazia: com o numbersep, o
+% número fica à mesma distância da moldura nas duas.
+\renewcommand{\theFancyVerbLine}{\ttfamily\upshape\mdseries
+  \arabic{FancyVerbLine}\phantom{+}}
 
 \setminted{
   frame=single,
@@ -23,7 +25,9 @@
   %baselinestretch=1.2,
   fontsize=\footnotesize, % scriptsize, footnotesize, small
   linenos,
-  xleftmargin=1.5em, % os números de linha dentro da mancha, fora da margem
+  numbersep=4pt, % o \DIFlst@vao do bin/listagem-no-latexdiff.py
+  % Sem xleftmargin: a moldura começa na margem do texto, e os números
+  % ficam na margem da página, como os da listagem do latexdiff.
   mathescape,
 }
 

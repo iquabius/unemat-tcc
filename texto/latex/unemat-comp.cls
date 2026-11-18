@@ -384,7 +384,8 @@
 % não sai na impressão. O exportador cerca o minted do bloco de um include
 % com :trecho e #+NAME com \listagemalvo, e cada linha numerada ganha a
 % âncora <nome>:<linha>, um pouco acima, para a linha não ficar colada no
-% alto da tela. O número da linha continua como o fancyvrb o escreve.
+% alto da tela. O número da linha continua como o texto/latex/src_code.sty
+% o escreve.
 \let\listagem@numero\theFancyVerbLine
 \renewcommand{\theFancyVerbLine}{%
   \ifdefined\listagemalvo

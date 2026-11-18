@@ -209,8 +209,8 @@ PREAMBULO = r"""%DIF LISTAGENS ALTERADAS (bin/listagem-no-latexdiff.py)
 % filtro, comparada ou sem par, sair como as outras: o minted 3 guarda as
 % opções de fancyvrb do \setminted, como "fontsize={\footnotesize},", em
 % \minted@fvoptlist@global. As outras ficam de fora porque a moldura, os
-% números e as margens (frame, framesep, linenos, xleftmargin) são os da
-% listagem do filtro. Só o \setminted global: o de uma linguagem
+% números e as margens (frame, framesep, linenos, numbersep, xleftmargin)
+% são os da listagem do filtro. Só o \setminted global: o de uma linguagem
 % (\setminted[js]) não se lê, e sem o minted 3 a listagem sai no tamanho
 % do texto, com o aviso de minted_sem_setminted().
 \def\DIFlst@fontsize{fontsize}
