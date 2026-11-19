@@ -47,8 +47,11 @@
 # de antes, a falha tira o da passada. No repositório, só escreve
 # em texto/pdf/ao-vivo/ (os .tex exportados vão para ao-vivo/novo/latex/,
 # e os texto/latex/*.tex da árvore ficam intocados) e, pelo Python, o
-# bytecode do bin/marcar-quebras.py, que o bin/figura-no-latexdiff.py
-# carrega, em bin/__pycache__/, fora do git. Fora dele, o
+# bytecode dos módulos que os filtros carregam (o bin/saida_do_latexdiff.py,
+# o bin/marcar-quebras.py, que o bin/movida-no-latexdiff.py carrega, e o
+# bin/figura-no-latexdiff.py, que o bin/listagem-no-latexdiff.py e o
+# bin/tabela-no-latexdiff.py carregam) em bin/__pycache__/, fora do git.
+# Fora dele, o
 # bin/latexdiff-tcc.sh e o bin/figura-no-latexdiff.py trabalham em
 # pastas temporárias, que apagam ao sair.
 set -euo pipefail
