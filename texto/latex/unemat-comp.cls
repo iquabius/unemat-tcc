@@ -327,10 +327,21 @@
 \RequirePackage[acronym, nopostdot, nogroupskip, toc=false,
   hyperfirst=false]{glossaries}
 \makenoidxglossaries
-\renewcommand*{\glossaryentrynumbers}[1]{\par{\footnotesize p.~#1}}
+% Na lista de siglas, 6pt depois da linha das páginas, como depois da linha
+% de chamada nas listas de figuras, de códigos e de tabelas
+% (listas-com-chamadas.sty), pelo \depoisdaspaginas, que só o estilo siglas
+% preenche: o glossário de termos, uma description, fica como está. O
+% estilo não redefine o \glossaryentrynumbers, porque o glossaries o volta
+% ao de antes do estilo logo depois do \begin{theglossary}
+% (\glsresetentrylist). O \kern segura o espaço no fim da célula, de onde o
+% \unskip do \@finalstrut da coluna p tiraria um \vskip solto.
+\newcommand*{\depoisdaspaginas}{}
+\renewcommand*{\glossaryentrynumbers}[1]{%
+  \par{\footnotesize p.~#1}\depoisdaspaginas}
 \setlength{\glsdescwidth}{.78\textwidth}
 \newglossarystyle{siglas}{%
   \setglossarystyle{long}%
+  \renewcommand*{\depoisdaspaginas}{\par\vskip6pt\kern\z@}%
   \renewenvironment{theglossary}%
     {\begin{longtable}[l]{@{}p{.18\textwidth}p{\glsdescwidth}@{}}}%
     {\end{longtable}\addtocounter{table}{-1}}}% a longtable conta como tabela
