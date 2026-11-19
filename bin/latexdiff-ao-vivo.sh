@@ -172,10 +172,26 @@ base_andou() {
   echo "[$(hora)] BASE agora é $BASE (${ACOMPANHA#refs/*/} andou)"
 }
 
+# A exportação vai a um Emacs em modo daemon, aberto pelo
+# bin/exportar-org.sh na primeira e fechado na saída deste script, para
+# não carregar o init.el a cada edição; o nome leva o PID, para duas
+# instâncias (a do checkout principal e a de uma worktree) não dividirem
+# o mesmo Emacs. O daemon que ainda não responde (o Ctrl-C no meio da
+# partida dele) sai pelo pkill do nome. Se o script morre por um kill -9,
+# o daemon fica aberto (emacsclient -s <nome> --eval '(kill-emacs)' o
+# fecha).
+SERVIDOR=tcc-exportar-$$
+fechar_servidor() {
+  emacsclient -s "$SERVIDOR" --eval '(kill-emacs)' >/dev/null 2>&1 ||
+    pkill -f -- "--daemon=$SERVIDOR( |\$)" 2>/dev/null || true
+}
+trap fechar_servidor EXIT
+
 exportar() {
   # Os .org dados vão para ao-vivo/novo/latex/, não para o texto/latex/ da
   # árvore.
-  "$REPO/bin/exportar-org.sh" -o "$CAPITULOS" "$@" >"$OUT/emacs.log" 2>&1
+  EXPORTAR_SERVIDOR=$SERVIDOR "$REPO/bin/exportar-org.sh" -o "$CAPITULOS" "$@" \
+    >"$OUT/emacs.log" 2>&1
 }
 
 montar() {
