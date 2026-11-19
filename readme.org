@@ -270,6 +270,18 @@
    do container (distrobox), o script se chama de novo pelo
    =distrobox-host-exec=.
 
+   Com =EXPORTAR_SERVIDOR=<nome>=, o script exporta por =emacsclient= no
+   Emacs que responde por esse nome ou, se nenhum responde, num Emacs em
+   modo daemon que ele abre com esse nome e com o mesmo init do
+   =--batch=; o buffer de um =.org= que já estava aberto ali exporta como
+   está e fica aberto. Abrir o Emacs e carregar o init leva
+   1,3 s dos 1,6 s de uma exportação, e o daemon o faz uma vez
+   (=docs/processo/tempo-da-compilacao.md=). O que muda no =init.el= só
+   vale depois de o daemon fechar (=emacsclient -s <nome> --eval
+   '(kill-emacs)'=); se ele não abre, a exportação cai no =--batch=. O
+   =bin/latexdiff-ao-vivo.sh= usa um daemon por instância e o fecha na
+   saída.
+
 ** Listagens de código
 
    O código de cada listagem vai num arquivo em =texto/codigo/=, e o capítulo o
@@ -444,13 +456,15 @@
    commit contra a árvore de trabalho e o refaz a cada mudança em
    =texto/*.org=, =texto/*.setup=, =texto/codigo/=, =texto/refs.bib= ou no
    que a compilação lê de =texto/latex/= e não sai de um =.org=, pela forma
-   do nome (a =latex_sem_org()= do script diz quais): espera 2 s sem
+   do nome (a =latex_sem_org()= do script diz quais): espera 0,5 s sem
    mudança, exporta os =.org= que
    mudaram (e os que puxam, por =#+INCLUDE= ou =#+SETUPFILE=, o código ou
    o =.setup= que mudou) com o =bin/exportar-org.sh=,
    gera o =.tex= marcado com =latexdiff --flatten=, compila com o
-   =latexmk= e o Evince recarrega o PDF sozinho. Da edição ao PDF novo,
-   cerca de 9 s (medido em 2026-09-28).
+   =latexmk= e o Evince recarrega o PDF sozinho. Da edição ao PDF da
+   primeira passada do LuaLaTeX, uns 16 s, e ao da segunda, quando o
+   =.aux= a pede, uns 31 s (numa edição medida em 2026-11-19,
+   =docs/processo/tempo-da-compilacao.md=).
 
    #+begin_src fish
    bin/latexdiff-ao-vivo.sh            # compara com HEAD, que acompanha os commits
@@ -459,9 +473,11 @@
    SEGUIR=none bin/latexdiff-ao-vivo.sh  # sem levar o Evince à edição
    #+end_src
 
-   A cada PDF novo, menos o primeiro e o que segue uma troca da BASE
-   (abaixo), o Evince vai sozinho até a primeira linha acrescentada ao
-   =.tex= do =latexdiff= desde o PDF anterior (a marca de um trecho
+   A cada compilação que dá PDF, menos a primeira e a que segue uma
+   troca da BASE (abaixo), o Evince vai sozinho, já no PDF da primeira
+   passada do LuaLaTeX, até a
+   primeira linha acrescentada ao =.tex= do =latexdiff= desde a última
+   compilação sem erro (a marca de um trecho
    apagado também é linha acrescentada) e a destaca: o script compila
    com SyncTeX, acha essa linha e a passa ao Evince pelo D-Bus
    (=SyncView=, com o =gdbus=); sem linha acrescentada, o Evince fica
@@ -483,8 +499,8 @@
    Contra =HEAD=, o PDF sai sem marcas enquanto a árvore não difere do último
    commit: não há diferença a mostrar. As marcas aparecem na primeira edição
    salva que muda o que o =latexdiff= compara. A BASE acompanha os
-   commits: a cada volta do laço, com um
-   segundo de pausa entre uma e outra, o script confere o =HEAD=; quando
+   commits: a cada volta do laço, com 0,2 s
+   de pausa entre uma e outra, o script confere o =HEAD=; quando
    ele muda e o commit novo traz no =texto/latex/= uma árvore diferente
    da da BASE em uso (o do texto, com os =.tex= exportados), extrai de
    novo a versão antiga, refaz a nova a partir
@@ -724,10 +740,12 @@
    =.tex= da árvore, e o
    que o script exporta de novo fica com essa exportação até a próxima
    troca. A compilação roda em
-   =texto/latex/=, com a saída em =build/=, e o PDF só é copiado para
-   =latexdiff-ao-vivo.pdf= quando ela termina sem erro; um =.org= no meio
-   de uma edição ou um =refs.bib= quebrado deixam no Evince o último PDF
-   bom, e a correção recompila sozinha (testado em 2026-09-29). A
+   =texto/latex/=, com a saída em =build/=, e o PDF de cada passada do
+   LuaLaTeX que termina sem erro é copiado para =latexdiff-ao-vivo.pdf=
+   (o =bin/latexdiff-ao-vivo.latexmkrc=); um =.org= que não exporta ou um
+   =refs.bib= quebrado deixam no Evince o último PDF bom, e a correção
+   recompila sozinha (testado em 2026-09-29); quando a falha vem depois
+   de uma passada, o PDF bom volta de =ao-vivo/bom/=. A
    instância parada no meio da compilação (Ctrl-C ou =timeout=) pode
    deixar o =.aux= pela metade em =build/=; o script tira a marca
    =build/compilado= antes do =latexmk= e a põe de novo quando ele

@@ -67,12 +67,13 @@ Em outra distro só muda o gerenciador — os nomes CTAN são os mesmos.
 
   A revisão do texto (ADR 0023) usa mais quatro, opcionais: =poppler-tools=
   (=pdftotext=, para ler as fontes e achar a página no PDF do =latexdiff=),
-  =pdfgrep=, =evince=, que o =bin/latexdiff-ao-vivo.sh= abre e, menos no
-  primeiro PDF e no que segue uma troca da BASE, leva à primeira linha
-  acrescentada ao =.tex= do =latexdiff= desde o PDF anterior, quando há
-  uma (a marca de um trecho apagado também é uma), e o =glib2-tools=,
-  que o GNOME já traz, com o =gdbus= desse salto; o próprio Evince
-  recarrega o PDF que muda:
+  =pdfgrep=, =evince=, que o =bin/latexdiff-ao-vivo.sh= abre e, a cada
+  compilação que dá PDF, menos a primeira e a que segue uma troca da
+  BASE, leva à primeira linha acrescentada ao =.tex= do =latexdiff=
+  desde a última compilação sem erro, quando há uma (a marca de um
+  trecho apagado também é uma), e o =glib2-tools=, que o GNOME já
+  traz, com o =gdbus= desse salto; o próprio Evince recarrega o PDF que
+  muda:
 
   #+begin_src sh
   sudo zypper install -y poppler-tools pdfgrep evince glib2-tools
@@ -164,9 +165,10 @@ Em outra distro só muda o gerenciador — os nomes CTAN são os mesmos.
   O =-cd= compila em =texto/latex/=, onde os caminhos do documento são
   relativos, e o =-r= dá o =latexmkrc= de lá, que o latexmk só lê sozinho
   do diretório em que é chamado: ele põe o =.venv= no =PYTHONPATH= e manda
-  o PDF para =texto/pdf/= e os auxiliares para =texto/pdf/auxiliares/=. O
-  =-pvc-= desliga o modo contínuo, ligado por padrão no
-  =~/.config/latexmk/latexmkrc= desta máquina, que também passa
+  o PDF para =texto/pdf/= e os auxiliares para =texto/pdf/auxiliares/=.
+  Ele também desliga o modo contínuo, ligado por padrão no
+  =~/.config/latexmk/latexmkrc= desta máquina, e o =-pvc-= o desliga para
+  quem compila sem o rc do projeto; o rc do usuário também passa
   =--shell-escape= ao pdflatex. O =minted= 3 não precisa dele: roda o
   =latexminted= pelo shell escape restrito, porque o TeX Live o põe no
   =shell_escape_commands= (=kpsewhich -var-value shell_escape_commands=;

@@ -18,13 +18,14 @@
 #   VIEW=none latexdiff-ao-vivo.sh  não abre o Evince (abra o PDF à mão)
 #   SEGUIR=none latexdiff-ao-vivo.sh  não leva o Evince à edição
 #
-# A cada PDF novo, menos o primeiro e o que segue uma troca da BASE, leva o
-# Evince (SyncTeX, pelo D-Bus) à primeira linha acrescentada ao .tex do
-# latexdiff desde o PDF anterior que não começa por %; sem ela, o Evince
-# fica onde está.
+# A cada compilação que dá PDF, menos a primeira e a que segue uma troca
+# da BASE, leva o Evince (SyncTeX, pelo D-Bus) à primeira linha
+# acrescentada ao .tex do latexdiff desde a última compilação sem erro
+# que não começa por %, já no PDF da primeira passada do LuaLaTeX; sem
+# ela, o Evince fica onde está.
 #
 # Com BASE em HEAD, o commit de uma passada leva a BASE ao HEAD novo: o laço
-# confere o HEAD (ou a ponta do ramo) a cada volta, com um segundo de
+# confere o HEAD (ou a ponta do ramo) a cada volta, com 0,2 s de
 # pausa entre elas, e, quando um commit
 # muda a árvore do texto/latex/, extrai de novo base/, refaz novo/ a partir
 # da árvore e recompila, sem reabrir o Evince nem levá-lo a lugar nenhum. Só
@@ -38,18 +39,25 @@
 # muda o .org de um capítulo sem o .tex dele não tira a marca do que
 # entrou, porque o .tex da BASE continua velho, e o script avisa.
 #
-# Compila em ao-vivo/build/ e só copia o PDF para latexdiff-ao-vivo.pdf quando a
-# compilação termina sem erro: um .org no meio de uma edição ou um refs.bib
-# quebrado deixam no Evince o último PDF bom. No repositório, só escreve
+# Compila em ao-vivo/build/ e copia o PDF para latexdiff-ao-vivo.pdf quando
+# uma passada do LuaLaTeX termina sem erro e, ao fim da compilação sem erro,
+# quando o de build/ é mais novo que ele (compilar()): um .org que não
+# exporta ou um refs.bib quebrado deixam no Evince o último PDF bom, que
+# volta se a falha vem depois de uma passada; sem latexdiff-ao-vivo.pdf
+# de antes, a falha tira o da passada. No repositório, só escreve
 # em texto/pdf/ao-vivo/ (os .tex exportados vão para ao-vivo/novo/latex/,
 # e os texto/latex/*.tex da árvore ficam intocados) e, pelo Python, o
-# bytecode do bin/marcar-quebras.py, que o bin/figura-no-latexdiff.py
-# carrega, em bin/__pycache__/, fora do git. Fora dele, o
+# bytecode dos módulos que os filtros carregam (o bin/saida_do_latexdiff.py,
+# o bin/marcar-quebras.py, que o bin/movida-no-latexdiff.py carrega, e o
+# bin/figura-no-latexdiff.py, que o bin/listagem-no-latexdiff.py e o
+# bin/tabela-no-latexdiff.py carregam) em bin/__pycache__/, fora do git.
+# Fora dele, o
 # bin/latexdiff-tcc.sh e o bin/figura-no-latexdiff.py trabalham em
 # pastas temporárias, que apagam ao sair.
 set -euo pipefail
 
 REPO=$(realpath "${1:-$PWD}")
+AQUI=$(dirname "$(realpath "$0")")  # o bin/ deste script, com o rc do gancho
 BASE=$(git -C "$REPO" rev-parse --short "${2:-HEAD}")
 # O que base_andou() acompanha: HEAD, o nome completo de um ramo, ou nada
 # para um sha ou uma tag. CABECA é o último commit visto dele.
@@ -81,7 +89,8 @@ JOB=latexdiff-ao-vivo
 # das mudanças").
 MOTOR=lualatex
 PDF=$OUT/$JOB.pdf
-ANTERIOR=$OUT/$JOB.tex.anterior  # o .tex do último PDF bom, para seguir()
+ANTERIOR=$OUT/$JOB.tex.anterior  # o .tex do último PDF bom, para linha_nova()
+SALTOU=$OUT/saltou  # o gancho já pediu o salto nesta compilação
 
 cd "$REPO"
 CAPITULOS=$OUT/novo/latex
@@ -138,8 +147,8 @@ base_andou() {
   # esquece a árvore da BASE, porque base/ pode já ser a do commit novo, e
   # se tenta de novo na volta seguinte, mesmo que o commit volte a ser o
   # anterior, e refaz base/ e novo/; a falha se anuncia uma vez enquanto o
-  # commit não muda. Sem o .tex anterior, seguir() não leva o Evince ao que
-  # só perdeu a marca.
+  # commit não muda. Sem o .tex anterior, linha_nova() não dá linha, e o
+  # Evince não vai ao que só perdeu a marca.
   local cabeca arvore p
   [ -n "$ACOMPANHA" ] || return 1
   cabeca=$(git rev-parse -q --verify "$ACOMPANHA") || return 1
@@ -153,7 +162,7 @@ base_andou() {
   fi
   if ! { extrair_base "$cabeca" && novo_da_arvore; } 2>"$OUT/troca.log"; then
     [ "$cabeca" = "$FALHOU_EM" ] ||
-      echo "[$(hora)] a troca da BASE para $(git rev-parse --short "$cabeca") falhou; tento de novo a cada segundo. Ver $OUT/troca.log"
+      echo "[$(hora)] a troca da BASE para $(git rev-parse --short "$cabeca") falhou; tento de novo a cada volta. Ver $OUT/troca.log"
     FALHOU_EM=$cabeca
     ARVORE_BASE=
     return 1
@@ -166,10 +175,26 @@ base_andou() {
   echo "[$(hora)] BASE agora é $BASE (${ACOMPANHA#refs/*/} andou)"
 }
 
+# A exportação vai a um Emacs em modo daemon, aberto pelo
+# bin/exportar-org.sh na primeira e fechado na saída deste script, para
+# não carregar o init.el a cada edição; o nome leva o PID, para duas
+# instâncias (a do checkout principal e a de uma worktree) não dividirem
+# o mesmo Emacs. O daemon que ainda não responde (o Ctrl-C no meio da
+# partida dele) sai pelo pkill do nome. Se o script morre por um kill -9,
+# o daemon fica aberto (emacsclient -s <nome> --eval '(kill-emacs)' o
+# fecha).
+SERVIDOR=tcc-exportar-$$
+fechar_servidor() {
+  emacsclient -s "$SERVIDOR" --eval '(kill-emacs)' >/dev/null 2>&1 ||
+    pkill -f -- "--daemon=$SERVIDOR( |\$)" 2>/dev/null || true
+}
+trap fechar_servidor EXIT
+
 exportar() {
   # Os .org dados vão para ao-vivo/novo/latex/, não para o texto/latex/ da
   # árvore.
-  "$REPO/bin/exportar-org.sh" -o "$CAPITULOS" "$@" >"$OUT/emacs.log" 2>&1
+  EXPORTAR_SERVIDOR=$SERVIDOR "$REPO/bin/exportar-org.sh" -o "$CAPITULOS" "$@" \
+    >"$OUT/emacs.log" 2>&1
 }
 
 montar() {
@@ -211,23 +236,63 @@ compilar() {
   # latexminted roda pelo shell escape restrito. -auxdir junto do
   # -outdir, porque o rc põe os auxiliares noutra pasta. Depois de uma
   # falha, -g força a compilação inteira, para o latexmk não dar por feito o
-  # que parou no meio. O .synctex.gz vai antes do PDF: o Evince o relê
-  # quando o PDF muda. A marca compilado sai de build/ enquanto o latexmk
-  # roda (partida, acima).
-  local ok=
-  rm -f "$BUILD/compilado"
-  (cd "$REPO/texto/latex" && latexmk "-$MOTOR" -pvc- -view=none -synctex=1 ${falhou:+-g} \
+  # que parou no meio. O bin/latexdiff-ao-vivo.latexmkrc copia para o
+  # Evince o PDF de cada passada que compila, e não só o da última: quando
+  # o .aux pede outra passada, a primeira já mostra o texto novo. Sem
+  # passada nenhuma (nada a fazer), o PDF de build/ vai ao Evince se for
+  # mais novo que o dele. Se a compilação falha depois de uma passada que
+  # compilou (o biber que ela pede de novo, por exemplo), o PDF de antes
+  # dela volta ao Evince, guardado em ao-vivo/bom/: o da passada tem a
+  # bibliografia velha e ficaria até a próxima compilação. bom/ se esvazia
+  # antes de cada compilação, para não devolver, quando falta o
+  # latexdiff-ao-vivo.pdf, um PDF que ficou em bom/ de outra compilação,
+  # e, sem PDF de antes, a falha tira o da passada. O rc do gancho vem da
+  # pasta deste script, e não de REPO/bin/, que num REPO mais velho não o
+  # tem. O .synctex.gz vai antes do PDF: o
+  # Evince o relê quando o PDF muda. A marca compilado sai de build/
+  # enquanto o latexmk roda (partida, acima). Com a linha $1, o gancho leva
+  # o Evince a ela no PDF da primeira passada que compila e deixa a marca
+  # $SALTOU, para seguir() não saltar de novo.
+  local ok= bom=$OUT/bom
+  mkdir -p "$bom"
+  rm -f "$bom/$JOB.pdf" "$bom/$JOB.synctex.gz"
+  if [ -f "$PDF" ]; then
+    cp -p "$OUT/$JOB.synctex.gz" "$bom/" 2>/dev/null || true
+    cp -p "$PDF" "$bom/"
+  fi
+  rm -f "$BUILD/compilado" "$SALTOU"
+  (cd "$REPO/texto/latex" && AO_VIVO_PDF=$PDF AO_VIVO_LINHA=$1 AO_VIVO_SALTOU=$SALTOU \
+     AO_VIVO_SALTO=$REPO/bin/evince-na-linha.sh \
+     latexmk "-$MOTOR" -pvc- -view=none -synctex=1 \
+     ${falhou:+-g} -r "$AQUI/latexdiff-ao-vivo.latexmkrc" \
      -outdir="$BUILD" -auxdir="$BUILD" \
      -interaction=nonstopmode -halt-on-error "$OUT/$JOB.tex" \
      >"$OUT/latexmk.log" 2>&1 </dev/null) && ok=1
   : >"$BUILD/compilado"
   if [ -n "$ok" ]; then
-    cp "$BUILD/$JOB.synctex.gz" "$OUT/$JOB.synctex.gz"
-    cp "$BUILD/$JOB.pdf" "$PDF.tmp" && mv "$PDF.tmp" "$PDF"
+    if [ "$BUILD/$JOB.pdf" -nt "$PDF" ]; then
+      cp "$BUILD/$JOB.synctex.gz" "$OUT/$JOB.synctex.gz"
+      cp "$BUILD/$JOB.pdf" "$PDF.tmp" && mv "$PDF.tmp" "$PDF"
+    fi
     falhou=
     echo "[$(hora)] PDF atualizado"
   else
     falhou=1
+    rm -f "$SALTOU"  # o salto atrasado do gancho não sai sobre o PDF de antes
+    if [ ! -f "$bom/$JOB.pdf" ]; then
+      rm -f "$PDF" "$OUT/$JOB.synctex.gz"
+    else
+      # O par volta inteiro, também com o PDF igual (o gancho pode ter
+      # trocado o .synctex.gz e falhado no PDF); sem o .synctex.gz em bom/,
+      # sai o da passada, que não é o do PDF de antes.
+      if [ -f "$bom/$JOB.synctex.gz" ]; then
+        cp -p "$bom/$JOB.synctex.gz" "$OUT/$JOB.synctex.gz"
+      else
+        rm -f "$OUT/$JOB.synctex.gz"
+      fi
+      cmp -s "$bom/$JOB.pdf" "$PDF" ||
+        { cp -p "$bom/$JOB.pdf" "$PDF.tmp" && mv "$PDF.tmp" "$PDF"; }
+    fi
     echo "[$(hora)] compilação falhou; o PDF anterior fica. Ver $OUT/latexmk.log e $BUILD/$JOB.log"
     return 1
   fi
@@ -235,15 +300,16 @@ compilar() {
 
 sem_rotulos() { sed -E 's/org[0-9a-f]{7}/org/g' "$1"; }
 
-seguir() {
-  # Leva o Evince à primeira linha acrescentada ao .tex desde o PDF
-  # anterior. Não contam as linhas acrescentadas que começam por %, porque
-  # o cabeçalho do latexdiff traz a hora dos arquivos, nem os rótulos que
-  # o Org ainda sorteia a cada exportação
+linha_nova() {
+  # Diz a primeira linha acrescentada ao .tex desde a última compilação
+  # sem erro, a que o Evince vai, ou nada. Não contam as linhas acrescentadas que começam
+  # por %, porque o cabeçalho do latexdiff traz a hora dos arquivos, nem
+  # os rótulos que o Org ainda sorteia a cada exportação
   # (org1a2b3c4, o da nota de rodapé citada mais de uma vez ou posta numa
   # tabela, no termo de um item ou noutra nota; os títulos têm rótulo fixo,
-  # pelo título). A primeira compilação não tem com o que comparar e só
-  # guarda o .tex. Com a janela fechada, nada acontece.
+  # pelo título). A primeira compilação não tem com o que comparar. Sai
+  # antes da compilação, que a passa ao gancho do
+  # bin/latexdiff-ao-vivo.latexmkrc.
   local linha
   if [ "${SEGUIR:-sim}" != none ] && [ -f "$ANTERIOR" ]; then
     # O número, no .tex novo, da primeira linha acrescentada que não é
@@ -258,18 +324,30 @@ seguir() {
            dentro && /^\+/ { if (substr($0, 2, 1) != "%") { print n; exit }; n++ }' ||
       true)
   fi
+  printf '%s\n' "${linha:-}"
+}
+
+seguir() {
+  # Depois da compilação sem erro, guarda o .tex para a próxima comparação
+  # e leva o Evince à linha $1 sem a marca $SALTOU: o gancho pede o salto
+  # no PDF da primeira passada que compila e deixa a marca, e o salto
+  # daqui fica para quando ele não o pediu: na compilação sem passada
+  # nenhuma ou na passada cujo PDF o gancho não copiou, em que o PDF vem
+  # de build/ ao fim da compilação. Com a janela fechada, nada acontece.
   sem_rotulos "$OUT/$JOB.tex" >"$ANTERIOR"
-  [ -n "${linha:-}" ] || return 0
+  [ -n "$1" ] && [ ! -e "$SALTOU" ] || return 0
   sleep 1.5  # o Evince recarrega o PDF antes do salto
-  "$REPO/bin/evince-na-linha.sh" --se-aberto "$PDF" "$linha" >/dev/null 2>&1 || true
+  "$REPO/bin/evince-na-linha.sh" --se-aberto "$PDF" "$1" >/dev/null 2>&1 || true
 }
 
 gerar() {
+  local linha
   if [ $# -gt 0 ]; then
     exportar "$@" || { echo "[$(hora)] export falhou; ver $OUT/emacs.log"; return 1; }
   fi
   montar || return 1
-  compilar && seguir
+  linha=$(linha_nova)
+  compilar "$linha" && seguir "$linha"
 }
 
 # O que a compilação lê de texto/latex/ e não sai de um .org, com o
@@ -382,12 +460,17 @@ fi
 trap 'pkill -P $$ 2>/dev/null; exit' INT TERM
 echo "vigiando texto/*.org, texto/*.setup, texto/codigo/, texto/refs.bib e $(latex_sem_org | wc -l) arquivos de texto/latex/ (latex_sem_org()) contra $BASE${ACOMPANHA:+, que acompanha ${ACOMPANHA#refs/*/}}; Ctrl-C para parar"
 
-while sleep 1; do
+# A volta é de 0,2 s, e os arquivos têm de ficar parados por 0,5 s antes
+# da exportação: o Emacs grava o .org de uma vez, e a espera só junta os
+# arquivos que mudam juntos (um checkout, o refs.bib com o .org). Com a
+# volta de 1 s e 2 s de espera, ver a mudança levava de 2,2 a 2,9 s
+# (docs/processo/tempo-da-compilacao.md); cada volta custa uns 50 ms de
+# processador, no estado() e no git rev-parse do base_andou().
+while sleep 0.2; do
   agora=$(estado)
   mudou=
   if [ "$agora" != "$ultimo" ]; then
-    # espera os arquivos pararem de mudar por 2 s antes de exportar
-    while sleep 2; do n=$(estado); [ "$n" = "$agora" ] && break; agora=$n; done
+    while sleep 0.5; do n=$(estado); [ "$n" = "$agora" ] && break; agora=$n; done
     mudados=$(grep -Fvxf <(printf '%s\n' "$ultimo") <<<"$agora" | cut -d' ' -f1 || true)
     # O arquivo de código ou o .setup apagado também reexporta quem o puxa,
     # para a exportação acusar o arquivo que falta, em vez de o PDF ficar
