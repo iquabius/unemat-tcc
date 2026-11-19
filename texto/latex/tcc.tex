@@ -529,6 +529,27 @@
     {\ifdim\nota@acima=0pt\else\vspace*{-\nota@acima}\fi}{}%
     {\PackageError{tcc}{todonotes sem drawMarginNote}{}}
 \fi
+% A nota horizontal ([inline]) não tem a linha até a frase que a de margem tem.
+% \alvonota{nome}, logo depois do trecho, marca a linha em que ele termina, e
+% \setanota{nome}, no começo do texto da nota, desenha a seta da borda esquerda
+% da nota, pela margem, até o começo dessa linha. A nota e o trecho ficam na
+% mesma página, e a seta sai certa só na segunda compilação (remember picture).
+\if@todonotes@disabled
+  \newcommand*{\alvonota}[1]{}
+  \newcommand*{\setanota}[1]{}
+\else
+  \newcommand*{\alvonota}[1]{%
+    \tikz[remember picture,overlay]\coordinate (alvonota-#1) at (0,0.7ex);}
+  \newcommand*{\setanota}[1]{%
+    \tikz[remember picture,overlay]{%
+      \coordinate (setanota-aqui) at (0,0.7ex);
+      \path ([xshift=1in+\hoffset+\oddsidemargin]current page.west)
+        coordinate (setanota-borda);
+      \draw[-{Stealth[length=2mm]}, line width=0.6pt, draw=black!60,
+        rounded corners=2mm]
+        (setanota-aqui -| setanota-borda) -- ++(-5mm,0)
+        |- ([xshift=-0.6mm]alvonota-#1 -| setanota-borda);}}
+\fi
 \makeatother
 
 % O número de cada parágrafo na margem direita, para a orientação; a versão

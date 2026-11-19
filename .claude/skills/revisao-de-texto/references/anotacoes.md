@@ -23,6 +23,11 @@ PDF.
 - No `.org`: `@@latex:\notapergunta{...}@@` na margem, junto da frase;
   `@@latex:\notapergunta[inline]{...}@@` no corpo, só para a nota longa;
   `#+LATEX: \notamudou[inline]{...}` em linha própria também sobrevive.
+- A nota no corpo não tem a linha até a frase que a de margem tem. Para
+  apontar o trecho, `@@latex:\alvonota{nome}@@` logo depois dele e
+  `\setanota{nome}` no começo do texto da nota: a seta sobe pela margem
+  esquerda até a linha em que o trecho termina. Trecho e nota na mesma
+  página; noutra, a seta sai torta.
 - Nenhum `\todo` cru no texto: ele sai no laranja padrão do todonotes
   (`orange`), fora do esquema. A nota que
   é só do autor, sem lugar no PDF, vai num `\notaproxima` (a da conclusão,
