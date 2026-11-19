@@ -24,6 +24,8 @@ os elementos para os quais uma função dá verdadeiro
 O Código \ref{code:precos-for} calcula o desconto que um cupom de 10\% dá em
 cada item de um carrinho, menos no brinde, de preço zero, que o cupom não
 cobre.
+O desconto de cada preço vem da \texttt{descontoDe} do Código \ref{code:carrinho},
+que as listagens importam.
 O laço percorre os índices, testa cada preço e acrescenta o desconto a uma
 lista que começa vazia.
 O Código \ref{code:precos-map} faz o mesmo com o \texttt{filter} e o \texttt{map}, que
@@ -35,7 +37,8 @@ Devolver uma função como resultado é outra técnica de ordem superior
 \cites[][ p. 48-49 e 63]{abelson2022}[][ p. 178]{vanroy2004}, e a função devolvida
 não é, só por isso, um \emph{callback}: nenhuma função a recebeu para chamá-la.
 
-Os dois Códigos escrevem as funções de dois jeitos.
+Os Códigos \ref{code:carrinho} e \ref{code:precos-map} escrevem as funções
+de dois jeitos.
 A \texttt{descontoDe} se declara com a palavra-chave \texttt{function} e um nome, e a função
 passada ao \texttt{filter} é uma função de seta, escrita com \texttt{=>}
 \cite[seção 14.2]{ecma2015}.
@@ -56,12 +59,23 @@ expressão; só o gerador, \texttt{function*}, que não tem forma de seta
 \cite[seção 14.2.1 e 14.4]{ecma2015}, se escreve com a palavra-chave.
 
 \begin{listing}[htbp]
+\caption{\label{code:carrinho}A \texttt{descontoDe}, que as listagens do desconto importam.}
+\def\listagemalvo{code:carrinho}%
+\begin{minted}[]{typescript}
+// modulo/carrinho.ts
+export function descontoDe(x: number): number {
+  return Math.round(x * 10) / 100;
+}
+\end{minted}
+\let\listagemalvo\undefined
+\fonte{elaborado pelo autor.}
+\end{listing}
+
+\begin{listing}[htbp]
 \caption{\label{code:precos-for}O desconto de cada item, menos o brinde, com o laço \texttt{for}.}
 \def\listagemalvo{code:precos-for}%
 \begin{minted}[]{typescript}
-function descontoDe(x: number): number {
-  return Math.round(x * 10) / 100;
-}
+import { descontoDe } from "modulo/carrinho";
 
 const xs = [50.45, 0, 20.99, 3.44];
 const ds: number[] = [];
@@ -77,9 +91,11 @@ for (let i = 0; i < xs.length; i++, x = xs[i]) {
 \end{listing}
 
 \begin{listing}[htbp]
-\caption{\label{code:precos-map}Os mesmos descontos com o \texttt{filter} e o \texttt{map}, com a \texttt{descontoDe} do Código~\ref{code:precos-for}.}
+\caption{\label{code:precos-map}Os mesmos descontos com o \texttt{filter} e o \texttt{map}, com a \texttt{descontoDe} do Código~\ref{code:carrinho}.}
 \def\listagemalvo{code:precos-map}%
 \begin{minted}[]{typescript}
+import { descontoDe } from "modulo/carrinho";
+
 const xs = [50.45, 0, 20.99, 3.44];
 const ds = xs
   .filter((x) => x > 0)
@@ -718,6 +734,8 @@ quatro funções de ordem superior que as recebem.
 \caption{\label{code:precos-cadeia}O desconto de um cupom nos dois itens mais baratos, com o \texttt{filter}, o \texttt{toSorted}, o \texttt{slice}, o \texttt{map} e o \texttt{reduce} encadeados.}
 \def\listagemalvo{code:precos-cadeia}%
 \begin{minted}[]{typescript}
+import { descontoDe } from "modulo/carrinho";
+
 const xs = [50.45, 0, 20.99, 3.44];
 const desconto = xs
   .filter((x) => x > 0) // sem o brinde

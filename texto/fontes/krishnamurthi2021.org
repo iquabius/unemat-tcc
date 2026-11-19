@@ -1,7 +1,7 @@
 #+title: krishnamurthi2021: Krishnamurthi e Fisler (2021), Developing Behavioral Concepts of Higher-Order Functions
 #+startup: overview
 
-* [[file:../modelos.org::Os dois Códigos escrevem as funções][modelos: Os dois Códigos escrevem as funções]], p. 1 (a função anônima)
+* [[file:../modelos.org::Os Códigos \[\[ref:code:carrinho\]\] e][modelos: Os Códigos carrinho e precos-map escrevem as funções]], p. 1 (a função anônima)
 - Frase: “[...] a seta passada ao =filter= é anônima, um valor de função sem
   nome (Gallaba; Mesbah; Beschastnikh, 2015, p. 2; Krishnamurthi; Fisler,
   2021, p. 1), e só o =filter=, que a recebe, guarda a referência a ela.”

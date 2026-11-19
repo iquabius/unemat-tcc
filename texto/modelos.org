@@ -34,6 +34,8 @@ trabalhos relacionados.
   O Código [[ref:code:precos-for]] calcula o desconto que um cupom de 10% dá em
   cada item de um carrinho, menos no brinde, de preço zero, que o cupom não
   cobre.
+  O desconto de cada preço vem da =descontoDe= do Código [[ref:code:carrinho]],
+  que as listagens importam.
   O laço percorre os índices, testa cada preço e acrescenta o desconto a uma
   lista que começa vazia.
   O Código [[ref:code:precos-map]] faz o mesmo com o =filter= e o =map=, que
@@ -45,7 +47,8 @@ trabalhos relacionados.
   [[cites:&abelson2022 p. 48-49 e 63;&vanroy2004 p. 178]], e a função devolvida
   não é, só por isso, um /callback/: nenhuma função a recebeu para chamá-la.
 
-  Os dois Códigos escrevem as funções de dois jeitos.
+  Os Códigos [[ref:code:carrinho]] e [[ref:code:precos-map]] escrevem as funções
+  de dois jeitos.
   A =descontoDe= se declara com a palavra-chave =function= e um nome, e a função
   passada ao =filter= é uma função de seta, escrita com ~=>~
   [[cite:ecma2015][seção 14.2]].
@@ -65,12 +68,17 @@ trabalhos relacionados.
   expressão; só o gerador, =function*=, que não tem forma de seta
   [[cite:ecma2015][seção 14.2.1 e 14.4]], se escreve com a palavra-chave.
 
+  #+CAPTION: A \texttt{descontoDe}, que as listagens do desconto importam.
+  #+NAME: code:carrinho
+  #+ATTR_LATEX: :fonte "elaborado pelo autor."
+  #+INCLUDE: "codigo/modulo/carrinho.ts" src typescript :trecho "listagem"
+
   #+CAPTION: O desconto de cada item, menos o brinde, com o laço \texttt{for}.
   #+NAME: code:precos-for
   #+ATTR_LATEX: :fonte "elaborado pelo autor."
   #+INCLUDE: "codigo/precos-for.ts" src typescript :trecho "listagem"
 
-  #+CAPTION: Os mesmos descontos com o \texttt{filter} e o \texttt{map}, com a \texttt{descontoDe} do Código\nbsp{}\ref{code:precos-for}.
+  #+CAPTION: Os mesmos descontos com o \texttt{filter} e o \texttt{map}, com a \texttt{descontoDe} do Código\nbsp{}\ref{code:carrinho}.
   #+NAME: code:precos-map
   #+ATTR_LATEX: :fonte "elaborado pelo autor."
   #+INCLUDE: "codigo/precos-map.ts" src typescript :trecho "listagem"

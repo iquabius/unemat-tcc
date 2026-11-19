@@ -9,14 +9,15 @@
 // que o .prettierrc.json desta pasta dá ao par, para a cadeia do
 // precos-map.ts quebrar um método por linha (decisões do autor de
 // 2026-11-15). O desconto no lugar dos preços formatados é decisão do
-// autor de 2026-11-16. Formatado pelo Prettier 3.9.10 e conferido com o
-// tsc 6.0.3 em modo estrito, de interfaces-graficas/, em 2026-11-16; no
-// node, ds ficou [5.05, 2.1, 0.34].
+// autor de 2026-11-16. A descontoDe vem de modulo/carrinho.ts, que as
+// listagens do par e a cadeia compartilham (decisão do autor de
+// 2026-11-19). Formatado pelo Prettier 3.9.10 e conferido com o tsc 6.0.3
+// em modo estrito, de interfaces-graficas/, em 2026-11-16, e de novo com
+// o import, com o modulo/* mapeado para modulo/ desta pasta, em
+// 2026-11-19; no node, ds ficou [5.05, 2.1, 0.34].
 
 // #region listagem
-function descontoDe(x: number): number {
-  return Math.round(x * 10) / 100;
-}
+import { descontoDe } from "modulo/carrinho";
 
 const xs = [50.45, 0, 20.99, 3.44];
 const ds: number[] = [];

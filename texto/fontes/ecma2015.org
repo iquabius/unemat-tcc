@@ -15,7 +15,7 @@
   que fala de /jobs/.
 - Conferido: 2026-11-15.
 
-* [[file:../modelos.org::Os dois Códigos escrevem as funções][modelos: Os dois Códigos escrevem as funções]], seção 14.2 e 14.2.15 (a função de seta)
+* [[file:../modelos.org::Os Códigos \[\[ref:code:carrinho\]\] e][modelos: Os Códigos carrinho e precos-map escrevem as funções]], seção 14.2 e 14.2.15 (a função de seta)
 - Frase: “[...] a função passada ao =filter= é uma função de seta, escrita
   com ~=>~ (Ecma International, 2015, seção 14.2). O corpo da seta vai entre
   chaves quando tem comandos, e então o valor se devolve com =return=, como
@@ -36,7 +36,7 @@
   =FunctionBody= e o =AssignmentExpression=.
 - Conferido: 2026-11-15.
 
-* [[file:../modelos.org::Os dois Códigos escrevem as funções][modelos: Os dois Códigos escrevem as funções]], seção 13.3.1.4 (a seta com nome)
+* [[file:../modelos.org::Os Códigos \[\[ref:code:carrinho\]\] e][modelos: Os Códigos carrinho e precos-map escrevem as funções]], seção 13.3.1.4 (a seta com nome)
 - Frase: “Atribuída a uma variável, como em ~const nome = (...) => ...~, a
   seta ganha o nome da variável (Ecma International, 2015, seção
   13.3.1.4), e é assim que as listagens dão nome à função escrita dentro de
@@ -53,7 +53,7 @@
   =function= fica no nível do arquivo.
 - Conferido: 2026-11-15.
 
-* [[file:../modelos.org::Os dois Códigos escrevem as funções][modelos: Os dois Códigos escrevem as funções]], seção 14.2.1 e 14.4 (o gerador sem seta)
+* [[file:../modelos.org::Os Códigos \[\[ref:code:carrinho\]\] e][modelos: Os Códigos carrinho e precos-map escrevem as funções]], seção 14.2.1 e 14.4 (o gerador sem seta)
 - Frase: “Nas listagens do autor e nas adaptadas, a função sem nome passada
   como argumento se escreve com a seta, e sem as chaves quando o corpo é
   uma expressão; só o gerador, =function*=, que não tem forma de seta (Ecma

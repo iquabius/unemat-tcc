@@ -8,7 +8,8 @@
         "total-reduce.ts",
         "carrinho-classe.ts",
         "carrinho-copia.ts",
-        "precos-cadeia.ts"
+        "precos-cadeia.ts",
+        "modulo/carrinho.ts"
       ],
       "options": { "printWidth": 48 }
     }

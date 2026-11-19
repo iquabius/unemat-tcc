@@ -36,7 +36,7 @@
   stack traces or breakpoints during debugging activities.” (p. 2)
 - Lido em: =acervo/gallaba2015-callbacks-js.pdf=, p. 2.
 - Conferido: 2026-11-15.
-* [[file:../modelos.org::Os dois Códigos escrevem as funções][modelos: Os dois Códigos escrevem as funções]], p. 2 (o callback nomeado e o anônimo)
+* [[file:../modelos.org::Os Códigos \[\[ref:code:carrinho\]\] e][modelos: Os Códigos carrinho e precos-map escrevem as funções]], p. 2 (o callback nomeado e o anônimo)
 - Frase: “A =descontoDe= tem nome, e por ele o código pode passá-la a
   outras funções e chamá-la de novo; a seta passada ao =filter= é anônima,
   um valor de função sem nome (Gallaba; Mesbah; Beschastnikh, 2015, p. 2;
