@@ -108,7 +108,7 @@ implementação imperativa, mais fácil de depurar [[cite:ramson2024][p. 2]].
   dele com requisitos novos, sem inchá-las demais.
 
   {{{alvo(p1)}}}Pergunta-se, então (P1): {{{enun-p1}}}
-  @@latex:\notamudou{O projeto perguntava \enquote{Quais os conceitos apropriados para programação de interfaces gráficas?}; \textbf{agora se pergunta como difere a usabilidade da notação}.}@@
+  @@latex:\notamudou[acima=3cm]{O projeto perguntava \enquote{Quais os conceitos apropriados para programação de interfaces gráficas?}; \textbf{agora se pergunta como difere a usabilidade da notação}.}@@
 
   A primeira subpergunta vem da extensão das interfaces.
   A segunda vem da refatoração: o código refatorado para ficar mais legível nem
