@@ -335,6 +335,34 @@
     {\begin{longtable}[l]{@{}p{.18\textwidth}p{\glsdescwidth}@{}}}%
     {\end{longtable}\addtocounter{table}{-1}}}% a longtable conta como tabela
 
+% Link escrito à mão para um trecho do próprio texto:
+% \alvotexto{nome} marca o trecho, uma linha acima dele, para o leitor
+% chegar ao começo da frase, e \linktexto{nome}{texto} imprime o texto
+% como link até lá. O texto fica preto, como os outros links (NBR
+% 14724:2024, 5.1), e o leitor de PDF sublinha o link em preto; o
+% sublinhado é a borda de baixo da anotação, que não sai na impressão.
+% Essa borda fica no fundo da caixa da linha, e o link que quebra de
+% linha ganha uma anotação por linha: a linha sem letra que desce da
+% linha de base, como "das rodadas", deixava o traço a meio ponto das
+% letras, e a com o p ou o g, abaixo deles. Por isso cada palavra do
+% texto leva a profundidade do p, invisível, e todo pedaço do link sai
+% com o traço na mesma distância. As palavras dentro de chaves, como as
+% de um \textbf{...}, ficam sem ela.
+\ExplSyntaxOn
+\tl_new:N \l__unemat_linktexto_tl
+\NewDocumentCommand{\linktexto}{m m}{
+  \group_begin:
+  \hypersetup{pdfborder={0~0~0.6},pdfborderstyle={/S/U/W~0.6},
+    linkbordercolor={0~0~0}}
+  \tl_set:Nn \l__unemat_linktexto_tl {#2}
+  \tl_replace_all:Nnn \l__unemat_linktexto_tl {~} {\vphantom{p}~}
+  \hyperlink{#1}{\vphantom{p}\l__unemat_linktexto_tl\vphantom{p}}
+  \group_end:
+}
+\ExplSyntaxOff
+\newcommand*{\alvotexto}[1]{%
+  \raisebox{1.2\baselineskip}[0pt][0pt]{\hypertarget{#1}{}}}
+
 % Perguntas de pesquisa (ADR 0046), pelos macros de texto/perguntas.setup:
 % \alvopergunta{p1} marca o enunciado na introdução, uma linha acima dele,
 % para o leitor chegar ao começo da frase; \pergunta{p1}{P1}{enunciado}
@@ -345,8 +373,7 @@
 \RequirePackage{pdfcomment}
 \pdfstringdefDisableCommands{%
   \def\gls#1{\glsentrytext{#1}}\def\glspl#1{\glsentryplural{#1}}}
-\newcommand*{\alvopergunta}[1]{%
-  \raisebox{1.2\baselineskip}[0pt][0pt]{\hypertarget{perg:#1}{}}}
+\newcommand*{\alvopergunta}[1]{\alvotexto{perg:#1}}
 \newcommand*{\pergunta}[3]{\pdftooltip{\hyperlink{perg:#1}{#2}}{#3}}
 
 % Figures
@@ -378,10 +405,8 @@
 
 % A linha citada de uma listagem (bin/listagens-org.el, o coderef do Org):
 % \linhadocodigo{code:x}{N} imprime "linha N do Código M", e
-% \linhadocodigo[linha]{code:x}{N}, "linha N", num link só para a linha.
-% O texto fica preto, como os outros links (NBR 14724:2024, 5.1), e o leitor
-% de PDF sublinha o link em preto; o sublinhado é a borda da anotação, que
-% não sai na impressão. O exportador cerca o minted do bloco de um include
+% \linhadocodigo[linha]{code:x}{N}, "linha N", num link só para a linha,
+% sublinhado como o \linktexto. O exportador cerca o minted do bloco de um include
 % com :trecho e #+NAME com \listagemalvo, e cada linha numerada ganha a
 % âncora <nome>:<linha>, um pouco acima, para a linha não ficar colada no
 % alto da tela. O número da linha continua como o texto/latex/src_code.sty
@@ -393,14 +418,12 @@
       \hypertarget{\listagemalvo:\arabic{FancyVerbLine}}{}}%
   \fi
   \listagem@numero}
-\newcommand{\linhadocodigo}[3][]{{%
-  \hypersetup{pdfborder={0 0 0.6},pdfborderstyle={/S/U/W 0.6},
-    linkbordercolor={0 0 0}}%
-  \hyperlink{#2:#3}{\ifx\relax#1\relax
-      linha~#3 do \listingname~\ref*{#2}%
-    \else
-      #1~#3%
-    \fi}}}
+\newcommand{\linhadocodigo}[3][]{%
+  \ifx\relax#1\relax
+    \linktexto{#2:#3}{linha~#3 do \listingname~\ref*{#2}}%
+  \else
+    \linktexto{#2:#3}{#1~#3}%
+  \fi}
 
 % Legendas (NBR 14724:2024, 5.8 e 5.9): nome, número de ordem no texto,
 % travessão e título, em espaço simples. A numeração é corrida, como nos
