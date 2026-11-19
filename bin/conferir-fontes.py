@@ -60,7 +60,8 @@ seguinte, o link busca pelo rótulo, sem a barra invertida
 citações do LaTeX (\\cite[p. N]{chave}, \\cites[p. N]{a}[p. M]{b},
 \\citeauthor{chave}, \\citeyear{chave} e os outros de PARTE_TEX,
 \\footcitetext{chave}, \\apud[p. N]{a}[p. M]{b}, \\volcite{volume}{chave}),
-fora dos comentários (o % que uma barra não escapa, até o fim da linha).
+fora dos comentários (do % depois de um número par de barras invertidas,
+nenhuma ou \\\\, até o fim da linha).
 
 A citação sem entrada se aponta, por padrão, só nos parágrafos que já têm
 alguma afirmação na matriz; os parágrafos de antes dela ficam de fora.
