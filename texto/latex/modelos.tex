@@ -768,10 +768,10 @@ mais fácil de depurar \cite[p. 9]{zid2024}.
 O \texttt{filter} e o \texttt{map} não alteram a lista sobre a qual são chamados
 \cite[seção 22.1.3.7 e 22.1.3.15]{ecma2015}: o par dos preços cria uma lista
 nova e deixa a antiga como estava.
-No Código \ref{code:carrinho-classe}, o método \texttt{adicionar} altera no lugar a
-lista do objeto, porque o \texttt{push} acrescenta o preço ao fim dela
+No Código \ref{code:carrinho-classe}, o método \texttt{concatenar} altera no lugar
+a lista do objeto, porque o \texttt{push} acrescenta o preço ao fim dela
 \cite[seção 22.1.3.17]{ecma2015}.
-No Código \ref{code:carrinho-copia}, a função \texttt{adicionar} devolve outra
+No Código \ref{code:carrinho-copia}, a função \texttt{concatenar} devolve outra
 lista, que o literal entre colchetes cria com os itens da antiga e o preço
 \cite[seção 12.2.5.3]{ecma2015}, e a lista recebida não muda.
 É a diferença que \textcite[p. 46]{kiss2014} encontrou entre as duas
@@ -785,14 +785,14 @@ se altera no lugar; na funcional, a lista se troca por uma cópia.
 class Carrinho {
   xs: number[] = [];
 
-  adicionar(x: number): void {
+  concatenar(x: number): void {
     this.xs.push(x);
   }
 }
 
 const carrinho = new Carrinho();
-carrinho.adicionar(50.45);
-carrinho.adicionar(20.99);
+carrinho.concatenar(50.45);
+carrinho.concatenar(20.99);
 // carrinho.xs = [50.45, 20.99]
 \end{minted}
 \let\listagemalvo\undefined
@@ -803,16 +803,16 @@ carrinho.adicionar(20.99);
 \caption{\label{code:carrinho-copia}O carrinho como função que devolve uma lista nova.}
 \def\listagemalvo{code:carrinho-copia}%
 \begin{minted}[]{typescript}
-function adicionar(
+const concatenar = (
   xs: number[],
   x: number,
-): number[] {
+): number[] => {
   return [...xs, x];
-}
+};
 
 const vazio: number[] = [];
-const comUm = adicionar(vazio, 50.45);
-const comDois = adicionar(comUm, 20.99);
+const comUm = concatenar(vazio, 50.45);
+const comDois = concatenar(comUm, 20.99);
 // vazio = [], comUm = [50.45]
 // comDois = [50.45, 20.99]
 \end{minted}
