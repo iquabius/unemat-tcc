@@ -195,9 +195,11 @@ A lente roda sobre o código commitado e diz o sha; o código ainda na
 
 ## Ressalva: a lente é de IA
 
-A lente é de um agente de IA, e não do especialista humano da opção (a)
-do ponto A3 da pauta da orientação de 2026-10-29 (tcc-y4q; Nanz et al.
-2013). Ela não mitiga o avaliador único e vai à declaração de uso de
+A lente é de um agente de IA, e não do especialista humano por
+tecnologia, uma das alternativas que a pauta da orientação listava
+contra o avaliador único (Nanz et al. 2013); em 2026-11-19, o autor
+deixou a limitação como está, sem revisão externa (tcc-y4q, nota da
+data). Ela não mitiga o avaliador único e vai à declaração de uso de
 IA, o Apêndice B (tcc-r05g). A única camada com
 um programador humano é a reimplementação do autor (tcc-dnl1). Diga
 isso no relatório da lente, numa linha, para que nenhum leitor do

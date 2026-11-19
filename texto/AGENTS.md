@@ -229,7 +229,7 @@ tira ou enfraquece um elo se pergunta antes.
   atribuição marca a opinião da fonte: propor ao autor, com as duas
   versões. A metodologia fica no presente por escolha do autor, contra
   o pretérito que a `escrita-academica` recomenda, até a reunião com o
-  orientador (tcc-y4q, item 6).
+  orientador (tcc-ygda, item 4).
 - "o quê" e "o como" (a regra está na raiz): Hudak (1989, p. 361)
   distingue as duas pelo estado: a linguagem imperativa tem um estado
   implícito que os comandos alteram, e por isso costuma fixar a ordem em
