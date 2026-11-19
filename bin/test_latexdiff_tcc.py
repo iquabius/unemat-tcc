@@ -1843,7 +1843,7 @@ DEZ_LINHAS = "".join(f"let x{k} = {k};\n" for k in range(1, 11))
 # g(i) entra (o +).
 LACO_ANTES = "for (let i = 0; i < n; i++) {\n  f(i);\n  h(i);\n}\n"
 LACO_DEPOIS = "for (let i = 0; i < n; i++) {\n    f(i);\n  g(i);\n}\n"
-SINAIS = "-+‹›"
+SINAIS = "−+‹›"
 
 
 def tres_listagens(nova):
@@ -1974,7 +1974,8 @@ class NumerosComoOsDoLatexdiff(unittest.TestCase):
                     sinais.append(c)
                     self.assertEqual(max(cor), 0, w)
         self.assertGreaterEqual(digitos, 17)
-        self.assertEqual(sorted(sinais), sorted("›-+++"))
+        # O da apagada é o sinal de menos (U+2212), e não o hífen.
+        self.assertEqual(sorted(sinais), sorted("›−+++"))
 
     def test_borda_na_cor_e_na_espessura(self):
         # A borda da normal e a da comparada, no 7C99B6 do bordadocodigo:

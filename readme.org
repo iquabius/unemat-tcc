@@ -513,9 +513,9 @@
    que mudou sairia sem marca, com a nova inteira e a velha num
    comentário do =.tex=; o =bin/listagem-no-latexdiff.py= troca as duas
    por uma listagem só, linha a linha, com o número de antes, o de
-   depois e o sinal, a linha apagada no fundo vermelho, com o "-", e a
-   acrescentada no verde, com o "+", cada uma na própria caixa
-   tracejada, da cor do lado. A linha que só mudou de recuo sai uma vez,
+   depois e o sinal, a linha apagada no fundo vermelho, com o sinal de
+   menos (−), e a acrescentada no verde, com o "+", cada uma na própria
+   caixa tracejada, da cor do lado. A linha que só mudou de recuo sai uma vez,
    com o recuo novo, o ‹ ou o › na coluna do sinal (o < ou o > na
    codificação sem o glifo) e uma faixa no começo da linha, também na
    própria caixa tracejada, mas sem a borda esquerda, vermelha quando o

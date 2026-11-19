@@ -301,10 +301,18 @@ PREAMBULO = r"""%DIF LISTAGENS ALTERADAS (bin/listagem-no-latexdiff.py)
   \ifcsname\f@encoding\string#1\endcsname#1\else#2\fi}
 \newcommand\DIFlstrecuomenos{\DIFlst@seglifo\guilsinglleft<}
 \newcommand\DIFlstrecuomais{\DIFlst@seglifo\guilsinglright>}
+% O sinal da linha apagada sai como o sinal de menos (U+2212), da largura
+% do traço do +, como na comparação do Cursor, e não como o hífen, mais
+% curto (pedido do autor de 2026-11-18); o \textminus vem do TS1 no
+% pdflatex e do TU no LuaLaTeX. O argumento continua "-".
+\def\DIFlst@hifen{-}
+\newcommand\DIFlst@mostrasinal[1]{%
+  \def\DIFlst@estesinal{#1}%
+  \ifx\DIFlst@estesinal\DIFlst@hifen\textminus\else#1\fi}
 \newcommand\DIFlst@colunas[3]{%
   \makebox[\DIFlst@col][r]{\color{numerodalinha}#1}\kern\DIFlst@sinallarg
   \makebox[\DIFlst@col][r]{\color{numerodalinha}#2}%
-  \makebox[\DIFlst@sinallarg][l]{#3}}
+  \makebox[\DIFlst@sinallarg][l]{\DIFlst@mostrasinal{#3}}}
 % Linha #1 da listagem: número de antes, de depois, o sinal à mostra (o
 % "-", o "+", o ‹ ou o › da linha que só mudou de recuo, ou nada), o
 % código do lado da linha (45 na apagada, 43 na acrescentada, 32 na
@@ -545,7 +553,7 @@ PREAMBULO = r"""%DIF LISTAGENS ALTERADAS (bin/listagem-no-latexdiff.py)
   \def\DIFlst@strut{{\def\FancyVerbBackgroundColor{fundodocodigo}\FV@bgcolorstrut}}%
   \renewcommand\DIFlst@colunas[3]{%
     \makebox[\DIFlst@col][r]{\color{numerodalinha}##1##2}%
-    \makebox[\DIFlst@sinallarg][l]{##3}}}
+    \makebox[\DIFlst@sinallarg][l]{\DIFlst@mostrasinal{##3}}}}
 % A listagem apagada: a aba "listagem apagada", como a da figura
 % apagada.
 \newcommand\DIFlstapagada[1]{%
