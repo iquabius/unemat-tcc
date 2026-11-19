@@ -192,7 +192,10 @@ Em `docs/processo/`, o projeto e as ferramentas:
   https://gitlab.com/fernandodsf/TCC, e os ajustes à ABNT de 2026;
 - `decisoes-dos-filtros-do-latexdiff.md` (Referência): que decisões dos
   filtros do latexdiff em `bin/` saem do `.tex` velho ou do novo, e
-  como se casa a posição da saída com a da fonte.
+  como se casa a posição da saída com a da fonte;
+- `tempo-da-compilacao.md` (Referência): onde vai o tempo da primeira
+  compilação numa worktree e do PDF do latexdiff ao vivo, etapa por
+  etapa, e o que se escolheu para encurtá-lo.
 
 Registros da avaliação: `docs/avaliacao/<rodada>-<interface>/`.
 Decisões: `docs/adr/`.
