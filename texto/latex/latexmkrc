@@ -55,4 +55,13 @@ $aux_dir = '../pdf/auxiliares';
 # (medido em 2026-11-18, docs/processo/tempo-da-compilacao.md). Quem
 # quer vigiar passa -pvc depois do -r, que o leria por cima dele.
 $preview_continuous_mode = 0;
+
+# O biblatex marca no .run.xml, em active="1" e active="0", se ainda pede
+# uma passada; a troca do 1 pelo 0 na passada que atende o pedido fazia o
+# latexmk rodar mais uma, com o .aux igual. A linha que abre o pedido,
+# com só o pacote, a prioridade e a marca, fica fora da conta de mudança
+# dos .xml (neste documento, só o .run.xml); o resto do arquivo, como os
+# arquivos e as opções que o biber recebe, ainda conta.
+$hash_calc_ignore_pattern{'xml'} =
+  '^\s*<(?:internal|external) package="[^"]*" priority="\d+" active="[01]">\s*$';
 1;
