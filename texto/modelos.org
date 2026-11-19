@@ -662,12 +662,13 @@ trabalhos relacionados.
   O =filter= e o =map= não alteram a lista sobre a qual são chamados
   [[cite:ecma2015][seção 22.1.3.7 e 22.1.3.15]]: o par dos preços cria uma lista
   nova e deixa a antiga como estava.
-  No Código [[ref:code:carrinho-classe]], o método =concatenar= altera no lugar
-  a lista do objeto, porque o =push= acrescenta o preço ao fim dela
+  No Código [[ref:code:carrinho-classe]], o método =adicionar= altera no lugar a
+  lista do objeto, porque o =push= acrescenta o preço ao fim dela
   [[cite:ecma2015][seção 22.1.3.17]].
-  No Código [[ref:code:carrinho-copia]], a função =concatenar= devolve outra
-  lista, que o literal entre colchetes cria com os itens da antiga e o preço
-  [[cite:ecma2015][seção 12.2.5.3]], e a lista recebida não muda.
+  No Código [[ref:code:carrinho-copia]], a função =adicionar= devolve outro
+  carrinho: o literal entre chaves cria um objeto novo, e o literal entre
+  colchetes, uma lista nova com os itens do antigo e o preço
+  [[cite:ecma2015][seções 12.2.6.8 e 12.2.5.3]]; o carrinho recebido não muda.
   É a diferença que [[textcite:kiss2014][p. 46]] encontrou entre as duas
   soluções de um mesmo problema: na orientada a objetos, o círculo selecionado
   se altera no lugar; na funcional, a lista se troca por uma cópia.

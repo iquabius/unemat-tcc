@@ -168,7 +168,7 @@
   callbackfn” não pesa no par, cujos callbacks não alteram a lista.
 - Conferido: 2026-11-15.
 * [[file:../modelos.org::O =filter= e o =map= não alteram][modelos: O filter e o map não alteram]], seção 22.1.3.17 (o push altera no lugar)
-- Frase: “No Código carrinho-classe, o método =concatenar= altera no lugar
+- Frase: “No Código carrinho-classe, o método =adicionar= altera no lugar
   a lista do objeto, porque o =push= acrescenta o preço ao fim dela (Ecma
   International, 2015, seção 22.1.3.17).”
 - Trecho: “The arguments are appended to the end of the array, in the
@@ -176,19 +176,30 @@
 - Lido em: =acervo/ecma2015-ecmascript-2015-spec.pdf=, p. 413 impressa.
 - Conferido: 2026-11-15.
 * [[file:../modelos.org::O =filter= e o =map= não alteram][modelos: O filter e o map não alteram]], seção 12.2.5.3 (o literal cria outra lista)
-- Frase: “No Código carrinho-copia, a função =concatenar= devolve outra
-  lista, que o literal entre colchetes cria com os itens da antiga e o
-  preço (Ecma International, 2015, seção 12.2.5.3), e a lista recebida não
-  muda.”
+- Frase: “No Código carrinho-copia, a função =adicionar= devolve outro
+  carrinho: o literal entre chaves cria um objeto novo, e o literal entre
+  colchetes, uma lista nova com os itens do antigo e o preço (Ecma
+  International, 2015, seções 12.2.6.8 e 12.2.5.3); o carrinho recebido
+  não muda.”
 - Trecho: “ArrayLiteral : [ ElementList ] 1. Let array be ArrayCreate(0).
   2. Let len be the result of performing ArrayAccumulation for ElementList
   with arguments array and 0. [...] 6. Return array.” (seção 12.2.5.3,
   “Runtime Semantics: Evaluation”)
 - Lido em: =acervo/ecma2015-ecmascript-2015-spec.pdf=, p. 143-144
   impressas.
-- Observação: o =...xs= é um SpreadElement do ElementList; que a lista
-  recebida não muda é leitura do código, que só a lê.
-- Conferido: 2026-11-15.
+- Observação: o =...carrinho.itens= é um SpreadElement do ElementList;
+  que o carrinho recebido não muda é leitura do código, que só o lê.
+- Conferido: 2026-11-15; de novo, com o tipo Carrinho, em 2026-11-19.
+* [[file:../modelos.org::O =filter= e o =map= não alteram][modelos: O filter e o map não alteram]], seção 12.2.6.8 (o literal cria outro objeto)
+- Frase: “No Código carrinho-copia, a função =adicionar= devolve outro
+  carrinho: o literal entre chaves cria um objeto novo [...] (Ecma
+  International, 2015, seções 12.2.6.8 e 12.2.5.3)”
+- Trecho: “ObjectLiteral : { PropertyDefinitionList } [...] 1. Let obj be
+  ObjectCreate(%ObjectPrototype%). [...] 4. Return obj.” (seção 12.2.6.8,
+  “Runtime Semantics: Evaluation”)
+- Lido em: =acervo/ecma2015-ecmascript-2015-spec.pdf=, p. 147 impressa
+  (p. 167 do PDF).
+- Conferido: 2026-11-19.
 
 * [[file:../modelos.org::Os três se encadeiam,][modelos: Os três se encadeiam,]], seção 22.1.3.7 e 22.1.3.15 (cada passo recebe a lista nova)
 - Frase: “[...] o =map= calcula o desconto de cada um e o =reduce=
