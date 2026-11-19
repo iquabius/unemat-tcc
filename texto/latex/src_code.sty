@@ -113,6 +113,54 @@
   bgcolor=none,
 }
 
+% Duas listagens lado a lado num Código só, como (a) e (b), cada uma com o
+% título em cima, alinhado à beira de fora da borda (escolhas do autor
+% de 2026-11-18, sobre o protótipo das variantes):
+%
+%   \begin{listing}[htbp]
+%   \caption{\label{code:contador}O Contador.}
+%   \begin{ladoalado}[2]
+%   \colunadecodigo[code:contador-wc]{Web Component}
+%   \begin{minted}[]{typescript} ... \end{minted}
+%   \colunadecodigo[code:contador-react]{React}
+%   \begin{minted}[]{tsx} ... \end{minted}
+%   \end{ladoalado}
+%   \fonte{elaborado pelo autor.}
+%   \end{listing}
+%
+% Os números da coluna da esquerda ficam na margem, como os de toda
+% listagem, e os da direita, no vão entre as colunas. O vão cabe os da
+% listagem do latexdiff (bin/listagem-no-latexdiff.py), mais largos: as
+% duas colunas de números, cada uma com os algarismos que o argumento
+% opcional diz (2, até a linha 99), o caractere entre elas, o do sinal e
+% o numbersep, mais 6pt entre a borda da esquerda e eles. As colunas têm
+% a mesma largura com e sem o latexdiff, e a linha longa quebra nos
+% mesmos pontos nos dois PDFs. O rótulo opcional da coluna leva o
+% \ref ao "N(a)" do Código, e as âncoras das linhas, ao \listagemalvo.
+\newlength{\ladoalado@vao}
+\newlength{\ladoalado@col}
+\newcounter{colunadecodigo}
+\newenvironment{ladoalado}[1][2]{%
+  % Os números um ponto abaixo do fontsize do \setminted (\footnotesize).
+  \settowidth{\@tempdima}{\footnotesize\ttfamily\numerodalinhatamanho 0}%
+  \setlength{\ladoalado@vao}{\dimexpr\@tempdima*\numexpr2*#1+2\relax
+    +2pt+6pt\relax}% o numbersep do \setminted e o respiro
+  \setlength{\ladoalado@col}{\dimexpr(\linewidth-\ladoalado@vao)/2\relax}%
+  \setcounter{colunadecodigo}{0}%
+  \par\noindent\ignorespaces}{%
+  \end{minipage}\par}
+\newcommand{\colunadecodigo}[2][]{%
+  \ifnum\value{colunadecodigo}>0
+    \end{minipage}\hspace{\ladoalado@vao}%
+  \fi
+  \stepcounter{colunadecodigo}%
+  \begin{minipage}[t]{\ladoalado@col}%
+  {\small(\alph{colunadecodigo})~#2\par}\vspace{3pt}%
+  \ifx\relax#1\relax\else
+    \edef\@currentlabel{\thelisting(\alph{colunadecodigo})}\label{#1}%
+  \fi
+  \ignorespaces}
+
 \SetupFloatingEnvironment{listing}{
   name=Código,
   listname=Lista de Códigos de Programas,

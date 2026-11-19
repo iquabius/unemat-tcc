@@ -254,7 +254,11 @@ MOLDURA = r"""%DIF MOLDURA (bin/figura-no-latexdiff.py)
     outer sep=0pt,
     font=\linespread{1}\scriptsize\fontfamily{lmss}\fontseries{sbc}\selectfont,
     align=left},
+  DIFmolduraabalado/.style={},
 }
+\expandafter\ifx\csname ifDIFmolduraabaesquerda\endcsname\relax
+  \expandafter\newif\csname ifDIFmolduraabaesquerda\endcsname
+\fi
 % O rótulo numa aba da cor da borda, com o texto em branco, no
 % semi-negrito condensado (sbc) da Latin Modern Sans, e não na sem
 % serifa do documento: a Heros do texto/latex/tcc.tex só tem a regular
@@ -274,8 +278,15 @@ MOLDURA = r"""%DIF MOLDURA (bin/figura-no-latexdiff.py)
 % texto por cima do fundo. Depois do \DIFmovida, a aba diz o rótulo
 % dele, e não o #3, marca o lugar com a âncora e o \label do lado e leva
 % o link ao outro lado, numa caixa do tamanho da aba, sem a borda do
-% hyperref.
+% hyperref. Com o \ifDIFmolduraabaesquerda, a aba vai à esquerda de #1,
+% que é o canto de cima à direita dela, na margem esquerda, ligada à
+% moldura por um traço da espessura dela que sai desse canto para a
+% direita: os dois cantos de fora e o de baixo à direita arredondados, e
+% o de cima à direita, côncavo, fundido ao traço, como o de baixo da aba
+% da direita se funde à moldura (a coluna da esquerda de um par lado a
+% lado, bin/listagem-no-latexdiff.py, escolhas do autor de 2026-11-18).
 \providecommand{\DIFmolduraaba}[3]{\begin{scope}[overlay]%
+  \ifDIFmolduraabaesquerda\tikzset{DIFmolduraabalado/.style={anchor=north east}}\fi
   \ifx\DIFmolduraabaaqui\empty
     \def\DIFmolduraabaconteudo{\DIFmolduraabalinhas{#3}}%
     \let\DIFmolduraabamedida\DIFmolduraabaconteudo
@@ -285,7 +296,20 @@ MOLDURA = r"""%DIF MOLDURA (bin/figura-no-latexdiff.py)
     \def\DIFmolduraabamedida{\BeginAccSupp{ActualText={}}%
       \DIFmolduraabalinhas{\DIFmovidatexto}\EndAccSupp{}}%
   \fi
-  \path #1 node[DIFmolduraaba, text opacity=0] (DIFaba) {\DIFmolduraabamedida};
+  \path #1 node[DIFmolduraaba, DIFmolduraabalado, text opacity=0] (DIFaba)
+    {\DIFmolduraabamedida};
+  \ifDIFmolduraabaesquerda
+  \fill[#2] ([xshift=1.5pt]DIFaba.north west)
+    arc[start angle=90, end angle=180, radius=1.5pt]
+    -- ([yshift=1.5pt]DIFaba.south west)
+    arc[start angle=180, end angle=270, radius=1.5pt]
+    -- ([xshift=-1.5pt]DIFaba.south east)
+    arc[start angle=270, end angle=360, radius=1.5pt]
+    -- ([yshift=-\DIFmolduraespessura-1.5pt]DIFaba.north east)
+    arc[start angle=180, end angle=90, radius=1.5pt]
+    -- ([xshift=1.5pt]DIFaba.north east)
+    -- cycle;
+  \else
   \fill[#2] ([xshift=-\DIFmolduraespessura]DIFaba.north west)
     -- ([xshift=-1.5pt]DIFaba.north east)
     arc[start angle=90, end angle=0, radius=1.5pt]
@@ -295,7 +319,8 @@ MOLDURA = r"""%DIF MOLDURA (bin/figura-no-latexdiff.py)
     arc[start angle=90, end angle=180, radius=1.5pt]
     -- ([xshift=-\DIFmolduraespessura,yshift=-1.5pt]DIFaba.south west)
     -- cycle;
-  \path #1 node[DIFmolduraaba, text=white] {\DIFmolduraabaconteudo};
+  \fi
+  \path #1 node[DIFmolduraaba, DIFmolduraabalado, text=white] {\DIFmolduraabaconteudo};
   \ifx\DIFmolduraabaaqui\empty\else
     \path #1 node[inner sep=0pt]
       {\hypertarget{\DIFmolduraabaaqui}{}\label{\DIFmolduraabaaqui}};

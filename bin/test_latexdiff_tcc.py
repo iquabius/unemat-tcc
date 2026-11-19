@@ -1682,16 +1682,23 @@ def quebras_fora_do_lugar(linhas):
     return fora
 
 
-def tres_floats(conteudo, preambulo=""):
+def tres_floats(conteudo, preambulo="", par=False):
     """Um documento da unemat-comp.cls com a figura, o código e a tabela,
     cada um com a legenda e a fonte; sem o conteúdo, só as legendas e as
     fontes, que o latexdiff não marca quando o conteúdo entra. O
     preâmbulo vai antes do \\begin{document}. O código tem uma linha
-    mais larga que a moldura, que quebra."""
+    mais larga que a moldura, que quebra. Com o par, o código vai na
+    coluna da direita de um ladoalado (texto/latex/src_code.sty), e a da
+    esquerda leva uma linha só; sem o conteúdo, as duas colunas ficam
+    vazias."""
     figura = ("\\begin{tikzpicture}\\draw (0,0) rectangle (3,1.5);\\end{tikzpicture}\n"
               if conteudo else "")
     codigo = ("\\begin{minted}[]{js}\nfor (let i = 0; i < n; i++) {\n  f(i);\n"
               f"  {LINHA_LONGA}\n}}\n\\end{{minted}}\n" if conteudo else "")
+    if par:
+        esquerda = "\\begin{minted}[]{js}\nlet a = 1;\n\\end{minted}\n" if conteudo else ""
+        codigo = ("\\begin{ladoalado}\n\\colunadecodigo{Esquerda}\n" + esquerda
+                  + "\\colunadecodigo{Direita}\n" + codigo + "\\end{ladoalado}\n")
     tabela = ("\\begin{tabular}{ll}\n\\hline\nModelo & Exemplo \\\\\n\\hline\n"
               "Imperativo & for \\\\\n\\hline\n\\end{tabular}\n" if conteudo else "")
     return ("\\documentclass[relatorio]{unemat-comp}\n"
@@ -1718,14 +1725,17 @@ class MesmaAlturaComESemOLatexdiff(unittest.TestCase):
     da linha, e não é da moldura."""
 
     PREAMBULO = ""
+    PAR = False
 
     @classmethod
     def setUpClass(cls):
         tmp = tempfile.TemporaryDirectory()
         cls.addClassCleanup(tmp.cleanup)
         cls.dir = Path(tmp.name)
-        (cls.dir / "velho.tex").write_text(tres_floats(False, cls.PREAMBULO), encoding="utf-8")
-        (cls.dir / "novo.tex").write_text(tres_floats(True, cls.PREAMBULO), encoding="utf-8")
+        (cls.dir / "velho.tex").write_text(tres_floats(False, cls.PREAMBULO, cls.PAR),
+                                           encoding="utf-8")
+        (cls.dir / "novo.tex").write_text(tres_floats(True, cls.PREAMBULO, cls.PAR),
+                                          encoding="utf-8")
 
     def palavras(self, nome, motor):
         """As palavras do PDF compilado, em ordem de leitura, com a
@@ -1785,7 +1795,7 @@ class MesmaAlturaComESemOLatexdiff(unittest.TestCase):
                       "\\DIFmolduradatabela{DIFmolduranova}{tabela nova}"):
             self.assertIn(marca, texto)
         (self.dir / f"diff-{motor}.tex").write_text(latexdiff.stdout, encoding="utf-8")
-        (self.dir / f"novo-{motor}.tex").write_text(tres_floats(True, self.PREAMBULO),
+        (self.dir / f"novo-{motor}.tex").write_text(tres_floats(True, self.PREAMBULO, self.PAR),
                                                      encoding="utf-8")
         palavras_sem = self.palavras(f"novo-{motor}", motor)
         palavras_com = self.palavras(f"diff-{motor}", motor)
@@ -1836,6 +1846,39 @@ class MesmaAlturaComOutraReguaDoFundo(MesmaAlturaComESemOLatexdiff):
 
     PREAMBULO = ("\\fvset{bgcolorboxoverlap=0pt}\n"
                  "\\setminted{bgcolorvphantom=\\vphantom{\\rule{0pt}{2em}}}\n")
+
+
+class MesmaAlturaNoParLadoALado(MesmaAlturaComESemOLatexdiff):
+    """A mesma altura com as listagens novas nas duas colunas de um par
+    lado a lado (o ladoalado do texto/latex/src_code.sty): a coluna tem a
+    mesma largura nos dois PDFs, e a linha longa da coluna da direita
+    quebra nos mesmos pontos (escolha do autor de 2026-11-18)."""
+
+    PAR = True
+
+    def test_aba_da_coluna_da_esquerda_na_margem(self):
+        # A aba "listagem nova" da coluna da esquerda vai à margem
+        # esquerda, antes dos números dela, e não ao vão entre as colunas,
+        # onde cobria os números da direita; a da direita fica na margem
+        # direita, depois do código (escolha do autor de 2026-11-18).
+        latexdiff = subprocess.run(
+            HOST + [str(SCRIPT), str(self.dir / "velho.tex"), str(self.dir / "novo.tex"),
+                    "lualatex"],
+            capture_output=True, text=True)
+        self.assertEqual(latexdiff.returncode, 0, latexdiff.stderr)
+        (self.dir / "abas.tex").write_text(latexdiff.stdout, encoding="utf-8")
+        self.palavras("abas", "lualatex")
+        html = subprocess.run(["pdftotext", "-bbox", str(self.dir / "abas.pdf"), "-"],
+                              capture_output=True, text=True, check=True).stdout
+        caixas = [(float(x0), float(y0), float(x1), w) for x0, y0, x1, w in re.findall(
+            r'<word xMin="([\d.]+)" yMin="([\d.]+)" xMax="([\d.]+)"[^>]*>([^<]*)</word>', html)]
+        let = next(c for c in caixas if c[3] == "let")
+        numero = next(c for c in caixas if c[3] == "1+" and abs(c[1] - let[1]) < 3)
+        direita = next(c for c in caixas if c[3] == "for")
+        abas = sorted(c for c in caixas if c[3] == "listagem")
+        self.assertEqual(len(abas), 2, abas)
+        self.assertLess(abas[0][2], numero[0])
+        self.assertGreater(abas[1][0], direita[0])
 
 
 DEZ_LINHAS = "".join(f"let x{k} = {k};\n" for k in range(1, 11))

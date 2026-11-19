@@ -460,10 +460,25 @@ PREAMBULO = r"""%DIF LISTAGENS ALTERADAS (bin/listagem-no-latexdiff.py)
           -- (\DIFlst@dir,\DIFlst@topo);
       \fi
       % A aba da listagem sem par, no canto de fora da primeira caixa; a
-      % que continua na outra página abre sem ela.
+      % que continua na outra página abre sem ela. Na coluna da esquerda
+      % de um par lado a lado, o canto da direita fica no vão entre as
+      % colunas, e a aba cobriria os números e o código da outra: ela vai
+      % à margem esquerda, antes dos números, ligada à moldura por um
+      % traço cheio da cor dela, na altura da linha de cima (escolhas do
+      % autor de 2026-11-18).
       \ifDIFlst@abapendente
-        \DIFmolduraaba{(\dimexpr\DIFlst@dir+\DIFmolduraespessura/2\relax,\dimexpr\DIFlst@topo+\DIFmolduraespessura/2\relax)}%
-          {\DIFlst@caixacor}{\DIFlst@rotulo}%
+        \ifnum\ifcsname c@colunadecodigo\endcsname\value{colunadecodigo}\else\z@\fi=\@ne
+          \DIFmolduraabaesquerdatrue
+          \DIFmolduraaba{(\dimexpr-\DIFlst@folga-\DIFlst@numsep-\DIFlst@col-\DIFlst@sinallarg-\DIFlst@numsep\relax,\dimexpr\DIFlst@topo+\DIFmolduraespessura/2\relax)}%
+            {\DIFlst@caixacor}{\DIFlst@rotulo}%
+          \DIFmolduraabaesquerdafalse
+          \draw[overlay,line width=\DIFmolduraespessura,draw=\DIFlst@caixacor]
+            (\dimexpr-\DIFlst@folga-\DIFlst@numsep-\DIFlst@col-\DIFlst@sinallarg-\DIFlst@numsep\relax,\DIFlst@topo)
+            -- (\DIFlst@esq,\DIFlst@topo);
+        \else
+          \DIFmolduraaba{(\dimexpr\DIFlst@dir+\DIFmolduraespessura/2\relax,\dimexpr\DIFlst@topo+\DIFmolduraespessura/2\relax)}%
+            {\DIFlst@caixacor}{\DIFlst@rotulo}%
+        \fi
         \global\DIFlst@abapendentefalse
       \fi}}%
   \fi
@@ -756,12 +771,35 @@ def colapsadas(linhas):
     return [l for i, l in enumerate(linhas) if l or not i or linhas[i - 1]]
 
 
+COLUNA = re.compile(r"\\colunadecodigo\b")
+
+
+def coluna_do_par(leitura, k):
+    """A ordem, de 0, da coluna do par lado a lado (o ladoalado do
+    texto/latex/src_code.sty) em que está a posição k, na versão velha:
+    quantos \\colunadecodigo, no código apagado ou no código fora de um
+    bloco acrescentado, há entre o começo do float mais de dentro e k,
+    menos um; None fora de uma coluna. O título mudado de uma coluna sai
+    duas vezes, o velho apagado e o novo acrescentado, e só o velho
+    conta."""
+    floats = [a for a in leitura.ambientes(sd.FLOAT) if a.inicio < k < a.fim]
+    if not floats:
+        return None
+    a = max(floats, key=lambda a: a.inicio)
+    colunas = sum(1 for m in COLUNA.finditer(leitura.tex, a.inicio, k)
+                  if leitura.comando(m.start(), apagado=True)
+                  and not leitura.literal_em(m.start())
+                  and not leitura.dentro(m.start(), m.end(), "add"))
+    return colunas - 1 if colunas else None
+
+
 def da_fonte(velhas, linguagem, velho, leitura, k):
     """As linhas da listagem velha como estão no .tex velho, ou velhas,
     as do comentário (velho_de()), quando não dá para achá-la lá. O
     minted de k está num float com um \\label só, e o .tex velho, em
     velho, tem um float só com ele (rotulo_do_float() e float_na_fonte()
-    do bin/saida_do_latexdiff.py), com um minted só, da mesma linguagem,
+    do bin/saida_do_latexdiff.py), com um minted só (no par lado a lado,
+    o minted da mesma coluna, coluna_do_par()), da mesma linguagem,
     cujas linhas, com cada sequência de vazias numa só, são as do
     comentário: o que muda é só a linha vazia que o latexdiff junta à de
     antes. O rótulo que passou a outra listagem fica com o comentário,
@@ -774,7 +812,12 @@ def da_fonte(velhas, linguagem, velho, leitura, k):
         return velhas
     minted = [n for n in achado.nos if n.tipo == "literal" and n.nome == "minted"]
     if len(minted) != 1:
-        return velhas
+        # O par lado a lado: a coluna de k é o minted de mesma ordem no
+        # float velho; o casamento das linhas abaixo confere a escolha.
+        coluna = coluna_do_par(leitura, k)
+        if coluna is None or coluna >= len(minted):
+            return velhas
+        minted = [minted[coluna]]
     m = MINTED.fullmatch(achado.tex, minted[0].inicio, minted[0].fim)
     if not m or m["lin"] != linguagem:
         return velhas

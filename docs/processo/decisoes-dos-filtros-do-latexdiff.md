@@ -120,7 +120,8 @@ O `bin/latexdiff-tcc.sh` passa ao `bin/listagem-no-latexdiff.py` e ao
 sem as mudanças dos passos `antes`. Os dois casam pelo `\label` do
 float (o `rotulo_do_float()` e o `float_na_fonte()` do
 `bin/saida_do_latexdiff.py`), e não pela ordem, o que dispensa achatar
-os `.tex`. O que acham só entra quando bate com o comentário: na
+os `.tex`; no par lado a lado, a listagem toma dentro do float o
+`minted` da mesma coluna (`coluna_do_par()`). O que acham só entra quando bate com o comentário: na
 listagem, as mesmas linhas salvo as vazias seguidas; na tabela, um
 tabular só no float, do mesmo ambiente e com a mesma primeira linha.
 Senão, fica o comentário, como antes. A tabela com `%DIFAUXCMD` que sai

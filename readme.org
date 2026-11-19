@@ -535,7 +535,9 @@
    figura, na tabela e na listagem sem par: a linha tracejada das linhas
    mudadas, verde no novo e vermelha no apagado, na largura da linha.
    Na listagem, ela vai da margem esquerda do texto à direita, com os
-   números fora, na margem da página; na figura, fica centrada no
+   números fora, na margem da página (na coluna de um par lado a lado,
+   de uma beira à outra da coluna, e os números da coluna da direita no
+   vão entre as colunas); na figura, fica centrada no
    desenho, e o desenho mais a folga dos dois lados, quando passa da
    linha, a alarga; na tabela, o =tabular= mais largo que a linha a
    alarga. O rótulo ("figura nova", "listagem apagada") vai numa aba da
@@ -544,7 +546,12 @@
    esquerda, na margem direita: a esquerda na linha da direita da
    moldura e o alto no alto dela, o canto da moldura reto e o encontro
    de baixo côncavo, como numa aba de pasta. Na margem, ela não cobre a
-   legenda longa; a caixa que continua noutra página abre sem ela. A
+   legenda longa; a caixa que continua noutra página abre sem ela. Na
+   coluna da esquerda de um par lado a lado, onde a margem direita é o
+   vão entre as colunas, a aba vai à margem esquerda, antes dos números,
+   ligada ao canto de cima da moldura por um traço cheio da cor dela: os
+   dois cantos de fora e o de baixo à direita arredondados, e o de cima à
+   direita fundido ao traço, côncavo (escolhas do autor de 2026-11-18). A
    ilustração nova toma a mesma altura que sem o =latexdiff=, com a
    legenda e a fonte nos mesmos lugares: a moldura e a aba flutuam por
    cima, e a da listagem fica no lugar do fundo e da borda do =minted=;
@@ -662,8 +669,9 @@
    (=docs/processo/decisoes-dos-filtros-do-latexdiff.md=); o
    =bin/listagem-no-latexdiff.py= e o =bin/tabela-no-latexdiff.py=
    procuram também no =.tex= velho, pelo =\label= do float, o que o
-   comentário do =latexdiff= perde da versão velha: as linhas vazias
-   seguidas da listagem apagada e da velha do par e, da tabela
+   comentário do =latexdiff= perde da versão velha (no par lado a lado,
+   a listagem escolhe no float o =minted= da mesma coluna): as linhas
+   vazias seguidas da listagem apagada e da velha do par e, da tabela
    apagada, o tabular com um =%DIFAUXCMD=; o que envolvia o tabular (um
    =\resizebox=, um =\small=) não volta.
 

@@ -702,6 +702,38 @@ class DaFonte(unittest.TestCase):
         self.assertNotIn("DIFlst@linha\\endcsname{11}{", sem)
         self.assertIn("DIFlst@linha\\endcsname{11}{10}", com)
 
+    def test_velha_da_coluna_de_um_par_lado_a_lado(self):
+        # O float do ladoalado tem dois minted: a velha da coluna (b) é o
+        # segundo do float velho.
+        abre = ("\\begin{ladoalado}[2]\n\\colunadecodigo[code:a]{Antes}\n"
+                "\\begin{minted}[]{html}\n<p>a</p>\n\\end{minted}\n"
+                "\\colunadecodigo[code:b]{Depois}\n")
+        legenda = "\\caption{\\label{code:relogio}O relógio.}\n"
+        par = (PAR.replace("%DIFDELCMD <       let n = 0;\n%DIFDELCMD <\n",
+                           "%DIFDELCMD <       let n = 0;\n%DIFDELCMD < \n\n")
+                  .replace(legenda, legenda + abre)
+                  .replace("\\DIFaddend {\\centering", "\\DIFaddend \\end{ladoalado}\n{\\centering"))
+        velho = self.velho(
+            "\\begin{listing}[htbp]\n" + legenda + abre
+            + "\\begin{minted}[]{html}\n<html>\n  <script>\n"
+            "    function loader() {\n      let n = 0;\n\n\n      tick(n);\n"
+            "    }\n  </script>\n</html>\n\\end{minted}\n\\end{ladoalado}\n"
+            "\\end{listing}\n")
+        com = ld.listagens(DOC % par, self.pygments, velho)
+        self.assertIn("\\colunadecodigo[code:b]{Depois}", com)
+        self.assertIn("DIFlst@linha\\endcsname{11}{10}", com)
+        # Com o título da coluna (a) mudado, o latexdiff escreve o
+        # \colunadecodigo velho apagado e o novo: a coluna velha conta só o
+        # apagado, e a (b) continua a segunda.
+        mudado = par.replace(
+            "\\colunadecodigo[code:a]{Antes}\n",
+            "\\DIFdelbegin %DIFDELCMD < \\colunadecodigo[code:a]{Antes}\n"
+            "%DIFDELCMD < %%%\n\\DIFdelend \\DIFaddbegin \\colunadecodigo[code:a]{Antes, novo}\n"
+            "\\DIFaddend ", 1)
+        self.assertNotEqual(mudado, par)
+        com = ld.listagens(DOC % mudado, self.pygments, velho)
+        self.assertIn("DIFlst@linha\\endcsname{11}{10}", com)
+
 
 if __name__ == "__main__":
     unittest.main()
