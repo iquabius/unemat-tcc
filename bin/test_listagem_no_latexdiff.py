@@ -106,6 +106,10 @@ class Listagens(unittest.TestCase):
         corpo = saida.split("\\begin{document}")[1]
         self.assertIn("\\def\\listagemalvo{code:relogio}%", corpo)
         self.assertIn("\\DIFlstinicio{DIFlst1}%", corpo)
+        # A coluna dos números cabe os algarismos do maior deles, o 9 de
+        # antes: um algarismo, embora a listagem tenha dez linhas.
+        self.assertIn("\\DIFlstinicio{DIFlst1}%\n\\csname DIFlst@medir\\endcsname{0}%",
+                      corpo)
         # O let e o tick, com o recuo menor, saem uma vez, com a faixa; a
         # linha em branco é comum aos dois lados, sem faixa. As duas com a
         # faixa levam o sinal do recuo menor, e a em branco, nenhum.

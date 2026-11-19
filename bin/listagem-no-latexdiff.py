@@ -281,16 +281,23 @@ PREAMBULO = r"""%DIF LISTAGENS ALTERADAS (bin/listagem-no-latexdiff.py)
 % como os do minted sem a xleftmargin, na fonte do código, como na
 % comparação do Cursor (pedido do autor de 2026-11-17), um ponto menores
 % que ele, como os do texto/latex/src_code.sty (escolha do autor de
-% 2026-11-18). A coluna de cada número cabe três algarismos, e a do
-% sinal, um caractere; as duas colunas de números encostam os números à
+% 2026-11-18). A coluna de cada número cabe os algarismos do maior
+% número da listagem (o argumento do \DIFlst@medir), e a do sinal, um
+% caractere; as duas colunas de números encostam os números à
 % direita, com um caractere entre elas, e o sinal vem na coluna logo
 % depois da do número de depois. As larguras se medem no \DIFlst@fonte,
 % sobre o tamanho do código, que o \DIFlst@opcoesdocodigo põe no
 % \FV@FontSize.
 \def\DIFlst@fonte{\ttfamily\upshape\mdseries
   \fontsize{\strip@pt\dimexpr\f@size pt-1pt\relax}{\f@baselineskip}\selectfont}
-\newcommand\DIFlst@medir{%
-  \settowidth\DIFlst@col{\FV@FontSize\DIFlst@fonte 000}%
+% A coluna de cada número cabe os algarismos do maior número da
+% listagem, que o verbatim() passa ao \DIFlst@medir depois do
+% \DIFlstinicio, quando o tamanho do código já está no \FV@FontSize (00
+% até a linha 99): no par lado a lado, os números da coluna da direita
+% ficam no vão entre as colunas, e cada algarismo a mais sai da largura
+% do código (escolha do autor de 2026-11-18).
+\newcommand\DIFlst@medir[1]{%
+  \settowidth\DIFlst@col{\FV@FontSize\DIFlst@fonte #1}%
   \settowidth\DIFlst@sinallarg{\FV@FontSize\DIFlst@fonte +}}
 % O sinal da linha que só mudou de recuo, na coluna do sinal: o código
 % foi para a esquerda (‹) ou para a direita (›). Sem ele, a direção
@@ -469,7 +476,6 @@ PREAMBULO = r"""%DIF LISTAGENS ALTERADAS (bin/listagem-no-latexdiff.py)
 \newcommand\DIFlstinicio[1]{%
   \def\DIFlst@nome{#1}%
   \DIFlst@opcoesdocodigo
-  \DIFlst@medir
   \ifDIFlst@unica
     % A listagem sem par: acima da primeira linha, a folga do fundo do
     % minted (\setminted do texto/latex/src_code.sty) mais a borda do
@@ -859,6 +865,10 @@ def verbatim(nome, linhas, tok_velho, tok_novo, formatador, alvo=None,
     if alvo is not None:
         partes.append(f"\\def\\listagemalvo{{{alvo}}}%")
     partes.append(f"\\{inicio}{{{nome}}}%")
+    # A coluna dos números, do tamanho do maior deles.
+    algarismos = max((len(n) for antes, depois, *_ in linhas for n in (antes, depois)),
+                     default=1)
+    partes.append(f"\\csname DIFlst@medir\\endcsname{{{'0' * algarismos}}}%")
     codigo = []
     for k, (antes, depois, sinal, i, j, trechos, sentido) in enumerate(linhas, 1):
         marca = sinal.strip() or RECUO.get(sentido, "")
