@@ -193,11 +193,9 @@ implementação imperativa, mais fácil de depurar [[cite:ramson2024][p. 2]].
 
   O delineamento tem limitações em quatro pontos, que a seção ref:sec:limitacoes
   discute com as fontes.
-  @@latex:\realce{@@Como a avaliação cabe ao autor, nenhum outro avaliador
-  confere as
-  posições@@latex:}\notapergunta[acima=3.5cm,list,prepend,caption={\textbf{3. Avaliador único}}]{o texto só declara o risco. \textbf{Entra um avaliador externo}, que aplique duas DCs a parte das implementações para comparar as leituras? \textbf{Conhece alguém} que revise o código de uma tecnologia ou faça uma segunda análise de um par?}@@
-  em cada dimensão, e a familiaridade dele com as [[glspl:tecnologia]] é
-  desigual, maior com o React.
+  Como a avaliação cabe ao autor, nenhum outro avaliador confere as posições em
+  cada dimensão, e a familiaridade dele com as [[glspl:tecnologia]] é desigual,
+  maior com o React.
   O instrumento é analítico: aponta diferenças que convém testar depois com
   programadores [[cite:kiss2014][p. 103]].
   Para [[textcite:moody2009][p. 152]], as [[glspl:dc]] servem para descrever, e
