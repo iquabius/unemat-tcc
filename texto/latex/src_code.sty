@@ -42,7 +42,6 @@
 % \FV@FrameRule do \FV@SingleFrameLine do fancyvrb 4.6, que desenha as
 % duas linhas; se uma versão nova mudar esse interno, o
 % test_borda_na_cor_e_na_espessura do bin/test_latexdiff_tcc.py falha.
-\makeatletter
 \define@key{FV}{framerulealtoepe}{%
   \def\@tempa{#1}%
   \ifx\@tempa\FV@None
@@ -60,7 +59,6 @@
   \fi
   \FV@SingleFrameLine@SemAltoEPe{#1}%
   \endgroup}
-\makeatother
 \fvset{framerulealtoepe=.6pt} % o \DIFlst@bordaaltoepe do bin/listagem-no-latexdiff.py
 
 \setminted{
