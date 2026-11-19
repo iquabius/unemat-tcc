@@ -125,7 +125,9 @@ sobra vai à passada por bloco. As técnicas e as fontes estão em
 1. **Medida.** O corte serve para simplificar a leitura, sem meta de
    palavras (ADR 0023). Meça antes e depois com
    `metricas_texto.py --orcamento N`, que imprime palavras e fontes por
-   parágrafo; o N só ancora a tabela. Na introdução, rode também `--parte problema --parte objetivos --parte
+   trecho, com o § que o PDF imprime na margem, o mesmo que o autor
+   cita (a lista colada ao §16 sai como "16, lista", e o trecho que o
+   PDF não numera, como "rodapé" ou "sem §"); o N só ancora a tabela. Na introdução, rode também `--parte problema --parte objetivos --parte
    metodologia --parte justificativa` antes e depois: um ✓ que vira ⚠
    aponta um elo da cadeia que perdeu o marcador.
 2. **Mapa invertido** em `tmp/revisao/<data>-estrutura-<bloco>.md`,

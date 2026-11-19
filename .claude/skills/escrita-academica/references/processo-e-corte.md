@@ -265,12 +265,20 @@ da revisão frase a frase. Em resumo:
    frase se revisa no parágrafo em que vai ficar. Os sinais, na tabela do
    `--orcamento` e na leitura:
    - **O parágrafo curto ao lado de um longo** (⚖ na tabela: menos de 50
-     palavras ao lado de um de 120 ou mais). O curto pode ser um resto do
+     palavras ao lado de um de 120 ou mais; no Org, o § do PDF, com as
+     palavras dele somadas, e a marca vai na primeira linha da tabela que
+     o tem: o enunciado e a lista colada a ele contam juntos, o trecho que
+     junta dois § (o texto antes e depois de uma nota inline) se divide
+     entre eles, e o trecho sem §, como o rodapé, fica fora da
+     comparação). O curto pode ser um resto do
      corte que cabe no vizinho, ou o vizinho pode ter duas ideias, e a
      segunda ser o par do curto. O objetivo geral antes da lista de
      objetivos é curto por natureza: o sinal pede leitura.
    - **A mesma fonte ou a mesma ideia em dois parágrafos** (a lista
-     "Fontes em mais de um parágrafo" do script; a ideia, só na leitura).
+     "Fontes em mais de um parágrafo" do script, que no Org conta o
+     parágrafo do PDF: a fonte citada no §16 e na lista colada a ele, que
+     a tabela mostra numa linha própria, conta num parágrafo só, e o
+     rodapé não conta como parágrafo; a ideia, só na leitura).
      Páginas diferentes para elos diferentes ficam. A mesma afirmação
      duas vezes fica onde o elo precisa dela; a outra ocorrência sai ou
      vira a retomada de uma palavra ("a sequência que o callback parte").
@@ -279,7 +287,9 @@ da revisão frase a frase. Em resumo:
      responde. Abrir pelo caso é uma escolha que a skill aceita ("Concreto
      antes do abstrato", seção 4): pergunte ao autor em vez de mover.
    - **O parágrafo ⚑ com mais de uma ideia**: três fontes ou mais, cada
-     uma num elo diferente, costumam ser dois parágrafos.
+     uma num elo diferente, costumam ser dois parágrafos (no Org, as
+     fontes do § do PDF, contadas e marcadas como o ⚖: o enunciado e a
+     lista colada a ele somam).
 
    Os movimentos: fundir, dividir, mover a frase para o parágrafo da
    ideia dela e costurar, cada um com a releitura do passo 4. Depois do

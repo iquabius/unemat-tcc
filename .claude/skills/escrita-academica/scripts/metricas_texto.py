@@ -10,11 +10,47 @@ Uso: metricas_texto.py ARQUIVO [ARQUIVO...] [--max-palavras 35] [--max-frases-pa
 Remove a marcação, divide o texto em parágrafos e frases e relata, com arquivo:linha:
 frases longas, parágrafos longos, voz passiva analítica, nominalizações, expressões
 prolixas, valorativas ou vagas, "o mesmo" anafórico, todo "onde" do texto corrido
-(para conferir se indica lugar) e palavras repetidas no mesmo parágrafo. Com --orcamento [N], abre com uma tabela por parágrafo
-(palavras e fontes distintas) e o total contra N palavras, para a passada de corte, e
-marca o parágrafo curto ao lado de um longo e as fontes citadas em mais de um
-parágrafo, para o rebalanceamento que a fecha. As fontes se leem pelo
-chaves_citadas.py, como no auditar_bib.py, inclusive as do org-ref 3.
+(para conferir se indica lugar) e palavras repetidas no mesmo parágrafo.
+Com --orcamento [N], abre com uma tabela por trecho (palavras e fontes
+distintas) e o total contra N palavras, para a passada de corte, e
+marca o parágrafo curto ao lado de um longo e lista as fontes, para o
+rebalanceamento que a fecha. No Org, cada linha da tabela é um trecho do
+.org, cortado na linha em branco, no título, na definição de nota de
+rodapé, onde o PDF do TCC abre um parágrafo e onde muda o tipo do trecho
+(do enunciado para a lista colada a ele, que o PDF põe no mesmo §; as
+outras métricas cortam nos mesmos pontos, menos onde só muda o tipo), e
+o § dela, o que
+ele imprime na margem (paragrafos_org.py): 17, 2.3, "16, lista" na lista
+e "16, citação" no verse e no center que o PDF põe dentro do §16, "16,
+continuação" no texto colado depois deles, "1.1–1.2" no trecho que junta
+dois, como o texto antes e depois de uma nota inline no meio da linha,
+"rodapé" na definição de nota, "16, sem recuo" no parágrafo sem recuo, o
+tipo sozinho antes do primeiro § da seção, e "sem
+§" no trecho sem marca do paragrafos_org, como a subárvore COMMENT e o
+corpo da :ARCHIVE:, que o PDF não imprime (o corpo do comment, o export
+que o ox-latex não passa ao LaTeX e o LOGBOOK não saem na tabela). A
+caixa da nota inline não sai, porque a limpeza a apaga; da nota
+\\nota... com grupo aninhado (\\textsc{x}), sobra o texto depois do
+grupo, que sai como "16, nota" sozinho na linha e, no meio dela, conta
+no § de antes da nota. Nos
+outros formatos, o § é a ordem na tabela. No Org, o § do PDF sem
+palavras (a tikzpicture ou o \\ref{x} sozinhos no export latex) sai com
+0, e o que abre no meio da linha, depois de uma nota inline, fica no
+trecho dela ("1–2"); o total de parágrafos conta os § do PDF que a
+tabela cobre e diz à parte quantos trechos fora de um §
+a tabela tem, pelo tipo (como o rodapé e o sem §); o ⚖ compara os § do
+PDF, com as palavras de cada um somadas, também as do pedaço de um
+trecho que junta dois, e deixa o trecho sem § fora da comparação; o ⚑
+conta do mesmo jeito as fontes distintas de cada §, e as do trecho sem
+§ à parte. Cada fonte sai numa de duas listas: a das citadas em mais
+de um § do PDF, pelo do ponto da citação (a lista do §16 conta no §16),
+com o trecho sem § ao lado, sem contar; e a das de um parágrafo só ou de
+nenhum (a citada só no rodapé), com os lugares entre parênteses quando
+um deles é um trecho sem §. O mesmo arquivo passado duas vezes conta
+duas. As fontes se leem pelo chaves_citadas.py, como no auditar_bib.py,
+inclusive as do org-ref 3; no Org, fora do que sem_o_descartado() tira
+(o que o PDF descarta, como o comment, e o que não é citação, como o
+link no src) e da caixa da nota inline, que não é de nenhum §.
 Com --parte, troca o relatório geral pelas regras da parte, cada uma com a fonte:
 norma da NBR 6028 no resumo e heurísticas por palavra nas outras.
 As siglas do glossaries ([[gls:x]] no Org, \\gls{x} no LaTeX) contam como o PDF as
@@ -29,6 +65,7 @@ import sys
 from collections import Counter, namedtuple
 from pathlib import Path
 
+import paragrafos_org
 from chaves_citadas import chaves, citacoes
 
 # ---------------------------------------------------------------- remoção de marcação
@@ -76,6 +113,11 @@ def limpar_linha_tex(linha):
     s = re.sub(r"\\(?:ref|eqref|label|autoref|cref)\{[^}]*\}", " ", s)
     s = re.sub(r"\\textelp\{\}", "[...]", s)
     s = re.sub(r"\\(?:emph|textit|textbf|texttt|underline|enquote)\{([^}]*)\}", r"\1", s)
+    # o \begin com todos os argumentos, também com grupos dentro
+    # (\begin{tabular}{p{3cm}l})
+    while m := re.search(r"\\begin(?![a-zA-Z])", s):
+        fim = paragrafos_org._depois_dos_argumentos(s, m.end())[0]
+        s = s[:m.start()] + " " + s[fim:]
     s = re.sub(r"\\[a-zA-Z]+\*?(\[[^\]]*\])?(\{[^}]*\})?", " ", s)
     s = s.replace("~", " ").replace("{", "").replace("}", "")
     return s
@@ -105,6 +147,31 @@ def sem_todo(s):
         partes.append(s[i:m.start()] + " ")
         i = grupo(s, m.end() - 1)[1]
     return "".join(partes) + s[i:]
+
+
+# Cada ponto de Marca.meio, no texto que o --orcamento divide entre os §
+# (o divisas de linhas_de_texto()): um caractere de uso privado, que a
+# limpeza não toca e palavras() não conta.
+DIVISA = "\ue000"
+
+
+def sem_notas_quebradas(fonte):
+    """O .org com cada nota \\todo do @@latex:...@@ que quebra de linha
+    trocada por um espaço, mantidas as quebras: a limpeza, linha a linha,
+    não a acha inteira, e o texto dela entraria nos dois parágrafos."""
+    partes, pos = [], 0
+    for m in paragrafos_org.NOTA.finditer(fonte):
+        if m.group(1).startswith("#") or m.start() < pos:
+            continue
+        fim = grupo(fonte, m.end() - 1)[1]
+        nota = fonte[m.start():fim]
+        if (not fonte.startswith("@@", fim) or "\n" not in nota
+                or re.search(r"\n\s*\n", nota)):
+            continue
+        partes += [fonte[pos:m.start()], " ", "\n" * nota.count("\n")]
+        pos = fim + 2
+    partes.append(fonte[pos:])
+    return "".join(partes)
 
 
 def separar_notas_tex(fonte):
@@ -312,12 +379,50 @@ def expandir_siglas(fonte, org, entradas, apagar=False):
     return "\n".join(saida), sem_entrada
 
 
-def linhas_de_texto(caminho, siglas_apagadas=False):
-    """Gera (numero_linha, texto_limpo) ou (numero_linha, None) para quebras de parágrafo."""
+def _com_divisas(fonte, marcas):
+    """O .org com DIVISA em cada ponto de Marca.meio."""
+    linhas = fonte.split("\n")
+    for n, m in marcas.items():
+        if m.meio and n <= len(linhas):
+            l = linhas[n - 1]
+            for c, _ in sorted(m.meio, reverse=True):
+                l = l[:c] + DIVISA + l[c:]
+            linhas[n - 1] = l
+    return "\n".join(linhas)
+
+
+def linhas_de_texto(caminho, siglas_apagadas=False, marcas=None, divisas=False, vazios=False):
+    """Gera (numero_linha, texto_limpo) ou (numero_linha, None) para quebras
+    de parágrafo. No Org, a linha de um bloco export latex, a do
+    latex-environment da prosa e o #+LATEX: saem como texto
+    quando o paragrafos_org os marca, como o PDF os imprime, sem os
+    comandos que a limpeza apaga (a linha que só tem comandos, como o
+    \\LaTeX, o \\ref{x} ou a tikzpicture, não dá texto, e, com vazios, sai
+    como "" quando abre um § do PDF, para ele ter um trecho), e sem a nota
+    inline que quebra de linha (sem_notas_quebradas()); marcas é o
+    marcas_do_pdf() do arquivo, se já calculado. Com divisas, o texto leva
+    as DIVISAs de _com_divisas()."""
     ext = Path(caminho).suffix.lower()
     org = ext == ".org"
     tex = ext == ".tex"
     fonte = Path(caminho).read_text(encoding="utf-8")
+    if org and marcas is None:
+        marcas = paragrafos_org.marcas(fonte)
+    # As linhas do latex-environment da prosa, que saem como as do export
+    # latex.
+    latex = ({k for i, f in paragrafos_org.ambientes_crus(fonte.splitlines()).items()
+              for k in range(i, f + 1)} if org else set())
+    # O #+LATEX: que imprime, lido antes do corte das citações, que deixa
+    # vazio o #+LATEX: \cite{a}; e as linhas da gaveta de propriedades do
+    # título, que não sai (a :PROPERTIES: noutro lugar é gaveta comum).
+    brutas = fonte.splitlines()
+    chaves_latex = {n for n, l in enumerate(brutas, 1)
+                    if org and n in marcas
+                    and paragrafos_org.imprime(paragrafos_org.latex_da_chave(l.strip()) or "")}
+    gavetas = {k for n, l in enumerate(brutas, 1) if org and paragrafos_org.TITULO.match(l)
+               for k in paragrafos_org.gaveta_do_titulo(brutas, n)}
+    if org and divisas:
+        fonte = _com_divisas(fonte, marcas)
     fonte = expandir_siglas(fonte, org, glossario(caminho), siglas_apagadas)[0]
     notas = []
     if tex:
@@ -325,7 +430,19 @@ def linhas_de_texto(caminho, siglas_apagadas=False):
     # a linha que só tinha citação não fica em branco para quem separa os parágrafos;
     # o corte não muda o número das linhas, que o expandir_siglas já juntou com "\n"
     brancas = {n for n, l in enumerate(fonte.splitlines(), 1) if not l.strip()}
-    yield from _linhas(sem_citacoes(fonte), org, tex, brancas)
+    # A largura fixa (: x) e a régua (-----) se leem antes do corte das
+    # citações, que deixa ": a" no lugar de "[[cite:a][p. 2]]: a".
+    nao_prosa = {n for n, l in enumerate(fonte.splitlines(), 1)
+                 if org and (paragrafos_org.LARGURA_FIXA.match(l.strip())
+                             or paragrafos_org.REGUA.fullmatch(l.strip()))}
+    if org:   # depois das brancas: a linha só da nota não separa
+        fonte = sem_notas_quebradas(fonte)
+    # Com vazios, também a linha do rodapé, que pode ter só citações.
+    abrem = ({n for n, m in (marcas or {}).items()
+              if m.novo or m.meio or m.tipo == "rodapé"}
+             if org and vazios else set())
+    yield from _linhas(sem_citacoes(fonte), org, tex, brancas, nao_prosa,
+                       set(marcas or ()), abrem, latex, chaves_latex, gavetas)
     for linha, conteudo in notas:   # cada nota de rodapé é um parágrafo à parte
         yield linha, None
         for k, l in enumerate(sem_citacoes("\n".join(conteudo)).split("\n")):
@@ -335,32 +452,74 @@ def linhas_de_texto(caminho, siglas_apagadas=False):
         yield linha, None
 
 
-def _linhas(fonte, org, tex, brancas):
+def _linhas(fonte, org, tex, brancas, nao_prosa=frozenset(), com_marca=frozenset(),
+            abrem=frozenset(), latex=frozenset(), chaves_latex=frozenset(),
+            gavetas=frozenset()):
     em_bloco = False
     fim_bloco = None
+    exportado = False   # o bloco aberto é um export latex
     for n, bruta in enumerate(fonte.splitlines(), 1):
         l = bruta.strip()
         if em_bloco:
             if re.match(fim_bloco, l, re.I):
                 em_bloco = False
+            elif exportado and n in com_marca:
+                # O texto que o LaTeX imprime, que o paragrafos_org marca.
+                texto = re.sub(r"\s+", " ", limpar_linha_tex(l)).strip()
+                if texto or n in abrem:
+                    yield n, texto
+                    continue
             yield n, None
             continue
+        if org and n in latex:
+            # O latex-environment da prosa, que o PDF lê como o export latex.
+            texto = (re.sub(r"\s+", " ", limpar_linha_tex(l)).strip()
+                     if n in com_marca else "")
+            yield n, texto if texto or n in abrem else None
+            continue
         if org:
-            m = re.match(r"#\+begin_(\w+)", l, re.I)
-            if m and m.group(1).lower() not in ("verse", "center"):   # quote é citação: fica fora
+            m = paragrafos_org.BLOCO.match(l)
+            # quote é citação: fica fora; o bloco especial (#+begin_note) se
+            # lê como o texto em volta, que o PDF imprime
+            if m and m.group(1).lower() in paragrafos_org.BLOCO_CONHECIDO - {"verse", "center"}:
                 em_bloco, fim_bloco = True, rf"#\+end_{m.group(1)}"
+                exportado = (m.group(1).lower() == "export"
+                             and (m.group(2) or "").lower()
+                             in paragrafos_org.EXPORTA_AO_LATEX)
                 yield n, None
                 continue
-            if re.match(r"#\+(begin|end)_", l, re.I) or l.startswith("#+") or l.startswith("# ") or l == "#":
+            if n in chaves_latex:
+                # O #+LATEX: que imprime texto, que o paragrafos_org marca.
+                chave = paragrafos_org.latex_da_chave(l)
+                texto = re.sub(r"\s+", " ", limpar_linha_tex(chave)).strip()
+                if texto or n in abrem:
+                    yield n, texto
+                continue
+            if paragrafos_org.PALAVRA_CHAVE.match(l) or l.startswith("# ") or l == "#":
                 yield n, None
                 continue
-            if re.match(r"^\*+\s", l) or re.match(r"^:\w+:", l) or l.startswith("|"):
-                yield n, None   # títulos, drawers e tabelas não são prosa
+            if paragrafos_org.LOGBOOK.match(l):
+                # não sai no PDF
+                em_bloco, fim_bloco, exportado = True, r":END:", False
+                yield n, None
                 continue
-            if re.match(r"^\[fn:[^\]]+\]", l):
+            if n in gavetas:
+                # a gaveta de propriedades do título, que não sai
+                yield n, None
+                continue
+            # a linha :NOME: valor fora da gaveta de propriedades é texto,
+            # como no PDF
+            if (paragrafos_org.TITULO.match(bruta) or paragrafos_org.GAVETA.fullmatch(l)
+                    or l.startswith("|")
+                    or n in nao_prosa):
+                # títulos, drawers, tabelas, largura fixa (o verbatim, como o
+                # example) e régua não são prosa
+                yield n, None
+                continue
+            if m := paragrafos_org.RODAPE.match(bruta):
                 yield n, None   # definição de nota de rodapé: tratada como parágrafo à parte
-                l = re.sub(r"^\[fn:[^\]]+\]\s*", "", l)
-                if l:
+                l = bruta[m.end():].strip()
+                if l or n in abrem:
                     yield n, limpar_linha_org(l)
                 continue
             texto = limpar_linha_org(l)
@@ -387,22 +546,71 @@ def _linhas(fonte, org, tex, brancas):
             texto = l
         texto = re.sub(r"^\s*(?:[-+]|\d+[.)])\s+", "", texto)   # marcadores de lista
         texto = re.sub(r"\s+", " ", texto).strip()
-        if texto:
+        if texto.replace(DIVISA, "").strip():
             yield n, texto
+        elif n in abrem:
+            yield n, ""   # o § do PDF sem palavras
         elif n in brancas:
-            yield n, None   # só a linha em branco separa parágrafos, não a que a limpeza esvazia
+            yield n, None   # a linha já em branco separa; a esvaziada, não
 
 
-def paragrafos(caminho, siglas_apagadas=False):
-    """Lista de parágrafos: cada um é lista de (linha, texto)."""
-    atual, todos = [], []
-    for n, t in linhas_de_texto(caminho, siglas_apagadas):
+def marcas_do_pdf(caminho):
+    """{linha: Marca} do paragrafos_org no .org, com o § que o PDF do TCC
+    imprime; vazio nos outros formatos, que contam na ordem."""
+    if Path(caminho).suffix.lower() != ".org":
+        return {}
+    return paragrafos_org.marcas(Path(caminho).read_text(encoding="utf-8"))
+
+
+def paragrafos(caminho, siglas_apagadas=False, marcas=None, divisas=False, vazios=False,
+               por_tipo=False):
+    """Lista de trechos: cada um é lista de (linha, texto). Fora do Org, o
+    trecho acaba em cada linha que não é prosa. No Org, acaba na linha em
+    branco fora de bloco, no título, na definição de rodapé e entre duas
+    linhas de texto que o paragrafos_org.continua() separa: onde o PDF abre
+    um parágrafo (o item da lista de definição, o texto depois de uma nota
+    inline ou de uma linha em branco dentro do export latex) e, com
+    por_tipo (o --orcamento), também onde muda o tipo do trecho, como da
+    frase para a lista, o verse ou o center que o PDF põe no mesmo
+    parágrafo, que saem num trecho à parte; sem ele, ficam no trecho da
+    frase, como no PDF, para as outras métricas; a citação
+    longa (#+begin_quote) fica fora da medida e não chega aqui. A
+    palavra-chave, a gaveta, a figura, o flutuante e a linha em branco
+    dentro de um bloco não cortam; no bloco especial (#+begin_note), que o
+    PDF imprime como o texto em volta, a linha em branco corta. marcas é o
+    marcas_do_pdf() do arquivo, se já calculado; divisas e vazios, como em
+    linhas_de_texto()."""
+    org = Path(caminho).suffix.lower() == ".org"
+    cortes = set()
+    if org:
+        if marcas is None:
+            marcas = marcas_do_pdf(caminho)
+        fim = None   # o fim do bloco ou da gaveta LOGBOOK aberta
+        for n, l in enumerate(Path(caminho).read_text(encoding="utf-8").splitlines(), 1):
+            if fim:
+                if re.match(fim, l, re.I):
+                    fim = None
+            elif ((m := paragrafos_org.BLOCO.match(l))
+                  and m.group(1).lower() in paragrafos_org.BLOCO_CONHECIDO):
+                fim = rf"\s*#\+end_{re.escape(m.group(1))}\b"
+            elif paragrafos_org.LOGBOOK.match(l.strip()):
+                fim = r"\s*:END:\s*$"
+            elif (not l.strip() or paragrafos_org.TITULO.match(l)
+                  or paragrafos_org.RODAPE.match(l)):
+                cortes.add(n)
+    atual, todos, corte = [], [], False
+    for n, t in linhas_de_texto(caminho, siglas_apagadas, marcas, divisas, vazios):
         if t is None:
-            if atual:
-                todos.append(atual)
+            corte = corte or not org or n in cortes
+            continue
+        if org and atual and not corte:
+            corte = not paragrafos_org.continua(marcas.get(atual[-1][0]),
+                                                marcas.get(n), por_tipo)
+        if corte and atual:
+            todos.append(atual)
             atual = []
-        else:
-            atual.append((n, t))
+        corte = False
+        atual.append((n, t))
     if atual:
         todos.append(atual)
     return todos
@@ -723,39 +931,223 @@ def analisar(arquivos, max_palavras, max_frases_par):
 PARAGRAFO_CURTO = 50
 PARAGRAFO_LONGO = 120
 
-LinhaOrcamento = namedtuple("LinhaOrcamento", "arquivo numero onde palavras chaves inicio")
+LinhaOrcamento = namedtuple("LinhaOrcamento", "numero onde palavras chaves inicio")
+
+
+def sem_o_descartado(linhas, marcas):
+    """As linhas do .org com o que o PDF descarta trocado por espaços, do
+    mesmo tamanho, para as posições não mudarem: o corpo do bloco comment e
+    do export de outro formato, a linha de comentário, a gaveta LOGBOOK, a
+    subárvore COMMENT ou :noexport:, o corpo da :ARCHIVE: e, na seção
+    Footnotes, o que fica fora
+    das definições de nota (as linhas sem marca, das marcas do
+    paragrafos_org). A citação ali não é do parágrafo, nem o link no corpo
+    do src e do example, que o Org não lê como link, nem o \\cite no
+    comentário (% x) da linha que vai ao LaTeX como está (o export latex, o
+    latex-environment, o #+LATEX:). O bloco que só tem
+    texto (paragrafos_org.BLOCO_SEM_ELEMENTOS) se lê até o fim dele, e o
+    que ele mostra (o #+begin_export html num example) não abre outro."""
+    saida, fim, descarta, exportado = [], None, False, False
+    crus = {k for i, f in paragrafos_org.ambientes_crus(linhas).items()
+            for k in range(i, f + 1)}
+    fora = 0            # o nível do título cuja subárvore não sai
+    estados = paragrafos_org.estados(linhas)   # as do título
+    opcoes = paragrafos_org.opcoes(linhas)
+    em_rodape = 0       # o nível da seção Footnotes
+    for n, l in enumerate(linhas, 1):
+        s = l.strip()
+        if not fim and (t := paragrafos_org.TITULO.match(l)) and (
+                not fora or len(t.group(1)) <= fora):
+            fora = len(t.group(1)) if (
+                paragrafos_org.subarvore_fora(t.group(2), estados, opcoes)
+                or paragrafos_org.arquivada(t.group(2))) else 0
+            if not fora and (not em_rodape or len(t.group(1)) <= em_rodape):
+                em_rodape = (len(t.group(1)) if paragrafos_org.secao_das_notas(
+                    t.group(2), estados) else 0)
+        apaga = bool(fora) or (em_rodape and n not in marcas)
+        # A linha que vai ao LaTeX como está perde o comentário (% x).
+        tex = n in crus or paragrafos_org.latex_da_chave(s) is not None
+        if fim:
+            apaga = apaga or descarta
+            tex = tex or exportado
+            if re.match(fim, s, re.I):
+                fim = None
+        elif ((m := paragrafos_org.BLOCO.match(l))
+              and m.group(1).lower() in paragrafos_org.BLOCO_SEM_ELEMENTOS):
+            fim = rf"#\+end_{m.group(1)}\b"
+            tipo, formato = m.group(1).lower(), (m.group(2) or "").lower()
+            exportado = (tipo == "export"
+                         and formato in paragrafos_org.EXPORTA_AO_LATEX)
+            # O link no código e no example é texto, e não citação.
+            descarta = (tipo in ("comment", "src", "example")
+                        or tipo == "export" and not exportado)
+        elif paragrafos_org.LOGBOOK.match(s):
+            fim, descarta, apaga = r":END:\s*$", True, True
+        elif paragrafos_org.COMENTARIO.match(s):
+            apaga = True
+        if apaga:
+            l = " " * len(l)
+        elif tex:
+            l = paragrafos_org.sem_comentario_tex(l).ljust(len(l))
+        saida.append(l)
+    return _sem_as_caixas(saida)
+
+
+def _sem_as_caixas(linhas):
+    """As linhas com a nota inline e a desligada trocadas por espaços, também
+    a que quebra de linha: a citação da caixa da nota não é de nenhum §, e a
+    da nota desligada não sai."""
+    texto = list("\n".join(linhas))
+    junto = "".join(texto)
+    caixas = [(i, f) for i, f, inline, desligada in paragrafos_org._notas(junto)
+              if inline or desligada]
+    inicio = 0
+    # o #+LATEX: de linha própria, que _notas só lê no começo
+    for l in linhas:
+        if (nota := paragrafos_org._nota(l.strip())) and any(nota):
+            caixas.append((inicio, inicio + len(l)))
+        inicio += len(l) + 1
+    for i, f in caixas:
+        for k in range(i, f):
+            if texto[k] != "\n":
+                texto[k] = " "
+    return "".join(texto).split("\n")
+
+
+def _tipo_sem_paragrafo(numero):
+    """O tipo do trecho fora dos § do PDF, pelo rótulo: "rodapé", "sem §",
+    "nota" de "16, nota", "sem recuo" de "16, sem recuo"."""
+    return numero.rsplit(", ", 1)[-1]
 
 
 def orcamento(arquivos, alvo):
-    """Tabela por parágrafo para a passada de corte: palavras, fontes distintas e o
-    total contra o orçamento. A primeira palavra de cada parágrafo ajuda a achá-lo.
-    Marca o parágrafo curto ao lado de um longo e lista as fontes citadas em mais de
-    um parágrafo, os sinais do rebalanceamento (processo-e-corte.md, seção 6)."""
+    """Tabela por trecho para a passada de corte: palavras, fontes distintas
+    e o total contra o orçamento. O começo de cada trecho ajuda a achá-lo.
+    Marca o parágrafo curto ao lado de um longo e lista as fontes citadas
+    em mais de um parágrafo e as de um só, os sinais do rebalanceamento
+    (processo-e-corte.md, seção 6)."""
     out = ["# Orçamento (passada de corte)\n",
            "| § | linha | palavras | fontes | início |", "|---|---|---|---|---|"]
     linhas = []
     total, todas, uso = 0, set(), {}
-    for arq in arquivos:
+    no_pdf = set()   # os parágrafos do PDF que a tabela cobre
+    # [palavras, linha da tabela em que ele aparece primeiro] de cada § do
+    # PDF, na ordem do texto
+    palavras_do_paragrafo = {}
+    # [fontes, linha da tabela em que ele aparece primeiro] de cada § do PDF
+    # e de cada trecho sem §, para o ⚑
+    fontes_do_lugar = {}
+    sem_paragrafo = Counter()   # no Org, os trechos fora deles, pelo tipo
+    ordem = 0   # fora do Org, o § corre por todos os arquivos
+    # O índice do argumento vai na chave de cada lugar (§ ou trecho): o
+    # mesmo arquivo passado duas vezes conta duas.
+    for indice, arq in enumerate(arquivos):
         nome = Path(arq).name
         brutas = Path(arq).read_text(encoding="utf-8").splitlines()
-        for par in paragrafos(arq):
+        org = Path(arq).suffix.lower() == ".org"
+        marcas = marcas_do_pdf(arq)
+        if org:
+            brutas = sem_o_descartado(brutas, marcas)
+        for par in paragrafos(arq, marcas=marcas, divisas=True, vazios=True, por_tipo=True):
             w = len(palavras(" ".join(t for _, t in par)))
-            if not w:
+            # O trecho sem palavras sai só quando abre um § do PDF (a
+            # tikzpicture, o \ref{x} sozinhos), que conta no total, ou
+            # quando cita (o rodapé só com citações).
+            if not w and not any(n in marcas and (marcas[n].novo or marcas[n].meio)
+                                 for n, _ in par) and not any(chaves(
+                                     "\n".join(brutas[par[0][0] - 1:par[-1][0]]))):
                 continue
-            ks = {k for _, k in chaves("\n".join(brutas[par[0][0] - 1:par[-1][0]]))}
+            ordem += 1
+            # O § que o PDF imprime (paragrafos_org), sem o sinal, que está no
+            # cabeçalho; fora do Org, a ordem na tabela.
+            do_trecho = {n: marcas[n] for n, _ in par if n in marcas}
+            if org:
+                numero = paragrafos_org.rotulo_do_trecho(do_trecho, sinal="") or "sem §"
+            else:
+                numero = str(ordem)
+
+            def paragrafo(n, coluna=0):
+                """O parágrafo do PDF no ponto, ("§", ocorrência, número),
+                para contar o trecho que o PDF põe noutro (a lista colada ao
+                §16 é do §16); fora do Org, o próprio trecho; no trecho
+                fora de um §, None."""
+                if not org:
+                    return ("§", indice, numero)
+                p = paragrafos_org.paragrafo_na(do_trecho, n, coluna)
+                return ("§", indice, p) if p else None
+
+            primeira = par[0][0]
+            dele = ({("§", indice, r) for _, _, r in paragrafos_org.abertos(do_trecho, sinal="")}
+                    or {paragrafo(primeira)} - {None})
+            no_pdf |= dele
+            # As palavras de cada § do PDF, para o ⚖: a linha se divide nas
+            # DIVISAs (Marca.meio); o pedaço fora de um § (a nota, o sem
+            # recuo, o rodapé) não conta.
+            for n, t in par:
+                meio = do_trecho[n].meio if n in do_trecho else ()
+                for k, pedaco in enumerate(t.split(DIVISA)):
+                    if k == 0:
+                        p = paragrafo(n)
+                    elif k <= len(meio):   # o número "" é o do sem recuo
+                        r = meio[k - 1][1]
+                        p = ("§", indice, r) if r else None
+                    if p:
+                        soma = palavras_do_paragrafo.setdefault(p, [0, len(linhas)])
+                        soma[0] += len(palavras(pedaco))
+            if not dele:
+                sem_paragrafo[_tipo_sem_paragrafo(numero)] += 1
+            trecho = "\n".join(brutas[primeira - 1:par[-1][0]])
+            ks = set()
+            for pos, k in chaves(trecho):
+                ks.add(k)
+                n = primeira + trecho.count("\n", 0, pos)
+                p = paragrafo(n, pos - (trecho.rfind("\n", 0, pos) + 1))
+                # O § do PDF, sem o tipo, que a vírgula da lista confundiria
+                # ("§16, lista"); o ponto fora de um § leva o rótulo dele
+                # (paragrafos_org.trecho_na()), ou o do trecho.
+                ponto = paragrafos_org.trecho_na(
+                    do_trecho, n, pos - (trecho.rfind("\n", 0, pos) + 1))
+                rotulo = (f"§{p[2]}" if p else
+                          paragrafos_org.rotulo(ponto) if ponto else numero)
+                lugar = p or ("trecho", indice, primeira)
+                uso.setdefault(k, {})[lugar] = f"{nome} {rotulo}" if len(arquivos) > 1 else rotulo
+                fontes_do_lugar.setdefault(
+                    lugar, [set(), palavras_do_paragrafo.get(p, [0, len(linhas)])[1]])[0].add(k)
             todas |= ks
-            for k in ks:
-                uso.setdefault(k, []).append(len(linhas) + 1)
             total += w
-            linhas.append(LinhaOrcamento(arq, len(linhas) + 1, f"{nome}:{par[0][0]}", w, ks,
-                                         resumir(par[0][1], 50)))
+            linhas.append(LinhaOrcamento(numero, f"{nome}:{par[0][0]}", w, ks,
+                                         # o § sem palavras: a linha do .org
+                                         resumir(" ".join(par[0][1].replace(DIVISA, "").split())
+                                                 or " ".join(brutas[primeira - 1].split()), 50)))
+    # O ⚖ compara os parágrafos do PDF, e não as linhas da tabela: o
+    # enunciado e a lista colada a ele (16 e "16, lista") somam num só, o
+    # trecho que junta dois § (1–2) se divide entre eles, e o trecho sem §
+    # fica fora da comparação. Os vizinhos são os § seguidos do mesmo
+    # arquivo, e o ⚖ vai na primeira linha da tabela que tem o §.
+    ordem_dos_paragrafos = list(palavras_do_paragrafo)
+    balancas = set()
+    for k, p in enumerate(ordem_dos_paragrafos):
+        soma, i = palavras_do_paragrafo[p]
+        vizinhos = [palavras_do_paragrafo[v][0] for v in ordem_dos_paragrafos[max(k - 1, 0):k + 2]
+                    if v != p and v[1] == p[1]]
+        if soma < PARAGRAFO_CURTO and any(v >= PARAGRAFO_LONGO for v in vizinhos):
+            balancas.add(i)
+    # O ⚑ conta as fontes distintas de cada § do PDF, como o ⚖ soma as
+    # palavras, pelo ponto de cada citação, e vai na primeira linha da
+    # tabela que tem o §; o trecho sem § conta as dele.
+    bandeiras = {i for ks, i in fontes_do_lugar.values() if len(ks) >= 3}
     for i, l in enumerate(linhas):
-        vizinhos = [linhas[j] for j in (i - 1, i + 1) if 0 <= j < len(linhas) and linhas[j].arquivo == l.arquivo]
-        balanca = " ⚖" if l.palavras < PARAGRAFO_CURTO and any(v.palavras >= PARAGRAFO_LONGO for v in vizinhos) else ""
-        marca = " ⚑" if len(l.chaves) >= 3 else ""
+        balanca = " ⚖" if i in balancas else ""
+        marca = " ⚑" if i in bandeiras else ""
         out.append(f"| {l.numero} | {l.onde} | {l.palavras}{balanca} | {len(l.chaves)}{marca} | {l.inicio} |")
     out.append("")
-    out.append(f"Total: {total} palavras em {len(linhas)} parágrafos; {len(todas)} fontes distintas.")
+    fora = sum(sem_paragrafo.values())
+    trechos = ""
+    if fora:
+        trechos = (f" e {fora} {'trecho' if fora == 1 else 'trechos'} sem § ("
+                   + ", ".join(f"{c} {t}" for t, c in sorted(sem_paragrafo.items())) + ")")
+    out.append(f"Total: {total} palavras em {len(no_pdf)} parágrafos{trechos}; "
+               f"{len(todas)} fontes distintas.")
     if alvo:
         dif = total - alvo
         out.append(f"Orçamento: {alvo} palavras; " +
@@ -763,14 +1155,25 @@ def orcamento(arquivos, alvo):
     out.append("⚑ = três fontes ou mais no parágrafo: conferir se cada uma sustenta um elo diferente.")
     out.append(f"⚖ = menos de {PARAGRAFO_CURTO} palavras ao lado de um parágrafo de {PARAGRAFO_LONGO} ou mais: "
                "fundir, ou dividir o vizinho pelo tópico frasal (rebalancear).")
-    repetidas = sorted((k, ns) for k, ns in uso.items() if len(ns) > 1)
+    # Cada fonte sai numa das duas listas. Em mais de um parágrafo do PDF: o
+    # trecho sem § (o rodapé) não conta, mas sai na lista, ao lado dos §.
+    # As outras, num § só ou em nenhum: a que também (ou só) aparece num
+    # trecho sem § leva os lugares.
+    repetidas, unicas = [], []
+    for k, ns in sorted(uso.items()):
+        if sum(lugar[0] == "§" for lugar in ns) > 1:
+            repetidas.append(f"{k} (" + ", ".join(ns.values()) + ")")
+        elif all(lugar[0] == "§" for lugar in ns):
+            unicas.append(k)
+        else:
+            unicas.append(f"{k} (" + ", ".join(ns.values()) + ")")
     if repetidas:
-        out.append(f"Fontes em mais de um parágrafo ({len(repetidas)}): "
-                   + ", ".join(f"{k} (" + ", ".join(f"§{p}" for p in ns) + ")" for k, ns in repetidas)
+        out.append(f"Fontes em mais de um parágrafo ({len(repetidas)}): " + ", ".join(repetidas)
                    + ". Conferir se é a mesma ideia duas vezes ou outra página.")
-    unicas = sorted(k for k, ns in uso.items() if len(ns) == 1)
     if unicas:
-        out.append(f"Fontes de um parágrafo só, que saem do texto se ele sair ({len(unicas)}): " + ", ".join(unicas))
+        out.append(f"Fontes de um parágrafo só ({len(unicas)}): " + ", ".join(unicas)
+                   + ". Sem parênteses, a fonte sai do texto se o parágrafo"
+                   " sair; com eles, só se saírem todos os lugares.")
     return "\n".join(out) + "\n"
 
 
@@ -1038,7 +1441,8 @@ def main():
     ap.add_argument("--max-palavras", type=int, default=35)
     ap.add_argument("--max-frases-paragrafo", type=int, default=8)
     ap.add_argument("--orcamento", type=int, nargs="?", const=0, default=None,
-                    help="tabela por parágrafo; com N, compara o total com N palavras")
+                    help="tabela por trecho; com N, compara o total com N "
+                         "palavras")
     ap.add_argument("--glossario", action="append", default=[], metavar="ARQUIVO.tex",
                     help="entradas do glossaries (\\newglossaryentry, \\newacronym); sem a opção, "
                          "as que o mestre do projeto (.tex ou .org com \\loadglsentries) "
