@@ -14,5 +14,5 @@ const xs = [50.45, 0, 20.99, 3.44];
 let total = 0;
 for (let i = 0; i < xs.length; i++) {
   total = total + xs[i];
-}
+} // total = 74.88
 // #endregion listagem

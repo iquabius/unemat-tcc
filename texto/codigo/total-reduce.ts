@@ -11,5 +11,5 @@ const xs = [50.45, 0, 20.99, 3.44];
 const total = xs.reduce(
   (total, x) => total + x,
   0,
-);
+); // total = 74.88
 // #endregion listagem

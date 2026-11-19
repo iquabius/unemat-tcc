@@ -31,4 +31,5 @@ const desconto = xs
   .slice(0, 2) // os dois primeiros
   .map(descontoDe)
   .reduce((total, x) => total + x, 0);
+// desconto = 2.44
 // #endregion listagem

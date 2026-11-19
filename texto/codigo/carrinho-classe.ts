@@ -20,4 +20,5 @@ class Carrinho {
 const carrinho = new Carrinho();
 carrinho.adicionar(50.45);
 carrinho.adicionar(20.99);
+// carrinho.xs = [50.45, 20.99]
 // #endregion listagem

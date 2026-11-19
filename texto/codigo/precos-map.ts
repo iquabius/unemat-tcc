@@ -13,4 +13,5 @@ const xs = [50.45, 0, 20.99, 3.44];
 const ds = xs
   .filter((x) => x > 0)
   .map(descontoDe);
+// ds = [5.05, 2.1, 0.34]
 // #endregion listagem

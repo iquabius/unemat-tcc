@@ -18,4 +18,6 @@ function adicionar(
 const vazio: number[] = [];
 const comUm = adicionar(vazio, 50.45);
 const comDois = adicionar(comUm, 20.99);
+// vazio = [], comUm = [50.45]
+// comDois = [50.45, 20.99]
 // #endregion listagem

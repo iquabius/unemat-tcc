@@ -26,5 +26,5 @@ for (let i = 0; i < xs.length; i++) {
   if (xs[i] > 0) {
     ds.push(descontoDe(xs[i]));
   }
-}
+} // ds = [5.05, 2.1, 0.34]
 // #endregion listagem
