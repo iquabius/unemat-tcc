@@ -115,7 +115,7 @@ estrutura antiga \cite[p. 507]{ammerlaan2015}.
 \alvopergunta{p11}(P1.1) Como muda essa diferença quando o código cresce, com funcionalidades e requisitos de combinação de fluxos de eventos acrescentados a cada interface, iguais nas quatro tecnologias?
 
 \alvopergunta{p12}(P1.2) E como ela muda quando o código estendido se refatora, sem mudar o comportamento, um modo de cada vez, até o estado e a tela escritos sobre fluxos de eventos?
-\notamudou{\textbf{As duas subperguntas são novas}.}
+\notamudou{\textbf{As duas subperguntas são novas}, adicionadas no início da revisão bibliográfica de 2026. Porém a estimativa das páginas saiu do controle depois que o delineamento foi afinado com tanto controle; veja \linktexto{intro:rodadas}{o parágrafo das rodadas} no fim da introdução.}
 
 Conhecer essas diferenças pode ajudar quem programa interfaces a escolher uma
 \gls{tecnologia} sabendo em que a \gls{notacao} do \gls{modelo-prog}
@@ -173,7 +173,8 @@ nas quatro \glspl{tecnologia}, que se comparam numa linguagem só, o
 TypeScript, e as \glspl{exigencia} das que saem se redistribuem nas que
 ficam, com cada tipo da primeira rodada em pelo menos duas.
 
-A avaliação se faz em três \glspl{rodada}.
+\alvotexto{intro:rodadas}A avaliação se faz em três
+\glspl{rodada}\alvonota{rodadas}.
 A primeira constrói as cinco interfaces no \gls{nucleo} e responde à
 \pergunta{p1}{P1}{pelas \glspl{dc}, como difere a usabilidade da notação do código de interfaces gráficas entre modelos de programação que respondem à combinação de fluxos de eventos e ao gerenciamento de estado de modos que vão do imperativo ao declarativo?}; a segunda as estende e responde à \pergunta{p11}{P1.1}{Como muda essa diferença quando o código cresce, com funcionalidades e requisitos de combinação de fluxos de eventos acrescentados a cada interface, iguais nas quatro tecnologias?}; a terceira refatora
 duas delas, o Login e o Placar ao Vivo, e responde à \pergunta{p12}{P1.2}{E como ela muda quando o código estendido se refatora, sem mudar o comportamento, um modo de cada vez, até o estado e a tela escritos sobre fluxos de eventos?}.
@@ -185,12 +186,13 @@ ou dificulta, por critérios declarados.
 A atividade é a procura e a compreensão do código pronto, na primeira
 \gls{rodada}, e a modificação, na segunda e na terceira
 \cite[p. 113]{blackwell2003}.
-\notamudou{\textbf{As três rodadas são novas}; o projeto não as previa.}
 A seção \ref{chap:cases} detalha o delineamento; já as implementações, os testes
 de conformidade e as capturas ficam em \url{https://github.com/iquabius/unemat-tcc}.
 O uso de agentes de inteligência artificial no código e na revisão do texto se
 declara no Apêndice \ref{apend:ia}.
 \notaproxima[inline]{Termos: \enquote{comparar} fica para o objetivo, \enquote{avaliação} para a aplicação das DCs ao código e \enquote{análise} para a parte que apresenta os resultados. Considerar um termo só, \enquote{avaliação}, para a atividade toda. A favor: uma palavra por conceito, sem o leitor se perguntar se são três atividades. Contra: mudam mais frases, e o objetivo geral perde o verbo \enquote{comparar}, que diz o que se faz entre os modelos de programação.}
+
+\notamudou[inline]{\setanota{rodadas}\textbf{As três rodadas são novas}; o projeto não as previa. Surgiram para responder às duas subperguntas, mas a estimativa passa das 300 páginas, já que os códigos serão listados no meio do texto para facilitar a análise comparativa. Além disso, cada par de implementações ou passo de modificação precisa de leitura pelas 14 DCs~--- embora de 4 a 6 DCs possam acabar não se aplicando à notação de linguagens de programação, como Kiss (2014, p. 15) observou ao deixar oito delas de fora.}
 
 O delineamento tem limitações em quatro pontos, que a seção \ref{sec:limitacoes}
 discute com as fontes.

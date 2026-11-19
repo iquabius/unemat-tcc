@@ -118,7 +118,7 @@ implementação imperativa, mais fácil de depurar [[cite:ramson2024][p. 2]].
   {{{alvo(p11)}}}(P1.1) {{{enun-p11}}}
 
   {{{alvo(p12)}}}(P1.2) {{{enun-p12}}}
-  @@latex:\notamudou{\textbf{As duas subperguntas são novas}.}@@
+  @@latex:\notamudou{\textbf{As duas subperguntas são novas}, adicionadas no início da revisão bibliográfica de 2026. Porém a estimativa das páginas saiu do controle depois que o delineamento foi afinado com tanto controle; veja \linktexto{intro:rodadas}{o parágrafo das rodadas} no fim da introdução.}@@
 
   Conhecer essas diferenças pode ajudar quem programa interfaces a escolher uma
   [[gls:tecnologia]] sabendo em que a [[gls:notacao]] do [[gls:modelo-prog]]
@@ -174,7 +174,8 @@ implementação imperativa, mais fácil de depurar [[cite:ramson2024][p. 2]].
   TypeScript, e as [[glspl:exigencia]] das que saem se redistribuem nas que
   ficam, com cada tipo da primeira rodada em pelo menos duas.
 
-  A avaliação se faz em três [[glspl:rodada]].
+  @@latex:\alvotexto{intro:rodadas}@@A avaliação se faz em três
+  [[glspl:rodada]]@@latex:\alvonota{rodadas}@@.
   A primeira constrói as cinco interfaces no [[gls:nucleo]] e responde à
   {{{p1}}}; a segunda as estende e responde à {{{p11}}}; a terceira refatora
   duas delas, o Login e o Placar ao Vivo, e responde à {{{p12}}}.
@@ -186,12 +187,13 @@ implementação imperativa, mais fácil de depurar [[cite:ramson2024][p. 2]].
   A atividade é a procura e a compreensão do código pronto, na primeira
   [[gls:rodada]], e a modificação, na segunda e na terceira
   [[cite:blackwell2003][p. 113]].
-  @@latex:\notamudou{\textbf{As três rodadas são novas}; o projeto não as previa.}@@
   A seção ref:chap:cases detalha o delineamento; já as implementações, os testes
   de conformidade e as capturas ficam em https://github.com/iquabius/unemat-tcc.
   O uso de agentes de inteligência artificial no código e na revisão do texto se
   declara no Apêndice ref:apend:ia.
   @@latex:\notaproxima[inline]{Termos: \enquote{comparar} fica para o objetivo, \enquote{avaliação} para a aplicação das DCs ao código e \enquote{análise} para a parte que apresenta os resultados. Considerar um termo só, \enquote{avaliação}, para a atividade toda. A favor: uma palavra por conceito, sem o leitor se perguntar se são três atividades. Contra: mudam mais frases, e o objetivo geral perde o verbo \enquote{comparar}, que diz o que se faz entre os modelos de programação.}@@
+
+  @@latex:\notamudou[inline]{\setanota{rodadas}\textbf{As três rodadas são novas}; o projeto não as previa. Surgiram para responder às duas subperguntas, mas a estimativa passa das 300 páginas, já que os códigos serão listados no meio do texto para facilitar a análise comparativa. Além disso, cada par de implementações ou passo de modificação precisa de leitura pelas 14 DCs~--- embora de 4 a 6 DCs possam acabar não se aplicando à notação de linguagens de programação, como Kiss (2014, p. 15) observou ao deixar oito delas de fora.}@@
 
   O delineamento tem limitações em quatro pontos, que a seção ref:sec:limitacoes
   discute com as fontes.
