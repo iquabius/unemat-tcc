@@ -1718,6 +1718,21 @@ class MesmaAlturaComOutroSetminted(MesmaAlturaComESemOLatexdiff):
     PREAMBULO = "\\setminted{fontsize=\\scriptsize,baselinestretch=1.3}\n"
 
 
+class MesmaAlturaComOutraReguaDoFundo(MesmaAlturaComESemOLatexdiff):
+    """A mesma altura com outra régua do fundo do minted: o
+    bgcolorboxoverlap em zero, que o fvextra guarda como \\relax, e um
+    bgcolorvphantom mais alto que o \\strut. A régua da listagem nova (o
+    \\DIFlst@strut do bin/listagem-no-latexdiff.py) tem de ler a sobra
+    com a guarda do fvextra, senão o TeX para no \\dimexpr, e medir o
+    \\vphantom, senão as linhas da listagem nova ficam mais baixas. A
+    sobra vai no \\fvset global, que o minted e o Verbatim da listagem
+    nova leem, porque o \\setminted do minted 3.7 não conhece o
+    bgcolorboxoverlap; o \\vphantom vai no \\setminted, que o filtro lê
+    como o tamanho da fonte."""
+
+    PREAMBULO = ("\\fvset{bgcolorboxoverlap=0pt}\n"
+                 "\\setminted{bgcolorvphantom=\\vphantom{\\rule{0pt}{2em}}}\n")
+
 DEZ_LINHAS = "".join(f"let x{k} = {k};\n" for k in range(1, 11))
 # O laço da comparada: o f(i) só muda de recuo (o ›), o h(i) sai (o -) e o
 # g(i) entra (o +).

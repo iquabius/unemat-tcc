@@ -223,13 +223,18 @@ PREAMBULO = r"""%DIF LISTAGENS ALTERADAS (bin/listagem-no-latexdiff.py)
 % documento (hoje, o do texto/latex/src_code.sty), para a listagem do
 % filtro, comparada ou sem par, sair como as outras: o minted 3 guarda as
 % opções de fancyvrb do \setminted, como "fontsize={\footnotesize},", em
-% \minted@fvoptlist@global. As outras ficam de fora porque o fundo, os
-% números e as margens (bgcolor, bgcolorpadding, linenos, numbersep,
-% xleftmargin) são os da listagem do filtro. Só o \setminted global: o
-% de uma linguagem (\setminted[js]) não se lê, e sem o minted 3 a
-% listagem sai no tamanho do texto, com o aviso de minted_sem_setminted().
+% \minted@fvoptlist@global. A altura das linhas inclui o \vphantom da
+% régua do fundo (bgcolorvphantom, ou backgroundcolorvphantom). As
+% outras ficam de fora porque o fundo, os números e as margens (bgcolor,
+% bgcolorpadding, linenos, numbersep, xleftmargin) são os da listagem do
+% filtro. Só o \setminted global: o de uma linguagem (\setminted[js])
+% não se lê, e sem o minted 3 a listagem sai no tamanho do texto, com o
+% aviso de minted_sem_setminted(). O bgcolorboxoverlap, o minted 3.7 não
+% o aceita no \setminted, e ele chega aos dois pelo \fvset.
 \def\DIFlst@fontsize{fontsize}
 \def\DIFlst@baselinestretch{baselinestretch}
+\def\DIFlst@bgcolorvphantom{bgcolorvphantom}
+\def\DIFlst@backgroundcolorvphantom{backgroundcolorvphantom}
 % A entrada vai inteira ao \fvset, e não "chave={valor}": a chave sem
 % valor ("baselinestretch,") tem o padrão do fancyvrb (auto), que o
 % valor vazio trocaria pelo espaçamento simples.
@@ -237,7 +242,9 @@ PREAMBULO = r"""%DIF LISTAGENS ALTERADAS (bin/listagem-no-latexdiff.py)
 \def\DIFlst@opcaodocodigo@i#1=#2\@nil#3{%
   \def\DIFlst@chave{#1}%
   \ifx\DIFlst@chave\DIFlst@fontsize\fvset{#3}\fi
-  \ifx\DIFlst@chave\DIFlst@baselinestretch\fvset{#3}\fi}
+  \ifx\DIFlst@chave\DIFlst@baselinestretch\fvset{#3}\fi
+  \ifx\DIFlst@chave\DIFlst@bgcolorvphantom\fvset{#3}\fi
+  \ifx\DIFlst@chave\DIFlst@backgroundcolorvphantom\fvset{#3}\fi}
 \def\DIFlst@opcoesdocodigo{%
   \ifcsname minted@fvoptlist@global\endcsname
     \expandafter\let\expandafter\DIFlst@lista@codigo
@@ -451,16 +458,18 @@ PREAMBULO = r"""%DIF LISTAGENS ALTERADAS (bin/listagem-no-latexdiff.py)
 % do minted; a moldura vai da margem esquerda do texto à direita, e os
 % números ficam fora dela, a um vão da moldura, como na comparada. A sem
 % par não tem o fundo do Verbatim, que o fvextra pinta linha a linha por
-% cima da moldura da linha de cima; cada linha leva uma régua invisível
-% como a que o fundo põe nas linhas do minted (\FV@bgcolorstrut, que
-% mede também um \vphantom de letras fixas): a altura do \strut e,
-% embaixo, a sobra do bgcolorboxoverlap, que afasta as linhas, para a
-% listagem nova tomar a mesma altura que sem o latexdiff.
+% cima da moldura da linha de cima; cada linha leva a régua invisível
+% que o fundo põe nas linhas do minted, para a listagem nova tomar a
+% mesma altura que sem o latexdiff. A régua é o próprio \FV@bgcolorstrut
+% do fvextra: a altura do \strut com o \vphantom do bgcolorvphantom e,
+% embaixo, a sobra do bgcolorboxoverlap, que afasta as linhas, com as
+% guardas dele (o \vphantom "none" e a sobra em zero são \relax). Ele
+% só soma a sobra com um fundo, e a sem par não tem nenhum: o fundo vale
+% ali só no grupo da régua, que não pinta nada.
 \newcommand\DIFlst@umacoluna{%
   \DIFlst@folga=\DIFlst@fundosep
   \DIFlst@numsep=\dimexpr\DIFlst@vao+\DIFlst@folga\relax
-  \def\DIFlst@strut{\vrule height\ht\strutbox
-    depth\dimexpr\dp\strutbox+\FV@backgroundcolorboxoverlap\relax width\z@}%
+  \def\DIFlst@strut{{\def\FancyVerbBackgroundColor{fundodocodigo}\FV@bgcolorstrut}}%
   \renewcommand\DIFlst@colunas[3]{%
     \makebox[\DIFlst@col][r]{\color{numerodalinha}##1##2}%
     \makebox[\DIFlst@sinallarg][l]{##3}}}
