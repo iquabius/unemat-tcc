@@ -79,10 +79,9 @@ import { descontoDe } from "modulo/carrinho";
 
 const xs = [50.45, 0, 20.99, 3.44];
 const ds: number[] = [];
-let x = xs[0];
-for (let i = 0; i < xs.length; i++, x = xs[i]) {
-  if (x > 0) {
-    ds.push(descontoDe(x));
+for (let i = 0; i < xs.length; i++) {
+  if (xs[i] > 0) {
+    ds.push(descontoDe(xs[i]));
   }
 }
 \end{minted}

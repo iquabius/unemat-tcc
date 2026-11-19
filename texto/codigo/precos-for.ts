@@ -3,28 +3,28 @@
 // preço zero, fica fora do cupom, como no filtro dos itens do cupom do
 // Medusa (packages/modules/promotion/src/utils/compute-actions/
 // line-items.ts, l. 239-241, no commit 057f43d, lido em 2026-11-16), e o
-// desconto se arredonda em centavos. Os nomes curtos (xs a lista, x o
-// elemento, ds os descontos) e o x declarado antes do laço e atualizado
-// no incremento deixam cada linha do código em até 48 colunas, o limite
+// desconto se arredonda em centavos. Os nomes curtos (xs a lista, ds os
+// descontos) deixam cada linha do código em até 48 colunas, o limite
 // que o .prettierrc.json desta pasta dá ao par, para a cadeia do
 // precos-map.ts quebrar um método por linha (decisões do autor de
-// 2026-11-15). O desconto no lugar dos preços formatados é decisão do
-// autor de 2026-11-16. A descontoDe vem de modulo/carrinho.ts, que as
+// 2026-11-15). O laço lê cada preço por xs[i], sem o x declarado antes
+// dele e atualizado no incremento (decisão do autor de 2026-11-19). O
+// desconto no lugar dos preços formatados é decisão do autor de
+// 2026-11-16. A descontoDe vem de modulo/carrinho.ts, que as
 // listagens do par e a cadeia compartilham (decisão do autor de
 // 2026-11-19). Formatado pelo Prettier 3.9.10 e conferido com o tsc 6.0.3
 // em modo estrito, de interfaces-graficas/, em 2026-11-16, e de novo com
-// o import, com o modulo/* mapeado para modulo/ desta pasta, em
-// 2026-11-19; no node, ds ficou [5.05, 2.1, 0.34].
+// o import e o laço por xs[i], com o modulo/* mapeado para modulo/ desta
+// pasta, em 2026-11-19; no node, ds ficou [5.05, 2.1, 0.34].
 
 // #region listagem
 import { descontoDe } from "modulo/carrinho";
 
 const xs = [50.45, 0, 20.99, 3.44];
 const ds: number[] = [];
-let x = xs[0];
-for (let i = 0; i < xs.length; i++, x = xs[i]) {
-  if (x > 0) {
-    ds.push(descontoDe(x));
+for (let i = 0; i < xs.length; i++) {
+  if (xs[i] > 0) {
+    ds.push(descontoDe(xs[i]));
   }
 }
 // #endregion listagem
