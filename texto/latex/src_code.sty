@@ -13,12 +13,16 @@
 % ele, o minted para com "Pygments style ... was not found".
 \usemintedstyle{github-light-high-contrast}
 
-% Os números das linhas na fonte e no tamanho do código, no cinza mais
-% claro que ainda passa de 4,5:1 contra o branco da margem (WCAG 2.2,
-% 1.4.3), o mesmo das listagens do latexdiff (bin/listagem-no-latexdiff.py):
-% o texto cita a linha pelo número. Depois do número, a coluna do sinal
-% da listagem do latexdiff, vazia: com o numbersep, o número fica à mesma
-% distância da beira de fora da borda nas duas.
+% Os números das linhas na fonte do código, um ponto menores que ele, no
+% cinza mais claro que ainda passa de 4,5:1 contra o branco da margem
+% (WCAG 2.2, 1.4.3), o mesmo das listagens do latexdiff
+% (bin/listagem-no-latexdiff.py): o texto cita a linha pelo número, e o
+% número menor não disputa com o código (escolha do autor de
+% 2026-11-18). Depois do número, a coluna do sinal da listagem do
+% latexdiff, vazia: com o numbersep, o número fica à mesma distância da
+% beira de fora da borda nas duas.
+\newcommand{\numerodalinhatamanho}{%
+  \fontsize{\strip@pt\dimexpr\f@size pt-1pt\relax}{\f@baselineskip}\selectfont}
 \definecolor{numerodalinha}{HTML}{767676}
 % O fundo do código no cinza do bloco de código do GitHub, em que a cor
 % mais clara do estilo, a do comentário, ainda fica a 4,7:1 (WCAG 2.2,
@@ -30,6 +34,7 @@
 % do autor em 2026-11-18, depois de um protótipo com cinco tons).
 \definecolor{bordadocodigo}{HTML}{7C99B6}
 \renewcommand{\theFancyVerbLine}{\ttfamily\upshape\mdseries
+  \numerodalinhatamanho
   \textcolor{numerodalinha}{\arabic{FancyVerbLine}}\phantom{+}}
 
 % O quadro do fancyvrb tem uma espessura só, a do framerule, que vale
@@ -74,7 +79,10 @@
   %baselinestretch=1.2,
   fontsize=\footnotesize, % scriptsize, footnotesize, small
   linenos,
-  numbersep=4pt, % o \DIFlst@vao do bin/listagem-no-latexdiff.py
+  % O vão entre o sinal (ou a coluna vazia dele) e a beira de fora da
+  % borda; com a borda e a folga do fundo, o código começa 5,3pt depois
+  % do sinal (escolha do autor de 2026-11-18).
+  numbersep=2pt, % o \DIFlst@vao do bin/listagem-no-latexdiff.py
   % Sem xleftmargin: a borda começa na margem do texto, e os números
   % ficam na margem da página, como os da listagem do latexdiff.
   mathescape,

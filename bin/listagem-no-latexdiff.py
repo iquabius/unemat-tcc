@@ -42,8 +42,9 @@ que a da figura e da tabela) mais a borda dele, menos o traço, entre
 ela e o código (escolhas do autor em 2026-11-16; a folga e a borda, em
 2026-11-18). Em toda listagem do
 filtro, os números e o sinal ficam fora da coluna do texto, na margem da
-página, como os do minted sem a xleftmargin, na fonte e no tamanho do
-código, com o sinal na coluna logo depois da do número de depois, ou
+página, como os do minted sem a xleftmargin, na fonte do código e um
+ponto menores que ele, com o sinal na coluna logo depois da do número de
+depois, ou
 colado ao único número da listagem sem par, como na comparação do Cursor
 (pedido do autor de 2026-11-17). Os números saem no cinza neutro das
 listagens do texto (texto/latex/src_code.sty), e o sinal, no preto do
@@ -239,7 +240,7 @@ PREAMBULO = r"""%DIF LISTAGENS ALTERADAS (bin/listagem-no-latexdiff.py)
 % até a beira do fundo, por dentro da borda; na sem par, a folga dela,
 % que soma a borda (\DIFlst@umacoluna).
 \newlength\DIFlst@lados \DIFlst@lados=\DIFlst@fundosep
-\newlength\DIFlst@vao \DIFlst@vao=4pt
+\newlength\DIFlst@vao \DIFlst@vao=2pt
 \newlength\DIFlst@numsep \DIFlst@numsep=\DIFlst@vao
 \newif\ifDIFlst@unica
 \newif\ifDIFlst@abapendente
@@ -277,14 +278,17 @@ PREAMBULO = r"""%DIF LISTAGENS ALTERADAS (bin/listagem-no-latexdiff.py)
       \expandafter{\DIFlst@lista@codigo}%
   \fi}
 % Os números e o sinal vão na margem da página, fora da coluna do texto,
-% como os do minted sem a xleftmargin, na fonte e no tamanho do código,
-% como na comparação do Cursor (pedido do autor de 2026-11-17). A coluna
-% de cada número cabe três algarismos, e a do sinal, um caractere; as
-% duas colunas de números encostam os números à direita, com um
-% caractere entre elas, e o sinal vem na coluna logo depois da do número
-% de depois. As larguras se medem na família do \DIFlst@fonte e no
-% tamanho do código, que o \DIFlst@opcoesdocodigo põe no \FV@FontSize.
-\def\DIFlst@fonte{\ttfamily\upshape\mdseries}
+% como os do minted sem a xleftmargin, na fonte do código, como na
+% comparação do Cursor (pedido do autor de 2026-11-17), um ponto menores
+% que ele, como os do texto/latex/src_code.sty (escolha do autor de
+% 2026-11-18). A coluna de cada número cabe três algarismos, e a do
+% sinal, um caractere; as duas colunas de números encostam os números à
+% direita, com um caractere entre elas, e o sinal vem na coluna logo
+% depois da do número de depois. As larguras se medem no \DIFlst@fonte,
+% sobre o tamanho do código, que o \DIFlst@opcoesdocodigo põe no
+% \FV@FontSize.
+\def\DIFlst@fonte{\ttfamily\upshape\mdseries
+  \fontsize{\strip@pt\dimexpr\f@size pt-1pt\relax}{\f@baselineskip}\selectfont}
 \newcommand\DIFlst@medir{%
   \settowidth\DIFlst@col{\FV@FontSize\DIFlst@fonte 000}%
   \settowidth\DIFlst@sinallarg{\FV@FontSize\DIFlst@fonte +}}

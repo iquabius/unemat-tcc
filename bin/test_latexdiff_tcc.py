@@ -494,9 +494,10 @@ class ComparadaSemCabecalho(Latexdiff):
 
 class NumerosNaMargemDaComparada(Latexdiff):
     """Os números e o sinal da listagem do latexdiff ficam fora da coluna
-    do texto, na margem da página, e no tamanho do código, como na
-    comparação do Cursor (pedido do autor de 2026-11-17). A margem é o
-    começo do "Margem." do parágrafo sem recuo."""
+    do texto, na margem da página, como na comparação do Cursor (pedido
+    do autor de 2026-11-17), um ponto menores que o código (escolha do
+    autor de 2026-11-18). A margem é o começo do "Margem." do parágrafo
+    sem recuo."""
     CASO = tuple(com_listagem_do_laco(codigo).replace(
         "Texto.\n", "\\noindent Margem.\n\n")
         for codigo in (LACO, LACO.replace("f(i)", "g(i)")))
@@ -522,8 +523,10 @@ class NumerosNaMargemDaComparada(Latexdiff):
         self.assertTrue(codigo, palavras)
         for x0, y0, x1, y1, w in numeros:
             self.assertLess(x1, margem, w)
-            # A altura da caixa do pdftotext é a do corpo da fonte.
-            self.assertAlmostEqual(y1 - y0, codigo[0][3] - codigo[0][1], delta=.1, msg=w)
+            # A altura da caixa do pdftotext é a do corpo da fonte: 9/10
+            # da do código, a 10pt.
+            self.assertAlmostEqual(y1 - y0, (codigo[0][3] - codigo[0][1]) * .9, delta=.1,
+                                   msg=w)
         for x0, *_ in codigo:
             self.assertGreater(x0, margem)
 
@@ -1868,12 +1871,13 @@ def tres_listagens(nova):
 class NumerosComoOsDoLatexdiff(unittest.TestCase):
     """Na listagem normal do minted (texto/latex/src_code.sty), a coluna
     vazia depois do número da linha acaba onde acaba a coluna do sinal nas
-    listagens do latexdiff, a 4pt da beira de fora da borda, que começa
-    na margem do texto, e o número sai na fonte e no tamanho do código;
-    os números de toda listagem saem no cinza neutro, e o sinal, no preto
-    (pedidos do autor de 2026-11-17); e a borda da normal e a da
-    comparada saem na cor e nas espessuras do src_code.sty (escolhas do
-    autor em 2026-11-18). Compila no
+    listagens do latexdiff, a 2pt da beira de fora da borda, que começa
+    na margem do texto, e o número sai na fonte do código, um ponto menor
+    que ele (escolhas do autor de 2026-11-18); os números de toda
+    listagem saem no cinza neutro, e o sinal, no preto (pedidos do autor
+    de 2026-11-17); e a borda da normal e a da comparada saem na cor e
+    nas espessuras do src_code.sty (escolhas do autor em 2026-11-18).
+    Compila no
     LuaLaTeX, na texto/latex/, com a classe, o minted e o latexmkrc do TCC.
     A margem é o começo do "Margem." do parágrafo sem recuo."""
 
@@ -1941,15 +1945,16 @@ class NumerosComoOsDoLatexdiff(unittest.TestCase):
                 direita[linha] = p
         for x0, _, x1, _, w in direita.values():
             borda = x1 if w[-1] in SINAIS else x1 + (x1 - x0) / len(w)
-            self.assertAlmostEqual(self.margem - borda, 4, delta=.3, msg=w)
+            self.assertAlmostEqual(self.margem - borda, 2, delta=.3, msg=w)
 
-    def test_no_tamanho_do_codigo(self):
-        # Cada caractere da margem com a largura e a altura dos do "let".
+    def test_um_ponto_menor_que_o_codigo(self):
+        # Cada caractere da margem com 9/10 da largura e da altura dos do
+        # "let", a 10pt.
         self.assertEqual(len(self.codigo), 10, self.codigo)
         x0, y0, x1, y1, _ = self.codigo[0]
         for nx0, ny0, nx1, ny1, w in self.numeros:
-            self.assertAlmostEqual((nx1 - nx0) / len(w), (x1 - x0) / 3, delta=.05, msg=w)
-            self.assertAlmostEqual(ny1 - ny0, y1 - y0, delta=.05, msg=w)
+            self.assertAlmostEqual((nx1 - nx0) / len(w), (x1 - x0) / 3 * .9, delta=.05, msg=w)
+            self.assertAlmostEqual(ny1 - ny0, (y1 - y0) * .9, delta=.05, msg=w)
 
     def test_numeros_cinza_e_sinal_preto(self):
         digitos, sinais = 0, []
@@ -2005,7 +2010,7 @@ class NumerosComoOsDoLatexdiff(unittest.TestCase):
         for _, pontos in altos:
             self.assertAlmostEqual(min(x for x, _ in pontos), esquerda, delta=.02)
             self.assertAlmostEqual(max(x for x, _ in pontos), direita, delta=.02)
-        # Nas linhas dentro da borda, a coluna do sinal acaba a 4pt da
+        # Nas linhas dentro da borda, a coluna do sinal acaba a 2pt da
         # beira de fora dela, e não da beira do fundo, 0,3pt para dentro;
         # o test_mesma_distancia_da_moldura mede contra a margem, com
         # 0,3pt de tolerância.
@@ -2025,7 +2030,7 @@ class NumerosComoOsDoLatexdiff(unittest.TestCase):
         # diferença de 0,3pt para a beira do fundo.
         self.assertLess(max(fins) - min(fins), .01)
         for fim in fins:
-            self.assertAlmostEqual(esquerda - fim, 4, delta=.15)
+            self.assertAlmostEqual(esquerda - fim, 2, delta=.15)
 
 
 @unittest.skipUnless(TEX and shutil.which("pdftotext") and shutil.which("pdftocairo"),
