@@ -51,11 +51,13 @@
 % Código no meio do texto em preto (NBR 14724, 5.1); as cores ficam nos
 % códigos numerados, que são ilustrações. Sem a quebra das linhas longas
 % do \setminted, que vale também para o \mintinline: o código no meio do
-% texto não quebra.
+% texto não quebra. Nem o fundo do \setminted: o código no meio do texto
+% sai sem o cinza e sem a folga dele, que só vale com o fundo.
 \setmintedinline{
   fontsize=\normalsize,
   style=bw,
   breaklines=false,
+  bgcolor=none,
 }
 
 \SetupFloatingEnvironment{listing}{

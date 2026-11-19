@@ -223,13 +223,18 @@ PREAMBULO = r"""%DIF LISTAGENS ALTERADAS (bin/listagem-no-latexdiff.py)
 % documento (hoje, o do texto/latex/src_code.sty), para a listagem do
 % filtro, comparada ou sem par, sair como as outras: o minted 3 guarda as
 % opções de fancyvrb do \setminted, como "fontsize={\footnotesize},", em
-% \minted@fvoptlist@global. As outras ficam de fora porque o fundo, os
-% números e as margens (bgcolor, bgcolorpadding, linenos, numbersep,
-% xleftmargin) são os da listagem do filtro. Só o \setminted global: o
-% de uma linguagem (\setminted[js]) não se lê, e sem o minted 3 a
-% listagem sai no tamanho do texto, com o aviso de minted_sem_setminted().
+% \minted@fvoptlist@global. A altura das linhas inclui o \vphantom da
+% régua do fundo (bgcolorvphantom, ou backgroundcolorvphantom). As
+% outras ficam de fora porque o fundo, os números e as margens (bgcolor,
+% bgcolorpadding, linenos, numbersep, xleftmargin) são os da listagem do
+% filtro. Só o \setminted global: o de uma linguagem (\setminted[js])
+% não se lê, e sem o minted 3 a listagem sai no tamanho do texto, com o
+% aviso de minted_sem_setminted(). O bgcolorboxoverlap, o minted 3.7 não
+% o aceita no \setminted, e ele chega aos dois pelo \fvset.
 \def\DIFlst@fontsize{fontsize}
 \def\DIFlst@baselinestretch{baselinestretch}
+\def\DIFlst@bgcolorvphantom{bgcolorvphantom}
+\def\DIFlst@backgroundcolorvphantom{backgroundcolorvphantom}
 % A entrada vai inteira ao \fvset, e não "chave={valor}": a chave sem
 % valor ("baselinestretch,") tem o padrão do fancyvrb (auto), que o
 % valor vazio trocaria pelo espaçamento simples.
@@ -237,7 +242,9 @@ PREAMBULO = r"""%DIF LISTAGENS ALTERADAS (bin/listagem-no-latexdiff.py)
 \def\DIFlst@opcaodocodigo@i#1=#2\@nil#3{%
   \def\DIFlst@chave{#1}%
   \ifx\DIFlst@chave\DIFlst@fontsize\fvset{#3}\fi
-  \ifx\DIFlst@chave\DIFlst@baselinestretch\fvset{#3}\fi}
+  \ifx\DIFlst@chave\DIFlst@baselinestretch\fvset{#3}\fi
+  \ifx\DIFlst@chave\DIFlst@bgcolorvphantom\fvset{#3}\fi
+  \ifx\DIFlst@chave\DIFlst@backgroundcolorvphantom\fvset{#3}\fi}
 \def\DIFlst@opcoesdocodigo{%
   \ifcsname minted@fvoptlist@global\endcsname
     \expandafter\let\expandafter\DIFlst@lista@codigo
@@ -315,8 +322,10 @@ PREAMBULO = r"""%DIF LISTAGENS ALTERADAS (bin/listagem-no-latexdiff.py)
     % comparação do Cursor: duas linhas seguidas dão um traço duplo.
     \ifnum\DIFlst@sinal{\value{FancyVerbLine}}=45\relax
       \def\DIFlst@moldura{1}\def\DIFlst@caixacor{DIFlstborda}%
+      \def\DIFlst@caixafundo{DIFlstdel}%
     \else\ifnum\DIFlst@sinal{\value{FancyVerbLine}}=43\relax
       \def\DIFlst@moldura{1}\def\DIFlst@caixacor{DIFlstbordamais}%
+      \def\DIFlst@caixafundo{DIFlstadd}%
     \fi\fi
   \fi
   \ifnum\DIFlst@moldura=1
@@ -337,24 +346,33 @@ PREAMBULO = r"""%DIF LISTAGENS ALTERADAS (bin/listagem-no-latexdiff.py)
         \fi
       \fi
     \fi
-    % A folga entre o código e a borda de fora da moldura, nos quatro
-    % lados da caixa, salvo embaixo na sem par, onde o centro do traço
-    % sobe 1pt da beira; a caixa que continua na outra página fecha com a
-    % folga também. A borda de fora do traço de cima fica rente à beira
-    % da caixa (a da linha na comparada, a da folga na sem par), como a
-    % borda da comparação do Cursor, e não uma espessura para dentro, que
-    % na comparada o encostava no código. Na comparada, o de baixo também
-    % fica rente à beira da linha.
+    % A folga entre o código e a borda de fora da moldura, em cima e
+    % embaixo da caixa (dos lados, a beira do fundo do minted, o
+    % \DIFlst@fundosep, que na sem par é a mesma folga), salvo embaixo
+    % na sem par, onde o centro do traço sobe 1pt da beira; a caixa que
+    % continua na outra página fecha com a folga também. A borda de fora
+    % do traço de cima fica rente à beira da caixa (a da linha na
+    % comparada, a da folga na sem par), como a borda da comparação do
+    % Cursor, e não uma espessura para dentro, que na comparada o
+    % encostava no código. Na comparada, o de baixo também fica rente à
+    % beira da linha.
     \ifnum\DIFlst@acima=0 \advance\DIFlst@topo by \dimexpr\DIFlst@folga-\DIFmolduraespessura/2\relax\fi
     \ifnum\DIFlst@abaixo=0
       \ifDIFlst@unica\advance\DIFlst@base by \dimexpr1pt-\DIFlst@folga\relax
       \else\advance\DIFlst@base by \dimexpr\DIFmolduraespessura/2\relax\fi
     \fi
-    \ifdim\DIFlst@folga>\z@
-      \rlap{\tikz[overlay,baseline=0pt]{%
-        \fill[\DIFlst@caixafundo] (-\DIFlst@folga,\DIFlst@base)
-          rectangle (\dimexpr\wd\DIFlst@caixa+\DIFlst@folga\relax,\DIFlst@topo);}}%
-    \fi
+    % O fundo da folga, na cor das linhas da caixa, dos lados até a
+    % beira do fundo do minted (o \DIFlst@fundosep, que na sem par é a
+    % folga): na sem par, até a borda da moldura; na comparada, na altura
+    % da linha, que o realce do fvextra (highlightlines) já pinta no meio.
+    \rlap{\tikz[overlay,baseline=0pt]{%
+      \ifDIFlst@unica
+        \fill[\DIFlst@caixafundo] (-\DIFlst@fundosep,\DIFlst@base)
+          rectangle (\dimexpr\wd\DIFlst@caixa+\DIFlst@fundosep\relax,\DIFlst@topo);
+      \else
+        \fill[\DIFlst@caixafundo] (-\DIFlst@fundosep,-\dp\DIFlst@caixa)
+          rectangle (\dimexpr\wd\DIFlst@caixa+\DIFlst@fundosep\relax,\ht\DIFlst@caixa);
+      \fi}}%
   \fi
   \rlap{\usebox\DIFlst@caixa}% a faixa vem depois, por cima do fundo da linha
   \edef\DIFlst@r{\DIFlst@recuo{\value{FancyVerbLine}}}%
@@ -376,12 +394,12 @@ PREAMBULO = r"""%DIF LISTAGENS ALTERADAS (bin/listagem-no-latexdiff.py)
     \rlap{\tikz[overlay,baseline=0pt]{%
       % Na listagem sem par, a moldura do float novo ou apagado: da margem
       % esquerda do texto à direita, com os números fora, na margem da
-      % página. Na comparada, a caixa da linha, só em volta do código,
-      % com a borda de fora do traço rente à beira da linha nos quatro
-      % lados. A esquerda fica a uma folga do código: a do fundo das
-      % listagens do texto na sem par e zero na comparada.
-      \def\DIFlst@esq{\dimexpr\DIFmolduraespessura/2-\DIFlst@folga\relax}%
-      \def\DIFlst@dir{\dimexpr\wd\DIFlst@caixa+\DIFlst@folga-\DIFmolduraespessura/2\relax}%
+      % página. Na comparada, a caixa da linha, da beira esquerda do fundo
+      % à direita, com a borda de fora do traço rente à beira da linha em
+      % cima e embaixo e à do fundo dos lados. Os lados ficam a uma folga
+      % do código, a do fundo das listagens do texto nas duas.
+      \def\DIFlst@esq{\dimexpr\DIFmolduraespessura/2-\DIFlst@fundosep\relax}%
+      \def\DIFlst@dir{\dimexpr\wd\DIFlst@caixa+\DIFlst@fundosep-\DIFmolduraespessura/2\relax}%
       % A caixa fechada em cima começa embaixo à esquerda, para os traços
       % se juntarem no canto de cima, e a fechada também embaixo fecha
       % com cycle: o caminho que acaba onde começou deixa ali um entalhe
@@ -426,6 +444,31 @@ PREAMBULO = r"""%DIF LISTAGENS ALTERADAS (bin/listagem-no-latexdiff.py)
     % número já dizem o lado de cada linha, como nas ferramentas de
     % comparação (escolha do autor em 2026-11-17). Acima da primeira
     % linha, a folga do fundo do Verbatim, como a do minted.
+    % O fundo com folga é um quadro de linha zero, preenchido, e o
+    % fancyvrb 4.6 (\FV@RightListFrame@Single) pinta a folga da direita
+    % de cada linha depois do código, por cima do realce e da caixa que o
+    % \DIFlst@destaque leva até a beira do fundo. Aqui as duas folgas se
+    % pintam antes do código, no lado esquerdo do quadro, e a da direita
+    % só guarda o lugar. A da direita vai na própria caixa da linha, com
+    % o avanço desfeito em seguida: o \vrule sem altura toma a da linha
+    % inteira, também a das continuações da linha que quebra, como o do
+    % fancyvrb. Sem a cor do quadro, o lado esquerdo não pinta nada, como
+    % o do fancyvrb; o direito não precisa da guarda, porque não pinta. O
+    % \FV@FrameSep e o \FV@FrameRule acabam em \relax, e por isso entram
+    % por \advance, e não num \dimexpr.
+    \let\DIFlst@esquerda\FV@LeftListFrame@Single
+    \def\FV@LeftListFrame@Single{%
+      \DIFlst@esquerda
+      \ifx\FancyVerbFillColor\relax\else
+        \dimen@=\linewidth
+        \advance\dimen@-\FV@FrameSep \advance\dimen@-\FV@FrameSep
+        \advance\dimen@-\FV@FrameRule \advance\dimen@-\FV@FrameRule
+        \kern\dimen@{\FancyVerbFillColor\vrule\@width\FV@FrameSep}%
+        \advance\dimen@\FV@FrameSep \kern-\dimen@
+      \fi}%
+    \def\FV@RightListFrame@Single{%
+      \kern\FV@FrameSep
+      {\FancyVerbRuleColor{\vrule\@width\FV@FrameRule}}}%
     \par\nobreak\nointerlineskip
   \fi
   \parskip=\z@
@@ -451,16 +494,18 @@ PREAMBULO = r"""%DIF LISTAGENS ALTERADAS (bin/listagem-no-latexdiff.py)
 % do minted; a moldura vai da margem esquerda do texto à direita, e os
 % números ficam fora dela, a um vão da moldura, como na comparada. A sem
 % par não tem o fundo do Verbatim, que o fvextra pinta linha a linha por
-% cima da moldura da linha de cima; cada linha leva uma régua invisível
-% como a que o fundo põe nas linhas do minted (\FV@bgcolorstrut, que
-% mede também um \vphantom de letras fixas): a altura do \strut e,
-% embaixo, a sobra do bgcolorboxoverlap, que afasta as linhas, para a
-% listagem nova tomar a mesma altura que sem o latexdiff.
+% cima da moldura da linha de cima; cada linha leva a régua invisível
+% que o fundo põe nas linhas do minted, para a listagem nova tomar a
+% mesma altura que sem o latexdiff. A régua é o próprio \FV@bgcolorstrut
+% do fvextra: a altura do \strut com o \vphantom do bgcolorvphantom e,
+% embaixo, a sobra do bgcolorboxoverlap, que afasta as linhas, com as
+% guardas dele (o \vphantom "none" e a sobra em zero são \relax). Ele
+% só soma a sobra com um fundo, e a sem par não tem nenhum: o fundo vale
+% ali só no grupo da régua, que não pinta nada.
 \newcommand\DIFlst@umacoluna{%
   \DIFlst@folga=\DIFlst@fundosep
   \DIFlst@numsep=\dimexpr\DIFlst@vao+\DIFlst@folga\relax
-  \def\DIFlst@strut{\vrule height\ht\strutbox
-    depth\dimexpr\dp\strutbox+\FV@backgroundcolorboxoverlap\relax width\z@}%
+  \def\DIFlst@strut{{\def\FancyVerbBackgroundColor{fundodocodigo}\FV@bgcolorstrut}}%
   \renewcommand\DIFlst@colunas[3]{%
     \makebox[\DIFlst@col][r]{\color{numerodalinha}##1##2}%
     \makebox[\DIFlst@sinallarg][l]{##3}}}
