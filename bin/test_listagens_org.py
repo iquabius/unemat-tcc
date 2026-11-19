@@ -195,6 +195,92 @@ class Fonte(Base):
         self.assertIn("sem legenda", err)
 
 
+def lado_a_lado(coluna_b='#+ATTR_LATEX: :coluna "Depois"\n  '):
+    """O par lado a lado (escolha do autor de 2026-11-18): o clique na
+    coluna (a) e o cliques, com o :linha, na (b), e a frase que cita a
+    linha da (b)."""
+    return ("* T\n\n  #+CAPTION: O par.\n  #+NAME: code:par\n"
+            '  #+ATTR_LATEX: :fonte "elaborado pelo autor."\n'
+            "  #+begin_ladoalado\n"
+            '  #+NAME: code:par-a\n  #+ATTR_LATEX: :coluna "Antes"\n'
+            '  #+INCLUDE: "codigo/contador.ts" src typescript :trecho "clique"\n'
+            f"  #+NAME: code:par-b\n  {coluna_b}"
+            '#+INCLUDE: "codigo/contador.ts" src typescript :trecho "cliques"'
+            ' :linha "linha-outro" "outro();"\n'
+            "  #+end_ladoalado\n\n  Veja a [[(linha-outro)]].\n")
+
+
+class LadoALado(Base):
+    def test_par_vira_um_listing_com_as_duas_colunas(self):
+        rc, tex, err = self.exportar(lado_a_lado())
+        self.assertEqual(rc, 0, err)
+        # Um listing só, com a legenda do bloco; o maior trecho tem 4
+        # linhas, um algarismo.
+        self.assertEqual(tex.count("\\begin{listing}"), 1, tex)
+        self.assertIn("\\begin{listing}[htbp]\n\\caption{\\label{code:par}O par.}\n"
+                      "\\begin{ladoalado}[1]\n"
+                      "\\colunadecodigo[code:par-a]{Antes}\n"
+                      "\\def\\listagemalvo{code:par-a}%\n\\begin{minted}", tex)
+        # O \let numa linha própria: colado ao \end{minted}, ele para a
+        # compilação.
+        self.assertNotIn("\\end{minted}\\let", tex)
+        self.assertIn("\\end{minted}\n\\let\\listagemalvo\\undefined\n"
+                      "\\colunadecodigo[code:par-b]{Depois}\n"
+                      "\\def\\listagemalvo{code:par-b}%\n\\begin{minted}", tex)
+        self.assertIn("\\let\\listagemalvo\\undefined\n\\end{ladoalado}\n"
+                      "\\fonte{elaborado pelo autor.}\n\\end{listing}", tex)
+        # A coluna não leva \label nem legenda próprios: o rótulo dela é o
+        # do \colunadecodigo, que imprime "N(b)".
+        self.assertEqual(tex.count("\\label{code:par-b}"), 0, tex)
+        self.assertIn("\\linhadocodigo{code:par-b}{1}", tex)
+
+    def test_coluna_fora_do_par_interrompe(self):
+        rc, tex, err = self.exportar(
+            include("clique", '#+ATTR_LATEX: :coluna "Antes"\n  '))
+        self.assertNotEqual(rc, 0)
+        self.assertIn(":coluna fora de um ladoalado", err)
+
+    def test_par_sem_duas_colunas_interrompe(self):
+        rc, tex, err = self.exportar(lado_a_lado(coluna_b=""))
+        self.assertNotEqual(rc, 0)
+        self.assertIn("duas colunas", err)
+
+    def test_par_sem_legenda_interrompe(self):
+        rc, tex, err = self.exportar(lado_a_lado().replace("  #+CAPTION: O par.\n", ""))
+        self.assertNotEqual(rc, 0)
+        self.assertIn("precisa de #+CAPTION", err)
+
+    def test_coluna_com_legenda_interrompe(self):
+        # A legenda é a do Código do par: a da coluna abriria um listing
+        # dentro da minipage dela.
+        rc, tex, err = self.exportar(lado_a_lado(
+            coluna_b='#+CAPTION: Outra.\n  #+ATTR_LATEX: :coluna "Depois"\n  '))
+        self.assertNotEqual(rc, 0)
+        self.assertIn("não leva #+CAPTION", err)
+
+    def test_coluna_citada_no_codigo_nao_conta(self):
+        # Um \colunadecodigo dentro do código da coluna (a) não é coluna:
+        # a (b) sem :coluna ainda para a exportação.
+        (self.tmp / "texto" / "codigo" / "contador.ts").write_text(
+            CODIGO.replace("// #region clique\n",
+                           "// #region clique\n// \\colunadecodigo{x}\n"))
+        rc, tex, err = self.exportar(lado_a_lado(coluna_b=""))
+        self.assertNotEqual(rc, 0)
+        self.assertIn("duas colunas", err)
+
+    def test_par_citado_num_exemplo_nao_e_par(self):
+        # O #+begin_ladoalado dentro de um bloco de exemplo é texto: o
+        # include sem #+CAPTION depois dele não ganha a forma longa.
+        rc, tex, err = self.exportar(
+            "* T\n\n  #+begin_example\n  #+begin_ladoalado\n"
+            "  #+end_example\n\n  #+NAME: code:solto\n"
+            '  #+INCLUDE: "codigo/contador.ts" src typescript :trecho "cliques"'
+            ' :linha "linha-outro" "outro();"\n\n'
+            "  Veja a [[(linha-outro)]].\n")
+        self.assertNotEqual(rc, 0)
+        self.assertIn("sem #+CAPTION", err)
+
+
 RELOGIO = """\
 // cópia de outro lugar
 

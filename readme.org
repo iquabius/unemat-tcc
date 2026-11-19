@@ -303,6 +303,37 @@
    As regras sobre o que entra no arquivo e na linha "Fonte:" estão em
    =.claude/skills/revisao-de-texto/references/listagens.md=.
 
+*** Duas listagens lado a lado
+
+   Duas listagens que se comparam vão num Código só, em duas colunas, (a) e
+   (b), num bloco =ladoalado= com a legenda, o rótulo e o =:fonte= do
+   Código; cada coluna é um =#+INCLUDE= com =:trecho=, com o título no
+   =:coluna= e o =#+NAME= dela:
+
+   #+begin_example
+   ,#+CAPTION: O Contador no Web Component e no React.
+   ,#+NAME: code:contador
+   ,#+ATTR_LATEX: :fonte "elaborado pelo autor."
+   ,#+begin_ladoalado
+   ,#+NAME: code:contador-wc
+   ,#+ATTR_LATEX: :coluna "Web Component"
+   ,#+INCLUDE: "codigo/contador-wc.ts" src typescript :trecho "listagem"
+   ,#+NAME: code:contador-react
+   ,#+ATTR_LATEX: :coluna "React"
+   ,#+INCLUDE: "codigo/contador-react.tsx" src tsx :trecho "listagem"
+   ,#+end_ladoalado
+   #+end_example
+
+   A exportação faz o =listing= com o ambiente =ladoalado= de
+   =texto/latex/src_code.sty= e um =\colunadecodigo= por coluna; o
+   =\ref= de uma coluna imprime "M(a)", e o coderef, "linha N do Código
+   M(a)". Os números da coluna da direita ficam no vão entre as colunas,
+   que cabe os do PDF do latexdiff, com os algarismos do número de linhas
+   do maior trecho das duas colunas; a listagem velha com mais algarismos
+   que a nova passa do vão. O par sem duas colunas com =:coluna= ou sem
+   =#+CAPTION=, a coluna com =#+CAPTION= e o =:coluna= fora de um
+   =ladoalado= param a exportação.
+
 *** Citar uma linha da listagem
 
    O texto cita uma linha pelo coderef do Org, e o número sai da exportação:
@@ -339,14 +370,16 @@
      #+end_example
 
    Por convenção, que a exportação não confere, o rótulo começa por =linha-=. O
-   bloco do rótulo precisa de =#+NAME=, e a forma longa, de =#+CAPTION=. O
-   rótulo vale no capítulo: a frase cita a linha de uma listagem incluída no
-   mesmo =.org=, porque o exportador lê um capítulo por vez. Param a exportação
-   o padrão que não casa ou casa mais de uma linha, o rótulo repetido nos
-   includes do capítulo (ou num bloco escrito no próprio Org, quando a frase o
-   cita), o rótulo num include sem =#+NAME=, a forma longa num bloco sem
-   =#+CAPTION=, o bloco com rótulo que não numera de 1 (=-n K=, =firstnumber=)
-   e o comentário que sairia no PDF: num include sem =-r= ou sem =-l=, ou um
+   bloco do rótulo precisa de =#+NAME=, e a forma longa, de =#+CAPTION= ou de
+   ser uma coluna de um =ladoalado=, que o Código do par numera. O rótulo vale
+   no capítulo: a frase cita a linha de uma listagem incluída no mesmo =.org=,
+   porque o exportador lê um capítulo por vez. Param a exportação o padrão que
+   não casa ou casa mais de uma linha, o rótulo repetido nos includes do
+   capítulo (ou num bloco escrito no próprio Org, quando a frase o cita), o
+   rótulo num include sem =#+NAME=, a forma longa num bloco sem =#+CAPTION=
+   fora de um =ladoalado=, o bloco com rótulo que não numera de 1 (=-n K=,
+   =firstnumber=) e o comentário que sairia no PDF: num include sem =-r= ou
+   sem =-l=, ou um
    =(ref:...)= fora do formato do =-l=. O coderef de um bloco escrito no próprio
    Org, com um rótulo que nenhum include tem, sai como o Org o faz. No Emacs, o
    =C-c C-o= no link abre o arquivo de código na linha do rótulo. O comando

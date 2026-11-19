@@ -18,7 +18,9 @@ Em 2026-11-15, uma listagem do texto ainda não segue tudo: o
 - Um arquivo por listagem, com o nome do `#+NAME` sem o `code:`
   (`code:cronometro-react` vem de `cronometro-react.jsx`). Uma listagem
   pode mostrar duas ideias, como a `code:filtro-combinacao`, com a
-  espera e o cancelamento.
+  espera e o cancelamento. No par lado a lado (`readme.org`, "Duas
+  listagens lado a lado"), cada coluna é uma listagem, com o arquivo
+  pelo `#+NAME` dela, e o `#+NAME` do Código do par não tem arquivo.
 - O cabeçalho, num comentário antes do `#region listagem`, diz de onde o
   código vem, o que mudou do original e por quê, e como ele foi
   conferido: a data, o ambiente e o resultado (o que a tela mostrou, ou

@@ -24,13 +24,15 @@
 ;;
 ;; O .dir-locals.el carrega este arquivo ao abrir um Org de texto/, e o
 ;; bin/exportar-org.sh, com -l. Os ganchos e os advices (abaixo) são
-;; globais: o do :fonte age em todo bloco com o atributo, e os outros, só
+;; globais: o do :fonte age em todo bloco com o atributo, o do :coluna, em
+;; todo bloco com ele, o do par, em todo bloco ladoalado, e os outros, só
 ;; sobre o que vem de um #+INCLUDE com :trecho; o bloco escrito no próprio
 ;; Org e o coderef dele saem como o Org os faz, salvo o rótulo que um
 ;; desses includes também tem, que para a exportação quando a frase o cita.
 
 ;;; Code:
 
+(require 'cl-lib)
 (require 'ox)
 (require 'org-src)
 
@@ -131,12 +133,25 @@ N é o número da linha na listagem; LEGENDA diz se o bloco tem #+CAPTION; TIPO 
       (setq inicio (match-end 0)))
     (nreverse pares)))
 
+(defun listagens-org--par-p (elemento)
+  "Se ELEMENTO é um bloco ladoalado."
+  (and (eq (org-element-type elemento) 'special-block)
+       (string= (downcase (org-element-property :type elemento)) "ladoalado")))
+
+(defun listagens-org--no-par-p (elemento)
+  "Se ELEMENTO está dentro de um bloco ladoalado, pelo parser do Org: o
+#+begin_ladoalado citado num bloco de exemplo não conta."
+  (seq-find #'listagens-org--par-p (org-element-lineage elemento)))
+
 (defun listagens-org--afiliadas ()
   "(NAME . LEGENDA) do #+INCLUDE no ponto, lidos pelo próprio Org.
-NAME é o #+NAME, ou nil; LEGENDA diz se há #+CAPTION, curta ou não."
+NAME é o #+NAME, ou nil; LEGENDA diz se há #+CAPTION, curta ou não, ou
+se o include é uma coluna de um ladoalado, que o \\colunadecodigo numera."
   (let ((elemento (org-element-at-point)))
     (cons (org-element-property :name elemento)
-          (and (org-element-property :caption elemento) t))))
+          (and (or (org-element-property :caption elemento)
+                   (listagens-org--no-par-p elemento))
+               t))))
 
 (defun listagens-org--linhas-do-trecho (arquivo intervalo)
   "Cada linha do INTERVALO \"A-B\" de ARQUIVO: (LINHA-NO-ARQUIVO N TEXTO).
@@ -343,6 +358,90 @@ linha numerada."
               (substring saida (match-end 0))))))
 
 (advice-add 'org-latex-src-block :around #'listagens-org--alvo)
+
+;; Duas listagens lado a lado num Código só, (a) e (b) (o ladoalado do
+;; texto/latex/src_code.sty, escolhas do autor de 2026-11-18):
+;;
+;;   #+CAPTION: O Contador no Web Component e no React.
+;;   #+NAME: code:contador
+;;   #+ATTR_LATEX: :fonte "elaborado pelo autor."
+;;   #+begin_ladoalado
+;;   #+NAME: code:contador-wc
+;;   #+ATTR_LATEX: :coluna "Web Component"
+;;   #+INCLUDE: "codigo/contador-wc.ts" src typescript :trecho "listagem"
+;;   #+NAME: code:contador-react
+;;   #+ATTR_LATEX: :coluna "React"
+;;   #+INCLUDE: "codigo/contador-react.tsx" src tsx :trecho "listagem"
+;;   #+end_ladoalado
+;;
+;; O bloco vira o listing, com a legenda, o #+NAME, o :options ([htbp],
+;; sem ele) e o :fonte do bloco; cada coluna, um \colunadecodigo com o
+;; título do :coluna e o #+NAME dela, que leva o coderef a "linha N do
+;; Código M(a)". O ladoalado recebe os algarismos da maior linha das
+;; duas colunas, para o vão caber os números do PDF do latexdiff.
+
+(defun listagens-org--sem-aspas (valor)
+  "VALOR de um atributo sem as aspas que o Org devolve com ele."
+  (replace-regexp-in-string "\\`\"\\(.*\\)\"\\'" "\\1" valor))
+
+(defun listagens-org--coluna (exportar bloco conteudo info)
+  "Chama EXPORTAR e, no BLOCO com :coluna, põe o \\colunadecodigo antes."
+  (let ((coluna (org-export-read-attribute :attr_latex bloco :coluna)))
+    (if (not coluna)
+        (funcall exportar bloco conteudo info)
+      (setq coluna (listagens-org--sem-aspas coluna))
+      (unless (listagens-org--par-p (org-element-lineage bloco '(special-block)))
+        (user-error "Listagem: :coluna fora de um ladoalado: \"%s\"" coluna))
+      ;; A legenda é a do Código do par; a da coluna abriria um listing
+      ;; dentro da minipage dela.
+      (when (org-element-property :caption bloco)
+        (user-error "Listagem: a coluna \"%s\" não leva #+CAPTION, que é do ladoalado"
+                    coluna))
+      (let ((nome (org-element-property :name bloco)))
+        (concat (format "\\colunadecodigo%s{%s}\n"
+                        (if nome (format "[%s]" nome) "") coluna)
+                (funcall exportar bloco conteudo info))))))
+
+(advice-add 'org-latex-src-block :around #'listagens-org--coluna)
+
+(defun listagens-org--linhas-dos-minted (latex)
+  "Quantas linhas tem cada minted de LATEX."
+  (let ((inicio 0) contas)
+    (while (string-match "\\\\begin{minted}[^\n]*\n\\(\\(?:.*\n\\)*?\\)\\\\end{minted}"
+                         latex inicio)
+      (push (cl-count ?\n (match-string 1 latex)) contas)
+      (setq inicio (match-end 0)))
+    (nreverse contas)))
+
+(defun listagens-org--par (exportar bloco conteudo info)
+  "No BLOCO ladoalado, o listing com as duas colunas; senão, EXPORTAR."
+  (if (not (listagens-org--par-p bloco))
+      (funcall exportar bloco conteudo info)
+    ;; As colunas se contam na árvore do Org, e não no LaTeX exportado,
+    ;; em que o código de uma coluna pode citar o \colunadecodigo.
+    (let* ((nome (or (org-element-property :name bloco) "sem #+NAME"))
+           (blocos (org-element-map bloco 'src-block #'identity info))
+           (colunas (seq-count (lambda (b)
+                                 (org-export-read-attribute :attr_latex b :coluna))
+                               blocos))
+           (linhas (listagens-org--linhas-dos-minted (or conteudo "")))
+           (fonte (org-export-read-attribute :attr_latex bloco :fonte))
+           (opcoes (org-export-read-attribute :attr_latex bloco :options)))
+      (unless (and (= (length blocos) 2) (= colunas 2) (= (length linhas) 2))
+        (user-error "Listagem: o ladoalado %s precisa de duas colunas com :coluna"
+                    nome))
+      (unless (org-element-property :caption bloco)
+        (user-error "Listagem: o ladoalado %s precisa de #+CAPTION" nome))
+      (concat "\\begin{listing}" (or opcoes "[htbp]") "\n"
+              (org-latex--caption/label-string bloco info)
+              (format "\\begin{ladoalado}[%d]\n"
+                      (length (number-to-string (apply #'max linhas))))
+              conteudo
+              "\\end{ladoalado}\n"
+              (if fonte (format "\\fonte{%s}\n" (listagens-org--sem-aspas fonte)) "")
+              "\\end{listing}"))))
+
+(advice-add 'org-latex-special-block :around #'listagens-org--par)
 
 ;; No Emacs, o Org procura o rótulo do [[(rótulo)]] só no próprio .org, e
 ;; ele está no arquivo que o include puxa. O gancho abaixo o procura nos
