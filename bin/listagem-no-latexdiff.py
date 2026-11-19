@@ -74,15 +74,15 @@ bgcolorpadding, o framerule do \\setminted do mesmo arquivo e o
 framerulealtoepe do \\fvset dele; o tamanho da fonte e a altura das
 linhas, a listagem lê do \\setminted global do documento, onde o minted 3 o
 guarda, e com um minted.sty que não o guarda ali sai no tamanho do
-texto, com outro aviso. A quebra das linhas longas (breaklines e
-breakanywhere) também se escreve aqui, igual à do \\setminted do mesmo
-arquivo. A listagem cujo minted tem opções além do [] vazio, ou cuja
-linguagem não tem lexer no Pygments, fica como veio: a listagem
-montada aqui não leva as opções. O par com opções num dos dois minted
-não se compara, e cada lado segue como listagem sem par. Duas linhas
-vazias seguidas no código apagado, o latexdiff as escreve como uma só,
-e o número de antes das linhas seguintes ficaria uma abaixo do
-original. Com o --velho=DIR, o
+texto, com outro aviso. A quebra das linhas longas (a QUEBRA: no
+espaço, antes do ponto e depois do parêntese que abre, da vírgula e do
+>) também se escreve aqui, igual à do \\setminted do mesmo arquivo. A listagem
+cujo minted tem opções além do [] vazio, ou cuja linguagem não tem
+lexer no Pygments, fica como veio: a listagem montada aqui não leva as
+opções. O par com opções num dos dois minted não se compara, e cada
+lado segue como listagem sem par. Duas linhas vazias seguidas no código
+apagado, o latexdiff as escreve como uma só, e o número de antes das
+linhas seguintes ficaria uma abaixo do original. Com o --velho=DIR, o
 diretório do .tex velho, que o bin/latexdiff-tcc.sh passa, as linhas
 velhas, as da apagada e as da velha do par, vêm de lá (da_fonte()), pelo
 \\label do float da listagem, quando batem com as do comentário salvo
@@ -499,9 +499,10 @@ PREAMBULO = r"""%DIF LISTAGENS ALTERADAS (bin/listagem-no-latexdiff.py)
     \par\nobreak\nointerlineskip
   \fi
   \parskip=\z@
-  % O breakanywhere também dentro do \DIFPY (o PREFIXO), como o minted faz
-  % com o \PYG: sem isso, um token longo passa da moldura ou do fundo. O
-  % gancho é trocado no grupo, e não somado ao global do fvextra.
+  % A quebra também dentro do \DIFPY (o PREFIXO), como o minted faz com o
+  % \PYG: sem isso, o ponto e o parêntese de um token não quebram, e a
+  % linha passa da moldura ou do fundo. O gancho é trocado no grupo, e
+  % não somado ao global do fvextra.
   \def\FV@PygmentsHook{\FV@VerbatimPygments\DIFPY\DIFPY}%
   \let\FancyVerbHighlightLineFirst\DIFlst@destaque
   \let\FancyVerbHighlightLineMiddle\DIFlst@destaque
@@ -572,6 +573,10 @@ DEFINICOES_REMENDADAS = (r"\def\DIFPYZsq{\char`\'}", r"\def\DIFPYZhy{\char`\-}")
 # direção não fica só na cor da faixa (WCAG 2.2, 1.4.1).
 RECUO = {"-": r"\DIFlstrecuomenos", "+": r"\DIFlstrecuomais"}
 FIM_DO_PREAMBULO = "%DIF FIM DAS LISTAGENS\n"
+# A quebra da linha longa do \setminted do texto/latex/src_code.sty, para a
+# listagem nova quebrar nos mesmos pontos que o minted do texto.
+QUEBRA = ("breaklines,breakbefore=.,breakafter={(,>},"
+          "breakbeforesymbolpre={},breakaftersymbolpre={}")
 
 
 def figura():
@@ -866,8 +871,7 @@ def verbatim(nome, linhas, tok_velho, tok_novo, formatador, alvo=None,
         "xrightmargin=\\csname DIFlst@folga\\endcsname,"
         "numbersep=\\csname DIFlst@numsep\\endcsname,"
         f"{caixa}vspace=0pt,listparameters=\\csname DIFlst@lista\\endcsname,"
-        "breaklines,"
-        f"breakanywhere,highlightlines={{1-{len(linhas)}}}]")
+        f"{QUEBRA},highlightlines={{1-{len(linhas)}}}]")
     partes += codigo
     partes.append("\\end{Verbatim}")
     # A moldura desce a folga do pé abaixo da última linha

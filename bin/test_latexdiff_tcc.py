@@ -1656,8 +1656,27 @@ class MolduraDaTabela(unittest.TestCase):
         self.assertNotIn("Overfull", log)
 
 
-LINHA_LONGA = ("const pontuacao = calcularPontuacaoFinal(jogadorAtual, partidaEmAndamento, "
-               "regrasDoCampeonato, historicoDePartidas, bonusDaRodada);")
+# Mais larga que a moldura, com a cadeia de métodos sem espaço, que só
+# quebra antes do ponto ou depois do parêntese, sem partir um nome.
+LINHA_LONGA = ("const pontuacao = calcularPontuacaoFinal(jogadorAtual, partidaEmAndamento)"
+               ".ajustarPelasRegrasDoCampeonato(historicoDePartidas)"
+               ".somarBonusDaRodada(bonusDaRodada);")
+
+
+def quebras_fora_do_lugar(linhas):
+    """As quebras das linhas do PDF que partem a LINHA_LONGA fora de um
+    espaço, de antes do ponto e de depois do parêntese, da vírgula e do >
+    (a quebra do \\setminted do texto/latex/src_code.sty): os dois
+    caracteres em volta de cada uma."""
+    letras = [k for k, c in enumerate(LINHA_LONGA) if c != " "]
+    fora, feitas = [], 0
+    for linha in linhas[:-1]:
+        feitas += len(linha.replace(" ", ""))
+        antes, depois = letras[feitas - 1], letras[feitas]
+        if not (depois - antes > 1 or LINHA_LONGA[depois] == "."
+                or LINHA_LONGA[antes] in "(,>"):
+            fora.append(LINHA_LONGA[antes] + LINHA_LONGA[depois])
+    return fora
 
 
 def tres_floats(conteudo, preambulo=""):
@@ -1782,6 +1801,7 @@ class MesmaAlturaComESemOLatexdiff(unittest.TestCase):
         linhas = self.linhas_da_longa(palavras_sem)
         self.assertEqual("".join(linhas).replace(" ", ""), LINHA_LONGA.replace(" ", ""))
         self.assertGreater(len(linhas), 1, linhas)
+        self.assertEqual(quebras_fora_do_lugar(linhas), [], linhas)
         self.assertEqual(self.linhas_da_longa(palavras_com), linhas)
 
     def test_lualatex(self):

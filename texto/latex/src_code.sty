@@ -80,9 +80,17 @@
   mathescape,
   % A linha longa quebra dentro do fundo, e não passa da página; nos
   % mesmos pontos que a listagem nova do bin/listagem-no-latexdiff.py,
-  % para a listagem tomar a mesma altura nos dois PDFs.
+  % para a listagem tomar a mesma altura nos dois PDFs. Quebra no
+  % espaço, antes do ponto e depois do parêntese que abre, da vírgula e
+  % do >, sem sinal no fim da linha partida: na coluna de um par lado a lado, o
+  % breakanywhere enchia a linha até a beira e partia o identificador e
+  % a cadeia (getAttr|ibute). O trecho sem nenhum desses pontos passa da
+  % beira.
   breaklines,
-  breakanywhere,
+  breakbefore=.,
+  breakafter={(,>},
+  breakbeforesymbolpre={},
+  breakaftersymbolpre={},
 }
 
 % Código no meio do texto em preto (NBR 14724, 5.1); as cores ficam nos

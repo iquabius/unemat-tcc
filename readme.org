@@ -549,7 +549,8 @@
    legenda e a fonte nos mesmos lugares: a moldura e a aba flutuam por
    cima, e a da listagem fica no lugar do fundo e da borda do =minted=;
    a linha longa, a listagem nova do filtro e o =minted= do texto a
-   quebram nos mesmos pontos (=breaklines= e =breakanywhere=, escritos
+   quebram nos mesmos pontos (no espaço, antes do ponto e depois do
+   parêntese que abre, da vírgula e do =>=, sem partir um nome; escritos
    no filtro e no =\setminted= de =texto/latex/src_code.sty=). O tamanho da
    fonte e a altura das linhas da listagem do filtro vêm do =\setminted=
    global (o de uma linguagem não conta), que ele lê numa lista interna
