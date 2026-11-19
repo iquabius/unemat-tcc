@@ -5,7 +5,9 @@
 
     python3 -m unittest discover -s bin -p 'test_*.py'
 """
+import contextlib
 import importlib.util
+import io
 import os
 import subprocess
 import sys
@@ -135,6 +137,78 @@ class Paragrafos(unittest.TestCase):
         self.assertEqual([(t.linha, t.numero) for t in partes],
                          [(3, 1), (6, None), (8, 2)])
         self.assertEqual(partes[1].citacoes, {"t": 6})
+
+    def test_rotulo_e_o_paragrafo_que_o_pdf_numera(self):
+        """O § do paragrafos.sty (paragrafos_org da skill escrita-academica):
+        a lista e a nota inline ficam no parágrafo de antes, o enunciado
+        conta, a lista de definição junta os itens que o PDF numera um a um,
+        e a citação de um item leva o § dele."""
+        texto = textwrap.dedent("""\
+            Pergunta-se, então (P1): {{{enun-p1}}}
+
+            Especificamente:
+
+            - implementar cinco interfaces cite:a;
+
+            @@latex:\\notamudou[inline]{O objetivo sai.}@@
+
+            A {{{p1}}} é exploratória.
+
+            * Seção
+            - Viscosidade: :: a resistência.
+            - Visibilidade: :: ver cite:b.
+            - Concisão: :: de novo cite:b.
+            """)
+        partes = [t for t in cf.trechos(texto) if t.numero]
+        self.assertEqual([(t.linha, t.rotulo) for t in partes],
+                         [(1, "§1"), (3, "§2"), (5, "§2, lista"),
+                          (7, "§2, nota"), (9, "§3"), (12, "§1.1–1.3")])
+        self.assertEqual(partes[-1].rotulo_na(partes[-1].citacoes["b"]),
+                         "§1.2")
+        cap = cf.Capitulo("intro.org", texto, [], todas=True)
+        self.assertIn(("citacao", "intro.org", 13, "§1.2 b"), cap.problemas)
+        self.assertIn(("citacao", "intro.org", 5, "§2, lista a"),
+                      cap.problemas)
+        saida = io.StringIO()
+        with contextlib.redirect_stdout(saida):
+            cf.imprimir_paragrafos(cap)
+        self.assertIn("intro.org:12: §1.1–1.3 «- Viscosidade:",
+                      saida.getvalue())
+        self.assertIn("  b (§1.2 ou §1.3): sem entrada", saida.getvalue())
+        # o trecho de um § só
+        self.assertIn("  a: sem entrada", saida.getvalue())
+
+    def test_nota_inline_no_meio_da_linha_abre_outro_paragrafo(self):
+        """O PDF abre um § depois da caixa da nota inline no meio da linha:
+        o trecho sai com o intervalo, e a citação depois da caixa leva o §
+        de depois."""
+        texto = textwrap.dedent("""\
+            * Seção
+            Antes cite:a @@latex:\\notamudou[inline]{N}@@ depois cite:b,
+            que continua cite:a.
+            """)
+        trecho, = [t for t in cf.trechos(texto) if t.numero]
+        self.assertEqual(trecho.rotulo, "§1.1–1.2")
+        self.assertTrue(trecho.varios)
+        cap = cf.Capitulo("intro.org", texto, [], todas=True)
+        self.assertIn(("citacao", "intro.org", 2, "§1.1 a"), cap.problemas)
+        self.assertIn(("citacao", "intro.org", 2, "§1.2 b"), cap.problemas)
+        saida = io.StringIO()
+        with contextlib.redirect_stdout(saida):
+            cf.imprimir_paragrafos(cap)
+        self.assertIn("intro.org:2: §1.1–1.2 «Antes", saida.getvalue())
+        self.assertIn("  a (§1.1 ou §1.2): sem entrada", saida.getvalue())
+        self.assertIn("  b (§1.2): sem entrada", saida.getvalue())
+
+    def test_citacao_depois_da_quebra_para_o_sem_recuo(self):
+        """O texto depois de \\par\\noindent no meio da linha fica sem §, e
+        a citação dele não é do § de antes."""
+        texto = ("Antes cite:a @@latex:\\par@@ @@latex:\\noindent@@"
+                 " Texto cite:b.\n")
+        cap = cf.Capitulo("intro.org", texto, [], todas=True)
+        self.assertIn(("citacao", "intro.org", 1, "§1 a"), cap.problemas)
+        self.assertIn(("citacao", "intro.org", 1, "§1, sem recuo b"),
+                      cap.problemas)
 
 
 class Matriz(unittest.TestCase):

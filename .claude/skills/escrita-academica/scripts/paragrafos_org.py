@@ -5,8 +5,8 @@
 O pacote texto/latex/paragrafos.sty numera na margem direita os parágrafos
 de cada capítulo: §1, §2... antes da primeira seção, §2.1, §2.2... dentro
 da seção 2, com as subseções na conta da seção. O autor cita o parágrafo
-por esse número, e o metricas_texto.py (--orcamento) dá o mesmo, por
-marcas() e rotulo_do_trecho().
+por esse número, e o metricas_texto.py (--orcamento) e o
+bin/conferir-fontes.py dão o mesmo, por marcas() e rotulo_do_trecho().
 
 A regra do pacote, lida no .org como o ox-latex o exporta (os parágrafos
 se separam por linha em branco, por título e por comentário, # x ou o
@@ -112,9 +112,9 @@ rotulo() diz como se chama a linha: "§17" no parágrafo que o PDF numera,
 põe dentro do §16, e "§16, nota" (a caixa da nota inline) ou "§16, sem
 recuo" no que fica depois dele, sem número;
 rotulo_do_trecho(), um trecho de várias linhas, com o intervalo
-("§1.21–1.25") quando ele junta parágrafos numerados; paragrafo_na(),
-o número do parágrafo do PDF num ponto de uma linha; continua(), se duas
-linhas seguidas ficam no mesmo trecho: o mesmo
+("§1.21–1.25") quando ele junta parágrafos numerados; rotulo_na(), o
+ponto de uma linha, e paragrafo_na(), o número do parágrafo do PDF nesse
+ponto; continua(), se duas linhas seguidas ficam no mesmo trecho: o mesmo
 número e o mesmo tipo, sem abrir parágrafo.
 """
 import re
@@ -1248,6 +1248,14 @@ def _no_ponto(marcas_do_trecho, linha, coluna):
     m = marcas_do_trecho[n]
     return m, _depois_do_meio(m, [(c, r) for c, r in m.meio
                                   if n < linha or c <= coluna])
+
+
+def rotulo_na(marcas_do_trecho, linha, coluna=0):
+    """O rótulo no ponto (linha, coluna), contada de 0: o da última marca
+    até a linha, ou o do trecho que abre no meio dela antes da coluna; None
+    sem marca até a linha."""
+    m = trecho_na(marcas_do_trecho, linha, coluna)
+    return rotulo(m) if m else None
 
 
 def paragrafo_na(marcas_do_trecho, linha, coluna=0):

@@ -1565,6 +1565,8 @@ class Notas(unittest.TestCase):
                           5: "§2, nota", 6: "§3", 8: "§4", 9: "§4"})
         linha = texto.splitlines()[1]
         self.assertEqual(m[2].meio, ((linha.index("@@") + 2, "2"),))
+        self.assertEqual(po.rotulo_na(m, 2, linha.index("cite:x")), "§1, nota")
+        self.assertEqual(po.rotulo_na(m, 2, linha.index("cite:b")), "§2")
         self.assertFalse(po.continua(m[1], m[2]))
 
     def test_nota_desligada_nao_abre_o_paragrafo(self):
@@ -1631,8 +1633,9 @@ class Notas(unittest.TestCase):
 
 
 class Trechos(unittest.TestCase):
-    """O rótulo de um trecho de várias linhas e a continuação de uma linha
-    na seguinte, que o orçamento do metricas_texto.py usa."""
+    """O rótulo de um trecho de várias linhas, o de um ponto dele e a
+    continuação de uma linha na seguinte, que o conferir-fontes.py e o
+    orçamento do metricas_texto.py usam."""
 
     TEXTO = textwrap.dedent("""\
         Antes cite:a @@latex:\\notamudou[inline]{N}@@ depois cite:b,
@@ -1651,6 +1654,22 @@ class Trechos(unittest.TestCase):
                          "§3")
         self.assertEqual(po.rotulo_do_trecho({5: m[5], 6: m[6]}), "§3, lista")
         self.assertIsNone(po.rotulo_do_trecho({}))
+
+    def test_rotulo_na_coluna_da_citacao(self):
+        m = po.marcas(self.TEXTO)
+        linha = self.TEXTO.splitlines()[0]
+        self.assertEqual(po.rotulo_na(m, 1, linha.index("cite:a")), "§1")
+        self.assertEqual(po.rotulo_na(m, 1, linha.index("cite:b")), "§2")
+        self.assertEqual(po.rotulo_na(m, 2), "§2")
+        self.assertEqual(po.rotulo_na(m, 3), "§2")   # sem marca na linha
+        self.assertEqual(po.rotulo_na(m, 5), "§3, lista")
+        self.assertIsNone(po.rotulo_na({5: m[5]}, 4))
+
+    def test_rotulo_na_depois_da_quebra_para_o_sem_recuo(self):
+        m = po.marcas(self.QUEBRA_SEM_RECUO)
+        linha = self.QUEBRA_SEM_RECUO.splitlines()[0]
+        self.assertEqual(po.rotulo_na(m, 1, linha.index("cite:b")),
+                         "§1, sem recuo")
 
     def test_trecho_que_comeca_na_lista_e_abre_outro_paragrafo(self):
         """O trecho que começa na lista do §1 e abre o §2 cobre os dois."""

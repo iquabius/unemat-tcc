@@ -29,10 +29,29 @@ código 1 se houver algum:
 O link se procura como o Org procura um link de texto: sem diferença de
 maiúsculas e com qualquer espaço ou quebra de linha entre as palavras, na
 primeira ocorrência. Parágrafo é o trecho entre linhas em branco, sem os
-títulos, as linhas #+ e os comentários; conta-se de 1, e o §N da saída só
-orienta a leitura. Valem as citações do org-ref (cite:, textcite:,
-[[cite:chave][p. N]], várias chaves separadas por vírgula ou ponto e
-vírgula, e a forma do org-ref 3 com a página de cada chave,
+títulos, as linhas #+ e os comentários; o título e o bloco comment, src
+ou example fecham o trecho e ficam de fora.
+
+No capítulo, o § da saída é o que o PDF imprime na margem
+(texto/latex/paragrafos.sty), pela regra do paragrafos_org.py da skill
+escrita-academica, a mesma do metricas_texto.py: §17, ou §2.3 na seção
+2; "§16, lista" (ou citação, continuação) no trecho que começa no que o
+PDF põe dentro do §16, e "§16, nota" (a caixa da nota inline) ou "§16,
+sem recuo" no que fica depois dele, sem número; "rodapé" na definição de
+nota de rodapé, a que começa na coluna 0; "sem §" no trecho sem linha
+de texto marcada, o que o PDF não imprime (a prosa da seção Footnotes
+fora de uma definição, a subárvore COMMENT) e a tabela e a figura, que
+ele imprime sem §; e "§1.21–1.25" no trecho que tem linhas em
+parágrafos que o PDF numera à parte (os itens de uma lista de definição,
+o texto antes e depois de uma nota inline, também no meio da linha, e o
+que começa na lista do §1 e abre o §2, "§1–2"). A citação sem entrada
+leva o § da primeira citação da chave no trecho, e, no --paragrafos,
+nesse trecho, cada afirmação e cada chave sem entrada levam o § de cada
+citação da chave, como "§1.24 ou §1.25". No glossário, o § é a ordem da
+entrada no arquivo, §1, §2 e assim por diante. Valem as citações do
+org-ref (cite:,
+textcite:, [[cite:chave][p. N]], várias chaves separadas por vírgula ou
+ponto e vírgula, e a forma do org-ref 3 com a página de cada chave,
 [[cites:&a p. N;&b p. M]]), fora de comentários.
 
 No glossário, cada \\newglossaryentry conta como um parágrafo, até a
@@ -61,6 +80,11 @@ import re
 import subprocess
 import sys
 from pathlib import Path
+
+# O § que o PDF imprime na margem, pela mesma regra do metricas_texto.py.
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent
+                       / ".claude/skills/escrita-academica/scripts"))
+import paragrafos_org  # noqa: E402
 
 TIPO_CITACAO = (r"(?:(?:[Tt]ext|[Pp]aren|[Aa]uto|[Ff]oot|[Ss]mart|[Ff]ull|no)?"
                 r"[Cc]ite[a-z]*)\*?")
@@ -169,34 +193,68 @@ def chaves_tex(comando, argumentos, texto):
 
 
 class Trecho:
-    """Um parágrafo (numero >= 1) ou um título do Org (numero None)."""
+    """Um parágrafo (numero >= 1) ou um título do Org (numero None). No
+    capítulo, marcas são as Marca do paragrafos_org das linhas dele, de onde
+    sai o § que o PDF imprime; sem elas (None), como nas entradas do
+    glossário, o rótulo é o número na ordem, e o trecho do capítulo sem
+    linha de texto marcada (o que o PDF não imprime, a tabela, a figura)
+    sai como "sem §"."""
 
-    def __init__(self, linha, linhas, numero, ler=citacoes):
+    def __init__(self, linha, linhas, numero, ler=citacoes, marcas=None):
         self.linha = linha
         self.numero = numero
+        self.marcas = marcas
         self.legivel = " ".join(" ".join(linhas).split())
         self.texto = self.legivel.casefold()
         self.citacoes = {}  # chave -> primeira linha em que aparece
+        self.posicoes = {}  # chave -> (linha, coluna) de cada citação
         # O parágrafo inteiro, e não linha a linha: o link do org-ref 3, com
         # espaços, pode quebrar de linha no meio.
         bruto = "\n".join(linhas)
         for pos, chave in ler(bruto):
-            self.citacoes.setdefault(chave, linha + bruto.count("\n", 0, pos))
+            n = linha + bruto.count("\n", 0, pos)
+            coluna = pos - (bruto.rfind("\n", 0, pos) + 1)
+            self.citacoes.setdefault(chave, n)
+            self.posicoes.setdefault(chave, []).append((n, coluna))
 
     @property
     def rotulo(self):
-        return f"§{self.numero}" if self.numero else "título"
+        """O § do PDF (paragrafos_org.rotulo_do_trecho): o do parágrafo, os
+        do primeiro e do último que o trecho junta (os itens de uma lista
+        de definição, o texto antes e depois de uma nota inline: §1.21–1.25;
+        §1–2 no que começa na lista do §1 e abre o §2), ou o do parágrafo em
+        que o PDF o põe (§16, lista)."""
+        if not self.numero:
+            return "título"
+        if self.marcas is None:
+            return f"§{self.numero}"
+        return paragrafos_org.rotulo_do_trecho(self.marcas) or "sem §"
+
+    @property
+    def varios(self):
+        """Se o trecho tem linhas em parágrafos que o PDF numera à parte,
+        também no que começa na lista do §1 e abre o §2."""
+        return len(paragrafos_org.paragrafos_do_trecho(self.marcas or {})) > 1
+
+    def rotulo_na(self, linha, coluna=0):
+        """O § do PDF no ponto do trecho (o da citação), ou, sem marca até
+        ele, o rótulo do trecho."""
+        return (paragrafos_org.rotulo_na(self.marcas or {}, linha, coluna)
+                or self.rotulo)
 
 
 def trechos(texto):
     """Os parágrafos e os títulos do capítulo, na ordem do arquivo."""
     saida, atual, inicio, numero, bloco = [], [], 0, 0, None
+    marcas = paragrafos_org.marcas(texto)
 
     def fechar():
         nonlocal atual, numero
         if atual:
             numero += 1
-            saida.append(Trecho(inicio, atual, numero))
+            fim = inicio + len(atual)
+            saida.append(Trecho(inicio, atual, numero, marcas={
+                n: marcas[n] for n in range(inicio, fim) if n in marcas}))
         atual = []
 
     for n, linha in enumerate(texto.splitlines(), 1):
@@ -323,9 +381,10 @@ class Capitulo:
             if not self.na_conferencia(trecho, todas):
                 continue
             for chave in self.sem_entrada(trecho):
-                self.problemas.append(("citacao", nome,
-                                       trecho.citacoes[chave],
-                                       f"{trecho.rotulo} {chave}"))
+                linha, coluna = trecho.posicoes[chave][0]
+                self.problemas.append((
+                    "citacao", nome, linha,
+                    f"{trecho.rotulo_na(linha, coluna)} {chave}"))
 
     def problema(self, tipo, afirmacao, mensagem):
         self.problemas.append((tipo, afirmacao.nome, afirmacao.linha,
@@ -388,14 +447,26 @@ def imprimir_paragrafos(cap):
         comeco = trecho.legivel if len(trecho.legivel) <= 60 \
             else trecho.legivel[:60] + "…"
         print(f"{cap.nome}:{trecho.linha}: {trecho.rotulo} «{comeco}»")
+
+        def onde(chave):
+            """O § de cada citação da chave no trecho que junta parágrafos
+            do PDF; a afirmação não diz qual delas sustenta, e a chave
+            citada em dois itens leva os dois."""
+            if not trecho.varios or chave not in trecho.citacoes:
+                return ""
+            rotulos = dict.fromkeys(trecho.rotulo_na(n, c)
+                                    for n, c in trecho.posicoes[chave])
+            return f" ({' ou '.join(rotulos)})"
+
         for a in afirmacoes:
             nota = ("" if a.chave in trecho.citacoes
                     else " — o parágrafo não cita")
-            print(f"  {a.nome}:{a.linha}: {a.chave}{a.resto}{nota}")
+            print(f"  {a.nome}:{a.linha}: {a.chave}{a.resto}"
+                  f"{onde(a.chave)}{nota}")
             for linha in a.corpo:
                 print(f"    {linha}")
         for chave in cap.sem_entrada(trecho):
-            print(f"  {chave}: sem entrada")
+            print(f"  {chave}{onde(chave)}: sem entrada")
         print()
 
 
