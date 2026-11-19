@@ -6,7 +6,12 @@ o cache do minted quase não pesa. O PDF do latexdiff ao vivo levava de
 18 a 19 s depois de salvar o `.org`, e 32 s quando o `.aux` pedia uma
 segunda passada do LuaLaTeX, que gasta uns 13 s de cada passada; nos
 ensaios do LuaLaTeX, compilar parte do documento deu as maiores reduções
-medidas. As medições são de 2026-11-18, na base `ef1487ec` do ramo
+medidas. Depois das mudanças que o autor escolheu (seções "O que se
+escolheu" e "Depois das mudanças"), a worktree nova termina sem
+`-pvc-` e, com os auxiliares do checkout principal, compilou nos
+ensaios em duas passadas do pdflatex, e o PDF da primeira passada do
+latexdiff ao vivo chega uns 16 s antes do da segunda. As medições são
+de 2026-11-18; as de antes das mudanças, na base `ef1487ec` do ramo
 principal (a edição medida no latexdiff ao vivo do checkout principal,
 contra `31cad80b`), no host de 8 núcleos; os tempos variaram entre as
 medições e com a carga do host.
@@ -97,3 +102,28 @@ final:
 Ficou de fora compilar só o capítulo mudado, em que o LuaLaTeX levou de
 3,3 s (a introdução) a 7,1 s (os modelos), mas que mostraria no PDF só
 aquele capítulo.
+
+## Depois das mudanças
+
+Medido em 2026-11-18, à noite: o `.tex`
+inteiro do latexdiff ao vivo, das mesmas 79 páginas, que levara uns
+14 s no LuaLaTeX, levou 17,4 s.
+
+- Na worktree, a compilação do zero, sem `-pvc-`, termina, com quatro
+  passadas do pdflatex e dois biber (43 e 53 s em duas medições; na de
+  53 s, a última passada veio pelo `.aux`, o `.lof`, o `.lot` e o
+  `.toc`). Com a
+  cópia dos auxiliares do checkout principal, que o `latexmkrc` faz
+  sozinho (numa versão anterior dele, que copiava a pasta inteira menos
+  o `tcc.fdb_latexmk`), foram um biber e duas passadas, em 29 s, com o
+  texto do PDF igual ao da compilação do zero. Noutra medição, depois de um
+  `latexmk -c`, a cópia levou a compilação a 20,5 s, também com um
+  biber e duas passadas, contra 36,6 s do zero na mesma hora.
+- No latexdiff ao vivo, a exportação termina de 0,7 a 0,8 s depois de
+  gravado o `.org` (eram de 3,8 a 4,5 s), e o latexdiff, 1,2 s depois
+  dela; o resto é sobretudo o LuaLaTeX, de 16 a 17 s por passada nessa
+  carga. Com duas passadas, o PDF que o Evince lê mudou aos 19,7 s,
+  com a primeira, e aos 36,1 s, com a segunda; antes, só o da segunda
+  chegava.
+- A exportação de dois capítulos pelo Emacs que fica aberto leva 0,6 s,
+  contra 2,3 s pelo `--batch`, e a que abre o daemon, 3,5 s.
