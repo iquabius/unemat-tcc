@@ -24,7 +24,7 @@
 # fica onde está.
 #
 # Com BASE em HEAD, o commit de uma passada leva a BASE ao HEAD novo: o laço
-# confere o HEAD (ou a ponta do ramo) a cada volta, com um segundo de
+# confere o HEAD (ou a ponta do ramo) a cada volta, com 0,2 s de
 # pausa entre elas, e, quando um commit
 # muda a árvore do texto/latex/, extrai de novo base/, refaz novo/ a partir
 # da árvore e recompila, sem reabrir o Evince nem levá-lo a lugar nenhum. Só
@@ -153,7 +153,7 @@ base_andou() {
   fi
   if ! { extrair_base "$cabeca" && novo_da_arvore; } 2>"$OUT/troca.log"; then
     [ "$cabeca" = "$FALHOU_EM" ] ||
-      echo "[$(hora)] a troca da BASE para $(git rev-parse --short "$cabeca") falhou; tento de novo a cada segundo. Ver $OUT/troca.log"
+      echo "[$(hora)] a troca da BASE para $(git rev-parse --short "$cabeca") falhou; tento de novo a cada volta. Ver $OUT/troca.log"
     FALHOU_EM=$cabeca
     ARVORE_BASE=
     return 1
@@ -382,12 +382,17 @@ fi
 trap 'pkill -P $$ 2>/dev/null; exit' INT TERM
 echo "vigiando texto/*.org, texto/*.setup, texto/codigo/, texto/refs.bib e $(latex_sem_org | wc -l) arquivos de texto/latex/ (latex_sem_org()) contra $BASE${ACOMPANHA:+, que acompanha ${ACOMPANHA#refs/*/}}; Ctrl-C para parar"
 
-while sleep 1; do
+# A volta é de 0,2 s, e os arquivos têm de ficar parados por 0,5 s antes
+# da exportação: o Emacs grava o .org de uma vez, e a espera só junta os
+# arquivos que mudam juntos (um checkout, o refs.bib com o .org). Com a
+# volta de 1 s e 2 s de espera, ver a mudança levava de 2,2 a 2,9 s
+# (docs/processo/tempo-da-compilacao.md); cada volta custa uns 50 ms de
+# processador, no estado() e no git rev-parse do base_andou().
+while sleep 0.2; do
   agora=$(estado)
   mudou=
   if [ "$agora" != "$ultimo" ]; then
-    # espera os arquivos pararem de mudar por 2 s antes de exportar
-    while sleep 2; do n=$(estado); [ "$n" = "$agora" ] && break; agora=$n; done
+    while sleep 0.5; do n=$(estado); [ "$n" = "$agora" ] && break; agora=$n; done
     mudados=$(grep -Fvxf <(printf '%s\n' "$ultimo") <<<"$agora" | cut -d' ' -f1 || true)
     # O arquivo de código ou o .setup apagado também reexporta quem o puxa,
     # para a exportação acusar o arquivo que falta, em vez de o PDF ficar

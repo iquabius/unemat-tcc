@@ -411,7 +411,7 @@
    commit contra a árvore de trabalho e o refaz a cada mudança em
    =texto/*.org=, =texto/*.setup=, =texto/codigo/=, =texto/refs.bib= ou no
    que a compilação lê de =texto/latex/= e não sai de um =.org=, pela forma
-   do nome (a =latex_sem_org()= do script diz quais): espera 2 s sem
+   do nome (a =latex_sem_org()= do script diz quais): espera 0,5 s sem
    mudança, exporta os =.org= que
    mudaram (e os que puxam, por =#+INCLUDE= ou =#+SETUPFILE=, o código ou
    o =.setup= que mudou) com o =bin/exportar-org.sh=,
@@ -450,8 +450,8 @@
    Contra =HEAD=, o PDF sai sem marcas enquanto a árvore não difere do último
    commit: não há diferença a mostrar. As marcas aparecem na primeira edição
    salva que muda o que o =latexdiff= compara. A BASE acompanha os
-   commits: a cada volta do laço, com um
-   segundo de pausa entre uma e outra, o script confere o =HEAD=; quando
+   commits: a cada volta do laço, com 0,2 s
+   de pausa entre uma e outra, o script confere o =HEAD=; quando
    ele muda e o commit novo traz no =texto/latex/= uma árvore diferente
    da da BASE em uso (o do texto, com os =.tex= exportados), extrai de
    novo a versão antiga, refaz a nova a partir
