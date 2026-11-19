@@ -99,7 +99,7 @@
       "qpdf": { "versao": "12.4.1-1.1", "porque": "corta o PDF do latexdiff de uma versão às páginas alteradas sem perder os links do resumo (bin/anotar-latexdiff.py; ADR 0024)", "opcional": true },
       "poppler-tools": { "versao": "26.09.0-1.1", "porque": "pdftotext: ler as fontes e achar a página no PDF do latexdiff (bin/pagina-no-pdf.py; ADR 0023)", "opcional": true },
       "pdfgrep": { "versao": null, "porque": "buscar um termo nas fontes em PDF (ADR 0023)", "opcional": true, "nota": "ausente no host em 2026-09-29; a sessão do agente usa o do container" },
-      "evince": { "versao": "48.4-2.1", "porque": "mostra e recarrega o PDF do bin/latexdiff-ao-vivo.sh e salta para a primeira linha acrescentada desde o PDF anterior ou para um trecho (SyncView pelo D-Bus, bin/evince-na-linha.sh)", "opcional": true },
+      "evince": { "versao": "48.4-2.1", "porque": "mostra e recarrega o PDF do bin/latexdiff-ao-vivo.sh e salta para a primeira linha acrescentada desde a última compilação sem erro ou para um trecho (SyncView pelo D-Bus, bin/evince-na-linha.sh)", "opcional": true },
       "glib2-tools": { "versao": "2.88.3-2.1", "porque": "gdbus: o bin/evince-na-linha.sh leva o Evince a uma linha do .tex", "opcional": true }
     }
   },

@@ -426,9 +426,11 @@
    SEGUIR=none bin/latexdiff-ao-vivo.sh  # sem levar o Evince à edição
    #+end_src
 
-   A cada PDF novo, menos o primeiro e o que segue uma troca da BASE
-   (abaixo), o Evince vai sozinho até a primeira linha acrescentada ao
-   =.tex= do =latexdiff= desde o PDF anterior (a marca de um trecho
+   Ao fim de cada compilação sem erro, menos a primeira e a que segue
+   uma troca da BASE (abaixo), o Evince vai sozinho até a primeira linha
+   acrescentada ao =.tex= do =latexdiff= desde a última compilação sem erro
+   (o PDF da primeira passada de uma compilação com duas chega sem o
+   salto, que vem depois da segunda; a marca de um trecho
    apagado também é linha acrescentada) e a destaca: o script compila
    com SyncTeX, acha essa linha e a passa ao Evince pelo D-Bus
    (=SyncView=, com o =gdbus=); sem linha acrescentada, o Evince fica
@@ -682,10 +684,12 @@
    =.tex= da árvore, e o
    que o script exporta de novo fica com essa exportação até a próxima
    troca. A compilação roda em
-   =texto/latex/=, com a saída em =build/=, e o PDF só é copiado para
-   =latexdiff-ao-vivo.pdf= quando ela termina sem erro; um =.org= no meio
-   de uma edição ou um =refs.bib= quebrado deixam no Evince o último PDF
-   bom, e a correção recompila sozinha (testado em 2026-09-29). A
+   =texto/latex/=, com a saída em =build/=, e o PDF de cada passada do
+   LuaLaTeX que termina sem erro é copiado para =latexdiff-ao-vivo.pdf=
+   (o =bin/latexdiff-ao-vivo.latexmkrc=); um =.org= que não exporta ou um
+   =refs.bib= quebrado deixam no Evince o último PDF bom, e a correção
+   recompila sozinha (testado em 2026-09-29); quando a falha vem depois
+   de uma passada, o PDF bom volta de =ao-vivo/bom/=. A
    instância parada no meio da compilação (Ctrl-C ou =timeout=) pode
    deixar o =.aux= pela metade em =build/=; o script tira a marca
    =build/compilado= antes do =latexmk= e a põe de novo quando ele

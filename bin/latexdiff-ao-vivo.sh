@@ -18,10 +18,12 @@
 #   VIEW=none latexdiff-ao-vivo.sh  não abre o Evince (abra o PDF à mão)
 #   SEGUIR=none latexdiff-ao-vivo.sh  não leva o Evince à edição
 #
-# A cada PDF novo, menos o primeiro e o que segue uma troca da BASE, leva o
-# Evince (SyncTeX, pelo D-Bus) à primeira linha acrescentada ao .tex do
-# latexdiff desde o PDF anterior que não começa por %; sem ela, o Evince
-# fica onde está.
+# Ao fim de cada compilação que termina sem erro, menos a primeira e a que
+# segue uma troca da BASE, leva o Evince (SyncTeX, pelo D-Bus) à primeira
+# linha acrescentada ao .tex do latexdiff desde a última compilação sem erro que
+# não começa por %; sem ela, o Evince fica onde está. O PDF da primeira
+# passada de uma compilação com duas chega sem o salto, que vem depois da
+# segunda.
 #
 # Com BASE em HEAD, o commit de uma passada leva a BASE ao HEAD novo: o laço
 # confere o HEAD (ou a ponta do ramo) a cada volta, com 0,2 s de
@@ -38,9 +40,12 @@
 # muda o .org de um capítulo sem o .tex dele não tira a marca do que
 # entrou, porque o .tex da BASE continua velho, e o script avisa.
 #
-# Compila em ao-vivo/build/ e só copia o PDF para latexdiff-ao-vivo.pdf quando a
-# compilação termina sem erro: um .org no meio de uma edição ou um refs.bib
-# quebrado deixam no Evince o último PDF bom. No repositório, só escreve
+# Compila em ao-vivo/build/ e copia o PDF para latexdiff-ao-vivo.pdf quando
+# uma passada do LuaLaTeX termina sem erro e, ao fim da compilação sem erro,
+# quando o de build/ é mais novo que ele (compilar()): um .org que não
+# exporta ou um refs.bib quebrado deixam no Evince o último PDF bom, que
+# volta se a falha vem depois de uma passada; sem latexdiff-ao-vivo.pdf
+# de antes, a falha tira o da passada. No repositório, só escreve
 # em texto/pdf/ao-vivo/ (os .tex exportados vão para ao-vivo/novo/latex/,
 # e os texto/latex/*.tex da árvore ficam intocados) e, pelo Python, o
 # bytecode do bin/marcar-quebras.py, que o bin/figura-no-latexdiff.py
@@ -50,6 +55,7 @@
 set -euo pipefail
 
 REPO=$(realpath "${1:-$PWD}")
+AQUI=$(dirname "$(realpath "$0")")  # o bin/ deste script, com o rc do gancho
 BASE=$(git -C "$REPO" rev-parse --short "${2:-HEAD}")
 # O que base_andou() acompanha: HEAD, o nome completo de um ramo, ou nada
 # para um sha ou uma tag. CABECA é o último commit visto dele.
@@ -211,23 +217,58 @@ compilar() {
   # latexminted roda pelo shell escape restrito. -auxdir junto do
   # -outdir, porque o rc põe os auxiliares noutra pasta. Depois de uma
   # falha, -g força a compilação inteira, para o latexmk não dar por feito o
-  # que parou no meio. O .synctex.gz vai antes do PDF: o Evince o relê
-  # quando o PDF muda. A marca compilado sai de build/ enquanto o latexmk
-  # roda (partida, acima).
-  local ok=
+  # que parou no meio. O bin/latexdiff-ao-vivo.latexmkrc copia para o
+  # Evince o PDF de cada passada que compila, e não só o da última: quando
+  # o .aux pede outra passada, a primeira já mostra o texto novo. Sem
+  # passada nenhuma (nada a fazer), o PDF de build/ vai ao Evince se for
+  # mais novo que o dele. Se a compilação falha depois de uma passada que
+  # compilou (o biber que ela pede de novo, por exemplo), o PDF de antes
+  # dela volta ao Evince, guardado em ao-vivo/bom/: o da passada tem a
+  # bibliografia velha e ficaria até a próxima compilação. bom/ se esvazia
+  # antes de cada compilação, para não devolver, quando falta o
+  # latexdiff-ao-vivo.pdf, um PDF que ficou em bom/ de outra compilação,
+  # e, sem PDF de antes, a falha tira o da passada. O rc do gancho vem da
+  # pasta deste script, e não de REPO/bin/, que num REPO mais velho não o
+  # tem. O .synctex.gz vai antes do PDF: o
+  # Evince o relê quando o PDF muda. A marca compilado sai de build/
+  # enquanto o latexmk roda (partida, acima).
+  local ok= bom=$OUT/bom
+  mkdir -p "$bom"
+  rm -f "$bom/$JOB.pdf" "$bom/$JOB.synctex.gz"
+  if [ -f "$PDF" ]; then
+    cp -p "$OUT/$JOB.synctex.gz" "$bom/" 2>/dev/null || true
+    cp -p "$PDF" "$bom/"
+  fi
   rm -f "$BUILD/compilado"
-  (cd "$REPO/texto/latex" && latexmk "-$MOTOR" -pvc- -view=none -synctex=1 ${falhou:+-g} \
+  (cd "$REPO/texto/latex" && AO_VIVO_PDF=$PDF latexmk "-$MOTOR" -pvc- -view=none -synctex=1 \
+     ${falhou:+-g} -r "$AQUI/latexdiff-ao-vivo.latexmkrc" \
      -outdir="$BUILD" -auxdir="$BUILD" \
      -interaction=nonstopmode -halt-on-error "$OUT/$JOB.tex" \
      >"$OUT/latexmk.log" 2>&1 </dev/null) && ok=1
   : >"$BUILD/compilado"
   if [ -n "$ok" ]; then
-    cp "$BUILD/$JOB.synctex.gz" "$OUT/$JOB.synctex.gz"
-    cp "$BUILD/$JOB.pdf" "$PDF.tmp" && mv "$PDF.tmp" "$PDF"
+    if [ "$BUILD/$JOB.pdf" -nt "$PDF" ]; then
+      cp "$BUILD/$JOB.synctex.gz" "$OUT/$JOB.synctex.gz"
+      cp "$BUILD/$JOB.pdf" "$PDF.tmp" && mv "$PDF.tmp" "$PDF"
+    fi
     falhou=
     echo "[$(hora)] PDF atualizado"
   else
     falhou=1
+    if [ ! -f "$bom/$JOB.pdf" ]; then
+      rm -f "$PDF" "$OUT/$JOB.synctex.gz"
+    else
+      # O par volta inteiro, também com o PDF igual (o gancho pode ter
+      # trocado o .synctex.gz e falhado no PDF); sem o .synctex.gz em bom/,
+      # sai o da passada, que não é o do PDF de antes.
+      if [ -f "$bom/$JOB.synctex.gz" ]; then
+        cp -p "$bom/$JOB.synctex.gz" "$OUT/$JOB.synctex.gz"
+      else
+        rm -f "$OUT/$JOB.synctex.gz"
+      fi
+      cmp -s "$bom/$JOB.pdf" "$PDF" ||
+        { cp -p "$bom/$JOB.pdf" "$PDF.tmp" && mv "$PDF.tmp" "$PDF"; }
+    fi
     echo "[$(hora)] compilação falhou; o PDF anterior fica. Ver $OUT/latexmk.log e $BUILD/$JOB.log"
     return 1
   fi
