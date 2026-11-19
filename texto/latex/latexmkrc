@@ -50,6 +50,74 @@ use File::Glob 'bsd_glob';
 $out_dir = '../pdf';
 $aux_dir = '../pdf/auxiliares';
 
+# Numa worktree sem texto/pdf/auxiliares/tcc.aux (a nova, ou depois de um
+# latexmk -c), os auxiliares vêm do checkout principal antes da
+# compilação: com o .aux, o .bbl e o
+# _minted de lá, o latexmk parte do sumário e das referências quase
+# certos e faz menos passadas (medido em 2026-11-18,
+# docs/processo/tempo-da-compilacao.md). Vão os tcc.* de lá e o _minted,
+# menos os -SAVE-ERROR, os arquivos com erro que o latexmk guarda, e o
+# .fls, o .log, o .blg e o .fdb_latexmk, que ficam para trás porque
+# guardam os caminhos do checkout principal, e um
+# latexmk -c na worktree apagaria pelo .fls os arquivos de lá. O latexmk
+# refaz as passadas enquanto os auxiliares mudam, e, no ensaio (com uma
+# versão da cópia que levava a pasta inteira menos o .fdb_latexmk), o texto
+# do PDF saiu igual ao da compilação do zero; o .aux do checkout principal só
+# vem quando o .fdb_latexmk de lá não é mais velho que ele, sinal de que a
+# compilação de lá terminou, o tcc.log de lá não tem linha de erro do TeX
+# ("! ") e o tcc.blg de lá não tem erro do biber ("> ERROR - "): o
+# latexmk grava o .fdb_latexmk também depois de uma passada ou de um
+# biber que falha, e o .aux ou o .bbl deles pode estar pela metade.
+#
+# A worktree se reconhece pelo .git de arquivo, subindo do diretório
+# corrente (a raiz ou texto/, com -cd, ou texto/latex/). Nada se copia com -auxdir
+# ou -outdir (o bin/latexdiff-ao-vivo.sh e o bin/gerar-versao.sh compilam
+# noutro lugar; o LaTeXMk do AUCTeX passa --output-directory quando o
+# Emacs aplica o TeX-output-dir do .dir-locals.el, e então também não
+# copia), com -c, -C ou -CA, que só limpam, nem com -g ou -gg, que
+# forçam a compilação inteira: para compilar do zero, apague a pasta e
+# passe -g.
+# O rc lido pelo -r só vê as opções que vêm depois dele.
+{
+  my $dir = getcwd();
+  $dir =~ s{/[^/]*$}{} until -e "$dir/.git" || $dir eq '';
+  my $pula = grep { /^--?(?:(?:aux|out)(?:dir|put-directory|-directory)\b|c$|C$|CA$|gg?$)/ } @ARGV;
+  if (!$pula && -f "$dir/.git" && -f "$dir/texto/latex/tcc.tex"
+      && !-e "$dir/texto/pdf/auxiliares/tcc.aux"
+      && open(my $git, '<', "$dir/.git")) {
+    my ($comum) = <$git> =~ m{^gitdir: (.*)/\.git/worktrees/[^/]+\s*$};
+    close $git;
+    # O gitdir relativo (git worktree add --relative-paths) parte da
+    # pasta do .git, e não do diretório da compilação.
+    $comum = "$dir/$comum" if defined $comum && $comum !~ m{^/};
+    my $fonte = defined $comum ? "$comum/texto/pdf/auxiliares" : '';
+    my $destino = "$dir/texto/pdf/auxiliares";
+    my $sem_erro = 0;
+    if (open(my $log, '<:raw', "$fonte/tcc.log")) {
+      $sem_erro = 1;
+      while (<$log>) { if (/^! /) { $sem_erro = 0; last } }
+      close $log;
+    }
+    if ($sem_erro && open(my $blg, '<:raw', "$fonte/tcc.blg")) {
+      while (<$blg>) { if (/> ERROR - /) { $sem_erro = 0; last } }
+      close $blg;
+    }
+    if ($sem_erro && -f "$fonte/tcc.aux" && -f "$fonte/tcc.fdb_latexmk"
+        && -M "$fonte/tcc.fdb_latexmk" <= -M "$fonte/tcc.aux") {
+      (my $padrao = $fonte) =~ s/([\\\[\]{}*?~])/\\$1/g;
+      my @lidos = grep { !/\.(?:fls|log|blg|fdb_latexmk)$|-SAVE-ERROR$/ }
+        bsd_glob("$padrao/tcc.*");
+      push @lidos, "$fonte/_minted" if -d "$fonte/_minted";
+      if (system('mkdir', '-p', $destino) == 0
+          && system('cp', '-rp', @lidos, $destino) == 0) {
+        print "latexmkrc: auxiliares copiados de $fonte\n";
+      } else {
+        warn "latexmkrc: não copiei $fonte\n";
+      }
+    }
+  }
+}
+
 # O ~/.config/latexmk/latexmkrc do autor liga o modo contínuo, e o latexmk
 # chamado sem -pvc- ficava vigiando os arquivos sem terminar
 # (medido em 2026-11-18, docs/processo/tempo-da-compilacao.md). Quem
