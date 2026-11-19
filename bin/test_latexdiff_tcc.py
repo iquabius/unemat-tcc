@@ -1419,6 +1419,11 @@ def mesma_cor(rgb, cor):
     return len(pct) == 3 and all(abs(p - c) < .01 for p, c in zip(pct, cor))
 
 
+# O fundo do código, como o texto/latex/src_code.sty o define, em frações.
+FUNDO = tuple(int(c, 16) / 255 for c in re.findall(
+    "..", re.search(r"\\definecolor\{fundodocodigo\}\{HTML\}\{(\w{6})\}",
+                    (CLASSE.parent / "src_code.sty").read_text(encoding="utf-8"))[1]))
+
 @unittest.skipUnless(TEX and shutil.which("pdftocairo"), "sem latexdiff, pdflatex ou pdftocairo")
 class TracoDeCimaRenteABeira(Latexdiff):
     """Na listagem comparada, o traço de cima da caixa das linhas apagadas
@@ -1846,6 +1851,58 @@ class NumerosComoOsDoLatexdiff(unittest.TestCase):
                     self.assertEqual(max(cor), 0, w)
         self.assertGreaterEqual(digitos, 17)
         self.assertEqual(sorted(sinais), sorted("›-+++"))
+
+
+@unittest.skipUnless(TEX and shutil.which("pdftotext") and shutil.which("pdftocairo"),
+                     "sem pdflatex, pdftotext ou pdftocairo")
+class CodigoNoMeioDoTextoSemFundo(unittest.TestCase):
+    """O \\mintinline do texto/latex/src_code.sty sai sem o fundo cinza e
+    sem a folga do \\setminted, que o \\setmintedinline herdaria: o
+    código começa onde a palavra de antes acaba e nenhum preenchimento sai
+    na cor do fundo (F6F8FA). Compila no pdflatex e no LuaLaTeX, na
+    texto/latex/, com a classe e o minted do TCC."""
+
+    def compila(self, motor):
+        with tempfile.TemporaryDirectory() as tmp:
+            pasta = Path(tmp)
+            (pasta / "inline.tex").write_text(
+                "\\documentclass[relatorio]{unemat-comp}\n\\begin{document}\n"
+                "\\noindent Xantes\\mintinline{js}{let x = 1;}Xdepois\n\\end{document}\n",
+                encoding="utf-8")
+            pdf = subprocess.run(
+                HOST + ["sh", "-c", 'cd "$1" && exec latexmk -"$2" -pvc- -view=none '
+                        '-outdir="$3" -auxdir="$3" -interaction=nonstopmode -halt-on-error '
+                        '"$3/inline.tex"', "sh", str(CLASSE.parent), motor, str(pasta)],
+                capture_output=True, text=True)
+            self.assertEqual(pdf.returncode, 0, pdf.stdout[-2000:])
+            html = subprocess.run(["pdftotext", "-bbox", str(pasta / "inline.pdf"), "-"],
+                                  capture_output=True, text=True, check=True).stdout
+            subprocess.run(["pdftocairo", "-svg", str(pasta / "inline.pdf"),
+                            str(pasta / "inline.svg")], capture_output=True, check=True)
+            svg = (pasta / "inline.svg").read_text(encoding="utf-8")
+        palavras = [(float(x0), float(x1), w) for x0, x1, w in re.findall(
+            r'<word xMin="([\d.]+)" yMin="[\d.]+" xMax="([\d.]+)"[^>]*>([^<]*)</word>', html)]
+        return palavras, svg
+
+    def sem_fundo(self, motor):
+        palavras, svg = self.compila(motor)
+        # O LuaLaTeX junta o "Xantes" e o "let" numa palavra só, que só
+        # sai assim sem a folga; o pdflatex as separa.
+        antes = next(p for p in palavras if p[2].startswith("Xantes"))
+        if antes[2] == "Xantes":
+            codigo = next(p for p in palavras if p[2] == "let")
+            self.assertAlmostEqual(codigo[0], antes[1], delta=.05)
+        else:
+            self.assertEqual(antes[2], "Xanteslet")
+        # Nenhum preenchimento na cor do fundo.
+        fundos = [a for a, _, _ in caminhos_do_svg(svg) if mesma_cor(a.get("fill", ""), FUNDO)]
+        self.assertEqual(fundos, [])
+
+    def test_pdflatex(self):
+        self.sem_fundo("pdflatex")
+
+    def test_lualatex(self):
+        self.sem_fundo("lualatex")
 
 
 class MesmoCinzaEMesmoVao(unittest.TestCase):
