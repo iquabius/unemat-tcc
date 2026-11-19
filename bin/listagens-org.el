@@ -334,7 +334,11 @@ linha numerada."
                           (format "\\def\\listagemalvo{%s}%%\n" nome)
                           (substring saida (match-beginning 0))))
       (string-match "\\\\end{minted}\n?" saida)
+      ;; No bloco sem legenda, o Org não quebra a linha depois do
+      ;; \end{minted}, e o \let colado nele para a compilação ("FancyVerb
+      ;; Error: Extraneous input ... between \end{minted} and line end").
       (concat (substring saida 0 (match-end 0))
+              (if (string-suffix-p "\n" (match-string 0 saida)) "" "\n")
               "\\let\\listagemalvo\\undefined\n"
               (substring saida (match-end 0))))))
 

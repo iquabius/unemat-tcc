@@ -241,6 +241,15 @@ class Linha(Base):
                               r"\\begin\{minted\}")
         self.assertIn("\\end{minted}\n\\let\\listagemalvo\\undefined\n", tex)
 
+    def test_bloco_sem_legenda_tem_o_fim_do_alvo_numa_linha_propria(self):
+        # Sem legenda, o Org não quebra a linha depois do \end{minted}, e o
+        # \let colado nele para a compilação (FancyVerb Error: Extraneous
+        # input).
+        rc, tex, err = self.exportar(include("clique", "#+NAME: code:clique\n  "))
+        self.assertEqual(rc, 0, err)
+        self.assertNotIn("\\end{minted}\\let", tex)
+        self.assertIn("\\end{minted}\n\\let\\listagemalvo\\undefined\n", tex)
+
     def test_padrao_no_include_cita_a_copia_sem_comentario(self):
         # O :linha não chega ao bloco, e a linha conta do começo do trecho.
         rc, tex, err = self.exportar(bloco_relogio(
