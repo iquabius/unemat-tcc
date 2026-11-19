@@ -17,14 +17,14 @@ Resumo", quando a mensagem do autor fala do assunto; quando é o agente
 que traz o assunto, ele os lê aqui, pelo mesmo critério (decisão do
 autor em 2026-11-04).
 
-**Resumo (2026-11-10):**
-- PDF sem anexo: ≈ 312 páginas
+**Resumo (2026-11-18):**
+- PDF sem anexo: ≈ 323 páginas
 - Análise: ≈ 240
 - Anexo de código: ≈ 12
-- PDF com anexo: ≈ 324
+- PDF com anexo: ≈ 335
 
 **Resumo curto:**
-- ≈ PDF s/anexo 312 | análise 240 | anexo 12 | PDF c/anexo 324
+- ≈ PDF s/anexo 323 | análise 240 | anexo 12 | PDF c/anexo 335
 
 **Resumo, detalhes:**
 - Análise: o código e as mudanças do núcleo no corpo
@@ -87,8 +87,9 @@ e que os da linha "Fora da conta" estão no "Em aberto".
   cinco páginas e um terço, com a Figura 1 e as notas ao orientador; das
   ≈ 830 palavras a menos, duas frases foram para o capítulo 2, quase
   todo o resto para o delineamento do capítulo 3, e o PDF tem 54
-  páginas. Em 2026-11-04, a conta por seção está na seção "A conta de
-  2026-11-04". O sumário dá a página impressa; a página física é a
+  páginas. Em 2026-11-04 e em 2026-11-18, a conta por seção está nas
+  seções "A conta de 2026-11-04" e "A conta de 2026-11-18". O
+  sumário dá a página impressa; a página física é a
   impressa + 2, e o pré-texto se conta pela física: pela impressa, a
   introdução começa na p. 8, e as 9 páginas do pré-texto parecem 7.
 - **Análise:** páginas por interface × interfaces, mais os pares da
@@ -116,11 +117,15 @@ e que os da linha "Fora da conta" estão no "Em aberto".
   `<interface>/analisadas/<tecnologia>/`; até 2026-10-25,
   `implementacoes/<interface>/<tecnologia>/`, e a conta deixava de fora
   `implementacoes/fora-da-analise/`.
-- **Total projetado sem o anexo:** pré-texto 9 + introdução 5 +
+- **Total projetado sem o anexo:** pré-texto 9 + introdução 4 +
+  capítulo 2 28 + delineamento 14 + análise + conclusão ≈ 5 +
+  referências ≈ 13 + glossário 4 + apêndices 6 = 83 + análise, desde
+  2026-11-18, com o capítulo 2 medido no PDF. De 2026-11-04 a
+  2026-11-17, a parte fixa era 72: pré-texto 9 + introdução 5 +
   delineamento 11 + capítulo 2 ≈ 21 (com os trabalhos relacionados e a
-  demonstração da estrutura de pares) + análise + conclusão ≈ 5 +
-  referências ≈ 12 + glossário 4 + apêndices 5 = 72 + análise, desde
-  2026-11-04. De 2026-10-31 a 2026-11-03, a parte fixa era 59: 56 mais
+  demonstração da estrutura de pares) + conclusão ≈ 5 + referências ≈ 12
+  + glossário 4 + apêndices 5. De 2026-10-31 a 2026-11-03, a parte
+  fixa era 59: 56 mais
   as 3 da demonstração, com a introdução ≈ 5 e o delineamento ≈ 2 no
   lugar da introdução ≈ 7 da conta de 2026-10-25, e sem o glossário.
   **Com o anexo:** o total sem o anexo mais as páginas do anexo.
@@ -134,6 +139,43 @@ conclusão, das referências e dos apêndices, as ≈ 30 linhas por mudança
 da segunda rodada, as ≈ 45 por saída do `git diff`, as ≈ 70 por passo
 da terceira e o tamanho do Lit. Quem refizer a conta troca os
 blocos e a data.
+
+## A conta de 2026-11-18: o capítulo 2 medido
+
+Conclusão: com o capítulo 2 quase completo, a parte fixa sobe de 72
+para 83 páginas, e o PDF, de ≈ 312 para ≈ 323 sem o anexo e de ≈ 324
+para ≈ 335 com ele. O capítulo 2 ocupa 28 páginas, e não as ≈ 21 da
+projeção de 2026-11-04 (+7); o delineamento cresceu de 11 para 14
+(+3), as referências de 10 para 13 e os apêndices de 5 para 6, e a
+introdução encolheu de 5 para 4. A análise e o anexo ficam na conta
+de 2026-11-10: nenhum módulo principal nem domínio entrou na conta
+nova, e a forma das listagens lado a lado segue à espera da tcc-k0jn.
+
+As páginas de hoje vêm de `texto/pdf/tcc.pdf`, de 79 páginas, compilado
+em 2026-11-18 com o texto não aprovado da árvore em `intro.org`, antes
+de uma edição de poucas linhas no mesmo arquivo, e lidas no sumário,
+pela página impressa, menos o pré-texto, contado pela física.
+
+| Parte | Hoje | Na conta | De onde vem o número da conta |
+|---|---|---|---|
+| Pré-texto | 9 | 9 | medido |
+| Introdução | 4 | 4 | medido, p. 8 a 11 |
+| Capítulo 2 | 28 | 28 | medido, p. 12 a 39; as DCs e os trabalhos relacionados, ≈ 2 páginas juntos |
+| Delineamento, seção 3.1 | 14 | 14 | medido, p. 40 a 53 |
+| Análise | 0 | ≈ 240 | a conta de 2026-11-10 |
+| Conclusão | 1 | ≈ 5 | projeção de 2026-10-25; hoje com 107 palavras |
+| Referências | 13 | ≈ 13 | medido, p. 55 a 67; a projeção de 2026-10-25 (≈ 12) ficou abaixo |
+| Glossário | 4 | 4 | medido, p. 68 a 71 |
+| Apêndices | 6 | 6 | medido, p. 72 a 77 |
+| **PDF sem anexo** | **79** | **≈ 323** | 83 + análise |
+| Anexo de código | 0 | ≈ 12 | a conta de 2026-11-10 |
+| **PDF com anexo** | **79** | **≈ 335** | |
+
+O capítulo 2 fica no número medido até a próxima conta, com a seção
+2.6 (as DCs) em ≈ 1 página, e a conta supõe que ela não cresce, porque
+as dimensões estão no delineamento (3.1.7); as referências ficam em
+13, sem as entradas que a análise ainda vai citar (suposições do
+agente).
 
 ## A conta de 2026-11-10: as cinco interfaces
 
@@ -685,3 +727,7 @@ decisões em aberto, da mesma tabela.
   aberto" do Solid, e entrou a dos passos da terceira rodada lado a
   lado, sem número. As seções anteriores ficam com a conta da data
   delas.
+- 2026-11-18: os blocos passaram à conta de 2026-11-18, com o capítulo
+  2 quase completo e medido no PDF; a fórmula de "Como se conta"
+  passou de 72 a 83 + análise. A análise e o anexo não mudaram, e as
+  seções anteriores ficam com a conta da data delas.
