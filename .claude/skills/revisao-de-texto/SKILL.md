@@ -33,8 +33,8 @@ Evince estão só no host: tudo que os usa vai por `distrobox-host-exec`.
 4. O latexdiff ao vivo rodando no host contra HEAD. Conferir e, se não estiver,
    iniciar (ele mesmo abre o Evince e, a cada compilação que dá PDF,
    menos a primeira e a que segue uma troca da BASE, o leva, já no PDF da
-   primeira passada, à primeira linha acrescentada desde a última
-   compilação sem erro, quando há uma):
+   primeira passada do LuaLaTeX, à primeira linha acrescentada desde a
+   última compilação sem erro, quando há uma):
 
    ```bash
    distrobox-host-exec pgrep -af '[b]in/latexdiff-ao-vivo.sh'

@@ -260,6 +260,10 @@ dele)
 Uma leitura inteira de um bloco do texto, ou de um ramo, com um fim só:
 a passada de corte, a passada sobre o `git diff` antes do commit, a primeira e
 a segunda passada da checagem adversarial, a de cada revisão do ramo.
+A passada do LaTeX (do LuaLaTeX, do pdflatex) é outra coisa, o termo
+corrente do LaTeX: cada execução do motor sobre o `.tex`, das que o
+latexmk repete enquanto os auxiliares mudam; o motor se nomeia na
+primeira menção (decisão do autor de 2026-11-19).
 _Avoid_: rodada (é da avaliação; "rodada de corte", "rodada sobre o
 diff" e as rodadas da revisão do ramo até 2026-10-26); revisão sozinha
 (serve também à bibliográfica e à do ramo)

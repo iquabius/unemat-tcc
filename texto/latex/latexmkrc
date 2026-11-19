@@ -54,7 +54,7 @@ $aux_dir = '../pdf/auxiliares';
 # latexmk -c), os auxiliares vêm do checkout principal antes da
 # compilação: com o .aux, o .bbl e o
 # _minted de lá, o latexmk parte do sumário e das referências quase
-# certos e faz menos passadas (medido em 2026-11-18,
+# certos e faz menos passadas do pdflatex (medido em 2026-11-18,
 # docs/processo/tempo-da-compilacao.md). Vão os tcc.* de lá e o _minted,
 # menos os -SAVE-ERROR, os arquivos com erro que o latexmk guarda, e o
 # .fls, o .log, o .blg e o .fdb_latexmk, que ficam para trás porque

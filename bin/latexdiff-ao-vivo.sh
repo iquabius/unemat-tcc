@@ -21,8 +21,8 @@
 # A cada compilação que dá PDF, menos a primeira e a que segue uma troca
 # da BASE, leva o Evince (SyncTeX, pelo D-Bus) à primeira linha
 # acrescentada ao .tex do latexdiff desde a última compilação sem erro
-# que não começa por %, já no PDF da primeira passada; sem ela, o Evince
-# fica onde está.
+# que não começa por %, já no PDF da primeira passada do LuaLaTeX; sem
+# ela, o Evince fica onde está.
 #
 # Com BASE em HEAD, o commit de uma passada leva a BASE ao HEAD novo: o laço
 # confere o HEAD (ou a ponta do ramo) a cada volta, com 0,2 s de

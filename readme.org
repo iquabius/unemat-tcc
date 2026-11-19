@@ -442,7 +442,7 @@
 
    A cada compilação que dá PDF, menos a primeira e a que segue uma
    troca da BASE (abaixo), o Evince vai sozinho, já no PDF da primeira
-   passada, até a
+   passada do LuaLaTeX, até a
    primeira linha acrescentada ao =.tex= do =latexdiff= desde a última
    compilação sem erro (a marca de um trecho
    apagado também é linha acrescentada) e a destaca: o script compila
