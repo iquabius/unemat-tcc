@@ -97,14 +97,14 @@
 # uma só, a MOLDURA do bin/figura-no-latexdiff.py: a linha tracejada das
 # linhas mudadas da listagem, verde no novo e vermelha no apagado, e a
 # folga (escolhas do autor em 2026-11-16; a da listagem, em
-# 2026-11-18), que na listagem sem par é a de 3pt do fundo do minted,
-# com o rótulo numa aba da cor da borda na margem direita, que flutua
-# sempre; no float novo, a moldura também flutua, e na listagem ocupa o
-# lugar do fundo do minted, e a ilustração toma a mesma altura que sem o
-# latexdiff. Cada filtro a desenha na largura da linha; na figura,
-# centrada no desenho, e mais larga quando
-# o desenho mais a folga dos dois lados passa da linha; na tabela, mais
-# larga quando o tabular passa dela.
+# 2026-11-18), que na listagem sem par é a de 3pt do fundo do minted
+# mais a borda dele, com o rótulo numa aba da cor da moldura na margem
+# direita, que flutua sempre; no float novo, a moldura também flutua,
+# e na listagem ocupa o lugar do fundo e da borda do minted, e a
+# ilustração toma a mesma altura que sem o latexdiff. Cada filtro a
+# desenha na largura da linha; na figura, centrada no desenho, e mais
+# larga quando o desenho mais a folga dos dois lados passa da linha; na
+# tabela, mais larga quando o tabular passa dela.
 #
 # Figuras TikZ: sem marca dentro do tikzpicture, a figura que mudou saía no
 # PDF igual a uma que não mudou. O bin/figura-no-latexdiff.py mostra a

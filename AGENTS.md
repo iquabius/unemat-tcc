@@ -240,11 +240,12 @@ ficam as regras que valem também fora da pasta:
   figura, o código e a tabela novos tomam a mesma altura que no PDF sem
   ele: a legenda e a "Fonte:" ficam nos mesmos lugares, e a moldura e o
   rótulo flutuam por cima, sem ocupar altura; a folga flutua com eles,
-  salvo a do código, que fica no lugar do fundo do `minted` (pedido do
-  autor de 2026-11-16). O `MesmaAlturaComESemOLatexdiff` de
-  `bin/test_latexdiff_tcc.py` confere a distância da legenda à "Fonte:"
-  nos três, com a legenda e a fonte já na versão de antes; a mudança de
-  aparência que ocupar altura entre elas o quebra.
+  salvo a do código, que fica no lugar do fundo e da borda do `minted`
+  (pedido do autor de 2026-11-16; a borda, escolha dele de 2026-11-18).
+  O `MesmaAlturaComESemOLatexdiff` de `bin/test_latexdiff_tcc.py`
+  confere a distância da legenda à "Fonte:" nos três, com a legenda e a
+  fonte já na versão de antes; a mudança de aparência que ocupar altura
+  entre elas o quebra.
 - "reativo" só para termos sustentados por fontes revisadas por pares e
   dissertações, como a PR, e nunca no nome de um modelo de programação
   nem de um modo da orquestração ou da propagação (ADR 0021). O

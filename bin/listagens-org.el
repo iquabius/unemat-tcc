@@ -246,7 +246,7 @@ os includes, e guarda os rótulos e os #+NAME desses includes."
 ;; põe "\fonte{elaborado pelo autor.}" antes do \end{listing} (ou do
 ;; \end{listing*}, no :float multicolumn): o comando da
 ;; unemat-comp.cls centra a linha e lhe dá o mesmo espaço acima que na
-;; figura e na tabela, sem o que o minted deixa depois do fundo. O valor
+;; figura e na tabela, sem o que o minted deixa depois da borda. O valor
 ;; vai ao LaTeX como está, sem passar pelo Org: um %, um & ou uma citação
 ;; se escrevem em LaTeX (\%, \cite{...}). O bloco sem o atributo sai como o
 ;; ox-latex o faz; com o atributo, sem legenda e sem :float t ou

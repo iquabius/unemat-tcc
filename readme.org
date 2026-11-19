@@ -539,7 +539,7 @@
    desenho, e o desenho mais a folga dos dois lados, quando passa da
    linha, a alarga; na tabela, o =tabular= mais largo que a linha a
    alarga. O rótulo ("figura nova", "listagem apagada") vai numa aba da
-   cor da borda, em semi-negrito branco da Latin Modern Sans (a Heros do
+   cor da moldura, em semi-negrito branco da Latin Modern Sans (a Heros do
    texto não tem semi-negrito), uma palavra por linha, alinhado à
    esquerda, na margem direita: a esquerda na linha da direita da
    moldura e o alto no alto dela, o canto da moldura reto e o encontro
@@ -547,10 +547,10 @@
    legenda longa; a caixa que continua noutra página abre sem ela. A
    ilustração nova toma a mesma altura que sem o =latexdiff=, com a
    legenda e a fonte nos mesmos lugares: a moldura e a aba flutuam por
-   cima, e a da listagem fica no lugar do fundo do =minted=; a linha
-   longa, a listagem nova do filtro e o =minted= do texto a quebram nos
-   mesmos pontos (=breaklines= e =breakanywhere=, escritos no filtro e
-   no =\setminted= de =texto/latex/src_code.sty=). O tamanho da
+   cima, e a da listagem fica no lugar do fundo e da borda do =minted=;
+   a linha longa, a listagem nova do filtro e o =minted= do texto a
+   quebram nos mesmos pontos (=breaklines= e =breakanywhere=, escritos
+   no filtro e no =\setminted= de =texto/latex/src_code.sty=). O tamanho da
    fonte e a altura das linhas da listagem do filtro vêm do =\setminted=
    global (o de uma linguagem não conta), que ele lê numa lista interna
    do =minted= 3; sem ela, a listagem sai no tamanho do texto, e o

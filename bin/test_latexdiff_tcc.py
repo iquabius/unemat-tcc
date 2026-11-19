@@ -1493,8 +1493,8 @@ class TracoDeCimaRenteABeira(Latexdiff):
         # Dos lados, o realce e a caixa de cada linha mudada cobrem a
         # folga do fundo cinza do Verbatim, até a beira dele, sem uma
         # faixa cinza entre eles e a beira. A beira é o extremo dos
-        # preenchimentos no fundo: o quadro de linha zero do fvextra, com
-        # a folga dos lados.
+        # preenchimentos no fundo: o quadro preenchido do fvextra, com a
+        # folga dos lados, por dentro da borda.
         espessura = medida_do_filtro("DIFmolduraespessura")
         largura_minima = 100  # mais larga que a faixa do recuo
         sobre = 1  # pt de altura em comum que conta como sobreposição
@@ -1689,8 +1689,8 @@ class MesmaAlturaComESemOLatexdiff(unittest.TestCase):
     mesma altura que no PDF sem ele (pedido do autor de 2026-11-16): da
     palavra que abre a legenda ao "Fonte:", a mesma distância. A moldura
     e a aba flutuam por cima; a moldura da listagem ocupa o lugar do
-    fundo do minted, e a linha longa quebra nos mesmos pontos nos dois
-    PDFs (escolha do autor de 2026-11-17). Compila na texto/latex/, com
+    fundo e da borda do minted, e a linha longa quebra nos mesmos pontos
+    nos dois PDFs (escolha do autor de 2026-11-17). Compila na texto/latex/, com
     a classe, o minted e o latexmkrc do TCC. A legenda e a fonte já
     estão na versão velha: o realce delas pelo latexdiff muda a altura
     da linha, e não é da moldura."""
@@ -1848,10 +1848,12 @@ def tres_listagens(nova):
 class NumerosComoOsDoLatexdiff(unittest.TestCase):
     """Na listagem normal do minted (texto/latex/src_code.sty), a coluna
     vazia depois do número da linha acaba onde acaba a coluna do sinal nas
-    listagens do latexdiff, a 4pt do fundo, que começa na margem do
-    texto, e o número sai na fonte e no tamanho do código; e os números de
-    toda listagem saem no cinza neutro, e o sinal, no preto (pedidos do
-    autor de 2026-11-17). Compila no
+    listagens do latexdiff, a 4pt da beira de fora da borda, que começa
+    na margem do texto, e o número sai na fonte e no tamanho do código;
+    os números de toda listagem saem no cinza neutro, e o sinal, no preto
+    (pedidos do autor de 2026-11-17); e a borda da normal e a da
+    comparada saem na cor e nas espessuras do src_code.sty (escolhas do
+    autor em 2026-11-18). Compila no
     LuaLaTeX, na texto/latex/, com a classe, o minted e o latexmkrc do TCC.
     A margem é o começo do "Margem." do parágrafo sem recuo."""
 
@@ -1893,7 +1895,7 @@ class NumerosComoOsDoLatexdiff(unittest.TestCase):
         subprocess.run(["pdftocairo", "-svg", "-f", "1", "-l", "1",
                         str(cls.dir / "diff.pdf"), str(cls.dir / "diff.svg")],
                        capture_output=True, check=True)
-        svg = (cls.dir / "diff.svg").read_text(encoding="utf-8")
+        cls.svg = svg = (cls.dir / "diff.svg").read_text(encoding="utf-8")
         # Cada glifo, com a posição da linha de base e a cor do grupo dele.
         cls.glifos = [(float(x), float(y), [float(v) for v in re.findall(r"[\d.]+", cor)])
                       for cor, grupo in re.findall(
@@ -1949,6 +1951,62 @@ class NumerosComoOsDoLatexdiff(unittest.TestCase):
         self.assertGreaterEqual(digitos, 17)
         self.assertEqual(sorted(sinais), sorted("›-+++"))
 
+    def test_borda_na_cor_e_na_espessura(self):
+        # A borda da normal e a da comparada, no 7C99B6 do bordadocodigo:
+        # o alto e o pé em 0,6pt, da beira de fora de um lado à do outro,
+        # e os lados, que o fancyvrb desenha linha a linha, em 0,3pt. A
+        # nova não tem borda: a moldura tracejada fica no lugar dela.
+        estilo = (CLASSE.parent / "src_code.sty").read_text(encoding="utf-8")
+        cor = re.search(r"\\definecolor\{bordadocodigo\}\{HTML\}\{(\w+)\}", estilo)[1]
+        self.assertEqual(cor, "7C99B6")
+        borda = tuple(int(cor[k:k + 2], 16) / 255 for k in (0, 2, 4))
+        tracos = [(float(a["stroke-width"]) * escala, pontos)
+                  for a, pontos, escala in caminhos_do_svg(self.svg)
+                  if mesma_cor(a.get("stroke", ""), borda)]
+        def largura(pontos):
+            return max(x for x, _ in pontos) - min(x for x, _ in pontos)
+        largura_minima = 100  # mais largo que um traço de lado
+        altos = [(e, p) for e, p in tracos if largura(p) > largura_minima]
+        lados = [(e, p) for e, p in tracos if largura(p) < .01]
+        self.assertEqual(len(altos), 4, altos)
+        self.assertEqual(len(altos) + len(lados), len(tracos))
+        # Dois lados por linha, mais os das duas folgas, nas duas
+        # listagens: as dez linhas da normal e as cinco da comparada (as
+        # quatro de cada lado do laço, mais a apagada).
+        normal, comparada = DEZ_LINHAS.count("\n"), LACO_ANTES.count("\n") + 1
+        self.assertEqual(len(lados), 2 * (normal + 2) + 2 * (comparada + 2))
+        for espessura, _ in altos:
+            self.assertAlmostEqual(espessura, .6, delta=.01)
+        for espessura, _ in lados:
+            self.assertAlmostEqual(espessura, .3, delta=.01)
+        # Os lados acabam, por fora, onde acabam o alto e o pé.
+        esquerda = min(p[0][0] - e / 2 for e, p in lados)
+        direita = max(p[0][0] + e / 2 for e, p in lados)
+        for _, pontos in altos:
+            self.assertAlmostEqual(min(x for x, _ in pontos), esquerda, delta=.02)
+            self.assertAlmostEqual(max(x for x, _ in pontos), direita, delta=.02)
+        # Nas linhas dentro da borda, a coluna do sinal acaba a 4pt da
+        # beira de fora dela, e não da beira do fundo, 0,3pt para dentro;
+        # o test_mesma_distancia_da_moldura mede contra a margem, com
+        # 0,3pt de tolerância.
+        topo = min(min(y for _, y in p) for _, p in altos)
+        pe = max(max(y for _, y in p) for _, p in altos)
+        direita_da_linha = {}
+        for p in self.numeros:
+            linha = round(p[1] + p[3])
+            if topo < p[1] < pe and (linha not in direita_da_linha
+                                     or p[2] > direita_da_linha[linha][2]):
+                direita_da_linha[linha] = p
+        self.assertEqual(len(direita_da_linha), normal + comparada)
+        fins = [x1 if w[-1] in SINAIS else x1 + (x1 - x0) / len(w)
+                for x0, _, x1, _, w in direita_da_linha.values()]
+        # O pdftotext põe o fim da caixa do glifo uns 0,12pt além do
+        # avanço, o mesmo em todas as linhas: daí o delta, menor que a
+        # diferença de 0,3pt para a beira do fundo.
+        self.assertLess(max(fins) - min(fins), .01)
+        for fim in fins:
+            self.assertAlmostEqual(esquerda - fim, 4, delta=.15)
+
 
 @unittest.skipUnless(TEX and shutil.which("pdftotext") and shutil.which("pdftocairo"),
                      "sem pdflatex, pdftotext ou pdftocairo")
@@ -2003,8 +2061,9 @@ class CodigoNoMeioDoTextoSemFundo(unittest.TestCase):
 
 
 class MesmoCinzaEMesmoVao(unittest.TestCase):
-    """O cinza dos números, o vão até o fundo, a cor do fundo e a folga
-    dele estão escritos duas vezes: no texto/latex/src_code.sty e no
+    """O cinza dos números, o vão até a borda, a cor do fundo e a folga
+    dele, e a cor e as duas espessuras da borda estão escritos duas
+    vezes: no texto/latex/src_code.sty e no
     bin/listagem-no-latexdiff.py, cujo \\providecolor só vale onde o
     estilo não carrega. Os dois têm de ser iguais, ou a listagem normal e
     as do latexdiff deixam de bater."""
@@ -2012,15 +2071,17 @@ class MesmoCinzaEMesmoVao(unittest.TestCase):
     def test_mesmo_cinza_e_mesmo_vao(self):
         estilo = (CLASSE.parent / "src_code.sty").read_text(encoding="utf-8")
         filtro = SCRIPT.with_name("listagem-no-latexdiff.py").read_text(encoding="utf-8")
-        for nome in ("numerodalinha", "fundodocodigo"):
+        for nome in ("numerodalinha", "fundodocodigo", "bordadocodigo"):
             cor = r"color\{" + nome + r"\}\{HTML\}\{(\w+)\}"
             self.assertEqual(re.search(r"\\define" + cor, estilo)[1],
                              re.search(r"\\provide" + cor, filtro)[1], nome)
-        self.assertEqual(re.search(r"numbersep=([\d.]+pt)", estilo)[1],
-                         re.search(r"\\DIFlst@vao=([\d.]+pt)", filtro)[1])
-        self.assertEqual(re.search(r"bgcolorpadding=([\d.]+pt)", estilo)[1],
-                         re.search(r"\\DIFlst@fundosep=([\d.]+pt)", filtro)[1])
+        for chave, medida in (("numbersep", "vao"), ("bgcolorpadding", "fundosep"),
+                              ("framerule", "bordalado"),
+                              ("framerulealtoepe", "bordaaltoepe")):
+            self.assertEqual(re.search(rf"\b{chave}=([\d.]+pt)", estilo)[1],
+                             re.search(rf"\\DIFlst@{medida}=([\d.]+pt)", filtro)[1], chave)
         self.assertIn("bgcolor=fundodocodigo,", estilo)
+        self.assertIn("rulecolor=bordadocodigo,", estilo)
 
 
 del Latexdiff

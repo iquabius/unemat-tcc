@@ -18,27 +18,66 @@
 % 1.4.3), o mesmo das listagens do latexdiff (bin/listagem-no-latexdiff.py):
 % o texto cita a linha pelo número. Depois do número, a coluna do sinal
 % da listagem do latexdiff, vazia: com o numbersep, o número fica à mesma
-% distância do fundo nas duas.
+% distância da beira de fora da borda nas duas.
 \definecolor{numerodalinha}{HTML}{767676}
-% O fundo do código, sem moldura, no cinza do bloco de código do GitHub,
-% em que a cor mais clara do estilo, a do comentário, ainda fica a 4,7:1
-% (WCAG 2.2, 1.4.3). Na maioria das fontes do acervo, a listagem não tem
-% moldura; o fundo marca o bloco com menos folga que o quadro.
+% O fundo do código no cinza do bloco de código do GitHub, em que a cor
+% mais clara do estilo, a do comentário, ainda fica a 4,7:1 (WCAG 2.2,
+% 1.4.3).
 \definecolor{fundodocodigo}{HTML}{F6F8FA}
+% A borda em volta do fundo, no matiz e na saturação dele, com a
+% luminosidade em 0,60: a 2,96:1 contra o branco. Os lados em 0,3pt, e o
+% alto e o pé no dobro, que marcam o começo e o fim do bloco (escolhas
+% do autor em 2026-11-18, depois de um protótipo com cinco tons).
+\definecolor{bordadocodigo}{HTML}{7C99B6}
 \renewcommand{\theFancyVerbLine}{\ttfamily\upshape\mdseries
   \textcolor{numerodalinha}{\arabic{FancyVerbLine}}\phantom{+}}
 
+% O quadro do fancyvrb tem uma espessura só, a do framerule, que vale
+% para os lados e para as linhas de cima e de baixo. A chave
+% framerulealtoepe dá às duas linhas outra espessura; sem ela, ou com
+% "none", as duas seguem o framerule. Os lados, a largura do código e a
+% distância dos números continuam no framerule. A chave é do fancyvrb, e
+% não do minted, que só passa adiante as chaves que conhece: vai no
+% \fvset, e vale para todo quadro do documento. Ela troca, num grupo, o
+% \FV@FrameRule do \FV@SingleFrameLine do fancyvrb 4.6, que desenha as
+% duas linhas; se uma versão nova mudar esse interno, o
+% test_borda_na_cor_e_na_espessura do bin/test_latexdiff_tcc.py falha.
+\makeatletter
+\define@key{FV}{framerulealtoepe}{%
+  \def\@tempa{#1}%
+  \ifx\@tempa\FV@None
+    \let\FV@FrameRuleAltoEPe\relax
+  \else
+    \@tempdima=#1\relax
+    \edef\FV@FrameRuleAltoEPe{\number\@tempdima sp\relax}%
+  \fi}
+\let\FV@FrameRuleAltoEPe\relax
+\let\FV@SingleFrameLine@SemAltoEPe\FV@SingleFrameLine
+\def\FV@SingleFrameLine#1{%
+  \begingroup
+  \ifx\FV@FrameRuleAltoEPe\relax\else
+    \let\FV@FrameRule\FV@FrameRuleAltoEPe
+  \fi
+  \FV@SingleFrameLine@SemAltoEPe{#1}%
+  \endgroup}
+\makeatother
+\fvset{framerulealtoepe=.6pt} % o \DIFlst@bordaaltoepe do bin/listagem-no-latexdiff.py
+
 \setminted{
-  % O fvextra desenha o fundo com folga como um quadro de linha zero,
-  % preenchido: a folga é o framesep dele, e o numbersep conta da beira
-  % do fundo.
+  % O fvextra desenha o fundo com folga como um quadro preenchido: a
+  % folga é o framesep dele. O quadro vem depois do bgcolorpadding, que,
+  % com o frame ainda em none, o liga com a linha zero na cor do fundo.
+  % Os números ficam a numbersep da beira de fora da borda.
   bgcolor=fundodocodigo,
   bgcolorpadding=3pt, % o \DIFlst@fundosep do bin/listagem-no-latexdiff.py
+  frame=single,
+  framerule=.3pt, % o \DIFlst@bordalado do bin/listagem-no-latexdiff.py
+  rulecolor=bordadocodigo,
   %baselinestretch=1.2,
   fontsize=\footnotesize, % scriptsize, footnotesize, small
   linenos,
   numbersep=4pt, % o \DIFlst@vao do bin/listagem-no-latexdiff.py
-  % Sem xleftmargin: o fundo começa na margem do texto, e os números
+  % Sem xleftmargin: a borda começa na margem do texto, e os números
   % ficam na margem da página, como os da listagem do latexdiff.
   mathescape,
   % A linha longa quebra dentro do fundo, e não passa da página; nos

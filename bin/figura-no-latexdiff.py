@@ -222,14 +222,14 @@ PISO = 0.22
 # folga; na figura, na vertical, passa metade para fora da folga); a
 # folga entre o conteúdo e a moldura, de 2mm, o framesep que o
 # \setminted do texto/latex/src_code.sty teve até 2026-11-18 (na
-# listagem sem par, a folga de 3pt do fundo do minted, que o
-# bin/listagem-no-latexdiff.py escreve); o rótulo numa aba da cor da
-# borda, na margem direita (\DIFmolduraaba). A moldura flutua no float
-# novo, que toma a mesma altura que sem o latexdiff, e ocupa lugar no
-# apagado, fora do float (\ifDIFmolduraflutua); a aba flutua sempre. Os
-# preâmbulos dos filtros a repetem: as cores, a folga e o \newif ficam
-# na primeira (\providecolor, \providecommand, o \ifx do \csname), e o
-# \tikzset se refaz igual.
+# listagem sem par, a folga de 3pt do fundo do minted mais a borda
+# dele, que o bin/listagem-no-latexdiff.py escreve); o rótulo numa aba
+# da cor da moldura, na margem direita (\DIFmolduraaba). A moldura
+# flutua no float novo, que toma a mesma altura que sem o latexdiff, e
+# ocupa lugar no apagado, fora do float (\ifDIFmolduraflutua); a aba
+# flutua sempre. Os preâmbulos dos filtros a repetem: as cores, a folga
+# e o \newif ficam na primeira (\providecolor, \providecommand, o \ifx
+# do \csname), e o \tikzset se refaz igual.
 MOLDURA = r"""%DIF MOLDURA (bin/figura-no-latexdiff.py)
 \RequirePackage{tikz}
 \providecolor{DIFmolduranova}{rgb}{0.216,0.306,0.024}
