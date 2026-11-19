@@ -8,6 +8,7 @@
 import importlib.util
 import io
 import os
+import re
 import subprocess
 import tempfile
 import unittest
@@ -43,6 +44,27 @@ class Escolha(unittest.TestCase):
     def test_script_com_tests_ao_lado_roda_a_unittest_de_tests(self):
         self.assertEqual(rotulos(f"{SKILL}/scripts/auditar_bib.py"),
                          [f"unittest {SKILL}/tests"])
+
+    def test_modulo_que_bin_importa_roda_tambem_a_unittest_de_bin(self):
+        self.assertEqual(rotulos(f"{SKILL}/scripts/paragrafos_org.py"),
+                         [f"unittest {SKILL}/tests", "unittest bin"])
+
+    def test_importado_por_segue_os_imports_da_skill_em_bin(self):
+        """Os .py de bin/ que nomeiam entre aspas a pasta scripts de uma
+        skill e têm uma linha que é só o `import x` de um x.py dela, com
+        ou sem comentário depois: `import x as y`, `import x, a`,
+        `from x import` e o import recuado ficam fora."""
+        raiz = SCRIPT.parent.parent
+        achados = {}
+        for script in sorted(SCRIPT.parent.glob("*.py")):
+            texto = script.read_text(encoding="utf-8")
+            for pasta in re.findall(r'"(\.claude/skills/[^"]+/scripts)"', texto):
+                for modulo in re.findall(r"^import (\w+)[ \t]*(?:#.*)?$",
+                                         texto, re.M):
+                    if (raiz / pasta / f"{modulo}.py").exists():
+                        achados[f"{pasta}/{modulo}.py"] = "bin"
+        self.assertTrue(achados)
+        self.assertEqual(tr.IMPORTADO_POR, achados)
 
     def test_teste_da_skill_roda_a_unittest_de_tests(self):
         self.assertEqual(rotulos(f"{SKILL}/tests/test_auditar_bib.py"),

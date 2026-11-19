@@ -29,7 +29,9 @@ O que muda escolhe o que roda:
 - um arquivo de uma pasta que tem test_*.py, como bin/: a unittest da
   pasta;
 - um arquivo de scripts/ com uma pasta tests/ ao lado, como os da skill
-  escrita-academica: a unittest de tests/;
+  escrita-academica: a unittest de tests/, e, quando um script de outra
+  pasta o importa (IMPORTADO_POR, como o paragrafos_org.py, que o
+  bin/conferir-fontes.py importa), também a unittest dessa pasta;
 - interfaces-graficas/<interface>/: o teste de conformidade e as capturas
   (--conferir) dela, a especificação, a formatação, o lint e os termos
   nos comentários (npm run conferir-termos);
@@ -64,6 +66,16 @@ TUDO = {".config/revisao", ".tool-versions"}
 DEPENDENCIAS = {f"{IMPL}/package.json", f"{IMPL}/package-lock.json"}
 AST_GREP = f"{IMPL}/ast-grep"
 SGCONFIG = f"{IMPL}/sgconfig.yml"
+# O módulo de uma skill que um script de outra pasta importa, e a pasta
+# cujos testes rodam também quando ele muda. O test_testes_da_revisao.py
+# confere a lista contra os .py de bin/ que nomeiam, entre aspas, a pasta
+# scripts de uma skill: cada linha que é só `import x`, com ou sem
+# comentário depois, cujo x.py está nessa pasta; `import x as y`,
+# `import x, a`, `from x import` e o import recuado ficam fora da
+# conferência.
+IMPORTADO_POR = {
+    ".claude/skills/escrita-academica/scripts/paragrafos_org.py": "bin",
+}
 
 REGRAS = ("regras do ast-grep", IMPL, ["npm", "run", "-s", "testar-regras"])
 ESPECIFICACAO = ("especificação", IMPL, ["npm", "run", "-s", "conferir-especificacao"])
@@ -200,6 +212,8 @@ def escolher(arquivos, testes, guis, tudo=False):
             pastas.add(str(Path(a).parent))
         elif Path(a).parent.name == "scripts" and str(Path(a).parent.parent / "tests") in testes:
             pastas.add(str(Path(a).parent.parent / "tests"))
+        if a in IMPORTADO_POR:
+            pastas.add(IMPORTADO_POR[a])
     if tudo:
         pastas, impl, todas = set(testes), True, True
     plano = [unittest(p) for p in sorted(pastas)]
