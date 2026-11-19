@@ -1419,10 +1419,20 @@ def mesma_cor(rgb, cor):
     return len(pct) == 3 and all(abs(p - c) < .01 for p, c in zip(pct, cor))
 
 
+def extremos(pontos):
+    """A caixa dos pontos de um caminho: esquerda, alto, direita, baixo."""
+    xs, ys = [x for x, _ in pontos], [y for _, y in pontos]
+    return min(xs), min(ys), max(xs), max(ys)
+
+
 # O fundo do código, como o texto/latex/src_code.sty o define, em frações.
 FUNDO = tuple(int(c, 16) / 255 for c in re.findall(
     "..", re.search(r"\\definecolor\{fundodocodigo\}\{HTML\}\{(\w{6})\}",
                     (CLASSE.parent / "src_code.sty").read_text(encoding="utf-8"))[1]))
+# Uma linha comum da comparada, longa, que quebra.
+LINHA_QUE_QUEBRA = ("const resultado = calcular(primeiroArgumento, segundoArgumento, "
+                    "terceiroArgumento, quartoArgumento, quintoArgumento);\n")
+
 
 @unittest.skipUnless(TEX and shutil.which("pdftocairo"), "sem latexdiff, pdflatex ou pdftocairo")
 class TracoDeCimaRenteABeira(Latexdiff):
@@ -1431,9 +1441,12 @@ class TracoDeCimaRenteABeira(Latexdiff):
     dele, como a borda da comparação do Cursor, e não meio traço abaixo,
     encostado no código. Cada linha apagada ou acrescentada tem a própria
     caixa, fechada e rente ao fundo dela nos quatro lados, também quando
-    as linhas se seguem. O pdftocairo dá em SVG o traço e o fundo."""
-    CASO = (codigo_js("for (let i = 0; i < n; i++) {\n  f(i);\n  g(i);\n  k(i);\n}\n"),
-            codigo_js("for (let i = 0; i < n; i++) {\n    f(i);\n}\nh();\nm();\n"))
+    as linhas se seguem. O pdftocairo dá em SVG o traço e o fundo. A
+    primeira linha, igual nos dois lados, quebra."""
+    CASO = (codigo_js(LINHA_QUE_QUEBRA
+                      + "for (let i = 0; i < n; i++) {\n  f(i);\n  g(i);\n  k(i);\n}\n"),
+            codigo_js(LINHA_QUE_QUEBRA
+                      + "for (let i = 0; i < n; i++) {\n    f(i);\n}\nh();\nm();\n"))
 
     def caminhos(self):
         if not hasattr(type(self), "svg"):
@@ -1446,9 +1459,6 @@ class TracoDeCimaRenteABeira(Latexdiff):
 
     def test_uma_caixa_por_linha_rente_nos_quatro_lados(self):
         espessura = medida_do_filtro("DIFmolduraespessura")
-        def extremos(pontos):
-            xs, ys = [x for x, _ in pontos], [y for _, y in pontos]
-            return min(xs), min(ys), max(xs), max(ys)
         caminhos = self.caminhos()
         for borda, fundo in (("DIFmolduraapagada", "DIFlstdel"),
                              ("DIFmolduranova", "DIFlstadd")):
@@ -1470,9 +1480,80 @@ class TracoDeCimaRenteABeira(Latexdiff):
                 meio = float(a["stroke-width"]) * escala / 2
                 x0, y0, x1, y1 = extremos(pontos)
                 fora = (x0 - meio, y0 - meio, x1 + meio, y1 + meio)
-                linha = min(fundos, key=lambda f: abs(f[1] - fora[1]))
+                # O fundo da linha, o mais largo dos que começam no alto
+                # dela: o realce do fvextra e o que o filtro estende até a
+                # beira do fundo cinza.
+                alto = min(fundos, key=lambda f: abs(f[1] - fora[1]))[1]
+                linha = max((f for f in fundos if abs(f[1] - alto) < .05),
+                            key=lambda f: f[2] - f[0])
                 for medida, beira in zip(fora, linha):
                     self.assertAlmostEqual(medida, beira, delta=.05)
+
+    def test_realce_e_caixa_ate_a_beira_do_fundo(self):
+        # Dos lados, o realce e a caixa de cada linha mudada cobrem a
+        # folga do fundo cinza do Verbatim, até a beira dele, sem uma
+        # faixa cinza entre eles e a beira. A beira é o extremo dos
+        # preenchimentos no fundo: o quadro de linha zero do fvextra, com
+        # a folga dos lados.
+        espessura = medida_do_filtro("DIFmolduraespessura")
+        largura_minima = 100  # mais larga que a faixa do recuo
+        sobre = 1  # pt de altura em comum que conta como sobreposição
+        caminhos = self.caminhos()
+        cinzas = [extremos(p) for a, p, _ in caminhos if mesma_cor(a.get("fill", ""), FUNDO)]
+        self.assertTrue(cinzas)
+        esquerda, direita = min(c[0] for c in cinzas), max(c[2] for c in cinzas)
+        cores = [FUNDO]
+        for borda, fundo in (("DIFmolduraapagada", "DIFlstdel"),
+                             ("DIFmolduranova", "DIFlstadd")):
+            cor_da_borda = cor_do_filtro(borda, "figura-no-latexdiff.py")
+            cor_do_fundo = cor_do_filtro(fundo, "listagem-no-latexdiff.py")
+            cores.append(cor_do_fundo)
+            caixas = [(a, p, e) for a, p, e in caminhos
+                      if mesma_cor(a.get("stroke", ""), cor_da_borda)
+                      and "stroke-dasharray" in a
+                      and abs(float(a["stroke-width"]) * e - espessura) < .02
+                      and extremos(p)[2] - extremos(p)[0] > largura_minima]
+            self.assertEqual(len(caixas), 2, borda)
+            realces = [extremos(p) for a, p, _ in caminhos
+                       if mesma_cor(a.get("fill", ""), cor_do_fundo)]
+            for a, pontos, escala in caixas:
+                meio = float(a["stroke-width"]) * escala / 2
+                x0, y0, x1, y1 = extremos(pontos)
+                self.assertAlmostEqual(x0 - meio, esquerda, delta=.05, msg=borda)
+                self.assertAlmostEqual(x1 + meio, direita, delta=.05, msg=borda)
+                # O realce da mesma linha, de uma beira à outra.
+                linha = [r for r in realces if min(y1, r[3]) - max(y0, r[1]) > sobre]
+                self.assertTrue(linha, borda)
+                self.assertAlmostEqual(min(r[0] for r in linha), esquerda, delta=.05, msg=fundo)
+                self.assertAlmostEqual(max(r[2] for r in linha), direita, delta=.05, msg=fundo)
+        # Rente a cada beira, o fundo e os realces cobrem a listagem de
+        # cima a baixo, sem vão: também nas continuações da linha que
+        # quebra, cuja folga o \vrule do lado do quadro pinta na altura da
+        # linha inteira.
+        for x in (esquerda + .5, direita - .5):
+            faixas = sorted((y0, y1) for a, p, _ in caminhos
+                            if any(mesma_cor(a.get("fill", ""), c) for c in cores)
+                            for x0, y0, x1, y1 in [extremos(p)] if x0 <= x <= x1)
+            fim = faixas[0][1]
+            for y0, y1 in faixas[1:]:
+                self.assertLessEqual(y0, fim + .05, f"vão em x = {x:.2f}, de {fim} a {y0}")
+                fim = max(fim, y1)
+            self.assertAlmostEqual(fim, max(c[3] for c in cinzas), delta=.05)
+        # E nenhum cinza se pinta depois, por cima da caixa: o fancyvrb
+        # pintava a folga da direita depois do código da linha. O cinza da
+        # linha de baixo sobe só a sobra do bgcolorboxoverlap (0,25pt) sobre
+        # a de cima, e por isso conta só o que cobre mais de 1pt da altura.
+        for k, (a, p, _) in enumerate(caminhos):
+            if "stroke-dasharray" not in a:
+                continue
+            x0, y0, x1, y1 = extremos(p)
+            for a2, p2, _ in caminhos[k + 1:]:
+                if not mesma_cor(a2.get("fill", ""), FUNDO):
+                    continue
+                c0, d0, c1, d1 = extremos(p2)
+                if min(y1, d1) - max(y0, d0) > sobre:
+                    self.assertLessEqual(min(x1, c1) - max(x0, c0), .05,
+                                         f"cinza {(c0, d0, c1, d1)} sobre {(x0, y0, x1, y1)}")
 
     def test_traco_de_cima_rente_ao_fundo(self):
         caminhos = self.caminhos()
@@ -1732,6 +1813,7 @@ class MesmaAlturaComOutraReguaDoFundo(MesmaAlturaComESemOLatexdiff):
 
     PREAMBULO = ("\\fvset{bgcolorboxoverlap=0pt}\n"
                  "\\setminted{bgcolorvphantom=\\vphantom{\\rule{0pt}{2em}}}\n")
+
 
 DEZ_LINHAS = "".join(f"let x{k} = {k};\n" for k in range(1, 11))
 # O laço da comparada: o f(i) só muda de recuo (o ›), o h(i) sai (o -) e o

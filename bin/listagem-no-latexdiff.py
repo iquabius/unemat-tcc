@@ -322,8 +322,10 @@ PREAMBULO = r"""%DIF LISTAGENS ALTERADAS (bin/listagem-no-latexdiff.py)
     % comparação do Cursor: duas linhas seguidas dão um traço duplo.
     \ifnum\DIFlst@sinal{\value{FancyVerbLine}}=45\relax
       \def\DIFlst@moldura{1}\def\DIFlst@caixacor{DIFlstborda}%
+      \def\DIFlst@caixafundo{DIFlstdel}%
     \else\ifnum\DIFlst@sinal{\value{FancyVerbLine}}=43\relax
       \def\DIFlst@moldura{1}\def\DIFlst@caixacor{DIFlstbordamais}%
+      \def\DIFlst@caixafundo{DIFlstadd}%
     \fi\fi
   \fi
   \ifnum\DIFlst@moldura=1
@@ -344,24 +346,33 @@ PREAMBULO = r"""%DIF LISTAGENS ALTERADAS (bin/listagem-no-latexdiff.py)
         \fi
       \fi
     \fi
-    % A folga entre o código e a borda de fora da moldura, nos quatro
-    % lados da caixa, salvo embaixo na sem par, onde o centro do traço
-    % sobe 1pt da beira; a caixa que continua na outra página fecha com a
-    % folga também. A borda de fora do traço de cima fica rente à beira
-    % da caixa (a da linha na comparada, a da folga na sem par), como a
-    % borda da comparação do Cursor, e não uma espessura para dentro, que
-    % na comparada o encostava no código. Na comparada, o de baixo também
-    % fica rente à beira da linha.
+    % A folga entre o código e a borda de fora da moldura, em cima e
+    % embaixo da caixa (dos lados, a beira do fundo do minted, o
+    % \DIFlst@fundosep, que na sem par é a mesma folga), salvo embaixo
+    % na sem par, onde o centro do traço sobe 1pt da beira; a caixa que
+    % continua na outra página fecha com a folga também. A borda de fora
+    % do traço de cima fica rente à beira da caixa (a da linha na
+    % comparada, a da folga na sem par), como a borda da comparação do
+    % Cursor, e não uma espessura para dentro, que na comparada o
+    % encostava no código. Na comparada, o de baixo também fica rente à
+    % beira da linha.
     \ifnum\DIFlst@acima=0 \advance\DIFlst@topo by \dimexpr\DIFlst@folga-\DIFmolduraespessura/2\relax\fi
     \ifnum\DIFlst@abaixo=0
       \ifDIFlst@unica\advance\DIFlst@base by \dimexpr1pt-\DIFlst@folga\relax
       \else\advance\DIFlst@base by \dimexpr\DIFmolduraespessura/2\relax\fi
     \fi
-    \ifdim\DIFlst@folga>\z@
-      \rlap{\tikz[overlay,baseline=0pt]{%
-        \fill[\DIFlst@caixafundo] (-\DIFlst@folga,\DIFlst@base)
-          rectangle (\dimexpr\wd\DIFlst@caixa+\DIFlst@folga\relax,\DIFlst@topo);}}%
-    \fi
+    % O fundo da folga, na cor das linhas da caixa, dos lados até a
+    % beira do fundo do minted (o \DIFlst@fundosep, que na sem par é a
+    % folga): na sem par, até a borda da moldura; na comparada, na altura
+    % da linha, que o realce do fvextra (highlightlines) já pinta no meio.
+    \rlap{\tikz[overlay,baseline=0pt]{%
+      \ifDIFlst@unica
+        \fill[\DIFlst@caixafundo] (-\DIFlst@fundosep,\DIFlst@base)
+          rectangle (\dimexpr\wd\DIFlst@caixa+\DIFlst@fundosep\relax,\DIFlst@topo);
+      \else
+        \fill[\DIFlst@caixafundo] (-\DIFlst@fundosep,-\dp\DIFlst@caixa)
+          rectangle (\dimexpr\wd\DIFlst@caixa+\DIFlst@fundosep\relax,\ht\DIFlst@caixa);
+      \fi}}%
   \fi
   \rlap{\usebox\DIFlst@caixa}% a faixa vem depois, por cima do fundo da linha
   \edef\DIFlst@r{\DIFlst@recuo{\value{FancyVerbLine}}}%
@@ -383,12 +394,12 @@ PREAMBULO = r"""%DIF LISTAGENS ALTERADAS (bin/listagem-no-latexdiff.py)
     \rlap{\tikz[overlay,baseline=0pt]{%
       % Na listagem sem par, a moldura do float novo ou apagado: da margem
       % esquerda do texto à direita, com os números fora, na margem da
-      % página. Na comparada, a caixa da linha, só em volta do código,
-      % com a borda de fora do traço rente à beira da linha nos quatro
-      % lados. A esquerda fica a uma folga do código: a do fundo das
-      % listagens do texto na sem par e zero na comparada.
-      \def\DIFlst@esq{\dimexpr\DIFmolduraespessura/2-\DIFlst@folga\relax}%
-      \def\DIFlst@dir{\dimexpr\wd\DIFlst@caixa+\DIFlst@folga-\DIFmolduraespessura/2\relax}%
+      % página. Na comparada, a caixa da linha, da beira esquerda do fundo
+      % à direita, com a borda de fora do traço rente à beira da linha em
+      % cima e embaixo e à do fundo dos lados. Os lados ficam a uma folga
+      % do código, a do fundo das listagens do texto nas duas.
+      \def\DIFlst@esq{\dimexpr\DIFmolduraespessura/2-\DIFlst@fundosep\relax}%
+      \def\DIFlst@dir{\dimexpr\wd\DIFlst@caixa+\DIFlst@fundosep-\DIFmolduraespessura/2\relax}%
       % A caixa fechada em cima começa embaixo à esquerda, para os traços
       % se juntarem no canto de cima, e a fechada também embaixo fecha
       % com cycle: o caminho que acaba onde começou deixa ali um entalhe
@@ -433,6 +444,31 @@ PREAMBULO = r"""%DIF LISTAGENS ALTERADAS (bin/listagem-no-latexdiff.py)
     % número já dizem o lado de cada linha, como nas ferramentas de
     % comparação (escolha do autor em 2026-11-17). Acima da primeira
     % linha, a folga do fundo do Verbatim, como a do minted.
+    % O fundo com folga é um quadro de linha zero, preenchido, e o
+    % fancyvrb 4.6 (\FV@RightListFrame@Single) pinta a folga da direita
+    % de cada linha depois do código, por cima do realce e da caixa que o
+    % \DIFlst@destaque leva até a beira do fundo. Aqui as duas folgas se
+    % pintam antes do código, no lado esquerdo do quadro, e a da direita
+    % só guarda o lugar. A da direita vai na própria caixa da linha, com
+    % o avanço desfeito em seguida: o \vrule sem altura toma a da linha
+    % inteira, também a das continuações da linha que quebra, como o do
+    % fancyvrb. Sem a cor do quadro, o lado esquerdo não pinta nada, como
+    % o do fancyvrb; o direito não precisa da guarda, porque não pinta. O
+    % \FV@FrameSep e o \FV@FrameRule acabam em \relax, e por isso entram
+    % por \advance, e não num \dimexpr.
+    \let\DIFlst@esquerda\FV@LeftListFrame@Single
+    \def\FV@LeftListFrame@Single{%
+      \DIFlst@esquerda
+      \ifx\FancyVerbFillColor\relax\else
+        \dimen@=\linewidth
+        \advance\dimen@-\FV@FrameSep \advance\dimen@-\FV@FrameSep
+        \advance\dimen@-\FV@FrameRule \advance\dimen@-\FV@FrameRule
+        \kern\dimen@{\FancyVerbFillColor\vrule\@width\FV@FrameSep}%
+        \advance\dimen@\FV@FrameSep \kern-\dimen@
+      \fi}%
+    \def\FV@RightListFrame@Single{%
+      \kern\FV@FrameSep
+      {\FancyVerbRuleColor{\vrule\@width\FV@FrameRule}}}%
     \par\nobreak\nointerlineskip
   \fi
   \parskip=\z@
