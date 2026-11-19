@@ -49,4 +49,10 @@ use File::Glob 'bsd_glob';
 # deixaria os auxiliares no aux_dir daqui.
 $out_dir = '../pdf';
 $aux_dir = '../pdf/auxiliares';
+
+# O ~/.config/latexmk/latexmkrc do autor liga o modo contínuo, e o latexmk
+# chamado sem -pvc- ficava vigiando os arquivos sem terminar
+# (medido em 2026-11-18, docs/processo/tempo-da-compilacao.md). Quem
+# quer vigiar passa -pvc depois do -r, que o leria por cima dele.
+$preview_continuous_mode = 0;
 1;

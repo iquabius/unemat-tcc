@@ -164,9 +164,10 @@ Em outra distro só muda o gerenciador — os nomes CTAN são os mesmos.
   O =-cd= compila em =texto/latex/=, onde os caminhos do documento são
   relativos, e o =-r= dá o =latexmkrc= de lá, que o latexmk só lê sozinho
   do diretório em que é chamado: ele põe o =.venv= no =PYTHONPATH= e manda
-  o PDF para =texto/pdf/= e os auxiliares para =texto/pdf/auxiliares/=. O
-  =-pvc-= desliga o modo contínuo, ligado por padrão no
-  =~/.config/latexmk/latexmkrc= desta máquina, que também passa
+  o PDF para =texto/pdf/= e os auxiliares para =texto/pdf/auxiliares/=.
+  Ele também desliga o modo contínuo, ligado por padrão no
+  =~/.config/latexmk/latexmkrc= desta máquina, e o =-pvc-= o desliga para
+  quem compila sem o rc do projeto; o rc do usuário também passa
   =--shell-escape= ao pdflatex. O =minted= 3 não precisa dele: roda o
   =latexminted= pelo shell escape restrito, porque o TeX Live o põe no
   =shell_escape_commands= (=kpsewhich -var-value shell_escape_commands=;
