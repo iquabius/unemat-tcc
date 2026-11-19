@@ -150,12 +150,14 @@ implementação imperativa, mais fácil de depurar [[cite:ramson2024][p. 2]].
   convêm a ela costumam dar dados qualitativos
   [[cite:easterbrook2008][p. 287-288]].
   A pesquisa é @@latex:\realce{@@uma avaliação analítica e
-  qualitativa@@latex:}\notapergunta[acima=2cm,list,prepend,caption={\textbf{2. Classificação do método}}]{no projeto, estudo de casos múltiplos (Yin 2001). O estudo de caso pede um fenômeno no seu contexto real (Runeson e Höst 2009), e aqui as interfaces se constroem para a comparação. \textbf{Essa troca configura uma mudança de tema para a coordenação do curso?}}@@,
-  pelas [[glspl:dc]], de implementações de um mesmo conjunto de interfaces, um
-  [[gls:benchmark]] [[cites:&kiss2014 p. 114;&sim2003 p. 76-77]].
+  qualitativa@@latex:}\alvonota{metodo}@@, pelas [[glspl:dc]], de implementações
+  de um mesmo conjunto de interfaces, um [[gls:benchmark]]
+  [[cites:&kiss2014 p. 114;&sim2003 p. 76-77]].
   Fora o Contador, as interfaces trazem [[glspl:exigencia]]: as de
   [[gls:combinacao]] pesam no Login com Quarentena e no Placar ao Vivo, e as de
   [[gls:gerenciamento]], na Reserva de Passagem e na Planilha.
+
+  @@latex:\notapergunta[inline,list,prepend,caption={\textbf{2. Classificação do método}}]{\setanota{metodo}No projeto, a pesquisa era um estudo de casos múltiplos (Yin 2001). O estudo de caso pede um fenômeno no seu contexto real (Runeson e Höst 2009), e aqui as interfaces se constroem para a comparação. \textbf{Essa troca configura uma mudança de tema para a coordenação do curso?}}@@
 
   A /[[gls:orquestracao]]/, como o código leva o evento ao estado, é o eixo do
   [[gls:modelo-prog]] que responde à [[gls:combinacao]].
