@@ -61,7 +61,9 @@
 \def\bl@recuo@table{\dimexpr\cfttabindent+\cfttabnumwidth\relax}
 
 % A linha embaixo do item; #1 o tipo do flutuante, #2 o rótulo. A legenda
-% pode ser composta duas vezes, e a linha sai uma vez só.
+% pode ser composta duas vezes, e a linha sai uma vez só. Depois dela,
+% 6pt: a linha fica a 12pt do título do item dela e a 20,5pt do item
+% seguinte, e cada item se lê como um bloco com a sua linha.
 \newcommand*\bl@nalista[2]{%
   \ifcsname bl@feito@#2\endcsname\else
     \expandafter\gdef\csname bl@feito@#2\endcsname{}%
@@ -77,6 +79,7 @@
        Sem citação no texto
      \fi
      \par}%
+    \vskip6pt\relax
   \fi}
 
 % Só os rótulos dos itens das listas, pelo prefixo que a exportação do Org
