@@ -688,9 +688,8 @@ primeira chamada e, nas outras, com o valor da chamada anterior
 \begin{minted}[]{typescript}
 const xs = [50.45, 0, 20.99, 3.44];
 let total = 0;
-let x = xs[0];
-for (let i = 0; i < xs.length; i++, x = xs[i]) {
-  total = total + x;
+for (let i = 0; i < xs.length; i++) {
+  total = total + xs[i];
 }
 \end{minted}
 \let\listagemalvo\undefined
