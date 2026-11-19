@@ -428,8 +428,10 @@
    mudaram (e os que puxam, por =#+INCLUDE= ou =#+SETUPFILE=, o código ou
    o =.setup= que mudou) com o =bin/exportar-org.sh=,
    gera o =.tex= marcado com =latexdiff --flatten=, compila com o
-   =latexmk= e o Evince recarrega o PDF sozinho. Da edição ao PDF novo,
-   cerca de 9 s (medido em 2026-09-28).
+   =latexmk= e o Evince recarrega o PDF sozinho. Da edição ao PDF da
+   primeira passada do LuaLaTeX, uns 16 s, e ao da segunda, quando o
+   =.aux= a pede, uns 31 s (numa edição medida em 2026-11-19,
+   =docs/processo/tempo-da-compilacao.md=).
 
    #+begin_src fish
    bin/latexdiff-ao-vivo.sh            # compara com HEAD, que acompanha os commits
@@ -438,11 +440,11 @@
    SEGUIR=none bin/latexdiff-ao-vivo.sh  # sem levar o Evince à edição
    #+end_src
 
-   Ao fim de cada compilação sem erro, menos a primeira e a que segue
-   uma troca da BASE (abaixo), o Evince vai sozinho até a primeira linha
-   acrescentada ao =.tex= do =latexdiff= desde a última compilação sem erro
-   (o PDF da primeira passada de uma compilação com duas chega sem o
-   salto, que vem depois da segunda; a marca de um trecho
+   A cada compilação que dá PDF, menos a primeira e a que segue uma
+   troca da BASE (abaixo), o Evince vai sozinho, já no PDF da primeira
+   passada, até a
+   primeira linha acrescentada ao =.tex= do =latexdiff= desde a última
+   compilação sem erro (a marca de um trecho
    apagado também é linha acrescentada) e a destaca: o script compila
    com SyncTeX, acha essa linha e a passa ao Evince pelo D-Bus
    (=SyncView=, com o =gdbus=); sem linha acrescentada, o Evince fica

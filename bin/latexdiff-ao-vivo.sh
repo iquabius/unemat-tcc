@@ -18,12 +18,11 @@
 #   VIEW=none latexdiff-ao-vivo.sh  não abre o Evince (abra o PDF à mão)
 #   SEGUIR=none latexdiff-ao-vivo.sh  não leva o Evince à edição
 #
-# Ao fim de cada compilação que termina sem erro, menos a primeira e a que
-# segue uma troca da BASE, leva o Evince (SyncTeX, pelo D-Bus) à primeira
-# linha acrescentada ao .tex do latexdiff desde a última compilação sem erro que
-# não começa por %; sem ela, o Evince fica onde está. O PDF da primeira
-# passada de uma compilação com duas chega sem o salto, que vem depois da
-# segunda.
+# A cada compilação que dá PDF, menos a primeira e a que segue uma troca
+# da BASE, leva o Evince (SyncTeX, pelo D-Bus) à primeira linha
+# acrescentada ao .tex do latexdiff desde a última compilação sem erro
+# que não começa por %, já no PDF da primeira passada; sem ela, o Evince
+# fica onde está.
 #
 # Com BASE em HEAD, o commit de uma passada leva a BASE ao HEAD novo: o laço
 # confere o HEAD (ou a ponta do ramo) a cada volta, com 0,2 s de
@@ -87,7 +86,8 @@ JOB=latexdiff-ao-vivo
 # das mudanças").
 MOTOR=lualatex
 PDF=$OUT/$JOB.pdf
-ANTERIOR=$OUT/$JOB.tex.anterior  # o .tex do último PDF bom, para seguir()
+ANTERIOR=$OUT/$JOB.tex.anterior  # o .tex do último PDF bom, para linha_nova()
+SALTOU=$OUT/saltou  # o gancho já pediu o salto nesta compilação
 
 cd "$REPO"
 CAPITULOS=$OUT/novo/latex
@@ -144,8 +144,8 @@ base_andou() {
   # esquece a árvore da BASE, porque base/ pode já ser a do commit novo, e
   # se tenta de novo na volta seguinte, mesmo que o commit volte a ser o
   # anterior, e refaz base/ e novo/; a falha se anuncia uma vez enquanto o
-  # commit não muda. Sem o .tex anterior, seguir() não leva o Evince ao que
-  # só perdeu a marca.
+  # commit não muda. Sem o .tex anterior, linha_nova() não dá linha, e o
+  # Evince não vai ao que só perdeu a marca.
   local cabeca arvore p
   [ -n "$ACOMPANHA" ] || return 1
   cabeca=$(git rev-parse -q --verify "$ACOMPANHA") || return 1
@@ -247,7 +247,9 @@ compilar() {
   # pasta deste script, e não de REPO/bin/, que num REPO mais velho não o
   # tem. O .synctex.gz vai antes do PDF: o
   # Evince o relê quando o PDF muda. A marca compilado sai de build/
-  # enquanto o latexmk roda (partida, acima).
+  # enquanto o latexmk roda (partida, acima). Com a linha $1, o gancho leva
+  # o Evince a ela no PDF da primeira passada que compila e deixa a marca
+  # $SALTOU, para seguir() não saltar de novo.
   local ok= bom=$OUT/bom
   mkdir -p "$bom"
   rm -f "$bom/$JOB.pdf" "$bom/$JOB.synctex.gz"
@@ -255,8 +257,10 @@ compilar() {
     cp -p "$OUT/$JOB.synctex.gz" "$bom/" 2>/dev/null || true
     cp -p "$PDF" "$bom/"
   fi
-  rm -f "$BUILD/compilado"
-  (cd "$REPO/texto/latex" && AO_VIVO_PDF=$PDF latexmk "-$MOTOR" -pvc- -view=none -synctex=1 \
+  rm -f "$BUILD/compilado" "$SALTOU"
+  (cd "$REPO/texto/latex" && AO_VIVO_PDF=$PDF AO_VIVO_LINHA=$1 AO_VIVO_SALTOU=$SALTOU \
+     AO_VIVO_SALTO=$REPO/bin/evince-na-linha.sh \
+     latexmk "-$MOTOR" -pvc- -view=none -synctex=1 \
      ${falhou:+-g} -r "$AQUI/latexdiff-ao-vivo.latexmkrc" \
      -outdir="$BUILD" -auxdir="$BUILD" \
      -interaction=nonstopmode -halt-on-error "$OUT/$JOB.tex" \
@@ -271,6 +275,7 @@ compilar() {
     echo "[$(hora)] PDF atualizado"
   else
     falhou=1
+    rm -f "$SALTOU"  # o salto atrasado do gancho não sai sobre o PDF de antes
     if [ ! -f "$bom/$JOB.pdf" ]; then
       rm -f "$PDF" "$OUT/$JOB.synctex.gz"
     else
@@ -292,15 +297,16 @@ compilar() {
 
 sem_rotulos() { sed -E 's/org[0-9a-f]{7}/org/g' "$1"; }
 
-seguir() {
-  # Leva o Evince à primeira linha acrescentada ao .tex desde o PDF
-  # anterior. Não contam as linhas acrescentadas que começam por %, porque
-  # o cabeçalho do latexdiff traz a hora dos arquivos, nem os rótulos que
-  # o Org ainda sorteia a cada exportação
+linha_nova() {
+  # Diz a primeira linha acrescentada ao .tex desde a última compilação
+  # sem erro, a que o Evince vai, ou nada. Não contam as linhas acrescentadas que começam
+  # por %, porque o cabeçalho do latexdiff traz a hora dos arquivos, nem
+  # os rótulos que o Org ainda sorteia a cada exportação
   # (org1a2b3c4, o da nota de rodapé citada mais de uma vez ou posta numa
   # tabela, no termo de um item ou noutra nota; os títulos têm rótulo fixo,
-  # pelo título). A primeira compilação não tem com o que comparar e só
-  # guarda o .tex. Com a janela fechada, nada acontece.
+  # pelo título). A primeira compilação não tem com o que comparar. Sai
+  # antes da compilação, que a passa ao gancho do
+  # bin/latexdiff-ao-vivo.latexmkrc.
   local linha
   if [ "${SEGUIR:-sim}" != none ] && [ -f "$ANTERIOR" ]; then
     # O número, no .tex novo, da primeira linha acrescentada que não é
@@ -315,18 +321,30 @@ seguir() {
            dentro && /^\+/ { if (substr($0, 2, 1) != "%") { print n; exit }; n++ }' ||
       true)
   fi
+  printf '%s\n' "${linha:-}"
+}
+
+seguir() {
+  # Depois da compilação sem erro, guarda o .tex para a próxima comparação
+  # e leva o Evince à linha $1 sem a marca $SALTOU: o gancho pede o salto
+  # no PDF da primeira passada que compila e deixa a marca, e o salto
+  # daqui fica para quando ele não o pediu: na compilação sem passada
+  # nenhuma ou na passada cujo PDF o gancho não copiou, em que o PDF vem
+  # de build/ ao fim da compilação. Com a janela fechada, nada acontece.
   sem_rotulos "$OUT/$JOB.tex" >"$ANTERIOR"
-  [ -n "${linha:-}" ] || return 0
+  [ -n "$1" ] && [ ! -e "$SALTOU" ] || return 0
   sleep 1.5  # o Evince recarrega o PDF antes do salto
-  "$REPO/bin/evince-na-linha.sh" --se-aberto "$PDF" "$linha" >/dev/null 2>&1 || true
+  "$REPO/bin/evince-na-linha.sh" --se-aberto "$PDF" "$1" >/dev/null 2>&1 || true
 }
 
 gerar() {
+  local linha
   if [ $# -gt 0 ]; then
     exportar "$@" || { echo "[$(hora)] export falhou; ver $OUT/emacs.log"; return 1; }
   fi
   montar || return 1
-  compilar && seguir
+  linha=$(linha_nova)
+  compilar "$linha" && seguir "$linha"
 }
 
 # O que a compilação lê de texto/latex/ e não sai de um .org, com o

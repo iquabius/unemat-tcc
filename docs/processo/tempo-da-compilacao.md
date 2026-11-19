@@ -11,10 +11,10 @@ escolheu" e "Depois das mudanças"), a worktree nova termina sem
 `-pvc-` e, com os auxiliares do checkout principal, compilou nos
 ensaios em duas passadas do pdflatex, e o PDF da primeira passada do
 latexdiff ao vivo chega uns 16 s antes do da segunda. As medições são
-de 2026-11-18; as de antes das mudanças, na base `ef1487ec` do ramo
-principal (a edição medida no latexdiff ao vivo do checkout principal,
-contra `31cad80b`), no host de 8 núcleos; os tempos variaram entre as
-medições e com a carga do host.
+de 2026-11-18 e de 2026-11-19; as de antes das mudanças, na base
+`ef1487ec` do ramo principal (a edição medida no latexdiff ao vivo do
+checkout principal, contra `31cad80b`), no host de 8 núcleos; os
+tempos variaram entre as medições e com a carga do host.
 
 ## A primeira compilação numa worktree
 
@@ -105,7 +105,7 @@ aquele capítulo.
 
 ## Depois das mudanças
 
-Medido em 2026-11-18, à noite: o `.tex`
+Medido em 2026-11-18, à noite (o último item, em 2026-11-19): o `.tex`
 inteiro do latexdiff ao vivo, das mesmas 79 páginas, que levara uns
 14 s no LuaLaTeX, levou 17,4 s.
 
@@ -127,3 +127,7 @@ inteiro do latexdiff ao vivo, das mesmas 79 páginas, que levara uns
   chegava.
 - A exportação de dois capítulos pelo Emacs que fica aberto leva 0,6 s,
   contra 2,3 s pelo `--batch`, e a que abre o daemon, 3,5 s.
+- Em 2026-11-19, com o salto do Evince no PDF da primeira passada, uma
+  edição de `texto/intro.org` com duas passadas atualizou o PDF aos
+  15,7 s, com o salto pedido na mesma hora, e de novo aos 30,6 s, sem
+  outro salto.

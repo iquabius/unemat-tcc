@@ -19,6 +19,15 @@
 # porque o Evince o relê quando o PDF muda, e sem ele o PDF da passada
 # não vai, para o SyncTeX não usar o .synctex.gz de outro PDF; o PDF vai
 # por um .tmp renomeado, para o Evince não ler um PDF pela metade.
+#
+# Com AO_VIVO_LINHA, o primeiro PDF copiado leva o Evince a essa linha do
+# .tex (AO_VIVO_SALTO, o bin/evince-na-linha.sh, 1,5 s depois, em segundo
+# plano, para a recarga vir antes e o latexmk não esperar), e o arquivo
+# AO_VIVO_SALTOU marca que o gancho já pediu o salto: o
+# bin/latexdiff-ao-vivo.sh só salta ele mesmo sem a marca, como na
+# compilação sem passada nenhuma. O salto atrasado só sai se a marca ainda existe: a
+# compilação que falha a apaga antes de devolver ao Evince o PDF de antes,
+# em que a linha não é a da edição.
 use File::Copy qw(copy);
 add_hook('after_xlatex_analysis', sub {
   my %info = @_;
@@ -40,6 +49,15 @@ add_hook('after_xlatex_analysis', sub {
   }
   if (copy($pdf, "$destino.tmp") && rename("$destino.tmp", $destino)) {
     print "latexdiff-ao-vivo.latexmkrc: PDF da passada copiado para $destino\n";
+    my ($linha, $salto, $saltou) =
+      map { $ENV{$_} // '' } qw(AO_VIVO_LINHA AO_VIVO_SALTO AO_VIVO_SALTOU);
+    if (length $linha && length $salto && length $saltou && !-e $saltou
+        && open(my $marca, '>', $saltou)) {
+      close $marca;
+      system('sh', '-c',
+             '(sleep 1.5; [ -e "$3" ] && exec "$0" --se-aberto "$1" "$2") >/dev/null 2>&1 &',
+             $salto, $destino, $linha, $saltou);
+    }
   } else {
     warn "latexdiff-ao-vivo.latexmkrc: não copiei $pdf para $destino: $!\n";
   }

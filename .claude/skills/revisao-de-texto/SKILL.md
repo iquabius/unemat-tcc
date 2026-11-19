@@ -31,10 +31,10 @@ Evince estão só no host: tudo que os usa vai por `distrobox-host-exec`.
    variantes e checagens ficam em `tmp/revisao/`, que o git ignora. O
    texto não passa mais por `tmp/rascunho-*.org`.
 4. O latexdiff ao vivo rodando no host contra HEAD. Conferir e, se não estiver,
-   iniciar (ele mesmo abre o Evince e, ao fim de cada compilação sem
-   erro, menos a primeira e a que segue uma troca da BASE, o leva à
-   primeira linha acrescentada desde a última compilação sem erro, quando há
-   uma):
+   iniciar (ele mesmo abre o Evince e, a cada compilação que dá PDF,
+   menos a primeira e a que segue uma troca da BASE, o leva, já no PDF da
+   primeira passada, à primeira linha acrescentada desde a última
+   compilação sem erro, quando há uma):
 
    ```bash
    distrobox-host-exec pgrep -af '[b]in/latexdiff-ao-vivo.sh'
