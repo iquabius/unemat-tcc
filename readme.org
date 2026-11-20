@@ -745,13 +745,19 @@
    (o =bin/latexdiff-ao-vivo.latexmkrc=); um =.org= que não exporta ou um
    =refs.bib= quebrado deixam no Evince o último PDF bom, e a correção
    recompila sozinha (testado em 2026-09-29); quando a falha vem depois
-   de uma passada, o PDF bom volta de =ao-vivo/bom/=. A
-   instância parada no meio da compilação (Ctrl-C ou =timeout=) pode
-   deixar o =.aux= pela metade em =build/=; o script tira a marca
-   =build/compilado= antes do =latexmk= e a põe de novo quando ele
+   de uma passada, o PDF bom volta de =ao-vivo/bom-guardado/=. A
+   instância parada no meio da compilação (Ctrl-C, =timeout= ou o =pkill=
+   do cabeçalho do script) põe de volta em =latexdiff-ao-vivo.pdf=, ao
+   sair, o PDF de antes dela, e não o da passada; depois de um =kill -9=
+   ao grupo, quem o devolve é a partida seguinte. Parada pelo Ctrl-C ou pelo =timeout=,
+   ela pode deixar o =.aux= pela metade em =build/=; o script tira a
+   marca =build/compilado= antes do =latexmk= e a põe de novo quando ele
    termina, e a partida que acha o =.aux= sem a marca refaz o =build/= do
-   zero (testado em 2026-11-12). O PDF sai no LuaLaTeX, pelo =-lualatex=
-   que o script passa ao =latexmk=, que roda o =latexminted= do =minted= 3
+   zero (testado em 2026-11-12). Parada pelo =pkill=, ela espera o
+   =latexmk= terminar, mas sai antes de pôr a marca de volta, e a
+   partida seguinte também refaz o =build/=; até ela sair, a instância
+   nova sai com 1, sem mexer na volta pendente dela. O PDF sai no LuaLaTeX,
+   pelo =-lualatex= que o script passa ao =latexmk=, que roda o =latexminted= do =minted= 3
    pelo shell escape restrito, como o pdflatex: o =latexminted= está no
    =shell_escape_commands= do TeX Live (=kpsewhich -var-value
    shell_escape_commands=), e o script não precisa do =--shell-escape=

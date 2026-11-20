@@ -599,6 +599,8 @@ class Texto(unittest.TestCase):
 
 
 LATEXMKRC = Path(__file__).resolve().parent.parent / "texto/latex/latexmkrc"
+# O rc chama o add_hook, que só o latexmk define.
+LER_RC = "sub add_hook {} do $ARGV[0] or die $@ || $!"
 
 
 class Venv(unittest.TestCase):
@@ -630,8 +632,7 @@ class Venv(unittest.TestCase):
         """O PYTHONPATH que o texto/latex/latexmkrc deixa, lido em cwd."""
         try:
             saida = subprocess.run(
-                ["perl", "-e", 'do $ARGV[0] or die $@ || $!; print $ENV{PYTHONPATH} // ""',
-                 str(LATEXMKRC)],
+                ["perl", "-e", LER_RC + '; print $ENV{PYTHONPATH} // ""', str(LATEXMKRC)],
                 cwd=cwd, env=dict(self.ambiente, **ambiente),
                 capture_output=True, text=True, check=True)
         except FileNotFoundError:
@@ -702,7 +703,7 @@ class Venv(unittest.TestCase):
         copia = self.copia_fora()
         try:
             saida = subprocess.run(
-                ["perl", "-e", 'do $ARGV[0] or die $@ || $!', str(LATEXMKRC)],
+                ["perl", "-e", LER_RC, str(LATEXMKRC)],
                 cwd=copia, env=dict(self.ambiente, TCC_VENV=str(self.raiz / "fora")),
                 capture_output=True, text=True, check=True)
         except FileNotFoundError:
