@@ -67,7 +67,11 @@ do modelo na DC e de que interface vem cada evidência, ou a marca
 "dividida" quando duas interfaces apontam em sentidos opostos para o
 mesmo modelo na mesma DC, e a marca não é posição; "sem diferença"
 numa interface não é discordância (regra proposta pelo agente, sem
-objeção do autor). Uma segunda tabela, com uma
+objeção do autor). O sinal de montagem da tela ou de modelo de
+componente leva na célula, ao lado da posição, a marca "montagem" ou
+"modelo de componente", e fica fora dos rótulos dos modelos; sem
+marca, o sinal está num dos dois eixos e conta para o modelo (ADR
+0021; decisão do autor em 2026-11-06). Uma segunda tabela, com uma
 linha por tipo de exigência de coordenação (os tipos de
 `docs/exigencias-de-coordenacao.md`, proposta do agente, sem objeção
 do autor) e uma coluna por modelo, diz em
