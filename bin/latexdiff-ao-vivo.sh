@@ -529,13 +529,87 @@ estado() {
   } 2>/dev/null || true
 }
 
-# Os capítulos que puxam o arquivo $1: o de texto/codigo/ pelo caminho
-# desde texto/ entre aspas no #+INCLUDE ("codigo/modulo/<arquivo>"), e
-# o texto/<nome>.setup pelo #+SETUPFILE (a palavra-chave em qualquer
-# caixa, o nome com aspas ou sem, com ./ ou sem).
+# Os capítulos que puxam o arquivo $1: o de texto/codigo/ pelo caminho do
+# #+INCLUDE, e o texto/<nome>.setup pelo #+SETUPFILE, num awk só para os
+# capítulos (a palavra-chave em qualquer caixa, o nome com aspas ou sem,
+# com ./ ou sem). O capítulo que tem, em qualquer linha, o caminho desde
+# texto/ entre aspas ("codigo/modulo/<arquivo>") puxa o $1, mesmo que só o
+# cite na prosa: o grep pela grafia exata fica, e a busca nunca acha menos
+# que ele. Nos outros, o caminho do #+INCLUDE se separa do resto da linha
+# como o Org o separa na forma comum, com espaço depois dos dois pontos ou
+# sem: entre aspas até a aspa que vem antes de um dos espaços em que o Org
+# separa o caminho (o espaço, o tab, o espaço inseparável e os outros do
+# ESP do awk) ou do fim da linha; senão, até o primeiro desses espaços,
+# sem as aspas que o cercam; e sem o "::" do seletor, dentro das aspas ou
+# depois delas. O relativo vale desde a pasta real do capítulo, a que o
+# bin/exportar-org.sh abre, e o "~/" desde o HOME, sem os ".", os "/"
+# repetidos e os ".." que voltam uma pasta. O capítulo puxa o $1 quando
+# esse caminho é o do $1 desde a raiz, também o do arquivo apagado, ou
+# quando é o mesmo arquivo no disco (-ef), como o caminho absoluto pelo
+# alvo do link texto/codigo. No #+INCLUDE, a primeira linha perde o BOM, e
+# a linha termina no LF, ou no CR no .org sem nenhum LF: o Emacs lê com LF
+# ou com CRLF o .org que tem um LF, e com CR o que tem CR e nenhum LF. O
+# CR que fica na linha, também o do CRLF, conta como espaço, como no Org,
+# e sai do começo do valor com o espaço e o tab. Cada capítulo se lê num awk
+# próprio, para o .org que não abre não tirar os outros da busca, e os
+# caminhos chegam ao awk pelo ambiente, que não os reinterpreta como o -v.
 capitulos_de() {
+  local org p fim
   case $1 in
-    texto/codigo/*) grep -lF "\"${1#texto/}\"" texto/*.org || true ;;
+    texto/codigo/*)
+      for org in texto/*.org; do
+        if grep -qF "\"${1#texto/}\"" "$org" 2>/dev/null; then
+          printf '%s\n' "$org"
+          continue
+        fi
+        fim=$'\n'
+        if ! grep -q '' <(tr -cd '\n' 2>/dev/null <"$org"); then fim=$'\r'; fi
+        PASTA=$(dirname -- "$(realpath -m -- "$org")") RAIZ=$PWD ALVO=$1 FIM=$fim \
+          LC_ALL=C awk '
+        function normalizado(p,   n, i, a, k, fora, r) {
+          n = split(p, a, "/"); k = 0
+          for (i = 1; i <= n; i++) {
+            if (a[i] == "" || a[i] == ".") continue
+            if (a[i] == "..") { if (k > 0) k--; continue }
+            fora[++k] = a[i]
+          }
+          r = ""; for (i = 1; i <= k; i++) r = r "/" fora[i]
+          return r }
+        function sem_aspas(p) {
+          return p ~ /^".*"$/ && length(p) > 1 ? substr(p, 2, length(p) - 2) : p }
+        BEGIN {
+          RS = ENVIRON["FIM"]
+          # Os espaços em que o Org separa o caminho, em UTF-8: o espaço, o
+          # tab, o form feed, o CR que fica na linha, o U+00A0, de U+2000 a
+          # U+200B, o U+202F, o U+205F e o U+3000.
+          ESP = "([ \t\f\r]|\302\240|\342\200[\200-\213]|\342\200\257|" \
+                "\342\201\237|\343\200\200)"
+          alvo = normalizado(ENVIRON["RAIZ"] "/" ENVIRON["ALVO"]) }
+        FNR == 1 { sub(/^\357\273\277/, "") }
+        tolower($0) ~ /^[ \t]*#\+include:/ {
+          s = $0; sub(/^[ \t]*#\+[^:]*:[ \t\r]*/, "", s)
+          f = ""
+          # A aspa final vem no 3 ou depois: entre as aspas vai ao menos
+          # um caractere, como no ".+?" do Org.
+          if (s ~ /^"/)
+            for (i = 3; i <= length(s); i++)
+              if (substr(s, i, 1) == "\"" && (i == length(s) ||
+                  substr(s, i + 1) ~ ("^" ESP))) {
+                f = substr(s, 1, i); break }
+          if (f == "") { f = s; sub(ESP ".*", "", f) }
+          s = sem_aspas(f); sub(/::.*/, "", s); s = sem_aspas(s)
+          if (s ~ /^~(\/|$)/) s = ENVIRON["HOME"] substr(s, 2)
+          else if (s !~ /^\//) s = ENVIRON["PASTA"] "/" s
+          s = normalizado(s)
+          if (s == alvo) { print "mesmo"; exit }
+          print s }' "$org" |
+          while IFS= read -r p; do
+            if [ "$p" = mesmo ] || [ "$p" -ef "$1" ]; then
+              printf '%s\n' "$org"
+              break
+            fi
+          done || true
+      done ;;
     texto/*.setup)
       awk -v nome="$(basename "$1")" '
         tolower($1) == "#+setupfile:" { gsub(/"/, "", $2); sub(/^\.\//, "", $2)

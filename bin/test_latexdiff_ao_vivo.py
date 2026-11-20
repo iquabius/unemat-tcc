@@ -498,6 +498,132 @@ class CapitulosDe(Pasta):
         self.assertEqual(self.rodar("capitulos_de texto/codigo/carrinho.ts"),
                          ["texto/intro.org"])
 
+    def test_acha_o_capitulo_pelo_caminho_normalizado(self):
+        # O Org resolve como o "codigo/modulo/carrinho.ts" o caminho de a,
+        # b, c, d, g e h, e também o que sai da raiz e volta a ela (l), o
+        # absoluto (k), o do HOME (m) e o da primeira linha depois do BOM
+        # (j); a menção na prosa pela grafia exata entre aspas (e)
+        # conta, como no grep, o nome vizinho e o caminho absoluto de outra
+        # pasta não puxam o arquivo, e o .org que não abre (0.org, um link
+        # quebrado) não tira da busca os que vêm depois.
+        (self.raiz / "texto/0.org").symlink_to("nao-existe.org")
+        modulo = self.raiz / "texto/codigo/modulo/carrinho.ts"
+        for org, linha in [
+                ("a", '#+INCLUDE: "./codigo/modulo/carrinho.ts" src ts'),
+                ("b", '#+include: "codigo/./modulo/carrinho.ts" src ts'),
+                ("c", '#+INCLUDE: codigo//modulo/carrinho.ts src ts'),
+                ("d", '#+INCLUDE: "codigo/outra/../modulo/carrinho.ts"'),
+                ("e", 'Ver "codigo/modulo/carrinho.ts".'),
+                ("f", '#+INCLUDE: "codigo/modulo/carrinho.tsx" src tsx'),
+                ("g", '#+INCLUDE:"codigo/modulo/carrinho.ts" src ts'),
+                ("h", '#+INCLUDE: "codigo/modulo/carrinho.ts::#id" src ts'),
+                ("i", '#+INCLUDE: "/codigo/modulo/carrinho.ts" src ts'),
+                ("j", chr(0xFEFF) + '#+INCLUDE: "./codigo/modulo/carrinho.ts"'),
+                ("k", f'#+INCLUDE: "{modulo}" src ts'),
+                ("l", f'#+INCLUDE: "../../{self.raiz.name}/texto/codigo/'
+                      'modulo/carrinho.ts" src ts'),
+                ("m", '#+INCLUDE: "~/codigo/modulo/carrinho.ts" src ts')]:
+            (self.raiz / f"texto/{org}.org").write_bytes(
+                (linha + "\n").encode("utf-8"))
+        # sorted(): o glob texto/*.org segue a colação do locale, que pode
+        # pôr o modelos.org antes do m.org.
+        self.assertEqual(
+            sorted(self.rodar("capitulos_de texto/codigo/modulo/carrinho.ts",
+                              HOME=str(self.raiz / "texto"))),
+            ["texto/a.org", "texto/b.org", "texto/c.org", "texto/d.org",
+             "texto/e.org", "texto/g.org", "texto/h.org", "texto/j.org",
+             "texto/k.org", "texto/l.org", "texto/m.org", "texto/modelos.org"])
+
+    def test_le_o_seletor_e_o_espaco_inseparavel_como_o_org(self):
+        # O Org lê o espaço inseparável como espaço, tira o seletor que vem
+        # depois da aspa final e as aspas em volta do que sobra, e lê a aspa
+        # colada ao "src" como parte do caminho (y), que não é o arquivo. Uma
+        # amostra dos outros espaços em que o Org 9.8.7 separa o caminho
+        # também o separa, entre aspas e sem elas (z), e o U+1680 e o
+        # U+200C, em que ele não separa, ficam no caminho (n).
+        nbsp = chr(0xA0)
+        linhas = [
+            ("v", '#+INCLUDE: "./codigo/modulo/carrinho.ts"::#id src ts'),
+            ("w", f'#+INCLUDE: "./codigo/modulo/carrinho.ts"{nbsp}src ts'),
+            ("x", f"#+INCLUDE: ./codigo/modulo/carrinho.ts{nbsp}src ts"),
+            ("y", '#+INCLUDE: "./codigo/modulo/carrinho.ts"src ts')]
+        for c in (0x0C, 0x2000, 0x2003, 0x200B, 0x202F, 0x205F, 0x3000):
+            linhas += [(f"z{c:04x}a", f'#+INCLUDE: "./codigo/modulo/'
+                                      f'carrinho.ts"{chr(c)}src ts'),
+                       (f"z{c:04x}b", f"#+INCLUDE: ./codigo/modulo/"
+                                      f"carrinho.ts{chr(c)}src ts")]
+        for c in (0x1680, 0x200C):
+            linhas += [(f"n{c:04x}a", f'#+INCLUDE: "./codigo/modulo/'
+                                      f'carrinho.ts"{chr(c)}src ts'),
+                       (f"n{c:04x}b", f"#+INCLUDE: ./codigo/modulo/"
+                                      f"carrinho.ts{chr(c)}src ts")]
+        for org, linha in linhas:
+            (self.raiz / f"texto/{org}.org").write_bytes(
+                (linha + "\n").encode("utf-8"))
+        self.assertEqual(
+            sorted(self.rodar("capitulos_de texto/codigo/modulo/carrinho.ts")),
+            sorted(["texto/modelos.org"] +
+                   [f"texto/{org}.org" for org, _ in linhas
+                    if org in "vwx" or org.startswith("z")]))
+
+    def test_le_o_caminho_entre_aspas_como_o_org(self):
+        # O Org fecha o caminho na aspa que vem antes de um espaço ou do fim
+        # da linha, e não na primeira aspa.
+        self.escrever('texto/codigo/a"b.ts', "")
+        self.escrever("texto/o.org", '#+INCLUDE: "./codigo/a"b.ts" src ts\n')
+        self.escrever("texto/p.org", '#+INCLUDE: "./codigo/a"b.ts"\n')
+        self.assertEqual(self.rodar("capitulos_de 'texto/codigo/a\"b.ts'"),
+                         ["texto/o.org", "texto/p.org"])
+
+    def test_le_o_org_com_fim_de_linha_crlf_ou_cr(self):
+        # O Emacs 31.1 lê com LF ou com CRLF o .org que tem um LF, e com
+        # CR o que tem CR e nenhum LF, e o CR que fica na linha o Org 9.8.7
+        # lê como espaço. O caminho se acha com o CRLF (r, s), com o CR só,
+        # depois de um título (u), e com o CR solto depois dos dois pontos
+        # (c1, c2 e o .org de uma linha c5), antes do "src" (c3), no fim
+        # (c4) e numa linha anterior à do #+INCLUDE (c6); antes da
+        # palavra-chave (n1, n2), a linha não é #+INCLUDE.
+        caminho = '"./codigo/modulo/carrinho.ts"'
+        for org, texto in [("r", f"#+INCLUDE: {caminho}\r\n"),
+                           ("s", "#+INCLUDE: codigo/modulo/carrinho.ts\r\n"),
+                           ("u", f"* Título\r#+INCLUDE: {caminho}\r"),
+                           ("c1", f"* T\n#+INCLUDE:\r{caminho}\n"),
+                           ("c2", f"#+INCLUDE: \r{caminho} src ts\n"),
+                           ("c3", "#+INCLUDE: ./codigo/modulo/carrinho.ts\rsrc ts\n"),
+                           ("c4", f"#+INCLUDE: {caminho}\r\n\n"),
+                           ("c5", f"#+INCLUDE:\r{caminho}\n"),
+                           ("c6", f"x\ry\n#+INCLUDE: {caminho}\r\n"),
+                           ("n1", f"prosa\r#+INCLUDE: {caminho}\n"),
+                           ("n2", f"a\r\nprosa\r#+INCLUDE: {caminho}\r\n")]:
+            (self.raiz / f"texto/{org}.org").write_bytes(texto.encode("utf-8"))
+        self.assertEqual(
+            sorted(self.rodar("capitulos_de texto/codigo/modulo/carrinho.ts")),
+            ["texto/c1.org", "texto/c2.org", "texto/c3.org", "texto/c4.org",
+             "texto/c5.org", "texto/c6.org", "texto/modelos.org",
+             "texto/r.org", "texto/s.org", "texto/u.org"])
+
+    def test_resolve_o_relativo_desde_a_pasta_real_do_capitulo(self):
+        # O bin/exportar-org.sh abre o realpath do capítulo, e o Org resolve
+        # o caminho relativo desde a pasta dele.
+        self.escrever("texto/rascunhos/t.org",
+                      '#+INCLUDE: "../codigo/modulo/carrinho.ts" src ts\n')
+        (self.raiz / "texto/t.org").symlink_to("rascunhos/t.org")
+        self.assertEqual(
+            sorted(self.rodar("capitulos_de texto/codigo/modulo/carrinho.ts")),
+            ["texto/modelos.org", "texto/t.org"])
+
+    def test_acha_o_capitulo_pelo_caminho_do_alvo_do_link(self):
+        # Com o texto/codigo apontando para texto/listagens, o caminho
+        # absoluto pelo alvo é o mesmo arquivo no disco, mas não a mesma
+        # grafia.
+        (self.raiz / "texto/codigo").rename(self.raiz / "texto/listagens")
+        (self.raiz / "texto/codigo").symlink_to("listagens")
+        alvo = self.raiz / "texto/listagens/modulo/carrinho.ts"
+        self.escrever("texto/q.org", f'#+INCLUDE: "{alvo}" src ts\n')
+        self.assertEqual(
+            sorted(self.rodar("capitulos_de texto/codigo/modulo/carrinho.ts")),
+            ["texto/modelos.org", "texto/q.org"])
+
 
 class Laco(Pasta):
     """O que o laço principal reexporta entre dois estados: o
@@ -532,6 +658,15 @@ class Laco(Pasta):
         self.assertEqual(
             self.reexportados((self.raiz / "texto/codigo/modulo/carrinho.ts").unlink),
             ["texto/modelos.org"])
+
+    def test_o_arquivo_apagado_puxado_por_outra_grafia(self):
+        # O arquivo apagado não tem com quem o -ef o compare; o capítulo
+        # que o puxa por "./codigo/..." sai pelo caminho desde a raiz.
+        self.escrever("texto/intro.org",
+                      '#+INCLUDE: "./codigo/modulo/carrinho.ts" src ts\n')
+        self.assertEqual(
+            self.reexportados((self.raiz / "texto/codigo/modulo/carrinho.ts").unlink),
+            ["texto/intro.org", "texto/modelos.org"])
 
     def test_o_nome_com_espaco(self):
         # O cut -d' ' de antes tirava da linha do estado só "texto/codigo/com",
