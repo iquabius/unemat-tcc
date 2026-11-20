@@ -515,6 +515,34 @@ capitulos_de() {
   esac
 }
 
+# Os caminhos que mudaram do estado $1 para o $2, um por linha: os das
+# linhas novas ou mudadas de $2 e, das linhas de $1 que não estão em $2, as
+# do código e do .setup, o que repete o caminho do mudado e traz o do
+# apagado, que também reexporta quem o puxa, para a exportação acusar o
+# arquivo que falta, em vez de o PDF ficar com o que ele tinha. A linha do
+# estado termina pela data, depois do último espaço, e o caminho é o que
+# vem antes dela, com os espaços que tiver.
+mudados_entre() {
+  grep -Fvxf <(printf '%s\n' "$1") <<<"$2" | sed 's/ [^ ]*$//' || true
+  grep -Fvxf <(printf '%s\n' "$2") <<<"$1" | sed 's/ [^ ]*$//' |
+    grep -E '^texto/(codigo/|[^/]*\.setup$)' || true
+}
+
+# Os capítulos a reexportar pelos caminhos da entrada, um por linha: o .org
+# que mudou e os que puxam o código ou o .setup que mudou (capitulos_de()).
+# O capitulos_de() que falha num caminho, como o awk do .setup diante do
+# .org que sumiu no meio da leitura, avisa no stderr e não tira os outros
+# caminhos do lote.
+capitulos_dos_mudados() {
+  local f
+  while IFS= read -r f; do
+    case $f in
+      texto/codigo/* | texto/*.setup) capitulos_de "$f" || true ;;
+      *.org) printf '%s\n' "$f" ;;
+    esac
+  done
+}
+
 # Tira de orgs os repetidos: o exportar-org.sh renomeia o .tex de cada um, e
 # o segundo não acharia o próprio .tex.tmp.
 sem_repetir() {
@@ -571,12 +599,7 @@ while sleep 0.2; do
   mudou=
   if [ "$agora" != "$ultimo" ]; then
     while sleep 0.5; do n=$(estado); [ "$n" = "$agora" ] && break; agora=$n; done
-    mudados=$(grep -Fvxf <(printf '%s\n' "$ultimo") <<<"$agora" | cut -d' ' -f1 || true)
-    # O arquivo de código ou o .setup apagado também reexporta quem o puxa,
-    # para a exportação acusar o arquivo que falta, em vez de o PDF ficar
-    # com o que ele tinha.
-    mudados+=$'\n'$(grep -Fvxf <(printf '%s\n' "$agora") <<<"$ultimo" | cut -d' ' -f1 |
-      grep -E '^texto/(codigo/|[^/]*\.setup$)' || true)
+    mudados=$(mudados_entre "$ultimo" "$agora")
     ultimo=$agora
     mudou=1
   fi
@@ -588,12 +611,7 @@ while sleep 0.2; do
     orgs=()
   fi
   if [ -n "$mudou" ]; then
-    for f in $mudados; do
-      case $f in
-        texto/codigo/* | texto/*.setup) mapfile -t -O "${#orgs[@]}" orgs < <(capitulos_de "$f") ;;
-        *.org) orgs+=("$f") ;;
-      esac
-    done
+    mapfile -t -O "${#orgs[@]}" orgs < <(capitulos_dos_mudados <<<"$mudados")
     sem_repetir
   fi
   gerar "${orgs[@]}" || true

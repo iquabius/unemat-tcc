@@ -2,7 +2,8 @@
 # SPDX-FileCopyrightText: 2026 Josias Duarte Busiquia
 # SPDX-License-Identifier: MIT
 """Testes do bin/latexdiff-ao-vivo.sh: o que fica no Evince quando uma
-cópia do compilar() falha e quando a compilação para no meio.
+cópia do compilar() falha e quando a compilação para no meio, e o que
+se vigia e o que se reexporta.
 
 Na classe Compilar, as funções se leem do script e rodam numa pasta de
 teste, com um latexmk de mentira no PATH, que faz o que o gancho e a
@@ -11,6 +12,11 @@ PDF em build/ e sai com o código pedido. Na classe Parada, o
 script roda inteiro num repositório de teste, com um latexmk de mentira
 no PATH e os scripts que ele chama de REPO/bin/ trocados por outros que
 não fazem nada.
+
+As classes que derivam de Pasta testam as funções que decidem o que se
+vigia e o que se reexporta, sem o Emacs nem o TeX Live: cada teste copia
+as funções do script para um bash numa pasta temporária com a forma de
+texto/.
 
     python3 -m unittest discover -s bin -p 'test_*.py'
 """
@@ -27,6 +33,8 @@ import git_isolado  # noqa: F401, tira do ambiente o repositório herdado
 
 SCRIPT = Path(os.environ.get("LATEXDIFF_AO_VIVO_SCRIPT",
                              Path(__file__).with_name("latexdiff-ao-vivo.sh"))).resolve()
+FUNCOES = ["tex_de", "latex_sem_org", "estado", "capitulos_de",
+           "mudados_entre", "capitulos_dos_mudados"]
 
 # As variáveis que as funções leem, como o script as define a partir de
 # REPO.
@@ -60,10 +68,11 @@ exit "${SAIDA:-0}"
 def funcoes(*nomes):
     """As funções do script, a de uma linha só ou a que fecha com } no
     começo de uma linha. A que o script não tem fica de fora, para o
-    teste rodar contra uma versão de antes dela e falhar pela asserção."""
+    teste rodar contra uma versão de antes dela e falhar pela asserção.
+    Sem nomes, as FUNCOES."""
     texto = SCRIPT.read_text()
     achadas = (re.search(r"^%s\(\) \{(?:[^\n]*\}$|.*?^\}$)" % n, texto, re.M | re.S)
-               for n in nomes)
+               for n in nomes or FUNCOES)
     return "\n".join(m.group(0) for m in achadas if m)
 
 
@@ -351,6 +360,101 @@ class Parada(unittest.TestCase):
         self.esperar(self.vigiando)
         self.assertEqual((self.out / "viu-1").read_text(), "passada")
         self.assertFalse((self.out / "bom").exists())
+
+
+class Pasta(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.raiz = Path(self.tmp.name)
+        self.escrever("texto/modelos.org",
+                      '#+INCLUDE: "codigo/precos-for.ts" src typescript\n')
+        self.escrever("texto/intro.org",
+                      '#+INCLUDE: "codigo/carrinho.ts" src typescript\n')
+        self.escrever("texto/codigo/precos-for.ts", "1\n")
+        self.escrever("texto/codigo/carrinho.ts", "2\n")
+        self.escrever("texto/latex/modelos.tex", "")
+        self.escrever("texto/latex/intro.tex", "")
+        self.escrever("texto/latex/tcc.tex", "")
+        self.escrever("texto/refs.bib", "")
+        # O .org e o código mais velhos que o .tex: nada se reexporta até
+        # o teste mudar uma data.
+        self.datar("texto/modelos.org", 1000)
+        self.datar("texto/intro.org", 1000)
+        self.datar("texto/latex/modelos.tex", 2000)
+        self.datar("texto/latex/intro.tex", 2000)
+        for f in ("precos-for.ts", "carrinho.ts"):
+            self.datar(f"texto/codigo/{f}", 1500)
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def escrever(self, caminho, conteudo):
+        p = self.raiz / caminho
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_text(conteudo)
+
+    def datar(self, caminho, segundos):
+        os.utime(self.raiz / caminho, (segundos, segundos))
+
+    def rodar(self, comandos, **variaveis):
+        r = subprocess.run(
+            ["bash", "-c", "set -euo pipefail\n" + funcoes() + "\n" + comandos],
+            cwd=self.raiz, capture_output=True, text=True,
+            env={**os.environ, "REPO": str(self.raiz),
+                 "OUT": str(self.raiz / "texto/pdf/ao-vivo"), **variaveis})
+        self.assertEqual(r.returncode, 0, r.stderr)
+        return r.stdout.splitlines()
+
+
+class Laco(Pasta):
+    """O que o laço principal reexporta entre dois estados: o
+    mudados_entre() e o capitulos_dos_mudados()."""
+
+    def reexportados(self, mudar):
+        # O código que muda sai nos dois sentidos, na linha nova e na velha,
+        # e o sort -u faz aqui o que o sem_repetir() faz no laço.
+        antes = "\n".join(self.rodar("estado"))
+        mudar()
+        depois = "\n".join(self.rodar("estado"))
+        return self.rodar(
+            'mudados_entre "$ANTES" "$DEPOIS" | capitulos_dos_mudados | sort -u',
+            ANTES=antes, DEPOIS=depois)
+
+    def test_o_codigo_que_muda(self):
+        self.assertEqual(
+            self.reexportados(lambda: self.datar("texto/codigo/precos-for.ts", 3000)),
+            ["texto/modelos.org"])
+
+    def test_o_codigo_apagado(self):
+        self.assertEqual(
+            self.reexportados((self.raiz / "texto/codigo/carrinho.ts").unlink),
+            ["texto/intro.org"])
+
+    def test_o_nome_com_espaco(self):
+        # O cut -d' ' de antes tirava da linha do estado só "texto/codigo/com",
+        # e o capitulos_de() não achava quem puxa o arquivo.
+        self.escrever("texto/intro.org",
+                      '#+INCLUDE: "codigo/com espaco.ts" src typescript\n')
+        self.escrever("texto/codigo/com espaco.ts", "")
+        self.assertEqual(
+            self.reexportados(lambda: self.datar("texto/codigo/com espaco.ts", 3000)),
+            ["texto/intro.org"])
+
+    def test_o_org_que_muda(self):
+        self.assertEqual(
+            self.reexportados(lambda: self.datar("texto/intro.org", 3000)),
+            ["texto/intro.org"])
+
+    def test_a_falha_num_caminho_nao_tira_os_outros(self):
+        # O .org que não abre (um link quebrado) faz o awk do .setup sair
+        # com erro; sem o || true, o set -e parava ali o
+        # capitulos_dos_mudados(), sem o capítulo do código que vem depois.
+        self.escrever("texto/x.setup", "")
+        (self.raiz / "texto/zz.org").symlink_to("nao-existe.org")
+        self.assertEqual(
+            self.rodar('printf "%s\\n" texto/x.setup texto/codigo/precos-for.ts'
+                       ' | capitulos_dos_mudados'),
+            ["texto/modelos.org"])
 
 
 if __name__ == "__main__":
