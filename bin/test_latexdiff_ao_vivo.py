@@ -678,6 +678,28 @@ class Laco(Pasta):
             self.reexportados(lambda: self.datar("texto/codigo/com espaco.ts", 3000)),
             ["texto/intro.org"])
 
+    def test_o_nome_fora_do_utf8(self):
+        # Num locale UTF-8, o GNU grep lê como binária a linha com o byte
+        # 0xFF, tira-a da saída e só avisa no stderr, e o caminho do código
+        # mudado ou apagado se perdia. Sem o C.UTF-8, o bash cairia no
+        # locale C, e o teste passaria também sem o conserto.
+        nome = b"texto/codigo/\xff.ts"
+        ambiente = {**os.environ, "LC_ALL": "C.UTF-8",
+                    "ANTES": os.fsdecode(nome + b" 1500:1:2\n"
+                                         b"texto/codigo/apagado\xff.ts 1500:1:3"),
+                    "DEPOIS": os.fsdecode(nome + b" 3000:1:2")}
+        charmap = subprocess.run(["locale", "charmap"], env=ambiente,
+                                 capture_output=True, text=True).stdout.strip()
+        if charmap != "UTF-8":
+            self.skipTest("sem o locale C.UTF-8")
+        r = subprocess.run(
+            ["bash", "-c", "set -euo pipefail\n" + funcoes("mudados_entre") +
+             '\nmudados_entre "$ANTES" "$DEPOIS"'],
+            cwd=self.raiz, capture_output=True, env=ambiente)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertEqual(r.stdout.splitlines(),
+                         [nome, nome, b"texto/codigo/apagado\xff.ts"])
+
     def test_o_org_que_muda(self):
         self.assertEqual(
             self.reexportados(lambda: self.datar("texto/intro.org", 3000)),

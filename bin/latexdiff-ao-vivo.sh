@@ -625,11 +625,13 @@ capitulos_de() {
 # estado termina pela data, depois do último espaço (no código, a data, o
 # dispositivo e o inode, ou, no link sem alvo, a data e "pendente", sem
 # espaço entre eles), e o caminho é o que vem antes dela, com os espaços
-# que tiver.
+# que tiver. Os grep rodam com LC_ALL=C: num locale UTF-8, o GNU grep lê
+# como binária a linha com um byte que não é UTF-8, tira-a da saída e só
+# avisa no stderr, e o caminho se perderia.
 mudados_entre() {
-  grep -Fvxf <(printf '%s\n' "$1") <<<"$2" | sed 's/ [^ ]*$//' || true
-  grep -Fvxf <(printf '%s\n' "$2") <<<"$1" | sed 's/ [^ ]*$//' |
-    grep -E '^texto/(codigo/|[^/]*\.setup$)' || true
+  LC_ALL=C grep -Fvxf <(printf '%s\n' "$1") <<<"$2" | sed 's/ [^ ]*$//' || true
+  LC_ALL=C grep -Fvxf <(printf '%s\n' "$2") <<<"$1" | sed 's/ [^ ]*$//' |
+    LC_ALL=C grep -E '^texto/(codigo/|[^/]*\.setup$)' || true
 }
 
 # Os capítulos a reexportar pelos caminhos da entrada, um por linha: o .org
