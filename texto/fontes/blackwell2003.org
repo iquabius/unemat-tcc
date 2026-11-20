@@ -48,9 +48,8 @@
 - Conferido: 2026-10-13.
 * [[file:../comparacao.org::Nenhuma dimensão é boa ou má em si][comparacao: Nenhuma dimensão é boa ou má em si]], p. 113
 - Frase: “Na primeira rodada, as atividades são a procura de um ponto determinado e a compreensão
-  exploratória do código pronto, e, na segunda e na terceira, a modificação
-  (Blackwell; Green, 2003,
-  p. 113).”
+  exploratória do código pronto, e, na segunda, a modificação (Blackwell;
+  Green, 2003, p. 113).”
 - Trecho: tabela 5.1, “Six generic types of notation-use activity”:
   “modification: [...] modifying a spreadsheet or program for a different
   problem”; “searching: hunting for a known target, such as where a
@@ -205,10 +204,10 @@
 - Lido em: =acervo/blackwell2003-notational-systems.livro.pdf=, p. 10 do
   PDF (p. 112).
 - Conferido: 2026-11-09.
-* [[file:../intro.org::A avaliação se faz em três \[\[glspl:rodada\]\]][intro: A avaliação se faz em três rodadas]], p. 113
+* [[file:../intro.org::@@latex:\alvotexto{intro:rodadas}@@A avaliação se faz em três][intro: A avaliação se faz em três rodadas]], p. 113
 - Frase: “A atividade é a procura e a compreensão do código pronto, na
-  primeira rodada, e a modificação, na segunda e na terceira (Blackwell;
-  Green, 2003, p. 113).”
+  primeira rodada, e a modificação, na segunda e na mudança que a terceira
+  faz em cada notação nova (Blackwell; Green, 2003, p. 113).”
 - Trecho: tabela 5.1, “Six generic types of notation-use activity”:
   “searching: hunting for a known target, such as where a function is
   called”; “exploratory understanding: discovering structure or
