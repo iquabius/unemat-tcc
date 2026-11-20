@@ -617,6 +617,17 @@
   dos contadores, fica em cada implementação, para que a diferença entre alterar
   no lugar e trocar por uma cópia não saia da análise.
 
+  Além dessas seis, as escolhas de projeto que qualquer [[gls:tecnologia]]
+  aceita ficam iguais, por um contrato de responsabilidades comum, fixado antes
+  da leitura da primeira [[gls:rodada]] e mantido depois de cada mudança da
+  segunda.
+  Em cada interface, ele diz quem guarda cada estado, onde fica o derivado, quem
+  recebe o evento e altera o estado, de que forma o estado chega à tela e quanto
+  cada componente abrange.
+  Quando as [[glspl:tecnologia]] escrevem a mesma responsabilidade de formas
+  diferentes, vale a que a documentação de uma delas descreve, se a outra a
+  escreve sem [[gls:api]] a mais, e, se nenhuma decide, a do passo anterior.
+
   Na primeira [[gls:rodada]], duas regras valem para todas as interfaces.
   As mensagens de situação ficam numa região que o leitor de tela anuncia sem
   mover o foco [[cite:w3c2024][critério 4.1.3]], e a interface que sai da tela
@@ -752,6 +763,11 @@
   mudança, preparada antes e feita de fato, como no teste de
   [[textcite:green1996d][p. 162]], em dois tamanhos do código, na segunda, e em
   duas notações, na terceira.
+  A saída do =git diff= que conta é a menor que se achou no uso que a
+  documentação de cada [[gls:tecnologia]] recomenda, sobre uma base fixa: outro
+  agente tenta encurtá-la antes da leitura, e, se outra forma mudar a ordem
+  entre as [[glspl:tecnologia]], a análise registra as duas e não atribui a
+  diferença ao [[gls:modelo-prog]].
   Cada mudança leva dois rótulos, um por viscosidade
   [[cite:blackwell2003][p. 115]]: a de repetição, quantas ações do mesmo tipo
   ela pede, se lê nas linhas que a mudança tira e acrescenta, na saída do =git
@@ -879,6 +895,8 @@
   segue a forma que a documentação da [[gls:tecnologia]] mostra.
   Atribuir as diferenças aos passos supõe que eles se somam, o que só o quadrado
   do React, do Solid e dos dois com RxJS testa, na terceira [[gls:rodada]].
+  Na viscosidade, a menor saída que se achou não prova ser a menor possível, e
+  outro desenho do programa daria outra conta [[cite:roast1996][p. 7]].
 
 ** As dimensões
    :PROPERTIES:

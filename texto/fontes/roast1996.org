@@ -1,0 +1,13 @@
+#+title: roast1996: Roast e Siddiqi (1996), Formally Assessing Software Modifiability
+#+startup: overview
+
+* [[file:../comparacao.org::O delineamento compara categorias][comparacao: O delineamento compara categorias]], p. 7
+- Frase: “Na viscosidade, a menor saída que se achou não prova ser a menor
+  possível, e outro desenho do programa daria outra conta (ROAST; SIDDIQI,
+  1996, p. 7).”
+- Trecho: “The same measure applied to this higher quality solution totals 9
+  operations [...]. In addition, this measure of DB1 to DB2 shows that the
+  first PROLOG solution is clearly not minimal” (p. 7), contra o “Total: 13”
+  do primeiro programa em Prolog na mesma página.
+- Lido em: =acervo/roast1996-formally-assessing-modifiability.pdf=, p. 7.
+- Conferido: 2026-11-20.

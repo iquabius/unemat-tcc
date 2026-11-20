@@ -589,6 +589,17 @@ A alteração do estado, como a \gls{propagacao} da Planilha e a reordenação
 dos contadores, fica em cada implementação, para que a diferença entre alterar
 no lugar e trocar por uma cópia não saia da análise.
 
+Além dessas seis, as escolhas de projeto que qualquer \gls{tecnologia}
+aceita ficam iguais, por um contrato de responsabilidades comum, fixado antes
+da leitura da primeira \gls{rodada} e mantido depois de cada mudança da
+segunda.
+Em cada interface, ele diz quem guarda cada estado, onde fica o derivado, quem
+recebe o evento e altera o estado, de que forma o estado chega à tela e quanto
+cada componente abrange.
+Quando as \glspl{tecnologia} escrevem a mesma responsabilidade de formas
+diferentes, vale a que a documentação de uma delas descreve, se a outra a
+escreve sem \gls{api} a mais, e, se nenhuma decide, a do passo anterior.
+
 Na primeira \gls{rodada}, duas regras valem para todas as interfaces.
 As mensagens de situação ficam numa região que o leitor de tela anuncia sem
 mover o foco \cite[critério 4.1.3]{w3c2024}, e a interface que sai da tela
@@ -722,6 +733,11 @@ Na segunda e na terceira \gls{rodada}, a viscosidade compara a mesma
 mudança, preparada antes e feita de fato, como no teste de
 \textcite[p. 162]{green1996d}, em dois tamanhos do código, na segunda, e em
 duas notações, na terceira.
+A saída do \texttt{git diff} que conta é a menor que se achou no uso que a
+documentação de cada \gls{tecnologia} recomenda, sobre uma base fixa: outro
+agente tenta encurtá-la antes da leitura, e, se outra forma mudar a ordem
+entre as \glspl{tecnologia}, a análise registra as duas e não atribui a
+diferença ao \gls{modelo-prog}.
 Cada mudança leva dois rótulos, um por viscosidade
 \cite[p. 115]{blackwell2003}: a de repetição, quantas ações do mesmo tipo
 ela pede, se lê nas linhas que a mudança tira e acrescenta, na saída do \texttt{git
@@ -845,6 +861,8 @@ As formas de controle pagam o isolamento com realismo: nelas, o código não
 segue a forma que a documentação da \gls{tecnologia} mostra.
 Atribuir as diferenças aos passos supõe que eles se somam, o que só o quadrado
 do React, do Solid e dos dois com RxJS testa, na terceira \gls{rodada}.
+Na viscosidade, a menor saída que se achou não prova ser a menor possível, e
+outro desenho do programa daria outra conta \cite[p. 7]{roast1996}.
 \subsection{As dimensões}
 \label{sec:dimensoes}
 Cada uma das 14 \glspl{dc} vem abaixo com a definição curta e a explicação
