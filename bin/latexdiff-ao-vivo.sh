@@ -578,8 +578,11 @@ novo_da_arvore() {
   sem_repetir
 }
 
-novo_da_arvore
+# O estado se lê antes de o novo_da_arvore() comparar as datas: o arquivo
+# salvo depois da leitura, também enquanto ele as compara, muda o estado,
+# e o laço o reexporta; lido depois, o estado o daria por visto.
 ultimo=$(estado)
+novo_da_arvore
 gerar "${orgs[@]}" || true
 visor=
 if [ "${VIEW:-pdf}" != none ] && [ -f "$PDF" ]; then
