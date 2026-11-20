@@ -32,8 +32,8 @@ marca que o filtro dela deixa: o estilo DIFdelfigura=figura apagada ou
 DIFaddfigura=figura nova do tikzpicture, o \\DIFlstapagada ou o
 \\DIFlstnova da listagem, o \\DIFmolduradatabela com a cor
 DIFmolduraapagada ou DIFmolduranova da tabela. O float dela é o
-\\begin{figure}, {table} ou {listing} (com ou sem a estrela) mais
-próximo antes da marca cujo \\end vem depois dela. O rótulo é o do lado
+\\begin{figure}, {table} ou {listing} (com ou sem a estrela) que vem
+primeiro no texto entre os que a contêm. O rótulo é o do lado
 da marca, o da versão velha na apagada e o da nova na nova: o \\label do
 float, quando os \\label do float desse lado dão um rótulo só e a marca
 é a única dele desse lado fora de uma coluna; a marca do float sem
