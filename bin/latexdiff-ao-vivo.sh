@@ -2,9 +2,11 @@
 # SPDX-FileCopyrightText: 2026 Josias Duarte Busiquia
 # SPDX-License-Identifier: MIT
 # latexdiff-ao-vivo.sh — PDF com o latexdiff de BASE contra a árvore de trabalho,
-# refeito a cada mudança em texto/*.org, texto/*.setup, texto/codigo/,
-# texto/refs.bib ou no que a compilação lê de texto/latex/, não sai de um
-# .org e tem uma das formas de nome da latex_sem_org(), abaixo.
+# refeito a cada mudança em texto/*.org, texto/*.setup, texto/codigo/ (com
+# as subpastas, menos a que é um link para outra pasta e o arquivo cujo
+# nome começa por ponto, no codigo()), texto/refs.bib ou no que a
+# compilação lê de texto/latex/, não sai de um .org e tem uma das formas de
+# nome da latex_sem_org(), abaixo.
 # Roda no host (Emacs + TeX Live).
 #
 #   uso:   bin/latexdiff-ao-vivo.sh [REPO] [BASE]  (padrão: diretório atual, HEAD)
@@ -487,35 +489,53 @@ latex_sem_org() {
   fi
 }
 
-# Os arquivos vigiados, com os globs expandidos a cada volta, para um
-# arquivo novo entrar sem reiniciar. O código das listagens (texto/codigo/)
-# e os macros dos .setup (os enunciados das perguntas, ADR 0046) entram
-# pelo capítulo que os puxa, com #+INCLUDE e #+SETUPFILE: mudar só o
+# Os arquivos de texto/codigo/, um por linha, também os das subpastas,
+# como o texto/codigo/modulo/carrinho.ts, que o modelos.org puxa por
+# "codigo/modulo/carrinho.ts", em ordem fixa, para o estado() não mudar
+# com a ordem do disco. O próprio texto/codigo se percorre mesmo quando é
+# um link para outra pasta (-H), e a subpasta que é um link para outra
+# pasta, não: o find não desce por ela, e ela não entra; o link para um
+# arquivo entra (-xtype f); o arquivo cujo nome começa por ponto fica de
+# fora, em qualquer nível, como o .prettierrc.json e o .carrinho.ts.swp do
+# editor; e o arquivo de uma subpasta com ponto entra, porque um capítulo
+# pode puxá-lo. O texto/codigo/vendor/ entra junto, sem caso à parte:
+# nenhum capítulo o puxa, e a mudança nele não reexporta nada.
+codigo() {
+  if [ -d texto/codigo ]; then
+    find -H texto/codigo ! -name '.*' -xtype f | LC_ALL=C sort
+  fi
+}
+
+# Os arquivos vigiados, com os globs e o codigo() refeitos a cada volta,
+# para um arquivo novo entrar sem reiniciar. O código das listagens
+# (codigo()) e os macros dos .setup (os enunciados das perguntas, ADR 0046)
+# entram pelo capítulo que os puxa, com #+INCLUDE e #+SETUPFILE: mudar só o
 # código ou o .setup reexporta esse capítulo (capitulos_de()). Sem o
 # texto/latex/, as linhas dele somem do estado, e a volta seguinte tenta
-# gerar e avisa da falha. O link de texto/codigo/ entra com a data, o
-# dispositivo e o inode do alvo (-L), para a linha mudar quando muda o
-# alvo e quando o link passa a outro arquivo, mesmo com a data igual.
+# gerar e avisa da falha. O código vai ao stat um caminho por linha, com
+# os espaços que tiver, e o link entra com a data, o dispositivo e o
+# inode do alvo (-L), para a linha mudar quando muda o alvo e quando o
+# link passa a outro arquivo, mesmo com a data igual.
 estado() {
   {
     stat -c '%n %.9Y' texto/*.org texto/*.setup texto/refs.bib
-    stat -L -c '%n %.9Y:%d:%i' texto/codigo/*
+    codigo | xargs -r -d '\n' stat -L -c '%n %.9Y:%d:%i'
     latex_sem_org | xargs -r stat -c '%n %.9Y'
     # O link de texto/codigo/ cujo alvo não existe, que o stat -L não lê,
     # entra pela data do próprio link, que muda quando ele passa a outro
-    # alvo, também ausente, em ordem fixa.
-    find -H texto/codigo -mindepth 1 -maxdepth 1 ! -name '.*' -xtype l \
+    # alvo, também ausente, em ordem fixa, como o codigo().
+    find -H texto/codigo ! -name '.*' -xtype l \
       -printf '%p %T@:pendente\n' | LC_ALL=C sort
   } 2>/dev/null || true
 }
 
-# Os capítulos que puxam o arquivo $1: o de texto/codigo/ pelo
-# "codigo/<nome>" do #+INCLUDE, e o texto/<nome>.setup pelo #+SETUPFILE
-# (a palavra-chave em qualquer caixa, o nome com aspas ou sem, com ./ ou
-# sem).
+# Os capítulos que puxam o arquivo $1: o de texto/codigo/ pelo caminho
+# desde texto/ entre aspas no #+INCLUDE ("codigo/modulo/<arquivo>"), e
+# o texto/<nome>.setup pelo #+SETUPFILE (a palavra-chave em qualquer
+# caixa, o nome com aspas ou sem, com ./ ou sem).
 capitulos_de() {
   case $1 in
-    texto/codigo/*) grep -lF "\"codigo/$(basename "$1")\"" texto/*.org || true ;;
+    texto/codigo/*) grep -lF "\"${1#texto/}\"" texto/*.org || true ;;
     texto/*.setup)
       awk -v nome="$(basename "$1")" '
         tolower($1) == "#+setupfile:" { gsub(/"/, "", $2); sub(/^\.\//, "", $2)
@@ -590,13 +610,15 @@ novo_da_arvore() {
   # texto/fig/, para o bin/figura-no-latexdiff.py compilar a figura
   # alterada; desde 02c979bf (2026-11-01) a pasta não existe, e o link fica
   # quebrado até ela voltar.
+  local arquivos
   rm -rf "$OUT/novo/latex" && cp -rp texto/latex "$OUT/novo/" &&
     ln -sfn "$REPO/texto/fig" "$OUT/novo/fig" || return 1
   orgs=()
   for f in texto/*.org; do
     if [ "$f" -nt "$(tex_de "$f")" ]; then orgs+=("$f"); fi
   done
-  for c in texto/codigo/* texto/*.setup; do
+  mapfile -t arquivos < <(codigo)
+  for c in "${arquivos[@]}" texto/*.setup; do
     [ -f "$c" ] || continue
     while IFS= read -r f; do
       if mais_novo "$c" "$(tex_de "$f")"; then orgs+=("$f"); fi

@@ -18,6 +18,12 @@ vigia e o que se reexporta, sem o Emacs nem o TeX Live: cada teste copia
 as funções do script para um bash numa pasta temporária com a forma de
 texto/.
 
+O caso das subpastas vem de 2026-11-19, quando a descontoDe saiu para o
+texto/codigo/modulo/carrinho.ts, que o modelos.org puxa por
+"codigo/modulo/carrinho.ts": o estado() via só o primeiro nível de
+texto/codigo/, e o capitulos_de() procurava "codigo/carrinho.ts", sem a
+subpasta. Mudar o arquivo não reexportava o capítulo.
+
     python3 -m unittest discover -s bin -p 'test_*.py'
 """
 import os
@@ -33,7 +39,7 @@ import git_isolado  # noqa: F401, tira do ambiente o repositório herdado
 
 SCRIPT = Path(os.environ.get("LATEXDIFF_AO_VIVO_SCRIPT",
                              Path(__file__).with_name("latexdiff-ao-vivo.sh"))).resolve()
-FUNCOES = ["tex_de", "latex_sem_org", "estado", "capitulos_de",
+FUNCOES = ["tex_de", "latex_sem_org", "codigo", "estado", "capitulos_de",
            "mudados_entre", "capitulos_dos_mudados", "sem_repetir",
            "mais_novo", "novo_da_arvore"]
 
@@ -368,11 +374,13 @@ class Pasta(unittest.TestCase):
         self.tmp = tempfile.TemporaryDirectory()
         self.raiz = Path(self.tmp.name)
         self.escrever("texto/modelos.org",
+                      '#+INCLUDE: "codigo/modulo/carrinho.ts" src typescript\n'
                       '#+INCLUDE: "codigo/precos-for.ts" src typescript\n')
         self.escrever("texto/intro.org",
                       '#+INCLUDE: "codigo/carrinho.ts" src typescript\n')
         self.escrever("texto/codigo/precos-for.ts", "1\n")
         self.escrever("texto/codigo/carrinho.ts", "2\n")
+        self.escrever("texto/codigo/modulo/carrinho.ts", "3\n")
         self.escrever("texto/latex/modelos.tex", "")
         self.escrever("texto/latex/intro.tex", "")
         self.escrever("texto/latex/tcc.tex", "")
@@ -383,7 +391,7 @@ class Pasta(unittest.TestCase):
         self.datar("texto/intro.org", 1000)
         self.datar("texto/latex/modelos.tex", 2000)
         self.datar("texto/latex/intro.tex", 2000)
-        for f in ("precos-for.ts", "carrinho.ts"):
+        for f in ("precos-for.ts", "carrinho.ts", "modulo/carrinho.ts"):
             self.datar(f"texto/codigo/{f}", 1500)
 
     def tearDown(self):
@@ -415,6 +423,37 @@ class Estado(Pasta):
         return [linha for linha in self.rodar("estado")
                 if linha.startswith("texto/codigo/link.ts ")]
 
+    def test_ve_o_arquivo_da_subpasta(self):
+        nomes = self.nomes()
+        self.assertIn("texto/codigo/modulo/carrinho.ts", nomes)
+        self.assertNotIn("texto/codigo/modulo", nomes)
+
+    def test_deixa_de_fora_o_nome_com_ponto_e_ve_o_vendor(self):
+        self.escrever("texto/codigo/.prettierrc.json", "{}\n")
+        self.escrever("texto/codigo/modulo/.carrinho.ts.swp", "")
+        self.escrever("texto/codigo/vendor/flapjax.js", "")
+        nomes = self.nomes()
+        self.assertNotIn("texto/codigo/.prettierrc.json", nomes)
+        self.assertNotIn("texto/codigo/modulo/.carrinho.ts.swp", nomes)
+        self.assertIn("texto/codigo/vendor/flapjax.js", nomes)
+
+    def test_ve_o_arquivo_da_subpasta_com_ponto(self):
+        self.escrever("texto/codigo/.oculta/carrinho.ts", "")
+        self.assertIn("texto/codigo/.oculta/carrinho.ts", self.nomes())
+
+    def test_ve_os_arquivos_quando_a_pasta_e_um_link(self):
+        # O glob texto/codigo/* atravessava a pasta que é um link para
+        # outra; o find, sem o -H, não a percorre.
+        (self.raiz / "texto/codigo").rename(self.raiz / "texto/listagens")
+        (self.raiz / "texto/codigo").symlink_to("listagens")
+        nomes = self.nomes()
+        self.assertIn("texto/codigo/precos-for.ts", nomes)
+        self.assertIn("texto/codigo/modulo/carrinho.ts", nomes)
+
+    def test_ve_o_link_pendente_da_subpasta(self):
+        (self.raiz / "texto/codigo/modulo/pendente.ts").symlink_to("ausente.ts")
+        self.assertIn("texto/codigo/modulo/pendente.ts", self.nomes())
+
     def test_ve_o_link_para_um_arquivo(self):
         (self.raiz / "texto/codigo/link.ts").symlink_to("precos-for.ts")
         self.assertIn("texto/codigo/link.ts", self.nomes())
@@ -432,6 +471,32 @@ class Estado(Pasta):
         link.unlink()
         link.symlink_to("carrinho.ts")  # também datado de 1500
         self.assertNotEqual(antes, self.do_link())
+
+    def test_guarda_o_nome_com_espaco_e_apostrofo(self):
+        # Sem o -d do xargs, o espaço parte o nome, e o apóstrofo para o
+        # xargs, que deixa de fora tudo o que vem depois dele.
+        self.escrever("texto/codigo/modulo/com espaco.ts", "")
+        self.escrever("texto/codigo/modulo/d'aspas.ts", "")
+        nomes = self.nomes()
+        self.assertIn("texto/codigo/modulo/com espaco.ts", nomes)
+        self.assertIn("texto/codigo/modulo/d'aspas.ts", nomes)
+        self.assertIn("texto/codigo/precos-for.ts", nomes)
+
+    def test_muda_quando_muda_o_arquivo_da_subpasta(self):
+        antes = self.rodar("estado")
+        self.datar("texto/codigo/modulo/carrinho.ts", 3000)
+        self.assertNotEqual(antes, self.rodar("estado"))
+
+
+class CapitulosDe(Pasta):
+    def test_acha_o_capitulo_pelo_caminho_com_a_subpasta(self):
+        self.assertEqual(
+            self.rodar("capitulos_de texto/codigo/modulo/carrinho.ts"),
+            ["texto/modelos.org"])
+
+    def test_o_mesmo_nome_no_primeiro_nivel_e_outro_arquivo(self):
+        self.assertEqual(self.rodar("capitulos_de texto/codigo/carrinho.ts"),
+                         ["texto/intro.org"])
 
 
 class Laco(Pasta):
@@ -457,6 +522,16 @@ class Laco(Pasta):
         self.assertEqual(
             self.reexportados((self.raiz / "texto/codigo/carrinho.ts").unlink),
             ["texto/intro.org"])
+
+    def test_o_arquivo_da_subpasta_que_muda(self):
+        self.assertEqual(
+            self.reexportados(lambda: self.datar("texto/codigo/modulo/carrinho.ts", 3000)),
+            ["texto/modelos.org"])
+
+    def test_o_arquivo_da_subpasta_apagado(self):
+        self.assertEqual(
+            self.reexportados((self.raiz / "texto/codigo/modulo/carrinho.ts").unlink),
+            ["texto/modelos.org"])
 
     def test_o_nome_com_espaco(self):
         # O cut -d' ' de antes tirava da linha do estado só "texto/codigo/com",
@@ -565,6 +640,24 @@ class NovoDaArvore(Pasta):
         self.assertEqual(
             self.rodar('novo_da_arvore; printf "%s\\n" "${orgs[@]}"'),
             ["texto/intro.org", "texto/modelos.org"])
+
+    def test_reexporta_quem_puxa_o_codigo_da_subpasta(self):
+        (self.raiz / "texto/pdf/ao-vivo/novo").mkdir(parents=True)
+        self.datar("texto/codigo/modulo/carrinho.ts", 3000)
+        self.assertEqual(
+            self.rodar('novo_da_arvore; printf "%s\\n" "${orgs[@]}"'),
+            ["texto/modelos.org"])
+
+    def test_reexporta_quem_puxa_o_nome_com_espaco(self):
+        (self.raiz / "texto/pdf/ao-vivo/novo").mkdir(parents=True)
+        self.escrever("texto/intro.org",
+                      '#+INCLUDE: "codigo/modulo/com espaco.ts" src typescript\n')
+        self.datar("texto/intro.org", 1000)
+        self.escrever("texto/codigo/modulo/com espaco.ts", "")
+        self.datar("texto/codigo/modulo/com espaco.ts", 3000)
+        self.assertEqual(
+            self.rodar('novo_da_arvore; printf "%s\\n" "${orgs[@]}"'),
+            ["texto/intro.org"])
 
 
 if __name__ == "__main__":
