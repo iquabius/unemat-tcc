@@ -110,8 +110,8 @@ palavras mudadas pintadas (escolha do autor em 2026-11-16); na tabela,
 as células seguem com a marca de tabela inteira apagada ou nova que o
 latexdiff lhes dá. A figura apagada que o filtro dela deixou no
 comentário, por não compilar, não tem marca, e a nova sai "figura nova",
-como sem este filtro. O \\label que se repete num dos lados (o mesmo
-rótulo em dois floats apagados) não forma par.
+como sem este filtro. O rótulo que se repete entre as marcas do mesmo
+tipo de um lado (duas figuras apagadas, por exemplo) não forma par.
 
 O custo: o filtro lê as marcas dos outros três e vem depois deles no
 pipe do bin/latexdiff-tcc.sh; a marca que mudar de forma deixa a
