@@ -72,7 +72,9 @@ export function descontoDe(x: number): number {
 \end{listing}
 
 \begin{listing}[htbp]
-\caption{\label{code:precos-for}O desconto de cada item, menos o brinde, com o laço \texttt{for}.}
+\caption{\label{code:precos}O desconto de cada item, menos o brinde, com o laço \texttt{for} e com o \texttt{filter} e o \texttt{map}.}
+\begin{ladoalado}[1]
+\colunadecodigo[code:precos-for]{Laço \texttt{for}}
 \def\listagemalvo{code:precos-for}%
 \begin{minted}[]{typescript}
 import { descontoDe } from "modulo/carrinho";
@@ -86,11 +88,7 @@ for (let i = 0; i < xs.length; i++) {
 } // ds = [5.05, 2.1, 0.34]
 \end{minted}
 \let\listagemalvo\undefined
-\fonte{elaborado pelo autor.}
-\end{listing}
-
-\begin{listing}[htbp]
-\caption{\label{code:precos-map}Os mesmos descontos com o \texttt{filter} e o \texttt{map}, com a \texttt{descontoDe} do Código~\ref{code:carrinho}.}
+\colunadecodigo[code:precos-map]{\texttt{filter} e \texttt{map}}
 \def\listagemalvo{code:precos-map}%
 \begin{minted}[]{typescript}
 import { descontoDe } from "modulo/carrinho";
@@ -100,6 +98,7 @@ const ds = xs.filter((x) => x > 0).map(descontoDe);
 // ds = [5.05, 2.1, 0.34]
 \end{minted}
 \let\listagemalvo\undefined
+\end{ladoalado}
 \fonte{elaborado pelo autor.}
 \end{listing}
 

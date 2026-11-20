@@ -73,15 +73,17 @@ trabalhos relacionados.
   #+ATTR_LATEX: :fonte "elaborado pelo autor."
   #+INCLUDE: "codigo/modulo/carrinho.ts" src typescript :trecho "listagem"
 
-  #+CAPTION: O desconto de cada item, menos o brinde, com o laço \texttt{for}.
+  #+CAPTION: O desconto de cada item, menos o brinde, com o laço \texttt{for} e com o \texttt{filter} e o \texttt{map}.
+  #+NAME: code:precos
+  #+ATTR_LATEX: :fonte "elaborado pelo autor."
+  #+begin_ladoalado
   #+NAME: code:precos-for
-  #+ATTR_LATEX: :fonte "elaborado pelo autor."
+  #+ATTR_LATEX: :coluna "Laço \texttt{for}"
   #+INCLUDE: "codigo/precos-for.ts" src typescript :trecho "listagem"
-
-  #+CAPTION: Os mesmos descontos com o \texttt{filter} e o \texttt{map}, com a \texttt{descontoDe} do Código\nbsp{}\ref{code:carrinho}.
   #+NAME: code:precos-map
-  #+ATTR_LATEX: :fonte "elaborado pelo autor."
+  #+ATTR_LATEX: :coluna "\texttt{filter} e \texttt{map}"
   #+INCLUDE: "codigo/precos-map.ts" src typescript :trecho "listagem"
+  #+end_ladoalado
 
   A =descontoDe= não guarda nada de uma chamada para a outra: chamada com o
   mesmo preço, devolve o mesmo desconto.
