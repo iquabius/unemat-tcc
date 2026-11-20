@@ -91,6 +91,28 @@ MOTOR=lualatex
 PDF=$OUT/$JOB.pdf
 ANTERIOR=$OUT/$JOB.tex.anterior  # o .tex do último PDF bom, para linha_nova()
 SALTOU=$OUT/saltou  # o gancho já pediu o salto nesta compilação
+BOM=$OUT/bom  # o PDF de antes da compilação, para devolver_bom()
+
+devolver_bom() {
+  # Devolve ao Evince o PDF de antes da compilação, guardado em bom/ com o
+  # .synctex.gz. O par volta inteiro, também com o PDF igual (o gancho pode
+  # ter trocado o .synctex.gz e falhado no PDF); sem o .synctex.gz em bom/,
+  # sai o da passada, que não é o do PDF de antes, e sem PDF em bom/ (não
+  # havia PDF antes), sai o da passada. O salto atrasado do gancho não sai
+  # sobre o PDF de antes. Sai com 1 se uma cópia falha.
+  rm -f "$SALTOU"
+  if [ ! -f "$BOM/$JOB.pdf" ]; then
+    rm -f "$PDF" "$OUT/$JOB.synctex.gz"
+    return
+  fi
+  if [ -f "$BOM/$JOB.synctex.gz" ]; then
+    cp -p "$BOM/$JOB.synctex.gz" "$OUT/$JOB.synctex.gz" || return 1
+  else
+    rm -f "$OUT/$JOB.synctex.gz"
+  fi
+  cmp -s "$BOM/$JOB.pdf" "$PDF" ||
+    { cp -p "$BOM/$JOB.pdf" "$PDF.tmp" && mv "$PDF.tmp" "$PDF"; }
+}
 
 cd "$REPO"
 CAPITULOS=$OUT/novo/latex
@@ -242,23 +264,30 @@ compilar() {
   # passada nenhuma (nada a fazer), o PDF de build/ vai ao Evince se for
   # mais novo que o dele. Se a compilação falha depois de uma passada que
   # compilou (o biber que ela pede de novo, por exemplo), o PDF de antes
-  # dela volta ao Evince, guardado em ao-vivo/bom/: o da passada tem a
-  # bibliografia velha e ficaria até a próxima compilação. bom/ se esvazia
-  # antes de cada compilação, para não devolver, quando falta o
-  # latexdiff-ao-vivo.pdf, um PDF que ficou em bom/ de outra compilação,
-  # e, sem PDF de antes, a falha tira o da passada. O rc do gancho vem da
+  # dela volta ao Evince, guardado em ao-vivo/bom/ (devolver_bom()): o da
+  # passada tem a bibliografia velha e ficaria até a próxima compilação.
+  # bom/ se esvazia antes de cada compilação, para não devolver, quando
+  # falta o latexdiff-ao-vivo.pdf, um PDF que ficou em bom/ de outra
+  # compilação. A cópia que falha conta como falha da compilação: sem o
+  # PDF de antes em bom/, o latexmk não roda, porque a falha dele tiraria
+  # o PDF que não se guardou; a cópia de build/ para o Evince que falha
+  # devolve o de antes e não diz "PDF atualizado", para seguir() não
+  # guardar como referência o .tex de um PDF que o Evince não tem, nem
+  # força o -g, porque build/ terminou. O rc do gancho vem da
   # pasta deste script, e não de REPO/bin/, que num REPO mais velho não o
   # tem. O .synctex.gz vai antes do PDF: o
   # Evince o relê quando o PDF muda. A marca compilado sai de build/
   # enquanto o latexmk roda (partida, acima). Com a linha $1, o gancho leva
   # o Evince a ela no PDF da primeira passada que compila e deixa a marca
   # $SALTOU, para seguir() não saltar de novo.
-  local ok= bom=$OUT/bom
-  mkdir -p "$bom"
-  rm -f "$bom/$JOB.pdf" "$bom/$JOB.synctex.gz"
-  if [ -f "$PDF" ]; then
-    cp -p "$OUT/$JOB.synctex.gz" "$bom/" 2>/dev/null || true
-    cp -p "$PDF" "$bom/"
+  local ok='' copia=''
+  mkdir -p "$BOM"
+  rm -f "$BOM/$JOB.pdf" "$BOM/$JOB.synctex.gz"
+  if [ -f "$PDF" ] && ! {
+       { [ ! -f "$OUT/$JOB.synctex.gz" ] || cp -p "$OUT/$JOB.synctex.gz" "$BOM/"; } &&
+         cp -p "$PDF" "$BOM/"; }; then
+    echo "[$(hora)] não guardei o PDF de antes em $BOM; não compilo"
+    return 1
   fi
   rm -f "$BUILD/compilado" "$SALTOU"
   (cd "$REPO/texto/latex" && AO_VIVO_PDF=$PDF AO_VIVO_LINHA=$1 AO_VIVO_SALTOU=$SALTOU \
@@ -269,33 +298,26 @@ compilar() {
      -interaction=nonstopmode -halt-on-error "$OUT/$JOB.tex" \
      >"$OUT/latexmk.log" 2>&1 </dev/null) && ok=1
   : >"$BUILD/compilado"
+  if [ -n "$ok" ] && [ "$BUILD/$JOB.pdf" -nt "$PDF" ] &&
+     ! { cp "$BUILD/$JOB.synctex.gz" "$OUT/$JOB.synctex.gz" &&
+           cp "$BUILD/$JOB.pdf" "$PDF.tmp" && mv "$PDF.tmp" "$PDF"; }; then
+    ok=''
+    copia=1
+  fi
   if [ -n "$ok" ]; then
-    if [ "$BUILD/$JOB.pdf" -nt "$PDF" ]; then
-      cp "$BUILD/$JOB.synctex.gz" "$OUT/$JOB.synctex.gz"
-      cp "$BUILD/$JOB.pdf" "$PDF.tmp" && mv "$PDF.tmp" "$PDF"
-    fi
     falhou=
     echo "[$(hora)] PDF atualizado"
-  else
-    falhou=1
-    rm -f "$SALTOU"  # o salto atrasado do gancho não sai sobre o PDF de antes
-    if [ ! -f "$bom/$JOB.pdf" ]; then
-      rm -f "$PDF" "$OUT/$JOB.synctex.gz"
-    else
-      # O par volta inteiro, também com o PDF igual (o gancho pode ter
-      # trocado o .synctex.gz e falhado no PDF); sem o .synctex.gz em bom/,
-      # sai o da passada, que não é o do PDF de antes.
-      if [ -f "$bom/$JOB.synctex.gz" ]; then
-        cp -p "$bom/$JOB.synctex.gz" "$OUT/$JOB.synctex.gz"
-      else
-        rm -f "$OUT/$JOB.synctex.gz"
-      fi
-      cmp -s "$bom/$JOB.pdf" "$PDF" ||
-        { cp -p "$bom/$JOB.pdf" "$PDF.tmp" && mv "$PDF.tmp" "$PDF"; }
-    fi
-    echo "[$(hora)] compilação falhou; o PDF anterior fica. Ver $OUT/latexmk.log e $BUILD/$JOB.log"
-    return 1
+    return
   fi
+  [ -n "$copia" ] || falhou=1
+  local fica='o PDF anterior fica'
+  devolver_bom || fica="não devolvi o PDF de antes, que está em $BOM"
+  if [ -n "$copia" ]; then
+    echo "[$(hora)] a cópia do PDF de $BUILD para o Evince falhou; $fica"
+  else
+    echo "[$(hora)] compilação falhou; $fica. Ver $OUT/latexmk.log e $BUILD/$JOB.log"
+  fi
+  return 1
 }
 
 sem_rotulos() { sed -E 's/org[0-9a-f]{7}/org/g' "$1"; }

@@ -378,8 +378,10 @@ perguntas, e então o autor dá o rótulo.
    (`references/marcas-de-ia.md` da `escrita-academica`); a lista vale
    para o que o agente escreve, e não para a versão do autor.
 7. **Links para o trecho.** Espere o "PDF atualizado" do latexdiff ao vivo
-   (`texto/pdf/latexdiff-ao-vivo.out`, uns 10 s; "compilação falhou" deixa
-   o PDF anterior e aponta o log). Para cada correção de sentido, rode
+   (`texto/pdf/latexdiff-ao-vivo.out`, uns 10 s). A linha com "falhou" ou
+   "não compilo" no lugar do "PDF atualizado" deixa o PDF anterior, salvo
+   com "não devolvi o PDF de antes", que pode deixar o da passada; a de
+   "compilação falhou" aponta o log. Para cada correção de sentido, rode
    `bin/pagina-no-pdf.py "poucas palavras do texto novo"` e ponha na
    resposta a página que ele dá (`# p. 9`) e um bloco `bash` com a linha
    que ele imprime:
