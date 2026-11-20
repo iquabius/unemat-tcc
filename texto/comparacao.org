@@ -284,7 +284,8 @@
   passa do =createElement= ao =map= no /template/, e a alteração do estado na
   Planilha, do lugar à cópia.
   O passo do Lit ao React não muda nenhum eixo, porque os dois ficam na mesma
-  célula, e serve de controle.
+  célula: é o /passo de controle/, que acrescenta uma [[gls:tecnologia]] sem
+  mudar de célula.
   Ele muda a [[gls:montagem]] da tela, do /template/ ao JSX, e o
   [[gls:modelo-compon]], de uma classe a uma função, e o que difere nele não se
   atribui ao [[gls:modelo-prog]].
@@ -339,6 +340,19 @@
   No último passo, o RxJS leva os derivados do React aos combinadores, em que a
   dependência se escreve com operadores sobre [[glspl:fluxo-eventos]] que
   nomeiam as fontes, como o =combineLatest= cite:reactivex2026.
+
+  Os outros passos do [[gls:nucleo]] aplicam ou tiram um conceito da [[gls:pr]],
+  e o passo de controle e as formas de controle existem para que a diferença que
+  cada um traz tenha uma causa só.
+  A /forma de controle/ é uma forma escrita que a documentação da
+  [[gls:tecnologia]] não mostra, escolhida para que o passo seguinte mude uma
+  coisa só.
+  São três: o /reducer/ do Solid escrito sobre um /signal/, o mesmo /reducer/ no
+  =scan=, no React e no Solid, e os derivados no corpo do componente, no React
+  com RxJS.
+  O contrário dela é a /forma recomendada/, a que a documentação mostra, como o
+  =useReducer= cite:meta2026d, em que só o lugar na sequência dos passos foi
+  escolhido.
 
 ** As rodadas
    :PROPERTIES:
@@ -556,8 +570,8 @@
   diferença num eixo depende do modo no outro, e o lado do React contra o Solid
   vem da segunda [[gls:rodada]].
   Por interface, são oito leituras, os seis passos e as duas sem código novo.
-  No React com RxJS, os derivados ficam no corpo do componente, forma escolhida
-  para que o passo seguinte mude só os derivados.
+  No React com RxJS, os derivados ficam no corpo do componente, uma forma de
+  controle, para que o passo seguinte mude só os derivados.
 
   Se o prazo apertar, sai nesta ordem, fixada antes da análise: o Lit na segunda
   [[gls:rodada]], até onde o prazo deixar, e com ele a mudança comparada feita
@@ -861,6 +875,8 @@
   Ali o contraste entre os dois passos não separa as mudanças, porque o React
   mantém as duas, e a análise as separa só pelo lugar do [[gls:sinal-escrito]]
   na [[gls:notacao]].
+  As formas de controle pagam o isolamento com realismo: nelas, o código não
+  segue a forma que a documentação da [[gls:tecnologia]] mostra.
   Atribuir as diferenças aos passos supõe que eles se somam, o que só o quadrado
   do React, do Solid e dos dois com RxJS testa, na terceira [[gls:rodada]].
 

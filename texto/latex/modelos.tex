@@ -1403,8 +1403,9 @@ a se escrever, e o React com RxJS aplica também o resto da declaratividade.
 O \texttt{useReducer} do React e o \emph{reducer} do Solid com mensagem, escrito sobre um
 \emph{signal}, ficam fora dessa divisão: a \gls{orquestracao} por mensagem vem da
 arquitetura do Elm, linguagem que deixou a \gls{pfr} por ela
-\cite[p. 289:25]{lee2025}, e servem de controle, porque mudam a
-\gls{orquestracao} sem trazer outro princípio.
+\cite[p. 289:25]{lee2025}, e mudam só a \gls{orquestracao}, sem trazer
+outro princípio.
+O do Solid é uma forma de controle, que a seção \ref{sec:tecnologias} explica.
 
 \begin{listing}[htbp]
 \caption{\label{code:cronometro-atribuicao}O cronômetro do Código~\ref{code:cronometro-callbacks} adaptado à orquestração por atribuição.}

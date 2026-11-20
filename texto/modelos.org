@@ -1163,8 +1163,9 @@ trabalhos relacionados.
   O =useReducer= do React e o /reducer/ do Solid com mensagem, escrito sobre um
   /signal/, ficam fora dessa divisão: a [[gls:orquestracao]] por mensagem vem da
   arquitetura do Elm, linguagem que deixou a [[gls:pfr]] por ela
-  [[cite:lee2025][p. 289:25]], e servem de controle, porque mudam a
-  [[gls:orquestracao]] sem trazer outro princípio.
+  [[cite:lee2025][p. 289:25]], e mudam só a [[gls:orquestracao]], sem trazer
+  outro princípio.
+  O do Solid é uma forma de controle, que a seção ref:sec:tecnologias explica.
 
   #+CAPTION: O cronômetro do Código\nbsp{}\ref{code:cronometro-callbacks} adaptado à orquestração por atribuição.
   #+NAME: code:cronometro-atribuicao
