@@ -25,7 +25,8 @@ from pathlib import Path
 
 import git_isolado  # noqa: F401, tira do ambiente o repositório herdado
 
-SCRIPT = Path(__file__).with_name("latexdiff-ao-vivo.sh")
+SCRIPT = Path(os.environ.get("LATEXDIFF_AO_VIVO_SCRIPT",
+                             Path(__file__).with_name("latexdiff-ao-vivo.sh"))).resolve()
 
 # As variáveis que as funções leem, como o script as define a partir de
 # REPO.
