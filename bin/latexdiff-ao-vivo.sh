@@ -493,11 +493,19 @@ latex_sem_org() {
 # pelo capítulo que os puxa, com #+INCLUDE e #+SETUPFILE: mudar só o
 # código ou o .setup reexporta esse capítulo (capitulos_de()). Sem o
 # texto/latex/, as linhas dele somem do estado, e a volta seguinte tenta
-# gerar e avisa da falha.
+# gerar e avisa da falha. O link de texto/codigo/ entra com a data, o
+# dispositivo e o inode do alvo (-L), para a linha mudar quando muda o
+# alvo e quando o link passa a outro arquivo, mesmo com a data igual.
 estado() {
   {
-    stat -c '%n %.9Y' texto/*.org texto/*.setup texto/codigo/* texto/refs.bib
+    stat -c '%n %.9Y' texto/*.org texto/*.setup texto/refs.bib
+    stat -L -c '%n %.9Y:%d:%i' texto/codigo/*
     latex_sem_org | xargs -r stat -c '%n %.9Y'
+    # O link de texto/codigo/ cujo alvo não existe, que o stat -L não lê,
+    # entra pela data do próprio link, que muda quando ele passa a outro
+    # alvo, também ausente, em ordem fixa.
+    find -H texto/codigo -mindepth 1 -maxdepth 1 ! -name '.*' -xtype l \
+      -printf '%p %T@:pendente\n' | LC_ALL=C sort
   } 2>/dev/null || true
 }
 
@@ -520,8 +528,10 @@ capitulos_de() {
 # do código e do .setup, o que repete o caminho do mudado e traz o do
 # apagado, que também reexporta quem o puxa, para a exportação acusar o
 # arquivo que falta, em vez de o PDF ficar com o que ele tinha. A linha do
-# estado termina pela data, depois do último espaço, e o caminho é o que
-# vem antes dela, com os espaços que tiver.
+# estado termina pela data, depois do último espaço (no código, a data, o
+# dispositivo e o inode, ou, no link sem alvo, a data e "pendente", sem
+# espaço entre eles), e o caminho é o que vem antes dela, com os espaços
+# que tiver.
 mudados_entre() {
   grep -Fvxf <(printf '%s\n' "$1") <<<"$2" | sed 's/ [^ ]*$//' || true
   grep -Fvxf <(printf '%s\n' "$2") <<<"$1" | sed 's/ [^ ]*$//' |
@@ -550,6 +560,23 @@ sem_repetir() {
   mapfile -t orgs < <(printf '%s\n' "${orgs[@]}" | sort -u)
 }
 
+# O arquivo $1 é mais novo que o $2: pela data do alvo, como o -nt, ou pela
+# de um link no caminho dele, o próprio $1 ou uma pasta acima, como o
+# texto/codigo que aponta para outra pasta. O find, sem o -H nem o -L,
+# olha a data do próprio link, que muda quando ele passa a outro alvo,
+# mesmo a um mais velho que o $2; o estado() vê essa troca pelo inode do
+# alvo. O $2 vai ao -newer pelo realpath, porque esse find leria também
+# a data do próprio $2 que é link, e o -nt lê a do alvo dele.
+mais_novo() {
+  local p=$1 ref
+  [ "$p" -nt "$2" ] && return 0
+  ref=$(realpath -m -- "$2")
+  while :; do
+    if [ -L "$p" ] && [ -n "$(find "$p" -prune -newer "$ref")" ]; then return 0; fi
+    case $p in */*) p=${p%/*} ;; *) return 1 ;; esac
+  done
+}
+
 novo_da_arvore() {
   # Os .tex da árvore servem para os capítulos que não mudaram; põe em orgs
   # só o .org mais novo que o próprio .tex, ou cujo código ou .setup puxado
@@ -572,7 +599,7 @@ novo_da_arvore() {
   for c in texto/codigo/* texto/*.setup; do
     [ -f "$c" ] || continue
     while IFS= read -r f; do
-      if [ "$c" -nt "$(tex_de "$f")" ]; then orgs+=("$f"); fi
+      if mais_novo "$c" "$(tex_de "$f")"; then orgs+=("$f"); fi
     done < <(capitulos_de "$c")
   done
   sem_repetir

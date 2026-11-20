@@ -35,7 +35,7 @@ SCRIPT = Path(os.environ.get("LATEXDIFF_AO_VIVO_SCRIPT",
                              Path(__file__).with_name("latexdiff-ao-vivo.sh"))).resolve()
 FUNCOES = ["tex_de", "latex_sem_org", "estado", "capitulos_de",
            "mudados_entre", "capitulos_dos_mudados", "sem_repetir",
-           "novo_da_arvore"]
+           "mais_novo", "novo_da_arvore"]
 
 # As variáveis que as funções leem, como o script as define a partir de
 # REPO.
@@ -407,6 +407,33 @@ class Pasta(unittest.TestCase):
         return r.stdout.splitlines()
 
 
+class Estado(Pasta):
+    def nomes(self):
+        return [linha.rsplit(" ", 1)[0] for linha in self.rodar("estado")]
+
+    def do_link(self):
+        return [linha for linha in self.rodar("estado")
+                if linha.startswith("texto/codigo/link.ts ")]
+
+    def test_ve_o_link_para_um_arquivo(self):
+        (self.raiz / "texto/codigo/link.ts").symlink_to("precos-for.ts")
+        self.assertIn("texto/codigo/link.ts", self.nomes())
+
+    def test_o_link_muda_com_o_alvo(self):
+        (self.raiz / "texto/codigo/link.ts").symlink_to("precos-for.ts")
+        antes = self.do_link()
+        self.datar("texto/codigo/precos-for.ts", 3000)  # o alvo, e não o link
+        self.assertNotEqual(antes, self.do_link())
+
+    def test_o_link_muda_quando_passa_a_outro_alvo_com_a_mesma_data(self):
+        link = self.raiz / "texto/codigo/link.ts"
+        link.symlink_to("precos-for.ts")
+        antes = self.do_link()
+        link.unlink()
+        link.symlink_to("carrinho.ts")  # também datado de 1500
+        self.assertNotEqual(antes, self.do_link())
+
+
 class Laco(Pasta):
     """O que o laço principal reexporta entre dois estados: o
     mudados_entre() e o capitulos_dos_mudados()."""
@@ -457,6 +484,21 @@ class Laco(Pasta):
                        ' | capitulos_dos_mudados'),
             ["texto/modelos.org"])
 
+    def test_o_link_pendente_que_passa_a_outro_alvo_ausente(self):
+        # O stat -L não lê o link cujo alvo não existe; sem a data do
+        # próprio link, a troca entre dois alvos ausentes não reexportava
+        # o capítulo, e o erro da exportação ficava com o alvo de antes.
+        self.escrever("texto/intro.org", '#+INCLUDE: "codigo/link.ts" src ts\n')
+        link = self.raiz / "texto/codigo/link.ts"
+        link.symlink_to("ausente.ts")
+        os.utime(link, (1000, 1000), follow_symlinks=False)
+
+        def trocar():
+            link.unlink()
+            link.symlink_to("outro-ausente.ts")
+            os.utime(link, (2000, 2000), follow_symlinks=False)
+        self.assertEqual(self.reexportados(trocar), ["texto/intro.org"])
+
 
 class NovoDaArvore(Pasta):
     def test_reexporta_o_capitulo_com_espaco_no_nome(self):
@@ -471,6 +513,58 @@ class NovoDaArvore(Pasta):
         self.assertEqual(
             self.rodar('novo_da_arvore; printf "%s\\n" "${orgs[@]}"'),
             ["texto/dois nomes.org"])
+
+    def test_reexporta_quem_puxa_o_link_que_passou_a_outro_alvo(self):
+        # O laço já reexportou o capítulo pela linha nova do link no
+        # estado(); na troca da BASE, a cópia do texto/latex/ traz de volta
+        # o .tex de antes, e o -nt, que olha só a data do alvo, mais velho
+        # que o .tex, não reexportava o capítulo de novo.
+        (self.raiz / "texto/pdf/ao-vivo/novo").mkdir(parents=True)
+        self.escrever("texto/l.org", '#+INCLUDE: "codigo/link.ts" src ts\n')
+        self.escrever("texto/latex/l.tex", "")
+        self.datar("texto/l.org", 1000)
+        self.datar("texto/latex/l.tex", 2000)
+        self.escrever("texto/codigo/outro.ts", "")
+        self.datar("texto/codigo/outro.ts", 1500)
+        link = self.raiz / "texto/codigo/link.ts"
+        link.symlink_to("outro.ts")  # mais velho que o .tex
+        os.utime(link, (3000, 3000), follow_symlinks=False)
+        self.assertEqual(
+            self.rodar('novo_da_arvore; printf "%s\\n" "${orgs[@]}"'),
+            ["texto/l.org"])
+
+    def test_compara_o_link_com_a_data_do_alvo_do_tex_que_e_link(self):
+        # O link do código passou a outro alvo depois de o .tex ser gravado,
+        # e o link para o .tex veio depois; o -newer, sem o -H, comparava
+        # com a data do link do .tex, mais nova que a do link do código.
+        (self.raiz / "texto/pdf/ao-vivo/novo").mkdir(parents=True)
+        self.escrever("texto/l.org", '#+INCLUDE: "codigo/link.ts" src ts\n')
+        self.datar("texto/l.org", 1000)
+        self.escrever("texto/latex/exportado/l.tex", "")
+        self.datar("texto/latex/exportado/l.tex", 2000)
+        tex = self.raiz / "texto/latex/l.tex"
+        tex.symlink_to("exportado/l.tex")
+        os.utime(tex, (4000, 4000), follow_symlinks=False)
+        self.escrever("texto/codigo/outro.ts", "")
+        self.datar("texto/codigo/outro.ts", 1500)
+        link = self.raiz / "texto/codigo/link.ts"
+        link.symlink_to("outro.ts")
+        os.utime(link, (3000, 3000), follow_symlinks=False)
+        self.assertEqual(
+            self.rodar('novo_da_arvore; printf "%s\\n" "${orgs[@]}"'),
+            ["texto/l.org"])
+
+    def test_reexporta_quem_puxa_o_codigo_da_pasta_link_que_passou_a_outra(self):
+        # O texto/codigo que passa a apontar para outra pasta, com o código
+        # mais velho que o .tex: o -nt do arquivo não basta, e a data que
+        # muda é a do link texto/codigo, uma pasta acima.
+        (self.raiz / "texto/pdf/ao-vivo/novo").mkdir(parents=True)
+        (self.raiz / "texto/codigo").rename(self.raiz / "texto/listagens")
+        (self.raiz / "texto/codigo").symlink_to("listagens")
+        os.utime(self.raiz / "texto/codigo", (3000, 3000), follow_symlinks=False)
+        self.assertEqual(
+            self.rodar('novo_da_arvore; printf "%s\\n" "${orgs[@]}"'),
+            ["texto/intro.org", "texto/modelos.org"])
 
 
 if __name__ == "__main__":
