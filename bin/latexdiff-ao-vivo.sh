@@ -571,9 +571,9 @@ novo_da_arvore() {
   done
   for c in texto/codigo/* texto/*.setup; do
     [ -f "$c" ] || continue
-    for f in $(capitulos_de "$c"); do
+    while IFS= read -r f; do
       if [ "$c" -nt "$(tex_de "$f")" ]; then orgs+=("$f"); fi
-    done
+    done < <(capitulos_de "$c")
   done
   sem_repetir
 }

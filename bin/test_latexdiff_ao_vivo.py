@@ -34,7 +34,8 @@ import git_isolado  # noqa: F401, tira do ambiente o repositório herdado
 SCRIPT = Path(os.environ.get("LATEXDIFF_AO_VIVO_SCRIPT",
                              Path(__file__).with_name("latexdiff-ao-vivo.sh"))).resolve()
 FUNCOES = ["tex_de", "latex_sem_org", "estado", "capitulos_de",
-           "mudados_entre", "capitulos_dos_mudados"]
+           "mudados_entre", "capitulos_dos_mudados", "sem_repetir",
+           "novo_da_arvore"]
 
 # As variáveis que as funções leem, como o script as define a partir de
 # REPO.
@@ -455,6 +456,21 @@ class Laco(Pasta):
             self.rodar('printf "%s\\n" texto/x.setup texto/codigo/precos-for.ts'
                        ' | capitulos_dos_mudados'),
             ["texto/modelos.org"])
+
+
+class NovoDaArvore(Pasta):
+    def test_reexporta_o_capitulo_com_espaco_no_nome(self):
+        # O for f in $(capitulos_de "$c") de antes partia "texto/dois
+        # nomes.org" em "texto/dois" e "nomes.org", que não existem.
+        (self.raiz / "texto/pdf/ao-vivo/novo").mkdir(parents=True)
+        self.escrever("texto/dois nomes.org",
+                      '#+INCLUDE: "codigo/carrinho.ts" src typescript\n')
+        self.escrever("texto/latex/dois nomes.tex", "")
+        self.datar("texto/dois nomes.org", 1000)
+        self.datar("texto/latex/dois nomes.tex", 1200)
+        self.assertEqual(
+            self.rodar('novo_da_arvore; printf "%s\\n" "${orgs[@]}"'),
+            ["texto/dois nomes.org"])
 
 
 if __name__ == "__main__":
