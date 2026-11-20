@@ -656,14 +656,22 @@
    =latexdiff= a deixou, depois da "Fonte:" (pedido do autor de
    2026-11-16) e do ¶ da quebra que mudou ali; o texto seguinte sai
    sem recuo quando continua o parágrafo da ilustração, e com ele
-   quando abre outro. A busca por "listagem movida" no PDF acha a aba:
-   o texto que o leitor extrai dela é uma linha só, "listagem movida
-   p/ a p. N", pelo =ActualText= do =accsupp=. Cada aba leva um link
-   ao outro lugar: o Evince mostra a prévia ao passar o mouse e vai à
-   página no clique. A página vem do =.aux=, e por isso a primeira
-   passada diz "nesta p." nos dois. O conteúdo da movida não se
-   compara: a que mudou de lugar e de conteúdo sai inteira nos dois
-   (escolhas do autor em 2026-11-16).
+   quando abre outro. A listagem que sai de um float próprio e entra
+   como coluna de um Código lado a lado, longe dali, ou o contrário,
+   casa pelo rótulo da coluna (o argumento opcional do
+   =\colunadecodigo=), e não pelo =\label= do Código inteiro: a coluna
+   nova sai "listagem / movida / da p. N", e a legenda do lugar velho,
+   "Código 11(b) – ". A legenda e o espaço só entram quando o lugar
+   velho é um float apagado inteiro: quando ele é a coluna, ou um float
+   que continua com a ilustração trocada dentro dele, só as abas mudam,
+   porque a legenda e o lugar são do Código inteiro ou do float que
+   fica. A busca por "listagem movida" no PDF acha a aba: o texto que o
+   leitor extrai dela é uma linha só, "listagem movida p/ a p. N", pelo
+   =ActualText= do =accsupp=. Cada aba leva um link ao outro lugar: o
+   Evince mostra a prévia ao passar o mouse e vai à página no clique. A
+   página vem do =.aux=, e por isso a primeira passada diz "nesta p."
+   nos dois. O conteúdo da movida não se compara: a que mudou de lugar e
+   de conteúdo sai inteira nos dois (escolhas do autor em 2026-11-16).
    A listagem com opções no =minted= ou numa linguagem sem lexer no
    Pygments, e toda listagem quando falta o Pygments, o
    =\usemintedstyle= do =texto/latex/src_code.sty= ou o estilo do

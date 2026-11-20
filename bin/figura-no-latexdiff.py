@@ -337,10 +337,11 @@ MOLDURA = r"""%DIF MOLDURA (bin/figura-no-latexdiff.py)
 \def\DIFmolduraabauma#1 #2\DIFmolduraabafim{#1%
   \if\relax\detokenize{#2}\relax\else\\\DIFmolduraabauma#2\DIFmolduraabafim\fi}
 % A ilustração movida (bin/movida-no-latexdiff.py): #1 é o lado, velha
-% ou nova, #2, o tipo (figura, listagem, tabela), e #3, o \label do
-% float. Antes da marca da ilustração, no grupo dela, guarda os nomes
-% do \label deste lado e do outro e o rótulo da aba, em três linhas: o
-% tipo, "movida" e "p/ a p. N" no velho, "da p. N" no novo, com o
+% ou nova, #2, o tipo (figura, listagem, tabela), e #3, o rótulo do
+% par: o \label do float ou, na coluna de um Código lado a lado, o do
+% \colunadecodigo. Antes da marca da ilustração, no grupo dela, guarda
+% os nomes do \label deste lado e do outro e o rótulo da aba, em três
+% linhas: o tipo, "movida" e "p/ a p. N" no velho, "da p. N" no novo, com o
 % "p. N" em negrito, ou "nesta p." com as duas páginas iguais. O tipo
 % vai no tamanho e no peso de "movida", como o "listagem" da aba da
 % listagem nova e da apagada (escolha do autor em 2026-11-17). O "p. N"
