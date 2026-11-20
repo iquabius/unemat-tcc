@@ -386,6 +386,102 @@ class Movidas(unittest.TestCase):
                + "\\DIFaddend Fim.\n\\end{document}\n")
         self.assertEqual(md.movidas(tex, PICT).count("\\DIFmovida{"), 2)
 
+    def test_float_que_continua_so_troca_as_abas(self):
+        # No float que continua, a figura fig:x sai para longe e a fig:y
+        # vem de longe: as duas saem movidas, mas a legenda e o fim do
+        # float vivo não são de nenhuma delas. Só o float apagado inteiro
+        # da fig:y, longe dali, ganha a legenda e o fim.
+        lugar = r"""\begin{figure}[htbp]
+\caption{\DIFdelbeginFL %DIFDELCMD < \label{fig:x}%%%
+\DIFdelendFL \DIFaddbeginFL \label{fig:y}\DIFaddendFL A.}
+\DIFdelbeginFL
+\begin{tikzpicture}[DIFdelfigura=figura apagada]
+\node {X};
+\end{tikzpicture}
+\DIFdelendFL \DIFaddbeginFL
+\begin{tikzpicture}[DIFaddfigura=figura nova]
+\node {Y};
+\end{tikzpicture}
+\DIFaddendFL
+\end{figure}
+"""
+        tex = ("\\documentclass{article}\n\\begin{document}\nTexto um.\n\n" + lugar
+               + "Texto dois.\n\n\\DIFdelbegin " + figura_apagada("fig:y")
+               + "\\DIFdelend Texto tres.\n\n\\DIFaddbegin " + figura_nova("fig:x")
+               + "\\DIFaddend\\end{document}\n")
+        saida = md.movidas(tex, PICT)
+        for lado, rotulo, figura in (("velha", "fig:x", "del"), ("nova", "fig:y", "add"),
+                                     ("velha", "fig:y", "del"), ("nova", "fig:x", "add")):
+            with self.subTest(lado=lado, rotulo=rotulo):
+                self.assertIn("\\DIFmovida{%s}{figura}{%s}\\begin{tikzpicture}[DIF%sfigura"
+                              % (lado, rotulo, figura), saida)
+        vivo, longe = saida.split("Texto dois.")
+        self.assertNotIn("\\DIFmovidalegenda", vivo)
+        self.assertNotIn("\\DIFmovidafim", vivo)
+        self.assertEqual(saida.count("\\DIFmovidalegenda{figure}{fig:y}"), 1)
+        self.assertEqual(saida.count("\\DIFmovidalegenda"), 1)
+        self.assertRegex(longe, r"%DIFDELCMD < \\end\{figure\}\n(?:%[^\n]*\n)*\\DIFmovidafim")
+        self.assertEqual(saida.count("\\DIFmovidafim"), 1)
+
+    def test_float_apagado_sob_um_vivo_so_troca_as_abas(self):
+        # A listagem code:y sai para longe, e no lugar dela fica outro
+        # float: o listing* que vira listing, com o \begin e o \end
+        # apagados e outros acrescentados, ou o \begin apagado com o \end
+        # que fica. O float velho não sai inteiro, e a legenda e o fim
+        # não são da listagem movida: só as abas mudam.
+        comum = r"""\caption{\DIFdelbegin %DIFDELCMD < \label{code:y}%%%
+\DIFdelend \DIFaddbegin \label{code:w}\DIFaddend A.}
+\DIFdelbegin \begingroup
+\DIFlstapagada{DIFlst1}%
+\endgroup%
+\DIFdelend \DIFaddbegin \begingroup
+\DIFlstnova{DIFlst2}%
+\endgroup%
+\DIFaddend \fonte{Autor}
+"""
+        estrela = (r"""\DIFdelbegin %DIFDELCMD < \begin{listing*}[htbp]
+%DIFDELCMD < %%%
+\DIFdelend \DIFaddbegin \begin{listing}[h]
+\DIFaddend """ + comum + r"""\DIFdelbegin %DIFDELCMD < \end{listing*}
+%DIFDELCMD < %%%
+\DIFdelend \DIFaddbegin \end{listing}
+\DIFaddend
+""")
+        fim_que_fica = (r"""\DIFdelbegin %DIFDELCMD < \begin{listing}[htbp]
+%DIFDELCMD < %%%
+\DIFdelend """ + comum + "\\end{listing}\n")
+        for nome, lugar in (("listing*", estrela), ("fim que fica", fim_que_fica)):
+            with self.subTest(lugar=nome):
+                tex = ("\\documentclass{article}\n\\begin{document}\nTexto um.\n\n" + lugar
+                       + "Texto dois.\n\n\\DIFaddbegin "
+                       + LISTAGEM_NOVA.replace("code:a", "code:y").replace("DIFlst2", "DIFlst4")
+                       + "\\DIFaddend\\end{document}\n")
+                saida = md.movidas(tex, PICT)
+                self.assertIn("\\DIFmovida{velha}{listagem}{code:y}\\DIFlstapagada{DIFlst1}",
+                              saida)
+                self.assertIn("\\DIFmovida{nova}{listagem}{code:y}\\DIFlstnova{DIFlst4}",
+                              saida)
+                self.assertNotIn("\\DIFmovidalegenda", saida)
+                self.assertNotIn("\\DIFmovidafim", saida)
+
+    def test_texto_label_depois_de_uma_quebra_nao_e_rotulo(self):
+        # O float vivo perdeu o \label, e a legenda ficou com a quebra \\
+        # seguida da palavra label: não é o \label que casaria a listagem
+        # nova com a apagada code:b, longe dali.
+        vivo = r"""\begin{listing}[htbp]
+\caption{\DIFdelbegin %DIFDELCMD < \label{code:a}%%%
+\DIFdelend A\\label{code:b} O.}
+\begingroup
+\DIFlstnova{DIFlst2}%
+\endgroup%
+\end{listing}
+"""
+        tex = ("\\documentclass{article}\n\\begin{document}\nTexto um.\n\n" + vivo
+               + "Texto dois.\n\n\\clearpage\n\\DIFdelbegin "
+               + LISTAGEM_APAGADA.replace("code:a", "code:b")
+               + "\\DIFdelend Texto tres.\n\\end{document}\n")
+        self.assertEqual(md.movidas(tex, PICT), tex)
+
     def test_rotulo_com_caractere_ativo_fica_de_fora(self):
         tex = documento(figura_apagada("fig:a~b"), figura_nova("fig:a~b"))
         self.assertEqual(md.movidas(tex, PICT), tex)

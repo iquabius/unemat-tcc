@@ -50,22 +50,26 @@ casamento, que refaz a comparação.
 
 ## A movida
 
-- O par: a apagada e a nova do mesmo tipo com o mesmo `\label`
-  (`bin/movida-no-latexdiff.py:163` a `:179`). O rótulo está nos dois
-  `.tex`, mas o lado (apagada ou nova) e a marca que os filtros das
-  três deixam são da saída. O `.tex` confirmaria o rótulo, sem
-  dispensar a saída.
-- Se mudou de lugar (`vizinhos()`, `:265`): há texto fora dos blocos
+As linhas de `bin/movida-no-latexdiff.py` desta seção são as de
+2026-11-20; as das outras seções seguem o levantamento de 2026-11-17.
+
+- O par: a apagada e a nova do mesmo tipo com o mesmo `\label`, cada
+  uma o do lado dela (`bin/movida-no-latexdiff.py:191` a `:216`); o
+  lado (o código da versão velha ou o da nova) é o dos blocos da
+  saída. O rótulo está nos dois `.tex`, mas o lado (apagada ou nova) e
+  a marca que os filtros das três deixam são da saída. O `.tex`
+  confirmaria o rótulo, sem dispensar a saída.
+- Se mudou de lugar (`vizinhos()`, `:306`): há texto fora dos blocos
   mudados entre os dois floats. "Fora dos blocos mudados" é o
   alinhamento do latexdiff; só a saída.
-- A legenda no lugar velho (`LEGENDA`, `:130`): a forma em que o
+- A legenda no lugar velho (`LEGENDA`, `:139`): a forma em que o
   latexdiff parte o `\caption` entre o comentário e o grupo. Só a
   saída.
-- O lugar do `\DIFmovidafim` (`antes_do_texto()`, `:211`): uma posição
+- O lugar do `\DIFmovidafim` (`antes_do_texto()`, `:252`): uma posição
   da saída, depois do ¶ do `bin/marcar-quebras.py`, que só a saída
   tem.
 - O parágrafo novo (`paragrafo_novo()` e `lado_com_linha_em_branco()`,
-  `:229` e `:251`): se a versão nova tem uma linha em branco antes do
+  `:270` e `:292`): se a versão nova tem uma linha em branco antes do
   `\DIFdelbegin` ou depois do `\DIFdelend` do bloco que leva a
   ilustração. O fato está no `.tex` novo, mas no ponto em que a
   ilustração estava, que o novo não marca. O filtro já lê a versão nova,
@@ -74,8 +78,10 @@ casamento, que refaz a comparação.
   pelo texto vizinho, o terceiro casamento acima.
 - O lugar velho: o float está no `.tex` velho e se acha pelo
   `\label`, mas o que o filtro precisa dele é a posição na saída, onde
-  insere os comandos. Sem rótulo, o float não forma par
-  (`:171`), e o `.tex` não muda isso.
+  insere os comandos. A marca do float sem um `\label` só do lado não
+  forma par (`:209`), e o `.tex` não muda isso. Se o float sai inteiro,
+  com o `\begin` e o `\end` apagados e sem um float vivo por cima
+  (`:187`), também é a saída que diz.
 
 Quando a tarefa tcc-wcfo foi aberta, o código chamava `versao_nova` o
 que hoje é o `linhas_novas()` do módulo comum.

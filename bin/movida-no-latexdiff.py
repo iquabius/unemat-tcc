@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 # SPDX-FileCopyrightText: 2026 Josias Duarte Busiquia
 # SPDX-License-Identifier: MIT
-"""movida-no-latexdiff.py — dá a aba "movida" e, no lugar velho, a legenda
-numerada e o espaço de um float à ilustração que mudou de lugar.
+"""movida-no-latexdiff.py — dá a aba "movida" à ilustração que mudou de
+lugar e, no lugar velho que é um float apagado inteiro, a legenda
+numerada e o espaço de um float.
 
     latexdiff ... | bin/movida-no-latexdiff.py PICTUREENV >latexdiff.tex
 
@@ -26,34 +27,42 @@ de tmp/prototipos/2026-11-16-rotulo-movida/ do checkout principal, fora
 do git).
 
 O par é a ilustração apagada sem par e a nova sem par, do mesmo tipo,
-cujos floats levam o mesmo \\label, um só de cada lado. A ilustração se
-acha pela marca que o filtro dela deixa: o estilo DIFdelfigura=figura
-apagada ou DIFaddfigura=figura nova do tikzpicture, o \\DIFlstapagada ou
-o \\DIFlstnova da listagem, o \\DIFmolduradatabela com a cor
+que levam o mesmo rótulo, um só de cada lado. A ilustração se acha pela
+marca que o filtro dela deixa: o estilo DIFdelfigura=figura apagada ou
+DIFaddfigura=figura nova do tikzpicture, o \\DIFlstapagada ou o
+\\DIFlstnova da listagem, o \\DIFmolduradatabela com a cor
 DIFmolduraapagada ou DIFmolduranova da tabela. O float dela é o
 \\begin{figure}, {table} ou {listing} (com ou sem a estrela) mais
-próximo antes da marca cujo \\end vem depois dela, e o \\label é o único
-rótulo que há entre os dois; o float com duas marcas, sem \\label ou com
-dois rótulos diferentes fica de fora. Contam a marca que é código e o
-\\begin, o \\end e o \\label que são código ou código apagado (o
-comentário %DIFDELCMD < do latexdiff), fora de um comentário comum e de
-um trecho literal (o código em linha e os ambientes literais, como o
-minted e o verbatim, pela leitura do bin/saida_do_latexdiff.py); o
-rótulo vai num nome de \\label e de âncora, e só
-conta o que tem letras e algarismos ASCII e os sinais :._/+-. A apagada
-e a nova que o filtro delas mostra uma logo depois da outra, sem nada
-do texto de antes entre os dois floats, fora dos blocos que o latexdiff
-marca como mudados, não mudaram de lugar (a listagem do par que não
-se compara, a tabela trocada inteira, também com a frase ao lado
-reescrita) e ficam como estão. O filtro põe antes de cada marca do par o
-\\DIFmovida{velha}{tipo}{rótulo} ou o \\DIFmovida{nova}{tipo}{rótulo},
-que a MOLDURA do bin/figura-no-latexdiff.py define: a aba grava a página
-de cada lugar num \\label próprio (DIFmovida-velha-<rótulo> e
+próximo antes da marca cujo \\end vem depois dela. O rótulo é o do lado
+da marca, o da versão velha na apagada e o da nova na nova: o \\label do
+float, quando o float tem um só desse lado e a marca é a única dele
+desse lado; a marca do float sem \\label do lado, com dois rótulos
+diferentes, ou com outra marca do lado fica de fora. A legenda e o fim
+do lugar velho, abaixo, só entram quando a marca apagada é a de um float
+apagado inteiro: quando o float continua, com a ilustração trocada
+dentro dele, a legenda e o fim são do float vivo, e o filtro só troca as
+abas. São da versão velha o código e o código apagado (o comentário
+%DIFDELCMD < do latexdiff) fora de um bloco acrescentado, e da nova, o
+código fora de um bloco apagado. Contam a marca que é código, o \\begin
+e o \\end que são código ou código apagado, e o \\label cuja barra o TeX
+lê como comando, e não a segunda de um \\\\, fora de um comentário comum
+e de um trecho literal (o código em linha e os ambientes literais, como
+o minted e o verbatim, pela leitura do bin/saida_do_latexdiff.py); o
+rótulo vai num nome de \\label e de âncora, e só conta o que tem letras
+e algarismos ASCII e os sinais :._/+-. A apagada e a nova que o filtro
+delas mostra uma logo depois da outra, sem nada do texto de antes entre
+os dois floats, fora dos blocos que o latexdiff marca como mudados, não
+mudaram de lugar (a listagem do par que não se compara, a tabela trocada
+inteira, também com a frase ao lado reescrita) e ficam como estão. O
+filtro põe antes de cada marca do par o \\DIFmovida{velha}{tipo}{rótulo}
+ou o \\DIFmovida{nova}{tipo}{rótulo}, que a MOLDURA do
+bin/figura-no-latexdiff.py define: a aba grava a página de cada lugar
+num \\label próprio (DIFmovida-velha-<rótulo> e
 DIFmovida-nova-<rótulo>), e o \\DIFmovida lê a do outro lugar pelo
 \\getpagerefnumber do refcount; na primeira passada, sem o .aux, os dois
 lugares dizem "nesta p.".
 
-A ilustração apagada sai do float, e o latexdiff deixa o \\caption dela
+No float apagado inteiro, o latexdiff deixa o \\caption da ilustração
 num comentário e o texto da legenda num grupo solto, que emendava na
 última linha do parágrafo de antes, sem o "Código N –". No lugar velho,
 o filtro põe o \\DIFmovidalegenda{float}{rótulo} antes desse grupo, que
@@ -141,8 +150,9 @@ def quebras():
 
 def movidas(tex, picturenv):
     """O .tex com o \\DIFmovida antes da marca de cada ilustração movida
-    e o \\DIFmovidalegenda antes da legenda dela e o \\DIFmovidafim
-    depois do \\end do float no lugar velho; picturenv é a regex do
+    e, no lugar velho que é um float apagado inteiro, o
+    \\DIFmovidalegenda antes da legenda dela e o \\DIFmovidafim depois
+    do \\end do float; picturenv é a regex do
     PICTUREENV, que o bin/latexdiff-tcc.sh passa e a leitura do
     bin/saida_do_latexdiff.py dispensa."""
     leitura = sd.ler(tex)
@@ -157,8 +167,26 @@ def movidas(tex, picturenv):
         apagado que o latexdiff comenta com %DIFDELCMD <, só se apagado."""
         return not leitura.literal_em(k) and leitura.codigo(k, apagado=apagado)
 
+    def do_lado(k, velha):
+        """Se em k começa um comando da versão velha (velha) ou da nova: a
+        barra que o TeX lê como comando, e não a segunda de um \\\\; na
+        nova, no código que fica, fora de um bloco apagado; na velha, no
+        código ou no código apagado, fora de um bloco acrescentado."""
+        bloco = leitura.bloco_em(k)
+        contra = "add" if velha else "del"
+        return (leitura.comando(k, apagado=velha) and ativo(k, apagado=velha)
+                and (bloco is None or bloco.lado != contra))
+
     # (início, fim) de cada float, do \begin ao fim do \end
-    floats = [(a.inicio, a.fim) for a in leitura.ambientes(FLOAT)]
+    ambientes = leitura.ambientes(FLOAT)
+    floats = [(a.inicio, a.fim) for a in ambientes]
+    # Se cada float sai inteiro: o \begin e o \end são código apagado, e
+    # nenhum float vivo fica por cima dele, como o listing que entra no
+    # lugar de um listing*, cuja legenda e cujo lugar são os do vivo
+    vivos = [a for a in ambientes if not a.apagado]
+    apagados = {(a.inicio, a.fim): a.apagado and leitura.no_em(a.fim - 1).apagado
+                and not any(v.inicio < a.fim and a.inicio < v.fim for v in vivos)
+                for a in ambientes}
     por_float = {}
     for m in MARCA.finditer(tex, k0):
         if not ativo(m.start(), apagado=False):
@@ -166,23 +194,36 @@ def movidas(tex, picturenv):
         trecho = next(((a, b) for a, b in floats if a < m.start() < b), None)
         if trecho is not None:
             por_float.setdefault(trecho, []).append(m)
-    lados = {"velha": {}, "nova": {}}
+    # As marcas de cada lado (True, a apagada; False, a nova) por rótulo e tipo
+    lados = {True: {}, False: {}}
     for (a, b), ms in por_float.items():
-        rotulos = {r[1] for r in ROTULO.finditer(tex, a, b) if ativo(r.start())}
-        if len(ms) != 1 or len(rotulos) != 1:
-            continue
-        m = ms[0]
-        lado = "velha" if m["fdel"] or m["ldel"] or m["tdel"] else "nova"
-        lados[lado].setdefault((rotulos.pop(), tipo(m)), []).append(((a, b), m.start()))
+        # Cada marca casa pelo \label do float do lado dela, quando ele é
+        # um só e a marca é a única do lado. Cada uma leva o float cuja
+        # legenda e cujo fim são dela: o float apagado inteiro, ou None
+        # para a marca de um float que continua.
+        marcas = {True: [], False: []}
+        for m in ms:
+            marcas[bool(m["fdel"] or m["ldel"] or m["tdel"])].append(m)
+        for velha, do_lado_ms in marcas.items():
+            rotulos = {r[1] for r in ROTULO.finditer(tex, a, b) if do_lado(r.start(), velha)}
+            if len(do_lado_ms) == 1 and len(rotulos) == 1:
+                m = do_lado_ms[0]
+                lugar = (a, b) if apagados[(a, b)] else None
+                lados[velha].setdefault((rotulos.pop(), tipo(m)), []).append(
+                    ((a, b), m.start(), lugar))
     inicios = [a for a, _ in floats]
     insercoes = []
-    for (rotulo, tipo_), velhas in lados["velha"].items():
-        novas = lados["nova"].get((rotulo, tipo_), [])
+    for (rotulo, tipo_), velhas in lados[True].items():
+        novas = lados[False].get((rotulo, tipo_), [])
         if len(velhas) == len(novas) == 1 and not vizinhos(
                 leitura, velhas[0][0], novas[0][0]):
             insercoes += [(velhas[0][1], "\\DIFmovida{velha}{%s}{%s}" % (tipo_, rotulo)),
                           (novas[0][1], "\\DIFmovida{nova}{%s}{%s}" % (tipo_, rotulo))]
-            (a, b), _ = velhas[0]
+            lugar = velhas[0][2]
+            if lugar is None:
+                # Só a aba muda: a legenda e o lugar não são da marca.
+                continue
+            a, b = lugar
             legenda = next((m for m in LEGENDA.finditer(tex, a, b)
                             if ativo(m.start("grupo"), apagado=False)), None)
             if legenda:

@@ -133,9 +133,10 @@
 # "figura / movida / p/ a p. N" no lugar velho, "figura / movida / da
 # p. N" no novo, ou "figura / movida / nesta p." com os dois na mesma
 # página, cada aba com o link ao outro lugar (escolhas do autor em
-# 2026-11-16), e põe no lugar velho a legenda com o nome e o número do
-# novo e, depois da ilustração, o espaço de um float. Ele vem depois dos
-# três porque lê as marcas que eles deixam, e depois do
+# 2026-11-16), e, quando o lugar velho é um float apagado inteiro, põe
+# nele a legenda com o nome e o número do novo e, depois da ilustração,
+# o espaço de um float; no float que continua, só as abas mudam. Ele
+# vem depois dos três porque lê as marcas que eles deixam, e depois do
 # bin/marcar-quebras.py, cujo ¶ ele pula ao procurar a linha em branco
 # em volta do bloco apagado e ao pôr o espaço depois da ilustração; não
 # compila o .tex, e o \DIFmovida, o \DIFmovidalegenda e o \DIFmovidafim
