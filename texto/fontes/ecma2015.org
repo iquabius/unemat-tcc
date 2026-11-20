@@ -69,7 +69,7 @@
   2026-11-15), conferida nos arquivos de =texto/codigo/= fora do
   =vendor/= em 2026-11-15: nenhum tem =function= anônima, e o único
   =function*= é o =Effect.gen(function* () {...})= do
-  =cronometro-sequencial-effect.html=. As cópias de fonte usam declarações
+  =cronometro-sequencial-effect.ts=. As cópias de fonte usam declarações
   com nome (=cronometro-callbacks.js=) e o método abreviado
   (=success(response) {= no =callbacks-aninhados.js=).
 - Conferido: 2026-11-15.

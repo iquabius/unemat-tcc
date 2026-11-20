@@ -1240,6 +1240,9 @@ a \gls{orquestracao} mudar.
 É o do Código \ref{code:cronometro-callbacks}: os segundos contam desde que
 a tela abre, e o botão Zerar os leva de volta a zero
 \cite[p. 2]{meyerovich2009}.
+A tela dos quatro é a página do Código \ref{code:cronometro-pagina}, que
+carrega o código de um deles: de um modo para o outro, só muda o \texttt{src} do
+\texttt{<script>}.
 No Código \ref{code:cronometro-atribuicao}, por atribuição, o \emph{callback} do
 relógio soma um à variável \texttt{decorrido}, o do clique a zera, e os dois escrevem
 a tela.
@@ -1266,8 +1269,9 @@ registro ficaria.
 O \emph{callback} nomeado também se reconhece no \emph{stack trace} e nos pontos de
 parada da depuração \cite[p. 2]{gallaba2015}.
 No Código \ref{code:cronometro-mensagem}, por mensagem, o tique e o clique
-viram mensagens que uma função pura, \texttt{atualizar}, transforma no valor
-seguinte, e só a função \texttt{despachar} grava o valor e escreve a tela.
+viram mensagens que uma função pura, a \texttt{atualizar} do Código
+\ref{code:atualizar}, transforma no valor seguinte, e só a função
+\texttt{despachar} grava o valor e escreve a tela.
 A Figura \ref{fig:ciclo-mensagem} mostra esse ciclo: o tique e o clique em
 Zerar viram mensagens, a \texttt{atualizar} dá o valor seguinte, e a \texttt{despachar} o
 grava e escreve a tela, onde o próximo clique recomeça o ciclo.
@@ -1392,34 +1396,44 @@ outro princípio.
 O do Solid é uma forma de controle, que a seção \ref{sec:tecnologias} explica.
 
 \begin{listing}[htbp]
+\caption{\label{code:cronometro-pagina}A página dos quatro cronômetros da orquestração, com o código do Código~\ref{code:cronometro-atribuicao}.}
+\def\listagemalvo{code:cronometro-pagina}%
+\begin{minted}[]{html}
+<script type="importmap">
+  {
+    "imports": {
+      "effect": "https://esm.sh/effect@4.1.4",
+      "rxjs": "https://esm.sh/rxjs@7.8.2"
+    }
+  }
+</script>
+<script type="module" src="cronometro-atribuicao.js"></script>
+<div>Segundos: <span id="decorrido"></span></div>
+<button id="zerar">Zerar</button>
+\end{minted}
+\let\listagemalvo\undefined
+\fonte{adaptado de \textcite[p.~2]{meyerovich2009}.}
+\end{listing}
+
+\begin{listing}[htbp]
 \caption{\label{code:cronometro-atribuicao}O cronômetro do Código~\ref{code:cronometro-callbacks} adaptado à orquestração por atribuição.}
 \def\listagemalvo{code:cronometro-atribuicao}%
-\begin{minted}[]{html}
-<html>
-  <head>
-    <script type="module">
-      const botao = document.getElementById("zerar");
-      const caixa = document.getElementById("decorrido");
+\begin{minted}[]{typescript}
+const botao = document.getElementById("zerar")!;
+const caixa = document.getElementById("decorrido")!;
 
-      let decorrido = 0;
-      caixa.textContent = String(decorrido);
+let decorrido = 0;
+caixa.textContent = String(decorrido);
 
-      setInterval(() => {
-        decorrido = decorrido + 1;
-        caixa.textContent = String(decorrido);
-      }, 1000);
+setInterval(() => {
+  decorrido = decorrido + 1;
+  caixa.textContent = String(decorrido);
+}, 1000);
 
-      botao.addEventListener("click", () => {
-        decorrido = 0;
-        caixa.textContent = String(decorrido);
-      });
-    </script>
-  </head>
-  <body>
-    <div>Segundos: <span id="decorrido"></span></div>
-    <button id="zerar">Zerar</button>
-  </body>
-</html>
+botao.addEventListener("click", () => {
+  decorrido = 0;
+  caixa.textContent = String(decorrido);
+});
 \end{minted}
 \let\listagemalvo\undefined
 \fonte{adaptado de \textcite[p.~2]{meyerovich2009}.}
@@ -1428,84 +1442,73 @@ O do Solid é uma forma de controle, que a seção \ref{sec:tecnologias} explica
 \begin{listing}[htbp]
 \caption{\label{code:cronometro-sequencial-effect}O cronômetro do Código~\ref{code:cronometro-callbacks} adaptado à orquestração sequencial, com o Effect.}
 \def\listagemalvo{code:cronometro-sequencial-effect}%
-\begin{minted}[]{html}
-<html>
-  <head>
-    <script type="importmap">
-      { "imports": { "effect": "https://esm.sh/effect@4.1.4" } }
-    </script>
-    <script type="module">
-      import { Effect } from "effect";
-      const botao = document.getElementById("zerar");
-      const caixa = document.getElementById("decorrido");
+\begin{minted}[]{typescript}
+import { Effect } from "effect";
+const botao = document.getElementById("zerar")!;
+const caixa = document.getElementById("decorrido")!;
 
-      const clique = Effect.callback((resume) => {
-        const tratar = () => resume(Effect.void);
-        botao.addEventListener("click", tratar, { once: true });
-        return Effect.sync(() => botao.removeEventListener("click", tratar));
-      });
+const clique = Effect.callback((resume) => {
+  const tratar = () => resume(Effect.void);
+  botao.addEventListener("click", tratar, { once: true });
+  return Effect.sync(() => botao.removeEventListener("click", tratar));
+});
 
-      const cronometro = Effect.gen(function* () {
-        let decorrido = 0;
-        while (true) {
-          caixa.textContent = String(decorrido);
-          const evento = yield* Effect.race(
-            Effect.as(Effect.sleep("1 second"), "tique"),
-            Effect.as(clique, "zerar"),
-          );
-          decorrido = evento === "tique" ? decorrido + 1 : 0;
-        }
-      });
+const cronometro = Effect.gen(function* () {
+  let decorrido = 0;
+  while (true) {
+    caixa.textContent = String(decorrido);
+    const evento = yield* Effect.race(
+      Effect.as(Effect.sleep("1 second"), "tique"),
+      Effect.as(clique, "zerar"),
+    );
+    decorrido = evento === "tique" ? decorrido + 1 : 0;
+  }
+});
 
-      Effect.runFork(cronometro);
-    </script>
-  </head>
-  <body>
-    <div>Segundos: <span id="decorrido"></span></div>
-    <button id="zerar">Zerar</button>
-  </body>
-</html>
+Effect.runFork(cronometro);
 \end{minted}
 \let\listagemalvo\undefined
 \fonte{adaptado de \textcite[p.~2]{meyerovich2009}.}
 \end{listing}
 
 \begin{listing}[htbp]
+\caption{\label{code:atualizar}A \texttt{atualizar}, que os Códigos~\ref{code:cronometro-mensagem} e~\ref{code:cronometro-acumulacao} importam.}
+\def\listagemalvo{code:atualizar}%
+\begin{minted}[]{typescript}
+// modulo/atualizar.ts
+export type Mensagem = { tipo: "tique" } | { tipo: "zerar" };
+
+export function atualizar(decorrido: number, mensagem: Mensagem): number {
+  switch (mensagem.tipo) {
+    case "tique":
+      return decorrido + 1;
+    case "zerar":
+      return 0;
+  }
+}
+\end{minted}
+\let\listagemalvo\undefined
+\fonte{elaborado pelo autor.}
+\end{listing}
+
+\begin{listing}[htbp]
 \caption{\label{code:cronometro-mensagem}O cronômetro do Código~\ref{code:cronometro-callbacks} adaptado à orquestração por mensagem.}
 \def\listagemalvo{code:cronometro-mensagem}%
-\begin{minted}[]{html}
-<html>
-  <head>
-    <script type="module">
-      const botao = document.getElementById("zerar");
-      const caixa = document.getElementById("decorrido");
+\begin{minted}[]{typescript}
+import { atualizar, type Mensagem } from "./modulo/atualizar.js";
+const botao = document.getElementById("zerar")!;
+const caixa = document.getElementById("decorrido")!;
 
-      function atualizar(decorrido, mensagem) {
-        switch (mensagem.tipo) {
-          case "tique":
-            return decorrido + 1;
-          case "zerar":
-            return 0;
-        }
-      }
+let decorrido = 0;
+caixa.textContent = String(decorrido);
 
-      let decorrido = 0;
-      caixa.textContent = String(decorrido);
+function despachar(mensagem: Mensagem) {
+  decorrido = atualizar(decorrido, mensagem);
+  caixa.textContent = String(decorrido);
+}
 
-      function despachar(mensagem) {
-        decorrido = atualizar(decorrido, mensagem);
-        caixa.textContent = String(decorrido);
-      }
-
-      setInterval(() => despachar({ tipo: "tique" }), 1000);
-      botao.addEventListener("click", () => despachar({ tipo: "zerar" }));
-    </script>
-  </head>
-  <body>
-    <div>Segundos: <span id="decorrido"></span></div>
-    <button id="zerar">Zerar</button>
-  </body>
-</html>
+setInterval(() => despachar({ tipo: "tique" }), 1000);
+botao.addEventListener("click", () => despachar({ tipo: "zerar" }));
 \end{minted}
 \let\listagemalvo\undefined
 \fonte{adaptado de \textcite[p.~2]{meyerovich2009}.}
@@ -1514,41 +1517,20 @@ O do Solid é uma forma de controle, que a seção \ref{sec:tecnologias} explica
 \begin{listing}[htbp]
 \caption{\label{code:cronometro-acumulacao}O cronômetro do Código~\ref{code:cronometro-callbacks} adaptado à orquestração por acumulação, com o RxJS.}
 \def\listagemalvo{code:cronometro-acumulacao}%
-\begin{minted}[]{html}
-<html>
-  <head>
-    <script type="importmap">
-      { "imports": { "rxjs": "https://esm.sh/rxjs@7.8.2" } }
-    </script>
-    <script type="module">
-      import { fromEvent, interval, map, merge, scan, startWith } from "rxjs";
-      const botao = document.getElementById("zerar");
-      const caixa = document.getElementById("decorrido");
+\begin{minted}[]{typescript}
+import { fromEvent, interval, map, merge, scan, startWith } from "rxjs";
+import { atualizar, type Mensagem } from "./modulo/atualizar.js";
+const botao = document.getElementById("zerar")!;
+const caixa = document.getElementById("decorrido")!;
 
-      function atualizar(decorrido, mensagem) {
-        switch (mensagem.tipo) {
-          case "tique":
-            return decorrido + 1;
-          case "zerar":
-            return 0;
-        }
-      }
-
-      merge(
-        interval(1000).pipe(map(() => ({ tipo: "tique" }))),
-        fromEvent(botao, "click").pipe(map(() => ({ tipo: "zerar" }))),
-      )
-        .pipe(scan(atualizar, 0), startWith(0))
-        .subscribe((decorrido) => {
-          caixa.textContent = String(decorrido);
-        });
-    </script>
-  </head>
-  <body>
-    <div>Segundos: <span id="decorrido"></span></div>
-    <button id="zerar">Zerar</button>
-  </body>
-</html>
+merge(
+  interval(1000).pipe(map((): Mensagem => ({ tipo: "tique" }))),
+  fromEvent(botao, "click").pipe(map((): Mensagem => ({ tipo: "zerar" }))),
+)
+  .pipe(scan(atualizar, 0), startWith(0))
+  .subscribe((decorrido) => {
+    caixa.textContent = String(decorrido);
+  });
 \end{minted}
 \let\listagemalvo\undefined
 \fonte{adaptado de \textcite[p.~2]{meyerovich2009}.}

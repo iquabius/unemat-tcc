@@ -57,7 +57,7 @@ a ausência do `toSorted`, ela não foi conferida.
 |---|---|---|
 | seta, `const`/`let`, módulos | 6.ª (2015) | quase todo arquivo; `texto/codigo/precos-map.ts` |
 | `class` | 6.ª (2015) | as implementações do Lit e do Web Component |
-| geradores (`function*`, `yield*`) | 6.ª (2015) | só `texto/codigo/cronometro-sequencial-effect.html` |
+| geradores (`function*`, `yield*`) | 6.ª (2015) | só `texto/codigo/cronometro-sequencial-effect.ts` |
 | `map`, `filter`, `reduce` de *Array* | 5.ª (2009) | `texto/codigo/precos-map.ts` e as implementações |
 | `sort` | 1.ª (1997), estável desde a 10.ª (2019) | `interfaces-graficas/capturar.mts`; `texto/codigo/precos-ordenados.ts`, desde 2026-11-16 |
 | `async`/`await` | 8.ª (2017) | só nas implementações e nos scripts |
