@@ -17,48 +17,45 @@
   antes dos 300 ms, mostrou "Fluminense" e continuou assim depois de a
   resposta de "f" vencer; com o mergeMap no lugar do switchMap, a de "f"
   chegou depois e trocou a lista por "Flamengo, Fluminense, Fortaleza".
+  A página aparece sem as tags <html>, <head> e <body>, que o HTML deixa
+  omitir (decisão do autor de 2026-11-19); assim, em 2026-11-19, no
+  Chromium do app, "flu" digitado deu "Fluminense", sem erro no console.
 -->
 <!-- #region listagem -->
-<html>
-  <head>
-    <script type="importmap">
-      { "imports": { "rxjs": "https://esm.sh/rxjs@7.8.2" } }
-    </script>
-    <script type="module">
-      import {
-        debounceTime,
-        distinctUntilChanged,
-        fromEvent,
-        map,
-        switchMap,
-        timer,
-      } from "rxjs";
-      const campo = document.getElementById("termo");
-      const lista = document.getElementById("times");
-      const TIMES = ["Flamengo", "Fluminense", "Fortaleza", "Santos"];
+<script type="importmap">
+  { "imports": { "rxjs": "https://esm.sh/rxjs@7.8.2" } }
+</script>
+<script type="module">
+  import {
+    debounceTime,
+    distinctUntilChanged,
+    fromEvent,
+    map,
+    switchMap,
+    timer,
+  } from "rxjs";
+  const campo = document.getElementById("termo");
+  const lista = document.getElementById("times");
+  const TIMES = ["Flamengo", "Fluminense", "Fortaleza", "Santos"];
 
-      function buscar(termo) {
-        const nomes = TIMES.filter((nome) =>
-          nome.toLowerCase().startsWith(termo.toLowerCase()),
-        );
-        return timer(Math.random() * 1000).pipe(map(() => nomes));
-      }
+  function buscar(termo) {
+    const nomes = TIMES.filter((nome) =>
+      nome.toLowerCase().startsWith(termo.toLowerCase()),
+    );
+    return timer(Math.random() * 1000).pipe(map(() => nomes));
+  }
 
-      fromEvent(campo, "input")
-        .pipe(
-          map(() => campo.value),
-          distinctUntilChanged(),
-          debounceTime(300),
-          switchMap((termo) => buscar(termo)),
-        )
-        .subscribe((nomes) => {
-          lista.textContent = nomes.join(", ");
-        });
-    </script>
-  </head>
-  <body>
-    <input id="termo" />
-    <div>Times: <span id="times"></span></div>
-  </body>
-</html>
+  fromEvent(campo, "input")
+    .pipe(
+      map(() => campo.value),
+      distinctUntilChanged(),
+      debounceTime(300),
+      switchMap((termo) => buscar(termo)),
+    )
+    .subscribe((nomes) => {
+      lista.textContent = nomes.join(", ");
+    });
+</script>
+<input id="termo" />
+<div>Times: <span id="times"></span></div>
 <!-- #endregion listagem -->

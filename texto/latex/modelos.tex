@@ -369,30 +369,24 @@ estado seguinte como função do evento.
 \caption{\label{code:cronometro-sequencial}O cronômetro de parar e retomar na orquestração sequencial, com a StreamAsync.}
 \def\listagemalvo{code:cronometro-sequencial}%
 \begin{minted}[]{html}
-<html>
-  <head>
-    <script src="vendor/streamasync.js"></script>
-    <script src="vendor/domevents.js"></script>
-    <script type="module">
-      let decorrido = 0;
-      while (true) {
-        for await (const e of stream(
-          { interval: 1000 },
-          { dom: "#parar", event: "click", hint: "parar" },
-        )) {
-          if (e.hint == "parar") break;
-          document.getElementById("decorrido").innerText = decorrido++;
-        }
-        await stream({ dom: "#iniciar", event: "click" }).next();
-      }
-    </script>
-  </head>
-  <body>
-    <div>Segundos: <span id="decorrido"></span></div>
-    <button id="parar">&#9632;</button>
-    <button id="iniciar">&#9658;</button>
-  </body>
-</html>
+<script src="vendor/streamasync.js"></script>
+<script src="vendor/domevents.js"></script>
+<script type="module">
+  let decorrido = 0;
+  while (true) {
+    for await (const e of stream(
+      { interval: 1000 },
+      { dom: "#parar", event: "click", hint: "parar" },
+    )) {
+      if (e.hint == "parar") break;
+      document.getElementById("decorrido").innerText = decorrido++;
+    }
+    await stream({ dom: "#iniciar", event: "click" }).next();
+  }
+</script>
+<div>Segundos: <span id="decorrido"></span></div>
+<button id="parar">&#9632;</button>
+<button id="iniciar">&#9658;</button>
 \end{minted}
 \let\listagemalvo\undefined
 \fonte{adaptado de \textcite[p.~9]{grolaux2026}.}
@@ -1004,27 +998,17 @@ function Cronometro() {
 \caption{\label{code:cronometro-flapjax}O cronômetro do Código~\ref{code:cronometro-solid} em Flapjax, com a página inteira.}
 \def\listagemalvo{code:cronometro-flapjax}%
 \begin{minted}[]{html}
-<html>
-  <head>
-    <script src="vendor/flapjax-2.1.js"></script>
-    <script type="module">
-      var agoraB = timerB(1000);
-      var inicioB = $E("zerar", "click")
-        .snapshotE(agoraB)
-        .startsWith(agoraB.valueNow());
-      var decorridoB = liftB(
-        (agora, inicio) => agora - inicio,
-        agoraB,
-        inicioB,
-      );
-      insertValueB(decorridoB, "decorrido", "innerHTML");
-    </script>
-  </head>
-  <body>
-    <div id="decorrido"></div>
-    <input id="zerar" type="button" value="Zerar" />
-  </body>
-</html>
+<script src="vendor/flapjax-2.1.js"></script>
+<script type="module">
+  var agoraB = timerB(1000);
+  var inicioB = $E("zerar", "click")
+    .snapshotE(agoraB)
+    .startsWith(agoraB.valueNow());
+  var decorridoB = liftB((agora, inicio) => agora - inicio, agoraB, inicioB);
+  insertValueB(decorridoB, "decorrido", "innerHTML");
+</script>
+<div id="decorrido"></div>
+<input id="zerar" type="button" value="Zerar" />
 \end{minted}
 \let\listagemalvo\undefined
 \fonte{adaptado de \textcite[p.~3]{meyerovich2009}.}
@@ -1639,48 +1623,42 @@ mudam o tempo.
 \caption{\label{code:filtro-combinacao}Um filtro de times com a espera depois da última tecla e o cancelamento da busca anterior, em RxJS.}
 \def\listagemalvo{code:filtro-combinacao}%
 \begin{minted}[]{html}
-<html>
-  <head>
-    <script type="importmap">
-      { "imports": { "rxjs": "https://esm.sh/rxjs@7.8.2" } }
-    </script>
-    <script type="module">
-      import {
-        debounceTime,
-        distinctUntilChanged,
-        fromEvent,
-        map,
-        switchMap,
-        timer,
-      } from "rxjs";
-      const campo = document.getElementById("termo");
-      const lista = document.getElementById("times");
-      const TIMES = ["Flamengo", "Fluminense", "Fortaleza", "Santos"];
+<script type="importmap">
+  { "imports": { "rxjs": "https://esm.sh/rxjs@7.8.2" } }
+</script>
+<script type="module">
+  import {
+    debounceTime,
+    distinctUntilChanged,
+    fromEvent,
+    map,
+    switchMap,
+    timer,
+  } from "rxjs";
+  const campo = document.getElementById("termo");
+  const lista = document.getElementById("times");
+  const TIMES = ["Flamengo", "Fluminense", "Fortaleza", "Santos"];
 
-      function buscar(termo) {
-        const nomes = TIMES.filter((nome) =>
-          nome.toLowerCase().startsWith(termo.toLowerCase()),
-        );
-        return timer(Math.random() * 1000).pipe(map(() => nomes));
-      }
+  function buscar(termo) {
+    const nomes = TIMES.filter((nome) =>
+      nome.toLowerCase().startsWith(termo.toLowerCase()),
+    );
+    return timer(Math.random() * 1000).pipe(map(() => nomes));
+  }
 
-      fromEvent(campo, "input")
-        .pipe(
-          map(() => campo.value),
-          distinctUntilChanged(),
-          debounceTime(300),
-          switchMap((termo) => buscar(termo)),
-        )
-        .subscribe((nomes) => {
-          lista.textContent = nomes.join(", ");
-        });
-    </script>
-  </head>
-  <body>
-    <input id="termo" />
-    <div>Times: <span id="times"></span></div>
-  </body>
-</html>
+  fromEvent(campo, "input")
+    .pipe(
+      map(() => campo.value),
+      distinctUntilChanged(),
+      debounceTime(300),
+      switchMap((termo) => buscar(termo)),
+    )
+    .subscribe((nomes) => {
+      lista.textContent = nomes.join(", ");
+    });
+</script>
+<input id="termo" />
+<div>Times: <span id="times"></span></div>
 \end{minted}
 \let\listagemalvo\undefined
 \fonte{adaptado de \textcite[p.~72-73]{meijer2012}.}

@@ -77,15 +77,20 @@ rótulo da linha começa por `linha-`.
 
 ## A página HTML
 
-- A página aparece inteira (`<html>`, `<head>`, `<body>`) quando a tela
-  precisa ficar à vista ou a biblioteca não é módulo: os elementos que o
-  código usa se acham pelo id na própria página, pelo `getElementById`
-  ou pelo id passado à biblioteca (o `$E("zerar", "click")` do Flapjax),
-  e não por declarações fora da listagem.
-- O código vai num `<script type="module">` no `<head>`, que o navegador
-  só roda depois de ler o `<body>`, e não numa função `loader()` chamada
-  pelo `onload` do `<body>`, sempre que der (decisão do autor de
-  2026-11-14).
+- A página aparece quando a tela precisa ficar à vista ou a biblioteca
+  não é módulo: os scripts e os elementos, sem as tags `<html>`, `<head>`
+  e `<body>`, que o HTML deixa omitir (decisão do autor de 2026-11-19).
+  Os elementos que o código usa se acham pelo id na própria página, pelo
+  `getElementById` ou pelo id passado à biblioteca (o
+  `$E("zerar", "click")` do Flapjax), e não por declarações fora da
+  listagem.
+- A ordem é o `importmap`, os `<script src>`, o código e os elementos.
+  O código vai num `<script type="module">`, que o navegador só roda
+  depois de ler a página, e não numa função `loader()` chamada pelo
+  `onload` do `<body>`, sempre que der (decisão do autor de 2026-11-14).
+  O `importmap` vem antes do primeiro módulo que usa os nomes dele:
+  depois, o navegador recusa o `import` ("Failed to resolve module
+  specifier"), como num teste de 2026-11-19 no Chromium do app.
 - A biblioteca que é módulo entra pelo `importmap`, com a versão fixa no
   endereço (`https://esm.sh/rxjs@7.8.2`, `https://esm.sh/effect@4.1.4`).
   A que não é módulo, como o Flapjax e a StreamAsync, entra por
