@@ -53,10 +53,13 @@ gráfica" (é do código, não da tela)
 O que se lê no código-fonte de uma implementação, como uma palavra, um
 operador ou uma chamada, e em que aparece uma diferença entre duas
 notações. A análise atribui cada diferença a uma DC pelo sinal escrito e
-diz se ele está na coordenação, na montagem da tela ou na ligação entre
-as duas (ADR 0021).
+diz em que balde ele está: na orquestração, na propagação, na montagem da
+tela ou no modelo de componente. O lugar mostra onde a causa está escrita,
+e o contraste nos dois passos, do Web Component ao Lit e do Lit ao React,
+decide a causa; a discordância entre os dois se declara (ADR 0021).
 _Avoid_: sinal para o *signal* do Solid e do Web Component com *signals*
-(a abstração); impressão de leitura sem o trecho que a mostra
+(a abstração); impressão de leitura sem o trecho que a mostra; a ligação
+entre a coordenação e a montagem como balde
 
 **Montagem da tela**:
 A parte da notação que escreve quais elementos a tela tem, em que
@@ -64,9 +67,11 @@ hierarquia e com que textos: HTML num texto, com `createElement` nas
 partes repetidas (Web Component e Web Component com *signals*), JSX
 (React, Solid), *template* `html`, com `map` nas partes repetidas
 (Lit). O Lit e o React diferem nela dentro do mesmo modelo de
-programação. A análise aponta, em cada DC,
-se a diferença está na coordenação, na montagem da tela ou na ligação
-entre as duas (ADR 0021). Não inclui a aparência: a montagem diz quais
+programação. É um dos quatro baldes em que a análise situa o sinal
+escrito, ao lado da orquestração, da propagação e do modelo de componente
+(ADR 0021). Na linha da tela, a tag é montagem, o buraco que lê o estado
+é propagação, e a condição que decide que elementos existem também; a
+tag dentro dela e a lista constante são montagem. Não inclui a aparência: a montagem diz quais
 elementos há, e o *layout*, onde eles ficam (ADR 0041).
 _Avoid_: estrutura da tela como notação à parte; sintaxe da tela; marcação
 (não cobre `createElement` nem Compose); *layout* para a montagem (no
@@ -161,9 +166,9 @@ combinação de fluxos de eventos e o gerenciamento de estado. Nas fontes de
 interface gráfica, coordenar cobre os eventos (Meijer, 2012, p. 67;
 Bainomugisha et al., 2013, p. 52:2) e os efeitos sobre o estado (Edwards,
 2009, p. 925); juntar os dois e dividi-los em dois eixos é do trabalho. A
-montagem da tela fica fora dela:
-a análise aponta se uma diferença está na coordenação, na montagem da
-tela ou na ligação entre as duas.
+montagem da tela fica fora dela. A coordenação é o tema, e não um balde
+do sinal escrito: os quatro baldes são a orquestração, a propagação, a
+montagem da tela e o modelo de componente (ADR 0021).
 _Avoid_: coordenação para a montagem da tela; coordenação de eventos
 (coordenar cobre também o estado, Edwards, 2009); orquestração para a
 coordenação (a orquestração é um eixo do modelo de programação);
@@ -814,9 +819,10 @@ tecnologia, como a re-renderização (é parte do modelo de programação)
 A forma com que uma tecnologia define um componente da tela: no Web
 Component, uma classe que estende `HTMLElement`, com os métodos que o
 navegador chama ao pôr e tirar o elemento da tela; no React, uma função
-que recebe as propriedades e devolve a tela. Muda no passo do Web
-Component ao React junto com a propagação, e a análise separa as duas
-mudanças pelo sinal escrito.
+que recebe as propriedades e devolve a tela. Muda no passo do Lit ao
+React, de uma classe a uma função, e é um dos quatro baldes em que a
+análise situa o sinal escrito (ADR 0021). Leva também a forma de alterar
+o estado do componente: o *setter* contra a atribuição a um campo.
 _Avoid_: modelo de programação para o modelo de componente (o Lit e o
 Web Component usam classes em modelos de programação diferentes);
 "modelo" sozinho; arquitetura de componentes

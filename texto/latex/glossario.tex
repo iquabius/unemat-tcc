@@ -53,7 +53,7 @@
 
 \newglossaryentry{modelo-compon}{name={modelo de componente}, sort={modelo de componente},
   text={modelo de componente}, plural={modelos de componente},
-  description={Forma que o componente da tela tem no código de uma tecnologia: no Web Component, uma classe que estende \texttt{HTMLElement}, cujos métodos o navegador chama; no React, uma função que recebe as propriedades e devolve a tela. Muda junto com a propagação no passo do Web Component ao React, e a análise separa as duas mudanças pelo sinal escrito.}}
+  description={Forma que o componente da tela tem no código de uma tecnologia: no Web Component, uma classe que estende \texttt{HTMLElement}, cujos métodos o navegador chama; no React, uma função que recebe as propriedades e devolve a tela. Muda no passo do Lit ao React, de uma classe a uma função, e é uma das quatro partes da notação em que a análise situa o sinal escrito.}}
 
 \newglossaryentry{modelo-comput}{name={modelo de computação}, sort={modelo de computacao},
   text={modelo de computação}, plural={modelos de computação},
@@ -101,7 +101,7 @@
 
 \newglossaryentry{sinal-escrito}{name={sinal escrito}, sort={sinal escrito},
   text={sinal escrito}, plural={sinais escritos},
-  description={O que se lê no código-fonte de uma implementação, como uma palavra, um operador ou uma chamada, e em que aparece uma diferença entre duas notações. A análise usa o sinal escrito para dizer de qual mudança a diferença vem e se ela está na coordenação, na montagem da tela ou na ligação entre as duas; o termo não se refere ao \emph{signal}, abstração de algumas tecnologias.}}
+  description={O que se lê no código-fonte de uma implementação, como uma palavra, um operador ou uma chamada, e em que aparece uma diferença entre duas notações. A análise diz em que parte da notação está o sinal: na orquestração, na propagação, na montagem da tela ou no modelo de componente; o lugar mostra onde a causa está escrita, e o contraste entre os passos do Web Component ao Lit e do Lit ao React decide a causa. O termo não se refere ao \emph{signal}, abstração de algumas tecnologias.}}
 
 \newglossaryentry{tecnologia}{name={tecnologia}, sort={tecnologia},
   text={tecnologia}, plural={tecnologias},

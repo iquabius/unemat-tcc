@@ -278,10 +278,22 @@ em \gls{html} num texto, e só as partes que o estado repete ou põe e tira da
 tela se montam elemento a elemento, com \texttt{createElement}.
 No Lit, a tela inteira se monta pelo \emph{template}, e, no React e no Solid, em
 JSX.
+
 O \emph{\gls{sinal-escrito}} é o que se lê no código-fonte, como uma palavra, um
 operador ou uma chamada.
-A análise atribui cada diferença por esse sinal: se ele está na
-\gls{coordenacao}, na \gls{montagem} da tela ou na ligação entre as duas.
+Em cada diferença, a análise diz em que parte da \gls{notacao} está o sinal:
+na \gls{orquestracao}, na \gls{propagacao}, na \gls{montagem} da tela ou
+no \gls{modelo-compon}.
+O lugar do sinal mostra onde a causa está escrita, e o contraste entre os dois
+passos do Web Component ao React decide a causa.
+A diferença que aparece no passo ao Lit e fica no React vai ao
+\gls{modelo-prog}, e a que aparece só no passo do Lit ao React, à
+\gls{tecnologia}.
+A que aparece no passo ao Lit e some ou se inverte no React não vai a nenhum
+dos dois, e a análise diz por quê.
+Quando o lugar e o contraste discordam, a análise declara a discordância.
+Se o Lit sair da segunda \gls{rodada} pelo corte, essa \gls{rodada}
+atribui só pelo lugar do sinal.
 
 O Web Component entra no \gls{nucleo} como o extremo imperativo controlado,
 sem biblioteca, e não como o representante do que se usa na prática.
@@ -665,8 +677,8 @@ Seguem as 14 \glspl{dc}, cada uma em poucas linhas, que citam as linhas da
 listagem em vez de repetir o trecho, com “sem diferença” quando os
 \glspl{modelo-prog} não diferem nela.
 Em cada \gls{dc}, a análise aponta a \gls{exigencia} em que a diferença
-aparece e se ela está na \gls{coordenacao}, na \gls{montagem} da tela ou
-na ligação entre as duas.
+aparece, a parte da \gls{notacao} em que está o \gls{sinal-escrito} e o
+passo que a trouxe.
 Na mesma seção ficam as \glspl{rodada} da interface: a segunda, com a saída
 do \texttt{git diff} de cada mudança, e, no Login e no Placar ao Vivo, a terceira,
 com os seis passos e as duas leituras sem código novo.
@@ -812,8 +824,9 @@ React, e o \gls{perfil} dele generaliza a partir delas.
 Os passos também isolam pouco: o do Web Component ao Lit muda também a
 \gls{montagem} das partes repetidas e, na Planilha, a alteração do estado,
 do lugar à cópia.
-A análise separa pelo \gls{sinal-escrito} na \gls{notacao} o que vem de
-cada mudança.
+Ali o contraste entre os dois passos não separa as mudanças, porque o React
+mantém as duas, e a análise as separa só pelo lugar do \gls{sinal-escrito}
+na \gls{notacao}.
 Atribuir as diferenças aos passos supõe que eles se somam, o que só o quadrado
 do React, do Solid e dos dois com RxJS testa, na terceira \gls{rodada}.
 \subsection{As dimensões}
