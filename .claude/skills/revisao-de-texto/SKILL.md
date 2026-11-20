@@ -50,9 +50,10 @@ Evince estão só no host: tudo que os usa vai por `distrobox-host-exec`.
    que entrou, sem reiniciar (a saída diz "BASE agora é <sha>"); o commit
    do `.org` de um capítulo sem o `.tex` dele deixa a marca, e a saída
    avisa. Para mostrar a passada inteira depois do commit, pare-o e inicie
-   de novo com um sha (`bin/latexdiff-ao-vivo.sh . <sha>`), cuja BASE fica
-   parada (o nome de um ramo acompanha a ponta dele, como HEAD acompanha
-   os commits); dois ao mesmo tempo escreveriam no mesmo `texto/pdf/ao-vivo/`.
+   de novo com o sha de antes dela (`bin/latexdiff-ao-vivo.sh . <sha>`),
+   cuja BASE fica parada (o nome de um ramo acompanha a ponta dele, como
+   HEAD acompanha os commits); dois ao mesmo tempo escreveriam no mesmo
+   `texto/pdf/ao-vivo/`.
    Parar: `distrobox-host-exec pkill -f '[b]in/latexdiff-ao-vivo.sh'`, num
    comando sozinho. Os colchetes evitam que o padrão case com o próprio
    `pkill`, mas o container vê os processos do host e vice-versa: se a
