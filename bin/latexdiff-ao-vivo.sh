@@ -14,6 +14,8 @@
 #          fica parado e mostra o trabalho de um bloco, tarefa ou branch
 #          inteiros.
 #   parar: Ctrl-C, ou de outro terminal: pkill -f '[b]in/latexdiff-ao-vivo.sh'
+#          (no meio de uma compilação, o script sai quando ela termina, e
+#          até lá a instância nova sai com 1)
 #   PDF:   REPO/texto/pdf/ao-vivo/latexdiff-ao-vivo.pdf, aberto no Evince
 #   VIEW=none latexdiff-ao-vivo.sh  não abre o Evince (abra o PDF à mão)
 #   SEGUIR=none latexdiff-ao-vivo.sh  não leva o Evince à edição
@@ -91,37 +93,101 @@ MOTOR=lualatex
 PDF=$OUT/$JOB.pdf
 ANTERIOR=$OUT/$JOB.tex.anterior  # o .tex do último PDF bom, para linha_nova()
 SALTOU=$OUT/saltou  # o gancho já pediu o salto nesta compilação
-BOM=$OUT/bom  # o PDF de antes da compilação, para devolver_bom()
+# O PDF de antes da compilação, com o .synctex.gz, para devolver_bom().
+# A pasta existe só enquanto a volta dele está pendente: o compilar() a
+# publica inteira (por mv) antes do latexmk, e ela sai no fim sem erro e
+# depois da volta. O nome não é o bom/ das versões de antes do script, que
+# ficava depois de toda compilação.
+BOM=$OUT/bom-guardado
+
+tirar_bom() {
+  # Tira bom-guardado/ de uma vez, por mv: o kill -9 no meio do rm -rf
+  # deixaria a pasta sem o PDF, e a volta leria nela que não havia PDF
+  # antes da compilação e tiraria do Evince o PDF bom. Sai com 1 só quando
+  # a pasta fica; o bom-guardado.velho/ que não sai, a vez seguinte tira.
+  rm -rf "$BOM.velho" && mv "$BOM" "$BOM.velho" || return 1
+  rm -rf "$BOM.velho" || true
+}
 
 devolver_bom() {
-  # Devolve ao Evince o PDF de antes da compilação, guardado em bom/ com o
-  # .synctex.gz. O par volta inteiro, também com o PDF igual (o gancho pode
-  # ter trocado o .synctex.gz e falhado no PDF); sem o .synctex.gz em bom/,
-  # sai o da passada, que não é o do PDF de antes, e sem PDF em bom/ (não
-  # havia PDF antes), sai o da passada. O salto atrasado do gancho não sai
-  # sobre o PDF de antes. Sai com 1 se uma cópia falha.
-  rm -f "$SALTOU"
+  # Devolve ao Evince o PDF de antes da compilação, guardado em
+  # bom-guardado/ com o .synctex.gz. O par volta inteiro, também com o PDF
+  # igual (o gancho pode ter trocado o .synctex.gz e falhado no PDF); sem o
+  # .synctex.gz guardado, sai o da passada, que não é o do PDF de antes, e
+  # sem PDF guardado (não havia PDF antes), sai o da passada. O salto
+  # atrasado do gancho não sai sobre o PDF de antes. Sai com 1 se uma cópia
+  # ou uma remoção falha, e então a pasta fica, para a volta se tentar de
+  # novo.
+  rm -f "$SALTOU" || return 1
   if [ ! -f "$BOM/$JOB.pdf" ]; then
-    rm -f "$PDF" "$OUT/$JOB.synctex.gz"
-    return
-  fi
-  if [ -f "$BOM/$JOB.synctex.gz" ]; then
-    cp -p "$BOM/$JOB.synctex.gz" "$OUT/$JOB.synctex.gz" || return 1
+    rm -f "$PDF" "$OUT/$JOB.synctex.gz" || return 1
   else
-    rm -f "$OUT/$JOB.synctex.gz"
+    if [ -f "$BOM/$JOB.synctex.gz" ]; then
+      cp -p "$BOM/$JOB.synctex.gz" "$OUT/$JOB.synctex.gz" || return 1
+    else
+      rm -f "$OUT/$JOB.synctex.gz" || return 1
+    fi
+    cmp -s "$BOM/$JOB.pdf" "$PDF" ||
+      { cp -p "$BOM/$JOB.pdf" "$PDF.tmp" && mv "$PDF.tmp" "$PDF"; } || return 1
   fi
-  cmp -s "$BOM/$JOB.pdf" "$PDF" ||
-    { cp -p "$BOM/$JOB.pdf" "$PDF.tmp" && mv "$PDF.tmp" "$PDF"; }
+  tirar_bom
+}
+
+# O Ctrl-C ou o TERM que para uma compilação depois de uma passada deixaria
+# no Evince o PDF dela, com a bibliografia de antes se o biber ainda ia
+# rodar, e a próxima compilação o guardaria como o último bom. Com a volta
+# pendente (bom-guardado/ existe), a saída do script (trap EXIT, abaixo),
+# a partida seguinte, que cobre o kill -9 ao grupo, e o começo de cada
+# compilação devolvem o PDF de antes. Com o trap de INT e TERM, o bash que recebe o
+# TERM espera o latexmk terminar, e o PDF de antes volta mesmo que a
+# compilação tenha dado certo: a próxima execução refaz o PDF. A pasta
+# guarda em dono o PID do script que a montou e o início dele (inicio_de()),
+# e outra instância não mexe nela enquanto esse processo vive. A que parte
+# logo depois do pkill, com a velha ainda esperando o latexmk, devolveria
+# e tiraria a volta da velha, cujo latexmk ainda publica passadas; a saída
+# da velha devolveria e tiraria a volta da nova, e a nova, numa falha
+# depois de uma passada, tiraria o PDF do Evince. Sai com 1 se a volta
+# falha ou se o dono vive.
+devolver_se_parou() {
+  [ -d "$BOM" ] || return 0
+  local dono='' pid='' inicio=''
+  [ ! -f "$BOM/dono" ] || dono=$(cat "$BOM/dono")
+  read -r pid inicio <<<"$dono" || true
+  if [ -n "$pid" ] && [ "$pid" != "$$" ] && [ -n "$inicio" ] &&
+     [ "$(inicio_de "$pid")" = "$inicio" ]; then
+    echo "[$(hora)] a instância $pid ainda vive, com a volta pendente em $BOM; espere ela sair"
+    return 1
+  fi
+  echo "[$(hora)] a compilação anterior não terminou; devolvo ao Evince o PDF de antes dela"
+  devolver_bom || { echo "[$(hora)] não devolvi o PDF de antes, que fica em $BOM"; return 1; }
+}
+
+hora() { date +%T; }
+
+# O início do processo, em tiques desde o boot (o campo 22 do
+# /proc/<pid>/stat, o 20.º depois do nome entre parênteses): o par com o
+# PID não se repete quando o PID se reaproveita. Vazio se o processo não
+# existe.
+inicio_de() {
+  local s
+  s=$(cat "/proc/$1/stat" 2>/dev/null) || return 0
+  s=${s##*) }
+  set -- $s
+  echo "${20}"
 }
 
 cd "$REPO"
 CAPITULOS=$OUT/novo/latex
-rm -rf "$OUT/novo" "$ANTERIOR"
+# A volta antes da limpeza: a instância que sai com 1 não apaga o novo/
+# nem o .tex.anterior da velha, que ainda vive.
+devolver_se_parou || exit 1
+rm -rf "$OUT/novo" "$ANTERIOR" "$OUT/bom"  # o bom/ das versões de antes do script
 # A instância parada no meio do lualatex (Ctrl-C ou timeout, que matam o
 # grupo) pode deixar o .aux pela metade em build/, e o lualatex seguinte
 # para nele até alguém o apagar. O compilar() tira a marca compilado antes
-# do latexmk e a põe de novo quando ele termina, com sucesso ou não: o .aux
-# sem a marca vem de uma compilação que não terminou, ou de um script de
+# do latexmk e a põe de novo quando ele termina, com sucesso ou não, salvo
+# quando o script sai por um sinal: o .aux sem a marca vem de uma
+# compilação que não terminou ou que um sinal parou, ou de um script de
 # antes da marca, e build/ se refaz do zero.
 if [ -e "$BUILD/$JOB.aux" ] && [ ! -e "$BUILD/compilado" ]; then
   echo "a compilação anterior parou no meio; refaço $BUILD do zero"
@@ -142,8 +208,6 @@ extrair_base() {
     rm -rf "$OUT/base" && mv "$OUT/base.tmp" "$OUT/base"
 }
 extrair_base "$BASE"
-
-hora() { date +%T; }
 
 # O .tex que a exportação faz do capítulo $1 (texto/<nome>.org):
 # texto/latex/<nome>.tex. É a regra que liga o .org ao .tex, aqui e em
@@ -210,7 +274,10 @@ fechar_servidor() {
   emacsclient -s "$SERVIDOR" --eval '(kill-emacs)' >/dev/null 2>&1 ||
     pkill -f -- "--daemon=$SERVIDOR( |\$)" 2>/dev/null || true
 }
-trap fechar_servidor EXIT
+trap 'devolver_se_parou || true; fechar_servidor' EXIT
+# Antes da primeira compilação: sem este trap, o TERM mataria o bash na
+# hora, e o latexmk que segue publicaria uma passada depois da volta.
+trap 'pkill -P $$ 2>/dev/null; exit' INT TERM
 
 exportar() {
   # Os .org dados vão para ao-vivo/novo/latex/, não para o texto/latex/ da
@@ -264,35 +331,41 @@ compilar() {
   # passada nenhuma (nada a fazer), o PDF de build/ vai ao Evince se for
   # mais novo que o dele. Se a compilação falha depois de uma passada que
   # compilou (o biber que ela pede de novo, por exemplo), o PDF de antes
-  # dela volta ao Evince, guardado em ao-vivo/bom/ (devolver_bom()): o da
-  # passada tem a bibliografia velha e ficaria até a próxima compilação.
-  # bom/ se esvazia antes de cada compilação, para não devolver, quando
-  # falta o latexdiff-ao-vivo.pdf, um PDF que ficou em bom/ de outra
-  # compilação. A cópia que falha conta como falha da compilação: sem o
-  # PDF de antes em bom/, o latexmk não roda, porque a falha dele tiraria
-  # o PDF que não se guardou; a cópia de build/ para o Evince que falha
-  # devolve o de antes e não diz "PDF atualizado", para seguir() não
-  # guardar como referência o .tex de um PDF que o Evince não tem, nem
-  # força o -g, porque build/ terminou. O rc do gancho vem da
+  # dela volta ao Evince, guardado em ao-vivo/bom-guardado/
+  # (devolver_bom()): o da passada tem a bibliografia velha e ficaria até
+  # a próxima compilação. A volta pendente de antes (devolver_se_parou())
+  # vem primeiro, e a pasta se monta em bom-guardado.tmp/ e se publica por
+  # mv, para nunca existir pela metade. A cópia que falha conta como falha
+  # da compilação: sem o PDF de antes guardado, o latexmk não roda, porque
+  # a falha dele tiraria o PDF que não se guardou; a cópia de build/ para
+  # o Evince que falha devolve o de antes e não diz "PDF atualizado", para
+  # seguir() não guardar como referência o .tex de um PDF que o Evince não
+  # tem, nem liga o -g, porque build/ terminou. O rc do gancho vem da
   # pasta deste script, e não de REPO/bin/, que num REPO mais velho não o
-  # tem. O .synctex.gz vai antes do PDF: o
+  # tem. O exec troca o subshell pelo latexmk: o subshell teria a linha de
+  # comando do script, e o pkill -f do cabeçalho o mataria com o latexmk
+  # ainda vivo. O .synctex.gz vai antes do PDF: o
   # Evince o relê quando o PDF muda. A marca compilado sai de build/
   # enquanto o latexmk roda (partida, acima). Com a linha $1, o gancho leva
   # o Evince a ela no PDF da primeira passada que compila e deixa a marca
   # $SALTOU, para seguir() não saltar de novo.
   local ok='' copia=''
-  mkdir -p "$BOM"
-  rm -f "$BOM/$JOB.pdf" "$BOM/$JOB.synctex.gz"
-  if [ -f "$PDF" ] && ! {
-       { [ ! -f "$OUT/$JOB.synctex.gz" ] || cp -p "$OUT/$JOB.synctex.gz" "$BOM/"; } &&
-         cp -p "$PDF" "$BOM/"; }; then
+  devolver_se_parou || { echo "[$(hora)] não compilo"; return 1; }
+  if ! { rm -rf "$BOM.tmp" && mkdir "$BOM.tmp" &&
+         echo "$$ $(inicio_de $$)" >"$BOM.tmp/dono" &&
+         { [ ! -f "$PDF" ] ||
+             { { [ ! -f "$OUT/$JOB.synctex.gz" ] ||
+                   cp -p "$OUT/$JOB.synctex.gz" "$BOM.tmp/"; } &&
+                 cp -p "$PDF" "$BOM.tmp/"; }; } &&
+         mv "$BOM.tmp" "$BOM"; }; then
+    rm -rf "$BOM.tmp"
     echo "[$(hora)] não guardei o PDF de antes em $BOM; não compilo"
     return 1
   fi
   rm -f "$BUILD/compilado" "$SALTOU"
   (cd "$REPO/texto/latex" && AO_VIVO_PDF=$PDF AO_VIVO_LINHA=$1 AO_VIVO_SALTOU=$SALTOU \
      AO_VIVO_SALTO=$REPO/bin/evince-na-linha.sh \
-     latexmk "-$MOTOR" -pvc- -view=none -synctex=1 \
+     exec latexmk "-$MOTOR" -pvc- -view=none -synctex=1 \
      ${falhou:+-g} -r "$AQUI/latexdiff-ao-vivo.latexmkrc" \
      -outdir="$BUILD" -auxdir="$BUILD" \
      -interaction=nonstopmode -halt-on-error "$OUT/$JOB.tex" \
@@ -306,6 +379,12 @@ compilar() {
   fi
   if [ -n "$ok" ]; then
     falhou=
+    # Com a pasta de pé, a compilação seguinte devolveria o PDF de antes
+    # desta: sem o "PDF atualizado", o seguir() não guarda o .tex dela.
+    if ! tirar_bom; then
+      echo "[$(hora)] não tirei $BOM; a próxima compilação devolve o PDF de antes desta"
+      return 1
+    fi
     echo "[$(hora)] PDF atualizado"
     return
   fi
@@ -479,7 +558,6 @@ if [ "${VIEW:-pdf}" != none ] && [ -f "$PDF" ]; then
   evince "$PDF" >/dev/null 2>&1 &
   visor=1
 fi
-trap 'pkill -P $$ 2>/dev/null; exit' INT TERM
 echo "vigiando texto/*.org, texto/*.setup, texto/codigo/, texto/refs.bib e $(latex_sem_org | wc -l) arquivos de texto/latex/ (latex_sem_org()) contra $BASE${ACOMPANHA:+, que acompanha ${ACOMPANHA#refs/*/}}; Ctrl-C para parar"
 
 # A volta é de 0,2 s, e os arquivos têm de ficar parados por 0,5 s antes
