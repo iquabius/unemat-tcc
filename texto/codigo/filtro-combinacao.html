@@ -20,20 +20,18 @@
   A página aparece sem as tags <html>, <head> e <body>, que o HTML deixa
   omitir (decisão do autor de 2026-11-19); assim, em 2026-11-19, no
   Chromium do app, "flu" digitado deu "Fluminense", sem erro no console.
+  O import se divide em dois, as funções que criam os fluxos e os
+  operadores, para cada um caber numa linha de 80 colunas, no lugar de
+  um nome por linha (decisão do autor de 2026-11-19); do mesmo jeito, no
+  mesmo dia: "flu" deu "Fluminense", sem erro no console.
 -->
 <!-- #region listagem -->
 <script type="importmap">
   { "imports": { "rxjs": "https://esm.sh/rxjs@7.8.2" } }
 </script>
 <script type="module">
-  import {
-    debounceTime,
-    distinctUntilChanged,
-    fromEvent,
-    map,
-    switchMap,
-    timer,
-  } from "rxjs";
+  import { fromEvent, timer } from "rxjs";
+  import { debounceTime, distinctUntilChanged, map, switchMap } from "rxjs";
   const campo = document.getElementById("termo");
   const lista = document.getElementById("times");
   const TIMES = ["Flamengo", "Fluminense", "Fortaleza", "Santos"];
