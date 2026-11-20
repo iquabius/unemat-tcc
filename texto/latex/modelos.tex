@@ -1404,7 +1404,9 @@ O do Solid é uma forma de controle, que a seção \ref{sec:tecnologias} explica
 \end{listing}
 
 \begin{listing}[htbp]
-\caption{\label{code:cronometro-atribuicao}O cronômetro do Código~\ref{code:cronometro-callbacks} adaptado à orquestração por atribuição.}
+\caption{\label{code:cronometros-orquestracao}O cronômetro do Código~\ref{code:cronometro-callbacks} adaptado à orquestração por atribuição e à sequencial, com o Effect: depois do Zerar, a contagem segue o ritmo do \texttt{setInterval} na \linhadocodigo{code:cronometro-atribuicao}{7} e recomeça do clique na \linhadocodigo{code:cronometro-sequencial-effect}{15}.}
+\begin{ladoalado}[2]
+\colunadecodigo[code:cronometro-atribuicao]{Atribuição}
 \def\listagemalvo{code:cronometro-atribuicao}%
 \begin{minted}[]{typescript}
 const botao = document.getElementById("zerar")!;
@@ -1424,11 +1426,7 @@ botao.addEventListener("click", () => {
 });
 \end{minted}
 \let\listagemalvo\undefined
-\fonte{adaptado de \textcite[p.~2]{meyerovich2009}.}
-\end{listing}
-
-\begin{listing}[htbp]
-\caption{\label{code:cronometro-sequencial-effect}O cronômetro do Código~\ref{code:cronometro-callbacks} adaptado à orquestração sequencial, com o Effect.}
+\colunadecodigo[code:cronometro-sequencial-effect]{Sequencial (Effect)}
 \def\listagemalvo{code:cronometro-sequencial-effect}%
 \begin{minted}[]{typescript}
 import { Effect } from "effect";
@@ -1456,6 +1454,7 @@ const cronometro = Effect.gen(function* () {
 Effect.runFork(cronometro);
 \end{minted}
 \let\listagemalvo\undefined
+\end{ladoalado}
 \fonte{adaptado de \textcite[p.~2]{meyerovich2009}.}
 \end{listing}
 

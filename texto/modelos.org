@@ -1184,15 +1184,17 @@ trabalhos relacionados.
   #+ATTR_LATEX: :fonte "adaptado de \textcite[p.~2]{meyerovich2009}."
   #+INCLUDE: "codigo/cronometro-pagina.html" src html :trecho "listagem"
 
-  #+CAPTION: O cronômetro do Código\nbsp{}\ref{code:cronometro-callbacks} adaptado à orquestração por atribuição.
+  #+CAPTION: O cronômetro do Código\nbsp{}\ref{code:cronometro-callbacks} adaptado à orquestração por atribuição e à sequencial, com o Effect: depois do Zerar, a contagem segue o ritmo do =setInterval= na [[(linha-atribuicao-intervalo)]] e recomeça do clique na [[(linha-effect-race)]].
+  #+NAME: code:cronometros-orquestracao
+  #+ATTR_LATEX: :fonte "adaptado de \textcite[p.~2]{meyerovich2009}."
+  #+begin_ladoalado
   #+NAME: code:cronometro-atribuicao
-  #+ATTR_LATEX: :fonte "adaptado de \textcite[p.~2]{meyerovich2009}."
-  #+INCLUDE: "codigo/cronometro-atribuicao.ts" src typescript :trecho "listagem"
-
-  #+CAPTION: O cronômetro do Código\nbsp{}\ref{code:cronometro-callbacks} adaptado à orquestração sequencial, com o Effect.
+  #+ATTR_LATEX: :coluna "Atribuição"
+  #+INCLUDE: "codigo/cronometro-atribuicao.ts" src typescript :trecho "listagem" :linha "linha-atribuicao-intervalo" "setInterval(() => {"
   #+NAME: code:cronometro-sequencial-effect
-  #+ATTR_LATEX: :fonte "adaptado de \textcite[p.~2]{meyerovich2009}."
-  #+INCLUDE: "codigo/cronometro-sequencial-effect.ts" src typescript :trecho "listagem"
+  #+ATTR_LATEX: :coluna "Sequencial (Effect)"
+  #+INCLUDE: "codigo/cronometro-sequencial-effect.ts" src typescript :trecho "listagem" :linha "linha-effect-race" "Effect.race("
+  #+end_ladoalado
 
   #+CAPTION: A \texttt{atualizar}, que os Códigos\nbsp{}\ref{code:cronometro-mensagem} e\nbsp{}\ref{code:cronometro-acumulacao} importam.
   #+NAME: code:atualizar
