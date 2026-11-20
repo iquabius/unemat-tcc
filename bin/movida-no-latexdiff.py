@@ -32,8 +32,8 @@ marca que o filtro dela deixa: o estilo DIFdelfigura=figura apagada ou
 DIFaddfigura=figura nova do tikzpicture, o \\DIFlstapagada ou o
 \\DIFlstnova da listagem, o \\DIFmolduradatabela com a cor
 DIFmolduraapagada ou DIFmolduranova da tabela. O float dela é o
-\\begin{figure}, {table} ou {listing} (com ou sem a estrela) mais
-próximo antes da marca cujo \\end vem depois dela. O rótulo é o do lado
+\\begin{figure}, {table} ou {listing} (com ou sem a estrela) que vem
+primeiro no texto entre os que a contêm. O rótulo é o do lado
 da marca, o da versão velha na apagada e o da nova na nova: o \\label do
 float, quando os \\label do float desse lado dão um rótulo só e a marca
 é a única dele desse lado fora de uma coluna; a marca do float sem
@@ -52,9 +52,9 @@ coluna, a legenda e o fim são do Código inteiro, e quando o float
 continua, com a ilustração trocada dentro dele, são do float vivo; nos
 dois casos, o filtro só troca as abas. São da versão velha o código e o
 código apagado (o comentário %DIFDELCMD < do latexdiff) fora de um bloco
-acrescentado, e da nova, o código fora de um bloco apagado. Contam a
-marca que é código, o \\begin e o \\end que são código ou código
-apagado, e o \\label e o \\colunadecodigo cuja barra o TeX lê como
+acrescentado, e da nova, o código fora de um bloco apagado. Contam o
+\\begin e o \\end do código ou do código apagado, a marca só do código,
+e o \\label e o \\colunadecodigo, todos pela barra que o TeX lê como
 comando, e não a segunda de um \\\\, fora de um comentário comum e de um
 trecho literal (o código em linha e os ambientes literais, como o minted
 e o verbatim, pela leitura do bin/saida_do_latexdiff.py); o rótulo vai
@@ -110,8 +110,8 @@ palavras mudadas pintadas (escolha do autor em 2026-11-16); na tabela,
 as células seguem com a marca de tabela inteira apagada ou nova que o
 latexdiff lhes dá. A figura apagada que o filtro dela deixou no
 comentário, por não compilar, não tem marca, e a nova sai "figura nova",
-como sem este filtro. O \\label que se repete num dos lados (o mesmo
-rótulo em dois floats apagados) não forma par.
+como sem este filtro. O rótulo que se repete entre as marcas do mesmo
+tipo de um lado (duas figuras apagadas, por exemplo) não forma par.
 
 O custo: o filtro lê as marcas dos outros três e vem depois deles no
 pipe do bin/latexdiff-tcc.sh; a marca que mudar de forma deixa a
@@ -215,7 +215,7 @@ def movidas(tex, picturenv):
         for velha in (True, False)}
     por_float = {}
     for m in MARCA.finditer(tex, k0):
-        if not ativo(m.start(), apagado=False):
+        if leitura.comeca(m.start(), "comando") is None:
             continue
         trecho = next(((a, b) for a, b in floats if a < m.start() < b), None)
         if trecho is not None:

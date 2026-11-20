@@ -482,6 +482,46 @@ class Movidas(unittest.TestCase):
                + "\\DIFdelend Texto tres.\n\\end{document}\n")
         self.assertEqual(md.movidas(tex, PICT), tex)
 
+    def test_texto_da_marca_depois_de_uma_quebra_nao_e_marca(self):
+        # A legenda com a quebra \\ seguida da palavra DIFlstnova não tem a
+        # marca de uma listagem nova: o float vivo code:a, sem listagem
+        # mudada, não casa com a apagada code:a, longe dali.
+        vivo = r"""\begin{listing}[htbp]
+\caption{\label{code:a}A\\DIFlstnova{x} O.}
+\end{listing}
+"""
+        tex = ("\\documentclass{article}\n\\begin{document}\nTexto um.\n\n" + vivo
+               + "Texto dois.\n\n\\clearpage\n\\DIFdelbegin " + LISTAGEM_APAGADA
+               + "\\DIFdelend Texto tres.\n\\end{document}\n")
+        self.assertEqual(md.movidas(tex, PICT), tex)
+
+    def test_texto_da_marca_no_float_com_uma_marca_do_outro_lado(self):
+        # O float que continua perdeu a listagem code:a, que foi para longe,
+        # e ganhou o rótulo code:b; a legenda tem, nas duas versões, a quebra
+        # \\ seguida da palavra DIFlstnova. A apagada casa com a code:a nova;
+        # o texto da legenda não casa com a apagada code:b.
+        vivo = r"""\begin{listing}[htbp]
+\caption{\DIFdelbegin %DIFDELCMD < \label{code:a}%%%
+\DIFdelend \DIFaddbegin \label{code:b}\DIFaddend A\\DIFlstnova{x} O.}
+\DIFdelbegin
+\begingroup
+\DIFlstapagada{DIFlst1}%
+\endgroup%
+\DIFdelend
+\end{listing}
+"""
+        tex = ("\\documentclass{article}\n\\begin{document}\nTexto um.\n\n" + vivo
+               + "Texto dois.\n\n\\clearpage\n\\DIFdelbegin "
+               + LISTAGEM_APAGADA.replace("code:a", "code:b")
+               + "\\DIFdelend Texto tres.\n\n\\DIFaddbegin " + LISTAGEM_NOVA
+               + "\\DIFaddend\\end{document}\n")
+        saida = md.movidas(tex, PICT)
+        self.assertIn("\\DIFmovida{velha}{listagem}{code:a}\\DIFlstapagada{DIFlst1}", saida)
+        self.assertIn("\\DIFmovida{nova}{listagem}{code:a}\\DIFlstnova{DIFlst2}", saida)
+        self.assertEqual(saida.count("\\DIFmovida{"), 2)
+        self.assertNotIn("\\DIFmovidalegenda", saida)
+        self.assertIn("A\\\\DIFlstnova{x} O.", saida)
+
     def test_rotulo_com_caractere_ativo_fica_de_fora(self):
         tex = documento(figura_apagada("fig:a~b"), figura_nova("fig:a~b"))
         self.assertEqual(md.movidas(tex, PICT), tex)
