@@ -31,10 +31,14 @@ Evince estão só no host: tudo que os usa vai por `distrobox-host-exec`.
    variantes e checagens ficam em `tmp/revisao/`, que o git ignora. O
    texto não passa mais por `tmp/rascunho-*.org`.
 4. O latexdiff ao vivo rodando no host contra HEAD. Conferir e, se não estiver,
-   iniciar (ele mesmo abre o Evince e, a cada compilação que dá PDF,
-   menos a primeira e a que segue uma troca da BASE, o leva, já no PDF da
-   primeira passada do LuaLaTeX, à primeira linha acrescentada desde a
-   última compilação sem erro, quando há uma):
+   iniciar (ele mesmo abre o Evince e, a cada compilação que dá PDF
+   depois de uma compilação sem erro, desde a partida ou desde a última
+   troca da BASE, o leva, se o PDF está aberto nele, à primeira linha
+   acrescentada ao `.tex` do latexdiff que não começa por `%`, desde a
+   última compilação sem erro, quando há uma: o gancho do latexmk pede o
+   salto ao copiar o primeiro PDF de passada do LuaLaTeX, ou, se o gancho
+   não o pede, o script o pede ao fim da compilação, e ele sai 1,5 s
+   depois do pedido):
 
    ```bash
    distrobox-host-exec pgrep -af '[b]in/latexdiff-ao-vivo.sh'
@@ -54,8 +58,10 @@ Evince estão só no host: tudo que os usa vai por `distrobox-host-exec`.
    `pkill`, mas o container vê os processos do host e vice-versa: se a
    mesma linha de comando citar o script de outro jeito (um `cp
    bin/latexdiff-ao-vivo.sh ...`), o `pkill` mata o shell da própria sessão.
-   Com o texto da árvore igual ao do HEAD, o PDF não tem marcas: não há
-   diferença a mostrar.
+   Contra HEAD, com o texto, o código das listagens e o LaTeX da árvore
+   iguais aos do HEAD, o PDF da compilação seguinte não tem marcas, salvo
+   as do capítulo commitado sem o `.tex` reexportado, cujo `.tex` da BASE
+   continua velho.
 
 ## Alternativas no chat
 
