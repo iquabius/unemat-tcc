@@ -61,7 +61,7 @@ Em 2026-11-15, uma listagem do texto ainda não segue tudo: o
 | | Cópia de uma fonte | Adaptação | Código do autor |
 |---|---|---|---|
 | Exemplo | `callbacks-aninhados.js`, `cronometro-callbacks.js` | `cronometro-flapjax.html`, `cronometro-react.jsx` | `cronometro-solid.jsx`, `precos-for.ts` |
-| Forma | como está no artigo: nomes, indentação e chaves do original, sem Prettier | o Prettier do `package.json` de `interfaces-graficas/`, com as 80 colunas que ele usa por padrão (`--parser html` no HTML); o `.prettierrc.json` de `texto/codigo/` dá 48 colunas ao par dos preços do capítulo 2 (`precos-for.ts`, `precos-map.ts`), para a cadeia do `map` quebrar um método por linha, e às listagens da seção "Funções sobre listas", que retomam o exemplo e seguem a mesma regra, para ele não aparecer com duas convenções (`total-for.ts`, `total-reduce.ts`, `precos-cadeia.ts`, `carrinho-classe.ts`, `carrinho-copia.ts`); a listagem nova dessa seção entra na lista do `overrides`, e as de fora dela, como o `precos-ordenados.ts` da seção da PR, seguem nas 80 | Prettier, como na adaptação |
+| Forma | como está no artigo: nomes, indentação e chaves do original, sem Prettier | o Prettier do `package.json` de `interfaces-graficas/`, com as 80 colunas que ele usa por padrão (`--parser html` no HTML), em todas as listagens, sem exceção por arquivo; na coluna de um par lado a lado, a linha longa quebra no PDF (`breaklines` de `texto/latex/src_code.sty`), e o código não se formata em menos colunas só para ela (decisão do autor de 2026-11-19) | Prettier, como na adaptação |
 | `:fonte` | `\textcite[p.~N]{chave}.` | `adaptado de \textcite[p.~N]{chave}.` | `elaborado pelo autor.` |
 | Citar uma linha | `:linha "rótulo" "padrão"` no `#+INCLUDE`, sem tocar o arquivo | comentário `(ref:rótulo)` no fim da linha, na sintaxe de comentário da linguagem | comentário, como na adaptação |
 
@@ -77,15 +77,20 @@ rótulo da linha começa por `linha-`.
 
 ## A página HTML
 
-- A página aparece inteira (`<html>`, `<head>`, `<body>`) quando a tela
-  precisa ficar à vista ou a biblioteca não é módulo: os elementos que o
-  código usa se acham pelo id na própria página, pelo `getElementById`
-  ou pelo id passado à biblioteca (o `$E("zerar", "click")` do Flapjax),
-  e não por declarações fora da listagem.
-- O código vai num `<script type="module">` no `<head>`, que o navegador
-  só roda depois de ler o `<body>`, e não numa função `loader()` chamada
-  pelo `onload` do `<body>`, sempre que der (decisão do autor de
-  2026-11-14).
+- A página aparece quando a tela precisa ficar à vista ou a biblioteca
+  não é módulo: os scripts e os elementos, sem as tags `<html>`, `<head>`
+  e `<body>`, que o HTML deixa omitir (decisão do autor de 2026-11-19).
+  Os elementos que o código usa se acham pelo id na própria página, pelo
+  `getElementById` ou pelo id passado à biblioteca (o
+  `$E("zerar", "click")` do Flapjax), e não por declarações fora da
+  listagem.
+- A ordem é o `importmap`, os `<script src>`, o código e os elementos.
+  O código vai num `<script type="module">`, que o navegador só roda
+  depois de ler a página, e não numa função `loader()` chamada pelo
+  `onload` do `<body>`, sempre que der (decisão do autor de 2026-11-14).
+  O `importmap` vem antes do primeiro módulo que usa os nomes dele:
+  depois, o navegador recusa o `import` ("Failed to resolve module
+  specifier"), como num teste de 2026-11-19 no Chromium do app.
 - A biblioteca que é módulo entra pelo `importmap`, com a versão fixa no
   endereço (`https://esm.sh/rxjs@7.8.2`, `https://esm.sh/effect@4.1.4`).
   A que não é módulo, como o Flapjax e a StreamAsync, entra por

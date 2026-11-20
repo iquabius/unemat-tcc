@@ -6,9 +6,9 @@
 // Formatado pelo Prettier 3.9.10 e conferido com o tsc 6.0.3 em modo
 // estrito, de interfaces-graficas/, em 2026-11-15, e de novo com o nome
 // itens em 2026-11-19; no node, carrinho.itens ficou [50.45, 20.99]. O
-// x curto para o preço e o limite de 48 colunas do .prettierrc.json
-// desta pasta são os do par dos preços (decisão do autor de
-// 2026-11-15).
+// x curto para o preço é o do par dos preços (decisão do autor de
+// 2026-11-15), e o código fica nas 80 colunas padrão do Prettier
+// (decisão do autor de 2026-11-19).
 
 // #region listagem
 class Carrinho {

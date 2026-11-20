@@ -14,9 +14,9 @@
 // com a lib ES2023 do toSorted, em 2026-11-16, e de novo com o import,
 // com o modulo/* mapeado para modulo/ desta pasta, em 2026-11-19; no
 // node, o desconto deu 2.44, e 0.34 sem o filter. Os nomes curtos (xs
-// a lista, x e y os elementos) e o limite de 48 colunas do
-// .prettierrc.json desta pasta são os do par dos preços (decisão do
-// autor de 2026-11-15). O cupom
+// a lista, x e y os elementos) são os do par dos preços (decisão do
+// autor de 2026-11-15), e o código fica nas 80 colunas padrão do
+// Prettier (decisão do autor de 2026-11-19). O cupom
 // dos dois itens mais baratos no lugar do cupom dos itens a partir de
 // R$ 10 é decisão do autor de 2026-11-16. Os
 // comentários da listagem ficam sem cifrão, que o mathescape do

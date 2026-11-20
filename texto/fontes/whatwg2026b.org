@@ -14,7 +14,7 @@
   2026-11-15.
 - Observação: o “mesma função” traduz o “callback is callback”; que a
   =tratar= vai ao =addEventListener= e ao =removeEventListener= é leitura
-  de =texto/codigo/cronometro-sequencial-effect.html=, l. 30-32. O PDF
+  de =texto/codigo/cronometro-sequencial-effect.ts=, l. 26-28. O PDF
   imprime “WHATWG, 2026a”, porque a letra do ano se dá entre as obras da
   WHATWG de 2026 que o texto cita.
 - Conferido: 2026-11-15.

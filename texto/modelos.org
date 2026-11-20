@@ -1008,6 +1008,9 @@ trabalhos relacionados.
   É o do Código [[ref:code:cronometro-callbacks]]: os segundos contam desde que
   a tela abre, e o botão Zerar os leva de volta a zero
   [[cite:meyerovich2009][p. 2]].
+  A tela dos quatro é a página do Código [[ref:code:cronometro-pagina]], que
+  carrega o código de um deles: de um modo para o outro, só muda o =src= do
+  =<script>=.
   No Código [[ref:code:cronometro-atribuicao]], por atribuição, o /callback/ do
   relógio soma um à variável =decorrido=, o do clique a zera, e os dois escrevem
   a tela.
@@ -1034,8 +1037,9 @@ trabalhos relacionados.
   O /callback/ nomeado também se reconhece no /stack trace/ e nos pontos de
   parada da depuração [[cite:gallaba2015][p. 2]].
   No Código [[ref:code:cronometro-mensagem]], por mensagem, o tique e o clique
-  viram mensagens que uma função pura, =atualizar=, transforma no valor
-  seguinte, e só a função =despachar= grava o valor e escreve a tela.
+  viram mensagens que uma função pura, a =atualizar= do Código
+  [[ref:code:atualizar]], transforma no valor seguinte, e só a função
+  =despachar= grava o valor e escreve a tela.
   A Figura [[ref:fig:ciclo-mensagem]] mostra esse ciclo: o tique e o clique em
   Zerar viram mensagens, a =atualizar= dá o valor seguinte, e a =despachar= o
   grava e escreve a tela, onde o próximo clique recomeça o ciclo.
@@ -1167,25 +1171,35 @@ trabalhos relacionados.
   outro princípio.
   O do Solid é uma forma de controle, que a seção ref:sec:tecnologias explica.
 
+  #+CAPTION: A página dos quatro cronômetros da orquestração, com o código do Código\nbsp{}\ref{code:cronometro-atribuicao}.
+  #+NAME: code:cronometro-pagina
+  #+ATTR_LATEX: :fonte "adaptado de \textcite[p.~2]{meyerovich2009}."
+  #+INCLUDE: "codigo/cronometro-pagina.html" src html :trecho "listagem"
+
   #+CAPTION: O cronômetro do Código\nbsp{}\ref{code:cronometro-callbacks} adaptado à orquestração por atribuição.
   #+NAME: code:cronometro-atribuicao
   #+ATTR_LATEX: :fonte "adaptado de \textcite[p.~2]{meyerovich2009}."
-  #+INCLUDE: "codigo/cronometro-atribuicao.html" src html :trecho "listagem"
+  #+INCLUDE: "codigo/cronometro-atribuicao.ts" src typescript :trecho "listagem"
 
   #+CAPTION: O cronômetro do Código\nbsp{}\ref{code:cronometro-callbacks} adaptado à orquestração sequencial, com o Effect.
   #+NAME: code:cronometro-sequencial-effect
   #+ATTR_LATEX: :fonte "adaptado de \textcite[p.~2]{meyerovich2009}."
-  #+INCLUDE: "codigo/cronometro-sequencial-effect.html" src html :trecho "listagem"
+  #+INCLUDE: "codigo/cronometro-sequencial-effect.ts" src typescript :trecho "listagem"
+
+  #+CAPTION: A \texttt{atualizar}, que os Códigos\nbsp{}\ref{code:cronometro-mensagem} e\nbsp{}\ref{code:cronometro-acumulacao} importam.
+  #+NAME: code:atualizar
+  #+ATTR_LATEX: :fonte "elaborado pelo autor."
+  #+INCLUDE: "codigo/modulo/atualizar.ts" src typescript :trecho "listagem"
 
   #+CAPTION: O cronômetro do Código\nbsp{}\ref{code:cronometro-callbacks} adaptado à orquestração por mensagem.
   #+NAME: code:cronometro-mensagem
   #+ATTR_LATEX: :fonte "adaptado de \textcite[p.~2]{meyerovich2009}."
-  #+INCLUDE: "codigo/cronometro-mensagem.html" src html :trecho "listagem"
+  #+INCLUDE: "codigo/cronometro-mensagem.ts" src typescript :trecho "listagem"
 
   #+CAPTION: O cronômetro do Código\nbsp{}\ref{code:cronometro-callbacks} adaptado à orquestração por acumulação, com o RxJS.
   #+NAME: code:cronometro-acumulacao
   #+ATTR_LATEX: :fonte "adaptado de \textcite[p.~2]{meyerovich2009}."
-  #+INCLUDE: "codigo/cronometro-acumulacao.html" src html :trecho "listagem"
+  #+INCLUDE: "codigo/cronometro-acumulacao.ts" src typescript :trecho "listagem"
 
   #+CAPTION: O cronômetro por acumulação no tempo: o \texttt{merge} junta os tiques e os cliques, e o \texttt{scan} acumula o valor.
   #+NAME: fig:acumulacao-bolinhas

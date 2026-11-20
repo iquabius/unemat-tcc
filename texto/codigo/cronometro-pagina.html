@@ -1,0 +1,29 @@
+<!--
+  A página dos quatro cronômetros com Zerar da orquestração, de Meyerovich
+  et al. (2009, p. 2-3, Fig. 1 e 2), escrita pelo autor e mostrada uma vez
+  no texto, no Código cronometro-pagina, para a tela ficar igual nos
+  quatro e as listagens deles mostrarem só o que muda de um modo para o
+  outro (decisão do autor de 2026-11-19). O importmap traz as duas
+  bibliotecas, com a versão fixa no endereço, e vem antes do módulo; o
+  módulo é o .js que o tsc emite de um dos quatro .ts
+  (cronometro-atribuicao.ts, cronometro-sequencial-effect.ts,
+  cronometro-mensagem.ts, cronometro-acumulacao.ts), e só o src muda de
+  um modo para o outro. Sem as tags <html>, <head> e <body>, que o HTML
+  deixa omitir (decisão do autor de 2026-11-19). Formatado pelo Prettier
+  3.9.10 de interfaces-graficas/ e rodado no Chromium do app em
+  2026-11-19, com o .js de cada um dos quatro no src (cada .ts com
+  o registro).
+-->
+<!-- #region listagem -->
+<script type="importmap">
+  {
+    "imports": {
+      "effect": "https://esm.sh/effect@4.1.4",
+      "rxjs": "https://esm.sh/rxjs@7.8.2"
+    }
+  }
+</script>
+<script type="module" src="cronometro-atribuicao.js"></script>
+<div>Segundos: <span id="decorrido"></span></div>
+<button id="zerar">Zerar</button>
+<!-- #endregion listagem -->
