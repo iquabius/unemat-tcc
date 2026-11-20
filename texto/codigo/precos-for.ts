@@ -3,11 +3,11 @@
 // preço zero, fica fora do cupom, como no filtro dos itens do cupom do
 // Medusa (packages/modules/promotion/src/utils/compute-actions/
 // line-items.ts, l. 239-241, no commit 057f43d, lido em 2026-11-16), e o
-// desconto se arredonda em centavos. Os nomes curtos (xs a lista, ds os
-// descontos) deixam cada linha do código em até 48 colunas, o limite
-// que o .prettierrc.json desta pasta dá ao par, para a cadeia do
-// precos-map.ts quebrar um método por linha (decisões do autor de
-// 2026-11-15). O laço lê cada preço por xs[i], sem o x declarado antes
+// desconto se arredonda em centavos. Os nomes são curtos (xs a lista, ds
+// os descontos; decisão do autor de 2026-11-15), e o código fica nas 80
+// colunas padrão do Prettier, como as outras listagens: na coluna de um
+// par lado a lado, a linha longa quebra no PDF (decisão do autor de
+// 2026-11-19). O laço lê cada preço por xs[i], sem o x declarado antes
 // dele e atualizado no incremento (decisão do autor de 2026-11-19). O
 // desconto no lugar dos preços formatados é decisão do autor de
 // 2026-11-16. A descontoDe vem de modulo/carrinho.ts, que as

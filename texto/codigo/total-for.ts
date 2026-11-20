@@ -1,8 +1,8 @@
 // O total dos preços com o laço for e um acumulador, escrito pelo autor
 // para o fold da seção "Funções sobre listas", com o nome curto do
-// Código precos-for (xs a lista), no limite de 48 colunas que o
-// .prettierrc.json desta pasta dá ao par dos preços e aos dois Códigos do
-// total (decisão do autor de 2026-11-15). O laço lê cada preço por xs[i],
+// Código precos-for (xs a lista; decisão do autor de 2026-11-15), nas 80
+// colunas padrão do Prettier (decisão do autor de 2026-11-19). O laço lê
+// cada preço por xs[i],
 // como o do Código precos-for, sem o x declarado antes dele e atualizado
 // no incremento (decisão do autor de 2026-11-19). Formatado pelo Prettier
 // 3.9.10 e conferido com o tsc 6.0.3 em modo estrito, de
