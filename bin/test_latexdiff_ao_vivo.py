@@ -449,6 +449,9 @@ class Estado(Pasta):
         nomes = self.nomes()
         self.assertIn("texto/codigo/precos-for.ts", nomes)
         self.assertIn("texto/codigo/modulo/carrinho.ts", nomes)
+        # Sem o -mindepth 1, o find dos links pendentes, com o -H, também
+        # testava a própria pasta e a dava por pendente.
+        self.assertNotIn("texto/codigo", nomes)
 
     def test_ve_o_link_pendente_da_subpasta(self):
         (self.raiz / "texto/codigo/modulo/pendente.ts").symlink_to("ausente.ts")

@@ -523,8 +523,10 @@ estado() {
     latex_sem_org | xargs -r stat -c '%n %.9Y'
     # O link de texto/codigo/ cujo alvo não existe, que o stat -L não lê,
     # entra pela data do próprio link, que muda quando ele passa a outro
-    # alvo, também ausente, em ordem fixa, como o codigo().
-    find -H texto/codigo ! -name '.*' -xtype l \
+    # alvo, também ausente, em ordem fixa, como o codigo(). O -mindepth 1
+    # deixa de fora o próprio texto/codigo, que, sendo um link válido
+    # para uma pasta, o -xtype l daria por pendente com o -H.
+    find -H texto/codigo -mindepth 1 ! -name '.*' -xtype l \
       -printf '%p %T@:pendente\n' | LC_ALL=C sort
   } 2>/dev/null || true
 }
