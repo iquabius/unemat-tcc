@@ -951,7 +951,9 @@ serve aos \emph{tweets}, às cotações de ações e à posição do GPS que uma
 fora envia \cite[p. 73]{meijer2012}.
 
 \begin{listing}[htbp]
-\caption{\label{code:cronometro-solid}O cronômetro em Solid, com o tempo decorrido como função.}
+\caption{\label{code:cronometros}O cronômetro em Solid, com o tempo decorrido como função, e em React.}
+\begin{ladoalado}[2]
+\colunadecodigo[code:cronometro-solid]{Solid}
 \def\listagemalvo{code:cronometro-solid}%
 \begin{minted}[]{jsx}
 import { createSignal, onCleanup } from "solid-js";
@@ -980,7 +982,39 @@ function Cronometro() {
 }
 \end{minted}
 \let\listagemalvo\undefined
-\fonte{elaborado pelo autor.}
+\colunadecodigo[code:cronometro-react]{React}
+\def\listagemalvo{code:cronometro-react}%
+\begin{minted}[]{jsx}
+import { useEffect, useState } from "react";
+
+function Cronometro() {
+  const [agora, setAgora] = useState(Date.now());
+  const [inicio, setInicio] = useState(agora);
+
+  useEffect(() => {
+    const intervalo = setInterval(() => {
+      setAgora(Date.now());
+    }, 1000);
+    return () => clearInterval(intervalo);
+  }, []);
+
+  const zerar = () => {
+    setInicio(agora);
+  };
+
+  const decorrido = agora - inicio;
+
+  return (
+    <>
+      <div>{decorrido}</div>
+      <button onClick={zerar}>Zerar</button>
+    </>
+  );
+}
+\end{minted}
+\let\listagemalvo\undefined
+\end{ladoalado}
+\fonte{(a) elaborado pelo autor; (b) adaptado de \textcite{meta2026i}.}
 \end{listing}
 
 \begin{listing}[htbp]
@@ -1023,41 +1057,6 @@ React, no Código \ref{code:cronometro-react}, a função que o efeito devolve
 chama o \texttt{clearInterval}, e o React a executa quando o componente é desmontado
 \cite{meta2026j}; no Solid, no Código \ref{code:cronometro-solid}, a mesma
 chamada vai no \texttt{onCleanup}, que roda nesse mesmo momento \cite{solidjs2026e}.
-
-\begin{listing}[htbp]
-\caption{\label{code:cronometro-react}O cronômetro do Código~\ref{code:cronometro-solid} escrito em React.}
-\def\listagemalvo{code:cronometro-react}%
-\begin{minted}[]{jsx}
-import { useEffect, useState } from "react";
-
-function Cronometro() {
-  const [agora, setAgora] = useState(Date.now());
-  const [inicio, setInicio] = useState(agora);
-
-  useEffect(() => {
-    const intervalo = setInterval(() => {
-      setAgora(Date.now());
-    }, 1000);
-    return () => clearInterval(intervalo);
-  }, []);
-
-  const zerar = () => {
-    setInicio(agora);
-  };
-
-  const decorrido = agora - inicio;
-
-  return (
-    <>
-      <div>{decorrido}</div>
-      <button onClick={zerar}>Zerar</button>
-    </>
-  );
-}
-\end{minted}
-\let\listagemalvo\undefined
-\fonte{adaptado de \textcite{meta2026i}.}
-\end{listing}
 
 O React compara o valor passado à função que o \texttt{useState} devolve com o estado
 atual, por \texttt{Object.is}, e ignora a atualização quando os dois são iguais

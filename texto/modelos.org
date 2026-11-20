@@ -813,10 +813,17 @@ trabalhos relacionados.
   serve aos /tweets/, às cotações de ações e à posição do GPS que uma fonte de
   fora envia [[cite:meijer2012][p. 73]].
 
-  #+CAPTION: O cronômetro em Solid, com o tempo decorrido como função.
+  #+CAPTION: O cronômetro em Solid, com o tempo decorrido como função, e em React.
+  #+NAME: code:cronometros
+  #+ATTR_LATEX: :fonte "(a) elaborado pelo autor; (b) adaptado de \textcite{meta2026i}."
+  #+begin_ladoalado
   #+NAME: code:cronometro-solid
-  #+ATTR_LATEX: :fonte "elaborado pelo autor."
+  #+ATTR_LATEX: :coluna "Solid"
   #+INCLUDE: "codigo/cronometro-solid.jsx" src jsx :trecho "listagem"
+  #+NAME: code:cronometro-react
+  #+ATTR_LATEX: :coluna "React"
+  #+INCLUDE: "codigo/cronometro-react.jsx" src jsx :trecho "listagem"
+  #+end_ladoalado
 
   #+CAPTION: O cronômetro do Código\nbsp{}\ref{code:cronometro-solid} em Flapjax, com a página inteira.
   #+NAME: code:cronometro-flapjax
@@ -843,11 +850,6 @@ trabalhos relacionados.
   chama o =clearInterval=, e o React a executa quando o componente é desmontado
   cite:meta2026j; no Solid, no Código [[ref:code:cronometro-solid]], a mesma
   chamada vai no =onCleanup=, que roda nesse mesmo momento cite:solidjs2026e.
-
-  #+CAPTION: O cronômetro do Código\nbsp{}\ref{code:cronometro-solid} escrito em React.
-  #+NAME: code:cronometro-react
-  #+ATTR_LATEX: :fonte "adaptado de \textcite{meta2026i}."
-  #+INCLUDE: "codigo/cronometro-react.jsx" src jsx :trecho "listagem"
 
   O React compara o valor passado à função que o =useState= devolve com o estado
   atual, por =Object.is=, e ignora a atualização quando os dois são iguais
