@@ -52,9 +52,9 @@ coluna, a legenda e o fim são do Código inteiro, e quando o float
 continua, com a ilustração trocada dentro dele, são do float vivo; nos
 dois casos, o filtro só troca as abas. São da versão velha o código e o
 código apagado (o comentário %DIFDELCMD < do latexdiff) fora de um bloco
-acrescentado, e da nova, o código fora de um bloco apagado. Contam a
-marca que é código, o \\begin e o \\end que são código ou código
-apagado, e o \\label e o \\colunadecodigo cuja barra o TeX lê como
+acrescentado, e da nova, o código fora de um bloco apagado. Contam o
+\\begin e o \\end do código ou do código apagado, a marca só do código,
+e o \\label e o \\colunadecodigo, todos pela barra que o TeX lê como
 comando, e não a segunda de um \\\\, fora de um comentário comum e de um
 trecho literal (o código em linha e os ambientes literais, como o minted
 e o verbatim, pela leitura do bin/saida_do_latexdiff.py); o rótulo vai
@@ -215,7 +215,7 @@ def movidas(tex, picturenv):
         for velha in (True, False)}
     por_float = {}
     for m in MARCA.finditer(tex, k0):
-        if not ativo(m.start(), apagado=False):
+        if leitura.comeca(m.start(), "comando") is None:
             continue
         trecho = next(((a, b) for a, b in floats if a < m.start() < b), None)
         if trecho is not None:
