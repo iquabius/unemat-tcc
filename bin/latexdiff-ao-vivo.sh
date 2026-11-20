@@ -10,8 +10,9 @@
 # Roda no host (Emacs + TeX Live).
 #
 #   uso:   bin/latexdiff-ao-vivo.sh [REPO] [BASE]  (padrão: diretório atual, HEAD)
-#          BASE é o commit contra o qual se compara: HEAD mostra só o que
-#          ainda não foi commitado, e acompanha os commits (abaixo), como
+#          BASE é o commit contra o qual se compara: HEAD mostra o que
+#          ainda não foi commitado (e o capítulo commitado sem o .tex
+#          reexportado, abaixo), e acompanha os commits (abaixo), como
 #          o nome de um ramo acompanha a ponta dele; um sha ou uma tag
 #          fica parado e mostra o trabalho de um bloco, tarefa ou branch
 #          inteiros.
@@ -22,30 +23,36 @@
 #   VIEW=none latexdiff-ao-vivo.sh  não abre o Evince (abra o PDF à mão)
 #   SEGUIR=none latexdiff-ao-vivo.sh  não leva o Evince à edição
 #
-# A cada compilação que dá PDF, menos a primeira e a que segue uma troca
-# da BASE, leva o Evince (SyncTeX, pelo D-Bus) à primeira linha
-# acrescentada ao .tex do latexdiff desde a última compilação sem erro
-# que não começa por %, já no PDF da primeira passada do LuaLaTeX; sem
-# ela, o Evince fica onde está.
+# A cada compilação que dá PDF depois de uma compilação sem erro, desde a
+# partida ou desde a última troca da BASE, leva o Evince (SyncTeX, pelo
+# D-Bus) à primeira linha acrescentada ao .tex do latexdiff que não começa
+# por %, desde a última compilação sem erro, se a janela do PDF está
+# aberta: o gancho pede o salto ao copiar o primeiro PDF de passada do
+# LuaLaTeX (compilar()); se o gancho não o pede, o salto se pede ao fim
+# da compilação (seguir()); nos dois casos, ele sai 1,5 s depois do
+# pedido; sem essa linha, o Evince fica onde está.
 #
 # Com BASE em HEAD, o commit de uma passada leva a BASE ao HEAD novo: o laço
 # confere o HEAD (ou a ponta do ramo) a cada volta, com 0,2 s de
 # pausa entre elas, e, quando um commit
 # muda a árvore do texto/latex/, extrai de novo base/, refaz novo/ a partir
 # da árvore e recompila, sem reabrir o Evince nem levá-lo a lugar nenhum. Só
-# o texto/latex/ conta, porque é o que base/ guarda: os .org entram pelos
-# .tex que a exportação commita junto, e o refs.bib os dois lados leem da
-# árvore. Commit que não muda texto/latex/ deixa a BASE onde está. Uma BASE
-# de 19ab817d (2026-10-05) até o pai de eb051bfc (2026-11-09) tem o LaTeX
-# em latex/, com os capítulos em latex/capitulos/: base/latex/ guarda a
-# pasta de cada commit, e o
-# latexdiff --flatten acha os capítulos pelos \input do tcc.tex dela. O commit que
-# muda o .org de um capítulo sem o .tex dele não tira a marca do que
-# entrou, porque o .tex da BASE continua velho, e o script avisa.
+# o texto/latex/ conta (ou o latex/ de uma BASE antiga, abaixo), porque
+# é o que base/ guarda: os .org entram pelos
+# .tex exportados que o commit leva junto, e o refs.bib, que o latexdiff
+# não compara, a compilação lê da árvore. Commit que não muda essa pasta
+# deixa a BASE onde está. Uma BASE de 19ab817d (2026-10-05)
+# até o pai de eb051bfc (2026-11-09) tem o LaTeX em latex/, com os
+# capítulos em latex/capitulos/: base/latex/ guarda a pasta de cada
+# commit, e o latexdiff --flatten acha os capítulos pelos \input do
+# tcc.tex dela. O commit que muda o .org de um capítulo, ou o código ou
+# o .setup que ele puxa, sem o .tex dele não tira a marca do que entrou,
+# porque o .tex da BASE continua velho; do .org, o script avisa.
 #
 # Compila em ao-vivo/build/ e copia o PDF para latexdiff-ao-vivo.pdf quando
-# uma passada do LuaLaTeX termina sem erro e, ao fim da compilação sem erro,
-# quando o de build/ é mais novo que ele (compilar()): um .org que não
+# uma passada do LuaLaTeX termina sem erro e deixa o .synctex.gz, pelo
+# gancho, e, ao fim da compilação sem erro, quando o de build/ é mais novo
+# que ele ou ele não existe (compilar()): um .org que não
 # exporta ou um refs.bib quebrado deixam no Evince o último PDF bom, que
 # volta se a falha vem depois de uma passada; sem latexdiff-ao-vivo.pdf
 # de antes, a falha tira o da passada. No repositório, só escreve
@@ -93,7 +100,8 @@ JOB=latexdiff-ao-vivo
 # das mudanças").
 MOTOR=lualatex
 PDF=$OUT/$JOB.pdf
-ANTERIOR=$OUT/$JOB.tex.anterior  # o .tex do último PDF bom, para linha_nova()
+# O .tex do último PDF bom, sem os rótulos sorteados, para linha_nova().
+ANTERIOR=$OUT/$JOB.tex.anterior
 SALTOU=$OUT/saltou  # o gancho já pediu o salto nesta compilação
 # O PDF de antes da compilação, com o .synctex.gz, para devolver_bom().
 # A pasta existe só enquanto a volta dele está pendente: o compilar() a
@@ -105,8 +113,9 @@ BOM=$OUT/bom-guardado
 tirar_bom() {
   # Tira bom-guardado/ de uma vez, por mv: o kill -9 no meio do rm -rf
   # deixaria a pasta sem o PDF, e a volta leria nela que não havia PDF
-  # antes da compilação e tiraria do Evince o PDF bom. Sai com 1 só quando
-  # a pasta fica; o bom-guardado.velho/ que não sai, a vez seguinte tira.
+  # antes da compilação e tiraria do Evince o PDF bom. Sai com 1 quando não
+  # a tira (o rm do bom-guardado.velho/ ou o mv falham); o
+  # bom-guardado.velho/ que não sai depois do mv, a vez seguinte tira.
   rm -rf "$BOM.velho" && mv "$BOM" "$BOM.velho" || return 1
   rm -rf "$BOM.velho" || true
 }
@@ -117,7 +126,8 @@ devolver_bom() {
   # igual (o gancho pode ter trocado o .synctex.gz e falhado no PDF); sem o
   # .synctex.gz guardado, sai o da passada, que não é o do PDF de antes, e
   # sem PDF guardado (não havia PDF antes), sai o da passada. O salto
-  # atrasado do gancho não sai sobre o PDF de antes. Sai com 1 se uma cópia
+  # atrasado do gancho só sai se encontra a marca, que esta função apaga
+  # antes de devolver o PDF de antes. Sai com 1 se uma cópia
   # ou uma remoção falha, e então a pasta fica, para a volta se tentar de
   # novo.
   rm -f "$SALTOU" || return 1
@@ -149,7 +159,7 @@ devolver_bom() {
 # e tiraria a volta da velha, cujo latexmk ainda publica passadas; a saída
 # da velha devolveria e tiraria a volta da nova, e a nova, numa falha
 # depois de uma passada, tiraria o PDF do Evince. Sai com 1 se a volta
-# falha ou se o dono vive.
+# falha ou se o dono, outra instância, vive.
 devolver_se_parou() {
   [ -d "$BOM" ] || return 0
   local dono='' pid='' inicio=''
@@ -168,8 +178,8 @@ hora() { date +%T; }
 
 # O início do processo, em tiques desde o boot (o campo 22 do
 # /proc/<pid>/stat, o 20.º depois do nome entre parênteses): o par com o
-# PID não se repete quando o PID se reaproveita. Vazio se o processo não
-# existe.
+# PID só se repete se o processo que reaproveita o PID começa no mesmo
+# tique. Vazio se o processo não existe.
 inicio_de() {
   local s
   s=$(cat "/proc/$1/stat" 2>/dev/null) || return 0
@@ -201,7 +211,7 @@ mkdir -p "$OUT/novo" "$BUILD"
 # base_andou() a move. O latexdiff --flatten resolve os \input pelo
 # diretório de cada tcc.tex, por isso base e novo reproduzem a pasta do
 # LaTeX inteira, em latex/. Extrai em base.tmp/ e só troca no sucesso, para
-# a falha não deixar o latexdiff ao vivo sem a versão antiga.
+# a falha da extração não deixar o latexdiff ao vivo sem a versão antiga.
 extrair_base() {
   local p
   p=$(pasta_tex "$1") &&
@@ -213,12 +223,16 @@ extrair_base "$BASE"
 
 # O .tex que a exportação faz do capítulo $1 (texto/<nome>.org):
 # texto/latex/<nome>.tex. É a regra que liga o .org ao .tex, aqui e em
-# latex_sem_org(), novo_da_arvore() e avisar_sem_tex().
+# latex_sem_org(), novo_da_arvore() e avisar_sem_tex(). O
+# bin/exportar-org.sh tira o nome do realpath do .org, que dá o mesmo
+# <nome> salvo no .org que é um link para um arquivo de outro nome.
 tex_de() { echo "texto/latex/$(basename "${1%.org}").tex"; }
 
 avisar_sem_tex() {
   # Avisa de cada .org de capítulo que mudou de $1 para $2 sem o .tex dele:
-  # o que entrou nele continua marcado.
+  # o que entrou nele continua marcado. O for parte no espaço o nome do
+  # .org, e o capítulo com espaço no nome pode sair num aviso por pedaço,
+  # mesmo quando o .tex dele mudou junto.
   local org
   for org in $(git diff --name-only "$1" "$2" -- ':(glob)texto/*.org'); do
     if git diff --quiet "$1" "$2" -- "$(tex_de "$org")"; then
@@ -228,14 +242,16 @@ avisar_sem_tex() {
 }
 
 base_andou() {
-  # Leva a BASE ao commit novo do que ela acompanha quando o texto/latex/ dele
-  # muda, e põe em orgs, por novo_da_arvore(), os .org a exportar. O commit
+  # Leva a BASE ao commit novo do que ela acompanha quando a pasta do LaTeX
+  # dele (pasta_tex()) muda, e põe em orgs, por novo_da_arvore(), os .org
+  # a exportar. O commit
   # se lê uma vez só, para o que chega no meio não separar a árvore
-  # conferida da extraída. As variáveis só mudam no fim: a troca que falha
-  # esquece a árvore da BASE, porque base/ pode já ser a do commit novo, e
-  # se tenta de novo na volta seguinte, mesmo que o commit volte a ser o
-  # anterior, e refaz base/ e novo/; a falha se anuncia uma vez enquanto o
-  # commit não muda. Sem o .tex anterior, linha_nova() não dá linha, e o
+  # conferida da extraída. A BASE só passa ao commit novo no fim, depois da
+  # extração e do novo_da_arvore(): a troca que falha esquece a árvore da
+  # BASE, porque base/ pode já ser a do commit novo, e se tenta de novo na
+  # volta seguinte, mesmo que o commit volte a ser o anterior, e refaz
+  # base/ e novo/; a falha se anuncia quando o commit não é o da última
+  # falha (FALHOU_EM). Sem o .tex anterior, linha_nova() não dá linha, e o
   # Evince não vai ao que só perdeu a marca.
   local cabeca arvore p
   [ -n "$ACOMPANHA" ] || return 1
@@ -267,7 +283,8 @@ base_andou() {
 # bin/exportar-org.sh na primeira e fechado na saída deste script, para
 # não carregar o init.el a cada edição; o nome leva o PID, para duas
 # instâncias (a do checkout principal e a de uma worktree) não dividirem
-# o mesmo Emacs. O daemon que ainda não responde (o Ctrl-C no meio da
+# o mesmo Emacs; se o daemon não abre, o bin/exportar-org.sh exporta pelo
+# --batch. O daemon que ainda não responde (o Ctrl-C no meio da
 # partida dele) sai pelo pkill do nome. Se o script morre por um kill -9,
 # o daemon fica aberto (emacsclient -s <nome> --eval '(kill-emacs)' o
 # fecha).
@@ -295,8 +312,8 @@ montar() {
   # trazido a cada PDF. O --flatten lê os apêndices do lado de NOVO, o
   # bin/glossario-no-latexdiff.py lê o glossario.tex ao lado do tcc.tex de
   # cada lado, e o bin/figura-no-latexdiff.py compila em novo/latex/, com
-  # as siglas, a classe e os estilos dali. Só se copia o arquivo cuja data
-  # difere da cópia, para mais ou para menos, como o estado() a vê: o cp -p
+  # as siglas, a classe e os estilos dali. Só se copia o arquivo sem cópia
+  # ou cuja data difere dela, para mais ou para menos: o cp -p
   # dá à cópia a data do original, a imagem que não mudou não se copia de
   # novo, e o arquivo trocado por um mais velho (cp -p, tar) também chega.
   # O que sai da árvore fica em novo/latex/ até a próxima troca da BASE. A
@@ -322,17 +339,21 @@ falhou=
 compilar() {
   # Compila em texto/latex/ da árvore: a classe, os estilos, os brasões e
   # os caminhos ../ do preâmbulo resolvem pelo diretório corrente, e o
-  # latexmkrc dali põe o .venv no PYTHONPATH. -pvc- desliga o modo contínuo
-  # do latexmkrc do autor, cujo --shell-escape vale só para o pdflatex; o
+  # latexmkrc dali põe no PYTHONPATH o site-packages do .venv que acha, ou
+  # o do TCC_VENV.
+  # -pvc- desliga o modo contínuo do latexmkrc do autor, cujo
+  # --shell-escape vale só para o pdflatex; o
   # latexminted roda pelo shell escape restrito. -auxdir junto do
   # -outdir, porque o rc põe os auxiliares noutra pasta. Depois de uma
   # falha, -g força a compilação inteira, para o latexmk não dar por feito o
   # que parou no meio. O bin/latexdiff-ao-vivo.latexmkrc copia para o
-  # Evince o PDF de cada passada que compila, e não só o da última: quando
-  # o .aux pede outra passada, a primeira já mostra o texto novo. Sem
-  # passada nenhuma (nada a fazer), o PDF de build/ vai ao Evince se for
-  # mais novo que o dele. Se a compilação falha depois de uma passada que
-  # compilou (o biber que ela pede de novo, por exemplo), o PDF de antes
+  # Evince o PDF de cada passada que termina sem erro e deixa o
+  # .synctex.gz, e não só o da última: quando o .aux pede outra passada, a
+  # primeira já mostra o texto novo. Ao fim da compilação sem erro, também
+  # sem passada nenhuma (nada a fazer), o PDF de build/ vai ao Evince se for
+  # mais novo que o dele ou se ele não existe. Se a compilação falha
+  # depois de uma passada que o gancho copiou (o biber que ela pede de
+  # novo, por exemplo), o PDF de antes
   # dela volta ao Evince, guardado em ao-vivo/bom-guardado/
   # (devolver_bom()): o da passada tem a bibliografia velha e ficaria até
   # a próxima compilação. A volta pendente de antes (devolver_se_parou())
@@ -349,7 +370,7 @@ compilar() {
   # ainda vivo. O .synctex.gz vai antes do PDF: o
   # Evince o relê quando o PDF muda. A marca compilado sai de build/
   # enquanto o latexmk roda (partida, acima). Com a linha $1, o gancho leva
-  # o Evince a ela no PDF da primeira passada que compila e deixa a marca
+  # o Evince a ela no primeiro PDF de passada que copia e deixa a marca
   # $SALTOU, para seguir() não saltar de novo.
   local ok='' copia=''
   devolver_se_parou || { echo "[$(hora)] não compilo"; return 1; }
@@ -410,13 +431,15 @@ linha_nova() {
   # os rótulos que o Org ainda sorteia a cada exportação
   # (org1a2b3c4, o da nota de rodapé citada mais de uma vez ou posta numa
   # tabela, no termo de um item ou noutra nota; os títulos têm rótulo fixo,
-  # pelo título). A primeira compilação não tem com o que comparar. Sai
+  # pelo título). Até a primeira compilação sem erro desde a partida ou
+  # desde a última troca da BASE, não há com o que comparar. Sai
   # antes da compilação, que a passa ao gancho do
   # bin/latexdiff-ao-vivo.latexmkrc.
   local linha
   if [ "${SEGUIR:-sim}" != none ] && [ -f "$ANTERIOR" ]; then
-    # O número, no .tex novo, da primeira linha acrescentada que não é
-    # comentário: cada @@ diz onde o trecho começa no novo, e cada linha
+    # O número, no .tex novo, da primeira linha acrescentada que não começa
+    # por % (o comentário recuado conta): cada @@ diz onde o trecho começa
+    # no novo, e cada linha
     # com + soma um. O --inter-hunk-context=0 tira as linhas de contexto
     # que o diff.interHunkContext da configuração do git poria entre os
     # trechos, e que a conta não pula; o --no-ext-diff impede que um
@@ -433,13 +456,15 @@ linha_nova() {
 seguir() {
   # Depois da compilação sem erro, guarda o .tex para a próxima comparação
   # e leva o Evince à linha $1 sem a marca $SALTOU: o gancho pede o salto
-  # no PDF da primeira passada que compila e deixa a marca, e o salto
-  # daqui fica para quando ele não o pediu: na compilação sem passada
+  # no primeiro PDF de passada que copia e deixa a marca, e o salto daqui
+  # fica para quando ele não o pediu, como na compilação sem passada
   # nenhuma ou na passada cujo PDF o gancho não copiou, em que o PDF vem
-  # de build/ ao fim da compilação. Com a janela fechada, nada acontece.
+  # de build/ ao fim da compilação, se é mais novo que o do Evince ou se
+  # este não existe. Com a janela fechada, o salto não
+  # acontece.
   sem_rotulos "$OUT/$JOB.tex" >"$ANTERIOR"
   [ -n "$1" ] && [ ! -e "$SALTOU" ] || return 0
-  sleep 1.5  # o Evince recarrega o PDF antes do salto
+  sleep 1.5  # dá ao Evince tempo de recarregar o PDF antes do salto
   "$REPO/bin/evince-na-linha.sh" --se-aberto "$PDF" "$1" >/dev/null 2>&1 || true
 }
 
@@ -473,7 +498,10 @@ gerar() {
 # verbete, na classe, nos estilos e nas imagens refaz o PDF sem marca: o
 # --flatten não abre o \loadglsentries, o \documentclass, o \usepackage
 # nem o \RequirePackage, o latexdiff não lê as imagens, e o PDF inteiro,
-# o texto apagado inclusive, sai com o que está na árvore.
+# o texto apagado inclusive, sai com as siglas, a classe, os estilos e as
+# imagens da árvore; o verbete que saiu do glossário continua definido
+# pelo lado de antes, pelo bin/glossario-no-latexdiff.py, para o texto
+# apagado achar o rótulo.
 latex_sem_org() {
   local f capitulos
   capitulos=$(for f in texto/*.org; do tex_de "$f"; done)
@@ -522,8 +550,9 @@ estado() {
     codigo | xargs -r -d '\n' stat -L -c '%n %.9Y:%d:%i'
     latex_sem_org | xargs -r stat -c '%n %.9Y'
     # O link de texto/codigo/ cujo alvo não existe, que o stat -L não lê,
-    # entra pela data do próprio link, que muda quando ele passa a outro
-    # alvo, também ausente, em ordem fixa, como o codigo(). O -mindepth 1
+    # entra pela data do próprio link, que muda quando ele se refaz para
+    # outro alvo, também ausente (a troca que guarda a data, como a do
+    # cp -a, não aparece), em ordem fixa, como o codigo(). O -mindepth 1
     # deixa de fora o próprio texto/codigo, que, sendo um link válido
     # para uma pasta, o -xtype l daria por pendente com o -H.
     find -H texto/codigo -mindepth 1 ! -name '.*' -xtype l \
@@ -622,8 +651,10 @@ capitulos_de() {
 # Os caminhos que mudaram do estado $1 para o $2, um por linha: os das
 # linhas novas ou mudadas de $2 e, das linhas de $1 que não estão em $2, as
 # do código e do .setup, o que repete o caminho do mudado e traz o do
-# apagado, que também reexporta quem o puxa, para a exportação acusar o
-# arquivo que falta, em vez de o PDF ficar com o que ele tinha. A linha do
+# apagado, que também reexporta quem o puxa, em vez de o PDF ficar, sem
+# aviso, com o que ele tinha: a exportação acusa o #+INCLUDE do arquivo
+# que falta, e o #+SETUPFILE que falta o Org pula, e a exportação pode parar pelo que
+# ele definia, como uma macro que ficou sem definição. A linha do
 # estado termina pela data, depois do último espaço (no código, a data, o
 # dispositivo e o inode, ou, no link sem alvo, a data e "pendente", sem
 # espaço entre eles), e o caminho é o que vem antes dela, com os espaços
@@ -661,9 +692,11 @@ sem_repetir() {
 # O arquivo $1 é mais novo que o $2: pela data do alvo, como o -nt, ou pela
 # de um link no caminho dele, o próprio $1 ou uma pasta acima, como o
 # texto/codigo que aponta para outra pasta. O find, sem o -H nem o -L,
-# olha a data do próprio link, que muda quando ele passa a outro alvo,
-# mesmo a um mais velho que o $2; o estado() vê essa troca pelo inode do
-# alvo. O $2 vai ao -newer pelo realpath, porque esse find leria também
+# olha a data do próprio link, que muda quando ele se refaz para outro
+# alvo, mesmo um mais velho que o $2; o estado() vê essa troca, no
+# código, pelo dispositivo e pelo inode do alvo e, no .setup, pela data
+# do próprio link. O $2 vai ao -newer pelo realpath,
+# porque esse find leria também
 # a data do próprio $2 que é link, e o -nt lê a do alvo dele.
 mais_novo() {
   local p=$1 ref
@@ -677,17 +710,18 @@ mais_novo() {
 
 novo_da_arvore() {
   # Os .tex da árvore servem para os capítulos que não mudaram; põe em orgs
-  # só o .org mais novo que o próprio .tex, ou cujo código ou .setup puxado
-  # é mais novo que ele, para não pôr no latexdiff diferenças de
-  # exportação. Roda na partida e a cada BASE nova, porque o commit que
-  # move a BASE pode trazer à árvore o .tex de um capítulo cujo .org não
-  # mudou (o .tex reexportado), e novo/ ficaria com o capítulo da partida,
-  # que sairia no latexdiff ao contrário. As siglas, os estilos e as figuras o
-  # LuaLaTeX lê da árvore, em texto/latex/. O link fig/ ao lado de
+  # só o .org mais novo que o próprio .tex ou sem ele, ou cujo código ou
+  # .setup puxado é mais novo que o .tex (mais_novo()), para não pôr no
+  # latexdiff diferenças de exportação. Roda na partida e a cada BASE
+  # nova, porque o commit que move a BASE pode trazer à árvore o .tex de
+  # um capítulo cujo .org não mudou (o .tex reexportado), e novo/ ficaria
+  # com o capítulo da partida, que sairia no latexdiff ao contrário. As
+  # siglas, os estilos e as figuras o LuaLaTeX lê da árvore, em
+  # texto/latex/. O link fig/ ao lado de
   # novo/latex/ dá ao \graphicspath{{../}} do tcc.tex as figuras de
   # texto/fig/, para o bin/figura-no-latexdiff.py compilar a figura
-  # alterada; desde 02c979bf (2026-11-01) a pasta não existe, e o link fica
-  # quebrado até ela voltar.
+  # alterada; desde 02c979bf (2026-11-01) o git não guarda arquivo nela,
+  # e o link fica quebrado no checkout em que ela não existe.
   local arquivos
   rm -rf "$OUT/novo/latex" && cp -rp texto/latex "$OUT/novo/" &&
     ln -sfn "$REPO/texto/fig" "$OUT/novo/fig" || return 1
@@ -707,7 +741,7 @@ novo_da_arvore() {
 
 # O estado se lê antes de o novo_da_arvore() comparar as datas: o arquivo
 # salvo depois da leitura, também enquanto ele as compara, muda o estado,
-# e o laço o reexporta; lido depois, o estado o daria por visto.
+# e o laço o vê; lido depois, o estado o daria por visto.
 ultimo=$(estado)
 novo_da_arvore
 gerar "${orgs[@]}" || true
@@ -718,12 +752,14 @@ if [ "${VIEW:-pdf}" != none ] && [ -f "$PDF" ]; then
 fi
 echo "vigiando texto/*.org, texto/*.setup, texto/codigo/, texto/refs.bib e $(latex_sem_org | wc -l) arquivos de texto/latex/ (latex_sem_org()) contra $BASE${ACOMPANHA:+, que acompanha ${ACOMPANHA#refs/*/}}; Ctrl-C para parar"
 
-# A volta é de 0,2 s, e os arquivos têm de ficar parados por 0,5 s antes
-# da exportação: o Emacs grava o .org de uma vez, e a espera só junta os
-# arquivos que mudam juntos (um checkout, o refs.bib com o .org). Com a
-# volta de 1 s e 2 s de espera, ver a mudança levava de 2,2 a 2,9 s
-# (docs/processo/tempo-da-compilacao.md); cada volta custa uns 50 ms de
-# processador, no estado() e no git rev-parse do base_andou().
+# A volta é de 0,2 s, e, quando o estado muda, os arquivos têm de ficar
+# parados por 0,5 s antes da exportação: a espera junta os arquivos que
+# mudam juntos (um checkout, o refs.bib com o .org). Com a volta de 1 s e
+# 2 s de espera, ver a mudança levava de 2,2 a 2,9 s, pela estimativa de
+# docs/processo/tempo-da-compilacao.md; cada volta custa de 23 a 45 ms de
+# processador, no estado() e, quando a BASE acompanha HEAD ou um ramo, no
+# git rev-parse do base_andou() (medidas de
+# 50 voltas no host em 2026-11-20, que variam com a carga dele).
 while sleep 0.2; do
   agora=$(estado)
   mudou=
