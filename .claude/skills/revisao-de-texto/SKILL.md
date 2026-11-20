@@ -378,8 +378,11 @@ perguntas, e então o autor dá o rótulo.
    (`references/marcas-de-ia.md` da `escrita-academica`); a lista vale
    para o que o agente escreve, e não para a versão do autor.
 7. **Links para o trecho.** Espere o "PDF atualizado" do latexdiff ao vivo
-   (`texto/pdf/latexdiff-ao-vivo.out`, uns 10 s). A linha com "falhou" ou
-   "não compilo" no lugar do "PDF atualizado" deixa o PDF anterior, salvo
+   (`texto/pdf/latexdiff-ao-vivo.out`), que sai ao fim da compilação, uns
+   31 s depois da edição quando o `.aux` pede a segunda passada do
+   LuaLaTeX; o PDF da primeira chega ao Evince uns 16 s depois da
+   edição (`readme.org`, medido em 2026-11-19). A linha com "falhou" ou "não
+   compilo" no lugar do "PDF atualizado" deixa o PDF anterior, salvo
    quando ela ou a de cima diz "não devolvi o PDF de antes", que pode
    deixar o da passada; a de
    "compilação falhou" aponta o log. A de "não tirei" deixa o PDF novo,
