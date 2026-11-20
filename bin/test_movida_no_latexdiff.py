@@ -490,5 +490,320 @@ class Movidas(unittest.TestCase):
         self.assertEqual(md.movidas("\\DIFlstnova{x}", PICT), "\\DIFlstnova{x}")
 
 
+def coluna_nova(rotulo, n):
+    """A coluna de um par cuja listagem é nova, como o
+    bin/listagem-no-latexdiff.py a deixa; rotulo None tira o argumento
+    opcional do \\colunadecodigo."""
+    opcional = "" if rotulo is None else "[%s]" % rotulo
+    alvo = "" if rotulo is None else "\\def\\listagemalvo{%s}%%DIF >\n" % rotulo
+    return (r"\colunadecodigo" + opcional + r"""{\DIFadd{A}}
+""" + alvo + r"""\begingroup
+\DIFlstnova{DIFlst""" + str(n) + r"""}%
+\begin{Verbatim}[commandchars=\\\{\}]
+\DIFPY{k+kd}{const}
+\end{Verbatim}
+\endgroup%
+""")
+
+
+def par_novo(*colunas, rotulo="code:par"):
+    """O float do par lado a lado da versão nova, com a coluna (a) que
+    não mudou e as colunas dadas."""
+    return (r"""\begin{listing}[htbp]
+\caption{\label{""" + rotulo + r"""}\DIFadd{O par.}}
+\begin{ladoalado}
+\colunadecodigo[code:x]{X}
+\def\listagemalvo{code:x}%
+\begin{minted}{js}
+const x = 1;
+\end{minted}
+\let\listagemalvo\undefined
+""" + "".join(colunas) + r"""\end{ladoalado}
+\end{listing}
+""")
+
+
+def longe_do_lugar(lugar, apagada, nova):
+    """O .tex com o lugar no começo e, numa página adiante, a listagem
+    apagada e a nova, cada uma no bloco dela ("" para nenhuma)."""
+    return ("\\documentclass{article}\n\\begin{document}\nTexto um.\n\n" + lugar
+            + "Texto dois.\n\n\\clearpage\nTexto tres.\n\n\\DIFdelbegin "
+            + apagada + "\\DIFdelend Texto quatro.\n\n\\DIFaddbegin "
+            + nova + "\\DIFaddend\\end{document}\n")
+
+
+# O par da versão velha, desfeito: a coluna code:a apagada, que o
+# filtro das listagens pintou, entre o \begin e o \end do ladoalado
+# comentados.
+PAR_APAGADO = r"""%DIFDELCMD < \begin{listing}[htbp]
+%DIFDELCMD < %%%
+%DIFDELCMD < \caption{%
+{%DIFAUXCMD
+%DIFDELCMD < \label{code:par}%%%
+\DIFdel{O par.}}
+%DIFAUXCMD
+%DIFDELCMD < \begin{ladoalado}
+%DIFDELCMD < \colunadecodigo[code:a]{A}
+%DIFDELCMD < \def\listagemalvo{code:a}%%%
+\begingroup
+\DIFlstapagada{DIFlst1}%
+\begin{Verbatim}[commandchars=\\\{\}]
+\DIFPY{k+kd}{const}
+\end{Verbatim}
+\endgroup%
+%DIFDELCMD < \end{ladoalado}
+%DIFDELCMD < \end{listing}
+"""
+
+
+class ColunaDeUmPar(unittest.TestCase):
+    """A listagem que sai de um float próprio e entra como coluna de um
+    par, longe dali, ou que sai de uma coluna para um float próprio: a
+    coluna casa pelo rótulo do \\colunadecodigo, e não pelo \\label do
+    float do par."""
+
+    def test_float_que_vira_coluna(self):
+        saida = md.movidas(documento(
+            LISTAGEM_APAGADA, par_novo(coluna_nova("code:a", 2))), PICT)
+        self.assertIn("\\DIFmovida{velha}{listagem}{code:a}\\DIFlstapagada{", saida)
+        self.assertIn("\\DIFmovida{nova}{listagem}{code:a}\\DIFlstnova{", saida)
+        self.assertIn("\\DIFmovidalegenda{listing}{code:a}", saida)
+        self.assertEqual(saida.count("\\DIFmovidafim"), 1)
+
+    def test_comando_com_o_mesmo_comeco_nao_e_coluna(self):
+        # Um \colunadecodigo@ajuste, sob o \makeatletter, entre a coluna
+        # e a listagem não abre outra coluna, sem rótulo.
+        coluna = coluna_nova("code:a", 2).replace(
+            "\\begingroup", "\\colunadecodigo@ajuste\n\\begingroup")
+        saida = md.movidas(documento(LISTAGEM_APAGADA, par_novo(coluna)), PICT)
+        self.assertIn("\\DIFmovida{velha}{listagem}{code:a}\\DIFlstapagada{", saida)
+        self.assertIn("\\DIFmovida{nova}{listagem}{code:a}\\DIFlstnova{", saida)
+
+    def test_coluna_que_vira_float(self):
+        # O lugar velho é uma coluna do par: a legenda e o fim do float
+        # são do par, e só a aba muda.
+        saida = md.movidas(documento(PAR_APAGADO, LISTAGEM_NOVA), PICT)
+        self.assertIn("\\DIFmovida{velha}{listagem}{code:a}\\DIFlstapagada{", saida)
+        self.assertIn("\\DIFmovida{nova}{listagem}{code:a}\\DIFlstnova{", saida)
+        self.assertNotIn("\\DIFmovidalegenda", saida)
+        self.assertNotIn("\\DIFmovidafim", saida)
+
+    def test_duas_colunas_de_dois_lugares(self):
+        apagada_b = LISTAGEM_APAGADA.replace("code:a", "code:b").replace(
+            "DIFlst1", "DIFlst3")
+        saida = md.movidas(documento(
+            LISTAGEM_APAGADA + apagada_b,
+            par_novo(coluna_nova("code:a", 2), coluna_nova("code:b", 4))), PICT)
+        for lado, rotulo in (("velha", "code:a"), ("velha", "code:b"),
+                             ("nova", "code:a"), ("nova", "code:b")):
+            with self.subTest(lado=lado, rotulo=rotulo):
+                self.assertIn("\\DIFmovida{%s}{listagem}{%s}" % (lado, rotulo), saida)
+        self.assertEqual(saida.count("\\DIFmovida{"), 4)
+
+    def test_rotulo_do_par_nao_casa_a_coluna(self):
+        # A listagem apagada com o \label do par não é a coluna dele.
+        apagada = LISTAGEM_APAGADA.replace("code:a", "code:par")
+        tex = documento(apagada, par_novo(coluna_nova("code:a", 2)))
+        self.assertEqual(md.movidas(tex, PICT), tex)
+
+    def test_coluna_sem_rotulo_fica_de_fora(self):
+        apagada = LISTAGEM_APAGADA.replace("code:a", "code:par")
+        tex = documento(apagada, par_novo(coluna_nova(None, 2)))
+        self.assertEqual(md.movidas(tex, PICT), tex)
+
+    def assertMovidas(self, saida, esperadas):
+        """Cada (lado, rótulo, marca) de esperadas sai com o \\DIFmovida
+        logo antes da marca, e nenhum outro."""
+        for lado, rotulo, marca in esperadas:
+            with self.subTest(lado=lado, rotulo=rotulo):
+                self.assertIn("\\DIFmovida{%s}{listagem}{%s}\\%s" % (lado, rotulo, marca),
+                              saida)
+        self.assertEqual(saida.count("\\DIFmovida{"), len(esperadas))
+
+    def test_coluna_de_um_lado_nao_da_rotulo_ao_outro(self):
+        # No lugar de um par desfeito, cuja coluna code:y apagada vai
+        # para longe, entra a listagem code:w, vinda de longe: a marca
+        # nova casa pelo \label novo do float, e não pelo rótulo da
+        # coluna apagada antes dela, e a apagada, pelo da coluna. O \end
+        # apagado do par vem antes da marca nova ou depois dela.
+        apagada = r"""\DIFdelbegin %DIFDELCMD < \begin{ladoalado}
+%DIFDELCMD < \colunadecodigo[code:y]{Y}
+%DIFDELCMD < \def\listagemalvo{code:y}%%%
+\begingroup
+\DIFlstapagada{DIFlst1}%
+\endgroup%
+"""
+        nova = r"""\DIFaddbegin \def\listagemalvo{code:w}
+\begingroup
+\DIFlstnova{DIFlst2}%
+\endgroup%
+\DIFaddend """
+        fim = "%DIFDELCMD < \\end{ladoalado}\n"
+        for nome, meio in (("antes", apagada + fim + "\\DIFdelend " + nova),
+                           ("depois", apagada + "\\DIFdelend " + nova
+                            + "\\DIFdelbegin " + fim + "\\DIFdelend ")):
+            with self.subTest(fim=nome):
+                lugar = (r"""\begin{listing}[htbp]
+\caption{\DIFdelbegin %DIFDELCMD < \label{code:par}%%%
+\DIFdelend \DIFaddbegin \label{code:w}\DIFaddend O.}
+""" + meio + "\\end{listing}\n")
+                saida = md.movidas(longe_do_lugar(
+                    lugar,
+                    LISTAGEM_APAGADA.replace("code:a", "code:w").replace("DIFlst1", "DIFlst3"),
+                    LISTAGEM_NOVA.replace("code:a", "code:y").replace("DIFlst2", "DIFlst4")),
+                    PICT)
+                self.assertMovidas(saida, (("velha", "code:y", "DIFlstapagada{DIFlst1}"),
+                                           ("nova", "code:w", "DIFlstnova{DIFlst2}"),
+                                           ("velha", "code:w", "DIFlstapagada{DIFlst3}"),
+                                           ("nova", "code:y", "DIFlstnova{DIFlst4}")))
+
+    def test_coluna_trocada_no_lugar_leva_o_rotulo_do_lado(self):
+        # No par que continua, a coluna code:a dá lugar à code:c: o
+        # \colunadecodigo apagado e o acrescentado vêm antes das duas
+        # marcas. A apagada casa pelo rótulo velho, code:a, que entra
+        # longe dali, e a nova, pelo novo, code:c, que sai de longe.
+        lugar = r"""\begin{listing}[htbp]
+\caption{\label{code:par}O par.}
+\begin{ladoalado}
+\colunadecodigo[code:x]{X}
+\begin{minted}{js}
+x
+\end{minted}
+\DIFdelbegin %DIFDELCMD < \colunadecodigo[code:a]{A}
+%DIFDELCMD < \def\listagemalvo{code:a}%%%
+\DIFdelend \DIFaddbegin \colunadecodigo[code:c]{\DIFadd{C}}
+\def\listagemalvo{code:c}%DIF >
+\DIFaddend \begingroup
+\DIFlstapagada{DIFlst1}%
+\endgroup%
+\begingroup
+\DIFlstnova{DIFlst2}%
+\endgroup%
+\end{ladoalado}
+\end{listing}
+"""
+        saida = md.movidas(longe_do_lugar(
+            lugar,
+            LISTAGEM_APAGADA.replace("code:a", "code:c").replace("DIFlst1", "DIFlst3"),
+            LISTAGEM_NOVA.replace("DIFlst2", "DIFlst4")), PICT)
+        self.assertMovidas(saida, (("velha", "code:a", "DIFlstapagada{DIFlst1}"),
+                                   ("nova", "code:a", "DIFlstnova{DIFlst4}"),
+                                   ("velha", "code:c", "DIFlstapagada{DIFlst3}"),
+                                   ("nova", "code:c", "DIFlstnova{DIFlst2}")))
+
+    def test_end_apagado_e_outro_acrescentado_adiante(self):
+        # O par continua, e o latexdiff alinha o \end dele com o texto
+        # que vem depois: o \end sai num bloco apagado e entra noutro,
+        # mais adiante, depois da coluna code:c, vinda de longe. Do lado
+        # novo, o \begin fecha no \end acrescentado, e a coluna fica
+        # dentro do par.
+        lugar = r"""\begin{listing}[htbp]
+\caption{\label{code:par}O par.}
+\begin{ladoalado}
+\colunadecodigo[code:x]{X}
+\DIFdelbegin %DIFDELCMD < \end{ladoalado}
+%DIFDELCMD < Z
+\DIFdelend Z\DIFaddbegin
+""" + coluna_nova("code:c", 2) + r"""\end{ladoalado}
+\DIFaddend
+\end{listing}
+"""
+        saida = md.movidas(longe_do_lugar(
+            lugar,
+            LISTAGEM_APAGADA.replace("code:a", "code:c").replace("DIFlst1", "DIFlst3"),
+            ""), PICT)
+        self.assertMovidas(saida, (("velha", "code:c", "DIFlstapagada{DIFlst3}"),
+                                   ("nova", "code:c", "DIFlstnova{DIFlst2}")))
+
+    def test_begin_trocado_pela_exportacao(self):
+        # A coluna (a), code:a, sai para longe, e a code:c, mais longa,
+        # entra no lugar: a exportação troca o \begin{ladoalado}[1] pelo
+        # [2], e o \end fica o mesmo. Cada \begin fecha no \end comum, e
+        # cada marca casa pela coluna do lado dela.
+        lugar = r"""\begin{listing}[htbp]
+\caption{\label{code:par}O par.}
+\DIFdelbegin %DIFDELCMD < \begin{ladoalado}[1]
+%DIFDELCMD < \colunadecodigo[code:a]{A}
+%DIFDELCMD < \def\listagemalvo{code:a}%%%
+\begingroup
+\DIFlstapagada{DIFlst1}%
+\endgroup%
+\DIFdelend \DIFaddbegin \begin{ladoalado}[2]
+""" + coluna_nova("code:c", 2) + r"""\DIFaddend \colunadecodigo[code:b]{B}
+\begin{minted}{js}
+b
+\end{minted}
+\end{ladoalado}
+\end{listing}
+"""
+        saida = md.movidas(longe_do_lugar(
+            lugar,
+            LISTAGEM_APAGADA.replace("code:a", "code:c").replace("DIFlst1", "DIFlst3"),
+            LISTAGEM_NOVA.replace("DIFlst2", "DIFlst4")), PICT)
+        self.assertMovidas(saida, (("velha", "code:a", "DIFlstapagada{DIFlst1}"),
+                                   ("nova", "code:a", "DIFlstnova{DIFlst4}"),
+                                   ("velha", "code:c", "DIFlstapagada{DIFlst3}"),
+                                   ("nova", "code:c", "DIFlstnova{DIFlst2}")))
+
+    def test_texto_colunadecodigo_numa_legenda_nao_e_coluna(self):
+        # O texto de uma legenda, fora de um Código lado a lado, não abre
+        # coluna: nem a quebra \\ seguida da palavra colunadecodigo, nem o
+        # comando citado num \detokenize. A listagem casa pelo \label.
+        for texto in ("\\\\colunadecodigo[code:x]", "\\detokenize{\\colunadecodigo[code:x]}"):
+            with self.subTest(texto=texto):
+                apagada = LISTAGEM_APAGADA.replace(
+                    "\\DIFdel{A listagem A.}", "\\DIFdel{A listagem %s A.}" % texto)
+                nova = LISTAGEM_NOVA.replace(
+                    "\\DIFadd{A listagem A.}", "\\DIFadd{A listagem %s A.}" % texto)
+                saida = md.movidas(documento(apagada, nova), PICT)
+                self.assertEqual(saida.count("\\DIFmovida{"), 2)
+                self.assertIn("\\DIFmovida{nova}{listagem}{code:a}", saida)
+
+    def test_coluna_apagada_e_nova_no_mesmo_par_nao_e_movida(self):
+        # A coluna cujo código o filtro das listagens não compara sai
+        # apagada e nova no mesmo float: não mudou de lugar.
+        apagada = PAR_APAGADO.split("%DIFDELCMD < \\colunadecodigo")[1]
+        apagada = "%DIFDELCMD < \\colunadecodigo" + apagada.split(
+            "%DIFDELCMD < \\end{ladoalado}")[0]
+        tex = documento("", par_novo(apagada, coluna_nova("code:a", 2)))
+        self.assertEqual(md.movidas(tex, PICT), tex)
+
+    def test_figura_num_par_casa_pelo_label(self):
+        # A figura que sai de um float e entra, longe dali, num Código
+        # lado a lado, depois do \colunadecodigo[code:x]: não é coluna, e
+        # casa pelo \label do float, como fora de um Código lado a lado.
+        nova = figura_nova().replace(
+            "\\centering\n", "\\begin{ladoalado}\n\\colunadecodigo[code:x]{X}\n").replace(
+            "\\end{figure}", "\\end{ladoalado}\n\\end{figure}")
+        saida = md.movidas(documento(figura_apagada(), nova), PICT)
+        self.assertIn("\\DIFmovida{velha}{figura}{fig:a}\\begin{tikzpicture}", saida)
+        self.assertIn("\\DIFmovida{nova}{figura}{fig:a}\\begin{tikzpicture}", saida)
+        self.assertIn("\\DIFmovidalegenda{figure}{fig:a}", saida)
+        self.assertEqual(saida.count("\\DIFmovidafim"), 1)
+
+    def test_tabela_num_par_casa_pelo_label(self):
+        # A tabela, como a figura, não é coluna.
+        nova = TABELA_NOVA.replace(
+            "\\centering\n", "\\begin{ladoalado}\n\\colunadecodigo[code:x]{X}\n").replace(
+            "\\end{table}", "\\end{ladoalado}\n\\end{table}")
+        saida = md.movidas(documento(TABELA_APAGADA, nova), PICT)
+        self.assertIn("\\DIFmovida{velha}{tabela}{tab:a}\\DIFmolduradatabela{", saida)
+        self.assertIn("\\DIFmovida{nova}{tabela}{tab:a}\\DIFmolduradatabela{", saida)
+        self.assertIn("\\DIFmovidalegenda{table}{tab:a}", saida)
+        self.assertEqual(saida.count("\\DIFmovidafim"), 1)
+
+    def test_listagem_antes_da_primeira_coluna_casa_pelo_label(self):
+        # A listagem num Código lado a lado, antes de qualquer
+        # \colunadecodigo, não é coluna: casa pelo \label do float.
+        nova = LISTAGEM_NOVA.replace(
+            "\\begingroup", "\\begin{ladoalado}\n\\begingroup").replace(
+            "\\end{listing}", "\\colunadecodigo[code:x]{X}\n\\end{ladoalado}\n\\end{listing}")
+        saida = md.movidas(documento(LISTAGEM_APAGADA, nova), PICT)
+        self.assertIn("\\DIFmovida{velha}{listagem}{code:a}\\DIFlstapagada{", saida)
+        self.assertIn("\\DIFmovida{nova}{listagem}{code:a}\\DIFlstnova{", saida)
+        self.assertIn("\\DIFmovidalegenda{listing}{code:a}", saida)
+        self.assertEqual(saida.count("\\DIFmovidafim"), 1)
+
+
 if __name__ == "__main__":
     unittest.main()

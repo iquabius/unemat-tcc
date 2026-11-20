@@ -171,6 +171,15 @@ class Ambientes(unittest.TestCase):
             ("figure", tex.index("\\begin{figure}"), "gure}", True)])
         self.assertEqual(leitura.ambientes(r"figure", apagado=False), [])
 
+    def test_filtro(self):
+        # O \begin aceito fecha no segundo \end, e não no primeiro, que o
+        # filtro recusa.
+        tex = "\\begin{figure}\\end{figure}\\end{figure}"
+        leitura = saida.ler(tex, desde=0)
+        segundo = tex.rindex("\\end")
+        achados = leitura.ambientes(r"figure", filtro=lambda k: k in (0, segundo))
+        self.assertEqual([(a.inicio, a.fim) for a in achados], [(0, len(tex))])
+
 
 class Fonte(unittest.TestCase):
     """O rótulo do float na saída e o mesmo float num .tex de um lado."""

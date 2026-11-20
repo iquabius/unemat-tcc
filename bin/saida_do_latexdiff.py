@@ -332,19 +332,21 @@ class Leitura:
         return (b is not None and b.lado == lado and b.inicio < inicio
                 and fim <= b.ate)
 
-    def ambientes(self, nomes, apagado=True):
+    def ambientes(self, nomes, apagado=True, filtro=None):
         """Os ambientes cujo nome a regex nomes casa inteira, em ordem do
         \\begin: o \\begin e o \\end num comando (com apagado, também no
         código apagado), cada \\end fechando o último \\begin aberto do
         mesmo nome; o \\begin sem \\end fica de fora, e o ambiente literal
-        também, que é um nó só e se acha por literal_em()."""
+        também, que é um nó só e se acha por literal_em(). Com filtro,
+        contam só o \\begin e o \\end em cuja posição ele dá verdadeiro."""
         regex = re.compile(nomes)
         abertos, saida = {}, []
         for no in self.nos:
             if no.tipo != "comando" or (no.apagado and not apagado):
                 continue
             m = AMBIENTE.match(self.tex, no.inicio)
-            if not m or not regex.fullmatch(m["nome"]):
+            if (not m or not regex.fullmatch(m["nome"])
+                    or (filtro is not None and not filtro(no.inicio))):
                 continue
             pilha = abertos.setdefault(m["nome"], [])
             if m["borda"] == "begin":

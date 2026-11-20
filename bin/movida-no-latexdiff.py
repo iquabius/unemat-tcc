@@ -35,21 +35,31 @@ DIFmolduraapagada ou DIFmolduranova da tabela. O float dela é o
 \\begin{figure}, {table} ou {listing} (com ou sem a estrela) mais
 próximo antes da marca cujo \\end vem depois dela. O rótulo é o do lado
 da marca, o da versão velha na apagada e o da nova na nova: o \\label do
-float, quando o float tem um só desse lado e a marca é a única dele
-desse lado; a marca do float sem \\label do lado, com dois rótulos
-diferentes, ou com outra marca do lado fica de fora. A legenda e o fim
-do lugar velho, abaixo, só entram quando a marca apagada é a de um float
-apagado inteiro: quando o float continua, com a ilustração trocada
-dentro dele, a legenda e o fim são do float vivo, e o filtro só troca as
-abas. São da versão velha o código e o código apagado (o comentário
-%DIFDELCMD < do latexdiff) fora de um bloco acrescentado, e da nova, o
-código fora de um bloco apagado. Contam a marca que é código, o \\begin
-e o \\end que são código ou código apagado, e o \\label cuja barra o TeX
-lê como comando, e não a segunda de um \\\\, fora de um comentário comum
-e de um trecho literal (o código em linha e os ambientes literais, como
-o minted e o verbatim, pela leitura do bin/saida_do_latexdiff.py); o
-rótulo vai num nome de \\label e de âncora, e só conta o que tem letras
-e algarismos ASCII e os sinais :._/+-. A apagada e a nova que o filtro
+float, quando os \\label do float desse lado dão um rótulo só e a marca
+é a única dele desse lado fora de uma coluna; a marca do float sem
+\\label do lado, com dois rótulos diferentes, ou com outra marca do lado
+fora de coluna fica de fora. A listagem que é uma coluna de um Código
+lado a lado (a marca dentro de um ambiente ladoalado cujo \\begin e cujo
+\\end são do lado dela, depois de um \\colunadecodigo do mesmo lado)
+leva o rótulo da coluna, o argumento opcional do último \\colunadecodigo
+do lado antes dela, que o texto/latex/src_code.sty define num \\label, e
+não o \\label do float, que é o do Código inteiro: a listagem que sai de
+um float próprio e entra como coluna, longe dali, ou o contrário, com o
+mesmo rótulo, forma par; a coluna sem rótulo fica de fora. A legenda e
+o fim do lugar velho, abaixo, só entram quando a marca apagada é a de um
+float apagado inteiro, fora de coluna: quando o lugar velho é uma
+coluna, a legenda e o fim são do Código inteiro, e quando o float
+continua, com a ilustração trocada dentro dele, são do float vivo; nos
+dois casos, o filtro só troca as abas. São da versão velha o código e o
+código apagado (o comentário %DIFDELCMD < do latexdiff) fora de um bloco
+acrescentado, e da nova, o código fora de um bloco apagado. Contam a
+marca que é código, o \\begin e o \\end que são código ou código
+apagado, e o \\label e o \\colunadecodigo cuja barra o TeX lê como
+comando, e não a segunda de um \\\\, fora de um comentário comum e de um
+trecho literal (o código em linha e os ambientes literais, como o minted
+e o verbatim, pela leitura do bin/saida_do_latexdiff.py); o rótulo vai
+num nome de \\label e de âncora, e só conta o que tem letras e
+algarismos ASCII e os sinais :._/+-. A apagada e a nova que o filtro
 delas mostra uma logo depois da outra, sem nada do texto de antes entre
 os dois floats, fora dos blocos que o latexdiff marca como mudados, não
 mudaram de lugar (a listagem do par que não se compara, a tabela trocada
@@ -110,10 +120,10 @@ bin/marcar-quebras.py, pelas formas que aquele script define (o
 QUEBRA dele), e não por uma cópia, para pulá-lo ao procurar a linha em
 branco em volta do bloco apagado e ao pôr o \\DIFmovidafim depois da
 ilustração. Ele não compila o .tex: o que ele põe é o \\DIFmovida e o
-\\DIFmovidalegenda, com um rótulo que o .tex já define num \\label, e
-o \\DIFmovidafim, às vezes com um \\par, e a MOLDURA define os três
-sempre que há marca. Na primeira passada, sem o .aux, a legenda diz o
-número 0, o padrão do refcount.
+\\DIFmovidalegenda, com um rótulo que o .tex já define num \\label ou
+num \\colunadecodigo, e o \\DIFmovidafim, às vezes com um \\par, e a
+MOLDURA define os três sempre que há marca. Na primeira passada, sem o
+.aux, a legenda diz o número 0, o padrão do refcount.
 """
 import re
 import sys
@@ -131,6 +141,13 @@ FLOAT = r"(?:figure|table|listing)\*?"
 # O rótulo que vai, como está, no nome de um \label e de uma âncora do
 # PDF: sem caractere ativo nem letra fora do ASCII.
 ROTULO = re.compile(r"\\label\{([A-Za-z0-9:._/+-]+)\}")
+# A coluna de um Código lado a lado (o \colunadecodigo do
+# texto/latex/src_code.sty), com o rótulo que o argumento opcional
+# define num \label, na mesma forma do ROTULO; sem ele, ou com outra
+# forma, o grupo fica vazio.
+COLUNA = re.compile(r"\\colunadecodigo(?![A-Za-z@])(?:\[([A-Za-z0-9:._/+-]+)\])?")
+# O ambiente do Código lado a lado, em que cada \colunadecodigo abre uma coluna.
+LADOALADO = r"ladoalado"
 # A legenda do float apagado, como o latexdiff 1.4.0 a deixa: o \caption
 # comentado e o argumento num grupo que ele abre fora do comentário, o
 # "grupo", que vira o argumento do \DIFmovidalegenda. O que vai dentro
@@ -187,6 +204,15 @@ def movidas(tex, picturenv):
     apagados = {(a.inicio, a.fim): a.apagado and leitura.no_em(a.fim - 1).apagado
                 and not any(v.inicio < a.fim and a.inicio < v.fim for v in vivos)
                 for a in ambientes}
+    # (início, fim) de cada Código lado a lado de cada lado (True, a versão
+    # velha; False, a nova), cujas colunas são as listagens dele: o \begin
+    # e o \end se emparelham entre os do lado, e o que não mudou vale nos
+    # dois. Numa pilha só, o \end apagado fecharia o Código que continua
+    # com um \end acrescentado adiante, e o \begin{ladoalado}[2] que a
+    # exportação põe no lugar do [1] deixaria o [1] sem \end.
+    ladoalados = {velha: [(p.inicio, p.fim) for p in leitura.ambientes(
+        LADOALADO, filtro=lambda k, velha=velha: do_lado(k, velha))]
+        for velha in (True, False)}
     por_float = {}
     for m in MARCA.finditer(tex, k0):
         if not ativo(m.start(), apagado=False):
@@ -197,18 +223,35 @@ def movidas(tex, picturenv):
     # As marcas de cada lado (True, a apagada; False, a nova) por rótulo e tipo
     lados = {True: {}, False: {}}
     for (a, b), ms in por_float.items():
-        # Cada marca casa pelo \label do float do lado dela, quando ele é
-        # um só e a marca é a única do lado. Cada uma leva o float cuja
-        # legenda e cujo fim são dela: o float apagado inteiro, ou None
-        # para a marca de um float que continua.
-        marcas = {True: [], False: []}
+        # Cada marca casa pelo rótulo do lado dela: a listagem dentro de um
+        # Código lado a lado do lado dela, pelo do último \colunadecodigo do
+        # mesmo lado entre o \begin{ladoalado} e ela (a coluna sem rótulo fica
+        # de fora); a figura e a tabela, e a listagem fora dele ou antes da
+        # primeira coluna do lado, pelo \label do float do mesmo lado, quando os
+        # \label do lado dão um rótulo só e a marca é a única do lado fora de
+        # coluna. Cada uma leva o float cuja legenda e cujo fim são dela: o
+        # float apagado inteiro, para a marca apagada fora de coluna; None para
+        # a coluna, cuja legenda e cujo lugar são do Código inteiro, para a
+        # marca nova e para a marca de um float que continua.
+        soltas = {True: [], False: []}
         for m in ms:
-            marcas[bool(m["fdel"] or m["ldel"] or m["tdel"])].append(m)
-        for velha, do_lado_ms in marcas.items():
+            velha = bool(m["fdel"] or m["ldel"] or m["tdel"])
+            t = tipo(m)
+            abre = None
+            if t == "listagem":
+                abre = next((p for p, q in ladoalados[velha] if p < m.start() < q), None)
+            colunas = [] if abre is None else [
+                c for c in COLUNA.finditer(tex, abre, m.start()) if do_lado(c.start(), velha)]
+            if not colunas:
+                soltas[velha].append(m)
+            elif rotulo := colunas[-1][1]:
+                lados[velha].setdefault((rotulo, t), []).append(
+                    ((a, b), m.start(), None))
+        for velha, sem_coluna in soltas.items():
             rotulos = {r[1] for r in ROTULO.finditer(tex, a, b) if do_lado(r.start(), velha)}
-            if len(do_lado_ms) == 1 and len(rotulos) == 1:
-                m = do_lado_ms[0]
-                lugar = (a, b) if apagados[(a, b)] else None
+            if len(sem_coluna) == 1 and len(rotulos) == 1:
+                m = sem_coluna[0]
+                lugar = (a, b) if velha and apagados[(a, b)] else None
                 lados[velha].setdefault((rotulos.pop(), tipo(m)), []).append(
                     ((a, b), m.start(), lugar))
     inicios = [a for a, _ in floats]
