@@ -79,11 +79,17 @@ o que o Login e o Placar ao Vivo não trazem leva "fora da rodada"; o Contador, 
 do autor em 2026-11-07). A adequação à atividade (ADR 0014) fica fora
 das duas tabelas, numa subseção e numa tabela próprias, com uma linha
 por exigência e uma coluna por atividade. Da
-primeira rodada para as outras, a linha de cada DC diz se a diferença
+primeira rodada para a segunda, a linha de cada DC diz se a diferença
 entre os modelos fica mantida, ampliada, reduzida, anulada, invertida
 ou surgida, e a célula da tabela, se a posição sobe, desce ou fica
 igual; o movimento de uma célula "dividida" se lê na tabela por
-exigência. Posição é onde o modelo "lies on each dimension", e a coluna, o
+exigência. Na terceira, a célula compara a coluna de destino de cada
+passo com a de origem, que entra com a posição da segunda rodada, e a
+linha compara a diferença de propagação entre o React e o Solid nos
+lados do quadrado com a mesma orquestração: atribuição (segunda
+rodada), mensagem (React com `useReducer` e Solid com mensagem) e
+acumulação (os dois com RxJS) (decisão do autor em 2026-11-07).
+Posição é onde o modelo "lies on each dimension", e a coluna, o
 perfil dele (Blackwell e Green 2003, p. 108 e 118). A viscosidade
 ocupa duas linhas, a de repetição e a de efeito dominó, cada uma com
 as posições e o valor da linha dela, porque os dois rótulos se relatam
@@ -116,6 +122,10 @@ Em vez de: a viscosidade numa linha só, com os dois rótulos na célula;
 a tabela fica uma linha menor, mas a célula teria duas posições, e a
 linha, um só valor para as duas viscosidades, que podem andar em
 sentidos opostos (falha o segundo critério do ADR 0050).
+Em vez de: na terceira rodada, a primeira como base dos rótulos, como
+nas outras; uma base só, mas o rótulo misturaria o crescimento da
+segunda com a refatoração da terceira, e a comparação deixaria de ser
+a do passo, que fixa o comportamento (falha o terceiro).
 Em vez de: a mesma tabela lida por exigência, sem campo que a diga
 (versão de 2026-11-08); uma tabela só, mas nenhuma regra dizia como
 ler, e a síntese por exigência do ADR 0014 ficava sem lugar (falha o

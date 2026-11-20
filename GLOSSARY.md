@@ -759,9 +759,11 @@ tecnologia, com a interface de onde vem a evidência: o que a avaliação diz
 dele na dimensão, "how it lies on each dimension" (Blackwell e Green,
 2003). É a célula da tabela-síntese, salvo onde ela leva a marca
 "dividida", quando duas interfaces apontam em sentidos opostos, que
-não é posição (ADR 0017). Da primeira rodada para as outras
-duas, a posição sobe, desce ou fica igual, e a diferença entre os modelos
-na DC fica mantida, ampliada, reduzida, anulada, invertida ou surgida (ADR
+não é posição (ADR 0017). Da primeira rodada para a segunda, a
+posição sobe, desce ou fica igual, e a diferença entre os modelos na DC
+fica mantida, ampliada, reduzida, anulada, invertida ou surgida. Na
+terceira, a posição se compara com a da coluna de que o passo parte, e
+a diferença, entre os lados do quadrado com a mesma orquestração (ADR
 0017). Subir não é melhorar: nenhuma dimensão é boa ou má em si.
 _Avoid_: conclusão (o termo até 2026-10-14; fica para o uso comum e para o
 capítulo); veredito e juízo (dizem qual é melhor); aumenta e diminui para

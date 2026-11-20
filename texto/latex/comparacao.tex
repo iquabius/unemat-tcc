@@ -764,10 +764,20 @@ vem a evidência.
 Quando duas interfaces apontam em sentidos opostos para o mesmo modelo na
 mesma \gls{dc}, a célula leva a marca \emph{dividida} no lugar da
 \gls{posicao}; “sem diferença” numa interface não conta como sentido oposto.
-Da primeira \gls{rodada} para as outras duas, a linha de cada \gls{dc} diz
-se a diferença entre os \glspl{modelo-prog} fica \emph{mantida}, \emph{ampliada},
+
+Da primeira \gls{rodada} para a segunda, a linha de cada \gls{dc} diz se a
+diferença entre os \glspl{modelo-prog} fica \emph{mantida}, \emph{ampliada},
 \emph{reduzida}, \emph{anulada}, \emph{invertida} ou \emph{surgida}, e a célula diz se a
 \gls{posicao} do modelo \emph{sobe}, \emph{desce} ou \emph{fica igual}.
+Na terceira, os mesmos rótulos têm outra base.
+A célula compara a coluna a que cada passo chega com a coluna de que ele
+parte, que entra com a \gls{posicao} da segunda \gls{rodada}.
+A linha compara a diferença entre o React e o Solid nos lados do quadrado com
+a mesma \gls{orquestracao}: por atribuição, na segunda \gls{rodada}; por
+mensagem, no React com \texttt{useReducer} e no Solid com mensagem; e por acumulação,
+nos dois com RxJS.
+Dos dois lados de cada comparação, o comportamento e o tamanho do código são
+os mesmos, e o rótulo isola a troca de um modo.
 
 Uma segunda tabela, com uma linha por \gls{exigencia} e uma coluna por
 modelo, diz em que \glspl{dc} cada modelo difere nela, com a
