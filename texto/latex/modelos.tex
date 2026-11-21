@@ -72,7 +72,9 @@ export function descontoDe(x: number): number {
 \end{listing}
 
 \begin{listing}[htbp]
-\caption{\label{code:precos-for}O desconto de cada item, menos o brinde, com o laço \texttt{for}.}
+\caption{\label{code:precos}O desconto de cada item, menos o brinde, com o laço \texttt{for} e com o \texttt{filter} e o \texttt{map}.}
+\begin{ladoalado}[1]
+\colunadecodigo[code:precos-for]{Laço \texttt{for}}
 \def\listagemalvo{code:precos-for}%
 \begin{minted}[]{typescript}
 import { descontoDe } from "modulo/carrinho";
@@ -86,11 +88,7 @@ for (let i = 0; i < xs.length; i++) {
 } // ds = [5.05, 2.1, 0.34]
 \end{minted}
 \let\listagemalvo\undefined
-\fonte{elaborado pelo autor.}
-\end{listing}
-
-\begin{listing}[htbp]
-\caption{\label{code:precos-map}Os mesmos descontos com o \texttt{filter} e o \texttt{map}, com a \texttt{descontoDe} do Código~\ref{code:carrinho}.}
+\colunadecodigo[code:precos-map]{\texttt{filter} e \texttt{map}}
 \def\listagemalvo{code:precos-map}%
 \begin{minted}[]{typescript}
 import { descontoDe } from "modulo/carrinho";
@@ -100,6 +98,7 @@ const ds = xs.filter((x) => x > 0).map(descontoDe);
 // ds = [5.05, 2.1, 0.34]
 \end{minted}
 \let\listagemalvo\undefined
+\end{ladoalado}
 \fonte{elaborado pelo autor.}
 \end{listing}
 
@@ -676,7 +675,9 @@ primeira chamada e, nas outras, com o valor da chamada anterior
 \cite[seção 22.1.3.18]{ecma2015}.
 
 \begin{listing}[htbp]
-\caption{\label{code:total-for}O total dos preços com o laço \texttt{for} e um acumulador.}
+\caption{\label{code:total}O total dos preços com o laço \texttt{for} e um acumulador, e com o \texttt{reduce}.}
+\begin{ladoalado}[1]
+\colunadecodigo[code:total-for]{Laço \texttt{for}}
 \def\listagemalvo{code:total-for}%
 \begin{minted}[]{typescript}
 const xs = [50.45, 0, 20.99, 3.44];
@@ -686,17 +687,14 @@ for (let i = 0; i < xs.length; i++) {
 } // total = 74.88
 \end{minted}
 \let\listagemalvo\undefined
-\fonte{elaborado pelo autor.}
-\end{listing}
-
-\begin{listing}[htbp]
-\caption{\label{code:total-reduce}O mesmo total com o \texttt{reduce}.}
+\colunadecodigo[code:total-reduce]{\texttt{reduce}}
 \def\listagemalvo{code:total-reduce}%
 \begin{minted}[]{typescript}
 const xs = [50.45, 0, 20.99, 3.44];
 const total = xs.reduce((total, x) => total + x, 0); // total = 74.88
 \end{minted}
 \let\listagemalvo\undefined
+\end{ladoalado}
 \fonte{elaborado pelo autor.}
 \end{listing}
 
@@ -769,7 +767,9 @@ soluções de um mesmo problema: na orientada a objetos, o círculo selecionado
 se altera no lugar; na funcional, a lista se troca por uma cópia.
 
 \begin{listing}[htbp]
-\caption{\label{code:carrinho-classe}O carrinho em classe, cujo método altera a lista do objeto.}
+\caption{\label{code:carrinhos}O carrinho em classe, cujo método altera a lista do objeto, e como função que devolve uma lista nova.}
+\begin{ladoalado}[2]
+\colunadecodigo[code:carrinho-classe]{Classe}
 \def\listagemalvo{code:carrinho-classe}%
 \begin{minted}[]{typescript}
 class Carrinho {
@@ -786,11 +786,7 @@ carrinho.adicionar(20.99);
 // carrinho.itens = [50.45, 20.99]
 \end{minted}
 \let\listagemalvo\undefined
-\fonte{elaborado pelo autor.}
-\end{listing}
-
-\begin{listing}[htbp]
-\caption{\label{code:carrinho-copia}O carrinho como função que devolve uma lista nova.}
+\colunadecodigo[code:carrinho-copia]{Função}
 \def\listagemalvo{code:carrinho-copia}%
 \begin{minted}[]{typescript}
 type Carrinho = { itens: number[] };
@@ -806,6 +802,7 @@ const comDois = adicionar(comUm, 20.99);
 // comDois.itens = [50.45, 20.99]
 \end{minted}
 \let\listagemalvo\undefined
+\end{ladoalado}
 \fonte{elaborado pelo autor.}
 \end{listing}
 \section{Programação reativa nas aplicações interativas}
@@ -954,7 +951,9 @@ serve aos \emph{tweets}, às cotações de ações e à posição do GPS que uma
 fora envia \cite[p. 73]{meijer2012}.
 
 \begin{listing}[htbp]
-\caption{\label{code:cronometro-solid}O cronômetro em Solid, com o tempo decorrido como função.}
+\caption{\label{code:cronometros}O cronômetro em Solid, com o tempo decorrido como função, e em React.}
+\begin{ladoalado}[2]
+\colunadecodigo[code:cronometro-solid]{Solid}
 \def\listagemalvo{code:cronometro-solid}%
 \begin{minted}[]{jsx}
 import { createSignal, onCleanup } from "solid-js";
@@ -983,7 +982,39 @@ function Cronometro() {
 }
 \end{minted}
 \let\listagemalvo\undefined
-\fonte{elaborado pelo autor.}
+\colunadecodigo[code:cronometro-react]{React}
+\def\listagemalvo{code:cronometro-react}%
+\begin{minted}[]{jsx}
+import { useEffect, useState } from "react";
+
+function Cronometro() {
+  const [agora, setAgora] = useState(Date.now());
+  const [inicio, setInicio] = useState(agora);
+
+  useEffect(() => {
+    const intervalo = setInterval(() => {
+      setAgora(Date.now());
+    }, 1000);
+    return () => clearInterval(intervalo);
+  }, []);
+
+  const zerar = () => {
+    setInicio(agora);
+  };
+
+  const decorrido = agora - inicio;
+
+  return (
+    <>
+      <div>{decorrido}</div>
+      <button onClick={zerar}>Zerar</button>
+    </>
+  );
+}
+\end{minted}
+\let\listagemalvo\undefined
+\end{ladoalado}
+\fonte{(a) elaborado pelo autor; (b) adaptado de \textcite{meta2026i}.}
 \end{listing}
 
 \begin{listing}[htbp]
@@ -1026,41 +1057,6 @@ React, no Código \ref{code:cronometro-react}, a função que o efeito devolve
 chama o \texttt{clearInterval}, e o React a executa quando o componente é desmontado
 \cite{meta2026j}; no Solid, no Código \ref{code:cronometro-solid}, a mesma
 chamada vai no \texttt{onCleanup}, que roda nesse mesmo momento \cite{solidjs2026e}.
-
-\begin{listing}[htbp]
-\caption{\label{code:cronometro-react}O cronômetro do Código~\ref{code:cronometro-solid} escrito em React.}
-\def\listagemalvo{code:cronometro-react}%
-\begin{minted}[]{jsx}
-import { useEffect, useState } from "react";
-
-function Cronometro() {
-  const [agora, setAgora] = useState(Date.now());
-  const [inicio, setInicio] = useState(agora);
-
-  useEffect(() => {
-    const intervalo = setInterval(() => {
-      setAgora(Date.now());
-    }, 1000);
-    return () => clearInterval(intervalo);
-  }, []);
-
-  const zerar = () => {
-    setInicio(agora);
-  };
-
-  const decorrido = agora - inicio;
-
-  return (
-    <>
-      <div>{decorrido}</div>
-      <button onClick={zerar}>Zerar</button>
-    </>
-  );
-}
-\end{minted}
-\let\listagemalvo\undefined
-\fonte{adaptado de \textcite{meta2026i}.}
-\end{listing}
 
 O React compara o valor passado à função que o \texttt{useState} devolve com o estado
 atual, por \texttt{Object.is}, e ignora a atualização quando os dois são iguais
@@ -1408,7 +1404,9 @@ O do Solid é uma forma de controle, que a seção \ref{sec:tecnologias} explica
 \end{listing}
 
 \begin{listing}[htbp]
-\caption{\label{code:cronometro-atribuicao}O cronômetro do Código~\ref{code:cronometro-callbacks} adaptado à orquestração por atribuição.}
+\caption{\label{code:cronometros-orquestracao}O cronômetro do Código~\ref{code:cronometro-callbacks} adaptado à orquestração por atribuição e à sequencial, com o Effect: depois do Zerar, a contagem segue o ritmo do \texttt{setInterval} na \linhadocodigo{code:cronometro-atribuicao}{7} e recomeça do clique na \linhadocodigo{code:cronometro-sequencial-effect}{15}.}
+\begin{ladoalado}[2]
+\colunadecodigo[code:cronometro-atribuicao]{Atribuição}
 \def\listagemalvo{code:cronometro-atribuicao}%
 \begin{minted}[]{typescript}
 const botao = document.getElementById("zerar")!;
@@ -1428,11 +1426,7 @@ botao.addEventListener("click", () => {
 });
 \end{minted}
 \let\listagemalvo\undefined
-\fonte{adaptado de \textcite[p.~2]{meyerovich2009}.}
-\end{listing}
-
-\begin{listing}[htbp]
-\caption{\label{code:cronometro-sequencial-effect}O cronômetro do Código~\ref{code:cronometro-callbacks} adaptado à orquestração sequencial, com o Effect.}
+\colunadecodigo[code:cronometro-sequencial-effect]{Sequencial (Effect)}
 \def\listagemalvo{code:cronometro-sequencial-effect}%
 \begin{minted}[]{typescript}
 import { Effect } from "effect";
@@ -1460,6 +1454,7 @@ const cronometro = Effect.gen(function* () {
 Effect.runFork(cronometro);
 \end{minted}
 \let\listagemalvo\undefined
+\end{ladoalado}
 \fonte{adaptado de \textcite[p.~2]{meyerovich2009}.}
 \end{listing}
 
@@ -1484,7 +1479,9 @@ export function atualizar(decorrido: number, mensagem: Mensagem): number {
 \end{listing}
 
 \begin{listing}[htbp]
-\caption{\label{code:cronometro-mensagem}O cronômetro do Código~\ref{code:cronometro-callbacks} adaptado à orquestração por mensagem.}
+\caption{\label{code:cronometros-mensagem-acumulacao}O cronômetro do Código~\ref{code:cronometro-callbacks} adaptado às orquestrações por mensagem e por acumulação, esta com o RxJS.}
+\begin{ladoalado}[2]
+\colunadecodigo[code:cronometro-mensagem]{Mensagem}
 \def\listagemalvo{code:cronometro-mensagem}%
 \begin{minted}[]{typescript}
 import { atualizar, type Mensagem } from "./modulo/atualizar.js";
@@ -1503,11 +1500,7 @@ setInterval(() => despachar({ tipo: "tique" }), 1000);
 botao.addEventListener("click", () => despachar({ tipo: "zerar" }));
 \end{minted}
 \let\listagemalvo\undefined
-\fonte{adaptado de \textcite[p.~2]{meyerovich2009}.}
-\end{listing}
-
-\begin{listing}[htbp]
-\caption{\label{code:cronometro-acumulacao}O cronômetro do Código~\ref{code:cronometro-callbacks} adaptado à orquestração por acumulação, com o RxJS.}
+\colunadecodigo[code:cronometro-acumulacao]{Acumulação (RxJS)}
 \def\listagemalvo{code:cronometro-acumulacao}%
 \begin{minted}[]{typescript}
 import { fromEvent, interval, map, merge, scan, startWith } from "rxjs";
@@ -1525,6 +1518,7 @@ merge(
   });
 \end{minted}
 \let\listagemalvo\undefined
+\end{ladoalado}
 \fonte{adaptado de \textcite[p.~2]{meyerovich2009}.}
 \end{listing}
 
