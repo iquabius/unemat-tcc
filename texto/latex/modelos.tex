@@ -809,12 +809,27 @@ const comDois = adicionar(comUm, 20.99);
 \end{listing}
 \section{Programação reativa nas aplicações interativas}
 \label{sec:pr}
-O \emph{Observer Pattern} separa os observadores, que consomem os eventos, dos
-observáveis, que os produzem \cite[p. 1127]{salvaneschi2017}.
+A \gls{poo} nasceu com o Simula, nos anos 1960, mas foi com o Smalltalk que
+ela passou à programação das interfaces gráficas \cite[p. 1]{kiss2014}.
+A orientação a objetos é especialmente natural nas interfaces, porque os
+componentes da tela, como os botões e os controles deslizantes, são objetos
+visíveis, com estado e operações próprios \cite[p. 10]{myers2000}.
+Um sistema repartido em classes que cooperam precisa manter coerentes os
+objetos relacionados, como a tabela e o gráfico de barras que mostram os
+mesmos dados, e o \emph{Observer Pattern} descreve como ligá-los
+\cite[p. 293-294]{gamma1995}.
+O padrão separa os observadores, que consomem os eventos, dos observáveis, que
+os produzem \cite[p. 1127]{salvaneschi2017}.
+O primeiro exemplo do padrão, e talvez o mais conhecido, está no
+\gls{mvc}\footnote{As principais relações do \gls{mvc} seguem três padrões: o
+\emph{Observer Pattern}, entre o modelo e as telas; o \emph{Composite}, nas telas
+aninhadas; e o \emph{Strategy}, na relação entre a tela e o controlador
+\cite[p. 4-6]{gamma1995}.} do Smalltalk-80, em que o modelo faz o papel do
+observável, e a tela, o do observador \cite[p. 303]{gamma1995}.
 
-A interface gráfica do Smalltalk-80 se organiza no \gls{mvc}, em que o
-modelo guarda uma lista de dependentes, as telas e os controladores, e avisa a
-todos quando se altera \cite[p. 27-28]{krasner1988}.
+No \gls{mvc}, o modelo guarda uma lista de dependentes, as telas e os
+controladores, e avisa a todos quando se altera
+\cite[p. 27-28]{krasner1988}.
 O controlador leva a ação do usuário ao modelo, e cada tela, avisada, pergunta
 ao modelo o estado novo e atualiza o que mostra, se precisar
 \cite[p. 28]{krasner1988}.

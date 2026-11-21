@@ -21,7 +21,7 @@
   cortadas.
 - Conferido: 2026-11-02.
 
-* [[file:../modelos.org::A interface gráfica do Smalltalk-80][modelos: A interface gráfica do Smalltalk-80]] (o desafio Update), p. 28
+* [[file:../modelos.org::No \[\[gls:mvc\]\], o modelo guarda][modelos: No MVC, o modelo guarda]] (o desafio Update), p. 28
 - Frase: “São as duas tarefas do desafio que Sperber e Schlegel (2025,
   p. 28) chamam de /Update/: montar a tela uma vez e depois alterá-la a
   cada aviso”.
@@ -34,7 +34,7 @@
   texto, e a frase o diz.
 - Conferido: 2026-11-21.
 
-* [[file:../modelos.org::A interface gráfica do Smalltalk-80][modelos: A interface gráfica do Smalltalk-80]] (a arquitetura do Elm), p. 32
+* [[file:../modelos.org::No \[\[gls:mvc\]\], o modelo guarda][modelos: No MVC, o modelo guarda]] (a arquitetura do Elm), p. 32
 - Frase: “na arquitetura do Elm, uma função só descreve a montagem, sem
   lógica à parte para a atualização (p. 32)”.
 - Trecho: “Model-View-Update solves the Update challenge: A single

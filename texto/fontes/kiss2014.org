@@ -530,3 +530,12 @@
 - Observação: o mesmo trecho sustenta, na seção do paradigma, a frase “No
   sexto caso, o que pesou”; aqui ele liga o carrinho à forma da alteração.
 - Conferido: 2026-11-15.
+
+* [[file:../modelos.org::A \[\[gls:poo\]\] nasceu com o Simula][modelos: A POO nasceu com o Simula]], p. 1 (o Smalltalk e a GUI)
+- Frase: “A POO nasceu com o Simula, nos anos 1960, mas foi com o
+  Smalltalk que ela passou à programação das interfaces gráficas”.
+- Trecho: “Even though OOP was born with the SIMULA programming language
+  in the 1960s [15], it was Smalltalk that coupled GUI development with
+  the OOP paradigm [25].” (p. 1)
+- Lido em: =acervo/kiss2014-oo-fp-gui.pdf=, p. 7 do PDF (p. 1).
+- Conferido: 2026-11-21.

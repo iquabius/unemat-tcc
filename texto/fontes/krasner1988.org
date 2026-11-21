@@ -1,7 +1,7 @@
 #+title: krasner1988: Krasner e Pope (1988), A Cookbook for Using the Model-View-Controller User Interface Paradigm in Smalltalk-80
 #+startup: overview
 
-* [[file:../modelos.org::A interface gráfica do Smalltalk-80][modelos: A interface gráfica do Smalltalk-80]] (os dependentes), p. 27-28
+* [[file:../modelos.org::No \[\[gls:mvc\]\], o modelo guarda][modelos: No MVC, o modelo guarda]] (os dependentes), p. 27-28
 - Frase: “o modelo guarda uma lista de dependentes, as telas e os
   controladores, e avisa a todos quando se altera”.
 - Trecho: “Views and controllers of a model are registered in a list as
@@ -12,7 +12,7 @@
   p. 2-3 do PDF (p. 27-28).
 - Conferido: 2026-11-21.
 
-* [[file:../modelos.org::A interface gráfica do Smalltalk-80][modelos: A interface gráfica do Smalltalk-80]] (o ciclo), p. 28
+* [[file:../modelos.org::No \[\[gls:mvc\]\], o modelo guarda][modelos: No MVC, o modelo guarda]] (o ciclo), p. 28
 - Frase: “O controlador leva a ação do usuário ao modelo, e cada tela,
   avisada, pergunta ao modelo o estado novo e atualiza o que mostra, se
   precisar”.
@@ -24,7 +24,7 @@
   p. 3 do PDF (p. 28).
 - Conferido: 2026-11-21.
 
-* [[file:../modelos.org::A interface gráfica do Smalltalk-80][modelos: A interface gráfica do Smalltalk-80]] (o contador), p. 37
+* [[file:../modelos.org::No \[\[gls:mvc\]\], o modelo guarda][modelos: No MVC, o modelo guarda]] (o contador), p. 37
 - Frase: “A atualização pode desenhar de novo a tela inteira, como no
   contador de Krasner e Pope (1988, p. 37)”.
 - Trecho: o método de atualização do CounterView, “update: aParameter
@@ -33,7 +33,7 @@
   p. 12 do PDF (p. 37).
 - Conferido: 2026-11-21.
 
-* [[file:../modelos.org::A interface gráfica do Smalltalk-80][modelos: A interface gráfica do Smalltalk-80]] (o aspecto), p. 28-29
+* [[file:../modelos.org::No \[\[gls:mvc\]\], o modelo guarda][modelos: No MVC, o modelo guarda]] (o aspecto), p. 28-29
 - Frase: “ou se limitar ao que o aviso indica, quando ele diz qual parte
   do modelo se alterou (p. 28-29)”.
 - Trecho: “The change messages with parameters (i.e., self changed:

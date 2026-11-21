@@ -1,0 +1,51 @@
+#+title: gamma1995: Gamma et al. (1995), Design Patterns: Elements of Reusable Object-Oriented Software
+#+startup: overview
+
+* [[file:../modelos.org::A \[\[gls:poo\]\] nasceu com o Simula][modelos: A POO nasceu com o Simula]], p. 293-294 (a coerência entre objetos)
+- Frase: “Um sistema repartido em classes que cooperam precisa manter
+  coerentes os objetos relacionados, como a tabela e o gráfico de barras
+  que mostram os mesmos dados, e o /Observer Pattern/ descreve como
+  ligá-los”.
+- Trecho: “A common side-effect of partitioning a system into a
+  collection of cooperating classes is the need to maintain consistency
+  between related objects.”; “Both a spreadsheet object and bar chart
+  object can depict information in the same application data object
+  using different presentations.” (p. 293); “The Observer pattern
+  describes how to establish these relationships.” (p. 294)
+- Lido em: =acervo/gamma1995-design-patterns.pdf=, p. 313-314 do PDF
+  (p. 293-294).
+- Observação: a fonte diz /spreadsheet/; a frase diz “tabela”, para não
+  se confundir com a Planilha do núcleo.
+- Conferido: 2026-11-21.
+
+* [[file:../modelos.org::A \[\[gls:poo\]\] nasceu com o Simula][modelos: A POO nasceu com o Simula]], p. 303 (o primeiro exemplo)
+- Frase: “O primeiro exemplo do padrão, e talvez o mais conhecido, está no
+  MVC do Smalltalk-80, em que o modelo faz o papel do observável, e a
+  tela, o do observador”.
+- Trecho: “The first and perhaps best-known example of the Observer
+  pattern appears in Smalltalk Model/View/Controller (MVC), the user
+  interface framework in the Smalltalk environment [KP88]. MVCs Model
+  class plays the role of Subject, while View is the base class for
+  observers.” (p. 303)
+- Lido em: =acervo/gamma1995-design-patterns.pdf=, p. 323 do PDF (p. 303).
+- Observação: o /Subject/ da fonte é o observável de Salvaneschi et al.
+  (2017, p. 1127), na frase anterior. A fonte põe só a tela como
+  observador; Krasner e Pope (1988, p. 27) põem também os controladores
+  entre os dependentes, e Gamma et al. deixam os controladores fora do
+  diagrama do MVC (p. 4).
+- Conferido: 2026-11-21.
+
+* [[file:../modelos.org::\[fn:mvc-padroes\] As principais relações][modelos: nota dos padrões do MVC]], p. 4-6 (os três padrões)
+- Frase: “As principais relações do MVC seguem três padrões: o /Observer
+  Pattern/, entre o modelo e as telas; o /Composite/, nas telas
+  aninhadas; e o /Strategy/, na relação entre a tela e o controlador”.
+- Trecho: “MVC decouples views and models by establishing a
+  subscribe/notify protocol between them.” (p. 4); “This more general
+  design is described by the Observer (page 293) design pattern.” e
+  “MVC supports nested views with the CompositeView class” (p. 5); “The
+  View-Controller relationship is an example of the Strategy (315)
+  design pattern.” e “the main relationships in MVC are given by the
+  Observer, Composite, and Strategy design patterns.” (p. 6)
+- Lido em: =acervo/gamma1995-design-patterns.pdf=, p. 24-26 do PDF
+  (p. 4-6).
+- Conferido: 2026-11-21.

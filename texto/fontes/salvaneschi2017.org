@@ -209,10 +209,9 @@
 - Lido em: =acervo/salvaneschi2017-comprehension-effect.pdf=, p. 1 e 3 do PDF (manuscrito;
   publicada = 1124 + página do PDF).
 - Conferido: 2026-10-09.
-* [[file:../modelos.org::O /Observer Pattern/ separa os observadores][modelos: O Observer Pattern separa os observadores]], p. 1127 (a definição do Observer Pattern)
-- Frase: “O /Observer Pattern/ separa os observadores, que consomem os
-  eventos, dos observáveis, que os produzem (Salvaneschi et al., 2017,
-  p. 1127).”
+* [[file:../modelos.org::A \[\[gls:poo\]\] nasceu com o Simula][modelos: A POO nasceu com o Simula]], p. 1127 (a definição do Observer Pattern)
+- Frase: “O padrão separa os observadores, que consomem os eventos, dos
+  observáveis, que os produzem (Salvaneschi et al., 2017, p. 1127).”
 - Trecho: “it decouples observers from observables, i.e., observables do
   not know (hold a static reference to) observers.”; “Conceptually,
   changes flow from observables to observers” (seção 1, p. 1127)
@@ -223,8 +222,10 @@
   2026-11-02, a frase citava Salvaneschi, Margara e Tamburrelli (2015,
   p. 953), que dizia “event consumers (observers)” e “event producers
   (observables)”; passou a 2017, revisado por pares e já citado na seção, na varredura das
-  fontes, e a de 2015 saiu do refs.bib.
-- Conferido: 2026-11-02.
+  fontes, e a de 2015 saiu do refs.bib. Em 2026-11-21, a frase deixou
+  de abrir a seção e passou a seguir Gamma et al. (1995), com “O padrão”
+  no lugar do nome.
+- Conferido: 2026-11-21.
 * [[file:../latex/glossario.tex::newglossaryentry{aplicacao}][glossario: aplicação interativa]], p. 1125
 - Frase: “essas aplicações também se chamam reativas”.
 - Trecho: as aplicações reativas incluem software interativo, como as GUIs; busca “user-interactive”, p. 1125.

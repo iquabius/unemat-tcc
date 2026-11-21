@@ -694,12 +694,24 @@ trabalhos relacionados.
   :CUSTOM_ID: sec:pr
   :END:
 
-  O /Observer Pattern/ separa os observadores, que consomem os eventos, dos
-  observáveis, que os produzem [[cite:salvaneschi2017][p. 1127]].
+  A [[gls:poo]] nasceu com o Simula, nos anos 1960, mas foi com o Smalltalk que
+  ela passou à programação das interfaces gráficas [[cite:kiss2014][p. 1]].
+  A orientação a objetos é especialmente natural nas interfaces, porque os
+  componentes da tela, como os botões e os controles deslizantes, são objetos
+  visíveis, com estado e operações próprios [[cite:myers2000][p. 10]].
+  Um sistema repartido em classes que cooperam precisa manter coerentes os
+  objetos relacionados, como a tabela e o gráfico de barras que mostram os
+  mesmos dados, e o /Observer Pattern/ descreve como ligá-los
+  [[cite:gamma1995][p. 293-294]].
+  O padrão separa os observadores, que consomem os eventos, dos observáveis, que
+  os produzem [[cite:salvaneschi2017][p. 1127]].
+  O primeiro exemplo do padrão, e talvez o mais conhecido, está no
+  [[gls:mvc]][fn:mvc-padroes] do Smalltalk-80, em que o modelo faz o papel do
+  observável, e a tela, o do observador [[cite:gamma1995][p. 303]].
 
-  A interface gráfica do Smalltalk-80 se organiza no [[gls:mvc]], em que o
-  modelo guarda uma lista de dependentes, as telas e os controladores, e avisa a
-  todos quando se altera [[cite:krasner1988][p. 27-28]].
+  No [[gls:mvc]], o modelo guarda uma lista de dependentes, as telas e os
+  controladores, e avisa a todos quando se altera
+  [[cite:krasner1988][p. 27-28]].
   O controlador leva a ação do usuário ao modelo, e cada tela, avisada, pergunta
   ao modelo o estado novo e atualiza o que mostra, se precisar
   [[cite:krasner1988][p. 28]].
@@ -1502,5 +1514,10 @@ O laço de eventos é definido pela especificação HTML
 [[cite:whatwg2026a][seção 8.1.7]] e, no Chromium, implementado pelo escalonador
 do Blink, que coordena as tarefas; o V8 executa o JavaScript e guarda a fila das
 microtarefas [[cites:&chromium2026;&v82026]].
+
+[fn:mvc-padroes] As principais relações do [[gls:mvc]] seguem três padrões: o
+/Observer Pattern/, entre o modelo e as telas; o /Composite/, nas telas
+aninhadas; e o /Strategy/, na relação entre a tela e o controlador
+[[cite:gamma1995][p. 4-6]].
 
 

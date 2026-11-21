@@ -1,0 +1,14 @@
+#+title: myers2000: Myers, Hudson e Pausch (2000), Past, Present, and Future of User Interface Software Tools
+#+startup: overview
+
+* [[file:../modelos.org::A \[\[gls:poo\]\] nasceu com o Simula][modelos: A POO nasceu com o Simula]], p. 10 (os componentes como objetos)
+- Frase: “A orientação a objetos é especialmente natural nas interfaces,
+  porque os componentes da tela, como os botões e os controles deslizantes, são
+  objetos visíveis, com estado e operações próprios”.
+- Trecho: “Object-oriented programming is especially natural for user
+  interface programming, since the components of user interfaces
+  (buttons, sliders, etc.) are manifested as visible objects with their
+  own state (which corresponds to instance variables) and their own
+  operations (which correspond to methods).” (p. 10)
+- Lido em: =acervo/myers2000-ui-tools.publicada.pdf=, p. 8 do PDF (p. 10).
+- Conferido: 2026-11-21.
