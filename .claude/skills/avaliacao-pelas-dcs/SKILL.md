@@ -106,7 +106,14 @@ Entrada: a interface e a rodada. Saída: `plano.md` (modelo em
    lê. Para cada uma, os arquivos da notação e
    os que ficam fora (domínio, estilo, testes, configuração), pelo
    `references/tecnologias.md`, e o `README.org` da pasta, que fica fora
-   da notação e o guia lê (passo 2).
+   da notação e o guia lê (passo 2). As escolhas de projeto que
+   qualquer tecnologia aceita ficam iguais antes da leitura, pelo
+   contrato de responsabilidades da interface
+   (`interfaces-graficas/openspec/specs/<interface>/contrato.md`, ADR
+   0048), mantido depois de cada mudança da segunda rodada. O plano
+   lista a seção "Declarado", quando houver, a diferença que o contrato
+   deixa entre as tecnologias e que o texto declara, e o guia a cita
+   como fato de outro lugar na DC em que ela aparece.
 3. **Atividade** (Blackwell e Green 2003, tabela 5.1, p. 113), que diz
    como ler cada DC, e nunca quais ler: as 14 DCs se percorrem em toda
    rodada, sem seleção prévia por perfil de atividade (ADR 0017, decisão

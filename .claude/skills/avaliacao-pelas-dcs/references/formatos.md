@@ -26,6 +26,11 @@ Commit lido: <sha> (<data>). Atividade: <busca e compreensão | modificação>
   provisório>).
 - ...
 
+Contrato de responsabilidades (ADR 0048):
+`interfaces-graficas/openspec/specs/<interface>/contrato.md`.
+Declarado: <cada diferença da seção "Declarado", com a tecnologia | a
+interface não tem a seção>.
+
 Perfil ou critério da adequação à atividade: <fig. 19 de Green e
 Blackwell 1998, p. 42, com Blackwell e Green 2003, p. 118 | critério do
 trabalho, nas dependências ocultas, na visibilidade e na expressividade

@@ -60,7 +60,10 @@ nome da pasta estão no `interfaces-graficas/AGENTS.md`.
 
 A partir do Web Component: a mesma classe e a mesma orquestração; o
 `@state()` e o `render()` com o *template* do `html` no lugar das
-escritas na tela, e o dado trocado por uma cópia, como os mapas da
+escritas na tela; pelo contrato de responsabilidades (ADR 0048), o
+que some da tela sai pela condição no *template*, como no React, e,
+no Login e no Placar ao Vivo, o estado tem a estrutura do React; e o
+dado trocado por uma cópia, como os mapas da
 Planilha e, até 2026-11-09, a lista do Desenhador de Círculos. O passo
 do Lit ao React é o passo de controle, na mesma célula, e muda a
 montagem, do *template* ao JSX, e o modelo de componente, da classe à

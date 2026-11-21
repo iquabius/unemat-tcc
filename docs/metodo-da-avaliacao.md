@@ -644,6 +644,10 @@ Leitura do agente, sem fonte que as declare; a skill as lista como do
 trabalho:
 
 - atribuir a uma DC uma diferença sem sinal escrito (ADR 0021);
+- atribuir ao modelo de programação uma escolha de projeto que qualquer
+  tecnologia aceita, como o número de campos do estado: o contrato de
+  responsabilidades a iguala antes da leitura (ADR 0048), e o que ele
+  deixa diferente se declara;
 - medir a interface especificada em vez da notação, como contar
   dependências que a especificação impõe a todas as tecnologias;
 - misturar na terceira rodada o efeito da biblioteca com o do modelo de
