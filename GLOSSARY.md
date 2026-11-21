@@ -54,9 +54,9 @@ O que se lê no código-fonte de uma implementação, como uma palavra, um
 operador ou uma chamada, e em que aparece uma diferença entre duas
 notações. A análise atribui cada diferença a uma DC pelo sinal escrito e
 diz em que balde ele está: na orquestração, na propagação, na montagem da
-tela ou no modelo de componente. O lugar mostra onde a causa está escrita,
-e o contraste nos dois passos, do Web Component ao Lit e do Lit ao React,
-decide a causa; a discordância entre os dois se declara (ADR 0021).
+tela ou no modelo de componente. O lugar mostra onde a causa está
+escrita; como o contraste nos dois passos e o lugar dão a causa está no
+ADR 0021.
 _Avoid_: sinal para o *signal* do Solid e do Web Component com *signals*
 (a abstração); impressão de leitura sem o trecho que a mostra; a ligação
 entre a coordenação e a montagem como balde
