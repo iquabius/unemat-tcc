@@ -1437,6 +1437,17 @@ class Metricas(unittest.TestCase):
         trecho = "Texto \\DIFmovida{nova}{figura}{fig:a-1}antes. Fim"
         self.assertEqual(anotar.palavras(trecho), 3)
 
+    def test_aba_e_coluna_do_par_não_contam(self):
+        # A aba do bin/par-no-latexdiff.py e a letra da coluna apagada não
+        # são texto do trabalho; o título apagado da coluna conta como
+        # texto que saiu.
+        trecho = ("Texto \\DIFlstlargura{1}{listagem antes~na largura~toda}\n"
+                  "\\DIFcolunaapagada{a}{\\DIFdel{Laço for}}\nFim")
+        self.assertEqual(anotar.palavras(trecho), 2)
+        lugares, _ = anotar.metricas("\\begin{document}\\chapter{A}\nTexto. " + trecho + "\n")
+        self.assertEqual(lugares[("A", "", "")]["palavras_menos"], 2)
+        self.assertEqual(lugares[("A", "", "")]["palavras"], 3)
+
     def test_legenda_da_movida_conta_só_o_texto(self):
         # O \DIFmovidalegenda leva o float e o rótulo, que não contam, e o
         # texto da legenda apagada, que conta.

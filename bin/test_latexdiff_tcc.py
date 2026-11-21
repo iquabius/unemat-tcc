@@ -1881,6 +1881,130 @@ class MesmaAlturaNoParLadoALado(MesmaAlturaComESemOLatexdiff):
         self.assertGreater(abas[1][0], direita[0])
 
 
+def duas_ou_par(par):
+    """Um documento da unemat-comp.cls com as duas listagens do desconto,
+    cada uma no seu float, com a legenda e a fonte, ou, com o par, as duas
+    nas colunas de um Código só (o ladoalado do texto/latex/src_code.sty),
+    com a legenda da primeira acrescida. A coluna (a) não muda; a (b)
+    junta três linhas numa, e o bin/listagem-no-latexdiff.py a compara."""
+    laco = ("\\def\\listagemalvo{code:for}%\n\\begin{minted}[]{js}\n"
+            "const ds = [];\nfor (const x of xs) {\n  ds.push(f(x));\n}\n"
+            "\\end{minted}\n\\let\\listagemalvo\\undefined\n")
+    mapa = ("\\def\\listagemalvo{code:map}%\n\\begin{minted}[]{js}\n"
+            + ("const ds = xs.map(f);\n" if par else "const ds = xs\n  .map(\n    f);\n")
+            + "\\end{minted}\n\\let\\listagemalvo\\undefined\n")
+    fonte = "\\fonte{elaborado pelo autor.}\n\\end{listing}\n"
+    if par:
+        listagens = ("\\begin{listing}[h]\n\\caption{\\label{code:par}O laço for e o map.}\n"
+                     "\\begin{ladoalado}[1]\n\\colunadecodigo[code:for]{Laço for}\n" + laco
+                     + "\\colunadecodigo[code:map]{O map}\n" + mapa
+                     + "\\end{ladoalado}\n" + fonte)
+    else:
+        listagens = ("\\begin{listing}[h]\n\\caption{\\label{code:for}O laço for.}\n"
+                     + laco + fonte + "\n\\begin{listing}[h]\n"
+                     "\\caption{\\label{code:map}Legendamap da segunda.}\n" + mapa + fonte)
+    return ("\\documentclass[relatorio]{unemat-comp}\n\\begin{document}\n"
+            "Texto antes.\n\n" + listagens + "\nTexto depois.\n\\end{document}\n")
+
+
+@unittest.skipUnless(TEX and shutil.which("pdftotext"), "sem latexdiff, pdflatex ou pdftotext")
+class ParLadoALado(unittest.TestCase):
+    """Duas listagens que viram as colunas de um Código só, e o contrário
+    (bin/par-no-latexdiff.py, variante escolhida pelo autor em
+    2026-11-19): a legenda apagada da segunda sai de dentro da coluna (a)
+    e vai abaixo da legenda nova, cada coluna cujo código já existia ganha
+    a aba "listagem antes na largura toda" no canto de cima do quadro do
+    código, e os dois quadros começam na mesma altura; no contrário, o
+    título apagado da coluna volta acima do código, com a aba "listagem
+    antes na coluna (a)". Compila no LuaLaTeX e no pdflatex, na
+    texto/latex/, com a classe, o minted e o latexmkrc do TCC."""
+
+    @classmethod
+    def setUpClass(cls):
+        tmp = tempfile.TemporaryDirectory()
+        cls.addClassCleanup(tmp.cleanup)
+        cls.dir = Path(tmp.name)
+        for nome, par in (("duas", False), ("par", True)):
+            (cls.dir / f"{nome}.tex").write_text(duas_ou_par(par), encoding="utf-8")
+        cls.tex = {}
+        for sentido, (velho, novo) in (("ida", ("duas", "par")), ("volta", ("par", "duas"))):
+            for motor in ("lualatex", "pdflatex"):
+                latexdiff = subprocess.run(
+                    HOST + [str(SCRIPT), str(cls.dir / f"{velho}.tex"),
+                            str(cls.dir / f"{novo}.tex"), motor],
+                    capture_output=True, text=True)
+                if latexdiff.returncode != 0:
+                    raise RuntimeError(f"{SCRIPT.name} saiu com {latexdiff.returncode}:\n"
+                                       f"{latexdiff.stderr}")
+                cls.tex[sentido, motor] = latexdiff.stdout
+                (cls.dir / f"{sentido}-{motor}.tex").write_text(latexdiff.stdout,
+                                                                encoding="utf-8")
+
+    def palavras(self, nome, motor):
+        """As palavras da primeira página, com a esquerda e o alto."""
+        opcao = "-lualatex" if motor == "lualatex" else "-pdf"
+        pdf = subprocess.run(
+            HOST + ["sh", "-c", 'cd "$1" && exec latexmk "$2" -pvc- -view=none '
+                    '-outdir="$3" -auxdir="$3" -interaction=nonstopmode -halt-on-error "$3/$4"',
+                    "sh", str(CLASSE.parent), opcao, str(self.dir), nome + ".tex"],
+            capture_output=True, text=True)
+        self.assertEqual(pdf.returncode, 0, pdf.stdout[-2000:])
+        html = subprocess.run(["pdftotext", "-f", "1", "-l", "1", "-bbox",
+                               str(self.dir / (nome + ".pdf")), "-"],
+                              capture_output=True, text=True, check=True).stdout
+        return [(float(x), float(y), w) for x, y, w in
+                re.findall(r'<word xMin="([\d.]+)" yMin="([\d.]+)"[^>]*>([^<]*)</word>', html)]
+
+    def test_ida_com_a_legenda_e_as_abas(self):
+        sem = sem_comentarios(corpo(self.tex["ida", "lualatex"]))
+        self.assertIn("\\DIFlegendaapagada{", sem)
+        self.assertIn("\\DIFlstlargura{1}{listagem antes~na largura~toda}", sem)
+        self.assertIn("\\DIFlstlargura{0}{listagem antes~na largura~toda}", sem)
+        self.assertNotIn("\\fonte{\\DIFdel", sem)
+
+    def test_ida_aba_no_canto_e_colunas_alinhadas(self):
+        for motor in ("lualatex", "pdflatex"):
+            with self.subTest(motor=motor):
+                palavras = self.palavras(f"ida-{motor}", motor)
+                # A legenda apagada da segunda, abaixo da legenda nova e
+                # acima do título da coluna (a).
+                alto = {w: y for _, y, w in reversed(palavras)}
+                self.assertLess(alto["Código"], alto["Legendamap"])
+                self.assertLess(alto["Legendamap"], alto["(a)"])
+                # O primeiro "const" de cada coluna, na mesma altura, e a
+                # aba da coluna entre o título dela e esse "const": no
+                # canto de cima do quadro, e não na altura do título.
+                # Na (b), a linha apagada e a acrescentada abrem com "const":
+                # vale a de cima.
+                const = [(x, y) for x, y, w in palavras if w == "const"]
+                meio = (min(x for x, _ in const) + max(x for x, _ in const)) / 2
+                esquerda = min(((x, y) for x, y in const if x < meio), key=lambda p: p[1])
+                direita = min(((x, y) for x, y in const if x > meio), key=lambda p: p[1])
+                self.assertAlmostEqual(esquerda[1], direita[1], delta=1)
+                abas = sorted((x, y) for x, y, w in palavras if w == "listagem")
+                self.assertEqual(len(abas), 2, abas)
+                titulo = next(y for _, y, w in palavras if w == "(a)")
+                for x, y in abas:
+                    self.assertGreater(y, titulo + 5)
+                    self.assertLessEqual(y, esquerda[1] + 1)
+                self.assertLess(abas[0][0], esquerda[0])
+                self.assertGreater(abas[1][0], direita[0])
+
+    def test_volta_com_o_titulo_apagado(self):
+        sem = sem_comentarios(corpo(self.tex["volta", "lualatex"]))
+        self.assertIn("\\DIFcolunaapagada{a}{\\DIFdel{Laço for}}", sem)
+        self.assertIn("\\DIFlstlargura{0}{listagem antes~na coluna~(a)}", sem)
+        for motor in ("lualatex", "pdflatex"):
+            with self.subTest(motor=motor):
+                # O título apagado ("Laço for", com maiúscula; a legenda diz
+                # "laço"), abaixo da legenda e acima do código da coluna.
+                palavras = self.palavras(f"volta-{motor}", motor)
+                alto = {w: y for _, y, w in reversed(palavras)}
+                self.assertLess(alto["Código"], alto["Laço"])
+                self.assertLess(alto["Laço"], alto["const"])
+                self.assertIn("antes", alto)
+
+
 DEZ_LINHAS = "".join(f"let x{k} = {k};\n" for k in range(1, 11))
 # O laço da comparada: o f(i) só muda de recuo (o ›), o h(i) sai (o -) e o
 # g(i) entra (o +).
