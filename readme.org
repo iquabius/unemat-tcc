@@ -343,8 +343,35 @@
    que cabe os do PDF do latexdiff, com os algarismos do número de linhas
    do maior trecho das duas colunas; a listagem velha com mais algarismos
    que a nova passa do vão. O par sem duas colunas com =:coluna= ou sem
-   =#+CAPTION=, a coluna com =#+CAPTION= e o =:coluna= fora de um
-   =ladoalado= param a exportação.
+   =#+CAPTION=, a coluna com =#+CAPTION=, o =:coluna= fora de um
+   =ladoalado= e o =:largura= que não é um inteiro positivo sem zero à
+   esquerda param a exportação.
+
+   As duas colunas têm a mesma largura, salvo com o =:largura= no
+   =#+ATTR_LATEX= do bloco: a largura do código da coluna (a), em
+   caracteres, a que a coluna soma a folga do fundo e a borda, e a (b)
+   fica com o resto (=:fonte "elaborado pelo autor." :largura 34=). Com
+   a coluna de linhas curtas mais estreita, a de linhas longas ganha o
+   espaço, pode partir menos linhas, e o Código pode ficar mais baixo.
+   A largura vai escrita no texto, e o PDF do latexdiff sai com as
+   mesmas colunas. O =:largura= que não deixa à (b) mais que a folga do
+   fundo e a borda dá um erro na compilação.
+
+   O =bin/largura-do-par.py= sugere o valor: compila cada par dos
+   =texto/latex/*.tex= com a coluna (a) em várias larguras (de 20 a 76
+   caracteres, de 1 em 1, ou a faixa de =--de=, =--ate= e =--passo=, com
+   o =--ate= até 200) e imprime, por par, as larguras com a menor
+   altura, em sequências de larguras vizinhas na faixa medida, e as
+   medidas com que compará-las, entre elas a largura natural de cada
+   coluna (a da maior linha, em caracteres), a altura com as colunas
+   iguais e a do =:largura= que o par já tem, quando ele cabe. Diz
+   também quando nenhuma largura da faixa fica abaixo das colunas
+   iguais, quando nenhuma cabe e a partir de que largura da faixa a (b)
+   fica sem espaço; =--todas= mostra a altura de cada largura medida. A
+   coluna estreitada além da largura natural parte nos pontos de quebra
+   do =\setminted= as linhas mais longas que ela, e o trecho sem ponto
+   de quebra passa da beira; a escolha entre a altura e a leitura é do
+   autor.
 
 *** Citar uma linha da listagem
 

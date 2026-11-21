@@ -72,9 +72,9 @@
   % com o frame ainda em none, o liga com a linha zero na cor do fundo.
   % Os números ficam a numbersep da beira de fora da borda.
   bgcolor=fundodocodigo,
-  bgcolorpadding=3pt, % o \DIFlst@fundosep do bin/listagem-no-latexdiff.py
+  bgcolorpadding=3pt, % o \DIFlst@fundosep do bin/listagem-no-latexdiff.py e o \ladoalado@moldura
   frame=single,
-  framerule=.3pt, % o \DIFlst@bordalado do bin/listagem-no-latexdiff.py
+  framerule=.3pt, % o \DIFlst@bordalado do bin/listagem-no-latexdiff.py e o \ladoalado@moldura
   rulecolor=bordadocodigo,
   %baselinestretch=1.2,
   fontsize=\footnotesize, % scriptsize, footnotesize, small
@@ -137,15 +137,49 @@
 % a mesma largura com e sem o latexdiff, e a linha longa quebra nos
 % mesmos pontos nos dois PDFs. O rótulo opcional da coluna leva o
 % \ref ao "N(a)" do Código, e as âncoras das linhas, ao \listagemalvo.
+%
+% O segundo argumento opcional, quando vem, dá à coluna (a) a largura de
+% tantos caracteres do código, mais a folga do fundo e a borda dos dois
+% lados, e à (b), o resto; sem ele, as duas têm a mesma largura. Ele
+% vem do :largura do bloco no Org, que o bin/largura-do-par.py sugere.
+% Escrito no texto, ele vale também no PDF do latexdiff, e a linha longa
+% quebra nos mesmos pontos nos dois. A largura que não deixa à (b) mais
+% que a folga e a borda para a compilação.
 \newlength{\ladoalado@vao}
-\newlength{\ladoalado@col}
+\newlength{\ladoalado@cola}
+\newlength{\ladoalado@colb}
+% A folga do fundo (bgcolorpadding) e a borda (framerule) do \setminted,
+% dos dois lados: o que a coluna tem além do código.
+\newlength{\ladoalado@moldura}
+\setlength{\ladoalado@moldura}{\dimexpr2\dimexpr3pt+.3pt\relax\relax}
 \newcounter{colunadecodigo}
-\newenvironment{ladoalado}[1][2]{%
+% As larguras do par: #1, os algarismos dos números; #2, os caracteres
+% da coluna (a), ou vazio para as colunas iguais. O ladoalado as usa, e
+% o bin/largura-do-par.py, para saber antes de medir se a (b) cabe.
+\newcommand{\ladoalado@larguras}[2]{%
   % Os números um ponto abaixo do fontsize do \setminted (\footnotesize).
   \settowidth{\@tempdima}{\footnotesize\ttfamily\numerodalinhatamanho 0}%
   \setlength{\ladoalado@vao}{\dimexpr\@tempdima*\numexpr2*#1+2\relax
     +2pt+6pt\relax}% o numbersep do \setminted e o respiro
-  \setlength{\ladoalado@col}{\dimexpr(\linewidth-\ladoalado@vao)/2\relax}%
+  \ifx\relax#2\relax
+    % As duas com a mesma largura, sem o sp que a divisão por dois sobra.
+    \setlength{\ladoalado@cola}{\dimexpr(\linewidth-\ladoalado@vao)/2\relax}%
+    \setlength{\ladoalado@colb}{\ladoalado@cola}%
+  \else
+    \settowidth{\@tempdima}{\footnotesize\ttfamily 0}%
+    \setlength{\ladoalado@cola}{\dimexpr\@tempdima*#2+\ladoalado@moldura\relax}%
+    \setlength{\ladoalado@colb}{\dimexpr\linewidth-\ladoalado@vao-\ladoalado@cola\relax}%
+  \fi}
+% O ! do segundo argumento o quer colado ao primeiro, como a exportação o
+% escreve: sem ele, o [ do começo do corpo, depois da quebra de linha,
+% viraria a largura.
+\NewDocumentEnvironment{ladoalado}{O{2}!o}{%
+  \IfNoValueTF{#2}{\ladoalado@larguras{#1}{}}{\ladoalado@larguras{#1}{#2}}%
+  \ifdim\ladoalado@colb>\ladoalado@moldura\else
+    \PackageError{src_code}{O :largura #2 nao deixa largura a coluna (b)}%
+      {A coluna (a) tem #2 caracteres, e a (b) fica sem largura para o
+       codigo. Diminua o :largura do bloco ladoalado no Org.}%
+  \fi
   \setcounter{colunadecodigo}{0}%
   \par\noindent\ignorespaces}{%
   \end{minipage}\par}
@@ -154,7 +188,7 @@
     \end{minipage}\hspace{\ladoalado@vao}%
   \fi
   \stepcounter{colunadecodigo}%
-  \begin{minipage}[t]{\ladoalado@col}%
+  \begin{minipage}[t]{\ifnum\value{colunadecodigo}=1 \ladoalado@cola\else\ladoalado@colb\fi}%
   {\small(\alph{colunadecodigo})~#2\par}\vspace{3pt}%
   \ifx\relax#1\relax\else
     \edef\@currentlabel{\thelisting(\alph{colunadecodigo})}\label{#1}%

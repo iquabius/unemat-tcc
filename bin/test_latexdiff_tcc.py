@@ -1712,7 +1712,7 @@ def quebras_fora_do_lugar(linhas):
     return fora
 
 
-def tres_floats(conteudo, preambulo="", par=False):
+def tres_floats(conteudo, preambulo="", par=False, largura=None):
     """Um documento da unemat-comp.cls com a figura, o código e a tabela,
     cada um com a legenda e a fonte; sem o conteúdo, só as legendas e as
     fontes, que o latexdiff não marca quando o conteúdo entra. O
@@ -1720,14 +1720,16 @@ def tres_floats(conteudo, preambulo="", par=False):
     mais larga que a moldura, que quebra. Com o par, o código vai na
     coluna da direita de um ladoalado (texto/latex/src_code.sty), e a da
     esquerda leva uma linha só; sem o conteúdo, as duas colunas ficam
-    vazias."""
+    vazias. Com a largura, a coluna da esquerda tem esses caracteres, e
+    a da direita, o resto."""
     figura = ("\\begin{tikzpicture}\\draw (0,0) rectangle (3,1.5);\\end{tikzpicture}\n"
               if conteudo else "")
     codigo = ("\\begin{minted}[]{js}\nfor (let i = 0; i < n; i++) {\n  f(i);\n"
               f"  {LINHA_LONGA}\n}}\n\\end{{minted}}\n" if conteudo else "")
     if par:
         esquerda = "\\begin{minted}[]{js}\nlet a = 1;\n\\end{minted}\n" if conteudo else ""
-        codigo = ("\\begin{ladoalado}\n\\colunadecodigo{Esquerda}\n" + esquerda
+        opcoes = f"[2][{largura}]" if largura else ""
+        codigo = (f"\\begin{{ladoalado}}{opcoes}\n\\colunadecodigo{{Esquerda}}\n" + esquerda
                   + "\\colunadecodigo{Direita}\n" + codigo + "\\end{ladoalado}\n")
     tabela = ("\\begin{tabular}{ll}\n\\hline\nModelo & Exemplo \\\\\n\\hline\n"
               "Imperativo & for \\\\\n\\hline\n\\end{tabular}\n" if conteudo else "")
@@ -1761,16 +1763,19 @@ class MesmaAlturaComESemOLatexdiff(unittest.TestCase):
 
     PREAMBULO = ""
     PAR = False
+    LARGURA = None
 
     @classmethod
     def setUpClass(cls):
         tmp = tempfile.TemporaryDirectory()
         cls.addClassCleanup(tmp.cleanup)
         cls.dir = Path(tmp.name)
-        (cls.dir / "velho.tex").write_text(tres_floats(False, cls.PREAMBULO, cls.PAR),
-                                           encoding="utf-8")
-        (cls.dir / "novo.tex").write_text(tres_floats(True, cls.PREAMBULO, cls.PAR),
-                                          encoding="utf-8")
+        # A versão velha fica sem a largura: o par a ganha junto com o
+        # conteúdo, e o latexdiff apaga o \begin{ladoalado} dela.
+        (cls.dir / "velho.tex").write_text(
+            tres_floats(False, cls.PREAMBULO, cls.PAR), encoding="utf-8")
+        (cls.dir / "novo.tex").write_text(
+            tres_floats(True, cls.PREAMBULO, cls.PAR, cls.LARGURA), encoding="utf-8")
 
     def palavras(self, nome, motor):
         """As palavras do PDF compilado, em ordem de leitura, com a
@@ -1830,8 +1835,8 @@ class MesmaAlturaComESemOLatexdiff(unittest.TestCase):
                       "\\DIFmolduradatabela{DIFmolduranova}{tabela nova}"):
             self.assertIn(marca, texto)
         (self.dir / f"diff-{motor}.tex").write_text(latexdiff.stdout, encoding="utf-8")
-        (self.dir / f"novo-{motor}.tex").write_text(tres_floats(True, self.PREAMBULO, self.PAR),
-                                                     encoding="utf-8")
+        (self.dir / f"novo-{motor}.tex").write_text(
+            tres_floats(True, self.PREAMBULO, self.PAR, self.LARGURA), encoding="utf-8")
         palavras_sem = self.palavras(f"novo-{motor}", motor)
         palavras_com = self.palavras(f"diff-{motor}", motor)
         sem, com = self.distancias(palavras_sem), self.distancias(palavras_com)
@@ -1914,6 +1919,46 @@ class MesmaAlturaNoParLadoALado(MesmaAlturaComESemOLatexdiff):
         self.assertEqual(len(abas), 2, abas)
         self.assertLess(abas[0][2], numero[0])
         self.assertGreater(abas[1][0], direita[0])
+
+
+class MesmaAlturaNoParComLargura(MesmaAlturaNoParLadoALado):
+    """A mesma altura no par com a coluna da esquerda estreitada a 12
+    caracteres, pouco mais que os 10 do "let a = 1;" (o segundo argumento
+    do ladoalado), que a versão velha não tinha: a coluna da direita fica
+    com o resto nos dois PDFs, e a linha longa dela quebra nos mesmos
+    pontos."""
+
+    LARGURA = 12
+
+    def test_largura_sem_espaco_para_a_coluna_b_da_erro(self):
+        # O :largura que não deixa à coluna da direita mais que a folga
+        # e a borda para no \PackageError do ladoalado, em vez de dar a
+        # ela uma largura negativa.
+        larga = tres_floats(True, self.PREAMBULO, self.PAR, 200)
+        (self.dir / "larga.tex").write_text(larga, encoding="utf-8")
+        r = subprocess.run(
+            HOST + ["sh", "-c", 'cd "$1" && exec latexmk -lualatex -pvc- -view=none '
+                    '-outdir="$2" -auxdir="$2" -interaction=nonstopmode -halt-on-error '
+                    '"$2/larga.tex"', "sh", str(CLASSE.parent), str(self.dir)],
+            capture_output=True, text=True)
+        self.assertNotEqual(r.returncode, 0)
+        log = (self.dir / "larga.log").read_text(encoding="utf-8", errors="replace")
+        self.assertIn("O :largura 200 nao deixa largura a coluna (b)", log)
+
+    def test_corpo_que_abre_com_colchete_nao_vira_largura(self):
+        # Sem o :largura, a exportação escreve o [2] e quebra a linha: o
+        # [ do começo do corpo, na linha seguinte, fica no corpo, e não
+        # vira o segundo argumento.
+        doc = tres_floats(True, self.PREAMBULO, self.PAR).replace(
+            "\\begin{ladoalado}\n", "\\begin{ladoalado}[2]\n[Nota]\n")
+        self.assertIn("[Nota]", doc)
+        (self.dir / "colchete.tex").write_text(doc, encoding="utf-8")
+        r = subprocess.run(
+            HOST + ["sh", "-c", 'cd "$1" && exec latexmk -lualatex -pvc- -view=none '
+                    '-outdir="$2" -auxdir="$2" -interaction=nonstopmode -halt-on-error '
+                    '"$2/colchete.tex"', "sh", str(CLASSE.parent), str(self.dir)],
+            capture_output=True, text=True)
+        self.assertEqual(r.returncode, 0, r.stdout[-2000:])
 
 
 def duas_ou_par(par):

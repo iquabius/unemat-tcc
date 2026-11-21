@@ -378,7 +378,9 @@ linha numerada."
 ;; sem ele) e o :fonte do bloco; cada coluna, um \colunadecodigo com o
 ;; título do :coluna e o #+NAME dela, que leva o coderef a "linha N do
 ;; Código M(a)". O ladoalado recebe os algarismos da maior linha das
-;; duas colunas, para o vão caber os números do PDF do latexdiff.
+;; duas colunas, para o vão caber os números do PDF do latexdiff, e o
+;; :largura do bloco, quando ele vem: a largura da coluna (a), em
+;; caracteres do código, que o bin/largura-do-par.py sugere.
 
 (defun listagens-org--sem-aspas (valor)
   "VALOR de um atributo sem as aspas que o Org devolve com ele."
@@ -426,16 +428,26 @@ linha numerada."
                                blocos))
            (linhas (listagens-org--linhas-dos-minted (or conteudo "")))
            (fonte (org-export-read-attribute :attr_latex bloco :fonte))
-           (opcoes (org-export-read-attribute :attr_latex bloco :options)))
+           (opcoes (org-export-read-attribute :attr_latex bloco :options))
+           (atributos (org-export-read-attribute :attr_latex bloco))
+           (largura (plist-get atributos :largura)))
       (unless (and (= (length blocos) 2) (= colunas 2) (= (length linhas) 2))
         (user-error "Listagem: o ladoalado %s precisa de duas colunas com :coluna"
                     nome))
       (unless (org-element-property :caption bloco)
         (user-error "Listagem: o ladoalado %s precisa de #+CAPTION" nome))
+      ;; Com ou sem aspas, como o :fonte. O :largura sem valor o Org lê
+      ;; como nil, e só o plist-member o separa do que falta.
+      (when largura (setq largura (listagens-org--sem-aspas largura)))
+      (when (and (plist-member atributos :largura)
+                 (not (and largura (string-match-p "\\`[1-9][0-9]*\\'" largura))))
+        (user-error "Listagem: o :largura do ladoalado %s é um número inteiro de caracteres: \"%s\""
+                    nome (or largura "")))
       (concat "\\begin{listing}" (or opcoes "[htbp]") "\n"
               (org-latex--caption/label-string bloco info)
-              (format "\\begin{ladoalado}[%d]\n"
-                      (length (number-to-string (apply #'max linhas))))
+              (format "\\begin{ladoalado}[%d]%s\n"
+                      (length (number-to-string (apply #'max linhas)))
+                      (if largura (format "[%s]" largura) ""))
               conteudo
               "\\end{ladoalado}\n"
               (if fonte (format "\\fonte{%s}\n" (listagens-org--sem-aspas fonte)) "")

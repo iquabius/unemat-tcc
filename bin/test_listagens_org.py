@@ -234,6 +234,30 @@ class LadoALado(Base):
         self.assertEqual(tex.count("\\label{code:par-b}"), 0, tex)
         self.assertIn("\\linhadocodigo{code:par-b}{1}", tex)
 
+    def test_largura_passa_ao_ladoalado(self):
+        # A largura da coluna (a), em caracteres, vai no segundo argumento
+        # opcional, depois dos algarismos.
+        rc, tex, err = self.exportar(lado_a_lado().replace(
+            '"elaborado pelo autor."\n', '"elaborado pelo autor." :largura 34\n'))
+        self.assertEqual(rc, 0, err)
+        self.assertIn("\\begin{ladoalado}[1][34]\n", tex)
+
+    def test_largura_entre_aspas_passa_sem_elas(self):
+        rc, tex, err = self.exportar(lado_a_lado().replace(
+            '"elaborado pelo autor."\n', '"elaborado pelo autor." :largura "34"\n'))
+        self.assertEqual(rc, 0, err)
+        self.assertIn("\\begin{ladoalado}[1][34]\n", tex)
+
+    def test_largura_que_nao_e_inteiro_positivo_interrompe(self):
+        # O :largura sem valor também, que o Org lê como nil.
+        for valor in ("0.4", "0", "034", ""):
+            with self.subTest(valor=valor):
+                rc, tex, err = self.exportar(lado_a_lado().replace(
+                    '"elaborado pelo autor."\n',
+                    f'"elaborado pelo autor." :largura {valor}\n'))
+                self.assertNotEqual(rc, 0)
+                self.assertIn("número inteiro de caracteres", err)
+
     def test_coluna_fora_do_par_interrompe(self):
         rc, tex, err = self.exportar(
             include("clique", '#+ATTR_LATEX: :coluna "Antes"\n  '))
