@@ -810,6 +810,26 @@ const comDois = adicionar(comUm, 20.99);
 O \emph{Observer Pattern} separa os observadores, que consomem os eventos, dos
 observáveis, que os produzem \cite[p. 1127]{salvaneschi2017}.
 
+A interface gráfica do Smalltalk-80 se organiza no \gls{mvc}, em que o
+modelo guarda uma lista de dependentes, as telas e os controladores, e avisa a
+todos quando se altera \cite[p. 27-28]{krasner1988}.
+O controlador leva a ação do usuário ao modelo, e cada tela, avisada, pergunta
+ao modelo o estado novo e atualiza o que mostra, se precisar
+\cite[p. 28]{krasner1988}.
+A atualização pode desenhar de novo a tela inteira, como no contador de
+\textcite[p. 37]{krasner1988}, ou se limitar ao que o aviso indica, quando
+ele diz qual parte do modelo se alterou (p. 28-29).
+São as duas tarefas do desafio que \textcite[p. 28]{sperber2025} chamam de
+\emph{Update}: montar a tela uma vez e depois alterá-la a cada aviso; na
+arquitetura do Elm, uma função só descreve a \gls{montagem}, sem lógica à
+parte para a atualização (p. 32).
+No Web Component do \gls{nucleo}, nenhum modelo avisa as telas que dependem
+dele, mas o código enfrenta o mesmo desafio: o tratador de cada evento escreve
+a atualização de cada elemento da tela que depende do valor novo (seção
+\ref{sec:tecnologias}).
+A ligação entre o Web Component e o \gls{mvc} é deste trabalho, e não das
+fontes.
+
 A \gls{pr} oferece \glspl{abstracao} para os valores que variam no tempo e
 cuida sozinha das dependências entre eles \cite[p. 52:1]{bainomugisha2013}.
 \textcite[p. 52:2]{bainomugisha2013} chamam as planilhas de “possivelmente a

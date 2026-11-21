@@ -1,0 +1,45 @@
+#+title: krasner1988: Krasner e Pope (1988), A Cookbook for Using the Model-View-Controller User Interface Paradigm in Smalltalk-80
+#+startup: overview
+
+* [[file:../modelos.org::A interface gráfica do Smalltalk-80][modelos: A interface gráfica do Smalltalk-80]] (os dependentes), p. 27-28
+- Frase: “o modelo guarda uma lista de dependentes, as telas e os
+  controladores, e avisa a todos quando se altera”.
+- Trecho: “Views and controllers of a model are registered in a list as
+  dependents of the model, to be informed whenever some aspect of the
+  model is changed. When a model has changed, a message is broadcast to
+  notify all of its dependents about the change.” (p. 27-28)
+- Lido em: =acervo/krasner1988-mvc-smalltalk.joop.pdf=,
+  p. 2-3 do PDF (p. 27-28).
+- Conferido: 2026-11-21.
+
+* [[file:../modelos.org::A interface gráfica do Smalltalk-80][modelos: A interface gráfica do Smalltalk-80]] (o ciclo), p. 28
+- Frase: “O controlador leva a ação do usuário ao modelo, e cada tela,
+  avisada, pergunta ao modelo o estado novo e atualiza o que mostra, se
+  precisar”.
+- Trecho: “the user takes some input action and the active controller
+  notifies the model to change itself accordingly. [...] Views can then
+  inquire of the model about its new state, and update their display if
+  necessary.” (p. 28)
+- Lido em: =acervo/krasner1988-mvc-smalltalk.joop.pdf=,
+  p. 3 do PDF (p. 28).
+- Conferido: 2026-11-21.
+
+* [[file:../modelos.org::A interface gráfica do Smalltalk-80][modelos: A interface gráfica do Smalltalk-80]] (o contador), p. 37
+- Frase: “A atualização pode desenhar de novo a tela inteira, como no
+  contador de Krasner e Pope (1988, p. 37)”.
+- Trecho: o método de atualização do CounterView, “update: aParameter
+  "Simply redisplay everything." self display” (p. 37).
+- Lido em: =acervo/krasner1988-mvc-smalltalk.joop.pdf=,
+  p. 12 do PDF (p. 37).
+- Conferido: 2026-11-21.
+
+* [[file:../modelos.org::A interface gráfica do Smalltalk-80][modelos: A interface gráfica do Smalltalk-80]] (o aspecto), p. 28-29
+- Frase: “ou se limitar ao que o aviso indica, quando ele diz qual parte
+  do modelo se alterou (p. 28-29)”.
+- Trecho: “The change messages with parameters (i.e., self changed:
+  someAspect) are used to pass information from the model to its
+  dependents about which aspect has changed, so as to minimize the amount
+  of view updating needed.” (p. 29)
+- Lido em: =acervo/krasner1988-mvc-smalltalk.joop.pdf=,
+  p. 3-4 do PDF (p. 28-29); o changed: aParameter aparece na p. 28.
+- Conferido: 2026-11-21.
