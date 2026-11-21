@@ -399,15 +399,15 @@ class ComOLatex(unittest.TestCase):
     def test_largura_que_so_cabe_no_vao_estreito_nao_cabe(self):
         # Na mancha de 455pt, com caracteres de 5,18pt, a (b) ainda tem
         # largura no vão estreito em toda a faixa de 78 a 81, e no vão
-        # largo do PDF do latexdiff, com os números de 9pt (35,9pt), só
-        # até o :largura 78: o 79 já pararia o PDF do latexdiff com a (b)
+        # largo do PDF do latexdiff, com os números de 8pt (32,8pt), só
+        # até o :largura 79: o 80 já pararia o PDF do latexdiff com a (b)
         # mudada.
         capitulo = self.tmp / "capitulo.tex"
         capitulo.write_text(PAR % "", encoding="utf-8")
         r = subprocess.run([sys.executable, str(SCRIPT), "--de", "78", "--ate", "81",
                             str(capitulo)], capture_output=True, text=True)
         self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
-        self.assertIn("não cabem: a partir de :largura 79", r.stdout)
+        self.assertIn("não cabem: a partir de :largura 80", r.stdout)
 
 
 if __name__ == "__main__":

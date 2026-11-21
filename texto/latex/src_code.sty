@@ -13,17 +13,19 @@
 % ele, o minted para com "Pygments style ... was not found".
 \usemintedstyle{github-light-high-contrast}
 
-% Os números das linhas na fonte do código, um ponto menores que ele, no
-% cinza mais claro que ainda passa de 4,5:1 contra o branco da margem
-% (WCAG 2.2, 1.4.3), o mesmo das listagens do latexdiff
+% Os números das linhas na fonte do código, dois pontos menores que ele
+% (8pt no \footnotesize, 6,88pt reais na escala de 0,86), no cinza mais
+% claro que ainda passa de 4,5:1 contra o branco da margem (WCAG 2.2,
+% 1.4.3), o mesmo das listagens do latexdiff
 % (bin/listagem-no-latexdiff.py): o texto cita a linha pelo número, e o
-% número menor não disputa com o código (escolha do autor de
-% 2026-11-18). Depois do número, a coluna do sinal da listagem do
-% latexdiff, vazia: com o numbersep, o número fica à mesma distância da
-% beira de fora do fundo nas duas, sem os lados da borda, que são zero.
-% O par lado a lado (abaixo) tira essa coluna.
+% número menor não disputa com o código (escolhas do autor de
+% 2026-11-18 e, os dois pontos, de 2026-11-21). Depois do número, a
+% coluna do sinal da listagem do latexdiff, vazia: com o numbersep, o
+% número fica à mesma distância da beira de fora do fundo nas duas, sem
+% os lados da borda, que são zero. O par lado a lado (abaixo) tira essa
+% coluna.
 \newcommand{\numerodalinhatamanho}{%
-  \fontsize{\strip@pt\dimexpr\f@size pt-1pt\relax}{\f@baselineskip}\selectfont}
+  \fontsize{\strip@pt\dimexpr\f@size pt-2pt\relax}{\f@baselineskip}\selectfont}
 \definecolor{numerodalinha}{HTML}{767676}
 % O fundo do código no cinza do bloco de código do GitHub, em que a cor
 % mais clara do estilo, a do comentário, ainda fica a 4,7:1 (WCAG 2.2,
@@ -244,7 +246,8 @@
 % o bin/largura-do-par.py, para saber antes de medir se a (b) cabe; fora
 % do ladoalado, o vão é o estreito.
 \newcommand{\ladoalado@larguras}[2]{%
-  % Os números um ponto abaixo do fontsize do \setminted (\footnotesize).
+  % Os números dois pontos abaixo do fontsize do \setminted
+  % (\footnotesize).
   \settowidth{\@tempdima}{\footnotesize\ttfamily\numerodalinhatamanho 0}%
   % Os números da listagem do filtro com os algarismos do #1, com o
   % numbersep do \setminted e o respiro: na margem da coluna (a), onde a

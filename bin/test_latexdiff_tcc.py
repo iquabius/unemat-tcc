@@ -495,9 +495,9 @@ class ComparadaSemCabecalho(Latexdiff):
 class NumerosNaMargemDaComparada(Latexdiff):
     """Os números e o sinal da listagem do latexdiff ficam fora da coluna
     do texto, na margem da página, como na comparação do Cursor (pedido
-    do autor de 2026-11-17), um ponto menores que o código (escolha do
-    autor de 2026-11-18). A margem é o começo do "Margem." do parágrafo
-    sem recuo."""
+    do autor de 2026-11-17), dois pontos menores que o código (escolhas
+    do autor de 2026-11-18 e de 2026-11-21). A margem é o começo do
+    "Margem." do parágrafo sem recuo."""
     CASO = tuple(com_listagem_do_laco(codigo).replace(
         "Texto.\n", "\\noindent Margem.\n\n")
         for codigo in (LACO, LACO.replace("f(i)", "g(i)")))
@@ -523,9 +523,9 @@ class NumerosNaMargemDaComparada(Latexdiff):
         self.assertTrue(codigo, palavras)
         for x0, y0, x1, y1, w in numeros:
             self.assertLess(x1, margem, w)
-            # A altura da caixa do pdftotext é a do corpo da fonte: 9/10
+            # A altura da caixa do pdftotext é a do corpo da fonte: 8/10
             # da do código, a 10pt.
-            self.assertAlmostEqual(y1 - y0, (codigo[0][3] - codigo[0][1]) * .9, delta=.1,
+            self.assertAlmostEqual(y1 - y0, (codigo[0][3] - codigo[0][1]) * .8, delta=.1,
                                    msg=w)
         for x0, *_ in codigo:
             self.assertGreater(x0, margem)
@@ -1908,13 +1908,13 @@ class MesmaAlturaNoParLadoALado(MesmaAlturaComESemOLatexdiff):
     que cabe os números dela, de um algarismo, o caractere entre eles, o
     sinal e o número de antes, dois algarismos a mais (escolhas do autor
     de 2026-11-21). As duas colunas iguais repartem a diferença, e a (b)
-    começa um algarismo (de 4,64bp, o 0 da DejaVu Sans Mono a 0,86 de
-    9pt) mais à direita; a linha longa dela pode quebrar em outro
+    começa um algarismo (de 4,13bp, o 0 da DejaVu Sans Mono a 0,86 de
+    8pt) mais à direita; a linha longa dela pode quebrar em outro
     ponto, sempre num dos lugares do \\setminted. A figura e a tabela
     continuam na mesma altura."""
 
     PAR = True
-    DESLOCAMENTO = 4.64
+    DESLOCAMENTO = 4.13
 
     def test_aba_da_coluna_da_esquerda_na_margem(self):
         # A aba "listagem nova" da coluna da esquerda vai à margem
@@ -1949,7 +1949,7 @@ class MesmaAlturaNoParComLargura(MesmaAlturaNoParLadoALado):
     inteiro dela, que começa dois algarismos mais à direita."""
 
     LARGURA = 12
-    DESLOCAMENTO = 2 * 4.64
+    DESLOCAMENTO = 2 * 4.13
 
     def test_largura_sem_espaco_para_a_coluna_b_da_erro(self):
         # O :largura que não deixa à coluna da direita mais que a folga
@@ -2377,11 +2377,12 @@ class NumerosComoOsDoLatexdiff(unittest.TestCase):
     """Na listagem normal do minted (texto/latex/src_code.sty), a coluna
     vazia depois do número da linha acaba onde acaba a coluna do sinal nas
     listagens do latexdiff, a 2pt da beira de fora da borda, que começa
-    na margem do texto, e o número sai na fonte do código, um ponto menor
-    que ele (escolhas do autor de 2026-11-18); os números de toda
-    listagem saem no cinza neutro, e o sinal, no preto (pedidos do autor
-    de 2026-11-17); e a borda da normal e a da comparada saem na cor e
-    nas espessuras do src_code.sty (escolhas do autor em 2026-11-18).
+    na margem do texto, e o número sai na fonte do código, dois pontos
+    menor que ele (escolhas do autor de 2026-11-18 e, os dois pontos, de
+    2026-11-21); os números de toda listagem saem no cinza neutro, e o
+    sinal, no preto (pedidos do autor de 2026-11-17); e a borda da
+    normal e a da comparada saem na cor e nas espessuras do src_code.sty
+    (escolhas do autor em 2026-11-18).
     Compila no
     LuaLaTeX, na texto/latex/, com a classe, o minted e o latexmkrc do TCC.
     A margem é o começo do "Margem." do parágrafo sem recuo."""
@@ -2452,14 +2453,14 @@ class NumerosComoOsDoLatexdiff(unittest.TestCase):
             borda = x1 if w[-1] in SINAIS else x1 + (x1 - x0) / len(w)
             self.assertAlmostEqual(self.margem - borda, 2, delta=.3, msg=w)
 
-    def test_um_ponto_menor_que_o_codigo(self):
-        # Cada caractere da margem com 9/10 da largura e da altura dos do
+    def test_dois_pontos_menor_que_o_codigo(self):
+        # Cada caractere da margem com 8/10 da largura e da altura dos do
         # "let", a 10pt.
         self.assertEqual(len(self.codigo), 10, self.codigo)
         x0, y0, x1, y1, _ = self.codigo[0]
         for nx0, ny0, nx1, ny1, w in self.numeros:
-            self.assertAlmostEqual((nx1 - nx0) / len(w), (x1 - x0) / 3 * .9, delta=.05, msg=w)
-            self.assertAlmostEqual(ny1 - ny0, (y1 - y0) * .9, delta=.05, msg=w)
+            self.assertAlmostEqual((nx1 - nx0) / len(w), (x1 - x0) / 3 * .8, delta=.05, msg=w)
+            self.assertAlmostEqual(ny1 - ny0, (y1 - y0) * .8, delta=.05, msg=w)
 
     def test_numeros_cinza_e_sinal_preto(self):
         digitos, sinais = 0, []

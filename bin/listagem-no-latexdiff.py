@@ -46,8 +46,8 @@ anterior (\\DIFlst@bordalado), e no alto e no pé, 0,6pt (escolhas do
 autor em 2026-11-16; a folga e a borda, em 2026-11-18). Em toda
 listagem do
 filtro, os números e o sinal ficam fora da coluna do texto, na margem da
-página, como os do minted sem a xleftmargin, na fonte do código e um
-ponto menores que ele, com o sinal na coluna logo depois da do número de
+página, como os do minted sem a xleftmargin, na fonte do código e dois
+pontos menores que ele, com o sinal na coluna logo depois da do número de
 depois, ou
 colado ao único número da listagem sem par, como na comparação do Cursor
 (pedido do autor de 2026-11-17). Os números saem no cinza neutro das
@@ -299,17 +299,17 @@ PREAMBULO = r"""%DIF LISTAGENS ALTERADAS (bin/listagem-no-latexdiff.py)
   \fi}
 % Os números e o sinal vão na margem da página, fora da coluna do texto,
 % como os do minted sem a xleftmargin, na fonte do código, como na
-% comparação do Cursor (pedido do autor de 2026-11-17), um ponto menores
-% que ele, como os do texto/latex/src_code.sty (escolha do autor de
-% 2026-11-18). A coluna de cada número cabe os algarismos do maior
-% número da listagem (o argumento do \DIFlst@medir), e a do sinal, um
-% caractere; as duas colunas de números encostam os números à
-% direita, com um caractere entre elas, e o sinal vem na coluna logo
-% depois da do número de depois. As larguras se medem no \DIFlst@fonte,
-% sobre o tamanho do código, que o \DIFlst@opcoesdocodigo põe no
-% \FV@FontSize.
+% comparação do Cursor (pedido do autor de 2026-11-17), dois pontos
+% menores que ele, como os do texto/latex/src_code.sty (escolhas do autor
+% de 2026-11-18 e, os dois pontos, de 2026-11-21). A coluna de cada
+% número cabe os algarismos do maior número da listagem (o argumento do
+% \DIFlst@medir), e a do sinal, um caractere; as duas colunas de números
+% encostam os números à direita, com um caractere entre elas, e o sinal
+% vem na coluna logo depois da do número de depois. As larguras se medem
+% no \DIFlst@fonte, sobre o tamanho do código, que o
+% \DIFlst@opcoesdocodigo põe no \FV@FontSize.
 \def\DIFlst@fonte{\ttfamily\upshape\mdseries
-  \fontsize{\strip@pt\dimexpr\f@size pt-1pt\relax}{\f@baselineskip}\selectfont}
+  \fontsize{\strip@pt\dimexpr\f@size pt-2pt\relax}{\f@baselineskip}\selectfont}
 % A coluna de cada número cabe os algarismos do maior número da
 % listagem, que o verbatim() passa ao \DIFlst@medir depois do
 % \DIFlstinicio, quando o tamanho do código já está no \FV@FontSize (00
