@@ -10,9 +10,11 @@ import importlib.util
 import io
 import json
 import os
+import shlex
 import subprocess
 import sys
 import tempfile
+import time
 import unittest
 import unittest.mock
 from pathlib import Path
@@ -69,6 +71,11 @@ class Base(unittest.TestCase):
         ambiente.start()
         self.addCleanup(ambiente.stop)
         os.environ.pop("CLAUDE_PROJECT_DIR", None)
+        # sem o bd da máquina, que leria o banco do TCC; o teste da reserva
+        # do bd põe um falso no lugar
+        bd = unittest.mock.patch.object(cc, "BD", str(Path(self.dir.name, NAO_HA)))
+        bd.start()
+        self.addCleanup(bd.stop)
         self.transcript([skill()])
 
     def transcript(self, entradas, nome="sessao.jsonl"):
@@ -343,6 +350,144 @@ class Mensagem(Base):
         self.assertIsNone(self.com("Fecha a tcc-abc."))
         self.assertIn("tcc-zzz", self.com("Fecha a tcc-zzz."))
         self.assertIn("tcc-def", self.com("Fecha a tcc-def."))
+
+    def jsonl(self, *ids):
+        """Grava no disco o .beads/issues.jsonl com as tarefas ids."""
+        p = Path(self.dir.name, ".beads", "issues.jsonl")
+        p.parent.mkdir(exist_ok=True)
+        p.write_text("".join(json.dumps({"id": i, "title": "x"}) + "\n" for i in ids),
+                     encoding="utf-8")
+
+    def test_tarefa_registrada_no_indice_ou_no_head_vale(self):
+        # o jsonl do checkout principal fica para trás do banco quando o
+        # passo 6 do merge o restaura ao HEAD; a tarefa que o índice ou o
+        # HEAD registram existe, ainda que o disco não a tenha
+        self.jsonl("tcc-abc", "tcc-nov")
+        self.git("add", ".beads/issues.jsonl")
+        self.jsonl("tcc-abc")
+        self.assertIsNone(self.com("Fecha a tcc-nov."))
+        self.git("commit", "-qm", "base")
+        self.jsonl("tcc-abc")
+        self.git("add", ".beads/issues.jsonl")
+        self.assertIsNone(self.com("Fecha a tcc-nov."))
+        self.assertIn("tcc-zzz", self.com("Fecha a tcc-zzz."))
+        # o índice temporário do commit, e não o do checkout
+        self.jsonl("tcc-abc", "tcc-tmp")
+        subprocess.run(["git", "add", ".beads/issues.jsonl"], cwd=self.dir.name, check=True,
+                       env=dict(os.environ, **GIT_DE_TESTE,
+                                GIT_INDEX_FILE=str(Path(self.dir.name, "indice-tmp"))))
+        self.jsonl("tcc-abc")
+        msg = BOA.replace("Conferido com", "Fecha a tcc-tmp.\n\nConferido com")
+        cmd = "git commit -F - <<'EOF'\n" + msg + "EOF\n"
+        self.assertIn("tcc-tmp", self.conferir(cmd))
+        self.assertIsNone(self.conferir("GIT_INDEX_FILE=indice-tmp " + cmd))
+        # numa subpasta, o git lê o índice relativo a partir da raiz da árvore
+        Path(self.dir.name, "sub").mkdir()
+        self.assertIsNone(self.conferir("cd sub && GIT_INDEX_FILE=indice-tmp " + cmd))
+        self.assertIsNone(self.conferir("GIT_INDEX_FILE=indice-tmp git -C sub " + cmd[4:]))
+        # o índice que o comando não deixa ler não é o do checkout
+        self.jsonl("tcc-abc", "tcc-ind")
+        self.git("add", ".beads/issues.jsonl")
+        self.jsonl("tcc-abc")
+        cmd = cmd.replace("tcc-tmp", "tcc-ind")
+        self.assertIsNone(self.conferir(cmd))
+        self.assertIn("tcc-ind", self.conferir("GIT_INDEX_FILE=$X " + cmd))
+
+    def test_mesclagem_vale_a_tarefa_que_o_ramo_registra(self):
+        self.jsonl("tcc-abc")
+        self.git("add", ".beads/issues.jsonl")
+        self.git("commit", "-qm", "base")
+        principal = self.git("symbolic-ref", "--short", "HEAD")
+        self.git("switch", "-q", "-c", "ramo")
+        self.jsonl("tcc-abc", "tcc-nov")
+        self.git("commit", "-qam", "Registra a tcc-nov\n\nA tcc-nov guarda o conserto.")
+        self.git("switch", "-q", principal)
+        cmd = "git merge --no-ff -m 'Mescla o ramo ramo: a {}' ramo"
+        self.assertIsNone(self.conferir(cmd.format("tcc-nov")))
+        self.assertIn("tcc-zzz", self.conferir(cmd.format("tcc-zzz")))
+
+    def test_serie_vale_a_tarefa_que_o_commit_ou_o_pai_registram(self):
+        self.jsonl("tcc-abc")
+        self.git("add", ".beads/issues.jsonl")
+        self.git("commit", "-qm", "base")
+        base = self.git("rev-parse", "HEAD")
+        self.jsonl("tcc-abc", "tcc-nov")
+        self.git("commit", "-qam", "Registra a tcc-nov\n\nA tcc-nov guarda o conserto.")
+        # a tarefa que o commit tira do jsonl vale pelo pai
+        self.jsonl("tcc-abc")
+        self.git("commit", "-qam",
+                 "Tira a tarefa do retrato\n\nA tcc-nov sai do jsonl, e a tcc-zzz não existe.")
+        # o disco fica no jsonl da base, como o passo 6 do merge o deixa
+        achados = cc.problemas_da_serie(Path(self.dir.name), f"{base}..HEAD")
+        self.assertEqual([(a, p) for _, a, p in achados],
+                         [("Tira a tarefa do retrato", ["tarefa citada que não existe no bd: tcc-zzz"])])
+
+    def bd_falso(self, corpo):
+        """Põe no lugar do bd um script com o corpo dado, que grava os
+        argumentos em bd.args."""
+        p = Path(self.dir.name, "bd-falso")
+        p.write_text("#!/bin/sh\n"
+                     f"printf '%s\\n' \"$@\" > {shlex.quote(str(Path(self.dir.name, 'bd.args')))}\n"
+                     + corpo, encoding="utf-8")
+        p.chmod(0o755)
+        cc.BD = str(p)  # o setUp desfaz a troca
+
+    def test_tarefa_so_no_banco_vale_pelo_bd(self):
+        # a tarefa que o banco tem e que o jsonl do disco perdeu, restaurado
+        # ao HEAD por um merge depois da criação: o bd responde por ela
+        self.jsonl("tcc-abc")
+        self.bd_falso("echo '[{\"id\": \"tcc-nov\", \"title\": \"x\"}]'\n")
+        self.assertIsNone(self.com("Fecha a tcc-nov."))
+        # o list só lê; o show gravaria o id em .beads/last-touched
+        args = Path(self.dir.name, "bd.args").read_text(encoding="utf-8").split()
+        self.assertEqual(args[:2], ["--readonly", "list"])
+        self.assertNotIn("show", args)
+        self.assertEqual(args[-2:], ["--id", "tcc-nov"])
+        # só pergunta ao bd pela tarefa que falta no jsonl
+        r = self.com("Fecha a tcc-abc e a tcc-zzz.")
+        self.assertIn("não existe no bd: tcc-zzz", r)
+        self.assertNotIn("tcc-abc", r)
+        args = Path(self.dir.name, "bd.args").read_text(encoding="utf-8").split()
+        self.assertNotIn("tcc-abc", args)
+        # o bd que sai com erro, mesmo com a lista, que responde outra coisa
+        # ou que demora deixa a recusa
+        lista = "echo '[{\"id\": \"tcc-nov\", \"title\": \"x\"}]'\n"
+        for corpo in ["exit 1\n", lista + "exit 1\n", "echo nada\n", "exec sleep 2\n"]:
+            with self.subTest(corpo=corpo), unittest.mock.patch.object(cc, "PRAZO_DO_BD", 0.5):
+                self.bd_falso(corpo)
+                inicio = time.monotonic()
+                self.assertIn("tcc-nov", self.com("Fecha a tcc-nov."))
+                self.assertLess(time.monotonic() - inicio, 1.5)
+
+    def test_serie_da_o_prazo_a_cada_commit_e_guarda_o_que_o_bd_confirma(self):
+        # a série não tem o teto do hook: o terceiro commit ainda pergunta
+        # ao bd, e a tarefa que ele já confirmou não se pergunta de novo
+        self.jsonl("tcc-abc")
+        self.git("add", ".beads/issues.jsonl")
+        self.git("commit", "-qm", "base")
+        base = self.git("rev-parse", "HEAD")
+        for t in ["tcc-bd1", "tcc-bd2", "tcc-bd1", "tcc-bd3"]:
+            self.git("commit", "-q", "--allow-empty", "-m", f"Cita uma tarefa\n\nCita a {t}.")
+        chamadas = Path(self.dir.name, "bd.chamadas")
+        self.bd_falso(f"echo x >> {shlex.quote(str(chamadas))}\nsleep 0.3\n"
+                      "printf '['; s=; for a in \"$@\"; do case $a in tcc-*)"
+                      " printf '%s{\"id\": \"%s\"}' \"$s\" \"$a\"; s=,;; esac; done; echo ']'\n")
+        with unittest.mock.patch.object(cc, "PRAZO_DO_BD", 0.6):
+            self.assertEqual(cc.problemas_da_serie(Path(self.dir.name), f"{base}..HEAD"), [])
+        self.assertEqual(len(chamadas.read_text(encoding="utf-8").split()), 3)
+
+    def test_prazo_do_bd_vale_para_o_processo_inteiro(self):
+        # o hook confere todos os commits do comando nos mesmos 10 s: o
+        # segundo commit não ganha outro prazo
+        self.jsonl("tcc-abc")
+        chamadas = Path(self.dir.name, "bd.chamadas")
+        self.bd_falso(f"echo x >> {shlex.quote(str(chamadas))}\nexec sleep 2\n")
+        msg = BOA.replace("Conferido com", "Fecha a tcc-nov.\n\nConferido com")
+        um = "git commit -F - <<'EOF'\n" + msg + "EOF\n"
+        with unittest.mock.patch.object(cc, "PRAZO_DO_BD", 0.5):
+            self.assertIn("tcc-nov", self.conferir(um + "git commit --allow-empty -F - <<'EOF'\n"
+                                                   + msg.replace("contagem", "soma") + "EOF\n"))
+        self.assertEqual(chamadas.read_text(encoding="utf-8").split(), ["x"])
 
     def test_adr_citado_tem_de_existir(self):
         self.assertIsNone(self.com("Pelo ADR 0002."))  # sem docs/adr, não se confere
