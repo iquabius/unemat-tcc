@@ -5,10 +5,10 @@
 // line-items.ts, l. 239-241, no commit 057f43d, lido em 2026-11-16), e o
 // desconto se arredonda em centavos. Os nomes são curtos (xs a lista, ds
 // os descontos; decisão do autor de 2026-11-15), e o código fica nas 80
-// colunas padrão do Prettier, como as outras listagens: na coluna de um
-// par lado a lado, a linha longa quebra no PDF (decisão do autor de
-// 2026-11-19). O laço lê cada preço por xs[i], sem o x declarado antes
-// dele e atualizado no incremento (decisão do autor de 2026-11-19). O
+// colunas padrão do Prettier: na coluna de um par lado a lado, a linha
+// longa quebra no PDF (decisão do autor de 2026-11-19). O laço lê cada
+// preço por xs[i], sem o x declarado antes dele e atualizado no
+// incremento (decisão do autor de 2026-11-19). O
 // desconto no lugar dos preços formatados é decisão do autor de
 // 2026-11-16. A descontoDe vem de modulo/carrinho.ts, que as
 // listagens do par e a cadeia compartilham (decisão do autor de

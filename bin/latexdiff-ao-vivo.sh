@@ -525,7 +525,7 @@ latex_sem_org() {
 # um link para outra pasta (-H), e a subpasta que é um link para outra
 # pasta, não: o find não desce por ela, e ela não entra; o link para um
 # arquivo entra (-xtype f); o arquivo cujo nome começa por ponto fica de
-# fora, em qualquer nível, como o .prettierrc.json e o .carrinho.ts.swp do
+# fora, em qualquer nível, como o .prettierrc.yaml e o .carrinho.ts.swp do
 # editor; e o arquivo de uma subpasta com ponto entra, porque um capítulo
 # pode puxá-lo. O texto/codigo/vendor/ entra junto, sem caso à parte:
 # nenhum capítulo o puxa, e a mudança nele não reexporta nada.

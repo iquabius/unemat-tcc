@@ -1,0 +1,16 @@
+# As listagens que passam pelo Prettier (a adaptação e o código do autor;
+# a cópia de uma fonte fica como no artigo) ficam nas 80 colunas que ele
+# usa por padrão. Cada arquivo que sai delas entra aqui num override
+# próprio, com o motivo no comentário de cima; o cabeçalho do arquivo diz
+# as colunas com que ele foi formatado.
+overrides:
+  # precos-map.ts (Código 2, coluna (b) do par dos preços): a cadeia do
+  # filter e do map lê melhor com um método por linha, em qualquer
+  # largura, e o Prettier só a parte assim quando ela não cabe na linha.
+  # Em 80 colunas, ela cabia numa linha de 51 caracteres, e o PDF a partia
+  # no espaço de x > 0, dentro da callback (tcc-g08z). De 35 a 50 colunas
+  # a saída é a mesma; 48 é o valor do .prettierrc.json que a pasta teve
+  # até 2026-11-20 (decisão do autor de 2026-11-21).
+  - files: ./precos-map.ts
+    options:
+      printWidth: 48

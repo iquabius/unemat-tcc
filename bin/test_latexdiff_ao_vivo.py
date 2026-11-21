@@ -429,11 +429,11 @@ class Estado(Pasta):
         self.assertNotIn("texto/codigo/modulo", nomes)
 
     def test_deixa_de_fora_o_nome_com_ponto_e_ve_o_vendor(self):
-        self.escrever("texto/codigo/.prettierrc.json", "{}\n")
+        self.escrever("texto/codigo/.prettierrc.yaml", "overrides: []\n")
         self.escrever("texto/codigo/modulo/.carrinho.ts.swp", "")
         self.escrever("texto/codigo/vendor/flapjax.js", "")
         nomes = self.nomes()
-        self.assertNotIn("texto/codigo/.prettierrc.json", nomes)
+        self.assertNotIn("texto/codigo/.prettierrc.yaml", nomes)
         self.assertNotIn("texto/codigo/modulo/.carrinho.ts.swp", nomes)
         self.assertIn("texto/codigo/vendor/flapjax.js", nomes)
 
