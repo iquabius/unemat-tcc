@@ -571,8 +571,10 @@
    caixa tracejada, da cor do lado. A linha que só mudou de recuo sai uma vez,
    com o recuo novo, o ‹ ou o › na coluna do sinal (o < ou o > na
    codificação sem o glifo) e uma faixa no começo da linha, também na
-   própria caixa tracejada, mas sem a borda esquerda, vermelha quando o
-   recuo diminuiu e verde quando aumentou. As palavras novas da linha
+   própria caixa tracejada, da beira do fundo, por dentro da borda do
+   quadro, onde começam as caixas das linhas mudadas, até pouco depois
+   do começo do código, vermelha quando o recuo diminuiu e verde quando
+   aumentou. As palavras novas da linha
    acrescentada saem num verde mais forte, pelo =\highLight= do
    =lua-ul=; no =pdflatex=, que não o tem, cada trecho realçado vai numa
    caixa de cor que não se quebra, e a linha longa só quebra fora dele.

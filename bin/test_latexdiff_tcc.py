@@ -1492,6 +1492,36 @@ class TracoDeCimaRenteABeira(Latexdiff):
                 for medida, beira in zip(fora, linha):
                     self.assertAlmostEqual(medida, beira, delta=.05)
 
+    def test_faixa_do_recuo_da_beira_do_fundo_e_fechada(self):
+        # A faixa da linha que só mudou de recuo (o f(i), com o recuo
+        # maior, em verde) começa onde começam as caixas das linhas
+        # mudadas, na beira do fundo cinza, e vai até \DIFlst@faixa depois
+        # do começo do código, que fica a folga do fundo para dentro; o
+        # traço dela fecha nos quatro lados. O fundo dela, multiplicado,
+        # o pdftocairo põe num grupo de composição com filtro e
+        # transform próprios, que o caminhos_do_svg() não lê, e por isso
+        # a medida é a do traço, rente à beira de fora da faixa.
+        texto = SCRIPT.with_name("listagem-no-latexdiff.py").read_text(encoding="utf-8")
+        folga = float(re.search(r"\\DIFlst@fundosep=([\d.]+)pt", texto)[1])
+        largura = folga + float(re.search(r"\\def\\DIFlst@faixa\{([\d.]+)pt\}", texto)[1])
+        espessura = medida_do_filtro("DIFmolduraespessura")
+        caminhos = self.caminhos()
+        esquerda = min(extremos(p)[0] for a, p, _ in caminhos
+                       if mesma_cor(a.get("fill", ""), FUNDO))
+        cor_da_borda = cor_do_filtro("DIFmolduranova", "figura-no-latexdiff.py")
+        faixas = [(a, p, e) for a, p, e in caminhos
+                  if mesma_cor(a.get("stroke", ""), cor_da_borda)
+                  and "stroke-dasharray" in a
+                  and abs(float(a["stroke-width"]) * e - espessura) < .02
+                  and extremos(p)[2] - extremos(p)[0] < 100]
+        self.assertEqual(len(faixas), 1)
+        a, pontos, escala = faixas[0]
+        self.assertIn("Z", a["d"])
+        meio = float(a["stroke-width"]) * escala / 2
+        x0, y0, x1, y1 = extremos(pontos)
+        self.assertAlmostEqual(x0 - meio, esquerda, delta=.05)
+        self.assertAlmostEqual(x1 + meio - esquerda, largura, delta=.05)
+
     def test_realce_e_caixa_ate_a_beira_do_fundo(self):
         # Dos lados, o realce e a caixa de cada linha mudada cobrem a
         # folga do fundo cinza do Verbatim, até a beira dele, sem uma
