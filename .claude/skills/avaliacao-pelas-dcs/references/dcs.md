@@ -68,12 +68,12 @@ da implementação, não o exemplo.
 
 ## Atividade da rodada
 
-O perfil de atividade guia como ler cada DC, e nunca seleciona quais
-ler: as 14 se percorrem em toda rodada, sem seleção prévia por perfil,
-porque a leitura dirigida deixaria sem resposta, na mudança, as DCs fora
-do perfil (ADR 0017, decisão do autor de 2026-10-24). O que o perfil
-muda é o peso e a pergunta de cada DC na rodada; a DC sem linha na
-tabela se lê com a mesma ficha, sem o peso publicado.
+O perfil de atividade nunca seleciona quais DCs ler: as 14 se percorrem
+em toda rodada, sem seleção prévia por perfil, porque a leitura
+dirigida deixaria sem resposta, na mudança, as DCs fora do perfil (ADR
+0017, decisão do autor de 2026-10-24). O perfil serve só à adequação à
+atividade, a segunda camada da síntese. A DC sem linha na tabela se lê
+com a mesma ficha e fica sem perfil publicado na adequação.
 
 - **Primeira rodada: busca e compreensão exploratória** (Blackwell e Green 2003,
   tabela 5.1, p. 113): "hunting for a known target, such as where a
@@ -88,7 +88,11 @@ tabela se lê com a mesma ficha, sem o peso publicado.
   p. 17); na expressividade de papel, conta quão fácil é dizer para que
   serve cada parte (Green e Petre 1996, p. 158); e a compreensão depende
   de a estrutura da notação combinar com a pergunta (p. 136).
-- **Segunda e terceira rodadas: modificação.** Na figura 19 (p. 42), para a modificação,
+- **Segunda rodada e mudança comparada da terceira: modificação.** Na
+  terceira rodada, só a mudança comparada é modificação; o passo, que
+  muda a notação sem mudar o comportamento, fica sem atividade nomeada,
+  só na posição e no movimento, e nenhum perfil da figura se aplica a
+  ele. Na figura 19 (p. 42), para a modificação,
   viscosidade e dependências ocultas são "harmful", compromisso
   prematuro "harmful", barreira de abstração "harmful", fome de
   abstração "useful", visibilidade "important" e notação secundária "v.

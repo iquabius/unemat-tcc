@@ -114,32 +114,38 @@ Entrada: a interface e a rodada. Saída: `plano.md` (modelo em
    lista a seção "Declarado", quando houver, a diferença que o contrato
    deixa entre as tecnologias e que o texto declara, e o guia a cita
    como fato de outro lugar na DC em que ela aparece.
-3. **Atividade** (Blackwell e Green 2003, tabela 5.1, p. 113), que diz
-   como ler cada DC, e nunca quais ler: as 14 DCs se percorrem em toda
-   rodada, sem seleção prévia por perfil de atividade (ADR 0017, decisão
-   do autor de 2026-10-24); o perfil só muda o peso e a pergunta de cada
-   uma (`references/dcs.md`, "Atividade da rodada"; só a modificação tem
-   perfil publicado, e a procura e a compreensão têm o critério do
-   trabalho, em três DCs). O plano diz a atividade e de onde vem o perfil
-   ou o critério, que a adequação à atividade cita:
+3. **Atividade** (Blackwell e Green 2003, tabela 5.1, p. 113), que
+   nunca diz quais DCs ler: as 14 DCs se percorrem em toda rodada, sem
+   seleção prévia por perfil de atividade (ADR 0017, decisão do autor de
+   2026-10-24), e o perfil serve só à adequação à atividade
+   (`references/dcs.md`, "Atividade da rodada"; das três atividades da
+   avaliação, só a modificação tem perfil publicado, e a procura e a
+   compreensão têm o critério do trabalho, em três DCs). O plano diz a
+   atividade e de onde vem o perfil ou o critério, que a adequação à
+   atividade cita:
    - Primeira rodada: busca e compreensão exploratória. O leitor procura
      onde o código escreve cada exigência de coordenação da interface
      (especificação em
      `interfaces-graficas/openspec/specs/<interface>/spec.md`) e entende
      como as partes se ligam.
-   - Segunda e terceira rodadas: modificação. Cada versão é uma pasta, e
-     a saída de cada comparação vem do `git diff --no-index` entre duas
-     pastas, gravada num `.diff` (ADR 0050). Na segunda, há dois
-     objetos: a saída de cada mudança, uma versão por mudança, na ordem
-     da lista do ADR 0029, feita primeiro no Web Component e no React,
-     depois no Solid e por último no Lit; e a releitura da listagem
-     final de cada implementação, o mesmo objeto da primeira rodada, de
-     que sai a posição nas 13 DCs além da viscosidade, citada pelo
-     caminho e pela linha (ADR 0029). O guia da segunda rodada cobre os
-     dois. Na terceira, a de cada passo, da pasta de
-     que ele parte à dele, que refatora o código da segunda rodada do
-     Login e do Placar ao Vivo, na versão anterior à última
-     mudança, sem mudar o comportamento (ADR 0029).
+   - Segunda rodada: modificação. Cada versão é uma pasta, nesta rodada
+     e na terceira, e a saída de cada comparação vem do `git diff
+     --no-index` entre duas pastas, gravada num `.diff` (ADR 0050).
+     Na segunda, há dois objetos: a saída de cada mudança, uma versão
+     por mudança, na ordem da lista do ADR 0029, feita primeiro no Web
+     Component e no React, depois no Solid e por último no Lit; e a
+     releitura da listagem final de cada implementação, o mesmo objeto
+     da primeira rodada, de que sai a posição nas 13 DCs além da
+     viscosidade, citada pelo caminho e pela linha (ADR 0029). O guia da
+     segunda rodada cobre os dois.
+   - Terceira rodada: a modificação é só a mudança comparada, feita em
+     cada coluna nova (item abaixo). O passo, que se lê na listagem da
+     coluna nova e na saída do `git diff` da pasta de que ele parte à
+     dele, refatora o código da segunda rodada do Login e do Placar ao
+     Vivo, na versão anterior à mudança comparada, sem mudar o
+     comportamento (ADR 0029); fica sem atividade nomeada e entra só na
+     primeira camada, a posição e o movimento, sem adequação à
+     atividade.
    - Viscosidade, na segunda e na terceira rodada: a mudança comparada,
      a última do Login e a do Placar ao Vivo, se compara em dois
      tamanhos, a
@@ -220,7 +226,7 @@ pela revisão de design de 2026-10-14 (tcc-4a9; modelo em
 - **o índice das 14 DCs**, numa linha de links, logo abaixo do título,
   para chegar à DC com um toque; as 14 têm seção em toda rodada,
   inclusive as que o perfil de atividade não lista, que se leem com a
-  mesma ficha e sem o peso publicado (ADR 0017);
+  mesma ficha (ADR 0017);
 - **a legenda dos arquivos**, um nome curto por arquivo, que diga a
   tecnologia e a linguagem (`WC.ts`, `React.tsx`, `ReactReducer.tsx`), sem
   usar o nome da tecnologia sozinho para o arquivo;
@@ -425,7 +431,9 @@ cada DC do texto ditado:
    perfil (Blackwell e Green 2003, p. 118, ao lado de Green e Blackwell
    1998, fig. 19, p. 42, na modificação) ou o critério do trabalho (na
    procura e na compreensão, só nas três DCs dele), e não entra na
-   célula nem faz saldo entre DCs. Quando duas interfaces apontam em
+   célula nem faz saldo entre DCs. Na terceira rodada, o "facilita" e o
+   "dificulta" nomeiam a mudança comparada, e nunca o passo, que fica
+   sem atividade nomeada. Quando duas interfaces apontam em
    sentidos opostos para o mesmo modelo na mesma DC, a célula leva a
    marca "dividida" no lugar da posição, e as duas posições vão à
    segunda tabela, cada uma com a interface; "sem diferença" numa
