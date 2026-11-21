@@ -141,7 +141,7 @@
 % O segundo argumento opcional, quando vem, dá à coluna (a) a largura de
 % tantos caracteres do código, mais a folga do fundo e a borda dos dois
 % lados, e à (b), o resto; sem ele, as duas têm a mesma largura. Ele
-% vem do :largura do bloco no Org.
+% vem do :largura do bloco no Org, que o bin/largura-do-par.py sugere.
 % Escrito no texto, ele vale também no PDF do latexdiff, e a linha longa
 % quebra nos mesmos pontos nos dois. A largura que não deixa à (b) mais
 % que a folga e a borda para a compilação.
@@ -154,7 +154,8 @@
 \setlength{\ladoalado@moldura}{\dimexpr2\dimexpr3pt+.3pt\relax\relax}
 \newcounter{colunadecodigo}
 % As larguras do par: #1, os algarismos dos números; #2, os caracteres
-% da coluna (a), ou vazio para as colunas iguais.
+% da coluna (a), ou vazio para as colunas iguais. O ladoalado as usa, e
+% o bin/largura-do-par.py, para saber antes de medir se a (b) cabe.
 \newcommand{\ladoalado@larguras}[2]{%
   % Os números um ponto abaixo do fontsize do \setminted (\footnotesize).
   \settowidth{\@tempdima}{\footnotesize\ttfamily\numerodalinhatamanho 0}%

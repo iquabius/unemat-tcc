@@ -380,7 +380,7 @@ linha numerada."
 ;; Código M(a)". O ladoalado recebe os algarismos da maior linha das
 ;; duas colunas, para o vão caber os números do PDF do latexdiff, e o
 ;; :largura do bloco, quando ele vem: a largura da coluna (a), em
-;; caracteres do código.
+;; caracteres do código, que o bin/largura-do-par.py sugere.
 
 (defun listagens-org--sem-aspas (valor)
   "VALOR de um atributo sem as aspas que o Org devolve com ele."

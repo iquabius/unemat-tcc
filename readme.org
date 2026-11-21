@@ -357,6 +357,22 @@
    mesmas colunas. O =:largura= que não deixa à (b) mais que a folga do
    fundo e a borda dá um erro na compilação.
 
+   O =bin/largura-do-par.py= sugere o valor: compila cada par dos
+   =texto/latex/*.tex= com a coluna (a) em várias larguras (de 20 a 76
+   caracteres, de 1 em 1, ou a faixa de =--de=, =--ate= e =--passo=, com
+   o =--ate= até 200) e imprime, por par, as larguras com a menor
+   altura, em sequências de larguras vizinhas na faixa medida, e as
+   medidas com que compará-las, entre elas a largura natural de cada
+   coluna (a da maior linha, em caracteres), a altura com as colunas
+   iguais e a do =:largura= que o par já tem, quando ele cabe. Diz
+   também quando nenhuma largura da faixa fica abaixo das colunas
+   iguais, quando nenhuma cabe e a partir de que largura da faixa a (b)
+   fica sem espaço; =--todas= mostra a altura de cada largura medida. A
+   coluna estreitada além da largura natural parte nos pontos de quebra
+   do =\setminted= as linhas mais longas que ela, e o trecho sem ponto
+   de quebra passa da beira; a escolha entre a altura e a leitura é do
+   autor.
+
 *** Citar uma linha da listagem
 
    O texto cita uma linha pelo coderef do Org, e o número sai da exportação:
