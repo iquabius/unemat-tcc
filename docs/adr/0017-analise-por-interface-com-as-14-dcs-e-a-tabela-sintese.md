@@ -1,23 +1,25 @@
 # 0017. A análise por interface, com as 14 DCs e a tabela-síntese
 
-2026-11-09. O leitor do texto desconfia da evidência que o avaliador
-escolheu: escolher antes o que analisar exige prever qual interface e
-qual DC mostram cada diferença, e escolher depois, com o código pronto,
-parece escolha a dedo (Ledo et al. 2018). Lendo tudo, a análise precisa
-de uma ordem em que se achem o código de cada interface e a conclusão
-de cada DC.
+2026-11-09, revisto em 2026-11-20 e em 2026-11-21. O leitor do texto
+desconfia da evidência que o avaliador escolheu: escolher antes o que
+analisar exige prever qual interface e qual DC mostram cada diferença,
+e escolher depois, com o código pronto, parece escolha a dedo (Ledo et
+al. 2018). Lendo tudo, a análise precisa de uma ordem em que se achem o
+código de cada interface e a conclusão de cada DC.
 
 Critérios:
 
 - nenhuma escolha de evidência pelo avaliador, antes ou depois do
   resultado;
-- todas as DCs que as fontes primárias pedem, em toda rodada;
+- todas as DCs que as fontes primárias pedem, em toda rodada, com a
+  repetição entre rodadas e DCs tirada na revisão da análise;
 - o código de uma interface e as rodadas dela num lugar só, junto da
   análise que o lê, cada comparação na forma do que ela fixa
   (`docs/duas-comparacoes.md`);
 - a posição de cada modelo de programação em cada DC reunida num lugar,
   e legível por exigência de coordenação;
-- a repetição entre rodadas e DCs sai na revisão da análise.
+- a posição sai da mesma leitura em toda rodada, e a atividade só entra
+  na adequação.
 
 A análise é por interface, com as 14 DCs e a tabela-síntese. As
 implementações do núcleo entram todas, as 20 da primeira rodada
@@ -52,10 +54,12 @@ notacional declarada nas quatro que pesam no ambiente de edição
 (`docs/metodo-da-avaliacao.md`, seção "As 14 DCs canônicas"). Em toda
 rodada, inclusive nas que modificam o código, as 14 se percorrem sem
 seleção prévia por perfil de atividade: o perfil de Blackwell e Green
-(2003, p. 118) guia como ler cada DC, e não quais ler, e a revisão da
-análise enxuga depois o que se repete entre rodadas e DCs (decisão do
-autor em 2026-10-24, tcc-ie1y). A concisão se apoia nas linhas não
-vazias e sem comentários, sem o domínio e o estilo, contadas por um
+(2003, p. 118) não escolhe nem guia a leitura das DCs e serve só à
+adequação à atividade, onde a posição se confronta com o que a
+atividade pede, e a revisão da análise enxuga depois o que se repete
+entre rodadas e DCs (decisões do autor em 2026-10-24, tcc-ie1y, e em
+2026-11-20, o perfil só na adequação). A concisão se apoia nas linhas
+não vazias e sem comentários, sem o domínio e o estilo, contadas por um
 script a versionar (tcc-hlh7).
 
 A síntese fecha o capítulo, no papel da seção 3.10 de Kiss (p. 56): uma
@@ -163,6 +167,12 @@ que Blackwell e Green (2003, p. 118) citam (proposta de 2026-10-24);
 pouparia texto, mas a tabela é tentativa, o tutorial não tem entrada no
 `refs.bib`, e as DCs fora do perfil ficariam sem resposta na saída do
 `git diff` (falha o segundo).
+Em vez de: o perfil da atividade guiando como ler cada DC (decisão de
+2026-10-24); a leitura ficaria atenta ao que a atividade pede, mas a
+posição sairia já lida pela atividade, e a síntese misturaria a posição
+com a adequação, que fica à parte; na p. 118, o perfil da atividade se
+compara com o observado depois da leitura de cada dimensão (falha o
+quinto, critério que o autor acrescentou em 2026-11-21).
 Em vez de: as 14 mais as candidatas propostas depois (Blackwell et al.
 2001, p. 335-336; Green et al. 2006, p. 336-337); cobriria mais, mas as
 próprias fontes as declaram candidatas (falha o segundo).
