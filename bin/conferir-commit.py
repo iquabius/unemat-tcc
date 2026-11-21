@@ -42,7 +42,14 @@ recusados quando:
     como 2026101 não contar); o caminho no índice, no HEAD ou no disco,
     só a partir de uma pasta da raiz (o <chave> de um exemplo e o
     caminho de outro repositório não contam); a tarefa no
-    .beads/issues.jsonl do checkout principal; o ADR em docs/adr/. No
+    .beads/issues.jsonl do checkout principal, no das árvores em que se
+    lê o caminho (aqui, o índice é o do GIT_INDEX_FILE do comando, o do
+    ambiente do hook sem ele e nenhum quando ele não se lê) ou, se falta
+    nos dois, no bd --readonly list (sem o jsonl do checkout principal,
+    não se confere; o bd que falta, sai com erro, não responde a lista
+    em JSON ou passa do prazo não responde por ela: 5 s desde a entrada
+    em conferir(), para todos os commits do comando, e 5 s por commit na
+    série); o ADR em docs/adr/. No
     git merge com o ramo no comando, o caminho e o sha valem no ramo
     mesclado, no HEAD e, o sha, no ramo principal, em vez do índice: a
     mensagem cita o que veio pelo ramo e o que o HEAD já tinha, seja ele
@@ -140,6 +147,7 @@ import re
 import shlex
 import subprocess
 import sys
+import time
 from pathlib import Path
 
 LARGURA = 72
@@ -871,6 +879,27 @@ def existe(raiz, dir_, p, revs):
     return any(git_saida(dir_, "cat-file", "-e", f"{rev}:{p}") is not None for rev in revs)
 
 
+TAREFAS = ".beads/issues.jsonl"
+BD = "bd"
+# O hook tem 10 s (.claude/settings.json); o bd --readonly show e o list
+# leram o banco do TCC em 0,45 a 2 s (2026-11-21), e leem em mais quando
+# outra sessão segura a trava do Dolt. O hook conta o prazo uma vez, desde
+# a entrada em conferir(), para todos
+# os commits do comando, e deixa o resto dos 10 s para o git e a resposta; a
+# série, que não tem teto, dá o prazo a cada commit.
+PRAZO_DO_BD = 5
+
+
+def ids_do_jsonl(texto):
+    ids = set()
+    for linha in texto.splitlines():
+        try:
+            ids.add(json.loads(linha)["id"])
+        except (ValueError, KeyError, TypeError):
+            continue
+    return ids
+
+
 def tarefas_do_banco(dir_):
     """Os ids do .beads/issues.jsonl do checkout principal, que o bd regrava
     a cada escrita; None sem o arquivo."""
@@ -878,16 +907,57 @@ def tarefas_do_banco(dir_):
     if comum is None:
         return None
     try:
-        linhas = (comum.parent / ".beads" / "issues.jsonl").read_text(encoding="utf-8").splitlines()
+        return ids_do_jsonl((comum.parent / TAREFAS).read_text(encoding="utf-8"))
     except (OSError, UnicodeDecodeError):
         return None
-    ids = set()
-    for linha in linhas:
-        try:
-            ids.add(json.loads(linha)["id"])
-        except (ValueError, KeyError, TypeError):
-            continue
-    return ids
+
+
+def tarefas_que_faltam(dir_, citadas, banco, revs, indice="", fim_do_bd=None):
+    """Das tarefas citadas, as que não existem. O jsonl do checkout
+    principal (banco) fica para trás do banco do bd quando o passo 6 do
+    merge o restaura ao HEAD, até o bd o regravar; por isso a tarefa que
+    falta nele se procura no jsonl das árvores de revs, que o commit que
+    a registra prova, e depois no próprio bd. A rev "" é o índice: o de
+    GIT_INDEX_FILE quando o comando o dá em indice, nenhum quando indice
+    é None (o comando não o deixa ler). O bd tem até fim_do_bd
+    (time.monotonic()), ou PRAZO_DO_BD sem ele; as que ele confirma
+    entram em banco, que a série reaproveita nos commits seguintes. O bd
+    que falta, sai com erro, não responde a lista em JSON ou passa do
+    prazo deixa a tarefa como falta."""
+    faltam = [t for t in citadas if t not in banco]
+    for rev in revs:
+        if not faltam:
+            return []
+        env = None
+        if rev == "":
+            if indice is None:
+                continue
+            if indice:
+                # como o comando o dá: o git -C dir_ resolve o caminho
+                # relativo a partir da raiz da árvore, como o commit
+                env = dict(os.environ, GIT_INDEX_FILE=indice)
+        texto = git_saida(dir_, "show", f"{rev}:{TAREFAS}", env=env)
+        if texto is not None:
+            ids = ids_do_jsonl(texto)
+            faltam = [t for t in faltam if t not in ids]
+    if not faltam:
+        return []
+    agora = time.monotonic()
+    resta = PRAZO_DO_BD if fim_do_bd is None else fim_do_bd - agora
+    if resta <= 0:
+        return faltam
+    try:
+        # o list, e não o show, que grava o id em .beads/last-touched mesmo
+        # com --readonly, e mudaria o alvo do bd close sem id
+        r = subprocess.run([BD, "--readonly", "list", "--all", "--brief", "--json", "-n", "0",
+                            "--id", ",".join(faltam)], cwd=dir_,
+                           capture_output=True, text=True, errors="replace",
+                           timeout=resta, check=True)
+        ids = {i["id"] for i in json.loads(r.stdout)}
+    except (OSError, subprocess.SubprocessError, ValueError, TypeError, KeyError):
+        return faltam
+    banco.update(t for t in faltam if t in ids)
+    return [t for t in faltam if t not in ids]
 
 
 def adrs(raiz, dir_, revs):
@@ -1069,15 +1139,20 @@ def problemas_das_fontes(texto, entradas):
 LER_BANCO = object()
 
 
-def problemas_dos_fatos(texto, dir_, revs, onde, tarefas=LER_BANCO, pontas=None):
+def problemas_dos_fatos(texto, dir_, revs, onde, tarefas=LER_BANCO, pontas=None,
+                        indice="", fim_do_bd=None):
     """Os shas, caminhos, tarefas e ADRs citados na mensagem que não existem,
     uma frase cada. Além do disco, o caminho e o ADR valem nas árvores de
     revs, que `onde` nomeia na frase: o índice ("") e o HEAD antes do
-    commit; o commit e o pai dele na série. O sha tem de estar na
+    commit; o ramo mesclado e o HEAD no git merge; o commit e o pai dele
+    na série. O sha tem de estar na
     história de uma das pontas ou do ramo principal, porque o objeto de
     um commit reescrito ainda resolve; sem pontas, a ponta é a primeira
     rev com commit (na série, o próprio commit). Os ids das tarefas se
-    leem do banco, salvo quando a série os passa, lidos uma vez."""
+    leem do jsonl do checkout principal, salvo quando a série os passa,
+    lidos uma vez; a que falta nele se procura no jsonl das revs, com o
+    índice e o prazo do bd dados em indice e fim_do_bd, e no bd
+    (tarefas_que_faltam)."""
     raiz = git_saida(dir_, "rev-parse", "--show-toplevel")
     if raiz is None:
         return []
@@ -1110,9 +1185,9 @@ def problemas_dos_fatos(texto, dir_, revs, onde, tarefas=LER_BANCO, pontas=None)
     if tarefas is LER_BANCO:
         tarefas = tarefas_do_banco(dir_)
     if tarefas is not None:
-        for t in dict.fromkeys(TAREFA_CITADA.findall(texto)):
-            if t not in tarefas:
-                problemas.append(f"tarefa citada que não existe no bd: {t}")
+        for t in tarefas_que_faltam(dir_, list(dict.fromkeys(TAREFA_CITADA.findall(texto))),
+                                    tarefas, revs, indice, fim_do_bd):
+            problemas.append(f"tarefa citada que não existe no bd: {t}")
     numeros = adrs(raiz, dir_, revs)
     if numeros is not None:
         for n in dict.fromkeys(ADR_CITADO.findall(texto)):
@@ -1233,6 +1308,8 @@ def neste_repositorio(c, cwd):
 
 def conferir(dados):
     """A razão da recusa, ou None se o comando passa."""
+    # o bd tem PRAZO_DO_BD desde aqui, para todos os commits do comando
+    fim_do_bd = time.monotonic() + PRAZO_DO_BD
     entrada = dados.get("tool_input")
     if dados.get("tool_name") not in FERRAMENTAS or not isinstance(entrada, dict):
         return None
@@ -1281,7 +1358,9 @@ def conferir(dados):
                 revs, onde = ["", "HEAD"], "no índice, no HEAD nem no disco"
                 mesclando = git_saida(dir_, "rev-parse", "-q", "--verify", "MERGE_HEAD")
                 pontas = ["HEAD"] + (["MERGE_HEAD"] if mesclando is not None else [])
-            problemas += problemas_dos_fatos(texto, dir_, revs, onde, pontas=pontas)
+            # c["indice"] é None quando o comando não deixa ler o índice
+            problemas += problemas_dos_fatos(texto, dir_, revs, onde, pontas=pontas,
+                                             indice=c["indice"], fim_do_bd=fim_do_bd)
         if c["confere_tabela"]:
             tabela += problemas_da_tabela(c, cwd)
     problemas = list(dict.fromkeys(problemas))
