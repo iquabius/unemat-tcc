@@ -313,7 +313,9 @@ código espera o próximo evento e segue em ordem.
 O \texttt{useReducer} leva o React à \gls{orquestracao} por mensagem: cada evento
 vira uma ação, e uma função pura, o \emph{reducer}, recebe o estado e a ação e
 devolve o estado seguinte \cite{meta2026d}.
-No Solid, o mesmo \emph{reducer} se escreve sobre um \emph{signal}.
+No Solid, o mesmo \emph{reducer} alimenta um \emph{store}, que liga um \emph{signal} a cada
+propriedade e atualiza só as que mudam \cite{solidjs2026g}, como os \emph{signals}
+separados do Solid de origem.
 O RxJS leva o React e o Solid, a partir da mensagem, à \gls{orquestracao}
 por acumulação, em que o estado se define sobre o \gls{fluxo-eventos}, com o
 mesmo \emph{reducer} no \texttt{scan}.
@@ -327,7 +329,7 @@ cada um traz tenha uma causa só.
 A \emph{forma de controle} é uma forma escrita que a documentação da
 \gls{tecnologia} não mostra, escolhida para que o passo seguinte mude uma
 coisa só.
-São três: o \emph{reducer} do Solid escrito sobre um \emph{signal}, o mesmo \emph{reducer} no
+São três: o \emph{reducer} do Solid que alimenta um \emph{store}, o mesmo \emph{reducer} no
 \texttt{scan}, no React e no Solid, e os derivados no corpo do componente, no React
 com RxJS.
 O contrário dela é a \emph{forma recomendada}, a que a documentação mostra, como o
@@ -534,7 +536,7 @@ mensagem;
 \item do React com \texttt{useReducer} ao React com RxJS, a \gls{orquestracao}, de
 mensagem a acumulação, com o mesmo \emph{reducer} no \texttt{scan};
 \item do Solid ao Solid com mensagem, a \gls{orquestracao}, de atribuição a
-mensagem, com o \emph{reducer} do React escrito sobre um \emph{signal};
+mensagem, com o \emph{reducer} do React, que alimenta um \emph{store};
 \item do Solid com mensagem ao Solid com RxJS, a \gls{orquestracao}, de mensagem
 a acumulação, com o mesmo \emph{reducer} no \texttt{scan};
 \item do React com RxJS ao React com os derivados no RxJS, a \gls{propagacao}

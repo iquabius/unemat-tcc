@@ -333,7 +333,9 @@
   O =useReducer= leva o React à [[gls:orquestracao]] por mensagem: cada evento
   vira uma ação, e uma função pura, o /reducer/, recebe o estado e a ação e
   devolve o estado seguinte cite:meta2026d.
-  No Solid, o mesmo /reducer/ se escreve sobre um /signal/.
+  No Solid, o mesmo /reducer/ alimenta um /store/, que liga um /signal/ a cada
+  propriedade e atualiza só as que mudam cite:solidjs2026g, como os /signals/
+  separados do Solid de origem.
   O RxJS leva o React e o Solid, a partir da mensagem, à [[gls:orquestracao]]
   por acumulação, em que o estado se define sobre o [[gls:fluxo-eventos]], com o
   mesmo /reducer/ no =scan=.
@@ -347,7 +349,7 @@
   A /forma de controle/ é uma forma escrita que a documentação da
   [[gls:tecnologia]] não mostra, escolhida para que o passo seguinte mude uma
   coisa só.
-  São três: o /reducer/ do Solid escrito sobre um /signal/, o mesmo /reducer/ no
+  São três: o /reducer/ do Solid que alimenta um /store/, o mesmo /reducer/ no
   =scan=, no React e no Solid, e os derivados no corpo do componente, no React
   com RxJS.
   O contrário dela é a /forma recomendada/, a que a documentação mostra, como o
@@ -559,7 +561,7 @@
   - do React com =useReducer= ao React com RxJS, a [[gls:orquestracao]], de
     mensagem a acumulação, com o mesmo /reducer/ no =scan=;
   - do Solid ao Solid com mensagem, a [[gls:orquestracao]], de atribuição a
-    mensagem, com o /reducer/ do React escrito sobre um /signal/;
+    mensagem, com o /reducer/ do React, que alimenta um /store/;
   - do Solid com mensagem ao Solid com RxJS, a [[gls:orquestracao]], de mensagem
     a acumulação, com o mesmo /reducer/ no =scan=;
   - do React com RxJS ao React com os derivados no RxJS, a [[gls:propagacao]]
