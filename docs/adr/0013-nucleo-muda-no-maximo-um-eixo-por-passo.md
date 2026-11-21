@@ -1,12 +1,13 @@
 # 0013. O núcleo muda no máximo um eixo por passo
 
-2026-11-07. A análise atribui cada diferença entre duas implementações a
-um modelo de programação, e perde a causa quando as duas diferem em
-várias coisas de uma vez. O desenho de 2026-10-31 tinha, na primeira e
-na segunda rodada, um passo só na propagação, do Web Component ao React,
-que mudava junto a montagem da tela e o modelo de componente, sem
-controle no núcleo, e deixava o Lit, a coluna granular e a linha
-sequencial no entorno, que sai primeiro no corte.
+2026-11-07, revisto em 2026-11-20. A análise atribui cada diferença
+entre duas implementações a um modelo de programação, e perde a causa
+quando as duas diferem em várias coisas de uma vez. O desenho de
+2026-10-31 tinha, na primeira e na segunda rodada, um passo só na
+propagação, do Web Component ao React, que mudava junto a montagem da
+tela e o modelo de componente, sem controle no núcleo, e deixava o Lit,
+a coluna granular e a linha sequencial no entorno, que sai primeiro no
+corte.
 
 Critérios:
 
@@ -70,11 +71,15 @@ célula, teve 55.886.526 downloads de 2026-09-30 a 2026-10-29, mas não tem
 modelo de componente, e o passo dele ao Lit mudaria a propagação e o
 modelo de componente juntos; o texto o cita nas limitações. O passo do
 Web Component ao Lit muda também parte da montagem, o que o texto declara;
-a causa da diferença sai do contraste com o passo do Lit ao React, e o
-sinal mostra onde ela está escrita (ADR 0021). Nenhum passo de controle
-a mais entra no núcleo: o jsx-dom e o React com classes ficam guardados
-na cadeia C de tcc-uzy0 (decisão do autor em 2026-11-07). O Cycle.js e
-o Angular vão aos trabalhos futuros (ADR 0042 e tcc-dpci).
+o contraste com o passo do Lit ao React separa o modelo de programação
+da tecnologia, e, dentro do passo ao Lit, a montagem das partes
+repetidas e, na Planilha, a alteração do estado se separam da
+propagação só pelo lugar do sinal, o que o texto declara nas
+limitações (ADR 0021; decisão do autor em 2026-11-20). Nenhum passo
+de controle a mais entra no núcleo: o jsx-dom e o React com classes
+ficam guardados na cadeia C de tcc-uzy0 (decisão
+do autor em 2026-11-07). O Cycle.js e o Angular vão aos trabalhos
+futuros (ADR 0042 e tcc-dpci).
 
 Em vez de: o desenho de 2026-10-31, com o quadrado nas colunas manual e
 re-renderização (o Web Component, o React e os dois com RxJS) e o Lit, o
@@ -143,6 +148,13 @@ primeiro).
 Em vez de: o jQuery no lugar do Web Component, mais perto do que se
 escreve na produção; ele não tem modelo de componente, e nenhum passo de
 controle separaria essa mudança da propagação (falha o primeiro).
+Em vez de: a causa de toda diferença do passo ao Lit tirada do
+contraste com o passo do Lit ao React (desenho de 2026-11-07); era uma
+regra só para o passo inteiro, mas o código do React mantém a
+propagação, a montagem das partes repetidas e, na Planilha, a
+alteração do estado do Lit; o texto declarava essas mudanças, mas a
+regra dava ao passo de controle uma separação que ele não faz (falha o
+primeiro).
 
 Custo: a análise sobe de cerca de 163 páginas a cerca de 284 a 291, e o
 PDF sem anexo, a cerca de 356 a 363 (estimativa do agente, sem fonte,

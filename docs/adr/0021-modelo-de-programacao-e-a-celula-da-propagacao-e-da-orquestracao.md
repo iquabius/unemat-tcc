@@ -1,16 +1,17 @@
 # 0021. O modelo de programação é a célula da propagação e da orquestração
 
-2026-11-07, revisto em 2026-11-15. O leitor do texto precisa saber o que a tabela-síntese
-compara: as tecnologias web se escrevem na mesma linguagem, o
-TypeScript, e diferem no modo de coordenar evento, estado e tela. Os
-três modelos de 2026-10-25 se nomeavam só pelo caminho do estado à
-tela, e o adjetivo enganava no outro caminho: o Solid, declarativo na
-tela, altera o estado por *setters* chamados nos *callbacks* dos
-eventos, como os *frameworks* que Bahr (2025, preprint, p. 25) chama de
-imperativos, e o React com RxJS, declarativo nos dois caminhos, não
-tinha coluna. Nas DCs, a notação é "the language itself" (Green e
-Blackwell 1998, p. 8), e "paradigma" é a "imprecise notion" que o
-modelo de computação torna precisa (Van Roy e Haridi 2004, p. xiii).
+2026-11-07, revisto em 2026-11-15 e em 2026-11-20. O leitor do texto
+precisa saber o que a tabela-síntese compara: as tecnologias web se
+escrevem na mesma linguagem, o TypeScript, e diferem no modo de
+coordenar evento, estado e tela. Os três modelos de 2026-10-25 se
+nomeavam só pelo caminho do estado à tela, e o adjetivo enganava no
+outro caminho: o Solid, declarativo na tela, altera o estado por
+*setters* chamados nos *callbacks* dos eventos, como os *frameworks* que
+Bahr (2025, preprint, p. 25) chama de imperativos, e o React com RxJS,
+declarativo nos dois caminhos, não tinha coluna. Nas DCs, a notação é
+"the language itself" (Green e Blackwell 1998, p. 8), e "paradigma" é a
+"imprecise notion" que o modelo de computação torna precisa (Van Roy e
+Haridi 2004, p. xiii).
 
 Critérios:
 
@@ -75,15 +76,21 @@ Green e Petre (1996, p. 150) dão às operações mentais difíceis, "at the
 notational level", e que o trabalho estende a todas as DCs. O registro
 por DC diz em que balde está o sinal: a orquestração, a propagação, a
 montagem da tela ou o modelo de componente (decisão do autor em
-2026-11-06). A causa sai do contraste nos dois passos do Web Component
-ao React (ADR 0013): a diferença que aparece no passo ao Lit e fica no
-React vai ao modelo de programação; a que aparece só no passo do Lit ao
-React, à tecnologia; a que aparece no passo ao Lit e some ou se inverte
-no React, a nenhum dos dois, e o texto diz por quê. O lugar do sinal
-mostra onde a causa está escrita, e a discordância entre o lugar e o
-contraste se declara. Só o sinal dos dois eixos conta para o modelo; o
-de montagem ou de modelo de componente leva uma marca na célula da
-tabela-síntese (ADR 0017). Kiss (2014, p. 56) diz caso a caso o que
+2026-11-06). Entre o modelo de programação e a tecnologia, a causa sai
+do contraste nos dois passos do Web Component ao React (ADR 0013): a
+diferença que aparece no passo ao Lit e fica no React vai ao modelo de
+programação; a que aparece só no passo do Lit ao React, à tecnologia;
+a que aparece no passo ao Lit e some ou se inverte no React, a nenhum
+dos dois, e o texto diz por quê. O lugar do sinal mostra onde a causa
+está escrita, e a discordância entre o lugar e o contraste se declara.
+O contraste não separa as mudanças de um mesmo passo, e a regra acima
+não diz, no passo ao Lit, a qual delas vai a diferença. Esse passo
+muda também a montagem das partes repetidas e, na Planilha, a
+alteração do estado, e o código do React mantém as duas; o lugar do
+sinal as separa da propagação, o que o texto declara nas limitações
+(decisão do autor em 2026-11-20). Só o sinal dos dois eixos conta para
+o modelo; o de montagem ou de modelo de componente leva uma marca na
+célula da tabela-síntese (ADR 0017). Kiss (2014, p. 56) diz caso a caso o que
 pesou, o *toolkit*, a linguagem ou o paradigma, e no quinto caso a parte
 do *layout* pesou pela linguagem e pelo paradigma: a parte do código não
 decide a causa sozinha. "Paradigma" fica para PF, PR e POO, e
@@ -118,8 +125,19 @@ tela não teriam célula (falha o quarto).
 Em vez de: o sinal na coordenação, na montagem da tela ou na ligação
 entre as duas, pelo lugar só (desenho de 2026-10-31); dispensava o
 segundo passo, mas a coordenação junta os dois eixos, a ligação não tinha
-verbete, e o lugar não decide a causa quando o passo muda mais de uma
-coisa, como o do Web Component ao Lit (falha o terceiro).
+verbete, e o lugar, sem o contraste, não separa o modelo de programação
+da tecnologia (falha o terceiro).
+Em vez de: a causa de toda diferença do passo ao Lit tirada do
+contraste com o passo do Lit ao React (desenho de 2026-11-07); era uma
+regra só para o passo inteiro, mas o código do React mantém a
+propagação, a montagem das partes repetidas e, na Planilha, a
+alteração do estado do Lit, e o contraste não diz a qual das três
+mudanças vai a diferença (falha o terceiro).
+Em vez de: no passo ao Lit, só o lugar de cada sinal, sem dar a causa a
+uma das mudanças do passo (proposta de 2026-11-20); não pede juízo além
+do contraste, mas a análise perderia a resposta entre a propagação e a
+montagem, e a rodada que o corte deixar sem o Lit, que atribui pelo
+lugar (o custo, abaixo), seguiria outra regra (falha o terceiro).
 Em vez de: notação como o que se compara, com três notações (decisão de
 2026-10-06); seguia a letra das DCs, mas fazia uma notação só de
 tecnologias que escrevem a tela com marcas diferentes, e "notação" no
