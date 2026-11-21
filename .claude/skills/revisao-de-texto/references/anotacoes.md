@@ -120,12 +120,15 @@ nos controles".
   realçar só a parte da frase sem citação.
 - A página "Assuntos" vem antes da capa, e a lista tem um item por
   assunto, numerado sem pulos, cada um com o link para a nota certa.
-- O parágrafo não abre com o realce. O link de busca da matriz de fontes
-  (`texto/fontes/<chave>.org`) casa com as primeiras palavras do
-  parágrafo no `.org`, e um `@@latex:\realce{@@` no começo o quebra:
-  `bin/conferir-fontes.py --desde HEAD` acusa "cai no meio do parágrafo"
-  e as citações dele ficam sem entrada. Realce a partir da segunda ou
-  terceira palavra (2026-10-09, §15 da introdução).
+- O parágrafo pode abrir com o realce ou com outro `@@latex:...@@`, como
+  o `\alvotexto`: o `bin/conferir-fontes.py` conta o começo do parágrafo
+  depois desse LaTeX, e o link de busca da matriz de fontes
+  (`texto/fontes/<chave>.org`) pode começar pelas primeiras palavras do
+  texto. O `@@latex:...@@` que vem depois delas, como o `@@latex:}@@` que
+  fecha o realce, vai na busca como está no `.org`: a busca que o pula
+  não casa com o texto. Com o realce de uma ou duas palavras, a busca
+  que para antes do `@@latex:}@@` pode casar antes noutro parágrafo, e
+  então leva o fecho e as palavras seguintes.
 
 ## No latexdiff ao vivo e no latexdiff entre marcos
 

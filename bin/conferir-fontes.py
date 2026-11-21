@@ -21,8 +21,11 @@ código 1 se houver algum:
   cita mais a chave do arquivo dela;
 - link quebrado: o título não tem link de busca, o link aponta para um
   arquivo que não é capítulo nem o glossário, a busca não casa com o texto
-  ou casa no meio de um parágrafo; o começo vale depois do marcador de item
-  e da citação que abre a frase. O parágrafo que abre com outro link entre
+  ou casa no meio de um parágrafo; o começo vale depois do marcador de
+  item e de cada @@latex:...@@ e citação que abrem a frase, em qualquer
+  ordem (file:../intro.org::A avaliação se faz em três, no parágrafo que
+  abre por @@latex:\\alvotexto{intro:rodadas}@@A avaliação se faz em três),
+  e não dentro deles. O parágrafo que abre com outro link entre
   colchetes, como uma sigla, leva os colchetes escapados na busca, como o
   Org os aceita: file:../comparacao.org::As \\[\\[glspl:dc\\]\\] de.
 
@@ -138,13 +141,17 @@ TITULO_ORG = re.compile(r"\*+\s")
 COMENTARIO = re.compile(r"\s*#(\s|$)")
 PALAVRA_CHAVE = re.compile(r"\s*#\+")
 BLOCO_IGNORADO = re.compile(r"\s*#\+begin_(comment|src|example)\b", re.I)
-# O começo de um parágrafo, antes da primeira palavra: o marcador de item e
-# a citação que abre a frase ([[textcite:chave][p. N]] ou textcite:chave),
-# que fica fora da busca (entre colchetes, ela só caberia escapada).
-ABERTURA = re.compile(
-    r"\s*(?:(?:[-+]|\d+[.)])\s+)?"
-    r"(?:(?:\[\[[a-z]*cite[a-z]*\*?:[^]]+\](?:\[[^]]*\])?\]"
-    r"|[a-z]*cite[a-z]*\*?:[\w,;&-]+)\s+)?")
+# O começo de um parágrafo, antes da primeira palavra: o marcador de item e,
+# em qualquer ordem, as peças que abrem a frase, o LaTeX inline
+# (@@latex:\alvotexto{x}@@, a nota de linha própria @@latex:\notaproxima{...}@@)
+# e a citação ([[textcite:chave][p. N]] ou textcite:chave), que ficam fora da
+# busca (entre colchetes, a citação só caberia escapada). O .*? do LaTeX passa
+# das quebras de linha porque o Trecho.texto junta as linhas com espaço.
+MARCADOR = re.compile(r"\s*(?:[-+]|\d+[.)])\s+")
+PECA_DA_ABERTURA = re.compile(
+    r"@@latex:.*?@@\s*"
+    r"|\[\[[a-z]*cite[a-z]*\*?:[^]]+\](?:\[[^]]*\])?\]\s*"
+    r"|[a-z]*cite[a-z]*\*?:[\w,;&-]+(?:\s+|(?=@@latex:))")
 # A busca aceita os colchetes escapados com barra invertida, como o
 # org-link-bracket-re do Org 9.8 (As \[\[glspl:dc\]\] de), e os desfaz como
 # o org-link-unescape: cada sequência de barras antes de um colchete ou do
@@ -336,13 +343,26 @@ def matriz(texto, chave, nome, pasta=None):
     return saida
 
 
+def comecos(texto):
+    """As posições do texto em que a busca cai no começo do parágrafo: o
+    começo dele e o fim do marcador de item e de cada peça da abertura. A
+    busca que cai dentro de uma peça, como as palavras de uma nota de linha
+    própria, cai no meio do parágrafo."""
+    pos = m.end() if (m := MARCADOR.match(texto)) else 0
+    saida = {0, pos}
+    while m := PECA_DA_ABERTURA.match(texto, pos):
+        pos = m.end()
+        saida.add(pos)
+    return saida
+
+
 def localizar(busca, partes):
     """O trecho onde a busca cai primeiro e se cai no começo dele."""
     alvo = normalizar(busca)
     for trecho in partes:
         i = trecho.texto.find(alvo)
         if i >= 0:
-            return trecho, i <= ABERTURA.match(trecho.texto).end()
+            return trecho, i in comecos(trecho.texto)
     return None, False
 
 

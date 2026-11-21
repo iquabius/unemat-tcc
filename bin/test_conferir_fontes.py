@@ -294,6 +294,56 @@ class Matriz(unittest.TestCase):
             capitulo = CAPITULO.replace("Três estudos", abertura + " Três estudos")
             self.assertEqual(conferir(capitulo), [], abertura)
 
+    def test_link_depois_do_latex_que_abre_o_paragrafo(self):
+        for abertura in (r"@@latex:\alvotexto{intro:x}@@",
+                         r"@@latex:\alvotexto{intro:x}@@ ",
+                         r"- @@latex:\alvotexto{x}@@",
+                         r"@@latex:\alvotexto{x}@@ textcite:edwards2009 ",
+                         r"@@latex:\realce{@@",
+                         "@@latex:\\notaproxima{Nota, com: sinais.}@@\n"):
+            capitulo = CAPITULO.replace("Três estudos", abertura + "Três estudos")
+            self.assertEqual(conferir(capitulo), [], abertura)
+        # a busca que leva o comando também casa no começo, como no Org
+        capitulo = CAPITULO.replace("Três estudos",
+                                    r"@@latex:\alvotexto{x}@@Três estudos")
+        matriz = {chave: texto.replace(
+            "::Três estudos", r"::@@latex:\alvotexto{x}@@Três estudos")
+            for chave, texto in MATRIZ.items()}
+        self.assertEqual(conferir(capitulo, matriz), [])
+
+    def test_latex_depois_da_citacao_que_abre_o_paragrafo(self):
+        for citacao in ("textcite:edwards2009 ", "textcite:edwards2009",
+                        "[[textcite:edwards2009][p. 926]]"):
+            capitulo = CAPITULO.replace(
+                "Três estudos",
+                citacao + r"@@latex:\alvotexto{x}@@Três estudos")
+            self.assertEqual(conferir(capitulo), [], citacao)
+
+    def test_busca_dentro_da_abertura_cai_no_meio(self):
+        for abertura, busca in (
+                (r"@@latex:\alvotexto{x}@@", r"x}@@Três estudos medem"),
+                ("@@latex:\\notaproxima{Três estudos medem}@@\n",
+                 "Três estudos medem"),
+                ("@@html:<b>@@", "Três estudos medem")):
+            capitulo = CAPITULO.replace("Três estudos", abertura + "Três estudos")
+            matriz = {chave: texto.replace("::Três estudos medem", "::" + busca)
+                      for chave, texto in MATRIZ.items()}
+            self.assertIn(("link", "roy2009.org", 1),
+                          conferir(capitulo, matriz), abertura)
+
+    def test_latex_no_meio_e_no_fim_do_paragrafo(self):
+        capitulo = CAPITULO.replace(
+            "o peso", r"o @@latex:\realce{@@peso@@latex:}\alvonota{x}@@"
+        ).replace("fim.", r"fim.@@latex:\alvonota{y}@@")
+        self.assertEqual(conferir(capitulo), [])
+        self.assertEqual(conferir(capitulo, todas=True), [])
+
+    def test_latex_no_meio_nao_abre_o_paragrafo(self):
+        capitulo = CAPITULO.replace(
+            "\nTrês estudos",
+            "\nOutra frase cite:edwards2009. @@latex:\\alvotexto{x}@@Três estudos")
+        self.assertIn(("link", "roy2009.org", 1), conferir(capitulo))
+
     def test_link_escapado_para_o_paragrafo_que_abre_com_sigla(self):
         for abertura, busca in (("As [[glspl:dc]] de", r"As \[\[glspl:dc\]\] de"),
                                 ("O [[gls:pr]], que", r"O \[\[gls:pr\]\], que")):
