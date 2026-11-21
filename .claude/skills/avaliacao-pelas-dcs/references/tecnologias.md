@@ -62,9 +62,9 @@ A partir do Web Component: a mesma classe e a mesma orquestração; o
 `@state()` e o `render()` com o *template* do `html` no lugar das
 escritas na tela, e o dado trocado por uma cópia, como os mapas da
 Planilha e, até 2026-11-09, a lista do Desenhador de Círculos. O passo
-do Lit ao React é o controle, na mesma célula, e muda a montagem, do
-*template* ao JSX, e o modelo de componente, da classe à função (ADR
-0013).
+do Lit ao React é o passo de controle, na mesma célula, e muda a
+montagem, do *template* ao JSX, e o modelo de componente, da classe à
+função (ADR 0013).
 Documentação: lit.dev.
 
 ## React (atribuição × re-renderização)
@@ -108,17 +108,22 @@ guia.
   Documentação: effect.website.
 - **React com `useReducer`** (mensagem × re-renderização): o tratador
   despacha uma ação, e um *reducer* puro devolve o estado novo, pela
-  receita de react.dev, "Extracting State Logic into a Reducer".
+  receita de react.dev, "Extracting State Logic into a Reducer"; é uma
+  forma recomendada, e só o lugar dela na sequência dos passos se
+  escolheu.
 - **React com RxJS** (acumulação × re-renderização): o mesmo *reducer*
   no `scan` de um fluxo de ações; o estado chega ao componente pelo
   `useSyncExternalStore`, a ponte escrita no código, e os derivados
-  ficam no corpo do componente, como no React. Documentação: rxjs.dev.
+  ficam no corpo do componente, como no React. O *reducer* no `scan` e
+  os derivados no corpo são formas de controle, que a documentação não
+  mostra, para cada passo mudar uma coisa só. Documentação: rxjs.dev.
 - **Solid com mensagem** (mensagem × granular): o *reducer* do React
   escrito à mão no Solid, que não tem primitiva como o `useReducer`
-  (ADR 0013); a forma do estado está no
+  (ADR 0013), uma forma de controle; a forma do estado está no
   `interfaces-graficas/AGENTS.md`.
 - **Solid com RxJS** (acumulação × granular): o mesmo *reducer* no
-  `scan`, com a ponte pelo `from` que vem no `solid-js` (ADR 0029).
+  `scan`, forma de controle, com a ponte pelo `from` que vem no
+  `solid-js` (ADR 0029).
 - **React com derivados no RxJS** (acumulação × combinadores): os
   derivados saem do corpo do componente para os operadores do RxJS, que
   nomeiam as fontes; o declarativo nos dois eixos.

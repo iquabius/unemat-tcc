@@ -718,16 +718,19 @@ cobrem toda subpasta de `nucleo/` e de `entorno/`. As colunas, em
 - `react-reducer/`, a partir do React: a orquestração, de atribuição a
   mensagem, pela receita de três passos da documentação do React
   ("Extracting State Logic into a Reducer"): o tratador despacha uma
-  ação, e um *reducer* puro devolve o estado novo;
+  ação, e um *reducer* puro devolve o estado novo, a forma recomendada;
 - `react-rxjs/`, a partir do React com `useReducer`: a orquestração, de
   mensagem a acumulação, com o mesmo *reducer* no `scan` de um fluxo de
-  ações e os derivados no corpo do componente, como no React, forma que
-  nenhuma documentação mostra, para que o passo seguinte mude só os
-  derivados;
+  ações e os derivados no corpo do componente, como no React, duas
+  formas de controle, que nenhuma documentação mostra, para que cada
+  passo mude uma coisa só e o seguinte mude só os derivados
+  (`GLOSSARY.md`, verbete Passo de controle, forma de controle e forma
+  recomendada);
 - `solid-reducer/`, a partir do Solid: a orquestração, de atribuição a
   mensagem, com o tratador que despacha uma ação e o *reducer* puro do
-  React com `useReducer`. O `solid-js` não tem primitiva como o
-  `useReducer`, e o estado fica num *store* sem `reconcile`:
+  React com `useReducer`, uma forma de controle. O `solid-js` não tem
+  primitiva como o `useReducer`, e o estado fica num *store* sem
+  `reconcile`:
   `const despachar = (acao: Acao) => setEstado(reducer(unwrap(estado),
   acao))`, que funde o primeiro nível e notifica só a chave que mudou,
   como os *signals* do Solid de origem. A fusão rasa não apaga a chave
@@ -735,7 +738,7 @@ cobrem toda subpasta de `nucleo/` e de `entorno/`. As colunas, em
   (decisão do autor em 2026-11-10, no protótipo da tcc-9pzo, ADR 0029);
 - `solid-rxjs/`, a partir do Solid com mensagem: a orquestração, de
   mensagem a acumulação, com o mesmo *reducer* no `scan` de um fluxo de
-  ações;
+  ações, a mesma forma de controle do `scan` no React com RxJS;
 - `react-rxjs-derivados/`, a partir do React com RxJS: a propagação dos
   derivados, do corpo do componente aos combinadores do RxJS, o
   declarativo nos dois eixos.

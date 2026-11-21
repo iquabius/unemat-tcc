@@ -154,7 +154,8 @@ Entrada: a interface e a rodada. Saída: `plano.md` (modelo em
    primeira e na segunda rodada, três passos: o do Web Component ao Lit
    muda a propagação, de manual a re-renderização, e também a montagem
    das partes repetidas e, na Planilha, a alteração do estado, que o
-   texto declara; o do Lit ao React não muda eixo, e é o controle; o do
+   texto declara; o do Lit ao React não muda eixo, e é o passo de
+   controle, que acrescenta uma tecnologia sem mudar de célula; o do
    React ao Solid muda a propagação, de re-renderização a granular.
    Atribua cada diferença pelo sinal escrito (ADR 0021): o balde em que
    ele está (a orquestração, a propagação, a montagem da tela ou o
@@ -174,7 +175,13 @@ Entrada: a interface e a rodada. Saída: `plano.md` (modelo em
    o Solid com RxJS, oito leituras por interface. O React, o Solid e os
    dois com RxJS formam o quadrado: a diferença num eixo se lê nos dois
    lados do quadrado, para ver se depende do modo no outro (ADRs 0013 e
-   0029).
+   0029). Três formas da terceira rodada são formas de controle, que a
+   documentação da tecnologia não mostra e que se escolheram para o
+   passo seguinte mudar uma coisa só: o *reducer* do Solid com mensagem,
+   o mesmo *reducer* no `scan`, no React e no Solid, e os derivados no
+   corpo do componente, no React com RxJS. O contrário é a forma
+   recomendada, como o `useReducer` (`GLOSSARY.md`, verbete Passo de
+   controle, forma de controle e forma recomendada).
 6. **Apoio medido**: linhas por implementação, com o script do ADR 0017
    (tcc-hlh7) quando existir, senão `git diff --stat`/`wc -l` marcados
    como provisórios; na segunda e na terceira, o `git diff --no-index
