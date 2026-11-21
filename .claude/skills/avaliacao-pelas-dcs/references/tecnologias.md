@@ -113,9 +113,10 @@ guia.
   no `scan` de um fluxo de ações; o estado chega ao componente pelo
   `useSyncExternalStore`, a ponte escrita no código, e os derivados
   ficam no corpo do componente, como no React. Documentação: rxjs.dev.
-- **Solid com mensagem** (mensagem × granular): o *reducer* escrito
-  sobre um sinal, porque o `solid-js` não tem primitiva como o
-  `useReducer` (ADR 0013).
+- **Solid com mensagem** (mensagem × granular): o *reducer* do React
+  escrito à mão no Solid, que não tem primitiva como o `useReducer`
+  (ADR 0013); a forma do estado está no
+  `interfaces-graficas/AGENTS.md`.
 - **Solid com RxJS** (acumulação × granular): o mesmo *reducer* no
   `scan`, com a ponte pelo `from` que vem no `solid-js` (ADR 0029).
 - **React com derivados no RxJS** (acumulação × combinadores): os
