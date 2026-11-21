@@ -204,7 +204,7 @@
 - Lido em: =acervo/blackwell2003-notational-systems.livro.pdf=, p. 10 do
   PDF (p. 112).
 - Conferido: 2026-11-09.
-* [[file:../intro.org::@@latex:\alvotexto{intro:rodadas}@@A avaliação se faz em três][intro: A avaliação se faz em três rodadas]], p. 113
+* [[file:../intro.org::A avaliação se faz em três][intro: A avaliação se faz em três rodadas]], p. 113
 - Frase: “A atividade é a procura e a compreensão do código pronto, na
   primeira rodada, e a modificação, na segunda e na mudança que a terceira
   faz em cada notação nova (Blackwell; Green, 2003, p. 113).”

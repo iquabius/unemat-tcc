@@ -47,7 +47,7 @@
   tasks” (resumo, p. 1506).
 - Lido em: =acervo/zimmerle2025-pr-api-usability.pdf=, p. 5 e 8 do PDF.
 - Conferido: 2026-10-06.
-* [[file:../conclusao.org::@@latex:\notaproxima{Trecho vindo da introdução][conclusao: Uma forma de conferir as conclusões de quem avalia]], p. 1512-1513 e 1519
+* [[file:../conclusao.org::Uma forma de conferir as conclusões][conclusao: Uma forma de conferir as conclusões de quem avalia]], p. 1512-1513 e 1519
 - Frase: “Uma forma de conferir as conclusões de quem avalia é compará-las
   com as respostas dos usuários, como no estudo de Zimmerle e Gama (2025,
   p. 1512-1513 e 1519), em que 12 estudantes responderam, depois das
