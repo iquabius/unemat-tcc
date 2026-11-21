@@ -379,7 +379,15 @@ O autor lê o código com o guia e dita a análise pelo Wispr Flow, por DC.
   DC e, da segunda rodada em diante, se ela sobe, desce ou fica igual, e se a
   diferença entre os modelos fica mantida, ampliada, reduzida, anulada,
   invertida ou surgida (ADR 0017; `docs/metodo-da-avaliacao.md`, seção
-  "O que muda entre rodadas: vocabulário"). Quando o sinal está na
+  "O que muda entre rodadas: vocabulário"). Na segunda rodada, a base
+  dos dois rótulos é a primeira. Na terceira, a célula compara a coluna
+  a que o passo chega com a de que ele parte, que entra com a posição
+  da segunda rodada, e a linha compara a diferença entre o React e o
+  Solid nos lados do quadrado com a mesma orquestração: por atribuição,
+  na segunda rodada; por mensagem, no React com `useReducer` e no Solid
+  com mensagem; e por acumulação, nos dois com RxJS. Dos dois lados de
+  cada comparação, o comportamento e o tamanho do código são os mesmos,
+  e o rótulo isola a troca de um modo. Quando o sinal está na
   montagem da tela ou no modelo de componente, a célula leva, ao lado da
   posição, a marca "montagem" ou "modelo de componente", e essa
   diferença fica fora dos rótulos dos modelos; sem marca, o sinal está

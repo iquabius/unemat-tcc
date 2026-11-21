@@ -466,6 +466,15 @@ movimento compara as duas listagens, para o rótulo não medir também a
 troca de objeto (ADR 0029; decisão do autor em 2026-11-09, que repesa
 a de 2026-11-07).
 
+Os rótulos têm duas bases. Da primeira rodada para a segunda, a base é
+a primeira. Na terceira, a célula compara a coluna a que cada passo
+chega com a de que ele parte, que entra com a posição da segunda
+rodada, e a linha compara a diferença entre o React e o Solid nos
+lados do quadrado com a mesma orquestração, por atribuição, por
+mensagem e por acumulação; com a primeira como base, o rótulo
+misturaria o crescimento do código da segunda rodada com a refatoração
+do passo (ADR 0017; decisão do autor em 2026-11-07).
+
 - Nas fontes: "still holds" (Salvaneschi et al. 2014); "still true today"
   e "can cover potential deficits" (Kiss 2014, p. 56); "would probably not
   sustain" (p. 57); "made a difference" (p. 100); "increase
