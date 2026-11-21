@@ -343,8 +343,19 @@
    que cabe os do PDF do latexdiff, com os algarismos do número de linhas
    do maior trecho das duas colunas; a listagem velha com mais algarismos
    que a nova passa do vão. O par sem duas colunas com =:coluna= ou sem
-   =#+CAPTION=, a coluna com =#+CAPTION= e o =:coluna= fora de um
-   =ladoalado= param a exportação.
+   =#+CAPTION=, a coluna com =#+CAPTION=, o =:coluna= fora de um
+   =ladoalado= e o =:largura= que não é um inteiro positivo sem zero à
+   esquerda param a exportação.
+
+   As duas colunas têm a mesma largura, salvo com o =:largura= no
+   =#+ATTR_LATEX= do bloco: a largura do código da coluna (a), em
+   caracteres, a que a coluna soma a folga do fundo e a borda, e a (b)
+   fica com o resto (=:fonte "elaborado pelo autor." :largura 34=). Com
+   a coluna de linhas curtas mais estreita, a de linhas longas ganha o
+   espaço, pode partir menos linhas, e o Código pode ficar mais baixo.
+   A largura vai escrita no texto, e o PDF do latexdiff sai com as
+   mesmas colunas. O =:largura= que não deixa à (b) mais que a folga do
+   fundo e a borda dá um erro na compilação.
 
 *** Citar uma linha da listagem
 
