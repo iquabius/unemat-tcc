@@ -14,8 +14,10 @@ antes, o de depois ou os dois, a linha apagada no fundo vermelho claro e a
 acrescentada no verde claro, cada uma na própria caixa tracejada, na cor
 do lado, com as palavras novas num verde mais forte, e as cores da
 sintaxe do minted. A linha que só mudou de recuo sai uma vez, com o
-recuo novo, e uma faixa estreita no começo da linha, cada uma na própria
-caixa tracejada, sem a borda esquerda: vermelha quando o recuo diminuiu,
+recuo novo, e uma faixa estreita no começo da linha, da beira do fundo,
+onde começam as caixas das linhas apagadas e acrescentadas, até pouco
+depois do começo do código, cada uma na própria caixa tracejada
+(escolha do autor em 2026-11-19): vermelha quando o recuo diminuiu,
 verde quando aumentou; na coluna do sinal, o ‹ ou o ›, para a direção
 não ficar só na cor. As duas colunas de números não têm cabeçalho: a
 cor, o sinal e a coluna que tem o número dizem o lado de cada linha,
@@ -206,17 +208,18 @@ PREAMBULO = r"""%DIF LISTAGENS ALTERADAS (bin/listagem-no-latexdiff.py)
 \newsavebox\DIFlst@caixa
 \newdimen\DIFlst@topo
 \newdimen\DIFlst@base
-% A faixa do recuo, no começo da linha, onde começam as caixas das
-% linhas mudadas, com 2,2pt de largura: estreita, e não da largura do
-% recuo que saiu, que passaria por cima do código quando ele é maior que
-% o que ficou. Na linha sem recuo, ela ainda passa pelo começo do
-% código, onde o fundo multiplicado escurece a letra de cor da sintaxe e
-% o tracejado da direita, que não se multiplica, risca a letra; a
-% largura pequena limita esse trecho. Cada linha tem a própria caixa,
-% com o traço e o tracejado das caixas das linhas (o DIFlstremocao), em
-% cima, à direita e embaixo, com a borda de fora rente à beira da faixa;
-% a esquerda fica sem traço, como a do realce do espaço removido na
-% comparação do Cursor (escolhas do autor em 2026-11-17).
+% A faixa do recuo, no começo da linha: da beira esquerda do fundo, por
+% dentro da borda do quadro, onde começam as caixas das linhas mudadas,
+% até 2,2pt depois do começo do código (o \DIFlst@faixa); estreita, e não
+% da largura do recuo que saiu, que passaria por cima do código quando
+% ele é maior que o que ficou. Na linha sem recuo, ela ainda passa pelo
+% começo do código, onde o fundo multiplicado escurece a letra de cor da
+% sintaxe e o tracejado da direita, que não se multiplica, risca a letra;
+% os 2,2pt limitam esse trecho. Cada linha tem a própria caixa, fechada,
+% com o traço e o tracejado das caixas das linhas (o DIFlstremocao) e a
+% borda de fora rente à beira da faixa, e o traço da esquerda no mesmo
+% lugar que o das caixas (escolhas do autor em 2026-11-17; a faixa até a
+% beira do fundo e fechada, em 2026-11-19).
 \def\DIFlst@faixa{2.2pt}
 \newlength\DIFlst@col
 \newlength\DIFlst@sinallarg
@@ -240,6 +243,10 @@ PREAMBULO = r"""%DIF LISTAGENS ALTERADAS (bin/listagem-no-latexdiff.py)
 % até a beira do fundo, por dentro da borda; na sem par, a folga dela,
 % que soma a borda (\DIFlst@umacoluna).
 \newlength\DIFlst@lados \DIFlst@lados=\DIFlst@fundosep
+% O centro do traço da esquerda, o mesmo na caixa da linha mudada e na
+% faixa do recuo: meio traço por dentro da beira de fora, o \DIFlst@lados
+% antes do código.
+\def\DIFlst@esq{\dimexpr\DIFmolduraespessura/2-\DIFlst@lados\relax}
 \newlength\DIFlst@vao \DIFlst@vao=2pt
 \newlength\DIFlst@numsep \DIFlst@numsep=\DIFlst@vao
 \newif\ifDIFlst@unica
@@ -428,12 +435,16 @@ PREAMBULO = r"""%DIF LISTAGENS ALTERADAS (bin/listagem-no-latexdiff.py)
       % Multiplicado, o fundo fica por baixo da letra da linha
       % sem recuo, que começa na faixa, como no Cursor; no fundo
       % cinza das listagens, sai um pouco mais escura que a cor dele.
-      \fill[\DIFlst@cor,blend mode=multiply] (0pt,\DIFlst@base) rectangle (\DIFlst@faixa,\DIFlst@topo);
+      \fill[\DIFlst@cor,blend mode=multiply] (-\DIFlst@lados,\DIFlst@base) rectangle (\DIFlst@faixa,\DIFlst@topo);
+      % Fechada como a caixa das linhas mudadas, que começa embaixo à
+      % esquerda e fecha com cycle, para não deixar entalhe no canto.
+      \def\DIFlst@dir{\dimexpr\DIFlst@faixa-\DIFmolduraespessura/2\relax}%
       \draw[DIFlstremocao,draw=\DIFlst@traco]
-        (0pt,\dimexpr\DIFlst@topo-\DIFmolduraespessura/2\relax)
-        -- (\dimexpr\DIFlst@faixa-\DIFmolduraespessura/2\relax,\dimexpr\DIFlst@topo-\DIFmolduraespessura/2\relax)
-        -- (\dimexpr\DIFlst@faixa-\DIFmolduraespessura/2\relax,\dimexpr\DIFlst@base+\DIFmolduraespessura/2\relax)
-        -- (0pt,\dimexpr\DIFlst@base+\DIFmolduraespessura/2\relax);}}%
+        (\DIFlst@esq,\dimexpr\DIFlst@base+\DIFmolduraespessura/2\relax)
+        -- (\DIFlst@esq,\dimexpr\DIFlst@topo-\DIFmolduraespessura/2\relax)
+        -- (\DIFlst@dir,\dimexpr\DIFlst@topo-\DIFmolduraespessura/2\relax)
+        -- (\DIFlst@dir,\dimexpr\DIFlst@base+\DIFmolduraespessura/2\relax)
+        -- cycle;}}%
   \fi
   \ifnum\DIFlst@moldura=1
     \rlap{\tikz[overlay,baseline=0pt]{%
@@ -444,7 +455,6 @@ PREAMBULO = r"""%DIF LISTAGENS ALTERADAS (bin/listagem-no-latexdiff.py)
       % cima e embaixo e à do fundo dos lados, por dentro da borda. Os
       % lados ficam o \DIFlst@lados longe do código: a folga do fundo das
       % listagens do texto na comparada, e ela mais a borda na sem par.
-      \def\DIFlst@esq{\dimexpr\DIFmolduraespessura/2-\DIFlst@lados\relax}%
       \def\DIFlst@dir{\dimexpr\wd\DIFlst@caixa+\DIFlst@lados-\DIFmolduraespessura/2\relax}%
       % A caixa fechada em cima começa embaixo à esquerda, para os traços
       % se juntarem no canto de cima, e a fechada também embaixo fecha
