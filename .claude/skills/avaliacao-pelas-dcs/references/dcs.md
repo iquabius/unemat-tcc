@@ -1,9 +1,9 @@
 # As 14 DCs: uma ficha por dimensão
 
 Ordem canônica do trabalho (`GLOSSARY.md`, verbete DC; ADR 0017). Cada
-ficha dá a pergunta da fonte, o sinal escrito a procurar no código, a
-parte da notação em que ele costuma estar, o que a atividade da rodada
-muda e as armadilhas próprias da dimensão. As perguntas são de Green e
+ficha dá a pergunta da fonte, o sinal escrito a procurar no código, o
+balde em que ele costuma estar, o que a atividade da rodada muda e as
+armadilhas próprias da dimensão. As perguntas são de Green e
 Petre (1996, p. 138-139), e as definições curtas, de Blackwell e Green
 (2003, p. 115-118), versões publicadas; os trechos estão conferidos em
 `docs/metodo-da-avaliacao.md`, seções "As 14 DCs canônicas" e "Como as
@@ -29,9 +29,21 @@ da implementação, não o exemplo.
    relógios, uma requisição) não diferencia notações. Conte o que muda
    de uma notação para outra.
 5. **Atribuir ao modelo de programação o que é da tecnologia**: "tiny
-   programs are dominated by the toolkit" (Kiss 2014, p. 56). Diga se o
-   sinal está na coordenação, na montagem da tela ou na ligação entre as
-   duas (ADR 0021), e se outra implementação na mesma célula o tem.
+   programs are dominated by the toolkit" (Kiss 2014, p. 56). Diga em
+   que balde está o sinal, a orquestração, a propagação, a montagem da
+   tela ou o modelo de componente, e tire a causa do contraste nos dois
+   passos, do Web Component ao Lit e do Lit ao React: o que aparece no
+   primeiro e fica no React é do modelo de programação; o que aparece só
+   no segundo, da tecnologia; o que aparece no primeiro e some ou se
+   inverte no React, de nenhum dos dois. O balde mostra onde a causa
+   está escrita, e não a decide: Kiss diz caso a caso o que pesou, e a
+   discordância entre o balde e o contraste se declara (ADR 0021). No
+   passo ao Lit, que muda também a montagem das partes repetidas e, na
+   Planilha, a alteração do estado, o contraste não separa essas
+   mudanças da propagação, e a análise as separa só pelo lugar, como o
+   texto declara. Se o corte tirar o Lit da segunda rodada, essa rodada
+   atribui cada diferença só pelo lugar do sinal, o que o texto também
+   declara (SKILL.md, passo 1, item 5).
 6. **Na terceira rodada, misturar o RxJS com o modo de orquestração.**
    A conclusão da terceira rodada é sobre o eixo da orquestração (ADR
    0029): o sinal que vem da API do RxJS (o nome de um operador, a ponte
@@ -100,8 +112,9 @@ tabela se lê com a mesma ficha, sem o peso publicado.
   interface (classe com ciclo de vida, *hook*, *signal*, efeito,
   `createRoot`) e as que ela permite criar (componente, *hook* próprio,
   função que cria um efeito). Liste-as com a linha em que aparecem.
-- Parte: coordenação, ou montagem da tela quando a abstração é da
-  tela (o componente).
+- Balde: orquestração ou propagação, ou modelo de componente quando a
+  abstração é o próprio componente (a classe com ciclo de vida, a
+  função que devolve a tela).
 - Armadilhas: ler "nível baixo" como bom (Kiss 2014, p. 19, "low resp.
   good"); a dimensão diz quantas e quais abstrações, e o custo depende da
   atividade. Contar abstrações do domínio compartilhado.
@@ -116,8 +129,8 @@ tabela se lê com a mesma ficha, sem o peso publicado.
   código escreve para isso; as peças que só existem para a tecnologia
   (`useEffect` para sincronizar, o `querySelector` que acha o nó, o
   `createRoot` que guarda os efeitos, a lista de dependências).
-- Parte: coordenação e ligação; a montagem da tela quando a hierarquia do
-  código espelha (ou não) a da tela (Kiss 2014, p. 19).
+- Balde: orquestração e propagação; a montagem da tela quando a
+  hierarquia do código espelha (ou não) a da tela (Kiss 2014, p. 19).
 - Armadilhas: confundir com concisão, que se mede "independently of
   closeness-of-mapping" (Green e Petre 1996, p. 148); confundir o
   conceito com a notação concreta: "the verboseness of the binding
@@ -133,7 +146,7 @@ tabela se lê com a mesma ficha, sem o peso publicado.
 - Sinal: a mesma intenção escrita de formas diferentes na mesma notação
   (ler o *signal* com `()` e o *store* sem; `class` e `className`; o
   atributo ora no HTML do esqueleto, ora num `setAttribute`).
-- Parte: qualquer uma.
+- Balde: qualquer um dos quatro.
 - Armadilhas: avalia-se "by introspection" (Green e Petre 1996, p. 148):
   marque como leitura do autor; não trazer a dimensão por outra porta,
   como Kiss, que a deixa de fora e depois julga uma solução "more
@@ -147,9 +160,11 @@ tabela se lê com a mesma ficha, sem o peso publicado.
 - Sinal: linhas não vazias e sem comentários por implementação, sem
   domínio, estilo e testes (ADR 0017; script da tcc-hlh7), e o trecho que
   concentra a diferença.
-- Parte: separe montagem da tela, coordenação e ligação, como nos
-  protótipos de 2026-10-12 (`docs/metodo-da-avaliacao.md`, seção
-  "*Benchmark* de notação e requisitos da segunda rodada").
+- Balde: separe as linhas pelos quatro baldes; os protótipos de
+  2026-10-12 (`docs/metodo-da-avaliacao.md`, seção "*Benchmark* de
+  notação e requisitos da segunda rodada") as separaram em montagem da
+  tela, coordenação e ligação, a divisão que o autor recusou em
+  2026-11-06 (ADR 0021).
 - Armadilhas: tomar terseza por virtude, "scanning becomes difficult"
   quando programas diferentes quase não diferem à vista (Green e Petre
   1996, p. 148); contar linhas que a formatação de 80 colunas criou.
@@ -164,7 +179,7 @@ tabela se lê com a mesma ficha, sem o peso publicado.
   *closure* que captura um valor antigo, a ordem das respostas
   assíncronas, a condição que junta três estados, o efeito que dispara
   outro efeito.
-- Parte: coordenação.
+- Balde: orquestração e propagação.
 - Armadilhas: a dificuldade tem de estar "at the notational level, not
   solely at the semantic level", e o teste é combinar "two or three of
   the offending objects" (Green e Petre 1996, p. 150): se a dificuldade
@@ -197,7 +212,8 @@ tabela se lê com a mesma ficha, sem o peso publicado.
   agendamento) conta como dependência oculta e se aponta entre as duas
   linhas escritas que o cercam. Na segunda rodada, a trilha se refaz na
   saída do `git diff` de cada mudança; na terceira, em cada passo.
-- Parte: ligação entre coordenação e tela.
+- Balde: propagação, onde o estado chega ao derivado e à tela, e
+  orquestração, do evento ao estado.
 - Armadilhas: confundir com visibilidade: "Visibility measures the number
   of steps needed to make a given item visible, hidden dependencies
   describes whether relationships are manifest" (Green e Petre 1996,
@@ -215,7 +231,7 @@ tabela se lê com a mesma ficha, sem o peso publicado.
 - Sinal: se a forma do trecho diz o papel dele (o efeito que se declara
   efeito, o derivado que se declara derivado, o tratador que se nomeia
   pelo evento), sem depender do nome escolhido por quem implementou.
-- Parte: qualquer uma; costuma estar na ligação.
+- Balde: qualquer um dos quatro; costuma estar na propagação.
 - Armadilhas: tomar por poder de expressão da linguagem, a "restricted
   expressivity" de Kiss (2014, p. 98); nunca "expressividade" sozinha
   (`GLOSSARY.md`); creditar à notação o nome bom que quem implementou deu
@@ -233,7 +249,7 @@ tabela se lê com a mesma ficha, sem o peso publicado.
   membros de uma classe, o aninhamento do JSX, o comentário no HTML do
   esqueleto, o agrupamento de *signals*) e o que ela fixa (a ordem dos
   *hooks* no React, o formatador).
-- Parte: qualquer uma.
+- Balde: qualquer um dos quatro.
 - Armadilhas: tomar os comentários das implementações por traço da
   tecnologia (armadilha geral 8): a pergunta é o que a notação permite,
   não o que foi escrito.
@@ -251,8 +267,8 @@ tabela se lê com a mesma ficha, sem o peso publicado.
   e efeito dominó (o que muda para manter a consistência), no registro
   das edições, com a saída que conta, a menor que se achou no uso
   recomendado (ADR 0050).
-- Parte: separe as três; a reindentação do JSX conta à parte (seção
-  "*Benchmark* de notação e requisitos da segunda rodada" de
+- Balde: separe os quatro baldes; a reindentação do JSX conta à parte
+  (seção "*Benchmark* de notação e requisitos da segunda rodada" de
   `docs/metodo-da-avaliacao.md`).
 - Armadilhas: só o sistema é viscoso, "only a system, comprising all
   three, can be viscous" (Green e Blackwell 1998, p. 8): diga que a
@@ -275,7 +291,7 @@ tabela se lê com a mesma ficha, sem o peso publicado.
   `tsc` estrito pega: o *signal* sem `()` numa conta não compila.
   Antes de dizer que um esquecimento passa calado, confira com o `tsc`. Um erro real visto ao
   implementar está em `docs/achados-das-implementacoes.md`, com commit.
-- Parte: coordenação e ligação.
+- Balde: orquestração e propagação.
 - Armadilhas: o sistema agrava ou protege (o `tsc`, o *lint*); diga
   qual camada pegou o erro. Não conte como da notação o erro que o
   agente que implementou cometeu por desconhecer a API.
@@ -291,7 +307,7 @@ tabela se lê com a mesma ficha, sem o peso publicado.
   p. 157): escolher entre estado e derivado, entre `useState` e
   `useReducer`, entre `createSignal` e `createStore`, onde guardar o estado
   compartilhado.
-- Parte: coordenação.
+- Balde: orquestração e propagação (o estado contra o derivado).
 - Armadilhas: tratar a ordem que o editor impõe, que não está no código;
   confundir com viscosidade: o compromisso é restrição de ordem, a
   viscosidade é custo de mudança, e as duas juntas são a pior combinação
@@ -309,7 +325,7 @@ tabela se lê com a mesma ficha, sem o peso publicado.
   compilador exige antes de rodar a primeira tela (o `tsc` que o `build`
   roda antes de empacotar: o tipo de cada *prop* no JSX, o elemento que
   o `querySelector` devolve).
-- Parte: montagem da tela e ligação.
+- Balde: montagem da tela e propagação.
 - Armadilhas: o ambiente de edição (*hot reload*, o servidor da Vite) fica
   fora da notação; diga quando o sinal é do ambiente.
 
@@ -323,7 +339,7 @@ tabela se lê com a mesma ficha, sem o peso publicado.
   lugares está o que se lê junto (o esqueleto HTML no texto e o
   `createElement` que o completa; o tratador longe da tela que ele muda;
   o `createEffect` longe do *signal* que ele lê).
-- Parte: montagem da tela e ligação.
+- Balde: montagem da tela e propagação.
 - Armadilhas: confundir com dependências ocultas (ficha 6); contar
   arquivos que a convenção do trabalho criou (`estilo.css`, `dominio.ts`).
 
@@ -337,7 +353,7 @@ tabela se lê com a mesma ficha, sem o peso publicado.
   2006, p. 332): o que a notação deixa escrever pela metade e ainda rodar
   (o valor fixo no lugar do derivado, o tratador vazio, o componente sem
   *props*), e o que ela recusa.
-- Parte: qualquer uma.
+- Balde: qualquer um dos quatro.
 - Armadilhas: é a DC com menos sinal no código pronto, e Kiss (2014,
   p. 15) a deixou de fora por tratar do processo; "nenhum trecho achado"
   também conta como resposta (ADR 0017).

@@ -41,6 +41,9 @@ nome da pasta estão no `interfaces-graficas/AGENTS.md`.
   chamam (`renderizar()`, `validar()`).
 - Evento → estado: `addEventListener("click", ...)` no
   `connectedCallback`; o tratador muda o campo e chama a escrita na tela.
+  O passo ao Lit muda, na Planilha, a alteração do estado, dos mapas
+  das fórmulas e dos valores, alterados no lugar, à cópia (ADR 0013;
+  `SKILL.md`, passo 1, item 5).
 - Estado → tela: atribuições ao DOM (`textContent`, `setAttribute`,
   `hidden`), feitas pelo próprio código, em cada lugar que muda o
   estado.
@@ -50,7 +53,7 @@ nome da pasta estão no `interfaces-graficas/AGENTS.md`.
 - Montagem: o esqueleto em *template literal* marcado `/* HTML */`,
   atribuído ao `innerHTML` uma vez; as partes repetidas e os filhos com
   `createElement` e `append` (`interfaces-graficas/AGENTS.md`). O passo
-  ao Lit muda também parte da montagem (ADR 0013).
+  ao Lit muda também a montagem das partes repetidas (ADR 0013).
 - Documentação: developer.mozilla.org, "Using custom elements".
 
 ## Lit (atribuição × re-renderização)

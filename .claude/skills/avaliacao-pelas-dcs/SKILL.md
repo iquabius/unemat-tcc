@@ -14,8 +14,9 @@ leitura e revisa depois, em duas etapas (decisão do autor de 2026-10-13,
 tcc-4a9): o guia de leitura vem antes e não toma posição, para não
 ancorar a conclusão; a revisão vem depois e confere o que o autor disse.
 
-Leia antes o `GLOSSARY.md` (modelo de programação, notação, montagem da
-tela, interface, rodada, conclusão) e use os termos dele. As fontes do
+Leia antes o `GLOSSARY.md` (modelo de programação, notação, sinal
+escrito, montagem da tela, modelo de componente, interface, rodada,
+conclusão) e use os termos dele. As fontes do
 procedimento, com trecho e página, estão em
 `docs/metodo-da-avaliacao.md`, seções "Rodadas e crescimento do código",
 "As 14 DCs canônicas", "O que muda entre rodadas: vocabulário" e "Como
@@ -24,7 +25,8 @@ as fontes aplicaram as DCs a código, e as armadilhas".
 Referências desta skill:
 
 - `references/dcs.md`: as 14 DCs, uma ficha cada: a pergunta, o sinal
-  escrito a procurar, a parte da notação, a atividade, as armadilhas.
+  escrito a procurar, o balde em que ele costuma estar, a atividade, as
+  armadilhas.
   Leia a ficha de cada DC antes de escrever a seção dela.
 - `references/tecnologias.md`: onde cada tecnologia escreve o estado, o
   derivado, o evento, a tela e a limpeza. Leia a seção de cada tecnologia
@@ -150,12 +152,23 @@ Entrada: a interface e a rodada. Saída: `plano.md` (modelo em
    combinação de um modo da propagação e um da orquestração (ADR 0021),
    e os passos do núcleo, cada um com o modo que muda (ADR 0013). Na
    primeira e na segunda rodada, três passos: o do Web Component ao Lit
-   muda a propagação, de manual a re-renderização, e também parte da
-   montagem da tela, que o texto declara; o do Lit ao React não muda
-   eixo, e é o controle: o que difere nele não se atribui ao modelo de
-   programação, e o contraste com ele diz a causa da diferença do passo
-   anterior; o do React ao Solid muda a propagação, de re-renderização a
-   granular. Atribua cada diferença pelo sinal escrito (ADR 0021). Na
+   muda a propagação, de manual a re-renderização, e também a montagem
+   das partes repetidas e, na Planilha, a alteração do estado, que o
+   texto declara; o do Lit ao React não muda eixo, e é o controle; o do
+   React ao Solid muda a propagação, de re-renderização a granular.
+   Atribua cada diferença pelo sinal escrito (ADR 0021): o balde em que
+   ele está (a orquestração, a propagação, a montagem da tela ou o
+   modelo de componente) mostra onde a causa está escrita, e o contraste
+   nos dois passos do Web Component ao React decide a causa. A diferença
+   que aparece no passo ao Lit e fica no React vai ao modelo de
+   programação; a que aparece só no passo do Lit ao React, à tecnologia;
+   a que aparece no passo ao Lit e some ou se inverte no React, a nenhum
+   dos dois, e a análise diz por quê. No passo ao Lit, o contraste não
+   separa a propagação da montagem das partes repetidas nem, na
+   Planilha, da alteração do estado, porque o React mantém as três, e a
+   análise as separa só pelo lugar do sinal. Quando o lugar e o contraste
+   discordam, a análise declara a discordância; se o corte tirar o Lit da
+   segunda rodada, essa rodada atribui só pelo lugar do sinal. Na
    terceira, os seis passos e as duas leituras sem código novo, o React
    com `useReducer` contra o Solid com mensagem e o React com RxJS contra
    o Solid com RxJS, oito leituras por interface. O React, o Solid e os
@@ -229,9 +242,9 @@ umas 15 linhas cada; o resto vai em linha.
   juntos (o `dominio.ts` e a implementação que o chama) podem ir no
   mesmo bloco, cada um com o seu cabeçalho e a sua numeração.
 - **O que faz**, embaixo do bloco: o mecanismo em frase descritiva,
-  verificável no código ou na documentação (regra 4), com a parte da
-  notação, uma das três do ADR 0021: coordenação, montagem da tela ou
-  ligação entre as duas.
+  verificável no código ou na documentação (regra 4), com o balde do
+  sinal, um dos quatro do ADR 0021: orquestração, propagação, montagem
+  da tela ou modelo de componente.
 
 Um trecho sai em bloco na **primeira** DC que o usa; nas seguintes, a
 remissão traz o trecho curto em linha, para que voltar seja opcional:
@@ -337,10 +350,13 @@ O autor lê o código com o guia e dita a análise pelo Wispr Flow, por DC.
   invertida ou surgida (ADR 0017; `docs/metodo-da-avaliacao.md`, seção
   "O que muda entre rodadas: vocabulário").
 - Em cada DC, o registro diz a exigência de coordenação em que a
-  diferença aparece e a parte da notação (coordenação, montagem da tela
-  ou ligação), como o `texto/comparacao.org` pede ("Em cada DC, a
-  análise aponta a exigência"); é por ele que se monta a segunda tabela,
-  por exigência.
+  diferença aparece, o balde em que está o sinal escrito (orquestração,
+  propagação, montagem da tela ou modelo de componente) e o passo que a
+  trouxe, como o `texto/comparacao.org` pede ("Em cada DC, a análise
+  aponta a exigência"); é por ele que se monta a segunda tabela, por
+  exigência. Na primeira e na segunda rodada, a causa vem do contraste
+  nos dois passos, ou só do lugar onde o passo 1, item 5, o diz, e a
+  discordância entre o lugar e o contraste se registra declarada.
 - A adequação à atividade, quando o autor a dita, vai à parte da
   posição, DC a DC, com a atividade e de onde vem o perfil ou o
   critério.
@@ -362,7 +378,11 @@ cada DC do texto ditado:
    código e a fonte da armadilha.
 3. **Contradição**: o outro lado do quadrado (o mesmo modo de um eixo
    com o outro modo no outro eixo), outro passo do núcleo ou outra
-   interface contradizem a conclusão? (ADRs 0013, 0017 e 0029.)
+   interface contradizem a conclusão? (ADRs 0013, 0017 e 0029.) Na
+   primeira e na segunda rodada, a atribuição segue o contraste nos dois
+   passos do Web Component ao React, ou só o lugar do sinal onde o passo
+   1, item 5, o diz, e a discordância entre o contraste e o lugar está
+   declarada? (ADR 0021.)
 4. **Lacunas**: DC sem posição ditada, tecnologia da rodada sem
    menção, célula sem o valor da mudança entre rodadas, diferença sem a
    exigência em que aparece.

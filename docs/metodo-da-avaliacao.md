@@ -558,7 +558,7 @@ outra paginação) e `blackwell2003-notational-systems-...pdf` (p.
 | idem | "this first evaluation is focused on the very basics", para que as seguintes "do not have to repeat these basic observations" | p. 18 | a primeira interface lida concentra o básico, que as seguintes não repetem: o Contador, que voltou em 2026-10-22 como primeira das sete (ADR 0002), depois de sair da análise em 2026-10-12 |
 | idem | "We concentrate on the behavior related code as the layout and initialization code is in essence similar" | p. 22 | ler a coordenação; a montagem da tela só onde difere |
 | idem | omite a dimensão "when there was nothing particularly worthwhile to mention" | p. 12 | "nenhum trecho achado", dito, e não omitido |
-| idem | o "system" é "the amalgamation of paradigm, language, toolkit and IDE" | p. 12, nota 2 | atribuir cada achado: coordenação, montagem, ligação, ou fora da notação |
+| idem | o "system" é "the amalgamation of paradigm, language, toolkit and IDE" | p. 12, nota 2 | atribuir cada achado a um dos quatro baldes do sinal escrito (orquestração, propagação, montagem da tela, modelo de componente), com a causa pelo contraste nos dois passos (ADR 0021), ou deixá-lo fora da notação |
 | idem | "pretend to have a mostly ideal integration [...] to focus more on conceptual differences" | p. 62 | não fazer: o TCC registra a integração como ela é |
 | idem | as dimensões deram "a stable platform for discussion" | p. 103 | método |
 | Green e Petre 1996 | o teste de viscosidade: a mudança preparada antes e dada a "an experienced user the original program" com o resultado, medindo o tempo de edição | p. 162 | a saída do `git diff` de cada mudança da segunda rodada |

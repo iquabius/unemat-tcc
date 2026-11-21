@@ -96,9 +96,9 @@ Pergunta da DC: <da ficha, numa linha>.
       <continuação quebrada, sem número>
 ```
 
-O que faz: <mecanismo, verificável; parte: coordenação | montagem da
-tela | ligação; fonte: código | documentação, <endereço>, <data> | a
-conferir: <o que falta, onde vai aparecer>>.
+O que faz: <mecanismo, verificável; balde: orquestração | propagação |
+montagem da tela | modelo de componente; fonte: código | documentação,
+<endereço>, <data> | a conferir: <o que falta, onde vai aparecer>>.
 
 ### <Lista que é o sinal da DC>: <as quatro>
 - <Tecnologia>: <contagem ou fato> (`<arquivo>` l. <n>).
@@ -135,7 +135,7 @@ as linhas em até 41 colunas:
 > O que faz: uma atribuição põe o valor na tela (l. 33), no método
 > `renderizar`, chamado ao abrir, no fim do `connectedCallback` (l. 24),
 > e depois de cada clique (l. 29); o estado é o campo da classe (l. 4).
-> Parte: ligação. Fonte: código. No React, o valor se escreve no JSX,
+> Balde: propagação. Fonte: código. No React, o valor se escreve no JSX,
 > em um lugar (`React.tsx`, l. 10).
 
 Exemplos de frase que o guia não aceita:
