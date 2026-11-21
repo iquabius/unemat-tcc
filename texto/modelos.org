@@ -75,7 +75,7 @@ trabalhos relacionados.
 
   #+CAPTION: O desconto de cada item, menos o brinde, com o laço \texttt{for} e com o \texttt{filter} e o \texttt{map}.
   #+NAME: code:precos
-  #+ATTR_LATEX: :fonte "elaborado pelo autor."
+  #+ATTR_LATEX: :fonte "elaborado pelo autor." :largura 45
   #+begin_ladoalado
   #+NAME: code:precos-for
   #+ATTR_LATEX: :coluna "Laço \texttt{for}"
@@ -679,7 +679,7 @@ trabalhos relacionados.
 
   #+CAPTION: O carrinho em classe, cujo método altera a lista do objeto, e como função que devolve uma lista nova.
   #+NAME: code:carrinhos
-  #+ATTR_LATEX: :fonte "elaborado pelo autor."
+  #+ATTR_LATEX: :fonte "elaborado pelo autor." :largura 34
   #+begin_ladoalado
   #+NAME: code:carrinho-classe
   #+ATTR_LATEX: :coluna "Classe"
@@ -1206,7 +1206,7 @@ trabalhos relacionados.
 
   #+CAPTION: O cronômetro do Código\nbsp{}\ref{code:cronometro-callbacks} adaptado à orquestração por atribuição e à sequencial, com o Effect: depois do Zerar, a contagem segue o ritmo do =setInterval= na [[(linha-atribuicao-intervalo)]] e recomeça do clique na [[(linha-effect-race)]].
   #+NAME: code:cronometros-orquestracao
-  #+ATTR_LATEX: :fonte "adaptado de \textcite[p.~2]{meyerovich2009}."
+  #+ATTR_LATEX: :fonte "adaptado de \textcite[p.~2]{meyerovich2009}." :largura 23
   #+begin_ladoalado
   #+NAME: code:cronometro-atribuicao
   #+ATTR_LATEX: :coluna "Atribuição"
