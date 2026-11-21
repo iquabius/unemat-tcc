@@ -96,11 +96,13 @@ tabela se lê com a mesma ficha, sem o peso publicado.
   nível de abstração; as outras oito DCs não têm linha. Os autores chamam
   a tabulação de "tentative" (Blackwell e Green 2003, p. 118), e o
   tutorial não é revisado por pares: cite-o ao lado de Blackwell e
-  Green (2003). O objeto é a saída do
-  `git diff` de cada mudança, com a viscosidade de repetição e de efeito
-  dominó (Blackwell e Green 2003, p. 115), a segunda lida no registro
-  das edições na ordem em que se fizeram (ADR 0050), e o teste de Green
-  e Petre (1996, p. 162).
+  Green (2003). Na viscosidade, o objeto é a saída do `git diff` da
+  mudança comparada, com a viscosidade de repetição e de efeito dominó
+  (Blackwell e Green 2003, p. 115), a segunda lida no registro das
+  edições na ordem em que se fizeram (ADR 0050), e o teste de Green e
+  Petre (1996, p. 162). Nas outras 13 DCs, a posição da segunda rodada
+  sai da releitura da listagem final de cada implementação, o mesmo
+  objeto da primeira (ADR 0029).
 
 ## 1. Nível de abstração
 
@@ -211,7 +213,9 @@ tabela se lê com a mesma ficha, sem o peso publicado.
   tecnologia executa sem estar escrito (a re-renderização, o
   agendamento) conta como dependência oculta e se aponta entre as duas
   linhas escritas que o cercam. Na segunda rodada, a trilha se refaz na
-  saída do `git diff` de cada mudança; na terceira, em cada passo.
+  listagem final de cada implementação, de que sai a posição, e a saída
+  do `git diff` de cada mudança mostra por onde a trilha passou a
+  correr; na terceira, em cada passo.
 - Balde: propagação, onde o estado chega ao derivado e à tela, e
   orquestração, do evento ao estado.
 - Armadilhas: confundir com visibilidade: "Visibility measures the number
@@ -312,8 +316,9 @@ tabela se lê com a mesma ficha, sem o peso publicado.
 - Armadilhas: tratar a ordem que o editor impõe, que não está no código;
   confundir com viscosidade: o compromisso é restrição de ordem, a
   viscosidade é custo de mudança, e as duas juntas são a pior combinação
-  (Green e Blackwell 1998, p. 13). Na segunda rodada, a mudança mostra o compromisso
-  que custou desfazer.
+  (Green e Blackwell 1998, p. 13). Na segunda rodada, a posição sai
+  da listagem final, e o compromisso que uma mudança custou desfazer,
+  no `README.org` da pasta, entra como achado (SKILL.md, passo 2).
 
 ## 12. Avaliação progressiva (face notacional)
 

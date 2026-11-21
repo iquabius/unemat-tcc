@@ -460,6 +460,12 @@ diff` apaga a ordem e as duas podem andar em sentidos opostos (ADRs
 0017 e 0050; decisões do autor em 2026-11-07, os dois rótulos, e em
 2026-11-08, as linhas separadas).
 
+Nas outras 13 DCs, a posição da segunda rodada sai da releitura da
+listagem final de cada implementação, o mesmo objeto da primeira, e o
+movimento compara as duas listagens, para o rótulo não medir também a
+troca de objeto (ADR 0029; decisão do autor em 2026-11-09, que repesa
+a de 2026-11-07).
+
 - Nas fontes: "still holds" (Salvaneschi et al. 2014); "still true today"
   e "can cover potential deficits" (Kiss 2014, p. 56); "would probably not
   sustain" (p. 57); "made a difference" (p. 100); "increase

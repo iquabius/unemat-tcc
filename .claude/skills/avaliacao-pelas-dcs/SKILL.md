@@ -129,10 +129,14 @@ Entrada: a interface e a rodada. Saída: `plano.md` (modelo em
      como as partes se ligam.
    - Segunda e terceira rodadas: modificação. Cada versão é uma pasta, e
      a saída de cada comparação vem do `git diff --no-index` entre duas
-     pastas, gravada num `.diff` (ADR 0050). Na segunda, o objeto é a
-     saída de cada mudança, uma versão por mudança, na ordem da lista do
-     ADR 0029, feita primeiro no Web Component e no React, depois no
-     Solid e por último no Lit; na terceira, a de cada passo, da pasta de
+     pastas, gravada num `.diff` (ADR 0050). Na segunda, há dois
+     objetos: a saída de cada mudança, uma versão por mudança, na ordem
+     da lista do ADR 0029, feita primeiro no Web Component e no React,
+     depois no Solid e por último no Lit; e a releitura da listagem
+     final de cada implementação, o mesmo objeto da primeira rodada, de
+     que sai a posição nas 13 DCs além da viscosidade, citada pelo
+     caminho e pela linha (ADR 0029). O guia da segunda rodada cobre os
+     dois. Na terceira, a de cada passo, da pasta de
      que ele parte à dele, que refatora o código da segunda rodada do
      Login e do Placar ao Vivo, na versão anterior à última
      mudança, sem mudar o comportamento (ADR 0029).
@@ -152,9 +156,11 @@ Entrada: a interface e a rodada. Saída: `plano.md` (modelo em
      atribui a diferença ao modelo de programação.
 4. **Perguntas de leitura**, uma por exigência de coordenação da interface:
    onde a notação escreve o evento que muda o estado, o derivado, a tela,
-   a assincronia e a limpeza ao sair da tela. Na segunda rodada, uma por mudança: que
-   trechos a mudança toca, quantos e por quê. As perguntas ficam fixadas
-   no plano, antes da leitura, e não mudam depois de ver o código. Na DC
+   a assincronia e a limpeza ao sair da tela. Na segunda rodada, uma por
+   mudança: que trechos a mudança toca, quantos e por quê; e, na
+   releitura da listagem final, as da primeira rodada, uma por
+   exigência, com as que as mudanças acrescentaram. As perguntas ficam
+   fixadas no plano, antes da leitura, e não mudam depois de ver o código. Na DC
    6, cada exigência ganha as três perguntas adaptadas de Courtney (2003,
    p. 119), com o evento no lugar do botão e a parte no lugar do
    componente: o que um evento faz ao estado, que partes alteram um

@@ -79,7 +79,10 @@ DCs: [1](#1-nível-de-abstração) · [2](#2-proximidade-de-descrição) ·
 Guia de leitura do agente, entregue antes da leitura do autor (skill
 `avaliacao-pelas-dcs`). Commit lido: <sha>. Guia factual, sem
 conclusão: as perguntas são para o autor responder ao ditar. Atividade:
-<a da rodada>.
+<a da rodada>. Objeto: <a listagem de cada implementação | a saída de
+cada mudança e a listagem final de cada implementação, de que sai a
+posição nas 13 DCs além da viscosidade | os passos e a mudança
+comparada>.
 
 Arquivos, a partir de `interfaces-graficas/<interface>/nucleo/`:
 - `WC.ts` = `web-component/src/main.ts`
