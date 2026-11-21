@@ -16,7 +16,7 @@ ancorar a conclusão; a revisão vem depois e confere o que o autor disse.
 
 Leia antes o `GLOSSARY.md` (modelo de programação, notação, sinal
 escrito, montagem da tela, modelo de componente, interface, rodada,
-conclusão) e use os termos dele. As fontes do
+posição) e use os termos dele. As fontes do
 procedimento, com trecho e página, estão em
 `docs/metodo-da-avaliacao.md`, seções "Rodadas e crescimento do código",
 "As 14 DCs canônicas", "O que muda entre rodadas: vocabulário" e "Como
@@ -416,25 +416,25 @@ mesmo que o ditado siga outra. Sem guia anterior (o autor ditou antes de
 pedir o guia), a revisão lê o código direto e diz isso no cabeçalho. Para
 cada DC do texto ditado:
 
-1. **Sinal escrito**: a conclusão aponta um trecho? Se não, qual trecho
-   do guia a sustentaria ou a contradiria (regra 2).
+1. **Sinal escrito**: a posição ditada aponta um trecho? Se não, qual
+   trecho do guia a sustentaria ou a contradiria (regra 2).
 2. **Armadilhas**: passe a lista da ficha da DC e as gerais de
-   `references/dcs.md`; cada uma que a conclusão comete vira um
+   `references/dcs.md`; cada uma em que a posição ditada cai vira um
    apontamento com o trecho do ditado, a linha do `.org`, o trecho do
    código e a fonte da armadilha.
 3. **Contradição**: o outro lado do quadrado (o mesmo modo de um eixo
    com o outro modo no outro eixo), outro passo do núcleo ou outra
-   interface contradizem a conclusão? (ADRs 0013, 0017 e 0029.) Na
+   interface contradizem a posição? (ADRs 0013, 0017 e 0029.) Na
    primeira e na segunda rodada, a atribuição segue o contraste nos dois
    passos do Web Component ao React, ou só o lugar do sinal onde o passo
    1, item 5, o diz, e a discordância entre o contraste e o lugar está
    declarada? (ADR 0021.)
 4. **Lacunas**: DC sem posição ditada, tecnologia da rodada sem
-   menção, célula sem o valor da mudança entre rodadas, diferença sem a
-   exigência em que aparece, célula sem a marca "montagem" ou "modelo de
-   componente" quando o sinal está num desses baldes, viscosidade com um
-   rótulo só ou sem o registro da ordem das edições na de efeito
-   dominó.
+   menção, célula sem o rótulo da posição (sobe, desce ou fica igual),
+   diferença sem a exigência em que aparece, célula sem a marca
+   "montagem" ou "modelo de componente" quando o sinal está num desses
+   baldes, viscosidade com um rótulo só ou sem o registro da ordem das
+   edições na de efeito dominó.
 5. **Camadas**: a adequação à atividade nomeia a atividade e a fonte do
    perfil (Blackwell e Green 2003, p. 118, ao lado de Green e Blackwell
    1998, fig. 19, p. 42, na modificação) ou o critério do trabalho (na

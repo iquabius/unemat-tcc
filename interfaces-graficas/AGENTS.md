@@ -714,7 +714,7 @@ comportamento: cada passo chega a uma implementação nova, numa subpasta
 própria ao lado da de que parte, porque as leituras entre as pastas
 comparam o React, o Solid e os dois com RxJS lado a lado (ADRs 0013 e
 0029; os nomes, decisões do autor em 2026-10-31 e 2026-11-08). Cada
-passo parte da versão anterior à última mudança da segunda rodada e dá
+passo parte da versão anterior à mudança comparada e dá
 duas pastas por interface, a refatoração e a mesma mudança feita na
 notação nova, para a viscosidade (ADR 0050): no Login,
 `react-reducer+lembrar/` e `react-reducer+lembrar+quarentena/`, 24
