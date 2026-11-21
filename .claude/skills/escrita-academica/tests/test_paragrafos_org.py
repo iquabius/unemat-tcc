@@ -653,6 +653,28 @@ class Contagem(unittest.TestCase):
             Na A.
             """), [(6, "§1")])
 
+    def test_gaveta_do_titulo_nao_atravessa_o_titulo_seguinte(self):
+        """Sem o :END: antes do título seguinte, a :PROPERTIES: não é a
+        gaveta do título, e o :END: da gaveta seguinte não a fecha."""
+        linhas = textwrap.dedent("""\
+            * A
+            :PROPERTIES:
+            :ID: x
+            Na A.
+
+            * B
+            :PROPERTIES:
+            :END:
+            Na B.
+            """).splitlines()
+        self.assertEqual(po.gaveta_do_titulo(linhas, 1), range(0))
+        self.assertEqual(po.gaveta_do_titulo(linhas, 6), range(7, 9))
+        # a linha de texto antes do :END: também tira dela a gaveta
+        linhas = ["* A", ":PROPERTIES:", ":ID: x", "Texto cite:y.", ":END:"]
+        self.assertEqual(po.gaveta_do_titulo(linhas, 1), range(0))
+        linhas[3] = ":CUSTOM_ID: sec:a"
+        self.assertEqual(po.gaveta_do_titulo(linhas, 1), range(2, 6))
+
     def test_options_no_latex_cru_e_o_ultimo_num(self):
         """O #+OPTIONS de dentro de um latex-environment é texto, e, de
         vários, vale o último num:."""

@@ -148,6 +148,10 @@ LOGBOOK = re.compile(r":LOGBOOK:\s*$", re.I)
 # fora dela é texto.
 GAVETA = re.compile(r":[\w-]+:")
 PROPRIEDADES = re.compile(r":PROPERTIES:", re.I)
+# Uma linha da gaveta de propriedades, sem os espaços das pontas: o nome
+# entre dois-pontos e, quando há, depois de um espaço, o valor
+# (:CUSTOM_ID: sec:x, :UNNUMBERED:).
+PROPRIEDADE = re.compile(r":\S+:(?:\s.*)?")
 # A linha de planejamento, logo depois do título: não sai
 # (org-export-with-planning), também em minúsculas.
 PLANEJAMENTO = re.compile(r"(?:DEADLINE|SCHEDULED|CLOSED):", re.I)
@@ -588,9 +592,13 @@ def secao_das_notas(titulo, palavras=("TODO", "DONE")):
 def gaveta_do_titulo(linhas, n):
     """As linhas, contadas de 1, da gaveta :PROPERTIES: do título da linha
     n, do :PROPERTIES: ao :END:: a que vem logo depois dele ou da linha de
-    planejamento logo depois dele, como no Org; vazio sem ela. Noutro
-    lugar, também depois de uma linha em branco, a :PROPERTIES: é uma
-    gaveta comum, que imprime o corpo."""
+    planejamento logo depois dele, como no Org; vazio sem ela, e também
+    quando uma linha antes do :END: não é uma propriedade (:NOME:, com ou
+    sem valor),
+    como o título seguinte ou uma linha de texto, que o Org não aceita na
+    gaveta de propriedades.
+    Noutro lugar, também depois de uma linha em branco, a :PROPERTIES: é
+    uma gaveta comum, que imprime o corpo."""
     k = n   # a linha depois do título, contada de 0
     if k < len(linhas) and PLANEJAMENTO.match(linhas[k].strip()):
         k += 1
@@ -598,6 +606,8 @@ def gaveta_do_titulo(linhas, n):
         for fim in range(k + 1, len(linhas)):
             if re.fullmatch(r":END:", linhas[fim].strip(), re.I):
                 return range(k + 1, fim + 2)
+            if not PROPRIEDADE.fullmatch(linhas[fim].strip()):
+                break
     return range(0)
 
 
