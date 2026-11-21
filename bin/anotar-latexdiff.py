@@ -1071,8 +1071,11 @@ def palavras(texto):
     t = re.sub(r"\\[hv]skip\s*-?[\d.]+\s*(?:pt|em|ex|mm|cm|in)?|\\P(?![a-zA-Z])", " ", t)
     # A aba da ilustração movida (bin/movida-no-latexdiff.py): o lado, o
     # tipo e o rótulo; e da legenda dela no lugar velho, o float e o
-    # rótulo, sem o texto, que conta.
-    t = re.sub(r"\\DIFmovida(?:\{[^{}]*\}){3}|\\DIFmovidalegenda(?:\{[^{}]*\}){2}", " ", t)
+    # rótulo, sem o texto, que conta. A aba do bin/par-no-latexdiff.py,
+    # com o lado e o texto, e a letra da coluna apagada, sem o título,
+    # que conta.
+    t = re.sub(r"\\DIFmovida(?:\{[^{}]*\}){3}|\\DIFmovidalegenda(?:\{[^{}]*\}){2}"
+               r"|\\DIFlstlargura(?:\{[^{}]*\}){2}|\\DIFcolunaapagada\{[^{}]*\}", " ", t)
     return len(PALAVRA.findall(texto_simples(t)))
 
 

@@ -637,6 +637,21 @@
    juntas, ficam todas; o =.tex= que não compila nem sem elas sai com
    elas, e, sem o motor, como veio. A tabela que só mudou algumas
    células fica com as células marcadas.
+   Quando duas listagens viram as colunas de um Código só (o
+   =ladoalado=), o =bin/par-no-latexdiff.py= põe a legenda apagada da
+   segunda logo abaixo da legenda nova e tira a fonte apagada, quando
+   ela é escrita igual à do par no =.tex= de cada lado, comparadas
+   cruas (com outra fonte, a mesma fonte escrita de outra forma ou na
+   linha antiga, de antes do =\fonte=, outra linha apagada entre as
+   listagens ou sem a legenda nova fechada antes do bloco acrescentado
+   do par, o bloco fica como o =latexdiff= o deixou); marca o título
+   novo de cada coluna e dá à
+   coluna cujo código já existia a aba "listagem / antes na / largura
+   toda", no canto de cima do quadro, no azul-acinzentado escuro. No
+   contrário, o título apagado da coluna cujo código já existia volta
+   acima desse código, com a aba "listagem / antes na / coluna (a)" ou
+   "(b)" (escolha do autor em 2026-11-19). A legenda e o título
+   apagados que voltam ocupam altura, e a "Fonte:" pode descer com eles.
    A figura, a listagem ou a tabela que mudou de lugar sai apagada no
    lugar velho e nova no novo; quando os dois floats, do mesmo tipo e
    um de cada lado, levam o mesmo =\label= (em cada um, um só nome
@@ -734,7 +749,9 @@
    a listagem escolhe no float o =minted= da mesma coluna): as linhas
    vazias seguidas da listagem apagada e da velha do par e, da tabela
    apagada, o tabular com um =%DIFAUXCMD=; o que envolvia o tabular (um
-   =\resizebox=, um =\small=) não volta.
+   =\resizebox=, um =\small=) não volta. O =bin/par-no-latexdiff.py= lê
+   pelo =\label= a fonte da listagem velha no =.tex= velho e a do par no
+   novo, que ele compara.
 
    No repositório, tudo fica em =texto/pdf/ao-vivo/=, fora do git (o
    =bin/latexdiff-tcc.sh=, o =bin/tabela-no-latexdiff.py= e o
@@ -744,8 +761,8 @@
    da BASE. A exceção é o bytecode do =bin/saida_do_latexdiff.py=, que
    os filtros importam, o do =bin/marcar-quebras.py=, que o
    =bin/movida-no-latexdiff.py= carrega, e o do
-   =bin/figura-no-latexdiff.py=, que o =bin/listagem-no-latexdiff.py= e
-   o =bin/tabela-no-latexdiff.py= carregam; o Python os guarda em =bin/__pycache__/=, também fora do
+   =bin/figura-no-latexdiff.py=, que o =bin/listagem-no-latexdiff.py=,
+   o =bin/par-no-latexdiff.py= e o =bin/tabela-no-latexdiff.py= carregam; o Python os guarda em =bin/__pycache__/=, também fora do
    git. Os =texto/latex/*.tex= da árvore não são tocados: na partida
    e a cada troca da BASE, o capítulo cujo =.org=, cujo código puxado e
    cujo =.setup= puxado não são mais novos que o =.tex= dele entra pelo

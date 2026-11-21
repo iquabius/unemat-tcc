@@ -73,24 +73,45 @@
 # nova sem par que ele sabe pintar na moldura do float novo. Vem antes das
 # figuras, para a compilação delas pegar o .tex com as listagens.
 #
+# Par lado a lado que se forma ou se desfaz: quando duas listagens viram
+# as colunas de um Código só (o ladoalado do texto/latex/src_code.sty),
+# a fonte da primeira e a legenda da segunda saíam apagadas dentro da
+# coluna (a), e no contrário o título das colunas sumia no comentário.
+# O bin/par-no-latexdiff.py, logo depois das listagens, de que lê as
+# marcas, leva a legenda apagada para baixo da legenda nova e tira a
+# fonte apagada, quando ela é escrita igual à do par no .tex e a
+# legenda nova fecha antes do bloco acrescentado do par (senão, ou com
+# outra linha apagada entre as listagens, o bloco fica),
+# marca o título novo da coluna e dá à coluna cujo código já existia a
+# aba "listagem antes na largura toda"; no contrário, devolve apagado o
+# título da coluna cujo código já existia e dá a aba "listagem antes na
+# coluna (a)" ou "(b)" (escolha do autor em 2026-11-19). Vem antes do
+# bin/marcar-quebras.py, para o ¶ do bloco que ele tira não sair.
+#
 # Tabelas: a tabela inteira nova saía igual a uma que não mudou, e a
 # apagada, no comentário, com as palavras das células soltas no texto. O
 # bin/tabela-no-latexdiff.py põe o tabular da nova na moldura verde,
 # "tabela nova", e tira o da apagada do comentário, na vermelha, "tabela
-# apagada". Também antes das figuras, pelo mesmo motivo. Como o filtro
-# das figuras, ele compila o .tex no MOTOR, com os mesmos diretórios: se
-# o .tex com as tabelas não compila e o .tex sem elas compila, deixa como
-# o latexdiff a deixou a tabela que não compila sozinha (uma apagada que
-# usa um \newcolumntype que saiu do preâmbulo).
+# apagada". Também antes das figuras, pelo mesmo motivo das listagens.
+# Como o filtro das figuras, ele compila o .tex no MOTOR, com os mesmos
+# diretórios: se o .tex com as tabelas não compila e o .tex sem elas
+# compila, deixa como o latexdiff a deixou a tabela que não compila
+# sozinha (uma apagada que usa um \newcolumntype que saiu do preâmbulo).
 #
-# Os dois recebem o diretório do VELHO.tex (--velho), sem as mudanças
-# dos passos "antes", e leem nele, pelo \label do float, o que o
-# comentário do latexdiff perde da versão velha: as linhas vazias
+# O bin/listagem-no-latexdiff.py e o bin/tabela-no-latexdiff.py recebem
+# o diretório do VELHO.tex (--velho), sem as mudanças dos passos
+# "antes", e leem nele, pelo \label do float, o que o comentário do
+# latexdiff perde da versão velha: as linhas vazias
 # seguidas da listagem apagada e da velha do par, que ele junta numa,
 # e, da tabela apagada, o tabular com um %DIFAUXCMD dentro, que ele
-# deixa no comentário; o que o envolvia não volta. Os outros filtros não
-# procuram o float no .tex: o que eles decidem é o que mudou, que só a
-# comparação tem (docs/processo/decisoes-dos-filtros-do-latexdiff.md); o
+# deixa no comentário; o que o envolvia não volta. O
+# bin/par-no-latexdiff.py recebe o diretório do VELHO.tex e o do NOVO.tex
+# (--velho e --novo) e lê neles, pelo \label, a fonte da listagem que
+# virou coluna e a do par, que ele compara: na saída, o latexdiff põe em
+# volta do texto apagado formas que a comparação teria de desfazer. Os
+# outros filtros não procuram o float no .tex: o que eles decidem é o
+# que mudou, que só a comparação tem
+# (docs/processo/decisoes-dos-filtros-do-latexdiff.md); o
 # do glossário lê os dois glossario.tex inteiros (abaixo).
 #
 # A moldura do float novo ou apagado (figura, tabela, listagem sem par) é
@@ -99,7 +120,8 @@
 # folga (escolhas do autor em 2026-11-16; a da listagem, em
 # 2026-11-18), que na listagem sem par é a de 3pt do fundo do minted
 # mais a borda dele, com o rótulo numa aba da cor da moldura na margem
-# direita, que flutua sempre; no float novo, a moldura também flutua,
+# direita (na coluna da esquerda de um par lado a lado, na esquerda),
+# que flutua sempre; no float novo, a moldura também flutua,
 # e na listagem ocupa o lugar do fundo e da borda do minted, e a
 # ilustração toma a mesma altura que sem o latexdiff. Cada filtro a
 # desenha na largura da linha; na figura, centrada no desenho, e mais
@@ -316,6 +338,8 @@ latexdiff --flatten --packages=biblatex --config="$PICT" --config="$SIGLAS" \
   "$BIN/glossario-no-latexdiff.py" "$(dirname "$1")/glossario.tex" \
     "$(dirname "$2")/glossario.tex" |
   "$BIN/listagem-no-latexdiff.py" --velho="$(cd "$(dirname "$1")" && pwd)" |
+  "$BIN/par-no-latexdiff.py" --velho="$(cd "$(dirname "$1")" && pwd)" \
+    --novo="$(cd "$(dirname "$2")" && pwd)" |
   "$BIN/tabela-no-latexdiff.py" --motor="$MOTOR" \
     --velho="$(cd "$(dirname "$1")" && pwd)" \
     "$(cd "$(dirname "$2")" && pwd)" "$BIN/../texto/latex" |
