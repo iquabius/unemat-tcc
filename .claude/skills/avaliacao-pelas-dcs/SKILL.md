@@ -129,7 +129,7 @@ Entrada: a interface e a rodada. Saída: `plano.md` (modelo em
      `interfaces-graficas/openspec/specs/<interface>/spec.md`) e entende
      como as partes se ligam.
    - Segunda rodada: modificação. Cada versão é uma pasta, nesta rodada
-     e na terceira, e a saída de cada comparação vem do `git diff
+     e na terceira, e a saída de cada mudança vem do `git diff
      --no-index` entre duas pastas, gravada num `.diff` (ADR 0050).
      Na segunda, há dois objetos: a saída de cada mudança, uma versão
      por mudança, na ordem da lista do ADR 0029, feita primeiro no Web
@@ -139,10 +139,12 @@ Entrada: a interface e a rodada. Saída: `plano.md` (modelo em
      viscosidade, citada pelo caminho e pela linha (ADR 0029). O guia da
      segunda rodada cobre os dois.
    - Terceira rodada: a modificação é só a mudança comparada, feita em
-     cada coluna nova (item abaixo). O passo, que se lê na listagem da
-     coluna nova e na saída do `git diff` da pasta de que ele parte à
-     dele, refatora o código da segunda rodada do Login e do Placar ao
-     Vivo, na versão anterior à mudança comparada, sem mudar o
+     cada coluna nova (item abaixo). O passo, que se lê nas duas
+     listagens lado a lado, a da coluna de que ele parte e a da coluna
+     nova, sem a saída do `git diff` entre elas (ADR 0017;
+     `docs/duas-comparacoes.md`, seção "Como cada comparação se mostra
+     no texto"), refatora o código da segunda rodada do Login e do
+     Placar ao Vivo, na versão anterior à mudança comparada, sem mudar o
      comportamento (ADR 0029); fica sem atividade nomeada e entra só na
      primeira camada, a posição e o movimento, sem adequação à
      atividade.

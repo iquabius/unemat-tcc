@@ -219,7 +219,9 @@ com a mesma ficha e fica sem perfil publicado na adequação.
   linhas escritas que o cercam. Na segunda rodada, a trilha se refaz na
   listagem final de cada implementação, de que sai a posição, e a saída
   do `git diff` de cada mudança mostra por onde a trilha passou a
-  correr; na terceira, em cada passo.
+  correr; na terceira, a trilha se refaz em cada uma das duas listagens
+  do passo, a de origem e a nova, lidas lado a lado, sem a saída do `git
+  diff` entre elas.
 - Balde: propagação, onde o estado chega ao derivado e à tela, e
   orquestração, do evento ao estado.
 - Armadilhas: confundir com visibilidade: "Visibility measures the number
