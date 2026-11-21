@@ -89,8 +89,9 @@ Documentação: lit.dev.
 A partir do React: o componente executa uma vez; o estado em
 `createSignal`, lido chamando (`contador()`); o derivado numa função que
 lê o *signal* ou num `createMemo`, porque uma constante (`const dobro =
-contador() * 2`) nunca atualiza (ADR 0021); as expressões do JSX que
-leem *signals* se atualizam sozinhas, e as *props* não se
+contador() * 2`) nunca atualiza (`docs/paradigma-modelo-e-notacao.md`,
+seção "As tecnologias por modelo de programação"); as expressões do JSX
+que leem *signals* se atualizam sozinhas, e as *props* não se
 desestruturam, para não perder a leitura; a limpeza no `onCleanup`; o
 JSX num dialeto um pouco diferente (`class`, `<Show>`, `<For>`). O
 código veio da cadeia de pares (até 2026-10-30), e a orquestração da

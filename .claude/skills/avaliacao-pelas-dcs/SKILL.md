@@ -72,11 +72,11 @@ Referências desta skill:
    fechada e pela `revisao-de-texto`; achado de implementação vai para
    `docs/achados-das-implementacoes.md`.
 6. **Interface fora da análise** (a Lista, o Carrinho e o Quadro, que
-   saíram do repositório em 2026-10-25), usada para calibrar a leitura,
-   como o primeiro *case study* de Kiss (2014, p. 18): os mesmos passos,
-   com os arquivos em `tmp/pesquisas/AAAA-MM-DD-calibracao-<interface>/`,
-   sem commit e sem ir para o texto. O código está no commit anterior ao
-   que tirou a pasta `fora-da-analise/` (o comando que o acha está em
+   saíram do repositório em 2026-10-25), usada para calibrar a leitura:
+   os mesmos passos, com os arquivos em
+   `tmp/pesquisas/AAAA-MM-DD-calibracao-<interface>/`, sem commit e sem
+   ir para o texto. O código está no commit anterior ao que tirou a
+   pasta `fora-da-analise/` (o comando que o acha está em
    `interfaces-graficas/AGENTS.md`, última seção), e para executar (regra
    4) use o commit anterior ao movimento de cada pasta, pelo `README.org`
    de lá, "Rodar". A especificação é o `README.org` da interface, e, no

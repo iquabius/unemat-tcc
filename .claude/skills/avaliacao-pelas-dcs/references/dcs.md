@@ -153,10 +153,10 @@ com a mesma ficha e fica sem perfil publicado na adequação.
   (ler o *signal* com `()` e o *store* sem; `class` e `className`; o
   atributo ora no HTML do esqueleto, ora num `setAttribute`).
 - Balde: qualquer um dos quatro.
-- Armadilhas: avalia-se "by introspection" (Green e Petre 1996, p. 148):
-  marque como leitura do autor; não trazer a dimensão por outra porta,
-  como Kiss, que a deixa de fora e depois julga uma solução "more
-  consistent" (p. 76).
+- Armadilhas: "At present we have little alternative but to rely on
+  introspection" (Green e Petre 1996, p. 148): marque como leitura do
+  autor; não trazer a dimensão por outra porta, como Kiss, que a deixa
+  de fora e depois julga uma solução "more consistent" (p. 76).
 
 ## 4. Concisão
 
@@ -297,11 +297,13 @@ com a mesma ficha e fica sem perfil publicado na adequação.
   Green 2003, p. 116).
 - Sinal: o esquecimento que compila e passa no teste (a dependência fora
   da lista, a limpeza que falta, o `bind` esquecido, o *signal* lido uma
-  vez numa constante, `const dobro = n() * 2`, que nunca atualiza (ADR
-  0021), a *prop* desestruturada no Solid), e o que o compilador ou o
-  `tsc` estrito pega: o *signal* sem `()` numa conta não compila.
-  Antes de dizer que um esquecimento passa calado, confira com o `tsc`. Um erro real visto ao
-  implementar está em `docs/achados-das-implementacoes.md`, com commit.
+  vez numa constante, `const dobro = n() * 2`, que nunca atualiza
+  (`docs/paradigma-modelo-e-notacao.md`, seção "As tecnologias por
+  modelo de programação"), a *prop* desestruturada no Solid), e o que
+  o compilador ou o `tsc` estrito pega: o *signal* sem `()` numa conta
+  não compila. Antes de dizer que um esquecimento passa calado, confira
+  com o `tsc`. Um erro real visto ao implementar está em
+  `docs/achados-das-implementacoes.md`, com commit.
 - Balde: orquestração e propagação.
 - Armadilhas: o sistema agrava ou protege (o `tsc`, o *lint*); diga
   qual camada pegou o erro. Não conte como da notação o erro que o
