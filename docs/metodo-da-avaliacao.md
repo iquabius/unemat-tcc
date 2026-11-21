@@ -278,6 +278,18 @@ interfaces com requisitos novos; e o teste de viscosidade de Green e Petre
 (1996) é o 1.º passo da segunda rodada em miniatura: a mesma mudança, preparada
 antes, em cada versão. Trechos conferidos no PDF; página impressa.
 
+Desde 2026-11-09, a viscosidade compara a mudança comparada, a última
+da segunda rodada no Login e no Placar ao Vivo, em dois tamanhos, feita
+sobre o código da primeira rodada e sobre o da segunda, e em duas
+notações, feita na coluna nova de cada passo da terceira rodada e na
+coluna de origem (ADR 0050). Green e Petre (1996, p. 162) esperam o
+crescimento sem medi-lo, e as buscas de 2026-11-06 não acharam, pelo
+título e pelo resumo, fonte que faça a mesma mudança em dois tamanhos
+do mesmo programa; a comparação em duas notações tem o desenho de
+Prechelt et al. (2001), Vokáč et al. (2004) e Ammerlaan et al. (2015),
+a mesma tarefa de manutenção em versões de comportamento igual, com as
+páginas no ADR 0050.
+
 | Fonte | Trecho | Onde | Uso |
 |---|---|---|---|
 | Kiss 2014 | método em rodadas: cap. 3, JavaFX × ScalaFX; cap. 4, "extending the solutions for the case studies in ScalaFX with Scala.Rx and ReactFX"; depois o Elm numa "selection of the case studies" | p. 3 | precedente das rodadas |
@@ -561,7 +573,7 @@ outra paginação) e `blackwell2003-notational-systems-...pdf` (p.
 | idem | o "system" é "the amalgamation of paradigm, language, toolkit and IDE" | p. 12, nota 2 | atribuir cada achado a um dos quatro baldes do sinal escrito (orquestração, propagação, montagem da tela, modelo de componente), com a causa pelo contraste nos dois passos (ADR 0021), ou deixá-lo fora da notação |
 | idem | "pretend to have a mostly ideal integration [...] to focus more on conceptual differences" | p. 62 | não fazer: o TCC registra a integração como ela é |
 | idem | as dimensões deram "a stable platform for discussion" | p. 103 | método |
-| Green e Petre 1996 | o teste de viscosidade: a mudança preparada antes e dada a "an experienced user the original program" com o resultado, medindo o tempo de edição | p. 162 | a saída do `git diff` de cada mudança da segunda rodada |
+| Green e Petre 1996 | o teste de viscosidade: a mudança preparada antes e dada a "an experienced user the original program" com o resultado, medindo o tempo de edição | p. 162 | a saída do `git diff` da mudança comparada, feita dos dois lados de cada comparação (ADR 0050) |
 | Bayrak, Ocker e Vogel-Heuser 2017 | viscosidade de repetição medida como "the length of the minimal action sequence for a program modification"; a de efeito dominó "is harder to examine" | p. 467 | a contagem de trechos da saída do `git diff`, com a regra da menor saída que se achou no uso recomendado (ADR 0050) |
 | Clarke 2004 (Dr. Dobb's, espelho sem paginação) | "You can use the framework to analyze a set of code samples before the API has even been implemented"; para o cenário, "we ask a set of questions for each dimension", como "When reading code that uses the API, is it easy to tell what each section of code does? Why?" | sem página | a pergunta de cada DC presa ao trecho, no guia |
 | idem | o que interessa é "the comparison between what developers expect and what the API provides"; alguns achados "require a better understanding of what users expect" | sem página | limite da leitura sem usuários |

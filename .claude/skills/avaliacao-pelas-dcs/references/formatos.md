@@ -47,6 +47,13 @@ Fixadas antes da leitura; não mudam depois de ver o código.
 2. ...
 
 ## Comparações
+- Mudança comparada (ADR 0050), na segunda e na terceira rodada:
+  <a mudança>; em dois tamanhos, `<pasta da primeira rodada>+<mudança>`
+  contra `<pasta da penúltima versão>+<mudança>`, e, na terceira, em
+  duas notações, a coluna nova contra a de origem; a repetição na saída
+  do `git diff` de cada pasta contra a base dela, a menor que se achou
+  no uso que a documentação recomenda, o efeito dominó no registro da
+  ordem das edições, no `README.org` de cada pasta.
 - Células (ADR 0021): <tecnologia> (<orquestração> × <propagação>), ...
 - Passos do núcleo (ADR 0013): na primeira e na segunda rodada, <WC →
   Lit | Lit → React | React → Solid>; na terceira (ADR 0029), <WC → WC

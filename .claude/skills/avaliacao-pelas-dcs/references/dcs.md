@@ -261,12 +261,13 @@ tabela se lê com a mesma ficha, sem o peso publicado.
   repetição, muitas ações iguais, e a de efeito dominó, "where further
   actions are required to restore consistency" (Blackwell e Green 2003,
   p. 115).
-- Sinal: na primeira rodada, só a pergunta presa ao trecho (quantos lugares mudariam
-  se...); na segunda e na terceira, os trechos que cada mudança toca, separados em
-  repetição (o mesmo trecho em vários lugares), na saída do `git diff`,
-  e efeito dominó (o que muda para manter a consistência), no registro
-  das edições, com a saída que conta, a menor que se achou no uso
-  recomendado (ADR 0050).
+- Sinal: na primeira rodada, só a pergunta presa ao trecho (quantos
+  lugares mudariam se...); na segunda e na terceira, os trechos que a
+  mudança comparada toca, nos dois lados de cada comparação, separados
+  em repetição (o mesmo trecho em vários lugares), na saída do `git
+  diff`, e efeito dominó (o que muda para manter a consistência), no
+  registro das edições, com a saída que conta, a menor que se achou no
+  uso recomendado (ADR 0050).
 - Balde: separe os quatro baldes; a reindentação do JSX conta à parte
   (seção "*Benchmark* de notação e requisitos da segunda rodada" de
   `docs/metodo-da-avaliacao.md`).
