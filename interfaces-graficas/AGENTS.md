@@ -9,8 +9,9 @@ análise sai do repositório, salvo o que o autor manda guardar em
 `reserva/` (última seção).
 
 A pasta de cada interface guarda o que vale para todas as tecnologias
-dela (o `dominio.ts`, o `estilo.css`, o `cenas.mts`, as capturas, o
-teste de conformidade e o `README.org`) e uma subpasta por tecnologia em
+dela (o `dominio.ts`, que o Contador não tem, o `estilo.css`, o
+`cenas.mts`, as capturas, o teste de conformidade e o `README.org`) e
+uma subpasta por tecnologia em
 até três grupos (ADR 0025): `nucleo/`, com as implementações do
 núcleo, as que a análise lê (ADR 0013), o Web Component, o Lit, o React
 e o Solid nas cinco interfaces e, a partir da terceira rodada, as seis
@@ -801,7 +802,7 @@ Cycle.js não tem um oficial para ele.
 O teste de conformidade da interface é o `<interface>/conformidade.test.ts`,
 em TypeScript, no Vitest (decisões do autor de 2026-11-10). Ele roda no
 Node e dirige o Chromium pela biblioteca do Playwright, sobre o build de
-cada implementação, e só age pela página, sem importar o código de uma
+cada versão, e só age pela página, sem importar o código de uma
 tecnologia, para o mesmo arquivo servir a todas. A base comum, com os
 passos que leem e mexem na página, fica em
 `interfaces-graficas/conformidade/tela.ts`, e cada interface estende a
@@ -839,7 +840,7 @@ Vitest de fato rodou, em qualquer forma escrita:
 - o `allowOnly: false` do `interfaces-graficas/vitest.config.mts` faz
   falhar o cenário focado;
 - o `conformidade.mts` compara o que rodou com a especificação composta: em cada
-  tecnologia escolhida, cada cenário (o requisito e o nome) tem de
+  versão escolhida, cada cenário (o requisito e o nome) tem de
   rodar uma vez e terminar aprovado. Isso reprova o cenário pulado
   (`skip`, `todo`, `skipIf`, `runIf`, o `ctx.skip()`), o que não
   chegou a rodar e o que nunca se registrou, como o `it` num `if`; o
@@ -862,19 +863,42 @@ De `interfaces-graficas/`, o teste roda por um comando, com os filtros
 do `npm run capturas`:
 
 ```sh
-npm run conformidade -- <interface>[/<pasta>] ...
+npm run conformidade -- [--por-pasta] <interface>[/<pasta>] ...
 ```
 
 Sem filtro, roda todas as interfaces. O comando passa os filtros ao
-Vitest (`conformidade.mts`), que constrói e serve cada implementação uma
+Vitest (`conformidade.mts`), que constrói e serve cada versão uma
 vez e abre, antes de cada cenário, uma página nova em pt-BR, com o
 relógio falso; sai com erro se um cenário falhar, faltar ou ficar
-fora da forma numa implementação escolhida (os parágrafos acima) ou
-se a interface escolhida não tiver teste. O teste não se cola mais no
-console. Rode-o antes de cada commit que mude uma implementação, o
+fora da forma numa versão escolhida (os parágrafos acima) ou se a
+interface escolhida não tiver teste ou `spec.md`. O teste não se cola
+mais no console. Rode-o antes de cada commit que mude uma implementação, o
 `dominio.ts` ou o teste da interface. No commit do módulo de cenários
 de uma mudança (passo 3 do *delta spec*), nenhuma pasta tem a mudança,
 e todas passam.
+
+Com `--por-pasta`, em qualquer posição entre os filtros (`npm run
+conformidade -- --por-pasta placar-ao-vivo`), o comando imprime no fim
+uma linha por pasta escolhida, com os cenários aprovados e os da
+especificação dela, como `placar-ao-vivo/react+filtro: 43 de 43`, e,
+com problema, em quantos cenários apareceu cada motivo, como `37 de 38,
+1 falhou`, numa ordem fixa. A linha conta cenários, e não execuções: o
+cenário que roda duas vezes não conta como aprovado, e a falha de uma
+execução repetida ou de um teste fora da especificação entra junto do
+motivo da conferência. O teste avulso reprovado, que não entra em pasta
+nenhuma, e o erro não tratado, que o Vitest acusa à parte do resultado
+dos testes, ganham uma linha própria (`fora das pastas: ...`), e a
+execução que reprova sem nenhum problema nas linhas, como pelo erro num
+`afterAll`, também, para o resumo não sair limpo quando o comando já
+reprovou ao montá-lo; o erro que interrompe o comando antes do resumo,
+como o da leitura da especificação de uma versão (um arquivo que falta,
+um cenário sem requisito), o deixa sem resumo. A
+pasta cuja interface não tem teste ou `spec.md` diz isso na linha
+dela. A contagem sai da mesma execução do Vitest e da mesma
+conferência, sem rodar o teste uma vez por pasta. É a contagem que o
+`README.org` de uma pasta registra, como os do Placar ao Vivo
+("Conformidade desta pasta: 43 de 43") e os da Reserva de Passagem
+("28 de 28", "36 de 36"), e que a mensagem do commit da pasta cita.
 
 O `bin/testes-da-revisao.py` o roda nas interfaces que o ramo muda.
 

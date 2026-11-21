@@ -1,16 +1,16 @@
 #+TITLE: Implementações das interfaces
 
 Cada interface do /benchmark/ de notação tem uma pasta, e cada
-tecnologia uma subpasta em =nucleo/=, com as implementações do núcleo,
-as que a análise lê: o Web Component, o Lit, o React e o Solid, e, a
-partir da terceira rodada, as seis dela no Login e no Placar ao Vivo,
-que em 2026-11-16 ainda não têm pasta
-(=interfaces-graficas/<interface>/nucleo/<tecnologia>/=). Os grupos
-opcionais, =entorno/=, sem interface desde 2026-11-09, com o Cycle.js
-nos trabalhos futuros, e =reserva/=, estão no
-[[file:AGENTS.md][AGENTS.md]]. As implementações ficam ao lado do
-domínio, das cenas, das capturas e do teste de conformidade da
-interface, que valem para elas, e os comandos abaixo percorrem
+tecnologia uma subpasta por versão em =nucleo/=, com as implementações
+do núcleo, as que a análise lê: o Web Component, o Lit, o React e o
+Solid, e, a partir da terceira rodada, as seis dela no Login e no Placar
+ao Vivo, que em 2026-11-16 ainda não têm pasta
+(=interfaces-graficas/<interface>/nucleo/<tecnologia ou coluna>[+<mudanças>]/=).
+Os grupos opcionais, =entorno/=, sem interface desde 2026-11-09, com o
+Cycle.js nos trabalhos futuros, e =reserva/=, estão no
+[[file:AGENTS.md][AGENTS.md]]. As implementações ficam ao lado das
+cenas, das capturas, do teste de conformidade e, menos no Contador, do
+domínio da interface, que valem para elas, e os comandos abaixo percorrem
 =nucleo/= e =entorno/=. Cada subpasta é um projeto completo, com o
 próprio =package.json=, e pode ser lida sozinha. O escopo (interfaces e
 tecnologias) está nas decisões em [[file:../docs/adr/][docs/adr/]]. O
@@ -62,7 +62,7 @@ recupera tudo.
   | =nucleo/solid=               | Solid (/signals/)                                        |
 
   A terceira rodada acrescenta, no Login e no Placar ao Vivo, uma
-  subpasta por implementação,
+  subpasta por versão, duas por implementação,
   com a forma dita no [[file:AGENTS.md][interfaces-graficas/AGENTS.md]].
 
 * Capturas de tela
@@ -77,7 +77,7 @@ recupera tudo.
   npx playwright install chromium-headless-shell   # só na primeira vez
   npm run capturas                                  # todos
   npm run capturas -- reserva-de-passagem           # uma interface
-  npm run capturas -- reserva-de-passagem/react     # uma implementação
+  npm run capturas -- reserva-de-passagem/react     # uma versão
   npm run capturas -- --conferir                    # só compara, não grava
   #+end_src
 
@@ -114,16 +114,17 @@ recupera tudo.
   #+begin_src sh
   npm run conformidade                                # todas
   npm run conformidade -- reserva-de-passagem         # uma interface
-  npm run conformidade -- reserva-de-passagem/react   # uma implementação
+  npm run conformidade -- reserva-de-passagem/react   # uma versão
+  npm run conformidade -- --por-pasta placar-ao-vivo  # e a contagem por pasta
   #+end_src
 
   O /script/
   ([[file:conformidade.mts][interfaces-graficas/conformidade.mts]]) passa
-  os filtros ao Vitest, que faz o /build/ de cada implementação, abre uma
+  os filtros ao Vitest, que faz o /build/ de cada versão, abre uma
   página nova para cada cenário e mostra o resultado de cada um, sob o
-  requisito e a tecnologia. Sai com erro se um cenário falhar, se uma
-  implementação ficar sem cenário aprovado ou se a interface não tiver
-  teste. A forma do teste está em
+  requisito e a versão. Sai com erro, entre outros casos, se um cenário
+  falhar, faltar ou ficar fora da forma numa versão escolhida, ou se a
+  interface escolhida não tiver teste ou =spec.md=. A forma do teste está em
   [[file:AGENTS.md][interfaces-graficas/AGENTS.md]], seção "Teste de
   conformidade na web".
 
