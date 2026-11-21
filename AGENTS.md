@@ -245,7 +245,12 @@ ficam as regras que valem também fora da pasta:
   O `MesmaAlturaComESemOLatexdiff` de `bin/test_latexdiff_tcc.py`
   confere a distância da legenda à "Fonte:" nos três, com a legenda e a
   fonte já na versão de antes; a mudança de aparência que ocupar altura
-  entre elas o quebra.
+  entre elas o quebra. A exceção é o par que junta duas listagens nas
+  colunas de um Código só (`bin/par-no-latexdiff.py`): a legenda
+  apagada da segunda listagem volta abaixo da legenda nova e pode
+  descer a "Fonte:", e, no contrário, o título apagado da coluna volta
+  acima do código (decisão do autor de 2026-11-19); o `ParLadoALado`
+  do mesmo arquivo confere esse lugar, e não a altura.
 - "reativo" só para termos sustentados por fontes revisadas por pares e
   dissertações, como a PR, e nunca no nome de um modelo de programação
   nem de um modo da orquestração ou da propagação (ADR 0021). O

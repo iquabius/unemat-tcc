@@ -1722,7 +1722,12 @@ class MesmaAlturaComESemOLatexdiff(unittest.TestCase):
     nos dois PDFs (escolha do autor de 2026-11-17). Compila na texto/latex/, com
     a classe, o minted e o latexmkrc do TCC. A legenda e a fonte já
     estão na versão velha: o realce delas pelo latexdiff muda a altura
-    da linha, e não é da moldura."""
+    da linha, e não é da moldura. O par que se forma de duas listagens
+    que já existiam, e o que volta a elas, ficam de fora (exceção do
+    AGENTS.md, seção "Texto", de 2026-11-19): a legenda apagada da
+    segunda volta abaixo da nova, e o título apagado da coluna, acima do
+    código, e a "Fonte:" pode descer com eles; o ParLadoALado confere o
+    lugar deles."""
 
     PREAMBULO = ""
     PAR = False
