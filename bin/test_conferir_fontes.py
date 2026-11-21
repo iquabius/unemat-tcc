@@ -338,6 +338,45 @@ class Matriz(unittest.TestCase):
         self.assertEqual(conferir(capitulo), [])
         self.assertEqual(conferir(capitulo, todas=True), [])
 
+    def test_gaveta_do_titulo_fica_fora_do_paragrafo(self):
+        capitulo = CAPITULO.replace(
+            "\nTrês estudos",
+            "\n* Seção\n  :PROPERTIES:\n  :CUSTOM_ID: sec:x\n  :END:\n"
+            "  @@latex:\\notaproxima{N}@@\n  Três estudos")
+        self.assertEqual(conferir(capitulo), [])
+        paragrafo, = [t for t in cf.trechos(capitulo) if "três" in t.texto]
+        self.assertEqual(paragrafo.linha, capitulo.splitlines().index(
+            "  @@latex:\\notaproxima{N}@@") + 1)
+        # a linha de planejamento antes da gaveta também sai
+        capitulo = CAPITULO.replace(
+            "\nTrês estudos",
+            "\n* Seção\nSCHEDULED: <2026-11-20 Fri>\n:PROPERTIES:\n:END:\n"
+            "Três estudos")
+        self.assertEqual(conferir(capitulo), [])
+        paragrafo, = [t for t in cf.trechos(capitulo) if t.numero
+                      and "três" in t.texto]
+        self.assertTrue(paragrafo.texto.startswith("três estudos"))
+        # e a linha de planejamento sem gaveta
+        capitulo = CAPITULO.replace(
+            "\nTrês estudos",
+            "\n* Seção\nDEADLINE: <2026-11-20 Fri>\nTrês estudos")
+        self.assertEqual(conferir(capitulo), [])
+        # a busca que casa antes numa propriedade, onde o Org abre o link,
+        # cai no título
+        capitulo = CAPITULO.replace(
+            "\nTrês estudos",
+            "\n* Seção\n:PROPERTIES:\n:DESCRIPTION: Três estudos medem\n"
+            ":END:\nTrês estudos")
+        self.assertIn(("link", "roy2009.org", 1), conferir(capitulo))
+
+    def test_gaveta_mudada_nao_altera_o_titulo_no_desde(self):
+        anterior = CAPITULO.replace(
+            "\nTrês estudos",
+            "\n* Seção cite:edwards2009\n:PROPERTIES:\n:CUSTOM_ID: sec:a\n"
+            ":END:\nTrês estudos")
+        capitulo = anterior.replace("sec:a", "sec:b")
+        self.assertEqual(conferir(capitulo, anterior=anterior), [])
+
     def test_latex_no_meio_nao_abre_o_paragrafo(self):
         capitulo = CAPITULO.replace(
             "\nTrês estudos",

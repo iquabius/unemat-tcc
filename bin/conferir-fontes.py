@@ -21,19 +21,23 @@ código 1 se houver algum:
   cita mais a chave do arquivo dela;
 - link quebrado: o título não tem link de busca, o link aponta para um
   arquivo que não é capítulo nem o glossário, a busca não casa com o texto
-  ou casa no meio de um parágrafo; o começo vale depois do marcador de
-  item e de cada @@latex:...@@ e citação que abrem a frase, em qualquer
-  ordem (file:../intro.org::A avaliação se faz em três, no parágrafo que
-  abre por @@latex:\\alvotexto{intro:rodadas}@@A avaliação se faz em três),
-  e não dentro deles. O parágrafo que abre com outro link entre
+  ou casa num título (também na linha de planejamento e na gaveta
+  :PROPERTIES: dele) ou no meio de um parágrafo; o começo vale depois do
+  marcador de item e de cada @@latex:...@@ e citação que abrem a frase,
+  em qualquer ordem (file:../intro.org::A avaliação se faz em três, no
+  parágrafo que abre por
+  @@latex:\\alvotexto{intro:rodadas}@@A avaliação se faz em três), e não
+  dentro deles. O parágrafo que abre com outro link entre
   colchetes, como uma sigla, leva os colchetes escapados na busca, como o
   Org os aceita: file:../comparacao.org::As \\[\\[glspl:dc\\]\\] de.
 
 O link se procura como o Org procura um link de texto: sem diferença de
 maiúsculas e com qualquer espaço ou quebra de linha entre as palavras, na
 primeira ocorrência. Parágrafo é o trecho entre linhas em branco, sem os
-títulos, as linhas #+ e os comentários; o título e o bloco comment, src
-ou example fecham o trecho e ficam de fora.
+títulos, as linhas #+, os comentários, a linha de planejamento logo depois
+do título e a gaveta :PROPERTIES: dele (paragrafos_org.gaveta_do_titulo, a
+que vem logo depois do título ou do planejamento); o título e o bloco
+comment, src ou example fecham o trecho e ficam de fora.
 
 No capítulo, o § da saída é o que o PDF imprime na margem
 (texto/latex/paragrafos.sty), pela regra do paragrafos_org.py da skill
@@ -255,6 +259,10 @@ def trechos(texto):
     """Os parágrafos e os títulos do capítulo, na ordem do arquivo."""
     saida, atual, inicio, numero, bloco = [], [], 0, 0, None
     marcas = paragrafos_org.marcas(texto)
+    linhas = texto.splitlines()
+    # A linha de planejamento e a :PROPERTIES: do último título, que não saem
+    # e ficam fora do parágrafo seguinte.
+    do_titulo = set()
 
     def fechar():
         nonlocal atual, numero
@@ -265,10 +273,12 @@ def trechos(texto):
                 n: marcas[n] for n in range(inicio, fim) if n in marcas}))
         atual = []
 
-    for n, linha in enumerate(texto.splitlines(), 1):
+    for n, linha in enumerate(linhas, 1):
         if bloco:
             if re.match(rf"\s*#\+end_{bloco}\b", linha, re.I):
                 bloco = None
+            continue
+        if n in do_titulo:
             continue
         if m := BLOCO_IGNORADO.match(linha):
             fechar()
@@ -277,7 +287,18 @@ def trechos(texto):
             fechar()
         elif TITULO_ORG.match(linha):
             fechar()
+            do_titulo = set(paragrafos_org.gaveta_do_titulo(linhas, n))
+            if n < len(linhas) and paragrafos_org.PLANEJAMENTO.match(
+                    linhas[n].strip()):
+                do_titulo.add(n + 1)
             saida.append(Trecho(n, [linha.lstrip("*")], None))
+            # Num trecho sem número, depois do título: a busca que casa nelas,
+            # onde o Org abriria o link, cai num título, e não no parágrafo
+            # seguinte; e o título continua o mesmo para o --desde quando só
+            # elas mudam.
+            if do_titulo:
+                saida.append(Trecho(n + 1, [linhas[k - 1]
+                                            for k in sorted(do_titulo)], None))
         elif COMENTARIO.match(linha) or PALAVRA_CHAVE.match(linha):
             # Linha vazia no lugar, para a contagem das linhas do Trecho.
             if atual:
