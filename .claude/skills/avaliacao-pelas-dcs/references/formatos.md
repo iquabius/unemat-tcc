@@ -175,7 +175,8 @@ Commit lido: <sha>. Texto revisado: `texto/<capítulo>.org`, linhas
 
 ## Origem das posições
 - <DC>, <modelo de programação>, <exigência>: <posição | dividida
-  (<interface>: <posição>; <interface>: <posição>)>; autor | autor,
+  (<interface>: <posição>; <interface>: <posição>)>, <com a marca
+  montagem | modelo de componente, quando houver>; autor | autor,
   depois da revisão (apontamento <n>) | agente, aceito pelo autor.
 ```
 

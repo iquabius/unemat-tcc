@@ -348,7 +348,12 @@ O autor lê o código com o guia e dita a análise pelo Wispr Flow, por DC.
   DC e, da segunda rodada em diante, se ela sobe, desce ou fica igual, e se a
   diferença entre os modelos fica mantida, ampliada, reduzida, anulada,
   invertida ou surgida (ADR 0017; `docs/metodo-da-avaliacao.md`, seção
-  "O que muda entre rodadas: vocabulário").
+  "O que muda entre rodadas: vocabulário"). Quando o sinal está na
+  montagem da tela ou no modelo de componente, a célula leva, ao lado da
+  posição, a marca "montagem" ou "modelo de componente", e essa
+  diferença fica fora dos rótulos dos modelos; sem marca, o sinal está
+  num dos dois eixos e conta para o modelo de programação (ADRs 0017 e
+  0021).
 - Em cada DC, o registro diz a exigência de coordenação em que a
   diferença aparece, o balde em que está o sinal escrito (orquestração,
   propagação, montagem da tela ou modelo de componente) e o passo que a
@@ -385,7 +390,8 @@ cada DC do texto ditado:
    declarada? (ADR 0021.)
 4. **Lacunas**: DC sem posição ditada, tecnologia da rodada sem
    menção, célula sem o valor da mudança entre rodadas, diferença sem a
-   exigência em que aparece.
+   exigência em que aparece, célula sem a marca "montagem" ou "modelo de
+   componente" quando o sinal está num desses baldes.
 5. **Camadas**: a adequação à atividade nomeia a atividade e a fonte do
    perfil (Blackwell e Green 2003, p. 118, ao lado de Green e Blackwell
    1998, fig. 19, p. 42, na modificação) ou o critério do trabalho (na
