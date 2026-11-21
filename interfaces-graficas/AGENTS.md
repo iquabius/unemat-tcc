@@ -9,8 +9,9 @@ análise sai do repositório, salvo o que o autor manda guardar em
 `reserva/` (última seção).
 
 A pasta de cada interface guarda o que vale para todas as tecnologias
-dela (o `dominio.ts`, o `estilo.css`, o `cenas.mts`, as capturas, o
-teste de conformidade e o `README.org`) e uma subpasta por tecnologia em
+dela (o `dominio.ts`, que o Contador não tem, o `estilo.css`, o
+`cenas.mts`, as capturas, o teste de conformidade e o `README.org`) e
+uma subpasta por tecnologia em
 até três grupos (ADR 0025): `nucleo/`, com as implementações do
 núcleo, as que a análise lê (ADR 0013), o Web Component, o Lit, o React
 e o Solid nas cinco interfaces e, a partir da terceira rodada, as seis

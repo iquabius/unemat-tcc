@@ -8,9 +8,9 @@ ao Vivo, que em 2026-11-16 ainda não têm pasta
 (=interfaces-graficas/<interface>/nucleo/<tecnologia ou coluna>[+<mudanças>]/=).
 Os grupos opcionais, =entorno/=, sem interface desde 2026-11-09, com o
 Cycle.js nos trabalhos futuros, e =reserva/=, estão no
-[[file:AGENTS.md][AGENTS.md]]. As implementações ficam ao lado do
-domínio, das cenas, das capturas e do teste de conformidade da
-interface, que valem para elas, e os comandos abaixo percorrem
+[[file:AGENTS.md][AGENTS.md]]. As implementações ficam ao lado das
+cenas, das capturas, do teste de conformidade e, menos no Contador, do
+domínio da interface, que valem para elas, e os comandos abaixo percorrem
 =nucleo/= e =entorno/=. Cada subpasta é um projeto completo, com o
 próprio =package.json=, e pode ser lida sozinha. O escopo (interfaces e
 tecnologias) está nas decisões em [[file:../docs/adr/][docs/adr/]]. O
