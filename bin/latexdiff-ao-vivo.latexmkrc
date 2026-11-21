@@ -3,10 +3,13 @@
 # latexdiff-ao-vivo.latexmkrc — o rc que o bin/latexdiff-ao-vivo.sh passa
 # ao latexmk (-r), depois do texto/latex/latexmkrc: copia o PDF de cada
 # passada do LuaLaTeX que termina sem erro para AO_VIVO_PDF, o PDF que o
-# Evince mostra, com o .synctex.gz ao lado.
+# Evince mostra, com o .synctex.gz ao lado, salvo a passada em que o vão
+# de um par lado a lado é menor que o que a listagem do filtro na (b)
+# pede (abaixo).
 #
 # Quando o .aux pede uma segunda passada, o PDF da primeira chega ao
-# Evince uns 16 s antes do final, com o texto novo; até a segunda, um
+# Evince uns 16 s antes do final, com o texto novo, salvo quando a
+# primeira tem o vão menor; até a segunda, um
 # número de página, de referência ou do sumário pode estar velho
 # (docs/processo/tempo-da-compilacao.md). Uma segunda chamada do latexmk
 # com $max_repeat = 1 na primeira não serve: no ensaio, a primeira parou
@@ -15,8 +18,14 @@
 #
 # A passada sem erro é a que escreve "Output written on" no .log e não
 # tem linha de erro do TeX ("! "): com -halt-on-error, a que para deixa o
-# PDF da passada anterior no Evince. O .synctex.gz vai antes do PDF,
-# porque o Evince o relê quando o PDF muda, e sem ele o PDF da passada
+# PDF da passada anterior no Evince. A passada em que o vão de um par
+# lado a lado é menor que o que a listagem do filtro na coluna (b) pede
+# (o par sem a marca do vão largo no .aux, ou com a de outra
+# compilação), que o texto/latex/src_code.sty avisa no .log ("vao largo
+# na passada seguinte"), também não vai: nela, os números da (b) cobrem
+# a (a), e a passada seguinte, que o .aux mudado pede, os afasta. O
+# .synctex.gz vai antes do PDF, porque o Evince o relê quando o PDF
+# muda, e sem ele o PDF da passada
 # não vai, para o SyncTeX não usar o .synctex.gz de outro PDF; o PDF vai
 # por um .tmp renomeado, para o Evince não ler um PDF pela metade.
 #
@@ -37,7 +46,7 @@ add_hook('after_xlatex_analysis', sub {
   my ($escreveu, $erro) = (0, 0);
   while (<$l>) {
     $escreveu = 1 if /^Output written on /;
-    $erro = 1 if /^! /;
+    $erro = 1 if /^! / || /^Package src_code Warning: vao largo na passada seguinte/;
   }
   close $l;
   return 0 unless $escreveu && !$erro;

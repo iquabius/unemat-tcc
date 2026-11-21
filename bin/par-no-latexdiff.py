@@ -140,22 +140,28 @@ PREAMBULO = r"""%DIF PAR LADO A LADO (bin/par-no-latexdiff.py)
 % \vbox de altura zero entre o parágrafo de antes e o código, com o
 % \prevdepth de antes, para o código não sair do lugar. Com #1 igual a
 % 1, a coluna da esquerda de um par: a aba na margem esquerda, além dos
-% números, que ocupam na margem até a largura do vão entre as colunas
-% menos o respiro de 6pt, salvo na listagem velha com mais algarismos
-% que a nova, que passa do vão (readme.org, "Duas listagens lado a
-% lado"), ligada ao quadro por um traço; senão, a aba na margem
-% direita, encostada no quadro. #2 é o texto, uma linha por trecho
-% entre espaços.
+% números da listagem do filtro, que ocupam na margem até o
+% \ladoalado@numerosdofiltro do texto/latex/src_code.sty menos o respiro
+% de 6pt, também quando o vão entre as colunas é o estreito, salvo na
+% listagem velha com mais algarismos que a nova, que passa dele
+% (readme.org, "Duas listagens lado a lado"), ligada ao quadro por um
+% traço; senão, a aba na margem direita, encostada no quadro. #2 é o
+% texto, uma linha por trecho entre espaços. O estilo de um commit
+% anterior ao vão estreito (o bin/gerar-versao.sh compila com o de REF)
+% não tem o \ladoalado@numerosdofiltro, e ali o vão é sempre o largo.
+\providecommand\DIFlst@numerosdofiltro{%
+  \ifdefined\ladoalado@numerosdofiltro\ladoalado@numerosdofiltro
+  \else\ladoalado@vao\fi}
 \providecommand\DIFlstlargura[2]{\par
   \begingroup\dimen@=\prevdepth\nointerlineskip
   \vbox to\z@{\hbox{\tikz[overlay]{%
     \ifnum#1=\@ne
       \DIFmolduraabaesquerdatrue
-      \DIFmolduraaba{(\dimexpr-\ladoalado@vao+4pt\relax,\DIFmolduraespessura/2)}%
+      \DIFmolduraaba{(\dimexpr-\DIFlst@numerosdofiltro+4pt\relax,\DIFmolduraespessura/2)}%
         {DIFlstlargura}{#2}%
       \DIFmolduraabaesquerdafalse
       \draw[line width=\DIFmolduraespessura,draw=DIFlstlargura]
-        (\dimexpr-\ladoalado@vao+4pt\relax,0pt) -- (0pt,0pt);
+        (\dimexpr-\DIFlst@numerosdofiltro+4pt\relax,0pt) -- (0pt,0pt);
     \else
       \DIFmolduraaba{(\linewidth,\DIFmolduraespessura/2)}{DIFlstlargura}{#2}%
     \fi}}\vss}%

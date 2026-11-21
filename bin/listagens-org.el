@@ -378,7 +378,7 @@ linha numerada."
 ;; sem ele) e o :fonte do bloco; cada coluna, um \colunadecodigo com o
 ;; título do :coluna e o #+NAME dela, que leva o coderef a "linha N do
 ;; Código M(a)". O ladoalado recebe os algarismos da maior linha das
-;; duas colunas, para o vão caber os números do PDF do latexdiff, e o
+;; duas colunas, para o vão caber os números da coluna (b), e o
 ;; :largura do bloco, quando ele vem: a largura da coluna (a), em
 ;; caracteres do código, que o bin/largura-do-par.py sugere.
 

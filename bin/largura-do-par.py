@@ -14,8 +14,13 @@ par, a largura natural de cada coluna (a da maior linha), a altura com
 as colunas iguais, a com a largura que o par já tem, quando ela cabe e
 não passa do teto da faixa, e as larguras da menor altura, em
 sequências de larguras vizinhas na faixa medida. A largura que não
-deixa espaço à coluna (b) (o \\ladoalado@larguras do src_code.sty) fica
-fora da medida. O par vem pelo rótulo do Código, o
+deixa espaço à coluna (b) (o \\ladoalado@larguras do src_code.sty),
+também com o vão largo que o par ganharia no PDF do latexdiff se a (b)
+fosse uma listagem que o filtro pinta (conferido em todo par), contado
+com os algarismos da
+exportação (o filtro pode contar mais nos números de antes), fica fora
+da medida; a altura se mede com o vão estreito, o do
+PDF sem o latexdiff. O par vem pelo rótulo do Código, o
 #+NAME do bloco ladoalado, onde o :largura vai (readme.org, "Duas
 listagens lado a lado"); sem ele, pelo rótulo da coluna (a); sem os
 dois, pelo capítulo e pela ordem dele. Com --todas, imprime também a
@@ -24,8 +29,9 @@ altura de cada largura medida.
 A menor altura não é sempre a melhor escolha: a coluna estreitada além
 da largura natural pode partir as linhas dela nos pontos de quebra do
 \\setminted, e a escolha é do autor. A largura do :largura vai escrita
-no texto, e por isso o PDF do latexdiff sai com as mesmas colunas: a
-compilação não escolhe a largura.
+no texto, e por isso o PDF do latexdiff sai com a mesma coluna (a): a
+compilação não escolhe a largura; a (b) perde o que o vão largo do par
+com a listagem do filtro na (b) pedir.
 """
 import argparse
 import re
@@ -178,6 +184,11 @@ def documento(lista, larguras, pasta):
             partes += [
                 f"\\ladoalado@larguras{{{digitos}}}{{{k or ''}}}%",
                 *iguais,
+                # A (b) tem de caber também com o vão largo do PDF do
+                # latexdiff, que o par ganha quando a (b) muda.
+                "\\ladoalado@largotrue"
+                f"\\ladoalado@larguras{{{digitos}}}{{{k or ''}}}"
+                "\\ladoalado@largofalse%",
                 "\\ifdim\\ladoalado@colb>\\ladoalado@moldura",
                 # Dentro do listing, com a entrelinha simples do flutuante
                 # (setspace) e o \listagem@semlista (unemat-comp.cls), a

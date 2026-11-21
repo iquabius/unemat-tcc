@@ -1764,6 +1764,9 @@ class MesmaAlturaComESemOLatexdiff(unittest.TestCase):
     PREAMBULO = ""
     PAR = False
     LARGURA = None
+    # O quanto o código da coluna (b) começa mais à direita no PDF do
+    # latexdiff, em bp: zero fora do par.
+    DESLOCAMENTO = 0
 
     @classmethod
     def setUpClass(cls):
@@ -1842,20 +1845,28 @@ class MesmaAlturaComESemOLatexdiff(unittest.TestCase):
         sem, com = self.distancias(palavras_sem), self.distancias(palavras_com)
         self.assertEqual(sorted(sem), ["Legendafig", "Legendalst", "Legendatab"])
         for legenda, distancia in sem.items():
+            if legenda == "Legendalst" and self.DESLOCAMENTO:
+                continue  # a coluna (b) mais estreita pode quebrar mais
             self.assertAlmostEqual(com[legenda], distancia, delta=.05, msg=legenda)
-        # O código começa na mesma posição horizontal nos dois: a
-        # altura mede a folga de cima e a de baixo da listagem, e não a
-        # dos lados.
+        # O código começa na mesma posição horizontal nos dois, salvo a
+        # coluna (b) do par, que o vão largo empurra: a altura mede a
+        # folga de cima e a de baixo da listagem, e não a dos lados.
         x_sem = next(x for x, _, w in palavras_sem if w == "for")
         x_com = next(x for x, _, w in palavras_com if w == "for")
-        self.assertAlmostEqual(x_com, x_sem, delta=.05)
+        self.assertAlmostEqual(x_com - x_sem, self.DESLOCAMENTO, delta=.3)
         # A mesma altura não prova a quebra: sem quebra nos dois, a
         # linha passaria da página nos dois, com a altura igual.
         linhas = self.linhas_da_longa(palavras_sem)
         self.assertEqual("".join(linhas).replace(" ", ""), LINHA_LONGA.replace(" ", ""))
         self.assertGreater(len(linhas), 1, linhas)
         self.assertEqual(quebras_fora_do_lugar(linhas), [], linhas)
-        self.assertEqual(self.linhas_da_longa(palavras_com), linhas)
+        linhas_com = self.linhas_da_longa(palavras_com)
+        if self.DESLOCAMENTO:
+            self.assertEqual("".join(linhas_com).replace(" ", ""),
+                             LINHA_LONGA.replace(" ", ""))
+            self.assertEqual(quebras_fora_do_lugar(linhas_com), [], linhas_com)
+        else:
+            self.assertEqual(linhas_com, linhas)
 
     def test_lualatex(self):
         self.mesma_altura("lualatex")
@@ -1889,12 +1900,20 @@ class MesmaAlturaComOutraReguaDoFundo(MesmaAlturaComESemOLatexdiff):
 
 
 class MesmaAlturaNoParLadoALado(MesmaAlturaComESemOLatexdiff):
-    """A mesma altura com as listagens novas nas duas colunas de um par
-    lado a lado (o ladoalado do texto/latex/src_code.sty): a coluna tem a
-    mesma largura nos dois PDFs, e a linha longa da coluna da direita
-    quebra nos mesmos pontos (escolha do autor de 2026-11-18)."""
+    """As listagens novas nas duas colunas de um par lado a lado (o
+    ladoalado do texto/latex/src_code.sty). Sem o latexdiff, o vão
+    entre as colunas cabe só os números de dois algarismos (o [2]); com
+    a listagem nova na coluna (b), o PDF do latexdiff toma o vão largo,
+    que cabe os números dela, de um algarismo, o caractere entre eles, o
+    sinal e o número de antes, dois algarismos a mais (escolhas do autor
+    de 2026-11-21). As duas colunas iguais repartem a diferença, e a (b)
+    começa um algarismo (de 4,64bp, o 0 da DejaVu Sans Mono a 0,86 de
+    9pt) mais à direita; a linha longa dela pode quebrar em outro
+    ponto, sempre num dos lugares do \\setminted. A figura e a tabela
+    continuam na mesma altura."""
 
     PAR = True
+    DESLOCAMENTO = 4.64
 
     def test_aba_da_coluna_da_esquerda_na_margem(self):
         # A aba "listagem nova" da coluna da esquerda vai à margem
@@ -1925,10 +1944,11 @@ class MesmaAlturaNoParComLargura(MesmaAlturaNoParLadoALado):
     """A mesma altura no par com a coluna da esquerda estreitada a 12
     caracteres, pouco mais que os 10 do "let a = 1;" (o segundo argumento
     do ladoalado), que a versão velha não tinha: a coluna da direita fica
-    com o resto nos dois PDFs, e a linha longa dela quebra nos mesmos
-    pontos."""
+    com o resto nos dois PDFs, e o vão largo do PDF do latexdiff sai
+    inteiro dela, que começa dois algarismos mais à direita."""
 
     LARGURA = 12
+    DESLOCAMENTO = 2 * 4.64
 
     def test_largura_sem_espaco_para_a_coluna_b_da_erro(self):
         # O :largura que não deixa à coluna da direita mais que a folga
@@ -1960,18 +1980,204 @@ class MesmaAlturaNoParComLargura(MesmaAlturaNoParLadoALado):
             capture_output=True, text=True)
         self.assertEqual(r.returncode, 0, r.stdout[-2000:])
 
+    def test_marca_com_largura_so_do_vao_estreito_fica_estreita(self):
+        # A marca que o .aux guarda para o par (a de outro par, depois de
+        # um par entrar antes dele) com o :largura 82, que deixa largura à
+        # (b) só com o vão estreito: o par fica estreito, com um aviso, e
+        # a compilação segue até a passada que lê as marcas novas.
+        marca = "\\makeatletter\\ladoalado@marcado{1}{00}\\makeatother\n"
+        larga = tres_floats(True, self.PREAMBULO + marca, self.PAR, 82)
+        (self.dir / "marcada.tex").write_text(larga, encoding="utf-8")
+        r = subprocess.run(
+            HOST + ["sh", "-c", 'cd "$1" && exec latexmk -lualatex -pvc- -view=none '
+                    '-outdir="$2" -auxdir="$2" -interaction=nonstopmode -halt-on-error '
+                    '"$2/marcada.tex"', "sh", str(CLASSE.parent), str(self.dir)],
+            capture_output=True, text=True)
+        log = (self.dir / "marcada.log").read_text(encoding="utf-8", errors="replace")
+        self.assertEqual(r.returncode, 0, log[-2000:])
+        self.assertIn("nao cabe com o vao largo", log.replace("\n", ""))
 
-def duas_ou_par(par):
+    def test_largura_so_do_vao_estreito_com_a_b_do_filtro_da_erro(self):
+        # O mesmo :largura 82 no PDF do latexdiff, com a listagem nova na
+        # coluna (b): a marca é a deste par, e a compilação para, em vez
+        # de deixar com o vão estreito os números da (b) sobre a (a).
+        (self.dir / "novo82.tex").write_text(
+            tres_floats(True, self.PREAMBULO, self.PAR, 82), encoding="utf-8")
+        latexdiff = subprocess.run(
+            HOST + [str(SCRIPT), str(self.dir / "velho.tex"), str(self.dir / "novo82.tex"),
+                    "lualatex"],
+            capture_output=True, text=True)
+        self.assertEqual(latexdiff.returncode, 0, latexdiff.stderr)
+        (self.dir / "filtro82.tex").write_text(latexdiff.stdout, encoding="utf-8")
+        r = subprocess.run(
+            HOST + ["sh", "-c", 'cd "$1" && exec latexmk -lualatex -pvc- -view=none '
+                    '-outdir="$2" -auxdir="$2" -interaction=nonstopmode -halt-on-error '
+                    '"$2/filtro82.tex"', "sh", str(CLASSE.parent), str(self.dir)],
+            capture_output=True, text=True)
+        self.assertNotEqual(r.returncode, 0)
+        log = (self.dir / "filtro82.log").read_text(encoding="utf-8", errors="replace")
+        self.assertIn("nao deixa largura a coluna (b) com o vao largo", log.replace("\n", ""))
+
+
+def par_de_linhas(linhas_b, linguagem="js", largura=20, preambulo="", linhas_a=1):
+    """Um documento da unemat-comp.cls com um par lado a lado de colunas
+    (a) com a largura em caracteres, com linhas_a linhas, e (b) com
+    linhas_b linhas na linguagem, numa página de 60cm de altura, para as
+    cem caberem nela. O [N] é o que a exportação escreveria: os
+    algarismos do maior número de linhas das duas colunas. O preâmbulo
+    vai antes do \\begin{document}."""
+    a = "let a = 1;\n" + "".join(f"g({k});\n" for k in range(2, linhas_a + 1))
+    b = "".join(f"f({k});\n" for k in range(1, linhas_b + 1))
+    algarismos = len(str(max(linhas_a, linhas_b)))
+    return ("\\documentclass[relatorio]{unemat-comp}\n"
+            f"\\geometry{{paperheight=60cm}}\n{preambulo}\\begin{{document}}\nTexto antes.\n\n"
+            "\\begin{listing}[h]\n\\caption{Legendalst do par.}\n"
+            f"\\begin{{ladoalado}}[{algarismos}][{largura}]\n\\colunadecodigo{{Esquerda}}\n"
+            f"\\begin{{minted}}[]{{js}}\n{a}\\end{{minted}}\n"
+            f"\\colunadecodigo{{Direita}}\n\\begin{{minted}}[]{{{linguagem}}}\n" + b
+            + "\\end{minted}\n"
+            "\\end{ladoalado}\n\\fonte{elaborado pelo autor.}\n\\end{listing}\n\n"
+            "Texto depois.\n\\end{document}\n")
+
+
+class ParComparadoAoVivo(unittest.TestCase):
+    """O PDF do latexdiff de um par_de_linhas, a VELHO contra a NOVO (as
+    linhas e a linguagem da (b)), com o LARGURA, o PREAMBULO e as
+    LINHAS_A da (a), compilado como o bin/latexdiff-ao-vivo.sh o
+    compila."""
+
+    VELHO = (100, "js")
+    NOVO = (99, "js")
+    LARGURA = 20
+    PREAMBULO = ""
+    LINHAS_A = 1
+
+    @classmethod
+    def setUpClass(cls):
+        tmp = tempfile.TemporaryDirectory()
+        cls.addClassCleanup(tmp.cleanup)
+        cls.dir = Path(tmp.name)
+        for nome, (linhas, linguagem) in (("velho", cls.VELHO), ("novo", cls.NOVO)):
+            (cls.dir / f"{nome}.tex").write_text(
+                par_de_linhas(linhas, linguagem, cls.LARGURA, cls.PREAMBULO, cls.LINHAS_A),
+                encoding="utf-8")
+        latexdiff = subprocess.run(
+            HOST + [str(SCRIPT), str(cls.dir / "velho.tex"), str(cls.dir / "novo.tex"),
+                    "lualatex"],
+            capture_output=True, text=True)
+        assert latexdiff.returncode == 0, latexdiff.stderr
+        (cls.dir / "latexdiff.tex").write_text(latexdiff.stdout, encoding="utf-8")
+        # Como o bin/latexdiff-ao-vivo.sh: o rc do gancho depois do da
+        # texto/latex/, e o PDF de cada passada copiado para o do Evince.
+        cls.compilacao = subprocess.run(
+            HOST + ["env", f"AO_VIVO_PDF={cls.dir / 'evince.pdf'}", "sh", "-c",
+                    'cd "$1" && exec latexmk -lualatex -synctex=1 -pvc- -view=none -r "$3" '
+                    '-outdir="$2" -auxdir="$2" -interaction=nonstopmode -halt-on-error '
+                    '"$2/latexdiff.tex"', "sh", str(CLASSE.parent), str(cls.dir),
+                    str(Path(__file__).with_name("latexdiff-ao-vivo.latexmkrc"))],
+            capture_output=True, text=True, errors="replace")
+
+
+@unittest.skipUnless(TEX and shutil.which("pdftotext"), "sem latexdiff, pdflatex ou pdftotext")
+class VaoLargoComOsNumerosDeAntes(ParComparadoAoVivo):
+    """A coluna (b) que cai de 100 para 99 linhas: a exportação conta os
+    algarismos só nos números de depois (o [2] do ladoalado), e o
+    bin/listagem-no-latexdiff.py desenha os números de antes e os de
+    depois com três. O vão largo cabe os três, e os números da (b) ficam
+    os 6pt do respiro longe da coluna (a), sem entrar nela (AGENTS.md,
+    seção "Texto"). A primeira passada, que ainda não leu a marca do par
+    no .aux, sai com o vão estreito, e o bin/latexdiff-ao-vivo.latexmkrc
+    não a publica no Evince."""
+
+    def test_numeros_de_tres_algarismos_fora_da_coluna_a(self):
+        self.assertEqual(self.compilacao.returncode, 0, self.compilacao.stdout[-2000:])
+        html = subprocess.run(["pdftotext", "-bbox", str(self.dir / "latexdiff.pdf"), "-"],
+                              capture_output=True, text=True, check=True).stdout
+        caixas = [(float(x0), float(x1), w) for x0, x1, w in re.findall(
+            r'<word xMin="([\d.]+)" yMin="[\d.]+" xMax="([\d.]+)"[^>]*>([^<]*)</word>', html)]
+        let = next(c for c in caixas if c[2] == "let")
+        um = next(c for c in caixas if c[2] == "1;")
+        caractere = (um[1] - let[0]) / len("let a = 1;")
+        # A beira direita da coluna (a): o código começa a folga do fundo
+        # (3pt) depois da beira esquerda, e a coluna tem os 20 caracteres
+        # e a folga dos dois lados.
+        pt = 72 / 72.27
+        beira = let[0] - 3 * pt + 20 * caractere + 6 * pt
+        # O 100 da linha apagada, que na listagem sem par vem colado ao
+        # sinal ("100−") e começa mais à direita que o da comparada.
+        cem = next(c for c in caixas if c[2].startswith("100"))
+        self.assertGreater(cem[0] - beira, 6 * pt - .5)
+
+    def test_passada_com_o_vao_estreito_nao_vai_ao_evince(self):
+        self.assertEqual(self.compilacao.returncode, 0, self.compilacao.stdout[-2000:])
+        saida = self.compilacao.stdout + self.compilacao.stderr
+        passadas = len(re.findall(r"Running '[^']*lualatex", saida))
+        copiadas = saida.count("PDF da passada copiado")
+        self.assertGreater(passadas, 1, saida[-2000:])
+        self.assertEqual(copiadas, passadas - 1, saida[-2000:])
+
+
+class VaoLargoComALinguagemTrocada(VaoLargoComOsNumerosDeAntes):
+    """A (b) que passa de JavaScript para Python, de 100 para 99 linhas,
+    sai em duas listagens do filtro, a apagada, com três algarismos, e a
+    nova, com dois: a marca do par fica com os três, e não com os da
+    última, que deixariam a apagada pedindo o vão largo, com o aviso, a
+    cada passada, e nenhuma iria ao Evince."""
+
+    NOVO = (99, "python")
+
+
+class VaoLargoComAMarcaVelhaMenor(VaoLargoComOsNumerosDeAntes):
+    """A marca de outra compilação, com dois algarismos, para a (b) que
+    agora pede três: a primeira passada sai com o vão de dois, avisa, e
+    não vai ao Evince."""
+
+    PREAMBULO = "\\makeatletter\\ladoalado@marcado{1}{00}\\makeatother\n"
+
+
+@unittest.skipUnless(TEX and shutil.which("pdftotext"), "sem latexdiff, pdflatex ou pdftotext")
+class VaoLargoComAMarcaVelhaMaior(ParComparadoAoVivo):
+    """A marca de outra compilação, com três algarismos, para a (b) que
+    cai de 99 para 98 linhas, que pede dois, com o :largura 79, que só
+    cabe com o vão de dois: o par recua ao estreito, com um aviso, e a
+    compilação segue, em vez de parar no erro do :largura."""
+
+    VELHO = (99, "js")
+    NOVO = (98, "js")
+    LARGURA = 79
+    PREAMBULO = "\\makeatletter\\ladoalado@marcado{1}{000}\\makeatother\n"
+
+    def test_compila_sem_o_erro_do_largura(self):
+        self.assertEqual(self.compilacao.returncode, 0, self.compilacao.stdout[-2000:])
+
+
+class VaoLargoComAColunaALonga(VaoLargoComAMarcaVelhaMaior):
+    """A (a) de 100 linhas, que leva a exportação ao [3], ao lado de uma
+    (b) que cai de 9 para 8 linhas, com o :largura 79: o vão largo do par
+    marcado cabe os números de um algarismo da (b), e não os três do [3],
+    com que a (b) não caberia, e a compilação segue."""
+
+    VELHO = (9, "js")
+    NOVO = (8, "js")
+    PREAMBULO = ""
+    LINHAS_A = 100
+
+
+def duas_ou_par(par, muda="b"):
     """Um documento da unemat-comp.cls com as duas listagens do desconto,
     cada uma no seu float, com a legenda e a fonte, ou, com o par, as duas
     nas colunas de um Código só (o ladoalado do texto/latex/src_code.sty),
-    com a legenda da primeira acrescida. A coluna (a) não muda; a (b)
-    junta três linhas numa, e o bin/listagem-no-latexdiff.py a compara."""
+    com a legenda da primeira acrescida. Com o muda "b", a coluna (a) não
+    muda, e a (b) junta três linhas numa, que o
+    bin/listagem-no-latexdiff.py compara; com o "a", a (b) não muda, e a
+    (a) troca o f(x) pelo g(x) na terceira linha."""
+    f = "g" if par and muda == "a" else "f"
     laco = ("\\def\\listagemalvo{code:for}%\n\\begin{minted}[]{js}\n"
-            "const ds = [];\nfor (const x of xs) {\n  ds.push(f(x));\n}\n"
+            f"const ds = [];\nfor (const x of xs) {{\n  ds.push({f}(x));\n}}\n"
             "\\end{minted}\n\\let\\listagemalvo\\undefined\n")
+    junta = par and muda == "b"
     mapa = ("\\def\\listagemalvo{code:map}%\n\\begin{minted}[]{js}\n"
-            + ("const ds = xs.map(f);\n" if par else "const ds = xs\n  .map(\n    f);\n")
+            + ("const ds = xs.map(f);\n" if junta else "const ds = xs\n  .map(\n    f);\n")
             + "\\end{minted}\n\\let\\listagemalvo\\undefined\n")
     fonte = "\\fonte{elaborado pelo autor.}\n\\end{listing}\n"
     if par:
@@ -2069,6 +2275,57 @@ class ParLadoALado(unittest.TestCase):
                     self.assertLessEqual(y, esquerda[1] + 1)
                 self.assertLess(abas[0][0], esquerda[0])
                 self.assertGreater(abas[1][0], direita[0])
+
+    def test_numero_do_par_guarda_a_ancora_da_linha(self):
+        # Dentro do par, o número da linha ainda passa pela âncora que a
+        # unemat-comp.cls põe em cada linha (o \hypertarget do coderef),
+        # sem a coluna vazia do sinal; fora dele, com ela.
+        doc = duas_ou_par(True).replace(
+            "\\end{ladoalado}\n",
+            "\\end{ladoalado}\n\\makeatletter\\typeout{FORA \\meaning\\theFancyVerbLine}"
+            "\\makeatother\n").replace(
+            "\\colunadecodigo[code:map]",
+            "\\makeatletter\\typeout{DENTRO \\ifladoalado@dentro sim\\else nao\\fi}"
+            "\\typeout{ANCORA \\meaning\\theFancyVerbLine}\\makeatother\n"
+            "\\colunadecodigo[code:map]")
+        (self.dir / "ancora.tex").write_text(doc, encoding="utf-8")
+        self.palavras("ancora", "lualatex")
+        log = (self.dir / "ancora.log").read_text(encoding="utf-8", errors="replace")
+        log = log.replace("\n", "")
+        self.assertIn("DENTRO sim", log)
+        ancora = log[log.index("ANCORA"):log.index("FORA")]
+        self.assertIn("hypertarget", ancora)
+
+    def test_aba_da_a_fora_dos_numeros_com_o_vao_estreito(self):
+        # Só a (a) muda: a (b) fica como o minted a deixa, o par fica com
+        # o vão estreito, e a aba da (a) ainda começa além dos dois números
+        # e do sinal da comparada, na margem.
+        for nome, par in (("duas-a", False), ("par-a", True)):
+            (self.dir / f"{nome}.tex").write_text(duas_ou_par(par, "a"), encoding="utf-8")
+        latexdiff = subprocess.run(
+            HOST + [str(SCRIPT), str(self.dir / "duas-a.tex"), str(self.dir / "par-a.tex"),
+                    "lualatex"],
+            capture_output=True, text=True)
+        self.assertEqual(latexdiff.returncode, 0, latexdiff.stderr)
+        sem = sem_comentarios(corpo(latexdiff.stdout))
+        self.assertIn("\\DIFlstlargura{1}{listagem antes~na largura~toda}", sem)
+        (self.dir / "ida-a.tex").write_text(latexdiff.stdout, encoding="utf-8")
+        self.palavras("ida-a", "lualatex")
+        html = subprocess.run(["pdftotext", "-f", "1", "-l", "1", "-bbox",
+                               str(self.dir / "ida-a.pdf"), "-"],
+                              capture_output=True, text=True, check=True).stdout
+        caixas = [(float(x0), float(x1), w) for x0, x1, w in re.findall(
+            r'<word xMin="([\d.]+)" yMin="[\d.]+" xMax="([\d.]+)"[^>]*>([^<]*)</word>', html)]
+        codigo = min(x0 for x0, _, w in caixas if w == "const")
+        numeros = [x0 for x0, x1, w in caixas
+                   if x1 < codigo and re.fullmatch(r"[\d" + SINAIS + r"]+", w)]
+        self.assertTrue(numeros, caixas)
+        # A aba da (a), na margem: a beira direita dela é a da palavra que
+        # vai mais longe, numa das três linhas do texto.
+        aba = [x1 for x0, x1, w in caixas
+               if x0 < codigo and w in ("listagem", "antes", "na", "largura", "toda")]
+        self.assertEqual(len(aba), 5, caixas)
+        self.assertLess(max(aba), min(numeros), (aba, numeros))
 
     def test_volta_com_o_titulo_apagado(self):
         sem = sem_comentarios(corpo(self.tex["volta", "lualatex"]))

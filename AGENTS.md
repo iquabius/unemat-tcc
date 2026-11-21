@@ -250,7 +250,15 @@ ficam as regras que valem também fora da pasta:
   apagada da segunda listagem volta abaixo da legenda nova e pode
   descer a "Fonte:", e, no contrário, o título apagado da coluna volta
   acima do código (decisão do autor de 2026-11-19); o `ParLadoALado`
-  do mesmo arquivo confere esse lugar, e não a altura.
+  do mesmo arquivo confere esse lugar, e não a altura. A outra exceção é
+  o par cuja coluna (b) é uma listagem que o filtro pinta, comparada,
+  nova ou apagada: o vão entre as colunas, que no PDF sem o `latexdiff`
+  cabe só os números da (b), alarga para caber os dois números e o
+  sinal, as colunas iguais estreitam (com o `:largura`, só a (b)), e a
+  linha longa pode quebrar em outro ponto (decisão do autor de
+  2026-11-21); o `MesmaAlturaNoParLadoALado` confere o deslocamento da
+  coluna (b) e a quebra nos pontos do `\setminted`, e não a altura da
+  listagem.
 - "reativo" só para termos sustentados por fontes revisadas por pares e
   dissertações, como a PR, e nunca no nome de um modelo de programação
   nem de um modo da orquestração ou da propagação (ADR 0021). O

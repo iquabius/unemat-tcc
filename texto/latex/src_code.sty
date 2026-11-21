@@ -20,7 +20,8 @@
 % número menor não disputa com o código (escolha do autor de
 % 2026-11-18). Depois do número, a coluna do sinal da listagem do
 % latexdiff, vazia: com o numbersep, o número fica à mesma distância da
-% beira de fora da borda nas duas.
+% beira de fora da borda nas duas. O par lado a lado (abaixo) tira essa
+% coluna.
 \newcommand{\numerodalinhatamanho}{%
   \fontsize{\strip@pt\dimexpr\f@size pt-1pt\relax}{\f@baselineskip}\selectfont}
 \definecolor{numerodalinha}{HTML}{767676}
@@ -33,9 +34,16 @@
 % alto e o pé no dobro, que marcam o começo e o fim do bloco (escolhas
 % do autor em 2026-11-18, depois de um protótipo com cinco tons).
 \definecolor{bordadocodigo}{HTML}{7C99B6}
-\renewcommand{\theFancyVerbLine}{\ttfamily\upshape\mdseries
+\newcommand{\numerodalinha@numero}{\ttfamily\upshape\mdseries
   \numerodalinhatamanho
-  \textcolor{numerodalinha}{\arabic{FancyVerbLine}}\phantom{+}}
+  \textcolor{numerodalinha}{\arabic{FancyVerbLine}}}
+% Dentro do par lado a lado (o \ifladoalado@dentro, abaixo), sem a coluna
+% vazia do sinal. A condição fica aqui, e não num \theFancyVerbLine
+% próprio do par, porque a texto/latex/unemat-comp.cls embrulha este na
+% âncora de cada linha, que o coderef do Org cita.
+\newif\ifladoalado@dentro
+\renewcommand{\theFancyVerbLine}{%
+  \numerodalinha@numero\ifladoalado@dentro\else\phantom{+}\fi}
 
 % O quadro do fancyvrb tem uma espessura só, a do framerule, que vale
 % para os lados e para as linhas de cima e de baixo. A chave
@@ -129,23 +137,33 @@
 %   \end{listing}
 %
 % Os números da coluna da esquerda ficam na margem, como os de toda
-% listagem, e os da direita, no vão entre as colunas. O vão cabe os da
-% listagem do latexdiff (bin/listagem-no-latexdiff.py), mais largos: as
-% duas colunas de números, cada uma com os algarismos que o argumento
-% opcional diz (2, até a linha 99), o caractere entre elas, o do sinal e
-% o numbersep, mais 6pt entre a borda da esquerda e eles. As colunas têm
-% a mesma largura com e sem o latexdiff, e a linha longa quebra nos
-% mesmos pontos nos dois PDFs. O rótulo opcional da coluna leva o
-% \ref ao "N(a)" do Código, e as âncoras das linhas, ao \listagemalvo.
+% listagem, e os da direita, no vão entre as colunas. O vão cabe os
+% números, com os algarismos que o argumento opcional diz (2, até a
+% linha 99), e o numbersep, mais 6pt entre a borda da esquerda e eles;
+% no par, o número vai sem a coluna vazia do sinal, que ocuparia o vão
+% e sairia da largura do código (escolhas do autor de 2026-11-21, sobre
+% as capturas medidas do Código 15). O par cuja coluna (b) é uma
+% listagem do latexdiff (bin/listagem-no-latexdiff.py), comparada, nova
+% ou apagada, toma o vão largo, que cabe os números dela: as duas
+% colunas de números, o caractere entre elas, o do sinal e o numbersep,
+% mais os 6pt, com os algarismos que a listagem do filtro conta nos
+% números de antes e nos de depois. Ela o pede pelo \ladoalado@dofiltro,
+% que marca o par no .aux, e o par marcado sai largo na passada seguinte;
+% nesse par, as colunas iguais ficam mais estreitas que no PDF sem o
+% latexdiff (com o :largura, só a (b)), e a linha longa pode quebrar em
+% outro ponto. O rótulo opcional da
+% coluna leva o \ref ao "N(a)" do Código, e as âncoras das linhas, ao
+% \listagemalvo.
 %
 % O segundo argumento opcional, quando vem, dá à coluna (a) a largura de
 % tantos caracteres do código, mais a folga do fundo e a borda dos dois
 % lados, e à (b), o resto; sem ele, as duas têm a mesma largura. Ele
 % vem do :largura do bloco no Org, que o bin/largura-do-par.py sugere.
-% Escrito no texto, ele vale também no PDF do latexdiff, e a linha longa
+% Escrito no texto, ele vale também no PDF do latexdiff, e a coluna (a)
 % quebra nos mesmos pontos nos dois. A largura que não deixa à (b) mais
 % que a folga e a borda para a compilação.
 \newlength{\ladoalado@vao}
+\newlength{\ladoalado@numerosdofiltro}
 \newlength{\ladoalado@cola}
 \newlength{\ladoalado@colb}
 % A folga do fundo (bgcolorpadding) e a borda (framerule) do \setminted,
@@ -153,14 +171,91 @@
 \newlength{\ladoalado@moldura}
 \setlength{\ladoalado@moldura}{\dimexpr2\dimexpr3pt+.3pt\relax\relax}
 \newcounter{colunadecodigo}
+% A ordem do par no documento, que o .aux guarda para o vão largo.
+\newcounter{ladoalado}
+\newif\ifladoalado@largo
+% Do par em curso: a largura da linha fora das colunas, os algarismos
+% (#1 do ladoalado) e os caracteres da (a) (#2, ou vazio), para o
+% \ladoalado@dofiltro refazer as larguras; e o vão que o par usa.
+\newlength{\ladoalado@total}
+\newlength{\ladoalado@usado}
+\def\ladoalado@algarismos{2}
+\def\ladoalado@caracteres{}
+% A listagem do filtro na coluna (b) marca o par no .aux, com os zeros
+% da coluna dos números dela (#1), que contam os algarismos dos números
+% de antes e dos de depois. Ela refaz as larguras com esses zeros e as
+% compara com as do par: se o vão do par é menor que o que ela pede (o
+% par sem a marca, ou com a de outra compilação), ela avisa, e o
+% bin/latexdiff-ao-vivo.latexmkrc não publica esta passada, que a
+% seguinte, com a marca nova no .aux, refaz; se a (b) não cabe com o vão
+% que ela pede, o :largura para a compilação.
+\newcommand{\ladoalado@dofiltro}[1]{%
+  \ifladoalado@dentro\ifnum\value{colunadecodigo}=2
+    \protected@write\@auxout{}{\string\ladoalado@marcado{\theladoalado}{#1}}%
+    \setlength{\ladoalado@usado}{\ladoalado@vao}%
+    \begingroup
+      \@namedef{ladoalado@largo@\theladoalado}{#1}%
+      \ladoalado@largotrue
+      \linewidth=\ladoalado@total
+      \edef\@tempa{\noexpand\ladoalado@larguras
+        {\ladoalado@algarismos}{\ladoalado@caracteres}}%
+      \@tempa
+      \ifdim\ladoalado@colb>\ladoalado@moldura
+        \ifdim\ladoalado@usado<\ladoalado@vao
+          \PackageWarning{src_code}{vao largo na passada seguinte (par
+            \theladoalado)}%
+        \fi
+      \else
+        \PackageError{src_code}{O :largura do par \theladoalado\space nao
+          deixa largura a coluna (b) com o vao largo}%
+          {A coluna (b) e uma listagem do latexdiff, que pede o vao largo.
+           Diminua o :largura do bloco ladoalado no Org.}%
+      \fi
+    \endgroup
+  \fi\fi}
+% A marca do .aux guarda os zeros mais largos do par: a (b) que vira
+% outra linguagem tem duas listagens do filtro, a apagada e a nova, e a
+% de mais algarismos pede o vão.
+\newcommand{\ladoalado@marcado}[2]{%
+  \@ifundefined{ladoalado@largo@#1}%
+    {\global\@namedef{ladoalado@largo@#1}{#2}}%
+    {\setbox\z@\hbox{\csname ladoalado@largo@#1\endcsname}%
+     \setbox\tw@\hbox{#2}%
+     \ifdim\wd\tw@>\wd\z@\global\@namedef{ladoalado@largo@#1}{#2}\fi}}
+% O .aux abre com uma definição vazia da marca, para um estilo anterior,
+% sem ela, ler o .aux que este deixou (o PDF ao vivo reusa a pasta da
+% compilação), como o hyperref faz com os comandos dele.
+\AtBeginDocument{\if@filesw
+  \immediate\write\@mainaux{\string\providecommand\string\ladoalado@marcado[2]{}}%
+  \fi}
 % As larguras do par: #1, os algarismos dos números; #2, os caracteres
 % da coluna (a), ou vazio para as colunas iguais. O ladoalado as usa, e
-% o bin/largura-do-par.py, para saber antes de medir se a (b) cabe.
+% o bin/largura-do-par.py, para saber antes de medir se a (b) cabe; fora
+% do ladoalado, o vão é o estreito.
 \newcommand{\ladoalado@larguras}[2]{%
   % Os números um ponto abaixo do fontsize do \setminted (\footnotesize).
   \settowidth{\@tempdima}{\footnotesize\ttfamily\numerodalinhatamanho 0}%
-  \setlength{\ladoalado@vao}{\dimexpr\@tempdima*\numexpr2*#1+2\relax
-    +2pt+6pt\relax}% o numbersep do \setminted e o respiro
+  % Os números da listagem do filtro com os algarismos do #1, com o
+  % numbersep do \setminted e o respiro: na margem da coluna (a), onde a
+  % aba da troca de largura do bin/par-no-latexdiff.py começa, com o vão
+  % largo ou o estreito.
+  \setlength{\ladoalado@numerosdofiltro}{%
+    \dimexpr\@tempdima*\numexpr2*#1+2\relax+2pt+6pt\relax}%
+  \ifladoalado@largo
+    % As duas colunas de números da (b) com os zeros da marca, que contam
+    % os números de antes e os de depois da (b), mais o caractere entre
+    % elas, o sinal, o numbersep e o respiro. Os #1 da exportação contam
+    % só os de depois, mas das duas colunas, e podem dar mais ou menos
+    % (a (b) que cai de 100 para 99 linhas; a (a) de 100 linhas ao lado
+    % de uma (b) de 9); valem sem a marca, no bin/largura-do-par.py.
+    \@ifundefined{ladoalado@largo@\theladoalado}%
+      {\setlength{\@tempdimb}{\dimexpr\@tempdima*#1\relax}}%
+      {\settowidth{\@tempdimb}{\footnotesize\ttfamily\numerodalinhatamanho
+        \csname ladoalado@largo@\theladoalado\endcsname}}%
+    \setlength{\ladoalado@vao}{\dimexpr2\@tempdimb+2\@tempdima+2pt+6pt\relax}%
+  \else
+    \setlength{\ladoalado@vao}{\dimexpr\@tempdima*#1+2pt+6pt\relax}%
+  \fi
   \ifx\relax#2\relax
     % As duas com a mesma largura, sem o sp que a divisão por dois sobra.
     \setlength{\ladoalado@cola}{\dimexpr(\linewidth-\ladoalado@vao)/2\relax}%
@@ -174,7 +269,26 @@
 % escreve: sem ele, o [ do começo do corpo, depois da quebra de linha,
 % viraria a largura.
 \NewDocumentEnvironment{ladoalado}{O{2}!o}{%
+  \stepcounter{ladoalado}%
+  \ladoalado@dentrotrue
+  \setlength{\ladoalado@total}{\linewidth}%
+  \def\ladoalado@algarismos{#1}%
+  \IfNoValueTF{#2}{\def\ladoalado@caracteres{}}{\def\ladoalado@caracteres{#2}}%
+  \@ifundefined{ladoalado@largo@\theladoalado}%
+    {\ladoalado@largofalse}{\ladoalado@largotrue}%
   \IfNoValueTF{#2}{\ladoalado@larguras{#1}{}}{\ladoalado@larguras{#1}{#2}}%
+  % O :largura que não cabe com a marca, que o .aux pode guardar de
+  % outro par, depois de um par entrar antes deste, ou de outra
+  % compilação, fica com o vão estreito, com um aviso, para a compilação
+  % seguir até a passada que lê as marcas novas; o \ladoalado@dofiltro
+  % da listagem do filtro na (b) confere o vão que ela pede e para a
+  % compilação se a (b) não cabe com ele.
+  \ifladoalado@largo\ifdim\ladoalado@colb>\ladoalado@moldura\else
+    \PackageWarning{src_code}{A coluna (b) do par \theladoalado\space nao
+      cabe com o vao largo; o par fica com o estreito}%
+    \ladoalado@largofalse
+    \IfNoValueTF{#2}{\ladoalado@larguras{#1}{}}{\ladoalado@larguras{#1}{#2}}%
+  \fi\fi
   \ifdim\ladoalado@colb>\ladoalado@moldura\else
     \PackageError{src_code}{O :largura #2 nao deixa largura a coluna (b)}%
       {A coluna (a) tem #2 caracteres, e a (b) fica sem largura para o

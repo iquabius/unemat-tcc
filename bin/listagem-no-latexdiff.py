@@ -302,8 +302,12 @@ PREAMBULO = r"""%DIF LISTAGENS ALTERADAS (bin/listagem-no-latexdiff.py)
 % \DIFlstinicio, quando o tamanho do código já está no \FV@FontSize (00
 % até a linha 99): no par lado a lado, os números da coluna da direita
 % ficam no vão entre as colunas, e cada algarismo a mais sai da largura
-% do código (escolha do autor de 2026-11-18).
+% do código (escolha do autor de 2026-11-18). Na coluna (b) de um par
+% lado a lado, os números não cabem no vão estreito, e o
+% \ladoalado@dofiltro do texto/latex/src_code.sty pede o largo, com os
+% zeros da coluna, que contam também os números de antes.
 \newcommand\DIFlst@medir[1]{%
+  \ifdefined\ladoalado@dofiltro\ladoalado@dofiltro{#1}\fi
   \settowidth\DIFlst@col{\FV@FontSize\DIFlst@fonte #1}%
   \settowidth\DIFlst@sinallarg{\FV@FontSize\DIFlst@fonte +}}
 % O sinal da linha que só mudou de recuo, na coluna do sinal: o código

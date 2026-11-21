@@ -340,12 +340,18 @@
    =texto/latex/src_code.sty= e um =\colunadecodigo= por coluna; o
    =\ref= de uma coluna imprime "M(a)", e o coderef, "linha N do Código
    M(a)". Os números da coluna da direita ficam no vão entre as colunas,
-   que cabe os do PDF do latexdiff, com os algarismos do número de linhas
-   do maior trecho das duas colunas; a listagem velha com mais algarismos
-   que a nova passa do vão. O par sem duas colunas com =:coluna= ou sem
-   =#+CAPTION=, a coluna com =#+CAPTION=, o =:coluna= fora de um
-   =ladoalado= e o =:largura= que não é um inteiro positivo sem zero à
-   esquerda param a exportação.
+   com os algarismos do número de linhas do maior trecho das duas
+   colunas e sem a coluna vazia do sinal. No PDF do latexdiff, o par
+   cuja coluna (b) é uma listagem que o filtro pinta, comparada, nova ou
+   apagada, toma, na passada do LaTeX que lê do =.aux= a marca do par (sem uma
+   marca anterior, a seguinte à que a grava), o vão largo, que cabe os
+   dois números e o sinal da listagem comparada, com os algarismos que o
+   filtro conta também nos números de antes (a (b) que cai de 100 para
+   99 linhas), e as duas colunas iguais estreitam (com o =:largura=, só
+   a (b)). O
+   par sem duas colunas com =:coluna= ou sem =#+CAPTION=, a coluna com
+   =#+CAPTION=, o =:coluna= fora de um =ladoalado= e o =:largura= que
+   não é um inteiro positivo sem zero à esquerda param a exportação.
 
    As duas colunas têm a mesma largura, salvo com o =:largura= no
    =#+ATTR_LATEX= do bloco: a largura do código da coluna (a), em
@@ -353,9 +359,11 @@
    fica com o resto (=:fonte "elaborado pelo autor." :largura 34=). Com
    a coluna de linhas curtas mais estreita, a de linhas longas ganha o
    espaço, pode partir menos linhas, e o Código pode ficar mais baixo.
-   A largura vai escrita no texto, e o PDF do latexdiff sai com as
-   mesmas colunas. O =:largura= que não deixa à (b) mais que a folga do
-   fundo e a borda dá um erro na compilação.
+   A largura vai escrita no texto, e o PDF do latexdiff sai com a mesma
+   coluna (a); a (b) perde o que o vão largo pedir. O =:largura= que
+   não deixa à (b) mais que a folga do fundo e a borda dá um erro na
+   compilação, e, no PDF do latexdiff, também o que só deixa essa folga
+   com o vão largo, no par cuja (b) é uma listagem que o filtro pinta.
 
    O =bin/largura-do-par.py= sugere o valor: compila cada par dos
    =texto/latex/*.tex= com a coluna (a) em várias larguras (de 20 a 76
@@ -367,11 +375,12 @@
    iguais e a do =:largura= que o par já tem, quando ele cabe. Diz
    também quando nenhuma largura da faixa fica abaixo das colunas
    iguais, quando nenhuma cabe e a partir de que largura da faixa a (b)
-   fica sem espaço; =--todas= mostra a altura de cada largura medida. A
-   coluna estreitada além da largura natural parte nos pontos de quebra
-   do =\setminted= as linhas mais longas que ela, e o trecho sem ponto
-   de quebra passa da beira; a escolha entre a altura e a leitura é do
-   autor.
+   fica sem espaço, contado com o vão largo do PDF do latexdiff com os
+   algarismos da exportação, que não sabe os dos números de antes;
+   =--todas= mostra a altura de cada largura medida. A coluna estreitada
+   além da largura natural parte nos pontos de quebra do =\setminted= as
+   linhas mais longas que ela, e o trecho sem ponto de quebra passa da
+   beira; a escolha entre a altura e a leitura é do autor.
 
 *** Citar uma linha da listagem
 
@@ -505,7 +514,7 @@
    A cada compilação que dá PDF depois de uma compilação sem erro, desde
    a partida ou desde a última troca da BASE (abaixo), o Evince aberto
    vai sozinho (pedido pelo =bin/latexdiff-ao-vivo.latexmkrc= ao copiar
-   o primeiro PDF de passada do LuaLaTeX ou, se ele não o pede, pelo
+   o primeiro PDF de passada do LuaLaTeX que ele publica ou, se ele não o pede, pelo
    script ao fim da compilação) até a primeira linha acrescentada ao =.tex= do
    =latexdiff= desde a última compilação sem erro (a marca de um trecho
    apagado também pode ser linha acrescentada) e a destaca: o script compila
@@ -635,11 +644,14 @@
    dois cantos de fora e o de baixo à direita arredondados, e o de cima à
    direita fundido ao traço, côncavo (escolhas do autor de 2026-11-18). A
    ilustração nova toma a mesma altura que sem o =latexdiff=, com a
-   legenda e a fonte nos mesmos lugares: a moldura e a aba flutuam por
-   cima, e a da listagem fica no lugar do fundo e da borda do =minted=;
+   legenda e a fonte nos mesmos lugares, salvo a listagem do par com o
+   vão largo, que pode quebrar mais e descer a fonte: a moldura e a aba
+   flutuam por cima, e a da listagem fica no lugar do fundo e da borda do =minted=;
    a linha longa, a listagem nova do filtro e o =minted= do texto a
-   quebram nos mesmos pontos (no espaço, antes do ponto e depois do
-   parêntese que abre, da vírgula e do =>=, sem partir um nome; escritos
+   quebram nos mesmos pontos, salvo nas colunas do par com o vão largo,
+   mais estreitas (com o =:largura=, só a (b)), que podem quebrar em
+   outro deles (no espaço, antes do ponto e depois do parêntese que
+   abre, da vírgula e do =>=, sem partir um nome; escritos
    no filtro e no =\setminted= de =texto/latex/src_code.sty=). O tamanho da
    fonte e a altura das linhas da listagem do filtro vêm do =\setminted=
    global (o de uma linguagem não conta), que ele lê numa lista interna
@@ -652,10 +664,14 @@
    a nova: a distância da legenda à fonte na figura, na listagem e na
    tabela, com a legenda e a fonte já na versão de antes, e que o código
    começa na mesma posição horizontal e a linha longa quebra nos mesmos
-   pontos nos dois PDFs. A tabela inteira nova (num =tabular=,
-   =tabular*= ou =tabularx=) ganha a moldura verde, "tabela nova", e a
-   apagada sai do comentário onde estava, na vermelha, "tabela apagada",
-   pelo =bin/tabela-no-latexdiff.py=, salvo a que tem uma linha
+   pontos nos dois PDFs; no par lado a lado com a listagem nova na
+   coluna (b), o =MesmaAlturaNoParLadoALado= confere, no lugar da altura
+   da listagem e da quebra igual, o deslocamento da coluna (b) pelo vão
+   largo e a quebra nos pontos do =\setminted=. A tabela inteira nova
+   (num =tabular=, =tabular*= ou =tabularx=) ganha a moldura verde,
+   "tabela nova", e a apagada sai do comentário onde estava, na
+   vermelha, "tabela apagada", pelo =bin/tabela-no-latexdiff.py=, salvo
+   a que tem uma linha
    =%DIFAUXCMD= dentro do =tabular= e não volta do =.tex= velho, pelo
    =\label= do float, com um =tabular= só, do mesmo ambiente e com a
    mesma primeira linha: essa fica no comentário. O filtro compila o
@@ -800,8 +816,12 @@
    troca. A compilação roda em
    =texto/latex/=, com a saída em =build/=, e o PDF de cada passada do
    LuaLaTeX que termina sem erro é copiado para =latexdiff-ao-vivo.pdf=
-   (o =bin/latexdiff-ao-vivo.latexmkrc=); um =.org= que não exporta ou um
-   =refs.bib= quebrado deixam no Evince o último PDF bom, e a correção
+   (o =bin/latexdiff-ao-vivo.latexmkrc=), que pula a passada em que o vão
+   de um par lado a lado é menor que o que a listagem do filtro na
+   coluna (b) pede (o par sem a marca do vão largo no =.aux=, ou com a
+   de outra compilação), que o =texto/latex/src_code.sty= avisa no
+   =.log= e em que os números da (b) cobririam a (a); um =.org= que não
+   exporta ou um =refs.bib= quebrado deixam no Evince o último PDF bom, e a correção
    recompila sozinha (testado em 2026-09-29); quando a falha vem depois
    de uma passada, o PDF bom volta de =ao-vivo/bom-guardado/=. A
    instância parada no meio da compilação (Ctrl-C, =timeout= ou o =pkill=

@@ -180,7 +180,9 @@ class Documento(unittest.TestCase):
         # Cada medida vai dentro do \ifdim que confere a (b), e o corpo do
         # par, num arquivo, para o salto pular só o \input.
         doc, arquivos = largura.documento(list(largura.pares(PAR % "")), [30], "/tmp/x")
-        self.assertIn("\\ladoalado@larguras{2}{30}%\n"
+        # O \ifdim confere a (b) com o vão largo do PDF do latexdiff.
+        self.assertIn("\\ladoalado@largotrue\\ladoalado@larguras{2}{30}"
+                      "\\ladoalado@largofalse%\n"
                       "\\ifdim\\ladoalado@colb>\\ladoalado@moldura\n", doc)
         # Os \ifdim das medidas, no corpo; o preâmbulo do tcc.tex tem os dele.
         corpo = doc[doc.index("\\begin{document}"):]
@@ -393,6 +395,19 @@ class ComOLatex(unittest.TestCase):
         log = (self.tmp / "codigo.log").read_text(encoding="utf-8", errors="replace")
         altura = float(log.split("ALTURA ")[1].split("pt")[0])
         self.assertAlmostEqual(medida, altura, delta=0.5)
+
+    def test_largura_que_so_cabe_no_vao_estreito_nao_cabe(self):
+        # Na mancha de 455pt, com caracteres de 5,18pt, a (b) ainda tem
+        # largura no vão estreito em toda a faixa de 78 a 81, e no vão
+        # largo do PDF do latexdiff, com os números de 9pt (35,9pt), só
+        # até o :largura 78: o 79 já pararia o PDF do latexdiff com a (b)
+        # mudada.
+        capitulo = self.tmp / "capitulo.tex"
+        capitulo.write_text(PAR % "", encoding="utf-8")
+        r = subprocess.run([sys.executable, str(SCRIPT), "--de", "78", "--ate", "81",
+                            str(capitulo)], capture_output=True, text=True)
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.assertIn("não cabem: a partir de :largura 79", r.stdout)
 
 
 if __name__ == "__main__":
