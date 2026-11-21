@@ -144,7 +144,12 @@ Entrada: a interface e a rodada. Saída: `plano.md` (modelo em
      contra a feita na coluna de origem. Cada uma leva dois rótulos, a
      viscosidade de repetição, lida na saída do `git diff`, e a de efeito
      dominó, lida no registro das edições na ordem em que se fizeram
-     (ADR 0050).
+     (ADR 0050). A saída que conta é a menor que se achou no uso que a
+     documentação de cada tecnologia recomenda, sobre uma base fixa:
+     outro agente tenta encurtá-la antes da leitura, o guia diz "a menor
+     que se achou", e, se outra forma mudar a ordem entre as
+     tecnologias, o guia mostra as duas, e a análise as registra e não
+     atribui a diferença ao modelo de programação.
 4. **Perguntas de leitura**, uma por exigência de coordenação da interface:
    onde a notação escreve o evento que muda o estado, o derivado, a tela,
    a assincronia e a limpeza ao sair da tela. Na segunda rodada, uma por mudança: que

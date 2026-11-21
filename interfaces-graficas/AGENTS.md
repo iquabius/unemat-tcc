@@ -342,7 +342,22 @@ A viscosidade se mede na mesma mudança, feita de fato dos dois lados de
 cada comparação (ADR 0050): a de repetição, na saída do `git diff
 --no-index`, e a de efeito dominó, no registro das edições na ordem em
 que se fizeram, com a condição que cada uma deixou falsa e o que a
-acusou. O resto do caminho do agente (o que ele leu, as rotas que
+acusou. A saída que conta é a menor que se achou no uso que a
+documentação de cada tecnologia recomenda (ADR 0050):
+
+- a base é fixa: o código da primeira rodada, com o contrato, e, na
+  terceira, o de cada coluna nova, refatorado até a versão anterior à
+  mudança comparada, e nenhum se reescreve para encurtar a saída;
+- valem só as formas com o que a tecnologia traz, e o contrato de
+  responsabilidades continua valendo depois da mudança;
+- antes da leitura, outro agente tenta encurtar a saída de cada
+  mudança comparada, e a mais curta que ele achar passa a ser a que
+  conta;
+- se outra forma mudar a ordem entre as tecnologias, as duas ficam no
+  `README.org` da pasta, e a DC não atribui a diferença ao modelo de
+  programação.
+
+O resto do caminho do agente (o que ele leu, as rotas que
 abandonou, as tentativas) é achado, e não medida: vai ao `README.org`
 da pasta e pode entrar na análise como observação, mas não decide o
 rótulo de uma DC.
