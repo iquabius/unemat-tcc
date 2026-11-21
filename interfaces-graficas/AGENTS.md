@@ -801,7 +801,7 @@ Cycle.js não tem um oficial para ele.
 O teste de conformidade da interface é o `<interface>/conformidade.test.ts`,
 em TypeScript, no Vitest (decisões do autor de 2026-11-10). Ele roda no
 Node e dirige o Chromium pela biblioteca do Playwright, sobre o build de
-cada implementação, e só age pela página, sem importar o código de uma
+cada versão, e só age pela página, sem importar o código de uma
 tecnologia, para o mesmo arquivo servir a todas. A base comum, com os
 passos que leem e mexem na página, fica em
 `interfaces-graficas/conformidade/tela.ts`, e cada interface estende a
@@ -839,7 +839,7 @@ Vitest de fato rodou, em qualquer forma escrita:
 - o `allowOnly: false` do `interfaces-graficas/vitest.config.mts` faz
   falhar o cenário focado;
 - o `conformidade.mts` compara o que rodou com a especificação composta: em cada
-  tecnologia escolhida, cada cenário (o requisito e o nome) tem de
+  versão escolhida, cada cenário (o requisito e o nome) tem de
   rodar uma vez e terminar aprovado. Isso reprova o cenário pulado
   (`skip`, `todo`, `skipIf`, `runIf`, o `ctx.skip()`), o que não
   chegou a rodar e o que nunca se registrou, como o `it` num `if`; o
@@ -866,10 +866,10 @@ npm run conformidade -- [--por-pasta] <interface>[/<pasta>] ...
 ```
 
 Sem filtro, roda todas as interfaces. O comando passa os filtros ao
-Vitest (`conformidade.mts`), que constrói e serve cada implementação uma
+Vitest (`conformidade.mts`), que constrói e serve cada versão uma
 vez e abre, antes de cada cenário, uma página nova em pt-BR, com o
 relógio falso; sai com erro se um cenário falhar, faltar ou ficar
-fora da forma numa implementação escolhida (os parágrafos acima) ou
+fora da forma numa versão escolhida (os parágrafos acima) ou
 se a interface escolhida não tiver teste. O teste não se cola mais no
 console. Rode-o antes de cada commit que mude uma implementação, o
 `dominio.ts` ou o teste da interface. No commit do módulo de cenários

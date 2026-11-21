@@ -2,10 +2,10 @@
 // (interfaces-graficas/<interface>/conformidade.test.ts) pelo Vitest, que
 // dirige o Chromium do Playwright.
 //
-// Uso: npm run conformidade [-- [--por-pasta] <interface>[/<tecnologia>] ...]
+// Uso: npm run conformidade [-- [--por-pasta] <interface>[/<pasta>] ...]
 //   npm run conformidade                                todas as interfaces
 //   npm run conformidade -- reserva-de-passagem         uma interface
-//   npm run conformidade -- reserva-de-passagem/react   uma implementação
+//   npm run conformidade -- reserva-de-passagem/react   uma versão
 //   npm run conformidade -- --por-pasta placar-ao-vivo  e a contagem por pasta
 //
 // Com --por-pasta, o script imprime no fim, além do resultado do Vitest,
@@ -17,7 +17,7 @@
 //
 // Os filtros são os do npm run capturas. O script reprova a interface
 // escolhida que não tem teste, passa os filtros ao teste pela variável
-// CONFORMIDADE_FILTROS e sai com erro se, numa implementação escolhida,
+// CONFORMIDADE_FILTROS e sai com erro se, numa versão escolhida,
 // algum cenário do spec.md não rodar, rodar mais de uma vez, não terminar
 // aprovado ou levar fails, retry, repeats, each ou concurrent, ou se um
 // teste dela não for cenário do spec.md. O cenário focado falha pelo
