@@ -115,6 +115,7 @@ recupera tudo.
   npm run conformidade                                # todas
   npm run conformidade -- reserva-de-passagem         # uma interface
   npm run conformidade -- reserva-de-passagem/react   # uma implementação
+  npm run conformidade -- --por-pasta placar-ao-vivo  # e a contagem por pasta
   #+end_src
 
   O /script/

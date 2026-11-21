@@ -862,7 +862,7 @@ De `interfaces-graficas/`, o teste roda por um comando, com os filtros
 do `npm run capturas`:
 
 ```sh
-npm run conformidade -- <interface>[/<pasta>] ...
+npm run conformidade -- [--por-pasta] <interface>[/<pasta>] ...
 ```
 
 Sem filtro, roda todas as interfaces. O comando passa os filtros ao
@@ -875,6 +875,29 @@ console. Rode-o antes de cada commit que mude uma implementação, o
 `dominio.ts` ou o teste da interface. No commit do módulo de cenários
 de uma mudança (passo 3 do *delta spec*), nenhuma pasta tem a mudança,
 e todas passam.
+
+Com `--por-pasta`, em qualquer posição entre os filtros (`npm run
+conformidade -- --por-pasta placar-ao-vivo`), o comando imprime no fim
+uma linha por pasta escolhida, com os cenários aprovados e os da
+especificação dela, como `placar-ao-vivo/react+filtro: 43 de 43`, e,
+com problema, em quantos cenários apareceu cada motivo, como `37 de 38,
+1 falhou`, numa ordem fixa. A linha conta cenários, e não execuções: o
+cenário que roda duas vezes não conta como aprovado, e a falha de uma
+execução repetida ou de um teste fora da especificação entra junto do
+motivo da conferência. O teste avulso reprovado, que não entra em pasta
+nenhuma, e o erro não tratado, que o Vitest acusa à parte do resultado
+dos testes, ganham uma linha própria (`fora das pastas: ...`), e a
+execução que reprova sem nenhum problema nas linhas, como pelo erro num
+`afterAll`, também, para o resumo não sair limpo quando o comando já
+reprovou ao montá-lo; o erro que interrompe o comando antes do resumo,
+como o da leitura da especificação de uma versão (um arquivo que falta,
+um cenário sem requisito), o deixa sem resumo. A
+pasta cuja interface não tem teste ou `spec.md` diz isso na linha
+dela. A contagem sai da mesma execução do Vitest e da mesma
+conferência, sem rodar o teste uma vez por pasta. É a contagem que o
+`README.org` de uma pasta registra, como os do Placar ao Vivo
+("Conformidade desta pasta: 43 de 43") e os da Reserva de Passagem
+("28 de 28", "36 de 36"), e que a mensagem do commit da pasta cita.
 
 O `bin/testes-da-revisao.py` o roda nas interfaces que o ramo muda.
 
