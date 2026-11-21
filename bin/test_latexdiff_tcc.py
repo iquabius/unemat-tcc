@@ -1527,7 +1527,8 @@ class TracoDeCimaRenteABeira(Latexdiff):
         # folga do fundo cinza do Verbatim, até a beira dele, sem uma
         # faixa cinza entre eles e a beira. A beira é o extremo dos
         # preenchimentos no fundo: o quadro preenchido do fvextra, com a
-        # folga dos lados, por dentro da borda.
+        # folga dos lados, por dentro da borda dos lados, que o estilo
+        # atual desenha em zero.
         espessura = medida_do_filtro("DIFmolduraespessura")
         largura_minima = 100  # mais larga que a faixa do recuo
         sobre = 1  # pt de altura em comum que conta como sobreposição
@@ -1952,7 +1953,7 @@ class MesmaAlturaNoParComLargura(MesmaAlturaNoParLadoALado):
 
     def test_largura_sem_espaco_para_a_coluna_b_da_erro(self):
         # O :largura que não deixa à coluna da direita mais que a folga
-        # e a borda para no \PackageError do ladoalado, em vez de dar a
+        # do fundo para no \PackageError do ladoalado, em vez de dar a
         # ela uma largura negativa.
         larga = tres_floats(True, self.PREAMBULO, self.PAR, 200)
         (self.dir / "larga.tex").write_text(larga, encoding="utf-8")
@@ -2483,9 +2484,10 @@ class NumerosComoOsDoLatexdiff(unittest.TestCase):
 
     def test_borda_na_cor_e_na_espessura(self):
         # A borda da normal e a da comparada, no 7C99B6 do bordadocodigo:
-        # o alto e o pé em 0,6pt, da beira de fora de um lado à do outro,
-        # e os lados, que o fancyvrb desenha linha a linha, em 0,3pt. A
-        # nova não tem borda: a moldura tracejada fica no lugar dela.
+        # só o alto e o pé, em 0,6pt; os lados, que o fancyvrb desenharia
+        # linha a linha, ficam em zero, e o fundo marca a beira (escolha
+        # do autor de 2026-11-21). A nova não tem borda: a moldura
+        # tracejada fica no lugar dela.
         estilo = (CLASSE.parent / "src_code.sty").read_text(encoding="utf-8")
         cor = re.search(r"\\definecolor\{bordadocodigo\}\{HTML\}\{(\w+)\}", estilo)[1]
         self.assertEqual(cor, "7C99B6")
@@ -2497,27 +2499,16 @@ class NumerosComoOsDoLatexdiff(unittest.TestCase):
             return max(x for x, _ in pontos) - min(x for x, _ in pontos)
         largura_minima = 100  # mais largo que um traço de lado
         altos = [(e, p) for e, p in tracos if largura(p) > largura_minima]
-        lados = [(e, p) for e, p in tracos if largura(p) < .01]
+        visiveis = [(e, p) for e, p in tracos if e > .01]
         self.assertEqual(len(altos), 4, altos)
-        self.assertEqual(len(altos) + len(lados), len(tracos))
-        # Dois lados por linha, mais os das duas folgas, nas duas
-        # listagens: as dez linhas da normal e as cinco da comparada (as
-        # quatro de cada lado do laço, mais a apagada).
+        self.assertEqual(len(visiveis), len(altos), visiveis)
         normal, comparada = DEZ_LINHAS.count("\n"), LACO_ANTES.count("\n") + 1
-        self.assertEqual(len(lados), 2 * (normal + 2) + 2 * (comparada + 2))
         for espessura, _ in altos:
             self.assertAlmostEqual(espessura, .6, delta=.01)
-        for espessura, _ in lados:
-            self.assertAlmostEqual(espessura, .3, delta=.01)
-        # Os lados acabam, por fora, onde acabam o alto e o pé.
-        esquerda = min(p[0][0] - e / 2 for e, p in lados)
-        direita = max(p[0][0] + e / 2 for e, p in lados)
-        for _, pontos in altos:
-            self.assertAlmostEqual(min(x for x, _ in pontos), esquerda, delta=.02)
-            self.assertAlmostEqual(max(x for x, _ in pontos), direita, delta=.02)
+        esquerda = min(min(x for x, _ in p) for _, p in altos)
         # Nas linhas dentro da borda, a coluna do sinal acaba a 2pt da
-        # beira de fora dela, e não da beira do fundo, 0,3pt para dentro;
-        # o test_mesma_distancia_da_moldura mede contra a margem, com
+        # beira de fora do alto e do pé, que é a beira do fundo; o
+        # test_mesma_distancia_da_moldura mede contra a margem, com
         # 0,3pt de tolerância.
         topo = min(min(y for _, y in p) for _, p in altos)
         pe = max(max(y for _, y in p) for _, p in altos)
@@ -2531,8 +2522,8 @@ class NumerosComoOsDoLatexdiff(unittest.TestCase):
         fins = [x1 if w[-1] in SINAIS else x1 + (x1 - x0) / len(w)
                 for x0, _, x1, _, w in direita_da_linha.values()]
         # O pdftotext põe o fim da caixa do glifo uns 0,12pt além do
-        # avanço, o mesmo em todas as linhas: daí o delta, menor que a
-        # diferença de 0,3pt para a beira do fundo.
+        # avanço, o mesmo em todas as linhas, que some na diferença entre
+        # elas: daí o delta de 0,01pt.
         self.assertLess(max(fins) - min(fins), .01)
         for fim in fins:
             self.assertAlmostEqual(esquerda - fim, 2, delta=.15)

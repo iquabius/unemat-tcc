@@ -174,7 +174,7 @@ def documento(lista, larguras, pasta):
         tentativas = [None, *sorted(set(larguras) | escrita)]
         for k in tentativas:
             opcao = "" if k is None else f"[{k}]"
-            # Com as colunas iguais, a largura da (a) sem a folga e a borda,
+            # Com as colunas iguais, a largura da (a) sem a folga do fundo,
             # fora do ladoalado, que no Código começa direto na coluna (a).
             # Ela e o caractere vão ao log em sp, inteiros, para a divisão
             # não depender do arredondamento dos pontos.

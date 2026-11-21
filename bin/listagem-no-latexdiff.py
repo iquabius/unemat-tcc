@@ -41,8 +41,10 @@ direita. A moldura é a MOLDURA do bin/figura-no-latexdiff.py, a mesma
 da figura e da tabela: a linha tracejada das linhas mudadas, da margem
 esquerda do texto à direita, com a folga do fundo do minted (3pt, menor
 que a da figura e da tabela) mais a borda dele, menos o traço, entre
-ela e o código (escolhas do autor em 2026-11-16; a folga e a borda, em
-2026-11-18). Em toda listagem do
+ela e o código: dos lados, a borda é zero, salvo no estilo de um commit
+anterior (\\DIFlst@bordalado), e no alto e no pé, 0,6pt (escolhas do
+autor em 2026-11-16; a folga e a borda, em 2026-11-18). Em toda
+listagem do
 filtro, os números e o sinal ficam fora da coluna do texto, na margem da
 página, como os do minted sem a xleftmargin, na fonte do código e um
 ponto menores que ele, com o sinal na coluna logo depois da do número de
@@ -192,7 +194,9 @@ PREAMBULO = r"""%DIF LISTAGENS ALTERADAS (bin/listagem-no-latexdiff.py)
 \providecolor{bordadocodigo}{HTML}{7C99B6}
 % A chave da espessura do alto e do pé do quadro, que o
 % texto/latex/src_code.sty acrescenta ao fancyvrb. Sem o estilo, ela não
-% faz nada, e o alto e o pé da comparada ficam no framerule dos lados.
+% faz nada, e o alto e o pé da comparada ficam no framerule dos lados,
+% que ali tem os 0,3pt dos estilos de antes dos lados em zero, como
+% abaixo.
 \makeatletter
 \ifcsname KV@FV@framerulealtoepe\endcsname\else
   \define@key{FV}{framerulealtoepe}{}
@@ -234,13 +238,22 @@ PREAMBULO = r"""%DIF LISTAGENS ALTERADAS (bin/listagem-no-latexdiff.py)
 % beira de fora da borda na comparada e do código na sem par, e por isso
 % passa por fora da folga.
 \newlength\DIFlst@fundosep \DIFlst@fundosep=3pt
-\newlength\DIFlst@bordalado \DIFlst@bordalado=.3pt
+% Os lados da borda saem em zero com o estilo que os tira, que o diz pelo
+% \codigo@semlados. O de um commit anterior, sem ele (o
+% bin/gerar-versao.sh compila com o estilo de REF), desenha os lados em
+% 0,3pt desde que a borda é azul aço, e a comparada os segue, com o
+% código no mesmo lugar que o da listagem sem mudança; o de antes dela,
+% com os marcos até a v0.12, os desenha no framerule padrão do fancyvrb,
+% e ali a comparada fica com os 0,3pt, como antes deste estilo.
+\newlength\DIFlst@bordalado \DIFlst@bordalado=0pt
+\ifdefined\codigo@semlados\else \DIFlst@bordalado=.3pt \fi
 \newlength\DIFlst@bordaaltoepe \DIFlst@bordaaltoepe=.6pt
 \newlength\DIFlst@folga
 \newlength\DIFlst@folgav
 % Dos lados da linha mudada, o quanto o realce e a caixa tracejada passam
 % do código: na comparada, a folga do fundo do Verbatim, para o realce ir
-% até a beira do fundo, por dentro da borda; na sem par, a folga dela,
+% até a beira do fundo, por dentro da borda dos lados, quando o estilo a
+% desenha (\DIFlst@bordalado); na sem par, a folga dela,
 % que soma a borda (\DIFlst@umacoluna).
 \newlength\DIFlst@lados \DIFlst@lados=\DIFlst@fundosep
 % O centro do traço da esquerda, o mesmo na caixa da linha mudada e na
@@ -418,7 +431,8 @@ PREAMBULO = r"""%DIF LISTAGENS ALTERADAS (bin/listagem-no-latexdiff.py)
     \fi
     % O fundo da folga, na cor das linhas da caixa, dos lados até o
     % \DIFlst@lados: na sem par, até a borda da moldura, no lugar da do
-    % minted; na comparada, até a beira do fundo, por dentro da borda, na
+    % minted; na comparada, até a beira do fundo, por dentro da borda dos
+    % lados, quando o estilo a desenha (\DIFlst@bordalado), na
     % altura da linha, que o realce do fvextra (highlightlines) já pinta
     % no meio.
     \rlap{\tikz[overlay,baseline=0pt]{%
@@ -456,7 +470,8 @@ PREAMBULO = r"""%DIF LISTAGENS ALTERADAS (bin/listagem-no-latexdiff.py)
       % esquerda do texto à direita, com os números fora, na margem da
       % página. Na comparada, a caixa da linha, da beira esquerda do fundo
       % à direita, com a borda de fora do traço rente à beira da linha em
-      % cima e embaixo e à do fundo dos lados, por dentro da borda. Os
+      % cima e embaixo e à do fundo dos lados, por dentro da borda dos
+      % lados, quando o estilo a desenha (\DIFlst@bordalado). Os
       % lados ficam o \DIFlst@lados longe do código: a folga do fundo das
       % listagens do texto na comparada, e ela mais a borda na sem par.
       \def\DIFlst@dir{\dimexpr\wd\DIFlst@caixa+\DIFlst@lados-\DIFmolduraespessura/2\relax}%

@@ -355,15 +355,15 @@
 
    As duas colunas têm a mesma largura, salvo com o =:largura= no
    =#+ATTR_LATEX= do bloco: a largura do código da coluna (a), em
-   caracteres, a que a coluna soma a folga do fundo e a borda, e a (b)
+   caracteres, a que a coluna soma a folga do fundo, e a (b)
    fica com o resto (=:fonte "elaborado pelo autor." :largura 34=). Com
    a coluna de linhas curtas mais estreita, a de linhas longas ganha o
    espaço, pode partir menos linhas, e o Código pode ficar mais baixo.
    A largura vai escrita no texto, e o PDF do latexdiff sai com a mesma
    coluna (a); a (b) perde o que o vão largo pedir. O =:largura= que
-   não deixa à (b) mais que a folga do fundo e a borda dá um erro na
-   compilação, e, no PDF do latexdiff, também o que só deixa essa folga
-   com o vão largo, no par cuja (b) é uma listagem que o filtro pinta.
+   não deixa à (b) mais que a folga do fundo dá um erro na compilação,
+   e, no PDF do latexdiff, também o que só deixa essa folga com o vão
+   largo, no par cuja (b) é uma listagem que o filtro pinta.
 
    O =bin/largura-do-par.py= sugere o valor: compila cada par dos
    =texto/latex/*.tex= com a coluna (a) em várias larguras (de 20 a 76
@@ -607,8 +607,8 @@
    caixa tracejada, da cor do lado. A linha que só mudou de recuo sai uma vez,
    com o recuo novo, o ‹ ou o › na coluna do sinal (o < ou o > na
    codificação sem o glifo) e uma faixa no começo da linha, também na
-   própria caixa tracejada, da beira do fundo, por dentro da borda do
-   quadro, onde começam as caixas das linhas mudadas, até pouco depois
+   própria caixa tracejada, da beira do fundo, onde começam as caixas
+   das linhas mudadas, até pouco depois
    do começo do código, vermelha quando o recuo diminuiu e verde quando
    aumentou. As palavras novas da linha
    acrescentada saem num verde mais forte, pelo =\highLight= do

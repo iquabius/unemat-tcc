@@ -20,8 +20,8 @@
 % número menor não disputa com o código (escolha do autor de
 % 2026-11-18). Depois do número, a coluna do sinal da listagem do
 % latexdiff, vazia: com o numbersep, o número fica à mesma distância da
-% beira de fora da borda nas duas. O par lado a lado (abaixo) tira essa
-% coluna.
+% beira de fora do fundo nas duas, sem os lados da borda, que são zero.
+% O par lado a lado (abaixo) tira essa coluna.
 \newcommand{\numerodalinhatamanho}{%
   \fontsize{\strip@pt\dimexpr\f@size pt-1pt\relax}{\f@baselineskip}\selectfont}
 \definecolor{numerodalinha}{HTML}{767676}
@@ -30,9 +30,10 @@
 % 1.4.3).
 \definecolor{fundodocodigo}{HTML}{F6F8FA}
 % A borda em volta do fundo, no matiz e na saturação dele, com a
-% luminosidade em 0,60: a 2,96:1 contra o branco. Os lados em 0,3pt, e o
-% alto e o pé no dobro, que marcam o começo e o fim do bloco (escolhas
-% do autor em 2026-11-18, depois de um protótipo com cinco tons).
+% luminosidade em 0,60: a 2,96:1 contra o branco. Só o alto e o pé, em
+% 0,6pt, que marcam o começo e o fim do bloco (escolhas do autor em
+% 2026-11-18, depois de um protótipo com cinco tons); os lados saíram em
+% 2026-11-21, e o fundo marca a beira.
 \definecolor{bordadocodigo}{HTML}{7C99B6}
 \newcommand{\numerodalinha@numero}{\ttfamily\upshape\mdseries
   \numerodalinhatamanho
@@ -73,23 +74,31 @@
   \FV@SingleFrameLine@SemAltoEPe{#1}%
   \endgroup}
 \fvset{framerulealtoepe=.6pt} % o \DIFlst@bordaaltoepe do bin/listagem-no-latexdiff.py
+% Diz ao bin/listagem-no-latexdiff.py que este estilo desenha os lados
+% da borda em zero (o framerule abaixo), para a comparada os seguir
+% também com o estilo de um commit anterior, que os tem em 0,3pt.
+\newcommand{\codigo@semlados}{}
 
 \setminted{
   % O fvextra desenha o fundo com folga como um quadro preenchido: a
   % folga é o framesep dele. O quadro vem depois do bgcolorpadding, que,
   % com o frame ainda em none, o liga com a linha zero na cor do fundo.
-  % Os números ficam a numbersep da beira de fora da borda.
+  % Os números ficam a numbersep da beira de fora do fundo, sem os lados
+  % da borda, que são zero.
   bgcolor=fundodocodigo,
   bgcolorpadding=3pt, % o \DIFlst@fundosep do bin/listagem-no-latexdiff.py e o \ladoalado@moldura
   frame=single,
-  framerule=.3pt, % o \DIFlst@bordalado do bin/listagem-no-latexdiff.py e o \ladoalado@moldura
+  % Sem os lados da borda: o fundo marca a beira, e só o alto e o pé
+  % (o framerulealtoepe) desenham linha (escolha do autor de
+  % 2026-11-21).
+  framerule=0pt, % o \DIFlst@bordalado do bin/listagem-no-latexdiff.py, pelo \codigo@semlados, e o \ladoalado@moldura
   rulecolor=bordadocodigo,
   %baselinestretch=1.2,
   fontsize=\footnotesize, % scriptsize, footnotesize, small
   linenos,
   % O vão entre o sinal (ou a coluna vazia dele) e a beira de fora da
-  % borda; com a borda e a folga do fundo, o código começa 5,3pt depois
-  % do sinal (escolha do autor de 2026-11-18).
+  % borda; com a folga do fundo, o código começa 5pt depois do sinal
+  % (escolha do autor de 2026-11-18).
   numbersep=2pt, % o \DIFlst@vao do bin/listagem-no-latexdiff.py
   % Sem xleftmargin: a borda começa na margem do texto, e os números
   % ficam na margem da página, como os da listagem do latexdiff.
@@ -139,7 +148,7 @@
 % Os números da coluna da esquerda ficam na margem, como os de toda
 % listagem, e os da direita, no vão entre as colunas. O vão cabe os
 % números, com os algarismos que o argumento opcional diz (2, até a
-% linha 99), e o numbersep, mais 6pt entre a borda da esquerda e eles;
+% linha 99), e o numbersep, mais 6pt entre o fundo da esquerda e eles;
 % no par, o número vai sem a coluna vazia do sinal, que ocuparia o vão
 % e sairia da largura do código (escolhas do autor de 2026-11-21, sobre
 % as capturas medidas do Código 15). O par cuja coluna (b) é uma
@@ -156,20 +165,22 @@
 % \listagemalvo.
 %
 % O segundo argumento opcional, quando vem, dá à coluna (a) a largura de
-% tantos caracteres do código, mais a folga do fundo e a borda dos dois
-% lados, e à (b), o resto; sem ele, as duas têm a mesma largura. Ele
+% tantos caracteres do código, mais a folga do fundo dos dois lados, e à
+% (b), o resto; sem ele, as duas têm a mesma largura. Ele
 % vem do :largura do bloco no Org, que o bin/largura-do-par.py sugere.
 % Escrito no texto, ele vale também no PDF do latexdiff, e a coluna (a)
 % quebra nos mesmos pontos nos dois. A largura que não deixa à (b) mais
-% que a folga e a borda para a compilação.
+% que a folga para a compilação.
 \newlength{\ladoalado@vao}
 \newlength{\ladoalado@numerosdofiltro}
 \newlength{\ladoalado@cola}
 \newlength{\ladoalado@colb}
-% A folga do fundo (bgcolorpadding) e a borda (framerule) do \setminted,
-% dos dois lados: o que a coluna tem além do código.
+% A folga do fundo (bgcolorpadding) e a borda dos lados (framerule) do
+% \setminted, dos dois lados: o que a coluna tem além do código. A borda
+% dos lados é zero, e o +0pt fica na soma só para seguir o framerule se
+% ele mudar.
 \newlength{\ladoalado@moldura}
-\setlength{\ladoalado@moldura}{\dimexpr2\dimexpr3pt+.3pt\relax\relax}
+\setlength{\ladoalado@moldura}{\dimexpr2\dimexpr3pt+0pt\relax\relax}
 \newcounter{colunadecodigo}
 % A ordem do par no documento, que o .aux guarda para o vão largo.
 \newcounter{ladoalado}
