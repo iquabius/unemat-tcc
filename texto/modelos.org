@@ -1201,15 +1201,17 @@ trabalhos relacionados.
   #+ATTR_LATEX: :fonte "elaborado pelo autor."
   #+INCLUDE: "codigo/modulo/atualizar.ts" src typescript :trecho "listagem"
 
-  #+CAPTION: O cronômetro do Código\nbsp{}\ref{code:cronometro-callbacks} adaptado à orquestração por mensagem.
+  #+CAPTION: O cronômetro do Código\nbsp{}\ref{code:cronometro-callbacks} adaptado às orquestrações por mensagem e por acumulação, esta com o RxJS.
+  #+NAME: code:cronometros-mensagem-acumulacao
+  #+ATTR_LATEX: :fonte "adaptado de \textcite[p.~2]{meyerovich2009}."
+  #+begin_ladoalado
   #+NAME: code:cronometro-mensagem
-  #+ATTR_LATEX: :fonte "adaptado de \textcite[p.~2]{meyerovich2009}."
+  #+ATTR_LATEX: :coluna "Mensagem"
   #+INCLUDE: "codigo/cronometro-mensagem.ts" src typescript :trecho "listagem"
-
-  #+CAPTION: O cronômetro do Código\nbsp{}\ref{code:cronometro-callbacks} adaptado à orquestração por acumulação, com o RxJS.
   #+NAME: code:cronometro-acumulacao
-  #+ATTR_LATEX: :fonte "adaptado de \textcite[p.~2]{meyerovich2009}."
+  #+ATTR_LATEX: :coluna "Acumulação (RxJS)"
   #+INCLUDE: "codigo/cronometro-acumulacao.ts" src typescript :trecho "listagem"
+  #+end_ladoalado
 
   #+CAPTION: O cronômetro por acumulação no tempo: o \texttt{merge} junta os tiques e os cliques, e o \texttt{scan} acumula o valor.
   #+NAME: fig:acumulacao-bolinhas

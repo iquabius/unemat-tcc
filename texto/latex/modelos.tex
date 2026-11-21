@@ -1479,7 +1479,9 @@ export function atualizar(decorrido: number, mensagem: Mensagem): number {
 \end{listing}
 
 \begin{listing}[htbp]
-\caption{\label{code:cronometro-mensagem}O cronômetro do Código~\ref{code:cronometro-callbacks} adaptado à orquestração por mensagem.}
+\caption{\label{code:cronometros-mensagem-acumulacao}O cronômetro do Código~\ref{code:cronometro-callbacks} adaptado às orquestrações por mensagem e por acumulação, esta com o RxJS.}
+\begin{ladoalado}[2]
+\colunadecodigo[code:cronometro-mensagem]{Mensagem}
 \def\listagemalvo{code:cronometro-mensagem}%
 \begin{minted}[]{typescript}
 import { atualizar, type Mensagem } from "./modulo/atualizar.js";
@@ -1498,11 +1500,7 @@ setInterval(() => despachar({ tipo: "tique" }), 1000);
 botao.addEventListener("click", () => despachar({ tipo: "zerar" }));
 \end{minted}
 \let\listagemalvo\undefined
-\fonte{adaptado de \textcite[p.~2]{meyerovich2009}.}
-\end{listing}
-
-\begin{listing}[htbp]
-\caption{\label{code:cronometro-acumulacao}O cronômetro do Código~\ref{code:cronometro-callbacks} adaptado à orquestração por acumulação, com o RxJS.}
+\colunadecodigo[code:cronometro-acumulacao]{Acumulação (RxJS)}
 \def\listagemalvo{code:cronometro-acumulacao}%
 \begin{minted}[]{typescript}
 import { fromEvent, interval, map, merge, scan, startWith } from "rxjs";
@@ -1520,6 +1518,7 @@ merge(
   });
 \end{minted}
 \let\listagemalvo\undefined
+\end{ladoalado}
 \fonte{adaptado de \textcite[p.~2]{meyerovich2009}.}
 \end{listing}
 
