@@ -122,9 +122,9 @@ recupera tudo.
   ([[file:conformidade.mts][interfaces-graficas/conformidade.mts]]) passa
   os filtros ao Vitest, que faz o /build/ de cada versão, abre uma
   página nova para cada cenário e mostra o resultado de cada um, sob o
-  requisito e a versão. Sai com erro se um cenário falhar, se uma
-  implementação ficar sem cenário aprovado ou se a interface não tiver
-  teste. A forma do teste está em
+  requisito e a versão. Sai com erro, entre outros casos, se um cenário
+  falhar, faltar ou ficar fora da forma numa versão escolhida, ou se a
+  interface escolhida não tiver teste ou =spec.md=. A forma do teste está em
   [[file:AGENTS.md][interfaces-graficas/AGENTS.md]], seção "Teste de
   conformidade na web".
 

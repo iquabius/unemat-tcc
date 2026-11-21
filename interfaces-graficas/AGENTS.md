@@ -869,9 +869,9 @@ Sem filtro, roda todas as interfaces. O comando passa os filtros ao
 Vitest (`conformidade.mts`), que constrói e serve cada versão uma
 vez e abre, antes de cada cenário, uma página nova em pt-BR, com o
 relógio falso; sai com erro se um cenário falhar, faltar ou ficar
-fora da forma numa versão escolhida (os parágrafos acima) ou
-se a interface escolhida não tiver teste. O teste não se cola mais no
-console. Rode-o antes de cada commit que mude uma implementação, o
+fora da forma numa versão escolhida (os parágrafos acima) ou se a
+interface escolhida não tiver teste ou `spec.md`. O teste não se cola
+mais no console. Rode-o antes de cada commit que mude uma implementação, o
 `dominio.ts` ou o teste da interface. No commit do módulo de cenários
 de uma mudança (passo 3 do *delta spec*), nenhuma pasta tem a mudança,
 e todas passam.

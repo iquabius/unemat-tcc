@@ -16,8 +16,8 @@
 // opção vale em qualquer posição entre os filtros.
 //
 // Os filtros são os do npm run capturas. O script reprova a interface
-// escolhida que não tem teste, passa os filtros ao teste pela variável
-// CONFORMIDADE_FILTROS e sai com erro se, numa versão escolhida,
+// escolhida que não tem teste ou spec.md, passa os filtros ao teste pela
+// variável CONFORMIDADE_FILTROS e sai com erro se, numa versão escolhida,
 // algum cenário do spec.md não rodar, rodar mais de uma vez, não terminar
 // aprovado ou levar fails, retry, repeats, each ou concurrent, ou se um
 // teste dela não for cenário do spec.md. O cenário focado falha pelo
