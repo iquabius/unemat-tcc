@@ -372,7 +372,9 @@ O autor lê o código com o guia e dita a análise pelo Wispr Flow, por DC.
   posição, a marca "montagem" ou "modelo de componente", e essa
   diferença fica fora dos rótulos dos modelos; sem marca, o sinal está
   num dos dois eixos e conta para o modelo de programação (ADRs 0017 e
-  0021).
+  0021). A viscosidade ocupa duas linhas, a de repetição e a de efeito
+  dominó, cada uma com a posição e o rótulo dela, ditados em separado,
+  porque as duas podem andar em sentidos opostos (ADRs 0017 e 0050).
 - Em cada DC, o registro diz a exigência de coordenação em que a
   diferença aparece, o balde em que está o sinal escrito (orquestração,
   propagação, montagem da tela ou modelo de componente) e o passo que a
@@ -410,7 +412,9 @@ cada DC do texto ditado:
 4. **Lacunas**: DC sem posição ditada, tecnologia da rodada sem
    menção, célula sem o valor da mudança entre rodadas, diferença sem a
    exigência em que aparece, célula sem a marca "montagem" ou "modelo de
-   componente" quando o sinal está num desses baldes.
+   componente" quando o sinal está num desses baldes, viscosidade com um
+   rótulo só ou sem o registro da ordem das edições na de efeito
+   dominó.
 5. **Camadas**: a adequação à atividade nomeia a atividade e a fonte do
    perfil (Blackwell e Green 2003, p. 118, ao lado de Green e Blackwell
    1998, fig. 19, p. 42, na modificação) ou o critério do trabalho (na

@@ -451,6 +451,15 @@ de 2026-10-14, ADR 0017). Os três primeiros valores da lista original
 e "surge" foram acrescentados na discussão, e nenhuma fonte define a
 lista.
 
+A viscosidade leva dois rótulos, um por viscosidade de Blackwell e
+Green (2003, p. 115), relatados em linhas separadas: a de repetição,
+lida na saída do `git diff` da mudança comparada, e a de efeito dominó,
+lida no registro das edições na ordem em que se fizeram, com a condição
+que cada uma deixou falsa e o que a acusou, porque a saída do `git
+diff` apaga a ordem e as duas podem andar em sentidos opostos (ADRs
+0017 e 0050; decisões do autor em 2026-11-07, os dois rótulos, e em
+2026-11-08, as linhas separadas).
+
 - Nas fontes: "still holds" (Salvaneschi et al. 2014); "still true today"
   e "can cover potential deficits" (Kiss 2014, p. 56); "would probably not
   sustain" (p. 57); "made a difference" (p. 100); "increase
