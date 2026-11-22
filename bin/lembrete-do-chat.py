@@ -9,9 +9,9 @@ páginas e a citação de cada ADR pelo número e pelo nome.
          à mão: bin/lembrete-do-chat.py < /dev/null
          padrão: a raiz do checkout em que o script está (bin/..)
 
-O Claude Code o chama a cada mensagem do autor, pelo hook
-UserPromptSubmit do .claude/settings.json, e acrescenta o stdout ao
-contexto antes de o modelo ler a mensagem (saída 0). Saem dois blocos, e
+O Claude Code e o Codex Desktop o chamam pelo UserPromptSubmit, em
+.claude/settings.json e .codex/hooks.json. O stdout entra no contexto
+antes de o modelo ler a mensagem (saída 0). Saem dois blocos, e
 o que chega a toda mensagem é curto:
 
 - "Páginas": sem a menção, só a regra, em uma linha: ao tratar do

@@ -11,6 +11,17 @@
           }
         ]
       }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$(git rev-parse --show-toplevel)/bin/lembrete-do-chat.py\"",
+            "timeout": 10
+          }
+        ]
+      }
     ]
   }
 }
