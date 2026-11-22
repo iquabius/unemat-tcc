@@ -35,11 +35,13 @@ e 2026-10-31, `GLOSSARY.md`, Propagação e Orquestração):
   atualização, o imperativo; por re-renderização, em que o componente
   inteiro é a expressão do estado e o código em que se escreve o
   derivado roda de novo a cada renderização; granular, em que esse
-  código roda só quando a dependência muda: o derivado pede uma marca
-  própria (`createMemo`, `computed`, `$derived`), e uma constante solta
-  no código do componente não acompanha o estado (ADR 0049); e por
-  combinadores, em que a dependência se escreve com operadores sobre fluxos que nomeiam as
-  fontes. É a *change propagation* da PR (Bainomugisha et al. 2013);
+  código não roda de novo a cada renderização: o derivado pede uma
+  marca própria (`createMemo`, `computed`, `$derived`), que acompanha
+  a dependência, ou se escreve numa função, que roda quando é lida, e
+  uma constante solta no código do componente não acompanha o estado
+  (ADR 0049); e por combinadores, em que a dependência se escreve com
+  operadores sobre fluxos que nomeiam as fontes. É a *change
+  propagation* da PR (Bainomugisha et al. 2013);
 - a orquestração, do evento ao estado, diz como se escreve a alteração
   de estado: sequencial, o código que espera o próximo evento e segue
   em ordem, e por atribuição, o *callback* que atribui ou chama o
