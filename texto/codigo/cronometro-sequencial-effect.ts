@@ -15,14 +15,15 @@
 // tsc 6.0.3 em modo estrito, com o effect 4.1.4 do npm instalado fora do
 // repositório, e rodado no Chromium do app em 2026-11-19: a contagem
 // subiu de 1 em 1, voltou a 0 no Zerar e seguiu com 1, 2, 3 e 4, sem erro
-// no console. Reformatado pelo mesmo Prettier em 2026-11-22, nas 54
+// no console. Reformatado pelo mesmo Prettier em 2026-11-22, nas 51
 // colunas do override deste arquivo no .prettierrc.yaml da pasta, que diz
 // o motivo.
 
 // #region listagem
 import { Effect } from "effect";
 const botao = document.getElementById("zerar")!;
-const caixa = document.getElementById("decorrido")!;
+const caixa =
+  document.getElementById("decorrido")!;
 
 const clique = Effect.callback((resume) => {
   const tratar = () => resume(Effect.void);

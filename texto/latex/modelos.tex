@@ -1441,8 +1441,8 @@ O do Solid é uma forma de controle, que a seção \ref{sec:tecnologias} explica
 \end{listing}
 
 \begin{listing}[htbp]
-\caption{\label{code:cronometros-orquestracao}O cronômetro do Código~\ref{code:cronometro-callbacks} adaptado à orquestração por atribuição e à sequencial, com o Effect: depois do Zerar, a contagem segue o ritmo do \texttt{setInterval} na \linhadocodigo{code:cronometro-atribuicao}{7} e recomeça do clique na \linhadocodigo{code:cronometro-sequencial-effect}{19}.}
-\begin{ladoalado}[2][28]
+\caption{\label{code:cronometros-orquestracao}O cronômetro do Código~\ref{code:cronometro-callbacks} adaptado à orquestração por atribuição e à sequencial, com o Effect: depois do Zerar, a contagem segue o ritmo do \texttt{setInterval} na \linhadocodigo{code:cronometro-atribuicao}{7} e recomeça do clique na \linhadocodigo{code:cronometro-sequencial-effect}{20}.}
+\begin{ladoalado}[2][31]
 \colunadecodigo[code:cronometro-atribuicao]{Atribuição}
 \def\listagemalvo{code:cronometro-atribuicao}%
 \begin{minted}[]{typescript}
@@ -1468,7 +1468,8 @@ botao.addEventListener("click", () => {
 \begin{minted}[]{typescript}
 import { Effect } from "effect";
 const botao = document.getElementById("zerar")!;
-const caixa = document.getElementById("decorrido")!;
+const caixa =
+  document.getElementById("decorrido")!;
 
 const clique = Effect.callback((resume) => {
   const tratar = () => resume(Effect.void);
