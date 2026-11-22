@@ -206,11 +206,12 @@ Lit e o React (ADR 0013); o contraste pede os dois passos, e a rodada
 sem o Lit, se o corte o tirar, atribui só pelo lugar, o que o texto
 declara; a parte da propagação manual que a lista do Web Component
 escreve no laço de `createElement` leva só a marca de montagem, a
-mudança que as limitações declaram; "manual", "granular",
-"sequencial", "por atribuição", "por mensagem" e "por acumulação" são
-nomes do trabalho, e só a *change propagation* e "por combinadores"
-têm fonte, a segunda na interface de combinadores das bibliotecas de
-PR (Mogk 2015, seção 2; Lima 2024, p. 28-30); a fronteira
+mudança que as limitações declaram; "manual", "sequencial", "por
+atribuição", "por mensagem" e "por acumulação" são nomes do trabalho,
+"re-renderização" e "granular" traduzem os das documentações, e só a
+*change propagation* e "por combinadores" vêm das fontes revisadas, a
+segunda da interface de combinadores das bibliotecas de PR (Mogk 2015,
+seção 2; Lima 2024, p. 28-30); a fronteira
 entre a re-renderização e o granular se decide pela execução, que o
 código não mostra sozinho (ADR 0049); o imperativo descreve o que as implementações escrevem, e
 não tudo o que a plataforma oferece; Van Roy (2009, p. 14) exige que a
