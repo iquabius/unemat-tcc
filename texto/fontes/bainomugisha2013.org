@@ -244,8 +244,8 @@
   servidor gera eventos, [...] (Bainomugisha et al., 2013, p. 52:1-2).”
 - Trecho: “The most interactive part of such applications is usually the
   GUI, which typically needs to react to and coordinate multiple events
-  (e.g., mouse clicks, keyboard button presses, multi-touch gestures,
-  etc.).” (p. 52:1-2)
+  (e.g., mouse clicks, keyboard button presses, multitouch gestures,
+  etc.).” (p. 52:1)
 - Lido em: =acervo/bainomugisha2013-survey-reactive.publicada.pdf=, a versão publicada,
   conferida em 2026-11-01 (a página da citação é a impressa nela); antes,
   =acervo/bainomugisha2013-survey-reactive.pdf=, versão dos autores, fim da p. 1
