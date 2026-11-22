@@ -62,7 +62,8 @@ React ao Solid (ADR 0049); no passo do Web Component ao Lit, o `.map`
 que toma o lugar do laço de `createElement` é sinal da montagem
 (decisão do autor de 2026-11-21). A marca da leitura (a
 chamada, o `.value` ou nenhuma) é traço dentro da célula, efeito da
-linguagem hospedeira, e não o que a define: o Solid, o Angular com
+linguagem hospedeira e de a tecnologia ser biblioteca ou compilador
+(ADR 0049), e não o que a define: o Solid, o Angular com
 *signals*, o Vue e o Svelte ficam todos em atribuição × granular
 (decisões do autor de 2026-10-29 e 2026-11-07). Os nomes são os das
 documentações ("re-render", "fine-grained"; decisões do autor em
