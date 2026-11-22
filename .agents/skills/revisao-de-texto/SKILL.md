@@ -14,9 +14,9 @@ autor. As regras curtas estão em `texto/AGENTS.md`, e o método
 de escrita, nos Modos 1, 3 e 4 da skill `escrita-academica`. Carregue a
 `escrita-academica` antes de começar.
 
-A sessão do Claude roda num container (distrobox). Emacs, TeX Live e
-Evince estão só no host: tudo que os usa vai por `distrobox-host-exec`.
-`pdftotext`, `pdfgrep` e Python rodam no container.
+Nos comandos abaixo, `distrobox-host-exec` leva Emacs, TeX Live e Evince
+ao host quando a sessão está na distrobox. No host, rode esses comandos
+diretamente.
 
 ## Antes da passada
 
