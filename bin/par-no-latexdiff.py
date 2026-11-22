@@ -152,16 +152,21 @@ PREAMBULO = r"""%DIF PAR LADO A LADO (bin/par-no-latexdiff.py)
 \providecommand\DIFlst@numerosdofiltro{%
   \ifdefined\ladoalado@numerosdofiltro\ladoalado@numerosdofiltro
   \else\ladoalado@vao\fi}
+% O canto de cima à direita da aba da coluna da esquerda: a reserva dos
+% números na margem, o \DIFlst@numerosdofiltro, começa pelo respiro de
+% 6pt, e a aba acaba 2pt antes do fim dele, onde a reserva dá aos
+% números; o encontro côncavo com o traço passa desse canto.
+\providecommand\DIFlst@beiradaaba{\dimexpr-\DIFlst@numerosdofiltro+6pt-2pt\relax}
 \providecommand\DIFlstlargura[2]{\par
   \begingroup\dimen@=\prevdepth\nointerlineskip
   \vbox to\z@{\hbox{\tikz[overlay]{%
     \ifnum#1=\@ne
       \DIFmolduraabaesquerdatrue
-      \DIFmolduraaba{(\dimexpr-\DIFlst@numerosdofiltro+4pt\relax,\DIFmolduraespessura/2)}%
+      \DIFmolduraaba{(\DIFlst@beiradaaba,\DIFmolduraespessura/2)}%
         {DIFlstlargura}{#2}%
       \DIFmolduraabaesquerdafalse
       \draw[line width=\DIFmolduraespessura,draw=DIFlstlargura]
-        (\dimexpr-\DIFlst@numerosdofiltro+4pt\relax,0pt) -- (0pt,0pt);
+        (\DIFlst@beiradaaba,0pt) -- (0pt,0pt);
     \else
       \DIFmolduraaba{(\linewidth,\DIFmolduraespessura/2)}{DIFlstlargura}{#2}%
     \fi}}\vss}%
