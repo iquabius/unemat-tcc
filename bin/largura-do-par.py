@@ -44,6 +44,7 @@ import subprocess
 import sys
 import tempfile
 from pathlib import Path
+from typing import NamedTuple
 
 from saida_do_latexdiff import DOCUMENTO, Leitura, depois_das_opcoes
 
@@ -76,18 +77,33 @@ TETO_DA_FAIXA = 200
 CAMINHO_DO_INPUT = re.compile(r"(?:[\w./-]| (?! ))+")
 
 
+class Codigo(NamedTuple):
+    """Um minted do par."""
+    opcoes: str  # com os colchetes, ou vazio
+    lingua: str
+    codigo: str  # até o começo da linha do \end{minted}
+
+
+class Par(NamedTuple):
+    """Um par lado a lado do .tex."""
+    rotulo: str
+    digitos: int  # os algarismos dos números, o 1º argumento do ladoalado
+    largura: int | None  # o :largura, o 2º argumento, ou None
+    # O comprimento da maior linha de cada código, em caracteres, ou 0 no
+    # código vazio.
+    naturais: list[int]
+    # O trecho do corpo do ladoalado antes de cada código e o que sobra
+    # depois do último, sem o [rótulo] do \colunadecodigo nem as linhas do
+    # \listagemalvo na forma que a exportação escreve.
+    fatias: list[str]
+    codigos: list[Codigo]
+
+
 def pares(tex, capitulo="tex"):
-    """Os pares do .tex, cada um como (rótulo, algarismos, largura ou
-    None, naturais, (fatias, códigos)). O ladoalado e os minted vêm do
-    Leitura de bin/saida_do_latexdiff.py; o docstring do módulo diz como
-    ele separa o código, o comentário e o código apagado, e o pares()
-    toma só o ladoalado e os minted fora do código apagado. Os códigos
-    são (opções, língua, código) de cada um desses minted, na ordem; as
-    fatias, o trecho do corpo do ladoalado antes de cada código e o que
-    sobra depois do último, sem o [rótulo] do \\colunadecodigo nem as
-    linhas do \\listagemalvo na forma que a exportação escreve;
-    naturais, o comprimento da maior linha de cada código, em
-    caracteres, ou 0 no código vazio."""
+    """Os pares (Par) do .tex. O ladoalado e os minted vêm do Leitura de
+    bin/saida_do_latexdiff.py; o docstring do módulo diz como ele separa
+    o código, o comentário e o código apagado, e o pares() toma só o
+    ladoalado e os minted fora do código apagado, na ordem."""
     leitura = Leitura(tex)
     for ordem, a in enumerate(leitura.ambientes("ladoalado", apagado=False), 1):
         m = INICIO.match(tex, a.inicio)
@@ -109,7 +125,7 @@ def pares(tex, capitulo="tex"):
             # linha a mais, também no minted vazio.
             linha_do_fim = tex.rindex("\n", 0, tex.rindex("\\end{minted}", 0, n.fim)) + 1
             codigo = tex[lingua.end():max(linha_do_fim, lingua.end())]
-            codigos.append((tex[abre:fecha], lingua.group(1), codigo))
+            codigos.append(Codigo(tex[abre:fecha], lingua.group(1), codigo))
             fatias.append(tex[k:n.inicio])
             k = n.fim
         fatias.append(tex[k:fim])
@@ -120,14 +136,14 @@ def pares(tex, capitulo="tex"):
         coluna_a = re.search(r"\\colunadecodigo\[([^]]*)\]", fatias[0])
         rotulo = (legenda and legenda.group("rotulo")) or (coluna_a and coluna_a.group(1)) \
             or f"{capitulo}:{ordem}"
-        naturais = [max((len(linha) for linha in codigo.splitlines()), default=0)
-                    for _, _, codigo in codigos]
+        naturais = [max((len(linha) for linha in c.codigo.splitlines()), default=0)
+                    for c in codigos]
         fatias = [re.sub(r"\\def\\listagemalvo\{[^}]*\}%\n|\\let\\listagemalvo\\undefined\n",
                          "", re.sub(r"\\colunadecodigo\[[^]]*\]", r"\\colunadecodigo", f))
                   for f in fatias]
         digitos = int(m.group("digitos") or 2)
         largura = int(m.group("largura")) if m.group("largura") else None
-        yield rotulo, digitos, largura, naturais, (fatias, codigos)
+        yield Par(rotulo, digitos, largura, naturais, fatias, codigos)
 
 
 def preambulo_do_tcc():
@@ -164,18 +180,19 @@ def documento(lista, larguras, pasta):
         "\\typeout{CARACTERE \\number\\dimen0}",
     ]
     arquivos = {}
-    for p, (rotulo, digitos, largura, _, (fatias, codigos)) in enumerate(lista):
-        corpo = fatias[0]
-        for (opcoes, lingua, codigo), depois in zip(codigos, fatias[1:]):
+    for p, par in enumerate(lista):
+        corpo = par.fatias[0]
+        for c, depois in zip(par.codigos, par.fatias[1:]):
             # O \end{minted} no começo de uma linha.
-            fim = "\n" if codigo and not codigo.endswith("\n") else ""
-            corpo += (f"\\begin{{minted}}{opcoes}{{{lingua}}}\n{codigo}{fim}\\end{{minted}}"
-                      + depois)
+            fim = "\n" if c.codigo and not c.codigo.endswith("\n") else ""
+            corpo += (f"\\begin{{minted}}{c.opcoes}{{{c.lingua}}}\n{c.codigo}{fim}"
+                      "\\end{minted}" + depois)
         nome = f"par{p}.tex"
         arquivos[nome] = corpo
         # O :largura do texto acima do teto da faixa fica de fora, como o
         # --ate: muito acima do teto, a conta estouraria. O relatório diz
         # que ele não cabe.
+        digitos, largura = par.digitos, par.largura
         escrita = {largura} if largura and largura <= TETO_DA_FAIXA else set()
         tentativas = [None, *sorted(set(larguras) | escrita)]
         for k in tentativas:
@@ -254,13 +271,14 @@ def menores(alturas):
 
 def relatorio(lista, caractere, iguais, alturas, larguras, todas=False, passo=1):
     linhas = []
-    for p, (rotulo, _, largura, naturais, _) in enumerate(lista):
+    for p, par in enumerate(lista):
         # O log nomeia o par pela ordem na lista (documento()).
         h = alturas[f"p{p}"]
         base = h[0]
-        linhas.append(f"{rotulo}")
+        largura = par.largura
+        linhas.append(par.rotulo)
         linhas.append("  naturais: " + ", ".join(
-            f"({chr(ord('a') + i)}) {n}" for i, n in enumerate(naturais)) + " caracteres")
+            f"({chr(ord('a') + i)}) {n}" for i, n in enumerate(par.naturais)) + " caracteres")
         # Os caracteres que cabem inteiros, e não o arredondado: com 39,6,
         # a linha de 40 já quebra.
         linhas.append(f"  iguais: (a) com {iguais[f'p{p}'] // caractere} caracteres,"

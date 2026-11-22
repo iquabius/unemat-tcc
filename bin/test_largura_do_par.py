@@ -60,13 +60,13 @@ type Carrinho = { itens: number[] };
 
 class Pares(unittest.TestCase):
     def test_rotulo_do_codigo_e_larguras_naturais(self):
-        [(rotulo, digitos, atual, naturais, (fatias, codigos))] = largura.pares(PAR % "")
-        corpo = "".join(fatias)
-        self.assertEqual(len(fatias), len(codigos) + 1)
-        self.assertEqual((rotulo, digitos, atual), ("code:carrinhos", 2, None))
+        [par] = largura.pares(PAR % "")
+        corpo = "".join(par.fatias)
+        self.assertEqual(len(par.fatias), len(par.codigos) + 1)
+        self.assertEqual((par.rotulo, par.digitos, par.largura), ("code:carrinhos", 2, None))
         # A maior linha de cada coluna, com a indentação.
-        self.assertEqual(naturais, [len("  itens: number[] = [];"),
-                                    len("type Carrinho = { itens: number[] };")])
+        self.assertEqual(par.naturais, [len("  itens: number[] = [];"),
+                                        len("type Carrinho = { itens: number[] };")])
         # Sem os rótulos e os alvos das colunas, que repetidos no
         # documento das medidas seriam rótulos duplicados, e sem os
         # minted, que vão a arquivos.
@@ -74,38 +74,38 @@ class Pares(unittest.TestCase):
         self.assertNotIn("listagemalvo", corpo)
         self.assertNotIn("minted", corpo)
         self.assertEqual(corpo.count("\\colunadecodigo{"), 2)
-        self.assertEqual(codigos[1], ("[]", "typescript",
-                                      "type Carrinho = { itens: number[] };\n"))
+        self.assertEqual(par.codigos[1], largura.Codigo(
+            "[]", "typescript", "type Carrinho = { itens: number[] };\n"))
 
     def test_end_minted_recuado_nao_vira_uma_linha_a_mais(self):
         # O recuo do \end{minted} não é código; a linha em branco que o
         # código já tem no fim fica.
         com = (PAR % "").replace("type Carrinho = { itens: number[] };\n\\end{minted}",
                                  "type Carrinho = { itens: number[] };\n\n    \\end{minted}")
-        [(_, _, _, naturais, (_, codigos))] = largura.pares(com)
-        self.assertEqual(codigos[1][2], "type Carrinho = { itens: number[] };\n\n")
-        self.assertEqual(naturais[1], len("type Carrinho = { itens: number[] };"))
+        [par] = largura.pares(com)
+        self.assertEqual(par.codigos[1].codigo, "type Carrinho = { itens: number[] };\n\n")
+        self.assertEqual(par.naturais[1], len("type Carrinho = { itens: number[] };"))
 
     def test_minted_vazio_com_o_end_recuado_fica_vazio(self):
         com = (PAR % "").replace("type Carrinho = { itens: number[] };\n\\end{minted}",
                                  "    \\end{minted}")
-        [(_, _, _, naturais, (_, codigos))] = largura.pares(com)
-        self.assertEqual(codigos[1][2], "")
-        self.assertEqual(naturais[1], 0)
+        [par] = largura.pares(com)
+        self.assertEqual(par.codigos[1].codigo, "")
+        self.assertEqual(par.naturais[1], 0)
 
     def test_end_ladoalado_no_codigo_nao_fecha_o_par(self):
         com = (PAR % "").replace("type Carrinho", "// \\end{ladoalado}\ntype Carrinho")
-        [(_, _, _, _, (_, codigos))] = largura.pares(com)
-        self.assertEqual(len(codigos), 2)
-        self.assertTrue(codigos[1][2].startswith("// \\end{ladoalado}\n"))
+        [par] = largura.pares(com)
+        self.assertEqual(len(par.codigos), 2)
+        self.assertTrue(par.codigos[1].codigo.startswith("// \\end{ladoalado}\n"))
 
     def test_end_minted_no_meio_da_linha_nao_fecha_o_codigo(self):
         # O minted só termina no \end{minted} do começo da linha.
         linha = 'const fim = "\\end{minted}"; // \\end{ladoalado}\n'
         com = (PAR % "").replace("type Carrinho", linha + "type Carrinho")
-        [(_, _, _, _, (fatias, codigos))] = largura.pares(com)
-        self.assertEqual("".join(fatias).count("\\colunadecodigo{"), 2)
-        self.assertTrue(codigos[1][2].startswith(linha))
+        [par] = largura.pares(com)
+        self.assertEqual("".join(par.fatias).count("\\colunadecodigo{"), 2)
+        self.assertTrue(par.codigos[1].codigo.startswith(linha))
 
     def test_ladoalado_dentro_de_um_codigo_nao_e_par(self):
         # Um minted fora do par, que mostra um ladoalado, e um ladoalado
@@ -122,30 +122,30 @@ class Pares(unittest.TestCase):
                    "%DIFDELCMD < \\end{minted}\n")
         com = (PAR % "").replace("\\colunadecodigo[code:carrinho-copia]",
                                  apagado + "\\colunadecodigo[code:carrinho-copia]")
-        [(_, _, _, naturais, (fatias, codigos))] = largura.pares(com)
-        self.assertEqual(len(codigos), 2)
-        self.assertEqual(naturais[1], len("type Carrinho = { itens: number[] };"))
-        self.assertIn(apagado, fatias[1])
+        [par] = largura.pares(com)
+        self.assertEqual(len(par.codigos), 2)
+        self.assertEqual(par.naturais[1], len("type Carrinho = { itens: number[] };"))
+        self.assertIn(apagado, par.fatias[1])
 
     def test_begin_minted_impresso_pelo_string_fica_na_fatia(self):
         # O \string\begin{minted} de um título não abre um minted: o
         # leitor o lê como texto.
         titulo = "\\colunadecodigo[code:carrinho-copia]{\\texttt{\\string\\begin{minted}}}"
         com = (PAR % "").replace("\\colunadecodigo[code:carrinho-copia]{Função}", titulo)
-        [(_, _, _, naturais, (fatias, codigos))] = largura.pares(com)
-        self.assertEqual(len(codigos), 2)
-        self.assertEqual(naturais[1], len("type Carrinho = { itens: number[] };"))
-        self.assertIn("\\colunadecodigo{\\texttt{\\string\\begin{minted}}}", fatias[1])
+        [par] = largura.pares(com)
+        self.assertEqual(len(par.codigos), 2)
+        self.assertEqual(par.naturais[1], len("type Carrinho = { itens: number[] };"))
+        self.assertIn("\\colunadecodigo{\\texttt{\\string\\begin{minted}}}", par.fatias[1])
 
     def test_colchete_dentro_das_chaves_das_opcoes(self):
         com = (PAR % "").replace("\\begin{minted}[]{typescript}\ntype",
                                  "\\begin{minted}[,breakafter={]}]{typescript}\ntype")
-        [(_, _, _, _, (_, codigos))] = largura.pares(com)
-        self.assertEqual(codigos[1][:2], ("[,breakafter={]}]", "typescript"))
+        [par] = largura.pares(com)
+        self.assertEqual(par.codigos[1][:2], ("[,breakafter={]}]", "typescript"))
 
     def test_largura_que_o_par_ja_tem(self):
-        [(_, _, atual, _, _)] = largura.pares(PAR % "[34]")
-        self.assertEqual(atual, 34)
+        [par] = largura.pares(PAR % "[34]")
+        self.assertEqual(par.largura, 34)
 
     def test_legenda_com_titulo_curto(self):
         # O #+CAPTION[Curta]: Longa do Org sai com o argumento opcional.
