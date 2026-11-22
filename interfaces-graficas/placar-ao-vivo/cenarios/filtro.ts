@@ -53,14 +53,19 @@ export default function filtro(
       expect(await linhas().count()).toBe(4);
       expect(await tela.texto(".sem-jogos")).toBeNull();
     });
+    // O relógio começa no minuto 0 do FLA × PAL, sem gols, e o primeiro gol
+    // sai no minuto 2: o placar, e não só o minuto, muda entre os lotes.
     it("o jogo filtrado continua recebendo placares", async () => {
+      const placar = () => linhas().first().locator("td").nth(1).textContent();
       await buscar(" fla ");
       await tela.avancar(1000);
       expect(await linhas().count()).toBe(1);
-      const primeira = await linhas().first().textContent();
-      expect(primeira).toContain("FLA × PAL");
+      expect(await linhas().first().textContent()).toContain("FLA × PAL");
+      expect(await placar()).toBe("0 × 0");
       await tela.avancar(1000);
-      expect(await linhas().first().textContent()).not.toBe(primeira);
+      expect(await linhas().count()).toBe(1);
+      expect(await linhas().first().textContent()).toContain("FLA × PAL");
+      expect(await placar()).toBe("1 × 0");
     });
   });
 }

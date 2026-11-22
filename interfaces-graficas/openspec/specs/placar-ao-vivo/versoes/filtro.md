@@ -26,5 +26,5 @@ O campo Time deve pedir ao servidor os jogos cuja sigla contém a busca, sem dis
 
 #### Scenario: o jogo filtrado continua recebendo placares
 
-- **QUANDO** o usuário filtra FLA e chega um novo lote
-- **ENTÃO** a única linha é FLA × PAL e seu placar muda
+- **QUANDO** o usuário digita " fla ", no minuto 0 do FLA × PAL, e chega o lote do minuto 2
+- **ENTÃO** a única linha é FLA × PAL e seu placar passa de 0 × 0 a 1 × 0
