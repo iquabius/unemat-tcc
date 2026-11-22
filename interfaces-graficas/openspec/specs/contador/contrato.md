@@ -36,8 +36,13 @@ o alvo deve vir da linha sob as coordenadas (MDN, *Pointer events*).
 
 O valor deve aparecer no `<output>`. Com a lista, o total deve ficar
 em seu próprio `<output>` e cada linha deve acompanhar a identidade
-do contador. Após mover por botão, o foco deve ir ao incremento do
-contador movido depois de a nova ordem chegar ao DOM.
+do contador. Cada `<output>` deve ficar com o papel `status`, na
+árvore de acessibilidade e sem `aria-live="off"`, e mudar só de
+texto, sem receber o foco (requisitos "Valor anunciado", na primeira
+rodada, e "Valores anunciados", com a lista; para o anúncio sem o
+foco, WCAG 2.2, critério 4.1.3, e ADR 0029). Após
+mover por botão, o foco deve ir ao incremento do contador movido
+depois de a nova ordem chegar ao DOM.
 
 - **Web Component**. Conserva os nós e atualiza o DOM explicitamente.
 - **Lit**. Usa `repeat` com chave pelo identificador.
