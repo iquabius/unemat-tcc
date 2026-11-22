@@ -10,7 +10,7 @@ index d377f65..9e58409 100644
    "type": "module",
    "description": "Placar ao Vivo em React (propagação por re-renderização)",
 diff --git a/react/src/main.tsx b/react+filtro/src/main.tsx
-index fe183cd..b7607c3 100644
+index fe183cd..d5f6f41 100644
 --- a/react/src/main.tsx
 +++ b/react+filtro/src/main.tsx
 @@ -1,6 +1,7 @@
@@ -21,52 +21,74 @@ index fe183cd..b7607c3 100644
    JOGOS,
    MENSAGENS,
    ROTULOS,
-@@ -12,7 +13,9 @@ import {
+@@ -12,7 +13,10 @@ import {
    formatarTempo,
    golsNovos,
    noPalpite,
 -  vizinho,
-+  pedirJogos,
++  buscarJogos,
++  foiCancelado,
 +  vizinhoVisivel,
 +  type Jogo,
    type Lote,
  } from "../../../dominio";
  import { hospedar } from "../../../../pagina";
-@@ -28,6 +31,11 @@ function PainelDePlacares() {
+@@ -28,6 +32,13 @@ function PainelDePlacares() {
    // O código do jogo selecionado, nenhum na abertura: a seleção fica presa
    // ao jogo, e não à posição da linha.
    const [selecionado, setSelecionado] = useState<string>();
 +  // Os jogos do resultado do filtro, todos na abertura, sem pedido, e a
-+  // espera da busca agendada, que uma edição nova e a saída cancelam: a
-+  // tela não a mostra, e por isso fica num ref, fora do estado.
++  // espera da busca agendada e o pedido em andamento, que uma edição nova e
++  // a saída cancelam: a tela não os mostra, e por isso ficam em refs, fora
++  // do estado.
 +  const [jogos, setJogos] = useState<readonly Jogo[]>(JOGOS);
 +  const esperaDoFiltro = useRef<ReturnType<typeof setTimeout>>(undefined);
++  const pedidoDoFiltro = useRef<AbortController>(undefined);
    // Os botões que o tratador do outro chama, para passar o foco.
    const anterior = useRef<HTMLButtonElement>(null);
    const proximo = useRef<HTMLButtonElement>(null);
-@@ -48,6 +56,9 @@ function PainelDePlacares() {
+@@ -48,6 +59,16 @@ function PainelDePlacares() {
    // limpeza o para só ao sair da tela.
    useEffect(() => iniciarRelogio(() => setAgora(Date.now())), []);
  
-+  // A busca agendada não sai depois de o painel sair da tela.
-+  useEffect(() => () => clearTimeout(esperaDoFiltro.current), []);
++  // A busca agendada não sai, e o pedido em andamento se aborta, depois de
++  // o painel sair da tela.
++  useEffect(
++    () => () => {
++      clearTimeout(esperaDoFiltro.current);
++      pedidoDoFiltro.current?.abort();
++    },
++    [],
++  );
 +
    // O Enter e o Espaço com o foco na linha a selecionam como o clique; o
    // preventDefault() impede o Espaço de rolar a página.
    function teclarNaLinha(evento: KeyboardEvent, codigo: string) {
-@@ -56,6 +67,19 @@ function PainelDePlacares() {
+@@ -56,6 +77,31 @@ function PainelDePlacares() {
      setSelecionado(codigo);
    }
  
-+  // Só a última edição pede os jogos, ESPERA_FILTRO_MS depois dela, e a
-+  // seleção que sai do resultado se limpa.
++  // Só a última edição pede os jogos, ESPERA_FILTRO_MS depois dela, só a
++  // resposta do último pedido chega à tela, e a seleção que sai do
++  // resultado se limpa.
 +  function filtrar(time: string) {
 +    clearTimeout(esperaDoFiltro.current);
++    pedidoDoFiltro.current?.abort();
 +    esperaDoFiltro.current = setTimeout(() => {
-+      const resultado = pedirJogos(time);
-+      setJogos(resultado);
-+      setSelecionado((codigo) =>
-+        resultado.some((jogo) => jogo.codigo === codigo) ? codigo : undefined,
++      const pedido = new AbortController();
++      pedidoDoFiltro.current = pedido;
++      buscarJogos(time, pedido.signal).then(
++        (resultado) => {
++          setJogos(resultado);
++          setSelecionado((codigo) =>
++            resultado.some((jogo) => jogo.codigo === codigo)
++              ? codigo
++              : undefined,
++          );
++        },
++        (erro) => {
++          if (!foiCancelado(erro)) throw erro;
++        },
 +      );
 +    }, ESPERA_FILTRO_MS);
 +  }
@@ -74,7 +96,7 @@ index fe183cd..b7607c3 100644
    // O botão com o foco que fica desabilitado passa o foco ao outro, para
    // quem usa o teclado não o perder na página.
    function andar(passo: -1 | 1) {
-@@ -63,11 +87,12 @@ function PainelDePlacares() {
+@@ -63,11 +109,12 @@ function PainelDePlacares() {
        passo < 0
          ? [anterior.current, proximo.current]
          : [proximo.current, anterior.current];
@@ -89,7 +111,7 @@ index fe183cd..b7607c3 100644
    }
  
    const situacao = pausado
-@@ -85,6 +110,16 @@ function PainelDePlacares() {
+@@ -85,6 +132,16 @@ function PainelDePlacares() {
          {situacao}
        </p>
        <p className="atualizacao">{formatarAtualizacao(chegada, agora)}</p>
@@ -106,7 +128,7 @@ index fe183cd..b7607c3 100644
        <table>
          <thead>
            <tr>
-@@ -96,7 +131,7 @@ function PainelDePlacares() {
+@@ -96,7 +153,7 @@ function PainelDePlacares() {
            </tr>
          </thead>
          <tbody>
@@ -115,7 +137,7 @@ index fe183cd..b7607c3 100644
              const placar = lotes.atual?.[jogo.codigo];
              return (
                <tr
-@@ -122,7 +157,7 @@ function PainelDePlacares() {
+@@ -122,7 +179,7 @@ function PainelDePlacares() {
            type="button"
            className="anterior"
            ref={anterior}
@@ -124,7 +146,7 @@ index fe183cd..b7607c3 100644
            onClick={() => andar(-1)}
          >
            <span aria-hidden="true">↑</span> Anterior
-@@ -131,7 +166,7 @@ function PainelDePlacares() {
+@@ -131,7 +188,7 @@ function PainelDePlacares() {
            type="button"
            className="proximo"
            ref={proximo}
