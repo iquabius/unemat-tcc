@@ -190,8 +190,9 @@ sessão.
   trecho ou o formato vier errado, repita o pedido ao mesmo revisor.
   Um subagente nativo do Codex recebe o mesmo lote de forma independente;
   o coordenador reconfere os achados no PDF.
-- No fluxo conduzido pelo Claude, o lote incompleto roda de novo, se
-  preciso noutro modelo. Cada lote vai também ao Codex, na mesma mensagem, com o
+- No fluxo conduzido pelo Claude, o perfil `revisor-de-texto` lê o lote
+  em Opus com esforço alto e recebe de novo o pedido que ficou incompleto.
+  Cada lote vai também ao Codex, na mesma mensagem, com o
   pedido abaixo depois do preâmbulo do motor (SKILL.md, "O segundo
   provedor: Codex"). A pasta dos PDFs costuma não ser repositório git:
   o comando leva `--skip-git-repo-check`. A divergência entre os dois
@@ -451,9 +452,10 @@ Duas passadas, uma depois da outra:
 3. **Passada 2**, sem o histórico da primeira: a extração se refaz sobre
    o texto corrigido (os trechos mudaram), com ids novos, e os subagentes são
    novos e não recebem o relatório da primeira, para não herdarem os
-   pontos cegos dela. Se puder, rode-a noutra sessão, e os subagentes com
-   outro modelo. O agente principal usa a lista das correções aprovadas
-   só para conferir se elas estão no texto.
+   pontos cegos dela. Se puder, rode-a noutra sessão. Em cada lote, um
+   novo leitor do Claude em Opus com esforço alto e um novo leitor do
+   Codex seguem a distribuição da seção 5. O agente principal usa a lista
+   das correções aprovadas só para conferir se elas estão no texto.
 
 A passada 2 procura o que escapou à primeira e os defeitos que as
 correções trouxeram. As correções mecânicas e os achados factuais novos

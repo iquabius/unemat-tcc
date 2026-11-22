@@ -16,20 +16,22 @@ de escrita, nos Modos 1, 3 e 4 da skill `escrita-academica`. Carregue a
 
 ## Quem conduz a revisão
 
-As instruções de coordenação abaixo se dirigem ao Codex. Quando o
-Claude recebe um lote pelo perfil `revisor-de-texto`, ele lê as fontes
-e devolve o parecer à sessão que o chamou. A chamada de CLI parte do
-Codex uma vez por pedido; o leitor encerra sua parte ao responder.
+Na porta fechada, a sessão segue o pedido de escrita ou sabatina do
+autor. Na revisão, o Codex conduz a conversa e chama pela CLI do Claude
+o perfil `revisor-de-texto`, em Opus com esforço alto, para o mapa e o
+teste do silêncio, as correções da porta aberta e os lotes da checagem
+do capítulo. Só quem conduz distribui os pedidos. O revisor lê e devolve
+o parecer à sessão que o chamou.
 
-O Codex conduz a conversa com o autor e guarda o estado da passada. Na
-porta fechada, segue o pedido de escrita ou sabatina do autor. Quando há
-texto a revisar, delega a leitura crítica, a conferência dos PDFs e a
-proposta de alternativas ao perfil `revisor-de-texto` do Claude, em Opus
-com esforço alto. Na checagem do capítulo, abre uma chamada nova por lote.
+Quando o Claude conduz, usa o mesmo perfil como subagente. Se a sessão
+já roda em Opus com esforço alto, ela própria pode fazer o mapa, o teste
+do silêncio e a leitura da porta aberta. Na checagem do capítulo, cada
+lote tem leitores independentes, como prevê o cartucho.
 
-No checkout principal, passe à CLI o pedido pelo stdin. Inclua o trecho,
-o objetivo, os caminhos das fontes, as páginas e o formato de devolução
-da etapa. Antes da chamada, confira o login com `claude auth status` e
+O Codex faz uma chamada de CLI por pedido, no checkout principal.
+Passe o pedido pelo stdin com o trecho, o objetivo, os caminhos das
+fontes, as páginas e o formato de devolução da etapa. Antes da
+chamada, confira o login com `claude auth status` e
 se `~/.claude/agents/revisor-de-texto.md` está instalado. O revisor lê a
 versão do autor na árvore; se o objeto da passada
 for o índice ou o HEAD, inclua no pedido o trecho exato dessa versão.
@@ -42,13 +44,13 @@ claude -p --agent revisor-de-texto --model opus --effort high \
     --output-format json < "$pedido"
 ```
 
-O Codex confere a saída da CLI e a resposta do revisor, reabre o PDF na
-página indicada e só então apresenta o trecho e as alternativas ao autor,
-uma decisão por mensagem. Se o perfil, o login, a fonte ou a resposta
-faltarem, identifica o que ficou pendente e retoma a etapa depois. Só o
-Codex aplica o que foi
-decidido e commita o texto depois do aprovo do autor. O fechamento de
-tarefa fica com o autor.
+O Codex confere a saída da CLI e a resposta do revisor. Se o perfil, o
+login, a fonte ou a resposta faltarem, identifica o que ficou pendente e
+retoma a etapa depois. Quem conduz reconfere o trecho no PDF, na página
+indicada, e apresenta as opções no formato de "Alternativas no chat".
+A mesma sessão aplica as decisões, mostra o PDF no Evince e commita o
+texto depois do aprovo do autor. Na revisão conduzida pelo Codex, o
+autor fecha a tarefa.
 
 Nos comandos abaixo, `distrobox-host-exec` leva Emacs, TeX Live e Evince
 ao host quando a sessão está na distrobox. No host, rode esses comandos
@@ -176,16 +178,21 @@ sobra vai à passada por bloco. As técnicas e as fontes estão em
    PDF não numera, como "rodapé" ou "sem §"); o N só ancora a tabela. Na introdução, rode também `--parte problema --parte objetivos --parte
    metodologia --parte justificativa` antes e depois: um ✓ que vira ⚠
    aponta um elo da cadeia que perdeu o marcador.
-2. **Mapa invertido** em `tmp/revisao/<data>-estrutura-<bloco>.md`,
-   como o `tmp/revisao/2026-10-04-estrutura-introducao.md`. Dê uma linha
-   por parágrafo, com a função, as fontes e as palavras. Depois, o teste de Garcia: só
-   as primeiras frases de cada parágrafo já contam o argumento?
-3. **Teste do silêncio**, por parágrafo e por fonte. Escreva a cadeia que
-   o bloco sustenta, numa linha; na introdução, problema → justificativa
+2. **Mapa invertido.** Quem conduz passa ao `revisor-de-texto` o bloco
+   do autor e a contagem do passo 1. Peça uma linha por parágrafo com a
+   função, as fontes e o número de palavras, seguida do resultado do teste
+   de Garcia. As primeiras frases, lidas em sequência, contam o argumento?
+   Quem conduz grava o mapa em `tmp/revisao/<data>-estrutura-<bloco>.md`,
+   como o `tmp/revisao/2026-10-04-estrutura-introducao.md`.
+3. **Teste do silêncio**, por parágrafo e por fonte. Com o bloco e o
+   mapa, o revisor devolve a cadeia que o bloco sustenta, numa linha,
+   e os rótulos propostos. Na introdução, a cadeia é problema → justificativa
    (porquê, relevância, originalidade) → pergunta → objetivos → método →
    limitações. Cada parágrafo recebe um rótulo:
    **manter**, **condensar**, **mover** (com destino) ou **cortar**, e uma
-   frase sobre o que a cadeia perde sem ele.
+   frase sobre o que a cadeia perde sem ele. Se o autor pedir o teste
+   em modo socrático, quem conduz pergunta pelos elos e o autor dá os
+   rótulos.
    - Uma fonte fica se sustenta um elo da cadeia, e não se só mostra que
      a pesquisa foi feita.
    - Desconfie do parágrafo que o autor defenderia por gosto, e não pelo
@@ -329,14 +336,19 @@ perguntas, e então o autor dá o rótulo.
    não preparado do Magit, "Discard" no Cursor ou
    `git restore -p texto/<capítulo>.org`; `git restore` no arquivo volta
    à versão do autor.
-2. **Fonte lida.** Para cada frase nova ou alterada (`git diff --cached
-   --word-diff`) que se apoia numa fonte:
+2. **Fonte lida.** Passe ao `revisor-de-texto` os parágrafos do índice
+   com as frases novas ou alteradas (`git diff --cached --word-diff`) e
+   os caminhos dos PDFs. Peça as correções mecânicas e de sentido do
+   passo 6, cada uma com a frase, a linha e o motivo. Para as decisões do
+   passo 4, peça as alternativas com o parágrafo inteiro. Para cada
+   afirmação que depende de fonte, o revisor devolve o trecho lido e a
+   página. Quem conduz reconfere a fonte antes de apresentar as opções
+   ao autor ou aplicar a correção:
    - `pdftotext -layout acervo/<chave>-<palavras>.pdf - | less` ou
      `pdfgrep -n "termo" acervo/<chave>-<palavras>.pdf`;
    - na conversa, o trecho e a página da publicação, não a do PDF quando
      diferem (`abnt.md` da skill);
-   - fonte que só um subagente leu não entra sem conferir; sem PDF, diga
-     ao autor e deixe `p. N` no texto;
+   - sem PDF, diga ao autor e deixe `p. N` no texto;
    - a cópia lida tem a linha dela em `acervo/procedencia.tsv` (ADR
      0039): a que o agente baixa entra lá no mesmo passo, com o link de
      onde veio e a data; a que o autor baixa, quem escreve a linha
@@ -595,11 +607,18 @@ da skill `escrita-academica`, o cartucho do capítulo, que a
    implementações), `interfaces-graficas/` e `GLOSSARY.md`. A cadeia do
    mapa é a da passada de corte, passo 3. As contradições se procuram
    também nos outros capítulos e contra os termos do `GLOSSARY.md`.
-3. **Passada 1.** Um subagente por lote, todos na mesma mensagem, com o
-   pedido do cartucho e os caminhos absolutos dos PDFs em
-   `acervo/` do checkout principal. Enquanto rodam, a auditoria
-   lógica. O relatório vai para o arquivo do passo 2, e o resumo, para a
-   conversa.
+3. **Passada 1.** Distribua os lotes em paralelo. Cada lote vai ao
+   `revisor-de-texto` e ao segundo leitor independente do cartucho. Ao
+   conduzir, o Codex abre uma chamada do perfil pela CLI e dá o mesmo
+   lote a um subagente nativo. Cada leitor recebe as afirmações do lote,
+   o pedido do cartucho e os caminhos absolutos dos PDFs em `acervo/`
+   do checkout principal. No JSON do cartucho, devolve por afirmação o
+   veredito, o trecho da fonte com a página e a correção mínima que
+   couber. Se faltar acesso ao PDF, indica qual faltou. Depois do JSON
+   lista o que leu. Enquanto os leitores trabalham, quem conduz faz a
+   auditoria lógica. Depois reconfere os achados no PDF, leva ao autor a
+   divergência que a fonte não decide e grava o relatório no arquivo do
+   passo 2. O resumo vai para a conversa.
 4. **Perguntas socráticas antes das correções.** Salto causal, premissa
    não dita e elo sem apoio não viram frase do agente: cada um vira uma
    pergunta do Modo 4 da `escrita-academica`, uma por mensagem, com o
@@ -639,8 +658,10 @@ da skill `escrita-academica`, o cartucho do capítulo, que a
      "Tarefas").
 6. **Passada 2**, só depois dos commits da primeira, de preferência numa
    sessão nova, que lê o texto e a referência e não o relatório da
-   primeira. A extração se refaz sobre o texto corrigido, com subagentes
-   novos, em `tmp/revisao/<data>-checagem-<capítulo>/passada-2.md`. As
+   primeira. Quem conduz refaz a extração no HEAD corrigido e envia os
+   novos lotes a leitores novos, pelo passo 3, sem o relatório anterior.
+   Registra os vereditos e a auditoria em
+   `tmp/revisao/<data>-checagem-<capítulo>/passada-2.md`. As
    mensagens dos commits da passada 1 servem só para conferir que cada
    correção aprovada está no HEAD. Antes de as correções entrarem no
    `.org`, além das socráticas do passo 4, vêm as perguntas de informação

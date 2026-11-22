@@ -194,6 +194,11 @@ siglas e o glossário (`texto/latex/siglas.tex` e `glossario.tex`)
 inclusive, ou as notas e as figuras do `texto/latex/tcc.tex`. Aqui
 ficam as regras que valem também fora da pasta:
 
+- Para achar problemas, conferir fontes e propor alternativas, o Codex chama
+  pela CLI do Claude o perfil `revisor-de-texto` em Opus com esforço alto.
+  Quando o Claude conduz a revisão em outro modelo ou esforço, delega essas
+  passadas ao mesmo perfil. Quem conduz reconfere as páginas, apresenta as
+  opções ao autor, aplica as decisões e commita o texto aprovado.
 - O texto não aprovado fica na árvore de trabalho do `texto/*.org` no
   checkout principal, e o HEAD é o texto aprovado (ADR 0023). A sessão
   que edita o texto roda no checkout principal, o mesmo do Emacs, uma
