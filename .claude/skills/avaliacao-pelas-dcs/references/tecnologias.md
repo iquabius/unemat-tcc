@@ -112,7 +112,8 @@ guia.
   Component: o código espera o próximo evento e segue em ordem, com a
   espera escrita como `yield*`; a montagem e a propagação ficam as do
   Web Component. A ponte pelo `Stream.fromEventListener` e a limpeza ao
-  sair da tela estão por conferir num protótipo (ADR 0029).
+  sair da tela se testaram no protótipo do Login de 2026-11-10 e ficam a
+  conferir no código da interface (ADR 0029).
   Documentação: effect.website.
 - **React com `useReducer`** (mensagem × re-renderização): o tratador
   despacha uma ação, e um *reducer* puro devolve o estado novo, pela
