@@ -220,6 +220,51 @@ class Travas(Base):
 
 
 class AposEdicao(Base):
+    def test_patch_do_codex_preenche_os_capitulos_da_worktree(self):
+        self.git("commit", "--allow-empty", "-qm", "base")
+        self.git("worktree", "add", "-qb", "tarefa", "wt")
+        wt = self.tmp / "wt"
+        (wt / "bin").mkdir()
+        (wt / "texto").mkdir()
+        for origem in (HOOK, SH, EL, LISTA):
+            shutil.copy(origem, wt / "bin")
+        fora = self.arquivo(CURTO, "texto/intro.org")
+        novo, movido = wt / "texto/intro.org", wt / "texto/modelos.org"
+        nota = wt / "texto/nota.org"
+        for arquivo in (novo, movido, nota):
+            arquivo.write_text(CURTO)
+        atalho = self.tmp / "atalho"
+        atalho.symlink_to(wt / "texto", target_is_directory=True)
+        (wt / "texto/comparacao.org").symlink_to(fora)
+        patch = (f"*** Begin Patch\n*** Add File: intro.org\n+texto\n"
+                 f"*** Update File: antigo.org\n*** Move to: {movido}\n@@\n-a\n+b\n"
+                 f"*** Update File: comparacao.org\n@@\n-a\n+b\n"
+                 f"*** Update File: nota.org\n@@\n-a\n+b\n"
+                 f"*** Update File: {fora}\n@@\n-a\n+b\n*** End Patch")
+        dados = {"cwd": str(atalho), "tool_name": "apply_patch",
+                 "tool_input": {"command": patch}, "hook_event_name": "PostToolUse"}
+        def rodar(resposta):
+            subprocess.run([wt / "bin" / HOOK.name], text=True, check=True,
+                           input=json.dumps({**dados, "tool_response": resposta}),
+                           capture_output=True)
+        rodar("Exit code: 1\nWall time: 0 seconds\nOutput:\npatch failed")
+        self.assertEqual(novo.read_text(), CURTO)
+        rodar("Exit code: 0\nWall time: 0 seconds\nOutput:\n"
+              "Success. Updated the following files:\nA intro.org\nM modelos.org")
+        self.assertEqual(novo.read_text(), PRONTO)
+        self.assertEqual(movido.read_text(), PRONTO)
+        self.assertEqual(fora.read_text(), CURTO)
+        self.assertEqual(nota.read_text(), CURTO)
+
+    def test_evento_de_edicao_incompleto_passa(self):
+        patch = {"tool_name": "apply_patch", "tool_response": "Exit code: 0\n"}
+        for dados in ({}, {**patch, "tool_input": []},
+                      {**patch, "tool_input": {"command": "*** Add File: texto/intro.org"}},
+                      {**patch, "cwd": str(self.tmp), "tool_input": {}}):
+            with self.subTest(dados=dados):
+                r = subprocess.run([HOOK], input=json.dumps(dados), capture_output=True, text=True)
+                self.assertEqual((r.returncode, r.stdout, r.stderr), (0, "", ""))
+
     def hook(self, caminho):
         return subprocess.run([HOOK], input=json.dumps(
             {"tool_input": {"file_path": str(caminho)}}),

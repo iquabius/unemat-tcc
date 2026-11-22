@@ -27,6 +27,14 @@ def chamar(evento, nome, **dados):
 
 
 class HooksCodex(unittest.TestCase):
+    def test_pos_edicao_aceita_patch_fora_dos_capitulos(self):
+        self.assertEqual(comandos("PostToolUse", "Bash"), [])
+        saida = chamar("PostToolUse", "preencher-apos-edicao", tool_name="apply_patch",
+                       cwd=str(RAIZ), tool_input={"command": "*** Add File: nota.md"},
+                       tool_response="Exit code: 0\nWall time: 0 seconds\nOutput:\n"
+                                     "Success. Updated the following files:\nA nota.md")
+        self.assertEqual(saida, "")
+
     def test_conferencia_antes_do_comando_do_codex(self):
         self.assertEqual(comandos("PreToolUse", "apply_patch"), [])
 
