@@ -1,17 +1,17 @@
 # 0021. O modelo de programação é a célula da propagação e da orquestração
 
-2026-11-07, revisto em 2026-11-15 e em 2026-11-20. O leitor do texto
-precisa saber o que a tabela-síntese compara: as tecnologias web se
-escrevem na mesma linguagem, o TypeScript, e diferem no modo de
-coordenar evento, estado e tela. Os três modelos de 2026-10-25 se
-nomeavam só pelo caminho do estado à tela, e o adjetivo enganava no
-outro caminho: o Solid, declarativo na tela, altera o estado por
-*setters* chamados nos *callbacks* dos eventos, como os *frameworks* que
-Bahr (2025, preprint, p. 25) chama de imperativos, e o React com RxJS,
-declarativo nos dois caminhos, não tinha coluna. Nas DCs, a notação é
-"the language itself" (Green e Blackwell 1998, p. 8), e "paradigma" é a
-"imprecise notion" que o modelo de computação torna precisa (Van Roy e
-Haridi 2004, p. xiii).
+2026-11-07, revisto em 2026-11-15, em 2026-11-20 e em 2026-11-21. O
+leitor do texto precisa saber o que a tabela-síntese compara: as
+tecnologias web se escrevem na mesma linguagem, o TypeScript, e diferem
+no modo de coordenar evento, estado e tela. Os três modelos de
+2026-10-25 se nomeavam só pelo caminho do estado à tela, e o adjetivo
+enganava no outro caminho: o Solid, declarativo na tela, altera o
+estado por *setters* chamados nos *callbacks* dos eventos, como os
+*frameworks* que Bahr (2025, preprint, p. 25) chama de imperativos, e o
+React com RxJS, declarativo nos dois caminhos, não tinha coluna. Nas
+DCs, a notação é "the language itself" (Green e Blackwell 1998, p. 8),
+e "paradigma" é a "imprecise notion" que o modelo de computação torna
+precisa (Van Roy e Haridi 2004, p. xiii).
 
 Critérios:
 
@@ -55,7 +55,10 @@ React com derivados no RxJS, em nenhum (acumulação × combinadores). A
 re-renderização e o granular têm o mesmo grau e diferem no tipo: a
 coluna se decide pela releitura do derivado, e a família de sinais
 (`const` contra `createMemo`, `&&` e `.map` contra `<Show>` e `<For>`)
-é o que ela deixa à vista no código (ADR 0049). A marca da leitura (a
+é o que ela deixa à vista no código, na fronteira entre as duas, do
+React ao Solid (ADR 0049); no passo do Web Component ao Lit, o `.map`
+que toma o lugar do laço de `createElement` é sinal da montagem
+(decisão do autor de 2026-11-21). A marca da leitura (a
 chamada, o `.value` ou nenhuma) é traço dentro da célula, efeito da
 linguagem hospedeira, e não o que a define: o Solid, o Angular com
 *signals*, o Vue e o Svelte ficam todos em atribuição × granular
@@ -138,6 +141,14 @@ uma das mudanças do passo (proposta de 2026-11-20); não pede juízo além
 do contraste, mas a análise perderia a resposta entre a propagação e a
 montagem, e a rodada que o corte deixar sem o Lit, que atribui pelo
 lugar (o custo, abaixo), seguiria outra regra (falha o terceiro).
+Em vez de: no passo ao Lit, o `.map` dividido pelo que ele escreve, a
+atualização da lista à propagação e a criação do elemento à montagem
+(proposta de 2026-11-21); daria à propagação a parte dela no laço, mas
+a separação pediria um juízo caso a caso, sem um sinal que a mostre
+(falha o terceiro).
+Em vez de: o `.map` com as duas marcas, a da propagação e a da
+montagem (proposta de 2026-11-21); não escolheria entre as duas, mas
+pediria ao ADR 0017 uma marca nova (decisão do autor de 2026-11-21).
 Em vez de: notação como o que se compara, com três notações (decisão de
 2026-10-06); seguia a letra das DCs, mas fazia uma notação só de
 tecnologias que escrevem a tela com marcas diferentes, e "notação" no
@@ -160,11 +171,13 @@ análise lê nove, todas no núcleo, com a conclusão de cada uma tirada de
 uma implementação, salvo a de atribuição × re-renderização, que tem o
 Lit e o React (ADR 0013); o contraste pede os dois passos, e a rodada
 sem o Lit, se o corte o tirar, atribui só pelo lugar, o que o texto
-declara; "manual", "granular", "sequencial", "por atribuição", "por
-mensagem" e "por acumulação" são nomes do trabalho, e só a *change
-propagation* e "por combinadores" têm fonte, a segunda na interface de
-combinadores das bibliotecas de PR (Mogk 2015, seção 2; Lima 2024,
-p. 28-30); a fronteira
+declara; a parte da propagação manual que a lista do Web Component
+escreve no laço de `createElement` leva só a marca de montagem, a
+mudança que as limitações declaram; "manual", "granular",
+"sequencial", "por atribuição", "por mensagem" e "por acumulação" são
+nomes do trabalho, e só a *change propagation* e "por combinadores"
+têm fonte, a segunda na interface de combinadores das bibliotecas de
+PR (Mogk 2015, seção 2; Lima 2024, p. 28-30); a fronteira
 entre a re-renderização e o granular se decide pela execução, que o
 código não mostra sozinho (ADR 0049); o imperativo descreve o que as implementações escrevem, e
 não tudo o que a plataforma oferece; Van Roy (2009, p. 14) exige que a
