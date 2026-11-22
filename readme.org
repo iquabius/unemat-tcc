@@ -673,7 +673,8 @@
    do =minted=; a linha longa, a listagem nova do filtro e o =minted= do
    texto a
    quebram nos mesmos pontos, salvo nas colunas do par com o vão largo,
-   mais estreitas (com o =:largura=, só a (b)), que podem quebrar em
+   que podem mudar de largura, em geral estreitando (com o =:largura=,
+   só a (b)), e quebrar em
    outro deles (no espaço, antes do ponto e depois do parêntese que
    abre, da vírgula e do =>=, sem partir um nome; escritos
    no filtro e no =\setminted= de =texto/latex/src_code.sty=). O tamanho da
