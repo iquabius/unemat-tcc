@@ -1,8 +1,8 @@
 # Casos raros do merge e da reescrita do ramo principal
 
-Referência. Os passos que o `AGENTS.md` só aponta, porque fazem falta
-uma vez em muitas: o conflito no merge, o ramo que traz commits a mais
-e a reescrita de mensagem no ramo principal.
+Referência. Os passos que `docs/processo/ramo-revisao-e-commits.md` só
+aponta, porque fazem falta uma vez em muitas: o conflito no merge, o ramo que
+traz commits a mais e a reescrita de mensagem no ramo principal.
 
 ## Conflito durante o `--no-ff`
 
@@ -70,7 +70,8 @@ git merge --ff-only "$(git -C .claude/worktrees/<tarefa> rev-parse HEAD)"
 Na sessão que o app abre já dentro da worktree, o `ExitWorktree` não
 faz nada, e o último comando é o `git -C <checkout principal> merge
 --ff-only "$(git rev-parse HEAD)"`, com a ponta lida na própria
-worktree (`AGENTS.md`, passo 1 de "Código: ramo, revisão, merge").
+worktree (`docs/processo/ramo-revisao-e-commits.md`, passo 1 de
+"Código: ramo, revisão, merge").
 
 Se o `git diff` não sair vazio, o cherry-pick pode dar conflito. Da
 seção "Conflito durante o `--no-ff`" vale a receita do
@@ -86,7 +87,8 @@ dele, que a mostra como a mudança sobre o novo pai (conferido em
 e a série reaplicada passa de novo pela `revisao-rigorosa`. Os commits
 reaplicados ganham sha novo sobre outro pai, e a marca de revisão não os
 acompanha
-(`AGENTS.md`, passo 6 de "Código: ramo, revisão, merge", último item).
+(`docs/processo/ramo-revisao-e-commits.md`, passo 6 de "Código: ramo,
+revisão, merge", último item).
 
 ## Reescrita de um commit anterior no ramo principal
 

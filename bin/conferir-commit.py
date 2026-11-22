@@ -98,8 +98,9 @@ merge.
 
 O resto do eixo História da revisao-rigorosa (uma mudança lógica por commit,
 nada que um commit seguinte corrija, a mensagem que explica o porquê)
-não se confere aqui: a recusa por falta da skill o lembra, e o AGENTS.md
-o pede em cada commit.
+não se confere aqui: a recusa por falta da skill o lembra, e
+docs/processo/ramo-revisao-e-commits.md, seção "Commits", o pede em cada
+commit.
 
 Passam sem conferência:
 
@@ -817,13 +818,14 @@ pelos critérios do eixo História da revisao-rigorosa antes de commitar:
 - nada que um commit seguinte corrija: o que corrige um commit do ramo
   entra nele, com --amend no último e --fixup=<sha> nos outros, que o
   ramo condensa antes do merge; commit novo só quando o conserto não
-  corrige um commit só (AGENTS.md, "Código: ramo, revisão, merge");
+  corrige um commit só (docs/processo/ramo-revisao-e-commits.md,
+  "Código: ramo, revisão, merge");
 - a mensagem diz o problema, o porquê desta solução e a alternativa
   recusada, e como foi conferida; não descreve a mudança;
 - sem banner de IA no assunto nem no corpo; a atribuição vai só no
   trailer Co-Authored-By.
-Quando mostrar a mensagem e quando esperar o aprovo: AGENTS.md, seção
-"Commits"."""
+Quando mostrar a mensagem e quando esperar o aprovo:
+docs/processo/ramo-revisao-e-commits.md, seção "Commits"."""
 
 
 def git_saida(dir_, *args, env=None):
@@ -1366,7 +1368,8 @@ def conferir(dados):
         for nome, revisoes in c["mesclados"]:
             if tem_fixup(Path(cwd, c["dir"]), revisoes):
                 problemas.append(f"{nome} traz commit fixup!, squash! ou amend!: condense o "
-                                 "ramo antes de levá-lo ao ramo principal (AGENTS.md, passo 5 "
+                                 "ramo antes de levá-lo ao ramo principal "
+                                 "(docs/processo/ramo-revisao-e-commits.md, passo 5 "
                                  "de \"Código: ramo, revisão, merge\")")
         if not c["cria_commit"]:
             continue

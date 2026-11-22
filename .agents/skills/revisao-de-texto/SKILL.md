@@ -508,8 +508,8 @@ O `montar` faz a exportação do passo 3 a partir do `.org` do grupo; a
 compilação do passo 4 é a da árvore inteira, e os passos 1, 2 e 5 valem
 para cada grupo. O commit por índice temporário não nomeia os arquivos
 (`-- <arquivos>`, passo 5), que levaria os da árvore inteiros: o índice
-já tem só o grupo. A conferência de logo antes do commit (`AGENTS.md`,
-"Commits") é o stderr do `montar`, que diz os ids aplicados em cada
+já tem só o grupo. A conferência de logo antes do commit
+(`docs/processo/ramo-revisao-e-commits.md`, "Commits") é o stderr do `montar`, que diz os ids aplicados em cada
 arquivo: o conteúdo sai do HEAD e dos trechos, e não da árvore, e o que
 mudou nela depois não entra. O `sincronizar` confere que o commit partiu
 do HEAD do `montar`, leva ao índice do checkout o que o commit gravou e
@@ -557,8 +557,8 @@ fim, com o comando da seção "Tarefas" do `AGENTS.md`.
 
 5. A mensagem vai ao autor junto do `git diff`, no mesmo pedido de aprovo: o
    "pode commitar" aprova as duas. Antes, a mensagem proposta, escrita com a
-   skill `mensagem-de-commit`, passa pela conferência de cada fato (`AGENTS.md`,
-   seção "Commits"): a fonte citada por autor e ano contra o `author` e
+   skill `mensagem-de-commit`, passa pela conferência de cada fato
+   (`docs/processo/ramo-revisao-e-commits.md`, seção "Commits"): a fonte citada por autor e ano contra o `author` e
    o `date` do `refs.bib` e contra o `texto/fontes/<chave>.org`, nunca
    contra o corpo da tarefa ou o pedido da sessão, e o assunto relido
    sozinho, como no `git log --oneline`.
