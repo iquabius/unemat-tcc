@@ -34,10 +34,16 @@ uma rodada edita o =spec.md= direto (=interfaces-graficas/AGENTS.md=).
 
 * Teste
 
-  O =conformidade.test.ts= percorre a especificação: cada =it= tem o nome
-  de um cenário do =spec.md=, e =npm run conferir-especificacao= confere
-  a ligação. Ele clica nos botões da grade, digita na barra, tecla Enter
-  e Esc e confere os valores, a barra, a mensagem e a contagem das
-  avaliações, sem esperar tempo; roda com =npm run conformidade --
-  planilha=. As cenas da primeira rodada ficam em =cenas.mts= e as das
-  mudanças, em =cenas/=.
+  O =conformidade.test.ts= passa =cenarios/base.ts= ao
+  =emCadaImplementacao= (=conformidade/tela.ts=), que acrescenta os
+  módulos de =cenarios/= pelas mudanças no nome da pasta. Cada módulo
+  tem a especificação dele em
+  =interfaces-graficas/openspec/specs/planilha/versoes/=, e
+  =npm run conferir-especificacao= confere os requisitos e os =it= de
+  cada módulo contra ela e, pelos nomes dos requisitos e dos cenários, o
+  =spec.md= contra a composição das especificações de =versoes/=, do
+  =base.md= às mudanças na ordem de =versoes/ordem.txt=. O teste clica nos botões da grade, digita na
+  barra, tecla Enter e Esc e confere os valores, a barra, a mensagem e a
+  contagem das avaliações, sem esperar tempo; roda com =npm run
+  conformidade -- planilha=. As cenas da
+  primeira rodada ficam em =cenas.mts= e as das mudanças, em =cenas/=.
