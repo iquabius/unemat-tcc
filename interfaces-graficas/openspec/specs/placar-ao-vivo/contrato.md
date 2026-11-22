@@ -74,8 +74,8 @@ do lote atual: os pontos, de `pontosDoBolao`, e o total, de
   de um palpite escreve o próprio campo, com o número guardado
   (`campo.value = String(gols)`), o palpite da tabela, o alerta, os
   pontos, o total e o painel de detalhe. Com filtro, o tratador do campo
-  (`filtrar`) não escreve na tela: cancela a espera anterior e agenda o
-  pedido. A resposta (`mostrarFiltro`) esconde as linhas fora dela e
+  (`filtrar`) não escreve na tela: cancela a espera e o pedido
+  anteriores e agenda o novo. A resposta (`mostrarFiltro`) esconde as linhas fora dela e
   mostra ou esconde o "Nenhum jogo encontrado."; depois chama sempre o
   `selecionar`, sem jogo quando o selecionado ficou fora do resultado,
   e ele escreve a marca da linha, o "disabled" do "Anterior" e do "Próximo",
@@ -98,8 +98,9 @@ página abre a conexão e o relógio, e a saída fecha os dois.
 
 Com frequência, a lista deve enviar a escolha ao servidor simulado,
 que ajusta o intervalo da conexão existente. Com filtro, o painel deve
-cancelar o envio agendado quando o campo muda de novo ou ao sair.
-O painel aguarda 300 ms antes de pedir o resultado. Os lotes permanecem
+cancelar o envio agendado e o pedido em andamento quando o campo muda
+de novo ou ao sair. O painel aguarda 300 ms antes de pedir o
+resultado, e a resposta chega 500 ms depois do pedido. Os lotes permanecem
 completos para o bolão e para exibir os placares quando o filtro muda.
 
 ## Tela
