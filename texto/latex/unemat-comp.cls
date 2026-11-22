@@ -814,7 +814,8 @@
 % e no meio da altura das linhas. Os dois brasões vão em caixas da largura
 % do mais largo, para o texto ficar no meio da mancha. A altura, 2,4 cm, fica
 % abaixo dos 2,67 cm do brasão da UFRN na capa dela, por escolha do autor,
-% perto da altura das cinco linhas, a 15 pt. O estado, a secretaria e o
+% perto da altura de cinco linhas, a 15 pt; com a secretaria em duas, o bloco
+% de seis linhas fica uns 17 pt mais alto que eles. O estado, a secretaria e o
 % departamento entram só quando o documento os dá.
 %
 % A caixa segue a da capa de Machado (2015), já que o regimento, Anexo II,
