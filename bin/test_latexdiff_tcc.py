@@ -1941,6 +1941,19 @@ class MesmaAlturaNoParLadoALado(MesmaAlturaComESemOLatexdiff):
         self.assertGreater(abas[1][0], direita[0])
 
 
+class MesmaAlturaNoParComOutroTamanho(MesmaAlturaNoParLadoALado):
+    """O par lado a lado com o código em \\scriptsize, pelo
+    \\codigo@tamanho do texto/latex/src_code.sty: o fontsize do
+    \\setminted e o vão do par o seguem, e a (b) começa um algarismo dos
+    números de 6pt (3,10bp, o 0 da DejaVu Sans Mono a 0,86 de 6pt) mais à
+    direita, e não um dos de 8pt do \\footnotesize, de 4,13bp. O \\def, e
+    não o \\renewcommand, compila também com um estilo sem a macro, em
+    que o teste falha pelo deslocamento."""
+
+    PREAMBULO = "\\makeatletter\\def\\codigo@tamanho{\\scriptsize}\\makeatother\n"
+    DESLOCAMENTO = 3.10
+
+
 class MesmaAlturaNoParComLargura(MesmaAlturaNoParLadoALado):
     """A mesma altura no par com a coluna da esquerda estreitada a 12
     caracteres, pouco mais que os 10 do "let a = 1;" (o segundo argumento

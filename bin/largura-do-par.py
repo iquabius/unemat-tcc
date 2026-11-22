@@ -158,7 +158,9 @@ def documento(lista, larguras, pasta):
         "\\newsavebox{\\caixapar}",
         "\\begin{document}",
         "\\makeatletter",
-        "\\settowidth{\\dimen0}{\\footnotesize\\ttfamily 0}",
+        # O caractere no tamanho do código (o \codigo@tamanho do
+        # src_code.sty), como o \ladoalado@larguras o conta.
+        "\\settowidth{\\dimen0}{\\codigo@tamanho\\ttfamily 0}",
         "\\typeout{CARACTERE \\number\\dimen0}",
     ]
     arquivos = {}

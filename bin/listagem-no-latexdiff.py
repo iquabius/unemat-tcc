@@ -267,7 +267,7 @@ PREAMBULO = r"""%DIF LISTAGENS ALTERADAS (bin/listagem-no-latexdiff.py)
 % O tamanho da fonte e a altura das linhas do \setminted global do
 % documento (hoje, o do texto/latex/src_code.sty), para a listagem do
 % filtro, comparada ou sem par, sair como as outras: o minted 3 guarda as
-% opções de fancyvrb do \setminted, como "fontsize={\footnotesize},", em
+% opções de fancyvrb do \setminted, como "fontsize={\codigo@tamanho},", em
 % \minted@fvoptlist@global. A altura das linhas inclui o \vphantom da
 % régua do fundo (bgcolorvphantom, ou backgroundcolorvphantom). As
 % outras ficam de fora porque o fundo, os números e as margens (bgcolor,
