@@ -98,7 +98,8 @@ desestruturam direto, para não perder a leitura (o `splitProps` as
 separa sem perdê-la); a limpeza no `onCleanup`; o
 JSX num dialeto um pouco diferente (`class`, `<Show>`, `<For>`). O
 código veio da cadeia de pares (até 2026-10-30), e a orquestração da
-Busca (`createResource`), que saiu em 2026-11-09, diferia da do React.
+Busca (`createResource`), que saiu do conjunto em 2026-11-09 e do
+código em 2026-11-10, diferia da do React.
 Documentação: docs.solidjs.com.
 
 ## Terceira rodada: as seis implementações novas
