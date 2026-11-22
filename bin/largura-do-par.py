@@ -28,7 +28,9 @@ readme.org diz quanto e por que elas não se medem à parte. O par vem
 pelo rótulo do Código, o #+NAME do bloco ladoalado, onde o :largura vai
 (readme.org, "Duas listagens lado a lado"); sem ele, pelo rótulo da
 coluna (a); sem os dois, pelo capítulo e pela ordem dele. Com --todas,
-imprime também a altura de cada largura medida.
+imprime também a altura de cada largura medida. O par em que uma
+referência cruzada roda na medida, como num título de coluna, ganha um
+aviso: a medida a imprime como ??, e a altura vale para esse texto.
 
 A menor altura não é sempre a melhor escolha: a coluna estreitada além
 da largura natural pode partir as linhas dela nos pontos de quebra do
@@ -75,6 +77,36 @@ TETO_DA_FAIXA = 200
 # seguidos o TeX procurou o documento com um só, e o latexmk recusa a
 # aspa sem par, o % e o ~.
 CAMINHO_DO_INPUT = re.compile(r"[\w./-]+(?: [\w./-]+)*")
+# O documento de medida não tem os rótulos do TCC, e uma referência
+# cruzada que roda no corpo de um par sai como ??, numa largura que não
+# é a do PDF. Cada comando de referência, copiado e redefinido depois do
+# \begin{document}, escreve só no log (o \wlog, e não o terminal, que
+# iria à mensagem de erro da compilação) o par em que rodou, com a
+# estrela quando a tem, e segue como era, também \protected, como os do
+# hyperref, que o \edef de um título deixa sem expandir (o
+# \DeclareRobustCommand o expandiria até o \@ifstar, que não roda num
+# \edef); o que o preâmbulo não define,
+# como o \cref e o \Cref sem o cleveref, passa a imprimir o ??, com a
+# estrela ou sem ela (os dois ramos do \medida@semrotulo são o mesmo: ele
+# só come a estrela que a redefinição lhe repassa), em vez de parar a
+# compilação. Quem decide se a
+# referência roda é o TeX: o comentário, o código (que a roda no
+# $...$ do mathescape do \setminted), o argumento opcional do
+# \linhadocodigo da unemat-comp.cls (que, ausente ou vazio, chama o
+# \ref*) e o que mais a lê. O \eqref, que chama o \ref, diz os dois.
+REFERENCIAS_NO_LOG = r"""\newcommand\medida@aviso[1]{\wlog{REFERENCIA \medida@par\space#1}}%
+\newcommand\medida@semrotulo{\@ifstar\medida@semrotulo@\medida@semrotulo@}%
+\newcommand\medida@semrotulo@[1]{\textbf{??}}%
+\newcommand\medida@referencia[1]{%
+  \expandafter\providecommand\csname #1\endcsname{\medida@semrotulo}%
+  \expandafter\NewCommandCopy\csname medida@#1\expandafter\endcsname\csname #1\endcsname
+  \expandafter\protected\expandafter\def\csname #1\endcsname{%
+    \@ifstar{\medida@aviso{#1*}\csname medida@#1\endcsname*}%
+            {\medida@aviso{#1}\csname medida@#1\endcsname}}}%
+\medida@referencia{ref}\medida@referencia{pageref}\medida@referencia{eqref}%
+\medida@referencia{autoref}\medida@referencia{nameref}%
+\medida@referencia{cref}\medida@referencia{Cref}%
+\def\medida@par{}%"""
 
 
 class Codigo(NamedTuple):
@@ -175,6 +207,7 @@ def documento(lista, larguras, pasta):
         "\\newsavebox{\\caixapar}",
         "\\begin{document}",
         "\\makeatletter",
+        REFERENCIAS_NO_LOG,
         # O caractere no tamanho do código (o \codigo@tamanho do
         # src_code.sty), como o \ladoalado@larguras o conta.
         "\\settowidth{\\dimen0}{\\codigo@tamanho\\ttfamily 0}",
@@ -196,6 +229,7 @@ def documento(lista, larguras, pasta):
         digitos, largura = par.digitos, par.largura
         escrita = {largura} if largura and largura <= TETO_DA_FAIXA else set()
         tentativas = [None, *sorted(set(larguras) | escrita)]
+        partes.append(f"\\def\\medida@par{{p{p}}}%")
         for k in tentativas:
             opcao = "" if k is None else f"[{k}]"
             # Com as colunas iguais, a largura da (a) sem a folga do fundo,
@@ -239,8 +273,9 @@ def pontos(valor):
 
 def medidas(log):
     """Do log: a largura de um caractere e a da coluna (a) com as colunas
-    iguais por par, as duas em sp, e as alturas por par, em pontos
-    ({largura ou 0: altura})."""
+    iguais por par, as duas em sp, as alturas por par, em pontos
+    ({largura ou 0: altura}), e as referências que rodaram em cada par,
+    sem repetir, na ordem do log ({par: [nome, ...]})."""
     caractere = re.search(r"^CARACTERE (\d+)$", log, re.M)
     if not caractere:
         sys.exit("largura-do-par: o log da compilação não traz a medida do caractere")
@@ -248,7 +283,11 @@ def medidas(log):
     alturas = {}
     for rotulo, k, altura in re.findall(r"^MEDIDA (\S+) (\d+) (\S+)$", log, re.M):
         alturas.setdefault(rotulo, {})[int(k)] = pontos(altura)
-    return int(caractere.group(1)), iguais, alturas
+    referencias = {}
+    for rotulo, nome in re.findall(r"^REFERENCIA (\S+) (\S+)$", log, re.M):
+        referencias.setdefault(rotulo, {})[nome] = None
+    return (int(caractere.group(1)), iguais, alturas,
+            {r: list(nomes) for r, nomes in referencias.items()})
 
 
 def menores(alturas):
@@ -270,7 +309,8 @@ def menores(alturas):
     return menor, sequencias
 
 
-def relatorio(lista, caractere, iguais, alturas, larguras, todas=False, passo=1):
+def relatorio(lista, caractere, iguais, alturas, referencias, larguras, todas=False,
+              passo=1):
     linhas = []
     for p, par in enumerate(lista):
         # O log nomeia o par pela ordem na lista (documento()).
@@ -306,6 +346,9 @@ def relatorio(lista, caractere, iguais, alturas, larguras, todas=False, passo=1)
             linhas.append(f"  não cabem: a partir de :largura {min(fora)}")
         if todas:
             linhas.append("  " + " ".join(f"{k}:{v:.0f}" for k, v in sorted(h.items()) if k))
+        if nomes := referencias.get(f"p{p}"):
+            linhas.append("  aviso: a medida, sem os rótulos do TCC, imprime como ?? o que"
+                          " rodou de " + ", ".join(f"\\{n}" for n in nomes))
     return "\n".join(linhas)
 
 
@@ -359,8 +402,7 @@ def main():
     if not lista:
         sys.exit("largura-do-par: nenhum ladoalado nos capítulos")
     larguras = list(range(a.de, a.ate + 1, a.passo))
-    caractere, iguais, alturas = medidas(compilar(lista, larguras))
-    print(relatorio(lista, caractere, iguais, alturas, larguras, a.todas, a.passo))
+    print(relatorio(lista, *medidas(compilar(lista, larguras)), larguras, a.todas, a.passo))
 
 
 if __name__ == "__main__":

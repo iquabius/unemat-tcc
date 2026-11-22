@@ -404,10 +404,20 @@
    mais. Só se perdem as larguras em que a (b), com o vão estreito,
    ficaria com no máximo essa diferença para o código, e o script não as
    mede à parte com o vão estreito (decisão do autor de 2026-11-21);
-   =--todas= mostra a altura de cada largura medida. A coluna estreitada
-   além da largura natural parte nos pontos de quebra do =\setminted= as
-   linhas mais longas que ela, e o trecho sem ponto de quebra passa da
-   beira; a escolha entre a altura e a leitura é do autor.
+   =--todas= mostra a altura de cada largura medida. O par em que o
+   =\ref=, o =\pageref=, o =\eqref=, o =\autoref=, o =\nameref=, o
+   =\cref= ou o =\Cref= roda na medida, com a estrela ou sem ela, ganha
+   um aviso com os que rodaram: a medida, sem os rótulos do TCC, imprime
+   o =??= no lugar da referência. Quem diz se o comando roda é o próprio
+   TeX, pelo log do documento de medida, que redefine os sete: o
+   comando num título de coluna roda, e também o do =$...$= de um
+   comentário do código, pelo =mathescape= do =\setminted=; o
+   =\linhadocodigo= sem o argumento opcional, ou com ele vazio, chama o
+   =\ref*=; e o =\cref= e o =\Cref=, sem o cleveref no preâmbulo,
+   imprimem o =??= sem parar a compilação. A coluna estreitada além da
+   largura natural parte nos pontos de quebra do =\setminted= as linhas
+   mais longas que ela, e o trecho sem ponto de quebra passa da beira; a
+   escolha entre a altura e a leitura é do autor.
 
 *** Citar uma linha da listagem
 

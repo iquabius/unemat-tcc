@@ -186,6 +186,16 @@ class Documento(unittest.TestCase):
         # lista do Código.
         self.assertEqual(doc.count("\\begin{listing}[H]\n\\begin{lrbox}"), 4)
 
+    def test_referencias_redefinidas_depois_do_preambulo_e_antes_do_par(self):
+        # Depois do \begin{document}, onde o hyperref já definiu as dele,
+        # e com o par nomeado antes da primeira medida.
+        doc, _ = largura.documento(list(largura.pares(PAR % "")) * 2, [30], "/tmp/x")
+        inicio = doc.index("\\begin{document}")
+        self.assertLess(inicio, doc.index("\\medida@referencia{ref}"))
+        for p in (0, 1):
+            self.assertLess(doc.index(f"\\def\\medida@par{{p{p}}}%"),
+                            doc.index(f"\\typeout{{IGUAIS p{p}"))
+
     def test_largura_que_nao_cabe_salta_a_medida(self):
         # Cada medida vai dentro do \ifdim que confere a (b), e o corpo do
         # par, num arquivo, para o salto pular só o \input.
@@ -227,6 +237,12 @@ class Documento(unittest.TestCase):
         self.assertEqual(arquivos["par0.tex"].count("\\begin{minted}[]{typescript}\n"), 2)
 
 
+def blocos_do_relatorio(saida):
+    """O relatório por par, {rótulo sem o "code:": as linhas de baixo}, no
+    par de rótulo code:<nome>."""
+    return dict(b.split("\n", 1) for b in ("\n" + saida).split("\ncode:")[1:])
+
+
 LOG = """CARACTERE 327680
 IGUAIS p0 13107200
 MEDIDA p0 0 255.4pt
@@ -240,15 +256,28 @@ MEDIDA p0 36 226.0pt
 
 class Medidas(unittest.TestCase):
     def test_le_o_log(self):
-        caractere, iguais, alturas = largura.medidas(LOG)
+        caractere, iguais, alturas, referencias = largura.medidas(LOG)
         # 5pt e 200pt, em sp.
         self.assertEqual(caractere, 327680)
         self.assertEqual(iguais, {"p0": 13107200})
         self.assertEqual(alturas["p0"][0], 255.4)
         self.assertEqual(alturas["p0"][34], 211.5)
+        self.assertEqual(referencias, {})
+
+    def test_referencias_do_log_sem_repetir_na_ordem(self):
+        # O par se mede em cada largura, e a referência volta ao log a
+        # cada medida.
+        log = LOG + "REFERENCIA p0 ref*\nREFERENCIA p0 cref\nREFERENCIA p0 ref*\n"
+        *_, referencias = largura.medidas(log)
+        self.assertEqual(referencias, {"p0": ["ref*", "cref"]})
+        texto = largura.relatorio(list(largura.pares(PAR % "")), *largura.medidas(log), [30])
+        self.assertIn("  aviso: a medida, sem os rótulos do TCC, imprime como ?? o que"
+                      " rodou de \\ref*, \\cref", texto)
+        texto = largura.relatorio(list(largura.pares(PAR % "")), *largura.medidas(LOG), [30])
+        self.assertNotIn("aviso:", texto)
 
     def test_mais_alta_entre_duas_menores_separa_as_sequencias(self):
-        _, _, alturas = largura.medidas(LOG)
+        _, _, alturas, _ = largura.medidas(LOG)
         self.assertEqual(largura.menores(alturas["p0"]),
                          (211.5, [(32, 32), (34, 34)]))
 
@@ -413,6 +442,69 @@ class ComOLatex(unittest.TestCase):
         log = (self.tmp / "codigo.log").read_text(encoding="utf-8", errors="replace")
         altura = float(log.split("ALTURA ")[1].split("pt")[0])
         self.assertAlmostEqual(medida, altura, delta=0.5)
+
+    def test_referencia_que_o_tex_le_ganha_o_aviso(self):
+        # Um par por título, numa compilação só. O \cref, sem o cleveref
+        # no preâmbulo, não para a compilação, nem com a estrela, que não
+        # imprime o rótulo; o \linhadocodigo sem o opcional, com ele vazio
+        # ou só com um comentário chama o \ref*, e com o texto, não; o
+        # \ref no $...$ de um comentário do código roda, pelo mathescape
+        # do \setminted, e num comentário do título e num verbatim entre
+        # as colunas, o TeX não o lê; o \edef do título não expande o
+        # \ref, que roda depois, quando o título se imprime.
+        segunda = "\\colunadecodigo[code:carrinho-copia]"
+        rotulo = "code:x" + " palavra" * 30
+        casos = {
+            "ref": ("{Classe}", "{Classe do \\ref{code:x}}", "\\ref"),
+            "edef": ("{Classe}", "{\\edef\\titulo{\\ref{code:x}}Classe do \\titulo}", "\\ref"),
+            "cref": ("{Classe}", "{Classe da \\cref{%s}}" % rotulo, "\\cref"),
+            "cref*": ("{Classe}", "{Classe da \\cref*{%s}}" % rotulo, "\\cref*"),
+            "Cref": ("{Classe}", "{Classe da \\Cref{code:x}}", "\\Cref"),
+            "mathescape": ("itens: number[] = [];", "itens: number[] = []; // $\\ref{code:x}$",
+                           "\\ref"),
+            "pageref": ("{Classe}", "{Classe da \\pageref{x}}", "\\pageref"),
+            "eqref": ("{Classe}", "{Classe da \\eqref{x}}", "\\eqref, \\ref"),
+            "autoref": ("{Classe}", "{Classe da \\autoref{x}}", "\\autoref"),
+            "nameref": ("{Classe}", "{Classe da \\nameref{x}}", "\\nameref"),
+            "linha": ("{Classe}", "{\\linhadocodigo{code:x}{3}}", "\\ref*"),
+            "vazio": ("{Classe}", "{\\linhadocodigo[]{code:x}{3}}", "\\ref*"),
+            "comentado": ("{Classe}", "{\\linhadocodigo[% c\n]{code:x}{3}}", "\\ref*"),
+            "texto": ("{Classe}", "{\\linhadocodigo [linha]{code:x}{3}}", None),
+            "comentario": ("{Classe}", "{Classe % \\ref{x}\n}", None),
+            "verbatim": (segunda, "\\begin{verbatim}\n\\ref{x}\n\\end{verbatim}\n" + segunda,
+                         None),
+        }
+        capitulo = self.tmp / "capitulo.tex"
+        capitulo.write_text("".join(
+            (PAR % "").replace("code:carrinhos", f"code:{nome}").replace(velho, novo)
+            for nome, (velho, novo, _) in casos.items()), encoding="utf-8")
+        r = subprocess.run([sys.executable, str(SCRIPT), "--de", "20", "--ate", "20",
+                            str(capitulo)], capture_output=True, text=True)
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        blocos = blocos_do_relatorio(r.stdout)
+        for nome, (*_, aviso) in casos.items():
+            with self.subTest(nome=nome):
+                if aviso:
+                    self.assertIn("  aviso: a medida, sem os rótulos do TCC, imprime como ??"
+                                  f" o que rodou de {aviso}", blocos[nome].splitlines())
+                else:
+                    self.assertNotIn("aviso:", blocos[nome])
+        # O rótulo longo, impresso como texto depois do ??, quebraria o
+        # título em mais linhas.
+        self.assertEqual(blocos["cref*"].split("iguais:")[1].split("\n")[0],
+                         blocos["cref"].split("iguais:")[1].split("\n")[0])
+
+    def test_compilacao_que_falha_nao_traz_as_referencias(self):
+        # As referências vão só ao log, e não ao terminal, cujo fim vai à
+        # mensagem de erro.
+        capitulo = self.tmp / "capitulo.tex"
+        capitulo.write_text((PAR % "").replace("{Classe}", "{Classe do \\ref{x} \\naoexiste}"),
+                            encoding="utf-8")
+        r = subprocess.run([sys.executable, str(SCRIPT), "--de", "20", "--ate", "20",
+                            str(capitulo)], capture_output=True, text=True)
+        self.assertNotEqual(r.returncode, 0)
+        self.assertIn("a compilação falhou", r.stderr)
+        self.assertNotIn("REFERENCIA", r.stderr)
 
     def test_largura_que_so_cabe_no_vao_estreito_nao_cabe(self):
         # Na mancha de 455pt, com caracteres de 5,18pt, a (b) ainda tem
