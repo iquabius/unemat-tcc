@@ -1,0 +1,2 @@
+# A raiz e as instruções de interfaces-graficas/ juntas ultrapassam 100 KiB.
+project_doc_max_bytes = 196608

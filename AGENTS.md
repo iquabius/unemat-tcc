@@ -11,6 +11,10 @@ fonte ou título de uma tarefa), rastreado no git (`git log -S`) e no
 glossário, mas nascera do título que um agente deu a uma tarefa, e o
 autor escolheu outro nome.
 
+Ao começar o trabalho pela raiz, leia as instruções da pasta em que
+vai trabalhar: `texto/AGENTS.md`, `docs/AGENTS.md` ou
+`interfaces-graficas/AGENTS.md`.
+
 ## Onde cada coisa vive
 
 | O quê | Onde | Regra |
