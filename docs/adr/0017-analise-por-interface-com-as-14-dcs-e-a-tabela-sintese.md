@@ -147,8 +147,9 @@ exigências, e a posição que some seria escolha do avaliador (falha o
 primeiro).
 Em vez de: a tabela por exigência só com as exigências de duas
 interfaces ou mais; toda linha separaria a posição da interface, mas a
-síntese perderia o estado compartilhado, que o mapa por interface de
-`docs/exigencias-de-coordenacao.md` dá só à Planilha (falha o quarto).
+síntese perderia a ação que espera a tela atualizar e a sequência de
+eventos do ponteiro, que o mapa por interface de
+`docs/exigencias-de-coordenacao.md` dá só ao Contador (falha o quarto).
 Em vez de: uma seção por DC, com a interface de cada DC fixada antes da
 análise (versão de 2026-10-14, tcc-7jc) ou com todas as interfaces; o
 texto ficaria curto, ou a conclusão de cada DC num lugar só, mas a seção
