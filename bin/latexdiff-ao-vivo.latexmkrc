@@ -19,11 +19,12 @@
 # A passada sem erro é a que escreve "Output written on" no .log e não
 # tem linha de erro do TeX ("! "): com -halt-on-error, a que para deixa o
 # PDF da passada anterior no Evince. A passada em que o vão de um par
-# lado a lado é menor que o que a listagem do filtro na coluna (b) pede
-# (o par sem a marca do vão largo no .aux, ou com a de outra
-# compilação), que o texto/latex/src_code.sty avisa no .log ("vao largo
-# na passada seguinte"), também não vai: nela, os números da (b) cobrem
-# a (a), e a passada seguinte, que o .aux mudado pede, os afasta. O
+# lado a lado é menor que o que a listagem do filtro na coluna (b) pede,
+# com a (b) que cabe com o vão pedido, que o texto/latex/src_code.sty
+# avisa no .log ("vao largo
+# na passada seguinte"), também não vai: nela, os números da (b) têm
+# menos vão do que pedem, e a passada seguinte, que o .aux mudado pede,
+# lê a marca nova do vão largo. O
 # .synctex.gz vai antes do PDF, porque o Evince o relê quando o PDF
 # muda, e sem ele o PDF da passada
 # não vai, para o SyncTeX não usar o .synctex.gz de outro PDF; o PDF vai

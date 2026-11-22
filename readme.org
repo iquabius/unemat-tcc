@@ -388,8 +388,9 @@
    elas a largura natural de cada coluna (a da maior linha, em
    caracteres), a altura com as colunas iguais e a do =:largura= que o
    par já tem, quando ele não passa de 200 e cabe pela conta do medidor,
-   a do vão largo com os algarismos da exportação, que contam as duas
-   colunas, e não os da marca, que contam os números de antes da (b):
+   a do vão largo com os algarismos da exportação, que contam os números
+   de depois das duas colunas, e não os da marca, que contam os de antes
+   e os de depois da (b):
    ela pode recusar uma largura que o PDF do latexdiff aceita ou aceitar
    uma que ele recusa. Diz também quando nenhuma largura da faixa fica
    abaixo das colunas iguais, quando nenhuma cabe e a partir de que
@@ -551,10 +552,11 @@
    A cada compilação que dá PDF depois de uma compilação sem erro, desde
    a partida ou desde a última troca da BASE (abaixo), o Evince aberto
    vai sozinho (pedido pelo =bin/latexdiff-ao-vivo.latexmkrc= ao copiar
-   o primeiro PDF de passada do LuaLaTeX que ele publica ou, se ele não o pede, pelo
-   script ao fim da compilação) até a primeira linha acrescentada ao =.tex= do
-   =latexdiff= desde a última compilação sem erro (a marca de um trecho
-   apagado também pode ser linha acrescentada) e a destaca: o script compila
+   o primeiro PDF de passada do LuaLaTeX que ele publica ou, se ele não
+   o pede, pelo script ao fim da compilação) até a primeira linha
+   acrescentada ao =.tex= do =latexdiff= desde a última compilação sem
+   erro (a marca de um trecho apagado também pode ser linha
+   acrescentada) e a destaca: o script compila
    com SyncTeX, acha essa linha e a passa ao Evince pelo D-Bus
    (=SyncView=, com o =gdbus=); sem linha acrescentada, o Evince fica
    onde está. O salto não vai às
@@ -683,10 +685,12 @@
    ilustração nova toma a mesma altura que sem o =latexdiff=, com a
    legenda e a fonte nos mesmos lugares, salvo a listagem do par com o
    vão largo, que pode quebrar mais e descer a fonte: a moldura e a aba
-   flutuam por cima, e a da listagem fica no lugar do fundo e da borda do =minted=;
-   a linha longa, a listagem nova do filtro e o =minted= do texto a
+   flutuam por cima, e a da listagem fica no lugar do fundo e da borda
+   do =minted=; a linha longa, a listagem nova do filtro e o =minted= do
+   texto a
    quebram nos mesmos pontos, salvo nas colunas do par com o vão largo,
-   mais estreitas (com o =:largura=, só a (b)), que podem quebrar em
+   que podem mudar de largura, em geral estreitando (com o =:largura=,
+   só a (b)), e quebrar em
    outro deles (no espaço, antes do ponto e depois do parêntese que
    abre, da vírgula e do =>=, sem partir um nome; escritos
    no filtro e no =\setminted= de =texto/latex/src_code.sty=). O tamanho da
@@ -856,11 +860,13 @@
    LuaLaTeX que termina sem erro é copiado para =latexdiff-ao-vivo.pdf=
    (o =bin/latexdiff-ao-vivo.latexmkrc=), que pula a passada em que o vão
    de um par lado a lado é menor que o que a listagem do filtro na
-   coluna (b) pede (o par sem a marca do vão largo no =.aux=, ou com a
-   de outra compilação), que o =texto/latex/src_code.sty= avisa no
-   =.log= e em que os números da (b) cobririam a (a); um =.org= que não
-   exporta ou um =refs.bib= quebrado deixam no Evince o último PDF bom, e a correção
-   recompila sozinha (testado em 2026-09-29); quando a falha vem depois
+   coluna (b) pede, com a (b) que cabe com o vão pedido, que o
+   =texto/latex/src_code.sty= avisa no
+   =.log= e em que os números da (b) teriam menos vão do que pedem; um
+   =.org= que não
+   exporta ou um =refs.bib= quebrado deixam no Evince o último PDF bom, e
+   a correção recompila sozinha (testado em 2026-09-29); quando a falha
+   vem depois
    de uma passada, o PDF bom volta de =ao-vivo/bom-guardado/=. A
    instância parada no meio da compilação (Ctrl-C, =timeout= ou o =pkill=
    do cabeçalho do script) põe de volta em =latexdiff-ao-vivo.pdf=, ao

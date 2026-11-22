@@ -208,7 +208,8 @@
 % da coluna dos números dela (#1), que contam os algarismos dos números
 % de antes e dos de depois. Ela refaz as larguras com esses zeros e as
 % compara com as do par: se o vão do par é menor que o que ela pede (o
-% par sem a marca, ou com a de outra compilação), ela avisa, e o
+% que pode acontecer no par sem a marca, ou com a de outra compilação) e
+% a (b) cabe com o vão pedido, ela avisa, e o
 % bin/latexdiff-ao-vivo.latexmkrc não publica esta passada, que a
 % seguinte, com a marca nova no .aux, refaz; se a (b) não cabe com o vão
 % que ela pede, o :largura para a compilação.
@@ -236,15 +237,25 @@
       \fi
     \endgroup
   \fi\fi}
-% A marca do .aux guarda os zeros mais largos do par: a (b) que vira
-% outra linguagem tem duas listagens do filtro, a apagada e a nova, e a
-% de mais algarismos pede o vão.
+% Das marcas que o .aux tem para o par, o par fica com os zeros de mais
+% algarismos: a (b) que vira outra linguagem tem duas listagens do
+% filtro, a apagada e a nova, e a de mais algarismos pede o vão. Os
+% zeros se comparam pela conta, e não pela largura de uma caixa. A conta
+% é o \tl_count:n e o \tl_count:c do expl3, com um
+% nome que o código fora do \ExplSyntaxOn alcança, onde o _ e o : não
+% são letras: \ladoalado@quantos conta os zeros dados, e o
+% \ladoalado@quantosnomacro, os do macro de nome dado.
+\ExplSyntaxOn
+\cs_new_eq:NN \ladoalado@quantos \tl_count:n
+\cs_new_eq:NN \ladoalado@quantosnomacro \tl_count:c
+\ExplSyntaxOff
 \newcommand{\ladoalado@marcado}[2]{%
   \@ifundefined{ladoalado@largo@#1}%
     {\global\@namedef{ladoalado@largo@#1}{#2}}%
-    {\setbox\z@\hbox{\csname ladoalado@largo@#1\endcsname}%
-     \setbox\tw@\hbox{#2}%
-     \ifdim\wd\tw@>\wd\z@\global\@namedef{ladoalado@largo@#1}{#2}\fi}}
+    {\ifnum\ladoalado@quantos{#2}>%
+       \ladoalado@quantosnomacro{ladoalado@largo@#1}\relax
+       \global\@namedef{ladoalado@largo@#1}{#2}%
+     \fi}}
 % O .aux abre com uma definição vazia da marca, para um estilo anterior,
 % sem ela, ler o .aux que este deixou (o PDF ao vivo reusa a pasta da
 % compilação), como o hyperref faz com os comandos dele.
@@ -293,16 +304,17 @@
   \fi}
 % O ! do segundo argumento o quer colado ao primeiro, como a exportação o
 % escreve: sem ele, o [ do começo do corpo, depois da quebra de linha,
-% viraria a largura.
-\NewDocumentEnvironment{ladoalado}{O{2}!o}{%
+% viraria a largura. O segundo argumento que não vem fica vazio, que o
+% \ladoalado@larguras lê como as colunas iguais.
+\NewDocumentEnvironment{ladoalado}{O{2}!O{}}{%
   \stepcounter{ladoalado}%
   \ladoalado@dentrotrue
   \setlength{\ladoalado@total}{\linewidth}%
   \def\ladoalado@algarismos{#1}%
-  \IfNoValueTF{#2}{\def\ladoalado@caracteres{}}{\def\ladoalado@caracteres{#2}}%
+  \def\ladoalado@caracteres{#2}%
   \@ifundefined{ladoalado@largo@\theladoalado}%
     {\ladoalado@largofalse}{\ladoalado@largotrue}%
-  \IfNoValueTF{#2}{\ladoalado@larguras{#1}{}}{\ladoalado@larguras{#1}{#2}}%
+  \ladoalado@larguras{#1}{#2}%
   % O :largura que não cabe com a marca, que o .aux pode guardar de
   % outro par, depois de um par entrar antes deste, ou de outra
   % compilação, fica com o vão estreito, com um aviso, para a compilação
@@ -313,12 +325,20 @@
     \PackageWarning{src_code}{A coluna (b) do par \theladoalado\space nao
       cabe com o vao largo; o par fica com o estreito}%
     \ladoalado@largofalse
-    \IfNoValueTF{#2}{\ladoalado@larguras{#1}{}}{\ladoalado@larguras{#1}{#2}}%
+    \ladoalado@larguras{#1}{#2}%
   \fi\fi
+  % Sem o :largura, só a linha que não passa do vão e das duas molduras
+  % deixa a (b) sem largura, e o erro não fala do :largura.
   \ifdim\ladoalado@colb>\ladoalado@moldura\else
-    \PackageError{src_code}{O :largura #2 nao deixa largura a coluna (b)}%
-      {A coluna (a) tem #2 caracteres, e a (b) fica sem largura para o
-       codigo. Diminua o :largura do bloco ladoalado no Org.}%
+    \ifx\relax#2\relax
+      \PackageError{src_code}{A linha do par \theladoalado\space nao cabe
+        as duas colunas}%
+        {A linha nao passa do vao e das duas molduras do par.}%
+    \else
+      \PackageError{src_code}{O :largura #2 nao deixa largura a coluna (b)}%
+        {A coluna (a) tem #2 caracteres, e a (b) fica sem largura para o
+         codigo. Diminua o :largura do bloco ladoalado no Org.}%
+    \fi
   \fi
   \setcounter{colunadecodigo}{0}%
   \par\noindent\ignorespaces}{%
