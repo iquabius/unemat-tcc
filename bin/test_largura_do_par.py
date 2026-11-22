@@ -334,6 +334,14 @@ class Faixa(unittest.TestCase):
                     largura.compilar([], [30])
                 self.assertIn("pode não o ler", str(saida.exception))
 
+    def test_espaco_so_entre_dois_caracteres_do_caminho(self):
+        # O espaço sozinho no meio passa; no começo, no fim ou dobrado,
+        # não.
+        for caminho, passa in (("/tmp/a b/.cache", True), (" /tmp/.cache", False),
+                               ("/tmp/.cache ", False), ("/tmp/a  b", False)):
+            with self.subTest(caminho=caminho):
+                self.assertEqual(bool(largura.CAMINHO_DO_INPUT.fullmatch(caminho)), passa)
+
     def test_caminho_com_espaco_e_acento_passa_da_conferencia(self):
         # O caminho com eles chega à procura do latexmk.
         for pasta in ("/tmp/a b", "/tmp/ação_1.x-2"):

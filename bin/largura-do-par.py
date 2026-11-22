@@ -70,11 +70,11 @@ FIM_DO_STDERR = 1000
 TETO_DA_FAIXA = 200
 # O caminho da pasta temporária, que vai no \input do corpo de cada par,
 # só com os alfanuméricos do \w do Python, de qualquer escrita, o _, o .,
-# o -, a / e o espaço sozinho. No caminho, compilaram o espaço, o ç e o
-# ã; com o #, a compilação falhou, com dois espaços seguidos o TeX
-# procurou o documento com um só, e o latexmk recusa a aspa sem par, o %
-# e o ~.
-CAMINHO_DO_INPUT = re.compile(r"(?:[\w./-]| (?! ))+")
+# o -, a / e o espaço sozinho entre dois deles. No caminho, compilaram o
+# espaço, o ç e o ã; com o #, a compilação falhou, com dois espaços
+# seguidos o TeX procurou o documento com um só, e o latexmk recusa a
+# aspa sem par, o % e o ~.
+CAMINHO_DO_INPUT = re.compile(r"[\w./-]+(?: [\w./-]+)*")
 
 
 class Codigo(NamedTuple):
