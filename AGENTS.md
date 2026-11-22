@@ -521,11 +521,13 @@ leia a nota e rode o comando de novo.
 
 No Codex Desktop, a configuração dos hooks do projeto vem do
 `.codex/hooks.json` do checkout principal, inclusive nas sessões
-abertas numa worktree. Os comandos desse arquivo procuram os scripts
-em `bin/` no checkout da sessão. Antes de commitar pelo Codex numa
-worktree cujo ramo antecede a adoção desses hooks, atualize o ramo com
-a versão do ramo principal que traz os scripts compatíveis. Para testar
-uma configuração de ramo antes do merge, abra um clone local descartável
+abertas numa worktree. Cada comando confere se o registro do HEAD da
+worktree contém o caminho do seu script e, nesse caso, executa a cópia
+em `bin/` da própria worktree. Uma revisão anterior à adoção dos hooks
+continua acessível. Se o ramo registrava apenas o lembrete das notas,
+ele continua recebendo esse lembrete. A atualização do ramo traz as
+demais conferências. Para testar uma configuração antes do merge, abra
+um clone local descartável
 com esse ramo no checkout principal. Revise e aprove no cliente os
 comandos de hook novos ou alterados. A aprovação dos hooks é local a
 quem usa o projeto.

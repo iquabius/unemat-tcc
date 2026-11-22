@@ -6,12 +6,12 @@
         "hooks": [
           {
             "type": "command",
-            "command": "python3 \"$(git rev-parse --show-toplevel)/bin/notas-antes-do-git.py\" || true",
+            "command": "script=bin/notas-antes-do-git.py; if git grep -qF \"$script\" HEAD -- ':(top,literal).codex/hooks.json'; then python3 \"$(git rev-parse --show-toplevel)/$script\" || true; fi",
             "timeout": 10
           },
           {
             "type": "command",
-            "command": "python3 \"$(git rev-parse --show-toplevel)/bin/conferir-commit.py\"",
+            "command": "script=bin/conferir-commit.py; if git grep -qF \"$script\" HEAD -- ':(top,literal).codex/hooks.json'; then exec python3 \"$(git rev-parse --show-toplevel)/$script\"; fi",
             "timeout": 10
           }
         ]
@@ -23,7 +23,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "python3 \"$(git rev-parse --show-toplevel)/bin/preencher-apos-edicao.py\"",
+            "command": "script=bin/preencher-apos-edicao.py; if git grep -qF \"$script\" HEAD -- ':(top,literal).codex/hooks.json'; then exec python3 \"$(git rev-parse --show-toplevel)/$script\"; fi",
             "timeout": 30
           }
         ]
@@ -34,7 +34,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "python3 \"$(git rev-parse --show-toplevel)/bin/lembrete-do-chat.py\"",
+            "command": "script=bin/lembrete-do-chat.py; if git grep -qF \"$script\" HEAD -- ':(top,literal).codex/hooks.json'; then exec python3 \"$(git rev-parse --show-toplevel)/$script\"; fi",
             "timeout": 10
           }
         ]
@@ -45,7 +45,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "python3 \"$(git rev-parse --show-toplevel)/bin/conferir-fechamento.py\"",
+            "command": "script=bin/conferir-fechamento.py; if git grep -qF \"$script\" HEAD -- ':(top,literal).codex/hooks.json'; then exec python3 \"$(git rev-parse --show-toplevel)/$script\"; fi",
             "timeout": 45
           }
         ]

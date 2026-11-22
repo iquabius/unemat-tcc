@@ -5,6 +5,7 @@
 import json
 import re
 import subprocess
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -27,6 +28,37 @@ def chamar(evento, nome, **dados):
 
 
 class HooksCodex(unittest.TestCase):
+    def test_apenas_os_hooks_registrados_no_head_da_worktree_rodam(self):
+        with tempfile.TemporaryDirectory() as pasta:
+            principal = Path(pasta) / "principal"
+            antiga = Path(pasta) / "ramo antigo"
+            subprocess.run(["git", "init", "-q", str(principal)], check=True)
+            git = ["git", "-C", str(principal), "-c", "user.name=Teste",
+                   "-c", "user.email=teste@localhost", "-c", "core.hooksPath=/dev/null"]
+            (principal / ".codex").mkdir()
+            (principal / "bin").mkdir()
+            registro = principal / ".codex/hooks.json"
+            registro.write_text('{"hooks":{}}')
+            # Este script já existia para o Claude antes da adoção no Codex.
+            antigo = principal / "bin/conferir-commit.py"
+            antigo.write_text("raise SystemExit(2)")
+            subprocess.run([*git, "add", "."], check=True)
+            subprocess.run([*git, "commit", "-qm", "Antes dos hooks do Codex"], check=True)
+            subprocess.run([*git, "worktree", "add", "-q", "--detach", str(antiga)], check=True)
+            registro.write_bytes((RAIZ / ".codex/hooks.json").read_bytes())
+            subprocess.run([*git, "commit", "-qam", "Registra os hooks do Desktop"], check=True)
+            for evento, ferramenta in (("UserPromptSubmit", ""), ("PreToolUse", "Bash"),
+                                       ("PostToolUse", "apply_patch"), ("Stop", "")):
+                for comando in comandos(evento, ferramenta):
+                    with self.subTest(evento=evento, comando=comando):
+                        p = subprocess.run(comando, shell=True, cwd=antiga / "bin", input="{}",
+                                           capture_output=True, text=True)
+                        self.assertEqual((p.returncode, p.stdout, p.stderr), (0, "", ""))
+            # O checkout que registrou a conferência mantém o retorno do hook.
+            conferir, = (c for c in comandos("PreToolUse", "Bash") if "conferir-commit" in c)
+            p = subprocess.run(conferir, shell=True, cwd=principal / "bin")
+            self.assertEqual(p.returncode, 2)
+
     def test_fechamento_ja_conferido_passa(self):
         self.assertEqual(chamar("Stop", "conferir-fechamento", stop_hook_active=True), "")
 
