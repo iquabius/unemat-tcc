@@ -83,7 +83,9 @@ que DCs cada modelo difere naquela exigência, com a posição e, onde a
 célula diz "dividida", as posições com a interface de cada uma. O tipo
 que só uma interface traz leva a marca "uma interface", porque ali a
 posição não se separa da interface, e, nas colunas da terceira rodada,
-o que o Login e o Placar ao Vivo não trazem leva "fora da rodada"; o Contador, sem exigência, fica só na tabela por DC (decisões
+o que o Login e o Placar ao Vivo não trazem leva "fora da rodada"; o
+Contador da primeira rodada, a base sem exigência, fica só na tabela
+por DC (decisões
 do autor em 2026-11-07). A adequação à atividade (ADR 0014) fica fora
 das duas tabelas, numa subseção e numa tabela próprias, com uma linha
 por exigência e uma coluna por atividade. Da
