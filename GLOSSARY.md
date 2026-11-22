@@ -753,15 +753,15 @@ que saíram em 2026-10-08
 Onde um modelo de programação fica numa DC, pela notação de cada
 tecnologia, com a interface de onde vem a evidência: o que a avaliação diz
 dele na dimensão, "how it lies on each dimension" (Blackwell e Green,
-2003). É a célula da tabela-síntese, salvo onde ela leva a marca
-"dividida", quando duas interfaces apontam em sentidos opostos, que
-não é posição (ADR 0017). Da primeira rodada para a segunda, a
-posição sobe, desce ou fica igual, e a diferença entre os modelos na DC
-fica mantida, ampliada, reduzida, anulada, invertida ou surgida. Na
-terceira, a posição se compara com a da coluna de que o passo parte, e
-a diferença, entre os lados do quadrado com a mesma orquestração (ADR
-0017). Subir não é melhorar: nenhuma dimensão é boa ou má em si.
-_Avoid_: conclusão (o termo até 2026-10-14; fica para o uso comum e para o
+2003), a célula da tabela-síntese, salvo a que leva a marca "dividida",
+quando duas interfaces apontam em sentidos opostos (ADR 0017). Da
+primeira rodada para a segunda, a posição sobe, desce ou fica igual, e a
+diferença entre os modelos na DC fica mantida, ampliada, reduzida,
+anulada, invertida ou surgida; na terceira, a posição se compara com a
+da coluna de que o passo parte, e a diferença, entre os lados do quadrado
+com a mesma orquestração (ADR 0017).
+_Avoid_: melhorar e piorar para subir e descer (nenhuma dimensão é boa ou
+má em si); conclusão (o termo até 2026-10-14; fica para o uso comum e para o
 capítulo); veredito e juízo (dizem qual é melhor); aumenta e diminui para
 a posição (rótulos até 2026-10-14); resultado (nome do capítulo 4);
 interação para o que acontece com a diferença entre rodadas (termo da
