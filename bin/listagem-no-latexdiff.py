@@ -316,9 +316,10 @@ PREAMBULO = r"""%DIF LISTAGENS ALTERADAS (bin/listagem-no-latexdiff.py)
 % até a linha 99): no par lado a lado, os números da coluna da direita
 % ficam no vão entre as colunas, e cada algarismo a mais sai da largura
 % do código (escolha do autor de 2026-11-18). Na coluna (b) de um par
-% lado a lado, os números não cabem no vão estreito, e o
-% \ladoalado@dofiltro do texto/latex/src_code.sty pede o largo, com os
-% zeros da coluna, que contam também os números de antes.
+% lado a lado, o \ladoalado@dofiltro do texto/latex/src_code.sty pede
+% o vão largo, com os zeros da coluna, que contam também os números de
+% antes; ele não passa do estreito no par da exceção que o comentário do
+% ladoalado descreve.
 \newcommand\DIFlst@medir[1]{%
   \ifdefined\ladoalado@dofiltro\ladoalado@dofiltro{#1}\fi
   \settowidth\DIFlst@col{\FV@FontSize\DIFlst@fonte #1}%

@@ -343,15 +343,19 @@
    com os algarismos do número de linhas do maior trecho das duas
    colunas e sem a coluna vazia do sinal. No PDF do latexdiff, o par
    cuja coluna (b) é uma listagem que o filtro pinta, comparada, nova ou
-   apagada, toma, na passada do LaTeX que lê do =.aux= a marca do par (sem uma
-   marca anterior, a seguinte à que a grava), o vão largo, que cabe os
-   dois números e o sinal da listagem comparada, com os algarismos que o
-   filtro conta também nos números de antes (a (b) que cai de 100 para
-   99 linhas), e as duas colunas iguais estreitam (com o =:largura=, só
-   a (b)). O
-   par sem duas colunas com =:coluna= ou sem =#+CAPTION=, a coluna com
-   =#+CAPTION=, o =:coluna= fora de um =ladoalado= e o =:largura= que
-   não é um inteiro positivo sem zero à esquerda param a exportação.
+   apagada, toma, na passada do LaTeX que lê do =.aux= a marca do par
+   (sem uma marca anterior, a seguinte à que a grava), o vão largo, que
+   cabe os dois números e o sinal da listagem comparada, com os
+   algarismos que o filtro conta também nos números de antes (a (b) que
+   cai de 100 para 99 linhas), e as duas colunas iguais estreitam (com o
+   =:largura=, só a (b)), salvo quando os d algarismos da exportação, os
+   do maior trecho das duas colunas, chegam a 2m+2, com m os da marca da
+   (b), que conta também os números de antes (uma (a) de mil linhas ao
+   lado de uma (b) de nove antes e depois), em que o vão largo não passa
+   do estreito. O par sem duas colunas com =:coluna= ou sem =#+CAPTION=,
+   a coluna com =#+CAPTION=, o =:coluna= fora de um =ladoalado= e o
+   =:largura= que não é um inteiro positivo sem zero à esquerda param a
+   exportação.
 
    As duas colunas têm a mesma largura, salvo com o =:largura= no
    =#+ATTR_LATEX= do bloco: a largura do código da coluna (a), em
@@ -360,7 +364,8 @@
    a coluna de linhas curtas mais estreita, a de linhas longas ganha o
    espaço, pode partir menos linhas, e o Código pode ficar mais baixo.
    A largura vai escrita no texto, e o PDF do latexdiff sai com a mesma
-   coluna (a); a (b) perde o que o vão largo pedir. O =:largura= que
+   coluna (a); no par cuja (b) o filtro pinta, a (b) fica com o que
+   sobra do vão largo. O =:largura= que
    não deixa à (b) mais que a folga do fundo dá um erro na compilação,
    e, no PDF do latexdiff, também o que só deixa essa folga com o vão
    largo, no par cuja (b) é uma listagem que o filtro pinta.

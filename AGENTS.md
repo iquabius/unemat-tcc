@@ -254,8 +254,11 @@ ficam as regras que valem também fora da pasta:
   o par cuja coluna (b) é uma listagem que o filtro pinta, comparada,
   nova ou apagada: o vão entre as colunas, que no PDF sem o `latexdiff`
   cabe só os números da (b), alarga para caber os dois números e o
-  sinal, as colunas iguais estreitam (com o `:largura`, só a (b)), e a
-  linha longa pode quebrar em outro ponto (decisão do autor de
+  sinal e as colunas iguais estreitam (com o `:largura`, só a (b)),
+  salvo no par em que os algarismos da exportação chegam ao dobro dos
+  da marca da (b) mais dois, que o `readme.org` descreve, em que o vão
+  não passa do estreito; e a linha longa pode
+  quebrar em outro ponto (decisão do autor de
   2026-11-21); o `MesmaAlturaNoParLadoALado` confere o deslocamento da
   coluna (b) e a quebra nos pontos do `\setminted`, e não a altura da
   listagem.

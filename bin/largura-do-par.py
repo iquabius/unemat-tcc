@@ -34,8 +34,8 @@ A menor altura não é sempre a melhor escolha: a coluna estreitada além
 da largura natural pode partir as linhas dela nos pontos de quebra do
 \\setminted, e a escolha é do autor. A largura do :largura vai escrita
 no texto, e por isso o PDF do latexdiff sai com a mesma coluna (a): a
-compilação não escolhe a largura; a (b) perde o que o vão largo do par
-com a listagem do filtro na (b) pedir.
+compilação não escolhe a largura; a (b) fica com o que sobra do vão
+largo do par com a listagem do filtro na (b).
 """
 import argparse
 import re
