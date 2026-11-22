@@ -261,8 +261,10 @@ Os três passos entre as quatro \glspl{tecnologia} deixam a
 \gls{orquestracao} por atribuição.
 O passo do Web Component ao Lit muda a \gls{propagacao}, de manual a
 re-renderização, e, com ela, a \gls{montagem} das partes repetidas, que
-passa do \texttt{createElement} ao \texttt{map} no \emph{template}, e a alteração do estado na
-Planilha, do lugar à cópia.
+passa do \texttt{createElement} ao \texttt{map} no \emph{template}.
+Na Planilha, a troca da alteração no lugar pela cópia faz parte da
+\gls{propagacao} por re-renderização: sem a cópia, a atualização se pediria
+no código, como na \gls{propagacao} manual.
 O passo do Lit ao React não muda nenhum eixo, porque os dois ficam na mesma
 célula: é o \emph{passo de controle}, que acrescenta uma \gls{tecnologia} sem
 mudar de célula.
@@ -882,11 +884,12 @@ O delineamento compara categorias, e não artefatos: cada \gls{modelo-prog}
 tem uma \gls{tecnologia} no \gls{nucleo}, ou duas, no caso do Lit e do
 React, e o \gls{perfil} dele generaliza a partir delas.
 Os passos também isolam pouco: o do Web Component ao Lit muda também a
-\gls{montagem} das partes repetidas e, na Planilha, a alteração do estado,
-do lugar à cópia.
+\gls{montagem} das partes repetidas.
 Ali o contraste entre os dois passos não separa as mudanças, porque o React
 mantém as duas, e a análise as separa só pelo lugar do \gls{sinal-escrito}
 na \gls{notacao}.
+Na Planilha, a cópia do estado vai à \gls{propagacao}, embora o sinal fique
+no código que altera o estado, o lugar da \gls{orquestracao}.
 As formas de controle pagam o isolamento com realismo: nelas, o código não
 segue a forma que a documentação da \gls{tecnologia} mostra.
 Atribuir as diferenças aos passos supõe que eles se somam, o que só o quadrado
