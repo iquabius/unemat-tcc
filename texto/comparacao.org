@@ -572,9 +572,9 @@
   Duas leituras atravessam a [[gls:propagacao]] sem código novo, pela saída do
   =git diff= entre as implementações: o React com =useReducer= contra o Solid
   com mensagem, e o React com RxJS contra o Solid com RxJS.
-  O React, o Solid e os dois com RxJS formam um quadrado, em que se lê se a
-  diferença num eixo depende do modo no outro, e o lado do React contra o Solid
-  vem da segunda [[gls:rodada]].
+  Com o React contra o Solid, que vem da segunda [[gls:rodada]], elas fecham o
+  quadrado do React e do Solid nas três [[glspl:orquestracao]], em que se lê se
+  a diferença num eixo depende do modo no outro.
   Por interface, são oito leituras, os seis passos e as duas sem código novo.
   No React com RxJS, os derivados ficam no corpo do componente, uma forma de
   controle, para que o passo seguinte mude só os derivados.
@@ -927,7 +927,8 @@
   As formas de controle pagam o isolamento com realismo: nelas, o código não
   segue a forma que a documentação da [[gls:tecnologia]] mostra.
   Atribuir as diferenças aos passos supõe que eles se somam, o que só o quadrado
-  do React, do Solid e dos dois com RxJS testa, na terceira [[gls:rodada]].
+  do React e do Solid nas três [[glspl:orquestracao]] testa, na terceira
+  [[gls:rodada]].
   Na viscosidade, a menor saída que se achou não prova ser a menor possível, e
   outro desenho do programa daria outra conta [[cite:roast1996][p. 7]].
 
