@@ -122,6 +122,47 @@ class Listagens(unittest.TestCase):
             ("-", [(5, 6)]), ("-", [(-1, 4)]), ("+", [(10, 11)]),
         ])
 
+    def test_linha_so_de_pontuacao_casa_no_fim_do_bloco_mudado(self):
+        # As duas chamadas partidas: o "});" velho casa com o do fim, e
+        # não com o primeiro "  });" novo, que deixaria o return num bloco
+        # só acrescentado, sem as quebras.
+        velhas = ["f(() => {", "  a(x, { b: c });", "  return g(() => h(x));", "});"]
+        novas = ["f(() => {", "  a(x, {", "    b: c,", "  });",
+                 "  return g(() =>", "    h(x),", "  );", "});"]
+        self.assertEqual([(l[0], l[1], l[2]) for l in ld.comparar(velhas, novas)], [
+            ("1", "1", " "), ("2", "", "-"), ("3", "", "-"),
+            ("", "2", "+"), ("", "3", "+"), ("", "4", "+"),
+            ("", "5", "+"), ("", "6", "+"), ("", "7", "+"),
+            ("4", "8", " "),
+        ])
+        # Com o bloco que não termina igual, o "});" velho ainda casa com
+        # o do fim, pelo miolo alinhado de trás para a frente.
+        linhas = ld.comparar(velhas + ["antes();"], novas + ["depois();"])
+        self.assertIn(("4", "8", " "), [(l[0], l[1], l[2]) for l in linhas])
+
+    def test_linha_so_de_pontuacao_casa_com_a_da_chamada_que_fica(self):
+        # O contrário: a chamada partida é a de baixo, e o "});" velho da
+        # de cima casa com o primeiro novo, pelo miolo alinhado na ordem
+        # de sempre, que deixa menos palavras mudadas.
+        linhas = ld.comparar(["x(1, {", "});", "y(2);", "w"],
+                             ["x(1, 9, {", "});", "y(2,", "  3", "});", "z"])
+        self.assertIn(("2", "2", " "), [(l[0], l[1], l[2]) for l in linhas])
+
+    def test_alinhar_tira_o_comeco_e_o_fim_iguais_do_bloco_mudado(self):
+        # Sem âncora, o bloco inteiro sairia trocado; o "}" do começo e o
+        # do fim, iguais nos dois lados, saem como linhas comuns.
+        self.assertEqual(ld.alinhar(["}", "a", "}"], ["}", "b", "}"]), [
+            ("equal", 0, 1, 0, 1), ("replace", 1, 2, 1, 2), ("equal", 2, 3, 2, 3)])
+
+    def test_linha_vazia_entre_trechos_trocados_ainda_casa(self):
+        # O carrinho-classe.ts que trocou itens por xs: a linha vazia do
+        # meio continua comum, e as trocas ficam em dois blocos, e não
+        # num só, com tudo apagado antes do acrescentado.
+        velhas = ["class C {", "  itens = [];", "", "  add(p) {", "    this.itens.push(p);"]
+        novas = ["class C {", "  xs = [];", "", "  add(x) {", "    this.xs.push(x);"]
+        self.assertEqual([l[2] for l in ld.comparar(velhas, novas)],
+                         [" ", "-", "+", " ", "-", "-", "+", "+"])
+
     def test_bloco_so_acrescentado_realca_as_linhas_sem_as_quebras(self):
         linhas = ld.comparar(["a;", "b;"], ["a;", "  x = 1;", "y;", "b;"])
         self.assertEqual([l[5] for l in linhas], [[], [(2, 8)], [(0, 2)], []])

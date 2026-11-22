@@ -66,7 +66,11 @@ texto/latex/unemat-comp.cls, e o link do \\linhadocodigo chega à linha
 certa.
 
 As linhas se alinham pelo conteúdo sem o espaço do começo (difflib): a
-que só mudou o espaço do fim sai apagada e acrescentada. As palavras
+que só mudou o espaço do fim sai apagada e acrescentada. A linha em que
+o \\w não casa nada (o "});") não ancora o primeiro alinhamento; no
+bloco mudado, o começo e o fim iguais saem como linhas comuns, e o
+miolo se alinha com todas as linhas, na ordem de sempre ou de trás para
+a frente, a que deixa menos palavras mudadas (alinhar()). As palavras
 novas saem da comparação das palavras do trecho trocado, em que a
 quebra de linha conta como uma palavra: a quebra que só um lado tem,
 no bloco com linhas dos dois lados, pinta do fim da linha até a beira
@@ -801,14 +805,76 @@ def por_linha(linhas, trechos):
     return partidos
 
 
+def mudadas(v, n, opcodes):
+    """Quantas palavras das linhas v e n os opcodes deixam fora do
+    casamento, na comparação das palavras de cada bloco mudado, a do
+    realces(), com a quebra como palavra; o bloco só acrescentado ou só
+    apagado conta todas as dele."""
+    total = 0
+    for tag, a, b, c, d in opcodes:
+        if tag != "equal":
+            x, y = ([m[0].rstrip(" \t") for m in PALAVRAS.finditer("\n".join(lado))]
+                    for lado in (v[a:b], n[c:d]))
+            casadas = difflib.SequenceMatcher(None, x, y, autojunk=False).get_matching_blocks()
+            total += len(x) + len(y) - 2 * sum(bloco.size for bloco in casadas)
+    return total
+
+
+def alinhar(v, n):
+    """Os opcodes do difflib das linhas v contra as n, em que a linha em
+    que o \\w não casa nada (o "});", o "}", a vazia) não ancora o
+    primeiro alinhamento: ela podia casar com a primeira igual do outro
+    lado, e a chamada que se partiu, sair em dois blocos, um trocado e um
+    só acrescentado. No bloco mudado, o começo e o fim iguais dos dois
+    lados saem como linhas comuns, e o miolo fica com a ordem, a de
+    sempre ou a de trás para a frente, que deixa menos palavras mudadas;
+    nos testes, o "});" velho casa assim com o da chamada que não se
+    partiu, como na comparação do Cursor (escolha do autor de
+    2026-11-22)."""
+    sm = difflib.SequenceMatcher(lambda linha: not re.search(r"\w", linha), v, n,
+                                 autojunk=False)
+    opcodes = []
+    for tag, a, b, c, d in sm.get_opcodes():
+        if tag == "equal":
+            opcodes.append((tag, a, b, c, d))
+            continue
+        comeco = 0
+        while a + comeco < b and c + comeco < d and v[a + comeco] == n[c + comeco]:
+            comeco += 1
+        fim = 0
+        while (a + comeco < b - fim and c + comeco < d - fim
+               and v[b - fim - 1] == n[d - fim - 1]):
+            fim += 1
+        if comeco:
+            opcodes.append(("equal", a, a + comeco, c, c + comeco))
+        # O miolo se alinha com todas as linhas, para a linha vazia entre
+        # dois trechos trocados casar, como sem a regra. O difflib casa a
+        # primeira linha igual, e o "});" velho casaria com o da chamada
+        # de cima mesmo quando a partida é a de baixo; nas listas
+        # invertidas, a primeira igual é a última, com o erro do outro
+        # lado. Das duas ordens, fica a que deixa menos palavras mudadas
+        # na comparação das palavras, e, no empate, a de trás para a
+        # frente: o trecho i:j das listas invertidas é o b0-j:b0-i.
+        a0, b0, c0, d0 = a + comeco, b - fim, c + comeco, d - fim
+        direto = [(t, a0 + i, a0 + j, c0 + k, c0 + m) for t, i, j, k, m in
+                  difflib.SequenceMatcher(None, v[a0:b0], n[c0:d0],
+                                          autojunk=False).get_opcodes()]
+        inverso = [(t, b0 - j, b0 - i, d0 - m, d0 - k) for t, i, j, k, m in reversed(
+            difflib.SequenceMatcher(None, v[a0:b0][::-1], n[c0:d0][::-1],
+                                    autojunk=False).get_opcodes())]
+        opcodes += min(inverso, direto, key=lambda ops: mudadas(v, n, ops))
+        if fim:
+            opcodes.append(("equal", b - fim, b, d - fim, d))
+    return opcodes
+
+
 def comparar(velhas, novas):
     """As linhas da listagem única: (antes, depois, sinal, índice velho,
     índice novo, trechos realçados, recuo), com antes e depois numerados
     de 1 ou vazios, e o recuo "-", "+" ou "" na linha comum."""
-    sm = difflib.SequenceMatcher(None, [l.lstrip() for l in velhas],
-                                 [l.lstrip() for l in novas], autojunk=False)
     linhas = []
-    for tag, a, b, c, d in sm.get_opcodes():
+    for tag, a, b, c, d in alinhar([l.lstrip() for l in velhas],
+                                   [l.lstrip() for l in novas]):
         if tag == "equal":
             for i, j in zip(range(a, b), range(c, d)):
                 delta = recuo(novas[j]) - recuo(velhas[i])
