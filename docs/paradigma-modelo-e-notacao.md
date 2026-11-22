@@ -103,9 +103,9 @@ Custos que o texto precisa declarar:
 - **poucos representantes por categoria**: no núcleo, cada célula tem
   uma tecnologia só, salvo a de atribuição × re-renderização, e a
   conclusão sobre ela generaliza a partir de uma implementação (ADR
-  0021); o Web Component, o Lit, o React e o Solid implementam as sete
-  interfaces, e os passos da terceira rodada, a Busca, o Login e o Placar
-  ao Vivo (ADRs 0013 e 0029);
+  0021); o Web Component, o Lit, o React e o Solid implementam as cinco
+  interfaces, e os passos da terceira rodada, o Login e o Placar ao Vivo
+  (ADRs 0013 e 0029);
 - **a mesma célula em duas notações**: o Lit, no núcleo, escreve a
   célula do React, atribuição × re-renderização, numa classe e com o
   *template* `html` (ADR 0013); quando os dois divergem numa DC, a
@@ -125,7 +125,7 @@ da montagem da tela, o que o texto declara; a diferença se atribui à
 propagação pelo sinal escrito (ADR 0021). O passo do Lit ao React não
 muda eixo, só a montagem, do *template* ao JSX, e o modelo de componente,
 da classe à função, e é o controle; o do React ao Solid muda a
-propagação, de re-renderização a granular. Na terceira rodada, na Busca,
+propagação, de re-renderização a granular. Na terceira rodada,
 no Login e no Placar ao Vivo, o quadrado (o React e o Solid nas três
 orquestrações) lê se a diferença num eixo depende do modo no outro; as
 escadas do React e do Solid descem a orquestração, de atribuição a
@@ -155,7 +155,7 @@ cada.
 
 No núcleo, a primeira e a segunda rodada leem a célula do Web Component,
 a do Lit e do React e a do Solid; a terceira acrescenta as seis dos
-passos, na Busca, no Login e no Placar ao Vivo (ADRs 0013 e 0029).
+passos, no Login e no Placar ao Vivo (ADRs 0013 e 0029).
 
 O Solid e o React diferem também no dialeto do JSX (`className` e
 `class`) e em `&&` e `.map` contra `<Show>` e `<For>`. Até 2026-10-18, o modelo com duas
