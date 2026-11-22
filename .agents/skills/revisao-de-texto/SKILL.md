@@ -1,9 +1,11 @@
 ---
 name: revisao-de-texto
-description: Passo a passo da escrita e da revisão do texto do TCC (texto/*.org) — porta fechada (o autor escreve no .org, pede edições pelo chat, sem checagem, ou responde a perguntas socráticas e escreve ele mesmo) e porta aberta (passada sobre o git diff contra HEAD, com a versão do autor no índice e as correções do agente por cima, fonte lida no PDF, matriz de fontes, métricas, aprovo, latexdiff ao vivo no Evince, exportação, compilação e commit); antes, a passada de corte, que simplifica a leitura; antes de cada marco de fase, a checagem adversarial de fatos e de lógica do capítulo inteiro. Use sempre que for escrever, reescrever, editar ou corrigir uma frase de texto/*.org, inclusive a pedido do autor pelo chat ou pelo celular, revisar o que o autor escreveu, aplicar uma proposta de texto já discutida, acrescentar entrada ao refs.bib para citar no texto, cortar ou encurtar um bloco do texto, fechar uma fase com um marco, numa sabatina (grilling, /grill-with-docs) sobre o texto, ou quando o autor pedir para "revisar pelo processo", "me pergunte", "não reescreva por mim", "cortar", "checar os fatos", "mostrar no PDF" ou "abrir no Evince".
+description: Conduz a escrita e a revisão do TCC em texto/*.org, da escrita com porta fechada à revisão com porta aberta. Use para editar, cortar, fazer sabatina, checar fontes, revisar a saída do git diff, mostrar o PDF ou preparar o commit do texto aprovado.
 ---
 
 # Passada de revisão de texto no TCC
+
+Passo a passo da escrita e da revisão do texto do TCC (texto/*.org) — porta fechada (o autor escreve no .org, pede edições pelo chat, sem checagem, ou responde a perguntas socráticas e escreve ele mesmo) e porta aberta (passada sobre o git diff contra HEAD, com a versão do autor no índice e as correções do agente por cima, fonte lida no PDF, matriz de fontes, métricas, aprovo, latexdiff ao vivo no Evince, exportação, compilação e commit); antes, a passada de corte, que simplifica a leitura; antes de cada marco de fase, a checagem adversarial de fatos e de lógica do capítulo inteiro. Use sempre que for escrever, reescrever, editar ou corrigir uma frase de texto/*.org, inclusive a pedido do autor pelo chat ou pelo celular, revisar o que o autor escreveu, aplicar uma proposta de texto já discutida, acrescentar entrada ao refs.bib para citar no texto, cortar ou encurtar um bloco do texto, fechar uma fase com um marco, numa sabatina (grilling, /grill-with-docs) sobre o texto, ou quando o autor pedir para "revisar pelo processo", "me pergunte", "não reescreva por mim", "cortar", "checar os fatos", "mostrar no PDF" ou "abrir no Evince".
 
 Por que existe: ADR 0023. O texto não aprovado fica na
 árvore de trabalho do `texto/*.org` no checkout principal, e o HEAD é o
@@ -342,7 +344,7 @@ perguntas, e então o autor dá o rótulo.
    Frase sem fonte ganha o marcador (`p. N`, "precisa de fonte") e o aviso,
    e não some. Decisão cara de reverter vira ADR (skill `adr`).
 5. **Métricas** nos parágrafos tocados:
-   `python3 .claude/skills/escrita-academica/scripts/metricas_texto.py texto/<capítulo>.org`,
+   `python3 .agents/skills/escrita-academica/scripts/metricas_texto.py texto/<capítulo>.org`,
    e leitura com `principios-escrita.md`, `portugues-academico.md`,
    `processo-e-corte.md` e `portugues-idiomatico.md`, este com a checagem
    de decalque: o decalque claro é correção mecânica do passo 6, a área
@@ -483,7 +485,7 @@ fim, com o comando da seção "Tarefas" do `AGENTS.md`.
 1. `refs.bib`, se ganhou entrada: o `peso` na primeira linha, proposto ao
    autor (`texto/AGENTS.md`); `%`, `#` e `&` escapados fora de
    `url` e `doi`, inclusive em `annotation`; confira com
-   `python3 .claude/skills/escrita-academica/scripts/auditar_bib.py texto/refs.bib texto/`.
+   `python3 .agents/skills/escrita-academica/scripts/auditar_bib.py texto/refs.bib texto/`.
 2. Matriz de fontes: `bin/conferir-fontes.py --desde HEAD` sai com zero.
    Ele aponta a citação de um parágrafo alterado sem afirmação com o link
    para ele no arquivo da chave, a afirmação cujo parágrafo não cita mais

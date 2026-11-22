@@ -91,7 +91,7 @@ from pathlib import Path
 
 # O § que o PDF imprime na margem, pela mesma regra do metricas_texto.py.
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent
-                       / ".claude/skills/escrita-academica/scripts"))
+                       / ".agents/skills/escrita-academica/scripts"))
 import paragrafos_org  # noqa: E402
 
 TIPO_CITACAO = (r"(?:(?:[Tt]ext|[Pp]aren|[Aa]uto|[Ff]oot|[Ss]mart|[Ff]ull|no)?"
