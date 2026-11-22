@@ -63,17 +63,17 @@ entre a coordenação e a montagem como balde
 
 **Montagem da tela**:
 A parte da notação que escreve quais elementos a tela tem, em que
-hierarquia e com que textos: HTML num texto, com `createElement` nas
-partes repetidas (Web Component e Web Component com *signals*), JSX
-(React, Solid), *template* `html`, com `map` nas partes repetidas
-(Lit). O Lit e o React diferem nela dentro do mesmo modelo de
-programação. É um dos quatro baldes em que a análise situa o sinal
-escrito, ao lado da orquestração, da propagação e do modelo de componente
-(ADR 0021). Na linha da tela, a tag é montagem, o buraco que lê o estado
-é propagação, e a condição que decide que elementos existem também; a
-tag dentro dela e a lista constante são montagem. Não inclui a aparência: a montagem diz quais
-elementos há, e o *layout*, onde eles ficam (ADR 0041).
-_Avoid_: estrutura da tela como notação à parte; sintaxe da tela; marcação
+hierarquia e com que textos, e não a aparência, como o *layout*, que
+diz onde eles ficam (ADR 0041): HTML num texto, com `createElement` nas partes repetidas
+(Web Component e Web Component com *signals*), JSX (React, Solid),
+*template* `html`, com `map` nas partes repetidas (Lit). É um dos
+quatro baldes em que a análise situa o sinal escrito, ao lado da
+orquestração, da propagação e do modelo de componente, e o Lit e o
+React diferem nela dentro do mesmo modelo de programação (ADR 0021).
+_Avoid_: o buraco que lê o estado e a condição que decide que
+elementos existem como montagem (na linha da tela, são propagação; a
+tag, também a de dentro da condição, e a lista constante são
+montagem); estrutura da tela como notação à parte; sintaxe da tela; marcação
 (não cobre `createElement` nem Compose); *layout* para a montagem (no
 JavaFX os dois se escrevem juntos, em código; na web, não)
 
