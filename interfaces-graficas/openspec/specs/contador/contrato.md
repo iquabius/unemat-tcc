@@ -31,8 +31,9 @@ posição atual do item.
 
 O componente deve tratar o incremento e, com a lista, a adição e a
 remoção. Com a reordenação, deve mover o item pelos botões ou pela
-sequência de eventos do ponteiro. A lista deve capturar o ponteiro e
-o alvo deve vir da linha sob as coordenadas (MDN, *Pointer events*).
+sequência de eventos do ponteiro. A lista deve capturar o ponteiro
+(MDN, *Pointer events*), e o alvo deve vir da linha sob as
+coordenadas, por `elementFromPoint`.
 
 ## Tela
 
