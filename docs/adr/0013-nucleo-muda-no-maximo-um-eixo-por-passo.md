@@ -48,11 +48,13 @@ na propagação e na montagem:
   num dialeto um pouco diferente.
 
 Na terceira rodada, os passos do ADR 0029 levam o código do Login e do
-Placar ao Vivo às outras seis células. O React, o Solid
-e os dois com RxJS formam o quadrado, em que se lê se a diferença num
-eixo depende do modo no outro. As escadas do React e do Solid descem a
-orquestração com os mesmos lances, de atribuição a mensagem e a
-acumulação, e a linha da acumulação chega aos combinadores. O Web
+Placar ao Vivo às outras seis células. O React e o Solid nas três
+orquestrações, por atribuição, por mensagem (o React com `useReducer`
+e o Solid com mensagem) e por acumulação (os dois com RxJS), formam o
+quadrado, em que se lê se a diferença num eixo depende do modo no
+outro. As escadas do React e do Solid descem a orquestração com os
+mesmos lances, de atribuição a mensagem e a acumulação, e a linha da
+acumulação chega aos combinadores. O Web
 Component com Effect fica na ponta da fileira sequencial, a um passo do
 Web Component, só na orquestração; nenhuma fonte lida diz que o
 sequencial é mais imperativo que a atribuição, e a ordem dentro da faixa

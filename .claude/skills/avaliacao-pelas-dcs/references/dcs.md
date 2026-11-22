@@ -49,8 +49,9 @@ da implementação, não o exemplo.
    A conclusão da terceira rodada é sobre o eixo da orquestração (ADR
    0029): o sinal que vem da API do RxJS (o nome de um operador, a ponte
    pelo `useSyncExternalStore`) é da biblioteca, e o que vale para o
-   modo se confere no outro lado do quadrado, onde a biblioteca é a
-   mesma e muda o outro eixo.
+   modo se confere nos outros lados do quadrado: no Solid com RxJS,
+   onde a biblioteca é a mesma e muda a propagação, e nas outras
+   orquestrações, sem o RxJS.
 7. **Contar o mesmo fato em várias dimensões.** Kiss conta a lista do
    `createXBinding` nas dependências ocultas (p. 28) e na viscosidade
    (p. 29). Pode valer em duas, mas diga que é o mesmo trecho.

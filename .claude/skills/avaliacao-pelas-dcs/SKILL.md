@@ -200,9 +200,10 @@ Entrada: a interface e a rodada. Saída: `plano.md` (modelo em
    essa rodada atribui só pelo lugar do sinal. Na
    terceira, os seis passos e as duas leituras sem código novo, o React
    com `useReducer` contra o Solid com mensagem e o React com RxJS contra
-   o Solid com RxJS, oito leituras por interface. O React, o Solid e os
-   dois com RxJS formam o quadrado: a diferença num eixo se lê nos dois
-   lados do quadrado, para ver se depende do modo no outro (ADRs 0013 e
+   o Solid com RxJS, oito leituras por interface. O React e o Solid nas
+   três orquestrações (atribuição, mensagem e acumulação) formam o
+   quadrado: a diferença num eixo se lê nos lados do quadrado, para ver
+   se depende do modo no outro (ADRs 0013 e
    0029). Três formas da terceira rodada são formas de controle, que a
    documentação da tecnologia não mostra e que se escolheram para os
    passos que chegam a elas e saem delas mudarem uma coisa só: o
@@ -427,9 +428,10 @@ cada DC do texto ditado:
    `references/dcs.md`; cada uma em que a posição ditada cai vira um
    apontamento com o trecho do ditado, a linha do `.org`, o trecho do
    código e a fonte da armadilha.
-3. **Contradição**: o outro lado do quadrado (o mesmo modo de um eixo
-   com o outro modo no outro eixo), outro passo do núcleo ou outra
-   interface contradizem a posição? (ADRs 0013, 0017 e 0029.) Na
+3. **Contradição**: os outros lados do quadrado (o mesmo contraste
+   entre dois modos de um eixo, repetido sob os outros modos do outro
+   eixo), outro passo do núcleo ou outra interface contradizem a
+   posição? (ADRs 0013, 0017 e 0029.) Na
    primeira e na segunda rodada, a atribuição segue o contraste nos dois
    passos do Web Component ao React, ou só o lugar do sinal onde o passo
    1, item 5, o diz, e a discordância entre o contraste e o lugar está

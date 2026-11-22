@@ -602,10 +602,12 @@ notação)
 
 **Passo**:
 A passagem de uma implementação para a seguinte, a partir de outra que já
-existe, que muda no máximo um modo de um eixo (ADR 0013). O quadrado é o conjunto de
-quatro implementações que cruza dois modos de cada eixo, o React, o Solid
-e os dois com RxJS, e lê se a diferença num eixo depende do modo no
-outro; a escada, os passos seguidos num eixo só.
+existe, que muda no máximo um modo de um eixo (ADR 0013). O quadrado é
+o conjunto de seis implementações que cruza dois modos da propagação,
+a re-renderização do React e o granular do Solid, com três da
+orquestração, por atribuição, por mensagem e por acumulação, e lê se a
+diferença num eixo depende do modo no outro; a escada, os passos
+seguidos num eixo só.
 _Avoid_: par para o passo do núcleo (o par é o de duas tecnologias da
 cadeia de pares, até 2026-10-30); vertente (a refatoração para a
 biblioteca do ecossistema, até 2026-10-30); espelho (o lado do quadrado

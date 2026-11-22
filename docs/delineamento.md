@@ -8,27 +8,27 @@ implementado, uma tarefa fechada. O texto resume o que não se controla
 nas limitações de `texto/intro.org`, no parágrafo que abre por "O
 delineamento tem limitações".
 
-**Conclusão (2026-11-10).** O delineamento fixa a linguagem e o modelo
-de computação (TypeScript, só na web), a especificação de cada
-interface, o domínio, as duas regras comuns da primeira rodada
-(mensagens de status anunciadas; limpeza ao sair da tela), a aparência,
-num `estilo.css` comum fora da notação, e as dependências: cada
-implementação usa só o que a tecnologia traz. O modelo de programação é
-a célula de dois eixos, a propagação e a orquestração (ADR 0021), e o
-núcleo muda no máximo um modo por passo (ADR 0013): na primeira e na
-segunda rodada, a propagação, do Web Component ao Lit e do React ao
-Solid, com o passo do Lit ao React como controle; na terceira, no Login
-e no Placar ao Vivo, os seis passos do ADR 0029, que levam o
-código até a fileira sequencial e até o declarativo nos dois eixos, e
-duas leituras sem código novo, uma das quais fecha o quadrado do React,
-do Solid e dos dois com RxJS. Fora do núcleo, nenhuma tecnologia se lê:
-o Cycle.js, o entorno até 2026-11-10, foi aos trabalhos futuros (ADR
-0042). Ficam sem controle a montagem nos passos do Web
-Component ao Lit e do Lit ao React, o modelo de componente neste último,
-o avaliador, que é o autor, a origem das
-implementações, geradas com agentes de IA, a representação de cada célula
-por uma tecnologia, o realismo do Web Component sem biblioteca e o idioma
-de estilo de cada ecossistema.
+**Conclusão (2026-11-10, revista em 2026-11-21).** O delineamento fixa a
+linguagem e o modelo de computação (TypeScript, só na web), a
+especificação de cada interface, o domínio, as duas regras comuns da
+primeira rodada (mensagens de status anunciadas; limpeza ao sair da
+tela), a aparência, num `estilo.css` comum fora da notação, e as
+dependências: cada implementação usa só o que a tecnologia traz. O
+modelo de programação é a célula de dois eixos, a propagação e a
+orquestração (ADR 0021), e o núcleo muda no máximo um modo por passo
+(ADR 0013): na primeira e na segunda rodada, a propagação, do Web
+Component ao Lit e do React ao Solid, com o passo do Lit ao React como
+controle; na terceira, no Login e no Placar ao Vivo, os seis passos do
+ADR 0029, que levam o código até a fileira sequencial e até o
+declarativo nos dois eixos, e duas leituras sem código novo, que com o
+React contra o Solid fecham o quadrado do React e do Solid nas três
+orquestrações. Fora do núcleo, nenhuma tecnologia se lê: o Cycle.js, o
+entorno até 2026-11-10, foi aos trabalhos futuros (ADR 0042). Ficam sem
+controle a montagem nos passos do Web Component ao Lit e do Lit ao
+React, o modelo de componente neste último, o avaliador, que é o autor,
+a origem das implementações, geradas com agentes de IA, a representação
+de cada célula por uma tecnologia, o realismo do Web Component sem
+biblioteca e o idioma de estilo de cada ecossistema.
 
 O termo segue Prodanov e Freitas (2013, p. 54, `prodanov2013`): o
 *design* "pode ser traduzido como delineamento", que "refere-se ao
@@ -69,7 +69,7 @@ Cada passo do núcleo muda no máximo um modo de um eixo (ADRs 0013 e
 | Solid com mensagem → Solid com RxJS | terceira | a orquestração, de mensagem a acumulação, o mesmo *reducer* no `scan` | a propagação granular | ADR 0029 |
 | React com RxJS → React com derivados no RxJS | terceira | a propagação dos derivados, do corpo aos combinadores | a orquestração e a ligação com a tela | ADR 0029 |
 | React com `useReducer` × Solid com mensagem | terceira, leitura sem código novo | a propagação, de re-renderização a granular | a orquestração por mensagem | ADR 0029 |
-| React com RxJS × Solid com RxJS | terceira, leitura sem código novo | a propagação, de re-renderização a granular; fecha o quadrado | a orquestração por acumulação | ADR 0029 |
+| React com RxJS × Solid com RxJS | terceira, leitura sem código novo | a propagação, de re-renderização a granular | a orquestração por acumulação | ADR 0029 |
 
 Os pares de antes saíram da análise e estão nos trabalhos futuros da
 conclusão: a cadeia de 2026-10-25 (Web Component → Web Component com

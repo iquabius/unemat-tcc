@@ -1,12 +1,12 @@
 # 0029. A avaliação em três rodadas
 
-2026-11-10. A análise que lê cada implementação num tamanho só não diz
-se a diferença entre os modelos de programação se mantém quando o
-código cresce ou muda de forma. Interfaces pequenas isolam uma escolha
-de projeto (Green e Blackwell 1998, p. 62), mas a viscosidade aumenta
-com o programa (p. 14), e Kiss (2014) avaliou num tamanho só, deixando
-como trabalho futuro estender as implementações com requisitos novos
-(p. 103-104).
+2026-11-10, revisto em 2026-11-21. A análise que lê cada implementação
+num tamanho só não diz se a diferença entre os modelos de programação
+se mantém quando o código cresce ou muda de forma. Interfaces pequenas
+isolam uma escolha de projeto (Green e Blackwell 1998, p. 62), mas a
+viscosidade aumenta com o programa (p. 14), e Kiss (2014) avaliou num
+tamanho só, deixando como trabalho futuro estender as implementações
+com requisitos novos (p. 103-104).
 
 Critérios:
 
@@ -113,9 +113,9 @@ dela e chega ao comportamento da origem, para a viscosidade (ADR
 0050). Além dos seis passos, duas leituras atravessam a propagação sem
 código novo, com as listagens lado a lado (`docs/duas-comparacoes.md`):
 o React com `useReducer` contra o Solid com mensagem, e o React com
-RxJS contra o Solid com RxJS, que fecha o quadrado do React, do Solid e
-dos dois com RxJS, o teste de interação entre os eixos. O outro lado do
-quadrado, o React contra o Solid, vem da segunda rodada.
+RxJS contra o Solid com RxJS. Com o React contra o Solid, que vem da
+segunda rodada, elas fecham o quadrado do React e do Solid nas três
+orquestrações, o teste de interação entre os eixos.
 
 O React se liga ao RxJS pelo `useSyncExternalStore`, que vem no React e
 deixa a ponte escrita no código, e não pelo `@react-rxjs/core`, uma

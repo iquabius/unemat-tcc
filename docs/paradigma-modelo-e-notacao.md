@@ -126,10 +126,11 @@ propagação pelo sinal escrito (ADR 0021). O passo do Lit ao React não
 muda eixo, só a montagem, do *template* ao JSX, e o modelo de componente,
 da classe à função, e é o controle; o do React ao Solid muda a
 propagação, de re-renderização a granular. Na terceira rodada, na Busca,
-no Login e no Placar ao Vivo, o quadrado (o React, o Solid e os dois com
-RxJS) lê se a diferença num eixo depende do modo no outro; as escadas do
-React e do Solid descem a orquestração, de atribuição a mensagem e a
-acumulação; a linha da acumulação chega aos combinadores (o React com
+no Login e no Placar ao Vivo, o quadrado (o React e o Solid nas três
+orquestrações) lê se a diferença num eixo depende do modo no outro; as
+escadas do React e do Solid descem a orquestração, de atribuição a
+mensagem e a acumulação; a linha da acumulação chega aos combinadores
+(o React com
 derivados no RxJS); e o Web Component com Effect fica na ponta da fileira
 sequencial, a um passo do Web Component. O Cycle.js, que seria o
 entorno do núcleo, foi aos trabalhos futuros em 2026-11-10 (ADR 0042).
