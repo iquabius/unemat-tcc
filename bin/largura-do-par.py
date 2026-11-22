@@ -122,9 +122,10 @@ def pares(tex, capitulo="tex"):
                          " forma da exportação, \\begin{minted}[...]{língua} e a quebra")
             # O código vai até o começo da linha do \end{minted}, sem o
             # recuo dele, que o LaTeX não lê como código e que viraria uma
-            # linha a mais, também no minted vazio.
+            # linha a mais. No minted vazio, a quebra da LINGUA é a que
+            # vem antes do \end{minted}, e o código fica vazio.
             linha_do_fim = tex.rindex("\n", 0, tex.rindex("\\end{minted}", 0, n.fim)) + 1
-            codigo = tex[lingua.end():max(linha_do_fim, lingua.end())]
+            codigo = tex[lingua.end():linha_do_fim]
             codigos.append(Codigo(tex[abre:fecha], lingua.group(1), codigo))
             fatias.append(tex[k:n.inicio])
             k = n.fim
