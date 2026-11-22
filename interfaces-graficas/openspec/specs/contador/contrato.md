@@ -1,7 +1,8 @@
 # Contador: contrato de responsabilidades
 
 As escolhas comuns às quatro tecnologias da análise (ADR 0048).
-O comportamento de cada versão está no `spec.md` e em `versoes/`.
+A especificação viva está no `spec.md`, e a de cada versão se compõe
+dos módulos de `versoes/`.
 
 ## Estado
 
