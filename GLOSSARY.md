@@ -822,13 +822,11 @@ documentação do Android chame assim o declarativo; paradigma declarativo
 
 **Modelo de computação**:
 Sistema formal que define uma linguagem e como uma máquina abstrata
-executa as sentenças dela (Van Roy e Haridi, 2004). É o mesmo nas
-tecnologias web, todas em TypeScript, e os modelos de programação se
-constroem sobre ele.
-Não é o modelo de programação: o modelo de computação diz como a
+executa as sentenças dela (Van Roy e Haridi, 2004). Não é o modelo de
+programação, que se constrói sobre ele: o modelo de computação diz como a
 linguagem executa, e o de programação, como o programador coordena nela
-evento, estado e tela; as tecnologias comparadas mudam o segundo sobre o
-mesmo primeiro.
+evento, estado e tela, e as tecnologias web comparadas, todas em
+TypeScript, mudam o segundo sobre o mesmo primeiro.
 _Avoid_: "modelo" sozinho; modelo de computação para o mecanismo de uma
 tecnologia, como a re-renderização (é parte do modelo de programação)
 
