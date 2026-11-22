@@ -843,8 +843,8 @@
    LuaLaTeX que termina sem erro é copiado para =latexdiff-ao-vivo.pdf=
    (o =bin/latexdiff-ao-vivo.latexmkrc=), que pula a passada em que o vão
    de um par lado a lado é menor que o que a listagem do filtro na
-   coluna (b) pede (o par sem a marca do vão largo no =.aux=, ou com a
-   de outra compilação), que o =texto/latex/src_code.sty= avisa no
+   coluna (b) pede, com a (b) que cabe com o vão pedido, que o
+   =texto/latex/src_code.sty= avisa no
    =.log= e em que os números da (b) teriam menos vão do que pedem; um
    =.org= que não
    exporta ou um =refs.bib= quebrado deixam no Evince o último PDF bom, e
