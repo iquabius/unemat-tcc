@@ -175,3 +175,15 @@ navegação passou aqui também e saiu antes do commit.
   [[file:../web-component/README.org][../web-component/README.org]],
   seção "Mudança: o comentário da saída diz enviar". Conformidade desta
   pasta: 43 de 43, e as capturas ficaram iguais às versionadas.
+
+* Mudança: o pedido em andamento se cancela
+
+  Em 2026-11-22, as mesmas quatro edições da pasta sobre a frequência:
+  o =buscarJogos(time, pedido.signal)= no lugar do =pedirJogos(time)=, com o
+  =AbortController= do pedido em andamento guardado em
+  =pedidoDoFiltro= e abortado na edição nova e na saída. A receita, o
+  que se fez, as fontes e os defeitos de propósito, feitos nesta pasta,
+  estão em
+  [[file:../web-component+reconexao+bolao+frequencia+filtro/README.org][../web-component+reconexao+bolao+frequencia+filtro/README.org]],
+  seção "Mudança: o pedido em andamento se cancela". Conformidade desta
+  pasta: 45 de 45, e as capturas ficaram iguais às versionadas.

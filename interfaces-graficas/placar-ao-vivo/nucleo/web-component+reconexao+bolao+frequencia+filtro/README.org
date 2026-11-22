@@ -259,3 +259,154 @@ parênteses, o =tsc= e a conformidade (49 cenários) logo depois.
   [[file:../web-component/README.org][../web-component/README.org]],
   seção "Mudança: o comentário da saída diz enviar". Conformidade desta
   pasta: 49 de 49, e as capturas ficaram iguais às versionadas.
+
+* Mudança: o pedido em andamento se cancela
+
+  Em 2026-11-22, a revisão dos commits da especificação da segunda
+  rodada achou que o filtro não tinha pedido em andamento que se
+  pudesse cancelar: o =pedirJogos(time)= devolvia os jogos na hora, e
+  só a espera de =ESPERA_FILTRO_MS= se cancelava, contra o ADR 0029,
+  que pede o filtro com o pedido anterior cancelado, e a tcc-dnk5. O
+  domínio ganhou o =buscarJogos=, que responde 500 ms
+  depois do pedido (=LATENCIA_FILTRO_MS=) e aceita um =AbortSignal=, e
+  o =foiCancelado=; a especificação do filtro ganhou os cenários do
+  pedido cancelado. A latência, a tabela anterior até a resposta e a
+  correção direta da especificação, sem delta novo, são decisões do
+  autor de 2026-11-22.
+
+** Receita, escrita antes da primeira tecnologia
+
+   A mesma nas oito pastas do filtro, na ordem da receita do filtro
+   (Web Component, React, Solid e Lit, primeiro sobre a frequência e
+   depois sobre a primeira rodada), e copiada só no registro sobre a
+   frequência de cada tecnologia, como este; o da primeira rodada
+   aponta para ele. Objetivo: o pedido sai pelo
+   =buscarJogos(time, pedido.signal)=, com um =AbortController= novo a cada
+   pedido; a edição nova do campo e a saída da tela abortam o pedido em
+   andamento, além de cancelar a espera; só a resposta do pedido que
+   não se abortou troca os jogos do resultado, e a rejeição do
+   cancelamento (=foiCancelado=) não chega à tela.
+
+   Cenários que a conferem, no requisito "Filtro de jogos por time":
+   "sair cancela o pedido em andamento", "a edição nova cancela o
+   pedido em andamento" e "só a última busca chega à tela", este com o
+   nome sem o "após 300 ms" da receita do filtro, que a resposta
+   tornou falso. Os outros do filtro e das mudanças anteriores não
+   podem quebrar.
+
+   Passos: trocar =pedirJogos= por =buscarJogos= e =foiCancelado= no
+   =import=; guardar o controlador do pedido em andamento ao lado da
+   espera; na edição, abortá-lo antes de agendar a espera nova, e,
+   quando ela vence, criar o controlador, pedir e trocar os jogos na
+   resposta; abortá-lo também na saída.
+
+** O que se fez
+
+   As quatro edições, todas em =src/main.ts=, feitas em sequência, com
+   o =tsc= da construção e o =npm run conformidade= só depois da
+   última, e não a cada uma, como no registro do filtro:
+
+   1. No =import=, =buscarJogos,= e =foiCancelado,= no lugar de
+      =pedirJogos,=. Mudança.
+   2. O campo =private pedidoDoFiltro?: AbortController;=, logo depois
+      de =esperaDoFiltro=, e o comentário acima dos dois, que passa a
+      dizer o pedido em andamento. Mudança.
+   3. =this.pedidoDoFiltro?.abort();= no =disconnectedCallback()=,
+      depois do =clearTimeout(this.esperaDoFiltro);=. Mudança.
+   4. No =filtrar(time: string)=, o =this.pedidoDoFiltro?.abort();=
+      antes do =setTimeout=, e, dentro dele, o =new AbortController()=
+      guardado em =pedidoDoFiltro= e o
+      =buscarJogos(time, pedido.signal).then(...)=, que troca
+      =this.jogos= e chama =mostrarFiltro()= na resposta e relança a
+      rejeição que não é cancelamento; o comentário do método diz que
+      só a resposta do último pedido chega à tela. Mudança.
+
+   As mesmas quatro, com as mesmas linhas, na pasta sobre a primeira
+   rodada. Repetições: o =abort()= escrito duas vezes, na edição e na
+   saída, ao lado do =clearTimeout= que já se repetia nos dois lugares.
+
+   Conformidade desta pasta: 51 de 51; as capturas ficaram iguais às
+   versionadas.
+
+** A ordem forçada e a avaliação progressiva
+
+   A edição 1 tira o =pedirJogos= do =import=, que o =filtrar= ainda
+   chama até a edição 4: entre as duas, a construção falharia pelo nome
+   que falta, e o teste não rodaria com o código incompleto (não se
+   rodou o =tsc= entre as edições, só depois da última). A edição 2 vem
+   antes da 3 e da 4, que usam o controlador; a 3 e a 4 podem trocar
+   de lugar. Pôr no =import= o =buscarJogos= e o =foiCancelado= antes
+   da 4 e tirar o =pedirJogos= só depois dela deixaria a construção de
+   pé a cada passo.
+
+   Desvio da receita: os passos dela deixam a saída por último, e as
+   edições fazem a saída na 3, antes do =filtrar= da 4, na ordem em que
+   os dois aparecem em =src/main.ts=. A troca não muda o resultado,
+   porque nenhuma das duas depende da outra, e a receita fica como foi
+   escrita.
+
+** O que li antes de editar
+
+   - O =filtrar=, o campo =esperaDoFiltro= e o =disconnectedCallback()=
+     em =src/main.ts=.
+   - O =autenticar= do Login e o =enviarReserva= da Reserva, antes de
+     escrever o =buscarJogos= e o =foiCancelado= do domínio, no commit
+     da especificação, e os cenários novos de =cenarios/filtro.ts=.
+   - As páginas do MDN da seção Fontes.
+
+** Decisões e APIs
+
+   - O controlador novo a cada pedido, e não um só para o painel: o
+     =AbortSignal= abortado não serve a outro pedido (MDN, abaixo).
+     O =AbortController= e o =AbortSignal= são os de
+     =typescript/lib/lib.dom.d.ts:3352= e de
+     =typescript/lib/lib.dom.d.ts:3381= (TypeScript 6.0.3).
+   - A rejeição que não é cancelamento se relança, e não se ignora: o
+     servidor simulado só rejeita no cancelamento, e outra falha
+     apareceria como erro não tratado, em vez de sumir.
+   - O =abort()= na edição, e não só quando a espera vence: o pedido
+     anterior se cancela já na edição nova, como diz o requisito, e o
+     cenário confere a contagem logo depois dela.
+
+** Fontes
+
+   A licença do MDN, na prosa e nos exemplos de código, está na seção
+   Fontes da seleção do jogo, em
+   [[file:../web-component/README.org][../web-component/README.org]].
+
+   - MDN, "AbortSignal", seção "Aborting a fetch operation using an
+     explicit signal",
+     [[https://developer.mozilla.org/en-US/docs/Web/API/AbortSignal#aborting_a_fetch_operation_using_an_explicit_signal]],
+     lida em 2026-11-22 na fonte do mdn/content: antes de cada pedido,
+     um controlador novo, cujo =signal= vai ao pedido, e o =abort()=
+     rejeita a Promise com um =DOMException= de nome =AbortError=.
+     Valida o =new AbortController()= a cada pedido, o
+     =pedido.signal= passado ao =buscarJogos= e o =foiCancelado=.
+   - MDN, "AbortController",
+     [[https://developer.mozilla.org/en-US/docs/Web/API/AbortController]],
+     lida no mesmo dia: o =abort()= aborta a operação assíncrona antes
+     de ela terminar. Valida o =this.pedidoDoFiltro?.abort()= na edição
+     e na saída.
+
+** O que o teste pegou
+
+   Antes das edições, com o domínio e os cenários novos, esta pasta e a
+   da primeira rodada reprovavam nos três cenários do cancelamento.
+   Defeitos de propósito, na pasta sobre a primeira rodada, um de cada
+   vez:
+
+   - sem o =this.pedidoDoFiltro?.abort();= do =disconnectedCallback()=:
+     44 de 45, com "sair cancela o pedido em andamento" reprovado;
+   - sem o =this.pedidoDoFiltro?.abort();= do =filtrar=: 44 de 45, com
+     "a edição nova cancela o pedido em andamento" reprovado.
+
+   Com as linhas de volta, os 45 passaram.
+
+** Para o autor confirmar
+
+   - A rejeição que não é cancelamento se relança no tratador da
+     Promise e vira rejeição não tratada, que só aparece no console:
+     o servidor simulado não falha, e nenhum cenário a confere.
+   - O nome do cenário "só a última busca chega à tela" sem o
+     "após 300 ms", que a resposta de 500 ms tornaria falso; o delta
+     arquivado do filtro, de 2026-11-13, guarda o nome antigo.

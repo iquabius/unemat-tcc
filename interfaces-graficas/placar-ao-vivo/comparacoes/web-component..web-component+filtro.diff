@@ -10,7 +10,7 @@ index ae2e80c..742dce0 100644
    "type": "module",
    "description": "Placar ao Vivo em Web Component (DOM puro, classe e callbacks)",
 diff --git a/web-component/src/main.ts b/web-component+filtro/src/main.ts
-index cedad7e..d31319c 100644
+index cedad7e..ffecba3 100644
 --- a/web-component/src/main.ts
 +++ b/web-component+filtro/src/main.ts
 @@ -1,4 +1,5 @@
@@ -19,18 +19,19 @@ index cedad7e..d31319c 100644
    JOGOS,
    MENSAGENS,
    ROTULOS,
-@@ -10,7 +11,9 @@ import {
+@@ -10,7 +11,10 @@ import {
    formatarTempo,
    golsNovos,
    noPalpite,
 -  vizinho,
-+  pedirJogos,
++  buscarJogos,
++  foiCancelado,
 +  vizinhoVisivel,
 +  type Jogo,
    type Lote,
  } from "../../../dominio";
  import { hospedar } from "../../../../pagina";
-@@ -20,6 +23,8 @@ const modelo = /* HTML */ `
+@@ -20,6 +24,8 @@ const modelo = /* HTML */ `
    <section class="painel">
      <p class="situacao" role="status"></p>
      <p class="atualizacao"></p>
@@ -39,18 +40,20 @@ index cedad7e..d31319c 100644
      <table>
        <thead>
          <tr>
-@@ -86,6 +91,10 @@ class PainelDePlacares extends HTMLElement {
+@@ -86,6 +92,12 @@ class PainelDePlacares extends HTMLElement {
    // O código do jogo selecionado, nenhum na abertura: a seleção fica presa
    // ao jogo, e não à posição da linha.
    private selecionado?: string;
 +  // Os jogos do resultado do filtro, todos na abertura, sem pedido, e a
-+  // espera da busca agendada, que uma edição nova e a saída cancelam.
++  // espera da busca agendada e o pedido em andamento, que uma edição nova
++  // e a saída cancelam.
 +  private jogos: readonly Jogo[] = JOGOS;
 +  private esperaDoFiltro?: ReturnType<typeof setTimeout>;
++  private pedidoDoFiltro?: AbortController;
  
    connectedCallback() {
      this.innerHTML = modelo;
-@@ -133,6 +142,8 @@ class PainelDePlacares extends HTMLElement {
+@@ -133,6 +145,8 @@ class PainelDePlacares extends HTMLElement {
        this.celulas.set(jogo.codigo, celulas);
      }
  
@@ -59,21 +62,33 @@ index cedad7e..d31319c 100644
      this.pausa.addEventListener("click", () => this.alternarPausa());
      this.anterior.addEventListener("click", () => this.andar(-1));
      this.proximo.addEventListener("click", () => this.andar(1));
-@@ -145,10 +156,34 @@ class PainelDePlacares extends HTMLElement {
+@@ -145,10 +159,46 @@ class PainelDePlacares extends HTMLElement {
    // Sem isto, o servidor continua enviando lotes, e o relógio continua
    // batendo, para um painel fora da página.
    disconnectedCallback() {
 +    clearTimeout(this.esperaDoFiltro);
++    this.pedidoDoFiltro?.abort();
      this.conexao?.close();
      this.pararRelogio?.();
    }
  
-+  // Só a última edição pede os jogos, ESPERA_FILTRO_MS depois dela.
++  // Só a última edição pede os jogos, ESPERA_FILTRO_MS depois dela, e só
++  // a resposta do último pedido chega à tela.
 +  private filtrar(time: string) {
 +    clearTimeout(this.esperaDoFiltro);
++    this.pedidoDoFiltro?.abort();
 +    this.esperaDoFiltro = setTimeout(() => {
-+      this.jogos = pedirJogos(time);
-+      this.mostrarFiltro();
++      const pedido = new AbortController();
++      this.pedidoDoFiltro = pedido;
++      buscarJogos(time, pedido.signal).then(
++        (jogos) => {
++          this.jogos = jogos;
++          this.mostrarFiltro();
++        },
++        (erro) => {
++          if (!foiCancelado(erro)) throw erro;
++        },
++      );
 +    }, ESPERA_FILTRO_MS);
 +  }
 +
@@ -94,7 +109,7 @@ index cedad7e..d31319c 100644
    private conectar() {
      this.conexao = new EventSource(URL_DOS_PLACARES);
      this.conexao.addEventListener("message", (mensagem) =>
-@@ -188,14 +223,15 @@ class PainelDePlacares extends HTMLElement {
+@@ -188,14 +238,15 @@ class PainelDePlacares extends HTMLElement {
      this.mostrarDetalhe();
    }
  
@@ -113,7 +128,7 @@ index cedad7e..d31319c 100644
      this.mostrarDetalhe();
    }
  
-@@ -204,11 +240,12 @@ class PainelDePlacares extends HTMLElement {
+@@ -204,11 +255,12 @@ class PainelDePlacares extends HTMLElement {
    private andar(passo: -1 | 1) {
      const [botao, outro] =
        passo < 0 ? [this.anterior, this.proximo] : [this.proximo, this.anterior];

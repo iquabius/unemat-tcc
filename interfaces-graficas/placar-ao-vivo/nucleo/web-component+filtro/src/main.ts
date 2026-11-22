@@ -11,7 +11,8 @@ import {
   formatarTempo,
   golsNovos,
   noPalpite,
-  pedirJogos,
+  buscarJogos,
+  foiCancelado,
   vizinhoVisivel,
   type Jogo,
   type Lote,
@@ -92,9 +93,11 @@ class PainelDePlacares extends HTMLElement {
   // ao jogo, e não à posição da linha.
   private selecionado?: string;
   // Os jogos do resultado do filtro, todos na abertura, sem pedido, e a
-  // espera da busca agendada, que uma edição nova e a saída cancelam.
+  // espera da busca agendada e o pedido em andamento, que uma edição nova
+  // e a saída cancelam.
   private jogos: readonly Jogo[] = JOGOS;
   private esperaDoFiltro?: ReturnType<typeof setTimeout>;
+  private pedidoDoFiltro?: AbortController;
 
   connectedCallback() {
     this.innerHTML = modelo;
@@ -157,16 +160,28 @@ class PainelDePlacares extends HTMLElement {
   // batendo, para um painel fora da página.
   disconnectedCallback() {
     clearTimeout(this.esperaDoFiltro);
+    this.pedidoDoFiltro?.abort();
     this.conexao?.close();
     this.pararRelogio?.();
   }
 
-  // Só a última edição pede os jogos, ESPERA_FILTRO_MS depois dela.
+  // Só a última edição pede os jogos, ESPERA_FILTRO_MS depois dela, e só
+  // a resposta do último pedido chega à tela.
   private filtrar(time: string) {
     clearTimeout(this.esperaDoFiltro);
+    this.pedidoDoFiltro?.abort();
     this.esperaDoFiltro = setTimeout(() => {
-      this.jogos = pedirJogos(time);
-      this.mostrarFiltro();
+      const pedido = new AbortController();
+      this.pedidoDoFiltro = pedido;
+      buscarJogos(time, pedido.signal).then(
+        (jogos) => {
+          this.jogos = jogos;
+          this.mostrarFiltro();
+        },
+        (erro) => {
+          if (!foiCancelado(erro)) throw erro;
+        },
+      );
     }, ESPERA_FILTRO_MS);
   }
 
