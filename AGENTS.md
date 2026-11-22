@@ -139,7 +139,8 @@ As tarefas vivem no [Beads](https://github.com/gastownhall/beads) (`bd`
   cada escrita, inclusive as feitas no Scotty (`export.auto` e
   `export.interval: 1ms` em `.beads/config.yaml`). Todo commit que cria,
   muda ou fecha uma tarefa leva esse arquivo, e o commit que resolve uma
-  tarefa a fecha. A tarefa que a sessão cria, muda ou fecha a pedido do
+  tarefa a fecha, salvo nas revisões conduzidas pelo Codex, em que o
+  fechamento fica com o autor. A tarefa que a sessão cria, muda ou fecha a pedido do
   autor vai ao commit no mesmo turno (seção "Commits"). O arquivo é só
   um retrato, para ler no git: nunca se edita à mão nem se importa de
   volta.
@@ -433,7 +434,9 @@ não mesclado é provisório, e a história dele se condensa antes do merge
    rodar: `git revisao excecao -m "<motivo do autor>"`, que só o autor
    decide. Nenhum commit `fixup!` chega ao ramo principal, e o que já está
    nele só se reescreve pela regra da seção "Commits".
-6. **Merge**, montado na worktree e levado ao ramo principal por fast-forward,
+6. **Merge**, a cargo do autor quando o Codex conduz a revisão. O Codex
+   entrega o ramo com o relatório e a ponta marcada depois do veredito
+   favorável e dos testes. O merge é montado na worktree e levado ao ramo principal por fast-forward,
    porque o índice do checkout principal pode guardar o texto não
    aprovado e o `git merge --no-ff` recusa índice com mudança (o fast-forward o
    preserva, testado em 2026-10-07). O fast-forward roda no checkout
@@ -517,10 +520,11 @@ leia a nota e rode o comando de novo.
 ## Commits
 
 Mensagens em português, no imperativo, sem prefixo, explicando o problema
-antes da solução (skill `mensagem-de-commit`). O commit que resolve uma tarefa
-fecha a tarefa e leva do `.beads/issues.jsonl` só as tarefas dele
-(`bin/juntar-tarefas.py --so`, seção "Tarefas"); o que altera uma
-implementação inclui as capturas (`interfaces-graficas/AGENTS.md`). Com
+antes da solução (skill `mensagem-de-commit`). Quando o Codex conduz as
+revisões, o autor fecha a tarefa depois de receber o resultado. Nos
+demais casos, o commit que resolve a tarefa a fecha. Cada commit leva
+só as próprias tarefas (`bin/juntar-tarefas.py --so`, seção "Tarefas").
+O que altera uma implementação inclui as capturas (`interfaces-graficas/AGENTS.md`). Com
 outra sessão no mesmo checkout, prepare só os próprios arquivos, por
 índice temporário (`GIT_INDEX_FILE`) se o índice compartilhado tiver
 mudanças alheias. No checkout principal, todo commit nomeia os arquivos
@@ -551,8 +555,8 @@ O registro sai no turno em que nasce: a linha de
 `acervo/procedencia.tsv`, no turno em que a cópia entra no acervo, e a
 tarefa que o autor pediu, no turno em que ela é criada, mudada ou
 fechada, cada uma num commit que leva só ela: a linha, por índice
-temporário, e a tarefa, pelo comando da seção "Tarefas". A tarefa que
-o trabalho resolve fecha no commit dele. A nota e o ADR saem logo
+temporário, e a tarefa, pelo comando da seção "Tarefas". O fechamento
+segue a atribuição no início de "Commits". A nota e o ADR saem logo
 depois da decisão que os fecha. Ficam na árvore só o texto de
 `texto/*.org`, que espera a revisão (ADR 0023),
 e a nota cujo conteúdo o autor ainda não aprovou. Nenhum pedido proíbe o

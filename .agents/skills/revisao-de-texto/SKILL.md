@@ -47,7 +47,8 @@ página indicada e só então apresenta o trecho e as alternativas ao autor,
 uma decisão por mensagem. Se o perfil, o login, a fonte ou a resposta
 faltarem, identifica o que ficou pendente e retoma a etapa depois. Só o
 Codex aplica o que foi
-decidido e commita o texto depois do aprovo do autor.
+decidido e commita o texto depois do aprovo do autor. O fechamento de
+tarefa fica com o autor.
 
 Nos comandos abaixo, `distrobox-host-exec` leva Emacs, TeX Live e Evince
 ao host quando a sessão está na distrobox. No host, rode esses comandos
@@ -554,7 +555,7 @@ fim, com o comando da seção "Tarefas" do `AGENTS.md`.
    O commit, depois do aprovo, leva
    `texto/*.org`, `texto/latex/*.tex` dos capítulos, `texto/fontes/*.org`,
    `texto/refs.bib` e, se
-   a passada fecha ou muda tarefa, o `.beads/issues.jsonl` com só as
+   a passada muda tarefa, o `.beads/issues.jsonl` com só as
    tarefas da passada: ele é o banco inteiro, e leva as tarefas que outras
    sessões mudaram e não commitaram, então o commit é o comando único da
    seção "Tarefas" do AGENTS.md: `bd export`, `bin/juntar-tarefas.py --so
