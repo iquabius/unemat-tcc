@@ -145,7 +145,7 @@ cada.
 |---|---|---|---|
 | atribuição × manual | Web Component (núcleo) | o *callback* registrado atribui o estado, e o programador escreve a atualização da tela passo a passo | HTML num texto, atribuído ao `innerHTML` uma vez, e `createElement` nas partes repetidas |
 | atribuição × re-renderização | Lit e React (núcleo) | o *callback* chama o *setter*; o componente inteiro é a expressão do estado, que o ambiente de execução reexecuta a cada alteração (no Lit, o `render()`), e o derivado é uma constante no corpo | JSX, no React; *template* `html`, no Lit |
-| atribuição × granular | Solid (núcleo) | o *callback* chama o *setter*; o código em que se escreve o derivado roda só quando a dependência muda (`createMemo` ou uma função lida num trecho da tela), e a leitura se marca com uma chamada, traço do Solid (ADR 0049) | JSX numa função, num dialeto um pouco diferente |
+| atribuição × granular | Solid (núcleo) | o *callback* chama o *setter*; o código em que se escreve o derivado não roda de novo a cada renderização (`createMemo` ou uma função lida num trecho da tela), e a leitura se marca com uma chamada, traço do Solid (ADR 0049) | JSX numa função, num dialeto um pouco diferente |
 | sequencial × manual | Web Component com Effect (núcleo, terceira rodada) | o código espera o próximo evento, com `yield*`, e segue em ordem | a do Web Component |
 | mensagem × re-renderização | React com `useReducer` (núcleo, terceira rodada) | o evento vira uma mensagem, tratada por uma função `update` pura | JSX |
 | mensagem × granular | Solid com mensagem (núcleo, terceira rodada) | o evento vira uma mensagem, tratada por um *reducer* que alimenta um *store* | JSX numa função |

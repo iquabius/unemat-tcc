@@ -414,8 +414,9 @@ valores derivados e da tela em relação ao estado. Quatro modos: manual, em
 que o programador escreve a atualização, o imperativo; por
 re-renderização, em que o código em que se escreve o derivado roda de
 novo a cada renderização, e o derivado é uma constante no componente;
-granular, em que esse código roda só quando a dependência muda, e o
-derivado tem marca própria (`createMemo`, `computed`, `$derived`); e por
+granular, em que esse código não roda de novo a cada renderização, e
+o derivado tem marca própria (`createMemo`, `computed`, `$derived`) ou
+se escreve numa função, que roda quando é lida; e por
 combinadores, em que a dependência se escreve com operadores sobre
 fluxos que nomeiam as fontes. Os três últimos são declarativos, e a
 re-renderização e o granular têm o mesmo grau: diferem no tipo, pela
