@@ -742,8 +742,8 @@ analítica, feita por especialista (Blandford e Green, 2008), como a de
 Kiss (2014). Descreve a posição de cada notação em cada DC, sem dizer
 qual é melhor, porque as dimensões "are not good or bad in themselves"
 (Blackwell e Green, 2003); o que a posição facilita ou dificulta numa
-atividade fica à parte, na adequação à atividade. Comparar fica para o
-objetivo e para a análise.
+atividade fica à parte, na adequação à atividade, e comparar, no
+objetivo e na análise.
 _Avoid_: juízo; análise (a seção que compara os modelos de programação);
 avaliação para o que ela encontra (posição); avaliar no lugar de
 comparar (ADR 0014); *feature analysis* e triagem de Kitchenham (1996),
