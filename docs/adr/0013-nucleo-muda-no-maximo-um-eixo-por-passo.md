@@ -1,13 +1,13 @@
 # 0013. O núcleo muda no máximo um eixo por passo
 
-2026-11-07, revisto em 2026-11-20 e em 2026-11-21. A análise atribui
-cada diferença entre duas implementações a um modelo de programação, e
-perde a causa quando as duas diferem em várias coisas de uma vez. O
-desenho de 2026-10-31 tinha, na primeira e na segunda rodada, um passo
-só na propagação, do Web Component ao React, que mudava junto a
-montagem da tela e o modelo de componente, sem controle no núcleo, e
-deixava o Lit, a coluna granular e a linha sequencial no entorno, que
-sai primeiro no corte.
+2026-11-07, revisto em 2026-11-20 e em 2026-11-21. A análise busca a
+causa de cada diferença entre duas implementações, o modelo de
+programação ou a tecnologia, e a perde quando as duas diferem em várias
+coisas de uma vez. O desenho de 2026-10-31 tinha, na primeira e na
+segunda rodada, um passo só na propagação, do Web Component ao React,
+que mudava junto a montagem da tela e o modelo de componente, sem
+controle no núcleo, e deixava o Lit, a coluna granular e a linha
+sequencial no entorno, que sai primeiro no corte.
 
 Critérios:
 
