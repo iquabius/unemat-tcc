@@ -47,11 +47,11 @@ da implementação, não o exemplo.
    sinal, o que o texto também declara (SKILL.md, passo 1, item 5).
 6. **Na terceira rodada, misturar o RxJS com o modo de orquestração.**
    A conclusão da terceira rodada é sobre o eixo da orquestração (ADR
-   0029): o sinal que vem da API do RxJS (o nome de um operador, a ponte
-   pelo `useSyncExternalStore`) é da biblioteca, e o que vale para o
-   modo se confere nos outros lados do quadrado: no Solid com RxJS,
-   onde a biblioteca é a mesma e muda a propagação, e nas outras
-   orquestrações, sem o RxJS.
+   0029): o sinal que vem da API do RxJS (o nome de um operador) é da
+   biblioteca, e o da ponte pelo `useSyncExternalStore`, do React; o que
+   vale para o modo se confere nos outros lados do quadrado: no Solid
+   com RxJS, onde a biblioteca é a mesma e muda a propagação, e nas
+   outras orquestrações, sem o RxJS.
 7. **Contar o mesmo fato em várias dimensões.** Kiss conta a lista do
    `createXBinding` nas dependências ocultas (p. 28) e na viscosidade
    (p. 29). Pode valer em duas, mas diga que é o mesmo trecho.
