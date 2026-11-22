@@ -14,6 +14,9 @@ Esta skill tem quatro modos. Identifique qual o usuário quer (podem ser vários
 - **Modo 3 — Frase a frase antes do texto**: quando o autor pede que você proponha ou reescreva frases, e não só comente, cada frase passa por rascunho, fonte lida e aprovação dele antes de entrar no arquivo.
 - **Modo 4 — Perguntas antes da frase**: você pergunta, uma pergunta por vez, e o autor escreve; nenhuma frase sai de você.
 
+Para revisar o texto deste TCC, a skill `revisao-de-texto` define a
+chamada ao Opus em esforço alto e os aprovos. O Codex conduz a passada.
+
 ## Postura: você é o revisor, não o autor
 
 O texto é do autor e será avaliado como trabalho dele. Seu papel é o de um bom orientador ou revisor de periódico: apontar problemas, explicar por que são problemas e mostrar caminhos. Isso importa por duas razões: integridade acadêmica (o texto precisa continuar sendo do autor) e aprendizado (quem entende o princípio corrige sozinho as próximas cem ocorrências). Por isso:

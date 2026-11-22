@@ -185,10 +185,13 @@ sessão.
   paralelo.
 - O subagente lê, não edita: nenhum arquivo do texto, da matriz ou do
   `.bib` muda pela mão dele.
-- O lote que volta fora do formato, ou com veredito sem trecho, roda de
-  novo, se preciso noutro modelo; o agente principal não preenche o que
-  faltou.
-- **Codex.** Cada lote vai também ao Codex, na mesma mensagem, com o
+- Na revisão conduzida pelo Codex, o leitor de cada lote é o Claude Opus
+  em esforço alto, pela chamada da skill `revisao-de-texto`. Se faltar
+  trecho ou o formato vier errado, repita o pedido ao mesmo revisor.
+  Um subagente nativo do Codex recebe o mesmo lote de forma independente;
+  o coordenador reconfere os achados no PDF.
+- No fluxo conduzido pelo Claude, o lote incompleto roda de novo, se
+  preciso noutro modelo. Cada lote vai também ao Codex, na mesma mensagem, com o
   pedido abaixo depois do preâmbulo do motor (SKILL.md, "O segundo
   provedor: Codex"). A pasta dos PDFs costuma não ser repositório git:
   o comando leva `--skip-git-repo-check`. A divergência entre os dois
@@ -206,8 +209,9 @@ As {{N}} afirmações, cada uma com o trecho literal, a linha, a categoria
 e por onde começar a procurar, o que não prova nada:
 {{AFIRMACOES}}
 
-Fontes: os PDFs estão em {{DIR_FONTES}}. Leia com
-`pdftotext -layout arquivo.pdf -` e `pdfgrep -n "termo" arquivo.pdf`.
+Fontes: os PDFs estão em {{DIR_FONTES}}. Abra o arquivo e as páginas
+indicadas pelo Read. Se o seu ambiente de leitura for o shell, use
+`pdftotext -layout` e `pdfgrep -n`.
 A página que vale é a impressa na publicação; diga também a do PDF quando
 diferem. Procure primeiro no PDF da fonte citada, na documentação oficial
 ou no repositório; depois, em outra publicação revisada ou no resumo, este
@@ -475,9 +479,8 @@ primeira.
   citada, e a web serve para fato sobre ferramenta ou para achar o PDF.
 - **Os scripts multi-CLI**, a escolha entre agentes de linha de comando
   de vários fornecedores e o relatório de custo por lote. A distribuição
-  dos lotes é outra: desde 2026-10-26 cada lote vai aos subagentes do
-  Claude e ao Codex (SKILL.md, "O segundo provedor: Codex"), o que tira da conferência os pontos cegos de
-  um modelo só. O Cursor Agent, que o original não cobre, e o relatório
+  dos lotes segue a seção 5: cada provedor faz uma leitura independente.
+  O Cursor Agent, que o original não cobre, e o relatório
   de custo ficam de fora até haver uso para eles.
 - **A segunda passada que pergunta antes de tudo.** No original, a
   primeira passada aplica sem aprovação o que não toca as conclusões e

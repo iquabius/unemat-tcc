@@ -14,6 +14,41 @@ autor. As regras curtas estão em `texto/AGENTS.md`, e o método
 de escrita, nos Modos 1, 3 e 4 da skill `escrita-academica`. Carregue a
 `escrita-academica` antes de começar.
 
+## Quem conduz a revisão
+
+As instruções de coordenação abaixo se dirigem ao Codex. Quando o
+Claude recebe um lote pelo perfil `revisor-de-texto`, ele lê as fontes
+e devolve o parecer à sessão que o chamou. A chamada de CLI parte do
+Codex uma vez por pedido; o leitor encerra sua parte ao responder.
+
+O Codex conduz a conversa com o autor e guarda o estado da passada. Na
+porta fechada, segue o pedido de escrita ou sabatina do autor. Quando há
+texto a revisar, delega a leitura crítica, a conferência dos PDFs e a
+proposta de alternativas ao perfil `revisor-de-texto` do Claude, em Opus
+com esforço alto. Na checagem do capítulo, abre uma chamada nova por lote.
+
+No checkout principal, passe à CLI o pedido pelo stdin. Inclua o trecho,
+o objetivo, os caminhos das fontes, as páginas e o formato de devolução
+da etapa. Antes da chamada, confira o login com `claude auth status` e
+se `~/.claude/agents/revisor-de-texto.md` está instalado. O revisor lê a
+versão do autor na árvore; se o objeto da passada
+for o índice ou o HEAD, inclua no pedido o trecho exato dessa versão.
+Para passagens extensas, indique as páginas do PDF em grupos legíveis.
+
+```sh
+claude -p --agent revisor-de-texto --model opus --effort high \
+    --tools Read,Glob,Grep --allowedTools Read,Glob,Grep --strict-mcp-config \
+    --permission-mode dontAsk --disable-slash-commands --no-session-persistence \
+    --output-format json < "$pedido"
+```
+
+O Codex confere a saída da CLI e a resposta do revisor, reabre o PDF na
+página indicada e só então apresenta o trecho e as alternativas ao autor,
+uma decisão por mensagem. Se o perfil, o login, a fonte ou a resposta
+faltarem, identifica o que ficou pendente e retoma a etapa depois. Só o
+Codex aplica o que foi
+decidido e commita o texto depois do aprovo do autor.
+
 Nos comandos abaixo, `distrobox-host-exec` leva Emacs, TeX Live e Evince
 ao host quando a sessão está na distrobox. No host, rode esses comandos
 diretamente.
