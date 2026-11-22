@@ -293,16 +293,17 @@
   \fi}
 % O ! do segundo argumento o quer colado ao primeiro, como a exportação o
 % escreve: sem ele, o [ do começo do corpo, depois da quebra de linha,
-% viraria a largura.
-\NewDocumentEnvironment{ladoalado}{O{2}!o}{%
+% viraria a largura. O segundo argumento que não vem fica vazio, que o
+% \ladoalado@larguras lê como as colunas iguais.
+\NewDocumentEnvironment{ladoalado}{O{2}!O{}}{%
   \stepcounter{ladoalado}%
   \ladoalado@dentrotrue
   \setlength{\ladoalado@total}{\linewidth}%
   \def\ladoalado@algarismos{#1}%
-  \IfNoValueTF{#2}{\def\ladoalado@caracteres{}}{\def\ladoalado@caracteres{#2}}%
+  \def\ladoalado@caracteres{#2}%
   \@ifundefined{ladoalado@largo@\theladoalado}%
     {\ladoalado@largofalse}{\ladoalado@largotrue}%
-  \IfNoValueTF{#2}{\ladoalado@larguras{#1}{}}{\ladoalado@larguras{#1}{#2}}%
+  \ladoalado@larguras{#1}{#2}%
   % O :largura que não cabe com a marca, que o .aux pode guardar de
   % outro par, depois de um par entrar antes deste, ou de outra
   % compilação, fica com o vão estreito, com um aviso, para a compilação
@@ -313,7 +314,7 @@
     \PackageWarning{src_code}{A coluna (b) do par \theladoalado\space nao
       cabe com o vao largo; o par fica com o estreito}%
     \ladoalado@largofalse
-    \IfNoValueTF{#2}{\ladoalado@larguras{#1}{}}{\ladoalado@larguras{#1}{#2}}%
+    \ladoalado@larguras{#1}{#2}%
   \fi\fi
   \ifdim\ladoalado@colb>\ladoalado@moldura\else
     \PackageError{src_code}{O :largura #2 nao deixa largura a coluna (b)}%
