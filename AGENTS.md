@@ -139,7 +139,7 @@ As tarefas vivem no [Beads](https://github.com/gastownhall/beads) (`bd`
   cada escrita, inclusive as feitas no Scotty (`export.auto` e
   `export.interval: 1ms` em `.beads/config.yaml`). Todo commit que cria,
   muda ou fecha uma tarefa leva esse arquivo, e o commit que resolve uma
-  tarefa a fecha, salvo nas revisões conduzidas pelo Codex, em que o
+  tarefa a fecha, salvo nos trabalhos conduzidos pelo Codex, em que o
   fechamento fica com o autor. A tarefa que a sessão cria, muda ou fecha a pedido do
   autor vai ao commit no mesmo turno (seção "Commits"). O arquivo é só
   um retrato, para ler no git: nunca se edita à mão nem se importa de
