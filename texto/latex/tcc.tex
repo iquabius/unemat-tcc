@@ -74,24 +74,29 @@
 \definecolor{vrazul}{HTML}{0A32FF}
 % Uma unidade é um pixel da imagem original, com 2000 px em 15,6 cm; o y
 % cresce para baixo, como na imagem, para as medidas entrarem sem conta.
+% A escala de 0,77 leva a moldura a uns 12 cm, 75% da largura do texto,
+% como a figura ocupa na página da fonte (288 dos 384 pt da mancha, na
+% p. 4 do PDF). O transform shape reduz os nós, os textos e as setas
+% vazadas, que são nós; as espessuras das linhas e as pontas das
+% ligações, que ele não alcança, já vêm multiplicadas por 0,77.
 \tikzset{
   % As pontas da fonte são abertas, em V: a Straight Barb, com 25 por 26
   % px na imagem nas setas de baixo.
-  vanroy/.style={x=0.0078cm, y=-0.0078cm,
-    >={Straight Barb[length=0.2cm, width=0.2cm]}, font=\sffamily},
-  moldura/.style={draw=black!76, line width=0.3pt},
-  lingua/.style={draw=black!55, line width=0.5pt, minimum size=0.585cm,
+  vanroy/.style={x=0.0078cm, y=-0.0078cm, scale=0.77, transform shape,
+    >={Straight Barb[length=0.154cm, width=0.154cm]}, font=\sffamily},
+  moldura/.style={draw=black!76, line width=0.23pt},
+  lingua/.style={draw=black!55, line width=0.385pt, minimum size=0.585cm,
     inner sep=0pt, anchor=north west},
-  paradigma/.style={draw=black, line width=1.6pt, minimum size=0.56cm,
+  paradigma/.style={draw=black, line width=1.23pt, minimum size=0.56cm,
     inner sep=0pt, anchor=north west},
-  conceito/.style={draw=black, line width=2.6pt, minimum size=0.6cm,
+  conceito/.style={draw=black, line width=2pt, minimum size=0.6cm,
     inner sep=0pt, anchor=north west},
-  liga/.style={-{Straight Barb[length=0.17cm, width=0.17cm]}, black!70,
-    line width=0.3pt},
-  vazada/.style={single arrow, draw=black, line width=0.6pt, fill=white,
+  liga/.style={-{Straight Barb[length=0.131cm, width=0.131cm]}, black!70,
+    line width=0.23pt},
+  vazada/.style={single arrow, draw=black, line width=0.46pt, fill=white,
     minimum height=0.9cm, minimum width=0.32cm, single arrow head extend=0.16cm,
     inner sep=0pt},
-  passo/.style={->, line width=0.6pt},
+  passo/.style={->, line width=0.46pt},
   % Os corpos na proporção da fonte: "Languages" ocupa 277 dos 2000 px da
   % imagem, e "Linguagens", com uma letra a mais, fica com uns 300; as
   % relações, na mesma razão.
