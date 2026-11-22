@@ -1868,6 +1868,7 @@ class MesmaAlturaComESemOLatexdiff(unittest.TestCase):
             self.assertEqual(quebras_fora_do_lugar(linhas_com), [], linhas_com)
         else:
             self.assertEqual(linhas_com, linhas)
+        return palavras_sem, palavras_com
 
     def test_lualatex(self):
         self.mesma_altura("lualatex")
@@ -1963,6 +1964,37 @@ class MesmaAlturaNoParComLargura(MesmaAlturaNoParLadoALado):
 
     LARGURA = 12
     DESLOCAMENTO = 2 * 4.13
+
+    def mesma_altura(self, motor):
+        # A mesma altura, a quebra e o deslocamento da (b) passariam
+        # também com a mesma largura errada nos dois PDFs, como o :largura
+        # 20 no lugar dos 12. A coluna (b) começa
+        # depois da (a), de 12 caracteres do código mais a folga do fundo
+        # dos dois lados, e do vão dos números: o estreito no PDF sem o
+        # latexdiff e, no dele, o largo, o DESLOCAMENTO a mais; a folga de
+        # dentro de cada coluna é a mesma e se anula na distância. O
+        # caractere, a folga (o \ladoalado@moldura) e o vão estreito se
+        # medem num documento da mesma classe, com o motor do PDF, em sp;
+        # o pdftotext dá as posições em pontos PostScript.
+        palavras_sem, palavras_com = super().mesma_altura(motor)
+        (self.dir / f"medidas-{motor}.tex").write_text(
+            "\\documentclass[relatorio]{unemat-comp}\n\\begin{document}\n\\makeatletter\n"
+            "\\settowidth{\\dimen0}{\\footnotesize\\ttfamily 0}\n"
+            "\\typeout{CARACTERE \\number\\dimen0}\n"
+            "\\ladoalado@larguras{2}{}\n\\typeout{VAO \\number\\ladoalado@vao}\n"
+            "\\typeout{MOLDURA \\number\\ladoalado@moldura}\nx\n\\end{document}\n",
+            encoding="utf-8")
+        self.palavras(f"medidas-{motor}", motor)
+        log = (self.dir / f"medidas-{motor}.log").read_text(encoding="utf-8", errors="replace")
+        caractere, vao, moldura = (int(re.search(rf"^{nome} (\d+)$", log, re.M)[1])
+                                   for nome in ("CARACTERE", "VAO", "MOLDURA"))
+        esperada = (self.LARGURA * caractere + moldura + vao) / 65536 * 72 / 72.27
+        for nome, palavras, vao_a_mais, delta in (("sem", palavras_sem, 0, .05),
+                                                  ("com", palavras_com, self.DESLOCAMENTO, .3)):
+            with self.subTest(pdf=nome):
+                x_a = next(x for x, _, w in palavras if w == "let")
+                x_b = next(x for x, _, w in palavras if w == "for")
+                self.assertAlmostEqual(x_b - x_a, esperada + vao_a_mais, delta=delta)
 
     def test_largura_sem_espaco_para_a_coluna_b_da_erro(self):
         # O :largura que não deixa à coluna da direita mais que a folga
