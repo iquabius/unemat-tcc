@@ -710,22 +710,22 @@ as pastas da coluna `web-component-effect` vão precisar deles.
 ## Terceira rodada e entorno do núcleo: uma pasta por versão
 
 A terceira rodada refatora o código da segunda do Login e do Placar ao
-Vivo, um modo de um eixo por passo, sem mudar o
-comportamento: cada passo chega a uma implementação nova, numa subpasta
-própria ao lado da de que parte, porque as leituras entre as pastas
-comparam o React, o Solid e os dois com RxJS lado a lado (ADRs 0013 e
-0029; os nomes, decisões do autor em 2026-10-31 e 2026-11-08). Cada
-passo parte da versão anterior à mudança comparada e dá
-duas pastas por interface, a refatoração e a mesma mudança feita na
-notação nova, para a viscosidade (ADR 0050): no Login,
-`react-reducer+lembrar/` e `react-reducer+lembrar+quarentena/`, 24
-pastas nos seis passos das duas interfaces (seção "Mudança numa
-especificação"). Cada pasta passa no teste de
-conformidade e nas cenas da segunda rodada, e o nome da coluna
-(`react-reducer`) entra no `TECNOLOGIAS` do `implementacoes-web.mts` no
-commit da primeira pasta dela; os *workspaces* do `package.json` já
-cobrem toda subpasta de `nucleo/` e de `entorno/`. As colunas, em
-`nucleo/`, que nas pastas levam as mudanças depois do "+":
+Vivo, um modo de um eixo por passo, sem mudar o comportamento: cada
+passo chega a uma implementação nova, numa subpasta própria ao lado da
+de que parte, porque as leituras comparam as duas: o React e o Solid
+nas três orquestrações, o Web Component com Effect e o React com
+derivados no RxJS (ADRs 0013 e 0029; os nomes, decisões do autor em
+2026-10-31 e 2026-11-08). Cada passo parte da versão anterior à
+mudança comparada e dá duas pastas por interface, a refatoração e a
+mesma mudança feita na notação nova, para a viscosidade (ADR 0050): no
+Login, `react-reducer+lembrar/` e `react-reducer+lembrar+quarentena/`,
+24 pastas nos seis passos das duas interfaces (seção "Mudança numa
+especificação"). Cada pasta passa no teste de conformidade e nas cenas
+da segunda rodada, e o nome da coluna (`react-reducer`) entra no
+`TECNOLOGIAS` do `implementacoes-web.mts` no commit da primeira pasta
+dela; os *workspaces* do `package.json` já cobrem toda subpasta de
+`nucleo/` e de `entorno/`. As colunas, em `nucleo/`, que nas pastas
+levam as mudanças depois do "+":
 
 - `web-component-effect/`, a partir do Web Component: a orquestração,
   de atribuição a sequencial, com o Effect: o código espera o próximo
@@ -759,11 +759,11 @@ cobrem toda subpasta de `nucleo/` e de `entorno/`. As colunas, em
   derivados, do corpo do componente aos combinadores do RxJS, o
   declarativo nos dois eixos.
 
-Duas leituras atravessam a propagação sem pasta nova, pelo `git diff
---no-index` entre as pastas: `react-reducer/` contra `solid-reducer/`,
-e `react-rxjs/` contra `solid-rxjs/`, que fecha o quadrado do React, do
-Solid e dos dois com RxJS; o outro lado, `react/` contra `solid/`, vem
-da segunda rodada (ADR 0029).
+Duas leituras atravessam a propagação sem pasta nova, com as listagens
+lado a lado (`docs/duas-comparacoes.md`): `react-reducer/` contra
+`solid-reducer/`, e `react-rxjs/` contra `solid-rxjs/`. Com `react/`
+contra `solid/`, que vem da segunda rodada, elas fecham o quadrado do
+React e do Solid nas três orquestrações (ADR 0029).
 
 A ponte do React ao RxJS se escreve com o `useSyncExternalStore`, que
 vem no React e a deixa no código, como o `subscribe` do Web Component,
