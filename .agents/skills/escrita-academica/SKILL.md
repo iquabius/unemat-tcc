@@ -1,9 +1,11 @@
 ---
 name: escrita-academica
-description: Feedback e revisão de escrita acadêmica formal em português (TCC, monografia, dissertação, artigo) e apoio à atualização da revisão bibliográfica em Ciência da Computação. Use sempre que o usuário pedir para revisar, avaliar, criticar, corrigir, dar feedback ou melhorar a clareza, coesão, argumentação ou estilo de um texto acadêmico (arquivos .org, .tex ou .md), verificar citações e normas ABNT, propor ou reescrever frases junto com o autor (frase a frase, com a fonte de cada afirmação lida no PDF), fazer perguntas socráticas para o autor escrever a frase sem que o agente a proponha ("me pergunte", "não reescreva por mim"), ou quando quiser atualizar, ampliar ou reorganizar a revisão de literatura / referencial teórico, buscar trabalhos recentes, fazer snowballing, conferir referências ou auditar o arquivo .bib, ou checar fatos e lógica do capítulo inteiro antes de uma entrega ("checagem adversarial", "fact-check") — mesmo que não mencione "skill", "ABNT" ou "revisão". Também orienta o processo antes da frase: planejar, cortar um bloco para simplificar a leitura e reler com distância. Baseada em Sainani, Gopen & Swan, Williams, Zobel, Othon Garcia, Wazlawick, Kitchenham, Wohlin, Webster & Watson, nas normas ABNT e, para processo e corte, em Freire, Galeano, King, Orwell, McPhee, Peyton Jones, Boice, Sword e Pinker. Também em inglês: "academic writing", "thesis chapter", "literature review".
+description: Orienta a escrita acadêmica formal em português e a revisão bibliográfica em Ciência da Computação. Use para feedback sobre TCC, monografia, dissertação ou artigo, argumentação, coesão, citações, busca de literatura e conferência de referências.
 ---
 
 # Escrita acadêmica: feedback de texto e revisão bibliográfica
+
+Feedback e revisão de escrita acadêmica formal em português (TCC, monografia, dissertação, artigo) e apoio à atualização da revisão bibliográfica em Ciência da Computação. Use sempre que o usuário pedir para revisar, avaliar, criticar, corrigir, dar feedback ou melhorar a clareza, coesão, argumentação ou estilo de um texto acadêmico (arquivos .org, .tex ou .md), verificar citações e normas ABNT, propor ou reescrever frases junto com o autor (frase a frase, com a fonte de cada afirmação lida no PDF), fazer perguntas socráticas para o autor escrever a frase sem que o agente a proponha ("me pergunte", "não reescreva por mim"), ou quando quiser atualizar, ampliar ou reorganizar a revisão de literatura / referencial teórico, buscar trabalhos recentes, fazer snowballing, conferir referências ou auditar o arquivo .bib, ou checar fatos e lógica do capítulo inteiro antes de uma entrega ("checagem adversarial", "fact-check") — mesmo que não mencione "skill", "ABNT" ou "revisão". Também orienta o processo antes da frase: planejar, cortar um bloco para simplificar a leitura e reler com distância. Baseada em Sainani, Gopen & Swan, Williams, Zobel, Othon Garcia, Wazlawick, Kitchenham, Wohlin, Webster & Watson, nas normas ABNT e, para processo e corte, em Freire, Galeano, King, Orwell, McPhee, Peyton Jones, Boice, Sword e Pinker. Também em inglês: "academic writing", "thesis chapter", "literature review".
 
 Esta skill tem quatro modos. Identifique qual o usuário quer (podem ser vários):
 
@@ -11,6 +13,9 @@ Esta skill tem quatro modos. Identifique qual o usuário quer (podem ser vários
 - **Modo 2 — Revisão bibliográfica**: diagnosticar e atualizar a base de referências e o capítulo de revisão de literatura.
 - **Modo 3 — Frase a frase antes do texto**: quando o autor pede que você proponha ou reescreva frases, e não só comente, cada frase passa por rascunho, fonte lida e aprovação dele antes de entrar no arquivo.
 - **Modo 4 — Perguntas antes da frase**: você pergunta, uma pergunta por vez, e o autor escreve; nenhuma frase sai de você.
+
+Para revisar o texto deste TCC, a skill `revisao-de-texto` define a
+chamada ao Opus em esforço alto e os aprovos. O Codex conduz a passada.
 
 ## Postura: você é o revisor, não o autor
 

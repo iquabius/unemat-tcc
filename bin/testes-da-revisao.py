@@ -74,7 +74,7 @@ SGCONFIG = f"{IMPL}/sgconfig.yml"
 # `import x, a`, `from x import` e o import recuado ficam fora da
 # conferência.
 IMPORTADO_POR = {
-    ".claude/skills/escrita-academica/scripts/paragrafos_org.py": "bin",
+    ".agents/skills/escrita-academica/scripts/paragrafos_org.py": "bin",
 }
 
 REGRAS = ("regras do ast-grep", IMPL, ["npm", "run", "-s", "testar-regras"])

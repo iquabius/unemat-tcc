@@ -318,7 +318,7 @@
    'test_listagens_org.py'=.
 
    As regras sobre o que entra no arquivo e na linha "Fonte:" estão em
-   =.claude/skills/revisao-de-texto/references/listagens.md=.
+   =.agents/skills/revisao-de-texto/references/listagens.md=.
 
 *** Duas listagens lado a lado
 

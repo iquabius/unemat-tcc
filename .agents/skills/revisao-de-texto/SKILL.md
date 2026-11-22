@@ -1,9 +1,11 @@
 ---
 name: revisao-de-texto
-description: Passo a passo da escrita e da revisão do texto do TCC (texto/*.org) — porta fechada (o autor escreve no .org, pede edições pelo chat, sem checagem, ou responde a perguntas socráticas e escreve ele mesmo) e porta aberta (passada sobre o git diff contra HEAD, com a versão do autor no índice e as correções do agente por cima, fonte lida no PDF, matriz de fontes, métricas, aprovo, latexdiff ao vivo no Evince, exportação, compilação e commit); antes, a passada de corte, que simplifica a leitura; antes de cada marco de fase, a checagem adversarial de fatos e de lógica do capítulo inteiro. Use sempre que for escrever, reescrever, editar ou corrigir uma frase de texto/*.org, inclusive a pedido do autor pelo chat ou pelo celular, revisar o que o autor escreveu, aplicar uma proposta de texto já discutida, acrescentar entrada ao refs.bib para citar no texto, cortar ou encurtar um bloco do texto, fechar uma fase com um marco, numa sabatina (grilling, /grill-with-docs) sobre o texto, ou quando o autor pedir para "revisar pelo processo", "me pergunte", "não reescreva por mim", "cortar", "checar os fatos", "mostrar no PDF" ou "abrir no Evince".
+description: Conduz a escrita e a revisão do TCC em texto/*.org, da escrita com porta fechada à revisão com porta aberta. Use para editar, cortar, fazer sabatina, checar fontes, revisar a saída do git diff, mostrar o PDF ou preparar o commit do texto aprovado.
 ---
 
 # Passada de revisão de texto no TCC
+
+Passo a passo da escrita e da revisão do texto do TCC (texto/*.org) — porta fechada (o autor escreve no .org, pede edições pelo chat, sem checagem, ou responde a perguntas socráticas e escreve ele mesmo) e porta aberta (passada sobre o git diff contra HEAD, com a versão do autor no índice e as correções do agente por cima, fonte lida no PDF, matriz de fontes, métricas, aprovo, latexdiff ao vivo no Evince, exportação, compilação e commit); antes, a passada de corte, que simplifica a leitura; antes de cada marco de fase, a checagem adversarial de fatos e de lógica do capítulo inteiro. Use sempre que for escrever, reescrever, editar ou corrigir uma frase de texto/*.org, inclusive a pedido do autor pelo chat ou pelo celular, revisar o que o autor escreveu, aplicar uma proposta de texto já discutida, acrescentar entrada ao refs.bib para citar no texto, cortar ou encurtar um bloco do texto, fechar uma fase com um marco, numa sabatina (grilling, /grill-with-docs) sobre o texto, ou quando o autor pedir para "revisar pelo processo", "me pergunte", "não reescreva por mim", "cortar", "checar os fatos", "mostrar no PDF" ou "abrir no Evince".
 
 Por que existe: ADR 0023. O texto não aprovado fica na
 árvore de trabalho do `texto/*.org` no checkout principal, e o HEAD é o
@@ -12,9 +14,45 @@ autor. As regras curtas estão em `texto/AGENTS.md`, e o método
 de escrita, nos Modos 1, 3 e 4 da skill `escrita-academica`. Carregue a
 `escrita-academica` antes de começar.
 
-A sessão do Claude roda num container (distrobox). Emacs, TeX Live e
-Evince estão só no host: tudo que os usa vai por `distrobox-host-exec`.
-`pdftotext`, `pdfgrep` e Python rodam no container.
+## Quem conduz a revisão
+
+As instruções de coordenação abaixo se dirigem ao Codex. Quando o
+Claude recebe um lote pelo perfil `revisor-de-texto`, ele lê as fontes
+e devolve o parecer à sessão que o chamou. A chamada de CLI parte do
+Codex uma vez por pedido; o leitor encerra sua parte ao responder.
+
+O Codex conduz a conversa com o autor e guarda o estado da passada. Na
+porta fechada, segue o pedido de escrita ou sabatina do autor. Quando há
+texto a revisar, delega a leitura crítica, a conferência dos PDFs e a
+proposta de alternativas ao perfil `revisor-de-texto` do Claude, em Opus
+com esforço alto. Na checagem do capítulo, abre uma chamada nova por lote.
+
+No checkout principal, passe à CLI o pedido pelo stdin. Inclua o trecho,
+o objetivo, os caminhos das fontes, as páginas e o formato de devolução
+da etapa. Antes da chamada, confira o login com `claude auth status` e
+se `~/.claude/agents/revisor-de-texto.md` está instalado. O revisor lê a
+versão do autor na árvore; se o objeto da passada
+for o índice ou o HEAD, inclua no pedido o trecho exato dessa versão.
+Para passagens extensas, indique as páginas do PDF em grupos legíveis.
+
+```sh
+claude -p --agent revisor-de-texto --model opus --effort high \
+    --tools Read,Glob,Grep --allowedTools Read,Glob,Grep --strict-mcp-config \
+    --permission-mode dontAsk --disable-slash-commands --no-session-persistence \
+    --output-format json < "$pedido"
+```
+
+O Codex confere a saída da CLI e a resposta do revisor, reabre o PDF na
+página indicada e só então apresenta o trecho e as alternativas ao autor,
+uma decisão por mensagem. Se o perfil, o login, a fonte ou a resposta
+faltarem, identifica o que ficou pendente e retoma a etapa depois. Só o
+Codex aplica o que foi
+decidido e commita o texto depois do aprovo do autor. O fechamento de
+tarefa fica com o autor.
+
+Nos comandos abaixo, `distrobox-host-exec` leva Emacs, TeX Live e Evince
+ao host quando a sessão está na distrobox. No host, rode esses comandos
+diretamente.
 
 ## Antes da passada
 
@@ -342,7 +380,7 @@ perguntas, e então o autor dá o rótulo.
    Frase sem fonte ganha o marcador (`p. N`, "precisa de fonte") e o aviso,
    e não some. Decisão cara de reverter vira ADR (skill `adr`).
 5. **Métricas** nos parágrafos tocados:
-   `python3 .claude/skills/escrita-academica/scripts/metricas_texto.py texto/<capítulo>.org`,
+   `python3 .agents/skills/escrita-academica/scripts/metricas_texto.py texto/<capítulo>.org`,
    e leitura com `principios-escrita.md`, `portugues-academico.md`,
    `processo-e-corte.md` e `portugues-idiomatico.md`, este com a checagem
    de decalque: o decalque claro é correção mecânica do passo 6, a área
@@ -483,7 +521,7 @@ fim, com o comando da seção "Tarefas" do `AGENTS.md`.
 1. `refs.bib`, se ganhou entrada: o `peso` na primeira linha, proposto ao
    autor (`texto/AGENTS.md`); `%`, `#` e `&` escapados fora de
    `url` e `doi`, inclusive em `annotation`; confira com
-   `python3 .claude/skills/escrita-academica/scripts/auditar_bib.py texto/refs.bib texto/`.
+   `python3 .agents/skills/escrita-academica/scripts/auditar_bib.py texto/refs.bib texto/`.
 2. Matriz de fontes: `bin/conferir-fontes.py --desde HEAD` sai com zero.
    Ele aponta a citação de um parágrafo alterado sem afirmação com o link
    para ele no arquivo da chave, a afirmação cujo parágrafo não cita mais
@@ -517,7 +555,7 @@ fim, com o comando da seção "Tarefas" do `AGENTS.md`.
    O commit, depois do aprovo, leva
    `texto/*.org`, `texto/latex/*.tex` dos capítulos, `texto/fontes/*.org`,
    `texto/refs.bib` e, se
-   a passada fecha ou muda tarefa, o `.beads/issues.jsonl` com só as
+   a passada muda tarefa, o `.beads/issues.jsonl` com só as
    tarefas da passada: ele é o banco inteiro, e leva as tarefas que outras
    sessões mudaram e não commitaram, então o commit é o comando único da
    seção "Tarefas" do AGENTS.md: `bd export`, `bin/juntar-tarefas.py --so

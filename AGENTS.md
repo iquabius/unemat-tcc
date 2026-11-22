@@ -11,6 +11,10 @@ fonte ou título de uma tarefa), rastreado no git (`git log -S`) e no
 glossário, mas nascera do título que um agente deu a uma tarefa, e o
 autor escolheu outro nome.
 
+Ao começar o trabalho pela raiz, leia as instruções da pasta em que
+vai trabalhar: `texto/AGENTS.md`, `docs/AGENTS.md` ou
+`interfaces-graficas/AGENTS.md`.
+
 ## Onde cada coisa vive
 
 | O quê | Onde | Regra |
@@ -22,7 +26,7 @@ autor escolheu outro nome.
 | Plano, guia de leitura e revisão do agente na avaliação pelas DCs | `docs/avaliacao/<rodada>-<interface>/` | skill do projeto `avaliacao-pelas-dcs`: o guia sai antes da leitura do autor e sem conclusão, a revisão depois do ditado; cada um num commit no ramo principal; a origem das posições vai numa linha do commit do texto |
 | Convenção de código, pastas ou ambiente | `interfaces-graficas/AGENTS.md` | |
 | Mudança em código (`interfaces-graficas/`, `bin/`, scripts), ferramentas ou `AGENTS.md` | numa worktree, em ramo próprio, que chega ao ramo principal revisado | seção "Código: ramo, revisão, merge" abaixo |
-| Skill do projeto: `escrita-academica`, `revisao-de-texto`, `avaliacao-pelas-dcs`, `forma-idiomatica` | `.claude/skills/<nome>/`; a `escrita-academica` tem também o link `.agents/skills/escrita-academica`, para o Codex | a mudança segue a seção "Código: ramo, revisão, merge"; a skill pessoal de mesmo nome vence a do projeto, e por isso nenhuma destas se liga num perfil dos dotfiles (o pacote privado da `escrita-academica` saiu em 2026-11-05) |
+| Skill do projeto: `escrita-academica`, `revisao-de-texto`, `avaliacao-pelas-dcs`, `forma-idiomatica` | `.agents/skills/<nome>/`, com link em `.claude/skills/<nome>` para o Claude Code | a mudança segue a seção "Código: ramo, revisão, merge"; a skill pessoal de mesmo nome vence a do projeto, e por isso nenhuma destas se liga num perfil dos dotfiles (o pacote privado da `escrita-academica` saiu em 2026-11-05) |
 | Feedback de escrita e revisão bibliográfica | não vai para o repositório | skill do projeto `escrita-academica`; o que sobra vira tarefa no `bd` ou nota em `docs/` |
 | Frase nova ou alterada em `texto/*.org` | direto no `.org` do checkout principal; o commit espera a revisão | `texto/AGENTS.md` e skill do projeto `revisao-de-texto` (ADR 0023) |
 | Cópia de uma fonte, lida ou só baixada: PDF, página salva, e o texto extraído dela | `acervo/` do checkout principal, fora do git do TCC (ADR 0038); o que não é PDF nem o `procedencia.tsv`, também no repositório privado do acervo (ADR 0052) | toda cópia entra com o nome `<chave>-<palavras>[.<variante>].<ext>`, com a chave do `refs.bib` ou, na falta dela, autor e ano, e de uma a três palavras, em geral do título, sem acento; a obra com chave sobe à raiz no commit do primeiro arquivo da matriz que a cita, e a variante de uma obra que já está na raiz vai logo para lá; a não lida fica em `candidatas/AAAA-MM-DD-<assunto>/`, e a sem chave, lida, vai à pasta do tipo; de onde cada cópia veio, em `acervo/procedencia.tsv` (ADR 0039; a regra está na seção "Texto"), e o texto extraído aqui segue a linha da cópia; mover uma cópia troca o caminho, na matriz e na tabela, no mesmo commit |
@@ -135,7 +139,8 @@ As tarefas vivem no [Beads](https://github.com/gastownhall/beads) (`bd`
   cada escrita, inclusive as feitas no Scotty (`export.auto` e
   `export.interval: 1ms` em `.beads/config.yaml`). Todo commit que cria,
   muda ou fecha uma tarefa leva esse arquivo, e o commit que resolve uma
-  tarefa a fecha. A tarefa que a sessão cria, muda ou fecha a pedido do
+  tarefa a fecha, salvo nas revisões conduzidas pelo Codex, em que o
+  fechamento fica com o autor. A tarefa que a sessão cria, muda ou fecha a pedido do
   autor vai ao commit no mesmo turno (seção "Commits"). O arquivo é só
   um retrato, para ler no git: nunca se edita à mão nem se importa de
   volta.
@@ -429,7 +434,9 @@ não mesclado é provisório, e a história dele se condensa antes do merge
    rodar: `git revisao excecao -m "<motivo do autor>"`, que só o autor
    decide. Nenhum commit `fixup!` chega ao ramo principal, e o que já está
    nele só se reescreve pela regra da seção "Commits".
-6. **Merge**, montado na worktree e levado ao ramo principal por fast-forward,
+6. **Merge**, a cargo do autor quando o Codex conduz a revisão. O Codex
+   entrega o ramo com o relatório e a ponta marcada depois do veredito
+   favorável e dos testes. O merge é montado na worktree e levado ao ramo principal por fast-forward,
    porque o índice do checkout principal pode guardar o texto não
    aprovado e o `git merge --no-ff` recusa índice com mudança (o fast-forward o
    preserva, testado em 2026-10-07). O fast-forward roda no checkout
@@ -491,8 +498,8 @@ não mesclado é provisório, e a história dele se condensa antes do merge
 Portões: o pre-push (`git-revisao`, hook global do pacote `git` dos
 dotfiles públicos) recusa commit de código no ramo principal sem a marca que o cubra; a
 marca é uma nota local em `refs/notes/revisao`, que não vai para o GitHub.
-O pre-commit recusa commit de agente (`CLAUDECODE` no ambiente) no ramo
-principal que mexa no código; o
+O pre-commit do mesmo pacote identifica a sessão do agente pelo
+ambiente e recusa o commit de código no ramo principal; o
 git não o chama em `cherry-pick`, `revert` nem `am`, e o que eles
 levarem ao ramo principal só o pre-push pega. O guarda do Claude
 (`claude-revisao-guarda`, dos dotfiles públicos, que o `settings.json`
@@ -513,10 +520,11 @@ leia a nota e rode o comando de novo.
 ## Commits
 
 Mensagens em português, no imperativo, sem prefixo, explicando o problema
-antes da solução (skill `mensagem-de-commit`). O commit que resolve uma tarefa
-fecha a tarefa e leva do `.beads/issues.jsonl` só as tarefas dele
-(`bin/juntar-tarefas.py --so`, seção "Tarefas"); o que altera uma
-implementação inclui as capturas (`interfaces-graficas/AGENTS.md`). Com
+antes da solução (skill `mensagem-de-commit`). Quando o Codex conduz as
+revisões, o autor fecha a tarefa depois de receber o resultado. Nos
+demais casos, o commit que resolve a tarefa a fecha. Cada commit leva
+só as próprias tarefas (`bin/juntar-tarefas.py --so`, seção "Tarefas").
+O que altera uma implementação inclui as capturas (`interfaces-graficas/AGENTS.md`). Com
 outra sessão no mesmo checkout, prepare só os próprios arquivos, por
 índice temporário (`GIT_INDEX_FILE`) se o índice compartilhado tiver
 mudanças alheias. No checkout principal, todo commit nomeia os arquivos
@@ -547,8 +555,8 @@ O registro sai no turno em que nasce: a linha de
 `acervo/procedencia.tsv`, no turno em que a cópia entra no acervo, e a
 tarefa que o autor pediu, no turno em que ela é criada, mudada ou
 fechada, cada uma num commit que leva só ela: a linha, por índice
-temporário, e a tarefa, pelo comando da seção "Tarefas". A tarefa que
-o trabalho resolve fecha no commit dele. A nota e o ADR saem logo
+temporário, e a tarefa, pelo comando da seção "Tarefas". O fechamento
+segue a atribuição no início de "Commits". A nota e o ADR saem logo
 depois da decisão que os fecha. Ficam na árvore só o texto de
 `texto/*.org`, que espera a revisão (ADR 0023),
 e a nota cujo conteúdo o autor ainda não aprovou. Nenhum pedido proíbe o
@@ -714,4 +722,4 @@ bin/testes-paralelos.py`, que reparte as classes (ou o módulo com
 setUpModule ou tearDownModule) entre processos (o
 `python3 -m unittest discover -s bin -p 'test_*.py'` roda os mesmos em
 série, em uns 10 minutos); os scripts da skill `escrita-academica`, com
-`-s .claude/skills/escrita-academica/tests`.
+`-s .agents/skills/escrita-academica/tests`.

@@ -203,7 +203,7 @@ SPDX-License-Identifier = "LicenseRef-marca"
 # Os trechos das skills adaptados de outras skills, com a MIT delas, e os
 # textos dessas licenças.
 [[annotations]]
-path = ".claude/skills/escrita-academica/references/marcas-de-ia.md"
+path = ".agents/skills/escrita-academica/references/marcas-de-ia.md"
 SPDX-FileCopyrightText = [
     "2025 Siqi Chen",
     "2026 Josias Duarte Busiquia",
@@ -211,12 +211,12 @@ SPDX-FileCopyrightText = [
 SPDX-License-Identifier = "MIT"
 
 [[annotations]]
-path = ".claude/skills/escrita-academica/references/LICENSE-humanizer"
+path = ".agents/skills/escrita-academica/references/LICENSE-humanizer"
 SPDX-FileCopyrightText = "2025 Siqi Chen"
 SPDX-License-Identifier = "MIT"
 
 [[annotations]]
-path = ".claude/skills/escrita-academica/references/portugues-academico.md"
+path = ".agents/skills/escrita-academica/references/portugues-academico.md"
 SPDX-FileCopyrightText = [
     "2026 Alison Silva (DevAlissu)",
     "2026 Josias Duarte Busiquia",
@@ -224,6 +224,6 @@ SPDX-FileCopyrightText = [
 SPDX-License-Identifier = "MIT"
 
 [[annotations]]
-path = ".claude/skills/escrita-academica/references/LICENSE-pesquisador-br"
+path = ".agents/skills/escrita-academica/references/LICENSE-pesquisador-br"
 SPDX-FileCopyrightText = "2026 Alison Silva (DevAlissu)"
 SPDX-License-Identifier = "MIT"

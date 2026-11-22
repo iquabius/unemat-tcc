@@ -22,7 +22,7 @@ spec = importlib.util.spec_from_file_location("testes_da_revisao", SCRIPT)
 tr = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(tr)
 
-SKILL = ".claude/skills/escrita-academica"
+SKILL = ".agents/skills/escrita-academica"
 TESTES = ["bin", "docs/buscas", f"{SKILL}/tests"]
 GUIS = ["dados-ao-vivo", "formulario"]
 
@@ -58,7 +58,7 @@ class Escolha(unittest.TestCase):
         achados = {}
         for script in sorted(SCRIPT.parent.glob("*.py")):
             texto = script.read_text(encoding="utf-8")
-            for pasta in re.findall(r'"(\.claude/skills/[^"]+/scripts)"', texto):
+            for pasta in re.findall(r'"(\.agents/skills/[^"]+/scripts)"', texto):
                 for modulo in re.findall(r"^import (\w+)[ \t]*(?:#.*)?$",
                                          texto, re.M):
                     if (raiz / pasta / f"{modulo}.py").exists():
@@ -71,7 +71,7 @@ class Escolha(unittest.TestCase):
                          [f"unittest {SKILL}/tests"])
 
     def test_scripts_sem_tests_ao_lado_nao_roda_nada(self):
-        self.assertEqual(rotulos(".claude/skills/outra/scripts/x.py"), [])
+        self.assertEqual(rotulos(".agents/skills/outra/scripts/x.py"), [])
 
     def test_script_sem_testes_nao_roda_nada(self):
         self.assertEqual(rotulos("docs/jetbrains.py"), [])
