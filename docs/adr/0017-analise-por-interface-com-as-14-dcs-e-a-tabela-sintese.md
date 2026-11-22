@@ -163,8 +163,9 @@ e operações mentais difíceis, sugeridas pelo orientador em 2017
 (decisão de 2026-10-09); menos texto, e Kiss (p. 12) também escolheu,
 mas "prior selection of a subset of CDs may be unhelpful" (Blackwell et
 al. 2001, p. 332), Blackwell e Green (2003, p. 107-108) mandam
-perguntar por todas, e nenhuma fonte primária recomenda o subconjunto
-(tcc-ey1a) (falha o segundo).
+perguntar por todas, e Blackwell et al. (2001, p. 336) só cogitam dois
+subconjuntos, um para os usuários novos e um *CDs-lite* para os
+comerciais, sem escolher as dimensões (tcc-ey1a) (falha o segundo).
 Em vez de: nas rodadas que modificam o código, só as DCs do perfil de
 modificação, pela "tentative tabulation" de Green e Blackwell (1998)
 que Blackwell e Green (2003, p. 118) citam (proposta de 2026-10-24);
