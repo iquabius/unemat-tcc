@@ -803,10 +803,10 @@
 
 %% Capa
 %% - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-% Fonte de 12 pt na capa (regimento, Anexo II, item 3), menos no título e no
-% subtítulo, nos tamanhos que o documento der, e no cabeçalho, em 10 pt, como
-% no modelo de monografia do curso, para o texto não encostar nos brasões; só
-% os itens do Anexo II, I: instituição, autor, título, subtítulo, local e ano.
+% Fonte de 12 pt na capa, com o cabeçalho (regimento, Anexo II, item 3, e
+% NBR 14724:2024, 5.1, que a recomenda para todo o texto, inclusive a capa),
+% menos no título e no subtítulo, nos tamanhos que o documento der; só os
+% itens do Anexo II, I: instituição, autor, título, subtítulo, local e ano.
 %
 % O cabeçalho é uma linha só, com o brasão do estado, as linhas do texto e o
 % da UNEMAT centrados juntos: os brasões ficam junto do texto, como na tese
@@ -819,7 +819,7 @@
 %
 % A caixa segue a da capa de Machado (2015), já que o regimento, Anexo II,
 % I, não a fixa para a capa: o cabeçalho em versalete, com as maiúsculas em
-% 10 pt e as outras letras menores; o autor, o título e o subtítulo como o
+% 12 pt e as outras letras menores; o autor, o título e o subtítulo como o
 % documento os escreve, em Title Case; e o local com a sigla do estado,
 % separada por hífen, como nos endereços dos Correios ("Barra do Bugres -
 % MT"). Entre o local e o ano, \vaodolocal a mais que a entrelinha
@@ -859,7 +859,7 @@
  \par\noindent\makebox[\linewidth]{%
   \makebox[\@larguradobrasao][r]{\@nomeio{\usebox{\@brasaoesquerdo}}}%
   \hspace{\vaodobrasao}%
-  {\fontsize{10}{15}\selectfont\scshape
+  {\fontsize{12}{15}\selectfont\scshape
    \begin{tabular}{@{}c@{}}\@linhasdacapa\end{tabular}}%
   \hspace{\vaodobrasao}%
   \makebox[\@larguradobrasao][l]{\@nomeio{\usebox{\@brasaodireito}}}}\par}
