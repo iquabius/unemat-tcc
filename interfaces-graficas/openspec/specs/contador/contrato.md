@@ -17,7 +17,7 @@ durante o gesto.
   `valor-inicial`.
 - **React**. `useState` para o estado que chega à tela e propriedade
   `valorInicial`.
-- **Solid**. Sinal para o valor da primeira rodada e para o gesto,
+- **Solid**. *Signal* para o valor da primeira rodada e para o gesto,
   `createStore` para a coleção e propriedade `valorInicial`.
 
 ## Derivado
