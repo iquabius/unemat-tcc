@@ -162,12 +162,12 @@ _Avoid_: desenho (confunde-se com o desenho da tela); projeto (o projeto de
 pesquisa é o documento de 2017)
 
 **Passo de controle, forma de controle e forma recomendada**:
-Cada passo do núcleo aplica ou tira um conceito da PR, e os controles
-existem para que a diferença tenha uma causa só (decisão do autor de
-2026-11-07). O passo de controle é uma tecnologia a mais na mesma célula:
-hoje, só o do Lit ao React (ADR 0013). A forma de controle é uma forma
-escrita que a documentação da tecnologia não mostra, escolhida para que o
-passo seguinte mude uma coisa só: os derivados no corpo do componente no
+Os controles existem para que a diferença tenha uma causa só (decisão
+do autor de 2026-11-07). O passo de controle é uma tecnologia a mais na
+mesma célula: hoje, só o do Lit ao React (ADR 0013). A forma de
+controle é uma forma escrita que a documentação da tecnologia não
+mostra, escolhida para que o passo seguinte mude uma coisa só: os
+derivados no corpo do componente no
 React com RxJS, o *reducer* que alimenta um *store* no Solid com
 mensagem e o mesmo *reducer* no `scan`, no React e no Solid. A forma
 recomendada é a que a documentação mostra, como o `useReducer`, cujo
