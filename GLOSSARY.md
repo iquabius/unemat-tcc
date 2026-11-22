@@ -376,13 +376,11 @@ de retorno, retorno de chamada
 O que introduz no programa uma noção abstrata de tempo, que a função
 matemática, chamada com os mesmos argumentos, não tem; o estado com nome
 é uma sequência de valores no tempo com um nome só (Van Roy, 2009,
-p. 26-27). No programa que trata eventos, é o que
-ele guarda sobre os eventos anteriores e consulta, junto com o evento que
-chega, para calcular a saída; cada evento pode alterá-lo (Benveniste et
-al., 2003, p. 65). No imperativo, é implícito e se altera
-por comandos, e por isso a ordem dos comandos importa; no declarativo,
-não há estado implícito (Hudak, 1989, p. 361). Na interface, determina a
-aparência e o comportamento da tela (Oney, Myers e Brandt, 2012, p. 230).
+p. 26-27). No programa que trata eventos, é o que ele guarda sobre os
+eventos anteriores e consulta, junto com o evento que chega, para
+calcular a saída, e cada evento pode alterá-lo (Benveniste et al., 2003,
+p. 65); na interface, determina a aparência e o comportamento da tela
+(Oney, Myers e Brandt, 2012, p. 230).
 _Avoid_: memória (é a do computador); *statefull*
 
 **Alteração de estado**:
