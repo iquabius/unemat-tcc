@@ -176,9 +176,10 @@ cuja fusão rasa mantém o valor velho da chave que o *reducer* omite, e
 por isso o *reducer* devolve sempre todas as chaves (protótipo da
 tcc-9pzo e decisão do autor de 2026-11-10);
 o passo do imperativo ao granular com a mesma montagem fica sem leitura;
-o Web Component sem biblioteca é raro na produção, e a ressalva vai às
-limitações; a atribuição pelos passos supõe que eles se somam, o que o
-quadrado testa só nas duas interfaces da terceira rodada.
+o Web Component sem biblioteca não representa o que se usa na prática,
+e a ressalva vai ao delineamento; a atribuição pelos passos supõe que
+eles se somam, o que o quadrado testa só nas duas interfaces da
+terceira rodada.
 
 Fontes: downloads na API do npm (2026-09-30 a 2026-10-29); a documentação
 do Effection e do redux-saga, lida em 2026-10-31; a documentação e o
