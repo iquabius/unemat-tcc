@@ -72,7 +72,7 @@ tecnologia não impõe a célula: o React escreve a orquestração por
 atribuição (`useState`) ou por mensagem (`useReducer`), e a
 implementação se nomeia então também pelo modo (`GLOSSARY.md`,
 Tecnologia). Os nomes dos três modelos antigos saem do texto, do
-glossário, das figuras e das macros do `latex/tcc.tex`.
+glossário, das figuras e das macros do `texto/latex/tcc.tex`.
 
 Notação fica no sentido das DCs, a forma escrita de um modelo numa
 tecnologia, que muda com as abstrações dela, porque uma abstração
