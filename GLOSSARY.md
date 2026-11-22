@@ -835,9 +835,9 @@ A forma com que uma tecnologia define um componente da tela: no Web
 Component, uma classe que estende `HTMLElement`, com os métodos que o
 navegador chama ao pôr e tirar o elemento da tela; no React, uma função
 que recebe as propriedades e devolve a tela. Muda no passo do Lit ao
-React, de uma classe a uma função, e é um dos quatro baldes em que a
-análise situa o sinal escrito (ADR 0021). Leva também a forma de alterar
-o estado do componente: o *setter* contra a atribuição a um campo.
+React, de uma classe a uma função, leva também a forma de alterar o
+estado do componente (o *setter* contra a atribuição a um campo) e é um
+dos quatro baldes em que a análise situa o sinal escrito (ADR 0021).
 _Avoid_: modelo de programação para o modelo de componente (o Lit e o
 Web Component usam classes em modelos de programação diferentes);
 "modelo" sozinho; arquitetura de componentes
