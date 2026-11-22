@@ -67,7 +67,12 @@ certa.
 
 As linhas se alinham pelo conteúdo sem o espaço do começo (difflib): a
 que só mudou o espaço do fim sai apagada e acrescentada. As palavras
-novas saem da comparação das palavras do trecho trocado. As cores da
+novas saem da comparação das palavras do trecho trocado, em que a
+quebra de linha conta como uma palavra: a quebra que só um lado tem,
+no bloco com linhas dos dois lados, pinta do fim da linha até a beira
+direita do fundo e, na seguinte, da beira esquerda ao fim do recuo, no
+verde mais forte na acrescentada e no vermelho mais forte na apagada,
+como a comparação do Cursor (pedido do autor de 2026-11-22). As cores da
 sintaxe vêm do Pygments que o TeX Live traz ao lado do latexminted, o
 mesmo do minted, no estilo do \\usemintedstyle do
 texto/latex/src_code.sty, que o pygments-styles do .venv traz (setup.org,
@@ -117,7 +122,8 @@ USEMINTEDSTYLE = re.compile(r"(?m)^\\usemintedstyle\{([^{}\n]+)\}")
 PREFIXO = "DIFPY"  # os comandos do Pygments, longe do \PYG do minted
 
 DOCUMENTO = re.compile(r"(?m)^\\begin\{document\}")
-PALAVRAS = re.compile(r"\w+|[^\w\s]")
+# A quebra de linha conta como uma palavra, com o recuo da linha seguinte.
+PALAVRAS = re.compile(r"\w+|[^\w\s]|\n[ \t]*")
 # O fim do código: o \end{minted}, que pode vir recuado, como o
 # literal do bin/saida_do_latexdiff.py o aceita, e ter espaços depois, até
 # o fim da linha. O FIM_NOVO vai sem os espaços de depois, para o aceitos()
@@ -202,11 +208,36 @@ PREAMBULO = r"""%DIF LISTAGENS ALTERADAS (bin/listagem-no-latexdiff.py)
   \define@key{FV}{framerulealtoepe}{}
 \fi
 \makeatother
+% O realce do trecho novo e a quebra, que pinta do fim do código até a
+% beira direita do fundo, como a comparação do Cursor: o \hfill até o fim
+% da linha e, numa caixa sem largura, a folga até a beira (o
+% \DIFlst@lados). O recuo que vem da quebra da linha de cima pinta desde
+% a beira esquerda, como a faixa do recuo: o recuo sai sem cor, como o
+% Pygments o escreve, para o fvextra recuar a continuação da linha longa
+% (o breakautoindent), e depois dele vai uma caixa sem largura da folga
+% mais a largura do recuo, que o argumento repete e uma caixa mede, para
+% a tabulação contar como o fancyvrb a compõe. No verde forte na linha
+% acrescentada, no vermelho forte na apagada.
+\newsavebox\DIFlstrecuomedido
 \ifdefined\highLight
   \newcommand{\DIFlstrealce}[1]{\highLight[DIFlstaddforte]{#1}}
+  \newcommand{\DIFlstrealcemenos}[1]{\highLight[DIFlstmenos]{#1}}
+  \newcommand{\DIFlstfolgana}[2][]{\sbox\DIFlstrecuomedido{#1}\highLight[#2]{%
+    \hskip\dimexpr\csname DIFlst@lados\endcsname+\wd\DIFlstrecuomedido\relax}}
+  \newcommand{\DIFlstfimna}[1]{\highLight[#1]{\hfill}}
 \else
   \newcommand{\DIFlstrealce}[1]{{\setlength{\fboxsep}{0pt}\colorbox{DIFlstaddforte}{\strut#1}}}
+  \newcommand{\DIFlstrealcemenos}[1]{{\setlength{\fboxsep}{0pt}\colorbox{DIFlstmenos}{\strut#1}}}
+  \newcommand{\DIFlstfolgana}[2][]{{\sbox\DIFlstrecuomedido{#1}\color{#2}%
+    \vrule width\dimexpr\csname DIFlst@lados\endcsname+\wd\DIFlstrecuomedido\relax
+    height\ht\strutbox depth\dp\strutbox}}
+  \newcommand{\DIFlstfimna}[1]{{\color{#1}%
+    \leaders\hrule height\ht\strutbox depth\dp\strutbox\hfill}}
 \fi
+\newcommand{\DIFlstquebra}{\DIFlstfimna{DIFlstaddforte}\rlap{\DIFlstfolgana{DIFlstaddforte}}}
+\newcommand{\DIFlstquebramenos}{\DIFlstfimna{DIFlstmenos}\rlap{\DIFlstfolgana{DIFlstmenos}}}
+\newcommand{\DIFlstdaquebra}[1]{\llap{\DIFlstfolgana[#1]{DIFlstaddforte}}}
+\newcommand{\DIFlstdaquebramenos}[1]{\llap{\DIFlstfolgana[#1]{DIFlstmenos}}}
 \tikzset{DIFlstremocao/.style={DIFmoldura,draw=DIFlstborda}}
 \makeatletter
 \newsavebox\DIFlst@caixa
@@ -732,19 +763,42 @@ def sintaxe(lexer, fonte, n):
 
 
 def realces(velhas, novas):
-    """Para cada linha nova, os trechos (início, fim) das palavras que não
-    estavam nas velhas, sem o recuo."""
-    antes = PALAVRAS.findall("\n".join(velhas))
+    """Os trechos (início, fim) de cada linha velha e de cada nova, como
+    duas listas: nas novas, as palavras que não estavam nas velhas, sem o
+    recuo; nas duas, a quebra de linha que só um lado tem, a nova ou a
+    apagada, que vai do fim da linha (o fim len(linha) + 1) ao fim do
+    recuo da seguinte, como na comparação do Cursor. O bloco só
+    acrescentado realça as linhas inteiras, sem as quebras, e o só
+    apagado não realça nada."""
+    if not velhas or not novas:
+        return [[] for _ in velhas], [[(recuo(l), len(l))] for l in novas]
+    antes = list(PALAVRAS.finditer("\n".join(velhas)))
     depois = list(PALAVRAS.finditer("\n".join(novas)))
-    sm = difflib.SequenceMatcher(None, antes, [m[0] for m in depois], autojunk=False)
-    trechos = [(depois[c].start(), depois[d - 1].end())
-               for tag, _, _, c, d in sm.get_opcodes() if tag != "equal" and c < d]
-    deslocamento = 0
-    for linha in novas:
-        yield [(max(a - deslocamento, recuo(linha)), min(b - deslocamento, len(linha)))
-               for a, b in trechos
-               if a < deslocamento + len(linha) and b > deslocamento]
-        deslocamento += len(linha) + 1
+    # A quebra casa com a quebra, com qualquer recuo depois.
+    sm = difflib.SequenceMatcher(None, [m[0].rstrip(" \t") for m in antes],
+                                 [m[0].rstrip(" \t") for m in depois], autojunk=False)
+    velhos, novos = [], []
+    for tag, a, b, c, d in sm.get_opcodes():
+        if tag != "equal":
+            velhos += [m.span() for m in antes[a:b] if m[0][0] == "\n"]
+            if c < d:
+                novos.append((depois[c].start(), depois[d - 1].end()))
+    return por_linha(velhas, velhos), por_linha(novas, novos)
+
+
+def por_linha(linhas, trechos):
+    """Os trechos do texto das linhas juntas por quebras, partidos por
+    linha; o que passa do fim da linha passa pela quebra dela (o fim
+    len(linha) + 1), e o que vem da quebra da linha de cima começa nela
+    (o início -1), também o que termina no começo da linha, a quebra sem
+    recuo depois, no (-1, 0)."""
+    partidos, deslocamento = [], 0
+    for linha in linhas:
+        fim = deslocamento + len(linha)
+        partidos.append([(max(a - deslocamento, -1), min(b, fim + 1) - deslocamento)
+                         for a, b in trechos if a <= fim and b >= deslocamento])
+        deslocamento = fim + 1
+    return partidos
 
 
 def comparar(velhas, novas):
@@ -761,14 +815,23 @@ def comparar(velhas, novas):
                 sentido = "" if not delta else "+" if delta > 0 else "-"
                 linhas.append((str(i + 1), str(j + 1), " ", None, j, [], sentido))
             continue
-        linhas.extend((str(i + 1), "", "-", i, None, [], "") for i in range(a, b))
-        for j, trechos in zip(range(c, d), realces(velhas[a:b], novas[c:d])):
-            linhas.append(("", str(j + 1), "+", None, j, trechos, ""))
+        velhos, novos = realces(velhas[a:b], novas[c:d])
+        linhas.extend((str(i + 1), "", "-", i, None, trechos, "")
+                      for i, trechos in zip(range(a, b), velhos))
+        linhas.extend(("", str(j + 1), "+", None, j, trechos, "")
+                      for j, trechos in zip(range(c, d), novos))
     return linhas
 
 
-def pintar(formatador, tokens, trechos):
-    """A linha em LaTeX, com as cores da sintaxe e os trechos realçados."""
+def pintar(formatador, tokens, trechos, apagada=False):
+    """A linha em LaTeX, com as cores da sintaxe e os trechos realçados,
+    no verde forte, ou no vermelho forte na linha apagada; o trecho que
+    passa do fim da linha leva a quebra, que pinta até a beira direita, e
+    o que vem da quebra da linha de cima pinta desde a beira esquerda,
+    com o recuo sem cor e a caixa da cor depois dele, que o fvextra não
+    conta no recuo da continuação da linha longa."""
+    sufixo = "menos" if apagada else ""
+
     def latex(parte):
         saida = StringIO()
         formatador.format(((tipo, "".join(c for c, _ in grupo))
@@ -777,12 +840,20 @@ def pintar(formatador, tokens, trechos):
         return saida.getvalue()
 
     pedacos, anterior = [], 0
+    if any(inicio < 0 for inicio, _ in trechos):
+        anterior = len(list(itertools.takewhile(lambda t: t[0] in " \t", tokens)))
+        brancos = latex(tokens[:anterior])
+        pedacos = [brancos, f"\\DIFlstdaquebra{sufixo}{{{brancos}}}"]
+        trechos = [(anterior if inicio < 0 else inicio, fim) for inicio, fim in trechos]
     for inicio, fim in trechos:
-        if inicio < fim:
-            pedacos += [latex(tokens[anterior:inicio]),
-                        r"\DIFlstrealce{" + latex(tokens[inicio:fim]) + "}"]
-            anterior = fim
-    return "".join(pedacos) + latex(tokens[anterior:])
+        if inicio < min(fim, len(tokens)):
+            pedacos += [latex(tokens[anterior:inicio]), f"\\DIFlstrealce{sufixo}{{"
+                        + latex(tokens[inicio:fim]) + "}"]
+            anterior = min(fim, len(tokens))
+    pedacos.append(latex(tokens[anterior:]))
+    if any(fim > len(tokens) for _, fim in trechos):
+        pedacos.append(f"\\DIFlstquebra{sufixo}{{}}")
+    return "".join(pedacos)
 
 
 def velho_de(bloco):
@@ -948,7 +1019,7 @@ def verbatim(nome, linhas, tok_velho, tok_novo, formatador, alvo=None,
         partes.append(f"\\csname DIFlst@linha\\endcsname{{{k}}}{{{antes}}}{{{depois}}}"
                       f"{{{marca}}}{{{ord(sinal)}}}{{{sentido}}}%")
         tokens = tok_velho[i] if i is not None else tok_novo[j]
-        codigo.append(pintar(formatador, tokens, trechos) or r"\relax{}")
+        codigo.append(pintar(formatador, tokens, trechos, sinal == "-") or r"\relax{}")
     # Na comparada, o fundo e a borda do minted, que o fvextra desenha
     # como um quadro preenchido, com a folga dele; o quadro vem depois do
     # bgcolorpadding, como no \setminted. Na sem par, nenhum: o fvextra

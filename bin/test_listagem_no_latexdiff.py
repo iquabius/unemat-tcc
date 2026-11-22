@@ -96,6 +96,57 @@ class Listagens(unittest.TestCase):
         acrescentada = [l for l in trechos if l[2] == "+"][0]
         self.assertEqual(acrescentada[5], [(10, 23)])
 
+    def test_quebra_nova_vai_do_fim_da_linha_ao_recuo_da_seguinte(self):
+        # A chamada que se partiu em três linhas: a quebra depois do {,
+        # a vírgula nova com a quebra depois dela, como no Cursor; a
+        # quebra que já havia entre as duas linhas velhas casa com uma
+        # das novas e não se marca. O recuo que vem da quebra começa nela,
+        # no -1, que o pintar() leva à beira esquerda.
+        velhas = ["  f(a, { b: c });", "  return g();"]
+        novas = ["  f(a, {", "    b: c,", "  });", "  return g();"]
+        linhas = ld.comparar(velhas, novas)
+        self.assertEqual([(l[2], l[5]) for l in linhas], [
+            ("-", []), ("+", [(8, 9)]),
+            ("+", [(-1, 4), (8, 10)]), ("+", [(-1, 2)]),
+            (" ", []),
+        ])
+        # A quebra sem recuo depois chega à linha seguinte no (-1, 0).
+        linhas = ld.comparar(["f(a, b);"], ["f(a,", "b); // novo"])
+        self.assertEqual([l[5] for l in linhas], [[], [(4, 5)], [(-1, 0), (4, 11)]])
+
+    def test_quebra_apagada_so_na_linha_apagada(self):
+        # As linhas que se juntaram numa: a quebra apagada vai da linha
+        # velha ao recuo da seguinte; as palavras apagadas não se marcam.
+        linhas = ld.comparar(["  x =", "    1 + 2;"], ["  x = 1 + 3;"])
+        self.assertEqual([(l[2], l[5]) for l in linhas], [
+            ("-", [(5, 6)]), ("-", [(-1, 4)]), ("+", [(10, 11)]),
+        ])
+
+    def test_bloco_so_acrescentado_realca_as_linhas_sem_as_quebras(self):
+        linhas = ld.comparar(["a;", "b;"], ["a;", "  x = 1;", "y;", "b;"])
+        self.assertEqual([l[5] for l in linhas], [[], [(2, 8)], [(0, 2)], []])
+
+    def test_pintar_poe_a_quebra_no_fim_e_o_vermelho_na_apagada(self):
+        get_lexer_by_name, formatador = self.pygments
+        tok = ld.sintaxe(get_lexer_by_name("js"), "f({", 1)[0]
+        self.assertTrue(ld.pintar(formatador, tok, [(3, 4)]).endswith("\\DIFlstquebra{}"))
+        apagada = ld.pintar(formatador, tok, [(2, 4)], apagada=True)
+        self.assertIn("\\DIFlstrealcemenos{", apagada)
+        self.assertTrue(apagada.endswith("\\DIFlstquebramenos{}"))
+        self.assertNotIn("DIFlstquebra", ld.pintar(formatador, tok, [(2, 3)]))
+        # O recuo que vem da quebra de cima pinta desde a beira esquerda:
+        # ele sai sem cor, para o fvextra recuar a continuação da linha
+        # longa, e a caixa da cor vem depois dele, com o recuo repetido,
+        # que o TeX mede.
+        recuo = ld.sintaxe(get_lexer_by_name("js"), "  x", 1)[0]
+        vinda = ld.pintar(formatador, recuo, [(-1, 2)], apagada=True)
+        brancos = ld.pintar(formatador, recuo[:2], [])
+        self.assertEqual(vinda, brancos + "\\DIFlstdaquebramenos{" + brancos + "}"
+                         + ld.pintar(formatador, recuo[2:], []))
+        self.assertNotIn("DIFlstdaquebra", ld.pintar(formatador, recuo, [(0, 2)]))
+        # A quebra sem recuo depois ainda pinta a folga da beira esquerda.
+        self.assertTrue(ld.pintar(formatador, tok, [(-1, 0)]).startswith("\\DIFlstdaquebra{}"))
+
     def test_troca_o_par_por_uma_listagem_e_poe_o_preambulo(self):
         saida = ld.listagens(DOC % PAR, self.pygments)
         self.assertNotIn("%DIFDELCMD", saida)

@@ -492,6 +492,23 @@ class ComparadaSemCabecalho(Latexdiff):
         self.assertFalse({"Antes", "Depois"} & set(texto.split()), texto)
 
 
+class QuebraDeLinhaNaComparada(Latexdiff):
+    """A chamada que se parte em duas linhas: a quebra nova pinta do fim
+    da linha até a beira (o \\DIFlstquebra), e a comparada compila nos dois
+    motores, no \\highLight do lua-ul e no \\leaders do pdflatex. O b vira
+    c porque o latexdiff não vê a mudança só de espaço e quebra, e a
+    listagem sairia sem par."""
+    CASO = (com_listagem_do_laco("f(a, b);\ng();\n"),
+            com_listagem_do_laco("f(a,\n  c);\ng();\n"))
+
+    def test_quebra_nova_compila_nos_dois_motores(self):
+        self.assertIn("\\DIFlstquebra{}", sem_comentarios(corpo(self.tex)))
+        self.assertRegex(sem_comentarios(corpo(self.tex)),
+                         r"\\DIFlstdaquebra\{\\DIFPY\{\+w\}\{  \}\}")
+        self.compila()
+        self.compila(motor="lualatex")
+
+
 class NumerosNaMargemDaComparada(Latexdiff):
     """Os números e o sinal da listagem do latexdiff ficam fora da coluna
     do texto, na margem da página, como na comparação do Cursor (pedido
