@@ -655,8 +655,12 @@ caso de teste
 
 **Mudança**:
 Um objetivo que começa falso e termina verdadeiro, no código ou na
-especificação; a versão nova é o que cada tecnologia escreve para
-cumpri-lo.
+especificação, e a versão nova é o que cada tecnologia escreve para
+cumpri-lo; é o termo da engenharia de software em português para
+*change* (gerência de mudanças, análise de impacto de mudanças) e o da
+viscosidade, "resistência à mudança" (`docs/paradigma-modelo-e-notacao.md`,
+seção "Mudança, alteração e modificação"; `docs/duas-comparacoes.md`,
+cuidados "Mudança" e "A refatoração como mudança").
 Os casos têm nome: a mudança entre rodadas, cada funcionalidade e
 requisito de combinação de fluxos de eventos da segunda rodada; a mudança dentro de
 uma rodada, que edita a especificação direto; a mudança no OpenSpec
@@ -666,11 +670,7 @@ fica igual; e a mudança comparada, a última da segunda rodada no Login
 e no Placar ao Vivo (a quarentena e o filtro dos jogos),
 feita também sobre o código da primeira rodada e em cada coluna nova da
 terceira, em que a viscosidade se lê (ADR 0050; o nome, decisão do autor
-em 2026-11-09). É o termo da engenharia de software em português para
-*change* (gerência de mudanças, análise de impacto de mudanças) e o da
-viscosidade, "resistência à mudança" (`docs/paradigma-modelo-e-notacao.md`,
-seção "Mudança, alteração e modificação"; `docs/duas-comparacoes.md`,
-cuidados "Mudança" e "A refatoração como mudança").
+em 2026-11-09).
 _Avoid_: alteração (é a do estado; o Git, o VS Code e o GitHub em
 português chamam assim o que entra num commit, e o trabalho diz commit);
 modificação (a atividade das DCs); acréscimo (não cobre a refatoração da
