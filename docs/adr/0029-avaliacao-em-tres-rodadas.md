@@ -109,11 +109,12 @@ por passo, em seis passos por interface:
 São 12 refatorações e, por interface, oito leituras. Cada passo
 refatora o código na versão anterior à mudança comparada, a última da
 segunda rodada, e a coluna nova faz a mudança comparada na notação
-dela e chega ao comportamento da origem, para a viscosidade (ADR 0050). Além dos seis
-passos, duas leituras atravessam a propagação sem código novo, pelo `git diff --no-index` entre
-as pastas: o React com `useReducer` contra o Solid com mensagem, e o React
-com RxJS contra o Solid com RxJS, que fecha o quadrado do React, do Solid
-e dos dois com RxJS, o teste de interação entre os eixos. O outro lado do
+dela e chega ao comportamento da origem, para a viscosidade (ADR
+0050). Além dos seis passos, duas leituras atravessam a propagação sem
+código novo, com as listagens lado a lado (`docs/duas-comparacoes.md`):
+o React com `useReducer` contra o Solid com mensagem, e o React com
+RxJS contra o Solid com RxJS, que fecha o quadrado do React, do Solid e
+dos dois com RxJS, o teste de interação entre os eixos. O outro lado do
 quadrado, o React contra o Solid, vem da segunda rodada.
 
 O React se liga ao RxJS pelo `useSyncExternalStore`, que vem no React e
