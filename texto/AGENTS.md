@@ -53,7 +53,8 @@ tira ou enfraquece um elo se pergunta antes.
   indefinidas.
 - Os quatro capítulos ficam em 80 colunas, com cada frase começando numa
   linha própria, pelo `bin/preencher-org.sh`, e não por quebra à mão: o
-  hook `PostToolUse` o roda depois do Edit e do Write do agente, e o
+  hook `PostToolUse` o roda depois do Edit ou do Write do Claude e depois
+  de cada `apply_patch` do Codex que altere capítulos do checkout. O
   pre-commit, ligado pela configuração local (`readme.org`, "Preencher os
   capítulos"), recusa o capítulo por preencher, com os comandos que
   resolvem, o do preenchimento e o da exportação. Sem Emacs, os dois

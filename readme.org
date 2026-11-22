@@ -488,8 +488,10 @@
    Ele só aceita os capítulos da lista em =bin/preencher-org-capitulos.txt= e só
    grava o que mantém as mesmas palavras e a mesma sequência de elementos do Org e
    não muda numa segunda passada; senão, o arquivo fica como estava, e ele sai
-   com 2. O Claude preenche depois de editar um capítulo (=PostToolUse= em
-   =.claude/settings.json=).
+   com 2. O hook =PostToolUse= chama o formatador depois do =Edit= ou =Write=
+   no Claude (=.claude/settings.json=) e depois de um =apply_patch= concluído
+   no Codex (=.codex/hooks.json=). Um patch pode editar vários capítulos do
+   checkout da sessão. O hook preenche cada um deles.
 
    No Emacs, o =.dir-locals.el= carrega o =preencher-org.el= da árvore do checkout
    ao abrir um Org de =texto/= e liga o =preencher-org-mode=: o =M-q= por frase, e

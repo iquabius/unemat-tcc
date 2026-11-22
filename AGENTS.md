@@ -352,8 +352,9 @@ não mesclado é provisório, e a história dele se condensa antes do merge
    ramo em 2026-10-17. Antes de criar um ramo, confira `pwd` e `git
    worktree list`, sem confiar no pedido: em 2026-10-24, um pedido disse
    que a sessão rodava numa worktree, e ela estava no checkout
-   principal. O `claude-revisao-guarda` recusa ao Claude Code, e não ao
-   Codex, as formas diretas de tirar do `main` o HEAD do checkout
+   principal. O `claude-revisao-guarda` recusa ao Claude Code, e ao
+   Codex Desktop com os hooks da camada privada instalados e aprovados
+   no cliente, as formas diretas de tirar do `main` o HEAD do checkout
    principal: `git switch` e `git checkout` para um ramo novo, outro
    ramo ou um commit, `git rebase <base> <ramo>` (também com `--root`),
    `git stash branch` e `gh pr checkout`, também pelo `-C`, pelo `cd` ou
@@ -501,14 +502,15 @@ marca é uma nota local em `refs/notes/revisao`, que não vai para o GitHub.
 O pre-commit do mesmo pacote identifica a sessão do agente pelo
 ambiente e recusa o commit de código no ramo principal; o
 git não o chama em `cherry-pick`, `revert` nem `am`, e o que eles
-levarem ao ramo principal só o pre-push pega. O guarda do Claude
-(`claude-revisao-guarda`, dos dotfiles públicos, que o `settings.json`
-da camada privada registra) recusa as formas diretas de pular os hooks (`--no-verify`,
+levarem ao ramo principal só o pre-push pega. O guarda de revisão
+(`claude-revisao-guarda`, dos dotfiles públicos) roda no Claude Code e,
+no Codex Desktop, pelo adaptador da camada privada instalado e aprovado
+no cliente. O guarda recusa as formas diretas de pular os hooks (`--no-verify`,
 `core.hooksPath`, `hook.*`, a configuração global trocada pelo
-ambiente), escrever as notas da revisão à mão e o merge pelo GitHub, e
-pergunta ao autor antes de `git revisao excecao`. Os outros hooks da
-camada privada têm regras próprias: siga a mensagem de cada um e nunca
-os pule.
+ambiente), escrever as notas da revisão à mão e o merge pelo GitHub.
+Para `git revisao excecao`, o Claude pede confirmação ao autor. O
+Codex recusa o comando e orienta o autor a executá-lo no terminal.
+Os demais hooks têm regras próprias. Siga a mensagem de cada um e nunca os pule.
 
 O hook `bin/notas-antes-do-git.py` (Claude Code, Codex e Cursor) recusa
 uma vez por sessão, e no Claude Code de novo depois de cada
@@ -516,6 +518,17 @@ compactação, o `git merge`, o `git pull`, o `git cherry-pick`, o
 `git rebase`, o `git tag` que cria e o `bd dolt`, `sync`, `init` e
 `import`, com a nota de `docs/processo/` do comando na razão da recusa:
 leia a nota e rode o comando de novo.
+
+No Codex Desktop, a configuração dos hooks do projeto vem do
+`.codex/hooks.json` do checkout principal, inclusive nas sessões
+abertas numa worktree. Os comandos desse arquivo procuram os scripts
+em `bin/` no checkout da sessão. Antes de commitar pelo Codex numa
+worktree cujo ramo antecede a adoção desses hooks, atualize o ramo com
+a versão do ramo principal que traz os scripts compatíveis. Para testar
+uma configuração de ramo antes do merge, abra um clone local descartável
+com esse ramo no checkout principal. Revise e aprove no cliente os
+comandos de hook novos ou alterados. A aprovação dos hooks é local a
+quem usa o projeto.
 
 ## Commits
 
@@ -605,10 +618,11 @@ da sessão. O `git status` sozinho não basta: o commit de outra sessão
 pelo `--so` devolve o jsonl da árvore ao HEAD, e a tarefa ainda não
 commitada fica só no banco. "Nada foi commitado" não diz o que ficou;
 com a lista vazia, a frase é "nada desta sessão fora do HEAD". O hook
-`bin/conferir-fechamento.py` (Stop, em `.claude/settings.json`) monta a
-lista ao fim de cada resposta, pela transcrição da sessão, e segura a
-parada quando a mensagem final não nomeia cada item; o docstring dele
-diz de onde sai cada item e o que ele não vê.
+`bin/conferir-fechamento.py` (Stop, em `.claude/settings.json` e
+`.codex/hooks.json`) monta a lista pela transcrição e segura a parada
+quando a mensagem final deixa algum item de fora. No Codex, a
+conferência usa o estado da worktree em que cada arquivo foi escrito.
+O docstring do hook diz de onde sai cada item e o que ele não vê.
 
 O commit que nomeia os arquivos grava cada um inteiro, como está na
 árvore na hora do commit, e não como estava na conferência: o que o
@@ -703,8 +717,9 @@ de uma decisão já tomada também saem sem ela ("Quem escreve
 commita"). O commit do texto continua esperando o aprovo do autor
 (`texto/AGENTS.md`).
 
-O hook `bin/conferir-commit.py` (PreToolUse do Bash e do terminal do
-app, em `.claude/settings.json`) recusa o `git commit` do agente e o
+O hook `bin/conferir-commit.py` roda antes do Bash do Codex
+(`.codex/hooks.json`) e antes do Bash e do terminal do app do Claude
+(`.claude/settings.json`). Ele recusa o `git commit` do agente e o
 `git merge` que cria o commit da mesclagem quando a skill não está no
 contexto da sessão e quando a mensagem quebra uma regra mecânica, e o
 `git commit` cuja linha nova de `acervo/procedencia.tsv` falha (seção
