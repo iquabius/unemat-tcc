@@ -535,10 +535,11 @@
    A cada compilação que dá PDF depois de uma compilação sem erro, desde
    a partida ou desde a última troca da BASE (abaixo), o Evince aberto
    vai sozinho (pedido pelo =bin/latexdiff-ao-vivo.latexmkrc= ao copiar
-   o primeiro PDF de passada do LuaLaTeX que ele publica ou, se ele não o pede, pelo
-   script ao fim da compilação) até a primeira linha acrescentada ao =.tex= do
-   =latexdiff= desde a última compilação sem erro (a marca de um trecho
-   apagado também pode ser linha acrescentada) e a destaca: o script compila
+   o primeiro PDF de passada do LuaLaTeX que ele publica ou, se ele não
+   o pede, pelo script ao fim da compilação) até a primeira linha
+   acrescentada ao =.tex= do =latexdiff= desde a última compilação sem
+   erro (a marca de um trecho apagado também pode ser linha
+   acrescentada) e a destaca: o script compila
    com SyncTeX, acha essa linha e a passa ao Evince pelo D-Bus
    (=SyncView=, com o =gdbus=); sem linha acrescentada, o Evince fica
    onde está. O salto não vai às
@@ -667,8 +668,9 @@
    ilustração nova toma a mesma altura que sem o =latexdiff=, com a
    legenda e a fonte nos mesmos lugares, salvo a listagem do par com o
    vão largo, que pode quebrar mais e descer a fonte: a moldura e a aba
-   flutuam por cima, e a da listagem fica no lugar do fundo e da borda do =minted=;
-   a linha longa, a listagem nova do filtro e o =minted= do texto a
+   flutuam por cima, e a da listagem fica no lugar do fundo e da borda
+   do =minted=; a linha longa, a listagem nova do filtro e o =minted= do
+   texto a
    quebram nos mesmos pontos, salvo nas colunas do par com o vão largo,
    mais estreitas (com o =:largura=, só a (b)), que podem quebrar em
    outro deles (no espaço, antes do ponto e depois do parêntese que
@@ -842,8 +844,9 @@
    coluna (b) pede (o par sem a marca do vão largo no =.aux=, ou com a
    de outra compilação), que o =texto/latex/src_code.sty= avisa no
    =.log= e em que os números da (b) cobririam a (a); um =.org= que não
-   exporta ou um =refs.bib= quebrado deixam no Evince o último PDF bom, e a correção
-   recompila sozinha (testado em 2026-09-29); quando a falha vem depois
+   exporta ou um =refs.bib= quebrado deixam no Evince o último PDF bom, e
+   a correção recompila sozinha (testado em 2026-09-29); quando a falha
+   vem depois
    de uma passada, o PDF bom volta de =ao-vivo/bom-guardado/=. A
    instância parada no meio da compilação (Ctrl-C, =timeout= ou o =pkill=
    do cabeçalho do script) põe de volta em =latexdiff-ao-vivo.pdf=, ao
