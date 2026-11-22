@@ -1,7 +1,8 @@
 # 0049. A coluna da propagação se decide pela releitura do derivado
 
-2026-11-07. Quem põe uma tecnologia na grade do ADR 0021 não sabe em
-que coluna ela cai quando o código escreve as duas famílias de sinais.
+2026-11-07, revisto em 2026-11-21. Quem põe uma tecnologia na grade do
+ADR 0021 não sabe em que coluna ela cai quando o código escreve as duas
+famílias de sinais.
 O Preact com *signals* escreve `{count}`, que atualiza só o texto, e
 `{count.value}`, que renderiza o componente de novo
 (`acervo/paginas-web/preact2026-signals.md`). O Qwik atualiza o nó de
@@ -25,9 +26,10 @@ Critérios:
 
 A coluna da propagação se decide pela releitura do derivado: o código
 em que o programador escreve o derivado roda de novo a cada
-renderização? Se roda, a coluna é a da re-renderização; se roda só
-quando a dependência muda, a do granular (decisões do autor em
-2026-11-07). É a pergunta de Lee, Ahn e Yi (2025, p. 289:38, Tabela
+renderização? Se roda, a coluna é a da re-renderização; se não roda,
+a do granular, com o derivado numa marca que acompanha a dependência
+ou numa função que roda quando é lida (decisões do autor em 2026-11-07
+e em 2026-11-21). É a pergunta de Lee, Ahn e Yi (2025, p. 289:38, Tabela
 2), se o componente relê a especificação a cada renderização, aplicada
 ao derivado, o que é leitura deste trabalho. Releem o React (`const`
 no corpo da função), o Lit (`const` no `render()`) e o Angular sem
@@ -131,4 +133,6 @@ documentação do Preact, do Qwik, do Angular, do Vue e do Svelte em
 `acervo/paginas-web/`; o anúncio da 0.17 do Elm (elm-lang.org/news/farewell-to-frp)
 e os manifestos do `start-app` no GitHub, sem cópia; a nota
 `docs/plataformas/alternativas.md`; `tmp/pesquisas/2026-11-07-alternativas/`
-(fora do git), com `decisoes-do-criterio.md`, as cinco decisões.
+(fora do git), com `decisoes-do-criterio.md`, as cinco decisões; a
+cópia da documentação do Solid, *derived signals*, em
+`acervo/paginas-web/solidjs2026-derived-signals.mdx`; tarefa tcc-t0k5.
