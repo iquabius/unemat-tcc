@@ -203,9 +203,10 @@ por um grafo que o usuário escreve e, na segunda rodada, nos dois
 sentidos), assincronia, ciclo de vida de requisições, relógios, conexões e
 envios, lista derivada (com a montagem dos itens na tela), estado
 compartilhado, histórico e, na segunda rodada, o arraste, um gesto feito de
-vários eventos do ponteiro (ADR 0002). É a perspectiva da programação; o
-que a interface deve fazer é o requisito. Cada interface tem uma proporção
-própria dos dois eixos, como a aplicação real que ela reproduz.
+vários eventos do ponteiro (ADR 0002). É a perspectiva da programação,
+enquanto o que a interface deve fazer é o requisito, e cada interface
+tem uma proporção própria dos dois eixos, como a aplicação real que ela
+reproduz.
 _Avoid_: problema de coordenação (até 2026-10-14: "problema" fica para o
 de usabilidade e o de pesquisa); requisito de coordenação (confunde-se com
 o requisito de combinação de fluxos de eventos); padrão de interface; tratamento de eventos
