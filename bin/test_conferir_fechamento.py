@@ -437,6 +437,11 @@ class Principal(unittest.TestCase):
         with mock.patch.object(cf, "banco_e_head", return_value=(banco, head)), \
                 contextlib.redirect_stdout(io.StringIO()):
             self.assertEqual(cf.main(["--tarefas", "tcc-a"]), 0)
+        saida = io.StringIO()
+        with mock.patch.object(cf, "banco_e_head", return_value=(banco, head)), \
+                contextlib.redirect_stdout(saida):
+            self.assertEqual(cf.main(["--tarefas", "tcc-nenhuma"]), 0)
+        self.assertEqual(saida.getvalue(), "")
 
     def test_listar_com_bd_que_falha(self):
         falha = mock.Mock(side_effect=subprocess.CalledProcessError(1, "bd"))

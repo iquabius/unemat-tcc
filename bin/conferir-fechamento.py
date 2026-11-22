@@ -467,7 +467,8 @@ def listar(ids):
     except (OSError, ValueError, RuntimeError, subprocess.SubprocessError) as e:
         print(f"conferir-fechamento: as tarefas não se conferiram: {e}", file=sys.stderr)
         return 2
-    fora = diferenca(banco, head, ids or set(banco) | set(head))
+    existentes = set(banco) | set(head)
+    fora = diferenca(banco, head, ids & existentes if ids else existentes)
     for i, e in fora.items():
         titulo = (banco.get(i) or head.get(i) or {}).get("title", "")
         print(f"{i}\t{e}\t{titulo}")
