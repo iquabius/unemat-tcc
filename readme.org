@@ -303,9 +303,14 @@
    =\fonte{...}= da =texto/latex/unemat-comp.cls=, antes do =\end{listing}=
    (ou do =\end{listing*}=, no =:float multicolumn=); o valor vai ao LaTeX
    como está. Trecho que falta, repetido ou vazio,
-   caminho ou =:trecho= sem aspas, =:trecho= com =:lines= e =:fonte= num
-   bloco sem =#+CAPTION= nem =:float t= ou =multicolumn= param a exportação.
-   Os dois vêm
+   caminho ou =:trecho= sem aspas, =:trecho= com =:lines=, =:fonte= num
+   bloco sem =#+CAPTION= nem =:float t= ou =multicolumn= e o =:fonte=, o
+   =:coluna= ou o =:largura= (este, só no par lado a lado, o único bloco
+   que o lê) com aspas sem par param a exportação: o Org
+   parte o valor, também entre as aspas, numa palavra entre espaços ou
+   tabulações que começa com dois-pontos e segue com letras sem acento,
+   algarismos, =-= ou =_= (=:fonte "Ver :nota aqui."=), e o =\"= do trema
+   não conta como aspa. O =:trecho= e o =:fonte= vêm
    de =bin/listagens-org.el=, que o =.dir-locals.el= carrega ao abrir um Org de
    =texto/= e o =bin/exportar-org.sh= carrega por conta própria. O latexdiff ao
    vivo e o =bin/dividir-texto.py montar= reexportam o capítulo quando só o
@@ -357,8 +362,9 @@
    mil linhas ao lado de uma (b) de nove antes e depois), em que o vão
    largo não passa do estreito. O par sem duas colunas com =:coluna= ou
    sem =#+CAPTION=, a coluna com =#+CAPTION=, o =:coluna= fora de um
-   =ladoalado= e o =:largura= que não é um inteiro positivo sem zero à
-   esquerda param a exportação.
+   =ladoalado=, o =:largura= que não é um inteiro positivo sem zero à
+   esquerda e o atributo com aspas sem par, como acima, param a
+   exportação.
 
    As duas colunas têm a mesma largura, salvo com o =:largura= no
    =#+ATTR_LATEX= do bloco: a largura do código da coluna (a), em

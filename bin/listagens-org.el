@@ -270,11 +270,9 @@ os includes, e guarda os rótulos e os #+NAME desses includes."
 (defun listagens-org--fonte (exportar bloco conteudo info)
   "Chama EXPORTAR (`org-latex-src-block') e põe a fonte do BLOCO no listing."
   (let ((saida (funcall exportar bloco conteudo info))
-        (fonte (org-export-read-attribute :attr_latex bloco :fonte)))
+        (fonte (listagens-org--atributo bloco :fonte)))
     (if (not fonte)
         saida
-      ;; O Org devolve o valor com as aspas.
-      (setq fonte (replace-regexp-in-string "\\`\"\\(.*\\)\"\\'" "\\1" fonte))
       ;; listing* é o do :float multicolumn.
       (unless (string-match "\\\\end{listing\\*?}[ \t\n]*\\'" saida)
         (user-error "Listagem: :fonte \"%s\" num bloco sem legenda" fonte))
@@ -386,12 +384,28 @@ linha numerada."
   "VALOR de um atributo sem as aspas que o Org devolve com ele."
   (replace-regexp-in-string "\\`\"\\(.*\\)\"\\'" "\\1" valor))
 
+(defun listagens-org--atributo (bloco chave)
+  "O atributo CHAVE do #+ATTR_LATEX do BLOCO, sem as aspas, ou nil.
+O Org parte o #+ATTR_LATEX em cada palavra que começa com dois-pontos,
+também entre aspas: em :fonte \"Ver :largura aqui\", o :fonte fica
+com a primeira aspa e o Ver, e o :largura, com o aqui e a outra aspa.
+O valor com aspas sem par para a exportação; o \\\" do LaTeX, o trema
+(M\\\"{u}ller), não conta, e a aspa depois da barra dobrada, a quebra
+de linha do LaTeX (\"A\\\\\"), conta."
+  (let ((valor (org-export-read-attribute :attr_latex bloco chave)))
+    (when (and valor
+               ;; tira, da esquerda para a direita, cada barra seguida de
+               ;; outra barra ou de uma aspa
+               (cl-oddp (cl-count ?\" (replace-regexp-in-string "\\\\[\\\\\"]" "" valor))))
+      (user-error "Listagem: o %s tem aspas sem par: %s. Entre aspas, a palavra que começa com dois-pontos vira outro atributo no Org"
+                  chave valor))
+    (and valor (listagens-org--sem-aspas valor))))
+
 (defun listagens-org--coluna (exportar bloco conteudo info)
   "Chama EXPORTAR e, no BLOCO com :coluna, põe o \\colunadecodigo antes."
-  (let ((coluna (org-export-read-attribute :attr_latex bloco :coluna)))
+  (let ((coluna (listagens-org--atributo bloco :coluna)))
     (if (not coluna)
         (funcall exportar bloco conteudo info)
-      (setq coluna (listagens-org--sem-aspas coluna))
       (unless (listagens-org--par-p (org-element-lineage bloco '(special-block)))
         (user-error "Listagem: :coluna fora de um ladoalado: \"%s\"" coluna))
       ;; A legenda é a do Código do par; a da coluna abriria um listing
@@ -427,10 +441,9 @@ linha numerada."
                                  (org-export-read-attribute :attr_latex b :coluna))
                                blocos))
            (linhas (listagens-org--linhas-dos-minted (or conteudo "")))
-           (fonte (org-export-read-attribute :attr_latex bloco :fonte))
+           (fonte (listagens-org--atributo bloco :fonte))
            (opcoes (org-export-read-attribute :attr_latex bloco :options))
-           (atributos (org-export-read-attribute :attr_latex bloco))
-           (largura (plist-get atributos :largura)))
+           (largura (listagens-org--atributo bloco :largura)))
       (unless (and (= (length blocos) 2) (= colunas 2) (= (length linhas) 2))
         (user-error "Listagem: o ladoalado %s precisa de duas colunas com :coluna"
                     nome))
@@ -438,8 +451,7 @@ linha numerada."
         (user-error "Listagem: o ladoalado %s precisa de #+CAPTION" nome))
       ;; Com ou sem aspas, como o :fonte. O :largura sem valor o Org lê
       ;; como nil, e só o plist-member o separa do que falta.
-      (when largura (setq largura (listagens-org--sem-aspas largura)))
-      (when (and (plist-member atributos :largura)
+      (when (and (plist-member (org-export-read-attribute :attr_latex bloco) :largura)
                  (not (and largura (string-match-p "\\`[1-9][0-9]*\\'" largura))))
         (user-error "Listagem: o :largura do ladoalado %s é um número inteiro de caracteres: \"%s\""
                     nome (or largura "")))
@@ -450,7 +462,7 @@ linha numerada."
                       (if largura (format "[%s]" largura) ""))
               conteudo
               "\\end{ladoalado}\n"
-              (if fonte (format "\\fonte{%s}\n" (listagens-org--sem-aspas fonte)) "")
+              (if fonte (format "\\fonte{%s}\n" fonte) "")
               "\\end{listing}"))))
 
 (advice-add 'org-latex-special-block :around #'listagens-org--par)

@@ -188,6 +188,33 @@ class Fonte(Base):
         self.assertIn("\\end{minted}\n\\end{listing}", tex)
         self.assertNotIn("Fonte", tex)
 
+    def test_palavra_com_dois_pontos_entre_as_aspas_interrompe(self):
+        # O Org parte o valor nela, e o :fonte sairia cortado.
+        rc, tex, err = self.exportar(
+            "* T\n\n  #+CAPTION: O clique.\n"
+            '  #+ATTR_LATEX: :fonte "Ver :nota aqui."\n'
+            + include("clique").split("\n\n", 1)[1])
+        self.assertNotEqual(rc, 0)
+        self.assertIn("o :fonte tem aspas sem par", err)
+
+    def test_trema_do_latex_nao_conta_como_aspa(self):
+        rc, tex, err = self.exportar(
+            "* T\n\n  #+CAPTION: O clique.\n"
+            '  #+ATTR_LATEX: :fonte "adaptado de M\\"{u}ller."\n'
+            + include("clique").split("\n\n", 1)[1])
+        self.assertEqual(rc, 0, err)
+        self.assertIn('\\fonte{adaptado de M\\"{u}ller.}\n\\end{listing}', tex)
+
+    def test_aspa_depois_da_barra_dobrada_fecha_o_valor(self):
+        # O \\ do LaTeX, a quebra de linha, antes da aspa que fecha: a
+        # aspa não é a do trema.
+        rc, tex, err = self.exportar(
+            "* T\n\n  #+CAPTION: O clique.\n"
+            '  #+ATTR_LATEX: :fonte "adaptado de X\\\\"\n'
+            + include("clique").split("\n\n", 1)[1])
+        self.assertEqual(rc, 0, err)
+        self.assertIn('\\fonte{adaptado de X\\\\}\n\\end{listing}', tex)
+
     def test_fonte_sem_legenda_interrompe(self):
         rc, tex, err = self.exportar(
             include("clique", '#+ATTR_LATEX: :fonte "x."\n  '))
@@ -247,6 +274,18 @@ class LadoALado(Base):
             '"elaborado pelo autor."\n', '"elaborado pelo autor." :largura "34"\n'))
         self.assertEqual(rc, 0, err)
         self.assertIn("\\begin{ladoalado}[1][34]\n", tex)
+
+    def test_largura_entre_as_aspas_do_fonte_ou_do_coluna_interrompe(self):
+        # Sem a conferência, o :fonte saía cortado, \fonte{"Exemplo}, ou a
+        # exportação parava pelo :largura, que não é um número.
+        for de, para, chave in (
+                ('"elaborado pelo autor."', '"Exemplo :largura em texto."', ":fonte"),
+                ('"elaborado pelo autor."', '"Exemplo :largura 34"', ":fonte"),
+                (':coluna "Antes"', ':coluna "Antes :largura 34"', ":coluna")):
+            with self.subTest(para=para):
+                rc, tex, err = self.exportar(lado_a_lado().replace(de, para))
+                self.assertNotEqual(rc, 0)
+                self.assertIn(f"o {chave} tem aspas sem par", err)
 
     def test_largura_que_nao_e_inteiro_positivo_interrompe(self):
         # O :largura sem valor também, que o Org lê como nil.
