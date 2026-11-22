@@ -69,7 +69,7 @@ O Web Component fica como o extremo controlado, a plataforma sem
 biblioteca, e não como o representante do mercado: o jQuery, na mesma
 célula, teve 55.886.526 downloads de 2026-09-30 a 2026-10-29, mas não tem
 modelo de componente, e o passo dele ao Lit mudaria a propagação e o
-modelo de componente juntos; o texto o cita nas limitações. O passo do
+modelo de componente juntos; o texto o cita no delineamento. O passo do
 Web Component ao Lit muda também parte da montagem, o que o texto
 declara, e o ADR 0021 diz como a análise separa as mudanças desse
 passo. Nenhum passo de controle a mais entra no núcleo: o jsx-dom e o
