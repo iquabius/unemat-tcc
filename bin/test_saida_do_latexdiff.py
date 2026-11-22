@@ -84,6 +84,74 @@ class Nos(unittest.TestCase):
         self.assertEqual(tex[literal.fim - 12:literal.fim], "\\end{minted}")
         self.assertEqual(len(leitura.blocos), 1)
 
+    def test_comando_depois_do_string_e_texto(self):
+        # O \string imprime o comando seguinte, também depois de espaços
+        # e de uma quebra de linha, que o TeX pula: o \begin{minted}, o
+        # \verb e a marca depois dele não abrem nada. Depois do \string
+        # que imprime outro \string, o comando seguinte volta a contar.
+        tex = ("\\string\\begin{minted}{js}\nx\n\\end{minted}\n"
+               "\\string \n  \\verb|a| \\string\\DIFaddbegin\n"
+               "\\string\\string\\emph{b}")
+        leitura = saida.ler(tex, desde=0)
+        self.assertEqual([n for n in leitura.nos if n.tipo == "literal"], [])
+        self.assertEqual(leitura.marcas, [])
+        self.assertEqual([tex[n.inicio:n.fim] for n in leitura.nos if n.tipo == "comando"],
+                         ["\\string", "\\end", "\\string", "\\string", "\\string",
+                          "\\emph"])
+        self.assertEqual(leitura.ambientes("minted"), [])
+        self.assertEqual(leitura.no_em(tex.index("\\begin")).tipo, "texto")
+
+    def test_string_pula_o_comentario_e_para_na_linha_em_branco(self):
+        # O TeX pula o comentário, com a quebra dele, e o \string imprime
+        # o \DIFaddbegin; a linha em branco é o \par, que ele imprime, e o
+        # verbatim depois dela abre.
+        tex = ("\\string %c\n  \\DIFaddbegin\n"
+               "\\string\n\n\\begin{verbatim}\nx\n\\end{verbatim}\n")
+        leitura = saida.ler(tex, desde=0)
+        self.assertEqual(leitura.marcas, [])
+        self.assertEqual(leitura.no_em(tex.index("\\DIFaddbegin")).tipo, "texto")
+        self.assertEqual([n.nome for n in leitura.nos if n.tipo == "literal"], ["verbatim"])
+
+    def test_string_apagado_nao_imprime_o_codigo_de_depois(self):
+        # O \string do código apagado imprime o comando apagado, também o
+        # da linha apagada seguinte, e não o \begin{minted} do código, que
+        # o latexdiff deixa depois da linha apagada; o \string do código
+        # pula a linha apagada, que é um comentário.
+        tex = ("%DIFDELCMD < \\string\n\\begin{minted}{js}\nx\n\\end{minted}\n"
+               "%DIFDELCMD < \\string\n%DIFDELCMD < \\begin{verbatim}\n"
+               "%DIFDELCMD < \\end{verbatim}\n"
+               "\\string%DIFDELCMD < \\x\n\\begin{verbatim}\ny\n\\end{verbatim}\n")
+        leitura = saida.ler(tex, desde=0)
+        literais = [(n.nome, n.apagado) for n in leitura.nos if n.tipo == "literal"]
+        self.assertEqual(literais, [("minted", False)])
+        apagado = leitura.no_em(tex.index("\\begin{verbatim}"))
+        self.assertEqual((apagado.tipo, apagado.apagado), ("texto", True))
+        self.assertEqual(leitura.no_em(tex.rindex("\\begin{verbatim}")).tipo, "texto")
+
+    def test_string_de_cada_lado_espera_o_comando_dele(self):
+        # O \string apagado depois do \string do código não toma o lugar
+        # dele: o \DIFaddbegin da linha seguinte é o comando que o \string
+        # do código imprime. A linha apagada vazia é a linha em branco da
+        # versão velha, o \par que o \string apagado imprime, e o verbatim
+        # apagado depois dela abre.
+        tex = ("\\string%DIFDELCMD < \\string\n\\DIFaddbegin\n\n"
+               "%DIFDELCMD < \\string\n%DIFDELCMD <\n%DIFDELCMD < \\begin{verbatim}\n"
+               "%DIFDELCMD < \\end{verbatim}\n")
+        leitura = saida.ler(tex, desde=0)
+        self.assertEqual(leitura.marcas, [])
+        literais = [(n.nome, n.apagado) for n in leitura.nos if n.tipo == "literal"]
+        self.assertEqual(literais, [("verbatim", True)])
+
+    def test_string_apagado_segue_na_linha_apagada_recuada(self):
+        # O prefixo da linha apagada seguinte depois de espaços: o
+        # \string apagado ainda imprime o \begin{minted} dela.
+        tex = ("%DIFDELCMD < \\string\n  %DIFDELCMD < \\begin{minted}{js}\n"
+               "%DIFDELCMD < x\n%DIFDELCMD < \\end{minted}\n")
+        leitura = saida.ler(tex, desde=0)
+        self.assertEqual([n for n in leitura.nos if n.tipo == "literal"], [])
+        impresso = leitura.no_em(tex.index("\\begin{minted}"))
+        self.assertEqual((impresso.tipo, impresso.apagado), ("texto", True))
+
     def test_comentado_no_texto_e_no_apagado(self):
         tex = "a % \\DIFaddbegin\n\\DIFdelbegin %DIFDELCMD < \\DIFaddend\n\\DIFdelend"
         leitura = saida.ler(tex, desde=0)

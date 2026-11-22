@@ -801,11 +801,12 @@
    bloco está, ou onde fecha um ambiente; a forma de cada objeto (o par
    de listagens, a figura velha nos comentários) fica no filtro dele. A
    regra é uma só para todos: a marca de bloco num comentário, num
-   literal ou no código apagado não conta, e o =\end= do ambiente
-   literal fecha só no começo da linha, ou, no código apagado, logo
-   depois do prefixo =%DIFDELCMD <=. É uma lista, e não uma árvore,
-   porque o =latexdiff= abre um bloco dentro de um float e o fecha fora
-   dele. O docstring do módulo traz as regras, e o
+   literal ou no código apagado não conta, o comando logo depois de um
+   =\string= é texto (o =\string\begin{minted}= não abre literal), e o
+   =\end= do ambiente literal fecha só no começo da linha, ou, no código
+   apagado, logo depois do prefixo =%DIFDELCMD <=. É uma lista, e não
+   uma árvore, porque o =latexdiff= abre um bloco dentro de um float e o
+   fecha fora dele. O docstring do módulo traz as regras, e o
    =bin/test_saida_do_latexdiff.py=, os casos. O que os filtros decidem
    é quase sempre o que mudou, que só a saída tem
    (=docs/processo/decisoes-dos-filtros-do-latexdiff.md=); o

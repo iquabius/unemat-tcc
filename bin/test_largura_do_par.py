@@ -127,6 +127,16 @@ class Pares(unittest.TestCase):
         self.assertEqual(naturais[1], len("type Carrinho = { itens: number[] };"))
         self.assertIn(apagado, fatias[1])
 
+    def test_begin_minted_impresso_pelo_string_fica_na_fatia(self):
+        # O \string\begin{minted} de um título não abre um minted: o
+        # leitor o lê como texto.
+        titulo = "\\colunadecodigo[code:carrinho-copia]{\\texttt{\\string\\begin{minted}}}"
+        com = (PAR % "").replace("\\colunadecodigo[code:carrinho-copia]{Função}", titulo)
+        [(_, _, _, naturais, (fatias, codigos))] = largura.pares(com)
+        self.assertEqual(len(codigos), 2)
+        self.assertEqual(naturais[1], len("type Carrinho = { itens: number[] };"))
+        self.assertIn("\\colunadecodigo{\\texttt{\\string\\begin{minted}}}", fatias[1])
+
     def test_colchete_dentro_das_chaves_das_opcoes(self):
         com = (PAR % "").replace("\\begin{minted}[]{typescript}\ntype",
                                  "\\begin{minted}[,breakafter={]}]{typescript}\ntype")

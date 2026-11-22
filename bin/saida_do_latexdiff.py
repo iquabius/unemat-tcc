@@ -33,6 +33,14 @@ tcc-439w):
 - o comando começa na barra fora de comentário e de literal; o código
   apagado, depois do %DIFDELCMD < até o fim da linha, é código, com
   apagado=True, e o % dentro dele abre comentário;
+- o comando logo depois de um \\string é texto: o \\string o imprime, e o
+  \\string\\begin{minted} não abre ambiente, nem literal, nem bloco. O
+  TeX pula os espaços, uma quebra de linha e os comentários entre os
+  dois, e a linha em branco é o \\par, que o \\string imprime. Do
+  código apagado, vale o comando apagado, também na linha apagada
+  seguinte, e não o código de depois; a linha apagada vazia é a linha
+  em branco da versão velha. Cada lado espera o comando dele, e o
+  \\string de um lado não desfaz o do outro;
 - a marca de bloco conta só como comando fora do código apagado: a de
   um comentário, a de um literal e a que o latexdiff comentou são texto;
 - o bloco é a marca que abre seguida da que fecha, do mesmo lado, sem
@@ -195,6 +203,9 @@ INICIO_LITERAL = re.compile(
 # O prefixo com que o latexdiff comenta o código apagado; a linha em
 # branco do código apagado sai com ele vazio.
 PREFIXO = re.compile(r"%DIFDELCMD < ?")
+# A linha apagada seguinte: o leitor acha o prefixo também depois de
+# espaços.
+LINHA_APAGADA = re.compile(r"[ \t]*%DIFDELCMD <")
 # Os comentários que o latexdiff acrescenta: o %DIFAUXCMD, no fim de um
 # comando que ele escreveu, e o %DIF > , no do código acrescentado.
 AUXILIAR = re.compile(r"%DIF(?:AUXCMD| > ?)[^\n]*")
@@ -233,7 +244,7 @@ class No:
     - prefixo: o %DIFDELCMD < do código apagado;
     - auxiliar: o %DIFAUXCMD e o %DIF > do latexdiff, ao fim da linha;
     - branca: as linhas em branco seguidas, com as quebras;
-    - texto: o resto.
+    - texto: o resto, com o comando que um \\string imprime.
 
     apagado diz que o nó vem depois de um prefixo, na mesma linha: o
     código apagado que o latexdiff comenta."""
@@ -462,23 +473,39 @@ def ler(tex, desde=None):
 def ler_nos(tex, k):
     """Os nós de tex a partir de k, em ordem (No)."""
     apagado = False  # depois de um prefixo, até o fim da linha
+    # Por lado (o código apagado, True, e o outro, False), se um \string
+    # espera o comando seguinte, que ele imprime: só o comando do mesmo
+    # lado o consome, e o do outro lado (o código apagado depois de um
+    # prefixo, ou o código depois do fim da linha apagada) não. Os
+    # espaços, uma quebra de linha e os comentários no meio, o TeX os
+    # pula; a linha em branco, que é o \par, o consome.
+    espera = {False: False, True: False}
+    depois_do_prefixo = k  # onde começa o código da linha apagada
     n = len(tex)
     linha = k == 0 or tex[k - 1] == "\n"  # k no começo de uma linha
     while k < n:
         if linha and (b := BRANCAS.match(tex, k)) and b.end() > k:
             yield No("branca", k, b.end())
             k, apagado = b.end(), False
+            espera = {False: False, True: False}
             continue
         p = PARADA.search(tex, k)
         i = p.start() if p else n
         if i > k:
             yield No("texto", k, i, apagado)
+            if tex[k:i].strip(" \t"):
+                espera[apagado] = False
             k = i
             linha = False
             continue
         c = tex[k]
         if c == "\n":
             yield No("texto", k, k + 1, apagado)
+            # o \string apagado segue só na linha apagada seguinte, e a
+            # linha apagada vazia é a linha em branco da versão velha
+            if apagado and (not LINHA_APAGADA.match(tex, k + 1)
+                            or not tex[depois_do_prefixo:k].strip(" \t")):
+                espera[True] = False
             k, apagado, linha = k + 1, False, True
             continue
         linha = False
@@ -486,7 +513,7 @@ def ler_nos(tex, k):
             m = None if apagado else PREFIXO.match(tex, k)
             if m:
                 yield No("prefixo", k, m.end())
-                k, apagado = m.end(), True
+                k, apagado, depois_do_prefixo = m.end(), True, m.end()
                 continue
             m = AUXILIAR.match(tex, k)
             fim = tex.find("\n", k)
@@ -494,8 +521,13 @@ def ler_nos(tex, k):
             yield No("auxiliar" if m else "comentario", k, fim, apagado)
             k = fim
             continue
-        # a barra: código em linha, ambiente literal, marca ou comando
-        if v := VERB.match(tex, k):
+        # a barra: o comando que um \string imprime, código em linha,
+        # ambiente literal, marca ou comando
+        if espera[apagado]:
+            fim = max(COMANDO.match(tex, k).end(), k + 1)
+            yield No("texto", k, fim, apagado)
+            espera[apagado], k = False, fim
+        elif v := VERB.match(tex, k):
             yield No("literal", k, v.end(), apagado, "verb")
             k = v.end()
         elif (m := INICIO_LITERAL.match(tex, k)) and (
@@ -510,9 +542,11 @@ def ler_nos(tex, k):
             m = COMANDO.match(tex, k)
             fim = max(m.end(), k + 1)
             yield No("comando", k, fim, apagado, tex[k + 1:fim])
+            if tex[k + 1:fim] == "string":
+                espera[apagado] = True
             k = fim
-            if tex[fim - 1] == "\n":  # \ seguido da quebra
-                apagado, linha = False, True
+        if tex[k - 1] == "\n":  # o comando \ seguido da quebra, o único que a inclui
+            apagado, linha = False, True
 
 
 def blocos(marcas):
