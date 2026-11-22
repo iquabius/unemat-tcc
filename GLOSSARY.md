@@ -11,16 +11,16 @@ definições e fontes dos termos em `docs/paradigma-modelo-e-notacao.md`.
 ## Language
 
 **Modelo de programação**:
-Um modo de coordenar evento, estado e tela: as técnicas e os princípios
-de projeto tornados possíveis por um modelo de computação (Van Roy e
-Haridi, 2004). Cada modelo de
+Um modo de coordenar evento, estado e tela, que o trabalho compara pela
+notação de cada tecnologia e que aplica conceitos de um ou mais
+paradigmas: as técnicas e os princípios de projeto tornados possíveis
+por um modelo de computação (Van Roy e Haridi, 2004). Cada modelo de
 programação combina um modo de orquestração, do evento ao estado, com um
 de propagação, do estado à tela, e cada modo tem um grau entre o
 imperativo e o declarativo: o Web Component, com a orquestração por
 atribuição e a propagação manual, é imperativo nos dois eixos; o React,
 imperativo na orquestração e declarativo na propagação; o React com RxJS,
-declarativo nos dois. É o que o trabalho compara, pela notação de cada
-tecnologia, e aplica conceitos de um ou mais paradigmas (ADR 0021).
+declarativo nos dois (ADR 0021).
 _Avoid_: o imperativo por atualização manual, o declarativo por
 re-renderização e o declarativo por atualização granular (os nomes até
 2026-10-30: o adjetivo valia para a propagação só, e o Solid, declarativo
