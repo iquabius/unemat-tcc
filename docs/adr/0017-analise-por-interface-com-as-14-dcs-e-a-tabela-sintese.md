@@ -199,7 +199,8 @@ et al. (2018, CHI, p. 9 do PDF), "cherry picking"; Blackwell e Green
 (2003, p. 107-108 e 118); contagem das linhas dos módulos principais em
 2026-10-31 e 2026-11-04 (`docs/processo/estimativa-de-paginas.md`);
 `docs/duas-comparacoes.md`; ADR 0029 e ADR 0050; tarefas tcc-3b6,
-tcc-ey1a, tcc-ie1y, tcc-hlh7 e tcc-kbtu; Green e Petre (1996, p.
-164), a mesma DC descrita pelo contexto, sem média; Runeson e Höst (2009, p. 140), as unidades escolhidas pela
-variação a comparar; `tmp/revisao/2026-11-05-elos-da-cadeia/elo-3.md`
+tcc-ey1a, tcc-ie1y, tcc-hlh7, tcc-kbtu e tcc-brbp; Green e
+Petre (1996, p. 164), a mesma DC descrita pelo contexto, sem média;
+Runeson e Höst (2009, p. 140), as unidades escolhidas pela variação a
+comparar; `tmp/revisao/2026-11-05-elos-da-cadeia/elo-3.md`
 (fora do git), decisões 2 a 4.

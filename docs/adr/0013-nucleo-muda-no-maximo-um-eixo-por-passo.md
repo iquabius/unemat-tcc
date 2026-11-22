@@ -191,4 +191,4 @@ lidos em 2026-11-06; a referência da API do Effect v4 e o código do
 lidos em 2026-11-08; os tipos do `solid-js` 1.9.15;
 `tmp/pesquisas/2026-10-29-celulas-dos-eixos/levantamento.md` (fora do
 git), com o esboço C e a grade; tarefas tcc-uji5, tcc-dpci, tcc-uzy0,
-tcc-rlxs e tcc-9pzo.
+tcc-rlxs, tcc-9pzo e tcc-brbp.
