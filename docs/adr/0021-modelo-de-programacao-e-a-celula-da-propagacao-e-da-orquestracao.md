@@ -215,8 +215,9 @@ seção 2; Lima 2024, p. 28-30); a fronteira
 entre a re-renderização e o granular se decide pela execução, que o
 código não mostra sozinho (ADR 0049); o imperativo descreve o que as implementações escrevem, e
 não tudo o que a plataforma oferece; Van Roy (2009, p. 14) exige que a
-linguagem núcleo suporte o paradigma, e os modelos do trabalho se
-constroem em bibliotecas; "modelo de programação" não é termo corrente
+linguagem núcleo suporte o paradigma, e os modelos do trabalho, salvo
+o de atribuição × manual, se constroem em bibliotecas; "modelo de
+programação" não é termo corrente
 nas documentações, que dizem *mental model*, *reactivity model* ou
 *paradigm*, e o texto o apresenta na primeira menção; a base de
 "notação" é uma frase do tutorial de 1998, que na p. 8 diz que, numa
