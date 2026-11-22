@@ -495,8 +495,8 @@ não mesclado é provisório, e a história dele se condensa antes do merge
 Portões: o pre-push (`git-revisao`, hook global do pacote `git` dos
 dotfiles públicos) recusa commit de código no ramo principal sem a marca que o cubra; a
 marca é uma nota local em `refs/notes/revisao`, que não vai para o GitHub.
-O pre-commit recusa commit de agente (`CLAUDECODE` no ambiente) no ramo
-principal que mexa no código; o
+O pre-commit do mesmo pacote identifica a sessão do agente pelo
+ambiente e recusa o commit de código no ramo principal; o
 git não o chama em `cherry-pick`, `revert` nem `am`, e o que eles
 levarem ao ramo principal só o pre-push pega. O guarda do Claude
 (`claude-revisao-guarda`, dos dotfiles públicos, que o `settings.json`
