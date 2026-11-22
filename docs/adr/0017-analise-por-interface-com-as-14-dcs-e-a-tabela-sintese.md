@@ -38,8 +38,9 @@ a da mudança comparada feita sobre o código da primeira rodada (ADR
 0050); e, nessas duas interfaces, a terceira, com os seis
 passos e as duas leituras sem código novo do ADR 0029. Cada passo e
 cada leitura entram no corpo, junto da análise, com as duas listagens
-lado a lado, sem o `+`, o `−` nem as cores do `git diff`, e a mudança
-que a coluna nova faz na notação dela, pela saída do `git diff`
+lado a lado, sem o `+`, o `−` nem as cores do `git diff`, e cada passo,
+também com a mudança que a coluna nova faz na notação dela, pela saída
+do `git diff`
 (`docs/duas-comparacoes.md`, seção "Como cada comparação se mostra no
 texto"). O anexo guarda só o
 domínio de cada interface (ADR 0010), que as listagens chamam e que o
