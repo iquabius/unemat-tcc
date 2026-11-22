@@ -182,18 +182,19 @@ sem controle)
 
 **Coordenação**:
 A relação que o código de uma interface gráfica estabelece entre os
-eventos, o estado e a tela, tema do trabalho, dividida em dois eixos, a
-combinação de fluxos de eventos e o gerenciamento de estado. Nas fontes de
-interface gráfica, coordenar cobre os eventos (Meijer, 2012, p. 67;
-Bainomugisha et al., 2013, p. 52:2) e os efeitos sobre o estado (Edwards,
-2009, p. 925); juntar os dois e dividi-los em dois eixos é do trabalho. A
-montagem da tela fica fora dela. A coordenação é o tema, e não um balde
-do sinal escrito: os quatro baldes são a orquestração, a propagação, a
-montagem da tela e o modelo de componente (ADR 0021).
+eventos, o estado e a tela, sem a montagem da tela, tema do trabalho,
+dividida em dois eixos, a combinação de fluxos de eventos e o
+gerenciamento de estado. Nas fontes de interface gráfica, coordenar
+cobre os eventos (Meijer, 2012, p. 67; Bainomugisha et al., 2013,
+p. 52:2) e os efeitos sobre o estado (Edwards, 2009, p. 925); juntar
+os dois e dividi-los em dois eixos é do trabalho.
 _Avoid_: coordenação para a montagem da tela; coordenação de eventos
 (coordenar cobre também o estado, Edwards, 2009); orquestração para a
 coordenação (a orquestração é um eixo do modelo de programação);
-tratamento de eventos como eixo (é o vocabulário do imperativo)
+tratamento de eventos como eixo (é o vocabulário do imperativo);
+coordenação como balde do sinal escrito (é o tema; os quatro baldes são
+a orquestração, a propagação, a montagem da tela e o modelo de
+componente, ADR 0021)
 
 **Exigência de coordenação**:
 O que uma interface exige do modelo de programação, em dois eixos, a
