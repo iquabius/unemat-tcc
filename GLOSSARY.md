@@ -413,25 +413,17 @@ re-renderização para toda atualização (é a do React e do Compose)
 
 **Propagação**:
 O eixo do modelo de programação que diz como se escreve a dependência dos
-valores derivados e da tela em relação ao estado. Quatro modos: manual, em
-que o programador escreve a atualização, o imperativo; por
+valores derivados e da tela em relação ao estado, a *change propagation*
+da PR (Bainomugisha et al., 2013). Quatro modos (ADR 0021; a fronteira
+entre a re-renderização e o granular, ADR 0049): o manual, imperativo,
+em que o programador escreve a atualização; e os declarativos, por
 re-renderização, em que o código em que se escreve o derivado roda de
 novo a cada renderização, e o derivado é uma constante no componente;
-granular, em que esse código não roda de novo a cada renderização, e
-o derivado tem marca própria (`createMemo`, `computed`, `$derived`) ou
-se escreve numa função, que roda quando é lida; e por
-combinadores, em que a dependência se escreve com operadores sobre
-fluxos que nomeiam as fontes. Os três últimos são declarativos, e a
-re-renderização e o granular têm o mesmo grau: diferem no tipo, pela
-releitura do derivado, e a implementação que relê em algum ponto fica
-na re-renderização (ADR 0049). A família de sinais é o que a coluna
-deixa à vista, e a marca da leitura (a chamada, o `.value` ou nenhuma),
-efeito da linguagem hospedeira. Os nomes são os das documentações (ADR
-0021), e "por combinadores" vem da interface de combinadores das
-bibliotecas de PR, em que o derivado se escreve com funções como `map` e
-`lift` (Mogk, 2015, seção 2; Lima, 2024, p. 28-30, que põe o Rx entre
-os combinadores de eventos). É a *change propagation* da PR
-(Bainomugisha et al., 2013).
+granular, em que esse código não roda de novo a cada renderização, e o
+derivado tem marca própria (`createMemo`, `computed`, `$derived`) ou se
+escreve numa função, que roda quando é lida; e por combinadores, em que
+a dependência se escreve com operadores sobre fluxos que nomeiam as
+fontes.
 _Avoid_: atualização para o eixo (a atualização é o que a propagação leva
 à tela); gerenciamento de estado (é o eixo da exigência de coordenação)
 
