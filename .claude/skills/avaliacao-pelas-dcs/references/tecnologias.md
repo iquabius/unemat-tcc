@@ -94,7 +94,8 @@ lê o *signal* ou num `createMemo`, porque uma constante (`const dobro =
 n() * 2`) nunca atualiza (`docs/paradigma-modelo-e-notacao.md`,
 seção "As tecnologias por modelo de programação"); as expressões do JSX
 que leem *signals* se atualizam sozinhas, e as *props* não se
-desestruturam, para não perder a leitura; a limpeza no `onCleanup`; o
+desestruturam direto, para não perder a leitura (o `splitProps` as
+separa sem perdê-la); a limpeza no `onCleanup`; o
 JSX num dialeto um pouco diferente (`class`, `<Show>`, `<For>`). O
 código veio da cadeia de pares (até 2026-10-30), e a orquestração da
 Busca (`createResource`), que saiu em 2026-11-09, diferia da do React.
