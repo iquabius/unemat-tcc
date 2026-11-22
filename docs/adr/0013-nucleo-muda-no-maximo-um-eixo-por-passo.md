@@ -167,7 +167,7 @@ do evento escrito à mão (`fromEventListener<MouseEvent>`), que o `tsc`
 não confere contra o `HTMLElementEventMap`, e o agendador por
 microtarefa no `Effect.runFork` (`Scheduler.MixedScheduler("sync")`),
 uma linha que existe só por causa do relógio falso do teste de
-conformidade, que captura o `setTimeout(0)` do agendador padrão; o
+conformidade, que captura o `setTimeout(f, 0)` do agendador padrão; o
 ouvinte sai ao terminar, pelo `Effect.acquireRelease`, e a contagem do
 protótipo o confirmou ao sair da tela; o `solid-js` 1.9.15 não tem
 primitiva como o `useReducer`, e o Solid com mensagem guarda o estado
