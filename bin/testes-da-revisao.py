@@ -160,8 +160,9 @@ def interfaces():
 
 
 def unittest(pasta):
-    return (f"unittest {pasta}", ".", [sys.executable, "-B", "-m", "unittest",
-                                         "discover", "-s", pasta, "-p", "test_*.py", "-q"])
+    # As classes repartidas entre processos: a de bin/ leva 10 minutos em série.
+    return (f"unittest {pasta}", ".", [sys.executable, "-B", "bin/testes-paralelos.py",
+                                         "-s", pasta, "-p", "test_*.py"])
 
 
 def quais(guis):

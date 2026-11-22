@@ -710,5 +710,8 @@ primeiro autor tem outra entrada no mesmo ano, sem o parêntese
 `testes-da-revisao.py` o roda em todo ramo. O resto do eixo História e
 os fatos que pedem leitura (o verbo da regra, a atribuição, o número)
 ficam com o agente e com a `revisao-rigorosa` do ramo. Testes: `python3
--m unittest discover -s bin -p 'test_*.py'`; os scripts da skill
-`escrita-academica`, com `-s .claude/skills/escrita-academica/tests`.
+bin/testes-paralelos.py`, que reparte as classes (ou o módulo com
+setUpModule ou tearDownModule) entre processos (o
+`python3 -m unittest discover -s bin -p 'test_*.py'` roda os mesmos em
+série, em uns 10 minutos); os scripts da skill `escrita-academica`, com
+`-s .claude/skills/escrita-academica/tests`.
