@@ -98,6 +98,12 @@ class Arquivos(Base):
         self.assertIn("`AGENTS.md`: mudado", razao)
         self.assertNotIn("texto/AGENTS.md", razao)
 
+    def test_caderno_editado_segura(self):
+        self.mudar("analise.ipynb", "{}\n")
+        self.eventos.append(self.uso("NotebookEdit", {
+            "notebook_path": str(self.raiz / "analise.ipynb"), "new_source": "x"}))
+        self.assertIn("`analise.ipynb`", self.rodar() or "")
+
     def test_escrito_e_fora_do_git(self):
         self.mudar("nota.md", "x\n")
         self.eventos.append(self.uso("Write", {"file_path": str(self.raiz / "nota.md")}))

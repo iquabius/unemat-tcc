@@ -19,7 +19,8 @@ o próprio .beads/issues.jsonl não entra como arquivo.
 
 De onde sai o que a sessão escreveu, na transcrição:
 
-- o file_path do Edit, do Write, do MultiEdit e do NotebookEdit;
+- o file_path do Edit, do Write e do MultiEdit, e o notebook_path do
+  NotebookEdit;
 - no Codex Desktop, os arquivos da edição concluída e o comando, seu cwd e
   sua saída nos itens FileChange e CommandExecution do rollout. Um comando
   que falhou pode ter escrito arquivos antes do erro. O git confere quais
@@ -307,8 +308,9 @@ def ler_transcricao(caminho):
                     textos.append(texto_do_resultado(c.get("text")))
                 elif c.get("type") == "tool_use":
                     entrada = objeto(c.get("input"))
-                    if c.get("name") in EDICAO and isinstance(entrada.get("file_path"), str):
-                        escritos.add(entrada["file_path"])
+                    caminho = entrada.get("file_path") or entrada.get("notebook_path")
+                    if c.get("name") in EDICAO and isinstance(caminho, str):
+                        escritos.add(caminho)
                     elif c.get("name") in COMANDO and isinstance(entrada.get("command"), str):
                         comando = entrada["command"]
                         escritos |= destinos(comando, d.get("cwd") or os.getcwd())
