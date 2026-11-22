@@ -182,9 +182,11 @@ Em vez de: as 14 mais as candidatas propostas depois (Blackwell et al.
 2001, p. 335-336; Green et al. 2006, p. 336-337); cobriria mais, mas as
 próprias fontes as declaram candidatas (falha o segundo).
 
-Custo: as listagens da primeira rodada somam 1.734 linhas, 916 do
-Web Component e do React, 474 do Lit e 344 do Solid (contagem de
-2026-11-10, em `docs/processo/estimativa-de-paginas.md`), e o capítulo fica longo de folhear; lado a lado, as
+Custo: os módulos principais da primeira rodada somam 1.734 linhas
+não vazias, com os comentários e sem os `import`, 916 do Web Component
+e do React, 474 do Lit e 344 do Solid (contagem de 2026-11-10, em
+`docs/processo/estimativa-de-paginas.md`), e o capítulo fica longo de
+folhear; lado a lado, as
 linhas longas quebram, e a largura de cada coluna, os pares e a forma
 ficam com a tarefa tcc-k0jn, que os mede no PDF; 20 implementações,
 com cenas e capturas, na primeira e na segunda rodada, mais as 12
