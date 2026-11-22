@@ -236,15 +236,25 @@
       \fi
     \endgroup
   \fi\fi}
-% A marca do .aux guarda os zeros mais largos do par: a (b) que vira
-% outra linguagem tem duas listagens do filtro, a apagada e a nova, e a
-% de mais algarismos pede o vão.
+% Das marcas que o .aux tem para o par, o par fica com os zeros de mais
+% algarismos: a (b) que vira outra linguagem tem duas listagens do
+% filtro, a apagada e a nova, e a de mais algarismos pede o vão. Os
+% zeros se comparam pela conta, e não pela largura de uma caixa. A conta
+% é o \tl_count:n e o \tl_count:c do expl3, com um
+% nome que o código fora do \ExplSyntaxOn alcança, onde o _ e o : não
+% são letras: \ladoalado@quantos conta os zeros dados, e o
+% \ladoalado@quantosnomacro, os do macro de nome dado.
+\ExplSyntaxOn
+\cs_new_eq:NN \ladoalado@quantos \tl_count:n
+\cs_new_eq:NN \ladoalado@quantosnomacro \tl_count:c
+\ExplSyntaxOff
 \newcommand{\ladoalado@marcado}[2]{%
   \@ifundefined{ladoalado@largo@#1}%
     {\global\@namedef{ladoalado@largo@#1}{#2}}%
-    {\setbox\z@\hbox{\csname ladoalado@largo@#1\endcsname}%
-     \setbox\tw@\hbox{#2}%
-     \ifdim\wd\tw@>\wd\z@\global\@namedef{ladoalado@largo@#1}{#2}\fi}}
+    {\ifnum\ladoalado@quantos{#2}>%
+       \ladoalado@quantosnomacro{ladoalado@largo@#1}\relax
+       \global\@namedef{ladoalado@largo@#1}{#2}%
+     \fi}}
 % O .aux abre com uma definição vazia da marca, para um estilo anterior,
 % sem ela, ler o .aux que este deixou (o PDF ao vivo reusa a pasta da
 % compilação), como o hyperref faz com os comandos dele.
