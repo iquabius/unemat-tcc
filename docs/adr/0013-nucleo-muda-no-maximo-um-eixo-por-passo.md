@@ -150,10 +150,12 @@ no ADR 0021; era uma regra só para o passo inteiro, mas dava ao passo
 de controle uma separação que ele não faz entre as mudanças de um
 mesmo passo (falha o primeiro).
 
-Custo: a análise sobe de cerca de 163 páginas a cerca de 284 a 291, e o
-PDF sem anexo, a cerca de 356 a 363 (estimativa do agente, sem fonte,
-em `docs/processo/estimativa-de-paginas.md`), com
-o fechamento em 2026-11-20; o tamanho de cada interface, critério do
+Custo: no resumo de 2026-11-18, com as cinco interfaces e as rodadas de
+2026-11-10, a análise fica em cerca de 240 páginas, contra cerca de 163
+no desenho de 2026-10-31, e o PDF sem anexo, em cerca de 323
+(estimativa do agente, sem fonte, em
+`docs/processo/estimativa-de-paginas.md`), com o fechamento em
+2026-11-20; o tamanho de cada interface, critério do
 desenho anterior, deixa de limitar o conjunto, e o limite passa à ordem do
 corte do ADR 0029; o passo do Web Component ao Lit muda também parte da
 montagem; dois Web Components no núcleo; a conclusão sobre cada célula
