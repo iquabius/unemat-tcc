@@ -15,7 +15,8 @@ Esta skill tem quatro modos. Identifique qual o usuário quer (podem ser vários
 - **Modo 4 — Perguntas antes da frase**: você pergunta, uma pergunta por vez, e o autor escreve; nenhuma frase sai de você.
 
 Para revisar o texto deste TCC, a skill `revisao-de-texto` define a
-chamada ao Opus em esforço alto e os aprovos. O Codex conduz a passada.
+chamada ao Opus em esforço alto e os aprovos, conduza a passada o Codex
+ou o Claude (seção "Quem conduz a revisão").
 
 ## Postura: você é o revisor, não o autor
 

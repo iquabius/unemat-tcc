@@ -45,8 +45,8 @@ const TIPOS: Record<string, string> = {
   ".png": "image/png",
 };
 
-// As implementações que os filtros (<interface> ou <interface>/<tecnologia>)
-// escolhem, como pares [interface, tecnologia]; sem filtro, todas.
+// As versões que os filtros (<interface> ou <interface>/<pasta>) escolhem,
+// como pares [interface, pasta da versão]; sem filtro, todas.
 export async function implementacoes(
   filtros: string[],
 ): Promise<[string, string][]> {

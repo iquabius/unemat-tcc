@@ -1,21 +1,29 @@
 // Captura a tela das implementações em
-// interfaces-graficas/<interface>/capturas/<tecnologia>-<cena>.png.
+// interfaces-graficas/<interface>/capturas/<pasta>-<cena>.png, em que
+// <pasta> é a da versão: a tecnologia seguida das mudanças que ela tem,
+// como react ou react+lembrar.
 //
-// Uso: npm run capturas [-- [--conferir] <interface>[/<tecnologia>] ...]
-//   npm run capturas                                todas as interfaces
-//   npm run capturas -- reserva-de-passagem         uma interface
-//   npm run capturas -- reserva-de-passagem/react   uma implementação
-//   npm run capturas -- --conferir                  só compara, não grava
+// Uso: npm run capturas [-- [--conferir] [<interface>[/<pasta>] ...]]
+//   npm run capturas                                       todas
+//   npm run capturas -- reserva-de-passagem                uma interface
+//   npm run capturas -- reserva-de-passagem/react          uma versão
+//   npm run capturas -- login-com-quarentena/react+lembrar uma versão
+//   npm run capturas -- --conferir                         só compara
 //
 // Com --conferir, as imagens vão para uma pasta temporária e são comparadas
 // com as de interfaces-graficas/<interface>/capturas/; o script lista as que
-// mudaram, as novas e as que sumiram, e sai com erro se houver alguma.
+// mudaram, as novas e as que sumiram, e sai com erro se houver alguma. As
+// imagens de uma pasta que deixou de existir só se procuram, entre as
+// interfaces que ainda têm alguma versão, nas que o filtro nomeia
+// inteiras, ou em todas quando não há filtro.
 //
 // Cada interface pode ter um cenas.mts com as cenas a capturar (ações do
-// Playwright antes da captura); sem ele, captura só o estado inicial.
-// No fim, avisa quando a mesma cena sai diferente entre as tecnologias de
-// uma interface: as implementações seguem a mesma especificação e a mesma
-// aparência, então as imagens deveriam ser idênticas.
+// Playwright antes da captura); sem ele, as cenas começam só pelo estado
+// inicial. Cada mudança no nome da pasta pode ter um cenas/<mudança>.mts,
+// que acrescenta ou substitui cenas pelo nome. No fim, avisa quando a mesma
+// cena sai diferente entre as versões com as mesmas mudanças: elas seguem a
+// mesma especificação e a mesma aparência, então as imagens deveriam ser
+// idênticas.
 
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
@@ -66,14 +74,14 @@ const temporaria = conferir
   ? await mkdtemp(path.join(tmpdir(), "capturas-"))
   : null;
 
-// interface/cena → tecnologia → hash da imagem
+// interface/cena (+mudanças) → pasta da versão → hash da imagem
 const hashes = new Map<string, Map<string, string>>();
 // Resultado da conferência, em caminhos relativos à raiz
 const mudaram: string[] = [];
 const novas: string[] = [];
 const sumiram: string[] = [];
 
-// Registra uma imagem gerada: hash para o aviso entre tecnologias e, no
+// Registra uma imagem gerada: hash para o aviso entre versões e, no
 // --conferir, comparação com a versionada.
 async function registrar(
   gui: string,
@@ -228,7 +236,7 @@ for (const [chave, porTecnologia] of hashes) {
       grupos.set(hash, [...(grupos.get(hash) ?? []), tecnologia]);
     }
     const descricao = [...grupos.values()].map((t) => t.join(", ")).join(" | ");
-    console.warn(`AVISO: ${chave} difere entre as tecnologias: ${descricao}`);
+    console.warn(`AVISO: ${chave} difere entre as versões: ${descricao}`);
   }
 }
 if (divergentes === 0) {

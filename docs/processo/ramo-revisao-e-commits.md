@@ -134,7 +134,7 @@ não mesclado é provisório, e a história dele se condensa antes do merge
    rodar: `git revisao excecao -m "<motivo do autor>"`, que só o autor
    decide. Nenhum commit `fixup!` chega ao ramo principal, e o que já está
    nele só se reescreve pela regra da seção "Commits".
-6. **Merge**, a cargo do autor quando o Codex conduz a revisão. O Codex
+6. **Merge**, a cargo do autor quando o Codex conduz o trabalho. O Codex
    entrega o ramo com o relatório e a ponta marcada depois do veredito
    favorável e dos testes. O merge é montado na worktree e levado ao ramo principal por fast-forward,
    porque o índice do checkout principal pode guardar o texto não
@@ -234,8 +234,8 @@ quem usa o projeto.
 ## Commits
 
 Mensagens em português, no imperativo, sem prefixo, explicando o problema
-antes da solução (skill `mensagem-de-commit`). Quando o Codex conduz as
-revisões, o autor fecha a tarefa depois de receber o resultado. Nos
+antes da solução (skill `mensagem-de-commit`). Quando o Codex conduz o
+trabalho, o autor fecha a tarefa depois de receber o resultado. Nos
 demais casos, o commit que resolve a tarefa a fecha. Cada commit leva
 só as próprias tarefas (`bin/juntar-tarefas.py --so`, seção "Tarefas").
 O que altera uma implementação inclui as capturas (`interfaces-graficas/AGENTS.md`). Com

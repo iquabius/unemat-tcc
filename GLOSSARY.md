@@ -710,7 +710,8 @@ tecnologias.
 _Avoid_: cenário (o exemplo de um requisito, que o teste confere)
 
 **Captura**:
-A imagem de uma cena numa implementação, idêntica entre as tecnologias.
+A imagem de uma cena numa versão, que deve sair idêntica entre as
+versões com as mesmas mudanças.
 _Avoid_: screenshot, print
 
 **DC**:
