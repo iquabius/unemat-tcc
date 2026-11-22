@@ -18,8 +18,8 @@ Critérios:
   (`docs/duas-comparacoes.md`);
 - a posição de cada modelo de programação em cada DC reunida num lugar,
   e legível por exigência de coordenação;
-- a posição sai da mesma leitura em toda rodada, e a atividade só entra
-  na adequação.
+- o perfil da atividade fica fora da leitura da posição em toda
+  rodada, e só entra na adequação.
 
 A análise é por interface, com as 14 DCs e a tabela-síntese. As
 implementações do núcleo entram todas, as 20 da primeira rodada
