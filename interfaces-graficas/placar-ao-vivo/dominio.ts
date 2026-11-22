@@ -357,18 +357,6 @@ Object.assign(globalThis, {
   contarPedidosDeJogosAbertos: () => pedidosDeJogosAbertos,
 });
 
-function jogosDoTime(time: string): readonly Jogo[] {
-  const busca = time.trim().toUpperCase();
-  return JOGOS.filter(({ codigo }) =>
-    codigo.split(" × ").some((sigla) => sigla.includes(busca)),
-  );
-}
-
-export function pedirJogos(time: string): readonly Jogo[] {
-  pedidosDeJogos++;
-  return jogosDoTime(time);
-}
-
 /**
  * Servidor simulado, com a forma de uma chamada fetch: devolve uma Promise
  * com os jogos do time, que se resolve depois de LATENCIA_FILTRO_MS, e
@@ -389,7 +377,12 @@ export function buscarJogos(
     const resposta = setTimeout(() => {
       pedidosDeJogosAbertos--;
       sinal.removeEventListener("abort", cancelar);
-      resolve(jogosDoTime(time));
+      const busca = time.trim().toUpperCase();
+      resolve(
+        JOGOS.filter(({ codigo }) =>
+          codigo.split(" × ").some((sigla) => sigla.includes(busca)),
+        ),
+      );
     }, LATENCIA_FILTRO_MS);
     if (sinal.aborted) cancelar();
     else sinal.addEventListener("abort", cancelar, { once: true });

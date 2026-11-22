@@ -15,10 +15,15 @@ const celula = (coluna: number) =>
 
 // Os dois primeiros lotes da especificação, às 10:00:01 e às 10:00:02 UTC:
 // os gols novos, o destaque do FLA × PAL e o GRE × INT que perdeu o
-// destaque.
-async function doisLotes(pagina: Page) {
+// destaque. O aoAbrir age na página logo depois da abertura, antes do
+// primeiro lote.
+export async function doisLotes(
+  pagina: Page,
+  aoAbrir?: (pagina: Page) => Promise<void>,
+) {
   await pagina.clock.setFixedTime(new Date("2026-10-12T10:00:01Z"));
   await recarregar(pagina);
+  await aoAbrir?.(pagina);
   await pagina.waitForFunction(
     (seletor) => document.querySelector(seletor)?.textContent?.trim() !== "—",
     celula(2),
