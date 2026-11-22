@@ -41,8 +41,10 @@ nome da pasta estão no `interfaces-graficas/AGENTS.md`.
   chamam (`renderizar()`, `validar()`).
 - Evento → estado: `addEventListener("click", ...)` no
   `connectedCallback`; o tratador muda o campo e chama a escrita na tela.
-  O passo ao Lit muda, na Planilha, a alteração do estado, dos mapas
-  das fórmulas e dos valores, alterados no lugar, à cópia (ADR 0013;
+  Na Planilha, os mapas das fórmulas e dos valores se alteram no lugar,
+  e o passo ao Lit os troca por uma cópia, que vai à propagação, e não
+  à orquestração, embora o sinal fique no código que altera o estado
+  (ADR 0021;
   `SKILL.md`, passo 1, item 5).
 - Estado → tela: atribuições ao DOM (`textContent`, `setAttribute`,
   `hidden`), feitas pelo próprio código, em cada lugar que muda o

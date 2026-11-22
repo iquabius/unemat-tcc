@@ -88,11 +88,19 @@ dos dois, e o texto diz por quê. O lugar do sinal mostra onde a causa
 está escrita, e a discordância entre o lugar e o contraste se declara.
 O contraste não separa as mudanças de um mesmo passo, e a regra acima
 não diz, no passo ao Lit, a qual delas vai a diferença. Esse passo
-muda também a montagem das partes repetidas e, na Planilha, a
-alteração do estado, e o código do React mantém as duas; o lugar do
-sinal as separa da propagação, o que o texto declara nas limitações
-(decisão do autor em 2026-11-20). Só o sinal dos dois eixos conta para
-o modelo; o de montagem ou de modelo de componente leva uma marca na
+muda também a montagem das partes repetidas, e o código do React a
+mantém; o lugar do sinal a separa da propagação, o que o texto declara
+nas limitações (decisão do autor em 2026-11-20). Na Planilha, a cópia
+do estado no código do Lit, onde o do Web Component altera no lugar,
+vai à propagação e conta para o modelo pelo contraste, porque o React
+também copia: alterar os mapas no lugar não agenda a atualização do
+Lit, e, sem a cópia, a atualização se pediria no código, com o
+`requestUpdate()`, como na propagação manual. O sinal fica no código
+que altera o estado, o lugar da orquestração, cujo modo não muda no
+passo, e a discordância entre o lugar e a causa se declara (decisão do
+autor de 2026-11-21, que revê em parte a de 2026-11-20). Só o sinal
+dos dois eixos conta para o modelo; o de montagem ou de modelo de
+componente leva uma marca na
 célula da tabela-síntese (ADR 0017). Kiss (2014, p. 56) diz caso a caso o que
 pesou, o *toolkit*, a linguagem ou o paradigma, e no quinto caso a parte
 do *layout* pesou pela linguagem e pelo paradigma: a parte do código não
@@ -133,9 +141,8 @@ da tecnologia (falha o terceiro).
 Em vez de: a causa de toda diferença do passo ao Lit tirada do
 contraste com o passo do Lit ao React (desenho de 2026-11-07); era uma
 regra só para o passo inteiro, mas o código do React mantém a
-propagação, a montagem das partes repetidas e, na Planilha, a
-alteração do estado do Lit, e o contraste não diz a qual das três
-mudanças vai a diferença (falha o terceiro).
+propagação e a montagem das partes repetidas do Lit, e o contraste não
+diz a qual das duas mudanças vai a diferença (falha o terceiro).
 Em vez de: no passo ao Lit, só o lugar de cada sinal, sem dar a causa a
 uma das mudanças do passo (proposta de 2026-11-20); não pede juízo além
 do contraste, mas a análise perderia a resposta entre a propagação e a
@@ -149,6 +156,25 @@ a separação pediria um juízo caso a caso, sem um sinal que a mostre
 Em vez de: o `.map` com as duas marcas, a da propagação e a da
 montagem (proposta de 2026-11-21); não escolheria entre as duas, mas
 pediria ao ADR 0017 uma marca nova (decisão do autor de 2026-11-21).
+Em vez de: na Planilha, a cópia do estado separada da propagação pelo
+lugar do sinal, como a montagem das partes repetidas (decisão de
+2026-11-20); era uma regra só para as mudanças do passo ao Lit, mas o
+lugar da cópia é a orquestração, que conta para o modelo, e a cópia
+ficaria sem balde fora dela (falha o terceiro).
+Em vez de: um balde do estado, com marca na célula, só para a cópia
+(proposta de 2026-11-21); a separaria da propagação sem contá-la, mas
+o balde do estado se confundiria com a orquestração (decisão do autor
+de 2026-11-21).
+Em vez de: a cópia como traço da orquestração, sem contar para o
+modelo (proposta de 2026-11-21); descreveria a cópia sem dar a causa,
+mas tiraria da atribuição a diferença entre alterar no lugar e copiar,
+que o ADR 0010 deixa em cada implementação para a análise ler (falha o
+terceiro).
+Em vez de: o Web Component também copiando, pelo contrato de
+responsabilidades do ADR 0048 (proposta de 2026-11-21); a cópia
+deixaria de mudar no passo, mas a análise perderia a diferença entre
+alterar no lugar e copiar, e a alteração do estado deixaria de seguir
+o idioma de cada tecnologia (ADR 0010).
 Em vez de: notação como o que se compara, com três notações (decisão de
 2026-10-06); seguia a letra das DCs, mas fazia uma notação só de
 tecnologias que escrevem a tela com marcas diferentes, e "notação" no

@@ -178,24 +178,25 @@ Entrada: a interface e a rodada. Saída: `plano.md` (modelo em
    combinação de um modo da propagação e um da orquestração (ADR 0021),
    e os passos do núcleo, cada um com o modo que muda (ADR 0013). Na
    primeira e na segunda rodada, três passos: o do Web Component ao Lit
-   muda a propagação, de manual a re-renderização, e também a montagem
-   das partes repetidas e, na Planilha, a alteração do estado, que o
-   texto declara; o do Lit ao React não muda eixo, e é o passo de
+   muda a propagação, de manual a re-renderização, com a cópia do estado
+   na Planilha, e também a montagem das partes repetidas, que o texto
+   declara; o do Lit ao React não muda eixo, e é o passo de
    controle, que acrescenta uma tecnologia sem mudar de célula; o do
    React ao Solid muda a propagação, de re-renderização a granular.
    Atribua cada diferença pelo sinal escrito (ADR 0021): o balde em que
    ele está (a orquestração, a propagação, a montagem da tela ou o
-   modelo de componente) mostra onde a causa está escrita, e o contraste
+   modelo de componente) é o lugar do sinal, e o contraste
    nos dois passos do Web Component ao React decide a causa. A diferença
    que aparece no passo ao Lit e fica no React vai ao modelo de
    programação; a que aparece só no passo do Lit ao React, à tecnologia;
    a que aparece no passo ao Lit e some ou se inverte no React, a nenhum
    dos dois, e a análise diz por quê. No passo ao Lit, o contraste não
-   separa a propagação da montagem das partes repetidas nem, na
-   Planilha, da alteração do estado, porque o React mantém as três, e a
-   análise as separa só pelo lugar do sinal. Quando o lugar e o contraste
-   discordam, a análise declara a discordância; se o corte tirar o Lit da
-   segunda rodada, essa rodada atribui só pelo lugar do sinal. Na
+   separa a propagação da montagem das partes repetidas, porque o React
+   mantém as duas, e a análise as separa só pelo lugar do sinal; a cópia
+   do estado na Planilha vai à propagação, com o sinal no lugar da
+   orquestração. Quando o lugar e o contraste discordam, a análise
+   declara a discordância; se o corte tirar o Lit da segunda rodada,
+   essa rodada atribui só pelo lugar do sinal. Na
    terceira, os seis passos e as duas leituras sem código novo, o React
    com `useReducer` contra o Solid com mensagem e o React com RxJS contra
    o Solid com RxJS, oito leituras por interface. O React, o Solid e os

@@ -35,15 +35,15 @@ da implementação, não o exemplo.
    passos, do Web Component ao Lit e do Lit ao React: o que aparece no
    primeiro e fica no React é do modelo de programação; o que aparece só
    no segundo, da tecnologia; o que aparece no primeiro e some ou se
-   inverte no React, de nenhum dos dois. O balde mostra onde a causa
-   está escrita, e não a decide: Kiss diz caso a caso o que pesou, e a
+   inverte no React, de nenhum dos dois. O balde é o lugar do sinal, e
+   não decide a causa: Kiss diz caso a caso o que pesou, e a
    discordância entre o balde e o contraste se declara (ADR 0021). No
-   passo ao Lit, que muda também a montagem das partes repetidas e, na
-   Planilha, a alteração do estado, o contraste não separa essas
-   mudanças da propagação, e a análise as separa só pelo lugar, como o
-   texto declara. Se o corte tirar o Lit da segunda rodada, essa rodada
-   atribui cada diferença só pelo lugar do sinal, o que o texto também
-   declara (SKILL.md, passo 1, item 5).
+   passo ao Lit, que muda também a montagem das partes repetidas, o
+   contraste não separa essa mudança da propagação, e a análise a separa
+   só pelo lugar; a cópia do estado na Planilha vai à propagação, com o
+   sinal no lugar da orquestração (ADR 0021). Se o corte tirar o Lit da
+   segunda rodada, essa rodada atribui cada diferença só pelo lugar do
+   sinal, o que o texto também declara (SKILL.md, passo 1, item 5).
 6. **Na terceira rodada, misturar o RxJS com o modo de orquestração.**
    A conclusão da terceira rodada é sobre o eixo da orquestração (ADR
    0029): o sinal que vem da API do RxJS (o nome de um operador, a ponte
