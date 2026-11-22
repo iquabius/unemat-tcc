@@ -365,9 +365,9 @@ _Avoid_: *callback* (é o papel da função passada); função de alta ordem
 **Callback**:
 A função passada como argumento a outra, que deve chamá-la, logo ou mais
 tarde (Gallaba et al., 2015, p. 2). É o papel da função numa chamada, e
-não um tipo de função: a `formatarPreco` passada ao `map` é *callback*,
-e o `map`, que a recebe, é de ordem superior. É síncrono quando a função
-que o recebe o chama antes de retornar, e assíncrono quando a chamada
+não um tipo de função (a `formatarPreco` passada ao `map` é *callback*,
+e o `map`, que a recebe, é de ordem superior), síncrono quando a função
+que o recebe o chama antes de retornar e assíncrono quando a chamada
 fica para depois (Gallaba et al., 2015, p. 2).
 _Avoid_: função de ordem superior (é a que recebe o *callback*); função
 de retorno, retorno de chamada
@@ -376,13 +376,11 @@ de retorno, retorno de chamada
 O que introduz no programa uma noção abstrata de tempo, que a função
 matemática, chamada com os mesmos argumentos, não tem; o estado com nome
 é uma sequência de valores no tempo com um nome só (Van Roy, 2009,
-p. 26-27). No programa que trata eventos, é o que
-ele guarda sobre os eventos anteriores e consulta, junto com o evento que
-chega, para calcular a saída; cada evento pode alterá-lo (Benveniste et
-al., 2003, p. 65). No imperativo, é implícito e se altera
-por comandos, e por isso a ordem dos comandos importa; no declarativo,
-não há estado implícito (Hudak, 1989, p. 361). Na interface, determina a
-aparência e o comportamento da tela (Oney, Myers e Brandt, 2012, p. 230).
+p. 26-27). No programa que trata eventos, é o que ele guarda sobre os
+eventos anteriores e consulta, junto com o evento que chega, para
+calcular a saída, e cada evento pode alterá-lo (Benveniste et al., 2003,
+p. 65); na interface, determina a aparência e o comportamento da tela
+(Oney, Myers e Brandt, 2012, p. 230).
 _Avoid_: memória (é a do computador); *statefull*
 
 **Alteração de estado**:
@@ -415,25 +413,17 @@ re-renderização para toda atualização (é a do React e do Compose)
 
 **Propagação**:
 O eixo do modelo de programação que diz como se escreve a dependência dos
-valores derivados e da tela em relação ao estado. Quatro modos: manual, em
-que o programador escreve a atualização, o imperativo; por
+valores derivados e da tela em relação ao estado, a *change propagation*
+da PR (Bainomugisha et al., 2013). Quatro modos (ADR 0021; a fronteira
+entre a re-renderização e o granular, ADR 0049): o manual, imperativo,
+em que o programador escreve a atualização; e os declarativos, por
 re-renderização, em que o código em que se escreve o derivado roda de
 novo a cada renderização, e o derivado é uma constante no componente;
-granular, em que esse código não roda de novo a cada renderização, e
-o derivado tem marca própria (`createMemo`, `computed`, `$derived`) ou
-se escreve numa função, que roda quando é lida; e por
-combinadores, em que a dependência se escreve com operadores sobre
-fluxos que nomeiam as fontes. Os três últimos são declarativos, e a
-re-renderização e o granular têm o mesmo grau: diferem no tipo, pela
-releitura do derivado, e a implementação que relê em algum ponto fica
-na re-renderização (ADR 0049). A família de sinais é o que a coluna
-deixa à vista, e a marca da leitura (a chamada, o `.value` ou nenhuma),
-efeito da linguagem hospedeira. Os nomes são os das documentações (ADR
-0021), e "por combinadores" vem da interface de combinadores das
-bibliotecas de PR, em que o derivado se escreve com funções como `map` e
-`lift` (Mogk, 2015, seção 2; Lima, 2024, p. 28-30, que põe o Rx entre
-os combinadores de eventos). É a *change propagation* da PR
-(Bainomugisha et al., 2013).
+granular, em que esse código não roda de novo a cada renderização, e o
+derivado tem marca própria (`createMemo`, `computed`, `$derived`) ou se
+escreve numa função, que roda quando é lida; e por combinadores, em que
+a dependência se escreve com operadores sobre fluxos que nomeiam as
+fontes.
 _Avoid_: atualização para o eixo (a atualização é o que a propagação leva
 à tela); gerenciamento de estado (é o eixo da exigência de coordenação)
 
@@ -515,16 +505,14 @@ plataforma (é o domínio dela, na linguagem dela)
 O que uma implementação usa para escrever a interface no navegador: a
 plataforma e as bibliotecas em que se escreve um dos eixos do modelo de
 programação, tomadas juntas, como o Web Component (só a plataforma) e o
-React; fora da web, as Views, o Compose, o Swing e o JavaFX. A biblioteca
-de um passo não troca a tecnologia: o React com RxJS é o React, e o Web
-Component com Effect é o Web Component (decisão do autor em 2026-11-04;
-o Effect entrou no lugar do Effection em 2026-11-06). Em cada uma, um ou
-mais modelos de programação se escrevem numa notação própria: no React, a orquestração se escreve por atribuição
-(`useState`) ou por mensagem (`useReducer`) sem biblioteca a mais, e a
-implementação se nomeia então também pelo modo ("o React com
-`useReducer`"). A documentação classifica cada peça como biblioteca,
-*framework*, *toolkit* ou plataforma, e o texto usa essas categorias só
-para descrevê-la.
+React, e fora da web, as Views, o Compose, o Swing e o JavaFX; a
+biblioteca de um passo não a troca, e o React com RxJS é o React, e o Web
+Component com Effect, o Web Component (decisão do autor em 2026-11-04).
+Em cada uma, um ou mais modelos de programação se escrevem numa notação
+própria, e a implementação se nomeia então também pelo modo ("o React com
+`useReducer`", a orquestração por mensagem sem biblioteca a mais); a
+documentação classifica cada peça como biblioteca, *framework*, *toolkit*
+ou plataforma, e o texto usa essas categorias só para descrevê-la.
 _Avoid_: biblioteca, *framework* ou *toolkit* como nome genérico (o
 React se diz "library", o Solid, "framework", e o *framework* do React é
 o Next.js, *full-stack*); *stack* e pilha (anglicismo; pilha é a
@@ -533,7 +521,8 @@ e "torna possível um modelo de programação" (até 2026-11-04), porque
 quem o torna possível é o modelo de computação;
 variante
 (as do Android são tecnologias como as da web); tecnologia nativa (no
-Android, nativa é a interface do sistema, e as duas são)
+Android, nativa é a interface do sistema, e as duas são); Effection
+(trocado pelo Effect em 2026-11-06)
 
 **Categoria**:
 A classe em que se põe uma tecnologia por um critério. O trabalho usa dois
@@ -541,9 +530,8 @@ critérios, independentes: o modo de coordenar evento, estado e tela, que dá
 o modelo de programação, o que se compara (cada coluna da tabela-síntese é
 uma categoria, e não um artefato); e o controle entre a aplicação e o
 código reutilizado, que dá biblioteca, *framework* ou *toolkit* (Fayad e
-Schmidt, 1997), com que a documentação classifica o produto. Essas
-palavras classificam a tecnologia, e não a nomeiam: o nome é React ou
-Solid.
+Schmidt, 1997), com que a documentação classifica o produto, sem nomeá-lo:
+o nome é React ou Solid.
 _Avoid_: nomear para a categoria (o nome é o da tecnologia, ou o que o
 trabalho dá a cada modelo de programação: "atribuição × manual" é o nome
 de uma categoria); rotular para a categoria ou para o
@@ -667,8 +655,12 @@ caso de teste
 
 **Mudança**:
 Um objetivo que começa falso e termina verdadeiro, no código ou na
-especificação; a versão nova é o que cada tecnologia escreve para
-cumpri-lo.
+especificação, e a versão nova é o que cada tecnologia escreve para
+cumpri-lo; é o termo da engenharia de software em português para
+*change* (gerência de mudanças, análise de impacto de mudanças) e o da
+viscosidade, "resistência à mudança" (`docs/paradigma-modelo-e-notacao.md`,
+seção "Mudança, alteração e modificação"; `docs/duas-comparacoes.md`,
+cuidados "Mudança" e "A refatoração como mudança").
 Os casos têm nome: a mudança entre rodadas, cada funcionalidade e
 requisito de combinação de fluxos de eventos da segunda rodada; a mudança dentro de
 uma rodada, que edita a especificação direto; a mudança no OpenSpec
@@ -678,11 +670,7 @@ fica igual; e a mudança comparada, a última da segunda rodada no Login
 e no Placar ao Vivo (a quarentena e o filtro dos jogos),
 feita também sobre o código da primeira rodada e em cada coluna nova da
 terceira, em que a viscosidade se lê (ADR 0050; o nome, decisão do autor
-em 2026-11-09). É o termo da engenharia de software em português para
-*change* (gerência de mudanças, análise de impacto de mudanças) e o da
-viscosidade, "resistência à mudança" (`docs/paradigma-modelo-e-notacao.md`,
-seção "Mudança, alteração e modificação"; `docs/duas-comparacoes.md`,
-cuidados "Mudança" e "A refatoração como mudança").
+em 2026-11-09).
 _Avoid_: alteração (é a do estado; o Git, o VS Code e o GitHub em
 português chamam assim o que entra num commit, e o trabalho diz commit);
 modificação (a atividade das DCs); acréscimo (não cobre a refatoração da
@@ -754,8 +742,8 @@ analítica, feita por especialista (Blandford e Green, 2008), como a de
 Kiss (2014). Descreve a posição de cada notação em cada DC, sem dizer
 qual é melhor, porque as dimensões "are not good or bad in themselves"
 (Blackwell e Green, 2003); o que a posição facilita ou dificulta numa
-atividade fica à parte, na adequação à atividade. Comparar fica para o
-objetivo e para a análise.
+atividade fica à parte, na adequação à atividade, e comparar, no
+objetivo e na análise.
 _Avoid_: juízo; análise (a seção que compara os modelos de programação);
 avaliação para o que ela encontra (posição); avaliar no lugar de
 comparar (ADR 0014); *feature analysis* e triagem de Kitchenham (1996),
@@ -765,15 +753,15 @@ que saíram em 2026-10-08
 Onde um modelo de programação fica numa DC, pela notação de cada
 tecnologia, com a interface de onde vem a evidência: o que a avaliação diz
 dele na dimensão, "how it lies on each dimension" (Blackwell e Green,
-2003). É a célula da tabela-síntese, salvo onde ela leva a marca
-"dividida", quando duas interfaces apontam em sentidos opostos, que
-não é posição (ADR 0017). Da primeira rodada para a segunda, a
-posição sobe, desce ou fica igual, e a diferença entre os modelos na DC
-fica mantida, ampliada, reduzida, anulada, invertida ou surgida. Na
-terceira, a posição se compara com a da coluna de que o passo parte, e
-a diferença, entre os lados do quadrado com a mesma orquestração (ADR
-0017). Subir não é melhorar: nenhuma dimensão é boa ou má em si.
-_Avoid_: conclusão (o termo até 2026-10-14; fica para o uso comum e para o
+2003), a célula da tabela-síntese, salvo a que leva a marca "dividida",
+quando duas interfaces apontam em sentidos opostos (ADR 0017). Da
+primeira rodada para a segunda, a posição sobe, desce ou fica igual, e a
+diferença entre os modelos na DC fica mantida, ampliada, reduzida,
+anulada, invertida ou surgida; na terceira, a posição se compara com a
+da coluna de que o passo parte, e a diferença, entre os lados do quadrado
+com a mesma orquestração (ADR 0017).
+_Avoid_: melhorar e piorar para subir e descer (nenhuma dimensão é boa ou
+má em si); conclusão (o termo até 2026-10-14; fica para o uso comum e para o
 capítulo); veredito e juízo (dizem qual é melhor); aumenta e diminui para
 a posição (rótulos até 2026-10-14); resultado (nome do capítulo 4);
 interação para o que acontece com a diferença entre rodadas (termo da
@@ -834,13 +822,11 @@ documentação do Android chame assim o declarativo; paradigma declarativo
 
 **Modelo de computação**:
 Sistema formal que define uma linguagem e como uma máquina abstrata
-executa as sentenças dela (Van Roy e Haridi, 2004). É o mesmo nas
-tecnologias web, todas em TypeScript, e os modelos de programação se
-constroem sobre ele.
-Não é o modelo de programação: o modelo de computação diz como a
+executa as sentenças dela (Van Roy e Haridi, 2004). Não é o modelo de
+programação, que se constrói sobre ele: o modelo de computação diz como a
 linguagem executa, e o de programação, como o programador coordena nela
-evento, estado e tela; as tecnologias comparadas mudam o segundo sobre o
-mesmo primeiro.
+evento, estado e tela, e as tecnologias web comparadas, todas em
+TypeScript, mudam o segundo sobre o mesmo primeiro.
 _Avoid_: "modelo" sozinho; modelo de computação para o mecanismo de uma
 tecnologia, como a re-renderização (é parte do modelo de programação)
 
@@ -849,9 +835,9 @@ A forma com que uma tecnologia define um componente da tela: no Web
 Component, uma classe que estende `HTMLElement`, com os métodos que o
 navegador chama ao pôr e tirar o elemento da tela; no React, uma função
 que recebe as propriedades e devolve a tela. Muda no passo do Lit ao
-React, de uma classe a uma função, e é um dos quatro baldes em que a
-análise situa o sinal escrito (ADR 0021). Leva também a forma de alterar
-o estado do componente: o *setter* contra a atribuição a um campo.
+React, de uma classe a uma função, leva também a forma de alterar o
+estado do componente (o *setter* contra a atribuição a um campo) e é um
+dos quatro baldes em que a análise situa o sinal escrito (ADR 0021).
 _Avoid_: modelo de programação para o modelo de componente (o Lit e o
 Web Component usam classes em modelos de programação diferentes);
 "modelo" sozinho; arquitetura de componentes

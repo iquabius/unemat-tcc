@@ -213,8 +213,10 @@ mudança que as limitações declaram; "manual", "sequencial", "por
 atribuição", "por mensagem" e "por acumulação" são nomes do trabalho,
 "re-renderização" e "granular" traduzem os das documentações, e só a
 *change propagation* e "por combinadores" vêm das fontes revisadas, a
-segunda da interface de combinadores das bibliotecas de PR (Mogk 2015,
-seção 2; Lima 2024, p. 28-30); a fronteira
+segunda da interface de combinadores das bibliotecas de PR, em que o
+derivado se escreve com funções como `map` e `lift` (Mogk 2015, seção
+2; Lima 2024, p. 28-30, que põe o Rx entre os combinadores de
+eventos); a fronteira
 entre a re-renderização e o granular se decide pela execução, que o
 código não mostra sozinho (ADR 0049); o imperativo descreve o que as implementações escrevem, e
 não tudo o que a plataforma oferece; Van Roy (2009, p. 14) exige que a
