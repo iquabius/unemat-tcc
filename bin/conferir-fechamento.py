@@ -23,8 +23,11 @@ De onde sai o que a sessão escreveu, na transcrição:
 - no Codex Desktop, os arquivos da edição concluída e o comando, seu cwd e
   sua saída nos itens FileChange e CommandExecution do rollout. Um comando
   que falhou pode ter escrito arquivos antes do erro. O git confere quais
-  destinos ainda estão fora do HEAD. Os ids do bd vêm do comando concluído
-  com sucesso e se comparam com o HEAD da worktree onde ele rodou;
+  destinos ainda estão fora do HEAD. Os ids que o comando do bd nomeia
+  contam mesmo quando ele falhou, e o do bd create só no comando concluído
+  com sucesso, porque sai da saída, que no erro pode citar a tarefa de
+  outra sessão; todos se comparam com o HEAD da worktree do repositório
+  onde ele rodou, e o de um comando que rodou fora delas não se compara;
 - o destino de escrita de um comando do Bash ou do terminal do app: o alvo
   de >, >> e tee, os arquivos de sed -i e perl -i, de mv, rm, touch e
   truncate, o último argumento de cp e install, o -o do curl e o -O do wget,
@@ -38,7 +41,10 @@ O que o hook não vê: a escrita por um script ou programa (python3, git
 apply, bin/preencher-org.sh), a de um subagente, que vai para outra
 transcrição, e o arquivo fora do repositório em que a sessão roda.
 Se um destino já estava mudado antes de um comando falhar, o estado final
-do git, sozinho, não identifica quem escreveu nele.
+do git, sozinho, não identifica quem escreveu nele. Da mesma forma, o id
+que um comando nomeia conta sem saber se o bd chegou a rodar (`false &&
+bd update <id>`): a tarefa que outra sessão mudou sem commitar entra então
+na lista desta.
 
 Fora do hook, `bin/conferir-fechamento.py --tarefas [id...]` lista as
 tarefas do banco que diferem do HEAD, todas ou só as dadas, e sai com 1 se
@@ -261,9 +267,11 @@ def ler_item_codex(item, escritos, ids):
                      {"bash", "sh", "zsh", "dash"} and argv[1] in {"-lc", "-c"})
             comando = argv[2] if shell else shlex.join(argv)
             escritos.update(destinos(comando, cwd))
-            if status == "completed" and item.get("exit_code") == 0:
-                resultado = texto_do_resultado(item.get("aggregated_output"))
-                ids.update(tarefas_do_bd(comando, resultado, cwd))
+            # O id que o comando nomeia vale mesmo se um passo seguinte falhou;
+            # o do bd create sai da saída, que só se lê no comando bem-sucedido.
+            sucesso = status == "completed" and item.get("exit_code") == 0
+            resultado = texto_do_resultado(item.get("aggregated_output")) if sucesso else ""
+            ids.update(tarefas_do_bd(comando, resultado, cwd))
     return None
 
 

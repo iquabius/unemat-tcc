@@ -252,6 +252,13 @@ class Codex(Base):
                   command=["bd", "create", "Inválida"], aggregated_output="Erro: tcc-bbb")
         self.assertIsNone(self.rodar(turn_id="turno"))
 
+    def test_tarefa_gravada_antes_do_passo_que_falha(self):
+        self.banco = {"tcc-aaa": {"id": "tcc-aaa", "title": "Nova"}}
+        self.item("CommandExecution", status="failed", exit_code=1, cwd=self.raiz.as_uri(),
+                  command=["bash", "-lc", "bd update tcc-aaa --title Nova && false"],
+                  aggregated_output="Updated tcc-aaa")
+        self.assertIn("tarefa tcc-aaa: difere do HEAD", self.rodar(turn_id="turno") or "")
+
     def test_tarefa_comparada_com_o_head_da_worktree_do_comando(self):
         wt = Path(self.pasta.name) / "outra árvore"
         git(self.raiz, "worktree", "add", "-b", "tarefa", str(wt))
