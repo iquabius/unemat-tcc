@@ -24,7 +24,8 @@ durante o gesto.
 
 Com a lista, a soma deve derivar dos valores, sem estado próprio
 (React, *You Might Not Need an Effect*). Com a reordenação, a
-indisponibilidade dos botões deve derivar da posição atual do item.
+indisponibilidade dos botões "Subir" e "Descer" deve derivar da
+posição atual do item.
 
 ## Eventos
 
