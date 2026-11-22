@@ -316,10 +316,18 @@
     \ladoalado@largofalse
     \ladoalado@larguras{#1}{#2}%
   \fi\fi
+  % Sem o :largura, só a linha que não passa do vão e das duas molduras
+  % deixa a (b) sem largura, e o erro não fala do :largura.
   \ifdim\ladoalado@colb>\ladoalado@moldura\else
-    \PackageError{src_code}{O :largura #2 nao deixa largura a coluna (b)}%
-      {A coluna (a) tem #2 caracteres, e a (b) fica sem largura para o
-       codigo. Diminua o :largura do bloco ladoalado no Org.}%
+    \ifx\relax#2\relax
+      \PackageError{src_code}{A linha do par \theladoalado\space nao cabe
+        as duas colunas}%
+        {A linha nao passa do vao e das duas molduras do par.}%
+    \else
+      \PackageError{src_code}{O :largura #2 nao deixa largura a coluna (b)}%
+        {A coluna (a) tem #2 caracteres, e a (b) fica sem largura para o
+         codigo. Diminua o :largura do bloco ladoalado no Org.}%
+    \fi
   \fi
   \setcounter{colunadecodigo}{0}%
   \par\noindent\ignorespaces}{%

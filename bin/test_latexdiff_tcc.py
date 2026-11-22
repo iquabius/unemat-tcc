@@ -1979,6 +1979,24 @@ class MesmaAlturaNoParComLargura(MesmaAlturaNoParLadoALado):
         log = (self.dir / "larga.log").read_text(encoding="utf-8", errors="replace")
         self.assertIn("O :largura 200 nao deixa largura a coluna (b)", log)
 
+    def test_colunas_iguais_sem_espaco_dao_erro_sem_o_largura(self):
+        # Sem o :largura, o par numa linha mais estreita que o vão e as
+        # duas molduras para no \PackageError próprio, que não fala de
+        # um :largura que o par não tem.
+        estreita = tres_floats(True, self.PREAMBULO, self.PAR).replace(
+            "\\begin{ladoalado}\n", "\\begin{minipage}{10pt}\\begin{ladoalado}\n").replace(
+            "\\end{ladoalado}\n", "\\end{ladoalado}\\end{minipage}\n")
+        (self.dir / "estreita.tex").write_text(estreita, encoding="utf-8")
+        r = subprocess.run(
+            HOST + ["sh", "-c", 'cd "$1" && exec latexmk -lualatex -pvc- -view=none '
+                    '-outdir="$2" -auxdir="$2" -interaction=nonstopmode -halt-on-error '
+                    '"$2/estreita.tex"', "sh", str(CLASSE.parent), str(self.dir)],
+            capture_output=True, text=True)
+        self.assertNotEqual(r.returncode, 0)
+        log = (self.dir / "estreita.log").read_text(encoding="utf-8", errors="replace")
+        self.assertIn("A linha do par 1 nao cabe", log)
+        self.assertNotIn(":largura", log.split("A linha do par")[0][-200:])
+
     def test_corpo_que_abre_com_colchete_nao_vira_largura(self):
         # Sem o :largura, a exportação escreve o [2] e quebra a linha: o
         # [ do começo do corpo, na linha seguinte, fica no corpo, e não
