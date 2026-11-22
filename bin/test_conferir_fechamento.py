@@ -174,6 +174,102 @@ class Arquivos(Base):
         self.assertIsNone(self.rodar())
 
 
+class Codex(Base):
+    def item(self, tipo, **campos):
+        self.eventos.append({"type": "event_msg", "payload": {"type": "item_completed",
+                             "item": {"type": tipo, **campos}}})
+
+    def test_patch_e_comando_de_uma_worktree(self):
+        wt = Path(self.pasta.name) / "outra árvore"
+        git(self.raiz, "worktree", "add", "-b", "tarefa", str(wt))
+        novo, shell = wt / "novo.md", wt / "shell.md"
+        atalho = self.raiz / "atalho"
+        atalho.symlink_to(wt / "texto", target_is_directory=True)
+        novo.write_text("a")
+        shell.write_text("b")
+        self.mudar("nota.md")
+        self.item("FileChange", status="completed", changes={str(wt / "antes.md"): {
+            "type": "update", "move_path": str(novo), "unified_diff": ""}})
+        self.item("CommandExecution", status="completed", exit_code=0, cwd=atalho.as_uri(),
+                  command=["/usr/bin/bash", "-lc", "touch ../shell.md"], aggregated_output="")
+        self.item("FileChange", status="failed", changes={str(self.raiz / "nota.md"): {
+            "type": "update", "move_path": None}})
+        self.item("CommandExecution", status="declined", exit_code=None, cwd=self.raiz.as_uri(),
+                  command=["bash", "-lc", "touch nota.md"])
+        self.item("AgentMessage", phase="commentary", content=[{"text": str(novo)}])
+        bloqueio = self.rodar(turn_id="turno")
+        self.assertIn(str(novo), bloqueio)
+        self.assertIn(str(shell), bloqueio)
+        self.assertNotIn("nota.md", bloqueio)
+        self.item("AgentMessage", phase="final_answer", content=[{
+            "type": "Text", "text": f"Ficam {novo} e {shell}, que eu commito amanhã."}])
+        self.assertIsNone(self.rodar(turn_id="turno"))
+        git(wt, "add", "novo.md", "shell.md")
+        git(wt, "commit", "-qm", "registra os arquivos")
+        self.assertIsNone(self.rodar(turn_id="turno", last_assistant_message="pronto"))
+
+    def test_ignora_campos_invalidos_e_confere_o_evento_seguinte(self):
+        self.eventos += [{"type": "event_msg", "payload": []},
+                         {"type": "event_msg", "payload": {"type": "item_completed", "item": [1]}}]
+        self.item("FileChange", status="completed", changes=["a.md"])
+        self.item("FileChange", status="completed", changes={"a.md": [1]})
+        self.mudar("nosso.md")
+        self.item("FileChange", status="completed", changes={str(self.raiz / "nosso.md"): {
+            "type": "add"}})
+        self.assertIn("`nosso.md`", self.rodar(turn_id="turno"))
+
+    def test_tarefa_criada_pelo_executor(self):
+        self.banco = {"tcc-bbb": {"id": "tcc-bbb", "title": "Nova"}}
+        self.item("CommandExecution", status="completed", exit_code=0, cwd=str(self.raiz),
+                  command=["bd", "create", "Nova"], aggregated_output="Created tcc-bbb")
+        self.assertIn("tarefa tcc-bbb", self.rodar(turn_id="turno"))
+
+    def test_cd_logico_volta_ao_diretorio_anterior_ao_link(self):
+        (self.raiz / "texto" / "subpasta").mkdir()
+        (self.raiz / "entrada").symlink_to(self.raiz / "texto" / "subpasta")
+        argv = ["bash", "-c", "cd entrada && cd .. && touch ata.md"]
+        subprocess.run(argv, cwd=self.raiz, check=True)
+        self.item("CommandExecution", status="completed", exit_code=0,
+                  cwd=self.raiz.as_uri(), command=argv)
+        self.assertIn("`ata.md`", self.rodar(turn_id="turno") or "")
+
+    def test_comando_com_erro_deixa_um_dos_arquivos(self):
+        argv = ["touch", "primeiro.md", "pasta-ausente/segundo.md"]
+        r = subprocess.run(argv, cwd=self.raiz, capture_output=True, text=True)
+        self.assertNotEqual(r.returncode, 0)
+        self.item("CommandExecution", status="failed", exit_code=r.returncode,
+                  cwd=self.raiz.as_uri(), command=argv, aggregated_output=r.stderr)
+        razao = self.rodar(turn_id="turno")
+        self.assertIn("`primeiro.md`", razao)
+        self.assertNotIn("segundo.md", razao)
+        git(self.raiz, "add", "primeiro.md")
+        git(self.raiz, "commit", "-qm", "registra o primeiro")
+        self.assertIsNone(self.rodar(turn_id="turno"))
+
+    def test_falha_sem_efeito_nao_atribui_tarefa_pela_mensagem_de_erro(self):
+        self.banco = {"tcc-bbb": {"id": "tcc-bbb", "title": "De outra sessão"}}
+        self.item("CommandExecution", status="failed", exit_code=1, cwd=self.raiz.as_uri(),
+                  command=["bd", "create", "Inválida"], aggregated_output="Erro: tcc-bbb")
+        self.assertIsNone(self.rodar(turn_id="turno"))
+
+    def test_tarefa_comparada_com_o_head_da_worktree_do_comando(self):
+        wt = Path(self.pasta.name) / "outra árvore"
+        git(self.raiz, "worktree", "add", "-b", "tarefa", str(wt))
+        self.banco = {"tcc-aaa": {"id": "tcc-aaa", "title": "Outra"}}
+        retrato = json.dumps(self.banco["tcc-aaa"]) + "\n"
+        self.mudar(cf.JSONL, retrato)
+        git(self.raiz, "commit", "-qam", "registra no principal")
+        atalho = self.raiz / "atalho"
+        atalho.symlink_to(wt / "texto", target_is_directory=True)
+        self.item("CommandExecution", status="completed", exit_code=0,
+                  cwd=(atalho / "..").as_uri(), command=["bd", "update", "tcc-aaa",
+                  "--title", "Outra"], aggregated_output="")
+        self.assertIn("tarefa tcc-aaa: difere do HEAD", self.rodar(turn_id="turno"))
+        (wt / cf.JSONL).write_text(retrato)
+        git(wt, "commit", "-qam", "registra na worktree")
+        self.assertIsNone(self.rodar(turn_id="turno"))
+
+
 class Resposta(Base):
     def setUp(self):
         super().setUp()

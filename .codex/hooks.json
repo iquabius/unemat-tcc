@@ -39,6 +39,17 @@
           }
         ]
       }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$(git rev-parse --show-toplevel)/bin/conferir-fechamento.py\"",
+            "timeout": 45
+          }
+        ]
+      }
     ]
   }
 }

@@ -27,6 +27,9 @@ def chamar(evento, nome, **dados):
 
 
 class HooksCodex(unittest.TestCase):
+    def test_fechamento_ja_conferido_passa(self):
+        self.assertEqual(chamar("Stop", "conferir-fechamento", stop_hook_active=True), "")
+
     def test_pos_edicao_aceita_patch_fora_dos_capitulos(self):
         self.assertEqual(comandos("PostToolUse", "Bash"), [])
         saida = chamar("PostToolUse", "preencher-apos-edicao", tool_name="apply_patch",

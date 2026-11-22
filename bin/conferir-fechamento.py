@@ -2,7 +2,7 @@
 # SPDX-FileCopyrightText: 2026 Josias Duarte Busiquia
 # SPDX-License-Identifier: MIT
 """Lista, ao fim de cada resposta do agente, o que a sessão escreveu e ainda
-está fora do HEAD (hook Stop, em .claude/settings.json).
+está fora do HEAD (hook Stop, em .claude/settings.json e .codex/hooks.json).
 
 Entra na lista o arquivo que a sessão escreveu e que continua mudado ou fora
 do git, e a tarefa do bd que ela criou, mudou ou fechou e que no banco difere
@@ -20,6 +20,11 @@ o próprio .beads/issues.jsonl não entra como arquivo.
 De onde sai o que a sessão escreveu, na transcrição:
 
 - o file_path do Edit, do Write, do MultiEdit e do NotebookEdit;
+- no Codex Desktop, os arquivos da edição concluída e o comando, seu cwd e
+  sua saída nos itens FileChange e CommandExecution do rollout. Um comando
+  que falhou pode ter escrito arquivos antes do erro. O git confere quais
+  destinos ainda estão fora do HEAD. Os ids do bd vêm do comando concluído
+  com sucesso e se comparam com o HEAD da worktree onde ele rodou;
 - o destino de escrita de um comando do Bash ou do terminal do app: o alvo
   de >, >> e tee, os arquivos de sed -i e perl -i, de mv, rm, touch e
   truncate, o último argumento de cp e install, o -o do curl e o -O do wget,
@@ -32,6 +37,8 @@ De onde sai o que a sessão escreveu, na transcrição:
 O que o hook não vê: a escrita por um script ou programa (python3, git
 apply, bin/preencher-org.sh), a de um subagente, que vai para outra
 transcrição, e o arquivo fora do repositório em que a sessão roda.
+Se um destino já estava mudado antes de um comando falhar, o estado final
+do git, sozinho, não identifica quem escreveu nele.
 
 Fora do hook, `bin/conferir-fechamento.py --tarefas [id...]` lista as
 tarefas do banco que diferem do HEAD, todas ou só as dadas, e sai com 1 se
@@ -55,6 +62,7 @@ import subprocess
 import sys
 import tempfile
 from pathlib import Path
+from urllib.parse import unquote, urlsplit
 
 from tarefas_jsonl import ler, linhas as linhas_do_jsonl, por_id
 
@@ -154,14 +162,22 @@ def alvos(palavras):
     return saida
 
 
-def destinos(comando, cwd):
-    """Os caminhos absolutos em que o comando escreve."""
-    base, saida = Path(cwd), set()
+def segmentos_com_diretorio(comando, cwd):
+    """Cada comando simples com o diretório de trabalho após os cd."""
+    base = Path(cwd)
     for palavras in segmentos(comando):
         if palavras[0] == "cd":
             alvo = palavras[1] if len(palavras) > 1 else "~"
-            base = base / os.path.expanduser(alvo)
-            continue
+            # O cd lógico do shell resolve .. antes de atravessar um link.
+            base = Path(os.path.normpath(base / os.path.expanduser(alvo)))
+        else:
+            yield base, palavras
+
+
+def destinos(comando, cwd):
+    """Os caminhos absolutos em que o comando escreve."""
+    saida = set()
+    for base, palavras in segmentos_com_diretorio(comando, cwd):
         for alvo in alvos(palavras):
             if "$" in alvo or any(c in alvo for c in "*?[`"):
                 continue
@@ -169,11 +185,10 @@ def destinos(comando, cwd):
     return saida
 
 
-def tarefas_do_bd(comando, resultado):
-    """Os ids que um comando bd muda: os nomeados antes da primeira opção,
-    ou os que o bd create devolve."""
+def tarefas_do_bd(comando, resultado, cwd=None):
+    """O diretório e o id de cada operação. Sem cwd, vale o checkout da sessão."""
     ids = set()
-    for palavras in segmentos(comando):
+    for base, palavras in segmentos_com_diretorio(comando, cwd or "."):
         if os.path.basename(palavras[0]) != "bd" or len(palavras) < 2:
             continue
         resto = palavras[1:]
@@ -185,7 +200,7 @@ def tarefas_do_bd(comando, resultado):
         if sub == "create":
             achado = ID.search(resultado)
             if achado:
-                ids.add(achado.group())
+                ids.add((base if cwd else None, achado.group()))
             continue
         if sub in BD_SUB:
             if not args or args[0] != BD_SUB[sub]:
@@ -197,7 +212,7 @@ def tarefas_do_bd(comando, resultado):
             if a.startswith("-"):
                 break
             if ID.fullmatch(a):
-                ids.add(a)
+                ids.add((base if cwd else None, a))
     return ids
 
 
@@ -205,8 +220,51 @@ def texto_do_resultado(conteudo):
     if isinstance(conteudo, str):
         return conteudo
     if isinstance(conteudo, list):
-        return "\n".join(c.get("text", "") for c in conteudo if isinstance(c, dict))
+        return "\n".join(c["text"] for c in conteudo
+                         if isinstance(c, dict) and isinstance(c.get("text"), str))
     return ""
+
+
+def objeto(valor):
+    return valor if isinstance(valor, dict) else {}
+
+
+def caminho_local(nome):
+    """O caminho absoluto, inclusive nas URIs file: do executor local."""
+    if not isinstance(nome, str):
+        return None
+    if nome.startswith("file:"):
+        uri = urlsplit(nome)
+        if uri.netloc not in ("", "localhost"):
+            return None
+        nome = unquote(uri.path)
+    return nome if os.path.isabs(nome) else None
+
+
+def ler_item_codex(item, escritos, ids):
+    """Acumula destinos de escrita e tarefas. Devolve o texto da resposta final."""
+    tipo = item.get("type")
+    if tipo == "AgentMessage" and item.get("phase") == "final_answer":
+        return texto_do_resultado(item.get("content"))
+    status = item.get("status")
+    if tipo == "FileChange" and status == "completed":
+        for nome, mudanca in objeto(item.get("changes")).items():
+            if not isinstance(mudanca, dict):
+                continue
+            destinos_ = (nome, mudanca.get("move_path"))
+            escritos.update(p for d in destinos_ if (p := caminho_local(d)))
+    elif tipo == "CommandExecution" and status in {"completed", "failed"}:
+        cwd = caminho_local(item.get("cwd"))
+        argv = item.get("command")
+        if cwd and isinstance(argv, list) and all(isinstance(a, str) for a in argv):
+            shell = (len(argv) == 3 and os.path.basename(argv[0]) in
+                     {"bash", "sh", "zsh", "dash"} and argv[1] in {"-lc", "-c"})
+            comando = argv[2] if shell else shlex.join(argv)
+            escritos.update(destinos(comando, cwd))
+            if status == "completed" and item.get("exit_code") == 0:
+                resultado = texto_do_resultado(item.get("aggregated_output"))
+                ids.update(tarefas_do_bd(comando, resultado, cwd))
+    return None
 
 
 def ler_transcricao(caminho):
@@ -221,7 +279,16 @@ def ler_transcricao(caminho):
                 continue
             if not isinstance(d, dict):
                 continue
-            conteudo = (d.get("message") or {}).get("content")
+            if d.get("type") == "event_msg":
+                evento = objeto(d.get("payload"))
+                if evento.get("type") == "item_completed":
+                    resposta = ler_item_codex(objeto(evento.get("item")), escritos, ids)
+                    if resposta is not None:
+                        ultima = resposta
+                elif evento.get("type") == "task_started":
+                    ultima = ""
+                continue
+            conteudo = objeto(d.get("message")).get("content")
             if not isinstance(conteudo, list):
                 continue
             textos = []
@@ -229,9 +296,9 @@ def ler_transcricao(caminho):
                 if not isinstance(c, dict):
                     continue
                 if c.get("type") == "text" and d.get("type") == "assistant":
-                    textos.append(c.get("text") or "")
+                    textos.append(texto_do_resultado(c.get("text")))
                 elif c.get("type") == "tool_use":
-                    entrada = c.get("input") or {}
+                    entrada = objeto(c.get("input"))
                     if c.get("name") in EDICAO and isinstance(entrada.get("file_path"), str):
                         escritos.add(entrada["file_path"])
                     elif c.get("name") in COMANDO and isinstance(entrada.get("command"), str):
@@ -250,8 +317,8 @@ def ler_transcricao(caminho):
 
 def relativo(raiz, caminho):
     try:
-        rel = Path(os.path.normpath(caminho)).resolve().relative_to(raiz)
-    except (ValueError, OSError):
+        rel = Path(caminho).resolve().relative_to(raiz)
+    except (ValueError, OSError, RuntimeError):
         return None
     return None if rel.parts[:2] == (".claude", "worktrees") else rel.as_posix()
 
@@ -260,6 +327,36 @@ def arquivos_fora(raiz, escritos):
     estado = mudados(raiz)
     nossos = {relativo(raiz, e) for e in escritos} - {None, JSONL}
     return {c: estado[c] for c in nossos if c in estado}
+
+
+def worktrees(raiz):
+    saida = git(raiz, "worktree", "list", "--porcelain", "-z").decode(errors="replace")
+    return sorted((Path(p.removeprefix("worktree ")) for p in saida.split("\0")
+                   if p.startswith("worktree ")), key=lambda p: len(p.parts), reverse=True)
+
+
+def checkout_do_caminho(caminho, raizes):
+    try:
+        caminho = Path(caminho).resolve()
+    except (ValueError, OSError, RuntimeError):
+        return None
+    return next((r for r in raizes if caminho.is_relative_to(r)), None)
+
+
+def arquivos_das_worktrees(raiz, escritos, raizes):
+    """No Desktop a mesma sessão pode escrever em mais de um checkout."""
+    por_raiz = {}
+    for nome in escritos:
+        checkout = checkout_do_caminho(nome, raizes)
+        if checkout:
+            por_raiz.setdefault(checkout, set()).add(nome)
+    fora = {}
+    for checkout, nomes in por_raiz.items():
+        if checkout.is_dir():
+            for nome, estado in arquivos_fora(checkout, nomes).items():
+                chave = nome if checkout == raiz else str(checkout / nome)
+                fora[chave] = estado
+    return fora
 
 
 def banco_e_head(raiz):
@@ -294,6 +391,25 @@ def tarefas_fora(raiz, ids):
     return diferenca(banco, head, ids & (set(banco) | set(head)))
 
 
+def conferir_tarefas(raiz, raizes, operacoes):
+    """Compara os ids com o HEAD de cada checkout onde o bd rodou."""
+    por_checkout = {}
+    for diretorio, id_ in operacoes:
+        checkout = checkout_do_caminho(diretorio, raizes) if diretorio else raiz
+        if checkout:
+            por_checkout.setdefault(checkout, set()).add(id_)
+    estados, sem_conferencia = {}, False
+    for checkout, ids in sorted(por_checkout.items()):
+        try:
+            for id_, estado in tarefas_fora(checkout, ids).items():
+                if checkout != raiz:
+                    estado += f" ({checkout})"
+                estados.setdefault(id_, []).append(estado)
+        except (OSError, ValueError, RuntimeError, subprocess.SubprocessError):
+            sem_conferencia = True
+    return {i: ", ".join(e) for i, e in estados.items()}, sem_conferencia
+
+
 def mensagem(arquivos, tarefas_, sem_conferencia=False):
     linhas = ["Ficou fora do HEAD o que esta sessão escreveu:"]
     linhas += [f"- `{c}`: {e}" for c, e in sorted(arquivos.items())]
@@ -321,11 +437,10 @@ def hook(dados):
     escritos, ids, ultima = ler_transcricao(transcricao)
     if isinstance(dados.get("last_assistant_message"), str):
         ultima = dados["last_assistant_message"]
-    arquivos = arquivos_fora(raiz, escritos)
-    try:
-        tarefas_, sem_conferencia = tarefas_fora(raiz, ids), False
-    except (OSError, ValueError, RuntimeError, subprocess.SubprocessError):
-        tarefas_, sem_conferencia = {}, True
+    raizes = worktrees(raiz) if dados.get("turn_id") else []
+    arquivos = (arquivos_das_worktrees(raiz, escritos, raizes) if raizes
+                else arquivos_fora(raiz, escritos))
+    tarefas_, sem_conferencia = conferir_tarefas(raiz, raizes, ids)
     marcas = list(arquivos) + list(tarefas_) + ([VERIFICAR] if sem_conferencia else [])
     if all(m in ultima for m in marcas):
         return None
