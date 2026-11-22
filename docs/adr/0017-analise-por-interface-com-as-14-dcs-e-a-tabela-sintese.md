@@ -169,9 +169,9 @@ comerciais, sem escolher as dimensões (tcc-ey1a) (falha o segundo).
 Em vez de: nas rodadas que modificam o código, só as DCs do perfil de
 modificação, pela "tentative tabulation" de Green e Blackwell (1998)
 que Blackwell e Green (2003, p. 118) citam (proposta de 2026-10-24);
-pouparia texto, mas a tabela é tentativa, o tutorial não tem entrada no
-`refs.bib`, e as DCs fora do perfil ficariam sem resposta na saída do
-`git diff` (falha o segundo).
+pouparia texto, mas a tabela é tentativa, o tutorial não tinha entrada
+no `refs.bib` em 2026-10-24, e as DCs fora do perfil ficariam sem
+resposta na saída do `git diff` (falha o segundo).
 Em vez de: o perfil da atividade guiando como ler cada DC (decisão de
 2026-10-24); a leitura ficaria atenta ao que a atividade pede, mas a
 posição sairia já lida pela atividade, e a síntese misturaria a posição
