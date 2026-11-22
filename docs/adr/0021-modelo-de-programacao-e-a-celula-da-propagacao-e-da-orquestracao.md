@@ -191,7 +191,7 @@ mas troca a definição de Van Roy por usos frouxos, de um conceito
 segundo).
 Em vez de: uma coluna por tecnologia, a forma usual das DCs (Green e
 Petre 1996, p. 139; Kiss 2014); responderia qual tecnologia, e não qual
-modelo, e o React ocuparia três células numa coluna só (falha o
+modelo, e o React ocuparia quatro células numa coluna só (falha o
 quarto).
 
 Custo: a célula é uma categoria, e não um artefato que se lê, contra a
