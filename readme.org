@@ -845,7 +845,8 @@
    de um par lado a lado é menor que o que a listagem do filtro na
    coluna (b) pede (o par sem a marca do vão largo no =.aux=, ou com a
    de outra compilação), que o =texto/latex/src_code.sty= avisa no
-   =.log= e em que os números da (b) cobririam a (a); um =.org= que não
+   =.log= e em que os números da (b) teriam menos vão do que pedem; um
+   =.org= que não
    exporta ou um =refs.bib= quebrado deixam no Evince o último PDF bom, e
    a correção recompila sozinha (testado em 2026-09-29); quando a falha
    vem depois
