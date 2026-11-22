@@ -4,13 +4,13 @@
 """Lista, ao fim de cada resposta do agente, o que a sessão escreveu e ainda
 está fora do HEAD (hook Stop, em .claude/settings.json e .codex/hooks.json).
 
-Entra na lista o arquivo que a sessão escreveu e que continua mudado ou fora
-do git, e a tarefa do bd que ela criou, mudou ou fechou e que no banco difere
-do .beads/issues.jsonl do HEAD. Com a lista cheia, o hook segura a parada e
-manda commitar ou dizer na mensagem final, por caminho e por tarefa, quem
-commita e quando (AGENTS.md, seção "Commits"). Não segura a resposta cuja
-mensagem final já nomeia cada item, nem a que o próprio hook já segurou
-(stop_hook_active).
+Entra na lista o arquivo que a sessão escreveu e que continua mudado, ou
+novo e não ignorado pelo git, e a tarefa do bd que ela criou, mudou,
+fechou ou apagou e que no banco difere do .beads/issues.jsonl do HEAD. Com
+a lista cheia, o hook segura a parada e manda commitar ou dizer na
+mensagem final, por caminho e por tarefa, quem commita e quando (AGENTS.md,
+seção "Commits"). Não segura a resposta cuja mensagem final já nomeia cada
+item, nem a que o próprio hook já segurou (stop_hook_active).
 
 A tarefa precisa do banco porque o git status não a mostra: o commit de outra
 sessão pelo `bin/juntar-tarefas.py --so` devolve o jsonl da árvore ao HEAD com
@@ -31,16 +31,17 @@ De onde sai o que a sessão escreveu, na transcrição:
   onde ele rodou, e o de um comando que rodou fora delas não se compara;
 - o destino de escrita de um comando do Bash ou do terminal do app: o alvo
   de >, >> e tee, os arquivos de sed -i e perl -i, de mv, rm, touch e
-  truncate, o último argumento de cp e install, o -o do curl e o -O do wget,
-  e os caminhos de git mv, rm, checkout e restore; o caminho relativo se
-  resolve pelo cwd da entrada e pelos cd do próprio comando;
+  truncate, o último argumento posicional de cp e install, o -o do curl e o
+  -O do wget, e os caminhos de git mv, rm, checkout e restore; o caminho
+  relativo se resolve pelo cwd da entrada e pelos cd do próprio comando;
 - a tarefa que um `bd update`, `close`, `reopen`, `delete`, `dep add`,
-  `label add`, `comments add` ou `depois` nomeia antes da primeira opção, e a
-  que um `bd create` devolve na saída.
+  `label add` ou `comments add`, também depois de `bd depois`, nomeia antes
+  da primeira opção, e a que um `bd create` devolve na saída.
 
 O que o hook não vê: a escrita por um script ou programa (python3, git
 apply, bin/preencher-org.sh), a de um subagente, que vai para outra
-transcrição, e o arquivo fora do repositório em que a sessão roda.
+transcrição, e o arquivo fora do checkout em que a sessão roda (no Codex
+Desktop, fora das worktrees do repositório).
 Se um destino já estava mudado antes de um comando falhar, o estado final
 do git, sozinho, não identifica quem escreveu nele. Da mesma forma, o id
 que um comando nomeia conta sem saber se o bd chegou a rodar (`false &&
@@ -48,18 +49,20 @@ bd update <id>`): a tarefa que outra sessão mudou sem commitar entra então
 na lista desta.
 
 Fora do hook, `bin/conferir-fechamento.py --tarefas [id...]` lista as
-tarefas do banco que diferem do HEAD, todas ou só as dadas, e sai com 1 se
-houver alguma e com 2 se o bd ou o git falharem.
+tarefas em que o banco difere do HEAD, inclusive a que só está num dos
+dois, todas ou só as dadas, e sai com 1 se houver alguma e com 2 se o bd
+ou o git falharem.
 
 A comparação ignora as contagens derivadas (`*_count`) e o `updated_at`: a
 escrita que devolve o mesmo conteúdo, como notas acrescentadas e depois
 zeradas, muda só o carimbo, que o bd não deixa voltar, e não deixa nada a
 commitar.
 
-O hook falha aberto: transcrição que não se lê ou git que falha não seguram
-a parada. O bd que falha entra na lista como um item, que manda rodar o
---tarefas. O hook sai sempre com 0, e a ordem de seguir vai em JSON no
-stdout.
+O hook falha aberto: transcrição que não se lê ou git que falha ao listar
+os arquivos não seguram a parada. O bd export ou a leitura do jsonl do HEAD
+que falham entram na lista como um item, que manda rodar o --tarefas. O
+hook sai com 0 nas falhas que prevê (de arquivo, de valor, de execução e
+do subprocesso), e a ordem de seguir vai em JSON no stdout.
 """
 import json
 import os
