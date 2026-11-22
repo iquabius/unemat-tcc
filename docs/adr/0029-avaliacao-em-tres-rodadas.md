@@ -280,4 +280,5 @@ Rompf e Odersky (2010, p. 1-2), em `acervo/`, Fritz et al. (2016, p.
 (`tanstack2026-queue-strategy.md`); a releitura da listagem final,
 `tmp/revisao/2026-11-05-elos-da-cadeia/elo-4.md`, decisão 2 (fora do
 git); tarefas tcc-vgrx, tcc-l7qe, tcc-jjzc, tcc-o5er, tcc-wx05,
-tcc-uji5, tcc-uzy0, tcc-kbtu, tcc-uhhg, tcc-rlxs e tcc-9pzo.
+tcc-uji5, tcc-uzy0, tcc-kbtu, tcc-uhhg, tcc-rlxs, tcc-9pzo e
+tcc-t0k5.

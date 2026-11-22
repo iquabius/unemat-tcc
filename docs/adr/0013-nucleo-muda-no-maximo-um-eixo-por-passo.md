@@ -193,4 +193,4 @@ React, "Legacy React APIs", lida em 2026-11-06 e relida em 2026-11-21; a referê
 lidos em 2026-11-08; os tipos do `solid-js` 1.9.15;
 `tmp/pesquisas/2026-10-29-celulas-dos-eixos/levantamento.md` (fora do
 git), com o esboço C e a grade; tarefas tcc-uji5, tcc-dpci, tcc-uzy0,
-tcc-rlxs, tcc-9pzo e tcc-brbp.
+tcc-rlxs, tcc-9pzo, tcc-brbp e tcc-t0k5.
