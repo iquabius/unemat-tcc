@@ -27,8 +27,9 @@ entorno até 2026-11-10, foi aos trabalhos futuros (ADR 0042). Ficam sem
 controle a montagem nos passos do Web Component ao Lit e do Lit ao
 React, o modelo de componente neste último, o avaliador, que é o autor,
 a origem das implementações, geradas com agentes de IA, a representação
-de cada célula por uma tecnologia, o realismo do Web Component sem
-biblioteca e o idioma de estilo de cada ecossistema.
+de cada célula por uma tecnologia, ou duas na de atribuição ×
+re-renderização, o realismo do Web Component sem biblioteca e o idioma
+de estilo de cada ecossistema.
 
 O termo segue Prodanov e Freitas (2013, p. 54, `prodanov2013`): o
 *design* "pode ser traduzido como delineamento", que "refere-se ao
