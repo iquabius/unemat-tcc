@@ -35,14 +35,14 @@ evento, que o React também usa, Sperber e Schlegel, 2025); imperativo
 sozinho (lê-se como o paradigma)
 
 **Notação**:
-A forma escrita de um modelo de programação numa tecnologia: as palavras e
-os sinais com que o programador escreve, no código-fonte da aplicação, o
+A forma escrita de um modelo de programação numa tecnologia, própria de
+cada uma e que muda com as abstrações dela, e não com a linguagem: as
+palavras e os sinais
+com que o programador escreve, no código-fonte da aplicação, o
 tratamento dos eventos, o estado, os valores derivados dele e a tela que
-os mostra. É o que as DCs
-avaliam (Green e Blackwell, 1998; Blackwell e Green, 2003), e uma
-diferença entre modelos de programação só conta numa DC quando aparece
-nela. Cada tecnologia tem a sua; muda com as abstrações da tecnologia, não
-com a linguagem (ADR 0021).
+os mostra. É o que as DCs avaliam (Green e Blackwell, 1998; Blackwell e
+Green, 2003), e uma diferença entre modelos de programação só conta
+numa DC quando aparece nela (ADR 0021).
 _Avoid_: notação para o modelo de programação (o Web Component com
 *signals* e o Solid, como o Lit e o React, são um modelo e duas
 notações); sintaxe (a notação
