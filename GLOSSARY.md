@@ -365,9 +365,9 @@ _Avoid_: *callback* (é o papel da função passada); função de alta ordem
 **Callback**:
 A função passada como argumento a outra, que deve chamá-la, logo ou mais
 tarde (Gallaba et al., 2015, p. 2). É o papel da função numa chamada, e
-não um tipo de função: a `formatarPreco` passada ao `map` é *callback*,
-e o `map`, que a recebe, é de ordem superior. É síncrono quando a função
-que o recebe o chama antes de retornar, e assíncrono quando a chamada
+não um tipo de função (a `formatarPreco` passada ao `map` é *callback*,
+e o `map`, que a recebe, é de ordem superior), síncrono quando a função
+que o recebe o chama antes de retornar e assíncrono quando a chamada
 fica para depois (Gallaba et al., 2015, p. 2).
 _Avoid_: função de ordem superior (é a que recebe o *callback*); função
 de retorno, retorno de chamada
