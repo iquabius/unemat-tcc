@@ -7,7 +7,7 @@ dos módulos de `versoes/`.
 ## Estado
 
 Na primeira rodada, o componente deve guardar o valor inicial recebido
-da página. Com a lista, deve guardar a coleção ordenada com
+de fora dele. Com a lista, deve guardar a coleção ordenada com
 identificador e valor por contador e o próximo identificador. Com a
 reordenação, deve guardar também o ponteiro ativo, a origem e o alvo
 durante o gesto.
