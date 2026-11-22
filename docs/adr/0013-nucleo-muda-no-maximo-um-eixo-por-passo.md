@@ -122,8 +122,9 @@ sairia do componente para um `SubscriptionRef`; os átomos oficiais
 deixam o React e o Solid nas células que eles já ocupam, ou nas do
 RxJS, e mudariam a biblioteca, e não o modo; a troca tiraria o Web
 Component da terceira rodada, e o passo a mais custaria cerca de 11
-páginas, as da linha "4. o Web Component com Effect" de
-`docs/processo/estimativa-de-paginas.md`, estimativa do agente (falha
+páginas, as da linha "3. o Web Component com Effect" da conta de
+2026-11-10 em `docs/processo/estimativa-de-paginas.md`, estimativa do
+agente (falha
 o último critério; decisões do autor). O Effect no React e no Solid
 vai aos trabalhos futuros da conclusão, como estudo das bibliotecas
 (tcc-iitg).
