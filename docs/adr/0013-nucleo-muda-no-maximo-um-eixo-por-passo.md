@@ -145,12 +145,10 @@ Em vez de: o jQuery no lugar do Web Component, mais perto do que se
 escreve na produção; ele não tem modelo de componente, e nenhum passo de
 controle separaria essa mudança da propagação (falha o primeiro).
 Em vez de: a causa de toda diferença do passo ao Lit tirada do
-contraste com o passo do Lit ao React (desenho de 2026-11-07); era uma
-regra só para o passo inteiro, mas o código do React mantém a
-propagação, a montagem das partes repetidas e, na Planilha, a
-alteração do estado do Lit; o texto declarava essas mudanças, mas a
-regra dava ao passo de controle uma separação que ele não faz (falha o
-primeiro).
+contraste com o passo do Lit ao React (desenho de 2026-11-07), recusada
+no ADR 0021; era uma regra só para o passo inteiro, mas dava ao passo
+de controle uma separação que ele não faz entre as mudanças de um
+mesmo passo (falha o primeiro).
 
 Custo: a análise sobe de cerca de 163 páginas a cerca de 284 a 291, e o
 PDF sem anexo, a cerca de 356 a 363 (estimativa do agente, sem fonte,
