@@ -168,11 +168,11 @@ mesma célula: hoje, só o do Lit ao React (ADR 0013). A forma de
 controle é uma forma escrita que a documentação da tecnologia não
 mostra, escolhida para que o passo seguinte mude uma coisa só: os
 derivados no corpo do componente no
-React com RxJS, o *reducer* que alimenta um *store* no Solid com
-mensagem e o mesmo *reducer* no `scan`, no React e no Solid. A forma
-recomendada é a que a documentação mostra, como o `useReducer`, cujo
-lugar na sequência dos passos foi o que se escolheu. O par é deste
-trabalho.
+React com RxJS, o *reducer* que alimenta um *store* sem `reconcile` no
+Solid com mensagem e o mesmo *reducer* no `scan`, no React e no Solid.
+A forma recomendada é a que a documentação mostra, como o
+`useReducer`, cujo lugar na sequência dos passos foi o que se
+escolheu. O par é deste trabalho.
 _Avoid_: "controle" sozinho (colide com o controle de interface, o fluxo
 de controle e a inversão de controle); controle artificial (a API é real,
 e o artificial é a escolha); forma artificial; forma realista e forma
