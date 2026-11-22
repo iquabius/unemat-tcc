@@ -6,13 +6,14 @@ caracteres do código, com que o Código fica mais baixo.
 
     bin/largura-do-par.py [--de 20] [--ate 76] [--passo 1] [--todas] [CAPITULO.tex ...]
 
-Sem capítulo, lê os texto/latex/*.tex exportados. Compila, no LuaLaTeX e
-com o preâmbulo do texto/latex/tcc.tex, cada par (o ladoalado do
+Sem capítulo, procura os pares em todo texto/latex/*.tex. Compila, no
+LuaLaTeX e com o preâmbulo do texto/latex/tcc.tex, cada par (o ladoalado do
 texto/latex/src_code.sty) com a coluna (a) em cada largura da faixa e
 com as colunas iguais, mede a altura do bloco numa caixa e imprime, por
 par, a largura natural de cada coluna (a da maior linha), a altura com
 as colunas iguais, a com a largura que o par já tem, quando ela cabe e
-não passa do teto da faixa, e as larguras da menor altura, em sequências
+não passa do TETO_DA_FAIXA (o maior --ate), mesmo fora da
+faixa pedida, e as larguras da menor altura, em sequências
 de larguras vizinhas na faixa medida. A largura que não deixa espaço à
 coluna (b) (o \\ladoalado@larguras do src_code.sty), também com o vão
 largo que o par ganharia no PDF do latexdiff se a (b) fosse uma listagem
@@ -25,7 +26,7 @@ larguras a medida perde. O par vem
 pelo rótulo do Código, o #+NAME do bloco ladoalado, onde o :largura vai
 (readme.org, "Duas listagens lado a lado"); sem ele, pelo rótulo da
 coluna (a); sem os dois, pelo capítulo e pela ordem dele. Com --todas,
-imprime também a altura de cada largura medida.
+imprime também a altura de cada largura da coluna (a) medida.
 
 A menor altura não é sempre a melhor escolha: a coluna estreitada além
 da largura natural pode partir as linhas dela nos pontos de quebra do
