@@ -374,7 +374,7 @@
    largo, no par cuja (b) é uma listagem que o filtro pinta.
 
    O =bin/largura-do-par.py= sugere o valor: compila cada par dos
-   =texto/latex/*.tex= com a coluna (a) em
+   =texto/latex/*.tex=, ou dos capítulos dados, com a coluna (a) em
    várias larguras (de 20 a 76 caracteres, de 1 em 1, ou a faixa de
    =--de=, =--ate= e =--passo=, com o =--ate= até 200) e imprime, por
    par, as larguras com a menor altura, em sequências de larguras
