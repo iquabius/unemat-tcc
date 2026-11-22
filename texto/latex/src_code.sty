@@ -252,9 +252,12 @@
   \immediate\write\@mainaux{\string\providecommand\string\ladoalado@marcado[2]{}}%
   \fi}
 % As larguras do par: #1, os algarismos dos números; #2, os caracteres
-% da coluna (a), ou vazio para as colunas iguais. O ladoalado as usa, e
-% o bin/largura-do-par.py, para saber antes de medir se a (b) cabe; fora
-% do ladoalado, o vão é o estreito.
+% da coluna (a), ou vazio para as colunas iguais. O ladoalado as usa, o
+% \ladoalado@dofiltro, ao refazê-las com a marca, e o
+% bin/largura-do-par.py, para saber antes de medir se a (b) cabe; o vão
+% é o largo só com o \ladoalado@largotrue, que os três ligam: o
+% ladoalado no par marcado, o \ladoalado@dofiltro num grupo e o script
+% antes de conferir a (b).
 \newcommand{\ladoalado@larguras}[2]{%
   % Os números dois pontos abaixo do tamanho do código (\codigo@tamanho).
   \settowidth{\@tempdima}{\codigo@tamanho\ttfamily\numerodalinhatamanho 0}%
