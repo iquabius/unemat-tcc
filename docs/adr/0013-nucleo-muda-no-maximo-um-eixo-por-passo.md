@@ -12,8 +12,9 @@ sequencial no entorno, que sai primeiro no corte.
 Critérios:
 
 - cada passo muda no máximo um modo de um eixo; o que muda além disso se
-  declara, e um passo de controle o separa onde houver outra tecnologia na
-  mesma célula, para a diferença ter uma causa;
+  declara, e um passo de controle, onde houver outra tecnologia na
+  mesma célula, separa o que a tecnologia muda do que o modelo de
+  programação muda;
 - o conjunto lido atravessa o espectro nos dois eixos, do imperativo nos
   dois ao declarativo nos dois, sem depender do que sai primeiro no corte;
 - as mesmas tecnologias nas cinco interfaces na primeira e na segunda

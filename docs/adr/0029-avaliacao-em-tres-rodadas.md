@@ -12,8 +12,8 @@ Critérios:
 
 - cada rodada parte do código da anterior, e cada passo do núcleo muda
   no máximo um modo de um eixo, com o que muda além disso declarado e, onde
-  houver outra tecnologia na mesma célula, separado por um passo de
-  controle, para que a diferença tenha uma causa;
+  houver outra tecnologia na mesma célula, um passo de controle que
+  separe o que a tecnologia muda do que o modelo de programação muda;
 - a primeira rodada mede a propagação, e não as bibliotecas;
 - o código cresce à vista, com a mesma mudança, fixada antes da
   análise, em cada tecnologia;
