@@ -251,18 +251,19 @@ _Avoid_: gestão de estado; gerência de estado; propagação (é o eixo do
 modelo de programação)
 
 **Rodada**:
-Uma das três etapas da avaliação, cada uma mais estreita que a anterior,
-chamadas pelo ordinal: a primeira, a segunda e a terceira rodada. A
-primeira responde à pergunta de pesquisa, a P1; a segunda, à P1.1; a
-terceira, à P1.2 (ADR 0014). Os rótulos ficam para as perguntas, e o
-ordinal, para as rodadas, em todo lugar. A primeira constrói as cinco
+Uma das três etapas da avaliação, cada uma mais estreita que a
+anterior, chamadas pelo ordinal (a primeira, a segunda e a terceira
+rodada), que respondem, nessa ordem, à pergunta de pesquisa, a P1, e
+às subperguntas P1.1 e P1.2 (ADR 0014). A primeira constrói as cinco
 interfaces no núcleo e compara a propagação; a segunda muda o
 comportamento, com funcionalidades e requisitos de combinação de fluxos de
 eventos acrescentados a cada interface; a terceira refatora o Login e o Placar
 ao Vivo na versão anterior à mudança comparada, a última da
 segunda, um modo por passo, até o declarativo nos dois eixos, e cada
 coluna nova faz a mudança comparada na notação dela (ADRs 0029 e 0050).
-_Avoid_: vertente (até 2026-10-30, a refatoração da terceira rodada para
+_Avoid_: o rótulo da pergunta para a rodada, em qualquer lugar (os
+rótulos ficam para as perguntas, e o ordinal, para as rodadas);
+vertente (até 2026-10-30, a refatoração da terceira rodada para
 a biblioteca do ecossistema, que foi aos trabalhos futuros); fase (é do
 roteiro); iteração (é do *snowballing*); rodada para
 a passada da revisão do texto ou o ciclo de busca da revisão
