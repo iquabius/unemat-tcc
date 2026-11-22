@@ -89,9 +89,9 @@ Documentação: lit.dev.
 ## Solid (atribuição × granular)
 
 A partir do React: o componente executa uma vez; o estado em
-`createSignal`, lido chamando (`contador()`); o derivado numa função que
+`createSignal`, lido chamando (`n()`); o derivado numa função que
 lê o *signal* ou num `createMemo`, porque uma constante (`const dobro =
-contador() * 2`) nunca atualiza (`docs/paradigma-modelo-e-notacao.md`,
+n() * 2`) nunca atualiza (`docs/paradigma-modelo-e-notacao.md`,
 seção "As tecnologias por modelo de programação"); as expressões do JSX
 que leem *signals* se atualizam sozinhas, e as *props* não se
 desestruturam, para não perder a leitura; a limpeza no `onCleanup`; o
