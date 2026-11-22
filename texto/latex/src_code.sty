@@ -13,8 +13,17 @@
 % ele, o minted para com "Pygments style ... was not found".
 \usemintedstyle{github-light-high-contrast}
 
+% O tamanho do código, num lugar só: o fontsize do \setminted (abaixo) e
+% as medidas do par lado a lado, que contam os algarismos dos números e
+% os caracteres da coluna (a), o leem daqui, e o bin/largura-do-par.py
+% também. Trocá-lo é trocar esta definição; um \setminted com outro
+% fontsize, depois deste, ou o fontsize nas opções de um minted só
+% deixariam as medidas do par no tamanho daqui.
+\newcommand{\codigo@tamanho}{\footnotesize}
+
 % Os números das linhas na fonte do código, dois pontos menores que ele
-% (8pt no \footnotesize, 6,88pt reais na escala de 0,86), no cinza mais
+% (8pt no \footnotesize de hoje do \codigo@tamanho, acima, 6,88pt reais
+% na escala de 0,86), no cinza mais
 % claro que ainda passa de 4,5:1 contra o branco da margem (WCAG 2.2,
 % 1.4.3), o mesmo das listagens do latexdiff
 % (bin/listagem-no-latexdiff.py): o texto cita a linha pelo número, e o
@@ -96,7 +105,7 @@
   framerule=0pt, % o \DIFlst@bordalado do bin/listagem-no-latexdiff.py, pelo \codigo@semlados, e o \ladoalado@moldura
   rulecolor=bordadocodigo,
   %baselinestretch=1.2,
-  fontsize=\footnotesize, % scriptsize, footnotesize, small
+  fontsize=\codigo@tamanho,
   linenos,
   % O vão entre o sinal (ou a coluna vazia dele) e a beira de fora da
   % borda; com a folga do fundo, o código começa 5pt depois do sinal
@@ -161,8 +170,9 @@
 % números de antes e nos de depois. Ela o pede pelo \ladoalado@dofiltro,
 % que marca o par no .aux, e o par marcado sai largo na passada seguinte;
 % nesse par, as colunas iguais ficam mais estreitas que no PDF sem o
-% latexdiff (com o :largura, só a (b)), e a linha longa pode quebrar em
-% outro ponto. O rótulo opcional da
+% latexdiff (com o :largura, só a (b)), salvo quando os d algarismos do
+% #1 chegam a 2m+2, com m os da marca, que conta também os números de
+% antes; e a linha longa pode quebrar em outro ponto. O rótulo opcional da
 % coluna leva o \ref ao "N(a)" do Código, e as âncoras das linhas, ao
 % \listagemalvo.
 %
@@ -179,8 +189,8 @@
 \newlength{\ladoalado@colb}
 % A folga do fundo (bgcolorpadding) e a borda dos lados (framerule) do
 % \setminted, dos dois lados: o que a coluna tem além do código. A borda
-% dos lados é zero, e o +0pt fica na soma só para seguir o framerule se
-% ele mudar.
+% dos lados é zero, e o +0pt fica na soma para lembrar quem mudar o
+% framerule de trocá-lo aqui também.
 \newlength{\ladoalado@moldura}
 \setlength{\ladoalado@moldura}{\dimexpr2\dimexpr3pt+0pt\relax\relax}
 \newcounter{colunadecodigo}
@@ -242,13 +252,15 @@
   \immediate\write\@mainaux{\string\providecommand\string\ladoalado@marcado[2]{}}%
   \fi}
 % As larguras do par: #1, os algarismos dos números; #2, os caracteres
-% da coluna (a), ou vazio para as colunas iguais. O ladoalado as usa, e
-% o bin/largura-do-par.py, para saber antes de medir se a (b) cabe; fora
-% do ladoalado, o vão é o estreito.
+% da coluna (a), ou vazio para as colunas iguais. O ladoalado as usa, o
+% \ladoalado@dofiltro, ao refazê-las com a marca, e o
+% bin/largura-do-par.py, para saber antes de medir se a (b) cabe; o vão
+% é o largo só com o \ladoalado@largotrue, que os três ligam: o
+% ladoalado no par marcado, o \ladoalado@dofiltro num grupo e o script
+% antes de conferir a (b).
 \newcommand{\ladoalado@larguras}[2]{%
-  % Os números dois pontos abaixo do fontsize do \setminted
-  % (\footnotesize).
-  \settowidth{\@tempdima}{\footnotesize\ttfamily\numerodalinhatamanho 0}%
+  % Os números dois pontos abaixo do tamanho do código (\codigo@tamanho).
+  \settowidth{\@tempdima}{\codigo@tamanho\ttfamily\numerodalinhatamanho 0}%
   % Os números da listagem do filtro com os algarismos do #1, com o
   % numbersep do \setminted e o respiro: na margem da coluna (a), onde a
   % aba da troca de largura do bin/par-no-latexdiff.py começa, com o vão
@@ -264,7 +276,7 @@
     % de uma (b) de 9); valem sem a marca, no bin/largura-do-par.py.
     \@ifundefined{ladoalado@largo@\theladoalado}%
       {\setlength{\@tempdimb}{\dimexpr\@tempdima*#1\relax}}%
-      {\settowidth{\@tempdimb}{\footnotesize\ttfamily\numerodalinhatamanho
+      {\settowidth{\@tempdimb}{\codigo@tamanho\ttfamily\numerodalinhatamanho
         \csname ladoalado@largo@\theladoalado\endcsname}}%
     \setlength{\ladoalado@vao}{\dimexpr2\@tempdimb+2\@tempdima+2pt+6pt\relax}%
   \else
@@ -275,7 +287,7 @@
     \setlength{\ladoalado@cola}{\dimexpr(\linewidth-\ladoalado@vao)/2\relax}%
     \setlength{\ladoalado@colb}{\ladoalado@cola}%
   \else
-    \settowidth{\@tempdima}{\footnotesize\ttfamily 0}%
+    \settowidth{\@tempdima}{\codigo@tamanho\ttfamily 0}%
     \setlength{\ladoalado@cola}{\dimexpr\@tempdima*#2+\ladoalado@moldura\relax}%
     \setlength{\ladoalado@colb}{\dimexpr\linewidth-\ladoalado@vao-\ladoalado@cola\relax}%
   \fi}
