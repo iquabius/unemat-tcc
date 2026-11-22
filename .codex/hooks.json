@@ -8,6 +8,11 @@
             "type": "command",
             "command": "python3 \"$(git rev-parse --show-toplevel)/bin/notas-antes-do-git.py\" || true",
             "timeout": 10
+          },
+          {
+            "type": "command",
+            "command": "python3 \"$(git rev-parse --show-toplevel)/bin/conferir-commit.py\"",
+            "timeout": 10
           }
         ]
       }

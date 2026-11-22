@@ -3,9 +3,9 @@
 # SPDX-License-Identifier: MIT
 """Confere o git commit do agente antes de ele rodar (hook PreToolUse).
 
-O Claude Code chama este script antes de cada comando do Bash e do
-terminal do app (mcp__terminal__run_in_terminal), pelo
-.claude/settings.json, com o JSON do hook na entrada padrão. O git
+O Codex Desktop e o Claude Code chamam este script antes do Bash;
+o Claude também o chama no terminal do app (mcp__terminal__run_in_terminal).
+Os dois passam o JSON do hook na entrada padrão. O git
 commit do agente neste repositório, ou numa worktree dele, e o git merge
 com a mensagem no comando (-m, -F), que cria o commit da mesclagem, são
 recusados quando:
@@ -721,6 +721,26 @@ def eh_a_skill(nome):
     return nome == "mensagem-de-commit" or str(nome).endswith(":mensagem-de-commit")
 
 
+LEITURA_NO_CODEX = "cat ~/.agents/skills/mensagem-de-commit/SKILL.md"
+
+
+def leu_skill_codex(item):
+    """O executor do Desktop registrou a leitura bem-sucedida do SKILL.md."""
+    if item.get("type") != "CommandExecution" or item.get("exit_code") != 0:
+        return False
+    for parte in item.get("parsed_cmd") or []:
+        if isinstance(parte, dict) and parte.get("type") == "read":
+            caminho = parte.get("path")
+            if isinstance(caminho, str) and Path(caminho).parts[-2:] == (
+                    "mensagem-de-commit", "SKILL.md"):
+                return True
+    # O Desktop também classifica como unknown o cat com ~ do próprio lembrete.
+    argv = item.get("command")
+    return (item.get("status") == "completed" and isinstance(argv, list) and len(argv) == 3
+            and argv[0] in ("bash", "/bin/bash", "/usr/bin/bash") and argv[1] in ("-c", "-lc")
+            and argv[2] == LEITURA_NO_CODEX)
+
+
 def skill_carregada(dados):
     """True se a skill mensagem-de-commit está no contexto: carregada desde a
     última compactação, ou reanexada por ela (o anexo invoked_skills que o
@@ -732,7 +752,7 @@ def skill_carregada(dados):
     if not isinstance(caminho, str) or not caminho:
         return None
     caminho = Path(caminho)
-    if dados.get("agent_id"):
+    if dados.get("agent_id") and not dados.get("turn_id"):
         subagentes = caminho.with_suffix("") / "subagents"
         nome = f"agent-{dados['agent_id']}.jsonl"
         caminho = subagentes / nome
@@ -749,6 +769,16 @@ def skill_carregada(dados):
         except ValueError:
             continue
         if not isinstance(e, dict):
+            continue
+        if e.get("type") == "compacted":
+            carregada = False
+            continue
+        if e.get("type") == "event_msg":
+            evento = e.get("payload")
+            if isinstance(evento, dict) and evento.get("type") == "item_completed":
+                item = evento.get("item")
+                if isinstance(item, dict) and leu_skill_codex(item):
+                    carregada = True
             continue
         if e.get("type") == "system" and e.get("subtype") == "compact_boundary":
             carregada = False
@@ -778,8 +808,9 @@ def skill_carregada(dados):
     return carregada
 
 
-LEMBRETE = """\
-Carregue a skill mensagem-de-commit (ferramenta Skill) e reveja o commit
+LEMBRETE = f"""\
+Carregue a skill mensagem-de-commit (Skill no Claude; no Codex, leia-a
+com {LEITURA_NO_CODEX}) e reveja o commit
 pelos critérios do eixo História da revisao-rigorosa antes de commitar:
 - uma mudança lógica por commit; mover, renomear ou reformatar vai num
   commit próprio, antes da mudança de lógica;

@@ -1134,6 +1134,43 @@ class Procedencia(Base):
         self.assertIn(f"{self.RUIM_NOVA}: sem a cópia", razao)
 
 
+class SkillNoCodex(Base):
+    def test_cat_do_lembrete_quando_o_desktop_o_classifica_como_unknown(self):
+        leitura = "cat ~/.agents/skills/mensagem-de-commit/SKILL.md"
+        self.assertIn(leitura, cc.LEMBRETE)
+        for cmd, status, codigo, leu in [(leitura, "completed", 0, True),
+                                          (leitura, "failed", 1, False),
+                                          (f"echo '{leitura}'", "completed", 0, False),
+                                          (f"false && {leitura}", "failed", 1, False),
+                                          (f"true || {leitura}", "completed", 0, False)]:
+            with self.subTest(cmd=cmd, status=status):
+                self.transcript([{"type": "event_msg", "payload": {"type": "item_completed",
+                    "item": {"type": "CommandExecution", "status": status, "exit_code": codigo,
+                             "command": ["/usr/bin/bash", "-lc", cmd],
+                             "parsed_cmd": [{"type": "unknown", "cmd": cmd}]}}}])
+                razao = self.conferir(f"git commit -F - <<'EOF'\n{BOA}EOF\n", turn_id="t")
+                if leu:
+                    self.assertIsNone(razao)
+                else:
+                    self.assertIn(cc.LEMBRETE, razao)
+
+    def leitura(self, nome="mensagem-de-commit", codigo=0):
+        return {"type": "event_msg", "payload": {"type": "item_completed", "item": {
+            "type": "CommandExecution", "exit_code": codigo, "parsed_cmd": [
+                {"type": "read", "path": f"/skills/{nome}/SKILL.md"}]}}}
+
+    def test_leitura_desde_a_compactacao(self):
+        for eventos, presente in [([self.leitura()], True),
+                                  ([self.leitura("adr")], False),
+                                  ([self.leitura(codigo=1)], False),
+                                  ([self.leitura(), {"type": "compacted"}], False),
+                                  ([{"type": "compacted"}, self.leitura()], True)]:
+            with self.subTest(eventos=eventos):
+                self.transcript(eventos)
+                self.assertEqual(cc.skill_carregada(
+                    {"turn_id": "t", "transcript_path": str(self.caminho)}), presente)
+
+
 class SkillComMensagemIlegivel(Base):
     def test_mensagem_ilegivel_ainda_pede_a_skill(self):
         self.transcript([skill("adr")])
