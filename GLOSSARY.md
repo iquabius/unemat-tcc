@@ -162,17 +162,16 @@ _Avoid_: desenho (confunde-se com o desenho da tela); projeto (o projeto de
 pesquisa é o documento de 2017)
 
 **Passo de controle, forma de controle e forma recomendada**:
-Os controles existem para que a diferença tenha uma causa só (decisão
-do autor de 2026-11-07). O passo de controle é uma tecnologia a mais na
-mesma célula: hoje, só o do Lit ao React (ADR 0013). A forma de
-controle é uma forma escrita que a documentação da tecnologia não
-mostra, escolhida para que os passos que chegam a ela e saem dela
-mudem uma coisa só: os derivados no corpo do componente no React com
-RxJS, o *reducer* que alimenta um *store* sem `reconcile` no Solid com
-mensagem e o mesmo *reducer* no `scan`, no React e no Solid.
-A forma recomendada é a que a documentação mostra, como o
-`useReducer`, cujo lugar na sequência dos passos foi o que se
-escolheu. O par é deste trabalho.
+O passo de controle é a passagem a uma tecnologia a mais na mesma
+célula, que separa o que a tecnologia muda do que o modelo de
+programação muda, sem prometer uma causa única; no núcleo, só o do Lit
+ao React (ADR 0013). A forma de controle é uma forma escrita que a
+documentação da tecnologia não mostra, escolhida para que os passos que
+chegam a ela e saem dela mudem uma coisa só: os derivados no corpo do
+componente no React com RxJS, o *reducer* que alimenta um *store* sem
+`reconcile` no Solid com mensagem e o mesmo *reducer* no `scan`, no
+React e no Solid. A forma recomendada é a que a documentação mostra,
+como o `useReducer`; o par é deste trabalho.
 _Avoid_: "controle" sozinho (colide com o controle de interface, o fluxo
 de controle e a inversão de controle); controle artificial (a API é real,
 e o artificial é a escolha); forma artificial; forma realista e forma
