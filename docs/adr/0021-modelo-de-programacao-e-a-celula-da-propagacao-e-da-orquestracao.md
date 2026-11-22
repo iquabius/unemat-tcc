@@ -87,25 +87,28 @@ do contraste nos dois passos do Web Component ao React (ADR 0013): a
 diferença com o sinal num dos dois eixos que aparece no passo ao Lit e
 fica no React vai ao modelo de programação; a que aparece só no passo
 do Lit ao React, à tecnologia; a que aparece no passo ao Lit e some ou
-se inverte no React, a nenhum dos dois, e o texto diz por quê. O lugar
-do sinal mostra onde a causa está escrita, e a discordância entre o
-lugar e o contraste se declara.
-O contraste não separa as mudanças de um mesmo passo, e a regra acima
-não diz, no passo ao Lit, a qual delas vai a diferença. Esse passo
-muda também a montagem das partes repetidas, e o código do React a
-mantém; o lugar do sinal a separa da propagação, o que o texto declara
-nas limitações (decisão do autor em 2026-11-20). Na Planilha, a cópia
-do estado no código do Lit, onde o do Web Component altera no lugar,
-vai à propagação e conta para o modelo pelo contraste, porque o React
-também copia: alterar os mapas no lugar não agenda a atualização do
-Lit, e, sem a cópia, a atualização se pediria no código, com o
-`requestUpdate()`, como na propagação manual. O sinal fica no código
-que altera o estado, o lugar da orquestração, cujo modo não muda no
-passo, e a discordância entre o lugar e a causa se declara (decisão do
-autor de 2026-11-21, que revê em parte a de 2026-11-20). Só o sinal
-dos dois eixos conta para o modelo; o de montagem ou de modelo de
-componente leva uma marca na
-célula da tabela-síntese (ADR 0017). Kiss (2014, p. 56) diz caso a
+se inverte no React, a nenhum dos dois, e o texto diz por quê. O
+contraste não separa as mudanças de um mesmo passo, e o passo ao Lit
+muda, além da propagação, a montagem das partes repetidas, que o código
+do React mantém. Para onde vai a diferença de cada mudança dos dois
+passos:
+
+| Mudança do passo | Lugar do sinal | Para onde vai |
+|---|---|---|
+| a propagação, no passo ao Lit | o derivado e a tela | o modelo de programação, pelo contraste |
+| a montagem das partes repetidas, no passo ao Lit: o `.map` no lugar do laço de `createElement` | o *template* | a montagem, com marca na célula, o que o texto declara nas limitações (decisões do autor de 2026-11-20 e 2026-11-21) |
+| a cópia do estado, na Planilha, no passo ao Lit, onde o Web Component altera no lugar | o código que altera o estado, o lugar da orquestração, cujo modo não muda no passo | a propagação, que conta para o modelo pelo contraste, porque o React também copia; a discordância entre o lugar e a causa se declara (decisão do autor de 2026-11-21, que revê em parte a de 2026-11-20) |
+| a montagem e o modelo de componente, no passo do Lit ao React | o JSX e a função | a tecnologia, com marca na célula |
+
+A cópia vai à propagação porque alterar os mapas no lugar não agenda a
+atualização do Lit, e, sem a cópia, a atualização se pediria no código,
+com o `requestUpdate()`, como na propagação manual. Só o sinal dos dois
+eixos conta para o modelo; o de montagem ou de modelo de componente
+leva uma marca na célula da tabela-síntese (ADR 0017). O contraste
+separa o que vai ao modelo do que vai à tecnologia, e o lugar do sinal
+não o decide; no passo ao Lit, o lugar só separa a montagem das partes
+repetidas da propagação, e a discordância entre o lugar e a causa se
+declara. Kiss (2014, p. 56) diz caso a
 caso o que pesou, o *toolkit*, a linguagem ou o paradigma, e no quinto
 caso a parte do *layout* pesou pela linguagem e pelo paradigma: a parte
 do código não decide a causa sozinha, e por isso, onde houver os dois
