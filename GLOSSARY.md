@@ -530,9 +530,8 @@ critérios, independentes: o modo de coordenar evento, estado e tela, que dá
 o modelo de programação, o que se compara (cada coluna da tabela-síntese é
 uma categoria, e não um artefato); e o controle entre a aplicação e o
 código reutilizado, que dá biblioteca, *framework* ou *toolkit* (Fayad e
-Schmidt, 1997), com que a documentação classifica o produto. Essas
-palavras classificam a tecnologia, e não a nomeiam: o nome é React ou
-Solid.
+Schmidt, 1997), com que a documentação classifica o produto, sem nomeá-lo:
+o nome é React ou Solid.
 _Avoid_: nomear para a categoria (o nome é o da tecnologia, ou o que o
 trabalho dá a cada modelo de programação: "atribuição × manual" é o nome
 de uma categoria); rotular para a categoria ou para o
