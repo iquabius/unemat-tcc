@@ -1218,7 +1218,7 @@ trabalhos relacionados.
 
   #+CAPTION: O cronômetro do Código\nbsp{}\ref{code:cronometro-callbacks} adaptado à orquestração por atribuição e à sequencial, com o Effect: depois do Zerar, a contagem segue o ritmo do =setInterval= na [[(linha-atribuicao-intervalo)]] e recomeça do clique na [[(linha-effect-race)]].
   #+NAME: code:cronometros-orquestracao
-  #+ATTR_LATEX: :fonte "adaptado de \textcite[p.~2]{meyerovich2009}." :largura 23
+  #+ATTR_LATEX: :fonte "adaptado de \textcite[p.~2]{meyerovich2009}." :largura 28
   #+begin_ladoalado
   #+NAME: code:cronometro-atribuicao
   #+ATTR_LATEX: :coluna "Atribuição"

@@ -14,3 +14,12 @@ overrides:
   - files: ./precos-map.ts
     options:
       printWidth: 48
+  # cronometro-sequencial-effect.ts (Código cronometros-orquestracao,
+  # coluna (b) do par da atribuição e da sequencial): com o :largura 28 na
+  # coluna (a), a (b) cabe uns 54 caracteres, e em 80 colunas o PDF
+  # partiria com a seta as linhas de 71, 58 e 55. Em 54 colunas, o
+  # Prettier as parte nos pontos da sintaxe, e a maior linha que sobra tem
+  # 52 (decisão do autor de 2026-11-22).
+  - files: ./cronometro-sequencial-effect.ts
+    options:
+      printWidth: 54
