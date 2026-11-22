@@ -69,8 +69,8 @@ no texto pelo sinal escrito (ADR 0021).
 
 O Web Component fica como o extremo controlado, a plataforma sem
 biblioteca, e não como o representante do mercado: o jQuery, na mesma
-célula, teve 55.886.526 downloads de 2026-09-30 a 2026-10-29, mas não tem
-modelo de componente, e o passo dele ao Lit mudaria a propagação e o
+célula, teve 62.033.370 downloads de 2026-09-30 a 2026-10-29, mas não
+tem modelo de componente, e o passo dele ao Lit mudaria a propagação e o
 modelo de componente juntos; o texto o cita no delineamento. O passo do
 Web Component ao Lit muda também parte da montagem, o que o texto
 declara, e o ADR 0021 diz como a análise separa as mudanças desse
@@ -94,9 +94,9 @@ manual, e o Lit com Effect é uma forma rara (decisão do autor).
 Em vez de: a cadeia Web Component com jsx-dom e Effect → Web Component
 com jsx-dom → React com classes → React (cadeia C, guardada em tcc-uzy0);
 é a única em que cada passo muda uma coisa só, sem a montagem, mas o
-jsx-dom teve 72.066 downloads de 2026-09-30 a 2026-10-29, e a documentação
-do React lista o `Component` em "Legacy React APIs" e não o recomenda em
-código novo (falha o último).
+jsx-dom teve 81.111 downloads de 2026-09-30 a 2026-10-29, e a
+documentação do React lista o `Component` em "Legacy React APIs" e não
+o recomenda em código novo (falha o último).
 Em vez de: o React com classes como passo de controle a mais, entre o
 Lit e o React (proposta do autor em 2026-11-06); separaria a montagem
 do *template* ao JSX da passagem da classe à função, mas a documentação
@@ -112,8 +112,8 @@ passo ao Lit, sem isolar nada (falha o primeiro).
 Em vez de: o Web Component com Effection (4.2.0) na célula sequencial, a
 recomendação do agente em 2026-11-06; é uma biblioteca de concorrência
 estruturada e efeitos, com a espera escrita como `yield*`, mas teve
-68.080 downloads de 2026-09-30 a 2026-10-29, contra 204.640.395 do `effect` (decisão do
-autor).
+74.910 downloads de 2026-09-30 a 2026-10-29, contra 225.217.937 do
+`effect` (decisão do autor).
 Em vez de: o React com Effect na célula sequencial, no lugar do Web
 Component com Effect ou como sétimo passo, a partir do React ou do
 Solid (proposta de 2026-11-08); a coluna da re-renderização teria os
@@ -131,7 +131,7 @@ o último critério; decisões do autor). O Effect no React e no Solid
 vai aos trabalhos futuros da conclusão, como estudo das bibliotecas
 (tcc-iitg).
 Em vez de: o redux-saga na linha sequencial; é o representante popular
-(5.610.681 downloads de 2026-09-30 a 2026-10-29), mas o passo traz o
+(6.344.445 downloads de 2026-09-30 a 2026-10-29), mas o passo traz o
 *store* do Redux junto, e a saga põe em sequência os efeitos, com o estado
 ainda alterado por mensagem (falha o primeiro).
 Em vez de: a cadeia de pares de 2026-10-25, Web Component → Web Component
@@ -183,10 +183,11 @@ e a ressalva vai ao delineamento; a atribuição pelos passos supõe que
 eles se somam, o que o quadrado testa só nas duas interfaces da
 terceira rodada.
 
-Fontes: downloads na API do npm (2026-09-30 a 2026-10-29); a documentação
+Fontes: downloads na API do npm (2026-09-30 a 2026-10-29, relidos em
+2026-11-21); a documentação
 do Effection e do redux-saga, lida em 2026-10-31; a documentação e o
-`dist/` do `effect` 4.1.2 e a documentação do React, "Legacy React APIs",
-lidos em 2026-11-06; a referência da API do Effect v4 e o código do
+`dist/` do `effect` 4.1.2, lidos em 2026-11-06, e a documentação do
+React, "Legacy React APIs", lida em 2026-11-06 e relida em 2026-11-21; a referência da API do Effect v4 e o código do
 `effect`, do `@effect/atom-react` e do `@effect/atom-solid` 4.1.2,
 lidos em 2026-11-08; os tipos do `solid-js` 1.9.15;
 `tmp/pesquisas/2026-10-29-celulas-dos-eixos/levantamento.md` (fora do
