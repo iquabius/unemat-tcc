@@ -505,16 +505,14 @@ plataforma (é o domínio dela, na linguagem dela)
 O que uma implementação usa para escrever a interface no navegador: a
 plataforma e as bibliotecas em que se escreve um dos eixos do modelo de
 programação, tomadas juntas, como o Web Component (só a plataforma) e o
-React; fora da web, as Views, o Compose, o Swing e o JavaFX. A biblioteca
-de um passo não troca a tecnologia: o React com RxJS é o React, e o Web
-Component com Effect é o Web Component (decisão do autor em 2026-11-04;
-o Effect entrou no lugar do Effection em 2026-11-06). Em cada uma, um ou
-mais modelos de programação se escrevem numa notação própria: no React, a orquestração se escreve por atribuição
-(`useState`) ou por mensagem (`useReducer`) sem biblioteca a mais, e a
-implementação se nomeia então também pelo modo ("o React com
-`useReducer`"). A documentação classifica cada peça como biblioteca,
-*framework*, *toolkit* ou plataforma, e o texto usa essas categorias só
-para descrevê-la.
+React, e fora da web, as Views, o Compose, o Swing e o JavaFX; a
+biblioteca de um passo não a troca, e o React com RxJS é o React, e o Web
+Component com Effect, o Web Component (decisão do autor em 2026-11-04).
+Em cada uma, um ou mais modelos de programação se escrevem numa notação
+própria, e a implementação se nomeia então também pelo modo ("o React com
+`useReducer`", a orquestração por mensagem sem biblioteca a mais); a
+documentação classifica cada peça como biblioteca, *framework*, *toolkit*
+ou plataforma, e o texto usa essas categorias só para descrevê-la.
 _Avoid_: biblioteca, *framework* ou *toolkit* como nome genérico (o
 React se diz "library", o Solid, "framework", e o *framework* do React é
 o Next.js, *full-stack*); *stack* e pilha (anglicismo; pilha é a
@@ -523,7 +521,8 @@ e "torna possível um modelo de programação" (até 2026-11-04), porque
 quem o torna possível é o modelo de computação;
 variante
 (as do Android são tecnologias como as da web); tecnologia nativa (no
-Android, nativa é a interface do sistema, e as duas são)
+Android, nativa é a interface do sistema, e as duas são); Effection
+(trocado pelo Effect em 2026-11-06)
 
 **Categoria**:
 A classe em que se põe uma tecnologia por um critério. O trabalho usa dois
