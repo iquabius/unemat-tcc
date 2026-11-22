@@ -81,11 +81,12 @@ por DC diz em que balde está o sinal: a orquestração, a propagação, a
 montagem da tela ou o modelo de componente (decisão do autor em
 2026-11-06). Entre o modelo de programação e a tecnologia, a causa sai
 do contraste nos dois passos do Web Component ao React (ADR 0013): a
-diferença que aparece no passo ao Lit e fica no React vai ao modelo de
-programação; a que aparece só no passo do Lit ao React, à tecnologia;
-a que aparece no passo ao Lit e some ou se inverte no React, a nenhum
-dos dois, e o texto diz por quê. O lugar do sinal mostra onde a causa
-está escrita, e a discordância entre o lugar e o contraste se declara.
+diferença com o sinal num dos dois eixos que aparece no passo ao Lit e
+fica no React vai ao modelo de programação; a que aparece só no passo
+do Lit ao React, à tecnologia; a que aparece no passo ao Lit e some ou
+se inverte no React, a nenhum dos dois, e o texto diz por quê. O lugar
+do sinal mostra onde a causa está escrita, e a discordância entre o
+lugar e o contraste se declara.
 O contraste não separa as mudanças de um mesmo passo, e a regra acima
 não diz, no passo ao Lit, a qual delas vai a diferença. Esse passo
 muda também a montagem das partes repetidas, e o código do React a
@@ -101,11 +102,14 @@ passo, e a discordância entre o lugar e a causa se declara (decisão do
 autor de 2026-11-21, que revê em parte a de 2026-11-20). Só o sinal
 dos dois eixos conta para o modelo; o de montagem ou de modelo de
 componente leva uma marca na
-célula da tabela-síntese (ADR 0017). Kiss (2014, p. 56) diz caso a caso o que
-pesou, o *toolkit*, a linguagem ou o paradigma, e no quinto caso a parte
-do *layout* pesou pela linguagem e pelo paradigma: a parte do código não
-decide a causa sozinha. "Paradigma" fica para PF, PR e POO, e
-"reativo", para os termos das fontes revisadas por pares e das dissertações, como a PR.
+célula da tabela-síntese (ADR 0017). Kiss (2014, p. 56) diz caso a
+caso o que pesou, o *toolkit*, a linguagem ou o paradigma, e no quinto
+caso a parte do *layout* pesou pela linguagem e pelo paradigma: a parte
+do código não decide a causa sozinha, e por isso, onde houver os dois
+passos, a causa entre o modelo e a tecnologia sai do contraste, e o
+lugar diz onde está o sinal. "Paradigma" fica para PF, PR e POO,
+e "reativo", para os termos das fontes revisadas por pares e das
+dissertações, como a PR.
 O programa que responde às ações do usuário se chama aplicação
 interativa, e não reativa, pela PR e pelas linguagens síncronas: nelas,
 reativo é o programa que mantém a interação no ritmo do ambiente

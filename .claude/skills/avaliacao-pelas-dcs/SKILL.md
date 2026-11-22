@@ -187,8 +187,9 @@ Entrada: a interface e a rodada. Saída: `plano.md` (modelo em
    ele está (a orquestração, a propagação, a montagem da tela ou o
    modelo de componente) é o lugar do sinal, e o contraste
    nos dois passos do Web Component ao React decide a causa. A diferença
-   que aparece no passo ao Lit e fica no React vai ao modelo de
-   programação; a que aparece só no passo do Lit ao React, à tecnologia;
+   com o sinal num dos dois eixos que aparece no passo ao Lit e fica no
+   React vai ao modelo de programação; a que aparece só no passo do Lit
+   ao React, à tecnologia;
    a que aparece no passo ao Lit e some ou se inverte no React, a nenhum
    dos dois, e a análise diz por quê. No passo ao Lit, o contraste não
    separa a propagação da montagem das partes repetidas, porque o React

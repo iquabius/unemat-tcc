@@ -32,8 +32,9 @@ da implementação, não o exemplo.
    programs are dominated by the toolkit" (Kiss 2014, p. 56). Diga em
    que balde está o sinal, a orquestração, a propagação, a montagem da
    tela ou o modelo de componente, e tire a causa do contraste nos dois
-   passos, do Web Component ao Lit e do Lit ao React: o que aparece no
-   primeiro e fica no React é do modelo de programação; o que aparece só
+   passos, do Web Component ao Lit e do Lit ao React: o que tem o sinal
+   num dos dois eixos, aparece no primeiro e fica no React é do modelo
+   de programação; o que aparece só
    no segundo, da tecnologia; o que aparece no primeiro e some ou se
    inverte no React, de nenhum dos dois. O balde é o lugar do sinal, e
    não decide a causa: Kiss diz caso a caso o que pesou, e a
