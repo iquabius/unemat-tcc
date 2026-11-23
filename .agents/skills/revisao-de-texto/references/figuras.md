@@ -138,7 +138,7 @@ do trabalho (seção "O protótipo"); 1 cm = 28,45 pt.
     o texto branco a 14,5:1, e a do entorno leva uma lavanda pálida, o
     índigo clareado, #DAD5EE (`corentorno`), com o texto preto a 14,7:1 e
     a borda preta a 75%. O entorno é opcional no delineamento e pode
-    entrar ou não no texto: desde 83f8e745 ("Tira o entorno do núcleo do
+    entrar ou não no texto: desde 0bfde938 ("Tira o entorno do núcleo do
     texto"), está fora dele, e o `texto/latex/tcc.tex` não tem a
     `corentorno`; as regras do entorno, aqui e na regra 13, valem para
     quando ele entrar (decisão do autor de 2026-11-16). O canto imperativo nos dois eixos leva um azul

@@ -9,7 +9,7 @@ tom forte e o que saiu fica definido, no forte do vermelho. O
 comentário, com um \\newglossaryentry, uma chave ou uma description dentro,
 não conta, nem a mudança só nele, mas o % no fim da linha, que junta as
 duas linhas no TeX, conta, e o \\% escapado não é comentário. O caso real
-é o ae022215, com quatro descrições mudadas. Sem a
+é o acf67caf, com quatro descrições mudadas. Sem a
 linha do \\loadglsentries{glossario}, a saída é a entrada; sem o glossário
 novo, com uma chave sem par ou com o tipo do glossário, também, com um
 aviso. A compilação do glossário marcado está no test_latexdiff_tcc.py.
@@ -244,12 +244,12 @@ def do_git(ref):
 
 
 class CasoReal(unittest.TestCase):
-    """O ae022215 muda a descrição de quatro verbetes do glossário."""
+    """O acf67caf muda a descrição de quatro verbetes do glossário."""
 
     def test_marca_so_os_quatro_verbetes(self):
-        velho, novo = do_git("ae022215^"), do_git("ae022215")
+        velho, novo = do_git("acf67caf^"), do_git("acf67caf")
         if velho is None or novo is None:
-            self.skipTest("sem o ae022215 no repositório")
+            self.skipTest("sem o acf67caf no repositório")
         saida = glossario.marcar(velho, novo)
         marcados = re.findall(r"\\newglossaryentry\{([^}]*)\}[^\n]*\n"
                               r"[^\n]*\n  description=\{\\DIFglsdel", saida)
