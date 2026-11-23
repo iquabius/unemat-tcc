@@ -36,10 +36,13 @@ uma rodada edita o =spec.md= direto (=interfaces-graficas/AGENTS.md=).
 
 * Teste
 
-  O =conformidade.test.ts= percorre a especificação: cada =it= tem o nome
-  de um cenário do =spec.md=, e =npm run conferir-especificacao= confere
-  a ligação. O teste troca os temporizadores e o =Date.now= da página,
-  antes dos scripts dela, por um relógio falso, que começa às 10:00:00
+  O =conformidade.test.ts= passa a base ao =emCadaImplementacao= de
+  =conformidade/tela.ts=, que junta a ela os módulos de =cenarios/=
+  pelas mudanças no nome da pasta: cada =it= tem o nome de um cenário da
+  especificação composta em =openspec/specs/placar-ao-vivo/versoes/=, e
+  =npm run conferir-especificacao= confere a ligação. O teste troca os
+  temporizadores e o =Date.now= da página, antes dos scripts dela, por
+  um relógio falso, que começa às 10:00:00
   UTC de 2026-10-12 e só anda quando ele manda, e por isso não espera os
   lotes; roda com =npm run conformidade -- placar-ao-vivo=. As cenas das
   capturas ficam em =cenas.mts= e =cenas/=, e os módulos de teste em

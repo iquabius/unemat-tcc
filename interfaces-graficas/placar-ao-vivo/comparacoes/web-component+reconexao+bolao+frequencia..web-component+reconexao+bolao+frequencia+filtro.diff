@@ -10,7 +10,7 @@ index 96ba8df..0c81474 100644
    "type": "module",
    "description": "Placar ao Vivo em Web Component (DOM puro, classe e callbacks)",
 diff --git a/web-component+reconexao+bolao+frequencia/src/main.ts b/web-component+reconexao+bolao+frequencia+filtro/src/main.ts
-index e2cab6f..f7bba41 100644
+index e2cab6f..3c2efd9 100644
 --- a/web-component+reconexao+bolao+frequencia/src/main.ts
 +++ b/web-component+reconexao+bolao+frequencia+filtro/src/main.ts
 @@ -1,4 +1,5 @@
@@ -19,11 +19,12 @@ index e2cab6f..f7bba41 100644
    FREQUENCIAS,
    JOGOS,
    MENSAGENS,
-@@ -12,10 +13,12 @@ import {
+@@ -12,10 +13,13 @@ import {
    golsNovos,
    noPalpite,
    pedirFrequencia,
-+  pedirJogos,
++  buscarJogos,
++  foiCancelado,
    pontosDoBolao,
    totalDoBolao,
 -  vizinho,
@@ -33,7 +34,7 @@ index e2cab6f..f7bba41 100644
    type Lote,
  } from "../../../dominio";
  import { hospedar } from "../../../../pagina";
-@@ -25,6 +28,8 @@ const modelo = /* HTML */ `
+@@ -25,6 +29,8 @@ const modelo = /* HTML */ `
    <section class="painel">
      <p class="situacao" role="status"></p>
      <p class="atualizacao"></p>
@@ -42,18 +43,20 @@ index e2cab6f..f7bba41 100644
      <table>
        <thead>
          <tr>
-@@ -105,6 +110,10 @@ class PainelDePlacares extends HTMLElement {
+@@ -105,6 +111,12 @@ class PainelDePlacares extends HTMLElement {
    private palpites: Record<string, Gols> = Object.fromEntries(
      JOGOS.map((jogo) => [jogo.codigo, { ...jogo.palpite }]),
    );
 +  // Os jogos do resultado do filtro, todos na abertura, sem pedido, e a
-+  // espera da busca agendada, que uma edição nova e a saída cancelam.
++  // espera da busca agendada e o pedido em andamento, que uma edição nova
++  // e a saída cancelam.
 +  private jogos: readonly Jogo[] = JOGOS;
 +  private esperaDoFiltro?: ReturnType<typeof setTimeout>;
++  private pedidoDoFiltro?: AbortController;
  
    connectedCallback() {
      pedirFrequencia(1);
-@@ -166,6 +175,8 @@ class PainelDePlacares extends HTMLElement {
+@@ -166,6 +178,8 @@ class PainelDePlacares extends HTMLElement {
      frequencia.addEventListener("change", () =>
        pedirFrequencia(Number(frequencia.value)),
      );
@@ -62,21 +65,33 @@ index e2cab6f..f7bba41 100644
      this.pausa.addEventListener("click", () => this.alternarPausa());
      this.anterior.addEventListener("click", () => this.andar(-1));
      this.proximo.addEventListener("click", () => this.andar(1));
-@@ -178,10 +189,34 @@ class PainelDePlacares extends HTMLElement {
+@@ -178,10 +192,46 @@ class PainelDePlacares extends HTMLElement {
    // Sem isto, o servidor continua enviando lotes, e o relógio continua
    // batendo, para um painel fora da página.
    disconnectedCallback() {
 +    clearTimeout(this.esperaDoFiltro);
++    this.pedidoDoFiltro?.abort();
      this.conexao?.close();
      this.pararRelogio?.();
    }
  
-+  // Só a última edição pede os jogos, ESPERA_FILTRO_MS depois dela.
++  // Só a última edição pede os jogos, ESPERA_FILTRO_MS depois dela, e só
++  // a resposta do último pedido chega à tela.
 +  private filtrar(time: string) {
 +    clearTimeout(this.esperaDoFiltro);
++    this.pedidoDoFiltro?.abort();
 +    this.esperaDoFiltro = setTimeout(() => {
-+      this.jogos = pedirJogos(time);
-+      this.mostrarFiltro();
++      const pedido = new AbortController();
++      this.pedidoDoFiltro = pedido;
++      buscarJogos(time, pedido.signal).then(
++        (jogos) => {
++          this.jogos = jogos;
++          this.mostrarFiltro();
++        },
++        (erro) => {
++          if (!foiCancelado(erro)) throw erro;
++        },
++      );
 +    }, ESPERA_FILTRO_MS);
 +  }
 +
@@ -97,7 +112,7 @@ index e2cab6f..f7bba41 100644
    // Uma linha por jogo, com o código, os dois campos do palpite e os
    // pontos, e o total no fim.
    private montarBolao() {
-@@ -290,14 +325,15 @@ class PainelDePlacares extends HTMLElement {
+@@ -290,14 +340,15 @@ class PainelDePlacares extends HTMLElement {
      this.mostrarBolao();
    }
  
@@ -116,7 +131,7 @@ index e2cab6f..f7bba41 100644
      this.mostrarDetalhe();
    }
  
-@@ -306,11 +342,12 @@ class PainelDePlacares extends HTMLElement {
+@@ -306,11 +357,12 @@ class PainelDePlacares extends HTMLElement {
    private andar(passo: -1 | 1) {
      const [botao, outro] =
        passo < 0 ? [this.anterior, this.proximo] : [this.proximo, this.anterior];

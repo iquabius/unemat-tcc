@@ -880,7 +880,7 @@ e todas passam.
 Com `--por-pasta`, em qualquer posição entre os filtros (`npm run
 conformidade -- --por-pasta placar-ao-vivo`), o comando imprime no fim
 uma linha por pasta escolhida, com os cenários aprovados e os da
-especificação dela, como `placar-ao-vivo/react+filtro: 43 de 43`, e,
+especificação dela, como `placar-ao-vivo/react+filtro: 45 de 45`, e,
 com problema, em quantos cenários apareceu cada motivo, como `37 de 38,
 1 falhou`, numa ordem fixa. A linha conta cenários, e não execuções: o
 cenário que roda duas vezes não conta como aprovado, e a falha de uma

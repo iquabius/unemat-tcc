@@ -13,7 +13,8 @@ import {
   formatarTempo,
   golsNovos,
   noPalpite,
-  pedirJogos,
+  buscarJogos,
+  foiCancelado,
   vizinhoVisivel,
   type Jogo,
   type Lote,
@@ -32,11 +33,12 @@ function PainelDePlacares() {
   // ao jogo, e não à posição da linha.
   const [selecionado, setSelecionado] = createSignal<string>();
   // Os jogos do resultado do filtro, todos na abertura, sem pedido, e a
-  // espera da busca agendada, que uma edição nova e a saída cancelam: a
-  // tela não a mostra, e o componente executa uma vez só, e por isso ela
-  // fica numa variável, fora dos signals.
+  // espera da busca agendada e o pedido em andamento, que uma edição nova e
+  // a saída cancelam: a tela não os mostra, e o componente executa uma vez
+  // só, e por isso eles ficam em variáveis, fora dos signals.
   const [jogos, setJogos] = createSignal<readonly Jogo[]>(JOGOS);
   let esperaDoFiltro: ReturnType<typeof setTimeout> | undefined;
+  let pedidoDoFiltro: AbortController | undefined;
   // Os botões que o tratador do outro chama, para passar o foco.
   let anterior!: HTMLButtonElement;
   let proximo!: HTMLButtonElement;
@@ -58,8 +60,12 @@ function PainelDePlacares() {
   // onCleanup o para só quando o painel sai da tela.
   onCleanup(iniciarRelogio(() => setAgora(Date.now())));
 
-  // A busca agendada não sai depois de o painel sair da tela.
-  onCleanup(() => clearTimeout(esperaDoFiltro));
+  // A busca agendada não sai, e o pedido em andamento se aborta, depois de
+  // o painel sair da tela.
+  onCleanup(() => {
+    clearTimeout(esperaDoFiltro);
+    pedidoDoFiltro?.abort();
+  });
 
   // O Enter e o Espaço com o foco na linha a selecionam como o clique; o
   // preventDefault() impede o Espaço de rolar a página.
@@ -69,15 +75,25 @@ function PainelDePlacares() {
     setSelecionado(codigo);
   }
 
-  // Só a última edição pede os jogos, ESPERA_FILTRO_MS depois dela, e a
-  // seleção que sai do resultado se limpa.
+  // Só a última edição pede os jogos, ESPERA_FILTRO_MS depois dela, só a
+  // resposta do último pedido chega à tela, e a seleção que sai do
+  // resultado se limpa.
   function filtrar(time: string) {
     clearTimeout(esperaDoFiltro);
+    pedidoDoFiltro?.abort();
     esperaDoFiltro = setTimeout(() => {
-      const resultado = pedirJogos(time);
-      setJogos(resultado);
-      if (!resultado.some((jogo) => jogo.codigo === selecionado()))
-        setSelecionado(undefined);
+      const pedido = new AbortController();
+      pedidoDoFiltro = pedido;
+      buscarJogos(time, pedido.signal).then(
+        (resultado) => {
+          setJogos(resultado);
+          if (!resultado.some((jogo) => jogo.codigo === selecionado()))
+            setSelecionado(undefined);
+        },
+        (erro) => {
+          if (!foiCancelado(erro)) throw erro;
+        },
+      );
     }, ESPERA_FILTRO_MS);
   }
 

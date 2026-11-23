@@ -348,15 +348,50 @@ async function receberFrequencia(pedido: Request) {
 }
 
 export const ESPERA_FILTRO_MS = 300;
+export const LATENCIA_FILTRO_MS = 500;
+// Os pedidos de jogos recebidos e os que ainda esperam a resposta.
 let pedidosDeJogos = 0;
-Object.assign(globalThis, { contarPedidosDeJogos: () => pedidosDeJogos });
+let pedidosDeJogosAbertos = 0;
+Object.assign(globalThis, {
+  contarPedidosDeJogos: () => pedidosDeJogos,
+  contarPedidosDeJogosAbertos: () => pedidosDeJogosAbertos,
+});
 
-export function pedirJogos(time: string): readonly Jogo[] {
+/**
+ * Servidor simulado, com a forma de uma chamada fetch: devolve uma Promise
+ * com os jogos do time, que se resolve depois de LATENCIA_FILTRO_MS, e
+ * aceita um AbortSignal, que a rejeita com um AbortError.
+ */
+export function buscarJogos(
+  time: string,
+  sinal: AbortSignal,
+): Promise<readonly Jogo[]> {
   pedidosDeJogos++;
-  const busca = time.trim().toUpperCase();
-  return JOGOS.filter(({ codigo }) =>
-    codigo.split(" × ").some((sigla) => sigla.includes(busca)),
-  );
+  pedidosDeJogosAbertos++;
+  return new Promise((resolve, reject) => {
+    const cancelar = () => {
+      pedidosDeJogosAbertos--;
+      clearTimeout(resposta);
+      reject(new DOMException("Pedido cancelado", "AbortError"));
+    };
+    const resposta = setTimeout(() => {
+      pedidosDeJogosAbertos--;
+      sinal.removeEventListener("abort", cancelar);
+      const busca = time.trim().toUpperCase();
+      resolve(
+        JOGOS.filter(({ codigo }) =>
+          codigo.split(" × ").some((sigla) => sigla.includes(busca)),
+        ),
+      );
+    }, LATENCIA_FILTRO_MS);
+    if (sinal.aborted) cancelar();
+    else sinal.addEventListener("abort", cancelar, { once: true });
+  });
+}
+
+/** Diferencia o cancelamento (esperado) de uma falha de verdade. */
+export function foiCancelado(erro: unknown): boolean {
+  return erro instanceof DOMException && erro.name === "AbortError";
 }
 
 export function vizinhoVisivel(

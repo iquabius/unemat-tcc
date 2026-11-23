@@ -14,7 +14,8 @@ import {
   formatarTempo,
   golsNovos,
   noPalpite,
-  pedirJogos,
+  buscarJogos,
+  foiCancelado,
   vizinhoVisivel,
   type Jogo,
   type Lote,
@@ -40,10 +41,11 @@ class PainelDePlacares extends LitElement {
   private conexao?: EventSource;
   private pararRelogio?: () => void;
   // Os jogos do resultado do filtro, todos na abertura, sem pedido, que a
-  // tela mostra, e a espera da busca agendada, que uma edição nova e a
-  // saída cancelam e que a tela não mostra.
+  // tela mostra, e a espera da busca agendada e o pedido em andamento, que
+  // uma edição nova e a saída cancelam e que a tela não mostra.
   @state() private jogos: readonly Jogo[] = JOGOS;
   private esperaDoFiltro?: ReturnType<typeof setTimeout>;
+  private pedidoDoFiltro?: AbortController;
 
   // Os botões que o tratador do outro chama, para passar o foco.
   @query(".anterior") private anterior!: HTMLButtonElement;
@@ -65,6 +67,7 @@ class PainelDePlacares extends LitElement {
   override disconnectedCallback() {
     super.disconnectedCallback();
     clearTimeout(this.esperaDoFiltro);
+    this.pedidoDoFiltro?.abort();
     this.conexao?.close();
     this.pararRelogio?.();
   }
@@ -92,14 +95,25 @@ class PainelDePlacares extends LitElement {
     this.chegada = Date.now();
   }
 
-  // Só a última edição pede os jogos, ESPERA_FILTRO_MS depois dela, e a
-  // seleção que sai do resultado se limpa.
+  // Só a última edição pede os jogos, ESPERA_FILTRO_MS depois dela, só a
+  // resposta do último pedido chega à tela, e a seleção que sai do
+  // resultado se limpa.
   private filtrar(time: string) {
     clearTimeout(this.esperaDoFiltro);
+    this.pedidoDoFiltro?.abort();
     this.esperaDoFiltro = setTimeout(() => {
-      this.jogos = pedirJogos(time);
-      if (!this.jogos.some((jogo) => jogo.codigo === this.selecionado))
-        this.selecionado = undefined;
+      const pedido = new AbortController();
+      this.pedidoDoFiltro = pedido;
+      buscarJogos(time, pedido.signal).then(
+        (jogos) => {
+          this.jogos = jogos;
+          if (!this.jogos.some((jogo) => jogo.codigo === this.selecionado))
+            this.selecionado = undefined;
+        },
+        (erro) => {
+          if (!foiCancelado(erro)) throw erro;
+        },
+      );
     }, ESPERA_FILTRO_MS);
   }
 

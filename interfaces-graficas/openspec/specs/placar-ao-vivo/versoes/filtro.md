@@ -1,6 +1,6 @@
 ### Requirement: Filtro de jogos por time
 
-O campo Time deve pedir ao servidor os jogos cuja sigla contém a busca, sem distinguir caixa nem espaços nas pontas, 300 ms após a última edição. Uma nova edição e a saída cancelam o pedido anterior. Campo vazio mostra todos. A seleção que sai é limpa, a navegação percorre só os resultados e os lotes continuam atualizando a lista. Sem resultado, mostra “Nenhum jogo encontrado.”.
+O campo Time deve pedir ao servidor os jogos cuja sigla contém a busca, sem distinguir caixa nem espaços nas pontas, 300 ms após a última edição, e o servidor responde em 500 ms. Uma nova edição e a saída cancelam a espera e o pedido em andamento, e a tabela anterior fica até a resposta. Campo vazio mostra todos. A seleção que sai é limpa, a navegação percorre só os resultados e os lotes continuam atualizando a lista. Sem resultado, mostra “Nenhum jogo encontrado.”.
 
 #### Scenario: sair cancela a busca pendente
 
@@ -9,10 +9,22 @@ O campo Time deve pedir ao servidor os jogos cuja sigla contém a busca, sem dis
 - **QUANDO** o painel sai da tela
 - **ENTÃO** o servidor simulado não recebe o pedido agendado
 
-#### Scenario: só a última busca chega à tela após 300 ms
+#### Scenario: sair cancela o pedido em andamento
+
+- **DADO** um filtro digitado há 300 ms, com o pedido à espera da resposta
+- **QUANDO** o painel sai da tela
+- **ENTÃO** nenhum pedido fica aberto
+
+#### Scenario: a edição nova cancela o pedido em andamento
+
+- **DADO** a busca FLA digitada há 300 ms, com o pedido à espera da resposta
+- **QUANDO** o usuário troca a busca por GRE
+- **ENTÃO** nenhum pedido fica aberto, a resposta de FLA não chega à tela, e as quatro linhas ficam até 800 ms após a edição, quando a tabela mostra só GRE × INT
+
+#### Scenario: só a última busca chega à tela
 
 - **QUANDO** o usuário digita FLA e, 200 ms depois, GRE
-- **ENTÃO** a tabela anterior permanece até 300 ms após a última edição, então mostra só GRE × INT
+- **ENTÃO** só um pedido sai, 300 ms após a última edição, e a tabela anterior permanece até a resposta, 500 ms depois, quando mostra só GRE × INT
 
 #### Scenario: o filtro limpa a seleção de um jogo que saiu
 
@@ -26,5 +38,5 @@ O campo Time deve pedir ao servidor os jogos cuja sigla contém a busca, sem dis
 
 #### Scenario: o jogo filtrado continua recebendo placares
 
-- **QUANDO** o usuário filtra FLA e chega um novo lote
-- **ENTÃO** a única linha é FLA × PAL e seu placar muda
+- **QUANDO** o usuário digita " fla ", no minuto 0 do FLA × PAL, e chega o lote do minuto 2
+- **ENTÃO** a única linha é FLA × PAL e seu placar passa de 0 × 0 a 1 × 0

@@ -144,3 +144,15 @@ antes do commit.
   fontes estão em [[file:../solid/README.org][../solid/README.org]],
   seção "Mudança: os rótulos da pausa saem do domínio". Conformidade
   desta pasta: 43 de 43, e as capturas ficaram iguais às versionadas.
+
+* Mudança: o pedido em andamento se cancela
+
+  Em 2026-11-22, as mesmas quatro edições da pasta sobre a frequência:
+  o =buscarJogos(time, pedido.signal)= no lugar do =pedirJogos(time)=, com o
+  =AbortController= do pedido em andamento na variável
+  =pedidoDoFiltro=, abortado na edição nova e no =onCleanup=. A
+  receita, o que se fez, as fontes e o defeito de propósito, feito
+  nesta pasta, estão em
+  [[file:../solid+reconexao+bolao+frequencia+filtro/README.org][../solid+reconexao+bolao+frequencia+filtro/README.org]],
+  seção "Mudança: o pedido em andamento se cancela". Conformidade desta
+  pasta: 45 de 45, e as capturas ficaram iguais às versionadas.

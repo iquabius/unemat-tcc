@@ -229,3 +229,158 @@ parênteses, o =tsc= e a conformidade (49 cenários) logo depois.
   [[file:../react+reconexao+bolao/README.org][../react+reconexao+bolao/README.org]],
   seção "Mudança: o total do bolão sai do domínio". Conformidade desta
   pasta: 49 de 49, e as capturas ficaram iguais às versionadas.
+
+* Mudança: o pedido em andamento se cancela
+
+  Em 2026-11-22, a mesma mudança do Web Component sobre a frequência:
+  o filtro não tinha pedido em andamento que se pudesse cancelar, e o
+  domínio ganhou o =buscarJogos=, que responde 500 ms
+  depois do pedido, e o =foiCancelado=. O porquê e as decisões do autor
+  estão em
+  [[file:../web-component+reconexao+bolao+frequencia+filtro/README.org][../web-component+reconexao+bolao+frequencia+filtro/README.org]],
+  seção "Mudança: o pedido em andamento se cancela".
+
+** Receita, escrita antes da primeira tecnologia
+
+   A mesma nas oito pastas do filtro, na ordem da receita do filtro
+   (Web Component, React, Solid e Lit, primeiro sobre a frequência e
+   depois sobre a primeira rodada), e copiada só no registro sobre a
+   frequência de cada tecnologia, como este; o da primeira rodada
+   aponta para ele. Objetivo: o pedido sai pelo
+   =buscarJogos(time, pedido.signal)=, com um =AbortController= novo a cada
+   pedido; a edição nova do campo e a saída da tela abortam o pedido em
+   andamento, além de cancelar a espera; só a resposta do pedido que
+   não se abortou troca os jogos do resultado, e a rejeição do
+   cancelamento (=foiCancelado=) não chega à tela.
+
+   Cenários que a conferem, no requisito "Filtro de jogos por time":
+   "sair cancela o pedido em andamento", "a edição nova cancela o
+   pedido em andamento" e "só a última busca chega à tela", este com o
+   nome sem o "após 300 ms" da receita do filtro, que a resposta
+   tornou falso. Os outros do filtro e das mudanças anteriores não
+   podem quebrar.
+
+   Passos: trocar =pedirJogos= por =buscarJogos= e =foiCancelado= no
+   =import=; guardar o controlador do pedido em andamento ao lado da
+   espera; na edição, abortá-lo antes de agendar a espera nova, e,
+   quando ela vence, criar o controlador, pedir e trocar os jogos na
+   resposta; abortá-lo também na saída.
+
+** O que se fez
+
+   As quatro edições, todas em =src/main.tsx=, feitas em sequência, com
+   o =tsc= da construção e o =npm run conformidade= só depois da
+   última:
+
+   1. No =import=, =buscarJogos,= e =foiCancelado,= no lugar de
+      =pedirJogos,=. Mudança.
+   2. =const pedidoDoFiltro = useRef<AbortController>(undefined);=,
+      logo depois de =esperaDoFiltro=, e o comentário acima, que passa
+      a dizer o pedido em andamento e os dois refs. Mudança.
+   3. A limpeza do efeito sem dependências, que só chamava o
+      =clearTimeout(esperaDoFiltro.current)=, passa a um corpo com ele e
+      o =pedidoDoFiltro.current?.abort();=, e o comentário diz o pedido
+      abortado. Mudança; o Prettier quebra o =useEffect= em várias
+      linhas.
+   4. No =filtrar(time: string)=, o =pedidoDoFiltro.current?.abort();=
+      antes do =setTimeout=, e, dentro dele, o =new AbortController()=
+      guardado no ref e o =buscarJogos(time, pedido.signal).then(...)=,
+      que leva para a resposta o =setJogos= e o =setSelecionado= que
+      vinham depois do =pedirJogos(time)=; o Prettier quebra o ternário
+      do =setSelecionado=, que ficou mais fundo. Mudança.
+
+   As mesmas quatro, com as mesmas linhas, na pasta sobre a primeira
+   rodada. Conformidade desta pasta: 51 de 51; as capturas ficaram
+   iguais às versionadas.
+
+** A ordem forçada e a avaliação progressiva
+
+   A edição 1 tira o =pedirJogos= do =import=, que o =filtrar= ainda
+   chama até a edição 4: entre as duas, a construção falharia pelo nome
+   que falta, e o teste não rodaria com o código incompleto (não se
+   rodou o =tsc= entre as edições, só depois da última). A edição 2 vem
+   antes da 3 e da 4, que usam o controlador; a 3 e a 4 podem trocar
+   de lugar. Pôr no =import= o =buscarJogos= e o =foiCancelado= antes
+   da 4 e tirar o =pedirJogos= só depois dela deixaria a construção de
+   pé a cada passo.
+
+   Desvio da receita: os passos dela deixam a saída por último, e as
+   edições fazem a saída na 3, antes do =filtrar= da 4, na ordem em que
+   os dois aparecem em =src/main.tsx=. A troca não muda o resultado,
+   porque nenhuma das duas depende da outra, e a receita fica como foi
+   escrita.
+
+** O que li antes de editar
+
+   - O =filtrar=, o ref =esperaDoFiltro= e o =useEffect= sem
+     dependências que limpava a espera, em =src/main.tsx=.
+   - O =buscarJogos= e o =foiCancelado= do =dominio.ts= e os cenários
+     novos de =cenarios/filtro.ts=, escritos no commit da
+     especificação.
+   - O registro do Web Component sobre a frequência, com a receita, e
+     as páginas do react.dev da seção Fontes.
+
+** Repetições
+
+   O =abort()= do controlador se escreve duas vezes, no =filtrar= e na
+   limpeza do efeito, ao lado do =clearTimeout= que já se repetia nos
+   dois lugares; e as quatro edições se repetem, iguais, nas duas
+   pastas do React.
+
+** Decisões e APIs
+
+   - O controlador fica num ref, como a espera: a tela não o mostra, e
+     o react.dev põe num ref o que não entra na saída visual (abaixo).
+     A forma do =useRef<AbortController>(undefined)= é a sobrecarga
+     =useRef<T>(initialValue: T | undefined)= de
+     =@types/react/index.d.ts:1768= (React 19.3.0, =@types/react=
+     19.3.0). O =AbortController= é o de
+     =typescript/lib/lib.dom.d.ts:3352= (TypeScript 6.0.3), como no
+     Web Component.
+   - O pedido sai do tratador da edição, e não de um efeito que
+     dependa da busca: a orquestração do filtro já estava no
+     =filtrar=, e a mudança só lhe acrescenta o pedido cancelável.
+   - O =abort()=, e não a bandeira =ignore= que o react.dev chama de o
+     jeito mais confiável contra a corrida: a página a prefere porque
+     outros passos assíncronos podem vir depois do =fetch=, e aqui a
+     resposta é a própria Promise do =buscarJogos=, que o =abort()=
+     rejeita antes de resolver. O ADR 0029 pede o pedido cancelado, e
+     não só a resposta ignorada.
+
+** Fontes
+
+   A licença do react.dev está na seção de fontes de
+   [[file:../react/README.org][../react/README.org]]; as do MDN valem
+   pela remissão ao registro do Web Component, acima.
+
+   - react.dev, "useRef", seção "Referencing a value with a ref",
+     [[https://react.dev/reference/react/useRef#referencing-a-value-with-a-ref]],
+     lida em 2026-11-22 na fonte do =reactjs/react.dev=: mudar um ref
+     não faz a tela de novo, e o ref serve para guardar o que não afeta
+     a saída visual, como o id de um intervalo. Valida o
+     =pedidoDoFiltro= num ref.
+   - react.dev, "Synchronizing with Effects", seção "Fetching data" e o
+     desafio "Fix fetching inside an Effect",
+     [[https://react.dev/learn/synchronizing-with-effects#fetching-data]],
+     lida no mesmo dia: a limpeza de um efeito que busca dados deve
+     abortar o pedido ou ignorar o resultado, e o =AbortController=
+     cancela o pedido que não serve mais, com a bandeira =ignore=
+     recomendada quando outros passos assíncronos vêm depois. A página
+     trata do efeito que faz a busca; aqui a busca sai do tratador, e
+     ela vale por analogia para o =abort()= na limpeza da saída e para
+     a escolha da seção Decisões.
+
+** O que o teste pegou
+
+   Defeito de propósito, na pasta sobre a
+   primeira rodada: sem o =pedidoDoFiltro.current?.abort();= da
+   limpeza do efeito, 44 de 45, com "sair cancela o pedido em
+   andamento" reprovado. Com a linha de volta, os 45 passaram.
+
+** Para o autor confirmar
+
+   - A rejeição que não é cancelamento se relança no tratador da
+     Promise e vira rejeição não tratada, que só aparece no console:
+     o servidor simulado não falha, e nenhum cenário a confere.
+   - O efeito que só limpa na saída, separado do efeito da conexão,
+     como já estava para a espera.
