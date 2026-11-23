@@ -157,7 +157,7 @@ class MarcaEmVariasPaginas(unittest.TestCase):
     ficavam fora do PDF só com as páginas alteradas. O trecho acaba num
     \\clearpage novo, e o \\DIFaddend fica depois dele, no alto da quarta,
     que não mudou e fica de fora, como a capa depois da página dos
-    assuntos no latexdiff v0.12..0b79ebe5."""
+    assuntos no latexdiff v0.12..2d1eb4f2."""
 
     @classmethod
     def setUpClass(cls):

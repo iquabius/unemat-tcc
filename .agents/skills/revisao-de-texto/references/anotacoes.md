@@ -6,7 +6,7 @@ soul na frase a que uma pergunta se refere e a página "Assuntos", que abre
 o PDF antes da capa. Escolha do autor em 2026-10-09, depois de mapear e
 testar as formas abaixo na classe do TCC (pdflatex: a classe carrega
 `inputenc` e `pslatex`); a página passou para antes da capa, com a
-legenda das cores, em 2026-11-03 (be02ecc2). A regra curta está no
+legenda das cores, em 2026-11-03 (05b9c820). A regra curta está no
 `texto/AGENTS.md`; aqui ficam o mapa, os testes e o que conferir no
 PDF.
 
@@ -31,7 +31,7 @@ PDF.
 - Nenhum `\todo` cru no texto: ele sai no laranja padrão do todonotes
   (`orange`), fora do esquema. A nota que
   é só do autor, sem lugar no PDF, vai num `\notaproxima` (a da conclusão,
-  em 2dfb7963).
+  em cc0719c9).
 - A página "Assuntos" fica no `texto/latex/tcc.tex`, antes da `\capa`, e no
   PDF do latexdiff logo depois do resumo da versão. Um parágrafo diz que as
   notas são para o orientador e saem da versão entregue, que as azuis
@@ -39,7 +39,7 @@ PDF.
   uma laranja em `[inline]` servem de amostra; embaixo vem a lista. A
   capa continua na página 1, porque o `titlepage` reinicia o contador.
   A legenda das cores fica só nessa página: a caixa cinza do
-  `\notalegenda`, que abria a introdução, saiu em be02ecc2, e o comando
+  `\notalegenda`, que abria a introdução, saiu em 05b9c820, e o comando
   ficou definido no `texto/latex/tcc.tex` sem uso.
 - Lista de assuntos: o padrão é `nolist`. A primeira nota de cada assunto
   passa `[list,prepend,caption={\textbf{N. Assunto}}]`, com o número e o

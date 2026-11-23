@@ -35,7 +35,7 @@ dela. O RotuloTrocadoNaLegenda é a figura que trocou de rótulo, como a
 listagem do latexdiff ao vivo: no texto apagado, a referência ao rótulo
 que saiu mostra o nome dele, e a ao que continua, o número; fora dele, a
 referência indefinida continua "??", no LuaLaTeX e no pdflatex.
-O EnunciadoDaPerguntaMudado é a P1 reescrita em 626eac41, com
+O EnunciadoDaPerguntaMudado é a P1 reescrita em 90f17217, com
 o \\glspl no enunciado do \\pergunta. O GlossarioMudado é um verbete
 do glossário com outra descrição e outro que saiu junto do uso dele,
 que o bin/glossario-no-latexdiff.py marca no lugar do
@@ -1012,7 +1012,7 @@ def pergunta(enunciado):
 
 
 class EnunciadoDaPerguntaMudado(Latexdiff):
-    """A P1 de b6b6c796 e a de 626eac41, com o \\glspl no enunciado: o
+    """A P1 de 8aadcdfd e a de 90f17217, com o \\glspl no enunciado: o
     \\pergunta apagado ia para o comentário %DIFDELCMD, de onde o \\DELglspl
     saía com a chave do fim, e o LuaLaTeX parava em "Too many }'s".
     Declarado seguro, o \\pergunta velho sai inteiro no \\DIFdel e o novo
