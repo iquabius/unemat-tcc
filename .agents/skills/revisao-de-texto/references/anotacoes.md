@@ -33,7 +33,8 @@ PDF.
   é só do autor, sem lugar no PDF, vai num `\notaproxima` (a da conclusão,
   em cc0719c9).
 - A página "Assuntos" fica no `texto/latex/tcc.tex`, antes da `\capa`, e no
-  PDF do latexdiff logo depois do resumo da versão. Um parágrafo diz que as
+  PDF do latexdiff entre marcos (`bin/gerar-versao.sh`), logo depois do
+  resumo da versão. Um parágrafo diz que as
   notas são para o orientador e saem da versão entregue, que as azuis
   são todas do assunto 1 e como fica o trecho realçado; uma nota azul e
   uma laranja em `[inline]` servem de amostra; embaixo vem a lista. A
