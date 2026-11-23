@@ -5,7 +5,7 @@ rótulo tirado do título inteiro é longo
 (`sec:as-interfaces-e-as-exigencias-de-coordenacao`), difícil de lembrar
 e muda com o título enquanto a seção não tem `CUSTOM_ID`: a 3.1.5 ("A
 avaliação") citava a 2.6 por `sec:dimensoes-cognitivas`, e mudar o
-título da 2.6 quebraria a referência; c4a5ff5f lhe deu um `CUSTOM_ID`
+título da 2.6 quebraria a referência; ce48312b lhe deu um `CUSTOM_ID`
 junto do título novo. Até 2026-10-26, antes do rótulo pelo
 título, o Org sorteava o `\label` de cada título a cada exportação, e
 essas linhas enchiam a saída do `git diff` de cada commit do texto.
@@ -34,7 +34,7 @@ Em vez de: o rótulo pelo título, congelado como `CUSTOM_ID` ao ser
 citado pelo `C-c ]` (decisão de 2026-10-26); não pedia nada escrito à
 mão e deixava sem gaveta o título que ninguém cita, mas o rótulo sai
 tão longo quanto o título (falha o segundo critério) e, na seção sem
-`CUSTOM_ID`, acompanha o título, como o da 2.6 antes de c4a5ff5f (falha
+`CUSTOM_ID`, acompanha o título, como o da 2.6 antes de ce48312b (falha
 o quarto).
 Em vez de: a chave curta só nas seções citadas; seriam menos gavetas,
 mas a seção que ninguém cita fica com o rótulo longo, que muda com o
@@ -52,4 +52,4 @@ capítulo novo precisa entrar na lista, ou volta ao rótulo sorteado.
 
 Fontes: `org-export-new-reference` em `ox.el` e `org-latex--label` em
 `ox-latex.el`, do Org 9.8.7 do Emacs 31.1; `org-ref-ref-label-regexps`
-em `org-ref-ref-links.el`; c4a5ff5f; as tarefas tcc-61a1 e tcc-k9tu.
+em `org-ref-ref-links.el`; ce48312b; as tarefas tcc-61a1 e tcc-k9tu.

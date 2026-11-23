@@ -147,12 +147,12 @@ Um par real, fora do que o núcleo lê: o ADR 0013 registra que o passo do
 imperativo ao granular com a mesma montagem fica sem leitura, e o Web Component
 com *signals* ficou em `fora/` até sair do repositório, em 2026-11-11, por
 decisão do autor de 2026-11-10. O par se
-lê no último commit que o tem, 605d7e7a:
+lê no último commit que o tem, d578d298:
 
 ```sh
 git diff \
-  605d7e7a:interfaces-graficas/contador/nucleo/web-component/src/main.ts \
-  605d7e7a:interfaces-graficas/contador/fora/web-component-signals/src/main.ts
+  d578d298:interfaces-graficas/contador/nucleo/web-component/src/main.ts \
+  d578d298:interfaces-graficas/contador/fora/web-component-signals/src/main.ts
 ```
 
 Saída em 2026-11-06, sem os comentários, que viram `⋮`:

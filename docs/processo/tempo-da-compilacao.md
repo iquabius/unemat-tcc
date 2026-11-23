@@ -12,8 +12,8 @@ escolheu" e "Depois das mudanças"), a worktree nova termina sem
 ensaios em duas passadas do pdflatex, e o PDF da primeira passada do
 latexdiff ao vivo chega uns 16 s antes do da segunda. As medições são
 de 2026-11-18 e de 2026-11-19; as de antes das mudanças, na base
-`ef1487ec` do ramo principal (a edição medida no latexdiff ao vivo do
-checkout principal, contra `31cad80b`), no host de 8 núcleos; os
+`a44440a7` do ramo principal (a edição medida no latexdiff ao vivo do
+checkout principal, contra `0bd05de9`), no host de 8 núcleos; os
 tempos variaram entre as medições e com a carga do host.
 
 ## A primeira compilação numa worktree

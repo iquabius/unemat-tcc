@@ -29,7 +29,7 @@
 - Lido em: =acervo/vanroy2009-paradigms-dummies.pdf=, p. 18-19 do PDF
   (p. 26-27).
 - Observação: a definição do verbete Estado do =GLOSSARY.md= (commit
-  7193deb8), que vem antes do evento, pela escada que o autor decidiu em
+  6e51a6b6), que vem antes do evento, pela escada que o autor decidiu em
   2026-11-15 (decisão 2). A primeira frase do parágrafo, a =descontoDe=
   sem estado, é exemplo do trabalho.
 - Conferido: 2026-11-15.

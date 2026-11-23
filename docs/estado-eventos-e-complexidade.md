@@ -190,7 +190,7 @@ al., 2026, p. 9; Madsen et al., 2017, p. 86:4). Em Edwards (2009,
 p. 926), a quem Bainomugisha et al. (2013, p. 52:2) remetem o nome na
 literatura da PR, é coordenar o estado comum entre *callbacks* que
 disparam numa ordem que muitas vezes não está documentada. O capítulo 2 já separa os
-dois desde o commit af3fe4bf. O aninhamento aparece de seis formas no
+dois desde o commit 68afd10a. O aninhamento aparece de seis formas no
 código, e Leger, Fukuda e Figueroa (2021, Figura 2, p. 965) mostram que
 o problema volta, com outra forma, em cada alternativa que o JavaScript
 ganhou: a mistura de interesses na composição de funções das

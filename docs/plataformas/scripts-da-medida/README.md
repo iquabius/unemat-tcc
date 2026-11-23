@@ -59,7 +59,7 @@ URL (ou o comando do `buscar_literatura.py`), o arquivo gravado, relativo
 ## As medidas
 
 - `2026-10-25/`: 1.400 consultas. Os scripts de então estão no commit
-  b77143d9 ("Guarda no repositório os scripts da medida das
+  06141b52 ("Guarda no repositório os scripts da medida das
   bibliotecas"), com as janelas fixas no código; os eixos `npm_limpa`,
   `devto2`, `repetir` e `repetir_repos` refizeram as consultas que
   voltaram 429, 500 ou 403, e o `trends` direto voltou 429.

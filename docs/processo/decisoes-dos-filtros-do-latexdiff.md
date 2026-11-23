@@ -1,7 +1,7 @@
 # As decisões dos filtros do latexdiff: da saída ou do .tex
 
 Referência. Levantamento de 2026-11-17, sobre o ramo principal em
-`c40adb50` (tarefa tcc-wcfo): das decisões que os filtros de `bin/`
+`3b38fef0` (tarefa tcc-wcfo): das decisões que os filtros de `bin/`
 tiram da saída do latexdiff, quase todas são sobre o que mudou, e só a
 comparação tem esse fato. As que saem do `.tex` velho ou do novo são
 as de conteúdo, o corpo de uma ilustração apagada, e não as de posição:
@@ -14,7 +14,7 @@ O `bin/latexdiff-tcc.sh` copia os `.tex` dos diretórios dos dois lados
 para um diretório temporário, reescreve as cópias (a "Fonte:" das
 listagens e os passos `antes` do `bin/realce-no-latexdiff.py` e do
 `bin/fonte-no-latexdiff.py`) e as passa ao `latexdiff --flatten`, que
-resolve os `\input`. Em `c40adb50`, os filtros depois dele liam só a
+resolve os `\input`. Em `3b38fef0`, os filtros depois dele liam só a
 saída, pela entrada padrão, e nenhum recebia o caminho dos dois `.tex`;
 o `bin/figura-no-latexdiff.py` e o `bin/tabela-no-latexdiff.py`
 recebiam o diretório do novo, para compilar. A exceção era o
@@ -104,7 +104,7 @@ que hoje é o `linhas_novas()` do módulo comum.
 | `par-no-latexdiff.py` (2026-11-19) | o título apagado da coluna, tirado do `%DIFDELCMD <` (`titulo_apagado()`), e o comando que aparece numa linha `%DIF <` do preâmbulo e que o preâmbulo vivo não define (`so_no_velho()`) | sim, pelo `.tex` velho, mas o filtro os lê na saída: o título sai inteiro dela, e o comando de um pacote que só o preâmbulo velho carrega fica sem conferência |
 | `par-no-latexdiff.py` (2026-11-19) | a fonte apagada igual à do par | do `.tex`, pelo `\label`: a da listagem velha no velho, pelo rótulo da coluna, e a do par no novo (seção "O que passou a ler o .tex velho") |
 | `tabela-no-latexdiff.py` | a tabela inteira num bloco acrescentado ou apagado | não: o bloco é da comparação |
-| `tabela-no-latexdiff.py` | o corpo da apagada; em `c40adb50`, com um `%DIFAUXCMD` dentro, ficava no comentário (`restaurar()`), e o que a envolvia (um `\resizebox`, um `\small`) não voltava | a com `%DIFAUXCMD`, sim, pelo `\label` do float (seção "O que passou a ler o .tex velho"); o que a envolvia está no `.tex` velho, mas achá-lo pede ler os argumentos de cada comando como o TeX os lê |
+| `tabela-no-latexdiff.py` | o corpo da apagada; em `3b38fef0`, com um `%DIFAUXCMD` dentro, ficava no comentário (`restaurar()`), e o que a envolvia (um `\resizebox`, um `\small`) não voltava | a com `%DIFAUXCMD`, sim, pelo `\label` do float (seção "O que passou a ler o .tex velho"); o que a envolvia está no `.tex` velho, mas achá-lo pede ler os argumentos de cada comando como o TeX os lê |
 | `figura-no-latexdiff.py` | o par é o bloco apagado seguido do acrescentado, do mesmo FL (`trocas()`, `:772`) | não |
 | `figura-no-latexdiff.py` | o corpo da velha, tirado do comentário (`velha_de()`, `separar()`); o par pelo `\label` de dentro do TikZ e pela semelhança (`alinhar()`, `:604`) | o corpo, sim, pela ordem dos `tikzpicture`; a saída já o devolve inteiro, e o `.tex` não muda o resultado |
 | `glossario-no-latexdiff.py` | a descrição que mudou | já lê os dois `glossario.tex` |
