@@ -253,9 +253,10 @@ modelo de programação)
 **Rodada**:
 Uma das três etapas da avaliação, cada uma mais estreita que a
 anterior, chamadas pelo ordinal (a primeira, a segunda e a terceira
-rodada), que respondem, nessa ordem, à pergunta de pesquisa, a P1, e
-às subperguntas P1.1 e P1.2 (ADR 0014). A primeira constrói as cinco
-interfaces no núcleo e compara a propagação; a segunda muda o
+rodada): a primeira começa a responder à pergunta de pesquisa, a P1,
+pela propagação, e a segunda e a terceira respondem, nessa ordem, às
+subperguntas P1.1 e P1.2 (ADRs 0014 e 0029). A primeira constrói as
+cinco interfaces no núcleo e compara a propagação; a segunda muda o
 comportamento, com funcionalidades e requisitos de combinação de fluxos de
 eventos acrescentados a cada interface; a terceira refatora o Login e o Placar
 ao Vivo na versão anterior à mudança comparada, a última da

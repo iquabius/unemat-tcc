@@ -1,6 +1,6 @@
 # 0029. A avaliação em três rodadas
 
-2026-11-10, revisto em 2026-11-21. A análise que lê cada implementação
+2026-11-10, revisto em 2026-11-24. A análise que lê cada implementação
 num tamanho só não diz se a diferença entre os modelos de programação
 se mantém quando o código cresce ou muda de forma. Interfaces pequenas
 isolam uma escolha de projeto (Green e Blackwell 1998, p. 62), mas a
@@ -26,9 +26,10 @@ Critérios:
 A avaliação se faz em três rodadas, cada uma mais estreita que a
 anterior, em etapas sucessivas como as de Kiss (p. 3), cuja última
 cobre só uma seleção dos casos, com as 14 DCs em cada uma (ADR 0017).
-Cada rodada lê um eixo: a primeira, a propagação; a segunda, o
-crescimento; a terceira, a orquestração (decisão do autor em
-2026-10-31).
+Cada rodada acrescenta um contraste: a primeira, o da propagação, com
+que começa a responder à P1; a segunda, o do código que cresce; a
+terceira, o da orquestração e, num passo, o da propagação dos derivados
+(decisão do autor em 2026-11-24).
 
 A primeira constrói as cinco interfaces (ADR 0002) em quatro tecnologias
 do núcleo, o Web Component, o Lit, o React e o Solid (ADR 0013), 20
@@ -173,6 +174,11 @@ passos na terceira, com o Web Component com RxJS, 15 refatorações; custava
 bem menos, mas o único passo da propagação nas duas primeiras rodadas
 mudava também a montagem e o modelo de componente, com o controle fora do
 núcleo, no Lit do entorno (falha o primeiro).
+Em vez de: "cada rodada lê um eixo" (2026-10-31 a 2026-11-24); dizia
+cada rodada numa palavra, mas o crescimento não é eixo do modelo de
+programação, e a frase deixava de fora a propagação que a terceira
+rodada lê num passo e nas duas leituras sem código novo (omite o
+declarativo nos dois eixos do quarto critério).
 Em vez de: o corte também pelo resultado da leitura, com um critério
 escrito antes dela, em que o Lit pararia se as mudanças dele e as do React
 tocassem os mesmos trechos; pouparia a leitura que nada acrescenta, mas a
