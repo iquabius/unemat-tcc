@@ -12,3 +12,15 @@
   operations (which correspond to methods).” (p. 10)
 - Lido em: =acervo/myers2000-ui-tools.publicada.pdf=, p. 8 do PDF (p. 10).
 - Conferido: 2026-11-21.
+* [[file:../intro.org::Um /toolkit/ costuma reunir][intro: Um toolkit costuma reunir]], p. 7 (o que o toolkit reúne)
+- Frase: “Um /toolkit/ costuma reunir uma biblioteca de componentes
+  interativos, os /widgets/, e uma arquitetura que gerencia o
+  funcionamento das interfaces feitas com eles (Myers; Hudson; Pausch,
+  2000, p. 7).”
+- Trecho: “Toolkits typically provide both a library of interactive
+  components, and an architectural framework to manage the operation of
+  interfaces made up of those components.” (p. 7)
+- Lido em: =acervo/myers2000-ui-tools.publicada.pdf=, p. 5 do PDF (p. 7).
+- Observação: a frase serve à troca do toolkit pelo modelo de programação;
+  “os /widgets/” é glosa do trabalho para os componentes.
+- Conferido: 2026-11-24.

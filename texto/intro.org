@@ -68,6 +68,20 @@ implementação imperativa, mais fácil de depurar [[cite:ramson2024][p. 2]].
   Comparar [[glspl:paradigma]], assim, mostra pouco do que muda entre essas
   [[glspl:tecnologia]].
 
+  Um /toolkit/ costuma reunir uma biblioteca de componentes interativos, os
+  /widgets/, e uma arquitetura que gerencia o funcionamento das interfaces
+  feitas com eles [[cite:myers2000][p. 7]].
+  Naquela comparação, os /widgets/ pesaram, e também recursos que não dependem
+  do [[gls:paradigma]], como as expressões de vínculo e as coleções observáveis
+  [[cite:kiss2014][p. 100]].
+  No mesmo /toolkit/, os fluxos de eventos, no lugar de /callbacks/, deixaram
+  mais explícito e menos propenso a erros o código ligado ao tempo e ao
+  comportamento [[cite:kiss2014][p. 69-70 e 100]].
+  Em troca, o código exigiu mais abstração e ficou um pouco mais prolixo e mais
+  resistente à mudança [[cite:kiss2014][p. 97]].
+  Este trabalho restringe a comparação à [[gls:coordenacao]], e os /widgets/ são
+  os do [[gls:html]] em todas as [[glspl:tecnologia]] comparadas.
+
   Este trabalho compara /[[glspl:modelo-prog]]/ [[cite:vanroy2004][p. xiii]]: na
   programação de interfaces gráficas, um modo de coordenar evento, estado e
   tela.
