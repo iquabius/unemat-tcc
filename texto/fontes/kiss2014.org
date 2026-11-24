@@ -364,9 +364,10 @@
 - Conferido: 2026-10-31; a frase, em 2026-11-10, no PDF, p. 83.
 * [[file:../comparacao.org::A avaliação se faz em três \[\[glspl:rodada\]\]][comparacao: A avaliação se faz em três rodadas]], p. 3
 - Frase: “A avaliação se faz em três rodadas, cada uma mais estreita que
-  a anterior, como as de Kiss (2014, p. 3): a primeira responde à P1, e a
-  segunda e a terceira, à P1.1 e à P1.2.” A ligação de cada rodada a uma
-  pergunta é do trabalho; Kiss sustenta só a sequência de etapas.
+  a anterior, como as de Kiss (2014, p. 3): a primeira começa a responder
+  à P1, e a segunda e a terceira respondem à P1.1 e à P1.2.” A ligação
+  de cada rodada a uma pergunta é do trabalho; Kiss sustenta só a
+  sequência de etapas.
 - Trecho: “Chapter 3 [...] implementations in both Java/JavaFX and
   Scala/ScalaFX of representative case studies are compared [...]. Chapter
   4 [...] the potential additional benefits of FRP are examined by
@@ -374,7 +375,7 @@
   and ReactFX. Afterwards, [...] by providing implementations of a
   selection of the case studies in Elm.” (p. 3)
 - Lido em: =acervo/kiss2014-oo-fp-gui.pdf=, p. 9 do PDF (p. 3).
-- Conferido: 2026-10-13.
+- Conferido: 2026-11-24.
 * [[file:../modelos.org::A avaliação pelas \[\[glspl:dc\]\] é analítica][modelos: A avaliação pelas DCs é analítica]], p. 8
 - Frase: “[...] e Kiss (2014, p. 8) também chama de analítica a abordagem
   por elas.” Até 2026-11-01, na 3.1.5, “a abordagem pelas DCs”; antes, a frase dizia “como a de Kiss (2014, p. 8)”,

@@ -365,11 +365,13 @@
    :END:
 
   A avaliação se faz em três [[glspl:rodada]], cada uma mais estreita que a
-  anterior, como as de [[textcite:kiss2014][p. 3]]: a primeira responde à
-  {{{p1}}}, e a segunda e a terceira, à {{{p11}}} e à {{{p12}}}.
-  Cada [[gls:rodada]] lê um eixo: a primeira, a [[gls:propagacao]]; a segunda, o
-  crescimento do código; a terceira, a [[gls:orquestracao]] (Figura
-  [[ref:fig:interfaces-por-rodada]]).
+  anterior, como as de [[textcite:kiss2014][p. 3]]: a primeira começa a
+  responder à {{{p1}}}, e a segunda e a terceira respondem à {{{p11}}} e à
+  {{{p12}}}.
+  Cada [[gls:rodada]] acrescenta um contraste: a primeira, o da
+  [[gls:propagacao]]; a segunda, o do código que cresce; a terceira, o da
+  [[gls:orquestracao]] e, num passo, o da [[gls:propagacao]] dos derivados
+  (Figura [[ref:fig:interfaces-por-rodada]]).
 
   #+CAPTION: As cinco interfaces rodada a rodada: a primeira constrói as 20 implementações e a segunda acrescenta de duas a quatro mudanças por interface, 12 ao todo, nas quatro tecnologias do núcleo; a terceira refatora o código da segunda no Login com Quarentena e no Placar ao Vivo, nos seis passos da Figura [[ref:fig:grade-do-nucleo]], com duas leituras sem código novo. As caixas tracejadas dão a ordem do que sai se o prazo apertar.
   #+NAME: fig:interfaces-por-rodada

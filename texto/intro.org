@@ -176,10 +176,11 @@ implementação imperativa, mais fácil de depurar [[cite:ramson2024][p. 2]].
 
   @@latex:\alvotexto{intro:rodadas}@@A avaliação se faz em três
   [[glspl:rodada]]@@latex:\alvonota{rodadas}@@.
-  A primeira constrói as cinco interfaces no [[gls:nucleo]] e responde à
-  {{{p1}}}; a segunda as estende e responde à {{{p11}}}; a terceira refatora
-  duas delas, o Login e o Placar ao Vivo, sem mudar o comportamento, e responde
-  à {{{p12}}}.
+  A primeira constrói as cinco interfaces no [[gls:nucleo]] e começa a responder
+  à {{{p1}}}, pela [[gls:propagacao]].
+  A segunda as estende e responde à {{{p11}}}.
+  A terceira refatora duas delas, o Login e o Placar ao Vivo, sem mudar o
+  comportamento, e responde à {{{p12}}}, com a [[gls:orquestracao]].
   Em cada [[gls:rodada]], a avaliação percorre as 14 [[glspl:dc]], e uma
   tabela-síntese, que também se lê por [[gls:exigencia]], reúne a
   [[gls:posicao]] de cada [[gls:modelo-prog]] em cada [[gls:dc]].
