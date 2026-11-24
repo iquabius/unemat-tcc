@@ -185,8 +185,8 @@
   for different parts.” (p. 10)
 - Lido em: =acervo/vanroy2009-paradigms-dummies.pdf=, p. 2 do PDF.
 - Observação: “as abstrações aplicam conceitos”, “não precisam aplicar todos”
-  e “comparar paradigmas não mostra o que muda” são leitura do trabalho, e
-  não da fonte.
+  e “comparar paradigmas mostra pouco do que muda” são leitura do
+  trabalho, e não da fonte.
 - Conferido: 2026-11-06; de novo em 2026-11-11 e 2026-11-13.
 * [[file:../modelos.org::A própria noção de \[\[gls:paradigma\]\] é contestada][modelos: A própria noção de paradigma é contestada]] (a dissecação de Van Roy, segundo Michaelson)
 - Frase: “Para ele, porém, a dissecação sistemática das linguagens feita

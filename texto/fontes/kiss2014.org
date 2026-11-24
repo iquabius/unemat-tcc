@@ -64,10 +64,14 @@
 * [[file:../intro.org::As \[\[glspl:abstracao\]\] de uma][intro: As abstrações de uma]], p. 48 e 56 (o toolkit pesou mais)
 - Frase: “Numa comparação entre a POO e a PF em interfaces gráficas, o
   /toolkit/ pesou, em geral, mais que as diferenças de paradigma e de
-  linguagem, salvo num dos sete casos (Kiss, 2014, p. 48 e 56).” O “em
-  geral” e a exceção entraram em 2026-11-15, com a p. 48 do sexto caso no
-  lugar da p. 23 (decisão do autor de 2026-11-15). Dá ao “Comparar paradigmas, assim, não
-  mostra o que muda entre essas tecnologias” uma prova, além de Van Roy
+  linguagem, e as de paradigma dominaram um dos sete casos (Kiss, 2014,
+  p. 48 e 56).” O “em geral” e a exceção entraram em 2026-11-15, com a
+  p. 48 do sexto caso no lugar da p. 23 (decisão do autor de
+  2026-11-15); em 2026-11-24, a exceção deixou de dizer que o toolkit
+  pesou mais nos outros seis (o quinto foi misto, e o sétimo, sem
+  dominante). Dá ao “Comparar
+  paradigmas, assim, mostra pouco do que muda entre essas tecnologias”
+  (“não mostra o” até 2026-11-24) uma prova, além de Van Roy
   (2009, p. 10), e o parágrafo das DCs retoma a comparação (“fez essa
   comparação entre paradigmas”) como precedente do instrumento (decisão
   do autor de 2026-11-13, opção A).
@@ -78,9 +82,10 @@
   differences played a more minor role.” (3.10, “Verdict”, p. 56)
 - Lido em: =acervo/kiss2014-oo-fp-gui.pdf=, p. 54 e 62 do PDF (p. 48 e 56).
 - Observação: “pesou mais”, e não “só o toolkit pesou”: no Circle Drawer,
-  o sexto caso, o paradigma dominou (p. 48 e 56). Em modelos.org, o mesmo
-  resultado vai numa citação direta da p. 56.
-- Conferido: 2026-11-13; o sexto caso, em 2026-11-15.
+  o sexto caso, o paradigma dominou (p. 48 e 56). O resultado caso a caso
+  fica em modelos.org, numa citação direta da p. 56.
+- Conferido: 2026-11-13; o sexto caso, em 2026-11-15; os sete, em
+  2026-11-24.
 
 * [[file:../intro.org::fez essa comparação entre][intro: Kiss fez essa comparação entre paradigmas]], p. v, 11 e 12-14 (a comparação por seis das DCs)
 - Frase: “Kiss (2014, p. v, 11 e 12-14) fez essa comparação entre
