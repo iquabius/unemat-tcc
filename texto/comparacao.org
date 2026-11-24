@@ -642,8 +642,8 @@
   Um /teste de conformidade/ por interface executa as mesmas verificações, na
   mesma ordem, contra cada implementação, cada uma com o nome de um cenário da
   especificação.
-  Ele se cola no console do navegador, com a implementação aberta, ou roda por
-  um comando que abre cada implementação no Chromium.
+  Ele roda por um comando, =npm run conformidade=, que abre cada implementação
+  no Chromium.
   O teste confere também as mensagens de situação e, nas interfaces que abrem
   relógios, conexões, requisições ou ouvintes, a limpeza ao sair da tela.
   /Capturas/ de tela dos estados escolhidos de cada interface, geradas
@@ -1028,4 +1028,4 @@
 
 [fn:versoes] No =package-lock.json=: TypeScript 6.0.3, React 19.3.0, Solid
 1.9.15 e Lit 3.3.3, com Vite 8.3.1 para o /build/ e Playwright 1.63.0 para as
-capturas e o teste de conformidade por comando.
+capturas e o teste de conformidade.
