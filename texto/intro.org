@@ -178,15 +178,16 @@ implementação imperativa, mais fácil de depurar [[cite:ramson2024][p. 2]].
   [[glspl:rodada]]@@latex:\alvonota{rodadas}@@.
   A primeira constrói as cinco interfaces no [[gls:nucleo]] e responde à
   {{{p1}}}; a segunda as estende e responde à {{{p11}}}; a terceira refatora
-  duas delas, o Login e o Placar ao Vivo, e responde à {{{p12}}}.
+  duas delas, o Login e o Placar ao Vivo, sem mudar o comportamento, e responde
+  à {{{p12}}}.
   Em cada [[gls:rodada]], a avaliação percorre as 14 [[glspl:dc]], e uma
   tabela-síntese, que também se lê por [[gls:exigencia]], reúne a
   [[gls:posicao]] de cada [[gls:modelo-prog]] em cada [[gls:dc]].
   Fora da tabela, vem a [[gls:adequacao]]: o que cada [[gls:posicao]] facilita
   ou dificulta, por critérios declarados.
   A atividade é a procura e a compreensão do código pronto, na primeira
-  [[gls:rodada]], e a modificação, na segunda e na mudança que a terceira faz em
-  cada notação nova [[cite:blackwell2003][p. 113]].
+  [[gls:rodada]], e a modificação, na segunda e, na terceira, só na mudança da
+  segunda que se refaz em cada notação nova [[cite:blackwell2003][p. 113]].
   A seção ref:chap:cases detalha o delineamento; já as implementações, os testes
   de conformidade e as capturas ficam em https://github.com/iquabius/unemat-tcc.
   O uso de agentes de inteligência artificial no código e na revisão do texto se
