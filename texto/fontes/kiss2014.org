@@ -38,28 +38,31 @@
   nenhuma muda o sentido do que fica; o /toolkit/ fica no original dentro
   da tradução.
 - Conferido: 2026-11-15.
-* [[file:../modelos.org::No sexto caso, o que pesou][modelos: No sexto caso, o que pesou]], p. 46-48 (a forma da alteração)
-- Frase: “No sexto caso, o que pesou foi a forma da alteração: na solução
-  orientada a objetos, o círculo selecionado se altera no lugar; na
+* [[file:../modelos.org::No sexto caso, uma das diferenças][modelos: No sexto caso, uma das diferenças]], p. 46 (a forma da alteração)
+- Frase: “No sexto caso, uma das diferenças está na forma da alteração: na
+  solução orientada a objetos, o círculo selecionado se altera no lugar; na
   funcional, a lista se troca por uma cópia com o círculo atualizado
-  (Kiss, 2014, p. 46-48).”
+  (Kiss, 2014, p. 46).”
 - Trecho: “We do not actually change anything but the reference of the
   variable circles to a newly created circle list whose entry at the
   previously regained index is replaced with an updated copy of the
   selected circle [...] The intuitive understanding of directly changing
   the diameter of the selected circle is not reflected in the FP solution
-  but it is reflected in the OOP solution.” (p. 46); “This time the
-  paradigm differences clearly dominated.” (p. 48)
+  but it is reflected in the OOP solution.” (p. 46)
 - Lido em: =acervo/kiss2014-oo-fp-gui.pdf=, p. 52 e 54 do PDF (p. 46 e
   48).
-- Observação: Kiss atribui a vantagem do Scala sobretudo ao desfazer
-  (p. 48), e a forma da alteração aparece na p. 46, sob a Proximidade de
-  Mapeamento; o ADR 0040 lê as duas juntas, e por isso a frase diz “o que
-  pesou”, e não “o que dominou”. A frase seguinte, “Neste trabalho, essa
-  forma pertence ao modelo de programação de cada tecnologia.”, é decisão
+- Observação: Kiss atribui a vantagem do Scala ao desfazer e refazer
+  (“the Scala solution has the upper hand due to its undo/redo
+  implementation”, p. 48), e a forma da alteração aparece na p. 46, sob a
+  Proximidade de Mapeamento, em que ele vê uma perda pequena da solução
+  funcional (p. 48). Até 2026-11-24, a frase dizia “o que pesou foi a
+  forma da alteração” e citava as p. 46-48, o que dava essa forma como a
+  causa (checagem adversarial da v0.13, decisão do autor). A frase
+  seguinte, “Neste trabalho, essa forma pertence ao modelo de programação
+  de cada tecnologia.”, é decisão
   do trabalho (ADR 0010), sem fonte. O sexto caso é o Circle Drawer, que
   saiu da análise em 2026-11-09, e por isso o texto não o nomeia.
-- Conferido: 2026-11-15.
+- Conferido: 2026-11-15; de novo em 2026-11-24.
 
 * [[file:../intro.org::As \[\[glspl:abstracao\]\] de uma][intro: As abstrações de uma]], p. 48 e 56 (o toolkit pesou mais)
 - Frase: “Numa comparação entre a POO e a PF em interfaces gráficas, o
@@ -580,7 +583,8 @@
   but it is reflected in the OOP solution.” (p. 46)
 - Lido em: =acervo/kiss2014-oo-fp-gui.pdf=, p. 52 do PDF (p. 46).
 - Observação: o mesmo trecho sustenta, na seção do paradigma, a frase “No
-  sexto caso, o que pesou”; aqui ele liga o carrinho à forma da alteração.
+  sexto caso, uma das diferenças”; aqui ele liga o carrinho à forma da
+  alteração.
 - Conferido: 2026-11-15.
 
 * [[file:../modelos.org::A \[\[gls:poo\]\] nasceu com o Simula][modelos: A POO nasceu com o Simula]], p. 1 (o Smalltalk e a GUI)
