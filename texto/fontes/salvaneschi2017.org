@@ -71,8 +71,13 @@
   segunda passada da checagem adversarial.
 - Conferido: 2026-10-30.
 * [[file:../intro.org::A \[\[gls:pr\]\], um][intro: A PR, um]], p. 1128 e 1133 (as aplicações interativas)
-- Frase: “[...] salvo nas três aplicações interativas, programas de desktop
-  em Scala (Salvaneschi et al., 2017, p. 1125, 1128 e 1133).” Em
+- Frase: “Nas três aplicações interativas, programas de desktop em Scala, a
+  diferença não foi significativa (Salvaneschi et al., 2017, p. 1125, 1128
+  e 1131-1133).” Até 2026-11-24, “[...] salvo nas três aplicações
+  interativas, programas de desktop em Scala”, que deixava ler vantagem
+  em cada um dos outros sete programas; nos acertos, ela só é
+  significativa nas tarefas 3, 4, 5 e 7 (checagem adversarial da v0.13,
+  decisão do autor). Em
   2026-11-11, no corte da introdução, a ressalva entrou na frase do
   experimento, numa citação só, e o “não foi significativa” ficou no
   “salvo”; a medida está na frase de modelos (decisão do autor). Até
@@ -115,14 +120,16 @@
   Squares_Reactive extends SimpleSwingApplication” (Figura 2, p. 1128) e,
   na tarefa 8, uma das interativas, “the following code creates a Swing
   button” (p. 1132). A fonte não diz “desktop”; o termo vem do Swing.
-- Conferido: 2026-10-15; de novo em 2026-10-30 e em 2026-11-03.
+- Conferido: 2026-10-15; de novo em 2026-10-30, em 2026-11-03 e em 2026-11-24.
 
 * [[file:../intro.org::A \[\[gls:pr\]\], um][intro: A PR, um]], p. 1125-1134 (o experimento)
 - Frase: “A forma de escrever o programa pode pesar na compreensão: num
-  experimento controlado, quem leu programas escritos com PR os
-  compreendeu melhor do que quem leu as versões com o /Observer Pattern/
-  [...] (Salvaneschi et al., 2017, p. 1125, 1128 e 1133).” Em 2026-11-11,
-  saiu “dos mesmos programas”, que a frase de modelos diz, e a citação
+  experimento controlado, quem leu dez programas escritos com PR os
+  compreendeu melhor, no conjunto, do que quem leu as versões com o
+  /Observer Pattern/. [...] (Salvaneschi et al., 2017, p. 1125, 1128 e
+  1131-1133).” Em 2026-11-24, entraram “dez” e “no conjunto”, com as
+  páginas das médias e do teste do total (checagem adversarial da v0.13,
+  decisão do autor). Em 2026-11-11, saiu “dos mesmos programas”, que a frase de modelos diz, e a citação
   passou a uma só com a ressalva (decisão do autor). Até
   2026-11-01, “num experimento controlado com 127 estudantes”; no corte
   da introdução, o número ficou só na 2.7, com o desenho do experimento
@@ -133,8 +140,13 @@
   programming to the traditional object-oriented style with the Observer
   design pattern. Our findings show that program comprehension is
   significantly enhanced by the reactive-programming paradigm” (resumo,
-  p. 1125); “Each program is implemented in two versions.” (p. 1128).
-- Lido em: =acervo/salvaneschi2017-comprehension-effect.pdf=, p. 1 e 4 do PDF (p. 1125 e 1128).
+  p. 1125); “Each program is implemented in two versions.” (p. 1128);
+  “The mean score for the OO group and the RP group are µ(score,OO) =
+  7.05 and µ(score,RP ) = 8.13, respectively.” (p. 1131); “As shown in
+  Table 1, the rank sum for RP is significantly higher than the rank sum
+  for OO.” (p. 1132)
+- Lido em: =acervo/salvaneschi2017-comprehension-effect.pdf=, p. 1, 4, 7
+  e 8 do PDF (p. 1125, 1128, 1131 e 1132).
 - Observação: os números do experimento (médias, tempo de resposta) foram
   com o parágrafo inteiro para a seção 2.4 e estão na afirmação de modelos,
   p. 1125-1134, mais abaixo. Em 2026-10-30, “pesa” passou a “pode pesar”:
@@ -142,7 +154,8 @@
   possible that our findings are specific to those languages and do not
   generalize to other languages.” (p. 1139, p. 15 do PDF) (segunda passada
   da checagem adversarial, decisão do autor).
-- Conferido: 2026-10-14; a ressalva da p. 1139, em 2026-10-30.
+- Conferido: 2026-10-14; a ressalva da p. 1139, em 2026-10-30; as p. 1131
+  e 1132, em 2026-11-24.
 * [[file:../conclusao.org::As hipóteses que esta pesquisa gerar][conclusao: As hipóteses que esta pesquisa gerar]]
 - Frase: “As hipóteses que esta pesquisa gerar podem ser testadas em
   experimentos controlados como o de Salvaneschi et al. (2017).”

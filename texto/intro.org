@@ -45,10 +45,10 @@ para as aplicações orientadas a eventos, em que coordenar os /callbacks/ é
 difícil, com [[glspl:abstracao]] próprias para os eventos e para as alterações
 de estado [[cite:bainomugisha2013][p. 52:2]].
 A forma de escrever o programa pode pesar na compreensão: num experimento
-controlado, quem leu programas escritos com [[gls:pr]] os compreendeu melhor do
-que quem leu as versões com o /Observer Pattern/, salvo nas três
-[[glspl:aplicacao]], programas de desktop em Scala
-[[cite:salvaneschi2017][p. 1125, 1128 e 1133]].
+controlado, quem leu dez programas escritos com [[gls:pr]] os compreendeu
+melhor, no conjunto, do que quem leu as versões com o /Observer Pattern/.
+Nas três [[glspl:aplicacao]], programas de desktop em Scala, a diferença não foi
+significativa [[cite:salvaneschi2017][p. 1125, 1128 e 1131-1133]].
 
 As [[glspl:abstracao]] também têm custo: nos /frameworks/ de interface
 populares, a execução oculta das funções que dependem do estado pode tornar
