@@ -936,9 +936,12 @@
   no código que altera o estado, o lugar da [[gls:orquestracao]].
   As formas de controle pagam o isolamento com realismo: nelas, o código não
   segue a forma que a documentação da [[gls:tecnologia]] mostra.
-  Atribuir as diferenças aos passos supõe que eles se somam, o que só o quadrado
-  do React e do Solid nas três [[glspl:orquestracao]] testa, na terceira
-  [[gls:rodada]].
+  Atribuir as diferenças aos passos supõe que os efeitos deles se somam.
+  O quadrado do React e do Solid nas três [[glspl:orquestracao]], na terceira
+  [[gls:rodada]], só verifica, no Login e no Placar ao Vivo, se a diferença
+  entre os dois varia com a [[gls:orquestracao]].
+  Fica em aberto se a passagem ao JSX, do Lit ao React, altera a leitura da
+  [[gls:propagacao]] que o passo do Web Component ao Lit muda.
   Na viscosidade, a menor saída que se achou não prova ser a menor possível, e
   outro desenho do programa daria outra conta [[cite:roast1996][p. 7]].
 
