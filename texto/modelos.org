@@ -657,10 +657,12 @@ trabalhos relacionados.
   Num experimento controlado com 209 desenvolvedores, sobre código em Python, as
   construções funcionais foram, em geral, percebidas como mais difíceis de
   entender que as alternativas procedurais [[cite:zid2024][p. 2 e 8]].
-  Ao modificar o código, os participantes acertaram menos nas compreensões de
-  lista que no código procedural, salvo nas complexas, e menos nas funções
-  lambda complexas; no =map=, no =filter= e no =reduce=, a diferença não foi
-  significativa [[cite:zid2024][p. 6-7]].
+  Ao modificar o código, a chance estimada de acertar dependeu da complexidade:
+  nas construções menos complexas, foi maior com o código procedural que com as
+  compreensões de lista, e menor que com as funções lambda; nas mais complexas,
+  a vantagem se inverteu nos dois casos [[cite:zid2024][p. 4 e 6-7]].
+  No =map=, no =filter= e no =reduce=, a diferença não foi significativa
+  [[cite:zid2024][p. 6-7]].
   Nas respostas abertas, sete participantes preferem o código procedural por ser
   mais fácil de depurar [[cite:zid2024][p. 9]].
 

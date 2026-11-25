@@ -13,19 +13,33 @@
 - Lido em: =acervo/zid2024-pythonic-functional.pdf=, p. 2 e 8.
 - Observação: 183 dos 209 têm menos de cinco anos de experiência (p. 6).
 - Conferido: 2026-11-03.
-* [[file:../modelos.org::Dizer “o quê” não torna][modelos: Dizer “o quê” não torna]], p. 6-7 (a modificação)
-- Frase: “Ao modificar o código, os participantes acertaram menos nas
-  compreensões de lista que no código procedural, salvo nas complexas, e
-  menos nas funções lambda complexas; no =map=, no =filter= e no =reduce=,
-  a diferença não foi significativa (Zid et al., 2024, p. 6-7).”
+* [[file:../modelos.org::Dizer “o quê” não torna][modelos: Dizer “o quê” não torna]], p. 4 e 6-7 (a modificação)
+- Frase: “Ao modificar o código, a chance estimada de acertar dependeu da
+  complexidade: nas construções menos complexas, foi maior com o código
+  procedural que com as compreensões de lista, e menor que com as funções
+  lambda; nas mais complexas, a vantagem se inverteu nos dois casos (Zid
+  et al., 2024, p. 4 e 6-7). No =map=, no =filter= e no =reduce=, a
+  diferença não foi significativa (Zid et al., 2024, p. 6-7).”
 - Trecho: na compreensão, “giving procedural code increases the odds of
-  correctly implementing the change (𝑂𝑅 = 6.11)” (p. 6); “RQ1 Summary: Procedural code is easier to modify than complex
+  correctly implementing the change (𝑂𝑅 = 6.11)” (p. 7); “RQ1 Summary: Procedural code is easier to modify than complex
   lambdas. In contrast, complex comprehensions are easier to modify than
   procedural code for list construction. For MRF, no statistically
   significant differences were found.” (p. 7)
-- Lido em: =acervo/zid2024-pythonic-functional.pdf=, p. 7.
-- Observação: a medida é a chance de a alteração sair correta (p. 6-7).
-- Conferido: 2026-11-03.
+- Lido em: =acervo/zid2024-pythonic-functional.pdf=, p. 1, 4, 6 e 7.
+- Observação: a medida é a chance de a alteração sair correta (p. 6-7),
+  estimada pelo modelo das Tabelas 3 e 4, com a interação entre o código
+  e a complexidade: nas lambdas, razão de chances de 0,11 para o
+  procedural, vezes 2,67 por nível; nas compreensões, 6,11, vezes 0,65
+  (p. 6); o 0,11 e o 6,11 são os valores com complexidade zero, fora dos
+  níveis do experimento. Nos níveis do experimento (Tabela 1, p. 4: 1 a 4 e 2 a 6), a
+  vantagem se inverte depois de 2,2 e de 4,2, conta feita aqui com esses
+  coeficientes; os autores não testam a diferença por nível. Nas
+  contagens da Tabela 2 (p. 6), as lambdas têm 53,33% de acertos, e a
+  alternativa procedural delas, 54,76%. O resumo (p. 1) diz, sem a condição, que os trechos
+  com lambdas são mais fáceis de modificar. Até 2026-11-25, a frase falava
+  do acerto dos participantes e, das lambdas, só trazia o resultado das
+  complexas (checagem adversarial da v0.13, decisão do autor).
+- Conferido: 2026-11-03; de novo em 2026-11-25.
 * [[file:../modelos.org::Dizer “o quê” não torna][modelos: Dizer “o quê” não torna]], p. 9 (a depuração)
 - Frase: “Nas respostas abertas, sete participantes preferem o código
   procedural por ser mais fácil de depurar (Zid et al., 2024, p. 9).”
