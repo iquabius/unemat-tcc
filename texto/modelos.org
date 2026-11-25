@@ -870,9 +870,9 @@ trabalhos relacionados.
   Ele toma conceitos da [[gls:pfr]], mas os implementa de outro modo: o estado
   se escreve de forma explícita [[cite:lee2025][p. 289:24]], e a
   [[gls:orquestracao]] continua imperativa.
-  Desses conceitos vem a [[gls:propagacao]] por re-renderização: o código não
-  escreve a dependência entre os valores, e, quando o estado se altera, o
-  componente inteiro se reexecuta.
+  Desses conceitos vem a [[gls:propagacao]] por re-renderização: o
+  [[gls:ambiente]] não acompanha que valores cada derivado lê, e, quando o
+  estado se altera, o componente inteiro se reexecuta.
   O Código [[ref:code:cronometro-react]] escreve em React o cronômetro do Código
   [[ref:code:cronometro-solid]]: o tempo decorrido é uma constante no corpo do
   componente, que roda de novo a cada renderização [[cite:lee2025][p. 289:38]].
@@ -940,7 +940,7 @@ trabalhos relacionados.
     \end{scope}
 
     % Por re-renderização: o estado alterado faz o componente inteiro
-    % rodar de novo; a dependência do derivado não se escreve.
+    % rodar de novo; o ambiente não acompanha que valores o derivado lê.
     \begin{scope}[yshift=-1.9cm]
       \node[modo] at (-3.4,0) {\modo{por re-renderização}{React}};
       \node[evento] (c) at (\cev,-0.45) {clique};
@@ -1196,17 +1196,20 @@ trabalhos relacionados.
   preferência pelo fluxo de dados sobre o fluxo de controle
   [[cite:salvaneschi2017][p. 1126]].
   A divisão que segue é leitura deste trabalho, e não da fonte.
-  O Web Component, com ou sem o Effect, não aplica nenhum deles: o programador
-  escreve a atualização de tudo o que depende de um valor.
-  O Lit e o React aplicam a abstração da [[gls:propagacao]] e, em parte, a
-  declaratividade, porque a tela se escreve em função do estado, mas a
-  dependência entre os valores não se escreve.
-  O Solid aplica a abstração da [[gls:propagacao]] e a declaratividade inteira,
-  porque, com os /signals/, a dependência entre os valores se escreve
-  [[cite:salvaneschi2017][p. 1126]].
-  O RxJS aplica a composição e o fluxo de dados, no React e no Solid.
-  Com os derivados escritos com operadores, a dependência entre os valores passa
-  a se escrever, e o React com RxJS aplica também o resto da declaratividade.
+  No Web Component, com ou sem o Effect, a [[gls:propagacao]] não aplica os dois
+  primeiros: o programador escreve a atualização de tudo o que depende de um
+  valor.
+  O Lit, o React e o Solid aplicam os dois na [[gls:propagacao]]: a tela e os
+  derivados se escrevem em função do estado, e o [[gls:ambiente]] leva até eles
+  a alteração do estado.
+  A diferença entre eles está no que roda de novo: no Lit e no React, o código
+  em que o derivado se escreve; no Solid, só o derivado e o trecho da tela que o
+  lê.
+  Na [[gls:orquestracao]] por acumulação, no React e no Solid, o RxJS aplica a
+  composição e o fluxo de dados: os [[glspl:fluxo-eventos]] se compõem, e cada
+  mensagem que chega leva ao estado seguinte.
+  Com os derivados escritos com operadores, no React, a composição passa também
+  a eles.
   O =useReducer= do React e o /reducer/ do Solid com mensagem, escrito sobre um
   /signal/, ficam fora dessa divisão: a [[gls:orquestracao]] por mensagem vem da
   arquitetura do Elm, linguagem que deixou a [[gls:pfr]] por ela

@@ -257,21 +257,20 @@
   “Declarativeness”, “Abstraction over change propagation”, “Composability” e
   “Favoring data flow over control flow” (p. 1126)
 - Lido em: =acervo/salvaneschi2017-comprehension-effect.pdf=, p. 2 do PDF.
+- Trecho (as definições): “programmers state how components functionally
+  depend on each other, rather than providing the computational steps”;
+  “Developers do not need to manually update dependent values, because the
+  language runtime takes care of change propagation”; “abstractions (e.g.,
+  operators over event streams) to directly compose reactive computations
+  into more complex ones”; “computation is driven by new data/events flowing
+  into the system, rather than by the execution following the flow of
+  control” (p. 1126)
 - Observação: a divisão dos princípios pelos passos do núcleo é leitura do
   trabalho (decisão do autor de 2026-11-06), e a fonte não trata do núcleo. Os
   princípios não são os conceitos de linguagem núcleo de Van Roy (2009, p. 23).
-- Conferido: 2026-11-06.
-* [[file:../modelos.org::Os passos do \[\[gls:nucleo\]\] se ligam][modelos: Os passos do núcleo se ligam]], p. 1126 (o Solid e os signals)
-- Frase: “O Solid aplica a abstração da propagação e a declaratividade
-  inteira, porque, com os /signals/, a dependência entre os valores se
-  escreve (Salvaneschi et al., 2017, p. 1126).”
-- Trecho: “Constraints are expressed as signals, a language concept for
-  expressing functional dependencies among values in a declarative way.”;
-  “Declarativeness With RP, programmers state how components functionally
-  depend on each other” (p. 1126)
-- Lido em: =acervo/salvaneschi2017-comprehension-effect.pdf=, p. 2 do PDF.
-- Observação: a fonte define o /signal/ e o princípio, e não trata do Solid.
-  Que o Solid aplique a declaratividade inteira, pelo mesmo critério da
-  frase do React com RxJS, é leitura do trabalho (decisão do autor de
-  2026-11-08).
-- Conferido: 2026-11-08.
+  Até 2026-11-25, a divisão graduava a declaratividade (em parte no Lit e no
+  React, inteira no Solid, pelos /signals/) e negava os quatro princípios ao
+  Web Component; a fonte não dá graus, e o ambiente que mantém os
+  dependentes em dia é, nela, a abstração da propagação (checagem
+  adversarial da v0.13, decisão do autor).
+- Conferido: 2026-11-06; de novo em 2026-11-25.
