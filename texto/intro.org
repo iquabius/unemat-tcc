@@ -52,9 +52,10 @@ significativa [[cite:salvaneschi2017][p. 1125, 1128 e 1131-1133]].
 
 As [[glspl:abstracao]] também têm custo: nos /frameworks/ de interface
 populares, a execução oculta das funções que dependem do estado pode tornar
-difícil acompanhar o fluxo real do programa [[cite:grolaux2026][p. 13-14]], e os
-depuradores feitos para o código imperativo levam o programador a recorrer à
-implementação imperativa, mais fácil de depurar [[cite:ramson2024][p. 2]].
+difícil acompanhar o fluxo real do programa [[cite:grolaux2026][p. 13-14]].
+Para [[textcite:ramson2024][p. 2]], os depuradores feitos para o código
+imperativo levam o programador a recorrer à implementação imperativa, mais fácil
+de depurar.
 
   As [[glspl:abstracao]] de uma [[gls:tecnologia]] de interface aplicam
   conceitos de um [[gls:paradigma]], e cada [[gls:paradigma]] se define por um

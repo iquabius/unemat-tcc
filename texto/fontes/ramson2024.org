@@ -2,9 +2,9 @@
 #+startup: overview
 
 * [[file:../intro.org::As \[\[glspl:abstracao\]\] também têm custo][intro: As abstrações também têm custo]], p. 2
-- Frase: “e os depuradores feitos para o código imperativo levam o
-  programador a recorrer à implementação imperativa, mais fácil de
-  depurar (Ramson et al., 2024, p. 2).”
+- Frase: “Para Ramson et al. (2024, p. 2), os depuradores feitos para o
+  código imperativo levam o programador a recorrer à implementação
+  imperativa, mais fácil de depurar.”
 - Trecho: “debugging tools designed for these imperative environments are
   unable to adequately capture the declarative nature of RP. [...]
   Debugging this behavior by stepping through the code with a symbolic
@@ -19,8 +19,11 @@
   depuradores dificultam acompanhar as dependências entre os dados e que
   a implementação imperativa é menos concisa e mais propensa a erros; no
   corte da introdução, juntou-se à de Grolaux et al., e a seção 2 diz o
-  depurador comum (entrada abaixo).
-- Conferido: 2026-11-03; de novo em 2026-11-11.
+  depurador comum (entrada abaixo). Em 2026-11-24, voltou a ser própria,
+  com a atribuição: a fonte diz “make them resort”, sem modal, e não dá
+  medida nem citação para a afirmação; o “can lead” da p. 2 é da
+  frustração (checagem adversarial da v0.13, decisão do autor).
+- Conferido: 2026-11-03; de novo em 2026-11-11 e em 2026-11-24.
 * [[file:../modelos.org::Deixar a ordem a cargo da execução][modelos: Deixar a ordem a cargo da execução]], p. 2 (o depurador comum)
 - Frase: “Quando o programador tenta acompanhar esse momento passo a
   passo, o depurador comum salta do ponto que altera um valor para dentro da biblioteca de PR, que recalcula
