@@ -308,13 +308,18 @@
   Em cada diferença, a análise diz em que parte da [[gls:notacao]] está o sinal:
   na [[gls:orquestracao]], na [[gls:propagacao]], na [[gls:montagem]] da tela ou
   no [[gls:modelo-compon]].
-  A causa sai do contraste entre os dois passos do Web Component ao React, e não
-  do lugar do sinal.
-  A diferença que aparece no passo ao Lit e fica no React vai ao
-  [[gls:modelo-prog]], e a que aparece só no passo do Lit ao React, à
-  [[gls:tecnologia]].
+  A causa, entre o [[gls:modelo-prog]] e a [[gls:tecnologia]], sai do contraste
+  entre os dois passos do Web Component ao React, e não do lugar do sinal, que
+  só separa, no passo ao Lit, a [[gls:montagem]] das partes repetidas da
+  [[gls:propagacao]].
+  A diferença com o sinal na [[gls:orquestracao]] ou na [[gls:propagacao]] que
+  aparece no passo ao Lit e fica no React vai ao [[gls:modelo-prog]].
+  A que aparece só no passo do Lit ao React, qualquer que seja o lugar do sinal,
+  vai à [[gls:tecnologia]].
   A que aparece no passo ao Lit e some ou se inverte no React não vai a nenhum
   dos dois, e a análise diz por quê.
+  Separar assim as causas supõe que os efeitos dos passos se somam, limitação
+  que a seção ref:sec:limitacoes retoma.
   Quando o lugar e o contraste discordam, a análise declara a discordância.
   Se o Lit sair da segunda [[gls:rodada]] pelo corte, essa [[gls:rodada]]
   atribui só pelo lugar do sinal.
