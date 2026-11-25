@@ -829,8 +829,10 @@
   a mesma [[gls:orquestracao]]: por atribuição, na segunda [[gls:rodada]]; por
   mensagem, no React com =useReducer= e no Solid com mensagem; e por acumulação,
   nos dois com RxJS.
-  Dos dois lados de cada comparação, o comportamento e o tamanho do código são
-  os mesmos, e o rótulo isola a troca de um modo.
+  Em cada passo e em cada par do React com o Solid, as versões finais têm o
+  mesmo comportamento especificado, e muda um modo do [[gls:modelo-prog]]: no
+  passo, o da [[gls:propagacao]] ou o da [[gls:orquestracao]]; no par, o da
+  [[gls:propagacao]].
 
   Uma segunda tabela, com uma linha por [[gls:exigencia]] e uma coluna por
   modelo, diz em que [[glspl:dc]] cada modelo difere nela, com a
