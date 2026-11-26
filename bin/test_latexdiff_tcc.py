@@ -509,8 +509,8 @@ class NotaComOpcaoMudadaDesligada(NotaComOpcaoMudada):
 
 class NotaComTextoMudadoDepois(Latexdiff):
     """A nota que muda no fim, e a frase depois dela que ganha uma palavra
-    antes e outra depois de uma palavra igual: o
-    latexdiff 1.4.0 juntava a palavra igual à chave que fecha
+    antes e outra depois de uma palavra igual, ou as marcas das aspas em
+    volta dela: o latexdiff 1.4.0 juntava a palavra igual à chave que fecha
     a nota velha, e a nova ficava dentro do bloco acrescentado, com a
     palavra apagada do corpo dentro da nota."""
     CASO = (documento("""\
@@ -519,14 +519,14 @@ class NotaComTextoMudadoDepois(Latexdiff):
 
     \\notapergunta{Fica a primeira?}
     Agora a resposta é outra.
-    """, NOTAS_PREAMBULO),
+    """, "\\usepackage{csquotes}\n" + NOTAS_PREAMBULO),
             documento("""\
     \\notamudou[inline]{A pergunta era uma só e outra.}
-    Agora a pergunta é outra.
+    \\enquote{Agora} a pergunta é outra.
 
     \\notapergunta{Fica a primeira, sim?}
     E Agora também a resposta é outra.
-    """, NOTAS_PREAMBULO))
+    """, "\\usepackage{csquotes}\n" + NOTAS_PREAMBULO))
 
     def test_compila_nos_dois_motores(self):
         self.compila()
@@ -541,6 +541,78 @@ class NotaComTextoMudadoDepois(Latexdiff):
             self.assertNotIn("Agora", nota)
             for lado in ("add", "del"):
                 self.assertEqual(nota.count(f"\\DIF{lado}begin"), nota.count(f"\\DIF{lado}end"))
+
+
+def aspas(corpo_, nota):
+    return documento(f"""\
+    No corpo, \\enquote{{os conceitos {corpo_}}} ficam, e \\enquote{{esta citação}} também.
+
+    \\notamudou[inline]{{Na nota, as \\enquote{{implementações pequenas do
+    mesmo benchmark {nota}}} ficam.}}
+    """, "\\usepackage{csquotes}\n" + NOTAS_PREAMBULO)
+
+
+class EnquoteMudado(Latexdiff):
+    """A palavra mudada entre aspas, no corpo e numa nota para o
+    orientador. Como comando que o latexdiff não conhece, o \\enquote
+    velho ia inteiro para um comentário %DIFDELCMD, e o novo saía sem
+    marca."""
+    CASO = (aspas("apropriados", "concretas"), aspas("adequados", "abstratas"))
+
+    def test_compila_nos_dois_motores(self):
+        self.compila()
+        self.compila(motor="lualatex")
+
+    def test_so_a_palavra_mudada_leva_a_marca(self):
+        texto = sem_comentarios(corpo(self.tex))
+        for velha, nova in (("apropriados", "adequados"), ("concretas", "abstratas")):
+            self.assertIn(f"\\DIFdel{{{velha}}}", texto)
+            self.assertIn(f"\\DIFadd{{{nova}}}", texto)
+        self.assertIn("\\textooquote{}os conceitos ", texto)
+        self.assertIn("\\enquote{esta citação}", texto)
+        self.assertNotIn("TCC", texto)
+
+
+class EnquoteEmParagrafosDiferentes(Latexdiff):
+    """O caso do EmphEntreParagrafos com as aspas no lugar do \\emph: uma
+    citação sai de um parágrafo, e outra entra noutro. Como comando de
+    texto, o latexdiff 1.4.0 casava a abertura do \\enquote apagado com a
+    do acrescentado."""
+    CASO = tuple(t.replace("\\emph{", "\\enquote{").replace(
+        "\\begin{document}", "\\usepackage{csquotes}\n\\begin{document}", 1)
+        for t in PARAGRAFO)
+
+    def test_compila_nos_dois_motores(self):
+        self.compila()
+        self.compila(motor="lualatex")
+
+    def test_as_aspas_ficam_na_marca_de_cada_citacao(self):
+        texto = sem_comentarios(corpo(self.tex))
+        self.assertNotIn("TCC", texto)
+        self.assertRegex(texto, r"\\DIFdel\{[^{}]*\\textooquote\{\}inside-out\\textcoquote\{\}")
+        self.assertRegex(texto, r"\\DIFadd\{[^{}]*\\textooquote\{\}Observer")
+
+
+class EnquoteNoTitulo(Latexdiff):
+    """A palavra mudada entre aspas num título: os sinais do csquotes, que
+    ele não define nas strings do PDF, saem no marcador como as aspas."""
+    CASO = tuple(documento(f"""\
+    \\section{{O \\enquote{{conceito {p}}} no título}}
+    """, "\\usepackage{csquotes}\n\\usepackage{hyperref}\n") for p in ("velho", "novo"))
+
+    def test_o_marcador_tem_as_aspas(self):
+        for motor in ("pdflatex", "lualatex"):
+            self.assertEqual(re.findall(r"removing `\\text\w+quote'", self.compila(motor=motor)), [])
+            marcador = (self.dir / "latexdiff.out").read_text("utf-8", "replace")
+            for aspa in ("201C", "201D"):
+                self.assertIn(aspa, unicode_do_marcador(marcador))
+
+
+def unicode_do_marcador(saida):
+    """Os caracteres que o .out escreve em dois octais do UTF-16, o
+    primeiro até 077, em hexadecimal."""
+    return " ".join(f"{int(a, 8):02X}{int(b, 8):02X}"
+                    for a, b in re.findall(r"\\(0\d\d|040)\\(\d{3})", saida))
 
 
 def tres_fontes(listagem, figura, tabela):

@@ -262,7 +262,8 @@
    pergunta de pesquisa cujo enunciado mudou sai só com o rótulo novo,
    sem marca, e o velho fica num comentário. A referência apagada a um
    rótulo que saiu, como o de uma listagem que trocou de rótulo, sai
-   "??". A nota para o orientador cujo argumento
+   "??". Entre aspas (=\enquote=), a citação que mudou sai sem marca, com
+   a velha num comentário. A nota para o orientador cujo argumento
    opcional mudou cruza as marcas com a chave dela: o bloco acrescentado
    abre fora da nota e fecha dentro, e, se a palavra do começo também
    mudou, a apagada sai antes da nota, no texto corrido.
@@ -630,7 +631,8 @@
    =\emph=, =\textbf=, =\textit= ou =\texttt= conta como uma palavra só, pelo
    =bin/fonte-no-latexdiff.py=: o que mudou sai apagado e reescrito
    inteiro, e o que não mudou, colado a uma mudança, pode entrar no bloco
-   dela. A nota
+   dela. Entre aspas (=\enquote=), pelo mesmo script, as palavras mudadas
+   saem marcadas como no texto corrido, e não a citação inteira, e a nota
    para o orientador (=\notamudou= e =\notapergunta=) que mudou sai com
    as palavras marcadas dentro dela, como no texto corrido (o texto de um
    comando que o =latexdiff= não conhece, como o =\linktexto=, fica sem

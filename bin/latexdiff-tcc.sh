@@ -22,10 +22,10 @@
 # --append-textcmd, o --append-context2cmd e o PICTUREENV, sem as
 # siglas, as figuras, as listagens, a troca da forma antiga da linha da
 # fonte pelo \fonte, o ¶ das quebras com a fusão da removida, os
-# marcadores do realce, a troca dos comandos de fonte, a
+# marcadores do realce, a troca dos comandos de fonte e das aspas, a
 # opção das notas fora da abertura e o nome do par de cada nota, a marca
-# dos verbetes do glossário, o
-# \pergunta seguro e o nome do rótulo que saiu no \ref apagado; lá, o
+# dos verbetes do glossário, o \pergunta seguro e o nome do rótulo que
+# saiu no \ref apagado; lá, o
 # --exclude-safecmd=realce deixa o \realce fora do \DIFadd, e o trecho que
 # só ganhou o realce sai apagado e reescrito.
 #
@@ -228,6 +228,14 @@
 # (--append-textcmd), ele fica fora da marca, e o argumento sai com as
 # palavras apagadas e acrescentadas, como o texto corrido.
 #
+# Aspas (\enquote, do csquotes): pelo mesmo motivo, a citação que mudou
+# ia inteira, a velha, para um comentário %DIFDELCMD, e a nova saía sem
+# marca. Como comando de texto, a abertura de uma citação apagada pode
+# casar com a de outra acrescentada, como no \emph. O
+# bin/fonte-no-latexdiff.py troca as duas pontas do \enquote por marcas
+# seguras sem argumento de texto, e as palavras da citação entram no
+# latexdiff como texto corrido, no corpo e nas notas.
+#
 # Notas para o orientador (\notamudou e \notapergunta, no
 # texto/latex/tcc.tex): pelo mesmo motivo, a nota que mudou por dentro ia
 # inteira, a velha, para um comentário %DIFDELCMD, e a nova saía inteira e
@@ -368,7 +376,11 @@ latexdiff --flatten --packages=biblatex --config="$PICT" --config="$SIGLAS" \
     # No balão do \pergunta, uma string do PDF, como o \gls... de lá.
     print "\\ifdefined\\pdfstringdefDisableCommands\\pdfstringdefDisableCommands{%"
     print "  \\def\\ADDgls{\\gls}\\def\\ADDglspl{\\glspl}\\def\\ADDGls{\\Gls}\\def\\ADDGlspl{\\Glspl}%"
-    print "  \\def\\DELgls{\\gls}\\def\\DELglspl{\\glspl}\\def\\DELGls{\\Gls}\\def\\DELGlspl{\\Glspl}}\\fi"
+    print "  \\def\\DELgls{\\gls}\\def\\DELglspl{\\glspl}\\def\\DELGls{\\Gls}\\def\\DELGlspl{\\Glspl}%"
+    # Os sinais do csquotes que o bin/fonte-no-latexdiff.py põe, que o
+    # csquotes não define nas strings do PDF.
+    print "  \\def\\textooquote{\\textquotedblleft}\\def\\textcoquote{\\textquotedblright}%"
+    print "  \\def\\textoiquote{\\textquoteleft}\\def\\textciquote{\\textquoteright}}\\fi"
     print "%DIF FIM DAS SIGLAS"
     feito = 1
   }

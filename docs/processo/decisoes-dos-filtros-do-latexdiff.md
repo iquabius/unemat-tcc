@@ -100,6 +100,7 @@ que hoje é o `linhas_novas()` do módulo comum.
 |---|---|---|
 | `marcar-quebras.py` | linha em branco num bloco acrescentado ou apagado: quebra inserida ou removida; a de dentro de um literal ou do `PICTUREENV` fica | não: inserida ou removida é comparação |
 | `fonte-no-latexdiff.py depois` | o `\TCCemph` num bloco mudado sai um comando por palavra, salvo, desde 2026-11-24, o que tem um `%` | não: o bloco é da comparação; o passo `antes` já age no `.tex` |
+| `fonte-no-latexdiff.py depois` (2026-11-24) | o `\enquote` de fora volta, com os de dentro, se a abertura saiu fora dos blocos e o miolo, sem marca; senão, os sinais do csquotes | não: depende do que a comparação marcou |
 | `nota-no-latexdiff.py antes` (2026-11-26) | a nota velha e a nova que formam par, com o mesmo nome: as cópias iguais, ou a cópia que sobra de um lado e a que sobra do outro, do mesmo comando, com pelo menos metade das palavras da mais curta na outra, na mesma ordem; a velha sem par nem cópia no lado novo tem um nome que o lado novo não tem | sim: das notas das duas pastas, antes do latexdiff, que casa as notas pelo nome do comando |
 | `nota-no-latexdiff.py depois` (2026-11-24) | a opção colada à chave volta à nota; a que uma marca separou dela vai à nota viva de antes, salvo num bloco apagado | não: o bloco é da comparação; o passo `antes` já age no `.tex` |
 | `nota-no-latexdiff.py depois` (2026-11-24) | o bloco que cruza a chave da nota viva se parte nela | não: o bloco é da comparação |
