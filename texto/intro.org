@@ -147,7 +147,7 @@ de depurar.
 
    O objetivo geral é comparar, segundo as [[glspl:dc]], a usabilidade das
    [[glspl:notacao]] de [[glspl:modelo-prog]] que vão do imperativo ao
-   declarativo, em interfaces típicas da web, em TypeScript.
+   declarativo, em interfaces da web, em TypeScript.
    Especificamente:
 
    - implementar cinco interfaces gráficas com Web Component, Lit, React e
