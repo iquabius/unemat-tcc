@@ -331,9 +331,10 @@ No último passo, o RxJS leva os derivados do React aos combinadores, em que a
 dependência se escreve com operadores sobre \glspl{fluxo-eventos} que
 nomeiam as fontes, como o \texttt{combineLatest} \cite{reactivex2026}.
 
-Os outros passos do \gls{nucleo} aplicam ou tiram um conceito da \gls{pr},
-e o passo de controle e as formas de controle existem para que a diferença que
-cada um traz tenha uma causa só.
+Fora o passo de controle, cada passo do \gls{nucleo} muda o modo de um eixo.
+O passo de controle existe para separar o que a \gls{tecnologia} muda do que
+o \gls{modelo-prog} muda, e não promete uma causa só, porque muda juntos a
+\gls{montagem} e o \gls{modelo-compon}.
 A \emph{forma de controle} é uma forma escrita que a documentação da
 \gls{tecnologia} não mostra, escolhida para que o passo seguinte mude uma
 coisa só.

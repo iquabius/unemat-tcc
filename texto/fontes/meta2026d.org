@@ -23,7 +23,7 @@
 - Lido em: =acervo/paginas-web/react2026-usereducer.md=, l. 41.
 - Conferido: 2026-10-31.
 
-* [[file:../comparacao.org::Os outros passos do \[\[gls:nucleo\]\] aplicam][comparacao: Os outros passos do núcleo aplicam]] (a forma recomendada)
+* [[file:../comparacao.org::Fora o passo de controle, cada passo][comparacao: Fora o passo de controle, cada passo]] (a forma recomendada)
 - Frase: “O contrário dela é a /forma recomendada/, a que a documentação
   mostra, como o =useReducer= (Meta Platforms, 2026d)”.
 - Trecho: “`useReducer` is a React Hook that lets you add a reducer to your
