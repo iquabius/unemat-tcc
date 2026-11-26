@@ -218,6 +218,8 @@ de depurar.
   Como a avaliação cabe ao autor, nenhum outro avaliador confere as posições em
   cada dimensão, e a familiaridade dele com as [[glspl:tecnologia]] é desigual,
   maior com o React.
+  Na terceira [[gls:rodada]], quando o autor está mais acostumado à
+  [[gls:notacao]] de partida, a nova pode lhe parecer mais complexa.
   O instrumento é analítico: aponta diferenças que convém testar depois com
   programadores [[cite:kiss2014][p. 103]].
   Para [[textcite:moody2009][p. 152]], as [[glspl:dc]] servem para descrever, e
