@@ -136,10 +136,15 @@ de depurar.
   {{{alvo(p12)}}}(P1.2) {{{enun-p12}}}
   @@latex:\notamudou{\textbf{As duas subperguntas são novas}, adicionadas no início da revisão bibliográfica de 2026. Porém a estimativa das páginas saiu do controle depois que o delineamento foi afinado com tanto controle; veja \linktexto{intro:rodadas}{o parágrafo das rodadas} no fim da introdução.}@@
 
-  Conhecer essas diferenças pode ajudar quem programa interfaces a escolher uma
-  [[gls:tecnologia]] sabendo em que a [[gls:notacao]] do [[gls:modelo-prog]]
-  dela difere em cada /[[gls:exigencia]]/: o que uma interface gráfica pede ao
-  [[gls:modelo-prog]].
+  Conhecer essas diferenças pode ajudar quem programa interfaces a escolher
+  entre [[glspl:tecnologia]] que usam a mesma linguagem, o TypeScript, sabendo
+  em que a [[gls:notacao]] do [[gls:modelo-prog]] de cada uma difere em cada
+  /[[gls:exigencia]]/: o que uma interface gráfica pede ao [[gls:modelo-prog]].
+  Num estudo da adoção de linguagens, o código existente, a experiência e as
+  bibliotecas de código aberto pesam mais que as características da própria
+  linguagem, mas, entre essas características, os programadores dão mais
+  importância ao poder de expressão do que à corretude
+  [[cite:meyerovich2013][p. 1 e 17]].
   À parte, o trabalho diz o que cada diferença facilita ou dificulta na procura,
   na compreensão e na modificação do código, atividades que também se fazem na
   manutenção.
