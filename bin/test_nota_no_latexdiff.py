@@ -49,6 +49,123 @@ class Marcar(unittest.TestCase):
         self.assertEqual(nd.marcar(texto), texto)
 
 
+class Parear(unittest.TestCase):
+    VELHO = ("\\notamudou[inline]{A nota  que fica igual.}\n"
+             "\\notamudou{Uma nota que muda só no fim.}\n"
+             "\\notamudou{Sai inteira, sem nada em comum.}\n"
+             "\\notapergunta{Uma nota que muda só no fim?}\n")
+    NOVO = ("\\notamudou{A nota que fica igual.}\n"
+            "\\notamudou{Uma nota que muda só no começo.}\n"
+            "\\notamudou{Entra, de outro assunto.}\n")
+
+    def nomes(self):
+        return nd.parear(nd.notas(self.VELHO), nd.notas(self.NOVO))
+
+    def test_a_igual_e_a_mudada_tem_o_nome_da_nova(self):
+        velhos, novos = self.nomes()
+        velhas, novas = nd.notas(self.VELHO), nd.notas(self.NOVO)
+        self.assertEqual(velhos[velhas[0]], novos[novas[0]])
+        self.assertEqual(velhos[velhas[1]], novos[novas[1]])
+
+    def test_a_sem_par_e_a_de_outro_comando_tem_um_nome_so_delas(self):
+        velhos, novos = self.nomes()
+        velhas = nd.notas(self.VELHO)
+        sozinhos = [velhos[velhas[2]], velhos[velhas[3]]]
+        self.assertEqual(len(set(sozinhos)), 2)
+        self.assertFalse(set(sozinhos) & set(novos.values()))
+
+    def test_metade_das_palavras_da_mais_curta(self):
+        curta = ("\\notamudou", "Um dois três quatro.")
+        for longa, par in (("Um dois cinco seis sete oito nove.", True),
+                           ("Um cinco seis sete oito nove.", False)):
+            velhos, novos = nd.parear([curta], [("\\notamudou", longa)])
+            self.assertEqual(velhos[curta] == novos[("\\notamudou", longa)], par, longa)
+
+    def test_as_palavras_na_mesma_ordem_sao_a_maior_subsequencia(self):
+        # Os blocos do difflib contam uma palavra; a maior subsequência, duas.
+        self.assertEqual(nd.em_ordem("a b a".split(), "b c a".split()), 2)
+        velha, nova = ("\\notamudou", "a b a"), ("\\notamudou", "b c a")
+        velhos, novos = nd.parear([velha], [nova])
+        self.assertEqual(velhos[velha], novos[nova])
+
+    def test_a_copia_que_sobra_forma_par(self):
+        igual = ("\\notamudou", "Nota repetida com palavras.")
+        mudada = ("\\notamudou", "Nota repetida com outras palavras.")
+        velhos, novos = nd.parear([igual, igual], [igual, mudada])
+        self.assertEqual(velhos[igual], novos[igual])
+        self.assertEqual(novos[mudada], novos[igual])
+
+    def test_a_copia_que_nao_sobra_nao_forma_par(self):
+        igual = ("\\notamudou", "Nota repetida com palavras.")
+        mudada = ("\\notamudou", "Nota repetida com outras palavras.")
+        velhos, novos = nd.parear([igual], [igual, mudada])
+        self.assertNotEqual(novos[mudada], velhos[igual])
+
+    def test_os_comentarios_nao_contam(self):
+        comentario = "% " + " ".join(f"p{k}" for k in range(20)) + "\n"
+        velho = "\\notamudou{Primeira.\n" + comentario + "}"
+        novo = "\\notamudou{Segunda.\n" + comentario + "}"
+        velhos, novos = nd.parear(nd.notas(velho), nd.notas(novo))
+        self.assertNotEqual(velhos[nd.notas(velho)[0]], novos[nd.notas(novo)[0]])
+
+    def test_o_comentario_no_meio_da_palavra_a_junta(self):
+        # O TeX lê des%..\nconto como "desconto": a nota não tem "conto".
+        velho = "\\notamudou{Um des% comentário\n  conto vence.}"
+        novo = "\\notamudou{Um conto tem cenas.}"
+        self.assertEqual(nd.notas(velho), [("\\notamudou", "Um desconto vence.")])
+        velhos, novos = nd.parear(nd.notas(velho), nd.notas(novo))
+        self.assertNotEqual(velhos[nd.notas(velho)[0]], novos[nd.notas(novo)[0]])
+
+    def test_o_rotulo_da_seta_conta(self):
+        # O \setanota diz qual é a nota: com o mesmo rótulo, a curta que
+        # mudou a palavra forma par (decisão do autor de 2026-11-26).
+        velho = "\\notamudou{\\setanota{rodadas}Ano}"
+        novo = "\\notamudou{\\setanota{rodadas}Dia}"
+        velhos, novos = nd.parear(nd.notas(velho), nd.notas(novo))
+        self.assertEqual(velhos[nd.notas(velho)[0]], novos[nd.notas(novo)[0]])
+
+    def test_o_nome_nao_junta_duas_notas_sem_nada_em_comum(self):
+        # A nova repetida forma par com as duas velhas; a velha que já tem
+        # par não forma outro com uma nova sem relação com a primeira.
+        nova = ("\\notamudou", "um dois tres quatro cinco seis")
+        outra = ("\\notamudou", "sete oito nove dez")
+        velhas = [("\\notamudou", "um dois tres quatro cinco"),
+                  ("\\notamudou", "um dois tres quatro sete oito")]
+        velhos, novos = nd.parear(velhas, [nova, nova, outra])
+        self.assertEqual(velhos[velhas[0]], novos[nova])
+        self.assertEqual(velhos[velhas[1]], novos[nova])
+        self.assertNotEqual(novos[outra], novos[nova])
+
+    def test_o_nome_nao_liga_notas_sem_palavra_em_comum(self):
+        # Pela cópia que fica nos dois lados, e por dois grupos ligados
+        # pelo centro (achados numa busca aleatória).
+        for velhas, novas in (("zw cd xy|cd|cd|ab xy", "cd zw|cd ab|cd|cd ab"),
+                              ("cd|ab zw ef|ef|cd", "cd xy|zw cd|zw cd|ab")):
+            velhas = [("\\notamudou", t) for t in velhas.split("|")]
+            novas = [("\\notamudou", t) for t in novas.split("|")]
+            velhos, novos = nd.parear(velhas, novas)
+            for v in velhas:
+                for n in novas:
+                    if v != n and velhos[v] == novos[n]:
+                        self.assertTrue(nd.em_ordem(v[1].split(), n[1].split()), (v, n))
+
+    def test_vence_o_par_de_mais_palavras_iguais(self):
+        velha = ("\\notamudou", "Um dois três quatro cinco seis.")
+        novas = [("\\notamudou", "Um dois três sete."), ("\\notamudou", "Um dois três quatro cinco.")]
+        velhos, novos = nd.parear([velha], novas)
+        self.assertEqual(velhos[velha], novos[novas[1]])
+
+    def test_marcar_da_o_nome_a_nota_e_ao_fim(self):
+        velhos, _ = self.nomes()
+        nome = velhos[nd.notas(self.VELHO)[2]]
+        self.assertIn(f"\\notamudouTCC{nome}{{Sai inteira, sem nada em comum.}}\\NOTAfim{{{nome}}}",
+                      nd.marcar(self.VELHO, velhos))
+
+    def test_ida_e_volta_com_os_nomes(self):
+        texto = "\\begin{document}\n" + self.VELHO
+        self.assertEqual(nd.devolver(nd.marcar(texto, self.nomes()[0])), texto)
+
+
 class Devolver(unittest.TestCase):
     def test_ida_e_volta_e_identidade(self):
         texto = ("\\begin{document}\na\\notamudou[acima=1cm]{X}\n"
