@@ -3,7 +3,8 @@
 # SPDX-License-Identifier: MIT
 """Testes do bin/nota-no-latexdiff.py, sem o latexdiff: os do devolver()
 seguem a saída do latexdiff 1.4.0 com as opções do bin/latexdiff-tcc.sh, e os
-do marcar() são sobre o .tex de entrada.
+do marcar() são sobre o .tex de entrada. Os casos com
+o latexdiff e os dois motores estão no test_latexdiff_tcc.py.
 
     python3 -m unittest discover -s bin -p 'test_*.py'
 """

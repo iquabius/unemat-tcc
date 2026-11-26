@@ -12,7 +12,8 @@ tarefa, está na versão nova, mas num ponto que só a saída localiza.
 
 O `bin/latexdiff-tcc.sh` copia os `.tex` dos diretórios dos dois lados
 para um diretório temporário, reescreve as cópias (a "Fonte:" das
-listagens e os passos `antes` do `bin/realce-no-latexdiff.py` e do
+listagens e os passos `antes` do `bin/realce-no-latexdiff.py`, do
+`bin/nota-no-latexdiff.py`, que é de 2026-11-24, e do
 `bin/fonte-no-latexdiff.py`) e as passa ao `latexdiff --flatten`, que
 resolve os `\input`. Em `3b38fef0`, os filtros depois dele liam só a
 saída, pela entrada padrão, e nenhum recebia o caminho dos dois `.tex`;
@@ -22,7 +23,9 @@ recebiam o diretório do novo, para compilar. A exceção era o
 decide por eles, porque o `--flatten` não expande o
 `\loadglsentries`. Depois do levantamento, a listagem e a tabela
 recebem também o diretório do velho, e o par lado a lado, o do velho e
-o do novo (seção "O que passou a ler o .tex velho").
+o do novo (seção "O que passou a ler o .tex velho"); o passo `antes` do
+`bin/nota-no-latexdiff.py`, desde 2026-11-26, a pasta de cada lado, e lê
+as notas das duas juntas para dar o mesmo nome às de cada par.
 
 Ler o `.tex` pede o caminho dele passado ao filtro e um casamento entre
 a posição na saída e a posição no `.tex`, que o latexdiff não dá: a
@@ -97,6 +100,9 @@ que hoje é o `linhas_novas()` do módulo comum.
 |---|---|---|
 | `marcar-quebras.py` | linha em branco num bloco acrescentado ou apagado: quebra inserida ou removida; a de dentro de um literal ou do `PICTUREENV` fica | não: inserida ou removida é comparação |
 | `fonte-no-latexdiff.py depois` | o `\TCCemph` num bloco mudado sai um comando por palavra | não: o bloco é da comparação; o passo `antes` já age no `.tex` |
+| `nota-no-latexdiff.py antes` (2026-11-26) | a nota velha e a nova que formam par, com o mesmo nome: as cópias iguais, ou a cópia que sobra de um lado e a que sobra do outro, do mesmo comando, com pelo menos metade das palavras da mais curta na outra, na mesma ordem; a velha sem par nem cópia no lado novo tem um nome que o lado novo não tem | sim: das notas das duas pastas, antes do latexdiff, que casa as notas pelo nome do comando |
+| `nota-no-latexdiff.py depois` (2026-11-24) | a opção colada à chave volta à nota; a que uma marca separou dela vai à nota viva de antes, salvo num bloco apagado | não: o bloco é da comparação; o passo `antes` já age no `.tex` |
+| `nota-no-latexdiff.py depois` (2026-11-24) | o bloco que cruza a chave da nota viva se parte nela | não: o bloco é da comparação |
 | `realce-no-latexdiff.py depois` | o `\realce` volta se o miolo saiu sem marca | não: depende do que a comparação marcou |
 | `listagem-no-latexdiff.py` | o par é o bloco apagado com um `minted` seguido do acrescentado com um da mesma linguagem | não: a adjacência é da saída |
 | `listagem-no-latexdiff.py` | o código da velha, tirado do `%DIFDELCMD <` (`velho_de()`) | sim, pelo `\label` do float; o latexdiff escreve duas linhas vazias seguidas como uma (`LINHA_VELHA`), e o `.tex` velho as dá exatas (seção "O que passou a ler o .tex velho") |

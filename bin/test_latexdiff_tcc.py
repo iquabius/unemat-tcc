@@ -183,17 +183,18 @@ class Latexdiff(unittest.TestCase):
         cls.erros = latexdiff.stderr
         (cls.dir / "latexdiff.tex").write_text(cls.tex, encoding="utf-8")
 
-    def compila(self, vezes=1, motor="pdflatex"):
+    def compila(self, vezes=1, motor="pdflatex", pasta=None):
         """Compila o .tex e devolve o .log; o glossário só sai na segunda."""
+        pasta = pasta or self.dir
         for _ in range(vezes):
             pdf = subprocess.run(
                 HOST + ["sh", "-c", 'cd "$1" && exec "$2" -interaction=nonstopmode '
-                        '-halt-on-error latexdiff.tex', "sh", str(self.dir), motor],
+                        '-halt-on-error latexdiff.tex', "sh", str(pasta), motor],
                 capture_output=True, text=True)
             erros = [linha for linha in pdf.stdout.splitlines()
                      if linha.startswith("!")]
             self.assertEqual(pdf.returncode, 0, erros)
-        return (self.dir / "latexdiff.log").read_text(encoding="utf-8", errors="replace")
+        return (pasta / "latexdiff.log").read_text(encoding="utf-8", errors="replace")
 
 
 class EmphEntreParagrafos(Latexdiff):
@@ -284,6 +285,261 @@ class FonteMudada(Latexdiff):
                       "\\DIFaddFL{adaptado de Fulano", "\\DIFdelFL{2 }",
                       "\\DIFaddFL{9 }"):
             self.assertIn(marca, texto)
+
+
+# O todonotes e as notas para o orientador como no texto/latex/tcc.tex.
+NOTAS_PREAMBULO = "".join(
+    re.search(padrao, (CLASSE.parent / "tcc.tex").read_text(encoding="utf-8"), re.M)[0]
+    + "\n" for padrao in (
+        r"^\\usepackage\[.*\]\{todonotes\}$", r"^\\setuptodonotes\{.*\}$",
+        r"^\\definecolor\{notamudou\}.*$", r"^\\definecolor\{notapergunta\}.*$",
+        r"^\\newcommand\{\\notamudou\}.*$", r"^\\newcommand\{\\notapergunta\}.*$"))
+
+
+def notas(rodadas, pergunta):
+    return documento(f"""\
+    Um parágrafo que não muda.
+
+    \\notamudou[inline,list,prepend,caption={{\\textbf{{1. Rodadas}}}}]{{\\textbf{{As
+    três rodadas são novas}}; {rodadas}}}
+
+    Outro parágrafo, com uma nota na margem.\\notapergunta{{{pergunta}}}
+    """, NOTAS_PREAMBULO)
+
+
+class NotaMudada(Latexdiff):
+    """A nota para o orientador que mudou por dentro, no corpo e na
+    margem (a das rodadas, na introdução de 2026-11-24). Como comando
+    que o latexdiff não conhece, a nota velha ia inteira para um
+    comentário %DIFDELCMD, e a nova saía inteira e sem marca."""
+    CASO = (notas("não se aplicando à notação, como Kiss observou ao deixar oito "
+                  "delas de fora.", "Fica a primeira rodada?"),
+            notas("pesando pouco. Kiss deixou oito de fora: cinco pesaram pouco.",
+                  "Fica a segunda rodada?"))
+
+    def test_compila_nos_dois_motores(self):
+        self.compila()
+        self.compila(motor="lualatex")
+
+    def test_so_as_palavras_mudadas_levam_a_marca(self):
+        texto = sem_comentarios(corpo(self.tex))
+        self.assertEqual(texto.count("\\notamudou["), 1)
+        self.assertEqual(texto.count("\\notapergunta{"), 1)
+        self.assertNotIn("\\DIFdelbegin", texto.split("\\notamudou[")[0])
+        for marca in ("\\DIFdel{não se aplicando", "\\DIFadd{pesando pouco",
+                      "\\DIFdel{primeira }", "\\DIFadd{segunda }"):
+            self.assertIn(marca, texto)
+
+
+class NotaNovaInteira(Latexdiff):
+    """A nota nova inteira sai com o texto no \\DIFadd, como o texto
+    corrido novo (escolha do autor em 2026-11-24)."""
+    CASO = (documento("Um parágrafo que não muda.\n"),
+            documento("Um parágrafo que não muda.\n"
+                      "\\notamudou[inline]{Uma nota que entra inteira.}\n",
+                      NOTAS_PREAMBULO))
+
+    def test_compila_nos_dois_motores(self):
+        self.compila()
+        self.compila(motor="lualatex")
+
+    def test_o_texto_da_nota_leva_a_marca(self):
+        self.assertIn("\\notamudou[inline]{\\DIFadd{Uma nota que entra inteira.}}",
+                      sem_comentarios(corpo(self.tex)))
+
+
+class NotaApagadaETrocada(Latexdiff):
+    """A nota apagada inteira não se executa no PDF, como antes das notas
+    serem marcadas por dentro: executada, a apagada que abre um assunto
+    ([list,prepend,caption=...]) entraria na lista de assuntos, e a nota
+    que trocou de cor, de \\notamudou para \\notapergunta, entraria nela
+    duas vezes."""
+    CASO = (documento("""\
+    Um parágrafo que não muda.
+    \\notamudou[inline,list,prepend,caption={1. Mudanças}]{Uma nota que troca de cor.}
+
+    Outro parágrafo.\\notamudou[list,prepend,caption={2. Apagada}]{Uma nota que sai.}
+    """, NOTAS_PREAMBULO),
+            documento("""\
+    Um parágrafo que não muda.
+    \\notapergunta[inline,list,prepend,caption={1. Mudanças}]{Uma nota que troca de cor.}
+
+    Outro parágrafo.
+    """, NOTAS_PREAMBULO))
+
+    def test_compila_nos_dois_motores(self):
+        self.compila()
+        self.compila(motor="lualatex")
+
+    def test_so_a_nota_nova_se_executa(self):
+        texto = sem_comentarios(corpo(self.tex))
+        self.assertEqual(re.findall(r"\\nota(?:mudou|pergunta)\b", texto),
+                         ["\\notapergunta"])
+        self.assertNotIn("que sai", texto)
+
+
+class NotaApagadaAoLadoDeNovas(Latexdiff):
+    """A nota apagada no lugar de duas novas, e a apagada ao lado de outra
+    que mudou: o latexdiff 1.4.0 casa as notas de um trecho mudado pelo
+    nome do comando, e as palavras da apagada saíam apagadas dentro de uma
+    nova ou da mudada."""
+    CASO = (documento("""\
+    Um parágrafo que não muda, com várias palavras antes das notas.
+    \\notamudou{Sai inteira zzum com zzdois as zztres palavras zzquatro dela.}
+    Outro parágrafo que não muda, com várias palavras depois das notas.
+
+    Um terceiro parágrafo, com duas notas coladas.
+    \\notapergunta{Apagada zzcinco também zzseis sem zzsete par.}
+    \\notapergunta{A pergunta que fica muda no fim, com o resto igual?}
+    O parágrafo seguinte muda.
+    """, NOTAS_PREAMBULO),
+            documento("""\
+    Um parágrafo que não muda, com várias palavras antes das notas.
+    \\notamudou[color=red]{De cada modelo, a adequação ao problema.}
+    \\notamudou[inline]{Uma nota que entra, com outro assunto.}
+    Outro parágrafo que não muda, com várias palavras depois das notas.
+
+    Um terceiro parágrafo, com duas notas coladas.
+    \\notapergunta{A pergunta que fica muda no começo, com o resto igual?}
+    O parágrafo seguinte mudou.
+    """, NOTAS_PREAMBULO))
+
+    def test_compila_nos_dois_motores(self):
+        self.compila()
+        self.compila(motor="lualatex")
+
+    def test_a_apagada_fica_inteira_no_comentario(self):
+        texto = sem_comentarios(corpo(self.tex))
+        self.assertNotIn("zz", texto)
+        self.assertNotRegex(self.tex, r"TCC[a-z]*\{|NOTAfim|nota(?:mudou|pergunta)TCC")
+        comentarios = "".join(re.findall(r"%DIFDELCMD < ([^\n]*)", self.tex))
+        for palavra in ("zzum", "zzquatro", "zzcinco", "zzsete"):
+            self.assertIn(palavra, comentarios)
+        self.assertIn("\\DIFdel{fim}", texto)
+        self.assertIn("\\DIFadd{começo}", texto)
+
+
+class NotaRepetidaMudada(Latexdiff):
+    """Duas notas iguais, e uma delas muda: com a nota igual já casada
+    impedindo a cópia mudada de formar par, a mudada saía inteira nova, sem
+    as palavras marcadas."""
+    CASO = tuple(documento(f"""\
+    Antes.
+    \\notamudou{{Nota repetida com palavras.}}
+    Meio que fica.
+    \\notamudou{{Nota repetida com {palavra}palavras.}}
+    Depois.
+    """, NOTAS_PREAMBULO) for palavra in ("", "outras "))
+
+    def test_compila_nos_dois_motores(self):
+        self.compila()
+        self.compila(motor="lualatex")
+
+    def test_so_a_palavra_nova_leva_a_marca(self):
+        texto = sem_comentarios(corpo(self.tex))
+        self.assertIn("\\notamudou{Nota repetida com \\DIFaddbegin \\DIFadd{outras }", texto)
+        self.assertNotIn("DIFdel", texto)
+
+
+def notas_com_opcao(antes, primeira, segunda, terceira, palavra, preambulo):
+    return documento(f"""\
+    Um parágrafo que não muda.
+
+    \\notamudou{primeira}{{Uma nota que só muda de lugar, com várias palavras.}}
+
+    Outro parágrafo.\\notapergunta{segunda}{{{palavra} pergunta com várias palavras iguais?}}
+
+    Um parágrafo {antes}.\\notamudou{terceira}{{{palavra} nota com várias palavras iguais.}}
+    """, preambulo)
+
+
+NOTAS_DESLIGADAS = "\\usepackage{hyperref}\n" + NOTAS_PREAMBULO.replace(
+    "\\usepackage[", "\\usepackage[disable,", 1)
+
+
+class NotaComOpcaoMudada(Latexdiff):
+    """A nota cujo argumento opcional mudou ([inline] que entra ou sai, o
+    [color=...] que troca), sozinho, com a primeira palavra e com o texto
+    de antes da nota. O latexdiff 1.4.0 abria o bloco acrescentado fora da
+    nota e o fechava dentro do argumento dela, e a palavra apagada saía
+    fora da nota, no texto corrido."""
+    PREAMBULO = NOTAS_PREAMBULO
+    CASO = (notas_com_opcao("velho, antes da nota", "", "[inline]",
+                            "[color=red]", "Primeira", PREAMBULO),
+            notas_com_opcao("novo, que vem antes", "[inline]", "",
+                            "[color=green]", "Segunda", PREAMBULO))
+
+    def test_compila_nos_dois_motores(self):
+        self.compila()
+        self.compila(motor="lualatex")
+
+    def test_as_marcas_ficam_dentro_da_nota(self):
+        texto = sem_comentarios(corpo(self.tex))
+        self.assertNotIn("TCCnotaopc", self.tex)
+        self.assertNotIn("\\DIFadd{}", texto)
+        self.assertIn("\\notamudou[inline]{Uma nota que só muda", texto)
+        trocada = ("\\DIFdelbegin \\DIFdel{Primeira }\\DIFdelend "
+                   "\\DIFaddbegin \\DIFadd{Segunda }\\DIFaddend ")
+        self.assertIn("\\notapergunta{" + trocada + "pergunta", texto)
+        self.assertIn("\\DIFaddend \\notamudou[color=green]{" + trocada + "nota", texto)
+        for nota in re.findall(r"\\nota(?:mudou|pergunta)(?:\[[^]]*\])?\{([^\n]*)\}\n", texto):
+            for lado in ("add", "del"):
+                self.assertEqual(nota.count(f"\\DIF{lado}begin"), nota.count(f"\\DIF{lado}end"))
+
+
+class NotaComOpcaoMudadaDesligada(NotaComOpcaoMudada):
+    """A mesma, com as notas desligadas (o [disable] da versão entregue),
+    em que o \\DIFaddend cruzado sumiria com o argumento: no PDF com o
+    preâmbulo do bin/anotar-latexdiff.py, as mudanças fecham."""
+    CASO = tuple(t.replace(NOTAS_PREAMBULO, NOTAS_DESLIGADAS)
+                 for t in NotaComOpcaoMudada.CASO)
+
+    def test_as_mudancas_fecham_no_pdf_anotado(self):
+        # O .aux do .tex anotado tem comandos do montar: numa pasta à parte.
+        pasta = self.dir / "anotado"
+        pasta.mkdir()
+        (pasta / "difresumo.tex").write_text("", encoding="utf-8")
+        (pasta / "latexdiff.tex").write_text(self.tex, encoding="utf-8")
+        anotar.montar(pasta / "latexdiff.tex")
+        for motor in ("pdflatex", "lualatex"):
+            self.assertNotIn("Marcas do latexdiff abertas",
+                             self.compila(motor=motor, pasta=pasta))
+
+
+class NotaComTextoMudadoDepois(Latexdiff):
+    """A nota que muda no fim, e a frase depois dela que ganha uma palavra
+    antes e outra depois de uma palavra igual: o
+    latexdiff 1.4.0 juntava a palavra igual à chave que fecha
+    a nota velha, e a nova ficava dentro do bloco acrescentado, com a
+    palavra apagada do corpo dentro da nota."""
+    CASO = (documento("""\
+    \\notamudou[inline]{A pergunta era uma só.}
+    Agora a pergunta é outra.
+
+    \\notapergunta{Fica a primeira?}
+    Agora a resposta é outra.
+    """, NOTAS_PREAMBULO),
+            documento("""\
+    \\notamudou[inline]{A pergunta era uma só e outra.}
+    Agora a pergunta é outra.
+
+    \\notapergunta{Fica a primeira, sim?}
+    E Agora também a resposta é outra.
+    """, NOTAS_PREAMBULO))
+
+    def test_compila_nos_dois_motores(self):
+        self.compila()
+        self.compila(motor="lualatex")
+
+    def test_as_marcas_fecham_dentro_da_nota(self):
+        texto = sem_comentarios(corpo(self.tex))
+        self.assertNotIn("NOTAfim", self.tex)
+        notas_ = re.findall(r"\\nota(?:mudou|pergunta)(?:\[inline\])?\{([^\n]*)\}", texto)
+        self.assertEqual(len(notas_), 2)
+        for nota in notas_:
+            self.assertNotIn("Agora", nota)
+            for lado in ("add", "del"):
+                self.assertEqual(nota.count(f"\\DIF{lado}begin"), nota.count(f"\\DIF{lado}end"))
 
 
 def tres_fontes(listagem, figura, tabela):

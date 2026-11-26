@@ -182,7 +182,8 @@
    latexdiff para o minted com a configuração =PICTUREENV=. Além disso
    desativamos a visualização do PDF depois da compilação do =latexmk=.
 
-   Quatro opções são necessárias:
+   Além do =PICTUREENV= e das opções de compilação e de saída, são cinco as
+   opções:
 
    - =--main texto/latex/tcc.tex=: sem ela o =git-latexdiff= tenta
      adivinhar o arquivo principal e desiste quando encontra mais de um
@@ -204,6 +205,14 @@
      =%DIFDELCMD= e sairia do PDF. Como comando de texto, o
      =\fonte= fica fora da marca, e o argumento sai com as palavras
      apagadas e acrescentadas.
+   - =--append-context2cmd="nota(?:mudou|pergunta)"=: as notas para o
+     orientador (=\notamudou= e =\notapergunta=) pelo mesmo motivo do
+     =\fonte=: sem ela, a nota que mudou por dentro sai inteira, sem
+     marca. Como =context2=, e não como comando de texto, a nota apagada
+     inteira em geral fica no comentário e não entra na lista de assuntos;
+     aqui, sem o =bin/nota-no-latexdiff.py=, as palavras dela podem sair
+     apagadas dentro de outra nota do mesmo comando, colada a ela ou no
+     mesmo trecho mudado.
 
    O =git-latexdiff= compila numa cópia em =/tmp=, de onde o
    =texto/latex/latexmkrc= não acha o =texto/.venv= do repositório
@@ -226,6 +235,7 @@
      --packages=biblatex \
      --exclude-safecmd=realce \
      --append-textcmd=fonte \
+     --append-context2cmd="nota(?:mudou|pergunta)" \
      --config="PICTUREENV=(?:picture|DIFnomarkup|minted|tikzpicture)[\w\d*@]*" \
      --no-view \
      --output texto/pdf/latexdiff.pdf \
@@ -252,7 +262,10 @@
    pergunta de pesquisa cujo enunciado mudou sai só com o rótulo novo,
    sem marca, e o velho fica num comentário. A referência apagada a um
    rótulo que saiu, como o de uma listagem que trocou de rótulo, sai
-   "??".
+   "??". A nota para o orientador cujo argumento
+   opcional mudou cruza as marcas com a chave dela: o bloco acrescentado
+   abre fora da nota e fecha dentro, e, se a palavra do começo também
+   mudou, a apagada sai antes da nota, no texto corrido.
 
 ** Exportar pelo terminal
 
@@ -617,7 +630,16 @@
    =\emph=, =\textbf=, =\textit= ou =\texttt= conta como uma palavra só, pelo
    =bin/fonte-no-latexdiff.py=: o que mudou sai apagado e reescrito
    inteiro, e o que não mudou, colado a uma mudança, pode entrar no bloco
-   dela. A pergunta de pesquisa (=\pergunta=, ADR 0046) cujo enunciado
+   dela. A nota
+   para o orientador (=\notamudou= e =\notapergunta=) que mudou sai com
+   as palavras marcadas dentro dela, como no texto corrido (o texto de um
+   comando que o =latexdiff= não conhece, como o =\linktexto=, fica sem
+   marca), mesmo se o argumento opcional mudou
+   (=bin/nota-no-latexdiff.py=); ele sai sem marca. A nota apagada sem
+   sigla fica inteira fora do PDF, e a reescrita quase por inteiro, com
+   menos de metade das palavras da mais curta na outra, na mesma ordem,
+   sai como nova.
+   A pergunta de pesquisa (=\pergunta=, ADR 0046) cujo enunciado
    mudou sai com o rótulo duas vezes, o velho apagado, com o balão do
    enunciado velho, e o novo acrescentado, com o do novo, porque o
    =bin/latexdiff-tcc.sh= a declara segura: o PDF não mostra quais

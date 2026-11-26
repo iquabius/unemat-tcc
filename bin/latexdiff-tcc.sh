@@ -19,11 +19,13 @@
 # label text", pesquisa de 2026-10-24); com ele, a figura velha sai
 # comentada e a nova inteira, e o bin/figura-no-latexdiff.py mostra as duas
 # (abaixo). O git latexdiff do readme.org repete o --packages, o
-# --append-textcmd=fonte e o PICTUREENV, sem as siglas, as figuras, as
-# listagens, a troca da forma antiga da linha da fonte pelo \fonte, o ¶
-# das quebras com a fusão da removida, os marcadores do realce, a troca
-# dos comandos de fonte, a marca dos verbetes do glossário, o \pergunta
-# seguro e o nome do rótulo que saiu no \ref apagado; lá, o
+# --append-textcmd, o --append-context2cmd e o PICTUREENV, sem as
+# siglas, as figuras, as listagens, a troca da forma antiga da linha da
+# fonte pelo \fonte, o ¶ das quebras com a fusão da removida, os
+# marcadores do realce, a troca dos comandos de fonte, a
+# opção das notas fora da abertura e o nome do par de cada nota, a marca
+# dos verbetes do glossário, o
+# \pergunta seguro e o nome do rótulo que saiu no \ref apagado; lá, o
 # --exclude-safecmd=realce deixa o \realce fora do \DIFadd, e o trecho que
 # só ganhou o realce sai apagado e reescrito.
 #
@@ -225,6 +227,40 @@
 # sumia do PDF, e só a nova aparecia, sem marca. Declarado comando de texto
 # (--append-textcmd), ele fica fora da marca, e o argumento sai com as
 # palavras apagadas e acrescentadas, como o texto corrido.
+#
+# Notas para o orientador (\notamudou e \notapergunta, no
+# texto/latex/tcc.tex): pelo mesmo motivo, a nota que mudou por dentro ia
+# inteira, a velha, para um comentário %DIFDELCMD, e a nova saía inteira e
+# sem marca (a nota das rodadas da introdução, em 2026-11-24). Declaradas
+# --append-context2cmd, elas ficam fora da marca, e as palavras mudadas
+# do argumento saem marcadas dentro delas, na margem e no corpo
+# ([inline]), como no \fonte, e a nota nova inteira sai com o texto do
+# argumento marcado como o do corpo (o texto de um comando que o latexdiff
+# não conhece, como o \linktexto, fica sem marca nos dois); a diferença é a
+# nota apagada inteira, que continua no comentário, salvo a que tem sigla
+# (abaixo). Como comando de texto, ela se executaria e, sem o
+# bin/nota-no-latexdiff.py (abaixo), a apagada que abre um assunto
+# ([list,prepend,caption=...]) entraria na lista de assuntos, e a que abre
+# um assunto e trocou de cor entraria nela duas vezes. A nota apagada com
+# uma sigla não fica toda no comentário: o CUSTOMDIFCMD o fecha no \gls, e
+# o resto sai no texto, com uma chave solta (as notas do texto não têm
+# sigla). O latexdiff casa as notas de um trecho mudado pelo nome do
+# comando, e as palavras da apagada saíam apagadas dentro de outra nota,
+# como a colada a ela: o bin/nota-no-latexdiff.py dá a cada nota, nos dois
+# lados, um nome que só ela, as cópias dela e o par dela têm (o par: a
+# velha e a nova do mesmo comando com pelo menos metade das palavras da
+# mais curta na outra, na mesma ordem), e a apagada sem par nem cópia no
+# lado novo não casa com nada. A nota reescrita quase por inteiro sai como
+# apagada e nova.
+# O \notaproxima fica de fora: ele não sai no PDF.
+#
+# Quando o argumento opcional da nota muda (o [acima=...], o [inline]),
+# as duas aberturas diferentes cruzavam as marcas do latexdiff com a
+# chave da nota. O bin/nota-no-latexdiff.py, antes do latexdiff, leva a
+# opção para o começo do argumento, e a abertura fica igual nos dois
+# lados; depois, a devolve. A opção mudada não sai marcada. Ele põe
+# também, até o "depois", um comando logo após a chave que fecha a nota,
+# à qual o latexdiff juntaria a palavra igual que vem depois dela.
 set -euo pipefail
 MOTOR=${3:-pdflatex}
 case "$#:$MOTOR" in
@@ -266,11 +302,14 @@ find "$TMP" -name '*.tex' -exec perl -0777 -i -pe '
 # De dentro do temporário, para o erro dar o arquivo como ./velho/... ou
 # ./novo/...: o lado do latexdiff, e depois dele o caminho a partir do tcc.tex.
 (cd "$TMP" && find . -name '*.tex' -exec "$BIN/realce-no-latexdiff.py" antes {} +)
+"$BIN/nota-no-latexdiff.py" antes "$TMP/velho" "$TMP/novo"
 find "$TMP" -name '*.tex' -exec "$BIN/fonte-no-latexdiff.py" antes {} +
 
 latexdiff --flatten --packages=biblatex --config="$PICT" --config="$SIGLAS" \
-    --append-safecmd='TCC[a-z]+|pergunta' --append-textcmd=fonte \
+    --append-safecmd='TCC[a-z]+|pergunta' \
+    --append-textcmd=fonte --append-context2cmd='nota(?:mudou|pergunta)(?:TCC[a-z]+)?' \
     "$TMP/velho/$(basename "$1")" "$TMP/novo/$(basename "$2")" |
+  "$BIN/nota-no-latexdiff.py" depois |
   "$BIN/fonte-no-latexdiff.py" depois |
   "$BIN/realce-no-latexdiff.py" depois |
   awk '/^\\begin\{document\}/ && !feito {
