@@ -2,9 +2,9 @@
 #+startup: overview
 
 * [[file:../intro.org::Conhecer essas diferenças pode ajudar][intro: Conhecer essas diferenças pode ajudar]], p. 971
-- Frase: “na manutenção, a compreensão ocupa 63% do tempo dos
-  profissionais, contra 54% no desenvolvimento novo (Xia et al., 2018,
-  p. 971).”
+- Frase: “Nos projetos em fase de manutenção, os programadores dedicam,
+  em média, 63% do tempo à compreensão, contra 54% nos de desenvolvimento
+  novo (Xia et al., 2018, p. 971).”
 - Trecho: “developers of projects in the new development phase and those
   in the maintenance phase spend 53.54 and 63.22 percent of their time on
   program comprehension activities” (RQ5, p. 971), com a diferença
@@ -19,5 +19,8 @@
   Xia et al., pelos 58% do tempo em compreensão (p. 951); a frase saiu
   no corte da introdução, porque Fischer et al. (2007) já dão ali o peso
   da compreensão, e o dado ficou só aqui, onde sustenta a relevância
-  (decisão do autor).
-- Conferido: 2026-11-09.
+  (decisão do autor). Em 2026-11-26, na checagem adversarial da v0.13, a
+  frase passou a dizer a média e a fase do projeto, que antes ficavam
+  implícitas, e a ponte com a manutenção veio da limitação para a
+  frase anterior (decisão do autor).
+- Conferido: 2026-11-09; de novo em 2026-11-26.
