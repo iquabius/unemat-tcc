@@ -358,7 +358,8 @@ class NotaApagadaETrocada(Latexdiff):
     Um parágrafo que não muda.
     \\notamudou[inline,list,prepend,caption={1. Mudanças}]{Uma nota que troca de cor.}
 
-    Outro parágrafo.\\notamudou[list,prepend,caption={2. Apagada}]{Uma nota que sai.}
+    Outro parágrafo.\\notamudou[list,prepend,caption={2. Apagada}]{\\textbf{Uma
+    nota} que sai.}
     """, NOTAS_PREAMBULO),
             documento("""\
     Um parágrafo que não muda.

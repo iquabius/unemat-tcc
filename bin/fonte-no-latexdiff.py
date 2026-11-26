@@ -29,7 +29,9 @@ O passo "depois" devolve o nome. Dentro de um bloco mudado
 comando por palavra, \\emph{Programação} \\emph{Funcional}: o \\sout e o
 \\uwave do ulem compõem cada grupo numa caixa que não quebra, e o termo de
 várias palavras sairia pela margem. Fora dos blocos, no texto que não
-mudou, o termo volta como estava.
+mudou, o termo volta como estava, e também o termo com um comentário
+dentro: o partido entre linhas num comentário %DIFDELCMD do latexdiff,
+como o de uma nota para o orientador apagada.
 """
 import re
 import sys
@@ -46,14 +48,18 @@ def marcar(texto):
 
 
 def devolver(texto):
-    """Devolve o nome; dentro de bloco mudado, um comando por palavra. O
-    bloco é o da leitura do bin/saida_do_latexdiff.py, do corpo, ou do
-    trecho inteiro, se ele não tem o \\begin{document}."""
+    """Devolve o nome; dentro de bloco mudado, um comando por palavra, salvo
+    no argumento com um %. O bloco é o da leitura do
+    bin/saida_do_latexdiff.py, do corpo, ou do trecho inteiro, se ele não tem
+    o \\begin{document}."""
     leitura = sd.ler(texto) or sd.ler(texto, desde=0)
 
     def troca(m):
         cmd, arg = m["cmd"], m["arg"]
-        if leitura.bloco_em(m.start()):
+        # O termo partido entre linhas dentro de um comentário do latexdiff
+        # traz o %DIFDELCMD < da linha seguinte: dividido, o % iria para
+        # uma linha ativa e esconderia a chave que fecha o comando.
+        if leitura.bloco_em(m.start()) and "%" not in arg:
             arg = re.sub(r"\s+", lambda e: "}" + e[0] + "\\" + cmd + "{", arg)
         return "\\" + cmd + "{" + arg + "}"
 

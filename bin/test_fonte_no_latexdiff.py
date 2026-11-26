@@ -61,6 +61,13 @@ class Devolver(unittest.TestCase):
             "\\DIFdelbeginFL \\DIFdelFL{a \\textbf{Programação} \\textbf{Funcional}\n"
             "\\textbf{Reativa}}\\DIFdelendFL \\texttt{x y}\n"))
 
+    def test_termo_partido_num_comentario_volta_inteiro(self):
+        # A nota apagada inteira, com o negrito partido entre linhas: o
+        # latexdiff comenta cada linha, e o % não pode ir a uma linha ativa.
+        tex = ("\\DIFdelbegin %DIFDELCMD < \\notamudou{\\TCCtextbf{As\n"
+               "%DIFDELCMD < três rodadas} sai.}\n%DIFDELCMD < %%%\n\\DIFdelend \n")
+        self.assertEqual(fd.devolver(tex), tex.replace("\\TCCtextbf", "\\textbf"))
+
     def test_preambulo_com_as_marcas_nao_muda_o_texto(self):
         tex = ("\\providecommand{\\DIFaddbegin}{} %DIF PREAMBLE\n"
                "\\providecommand{\\DIFaddend}{} %DIF PREAMBLE\n"
