@@ -1,0 +1,14 @@
+#+title: google2026g: Google (2026g), Angular: Components
+#+startup: overview
+
+* [[file:../modelos.org::O termo /\[\[gls:modelo-prog\]\]/ vem de][modelos: O termo modelo de programação vem de]] (o @Component do Angular)
+- Frase: “No Lit, o =@property()= declara uma propriedade reativa; no
+  Angular, que este trabalho não analisa, o =@Component= recebe a
+  configuração do componente (Google, 2026g, 2026f).”
+- Trecho: “A `@Component` decorator that contains some configuration
+  used by Angular.” (seção “Defining a component”)
+- Lido em: =acervo/paginas-web/google2026g-angular-components.md=.
+- Observação: o Angular fica fora da análise; entra como exemplo mais
+  conhecido de decorator, a pedido do autor em 2026-11-27, na checagem
+  adversarial da v0.13.
+- Conferido: 2026-11-27.

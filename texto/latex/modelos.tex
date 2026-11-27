@@ -458,7 +458,13 @@ As semânticas formais do React também modelam um laço de eventos
 Cada \gls{modelo-prog} se constrói sobre esse \gls{modelo-comput}
 \cite[p. 29]{vanroy2004}, pelas bibliotecas e pelos recursos da plataforma.
 Entram também as construções sintáticas que se traduzem para JavaScript, como
-o JSX e os \emph{decorators} do Lit \cites[][ p. 259]{bierman2014}{microsoft2026a}.
+o JSX \cites[][ p. 259]{bierman2014}{microsoft2026a} e os \emph{decorators}, funções
+aplicadas a uma classe ou a seus membros, que o código usa no navegador depois
+de compilado por uma ferramenta como o TypeScript ou o Babel
+\cite{google2026f}.
+No Lit, o \texttt{@property()} declara uma propriedade reativa; no Angular, que este
+trabalho não analisa, o \texttt{@Component} recebe a configuração do componente
+\cites{google2026g}{google2026f}.
 Em cada \gls{tecnologia}, um ou mais \glspl{modelo-prog} se escrevem numa
 \gls{notacao} própria.
 \notamudou{A montagem da tela, que o projeto deixou de fora, \textbf{passa a fazer parte da notação}.}

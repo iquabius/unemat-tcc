@@ -29,15 +29,17 @@
 
 * [[file:../modelos.org::O termo /\[\[gls:modelo-prog\]\]/ vem de][modelos: O termo modelo de programação vem de]], p. 259 (as construções traduzidas)
 - Frase: “Entram também as construções sintáticas que se traduzem para
-  JavaScript, como o JSX e os /decorators/ do Lit (Bierman; Abadi;
-  Torgersen, 2014, p. 259; Microsoft, 2026a).”
+  JavaScript, como o JSX (Bierman; Abadi; Torgersen, 2014, p. 259;
+  Microsoft, 2026a) e os /decorators/ [...]”.
 - Trecho: “The TypeScript compiler implements these constructs by
   translation to JavaScript” (p. 259)
 - Lido em: =acervo/bierman2014-understanding-typescript.pdf=, p. 3 do PDF.
 - Observação: as construções da fonte são as do TypeScript 1.0 (classes,
   módulos, funções seta); o JSX e os /decorators/ vieram depois, e a
   documentação do TypeScript (Microsoft, 2026a) sustenta o JSX. Os
-  /decorators/ do Lit estão em =lit/decorators.js= (=@state= e =@query=,
+  /decorators/ ganharam fonte própria em 2026-11-27, a documentação do
+  Lit (Google, 2026f), e a citação de Bierman ficou só com o JSX; no
+  código, os do Lit estão em =lit/decorators.js= (=@state= e =@query=,
   por exemplo em =interfaces-graficas/placar-ao-vivo/nucleo/lit/src/main.ts=).
   O texto não chama essas construções de abstração linguística nem de
   açúcar sintático (Van Roy; Haridi, 2004, p. 39-40), porque o JSX do

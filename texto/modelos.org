@@ -385,7 +385,13 @@ trabalhos relacionados.
   Cada [[gls:modelo-prog]] se constrói sobre esse [[gls:modelo-comput]]
   [[cite:vanroy2004][p. 29]], pelas bibliotecas e pelos recursos da plataforma.
   Entram também as construções sintáticas que se traduzem para JavaScript, como
-  o JSX e os /decorators/ do Lit [[cites:&bierman2014 p. 259;&microsoft2026a]].
+  o JSX [[cites:&bierman2014 p. 259;&microsoft2026a]] e os /decorators/, funções
+  aplicadas a uma classe ou a seus membros, que o código usa no navegador depois
+  de compilado por uma ferramenta como o TypeScript ou o Babel
+  [[cite:google2026f]].
+  No Lit, o =@property()= declara uma propriedade reativa; no Angular, que este
+  trabalho não analisa, o =@Component= recebe a configuração do componente
+  [[cites:&google2026g;&google2026f]].
   Em cada [[gls:tecnologia]], um ou mais [[glspl:modelo-prog]] se escrevem numa
   [[gls:notacao]] própria.
   @@latex:\notamudou{A montagem da tela, que o projeto deixou de fora, \textbf{passa a fazer parte da notação}.}@@
