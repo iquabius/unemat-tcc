@@ -198,8 +198,8 @@ de depurar.
   A /[[gls:propagacao]]/, como o código leva o estado à tela, responde ao
   [[gls:gerenciamento]].
   Em cada eixo, os modos vão do imperativo ao declarativo.
-  As quatro [[glspl:tecnologia]] formam o [[gls:nucleo]], em passos que mudam um
-  modo de um eixo de cada vez.
+  As quatro [[glspl:tecnologia]] formam o [[gls:nucleo]], em passos que mudam no
+  máximo um modo de um eixo.
 
   O [[gls:benchmark]] de [[textcite:kiss2014][p. v, 11 e 96]], o 7GUIs, tem sete
   interfaces, implementadas em Java e em Scala e, quatro delas, em Elm.
