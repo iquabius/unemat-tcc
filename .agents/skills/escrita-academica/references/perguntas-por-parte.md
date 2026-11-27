@@ -4,7 +4,7 @@ Base do Modo 4 do `SKILL.md`: o agente pergunta, uma pergunta por vez, e o
 autor escreve. Nenhuma pergunta propõe frase. Cada uma traz a fonte que a
 sustenta, para o autor saber de onde ela vem e poder recusá-la.
 
-Origem: o fluxo socrático do Agente Turbo, observado em 2026-10-05. Ele tem
+Origem: o fluxo socrático do Agente Turbo, observado em 05/10/2026. Ele tem
 de 3 a 5 perguntas fixas por parte do trabalho, feitas antes de qualquer
 texto longo, e transforma o pedido de ajuda em pergunta. Do Agente Turbo
 vêm a forma e as perguntas de recorte do tema (seção 4). As outras
@@ -16,7 +16,7 @@ participantes, sugestões de parágrafo inteiro melhoraram o texto, mas
 reduziram a sensação de autoria e a satisfação de quem escrevia (Dhillon
 et al., CHI 2024, lido pelo resumo).
 
-As regras de condução da seção 1 foram cruzadas, em 2026-10-06, com
+As regras de condução da seção 1 foram cruzadas, em 06/10/2026, com
 tutores socráticos de código aberto e com a literatura de geração de
 perguntas socráticas. A seção 5 diz o que foi lido de cada um.
 
@@ -298,7 +298,7 @@ classificação.
 
 ## 5. Fontes da condução
 
-Lidas em 2026-10-06. Dos repositórios, nada foi copiado: as regras acima
+Lidas em 06/10/2026. Dos repositórios, nada foi copiado: as regras acima
 são paráfrases, com a origem dita.
 
 - KUMAR, N. A.; LAN, A. Improving Socratic question generation using data

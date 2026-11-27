@@ -9,8 +9,8 @@ quando a tarefa é o capítulo. Mora em `cartuchos-de-fatos/` da
 `escrita-academica`, que continua a dona do Modo 1 (feedback de
 escrita), do Modo 4 (perguntas antes da frase), de
 `perguntas-por-parte.md`, de `abnt.md` e de `estrutura-academica.md`,
-citados abaixo. Até 2026-10-17 era `references/checagem-adversarial.md`
-da `escrita-academica`, e até 2026-10-29,
+citados abaixo. Até 17/10/2026 era `references/checagem-adversarial.md`
+da `escrita-academica`, e até 29/10/2026,
 `references/academic-chapter.md` da `fact-check`.
 
 Base para ler um capítulo inteiro como quem procura o ponto fraco, antes
@@ -24,7 +24,7 @@ outras referências dela.
 
 Origem: a skill `fact-check` de `akitaonrails/my-skills`
 (`fact-check/SKILL.md` e `fact-check/references/checker-prompt.md`
-daquele repositório, homônima desta), lida em 2026-10-06. O repositório
+daquele repositório, homônima desta), lida em 06/10/2026. O repositório
 não tem licença: daqui se aproveita o método, com redação própria. De lá
 vêm a extração das afirmações com o trecho literal, os vereditos, a
 escada de fontes, o mapa do argumento com a auditoria lógica, a fila do

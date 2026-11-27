@@ -1,6 +1,6 @@
 # 0014. A pergunta descritivo-comparativa, com uma subpergunta por rodada
 
-2026-10-31. O orientador e o leitor do texto não tinham como conferir a
+31/10/2026. O orientador e o leitor do texto não tinham como conferir a
 resposta da introdução de 2017, com a pergunta em três formulações, uma
 sobre software em larga escala, que interfaces pequenas não respondem, e
 um objetivo geral sem critério. Com a avaliação em três rodadas (ADR
@@ -22,15 +22,15 @@ Critérios:
   numa atividade dita, separável do que as DCs descrevem.
 
 A pergunta é descritivo-comparativa, com uma subpergunta por rodada
-(redação aceita pelo autor em 2026-10-31, com "requisitos de combinação
+(redação aceita pelo autor em 31/10/2026, com "requisitos de combinação
 de eventos" no lugar de "requisitos de orquestração", porque
 orquestração passou a nomear o eixo do código, `GLOSSARY.md`; revista
-em 2026-11-03, com os derivados na glosa da propagação e o "código
-estendido" no lugar do "código da segunda rodada", em 2026-11-08, com
-as quatro tecnologias do núcleo na P1.1, ADR 0013, e em 2026-11-12, com
+em 03/11/2026, com os derivados na glosa da propagação e o "código
+estendido" no lugar do "código da segunda rodada", em 08/11/2026, com
+as quatro tecnologias do núcleo na P1.1, ADR 0013, e em 12/11/2026, com
 "combinação de fluxos de eventos" no lugar de "combinação de eventos",
 porque as fontes do eixo combinam fluxos, `GLOSSARY.md`, e em
-2026-11-13, com os eixos da coordenação na P1 no lugar dos eixos do
+13/11/2026, com os eixos da coordenação na P1 no lugar dos eixos do
 modelo de programação, e na P1.2 o estado e a tela escritos sobre
 fluxos de eventos no lugar dos nomes dos modos do fim da escada, a
 acumulação e os combinadores):
@@ -57,9 +57,9 @@ pelos "modos" com que o modelo responde a cada um; a orquestração, que
 responde à combinação de fluxos de eventos, e a propagação, que
 responde ao gerenciamento de estado, vão para o método da introdução,
 onde o passo do núcleo muda um modo de um eixo (decisão do autor em
-2026-11-13). Os rótulos
+13/11/2026). Os rótulos
 hierárquicos dizem a subordinação, sem frase que só conte as
-subperguntas: num levantamento de 2026-10-13, dos 13 trabalhos (entre
+subperguntas: num levantamento de 13/10/2026, dos 13 trabalhos (entre
 25) com perguntas em dois níveis, dez marcam o nível pela numeração
 (RQ1.1, QP2.1), e os oito que anunciam o segundo nível o fazem na frase
 que abre a lista ou numa oração que diz algo além da divisão. "Larga
@@ -72,7 +72,7 @@ implementam as cinco interfaces no Web Component, no Lit, no React e no
 Solid, estendem-nas
 na segunda rodada e refatoram duas delas na terceira, um modo por passo
 (ADRs 0002, 0013 e 0029), avaliam-nas pelas 14 DCs em cada rodada (ADR
-0017) e sintetizam em duas camadas (decisão do autor em 2026-11-07). Os
+0017) e sintetizam em duas camadas (decisão do autor em 07/11/2026). Os
 programas de processamento de listas, que não são passo para o objetivo
 geral, vão para a fundamentação (`modelos.org`).
 
@@ -99,7 +99,7 @@ A separação é do trabalho: Kiss (2014, p. 97) traz os dois tipos de
 afirmação, misturados.
 
 Em vez de: sintetizar, por exigência, o que cada modelo facilita e o
-que dificulta, sem nomear a atividade (decisão do autor em 2026-10-09,
+que dificulta, sem nomear a atividade (decisão do autor em 09/10/2026,
 no lugar de "vantagens e desvantagens"); fugia das vantagens, um juízo
 que as DCs não fazem, mas facilitar sem atividade ainda é juízo, e a
 síntese não separava a posição dele (falha o quinto critério).
@@ -119,25 +119,25 @@ introdução traz afirmações com direção, e o leitor ficaria sem a
 atividade em que a diferença pesa (falha o quinto).
 Em vez de: a P1 nos eixos do modelo de programação, "do imperativo ao
 declarativo na propagação, do estado aos derivados e à tela, e na
-orquestração, do evento ao estado" (2026-11-03 a 2026-11-12; de
-2026-10-31 a 2026-11-03, "do estado à tela"); dizia em que eixo do
+orquestração, do evento ao estado" (03/11/2026 a 12/11/2026; de
+31/10/2026 a 03/11/2026, "do estado à tela"); dizia em que eixo do
 modelo de programação se lê cada grau, mas pedia antes da pergunta um
 parágrafo sem fonte com os dois eixos do modelo, e "eixo" nomeava ali
 dois pares, os da coordenação e os do modelo (falha o segundo).
 Em vez de: a P1 entre "os três modelos de programação" e a P1.2 sobre a
 biblioteca que o ecossistema de cada tecnologia mais usa (decisões de
-2026-10-25 e 2026-10-29); a P1 nomeava os modelos, e a P1.2 media o
+25/10/2026 e 29/10/2026); a P1 nomeava os modelos, e a P1.2 media o
 custo de adotar a solução pronta, mas os três modelos se nomeavam só
 pela propagação, e a terceira rodada passou a andar pela orquestração
 (falha o segundo e o quinto critério).
-Em vez de: uma pergunta só, sem subperguntas (decisão de 2026-10-09),
+Em vez de: uma pergunta só, sem subperguntas (decisão de 09/10/2026),
 ou três perguntas paralelas, uma por rodada; a pergunta só é mais curta,
 e as paralelas dão às rodadas o mesmo peso, mas na primeira a segunda e
 a terceira rodada ficariam sem pergunta, e nas paralelas a terceira, que
 não responde sozinha sobre o modelo de programação, ficaria sem
 subordinação à principal (falha o terceiro).
 Em vez de: a comparação de 2017, PF e PR contra POO com *callbacks*, e
-o objetivo específico, decidido em 2026-09-26, de demonstrar a PF com
+o objetivo específico, decidido em 26/09/2026, de demonstrar a PF com
 processamento de listas; continuaria o projeto aprovado, mas não
 distinguia os modos de cada eixo, a pergunta tripla não era
 verificável, e as listas não são passo para o objetivo geral (falha o
@@ -152,11 +152,11 @@ reescrevem, e a mudança, a segunda desde a v0.12, se justifica ao curso
 e aos orientadores. A adequação à atividade da primeira rodada vem de
 critério do trabalho, e não de perfil publicado; o perfil da
 modificação cobre seis das 14 DCs e é tentativo; a relevância promete
-menos que o "facilita" de 2026-10-09; e o capítulo da comparação ganha
+menos que o "facilita" de 09/10/2026; e o capítulo da comparação ganha
 uma subseção e uma tabela da segunda camada.
 
 Fontes: `texto/fontes/easterbrook2008.org`; revisão da introdução de
-2026-09-23 (Wazlawick); `docs/processo/projeto-de-2017.md`;
+23/09/2026 (Wazlawick); `docs/processo/projeto-de-2017.md`;
 `tmp/pesquisas/2026-10-13-rotulos-subperguntas.md` (fora do git);
 Blackwell e Green (2003, p. 112, 115 e 118); Green e Blackwell (1998,
 p. 17 e 42); Green e Petre (1996, p. 136); Moody (2009, p. 152); Kiss

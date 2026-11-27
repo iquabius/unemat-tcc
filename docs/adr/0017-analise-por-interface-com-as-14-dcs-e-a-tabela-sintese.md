@@ -1,6 +1,6 @@
 # 0017. A análise por interface, com as 14 DCs e a tabela-síntese
 
-2026-11-09, revisto em 2026-11-20 e em 2026-11-21. O leitor do texto
+09/11/2026, revisto em 20/11/2026 e em 21/11/2026. O leitor do texto
 desconfia da evidência que o avaliador escolheu: escolher antes o que
 analisar exige prever qual interface e qual DC mostram cada diferença,
 e escolher depois, com o código pronto, parece escolha a dedo (Ledo et
@@ -46,8 +46,8 @@ texto"). O anexo guarda só o
 domínio de cada interface (ADR 0010), que as listagens chamam e que o
 leitor consulta sem ler em sequência; o estilo, o HTML, a configuração
 e os testes ficam no repositório, citado pela tag da versão (decisões
-do autor em 2026-10-31, e a forma de cada comparação, em 2026-11-08).
-A organização por interface é de 2026-10-17.
+do autor em 31/10/2026, e a forma de cada comparação, em 08/11/2026).
+A organização por interface é de 17/10/2026.
 
 As DCs são as 14 canônicas, as 13 de Green e Petre (1996, p. 138-139)
 mais a provisoriedade (Green e Blackwell 1998, p. 11), com a face
@@ -58,8 +58,8 @@ seleção prévia por perfil de atividade: o perfil de Blackwell e Green
 (2003, p. 118) não escolhe nem guia a leitura das DCs e serve só à
 adequação à atividade, onde a posição se confronta com o que a
 atividade pede, e a revisão da análise enxuga depois o que se repete
-entre rodadas e DCs (decisões do autor em 2026-10-24, tcc-ie1y, e em
-2026-11-20, o perfil só na adequação). A concisão se apoia nas linhas
+entre rodadas e DCs (decisões do autor em 24/10/2026, tcc-ie1y, e em
+20/11/2026, o perfil só na adequação). A concisão se apoia nas linhas
 não vazias e sem comentários, sem o domínio e o estilo, contadas por um
 script a versionar (tcc-hlh7).
 
@@ -76,7 +76,7 @@ objeção do autor). O sinal de montagem da tela ou de modelo de
 componente leva na célula, ao lado da posição, a marca "montagem" ou
 "modelo de componente", e fica fora dos rótulos dos modelos; sem
 marca, o sinal está num dos dois eixos e conta para o modelo (ADR
-0021; decisão do autor em 2026-11-06). Uma segunda tabela, com uma
+0021; decisão do autor em 06/11/2026). Uma segunda tabela, com uma
 linha por tipo de exigência de coordenação (os tipos de
 `docs/exigencias-de-coordenacao.md`, proposta do agente, sem objeção
 do autor) e uma coluna por modelo, diz em
@@ -87,7 +87,7 @@ posição não se separa da interface, e, nas colunas da terceira rodada,
 o que o Login e o Placar ao Vivo não trazem leva "fora da rodada"; o
 Contador da primeira rodada, a base sem exigência, fica só na tabela
 por DC (decisões
-do autor em 2026-11-07). A adequação à atividade (ADR 0014) fica fora
+do autor em 07/11/2026). A adequação à atividade (ADR 0014) fica fora
 das duas tabelas, numa subseção e numa tabela próprias, com uma linha
 por exigência e uma coluna por atividade. Da
 primeira rodada para a segunda, a linha de cada DC diz se a diferença
@@ -99,33 +99,33 @@ passo com a de origem, que entra com a posição da segunda rodada, e a
 linha compara a diferença de propagação entre o React e o Solid nos
 lados do quadrado com a mesma orquestração: atribuição (segunda
 rodada), mensagem (React com `useReducer` e Solid com mensagem) e
-acumulação (os dois com RxJS) (decisão do autor em 2026-11-07).
+acumulação (os dois com RxJS) (decisão do autor em 07/11/2026).
 Posição é onde o modelo "lies on each dimension", e a coluna, o
 perfil dele (Blackwell e Green 2003, p. 108 e 118). A viscosidade
 ocupa duas linhas, a de repetição e a de efeito dominó, cada uma com
 as posições e o valor da linha dela, porque os dois rótulos se relatam
-em separado (ADR 0050; decisão do autor em 2026-11-08).
+em separado (ADR 0050; decisão do autor em 08/11/2026).
 
 Em vez de: trechos por DC no corpo, com a listagem enxuta, e as
-listagens inteiras da primeira rodada no anexo (decisões de 2026-10-25);
+listagens inteiras da primeira rodada no anexo (decisões de 25/10/2026);
 o corpo ficava mais curto, mas o leitor ia e voltava ao anexo para ler
 o código que a DC cita, e o anexo só tira páginas do corpo, sem tirar
 nenhuma do PDF (falha o terceiro critério).
 Em vez de: a captura e a listagem lado a lado; a tela e o código
 ficariam à vista juntos, mas 31% das linhas do Web Component e 24% das
 do React passam de 45 colunas e quebrariam em meia página (contagem de
-2026-10-31), e a quebra só compensa quando põe lado a lado as duas
+31/10/2026), e a quebra só compensa quando põe lado a lado as duas
 notações que a DC compara: ao lado da captura, ela não compara nada
 que a captura logo acima da listagem já não mostre (falha o terceiro;
-decisão do autor em 2026-11-08).
+decisão do autor em 08/11/2026).
 Em vez de: na primeira rodada, o módulo do Web Component e o do React
-em largura total, um depois do outro (decisões de 2026-10-31); quebra
+em largura total, um depois do outro (decisões de 31/10/2026); quebra
 menos linhas, mas a comparação com o mesmo comportamento da primeira
 rodada sairia noutra forma que a das outras, com as duas notações que
 a DC compara uma depois da outra (falha o terceiro).
 Em vez de: cada passo da terceira rodada pela saída do `git diff`
 quando ela é mais curta que a listagem nova, senão pela listagem nova
-inteira, com as linhas que mudaram realçadas (decisões de 2026-10-31);
+inteira, com as linhas que mudaram realçadas (decisões de 31/10/2026);
 mostrava menos linhas, mas os sinais da saída e o realce da listagem
 põem a leitura na edição que leva de uma notação à outra, e não em
 cada notação (falha o terceiro).
@@ -138,7 +138,7 @@ nas outras; uma base só, mas o rótulo misturaria o crescimento da
 segunda com a refatoração da terceira, e a comparação deixaria de ser
 a do passo, que fixa o comportamento (falha o terceiro).
 Em vez de: a mesma tabela lida por exigência, sem campo que a diga
-(versão de 2026-11-08); uma tabela só, mas nenhuma regra dizia como
+(versão de 08/11/2026); uma tabela só, mas nenhuma regra dizia como
 ler, e a síntese por exigência do ADR 0014 ficava sem lugar (falha o
 quarto).
 Em vez de: na discordância, a posição da maioria, com a contagem; a
@@ -152,7 +152,7 @@ síntese perderia a ação que espera a tela atualizar e a sequência de
 eventos do ponteiro, que o mapa por interface de
 `docs/exigencias-de-coordenacao.md` dá só ao Contador (falha o quarto).
 Em vez de: uma seção por DC, com a interface de cada DC fixada antes da
-análise (versão de 2026-10-14, tcc-7jc) ou com todas as interfaces; o
+análise (versão de 14/10/2026, tcc-7jc) ou com todas as interfaces; o
 texto ficaria curto, ou a conclusão de cada DC num lugar só, mas a seção
 por DC espalha o código de uma interface por 14 seções e reparte as
 rodadas, que mudam uma interface de cada vez (falha o terceiro), e a
@@ -160,7 +160,7 @@ interface fixada só acha a contradição lendo as outras do mesmo jeito
 (falha o primeiro).
 Em vez de: oito DCs, as seis de `cases.org` mais expressividade de papel
 e operações mentais difíceis, sugeridas pelo orientador em 2017
-(decisão de 2026-10-09); menos texto, e Kiss (p. 12) também escolheu,
+(decisão de 09/10/2026); menos texto, e Kiss (p. 12) também escolheu,
 mas "prior selection of a subset of CDs may be unhelpful" (Blackwell et
 al. 2001, p. 332), Blackwell e Green (2003, p. 107-108) mandam
 perguntar por todas, e Blackwell et al. (2001, p. 336) só cogitam dois
@@ -168,23 +168,23 @@ subconjuntos, um para os usuários novos e um *CDs-lite* para os
 comerciais, sem escolher as dimensões (tcc-ey1a) (falha o segundo).
 Em vez de: nas rodadas que modificam o código, só as DCs do perfil de
 modificação, pela "tentative tabulation" de Green e Blackwell (1998)
-que Blackwell e Green (2003, p. 118) citam (proposta de 2026-10-24);
+que Blackwell e Green (2003, p. 118) citam (proposta de 24/10/2026);
 pouparia texto, mas a tabela é tentativa, o tutorial não tinha entrada
-no `refs.bib` em 2026-10-24, e as DCs fora do perfil ficariam sem
+no `refs.bib` em 24/10/2026, e as DCs fora do perfil ficariam sem
 resposta na saída do `git diff` (falha o segundo).
 Em vez de: o perfil da atividade guiando como ler cada DC (decisão de
-2026-10-24); a leitura ficaria atenta ao que a atividade pede, mas a
+24/10/2026); a leitura ficaria atenta ao que a atividade pede, mas a
 posição sairia já lida pela atividade, e a síntese misturaria a posição
 com a adequação, que fica à parte; na p. 118, o perfil da atividade se
 compara com o observado depois da leitura de cada dimensão (falha o
-quinto, critério que o autor acrescentou em 2026-11-21).
+quinto, critério que o autor acrescentou em 21/11/2026).
 Em vez de: as 14 mais as candidatas propostas depois (Blackwell et al.
 2001, p. 335-336; Green et al. 2006, p. 336-337); cobriria mais, mas as
 próprias fontes as declaram candidatas (falha o segundo).
 
 Custo: os módulos principais da primeira rodada somam 1.734 linhas
 não vazias, com os comentários e sem os `import`, 916 do Web Component
-e do React, 474 do Lit e 344 do Solid (contagem de 2026-11-10, em
+e do React, 474 do Lit e 344 do Solid (contagem de 10/11/2026, em
 `docs/processo/estimativa-de-paginas.md`), e o capítulo fica longo de
 folhear; lado a lado, as
 linhas longas quebram, e a largura de cada coluna, os pares e a forma
@@ -198,13 +198,13 @@ texto; "sem diferença", "anulada" e "surgida" dependem da leitura do
 mesmo avaliador, e os seis valores da linha não vêm de fonte
 (`docs/metodo-da-avaliacao.md`, seção "O que muda entre rodadas:
 vocabulário"); a segunda tabela soma cerca de uma página (estimativa
-de 2026-11-07), a célula "dividida" remete o leitor à outra tabela, e
+de 07/11/2026), a célula "dividida" remete o leitor à outra tabela, e
 a linha "uma interface" fica sem separar a posição da interface.
 
 Fontes: Kiss (2014, p. 12, 17-55 e 56), em `acervo/kiss2014-oo-fp-gui.pdf`; Ledo
 et al. (2018, CHI, p. 9 do PDF), "cherry picking"; Blackwell e Green
 (2003, p. 107-108 e 118); contagem das linhas dos módulos principais em
-2026-10-31 e 2026-11-04 (`docs/processo/estimativa-de-paginas.md`);
+31/10/2026 e 04/11/2026 (`docs/processo/estimativa-de-paginas.md`);
 `docs/duas-comparacoes.md`; ADR 0029 e ADR 0050; tarefas tcc-3b6,
 tcc-ey1a, tcc-ie1y, tcc-hlh7, tcc-kbtu, tcc-brbp e tcc-t0k5; Green e
 Petre (1996, p. 164), a mesma DC descrita pelo contexto, sem média;

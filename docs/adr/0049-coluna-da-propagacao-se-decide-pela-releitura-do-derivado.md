@@ -1,6 +1,6 @@
 # 0049. A coluna da propagação se decide pela releitura do derivado
 
-2026-11-07, revisto em 2026-11-21. Quem põe uma tecnologia na grade do
+07/11/2026, revisto em 21/11/2026. Quem põe uma tecnologia na grade do
 ADR 0021 não sabe em que coluna ela cai quando o código escreve as duas
 famílias de sinais.
 O Preact com *signals* escreve `{count}`, que atualiza só o texto, e
@@ -28,8 +28,8 @@ A coluna da propagação se decide pela releitura do derivado: o código
 em que o programador escreve o derivado roda de novo a cada
 renderização? Se roda, a coluna é a da re-renderização; se não roda,
 a do granular, com o derivado numa marca que acompanha a dependência
-ou numa função que roda quando é lida (decisões do autor em 2026-11-07
-e em 2026-11-21). É a pergunta de Lee, Ahn e Yi (2025, p. 289:38, Tabela
+ou numa função que roda quando é lida (decisões do autor em 07/11/2026
+e em 21/11/2026). É a pergunta de Lee, Ahn e Yi (2025, p. 289:38, Tabela
 2), se o componente relê a especificação a cada renderização, aplicada
 ao derivado, o que é leitura deste trabalho. Releem o React (`const`
 no corpo da função), o Lit (`const` no `render()`) e o Angular sem
@@ -67,7 +67,7 @@ causa a coluna. O React e o Solid, os dois em TypeScript, ficam em
 colunas diferentes, e o Elm, na mesma linguagem, passou dos
 combinadores sobre *signals* (Kiss 2014, p. 80-82, com o Elm 0.12.3,
 p. 114) à mensagem × re-renderização, que o pacote `start-app` já
-escrevia na 0.15 (2015) e que ficou sozinha na 0.17 (2016-05-10), sem
+escrevia na 0.15 (2015) e que ficou sozinha na 0.17 (10/05/2016), sem
 *signals*.
 
 A célula diz como o programa executa; a análise pelas DCs diz o que, no
@@ -87,7 +87,7 @@ notational level".
 
 Em vez de: a coluna pela família de sinais escrita, o que se escreve
 porque a tecnologia executa o código do componente uma vez só (decisão
-do autor de 2026-11-07, no ADR 0021); seguia o critério "pelo que se
+do autor de 07/11/2026, no ADR 0021); seguia o critério "pelo que se
 escreve" do ADR 0021, mas aceitava "uma função" como marca do granular,
 o que punha o *getter* do Angular, que roda a cada detecção, ao lado do
 `createMemo`, e não decidia o Preact nem o Qwik, que escrevem as duas
@@ -128,7 +128,7 @@ e Sloane (2005, p. 331); Courtney (2001, p. 8 do PDF); Kiss (2014, p.
 80-82 e 114); du Boulay, O'Shea e Monk (1981, p. 237); Sorva (2013, p.
 8:2); Lukkarinen et al. (2021, p. 9); Stokke, Barash e Järvi (2023, p.
 25:3); Ollila, Mäkitalo e Mikkonen (2022, p. 798), esses conferidos no
-PDF em 2026-11-07; Green e Petre (1996, p. 150), como no ADR 0021; as cópias da
+PDF em 07/11/2026; Green e Petre (1996, p. 150), como no ADR 0021; as cópias da
 documentação do Preact, do Qwik, do Angular, do Vue e do Svelte em
 `acervo/paginas-web/`; o anúncio da 0.17 do Elm (elm-lang.org/news/farewell-to-frp)
 e os manifestos do `start-app` no GitHub, sem cópia; a nota

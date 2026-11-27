@@ -7,19 +7,19 @@ metodologia da revisão, que o apêndice da revisão
 `docs/trabalhos-relacionados-e-lacuna.md`. Cada afirmação sobre
 ferramenta leva a data em que foi observada.
 
-**Conclusão.** Em 2026-10-09, depois do terceiro ciclo, nenhum trabalho
+**Conclusão.** Em 09/10/2026, depois do terceiro ciclo, nenhum trabalho
 encontrado avalia pelas DCs a notação do React, do Solid ou do Angular
 com *signals*, nem compara os três modelos de programação nas mesmas
 interfaces: a lacuna se mantém
 (`docs/trabalhos-relacionados-e-lacuna.md`, seção "A lacuna"). O
 *snowballing* para a frente saturou no segundo ciclo (seção "Segundo
 ciclo"), e o terceiro fechou o laço sem trabalho novo na segunda
-iteração; no Google Acadêmico, consultado em 2026-10-13, os citantes de
+iteração; no Google Acadêmico, consultado em 13/10/2026, os citantes de
 Kiss (2014) e do 7GUIs não trouxeram incluído (seção "Terceiro ciclo").
-O quarto ciclo, de 2026-10-26, não toca a lacuna: busca os contras dos
+O quarto ciclo, de 26/10/2026, não toca a lacuna: busca os contras dos
 modelos declarativos, que a problematização dos *callbacks* não dizia, e
-achou 36 trabalhos (seção "Quarto ciclo"). O quinto, de 2026-11-05 e
-2026-11-06, buscou à mão na ACM DL, na IEEE Xplore e no Google Acadêmico
+achou 36 trabalhos (seção "Quarto ciclo"). O quinto, de 05/11/2026 e
+06/11/2026, buscou à mão na ACM DL, na IEEE Xplore e no Google Acadêmico
 e incluiu 30 trabalhos; os mais próximos avaliam pelas DCs uma notação
 própria para a interação na web, contra a prática corrente, e a lacuna
 se mantém (seção "Quinto ciclo").
@@ -28,23 +28,23 @@ se mantém (seção "Quinto ciclo").
 `wohlin2014`, `apoio`), para o *snowballing*. As centrais que a busca
 achou estão em `docs/README.md`, seção "Fontes centrais".
 
-Origem: revisão bibliográfica de 2026-09-24 (Modo 2 da skill
+Origem: revisão bibliográfica de 24/09/2026 (Modo 2 da skill
 `escrita-academica`, OpenAlex e Crossref), com as 41 saídas brutas em
 `docs/bibliografia/buscas/` (resumos retirados; título, autores, DOI e
 contagem de citações ficaram; para reler um resumo,
 `buscar_literatura.py doi`). Os 30 DOIs citados na primeira versão de
 `docs/literatura.md` foram conferidos no Crossref e no `doi.org`. O
-segundo ciclo, de 2026-10-02, tem as saídas nos arquivos 69 a 79 da
-mesma pasta (seção "Segundo ciclo"), o terceiro, de 2026-10-09, nos
+segundo ciclo, de 02/10/2026, tem as saídas nos arquivos 69 a 79 da
+mesma pasta (seção "Segundo ciclo"), o terceiro, de 09/10/2026, nos
 arquivos 80 a 86 (seção "Terceiro ciclo"), e o quarto, de
-2026-10-26, nos arquivos 87a a 91i (seção "Quarto ciclo"), e o quinto,
-de 2026-11-05 e 2026-11-06, nos arquivos 92a a 96c (seção "Quinto
+26/10/2026, nos arquivos 87a a 91i (seção "Quarto ciclo"), e o quinto,
+de 05/11/2026 e 06/11/2026, nos arquivos 92a a 96c (seção "Quinto
 ciclo"). As ações que a revisão pediu
 estão nas tarefas do `bd`.
 
 ## Protocolo e primeiro ciclo
 
-Primeiro ciclo em 2026-09-24.
+Primeiro ciclo em 24/09/2026.
 
 - **Perguntas.** (P1) Que abordagens de PR/PFR foram propostas ou
   consolidadas para GUIs desde 2016? (P2) Que evidência empírica existe sobre
@@ -52,7 +52,7 @@ Primeiro ciclo em 2026-09-24.
   (P3) Como as DCs têm sido aplicadas a APIs e linguagens?
 - **Bases.** OpenAlex e Crossref via `buscar_literatura.py`; ACM DL, IEEE
   Xplore, SBC-OpenLib e BDTD à mão (`bdtd` e `buscar --sbc` desde
-  2026-09-25).
+  25/09/2026).
 - **Termos.** "functional reactive programming", "reactive programming",
   "graphical user interface"/"GUI", "user interface", "observer pattern",
   "callback", "cognitive dimensions", "usability", "empirical study", "RxJS",
@@ -70,7 +70,7 @@ Primeiro ciclo em 2026-09-24.
   cópia veio, com o link e a data do download, numa linha de
   `acervo/procedencia.tsv` (ADR 0039), escrita no mesmo passo do
   download, ou, na que o autor baixa, logo depois de renomeá-la. Nos três
-  primeiros ciclos, até 2026-10-13, o link ficou numa `annotation` do
+  primeiros ciclos, até 13/10/2026, o link ficou numa `annotation` do
   `refs.bib`, numa nota ou só na conversa; a passada de procedência da
   tarefa da Bibliografia que imprime a URL e o acesso o recupera.
 
@@ -90,10 +90,10 @@ os 60 primeiros foram vistos. Não houve saturação.
 
 ### Matriz tema × referência
 
-Retrato de 2026-09-24: a coluna da direita é o que a revisão propôs
+Retrato de 24/09/2026: a coluna da direita é o que a revisão propôs
 acrescentar, não o estado do `refs.bib`.
 
-| Tema | Em 2026-09-24 | Com a atualização |
+| Tema | Em 24/09/2026 | Com a atualização |
 |---|---|---|
 | Modelos de computação / linguagens | vanroy2004 | |
 | Paradigmas | vanroy2009 | + krishnamurthi2019 (+ krishnamurthi2008) |
@@ -113,7 +113,7 @@ completo antes de afirmar algo além dele.
 O porquê e o onde entra de cada uma estão na `annotation` da entrada no
 `refs.bib` (tarefa tcc-3yqt), e a tabela fica só com a referência. Os
 números de linha de `intro.org`, `cases.org` e `prog.org` dessas
-anotações são de 2026-09-25 e estão vencidos.
+anotações são de 25/09/2026 e estão vencidos.
 
 | Chave | Referência |
 |---|---|
@@ -130,22 +130,22 @@ anotações são de 2026-09-25 e estão vencidos.
 | mehlhorn2022 | MEHLHORN, N.; HANENBERG, S. Imperative versus declarative collection processing: an RCT on the understandability of traditional loops versus the stream API in Java. ICSE '22, p. 1157–1168. DOI 10.1145/3510003.3519016 |
 | farias2024 | FARIAS, E. C.; ZIMMERLE, C.; GAMA, K. Perspectives and challenges of iOS developers in using reactive programming with RxSwift. SBES 2024, p. 609–615. DOI 10.5753/sbes.2024.3569 |
 
-Leituras depois de 2026-09-25:
+Leituras depois de 25/09/2026:
 
 - **krishnamurthi2019**: resumo não obtido na revisão; saiu para a
   tarefa tcc-2b0, por servir só ao `prog.org`, e o trecho do rascunho
   está em `docs/paradigma-modelo-e-notacao.md`, seção "Por que o
   paradigma não é a unidade de comparação";
-- **blackwell2019**: lido em 2026-10-03 nas partes sobre as DCs
+- **blackwell2019**: lido em 03/10/2026 nas partes sobre as DCs
   (`docs/metodo-da-avaliacao.md`, seção "Blackwell, Petre e Church
   2019");
-- **zimmerle2025**: lido em 2026-10-03 no texto completo
+- **zimmerle2025**: lido em 03/10/2026 no texto completo
   (`docs/trabalhos-relacionados-e-lacuna.md`, seção "Zimmerle e Gama
   2025").
 
 ## Segundo ciclo
 
-Em 2026-10-02.
+Em 02/10/2026.
 
 O *snowballing* para a frente saturou: a segunda iteração trouxe um
 incluído marginal e a terceira, nenhum; nada do que entrou muda o nicho
@@ -204,7 +204,7 @@ Limitações:
 
 ## Terceiro ciclo
 
-Em 2026-10-09.
+Em 09/10/2026.
 
 O ciclo não achou trabalho que avalie pelas DCs a notação do React, do
 Solid ou do Angular com *signals*, nem que compare os três modelos de
@@ -219,9 +219,9 @@ citantes de Kiss (2014), o ciclo viu os que o Google Acadêmico, o texto
 completo do OpenAlex e a web acham: 13 trabalhos que citam a dissertação
 ou o 7GUIs, nenhum incluído. O Google Acadêmico tem a dissertação e o
 7GUIs só como registros de citação; o autor consultou os citantes deles
-em 2026-10-13 (`buscas/86`).
+em 13/10/2026 (`buscas/86`).
 
-- **Motivo.** O que a checagem adversarial de 2026-10-08 (tcc-kh1) deixou
+- **Motivo.** O que a checagem adversarial de 08/10/2026 (tcc-kh1) deixou
   aberto: os citantes de Kiss (2014), fora do OpenAlex; os de Green (1989)
   e de Blackwell e Green (2003), não vistos; a iteração 3 do segundo
   ciclo, parcial.
@@ -235,7 +235,7 @@ em 2026-10-13 (`buscas/86`).
   mais a tese de Zimmerle (2024) para trás. Os textos que apresentam as
   DCs: Green (1989), Green e Blackwell (1998, o tutorial), Blackwell et al.
   (2001), Blackwell e Green (2003) e Green et al. (2006), mais Green e
-  Petre (1996), refeito para os citantes desde 2026-10-02. No lugar dos
+  Petre (1996), refeito para os citantes desde 02/10/2026. No lugar dos
   citantes de Kiss, os trabalhos que citam o 7GUIs ou Kiss: Lu, Greenman e
   Krishnamurthi (2021), Wiersdorf et al. (2024), Disch, Heegaard e Bahr
   (2025), Borowski et al. (2022), Nielsen et al. (2026), Bahr e Møgelberg
@@ -243,7 +243,7 @@ em 2026-10-13 (`buscas/86`).
 - **Bases.** OpenAlex (citantes, referências e texto completo); Semantic
   Scholar pelo site (a API respondeu HTTP 429 às 13 tentativas); busca na
   web (11 consultas); GitHub (busca de repositórios). Google Acadêmico,
-  em 2026-10-13, pelo autor: os citantes dos três registros (a
+  em 13/10/2026, pelo autor: os citantes dos três registros (a
   dissertação e dois do 7GUIs). ACM DL e CORE pediram verificação
   anti-robô ao navegador do agente e não foram consultados.
 - **Saídas.** `buscas/80` a `buscas/86`.
@@ -270,7 +270,7 @@ Etapas e registros:
   e uma monografia de graduação; Semantic Scholar sem Kiss e sem
   "7GUIs"; GitHub: 315 repositórios, implementações sem artigo; nenhum
   incluído
-- **Google Acadêmico (2026-10-13)**: 2 citantes da dissertação e 4 e 6
+- **Google Acadêmico (13/10/2026)**: 2 citantes da dissertação e 4 e 6
   dos dois registros do 7GUIs, 10 distintos, 5 novos (Petricek e
   Edwards 2025; Martin 2022; Disch e Heegaard 2024; Klausen, Flyvholm e
   Bahr 2026; Klausen e Flyvholm 2025); nenhum incluído. Com os 8
@@ -303,7 +303,7 @@ Limitações:
 
 ## Quarto ciclo
 
-Em 2026-10-26, para a tarefa tcc-t81w.
+Em 26/10/2026, para a tarefa tcc-t81w.
 
 O ciclo achou 36 trabalhos que registram contras dos modelos
 declarativos, que o texto não dizia; seis foram conferidos no PDF. O
@@ -323,7 +323,7 @@ trechos estão em
   reaparecem neles; Q3, em que estudos empíricos o declarativo empata ou
   perde para o imperativo.
 - **Critérios**, os do plano do ciclo, com as três decisões do autor de
-  2026-10-26 (só literatura revisada por pares, o eixo do Brasil e o
+  26/10/2026 (só literatura revisada por pares, o eixo do Brasil e o
   começo em 2013):
   - I1, revisado por pares, tese ou dissertação, sem literatura cinzenta;
   - I2, trata de custo, limitação, erro ou dificuldade de depurar, de
@@ -365,13 +365,13 @@ Etapas e registros:
 - **A contagem.** Os registros são as linhas de resultado dos arquivos,
   fora `88e` e `91h`, que completam os metadados de trabalhos já achados
   (o resumo, o veículo, a cópia aberta e a versão publicada); recontados
-  em 2026-11-03, o eixo 4 tem 353, e não os 370 da triagem. Os incluídos
+  em 03/11/2026, o eixo 4 tem 353, e não os 370 da triagem. Os incluídos
   por eixo são os da triagem, e as consultas, as da triagem mais as sete
   que a cota cortou; a contagem dos cabeçalhos dos arquivos não reproduz
   nenhum dos dois em todos os eixos. Os 36 trabalhos são a lista
   numerada da triagem.
-- **A cota do OpenAlex.** Esgotou às 22h39 UTC de 2026-10-26 (HTTP 429).
-  As sete consultas cortadas rodaram às 00h26 UTC de 2026-10-27, com 169
+- **A cota do OpenAlex.** Esgotou às 22h39 UTC de 26/10/2026 (HTTP 429).
+  As sete consultas cortadas rodaram às 00h26 UTC de 27/10/2026, com 169
   registros e nenhum incluído novo (`buscas/87e`, `88f` e `91i`); estão
   na tabela acima.
 - **Duplicatas.** Os 52 incluídos dos cinco eixos são 36 trabalhos. Três
@@ -405,7 +405,7 @@ Limitações:
 
 ## Quinto ciclo
 
-Em 2026-11-05 e 2026-11-06, para a auditoria da cadeia do argumento
+Em 05/11/2026 e 06/11/2026, para a auditoria da cadeia do argumento
 (tarefa tcc-yb1g).
 
 O ciclo achou um gênero que os quatro primeiros não tinham lido: quem
@@ -437,14 +437,14 @@ com os casos mais próximos citados na introdução.
 - **Critérios.** No eixo 1, os três tipos do protocolo (seção "Protocolo
   e primeiro ciclo"), com revisão por pares, tese ou dissertação; Bandt
   (2019), trabalho de bacharelado, entra por exceção, decidida pelo
-  autor em 2026-11-09, porque o desenho é o mais próximo do deste
+  autor em 09/11/2026, porque o desenho é o mais próximo do deste
   trabalho. Nos eixos 2 a 5, entra o trabalho que nenhum ciclo tinha
   lido, revisado por pares, tese ou dissertação, lido no texto completo
   e guardado como fonte numa nota da auditoria. Os incluídos são decisão
-  do autor de 2026-11-09.
+  do autor de 09/11/2026.
 - **Bases.** OpenAlex (palavras-chave e citantes) e BDTD, pelo
   `buscar_literatura.py` da skill `escrita-academica`; à mão, no eixo 1,
-  ACM DL, IEEE Xplore e Google Acadêmico, em 2026-11-05.
+  ACM DL, IEEE Xplore e Google Acadêmico, em 05/11/2026.
 - **Saídas.** `buscas/92a` a `96c`, sem resumos: uma linha por trabalho
   nas listas do OpenAlex e da BDTD, e as notas da busca à mão como foram
   escritas.
@@ -463,7 +463,7 @@ Etapas e registros:
 
 - **A contagem.** As consultas e os registros são os arquivos e as
   linhas de resultado das saídas, recontados por programa em
-  2026-11-09. No eixo 3, 14 das 41 tentativas falharam por erro de
+  09/11/2026. No eixo 3, 14 das 41 tentativas falharam por erro de
   argumento e foram refeitas; as 27 da tabela são as que rodaram. No
   eixo 1, duas consultas (24 e 27 das saídas brutas) receberam HTTP 429
   e ficaram sem resultado. Os títulos únicos são os da triagem
@@ -534,7 +534,7 @@ Limitações:
   bases foram digitadas ou salvas pelo autor;
 - dois trabalhos do DiVA que aplicam as DCs a *framework* de interface,
   fora da web, ficaram sem cópia, porque o repositório não abriu em
-  2026-11-05: Leandersson (2022), Flutter e React Native, e Loor (2021),
+  05/11/2026: Leandersson (2022), Flutter e React Native, e Loor (2021),
   SwiftUI; só o trecho do buscador foi visto;
 - parte das leituras dos eixos 3 e 5 veio de relatórios de subagentes e
   do Codex; De Smet et al. (2014), Syromiatnikov e Weyns (2014), Wilson
@@ -550,7 +550,7 @@ Economics) e Tsukanova & Zabrodin (2026): veículos fora da área; o resumo do
 segundo parece relevante, conferir o veículo. Donvir et al. (2024, arXiv):
 preprint. Estudos de desempenho de WebFlux e serverless: lado servidor.
 Jain & Mittal (2024, *The rise of component-driven development in modern
-frontend frameworks*, IJFMR, `acervo/artigos/jain2024-component-driven.pdf`), lido em 2026-10-11:
+frontend frameworks*, IJFMR, `acervo/artigos/jain2024-component-driven.pdf`), lido em 11/10/2026:
 veículo multidisciplinar fora da área, sem método nem dados, com os
 "case studies" como afirmações e dez referências de blogs e palestras;
 descartado como o IJEECS acima. A lista de práticas (contêiner e
@@ -560,13 +560,13 @@ abstração, a candidata é Van Roy e Haridi (2004, seção 3.9), a ler.
 
 ## A base antes da revisão
 
-Retrato de 2026-09-24.
+Retrato de 24/09/2026.
 
 Retrato histórico do `refs.bib` no commit `e2a6eda`, que motivou a
-revisão. Desde então, em `99f2a0e` (2026-09-25) entraram os 12 de
+revisão. Desde então, em `99f2a0e` (25/09/2026) entraram os 12 de
 prioridade alta (seção "Incluídos de prioridade alta"), conferidos pelo
 bib-audit, e em `517cad6` saíram as duplicatas e `gammie2009`. Em
-2026-10-10 o `refs.bib` tem 162 entradas, 41 delas com data de 2021 a
+10/10/2026 o `refs.bib` tem 162 entradas, 41 delas com data de 2021 a
 2026 (23 são `@online`, de documentação e de pesquisas de uso).
 
 | Indicador | Valor |
@@ -590,14 +590,14 @@ nunca citados no capítulo, e pertinentes: `elliott1997`, `czaplicki2012`,
 ## Histórico
 
 Veio de `docs/literatura.md` (índice até `ff620ad`), seções 1, 3.3, 5 e
-6, em 2026-10-10, como `docs/revisao-bibliografica.md`. Em 2026-10-15,
+6, em 10/10/2026, como `docs/revisao-bibliografica.md`. Em 15/10/2026,
 ganhou o nome de agora, a lacuna foi para
 `docs/trabalhos-relacionados-e-lacuna.md`, e vieram de
 `docs/fundamentacao.md` a matriz tema × referência e os incluídos de
-prioridade alta do primeiro ciclo. Em 2026-10-16, foi para
+prioridade alta do primeiro ciclo. Em 16/10/2026, foi para
 `docs/bibliografia/`, com as outras notas de fontes de apoio. Em
-2026-10-26, ganhou a seção "Quarto ciclo", já com o termo do
-`GLOSSARY.md` (verbete "Ciclo de busca"). Em 2026-11-01, as seções dos
+26/10/2026, ganhou a seção "Quarto ciclo", já com o termo do
+`GLOSSARY.md` (verbete "Ciclo de busca"). Em 01/11/2026, as seções dos
 três primeiros e o título passaram de "rodada" a "ciclo", como o
 Apêndice A (tcc-adhv), e os nomes de arquivo em `buscas/` que diziam
 "rodada" também (`69-criterios-segundo-ciclo.md`,
@@ -605,6 +605,6 @@ Apêndice A (tcc-adhv), e os nomes de arquivo em `buscas/` que diziam
 `scripts-terceiro-ciclo/`). O conteúdo das saídas guardadas em
 `buscas/` fica como foi escrito, com "rodada", porque registra a busca
 como ela se fez; só os caminhos dos arquivos renomeados mudaram nelas.
-Em 2026-11-09, ganhou a seção "Quinto ciclo", com as saídas da auditoria
+Em 09/11/2026, ganhou a seção "Quinto ciclo", com as saídas da auditoria
 da cadeia do argumento juntadas em `buscas/92a` a `96c`; nas notas da
 busca à mão, só os caminhos que apontam umas às outras mudaram.

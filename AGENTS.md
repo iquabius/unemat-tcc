@@ -7,7 +7,7 @@ em `texto/refs.bib`, o código das implementações em `interfaces-graficas/`
 projeto estão em `GLOSSARY.md`; use-os. Quem recomenda um nome por estar
 no glossário ou num ADR diz junto de onde ele veio (decisão do autor,
 fonte ou título de uma tarefa), rastreado no git (`git log -S`) e no
-`bd`: em 2026-10-19, "conversor de câmbio" estava no ADR 0002 e no
+`bd`: em 19/10/2026, "conversor de câmbio" estava no ADR 0002 e no
 glossário, mas nascera do título que um agente deu a uma tarefa, e o
 autor escolheu outro nome.
 
@@ -26,12 +26,12 @@ vai trabalhar: `texto/AGENTS.md`, `docs/AGENTS.md` ou
 | Plano, guia de leitura e revisão do agente na avaliação pelas DCs | `docs/avaliacao/<rodada>-<interface>/` | skill do projeto `avaliacao-pelas-dcs`: o guia sai antes da leitura do autor e sem conclusão, a revisão depois do ditado; cada um num commit no ramo principal; a origem das posições vai numa linha do commit do texto |
 | Convenção de código, pastas ou ambiente | `interfaces-graficas/AGENTS.md` | |
 | Mudança em código (`interfaces-graficas/`, `bin/`, scripts), ferramentas ou `AGENTS.md` | numa worktree, em ramo próprio, que chega ao ramo principal revisado | seção "Código: ramo, revisão, merge" abaixo |
-| Skill do projeto: `escrita-academica`, `revisao-de-texto`, `avaliacao-pelas-dcs`, `forma-idiomatica` | `.agents/skills/<nome>/`, com link em `.claude/skills/<nome>` para o Claude Code | a mudança segue a seção "Código: ramo, revisão, merge"; a skill pessoal de mesmo nome vence a do projeto, e por isso nenhuma destas se liga num perfil dos dotfiles (o pacote privado da `escrita-academica` saiu em 2026-11-05) |
+| Skill do projeto: `escrita-academica`, `revisao-de-texto`, `avaliacao-pelas-dcs`, `forma-idiomatica` | `.agents/skills/<nome>/`, com link em `.claude/skills/<nome>` para o Claude Code | a mudança segue a seção "Código: ramo, revisão, merge"; a skill pessoal de mesmo nome vence a do projeto, e por isso nenhuma destas se liga num perfil dos dotfiles (o pacote privado da `escrita-academica` saiu em 05/11/2026) |
 | Feedback de escrita e revisão bibliográfica | não vai para o repositório | skill do projeto `escrita-academica`; o que sobra vira tarefa no `bd` ou nota em `docs/` |
 | Frase nova ou alterada em `texto/*.org` | direto no `.org` do checkout principal; o commit espera a revisão | `texto/AGENTS.md` e skill do projeto `revisao-de-texto` (ADR 0023) |
 | Cópia de uma fonte, lida ou só baixada: PDF, página salva, e o texto extraído dela | `acervo/` do checkout principal, fora do git do TCC (ADR 0038); o que não é PDF nem o `procedencia.tsv`, também no repositório privado do acervo (ADR 0052) | toda cópia entra com o nome `<chave>-<palavras>[.<variante>].<ext>`, com a chave do `refs.bib` ou, na falta dela, autor e ano, e de uma a três palavras, em geral do título, sem acento; a obra com chave sobe à raiz no commit do primeiro arquivo da matriz que a cita, e a variante de uma obra que já está na raiz vai logo para lá; a não lida fica em `candidatas/AAAA-MM-DD-<assunto>/`, e a sem chave, lida, vai à pasta do tipo; de onde cada cópia veio, em `acervo/procedencia.tsv` (ADR 0039; a regra está na seção "Texto"), e o texto extraído aqui segue a linha da cópia; mover uma cópia troca o caminho, na matriz e na tabela, no mesmo commit |
 | Cópia do código autoral, o que o autor escreveu à mão no CodeSandbox | `interfaces-graficas/autorais/<sandbox>/`, no git (ADR 0025) | uma pasta por *sandbox*, com o nome dele; os links ficam na lista de `docs/processo/implementacoes-no-codesandbox.md`, e o `README.org` de lá diz de onde e quando veio cada cópia; nada vai para o `acervo/procedencia.tsv`, que é das fontes |
-| Material local de trabalho: mapas e checagens do texto, pesquisas, protótipos, dev logs, e os scripts que o agente escreve para rodar e as mensagens longas de commit e de PR | `tmp/`, numa destas pastas, nunca solto na raiz: no `tmp/` do checkout principal, `revisao/` (mapas invertidos, variantes e checagens do texto), `pesquisas/`, `prototipos/`, `devlogs/`, `orientacao/` e `copias/` (build e cópias de segurança); no `tmp/` do checkout principal ou da worktree em que a sessão trabalha, `scripts/` (instruções globais dos agentes, seção "Comandos curtos, arquivos para ler") | em `scripts/`, o conteúdo é efêmero: o nome diz o que o arquivo faz, sem data, e o arquivo sai (`rm`) depois do uso; no primeiro nível das outras pastas, nome `AAAA-MM-DD-<assunto>`, com a data do começo do trabalho e sem repetir o nome da pasta (`devlogs/2026-10-14-corte-intro.md`); dentro de uma entrada, os arquivos se nomeiam como o trabalho pedir; `bin/tmp-por-data.py` lista por dia, entre as pastas menos `scripts/`, e sai com 1 no arquivo solto na raiz, na pasta fora da lista e no nome sem data (decisões de 2026-10-16, as pastas, de 2026-10-17, a data no começo do nome, e de 2026-10-26, a `scripts/`) |
+| Material local de trabalho: mapas e checagens do texto, pesquisas, protótipos, dev logs, e os scripts que o agente escreve para rodar e as mensagens longas de commit e de PR | `tmp/`, numa destas pastas, nunca solto na raiz: no `tmp/` do checkout principal, `revisao/` (mapas invertidos, variantes e checagens do texto), `pesquisas/`, `prototipos/`, `devlogs/`, `orientacao/` e `copias/` (build e cópias de segurança); no `tmp/` do checkout principal ou da worktree em que a sessão trabalha, `scripts/` (instruções globais dos agentes, seção "Comandos curtos, arquivos para ler") | em `scripts/`, o conteúdo é efêmero: o nome diz o que o arquivo faz, sem data, e o arquivo sai (`rm`) depois do uso; no primeiro nível das outras pastas, nome `AAAA-MM-DD-<assunto>`, com a data do começo do trabalho e sem repetir o nome da pasta (`devlogs/2026-10-14-corte-intro.md`); dentro de uma entrada, os arquivos se nomeiam como o trabalho pedir; `bin/tmp-por-data.py` lista por dia, entre as pastas menos `scripts/`, e sai com 1 no arquivo solto na raiz, na pasta fora da lista e no nome sem data (decisões de 16/10/2026, as pastas, de 17/10/2026, a data no começo do nome, e de 26/10/2026, a `scripts/`) |
 | Licença de um arquivo | no cabeçalho SPDX dele ou no `REUSE.toml` da raiz, com o texto em `LICENSES/` (ADR 0053) | o código do autor em MIT, o texto em CC BY 4.0, o terceiro pela licença de origem ou, sem ela, como citação, como marca ou como obra sem licença conhecida; o script ou a configuração nova do autor (`.py`, `.sh`, `.el`, `.sty`, `latexmkrc`) nasce com as duas linhas (`SPDX-FileCopyrightText: <ano> Josias Duarte Busiquia` e `SPDX-License-Identifier: MIT`); `interfaces-graficas/` e `texto/codigo/` ficam sem cabeçalho, pelo glob do `REUSE.toml`; o material de terceiro que entra ganha a anotação dele no `REUSE.toml` no mesmo commit |
 | Trecho de fonte que sustenta uma frase do texto | `texto/fontes/<chave>.org` | um arquivo por chave do `refs.bib` (ADR 0035); um título por afirmação, com o link para o parágrafo e a página, e embaixo a frase, o trecho e a data da conferência; o trecho que o texto ainda não cita fica na nota de fontes do assunto |
 
@@ -59,7 +59,7 @@ rodadas da avaliação, e o que traz um ADR lista antes os arquivos de
 Na escolha das interfaces, dos pares e das tecnologias, o código já
 implementado não é critério: o autor implementa o que for preciso, e
 qualquer interface sai se outro conjunto representar melhor as
-exigências de coordenação (decisão de 2026-10-16). As alternativas se
+exigências de coordenação (decisão de 16/10/2026). As alternativas se
 comparam pela cobertura e pelo contraste das exigências
 (`docs/exigencias-de-coordenacao.md`); o custo de implementar entra no
 ADR como custo, e não como critério.
@@ -123,7 +123,7 @@ As tarefas vivem no [Beads](https://github.com/gastownhall/beads) (`bd`
   Mudar: `bd update <id> --body-file -`.
 - No título, no corpo e nas notas da tarefa, e no que se diz ao autor, o
   ramo se chama "ramo principal", porque o nome envelhece no texto; o
-  comando usa o nome real, `main` desde 2026-11-05. Algumas tarefas
+  comando usa o nome real, `main` desde 05/11/2026. Algumas tarefas
   abertas antes disso ainda dizem `master`: leia como o ramo principal.
 - Corpo e notas se leem no painel e na extensão do editor, que mostram as
   quebras de linha: parágrafos curtos separados por linha em branco, lista
@@ -167,7 +167,7 @@ As tarefas vivem no [Beads](https://github.com/gastownhall/beads) (`bd`
   nomeia pelo título, e o id só entre parênteses: "Reordenar a
   introdução inteira como justificativa e escrever o porquê, a
   relevância e a originalidade (tcc-pij)", e não "tcc-pij"
-  (pedido do autor de 2026-10-02). Nos commits e no corpo das tarefas, o
+  (pedido do autor de 02/10/2026). Nos commits e no corpo das tarefas, o
   id continua.
 - Listar: `bd ready` (abertas e sem bloqueio); `bd list -p 1` (altas);
   `bd list --all -n 0` (todas, com as fechadas); `bd show <id>`.
@@ -234,14 +234,14 @@ ficam as regras que valem também fora da pasta:
   antes de propor qualquer opção para fechar um elo ou uma decisão; o
   relatório de um subagente ou do Codex acha o trecho, e não basta. Só
   fica como "não lido" o que não está no disco, com o aviso ao autor
-  (pedido do autor de 2026-11-05).
+  (pedido do autor de 05/11/2026).
 - "o quê" e "o como" vão sempre entre aspas, no texto e nos docs:
   `"o quê" contra "o como"`, nunca `o quê contra o como`. O declarativo
   diz "o quê", o resultado e as relações entre as partes; o imperativo
   diz "o como", os passos em ordem.
 - "diff" é só o comando `git diff`, o formato (a extensão `.diff`, o
   bloco ` ```diff `) e o nome do `latexdiff` e do PDF dele (decisão de
-  2026-11-07), no chat e em todo arquivo: o objeto é "a saída do `git
+  07/11/2026), no chat e em todo arquivo: o objeto é "a saída do `git
   diff`", e as formas de comparar são a "comparação com o mesmo
   comportamento" e a "comparação com a mesma mudança"
   (`docs/duas-comparacoes.md`). Fora disso, a palavra se troca onde
@@ -251,7 +251,7 @@ ficam as regras que valem também fora da pasta:
   ele: a legenda e a "Fonte:" ficam nos mesmos lugares, e a moldura e o
   rótulo flutuam por cima, sem ocupar altura; a folga flutua com eles,
   salvo a do código, que fica no lugar do fundo e da borda do `minted`
-  (pedido do autor de 2026-11-16; a borda, escolha dele de 2026-11-18).
+  (pedido do autor de 16/11/2026; a borda, escolha dele de 18/11/2026).
   O `MesmaAlturaComESemOLatexdiff` de `bin/test_latexdiff_tcc.py`
   confere a distância da legenda à "Fonte:" nos três, com a legenda e a
   fonte já na versão de antes; a mudança de aparência que ocupar altura
@@ -259,7 +259,7 @@ ficam as regras que valem também fora da pasta:
   colunas de um Código só (`bin/par-no-latexdiff.py`): a legenda
   apagada da segunda listagem volta abaixo da legenda nova e pode
   descer a "Fonte:", e, no contrário, o título apagado da coluna volta
-  acima do código (decisão do autor de 2026-11-19); o `ParLadoALado`
+  acima do código (decisão do autor de 19/11/2026); o `ParLadoALado`
   do mesmo arquivo confere esse lugar, e não a altura. A outra exceção é
   o par cuja coluna (b) é uma listagem que o filtro pinta, comparada,
   nova ou apagada: o vão entre as colunas, que no PDF sem o `latexdiff`
@@ -269,7 +269,7 @@ ficam as regras que valem também fora da pasta:
   da marca da (b) mais dois, que o `readme.org` descreve, em que o vão
   não passa do estreito; e a linha longa pode
   quebrar em outro ponto (decisão do autor de
-  2026-11-21); o `MesmaAlturaNoParLadoALado` confere o deslocamento da
+  21/11/2026); o `MesmaAlturaNoParLadoALado` confere o deslocamento da
   coluna (b) e a quebra nos pontos do `\setminted`, e não a altura da
   listagem.
 - "reativo" só para termos sustentados por fontes revisadas por pares e
@@ -356,7 +356,7 @@ cada commit, confere que ela continua na história.
 Quem escreve commita. A sessão que muda um arquivo versionado ou uma
 tarefa do `bd` faz o commit dessa mudança assim que a unidade fica
 pronta, e o commit de uma decisão já tomada não espera o autor aprovar
-a mensagem (decisão de 2026-11-08): a mensagem passa pela conferência
+a mensagem (decisão de 08/11/2026): a mensagem passa pela conferência
 das regras de commits, e o erro se conserta depois do commit, pela
 regra de lá.
 O registro sai no turno em que nasce: a linha de
@@ -369,9 +369,9 @@ depois da decisão que os fecha. Ficam na árvore só o texto de
 `texto/*.org`, que espera a revisão (ADR 0023),
 e a nota cujo conteúdo o autor ainda não aprovou. Nenhum pedido proíbe o
 commit do registro, e "commito ao fim da passada" não substitui o
-commit. Em 2026-11-07, 55 linhas da procedência estavam fora do HEAD,
+commit. Em 07/11/2026, 55 linhas da procedência estavam fora do HEAD,
 de sessões que cumpriram pedidos que diziam "nada commitado"; em
-2026-11-08, três tarefas do banco ainda estavam fora dele, uma à espera
+08/11/2026, três tarefas do banco ainda estavam fora dele, uma à espera
 do fim de uma passada que não terminou.
 
 O pedido de uma sessão aberta por outra diz o que ela commita e em que
@@ -383,7 +383,7 @@ que a sessão não commita tem dono no pedido: a sessão, pelo título, que
 o commitará.
 
 As sessões em paralelo andam numa ordem que mantém as decisões
-coerentes (decisão de 2026-10-12): antes de abri-las, cruze o que cada
+coerentes (decisão de 12/10/2026): antes de abri-las, cruze o que cada
 tarefa muda com o que os ramos em curso mudam (`git worktree list`,
 `git log main..<ramo>`) e registre a ordem no `bd` (`bd dep add
 --blocked-by`). O pedido de cada uma confere no início que o
@@ -395,7 +395,7 @@ e seguir o passo 1 de "Código: ramo, revisão, merge"
 sessões se diz pelos ramos, pelas worktrees e pelo `bd`, porque uma
 sessão nova pode estar só começando.
 
-A sessão que coordena outras só coordena (decisão de 2026-11-08):
+A sessão que coordena outras só coordena (decisão de 08/11/2026):
 cada tarefa de texto, código ou nota vai a uma sessão nova
 (`start_session` "fresh", com um pedido que diga o que ela commita e
 quando), e não se faz ali. A coordenadora confere no git o que as

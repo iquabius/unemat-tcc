@@ -7,7 +7,7 @@ aplicar as DCs a código, com o trecho e a página. O que o delineamento
 controla está em `docs/delineamento.md`; a forma da introdução, em
 `docs/bibliografia/escrita-da-introducao.md`.
 
-**Conclusão.** Em 2026-10-10, quanto aos meios, o trabalho é uma
+**Conclusão.** Em 10/10/2026, quanto aos meios, o trabalho é uma
 avaliação qualitativa, pelas DCs, de implementações de um mesmo conjunto
 de interfaces, e não um estudo de caso (seção "O rótulo do método:
 avaliação de um conjunto de interfaces, não estudo de caso"); o rótulo é
@@ -16,14 +16,14 @@ analítica, feita por especialista (Blandford e Green 2008), como a de
 Kiss (2014): o autor aplica as DCs ao código, dimensão a dimensão, sem
 participantes (`GLOSSARY.md`, verbete Avaliação). Ela percorre as 14
 DCs canônicas, e não um subconjunto escolhido antes (seção "As 14 DCs
-canônicas"; ADR 0017); as oito de 2026-10-09, as seis de Kiss mais a
+canônicas"; ADR 0017); as oito de 09/10/2026, as seis de Kiss mais a
 expressividade de papel e as operações mentais difíceis, deram lugar às
-14 em 2026-10-11 (seção "Expressividade e operações mentais difíceis nas
+14 em 11/10/2026 (seção "Expressividade e operações mentais difíceis nas
 fontes"). As interfaces pequenas isolam uma escolha de projeto, mas não
 mostram o que só aparece em programa grande (seção "Programas de
 brinquedo: isolar uma escolha e o limite do tamanho").
 
-Em 2026-11-10, a análise fica na web, com quatro tecnologias (Web
+Em 10/11/2026, a análise fica na web, com quatro tecnologias (Web
 Component, Lit, React e Solid) nas cinco interfaces, 20 implementações
 (ADRs 0002 e 0013), em três rodadas (ADR 0029): a primeira constrói as
 cinco; a segunda tem 12 mudanças de comportamento, entre funcionalidades
@@ -31,15 +31,15 @@ e requisitos de combinação de fluxos de eventos; a terceira muda só a forma, 
 Login com Quarentena e no Placar ao Vivo, em seis passos por interface,
 e a descrição dela nesta nota, na Reserva de Passagem e no Placar ao
 Vivo, para a biblioteca que o ecossistema de cada tecnologia mais usa, é
-de 2026-10-29, anterior ao ADR 0029 de 2026-11-10 (seção "A terceira
+de 29/10/2026, anterior ao ADR 0029 de 10/11/2026 (seção "A terceira
 rodada e os trabalhos futuros"). Antes,
-em 2026-10-11, o autor decidiu avaliar em três rodadas e percorrer as 14
-DCs; em 2026-10-12, trocou as interfaces e levou a segunda rodada às
+em 11/10/2026, o autor decidiu avaliar em três rodadas e percorrer as 14
+DCs; em 12/10/2026, trocou as interfaces e levou a segunda rodada às
 cinco de então, pela realidade de cada uma (seção "*Benchmark* de
 notação e requisitos da segunda rodada"). As fontes estão nas seções de
 "Rodadas e crescimento do código" a "*Benchmark* de notação e requisitos
 da segunda rodada", e as decisões, nos ADRs 0002, 0013, 0017 e 0029.
-Em 2026-10-13, a seção "Como as fontes aplicaram as DCs a código,
+Em 13/10/2026, a seção "Como as fontes aplicaram as DCs a código,
 e as armadilhas" juntou como as fontes aplicaram as DCs a código e as
 armadilhas, que a skill `avaliacao-pelas-dcs` usa.
 
@@ -55,23 +55,23 @@ ainda não tem trecho em nota: está na `annotation` e em
 
 ## O rótulo do método: avaliação de um conjunto de interfaces, não estudo de caso
 
-Fontes lidas em 2026-09-28.
+Fontes lidas em 28/09/2026.
 
 "*Benchmark*" só explica o conjunto de interfaces (Sim, Easterbrook e Holt
 2003; Kiss 2014): fora de Sim et al., *benchmark* é medida objetiva
 (Tichy 2014; Silva-Junior et al. 2023; DESMET). Runeson e Höst (2009)
 sustentam por que não é estudo de caso, no lugar de `yin2001`. Em
-2026-10-10, `sim2003`, `runeson2009` e `kitchenham1996` estão no
+10/10/2026, `sim2003`, `runeson2009` e `kitchenham1996` estão no
 `refs.bib`, e os dois primeiros em `texto/intro.org`; das demais fontes
 da tabela, só `blackwell2003`, `green1996d` e `kiss2014` estão no
 `refs.bib`.
 
-Em 2026-10-14, cada item do conjunto passou a se chamar interface, e o
+Em 14/10/2026, cada item do conjunto passou a se chamar interface, e o
 conjunto, *benchmark* de notação, nome que Kiss (2014, p. 114) dá ao
 repositório dele (`GLOSSARY.md`, verbetes Interface e *Benchmark* de
 notação; linha de Kiss na tabela abaixo).
 
-Em 2026-11-12, o rótulo voltou à discussão pela Tabela 5 de Stol e
+Em 12/11/2026, o rótulo voltou à discussão pela Tabela 5 de Stol e
 Fitzgerald (2018, p. 11:13), que põe os estudos de *benchmarking* no
 experimento de laboratório e o propósito exploratório no estudo de
 campo. A pesquisa continua exploratória quanto aos objetivos, e os
@@ -90,8 +90,8 @@ coisa.
 
 | Fonte | O que sustenta | Onde |
 |---|---|---|
-| SIM, S. E.; EASTERBROOK, S.; HOLT, R. C. *Using benchmarking to advance research: a challenge to software engineering*. ICSE 2003, p. 74-83. DOI 10.1109/icse.2003.1201189 | *Benchmark* é "um teste ou conjunto de testes usado para comparar o desempenho de ferramentas ou técnicas alternativas", com três componentes: comparação motivadora, amostra de tarefas ("representativa" das tarefas da prática, como substitutas) e medidas de desempenho, que "podem ser quantitativas ou qualitativas", feitas "por um computador ou por uma pessoa". Um conjunto de testes sem medida de desempenho é um proto-*benchmark*, às vezes chamado de "estudos de caso ou exemplares" | §3.2; a cópia do autor (cs.toronto.edu) e a do ResearchGate são o mesmo arquivo, sem a paginação dos anais (p. 74-83); a do IEEE (`acervo/sim2003-benchmarking.pdf`) também não a imprime, mas tem as dez páginas dos anais, e a p. 3 dela, com a *Task Sample*, é a p. 76 (conferido em 2026-10-14) |
-| idem | **Ressalva a declarar nas limitações:** a teoria trata de *benchmarks* criados e usados por uma comunidade de pesquisa; os "criados por um único indivíduo ou laboratório e pouco usados" tendem a não ter o mesmo impacto. Em 2026-11-09, as cinco interfaces do TCC são de um só autor; três partem do 7GUIs, que tem implementações de terceiros, e duas não (ADR 0002) | §3.1 |
+| SIM, S. E.; EASTERBROOK, S.; HOLT, R. C. *Using benchmarking to advance research: a challenge to software engineering*. ICSE 2003, p. 74-83. DOI 10.1109/icse.2003.1201189 | *Benchmark* é "um teste ou conjunto de testes usado para comparar o desempenho de ferramentas ou técnicas alternativas", com três componentes: comparação motivadora, amostra de tarefas ("representativa" das tarefas da prática, como substitutas) e medidas de desempenho, que "podem ser quantitativas ou qualitativas", feitas "por um computador ou por uma pessoa". Um conjunto de testes sem medida de desempenho é um proto-*benchmark*, às vezes chamado de "estudos de caso ou exemplares" | §3.2; a cópia do autor (cs.toronto.edu) e a do ResearchGate são o mesmo arquivo, sem a paginação dos anais (p. 74-83); a do IEEE (`acervo/sim2003-benchmarking.pdf`) também não a imprime, mas tem as dez páginas dos anais, e a p. 3 dela, com a *Task Sample*, é a p. 76 (conferido em 14/10/2026) |
+| idem | **Ressalva a declarar nas limitações:** a teoria trata de *benchmarks* criados e usados por uma comunidade de pesquisa; os "criados por um único indivíduo ou laboratório e pouco usados" tendem a não ter o mesmo impacto. Em 09/11/2026, as cinco interfaces do TCC são de um só autor; três partem do 7GUIs, que tem implementações de terceiros, e duas não (ADR 0002) | §3.1 |
 | STOL, K.-J.; FITZGERALD, B. *The ABC of software engineering research*. ACM TOSEM, v. 27, n. 3, art. 11, 2018. DOI 10.1145/3241743 | Estudos de *benchmarking* que comparam técnicas por critérios predefinidos pertencem à estratégia de experimento de laboratório, porque o pesquisador monta um ambiente artificial (*contrived*); limitações inerentes: contexto abstrato ou irreal e validade interna à custa da externa. Serve para enquadrar o delineamento e as limitações, não como rótulo: os autores pensam em dados quantitativos | p. 11:15 e Tabela 5, p. 11:13-14 (versão publicada; na aceita, p. 1:13 e 1:15-16) |
 | RUNESON, P.; HÖST, M. *Guidelines for conducting and reporting case study research in software engineering*. Empirical Software Engineering, v. 14, n. 2, 2009. DOI 10.1007/s10664-008-9102-8 | As definições de estudo de caso que reúnem (Robson, Yin, Benbasat et al.) concordam em método empírico sobre fenômeno contemporâneo no seu contexto; estudos com "*toy programs*" ficam excluídos "por falta de contexto real" | p. 134 (§2.1) e p. 139 |
 | KITCHENHAM, B. A. *Evaluating software engineering methods and tool, part 1: the evaluation context and evaluation methods*. ACM SIGSOFT Software Engineering Notes, v. 21, n. 1, p. 11-15, 1996. DOI 10.1145/381790.381795 | Na DESMET, toda avaliação é comparativa (p. 11). *Benchmarking* é rodar testes padronizados com ferramentas alternativas e medir o desempenho relativo; a escolha dos testes é subjetiva, as medidas costumam ser objetivas, e é mais útil quando a ferramenta "não exige perícia humana" (p. 14). Por esse critério, o TCC não é *benchmarking*. A avaliação qualitativa ou subjetiva (p. 12), característica por característica, é a *feature analysis*, que "pode ser feita por uma única pessoa" (p. 14); nessa forma é a triagem (*qualitative screening*): um só indivíduo escolhe as características e a escala e avalia, em geral com base na literatura sobre as ferramentas, e não no uso delas (p. 15). O TCC fica entre a triagem e o estudo de caso qualitativo, feito após o uso num projeto real (p. 15): o avaliador usa as notações, mas em interfaces pequenas | p. 11, 12, 14 e 15; partes 2 e 3 (v. 21, n. 2 e n. 4) tratam da escolha do método |
@@ -99,57 +99,57 @@ coisa.
 | SILVA-JUNIOR, D. et al. *A systematic mapping of the proposition of benchmarks in the software testing and debugging domain*. Software (MDPI), v. 2, n. 4, p. 447-475, 2023. DOI 10.3390/software2040021 | *Benchmark* como grupo de programas para comparar técnicas "*according to pre-established parameters*" (p. 447); cita a definição do IBM Dictionary of Computing, ponto de referência para aplicar medidas (p. 450). Sentido objetivo | p. 447 e 450 |
 | CHARPENTIER, A. et al. *Raters' reliability in clone benchmarks construction*. Empirical Software Engineering, v. 22, n. 1, p. 235-258, 2017. DOI 10.1007/s10664-015-9419-z | *Benchmark* construído com julgamento humano: avaliadores sem conhecimento do código raramente concordam entre si e com o especialista, e seus juízos nem sempre se repetem (resumo). Sustenta a limitação do juízo de uma pessoa, não o rótulo | resumo (manuscrito do HAL, sem a paginação publicada) |
 | DE SOUZA, C. S. et al. *Can inspection methods generate valid new knowledge in HCI?* International Journal of Human-Computer Studies, v. 68, p. 22-40, 2010. DOI 10.1016/j.ijhcs.2009.08.006 | Métodos de inspeção podem gerar conhecimento científico válido, sob condições (p. 22); a inspeção pode ser feita por um inspetor ou por um grupo, e a validação é por triangulação (p. 26); resultados qualitativos não se generalizam, mas a triangulação os torna amplamente aplicáveis (p. 38). Sustenta a triangulação como mitigação do avaliador único (tcc-y4q, item 2) | p. 22, 26 e 38 |
-| BLACKWELL, A.; GREEN, T. (2003), `blackwell2003` | O arcabouço das DCs "*is not an analytic method*", e sim um conjunto de "*discussion tools*"; oferece avaliação *broad-brush* | p. 106 (versão publicada, conferida em 2026-10-04) |
-| GREEN, T. R. G.; PETRE, M. (1996), JVLC 7, p. 131-174. DOI 10.1006/jvlc.1996.0009 | As DCs são uma "*broad-brush evaluation technique*"; precedente do delineamento (`docs/trabalhos-relacionados-e-lacuna.md`, seção "Precedentes internacionais do delineamento") | p. 131 (resumo) da versão publicada, conferida em 2026-10-10; p. 3 da pré-publicação |
-| KISS, E. *Comparison of object-oriented and functional programming for GUI development*. Dissertação (mestrado), Leibniz Universität Hannover, 2014 (`kiss2014`) | Chama o método de "abordagem analítica" pelas DCs, em oposição a experimentos, "caros" e de resultado "estreito" (p. 8); compara implementações pela usabilidade do código, e não por tempo e memória, como num *benchmark* tradicional (p. 11). Chama cada item de *case study* (p. 11) e o repositório com as soluções de todos de *notational benchmark* ("*is structured in a way as to be a notational benchmark for languages and/or libraries/frameworks/toolkits with respect to GUI programming*", p. 114); na p. 104, o TodoMVC é o *notational benchmark* de um item só ("*a single and bigger one instead of a set of case studies*"). Daí o nome do conjunto, *benchmark* de notação (`GLOSSARY.md`) | p. 8, 11, 104 e 114 (estas duas conferidas em 2026-10-14, p. 110 e 120 do PDF); o PDF saiu do ar e está no Wayback Machine (captura de 2018-05-06) |
+| BLACKWELL, A.; GREEN, T. (2003), `blackwell2003` | O arcabouço das DCs "*is not an analytic method*", e sim um conjunto de "*discussion tools*"; oferece avaliação *broad-brush* | p. 106 (versão publicada, conferida em 04/10/2026) |
+| GREEN, T. R. G.; PETRE, M. (1996), JVLC 7, p. 131-174. DOI 10.1006/jvlc.1996.0009 | As DCs são uma "*broad-brush evaluation technique*"; precedente do delineamento (`docs/trabalhos-relacionados-e-lacuna.md`, seção "Precedentes internacionais do delineamento") | p. 131 (resumo) da versão publicada, conferida em 10/10/2026; p. 3 da pré-publicação |
+| KISS, E. *Comparison of object-oriented and functional programming for GUI development*. Dissertação (mestrado), Leibniz Universität Hannover, 2014 (`kiss2014`) | Chama o método de "abordagem analítica" pelas DCs, em oposição a experimentos, "caros" e de resultado "estreito" (p. 8); compara implementações pela usabilidade do código, e não por tempo e memória, como num *benchmark* tradicional (p. 11). Chama cada item de *case study* (p. 11) e o repositório com as soluções de todos de *notational benchmark* ("*is structured in a way as to be a notational benchmark for languages and/or libraries/frameworks/toolkits with respect to GUI programming*", p. 114); na p. 104, o TodoMVC é o *notational benchmark* de um item só ("*a single and bigger one instead of a set of case studies*"). Daí o nome do conjunto, *benchmark* de notação (`GLOSSARY.md`) | p. 8, 11, 104 e 114 (estas duas conferidas em 14/10/2026, p. 110 e 120 do PDF); o PDF saiu do ar e está no Wayback Machine (captura de 06/05/2018) |
 
 ## O 7GUIs e as interfaces
 
 - O 7GUIs saiu da dissertação (eugenkiss.github.io/7guis, página *More*,
-  2026-09-28); na dissertação, as sete tarefas são os *case studies* do
+  28/09/2026); na dissertação, as sete tarefas são os *case studies* do
   capítulo 3, escolhidos para refletir desafios "fundamentais" da
   programação de interfaces, simples e baseados em exemplos existentes
   (p. 11).
-- Em 2026-11-09, três das cinco interfaces vêm do 7GUIs (ADR 0002): o
+- Em 09/11/2026, três das cinco interfaces vêm do 7GUIs (ADR 0002): o
   Contador, o *Counter* (§3.3, p. 17), a base em que a primeira leitura
   registra o básico de cada tecnologia; a Reserva de Passagem, o *Flight
   Booker* (§3.5, p. 25) levado à passagem de ônibus; e a planilha, o
   *Cells* (§3.9, p. 49) em oito células numa coluna. O Login com
   Quarentena e o Placar ao Vivo não vêm do 7GUIs: o Login adapta Berry e
-  Serrano (2020), e o Placar, Meijer (2012). De 2026-10-22 a 2026-11-09,
+  Serrano (2020), e o Placar, Meijer (2012). De 22/10/2026 a 09/11/2026,
   eram sete, com o Desenhador de Círculos (§3.8, p. 40), do 7GUIs, e a
-  Busca com Sugestões, sem fonte única. De 2026-10-19 a 2026-10-22, o
+  Busca com Sugestões, sem fonte única. De 19/10/2026 a 22/10/2026, o
   conversor de moedas, o *Temperature Converter* (§3.4, p. 21), ocupava
   o lugar do Contador; a coordenação nos dois sentidos dele passou ao
   campo do diâmetro do Desenhador de Círculos e, com a saída do
   Desenhador, à duração da viagem na Reserva de Passagem, na segunda
-  rodada (ADR 0029). Até 2026-10-11, três interfaces
+  rodada (ADR 0029). Até 11/10/2026, três interfaces
   partiam do 7GUIs: o Contador, o *Counter* (§3.3, p. 17); o Formulário,
   do *Flight Booker*; e a Lista filtrável, com o filtro por prefixo do
-  *Crud* (§3.7, p. 34); de 2026-10-12 a 2026-10-19, só o Formulário.
+  *Crud* (§3.7, p. 34); de 12/10/2026 a 19/10/2026, só o Formulário.
 - Assincronia: o *Timer* (§3.6, p. 30) trata de concorrência entre o
   relógio e o usuário; nenhuma das sete do 7GUIs tem requisição com
   respostas fora de ordem e cancelamento, como o filtro dos jogos do
-  Placar ao Vivo na segunda rodada (a Busca até 2026-11-09), e o próprio
+  Placar ao Vivo na segunda rodada (a Busca até 09/11/2026), e o próprio
   Kiss sugere trocar o *Timer* por uma interface assíncrona (p. 77, nota
   26).
 - Estado compartilhado: o *Cells* (§3.9, p. 49) propaga alterações entre
   células; na planilha, a barra de fórmula lê e altera a célula
-  selecionada junto com a grade (ADR 0002). Até 2026-10-11, o estado
-  compartilhado vinha do Carrinho e, de 2026-10-12 a 2026-10-19, do
+  selecionada junto com a grade (ADR 0002). Até 11/10/2026, o estado
+  compartilhado vinha do Carrinho e, de 12/10/2026 a 19/10/2026, do
   Quadro de tarefas.
 - Desfazer e controle de diálogo: o Desenhador de Círculos (§3.8, p. 40)
   trazia o desfazer e o refazer e o diálogo que ajusta o diâmetro do
-  círculo escolhido; saiu do conjunto em 2026-11-09 (ADR 0002), e o
+  círculo escolhido; saiu do conjunto em 09/11/2026 (ADR 0002), e o
   desfazer não está nas exigências das cinco interfaces
   (`docs/exigencias-de-coordenacao.md`); antes dele, o desfazer estava no
   Carrinho e no Quadro.
 
 ## As DCs de Kiss e as 14 do TCC
 
-O TCC percorre as 14 DCs canônicas desde 2026-10-11 (ADR 0017; seção
+O TCC percorre as 14 DCs canônicas desde 11/10/2026 (ADR 0017; seção
 "As 14 DCs canônicas"), e Kiss, um subconjunto de seis (p. 12-14); até
-2026-10-11, seis das oito DCs de `cases.org` eram as de Kiss. Kiss deixou
+11/10/2026, seis das oito DCs de `cases.org` eram as de Kiss. Kiss deixou
 de fora compromisso prematuro, expressividade, consistência, operações
 mentais difíceis e notação secundária, que "provavelmente teriam sido
 úteis" se as linguagens e os *toolkits* fossem "muito mais diferentes";
@@ -158,23 +158,23 @@ foco fosse o processo e as ferramentas (p. 15). Na comparação principal
 dele, o ScalaFX "is a wrapper around JavaFX", escolhido para que a
 comparação não fosse "dominated by unimportant toolkit differences"
 (p. 11), e o Scala é "syntactically not too distant from Java" (p. 12).
-Em 2026-10-19, a lista das dimensões de `cases.org` (depois do
+Em 19/10/2026, a lista das dimensões de `cases.org` (depois do
 comentário da linha 284) ainda é tradução de Kiss (p. 12-15) sem
 atribuição impressa, só num comentário Org.
 
 ## Expressividade e operações mentais difíceis nas fontes
 
-Lidas em 2026-09-28.
+Lidas em 28/09/2026.
 
-Conclusão: com as 14 DCs, desde 2026-10-11 (ADR 0017), nenhuma dimensão
+Conclusão: com as 14 DCs, desde 11/10/2026 (ADR 0017), nenhuma dimensão
 fica de fora, e as fontes desta seção sustentam três pontos: percorrer
 todas, porque a escolha prévia de um subconjunto pode atrapalhar
 (Blackwell et al. 2001; Britton e Kutar 2001) e a omissão sem razão clara
 parece escolha a dedo (Ledo et al. 2018); a vagueza da expressividade de
 papel e das operações mentais difíceis (Green 2006); e o peso das duas na
-compreensão, no mesmo domínio (Mernik et al. 2009). Em 2026-10-19, a
+compreensão, no mesmo domínio (Mernik et al. 2009). Em 19/10/2026, a
 introdução cita Blackwell et al. (2001, p. 332) e Green (2006, p. 334)
-nas limitações da metodologia. Até 2026-10-11, as mesmas fontes
+nas limitações da metodologia. Até 11/10/2026, as mesmas fontes
 justificavam as duas DCs que o TCC somava às seis de Kiss: a condição do
 próprio Kiss (as cinco que ele deixou de fora serviriam se as notações
 fossem muito mais diferentes, e as dele eram próximas de propósito), o
@@ -190,16 +190,16 @@ Levantamento feito por quatro subagentes.
 | idem, cap. 4 (Scala.Rx, ReactFX, Elm) | Custo mental sem dimensão própria: "mental effort", "higher conceptual costs" (p. 97), "rethinking effort" (p. 98); a explicação do Elm "worsens the Abstraction Level drastically" (p. 87). "Restricted expressivity" (p. 98) é poder de expressão, não role-expressiveness | p. 87, 97, 98 | conferido |
 | MERNIK, M. et al. INForum 2009 (`mernik2009`) | XAML (declarativo) × C# Forms (imperativo), 36 programadores: RE e HMO entre as mais influentes na compreensão; diferenças RE 0,296, HMO 0,105, imposed guess-ahead 0,146, consistency 0,028, secondary notation 0,018 | Tabela 6 | conferido |
 | Green 1989 (`green1989`) | HMO não é questão da relação entre notação e ambiente | p. 11 da cópia | conferido |
-| Green e Petre 1996 (`green1996d`) | HMO "at the notational level, not solely at the semantic level" (p. 150); RE = "what is this bit for?" (p. 158); HMO: "resort to fingers or pencilled annotation" (p. 138); compromisso prematuro vem do ambiente que "constrains the order" (p. 155), mas também da escolha de construção, "while should be changed to for" (p. 157); consistência é "guessability", avaliada por introspecção (p. 147); notação secundária é "idiosyncratic and private" (p. 159) | versão publicada (conferida em 2026-10-04) | conferido |
-| Blackwell e Green 2003 (`blackwell2003`) | "not an analytic method" (p. 106, seção 1); aplica-se a todo artefato de informação, com destaque na programação visual (p. 112) | versão publicada (conferida em 2026-10-04) | conferido |
-| Britton e Kutar 2001, PPIG 13 (`britton2001`) | Um perfil com só um subconjunto das DCs pode deixar de fora aspectos importantes; o perfil de compreensão incluía RE e HMO, mas também consistência e notação secundária. Citados pela escolha das duas na metodologia desde 2026-10-04 | p. 265 (resumo); p. 267 (p. 3 da cópia) | conferido |
-| Blackwell et al. 2001 (`blackwell2001`) | Relata o mesmo estudo: "prior selection of a subset of CDs may be unhelpful" | p. 332 (p. 5 da cópia dos autores; conferida na versão publicada em 2026-10-10) | conferido |
+| Green e Petre 1996 (`green1996d`) | HMO "at the notational level, not solely at the semantic level" (p. 150); RE = "what is this bit for?" (p. 158); HMO: "resort to fingers or pencilled annotation" (p. 138); compromisso prematuro vem do ambiente que "constrains the order" (p. 155), mas também da escolha de construção, "while should be changed to for" (p. 157); consistência é "guessability", avaliada por introspecção (p. 147); notação secundária é "idiosyncratic and private" (p. 159) | versão publicada (conferida em 04/10/2026) | conferido |
+| Blackwell e Green 2003 (`blackwell2003`) | "not an analytic method" (p. 106, seção 1); aplica-se a todo artefato de informação, com destaque na programação visual (p. 112) | versão publicada (conferida em 04/10/2026) | conferido |
+| Britton e Kutar 2001, PPIG 13 (`britton2001`) | Um perfil com só um subconjunto das DCs pode deixar de fora aspectos importantes; o perfil de compreensão incluía RE e HMO, mas também consistência e notação secundária. Citados pela escolha das duas na metodologia desde 04/10/2026 | p. 265 (resumo); p. 267 (p. 3 da cópia) | conferido |
+| Blackwell et al. 2001 (`blackwell2001`) | Relata o mesmo estudo: "prior selection of a subset of CDs may be unhelpful" | p. 332 (p. 5 da cópia dos autores; conferida na versão publicada em 10/10/2026) | conferido |
 | Ledo et al. 2018 (`ledo2018`) | Avaliações feitas pelos autores "may have an implicit bias"; omitir heurísticas sem razão clara parece "cherry picking" | p. 9 (o artigo ocupa p. 1-17) | conferido |
 | Hertzum e Jacobsen 2003 (`hertzum2003`) | Efeito do avaliador: concordância entre dois avaliadores de 5% a 65% | resumo (pré-publicação) | conferido |
 | Clarke e Becker 2003 (`clarke2003`) | Usa as DCs para avaliar uma API orientada a objetos: "using the Cognitive Dimensions framework to evaluate the usability of an object oriented (OO) application programming interface (API)", adaptado ao caso | p. 359 (resumo) | conferido |
 | Sadowski e Kurniawan 2011 (`sadowski2011`) | Avalia recursos de linguagem (anotações atomic e yield) por avaliação heurística; das 11 heurísticas, "the first 7 started with the cognitive dimensions framework" | p. 10 | conferido |
-| Green 2006 (`green2006`) | Vagueza das duas DCs: HMO melhor chamada "potentially-explosive mental processes"; HMO e RE "have always been poorly described". No `refs.bib` desde 2026-10-04, nas limitações da metodologia | p. 334 (p. 8 da pré-publicação) | conferido |
-| Green 2006 | HMO cresce com o tamanho: "small examples are easy, even facile, but [...] the difficulty rises explosively as the examples increase in size" (2026-10-04). Pesa sobre a limitação das interfaces pequenas: as operações mentais difíceis podem aparecer menos nelas | p. 334 | conferido |
+| Green 2006 (`green2006`) | Vagueza das duas DCs: HMO melhor chamada "potentially-explosive mental processes"; HMO e RE "have always been poorly described". No `refs.bib` desde 04/10/2026, nas limitações da metodologia | p. 334 (p. 8 da pré-publicação) | conferido |
+| Green 2006 | HMO cresce com o tamanho: "small examples are easy, even facile, but [...] the difficulty rises explosively as the examples increase in size" (04/10/2026). Pesa sobre a limitação das interfaces pequenas: as operações mentais difíceis podem aparecer menos nelas | p. 334 | conferido |
 | Kutar, Britton e Wilson 2000 (`kutar2000`) | RE depende de quem escreve: "generally dependent on the way in which the specifier uses the notation" | p. ix da cópia | conferido |
 | Green 2000 (`green2000`) | RE como leitura em planos: "how easily the code can be parsed into 'plans' or 'schemas'" | p. 5 da cópia | conferido |
 | Borowski et al. 2022 (`borowski2022`) | Compromisso prematuro no estado de UIs: "introduced a premature commitment by requiring every concept to be reified as an interface element" | p. 4 da cópia | conferido |
@@ -210,13 +210,13 @@ Levantamento feito por quatro subagentes.
 Objeções que o texto enfrenta: a vagueza da expressividade de papel e
 das operações mentais difíceis (Green 2006) e as quatro DCs que pesam no
 ambiente de edição, lidas só pela face notacional (seção "As 14 DCs
-canônicas"), ambas nas limitações. Até 2026-10-11, com as oito DCs, eram
+canônicas"), ambas nas limitações. Até 11/10/2026, com as oito DCs, eram
 a escolha prévia do subconjunto (Britton e Kutar; Ledo) e o compromisso
 prematuro deixado de fora.
 
 ## Programas de brinquedo: isolar uma escolha e o limite do tamanho
 
-Lidos em 2026-10-08.
+Lidos em 08/10/2026.
 
 Conclusão: o programa pequeno serve para isolar uma escolha de projeto e
 comparar as versões (Green e Blackwell 1998), mas é artificial e não
@@ -229,17 +229,17 @@ página é a impressa.
 
 | Fonte | Trecho | Onde | Uso |
 |---|---|---|---|
-| Green e Blackwell 1998 (tutorial, fora do `.bib`) | "Toy applications (widgets) have been used for several reasons: a single design choice can be isolated and its consequences compared in alternative versions; [...] exploring and analysing a full-scale application would take too long for class use." | p. 62 | método: interfaces pequenas isolam a notação (intro.org, §16 e §21); candidata depois da checagem de 2026-10-08 |
+| Green e Blackwell 1998 (tutorial, fora do `.bib`) | "Toy applications (widgets) have been used for several reasons: a single design choice can be isolated and its consequences compared in alternative versions; [...] exploring and analysing a full-scale application would take too long for class use." | p. 62 | método: interfaces pequenas isolam a notação (intro.org, §16 e §21); candidata depois da checagem de 08/10/2026 |
 | Green e Blackwell 1998 | a parte 3 traz "interactive toy examples, designed to illustrate differences between design decisions and how one cognitive dimension can be traded against another" | p. 2 | idem |
-| Stol e Fitzgerald 2018 (`stol2018`, citada nas limitações em 2026-11-02; seção "O rótulo do método: avaliação de um conjunto de interfaces, não estudo de caso") | a artificialidade situacional "refers to the elements of the experimental design, such as the subjects (e.g., the use of students) and tasks and settings (e.g., toy systems)" | p. 11:10 | limitações: "As tarefas são pequenas" (intro.org, §29); candidata |
+| Stol e Fitzgerald 2018 (`stol2018`, citada nas limitações em 02/11/2026; seção "O rótulo do método: avaliação de um conjunto de interfaces, não estudo de caso") | a artificialidade situacional "refers to the elements of the experimental design, such as the subjects (e.g., the use of students) and tasks and settings (e.g., toy systems)" | p. 11:10 | limitações: "As tarefas são pequenas" (intro.org, §29); candidata |
 | Runeson e Höst 2009 (`runeson2009`) | os estudos "range from very ambitious and well organized studies in the field, to small toy examples that claim to be case studies" | p. 132 | por que o trabalho não é estudo de caso |
-| Runeson e Höst 2009 | "Studies on 'toy programs' or similarly are of course excluded due to its lack of real-life context." | p. 139 | idem; em 2026-10-10, fora de `texto/intro.org`, que cita Runeson e Höst só na p. 135 |
+| Runeson e Höst 2009 | "Studies on 'toy programs' or similarly are of course excluded due to its lack of real-life context." | p. 139 | idem; em 10/10/2026, fora de `texto/intro.org`, que cita Runeson e Höst só na p. 135 |
 | Van Roy e Haridi 2004 (`vanroy2004`) | "This approach, defining new concepts and their proof rules, is the way to go for practical reasoning about stateful programs. Always staying at the kernel language level is much too verbose for all but toy programs." | p. 448 | abstração acima dos conceitos; o CTM chama aqui de "new concepts" as construções que na p. 38-40 são abstrações linguísticas (`docs/paradigma-modelo-e-notacao.md`, seção "Van Roy: conceito, paradigma, modelo") |
 | Van Roy 2009 (`vanroy2009`) | "All but the smallest toy problems require different sets of concepts for different parts." | p. 10 | já citado em intro.org (§9) |
 
 ## Blackwell, Petre e Church 2019 (`blackwell2019`)
 
-Lidas em 2026-10-03 só as partes sobre as DCs, a avaliação de notações e
+Lidas em 03/10/2026 só as partes sobre as DCs, a avaliação de notações e
 os paradigmas (o artigo inteiro foi varrido pelo subagente). Página
 impressa = página do PDF mais 51. Não falam de *callbacks*, eventos nem
 PR (busca por "reactive", "callback" e "event-driven" sem resultado);
@@ -260,17 +260,17 @@ não usam "discussion tools", a expressão de Blackwell e Green (2003).
 
 ## O alcance das DCs
 
-Trechos que saíram da introdução em 2026-10-03, guardados em
-`docs/fundamentacao.md` até 2026-10-15.
+Trechos que saíram da introdução em 03/10/2026, guardados em
+`docs/fundamentacao.md` até 15/10/2026.
 
 | Fonte | Trecho | Onde | Leitura | Uso |
 |---|---|---|---|---|
-| Blackwell e Green 2003 (`blackwell2003`) | "Despite being applicable to all types of information artifacts, this framework has come to prominence [...] in visual programming languages and environments" | p. 112 | conferido; era a nota fn:infoArtifactis | fundamentação das DCs; saiu da introdução em 2026-10-03 |
-| Blackwell 2026 (`blackwell2026`) | sítio de recursos sobre as DCs | — | — | saiu da nota fn:infoArtifactis em 2026-10-03 |
+| Blackwell e Green 2003 (`blackwell2003`) | "Despite being applicable to all types of information artifacts, this framework has come to prominence [...] in visual programming languages and environments" | p. 112 | conferido; era a nota fn:infoArtifactis | fundamentação das DCs; saiu da introdução em 03/10/2026 |
+| Blackwell 2026 (`blackwell2026`) | sítio de recursos sobre as DCs | — | — | saiu da nota fn:infoArtifactis em 03/10/2026 |
 
 ## Rodadas e crescimento do código
 
-Lidas em 2026-10-11.
+Lidas em 11/10/2026.
 
 Conclusão: o desenho em rodadas tem precedente direto em Kiss (2014), que
 avaliou em três rodadas e propôs, como trabalho futuro, estender as
@@ -278,12 +278,12 @@ interfaces com requisitos novos; e o teste de viscosidade de Green e Petre
 (1996) é o 1.º passo da segunda rodada em miniatura: a mesma mudança, preparada
 antes, em cada versão. Trechos conferidos no PDF; página impressa.
 
-Desde 2026-11-09, a viscosidade compara a mudança comparada, a última
+Desde 09/11/2026, a viscosidade compara a mudança comparada, a última
 da segunda rodada no Login e no Placar ao Vivo, em dois tamanhos, feita
 sobre o código da primeira rodada e sobre o da segunda, e em duas
 notações, feita na coluna nova de cada passo da terceira rodada e na
 coluna de origem (ADR 0050). Green e Petre (1996, p. 162) esperam o
-crescimento sem medi-lo, e as buscas de 2026-11-06 não acharam, pelo
+crescimento sem medi-lo, e as buscas de 06/11/2026 não acharam, pelo
 título e pelo resumo, fonte que faça a mesma mudança em dois tamanhos
 do mesmo programa; a comparação em duas notações tem o desenho de
 Prechelt et al. (2001), Vokáč et al. (2004) e Ammerlaan et al. (2015),
@@ -296,7 +296,7 @@ páginas no ADR 0050.
 | Kiss 2014 | a lacuna da 2.ª rodada abre o capítulo dela: a FRP é jovem, e "not enough experience applying it to GUI programming has been gathered" | p. 58 | onde fica a lacuna de cada rodada |
 | Kiss 2014 | "The time unfortunately ran out for the other case studies" | p. 96 | risco: o prazo escolhe as interfaces da rodada estreita |
 | Kiss 2014 | trabalho futuro: requisito assíncrono, animações, arrastar e soltar; "the difficulty lies in incorporating these additional aspects [...] without bloating them up too much"; tarefas maiores "would not be examined comprehensively in detail" | p. 103-104 | precedente da segunda rodada e o limite dela |
-| Kiss 2014 | "none of them really tests such an asynchronous behavior which is a fair criticism"; propõe trocar o Timer | p. 77, nota 26 | a troca de interfaces; a Busca respondia a ela até 2026-11-09 (ADR 0002) |
+| Kiss 2014 | "none of them really tests such an asynchronous behavior which is a fair criticism"; propõe trocar o Timer | p. 77, nota 26 | a troca de interfaces; a Busca respondia a ela até 09/11/2026 (ADR 0002) |
 | Kiss 2014 | "the toolkit in general played the most crucial role"; "A good toolkit can cover potential deficits in the paradigm and/or language"; o *toolkit* dominou Counter, Temperature Converter, Flight Booker e Timer, o paradigma o Circle Drawer | p. 56 | diferença: Kiss mede num tamanho dado; o TCC acompanha o crescimento |
 | Kiss 2014 | os construtos especiais do *toolkit* "would probably not sustain more complex interactions" | p. 57 | hipótese da segunda rodada |
 | Kiss 2014 | EasyBind evitado, porque "we would have needed to introduce another library" | p. 55, nota 32 | controle das dependências (ADR 0013) |
@@ -312,10 +312,10 @@ páginas no ADR 0050.
 
 ## A terceira rodada e os trabalhos futuros
 
-Achadas na busca de 2026-10-27, em três eixos (bibliotecas e APIs;
+Achadas na busca de 27/10/2026, em três eixos (bibliotecas e APIs;
 padrões de projeto e máquinas de estados; o *toolkit* e o ecossistema
-web), e lidas em lote no Codex em 2026-10-28; os trechos abaixo foram
-conferidos pelo agente no PDF em 2026-10-28 e 2026-10-29. As cópias
+web), e lidas em lote no Codex em 28/10/2026; os trechos abaixo foram
+conferidos pelo agente no PDF em 28/10/2026 e 29/10/2026. As cópias
 estão em `acervo/artigos/`, com a procedência em
 `acervo/procedencia.tsv`, menos a de Ammerlaan et al., na raiz de
 `acervo/`, e o livro de Ford et al., em `acervo/livros/`.
@@ -325,7 +325,7 @@ tecnologia mais usa, e a introdução a justifica pelo custo de adotar a
 solução pronta no lugar da própria abstração, com Kiss (2014, p. 56) e
 Ammerlaan, Veninga e Zaidman (2015, p. 507), cujos trechos estão em
 `texto/fontes/kiss2014.org` e `texto/fontes/ammerlaan2015.org` (ADR
-0029, decisão do autor em 2026-10-29). A máquina de estados tipada, a
+0029, decisão do autor em 29/10/2026). A máquina de estados tipada, a
 API nova da plataforma e os padrões de projeto vão aos trabalhos
 futuros da conclusão, e as fontes da tabela os sustentam ali. Nenhuma
 delas mede a diferença entre modelos de programação depois de uma
@@ -358,7 +358,7 @@ cópia nem trecho conferido. A leitura em lote e a repriorização estão em
 
 ## As 14 DCs canônicas
 
-Levantadas em 2026-10-11.
+Levantadas em 11/10/2026.
 
 Conclusão: o conjunto canônico tem 14 DCs, as 13 de Green e Petre (1996,
 p. 138-139) mais a provisoriedade, do tutorial de 1998 (p. 11); o "13"
@@ -367,7 +367,7 @@ nenhuma fonte conta visibilidade e justaposição como duas. As fontes
 primárias pedem todas, e não um subconjunto escolhido antes: "prior
 selection of a subset of CDs may be unhelpful" (Blackwell et al. 2001,
 p. 332, conferido); Blackwell e Green (2003, p. 107-108) mandam perguntar
-por todas a cada passo. **Erro a corrigir:** `texto/cases.org:281` (em 2026-10-19) diz que
+por todas a cada passo. **Erro a corrigir:** `texto/cases.org:281` (em 19/10/2026) diz que
 "os autores recomendam usar um subconjunto", frase de Kiss (2014, p. 12)
 sem fonte primária; o mais próximo é um "CDs-lite" para iniciantes
 (Blackwell et al. 2001, p. 336-337). Contagens conferidas; o resto por
@@ -376,7 +376,7 @@ subagente.
 - Da notação: nível de abstração, proximidade de descrição, consistência,
   concisão, operações mentais difíceis, dependências ocultas,
   expressividade de papel (*role-expressiveness*, nome decidido em
-  2026-10-12) e notação secundária.
+  12/10/2026) e notação secundária.
 - Do sistema, que o ambiente agrava ou protege: viscosidade (só o sistema
   inteiro é viscoso, Green e Blackwell 1998, p. 8) e propensão a erros
   (Blackwell e Green 2003, p. 116).
@@ -395,17 +395,17 @@ subagente.
 
 ## Requisitos típicos de interface para a segunda rodada
 
-Pesquisa de 2026-10-11, com os números e as páginas reconferidos na
-fonte em 2026-10-25.
+Pesquisa de 11/10/2026, com os números e as páginas reconferidos na
+fonte em 25/10/2026.
 
 Conclusão: literatura, repositórios e comunidades convergem nos
 requisitos de combinação de fluxos de eventos da Busca: esperar a pausa, cancelar
 a requisição em andamento, mostrar só a resposta mais recente, tratar
 falha e nova tentativa e guardar respostas. A Busca saiu do conjunto em
-2026-11-09, e a espera e o cancelamento passaram ao filtro dos jogos do
+09/11/2026, e a espera e o cancelamento passaram ao filtro dos jogos do
 Placar ao Vivo, na segunda rodada (ADRs 0002 e 0029). O desfazer e o controle de
 diálogo têm apoio na literatura e nos repositórios, e pouco nas
-comunidades. A pesquisa foi de três subagentes; em 2026-10-25, cada
+comunidades. A pesquisa foi de três subagentes; em 25/10/2026, cada
 número se releu na fonte e cada página no PDF de `acervo/`.
 
 - Literatura: Meijer (2012, p. 71-73), *dictionary suggest* com
@@ -414,16 +414,16 @@ número se releu na fonte e cada página no PDF de `acervo/`.
   (2014, p. 6, 40); arrastar e soltar em Maier et al. (2010, PDF p. 1) e
   Kiss (2014, p. 47, 103); desfazer em Kiss (2014, p. 56-57) e Myers
   (1994, p. 75).
-- Repositórios (API do GitHub e do npm, 2026-10-11): o próprio 7GUIs admite
+- Repositórios (API do GitHub e do npm, 11/10/2026): o próprio 7GUIs admite
   que não trata assincronia (página "More"); Kiss (2018, "Towards a better
   GUI programming benchmark", Hackernoon, literatura cinzenta) lista API
   lenta e instável, atualização otimista, assistentes, paginação; TanStack
   Query (cancelamento, tentativas, deduplicação, paginação); React Hook
   Form ("Wizard Form / Funnel"); a *issue* de tipagem dos Reactive Forms do
   Angular ("Reactive forms are not strongly typed",
-  angular/angular#13721, fechada em 2022-06-02), 1.189 reações, 953
-  delas 👍, em 2026-10-25.
-- Comunidades, em 2026-10-25: "State Management", 34,5% no State of JS
+  angular/angular#13721, fechada em 02/06/2022), 1.189 reações, 953
+  delas 👍, em 25/10/2026.
+- Comunidades, em 25/10/2026: "State Management", 34,5% no State of JS
   2025 (3.461 dos 10.038 que responderam à pergunta das dificuldades com
   o JavaScript, atrás de "Code Architecture", 37,6%); "abortar Ajax" no
   jQuery, 2.006 votos no Stack Overflow ("Abort Ajax requests using
@@ -439,14 +439,14 @@ número se releu na fonte e cada página no PDF de `acervo/`.
 
 ## O que muda entre rodadas: vocabulário
 
-Levantado em 2026-10-12.
+Levantado em 12/10/2026.
 
 Conclusão: nenhuma fonte do TCC tem uma palavra só para "o resultado
 mudou entre condições", e por isso o trabalho descreve, com particípios:
 na linha de cada DC, a diferença entre os modelos fica mantida, ampliada,
 reduzida, anulada, invertida ou surgida; na célula, a posição do modelo
-sobe, desce ou fica igual (decisão do autor em 2026-10-12, com os nomes
-de 2026-10-14, ADR 0017). Os três primeiros valores da lista original
+sobe, desce ou fica igual (decisão do autor em 12/10/2026, com os nomes
+de 14/10/2026, ADR 0017). Os três primeiros valores da lista original
 ("persiste, encolhe ou desaparece") são do autor; "cresce", "se inverte"
 e "surge" foram acrescentados na discussão, e nenhuma fonte define a
 lista.
@@ -457,14 +457,14 @@ lida na saída do `git diff` da mudança comparada, e a de efeito dominó,
 lida no registro das edições na ordem em que se fizeram, com a condição
 que cada uma deixou falsa e o que a acusou, porque a saída do `git
 diff` apaga a ordem e as duas podem andar em sentidos opostos (ADRs
-0017 e 0050; decisões do autor em 2026-11-07, os dois rótulos, e em
-2026-11-08, as linhas separadas).
+0017 e 0050; decisões do autor em 07/11/2026, os dois rótulos, e em
+08/11/2026, as linhas separadas).
 
 Nas outras 13 DCs, a posição da segunda rodada sai da releitura da
 listagem final de cada implementação, o mesmo objeto da primeira, e o
 movimento compara as duas listagens, para o rótulo não medir também a
-troca de objeto (ADR 0029; decisão do autor em 2026-11-09, que repesa
-a de 2026-11-07).
+troca de objeto (ADR 0029; decisão do autor em 09/11/2026, que repesa
+a de 07/11/2026).
 
 Os rótulos têm duas bases. Da primeira rodada para a segunda, a base é
 a primeira. Na terceira, a célula compara a coluna a que cada passo
@@ -473,7 +473,7 @@ rodada, e a linha compara a diferença entre o React e o Solid nos
 lados do quadrado com a mesma orquestração, por atribuição, por
 mensagem e por acumulação; com a primeira como base, o rótulo
 misturaria o crescimento do código da segunda rodada com a refatoração
-do passo (ADR 0017; decisão do autor em 2026-11-07).
+do passo (ADR 0017; decisão do autor em 07/11/2026).
 
 - Nas fontes: "still holds" (Salvaneschi et al. 2014); "still true today"
   e "can cover potential deficits" (Kiss 2014, p. 56); "would probably not
@@ -493,32 +493,32 @@ do passo (ADR 0017; decisão do autor em 2026-11-07).
 
 ## *Benchmark* de notação e requisitos da segunda rodada
 
-Protótipos de 2026-10-12.
+Protótipos de 12/10/2026.
 
-Conclusão: em 2026-11-09, a segunda rodada tem as 12 mudanças do ADR
+Conclusão: em 09/11/2026, a segunda rodada tem as 12 mudanças do ADR
 0029 nas cinco interfaces do ADR 0002: a lista de contadores e a
 reordenação deles no Contador; a volta empurrada pela ida e a duração
 da viagem na Reserva de Passagem; o "lembrar meu nome" e a quarentena
 no Login com Quarentena; a reconexão, o bolão, a frequência de
 atualização e o filtro dos jogos, com a espera de 300 ms, no Placar ao
 Vivo; e a referência circular e o salvamento de cada célula na
-planilha. De 2026-10-22 a 2026-11-09, eram 13, com a espera de 300 ms
+planilha. De 22/10/2026 a 09/11/2026, eram 13, com a espera de 300 ms
 e o *combobox* na Busca e o arrastar, o salvar e o campo do diâmetro no
-Desenhador de Círculos; até 2026-10-22, 12, com a escolha da moeda no
+Desenhador de Círculos; até 22/10/2026, 12, com a escolha da moeda no
 conversor de moedas. A Reserva de Passagem perdeu o
 assistente, a verificação do e-mail e as poltronas, e o Quadro de
-tarefas saiu do conjunto. Os protótipos de 2026-10-12 sustentaram o
+tarefas saiu do conjunto. Os protótipos de 12/10/2026 sustentaram o
 passo anterior: o conjunto de então deixava a orquestração de eventos só
 na Busca, e o Contador e a Lista não traziam exigência própria;
 protótipos em Web Component, React e Solid, medidos pelo mesmo critério
 de linhas (montagem da tela, coordenação, ligação), sustentaram a troca
 por Login com Quarentena, Quadro de tarefas e Dados ao Vivo e a escolha
 de 11 requisitos da segunda rodada pela realidade de cada interface
-(versão de 2026-10-15 do ADR 0029). Das medidas da tabela, a do Login
+(versão de 15/10/2026 do ADR 0029). Das medidas da tabela, a do Login
 com Quarentena, a da limpeza ao sair da tela e a dos placares, do bolão
-e da frequência tratam de regras e mudanças que seguem em 2026-10-19; as
+e da frequência tratam de regras e mudanças que seguem em 19/10/2026; as
 outras ficam como registro, com o que saiu marcado na coluna Uso. A
-interface que continua leva o nome de 2026-10-19, com o de então entre
+interface que continua leva o nome de 19/10/2026, com o de então entre
 parênteses. Medidas de subagentes, com `tsc` estrito e testes em
 Playwright passando; os trechos de fonte com página foram conferidos por
 eles e não reconferidos. Código e números em
@@ -528,25 +528,25 @@ eles e não reconferidos. Código e números em
 
 | Achado | Medida | Uso |
 |---|---|---|
-| Densidade de coordenação nas interfaces antigas (coordenação / total) | Busca 0,52; Reserva de Passagem (então Formulário) 0,29; Contador 0,24; Carrinho 0,22; Lista 0,12 | o Contador e a Lista saem (ADR 0002); o Contador volta em 2026-10-22 como a base, e não por uma exigência própria |
-| Assistente da Reserva de Passagem (então Formulário), acréscimo em Web Component e React | montagem +22 e +25, coordenação +13 e +11, ligação +21 e +18; o React reindenta 67 linhas | a montagem é o maior balde, mas não domina; o assistente saiu da segunda rodada no ADR 0029 de 2026-10-19 |
+| Densidade de coordenação nas interfaces antigas (coordenação / total) | Busca 0,52; Reserva de Passagem (então Formulário) 0,29; Contador 0,24; Carrinho 0,22; Lista 0,12 | o Contador e a Lista saem (ADR 0002); o Contador volta em 22/10/2026 como a base, e não por uma exigência própria |
+| Assistente da Reserva de Passagem (então Formulário), acréscimo em Web Component e React | montagem +22 e +25, coordenação +13 e +11, ligação +21 e +18; o React reindenta 67 linhas | a montagem é o maior balde, mas não domina; o assistente saiu da segunda rodada no ADR 0029 de 19/10/2026 |
 | *Timer* do 7GUIs | coordenação de 6 a 9 linhas contra montagem de 15 e 16; a pausa da segunda rodada não separa React de Solid | descartado |
-| Login com Quarentena (Berry e Serrano 2020, p. 534-539) | a quarentena custa +20 a +21 linhas nos três; a saída do `git diff` tem o mesmo tamanho, e muda o tipo: o Web Component repete, os declarativos acrescentam uma condição | desmente em parte "Almost all the initial implementation components need to be modified" (p. 539); a quarentena segue na segunda rodada de 2026-10-19 (ADR 0029) |
+| Login com Quarentena (Berry e Serrano 2020, p. 534-539) | a quarentena custa +20 a +21 linhas nos três; a saída do `git diff` tem o mesmo tamanho, e muda o tipo: o Web Component repete, os declarativos acrescentam uma condição | desmente em parte "Almost all the initial implementation components need to be modified" (p. 539); a quarentena segue na segunda rodada de 19/10/2026 (ADR 0029) |
 | Placar ao Vivo (então Dados ao Vivo, com as cotações de Meijer 2012, p. 66-67) | sem a limpeza, o vazamento é silencioso no Web Component e aparece na tela, ou nem ocorre, nos declarativos | a regra comum da limpeza ao sair da tela |
-| Quadro com desfazer, contra o desfazer no Carrinho | +43/+79/+64 contra +36/+57/+50; no Carrinho, "Finalizar compra" teve de apagar o histórico; no Solid, guardar o próprio *store* no histórico falhou em 8 verificações | o Quadro entra no lugar do Carrinho; a diferença que Kiss aponta entre comando e cópia do estado some quando as transições ficam no domínio; o Quadro saiu do conjunto em 2026-10-19, e o desfazer passou ao Desenhador de Círculos (ADR 0002) |
+| Quadro com desfazer, contra o desfazer no Carrinho | +43/+79/+64 contra +36/+57/+50; no Carrinho, "Finalizar compra" teve de apagar o histórico; no Solid, guardar o próprio *store* no histórico falhou em 8 verificações | o Quadro entra no lugar do Carrinho; a diferença que Kiss aponta entre comando e cópia do estado some quando as transições ficam no domínio; o Quadro saiu do conjunto em 19/10/2026, e o desfazer passou ao Desenhador de Círculos (ADR 0002) |
 | Carteira no Placar ao Vivo (então Dados ao Vivo) | +27/+23/+23; 10 linhas da primeira rodada mudam no Web Component, nenhuma no React e no Solid; nenhum *glitch* no sentido de Kiss (2014, p. 104) com a fonte por ativo | entrou na segunda rodada e foi trocada pelo bolão (linha seguinte) |
-| Placares no lugar das cotações (Placar ao Vivo, então Dados ao Vivo; protótipos de 2026-10-13, `tmp/prototipos/2026-10-13-placar/`) | primeira rodada +5/+2/+4, sem mudar a coordenação; na base formatada pelo Prettier, o bolão custa +40/+29/+34 e a carteira +45/+33/+38; o bolão altera 9/2/3 linhas da primeira rodada, porque o palpite decide o destaque, e a carteira 7/0/1, em que a linha do Solid é só o import que o Prettier quebra; a frequência controlável é a mesma mudança nos dois domínios (+19/+14/+14) | o placar entra no lugar das cotações, e o bolão no da carteira (ADRs 0002 e 0029); o bolão e a frequência seguem na segunda rodada de 2026-10-19 |
-| Atualização otimista no Quadro | +32/+51/+40 sobre a primeira rodada; o `useOptimistic` do React aplica as respostas na ordem em que chegam | entrou na segunda rodada e saiu com o Quadro em 2026-10-19 (ADRs 0002 e 0029); as regras da fila são do protótipo |
+| Placares no lugar das cotações (Placar ao Vivo, então Dados ao Vivo; protótipos de 13/10/2026, `tmp/prototipos/2026-10-13-placar/`) | primeira rodada +5/+2/+4, sem mudar a coordenação; na base formatada pelo Prettier, o bolão custa +40/+29/+34 e a carteira +45/+33/+38; o bolão altera 9/2/3 linhas da primeira rodada, porque o palpite decide o destaque, e a carteira 7/0/1, em que a linha do Solid é só o import que o Prettier quebra; a frequência controlável é a mesma mudança nos dois domínios (+19/+14/+14) | o placar entra no lugar das cotações, e o bolão no da carteira (ADRs 0002 e 0029); o bolão e a frequência seguem na segunda rodada de 19/10/2026 |
+| Atualização otimista no Quadro | +32/+51/+40 sobre a primeira rodada; o `useOptimistic` do React aplica as respostas na ordem em que chegam | entrou na segunda rodada e saiu com o Quadro em 19/10/2026 (ADRs 0002 e 0029); as regras da fila são do protótipo |
 | Passageiros dinâmicos na Reserva de Passagem (então Formulário) | +55/+61/+61; uma armadilha de identidade diferente por notação, invisível ao `tsc` | fica fora (ADR 0029) |
-| Filtro no Quadro | +25/+30/+24; não interfere no desfazer | fica fora (ADR 0029); o Quadro saiu do conjunto em 2026-10-19 (ADR 0002) |
+| Filtro no Quadro | +25/+30/+24; não interfere no desfazer | fica fora (ADR 0029); o Quadro saiu do conjunto em 19/10/2026 (ADR 0002) |
 
-Acessibilidade: em 2026-11-09, os dois requisitos de acessibilidade da
+Acessibilidade: em 09/11/2026, os dois requisitos de acessibilidade da
 segunda rodada e a regra das mensagens de status da primeira vêm da WCAG
-2.2 (W3C, 2024-12-12): 2.5.7 e o *listbox* reordenável do WAI-ARIA APG
+2.2 (W3C, 12/12/2024): 2.5.7 e o *listbox* reordenável do WAI-ARIA APG
 na reordenação dos contadores, 2.2.2 na frequência de atualização do
 Placar ao Vivo e 4.1.3 nas mensagens de status (ADR 0029). De
-2026-10-19 a 2026-11-09, o primeiro era 2.1.1 e o padrão *Combobox* do
-APG na Busca, que saiu com ela. O terceiro de 2026-10-12, 2.4.3 e 3.3.1
+19/10/2026 a 09/11/2026, o primeiro era 2.1.1 e o padrão *Combobox* do
+APG na Busca, que saiu com ela. O terceiro de 12/10/2026, 2.4.3 e 3.3.1
 no assistente com foco gerenciado da Reserva de Passagem (então
 Formulário), saiu com o assistente. Nos protótipos, o foco foi o ponto
 em que os declarativos voltam ao imperativo (`useRef` com `useEffect` no
@@ -563,7 +563,7 @@ principal (ADR 0013).
 
 ## Como as fontes aplicaram as DCs a código, e as armadilhas
 
-Lidas em 2026-10-13.
+Lidas em 13/10/2026.
 
 Conclusão: nenhuma fonte traz um protocolo para um especialista ler
 código-fonte de interface gráfica dimensão por dimensão. O mais próximo
@@ -591,7 +591,7 @@ outra paginação) e `blackwell2003-notational-systems-...pdf` (p.
 | idem | seis atividades (tabela 5.1); a busca é "hunting for a known target, such as where a function is called", e a compreensão exploratória, "discovering structure or algorithm" | p. 113 | a atividade da primeira rodada (busca e compreensão), da segunda (modificação) e da mudança comparada da terceira (modificação); o passo da terceira fica sem atividade nomeada |
 | Green e Blackwell 1998 | a figura 19, "desirable profiles of dimensions for each of the types of user activity", cobre só seis dimensões e quatro atividades (transcrição, incrementação, modificação, exploração); na modificação, viscosidade e dependências ocultas "harmful", visibilidade "important" | p. 42 | não há perfil publicado para a busca nem para a compreensão exploratória: a primeira rodada não tem perfil ideal a comparar |
 | Kiss 2014 | critério da boa solução fixado antes do código: "A good solution will have very minimal scaffolding" | p. 17 | a pergunta de cada exigência de coordenação, antes da leitura |
-| idem | "this first evaluation is focused on the very basics", para que as seguintes "do not have to repeat these basic observations" | p. 18 | a primeira interface lida concentra o básico, que as seguintes não repetem: o Contador, que voltou em 2026-10-22 como primeira das sete (ADR 0002), depois de sair da análise em 2026-10-12 |
+| idem | "this first evaluation is focused on the very basics", para que as seguintes "do not have to repeat these basic observations" | p. 18 | a primeira interface lida concentra o básico, que as seguintes não repetem: o Contador, que voltou em 22/10/2026 como primeira das sete (ADR 0002), depois de sair da análise em 12/10/2026 |
 | idem | "We concentrate on the behavior related code as the layout and initialization code is in essence similar" | p. 22 | ler a coordenação; a montagem da tela só onde difere |
 | idem | omite a dimensão "when there was nothing particularly worthwhile to mention" | p. 12 | "nenhum trecho achado", dito, e não omitido |
 | idem | o "system" é "the amalgamation of paradigm, language, toolkit and IDE" | p. 12, nota 2 | atribuir cada achado a um dos quatro baldes do sinal escrito (orquestração, propagação, montagem da tela, modelo de componente), com a causa pela regra do ADR 0021, ou deixá-lo fora da notação |
@@ -694,36 +694,36 @@ trabalho:
   `interfaces-graficas/` foi escrito com agentes (Co-Authored-By em quase
   todos os commits);
 - ancoragem: o guia do agente que diz a conclusão antes da leitura do
-  autor (decisão de 2026-10-13 na tcc-4a9, a pré-análise em duas etapas).
+  autor (decisão de 13/10/2026 na tcc-4a9, a pré-análise em duas etapas).
 
 ## Histórico
 
 Veio de `docs/literatura.md` (índice até `ff620ad`), seções 9, 11, 13.2,
-14.2 e 16, em 2026-10-10. Em 2026-10-15, a seção sobre a escrita da
+14.2 e 16, em 10/10/2026. Em 15/10/2026, a seção sobre a escrita da
 introdução foi para `docs/bibliografia/escrita-da-introducao.md`, e
 vieram de `docs/fundamentacao.md` os trechos de Blackwell e Green da
 seção "O alcance das DCs".
 
-De 2026-09-28 a 2026-10-08, a avaliação de um só avaliador, critério a
+De 28/09/2026 a 08/10/2026, a avaliação de um só avaliador, critério a
 critério, se rotulava como a *feature analysis* da DESMET, na forma de
-triagem (Kitchenham 1996); o rótulo saiu em 2026-10-08 (`GLOSSARY.md`,
+triagem (Kitchenham 1996); o rótulo saiu em 08/10/2026 (`GLOSSARY.md`,
 verbete Avaliação), e `kitchenham1996` não está em `texto/intro.org` em
-2026-10-10.
+10/10/2026.
 
-Errata de 2026-09-29: a seção "As DCs de Kiss e as oito do TCC" (desde
-2026-10-19, "As DCs de Kiss e as 14 do TCC") dizia que "as notações do
+Errata de 29/09/2026: a seção "As DCs de Kiss e as oito do TCC" (desde
+19/10/2026, "As DCs de Kiss e as 14 do TCC") dizia que "as notações do
 TCC diferem mais que JavaFX e ScalaFX", sem fonte; a razão das duas DCs
 a mais estava na seção "Expressividade e operações mentais difíceis nas
 fontes".
 
-Em 2026-10-19, a nota passou às decisões de 2026-10-18 e 2026-10-19: a
+Em 19/10/2026, a nota passou às decisões de 18/10/2026 e 19/10/2026: a
 análise só na web, com quatro tecnologias nas sete interfaces, 28
 implementações (ADRs 0002 e 0013), as 14 DCs (ADR 0017) e as 12
 mudanças da segunda rodada (ADR 0029). Os trechos das fontes não
 mudaram; mudou o que a nota afirmava sobre o conjunto de antes:
 
 - o cabeçalho e a conclusão: quatro interfaces do 7GUIs, e não três, as
-  14 DCs no lugar das "duas a mais" e o estado de 2026-10-19;
+  14 DCs no lugar das "duas a mais" e o estado de 19/10/2026;
 - a ressalva de Sim et al., na tabela do rótulo: sete interfaces, quatro
   do 7GUIs;
 - a seção "O 7GUIs e as interfaces": as quatro adaptações no lugar do
@@ -737,22 +737,22 @@ mudaram; mudou o que a nota afirmava sobre o conjunto de antes:
   Passagem e do Placar ao Vivo, e a acessibilidade perde o assistente;
 - o Contador como primeira leitura, no procedimento.
 
-Em 2026-10-22, o Contador voltou como primeira das sete interfaces, no
+Em 22/10/2026, o Contador voltou como primeira das sete interfaces, no
 lugar do conversor de moedas, e a segunda rodada passou a 13 mudanças,
 com a lista de contadores e o campo do diâmetro do Desenhador de Círculos (ADRs
 0002 e 0029); "O 7GUIs e as interfaces", a conclusão do *benchmark* e a
 linha da primeira leitura no procedimento mudaram com isso.
 
-Em 2026-10-25, a seção "Requisitos típicos de interface para a segunda
+Em 25/10/2026, a seção "Requisitos típicos de interface para a segunda
 rodada" teve cada número relido na fonte e cada página no PDF de
 `acervo/`, e perdeu a ressalva de que os números de repositórios e
 comunidades não tinham sido reconferidos. Mudaram dois:
 
 - "State Management", no State of JS 2025, de 34,3% a 34,5%: os dados
-  publicados mudaram depois de 2026-10-11, e a página não diz por quê.
+  publicados mudaram depois de 11/10/2026, e a página não diz por quê.
   As capturas do `page-data.json` da página *Usage* no Internet Archive
-  de 2026-02-03 e 2026-07-05 trazem 3.490 de 10.171 (34,31%), o valor de
-  2026-10-11, e o arquivo de 2026-10-25, 3.461 de 10.038 (34,48%); a
+  de 03/02/2026 e 05/07/2026 trazem 3.490 de 10.171 (34,31%), o valor de
+  11/10/2026, e o arquivo de 25/10/2026, 3.461 de 10.038 (34,48%); a
   ordem das dificuldades é a mesma, e o valor de 2024 (31,0%) não mudou;
 - Meijer (2012), de p. 72 a p. 71-73: o *dictionary suggest* se
   apresenta no fim da p. 71, o `Switch` e o `Throttle` se explicam na
@@ -764,21 +764,21 @@ Karagkasidis (2008) e Myers (1994). Maier et al. (2010) ganhou a página
 do PDF em que o exemplo do arrastar começa. Os arquivos baixados estão
 em `tmp/pesquisas/2026-10-25-requisitos-tipicos/` (fora do git).
 
-Em 2026-10-26, o parágrafo do estado da análise passou às decisões de
-2026-10-25: cinco tecnologias, com o Lit num ramo do Web Component, 35
+Em 26/10/2026, o parágrafo do estado da análise passou às decisões de
+25/10/2026: cinco tecnologias, com o Lit num ramo do Web Component, 35
 implementações (ADR 0013), 13 mudanças na segunda rodada e a terceira
 em quatro vertentes, na Reserva de Passagem, no Placar ao Vivo e no
-Desenhador de Círculos (ADR 0029). Antes, dizia o estado de 2026-10-19.
+Desenhador de Círculos (ADR 0029). Antes, dizia o estado de 19/10/2026.
 
-Em 2026-10-29, a terceira rodada passou a só a vertente do ecossistema,
+Em 29/10/2026, a terceira rodada passou a só a vertente do ecossistema,
 na Reserva de Passagem e no Placar ao Vivo (ADR 0029), e o parágrafo do
 estado da análise mudou com ela. Entrou a seção "A terceira rodada e os
-trabalhos futuros", com as fontes da busca de 2026-10-27 que a P1.2 não
+trabalhos futuros", com as fontes da busca de 27/10/2026 que a P1.2 não
 cita e que a conclusão pode usar.
 
-Em 2026-11-10, a nota passou às cinco interfaces de 2026-11-09, sem a
+Em 10/11/2026, a nota passou às cinco interfaces de 09/11/2026, sem a
 Busca com Sugestões e o Desenhador de Círculos (ADR 0002), e às rodadas
-do ADR 0029 de 2026-11-10: o parágrafo do estado da análise, a ressalva
+do ADR 0029 de 10/11/2026: o parágrafo do estado da análise, a ressalva
 de Sim et al. na tabela do rótulo, a seção "O 7GUIs e as interfaces", a
 conclusão de "Requisitos típicos de interface para a segunda rodada", a
 conclusão e a acessibilidade de "*Benchmark* de notação e requisitos da

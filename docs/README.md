@@ -4,7 +4,7 @@ Ponto de entrada. Diz que notas existem, em qual está cada elo do
 argumento do TCC, quais fontes pesam mais, onde guardar um trecho novo e
 o que quer dizer a legenda das notas de fontes. Nota nova entra aqui.
 
-**Conclusão.** Em 2026-10-26, as fontes do TCC ficam em oito notas, uma
+**Conclusão.** Em 26/10/2026, as fontes do TCC ficam em oito notas, uma
 por assunto, e o trecho que o texto já cita fica em
 `texto/fontes/<chave>.org` (ADR 0035). As notas que seguram o argumento
 ficam na raiz de `docs/`, e as de apoio em `bibliografia/`,
@@ -32,7 +32,7 @@ achar as fontes que mais pesam, pela tabela "Fontes centrais".
 
 ## Fontes centrais
 
-As 19 entradas com `peso = {central}` no `refs.bib` em 2026-11-06, pelo
+As 19 entradas com `peso = {central}` no `refs.bib` em 06/11/2026, pelo
 elo que sustentam. A lista do dia sai de
 `grep -B1 'peso = {central}' texto/refs.bib | grep '^@'`; quando o peso
 de uma fonte mudar, esta tabela muda junto.
@@ -161,7 +161,7 @@ Em `docs/plataformas/`, as tecnologias, com a data de cada observação:
   o Angular e o Foldkit), com a célula de cada uma, as fontes do acervo
   com a página e o que falta para entrar;
 - `android.md` e `desktop.md` (Referência): as plataformas que saíram
-  da análise em 2026-10-17 (ADR 0001), como referência para os
+  da análise em 17/10/2026 (ADR 0001), como referência para os
   trabalhos futuros; no Android, também a escolha do Kotlin, com o
   script que refaz a conta da JetBrains (`android-jetbrains-2025.py`).
 
@@ -187,7 +187,7 @@ Em `docs/processo/`, o projeto e as ferramentas:
   `docs/adr/`, com o commit e o ADR que absorveu cada um;
 - `web-component-com-signals.md` (Referência): como se escreve o Web
   Component com *signals*, que ficou em `fora/` até sair do repositório,
-  por decisão do autor de 2026-11-10, e as decisões por trás
+  por decisão do autor de 10/11/2026, e as decisões por trás
   das regras;
 - `origem-da-classe-latex.md` (Referência): de onde veio a classe
   LaTeX do documento, a `inf-ufg` da UFG, copiada de

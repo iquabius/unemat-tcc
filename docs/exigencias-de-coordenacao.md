@@ -3,15 +3,15 @@
 Referência. Lista, interface por interface, as exigências de coordenação
 que as especificações e as decisões definem nos dois eixos
 (`GLOSSARY.md`), agrupadas em tipos, e diz em que rodada cada tipo
-aparece. Lida em 2026-10-15 nos `spec.md` de
+aparece. Lida em 15/10/2026 nos `spec.md` de
 `interfaces-graficas/openspec/specs/` e nos ADRs 0002 e 0029 e no do Android (hoje no histórico dos ADRs), e
-revista em 2026-10-19 com as sete interfaces e as rodadas dos ADRs 0002 e
-0029, em 2026-10-22 com o Contador no lugar do conversor de moedas (ADR
-0002), e em 2026-11-09 com as cinco interfaces e as exigências que
+revista em 19/10/2026 com as sete interfaces e as rodadas dos ADRs 0002 e
+0029, em 22/10/2026 com o Contador no lugar do conversor de moedas (ADR
+0002), e em 09/11/2026 com as cinco interfaces e as exigências que
 passaram a elas (ADR 0002, decisões do autor na tarefa tcc-kbtu); as
 mudanças sem especificação entram pelas decisões, e os tipos
 delas são leitura do agente, a conferir na especificação. Os nomes dos tipos são proposta do agente,
-revista pelo autor em 2026-10-16 e em 2026-10-19; nenhum entrou no
+revista pelo autor em 16/10/2026 e em 19/10/2026; nenhum entrou no
 `GLOSSARY.md`.
 
 **Conclusão.** A orquestração de eventos tem oito tipos nas cinco
@@ -22,7 +22,7 @@ base, não tem exigência própria; na segunda, a orquestração passa a
 pesar também na Planilha, pelo salvamento em fila, e o Contador ganha
 O7 e O8 na reordenação. As quatro tecnologias do núcleo (ADR 0013)
 implementam as cinco interfaces (ADR 0002), e todo par cobre os mesmos
-tipos: a cobertura vem das interfaces. Depois da escolha de 2026-11-09,
+tipos: a cobertura vem das interfaces. Depois da escolha de 09/11/2026,
 cada tipo da primeira rodada aparece em pelo menos duas interfaces;
 nessa rodada, ficam numa interface só as formas O1 substituição (o
 Login; o filtro do Placar ao Vivo a traz na segunda rodada), O1 ignorar
@@ -80,7 +80,7 @@ valor inicial é estado. A tabela não o conta à parte.
 | Contador | — (a base) | O7 e O8 (a reordenação) | — (a base) | E2 (o total), E7 com remoção (a lista de contadores) e na reordenação |
 | Planilha | — | O1 fila, O6 (o salvamento) | E2 grafo definido pelo usuário, E4, E6, E7 | E2 (a referência circular), E5 e E9 (o salvamento) |
 
-As fontes das exigências que passaram em 2026-11-09 estão no acervo,
+As fontes das exigências que passaram em 09/11/2026 estão no acervo,
 com a origem em `acervo/procedencia.tsv`: o `BroadcastChannel`, na MDN
 (`acervo/paginas-web/mdn2025-broadcast-channel.html`, seção
 "Conclusion") e no blog do Chrome
@@ -95,8 +95,8 @@ Fritz et al. (2016, p. 62, fig. 5), em
 Decolar, que mostra a duração calculada da volta num balão do
 calendário (`acervo/paginas-web/decolar2026-passagens-aereas.txt`), e
 os dois sentidos, em Kiss (2014, p. 21), sem precedente real, na busca
-de 2026-11-09, para o sentido dos dias à volta; o salvamento em fila, no post de Day-Richter
-sobre o Google Docs, de 2010-09-23
+de 09/11/2026, para o sentido dos dias à volta; o salvamento em fila, no post de Day-Richter
+sobre o Google Docs, de 23/09/2010
 (`acervo/paginas-web/dayrichter2010-new-google-docs.feed.xml`), e no
 `queueStrategy` do TanStack DB
 (`acervo/paginas-web/tanstack2026-queue-strategy.md`); o arrastar, em
@@ -107,7 +107,7 @@ reordenação, no APG
 
 ## Exigências que dão variedade à comparação
 
-Lista aberta em 2026-11-07, decisão do autor, para escolher as
+Lista aberta em 07/11/2026, decisão do autor, para escolher as
 interfaces que saem do conjunto e as que ficam, e para pesquisar
 exigências que entrem no lugar de outras. Cada item diz o que a
 exigência precisa ter no conjunto para que a comparação mostre
@@ -127,13 +127,13 @@ resultados diferentes, e o primeiro é obrigatório.
    escolha, ficar numa interface só leva na tabela por exigência a
    marca "uma interface".
 
-Com as sete interfaces de 2026-10-22, ficavam numa interface só, na
+Com as sete interfaces de 22/10/2026, ficavam numa interface só, na
 primeira rodada, os tipos O4 (o Placar ao Vivo), E3 (a Reserva de
 Passagem) e E6 (a Planilha; no Desenhador de Círculos, só por leitura
 nossa), e as formas O1 ignorar, O2 prazo, O3 uma só e E2 grafo
 definido pelo usuário.
 
-Em 2026-11-09, o autor tirou a Busca com Sugestões e o Desenhador de
+Em 09/11/2026, o autor tirou a Busca com Sugestões e o Desenhador de
 Círculos e passou os três tipos a outra interface (ADR 0002): O4 e E3
 ao Login, E6 ao Placar ao Vivo. Nenhum tipo da primeira rodada leva a
 marca "uma interface". As quatro formas continuam numa interface só na
@@ -146,14 +146,14 @@ recusadas estão nas notas da tarefa tcc-kbtu.
 ## Cobertura por par
 
 As quatro tecnologias do núcleo (ADR 0013) implementam as cinco
-interfaces (ADR 0002), e todo par cobre os mesmos tipos. Até 2026-10-18, quando os pares
+interfaces (ADR 0002), e todo par cobre os mesmos tipos. Até 18/10/2026, quando os pares
 cobriam subconjuntos das interfaces, esta seção comparava o Web
 Component × Lit, o Solid × Angular com *signals*, o Views × Compose e o
 Swing × JavaFX; a tabela está na versão desta nota no commit `3ada83b`.
 
 ## Exigências de rede de aplicação real, fora do conjunto
 
-Levantadas em 2026-10-24, na pesquisa WebSocket × SSE
+Levantadas em 24/10/2026, na pesquisa WebSocket × SSE
 (`docs/plataformas/websocket-e-sse.md`) e na conferência do
 `websocket-ts`; nenhuma está nas especificações. Para cada uma, a
 interface que a receberia, a forma (mudança da segunda rodada, ramo da
@@ -189,9 +189,9 @@ exigência decidida pelo autor.
   segunda rodada (tcc-dnk5).
 - **Cache e deduplicação de respostas** (TanStack Query, SWR): a Busca,
   que tinha "o termo repetido" na primeira rodada e saiu do conjunto em
-  2026-11-09 (ADR 0002). Forma: ramo de biblioteca de busca de dados na
+  09/11/2026 (ADR 0002). Forma: ramo de biblioteca de busca de dados na
   Busca, a forma de ecossistema mais medida (298 milhões de downloads
-  de 2026-09-12 a 2026-10-11), nos trabalhos futuros desde 2026-10-31
+  de 12/09/2026 a 11/10/2026), nos trabalhos futuros desde 31/10/2026
   (ADR 0042). Custo: um ramo a mais, cinco saídas do `git diff` e uma
   subseção.
 
@@ -200,19 +200,19 @@ ecossistema e o padrão de projeto), anotadas na tarefa tcc-l7qe: o
 gerenciador de estado da comunidade; a forma oficial da documentação;
 a API nova da plataforma; a máquina de estados tipada no Login e no
 Placar; a busca de dados com cache na Busca, que saiu do conjunto em
-2026-11-09 e deixou a candidata sem interface.
+09/11/2026 e deixou a candidata sem interface.
 
 ## Lacunas nas especificações
 
-Levantadas em 2026-10-15 e revistas em 2026-10-19, em 2026-10-24 e em
-2026-11-09.
+Levantadas em 15/10/2026 e revistas em 19/10/2026, em 24/10/2026 e em
+09/11/2026.
 
 - A lista de contadores (2ª) não tem especificação; o Contador da
   primeira rodada, que só tinha a do README da pasta
   `fora-da-analise/`, ganhou a de
-  `interfaces-graficas/openspec/specs/contador/` em 2026-10-23. Os tipos
-  que esta nota lhe dá vêm das decisões de 2026-10-22.
-- As exigências que passaram em 2026-11-09 não têm especificação: na
+  `interfaces-graficas/openspec/specs/contador/` em 23/10/2026. Os tipos
+  que esta nota lhe dá vêm das decisões de 22/10/2026.
+- As exigências que passaram em 09/11/2026 não têm especificação: na
   primeira rodada, a sessão encerrada noutra aba, a senha mostrada e o
   cenário da tentativa seguinte (Login) e a seleção do jogo (Placar ao
   Vivo); na segunda, a duração da viagem (Reserva de Passagem), o
@@ -220,5 +220,5 @@ Levantadas em 2026-10-15 e revistas em 2026-10-19, em 2026-10-24 e em
   dos jogos (Placar ao Vivo). Os tipos que esta nota lhes dá vêm das
   notas da tarefa tcc-kbtu.
 - A volta empurrada pela ida (Reserva de Passagem, 2ª) tem precedente
-  no Buson, testado em 2026-10-19: a volta vai ao dia seguinte à ida
+  no Buson, testado em 19/10/2026: a volta vai ao dia seguinte à ida
   quando a ida passa dela.

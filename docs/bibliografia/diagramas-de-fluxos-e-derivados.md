@@ -2,7 +2,7 @@
 
 Tipo: Fontes.
 
-**Conclusão.** Na revisão de 2026-11-12, duas formas servem às figuras
+**Conclusão.** Na revisão de 12/11/2026, duas formas servem às figuras
 de `texto/modelos.org` e `texto/comparacao.org`, as duas em TikZ puro,
 sem pacote novo:
 
@@ -39,7 +39,7 @@ do `refs.bib`**) é a de `docs/README.md`.
 
 ## As formas, uma a uma
 
-Leitura de 2026-11-12. "Serve a" diz se a forma ilustra os
+Leitura de 12/11/2026. "Serve a" diz se a forma ilustra os
 combinadores (o eixo da combinação de fluxos de eventos e o modo de
 propagação por combinadores), os derivados (o eixo da propagação) ou
 os dois.
@@ -86,7 +86,7 @@ diagrama serve também no quadro branco e nos testes, em ASCII
 (`rxjs2026-operators.md`, seção "Marble diagrams", e a figura
 `rxjs2026-operators.anatomia.svg`, **conferido**). A primeira
 ocorrência no Rx.NET da Microsoft não se achou: o levantamento de
-2026-11-12 não confirmou se as *Rx Design Guidelines* de 2010 trazem o
+12/11/2026 não confirmou se as *Rx Design Guidelines* de 2010 trazem o
 diagrama (**sem PDF**).
 
 **Uso para o caso do TCC.** Meijer (2012, **conferido**,
@@ -153,7 +153,7 @@ jogos    -------------J
 
 O Swirly (https://github.com/timdp/swirly, licença MIT) desenha essa
 sintaxe em SVG ou PNG; nenhum conversor para TikZ se achou no
-levantamento de 2026-11-12, e o SVG entraria no LaTeX só como imagem
+levantamento de 12/11/2026, e o SVG entraria no LaTeX só como imagem
 convertida, fora do padrão das figuras do texto.
 
 ### Diagrama de bolinhas dinâmico
@@ -247,21 +247,21 @@ Os derivados não aparecem: ficam dentro do componente. Serve ao
 contraste com o grafo de dependência, e não como forma do derivado:
 mostra a unidade que a re-renderização refaz. A documentação do Solid
 (fine-grained reactivity, signals, memos e derived signals) não tem
-figura, pelo levantamento de 2026-11-12 (**sem PDF**, não guardada).
+figura, pelo levantamento de 12/11/2026 (**sem PDF**, não guardada).
 
 ### Diagrama de tempo digital
 
-O pacote `tikz-timing` (CTAN, versão 0.7f de 2017-12-20, LPPL 1.3c,
-pelo levantamento de 2026-11-12) desenha formas de onda digitais com
+O pacote `tikz-timing` (CTAN, versão 0.7f de 20/12/2017, LPPL 1.3c,
+pelo levantamento de 12/11/2026) desenha formas de onda digitais com
 TikZ. Serve a um detalhe, como o sinal "esperando a tecla" que sobe a
 cada tecla e desce 300 ms depois da última; não serve aos valores. Não
-está instalado no TeX Live do host em 2026-11-12 (`kpsewhich
+está instalado no TeX Live do host em 12/11/2026 (`kpsewhich
 tikz-timing.sty` vazio), e o mesmo desenho sai em TikZ puro com uma
 linha em degraus.
 
 ## Como desenhar no LaTeX do TCC
 
-Em 2026-11-12, o TeX Live do host não tem o `tikz-timing`, o
+Em 12/11/2026, o TeX Live do host não tem o `tikz-timing`, o
 `pgf-umlsd` nem o `tikz-dependency`, e o `texto/latex/tcc.tex` já
 carrega o TikZ com `positioning`, `fit`, `decorations.pathreplacing`,
 `arrows.meta`, `patterns`, `patterns.meta` e `backgrounds`. Os dois
@@ -278,12 +278,12 @@ latex` dentro (`texto/AGENTS.md`), depois do protótipo.
   no que citam o diagrama de bolinhas ou no catálogo do CTAN; não
   servem a figura do TCC.
 - A dissertação de Alabor (2022, OST) e a tese de Erich (2018,
-  Tsukuba), que o levantamento de 2026-11-12 achou com seções sobre o
+  Tsukuba), que o levantamento de 12/11/2026 achou com seções sobre o
   diagrama de bolinhas: **sem PDF**.
 
 ## Histórico
 
-- 2026-11-12: nota criada pela revisão das formas de ilustrar os
+- 12/11/2026: nota criada pela revisão das formas de ilustrar os
   combinadores sobre fluxos de eventos e os valores derivados, a
   partir de Banken, Meijer e Gousios (2018), com o levantamento dos
   links feito pelo Codex e os trechos lidos nas cópias do acervo.

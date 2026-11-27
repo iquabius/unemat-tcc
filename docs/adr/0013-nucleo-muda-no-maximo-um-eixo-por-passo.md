@@ -1,9 +1,9 @@
 # 0013. O núcleo muda no máximo um eixo por passo
 
-2026-11-07, revisto em 2026-11-20 e em 2026-11-21. A análise busca a
+07/11/2026, revisto em 20/11/2026 e em 21/11/2026. A análise busca a
 causa de cada diferença entre duas implementações, o modelo de
 programação ou a tecnologia, e a perde quando as duas diferem em várias
-coisas de uma vez. O desenho de 2026-10-31 tinha, na primeira e na
+coisas de uma vez. O desenho de 31/10/2026 tinha, na primeira e na
 segunda rodada, um passo só na propagação, do Web Component ao React,
 que mudava junto a montagem da tela e o modelo de componente, sem
 controle no núcleo, e deixava o Lit, a coluna granular e a linha
@@ -22,7 +22,7 @@ Critérios:
 - tecnologias estáveis, no uso que a documentação recomenda.
 
 O núcleo ocupa nove células do modelo de programação (ADR 0021; decisões
-do autor em 2026-11-06), com duas tecnologias numa delas:
+do autor em 06/11/2026), com duas tecnologias numa delas:
 
 | | manual | re-renderização | granular | combinadores |
 |---|---|---|---|---|
@@ -38,7 +38,7 @@ na propagação e na montagem:
 - Web Component → Lit (3.3.3): a propagação, de manual a re-renderização,
   e parte da montagem da tela; o componente fica numa classe, e, na
   Planilha, o que o Web Component altera no lugar se troca por uma cópia,
-  como no Desenhador de Círculos até 2026-11-09 (ADR 0040), que é parte
+  como no Desenhador de Círculos até 09/11/2026 (ADR 0040), que é parte
   da propagação por re-renderização (ADR 0021);
 - Lit → React: nenhum eixo, a mesma célula, com a montagem do *template*
   ao JSX e o modelo de componente da classe à função; a estrutura do
@@ -70,17 +70,17 @@ no texto pelo sinal escrito (ADR 0021).
 
 O Web Component fica como o extremo controlado, a plataforma sem
 biblioteca, e não como o representante do mercado: o jQuery, na mesma
-célula, teve 62.033.370 downloads de 2026-09-30 a 2026-10-29, mas não
+célula, teve 62.033.370 downloads de 30/09/2026 a 29/10/2026, mas não
 tem modelo de componente, e o passo dele ao Lit mudaria a propagação e o
 modelo de componente juntos; o texto o cita no delineamento. O passo do
 Web Component ao Lit muda também parte da montagem, o que o texto
 declara, e o ADR 0021 diz como a análise separa as mudanças desse
 passo. Nenhum passo de controle a mais entra no núcleo: o jsx-dom e o
 React com classes ficam guardados na cadeia C de tcc-uzy0 (decisão do
-autor em 2026-11-07). O Cycle.js e o Angular vão aos trabalhos
+autor em 07/11/2026). O Cycle.js e o Angular vão aos trabalhos
 futuros (ADR 0042 e tcc-dpci).
 
-Em vez de: o desenho de 2026-10-31, com o quadrado nas colunas manual e
+Em vez de: o desenho de 31/10/2026, com o quadrado nas colunas manual e
 re-renderização (o Web Component, o React e os dois com RxJS) e o Lit, o
 Solid e o Web Component com Effection no entorno, 14 implementações na
 primeira rodada e cerca de 163 páginas de análise; custava bem menos, mas
@@ -95,29 +95,29 @@ manual, e o Lit com Effect é uma forma rara (decisão do autor).
 Em vez de: a cadeia Web Component com jsx-dom e Effect → Web Component
 com jsx-dom → React com classes → React (cadeia C, guardada em tcc-uzy0);
 é a única em que cada passo muda uma coisa só, sem a montagem, mas o
-jsx-dom teve 81.111 downloads de 2026-09-30 a 2026-10-29, e a
+jsx-dom teve 81.111 downloads de 30/09/2026 a 29/10/2026, e a
 documentação do React lista o `Component` em "Legacy React APIs" e não
 o recomenda em código novo (falha o último).
 Em vez de: o React com classes como passo de controle a mais, entre o
-Lit e o React (proposta do autor em 2026-11-06); separaria a montagem
+Lit e o React (proposta do autor em 06/11/2026); separaria a montagem
 do *template* ao JSX da passagem da classe à função, mas a documentação
 não o recomenda em código novo, o passo do Lit a ele muda também a
 atribuição ao campo pelo `setState`, e custaria de cerca de 7 a 49
 páginas, conforme as interfaces e as rodadas, estimativa do agente
 (falha o último).
 Em vez de: o jsx-dom como candidato, se a análise não conseguir separar
-a montagem (desenho de 2026-11-06); guardava uma saída, mas o gatilho
+a montagem (desenho de 06/11/2026); guardava uma saída, mas o gatilho
 não tinha critério e se decidiria depois de ver o resultado, e, na
 cadeia A, um Web Component com jsx-dom voltaria do JSX ao *template* no
 passo ao Lit, sem isolar nada (falha o primeiro).
 Em vez de: o Web Component com Effection (4.2.0) na célula sequencial, a
-recomendação do agente em 2026-11-06; é uma biblioteca de concorrência
+recomendação do agente em 06/11/2026; é uma biblioteca de concorrência
 estruturada e efeitos, com a espera escrita como `yield*`, mas teve
-74.910 downloads de 2026-09-30 a 2026-10-29, contra 225.217.937 do
+74.910 downloads de 30/09/2026 a 29/10/2026, contra 225.217.937 do
 `effect` (decisão do autor).
 Em vez de: o React com Effect na célula sequencial, no lugar do Web
 Component com Effect ou como sétimo passo, a partir do React ou do
-Solid (proposta de 2026-11-08); a coluna da re-renderização teria os
+Solid (proposta de 08/11/2026); a coluna da re-renderização teria os
 quatro modos da orquestração, mas a documentação do `effect` 4.1.2 não
 mostra a ponte entre o laço que espera o evento e a tela, e o estado
 sairia do componente para um `SubscriptionRef`; os átomos oficiais
@@ -126,20 +126,20 @@ deixam o React e o Solid nas células que eles já ocupam, ou nas do
 RxJS, e mudariam a biblioteca, e não o modo; a troca tiraria o Web
 Component da terceira rodada, e o passo a mais custaria cerca de 11
 páginas, as da linha "3. o Web Component com Effect" da conta de
-2026-11-10 em `docs/processo/estimativa-de-paginas.md`, estimativa do
+10/11/2026 em `docs/processo/estimativa-de-paginas.md`, estimativa do
 agente (falha
 o último critério; decisões do autor). O Effect no React e no Solid
 vai aos trabalhos futuros da conclusão, como estudo das bibliotecas
 (tcc-iitg).
 Em vez de: o redux-saga na linha sequencial; é o representante popular
-(6.344.445 downloads de 2026-09-30 a 2026-10-29), mas o passo traz o
+(6.344.445 downloads de 30/09/2026 a 29/10/2026), mas o passo traz o
 *store* do Redux junto, e a saga põe em sequência os efeitos, com o estado
 ainda alterado por mensagem (falha o primeiro).
-Em vez de: a cadeia de pares de 2026-10-25, Web Component → Web Component
+Em vez de: a cadeia de pares de 25/10/2026, Web Component → Web Component
 com *signals* → Solid → React, com o Lit num ramo a partir do Web
 Component; cada passo mudava pouco, mas a cadeia só andava na propagação
 e na montagem, e a orquestração não tinha passo (falha o segundo).
-Em vez de: o esboço C de 2026-10-30, uma escada pela diagonal do espectro
+Em vez de: o esboço C de 30/10/2026, uma escada pela diagonal do espectro
 (Web Component → React → Solid; React → React com `useReducer` → React
 com Redux; React com RxJS → Cycle.js); atravessava os dois eixos, mas o
 passo ao Redux mudava o lugar do estado e a escrita dos derivados, e o
@@ -149,23 +149,23 @@ Em vez de: o jQuery no lugar do Web Component, mais perto do que se
 escreve na produção; ele não tem modelo de componente, e nenhum passo de
 controle separaria essa mudança da propagação (falha o primeiro).
 Em vez de: a causa de toda diferença do passo ao Lit tirada do
-contraste com o passo do Lit ao React (desenho de 2026-11-07), recusada
+contraste com o passo do Lit ao React (desenho de 07/11/2026), recusada
 no ADR 0021; era uma regra só para o passo inteiro, mas dava ao passo
 de controle uma separação que ele não faz entre as mudanças de um
 mesmo passo (falha o primeiro).
 
-Custo: no resumo de 2026-11-18, com as cinco interfaces e as rodadas de
-2026-11-10, a análise fica em cerca de 240 páginas, contra cerca de 163
-no desenho de 2026-10-31, e o PDF sem anexo, em cerca de 323
+Custo: no resumo de 18/11/2026, com as cinco interfaces e as rodadas de
+10/11/2026, a análise fica em cerca de 240 páginas, contra cerca de 163
+no desenho de 31/10/2026, e o PDF sem anexo, em cerca de 323
 (estimativa do agente, sem fonte, em
 `docs/processo/estimativa-de-paginas.md`), com o fechamento em
-2026-11-20; o tamanho de cada interface, critério do
+20/11/2026; o tamanho de cada interface, critério do
 desenho anterior, deixa de limitar o conjunto, e o limite passa à ordem do
 corte do ADR 0029; o passo do Web Component ao Lit muda também parte da
 montagem; dois Web Components no núcleo; a conclusão sobre cada célula
 vem de uma tecnologia, salvo a de atribuição × re-renderização; o Effect
 não tem tela, e a ponte pelo `Stream.fromEventListener`, testada no
-protótipo do Login da tcc-rlxs em 2026-11-10, custa duas coisas: o tipo
+protótipo do Login da tcc-rlxs em 10/11/2026, custa duas coisas: o tipo
 do evento escrito à mão (`fromEventListener<MouseEvent>`), que o `tsc`
 não confere contra o `HTMLElementEventMap`, e o agendador por
 microtarefa no `Effect.runFork` (`Scheduler.MixedScheduler("sync")`),
@@ -177,20 +177,20 @@ primitiva como o `useReducer`, e o Solid com mensagem guarda o estado
 num *store* sem `reconcile`, `setEstado(reducer(unwrap(estado), acao))`,
 cuja fusão rasa mantém o valor velho da chave que o *reducer* omite, e
 por isso o *reducer* devolve sempre todas as chaves (protótipo da
-tcc-9pzo e decisão do autor de 2026-11-10);
+tcc-9pzo e decisão do autor de 10/11/2026);
 o passo do imperativo ao granular com a mesma montagem fica sem leitura;
 o Web Component sem biblioteca não representa o que se usa na prática,
 e a ressalva vai ao delineamento; a atribuição pelos passos supõe que
 eles se somam, o que o quadrado testa só nas duas interfaces da
 terceira rodada.
 
-Fontes: downloads na API do npm (2026-09-30 a 2026-10-29, relidos em
-2026-11-21); a documentação
-do Effection e do redux-saga, lida em 2026-10-31; a documentação e o
-`dist/` do `effect` 4.1.2, lidos em 2026-11-06, e a documentação do
-React, "Legacy React APIs", lida em 2026-11-06 e relida em 2026-11-21; a referência da API do Effect v4 e o código do
+Fontes: downloads na API do npm (30/09/2026 a 29/10/2026, relidos em
+21/11/2026); a documentação
+do Effection e do redux-saga, lida em 31/10/2026; a documentação e o
+`dist/` do `effect` 4.1.2, lidos em 06/11/2026, e a documentação do
+React, "Legacy React APIs", lida em 06/11/2026 e relida em 21/11/2026; a referência da API do Effect v4 e o código do
 `effect`, do `@effect/atom-react` e do `@effect/atom-solid` 4.1.2,
-lidos em 2026-11-08; os tipos do `solid-js` 1.9.15;
+lidos em 08/11/2026; os tipos do `solid-js` 1.9.15;
 `tmp/pesquisas/2026-10-29-celulas-dos-eixos/levantamento.md` (fora do
 git), com o esboço C e a grade; tarefas tcc-uji5, tcc-dpci, tcc-uzy0,
 tcc-rlxs, tcc-9pzo, tcc-brbp e tcc-t0k5.

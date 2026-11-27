@@ -4,18 +4,18 @@ Referência. Os três pares candidatos a representar o *desktop*, Swing ×
 JavaFX, Windows Forms × WPF e Qt Widgets × QML: que modelo de
 programação cada tecnologia cobre, como a notação dela escreve a
 coordenação, os valores derivados e a tela, e a pré-análise de cada par
-implementado. O *desktop* está fora da análise desde 2026-10-17 (ADR
+implementado. O *desktop* está fora da análise desde 17/10/2026 (ADR
 0001), e a nota fica como referência para os trabalhos futuros da
 conclusão (tcc-dpci); o código dos pares implementados saiu do repositório
-em 2026-10-25 e fica no commit anterior ao que tirou a pasta
+em 25/10/2026 e fica no commit anterior ao que tirou a pasta
 `fora-da-analise/`. Serviu à tarefa "Representar uma plataforma desktop"
 (tcc-a0w) e às três que implementavam e pré-analisavam os pares: Swing ×
 JavaFX (tcc-dwg), Windows Forms × WPF (tcc-74m) e Qt Widgets × QML
 (tcc-jhl). Os números de uso estão em
 `tmp/pesquisas/2026-10-08-desktop-java/devlog.md` (coletados em
-2026-10-08).
+08/10/2026).
 
-**Conclusão.** Desde 2026-10-17, o *desktop* está fora da análise (ADR
+**Conclusão.** Desde 17/10/2026, o *desktop* está fora da análise (ADR
 0001): o par que só ele tinha, o imperativo por atualização manual
 contra o declarativo por atualização granular com a mesma montagem da
 tela, passou à web pelo Web Component com *signals* (ADR 0013), e o que
@@ -24,7 +24,7 @@ três pares repetem a mesma divisão: uma tecnologia de eventos, do
 imperativo por atualização manual, e outra que liga propriedades, do
 declarativo por atualização granular; nenhum cobre o declarativo por
 re-renderização. A célula granular era hipótese a conferir: no JavaFX, a
-pré-análise de 2026-10-09 sustenta o mecanismo granular, com as
+pré-análise de 09/10/2026 sustenta o mecanismo granular, com as
 dependências escritas à mão; na QML, a confirma, com o rastreamento
 automático. Só Swing × JavaFX, com a tela do JavaFX montada em código
 Java, mantém a montagem da tela e isola o modelo de programação (seção
@@ -39,16 +39,16 @@ Java, mantém a montagem da tela e isola o modelo de programação (seção
 | Swing | imperativo por atualização manual | `addActionListener` e afins | código Java | tutorial "Writing Event Listeners" (Oracle) |
 | JavaFX | declarativo por atualização granular, com as dependências escritas à mão (pré-análise abaixo) | *properties* e *bindings*, dependências explícitas | código Java (`javafx`) e FXML (`javafx-fxml`) | tutorial "Using JavaFX Properties and Binding" (Oracle, Release 8); "Introduction to FXML" (OpenJFX); Kiss (2014); Kruk et al. (2017, ICALEPCS) |
 
-- **Uso** (2026-10-08): o Swing tem mais perguntas e aplicativos
+- **Uso** (08/10/2026): o Swing tem mais perguntas e aplicativos
   distribuídos; o JavaFX, mais dependentes e repositórios; o *desktop*
   Java é menor que o Android em todas as medidas indiretas.
-- **Implementação** (2026-10-09): Formulário e Lista em três tecnologias,
+- **Implementação** (09/10/2026): Formulário e Lista em três tecnologias,
   `casos/<interface>/swing/`, `javafx/` e `javafx-fxml/`, num projeto
-  Gradle em `casos/desktop/`; desde 2026-10-13, em
-  `casos/fora-da-analise/`, desde 2026-10-14,
+  Gradle em `casos/desktop/`; desde 13/10/2026, em
+  `casos/fora-da-analise/`, desde 14/10/2026,
   `implementacoes/fora-da-analise/`, com as instruções no `README.org` de
-  lá, e em 2026-10-25 saiu do repositório. Decisões do autor em
-  2026-10-09: as duas interfaces que conferem a web; testes de
+  lá, e em 25/10/2026 saiu do repositório. Decisões do autor em
+  09/10/2026: as duas interfaces que conferem a web; testes de
   conformidade sem capturas; o JavaFX em código e em FXML; o domínio do
   Android, em Kotlin, pela JVM. Os testes de conformidade (19 verificações
   no Formulário, 11 na Lista) passam nas seis, no Linux, com o JavaFX 27
@@ -63,7 +63,7 @@ Java, mantém a montagem da tela e isola o modelo de programação (seção
 
 ### Pré-análise por modelo de programação
 
-Fontes lidas em 2026-10-09: Oracle, "Writing Event Listeners" (The Java
+Fontes lidas em 09/10/2026: Oracle, "Writing Event Listeners" (The Java
 Tutorials, escritos para o JDK 8), páginas "Introduction to Event
 Listeners" e "General Information about Writing Event Listeners";
 Oracle, "Using JavaFX Properties and Binding" (Release 8); OpenJFX,
@@ -71,9 +71,9 @@ Oracle, "Using JavaFX Properties and Binding" (Release 8); OpenJFX,
 p. 28-29 e 38-39), conferido no PDF. O que não vem delas está marcado
 como leitura nossa, a conferir pelo autor. As observações feitas ao
 implementar, com data e commit, estão em
-`docs/achados-das-implementacoes.md` (2026-10-09), e aqui aparecem
+`docs/achados-das-implementacoes.md` (09/10/2026), e aqui aparecem
 resumidas. As comparações com o Web Component são do código de
-2026-10-16; até ali, eram com o jQuery, que ficou fora (ADR 0013).
+16/10/2026; até ali, eram com o jQuery, que ficou fora (ADR 0013).
 
 **Exigências de coordenação evento → estado → tela e estado derivado
 (Formulário).**
@@ -215,11 +215,11 @@ nem `Main`); o *script* do ADR 0017 ainda não existe:
 - **Só no Windows** (o autor tem Windows). O Windows Forms também tem *data
   binding* (Microsoft, 2022; no .NET 8, um motor no estilo do WPF): o
   Windows Forms usa só eventos nas três rodadas (decisões do autor em
-  2026-10-14 e 2026-10-15, ADR 0001). Na primeira e na segunda rodada, o
+  14/10/2026 e 15/10/2026, ADR 0001). Na primeira e na segunda rodada, o
   WPF escreve o `INotifyPropertyChanged` e o `ICommand` à mão, com o que o
   WPF e o .NET trazem, e o CommunityToolkit.Mvvm entra só na terceira
-  (decisão do autor em 2026-10-15, pela regra do ADR 0031, que saiu em
-  2026-10-31, `docs/processo/historico-dos-adrs.md`). Não é o caminho
+  (decisão do autor em 15/10/2026, pela regra do ADR 0031, que saiu em
+  31/10/2026, `docs/processo/historico-dos-adrs.md`). Não é o caminho
   mais comum no ecossistema, em que o CommunityToolkit.Mvvm tem 98,6%
   dos downloads das candidatas.
 
@@ -253,15 +253,15 @@ atualização granular, que é o que a pré-análise tem de mostrar.
 
 ### Implementações
 
-Em 2026-10-09, commit `73a9a11`.
+Em 09/10/2026, commit `73a9a11`.
 
 Formulário e Lista, em `casos/<interface>/qt-widgets/` e
 `casos/<interface>/qml/`, com o domínio em C++ em
 `casos/<interface>/dominio-cpp/` e um projeto CMake único em `casos/qt/`;
-desde 2026-10-13, em `casos/fora-da-analise/`, desde 2026-10-14,
+desde 13/10/2026, em `casos/fora-da-analise/`, desde 14/10/2026,
 `implementacoes/fora-da-analise/`, com a instalação no `README.org` de lá,
-e em 2026-10-25 saiu do repositório.
-Decisões do autor em 2026-10-09: as duas interfaces que conferem a web;
+e em 25/10/2026 saiu do repositório.
+Decisões do autor em 09/10/2026: as duas interfaces que conferem a web;
 testes de conformidade já, capturas só se o par entrar; o Qt Widgets monta
 a tela num `.ui` e coordena por `connect`, sem propriedades *bindable*; a
 QML guarda o estado nas próprias propriedades, com os derivados em
@@ -271,11 +271,11 @@ nas quatro implementações com o Qt 6.10.2, no Linux.
 
 ### Pré-análise por exigência de coordenação
 
-Em 2026-10-09.
+Em 09/10/2026.
 
 O que vem das fontes leva a fonte; o resto é leitura nossa, feita sobre o
 código de `73a9a11`, e está marcado assim. As comparações com o Web
-Component são do código de 2026-10-16; até ali, eram com o jQuery, que
+Component são do código de 16/10/2026; até ali, eram com o jQuery, que
 ficou fora (ADR 0013).
 
 **Evento → estado → tela (Formulário).** No Qt Widgets, cada campo liga o
@@ -288,7 +288,7 @@ documentação apresenta os *signals* e *slots* como alternativa aos
 *callbacks*, que "may suffer from problems in ensuring the
 type-correctness of callback arguments", e diz que o objeto que emite
 "does not know or care whether anything is receiving the signals it
-emits" (Qt 6, "Signals & Slots", lida em 2026-10-09). Leitura nossa: na
+emits" (Qt 6, "Signals & Slots", lida em 09/10/2026). Leitura nossa: na
 notação, o *slot* continua sendo um *callback* registrado; o que muda é
 a checagem de tipos na conexão e o desacoplamento entre quem emite e
 quem recebe, não o modo de coordenar. Isso confirma a classificação de
@@ -302,7 +302,7 @@ Dominio.erroDoNome(nome.text)`); a tela lê as propriedades (`enabled:
 !tela.temErro`, `invalida: erro !== null`). "Behind the scenes, the QML
 engine monitors the property's dependencies [...] When a change is
 detected, the QML engine re-evaluates the binding expression" (Qt 6,
-"Property Binding", lida em 2026-10-09). É o mecanismo do `createMemo` do
+"Property Binding", lida em 09/10/2026). É o mecanismo do `createMemo` do
 Solid, com precedente revisado na detecção automática de parâmetros do
 Garnet e do Amulet (Vander Zanden et al., 2001). Leitura nossa: isso
 confirma a QML na coluna do declarativo por atualização granular, que na
@@ -348,7 +348,7 @@ o modelo de programação, como Views × Compose, e não a isola. O `.ui` é
 o formato que o Qt Designer grava: cada propriedade ocupa três ou mais
 linhas de XML.
 
-Contagem provisória, feita em 2026-10-09 sobre o código de `29b9994`:
+Contagem provisória, feita em 09/10/2026 sobre o código de `29b9994`:
 linhas não vazias e sem comentário, sem domínio, estilo, a ponte do
 domínio para a QML nem o `main.cpp`, que só abre a janela; o
 `MainActivity.kt` do Android entra, porque nele está a coordenação;
@@ -389,7 +389,7 @@ linhas no Formulário e 52 na Lista, contra 79 e 77 do Kotlin do Views.
 - **QML, *binding* desfeito**: "A common cause of bugs in QML applications is
   accidentally overwriting bindings with static values from JavaScript
   statements", e o motor avisa pela categoria `qt.qml.binding.removal`
-  (Qt 6, "Property Binding"). Conferido em 2026-10-09, com o Qt 6.10.2:
+  (Qt 6, "Property Binding"). Conferido em 09/10/2026, com o Qt 6.10.2:
   `a.text = "digitado"` desfaz `text: "v" + n`, e o aviso sai.
   Observado também, e sem fonte: a edição do campo (`insert`, como a
   digitação) não desfaz o *binding*, e, quando a dependência se altera, o
@@ -402,7 +402,7 @@ linhas no Formulário e 52 na Lista, contra 79 e 77 do Kotlin do Views.
 
 ### O que o par acrescenta à comparação
 
-Leitura nossa, de 2026-10-09.
+Leitura nossa, de 09/10/2026.
 
 - Uma tecnologia do declarativo por atualização granular fora da web, com
   o mesmo mecanismo do Solid (rastreamento automático do que a expressão
@@ -426,10 +426,10 @@ Leitura nossa, de 2026-10-09.
   "Separate the user interface code from the application logic code, by
   implementing the former with QML and JavaScript within QML documents,
   and the latter with C++" (Qt 6, "Overview - QML and C++ Integration",
-  lida em 2026-10-09). O custo é que os derivados que morassem no C++
+  lida em 09/10/2026). O custo é que os derivados que morassem no C++
   voltariam a notificar à mão, como no WPF com MVVM; para manter o
   terceiro modelo de programação, ficariam nas expressões da QML. O par
-  e o custo são inferência de uma pesquisa de 2026-10-09, não de fonte.
+  e o custo são inferência de uma pesquisa de 09/10/2026, não de fonte.
 
 ## O que comparar dentro do granular
 
@@ -459,12 +459,12 @@ como "sibling" ou "cousin" seria inferência do TCC.
 
 ## Histórico
 
-Criada em 2026-10-16 com as seções dos três pares de
+Criada em 16/10/2026 com as seções dos três pares de
 `docs/plataformas.md`, que no mesmo dia passou a
 `docs/plataformas/README.md`.
 
-Em 2026-10-19, a abertura e a conclusão passaram a dizer que o *desktop*
-está fora da análise desde 2026-10-17 (ADR 0001), e a seção "O que
+Em 19/10/2026, a abertura e a conclusão passaram a dizer que o *desktop*
+está fora da análise desde 17/10/2026 (ADR 0001), e a seção "O que
 comparar dentro do granular" veio sem mudança de
 `docs/plataformas/README.md`, que virou o índice das notas de
 plataformas.

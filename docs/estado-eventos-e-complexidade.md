@@ -5,11 +5,11 @@ tratam e por que coordená-los torna a interface complexa: o problema e a
 justificativa da introdução (`texto/intro.org`) e a base do capítulo de
 programação. Separa as fontes revisadas por pares, que sustentam o
 texto, das explicações coloquiais, que entram no texto só onde a
-ilustração torna concreto um elo. Desde 2026-11-02, o texto não cita
+ilustração torna concreto um elo. Desde 02/11/2026, o texto não cita
 Blackheath e Jones (2016), que ficam aqui como explicação coloquial,
 com a lasanha (p. 17-19) na seção "Pela cozinha".
 
-**Conclusão.** Em 2026-10-14, o texto apoia a definição de estado em
+**Conclusão.** Em 14/10/2026, o texto apoia a definição de estado em
 Benveniste et al. (2003, p. 65): a cada evento de entrada, o programa
 calcula a saída e atualiza a memória, o estado. A distinção entre os
 modelos se apoia em Hudak (1989, p. 361): o imperativo tem estado
@@ -37,16 +37,16 @@ centrais, aparecem aqui só pelo que dizem do estado; a nota deles é
 
 | Para quê | Fonte | Página | Trecho | Leitura |
 |---|---|---|---|---|
-| Definição, com um laço simples | Benveniste et al. 2003 (`benveniste2003`), *Proceedings of the IEEE* | 65 | Fig. 1, o esquema dirigido por eventos: "Initialize Memory / for each input event do / Compute Outputs / Update Memory / end"; no texto, a lógica "computes outputs and the next state as a function of inputs and the current state"; na equação (1), U, X e Y são "input, state, and output" | conferido em 2026-10-14, a figura na página renderizada |
-| Definição curta | Mandel e Pouzet 2005, PPDP (fora do `refs.bib`) | 83 | "a process is a state machine whose behavior depends on the history of its inputs" | conferido em 2026-10-14 |
-| Distinção imperativo × declarativo | Hudak 1989 (`hudak1989`), *ACM Computing Surveys* | 361 | "Imperative languages are characterized as having an implicit state that is modified (i.e., side effected) by constructs (i.e., commands)", daí a noção de sequência dos comandos; "declarative languages are characterized as having no implicit state" | conferido em 2026-10-14 |
-| Estado da interface | Oney, Myers e Brandt 2012 (`oney2012`), UIST | 230 | "GUIs are often stateful [9] – the application state determines its appearance and behavior", com a barra de ferramentas: acoplada, fica acima da área de trabalho; arrastada, segue o mouse; a transição: "when the user presses the toolbar header in docked mode, it enters dragging mode" | conferido em 2026-10-09 (`texto/fontes/oney2012.org`); a transição, em 2026-10-15 |
-| Por que a interface altera estado | Edwards 2009 (`edwards2009`), Onward! | 925 | "Firstly, interaction is a side effect. The whole purpose of user input is to change the persistent state of the application." | conferido em 2026-10-09 e 2026-10-14 |
-| Efeito colateral no imperativo | Edwards 2009 | 925 | "Side effects are both the essence and bane of imperative programming. The programmer must carefully coordinate actions to manage their side effects upon each other." | conferido em 2026-10-09 |
-| Estado no React | Madsen, Lhoták e Tip 2020 (`madsen2020`), ECOOP | 12:1 e 12:3 | "a state consisting of values that may vary over time" (12:1); "The state holds time-varying values, e.g., the values of input fields." (12:3) | conferido em 2026-10-14 |
-| A distinção num exemplo mínimo | Bainomugisha et al. 2013 (`bainomugisha2013`), ACM CSUR | 52:3 | Com `var3 = var1 + var2`, "In conventional sequential imperative programming, the value of the variable var3 will always contain 3 [...]. In reactive programming, the value of the variable var3 is always kept up-to-date." | conferido em 2026-10-14 na versão do autor (":3") |
-| A distinção num exemplo mínimo | Kamina e Aotani 2018, *The Art, Science, and Engineering of Programming*, v. 2, n. 3, art. 5, DOI 10.22152/programming-journal.org/2018/2/5 (fora do `refs.bib`) | 5:7 | `signal int a = 5; signal int b = a + 3; a++;` imprime 9: "the value of b [...] is initially 8, but after the value of a is updated by a++, the value of b becomes 9" | conferido em 2026-10-14 |
-| O imperativo, passo a passo | Tsukanova e Zabrodin 2026 (`tsukanova2026`), em russo | 55 | "Разработчик явно описывал последовательность действий при каждом событии: получить событие, обновить состояние, найти зависимые части интерфейса, обновить их вручную." (o programador descrevia, a cada evento, receber o evento, atualizar o estado, achar as partes da interface que dependem dele e atualizá-las à mão); "Это работало для простых программ, но с ростом масштаба возникали проблемы" | conferido em 2026-10-14; ressalvas do veículo na `annotation` do `refs.bib` |
+| Definição, com um laço simples | Benveniste et al. 2003 (`benveniste2003`), *Proceedings of the IEEE* | 65 | Fig. 1, o esquema dirigido por eventos: "Initialize Memory / for each input event do / Compute Outputs / Update Memory / end"; no texto, a lógica "computes outputs and the next state as a function of inputs and the current state"; na equação (1), U, X e Y são "input, state, and output" | conferido em 14/10/2026, a figura na página renderizada |
+| Definição curta | Mandel e Pouzet 2005, PPDP (fora do `refs.bib`) | 83 | "a process is a state machine whose behavior depends on the history of its inputs" | conferido em 14/10/2026 |
+| Distinção imperativo × declarativo | Hudak 1989 (`hudak1989`), *ACM Computing Surveys* | 361 | "Imperative languages are characterized as having an implicit state that is modified (i.e., side effected) by constructs (i.e., commands)", daí a noção de sequência dos comandos; "declarative languages are characterized as having no implicit state" | conferido em 14/10/2026 |
+| Estado da interface | Oney, Myers e Brandt 2012 (`oney2012`), UIST | 230 | "GUIs are often stateful [9] – the application state determines its appearance and behavior", com a barra de ferramentas: acoplada, fica acima da área de trabalho; arrastada, segue o mouse; a transição: "when the user presses the toolbar header in docked mode, it enters dragging mode" | conferido em 09/10/2026 (`texto/fontes/oney2012.org`); a transição, em 15/10/2026 |
+| Por que a interface altera estado | Edwards 2009 (`edwards2009`), Onward! | 925 | "Firstly, interaction is a side effect. The whole purpose of user input is to change the persistent state of the application." | conferido em 09/10/2026 e 14/10/2026 |
+| Efeito colateral no imperativo | Edwards 2009 | 925 | "Side effects are both the essence and bane of imperative programming. The programmer must carefully coordinate actions to manage their side effects upon each other." | conferido em 09/10/2026 |
+| Estado no React | Madsen, Lhoták e Tip 2020 (`madsen2020`), ECOOP | 12:1 e 12:3 | "a state consisting of values that may vary over time" (12:1); "The state holds time-varying values, e.g., the values of input fields." (12:3) | conferido em 14/10/2026 |
+| A distinção num exemplo mínimo | Bainomugisha et al. 2013 (`bainomugisha2013`), ACM CSUR | 52:3 | Com `var3 = var1 + var2`, "In conventional sequential imperative programming, the value of the variable var3 will always contain 3 [...]. In reactive programming, the value of the variable var3 is always kept up-to-date." | conferido em 14/10/2026 na versão do autor (":3") |
+| A distinção num exemplo mínimo | Kamina e Aotani 2018, *The Art, Science, and Engineering of Programming*, v. 2, n. 3, art. 5, DOI 10.22152/programming-journal.org/2018/2/5 (fora do `refs.bib`) | 5:7 | `signal int a = 5; signal int b = a + 3; a++;` imprime 9: "the value of b [...] is initially 8, but after the value of a is updated by a++, the value of b becomes 9" | conferido em 14/10/2026 |
+| O imperativo, passo a passo | Tsukanova e Zabrodin 2026 (`tsukanova2026`), em russo | 55 | "Разработчик явно описывал последовательность действий при каждом событии: получить событие, обновить состояние, найти зависимые части интерфейса, обновить их вручную." (o programador descrevia, a cada evento, receber o evento, atualizar o estado, achar as partes da interface que dependem dele e atualizá-las à mão); "Это работало для простых программ, но с ростом масштаба возникали проблемы" | conferido em 14/10/2026; ressalvas do veículo na `annotation` do `refs.bib` |
 | `useState` contra a variável | Lee, Ahn e Yi 2025 (`lee2025`), OOPSLA | 289:4 | o `useState` dá funcionalidade "analogous to mutable variables in imperative languages", mas o estado "is managed by the React runtime" | subagente |
 | O modelo contra o estado local | Sperber e Schlegel 2025 (`sperber2025`), FUNARCH | 28, 31 e 33 | o *update* que avisa a *view* "is inherently imperative" (p. 28); "a single monolithic value for the model state" (p. 31); o estado local da interface, como o texto digitado antes do envio (p. 33) | subagente |
 
@@ -59,15 +59,15 @@ coloquial da própria figura.
 
 | Fonte | Página | O que explica | Leitura |
 |---|---|---|---|
-| Blackheath e Jones 2016 (`blackheath2016`), Manning | 6 | todo programa é uma máquina de estados: "The program logic makes decisions based on the input event and the current program state. 3 The program logic changes the program state." | conferido em 2026-10-14 |
-| Blackheath e Jones 2016 | 10 | "we don't use normal mutable variables because they're sensitive to changes in execution sequence. A common bug is to read the variable before or after it was updated"; "FRP keeps state in containers called cells. [...] the state is always up-to-date." | conferido em 2026-10-14 |
+| Blackheath e Jones 2016 (`blackheath2016`), Manning | 6 | todo programa é uma máquina de estados: "The program logic makes decisions based on the input event and the current program state. 3 The program logic changes the program state." | conferido em 14/10/2026 |
+| Blackheath e Jones 2016 | 10 | "we don't use normal mutable variables because they're sensitive to changes in execution sequence. A common bug is to read the variable before or after it was updated"; "FRP keeps state in containers called cells. [...] the state is always up-to-date." | conferido em 14/10/2026 |
 | Blackheath e Jones 2016 | 9 | o estado ruim que só se resolve reiniciando: "The software you're using gets into a bad state" | subagente |
-| Blackheath e Jones 2016 | 17-19 | a lasanha: a receita é a definição operacional, "o como"; as camadas são a conceitual, "o quê"; "We express dependencies directly. The sequence is derived from them." | conferido em 2026-10-14 |
-| Van Roy 2009 (`vanroy2009`), capítulo de livro | 14 | "State is the ability to remember information, or more precisely, to store a sequence of values in time." | conferido em 2026-10-13 (`texto/fontes/vanroy2009.org`) |
+| Blackheath e Jones 2016 | 17-19 | a lasanha: a receita é a definição operacional, "o como"; as camadas são a conceitual, "o quê"; "We express dependencies directly. The sequence is derived from them." | conferido em 14/10/2026 |
+| Van Roy 2009 (`vanroy2009`), capítulo de livro | 14 | "State is the ability to remember information, or more precisely, to store a sequence of values in time." | conferido em 13/10/2026 (`texto/fontes/vanroy2009.org`) |
 | Van Roy 2009 | 26-27 | o estado introduz o tempo: o organismo cresce e aprende, e o mesmo estímulo, em momentos diferentes, provoca reações diferentes | subagente |
 | Van Roy e Haridi 2004 (`vanroy2004`), MIT Press | 405, 406 e 408 | o estado dá "a long-term memory, a 'sense of history'" (p. 405); por tradição, declarativo é *stateless* e imperativo *stateful* (p. 406); "A state is a sequence of values in time that contains the intermediate results of a desired computation" (p. 408) | subagente |
 | Krishnamurthi e Fisler 2019 (`krishnamurthi2019`), capítulo de *handbook* | versão dos autores, p. 5, 9 e 10 | as variáveis como "boxes"; "State introduces time and ordering"; na planilha, "the program expresses dependencies but the language handles updating the values of variables" | subagente; numeração do livro (377-413) não conferida |
-| Moseley e Marks 2006 (`moseley2006`), manuscrito | 6, 16-17, 23 e 25 | seção "Complexidade: Moseley e Marks, e Brooks" | conferido em 2026-10-14 |
+| Moseley e Marks 2006 (`moseley2006`), manuscrito | 6, 16-17, 23 e 25 | seção "Complexidade: Moseley e Marks, e Brooks" | conferido em 14/10/2026 |
 
 ### Pela cozinha
 
@@ -100,31 +100,31 @@ Jones (2016) e Benveniste et al. (2003):
 
 | Fonte | Página | Trecho | Leitura |
 |---|---|---|---|
-| Madsen, Lhoták e Tip 2017 (`madsen2017`), PACMPL | 86:1 | "Events are typically emitted in response to some external activity, e.g., a button being clicked by a user, or a network response arriving, and enqueued for processing." | conferido em 2026-10-14 |
-| Myers 1994 (`myers1994`) | 79 | "the user interface software must be structured so that it can accept input events at all times, even while executing commands" | conferido em 2026-10-12 (`texto/fontes/myers1994.org`) |
+| Madsen, Lhoták e Tip 2017 (`madsen2017`), PACMPL | 86:1 | "Events are typically emitted in response to some external activity, e.g., a button being clicked by a user, or a network response arriving, and enqueued for processing." | conferido em 14/10/2026 |
+| Myers 1994 (`myers1994`) | 79 | "the user interface software must be structured so that it can accept input events at all times, even while executing commands" | conferido em 12/10/2026 (`texto/fontes/myers1994.org`) |
 
 Em português, o *network response* de Madsen et al. se diz "resposta do
 servidor": a forma aparece em 15 ocorrências de 6 fontes acadêmicas
 brasileiras (dissertação da UFMG de 2009, materiais de aula da USP/EEL e
 da UFU) e 19 vezes no MDN em pt-BR, contra nenhuma de "resposta da rede"
-fora de tradução automática (busca de 2026-10-14, por subagentes). A
+fora de tradução automática (busca de 14/10/2026, por subagentes). A
 tradução do React em pt-BR usa "resposta de rede".
 
 ### *Callbacks*, eventos e *promises*: fontes da justificativa
 
-Levantadas em 2026-10-02.
+Levantadas em 02/10/2026.
 
-Estado em 2026-10-10: `texto/intro.org` cita Myers (1994), Fischer,
+Estado em 10/10/2026: `texto/intro.org` cita Myers (1994), Fischer,
 Majumdar e Millstein (2007), Blackheath e Jones (2016), Edwards (2009),
 Gallaba, Mesbah e Beschastnikh (2015) e Madsen, Lhoták e Tip (2017), com
 os trechos que sustentam as frases em `texto/fontes/<chave>.org`. Maier,
 Rompf e Odersky (2010), Gallaba et al. (2017), Alimadadi et al. (2018) e
 o dado da Adobe (seção "A cadeia do dado da Adobe") saíram do texto e
-ficam aqui. Blackheath e Jones saíram da introdução em 2026-10-15 e do
-capítulo de programação em 2026-11-02, quando a ordem de registro dos
+ficam aqui. Blackheath e Jones saíram da introdução em 15/10/2026 e do
+capítulo de programação em 02/11/2026, quando a ordem de registro dos
 *callbacks* passou a Krishnaswami e Benton (2011, p. 49-50), do ICFP.
 
-Em 2026-10-02, a crítica ao *callback* na introdução se apoiava em quem
+Em 02/10/2026, a crítica ao *callback* na introdução se apoiava em quem
 diz cada coisa (Fischer et al. a complexidade, Blackheath e Jones a
 ordem imprevisível, Edwards o "Callback Hell" e o dado da Adobe), numa
 medida empírica do uso de *callbacks* em JavaScript (Gallaba et al.
@@ -140,9 +140,9 @@ al. 2023 foi baixada pelo autor.
 | Fonte | O que sustenta | Onde | Leitura |
 |---|---|---|---|
 | Myers 1994 (`myers1994`) | Projetar e implementar interfaces "are inherently difficult tasks and will remain so"; a aplicação vira sub-rotinas chamadas pelo toolkit, e "it appears to be more difficult [...] to organize and modularize reactive programs" | p. 73 e 79 (versão publicada) | conferido |
-| Fischer, Majumdar e Millstein 2007 (`fischer2007`) | "the event-driven style severely complicates program maintenance and understanding, as it requires each logical flow of control to be fragmented across multiple independent callbacks"; ordem só na semântica formal ("nondeterministically selected", p. 138) | p. 134, conferida em 2026-10-04 na versão da ACM | conferido |
+| Fischer, Majumdar e Millstein 2007 (`fischer2007`) | "the event-driven style severely complicates program maintenance and understanding, as it requires each logical flow of control to be fragmented across multiple independent callbacks"; ordem só na semântica formal ("nondeterministically selected", p. 138) | p. 134, conferida em 04/10/2026 na versão da ACM | conferido |
 | Blackheath e Jones 2016, cap. 1 (`blackheath2016`) | "Listeners or callbacks—also called the observer pattern" (p. 7); "Unpredictable order", a primeira das "six plagues of listeners" (p. 8) | amostra oficial da Manning | conferido |
-| Edwards 2009 (`edwards2009`) | "The colloquial description is Callback Hell"; "An analysis [21] of Adobe's desktop applications indicated that event handling logic comprised a third of the code and contained half of the reported bugs" ([21] = Järvi et al. 2008) | p. 926, conferida em 2026-10-04 na versão da ACM | conferido |
+| Edwards 2009 (`edwards2009`) | "The colloquial description is Callback Hell"; "An analysis [21] of Adobe's desktop applications indicated that event handling logic comprised a third of the code and contained half of the reported bugs" ([21] = Järvi et al. 2008) | p. 926, conferida em 04/10/2026 na versão da ACM | conferido |
 | Maier, Rompf e Odersky 2010 (`maier2010`) | "the usual abstractions that are employed in event handling code are callbacks such as in the observer pattern" (p. 1); não diz ordem imprevisível, diz "control flow is inverted" (p. 2) | relatório técnico, 18 p. | conferido |
 | Gallaba, Mesbah e Beschastnikh 2015 (`gallaba2015`) | 138 programas JavaScript: "every 10th function definition takes a callback argument", "the majority of callbacks are nested", mais da metade assíncronos | p. 1 (resumo) | conferido |
 | Madsen, Lhoták e Tip 2017 (`madsen2017`) | Promises "enables programmers to chain asynchronous computations", mas "are complex and error-prone in their own right" | p. 86:1 (PACMPL, artigo 86) | conferido |
@@ -154,15 +154,15 @@ al. 2023 foi baixada pelo autor.
 | Fonte | O que diz | Onde | Leitura |
 |---|---|---|---|
 | Edwards 2009 | "a third of the code", "half of the reported bugs", "Adobe's desktop applications" | p. 926 | conferido |
-| Järvi et al. 2008 (`jarvi2008`) | "approximately one third of the code, and more than half of the reported defects" numa "large industrial code base", sem dizer Adobe nem ano; cita Parent (2006), coautor | p. 90 | conferido em sessão paralela (2026-10-01) |
+| Järvi et al. 2008 (`jarvi2008`) | "approximately one third of the code, and more than half of the reported defects" numa "large industrial code base", sem dizer Adobe nem ano; cita Parent (2006), coautor | p. 90 | conferido em sessão paralela (01/10/2026) |
 | Parent 2006 (`parent2006`) | Slides da palestra de abertura do LCSD '06: "1/3 of the code in Adobe's desktop applications is devoted to event handling logic"; "1/2 of the bugs reported during a product cycle exist in this code" | slide sem número | subagente |
 | Priesnitz e Schupp 2006 (`priesnitz2006`) | Anais do LCSD '06: só mencionam a palestra no prefácio, sem resumo | p. 1 | subagente |
 
-O dado da Adobe saiu da introdução em 2026-10-09, e Oney, Myers e Brandt
+O dado da Adobe saiu da introdução em 09/10/2026, e Oney, Myers e Brandt
 (2012, p. 229) entraram no lugar, com fonte revisada por pares
 (`texto/fontes/oney2012.org`). Até então o texto citava Edwards
 (2009, p. 926), que diz "Adobe", sem o ano (decisão do autor em
-2026-10-01). O "ciclo do produto" do texto antigo vinha dos slides de
+01/10/2026). O "ciclo do produto" do texto antigo vinha dos slides de
 Parent, que Edwards não reproduz.
 
 ### Outras fontes sobre eventos
@@ -179,7 +179,7 @@ Parent, que Edwards não reproduz.
 
 ## O inferno de *callbacks*
 
-Levantado em 2026-11-15, com cada trecho lido no PDF de `acervo/`, na
+Levantado em 15/11/2026, com cada trecho lido no PDF de `acervo/`, na
 página dada; a busca cobriu os 445 PDFs do acervo (`pdfgrep` por
 "callback hell", "pyramid of doom" e "asynchronous spaghetti").
 
@@ -231,7 +231,7 @@ rodapé diz "Nested callbacks and mixed concerns".
 | *Callbacks* registrados num laço | Alimadadi, Mesbah e Pattabiraman 2016 (`alimadadi2016`) | 1170 | os *callbacks* são aninhados "or are assigned in loops, which negatively impacts the readers' ability to follow the data and the control flow. This problem is know as the callback hell by developers [8]"; Leger et al. (2021, p. 957) acrescentam "potentially unexpected order of callback executions and unclear control flow" | no Listing 3 de Leger et al. (p. 957), o `forEach` sobre os capítulos dispara um `asyncRequest` por capítulo, e as imagens de um capítulo não podem trocar de ordem nem se misturar às de outro (Figura 1, p. 958) |
 | Mistura de interesses | Leger, Fukuda e Figueroa 2021 | 957 | "these (coupled) callback dependencies eventually end up tangling concerns in complex software. For example, bookButtonHandler now tangles the download and display concerns" | no mesmo tratador, o *callback* que recebe o livro ou um capítulo mostra o que recebeu e já pede o download seguinte |
 | Fluxo de controle partido em funções | Sperber e Schlegel 2025 (`sperber2025`) | 29 (p. 3 do PDF) | o acoplamento do MVC obriga a escrever os *callbacks* "in such a way that their arrangement in the code does not follow the actual sequence of events at run time, creating a style of programming colloquially known as callback hell" | sem exemplo de código no trecho |
-| Fluxo de controle partido em funções | Peelen 2016, dissertação de mestrado da Radboud (fora do `refs.bib`, em `acervo/candidatas/2026-11-13-diagramas-de-fluxos/`) | 6 | a continuação "disrupts the normal control such as loops and if/then statements and causes the program to be spread out over many functions. Loops can be generated but only by recursively calling the continuation function. Programmers often refer to this situation as 'callback hell'" | o laço vira a função de continuação que chama a si mesma; trecho lido em 2026-11-15, o resto da cópia não |
+| Fluxo de controle partido em funções | Peelen 2016, dissertação de mestrado da Radboud (fora do `refs.bib`, em `acervo/candidatas/2026-11-13-diagramas-de-fluxos/`) | 6 | a continuação "disrupts the normal control such as loops and if/then statements and causes the program to be spread out over many functions. Loops can be generated but only by recursively calling the continuation function. Programmers often refer to this situation as 'callback hell'" | o laço vira a função de continuação que chama a si mesma; trecho lido em 15/11/2026, o resto da cópia não |
 
 O erro fica ao lado do aninhamento, e não dentro do nome: o `try/catch`
 de quem dispara a operação assíncrona não pega o erro que aparece
@@ -328,13 +328,13 @@ uma forma que a lista acima não tenha.
 
 ## Coordenação, orquestração e estado nas fontes
 
-Levantados em 2026-10-11.
+Levantados em 11/10/2026.
 
 Conclusão: "coordenar" cobre, nas fontes de interface gráfica, tanto os
 eventos quanto o estado, e por isso serve de guarda-chuva; "orquestrar" é
 sempre sobre eventos; o estado tem dois nomes, "change propagation" ou
 "management of state changes" nos artigos de PR, e "state management" nos
-estudos sobre React, RxJS e Redux. Decisão do autor em 2026-10-11, para o
+estudos sobre React, RxJS e Redux. Decisão do autor em 11/10/2026, para o
 `GLOSSARY.md` depois da orientação: a exigência de coordenação é o
 guarda-chuva, com dois eixos, a orquestração de eventos e o gerenciamento
 de estado; "tratamento de eventos" não serve de eixo, porque é
@@ -363,9 +363,9 @@ Adya et al. como precedentes de fora.
 
 ### Moseley e Marks (2006)
 
-"Out of the Tar Pit" é um manuscrito de 2006-02-06 que acompanhou o
+"Out of the Tar Pit" é um manuscrito de 06/02/2006 que acompanhou o
 *workshop* "Functional Relational Programming" do BCS SPA 2006, sem
-revisão por pares. O argumento, conferido no PDF em 2026-10-14:
+revisão por pares. O argumento, conferido no PDF em 14/10/2026:
 
 | Página | Trecho | O que sustenta |
 |---|---|---|
@@ -411,11 +411,11 @@ Apresentar a distinção só por Moseley e Marks esconde que ela é de Brooks
 e que a novidade dos dois está na discordância. Num trabalho em
 português, citar os dois também ajuda o leitor: Brooks é conhecido no
 Brasil pela tradução de *O Mítico Homem-Mês*, e "Out of the Tar Pit"
-circula aqui quase só entre programadores. Na busca de 2026-10-14
+circula aqui quase só entre programadores. Na busca de 14/10/2026
 (títulos em português, "bala de prata" com Brooks, os repositórios da
 USP, UFRGS, UFSC, Unicamp, UFMG, PUC-Rio, SBC e BDTD, e os citantes no
 Semantic Scholar e no OpenAlex), a única fonte brasileira que cita o
-artigo foi um *post* de Vitor Lobo no DEV Community (2025-02-06).
+artigo foi um *post* de Vitor Lobo no DEV Community (06/02/2025).
 
 O título traduzido que conserva a alusão e o movimento do "out of" é
 "Saindo do poço de alcatrão", a escolha da tradução espanhola ("Saliendo
@@ -430,7 +430,7 @@ A cadeia, com a fonte de cada elo:
    código: "inherently difficult" (Myers, 1994, p. 73); em média, "48% of
    the code is devoted to the user interface portion" e 50% do tempo de
    implementação (Myers; Rosson, 1992, p. 195, CHI, `myers1992`,
-   conferido em 2026-10-14); um terço do código e mais da metade dos
+   conferido em 14/10/2026); um terço do código e mais da metade dos
    defeitos "were in code that coordinates event handling logic, widgets"
    (Järvi et al., 2008, p. 90).
 2. A interface tem estado, e ele determina a aparência e o comportamento
@@ -447,7 +447,7 @@ A cadeia, com a fonte de cada elo:
    p. 361), que liga o estado implícito à sequência dos comandos, a
    cadeia fica toda em fontes revisadas: estado implícito, sequência
    escrita pelo programador, complexidade acidental. Järvi et al. põem
-   os defeitos no código que coordena eventos. Conferido em 2026-10-15
+   os defeitos no código que coordena eventos. Conferido em 15/10/2026
    (`acervo/edwards2009-coherent-reaction.pdf`, p. 5 do PDF; a p. 1
    do PDF é a 925).
 
@@ -470,15 +470,15 @@ A cadeia, com a fonte de cada elo:
 
 ## Histórico
 
-Criada em 2026-10-14, como `docs/problema-lacuna-pergunta.md`, com o que
+Criada em 14/10/2026, como `docs/problema-lacuna-pergunta.md`, com o que
 estava nas seções 4 e 8 de `docs/fundamentacao.md` e com a busca de
-2026-10-14 sobre estado nas 211 fontes de `acervo/`. Em 2026-10-15,
+14/10/2026 sobre estado nas 211 fontes de `acervo/`. Em 15/10/2026,
 ganhou o nome de agora, a lacuna passou para
 `docs/trabalhos-relacionados-e-lacuna.md` e a seção "Coordenação,
 orquestração e estado nas fontes" veio de
-`docs/paradigma-modelo-e-notacao.md`. Em 2026-11-02, a abertura e a
+`docs/paradigma-modelo-e-notacao.md`. Em 02/11/2026, a abertura e a
 seção "*Callbacks*, eventos e *promises*" passaram a dizer que o texto
 não cita mais Blackheath e Jones (2016), que ficam como explicação
-coloquial. Em 2026-11-15, ganhou a seção "O inferno de *callbacks*",
+coloquial. Em 15/11/2026, ganhou a seção "O inferno de *callbacks*",
 com as formas do problema a partir da Figura 2 de Leger, Fukuda e
 Figueroa (2021, p. 965), como reserva para o capítulo 2.

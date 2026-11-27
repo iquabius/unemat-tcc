@@ -1,12 +1,12 @@
 # 0002. Cinco interfaces, três adaptadas do 7GUIs
 
-2026-11-09. Quem lê a tabela-síntese não separa a posição de um modelo
+09/11/2026. Quem lê a tabela-síntese não separa a posição de um modelo
 de programação da interface em que ela apareceu quando a exigência
 aparece numa interface só: a mesma exigência, lida em duas interfaces,
 pode dar ao mesmo modelo posições opostas, e numa só a discordância
-nunca aparece. No conjunto de sete interfaces de 2026-10-22, três tipos
+nunca aparece. No conjunto de sete interfaces de 22/10/2026, três tipos
 de exigência da primeira rodada ficavam numa interface só (O4, E3 e
-E6), e a análise tinha ≈ 325 páginas (conta de 2026-11-08,
+E6), e a análise tinha ≈ 325 páginas (conta de 08/11/2026,
 estimativa do agente).
 
 Critérios:
@@ -39,15 +39,15 @@ Cinco interfaces, três adaptadas do 7GUIs:
 
 A orquestração pesa no Login e no Placar ao Vivo; o gerenciamento de
 estado, na Reserva de Passagem e na Planilha; o Contador é a base
-(decisão do autor em 2026-11-09). Saem a Busca com Sugestões e o
+(decisão do autor em 09/11/2026). Saem a Busca com Sugestões e o
 Desenhador de Círculos, o *Circle Drawer* (§3.8, p. 40), o mais longo
 do conjunto: 708 linhas do módulo principal nas quatro tecnologias,
 não vazias, sem `import` e sem comentários, contra 482 da Planilha, a
-segunda, recontadas em 2026-11-09.
+segunda, recontadas em 09/11/2026.
 
 As exigências que só elas traziam passam às que ficam, e cada tipo da
 primeira rodada fica em duas interfaces (decisões do autor em
-2026-11-09):
+09/11/2026):
 
 - O4, a fonte de fora da interface: no Login, o "Sair" feito numa aba
   encerra a sessão das outras abas da mesma origem, pelo
@@ -69,20 +69,20 @@ primeira rodada fica em duas interfaces (decisões do autor em
   tempo, continua no Login e no Placar ao Vivo.
 
 As mudanças da segunda rodada são do ADR 0029; as que as formas da
-Busca e do Desenhador pedem nas que ficam, decididas em 2026-11-09 (a
+Busca e do Desenhador pedem nas que ficam, decididas em 09/11/2026 (a
 duração da viagem na Reserva de Passagem, nos dois sentidos com a
 volta, o salvamento em fila na Planilha, a reordenação da lista de
 contadores e o filtro dos jogos no Placar ao Vivo), estão nas notas da
 tarefa tcc-kbtu. As exigências de cada interface, por
 tipo e rodada, estão em `docs/exigencias-de-coordenacao.md`.
 
-Em vez de: as sete interfaces de 2026-10-22, com a Busca e o Desenhador
+Em vez de: as sete interfaces de 22/10/2026, com a Busca e o Desenhador
 de Círculos; quatro casos do 7GUIs se comparariam com Kiss, e a Busca
 respondia à sugestão dele de trocar um dos casos por um caso
 assíncrono (p. 77, nota 26), mas O4, E3 e E6 ficavam numa interface só
 (falha o quarto critério).
 Em vez de: tirar o Login e manter a Busca, ficando também cinco (a
-primeira resposta do autor em 2026-11-09); guardaria a espera de 300 ms
+primeira resposta do autor em 09/11/2026); guardaria a espera de 300 ms
 e o *combobox* pelo teclado, mas O2 ficaria numa interface só, e O4, E3,
 E4 e E6 iriam quase todos ao Placar ao Vivo, com o O4 na Reserva de
 Passagem por um precedente fraco (falha o quarto).
@@ -94,7 +94,7 @@ Em vez de: o 7GUIs inteiro, com o *Temperature Converter* (§3.4, p.
 21), o *Timer* (§3.6, p. 30), o *Crud* (§3.7, p. 34) e o *Circle
 Drawer* no lugar do Login e do Placar ao Vivo; tudo se compararia com
 Kiss, mas nenhum dos sete casos testa a assincronia, o próprio Kiss sugere trocar o *Timer* por um
-caso assíncrono (p. 77, nota 26), e no protótipo de 2026-10-12 a
+caso assíncrono (p. 77, nota 26), e no protótipo de 12/10/2026 a
 coordenação do *Timer* ficou abaixo da montagem da tela (falha o
 segundo).
 
@@ -119,10 +119,10 @@ Fontes: Kiss (2014, p. 17-21, 25, 30, 34, 40, 49, 54 e 77), conferido em
 `texto/fontes/berry2020.org`; Meijer (2012), em
 `texto/fontes/meijer2012.org`; Runeson e Höst (2009, p. 140); Oney,
 Myers e Brandt (2012, p. 235) e Satyanarayan et al. (2014, p. 674-675), lidos
-no PDF do acervo em 2026-11-09; o `BroadcastChannel` na MDN e no blog do
+no PDF do acervo em 09/11/2026; o `BroadcastChannel` na MDN e no blog do
 Chrome (`acervo/paginas-web/mdn2025-broadcast-channel.html` e
 `bidelman2016-broadcastchannel.html`); a senha mostrada no
 `@govbr-ds/core` 3.7.0 e na GOV.UK
 (`acervo/paginas-web/govbr2026-input-buttons.html` e
 `govuk2026-password-input.html`); o commit `77dac67e`, a decisão de
-2026-10-22; tarefas tcc-5y5g, tcc-j150, tcc-z6tg e tcc-kbtu.
+22/10/2026; tarefas tcc-5y5g, tcc-j150, tcc-z6tg e tcc-kbtu.

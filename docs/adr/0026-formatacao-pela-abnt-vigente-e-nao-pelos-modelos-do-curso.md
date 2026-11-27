@@ -1,13 +1,13 @@
 # 0026. A formatação pela ABNT vigente, e não pelos modelos do curso
 
-2026-11-04, revisto em 2026-11-16 no título, no nome do autor e no
+04/11/2026, revisto em 16/11/2026 no título, no nome do autor e no
 local das folhas pré-textuais. O autor, que formata o trabalho para a banca, tem do curso
 dois modelos de TCC II (`modelo-tcc2-unemat-estrutura.doc` e
 `modelo-tcc2-unemat-monografia-exemplo.docx`, em `acervo/normas/brasil/unemat/`) que
 divergem das normas ABNT listadas na página da disciplina. A Resolução
 030/2012-CONEPE, que pedia "na sua estrutura formal, os critérios
 técnicos estabelecidos na ABNT [...] vigente" (Art. 27, I) e sustentava
-esta decisão desde 2026-10-05, foi revogada pela Resolução
+esta decisão desde 05/10/2026, foi revogada pela Resolução
 047/2025-CONEPE, em vigor a partir do semestre 2026/2, que revoga também
 as "disposições em contrário" (Art. 33). A resolução revogadora não cita
 a ABNT nem o regimento do curso, não traz regra de transição e deixa os
@@ -66,7 +66,7 @@ longe dos modelos do curso, que põem as listas antes. A recusa depende
 da leitura do Art. 25, I, que o primeiro critério adota, e não de uma
 hierarquia entre as normas.
 Em vez de: o título e o subtítulo em 13 pt e em caixa alta nas três
-folhas, como até 2026-11-16, mais perto do regimento no tamanho e igual a
+folhas, como até 16/11/2026, mais perto do regimento no tamanho e igual a
 ele na caixa da folha de rosto; ao lado do cabeçalho em versalete da capa,
 o título ficava pequeno, e o autor quis as três folhas na forma da capa de
 Machado (2015), em que 16 pt em maiúsculas quebrariam o título em

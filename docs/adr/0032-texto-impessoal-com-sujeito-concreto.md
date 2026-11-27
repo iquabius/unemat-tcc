@@ -1,6 +1,6 @@
 # 0032. O texto impessoal, com sujeito concreto
 
-2026-10-13. O leitor do texto passava de uma pessoa gramatical a outra:
+13/10/2026. O leitor do texto passava de uma pessoa gramatical a outra:
 a introdução reescrita era impessoal, e o `texto/cases.org` herdado
 usava a primeira do plural ("usamos", "veremos"). O regimento do TCC e
 as resoluções 030/2012 e 055/2015 do CONEPE não tratam de pessoa

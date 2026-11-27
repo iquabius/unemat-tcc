@@ -1,6 +1,6 @@
 # 0044. ADRs enxutos, com o título no nome do arquivo
 
-2026-10-25. O orientador, que lê o corpo da release, e o autor ou um
+25/10/2026. O orientador, que lê o corpo da release, e o autor ou um
 agente, que voltam a `docs/adr/` semanas depois, leem títulos de várias
 linhas e dois nomes para o mesmo ADR: a nota de rodapé que o
 `bin/anotar-latexdiff.py` monta para cada ADR citado traz o título da
@@ -30,7 +30,7 @@ surpreendente sem contexto, com alternativa real), para a regra do
 `AGENTS.md`, o verbete do `GLOSSARY.md` ou o docstring que já dizia
 quase tudo dele, com o commit e o destino em
 `docs/processo/historico-dos-adrs.md` (decisões do autor em
-2026-10-25).
+25/10/2026).
 
 Em vez de: o título como frase afirmativa curta, escrita à parte do nome
 do arquivo; diria a decisão com o verbo, mas cada ADR continuaria com
@@ -50,4 +50,4 @@ raciocínio das alternativas, que fica só no git.
 
 Fontes: `tmp/pesquisas/2026-10-25-titulos-curtos-e-mensagem-da-tag.md`
 (fora do git), com as variações de cinco títulos avaliadas pelas DCs;
-o commit `48a60f68`, o corte de 2026-10-05.
+o commit `48a60f68`, o corte de 05/10/2026.

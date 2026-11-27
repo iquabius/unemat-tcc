@@ -1,6 +1,6 @@
 # 0024. Marcos v0.N nomeados pelo autor
 
-2026-10-25. O autor gerava à mão, entre hashes copiados do log, os
+25/10/2026. O autor gerava à mão, entre hashes copiados do log, os
 PDFs do latexdiff do texto: a única tag (`v0.1`) era de 2020, e o
 intervalo de uma entrega cobre dezenas de commits.
 
@@ -17,26 +17,26 @@ Critérios:
 Os marcos são nomeados pelo autor, em tags anotadas `v0.N`, com o nome
 na primeira linha da mensagem, o título da release. De `v0.2`
 (`38064254`, o último trabalho de 2020) a `v0.9` (`2a9d0b32`), as tags
-marcam os marcos passados (decisão do autor em 2026-10-04); depois, sai
+marcam os marcos passados (decisão do autor em 04/10/2026); depois, sai
 uma por marco que o autor nomeia, e não por fase, como a `v0.10`
-(`4a99f850`, decisão de 2026-10-25). `v1.0` é a versão depositada para
+(`4a99f850`, decisão de 25/10/2026). `v1.0` é a versão depositada para
 a banca. A tag leva a data do commit que marca. A release leva o PDF do
 texto, o do latexdiff desde o marco anterior e o mesmo só com o
 resumo, as páginas alteradas e a bibliografia, cortado pelo `qpdf`, que
 mantém os links. Até a banca aceitar, a capa diz "U Boneque" no lugar
 do ano, com a versão, o nome do marco e a data dele (decisão de
-2026-10-05). A mensagem e os comandos estão em
+05/10/2026). A mensagem e os comandos estão em
 `docs/processo/versoes.md`, e o corpo da release, no docstring do `bin/anotar-latexdiff.py`.
 
-Em vez de: um marco por fase fechada (decisão de 2026-10-04); casaria
-com as fases do roteiro, mas os três marcos pedidos em 2026-10-24 e
-2026-10-25 caem todos na Fase 1 (falha o primeiro critério; tcc-cv7c).
+Em vez de: um marco por fase fechada (decisão de 04/10/2026); casaria
+com as fases do roteiro, mas os três marcos pedidos em 24/10/2026 e
+25/10/2026 caem todos na Fase 1 (falha o primeiro critério; tcc-cv7c).
 Em vez de: nomes descritivos (`retomada`, `recorte`); leem-se sem
 consulta, mas sem ordem própria (falha o segundo).
 Em vez de: a data de criação da tag; as oito, da `v0.2` à `v0.9`,
-empatariam em 2026-10-04 (falha o terceiro).
+empatariam em 04/10/2026 (falha o terceiro).
 Em vez de: o Ghostscript (`-sPageList`), ou as páginas em PNG no corpo
-da release, como em 2026-10-05; o Ghostscript leva os links à
+da release, como em 05/10/2026; o Ghostscript leva os links à
 página errada, e as imagens não carregam no rascunho (falha o quarto).
 Em vez de: o ano de 2019 na capa, como estava; não pede nada no
 script, mas data como de 2019 uma versão de 2026 (falha o quinto).
@@ -48,5 +48,5 @@ contagem de palavras do `.tex` não bate com a do `metricas_texto.py`
 (na introdução da `v0.10`, −1.192 contra −1.377).
 
 Fontes: `readme.org`, seção "Gerar os PDFs de uma versão" (o `qpdf`
-contra o Ghostscript, testados em 2026-10-05); `qpdf` 12.4.1, do
+contra o Ghostscript, testados em 05/10/2026); `qpdf` 12.4.1, do
 zypper; tarefas tcc-8kw, tcc-6ah, tcc-3jd, tcc-cv7c e tcc-p4s0.

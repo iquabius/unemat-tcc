@@ -1,10 +1,10 @@
 # 0037. O Web Component cria as partes repetidas com createElement
 
-2026-10-22. A análise lê a diferença de montagem da tela entre o Web
+22/10/2026. A análise lê a diferença de montagem da tela entre o Web
 Component e o JSX, e, sem JSX nem *template*, no Web Component e no Web
 Component com *signals*, a montagem também pode se escrever passo a
 passo, como no Swing e no JavaFX em código: a forma escolhida decide
-essa diferença. Em 2026-10-15, as implementações misturavam três
+essa diferença. Em 15/10/2026, as implementações misturavam três
 (`createElement` na Busca, `insertRow` no Placar ao Vivo, HTML num
 texto no Quadro de tarefas).
 
@@ -22,21 +22,21 @@ com `createElement`, com o tratador no elemento criado (a regra está no
 `interfaces-graficas/AGENTS.md`). A atualização que o programador
 escreve, em nós guardados, é a mesma em qualquer forma de montar. É a
 forma dos programas reais que montam a tela no cliente: na amostra de
-2026-10-15, 12 de 19 coleções montadas no cliente, contra 3 por clone
+15/10/2026, 12 de 19 coleções montadas no cliente, contra 3 por clone
 de `<template>`, 1 por `insertRow` e 3 por HTML num texto, as três do
 Jellyfin (na busca de código do GitHub, 40.704 arquivos TypeScript com
 `createElement` sem `cloneNode`, contra 1.220 com `cloneNode` sem
 `createElement`, contagem que mede presença, e não forma); na de
-2026-10-21, de 15 repositórios, o `createElement` fica com o nó avulso
+21/10/2026, de 15 repositórios, o `createElement` fica com o nó avulso
 e as partes repetidas, e os *widgets* empacotados escrevem o esqueleto
-como HTML num texto. Decisão do autor em 2026-10-15, mantida em
-2026-10-22. As instruções de `interfaces-graficas/AGENTS.md` estendem a
+como HTML num texto. Decisão do autor em 15/10/2026, mantida em
+22/10/2026. As instruções de `interfaces-graficas/AGENTS.md` estendem a
 regra (ADR 0013): no Web Component com *signals*, o laço de
 `createElement` se refaz num efeito quando a coleção acompanha um
-*signal*, sem o `mapArray` (2026-10-23); no Lit, as partes repetidas
-saem de um `map` no *template* (2026-10-25).
+*signal*, sem o `mapArray` (23/10/2026); no Lit, as partes repetidas
+saem de um `map` no *template* (25/10/2026).
 
-Em vez de: manter a mistura de 2026-10-15 e declará-la, sem mexer no
+Em vez de: manter a mistura de 15/10/2026 e declará-la, sem mexer no
 código; menos trabalho, mas a análise leria três formas de montagem na
 mesma tecnologia (falha o segundo critério).
 Em vez de: a árvore inteira em `createElement`, familiar a quem vem do
@@ -70,6 +70,6 @@ escolha sai de duas amostras lidas, sem levantamento que classifique a
 forma.
 
 Fontes: `docs/plataformas/web.md`, seção "Como Web Components sem
-biblioteca montam a tela" (pesquisa de 2026-10-15);
+biblioteca montam a tela" (pesquisa de 15/10/2026);
 `tmp/pesquisas/2026-10-21-montagem-e-estilo/` (fora do git), com os
-links da amostra de 2026-10-21; tarefa tcc-53w.
+links da amostra de 21/10/2026; tarefa tcc-53w.

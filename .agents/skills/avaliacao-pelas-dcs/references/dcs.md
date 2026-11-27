@@ -73,7 +73,7 @@ da implementação, não o exemplo.
 O perfil de atividade nunca seleciona quais DCs ler: as 14 se percorrem
 em toda rodada, sem seleção prévia por perfil, porque a leitura
 dirigida deixaria sem resposta, na mudança, as DCs fora do perfil (ADR
-0017, decisão do autor de 2026-10-24). O perfil serve só à adequação à
+0017, decisão do autor de 24/10/2026). O perfil serve só à adequação à
 atividade, a segunda camada da síntese. A DC sem linha na tabela se lê
 com a mesma ficha e fica sem perfil publicado na adequação.
 
@@ -169,10 +169,10 @@ com a mesma ficha e fica sem perfil publicado na adequação.
   domínio, estilo e testes (ADR 0017; script da tcc-hlh7), e o trecho que
   concentra a diferença.
 - Balde: separe as linhas pelos quatro baldes; os protótipos de
-  2026-10-12 (`docs/metodo-da-avaliacao.md`, seção "*Benchmark* de
+  12/10/2026 (`docs/metodo-da-avaliacao.md`, seção "*Benchmark* de
   notação e requisitos da segunda rodada") as separaram em montagem da
   tela, coordenação e ligação, a divisão que o autor recusou em
-  2026-11-06 (ADR 0021).
+  06/11/2026 (ADR 0021).
 - Armadilhas: tomar terseza por virtude, "scanning becomes difficult"
   quando programas diferentes quase não diferem à vista (Green e Petre
   1996, p. 148); contar linhas que a formatação de 80 colunas criou.

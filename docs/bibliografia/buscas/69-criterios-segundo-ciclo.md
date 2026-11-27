@@ -1,4 +1,4 @@
-# Critérios da triagem (segunda rodada, tcc-n73z, 2026-10-02)
+# Critérios da triagem (segunda rodada, tcc-n73z, 02/10/2026)
 
 Contexto: TCC que compara três notações de coordenação para programar interfaces
 gráficas (imperativa com callbacks, declarativa por re-renderização como React,

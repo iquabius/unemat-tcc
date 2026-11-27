@@ -6,13 +6,13 @@ do WebSockets Standard da WHATWG) e os *Server-Sent Events* (a API
 que cada um atende de nascença nas exigências de coordenação do Placar
 ao Vivo, a única das cinco interfaces com conexão viva. Serviu à decisão
 do protocolo do Placar ao Vivo (tcc-jjzc; ADRs 0029 e 0031) e serve ao
-texto onde a diferença couber. Em 2026-10-31, a biblioteca do
+texto onde a diferença couber. Em 31/10/2026, a biblioteca do
 ecossistema foi aos trabalhos futuros, o Placar ao Vivo ficou no SSE em
 todas as rodadas (ADR 0029), e o ADR 0031 saiu
 (`docs/processo/historico-dos-adrs.md`); as citações dele abaixo valem
-para a decisão de 2026-10-25. Cada afirmação leva a fonte e a data em que foi lida.
+para a decisão de 25/10/2026. Cada afirmação leva a fonte e a data em que foi lida.
 
-**Conclusão (2026-10-24).** Os dois atendem "só servidor → cliente", a
+**Conclusão (24/10/2026).** Os dois atendem "só servidor → cliente", a
 inscrição e o cancelamento. A diferença que importa à coordenação é a
 reconexão: o `EventSource` reconecta sozinho, com o intervalo que o
 servidor envia em `retry:` e a retomada pelo `Last-Event-ID`, e o
@@ -26,22 +26,22 @@ quarta sem a reconexão para refatorar. O que o SSE não tem é o canal de
 volta: a frequência que o usuário escolhe iria por URL nova ou por
 requisição à parte.
 
-**Decisão (2026-10-25).** O autor escolheu o SSE na primeira e na
+**Decisão (25/10/2026).** O autor escolheu o SSE na primeira e na
 segunda rodada e o WebSocket só na vertente do ecossistema (ADRs 0029 e
 0031); a seção "Consequência para o delineamento" diz o que isso custa.
 
 ## Fontes e versões
 
-Lidas em 2026-10-24 por um subagente (WebFetch); os trechos marcados
+Lidas em 24/10/2026 por um subagente (WebFetch); os trechos marcados
 com "(conferido)" foram reconferidos pelo agente principal nas cópias
 em `acervo/paginas-web/` e `acervo/artigos/`.
 
 | Fonte | Versão | Cópia |
 |---|---|---|
 | Fette e Melnikov, RFC 6455, *The WebSocket Protocol*, IETF, dez. 2011 | texto oficial | `acervo/paginas-web/ietf2011-rfc6455.txt` |
-| WHATWG, HTML Standard, §9.2 *Server-sent events* | Living Standard, 2026-10-22 | `acervo/whatwg2026-sse.html` |
-| WHATWG, *WebSockets Standard* | Living Standard, 2026-10-19 | `acervo/paginas-web/whatwg2026-websockets.html` |
-| MDN, *EventSource*; *Using server-sent events*; *WebSocket*; *Writing WebSocket client applications* | modificadas em 2025-03-13, 2026-09-03, 2024-09-25 e 2025-11-22 | `acervo/paginas-web/mozilla2026-*.html` |
+| WHATWG, HTML Standard, §9.2 *Server-sent events* | Living Standard, 22/10/2026 | `acervo/whatwg2026-sse.html` |
+| WHATWG, *WebSockets Standard* | Living Standard, 19/10/2026 | `acervo/paginas-web/whatwg2026-websockets.html` |
+| MDN, *EventSource*; *Using server-sent events*; *WebSocket*; *Writing WebSocket client applications* | modificadas em 13/03/2025, 03/09/2026, 25/09/2024 e 22/11/2025 | `acervo/paginas-web/mozilla2026-*.html` |
 | Loreto et al., RFC 6202, *Known Issues and Best Practices for the Use of Long Polling and Streaming in Bidirectional HTTP*, IETF, abr. 2011 (informativo) | texto oficial | `acervo/paginas-web/ietf2011-rfc6202.txt` |
 | Murley, Ma, Mason, Bailey e Kharraz, *WebSocket Adoption and the Landscape of the Real-Time Web*, WWW '21, p. 1192-1203, DOI 10.1145/3442381.3450063 (CC BY 4.0) | PDF da página do autor | `acervo/artigos/murley2021-websocket-adoption.pdf`, sem chave no `refs.bib` |
 
@@ -108,11 +108,11 @@ para a plataforma.
 
 ## Consequência para o delineamento
 
-Decisão do autor de 2026-10-25 (ADRs 0029 e 0031): o Placar ao Vivo
+Decisão do autor de 25/10/2026 (ADRs 0029 e 0031): o Placar ao Vivo
 fala SSE na primeira e na segunda rodada, com a reconexão do navegador,
 e WebSocket só na vertente do ecossistema da terceira, cujas
 bibliotecas são as de WebSocket; o código passou ao `EventSource` em
-2026-10-28 (tcc-jjzc). O que esta nota diz das duas escolhas: com
+28/10/2026 (tcc-jjzc). O que esta nota diz das duas escolhas: com
 WebSocket, a reconexão da segunda rodada é código em todas as tecnologias, a
 biblioteca da terceira rodada tem o que trocar (a reconexão escrita
 pela da biblioteca, ADR 0031) e o Strategy do *backoff*, cogitado para
@@ -138,15 +138,15 @@ contra 806.489 do de WebSocket).
 
 ## Histórico
 
-Criada em 2026-10-24, na sessão de texto, a pedido do autor, para a
+Criada em 24/10/2026, na sessão de texto, a pedido do autor, para a
 decisão do protocolo do Placar ao Vivo (tcc-jjzc) e para o texto, onde
 a diferença couber (a fundamentação ou a análise do Placar). As cópias
 entraram no `acervo/` com a linha de procedência no mesmo passo.
 
-Em 2026-10-28, a seção "Consequência para o delineamento" ganhou a
-decisão de 2026-10-25 e a data em que o código a seguiu, e, depois da
+Em 28/10/2026, a seção "Consequência para o delineamento" ganhou a
+decisão de 25/10/2026 e a data em que o código a seguiu, e, depois da
 conclusão, entrou o parágrafo da decisão, que aponta para ela; a
 abertura passou a dizer que a nota serviu à decisão.
 
-Em 2026-11-10, a abertura passou às cinco interfaces do ADR 0002 de
-2026-11-09.
+Em 10/11/2026, a abertura passou às cinco interfaces do ADR 0002 de
+09/11/2026.

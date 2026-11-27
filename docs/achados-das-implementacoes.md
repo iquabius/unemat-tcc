@@ -5,7 +5,7 @@ commit, para entrar na análise em `texto/comparacao.org` (tarefa no `bd`). Cada
 item diz a que Dimensão Cognitiva (DC) parece servir, ou por que não
 serve a nenhuma; a classificação é provisória.
 
-## 2026-09-26, Android (commits `58277f3` a `274f7e9`)
+## 26/09/2026, Android (commits `58277f3` a `274f7e9`)
 
 - **Lista, o que cada notação exige** (nível de abstração, concisão): no
   Views, `RecyclerView`, um `Adapter` com `ViewHolder` e um *layout* por
@@ -49,7 +49,7 @@ serve a nenhuma; a classificação é provisória.
   os do ASCII, e o `trim()` do Kotlin apara `\u001C` a `\u001F` e não apara
   o `\uFEFF`). Teste `igualAoDaWeb` em `DominioTest.kt`, com `@Ignore`.
 
-## 2026-09-26, web (commit `b7ddafb`)
+## 26/09/2026, web (commit `b7ddafb`)
 
 - **`[hidden]` perde para `display: grid`** (propensão a erros): na Busca, o
   Web Component e o jQuery escondiam a `<ul>` vazia com o atributo `hidden`,
@@ -58,7 +58,7 @@ serve a nenhuma; a classificação é provisória.
   declarativas não renderizam a lista e não caem nisso. Correção:
   `[hidden] { display: none !important; }` no `estilo.css` da Busca.
 
-## 2026-09-26, Angular com *signals* (commits `2fc6a3a` a `ccc4db6`)
+## 26/09/2026, Angular com *signals* (commits `2fc6a3a` a `ccc4db6`)
 
 As cinco implementações espelham as do Solid (ADR 0013); cada item diz em
 que o Angular obrigou a escrever diferente.
@@ -116,7 +116,7 @@ que o Angular obrigou a escrever diferente.
   `debounced()` no `@angular/core`; as implementações usam `setTimeout`,
   como o Solid.
 
-## 2026-10-09, *desktop* em pré-análise (commits `0704352` a `04b5995`)
+## 09/10/2026, *desktop* em pré-análise (commits `0704352` a `04b5995`)
 
 Swing, JavaFX montado em código e JavaFX com FXML, no Formulário e na
 Lista; o *desktop* ainda não é plataforma do TCC
@@ -151,7 +151,7 @@ Lista; o *desktop* ainda não é plataforma do TCC
   `Tela` de teste passa o foco à raiz para que nenhum campo saia tocado
   sem a rotina pedir.
 
-## 2026-10-12, leitura do código para o redesenho das interfaces (commits `7abf5e1` e `19ab817`)
+## 12/10/2026, leitura do código para o redesenho das interfaces (commits `7abf5e1` e `19ab817`)
 
 Leitura de subagentes durante a revisão do *benchmark* de notação, sem
 teste que a confirme. As medidas dos protótipos estão em
@@ -171,9 +171,9 @@ requisitos da segunda rodada".
   `doAfterTextChanged` com `tocados` vazio, escondendo os erros que
   estavam à vista. Falta confirmar com `ActivityScenario.recreate()` e
   `StateRestorationTester`.
-- **A espera de 300 ms ficou na Busca da primeira rodada até 2026-10-17**
+- **A espera de 300 ms ficou na Busca da primeira rodada até 17/10/2026**
   (commits `e6b75d4` a `0c98a60`, que a tiraram): o ADR 0002
-  (2026-10-11) a tirou da primeira rodada para acrescentá-la na segunda
+  (11/10/2026) a tirou da primeira rodada para acrescentá-la na segunda
   rodada, mas o item 1 do `casos/busca-com-sugestoes/README.org` e as
   implementações ainda a têm (por exemplo,
   `casos/busca-com-sugestoes/react/src/main.tsx:29-58`, onde o estado
@@ -182,7 +182,7 @@ requisitos da segunda rodada".
   linha de base da primeira rodada e a saída do `git diff` da segunda
   rodada. No React, saíram com ela o `pedido` e o `useEffect`.
 
-## 2026-10-13, Quadro de tarefas na web (commits `39d85b9` e seguinte)
+## 13/10/2026, Quadro de tarefas na web (commits `39d85b9` e seguinte)
 
 - **O store do Solid altera no lugar o objeto que recebe** (dependências
   ocultas, propensão a erros): `createStore(carregarQuadro())` adota o
@@ -195,7 +195,7 @@ requisitos da segunda rodada".
   Solid diz que o argumento passa a ser do store. A correção ficou no
   domínio, que devolve um objeto novo a cada leitura.
 
-## 2026-10-17, Dados ao Vivo no Android (commits `4f44d7c` a `4335773` e seguinte)
+## 17/10/2026, Dados ao Vivo no Android (commits `4f44d7c` a `4335773` e seguinte)
 
 - **Em segundo plano, o Views fecha a inscrição e o Compose a mantém**
   (dependências ocultas, propensão a erros): no Views, a inscrição se
@@ -241,16 +241,16 @@ requisitos da segunda rodada".
   célula com `setTypeface`; no Web Component, o `classList.toggle` leva o
   fundo e o negrito pelo CSS, e no Compose o negrito é um parâmetro da
   `Linha`. É a forma mais comum em programas reais: numa busca no código
-  do GitHub em 2026-10-17, `isSelected`, `Typeface.BOLD` e
+  do GitHub em 17/10/2026, `isSelected`, `Typeface.BOLD` e
   `onBindViewHolder` aparecem juntos em 331 arquivos Kotlin, como no
   Thunderbird, no Signal e no app da Wikipedia; a subclasse de `TextView`
   que troca a fonte pelo estado, a primeira versão do ramo, quase não
   aparece; e o `setTextAppearance` entre dois estilos, que o `TabLayout`
-  do Material usa por dentro, é raro. Decisão do autor em 2026-10-17,
+  do Material usa por dentro, é raro. Decisão do autor em 17/10/2026,
   pela forma mais comum, contra a subclasse, que deixaria o código da
   tela igual ao do Web Component, com só a linha ativada.
 
-## 2026-10-17, *desktop* de volta à análise (commits `3e6606b` a `279f8ae`)
+## 17/10/2026, *desktop* de volta à análise (commits `3e6606b` a `279f8ae`)
 
 Swing e JavaFX, com a tela do JavaFX em código, no Formulário.
 
@@ -276,7 +276,7 @@ Swing e JavaFX, com a tela do JavaFX em código, no Formulário.
   *toolkit*, e o FlatLaf, na terceira rodada, a mantém com a chave dele
   (`JTextField.placeholderText`).
 
-## 2026-10-17, Login no Android (commits `edcbcf8` a `10fc5f6` e seguinte)
+## 17/10/2026, Login no Android (commits `edcbcf8` a `10fc5f6` e seguinte)
 
 - **O campo de senha** (montagem da tela, nível de abstração): no Views,
   é um atributo do layout, `android:inputType="textPassword"`, como o
@@ -285,7 +285,7 @@ Swing e JavaFX, com a tela do JavaFX em código, no Formulário.
   `visualTransformation = PasswordVisualTransformation()` e o teclado
   `KeyboardType.Password`, no parâmetro `senha` da `Entrada` do
   `Estilo.kt`. A documentação do Compose (*Configure text fields*,
-  página atualizada em 2026-10-16) recomenda os campos de estado
+  página atualizada em 16/10/2026) recomenda os campos de estado
   (`TextFieldState`) e, para senha, o `SecureTextField`, e o
   `PasswordVisualTransformation` sai obsoleto no Compose 1.13.0-alpha03,
   com os campos de `VisualTransformation`; no 1.12.1, o do BOM
@@ -322,15 +322,15 @@ Swing e JavaFX, com a tela do JavaFX em código, no Formulário.
   versionadas, só a `android-compose-inicial` do Formulário mudou, em
   pixels do texto desabilitado, sem diferença visível.
 
-## 2026-10-17, Busca no Android (commits `5e7b9c0` e `08673d6`, do ramo excluído)
+## 17/10/2026, Busca no Android (commits `5e7b9c0` e `08673d6`, do ramo excluído)
 
 A Busca no Views e no Compose ficou no ramo busca-no-android, que não
 foi mesclado: com o Android fora da análise (ADR 0001), o autor
-pediu em 2026-10-19 que o ramo fosse excluído. Eram dois commits,
+pediu em 19/10/2026 que o ramo fosse excluído. Eram dois commits,
 `5e7b9c0` ("Implementa a Busca com sugestões no Views") e `08673d6`
 ("Implementa a Busca com sugestões no Compose"), e o segundo trazia no
 `docs/achados-das-implementacoes.md` dele mais seis achados da Busca no
-Android. Este, registrado aqui em 2026-10-23, é o que a tarefa
+Android. Este, registrado aqui em 23/10/2026, é o que a tarefa
 dos trabalhos futuros cita como o que o Android muda em relação à web
 (tcc-dpci):
 
@@ -349,10 +349,10 @@ dos trabalhos futuros cita como o que o Android muda em relação à web
   `setText`, que muda o comportamento: colar de novo, num evento só, o
   termo de antes da escolha voltaria a buscar.
 
-## 2026-11-10, a seleção do jogo no Placar ao Vivo na web (a partir do commit "Seleciona o jogo no Placar ao Vivo do Web Component")
+## 10/11/2026, a seleção do jogo no Placar ao Vivo na web (a partir do commit "Seleciona o jogo no Placar ao Vivo do Web Component")
 
 Duas formas do MDN ficam recusadas em toda pasta que implementa a
-seleção, porque a especificação (notas de 2026-11-10 da tcc-n2nx) pede
+seleção, porque a especificação (notas de 10/11/2026 da tcc-n2nx) pede
 outra coisa; o `README.org` de cada pasta aponta para cá. Não servem a
 uma DC, porque os dois atributos são do HTML, e não da notação:
 

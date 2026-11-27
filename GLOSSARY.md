@@ -23,14 +23,14 @@ imperativo na orquestração e declarativo na propagação; o React com RxJS,
 declarativo nos dois (ADR 0021).
 _Avoid_: o imperativo por atualização manual, o declarativo por
 re-renderização e o declarativo por atualização granular (os nomes até
-2026-10-30: o adjetivo valia para a propagação só, e o Solid, declarativo
+30/10/2026: o adjetivo valia para a propagação só, e o Solid, declarativo
 nela, é imperativo na orquestração, Bahr, 2025, p. 25); "modelo" sozinho (o modelo de computação, o de execução de uma
 tecnologia e o de componente são outros); notação para o que se compara;
 paradigma; abordagem; estilo; arquitetura (MVC e MVU organizam a
 aplicação); reativo fino, reativo granular ("reativo" só nomeia termos das
 fontes revisadas por pares e das dissertações, como a PR); notação de
-coordenação e notação da estrutura da tela (os dois eixos de 2026-10-03);
-imperativo com *callbacks* (nome até 2026-10-14: designava o mecanismo do
+coordenação e notação da estrutura da tela (os dois eixos de 03/10/2026);
+imperativo com *callbacks* (nome até 14/10/2026: designava o mecanismo do
 evento, que o React também usa, Sperber e Schlegel, 2025); imperativo
 sozinho (lê-se como o paradigma)
 
@@ -98,23 +98,23 @@ disposição como termo à parte
 Uma das cinco interfaces gráficas especificadas que todas as implementações
 seguem: Contador, Reserva de Passagem, Login com Quarentena, Placar ao
 Vivo e Planilha (ADR 0002; o conversor de moedas saiu da análise em
-2026-10-22, e a Busca com Sugestões e o Desenhador de Círculos, em
-2026-11-09). O nome leva maiúscula em cada palavra, menos no artigo e na
-preposição (decisão do autor em 2026-10-31), e, onde "a interface"
+22/10/2026, e a Busca com Sugestões e o Desenhador de Círculos, em
+09/11/2026). O nome leva maiúscula em cada palavra, menos no artigo e na
+preposição (decisão do autor em 31/10/2026), e, onde "a interface"
 puder ser qualquer interface gráfica, leva o nome ("a interface da
 Reserva de Passagem") ou o número ("as cinco interfaces") (decisão do
-autor em 2026-10-14).
+autor em 14/10/2026).
 _Avoid_: "a interface" para o domínio (fica no plural ou com "gráfica":
-"programar interfaces gráficas", decisão do autor em 2026-10-14);
+"programar interfaces gráficas", decisão do autor em 14/10/2026);
 "planilha" em minúscula para a interface (em minúscula, é a planilha
 eletrônica em geral, "o modelo da planilha eletrônica", decisão do
-autor em 2026-10-24); tarefa (o termo do 7GUIs e de Sim et al., 2003, até 2026-10-14:
+autor em 24/10/2026); tarefa (o termo do 7GUIs e de Sim et al., 2003, até 14/10/2026:
 colide com a tarefa do bd e com a *task* das DCs, o que se faz com a
 notação, que no trabalho seria cada mudança da segunda rodada, Blackwell
 e Green, 2003, p. 107);
-Circle Drawer (o nome do 7GUIs, usado até 2026-10-31; o nome traduzido,
+Circle Drawer (o nome do 7GUIs, usado até 31/10/2026; o nome traduzido,
 como os das outras interfaces, por decisão do autor);
-a maiúscula só na primeira palavra do nome (até 2026-10-31);
+a maiúscula só na primeira palavra do nome (até 31/10/2026);
 caso e estudo de caso (o estudo de caso é um método que o trabalho não
 adota, embora Kiss, 2014, chame cada item de *case study*); problema (o de
 Erdweg et al., 2015, e de Nanz et al., 2013: colide com o problema de
@@ -122,13 +122,13 @@ usabilidade e o de pesquisa, e pede "solução" no lugar de implementação);
 programa; exemplo; cenário; interface em texto corrido para o tipo da POO
 (escreve-se a palavra-chave em código: o tipo `Reserva`, declarado com
 `interface`); interface para a API; Formulário e Dados ao Vivo para a
-Reserva de Passagem e o Placar ao Vivo (nomes até 2026-10-19:
+Reserva de Passagem e o Placar ao Vivo (nomes até 19/10/2026:
 "Formulário" colide com a biblioteca de formulário, e "Dados ao Vivo"
 não diz que dados são); conversor de câmbio para o conversor de moedas
-(até 2026-10-19: vinha do título da tarefa do bd, e não de uma decisão;
+(até 19/10/2026: vinha do título da tarefa do bd, e não de uma decisão;
 "conversor de moedas" é o nome comum da ferramenta e o *currency
 converter* de Kiss, 2014, p. 21, nota 10); planilha do orçamento para a
-Planilha (até 2026-10-19: o orçamento do mês é o tema dela, e não o
+Planilha (até 19/10/2026: o orçamento do mês é o tema dela, e não o
 nome)
 
 ***Benchmark* de notação**:
@@ -137,11 +137,11 @@ avaliadas pelas DCs: o *notational benchmark* de Kiss (2014, p. 114), na
 definição de *benchmark* de Sim, Easterbrook e Holt (2003, p. 76), em que
 as interfaces são a amostra de tarefas (*task sample*) e a avaliação é a
 medida de desempenho, qualitativa e feita por uma pessoa (decisão do
-autor em 2026-10-14; o rótulo do método está em
+autor em 14/10/2026; o rótulo do método está em
 `docs/metodo-da-avaliacao.md`). O todo é "o *benchmark* de notação"; na
 primeira menção do texto, o conjunto vem antes e o nome depois, como
 aposto: "um conjunto de interfaces, um *benchmark* de notação" (decisão
-do autor em 2026-11-03).
+do autor em 03/11/2026).
 _Avoid_: *benchmark* de código; *benchmark* para uma interface só;
 *benchmark* sozinho onde o leitor possa entender medida objetiva de
 desempenho (Tichy, 2014); *benchmark* de notações; conjunto de
@@ -151,7 +151,7 @@ sozinho, que se lê também como as implementações do núcleo
 **Interface base**:
 A Reserva de Passagem, o *Flight Booker* adaptado, a interface de que o
 trabalho parte (ADR 0002).
-_Avoid_: interface principal; tarefa base (até 2026-10-14); caso base
+_Avoid_: interface principal; tarefa base (até 14/10/2026); caso base
 
 **Delineamento**:
 O planejamento da pesquisa, com as formas de controle das variáveis
@@ -207,13 +207,13 @@ vários eventos do ponteiro (ADR 0002). É a perspectiva da programação,
 enquanto o que a interface deve fazer é o requisito, e cada interface
 tem uma proporção própria dos dois eixos, como a aplicação real que ela
 reproduz.
-_Avoid_: problema de coordenação (até 2026-10-14: "problema" fica para o
+_Avoid_: problema de coordenação (até 14/10/2026: "problema" fica para o
 de usabilidade e o de pesquisa); requisito de coordenação (confunde-se com
 o requisito de combinação de fluxos de eventos); padrão de interface; tratamento de eventos
 (é o vocabulário do imperativo, e mediria os modelos de programação com
-a régua de um); tempo de vida (até 2026-10-16: "ciclo de vida" é o
+a régua de um); tempo de vida (até 16/10/2026: "ciclo de vida" é o
 termo das documentações do Android e do React em português); assinatura e
-assinar, para o *subscribe* (até 2026-10-16: "assinatura" se lê como
+assinar, para o *subscribe* (até 16/10/2026: "assinatura" se lê como
 mensalidade de serviço, e a documentação do React em português diz
 "inscrição" e "inscrever")
 
@@ -223,17 +223,17 @@ várias fontes, como os das teclas digitadas e os das requisições de rede:
 a espera depois da última tecla, o cancelamento, a ordem das respostas
 (Banken, Meijer e Gousios, 2018, p. 753 e 758; Garnock-Jones, 2017,
 p. 224-225; Meijer, 2012, p. 67 e 72; Meyerovich et al., 2009, p. 1, 4, 5 e 8).
-_Avoid_: combinação de eventos (o nome até 2026-11-12; no processamento
+_Avoid_: combinação de eventos (o nome até 12/11/2026; no processamento
 de eventos complexos, é a formação de um evento complexo a partir de
 eventos primitivos ou complexos, Espírito Santo, 2015, p. 7);
-orquestração de eventos (o nome até 2026-10-30, quando
+orquestração de eventos (o nome até 30/10/2026, quando
 orquestração passou a nomear o eixo do modelo de programação: a
 exigência é o que a interface pede, e a orquestração, como o código o
 escreve); coordenação de eventos (coordenar cobre também o estado,
 Edwards, 2009); em curso, para a requisição ou a tentativa que espera
-resposta (até 2026-10-16: "em andamento" é a forma das telas
+resposta (até 16/10/2026: "em andamento" é a forma das telas
 brasileiras); combinar no tempo, para o verbo da definição (até
-2026-11-12: "juntar" segue o merge de Banken, Meijer e Gousios, 2018,
+12/11/2026: "juntar" segue o merge de Banken, Meijer e Gousios, 2018,
 p. 753, e o mergeE de Meyerovich et al., 2009, p. 4, e não repete o
 nome do termo); combinadores, para o eixo (são a forma de escrever das
 bibliotecas de fluxos, Mogk, 2015, e servem aos dois eixos: o
@@ -264,16 +264,16 @@ segunda, um modo por passo, até o declarativo nos dois eixos, e cada
 coluna nova faz a mudança comparada na notação dela (ADRs 0029 e 0050).
 _Avoid_: o rótulo da pergunta para a rodada, em qualquer lugar (os
 rótulos ficam para as perguntas, e o ordinal, para as rodadas);
-vertente (até 2026-10-30, a refatoração da terceira rodada para
+vertente (até 30/10/2026, a refatoração da terceira rodada para
 a biblioteca do ecossistema, que foi aos trabalhos futuros); fase (é do
 roteiro); iteração (é do *snowballing*); rodada para
 a passada da revisão do texto ou o ciclo de busca da revisão
-bibliográfica (até 2026-10-26, "rodada de corte", "rodada sobre o diff" e
+bibliográfica (até 26/10/2026, "rodada de corte", "rodada sobre o diff" e
 "rodada de busca", que davam à palavra três sentidos, dois deles no PDF);
 "a rodada da P1", "a rodada da P2" e P2 e P3 para as rodadas (até
-2026-10-13, quando as subperguntas passaram a P1.1 e P1.2 e "a rodada da
+13/10/2026, quando as subperguntas passaram a P1.1 e P1.2 e "a rodada da
 P1" ficou ambígua com a avaliação inteira); R1, R2 e R3 (rótulos de
-2026-10-13, desfeitos no mesmo dia)
+13/10/2026, desfeitos no mesmo dia)
 
 **Ciclo de busca**:
 Cada vez que a revisão bibliográfica busca, faz a triagem e segue o
@@ -281,7 +281,7 @@ Cada vez que a revisão bibliográfica busca, faz a triagem e segue o
 primeiro, o segundo e o terceiro ciclo. Dentro do ciclo, cada passo do
 *snowballing* é uma iteração (Wohlin, 2014), e cada pesquisa numa base é
 uma consulta.
-_Avoid_: rodada (é da avaliação; "rodada de busca" até 2026-10-26); busca
+_Avoid_: rodada (é da avaliação; "rodada de busca" até 26/10/2026); busca
 para o ciclo inteiro (as buscas por palavras-chave e pela lacuna ficam
 dentro dele); etapa (é o título do apêndice da revisão e a coluna das tabelas
 dele)
@@ -293,16 +293,16 @@ a segunda passada da checagem adversarial, a de cada revisão do ramo.
 A passada do LaTeX (do LuaLaTeX, do pdflatex) é outra coisa, o termo
 corrente do LaTeX: cada execução do motor sobre o `.tex`, das que o
 latexmk repete enquanto os auxiliares mudam; o motor se nomeia na
-primeira menção (decisão do autor de 2026-11-19).
+primeira menção (decisão do autor de 19/11/2026).
 _Avoid_: rodada (é da avaliação; "rodada de corte", "rodada sobre o
-diff" e as rodadas da revisão do ramo até 2026-10-26); revisão sozinha
+diff" e as rodadas da revisão do ramo até 26/10/2026); revisão sozinha
 (serve também à bibliográfica e à do ramo)
 
 **Revisão humana**:
 A leitura em que o autor confere se o que os agentes de IA escreveram ou
 corrigiram se sustenta na fonte citada, antes da aprovação; a checagem de
 fatos automática a guia, apontando os trechos a ler com mais cuidado
-(decisão do autor em 2026-11-01). O texto se lê no `git diff`, no Magit
+(decisão do autor em 01/11/2026). O texto se lê no `git diff`, no Magit
 ou no Cursor, no PDF do `latexdiff`, no Evince, ou impresso; o meio não
 muda o que se confere.
 _Avoid_: revisão manual ("manual" qualifica a escrita, como na
@@ -315,7 +315,7 @@ autor escreveu, ou pediu ao agente que editasse, e ainda não passou pela
 passada sobre o `git diff` nem pelo aprovo dele (ADR 0023). O HEAD é o texto
 aprovado; a parte que o autor escreveu, posta no índice antes das
 correções do agente, é a versão do autor.
-_Avoid_: rascunho (o nome até 2026-11-01, herdado dos arquivos de
+_Avoid_: rascunho (o nome até 01/11/2026, herdado dos arquivos de
 sessão do agente em `tmp/`, sugere texto que o agente redige); texto não
 revisado (a passada sobre o `git diff` não basta, falta o aprovo do autor);
 texto do autor (o agente também edita o `.org`, a pedido do autor)
@@ -334,15 +334,15 @@ do verbete que entra ou sai inteiro, quando ele tem o `text` e o
 muda sem marca, como o resto de um verbete, a classe, os
 estilos e as imagens, estão no `readme.org`, seção "Acompanhar o
 latexdiff ao vivo".
-_Avoid_: diff ao vivo (o nome até 2026-11-07: "diff" fica para o `git
+_Avoid_: diff ao vivo (o nome até 07/11/2026: "diff" fica para o `git
 diff`, o formato `.diff` e o nome do `latexdiff`)
 
 **Pedido**:
 O texto com que uma sessão abre outra ou chama um subagente: o que
 fazer, onde, o que já se sabe e o que a sessão aberta commita e quando
-(`AGENTS.md`, seção "Commits"; decisão do autor em 2026-11-08).
-_Avoid_: brief e briefing (estrangeirismos; "brief" até 2026-11-08);
-instruções (o nome nas skills de 2026-11-02 a 2026-11-08, que esbarra
+(`AGENTS.md`, seção "Commits"; decisão do autor em 08/11/2026).
+_Avoid_: brief e briefing (estrangeirismos; "brief" até 08/11/2026);
+instruções (o nome nas skills de 02/11/2026 a 08/11/2026, que esbarra
 em "instruções para agentes", o `AGENTS.md`)
 
 **Função pura**:
@@ -440,7 +440,7 @@ pura, e por acumulação, o estado definido sobre o fluxo de eventos, sem
 _Avoid_: alteração para o eixo (a alteração de estado é o que a
 orquestração produz); combinação de fluxos de eventos (é o eixo da
 exigência de coordenação, que se chamou orquestração de eventos até
-2026-10-30 e combinação de eventos até 2026-11-12)
+30/10/2026 e combinação de eventos até 12/11/2026)
 
 **Funcionalidade**:
 O que a segunda rodada acrescenta a uma interface e muda o que o
@@ -455,9 +455,9 @@ tela); requisito não funcional para a acessibilidade
 O que a segunda rodada acrescenta a uma interface e deixa as cenas
 iguais, mudando como se combinam fluxos de eventos de várias fontes, como a
 espera de 300 ms do filtro dos jogos no Placar ao Vivo.
-_Avoid_: requisito de orquestração (o nome até 2026-10-30: a orquestração
+_Avoid_: requisito de orquestração (o nome até 30/10/2026: a orquestração
 é o modo de escrever, e o requisito é o que a interface pede); requisito
-de combinação de eventos (o nome até 2026-11-12, com o do eixo);
+de combinação de eventos (o nome até 12/11/2026, com o do eixo);
 requisito não funcional (a mudança é de comportamento)
 
 **Limpeza ao sair da tela**:
@@ -480,7 +480,7 @@ pela rota do hash, para o teste conferir a limpeza ao sair da tela. A
 interface montada nela é a ilha, no sentido da arquitetura de ilhas, e
 cada implementação só traz o gancho de montagem, o par montar e desmontar
 no idioma da tecnologia (ADR 0043).
-_Avoid_: esqueleto (nome da tarefa até 2026-10-24: sugere um visual, que
+_Avoid_: esqueleto (nome da tarefa até 24/10/2026: sugere um visual, que
 a página não tem); roteador como nome do módulo (o hash é o mecanismo, e
 não o papel); desmontar para a limpeza (é "sair da tela")
 
@@ -501,7 +501,7 @@ O ambiente em que a interface roda e cujas APIs uma tecnologia usa. A
 análise fica na web, em TypeScript; o Android e o desktop ficam para os
 trabalhos futuros (ADR 0001).
 _Avoid_: plataforma para o *framework*; replicação para o Android (nome de
-2026-09-26, trocado em 2026-10-09); porte para o domínio de outra
+26/09/2026, trocado em 09/10/2026); porte para o domínio de outra
 plataforma (é o domínio dela, na linguagem dela)
 
 **Tecnologia**:
@@ -510,7 +510,7 @@ plataforma e as bibliotecas em que se escreve um dos eixos do modelo de
 programação, tomadas juntas, como o Web Component (só a plataforma) e o
 React, e fora da web, as Views, o Compose, o Swing e o JavaFX; a
 biblioteca de um passo não a troca, e o React com RxJS é o React, e o Web
-Component com Effect, o Web Component (decisão do autor em 2026-11-04).
+Component com Effect, o Web Component (decisão do autor em 04/11/2026).
 Em cada uma, um ou mais modelos de programação se escrevem numa notação
 própria, e a implementação se nomeia então também pelo modo ("o React com
 `useReducer`", a orquestração por mensagem sem biblioteca a mais); a
@@ -519,13 +519,13 @@ ou plataforma, e o texto usa essas categorias só para descrevê-la.
 _Avoid_: biblioteca, *framework* ou *toolkit* como nome genérico (o
 React se diz "library", o Solid, "framework", e o *framework* do React é
 o Next.js, *full-stack*); *stack* e pilha (anglicismo; pilha é a
-estrutura de dados); "impõe um modelo de programação" (até 2026-10-30)
-e "torna possível um modelo de programação" (até 2026-11-04), porque
+estrutura de dados); "impõe um modelo de programação" (até 30/10/2026)
+e "torna possível um modelo de programação" (até 04/11/2026), porque
 quem o torna possível é o modelo de computação;
 variante
 (as do Android são tecnologias como as da web); tecnologia nativa (no
 Android, nativa é a interface do sistema, e as duas são); Effection
-(trocado pelo Effect em 2026-11-06)
+(trocado pelo Effect em 06/11/2026)
 
 **Categoria**:
 A classe em que se põe uma tecnologia por um critério. O trabalho usa dois
@@ -573,7 +573,7 @@ solução (pede "problema" para a interface)
 Uma interface numa coluna, com um conjunto das mudanças da segunda
 rodada: um nó do grafo das versões da interface, nomeado pela coluna e
 por esse conjunto, como "o React em {reconexão, bolão}" (decisões do
-autor em 2026-11-08). Cada versão é uma pasta, com o teste dela, e cada
+autor em 08/11/2026). Cada versão é uma pasta, com o teste dela, e cada
 comparação sai do `git diff --no-index` entre duas versões (ADR 0050).
 _Avoid_: número de versão (v1.0, v2.1: a versão em {filtro}, feita
 sobre o código da primeira rodada, fica fora da linha, e o corte
@@ -589,9 +589,9 @@ passo muda no máximo um modo de um eixo do modelo de programação (ADR
 `interfaces-graficas/<interface>/nucleo/`, são as que a análise pelas
 DCs lê, e as de `reserva/`, a pasta opcional ao lado, quando houver,
 ficam de fora (ADR 0025).
-_Avoid_: cadeia de pares (o desenho até 2026-10-30, com cinco
+_Avoid_: cadeia de pares (o desenho até 30/10/2026, com cinco
 tecnologias em fila); conjunto analisado para as implementações do
-núcleo (o nome até 2026-11-03, que não dizia conjunto de quê);
+núcleo (o nome até 03/11/2026, que não dizia conjunto de quê);
 recorte da análise (o recorte é o da pesquisa, ADR 0014); escopo;
 amostra (a amostra de tarefas são as interfaces do *benchmark* de
 notação)
@@ -605,9 +605,9 @@ orquestração, por atribuição, por mensagem e por acumulação, e lê se a
 diferença num eixo depende do modo no outro; a escada, os passos
 seguidos num eixo só.
 _Avoid_: par para o passo do núcleo (o par é o de duas tecnologias da
-cadeia de pares, até 2026-10-30); vertente (a refatoração para a
-biblioteca do ecossistema, até 2026-10-30); espelho (o lado do quadrado
-nos esboços de 2026-10-29 e 2026-10-30)
+cadeia de pares, até 30/10/2026); vertente (a refatoração para a
+biblioteca do ecossistema, até 30/10/2026); espelho (o lado do quadrado
+nos esboços de 29/10/2026 e 30/10/2026)
 
 **Código autoral**:
 O código que o autor escreveu à mão no CodeSandbox, em *sandboxes* como
@@ -630,7 +630,7 @@ ninguém (a *business logic* de Karagkasidis, 2008, é o domínio aqui)
 **Teste de conformidade**:
 As verificações da especificação de uma interface, executadas contra cada
 implementação; cada item é uma verificação, com o nome de um cenário.
-_Avoid_: rotina (o nome até 2026-10-11); roteiro e roteiro de teste (o
+_Avoid_: rotina (o nome até 11/10/2026); roteiro e roteiro de teste (o
 roteiro é o plano de trabalho)
 
 **Especificação**:
@@ -673,7 +673,7 @@ fica igual; e a mudança comparada, a última da segunda rodada no Login
 e no Placar ao Vivo (a quarentena e o filtro dos jogos),
 feita também sobre o código da primeira rodada e em cada coluna nova da
 terceira, em que a viscosidade se lê (ADR 0050; o nome, decisão do autor
-em 2026-11-09).
+em 09/11/2026).
 _Avoid_: alteração (é a do estado; o Git, o VS Code e o GitHub em
 português chamam assim o que entra num commit, e o trabalho diz commit);
 modificação (a atividade das DCs); acréscimo (não cobre a refatoração da
@@ -683,10 +683,10 @@ mudança para o que se escreve numa tecnologia (é a versão nova dela); mudanç
 diferença entre rodadas. O estranho não é o substantivo, e sim o que o cerca: "onze mudanças,
 acrescentadas uma por commit" (mudança acrescentada), que virou "feitas";
 "os nomes da mudança entre rodadas", que virou "o que acontece com a
-diferença de uma rodada a outra" (2026-10-13); última mudança e mudança
+diferença de uma rodada a outra" (13/10/2026); última mudança e mudança
 medida para a mudança comparada (a primeira diz a posição na ordem, e
-não o papel; a segunda sugere número; os nomes até 2026-11-09); a volta
-de X e a mudança refeita (os nomes de trabalho até 2026-11-08, quando a
+não o papel; a segunda sugere número; os nomes até 09/11/2026); a volta
+de X e a mudança refeita (os nomes de trabalho até 08/11/2026, quando a
 mudança ainda se tirava do código refatorado antes de se refazer)
 
 **Delta spec**:
@@ -704,7 +704,7 @@ para as verificações de uma interface (teste de conformidade)
 Um ponto do texto que o autor nomeia para mostrar, numerado como `v0.N`,
 com o nome, a data e os PDFs dele (ADR 0024). No git, cada marco é uma tag
 anotada; a palavra `tag` fica para os comandos e para o objeto do git.
-_Avoid_: tag para o marco na prosa (até 2026-11-05); etiqueta; marca (é a
+_Avoid_: tag para o marco na prosa (até 05/11/2026); etiqueta; marca (é a
 da revisão do ramo); fase (é do roteiro, e uma fase pode ter vários marcos)
 
 **Cena**:
@@ -737,7 +737,7 @@ inclusive a *affordance* e o *signifier* de Norman, fica fora do
 trabalho, como em Kiss (2014, p. 5).
 _Avoid_: usabilidade sozinha onde o leitor possa entender a da tela;
 ergonomia; o quanto ela facilita, sem a atividade (a definição até
-2026-11-07)
+07/11/2026)
 
 **Avaliação**:
 O ato de aplicar as DCs ao código das implementações, feito pelo autor,
@@ -751,7 +751,7 @@ objetivo e na análise.
 _Avoid_: juízo; análise (a seção que compara os modelos de programação);
 avaliação para o que ela encontra (posição); avaliar no lugar de
 comparar (ADR 0014); *feature analysis* e triagem de Kitchenham (1996),
-que saíram em 2026-10-08
+que saíram em 08/10/2026
 
 **Posição**:
 Onde um modelo de programação fica numa DC, pela notação de cada
@@ -765,9 +765,9 @@ anulada, invertida ou surgida; na terceira, a posição se compara com a
 da coluna de que o passo parte, e a diferença, entre os lados do quadrado
 com a mesma orquestração (ADR 0017).
 _Avoid_: melhorar e piorar para subir e descer (nenhuma dimensão é boa ou
-má em si); conclusão (o termo até 2026-10-14; fica para o uso comum e para o
+má em si); conclusão (o termo até 14/10/2026; fica para o uso comum e para o
 capítulo); veredito e juízo (dizem qual é melhor); aumenta e diminui para
-a posição (rótulos até 2026-10-14); resultado (nome do capítulo 4);
+a posição (rótulos até 14/10/2026); resultado (nome do capítulo 4);
 interação para o que acontece com a diferença entre rodadas (termo da
 estatística, que o trabalho não testa); mudança entre rodadas para o que
 acontece com a diferença (a mudança entre rodadas é cada funcionalidade e
@@ -785,7 +785,7 @@ O que a posição de um modelo de programação numa DC facilita ou dificulta
 numa atividade dita, a procura, a compreensão ou a modificação, pelo perfil
 dela ou pelo critério declarado da primeira rodada; diz-se por DC, sem
 saldo entre DCs, e fica à parte da tabela-síntese (decisão do autor em
-2026-11-07). Vem da pergunta fundamental das DCs, se as atividades
+07/11/2026). Vem da pergunta fundamental das DCs, se as atividades
 pretendidas são "adequately supported" pela estrutura da notação
 (Blackwell e Green, 2003, p. 112), e do confronto dos perfis (p. 118).
 _Avoid_: ajuste à atividade (traduz o *fit* do ajuste cognitivo e se lê
@@ -799,7 +799,7 @@ conceitos são a matéria-prima das abstrações (Van Roy e Haridi, 2004, p.
 xviii), e o trabalho distingue dois níveis: os conceitos que o TypeScript
 oferece, os mesmos em todas as tecnologias, e a parte deles que cada
 modelo de programação usa, com as abstrações que as bibliotecas
-constroem sobre ela (decisão do autor de 2026-11-14).
+constroem sobre ela (decisão do autor de 14/11/2026).
 _Avoid_: conceito para tema da revisão (tema) ou para recurso de uma
 tecnologia, como a reconciliação do React ou o *signal* (abstração)
 
@@ -812,7 +812,7 @@ abstração sem sintaxe própria, escrito como chamada de função (Van Roy e
 Haridi, 2004); o trabalho o lê como uma abstração de dados com estado
 nomeado, como o objeto de Van Roy (2009, p. 30), e não como um conceito
 da linguagem, embora Salvaneschi et al. (2017) o chamem de "language
-concept" (decisão do autor de 2026-11-14).
+concept" (decisão do autor de 14/11/2026).
 _Avoid_: conceito (o elemento primitivo de que se compõem os paradigmas);
 recurso; abstração para o modelo de programação
 
@@ -902,8 +902,8 @@ operadores de coleção, como filtrar e transformar, aplicam-se a ela
 p. 753; Leger, Fukuda e Figueroa, 2021, p. 962; Meyerovich et al., 2009,
 p. 4; Salvaneschi et al., 2017, p. 1126).
 _Avoid_: *stream* sem tradução; fluxo de dados (é a computação guiada
-pelos valores, não o valor); empurrar e empurrados (até 2026-10-16:
-decalque de *push*); mandar e mandados (de 2026-10-16 a 2026-11-10:
+pelos valores, não o valor); empurrar e empurrados (até 16/10/2026:
+decalque de *push*); mandar e mandados (de 16/10/2026 a 10/11/2026:
 informal, e "mandar" também é ordenar; a fonte envia)
 
 **Composição de funções**:
@@ -931,5 +931,5 @@ entenda a comunicação entre processos do CSP (Van Roy e Haridi, 2004)
 **Tarefa do bd**:
 Um item de trabalho no Beads (`bd`); não é decisão (ADR) nem achado para a
 análise.
-_Avoid_: tarefa para a interface (o nome até 2026-10-14); item do bd
+_Avoid_: tarefa para a interface (o nome até 14/10/2026); item do bd
 serve de sinônimo

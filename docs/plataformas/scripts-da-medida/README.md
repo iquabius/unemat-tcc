@@ -2,8 +2,8 @@
 
 Referência. Aqui se refaz ou se confere a medida do uso das candidatas
 a forma de cada vertente da terceira rodada: o código, e o registro das
-consultas e as tabelas que as notas copiaram, de 2026-10-25 e de
-2026-11-08. A medida serviu à tarefa tcc-l7qe. As conclusões estão em
+consultas e as tabelas que as notas copiaram, de 25/10/2026 e de
+08/11/2026. A medida serviu à tarefa tcc-l7qe. As conclusões estão em
 `docs/plataformas/medida-das-bibliotecas.md`, em
 `bibliotecas-de-formulario.md` e em
 `bibliotecas-de-inscricao-e-reconexao.md`.
@@ -12,7 +12,7 @@ Cada medida tem uma pasta com a data dela: o `consultas.tsv`, o
 `tabelas.md` e, fora do git, as respostas brutas em `dados/`. As APIs
 devolvem os números do dia da consulta: rodar de novo dá outros
 números, e o que prova os de uma data são o `consultas.tsv` e o
-`tabelas.md` dela. As respostas brutas de 2026-10-25 (257 MB) estão em
+`tabelas.md` dela. As respostas brutas de 25/10/2026 (257 MB) estão em
 `tmp/pesquisas/2026-10-25-medida-das-bibliotecas/dados/` do checkout
 principal; com um link para lá em `2026-10-25/dados`, o `analisar.py
 --data 2026-10-25` refaz o `tabelas.md` daquela data igual, salvo
@@ -50,7 +50,7 @@ python3 -m unittest discover -s docs/plataformas/scripts-da-medida
   git).
 - `analisar.py`: lê `<data>/dados/` e imprime as tabelas.
 - `test_medida.py`: os testes sem rede; um deles confere que as janelas
-  de 2026-10-25 saem do `--data` iguais às que estavam fixas no código.
+  de 25/10/2026 saem do `--data` iguais às que estavam fixas no código.
 
 O `consultas.tsv` tem uma linha por consulta: a data-hora UTC, o eixo, a
 URL (ou o comando do `buscar_literatura.py`), o arquivo gravado, relativo
@@ -65,20 +65,20 @@ URL (ou o comando do `buscar_literatura.py`), o arquivo gravado, relativo
   voltaram 429, 500 ou 403, e o `trends` direto voltou 429.
 - `2026-11-08/`: 1.488 linhas no registro, com as tentativas de novo e
   os eixos `devto`, `so`, `surveys2` e `plataforma` rodados duas vezes
-  (a segunda já com as consultas que em 2026-10-25 foram à mão); janela
-  nova de 2026-10-09 a 2026-11-07. Das consultas sem 200 na última
+  (a segunda já com as consultas que em 25/10/2026 foram à mão); janela
+  nova de 09/10/2026 a 07/11/2026. Das consultas sem 200 na última
   tentativa, a da API GraphQL da Devographics voltou 400 (502 em
-  2026-10-25), e as outras, 404 (`cdn`, `repos`, `ecosystems` e
+  25/10/2026), e as outras, 404 (`cdn`, `repos`, `ecosystems` e
   `plataforma`); os resultados das pesquisas vêm do `page-data.json`,
   nas duas medidas.
 
 ## De onde vem cada pasta de `dados/`
 
-As datas da tabela são as da medida de 2026-10-25.
+As datas da tabela são as da medida de 25/10/2026.
 
 | Pasta | Fonte | Consulta |
 |---|---|---|
-| `npm/` | api.npmjs.org | `downloads/range/<ini>:<fim>/<pacote>` nas janelas `nova` (2026-09-25 a 2026-10-24), `adr` (2026-09-12 a 2026-10-11) e `limpa` (2026-07-27 a 2026-08-25); `versions/<pacote>/last-week` |
+| `npm/` | api.npmjs.org | `downloads/range/<ini>:<fim>/<pacote>` nas janelas `nova` (25/09/2026 a 24/10/2026), `adr` (12/09/2026 a 11/10/2026) e `limpa` (27/07/2026 a 25/08/2026); `versions/<pacote>/last-week` |
 | `registry/` | registry.npmjs.org | `/<pacote>`: versões, datas, `deprecated`, repositório |
 | `ecosystems/` | packages.ecosyste.ms | `/api/v1/registries/npmjs.org/packages/<pacote>` e `/dependent_packages?per_page=100&sort=downloads&order=desc` |
 | `repos/` | repos.ecosyste.ms | `/api/v1/usage/npm/<pacote>` e `/dependencies?per_page=100&page=N`, até 3 páginas |
@@ -101,7 +101,7 @@ Os commits que levaram às notas o que saiu destes dados:
 
 - 767edb55 ("Mede as candidatas das vertentes por eixos além dos
   downloads"): a nota `medida-das-bibliotecas.md` e as seções de
-  2026-10-25 das duas notas do ecossistema, pelos eixos do
+  25/10/2026 das duas notas do ecossistema, pelos eixos do
   `coletar.py`;
 - 3abef708 ("Mede as candidatas pela busca de código do GitHub e pelo
   Trends"): a subseção "Busca de código e Google Trends" das três
@@ -117,5 +117,5 @@ Os commits que levaram às notas o que saiu destes dados:
 
 As tarefas: a medida serviu à decisão das vertentes da terceira rodada
 (tcc-l7qe) e à escolha do protocolo do Placar ao Vivo (tcc-jjzc). Em
-2026-10-31, as vertentes foram aos trabalhos futuros (ADR 0029), e a
+31/10/2026, as vertentes foram aos trabalhos futuros (ADR 0029), e a
 nota fica como a medida que a conclusão cita.

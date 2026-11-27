@@ -7,7 +7,7 @@ comparação se mostra no texto. Os trechos de outras fontes sobre a
 viscosidade e as rodadas estão em `docs/metodo-da-avaliacao.md`, seção
 "Rodadas e crescimento do código".
 
-**Conclusão.** Em 2026-11-10, o delineamento compara as implementações de
+**Conclusão.** Em 10/11/2026, o delineamento compara as implementações de
 duas formas, que respondem a perguntas diferentes, e o que as separa é o que
 fica fixo:
 
@@ -31,7 +31,7 @@ primeira ação deixou falsos.
 Na terceira rodada, a viscosidade se lê pelo ADR 0050: cada coluna nova faz, na
 notação dela, a mudança comparada, a última da segunda rodada, e a saída do
 `git diff` dela se compara com a da mesma mudança na coluna de origem, com o
-registro da ordem ao lado. Em 2026-11-08, `texto/comparacao.org:637-641`, que
+registro da ordem ao lado. Em 08/11/2026, `texto/comparacao.org:637-641`, que
 estende à terceira rodada o `git diff` de cada mudança, ainda é de antes do ADR
 0050.
 
@@ -40,7 +40,7 @@ e nenhum trecho aqui dá posição a um modelo de programação. Os pares foram
 escolhidos para ficar longe da leitura: um passo que o núcleo não lê, uma
 refatoração fora das 12 mudanças, numa interface e numa tecnologia que saíram
 da análise, e um passo que não existe no repositório. O histórico guarda também
-a retirada da espera de 300 ms da Busca, o inverso da espera que, em 2026-11-09,
+a retirada da espera de 300 ms da Busca, o inverso da espera que, em 09/11/2026,
 passou ao filtro dos jogos do Placar ao Vivo, uma das 12 mudanças (ADR 0050); ela
 fica de fora, porque anteciparia a leitura da segunda rodada.
 
@@ -94,7 +94,7 @@ aproximação e deixam para trabalho futuro a relação com o esforço cognitivo
 ## Como cada comparação se mostra no texto
 
 A forma segue o que cada comparação fixa (decisão do autor em
-2026-11-08):
+08/11/2026):
 
 - a **comparação com a mesma mudança** mostra cada lado pela saída do
   `git diff`, com o `+`, o `−` e as cores: o antes e o depois são o mesmo
@@ -108,7 +108,7 @@ A forma segue o que cada comparação fixa (decisão do autor em
   quem recebe o evento e altera o estado, e o caminho do estado à tela.
 
 No grafo de uma interface, cada nó é uma versão, nomeada pela coluna e
-pelo conjunto de mudanças que ela tem (decisões do autor em 2026-11-08,
+pelo conjunto de mudanças que ela tem (decisões do autor em 08/11/2026,
 `GLOSSARY.md`), e a regra se lê nas arestas: a mudança, em linha cheia, vai
 pela saída do `git diff`; a refatoração, tracejada, e todo par de
 colunas, lado a lado. O grafo do Placar ao Vivo abaixo segue o ADR 0050,
@@ -145,8 +145,8 @@ quebra das linhas e a numeração das listagens lado a lado ficam na tarefa
 
 Um par real, fora do que o núcleo lê: o ADR 0013 registra que o passo do
 imperativo ao granular com a mesma montagem fica sem leitura, e o Web Component
-com *signals* ficou em `fora/` até sair do repositório, em 2026-11-11, por
-decisão do autor de 2026-11-10. O par se
+com *signals* ficou em `fora/` até sair do repositório, em 11/11/2026, por
+decisão do autor de 10/11/2026. O par se
 lê no último commit que o tem, d578d298:
 
 ```sh
@@ -155,7 +155,7 @@ git diff \
   d578d298:interfaces-graficas/contador/fora/web-component-signals/src/main.ts
 ```
 
-Saída em 2026-11-06, sem os comentários, que viram `⋮`:
+Saída em 06/11/2026, sem os comentários, que viram `⋮`:
 
 ```diff
 +import { createEffect, createRoot, createSignal } from "solid-js";
@@ -221,9 +221,9 @@ B, e não o que custa mudar B (leitura nossa).
 
 ## Com a mesma mudança: o termo da Busca no Solid e no Angular
 
-Um par real, fora das 12 mudanças. O commit 1cb5200e, de 2026-10-17, faz o mesmo
+Um par real, fora das 12 mudanças. O commit 1cb5200e, de 17/10/2026, faz o mesmo
 em duas implementações da Busca: a função `buscar()` passa a receber o termo já
-sem os espaços das pontas. Em 2026-11-10, o Solid está em
+sem os espaços das pontas. Em 10/11/2026, o Solid está em
 `interfaces-graficas/busca-com-sugestoes/nucleo/solid/src/main.tsx:43` e `:86`,
 que sai do repositório com a Busca (ADR 0002), e o Angular com *signals* saiu
 no commit 836c6115.
@@ -343,7 +343,7 @@ Esta saída **não existe no repositório**. A terceira rodada ainda não tem c�
 e o Contador não entra nela (ADR 0029). O exemplo parte de
 `interfaces-graficas/contador/nucleo/react/src/main.tsx:1-16` e se escreveu à
 parte, para mostrar a forma do passo do React ao React com `useReducer`; passou
-no `tsc` estrito numa cópia temporária em 2026-11-06, sem rodar na tela nem no
+no `tsc` estrito numa cópia temporária em 06/11/2026, sem rodar na tela nem no
 teste.
 
 ```diff
@@ -377,7 +377,7 @@ da terceira rodada (ADR 0029), e os dois lados estão em notações diferentes: 
 uma comparação com o mesmo comportamento, com a mesma objeção feita ao Contador
 sobre o objetivo escrito na notação de destino.
 
-O redesenho de 2026-11-06 traz a exceção. Dois lances se repetem nas duas
+O redesenho de 06/11/2026 traz a exceção. Dois lances se repetem nas duas
 escadas, de atribuição a mensagem e de mensagem a acumulação, no React e no Solid
 (ADR 0029). É a mesma refatoração em duas origens, e por isso uma comparação com
 a mesma mudança: as duas saídas podem se comparar à maneira de Green e Petre. O
@@ -445,7 +445,7 @@ leitura de cada implementação.
 
 ## O que cada fonte sustenta
 
-Lidas nas páginas citadas em 2026-11-06. Página impressa, salvo onde se diz PDF.
+Lidas nas páginas citadas em 06/11/2026. Página impressa, salvo onde se diz PDF.
 
 | Fonte | O que sustenta | Onde | Estado |
 |---|---|---|---|
@@ -462,7 +462,7 @@ Lidas nas páginas citadas em 2026-11-06. Página impressa, salvo onde se diz PD
 | Roast e Siddiqi 1996 | um objetivo perturba outro; a ordem, sem a ótima | p. 5 | conferido |
 | Roast e Siddiqi 1996 | a definição não se aplica como está; a contagem 3, 13 e 9; os objetivos sobre as convenções do programa | p. 7 | conferido |
 | Roast e Siddiqi 1996 | as perturbações; cenários individuais; nesses exemplos, as duas viscosidades não se correlacionam | p. 8-9 | conferido |
-| Kölling e McKay 2016 (sem entrada) | renomear um objeto ou um método como viscosidade de efeito dominó; a função de refatoração dos ambientes maiores | p. 12:15 | conferido na versão publicada em 2026-11-07 |
+| Kölling e McKay 2016 (sem entrada) | renomear um objeto ou um método como viscosidade de efeito dominó; a função de refatoração dos ambientes maiores | p. 12:15 | conferido na versão publicada em 07/11/2026 |
 | Kruchten, McNutt e McGuffin 2023 (sem entrada) | a viscosidade como distância entre especificações da mesma notação, por compressão | PDF p. 5 | conferido |
 | Kruchten, McNutt e McGuffin 2023 | a medida é aproximação, e a relação com o esforço cognitivo fica para trabalho futuro | PDF p. 9 | conferido |
 
@@ -486,17 +486,17 @@ Cuidados:
   sem a paginação da revista (a versão publicada:
   https://ieeexplore.ieee.org/document/10294197, não lida, cuja compra o
   agente oferece ao autor antes de o artigo entrar numa frase de
-  `texto/*.org`, a pedido dele em 2026-11-06); notações de
+  `texto/*.org`, a pedido dele em 06/11/2026); notações de
   visualização, sem interface gráfica. Eles atribuem a Pu e Kay a ligação entre a
   viscosidade e a distância de edição (PDF p. 3), e Pu e Kay não se leram.
-- **"Mudança".** O termo geral (decisão do autor em 2026-11-06): um objetivo que
+- **"Mudança".** O termo geral (decisão do autor em 06/11/2026): um objetivo que
   começa falso e termina verdadeiro, no código ou na especificação; o commit é o
   que cada tecnologia escreve para cumpri-lo. Os casos têm nome: a mudança entre
   rodadas, as 12 da segunda; a mudança dentro de uma rodada; a mudança no OpenSpec,
   que é a entre rodadas e a interface nova; e a refatoração, em que o comportamento
   fica igual. As 12 mudanças e as 12 refatorações não têm a mesma unidade: as
   mudanças são objetivos, feitos em cada tecnologia, e as refatorações são 6 passos
-  em 2 interfaces. Em 2026-11-06, o verbete
+  em 2 interfaces. Em 06/11/2026, o verbete
   do `GLOSSARY.md` ainda abre pela mudança do OpenSpec.
 - **A refatoração como mudança.** Roast e Siddiqi não a tratam. O apoio é indireto:
   a modificação pode mudar a estrutura sem conteúdo novo (Green e Blackwell 1998,
@@ -507,19 +507,19 @@ Cuidados:
   nossa.
 - **Os nomes.** Nenhuma fonte lida separa as duas comparações por esses nomes, que
   são deste trabalho. "Diff" fica só para o comando `git diff`, o formato
-  `.diff` e o nome do `latexdiff` (decisões do autor em 2026-11-06 e
-  2026-11-07).
+  `.diff` e o nome do `latexdiff` (decisões do autor em 06/11/2026 e
+  07/11/2026).
 
 ## Histórico
 
-Escrita em 2026-11-06, a partir do achado Q3 de
+Escrita em 06/11/2026, a partir do achado Q3 de
 `tmp/revisao/2026-11-05-cadeia-da-pesquisa/analise-e-conclusao.md` e do fichamento
 de Roast e Siddiqi em
 `tmp/revisao/2026-11-05-elos-da-cadeia/fichamento-roast-bhardwaz-courtney.md`,
 ambos fora do git.
 
-Em 2026-11-10, a nota passou às cinco interfaces do ADR 0002 e às rodadas
-do ADR 0029 de 2026-11-10: 12 mudanças na segunda rodada e 12 refatorações
+Em 10/11/2026, a nota passou às cinco interfaces do ADR 0002 e às rodadas
+do ADR 0029 de 10/11/2026: 12 mudanças na segunda rodada e 12 refatorações
 na terceira, em duas interfaces, e o grafo das versões, da Busca ao Placar
 ao Vivo, com o filtro dos jogos como a mudança comparada (ADR 0050). O par
 do termo da Busca fica como ilustração.

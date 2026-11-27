@@ -1,14 +1,14 @@
 # 0039. A procedência das cópias numa tabela versionada no acervo
 
-2026-11-06. O autor, que em 2026-10-15 decidiu imprimir "Disponível em"
+06/11/2026. O autor, que em 15/10/2026 decidiu imprimir "Disponível em"
 e "Acesso em" em toda referência lida online, não sabia de onde vinham
-as cópias do acervo (ADR 0038): em 2026-10-17, dos 276 PDFs, 177 sem
+as cópias do acervo (ADR 0038): em 17/10/2026, dos 276 PDFs, 177 sem
 chave, o link estava às vezes numa `annotation` do `refs.bib`, numa nota
 de `docs/`, na matriz de fontes (em 6 dos 69 arquivos) ou só na conversa
 que baixou o arquivo. As cópias completas da NBR 14724:2024 que o autor
 achou são exemplares de uso exclusivo de outras instituições, e o link
 delas na tabela divulgaria esses exemplares no repositório público. Em
-2026-11-06, a regra de uma linha por arquivo não valia na prática, com 122
+06/11/2026, a regra de uma linha por arquivo não valia na prática, com 122
 `.txt` sem linha e 11 com ela, e nada conferia a tabela contra as cópias.
 
 Critérios:
@@ -66,9 +66,9 @@ Em vez de: registrar só a cópia que não veio da publicação; nada se
 repetiria, mas a falta da linha não distinguiria "veio da publicação" de
 "ninguém registrou" (falha o terceiro).
 Em vez de: uma linha também para o texto extraído aqui, a letra de "uma
-linha por arquivo" até 2026-11-06; a regra não teria exceção, mas a linha
+linha por arquivo" até 06/11/2026; a regra não teria exceção, mas a linha
 só repetiria o link do PDF (falha o primeiro).
-Em vez de: a tabela sem conferência, como até 2026-11-06; não haveria o
+Em vez de: a tabela sem conferência, como até 06/11/2026; não haveria o
 que manter, mas a linha de uma cópia que não existe e a cópia sem linha
 passariam em silêncio, e a falta do registro não se distinguiria (falha o
 terceiro).

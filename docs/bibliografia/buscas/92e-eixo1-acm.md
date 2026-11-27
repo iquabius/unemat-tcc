@@ -1,4 +1,4 @@
-# Busca direta na ACM DL, 2026-11-05
+# Busca direta na ACM DL, 05/11/2026
 
 Feita no Chrome do autor (Ungoogled Chromium, extensão Claude in Chrome), com o login
 dele, uma consulta por vez na mesma aba, a pedido dele. A busca é no campo "All" e no

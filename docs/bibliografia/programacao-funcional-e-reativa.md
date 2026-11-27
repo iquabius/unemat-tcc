@@ -6,7 +6,7 @@ complementares do primeiro ciclo da busca, o contraponto de Zampetti et
 al. (2025) às vantagens da PF, os trechos sobre a PR que saíram da
 introdução e o vocabulário de composição e de canal.
 
-**Conclusão.** Em 2026-10-15, dos complementares só `lee2025`,
+**Conclusão.** Em 15/10/2026, dos complementares só `lee2025`,
 `berry2020` e `salvaneschi2016` estão no `refs.bib`; os outros ficam
 aqui até o texto citá-los. Zampetti et al. (2025), fora do `refs.bib`,
 é o contraponto às vantagens da PF: em Python, as mudanças em
@@ -22,7 +22,7 @@ daqui, de Bainomugisha et al. (2013) e Salvaneschi et al. (2017), são
 
 ## Fontes complementares
 
-Em 2026-10-10, `lee2025`, `berry2020` e `salvaneschi2016` estão no
+Em 10/10/2026, `lee2025`, `berry2020` e `salvaneschi2016` estão no
 `refs.bib`; as demais, fora. A tese de Lima (2024), que também entrou, e
 o UAX estão em `docs/trabalhos-relacionados-e-lacuna.md`, seção
 "Zimmerle e Gama 2025 e a tese de Lima 2024".
@@ -40,11 +40,11 @@ o UAX estão em `docs/trabalhos-relacionados-e-lacuna.md`, seção
 | KÖHLER, M.; SALVANESCHI, G. Automated refactoring to reactive programming. ASE 2019. DOI 10.1109/ASE.2019.00082 | Cita "important industrial adoption" da ReactiveX | Adoção da PR |
 | OEYEN, B.; DE KOSTER, J.; DE MEUTER, W. Reactive programming without functions. *The Art, Science, and Engineering of Programming*, v. 8, 2024. DOI 10.22152/programming-journal.org/2024/8/11 | Do grupo de `bainomugisha2013` (VUB) | Seção de PR |
 | FOWLER, S. Model-View-Update-Communicate: session types meet the Elm Architecture. ECOOP 2020. DOI 10.4230/LIPIcs.ECOOP.2020.14 | Formaliza o MVU, que substituiu os *signals* no Elm | Elm pós-2016 |
-| ZAMPETTI, F. et al. The downside of functional constructs: a quantitative and qualitative analysis of their fix-inducing effects. *Empirical Software Engineering*, v. 30, n. 1, art. 9, 2025 (online em 2024-10-22). DOI 10.1007/s10664-024-10568-z | Contraponto às vantagens da PF; lido em 2026-10-03 (seção "Zampetti et al. 2025") | "Porque PF é relevante" |
+| ZAMPETTI, F. et al. The downside of functional constructs: a quantitative and qualitative analysis of their fix-inducing effects. *Empirical Software Engineering*, v. 30, n. 1, art. 9, 2025 (online em 22/10/2024). DOI 10.1007/s10664-024-10568-z | Contraponto às vantagens da PF; lido em 03/10/2026 (seção "Zampetti et al. 2025") | "Porque PF é relevante" |
 | CHARLAK; BRZEZIŃSKI; KOZIEŁ. Comparative analysis of reactive programming and Java virtual threads. 2026. DOI 10.35784/jcsi.9409 | Único achado sobre PR no servidor; trata de desempenho | Justifica deixar o servidor fora (ADR 0001) |
 
 Sobre Jetpack Compose só apareceu literatura sem revisão por pares em
-2026-09-25 (uma dissertação de mestrado de Helsinki, 2024; um artigo no
+25/09/2026 (uma dissertação de mestrado de Helsinki, 2024; um artigo no
 IJSREM, 2025).
 
 O que mudou de 2016 a 2026 na literatura revisada por pares, verificado
@@ -64,8 +64,8 @@ Fora do `refs.bib`.
 ZAMPETTI, F.; ZID, C.; ANTONIOL, G.; DI PENTA, M. The downside of
 functional constructs: a quantitative and qualitative analysis of their
 fix-inducing effects. *Empirical Software Engineering*, v. 30, n. 1, art.
-9, 2025 (online em 2024-10-22). DOI 10.1007/s10664-024-10568-z. Lidos em
-2026-10-03 o resumo, as RQs, o delineamento, os resultados, as ameaças e
+9, 2025 (online em 22/10/2024). DOI 10.1007/s10664-024-10568-z. Lidos em
+03/10/2026 o resumo, as RQs, o delineamento, os resultados, as ameaças e
 as implicações, na versão do editor (43 p., "Page N of 43" igual à
 página do PDF). Só Python; JavaScript e TypeScript só aparecem numa
 tabela de trabalhos relacionados (p. 35). Mede commits que induzem
@@ -99,11 +99,11 @@ para a análise.
 | Bainomugisha et al. 2013 | "Reactive programming is essentially about embedding the spreadsheet-like model in programming languages" | p. 2 | conferido | planilhas (usado na introdução) |
 | Bainomugisha et al. 2013 | "FRP allows programmers to express reactive programs in a declarative style" | p. 13 | conferido | PFR declarativa |
 | Salvaneschi et al. 2017 (`salvaneschi2017`) | *signals*: "a language concept for expressing functional dependencies among values in a declarative way" | p. 1126 (p. 2 da cópia) | conferido | PR declarativa; *signals* |
-| Salvaneschi et al. 2014 (`salvaneschi2014`) | "the traditional object-oriented style with the Observer design pattern" | p. 564 (resumo; a cópia não traz número) | conferido | saiu da introdução em 2026-10-03 |
+| Salvaneschi et al. 2014 (`salvaneschi2014`) | "the traditional object-oriented style with the Observer design pattern" | p. 564 (resumo; a cópia não traz número) | conferido | saiu da introdução em 03/10/2026 |
 
 ## Vocabulário de composição e de canal
 
-Em 2026-11-04, a varredura lexical de `acervo/`, sem leitura integral,
+Em 04/11/2026, a varredura lexical de `acervo/`, sem leitura integral,
 não achou "function piping": o conceito se chama
 "function composition", e "pipe" e "piping" giram em torno do RxJS. Em
 português, a escrita é "composição de funções", o verbo é "compor", e
@@ -126,7 +126,7 @@ corrompida, de modo que a busca não vale para os três.
 "Piping" tem sete ocorrências nos PDFs: quatro nas duas teses acima e
 três em Erdweg et al. (2015), sobre tubulações físicas.
 
-Na web, em 2026-11-04, "encadeamento" é tradução corrente do `pipe`:
+Na web, em 04/11/2026, "encadeamento" é tradução corrente do `pipe`:
 "operador de encadeamento" no
 [tutorial de Debastiani](https://vanderleidebastiani.github.io/tutoriais/Processamento_de_dados_usando_dplyr.html),
 sobre o `%>%` do R, e "canalização" ou "encadeamento" no
@@ -161,8 +161,8 @@ de entrada, como a de Bahr e a de Disch et al.
 
 ## Histórico
 
-Criada em 2026-10-15 com as seções 3 e 5 de `docs/fundamentacao.md` e,
+Criada em 15/10/2026 com as seções 3 e 5 de `docs/fundamentacao.md` e,
 da seção 4, os trechos de Bainomugisha et al. e de Salvaneschi et al. A
 fundamentação veio de `docs/literatura.md` (índice até `ff620ad`) em
-2026-10-10. Em 2026-10-16, foi para `docs/bibliografia/`, com as outras
+10/10/2026. Em 16/10/2026, foi para `docs/bibliografia/`, com as outras
 notas de fontes de apoio.

@@ -67,8 +67,8 @@ Fixadas antes da leitura; não mudam depois de ver o código.
 ## guia.md
 
 Uma seção por DC, na ordem da `references/dcs.md`, agrupada por sinal
-(2026-10-13), com subseções e blocos de várias linhas (2026-10-14) e na
-ordem e na largura da revisão de design de 2026-10-14 (SKILL.md, passo
+(13/10/2026), com subseções e blocos de várias linhas (14/10/2026) e na
+ordem e na largura da revisão de design de 14/10/2026 (SKILL.md, passo
 2). Nenhuma frase de juízo.
 
 ~~~markdown

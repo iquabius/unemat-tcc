@@ -21,7 +21,7 @@ exemplares têm a nota deles, `docs/trabalhos-relacionados-e-lacuna.md`.
 
 ## Fontes sobre a forma da introdução
 
-Lidas em 2026-10-02; as quatro últimas linhas da tabela, em 2026-11-03.
+Lidas em 02/10/2026; as quatro últimas linhas da tabela, em 03/11/2026.
 
 Fontes sobre a forma da introdução e da justificativa, e não sobre o
 tema.
@@ -66,7 +66,7 @@ curtos: Mota Filho, van Dis e Vos. A introdução mediana do tema tem 582
 palavras e 2 páginas (faixa de 145 a 1.371 palavras); 19 TCCs de
 bacharelado em computação fora do tema, lidos do mesmo jeito, têm
 mediana de 1.047 palavras, e as introduções
-*dispersas* são as mais longas. Lidos e medidos em 2026-10-10 (palavras
+*dispersas* são as mais longas. Lidos e medidos em 10/10/2026 (palavras
 do capítulo de introdução, páginas físicas); a classificação é de um
 leitor só, e cada categoria tem poucos casos. As categorias:
 
@@ -79,7 +79,7 @@ leitor só, e cada categoria tem poucos casos. As categorias:
 
 ## Ciclos de contexto e lacuna nas introduções
 
-Lidos em 2026-10-11 e 2026-10-12.
+Lidos em 11/10/2026 e 12/10/2026.
 
 **Conclusão.** Um ciclo estreita a lacuna quando a solução do ciclo
 anterior vira o sujeito da lacuna nova; repete quando um título de seção
@@ -164,7 +164,7 @@ As fontes de trabalhos relacionados:
 
 ## Histórico
 
-Criada em 2026-10-15 com a seção 7 de `docs/metodo-da-avaliacao.md` e,
+Criada em 15/10/2026 com a seção 7 de `docs/metodo-da-avaliacao.md` e,
 de `docs/trabalhos-relacionados.md`, a seção 7.1 e o parágrafo sobre as
-introduções da seção 7. Em 2026-10-16, foi para `docs/bibliografia/`,
+introduções da seção 7. Em 16/10/2026, foi para `docs/bibliografia/`,
 com as outras notas de fontes de apoio.

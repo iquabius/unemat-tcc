@@ -134,7 +134,7 @@ adversarial.
    `bin/pagina-no-pdf.py` (passo 7 da porta aberta).
 7. No fim, "Próxima ação:" com uma ação só.
 
-Exemplo de 2026-10-09: a decisão de método sobre replicação e porte, na
+Exemplo de 09/10/2026: a decisão de método sobre replicação e porte, na
 introdução, saiu como lista resumida, sem a legenda e sem os parágrafos
 inteiros.
 
@@ -144,7 +144,7 @@ A `grilling` (de `mattpocock/skills`, aberta pelo `/grill-with-docs` ou
 chamada direto) pergunta a fronteira inteira numa rodada, cada pergunta
 com a resposta recomendada. Sobre o texto, a rodada tira de cada
 pergunta o parágrafo de que ela trata e pede ao autor várias decisões
-sem o contexto de nenhuma: em 2026-11-03, os achados da introdução
+sem o contexto de nenhuma: em 03/11/2026, os achados da introdução
 saíram em cinco perguntas numa mensagem, e o autor preferiu uma por
 vez. Da `grilling` ficam a árvore das decisões, a ordem pelos
 pré-requisitos e o fim quando a fronteira esvazia; o formato é o desta
@@ -232,7 +232,7 @@ sobra vai à passada por bloco. As técnicas e as fontes estão em
      a transição tem de seguir, e o tamanho dos parágrafos, razoável;
    - as frases do capítulo que retomam o que saiu, mesmo longe (passo 3).
 
-   Exemplo de 2026-10-06: a escolha das DCs foi para `texto/cases.org`, e
+   Exemplo de 06/10/2026: a escolha das DCs foi para `texto/cases.org`, e
    o parágrafo que ficou na introdução ("A avaliação usa as") trazia a
    condição de Kiss (2014, p. 15) sem resposta, uma conta de 6 + 2 + 3
    que não dava as 14 dimensões e um "como" que fazia da lista inteira
@@ -270,7 +270,7 @@ sobra vai à passada por bloco. As técnicas e as fontes estão em
      desenho e some da análise. O que a passada causou se corrige antes do
      commit; o que tira ou enfraquece um elo se pergunta antes (passo 4);
      o que já estava no texto vira pendência no mapa ou tarefa no `bd`.
-     Exemplo de 2026-10-06: as duas primeiras passadas de corte da
+     Exemplo de 06/10/2026: as duas primeiras passadas de corte da
      introdução foram commitadas sem essa releitura, e só depois
      apareceram a frase "é nela que a programação de interfaces se
      afasta dos outros programas" sem a fonte, que tinha ido para
@@ -440,7 +440,7 @@ perguntas, e então o autor dá o rótulo.
    (`texto/pdf/latexdiff-ao-vivo.out`), que sai ao fim da compilação, uns
    31 s depois da edição quando o `.aux` pede a segunda passada do
    LuaLaTeX; o PDF da primeira chega ao Evince uns 16 s depois da
-   edição (`readme.org`, medido em 2026-11-19). A linha com "falhou" ou "não
+   edição (`readme.org`, medido em 19/11/2026). A linha com "falhou" ou "não
    compilo" no lugar do "PDF atualizado" deixa o PDF anterior, salvo
    quando ela ou a de cima diz "não devolvi o PDF de antes", que pode
    deixar o da passada; a de
@@ -475,7 +475,7 @@ Todo commit de texto leva uma decisão do autor ou um grupo de
 alterações do mesmo parágrafo ou elo, com a mensagem curta e a própria
 linha `Fontes conferidas:`, na porta aberta, na passada de corte, na
 checagem adversarial e na porta fechada (decisão do autor de
-2026-11-03). A carona (termo do glossário, aspas, `urldate`, peso, ano
+03/11/2026). A carona (termo do glossário, aspas, `urldate`, peso, ano
 de entrada, página de outra afirmação) vai num commit próprio. Cada
 grupo passa pelos passos abaixo e sai logo depois do aprovo dele, antes
 de o grupo seguinte entrar no `.org`. O commit são dois ou mais quando

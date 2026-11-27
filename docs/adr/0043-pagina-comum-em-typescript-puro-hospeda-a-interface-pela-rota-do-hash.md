@@ -1,11 +1,11 @@
 # 0043. A página comum em TypeScript puro hospeda a interface pela rota do hash
 
-2026-10-24. A análise lia, nas implementações das cinco interfaces que
+24/10/2026. A análise lia, nas implementações das cinco interfaces que
 abrem relógios, conexões, requisições ou ouvintes, um segundo
 componente que não é especificação de interface alguma nem a notação
 comparada: a página com o botão "Esconder X"/"Mostrar X", escrita de
 novo em cada tecnologia desde a proposta do Login (commit 183fc3ec,
-2026-10-12), para o teste de conformidade conferir a limpeza ao sair da
+12/10/2026), para o teste de conformidade conferir a limpeza ao sair da
 tela (ADR 0029).
 
 Critérios:
@@ -27,16 +27,16 @@ tecnologia, em poucas linhas (a forma de cada uma está no
 `interfaces-graficas/AGENTS.md`), e com a limpeza ao sair da tela, que
 é o que se compara. É a arquitetura de ilhas sem *framework* de ilhas:
 a página estática decide quando a ilha entra e sai. Decisão do autor em
-2026-10-24.
+24/10/2026.
 
-Em vez de: a página repetida em cada tecnologia, de 2026-10-12 a
-2026-10-24; testa na própria tela, sem módulo comum, mas é código fora
+Em vez de: a página repetida em cada tecnologia, de 12/10/2026 a
+24/10/2026; testa na própria tela, sem módulo comum, mas é código fora
 da notação comparada (falha o primeiro critério).
 Em vez de: o par montar e desmontar exposto em `globalThis` para o
 teste chamar; menos código, mas um gancho que só existe para o teste,
 dentro da notação (falha o terceiro).
 Em vez de: uma página comum com visual, uma moldura de navegador em que
-esconder é voltar (a metáfora que o autor propôs em 2026-10-24,
+esconder é voltar (a metáfora que o autor propôs em 24/10/2026,
 tcc-f9c7) ou um cabeçalho com o botão que troca a rota; deixaria a saída
 da tela à vista e serviria a uma implantação ao vivo, mas a moldura
 entraria em todas as capturas, e a do estado escondido não ilustra nada
