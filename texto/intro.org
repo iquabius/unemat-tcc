@@ -19,8 +19,9 @@ As interfaces gráficas costumam ter estado, e essa é uma das principais
 diferenças entre a programação de interfaces e a dos outros programas: o estado
 da aplicação determina a aparência e o comportamento da tela
 [[cite:oney2012][p. 230]].
-Programar interfaces exige montar os elementos gráficos na tela e coordená-los
-com o resto do programa.
+Programar interfaces envolve montar a tela, tratar as entradas do usuário e
+coordenar os elementos gráficos entre si e com o resto do programa
+[[cite:kiss2014][p. 5-6]].
 Essa [[gls:coordenacao]], tema desta pesquisa, se divide aqui em dois eixos: a
 [[gls:combinacao]] [[cite:banken2018][p. 753]] e o [[gls:gerenciamento]]
 [[cite:bainomugisha2013][p. 52:2]].

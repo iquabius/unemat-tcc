@@ -609,3 +609,24 @@
   comparacao.org, na lista das interfaces. Entrou na checagem
   adversarial da v0.13, decisão do autor de 2026-11-26.
 - Conferido: 2026-11-26.
+
+* [[file:../intro.org::As interfaces gráficas costumam ter estado][intro: As interfaces gráficas costumam ter estado]], p. 5-6 (o que programar interfaces exige)
+- Frase: “Programar interfaces envolve montar a tela, tratar as entradas
+  do usuário e coordenar os elementos gráficos entre si e com o resto do
+  programa (Kiss, 2014, p. 5-6).”
+- Trecho: “He identifies four main problem categories: creating and
+  assembling the GUI, handling user input, dialog control and
+  integrating GUI and business logic.” (seção 1.2, p. 5, seguindo
+  Karagkasidis); “Most toolkits are event-based and thus handle user
+  input and interactions between widgets among themselves and with
+  other portions of the code with callbacks” (p. 6)
+- Lido em: =acervo/kiss2014-oo-fp-gui.pdf=, p. 11 e 12 do PDF (p. 5 e 6).
+- Observação: a frase junta os dois trechos: a montagem da tela vem da
+  lista de Karagkasidis, que Kiss retoma na p. 5, e o tratamento das
+  entradas e das interações dos widgets, da p. 6, que é do próprio
+  Kiss. “Envolve”, e não “exige”, porque a fonte lista problemas
+  típicos e descreve o que os toolkits fazem; “coordenar” dá o
+  antecedente de “Essa coordenação”, na frase seguinte. A frase estava sem
+  fonte até a checagem adversarial da v0.13 (decisão do autor de
+  2026-11-27).
+- Conferido: 2026-11-27.
