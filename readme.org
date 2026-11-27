@@ -634,7 +634,9 @@
    vermelho e a nova em azul,
    só na cor), pelo =bin/glossario-no-latexdiff.py=: o glossário entra pelo
    =\loadglsentries= do preâmbulo, que o =latexdiff= não expande nem
-   marca. A mudança nas siglas, no resto de um verbete, na classe e nos
+   marca. O verbete que sai inteiro continua definido, para o texto
+   apagado, e aparece no glossário quando o texto apagado o usa, com a
+   página dele. A mudança nas siglas, no resto de um verbete, na classe e nos
    estilos, que também entram pelo preâmbulo, e nas imagens, que o
    =latexdiff= não lê, refaz o PDF sem marca, e o PDF inteiro, o texto
    apagado inclusive, sai com a versão da árvore; a dos apêndices sai

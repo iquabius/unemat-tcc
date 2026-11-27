@@ -234,6 +234,10 @@ class Marcar(unittest.TestCase):
                       + lado("add", "=Cem \\% e ", "+dois."),
                       glossario.marcar(velho, novo))
 
+    def test_o_que_saiu_ganha_o_difglssaiu(self):
+        saida = glossario.marcar(verbete("x", "Sai.", "X"), "")
+        self.assertIn("\\DIFglssaiu{x}", saida)
+
 
 def do_git(ref):
     """O texto/latex/glossario.tex de ref, ou None fora do repositório."""

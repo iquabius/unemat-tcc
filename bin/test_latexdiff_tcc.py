@@ -1072,15 +1072,16 @@ class GlossarioMudado(Latexdiff):
 
     def test_compila_e_marca_a_pagina(self):
         # Uma chamada por descrição marcada que sai no glossário: a do
-        # núcleo, com a velha e a nova; o entorno, sem uso, não sai. Cada
-        # uma abre e fecha, para a página da continuação também entrar.
+        # núcleo, com a velha e a nova, e a do entorno, que saiu e o
+        # texto apagado usa (o \DIFglsusou o põe na lista). Cada uma abre e
+        # fecha, para a página da continuação também entrar.
         log = self.compila(vezes=2)
-        self.assertEqual((log.count("DIF-ABRE"), log.count("DIF-FECHA")), (2, 2))
+        self.assertEqual((log.count("DIF-ABRE"), log.count("DIF-FECHA")), (3, 3))
 
     def test_compila_no_lualatex(self):
         # O fundo do lua-ul no glossário, no \DIFdel e no \DELgls do texto.
         log = self.compila(vezes=2, motor="lualatex")
-        self.assertEqual((log.count("DIF-ABRE"), log.count("DIF-FECHA")), (2, 2))
+        self.assertEqual((log.count("DIF-ABRE"), log.count("DIF-FECHA")), (3, 3))
         self.assertIn("lua-ul.sty", log)
 
     def test_fundo_num_lugar_so(self):
@@ -1104,6 +1105,7 @@ class GlossarioMudado(Latexdiff):
                       "\\DIFglsaddigual{ interfaces.}}", texto)
         self.assertIn("\\DIFglsdel{\\DIFglsdelmudou{O Cycle.js.}}", texto)
         self.assertIn("\\DELgls{entorno}", texto)
+        self.assertIn("\\DIFglssaiu{entorno}", texto)
 
 
 class GlossarioDescricaoNoTexto(Latexdiff):

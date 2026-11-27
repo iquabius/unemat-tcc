@@ -322,10 +322,13 @@ latexdiff --flatten --packages=biblatex --config="$PICT" --config="$SIGLAS" \
     print "\\providecommand{\\ADDglspl}[2][]{\\DIFaddsigla{\\glspl[#1]{#2}}}"
     print "\\providecommand{\\ADDGls}[2][]{\\DIFaddsigla{\\Gls[#1]{#2}}}"
     print "\\providecommand{\\ADDGlspl}[2][]{\\DIFaddsigla{\\Glspl[#1]{#2}}}"
-    print "\\providecommand{\\DELgls}[2][]{\\DIFdel{\\glsentrytext{#2}}}"
-    print "\\providecommand{\\DELglspl}[2][]{\\DIFdel{\\glsentryplural{#2}}}"
-    print "\\providecommand{\\DELGls}[2][]{\\DIFdel{\\Glsentrytext{#2}}}"
-    print "\\providecommand{\\DELGlspl}[2][]{\\DIFdel{\\Glsentryplural{#2}}}"
+    # O \DIFglsusou do bin/glossario-no-latexdiff.py põe na lista o verbete
+    # que saiu inteiro e que o texto apagado usava.
+    print "\\providecommand{\\DIFglsusou}[1]{}"
+    print "\\providecommand{\\DELgls}[2][]{\\DIFdel{\\glsentrytext{#2}}\\DIFglsusou{#2}}"
+    print "\\providecommand{\\DELglspl}[2][]{\\DIFdel{\\glsentryplural{#2}}\\DIFglsusou{#2}}"
+    print "\\providecommand{\\DELGls}[2][]{\\DIFdel{\\Glsentrytext{#2}}\\DIFglsusou{#2}}"
+    print "\\providecommand{\\DELGlspl}[2][]{\\DIFdel{\\Glsentryplural{#2}}\\DIFglsusou{#2}}"
     # No balão do \pergunta, uma string do PDF, como o \gls... de lá.
     print "\\ifdefined\\pdfstringdefDisableCommands\\pdfstringdefDisableCommands{%"
     print "  \\def\\ADDgls{\\gls}\\def\\ADDglspl{\\glspl}\\def\\ADDGls{\\Gls}\\def\\ADDGlspl{\\Glspl}%"

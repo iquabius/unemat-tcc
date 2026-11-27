@@ -28,8 +28,10 @@ nova em azul, só na cor, como antes: o \\hl do soul não aceita o \\cite
 dentro, e o \\sout e o \\uwave por palavra não se testaram. O verbete novo
 sai com a descrição no tom forte do verde, ou em azul, e o que saiu
 continua definido, com ela no vermelho forte, ou em vermelho, para o
-\\DELgls do texto apagado achar o rótulo; ele só aparece no glossário se o
-texto novo ainda o usar. Os tons e o \\ifLuaTeX vêm do bloco que o
+\\DELgls do texto apagado achar o rótulo. Ele aparece no glossário quando
+o texto apagado o usa, com a página dele: o \\DELgls de um rótulo que
+saiu registra o uso (\\DIFglssaiu e \\DIFglsusou, nas MACROS), e o de um
+rótulo que ficou, não. Os tons e o \\ifLuaTeX vêm do bloco que o
 bin/latexdiff-tcc.sh põe no fim do preâmbulo.
 Só a description se marca: no name, a cor iria para o título do verbete,
 no text e no plural, para cada uso no texto, e no sort, para a ordem.
@@ -108,6 +110,16 @@ MACROS = (
     "{\\makelabel{\\glossentryname{#1}}}"
     "\\hspace*{\\dimexpr\\itemindent+\\DIFglsrecuolargura\\relax}"
     "\\else\\space\\fi}\n"
+    # O glossário imprime só o verbete usado, e o \DELgls do texto apagado
+    # lê o campo sem registrar o uso: o verbete que saiu inteiro sumia do
+    # glossário com a marca. O \DIFglssaiu guarda o rótulo que saiu, e o
+    # \DIFglsusou, que o \DELgls... do bin/latexdiff-tcc.sh chama, registra
+    # o uso só dele, com a página do texto apagado; o verbete que ficou não
+    # ganha a página do uso apagado.
+    "\\newcommand{\\DIFglssaiu}[1]{\\expandafter\\def"
+    "\\csname DIFglssaiu@#1\\endcsname{}}\n"
+    "\\DeclareRobustCommand{\\DIFglsusou}[1]{\\ifcsname DIFglssaiu@#1"
+    "\\endcsname\\glsadd{#1}\\fi}\n"
 )
 FIM = "%DIF FIM DO GLOSSARIO\n"
 
@@ -397,7 +409,8 @@ def comparar(velha, nova):
 
 def marcar(velho, novo):
     """Os verbetes de novo, com as descrições mudadas marcadas, e depois os
-    que só velho tem."""
+    que só velho tem. Cada um que saiu ganha o \\DIFglssaiu, para o texto
+    apagado que o usa o pôr no glossário."""
     antigos = verbetes(velho)
     atuais = verbetes(novo)
     partes = []
@@ -428,7 +441,8 @@ def marcar(velho, novo):
             ini, fim = a.desc[0] - a.ini, a.desc[1] - a.ini
             trecho = (trecho[:ini] + "\\DIFglsdel{\\DIFglsdelmudou{"
                       + trecho[ini:fim] + "}}" + trecho[fim:])
-        partes.append("\n%DIF verbete que saiu\n" + trecho + "\n")
+        partes.append("\n%DIF verbete que saiu\n" + trecho
+                      + "\n\\DIFglssaiu{" + rotulo + "}\n")
     return "".join(partes)
 
 
