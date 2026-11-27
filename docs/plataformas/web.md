@@ -52,6 +52,13 @@ e Lit 3.3.3 (2026-10-26). O Lit e o Angular 22.2.0 com RxJS 7.8.2
 saíram dos *workspaces* em 2026-10-19, quando ficaram fora da análise, e
 o Lit voltou, na mesma versão, com a volta dele à análise, em 2026-10-25
 (ADR 0013).
+Navegador dos testes e da nota de rodapé "motor" de `texto/modelos.org`:
+Chrome Headless Shell 153.0.8010.12, o que o Playwright 1.63.0 de
+`interfaces-graficas/` instala, com o V8 15.3.76.4, no Linux x86-64.
+Lido em 27/11/2026 pelo `Browser.getVersion` do Chrome DevTools
+Protocol, numa sessão aberta por `chromium.launch()` e
+`browser.newBrowserCDPSession()`: `product`
+"HeadlessChrome/153.0.8010.12", `jsVersion` "15.3.76.4".
 As bibliotecas de formulário medidas para a terceira rodada, com as
 medidas do registro de 2026-10-12, estão em
 `docs/plataformas/bibliotecas-de-formulario.md`, guardadas para os
