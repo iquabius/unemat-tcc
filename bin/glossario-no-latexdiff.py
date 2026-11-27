@@ -2,18 +2,22 @@
 # SPDX-FileCopyrightText: 2026 Josias Duarte Busiquia
 # SPDX-License-Identifier: MIT
 """glossario-no-latexdiff.py — marca no latexdiff os verbetes do glossário
-pós-textual cuja descrição mudou.
+pós-textual e da lista de siglas cuja descrição mudou.
 
-    uso: latexdiff ... | bin/glossario-no-latexdiff.py VELHO.tex NOVO.tex
+    uso: latexdiff ... | bin/glossario-no-latexdiff.py VELHO.tex NOVO.tex \\
+             [VELHO.tex NOVO.tex ...]
 
-VELHO.tex e NOVO.tex são os glossario.tex dos dois lados (o de VELHO pode
-não existir). O glossário entra no tcc.tex pelo \\loadglsentries{glossario}
-do preâmbulo (ADR 0047), que o latexdiff --flatten não expande, e o latexdiff
-não marca o preâmbulo: o pdflatex lia o glossario.tex do diretório em que
-compila, e o verbete que mudou saía no PDF com o texto novo e sem marca.
+Cada par é o mesmo arquivo de verbetes dos dois lados (o de VELHO pode não
+existir), o glossario.tex e o siglas.tex, e o nome do de NOVO, sem o .tex,
+diz a linha que ele troca: \\loadglsentries{glossario} e
+\\loadglsentries{siglas}. Os dois entram no tcc.tex pelo \\loadglsentries do
+preâmbulo (ADR 0027 e ADR 0047), que o latexdiff --flatten não expande, e o
+latexdiff não marca o preâmbulo: o TeX lia os arquivos do diretório em que
+compila, e o verbete que mudou saía no PDF com o texto novo e sem marca,
+como a sigla nova na lista de siglas.
 
-Este filtro troca a linha do \\loadglsentries{glossario} da saída do
-latexdiff pelos verbetes de NOVO.tex, e a descrição que mudou sai inteira
+Este filtro troca a linha de cada \\loadglsentries da saída do latexdiff
+pelos verbetes do NOVO.tex dela, e a descrição que mudou sai inteira
 duas vezes, a velha e depois a nova. No LuaLaTeX, como na comparação do
 Cursor (escolha do autor de 2026-11-12, entre o \\hl do soul e o
 \\highLight do lua-ul, num protótipo): a velha no fundo vermelho claro, a
@@ -28,15 +32,18 @@ nova em azul, só na cor, como antes: o \\hl do soul não aceita o \\cite
 dentro, e o \\sout e o \\uwave por palavra não se testaram. O verbete novo
 sai com a descrição no tom forte do verde, ou em azul, e o que saiu
 continua definido, com ela no vermelho forte, ou em vermelho, para o
-\\DELgls do texto apagado achar o rótulo. Ele aparece no glossário quando
-o texto apagado o usa, com a página dele: o \\DELgls de um rótulo que
-saiu registra o uso (\\DIFglssaiu e \\DIFglsusou, nas MACROS), e o de um
-rótulo que ficou, não. Os tons e o \\ifLuaTeX vêm do bloco que o
-bin/latexdiff-tcc.sh põe no fim do preâmbulo.
+\\DELgls do texto apagado achar o rótulo. Ele aparece na lista quando o
+texto apagado o usa, com a página dele: o \\DELgls de um rótulo que saiu
+registra o uso (\\DIFglssaiu e \\DIFglsusou, nas MACROS), e o de um rótulo
+que ficou, não. O rótulo que sai de um arquivo e entra no outro (da
+lista de siglas para o glossário) muda de lista e se define uma vez só,
+como novo no arquivo em que entrou. Os tons e o \\ifLuaTeX vêm do bloco
+que o bin/latexdiff-tcc.sh põe no fim do preâmbulo.
 Só a description se marca: no name, a cor iria para o título do verbete,
 no text e no plural, para cada uso no texto, e no sort, para a ordem.
 Descrições que diferem só nos espaços contam como iguais. A nova começa
-noutra linha, recuada da largura do título do verbete (\\DIFglsrecuo), e
+noutra linha; no glossário, uma lista, recuada da largura do título do
+verbete (\\DIFglsrecuo), e na lista de siglas, uma tabela, na mesma célula, e
 quebra as linhas onde o PDF sem marcas as quebra: com o título antes só da
 velha, as duas quebravam em lugares diferentes mesmo com as mesmas
 palavras (escolha do autor de 2026-11-12). A marca chama o
@@ -53,7 +60,9 @@ glossário principal.
 
 Sem a linha na entrada, a saída é a entrada; sem NOVO.tex ou com uma chave
 sem par num dos glossários, também, com um aviso no stderr, para o
-latexdiff sair mesmo assim, com o glossário sem marca.
+latexdiff sair mesmo assim, com o glossário sem marca. Cada par se trata
+sozinho, e as macros saem uma vez, antes do primeiro bloco do preâmbulo,
+porque o glossaries guarda a chamada delas ao definir o verbete.
 """
 import difflib
 import re
@@ -61,8 +70,18 @@ import sys
 from collections import namedtuple
 from pathlib import Path
 
-LINHA = re.compile(r"^[ \t]*\\loadglsentries\{glossario\}.*\n?", re.M)
-COM_TIPO = re.compile(r"^[ \t]*\\loadglsentries\[[^\]]*\]\{glossario\}", re.M)
+def linha(nome):
+    """A linha do \\loadglsentries{nome}, com o comentário até o fim."""
+    return re.compile(r"^[ \t]*\\loadglsentries\{%s\}.*\n?" % re.escape(nome),
+                      re.M)
+
+
+def com_tipo(nome):
+    """A linha do \\loadglsentries[tipo]{nome}, que fica como está."""
+    return re.compile(r"^[ \t]*\\loadglsentries\[[^\]]*\]\{%s\}"
+                      % re.escape(nome), re.M)
+
+
 ENTRADA = re.compile(r"\\newglossaryentry\s*\{([^{}]*)\}\s*\{")
 DESCRICAO = re.compile(r"(?<![\w-])description\s*=\s*\{")
 # As barras pares antes do % ficam; do % ao fim da linha é o comentário.
@@ -75,10 +94,15 @@ ESPACOS = re.compile(r"\\.|[ \t]+", re.S)
 
 # Robustos, para o glossaries guardar a chamada e não a expansão dela. O
 # \dif@abre e o \dif@fecha se chamam pelo nome inteiro, que a busca acha,
-# e pelo \csname, porque o @ fora do \makeatletter não é letra.
+# e pelo \csname, porque o @ fora do \makeatletter não é letra. O
+# \leavevmode abre o parágrafo antes da marca: na lista de siglas, a
+# descrição começa a célula p{} da longtable em modo vertical, e a cor do
+# pdflatex ou a escrita do \dif@abre, postas ali, fazem a célula descer
+# uma linha.
 MACROS = (
     "%DIF GLOSSARIO (bin/glossario-no-latexdiff.py)\n"
-    "\\DeclareRobustCommand{\\DIFglsabre}{\\ifcsname dif@abre\\endcsname"
+    "\\DeclareRobustCommand{\\DIFglsabre}{\\leavevmode"
+    "\\ifcsname dif@abre\\endcsname"
     "\\csname dif@abre\\endcsname\\fi}\n"
     "\\DeclareRobustCommand{\\DIFglsfecha}{\\ifcsname dif@fecha\\endcsname"
     "\\csname dif@fecha\\endcsname\\fi}\n"
@@ -102,17 +126,20 @@ MACROS = (
     # mesmas palavras. Fora do glossário, como no \glsdesc do texto, só um
     # espaço: o \makelabel existe sempre (o do kernel é o erro "Lonely
     # \item"), e por isso a marca é o \DIFglsnalista, que o gancho do
-    # ambiente theglossary define só dentro dele.
+    # ambiente theglossary define só dentro dele. A lista de siglas é uma
+    # longtable, fora de lista (\@listdepth zero), e a nova só desce de
+    # linha na célula da descrição, que já começa alinhada.
     "\\newlength{\\DIFglsrecuolargura}\n"
     "\\AddToHook{env/theglossary/begin}{\\def\\DIFglsnalista{}}\n"
     "\\DeclareRobustCommand{\\DIFglsrecuo}[1]{\\ifdefined\\DIFglsnalista"
-    "\\par\\noindent\\settowidth{\\DIFglsrecuolargura}"
+    "\\par\\noindent\\ifnum\\csname @listdepth\\endcsname>0 "
+    "\\settowidth{\\DIFglsrecuolargura}"
     "{\\makelabel{\\glossentryname{#1}}}"
-    "\\hspace*{\\dimexpr\\itemindent+\\DIFglsrecuolargura\\relax}"
+    "\\hspace*{\\dimexpr\\itemindent+\\DIFglsrecuolargura\\relax}\\fi"
     "\\else\\space\\fi}\n"
-    # O glossário imprime só o verbete usado, e o \DELgls do texto apagado
-    # lê o campo sem registrar o uso: o verbete que saiu inteiro sumia do
-    # glossário com a marca. O \DIFglssaiu guarda o rótulo que saiu, e o
+    # As listas imprimem só o verbete usado, e o \DELgls do texto apagado
+    # lê o campo sem registrar o uso: o verbete que saiu inteiro sumia da
+    # lista com a marca. O \DIFglssaiu guarda o rótulo que saiu, e o
     # \DIFglsusou, que o \DELgls... do bin/latexdiff-tcc.sh chama, registra
     # o uso só dele, com a página do texto apagado; o verbete que ficou não
     # ganha a página do uso apagado.
@@ -121,7 +148,13 @@ MACROS = (
     "\\DeclareRobustCommand{\\DIFglsusou}[1]{\\ifcsname DIFglssaiu@#1"
     "\\endcsname\\glsadd{#1}\\fi}\n"
 )
-FIM = "%DIF FIM DO GLOSSARIO\n"
+
+
+def fecho(nome):
+    """A linha que fecha o bloco dos verbetes de nome.tex."""
+    if nome == "glossario":
+        return "%DIF FIM DO GLOSSARIO\n"
+    return "%%DIF FIM DE %s.tex\n" % nome
 
 # Onde fica cada verbete no texto: [ini, fim) do \newglossaryentry inteiro
 # e desc, o [ini, fim) do valor da description, ou None.
@@ -407,10 +440,12 @@ def comparar(velha, nova):
             por_palavra(b, mb, "DIFglsaddigual", "DIFglsaddmudou"))
 
 
-def marcar(velho, novo):
+def marcar(velho, novo, outros=frozenset()):
     """Os verbetes de novo, com as descrições mudadas marcadas, e depois os
-    que só velho tem. Cada um que saiu ganha o \\DIFglssaiu, para o texto
-    apagado que o usa o pôr no glossário."""
+    que só velho tem. O que saiu e leva um rótulo de outros, os rótulos dos
+    outros arquivos de verbetes do lado novo, mudou de lista e não se
+    define de novo: o TeX recusaria a segunda definição. Cada um que saiu
+    ganha o \\DIFglssaiu, para o texto apagado que o usa o pôr na lista."""
     antigos = verbetes(velho)
     atuais = verbetes(novo)
     partes = []
@@ -433,7 +468,7 @@ def marcar(velho, novo):
         partes.append(marcada)
         pos = v.desc[1]
     partes.append(novo[pos:])
-    saidos = [r for r in antigos if r not in atuais]
+    saidos = [r for r in antigos if r not in atuais and r not in outros]
     for rotulo in sorted(saidos, key=lambda r: antigos[r].ini):
         a = antigos[rotulo]
         trecho = velho[a.ini:a.fim]
@@ -446,29 +481,59 @@ def marcar(velho, novo):
     return "".join(partes)
 
 
-def avisar(motivo):
-    print(f"glossario-no-latexdiff.py: {motivo}; os verbetes ficam sem marca",
-          file=sys.stderr)
+def avisar(motivo, nome="glossario"):
+    print(f"glossario-no-latexdiff.py: {motivo}; os verbetes de {nome}.tex "
+          "ficam sem marca", file=sys.stderr)
 
 
-def filtrar(tex, velho, novo):
-    if COM_TIPO.search(tex):
-        avisar("\\loadglsentries com o tipo do glossário")
-    m = LINHA.search(tex)
+def filtrar(tex, velho, novo, nome="glossario", macros=True,
+            outros=frozenset()):
+    """A saída do latexdiff com a linha do \\loadglsentries{nome} trocada
+    pelos verbetes marcados, precedidos das MACROS se macros; outros, como
+    no marcar()."""
+    if com_tipo(nome).search(tex):
+        avisar("\\loadglsentries com o tipo do glossário", nome)
+    m = linha(nome).search(tex)
     if not m:
         return tex
     if novo is None:
-        avisar("sem o glossario.tex do lado novo")
+        avisar(f"sem o {nome}.tex do lado novo", nome)
         return tex
     try:
-        corpo = marcar(velho or "", novo)
+        corpo = marcar(velho or "", novo, outros)
     except ValueError as erro:
-        avisar(erro)
+        avisar(erro, nome)
         return tex
     if not corpo.endswith("\n"):
         corpo += "\n"
-    bloco = MACROS + corpo + FIM
+    bloco = (MACROS if macros else "") + corpo + fecho(nome)
     return tex[:m.start()] + bloco + tex[m.end():]
+
+
+def filtrar_todos(tex, pares):
+    """filtrar() de cada (nome, velho, novo), na ordem em que as linhas
+    aparecem em tex, com as MACROS só no primeiro bloco trocado. Os
+    rótulos do lado novo de cada arquivo vão aos outros, para o verbete
+    que muda de lista não se definir duas vezes."""
+    def onde(par):
+        m = linha(par[0]).search(tex)
+        return m.start() if m else len(tex)
+
+    def rotulos(novo):
+        # O arquivo que não se lê (a chave sem par) avisa no filtrar() dele.
+        try:
+            return set(verbetes(novo)) if novo else set()
+        except ValueError:
+            return set()
+    novos = {nome: rotulos(novo) for nome, _, novo in pares}
+    com_macros = True
+    for nome, velho, novo in sorted(pares, key=onde):
+        outros = set().union(*(r for n, r in novos.items() if n != nome))
+        saida = filtrar(tex, velho, novo, nome, com_macros, outros)
+        if saida != tex:
+            com_macros = False
+        tex = saida
+    return tex
 
 
 def ler(caminho):
@@ -477,13 +542,15 @@ def ler(caminho):
 
 
 def main(argv):
-    if len(argv) != 3:
-        print("uso: glossario-no-latexdiff.py VELHO.tex NOVO.tex <entrada",
-              file=sys.stderr)
+    if len(argv) < 3 or len(argv) % 2 == 0:
+        print("uso: glossario-no-latexdiff.py VELHO.tex NOVO.tex "
+              "[VELHO.tex NOVO.tex ...] <entrada", file=sys.stderr)
         return 2
+    pares = [(Path(argv[k + 1]).stem, ler(argv[k]), ler(argv[k + 1]))
+             for k in range(1, len(argv), 2)]
     # Em utf-8 fora do locale, como o bin/figura-no-latexdiff.py do mesmo pipe.
     tex = sys.stdin.buffer.read().decode("utf-8", "surrogateescape")
-    saida = filtrar(tex, ler(argv[1]), ler(argv[2]))
+    saida = filtrar_todos(tex, pares)
     sys.stdout.buffer.write(saida.encode("utf-8", "surrogateescape"))
     return 0
 

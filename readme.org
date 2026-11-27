@@ -248,7 +248,8 @@
    sai sem marca, com a nova inteira e a velha num comentário, a linha
    da fonte que passou da forma antiga do exportador ao =\fonte= sai
    apagada e acrescentada, com o mesmo texto, o verbete do glossário
-   pós-textual que mudou sai com a descrição nova e sem marca, e a
+   pós-textual ou da lista de siglas que mudou sai com a descrição nova
+   e sem marca, e a
    pergunta de pesquisa cujo enunciado mudou sai só com o rótulo novo,
    sem marca, e o velho fica num comentário. A referência apagada a um
    rótulo que saiu, como o de uma listagem que trocou de rótulo, sai
@@ -634,10 +635,16 @@
    vermelho e a nova em azul,
    só na cor), pelo =bin/glossario-no-latexdiff.py=: o glossário entra pelo
    =\loadglsentries= do preâmbulo, que o =latexdiff= não expande nem
-   marca. O verbete que sai inteiro continua definido, para o texto
-   apagado, e aparece no glossário quando o texto apagado o usa, com a
-   página dele. A mudança nas siglas, no resto de um verbete, na classe e nos
-   estilos, que também entram pelo preâmbulo, e nas imagens, que o
+   marca. A sigla da lista de siglas, que entra pelo
+   =\loadglsentries{siglas}= do preâmbulo, sai do mesmo jeito: a forma
+   longa mudada, a velha e a nova na mesma linha da tabela, uma embaixo
+   da outra, e a forma longa da sigla nova, no verde forte (no
+   =pdflatex=, em azul). O verbete que sai inteiro continua definido,
+   para o texto apagado, e aparece na lista quando o texto apagado o
+   usa, com a página dele; o que passa de uma lista à outra se define
+   uma vez só, como novo na lista em que entrou. A mudança no resto de
+   um verbete, na classe e
+   nos estilos, que também entram pelo preâmbulo, e nas imagens, que o
    =latexdiff= não lê, refaz o PDF sem marca, e o PDF inteiro, o texto
    apagado inclusive, sai com a versão da árvore; a dos apêndices sai
    marcada, porque o =--flatten= expande o =\input= deles. O =minted=
@@ -832,8 +839,8 @@
    =latexdiff.log=. A saída que não compila nem sem as figuras marcadas,
    como a de um =.org= no meio de uma edição, sai com elas.
 
-   Os filtros, menos o =bin/glossario-no-latexdiff.py=, que troca a
-   linha do =\loadglsentries= do preâmbulo pelos verbetes, leem a saída do =latexdiff= pelo
+   Os filtros, menos o =bin/glossario-no-latexdiff.py=, que troca as
+   linhas do =\loadglsentries= do preâmbulo pelos verbetes, leem a saída do =latexdiff= pelo
    =bin/saida_do_latexdiff.py=, que a lê uma vez, do =\begin{document}=
    ao fim, numa lista de nós em ordem: o comando, a marca de bloco
    (=\DIFaddbegin=, =\DIFdelendFL=), o literal (o código em linha e o

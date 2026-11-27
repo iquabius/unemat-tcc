@@ -160,6 +160,7 @@ def corpo(tex):
 class Latexdiff(unittest.TestCase):
     CASO = None
     GLOSSARIO = (None, None)  # o glossario.tex ao lado de cada tcc.tex
+    SIGLAS = (None, None)  # o siglas.tex ao lado de cada tcc.tex
     MOTOR = None  # o terceiro argumento do script, quando há
 
     @classmethod
@@ -167,11 +168,14 @@ class Latexdiff(unittest.TestCase):
         tmp = tempfile.TemporaryDirectory()
         cls.addClassCleanup(tmp.cleanup)
         cls.dir = Path(tmp.name)
-        for lado, texto, gloss in zip(("velho", "novo"), cls.CASO, cls.GLOSSARIO):
+        for lado, texto, gloss, siglas in zip(("velho", "novo"), cls.CASO,
+                                              cls.GLOSSARIO, cls.SIGLAS):
             (cls.dir / lado).mkdir()
             (cls.dir / lado / "tcc.tex").write_text(texto, encoding="utf-8")
             if gloss is not None:
                 (cls.dir / lado / "glossario.tex").write_text(gloss, encoding="utf-8")
+            if siglas is not None:
+                (cls.dir / lado / "siglas.tex").write_text(siglas, encoding="utf-8")
         latexdiff = subprocess.run(
             HOST + [str(SCRIPT), str(cls.dir / "velho/tcc.tex"),
                     str(cls.dir / "novo/tcc.tex")] + ([cls.MOTOR] if cls.MOTOR else []),
@@ -1071,8 +1075,8 @@ class GlossarioMudado(Latexdiff):
                  verbete("nucleo", "As \\emph{cinco} interfaces."))
 
     def test_compila_e_marca_a_pagina(self):
-        # Uma chamada por descrição marcada que sai no glossário: a do
-        # núcleo, com a velha e a nova, e a do entorno, que saiu e o
+        # Uma chamada por campo marcado que sai no glossário: a descrição
+        # do núcleo, com a velha e a nova, e a do entorno, que saiu e o
         # texto apagado usa (o \DIFglsusou o põe na lista). Cada uma abre e
         # fecha, para a página da continuação também entrar.
         log = self.compila(vezes=2)
@@ -1106,6 +1110,84 @@ class GlossarioMudado(Latexdiff):
         self.assertIn("\\DIFglsdel{\\DIFglsdelmudou{O Cycle.js.}}", texto)
         self.assertIn("\\DELgls{entorno}", texto)
         self.assertIn("\\DIFglssaiu{entorno}", texto)
+
+
+def sigla(rotulo, nome, descricao):
+    return (f"\\newglossaryentry{{{rotulo}}}{{type=\\acronymtype, "
+            f"name={{{nome}}}, sort={{{nome}}},\n  text={{{nome}}}, "
+            f"description={{{descricao}}}}}\n")
+
+
+# A lista de siglas da classe, uma longtable fora de lista (o estilo siglas
+# do texto/latex/unemat-comp.cls), e as siglas carregadas antes do glossário,
+# como no texto/latex/tcc.tex.
+SIGLAS = ("\\usepackage{longtable}\n\\usepackage[acronym]{glossaries}\n"
+          "\\makenoidxglossaries\n"
+          "\\newglossarystyle{siglas}{\\setglossarystyle{long}%\n"
+          "  \\renewenvironment{theglossary}"
+          "{\\begin{longtable}[l]{@{}p{.18\\textwidth}p{.7\\textwidth}@{}}}"
+          "{\\end{longtable}}}\n"
+          "\\loadglsentries{siglas}\n\\loadglsentries{glossario}\n"
+          "\\makeatletter\\newcommand\\dif@abre{\\typeout{DIF-ABRE}}"
+          "\\newcommand\\dif@fecha{\\typeout{DIF-FECHA}}\\makeatother\n")
+
+
+def lista_de_siglas(corpo):
+    return documento(corpo + """
+        \\printnoidxglossary[type=\\acronymtype, style=siglas]
+        \\printnoidxglossary[type=main]
+        """, SIGLAS)
+
+
+class SiglasMudadas(Latexdiff):
+    """Na lista de siglas, a API muda de forma longa, a DIEL entra, a XML
+    sai junto do único uso dela no texto, e o termo "núcleo" vai do
+    glossário para as siglas: a velha e a nova descrição na mesma célula, a
+    sigla que saiu na lista, e o rótulo que muda de lista definido uma vez
+    só."""
+    CASO = (lista_de_siglas("O \\gls{api}, o \\gls{xml} e o \\gls{nucleo}.\n"),
+            lista_de_siglas("O \\gls{api}, o \\gls{diel} e o \\gls{nucleo}.\n"))
+    SIGLAS = (sigla("api", "API", "Application Programming Interface")
+              + sigla("xml", "XML", "Extensible Markup Language"),
+              sigla("api", "API", "Application Programming Interface, a fronteira")
+              + sigla("diel", "DIEL", "Declarative Interaction Event Log")
+              + sigla("nucleo", "NUC", "As cinco interfaces."))
+    GLOSSARIO = ("\\newglossaryentry{nucleo}{name={nucleo}, sort={nucleo},\n"
+                 "  text={nucleo}, description={As cinco interfaces.}}\n",
+                 "")
+    MOTOR = "lualatex"
+
+    def test_compila_e_marca_as_tres_siglas(self):
+        # API: a descrição velha e a nova (2); DIEL: a descrição (1); XML,
+        # que saiu e o texto apagado usa: a descrição (1); o núcleo, novo
+        # nas siglas: a descrição (1).
+        for motor in ("lualatex", "pdflatex"):
+            log = self.compila(vezes=2, motor=motor)
+            self.assertEqual((log.count("DIF-ABRE"), log.count("DIF-FECHA")),
+                             (5, 5), motor)
+
+    def test_forma_longa_na_linha_da_sigla(self):
+        # A célula p{} da longtable começa em modo vertical, e a cor do
+        # pdflatex, aberta ali, a fazia descer uma linha: a forma longa
+        # marcada saía embaixo da sigla, e não ao lado.
+        for motor in ("lualatex", "pdflatex"):
+            self.compila(vezes=2, motor=motor)
+            texto = subprocess.run(
+                HOST + ["pdftotext", "-layout",
+                        str(self.dir / "latexdiff.pdf"), "-"],
+                capture_output=True, text=True, check=True).stdout
+            for linha in (r"API +Application Programming Interface$",
+                          r"DIEL +Declarative Interaction Event Log",
+                          r"NUC +As cinco interfaces",
+                          r"XML +Extensible Markup Language"):
+                self.assertRegex(texto, re.compile(linha, re.M), motor)
+
+    def test_rotulo_que_muda_de_lista_se_define_uma_vez(self):
+        texto = sem_comentarios(self.tex)
+        self.assertEqual(texto.count("\\newglossaryentry{nucleo}"), 1)
+        self.assertNotIn("\\DIFglssaiu{nucleo}", texto)
+        self.assertIn("\\DIFglssaiu{xml}", texto)
+        self.assertNotIn("\\loadglsentries", texto)
 
 
 class GlossarioDescricaoNoTexto(Latexdiff):

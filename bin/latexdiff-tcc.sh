@@ -173,15 +173,16 @@
 # removida sai do PDF, com o ¶ no meio do parágrafo juntado; depois de um
 # título, de uma tabela ou de uma lista, o \ifhmode cala o ¶.
 #
-# Glossário pós-textual (ADR 0047): ele entra pelo \loadglsentries do
-# preâmbulo, que o --flatten não expande, e o latexdiff não marca no PDF o
-# que muda no preâmbulo; o pdflatex lia o glossario.tex do diretório em que
-# compila, e o verbete mudado saía sem marca. O bin/glossario-no-latexdiff.py
-# põe no lugar da linha os verbetes do glossario.tex do lado de NOVO, com a
+# Glossário pós-textual e lista de siglas (ADR 0047 e ADR 0027): eles
+# entram pelo \loadglsentries do preâmbulo, que o --flatten não expande, e
+# o latexdiff não marca no PDF o que muda no preâmbulo; o TeX lia o
+# glossario.tex e o siglas.tex do diretório em que compila, e o verbete
+# mudado saía sem marca. O bin/glossario-no-latexdiff.py põe no lugar de
+# cada linha os verbetes do arquivo do lado de NOVO, com a
 # descrição mudada inteira duas vezes, a velha no fundo vermelho claro e a
 # nova no verde claro, com as palavras mudadas no tom forte (no pdflatex,
 # a velha em vermelho e a nova em azul). Ele lê os
-# dois glossario.tex dos diretórios de VELHO e NOVO, e não das cópias do
+# dois arquivos dos diretórios de VELHO e NOVO, e não das cópias do
 # temporário, porque nelas o \emph e o \realce já foram trocados, e a troca
 # só se desfaz no que sai do latexdiff.
 #
@@ -339,7 +340,8 @@ latexdiff --flatten --packages=biblatex --config="$PICT" --config="$SIGLAS" \
   { print }
   END { if (!feito) { print "latexdiff-tcc.sh: sem \\begin{document} na saída do latexdiff" > "/dev/stderr"; exit 1 } }' |
   "$BIN/glossario-no-latexdiff.py" "$(dirname "$1")/glossario.tex" \
-    "$(dirname "$2")/glossario.tex" |
+    "$(dirname "$2")/glossario.tex" "$(dirname "$1")/siglas.tex" \
+    "$(dirname "$2")/siglas.tex" |
   "$BIN/listagem-no-latexdiff.py" --velho="$(cd "$(dirname "$1")" && pwd)" |
   "$BIN/par-no-latexdiff.py" --velho="$(cd "$(dirname "$1")" && pwd)" \
     --novo="$(cd "$(dirname "$2")" && pwd)" |

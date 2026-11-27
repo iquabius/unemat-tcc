@@ -328,8 +328,8 @@ contra o HEAD, mostra marcado o texto não aprovado dos capítulos e dos
 apêndices, e pode marcar também o do capítulo commitado sem o `.tex`
 reexportado. O que se marca à parte (as
 figuras, as tabelas inteiras novas ou apagadas, as listagens, a
-descrição de um verbete do glossário) e o que
-muda sem marca, como as siglas, o resto de um verbete, a classe, os
+descrição de um verbete do glossário ou da lista de siglas) e o que
+muda sem marca, como o resto de um verbete, a classe, os
 estilos e as imagens, estão no `readme.org`, seção "Acompanhar o
 latexdiff ao vivo".
 _Avoid_: diff ao vivo (o nome até 2026-11-07: "diff" fica para o `git

@@ -311,9 +311,10 @@ montar() {
   # árvore dos capítulos que não se reexportaram), os .tex exportados por
   # exportar() e, da árvore, o que não sai de um .org (latex_sem_org()),
   # trazido a cada PDF. O --flatten lê os apêndices do lado de NOVO, o
-  # bin/glossario-no-latexdiff.py lê o glossario.tex ao lado do tcc.tex de
-  # cada lado, e o bin/figura-no-latexdiff.py compila em novo/latex/, com
-  # as siglas, a classe e os estilos dali. Só se copia o arquivo sem cópia
+  # bin/glossario-no-latexdiff.py lê o glossario.tex e o siglas.tex ao lado
+  # do tcc.tex de cada lado, e o bin/figura-no-latexdiff.py compila em
+  # novo/latex/, com as siglas, a classe e os estilos dali. Só se copia o
+  # arquivo sem cópia
   # ou cuja data difere dela, para mais ou para menos: o cp -p
   # dá à cópia a data do original, a imagem que não mudou não se copia de
   # novo, e o arquivo trocado por um mais velho (cp -p, tar) também chega.
@@ -494,15 +495,15 @@ gerar() {
 # quantos arquivos a lista tem.
 #
 # O que muda nos apêndices sai marcado, porque o --flatten os expande; no
-# glossário, só a descrição de um verbete sai marcada, pelo
-# bin/glossario-no-latexdiff.py. O que muda nas siglas, no resto de um
+# glossário e na lista de siglas, só a descrição de um verbete sai
+# marcada, pelo bin/glossario-no-latexdiff.py. O que muda no resto de um
 # verbete, na classe, nos estilos e nas imagens refaz o PDF sem marca: o
 # --flatten não abre o \loadglsentries, o \documentclass, o \usepackage
 # nem o \RequirePackage, o latexdiff não lê as imagens, e o PDF inteiro,
-# o texto apagado inclusive, sai com as siglas, a classe, os estilos e as
-# imagens da árvore; o verbete que saiu do glossário continua definido
-# pelo lado de antes, pelo bin/glossario-no-latexdiff.py, para o texto
-# apagado achar o rótulo.
+# o texto apagado inclusive, sai com os verbetes, a classe, os estilos e
+# as imagens da árvore; o verbete que saiu do glossário ou das siglas
+# continua definido pelo lado de antes, pelo bin/glossario-no-latexdiff.py,
+# para o texto apagado achar o rótulo.
 latex_sem_org() {
   local f capitulos
   capitulos=$(for f in texto/*.org; do tex_de "$f"; done)
@@ -716,11 +717,10 @@ novo_da_arvore() {
   # latexdiff diferenças de exportação. Roda na partida e a cada BASE
   # nova, porque o commit que move a BASE pode trazer à árvore o .tex de
   # um capítulo cujo .org não mudou (o .tex reexportado), e novo/ ficaria
-  # com o capítulo da partida, que sairia no latexdiff ao contrário. As
-  # siglas, os estilos e as figuras o LuaLaTeX lê da árvore, em
-  # texto/latex/. O link fig/ ao lado de
-  # novo/latex/ dá ao \graphicspath{{../}} do tcc.tex as figuras de
-  # texto/fig/, para o bin/figura-no-latexdiff.py compilar a figura
+  # com o capítulo da partida, que sairia no latexdiff ao contrário. Os
+  # estilos e as figuras o LuaLaTeX lê da árvore, em texto/latex/. O link
+  # fig/ ao lado de novo/latex/ dá ao \graphicspath{{../}} do tcc.tex as
+  # figuras de texto/fig/, para o bin/figura-no-latexdiff.py compilar a figura
   # alterada; desde 02c979bf (2026-11-01) o git não guarda arquivo nela,
   # e o link fica quebrado no checkout em que ela não existe.
   local arquivos

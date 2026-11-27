@@ -306,8 +306,9 @@ class Filtrar(unittest.TestCase):
         self.assertIn("chave sem fechar", r.stderr)
 
     def test_sem_o_novo_avisa(self):
-        r = subprocess.run([sys.executable, str(SCRIPT), "/nao/ha.tex",
-                            "/nao/ha.tex"], input=TEX, capture_output=True,
+        r = subprocess.run([sys.executable, str(SCRIPT), "/nao/glossario.tex",
+                            "/nao/glossario.tex"], input=TEX,
+                           capture_output=True,
                            text=True, check=True)
         self.assertEqual(r.stdout, TEX)
         self.assertIn("sem o glossario.tex do lado novo", r.stderr)
@@ -338,6 +339,66 @@ class Filtrar(unittest.TestCase):
                  novo], input=TEX, capture_output=True, text=True,
                 check=True).stdout
         self.assertIn("description={" + lado("add", "+Um.") + "}", saida)
+
+
+class Siglas(unittest.TestCase):
+    """O siglas.tex, no mesmo filtro: a linha dele se troca como a do
+    glossário, e as macros saem uma vez, antes do primeiro bloco."""
+
+    def test_sigla_nova_marcada_e_macros_uma_vez_antes(self):
+        saida = glossario.filtrar_todos(TEX, [
+            ("glossario", verbete("a", "Um."), verbete("a", "Dois.")),
+            ("siglas", verbete("s", "Velha."),
+             verbete("s", "Velha.") + verbete("diel", "Nova.")),
+        ])
+        self.assertNotIn("\\loadglsentries{siglas}", saida)
+        self.assertNotIn("\\loadglsentries{glossario}", saida)
+        self.assertIn("description={" + lado("add", "+Nova.") + "}", saida)
+        self.assertIn(troca("Um.", "Dois."), saida)
+        self.assertEqual(saida.count("\\newlength{\\DIFglsrecuolargura}"), 1)
+        self.assertLess(saida.index("%DIF GLOSSARIO"),
+                        saida.index("\\newglossaryentry{s}"))
+        self.assertIn("%DIF FIM DE siglas.tex\n", saida)
+        self.assertIn("%DIF FIM DO GLOSSARIO\n\\begin{document}", saida)
+
+    def test_rotulo_que_muda_de_lista_se_define_uma_vez(self):
+        saida = glossario.filtrar_todos(TEX, [
+            ("glossario", verbete("n", "Termo."), ""),
+            ("siglas", "", verbete("n", "Sigla.", "N")),
+        ])
+        self.assertEqual(saida.count("\\newglossaryentry{n}"), 1)
+        self.assertNotIn("\\DIFglssaiu{n}", saida)
+
+    def test_so_o_glossario_trocado_leva_as_macros(self):
+        saida = glossario.filtrar_todos(TEX, [
+            ("siglas", verbete("s", "X."), None),
+            ("glossario", None, verbete("a", "Um.")),
+        ])
+        self.assertIn("\\loadglsentries{siglas}\n%DIF GLOSSARIO", saida)
+
+    def test_pela_linha_de_comando(self):
+        with tempfile.TemporaryDirectory() as d:
+            novo = os.path.join(d, "novo")
+            os.mkdir(novo)
+            Path(novo, "glossario.tex").write_text(verbete("a", "Um."),
+                                                   encoding="utf-8")
+            Path(novo, "siglas.tex").write_text(verbete("s", "Sig."),
+                                                encoding="utf-8")
+            r = subprocess.run(
+                [sys.executable, str(SCRIPT),
+                 os.path.join(d, "glossario.tex"),
+                 os.path.join(novo, "glossario.tex"),
+                 os.path.join(d, "siglas.tex"),
+                 os.path.join(novo, "siglas.tex")],
+                input=TEX, capture_output=True, text=True, check=True)
+        self.assertIn("description={" + lado("add", "+Sig.") + "}", r.stdout)
+        self.assertIn("description={" + lado("add", "+Um.") + "}", r.stdout)
+
+    def test_numero_impar_de_arquivos_recusa(self):
+        r = subprocess.run([sys.executable, str(SCRIPT), "a.tex", "b.tex",
+                            "c.tex"], input=TEX, capture_output=True,
+                           text=True)
+        self.assertEqual(r.returncode, 2)
 
 
 if __name__ == "__main__":
