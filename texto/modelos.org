@@ -1499,8 +1499,10 @@ trabalhos relacionados.
   [[textcite:courtney2003][p. 11-12]] comparou a especificação funcional de um
   tocador de mídia com a mesma interface em Java com Swing, em que os ciclos de
   realimentação se escondem nas listas de /listeners/.
-  No estilo imperativo, como no Swing, cada tratador de evento precisa trazer o
-  código que atualiza todos os objetos afetados.
+  Nos tratadores de eventos imperativos tradicionais, cada tratador precisa
+  incluir código que faça com que todos os objetos afetados sejam atualizados.
+  Deixar um objeto sem atualização ou esquecer de notificar os /listeners/
+  registrados é uma fonte comum de erros sutis [[cite:courtney2003][p. 118]].
 
   [[textcite:salvaneschi2017][p. 1125-1134]] testaram uma afirmação repetida,
   ainda sem evidência empírica suficiente, de que a [[gls:pr]] torna os

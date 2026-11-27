@@ -4,15 +4,11 @@
 * [[file:../modelos.org::avaliaram com usuários duas][modelos: avaliaram com usuários duas]], p. 11-12
 - Frase: “Courtney (2003, p. 11-12) comparou a especificação funcional de
   um tocador de mídia com a mesma interface em Java com Swing, em que os
-  ciclos de realimentação se escondem nas listas de /listeners/. No estilo
-  imperativo, como no Swing, cada tratador de evento precisa trazer o
-  código que atualiza todos os objetos afetados.”
+  ciclos de realimentação se escondem nas listas de /listeners/.”
 - Trecho: “In the Swing implementation, the feedback loops are hidden from
-  the programmer in the listener lists” (p. 11); “every event handler must
-  include code to update all of the appropriate objects in response to the
-  event” (p. 12); no resumo, o contraste com “a more traditional ‘rapid
-  prototype’ implementation using an imperative, object-oriented toolkit
-  (Java/Swing)” (p. 1).
+  the programmer in the listener lists” (p. 11); no resumo, o contraste com
+  “a more traditional ‘rapid prototype’ implementation using an
+  imperative, object-oriented toolkit (Java/Swing)” (p. 1).
 - Lido em: =acervo/courtney2003-functional-ui.pdf=, p. 11, 12 e 1 do PDF.
 - Observação: as páginas são as posições no PDF da cópia do autor, de 17
   páginas sem número impresso, e não as dos anais (p. 107-123), que não
@@ -20,6 +16,30 @@
   O /toolkit/ se chama Fruit, “Functional Reactive User Interface
   Toolkit”, e a frase não usa o nome.
 - Conferido: 2026-11-03.
+* [[file:../modelos.org::avaliaram com usuários duas][modelos: avaliaram com usuários duas]], p. 118 (os tratadores imperativos)
+- Frase: “Nos tratadores de eventos imperativos tradicionais, cada
+  tratador precisa incluir código que faça com que todos os objetos
+  afetados sejam atualizados. Deixar um objeto sem atualização ou esquecer
+  de notificar os /listeners/ registrados é uma fonte comum de erros
+  sutis (Courtney, 2003, p. 118).”
+- Trecho: “In traditional imperative event handlers, every event handler
+  must include code to update all of the appropriate objects in response
+  to the event. A common source of subtle bugs in imperative GUI programs
+  is forgetting to update some particular object in response to a
+  particular event, or (even worse) updating the local state of an
+  object, but forgetting to notify registered listeners.” (p. 118)
+- Lido em: =acervo/courtney2003-functional-ui.publicada.pdf=, p. 12 do PDF
+  (p. 118).
+- Observação: até 2026-11-27, a frase dizia, sem citação, “No estilo
+  imperativo, como no Swing, cada tratador de evento precisa trazer o
+  código que atualiza todos os objetos afetados”. O trecho é uma
+  afirmação geral sobre os tratadores imperativos, e não só sobre o
+  Swing, que é o exemplo anterior; no exemplo, o /listener/ de cada botão
+  altera o modelo, e os /listeners/ do modelo atualizam os botões (p. 117),
+  e por isso a
+  frase diz “faça com que [...] sejam atualizados”, e não que o tratador
+  atualiza cada objeto (decisão do autor de 2026-11-27).
+- Conferido: 2026-11-27.
 * [[file:../comparacao.org::Nas dependências ocultas, a leitura responde][comparacao: Nas dependências ocultas, a leitura responde]], p. 119
 - Frase: “Nas dependências ocultas, a leitura responde, por exigência de
   coordenação, a três perguntas adaptadas de Courtney (2003, p. 119): o que
