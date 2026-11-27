@@ -31,8 +31,8 @@ alteração de estado aos valores que dependem dela e à tela.
 
 No navegador, as sub-rotinas desse código do avesso são /callbacks/
 [[cite:gallaba2015][p. 1]].
-Os /callbacks/, também chamados de /listeners/ ou /event handlers/, são um dos
-mecanismos do /Observer Pattern/
+Os /callbacks/ que tratam eventos, também chamados de /event handlers/, são um
+dos mecanismos do /Observer Pattern/
 [[cites:&bainomugisha2013 p. 52:2;&salvaneschi2017 p. 1125]].
 Como não se sabe em que ordem os /callbacks/ serão chamados, coordenar as
 alterações do estado compartilhado pode ser desconcertante e está longe de ser

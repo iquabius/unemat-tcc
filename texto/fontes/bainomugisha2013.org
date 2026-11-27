@@ -264,7 +264,7 @@
   autor).
 - Conferido: 2026-10-30; de novo em 2026-11-18.
 * [[file:../intro.org::No navegador, as sub-rotinas desse][intro: No navegador, as sub-rotinas desse]], p. 52:2 (os /event handlers/)
-- Frase: “Os /callbacks/, também chamados de /listeners/ ou /event
+- Frase: “Os /callbacks/ que tratam eventos, também chamados de /event
   handlers/, são um dos mecanismos do /Observer Pattern/ (Bainomugisha et
   al., 2013, p. 52:2; Salvaneschi et al., 2017, p. 1125).”
 - Trecho: “Using traditional programming solutions (such as design
@@ -277,12 +277,14 @@
   PDF (cabeçalho “:2”).
 - Observação: sustenta o sinônimo /event handlers/ e os /callbacks/ nas
   soluções tradicionais, entre elas os padrões de projeto; o /Observer
-  Pattern/ com /callbacks/ está em salvaneschi2017, p. 1125. /Listeners/
-  é o nome da plataforma (=addEventListener=), sem fonte. A frase é do
+  Pattern/ com /callbacks/ está em salvaneschi2017, p. 1125. O sinônimo
+  vale para os /callbacks/ assíncronos que tratam eventos, e não para todo
+  /callback/; /listeners/ saiu em 2026-11-27, porque nenhuma das duas
+  páginas o dá (checagem da v0.13, passada 1). A frase é do
   autor, na pergunta socrática da segunda passada da checagem
   adversarial, que liga os /callbacks/ ao padrão depois que a definição
   dele foi para =prog.org= (1704ce60).
-- Conferido: 2026-10-30.
+- Conferido: 2026-10-30; de novo em 2026-11-27.
 * [[file:../intro.org::As interfaces gráficas costumam ter estado][intro: As interfaces gráficas costumam ter estado]], p. 52:2 (o gerenciamento de estado)
 - Frase: “Essa coordenação, tema desta pesquisa, se divide aqui em dois
   eixos: a orquestração de eventos [...] e o gerenciamento de estado
