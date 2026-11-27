@@ -1,4 +1,4 @@
-# Quarto ciclo (tcc-t81w, 2026-10-26), eixo 5: DOI das versões publicadas das teses e dissertações incluídas
+# Quarto ciclo (tcc-t81w, 26/10/2026), eixo 5: DOI das versões publicadas das teses e dissertações incluídas
 
 Comandos: python3 ~/.claude/skills/escrita-academica/scripts/buscar_literatura.py doi "<título>" (OpenAlex, até o HTTP 429 da cota diária) e, depois do 429, a API do Crossref:
 curl "https://api.crossref.org/works?rows=3&select=DOI,title,author,issued,container-title,is-referenced-by-count&query.bibliographic=<título e autores>"

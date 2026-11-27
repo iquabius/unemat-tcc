@@ -1,4 +1,4 @@
-# Quarto ciclo (tcc-t81w, 2026-10-26), eixo 3: a tese de Perez Dominguez (2018, Nottingham) e o artigo dela sobre interfaces gráficas, nos dois sentidos
+# Quarto ciclo (tcc-t81w, 26/10/2026), eixo 3: a tese de Perez Dominguez (2018, Nottingham) e o artigo dela sobre interfaces gráficas, nos dois sentidos
 # A tese não tem DOI, e o buscar_literatura.py só segue por DOI; as referências e os citantes vieram da API do OpenAlex pelo id W.
 # Comandos:
 #   python3 ~/.claude/skills/escrita-academica/scripts/buscar_literatura.py doi "Extensible and robust functional reactive programming" --autor Perez

@@ -1,4 +1,4 @@
-# Quarto ciclo (tcc-t81w, 2026-10-26), eixo 3: consultas para localizar Zid et al. (2024), que as referências de Zampetti et al. no OpenAlex não trazem
+# Quarto ciclo (tcc-t81w, 26/10/2026), eixo 3: consultas para localizar Zid et al. (2024), que as referências de Zampetti et al. no OpenAlex não trazem
 # Comandos:
 #   python3 ~/.claude/skills/escrita-academica/scripts/buscar_literatura.py buscar "comprehensibility functional constructs Python" --desde 2022 --n 15
 #   python3 ~/.claude/skills/escrita-academica/scripts/buscar_literatura.py doi "functional constructs comprehension Python developers" --autor Zid

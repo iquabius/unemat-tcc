@@ -314,6 +314,9 @@ A exceção é o `**Resumo (DD/MM/AAAA):**` de
 `bin/lembrete-do-chat.py` lê no formato brasileiro. O resto do corpo e
 das notas das tarefas, as mensagens de commit e as linhas "Conferido:"
 da matriz `texto/fontes/` continuam em ISO, que o autor não mudou ali.
+Nos registros das buscas de `docs/bibliografia/buscas/` (`.txt`), a
+data muda só nas linhas `#` do cabeçalho, escritas pelo agente; a saída
+das bases, embaixo, fica como veio.
 
 ## ADRs
 

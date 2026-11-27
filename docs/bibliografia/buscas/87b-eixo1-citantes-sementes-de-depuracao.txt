@@ -1,4 +1,4 @@
-# Quarto ciclo (tcc-t81w, 2026-10-26), eixo 1: citantes das três sementes de depuração da PR
+# Quarto ciclo (tcc-t81w, 26/10/2026), eixo 1: citantes das três sementes de depuração da PR
 
 ## Citantes de Debugging for reactive programming (Salvaneschi e Mezini, 2016, ICSE): 37
 # python3 /home/gambi/.claude/skills/escrita-academica/scripts/buscar_literatura.py citantes 10.1145/2884781.2884815 --todos

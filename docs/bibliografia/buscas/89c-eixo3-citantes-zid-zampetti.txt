@@ -1,4 +1,4 @@
-# Quarto ciclo (tcc-t81w, 2026-10-26), eixo 3: iteração 1 para a frente, os citantes de Zid et al. (2024, ICSE) e de Zampetti et al. (2022, ICSME; 2025, EMSE)
+# Quarto ciclo (tcc-t81w, 26/10/2026), eixo 3: iteração 1 para a frente, os citantes de Zid et al. (2024, ICSE) e de Zampetti et al. (2022, ICSME; 2025, EMSE)
 # Comandos:
 #   python3 ~/.claude/skills/escrita-academica/scripts/buscar_literatura.py citantes 10.1145/3597503.3639211 --todos --n 50
 #   python3 ~/.claude/skills/escrita-academica/scripts/buscar_literatura.py citantes 10.1007/s10664-024-10568-z --todos --n 50

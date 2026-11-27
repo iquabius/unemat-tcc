@@ -1,4 +1,4 @@
-# Quarto ciclo (tcc-t81w, 2026-10-26), eixo 5, iteração 1: citantes dos incluídos brasileiros mais fortes
+# Quarto ciclo (tcc-t81w, 26/10/2026), eixo 5, iteração 1: citantes dos incluídos brasileiros mais fortes
 
 O OpenAlex esgotou a cota diária do IP (HTTP 429, "resets at midnight UTC") às 22h39 UTC de 2026-10-26, então o subcomando citantes do buscar_literatura.py não rodou. Os citantes vieram da API do Semantic Scholar:
 

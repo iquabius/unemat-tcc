@@ -1,4 +1,4 @@
-# Quarto ciclo (tcc-t81w, 2026-10-26), eixo 5: BDTD, programação reativa, programação funcional, lambdas e eventos
+# Quarto ciclo (tcc-t81w, 26/10/2026), eixo 5: BDTD, programação reativa, programação funcional, lambdas e eventos
 
 Comando de cada consulta: python3 ~/.claude/skills/escrita-academica/scripts/buscar_literatura.py bdtd "<termos>" --desde 2013 --n 30 (resumos tirados ao gravar)
 

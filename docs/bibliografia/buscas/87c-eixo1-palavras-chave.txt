@@ -1,4 +1,4 @@
-# Quarto ciclo (tcc-t81w, 2026-10-26), eixo 1: consultas por palavras-chave no OpenAlex
+# Quarto ciclo (tcc-t81w, 26/10/2026), eixo 1: consultas por palavras-chave no OpenAlex
 # Três consultas longas voltaram vazias ou fora do tema e não tiveram a saída guardada: 'glitch freedom reactive signals consistency' (0), 'dataflow reactive programming comprehension difficulty developers' (0) e 'reactive programming challenges developers empirical study' (7, nenhum de PR). A busca do OpenAlex exige todos os termos; as cinco abaixo são as versões curtas.
 
 ## Busca 'reactive programming debugging': 30

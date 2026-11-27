@@ -1,4 +1,4 @@
-# Quarto ciclo (tcc-t81w, 2026-10-26), eixo 3: iteração 2 para a frente, os citantes de Uesbeck et al. (2016), Lucas et al. (2019, 2020) e Tirronen (2014)
+# Quarto ciclo (tcc-t81w, 26/10/2026), eixo 3: iteração 2 para a frente, os citantes de Uesbeck et al. (2016), Lucas et al. (2019, 2020) e Tirronen (2014)
 # Comandos:
 #   python3 ~/.claude/skills/escrita-academica/scripts/buscar_literatura.py citantes 10.1145/2884781.2884849 --todos --n 100
 #   python3 ~/.claude/skills/escrita-academica/scripts/buscar_literatura.py citantes 10.5753/jserd.2020.744 --todos --n 50

@@ -1,4 +1,4 @@
-# Quarto ciclo (tcc-t81w, 2026-10-26), eixo 4: citantes de Zimmerle e Gama (2025, SPE)
+# Quarto ciclo (tcc-t81w, 26/10/2026), eixo 4: citantes de Zimmerle e Gama (2025, SPE)
 # Comando: python3 buscar_literatura.py citantes 10.1002/spe.3435 --todos
 # OpenAlex: Total: 2 (mostrando 2)
 

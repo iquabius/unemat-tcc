@@ -1,4 +1,4 @@
-# Quarto ciclo (tcc-t81w, 2026-10-26), eixo 4: iteração 2, citantes de Salvaneschi e Mezini (2016, ICSE), depuração da PR
+# Quarto ciclo (tcc-t81w, 26/10/2026), eixo 4: iteração 2, citantes de Salvaneschi e Mezini (2016, ICSE), depuração da PR
 # Comando: python3 buscar_literatura.py citantes 10.1145/2884781.2884815 --todos
 # OpenAlex: Total: 37 (mostrando 37)
 

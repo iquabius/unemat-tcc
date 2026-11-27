@@ -1,4 +1,4 @@
-# Busca direta pela lacuna no texto completo do OpenAlex (tcc-lf9, 2026-10-09)
+# Busca direta pela lacuna no texto completo do OpenAlex (tcc-lf9, 09/10/2026)
 
 Os termos aparecem em qualquer parte do texto, inclusive nas referências; "React" casa com o verbo e "Angular" e "signals" com outras áreas. Os de 2013 em diante cujo título tem termo de programação ou de interface foram triados pelo título; os marcados, pelo resumo ou pelo texto completo.
 

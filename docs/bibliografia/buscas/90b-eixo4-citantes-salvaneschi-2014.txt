@@ -1,4 +1,4 @@
-# Quarto ciclo (tcc-t81w, 2026-10-26), eixo 4: citantes de Salvaneschi et al. (2014, FSE), desde 2013
+# Quarto ciclo (tcc-t81w, 26/10/2026), eixo 4: citantes de Salvaneschi et al. (2014, FSE), desde 2013
 # Comando: python3 buscar_literatura.py citantes 10.1145/2635868.2635895 --desde 2013 --todos
 # OpenAlex: Total: 39 (mostrando 39)
 
