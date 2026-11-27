@@ -1095,12 +1095,13 @@ implementam princípios da \gls{pr}.
 Ele toma conceitos da \gls{pfr}, mas os implementa de outro modo: o estado
 se escreve de forma explícita \cite[p. 289:24]{lee2025}, e a
 \gls{orquestracao} continua imperativa.
-Desses conceitos vem a \gls{propagacao} por re-renderização: o
-\gls{ambiente} não acompanha que valores cada derivado lê, e, quando o
-estado se altera, o componente inteiro se reexecuta.
+No React, a \gls{propagacao} é por re-renderização: quando o estado se
+altera, o componente inteiro se reexecuta \cite[p. 289:6 e 289:38]{lee2025}.
+Quanto às primitivas de atualização, o React usa \emph{hooks}, e o Flapjax e as
+primeiras versões do Elm, \emph{signals} \cite[p. 289:24-289:25]{lee2025}.
 O Código \ref{code:cronometro-react} escreve em React o cronômetro do Código
 \ref{code:cronometro-solid}: o tempo decorrido é uma constante no corpo do
-componente, que roda de novo a cada renderização \cite[p. 289:38]{lee2025}.
+componente.
 O tratador do clique não atribui o valor novo a uma variável, porque a
 atribuição não altera o estado \cite[p. 289:2]{lee2025}: passa o valor de
 \texttt{agora} a \texttt{setInicio}, a função que o \texttt{useState} devolve, e cada chamada

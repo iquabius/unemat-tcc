@@ -883,12 +883,13 @@ trabalhos relacionados.
   Ele toma conceitos da [[gls:pfr]], mas os implementa de outro modo: o estado
   se escreve de forma explícita [[cite:lee2025][p. 289:24]], e a
   [[gls:orquestracao]] continua imperativa.
-  Desses conceitos vem a [[gls:propagacao]] por re-renderização: o
-  [[gls:ambiente]] não acompanha que valores cada derivado lê, e, quando o
-  estado se altera, o componente inteiro se reexecuta.
+  No React, a [[gls:propagacao]] é por re-renderização: quando o estado se
+  altera, o componente inteiro se reexecuta [[cite:lee2025][p. 289:6 e 289:38]].
+  Quanto às primitivas de atualização, o React usa /hooks/, e o Flapjax e as
+  primeiras versões do Elm, /signals/ [[cite:lee2025][p. 289:24-289:25]].
   O Código [[ref:code:cronometro-react]] escreve em React o cronômetro do Código
   [[ref:code:cronometro-solid]]: o tempo decorrido é uma constante no corpo do
-  componente, que roda de novo a cada renderização [[cite:lee2025][p. 289:38]].
+  componente.
   O tratador do clique não atribui o valor novo a uma variável, porque a
   atribuição não altera o estado [[cite:lee2025][p. 289:2]]: passa o valor de
   =agora= a =setInicio=, a função que o =useState= devolve, e cada chamada
