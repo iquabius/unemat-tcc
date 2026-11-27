@@ -109,7 +109,7 @@ As tarefas vivem no [Beads](https://github.com/gastownhall/beads) (`bd`
 - Orientações: quinzenais, a data muda quando a reunião é remarcada. O
   rótulo `orientacao` marca sempre as tarefas da **próxima** reunião (no
   painel, filtre por ele). Sempre há uma pauta aberta, a da próxima
-  reunião: "Pauta da orientação de AAAA-MM-DD", com prazo na data e o
+  reunião: "Pauta da orientação de DD/MM/AAAA", com prazo na data e o
   rótulo. Pontos novos entram nas notas dela, com a decisão pedida, a
   proposta e a fonte; o que fazer quando a reunião é remarcada e depois
   dela está em `docs/processo/tarefas-no-beads.md`, seção "A pauta de
@@ -129,7 +129,7 @@ As tarefas vivem no [Beads](https://github.com/gastownhall/beads) (`bd`
   quebras de linha: parágrafos curtos separados por linha em branco, lista
   com `-` para itens paralelos (trabalhos, critérios, passos, achados),
   nunca um bloco corrido emendado por ponto e vírgula. Nas notas, cada
-  entrada abre com `## AAAA-MM-DD: assunto`. Escreva o texto num arquivo e
+  entrada abre com `## DD/MM/AAAA: assunto`. Escreva o texto num arquivo e
   passe-o: `--body-file arquivo`; nas notas, `--append-notes "$(cat
   arquivo)"`, com o arquivo começando por uma linha em branco, porque
   `--notes` substitui todas as notas.
@@ -298,6 +298,22 @@ Todo texto de nota, tarefa ou ADR: conclusão primeiro, datas absolutas, uma
 palavra por conceito (`GLOSSARY.md`), sem alusão à conversa que o gerou e
 sem decalque do inglês (`portugues-idiomatico.md` da `escrita-academica`,
 seção "Decalque").
+
+A data se escreve no formato brasileiro, "27/11/2026", nas notas de
+`docs/`, nos ADRs, no `GLOSSARY.md`, nos `AGENTS.md` e nas skills do
+projeto, e também no cabeçalho das notas novas das tarefas (os já
+gravados ficam em ISO) e no título da pauta (decisão do autor de
+27/11/2026). Fica em ISO o que se lê ou se ordena por máquina: os nomes
+`AAAA-MM-DD-<assunto>` de `tmp/` e de `acervo/candidatas/`, o `--due`
+do `bd`, a coluna `data` do `acervo/procedencia.tsv`, o `urldate` do
+`refs.bib`, os carimbos do git e do `bd`, os `tabelas.md` que o
+`analisar.py` de `docs/plataformas/scripts-da-medida/` gera e a data
+que faz parte de um caminho, de um comando ou de um exemplo de código.
+A exceção é o `**Resumo (DD/MM/AAAA):**` de
+`docs/processo/estimativa-de-paginas.md`, que o
+`bin/lembrete-do-chat.py` lê no formato brasileiro. O resto do corpo e
+das notas das tarefas, as mensagens de commit e as linhas "Conferido:"
+da matriz `texto/fontes/` continuam em ISO, que o autor não mudou ali.
 
 ## ADRs
 

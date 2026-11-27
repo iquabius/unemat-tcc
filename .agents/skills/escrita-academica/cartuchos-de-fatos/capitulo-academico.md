@@ -400,7 +400,7 @@ de trabalho) e mostre o resumo na conversa. Trechos na língua do texto.
 ```markdown
 # Checagem adversarial: <capítulo>, passada <1|2>
 
-Commit lido: <hash>. Data: AAAA-MM-DD. Afirmações: N, em L lotes.
+Commit lido: <hash>. Data: DD/MM/AAAA. Afirmações: N, em L lotes.
 Vereditos: falso n, impreciso n, enganoso n, sem fonte n, sem acesso n,
 correto n.
 Lógica: n achados.

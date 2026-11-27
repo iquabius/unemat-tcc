@@ -17,7 +17,7 @@ Resumo", quando a mensagem do autor fala do assunto; quando é o agente
 que traz o assunto, ele os lê aqui, pelo mesmo critério (decisão do
 autor em 2026-11-04).
 
-**Resumo (2026-11-18):**
+**Resumo (18/11/2026):**
 - PDF sem anexo: ≈ 323 páginas
 - Análise: ≈ 240
 - Anexo de código: ≈ 12
@@ -41,9 +41,10 @@ autor em 2026-11-04).
 ## A forma do Resumo
 
 O hook lê a forma abaixo (decisão do autor em 2026-10-25, para o leitor
-correr os olhos pelos números em vez de ler um parágrafo):
+correr os olhos pelos números em vez de ler um parágrafo; a data do
+Resumo no formato brasileiro, de 27/11/2026):
 
-- a linha `**Resumo (AAAA-MM-DD):**`, com a data da conta, e embaixo um
+- a linha `**Resumo (DD/MM/AAAA):**`, com a data da conta, e embaixo um
   item por linha, sempre nesta ordem: PDF sem anexo, análise, anexo de
   código, PDF com anexo e, por fim, quando houver, uma linha "Fora da
   conta" com o que uma decisão pendente pode somar, do menor ao maior

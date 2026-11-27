@@ -66,7 +66,7 @@ ARQUIVO_DE_ADR = re.compile(r"^\d{4}-.+\.md$")
 # A linha de abertura de cada bloco; o grupo "resto" é o que sobra dela
 # depois do rótulo, e vira o primeiro item quando não está vazio.
 RESUMO = re.compile(
-    r"^\*\*Resumo \((?P<data>\d{4}-\d{2}-\d{2})\):\*\*\s*(?P<resto>.*)$")
+    r"^\*\*Resumo \((?P<data>\d{2}/\d{2}/\d{4})\):\*\*\s*(?P<resto>.*)$")
 RESUMO_CURTO = re.compile(r"^\*\*Resumo curto:\*\*\s*(?P<resto>.*)$")
 RESUMO_DETALHES = re.compile(r"^\*\*Resumo, detalhes:\*\*\s*(?P<resto>.*)$")
 

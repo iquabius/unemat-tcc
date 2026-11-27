@@ -164,7 +164,7 @@ Cada achado da lente é um cartão:
 ### <tecnologia>: <a construção, em poucas palavras>
 
 - Código: `<arquivo>:<linha>`, no commit <sha>
-- Fonte: <link>, nível <1 a 4>, lida em <AAAA-MM-DD>
+- Fonte: <link>, nível <1 a 4>, lida em <DD/MM/AAAA>
 - O que a fonte mostra: <a forma, numa frase>
 - O que o código faz: <a forma, numa frase>
 - Efeito na comparação: <o que muda se o código seguir a fonte: o
