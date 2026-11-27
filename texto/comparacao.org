@@ -336,8 +336,7 @@
 
   Na terceira [[gls:rodada]], no Login e no Placar ao Vivo, o [[gls:nucleo]]
   anda também na [[gls:orquestracao]], sem trocar de [[gls:tecnologia]].
-  O Effect leva o Web Component à [[gls:orquestracao]] sequencial, em que o
-  código espera o próximo evento e segue em ordem.
+  O Effect leva o Web Component à [[gls:orquestracao]] sequencial.
   O =useReducer= leva o React à [[gls:orquestracao]] por mensagem: cada evento
   vira uma ação, e uma função pura, o /reducer/, recebe o estado e a ação e
   devolve o estado seguinte cite:meta2026d.
