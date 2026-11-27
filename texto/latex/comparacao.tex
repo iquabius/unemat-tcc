@@ -902,6 +902,14 @@ impacto que um adotado por uma comunidade \cite[p. 76]{sim2003}.
 O delineamento compara categorias, e não artefatos: cada \gls{modelo-prog}
 tem uma \gls{tecnologia} no \gls{nucleo}, ou duas, no caso do Lit e do
 React, e o \gls{perfil} dele generaliza a partir delas.
+No \gls{nucleo}, a \gls{propagacao} por combinadores se escreve só com o
+RxJS.
+Operadores semelhantes podem ter semânticas diferentes entre bibliotecas
+\cite[p. 6]{mogk}.
+O \texttt{zipWith}, que combina duas ocorrências de eventos numa só, pode exigir que
+ambas derivem, direta ou indiretamente, da mesma ocorrência de um evento de
+entrada ou esperar, sem bloquear, até que haja ao menos uma ocorrência de cada
+evento \cite[p. 6]{mogk}.
 Os passos também isolam pouco: o do Web Component ao Lit muda também a
 \gls{montagem} das partes repetidas.
 Ali o contraste entre os dois passos não separa as mudanças, porque o React

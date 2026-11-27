@@ -1,0 +1,47 @@
+#+title: mogk: Mogk (2015), Reactive Interfaces: Combining Events and Expressing Signals
+#+startup: overview
+
+* [[file:../intro.org::O delineamento tem limitações em quatro pontos][intro: O delineamento tem limitações em quatro pontos]], p. 6
+- Frase: “Operações semelhantes sobre eventos, por exemplo, podem ter
+  semânticas diferentes de uma biblioteca de PR para outra (Mogk, 2015,
+  p. 6).”
+- Trecho: “The operations on events and signals described in Section 2
+  are supported by multiple frameworks but their underlying abstractions
+  have different semantics, resulting in similar combinators from
+  different libraries having subtle semantic differences.” (seção 3.4,
+  “Synchronicity”, p. 6)
+- Lido em: =acervo/mogk-reactive-interfaces.pdf=, p. 6 do PDF; o
+  preprint não tem página impressa.
+- Observação: a frase segue a de que a conclusão sobre cada modelo de
+  programação generaliza a partir de uma ou duas tecnologias. A revisão
+  por pares vem da tese do autor (Mogk 2021, p. 11 e 13); o REBLS 2015
+  o lista entre os trabalhos aceitos. Entrou na checagem adversarial da
+  v0.13, decisão do autor de 2026-11-26.
+- Conferido: 2026-11-26.
+
+* [[file:../comparacao.org::O delineamento compara categorias][comparacao: O delineamento compara categorias]], p. 6 (semântica entre bibliotecas)
+- Frase: “Operadores semelhantes podem ter semânticas diferentes entre
+  bibliotecas (Mogk, 2015, p. 6).”
+- Trecho: “resulting in similar combinators from different libraries
+  having subtle semantic differences.” (seção 3.4, p. 6)
+- Lido em: =acervo/mogk-reactive-interfaces.pdf=, p. 6 do PDF.
+- Observação: a frase anterior, que diz que no núcleo a propagação por
+  combinadores se escreve só com o RxJS, vem do próprio capítulo, e não
+  de Mogk.
+- Conferido: 2026-11-26.
+
+* [[file:../comparacao.org::O delineamento compara categorias][comparacao: O delineamento compara categorias]], p. 6 (zipWith)
+- Frase: “O zipWith, que combina duas ocorrências de eventos numa só,
+  pode exigir que ambas derivem, direta ou indiretamente, da mesma
+  ocorrência de um evento de entrada ou esperar, sem bloquear, até que
+  haja ao menos uma ocorrência de cada evento (Mogk, 2015, p. 6).”
+- Trecho: “One possibility of zipWith semantics is to accept only events
+  occurring at the same time, that is, if the event occurrence is
+  derived, possibly transitively, from one occurrence of a common shared
+  input event. Another option is to wait without blocking until both
+  events have at least one occurrence to trigger the composed event”
+  (seção 3.4, p. 6)
+- Lido em: =acervo/mogk-reactive-interfaces.pdf=, p. 6 do PDF.
+- Observação: Mogk não diz qual biblioteca segue cada leitura; por isso
+  a frase diz “pode”, e nenhuma das duas se atribui ao RxJS.
+- Conferido: 2026-11-26.
