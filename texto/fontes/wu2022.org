@@ -1,0 +1,26 @@
+#+title: wu2022: Wu et al. (2022), DIEL: Interactive Visualization beyond the Here and Now
+#+startup: overview
+
+* [[file:../intro.org::Nenhum desses trabalhos compara, sobre as mesmas interfaces][intro: Nenhum desses trabalhos compara, sobre as mesmas interfaces]], seção 8 (os casos mais próximos)
+- Frase: “Os autores do DIEL (Declarative Interaction Event Log) e do
+  Nebula também avaliam pelas DCs as notações que propuseram para a visualização interativa (Chen et al.,
+  2022, seção 8.2; Wu et al., 2022, seção 8).”
+- Trecho: “We evaluate the programming experience of DIEL using the
+  Cognitive Dimensions of Notation [5], a set of considerations to
+  evaluate the effectiveness of notational systems. [...] We pick a
+  relevant subset and contrast the effectiveness of DIEL against that of
+  current common practices.” (seção 8, “A Discussion of DIEL’s
+  Usability”); “in stark contrast to modern methods for browser-based
+  interactive visualization” e “developers write declarative queries
+  over the data and event logs” (resumo); a sigla se expande na nota de
+  rodapé 1, “Declarative Interaction Event Log” (p. 2)
+- Lido em: =acervo/candidatas/2026-11-05-lacuna/wu2022-diel-visualization.pdf=,
+  cópia do arXiv (1907.00062v2, 2021), p. 1, 2 e 8 do PDF.
+- Observação: a cópia não é a da TVCG (v. 28, n. 1, p. 737-746), e a
+  correspondência das páginas não se conferiu; por isso a citação vai
+  pela seção. A notação é para a visualização no navegador, o que a
+  frase anterior do parágrafo diz com “na web”. Entrou na checagem
+  adversarial da v0.13, que achou a lista dos casos mais próximos
+  fechada em dois, contra o apêndice da revisão (decisão do autor de
+  2026-11-26).
+- Conferido: 2026-11-26.

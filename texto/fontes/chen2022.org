@@ -1,0 +1,21 @@
+#+title: chen2022: Chen et al. (2022), Nebula: A Coordinating Grammar of Graphics
+#+startup: overview
+
+* [[file:../intro.org::Nenhum desses trabalhos compara, sobre as mesmas interfaces][intro: Nenhum desses trabalhos compara, sobre as mesmas interfaces]], seção 8.2 (os casos mais próximos)
+- Frase: “Os autores do DIEL (Declarative Interaction Event Log) e do
+  Nebula também avaliam pelas DCs as notações que propuseram para a visualização interativa (Chen et al.,
+  2022, seção 8.2; Wu et al., 2022, seção 8).”
+- Trecho: “To assess the design intuition and usability of Nebula, we
+  conduct an analysis using the Cognitive Dimensions of Notation
+  framework [5]” (seção 8.2, “Cognitive Dimensions of Notation”, p. 11),
+  com 9 das 14 dimensões; “Nebula is an open-source
+  toolkit implemented in JavaScript and is available at
+  https://nebula-vis.github.io/” (seção 7, “Proof-of-concept
+  implementation”, p. 9)
+- Lido em: =acervo/candidatas/2026-11-05-lacuna/scihub-ftw/chen2022-nebula-grammar.pdf=,
+  versão aceita de 15 p., p. 9 e 11 impressas.
+- Observação: a cópia não é a da TVCG (v. 28, n. 12, p. 4127-4140), e
+  a correspondência das páginas não se conferiu; por isso a citação vai
+  pela seção. Entrou na checagem adversarial da v0.13 com o DIEL
+  (decisão do autor de 2026-11-26).
+- Conferido: 2026-11-26.
