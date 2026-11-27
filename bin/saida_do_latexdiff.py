@@ -329,6 +329,27 @@ class Leitura:
         no = self.no_em(k)
         return no if no is not None and no.tipo == "literal" else None
 
+    def texto_em(self, k, apagado=True):
+        """Se o caractere k é texto que o TeX lê ou, com apagado, código
+        apagado, e não parte de um comando (a chave do \\{), de um comentário
+        nem de um literal. Fora do trecho lido, como no preâmbulo, conta."""
+        no = self.no_em(k)
+        return no is None or (no.tipo == "texto" and (apagado or not no.apagado))
+
+    def fim_do_par(self, k, fecha="}", apagado=True):
+        """A posição depois da chave ou do colchete que fecha o argumento
+        que abre em k, contadas as chaves que são texto (texto_em()); None, sem ele."""
+        nivel = 0
+        for m in re.compile(r"[{}\]]").finditer(self.tex, k + 1):
+            if not self.texto_em(m.start(), apagado):
+                continue
+            if nivel == 0 and m[0] == fecha:
+                return m.end()
+            nivel += (m[0] == "{") - (m[0] == "}")
+            if nivel < 0:
+                return None
+        return None
+
     def bloco_em(self, k):
         """O bloco em que está a posição k, das marcas inclusive, ou None."""
         i = bisect.bisect_right(self._blocos, k) - 1

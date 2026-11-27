@@ -134,7 +134,17 @@ nos controles".
 ## No latexdiff ao vivo e no latexdiff entre marcos
 
 - `\todo` e os comandos de nota de um argumento só entram no
-  `\DIFaddbegin`, fora do `\DIFadd`, e compilam.
+  `\DIFaddbegin`, fora do `\DIFadd`, e compilam. O `\notamudou` e o
+  `\notapergunta` são a exceção: o `bin/latexdiff-tcc.sh` os declara
+  `--append-context2cmd`, as palavras mudadas do argumento saem
+  marcadas, e a nota nova inteira sai com o texto do argumento no
+  `\DIFadd`, como o do corpo, que deixa sem marca o texto de um comando
+  que o latexdiff não conhece (o `\linktexto`); a apagada inteira, sem
+  sigla, fica no comentário, e nunca dentro de outra nota; a reescrita
+  quase por inteiro (menos de metade das palavras da mais curta em
+  comum, na mesma ordem) sai como apagada e nova; e o argumento
+  opcional mudado sai sem marca
+  (`bin/nota-no-latexdiff.py`, 2026-11-24 e 2026-11-26).
 - O trecho que só ganhou o realce sai no PDF do latexdiff sem marca de
   mudança e em laranja, salvo o de uma ou duas palavras (abaixo). O
   `bin/latexdiff-tcc.sh` troca cada `\realce{X}` fora de comentário e fora
