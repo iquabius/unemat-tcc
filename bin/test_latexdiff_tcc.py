@@ -1077,8 +1077,9 @@ class GlossarioMudado(Latexdiff):
     def test_compila_e_marca_a_pagina(self):
         # Uma chamada por campo marcado que sai no glossário: a descrição
         # do núcleo, com a velha e a nova, e a do entorno, que saiu e o
-        # texto apagado usa (o \DIFglsusou o põe na lista). Cada uma abre e
-        # fecha, para a página da continuação também entrar.
+        # texto apagado usa (o \DIFglsusou o põe na lista); o título dele,
+        # sem o text, fica sem marca. Cada uma abre e fecha, para a página
+        # da continuação também entrar.
         log = self.compila(vezes=2)
         self.assertEqual((log.count("DIF-ABRE"), log.count("DIF-FECHA")), (3, 3))
 
@@ -1112,6 +1113,40 @@ class GlossarioMudado(Latexdiff):
         self.assertIn("\\DIFglssaiu{entorno}", texto)
 
 
+def termo(rotulo, descricao):
+    return (f"\\newglossaryentry{{{rotulo}}}{{name={{{rotulo}}}, "
+            f"sort={{{rotulo}}},\n  text={{{rotulo}}}, "
+            f"description={{{descricao}}}}}\n")
+
+
+class GlossarioTermoInteiro(Latexdiff):
+    """No glossário do estilo list, de que o termos da classe deriva, o
+    "entorno" sai junto do único uso no texto e o "núcleo" entra, os dois
+    com o text e o sort: o título marcado vai para o rótulo do \\item, que
+    o \\glstarget põe numa caixa."""
+    CASO = (documento("""\
+        O \\gls{entorno}.
+
+        \\printnoidxglossaries
+        """, GLOSSARIES), documento("""\
+        O \\gls{nucleo}.
+
+        \\printnoidxglossaries
+        """, GLOSSARIES))
+    GLOSSARIO = (termo("entorno", "O Cycle.js."),
+                 termo("nucleo", "As cinco interfaces."))
+
+    def test_compila_e_marca_titulo_e_descricao(self):
+        # O título e a descrição do núcleo e do entorno: quatro marcas.
+        for motor in ("lualatex", "pdflatex"):
+            log = self.compila(vezes=2, motor=motor)
+            self.assertEqual((log.count("DIF-ABRE"), log.count("DIF-FECHA")),
+                             (4, 4), motor)
+        texto = sem_comentarios(self.tex)
+        self.assertIn("name={\\DIFglsadd{\\DIFglsaddmudou{nucleo}}}", texto)
+        self.assertIn("name={\\DIFglsdel{\\DIFglsdelmudou{entorno}}}", texto)
+
+
 def sigla(rotulo, nome, descricao):
     return (f"\\newglossaryentry{{{rotulo}}}{{type=\\acronymtype, "
             f"name={{{nome}}}, sort={{{nome}}},\n  text={{{nome}}}, "
@@ -1143,8 +1178,8 @@ class SiglasMudadas(Latexdiff):
     """Na lista de siglas, a API muda de forma longa, a DIEL entra, a XML
     sai junto do único uso dela no texto, e o termo "núcleo" vai do
     glossário para as siglas: a velha e a nova descrição na mesma célula, a
-    sigla que saiu na lista, e o rótulo que muda de lista definido uma vez
-    só."""
+    sigla nova e a que saiu com o título marcado, e o rótulo que muda de
+    lista definido uma vez só."""
     CASO = (lista_de_siglas("O \\gls{api}, o \\gls{xml} e o \\gls{nucleo}.\n"),
             lista_de_siglas("O \\gls{api}, o \\gls{diel} e o \\gls{nucleo}.\n"))
     SIGLAS = (sigla("api", "API", "Application Programming Interface")
@@ -1158,13 +1193,13 @@ class SiglasMudadas(Latexdiff):
     MOTOR = "lualatex"
 
     def test_compila_e_marca_as_tres_siglas(self):
-        # API: a descrição velha e a nova (2); DIEL: a descrição (1); XML,
-        # que saiu e o texto apagado usa: a descrição (1); o núcleo, novo
-        # nas siglas: a descrição (1).
+        # API: a descrição velha e a nova (2); DIEL: o título e a descrição
+        # (2); XML, que saiu e o texto apagado usa: o título e a descrição
+        # (2); o núcleo, novo nas siglas: o título e a descrição (2).
         for motor in ("lualatex", "pdflatex"):
             log = self.compila(vezes=2, motor=motor)
             self.assertEqual((log.count("DIF-ABRE"), log.count("DIF-FECHA")),
-                             (5, 5), motor)
+                             (8, 8), motor)
 
     def test_forma_longa_na_linha_da_sigla(self):
         # A célula p{} da longtable começa em modo vertical, e a cor do
@@ -1187,6 +1222,8 @@ class SiglasMudadas(Latexdiff):
         self.assertEqual(texto.count("\\newglossaryentry{nucleo}"), 1)
         self.assertNotIn("\\DIFglssaiu{nucleo}", texto)
         self.assertIn("\\DIFglssaiu{xml}", texto)
+        self.assertIn("name={\\DIFglsadd{\\DIFglsaddmudou{DIEL}}}", texto)
+        self.assertIn("name={\\DIFglsdel{\\DIFglsdelmudou{XML}}}", texto)
         self.assertNotIn("\\loadglsentries", texto)
 
 

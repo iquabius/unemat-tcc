@@ -495,8 +495,9 @@ gerar() {
 # quantos arquivos a lista tem.
 #
 # O que muda nos apêndices sai marcado, porque o --flatten os expande; no
-# glossário e na lista de siglas, só a descrição de um verbete sai
-# marcada, pelo bin/glossario-no-latexdiff.py. O que muda no resto de um
+# glossário e na lista de siglas, a descrição de um verbete e o título do
+# que entra ou sai inteiro saem marcados, pelo
+# bin/glossario-no-latexdiff.py. O que muda no resto de um
 # verbete, na classe, nos estilos e nas imagens refaz o PDF sem marca: o
 # --flatten não abre o \loadglsentries, o \documentclass, o \usepackage
 # nem o \RequirePackage, o latexdiff não lê as imagens, e o PDF inteiro,

@@ -328,7 +328,9 @@ contra o HEAD, mostra marcado o texto não aprovado dos capítulos e dos
 apêndices, e pode marcar também o do capítulo commitado sem o `.tex`
 reexportado. O que se marca à parte (as
 figuras, as tabelas inteiras novas ou apagadas, as listagens, a
-descrição de um verbete do glossário ou da lista de siglas) e o que
+descrição de um verbete do glossário ou da lista de siglas e o título
+do verbete que entra ou sai inteiro, quando ele tem o `text` e o
+`sort`) e o que
 muda sem marca, como o resto de um verbete, a classe, os
 estilos e as imagens, estão no `readme.org`, seção "Acompanhar o
 latexdiff ao vivo".

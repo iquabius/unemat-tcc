@@ -181,8 +181,9 @@
 # cada linha os verbetes do arquivo do lado de NOVO, com a
 # descrição mudada inteira duas vezes, a velha no fundo vermelho claro e a
 # nova no verde claro, com as palavras mudadas no tom forte (no pdflatex,
-# a velha em vermelho e a nova em azul). Ele lê os
-# dois arquivos dos diretórios de VELHO e NOVO, e não das cópias do
+# a velha em vermelho e a nova em azul), e com o título do verbete que
+# entra ou sai inteiro no tom forte, quando ele tem o text e o sort. Ele
+# lê os dois arquivos dos diretórios de VELHO e NOVO, e não das cópias do
 # temporário, porque nelas o \emph e o \realce já foram trocados, e a troca
 # só se desfaz no que sai do latexdiff.
 #

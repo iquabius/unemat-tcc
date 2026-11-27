@@ -361,6 +361,16 @@ class Siglas(unittest.TestCase):
         self.assertIn("%DIF FIM DE siglas.tex\n", saida)
         self.assertIn("%DIF FIM DO GLOSSARIO\n\\begin{document}", saida)
 
+    def test_sigla_que_entra_ou_sai_inteira_marca_o_nome(self):
+        velho = verbete("s", "Fica.", "S") + verbete("x", "Sai.", "X")
+        novo = verbete("s", "Fica mais.", "S") + verbete("n", "Entra.", "N")
+        saida = glossario.marcar(velho, novo)
+        self.assertIn("name={" + lado("add", "+N") + "}", saida)
+        self.assertIn("name={" + lado("del", "+X") + "}", saida)
+        self.assertIn("name={S}", saida)
+        self.assertIn("description={" + lado("add", "+Entra.") + "}", saida)
+        self.assertIn("description={" + lado("del", "+Sai.") + "}", saida)
+
     def test_rotulo_que_muda_de_lista_se_define_uma_vez(self):
         saida = glossario.filtrar_todos(TEX, [
             ("glossario", verbete("n", "Termo."), ""),
@@ -368,6 +378,16 @@ class Siglas(unittest.TestCase):
         ])
         self.assertEqual(saida.count("\\newglossaryentry{n}"), 1)
         self.assertNotIn("\\DIFglssaiu{n}", saida)
+        self.assertIn("name={" + lado("add", "+N") + "}", saida)
+
+    def test_sem_text_ou_sort_o_nome_fica_sem_marca(self):
+        # Sem o text, o glossaries usa o name no texto; sem o sort, na ordem.
+        sem_text = "\\newglossaryentry{n}{name={N}, sort={n},\n  description={E.}}\n"
+        sem_sort = "\\newglossaryentry{m}{name={M}, text={M},\n  description={F.}}\n"
+        saida = glossario.marcar("", sem_text + sem_sort)
+        self.assertIn("name={N}", saida)
+        self.assertIn("name={M}", saida)
+        self.assertIn("description={" + lado("add", "+E.") + "}", saida)
 
     def test_so_o_glossario_trocado_leva_as_macros(self):
         saida = glossario.filtrar_todos(TEX, [

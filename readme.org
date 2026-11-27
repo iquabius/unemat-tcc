@@ -642,8 +642,11 @@
    =pdflatex=, em azul). O verbete que sai inteiro continua definido,
    para o texto apagado, e aparece na lista quando o texto apagado o
    usa, com a página dele; o que passa de uma lista à outra se define
-   uma vez só, como novo na lista em que entrou. A mudança no resto de
-   um verbete, na classe e
+   uma vez só, como novo na lista em que entrou. Nas duas listas, o
+   verbete que entra ou sai inteiro sai com o título também no tom forte
+   (no =pdflatex=, só na cor), quando tem o =text= e o =sort=, sem os
+   quais o glossaries usaria o título no texto e na ordem. A mudança no
+   resto de um verbete, na classe e
    nos estilos, que também entram pelo preâmbulo, e nas imagens, que o
    =latexdiff= não lê, refaz o PDF sem marca, e o PDF inteiro, o texto
    apagado inclusive, sai com a versão da árvore; a dos apêndices sai

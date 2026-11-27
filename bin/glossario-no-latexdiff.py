@@ -39,8 +39,14 @@ que ficou, não. O rótulo que sai de um arquivo e entra no outro (da
 lista de siglas para o glossário) muda de lista e se define uma vez só,
 como novo no arquivo em que entrou. Os tons e o \\ifLuaTeX vêm do bloco
 que o bin/latexdiff-tcc.sh põe no fim do preâmbulo.
-Só a description se marca: no name, a cor iria para o título do verbete,
-no text e no plural, para cada uso no texto, e no sort, para a ordem.
+No verbete que muda, só a description se marca: no text e no plural, a
+marca iria aos usos no texto que imprimem o campo, e no sort, à ordem. O
+verbete que
+entrou ou saiu inteiro leva marcado também o name, no tom forte, o título
+dele na lista (a sigla, na lista de siglas), para se ver de longe que o
+verbete inteiro é novo ou saiu (pedido do autor de 2026-11-26): com o text
+e o sort no verbete, o name só sai na lista, e o sort guarda a ordem; sem
+um deles, o glossaries usa o name no lugar, e o título fica sem marca.
 Descrições que diferem só nos espaços contam como iguais. A nova começa
 noutra linha; no glossário, uma lista, recuada da largura do título do
 verbete (\\DIFglsrecuo), e na lista de siglas, uma tabela, na mesma célula, e
@@ -84,6 +90,9 @@ def com_tipo(nome):
 
 ENTRADA = re.compile(r"\\newglossaryentry\s*\{([^{}]*)\}\s*\{")
 DESCRICAO = re.compile(r"(?<![\w-])description\s*=\s*\{")
+NOME = re.compile(r"(?<![\w-])name\s*=\s*\{")
+TEXTO = re.compile(r"(?<![\w-])text\s*=\s*\{")
+ORDEM = re.compile(r"(?<![\w-])sort\s*=\s*\{")
 # As barras pares antes do % ficam; do % ao fim da linha é o comentário.
 COMENTARIO = re.compile(r"(?<!\\)((?:\\\\)*)(%[^\n]*)")
 # O comando de letras no fim do que fica antes de um comentário (lido()).
@@ -156,9 +165,11 @@ def fecho(nome):
         return "%DIF FIM DO GLOSSARIO\n"
     return "%%DIF FIM DE %s.tex\n" % nome
 
-# Onde fica cada verbete no texto: [ini, fim) do \newglossaryentry inteiro
-# e desc, o [ini, fim) do valor da description, ou None.
-Verbete = namedtuple("Verbete", "ini fim desc")
+# Onde fica cada verbete no texto: [ini, fim) do \newglossaryentry inteiro,
+# desc, o [ini, fim) do valor da description, e nome, o do name, ou None.
+# O nome só vale com o text e o sort no verbete: sem eles, o glossaries
+# usa o name no texto e na ordem, e a marca iria junto.
+Verbete = namedtuple("Verbete", "ini fim desc nome")
 
 
 def comentarios_em_branco(texto):
@@ -186,9 +197,9 @@ def fecha(texto, i):
     raise ValueError("chave sem fechar no glossário")
 
 
-def descricao(texto, ini, fim):
-    """O (início, fim) do valor da description no nível de cima de
-    texto[ini:fim], ou None."""
+def descricao(texto, ini, fim, campo=DESCRICAO):
+    """O (início, fim) do valor do campo (a description, ou o name com
+    NOME) no nível de cima de texto[ini:fim], ou None."""
     nivel = 0
     i = ini
     while i < fim:
@@ -201,7 +212,7 @@ def descricao(texto, ini, fim):
         elif c == "}":
             nivel -= 1
         elif nivel == 0:
-            m = DESCRICAO.match(texto, i)
+            m = campo.match(texto, i)
             if m:
                 return m.end(), fecha(texto, m.end())
         i += 1
@@ -219,7 +230,10 @@ def verbetes(texto):
             return achados
         fim = fecha(limpo, m.end())
         achados[m.group(1).strip()] = Verbete(
-            m.start(), fim + 1, descricao(limpo, m.end(), fim))
+            m.start(), fim + 1, descricao(limpo, m.end(), fim),
+            descricao(limpo, m.end(), fim, NOME)
+            if descricao(limpo, m.end(), fim, TEXTO)
+            and descricao(limpo, m.end(), fim, ORDEM) else None)
         pos = fim + 1
 
 
@@ -440,17 +454,39 @@ def comparar(velha, nova):
             por_palavra(b, mb, "DIFglsaddigual", "DIFglsaddmudou"))
 
 
-def marcar(velho, novo, outros=frozenset()):
-    """Os verbetes de novo, com as descrições mudadas marcadas, e depois os
-    que só velho tem. O que saiu e leva um rótulo de outros, os rótulos dos
-    outros arquivos de verbetes do lado novo, mudou de lista e não se
-    define de novo: o TeX recusaria a segunda definição. Cada um que saiu
-    ganha o \\DIFglssaiu, para o texto apagado que o usa o pôr na lista."""
-    antigos = verbetes(velho)
-    atuais = verbetes(novo)
+def trocar(texto, trocas):
+    """O texto com cada (ini, fim, novo) de trocas no lugar de
+    texto[ini:fim]; as trocas não se sobrepõem."""
     partes = []
     pos = 0
-    for rotulo, v in sorted(atuais.items(), key=lambda kv: kv[1].ini):
+    for ini, fim, novo in sorted(trocas):
+        partes.append(texto[pos:ini])
+        partes.append(novo)
+        pos = fim
+    partes.append(texto[pos:])
+    return "".join(partes)
+
+
+def inteiro(texto, span, lado):
+    """A troca que marca texto[span] inteiro no tom forte do lado ("add" ou
+    "del")."""
+    ini, fim = span
+    return (ini, fim, "\\DIFgls%s{\\DIFgls%smudou{%s}}"
+            % (lado, lado, texto[ini:fim]))
+
+
+def marcar(velho, novo, outros=frozenset()):
+    """Os verbetes de novo, com as descrições mudadas marcadas, e depois os
+    que só velho tem. O verbete que entrou ou saiu inteiro leva marcado
+    também o name, o título dele na lista. O que saiu e leva um rótulo de
+    outros, os rótulos dos outros arquivos de verbetes do lado novo, mudou
+    de lista e não se define de novo: o TeX recusaria a segunda definição.
+    Cada um que saiu ganha o \\DIFglssaiu, para o texto apagado que o usa o
+    pôr na lista."""
+    antigos = verbetes(velho)
+    atuais = verbetes(novo)
+    trocas = []
+    for rotulo, v in atuais.items():
         if not v.desc:
             continue
         nova = valor(novo, v)
@@ -459,23 +495,23 @@ def marcar(velho, novo, outros=frozenset()):
         if velha is not None and mesmo(velha, nova):
             continue
         if velha is None:
-            marcada = "\\DIFglsadd{\\DIFglsaddmudou{" + nova + "}}"
+            trocas.append(inteiro(novo, v.desc, "add"))
+            if a is None and v.nome:
+                trocas.append(inteiro(novo, v.nome, "add"))
         else:
             antes, depois = comparar(velha, nova)
-            marcada = ("\\DIFglsdel{" + antes + "}\\DIFglsrecuo{" + rotulo
-                       + "}\\DIFglsadd{" + depois + "}")
-        partes.append(novo[pos:v.desc[0]])
-        partes.append(marcada)
-        pos = v.desc[1]
-    partes.append(novo[pos:])
+            trocas.append((v.desc[0], v.desc[1], "\\DIFglsdel{" + antes
+                           + "}\\DIFglsrecuo{" + rotulo + "}\\DIFglsadd{"
+                           + depois + "}"))
+    partes = [trocar(novo, trocas)]
     saidos = [r for r in antigos if r not in atuais and r not in outros]
     for rotulo in sorted(saidos, key=lambda r: antigos[r].ini):
         a = antigos[rotulo]
         trecho = velho[a.ini:a.fim]
-        if a.desc:
-            ini, fim = a.desc[0] - a.ini, a.desc[1] - a.ini
-            trecho = (trecho[:ini] + "\\DIFglsdel{\\DIFglsdelmudou{"
-                      + trecho[ini:fim] + "}}" + trecho[fim:])
+        campos = [a.desc, a.nome]
+        trecho = trocar(trecho, [
+            inteiro(trecho, (c[0] - a.ini, c[1] - a.ini), "del")
+            for c in campos if c])
         partes.append("\n%DIF verbete que saiu\n" + trecho
                       + "\n\\DIFglssaiu{" + rotulo + "}\n")
     return "".join(partes)
