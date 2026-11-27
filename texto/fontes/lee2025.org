@@ -131,7 +131,7 @@
 - Observação: a tabela pergunta se o /framework/ relê a especificação do
   componente; aplicá-la ao derivado é leitura deste trabalho (ADR 0049).
 - Conferido: 2026-11-08.
-* [[file:../modelos.org::Nas bibliotecas de \[\[gls:pr\]\] para linguagens][modelos: Nas bibliotecas de PR para linguagens]], p. 289:38 (o Dioxus, com signals, relê)
+* [[file:../modelos.org::Nas bibliotecas de \[\[gls:pr\]\], as duas][modelos: Nas bibliotecas de PR, as duas]], p. 289:38 (o Dioxus, com signals, relê)
 - Frase: “Ter /signals/ não garante a propagação granular: o Dioxus, que os
   usa, executa de novo o componente a cada renderização (Lee; Ahn; Yi,
   2025, p. 289:38).”
@@ -164,7 +164,7 @@
   =console.log= no corpo do componente, e não com um derivado; a constante
   é código do mesmo corpo.
 - Conferido: 2026-11-13.
-* [[file:../modelos.org::Nas bibliotecas de \[\[gls:pr\]\] para linguagens][modelos: Nas bibliotecas de PR para linguagens]], p. 289:38 (o componente do Solid não roda de novo)
+* [[file:../modelos.org::Nas bibliotecas de \[\[gls:pr\]\], as duas][modelos: Nas bibliotecas de PR, as duas]], p. 289:38 (o componente do Solid não roda de novo)
 - Frase: “[...] o tempo decorrido, =decorrido=, se escreve como uma função
   que lê os /signals/ =agora= e =inicio=, e o componente não se executa de
   novo quando eles se alteram: só a expressão da tela que chama

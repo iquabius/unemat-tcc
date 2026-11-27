@@ -15,7 +15,7 @@
 - Observação: que a dependência fica escrita, com as fontes nomeadas, é a
   definição do trabalho (ADR 0021); a fonte sustenta o exemplo.
 - Conferido: 2026-10-31.
-* [[file:../modelos.org::Nas bibliotecas de \[\[gls:pr\]\] para linguagens][modelos: Nas bibliotecas de PR para linguagens]] (o combineLatest ao lado do liftB)
+* [[file:../modelos.org::Nas bibliotecas de \[\[gls:pr\]\], as duas][modelos: Nas bibliotecas de PR, as duas]] (o combineLatest ao lado do liftB)
 - Frase: “No RxJS, a dependência de duas fontes se escreve com o
   =combineLatest=, que calcula cada valor a partir dos últimos de cada
   fonte (ReactiveX, 2026).”

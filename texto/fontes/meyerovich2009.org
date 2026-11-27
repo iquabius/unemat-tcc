@@ -81,7 +81,7 @@
   com o =timerID= declarado e o =timerId= atribuído do original. A legenda
   dá a fonte pela p. 2.
 - Conferido: 2026-11-13.
-* [[file:../modelos.org::Nas bibliotecas de \[\[gls:pr\]\] para linguagens][modelos: Nas bibliotecas de PR para linguagens]], p. 3 e 20 (o cronômetro em Flapjax)
+* [[file:../modelos.org::Nas bibliotecas de \[\[gls:pr\]\], as duas][modelos: Nas bibliotecas de PR, as duas]], p. 3 e 20 (o cronômetro em Flapjax)
 - Frase: “os cliques no botão formam um fluxo de eventos, que o
   =snapshotE= e o =startsWith= transformam no /behavior/ =inicioB=, o
   valor do relógio no último clique; o tempo decorrido se escreve com o

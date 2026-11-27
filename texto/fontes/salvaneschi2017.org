@@ -1,7 +1,26 @@
 #+title: salvaneschi2017: Salvaneschi et al. (2017), On the Positive Effect of Reactive Programming on Software Comprehension: An Empirical Study
 #+startup: overview
 
-* [[file:../modelos.org::Nas bibliotecas de \[\[gls:pr\]\] para linguagens][modelos: Nas bibliotecas de PR para linguagens]], p. 1126 (signal e fluxo de eventos)
+* [[file:../modelos.org::Nas bibliotecas de \[\[gls:pr\]\], as duas][modelos: Nas bibliotecas de PR, as duas]], p. 1126 (o Rx e o Bacon.js)
+- Frase: “O Rx e o Bacon.js oferecem fluxos de eventos, que representam
+  valores que chegam em instantes discretos (Salvaneschi et al., 2017,
+  p. 1126).”
+- Trecho: “In FRP, programs consist of a pure composition of
+  time-changing values: event streams (i.e., discrete time-changing
+  values) and behaviors (i.e., continuous time-changing values).”; “Rx
+  [7] and Bacon.js [13] also embed reactive abstractions in (non-pure)
+  general-purpose languages. They provide event streams and operators
+  that transform, filter, and combine event streams, but do not attempt
+  to model continuous time-changing values.” (seção 2, p. 1126)
+- Lido em: =acervo/salvaneschi2017-comprehension-effect.pdf=, p. 2 do PDF (p. 1126).
+- Observação: a definição dos fluxos como valores discretos é a que a
+  fonte dá na PRF; a frase a estende ao Rx e ao Bacon.js, que a fonte diz
+  oferecerem os fluxos. Que o Rx e o Bacon.js não modelem o tempo
+  contínuo não quer dizer que não tenham o /behavior/: Lima (2024, p. 71)
+  dá a =Property= do Bacon.js e o =BehaviorSubject= do RxJS, na frase
+  seguinte.
+- Conferido: 2026-11-27.
+* [[file:../modelos.org::Nas bibliotecas de \[\[gls:pr\]\], as duas][modelos: Nas bibliotecas de PR, as duas]], p. 1126 (signal e fluxo de eventos)
 - Frase: “O /signal/ é uma abstração para escrever, de forma
   declarativa, as dependências funcionais entre valores (Salvaneschi et
   al., 2017, p. 1126) [...]. Os fluxos de eventos vêm com operadores que os
@@ -14,8 +33,10 @@
   (seção 2, p. 1126)
 - Lido em: =acervo/salvaneschi2017-comprehension-effect.pdf=, p. 2 do PDF (p. 1126).
 - Observação: a segunda frase fala das bibliotecas de PR para linguagens de
-  uso geral, “(non-pure) general-purpose languages”, como a frase que abre
-  o parágrafo. Que a propagação granular e a por combinadores, e a
+  uso geral, “(non-pure) general-purpose languages”. Até 2026-11-27, a
+  frase que abre o parágrafo dizia o mesmo, sem fonte, e a abertura
+  passou a dizer só “bibliotecas de PR”, porque a fonte diz “general-purpose”
+  só do Rx e do Bacon.js. Que a propagação granular e a por combinadores, e a
   orquestração por acumulação, venham dessas abstrações é leitura do
   trabalho (ADR 0021). A fonte chama o /signal/ de “a language concept”, e
   na mesma página de “reactive abstractions”; o texto diz abstração, como

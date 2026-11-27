@@ -823,8 +823,15 @@ trabalhos relacionados.
   #+ATTR_LATEX: :fonte "elaborado pelo autor, na forma de \textcite[p.~20]{alabor2020}." :options highlightlines={1,12},highlightcolor=vrnevoa
   #+INCLUDE: "codigo/pilha-var3.txt" src text
 
-  Nas bibliotecas de [[gls:pr]] para linguagens de uso geral, as duas
-  [[glspl:abstracao]] aparecem como /signals/ e [[glspl:fluxo-eventos]].
+  Nas bibliotecas de [[gls:pr]], as duas [[glspl:abstracao]] ganham outros
+  nomes.
+  No Scala.React, os /behaviors/ se chamam /signals/
+  [[cite:bainomugisha2013][p. 52:21]].
+  O Rx e o Bacon.js oferecem [[glspl:fluxo-eventos]], que representam valores
+  que chegam em instantes discretos [[cite:salvaneschi2017][p. 1126]].
+  No Bacon.js, o /behavior/ se chama =Property=, e no RxJS o =BehaviorSubject= é
+  uma [[gls:abstracao]] secundária que se aproxima do /behavior/
+  [[cite:lima2024][p. 71]].
   O /signal/ é uma [[gls:abstracao]] para escrever, de forma declarativa, as
   dependências funcionais entre valores [[cite:salvaneschi2017][p. 1126]], e é
   nele que se apoia a [[gls:propagacao]] granular, em que cada /signal/ guarda a

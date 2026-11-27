@@ -965,8 +965,15 @@ BehaviorSubject.next            rxjs/internal/BehaviorSubject.js:48
 \fonte{elaborado pelo autor, na forma de \textcite[p.~20]{alabor2020}.}
 \end{listing}
 
-Nas bibliotecas de \gls{pr} para linguagens de uso geral, as duas
-\glspl{abstracao} aparecem como \emph{signals} e \glspl{fluxo-eventos}.
+Nas bibliotecas de \gls{pr}, as duas \glspl{abstracao} ganham outros
+nomes.
+No Scala.React, os \emph{behaviors} se chamam \emph{signals}
+\cite[p. 52:21]{bainomugisha2013}.
+O Rx e o Bacon.js oferecem \glspl{fluxo-eventos}, que representam valores
+que chegam em instantes discretos \cite[p. 1126]{salvaneschi2017}.
+No Bacon.js, o \emph{behavior} se chama \texttt{Property}, e no RxJS o \texttt{BehaviorSubject} é
+uma \gls{abstracao} secundária que se aproxima do \emph{behavior}
+\cite[p. 71]{lima2024}.
 O \emph{signal} é uma \gls{abstracao} para escrever, de forma declarativa, as
 dependências funcionais entre valores \cite[p. 1126]{salvaneschi2017}, e é
 nele que se apoia a \gls{propagacao} granular, em que cada \emph{signal} guarda a

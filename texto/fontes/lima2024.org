@@ -1,0 +1,24 @@
+#+title: lima2024: Lima (2024), Unveiling the Usability of Reactive Programming APIs: Findings, Tools, and Recommendations
+#+startup: overview
+
+* [[file:../modelos.org::Nas bibliotecas de \[\[gls:pr\]\], as duas][modelos: Nas bibliotecas de PR, as duas]], p. 71 (a =Property= e o =BehaviorSubject=)
+- Frase: “No Bacon.js, o /behavior/ se chama =Property=, e no RxJS o
+  =BehaviorSubject= é uma abstração secundária que se aproxima do
+  /behavior/ (Lima, 2024, p. 71).”
+- Trecho: “Bacon.js explicitly makes clear distinction and emphasizes the
+  support of both Behaviors (called Property in the API) and Events
+  (called EventStream) abstractions [...]. RxJS, on the other hand, puts
+  more emphasis on the Events abstraction (named Observable); however, a
+  close abstraction can be obtained by using either operators like
+  startWith and reduce or a variation of Subject (i.e., BehaviorSubject),
+  a secondary Rx abstraction explored only in specific circumstances.”
+  (abertura do capítulo 4, antes da seção 4.1, p. 71)
+- Lido em: =acervo/teses/lima2024-pr-api-usability.pdf=, p. 72 do PDF
+  (p. 71).
+- Observação: a frase atende ao pedido do autor de deixar claro que o Rx
+  também tem um equivalente do /behavior/, que Salvaneschi et al. (2017,
+  p. 1126), na frase anterior, não dão. A tese não chama o
+  =BehaviorSubject= de /behavior/ nem de /signal/: diz que ele se
+  aproxima do /behavior/, e a frase o diz assim, com a ressalva de que é
+  uma abstração secundária.
+- Conferido: 2026-11-27.

@@ -14,7 +14,7 @@
   leitor saber de que cotação se trata (decisão do autor), e “manda”, a
   “envia”, como no verbete do fluxo de eventos.
 - Conferido: 2026-10-15; a frase, em 2026-11-10.
-* [[file:../modelos.org::Nas bibliotecas de \[\[gls:pr\]\] para][modelos: Nas bibliotecas de PR para]], p. 73
+* [[file:../modelos.org::Nas bibliotecas de \[\[gls:pr\]\], as duas][modelos: Nas bibliotecas de PR, as duas]], p. 73
 - Frase: “Os eventos de um fluxo não precisam vir da tela: a mesma
   abstração serve aos /tweets/, às cotações de ações e à posição do GPS
   que uma fonte de fora envia (Meijer, 2012, p. 73).”

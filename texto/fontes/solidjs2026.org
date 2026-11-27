@@ -33,7 +33,7 @@
   Angular com /signals/, que saiu com a reescrita do delineamento.
 - Conferido: 2026-10-06; de novo em 2026-10-31.
 
-* [[file:../modelos.org::Nas bibliotecas de \[\[gls:pr\]\] para linguagens][modelos: Nas bibliotecas de PR para linguagens]] (a propagação granular)
+* [[file:../modelos.org::Nas bibliotecas de \[\[gls:pr\]\], as duas][modelos: Nas bibliotecas de PR, as duas]] (a propagação granular)
 - Frase: “e é nele que se apoia a propagação granular, em que cada /signal/
   guarda a lista das computações que o assinam e as avisa quando se
   altera (SolidJS, 2026).”
