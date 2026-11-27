@@ -1,21 +1,26 @@
 #+title: courtney2003: Courtney (2003), Functionally Modeled User Interfaces
 #+startup: overview
 
-* [[file:../modelos.org::avaliaram com usuários duas][modelos: avaliaram com usuários duas]], p. 11-12
-- Frase: “Courtney (2003, p. 11-12) comparou a especificação funcional de
+* [[file:../modelos.org::avaliaram com usuários duas][modelos: avaliaram com usuários duas]], p. 117-118
+- Frase: “Courtney (2003, p. 117-118) comparou a especificação funcional de
   um tocador de mídia com a mesma interface em Java com Swing, em que os
   ciclos de realimentação se escondem nas listas de /listeners/.”
 - Trecho: “In the Swing implementation, the feedback loops are hidden from
-  the programmer in the listener lists” (p. 11); no resumo, o contraste com
-  “a more traditional ‘rapid prototype’ implementation using an
-  imperative, object-oriented toolkit (Java/Swing)” (p. 1).
-- Lido em: =acervo/courtney2003-functional-ui.pdf=, p. 11, 12 e 1 do PDF.
-- Observação: as páginas são as posições no PDF da cópia do autor, de 17
-  páginas sem número impresso, e não as dos anais (p. 107-123), que não
-  se conferiram numa cópia da Springer.
+  the programmer in the listener lists” (p. 117-118, a frase passa de uma
+  página à outra); no resumo, o contraste com “a more traditional ‘rapid
+  prototype’ implementation using an imperative, object-oriented toolkit
+  (Java/Swing)” (p. 107).
+- Lido em: =acervo/courtney2003-functional-ui.publicada.pdf=, p. 11, 12 e
+  1 do PDF (p. 117, 118 e 107); antes,
+  =acervo/courtney2003-functional-ui.pdf=, a cópia do autor, p. 11, 12 e 1
+  do PDF.
+- Observação: até 2026-11-27, a frase citava “p. 11-12”, as posições no
+  PDF da cópia do autor, de 17 páginas sem número impresso; passou às
+  páginas da versão publicada (LNCS 2844, p. 107-123), que a frase
+  seguinte e =comparacao.org= já citam.
   O /toolkit/ se chama Fruit, “Functional Reactive User Interface
   Toolkit”, e a frase não usa o nome.
-- Conferido: 2026-11-03.
+- Conferido: 2026-11-03; as páginas da publicada, em 2026-11-27.
 * [[file:../modelos.org::avaliaram com usuários duas][modelos: avaliaram com usuários duas]], p. 118 (os tratadores imperativos)
 - Frase: “Nos tratadores de eventos imperativos tradicionais, cada
   tratador precisa incluir código que faça com que todos os objetos

@@ -1496,7 +1496,7 @@ trabalhos relacionados.
   conceitualmente, numa prova de conceito em JavaScript, o /async/ e o /await/
   com os /listeners/, o barramento de eventos, os fluxos funcionais e a
   [[gls:pr]] no tratamento dos eventos de interface.
-  [[textcite:courtney2003][p. 11-12]] comparou a especificação funcional de um
+  [[textcite:courtney2003][p. 117-118]] comparou a especificação funcional de um
   tocador de mídia com a mesma interface em Java com Swing, em que os ciclos de
   realimentação se escondem nas listas de /listeners/.
   Nos tratadores de eventos imperativos tradicionais, cada tratador precisa
