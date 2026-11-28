@@ -3,7 +3,8 @@
 # SPDX-License-Identifier: MIT
 """Testes do bin/espaco-no-latexdiff.py, sem o latexdiff: os trechos são
 a saída do latexdiff 1.4.0 com MAXCHANGESLETTER=0 (2026-11-28) para uma
-letra a mais ou a menos numa palavra; os de comentário e de literal são
+letra a mais ou a menos numa palavra e para o trecho apagado que cola na
+palavra de antes; os de comentário, de literal e de conflito são
 construídos. O
 EspacosEmVoltaDasMarcas de bin/test_latexdiff_tcc.py confere o PDF.
 
@@ -101,6 +102,135 @@ class PorLetra(unittest.TestCase):
         deixa = "deixa" + chr(0x1DC4)
         self.assertEqual(consertar("ele " + troca(deixa + " ", deixa + "m ") + "a"),
                          "ele " + deixa + "\\DIFaddbegin \\DIFadd{m}\\DIFaddend{} a")
+
+
+class Colada(unittest.TestCase):
+    def test_palavra_apagada_ganha_o_espaco(self):
+        self.assertEqual(
+            consertar("preços\\DIFdelbegin \\DIFdel{cria }\\DIFdelend uma"),
+            "preços \\DIFdelbegin \\DIFdel{cria }\\DIFdelend uma")
+
+    def test_acento_em_comando(self):
+        self.assertEqual(
+            consertar("a\\DIFdelbegin \\DIFdel{\\'eter }\\DIFdelend c"),
+            "a \\DIFdelbegin \\DIFdel{\\'eter }\\DIFdelend c")
+
+    def test_parentese_fica_colado(self):
+        # "\texttt{map(f)}" contra "\texttt{map}": o "(f)" já vinha colado.
+        texto = "\\texttt{map\\DIFdelbegin \\DIFdel{(f)}\\DIFdelend }"
+        self.assertEqual(consertar(texto), texto)
+
+    def test_pontuacao_apagada_fica_colada(self):
+        texto = "preços\\DIFdelbegin \\DIFdel{, e }\\DIFdelend uma"
+        self.assertEqual(consertar(texto), texto)
+
+    def test_depois_de_algarismo_fica_colada(self):
+        # "2.5kg" e "2.5 kg" saem iguais do latexdiff contra "2.5,".
+        texto = "2.5\\DIFdelbegin \\DIFdel{kg}\\DIFdelend ,"
+        self.assertEqual(consertar(texto), texto)
+
+    def test_ideograma_fica_colado(self):
+        ha, mo = chr(0x306F), chr(0x3082)  # は e も, sem espaço entre palavras
+        texto = (chr(0x732B) + "\\DIFdelbegin \\DIFdel{" + ha + "}\\DIFdelend "
+                 "\\DIFaddbegin \\DIFadd{" + mo + "}\\DIFaddend x")
+        self.assertEqual(consertar(texto), texto)
+
+    def test_acento_combinante_antes_da_marca(self):
+        cafe = "cafe" + chr(0x301)  # o "é" decomposto, contra "café,"
+        self.assertEqual(
+            consertar(cafe + "\\DIFdelbegin \\DIFdel{velho}\\DIFdelend ,"),
+            cafe + " \\DIFdelbegin \\DIFdel{velho}\\DIFdelend ,")
+
+    def test_depois_de_sinal_fica_colada(self):
+        vezes, dividido = chr(0xD7), chr(0xF7)  # × e ÷, no meio da faixa latina
+        texto = ("a" + vezes + "\\DIFdelbegin \\DIFdel{b}\\DIFdelend ,\n"
+                 "a" + dividido + "\\DIFdelbegin \\DIFdel{b}\\DIFdelend ,")
+        self.assertEqual(consertar(texto), texto)
+
+    def test_letra_grega_e_cirilica_ganham_o_espaco(self):
+        # "O λ cria" contra "O λ, as duas criam", e "O par λ uma" contra
+        # "O par, as duas uma".
+        lam, ja = chr(0x3BB), chr(0x44F)  # λ e я
+        self.assertEqual(
+            consertar("O " + lam + "\\DIFdelbegin \\DIFdel{cria }\\DIFdelend ,\n"
+                      "O par\\DIFdelbegin \\DIFdel{" + lam + " }\\DIFdelend ,\n"
+                      "O " + ja + "\\DIFdelbegin \\DIFdel{" + ja + " }\\DIFdelend ,"),
+            "O " + lam + " \\DIFdelbegin \\DIFdel{cria }\\DIFdelend ,\n"
+            "O par \\DIFdelbegin \\DIFdel{" + lam + " }\\DIFdelend ,\n"
+            "O " + ja + " \\DIFdelbegin \\DIFdel{" + ja + " }\\DIFdelend ,")
+
+    def test_acento_com_chaves_fica_colado(self):
+        # "caf\'{e} aqui" contra "caf, aqui" e "a\c{c}\~{a}o aqui" contra
+        # "a\c{c}, aqui": o latexdiff não junta o acento com chaves às
+        # letras vizinhas, e o trecho apagado vem colado de propósito. Do
+        # outro lado da marca, o "caf\'{e}" antes de "cria" também fica.
+        texto = ("caf\\DIFdelbegin \\DIFdel{\\'{e} }\\DIFdelend ,\n"
+                 "a\\c{c}\\DIFdelbegin \\DIFdel{\\~{a}o }\\DIFdelend ,\n"
+                 "caf\\'{e}\\DIFdelbegin \\DIFdel{cria }\\DIFdelend ,\n"
+                 "a\\DIFdelbegin \\DIFdel{\\c {c}a }\\DIFdelend ,\n"
+                 "a\\DIFdelbegin \\DIFdel{\\cite{x} }\\DIFdelend ,")
+        self.assertEqual(consertar(texto), texto)
+
+    def test_acento_sem_chaves_conta_como_letra(self):
+        # "caf\'e cria" contra "caf\'e,".
+        self.assertEqual(
+            consertar("caf\\'e\\DIFdelbegin \\DIFdel{cria }\\DIFdelend ,"),
+            "caf\\'e \\DIFdelbegin \\DIFdel{cria }\\DIFdelend ,")
+
+    def test_marcador_do_realce_antes_do_bloco(self):
+        # "\realce{O par dos preços} cria" contra "\realce{O par dos
+        # preços}, as duas criam", com os marcadores do
+        # bin/realce-no-latexdiff.py.
+        self.assertEqual(
+            consertar("preços\\REALCEfim{}\\DIFdelbegin \\DIFdel{cria }\\DIFdelend ,"),
+            "preços\\REALCEfim{} \\DIFdelbegin \\DIFdel{cria }\\DIFdelend ,")
+        texto = "o \\REALCEinicio{}\\DIFdelbegin \\DIFdel{cria }\\DIFdelend ,"
+        self.assertEqual(consertar(texto), texto)
+
+    def test_palavra_depois_da_quebra_de_linha_ganha_o_espaco(self):
+        # "igual.\\palavra cria" contra "igual.\\palavra, as duas criam".
+        self.assertEqual(
+            consertar("igual.\\\\palavra\\DIFdelbegin \\DIFdel{cria }\\DIFdelend ,"),
+            "igual.\\\\palavra \\DIFdelbegin \\DIFdel{cria }\\DIFdelend ,")
+
+    def test_letra_pelo_nome_do_unicode(self):
+        # "ⱥ" (U+2C65), latina fora das faixas da latina acentuada, e "Ꙁ"
+        # (U+A640), cirílica, ganham o espaço; "Ϣ" (U+03E2), copta no
+        # bloco do grego, fica colado.
+        latina, cirilica, copta = chr(0x2C65), chr(0xA640), chr(0x3E2)
+        self.assertEqual(
+            consertar("O " + latina + "\\DIFdelbegin \\DIFdel{cria }\\DIFdelend ,\n"
+                      "O " + cirilica + "\\DIFdelbegin \\DIFdel{cria }\\DIFdelend ,"),
+            "O " + latina + " \\DIFdelbegin \\DIFdel{cria }\\DIFdelend ,\n"
+            "O " + cirilica + " \\DIFdelbegin \\DIFdel{cria }\\DIFdelend ,")
+        texto = "O " + copta + "\\DIFdelbegin \\DIFdel{cria }\\DIFdelend ,"
+        self.assertEqual(consertar(texto), texto)
+
+    def test_acento_de_letra_com_espaco(self):
+        # "cães \c ca agora" contra "cães, agora".
+        self.assertEqual(
+            consertar("cães\\DIFdelbegin \\DIFdel{\\c ca }\\DIFdelend ,"),
+            "cães \\DIFdelbegin \\DIFdel{\\c ca }\\DIFdelend ,")
+
+    def test_comando_apagado_comentado_antes_do_bloco(self):
+        # "preços \realce{cria uma lista nova} fim" contra "preços, as duas
+        # criam fim": o realce que saiu inteiro deixa o marcador numa
+        # linha %DIFDELCMD.
+        self.assertEqual(
+            consertar("preços\\DIFdelbegin %DIFDELCMD < \\REALCEinicio{}%%%\n"
+                      "\\DIFdel{cria uma lista nova}%DIFDELCMD < \\REALCEfim{} %%%\n"
+                      "\\DIFdelend ,"),
+            "preços \\DIFdelbegin %DIFDELCMD < \\REALCEinicio{}%%%\n"
+            "\\DIFdel{cria uma lista nova}%DIFDELCMD < \\REALCEfim{} %%%\n"
+            "\\DIFdelend ,")
+
+    def test_depois_de_palavra_de_controle_fica_colada(self):
+        texto = "\\ldots\\DIFdelbegin \\DIFdel{x}\\DIFdelend ,"
+        self.assertEqual(consertar(texto), texto)
+
+    def test_troca_colada_fica_inteira(self):
+        self.assertEqual(consertar("deixa" + troca("s ", "sm ") + "a"),
+                         "deixa " + troca("s ", "sm ") + "a")
 
 
 if __name__ == "__main__":

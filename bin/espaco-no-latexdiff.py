@@ -6,9 +6,10 @@ palavras que o latexdiff 1.4.0 deixa de imprimir em volta de uma marca.
 
     latexdiff --config=MAXCHANGESLETTER=0 ... | bin/espaco-no-latexdiff.py >latexdiff.tex
 
-O PDF do latexdiff ao vivo de 2026-11-28 imprimia "deixama antiga" (o
-par de "deixa a antiga" com "deixam a antiga"). O defeito é do
-latexdiff, e não do texto nem dos outros filtros:
+O PDF do latexdiff ao vivo de 2026-11-28 imprimia "deixama antiga" e
+"preçoscria" (o par de "deixa a antiga" com "deixam a antiga", e o de
+"preços cria uma" com "preços, as duas versões criam uma"). São dois
+defeitos do latexdiff, e não do texto nem dos outros filtros:
 
 - A troca de uma palavra só por outra que difere dela por um trecho de
   letras a mais ou a menos sai marcada por letra (o MAXCHANGESLETTER do
@@ -27,14 +28,68 @@ latexdiff, e não do texto nem dos outros filtros:
   e guarda o espaço que vinha depois da palavra nova, com {} antes dele
   quando a marca fecha a palavra.
 
+- O espaço entre duas palavras fica com a palavra de antes. Quando a nova
+  versão põe pontuação, um comando ou matemática logo depois dela
+  ("preços,"), o latexdiff escreve a palavra como está na nova, sem
+  espaço, e o trecho apagado que vem logo depois cola nela. Sem a marca
+  por letra do latexdiff, um bloco apagado colado a uma letra latina,
+  grega ou cirílica, cujo texto começa por uma delas, pode nascer
+  assim, e o filtro o toma por isso: duas letras dessas sem espaço
+  entre elas são uma palavra só para o latexdiff (um comentário logo
+  depois da palavra, na nova, também o cola). O acento em comando com a
+  letra sem chaves (\\'e, \\c c) conta como letra, dos dois lados. O
+  acento com a letra entre chaves (\\'{e}, \\c{c}, \\c {c}) não conta,
+  de nenhum dos lados: o
+  latexdiff não o junta às letras vizinhas, e "caf\\'{e}" trocado por
+  "caf," sai com o "\\'{e}" apagado logo depois do "caf", colado como
+  estava. O filtro põe um espaço antes
+  do bloco: "preços [cria ], as duas versões criam". Também o põe depois
+  do realce ("\\realce{gato} [cão]"), porque os marcadores do realce não
+  imprimem nada, embora ali o texto velho pudesse vir colado de
+  propósito: "\\realce{gato}cão" trocado por "\\realce{gato}," também
+  ganha o espaço, caso raro no texto, contra o comum que o espaço
+  conserta.
+
+  Fora os marcadores do realce, o resto fica colado, porque no texto
+  velho também podia estar: o
+  trecho que começa por pontuação, parêntese, aspas, algarismo,
+  matemática, um comando ou o acento com chaves,
+  e o que vem depois de um comando ("\\emph{a}[s]," e "\\ldots[x]"), do
+  acento com chaves, de um algarismo ("2.5[kg]"), de um sinal (o "×")
+  ou de um ideograma. Desses, o que perdeu o espaço sai colado, como
+  antes do filtro ("Silva[(2020) ],").
+
+  A regra decide pelos caracteres em volta da marca, e erra em formas
+  raras do TeX, que ficam como limites, sem conserto:
+  - o trecho apagado logo depois do "\\\\" ("Antes.\\\\ cria" trocado por
+    "Antes.\\\\,") fica colado à quebra de linha;
+  - o trecho apagado que começava por um comando, colado à palavra de
+    antes ("preços\\relax cria", que imprime "preçoscria", e
+    "preços\\LaTeX{}cria"), ganha o espaço, porque o latexdiff põe o
+    comando numa linha %DIFDELCMD, que o filtro pula;
+  - a palavra de controle com "@" ("\\foo@x", com o \\makeatletter) antes
+    da marca conta como letra e ganha o espaço;
+  - a letra de outro alfabeto que separa as palavras por espaço, como a
+    hebraica, e o KELVIN SIGN e o OHM SIGN, cujo nome no Unicode não
+    começa por LATIN nem GREEK, deixam o trecho colado, e também a
+    letra com um acento combinante fora dos cinco blocos (U+0483) antes
+    da marca;
+  - o trecho apagado que começa pelo acento de letra sem chaves, que o
+    latexdiff não junta às letras vizinhas ("pa\\c co" trocado por
+    "pa,", em que o "\\c co" vinha colado de propósito), ganha o espaço.
+
 A marca por letra fica fora das figuras e das tabelas (as marcas FL),
 onde o latexdiff também não a fazia, e fora do preâmbulo, que o filtro
 não lê: o \\title mudado sai com a palavra inteira. As marcas num
 comentário, num literal ou no código apagado não contam, pela leitura do
 bin/saida_do_latexdiff.py, como nos outros filtros.
+
+O ": o . No" da troca de ": o par" por ". No par" não é defeito: o trecho
+apagado é ": o " e o novo ". No ", cada um com o espaço dele.
 """
 import re
 import sys
+import unicodedata
 
 import saida_do_latexdiff as sd
 
@@ -62,6 +117,56 @@ TROCA = re.compile(
     # O espaço depois do \DIFaddend falta antes de um comando, como o
     # \end{document} logo depois da troca.
     + r")(?P<espaco>" + ESPACO + r")\}(?P<fim>\\DIFaddend)(?![A-Za-z]) ?")
+
+# O bloco apagado colado à palavra de antes: depois da abertura do
+# \DIFdel, a primeira letra impressa.
+DIFDEL = r"\\DIFdel(?:FL)?\{"
+# O acento em comando com a letra sem chaves, logo depois ou depois de
+# espaço: \'e, \c c. Os de letra (\c, \v, \u...) levam o espaço, que os
+# separa de um comando como o \cite. O acento com a letra entre chaves
+# (\'{e}, \c{c}) não conta como letra, de nenhum dos lados: o latexdiff
+# não o junta às letras vizinhas, e o "caf\'{e}" trocado por "caf," sai
+# com o "\'{e}" apagado logo depois do "caf", que ali vem colado.
+ACENTO = r"""\\(?:["'`~^=.]\s*|[cvuHrkdbt]\s+)[A-Za-z]"""
+MARCADOR_DO_REALCE = "\\REALCEinicio{}", "\\REALCEfim{}"
+# Entre o \DIFdelbegin e o \DIFdel, o latexdiff põe numa linha comentada
+# o comando apagado que ele não marca, como o marcador do realce que saiu
+# ("%DIFDELCMD < \REALCEinicio{}%%%"); a linha não imprime nada.
+COLADA = re.compile(r"\\DIFdelbegin(?:FL)? (?:%DIFDELCMD <[^\n]*\n)*(?="
+                    + DIFDEL + r"(?P<primeira>" + ACENTO + "|.))", re.S)
+
+
+def letra(c):
+    """Se c é letra de um alfabeto que separa as palavras por espaço: a
+    latina, a grega e a cirílica, pelo nome do caractere no Unicode, dos
+    dois lados da marca colada. O algarismo cola na letra sem espaço
+    ("2.5kg"), o sinal (o × e o ÷, no meio da faixa das latinas
+    acentuadas) não é letra, e o ideograma não leva espaço entre as
+    palavras."""
+    return c.isalpha() and unicodedata.name(c, "").startswith(
+        ("LATIN ", "GREEK ", "CYRILLIC "))
+
+
+def depois_de_letra(tex, k):
+    """Se antes de k vem uma letra, com os acentos combinantes que a
+    seguem, e não o fim de uma palavra de controle (\\ldots). As letras
+    depois de um número par de barras são palavra, como o "palavra" da
+    quebra de linha em "\\\\palavra". Os marcadores do realce, que o
+    bin/realce-no-latexdiff.py põe antes do latexdiff e tira depois deste
+    filtro, não imprimem nada, e a letra antes deles conta."""
+    while (marcador := next((m for m in MARCADOR_DO_REALCE
+                             if tex.endswith(m, 0, k)), None)):
+        k -= len(marcador)
+    while k > 0 and re.fullmatch(COMBINANTE, tex[k - 1]):
+        k -= 1
+    if k == 0 or not letra(tex[k - 1]):
+        return False
+    while k > 0 and tex[k - 1].isascii() and tex[k - 1].isalpha():
+        k -= 1
+    barras = 0
+    while k > barras and tex[k - 1 - barras] == "\\":
+        barras += 1
+    return barras % 2 == 0
 
 
 def letras(palavra):
@@ -107,7 +212,19 @@ def consertar(tex):
         return leitura.comeca(k, "marca") is not None
 
     trocas = []  # (início, fim, o que entra), em ordem
+    coladas = set()
+    for m in COLADA.finditer(tex, leitura.desde):
+        primeira = m["primeira"]
+        if not (re.fullmatch(ACENTO, primeira) or letra(primeira)):
+            continue
+        if depois_de_letra(tex, m.start()) and marca(m.start()):
+            trocas.append((m.start(), m.start(), " "))
+            coladas.add(m.start())
     for m in TROCA.finditer(tex, leitura.desde):
+        if m.start() in coladas:
+            # A troca colada à palavra de antes fica inteira, depois do
+            # espaço: marcada por letra, ela se juntaria àquela palavra.
+            continue
         if not (marca(m.start()) and marca(m.start("fim"))):
             continue  # num comentário, num literal ou no código apagado
         if novo := por_letra(m):

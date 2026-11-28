@@ -269,7 +269,8 @@
    abre fora da nota e fecha dentro, e, se a palavra do começo também
    mudou, a apagada sai antes da nota, no texto corrido. A palavra que
    ganhou ou perdeu letras no fim cola na seguinte ("deixama
-   antiga").
+   antiga"), e o trecho apagado depois de uma palavra que ganhou
+   pontuação cola nela ("preçoscria").
 
 ** Exportar pelo terminal
 
@@ -622,11 +623,29 @@
    sozinha, sem outra palavra no bloco do =latexdiff=, que ganhou ou
    perdeu letras num ponto só (e não a que trocou uma letra por outra,
    que fica inteira, como no =latexdiff=) sai com só essas
-   letras marcadas e o espaço depois dela (=bin/espaco-no-latexdiff.py=).
-   Nas figuras e
-   nas tabelas flutuantes (as marcas FL do =latexdiff=), como no
-   =latexdiff=, e no preâmbulo (o =\title= mudado), a palavra sai
-   inteira, apagada e reescrita. A quebra de
+   letras marcadas e o espaço que vinha depois dela, e o trecho apagado
+   colado à palavra de antes ganha o espaço entre os dois
+   (=bin/espaco-no-latexdiff.py=); a troca colada à palavra de antes
+   fica inteira. No trecho colado, a letra dos dois
+   lados é a latina, a grega ou a cirílica, ou o acento em comando com
+   a letra sem chaves (=\'e=), e o =\realce= antes do trecho não conta:
+   o "\realce{gato}cão" trocado por "\realce{gato}," também ganha o
+   espaço. O trecho apagado que não começa por uma dessas letras, como
+   "(2020)", ou que vem depois de outro comando que não seja acento, do
+   acento com a letra entre chaves (=\'{e}=, =\c{c}=), de um algarismo,
+   de um sinal, como o "×", ou de um ideograma, continua colado: o
+   "caf\'{e}" trocado por "caf," sai com o =\'{e}= apagado colado, como
+   estava. A regra erra, sem conserto, em formas raras que o docstring
+   do filtro descreve: o trecho depois do =\\=, o que começa pelo acento
+   de letra sem chaves (=\c co=, que ganha o espaço), o comando apagado antes
+   da letra (=\relax=, =\LaTeX{}=), a palavra de controle com =@= antes
+   da marca, a letra de outro alfabeto que separa as palavras por
+   espaço, como a hebraica, a letra com acento combinante fora dos
+   cinco blocos do Unicode antes da marca e o KELVIN SIGN e o OHM SIGN, cujo nome no
+   Unicode não começa por LATIN nem GREEK. Nas figuras e nas tabelas
+   flutuantes (as marcas FL do =latexdiff=), como no =latexdiff=, e no
+   preâmbulo (o =\title= mudado), a palavra sai inteira, apagada e
+   reescrita. A quebra de
    parágrafo inserida ou removida, que o =latexdiff= não marca, sai
    como um ¶ pelo
    =bin/marcar-quebras.py=, que diz por quê: na marca do texto que entra

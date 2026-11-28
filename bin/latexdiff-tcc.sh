@@ -31,7 +31,9 @@
 #
 # Espaços em volta das marcas: o MAXCHANGESLETTER=0 desliga a marca por
 # letra do latexdiff, que perde o espaço depois da palavra ("deixama
-# antiga"), e o bin/espaco-no-latexdiff.py a refaz guardando o espaço.
+# antiga"), e o bin/espaco-no-latexdiff.py a refaz guardando o espaço e
+# separa da palavra de antes o trecho apagado que colou nela
+# ("preçoscria").
 #
 # Siglas do glossaries (ADR 0027, L5): o latexdiff não sabe compor \gls,
 # \glspl, \Gls e \Glspl dentro do \DIFdel e os comentava, e a sigla sumia do
