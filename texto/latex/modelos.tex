@@ -1330,9 +1330,10 @@ No Código \ref{code:cronometro-atribuicao}, por atribuição, o \emph{callback}
 relógio soma um à variável \texttt{decorrido}, o do clique a zera, e os dois escrevem
 a tela.
 Nele, e também nos modos por mensagem e por acumulação, o clique não reinicia
-o relógio: o tique seguinte vem no ritmo do \texttt{setInterval}, e a primeira
-contagem depois do Zerar pode vir em menos de um segundo, como no Código
-\ref{code:cronometro-callbacks} \cite[p. 2]{meyerovich2009}.
+o relógio: o tique seguinte vem no ritmo do relógio, o \texttt{setInterval} ou, na
+acumulação, o \texttt{interval} do RxJS, e a primeira contagem depois do Zerar pode
+vir em menos de um segundo, como no Código \ref{code:cronometro-callbacks}
+\cite[p. 2]{meyerovich2009}.
 No Código \ref{code:cronometro-sequencial-effect}, na sequencial, escrita
 com o Effect, o laço espera, com o \texttt{Effect.race}, o que vier primeiro, o fim
 do segundo ou o clique, e só então a linha seguinte soma um ou zera: como no
@@ -1342,8 +1343,8 @@ Quando o clique vem primeiro, o Effect interrompe a espera do segundo
 \cite{effect2026}, e a contagem recomeça do clique.
 A Figura \ref{fig:sequencial-bolinhas} compara, num diagrama de bolinhas, o
 mesmo clique em Zerar na sequencial e nos outros três modos: nos três, o tique
-seguinte vem no ritmo do \texttt{setInterval}, menos de um segundo depois do clique;
-na sequencial, a espera interrompida dá lugar a uma nova, de um segundo.
+seguinte vem no ritmo do relógio, menos de um segundo depois do clique; na
+sequencial, a espera interrompida dá lugar a uma nova, de um segundo.
 Para desfazer o registro do clique, a \texttt{tratar} vai de novo ao
 \texttt{removeEventListener}, que só tira o registro da mesma função
 \cite[seção 2.7]{whatwg2026b}, e é por isso que ela tem nome: uma seta
@@ -1378,9 +1379,10 @@ recebe \cite{meta2026d}.
     \draw[densely dashed, black!40] (3.4,-0.3) -- (3.4,-4.95);
   \end{scope}
 
-  % Atribuição, mensagem e acumulação: o relógio do setInterval segue o
-  % próprio ritmo, e o clique só zera o valor.
-  \node[fluxo] at (-0.25,-1.0) {tiques do\\\texttt{setInterval}};
+  % Atribuição, mensagem e acumulação: o relógio (o setInterval ou, na
+  % acumulação, o interval do RxJS) segue o próprio ritmo, e o clique só
+  % zera o valor.
+  \node[fluxo] at (-0.25,-1.0) {tiques do\\relógio};
   \draw[tempo] (0,-1.0) -- (\fim,-1.0);
   \foreach \t in {1,...,5} \node[bola] at (\t,-1.0) {t};
   \node[fluxo] at (-0.25,-2.05) {decorrido, por\\atribuição, mensagem\\e acumulação};

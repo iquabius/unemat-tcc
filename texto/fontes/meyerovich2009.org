@@ -116,17 +116,19 @@
 - Conferido: 2026-11-14.
 * [[file:../modelos.org::Um cronômetro mostra os quatro modos da \[\[gls:orquestracao\]\]][modelos: Um cronômetro mostra os quatro modos da orquestração]], p. 2 (o Zerar não reinicia o relógio)
 - Frase: “[...] o clique não reinicia o relógio: o tique seguinte vem no
-  ritmo do =setInterval=, e a primeira contagem depois do Zerar pode vir
-  em menos de um segundo, como no Código N (Meyerovich et al., 2009,
-  p. 2).”
+  ritmo do relógio, o =setInterval= ou, na acumulação, o =interval= do
+  RxJS, e a primeira contagem depois do Zerar pode vir em menos de um
+  segundo, como no Código N (Meyerovich et al., 2009, p. 2).”
 - Trecho: na Figure 1, =resetElapsed= só faz =elapsedTime = 0=, e o
   =setInterval= de =startTimer= segue (p. 2).
 - Lido em: =acervo/meyerovich2009-flapjax.pdf=, p. 2 do PDF.
 - Observação: que a primeira contagem pode vir em menos de um segundo é
   leitura do código da figura, e não frase da fonte; nas listagens da
   série, o mesmo vale para a mensagem e a acumulação, rodadas no Chromium
-  em 2026-11-14.
-- Conferido: 2026-11-14.
+  em 2026-11-14. Até 2026-11-28, “no ritmo do =setInterval=” nos três
+  modos; a acumulação usa o =interval= do RxJS
+  (=texto/codigo/cronometro-acumulacao.ts=).
+- Conferido: 2026-11-14; o relógio da acumulação, em 2026-11-28.
 * [[file:../modelos.org::O =merge= do Código \[\[ref:code:cronometro-acumulacao\]\] já é uma][modelos: O merge do Código N já é uma]], p. 4 (o mergeE)
 - Frase: “[...] como o =mergeE= do Flapjax junta um relógio e os cliques
   num botão para salvar um rascunho a cada minuto ou a cada clique
