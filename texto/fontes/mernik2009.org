@@ -18,9 +18,8 @@
   como avalia.
 - Conferido: 2026-10-06; o instrumento, em 2026-11-01.
 * [[file:../comparacao.org::O delineamento tem limitações em quatro pontos][comparacao: O delineamento tem limitações em quatro pontos]], seção 3.3 (a familiaridade desigual)
-- Frase: “Na avaliação, que é subjetiva, esse desnível pode favorecer a
-  notação do React, como o conhecimento desigual das duas notações podia
-  influir nos resultados da comparação entre o XAML e o Windows Forms
+- Frase: “Na avaliação, esse desnível pode favorecer a notação do React,
+  como o conhecimento desigual das duas notações podia influir nos resultados da comparação entre o XAML e o Windows Forms
   (Mernik et al., 2009, seção 3.3).”
 - Trecho: “programmers were unfamiliar with XAML on one hand (median value
   1), and had good knowledge in constructing GUIs with C# Forms (median
@@ -31,6 +30,8 @@
   seção; =docs/metodo-da-avaliacao.md= dá a p. 184, que não se conferiu
   nas atas. O “C# Forms” do artigo é o Windows Forms, como diz a
   referência [5] dele. Que o desnível favoreça o React é aplicação do
-  trabalho, e o “que é subjetiva” não vem de Mernik et al. Até
-  2026-11-27, a frase não tinha fonte.
-- Conferido: 2026-11-27.
+  trabalho. Até 2026-11-27, a frase não tinha fonte; até 2026-11-28,
+  dizia “Na avaliação, que é subjetiva”, oração sem fonte que saiu na
+  checagem adversarial da v0.13 (o parágrafo já diz que a avaliação cabe
+  ao autor).
+- Conferido: 2026-11-27; a frase, em 2026-11-28.
