@@ -22,7 +22,28 @@
   refs.bib cita.
 - Conferido: 2026-11-01; a versão de 1990, em 2026-11-28.
 
-* [[file:../modelos.org::Os três se encadeiam,][modelos: Os três se encadeiam,]], seções 2, 3 e 5
+* [[file:../modelos.org::Além do =map= e do =filter=, o /fold/][modelos: Além do map e do filter, o fold]], seção 3 (a composição e a summatrix)
+- Frase: “Para Hughes (1990, seção 3), a composição =f . g= forma uma
+  função que aplica =f= ao resultado de =g=, e a soma de uma matriz
+  guardada como lista de listas se escreve =summatrix = sum . map sum=:
+  o =map sum= soma cada linha, e a =sum= da esquerda soma os totais das
+  linhas.”
+- Trecho: “where “.” (function composition, a standard operator) is
+  defined by (f . g) h = f (g h)”; “We can even write a function to add
+  all the elements of a matrix, represented as a list of lists. It is
+  summatrix = sum . map sum. The function map sum uses sum to add up all
+  the rows, and then the leftmost sum adds up the row totals to get the
+  sum of the whole matrix.” (seção 3, “Gluing Functions Together”)
+- Lido em: =acervo/hughes1990-why-fp.livro.pdf=, p. 6-7 da cópia, com
+  paginação própria; por isso a citação vai pela seção.
+- Observação: a frase seguinte do texto, sobre a =sumMatrix= do Código
+  soma-add, é a mesma composição escrita em TypeScript, com a chamada
+  =sum(xss.map(sum))= no lugar do operador. Hughes define a composição
+  ao modularizar o =doubleall=, antes da =summatrix=; o texto a define
+  junto do exemplo da matriz, que é o que o Código mostra.
+- Conferido: 2026-11-28.
+
+* [[file:../modelos.org::O =map=, o =filter= e o =reduce= se encadeiam][modelos: O map, o filter e o reduce se encadeiam]], seções 2, 3 e 5
 - Frase: “Para Hughes (1990, seções 2, 3 e 5), o modo de dividir um problema
   depende do modo de colar as soluções, e as funções de ordem superior
   são uma das duas colas novas que as linguagens funcionais trazem (a

@@ -191,7 +191,7 @@
   (p. 167 do PDF).
 - Conferido: 2026-11-19.
 
-* [[file:../modelos.org::Os três se encadeiam,][modelos: Os três se encadeiam,]], seção 22.1.3.7 e 22.1.3.15 (cada passo recebe a lista nova)
+* [[file:../modelos.org::O =map=, o =filter= e o =reduce= se encadeiam][modelos: O map, o filter e o reduce se encadeiam]], seção 22.1.3.7 e 22.1.3.15 (cada passo recebe a lista nova)
 - Frase: “[...] o =map= calcula o desconto de cada um e o =reduce=
   soma os descontos, e cada passo recebe a lista nova que o anterior
   devolve (Ecma International, 2015, seção 22.1.3.7 e 22.1.3.15).”
@@ -208,7 +208,7 @@
   que guardava os itens a partir de R$ 10; o cupom passou aos dois itens
   mais baratos, e o =filter=, ao brinde.
 - Conferido: 2026-11-16.
-* [[file:../modelos.org::Os três se encadeiam,][modelos: Os três se encadeiam,]], seção 22.1.3.22 (o slice)
+* [[file:../modelos.org::O =map=, o =filter= e o =reduce= se encadeiam][modelos: O map, o filter e o reduce se encadeiam]], seção 22.1.3.22 (o slice)
 - Frase: “o =slice= guarda os dois primeiros (Ecma International, 2015,
   seção 22.1.3.22)”
 - Trecho: “The slice method takes two arguments, start and end, and

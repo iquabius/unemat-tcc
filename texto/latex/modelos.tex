@@ -695,6 +695,15 @@ Em \texttt{sum = fold add 0}, a adição e o zero definem uma função que receb
 como argumento \cite[p. 382-383]{hudak1989}.
 No Código \ref{code:total-reduce}, a função de adição e o zero são
 argumentos da chamada ao \texttt{reduce} sobre \texttt{xs}.
+No Código \ref{code:soma-add}, a adição ganha nome, \texttt{add}, e uma \texttt{sum} como
+a de Hudak recebe a lista \texttt{xs} e a soma com \texttt{xs.reduce(add, 0)}.
+Para \textcite[seção 3]{hughes1990}, a composição \texttt{f .
+  g} forma uma função que aplica \texttt{f} ao resultado de \texttt{g}, e a soma de uma matriz
+guardada como lista de listas se escreve \texttt{summatrix = sum .
+  map sum}: o \texttt{map sum} soma cada linha, e a \texttt{sum} da esquerda soma os totais
+das linhas.
+No mesmo Código, a \texttt{sumMatrix} faz o mesmo em TypeScript, com
+\texttt{sum(xss.map(sum))}.
 
 \begin{listing}[htbp]
 \caption{\label{code:total}O total dos preços com o laço \texttt{for} e um acumulador, e com o \texttt{reduce}.}
@@ -720,7 +729,20 @@ const total = xs.reduce((x, y) => x + y, 0); // total = 74.88
 \fonte{elaborado pelo autor.}
 \end{listing}
 
-Os três se encadeiam, também com outras funções sobre listas.
+\begin{listing}[htbp]
+\caption{\label{code:soma-add}A adição com nome, reutilizada na soma de uma lista e na de uma matriz.}
+\def\listagemalvo{code:soma-add}%
+\begin{minted}[]{typescript}
+const add = (x: number, y: number) => x + y;
+const sum = (xs: number[]) => xs.reduce(add, 0);
+const sumMatrix = (xss: number[][]) => sum(xss.map(sum));
+\end{minted}
+\let\listagemalvo\undefined
+\fonte{elaborado pelo autor.}
+\end{listing}
+
+O \texttt{map}, o \texttt{filter} e o \texttt{reduce} se encadeiam, também com outras funções sobre
+listas.
 No Código \ref{code:precos-cadeia}, o cupom de 10\% vale só para os dois
 itens mais baratos, e o desconto se escreve numa cadeia: o \texttt{filter} deixa o
 brinde de fora, o \texttt{toSorted}, da edição de 2023 da especificação, devolve a

@@ -631,6 +631,15 @@ trabalhos relacionados.
   como argumento [[cite:hudak1989][p. 382-383]].
   No Código [[ref:code:total-reduce]], a função de adição e o zero são
   argumentos da chamada ao =reduce= sobre =xs=.
+  No Código [[ref:code:soma-add]], a adição ganha nome, =add=, e uma =sum= como
+  a de Hudak recebe a lista =xs= e a soma com =xs.reduce(add, 0)=.
+  Para [[textcite:hughes1990][seção 3]], a composição =f .
+  g= forma uma função que aplica =f= ao resultado de =g=, e a soma de uma matriz
+  guardada como lista de listas se escreve =summatrix = sum .
+  map sum=: o =map sum= soma cada linha, e a =sum= da esquerda soma os totais
+  das linhas.
+  No mesmo Código, a =sumMatrix= faz o mesmo em TypeScript, com
+  =sum(xss.map(sum))=.
 
   #+CAPTION: O total dos preços com o laço \texttt{for} e um acumulador, e com o \texttt{reduce}.
   #+NAME: code:total
@@ -644,7 +653,13 @@ trabalhos relacionados.
   #+INCLUDE: "codigo/total-reduce.ts" src typescript :trecho "listagem"
   #+end_ladoalado
 
-  Os três se encadeiam, também com outras funções sobre listas.
+  #+CAPTION: A adição com nome, reutilizada na soma de uma lista e na de uma matriz.
+  #+NAME: code:soma-add
+  #+ATTR_LATEX: :fonte "elaborado pelo autor."
+  #+INCLUDE: "codigo/soma-add.ts" src typescript :trecho "listagem"
+
+  O =map=, o =filter= e o =reduce= se encadeiam, também com outras funções sobre
+  listas.
   No Código [[ref:code:precos-cadeia]], o cupom de 10% vale só para os dois
   itens mais baratos, e o desconto se escreve numa cadeia: o =filter= deixa o
   brinde de fora, o =toSorted=, da edição de 2023 da especificação, devolve a

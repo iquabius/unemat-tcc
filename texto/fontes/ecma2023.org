@@ -20,7 +20,7 @@
   especificação", que subiu para a cadeia, onde o toSorted aparece
   primeiro.
 - Conferido: 2026-11-16.
-* [[file:../modelos.org::Os três se encadeiam,][modelos: Os três se encadeiam,]], p. 616 (o toSorted na cadeia)
+* [[file:../modelos.org::O =map=, o =filter= e o =reduce= se encadeiam][modelos: O map, o filter e o reduce se encadeiam]], p. 616 (o toSorted na cadeia)
 - Frase: “o =toSorted=, da edição de 2023 da especificação, devolve a
   lista em ordem crescente de preço (Ecma International, 2023, p. 616)”
 - Trecho: “4. Let A be ? ArrayCreate(len).” [...] “9. Return A.” (seção
