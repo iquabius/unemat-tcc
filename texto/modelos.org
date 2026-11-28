@@ -511,8 +511,11 @@ trabalhos relacionados.
   [[cite:vanroy2004][p. 229]], e este trabalho põe as bibliotecas fora da
   linguagem: é por elas que os [[glspl:modelo-prog]] se distinguem.
   A [[gls:pfr]], que nessa classificação é um [[gls:paradigma]]
-  [[cite:vanroy2009][p. 13]], se apresenta como um [[gls:modelo-prog]] e se
-  implementa como uma biblioteca [[cite:reynders2020][p. 6:1 e 6:21]].
+  [[cite:vanroy2009][p. 13]], também se apresenta como um [[gls:modelo-prog]]
+  [[cite:reynders2020][p. 6:1]].
+  Nas primeiras versões, o Elm era uma linguagem de [[gls:pfr]]
+  [[cites:&czaplicki2013 p. 411;&lee2025 p. 289:25]], e a Gavial implementa a
+  [[gls:pfr]] em duas bibliotecas de Scala [[cite:reynders2020][p. 6:21]].
   No caminho da Figura [[ref:fig:linguagens-paradigmas-conceitos]], os
   [[glspl:modelo-prog]] deste trabalho partem todos da mesma linguagem e chegam,
   por ela, aos mesmos [[glspl:paradigma]].

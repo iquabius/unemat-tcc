@@ -203,3 +203,14 @@
   do Solid (solidjs2026a); a fonte só diz que o Solid não relê a
   especificação do componente.
 - Conferido: 2026-11-13.
+* [[file:../modelos.org::Na classificação de \[\[textcite:vanroy2009\]\[p. 14\]\]][modelos: Na classificação de Van Roy (2009, p. 14)]], p. 289:25 (as primeiras versões do Elm na PFR)
+- Frase: “Nas primeiras versões, o Elm era uma linguagem de PFR (Czaplicki;
+  Chong, 2013, p. 411; Lee; Ahn; Yi, 2025, p. 289:25)”.
+- Trecho: “Notable FRP web frameworks include Flapjax [Meyerovich et al.
+  2009], Ur/Web [Chlipala 2015a,b], and the early versions of Elm
+  [Czaplicki and Chong 2013].” e “The Elm programming language
+  (elm-lang.org) has moved on from FRP” (p. 289:25)
+- Lido em: =acervo/lee2025-react-trace.pdf=, p. 25 do PDF.
+- Observação: Lee et al. sustentam “nas primeiras versões”, e Czaplicki e
+  Chong, “linguagem de PFR”.
+- Conferido: 2026-11-27.

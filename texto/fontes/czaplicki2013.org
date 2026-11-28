@@ -1,0 +1,15 @@
+#+title: czaplicki2013: Czaplicki e Chong (2013), Asynchronous Functional Reactive Programming for GUIs
+#+startup: overview
+
+* [[file:../modelos.org::Na classificação de \[\[textcite:vanroy2009\]\[p. 14\]\]][modelos: Na classificação de Van Roy (2009, p. 14)]], p. 411 (o Elm como linguagem de PFR)
+- Frase: “Nas primeiras versões, o Elm era uma linguagem de PFR (Czaplicki;
+  Chong, 2013, p. 411; Lee; Ahn; Yi, 2025, p. 289:25)”.
+- Trecho: “Elm is a functional reactive programming language that aims to
+  simplify the creation of responsive graphical user interfaces (GUIs)”
+  (Introduction, p. 411)
+- Lido em: =acervo/czaplicki2013-async-frp.pdf=, p. 1 do PDF, a versão do
+  PLDI '13 no site de Stephen Chong.
+- Observação: o artigo descreve o Elm de 2013; que essa é uma das
+  primeiras versões, e que o Elm depois deixou a PFR, vem de Lee et al.
+  (2025, p. 289:25).
+- Conferido: 2026-11-27.

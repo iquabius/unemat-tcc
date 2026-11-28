@@ -1,21 +1,31 @@
 #+title: reynders2020: Reynders, Piessens e Devriese (2020), Gavial: Programming the Web with Multi-Tier FRP
 #+startup: overview
 
-* [[file:../modelos.org::Na classificação de \[\[textcite:vanroy2009\]\[p. 14\]\]][modelos: Na classificação de Van Roy (2009, p. 14)]], p. 6:1 e 6:21 (a PFR como modelo e como biblioteca)
+* [[file:../modelos.org::Na classificação de \[\[textcite:vanroy2009\]\[p. 14\]\]][modelos: Na classificação de Van Roy (2009, p. 14)]], p. 6:1 (a PFR como modelo de programação)
 - Frase: “A PFR, que nessa classificação é um paradigma (Van Roy, 2009,
-  p. 13), se apresenta como um modelo de programação e se implementa como
-  uma biblioteca (Reynders; Piessens; Devriese, 2020, p. 6:1 e 6:21).”
+  p. 13), também se apresenta como um modelo de programação (Reynders;
+  Piessens; Devriese, 2020, p. 6:1).”
 - Trecho: “A technique that can be applied to make such programs easier to
   understand is functional reactive programming. A functional programming
   model that models an interactive program as compositions between two
-  primitives, behaviors and events.” (resumo, p. 6:1); “Since Gavial is
-  just a library this means that a developer gets nice integration into
-  known production quality Scala tools in comparison to creating a new
-  multi-tier language from scratch.” (p. 6:21)
-- Lido em: =acervo/reynders2020-gavial-frp.pdf=, p. 1 e 21 do PDF, a
-  versão do arXiv, com a paginação do periódico.
+  primitives, behaviors and events.” (resumo, p. 6:1)
+- Lido em: =acervo/reynders2020-gavial-frp.pdf=, p. 1 do PDF, a versão do
+  arXiv, com a paginação do periódico.
+- Observação: até 2026-11-27, a mesma frase dizia que a PFR “se implementa
+  como uma biblioteca”, com a p. 6:21, que fala só da Gavial; a Gavial
+  passou à frase seguinte. A releitura de 2026-11-14 descartou Maier
+  (2010), que é relatório técnico.
+- Conferido: 2026-11-15; a frase nova, em 2026-11-27.
+* [[file:../modelos.org::Na classificação de \[\[textcite:vanroy2009\]\[p. 14\]\]][modelos: Na classificação de Van Roy (2009, p. 14)]], p. 6:21 (a Gavial em bibliotecas de Scala)
+- Frase: “[...] e a Gavial implementa a PFR em duas bibliotecas de Scala
+  (Reynders; Piessens; Devriese, 2020, p. 6:21).”
+- Trecho: “Gavial is implemented as two Scala libraries: a JVM and
+  JavaScript library, as well as some common shared code.” (seção 4.1,
+  “Embedded as a Library in Scala”, p. 6:21)
+- Lido em: =acervo/reynders2020-gavial-frp.pdf=, p. 21 do PDF.
 - Observação: a Gavial é biblioteca de Scala, e não de TypeScript; a frase
-  mostra a escolha das bibliotecas fora da linguagem em uso na literatura,
-  sem falar das tecnologias deste trabalho. A releitura de 2026-11-14
-  descartou Maier (2010), que é relatório técnico.
-- Conferido: 2026-11-15.
+  mostra a PFR também do lado da biblioteca, ao lado do Elm, do lado da
+  linguagem, sem falar das tecnologias deste trabalho. Na p. 6:20, o
+  artigo diz que a Gavial aceita a PFR assíncrona do Elm (“we support
+  Elm’s asynchronous FRP [9]”).
+- Conferido: 2026-11-27.
