@@ -35,8 +35,9 @@
 - Conferido: 2026-11-15.
 
 * [[file:../modelos.org::A \[\[gls:pf\]\] se chama assim porque][modelos: A PF se chama assim porque]], p. 26 (funções matemáticas)
-- Frase: “São funções puras, como a =descontoDe= do Código [...] (Van
-  Roy, 2009, p. 26).” Até 2026-11-15, “São funções matemáticas: chamadas
+- Frase: “As funções da PF são puras, como a =descontoDe= do Código [...]
+  (Van Roy, 2009, p. 26).” Até 2026-11-28, “São funções puras”; a frase
+  anterior passou a terminar em “uma função”. Até 2026-11-15, “São funções matemáticas: chamadas
   com os mesmos argumentos, dão sempre os mesmos resultados”; a definição
   subiu para o primeiro parágrafo do capítulo.
 - Trecho: “In functional programs, there is no notion of time. Functions

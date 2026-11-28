@@ -1,36 +1,45 @@
 #+title: hughes1990: Hughes (1990), Why Functional Programming Matters
 #+startup: overview
 
-* [[file:../modelos.org::A \[\[gls:pf\]\] se chama assim porque][modelos: A PF se chama assim porque]], p. 1
-- Frase: “A PF se chama assim porque o programa consiste inteiramente de
-  funções (Hughes, 1990, p. 1).”
-- Trecho: “Functional programming is so called because a program consists
-  entirely of functions.” (seção 1, p. 1 da cópia)
-- Lido em: =acervo/hughes1990-why-fp.pdf=, p. 1, a versão revista do memorando de
-  Chalmers, com a paginação própria (p. 1-23), e não a do livro de Turner
-  (p. 17-42); a página do livro espera a versão publicada.
+* [[file:../modelos.org::A \[\[gls:pf\]\] se chama assim porque][modelos: A PF se chama assim porque]], seção 1
+- Frase: “A PF se chama assim porque a operação fundamental dela é a
+  aplicação de funções a argumentos, e o próprio programa principal se
+  escreve como uma função (Hughes, 1990, seção 1).”
+- Trecho: “Functional programming is so called because its fundamental
+  operation is the application of functions to arguments. A main program
+  itself is written as a function that receives the program’s input as its
+  argument and delivers the program’s output as its result.” (seção 1,
+  “Introduction”)
+- Lido em: =acervo/hughes1990-why-fp.livro.pdf=, p. 1 da cópia, o texto do
+  capítulo recomposto, com paginação própria (p. 1-23), e não a do livro
+  de Turner (p. 17-42); por isso a citação vai pela seção.
 - Observação: até 2026-11-01, a frase dizia, sem página, que a PF “é assim
   chamada porque sua operação básica é a aplicação de funções à
-  argumentos”, o que a cópia não diz.
-- Conferido: 2026-11-01.
+  argumentos”, o que a cópia de então, a do memorando
+  (=acervo/hughes1990-why-fp.pdf=), não diz: lá, “because a program
+  consists entirely of functions”. Até 2026-11-28, a frase seguia o
+  memorando, com a p. 1 dele; a versão de 1990 é a do livro que o
+  refs.bib cita.
+- Conferido: 2026-11-01; a versão de 1990, em 2026-11-28.
 
-* [[file:../modelos.org::Os três se encadeiam,][modelos: Os três se encadeiam,]], p. 3-4 e 15
-- Frase: “Para Hughes (1990, p. 3-4 e 15), o modo de dividir um problema
+* [[file:../modelos.org::Os três se encadeiam,][modelos: Os três se encadeiam,]], seções 2, 3 e 5
+- Frase: “Para Hughes (1990, seções 2, 3 e 5), o modo de dividir um problema
   depende do modo de colar as soluções, e as funções de ordem superior
   são uma das duas colas novas que as linguagens funcionais trazem (a
   outra é a avaliação preguiçosa): elas colam funções simples em outras
   mais complexas.”
 - Trecho: “The ways in which one can divide up the original problem
   depend directly on the ways in which one can glue solutions together.”
-  (p. 3); “functional languages provide two new, very important kinds of
-  glue” (p. 3); “The first of the two new kinds of glue enables simple
-  functions to be glued together to make more complex ones.” (p. 4);
-  “they provide two new kinds of glue: higher-order functions and lazy
-  evaluation.” (p. 15)
-- Lido em: =acervo/hughes1990-why-fp.pdf=, p. 3, 4 e 15, com a paginação
-  do memorando.
+  (seção 2); “functional languages provide two new, very important kinds
+  of glue” (seção 2); “The first of the two new kinds of glue enables
+  simple functions to be glued together to make more complex ones.”
+  (seção 3); “they provide two new kinds of glue: higher-order functions
+  and lazy evaluation.” (abertura da seção 5)
+- Lido em: =acervo/hughes1990-why-fp.livro.pdf=, p. 3, 4 e 16 da cópia;
+  antes, nas p. 3, 4 e 15 do memorando (=acervo/hughes1990-why-fp.pdf=),
+  com as mesmas seções e os mesmos trechos.
 - Observação: no exemplo da fonte, =sum = reduce add 0= (p. 4-5), o
   =reduce= é a cola e o =add=, a parte; a frase seguinte do texto, que
   chama de partes as três setas da cadeia e de cola o =filter=, o =map=
   e o =reduce=, é leitura do trabalho sobre esse exemplo.
-- Conferido: 2026-11-15.
+- Conferido: 2026-11-15; a versão de 1990, pelas seções, em 2026-11-28.
