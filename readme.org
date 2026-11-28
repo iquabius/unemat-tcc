@@ -624,9 +624,10 @@
    perdeu letras num ponto só (e não a que trocou uma letra por outra,
    que fica inteira, como no =latexdiff=) sai com só essas
    letras marcadas e o espaço que vinha depois dela, e o trecho apagado
-   colado à palavra de antes ganha o espaço entre os dois
-   (=bin/espaco-no-latexdiff.py=); a troca colada à palavra de antes
-   fica inteira. No trecho colado, a letra dos dois
+   colado à palavra de antes ganha o espaço entre os dois, também quando
+   começa dentro do =\emph=, do =\texttt= ou de outro comando de fonte
+   da lista do filtro (=bin/espaco-no-latexdiff.py=); a troca colada à
+   palavra de antes fica inteira. No trecho colado, a letra dos dois
    lados é a latina, a grega ou a cirílica, ou o acento em comando com
    a letra sem chaves (=\'e=), e o =\realce= antes do trecho não conta:
    o "\realce{gato}cão" trocado por "\realce{gato}," também ganha o
@@ -637,7 +638,9 @@
    "caf\'{e}" trocado por "caf," sai com o =\'{e}= apagado colado, como
    estava. A regra erra, sem conserto, em formas raras que o docstring
    do filtro descreve: o trecho depois do =\\=, o que começa pelo acento
-   de letra sem chaves (=\c co=, que ganha o espaço), o comando apagado antes
+   de letra sem chaves (=\c co=, que ganha o espaço), o comando de fonte com
+   outra chave ou um comentário antes da letra (=\emph{{cria}}=), o
+   comando apagado antes
    da letra (=\relax=, =\LaTeX{}=), a palavra de controle com =@= antes
    da marca, a letra de outro alfabeto que separa as palavras por
    espaço, como a hebraica, a letra com acento combinante fora dos

@@ -43,17 +43,19 @@ defeitos do latexdiff, e não do texto nem dos outros filtros:
   latexdiff não o junta às letras vizinhas, e "caf\\'{e}" trocado por
   "caf," sai com o "\\'{e}" apagado logo depois do "caf", colado como
   estava. O filtro põe um espaço antes
-  do bloco: "preços [cria ], as duas versões criam". Também o põe depois
-  do realce ("\\realce{gato} [cão]"), porque os marcadores do realce não
-  imprimem nada, embora ali o texto velho pudesse vir colado de
-  propósito: "\\realce{gato}cão" trocado por "\\realce{gato}," também
-  ganha o espaço, caso raro no texto, contra o comum que o espaço
-  conserta.
+  do bloco: "preços [cria ], as duas versões criam". Também o põe quando a
+  letra do bloco vem dentro do \\emph ou de outro comando de fonte
+  ("preços [\\texttt{map}]"), embora ali o texto velho pudesse vir
+  colado de propósito ("super\\emph{mercado}" trocado por "super,"),
+  caso raro no texto, contra o comum que o espaço conserta. Pela mesma
+  razão, o põe depois do realce ("\\realce{gato} [cão]"): os marcadores
+  do realce não imprimem nada, e "\\realce{gato}cão" trocado por
+  "\\realce{gato}," também ganha o espaço.
 
   Fora os marcadores do realce, o resto fica colado, porque no texto
   velho também podia estar: o
   trecho que começa por pontuação, parêntese, aspas, algarismo,
-  matemática, um comando ou o acento com chaves,
+  matemática, um comando que não seja de fonte ou o acento com chaves,
   e o que vem depois de um comando ("\\emph{a}[s]," e "\\ldots[x]"), do
   acento com chaves, de um algarismo ("2.5[kg]"), de um sinal (o "×")
   ou de um ideograma. Desses, o que perdeu o espaço sai colado, como
@@ -63,6 +65,8 @@ defeitos do latexdiff, e não do texto nem dos outros filtros:
   raras do TeX, que ficam como limites, sem conserto:
   - o trecho apagado logo depois do "\\\\" ("Antes.\\\\ cria" trocado por
     "Antes.\\\\,") fica colado à quebra de linha;
+  - o comando de fonte cuja letra vem depois de outra chave ou de um
+    comentário ("\\emph{{cria}}") deixa o trecho colado;
   - o trecho apagado que começava por um comando, colado à palavra de
     antes ("preços\\relax cria", que imprime "preçoscria", e
     "preços\\LaTeX{}cria"), ganha o espaço, porque o latexdiff põe o
@@ -118,9 +122,14 @@ TROCA = re.compile(
     # \end{document} logo depois da troca.
     + r")(?P<espaco>" + ESPACO + r")\}(?P<fim>\\DIFaddend)(?![A-Za-z]) ?")
 
-# O bloco apagado colado à palavra de antes: depois da abertura do
-# \DIFdel, a primeira letra impressa.
-DIFDEL = r"\\DIFdel(?:FL)?\{"
+# O bloco apagado colado à palavra de antes: depois das aberturas do
+# \DIFdel e dos comandos de fonte (os do LaTeX, entre eles os do
+# COM_ARGUMENTO do bin/glossario-no-latexdiff.py, e os \TCCemph... do
+# DEVOLVER do bin/fonte-no-latexdiff.py, que o test_espaco_no_latexdiff
+# compara com esta lista), a primeira letra impressa.
+FONTE = (r"\\(?:DIFdel(?:FL)?|emph"
+         r"|text(?:bf|md|it|sl|up|sc|tt|sf|rm|normal)"
+         r"|TCC(?:emph|textbf|textit|texttt))\{")
 # O acento em comando com a letra sem chaves, logo depois ou depois de
 # espaço: \'e, \c c. Os de letra (\c, \v, \u...) levam o espaço, que os
 # separa de um comando como o \cite. O acento com a letra entre chaves
@@ -132,8 +141,8 @@ MARCADOR_DO_REALCE = "\\REALCEinicio{}", "\\REALCEfim{}"
 # Entre o \DIFdelbegin e o \DIFdel, o latexdiff põe numa linha comentada
 # o comando apagado que ele não marca, como o marcador do realce que saiu
 # ("%DIFDELCMD < \REALCEinicio{}%%%"); a linha não imprime nada.
-COLADA = re.compile(r"\\DIFdelbegin(?:FL)? (?:%DIFDELCMD <[^\n]*\n)*(?="
-                    + DIFDEL + r"(?P<primeira>" + ACENTO + "|.))", re.S)
+COLADA = re.compile(r"\\DIFdelbegin(?:FL)? (?:%DIFDELCMD <[^\n]*\n)*(?=(?:"
+                    + FONTE + r")+(?P<primeira>" + ACENTO + "|.))", re.S)
 
 
 def letra(c):

@@ -12,6 +12,7 @@ EspacosEmVoltaDasMarcas de bin/test_latexdiff_tcc.py confere o PDF.
 """
 import importlib.util
 import os
+import re
 import unittest
 from pathlib import Path
 
@@ -114,6 +115,42 @@ class Colada(unittest.TestCase):
         self.assertEqual(
             consertar("a\\DIFdelbegin \\DIFdel{\\'eter }\\DIFdelend c"),
             "a \\DIFdelbegin \\DIFdel{\\'eter }\\DIFdelend c")
+
+    def test_comando_de_fonte(self):
+        self.assertEqual(
+            consertar("a\\DIFdelbegin \\emph{\\DIFdel{b}} \\DIFdelend c\n"
+                      "a\\DIFdelbegin \\textsc{\\DIFdel{b}} \\DIFdelend c"),
+            "a \\DIFdelbegin \\emph{\\DIFdel{b}} \\DIFdelend c\n"
+            "a \\DIFdelbegin \\textsc{\\DIFdel{b}} \\DIFdelend c")
+
+    def test_textsl_e_textnormal(self):
+        # "cães \textsl{bravos} aqui" contra "cães, aqui": o latexdiff põe
+        # o \textsl, que conhece, fora do \DIFdel, e o \textnormal dentro.
+        self.assertEqual(
+            consertar("cães\\DIFdelbegin \\textsl{\\DIFdel{bravos}} %DIFAUXCMD\n"
+                      "\\DIFdelend ,\n"
+                      "cães\\DIFdelbegin \\DIFdel{\\textnormal{bravos} }\\DIFdelend ,"),
+            "cães \\DIFdelbegin \\textsl{\\DIFdel{bravos}} %DIFAUXCMD\n"
+            "\\DIFdelend ,\n"
+            "cães \\DIFdelbegin \\DIFdel{\\textnormal{bravos} }\\DIFdelend ,")
+
+    def test_comandos_de_fonte_dos_outros_filtros_estao_na_lista(self):
+        def carregar(nome):
+            caminho = SCRIPT.with_name(nome)
+            spec = importlib.util.spec_from_file_location(caminho.stem, caminho)
+            modulo = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(modulo)
+            return modulo
+
+        glossario = carregar("glossario-no-latexdiff.py")
+        fonte = carregar("fonte-no-latexdiff.py")
+        comandos = {c for c in glossario.COM_ARGUMENTO
+                    if c == "emph" or c.startswith("text") and "cite" not in c}
+        comandos |= {"TCC" + c for c in re.search(
+            r"\(\?P<cmd>([a-z|]+)\)", fonte.DEVOLVER.pattern)[1].split("|")}
+        self.assertGreater(len(comandos), 10)
+        for c in sorted(comandos):
+            self.assertRegex("\\" + c + "{", "^" + en.FONTE + "$")
 
     def test_parentese_fica_colado(self):
         # "\texttt{map(f)}" contra "\texttt{map}": o "(f)" já vinha colado.
