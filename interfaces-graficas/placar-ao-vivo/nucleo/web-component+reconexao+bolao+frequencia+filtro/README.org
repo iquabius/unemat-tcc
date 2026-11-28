@@ -410,3 +410,82 @@ parênteses, o =tsc= e a conformidade (49 cenários) logo depois.
    - O nome do cenário "só a última busca chega à tela" sem o
      "após 300 ms", que a resposta de 500 ms tornaria falso; o delta
      arquivado do filtro, de 2026-11-13, guarda o nome antigo.
+
+* Mudança: a mensagem sem resultado sai do domínio
+
+  Em 2026-11-28, o literal "Nenhum jogo encontrado." do parágrafo
+  =sem-jogos= passou à tabela =MENSAGENS= do =dominio.ts=
+  (=semResultado=), pela regra de =interfaces-graficas/AGENTS.md=,
+  seção "Interface ou implementação nova": as mensagens vêm do domínio,
+  numa tabela em objeto literal com =as const=; aqui o texto do
+  parágrafo é sempre o mesmo, e o que continua no componente é mostrar
+  ou esconder o parágrafo pelo resultado da busca. As mensagens da
+  região de situação e a do painel sem jogo selecionado já estavam na
+  tabela; a versão com filtro escrevera a dela na marcação. As sete
+  outras pastas com filtro tiveram a mesma mudança e apontam para esta
+  seção.
+
+** Receita
+
+   Igual nas quatro tecnologias e nas duas pastas com filtro de cada
+   uma: a =MENSAGENS= do domínio ganha =semResultado=, e o literal do
+   parágrafo =sem-jogos= dá lugar a =MENSAGENS.semResultado=; o
+   =import= já traz a tabela, e o =hidden= que mostra ou esconde o
+   parágrafo fica como estava. A tela não muda. O cenário "a busca
+   vazia restaura os jogos após uma busca sem resultado" a confere; os
+   passos são o domínio, a troca, e a conformidade e as capturas, que
+   não mudam.
+
+** O que se fez
+
+   Aqui, a mensagem fica no esqueleto, que já a escrevia, e entra por
+   =${...}=, como o rótulo da pausa:
+   =<p class="sem-jogos" hidden>${MENSAGENS.semResultado}</p>=. A troca
+   se fez por um script, igual nas oito pastas, seguido do Prettier.
+   As edições, na ordem; a 1 e a 2 fazem a mudança, e a 3 restaura a
+   consistência que a 2 quebrou (efeito dominó):
+
+   1. =dominio.ts= da interface: =semResultado: "Nenhum jogo
+      encontrado.",= no fim da =MENSAGENS=.
+   2. =src/main.ts=, no =modelo=: o literal do parágrafo =sem-jogos= dá
+      lugar a =${MENSAGENS.semResultado}=; o =import= já trazia a
+      =MENSAGENS=, e nada mais muda.
+   3. =npm run comparacoes -- placar-ao-vivo=, que regrava o =.diff= da
+      aresta que chega a esta pasta, que a 2 deixara desatualizado e
+      que o =npm run comparacoes -- --conferir placar-ao-vivo=
+      acusaria.
+
+   Conformidade desta pasta: 51 de 51, e as capturas ficaram iguais às
+   versionadas.
+
+** Decisões e APIs
+
+   - A mensagem entra no esqueleto por =${...}=, e não pelo
+     =textContent= na montagem: o esqueleto já a escrevia, e, para a
+     constante do domínio na montagem, a regra de
+     =interfaces-graficas/AGENTS.md= dá o =${...}= ao que o esqueleto
+     já escreve e o =textContent= ao que nele fica vazio, como a região
+     de status. Com o =textContent=, o parágrafo nasceria vazio, e a
+     montagem teria de preenchê-lo.
+   - O nome =semResultado=, e não =semJogos=, o derivado da classe
+     =sem-jogos= do parágrafo: =semJogo= já nomeia "Nenhum jogo
+     selecionado.", e =semJogos= ficaria a uma letra dele.
+
+** Fontes
+
+   As da mesma forma nos rótulos da pausa, em
+   [[file:../web-component/README.org][../web-component/README.org]],
+   seção "Mudança: os rótulos da pausa saem do domínio": o TypeScript
+   Handbook, "Objects vs Enums", que valida a forma da =MENSAGENS=.
+   Nada da tecnologia muda na tela.
+
+** O que o teste pegou
+
+   Com a mensagem sem o ponto final no =dominio.ts=: o cenário "a busca
+   vazia restaura os jogos após uma busca sem resultado", nas oito
+   pastas, 44 de 45 nas pastas com filtro sobre a primeira rodada e 50
+   de 51 nas outras.
+
+** Para o autor confirmar
+
+   - O nome =semResultado=, ao lado de =semJogo=.
