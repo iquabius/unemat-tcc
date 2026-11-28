@@ -765,6 +765,46 @@ class Mensagem(Base):
                     "rm -f outra/*.bak; git commit -F d/m.txt"]:
             with self.subTest(cmd=cmd):
                 self.assertIn("prefixo", self.conferir(cmd))
+        # o cat que cita um arquivo o copia, e não o heredoc; o git diff
+        # --output grava; o programa do awk e do sed num arquivo, pela longa
+        # ou pelo -E e o -i do gawk, pode gravar o msg sem nomeá-lo
+        Path(self.dir.name, "outro").write_text(BOA, encoding="utf-8")
+        for cmd in ["cat outro > msg <<'EOF'\nfix: x\nEOF\ngit commit -F msg",
+                    "cat -n > msg <<'EOF'\nfix: x\nEOF\ngit commit -F msg",
+                    "git diff --output msg; git commit -F msg",
+                    "git log --outp=msg; git commit -F msg",
+                    "sed --file=p.sed outro; git commit -F msg",
+                    "sed --fi p.sed outro; git commit -F msg",
+                    "awk --file=p.awk outro; git commit -F msg",
+                    "gawk -E p.awk outro; git commit -F msg",
+                    "gawk -i lib.awk 'x' outro; git commit -F msg",
+                    "awk --include=inplace -f p.awk outro; git commit -F msg",
+                    "sed --file=inplace outro; git commit -F msg",
+                    # a opção que vem de variável, e o < que toma o lugar do
+                    # heredoc
+                    "OPT=-o; sort \"$OPT\" msg outro; git commit -F msg",
+                    f"sort \"${NAO_HA}\" msg outro; git commit -F msg",
+                    "cat <<'EOF' < outro > msg\nfix: x\nEOF\ngit commit -F msg"]:
+            with self.subTest(cmd=cmd):
+                Path(self.dir.name, "msg").write_text("fix: x\n", encoding="utf-8")
+                self.assertNotIn("prefixo", self.conferir(cmd) or "")
+        self.assertIn("prefixo", self.conferir("cat - > msg <<'EOF'\nfix: x\nEOF\ngit commit -F msg"))
+        self.assertIn("prefixo", self.conferir("cat < outro <<'EOF' > msg\nfix: x\nEOF\ngit commit -F msg"))
+        self.assertIn("prefixo", self.conferir("git log --oneline msg; git commit -F msg"))
+        # o awk sem escrita no programa, o sed sem -i, o sort sem -o, o uniq
+        # de um arquivo e o cut que conferem a mensagem também só leem
+        longa = BOA.replace("Conferido com", "a" * 40 + " " + "b" * 45 + "\n\nConferido com")
+        Path(self.dir.name, "msg").write_text(longa, encoding="utf-8")
+        for le in ["awk '{print length}' msg", "sed -n '3p' msg",
+                   "sed -e 's/i/x/' msg", "sort msg", "sort -u msg", "uniq msg",
+                   "uniq -f 1 msg", "uniq msg > /dev/null", "cut -c1-72 msg",
+                   # o argumento da opção não é outra opção
+                   "gawk -Fi '{print}' msg", "sed '-es/i/x/' msg", "sort -to msg",
+                   "uniq -cf 1 msg", "uniq < msg", "sed -n '/error/p' msg",
+                   "awk -v n=3 'NR==n' msg", "sed -n -e '1p' -e '3p' msg",
+                   "awk 'NF' msg", "sort -m msg"]:
+            with self.subTest(le=le):
+                self.assertIn("colunas", self.conferir(f"{le}; git commit -F msg"))
         # gravado de outro jeito, ou acrescentado: não se sabe o que fica, e
         # a mensagem do disco não se confere
         for cmd in ["printf 'fix: x' > msg && git commit -F msg",
@@ -783,6 +823,29 @@ class Mensagem(Base):
                     "echo 'veja msg' && git commit -F msg",
                     # vale a ordem: a escrita depois do heredoc
                     "cat > msg <<'EOF'\nfix: x\nEOF\nsed -n 'w msg' outro; git commit -F msg",
+                    # o leitor com opção que grava, ou com dois operandos
+                    "sed -ni '1p' msg && git commit -F msg",
+                    "sed --in-place=.bak 's/x/y/' msg && git commit -F msg",
+                    "awk -i inplace '{print}' msg && git commit -F msg",
+                    "sort -o msg msg && git commit -F msg",
+                    "sort --output=msg msg && git commit -F msg",
+                    "uniq outro msg && git commit -F msg",
+                    "uniq -f 1 outro msg && git commit -F msg",
+                    "uniq - msg && git commit -F msg",
+                    "sed -n '2w msg' msg && git commit -F msg",
+                    # a opção longa abreviada, ou que o hook não conhece
+                    "sed --in=.bak 's/x/y/' msg && git commit -F msg",
+                    "sort --out=msg msg && git commit -F msg",
+                    "awk --incl=inplace '{print}' msg && git commit -F msg",
+                    "gawk --profile=msg '{print}' outro && git commit -F msg",
+                    # o programa do awk que pode gravar sem nomear o arquivo,
+                    # com o > da comparação do caso de 2026-11-27, e o programa
+                    # lido de um arquivo
+                    "awk '{print > FILENAME}' msg && git commit -F msg",
+                    "awk '{print > ARGV[1]}' msg && git commit -F msg",
+                    "awk '{print | \"tee x\"}' msg && git commit -F msg",
+                    "awk 'length > 72 {print NR\": \"length}' msg && git commit -F msg",
+                    "awk -f prog.awk outro && git commit -F msg",
                     "git log -1 --format=%B HEAD > msg; git commit -F msg"]:
             with self.subTest(cmd=cmd):
                 Path(self.dir.name, "msg").write_text("fix: antigo.\n", encoding="utf-8")

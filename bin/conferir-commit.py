@@ -120,16 +120,25 @@ Passam sem conferência:
   um comando anterior grava, como diz o parágrafo seguinte).
 
 O arquivo do -F que um comando anterior do mesmo Bash grava não se lê,
-salvo quando o grava um cat ou um tee de heredoc sem >>, -a nem
---append. Os comandos anteriores vão em ordem, e conta como escrita
-toda palavra depois do comando que contém o nome do arquivo sem ser o
-próprio arquivo citado por um leitor nem o alvo de um redirecionamento
-de saída, com o caminho relativo ou absoluto: o cp outro msg, o sed -i,
-o -omsg do sort, o of=msg do dd, o 'w msg' do sed, o print > "msg" do
-awk, e também o echo 'veja msg'. Leitores são os comandos de SO_LEEM
-(cat, head, grep...) e o git add, show, diff, log e status logo depois
-do git. O comando que grava o arquivo sem nomeá-lo, como um script,
-escapa: o hook confere a mensagem que está no disco antes dele.
+salvo quando o grava um cat sem operando (ou só com o -) ou um tee de
+heredoc, sem >>, -a nem --append e sem um < ou um <<< depois do
+heredoc. Os comandos anteriores vão em ordem, e conta como
+escrita toda palavra depois do comando que contém o nome do arquivo sem
+ser o próprio arquivo citado por um leitor nem o alvo de um
+redirecionamento de saída, com o caminho relativo ou absoluto: o cp
+outro msg, o sed -i, o -omsg do sort, o of=msg do dd, o 'w msg' do sed,
+o print > "msg" do awk, e também o echo 'veja msg'. Leitores são os
+comandos de SO_LEEM (cat, head, grep, cut...), o git add, show, diff,
+log e status logo depois do git sem o --output, e o awk, o gawk, o sed,
+o sort e o uniq só com as opções curtas de LEEM_COM, o uniq com no
+máximo um operando e o awk sem >, |, FILENAME, ARGV, system nem getline
+nos operandos; as opções contam já expandidas, e a palavra que é uma
+variável sem valor tira o comando dos leitores. O awk ou o sed que lê o
+programa de um arquivo (-f, --file; no awk também o -E e o -i de outra
+biblioteca que não o inplace) deixa sem ler o -F de qualquer arquivo,
+até que um cat ou um tee de heredoc o grave. O comando que grava o
+arquivo sem nomeá-lo, como um script, escapa: o hook confere a mensagem
+que está no disco antes dele.
 
 Conta também como escrita a palavra de um comando que não é leitor com
 um padrão (d/*.txt, d/{m,n}.txt) ou uma variável sem valor que pode
@@ -374,19 +383,140 @@ def commits_nas_palavras(ws, corpos, dir_, vars_, escritos):
 REDIRECIONAMENTO = re.compile(r"^\d*(>>?)\|?(.*)$")
 # Comandos que só leem os arquivos que citam: mostrar a mensagem antes do
 # commit (cat $M && git commit -F $M) não muda o que o commit lê.
-SO_LEEM = {"cat", "head", "tail", "wc", "grep", "less", "diff", "file", "stat", "ls"}
+SO_LEEM = {"cat", "head", "tail", "wc", "grep", "less", "diff", "file", "stat", "ls",
+           "cut"}
 GIT_SO_LE = {"add", "show", "diff", "log", "status"}
+# As opções curtas com que o awk, o sed, o sort e o uniq só leem: as que
+# não levam argumento e as que levam (colado, como -F:, ou na palavra
+# seguinte). Qualquer outra, as longas inclusive, conta como possível
+# escrita, porque o hook não as conhece todas: o -i e o --in-place do sed,
+# o -i inplace e o --profile=arquivo do gawk, o -o do sort e as abreviações
+# das longas (sed --in, sort --out=) gravam arquivos. O -f do awk e do sed
+# está aqui só para o argumento dele não contar como operando: o programa
+# num arquivo tira o comando dos leitores (programa_grava).
+LEEM_COM = {"awk": ("", "Ffv"), "gawk": ("", "Ffv"), "sed": ("nErsuz", "efl"),
+            "sort": ("bdfgiMhmnRrsuVcCz", "ktST"), "uniq": ("cdDiuz", "fsw")}
+# O programa do awk que pode gravar um arquivo sem escrever o nome dele
+# (print > FILENAME, ARGV[1], o | para um comando, system), e o getline,
+# por cautela; o > da comparação (length > 72) não se distingue dele, e
+# conta também.
+GRAVA_NO_AWK = re.compile(r"[>|]|\b(?:FILENAME|ARGV|system|getline)\b")
 
 # Em escritos, a lista dos comandos anteriores ao commit, em ordem (ver
 # registra_escritas e conteudo_do_arquivo).
 COMANDOS = object()
 
 
+def operandos(ws, sem_argumento, com_argumento):
+    """Os operandos de ws (o comando sem o nome), com os redirecionamentos
+    e as opções conhecidas tirados; None se há opção que não se conhece."""
+    achados, k, opcoes = [], 0, True
+    while k < len(ws):
+        p = ws[k]
+        k += 1
+        r = REDIRECIONAMENTO.match(p) or REDIRECIONA_A_ENTRADA.match(p)
+        if MARCADOR.match(p):
+            continue
+        if r:
+            if not r.groups()[-1]:
+                k += 1  # o alvo, na palavra seguinte
+            continue
+        if not opcoes or p == "-" or not p.startswith("-"):
+            achados.append(p)
+        elif p == "--":
+            opcoes = False
+        elif p.startswith("--"):
+            return None
+        else:
+            for j, letra in enumerate(p[1:], 1):
+                if letra in com_argumento:
+                    if j == len(p) - 1:
+                        k += 1
+                    break
+                if letra not in sem_argumento:
+                    return None
+    return achados
+
+
 def so_le(ws):
-    """Se o comando ws só lê os arquivos que cita: os de SO_LEEM e o git
-    add, show, diff, log e status."""
+    """Se o comando ws só lê os arquivos que cita: os de SO_LEEM, o git
+    add, show, diff, log e status logo depois do git sem o --output, e o
+    awk, o gawk, o sed, o sort e o uniq com só as opções de LEEM_COM, o
+    uniq com no máximo um operando, porque o segundo é a saída, e o awk e
+    o gawk sem GRAVA_NO_AWK em nenhum operando. O programa do sed que
+    grava um arquivo (o comando w) o nomeia numa palavra que não é só o
+    nome do arquivo, e conteudo_do_arquivo o pega; o programa num arquivo
+    (-f, --file) não se lê, e o comando conta como escrita de arquivo que
+    não se sabe (programa_grava)."""
     nome = ws[0].rsplit("/", 1)[-1] if ws else ""
-    return nome in SO_LEEM or (nome == "git" and len(ws) > 1 and ws[1] in GIT_SO_LE)
+    if nome in SO_LEEM:
+        return True
+    if nome == "git" and len(ws) > 1 and ws[1] in GIT_SO_LE:
+        # o --output do diff, do log e do show grava o arquivo
+        return not any(len(p.split("=", 1)[0]) > 4 and "--output".startswith(p.split("=", 1)[0])
+                       for p in ws[2:])
+    if nome not in LEEM_COM:
+        return False
+    if any(p.startswith("$") for p in ws[1:]):
+        return False  # a variável sem valor pode ser uma opção que grava
+    resto = operandos(ws[1:], *LEEM_COM[nome])
+    if resto is None or programa_grava(ws):
+        return False
+    if nome in ("awk", "gawk") and any(GRAVA_NO_AWK.search(p) for p in resto):
+        return False
+    return nome != "uniq" or len(resto) <= 1
+
+
+# As longas com que o awk (o gawk) e o sed leem o programa de um arquivo;
+# a abreviação também conta.
+PROGRAMA_EM_ARQUIVO = {"awk": ("--file", "--exec", "--include"), "sed": ("--file",)}
+
+
+def programa_grava(ws):
+    """Se o awk ou o sed de ws lê o programa de um arquivo, que o hook não
+    lê e que pode gravar qualquer arquivo: o -f e o --file, e no awk o -E
+    (--exec) e o -i (--include) de outra biblioteca que não o inplace."""
+    nome = ws[0].rsplit("/", 1)[-1] if ws else ""
+    if nome not in ("awk", "gawk", "sed"):
+        return False
+    tipo = "sed" if nome == "sed" else "awk"
+    for j, p in enumerate(ws[1:], 1):
+        if p == "--":
+            break
+        longa, igual, arg = p.partition("=")
+        opcoes = [o for o in PROGRAMA_EM_ARQUIVO[tipo] if len(longa) > 2 and o.startswith(longa)]
+        if not opcoes:
+            continue
+        if not igual:
+            arg = ws[j + 1] if j + 1 < len(ws) else ""
+        # só o --include do awk tem a biblioteca inplace, que grava os
+        # operandos que nomeia
+        if opcoes != ["--include"] or arg != "inplace":
+            return True
+    curtas = argumentos_das_opcoes(ws[1:], LEEM_COM[nome][1] + ("Ei" if tipo == "awk" else ""))
+    return "f" in curtas or "E" in curtas or any(a != "inplace" for a in curtas.get("i", []))
+
+
+def argumentos_das_opcoes(args, com_argumento):
+    """Os argumentos de cada opção curta de com_argumento em args, por
+    letra, como {"e": ["s/a/b/", "3p"]}, até o --."""
+    achados, k = {}, 0
+    while k < len(args):
+        p = args[k]
+        k += 1
+        if p == "--":
+            break
+        if p == "-" or not p.startswith("-") or p.startswith("--"):
+            continue
+        for j, letra in enumerate(p[1:], 1):
+            if letra in com_argumento:
+                arg = p[j + 1:]
+                if not arg and k < len(args):
+                    arg = args[k]
+                    k += 1
+                achados.setdefault(letra, []).append(arg)
+                break
+    return achados
 
 
 def chave_do_arquivo(palavra, dir_, vars_):
@@ -405,8 +535,9 @@ def registra_escritas(ws, corpos, dir_, vars_, escritos):
     commit: as palavras dele depois do nome, com as variáveis
     expandidas; os arquivos que ele grava por redirecionamento ou tee,
     com o texto quando é cat ou tee de um heredoc (cat > $M <<'EOF') e
-    None quando não; e se ele só lê (so_le). conteudo_do_arquivo decide,
-    no commit, o que o -F lê."""
+    None quando não; se ele só lê (so_le) e se lê o programa de um
+    arquivo (programa_grava). conteudo_do_arquivo decide, no commit, o
+    que o -F lê."""
     heredoc = None
     alvos = []
     k = 0
@@ -423,6 +554,14 @@ def registra_escritas(ws, corpos, dir_, vars_, escritos):
                 alvo = ws[k]
             if alvo:
                 alvos.append((alvo, r[1] == ">>"))
+        elif REDIRECIONA_A_ENTRADA.match(ws[k]):
+            e = REDIRECIONA_A_ENTRADA.match(ws[k])
+            if e[1] in ("", "0"):
+                # o < ou o <<< depois do heredoc toma o lugar dele, e o
+                # cat copia o que não se sabe (cat <<'EOF' < outro > msg)
+                heredoc = None
+            if not e[3]:
+                k += 1
         k += 1
     nome = ws[0].rsplit("/", 1)[-1] if ws else ""
     if nome == "tee":
@@ -431,16 +570,20 @@ def registra_escritas(ws, corpos, dir_, vars_, escritos):
                     or re.match(r"^-[^-]*a", a) for a in ws[1:])
         alvos += [(a, anexa) for a in ws[1:] if not a.startswith("-")
                   and not MARCADOR.match(a) and not REDIRECIONAMENTO.match(a)]
+    # o cat que cita um arquivo, ou com opção, não copia só o heredoc
+    copia_o_heredoc = nome == "tee" or nome == "cat" and operandos(ws[1:], "", "") in ([], ["-"])
     gravados = {}
     for alvo, acrescenta in alvos:
         chave = chave_do_arquivo(alvo, dir_, vars_)
         if chave is not None:
-            conhecido = nome in ("cat", "tee") and heredoc is not None and not acrescenta
+            conhecido = copia_o_heredoc and heredoc is not None and not acrescenta
             gravados[chave] = heredoc if conhecido else None
     palavras = [expande(p, vars_) or p for p in ws[1:] if not MARCADOR.match(p)]
+    # as opções se classificam já expandidas: o OPT=-o de sort "$OPT" msg
+    expandidas = ws[:1] + [expande(p, vars_) or p for p in ws[1:]]
     escritos.setdefault(COMANDOS, []).append({
-        "palavras": palavras, "dir": dir_, "vars": dict(vars_), "le": so_le(ws),
-        "gravados": gravados})
+        "palavras": palavras, "dir": dir_, "vars": dict(vars_), "le": so_le(expandidas),
+        "gravados": gravados, "desconhecido": programa_grava(expandidas)})
 
 
 # O que conteudo_do_arquivo devolve quando nenhum comando anterior mexe no
@@ -494,15 +637,19 @@ def conteudo_do_arquivo(chave, escritos):
     """O que o commit lê do arquivo chave depois dos comandos
     anteriores, na ordem deles: o texto do último cat ou tee de um
     heredoc para ele, pelo mesmo caminho; None quando um comando o grava
-    de outro jeito ou por outro caminho que só termina no dele, tem uma
-    palavra com o nome dele que não é o próprio arquivo citado por um
-    leitor (so_le) nem o alvo de um redirecionamento de saída, como o
-    -omsg do sort, o of=msg do dd, o 'w msg' do sed e o print > "msg" do
-    awk, ou, sem ser leitor, um padrão ou uma variável sem valor que pode
-    nomeá-lo; NO_DISCO quando nenhum mexe nele."""
+    de outro jeito ou por outro caminho que só termina no dele, lê um
+    programa de arquivo (programa_grava), tem uma palavra com o nome
+    dele que não é o próprio arquivo citado por um leitor (so_le) nem o
+    alvo de um redirecionamento de saída, como o -omsg do sort, o of=msg
+    do dd, o 'w msg' do sed e o print > "msg" do awk, ou, sem ser leitor,
+    um padrão ou uma variável sem valor que pode nomeá-lo; NO_DISCO
+    quando nenhum mexe nele."""
     nome = os.path.basename(chave)
     estado = NO_DISCO
     for reg in escritos.get(COMANDOS, []):
+        if reg["desconhecido"]:
+            estado = None
+            continue
         for gravado, texto in reg["gravados"].items():
             if gravado == chave:
                 estado = texto
