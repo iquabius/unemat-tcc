@@ -7,5 +7,6 @@
 - Trecho: “Represents the microtask queue, where microtasks are stored and
   processed.” (“Detailed Description”)
 - Lido em: https://v8.github.io/api/head/classv8_1_1MicrotaskQueue.html,
-  em 2026-11-15.
-- Conferido: 2026-11-15.
+  em 2026-11-15; relido na cópia
+  =acervo/paginas-web/v82026-microtask-queue.html=, de 2026-11-28.
+- Conferido: 2026-11-15; na cópia, em 2026-11-28.

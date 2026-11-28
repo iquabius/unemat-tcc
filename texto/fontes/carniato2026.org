@@ -13,8 +13,9 @@
   function calls or property access.”
 - Lido em:
   https://github.com/ryansolid/dom-expressions/tree/main/packages/babel-plugin-jsx-dom-expressions
-  (README), em 2026-11-15.
+  (README), em 2026-11-15; relido na cópia
+  =acervo/paginas-web/carniato2026-babel-jsx-readme.md=, de 2026-11-28.
 - Observação: é o compilador que o babel-preset-solid usa; o repositório é
   de Ryan Carniato (=ryansolid=), o autor do Solid, e o README não traz
   autor. Literatura cinzenta.
-- Conferido: 2026-11-15.
+- Conferido: 2026-11-15; na cópia, em 2026-11-28.

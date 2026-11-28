@@ -9,7 +9,11 @@
 - Trecho: “Instead of using a Virtual DOM, it compiles its templates to
   real DOM nodes and updates them with fine-grained reactions.”; “//The
   compiler pulls out any static HTML”
-- Lido em: https://github.com/solidjs/solid (README), em 2026-11-15.
+- Lido em: https://github.com/solidjs/solid (README), em 2026-11-15;
+  relido na cópia =acervo/paginas-web/solidjs2026f-solid-readme.md=, de
+  2026-11-28, o README do ramo 1.x, o da versão das implementações. Em
+  2026-11-28, o README do ramo principal já é o do Solid 2.0, com a mesma
+  ideia em outras palavras (“it compiles templates to real DOM nodes”).
 - Observação: compilado em 2026-11-15 com o babel-preset-solid 1.9.15, do
   vite-plugin-solid das implementações, =<p class="total">Total:
   {contagem()}</p>= vira =_$template(`<p class=total>Total: `)= e
@@ -17,4 +21,4 @@
   =insert= recebe a função =contagem=, sem chamá-la. Literatura cinzenta;
   a diferença entre reler e não reler o componente é de Lee, Ahn e Yi
   (2025, p. 289:38), revisados.
-- Conferido: 2026-11-15.
+- Conferido: 2026-11-15; na cópia, em 2026-11-28.

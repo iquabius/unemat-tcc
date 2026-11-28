@@ -10,7 +10,8 @@
   turned JSX into React.createElement(...) calls.”
 - Lido em:
   https://legacy.reactjs.org/blog/2020/09/22/introducing-the-new-jsx-transform.html,
-  em 2026-11-15.
+  em 2026-11-15; relido na cópia
+  =acervo/paginas-web/meta2020-new-jsx-transform.html=, de 2026-11-28.
 - Observação: as implementações em React usam o =jsx= =react-jsx= no
   =tsconfig.json=, o transformador novo, que chama as funções de
   =react/jsx-runtime=, e não =React.createElement=. Compilado em
@@ -21,4 +22,4 @@
   elementos”, e não o açúcar sintático de Van Roy e Haridi (2004,
   p. 39-40) para =React.createElement= (decisão do autor de 2026-11-15).
   Literatura cinzenta, que ilustra ao lado de Lee, Ahn e Yi (2025).
-- Conferido: 2026-11-15.
+- Conferido: 2026-11-15; na cópia, em 2026-11-28.

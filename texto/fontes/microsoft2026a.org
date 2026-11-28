@@ -9,10 +9,11 @@
   transformed into valid JavaScript, though the semantics of that
   transformation are implementation-specific.”
 - Lido em: https://www.typescriptlang.org/docs/handbook/jsx.html, em
-  2026-11-15.
+  2026-11-15; relido na cópia
+  =acervo/paginas-web/microsoft2026a-typescript-jsx.html=, de 2026-11-28.
 - Observação: documentação, que ilustra ao lado de Bierman, Abadi e
   Torgersen (2014).
-- Conferido: 2026-11-15.
+- Conferido: 2026-11-15; na cópia, em 2026-11-28.
 
 * [[file:../modelos.org::Nem o texto do programa fixa][modelos: Nem o texto do programa fixa]] (a tradução depende da implementação)
 - Frase: “É o caso do JSX, que se escreve com a mesma sintaxe no React e
@@ -20,8 +21,9 @@
   (Microsoft, 2026a).”
 - Trecho: o mesmo, “the semantics of that transformation are
   implementation-specific.”
-- Lido em: a mesma página, em 2026-11-15.
+- Lido em: a mesma página, em 2026-11-15; relido na cópia
+  =acervo/paginas-web/microsoft2026a-typescript-jsx.html=, de 2026-11-28.
 - Observação: liga o parágrafo ao primeiro da seção (decisão do autor de
   2026-11-15); o que cada tradução faz vem na frase seguinte, com Lee, Ahn
   e Yi (2025), revisados.
-- Conferido: 2026-11-15.
+- Conferido: 2026-11-15; na cópia, em 2026-11-28.

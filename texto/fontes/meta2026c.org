@@ -6,8 +6,11 @@
   escrita dentro do JavaScript.”
 - Trecho: “JSX is a syntax extension for JavaScript that lets you write
   HTML-like markup inside a JavaScript file.”
-- Lido em: https://react.dev/learn/writing-markup-with-jsx, em 2026-10-07.
+- Lido em: https://react.dev/learn/writing-markup-with-jsx, em 2026-10-07;
+  relido na cópia =acervo/paginas-web/meta2026c-writing-markup.html=, de
+  2026-11-28.
 - Observação: a definição por extenso está no modelos.org, seção de
   programação de interfaces gráficas. Até 2026-10-31, a frase falava do
   React e do Solid juntos; o Solid passou ao parágrafo do entorno.
-- Conferido: 2026-10-07; frase revista em 2026-10-31.
+- Conferido: 2026-10-07; frase revista em 2026-10-31; na cópia, em
+  2026-11-28.
