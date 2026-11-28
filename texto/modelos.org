@@ -278,8 +278,9 @@ trabalhos relacionados.
   [[glspl:dc]], o da informação que a [[gls:notacao]] deixa à vista.
   As linguagens procedurais facilitam extrair a ordem dos passos, e as
   declarativas, as condições em que cada coisa acontece
-  [[cite:green1989][p. 3]]; uma linguagem com GOTO destaca a ordem de execução
-  dos comandos à custa da informação declarativa [[cite:green1996d][p. 136]].
+  [[cite:green1989][seção 4]]; uma linguagem com GOTO destaca a ordem de
+  execução dos comandos à custa da informação declarativa
+  [[cite:green1996d][p. 136]].
   Em cada eixo, o modo imperativo deixa à vista os passos, e o declarativo, a
   relação.
   Na [[gls:propagacao]], a manual mostra os passos que atualizam a tela, e as

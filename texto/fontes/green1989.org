@@ -12,20 +12,22 @@
   introdução.
 - Conferido: 2026-11-01.
 
-* [[file:../modelos.org::Para dizer o grau de um código][modelos: Para dizer o grau de um código]], p. 3 (sequência e circunstância)
+* [[file:../modelos.org::Para dizer o grau de um código][modelos: Para dizer o grau de um código]], seção 4 (sequência e circunstância)
 - Frase: “As linguagens procedurais facilitam extrair a ordem dos passos, e
   as declarativas, as condições em que cada coisa acontece (Green, 1989,
-  p. 3)”.
+  seção 4)”.
 - Trecho: “it would be more valid to say that the structure of procedural
   languages makes it easier to extract sequence information than
   circumstance information (Green, 1977), while the reverse is true for
   declarative languages (Gilmore & Green, 1984).”
 - Lido em: =acervo/green1989-cds.pdf=, p. 3 do PDF, a versão do autor, sem a
-  paginação dos anais (p. 443-460); a página impressa espera a versão
-  publicada.
+  paginação dos anais (p. 443-460), na seção “4. Notations as Information
+  Structures”.
 - Observação: /circumstance information/ sai como “as condições em que
-  cada coisa acontece”, o que se lê do programa declarativo.
-- Conferido: 2026-11-01.
+  cada coisa acontece”, o que se lê do programa declarativo. Até
+  2026-11-27, a citação dava a p. 3 da cópia; passou à seção, porque uma
+  busca não achou cópia digital da versão publicada nem DOI.
+- Conferido: 2026-11-01; de novo em 2026-11-27.
 
 * [[file:../intro.org::fez essa comparação entre][intro: Kiss fez essa comparação entre paradigmas]], p. 443
 - Frase: “Propostas por Green (1989, p. 443), as DCs se aplicam a
