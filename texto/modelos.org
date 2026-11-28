@@ -118,8 +118,8 @@ trabalhos relacionados.
   linguagens de programação e em sistemas distribuídos
   [[cite:myter2019][p. 5:1]] e já nomeia [[glspl:tecnologia]] como o React
   [[cite:grolaux2026][p. 13]].
-  Para [[textcite:berry1989]], reativo é o programa que mantém a interação com o
-  ambiente no ritmo do ambiente, e não no próprio, como os que tratam a
+  Para [[textcite:berry1989][p. 3]], reativo é o programa que mantém a interação
+  com o ambiente no ritmo do ambiente, e não no próprio, como os que tratam a
   interface entre a pessoa e a máquina.
   Para os autores da linguagem síncrona Lustre, essa interface só é reativa
   quando o tempo de resposta exigido é muito curto
