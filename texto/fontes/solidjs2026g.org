@@ -15,3 +15,17 @@
   Solid de origem (ADR 0029, l. 100-102). A frase da fonte que diz que o
   /signal/ dispara “a full re-render” não entra no texto.
 - Conferido: 2026-11-20.
+
+* [[file:../comparacao.org::No Solid, a tela também se monta em JSX][comparacao: No Solid, a tela também se monta em JSX]], sem página (a leitura do store)
+- Frase: “O /store/ do Solid também atualiza só as propriedades que mudam e
+  se lê pela propriedade, sem chamada (SolidJS, 2026g).”
+- Trecho: “stores maintain fine-grained reactivity by updating only the
+  properties that change” (l. 23); “While signals are created using the
+  `createSignal` function and require calling the signal function to
+  access their values, store values can be directly accessed without a
+  function call.” (l. 115).
+- Lido em: =acervo/solidjs2026g-stores.mdx=, l. 23 e 115.
+- Observação: a frase sustenta o “e não da propagação granular” da frase
+  anterior: o /store/ é granular e se lê sem chamada. O /signal/ “a full
+  re-render” da l. 23 não entra no texto, como na entrada acima.
+- Conferido: 2026-11-28.

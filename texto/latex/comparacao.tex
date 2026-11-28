@@ -245,8 +245,10 @@ a alteração de um \emph{signal} atualiza só os trechos da tela que dependem d
 No código, a diferença se vê no derivado, que se escreve como uma função
 \cite{solidjs2026a}, e na leitura do estado, que se marca por uma chamada, como
 \texttt{contador()} \cite{solidjs2026b}.
-A chamada vem de o Solid ser uma biblioteca de JavaScript, e não da
-\gls{propagacao} granular.
+A chamada vem do \texttt{createSignal}, que devolve a leitura numa função
+\cite{solidjs2026b}, e não da \gls{propagacao} granular.
+O \emph{store} do Solid também atualiza só as propriedades que mudam e se lê pela
+propriedade, sem chamada \cite{solidjs2026g}.
 \textcite[p. 52:11]{bainomugisha2013} descrevem a mesma leitura escrita nas
 linguagens em que o valor que varia no tempo fica num contêiner: o programador
 escreve a leitura dele antes de usá-lo.
