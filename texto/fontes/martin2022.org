@@ -4,17 +4,18 @@
 * [[file:../modelos.org::Um programa orientado a eventos reage ao][modelos: Um programa orientado a eventos reage ao]], p. 125
 - Frase: “[...] sem garantia da sequência em que chegam: como a interação
   depende de eventos externos, que podem ocorrer em qualquer ordem,
-  entender o programa exige seguir várias cadeias de causa e efeito
-  (Martin, 2022, p. 125).”
+  entender a máquina de estados que trata esses eventos exige seguir
+  várias cadeias de causa e efeito (Martin, 2022, p. 125).”
 - Trecho: “Since interaction depends on external events that might occur
   in any order, understanding an FSM requires considering multiple causal
   chains.” (p. 125)
 - Lido em: =acervo/martin2022-informatique-interaction.pdf=, p. 128 do PDF (p. 125).
 - Observação: substitui Bainomugisha et al. (2013, p. 52:2), que a
   introdução usa para a ordem de chegada. A fonte fala de entender uma
-  máquina de estados (FSM), e a frase diz “o programa”, porque o
-  capítulo apresenta o estado só na frase seguinte.
-- Conferido: 2026-10-15.
+  máquina de estados (FSM). A frase dizia “o programa”, porque o
+  capítulo apresenta o estado só na frase seguinte, o que generalizava a
+  fonte; desde 2026-11-27, diz a máquina de estados.
+- Conferido: 2026-10-15; de novo em 2026-11-27.
 
 * [[file:../modelos.org::Os dois modos imperativos da \[\[gls:orquestracao\]\]][modelos: Os dois modos imperativos da orquestração]], p. 136 (círculos e setas)
 - Frase: “A Figura N desenha a máquina de estados desse cronômetro, com
