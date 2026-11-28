@@ -701,9 +701,11 @@ trabalhos relacionados.
   Nas respostas abertas, sete participantes preferem o código procedural por ser
   mais fácil de depurar [[cite:zid2024][p. 9]].
 
-  O =filter= e o =map= não alteram a lista sobre a qual são chamados
-  [[cite:ecma2015][seção 22.1.3.7 e 22.1.3.15]]: o par dos preços cria uma lista
-  nova e deixa a antiga como estava.
+  O =filter= e o =map= não alteram diretamente a lista sobre a qual são
+  chamados, mas a função que cada um recebe pode alterá-la
+  [[cite:ecma2015][seção 22.1.3.7 e 22.1.3.15]].
+  No par dos preços, as duas versões criam uma lista nova e deixam a antiga como
+  estava.
   No Código [[ref:code:carrinho-classe]], o método =adicionar= altera no lugar a
   lista do objeto, porque o =push= acrescenta o preço ao fim dela
   [[cite:ecma2015][seção 22.1.3.17]].
