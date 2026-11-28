@@ -617,7 +617,8 @@ trabalhos relacionados.
 
   Além do =map= e do =filter=, o /fold/ combina os elementos de uma lista num
   valor só: a soma de uma lista se escreve como um padrão geral de recursão, o
-  /fold/, mais a parte própria do problema, a função que soma dois números
+  /fold/, mais o que muda de um problema a outro: a função que combina dois
+  valores e o valor inicial, que na soma são a adição e o zero
   [[cite:hudak1989][p. 383]].
   O Código [[ref:code:total-for]] soma os preços com o laço e um acumulador, que
   começa em zero e recebe cada preço.
@@ -626,6 +627,10 @@ trabalhos relacionados.
   total, e chama a função uma vez para cada elemento, com o valor inicial na
   primeira chamada e, nas outras, com o valor da chamada anterior
   [[cite:ecma2015][seção 22.1.3.18]].
+  Em =sum = fold add 0=, a adição e o zero definem uma função que recebe a lista
+  como argumento [[cite:hudak1989][p. 382-383]].
+  No Código [[ref:code:total-reduce]], a função de adição e o zero são
+  argumentos da chamada ao =reduce= sobre =xs=.
 
   #+CAPTION: O total dos preços com o laço \texttt{for} e um acumulador, e com o \texttt{reduce}.
   #+NAME: code:total

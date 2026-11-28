@@ -53,17 +53,35 @@
 * [[file:../modelos.org::Além do =map= e do =filter=, o /fold/][modelos: Além do map e do filter, o fold]], p. 383 (o fold)
 - Frase: “Além do =map= e do =filter=, o /fold/ combina os elementos de uma
   lista num valor só: a soma de uma lista se escreve como um padrão geral
-  de recursão, o /fold/, mais a parte própria do problema, a função que
-  soma dois números (Hudak, 1989, p. 383).” Até 2026-11-15, o parágrafo
-  abria pela ordem superior, que subiu para o começo do capítulo.
+  de recursão, o /fold/, mais o que muda de um problema a outro: a função
+  que combina dois valores e o valor inicial, que na soma são a adição e o
+  zero (Hudak, 1989, p. 383).” Até 2026-11-15, o parágrafo abria pela
+  ordem superior, que subiu para o começo do capítulo.
 - Trecho: “But now we notice a repeating pattern and anticipate that we
   might see it again, so we ask ourselves if we can possibly abstract the
-  common behavior.”; “Calling the new function fold [...] sum = fold add
-  0” (p. 383)
+  common behavior.”; “We note that add/mul and 0/1 are the variable
+  elements in the behavior, and thus we parameterize them”; “Calling the
+  new function fold [...] sum = fold add 0” (p. 383)
 - Lido em: =acervo/hudak1989-functional-languages.pdf=, p. 25 do PDF (p. 383).
 - Observação: até 2026-11-02, a frase citava Hughes (1990, p. 5), um
   memorando revisto sem a paginação do livro; passou a Hudak, revisado por
   pares e já citado na seção, na varredura das fontes. O padrão do /fold/
-  é recursivo na definição da mesma página, e Hudak põe entre as partes
-  que variam também o valor inicial, o 0, que a frase não nomeia.
-- Conferido: 2026-11-02.
+  é recursivo na definição da mesma página. Até 2026-11-28, a frase dizia
+  só "a parte própria do problema, a função que soma dois números", sem o
+  valor inicial, que Hudak também põe entre as partes que variam.
+- Conferido: 2026-11-28.
+* [[file:../modelos.org::Além do =map= e do =filter=, o /fold/][modelos: Além do map e do filter, o fold]], p. 382-383 (a soma pelo fold)
+- Frase: “Em =sum = fold add 0=, a adição e o zero definem uma função que
+  recebe a lista como argumento (Hudak, 1989, p. 382-383).”
+- Trecho: “twice as written is curried, meaning that when applied to one
+  argument it returns a function that then takes one more argument” (p.
+  382); “(fold f init)(x:xs) = f x ((fold f init) xs)”; “sum = fold add 0”
+  (p. 383)
+- Lido em: =acervo/hudak1989-functional-languages.pdf=, p. 24-25 do PDF (p.
+  382-383).
+- Observação: a frase seguinte do texto contrasta com o =reduce= do
+  Código total-reduce, em que a lista =xs= é o objeto da chamada e a
+  função e o zero são os argumentos; o /fold/ de Hudak é à direita, e o
+  =reduce= percorre o array em ordem crescente, diferença que o texto
+  não usa.
+- Conferido: 2026-11-28.

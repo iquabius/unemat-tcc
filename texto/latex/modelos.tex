@@ -681,7 +681,8 @@ a tela \cite{abramov2024}.
 
 Além do \texttt{map} e do \texttt{filter}, o \emph{fold} combina os elementos de uma lista num
 valor só: a soma de uma lista se escreve como um padrão geral de recursão, o
-\emph{fold}, mais a parte própria do problema, a função que soma dois números
+\emph{fold}, mais o que muda de um problema a outro: a função que combina dois
+valores e o valor inicial, que na soma são a adição e o zero
 \cite[p. 383]{hudak1989}.
 O Código \ref{code:total-for} soma os preços com o laço e um acumulador, que
 começa em zero e recebe cada preço.
@@ -690,6 +691,10 @@ recebe a função que soma o total acumulado a um preço e o valor inicial do
 total, e chama a função uma vez para cada elemento, com o valor inicial na
 primeira chamada e, nas outras, com o valor da chamada anterior
 \cite[seção 22.1.3.18]{ecma2015}.
+Em \texttt{sum = fold add 0}, a adição e o zero definem uma função que recebe a lista
+como argumento \cite[p. 382-383]{hudak1989}.
+No Código \ref{code:total-reduce}, a função de adição e o zero são
+argumentos da chamada ao \texttt{reduce} sobre \texttt{xs}.
 
 \begin{listing}[htbp]
 \caption{\label{code:total}O total dos preços com o laço \texttt{for} e um acumulador, e com o \texttt{reduce}.}
