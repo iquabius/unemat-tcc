@@ -384,3 +384,13 @@ parênteses, o =tsc= e a conformidade (49 cenários) logo depois.
      o servidor simulado não falha, e nenhum cenário a confere.
    - O efeito que só limpa na saída, separado do efeito da conexão,
      como já estava para a espera.
+
+* Mudança: a mensagem sem resultado sai do domínio
+
+  Em 2026-11-28, a mesma troca do Web Component: o literal "Nenhum jogo
+  encontrado." do parágrafo =sem-jogos= passou a
+  =MENSAGENS.semResultado=, no JSX, por ={MENSAGENS.semResultado}=. A
+  receita, as fontes e o defeito de propósito estão em
+  [[file:../web-component+reconexao+bolao+frequencia+filtro/README.org][../web-component+reconexao+bolao+frequencia+filtro/README.org]],
+  seção "Mudança: a mensagem sem resultado sai do domínio". Conformidade
+  desta pasta: 51 de 51, e as capturas ficaram iguais às versionadas.

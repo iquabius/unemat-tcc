@@ -10,7 +10,7 @@ index 0191017..2bee5ce 100644
    "type": "module",
    "description": "Placar ao Vivo em React (propagação por re-renderização)",
 diff --git a/react+reconexao+bolao+frequencia/src/main.tsx b/react+reconexao+bolao+frequencia+filtro/src/main.tsx
-index 0d606d4..5b075d4 100644
+index 0d606d4..537e932 100644
 --- a/react+reconexao+bolao+frequencia/src/main.tsx
 +++ b/react+reconexao+bolao+frequencia+filtro/src/main.tsx
 @@ -7,6 +7,7 @@ import {
@@ -126,7 +126,7 @@ index 0d606d4..5b075d4 100644
 +        />
 +      </label>
 +      <p className="sem-jogos" hidden={jogos.length > 0}>
-+        Nenhum jogo encontrado.
++        {MENSAGENS.semResultado}
 +      </p>
        <table>
          <thead>
