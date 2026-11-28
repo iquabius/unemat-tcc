@@ -58,9 +58,9 @@
   frase foi à passiva sintética, porque o achatamento é do código escrito.
 - Conferido: 2026-10-07; de novo em 2026-11-02.
 * [[file:../modelos.org::O JavaScript ganhou alternativas ao][modelos: O JavaScript ganhou alternativas ao callback]], p. 13-14 (os frameworks)
-- Frase: “As abstrações dos /frameworks/ de interface populares têm o mesmo
-  custo de compreensão, pela execução oculta das funções que dependem do
-  estado (Grolaux et al., 2026, p. 13-14).” Até 2026-11-03, a frase
+- Frase: “As abstrações dos /frameworks/ de interface populares também
+  podem dificultar a compreensão, pela execução oculta das funções que
+  dependem do estado (Grolaux et al., 2026, p. 13-14).” Até 2026-11-03, a frase
   repetia o mecanismo da introdução (“o ambiente de execução chama
   implicitamente [...] fluxo real do programa”); virou retomada curta
   por decisão do autor, e o mecanismo fica só na introdução.
@@ -70,12 +70,15 @@
   necessary. Hidden execution can make understanding the actual execution
   flow quite hard.” (p. 14)
 - Lido em: =acervo/grolaux2026-async-await-ui.pdf=, p. 7 e 8 do PDF (p. 13-14).
-- Observação: “o mesmo custo” é síntese deste trabalho, que junta esta
-  frase à de Alimadadi et al. (2018); nenhuma das duas fontes compara os
-  lados. “/Frameworks/ de interface populares” traduz /popular reactive
-  frameworks/ sem o “reativo”, como a introdução. Entrou em 2026-11-02, no
-  reencadeamento das /promises/ pedido pelo autor.
-- Conferido: 2026-11-02; de novo em 2026-11-03.
+- Observação: até 2026-11-27, a frase dizia “têm o mesmo custo de
+  compreensão”, síntese deste trabalho que juntava esta frase à de
+  Alimadadi et al. (2018), sem fonte que comparasse os lados; e a fonte
+  diz “can make [...] quite hard”. O “também” liga a frase à das
+  /promises/ sem igualar o grau. “/Frameworks/ de interface populares”
+  traduz /popular reactive frameworks/ sem o “reativo”, como a
+  introdução. Entrou em 2026-11-02, no reencadeamento das /promises/
+  pedido pelo autor.
+- Conferido: 2026-11-02; de novo em 2026-11-03 e em 2026-11-27.
 * [[file:../modelos.org::O JavaScript ganhou alternativas ao][modelos: O JavaScript ganhou alternativas ao callback]], p. 9 (async e await)
 - Frase: “[...] e as palavras-chave /async/ e /await/, que permitem escrever
   operações assíncronas em estilo sequencial (Grolaux et al., 2026, p. 9).”
