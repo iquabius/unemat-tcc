@@ -119,3 +119,19 @@
   modos, “imperatively, using objects, functionally, reactively”, o que
   liga o estado aos modelos de programação comparados adiante.
 - Conferido: 2026-10-14; a página do livro, em 2026-11-09.
+* [[file:../modelos.org::Um programa orientado a eventos reage ao][modelos: Um programa orientado a eventos reage ao]], p. 382 (a tecla digitada)
+- Frase: “Um programa orientado a eventos reage ao que acontece no
+  ambiente externo: o clique num botão, a tecla digitada, a mensagem do
+  servidor (Krishnamurthi; Fisler, 2019, p. 382; Madsen; Lhoták; Tip,
+  2017, p. 86:1).”
+- Trecho: “In contrast, in an event-driven program, it is the operating
+  environment that is in charge; each event (whether a keystroke, a screen
+  touch, a web request, a network packet arrival, or the tick of a clock)
+  causes some part of the program to run in response.” (seção 13.4,
+  “Beyond Paradigms”, p. 382)
+- Lido em: =acervo/krishnamurthi2019-paradigms.publicada.pdf=, p. 6 do
+  PDF, a versão publicada.
+- Observação: dá a tecla (/keystroke/), que Madsen et al. (2017, p. 86:1)
+  não dão; o clique e a resposta da rede vêm de Madsen et al. Entrou na
+  checagem da v0.13, passada 1.
+- Conferido: 2026-11-27.

@@ -32,18 +32,20 @@
 * [[file:../modelos.org::Um programa orientado a eventos reage ao][modelos: Um programa orientado a eventos reage ao]], p. 86:1 (fontes de eventos)
 - Frase: “Um programa orientado a eventos reage ao que acontece no
   ambiente externo: o clique num botão, a tecla digitada, a mensagem do
-  servidor (Madsen; Lhoták; Tip, 2017, p. 86:1).”
+  servidor (Krishnamurthi; Fisler, 2019, p. 382; Madsen; Lhoták; Tip,
+  2017, p. 86:1).”
 - Trecho: “Events are typically emitted in response to some external
   activity, e.g., a button being clicked by a user, or a network response
   arriving, and enqueued for processing.” (p. 86:1)
 - Lido em: =acervo/madsen2017-promises.pdf=, p. 1 do PDF (p. 86:1).
 - Observação: “o que acontece no ambiente externo” traduz /external activity/. A
-  tecla digitada e a mensagem do servidor são exemplos do texto, no lugar
+  tecla digitada vem de Krishnamurthi e Fisler (2019, p. 382), citados
+  junto desde 2026-11-27; a mensagem do servidor fica no lugar
   da /network response/ da fonte: “mensagem” cobre também o que o servidor
   manda sem pedido, como o /WebSocket/ da interface Dados ao Vivo
   (Meijer, 2012, p. 66-67). “Do servidor” é a forma das fontes brasileiras
   (=docs/estado-eventos-e-complexidade.md=, seção "De onde vêm").
-- Conferido: 2026-10-14.
+- Conferido: 2026-10-14; de novo em 2026-11-27.
 * [[file:../modelos.org::Um programa orientado a eventos reage ao][modelos: Um programa orientado a eventos reage ao]], p. 86:1 (a fila)
 - Frase: “Os eventos entram numa fila, e o programa os trata um de cada
   vez (Madsen; Lhoták; Tip, 2017, p. 86:1), [...]”
