@@ -812,11 +812,12 @@
 % da UNEMAT centrados juntos: os brasões ficam junto do texto, como na tese
 % de Machado (2015), em vez de presos às margens; aqui, a \vaodobrasao dele
 % e no meio da altura das linhas. Os dois brasões vão em caixas da largura
-% do mais largo, para o texto ficar no meio da mancha. A altura, 2,4 cm, fica
-% abaixo dos 2,67 cm do brasão da UFRN na capa dela, por escolha do autor,
-% perto da altura de cinco linhas, a 15 pt; com a secretaria em duas, o bloco
-% de seis linhas fica uns 17 pt mais alto que eles. O estado, a secretaria e o
-% departamento entram só quando o documento os dá.
+% do mais largo, para o texto ficar no meio da mancha. Com a altura, 1,8 cm, e
+% o vão, 0,15 cm, o cabeçalho cabe na mancha com a secretaria numa linha só,
+% a mais larga, em 12 pt (escolha do autor), e nenhum dos dois cresce 0,01 cm
+% sem passar dela; o bloco de cinco linhas, a 15 pt, fica mais alto que os
+% brasões. O estado, a secretaria e o departamento entram só quando o
+% documento os dá.
 %
 % A caixa segue a da capa de Machado (2015), já que o regimento, Anexo II,
 % I, não a fixa para a capa: o cabeçalho em versalete, com as maiúsculas em
@@ -828,13 +829,13 @@
 \def\estado#1{\def\@estado{#1}}                 \estado{}
 \def\secretaria#1{\def\@secretaria{#1}}         \secretaria{}
 \def\siglaestado#1{\def\@siglaestado{#1}}       \siglaestado{}
-\newlength{\alturadobrasao}\setlength{\alturadobrasao}{2.4cm}
+\newlength{\alturadobrasao}\setlength{\alturadobrasao}{1.8cm}
 \newlength{\vaodolocal}\setlength{\vaodolocal}{3pt}
 % O local e o ano, iguais na capa e na folha de rosto (ADR 0026).
 \newcommand{\@localeano}{\textoC{1}{%
  \@cidade\ifx\@siglaestado\@empty\else\ - \@siglaestado\fi
  \\[\vaodolocal] \@ano}}
-\newlength{\vaodobrasao}\setlength{\vaodobrasao}{0.5cm}
+\newlength{\vaodobrasao}\setlength{\vaodobrasao}{0.15cm}
 \newlength{\@larguradobrasao}
 \newsavebox{\@brasaoesquerdo}
 \newsavebox{\@brasaodireito}
