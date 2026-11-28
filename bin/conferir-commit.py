@@ -116,9 +116,27 @@ Passam sem conferência:
   arquivo;
 - sem a conferência da mensagem, mas não sem a skill, o commit cuja
   mensagem o comando não deixa ler ao certo (variável sem valor
-  conhecido, também a do <<<; -F - sem heredoc, < nem <<<; arquivo
-  gravado por outro meio que não cat ou tee de um heredoc, ou citado por
-  um comando anterior que não só o leia, como cp ou sed -i).
+  conhecido, também a do <<<; -F - sem heredoc, < nem <<<; arquivo que
+  um comando anterior grava, como diz o parágrafo seguinte).
+
+O arquivo do -F que um comando anterior do mesmo Bash grava não se lê,
+salvo quando o grava um cat ou um tee de heredoc sem >>, -a nem
+--append. Os comandos anteriores vão em ordem, e conta como escrita
+toda palavra depois do comando que contém o nome do arquivo sem ser o
+próprio arquivo citado por um leitor nem o alvo de um redirecionamento
+de saída, com o caminho relativo ou absoluto: o cp outro msg, o sed -i,
+o -omsg do sort, o of=msg do dd, o 'w msg' do sed, o print > "msg" do
+awk, e também o echo 'veja msg'. Leitores são os comandos de SO_LEEM
+(cat, head, grep...) e o git add, show, diff, log e status logo depois
+do git. O comando que grava o arquivo sem nomeá-lo, como um script,
+escapa: o hook confere a mensagem que está no disco antes dele.
+
+Conta também como escrita a palavra de um comando que não é leitor com
+um padrão (d/*.txt, d/{m,n}.txt) ou uma variável sem valor que pode
+nomear o arquivo. O heredoc que grava o arquivo por um caminho e o -F
+que o lê pelo outro, um relativo e outro absoluto, deixam a mensagem
+sem leitura: o parser não sabe o diretório do shell, e o /tmp/msg
+também termina em msg.
 
 Para recusar, escreve a decisão na saída padrão; sem nada a dizer, sai
 calado com 0. Entrada que não se lê também sai com 0: o hook não trava o
@@ -140,6 +158,7 @@ comando (o docstring dele lista o que usa): quem o muda roda os testes
 dele.
 """
 
+import fnmatch
 import glob
 import importlib.util
 import json
@@ -358,6 +377,17 @@ REDIRECIONAMENTO = re.compile(r"^\d*(>>?)\|?(.*)$")
 SO_LEEM = {"cat", "head", "tail", "wc", "grep", "less", "diff", "file", "stat", "ls"}
 GIT_SO_LE = {"add", "show", "diff", "log", "status"}
 
+# Em escritos, a lista dos comandos anteriores ao commit, em ordem (ver
+# registra_escritas e conteudo_do_arquivo).
+COMANDOS = object()
+
+
+def so_le(ws):
+    """Se o comando ws só lê os arquivos que cita: os de SO_LEEM e o git
+    add, show, diff, log e status."""
+    nome = ws[0].rsplit("/", 1)[-1] if ws else ""
+    return nome in SO_LEEM or (nome == "git" and len(ws) > 1 and ws[1] in GIT_SO_LE)
+
 
 def chave_do_arquivo(palavra, dir_, vars_):
     """O caminho normalizado de palavra, relativo ao cwd do hook ou
@@ -371,12 +401,12 @@ def chave_do_arquivo(palavra, dir_, vars_):
 
 
 def registra_escritas(ws, corpos, dir_, vars_, escritos):
-    """Guarda em escritos o que o comando ws faz a um arquivo antes do
-    commit: o texto, quando é cat ou tee de um heredoc para ele (cat >
-    $M <<'EOF'); None, quando o grava de outro jeito ou só o cita, e o
-    que está no disco já não é o que o commit vai ler. O comando que só lê
-    (SO_LEEM, e o git add, show, diff, log e status) não muda o arquivo
-    que cita sem redirecionar para ele."""
+    """Acrescenta a escritos[COMANDOS] o comando ws, que roda antes do
+    commit: as palavras dele depois do nome, com as variáveis
+    expandidas; os arquivos que ele grava por redirecionamento ou tee,
+    com o texto quando é cat ou tee de um heredoc (cat > $M <<'EOF') e
+    None quando não; e se ele só lê (so_le). conteudo_do_arquivo decide,
+    no commit, o que o -F lê."""
     heredoc = None
     alvos = []
     k = 0
@@ -396,21 +426,105 @@ def registra_escritas(ws, corpos, dir_, vars_, escritos):
         k += 1
     nome = ws[0].rsplit("/", 1)[-1] if ws else ""
     if nome == "tee":
-        alvos += [(a, "-a" in ws) for a in ws[1:] if not a.startswith("-")
+        # o -a, também junto de outras letras (-ia), e o --append abreviado
+        anexa = any(a.startswith("--app") and "--append".startswith(a)
+                    or re.match(r"^-[^-]*a", a) for a in ws[1:])
+        alvos += [(a, anexa) for a in ws[1:] if not a.startswith("-")
                   and not MARCADOR.match(a) and not REDIRECIONAMENTO.match(a)]
-    gravados = set()
+    gravados = {}
     for alvo, acrescenta in alvos:
         chave = chave_do_arquivo(alvo, dir_, vars_)
         if chave is not None:
-            gravados.add(chave)
             conhecido = nome in ("cat", "tee") and heredoc is not None and not acrescenta
-            escritos[chave] = heredoc if conhecido else None
-    if nome in SO_LEEM or (nome == "git" and len(ws) > 1 and ws[1] in GIT_SO_LE):
-        return
-    for palavra in ws[1:]:
-        chave = chave_do_arquivo(palavra, dir_, vars_)
-        if chave is not None and chave not in gravados:
-            escritos[chave] = None
+            gravados[chave] = heredoc if conhecido else None
+    palavras = [expande(p, vars_) or p for p in ws[1:] if not MARCADOR.match(p)]
+    escritos.setdefault(COMANDOS, []).append({
+        "palavras": palavras, "dir": dir_, "vars": dict(vars_), "le": so_le(ws),
+        "gravados": gravados})
+
+
+# O que conteudo_do_arquivo devolve quando nenhum comando anterior mexe no
+# arquivo: vale o que está no disco.
+NO_DISCO = object()
+
+
+def mesmo_arquivo(a, b):
+    """Se as chaves a e b podem nomear o mesmo arquivo: iguais, ou uma
+    absoluta que termina na outra, relativa ao cwd do hook, que o parser
+    não sabe (cat msg; git commit -F "$PWD/msg"). Pode ser outro arquivo
+    (/tmp/msg e msg): vale para o leitor, e não para o que grava."""
+    if a is None or b is None or os.path.isabs(a) == os.path.isabs(b):
+        return a == b
+    absoluta, relativa = (a, b) if os.path.isabs(a) else (b, a)
+    return not relativa.startswith("..") and absoluta.endswith("/" + relativa)
+
+
+# O glob e as chaves do shell: o parser não guarda as aspas, e conta
+# também o que estava entre elas.
+GLOB = re.compile(r"[*?[]|\{[^{}]*,[^{}]*\}")
+
+
+def alternativas(palavra):
+    """As palavras em que as chaves de palavra se expandem: d/{m,n}.txt dá
+    d/m.txt e d/n.txt."""
+    m = re.search(r"\{([^{}]*,[^{}]*)\}", palavra)
+    if not m:
+        return [palavra]
+    return [a for parte in m[1].split(",")
+            for a in alternativas(palavra[:m.start()] + parte + palavra[m.end():])]
+
+
+def casa_o_padrao(palavra, chave, reg):
+    """Se o padrão de palavra, no diretório do comando reg, pode nomear o
+    arquivo chave: pelo caminho inteiro quando os dois são relativos ou os
+    dois absolutos, e só pelo nome quando não."""
+    for alternativa in alternativas(palavra):
+        k = chave_do_arquivo(alternativa, reg["dir"], reg["vars"])
+        if k is None:
+            return True  # um $ que não se resolve pode ser qualquer coisa
+        if os.path.isabs(k) == os.path.isabs(chave):
+            if fnmatch.fnmatchcase(chave, k):
+                return True
+        elif fnmatch.fnmatchcase(os.path.basename(chave), os.path.basename(k)):
+            return True
+    return False
+
+
+def conteudo_do_arquivo(chave, escritos):
+    """O que o commit lê do arquivo chave depois dos comandos
+    anteriores, na ordem deles: o texto do último cat ou tee de um
+    heredoc para ele, pelo mesmo caminho; None quando um comando o grava
+    de outro jeito ou por outro caminho que só termina no dele, tem uma
+    palavra com o nome dele que não é o próprio arquivo citado por um
+    leitor (so_le) nem o alvo de um redirecionamento de saída, como o
+    -omsg do sort, o of=msg do dd, o 'w msg' do sed e o print > "msg" do
+    awk, ou, sem ser leitor, um padrão ou uma variável sem valor que pode
+    nomeá-lo; NO_DISCO quando nenhum mexe nele."""
+    nome = os.path.basename(chave)
+    estado = NO_DISCO
+    for reg in escritos.get(COMANDOS, []):
+        for gravado, texto in reg["gravados"].items():
+            if gravado == chave:
+                estado = texto
+            elif mesmo_arquivo(gravado, chave):
+                # só o fim do caminho casa: pode ser outro arquivo (/tmp/msg)
+                estado = None
+        for p in reg["palavras"]:
+            if nome not in p and not GLOB.search(p) and "$" not in p:
+                continue
+            r = REDIRECIONAMENTO.match(p)
+            if nome not in p:
+                # o padrão (d/*.txt, d/{m,n}.txt) ou a variável sem valor
+                # (d/$f.txt) que pode nomear o arquivo
+                if not reg["le"] and casa_o_padrao(r[2] if r else p, chave, reg):
+                    estado = None
+                continue
+            k = chave_do_arquivo(r[2] if r else p, reg["dir"], reg["vars"])
+            if mesmo_arquivo(k, chave) and (reg["le"] or any(
+                    mesmo_arquivo(k, g) for g in reg["gravados"])):
+                continue
+            estado = None
+    return estado
 
 
 def pula_prefixos(ws, j):
@@ -570,8 +684,9 @@ def commit_do_git(args, corpos, dir_, vars_, escritos, dir_do_shell=None):
             # o -F e o < saem expandidos de opcoes_do_commit; sem valor
             # conhecido, o $ fica, e a mensagem não se lê
             chave = chave_do_arquivo(c["arquivo"], c["dir_do_arquivo"], vars_)
-            if chave in escritos:
-                c["arquivo"], c["heredoc"] = "-", escritos[chave]
+            conteudo = NO_DISCO if chave is None else conteudo_do_arquivo(chave, escritos)
+            if conteudo is not NO_DISCO:
+                c["arquivo"], c["heredoc"] = "-", conteudo
         yield c
 
 

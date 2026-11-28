@@ -735,10 +735,54 @@ class Mensagem(Base):
             with self.subTest(mostra=mostra):
                 cmd = f"cat > msg <<'EOF'\nfix: novo.\nEOF\n{mostra} && git commit -F msg"
                 self.assertIn("prefixo", self.conferir(cmd))
-        # gravado de outro jeito, ou acrescentado: não se sabe o que fica
+        # o leitor cita o mesmo arquivo por outro caminho
+        Path(self.dir.name, "msg").write_text("fix: x\n", encoding="utf-8")
+        self.assertIn("prefixo", self.conferir(f"cat msg; git commit -F {self.dir.name}/msg"))
+        # o heredoc grava o msg por um caminho e o -F o lê pelo outro: o
+        # parser não sabe o diretório do shell, e o disco não vale
+        for grava, le in [(f"{self.dir.name}/msg", "msg"), ("msg", f"{self.dir.name}/msg")]:
+            with self.subTest(grava=grava):
+                cmd = f"cat > \"{grava}\" <<'EOF'\n{BOA}EOF\ngit commit -F \"{le}\""
+                self.assertNotIn("prefixo", self.conferir(cmd) or "")
+        # o tee que acrescenta não grava só o heredoc
+        for tee in ["tee -a", "tee -ia", "tee --append", "tee --app"]:
+            with self.subTest(tee=tee):
+                r = self.conferir(f"{tee} msg <<'EOF'\nfix: x\nEOF\ngit commit -F msg")
+                self.assertNotIn("prefixo", r or "")
+        # o heredoc de outro diretório, que só termina no mesmo caminho
+        r = self.conferir("cat > /outro/msg <<'EOF'\nfix: x\nEOF\ngit commit -F msg")
+        self.assertNotIn("prefixo", r or "")
+        # o padrão e a variável sem valor que podem nomear o arquivo
+        Path(self.dir.name, "d").mkdir()
+        Path(self.dir.name, "d", "m.txt").write_text("fix: x\n", encoding="utf-8")
+        for cmd in ["sed -i s/a/b/ d/*.txt; git commit -F d/m.txt",
+                    "cp x d/{m,n}.txt; git commit -F d/m.txt",
+                    "cp x d/m.tx?; git commit -F d/m.txt",
+                    "cp x \"d/$NAO_HA_F.txt\"; git commit -F d/m.txt"]:
+            with self.subTest(cmd=cmd):
+                self.assertNotIn("prefixo", self.conferir(cmd) or "")
+        for cmd in ["ls d/*.txt; git commit -F d/m.txt",
+                    "rm -f outra/*.bak; git commit -F d/m.txt"]:
+            with self.subTest(cmd=cmd):
+                self.assertIn("prefixo", self.conferir(cmd))
+        # gravado de outro jeito, ou acrescentado: não se sabe o que fica, e
+        # a mensagem do disco não se confere
         for cmd in ["printf 'fix: x' > msg && git commit -F msg",
                     "cat >> msg <<'EOF'\nmais\nEOF\ngit commit -F msg",
                     "cp outro msg && git commit -F msg",
+                    "sed -i 's/x/y/' msg && git commit -F msg",
+                    # o nome numa palavra que não é o arquivo citado por um leitor
+                    "dd if=outro of=msg && git commit -F msg",
+                    "awk '{print > \"msg\"}' outro && git commit -F msg",
+                    "sed -n 'w msg' outro && git commit -F msg",
+                    "sed -E 's/x/y/w msg' outro && git commit -F msg",
+                    "sed -n '1wmsg' outro && git commit -F msg",
+                    "sed -n '1~2w msg' outro && git commit -F msg",
+                    "sort -omsg outro && git commit -F msg",
+                    "uniq outro>msg && git commit -F msg",
+                    "echo 'veja msg' && git commit -F msg",
+                    # vale a ordem: a escrita depois do heredoc
+                    "cat > msg <<'EOF'\nfix: x\nEOF\nsed -n 'w msg' outro; git commit -F msg",
                     "git log -1 --format=%B HEAD > msg; git commit -F msg"]:
             with self.subTest(cmd=cmd):
                 Path(self.dir.name, "msg").write_text("fix: antigo.\n", encoding="utf-8")
