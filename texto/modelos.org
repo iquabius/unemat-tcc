@@ -6,9 +6,9 @@
 
 Esta seção reúne os conceitos em que a comparação se apoia, do mais simples ao
 mais complexo.
-Começa pelas funções que recebem outras funções, os /callbacks/, e pelo que o
-estado e os eventos pedem do código de uma interface, e passa à diferença entre
-o imperativo e o declarativo.
+Começa pelas funções que recebem outras funções e pelas que se passam a elas, os
+/callbacks/, e pelo que o estado e os eventos pedem do código de uma interface,
+e passa à diferença entre o imperativo e o declarativo.
 Depois trata do [[gls:modelo-prog]], que é a unidade comparada, das funções
 sobre listas, que vêm da [[gls:pf]], e da [[gls:pr]] nas [[glspl:aplicacao]], de
 que vêm os modos de cada eixo.
