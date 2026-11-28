@@ -6,6 +6,7 @@ import {
   ERRO,
   MENSAGEM_DE_CICLO,
   MENSAGEM_DE_ERRO,
+  MENSAGENS,
   avaliar,
   formatar,
   referencias,
@@ -193,14 +194,14 @@ class OrcamentoDoMes extends LitElement {
         : valor === ERRO
           ? MENSAGEM_DE_ERRO
           : "";
-    const falha = this.falha && `Falha ao salvar ${this.falha}.`;
+    const falha = this.falha && MENSAGENS.falha(this.falha);
     const salvamento =
       this.andamento === "salvando"
         ? falha
-          ? `${falha} Salvando…`
-          : "Salvando…"
+          ? `${falha} ${MENSAGENS.salvando}`
+          : MENSAGENS.salvando
         : this.andamento === "terminado"
-          ? falha || "Salvo"
+          ? falha || MENSAGENS.salvo
           : "";
 
     return html`
