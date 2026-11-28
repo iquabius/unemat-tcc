@@ -22,21 +22,23 @@
 - Conferido: 2026-11-02.
 
 * [[file:../modelos.org::No \[\[gls:mvc\]\], o modelo guarda][modelos: No MVC, o modelo guarda]] (o desafio Update), p. 28
-- Frase: “São as duas tarefas do desafio que Sperber e Schlegel (2025,
-  p. 28) chamam de /Update/: montar a tela uma vez e depois alterá-la a
-  cada aviso”.
+- Frase: “Para Sperber e Schlegel (2025, p. 28), manter a tela em dia com
+  o modelo, o desafio que eles chamam de /Update/, envolve duas tarefas:
+  montar a tela no início e depois alterá-la a cada aviso.”
 - Trecho: “Update Keeping the view current with respect to the model
   involves two tasks: initially constructing the view by creating the
   various UI widgets, and later mutating the view upon calls to update.”
   (p. 28)
 - Lido em: =acervo/sperber2025-functional-ui.pdf=, p. 2 do PDF (p. 28).
 - Observação: a ligação com o Web Component, no fim do parágrafo, é do
-  texto, e a frase o diz.
-- Conferido: 2026-11-21.
+  texto, e a frase o diz. Até 2026-11-28, a frase abria por “São as duas
+  tarefas”, sem sujeito, logo depois das duas formas de atualizar de
+  Krasner e Pope, e dizia “uma vez” onde a fonte diz “initially”.
+- Conferido: 2026-11-21; a forma nova, em 2026-11-28.
 
 * [[file:../modelos.org::No \[\[gls:mvc\]\], o modelo guarda][modelos: No MVC, o modelo guarda]] (a arquitetura do Elm), p. 32
-- Frase: “na arquitetura do Elm, uma função só descreve a montagem, sem
-  lógica à parte para a atualização (p. 32)”.
+- Frase: “Na arquitetura do Elm, uma única função descreve a montagem,
+  sem lógica à parte para a atualização (p. 32).”
 - Trecho: “Model-View-Update solves the Update challenge: A single
   function describes view construction, no separate logic for view update
   is needed.” (p. 32)
