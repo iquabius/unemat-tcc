@@ -44,6 +44,24 @@ FIM = r"\REALCEfim{}"
 ESPACOS = re.compile(r"\s*")
 ANTES_DO_FIM = re.compile(r"\\DIFaddbegin\s*\Z")
 SOBRA = re.compile(r"\\REALCE(?:inicio|fim)\{\}")
+# O marcador que sobra sai, e o {} dele fica quando ele vem depois do
+# \DIFaddend ou do \DIFdelend que fecha a marca, na mesma linha ou na
+# seguinte
+# ("deixa\DIFaddbegin \DIFadd{m}\DIFaddend \REALCEfim{} a"): sem ele, o
+# TeX pularia o espaço que vinha depois do marcador ("deixama"). O
+# \DIFaddend escrito num literal, que a leitura do bin/saida_do_latexdiff.py
+# não lê como marca, não leva o {}, que ali se imprimiria. Depois de
+# outra palavra de controle, o marcador sai inteiro, {} incluído: o
+# "\MakeUppercase\REALCEfim{}{teste}" volta a "\MakeUppercase{teste}", e
+# o {} que ficasse tomaria o argumento. As barras antes do \DIF... vão aos
+# pares, para o "\\" que termina a linha não contar como o começo dele.
+# Ficam como limites, sem o {}: o \DIFaddendFL e o \DIFdelendFL das
+# figuras e das tabelas flutuantes, e o comentário entre o \DIFaddend e
+# o marcador ("\realce{um gato% nota" e "} a" na linha seguinte), em que
+# o TeX perde o espaço depois da marca.
+SOBRA_DEPOIS_DE_COMANDO = re.compile(
+    r"(?P<comando>(?<!\\)(?:\\\\)*(?P<fim>\\DIF(?:add|del)end)[ \t]*\n?[ \t]*)?"
+    + SOBRA.pattern)
 
 
 class RealceSemPar(Exception):
@@ -115,14 +133,7 @@ def devolver(texto):
     latexdiff compara o verbatim mudado linha a linha, com o %DIF < e o
     %DIF > dentro do DIFverbatim), \\realce{X} volta como o passo "antes"
     o achou."""
-    corpo = sd.ler(texto)
-    if corpo is None:  # sem o \begin{document}, o trecho inteiro é corpo
-        leituras = [sd.ler(texto, desde=0)]
-    else:
-        leituras = [sd.ler(texto[:corpo.desde], desde=0), corpo]
-
-    def leitura(k):  # a leitura do trecho, preâmbulo ou corpo, em que está k
-        return leituras[-1] if k >= leituras[-1].desde else leituras[0]
+    leitura = ler(texto)
 
     def marca(k, borda):  # a marca \DIFadd<borda> sem FL que começa em k
         no = leitura(k).comeca(k, "marca")
@@ -171,7 +182,28 @@ def devolver(texto):
                    texto[a:b], "}", texto[b:fim.start()]]
         feito = fim.end()
     texto = "".join(partes) + texto[feito:]
-    return SOBRA.sub("", texto)
+    if not SOBRA.search(texto):
+        return texto
+    leitura_final = ler(texto)
+
+    def sobra(m):  # o marcador que sobra, sem o {} fora de depois da marca
+        if not m["comando"]:
+            return ""
+        k = m.start("fim")
+        no = leitura_final(k).comeca(k, "marca")
+        return m["comando"] + ("{}" if no and no.borda == "end" else "")
+    return SOBRA_DEPOIS_DE_COMANDO.sub(sobra, texto)
+
+
+def ler(texto):
+    """A leitura do trecho, preâmbulo ou corpo, em que está cada índice:
+    o preâmbulo tem uma leitura própria (o docstring do devolver)."""
+    corpo = sd.ler(texto)
+    if corpo is None:  # sem o \begin{document}, o trecho inteiro é corpo
+        leituras = [sd.ler(texto, desde=0)]
+    else:
+        leituras = [sd.ler(texto[:corpo.desde], desde=0), corpo]
+    return lambda k: leituras[-1] if k >= leituras[-1].desde else leituras[0]
 
 
 def main():

@@ -295,6 +295,39 @@ class EspacosEmVoltaDasMarcas(Latexdiff):
         self.assertIn("\\DIFdel{cantou}", texto)  # a troca de letra fica inteira
 
 
+class EspacosNoRealce(Latexdiff):
+    """Os espaços em volta das marcas na borda do \\realce, com os
+    marcadores do bin/realce-no-latexdiff.py entre a palavra e a marca: o
+    trecho apagado logo depois do realce que ficou, a letra a mais no fim
+    do realce de duas palavras, que sai sem ele, a troca no fim do
+    realce mudado por dentro e o realce que saiu inteiro, cujos
+    marcadores o latexdiff comenta (%DIFDELCMD)."""
+    PREAMBULO = "\\newcommand{\\realce}[1]{#1}\n"
+    CASO = (documento("""\
+        Uma frase que fica igual. \\realce{O par dos preços} cria uma lista nova.
+        Uma frase que fica igual. O par \\realce{ele deixa} a antiga, outra igual.
+        Uma frase que fica igual. Antes \\realce{preços cria} uma lista, outra igual.
+        Uma frase que fica igual. Os dois preços \\realce{somam uma lista nova} fim.
+        """, PREAMBULO), documento("""\
+        Uma frase que fica igual. \\realce{O par dos preços}, as duas criam uma lista nova.
+        Uma frase que fica igual. O par \\realce{ele deixam} a antiga, outra igual.
+        Uma frase que fica igual. Antes \\realce{preços, criam} uma lista, outra igual.
+        Uma frase que fica igual. Os dois preços, as duas criam fim.
+        """, PREAMBULO))
+
+    def test_as_palavras_saem_separadas_no_pdf(self):
+        self.compila(motor="lualatex")
+        texto = " ".join(subprocess.run(
+            HOST + ["pdftotext", str(self.dir / "latexdiff.pdf"), "-"],
+            capture_output=True, text=True, check=True).stdout.split())
+        for trecho in ("preços cria , as duas", "deixam a antiga",
+                       "criam uma lista", "dois preços somam"):
+            self.assertIn(trecho, texto)
+
+    def test_o_realce_que_ficou_volta(self):
+        self.assertIn("\\realce{O par dos preços}", corpo(self.tex))
+
+
 # O \fonte da unemat-comp.cls, lido dela, com o \par e o \vspace, que não
 # compilariam dentro do \sout se a marca cobrisse o comando inteiro.
 CLASSE = Path(__file__).resolve().parent.parent / "texto/latex/unemat-comp.cls"

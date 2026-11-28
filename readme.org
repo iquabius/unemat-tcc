@@ -661,7 +661,11 @@
    e o de uma ou duas palavras pode sair como mudado; o
    trecho realçado em que uma palavra mudou sai com as marcas do
    =latexdiff= e sem o realce, e o que tem um comentário sai sem o
-   realce, mesmo sem palavra mudada. O termo simples de
+   realce, mesmo sem palavra mudada. No realce que mudou por dentro, o
+   espaço depois da marca que fecha a mudança, logo antes do fim do
+   realce, se perde ainda quando a marca é a de uma figura ou de uma
+   tabela flutuante e quando um comentário vem entre ela e o fim do
+   realce ("deixama antiga"). O termo simples de
    =\emph=, =\textbf=, =\textit= ou =\texttt= conta como uma palavra só, pelo
    =bin/fonte-no-latexdiff.py=: o que mudou sai apagado e reescrito
    inteiro, e o que não mudou, colado a uma mudança, pode entrar no bloco
