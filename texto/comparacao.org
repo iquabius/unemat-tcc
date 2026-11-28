@@ -519,12 +519,13 @@
 
   - Contador: :: a lista de contadores, com a remoção de um deles e o total
     derivado, para o usuário contar várias coisas ao mesmo tempo; e a
-    reordenação dos contadores, arrastando, o exemplo com que
-    [[textcite:maier2010][p. 1]] mostram os problemas do /Observer/, e pelos
-    botões “subir” e “descer”, a alternativa sem arrastar, com um ponteiro só,
-    que a WCAG pede [[cite:w3c2024][critério 2.5.7]], com o foco no contador
-    movido, para o usuário pôr os contadores na ordem que quiser, também sem
-    precisar arrastá-los;
+    reordenação dos contadores, arrastando, o gesto com que
+    [[textcite:maier2010][p. 1]] mostram os problemas do /Observer/, num exemplo
+    que traça o caminho do mouse, e pelos botões “subir” e “descer”, a
+    alternativa sem arrastar, com um ponteiro só, que a WCAG pede
+    [[cite:w3c2024][critério 2.5.7]], com o foco no contador movido, para o
+    usuário pôr os contadores na ordem que quiser, também sem precisar
+    arrastá-los;
   - Login com Quarentena: :: o “lembrar meu nome”, para o usuário não digitar o
     nome a cada entrada, e a quarentena depois de três falhas seguidas, que
     [[textcite:berry2020][p. 539]] acrescentam ao painel na segunda versão dele,
