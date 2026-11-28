@@ -21,3 +21,21 @@
   o React entra pela definição do trabalho (o /setter/ no /callback/, ADR
   0021).
 - Conferido: 2026-10-31.
+* [[file:../modelos.org::Nas bibliotecas de \[\[gls:pr\]\], as duas][modelos: Nas bibliotecas de PR, as duas]], p. 1 (o /behavior/ também se chama /signal/)
+- Frase: “O /behavior/ também se chama /signal/ (Bahr, 2025, p. 1), como no
+  Scala.React (Bainomugisha et al., 2013, p. 52:21).”
+- Trecho: “The central abstraction employed by FRP to model the
+  interaction with the environment is the notion of a signal [Courtney and
+  Elliott 2001] (or behaviour [Elliott and Hudak 1997]), which represents a
+  time-varying value.” (p. 1); no resumo, “time-varying values, also known
+  as signals”.
+- Lido em: =acervo/bahr2025-modal-frp.pdf=, p. 1.
+- Observação: preprint, sem publicação revisada por pares (decisão do
+  autor de usá-lo aqui, na checagem adversarial da v0.13). A fonte fala da
+  PFR; ao lado, Bainomugisha et al. (2013, p. 52:21) dão o mesmo nome no
+  Scala.React. Salvaneschi, Margara e Tamburrelli (2015, p. 953) dizem o
+  mesmo da PR (“time-varying values (a.k.a. signals or behaviors)”), e
+  Bahr (2022), no Journal of Functional Programming, “time-varying values
+  (called behaviours or signals)”, segundo o Codex; nenhuma das duas está
+  no refs.bib, e a de 2022 não está no acervo.
+- Conferido: 2026-11-28.

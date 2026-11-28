@@ -351,8 +351,8 @@
   Solid é uma linguagem prima.
 - Conferido: 2026-11-08.
 * [[file:../modelos.org::Nas bibliotecas de \[\[gls:pr\]\], as duas][modelos: Nas bibliotecas de PR, as duas]], p. 52:21 (os /behaviors/ como /signals/)
-- Frase: “No Scala.React, os /behaviors/ se chamam /signals/ (Bainomugisha
-  et al., 2013, p. 52:21).”
+- Frase: “O /behavior/ também se chama /signal/ (Bahr, 2025, p. 1), como no
+  Scala.React (Bainomugisha et al., 2013, p. 52:21).”
 - Trecho: “Behaviors in Scala.React are known as signals.” (p. 52:21)
 - Lido em: =acervo/bainomugisha2013-survey-reactive.publicada.pdf=, p. 21
   do PDF.
@@ -361,5 +361,9 @@
   Scala.react, como Salvaneschi et al. (2017, p. 1126). Até 2026-11-27, o
   texto passava de /behaviors/ a /signals/ sem a ponte, e a frase de
   abertura dizia “bibliotecas de PR para linguagens de uso geral”, o que a
-  survey não diz do Scala.React (“an extension of Scala”).
-- Conferido: 2026-11-27.
+  survey não diz do Scala.React (“an extension of Scala”). Até
+  2026-11-28, a frase dizia “No Scala.React, os /behaviors/ se chamam
+  /signals/”, e a ponte geral ficava só nesse exemplo; Bahr (2025) passou
+  a sustentá-la, e o Scala.React ficou como exemplo (checagem adversarial
+  da v0.13).
+- Conferido: 2026-11-27; a frase, em 2026-11-28.

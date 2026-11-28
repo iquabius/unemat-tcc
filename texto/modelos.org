@@ -859,8 +859,8 @@ trabalhos relacionados.
 
   Nas bibliotecas de [[gls:pr]], as duas [[glspl:abstracao]] ganham outros
   nomes.
-  No Scala.React, os /behaviors/ se chamam /signals/
-  [[cite:bainomugisha2013][p. 52:21]].
+  O /behavior/ também se chama /signal/ [[cite:bahr2025][p. 1]], como no
+  Scala.React [[cite:bainomugisha2013][p. 52:21]].
   O Rx e o Bacon.js oferecem [[glspl:fluxo-eventos]], que representam valores
   que chegam em instantes discretos [[cite:salvaneschi2017][p. 1126]].
   No Bacon.js, o /behavior/ se chama =Property=, e no RxJS o =BehaviorSubject= é
