@@ -1,0 +1,22 @@
+#+title: openjs2026: OpenJS Foundation (2026), jQuery
+#+startup: overview
+
+* [[file:../comparacao.org::O Web Component entra no \[\[gls:nucleo\]\]][comparacao: O Web Component entra no núcleo]] (a API central do jQuery)
+- Frase: “A API central do jQuery percorre e altera o documento, trata os
+  eventos e faz as chamadas Ajax, entre outros recursos (OpenJS Foundation,
+  2026), e não tem modelo de componente.”
+- Trecho: “It makes things like HTML document traversal and manipulation,
+  event handling, animation, and Ajax much simpler with an easy-to-use API”;
+  “jQuery Core API Documentation”; “With a combination of versatility and
+  extensibility”.
+- Lido em: =acervo/paginas-web/openjs2026-jquery.txt=, l. 94 e 98 (texto
+  da página, acesso em 2026-09-29).
+- Observação: a fonte sustenta o que a API central faz; o “não tem modelo
+  de componente” é leitura do trabalho, que a lista da página não
+  desmente, e por isso a frase fala da API central: a página cita a
+  extensibilidade, os /plugins/ (l. 69) e o jQuery UI entre os projetos
+  relacionados (l. 184). A animação fica no “entre outros recursos”, como
+  o “things like” da fonte. A conclusão de que o passo ao Lit mudaria a
+  propagação e acrescentaria um modelo de componente é do trabalho (ADR
+  0013). Checagem adversarial da v0.13, item 33.
+- Conferido: 2026-11-28.
