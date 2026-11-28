@@ -10,7 +10,7 @@ index d377f65..9e58409 100644
    "type": "module",
    "description": "Placar ao Vivo em React (propagação por re-renderização)",
 diff --git a/react/src/main.tsx b/react+filtro/src/main.tsx
-index fe183cd..d5f6f41 100644
+index fe183cd..7d736a0 100644
 --- a/react/src/main.tsx
 +++ b/react+filtro/src/main.tsx
 @@ -1,6 +1,7 @@
@@ -123,7 +123,7 @@ index fe183cd..d5f6f41 100644
 +        />
 +      </label>
 +      <p className="sem-jogos" hidden={jogos.length > 0}>
-+        Nenhum jogo encontrado.
++        {MENSAGENS.semResultado}
 +      </p>
        <table>
          <thead>

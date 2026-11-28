@@ -10,7 +10,7 @@ index 3fc4223..6bd4454 100644
    "type": "module",
    "description": "Placar ao Vivo em Solid (propagação granular, com signals)",
 diff --git a/solid/src/main.tsx b/solid+filtro/src/main.tsx
-index 754f9d2..8bfdff2 100644
+index 754f9d2..557c557 100644
 --- a/solid/src/main.tsx
 +++ b/solid+filtro/src/main.tsx
 @@ -1,6 +1,7 @@
@@ -115,7 +115,7 @@ index 754f9d2..8bfdff2 100644
 +        />
 +      </label>
 +      <p class="sem-jogos" hidden={jogos().length > 0}>
-+        Nenhum jogo encontrado.
++        {MENSAGENS.semResultado}
 +      </p>
        <table>
          <thead>

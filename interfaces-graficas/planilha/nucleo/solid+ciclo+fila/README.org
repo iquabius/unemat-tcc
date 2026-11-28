@@ -205,3 +205,18 @@ O =prettier --check= da pasta passou sem edição.
   [[file:../solid/README.org][../solid/README.org]], seção
   "Mudança: os comentários dizem signal". Conformidade desta pasta: 29
   de 29, e as capturas ficaram iguais às versionadas.
+
+* Mudança: as mensagens do salvamento saem do domínio
+
+  Em 2026-11-28, a mesma troca do Web Component: os literais do JSX da
+  região de salvamento passaram a =MENSAGENS.salvando=,
+  =MENSAGENS.salvo= e =MENSAGENS.falha(falha()!)=. O =!= vem de a
+  chamada =falha()= não estreitar o tipo depois do teste do ternário,
+  como a variável do React estreita. Como no React, o JSX chama
+  =MENSAGENS.falha(falha()!)= em dois ramos, um deles seguido de
+  =MENSAGENS.salvando=. A receita, as fontes e o defeito
+  de propósito estão em
+  [[file:../web-component+ciclo+fila/README.org][../web-component+ciclo+fila/README.org]],
+  seção "Mudança: as mensagens do salvamento saem do domínio".
+  Conformidade desta pasta: 29 de 29, e as capturas ficaram iguais às
+  versionadas.

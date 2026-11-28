@@ -6,6 +6,7 @@ import {
   ERRO,
   MENSAGEM_DE_CICLO,
   MENSAGEM_DE_ERRO,
+  MENSAGENS,
   avaliar,
   formatar,
   referencias,
@@ -248,12 +249,12 @@ function OrcamentoDoMes() {
       <p className="salvamento" role="status">
         {andamento === "salvando"
           ? falha
-            ? `Falha ao salvar ${falha}. Salvando…`
-            : "Salvando…"
+            ? `${MENSAGENS.falha(falha)} ${MENSAGENS.salvando}`
+            : MENSAGENS.salvando
           : andamento === "terminado"
             ? falha
-              ? `Falha ao salvar ${falha}.`
-              : "Salvo"
+              ? MENSAGENS.falha(falha)
+              : MENSAGENS.salvo
             : ""}
       </p>
     </main>

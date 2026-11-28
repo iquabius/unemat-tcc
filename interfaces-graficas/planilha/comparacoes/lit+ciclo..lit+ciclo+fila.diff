@@ -23,10 +23,14 @@ index 4503a42..1b7c65a 100644
    "type": "module",
    "description": "Planilha em Lit (propagação por re-renderização sobre o Web Component)",
 diff --git a/lit+ciclo/src/main.ts b/lit+ciclo+fila/src/main.ts
-index e3b7bed..4f9bb18 100644
+index e3b7bed..5fce3a7 100644
 --- a/lit+ciclo/src/main.ts
 +++ b/lit+ciclo+fila/src/main.ts
-@@ -9,9 +9,12 @@ import {
+@@ -6,12 +6,16 @@ import {
+   ERRO,
+   MENSAGEM_DE_CICLO,
+   MENSAGEM_DE_ERRO,
++  MENSAGENS,
    avaliar,
    formatar,
    referencias,
@@ -39,7 +43,7 @@ index e3b7bed..4f9bb18 100644
  
  class OrcamentoDoMes extends LitElement {
    // O estado: a fórmula e o valor de cada célula, as células que citam cada
-@@ -27,6 +30,15 @@ class OrcamentoDoMes extends LitElement {
+@@ -27,6 +31,15 @@ class OrcamentoDoMes extends LitElement {
    @state() private selecionada = CELULAS[0].nome;
    @state() private rascunho = "";
  
@@ -55,7 +59,7 @@ index e3b7bed..4f9bb18 100644
    // Sem shadow DOM, como o Web Component, para o estilo.css valer.
    protected override createRenderRoot() {
      return this;
-@@ -59,6 +71,13 @@ class OrcamentoDoMes extends LitElement {
+@@ -59,6 +72,13 @@ class OrcamentoDoMes extends LitElement {
      this.selecionar(this.selecionada);
    }
  
@@ -69,7 +73,7 @@ index e3b7bed..4f9bb18 100644
    private tratarTecla(evento: KeyboardEvent) {
      if (evento.key === "Enter") {
        this.aplicar(this.selecionada, this.rascunho);
-@@ -83,6 +102,32 @@ class OrcamentoDoMes extends LitElement {
+@@ -83,6 +103,32 @@ class OrcamentoDoMes extends LitElement {
        this.dependentes.get(citada)!.add(nome);
      }
      this.propagar(nome);
@@ -102,23 +106,23 @@ index e3b7bed..4f9bb18 100644
    }
  
    // Avalia a célula e, na ordem das dependências, cada dependente uma vez, e
-@@ -148,6 +193,15 @@ class OrcamentoDoMes extends LitElement {
+@@ -148,6 +194,15 @@ class OrcamentoDoMes extends LitElement {
          : valor === ERRO
            ? MENSAGEM_DE_ERRO
            : "";
-+    const falha = this.falha && `Falha ao salvar ${this.falha}.`;
++    const falha = this.falha && MENSAGENS.falha(this.falha);
 +    const salvamento =
 +      this.andamento === "salvando"
 +        ? falha
-+          ? `${falha} Salvando…`
-+          : "Salvando…"
++          ? `${falha} ${MENSAGENS.salvando}`
++          : MENSAGENS.salvando
 +        : this.andamento === "terminado"
-+          ? falha || "Salvo"
++          ? falha || MENSAGENS.salvo
 +          : "";
  
      return html`
        <main class="planilha">
-@@ -192,9 +246,16 @@ class OrcamentoDoMes extends LitElement {
+@@ -192,9 +247,16 @@ class OrcamentoDoMes extends LitElement {
            </tbody>
          </table>
          <p class="mensagem" role="status">${mensagem}</p>

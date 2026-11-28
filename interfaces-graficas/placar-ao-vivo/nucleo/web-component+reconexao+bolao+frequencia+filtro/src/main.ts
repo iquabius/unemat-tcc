@@ -30,7 +30,7 @@ const modelo = /* HTML */ `
     <p class="situacao" role="status"></p>
     <p class="atualizacao"></p>
     <label>Time <input class="filtro" /></label>
-    <p class="sem-jogos" hidden>Nenhum jogo encontrado.</p>
+    <p class="sem-jogos" hidden>${MENSAGENS.semResultado}</p>
     <table>
       <thead>
         <tr>

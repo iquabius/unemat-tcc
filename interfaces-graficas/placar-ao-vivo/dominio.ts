@@ -73,6 +73,7 @@ export const MENSAGENS = {
   pausado: "Pausado.",
   semJogo: "Nenhum jogo selecionado.",
   reconectando: "Reconectando…",
+  semResultado: "Nenhum jogo encontrado.",
 } as const;
 
 /** Os rótulos do botão de pausa, que mudam com a pausa. */

@@ -10,7 +10,7 @@ index ae2e80c..742dce0 100644
    "type": "module",
    "description": "Placar ao Vivo em Web Component (DOM puro, classe e callbacks)",
 diff --git a/web-component/src/main.ts b/web-component+filtro/src/main.ts
-index cedad7e..ffecba3 100644
+index cedad7e..a4a9d5b 100644
 --- a/web-component/src/main.ts
 +++ b/web-component+filtro/src/main.ts
 @@ -1,4 +1,5 @@
@@ -36,7 +36,7 @@ index cedad7e..ffecba3 100644
      <p class="situacao" role="status"></p>
      <p class="atualizacao"></p>
 +    <label>Time <input class="filtro" /></label>
-+    <p class="sem-jogos" hidden>Nenhum jogo encontrado.</p>
++    <p class="sem-jogos" hidden>${MENSAGENS.semResultado}</p>
      <table>
        <thead>
          <tr>

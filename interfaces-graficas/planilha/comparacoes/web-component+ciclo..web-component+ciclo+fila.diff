@@ -23,10 +23,14 @@ index 3b14c4d..a7fccaa 100644
    "type": "module",
    "description": "Planilha em Web Component (DOM puro, classe e callbacks)",
 diff --git a/web-component+ciclo/src/main.ts b/web-component+ciclo+fila/src/main.ts
-index c9541a2..cff7bfc 100644
+index c9541a2..3ec119a 100644
 --- a/web-component+ciclo/src/main.ts
 +++ b/web-component+ciclo+fila/src/main.ts
-@@ -7,9 +7,12 @@ import {
+@@ -4,12 +4,16 @@ import {
+   ERRO,
+   MENSAGEM_DE_CICLO,
+   MENSAGEM_DE_ERRO,
++  MENSAGENS,
    avaliar,
    formatar,
    referencias,
@@ -39,7 +43,7 @@ index c9541a2..cff7bfc 100644
  
  const modelo = /* HTML */ `
    <main class="planilha">
-@@ -29,6 +32,7 @@ const modelo = /* HTML */ `
+@@ -29,6 +33,7 @@ const modelo = /* HTML */ `
        <tbody></tbody>
      </table>
      <p class="mensagem" role="status"></p>
@@ -47,7 +51,7 @@ index c9541a2..cff7bfc 100644
    </main>
  `;
  
-@@ -51,11 +55,21 @@ class OrcamentoDoMes extends HTMLElement {
+@@ -51,11 +56,21 @@ class OrcamentoDoMes extends HTMLElement {
    private dependentes = new Map<string, Set<string>>();
    private selecionada = CELULAS[0].nome;
  
@@ -69,7 +73,7 @@ index c9541a2..cff7bfc 100644
      const corpo = this.querySelector("tbody")!;
      for (const { nome, item, inicial } of CELULAS) {
        const linha = document.createElement("tr");
-@@ -103,6 +117,12 @@ class OrcamentoDoMes extends HTMLElement {
+@@ -103,6 +118,12 @@ class OrcamentoDoMes extends HTMLElement {
      this.selecionar(this.selecionada);
    }
  
@@ -82,7 +86,7 @@ index c9541a2..cff7bfc 100644
    // Mostrar a fórmula da célula descarta o rascunho.
    private selecionar(nome: string) {
      this.selecionada = nome;
-@@ -125,6 +145,35 @@ class OrcamentoDoMes extends HTMLElement {
+@@ -125,6 +146,35 @@ class OrcamentoDoMes extends HTMLElement {
      }
      this.propagar(nome);
      this.mostrarMensagem();
@@ -118,26 +122,26 @@ index c9541a2..cff7bfc 100644
    }
  
    // Avalia a célula e, na ordem das dependências, cada dependente uma vez, e
-@@ -188,6 +237,18 @@ class OrcamentoDoMes extends HTMLElement {
+@@ -188,6 +238,18 @@ class OrcamentoDoMes extends HTMLElement {
      );
    }
  
 +  private mostrarSalvamento() {
-+    const falha = this.falha && `Falha ao salvar ${this.falha}.`;
++    const falha = this.falha && MENSAGENS.falha(this.falha);
 +    this.salvamento.textContent =
 +      this.andamento === "salvando"
 +        ? falha
-+          ? `${falha} Salvando…`
-+          : "Salvando…"
++          ? `${falha} ${MENSAGENS.salvando}`
++          : MENSAGENS.salvando
 +        : this.andamento === "terminado"
-+          ? falha || "Salvo"
++          ? falha || MENSAGENS.salvo
 +          : "";
 +  }
 +
    private mostrarMensagem() {
      const valor = this.valores.get(this.selecionada);
      this.mensagem.textContent =
-@@ -200,3 +261,9 @@ class OrcamentoDoMes extends HTMLElement {
+@@ -200,3 +262,9 @@ class OrcamentoDoMes extends HTMLElement {
  }
  
  customElements.define("orcamento-do-mes", OrcamentoDoMes);

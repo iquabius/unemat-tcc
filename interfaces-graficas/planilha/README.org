@@ -13,7 +13,7 @@ responder na hora. A grade e a barra leem e alteram a célula selecionada
 e a fórmula dela, o estado compartilhado. A referência circular e o salvamento em
 fila entram na segunda rodada.
 
-O domínio, em =dominio.ts=, traz as células (=CELULAS=), a mensagem e a
+O domínio, em =dominio.ts=, traz as células (=CELULAS=), as mensagens e a
 análise das fórmulas, que não entram na comparação: =referencias=
 lista as células que a conta cita, =avaliar= devolve o
 valor, com os números em centavos inteiros, lendo o das células citadas
