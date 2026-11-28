@@ -448,9 +448,9 @@ navegador\footnote{Neste trabalho, o navegador é o Chrome Headless Shell 153.0.
 o Chromium sem janela que o Playwright 1.63.0 instala, com o motor de JavaScript
 V8 15.3.76.4, no Linux x86-64; o \texttt{tsc} só confere os tipos, e o Vite gera o
 JavaScript que ele executa.
-No Chromium, o laço de eventos é implementado pelo escalonador do Blink, que
-coordena as tarefas; o V8 executa o JavaScript e guarda a fila das microtarefas
-\cites{chromium2026}{v82026}.}: no programa orientado a eventos, é o ambiente, e não a
+No Chromium, o escalonador do Blink coordena a execução das tarefas no processo
+que renderiza a página; o V8 executa o JavaScript e guarda a fila das
+microtarefas \cites{chromium2026}{v82026}.}: no programa orientado a eventos, é o ambiente, e não a
 linguagem, que comanda \cite[p. 382]{krishnamurthi2019}.
 O navegador entrega os eventos pelo laço de eventos (\emph{event loop}), que tira
 de uma das filas uma tarefa de cada vez e a executa; o clique do usuário se

@@ -1649,9 +1649,9 @@ trabalhos relacionados.
 o Chromium sem janela que o Playwright 1.63.0 instala, com o motor de JavaScript
 V8 15.3.76.4, no Linux x86-64; o =tsc= só confere os tipos, e o Vite gera o
 JavaScript que ele executa.
-No Chromium, o laço de eventos é implementado pelo escalonador do Blink, que
-coordena as tarefas; o V8 executa o JavaScript e guarda a fila das microtarefas
-[[cites:&chromium2026;&v82026]].
+No Chromium, o escalonador do Blink coordena a execução das tarefas no processo
+que renderiza a página; o V8 executa o JavaScript e guarda a fila das
+microtarefas [[cites:&chromium2026;&v82026]].
 
 [fn:mvc-padroes] As principais relações do [[gls:mvc]] seguem três padrões: o
 /Observer Pattern/, entre o modelo e as telas; o /Composite/, nas telas
