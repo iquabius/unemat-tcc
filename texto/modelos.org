@@ -1237,7 +1237,7 @@ trabalhos relacionados.
   =merge= junta num fluxo as mensagens dos tiques e do clique, e o =scan= dá, a
   cada mensagem, o valor seguinte do tempo decorrido; os =map= que fazem de cada
   fonte uma mensagem ficam fora do desenho.
-  Para [[textcite:staltz2015][19 min 12 s]], quem quer saber como esse valor
+  Para [[textcite:staltz2015][19 min 32 s]], quem quer saber como esse valor
   muda não precisa procurar no código onde se escreve a atualização dele: basta
   ler a declaração.
 

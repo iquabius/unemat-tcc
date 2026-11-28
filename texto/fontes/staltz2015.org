@@ -1,16 +1,15 @@
 #+title: staltz2015: Staltz (2015), Cycle.js and Functional Reactive User Interfaces
 #+startup: overview
 
-* [[file:../modelos.org::A função =atualizar= tem a assinatura][modelos: A função atualizar tem a assinatura]], 19 min 12 s
-- Frase: “Para Staltz (2015, 19 min 12 s), quem quer saber como esse valor
+* [[file:../modelos.org::A função =atualizar= tem a assinatura][modelos: A função atualizar tem a assinatura]], 19 min 32 s
+- Frase: “Para Staltz (2015, 19 min 32 s), quem quer saber como esse valor
   muda não precisa procurar no código onde se escreve a atualização dele:
   basta ler a declaração.”
-- Trecho: “you can capture the dynamic value uh over time and you can
-  declare it in a var just once and you never again need to sort of set
-  or update that value again. And this means that if you want to know how
-  a value evolves over time, you don't need to sort of hunt around the
-  code how that how how does that thing work. You just need to look at
-  its declaration.” (19 min 12 s a 19 min 52 s)
+- Trecho: “once and you never again need to sort of set or update that
+  value again. And this means that if you want to know how a value
+  evolves over time, you don't need to sort of hunt around the code how
+  that how how does that thing work. You just need to look at its
+  declaration.” (19 min 32 s a 19 min 52 s)
 - Lido em: =acervo/staltz2015-cyclejs.transcricao.md=,
   blocos [19:12] e [19:32].
 - Observação: legenda automática, transcrita como saiu; o trecho não foi
@@ -18,5 +17,10 @@
   (18 min 48 s), como o do Código da acumulação. A citação narrativa marca
   a opinião de Staltz, e não uma conclusão do trabalho; ela dá o começo do
   trecho, como o exemplo da NBR 10520:2023 para o documento não paginado
-  (decisão do autor de 2026-11-02).
-- Conferido: 2026-11-02.
+  (decisão do autor de 2026-11-02). Até 2026-11-28, “19 min 12 s”, e o
+  trecho começava no bloco [19:12], “you can capture the dynamic value
+  uh over time and you can declare it in a var just”; a frase parafraseia
+  só o bloco [19:32], com o “hunt around the code” e o “look at its
+  declaration”, e o trecho e a marca passaram a começar nele (escolha do
+  autor de 2026-11-28).
+- Conferido: 2026-11-02; a marca, em 2026-11-28.
