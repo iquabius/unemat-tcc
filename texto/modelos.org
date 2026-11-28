@@ -1114,8 +1114,8 @@ trabalhos relacionados.
       \node[estado, roda] (i) at (\ces,-0.45) {inicioB};
       \node[derivado, roda] (d) at (\cde,0) {decorridoB};
       \node[tela, roda] (t) at (\cte,0) {tela};
-      \draw[dep] (c) -- node[nome] {snapshotE} (i);
-      \draw[dep] (a) -- (i);
+      \draw[dep] (c) -- node[nome, below=2.5pt] {snapshotE} (i);
+      \draw[dep] (a) -- node[nota, left=2pt] {lido no clique} (i);
       \draw[dep] (a) -- (d);
       \draw[dep] (i) -- (d);
       \draw[dep] (d) -- node[nome] {insertValueB} (t);
