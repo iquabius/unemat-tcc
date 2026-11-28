@@ -170,7 +170,7 @@ function PainelDePlacares() {
         />
       </label>
       <p class="sem-jogos" hidden={jogos().length > 0}>
-        Nenhum jogo encontrado.
+        {MENSAGENS.semResultado}
       </p>
       <table>
         <thead>
