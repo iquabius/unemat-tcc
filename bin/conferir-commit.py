@@ -14,8 +14,8 @@ recusados quando:
   subagente que commita): não foi carregada, ou foi antes da última
   compactação e a compactação não a reanexou;
 - a mensagem, quando se lê do comando (-m, -F arquivo, -F - ou
-  /dev/stdin com heredoc, -m "$(cat <<'EOF' ... EOF)"), quebra uma regra
-  que se confere sem ler o `git diff`:
+  /dev/stdin com heredoc, < arquivo ou <<< texto, -m "$(cat <<'EOF' ...
+  EOF)"), quebra uma regra que se confere sem ler o `git diff`:
   - a assinatura de ferramenta de IA no assunto ou no corpo (o emoji de
     robô; generated, created, made, written ou built com with, using ou
     by; gerado com com, pelo, por ou usando; criado com com ou usando;
@@ -116,9 +116,9 @@ Passam sem conferência:
   arquivo;
 - sem a conferência da mensagem, mas não sem a skill, o commit cuja
   mensagem o comando não deixa ler ao certo (variável sem valor
-  conhecido; arquivo gravado por outro meio que não cat ou tee de um
-  heredoc, ou citado por um comando anterior que não só o leia, como cp
-  ou sed -i).
+  conhecido, também a do <<<; -F - sem heredoc, < nem <<<; arquivo
+  gravado por outro meio que não cat ou tee de um heredoc, ou citado por
+  um comando anterior que não só o leia, como cp ou sed -i).
 
 Para recusar, escreve a decisão na saída padrão; sem nada a dizer, sai
 calado com 0. Entrada que não se lê também sai com 0: o hook não trava o
@@ -159,7 +159,8 @@ REPOSITORIO = Path(__file__).resolve().parent.parent
 # antes de quebrar o comando em palavras; o resto da linha do << fica.
 HEREDOC = re.compile(r"<<(-?)[ \t]*(['\"]?)([^\s'\"<>;&|()]+)\2([^\n]*)\n([\s\S]*?)"
                      r"^[ \t]*\3[ \t]*$", re.M)
-MARCADOR = re.compile(r"<<H(\d+)$")
+# O descritor (0<<EOF, 3<<EOF) fica colado ao marcador.
+MARCADOR = re.compile(r"\d*<<H(\d+)$")
 # A mensagem em -m "$(cat <<'EOF' ... EOF)", depois da troca do heredoc.
 CAT_HEREDOC = re.compile(r"\$\(\s*cat\s+<<H(\d+)\s*\)$")
 
@@ -347,7 +348,7 @@ def commits_nas_palavras(ws, corpos, dir_, vars_, escritos):
                                                 dict(vars_do_comando), escritos)
         elif nome == "git":
             yield from commit_do_git(ws[j + 1:fim], corpos, dir_do_comando, vars_do_comando,
-                                     escritos)
+                                     escritos, dir_)
         i = fim
 
 
@@ -383,7 +384,8 @@ def registra_escritas(ws, corpos, dir_, vars_, escritos):
         m = MARCADOR.match(ws[k])
         r = REDIRECIONAMENTO.match(ws[k])
         if m:
-            heredoc = corpo_do_heredoc(corpos, m)
+            if ws[k].startswith(("<<", "0<<")):
+                heredoc = corpo_do_heredoc(corpos, m)
         elif r:
             alvo = r[2]
             if not alvo and k + 1 < len(ws):
@@ -506,12 +508,15 @@ def indice_para_comparar(vars_, dir_):
     return os.path.normpath(os.path.join(dir_, indice)) if indice and dir_ else indice
 
 
-def commit_do_git(args, corpos, dir_, vars_, escritos):
+def commit_do_git(args, corpos, dir_, vars_, escritos, dir_do_shell=None):
     """O commit de git args, se o subcomando é commit, ou merge com a
     mensagem no comando (-m, -F), que cria o commit da mesclagem; o git add só
     fica anotado em escritos para o commit seguinte. O --git-dir, o
     --work-tree e o GIT_DIR apontam o commit para um repositório que o
-    diretório não diz, e o deixam com 'dir' desconhecido."""
+    diretório não diz, e o deixam com 'dir' desconhecido. O arquivo do <,
+    que o shell abre antes do git -C e do env -C, se resolve em
+    dir_do_shell (o próprio dir_, se não vem)."""
+    dir_do_shell = dir_ if dir_do_shell is None else dir_do_shell
     if "GIT_DIR" in vars_ or "GIT_WORK_TREE" in vars_:
         dir_ = None
     k = 0
@@ -557,12 +562,14 @@ def commit_do_git(args, corpos, dir_, vars_, escritos):
             c["mesclados"] = [(f"o ramo {r}", [f"HEAD..{r}"]) for r in c["ramos"]]
             c["cria_commit"] = bool(c["mensagens"] or c["arquivo"])
             c["fixup"] = False  # o --squash do merge não prepara rebase
-        c["dir"] = dir_
+        c["dir"] = c["dir_do_arquivo"] = dir_
+        if c["entrada"] is not None:
+            # o -F - < msg lê o msg que o shell abre, no diretório dele
+            c["arquivo"], c["dir_do_arquivo"] = c["entrada"], dir_do_shell
         if c["arquivo"] and c["arquivo"] not in ENTRADA_PADRAO:
-            # sem valor conhecido, o $ fica, e a mensagem não se lê; o
-            # commit segue no repositório e na exigência da skill
-            c["arquivo"] = expande(c["arquivo"], vars_) or c["arquivo"]
-            chave = chave_do_arquivo(c["arquivo"], dir_, vars_)
+            # o -F e o < saem expandidos de opcoes_do_commit; sem valor
+            # conhecido, o $ fica, e a mensagem não se lê
+            chave = chave_do_arquivo(c["arquivo"], c["dir_do_arquivo"], vars_)
             if chave in escritos:
                 c["arquivo"], c["heredoc"] = "-", escritos[chave]
         yield c
@@ -586,7 +593,12 @@ def alvos(args, sub=None):
         if p in ALVO_COM_ARGUMENTO or (sub and p.startswith("--")
                                        and longa_inteira(p, sub) in ALVO_COM_ARGUMENTO):
             j += 1
-        elif not p.startswith("-") and not MARCADOR.match(p) and not REDIRECIONAMENTO.match(p):
+        elif MARCADOR.match(p):
+            continue
+        elif REDIRECIONA_A_ENTRADA.match(p) or REDIRECIONAMENTO.match(p):
+            if not (REDIRECIONA_A_ENTRADA.match(p) or REDIRECIONAMENTO.match(p)).groups()[-1]:
+                j += 1  # o alvo do <, do <<< ou do >, na palavra seguinte
+        elif not p.startswith("-"):
             achados.append(p)
     return achados
 
@@ -596,23 +608,31 @@ SELECAO_DO_COMMIT = {"a": "todos", "--all": "todos", "i": "inclui", "--include":
                      "o": "so", "--only": "so"}
 
 
+# A entrada padrão redirecionada: < arquivo, <<< texto, com o descritor 0
+# opcional (0< msg); o alvo pode vir colado ou na palavra seguinte.
+REDIRECIONA_A_ENTRADA = re.compile(r"^(\d*)(<<<|<)(.*)$")
+
+
 def opcoes_do_commit(args, corpos, vars_, sub="commit"):
     """As opções que decidem a mensagem e o que entra no commit, lidas das
     palavras depois de commit (ou de merge, em sub), com as longas
-    abreviadas resolvidas (longa_inteira); o marcador de heredoc conta
-    também depois do --. O -m que cita variável sai expandido, ou None se
-    ela não se resolve; o corpo do heredoc em "$(cat <<'EOF' ...)" é
-    literal."""
+    abreviadas resolvidas (longa_inteira). O -m que cita variável sai
+    expandido, ou None se ela não se resolve; o corpo do heredoc em
+    "$(cat <<'EOF' ...)" é literal. O -F - (ou /dev/stdin) lê a última
+    entrada padrão do comando, como o bash: o heredoc (o marcador conta
+    também depois do --), o texto do <<< ou o arquivo do <, que fica em
+    'entrada' para commit_do_git o resolver no diretório do shell."""
     c = {"mensagens": [], "arquivo": None, "heredoc": None,
          "reusa": False, "fixup": False, "caminhos": [], "todos": False,
-         "inclui": False, "so": False}
+         "inclui": False, "so": False, "entrada": None}
 
     def opcao(nome, arg):
         if nome in ("m", "--message"):
             m = CAT_HEREDOC.match(arg)
             c["mensagens"].append(corpo_do_heredoc(corpos, m) if m else expande(arg, vars_))
         elif nome in ("F", "--file"):
-            c["arquivo"] = arg
+            # expandido já aqui: o M=- de git commit -F "$M" < msg é o -F -
+            c["arquivo"] = expande(arg, vars_) or arg
         elif nome in ("C", "c", "--reuse-message", "--reedit-message"):
             c["reusa"] = True
         elif nome in ("--fixup", "--squash"):
@@ -621,19 +641,26 @@ def opcoes_do_commit(args, corpos, vars_, sub="commit"):
             c["caminhos"].append(None)  # a lista fica num arquivo, que não se lê aqui
 
     caminhos = False
+    entrada = None
     j = 0
     while j < len(args):
         p = args[j]
         j += 1
         m = MARCADOR.match(p)
         r = REDIRECIONAMENTO.match(p)
+        e = REDIRECIONA_A_ENTRADA.match(p)
         if m:
-            if c["arquivo"] in ENTRADA_PADRAO:
-                c["heredoc"] = corpo_do_heredoc(corpos, m)
-        elif r or p.startswith("<"):
-            # o alvo do redirecionamento, na palavra seguinte, não é caminho
-            if p in ("<", "<<<") or (r and not r[2]):
+            if p.startswith(("<<", "0<<")):  # o 3<<EOF não é a entrada padrão
+                entrada = ("heredoc", corpo_do_heredoc(corpos, m))
+        elif r or e:
+            # o alvo do redirecionamento, na palavra seguinte, não é caminho;
+            # o da entrada padrão (< msg, <<< texto) é o que o -F - lê
+            alvo = (r or e).groups()[-1]
+            if not alvo:
+                alvo = args[j] if j < len(args) else ""
                 j += 1
+            if e and e[1] in ("", "0"):
+                entrada = ("texto" if e[2] == "<<<" else "arquivo", alvo)
         elif caminhos:
             c["caminhos"].append(p)
         elif p == "--":
@@ -665,6 +692,15 @@ def opcoes_do_commit(args, corpos, vars_, sub="commit"):
                     c[SELECAO_DO_COMMIT[letra]] = True
         else:
             c["caminhos"].append(p)
+    if c["arquivo"] in ENTRADA_PADRAO and entrada:
+        tipo, alvo = entrada
+        if tipo == "heredoc":
+            c["heredoc"] = alvo
+        elif tipo == "texto":
+            texto = expande(alvo, vars_)
+            c["heredoc"] = None if texto is None else texto + "\n"
+        elif alvo:
+            c["entrada"] = expande(alvo, vars_) or alvo
     return c
 
 
@@ -685,9 +721,10 @@ def mensagem(c, cwd):
         if arquivo is None:
             return None
         if not arquivo.is_absolute():
-            if c["dir"] is None:
+            dir_ = c.get("dir_do_arquivo", c["dir"])
+            if dir_ is None:
                 return None
-            arquivo = Path(cwd, c["dir"], arquivo)
+            arquivo = Path(cwd, dir_, arquivo)
         try:
             return arquivo.read_text(encoding="utf-8")
         except (OSError, UnicodeDecodeError):

@@ -791,8 +791,46 @@ class Mensagem(Base):
     def test_dev_stdin_e_delimitador_com_hifen(self):
         self.assertIsNone(self.conferir(f"git commit -F /dev/stdin <<'EOF'\n{BOA}EOF\n"))
         self.assertIn("prefixo", self.conferir("git commit -F /dev/stdin <<'EOF'\nfix: x\nEOF\n"))
+        # o -F - lê também o arquivo do < e o texto do <<<
+        Path(self.dir.name, "msg").write_text(BOA, encoding="utf-8")
+        self.assertIsNone(self.conferir("git commit -F - < msg"))
+        self.assertIsNone(self.conferir("git commit -F - <msg -- x"))
+        Path(self.dir.name, "msg").write_text("fix: x\n", encoding="utf-8")
+        for cmd in ["git commit -F - < msg", "git commit -F - <<< 'fix: x'",
+                    "M='fix: x' && git commit -F - <<< \"$M\"",
+                    "M=-; git commit -F \"$M\" < msg",
+                    "git commit -F - 0<<'EOF'\nfix: x\nEOF\n"]:
+            with self.subTest(cmd=cmd):
+                self.assertIn("prefixo", self.conferir(cmd))
+        # o shell abre o < no diretório dele, antes do -C; o 0< é o mesmo; vale
+        # a última entrada do comando
+        Path(self.dir.name, "sub").mkdir()
+        Path(self.dir.name, "sub", "msg").write_text(BOA, encoding="utf-8")
+        for cmd in ["git -C sub commit -F - < msg", "git commit -F - 0< msg",
+                    "git commit -F - 0<msg", f"git commit -F - <<'EOF' < msg\n{BOA}EOF\n",
+                    "git commit -F - < sub/msg <<< 'fix: x'"]:
+            with self.subTest(cmd=cmd):
+                self.assertIn("prefixo", self.conferir(cmd))
+        self.assertIsNone(self.conferir("git commit -F - < sub/msg"))
+        self.assertIsNone(self.conferir("echo x | git commit -F -"))
+        # o heredoc do descritor 3 não é a entrada padrão
+        self.assertIsNone(self.conferir("git commit -F - 3<<'EOF'\nfix: x\nEOF\n"))
+        self.assertIsNone(self.conferir(f"git commit -F - <<< \"${NAO_HA}\""))
         cmd = "bd create x --body-file - <<'FIM-CORPO'\ngit commit -m 'fix: x'\nFIM-CORPO\n"
         self.assertIsNone(self.conferir(cmd))
+
+    def test_descritor_do_heredoc_e_entrada_no_merge(self):
+        # o cat 0<<EOF > msg grava o heredoc; o 3<<EOF não é a entrada do cat
+        Path(self.dir.name, "msg").write_text(BOA, encoding="utf-8")
+        self.assertIn("prefixo", self.conferir("cat 0<<'EOF' > msg\nfix: x\nEOF\ngit commit -F msg"))
+        r = self.conferir("cat 3<<'EOF' > msg\nfix: x\nEOF\ngit commit -F msg")
+        self.assertNotIn("prefixo", r or "")
+        # o < e o <<< do merge, e os alvos deles, não são ramos
+        for cmd in ["git merge -F - < msg ramo", "git merge -F - <msg ramo",
+                    "git merge -F - <<< 'x' ramo", "git merge -F msg ramo > saida 2>&1"]:
+            with self.subTest(cmd=cmd):
+                c, = cc.commits(cmd)
+                self.assertEqual(c["ramos"], ["ramo"])
 
     def test_corpo_de_uma_linha_com_dois_pontos(self):
         self.assertIsNone(self.conferir(
