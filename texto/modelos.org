@@ -1261,8 +1261,8 @@ trabalhos relacionados.
   mensagem que chega leva ao estado seguinte.
   Com os derivados escritos com operadores, no React, a composição passa também
   a eles.
-  O =useReducer= do React e o /reducer/ do Solid com mensagem, escrito sobre um
-  /signal/, ficam fora dessa divisão: a [[gls:orquestracao]] por mensagem vem da
+  O =useReducer= do React e o /reducer/ do Solid com mensagem, que alimenta um
+  /store/, ficam fora dessa divisão: a [[gls:orquestracao]] por mensagem vem da
   arquitetura do Elm, linguagem que deixou a [[gls:pfr]] por ela
   [[cite:lee2025][p. 289:25]], e mudam só a [[gls:orquestracao]], sem trazer
   outro princípio.
