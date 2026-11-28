@@ -2,18 +2,24 @@
 #+startup: overview
 
 * [[file:../modelos.org::põem o React entre as bibliotecas][modelos: põem o React entre as bibliotecas]], sem página (o setter e a nova renderização)
-- Frase: “passa o valor de =agora= a =setInicio=, a função que o =useState=
-  devolve, e cada chamada aciona uma nova renderização”.
+- Frase: “A chamada com um valor diferente do estado atual aciona uma nova
+  renderização”.
 - Trecho: “A função [`set`](#setstate) que permite atualizar o estado para
-  um valor diferente e acionar uma nova renderização” (l. 49)
+  um valor diferente e acionar uma nova renderização” (l. 49); “Se o novo
+  valor que você fornecer for idêntico ao `state` atual, como determinado
+  por uma comparação [`Object.is`] [...], React **pulará a re-renderização
+  do componente e seus filhos.**” (l. 84)
 - Lido em: =acervo/meta2026g-usestate.md=.
 - Observação: tradução em português da documentação oficial
   (reactjs/pt-br.react.dev, na ponta ac836235 de 2026-11-13). Literatura
   cinzenta: ilustra; a regra de que a atribuição não altera o estado fica
   com Lee, Ahn e Yi (2025, p. 289:2). Até a troca do contador pelo
   cronômetro, em 2026-11-13, a frase falava também da função atualizadora
-  (l. 74), que o cronômetro não usa.
-- Conferido: 2026-11-13.
+  (l. 74), que o cronômetro não usa. Até 2026-11-28, “e cada chamada
+  aciona uma nova renderização”, que a l. 84 desmente: no cronômetro, o
+  segundo clique em Zerar antes de o relógio andar de novo passa a
+  =setInicio= o valor que =inicio= já tem.
+- Conferido: 2026-11-13; o valor diferente, em 2026-11-28.
 * [[file:../modelos.org::O React compara o valor passado à função][modelos: O React compara o valor passado à função]], sem página (a comparação por Object.is)
 - Frase: “O React compara o valor passado à função que o =useState=
   devolve com o estado atual, por =Object.is=, e ignora a atualização

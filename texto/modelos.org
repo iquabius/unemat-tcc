@@ -926,8 +926,9 @@ trabalhos relacionados.
   componente.
   O tratador do clique não atribui o valor novo a uma variável, porque a
   atribuição não altera o estado [[cite:lee2025][p. 289:2]]: passa o valor de
-  =agora= a =setInicio=, a função que o =useState= devolve, e cada chamada
-  aciona uma nova renderização cite:meta2026g.
+  =agora= a =setInicio=, a função que o =useState= devolve.
+  A chamada com um valor diferente do estado atual aciona uma nova renderização
+  cite:meta2026g.
   Os dois cronômetros encerram o relógio quando o componente sai da tela: no
   React, no Código [[ref:code:cronometro-react]], a função que o efeito devolve
   chama o =clearInterval=, e o React a executa quando o componente é desmontado
