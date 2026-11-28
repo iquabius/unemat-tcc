@@ -591,8 +591,9 @@ Desse ponto de vista, o JavaScript é quase idêntico ao Java, ao C\#, ao Ruby e
 ao Python, porque todos implementam o paradigma orientado a objetos, com
 diferenças pequenas \cite[p. 12]{vanroy2009}.
 Uma delas está na base dos objetos: os do JavaScript não se baseiam em
-classes, como os do Java, e cada um herda do protótipo do construtor que o
-criou \cite[seção 4.2.1]{ecma2015}.
+classes, como os do Java, e o objeto criado por um construtor herda do objeto
+que a propriedade \texttt{prototype} do construtor indica
+\cite[seção 4.2.1]{ecma2015}.
 Esse modelo vem da delegação do Self \cite[p. 77:8 e 77:17]{wirfsbrock2020}.
 Desde 2015, a linguagem tem uma sintaxe de classes, que define de forma
 concisa objetos nesse mesmo padrão de construtores e protótipos

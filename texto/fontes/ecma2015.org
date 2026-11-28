@@ -62,8 +62,9 @@
 
 * [[file:../modelos.org::Na classificação de \[\[textcite:vanroy2009\]\[p. 14\]\]][modelos: Na classificação de Van Roy (2009, p. 14)]], seção 4.2.1 (os objetos por protótipo)
 - Frase: “Uma delas está na base dos objetos: os do JavaScript não se
-  baseiam em classes, como os do Java, e cada um herda do protótipo do
-  construtor que o criou (Ecma International, 2015, seção 4.2.1).”
+  baseiam em classes, como os do Java, e o objeto criado por um construtor
+  herda do objeto que a propriedade =prototype= do construtor indica (Ecma
+  International, 2015, seção 4.2.1).”
 - Trecho: “Even though ECMAScript includes syntax for class definitions,
   ECMAScript objects are not fundamentally class-based such as those in
   C++, Smalltalk, or Java.”; “Each constructor is a function that has a
@@ -74,8 +75,11 @@
   “Objects”)
 - Lido em: =acervo/ecma2015-ecmascript-2015-spec.pdf=, p. 23 e 24 do PDF.
 - Observação: a especificação ilustra; quem sustenta, ao lado dela, é
-  Wirfs-Brock e Eich (2020), na frase seguinte.
-- Conferido: 2026-11-15.
+  Wirfs-Brock e Eich (2020), na frase seguinte. Até 2026-11-28, “cada um
+  herda do protótipo do construtor que o criou”: a seção também fala dos
+  objetos criados “via a literal notation”, e o objeto herda do valor da
+  propriedade “prototype” do construtor, e não do protótipo do construtor.
+- Conferido: 2026-11-15; a frase nova, em 2026-11-28.
 
 * [[file:../modelos.org::Na classificação de \[\[textcite:vanroy2009\]\[p. 14\]\]][modelos: Na classificação de Van Roy (2009, p. 14)]], seção 4.2.1 (a sintaxe de classes)
 - Frase: “Desde 2015, a linguagem tem uma sintaxe de classes, que define
