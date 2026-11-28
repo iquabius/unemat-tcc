@@ -14,8 +14,8 @@ recusados quando:
   subagente que commita): não foi carregada, ou foi antes da última
   compactação e a compactação não a reanexou;
 - a mensagem, quando se lê do comando (-m, -F arquivo, -F - ou
-  /dev/stdin com heredoc, -m "$(cat <<'EOF' ... EOF)"), quebra uma regra
-  que se confere sem ler o `git diff`:
+  /dev/stdin com heredoc, < arquivo ou <<< texto, -m "$(cat <<'EOF' ...
+  EOF)"), quebra uma regra que se confere sem ler o `git diff`:
   - a assinatura de ferramenta de IA no assunto ou no corpo (o emoji de
     robô; generated, created, made, written ou built com with, using ou
     by; gerado com com, pelo, por ou usando; criado com com ou usando;
@@ -71,6 +71,8 @@ recusados quando:
   Estas duas são a parte mecânica da checagem de fatos da skill
   checagem-de-fatos; o verbo da regra citada, a atribuição e o número
   ficam com o agente e com o eixo Fatos da revisao-rigorosa;
+- a mensagem vem do comando (-m, -F) e não se lê dele ao certo, como
+  diz o parágrafo depois de "Passam sem conferência";
 - o commit é --fixup ou --squash no main ou no master, ou com o HEAD
   destacado na ponta de um deles (a worktree em que o merge se monta),
   lidos como estão antes do comando, sem contar um git checkout no mesmo
@@ -114,11 +116,52 @@ Passam sem conferência:
 - o git atrás de um prefixo que o parser não conhece (eval, xargs, sudo,
   nice, distrobox-host-exec, crase) ou dentro de um script gravado em
   arquivo;
-- sem a conferência da mensagem, mas não sem a skill, o commit cuja
-  mensagem o comando não deixa ler ao certo (variável sem valor
-  conhecido; arquivo gravado por outro meio que não cat ou tee de um
-  heredoc, ou citado por um comando anterior que não só o leia, como cp
-  ou sed -i).
+- sem a conferência da mensagem, mas não sem a skill, o git commit sem
+  -m nem -F e o que reaproveita a mensagem de outro commit (-C, -c,
+  --no-edit).
+
+O git commit e o git merge cuja mensagem vem do comando (-m, -F) e não
+se lê dele ao certo se recusam (o merge --no-commit também, porque o git
+commit seguinte usa a mensagem dele), para as regras da mensagem não
+ficarem sem conferência: a variável sem valor no comando nem no ambiente
+do hook (também a do <<< e a do heredoc sem aspas no delimitador), o
+$( ) e a crase no -m e no heredoc sem aspas, o -F vazio, o arquivo do
+-F que não existe ou não é UTF-8, o -F - sem heredoc, < nem <<<, como o
+printf x | git commit -F -, e o arquivo que um comando anterior grava,
+como diz o parágrafo seguinte. O $ e a crase entre aspas simples no -m
+ou no <<< contam como no shell sem aspas, porque o parser não guarda as
+aspas: sem valor, o commit se recusa; com valor, como o $HOME, o hook
+confere o texto expandido, que não é o que o git grava. A mensagem com
+$ ou crase literal vai num arquivo ou num heredoc com o delimitador
+entre aspas (<<'EOF').
+
+O arquivo do -F que um comando anterior do mesmo Bash grava não se lê,
+salvo quando o grava um cat sem operando (ou só com o -) ou um tee de
+heredoc, sem >>, -a nem --append e sem um < ou um <<< depois do
+heredoc. Os comandos anteriores vão em ordem, e conta como
+escrita toda palavra depois do comando que contém o nome do arquivo sem
+ser o próprio arquivo citado por um leitor nem o alvo de um
+redirecionamento de saída, com o caminho relativo ou absoluto: o cp
+outro msg, o sed -i, o -omsg do sort, o of=msg do dd, o 'w msg' do sed,
+o print > "msg" do awk, e também o echo 'veja msg'. Leitores são os
+comandos de SO_LEEM (cat, head, grep, cut...), o git add, show, diff,
+log e status logo depois do git sem o --output, e o awk, o gawk, o sed,
+o sort e o uniq só com as opções curtas de LEEM_COM, o uniq com no
+máximo um operando e o awk sem >, |, FILENAME, ARGV, system nem getline
+nos operandos; as opções contam já expandidas, e a palavra que é uma
+variável sem valor tira o comando dos leitores. O awk ou o sed que lê o
+programa de um arquivo (-f, --file; no awk também o -E e o -i de outra
+biblioteca que não o inplace) deixa sem ler o -F de qualquer arquivo,
+até que um cat ou um tee de heredoc o grave. O comando que grava o
+arquivo sem nomeá-lo, como um script, escapa: o hook confere a mensagem
+que está no disco antes dele.
+
+Conta também como escrita a palavra de um comando que não é leitor com
+um padrão (d/*.txt, d/{m,n}.txt) ou uma variável sem valor que pode
+nomear o arquivo. O heredoc que grava o arquivo por um caminho e o -F
+que o lê pelo outro, um relativo e outro absoluto, deixam a mensagem
+sem leitura: o parser não sabe o diretório do shell, e o /tmp/msg
+também termina em msg.
 
 Para recusar, escreve a decisão na saída padrão; sem nada a dizer, sai
 calado com 0. Entrada que não se lê também sai com 0: o hook não trava o
@@ -140,6 +183,7 @@ comando (o docstring dele lista o que usa): quem o muda roda os testes
 dele.
 """
 
+import fnmatch
 import glob
 import importlib.util
 import json
@@ -159,7 +203,8 @@ REPOSITORIO = Path(__file__).resolve().parent.parent
 # antes de quebrar o comando em palavras; o resto da linha do << fica.
 HEREDOC = re.compile(r"<<(-?)[ \t]*(['\"]?)([^\s'\"<>;&|()]+)\2([^\n]*)\n([\s\S]*?)"
                      r"^[ \t]*\3[ \t]*$", re.M)
-MARCADOR = re.compile(r"<<H(\d+)$")
+# O descritor (0<<EOF, 3<<EOF) fica colado ao marcador.
+MARCADOR = re.compile(r"\d*<<H(\d+)$")
 # A mensagem em -m "$(cat <<'EOF' ... EOF)", depois da troca do heredoc.
 CAT_HEREDOC = re.compile(r"\$\(\s*cat\s+<<H(\d+)\s*\)$")
 
@@ -177,6 +222,34 @@ GIT_COM_ARGUMENTO = {"-C", "-c", "--git-dir", "--work-tree", "--namespace",
 # Opções curtas do git commit que levam argumento (na palavra seguinte ou
 # colado); -u e -S só o aceitam colado.
 COMMIT_COM_ARGUMENTO = set("mFCct")
+# As opções longas do git commit e do git merge (git <sub> --git-completion-helper,
+# git 2.56), para resolver as abreviações que o git aceita (--mes, --no-comm).
+GIT_LONGAS = {
+    "commit": """quiet verbose file author date message reedit-message reuse-message
+        fixup squash reset-author trailer signoff template edit cleanup status
+        gpg-sign all include interactive patch unified inter-hunk-context only
+        no-verify dry-run short branch ahead-behind porcelain long null amend
+        no-post-rewrite untracked-files pathspec-from-file pathspec-file-nul
+        verify post-rewrite""".split(),
+    "merge": """stat summary compact-summary log squash commit edit cleanup ff
+        ff-only rerere-autoupdate verify-signatures strategy strategy-option
+        message file into-name verbose quiet abort quit continue
+        allow-unrelated-histories progress gpg-sign autostash overwrite-ignore
+        signoff no-verify verify""".split(),
+}
+
+
+def longa_inteira(nome, sub):
+    """A opção longa inteira que nome abrevia no git sub, com o --no- das
+    negações; nome mesmo quando é inteira, ambígua ou desconhecida."""
+    todas = {f"--{o}" for o in GIT_LONGAS[sub]}
+    todas |= {f"--no-{o}" for o in GIT_LONGAS[sub] if not o.startswith("no-")}
+    if nome in todas:
+        return nome
+    candidatas = [o for o in todas if o.startswith(nome)]
+    return candidatas[0] if len(candidatas) == 1 else nome
+
+
 COMMIT_LONGAS_COM_ARGUMENTO = {"--message", "--file", "--reuse-message",
                                "--reedit-message", "--fixup", "--squash",
                                "--template", "--author", "--date", "--cleanup",
@@ -218,6 +291,11 @@ def heredocs(cmd):
         corpo = m[5]
         if m[1]:
             corpo = re.sub(r"(?m)^\t+", "", corpo)
+        if not m[2]:
+            # sem aspas no delimitador, o shell expande o corpo: a variável
+            # do ambiente se troca, e o $( ), a crase e a variável sem valor
+            # deixam o corpo sem leitura (None)
+            corpo = None if "`" in corpo or "$(" in corpo else expande(corpo, {})
         corpos.append(corpo)
         return f"<<H{len(corpos) - 1}{m[4]}"
 
@@ -319,15 +397,147 @@ def commits_nas_palavras(ws, corpos, dir_, vars_, escritos):
                                                 dict(vars_do_comando), escritos)
         elif nome == "git":
             yield from commit_do_git(ws[j + 1:fim], corpos, dir_do_comando, vars_do_comando,
-                                     escritos)
+                                     escritos, dir_)
         i = fim
 
 
 REDIRECIONAMENTO = re.compile(r"^\d*(>>?)\|?(.*)$")
 # Comandos que só leem os arquivos que citam: mostrar a mensagem antes do
 # commit (cat $M && git commit -F $M) não muda o que o commit lê.
-SO_LEEM = {"cat", "head", "tail", "wc", "grep", "less", "diff", "file", "stat", "ls"}
+SO_LEEM = {"cat", "head", "tail", "wc", "grep", "less", "diff", "file", "stat", "ls",
+           "cut"}
 GIT_SO_LE = {"add", "show", "diff", "log", "status"}
+# As opções curtas com que o awk, o sed, o sort e o uniq só leem: as que
+# não levam argumento e as que levam (colado, como -F:, ou na palavra
+# seguinte). Qualquer outra, as longas inclusive, conta como possível
+# escrita, porque o hook não as conhece todas: o -i e o --in-place do sed,
+# o -i inplace e o --profile=arquivo do gawk, o -o do sort e as abreviações
+# das longas (sed --in, sort --out=) gravam arquivos. O -f do awk e do sed
+# está aqui só para o argumento dele não contar como operando: o programa
+# num arquivo tira o comando dos leitores (programa_grava).
+LEEM_COM = {"awk": ("", "Ffv"), "gawk": ("", "Ffv"), "sed": ("nErsuz", "efl"),
+            "sort": ("bdfgiMhmnRrsuVcCz", "ktST"), "uniq": ("cdDiuz", "fsw")}
+# O programa do awk que pode gravar um arquivo sem escrever o nome dele
+# (print > FILENAME, ARGV[1], o | para um comando, system), e o getline,
+# por cautela; o > da comparação (length > 72) não se distingue dele, e
+# conta também.
+GRAVA_NO_AWK = re.compile(r"[>|]|\b(?:FILENAME|ARGV|system|getline)\b")
+
+# Em escritos, a lista dos comandos anteriores ao commit, em ordem (ver
+# registra_escritas e conteudo_do_arquivo).
+COMANDOS = object()
+
+
+def operandos(ws, sem_argumento, com_argumento):
+    """Os operandos de ws (o comando sem o nome), com os redirecionamentos
+    e as opções conhecidas tirados; None se há opção que não se conhece."""
+    achados, k, opcoes = [], 0, True
+    while k < len(ws):
+        p = ws[k]
+        k += 1
+        r = REDIRECIONAMENTO.match(p) or REDIRECIONA_A_ENTRADA.match(p)
+        if MARCADOR.match(p):
+            continue
+        if r:
+            if not r.groups()[-1]:
+                k += 1  # o alvo, na palavra seguinte
+            continue
+        if not opcoes or p == "-" or not p.startswith("-"):
+            achados.append(p)
+        elif p == "--":
+            opcoes = False
+        elif p.startswith("--"):
+            return None
+        else:
+            for j, letra in enumerate(p[1:], 1):
+                if letra in com_argumento:
+                    if j == len(p) - 1:
+                        k += 1
+                    break
+                if letra not in sem_argumento:
+                    return None
+    return achados
+
+
+def so_le(ws):
+    """Se o comando ws só lê os arquivos que cita: os de SO_LEEM, o git
+    add, show, diff, log e status logo depois do git sem o --output, e o
+    awk, o gawk, o sed, o sort e o uniq com só as opções de LEEM_COM, o
+    uniq com no máximo um operando, porque o segundo é a saída, e o awk e
+    o gawk sem GRAVA_NO_AWK em nenhum operando. O programa do sed que
+    grava um arquivo (o comando w) o nomeia numa palavra que não é só o
+    nome do arquivo, e conteudo_do_arquivo o pega; o programa num arquivo
+    (-f, --file) não se lê, e o comando conta como escrita de arquivo que
+    não se sabe (programa_grava)."""
+    nome = ws[0].rsplit("/", 1)[-1] if ws else ""
+    if nome in SO_LEEM:
+        return True
+    if nome == "git" and len(ws) > 1 and ws[1] in GIT_SO_LE:
+        # o --output do diff, do log e do show grava o arquivo
+        return not any(len(p.split("=", 1)[0]) > 4 and "--output".startswith(p.split("=", 1)[0])
+                       for p in ws[2:])
+    if nome not in LEEM_COM:
+        return False
+    if any(p.startswith("$") for p in ws[1:]):
+        return False  # a variável sem valor pode ser uma opção que grava
+    resto = operandos(ws[1:], *LEEM_COM[nome])
+    if resto is None or programa_grava(ws):
+        return False
+    if nome in ("awk", "gawk") and any(GRAVA_NO_AWK.search(p) for p in resto):
+        return False
+    return nome != "uniq" or len(resto) <= 1
+
+
+# As longas com que o awk (o gawk) e o sed leem o programa de um arquivo;
+# a abreviação também conta.
+PROGRAMA_EM_ARQUIVO = {"awk": ("--file", "--exec", "--include"), "sed": ("--file",)}
+
+
+def programa_grava(ws):
+    """Se o awk ou o sed de ws lê o programa de um arquivo, que o hook não
+    lê e que pode gravar qualquer arquivo: o -f e o --file, e no awk o -E
+    (--exec) e o -i (--include) de outra biblioteca que não o inplace."""
+    nome = ws[0].rsplit("/", 1)[-1] if ws else ""
+    if nome not in ("awk", "gawk", "sed"):
+        return False
+    tipo = "sed" if nome == "sed" else "awk"
+    for j, p in enumerate(ws[1:], 1):
+        if p == "--":
+            break
+        longa, igual, arg = p.partition("=")
+        opcoes = [o for o in PROGRAMA_EM_ARQUIVO[tipo] if len(longa) > 2 and o.startswith(longa)]
+        if not opcoes:
+            continue
+        if not igual:
+            arg = ws[j + 1] if j + 1 < len(ws) else ""
+        # só o --include do awk tem a biblioteca inplace, que grava os
+        # operandos que nomeia
+        if opcoes != ["--include"] or arg != "inplace":
+            return True
+    curtas = argumentos_das_opcoes(ws[1:], LEEM_COM[nome][1] + ("Ei" if tipo == "awk" else ""))
+    return "f" in curtas or "E" in curtas or any(a != "inplace" for a in curtas.get("i", []))
+
+
+def argumentos_das_opcoes(args, com_argumento):
+    """Os argumentos de cada opção curta de com_argumento em args, por
+    letra, como {"e": ["s/a/b/", "3p"]}, até o --."""
+    achados, k = {}, 0
+    while k < len(args):
+        p = args[k]
+        k += 1
+        if p == "--":
+            break
+        if p == "-" or not p.startswith("-") or p.startswith("--"):
+            continue
+        for j, letra in enumerate(p[1:], 1):
+            if letra in com_argumento:
+                arg = p[j + 1:]
+                if not arg and k < len(args):
+                    arg = args[k]
+                    k += 1
+                achados.setdefault(letra, []).append(arg)
+                break
+    return achados
 
 
 def chave_do_arquivo(palavra, dir_, vars_):
@@ -342,12 +552,13 @@ def chave_do_arquivo(palavra, dir_, vars_):
 
 
 def registra_escritas(ws, corpos, dir_, vars_, escritos):
-    """Guarda em escritos o que o comando ws faz a um arquivo antes do
-    commit: o texto, quando é cat ou tee de um heredoc para ele (cat >
-    $M <<'EOF'); None, quando o grava de outro jeito ou só o cita, e o
-    que está no disco já não é o que o commit vai ler. O comando que só lê
-    (SO_LEEM, e o git add, show, diff, log e status) não muda o arquivo
-    que cita sem redirecionar para ele."""
+    """Acrescenta a escritos[COMANDOS] o comando ws, que roda antes do
+    commit: as palavras dele depois do nome, com as variáveis
+    expandidas; os arquivos que ele grava por redirecionamento ou tee,
+    com o texto quando é cat ou tee de um heredoc (cat > $M <<'EOF') e
+    None quando não; se ele só lê (so_le) e se lê o programa de um
+    arquivo (programa_grava). conteudo_do_arquivo decide, no commit, o
+    que o -F lê."""
     heredoc = None
     alvos = []
     k = 0
@@ -355,7 +566,8 @@ def registra_escritas(ws, corpos, dir_, vars_, escritos):
         m = MARCADOR.match(ws[k])
         r = REDIRECIONAMENTO.match(ws[k])
         if m:
-            heredoc = corpo_do_heredoc(corpos, m)
+            if ws[k].startswith(("<<", "0<<")):
+                heredoc = corpo_do_heredoc(corpos, m)
         elif r:
             alvo = r[2]
             if not alvo and k + 1 < len(ws):
@@ -363,24 +575,124 @@ def registra_escritas(ws, corpos, dir_, vars_, escritos):
                 alvo = ws[k]
             if alvo:
                 alvos.append((alvo, r[1] == ">>"))
+        elif REDIRECIONA_A_ENTRADA.match(ws[k]):
+            e = REDIRECIONA_A_ENTRADA.match(ws[k])
+            if e[1] in ("", "0"):
+                # o < ou o <<< depois do heredoc toma o lugar dele, e o
+                # cat copia o que não se sabe (cat <<'EOF' < outro > msg)
+                heredoc = None
+            if not e[3]:
+                k += 1
         k += 1
     nome = ws[0].rsplit("/", 1)[-1] if ws else ""
     if nome == "tee":
-        alvos += [(a, "-a" in ws) for a in ws[1:] if not a.startswith("-")
+        # o -a, também junto de outras letras (-ia), e o --append abreviado
+        anexa = any(a.startswith("--app") and "--append".startswith(a)
+                    or re.match(r"^-[^-]*a", a) for a in ws[1:])
+        alvos += [(a, anexa) for a in ws[1:] if not a.startswith("-")
                   and not MARCADOR.match(a) and not REDIRECIONAMENTO.match(a)]
-    gravados = set()
+    # o cat que cita um arquivo, ou com opção, não copia só o heredoc
+    copia_o_heredoc = nome == "tee" or nome == "cat" and operandos(ws[1:], "", "") in ([], ["-"])
+    gravados = {}
     for alvo, acrescenta in alvos:
         chave = chave_do_arquivo(alvo, dir_, vars_)
         if chave is not None:
-            gravados.add(chave)
-            conhecido = nome in ("cat", "tee") and heredoc is not None and not acrescenta
-            escritos[chave] = heredoc if conhecido else None
-    if nome in SO_LEEM or (nome == "git" and len(ws) > 1 and ws[1] in GIT_SO_LE):
-        return
-    for palavra in ws[1:]:
-        chave = chave_do_arquivo(palavra, dir_, vars_)
-        if chave is not None and chave not in gravados:
-            escritos[chave] = None
+            conhecido = copia_o_heredoc and heredoc is not None and not acrescenta
+            gravados[chave] = heredoc if conhecido else None
+    palavras = [expande(p, vars_) or p for p in ws[1:] if not MARCADOR.match(p)]
+    # as opções se classificam já expandidas: o OPT=-o de sort "$OPT" msg
+    expandidas = ws[:1] + [expande(p, vars_) or p for p in ws[1:]]
+    escritos.setdefault(COMANDOS, []).append({
+        "palavras": palavras, "dir": dir_, "vars": dict(vars_), "le": so_le(expandidas),
+        "gravados": gravados, "desconhecido": programa_grava(expandidas)})
+
+
+# O que conteudo_do_arquivo devolve quando nenhum comando anterior mexe no
+# arquivo: vale o que está no disco.
+NO_DISCO = object()
+
+
+def mesmo_arquivo(a, b):
+    """Se as chaves a e b podem nomear o mesmo arquivo: iguais, ou uma
+    absoluta que termina na outra, relativa ao cwd do hook, que o parser
+    não sabe (cat msg; git commit -F "$PWD/msg"). Pode ser outro arquivo
+    (/tmp/msg e msg): vale para o leitor, e não para o que grava."""
+    if a is None or b is None or os.path.isabs(a) == os.path.isabs(b):
+        return a == b
+    absoluta, relativa = (a, b) if os.path.isabs(a) else (b, a)
+    return not relativa.startswith("..") and absoluta.endswith("/" + relativa)
+
+
+# O glob e as chaves do shell: o parser não guarda as aspas, e conta
+# também o que estava entre elas.
+GLOB = re.compile(r"[*?[]|\{[^{}]*,[^{}]*\}")
+
+
+def alternativas(palavra):
+    """As palavras em que as chaves de palavra se expandem: d/{m,n}.txt dá
+    d/m.txt e d/n.txt."""
+    m = re.search(r"\{([^{}]*,[^{}]*)\}", palavra)
+    if not m:
+        return [palavra]
+    return [a for parte in m[1].split(",")
+            for a in alternativas(palavra[:m.start()] + parte + palavra[m.end():])]
+
+
+def casa_o_padrao(palavra, chave, reg):
+    """Se o padrão de palavra, no diretório do comando reg, pode nomear o
+    arquivo chave: pelo caminho inteiro quando os dois são relativos ou os
+    dois absolutos, e só pelo nome quando não."""
+    for alternativa in alternativas(palavra):
+        k = chave_do_arquivo(alternativa, reg["dir"], reg["vars"])
+        if k is None:
+            return True  # um $ que não se resolve pode ser qualquer coisa
+        if os.path.isabs(k) == os.path.isabs(chave):
+            if fnmatch.fnmatchcase(chave, k):
+                return True
+        elif fnmatch.fnmatchcase(os.path.basename(chave), os.path.basename(k)):
+            return True
+    return False
+
+
+def conteudo_do_arquivo(chave, escritos):
+    """O que o commit lê do arquivo chave depois dos comandos
+    anteriores, na ordem deles: o texto do último cat ou tee de um
+    heredoc para ele, pelo mesmo caminho; None quando um comando o grava
+    de outro jeito ou por outro caminho que só termina no dele, lê um
+    programa de arquivo (programa_grava), tem uma palavra com o nome
+    dele que não é o próprio arquivo citado por um leitor (so_le) nem o
+    alvo de um redirecionamento de saída, como o -omsg do sort, o of=msg
+    do dd, o 'w msg' do sed e o print > "msg" do awk, ou, sem ser leitor,
+    um padrão ou uma variável sem valor que pode nomeá-lo; NO_DISCO
+    quando nenhum mexe nele."""
+    nome = os.path.basename(chave)
+    estado = NO_DISCO
+    for reg in escritos.get(COMANDOS, []):
+        if reg["desconhecido"]:
+            estado = None
+            continue
+        for gravado, texto in reg["gravados"].items():
+            if gravado == chave:
+                estado = texto
+            elif mesmo_arquivo(gravado, chave):
+                # só o fim do caminho casa: pode ser outro arquivo (/tmp/msg)
+                estado = None
+        for p in reg["palavras"]:
+            if nome not in p and not GLOB.search(p) and "$" not in p:
+                continue
+            r = REDIRECIONAMENTO.match(p)
+            if nome not in p:
+                # o padrão (d/*.txt, d/{m,n}.txt) ou a variável sem valor
+                # (d/$f.txt) que pode nomear o arquivo
+                if not reg["le"] and casa_o_padrao(r[2] if r else p, chave, reg):
+                    estado = None
+                continue
+            k = chave_do_arquivo(r[2] if r else p, reg["dir"], reg["vars"])
+            if mesmo_arquivo(k, chave) and (reg["le"] or any(
+                    mesmo_arquivo(k, g) for g in reg["gravados"])):
+                continue
+            estado = None
+    return estado
 
 
 def pula_prefixos(ws, j):
@@ -478,12 +790,17 @@ def indice_para_comparar(vars_, dir_):
     return os.path.normpath(os.path.join(dir_, indice)) if indice and dir_ else indice
 
 
-def commit_do_git(args, corpos, dir_, vars_, escritos):
-    """O commit de git args, se o subcomando é commit, ou merge com a
-    mensagem no comando (-m, -F), que cria o commit da mesclagem; o git add só
+def commit_do_git(args, corpos, dir_, vars_, escritos, dir_do_shell=None):
+    """O commit de git args, se o subcomando é commit, merge ou
+    cherry-pick; só o commit e o merge com a mensagem no comando (-m, -F)
+    criam o commit ('cria_commit'), e o merge e o cherry-pick levam os
+    ramos e as revisões em 'mesclados', para o fixup!; o git add só
     fica anotado em escritos para o commit seguinte. O --git-dir, o
     --work-tree e o GIT_DIR apontam o commit para um repositório que o
-    diretório não diz, e o deixam com 'dir' desconhecido."""
+    diretório não diz, e o deixam com 'dir' desconhecido. O arquivo do <,
+    que o shell abre antes do git -C e do env -C, se resolve em
+    dir_do_shell (o próprio dir_, se não vem)."""
+    dir_do_shell = dir_ if dir_do_shell is None else dir_do_shell
     if "GIT_DIR" in vars_ or "GIT_WORK_TREE" in vars_:
         dir_ = None
     k = 0
@@ -516,7 +833,7 @@ def commit_do_git(args, corpos, dir_, vars_, escritos):
                 (indice, p) for p in adicionados(args[k + 1:], dir_, vars_))
         return
     if k < len(args) and args[k] in ("commit", "merge"):
-        c = opcoes_do_commit(args[k + 1:], corpos, vars_)
+        c = opcoes_do_commit(args[k + 1:], corpos, vars_, args[k])
         c["mesclados"], c["ramos"], c["cria_commit"] = [], [], True
         c["indice"] = vars_.get("GIT_INDEX_FILE", "")
         indice = indice_para_comparar(vars_, dir_)
@@ -524,19 +841,22 @@ def commit_do_git(args, corpos, dir_, vars_, escritos):
         c["confere_tabela"] = args[k] == "commit" and c["indice"] is not None
         c["caminhos"] = [p and expande(p, vars_) for p in c["caminhos"]]
         if args[k] == "merge":
-            c["ramos"] = [r for r in (expande(r, vars_) for r in alvos(args[k + 1:]))
+            c["ramos"] = [r for r in (expande(r, vars_) for r in alvos(args[k + 1:], "merge"))
                           if r is not None]
             c["mesclados"] = [(f"o ramo {r}", [f"HEAD..{r}"]) for r in c["ramos"]]
-            c["cria_commit"] = bool(c["mensagens"] or c["arquivo"])
+            c["cria_commit"] = bool(c["mensagens"]) or c["arquivo"] is not None
             c["fixup"] = False  # o --squash do merge não prepara rebase
-        c["dir"] = dir_
+        c["dir"] = c["dir_do_arquivo"] = dir_
+        if c["entrada"] is not None:
+            # o -F - < msg lê o msg que o shell abre, no diretório dele
+            c["arquivo"], c["dir_do_arquivo"] = c["entrada"], dir_do_shell
         if c["arquivo"] and c["arquivo"] not in ENTRADA_PADRAO:
-            # sem valor conhecido, o $ fica, e a mensagem não se lê; o
-            # commit segue no repositório e na exigência da skill
-            c["arquivo"] = expande(c["arquivo"], vars_) or c["arquivo"]
-            chave = chave_do_arquivo(c["arquivo"], dir_, vars_)
-            if chave in escritos:
-                c["arquivo"], c["heredoc"] = "-", escritos[chave]
+            # o -F e o < saem expandidos de opcoes_do_commit; sem valor
+            # conhecido, o $ fica, e a mensagem não se lê
+            chave = chave_do_arquivo(c["arquivo"], c["dir_do_arquivo"], vars_)
+            conteudo = NO_DISCO if chave is None else conteudo_do_arquivo(chave, escritos)
+            if conteudo is not NO_DISCO:
+                c["arquivo"], c["heredoc"] = "-", conteudo
         yield c
 
 
@@ -546,17 +866,27 @@ ALVO_COM_ARGUMENTO = {"-m", "-F", "-s", "-X", "--message", "--file", "--strategy
                       "--strategy-option", "--into-name", "--cleanup", "--mainline"}
 
 
-def alvos(args):
+def alvos(args, sub=None):
     """O que um git merge ou um git cherry-pick leva: as palavras que não
     são opção, argumento de opção nem redirecionamento (os ramos do merge,
-    as revisões do cherry-pick, com o ^ das exclusões)."""
+    as revisões do cherry-pick, com o ^ das exclusões). Com sub, as
+    longas abreviadas se resolvem (longa_inteira): --mes x ramo; sem ele,
+    o -s é o --signoff do cherry-pick, que não leva argumento."""
     achados, j = [], 0
     while j < len(args):
         p = args[j]
         j += 1
-        if p in ALVO_COM_ARGUMENTO:
+        if p == "-s" and sub is None:
+            continue  # no cherry-pick, o -s é o --signoff, sem argumento
+        if p in ALVO_COM_ARGUMENTO or (sub and p.startswith("--")
+                                       and longa_inteira(p, sub) in ALVO_COM_ARGUMENTO):
             j += 1
-        elif not p.startswith("-") and not MARCADOR.match(p) and not REDIRECIONAMENTO.match(p):
+        elif MARCADOR.match(p):
+            continue
+        elif REDIRECIONA_A_ENTRADA.match(p) or REDIRECIONAMENTO.match(p):
+            if not (REDIRECIONA_A_ENTRADA.match(p) or REDIRECIONAMENTO.match(p)).groups()[-1]:
+                j += 1  # o alvo do <, do <<< ou do >, na palavra seguinte
+        elif not p.startswith("-"):
             achados.append(p)
     return achados
 
@@ -566,21 +896,33 @@ SELECAO_DO_COMMIT = {"a": "todos", "--all": "todos", "i": "inclui", "--include":
                      "o": "so", "--only": "so"}
 
 
-def opcoes_do_commit(args, corpos, vars_):
+# A entrada padrão redirecionada: < arquivo, <<< texto, com o descritor 0
+# opcional (0< msg); o alvo pode vir colado ou na palavra seguinte.
+REDIRECIONA_A_ENTRADA = re.compile(r"^(\d*)(<<<|<)(.*)$")
+
+
+def opcoes_do_commit(args, corpos, vars_, sub="commit"):
     """As opções que decidem a mensagem e o que entra no commit, lidas das
-    palavras depois de commit; o marcador de heredoc conta também depois do
-    --. O -m que cita variável sai expandido, ou None se ela não se resolve;
-    o corpo do heredoc em "$(cat <<'EOF' ...)" é literal."""
+    palavras depois de commit (ou de merge, em sub), com as longas
+    abreviadas resolvidas (longa_inteira). O -m que cita variável sai
+    expandido, ou None se ela não se resolve; o corpo do heredoc em
+    "$(cat <<'EOF' ...)" é literal. O -F - (ou /dev/stdin) lê a última
+    entrada padrão do comando, como o bash: o heredoc (o marcador conta
+    também depois do --), o texto do <<< ou o arquivo do <, que fica em
+    'entrada' para commit_do_git o resolver no diretório do shell."""
     c = {"mensagens": [], "arquivo": None, "heredoc": None,
          "reusa": False, "fixup": False, "caminhos": [], "todos": False,
-         "inclui": False, "so": False}
+         "inclui": False, "so": False, "entrada": None}
 
     def opcao(nome, arg):
         if nome in ("m", "--message"):
             m = CAT_HEREDOC.match(arg)
-            c["mensagens"].append(corpo_do_heredoc(corpos, m) if m else expande(arg, vars_))
+            # a crase no -m roda um comando, como o $( )
+            c["mensagens"].append(corpo_do_heredoc(corpos, m) if m
+                                  else None if "`" in arg else expande(arg, vars_))
         elif nome in ("F", "--file"):
-            c["arquivo"] = arg
+            # expandido já aqui: o M=- de git commit -F "$M" < msg é o -F -
+            c["arquivo"] = expande(arg, vars_) or arg
         elif nome in ("C", "c", "--reuse-message", "--reedit-message"):
             c["reusa"] = True
         elif nome in ("--fixup", "--squash"):
@@ -589,25 +931,33 @@ def opcoes_do_commit(args, corpos, vars_):
             c["caminhos"].append(None)  # a lista fica num arquivo, que não se lê aqui
 
     caminhos = False
+    entrada = None
     j = 0
     while j < len(args):
         p = args[j]
         j += 1
         m = MARCADOR.match(p)
         r = REDIRECIONAMENTO.match(p)
+        e = REDIRECIONA_A_ENTRADA.match(p)
         if m:
-            if c["arquivo"] in ENTRADA_PADRAO:
-                c["heredoc"] = corpo_do_heredoc(corpos, m)
-        elif r or p.startswith("<"):
-            # o alvo do redirecionamento, na palavra seguinte, não é caminho
-            if p in ("<", "<<<") or (r and not r[2]):
+            if p.startswith(("<<", "0<<")):  # o 3<<EOF não é a entrada padrão
+                entrada = ("heredoc", corpo_do_heredoc(corpos, m))
+        elif r or e:
+            # o alvo do redirecionamento, na palavra seguinte, não é caminho;
+            # o da entrada padrão (< msg, <<< texto) é o que o -F - lê
+            alvo = (r or e).groups()[-1]
+            if not alvo:
+                alvo = args[j] if j < len(args) else ""
                 j += 1
+            if e and e[1] in ("", "0"):
+                entrada = ("texto" if e[2] == "<<<" else "arquivo", alvo)
         elif caminhos:
             c["caminhos"].append(p)
         elif p == "--":
             caminhos = True
         elif p.startswith("--"):
             nome, igual, arg = p.partition("=")
+            nome = longa_inteira(nome, sub)
             if nome == "--no-edit":
                 c["reusa"] = True
             if nome in SELECAO_DO_COMMIT:
@@ -626,12 +976,24 @@ def opcoes_do_commit(args, corpos, vars_):
                         j += 1
                     opcao(letra, arg)
                     break
-                if letra in "uS":
+                if letra in "uS" or sub == "merge" and letra in "sX":
+                    # o -sort do merge é o -s ort, e não o -t de outra coisa
+                    if sub == "merge" and letra in "sX" and not p[k + 1:]:
+                        j += 1
                     break
                 if letra in SELECAO_DO_COMMIT:
                     c[SELECAO_DO_COMMIT[letra]] = True
         else:
             c["caminhos"].append(p)
+    if c["arquivo"] in ENTRADA_PADRAO and entrada:
+        tipo, alvo = entrada
+        if tipo == "heredoc":
+            c["heredoc"] = alvo
+        elif tipo == "texto":
+            texto = expande(alvo, vars_)
+            c["heredoc"] = None if texto is None else texto + "\n"
+        elif alvo:
+            c["entrada"] = expande(alvo, vars_) or alvo
     return c
 
 
@@ -652,9 +1014,10 @@ def mensagem(c, cwd):
         if arquivo is None:
             return None
         if not arquivo.is_absolute():
-            if c["dir"] is None:
+            dir_ = c.get("dir_do_arquivo", c["dir"])
+            if dir_ is None:
                 return None
-            arquivo = Path(cwd, c["dir"], arquivo)
+            arquivo = Path(cwd, dir_, arquivo)
         try:
             return arquivo.read_text(encoding="utf-8")
         except (OSError, UnicodeDecodeError):
@@ -1339,6 +1702,17 @@ def neste_repositorio(c, cwd):
     return comum is not None and comum == git_comum(REPOSITORIO)
 
 
+ILEGIVEL = ("a mensagem não se lê do comando (variável, $( ) ou crase que o "
+            "hook não resolve, também num heredoc sem aspas no delimitador, -F "
+            "vazio, -F - sem heredoc, < nem <<<, arquivo do -F que não existe, "
+            "que não é UTF-8 ou que um comando anterior grava ou cita sem só o "
+            "ler, awk ou sed anterior que lê o programa de um arquivo, com -f "
+            "ou --file, ou, no awk, -E ou -i), e as regras dela ficariam sem "
+            "conferência: grave a mensagem num arquivo UTF-8 e rode o git "
+            "commit -F <arquivo> num comando próprio, ou passe-a por heredoc "
+            "com o delimitador entre aspas (-F - <<'EOF')")
+
+
 def conferir(dados):
     """A razão da recusa, ou None se o comando passa."""
     # o bd tem PRAZO_DO_BD desde aqui, para todos os commits do comando
@@ -1379,6 +1753,8 @@ def conferir(dados):
                              "condensa um ramo antes do merge; faça o conserto "
                              "num ramo próprio")
         texto = mensagem(c, cwd)
+        if texto is None and (c["mensagens"] or c["arquivo"] is not None):
+            problemas.append(ILEGIVEL)
         if texto is not None:
             problemas += problemas_da_mensagem(texto)
             # na mesclagem, a mensagem cita o que veio pelo ramo mesclado e o

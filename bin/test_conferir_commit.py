@@ -735,14 +735,121 @@ class Mensagem(Base):
             with self.subTest(mostra=mostra):
                 cmd = f"cat > msg <<'EOF'\nfix: novo.\nEOF\n{mostra} && git commit -F msg"
                 self.assertIn("prefixo", self.conferir(cmd))
-        # gravado de outro jeito, ou acrescentado: não se sabe o que fica
+        # o leitor cita o mesmo arquivo por outro caminho
+        Path(self.dir.name, "msg").write_text("fix: x\n", encoding="utf-8")
+        self.assertIn("prefixo", self.conferir(f"cat msg; git commit -F {self.dir.name}/msg"))
+        # o heredoc grava o msg por um caminho e o -F o lê pelo outro: o
+        # parser não sabe o diretório do shell, e o disco não vale
+        for grava, le in [(f"{self.dir.name}/msg", "msg"), ("msg", f"{self.dir.name}/msg")]:
+            with self.subTest(grava=grava):
+                cmd = f"cat > \"{grava}\" <<'EOF'\n{BOA}EOF\ngit commit -F \"{le}\""
+                self.assertNotIn("prefixo", self.conferir(cmd) or "")
+        # o tee que acrescenta não grava só o heredoc
+        for tee in ["tee -a", "tee -ia", "tee --append", "tee --app"]:
+            with self.subTest(tee=tee):
+                r = self.conferir(f"{tee} msg <<'EOF'\nfix: x\nEOF\ngit commit -F msg")
+                self.assertNotIn("prefixo", r or "")
+        # o heredoc de outro diretório, que só termina no mesmo caminho
+        r = self.conferir("cat > /outro/msg <<'EOF'\nfix: x\nEOF\ngit commit -F msg")
+        self.assertNotIn("prefixo", r or "")
+        # o padrão e a variável sem valor que podem nomear o arquivo
+        Path(self.dir.name, "d").mkdir()
+        Path(self.dir.name, "d", "m.txt").write_text("fix: x\n", encoding="utf-8")
+        for cmd in ["sed -i s/a/b/ d/*.txt; git commit -F d/m.txt",
+                    "cp x d/{m,n}.txt; git commit -F d/m.txt",
+                    "cp x d/m.tx?; git commit -F d/m.txt",
+                    "cp x \"d/$NAO_HA_F.txt\"; git commit -F d/m.txt"]:
+            with self.subTest(cmd=cmd):
+                self.assertNotIn("prefixo", self.conferir(cmd) or "")
+        for cmd in ["ls d/*.txt; git commit -F d/m.txt",
+                    "rm -f outra/*.bak; git commit -F d/m.txt"]:
+            with self.subTest(cmd=cmd):
+                self.assertIn("prefixo", self.conferir(cmd))
+        # o cat que cita um arquivo o copia, e não o heredoc; o git diff
+        # --output grava; o programa do awk e do sed num arquivo, pela longa
+        # ou pelo -E e o -i do gawk, pode gravar o msg sem nomeá-lo
+        Path(self.dir.name, "outro").write_text(BOA, encoding="utf-8")
+        for cmd in ["cat outro > msg <<'EOF'\nfix: x\nEOF\ngit commit -F msg",
+                    "cat -n > msg <<'EOF'\nfix: x\nEOF\ngit commit -F msg",
+                    "git diff --output msg; git commit -F msg",
+                    "git log --outp=msg; git commit -F msg",
+                    "sed --file=p.sed outro; git commit -F msg",
+                    "sed --fi p.sed outro; git commit -F msg",
+                    "awk --file=p.awk outro; git commit -F msg",
+                    "gawk -E p.awk outro; git commit -F msg",
+                    "gawk -i lib.awk 'x' outro; git commit -F msg",
+                    "awk --include=inplace -f p.awk outro; git commit -F msg",
+                    "sed --file=inplace outro; git commit -F msg",
+                    # a opção que vem de variável, e o < que toma o lugar do
+                    # heredoc
+                    "OPT=-o; sort \"$OPT\" msg outro; git commit -F msg",
+                    f"sort \"${NAO_HA}\" msg outro; git commit -F msg",
+                    "cat <<'EOF' < outro > msg\nfix: x\nEOF\ngit commit -F msg"]:
+            with self.subTest(cmd=cmd):
+                Path(self.dir.name, "msg").write_text("fix: x\n", encoding="utf-8")
+                self.assertNotIn("prefixo", self.conferir(cmd) or "")
+        self.assertIn("prefixo", self.conferir("cat - > msg <<'EOF'\nfix: x\nEOF\ngit commit -F msg"))
+        self.assertIn("prefixo", self.conferir("cat < outro <<'EOF' > msg\nfix: x\nEOF\ngit commit -F msg"))
+        self.assertIn("prefixo", self.conferir("git log --oneline msg; git commit -F msg"))
+        # o awk sem escrita no programa, o sed sem -i, o sort sem -o, o uniq
+        # de um arquivo e o cut que conferem a mensagem também só leem
+        longa = BOA.replace("Conferido com", "a" * 40 + " " + "b" * 45 + "\n\nConferido com")
+        Path(self.dir.name, "msg").write_text(longa, encoding="utf-8")
+        for le in ["awk '{print length}' msg", "sed -n '3p' msg",
+                   "sed -e 's/i/x/' msg", "sort msg", "sort -u msg", "uniq msg",
+                   "uniq -f 1 msg", "uniq msg > /dev/null", "cut -c1-72 msg",
+                   # o argumento da opção não é outra opção
+                   "gawk -Fi '{print}' msg", "sed '-es/i/x/' msg", "sort -to msg",
+                   "uniq -cf 1 msg", "uniq < msg", "sed -n '/error/p' msg",
+                   "awk -v n=3 'NR==n' msg", "sed -n -e '1p' -e '3p' msg",
+                   "awk 'NF' msg", "sort -m msg"]:
+            with self.subTest(le=le):
+                self.assertIn("colunas", self.conferir(f"{le}; git commit -F msg"))
+        # gravado de outro jeito, ou acrescentado: não se sabe o que fica, e
+        # o commit se recusa, em vez de passar sem a conferência
         for cmd in ["printf 'fix: x' > msg && git commit -F msg",
                     "cat >> msg <<'EOF'\nmais\nEOF\ngit commit -F msg",
                     "cp outro msg && git commit -F msg",
+                    "sed -i 's/x/y/' msg && git commit -F msg",
+                    # o nome numa palavra que não é o arquivo citado por um leitor
+                    "dd if=outro of=msg && git commit -F msg",
+                    "awk '{print > \"msg\"}' outro && git commit -F msg",
+                    "sed -n 'w msg' outro && git commit -F msg",
+                    "sed -E 's/x/y/w msg' outro && git commit -F msg",
+                    "sed -n '1wmsg' outro && git commit -F msg",
+                    "sed -n '1~2w msg' outro && git commit -F msg",
+                    "sort -omsg outro && git commit -F msg",
+                    "uniq outro>msg && git commit -F msg",
+                    "echo 'veja msg' && git commit -F msg",
+                    # vale a ordem: a escrita depois do heredoc
+                    "cat > msg <<'EOF'\nfix: x\nEOF\nsed -n 'w msg' outro; git commit -F msg",
+                    # o leitor com opção que grava, ou com dois operandos
+                    "sed -ni '1p' msg && git commit -F msg",
+                    "sed --in-place=.bak 's/x/y/' msg && git commit -F msg",
+                    "awk -i inplace '{print}' msg && git commit -F msg",
+                    "sort -o msg msg && git commit -F msg",
+                    "sort --output=msg msg && git commit -F msg",
+                    "uniq outro msg && git commit -F msg",
+                    "uniq -f 1 outro msg && git commit -F msg",
+                    "uniq - msg && git commit -F msg",
+                    "sed -n '2w msg' msg && git commit -F msg",
+                    # a opção longa abreviada, ou que o hook não conhece
+                    "sed --in=.bak 's/x/y/' msg && git commit -F msg",
+                    "sort --out=msg msg && git commit -F msg",
+                    "awk --incl=inplace '{print}' msg && git commit -F msg",
+                    "gawk --profile=msg '{print}' outro && git commit -F msg",
+                    # o programa do awk que pode gravar sem nomear o arquivo,
+                    # com o > da comparação do caso de 2026-11-27, e o programa
+                    # lido de um arquivo
+                    "awk '{print > FILENAME}' msg && git commit -F msg",
+                    "awk '{print > ARGV[1]}' msg && git commit -F msg",
+                    "awk '{print | \"tee x\"}' msg && git commit -F msg",
+                    "awk 'length > 72 {print NR\": \"length}' msg && git commit -F msg",
+                    "awk -f prog.awk outro && git commit -F msg",
                     "git log -1 --format=%B HEAD > msg; git commit -F msg"]:
             with self.subTest(cmd=cmd):
-                Path(self.dir.name, "msg").write_text("fix: antigo.\n", encoding="utf-8")
-                self.assertIsNone(self.conferir(cmd))
+                Path(self.dir.name, "msg").write_text(BOA, encoding="utf-8")
+                self.assertIn("não se lê", self.conferir(cmd))
 
     def test_cd_antes_do_F(self):
         Path(self.dir.name, "sub").mkdir()
@@ -750,32 +857,61 @@ class Mensagem(Base):
         self.assertIn("prefixo", self.conferir("cd sub && git commit -F msg"))
         self.assertIn("prefixo", self.conferir("git -C sub commit -F msg"))
         self.assertIsNone(self.conferir(f"cd \"${NAO_HA}\" && git commit -F msg"))
-        self.assertIsNone(self.conferir(f"git commit -F ${NAO_HA}/msg"))
-        self.assertIsNone(self.conferir(f"git commit -F /x/${NAO_HA}/msg"))
+        self.assertIn("não se lê", self.conferir(f"git commit -F ${NAO_HA}/msg"))
+        self.assertIn("não se lê", self.conferir(f"git commit -F /x/${NAO_HA}/msg"))
 
     def test_cd_e_variavel_que_nao_se_resolvem(self):
         # o msg do cwd não é o do commit, que roda noutro diretório
         Path(self.dir.name, "msg").write_text("fix: algo\n", encoding="utf-8")
         for cmd in ["W=$(mktemp -d) && cd \"$W\" && git commit -F msg",
-                    "S=$(pwd)/x && git commit -F $S/../msg",
                     "cd ~nao-existe-usuario && git commit -F msg",
-                    "git commit -F ~nao-existe-usuario/msg",
                     "(cd sub && true); cd outro && git commit -F msg"]:
             with self.subTest(cmd=cmd):
                 self.assertIsNone(self.conferir(cmd))
+        # no diretório deste repositório, o -F que não se resolve se recusa
+        for cmd in ["S=$(pwd)/x && git commit -F $S/../msg",
+                    "git commit -F ~nao-existe-usuario/msg",
+                    "git commit -F nao-existe", "git commit -F ''"]:
+            with self.subTest(cmd=cmd):
+                self.assertIn("não se lê", self.conferir(cmd))
 
     def test_subshell_nao_vaza(self):
         Path(self.dir.name, "msg").write_text("fix: algo\n", encoding="utf-8")
         self.assertIn("prefixo", self.conferir("(cd sub && true); git commit -F msg"))
         self.assertIn("prefixo", self.conferir("S=.; (S=sub); git commit -F $S/msg"))
 
+    def test_opcao_longa_abreviada(self):
+        # o git aceita a abreviação que não é ambígua
+        self.assertIn("prefixo", self.conferir("git commit --mes 'fix: x'"))
+        self.assertIn("prefixo", self.conferir("git commit --mess='fix: x'"))
+        self.assertIn("não se lê", self.conferir(f'git commit --mes "${NAO_HA}"'))
+        # o argumento da longa abreviada não é ramo do merge
+        c, = cc.commits("git merge --mes 'Mescla o ramo x: y' x")
+        self.assertEqual(c["ramos"], ["x"])
+
     def test_m_com_variavel(self):
         for cmd in ['git commit -m "$MSG_NAO_HA"',
                     'git commit -m "$(cat msg)"',
                     "git commit -m \"$(printf 'Corrige x\\n\\nPorque')\""]:
             with self.subTest(cmd=cmd):
-                self.assertIsNone(self.conferir(cmd))
+                self.assertIn("não se lê", self.conferir(cmd))
+        # o merge com -m cria o commit, ou deixa a mensagem que o git commit
+        # seguinte usa (--no-commit)
+        for cmd in [f'git merge -m "${NAO_HA}" ramo', f'git merge --no-commit -m "${NAO_HA}" ramo',
+                    "git merge -F '' ramo", f'git merge -sort -m "${NAO_HA}" ramo',
+                    f'git merge -X ours -m "${NAO_HA}" ramo',
+                    f'git merge -Xours -m "${NAO_HA}" ramo',
+                    # a crase roda um comando, e o heredoc sem aspas se expande
+                    'git commit -m "Corrige `cat msg`" -m "Corpo do commit."',
+                    f"git commit -F - <<EOF\n{BOA}${NAO_HA}\nEOF\n",
+                    f"git commit -F - <<EOF\n{BOA}$(cat msg)\nEOF\n"]:
+            with self.subTest(cmd=cmd):
+                self.assertIn("não se lê", self.conferir(cmd))
         self.assertIn("prefixo", self.conferir("M='fix: x' && git commit -m \"$M\""))
+        self.assertIsNone(self.conferir(f"git commit -F - <<EOF\n{BOA}EOF\n"))
+        # o -s do cherry-pick é o --signoff, e a revisão depois dele conta
+        c, = cc.commits("git cherry-pick -s abc1234")
+        self.assertEqual(c["mesclados"], [("o commit abc1234", ["-1", "abc1234"])])
         # o corpo do heredoc em $(cat <<'EOF') é literal, com $ e tudo
         msg = BOA.replace("Conferido com", "Roda com -F $S/msg.\n\nConferido com")
         self.assertIsNone(self.conferir(f'git commit -m "$(cat <<\'EOF\'\n{msg}EOF\n)"'))
@@ -783,8 +919,46 @@ class Mensagem(Base):
     def test_dev_stdin_e_delimitador_com_hifen(self):
         self.assertIsNone(self.conferir(f"git commit -F /dev/stdin <<'EOF'\n{BOA}EOF\n"))
         self.assertIn("prefixo", self.conferir("git commit -F /dev/stdin <<'EOF'\nfix: x\nEOF\n"))
+        # o -F - lê também o arquivo do < e o texto do <<<
+        Path(self.dir.name, "msg").write_text(BOA, encoding="utf-8")
+        self.assertIsNone(self.conferir("git commit -F - < msg"))
+        self.assertIsNone(self.conferir("git commit -F - <msg -- x"))
+        Path(self.dir.name, "msg").write_text("fix: x\n", encoding="utf-8")
+        for cmd in ["git commit -F - < msg", "git commit -F - <<< 'fix: x'",
+                    "M='fix: x' && git commit -F - <<< \"$M\"",
+                    "M=-; git commit -F \"$M\" < msg",
+                    "git commit -F - 0<<'EOF'\nfix: x\nEOF\n"]:
+            with self.subTest(cmd=cmd):
+                self.assertIn("prefixo", self.conferir(cmd))
+        # o shell abre o < no diretório dele, antes do -C; o 0< é o mesmo; vale
+        # a última entrada do comando
+        Path(self.dir.name, "sub").mkdir()
+        Path(self.dir.name, "sub", "msg").write_text(BOA, encoding="utf-8")
+        for cmd in ["git -C sub commit -F - < msg", "git commit -F - 0< msg",
+                    "git commit -F - 0<msg", f"git commit -F - <<'EOF' < msg\n{BOA}EOF\n",
+                    "git commit -F - < sub/msg <<< 'fix: x'"]:
+            with self.subTest(cmd=cmd):
+                self.assertIn("prefixo", self.conferir(cmd))
+        self.assertIsNone(self.conferir("git commit -F - < sub/msg"))
+        self.assertIn("não se lê", self.conferir("echo x | git commit -F -"))
+        # o heredoc do descritor 3 não é a entrada padrão
+        self.assertIn("não se lê", self.conferir("git commit -F - 3<<'EOF'\nfix: x\nEOF\n"))
+        self.assertIn("não se lê", self.conferir(f"git commit -F - <<< \"${NAO_HA}\""))
         cmd = "bd create x --body-file - <<'FIM-CORPO'\ngit commit -m 'fix: x'\nFIM-CORPO\n"
         self.assertIsNone(self.conferir(cmd))
+
+    def test_descritor_do_heredoc_e_entrada_no_merge(self):
+        # o cat 0<<EOF > msg grava o heredoc; o 3<<EOF não é a entrada do cat
+        Path(self.dir.name, "msg").write_text(BOA, encoding="utf-8")
+        self.assertIn("prefixo", self.conferir("cat 0<<'EOF' > msg\nfix: x\nEOF\ngit commit -F msg"))
+        r = self.conferir("cat 3<<'EOF' > msg\nfix: x\nEOF\ngit commit -F msg")
+        self.assertNotIn("prefixo", r or "")
+        # o < e o <<< do merge, e os alvos deles, não são ramos
+        for cmd in ["git merge -F - < msg ramo", "git merge -F - <msg ramo",
+                    "git merge -F - <<< 'x' ramo", "git merge -F msg ramo > saida 2>&1"]:
+            with self.subTest(cmd=cmd):
+                c, = cc.commits(cmd)
+                self.assertEqual(c["ramos"], ["ramo"])
 
     def test_corpo_de_uma_linha_com_dois_pontos(self):
         self.assertIsNone(self.conferir(
@@ -801,8 +975,8 @@ class Mensagem(Base):
                 self.assertIn("prefixo", self.conferir(cmd))
 
     def test_marcador_sem_heredoc_nao_quebra(self):
-        self.assertIsNone(self.conferir("git commit -F - <<H3"))
-        self.assertIsNone(self.conferir("git commit -m '$(cat <<H7)'"))
+        self.assertIn("não se lê", self.conferir("git commit -F - <<H3"))
+        self.assertIn("não se lê", self.conferir("git commit -m '$(cat <<H7)'"))
 
     def test_fixup_so_fora_do_ramo_principal(self):
         for principal in ["main", "master"]:
