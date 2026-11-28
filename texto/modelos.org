@@ -225,7 +225,7 @@ trabalhos relacionados.
   dificultar a compreensão, pela execução oculta das funções que dependem do
   estado [[cite:grolaux2026][p. 13-14]].
 
-  #+CAPTION: O /callback hell/: três chamadas ao jQuery.ajax aninhadas.
+  #+CAPTION: O /callback hell/: uma chamada ao jQuery.ajax com outras duas aninhadas, uma em cada ramo do /if/else/.
   #+NAME: code:callbacks-aninhados
   #+ATTR_LATEX: :fonte "\textcite[p.~9]{grolaux2026}."
   #+INCLUDE: "codigo/callbacks-aninhados.js" src javascript :trecho "listagem"
