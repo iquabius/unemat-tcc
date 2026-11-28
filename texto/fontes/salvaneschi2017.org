@@ -3,8 +3,11 @@
 
 * [[file:../modelos.org::Nas bibliotecas de \[\[gls:pr\]\], as duas][modelos: Nas bibliotecas de PR, as duas]], p. 1126 (o Rx e o Bacon.js)
 - Frase: “O Rx e o Bacon.js oferecem fluxos de eventos, que representam
-  valores que chegam em instantes discretos (Salvaneschi et al., 2017,
-  p. 1126).”
+  valores que chegam em instantes discretos, e não procuram modelar
+  valores que variam de forma contínua (Salvaneschi et al., 2017,
+  p. 1126).” A
+  segunda oração entrou em 2026-11-28, com o parágrafo do tempo contínuo
+  e do discreto.
 - Trecho: “In FRP, programs consist of a pure composition of
   time-changing values: event streams (i.e., discrete time-changing
   values) and behaviors (i.e., continuous time-changing values).”; “Rx
@@ -19,7 +22,7 @@
   contínuo não quer dizer que não tenham o /behavior/: Lima (2024, p. 71)
   dá a =Property= do Bacon.js e o =BehaviorSubject= do RxJS, na frase
   seguinte.
-- Conferido: 2026-11-27.
+- Conferido: 2026-11-27; a segunda oração, em 2026-11-28.
 * [[file:../modelos.org::Nas bibliotecas de \[\[gls:pr\]\], as duas][modelos: Nas bibliotecas de PR, as duas]], p. 1126 (signal e fluxo de eventos)
 - Frase: “O /signal/ é uma abstração para escrever, de forma
   declarativa, as dependências funcionais entre valores (Salvaneschi et

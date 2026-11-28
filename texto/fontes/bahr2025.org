@@ -22,8 +22,10 @@
   0021).
 - Conferido: 2026-10-31.
 * [[file:../modelos.org::Nas bibliotecas de \[\[gls:pr\]\], as duas][modelos: Nas bibliotecas de PR, as duas]], p. 1 (o /behavior/ também se chama /signal/)
-- Frase: “O /behavior/ também se chama /signal/ (Bahr, 2025, p. 1), como no
-  Scala.React (Bainomugisha et al., 2013, p. 52:21).”
+- Frase: “O /behavior/ também se chama /signal/ (Bahr, 2025, p. 1; Zimmerle;
+  Gama, 2025, p. 1509).” Até 2026-11-28, “(Bahr, 2025, p. 1), como no
+  Scala.React (Bainomugisha et al., 2013, p. 52:21)”; o exemplo passou ao
+  Solid e ao Angular, na frase seguinte (p. 25).
 - Trecho: “The central abstraction employed by FRP to model the
   interaction with the environment is the notion of a signal [Courtney and
   Elliott 2001] (or behaviour [Elliott and Hudak 1997]), which represents a
@@ -38,4 +40,22 @@
   Bahr (2022), no Journal of Functional Programming, “time-varying values
   (called behaviours or signals)”, segundo o Codex; nenhuma das duas está
   no refs.bib, e a de 2022 não está no acervo.
+- Conferido: 2026-11-28.
+* [[file:../modelos.org::Nas bibliotecas de \[\[gls:pr\]\], as duas][modelos: Nas bibliotecas de PR, as duas]], p. 25 (os /signals/ do Solid e do Angular)
+- Frase: “No Solid e no Angular, os /signals/ são células que funções de
+  atualização alteram, em geral chamadas por tratadores de eventos (Bahr,
+  2025, p. 25). Assim, eles só mudam nos instantes em que essas funções são
+  chamadas.”
+- Trecho: “mainstream reactive user-interface frameworks such as SolidJS,
+  Vue, Angular, Svelte, and the TC39 Signals proposal for JavaScript [...].
+  Unlike FRP languages that use mutable cells merely as an efficient
+  underlying implementation of read-only signals, these imperative
+  frameworks expose signals as writable cells that can be mutated through
+  setters – typically from event callbacks.” (p. 25)
+- Lido em: =acervo/bahr2025-modal-frp.pdf=, p. 25.
+- Observação: “em geral” traduz o “typically”. A segunda frase é dedução
+  do trabalho: se só a função de atualização altera a célula, o valor só
+  muda quando ela é chamada, em instantes discretos, como os /signals/ do
+  Elm do parágrafo anterior; a fonte não fala do tempo. Preprint (ver a
+  entrada da p. 1).
 - Conferido: 2026-11-28.

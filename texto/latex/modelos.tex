@@ -901,8 +901,77 @@ linguagem de programação mais utilizada por usuários finais” (tradução no
 A maior parte da pesquisa em \gls{pr}, segundo os autores em 2013, descende
 do Fran, uma linguagem da \gls{pf} do fim dos anos 1990.
 A \gls{pr} traz duas \glspl{abstracao}: os \emph{behaviors}, para os valores
-que variam de forma contínua no tempo, e os eventos, para os valores discretos
-\cite[p. 52:2]{bainomugisha2013}.
+que variam no tempo, e os eventos, que ocorrem em instantes discretos
+\cite[p. 52:2 e 52:4]{bainomugisha2013}.
+
+No Fran, o \emph{behavior} é uma função do tempo contínuo: no exemplo de
+\textcite[p. 264]{elliott1997}, o tamanho de um círculo, num instante \emph{t}
+qualquer, é o seno de \emph{t}.
+Os eventos, ao contrário, ocorrem em instantes discretos, como as teclas
+pressionadas \cite[p. 52:4]{bainomugisha2013}.
+No Fran e no Yampa, a avaliação preguiçosa do Haskell permite calcular sob
+demanda o valor dos \emph{behaviors} contínuos e oferecer operações como a integral
+e a derivada, que faltam nas outras linguagens do levantamento (p. 52:4).
+Nas linguagens sem avaliação preguiçosa, o \emph{behavior} contínuo tem valor em
+qualquer instante, mas precisa ser amostrado a intervalos regulares (p. 52:4).
+Nas primeiras versões, o Elm partiu de outra premissa: nele, os \emph{signals} só
+mudam quando ocorre um evento discreto, e o \gls{ambiente}, em vez de
+amostrar o valor, espera o aviso de que ele mudou
+\cite[p. 411-412]{czaplicki2013}.
+O \emph{behavior} que só muda em instantes discretos é uma função em degraus: tem
+valor em qualquer instante, e o valor salta quando um evento ocorre
+\cite[p. 6:4]{reynders2020}.
+A Figura \ref{fig:tempo-continuo-discreto} põe lado a lado um \emph{behavior}
+contínuo, um discreto e os eventos que fazem o discreto mudar.
+
+\begin{figure}[htbp]
+\caption{\label{fig:tempo-continuo-discreto}Um \emph{behavior} contínuo, um discreto e os eventos que fazem o discreto mudar.}
+\centering
+% Os estilos só desta figura: a faixa, a curva, o degrau, os círculos
+% aberto (o valor antigo) e cheio (o novo), como no hold de Courtney
+% (2003, p. 116), e o rótulo de cada faixa.
+\begin{tikzpicture}[x=1cm, y=1cm, font=\small,
+    faixa/.style={draw=black!35, line width=0.4pt},
+    traco/.style={line width=1pt},
+    guia/.style={draw=black!40, densely dashed, line width=0.4pt},
+    antigo/.style={circle, draw, fill=white, line width=0.8pt,
+      inner sep=0pt, minimum size=5pt},
+    novo/.style={circle, fill=black, inner sep=0pt, minimum size=5pt},
+    rotulo/.style={anchor=east, align=right, inner sep=0pt},
+    >={Stealth[length=5pt]}]
+  % O behavior contínuo: o seno do tempo, com valor em cada instante.
+  \draw[faixa] (0,4.2) -- (12,4.2);
+  \draw[traco, domain=0:12, samples=120, smooth]
+    plot (\x, {5.0 + 0.6*sin(\x*60)});
+  \node[rotulo] at (-0.3,5.0) {\emph{behavior}\\contínuo};
+  % O behavior discreto: o valor do último clique, em degraus.
+  \draw[faixa] (0,2.1) -- (12,2.1);
+  \draw[traco] (0,2.5) -- (2.5,2.5);
+  \draw[traco] (2.5,3.3) -- (6,3.3);
+  \draw[traco] (6,2.8) -- (9.5,2.8);
+  \draw[traco] (9.5,3.5) -- (12,3.5);
+  \node[rotulo] at (-0.3,2.9) {\emph{behavior}\\discreto};
+  % Os eventos: os cliques, em instantes discretos.
+  \draw[faixa] (0,0.6) -- (12,0.6);
+  \foreach \t in {2.5,6,9.5}
+    \node[novo] at (\t,0.6) {};
+  \node[rotulo] at (-0.3,0.6) {eventos};
+  % Cada clique liga o evento ao salto do degrau.
+  \draw[guia] (2.5,0.75) -- (2.5,2.4);
+  \draw[guia] (6,0.75) -- (6,2.7);
+  \draw[guia] (9.5,0.75) -- (9.5,2.7);
+  \node[antigo] at (2.5,2.5) {};
+  \node[novo] at (2.5,3.3) {};
+  \node[antigo] at (6,3.3) {};
+  \node[novo] at (6,2.8) {};
+  \node[antigo] at (9.5,2.8) {};
+  \node[novo] at (9.5,3.5) {};
+  % O eixo do tempo, comum às três faixas.
+  \draw[->, line width=0.6pt] (0,0) -- (12.4,0) node[right] {tempo};
+\end{tikzpicture}
+
+\fonte{elaborado pelo autor, com o exemplo de \textcite[p.~264]{elliott1997} e a forma de \textcite[p.~116]{courtney2003}.}
+\end{figure}
 
 Na soma \texttt{var3 = var1 + var2}, a programação sequencial imperativa guarda em
 \texttt{var3} a soma dos valores iniciais, mesmo que \texttt{var1} ou \texttt{var2} recebam depois
@@ -1007,10 +1076,14 @@ BehaviorSubject.next            rxjs/internal/BehaviorSubject.js:48
 
 Nas bibliotecas de \gls{pr}, as duas \glspl{abstracao} ganham outros
 nomes.
-O \emph{behavior} também se chama \emph{signal} \cite[p. 1]{bahr2025}, como no
-Scala.React \cite[p. 52:21]{bainomugisha2013}.
+O \emph{behavior} também se chama \emph{signal}
+\cites[][ p. 1]{bahr2025}[][ p. 1509]{zimmerle2025}.
+No Solid e no Angular, os \emph{signals} são células que funções de atualização
+alteram, em geral chamadas por tratadores de eventos \cite[p. 25]{bahr2025}.
+Assim, eles só mudam nos instantes em que essas funções são chamadas.
 O Rx e o Bacon.js oferecem \glspl{fluxo-eventos}, que representam valores
-que chegam em instantes discretos \cite[p. 1126]{salvaneschi2017}.
+que chegam em instantes discretos, e não procuram modelar valores que variam
+de forma contínua \cite[p. 1126]{salvaneschi2017}.
 No Bacon.js, o \emph{behavior} se chama \texttt{Property}, e no RxJS o \texttt{BehaviorSubject} é
 uma \gls{abstracao} secundária que se aproxima do \emph{behavior}
 \cite[p. 71]{lima2024}.
@@ -1027,6 +1100,9 @@ No Código \ref{code:cronometro-solid}, um cronômetro como o do Código
 \texttt{inicio}, e o componente não se executa de novo quando eles se alteram: só a
 expressão da tela que chama \texttt{decorrido()} roda de novo
 \cites[][ p. 289:38]{lee2025}{solidjs2026a}.
+Apesar do nome, \texttt{decorrido} não é uma função do tempo, como o \emph{behavior} do
+Fran: o valor que ela dá só pode mudar quando o \texttt{setInterval} altera \texttt{agora},
+a cada 1.000 ms, ou quando o clique em Zerar copia \texttt{agora} para \texttt{inicio}.
 Os \glspl{fluxo-eventos} vêm com operadores que os transformam, filtram e
 combinam \cite[p. 1126]{salvaneschi2017}, e deles vêm a \gls{propagacao}
 por combinadores e a \gls{orquestracao} por acumulação, em que o estado é o

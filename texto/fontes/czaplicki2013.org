@@ -13,3 +13,20 @@
   primeiras versões, e que o Elm depois deixou a PFR, vem de Lee et al.
   (2025, p. 289:25).
 - Conferido: 2026-11-27.
+* [[file:../modelos.org::No Fran, o /behavior/ é uma função][modelos: No Fran, o behavior é uma função]], p. 411-412 (os /signals/ discretos do Elm)
+- Frase: “Nas primeiras versões, o Elm partiu de outra premissa: nele, os
+  /signals/ só mudam quando ocorre um evento discreto, e o ambiente de
+  execução, em vez de amostrar o valor, espera o aviso de que ele mudou
+  (Czaplicki; Chong, 2013, p. 411-412).”
+- Trecho: “Semantics of most FRP languages assume that signals change
+  continuously. Thus, their implementations sample input signals as quickly
+  as possible” e “In Elm, signals change only when a discrete event occurs.”
+  (Introduction, p. 411); “In Elm, all signals are discrete. That means
+  that instead of the system needing to frequently sample a continuously
+  changing value [...], the system waits to be notified when the value has
+  changed” (p. 412)
+- Lido em: =acervo/czaplicki2013-async-frp.pdf=, p. 1-2 do PDF.
+- Observação: “nas primeiras versões” segue a frase sobre o Elm da Gavial
+  (Lee et al. 2025, p. 289:25); o Elm 0.17, de 10/05/2016, tirou os
+  /signals/ (=acervo/paginas-web/czaplicki2016-farewell-frp.elm=, l. 59-60).
+- Conferido: 2026-11-28.

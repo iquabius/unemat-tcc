@@ -142,15 +142,21 @@
 - Observação: é a definição da PR que a nota de PF e PR
   (=docs/bibliografia/programacao-funcional-e-reativa.md=) pedia na seção 2.
 - Conferido: 2026-11-01.
-* [[file:../modelos.org::A \[\[gls:pr\]\] oferece \[\[glspl:abstracao\]\] para os valores][modelos: A PR oferece abstrações para os valores]], p. 52:2 (behaviors e eventos)
-- Frase: “[...] e a PR traz duas abstrações: os /behaviors/, para os
-  valores que variam de forma contínua no tempo, e os eventos, para os
-  valores discretos (Bainomugisha et al., 2013, p. 52:2).” Até
-  2026-11-01, “/behaviours/”, a grafia da versão dos autores; a
-  publicada escreve “behaviors”.
+* [[file:../modelos.org::A \[\[gls:pr\]\] oferece \[\[glspl:abstracao\]\] para os valores][modelos: A PR oferece abstrações para os valores]], p. 52:2 e 52:4 (behaviors e eventos)
+- Frase: “A PR traz duas abstrações: os /behaviors/, para os valores que
+  variam no tempo, e os eventos, que ocorrem em instantes discretos
+  (Bainomugisha et al., 2013, p. 52:2 e 52:4).” Até 2026-11-01,
+  “/behaviours/”, a grafia da versão dos autores; a publicada escreve
+  “behaviors”. Até 2026-11-28, “para os valores que variam de forma
+  contínua no tempo, e os eventos, para os valores discretos”, que
+  excluía o /behavior/ em degraus do parágrafo seguinte e dava o
+  discreto ao valor, e não ao instante (checagem adversarial da v0.13).
 - Trecho: “It introduces the notion of behaviors for representing
   continuous time-varying values and events for representing discrete
-  values.” (p. 52:2)
+  values.” (p. 52:2); “In the reactive programming literature, behaviors
+  is the term used to refer to time-varying values.” e “Unlike behaviors
+  that continuously change over time, events occur at discrete points in
+  time” (seção 3.1, p. 52:4)
 - Lido em: =acervo/bainomugisha2013-survey-reactive.publicada.pdf=, a versão publicada,
   conferida em 2026-11-01 (a página da citação é a impressa nela); antes,
   =acervo/bainomugisha2013-survey-reactive.pdf=, versão dos autores, p. 2 do PDF
@@ -350,20 +356,38 @@
   nas “irmãs”, e por isso a frase diz “a mesma leitura escrita”, e não que o
   Solid é uma linguagem prima.
 - Conferido: 2026-11-08.
-* [[file:../modelos.org::Nas bibliotecas de \[\[gls:pr\]\], as duas][modelos: Nas bibliotecas de PR, as duas]], p. 52:21 (os /behaviors/ como /signals/)
-- Frase: “O /behavior/ também se chama /signal/ (Bahr, 2025, p. 1), como no
-  Scala.React (Bainomugisha et al., 2013, p. 52:21).”
-- Trecho: “Behaviors in Scala.React are known as signals.” (p. 52:21)
-- Lido em: =acervo/bainomugisha2013-survey-reactive.publicada.pdf=, p. 21
+* [[file:../modelos.org::No Fran, o /behavior/ é uma função][modelos: No Fran, o behavior é uma função]], p. 52:4 (os eventos em instantes discretos)
+- Frase: “Os eventos, ao contrário, ocorrem em instantes discretos, como as
+  teclas pressionadas (Bainomugisha et al., 2013, p. 52:4).”
+- Trecho: “Unlike behaviors that continuously change over time, events
+  occur at discrete points in time (e.g., keyboard button presses, change
+  in location, etc.).” (seção 3.1, p. 52:4)
+- Lido em: =acervo/bainomugisha2013-survey-reactive.publicada.pdf=, p. 4
   do PDF.
-- Observação: a frase liga os /behaviors/ da definição (p. 52:2) aos
-  /signals/ das frases seguintes, que seguem a terminologia do REScala e do
-  Scala.react, como Salvaneschi et al. (2017, p. 1126). Até 2026-11-27, o
-  texto passava de /behaviors/ a /signals/ sem a ponte, e a frase de
-  abertura dizia “bibliotecas de PR para linguagens de uso geral”, o que a
-  survey não diz do Scala.React (“an extension of Scala”). Até
-  2026-11-28, a frase dizia “No Scala.React, os /behaviors/ se chamam
-  /signals/”, e a ponte geral ficava só nesse exemplo; Bahr (2025) passou
-  a sustentá-la, e o Scala.React ficou como exemplo (checagem adversarial
-  da v0.13).
-- Conferido: 2026-11-27; a frase, em 2026-11-28.
+- Conferido: 2026-11-28.
+* [[file:../modelos.org::No Fran, o /behavior/ é uma função][modelos: No Fran, o behavior é uma função]], p. 52:4 (a avaliação preguiçosa e a amostragem)
+- Frase: “No Fran e no Yampa, a avaliação preguiçosa do Haskell permite
+  calcular sob demanda o valor dos /behaviors/ contínuos e oferecer
+  operações como a integral e a derivada, que faltam nas outras linguagens
+  do levantamento (p. 52:4). Nas linguagens sem avaliação preguiçosa, o
+  /behavior/ contínuo tem valor em qualquer instante, mas precisa ser
+  amostrado a intervalos regulares (p. 52:4).”
+- Trecho: “In Fran and Yampa, the values that continuous behaviors yield
+  can be computed lazily thanks to the lazy nature of their host language
+  Haskell. In nonlazy languages, behaviors appear to the programmer
+  continuously change because they always have a value at any point time,
+  but have to be regularly sampled. This difference allows Fran and Yampa
+  to offer dedicated operations working on continuously changing values,
+  such as integral and derivative, which are lacking in other languages.”
+  (seção 3.1, p. 52:4)
+- Lido em: =acervo/bainomugisha2013-survey-reactive.publicada.pdf=, p. 4
+  do PDF.
+- Observação: “do levantamento” restringe as “other languages” às que a
+  survey compara, e a amostragem, aos /behaviors/ contínuos, como no
+  parágrafo da fonte (Codex, na conferência das opções). O Fran também
+  amostra os /behaviors/ para desenhar (Elliott e Hudak 1997, p. 269); a
+  frase não diz que ele não amostra. Até 2026-11-28, a mesma frase dizia o
+  /behavior/ de Scala.React pela p. 52:21 (“Behaviors in Scala.React are
+  known as signals.”), no parágrafo “Nas bibliotecas de PR”; o exemplo
+  saiu com a troca pelo Solid e pelo Angular (Bahr, 2025, p. 25).
+- Conferido: 2026-11-28.

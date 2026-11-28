@@ -1,0 +1,20 @@
+#+title: elliott1997: Elliott e Hudak (1997), Functional Reactive Animation
+#+startup: overview
+
+* [[file:../modelos.org::No Fran, o /behavior/ é uma função][modelos: No Fran, o behavior é uma função]], p. 264 (o tempo contínuo e o seno)
+- Frase: “No Fran, o /behavior/ é uma função do tempo contínuo: no exemplo
+  de Elliott e Hudak (1997, p. 264), o tamanho de um círculo, num instante
+  /t/ qualquer, é o seno de /t/.” A curva da Figura do tempo contínuo e do
+  discreto (=fig:tempo-continuo-discreto=) é esse seno, na linha da fonte.
+- Trecho: “Values, called behaviors, that vary over continuous time are the
+  chief values of interest.” e “At time t, the circle has size sin t, and
+  the square has size cos t.” (seção 1, p. 264)
+- Lido em: =acervo/elliott1997-fran.pdf=, p. 2 do PDF (o artigo vai das
+  p. 263 a 273).
+- Observação: na p. 265, a semântica dá o valor do /behavior/ em cada
+  tempo; na p. 269, o Fran amostra os /behaviors/ para desenhar
+  (“behavior sampling”). A frase diz o modelo, e não a execução. A linha
+  da fonte da figura cita também a forma de Courtney (2003, p. 116, Fig. 6,
+  “Semantics of hold”): o círculo aberto no valor antigo e o cheio no
+  novo, e o degrau que guarda o valor do último evento (p. 115).
+- Conferido: 2026-11-28.

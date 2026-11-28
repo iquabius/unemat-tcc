@@ -29,3 +29,18 @@
   artigo diz que a Gavial aceita a PFR assíncrona do Elm (“we support
   Elm’s asynchronous FRP [9]”).
 - Conferido: 2026-11-27.
+* [[file:../modelos.org::No Fran, o /behavior/ é uma função][modelos: No Fran, o behavior é uma função]], p. 6:4 (o /behavior/ em degraus)
+- Frase: “O /behavior/ que só muda em instantes discretos é uma função em
+  degraus: tem valor em qualquer instante, e o valor salta quando um evento
+  ocorre (Reynders; Piessens; Devriese, 2020, p. 6:4).”
+- Trecho: “events are streams of timestamped values and behaviors are
+  time-varying values. Discrete behaviors only change at discrete times,
+  which behave as right continuous step functions.” e “Such folded discrete
+  behaviors start out with the given initial value and “step” to a new
+  value when the event fires” (seção 2.1, p. 6:4)
+- Lido em: =acervo/reynders2020-gavial-frp.pdf=, p. 4 do PDF.
+- Observação: a Fig. 2 da mesma página (“FRP Primitives”) desenha um
+  =DBehavior= em degraus e os eventos sobrepostos; a figura do trabalho
+  (=fig:tempo-continuo-discreto=) é elaborada, com a forma do /hold/ de
+  Courtney (2003, p. 116), e não a adapta.
+- Conferido: 2026-11-28.

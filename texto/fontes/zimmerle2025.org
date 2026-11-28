@@ -97,3 +97,15 @@
   teste. Até 2026-11-02, citava Lima (2024, p. 76-77 e 82), a tese de
   onde o artigo saiu; passou ao artigo na varredura das fontes.
 - Conferido: 2026-11-02.
+* [[file:../modelos.org::Nas bibliotecas de \[\[gls:pr\]\], as duas][modelos: Nas bibliotecas de PR, as duas]], p. 1509 (o /behavior/ também se chama /signal/)
+- Frase: “O /behavior/ também se chama /signal/ (Bahr, 2025, p. 1; Zimmerle;
+  Gama, 2025, p. 1509).”
+- Trecho: “The focus of the paradigm is to provide dedicated abstractions
+  that encapsulates time-varying values, called Behaviors or Signals, and
+  discrete values, known as Events or Event Streams” (seção 2, p. 1509)
+- Lido em: =acervo/zimmerle2025-pr-api-usability.pdf=, p. 4 do PDF.
+- Observação: fonte revisada e recente ao lado do preprint de Bahr, a
+  pedido do autor (outro exemplo que o Scala.React, da web e mais
+  recente). A fonte não diz se o tempo do /behavior/ é contínuo; o
+  parágrafo anterior do texto o explica.
+- Conferido: 2026-11-28.
