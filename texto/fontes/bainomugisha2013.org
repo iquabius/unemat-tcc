@@ -101,16 +101,21 @@
 * [[file:../modelos.org::Na \[\[gls:pr\]\], a ordem das atualizações][modelos: Na PR, a ordem das atualizações]], p. 52:4 e 52:7 (a ordem implícita)
 - Frase: “Na PR, a ordem das atualizações não se escreve: o ambiente de
   execução propaga a alteração de um valor às computações que dependem dele
-  e as recalcula na ordem do grafo de dependências, cada uma depois das que
-  ela usa (Bainomugisha et al., 2013, p. 52:4 e 52:7).” Até 2026-11-01,
-  “p. 52:5 e 52:7”, a paginação da versão dos autores.
+  (Bainomugisha et al., 2013, p. 52:4). Na maioria das linguagens de PR,
+  ele as recalcula na ordem do grafo de dependências, cada uma depois das
+  que ela usa, para que nenhuma veja, por um momento, valores
+  inconsistentes (p. 52:7).” Até 2026-11-01, “p. 52:5 e 52:7”, a
+  paginação da versão dos autores; até 2026-11-28, uma frase só, que dava
+  a ordem do grafo a toda a PR.
 - Trecho: “From the programmer’s point of view, propagation of changes
   happens automatically. Indeed, this is the essence of reactive
   programming. A change of a value should be automatically propagated to
-  all dependent computations.” (p. 52:4); a recomputação das expressões
-  “in a topologically sorted graph [...], thus ensuring that an expression
-  is always evaluated after all its dependents have been evaluated” (p.
-  52:7)
+  all dependent computations.” (p. 52:4); “In the reactive programming
+  literature, such a momentary view of inconsistent data is known as a
+  glitch [...]. Most reactive programming languages eliminate glitches by
+  arranging expressions in a topologically sorted graph [...], thus
+  ensuring that an expression is always evaluated after all its
+  dependents have been evaluated.” (p. 52:7)
 - Lido em: =acervo/bainomugisha2013-survey-reactive.publicada.pdf=, a versão publicada,
   conferida em 2026-11-01 (a página da citação é a impressa nela); antes,
   =acervo/bainomugisha2013-survey-reactive.pdf=, versão dos autores, p. 5 e 7
@@ -118,8 +123,10 @@
 - Observação: “a ordem das atualizações não se escreve” é a leitura do
   texto: o trecho diz que a propagação é automática do ponto de vista do
   programador. Na p. 52:7, /dependents/ são as expressões de que a
-  expressão depende, por isso “depois das que ela usa”.
-- Conferido: 2026-10-15.
+  expressão depende, por isso “depois das que ela usa”. O “para que
+  nenhuma veja, por um momento, valores inconsistentes” é o /glitch/ da
+  mesma página, que a ordem evita.
+- Conferido: 2026-10-15; a ressalva da maioria e o motivo, em 2026-11-28.
 * [[file:../modelos.org::A \[\[gls:pr\]\] oferece \[\[glspl:abstracao\]\] para os valores][modelos: A PR oferece abstrações para os valores]], p. 52:1 (a definição)
 - Frase: “A PR oferece abstrações para os valores que variam no tempo e
   cuida sozinha das dependências entre eles (Bainomugisha et al., 2013,

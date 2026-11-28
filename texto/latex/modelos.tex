@@ -915,9 +915,11 @@ e, quando o valor de uma célula se altera, as fórmulas que dependem dela se
 recalculam \cite[p. 52:2]{bainomugisha2013}.
 
 Na \gls{pr}, a ordem das atualizações não se escreve: o \gls{ambiente}
-propaga a alteração de um valor às computações que dependem dele e as
-recalcula na ordem do grafo de dependências, cada uma depois das que ela usa
-\cite[p. 52:4 e 52:7]{bainomugisha2013}.
+propaga a alteração de um valor às computações que dependem dele
+\cite[p. 52:4]{bainomugisha2013}.
+Na maioria das linguagens de \gls{pr}, ele as recalcula na ordem do grafo de
+dependências, cada uma depois das que ela usa, para que nenhuma veja, por um
+momento, valores inconsistentes (p. 52:7).
 A Figura \ref{fig:grafo-var3} mostra o grafo da soma \texttt{var3 = var1 + var2}:
 \texttt{var3} depende de \texttt{var1} e de \texttt{var2}.
 As fontes descrevem também como essa \gls{propagacao} se executa.
