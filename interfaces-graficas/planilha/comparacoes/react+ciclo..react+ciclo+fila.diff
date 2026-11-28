@@ -10,7 +10,7 @@ index 7626ffb..60df58d 100644
    "type": "module",
    "description": "Planilha em React (propagação por re-renderização)",
 diff --git a/react+ciclo/src/main.tsx b/react+ciclo+fila/src/main.tsx
-index 47ab054..2af06f1 100644
+index 47ab054..3ce2368 100644
 --- a/react+ciclo/src/main.tsx
 +++ b/react+ciclo+fila/src/main.tsx
 @@ -1,4 +1,4 @@
@@ -19,7 +19,11 @@ index 47ab054..2af06f1 100644
  import { createRoot } from "react-dom/client";
  import {
    CELULAS,
-@@ -9,9 +9,12 @@ import {
+@@ -6,12 +6,16 @@ import {
+   ERRO,
+   MENSAGEM_DE_CICLO,
+   MENSAGEM_DE_ERRO,
++  MENSAGENS,
    avaliar,
    formatar,
    referencias,
@@ -32,7 +36,7 @@ index 47ab054..2af06f1 100644
  
  type Formulas = ReadonlyMap<string, string>;
  type Valores = ReadonlyMap<string, Valor>;
-@@ -121,6 +124,28 @@ function OrcamentoDoMes() {
+@@ -121,6 +125,28 @@ function OrcamentoDoMes() {
    const [selecionada, setSelecionada] = useState(CELULAS[0].nome);
    const [rascunho, setRascunho] = useState(INICIAIS.get(CELULAS[0].nome)!);
  
@@ -61,7 +65,7 @@ index 47ab054..2af06f1 100644
    // Mostrar a fórmula da célula descarta o rascunho.
    function selecionar(nome: string) {
      setSelecionada(nome);
-@@ -139,6 +164,35 @@ function OrcamentoDoMes() {
+@@ -139,6 +165,35 @@ function OrcamentoDoMes() {
      const novas = new Map(formulas).set(selecionada, rascunho);
      setFormulas(novas);
      setValores(propagar(novas, valores, arestas, selecionada));
@@ -97,19 +101,19 @@ index 47ab054..2af06f1 100644
    }
  
    return (
-@@ -191,8 +245,23 @@ function OrcamentoDoMes() {
+@@ -191,8 +246,23 @@ function OrcamentoDoMes() {
              ? MENSAGEM_DE_ERRO
              : ""}
        </p>
 +      <p className="salvamento" role="status">
 +        {andamento === "salvando"
 +          ? falha
-+            ? `Falha ao salvar ${falha}. Salvando…`
-+            : "Salvando…"
++            ? `${MENSAGENS.falha(falha)} ${MENSAGENS.salvando}`
++            : MENSAGENS.salvando
 +          : andamento === "terminado"
 +            ? falha
-+              ? `Falha ao salvar ${falha}.`
-+              : "Salvo"
++              ? MENSAGENS.falha(falha)
++              : MENSAGENS.salvo
 +            : ""}
 +      </p>
      </main>
