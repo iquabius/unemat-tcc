@@ -267,7 +267,9 @@
    a velha num comentário. A nota para o orientador cujo argumento
    opcional mudou cruza as marcas com a chave dela: o bloco acrescentado
    abre fora da nota e fecha dentro, e, se a palavra do começo também
-   mudou, a apagada sai antes da nota, no texto corrido.
+   mudou, a apagada sai antes da nota, no texto corrido. A palavra que
+   ganhou ou perdeu letras no fim cola na seguinte ("deixama
+   antiga").
 
 ** Exportar pelo terminal
 
@@ -616,8 +618,17 @@
    no =pdflatex=, sai nas marcas de antes, o azul ondulado e o vermelho
    riscado. Ele também troca =\gls=, =\glspl=, =\Gls= e
    =\Glspl= por versões próprias, para a sigla aparecer no texto apagado
-   sem gastar a primeira ocorrência (ADR 0027, L5). A quebra de parágrafo
-   inserida ou removida, que o =latexdiff= não marca, sai como um ¶ pelo
+   sem gastar a primeira ocorrência (ADR 0027, L5). A palavra trocada
+   sozinha, sem outra palavra no bloco do =latexdiff=, que ganhou ou
+   perdeu letras num ponto só (e não a que trocou uma letra por outra,
+   que fica inteira, como no =latexdiff=) sai com só essas
+   letras marcadas e o espaço depois dela (=bin/espaco-no-latexdiff.py=).
+   Nas figuras e
+   nas tabelas flutuantes (as marcas FL do =latexdiff=), como no
+   =latexdiff=, e no preâmbulo (o =\title= mudado), a palavra sai
+   inteira, apagada e reescrita. A quebra de
+   parágrafo inserida ou removida, que o =latexdiff= não marca, sai
+   como um ¶ pelo
    =bin/marcar-quebras.py=, que diz por quê: na marca do texto que entra
    no fim do parágrafo que a quebra inserida fecha, e na do que sai no
    meio do parágrafo que a removida juntou, que continua sem quebra. As quebras

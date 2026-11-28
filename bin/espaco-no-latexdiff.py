@@ -1,0 +1,130 @@
+#!/usr/bin/env python3
+# SPDX-FileCopyrightText: 2026 Josias Duarte Busiquia
+# SPDX-License-Identifier: MIT
+"""espaco-no-latexdiff.py — devolve à saída do latexdiff os espaços entre
+palavras que o latexdiff 1.4.0 deixa de imprimir em volta de uma marca.
+
+    latexdiff --config=MAXCHANGESLETTER=0 ... | bin/espaco-no-latexdiff.py >latexdiff.tex
+
+O PDF do latexdiff ao vivo de 2026-11-28 imprimia "deixama antiga" (o
+par de "deixa a antiga" com "deixam a antiga"). O defeito é do
+latexdiff, e não do texto nem dos outros filtros:
+
+- A troca de uma palavra só por outra que difere dela por um trecho de
+  letras a mais ou a menos sai marcada por letra (o MAXCHANGESLETTER do
+  latexdiff, 1 por padrão). Ao separar as letras, o latexdiff perde o
+  espaço que vinha depois da palavra, e a marca no fim dela fica
+  seguida só de espaços (dois, em
+  "deixa\\DIFaddbegin \\DIFadd{m}\\DIFaddend  a antiga"): o TeX pula
+  os espaços depois de uma palavra de controle, e o "m" cola no "a". O
+  conserto do próprio latexdiff (o {} depois da marca quando a troca
+  termina em espaço) nunca casa, porque o espaço já se
+  perdeu; e na saída não se sabe mais se havia espaço ou pontuação depois
+  da palavra ("deixam." sai igual). Por isso o bin/latexdiff-tcc.sh roda
+  o latexdiff com MAXCHANGESLETTER=0, e este filtro marca as letras ele
+  mesmo: tiradas as letras iguais do começo e do fim das duas palavras,
+  o meio que sobra tem de estar só numa delas, acrescentado ou tirado,
+  e guarda o espaço que vinha depois da palavra nova, com {} antes dele
+  quando a marca fecha a palavra.
+
+A marca por letra fica fora das figuras e das tabelas (as marcas FL),
+onde o latexdiff também não a fazia, e fora do preâmbulo, que o filtro
+não lê: o \\title mudado sai com a palavra inteira. As marcas num
+comentário, num literal ou no código apagado não contam, pela leitura do
+bin/saida_do_latexdiff.py, como nos outros filtros.
+"""
+import re
+import sys
+
+import saida_do_latexdiff as sd
+
+# Os acentos combinantes, dos cinco blocos do Unicode que os reúnem (de
+# U+0300 a U+036F, os suplementos, os de símbolos e as metades). No Perl
+# eles são \w, e o "é" decomposto não se parte.
+COMBINANTE = "[" + "".join(chr(a) + "-" + chr(b) for a, b in (
+    (0x300, 0x36F), (0x1AB0, 0x1AFF), (0x1DC0, 0x1DFF), (0x20D0, 0x20FF),
+    (0xFE20, 0xFE2F))) + "]"
+# A palavra, perto do $word do latexdiff: o \w do Python (letras,
+# algarismos e o sublinhado; os ideogramas também, e o $word tem um ramo
+# próprio para os Han, os hiragana e os katakana), hífen, asterisco e os
+# acentos em comando (\'e). Cada unidade leva junto os acentos
+# combinantes das cinco faixas que a seguem.
+LETRA = r"""(?:[-\w*]|\\["'`~^][A-Za-z*])""" + COMBINANTE + "*"
+PALAVRA = "(?:" + LETRA + ")+"
+# O espaço depois da palavra, dentro da marca: o latexdiff guarda ali
+# também os espaços do Unicode, como o inseparável (U+00A0) e o estreito
+# (U+202F), e não o ~, que é um símbolo à parte para ele.
+ESPACO = r"[^\S\n]*\n?[^\S\n]*"
+
+TROCA = re.compile(
+    r"\\DIFdelbegin \\DIFdel\{(?P<velha>" + PALAVRA + r")\s*\}"
+    r"\\DIFdelend \\DIFaddbegin \\DIFadd\{(?P<nova>" + PALAVRA
+    # O espaço depois do \DIFaddend falta antes de um comando, como o
+    # \end{document} logo depois da troca.
+    + r")(?P<espaco>" + ESPACO + r")\}(?P<fim>\\DIFaddend)(?![A-Za-z]) ?")
+
+
+def letras(palavra):
+    return re.findall(LETRA, palavra)
+
+
+def por_letra(m):
+    """A troca marcada por letra, ou None se não for uma inserção ou uma
+    remoção só, dentro da palavra."""
+    velha, nova = letras(m["velha"]), letras(m["nova"])
+    if velha == nova:
+        return None
+    ini = 0
+    while ini < min(len(velha), len(nova)) and velha[ini] == nova[ini]:
+        ini += 1
+    fim = 0
+    while (fim < min(len(velha), len(nova)) - ini
+           and velha[-1 - fim] == nova[-1 - fim]):
+        fim += 1
+    meio_velho = velha[ini:len(velha) - fim]
+    meio_novo = nova[ini:len(nova) - fim]
+    if meio_velho and meio_novo:
+        return None  # substituição: duas marcas, fica a troca da palavra
+    if meio_novo:
+        marca = f"\\DIFaddbegin \\DIFadd{{{''.join(meio_novo)}}}\\DIFaddend"
+    else:
+        marca = f"\\DIFdelbegin \\DIFdel{{{''.join(meio_velho)}}}\\DIFdelend"
+    depois = "".join(nova[len(nova) - fim:])
+    espaco = m["espaco"]
+    if depois:
+        return "".join(nova[:ini]) + marca + " " + depois + espaco
+    # A marca fecha a palavra: o {} guarda o espaço que vem depois.
+    return "".join(nova[:ini]) + marca + ("{}" + espaco if espaco else " ")
+
+
+def consertar(tex):
+    leitura = sd.ler(tex)
+    if leitura is None:
+        return tex  # o bin/latexdiff-tcc.sh já recusa a saída sem ela
+
+    def marca(k):
+        """Se em k começa uma marca de bloco que o TeX lê."""
+        return leitura.comeca(k, "marca") is not None
+
+    trocas = []  # (início, fim, o que entra), em ordem
+    for m in TROCA.finditer(tex, leitura.desde):
+        if not (marca(m.start()) and marca(m.start("fim"))):
+            continue  # num comentário, num literal ou no código apagado
+        if novo := por_letra(m):
+            trocas.append((m.start(), m.end(), novo))
+    trocas.sort(key=lambda t: (t[0], t[1]))
+    partes, feito = [], 0
+    for ini, fim, novo in trocas:
+        partes += [tex[feito:ini], novo]
+        feito = fim
+    return "".join(partes) + tex[feito:]
+
+
+def main():
+    if sys.argv[1:]:
+        sys.exit("uso: latexdiff ... | espaco-no-latexdiff.py >latexdiff.tex")
+    sys.stdout.write(consertar(sys.stdin.read()))
+
+
+if __name__ == "__main__":
+    main()

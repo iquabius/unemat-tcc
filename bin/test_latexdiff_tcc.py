@@ -239,6 +239,54 @@ class EmphLongoApagado(Latexdiff):
         self.assertNotIn("Overfull \\hbox", self.compila())
 
 
+class EspacosEmVoltaDasMarcas(Latexdiff):
+    """O § 4.6 do capítulo de programação de 2026-11-28, que saía no PDF
+    como "deixama antiga" (bin/espaco-no-latexdiff.py), com a marca por
+    letra antes de pontuação, no meio da palavra e no fim da linha, e a
+    troca de letra, que fica marcada na palavra; a figura fica sem a marca
+    por letra, como no latexdiff."""
+    CASO = (documento("""\
+        Antes do par. O par dos preços cria uma lista
+        nova e deixa a antiga como estava.
+        \\begin{figure}Uma legenda que fica igual, gato.\\end{figure}
+        Uma frase que fica igual. Depois ele deixa. Outra frase que fica igual.
+        Uma frase que fica igual. Depois ela canta
+        bem. Outra frase que fica igual.
+        Uma frase que fica igual. Os gatos pretos, outra frase que fica igual.
+        Uma frase que fica igual. Ele canta. Outra frase que fica igual.
+        Uma frase que fica igual. Ele cantou. Outra frase que fica igual.
+        """), documento("""\
+        Antes do par. No par dos preços, as duas versões criam uma lista
+        nova e deixam a antiga como estava.
+        \\begin{figure}Uma legenda que fica igual, gatos.\\end{figure}
+        Uma frase que fica igual. Depois ele deixam. Outra frase que fica igual.
+        Uma frase que fica igual. Depois ela cantam
+        bem. Outra frase que fica igual.
+        Uma frase que fica igual. Os gato pretos, outra frase que fica igual.
+        Uma frase que fica igual. Ele caanta. Outra frase que fica igual.
+        Uma frase que fica igual. Ele cantor. Outra frase que fica igual.
+        """))
+
+    def test_as_palavras_saem_separadas_no_pdf(self):
+        # No LuaLaTeX, o fundo do lua-ul: o \sout e o \uwave do ulem no
+        # pdflatex saem no pdftotext como sinais entre as letras.
+        self.compila(motor="lualatex")
+        texto = " ".join(subprocess.run(
+            HOST + ["pdftotext", str(self.dir / "latexdiff.pdf"), "-"],
+            capture_output=True, text=True, check=True).stdout.split())
+        for trecho in ("deixam a antiga", "ele deixam.", "cantam bem.", "gatos pretos,",
+                       "Ele caanta."):
+            self.assertIn(trecho, texto)
+
+    def test_so_a_letra_leva_a_marca(self):
+        texto = corpo(self.tex)
+        self.assertIn("deixa\\DIFaddbegin \\DIFadd{m}\\DIFaddend{} a antiga", texto)
+        self.assertIn("gato\\DIFdelbegin \\DIFdel{s}\\DIFdelend{} pretos", texto)
+        self.assertIn("ca\\DIFaddbegin \\DIFadd{a}\\DIFaddend nta", texto)
+        self.assertIn("\\DIFaddFL{gatos}", texto)  # na figura, a palavra inteira
+        self.assertIn("\\DIFdel{cantou}", texto)  # a troca de letra fica inteira
+
+
 # O \fonte da unemat-comp.cls, lido dela, com o \par e o \vspace, que não
 # compilariam dentro do \sout se a marca cobrisse o comando inteiro.
 CLASSE = Path(__file__).resolve().parent.parent / "texto/latex/unemat-comp.cls"
