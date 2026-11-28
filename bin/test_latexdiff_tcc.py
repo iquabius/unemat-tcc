@@ -239,12 +239,16 @@ class EmphLongoApagado(Latexdiff):
         self.assertNotIn("Overfull \\hbox", self.compila())
 
 
+ASPAS = "\\usepackage{csquotes}\n"
+
+
 class EspacosEmVoltaDasMarcas(Latexdiff):
     """O § 4.6 do capítulo de programação de 2026-11-28, que saía no PDF
     como "deixama antiga" e "preçoscria" (bin/espaco-no-latexdiff.py),
     com a marca por letra antes de pontuação, no meio da palavra e no fim
     da linha, e a troca de letra, que fica marcada na palavra; o trecho
-    apagado colado começa também por \\emph, o "(x)" de "f(x)", que já
+    apagado colado começa também por \\emph ou vem depois dele, do
+    "(2020)" e do \\enquote, o "(x)" de "f(x)", que já
     vinha colado, fica colado, e a figura fica sem a marca por letra,
     como no latexdiff."""
     CASO = (documento("""\
@@ -252,6 +256,9 @@ class EspacosEmVoltaDasMarcas(Latexdiff):
         nova e deixa a antiga como estava.
         Uma frase que fica igual. A função f(x) aqui, outra frase que fica igual.
         Uma frase que fica igual. Os cães \\emph{bravos} aqui, outra frase que fica igual.
+        Uma frase que fica igual. O \\emph{framework} cria uma, outra frase que fica igual.
+        Uma frase que fica igual. Em Silva (2020) cria uma, outra frase que fica igual.
+        Uma frase que fica igual. O \\enquote{estado} cria uma, outra frase que fica igual.
         \\begin{figure}Uma legenda que fica igual, gato.\\end{figure}
         Uma frase que fica igual. Depois ele deixa. Outra frase que fica igual.
         Uma frase que fica igual. Depois ela canta
@@ -259,11 +266,14 @@ class EspacosEmVoltaDasMarcas(Latexdiff):
         Uma frase que fica igual. Os gatos pretos, outra frase que fica igual.
         Uma frase que fica igual. Ele canta. Outra frase que fica igual.
         Uma frase que fica igual. Ele cantou. Outra frase que fica igual.
-        """), documento("""\
+        """, ASPAS), documento("""\
         Antes do par. No par dos preços, as duas versões criam uma lista
         nova e deixam a antiga como estava.
         Uma frase que fica igual. A função f, aqui, outra frase que fica igual.
         Uma frase que fica igual. Os cães, aqui, outra frase que fica igual.
+        Uma frase que fica igual. O \\emph{framework}, as duas criam uma, outra frase que fica igual.
+        Uma frase que fica igual. Em Silva (2020), as duas criam uma, outra frase que fica igual.
+        Uma frase que fica igual. O \\enquote{estado}, as duas criam uma, outra frase que fica igual.
         \\begin{figure}Uma legenda que fica igual, gatos.\\end{figure}
         Uma frase que fica igual. Depois ele deixam. Outra frase que fica igual.
         Uma frase que fica igual. Depois ela cantam
@@ -271,7 +281,7 @@ class EspacosEmVoltaDasMarcas(Latexdiff):
         Uma frase que fica igual. Os gato pretos, outra frase que fica igual.
         Uma frase que fica igual. Ele caanta. Outra frase que fica igual.
         Uma frase que fica igual. Ele cantor. Outra frase que fica igual.
-        """))
+        """, ASPAS))
 
     def test_as_palavras_saem_separadas_no_pdf(self):
         # No LuaLaTeX, o fundo do lua-ul: o \sout e o \uwave do ulem no
@@ -282,6 +292,8 @@ class EspacosEmVoltaDasMarcas(Latexdiff):
             capture_output=True, text=True, check=True).stdout.split())
         for trecho in ("preços cria , as duas", "deixam a antiga",
                        "função f(x) , aqui", "cães bravos , aqui",
+                       "framework cria , as duas", "(2020) cria , as duas",
+                       "estado” cria , as duas",
                        "ele deixam.", "cantam bem.", "gatos pretos,",
                        "Ele caanta."):
             self.assertIn(trecho, texto)

@@ -261,6 +261,32 @@ class Colada(unittest.TestCase):
             "\\DIFdel{cria uma lista nova}%DIFDELCMD < \\REALCEfim{} %%%\n"
             "\\DIFdelend ,")
 
+    def test_depois_de_fechamento_ganha_o_espaco(self):
+        # "o \emph{framework} cria" contra "o \emph{framework}, as duas
+        # criam", e o mesmo depois do "(2020)", das aspas e do \cite.
+        antes = ("\\emph{framework}", "Silva (2020)", "``estado''",
+                 "\\cite{x}", "[1]", "o “estado”",
+                 "\\textcite[p.~3]{x}", "\\cites{a}{b}", "\\enquote{a {b} c}",
+                 "«estado»", "\\TCCabreaspas{o}estado\\TCCfechaaspas{o}",
+                 "a \\gls{pr}", "\\glspl{tecnologia}", "\\Gls{pr}",
+                 "\\Glspl{tecnologia}", "\\autocite{x}", "\\citeauthor{x}",
+                 "\\citeyear{x}", "Seção~\\ref{x}", "\\autoref{x}")
+        texto = "\n".join(a + "\\DIFdelbegin \\DIFdel{cria }\\DIFdelend ,"
+                          for a in antes)
+        self.assertEqual(consertar(texto),
+                         "\n".join(a + " \\DIFdelbegin \\DIFdel{cria }\\DIFdelend ,"
+                                   for a in antes))
+
+    def test_depois_de_comando_que_nao_imprime_o_argumento_fica_colada(self):
+        # "\alvopergunta{p1}Pergunta-se" abre o parágrafo, e o "{[}" é o
+        # colchete que abre, como o exportador do org o escreve.
+        antes = ("\\alvopergunta{p1}", "\\ldots{}", "{[}", "caf{\\'e}",
+                 "d'", "d’", "\\label{x}", "\\{a\\}", "gato\\}", "\\verb)gato)",
+                 "\\verb|a}|", "\"gato\"")
+        texto = "\n".join(a + "\\DIFdelbegin \\DIFdel{cria }\\DIFdelend ,"
+                          for a in antes)
+        self.assertEqual(consertar(texto), texto)
+
     def test_depois_de_palavra_de_controle_fica_colada(self):
         texto = "\\ldots\\DIFdelbegin \\DIFdel{x}\\DIFdelend ,"
         self.assertEqual(consertar(texto), texto)

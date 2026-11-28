@@ -631,8 +631,17 @@
    lados é a latina, a grega ou a cirílica, ou o acento em comando com
    a letra sem chaves (=\'e=), e o =\realce= antes do trecho não conta:
    o "\realce{gato}cão" trocado por "\realce{gato}," também ganha o
-   espaço. O trecho apagado que não começa por uma dessas letras, como
-   "(2020)", ou que vem depois de outro comando que não seja acento, do
+   espaço, e o mesmo vale depois do parêntese, do colchete ou das aspas
+   que fecham, ou da chave que fecha o argumento de um comando de fonte,
+   do =\enquote=, de uma sigla (=\gls=, =\glspl=), de uma citação
+   (=\cite=, =\textcite=, =\autocite=...) ou de uma referência (=\ref=)
+   ("\emph{framework} cria" trocado por "\emph{framework},"), em que o
+   plural colado ao comando (=\emph{a}s=) ganha um espaço que não tinha.
+   O trecho apagado que não começa por uma dessas letras, como
+   "(2020)", ou que vem depois de uma palavra de controle (=\ldots=,
+   =\ldots{}=), da chave de outro comando (=\alvopergunta{p1}=), do
+   colchete que abre (={[}=), da aspa reta, que abre e fecha, do ’ e da
+   aspa simples, que são também o apóstrofo ("d’água"), do
    acento com a letra entre chaves (=\'{e}=, =\c{c}=), de um algarismo,
    de um sinal, como o "×", ou de um ideograma, continua colado: o
    "caf\'{e}" trocado por "caf," sai com o =\'{e}= apagado colado, como
@@ -645,7 +654,13 @@
    da marca, a letra de outro alfabeto que separa as palavras por
    espaço, como a hebraica, a letra com acento combinante fora dos
    cinco blocos do Unicode antes da marca e o KELVIN SIGN e o OHM SIGN, cujo nome no
-   Unicode não começa por LATIN nem GREEK. Nas figuras e nas tabelas
+   Unicode não começa por LATIN nem GREEK, o grupo a mais depois do
+   argumento (=\emph{a}{b}=) e o argumento vazio (=\emph{}=), que ganham
+   o espaço, o espaço entre o comando e o argumento (=\cite {x}=), o
+   comentário com a quebra de linha antes do trecho e o argumento ou as
+   opções da citação muito longos, que o deixam colado, e as formas da
+   busca da chave que o docstring lista (=\\emph{a}=, a chave num
+   comentário ou num literal dentro do argumento). Nas figuras e nas tabelas
    flutuantes (as marcas FL do =latexdiff=), como no =latexdiff=, e no
    preâmbulo (o =\title= mudado), a palavra sai inteira, apagada e
    reescrita. A quebra de

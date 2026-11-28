@@ -50,16 +50,30 @@ defeitos do latexdiff, e não do texto nem dos outros filtros:
   caso raro no texto, contra o comum que o espaço conserta. Pela mesma
   razão, o põe depois do realce ("\\realce{gato} [cão]"): os marcadores
   do realce não imprimem nada, e "\\realce{gato}cão" trocado por
-  "\\realce{gato}," também ganha o espaço.
+  "\\realce{gato}," também ganha o espaço. O mesmo vale para o bloco que
+  vem depois do parêntese, do colchete ou das aspas que fecham ("''",
+  "”", "»" e o fim do \\enquote, que o bin/fonte-no-latexdiff.py troca
+  pelo \\TCCfechaaspas antes do latexdiff), ou da chave que fecha o
+  argumento de um comando de fonte, de uma sigla (\\gls, \\glspl, \\Gls,
+  \\Glspl), de uma citação (\\cite, \\textcite, \\parencite, \\autocite,
+  as formas com s, \\citeauthor e \\citeyear) ou de uma referência
+  (\\ref, \\autoref): "\\emph{framework}
+  [cria ]", "(2020) [cria ]", "\\gls{pr} [cria ]", que no texto velho
+  vinha depois de um espaço; a
+  palavra colada ao fechamento, como o plural ("\\emph{a}s" trocado por
+  "\\emph{a},"), ganha um espaço que não tinha.
 
-  Fora os marcadores do realce, o resto fica colado, porque no texto
-  velho também podia estar: o
-  trecho que começa por pontuação, parêntese, aspas, algarismo,
-  matemática, um comando que não seja de fonte ou o acento com chaves,
-  e o que vem depois de um comando ("\\emph{a}[s]," e "\\ldots[x]"), do
-  acento com chaves, de um algarismo ("2.5[kg]"), de um sinal (o "×")
-  ou de um ideograma. Desses, o que perdeu o espaço sai colado, como
-  antes do filtro ("Silva[(2020) ],").
+  Fora esses, o resto fica colado, porque no texto velho também podia
+  estar: o trecho que começa por pontuação, parêntese, aspas,
+  algarismo, matemática, um comando que não seja de fonte ou o acento
+  com chaves, e o que vem depois de uma palavra de controle
+  ("\\ldots[x]", também com o {}), da chave de outro comando
+  ("\\alvopergunta{p1}[Pergunta-se]", que abre o parágrafo), do acento
+  com chaves, do colchete que abre ("{[}"), da aspa reta ('"'), que
+  abre e fecha, do ’ e da aspa simples, que são também o apóstrofo
+  ("d’água"), do "\\}", de um literal, de um algarismo ("2.5[kg]"), de
+  um sinal (o "×") ou de um ideograma. Desses, o que perdeu o espaço
+  sai colado, como antes do filtro ("Silva[(2020) ],").
 
   A regra decide pelos caracteres em volta da marca, e erra em formas
   raras do TeX, que ficam como limites, sem conserto:
@@ -80,7 +94,19 @@ defeitos do latexdiff, e não do texto nem dos outros filtros:
     da marca;
   - o trecho apagado que começa pelo acento de letra sem chaves, que o
     latexdiff não junta às letras vizinhas ("pa\\c co" trocado por
-    "pa,", em que o "\\c co" vinha colado de propósito), ganha o espaço.
+    "pa,", em que o "\\c co" vinha colado de propósito), ganha o espaço;
+  - o grupo a mais depois do argumento ("\\emph{a}{b}[cria]") e o
+    argumento vazio ("\\emph{}[cria]") ganham o espaço, e o espaço entre
+    o comando e o argumento ("\\cite {x}[cria]") deixa o trecho colado;
+  - o comentário com a quebra de linha antes do trecho apagado ("café%
+    nota" e "[cria]" na linha seguinte) deixa o trecho colado;
+  - a busca acha a chave que abre a menos de 2000 caracteres da que
+    fecha, e a barra do comando a até 200 caracteres da chave que abre:
+    o argumento ou as opções da citação mais longos deixam o trecho
+    colado;
+  - o "\\\\emph{a}" (a quebra de linha e o texto "emph{a}") ganha o
+    espaço como o \\emph, e a chave sem par num comentário ou num
+    literal dentro do argumento desencontra a busca da chave que abre.
 
 A marca por letra fica fora das figuras e das tabelas (as marcas FL),
 onde o latexdiff também não a fazia, e fora do preâmbulo, que o filtro
@@ -137,6 +163,23 @@ FONTE = (r"\\(?:DIFdel(?:FL)?|emph"
 # não o junta às letras vizinhas, e o "caf\'{e}" trocado por "caf," sai
 # com o "\'{e}" apagado logo depois do "caf", que ali vem colado.
 ACENTO = r"""\\(?:["'`~^=.]\s*|[cvuHrkdbt]\s+)[A-Za-z]"""
+# O que fecha uma palavra impressa antes da marca: o parêntese, o
+# colchete e as aspas que fecham, e a chave do argumento de um comando de
+# fonte, do \enquote (o \TCCfechaaspas que o bin/fonte-no-latexdiff.py
+# põe no lugar do fim dele), de uma sigla, de uma citação ou de uma
+# referência ("\emph{framework}", "\gls{pr}", "\cite{x}", "\ref{x}").
+# No texto velho, a palavra apagada vinha depois de um espaço, salvo a
+# colada ao fechamento, como o plural ("\emph{a}s"). O ’ e a aspa
+# simples ficam de fora, porque são também o apóstrofo ("d’água"). A
+# chave de outro comando (\alvopergunta{p1}, que abre o parágrafo, o
+# \label, o acento com chaves) e o {} vazio (\ldots{}) não contam: ali o
+# texto vinha colado.
+FECHA = ")", "]", "''", "”", "»"
+IMPRIME = re.compile(
+    r"\\(?:emph|text(?:bf|md|it|sl|up|sc|tt|sf|rm|normal)"
+    r"|TCC(?:emph|textbf|textit|texttt|fechaaspas)|enquote|[gG]ls(?:pl)?"
+    r"|(?:text|paren|auto)?cites?|cite(?:author|year)|(?:auto)?ref)\*?"
+    r"(?:\[[^\[\]]*\]|\{[^{}]*\})*\Z")
 MARCADOR_DO_REALCE = "\\REALCEinicio{}", "\\REALCEfim{}"
 # Entre o \DIFdelbegin e o \DIFdel, o latexdiff põe numa linha comentada
 # o comando apagado que ele não marca, como o marcador do realce que saiu
@@ -156,16 +199,46 @@ def letra(c):
         ("LATIN ", "GREEK ", "CYRILLIC "))
 
 
-def depois_de_letra(tex, k):
-    """Se antes de k vem uma letra, com os acentos combinantes que a
-    seguem, e não o fim de uma palavra de controle (\\ldots). As letras
+def abre(tex, k):
+    """O índice da chave que abre a que fecha em tex[k], ou None. As chaves
+    escapadas (\\{, \\}) não contam."""
+    nivel = 0
+    for i in range(k, max(-1, k - 2000), -1):
+        if tex[i] not in "{}":
+            continue
+        barras = 0
+        while i - 1 - barras >= 0 and tex[i - 1 - barras] == "\\":
+            barras += 1
+        if barras % 2:
+            continue
+        nivel += 1 if tex[i] == "}" else -1
+        if nivel == 0:
+            return i
+    return None
+
+
+def depois_de_palavra(tex, k, leitura):
+    """Se antes de k vem o fim de uma palavra: uma letra, com os acentos
+    combinantes que a seguem, que não feche uma palavra de controle
+    (\\ldots), um fechamento (FECHA) que a leitura lê como texto, ou a
+    chave que fecha o argumento de um comando de fonte, do \\enquote, de
+    uma sigla, de uma citação ou de uma referência (IMPRIME). As letras
     depois de um número par de barras são palavra, como o "palavra" da
-    quebra de linha em "\\\\palavra". Os marcadores do realce, que o
-    bin/realce-no-latexdiff.py põe antes do latexdiff e tira depois deste
-    filtro, não imprimem nada, e a letra antes deles conta."""
+    quebra de linha em "\\\\palavra". Os marcadores do
+    realce, que o bin/realce-no-latexdiff.py põe antes do latexdiff e tira
+    depois deste filtro, não imprimem nada, e o que vem antes deles
+    conta."""
     while (marcador := next((m for m in MARCADOR_DO_REALCE
                              if tex.endswith(m, 0, k)), None)):
         k -= len(marcador)
+    if tex.endswith(FECHA, 0, k):
+        return leitura.texto_em(k - 1)  # não o \), o \] nem o fim do \verb)x)
+    if k > 0 and tex[k - 1] == "}":
+        if leitura.literal_em(k - 1) is not None or leitura.comando(k - 2):
+            return False  # no literal, ou o \}
+        ini = abre(tex, k - 1)
+        return (ini is not None
+                and IMPRIME.search(tex, max(0, ini - 200), ini) is not None)
     while k > 0 and re.fullmatch(COMBINANTE, tex[k - 1]):
         k -= 1
     if k == 0 or not letra(tex[k - 1]):
@@ -226,7 +299,7 @@ def consertar(tex):
         primeira = m["primeira"]
         if not (re.fullmatch(ACENTO, primeira) or letra(primeira)):
             continue
-        if depois_de_letra(tex, m.start()) and marca(m.start()):
+        if depois_de_palavra(tex, m.start(), leitura) and marca(m.start()):
             trocas.append((m.start(), m.start(), " "))
             coladas.add(m.start())
     for m in TROCA.finditer(tex, leitura.desde):
