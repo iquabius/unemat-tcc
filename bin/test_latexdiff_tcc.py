@@ -239,6 +239,107 @@ class EmphLongoApagado(Latexdiff):
         self.assertNotIn("Overfull \\hbox", self.compila())
 
 
+ASPAS = "\\usepackage{csquotes}\n"
+
+
+class EspacosEmVoltaDasMarcas(Latexdiff):
+    """O § 4.6 do capítulo de programação de 2026-11-28, que saía no PDF
+    como "deixama antiga" e "preçoscria" (bin/espaco-no-latexdiff.py),
+    com a marca por letra antes de pontuação, no meio da palavra e no fim
+    da linha, e a troca de letra, que fica marcada na palavra; o trecho
+    apagado colado começa também por \\emph ou vem depois dele, do
+    "(2020)" e do \\enquote, o "(x)" de "f(x)", que já
+    vinha colado, fica colado, e a figura fica sem a marca por letra,
+    como no latexdiff."""
+    CASO = (documento("""\
+        Antes do par. O par dos preços cria uma lista
+        nova e deixa a antiga como estava.
+        Uma frase que fica igual. A função f(x) aqui, outra frase que fica igual.
+        Uma frase que fica igual. Os cães \\emph{bravos} aqui, outra frase que fica igual.
+        Uma frase que fica igual. O \\emph{framework} cria uma, outra frase que fica igual.
+        Uma frase que fica igual. Em Silva (2020) cria uma, outra frase que fica igual.
+        Uma frase que fica igual. O \\enquote{estado} cria uma, outra frase que fica igual.
+        \\begin{figure}Uma legenda que fica igual, gato.\\end{figure}
+        Uma frase que fica igual. Depois ele deixa. Outra frase que fica igual.
+        Uma frase que fica igual. Depois ela canta
+        bem. Outra frase que fica igual.
+        Uma frase que fica igual. Os gatos pretos, outra frase que fica igual.
+        Uma frase que fica igual. Ele canta. Outra frase que fica igual.
+        Uma frase que fica igual. Ele cantou. Outra frase que fica igual.
+        """, ASPAS), documento("""\
+        Antes do par. No par dos preços, as duas versões criam uma lista
+        nova e deixam a antiga como estava.
+        Uma frase que fica igual. A função f, aqui, outra frase que fica igual.
+        Uma frase que fica igual. Os cães, aqui, outra frase que fica igual.
+        Uma frase que fica igual. O \\emph{framework}, as duas criam uma, outra frase que fica igual.
+        Uma frase que fica igual. Em Silva (2020), as duas criam uma, outra frase que fica igual.
+        Uma frase que fica igual. O \\enquote{estado}, as duas criam uma, outra frase que fica igual.
+        \\begin{figure}Uma legenda que fica igual, gatos.\\end{figure}
+        Uma frase que fica igual. Depois ele deixam. Outra frase que fica igual.
+        Uma frase que fica igual. Depois ela cantam
+        bem. Outra frase que fica igual.
+        Uma frase que fica igual. Os gato pretos, outra frase que fica igual.
+        Uma frase que fica igual. Ele caanta. Outra frase que fica igual.
+        Uma frase que fica igual. Ele cantor. Outra frase que fica igual.
+        """, ASPAS))
+
+    def test_as_palavras_saem_separadas_no_pdf(self):
+        # No LuaLaTeX, o fundo do lua-ul: o \sout e o \uwave do ulem no
+        # pdflatex saem no pdftotext como sinais entre as letras.
+        self.compila(motor="lualatex")
+        texto = " ".join(subprocess.run(
+            HOST + ["pdftotext", str(self.dir / "latexdiff.pdf"), "-"],
+            capture_output=True, text=True, check=True).stdout.split())
+        for trecho in ("preços cria , as duas", "deixam a antiga",
+                       "função f(x) , aqui", "cães bravos , aqui",
+                       "framework cria , as duas", "(2020) cria , as duas",
+                       "estado” cria , as duas",
+                       "ele deixam.", "cantam bem.", "gatos pretos,",
+                       "Ele caanta."):
+            self.assertIn(trecho, texto)
+
+    def test_so_a_letra_leva_a_marca(self):
+        texto = corpo(self.tex)
+        self.assertIn("deixa\\DIFaddbegin \\DIFadd{m}\\DIFaddend{} a antiga", texto)
+        self.assertIn("gato\\DIFdelbegin \\DIFdel{s}\\DIFdelend{} pretos", texto)
+        self.assertIn("ca\\DIFaddbegin \\DIFadd{a}\\DIFaddend nta", texto)
+        self.assertIn("\\DIFaddFL{gatos}", texto)  # na figura, a palavra inteira
+        self.assertIn("\\DIFdel{cantou}", texto)  # a troca de letra fica inteira
+
+
+class EspacosNoRealce(Latexdiff):
+    """Os espaços em volta das marcas na borda do \\realce, com os
+    marcadores do bin/realce-no-latexdiff.py entre a palavra e a marca: o
+    trecho apagado logo depois do realce que ficou, a letra a mais no fim
+    do realce de duas palavras, que sai sem ele, a troca no fim do
+    realce mudado por dentro e o realce que saiu inteiro, cujos
+    marcadores o latexdiff comenta (%DIFDELCMD)."""
+    PREAMBULO = "\\newcommand{\\realce}[1]{#1}\n"
+    CASO = (documento("""\
+        Uma frase que fica igual. \\realce{O par dos preços} cria uma lista nova.
+        Uma frase que fica igual. O par \\realce{ele deixa} a antiga, outra igual.
+        Uma frase que fica igual. Antes \\realce{preços cria} uma lista, outra igual.
+        Uma frase que fica igual. Os dois preços \\realce{somam uma lista nova} fim.
+        """, PREAMBULO), documento("""\
+        Uma frase que fica igual. \\realce{O par dos preços}, as duas criam uma lista nova.
+        Uma frase que fica igual. O par \\realce{ele deixam} a antiga, outra igual.
+        Uma frase que fica igual. Antes \\realce{preços, criam} uma lista, outra igual.
+        Uma frase que fica igual. Os dois preços, as duas criam fim.
+        """, PREAMBULO))
+
+    def test_as_palavras_saem_separadas_no_pdf(self):
+        self.compila(motor="lualatex")
+        texto = " ".join(subprocess.run(
+            HOST + ["pdftotext", str(self.dir / "latexdiff.pdf"), "-"],
+            capture_output=True, text=True, check=True).stdout.split())
+        for trecho in ("preços cria , as duas", "deixam a antiga",
+                       "criam uma lista", "dois preços somam"):
+            self.assertIn(trecho, texto)
+
+    def test_o_realce_que_ficou_volta(self):
+        self.assertIn("\\realce{O par dos preços}", corpo(self.tex))
+
+
 # O \fonte da unemat-comp.cls, lido dela, com o \par e o \vspace, que não
 # compilariam dentro do \sout se a marca cobrisse o comando inteiro.
 CLASSE = Path(__file__).resolve().parent.parent / "texto/latex/unemat-comp.cls"

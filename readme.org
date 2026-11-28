@@ -267,7 +267,10 @@
    a velha num comentário. A nota para o orientador cujo argumento
    opcional mudou cruza as marcas com a chave dela: o bloco acrescentado
    abre fora da nota e fecha dentro, e, se a palavra do começo também
-   mudou, a apagada sai antes da nota, no texto corrido.
+   mudou, a apagada sai antes da nota, no texto corrido. A palavra que
+   ganhou ou perdeu letras no fim cola na seguinte ("deixama
+   antiga"), e o trecho apagado depois de uma palavra que ganhou
+   pontuação cola nela ("preçoscria").
 
 ** Exportar pelo terminal
 
@@ -616,8 +619,53 @@
    no =pdflatex=, sai nas marcas de antes, o azul ondulado e o vermelho
    riscado. Ele também troca =\gls=, =\glspl=, =\Gls= e
    =\Glspl= por versões próprias, para a sigla aparecer no texto apagado
-   sem gastar a primeira ocorrência (ADR 0027, L5). A quebra de parágrafo
-   inserida ou removida, que o =latexdiff= não marca, sai como um ¶ pelo
+   sem gastar a primeira ocorrência (ADR 0027, L5). A palavra trocada
+   sozinha, sem outra palavra no bloco do =latexdiff=, que ganhou ou
+   perdeu letras num ponto só (e não a que trocou uma letra por outra,
+   que fica inteira, como no =latexdiff=) sai com só essas
+   letras marcadas e o espaço que vinha depois dela, e o trecho apagado
+   colado à palavra de antes ganha o espaço entre os dois, também quando
+   começa dentro do =\emph=, do =\texttt= ou de outro comando de fonte
+   da lista do filtro (=bin/espaco-no-latexdiff.py=); a troca colada à
+   palavra de antes fica inteira. No trecho colado, a letra dos dois
+   lados é a latina, a grega ou a cirílica, ou o acento em comando com
+   a letra sem chaves (=\'e=), e o =\realce= antes do trecho não conta:
+   o "\realce{gato}cão" trocado por "\realce{gato}," também ganha o
+   espaço, e o mesmo vale depois do parêntese, do colchete ou das aspas
+   que fecham, ou da chave que fecha o argumento de um comando de fonte,
+   do =\enquote=, de uma sigla (=\gls=, =\glspl=), de uma citação
+   (=\cite=, =\textcite=, =\autocite=...) ou de uma referência (=\ref=)
+   ("\emph{framework} cria" trocado por "\emph{framework},"), em que o
+   plural colado ao comando (=\emph{a}s=) ganha um espaço que não tinha.
+   O trecho apagado que não começa por uma dessas letras, como
+   "(2020)", ou que vem depois de uma palavra de controle (=\ldots=,
+   =\ldots{}=), da chave de outro comando (=\alvopergunta{p1}=), do
+   colchete que abre (={[}=), da aspa reta, que abre e fecha, do ’ e da
+   aspa simples, que são também o apóstrofo ("d’água"), do
+   acento com a letra entre chaves (=\'{e}=, =\c{c}=), de um algarismo,
+   de um sinal, como o "×", ou de um ideograma, continua colado: o
+   "caf\'{e}" trocado por "caf," sai com o =\'{e}= apagado colado, como
+   estava. A regra erra, sem conserto, em formas raras que o docstring
+   do filtro descreve: o trecho depois do =\\=, o que começa pelo acento
+   de letra sem chaves (=\c co=, que ganha o espaço), o comando de fonte com
+   outra chave ou um comentário antes da letra (=\emph{{cria}}=), o
+   comando apagado antes
+   da letra (=\relax=, =\LaTeX{}=), a palavra de controle com =@= antes
+   da marca, a letra de outro alfabeto que separa as palavras por
+   espaço, como a hebraica, a letra com acento combinante fora dos
+   cinco blocos do Unicode antes da marca e o KELVIN SIGN e o OHM SIGN, cujo nome no
+   Unicode não começa por LATIN nem GREEK, o grupo a mais depois do
+   argumento (=\emph{a}{b}=) e o argumento vazio (=\emph{}=), que ganham
+   o espaço, o espaço entre o comando e o argumento (=\cite {x}=), o
+   comentário com a quebra de linha antes do trecho e o argumento ou as
+   opções da citação muito longos, que o deixam colado, e as formas da
+   busca da chave que o docstring lista (=\\emph{a}=, a chave num
+   comentário ou num literal dentro do argumento). Nas figuras e nas tabelas
+   flutuantes (as marcas FL do =latexdiff=), como no =latexdiff=, e no
+   preâmbulo (o =\title= mudado), a palavra sai inteira, apagada e
+   reescrita. A quebra de
+   parágrafo inserida ou removida, que o =latexdiff= não marca, sai
+   como um ¶ pelo
    =bin/marcar-quebras.py=, que diz por quê: na marca do texto que entra
    no fim do parágrafo que a quebra inserida fecha, e na do que sai no
    meio do parágrafo que a removida juntou, que continua sem quebra. As quebras
@@ -628,7 +676,11 @@
    e o de uma ou duas palavras pode sair como mudado; o
    trecho realçado em que uma palavra mudou sai com as marcas do
    =latexdiff= e sem o realce, e o que tem um comentário sai sem o
-   realce, mesmo sem palavra mudada. O termo simples de
+   realce, mesmo sem palavra mudada. No realce que mudou por dentro, o
+   espaço depois da marca que fecha a mudança, logo antes do fim do
+   realce, se perde ainda quando a marca é a de uma figura ou de uma
+   tabela flutuante e quando um comentário vem entre ela e o fim do
+   realce ("deixama antiga"). O termo simples de
    =\emph=, =\textbf=, =\textit= ou =\texttt= conta como uma palavra só, pelo
    =bin/fonte-no-latexdiff.py=: o que mudou sai apagado e reescrito
    inteiro, e o que não mudou, colado a uma mudança, pode entrar no bloco

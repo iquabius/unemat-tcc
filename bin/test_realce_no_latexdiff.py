@@ -133,7 +133,37 @@ class Devolver(unittest.TestCase):
         self.assertEqual(
             rd.devolver("\\REALCEinicio{}a\\REALCEfim{} b \\REALCEinicio{}c "
                         "\\DIFdelbegin \\DIFdel{d}\\DIFdelend\\REALCEfim{} e"),
-            "\\realce{a} b c \\DIFdelbegin \\DIFdel{d}\\DIFdelend e")
+            "\\realce{a} b c \\DIFdelbegin \\DIFdel{d}\\DIFdelend{} e")
+
+    def test_marcador_depois_de_comando_deixa_o_espaco(self):
+        # "\realce{ele deixa} a" contra "\realce{ele deixam} a", pelo
+        # bin/espaco-no-latexdiff.py: sem o {}, o TeX pula o espaço depois
+        # do \DIFaddend e imprime "deixama".
+        self.assertEqual(
+            rd.devolver("par \\REALCEinicio{}ele deixa\\DIFaddbegin "
+                        "\\DIFadd{m}\\DIFaddend \\REALCEfim{} a antiga"),
+            "par ele deixa\\DIFaddbegin \\DIFadd{m}\\DIFaddend {} a antiga")
+
+    def test_marcador_depois_da_quebra_de_linha_sai_sem_o_grupo(self):
+        # "\realce{cão e \\f}i" contra "\realce{gatinho e \\f}i": o "f" é
+        # texto, e o "fi" fica junto; a quebra de linha entre o \DIFaddend
+        # e o marcador também deixa o {}.
+        self.assertEqual(
+            rd.devolver("O \\DIFdelbegin \\DIFdel{cão }\\DIFdelend \\DIFaddbegin "
+                        "\\DIFadd{gatinho }\\DIFaddend e \\\\f\\REALCEfim{}i aqui"),
+            "O \\DIFdelbegin \\DIFdel{cão }\\DIFdelend \\DIFaddbegin "
+            "\\DIFadd{gatinho }\\DIFaddend e \\\\fi aqui")
+        self.assertEqual(
+            rd.devolver("deixa\\DIFaddbegin \\DIFadd{m}\\DIFaddend\n\\REALCEfim{} a"),
+            "deixa\\DIFaddbegin \\DIFadd{m}\\DIFaddend\n{} a")
+
+    def test_marcador_depois_de_outro_comando_sai_inteiro(self):
+        # "\realce{gato aqui \MakeUppercase}{teste}" mudado por dentro: o {}
+        # que ficasse depois do \MakeUppercase tomaria o argumento dele.
+        self.assertEqual(
+            rd.devolver("\\REALCEinicio{}gato \\DIFdelbegin \\DIFdel{aqui}"
+                        "\\DIFdelend \\MakeUppercase\\REALCEfim{}{teste}"),
+            "gato \\DIFdelbegin \\DIFdel{aqui}\\DIFdelend \\MakeUppercase{teste}")
 
     def test_realce_do_preambulo_volta(self):
         self.assertEqual(
@@ -165,6 +195,17 @@ class Devolver(unittest.TestCase):
                         "\\verb|\\REALCEinicio{}c\\REALCEfim{}|\n"),
             "\\begin{document}\n\\begin{verbatim}\n\\realce{a % b}\n"
             "\\end{verbatim}\n\\verb|\\realce{c}|\n")
+
+    def test_marcador_que_sobra_num_literal_sai_sem_o_par_de_chaves(self):
+        # O código de um literal com o texto "\DIFaddend" antes do marcador
+        # de fim de um realce cujo início ficou noutra linha: no literal, o
+        # {} seria impresso.
+        self.assertEqual(
+            rd.devolver("\\begin{document}\n\\begin{verbatim}\n"
+                        "literal \\DIFaddend \\REALCEfim{} novo\n"
+                        "\\end{verbatim}\n"),
+            "\\begin{document}\n\\begin{verbatim}\n"
+            "literal \\DIFaddend  novo\n\\end{verbatim}\n")
 
 
 if __name__ == "__main__":

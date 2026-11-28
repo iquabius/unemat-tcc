@@ -24,10 +24,16 @@
 # fonte pelo \fonte, o ¶ das quebras com a fusão da removida, os
 # marcadores do realce, a troca dos comandos de fonte e das aspas, a
 # opção das notas fora da abertura e o nome do par de cada nota, a marca
-# dos verbetes do glossário, o \pergunta seguro e o nome do rótulo que
-# saiu no \ref apagado; lá, o
+# dos verbetes do glossário, o \pergunta seguro, o nome do rótulo que
+# saiu no \ref apagado e os espaços em volta das marcas; lá, o
 # --exclude-safecmd=realce deixa o \realce fora do \DIFadd, e o trecho que
 # só ganhou o realce sai apagado e reescrito.
+#
+# Espaços em volta das marcas: o MAXCHANGESLETTER=0 desliga a marca por
+# letra do latexdiff, que perde o espaço depois da palavra ("deixama
+# antiga"), e o bin/espaco-no-latexdiff.py a refaz guardando o espaço e
+# separa da palavra de antes o trecho apagado que colou nela
+# ("preçoscria").
 #
 # Siglas do glossaries (ADR 0027, L5): o latexdiff não sabe compor \gls,
 # \glspl, \Gls e \Glspl dentro do \DIFdel e os comentava, e a sigla sumia do
@@ -316,9 +322,10 @@ find "$TMP" -name '*.tex' -exec perl -0777 -i -pe '
 find "$TMP" -name '*.tex' -exec "$BIN/fonte-no-latexdiff.py" antes {} +
 
 latexdiff --flatten --packages=biblatex --config="$PICT" --config="$SIGLAS" \
-    --append-safecmd='TCC[a-z]+|pergunta' \
+    --config=MAXCHANGESLETTER=0 --append-safecmd='TCC[a-z]+|pergunta' \
     --append-textcmd=fonte --append-context2cmd='nota(?:mudou|pergunta)(?:TCC[a-z]+)?' \
     "$TMP/velho/$(basename "$1")" "$TMP/novo/$(basename "$2")" |
+  "$BIN/espaco-no-latexdiff.py" |
   "$BIN/nota-no-latexdiff.py" depois |
   "$BIN/fonte-no-latexdiff.py" depois |
   "$BIN/realce-no-latexdiff.py" depois |
