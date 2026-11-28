@@ -133,6 +133,13 @@ Object.assign(globalThis, { contarAvaliacoes });
 export const TEMPO_DE_SALVAMENTO_MS = 500;
 export const FORMULA_COM_FALHA = "falhar";
 
+/** As mensagens da região de salvamento; a falha diz a célula. */
+export const MENSAGENS = {
+  salvando: "Salvando…",
+  salvo: "Salvo",
+  falha: (nome: string) => `Falha ao salvar ${nome}.`,
+} as const;
+
 export type Edicao = { nome: string; formula: string };
 
 const salvas = new Map<string, string>();
