@@ -10,7 +10,7 @@ index 484e38b..036f674 100644
    "type": "module",
    "description": "Planilha em Solid (propagação granular, com signals)",
 diff --git a/solid+ciclo/src/main.tsx b/solid+ciclo+fila/src/main.tsx
-index 861420f..96aec34 100644
+index 861420f..aab823b 100644
 --- a/solid+ciclo/src/main.tsx
 +++ b/solid+ciclo+fila/src/main.tsx
 @@ -4,6 +4,7 @@ import {
@@ -21,7 +21,11 @@ index 861420f..96aec34 100644
    runWithOwner,
    type Accessor,
    type Setter,
-@@ -18,9 +19,12 @@ import {
+@@ -15,12 +16,16 @@ import {
+   ERRO,
+   MENSAGEM_DE_CICLO,
+   MENSAGEM_DE_ERRO,
++  MENSAGENS,
    avaliar,
    formatar,
    referencias,
@@ -34,7 +38,7 @@ index 861420f..96aec34 100644
  
  function OrcamentoDoMes() {
    // A fórmula de cada célula, num signal, no Map pelo nome da célula, como
-@@ -66,6 +70,22 @@ function OrcamentoDoMes() {
+@@ -66,6 +71,22 @@ function OrcamentoDoMes() {
    const formula = () => celulas.get(selecionada())!.formula();
    const [rascunho, setRascunho] = createSignal(formula());
  
@@ -57,7 +61,7 @@ index 861420f..96aec34 100644
    // A célula está num ciclo quando, seguindo as que ela cita, com a
    // fórmula nova na origem, se volta a ela. As marcas e a fórmula mudam
    // num batch, para os memos lerem as duas já atualizadas.
-@@ -89,6 +109,32 @@ function OrcamentoDoMes() {
+@@ -89,6 +110,32 @@ function OrcamentoDoMes() {
        for (const [nome, celula] of celulas) celula.marcar(emCiclo(nome));
        celulas.get(origem)!.alterar(nova);
      });
@@ -90,19 +94,19 @@ index 861420f..96aec34 100644
    }
  
    // Mostrar a fórmula da célula descarta o rascunho.
-@@ -148,8 +194,19 @@ function OrcamentoDoMes() {
+@@ -148,8 +195,19 @@ function OrcamentoDoMes() {
              ? MENSAGEM_DE_ERRO
              : ""}
        </p>
 +      <p class="salvamento" role="status">
 +        {andamento() === "salvando"
 +          ? falha()
-+            ? `Falha ao salvar ${falha()}. Salvando…`
-+            : "Salvando…"
++            ? `${MENSAGENS.falha(falha()!)} ${MENSAGENS.salvando}`
++            : MENSAGENS.salvando
 +          : andamento() === "terminado"
 +            ? falha()
-+              ? `Falha ao salvar ${falha()}.`
-+              : "Salvo"
++              ? MENSAGENS.falha(falha()!)
++              : MENSAGENS.salvo
 +            : ""}
 +      </p>
      </main>
