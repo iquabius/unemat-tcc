@@ -10,7 +10,7 @@ index 0d31690..9856675 100644
    "type": "module",
    "description": "Placar ao Vivo em Lit (propagação por re-renderização sobre o Web Component)",
 diff --git a/lit/src/main.ts b/lit+filtro/src/main.ts
-index 30e9720..e4f7fff 100644
+index 30e9720..c5a3bc0 100644
 --- a/lit/src/main.ts
 +++ b/lit+filtro/src/main.ts
 @@ -1,6 +1,8 @@
@@ -112,7 +112,7 @@ index 30e9720..e4f7fff 100644
 +              this.filtrar((evento.currentTarget as HTMLInputElement).value)}
 +        /></label>
 +        <p class="sem-jogos" ?hidden=${this.jogos.length > 0}>
-+          Nenhum jogo encontrado.
++          ${MENSAGENS.semResultado}
 +        </p>
          <table>
            <thead>

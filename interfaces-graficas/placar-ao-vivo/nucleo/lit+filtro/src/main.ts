@@ -164,7 +164,7 @@ class PainelDePlacares extends LitElement {
               this.filtrar((evento.currentTarget as HTMLInputElement).value)}
         /></label>
         <p class="sem-jogos" ?hidden=${this.jogos.length > 0}>
-          Nenhum jogo encontrado.
+          ${MENSAGENS.semResultado}
         </p>
         <table>
           <thead>
