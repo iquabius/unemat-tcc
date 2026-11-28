@@ -875,8 +875,9 @@
   objeto e a comparação.
   Como a avaliação cabe ao autor, nenhum outro avaliador confere as posições em
   cada dimensão.
-  Em métodos de inspeção, avaliadores diferentes acham problemas bem diferentes
-  na mesma interface [[cite:hertzum2003][p. 183]].
+  Em três dos métodos de avaliação de usabilidade mais usados, avaliadores
+  diferentes que examinam a mesma interface com o mesmo método acham problemas
+  bem diferentes [[cite:hertzum2003][p. 183]].
   A familiaridade do autor com as [[glspl:tecnologia]] é desigual, maior com o
   React.
   Na avaliação, que é subjetiva, esse desnível pode favorecer a [[gls:notacao]]

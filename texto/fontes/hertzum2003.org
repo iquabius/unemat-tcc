@@ -2,11 +2,20 @@
 #+startup: overview
 
 * [[file:../comparacao.org::O delineamento tem limitações em quatro pontos][comparacao: O delineamento tem limitações em quatro pontos]], p. 183
-- Frase: “Em métodos de inspeção, avaliadores diferentes acham problemas bem
-  diferentes na mesma interface (Hertzum; Jacobsen, 2003, p. 183).”
-- Trecho: “multiple evaluators evaluating the same interface with the same
-  UEM detect markedly different sets of problems”.
+- Frase: “Em três dos métodos de avaliação de usabilidade mais usados,
+  avaliadores diferentes que examinam a mesma interface com o mesmo método
+  acham problemas bem diferentes (Hertzum; Jacobsen, 2003, p. 183).”
+- Trecho: “cognitive walkthrough, heuristic evaluation, and thinking-aloud
+  studies – three of the most widely used UEMs – suffer from a substantial
+  evaluator effect in that multiple evaluators evaluating the same interface
+  with the same UEM detect markedly different sets of problems”.
 - Lido em: =acervo/hertzum2003-evaluator-effect.pdf=, pré-publicação, resumo; p. 183 pelo
   cabeçalho da pré-publicação (v. 15, n. 1, p. 183-204).
-- Conferido: 2026-10-09. Em 2026-11-02, o parágrafo passou a abrir com
-  "quatro pontos", e a frase não mudou.
+- Observação: dos três métodos, o percurso cognitivo e a avaliação heurística
+  são de inspeção (a heurística é uma “informal inspection technique”, na
+  introdução; “HE, which is also an inspection method”, seção 5.2), e no
+  terceiro o avaliador observa usuários. Até 2026-11-28, a frase dizia “Em
+  métodos de inspeção, avaliadores diferentes acham problemas bem diferentes na
+  mesma interface”, que generalizava a partir das duas inspeções e omitia “com
+  o mesmo método”.
+- Conferido: 2026-11-28.
