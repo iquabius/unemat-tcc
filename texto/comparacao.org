@@ -1003,8 +1003,8 @@
     No [[gls:dom]], um tratador de clique se liga tanto pela propriedade
     =onclick= quanto por =addEventListener=.
   - Concisão: :: a verbosidade da linguagem.
-    Há [[glspl:notacao]] prolixas, que ocupam espaço demais na área de exibição
-    (p. 117).
+    Há [[glspl:notacao]] prolixas, ou que ocupam espaço demais na área de
+    exibição (p. 117).
     A função de seta escreve um /callback/ com menos símbolos que a expressão
     =function=.
   - Operações mentais difíceis: :: a demanda alta sobre os recursos cognitivos,
