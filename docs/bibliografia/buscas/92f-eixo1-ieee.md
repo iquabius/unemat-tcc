@@ -1,4 +1,4 @@
-# Busca direta na IEEE Xplore, 2026-11-05
+# Busca direta na IEEE Xplore, 05/11/2026
 
 Feita pelo agente no navegador interno, sem verificação anti-robô, com o filtro
 de 2013 a 2026. A busca é pelos metadados, e as frases entre aspas não se
@@ -44,7 +44,7 @@ Três títulos pedem olhar:
   Concepts Using Comparative Application*. Já em
   `docs/bibliografia/buscas/90n-eixo4-busca-rp-usability.txt`.
 
-A C1 (8 resultados) e a C2 (3) rodaram exatas em 2026-11-05: nada novo sobre o
+A C1 (8 resultados) e a C2 (3) rodaram exatas em 05/11/2026: nada novo sobre o
 assunto. A primeira página da `"reactive programming"` e a segunda (14 títulos) foram
 vistas por título.
 

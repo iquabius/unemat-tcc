@@ -1,4 +1,4 @@
-# Quarto ciclo (tcc-t81w, 2026-10-26), eixo 3: iteração 1 nos dois sentidos de Mehlhorn e Hanenberg (2022, ICSE)
+# Quarto ciclo (tcc-t81w, 26/10/2026), eixo 3: iteração 1 nos dois sentidos de Mehlhorn e Hanenberg (2022, ICSE)
 # Comandos:
 #   python3 ~/.claude/skills/escrita-academica/scripts/buscar_literatura.py citantes 10.1145/3510003.3519016 --todos --n 50
 #   python3 ~/.claude/skills/escrita-academica/scripts/buscar_literatura.py referencias 10.1145/3510003.3519016 --n 100

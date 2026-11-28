@@ -1,4 +1,4 @@
-# Quarto ciclo (tcc-t81w, 2026-10-26), eixo 2: iteração 2, os dois sentidos a partir dos achados da iteração 1
+# Quarto ciclo (tcc-t81w, 26/10/2026), eixo 2: iteração 2, os dois sentidos a partir dos achados da iteração 1
 
 Os comandos rodaram sem `--sem-resumo`, para a triagem pelo resumo; os resumos foram tirados destas listas, que são a saída bruta do script reescrita uma linha por trabalho.
 

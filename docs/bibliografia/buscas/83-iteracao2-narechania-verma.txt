@@ -1,4 +1,4 @@
-# Terceira rodada (tcc-lf9, 2026-10-09), iteração 2: os incluídos da iteração 1, nos dois sentidos
+# Terceira rodada (tcc-lf9, 09/10/2026), iteração 2: os incluídos da iteração 1, nos dois sentidos
 
 ## Citantes de ProvenanceWidgets (Narechania et al., 2025, TVCG): 10
 - Composable Prompting Workspaces for Creative Writing: Exploration and Iteration Using Dynamic Widgets (2025) | Extended Abstracts of the CHI Conference on Human Factors in Computing Systems (CHI EA) | 10.1145/3706599.3720243

@@ -10,9 +10,9 @@ não entra: `git log --follow` a acha.
 O texto de um ADR que saiu se lê no pai do commit que o tirou:
 `git show <commit>^:docs/adr/<arquivo>`.
 
-## O corte de 2026-10-05
+## O corte de 05/10/2026
 
-Em 2026-10-05, o commit `48a60f68` levou os ADRs de 24 a 14: cada um
+Em 05/10/2026, o commit `48a60f68` levou os ADRs de 24 a 14: cada um
 entrou no que o substituía ou no que ele só completava, com a decisão
 anterior num "Em vez de", e as erratas entraram no texto.
 
@@ -29,13 +29,13 @@ anterior num "Em vez de", e as erratas entraram no texto.
 | 0019 | `0019-coordenacao-e-estrutura-da-tela-sao-duas-notacoes.md` | 0021 |
 | 0020 | `0020-notacao-muda-com-as-abstracoes-da-tecnologia.md` | 0021 |
 
-## A reescrita de 2026-10-25
+## A reescrita de 25/10/2026
 
-Em 2026-10-25, a reescrita dos ADRs na forma do ADR 0044 levou-os de 34
+Em 25/10/2026, a reescrita dos ADRs na forma do ADR 0044 levou-os de 34
 a 26: cada um entrou no ADR que o completava, ou, quando não passava nos
 três critérios de um ADR (caro de reverter, surpreendente sem contexto,
 com alternativa real), na regra, no verbete ou no docstring que já
-diziam quase tudo dele (decisões do autor em 2026-10-25). O commit vai
+diziam quase tudo dele (decisões do autor em 25/10/2026). O commit vai
 pelo assunto, que se acha no `git log`; o sha sai de
 `git log --diff-filter=D --format='%h %s' -- docs/adr/<arquivo>`.
 
@@ -50,11 +50,11 @@ pelo assunto, que se acha no `git log`; o sha sai de
 | 0036 | `0036-notas-de-fontes-por-assunto-com-ponto-de-entrada.md` | o `docs/AGENTS.md` e o ADR 0035 (a fronteira entre a matriz e a nota de fontes) | "Leva ao AGENTS.md as notas de docs/ por assunto" |
 | 0022 | `0022-corte-antes-da-frase-revisado-no-diff.md` | 0023 | "Reescreve o ADR 0023 com o corte antes da frase dentro dele" |
 
-## O redesenho de 2026-10-31
+## O redesenho de 31/10/2026
 
-Em 2026-10-31, o delineamento passou da cadeia de pares ao núcleo do
+Em 31/10/2026, o delineamento passou da cadeia de pares ao núcleo do
 Web Component e do React, e a terceira rodada, da biblioteca do
-ecossistema ao eixo da orquestração (decisões do autor em 2026-10-31).
+ecossistema ao eixo da orquestração (decisões do autor em 31/10/2026).
 A biblioteca do ecossistema foi aos trabalhos futuros, e o ADR que a
 escolhia saiu; a medida feita fica em
 `docs/plataformas/medida-das-bibliotecas.md`, para a conclusão.

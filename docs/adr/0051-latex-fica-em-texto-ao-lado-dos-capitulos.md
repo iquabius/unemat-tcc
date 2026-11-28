@@ -1,11 +1,11 @@
 # 0051. O LaTeX fica em texto ao lado dos capítulos
 
-2026-11-09. Quem escreve o texto sai de `texto/` para ir do `.org` de
+09/11/2026. Quem escreve o texto sai de `texto/` para ir do `.org` de
 um capítulo ao `.tex` que a exportação gera dele, e do link da matriz de
-fontes à entrada do glossário que o texto cita: desde 2026-10-05, o
+fontes à entrada do glossário que o texto cita: desde 05/10/2026, o
 LaTeX mora em `latex/`, na raiz (ADR 0025), com os capítulos em
 `latex/capitulos/`, o PDF ali mesmo ou, pelos scripts, em `pdf/`, e
-desde 2026-11-02 o `.venv` do estilo das listagens fica também na raiz.
+desde 02/11/2026 o `.venv` do estilo das listagens fica também na raiz.
 
 Critérios:
 
@@ -30,9 +30,9 @@ os auxiliares em `texto/pdf/auxiliares/`, pelo
 `texto/latexmkrc` o carrega para quem chama de `texto/`. O
 `requirements.txt` e o `.venv` do estilo das listagens vão para
 `texto/`, porque só a compilação os usa (decisões do autor de
-2026-11-09).
+09/11/2026).
 
-Em vez de: `latex/` na raiz, a decisão de 2026-10-05 (ADR 0025); cada
+Em vez de: `latex/` na raiz, a decisão de 05/10/2026 (ADR 0025); cada
 pasta da raiz guarda um tipo de material, e a máquina LaTeX não se
 mistura com o que o autor escreve; falha o primeiro critério.
 Em vez de: o `.tex` de cada capítulo solto em `texto/`, ao lado do

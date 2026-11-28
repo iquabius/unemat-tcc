@@ -1,7 +1,7 @@
 # O projeto de TCC de 2017 e o que mudou em 2026
 
 Referência. Compara o projeto entregue em agosto de 2017 com o TCC em
-2026-10-26, para a justificativa das mudanças ao curso (tcc-gtgw).
+26/10/2026, para a justificativa das mudanças ao curso (tcc-gtgw).
 Atualizada quando o recorte muda.
 
 **Conclusão.** O tema, programação de computadores, e a área do problema
@@ -11,12 +11,12 @@ comparação, de conceitos de paradigmas para modelos de programação,
 avaliados pela notação de cada tecnologia. Com ele mudaram a pergunta, os objetivos, as tecnologias, os programas e o rótulo do
 método. Se isso conta como mudança de tema, que o regimento só permite
 com autorização prévia da Coordenação (Anexo III, item 3, p. 17), é
-pergunta da orientação de 2026-10-09 (tcc-y4q, C1).
+pergunta da orientação de 09/10/2026 (tcc-y4q, C1).
 
 ## O projeto entregue
 
-Fonte: o repositório `../unemat-projeto-tcc`, com o texto de 2016-04-24 a
-2017-08-07; os commits de 2026-09-23 só consertam a compilação e as
+Fonte: o repositório `../unemat-projeto-tcc`, com o texto de 24/04/2016 a
+07/08/2017; os commits de 23/09/2026 só consertam a compilação e as
 referências. Orientação do Me. Alexandre Berndt.
 
 - **Título:** "Demonstração e Análise de Conceitos de Programação para
@@ -57,7 +57,7 @@ xstream entraram no `cases.org` em 2020.
 
 ## O que mudou
 
-| Item | Projeto de 2017 | TCC em 2026-10-26 |
+| Item | Projeto de 2017 | TCC em 26/10/2026 |
 |---|---|---|
 | Delimitação | Conceitos de programação para interfaces gráficas | Modelos de programação de interfaces gráficas, avaliados pela notação: a forma de escrever no código o estado, os valores derivados dele e a tela (ADR 0021) |
 | O que se compara | Conceitos declarativos de PF e PR × imperativos de POO com *callbacks* | Três modelos de programação: o imperativo por atualização manual, o declarativo por re-renderização e o declarativo por atualização granular, pela notação de cada tecnologia. PF, PR e POO ficam na fundamentação, e cada modelo de programação aplica conceitos de um ou mais paradigmas (ADR 0021) |
@@ -104,5 +104,5 @@ Kiss (2014) como precedente; a pesquisa exploratória.
 6. **A linguagem continua.** TypeScript é JavaScript com tipos, e a
    análise fica só nele, na web (ADR 0001). O Kotlin, a linguagem que o
    Android recomenda desde 2019 e a única do Compose, saiu com o Android
-   em 2026-10-17 (no ADR do Android,
+   em 17/10/2026 (no ADR do Android,
    `docs/processo/historico-dos-adrs.md`).

@@ -1,4 +1,4 @@
-# Quinto ciclo (2026-11-05 a 2026-11-06), eixo 1, a lacuna: citantes
+# Quinto ciclo (05/11/2026 a 06/11/2026), eixo 1, a lacuna: citantes
 
 Saída do `buscar_literatura.py` da skill `escrita-academica`, reescrita uma linha por trabalho; os resumos foram tirados.
 

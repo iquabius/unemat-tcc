@@ -1,10 +1,10 @@
 # 0052. As cópias informais têm backup no Wayback e num repositório privado
 
-2026-11-09. O autor lê páginas de documentação, posts de blog e
+09/11/2026. O autor lê páginas de documentação, posts de blog e
 palestras do YouTube, e a cópia que ele leu só existe no disco dele: se
 o site ou o vídeo sair do ar, a matriz de fontes, que cita as cópias
 pelo caminho (ADR 0038), aponta para um arquivo que ninguém mais acha,
-e quem lê o TCC não tem como conferir o trecho. Em 2026-11-09, o acervo
+e quem lê o TCC não tem como conferir o trecho. Em 09/11/2026, o acervo
 tinha 253 arquivos fora os PDFs, 29 MB, entre eles 72 páginas e posts
 em HTML ou Markdown e 8 transcrições de palestras, e das 7 linhas de
 `acervo/procedencia.tsv` que citam `web.archive.org`, 6 são de PDFs
@@ -62,5 +62,5 @@ informais, que somem com o site.
 Custo: cada download de página pede uma chamada ao Internet Archive e
 um commit noutro repositório, e o PDF continua só no disco.
 
-Fontes: `acervo/procedencia.tsv` e as contagens do acervo (2026-11-09);
+Fontes: `acervo/procedencia.tsv` e as contagens do acervo (09/11/2026);
 ADR 0038; ADR 0039.

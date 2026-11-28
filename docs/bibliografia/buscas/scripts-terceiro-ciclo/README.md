@@ -1,7 +1,7 @@
 # Scripts da coleta do terceiro ciclo da revisão
 
 Referência. Cópia do código que consultou o OpenAlex no terceiro ciclo
-da revisão bibliográfica (tcc-lf9, 2026-10-09), recriada em 2026-10-14
+da revisão bibliográfica (tcc-lf9, 09/10/2026), recriada em 14/10/2026
 (tcc-ds6j), porque os originais não foram guardados no repositório. O
 protocolo e os números estão em
 `docs/bibliografia/protocolo-da-revisao.md`, seção "Terceiro ciclo", e
@@ -15,7 +15,7 @@ já viram, a lista da saída 80, a busca no texto completo e o DOI
 avulso. Não refaz o código que formatou o texto das outras saídas nem a
 triagem, que ficam descritos na tabela abaixo.
 
-Em 2026-10-14, a conferência ao vivo reproduziu os 2 citantes de
+Em 14/10/2026, a conferência ao vivo reproduziu os 2 citantes de
 Zimmerle e Gama (2025), com o mesmo id do OpenAlex da saída 80, e as 38
 referências resolvidas de Verma, Odak e Narechania (2026) da saída 83.
 O OpenAlex muda com o tempo: rodar de novo dá números próximos, não
@@ -31,7 +31,7 @@ iguais.
 | 83 | `citantes` e `referencias`, com `sementes-iteracao2.txt` | o código que pôs os JSON em listas; a triagem |
 | 84 | nada: as referências de Kiss, Mernik et al. e Zimmerle (2024) saíram das cópias em `acervo/` | um filtro por termos de interface, PR ou DCs sobre a bibliografia de Zimmerle (2024), e a leitura das listas |
 | 85 | `filtro 'fulltext.search:"cognitive dimensions" <termo>'`, oito termos | o código que pôs os JSON em listas e cortou, nos resultados grandes, os de 2013 em diante com termo de programação ou interface no título; a triagem, com notas |
-| 86 | nada: o Google Acadêmico, pelas capturas do autor (2026-10-13) | tudo |
+| 86 | nada: o Google Acadêmico, pelas capturas do autor (13/10/2026) | tudo |
 
 Contagens: a saída 83 dá as referências resolvidas (51 e 38), e o
 apêndice da revisão e a nota da revisão contam os ids que o OpenAlex lista como
@@ -52,7 +52,7 @@ A pasta `dados/` é de trabalho e fica fora do git. O `juntar` marca como
 visto o que aparece nas saídas 00 a 79 desta pasta, pelo id do OpenAlex
 ou pelo DOI, e deixa fora do recorte os citantes anteriores a 2013 e os
 sem ano. Na lista, o sem ano sai como "(s.d.) [sem ano]", marca que a
-saída 80 guardada não tem: a coleta de 2026-10-09 o rotulava "[antes de
+saída 80 guardada não tem: a coleta de 09/10/2026 o rotulava "[antes de
 2013]". Mais detalhes no cabeçalho do `coleta.py`.
 
 Testes, sem rede, e a conferência ao vivo contra a saída 80:

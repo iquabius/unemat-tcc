@@ -1,4 +1,4 @@
-# Quarto ciclo (tcc-t81w, 2026-10-26), eixo 1: referências (snowballing para trás) dos incluídos mais fortes
+# Quarto ciclo (tcc-t81w, 26/10/2026), eixo 1: referências (snowballing para trás) dos incluídos mais fortes
 # As referências de Ramson et al. (2024, JOT) e de Hoffswell, Satyanarayan e Heer (2016, CGF) não vieram: o OpenAlex devolveu HTTP 429, orçamento diário esgotado para o IP. As de Ramson et al. foram lidas na lista do texto completo, sem trabalho novo.
 
 ## Referências de Debugging of RxJS-based applications (Alabor e Stolze, 2020), no OpenAlex: 4

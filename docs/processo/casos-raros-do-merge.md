@@ -30,7 +30,7 @@ Resolvido o conflito, o merge se conclui com `git commit -m "Mescla o
 ramo <ramo>: ..."`, e nunca com `git commit --no-edit`: a limpeza
 padrão da mensagem (o repositório não muda o `commit.cleanup`) deixa
 nela o bloco `# Conflicts:` com os arquivos, como no merge do ramo
-reescrita-dos-adrs em 2026-10-26. Antes de levar o merge ao ramo
+reescrita-dos-adrs em 26/10/2026. Antes de levar o merge ao ramo
 principal, confira `git log -1 --format=%B`: na worktree, o conserto
 ainda é de graça.
 
@@ -83,7 +83,7 @@ mensagem do commit do ramo, e não com `git commit -m "Mescla o ramo
 ..."`; o commit reaplicado tem um pai só, e o `--remerge-diff`, que
 refaz uma mesclagem, não se aplica: a resolução se lê no `git show`
 dele, que a mostra como a mudança sobre o novo pai (conferido em
-2026-11-12, com o git 2.56.0). Ela é código novo que ninguém revisou,
+12/11/2026, com o git 2.56.0). Ela é código novo que ninguém revisou,
 e a série reaplicada passa de novo pela `revisao-rigorosa`. Os commits
 reaplicados ganham sha novo sobre outro pai, e a marca de revisão não os
 acompanha

@@ -5,7 +5,7 @@ skill), e não a lista das fontes: cada link se abre e se confere na
 hora, com a data, porque os sites mudam de lugar e de versão. A versão
 vem sempre do
 `package.json` da implementação e do `interfaces-graficas/package-lock.json`;
-as que aparecem aqui são as de 2026-11-10 e servem só para avisar
+as que aparecem aqui são as de 10/11/2026 e servem só para avisar
 quando um site documentar outra versão maior.
 
 Quais tecnologias estão no núcleo, e quais bibliotecas entram na
@@ -44,7 +44,7 @@ quando houver.
 - Nível 2: os exemplos do MDN (repositório `mdn/web-components-examples`);
   7GUIs, TodoMVC e Component Party, a conferir.
 - Nível 3: o time da plataforma, pelo critério do `SKILL.md` (nível 3),
-  como o engenheiro do Chromium que a busca de 2026-11-12 do registro
+  como o engenheiro do Chromium que a busca de 12/11/2026 do registro
   do Web Component do Login achou na whatwg/html; o grupo do WICG que
   discute os *custom elements*, como lugar onde procurar quem atenda ao
   critério, a conferir.
@@ -53,17 +53,17 @@ quando houver.
 
 ## Lit
 
-- Versão em 2026-11-10: 3.3.3 (`lit`).
+- Versão em 10/11/2026: 3.3.3 (`lit`).
 - Nível 1: lit.dev, "Docs", na versão 3.
 - Nível 2: o *playground* e os exemplos de lit.dev; os repositórios
   `lit/lit`; o TodoMVC, em `examples/lit/` de `tastejs/todomvc` (o
-  `README.org` do Lit no Placar ao Vivo, 2026-11-11); 7GUIs e
+  `README.org` do Lit no Placar ao Vivo, 11/11/2026); 7GUIs e
   Component Party, a conferir.
 - Nível 3: o blog de lit.dev e as discussões do repositório `lit/lit`.
 
 ## React
 
-- Versão em 2026-11-10: 19.3.0 (`react`, `react-dom`).
+- Versão em 10/11/2026: 19.3.0 (`react`, `react-dom`).
 - Nível 1: react.dev, "Learn" e "Reference"; a página "You Might Not
   Need an Effect" e a de `useSyncExternalStore` tocam a coordenação
   que as interfaces comparam.
@@ -74,7 +74,7 @@ quando houver.
 
 ## Solid
 
-- Versão em 2026-11-10: 1.9.15 (`solid-js`). Confira se
+- Versão em 10/11/2026: 1.9.15 (`solid-js`). Confira se
   docs.solidjs.com ainda documenta a versão 1 antes de citar: se o site
   passar à 2, a página da 1 é a que vale.
 - Nível 1: docs.solidjs.com, os conceitos (sinais, derivados, efeitos)
@@ -88,7 +88,7 @@ quando houver.
 
 - Versão: a que o protótipo da ponte e a tarefa da implementação
   fixarem; o pacote ainda não estava no `package-lock.json` em
-  2026-11-10.
+  10/11/2026.
 - Nível 1: effect.website, na versão maior instalada.
 - Nível 2: os exemplos dos repositórios da organização `Effect-TS`, a
   conferir.
@@ -100,7 +100,7 @@ quando houver.
 ## RxJS (terceira rodada)
 
 - Versão: a que a tarefa da implementação fixar; o pacote ainda não
-  estava no `package-lock.json` em 2026-11-10.
+  estava no `package-lock.json` em 10/11/2026.
 - Nível 1: rxjs.dev, guia e referência da API.
 - Nível 2: os exemplos de rxjs.dev e o repositório `ReactiveX/rxjs`,
   a conferir.

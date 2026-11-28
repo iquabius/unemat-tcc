@@ -5,7 +5,7 @@ Base para planejar, cortar e reler um bloco antes da revisão frase a frase.
 que vem antes: o que entra, em que ordem, quanto, e quando reler. Cada
 técnica traz a fonte para o comentário ao autor.
 
-Origem: pesquisa de 2026-09-27 sobre Paulo Freire, Eduardo Galeano e
+Origem: pesquisa de 27/09/2026 sobre Paulo Freire, Eduardo Galeano e
 Stephen King como fontes de técnica, cruzada com a literatura de escrita
 acadêmica. Os três ajudam no processo e no corte. Nenhum deles ensina a
 estrutura de um texto acadêmico ou a frase técnica, e as regras de frase
@@ -120,7 +120,7 @@ de King perdem para a evidência (seção 5).
   ("Concreto antes do abstrato", seção 4), e quem conhece o tema é o pior
   juiz de que ele sobra (a maldição do conhecimento, também na seção 4).
   No teste do silêncio, pergunte que elo a ilustração torna concreto; se
-  nenhum, ela sai. (Critério de 2026-10-07: um corte levou essas duas
+  nenhum, ela sai. (Critério de 07/10/2026: um corte levou essas duas
   frases, a primeira como "dado que só ilustra" e a segunda porque outro
   capítulo já trazia as planilhas, e o autor as recolocou.)
 - **A pesquisa fica no fundo.** Em *Sobre a escrita*, a pesquisa serve à
@@ -302,7 +302,7 @@ da revisão frase a frase. Em resumo:
    sobre as primeiras frases dos parágrafos tocados, em sequência, e com a
    medida de novo. O rebalanceamento pode criar o parágrafo longo que o
    corte olharia de novo: quem para é o autor, quando nenhum sinal pede
-   um movimento que ele queira fazer. (Critério de 2026-10-08: a
+   um movimento que ele queira fazer. (Critério de 08/10/2026: a
    introdução de um TCC, cortada de cerca de 4.000 para cerca de 2.600
    palavras, chegou ao rebalanceamento, depois das passadas que se
    seguiram ao corte, com um parágrafo de 43 palavras ao lado de um de

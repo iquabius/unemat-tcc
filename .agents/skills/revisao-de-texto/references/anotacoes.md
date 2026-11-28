@@ -3,10 +3,10 @@
 As notas para o orientador usam o todonotes, em três comandos do
 `texto/latex/tcc.tex` que dizem a função de cada nota pela cor, com o realce do
 soul na frase a que uma pergunta se refere e a página "Assuntos", que abre
-o PDF antes da capa. Escolha do autor em 2026-10-09, depois de mapear e
+o PDF antes da capa. Escolha do autor em 09/10/2026, depois de mapear e
 testar as formas abaixo na classe do TCC (pdflatex: a classe carrega
 `inputenc` e `pslatex`); a página passou para antes da capa, com a
-legenda das cores, em 2026-11-03 (05b9c820). A regra curta está no
+legenda das cores, em 03/11/2026 (05b9c820). A regra curta está no
 `texto/AGENTS.md`; aqui ficam o mapa, os testes e o que conferir no
 PDF.
 
@@ -55,8 +55,8 @@ PDF.
 - O PDF não diz data nem "orientação": o rótulo é o assunto, e a legenda
   diz só o que cada cor quer dizer.
 - A versão entregue (`\usepackage[disable]{todonotes}`) tira as notas, a
-  página "Assuntos" e o realce; testado em 2026-10-09 e, com a página
-  antes da capa, em 2026-11-03.
+  página "Assuntos" e o realce; testado em 09/10/2026 e, com a página
+  antes da capa, em 03/11/2026.
 
 ## O texto da nota: copy e ênfase
 
@@ -95,7 +95,7 @@ mesma passada:
   citação nem sigla), e o sublinhado disputa com o realce, que já marca o
   trecho do texto.
 
-Exemplos de 2026-10-09: "O projeto a dizia exploratória" pedia o
+Exemplos de 09/10/2026: "O projeto a dizia exploratória" pedia o
 antecedente ("a pesquisa"); "O das listas sai" se referia a um objetivo
 que a frase anterior não nomeava; "Declarar aqui" virou "nas limitações e
 nos controles".
@@ -107,11 +107,11 @@ nos controles".
   vai para o corpo, ou a nota sai do parágrafo vizinho.
 - A margem tem 2,4 cm, umas 15 letras por linha em `scriptsize`: nota de
   margem com mais de duas frases fica difícil de ler (achado de
-  2026-10-07); vai para o corpo.
+  07/10/2026); vai para o corpo.
 - A nota de margem que passa da borda inferior da página sai cortada, e o
   todonotes não a move sozinho. Ela sobe com a opção `acima` do
   `texto/latex/tcc.tex`, `\notapergunta[acima=2cm]{...}`, e a linha até a frase
-  acompanha (2026-11-04, notas 2 e 3 da introdução). A medida se escolhe à
+  acompanha (04/11/2026, notas 2 e 3 da introdução). A medida se escolhe à
   mão e se confere de novo no PDF quando o texto muda de lugar na página.
 - O realce não cobre citação nem sigla. Com `\textcite`, `\cite` ou `\gls`
   dentro, o `\hl` do soul não compila ("Argument of \blx@citeargs@i has an
@@ -144,7 +144,7 @@ nos controles".
   quase por inteiro (menos de metade das palavras da mais curta em
   comum, na mesma ordem) sai como apagada e nova; e o argumento
   opcional mudado sai sem marca
-  (`bin/nota-no-latexdiff.py`, 2026-11-24 e 2026-11-26).
+  (`bin/nota-no-latexdiff.py`, 24/11/2026 e 26/11/2026).
 - O trecho que só ganhou o realce sai no PDF do latexdiff sem marca de
   mudança e em laranja, salvo o de uma ou duas palavras (abaixo). O
   `bin/latexdiff-tcc.sh` troca cada `\realce{X}` fora de comentário e fora
@@ -157,7 +157,7 @@ nos controles".
   `\highLight` do lua-ul, o `\realce` também não volta. Isso
   inclui a frase nova que já entra realçada, que só ganha o laranja no PDF
   do latexdiff depois do commit, e o realce que cresce sobre palavras que
-  já estavam no texto. Escolha do autor em 2026-10-10. O realce que sai do
+  já estavam no texto. Escolha do autor em 10/10/2026. O realce que sai do
   texto não deixa marca, salvo o de uma ou duas palavras, porque tirá-lo
   não muda as palavras, e o latexdiff só marca palavras. O trecho com um
   comentário (`%`) dentro também sai sem o laranja, porque o `\hl` não
@@ -166,7 +166,7 @@ nos controles".
   e reescrito, sem o laranja: o latexdiff 1.4.0 junta à mudança vizinha o
   trecho igual com menos de três palavras (`MINWORDSBLOCK=3`), e os
   marcadores contam como mudança. Baixar o `MINWORDSBLOCK` resolveria, mas
-  picotaria a saída inteira do latexdiff em blocos menores (2026-10-10).
+  picotaria a saída inteira do latexdiff em blocos menores (10/10/2026).
 - O `git latexdiff` do `readme.org` não passa pelo `bin/latexdiff-tcc.sh` e
   usa `--exclude-safecmd=realce`, que deixa o `\realce` fora do `\DIFadd`:
   compila, e o trecho que só ganhou o realce sai apagado e reescrito, em
@@ -179,9 +179,9 @@ nos controles".
   `\newcommand{\realce}[1]{#1}` do ramo `[disable]` passa, e o `\realce`
   caía dentro do `\DIFadd`, no pdflatex um `\uwave` do ulem, onde o `\hl`
   não compila ("Leaders not followed by proper glue"). Nas amostras de
-  2026-10-09, o `\realce` ficou fora do `\DIFadd` só onde o preâmbulo não
+  09/10/2026, o `\realce` ficou fora do `\DIFadd` só onde o preâmbulo não
   o definia como `{#1}`.
-- Alternativas descartadas em 2026-10-10: nenhuma opção do latexdiff faz
+- Alternativas descartadas em 10/10/2026: nenhuma opção do latexdiff faz
   um envoltório contar como texto igual (`--append-textcmd=realce` dá
   `\realce{\DIFadd{X}}`, e o seguro vence o de texto);
   `--exclude-safecmd=realce` deixa o `\realce` fora do `\DIFadd` e mostra o
@@ -191,7 +191,7 @@ nos controles".
   `\realce` das duas versões sem devolvê-lo deixa o trecho sem marca de
   mudança e perde o laranja.
 - O negrito dentro da nota sai no PDF do latexdiff: a nota fica fora do
-  `\DIFadd` (2026-10-10).
+  `\DIFadd` (10/10/2026).
 - Um comando com dois argumentos obrigatórios, como o `\hlfix` da
   documentação do todonotes (1.8.13), realce e nota numa chamada só, cai
   inteiro no `\DIFadd`, e no pdflatex o `\todo` dentro do ulem não
@@ -199,11 +199,11 @@ nos controles".
 
 ## O mapa
 
-Documentação consultada no CTAN em 2026-10-09: todonotes 1.1.7
-(2024-01-05; a do host), soul 3.2 (2026-03-06; host 3.1), lua-ul 0.2.1
-(2024-02-26), changes 4.2.1 (2021-07-15; fora do host), pdfcomment 3.0b
-(2026-06-15; host 2.4a, de 2018) e marginnote 1.5 (2026-06-15; host 1.4d).
-O `texdoc` do host não tem a documentação local. Em 2026-11-12, o lua-ul
+Documentação consultada no CTAN em 09/10/2026: todonotes 1.1.7
+(05/01/2024; a do host), soul 3.2 (06/03/2026; host 3.1), lua-ul 0.2.1
+(26/02/2024), changes 4.2.1 (15/07/2021; fora do host), pdfcomment 3.0b
+(15/06/2026; host 2.4a, de 2018) e marginnote 1.5 (15/06/2026; host 1.4d).
+O `texdoc` do host não tem a documentação local. Em 12/11/2026, o lua-ul
 passou a dar o fundo das mudanças no PDF do latexdiff, que sai no
 LuaLaTeX (`bin/latexdiff-ao-vivo.sh`, pelo `bin/latexdiff-tcc.sh`),
 e continua fora do PDF do TCC, que sai no pdflatex. Entre marcos, o latexdiff sai no pdflatex quando a classe

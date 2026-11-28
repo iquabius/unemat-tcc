@@ -31,8 +31,8 @@ enxerga sozinho.
 
 Os trechos de Anthony, Posteguillo, Motta-Roth e Hendges, Prodanov e
 Freitas, Leal e Wazlawick citados nas duas seções sobre a introdução e a
-justificativa foram lidos no PDF em 2026-10-02, e o de Anthony sobre as
-definições, relido em 2026-11-03; a página é a da publicação.
+justificativa foram lidos no PDF em 02/10/2026, e o de Anthony sobre as
+definições, relido em 03/11/2026; a página é a da publicação.
 
 ## A cadeia que precisa fechar
 

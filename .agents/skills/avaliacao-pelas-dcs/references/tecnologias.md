@@ -24,9 +24,9 @@ não entram como sinal de nenhuma DC.
 O núcleo do ADR 0013 são o Web Component, o Lit, o React e o Solid, na
 primeira e na segunda rodada, e, na terceira, as seis implementações
 que os seis passos do Login e do Placar ao Vivo trazem a
-partir deles (ADR 0029), em `nucleo/`, que em 2026-11-16 ainda não
+partir deles (ADR 0029), em `nucleo/`, que em 16/11/2026 ainda não
 têm pasta. O entorno do núcleo, o Cycle.js, foi aos trabalhos futuros
-em 2026-11-10 (ADR 0042), e nenhuma interface tem `entorno/`; o item
+em 10/11/2026 (ADR 0042), e nenhuma interface tem `entorno/`; o item
 dele, no fim, fica para quando ele voltar. O título de cada seção diz
 a célula, a orquestração × a propagação (ADR 0021), menos o do
 Cycle.js, que se leria sem controle. A forma de cada implementação e o
@@ -66,7 +66,7 @@ escritas na tela; pelo contrato de responsabilidades (ADR 0048), o
 que some da tela sai pela condição no *template*, como no React, e,
 no Login e no Placar ao Vivo, o estado tem a estrutura do React; e o
 dado trocado por uma cópia, como os mapas da
-Planilha e, até 2026-11-09, a lista do Desenhador de Círculos. O passo
+Planilha e, até 09/11/2026, a lista do Desenhador de Círculos. O passo
 do Lit ao React é o passo de controle, na mesma célula, e muda a
 montagem, do *template* ao JSX, e o modelo de componente, da classe à
 função (ADR 0013).
@@ -97,14 +97,14 @@ que leem *signals* se atualizam sozinhas, e as *props* não se
 desestruturam direto, para não perder a leitura (o `splitProps` as
 separa sem perdê-la); a limpeza no `onCleanup`; o
 JSX num dialeto um pouco diferente (`class`, `<Show>`, `<For>`). O
-código veio da cadeia de pares (até 2026-10-30), e a orquestração da
-Busca (`createResource`), que saiu do conjunto em 2026-11-09 e do
-código em 2026-11-10, diferia da do React.
+código veio da cadeia de pares (até 30/10/2026), e a orquestração da
+Busca (`createResource`), que saiu do conjunto em 09/11/2026 e do
+código em 10/11/2026, diferia da do React.
 Documentação: docs.solidjs.com.
 
 ## Terceira rodada: as seis implementações novas
 
-As implementações ainda não têm código (2026-11-08): cada ponto vem dos
+As implementações ainda não têm código (08/11/2026): cada ponto vem dos
 ADRs 0013 e 0029 e fica "a conferir" no código da interface antes do
 guia.
 
@@ -112,7 +112,7 @@ guia.
   Component: o código espera o próximo evento e segue em ordem, com a
   espera escrita como `yield*`; a montagem e a propagação ficam as do
   Web Component. A ponte pelo `Stream.fromEventListener` e a limpeza ao
-  sair da tela se testaram no protótipo do Login de 2026-11-10 e ficam a
+  sair da tela se testaram no protótipo do Login de 10/11/2026 e ficam a
   conferir no código da interface (ADR 0029).
   Documentação: effect.website.
 - **React com `useReducer`** (mensagem × re-renderização): o tratador
@@ -139,7 +139,7 @@ guia.
 
 ## Entorno do núcleo
 
-Nos trabalhos futuros desde 2026-11-10 (ADR 0042); quando voltar, se
+Nos trabalhos futuros desde 10/11/2026 (ADR 0042); quando voltar, se
 lê depois da análise, contra a implementação de que parte.
 
 - **Cycle.js** (`entorno/cycle/`, sem código), a partir do React com

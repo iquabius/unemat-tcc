@@ -1,4 +1,4 @@
-# Quarto ciclo (tcc-t81w, 2026-10-26), eixo 4: consulta 'observer pattern reactive programming comparison', desde 2013
+# Quarto ciclo (tcc-t81w, 26/10/2026), eixo 4: consulta 'observer pattern reactive programming comparison', desde 2013
 # Comando: python3 buscar_literatura.py buscar "observer pattern reactive programming comparison" --desde 2013 --n 25
 # OpenAlex: 7 resultados no OpenAlex (mostrando 7, ordem: relevancia)
 

@@ -12,8 +12,8 @@ partem da raiz desse lugar.
 
 O texto fica no ramo principal (`main`) do checkout principal, com a revisão de
 `texto/AGENTS.md`. Todo o resto que muda código, ferramenta ou instrução
-de agente chega ao ramo principal por um ramo revisado (decisão de 2026-10-07,
-revista em 2026-10-14, a mesma dos dotfiles). O que foi enviado é
+de agente chega ao ramo principal por um ramo revisado (decisão de 07/10/2026,
+revista em 14/10/2026, a mesma dos dotfiles). O que foi enviado é
 registro e não se reescreve, e o que está no ramo principal só na mensagem,
 antes do push e com o aprovo do autor (seção "Commits"); o ramo ainda
 não mesclado é provisório, e a história dele se condensa antes do merge
@@ -30,7 +30,7 @@ não mesclado é provisório, e a história dele se condensa antes do merge
    pelo `EnterWorktree` com o mesmo `path`. A sessão que o app desktop
    abre já dentro de uma worktree tem outra guarda, sem chave do
    `settings.json` que a solte (o `worktree.bgIsolation` vale só para as
-   sessões em segundo plano). Medido em 2026-11-12, numa sessão assim:
+   sessões em segundo plano). Medido em 12/11/2026, numa sessão assim:
    o Write no checkout principal é recusado (o Edit não se testou), o
    `ExitWorktree` responde que não há sessão do `EnterWorktree` para
    encerrar, e o git apontado ao checkout principal pelo `-C` passa,
@@ -48,8 +48,8 @@ não mesclado é provisório, e a história dele se condensa antes do merge
    (seção "Tarefas").
    Nunca `git switch -c` no checkout principal: o ramo ali desvia para
    ele os commits das outras sessões e do Emacs, como o ADR que caiu num
-   ramo em 2026-10-17. Antes de criar um ramo, confira `pwd` e `git
-   worktree list`, sem confiar no pedido: em 2026-10-24, um pedido disse
+   ramo em 17/10/2026. Antes de criar um ramo, confira `pwd` e `git
+   worktree list`, sem confiar no pedido: em 24/10/2026, um pedido disse
    que a sessão rodava numa worktree, e ela estava no checkout
    principal. O `claude-revisao-guarda` recusa ao Claude Code, e ao
    Codex Desktop com os hooks da camada privada instalados e aprovados
@@ -61,7 +61,7 @@ não mesclado é provisório, e a história dele se condensa antes do merge
    restauração de arquivos e tudo numa worktree passam, e o que ele não
    vê está no `pacotes/bin/readme.md` dos dotfiles públicos, seção "O
    checkout principal fica no ramo principal" (decisão do autor de
-   2026-11-12).
+   12/11/2026).
    Se o autor pedir o ramo ali, avise do risco antes, e quem troca o
    checkout para ele é o autor; se aparecer no ramo um commit alheio,
    diga a ele na hora.
@@ -83,7 +83,7 @@ não mesclado é provisório, e a história dele se condensa antes do merge
    decisão, por exemplo), vai num ramo numa worktree, como um ramo só de
    instrução, e cada pedaço chega ao ramo principal por fast-forward
    assim que a checagem de fatos abaixo dá pronto, para o ramo principal
-   andar logo (decisão de 2026-11-08). Em todo ramo, com código ou sem, as mensagens de `git log
+   andar logo (decisão de 08/11/2026). Em todo ramo, com código ou sem, as mensagens de `git log
    $(git merge-base main HEAD)..HEAD` passam pela checagem de fatos da
    skill `checagem-de-fatos` (cartucho
    `cartuchos-de-fatos/mensagem-de-commit.md` da `mensagem-de-commit`): na
@@ -94,7 +94,7 @@ não mesclado é provisório, e a história dele se condensa antes do merge
    no passo 4,
    porque no ramo o conserto é de graça, e a mensagem que chega ao
    ramo principal só se reescreve pela regra da seção "Commits" (decisão de
-   2026-10-17, revista em 2026-10-26).
+   17/10/2026, revista em 26/10/2026).
 4. **Cada achado bloqueante vira um conserto** no ramo: `git commit
    --fixup=<commit que ele corrige>`, ou commit novo quando ele não
    corrige um commit só. Revise de novo até o veredito **Pronto para o
@@ -139,10 +139,10 @@ não mesclado é provisório, e a história dele se condensa antes do merge
    favorável e dos testes. O merge é montado na worktree e levado ao ramo principal por fast-forward,
    porque o índice do checkout principal pode guardar o texto não
    aprovado e o `git merge --no-ff` recusa índice com mudança (o fast-forward o
-   preserva, testado em 2026-10-07). O fast-forward roda no checkout
+   preserva, testado em 07/10/2026). O fast-forward roda no checkout
    principal, depois do `ExitWorktree` com `keep`: de outra worktree, o
    git recusa avançar o ramo principal que está em uso nele (`git branch -f` e
-   `git push .`, testados em 2026-10-23). Na sessão que o app abre já
+   `git push .`, testados em 23/10/2026). Na sessão que o app abre já
    dentro da worktree, os comandos do checkout principal (o
    fast-forward, o `git revisao pendente` e os do `.beads/issues.jsonl`
    no primeiro item abaixo) vão pelo `-C`, sem o `ExitWorktree` nem a
@@ -256,7 +256,7 @@ sessão, compare o blob preparado (`git rev-parse :<arquivo>`) com o
 mesmo arquivo nos commits anteriores (`git rev-parse <sha>:<arquivo>`):
 se bater com um HEAD antigo, provavelmente é resto do índice
 temporário, e sai com `git restore --staged <arquivo>`, com o aprovo do
-autor. Em 2026-11-07,
+autor. Em 07/11/2026,
 duas sessões preservaram assim no índice uma remoção do
 `acervo/procedencia.tsv` que ninguém fez.
 
@@ -267,7 +267,7 @@ junto. Logo antes do `git commit`, o agente confere de novo `git diff
 --stat HEAD -- <arquivos>` e para se vier mais do que a mudança
 conferida; com o autor ou outra sessão trabalhando no mesmo checkout,
 commita por índice temporário, montado do `HEAD` com o patch conferido
-(`git apply --cached`), que não pega o que mudou depois. Em 2026-11-01,
+(`git apply --cached`), que não pega o que mudou depois. Em 01/11/2026,
 um commit do agente por caminho levou do `texto/refs.bib` uma entrada
 que outra sessão acrescentou depois da conferência, e saiu refeito por
 amend, com o aprovo do autor.
@@ -302,7 +302,7 @@ oito DCs" pelo commit que tira a frase que as excluía).
 O commit feito direto no ramo principal (o texto, as tarefas) não passa pela
 revisão de um ramo, e a conferência do agente que escreveu a mensagem é
 cega para o erro que ele mesmo trouxe, como o nome de autor copiado de
-uma tarefa (2026-10-26). Antes dele, um subagente read-only, sem o
+uma tarefa (26/10/2026). Antes dele, um subagente read-only, sem o
 contexto da sessão, confere a mensagem proposta contra a mudança
 preparada (cartucho `cartuchos-de-fatos/mensagem-de-commit.md` da
 `mensagem-de-commit`, momento 1b, com a
@@ -313,7 +313,7 @@ junto do `git diff`, no mesmo aprovo.
 Esse é o momento em que o conserto é de graça. Depois do commit, no
 ramo, o passo 4 de "Código: ramo, revisão, merge"; no ramo principal, o
 commit ainda não enviado (`git log origin/main..main`) se conserta
-só na mensagem e com o aprovo do autor (decisão de 2026-10-26), sem
+só na mensagem e com o aprovo do autor (decisão de 26/10/2026), sem
 levar o texto não aprovado do índice nem da árvore:
 
 - a ponta: `git commit --amend --only -F <arquivo>`, que troca só a
@@ -327,7 +327,7 @@ formatação ou de redação, sai direto, e o agente o conta depois numa
 linha: o corpo requebrado em 72 colunas, o termo trocado pelo do
 `GLOSSARY.md`, a frase refeita pela regra do `AGENTS.md`, e também a
 mensagem do commit do ramo principal ainda não enviado, cujo aprovo já
-está dado para esse conserto (decisão de 2026-11-07). Pedem o aprovo o
+está dado para esse conserto (decisão de 07/11/2026). Pedem o aprovo o
 que muda um fato ou uma decisão e a frase do `texto/*.org` (ADR 0023);
 o commit enviado continua sem reescrita (parágrafo abaixo). A largura
 de uma linha se conta por caracteres, e não pelo `awk`, que pode contar

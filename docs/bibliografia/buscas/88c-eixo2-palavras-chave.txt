@@ -1,4 +1,4 @@
-# Quarto ciclo (tcc-t81w, 2026-10-26), eixo 2: consultas por palavras-chave no OpenAlex, de 2013 em diante
+# Quarto ciclo (tcc-t81w, 26/10/2026), eixo 2: consultas por palavras-chave no OpenAlex, de 2013 em diante
 
 Os comandos rodaram sem `--sem-resumo`, para a triagem pelo resumo; os resumos foram tirados destas listas, que são a saída bruta do script reescrita uma linha por trabalho.
 

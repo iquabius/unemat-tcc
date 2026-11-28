@@ -1,6 +1,6 @@
 # 0027. As siglas pelo glossaries, com expansão automática
 
-2026-10-05, revisto em 2026-11-02. O leitor do texto depende de cada sigla definida na
+05/10/2026, revisto em 02/11/2026. O leitor do texto depende de cada sigla definida na
 primeira ocorrência de cada seção primária, e o autor, que escrevia a
 definição à mão, a conferia só na leitura, de novo a cada corte ou
 parágrafo movido; o trabalho não tinha lista de siglas.
@@ -22,7 +22,7 @@ do autor: no `.org`, links do org-ref (`[[gls:pr]]`), que o
 `\makenoidxglossaries`, escreve a forma longa na primeira ocorrência de
 cada seção primária (`\glsresetall` a cada `\chapter`) e gera a lista
 antes do sumário, com as entradas em `latex/siglas.tex`. Desde
-2026-11-02, por escolha do autor, a sigla no texto é link para a entrada
+02/11/2026, por escolha do autor, a sigla no texto é link para a entrada
 da lista, menos na primeira ocorrência de cada seção primária, que já
 traz a forma longa (`hyperfirst=false`), e a lista dá, embaixo da forma
 longa, as páginas em que a sigla aparece. Com o `hidelinks` da classe, o
@@ -41,7 +41,7 @@ aviso (falha o segundo).
 Em vez de: o pacote acro; é feito para siglas, mas os links do org-ref
 exportam comandos do glossaries (falha o terceiro).
 Em vez de: a sigla como texto comum e a lista sem páginas
-(`nohypertypes={acronym}` e `nonumberlist`, de 2026-10-05 a 2026-11-02);
+(`nohypertypes={acronym}` e `nonumberlist`, de 05/10/2026 a 02/11/2026);
 o PDF não muda em nada, mas quem encontra a sigla longe da definição
 folheia até a lista, que o sumário não mostra (falha o quinto).
 Em vez de: um balão com a forma longa pelo `pdfcomment`; mostra a
@@ -51,13 +51,13 @@ um retângulo, que a NBR 14724 não prevê (falha o quinto).
 Custo: o `.org` e o `git diff` em palavras mostram `[[gls:pr]]`, e só o PDF
 mostra onde a definição caiu; o `metricas_texto.py` da skill
 `escrita-academica` expande os links como o PDF os imprime desde
-2026-10-05; completar `gls:` no Emacs depende do `init.el` do autor; a
+05/10/2026; completar `gls:` no Emacs depende do `init.el` do autor; a
 sigla escrita sem link não entra na lista nem se expande, e nada avisa,
 e o link sem entrada em `latex/siglas.tex` para a compilação; o Okular e
 o leitor do Firefox não mostram a prévia; com a opção de classe
 `nocolorlinks`, cada sigla ganha uma caixa vermelha; a sigla de uma nota
 `\todo` entra nas páginas da lista na versão com as notas; e as páginas da
-DC, que eram 14 em 2026-11-02, crescem com a análise. E as limitações que
+DC, que eram 14 em 02/11/2026, crescem com a análise. E as limitações que
 decidem a saída:
 
 - L1 (observada): a primeira ocorrência segue a ordem de composição do
@@ -69,7 +69,7 @@ decidem a saída:
   frase que não foi escrita para definir ("baseadas nas DCs de Green
   (1989)", em `texto/comparacao.org`). Contorno: reescrever a frase na
   revisão, olhando o PDF (ADR 0023).
-- L5 (observada em 2026-10-06, contornada em 2026-10-07): o latexdiff
+- L5 (observada em 06/10/2026, contornada em 07/10/2026): o latexdiff
   comenta `\gls`, `\glspl` e `\Gls` no texto apagado, e a sigla sumia;
   como comando seguro, o `\gls` apagado gastaria a primeira ocorrência.
   Contorno: o `bin/latexdiff-tcc.sh` troca os comandos por versões que
@@ -85,4 +85,4 @@ das definições escritas, copiadas dos campos `first` de
 Fontes: ADRs 0023 e 0026; a lista de abreviaturas e siglas da NBR
 14724:2024 (relação alfabética com a forma por extenso, sem falar de
 páginas), pelo guia da Biblioteca Central da UFV de 2025, 3.1.13; `metricas_texto.py`, função
-`expandir_siglas` (commit `df709fc` dos dotfiles privados, 2026-10-05).
+`expandir_siglas` (commit `df709fc` dos dotfiles privados, 05/10/2026).

@@ -15,21 +15,21 @@ uma subpasta por tecnologia em
 até três grupos (ADR 0025): `nucleo/`, com as implementações do
 núcleo, as que a análise lê (ADR 0013), o Web Component, o Lit, o React
 e o Solid nas cinco interfaces e, a partir da terceira rodada, as seis
-dela no Login e no Placar ao Vivo (ADR 0029), que em 2026-11-16 ainda
+dela no Login e no Placar ao Vivo (ADR 0029), que em 16/11/2026 ainda
 não têm pasta; e, opcional, `entorno/`, a do entorno
-do núcleo, que nenhuma interface tem desde 2026-11-09, quando o Lit e o
+do núcleo, que nenhuma interface tem desde 09/11/2026, quando o Lit e o
 Solid passaram a `nucleo/`; o Cycle.js, que iria para lá, foi aos
 trabalhos futuros (ADR 0042). O terceiro grupo, `reserva/`, também é
 opcional: guarda o código que sai da análise e do entorno e que o autor
 mandar guardar. Com o nome antigo, `fora/`, ele guardou o Web Component
 com *signals*, que saiu da análise e do entorno (ADR 0042) e do
-repositório por decisão do autor de 2026-11-10 (última seção); desde
+repositório por decisão do autor de 10/11/2026 (última seção); desde
 então, nenhuma interface tem a pasta. Os comandos daqui percorrem
 `nucleo/` e `entorno/`, com o mesmo teste e as mesmas cenas, como em
 `reserva-de-passagem/nucleo/react/` (o `GRUPOS` do
 `implementacoes-web.mts` e os *workspaces* do `package.json`); a
 `reserva/` entra nos dois no commit que lhe der código (decisão do
-autor de 2026-11-16). O nome da tecnologia
+autor de 16/11/2026). O nome da tecnologia
 não se repete entre os grupos, porque as capturas de uma interface
 ficam numa pasta só, `capturas/<pasta>-<cena>.png`, e o
 `implementacoes-web.mts` recusa o nome que está em dois.
@@ -111,7 +111,7 @@ pelo `npm run openspec -- <comando>`, que desliga a telemetria; o
   letra por letra, dentro do `requisito(...)` com o nome do requisito:
   `#### Scenario: 2 data inexistente` é o `it("2 data inexistente",
   ...)` do teste. Um cenário por `it`, sem sobra dos dois lados; o
-  número do nome é o passo em que o teste o conferia até 2026-11-10,
+  número do nome é o passo em que o teste o conferia até 10/11/2026,
   quando era uma jornada só, e não o do requisito. Regra que nenhum
   cenário confere (uma latência, um termo do domínio) entra no texto do
   requisito que a usa, ou ganha cenário.
@@ -130,7 +130,7 @@ As chamadas de `requisito` e de `it`, com os nomes, vêm das regras do
 ast-grep 0.51.1 (`@ast-grep/cli`, fixado no `package.json`), em
 `ast-grep/regras/`, com a configuração no `sgconfig.yml`; o
 TypeScript do conferidor compara os achados com a especificação (decisão do
-autor de 2026-11-10, tcc-kyqf). A mesma pasta tem as regras dos termos
+autor de 10/11/2026, tcc-kyqf). A mesma pasta tem as regras dos termos
 nos comentários (seção "Termos nos comentários"). Cada regra tem os
 casos `valid` e `invalid` em `ast-grep/testes/`, e o `__snapshots__`
 de lá guarda o trecho que cada caso acha, como o requisito que
@@ -149,7 +149,7 @@ interfaces.
 O contrato de cada interface (ADR 0048) fica em
 `interfaces-graficas/openspec/specs/<interface>/contrato.md`, ao lado do
 `spec.md`. O OpenSpec não o lê: o `openspec validate` e o `archive` o
-deixam como está (conferido em 2026-11-09, com o arquivamento de um
+deixam como está (conferido em 09/11/2026, com o arquivamento de um
 delta numa cópia), e por isso ele não entra no `spec.md`, onde uma seção
 a mais dependeria de o `archive` a manter. A forma segue a do `spec.md`
 onde as duas se parecem:
@@ -203,7 +203,7 @@ rodada (ADR 0030).
 Cada versão, um nó do grafo das versões, é uma pasta, com o teste
 dela, e a saída de cada comparação vem do `git diff --no-index` entre
 duas pastas e se grava num `.diff`, sem commit nem ramo por versão
-(ADR 0050). As regras abaixo seguem as decisões do autor de 2026-11-10
+(ADR 0050). As regras abaixo seguem as decisões do autor de 10/11/2026
 (tcc-q8bi).
 
 - **A pasta.** A versão fica ao lado da pasta da tecnologia, no mesmo
@@ -264,7 +264,7 @@ e os arquivos da interface que citam a regra, com `npm run
 conferir-especificacao` antes, e depois um commit por tecnologia, na mesma
 ordem em todas (ADR 0029). O nome novo do domínio entra no commit da
 especificação, que vem antes de todas as tecnologias que o importam, como
-o `CanalDaSessao` e o `AVISO_DE_SAIDA` do Login em 2026-11-11. O estilo
+o `CanalDaSessao` e o `AVISO_DE_SAIDA` do Login em 11/11/2026. O estilo
 do controle novo, no `estilo.css`, entra no commit da primeira
 tecnologia que o mostra, como o do Exibir do Login, no do Web
 Component: o `--conferir` desse commit diz se ele mudou as capturas das
@@ -272,7 +272,7 @@ outras. A troca de um nome do domínio vai num commit só, com todas as
 tecnologias, porque um commit por tecnologia quebraria a construção das
 outras. O nome que sai do domínio quebra a construção do mesmo jeito:
 sai no commit da última tecnologia da análise que o usa, e não no da
-especificação, como o `ESPERA_MS` da Busca em 2026-10-17. O `cenas.mts`
+especificação, como o `ESPERA_MS` da Busca em 17/10/2026. O `cenas.mts`
 que muda com a regra nova, com nome que sai ou sem ele, vai no commit
 da última tecnologia, porque, num commit anterior, as cenas novas
 mudariam as capturas das tecnologias que ainda seguem a regra antiga. O
@@ -335,7 +335,7 @@ implementa uma interface ou faz nela uma mudança, a refatoração e o
 passo da terceira rodada inclusive, fixa antes o que vai fazer, busca a
 forma numa ordem fixa de fontes e registra o caminho ao lado do código,
 para a análise da fase 2 ter os detalhes de cada mudança (decisões do
-autor de 2026-11-10, tcc-q6zr).
+autor de 10/11/2026, tcc-q6zr).
 
 ### O que se mede e o que é achado
 
@@ -377,7 +377,7 @@ vai ao `README.org`, com o motivo, e a receita escrita antes não se
 reescreve, salvo o erro de fato, a frase que diz da mudança o que
 nenhuma pasta dela faz: esse se conserta no lugar, em todas as cópias,
 e na especificação, se ela tiver o mesmo erro (decisão do autor de
-2026-11-11, tcc-j2qd).
+11/11/2026, tcc-j2qd).
 
 ### A ordem das fontes da forma idiomática
 
@@ -428,13 +428,13 @@ dentro da rodada que alcança também as pastas de versão as edita no
 lugar: a seção completa fica no `README.org` da primeira pasta que tem o
 código mudado, e o de cada pasta de versão ganha uma seção curta, com o
 mesmo título, que diz o que mudou ali e aponta para ela (decisão do
-autor de 2026-11-17). A seção curta não repete a receita, as fontes nem
+autor de 17/11/2026). A seção curta não repete a receita, as fontes nem
 o resto do registro, que valem pela completa: é a exceção à cópia da
 receita em cada pasta da mudança (acima) e à lista do que o registro
 leva em toda pasta (abaixo). O arquivo não é notação: o script dos
 `.diff` das comparações (`npm run comparacoes`) o deixa de fora, e a
 contagem de linhas da concisão (ADR 0017, tcc-hlh7), quando for
-escrita, também. As pastas feitas antes de 2026-11-10 nasceram sem ele,
+escrita, também. As pastas feitas antes de 10/11/2026 nasceram sem ele,
 e a mudança seguinte que parte de uma delas o escreve na pasta dele.
 
 O que ele registra, em toda pasta:
@@ -479,7 +479,7 @@ fonte valida, como a documentação as escreve (`HTMLElement.focus()`,
 `<Show>`); o comando do shell, como se digita, com um marcador no
 lugar do que varia (`npm run conformidade --
 login-com-quarentena/<tecnologia>`); e o elemento do HTML, pela
-etiqueta (`<tr>`) (decisão do autor de 2026-11-11, tcc-j2qd).
+etiqueta (`<tr>`) (decisão do autor de 11/11/2026, tcc-j2qd).
 
 O que vale para mais de uma pasta vai a
 `docs/achados-das-implementacoes.md`, com a data e o commit, e o
@@ -497,7 +497,7 @@ as pastas da coluna `web-component-effect` vão precisar deles.
   `README.org` com a apresentação. Regras de domínio compartilhadas pelas
   implementações web ficam num `dominio.ts` da interface.
 - O derivado sai da regra do domínio por um caminho que se escreve no
-  componente (ADR 0010, decisões do autor de 2026-11-16 e 2026-11-17). O
+  componente (ADR 0010, decisões do autor de 16/11/2026 e 17/11/2026). O
   domínio guarda as funções e as tabelas de valores fixos; as que
   nomeiam valores, como as mensagens, o rótulo que muda com o estado e
   os tipos de viagem da Reserva, vão em objeto literal com `as const`, e
@@ -528,16 +528,16 @@ as pastas da coluna `web-component-effect` vão precisar deles.
 - O valor fixo do domínio que imita um dado do mundo, como uma cotação
   ou uma taxa, vem de uma fonte real, de qualquer data, com a cópia em
   `acervo/` e a linha em `acervo/procedencia.tsv`, e não de um número
-  escolhido para o teste (decisão do autor de 2026-10-19, quando a
+  escolhido para o teste (decisão do autor de 19/10/2026, quando a
   cotação do conversor de moedas passou a ser a PTAX do Banco Central de
-  2026-10-16). A fonte se busca antes da proposta, e os cenários se
+  16/10/2026). A fonte se busca antes da proposta, e os cenários se
   conferem com o valor real.
 - O domínio levado a outra linguagem fica o mais limpo possível: a
   diferença numa entrada-limite que vem de uma peculiaridade do
   JavaScript (o `Date` que lê os anos 0 a 99 como 19xx, o `\s` e o
   `trim()` com os espaços Unicode) não se imita. O agente a relata e
   propõe registrá-la em `docs/achados-das-implementacoes.md` (decisão do
-  autor de 2026-09-26, quando o código a mais para igualar um porte não
+  autor de 26/09/2026, quando o código a mais para igualar um porte não
   compensou).
 - Cada exigência de coordenação que se descreve de uma interface, no
   `README.org`, na especificação ou no texto do TCC, vem com o que ela dá
@@ -594,12 +594,12 @@ as pastas da coluna `web-component-effect` vão precisar deles.
   na linha do bolão do Placar ao Vivo, e o tratador de
   um item, por `addEventListener` no elemento criado, e não por
   delegação com `data-*`. Nas amostras de programas reais sem
-  biblioteca lidas em 2026-10-15 e 2026-10-21
+  biblioteca lidas em 15/10/2026 e 21/10/2026
   (`docs/plataformas/web.md`, seção "Como Web Components sem
   biblioteca montam a tela"), o HTML num texto é uma das formas de
   escrever o esqueleto em HTML, ao lado do `<template>` clonado e do
   HTML que o servidor envia, e a atualização muda `textContent` e
-  atributos em nós guardados; na de 2026-10-15, o laço com
+  atributos em nós guardados; na de 15/10/2026, o laço com
   `createElement`, ou que cria um elemento personalizado, monta a
   maior parte das coleções, com os números na subseção "Contagens" da
   mesma seção. Na conclusão da seção, porém, a coleção que muda se
@@ -609,7 +609,7 @@ as pastas da coluna `web-component-effect` vão precisar deles.
   alternativas e o custo. A constante `as const` do domínio, que não
   vem do usuário nem do servidor, não é dado, e entra de um de dois
   modos, conforme o que o esqueleto escreve (decisões do autor de
-  2026-11-17):
+  17/11/2026):
   - o que o esqueleto já escreve, como o rótulo de um controle que
     muda com o estado, que por isso vem do domínio (os rótulos fixos
     ao lado, "Anterior" e "Próximo", ficam na marcação), ou o `value`
@@ -628,7 +628,7 @@ as pastas da coluna `web-component-effect` vão precisar deles.
   As partes repetidas seguem a regra do começo deste item.
 - No Lit (`<interface>/nucleo/lit/`), a implementação é a do Web
   Component da interface em tudo que não é a ligação do estado com a tela
-  e a cópia do dado (decisões do autor em 2026-10-25, tcc-cp6c e
+  e a cópia do dado (decisões do autor em 25/10/2026, tcc-cp6c e
   tcc-f50c) e, no Login e no Placar ao Vivo, a estrutura do
   estado, que é a do React, como a documentação dele recomenda (ADR
   0048): a mesma classe, registrada
@@ -637,7 +637,7 @@ as pastas da coluna `web-component-effect` vão precisar deles.
   Contador até a versão com lista e na Planilha até a versão com
   referência circular. A forma de cada parte,
   abaixo, vem das sete
-  implementações (2026-10-25):
+  implementações (25/10/2026):
   - sem *shadow DOM*: `createRenderRoot()` devolve o próprio elemento,
     para o `estilo.css` comum valer;
   - o estado que a tela mostra é `@state()`, inclusive o que o Web
@@ -661,7 +661,7 @@ as pastas da coluna `web-component-effect` vão precisar deles.
     seguinte; nenhuma das cinco o pede na primeira rodada;
   - o campo de texto leva o estado pelo `.value` quando o programa troca
     o texto dele depois de o usuário o editar, como o Esc da Planilha e,
-    até 2026-11-09, a escolha da Busca, porque, depois da edição, o
+    até 09/11/2026, a escolha da Busca, porque, depois da edição, o
     atributo `value` já não muda o texto mostrado; a Reserva, que na
     primeira rodada só escreve a data de hoje ao abrir, usa o mesmo
     `.value`, como o Login com o nome lembrado. O Lit só
@@ -677,11 +677,11 @@ as pastas da coluna `web-component-effect` vão precisar deles.
     de `@query`, e o que o *template* não monta, como o desenho no
     canvas, se faz no `updated()`;
   - o que o Web Component altera no lugar, como os mapas da Planilha e,
-    até 2026-11-09, a lista do Desenhador de Círculos, se troca por uma
+    até 09/11/2026, a lista do Desenhador de Círculos, se troca por uma
     cópia, como no React, porque o Lit compara o `@state()` por
     referência e a documentação dele recomenda os dados imutáveis: o
     passo do Web Component ao Lit muda a propagação com o dado copiado,
-    e o texto o declara (ADR 0013; decisão do autor em 2026-10-25,
+    e o texto o declara (ADR 0013; decisão do autor em 25/10/2026,
     tcc-f50c). As arestas da Planilha, que a tela não mostra, não são
     `@state()` e se alteram no lugar, como no Web Component.
 
@@ -696,10 +696,10 @@ as pastas da coluna `web-component-effect` vão precisar deles.
   granular, com o JSX num dialeto um pouco diferente (ADR 0013): o
   derivado num `createMemo` ou numa função, a leitura do estado por
   chamada, as partes repetidas em `<For>`. O código veio da cadeia de
-  pares (até 2026-10-30), em que o Solid partia do Web Component com
+  pares (até 30/10/2026), em que o Solid partia do Web Component com
   *signals*, e a orquestração dele é a daquele passo, como era o
   `createResource` da Busca, que o React não tem, até ela sair em
-  2026-11-09; a diferença de orquestração que o passo trouxer se declara
+  09/11/2026; a diferença de orquestração que o passo trouxer se declara
   (ADR 0013). O contrato vale também aqui (ADR 0048): o
   `createResource`, que a documentação do Solid recomenda para buscar
   dados, fica onde houver e se declara; na Planilha, as fórmulas e os
@@ -715,7 +715,7 @@ passo chega a uma implementação nova, numa subpasta própria ao lado da
 de que parte, porque as leituras comparam as duas: o React e o Solid
 nas três orquestrações, o Web Component com Effect e o React com
 derivados no RxJS (ADRs 0013 e 0029; os nomes, decisões do autor em
-2026-10-31 e 2026-11-08). Cada passo parte da versão anterior à
+31/10/2026 e 08/11/2026). Cada passo parte da versão anterior à
 mudança comparada e dá duas pastas por interface, a refatoração e a
 mesma mudança feita na notação nova, para a viscosidade (ADR 0050): no
 Login, `react-reducer+lembrar/` e `react-reducer+lembrar+quarentena/`,
@@ -751,7 +751,7 @@ levam as mudanças depois do "+":
   acao))`, que funde o primeiro nível e notifica só a chave que mudou,
   como os *signals* do Solid de origem. A fusão rasa não apaga a chave
   que o *reducer* omite, e por isso ele devolve sempre todas as chaves
-  (decisão do autor em 2026-11-10, no protótipo da tcc-9pzo, ADR 0029);
+  (decisão do autor em 10/11/2026, no protótipo da tcc-9pzo, ADR 0029);
 - `solid-rxjs/`, a partir do Solid com mensagem: a orquestração, de
   mensagem a acumulação, com o mesmo *reducer* no `scan` de um fluxo de
   ações, a mesma forma de controle do `scan` no React com RxJS;
@@ -770,7 +770,7 @@ vem no React e a deixa no código, como o `subscribe` do Web Component,
 com o estado num `BehaviorSubject`, e não com o `@react-rxjs/core`, que
 a esconde no `bind`; a do Solid, com o `from` que vem no `solid-js`; e
 a do Web Component ao Effect, com o `Stream.fromEventListener`. Os
-protótipos do Login testaram em 2026-11-10 a do React e a do Effect,
+protótipos do Login testaram em 10/11/2026 a do React e a do Effect,
 com a limpeza ao sair da tela (ADR 0029). Ficam em aberto, nas notas
 das duas tarefas: a contagem das inscrições do RxJS, que o
 `contarAbertos()` do domínio não faz e sem a qual o teste não vê a
@@ -789,7 +789,7 @@ implementação do núcleo num passo só, numa pasta própria, e o passo que
 muda mais de uma coisa se declara. O Lit e o Solid são do núcleo e
 seguem na segunda rodada até onde o corte do ADR 0029 deixar (ADR
 0013), em `nucleo/`. Nenhuma interface tem `entorno/`: o ADR 0042
-levou aos trabalhos futuros, em 2026-11-10, o `cycle/`, que,
+levou aos trabalhos futuros, em 10/11/2026, o `cycle/`, que,
 no Login e no Placar ao Vivo, partiria do React com derivados no RxJS,
 com o Cycle.js (`@cycle/run` 5.7.0, `@cycle/dom` 23.1.0, `xstream`
 11.14.0). O passo mudaria de uma vez a biblioteca de fluxos, o modelo
@@ -800,7 +800,7 @@ Cycle.js não tem um oficial para ele.
 ## Teste de conformidade na web
 
 O teste de conformidade da interface é o `<interface>/conformidade.test.ts`,
-em TypeScript, no Vitest (decisões do autor de 2026-11-10). Ele roda no
+em TypeScript, no Vitest (decisões do autor de 10/11/2026). Ele roda no
 Node e dirige o Chromium pela biblioteca do Playwright, sobre o build de
 cada versão, e só age pela página, sem importar o código de uma
 tecnologia, para o mesmo arquivo servir a todas. A base comum, com os
@@ -912,13 +912,13 @@ O `bin/testes-da-revisao.py` o roda nas interfaces que o ramo muda.
   escoa antes de cada disparo (item seguinte), e não o `page.clock` do
   Playwright, cuja espera entre os disparos não se mediu com o React, nem
   o `vi.useFakeTimers` do Vitest, que troca os temporizadores do Node, e
-  não os da página (decisões do autor de 2026-10-12 e de 2026-11-10; no
+  não os da página (decisões do autor de 12/10/2026 e de 10/11/2026; no
   Login, o tempo real esperaria 27,5 s).
 - **Escoar.** O React faz a tela e roda os efeitos em mensagens de
   `MessageChannel`, fora do relógio falso: depois de cada clique ou
   digitação, e antes de cada disparo do relógio, o teste espera quatro
   voltas do `MessageChannel`. Com o React 19.3, o teste falha com duas e
-  passa com três (medido em 2026-10-12). Se uma versão nova do React
+  passa com três (medido em 12/10/2026). Se uma versão nova do React
   falhar só em cenários logo depois de um efeito, meça de novo.
 - **Região de status.** A mensagem de status (a falha, a confirmação da
   reserva) fica num mesmo elemento com `role="status"`,
@@ -941,7 +941,7 @@ O `bin/testes-da-revisao.py` o roda nas interfaces que o ramo muda.
   esperando o `hashchange`, e confere zero **antes** de avançar o
   relógio: uma requisição esquecida terminaria sozinha na latência, e a
   conferência depois dela passaria (achado da revisão do Login,
-  2026-10-12). Pelo mesmo motivo, confira a contagem logo depois da ação
+  12/10/2026). Pelo mesmo motivo, confira a contagem logo depois da ação
   que deve cancelar, como a tentativa nova do Login.
 - Confira que o teste pega erros: introduza na implementação um defeito
   de cada regra (sem o `abort()`, sem a limpeza do efeito, sem o
@@ -954,7 +954,7 @@ Todo o código de `interfaces-graficas/`, menos o que a lista de exclusões
 abaixo deixa de fora, passa pelo Prettier 3.9.10, fixado em
 `interfaces-graficas/package.json`, com 80 colunas
 (`interfaces-graficas/.editorconfig`) e o resto no padrão dele (tcc-6wha,
-2026-10-12). Duas razões: a contagem de linhas da concisão e a saída do
+12/10/2026). Duas razões: a contagem de linhas da concisão e a saída do
 `git diff` da segunda rodada (ADRs 0017 e 0029) não podem depender de
 como o código foi quebrado à mão, e 80 colunas cabem numa coluna do
 PDF em 8 pt.
@@ -976,7 +976,7 @@ conferidas.
 
 O lint é o ESLint 10.14.0, com o `typescript-eslint` 8.72.2 e o
 `@vitest/eslint-plugin` 1.6.28, fixados em
-`interfaces-graficas/package.json` (decisões do autor de 2026-11-10,
+`interfaces-graficas/package.json` (decisões do autor de 10/11/2026,
 tcc-fnov). A configuração, `interfaces-graficas/eslint.config.mjs`,
 liga:
 
@@ -1018,7 +1018,7 @@ Planilha não é comentário. O código dentro de um `<script>` de um
 `src`.
 
 - "Mandar" não tem exceção: no sentido de ordenar, o comentário diz
-  "pede" ou "exige" (decisão do autor de 2026-11-17, depois de a
+  "pede" ou "exige" (decisão do autor de 17/11/2026, depois de a
   exceção por aproximação deixar escapar um caso novo a cada rodada da
   revisão).
 - Escapa o comentário com "sinal" que fala do `AbortSignal` ("abort"
@@ -1051,7 +1051,7 @@ especificação.
   `capturar.mts` aponta ao Chromium o `interfaces-graficas/fonts.conf`,
   que troca por elas os nomes genéricos do `estilo.css`, e a imagem sai
   igual no distrobox e no host sem variável de ambiente (medido em
-  2026-11-04). Antes de abrir o navegador, o `capturar.mts` confere pelo
+  04/11/2026). Antes de abrir o navegador, o `capturar.mts` confere pelo
   `fc-match`, com o mesmo arquivo, que cada nome genérico da lista
   `FAMILIAS` dá a fonte que ela diz, e senão para, dizendo qual instalar
   e que o erro do fontconfig, se houver, sai logo acima; sem o
@@ -1061,12 +1061,12 @@ especificação.
   A regra do `ui-monospace` mudou as 25 capturas da Planilha, cuja barra
   de fórmula passou à DejaVu Sans Mono; sem ela, as imagens de antes
   também saíam iguais no distrobox e no host, e a fonte que elas
-  mostravam não se identificou (medido em 2026-11-04, sem investigação
-  depois, por decisão do autor de 2026-11-12).
+  mostravam não se identificou (medido em 04/11/2026, sem investigação
+  depois, por decisão do autor de 12/11/2026).
 - A pasta de destino de um `git mv` pode já existir com os restos não
   versionados de outra árvore (`dist/`, `node_modules/`), como depois de
   um `git reset --hard`, e então o `git mv a/lit b/lit` põe o projeto em
-  `b/lit/lit/` (2026-10-31). Antes do movimento, confira com `git
+  `b/lit/lit/` (31/10/2026). Antes do movimento, confira com `git
   ls-files <destino>` que o destino não tem nada versionado e apague-o
   se só tiver restos; depois, confira que nenhum `package.json` ficou um
   nível abaixo do esperado.
@@ -1084,12 +1084,12 @@ de onde veio cada pasta.
 
 Código que sai da análise sai do repositório, com `git rm`, num commit
 só de remoção, com as capturas da tecnologia, que cita o ADR que o
-tirou (decisão do autor em 2026-10-25). Fica só o que o autor mandar
+tirou (decisão do autor em 25/10/2026). Fica só o que o autor mandar
 guardar em `reserva/` (abertura deste arquivo). O Web Component com *signals*, que o
 autor mandou guardar em `fora/` com o código mantido nos comandos daqui
-(decisão de 2026-10-31), saiu do repositório em 2026-11-11, por decisão
-do autor de 2026-11-10, com as capturas; o commit anterior ao da remoção o tem, com
-as pastas `<interface>/fora/web-component-signals/`. Até 2026-10-25, o
+(decisão de 31/10/2026), saiu do repositório em 11/11/2026, por decisão
+do autor de 10/11/2026, com as capturas; o commit anterior ao da remoção o tem, com
+as pastas `<interface>/fora/web-component-signals/`. Até 25/10/2026, o
 código que saía ia para uma pasta
 `fora-da-analise/`, congelado; a pasta saiu inteira, com a Lista
 filtrável, o Carrinho, o Quadro de tarefas, o conversor de moedas, o

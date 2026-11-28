@@ -1,6 +1,6 @@
 # As decisões dos filtros do latexdiff: da saída ou do .tex
 
-Referência. Levantamento de 2026-11-17, sobre o ramo principal em
+Referência. Levantamento de 17/11/2026, sobre o ramo principal em
 `3b38fef0` (tarefa tcc-wcfo): das decisões que os filtros de `bin/`
 tiram da saída do latexdiff, quase todas são sobre o que mudou, e só a
 comparação tem esse fato. As que saem do `.tex` velho ou do novo são
@@ -13,7 +13,7 @@ tarefa, está na versão nova, mas num ponto que só a saída localiza.
 O `bin/latexdiff-tcc.sh` copia os `.tex` dos diretórios dos dois lados
 para um diretório temporário, reescreve as cópias (a "Fonte:" das
 listagens e os passos `antes` do `bin/realce-no-latexdiff.py`, do
-`bin/nota-no-latexdiff.py`, que é de 2026-11-24, e do
+`bin/nota-no-latexdiff.py`, que é de 24/11/2026, e do
 `bin/fonte-no-latexdiff.py`) e as passa ao `latexdiff --flatten`, que
 resolve os `\input`. Em `3b38fef0`, os filtros depois dele liam só a
 saída, pela entrada padrão, e nenhum recebia o caminho dos dois `.tex`;
@@ -24,7 +24,7 @@ decide por eles, porque o `--flatten` não expande o
 `\loadglsentries`. Depois do levantamento, a listagem e a tabela
 recebem também o diretório do velho, e o par lado a lado, o do velho e
 o do novo (seção "O que passou a ler o .tex velho"); o passo `antes` do
-`bin/nota-no-latexdiff.py`, desde 2026-11-26, a pasta de cada lado, e lê
+`bin/nota-no-latexdiff.py`, desde 26/11/2026, a pasta de cada lado, e lê
 as notas das duas juntas para dar o mesmo nome às de cada par.
 
 Ler o `.tex` pede o caminho dele passado ao filtro e um casamento entre
@@ -54,10 +54,10 @@ casamento, que refaz a comparação.
 ## A movida
 
 As linhas de `bin/movida-no-latexdiff.py` desta seção são as de
-2026-11-20; as das outras seções seguem o levantamento de 2026-11-17.
+20/11/2026; as das outras seções seguem o levantamento de 17/11/2026.
 
 - O par: a apagada e a nova do mesmo tipo com o mesmo rótulo
-  (`bin/movida-no-latexdiff.py:217` a `:259`). Desde 2026-11-20, a
+  (`bin/movida-no-latexdiff.py:217` a `:259`). Desde 20/11/2026, a
   listagem que é uma coluna de um Código lado a lado leva o rótulo do
   último `\colunadecodigo` do mesmo lado entre o `\begin{ladoalado}` e
   ela (`COLUNA` e `LADOALADO`, `:148` e `:150`), e não o `\label` do
@@ -99,17 +99,17 @@ que hoje é o `linhas_novas()` do módulo comum.
 | Filtro | Decisão | Do `.tex`? |
 |---|---|---|
 | `marcar-quebras.py` | linha em branco num bloco acrescentado ou apagado: quebra inserida ou removida; a de dentro de um literal ou do `PICTUREENV` fica | não: inserida ou removida é comparação |
-| `fonte-no-latexdiff.py depois` | o `\TCCemph` num bloco mudado sai um comando por palavra, salvo, desde 2026-11-24, o que tem um `%` | não: o bloco é da comparação; o passo `antes` já age no `.tex` |
-| `fonte-no-latexdiff.py depois` (2026-11-24) | o `\enquote` de fora volta, com os de dentro, se a abertura saiu fora dos blocos e o miolo, sem marca; senão, os sinais do csquotes | não: depende do que a comparação marcou |
-| `nota-no-latexdiff.py antes` (2026-11-26) | a nota velha e a nova que formam par, com o mesmo nome: as cópias iguais, ou a cópia que sobra de um lado e a que sobra do outro, do mesmo comando, com pelo menos metade das palavras da mais curta na outra, na mesma ordem; a velha sem par nem cópia no lado novo tem um nome que o lado novo não tem | sim: das notas das duas pastas, antes do latexdiff, que casa as notas pelo nome do comando |
-| `nota-no-latexdiff.py depois` (2026-11-24) | a opção colada à chave volta à nota; a que uma marca separou dela vai à nota viva de antes, salvo num bloco apagado | não: o bloco é da comparação; o passo `antes` já age no `.tex` |
-| `nota-no-latexdiff.py depois` (2026-11-24) | o bloco que cruza a chave da nota viva se parte nela | não: o bloco é da comparação |
+| `fonte-no-latexdiff.py depois` | o `\TCCemph` num bloco mudado sai um comando por palavra, salvo, desde 24/11/2026, o que tem um `%` | não: o bloco é da comparação; o passo `antes` já age no `.tex` |
+| `fonte-no-latexdiff.py depois` (24/11/2026) | o `\enquote` de fora volta, com os de dentro, se a abertura saiu fora dos blocos e o miolo, sem marca; senão, os sinais do csquotes | não: depende do que a comparação marcou |
+| `nota-no-latexdiff.py antes` (26/11/2026) | a nota velha e a nova que formam par, com o mesmo nome: as cópias iguais, ou a cópia que sobra de um lado e a que sobra do outro, do mesmo comando, com pelo menos metade das palavras da mais curta na outra, na mesma ordem; a velha sem par nem cópia no lado novo tem um nome que o lado novo não tem | sim: das notas das duas pastas, antes do latexdiff, que casa as notas pelo nome do comando |
+| `nota-no-latexdiff.py depois` (24/11/2026) | a opção colada à chave volta à nota; a que uma marca separou dela vai à nota viva de antes, salvo num bloco apagado | não: o bloco é da comparação; o passo `antes` já age no `.tex` |
+| `nota-no-latexdiff.py depois` (24/11/2026) | o bloco que cruza a chave da nota viva se parte nela | não: o bloco é da comparação |
 | `realce-no-latexdiff.py depois` | o `\realce` volta se o miolo saiu sem marca | não: depende do que a comparação marcou |
 | `listagem-no-latexdiff.py` | o par é o bloco apagado com um `minted` seguido do acrescentado com um da mesma linguagem | não: a adjacência é da saída |
 | `listagem-no-latexdiff.py` | o código da velha, tirado do `%DIFDELCMD <` (`velho_de()`) | sim, pelo `\label` do float; o latexdiff escreve duas linhas vazias seguidas como uma (`LINHA_VELHA`), e o `.tex` velho as dá exatas (seção "O que passou a ler o .tex velho") |
-| `par-no-latexdiff.py` (2026-11-19) | o par que se forma é o `\begin{ladoalado}` num bloco acrescentado, sem outro `\begin{ladoalado}` apagado no mesmo float; o que se desfaz, o `\colunadecodigo` apagado entre um `\begin{ladoalado}` apagado e o `\end` dele, num float sem `ladoalado` novo; a coluna cujo código já existia é o `minted` fora de bloco acrescentado ou a listagem comparada | não: o que é novo e o que já existia é da comparação |
-| `par-no-latexdiff.py` (2026-11-19) | o título apagado da coluna, tirado do `%DIFDELCMD <` (`titulo_apagado()`), e o comando que aparece numa linha `%DIF <` do preâmbulo e que o preâmbulo vivo não define (`so_no_velho()`) | sim, pelo `.tex` velho, mas o filtro os lê na saída: o título sai inteiro dela, e o comando de um pacote que só o preâmbulo velho carrega fica sem conferência |
-| `par-no-latexdiff.py` (2026-11-19) | a fonte apagada igual à do par | do `.tex`, pelo `\label`: a da listagem velha no velho, pelo rótulo da coluna, e a do par no novo (seção "O que passou a ler o .tex velho") |
+| `par-no-latexdiff.py` (19/11/2026) | o par que se forma é o `\begin{ladoalado}` num bloco acrescentado, sem outro `\begin{ladoalado}` apagado no mesmo float; o que se desfaz, o `\colunadecodigo` apagado entre um `\begin{ladoalado}` apagado e o `\end` dele, num float sem `ladoalado` novo; a coluna cujo código já existia é o `minted` fora de bloco acrescentado ou a listagem comparada | não: o que é novo e o que já existia é da comparação |
+| `par-no-latexdiff.py` (19/11/2026) | o título apagado da coluna, tirado do `%DIFDELCMD <` (`titulo_apagado()`), e o comando que aparece numa linha `%DIF <` do preâmbulo e que o preâmbulo vivo não define (`so_no_velho()`) | sim, pelo `.tex` velho, mas o filtro os lê na saída: o título sai inteiro dela, e o comando de um pacote que só o preâmbulo velho carrega fica sem conferência |
+| `par-no-latexdiff.py` (19/11/2026) | a fonte apagada igual à do par | do `.tex`, pelo `\label`: a da listagem velha no velho, pelo rótulo da coluna, e a do par no novo (seção "O que passou a ler o .tex velho") |
 | `tabela-no-latexdiff.py` | a tabela inteira num bloco acrescentado ou apagado | não: o bloco é da comparação |
 | `tabela-no-latexdiff.py` | o corpo da apagada; em `3b38fef0`, com um `%DIFAUXCMD` dentro, ficava no comentário (`restaurar()`), e o que a envolvia (um `\resizebox`, um `\small`) não voltava | a com `%DIFAUXCMD`, sim, pelo `\label` do float (seção "O que passou a ler o .tex velho"); o que a envolvia está no `.tex` velho, mas achá-lo pede ler os argumentos de cada comando como o TeX os lê |
 | `figura-no-latexdiff.py` | o par é o bloco apagado seguido do acrescentado, do mesmo FL (`trocas()`, `:772`) | não |
@@ -122,18 +122,18 @@ põem são do documento que eles escrevem, e não de uma das versões.
 ## O que passou a ler o .tex velho
 
 O conteúdo das ilustrações apagadas, nos casos raros que a saída perde
-(decisão do autor de 2026-11-17), e as fontes do par lado a lado, que a
+(decisão do autor de 17/11/2026), e as fontes do par lado a lado, que a
 saída deforma, a da listagem velha no `.tex` velho e a do par no novo
-(decisão do autor de 2026-11-19):
+(decisão do autor de 19/11/2026):
 
 - a listagem apagada, sozinha ou a velha de um par, com duas linhas
   vazias seguidas, que o comentário junta numa;
-- a tabela apagada com `%DIFAUXCMD` no `tabular`; em 2026-11-17, os
+- a tabela apagada com `%DIFAUXCMD` no `tabular`; em 17/11/2026, os
   `.tex` do texto tinham cinco `tabular`, todos em
   `texto/latex/apendices/revisao.tex`;
 - a fonte da listagem que virou coluna de um par e a fonte do par, que
   o `bin/par-no-latexdiff.py` compara para tirar a apagada igual à do
-  par (decisão do autor de 2026-11-19): na saída, o latexdiff põe em
+  par (decisão do autor de 19/11/2026): na saída, o latexdiff põe em
   volta do texto apagado `\mbox`, `\hskip0pt` e comentários, e comenta
   o comando que não sabe marcar (um `\url`), e cada forma pedia uma
   regra. Ele recebe também o diretório do `.tex` novo (`--novo`), e a
@@ -144,8 +144,8 @@ saída deforma, a da listagem velha no `.tex` velho e a do par no novo
 
 O que envolvia a tabela apagada (um `\resizebox`, um `\small`) também
 está no `.tex` velho, mas fica no comentário (decisão do autor de
-2026-11-17): achá-lo pede ler os argumentos de cada comando como o TeX
-os lê, e em 2026-11-17 os `.tex` do texto não tinham nenhum
+17/11/2026): achá-lo pede ler os argumentos de cada comando como o TeX
+os lê, e em 17/11/2026 os `.tex` do texto não tinham nenhum
 `\resizebox`.
 
 O `bin/latexdiff-tcc.sh` passa ao `bin/listagem-no-latexdiff.py` e ao
@@ -170,9 +170,9 @@ O parágrafo novo da movida não entra aqui: o casamento que ele pediria
 
 ## Histórico
 
-Levantada em 2026-11-17 pela tarefa tcc-wcfo, que dependia do módulo
+Levantada em 17/11/2026 pela tarefa tcc-wcfo, que dependia do módulo
 comum `bin/saida_do_latexdiff.py` (tcc-439w). A varredura das decisões
 foi do Codex, conferida nos filtros.
 
-Em 2026-11-19, entrou na tabela de "Os outros filtros" o
+Em 19/11/2026, entrou na tabela de "Os outros filtros" o
 `bin/par-no-latexdiff.py`, que veio depois do levantamento.

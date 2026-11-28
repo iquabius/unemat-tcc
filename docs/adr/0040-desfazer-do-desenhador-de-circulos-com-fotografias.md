@@ -1,6 +1,6 @@
 # 0040. O desfazer do Desenhador de Círculos com fotografias
 
-2026-10-25. No Desenhador de Círculos, a análise atribuiria ao modelo de
+25/10/2026. No Desenhador de Círculos, a análise atribuiria ao modelo de
 programação uma escolha de projeto: a conclusão de Kiss (2014, p. 48),
 de que o paradigma dominou, junta a forma do histórico, o comando do
 Java contra a lista de listas do Scala (p. 41-45), e a forma da
@@ -25,18 +25,18 @@ a alteração é no lugar, nas três primeiras, é o híbrido de Kiss (p. 48):
 a fotografia é uma cópia profunda (`structuredClone`), senão o
 histórico dividiria os círculos com a lista ("deeply copyable", p. 48);
 onde é por cópia, a própria lista é a fotografia. Decisões do autor em
-2026-10-20, no Web Component com *signals* em 2026-10-24 e no Lit em
-2026-10-25 (tcc-cp6c). O contrato de responsabilidades do ADR 0048 leva
+20/10/2026, no Web Component com *signals* em 24/10/2026 e no Lit em
+25/10/2026 (tcc-cp6c). O contrato de responsabilidades do ADR 0048 leva
 o segundo critério às outras escolhas de projeto.
 
 Em vez de: o Lit no lugar, seguido de `requestUpdate()` (decisão de
-2026-10-25, revista no mesmo dia); o par Web Component × Lit diferiria
+25/10/2026, revista no mesmo dia); o par Web Component × Lit diferiria
 só na ligação, mas no Lit se escreveria a forma que a documentação dá
 como técnica avançada, e o Lit e o React, um modelo de programação só,
 alterariam de formas diferentes (falha o primeiro e o terceiro
 critério).
 Em vez de: a forma típica de cada tecnologia também no histórico
-(decisão de 2026-10-19), como comandos no Web Component e fotografias
+(decisão de 19/10/2026), como comandos no Web Component e fotografias
 no React e no Solid; mais perto do código real, mas mediria a escolha
 entre comando e fotografia junto com o modelo de programação (falha o
 segundo critério).
@@ -57,10 +57,10 @@ de conformidade pega; no Desenhador de Círculos e na Planilha, a alteração mu
 com a ligação no par Web Component × Lit, como no Solid × React, porque
 a re-renderização compara o estado por referência, e a análise separa o
 que vem dela só pelas linhas da alteração, o sinal escrito (ADR 0021;
-decisão do autor em 2026-10-26).
+decisão do autor em 26/10/2026).
 
 Fontes: Kiss (2014, §3.8, p. 41-48), em `acervo/kiss2014-oo-fp-gui.txt`;
 `interfaces-graficas/desenho-de-circulos/nucleo/lit/src/main.ts`;
-commits `b3061870` (a decisão de 2026-10-19) e `07656463`; tarefas
+commits `b3061870` (a decisão de 19/10/2026) e `07656463`; tarefas
 tcc-wtt6, tcc-cp6c e tcc-f50c; lit.dev, Properties, "Mutating object
-and array properties" (lida em 2026-10-25).
+and array properties" (lida em 25/10/2026).

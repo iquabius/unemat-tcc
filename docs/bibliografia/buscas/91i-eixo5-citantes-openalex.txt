@@ -1,4 +1,4 @@
-# Quarto ciclo (tcc-t81w), eixo 5: os citantes de Farias, Zimmerle e Gama (2024) e de Ramos et al. (2016) pelo OpenAlex, que o HTTP 429 cortou em 2026-10-26 (o 91g os fez pelo Semantic Scholar), rodados na madrugada de 2026-10-27 UTC; resumos tirados
+# Quarto ciclo (tcc-t81w), eixo 5: os citantes de Farias, Zimmerle e Gama (2024) e de Ramos et al. (2016) pelo OpenAlex, que o HTTP 429 cortou em 26/10/2026 (o 91g os fez pelo Semantic Scholar), rodados na madrugada de 27/10/2026 UTC; resumos tirados
 
 ## Trabalhos que citam: Perspectives and Challenges of iOS Developers in Using Reactive Programming with RxSwift (2024): 0
 # python3 /home/gambi/.claude/skills/escrita-academica/scripts/buscar_literatura.py citantes 10.5753/sbes.2024.3569 --todos --desde 2013

@@ -1,6 +1,6 @@
 # 0047. O glossário pós-textual com os termos marcados no texto
 
-2026-11-04. O leitor de fora da área encontra longe da definição palavras
+04/11/2026. O leitor de fora da área encontra longe da definição palavras
 comuns que o trabalho usa num sentido estreito, como notação, propagação e
 núcleo, e, sem glossário, folheia até achar onde cada uma foi definida. O
 glossário é opcional (NBR 14724:2024, 4.2.3.2), e a decisão inclui tê-lo.

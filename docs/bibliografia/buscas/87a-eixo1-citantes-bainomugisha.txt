@@ -1,4 +1,4 @@
-# Quarto ciclo (tcc-t81w, 2026-10-26), eixo 1: citantes de Bainomugisha et al. (2013, ACM Computing Surveys), filtrados por termo
+# Quarto ciclo (tcc-t81w, 26/10/2026), eixo 1: citantes de Bainomugisha et al. (2013, ACM Computing Surveys), filtrados por termo
 # Seis consultas no OpenAlex, uma por termo do filtro. O filtro 'usability' não restringiu: devolveu 147 citantes, dos quais só 7 trazem 'usab' no título ou no resumo; a lista vale como o conjunto quase inteiro dos citantes.
 
 ## Citantes de A survey on reactive programming (Bainomugisha et al., 2013), filtro 'debug': 12

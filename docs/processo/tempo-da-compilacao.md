@@ -11,14 +11,14 @@ escolheu" e "Depois das mudanças"), a worktree nova termina sem
 `-pvc-` e, com os auxiliares do checkout principal, compilou nos
 ensaios em duas passadas do pdflatex, e o PDF da primeira passada do
 latexdiff ao vivo chega uns 16 s antes do da segunda. As medições são
-de 2026-11-18 e de 2026-11-19; as de antes das mudanças, na base
+de 18/11/2026 e de 19/11/2026; as de antes das mudanças, na base
 `a44440a7` do ramo principal (a edição medida no latexdiff ao vivo do
 checkout principal, contra `0bd05de9`), no host de 8 núcleos; os
 tempos variaram entre as medições e com a carga do host.
 
 ## A primeira compilação numa worktree
 
-Em 2026-11-18, `latexmk -time -cd -r texto/latex/latexmkrc -pvc-
+Em 18/11/2026, `latexmk -time -cd -r texto/latex/latexmkrc -pvc-
 -view=none texto/latex/tcc.tex`, numa worktree sem `texto/pdf/`:
 
 | Etapa | Tempo |
@@ -50,7 +50,7 @@ Em 2026-11-18, `latexmk -time -cd -r texto/latex/latexmkrc -pvc-
 
 ## O latexdiff ao vivo
 
-Em 2026-11-18, o `bin/latexdiff-ao-vivo.sh` rodou numa worktree própria (`VIEW=none`,
+Em 18/11/2026, o `bin/latexdiff-ao-vivo.sh` rodou numa worktree própria (`VIEW=none`,
 `SEGUIR=none`), e uma palavra acrescentada a uma linha de
 `texto/intro.org`, três vezes, deu a hora de cada etapa pela data dos
 arquivos de `texto/pdf/ao-vivo/`:
@@ -87,7 +87,7 @@ auxiliares e o `_minted` do `build/`:
 
 ## O que se escolheu
 
-Em 2026-11-18, o autor escolheu, de cada caso, o que não muda o PDF
+Em 18/11/2026, o autor escolheu, de cada caso, o que não muda o PDF
 final:
 
 - para a worktree nova, desligar o modo contínuo no
@@ -105,7 +105,7 @@ aquele capítulo.
 
 ## Depois das mudanças
 
-Medido em 2026-11-18, à noite (o último item, em 2026-11-19): o `.tex`
+Medido em 18/11/2026, à noite (o último item, em 19/11/2026): o `.tex`
 inteiro do latexdiff ao vivo, das mesmas 79 páginas, que levara uns
 14 s no LuaLaTeX, levou 17,4 s.
 
@@ -127,7 +127,7 @@ inteiro do latexdiff ao vivo, das mesmas 79 páginas, que levara uns
   chegava.
 - A exportação de dois capítulos pelo Emacs que fica aberto leva 0,6 s,
   contra 2,3 s pelo `--batch`, e a que abre o daemon, 3,5 s.
-- Em 2026-11-19, com o salto do Evince no PDF da primeira passada, uma
+- Em 19/11/2026, com o salto do Evince no PDF da primeira passada, uma
   edição de `texto/intro.org` com duas passadas atualizou o PDF aos
   15,7 s, com o salto pedido na mesma hora, e de novo aos 30,6 s, sem
   outro salto.

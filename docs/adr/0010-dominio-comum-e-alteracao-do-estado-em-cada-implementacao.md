@@ -1,10 +1,10 @@
 # 0010. O domínio comum e a alteração do estado em cada implementação
 
-2026-10-20, revisto em 2026-11-17. A análise só atribui ao modelo de
+20/10/2026, revisto em 17/11/2026. A análise só atribui ao modelo de
 programação a diferença entre as implementações de uma interface se as
 regras forem as mesmas, e perde parte do que compara se a alteração de
 estado ou o derivado, partes da notação, forem para um código comum. Em
-2026-11-16, os contratos do Login, do Placar ao Vivo e da Reserva de
+16/11/2026, os contratos do Login, do Placar ao Vivo e da Reserva de
 Passagem diziam que os derivados saíam "pelas funções do domínio", e
 parte deles saía de expressões escritas no componente, iguais nas quatro
 tecnologias.
@@ -28,7 +28,7 @@ Planilha; criar, ajustar, desfazer e refazer no Desenhador de Círculos, ADR
 0040), porque, numa função do domínio que devolve o estado novo, a
 diferença entre alterar no lugar e trocar por uma cópia, que Kiss (2014,
 p. 46) aponta no Desenhador de Círculos, sairia da análise. Decisões do autor em
-2026-10-19 e 2026-10-20.
+19/10/2026 e 20/10/2026.
 
 No derivado, a linha passa entre a regra e o caminho do estado até a
 tela. O domínio guarda as funções e as tabelas de valores fixos; as que
@@ -45,13 +45,13 @@ resultados já calculados (`[erroIda, erroNaVolta].some(Boolean)`) se
 escrevem no componente: o `GLOSSARY.md` põe os valores derivados na
 notação, e a escolha que o Web Component escreve em cada tratador, e as
 outras três tecnologias pelo índice da tabela ou num ternário, é a
-diferença da propagação. Decisões do autor em 2026-11-16 e 2026-11-17.
+diferença da propagação. Decisões do autor em 16/11/2026 e 17/11/2026.
 
 Em vez de: cada implementação escrever o próprio domínio; mais perto de
 um programa real, mas a análise compararia as regras (falha o primeiro
 critério).
 Em vez de: as transições no domínio, no formato do redutor (protótipo do
-Quadro de tarefas, 2026-10-12); a alteração ficaria num lugar só,
+Quadro de tarefas, 12/10/2026); a alteração ficaria num lugar só,
 testável sem a tela, mas o `useReducer` do React ficaria
 imposto às quatro tecnologias que não o usam (falha o segundo).
 Em vez de: toda expressão do derivado repetida nas quatro tecnologias
@@ -66,7 +66,7 @@ derivado ficaria inteiro à vista na notação de cada tecnologia, sem uma
 função do domínio no meio, mas o "O total soma os pontos dos quatro
 jogos" do bolão e o requisito "Campo desabilitado não conta" da Reserva
 se escreveriam outra vez em cada pasta que os usa (falha o quarto, que
-o autor fixou em 2026-11-17).
+o autor fixou em 17/11/2026).
 
 Custo: o domínio comum esconde como as regras se escreveriam em cada
 tecnologia, e põe nele servidores simulados que nenhum programa real tem
@@ -82,10 +82,10 @@ No derivado, a linha entre a regra e a expressão que só a junta ou a
 converte pede julgamento caso a caso (o erro da volta vai ao domínio, e
 o `vizinho(...) === undefined` fica no componente); a regra do
 Reservar, que fica desabilitado com um erro, se escreve nas quatro
-tecnologias pelo `.some(Boolean)`; e a revisão de 2026-11-17 mudou
+tecnologias pelo `.some(Boolean)`; e a revisão de 17/11/2026 mudou
 pastas já escritas do Placar e da Reserva e regravou os `.diff` delas.
 
 Fontes: Kiss (2014, §3.8, p. 46); `interfaces-graficas/AGENTS.md`,
 regra do `dominio.ts`; tarefas tcc-i7qx, tcc-wtt6 e tcc-z6tg;
 TypeScript Handbook, *Enums*, seção "Objects vs Enums", lida em
-2026-11-16; `GLOSSARY.md`, verbete Notação.
+16/11/2026; `GLOSSARY.md`, verbete Notação.

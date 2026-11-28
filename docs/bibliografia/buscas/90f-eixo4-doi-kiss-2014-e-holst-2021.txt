@@ -1,4 +1,4 @@
-# Quarto ciclo (tcc-t81w, 2026-10-26), eixo 4: DOI de Kiss (2014), dissertação de Hannover, e de Holst e Dobslaw (2021)
+# Quarto ciclo (tcc-t81w, 26/10/2026), eixo 4: DOI de Kiss (2014), dissertação de Hannover, e de Holst e Dobslaw (2021)
 # Comandos: python3 buscar_literatura.py doi "Comparison of Object-Oriented and Functional Programming for GUI Development" --autor Kiss; o mesmo sem --autor; python3 buscar_literatura.py doi "On the Importance and Shortcomings of Code Readability Metrics: A Case Study on Reactive Programming"
 # Kiss (2014) não está no OpenAlex nem no Crossref: os candidatos abaixo são outras obras, e sem registro não há citantes a seguir.
 

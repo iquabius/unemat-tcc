@@ -1,4 +1,4 @@
-# Quarto ciclo (tcc-t81w, 2026-10-26), eixo 3: iteração 1 para trás, as referências de Zampetti et al. (2025, Empirical Software Engineering)
+# Quarto ciclo (tcc-t81w, 26/10/2026), eixo 3: iteração 1 para trás, as referências de Zampetti et al. (2025, Empirical Software Engineering)
 # Comando: python3 ~/.claude/skills/escrita-academica/scripts/buscar_literatura.py referencias 10.1007/s10664-024-10568-z --n 100
 
 ## Referências de The downside of functional constructs (Zampetti et al., 2025, EMSE), no OpenAlex: 65

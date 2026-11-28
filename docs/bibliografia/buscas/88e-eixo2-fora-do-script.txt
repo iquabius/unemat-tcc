@@ -1,4 +1,4 @@
-# Quarto ciclo (tcc-t81w, 2026-10-26), eixo 2: consultas fora do script, para resumo, veículo e cópia aberta
+# Quarto ciclo (tcc-t81w, 26/10/2026), eixo 2: consultas fora do script, para resumo, veículo e cópia aberta
 
 O OpenAlex não traz resumo de quatro dos trabalhos da triagem; o resumo veio do Semantic Scholar quando ele o tinha, e o veículo, do Crossref.
 

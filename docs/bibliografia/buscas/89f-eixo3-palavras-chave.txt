@@ -1,4 +1,4 @@
-# Quarto ciclo (tcc-t81w, 2026-10-26), eixo 3: consultas por palavras-chave no OpenAlex
+# Quarto ciclo (tcc-t81w, 26/10/2026), eixo 3: consultas por palavras-chave no OpenAlex
 # Comandos:
 #   python3 ~/.claude/skills/escrita-academica/scripts/buscar_literatura.py buscar "functional programming program comprehension empirical" --desde 2013 --n 25
 #   python3 ~/.claude/skills/escrita-academica/scripts/buscar_literatura.py buscar "lambda expressions comprehension experiment" --desde 2013 --n 25

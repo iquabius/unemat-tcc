@@ -17,7 +17,7 @@ afirmação sem suporte), como qualquer outro comentário, e nunca diga que
 
 Origem: resumo adaptado do humanizer (Siqi Chen, github.com/blader/humanizer,
 v3.0.0, commit 9862685, licença MIT, em `LICENSE-humanizer`, lido em
-2026-10-06), que parte de
+06/10/2026), que parte de
 "Signs of AI writing", da WikiProject AI Cleanup da Wikipédia. Os exemplos
 abaixo foram escritos para esta lista. Ficaram de fora as marcas que só
 valem em inglês (hífen em todo composto, aspas curvas) e as de texto

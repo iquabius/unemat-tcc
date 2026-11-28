@@ -2,7 +2,7 @@
 
 Referência. Diz como se escreve o Web Component com *signals*, que
 ficou em `interfaces-graficas/<interface>/fora/web-component-signals/`
-até sair do repositório, por decisão do autor de 2026-11-10: a montagem
+até sair do repositório, por decisão do autor de 10/11/2026: a montagem
 da tela é a do Web Component da interface, e a ligação do estado com a
 tela e a orquestração se escrevem com o `solid-js` 1.9, sem JSX. O código
 não se lia na análise nem no entorno do núcleo (ADR 0042).
@@ -32,14 +32,14 @@ não se lia na análise nem no entorno do núcleo (ADR 0042).
   o Solid limpa (o relógio, a conexão, a tentativa aberta) se
   registra com `onCleanup` dentro do `createRoot`.
 
-As duas últimas são decisões do autor de 2026-10-23, de quando ele
+As duas últimas são decisões do autor de 23/10/2026, de quando ele
 ficava entre o Web Component e o Solid na cadeia de pares (até
-2026-10-30): o laço, contra o `mapArray` do `<For>` do Solid, para a
+30/10/2026): o laço, contra o `mapArray` do `<For>` do Solid, para a
 montagem continuar igual à do Web Component e mudar só no passo para
 o Solid; a orquestração do Solid, contra a do Web Component no
 tratador, para o passo ao Solid mudar só a montagem e o modelo de
 componente. O
-*store* é decisão do autor de 2026-10-24, pelo mesmo motivo: no Desenhador
+*store* é decisão do autor de 24/10/2026, pelo mesmo motivo: no Desenhador
 de Círculos, a lista se altera no lugar com `produce`, como no Solid,
 contra o *signal* da lista copiada, a forma do React, e o *signal* com
 `equals: false`, a do Web Component (ADR 0040).
@@ -47,14 +47,14 @@ contra o *signal* da lista copiada, a forma do React, e o *signal* com
 O efeito roda pela primeira vez na mesma tarefa, antes da pintura, no
 fim do `createRoot`, antes de o `connectedCallback` voltar: a ilha
 entra pelo `append` do gancho de montagem, fora de qualquer efeito
-(conferido no navegador em 2026-10-23, com a Reserva de Passagem; o
+(conferido no navegador em 23/10/2026, com a Reserva de Passagem; o
 caso do painel criado por um efeito da página, o do Login até
-2026-10-24, deixou de existir com a página comum, ADR 0043), e por isso
+24/10/2026, deixou de existir com a página comum, ADR 0043), e por isso
 o `createRenderEffect` não faz falta. O *signal* lido fora de um efeito
 ou de um `createMemo` não é acompanhado, e a tela fica com o valor da
 primeira leitura. O `solid-js` 2.0 muda a assinatura do `createEffect`.
 
 ## Histórico
 
-As regras ficaram até 2026-11-04 em `interfaces-graficas/AGENTS.md`, seção
+As regras ficaram até 04/11/2026 em `interfaces-graficas/AGENTS.md`, seção
 "Interface ou implementação nova", de onde vieram sem mudar palavra.

@@ -8,10 +8,10 @@ de busca. Os trabalhos vão dos mais próximos aos mais
 distantes do delineamento; a busca que os achou está em
 `docs/bibliografia/protocolo-da-revisao.md`.
 
-**Conclusão.** Em 2026-10-09, nenhum trabalho encontrado repete o
+**Conclusão.** Em 09/10/2026, nenhum trabalho encontrado repete o
 delineamento do TCC (mesmas interfaces, várias tecnologias, avaliação
 pelas DCs) nem compara os três modelos de programação de então (os
-nomes até 2026-10-30) nas tecnologias web mais usadas sobre as mesmas
+nomes até 30/10/2026) nas tecnologias web mais usadas sobre as mesmas
 interfaces: a lacuna se mantém (seção "A lacuna"). Com o modelo de
 programação nos dois eixos, a propagação e a orquestração (ADR 0021),
 a introdução diz a lacuna como a falta de comparação, sobre as mesmas
@@ -44,7 +44,7 @@ notas de fontes".
 
 ## A lacuna
 
-Estado em 2026-10-09, depois do terceiro ciclo de busca
+Estado em 09/10/2026, depois do terceiro ciclo de busca
 (`docs/bibliografia/protocolo-da-revisao.md`, seção "Terceiro ciclo"):
 o nicho continua sem trabalho. O mais perto são duas autoavaliações
 pelas DCs de bibliotecas de controles feitas em Angular e em React
@@ -52,19 +52,19 @@ pelas DCs de bibliotecas de controles feitas em Angular e em React
 notação da própria biblioteca; a de Verma et al. só diz que ela é
 "consistent with the framework it has been implemented in (i.e.
 React.js)" (p. 6 da cópia; seção "Autoavaliações pelas DCs de
-bibliotecas de controles"). O quarto ciclo, de 2026-10-26, buscou os
+bibliotecas de controles"). O quarto ciclo, de 26/10/2026, buscou os
 contras dos modelos declarativos e não toca a lacuna (mesma nota, seção
 "Quarto ciclo").
 
-O nicho e as quatro lacunas parciais, levantadas em 2026-09-24 e
-revistas em 2026-10-02, depois do segundo ciclo de busca
+O nicho e as quatro lacunas parciais, levantadas em 24/09/2026 e
+revistas em 02/10/2026, depois do segundo ciclo de busca
 (`docs/bibliografia/protocolo-da-revisao.md`, seção "Segundo ciclo"):
 
 - **Nicho.** Não se encontrou análise pelas DCs de React nem dos
   *signals* das tecnologias web atuais (Solid, Angular), nem comparação
   dos três modelos de programação de então (imperativo por atualização
   manual, declarativo por re-renderização, declarativo por atualização
-  granular, os nomes até 2026-10-30) nas mesmas interfaces. As DCs já
+  granular, os nomes até 30/10/2026) nas mesmas interfaces. As DCs já
   foram aplicadas à PR por Kiss (2014), com Scala.Rx, ReactFX e Elm (`docs/metodo-da-avaliacao.md`, seção "As
   DCs de Kiss e as 14 do TCC"), e por Zimmerle & Gama (2025), com RxJS
   e Bacon.js por questionário (nesta nota, seção "Zimmerle e Gama 2025 e
@@ -77,12 +77,12 @@ revistas em 2026-10-02, depois do segundo ciclo de busca
   de Hadhrawi et al. (2017), sobre mais de 1600 publicações que citam as
   DCs, pergunta que elementos do *framework* se usam (p. 1-2 da cópia),
   não a que notações, e não confirma a primeira parte.
-- **Lacuna 1, experimento controlado** (continua em 2026-10-02): nenhum
+- **Lacuna 1, experimento controlado** (continua em 02/10/2026): nenhum
   experimento controlado comparando *callbacks*, PR (RxJS), o React e
   os *signals* em GUIs em JavaScript: reforça a justificativa do
   trabalho. O segundo ciclo de busca não achou experimento controlado
   novo.
-- **Lacuna 2, *survey* de PR** (confirmada em 2026-10-02): nenhuma
+- **Lacuna 2, *survey* de PR** (confirmada em 02/10/2026): nenhuma
   *survey* de PR revisada por pares com o alcance de Bainomugisha et al.
   (2013) no OpenAlex, no Crossref nem na ACM DL. Há visões parciais:
   Salvaneschi et al. (2015, *technical briefing* no ICSE), Sperber &
@@ -91,14 +91,14 @@ revistas em 2026-10-02, depois do segundo ciclo de busca
   Zabrodin (2026; `docs/bibliografia/protocolo-da-revisao.md`, seção
   "Vistos e descartados"). "P-FRP task scheduling: a survey" (2016)
   trata de escalonamento de tempo real.
-- **Lacuna 3, trabalhos brasileiros** (fechada em 2026-10-02):
+- **Lacuna 3, trabalhos brasileiros** (fechada em 02/10/2026):
   procurados além do grupo da UFPE (SBES, SBLP, WEI, BDTD). Nas bases
   brasileiras, só o grupo da UFPE trata de PR e usabilidade; Naves
   (PUC-Rio, 2021) compara dois modelos de PR em aplicações de tempo real
   brando, sem GUI.
-- **Lacuna 4, *signals* em revisão por pares** (continua em 2026-10-02):
-  em 2026-09-24, pouco além de Nishizu & Kamina (2022), e o fenômeno
-  estava na literatura cinzenta; em 2026-10-02, *signals* no front-end
+- **Lacuna 4, *signals* em revisão por pares** (continua em 02/10/2026):
+  em 24/09/2026, pouco além de Nishizu & Kamina (2022), e o fenômeno
+  estava na literatura cinzenta; em 02/10/2026, *signals* no front-end
   aparecem em Nishizu & Kamina (2022), Zhuang & Chiba (2016) e dois
   trabalhos sobre *signals* persistentes (SignalJ, 2022; JavaScript,
   2023), nenhum sobre a notação.
@@ -117,13 +117,13 @@ saiu da introdução no corte de outubro, ainda por integrar (tcc-iku).
 
 ## Trechos dos trabalhos mais próximos
 
-Lidos em 2026-10-02, salvo os de Grolaux et al. vindos de
+Lidos em 02/10/2026, salvo os de Grolaux et al. vindos de
 `docs/fundamentacao.md`, conferidos na revisão da introdução.
 
 Trechos guardados mesmo quando o texto não os usa, para outras seções.
-Em 2026-10-02, eles já sustentavam a conclusão do início desta nota:
+Em 02/10/2026, eles já sustentavam a conclusão do início desta nota:
 nenhum trabalho lido compara os três modelos de programação de então
-(os nomes até 2026-10-30) nas tecnologias web mais usadas sobre as
+(os nomes até 30/10/2026) nas tecnologias web mais usadas sobre as
 mesmas interfaces.
 
 | Fonte | Trecho | Onde | Leitura | Uso |
@@ -148,15 +148,15 @@ mesmas interfaces.
 | Grolaux et al. 2026 (`grolaux2026`) | laços de eventos, *callbacks* e PR "mix and match different paradigms. This leads to steep learning curves and difficult-to-maintain code bases" | p. 7 (resumo) | conferido | custo de aprendizado; tcc-t1a (uso de "paradigm") |
 | Grolaux et al. 2026 | "popular UI frameworks for the web are currently based on the concept of reactive components"; as funções reativas "are called implicitly and the templates are updated" | p. 13 | conferido | notações declarativas na web |
 | Grolaux et al. 2026 | "With popular reactive frameworks, a reactive function is called implicitly when deemed necessary. Hidden execution can make understanding the actual execution flow quite hard." | p. 14 | conferido | análise: dependências ocultas |
-| Mijailović e Milićev 2014 (`mijailovic2014`, no `.bib` desde 2026-10-03) | interfaces grandes com "more than 30,000 widgets" e "more than 10,000 functional or structural connections usually manifested in event handlers"; nota 1: dados próprios | p. 757 | conferido | peso do tratamento de eventos |
-| Mijailović e Milićev 2014 | Tabela 10: 1.221 a 31.285 *event handlers* em "four large projects with rich, dynamic, and challenging GUIs developed with the same API" | p. 770 | conferido em 2026-10-03 | peso do tratamento de eventos (fora de `texto/intro.org` em 2026-10-10) |
+| Mijailović e Milićev 2014 (`mijailovic2014`, no `.bib` desde 03/10/2026) | interfaces grandes com "more than 30,000 widgets" e "more than 10,000 functional or structural connections usually manifested in event handlers"; nota 1: dados próprios | p. 757 | conferido | peso do tratamento de eventos |
+| Mijailović e Milićev 2014 | Tabela 10: 1.221 a 31.285 *event handlers* em "four large projects with rich, dynamic, and challenging GUIs developed with the same API" | p. 770 | conferido em 03/10/2026 | peso do tratamento de eventos (fora de `texto/intro.org` em 10/10/2026) |
 | Mijailović e Milićev 2014 | "most faults in GUI code are found to emerge only when certain interactions between event handlers occur" (citando Yuan e Memon 2008) | p. 759-760 | subagente | crítica ao *callback* |
 | Mijailović e Milićev 2014 | "the interplay between listeners and handlers is the most complex part of GUI programming because it usually involves higher-order programming constructs, such as delegates or callbacks" (citando Bishop e Horspool 2004) | p. 761 | subagente; fonte secundária | crítica ao *callback* |
 | Moseley e Marks 2006 (`moseley2006`) | "the major contributor to this complexity in many systems is the handling of state […]. Other closely related contributors are code volume, and explicit concern with the flow of control"; POO e PF como "classical ways to approach the difficulty of state" | p. 1 | conferido | parágrafo do Moseley |
 
 O trecho de Sperber e Schlegel (2025, p. 32) sobre a re-renderização
 está na seção "Candidatos sobre eventos, PR e interfaces declarativas"
-e, conferido em 2026-10-09, em `docs/paradigma-modelo-e-notacao.md`,
+e, conferido em 09/10/2026, em `docs/paradigma-modelo-e-notacao.md`,
 seção "Re-renderização e propagação granular".
 
 ## Zimmerle e Gama 2025 e a tese de Lima 2024
@@ -168,27 +168,27 @@ com 12 respondentes, mais as métricas estruturais (UAX) e entrevistas.
 Nenhuma interface gráfica, nenhuma comparação com *callbacks* ou com
 re-renderização; as DCs vêm por questionário dos participantes, não por
 análise do autor. O UAX (Zimmerle e Gama, SBES 2024) saiu sem leitura,
-por decisão do autor em 2026-10-03: mede a usabilidade de APIs
+por decisão do autor em 03/10/2026: mede a usabilidade de APIs
 TypeScript por métricas, não notações de interface; o artigo de 2025 o
 cita como a ferramenta das métricas ([50], p. 1511).
 
-Referências achadas em 2026-09-25:
+Referências achadas em 25/09/2026:
 
 - **Lima 2024** (`lima2024`): LIMA, C. E. Z. de (Carlos Zimmerle).
   *Unveiling the usability of reactive programming APIs: findings,
   tools, and recommendations*. Tese (Doutorado), UFPE, 2024.
   repositorio.ufpe.br/handle/123456789/64485. Reúne os trabalhos de
   Zimmerle & Gama e aplica as DCs a APIs de PR: o trabalho mais próximo
-  do TCC (achado em 2026-09-25 pela BDTD). Os trechos da tese estão na
+  do TCC (achado em 25/09/2026 pela BDTD). Os trechos da tese estão na
   seção "Trechos dos trabalhos mais próximos".
 - **UAX**: ZIMMERLE, C.; GAMA, K. UAX: Measuring the usability of
   TypeScript APIs. SBES 2024. DOI 10.5753/sbes.2024.3658. Usabilidade de
-  APIs TypeScript (achado em 2026-09-25 pela SBC); saiu sem leitura
+  APIs TypeScript (achado em 25/09/2026 pela SBC); saiu sem leitura
   (acima).
 
 ### Zimmerle e Gama 2025 (`zimmerle2025`)
 
-Texto completo, 33 p., lido em 2026-10-03. Página impressa = página do
+Texto completo, 33 p., lido em 03/10/2026. Página impressa = página do
 PDF mais 1505.
 
 | Trecho | Onde | Leitura | Uso |
@@ -219,12 +219,12 @@ PDF mais 1505.
 | "more studies should be executed with different metrics, developers, scenarios, and RP APIs" | p. 1533 | conferido | trabalhos futuros |
 
 Não aparecem no texto: React, Angular, Svelte, GUI, DOM (busca por palavra
-inteira em 2026-10-03). O artigo não cita a tese de Lima (2024); cita o
+inteira em 03/10/2026). O artigo não cita a tese de Lima (2024); cita o
 estudo de mineração (MSR 2022, [18]) e o UAX ([50]).
 
 ### As DCs aplicadas a APIs: cada biblioteca como notação
 
-Para a tarefa tcc-fua, lidas em 2026-10-13.
+Para a tarefa tcc-fua, lidas em 13/10/2026.
 
 Clarke e Becker (2003, p. 359 e 364-365), Clarke (2004; 2005) e Stylos,
 Clarke e Myers (2006, p. 137-138) tratam cada API como uma notação, com
@@ -238,7 +238,7 @@ notação"; onde entram no texto é decisão do autor.
 
 ## Autoavaliações pelas DCs de bibliotecas de controles
 
-Do terceiro ciclo de busca (2026-10-09).
+Do terceiro ciclo de busca (09/10/2026).
 
 Os dois avaliam pelas DCs a notação da própria biblioteca, e não a do
 Angular ou a do React; no `refs.bib` desde o ciclo, com as cópias do
@@ -251,12 +251,12 @@ arXiv em `acervo/`. "TC" é o texto completo, lido nessas cópias.
 
 ## Precedentes internacionais do delineamento
 
-Levantados em 2026-09-28.
+Levantados em 28/09/2026.
 
 | Trabalho | O que compara e como | Lido |
 |---|---|---|
 | KISS (2014) | `docs/metodo-da-avaliacao.md`, seções "O 7GUIs e as interfaces" e "As DCs de Kiss e as 14 do TCC", e, nesta nota, trechos na seção "Trechos dos trabalhos mais próximos"; JavaFX × ScalaFX, Scala.Rx, ReactFX, Elm em sete interfaces, pelas DCs | TC |
-| GREEN, T. R. G.; PETRE, M. *Usability analysis of visual programming environments: a 'cognitive dimensions' framework*. JVLC, v. 7, p. 131-174, 1996. DOI 10.1006/jvlc.1996.0009 | Basic, LabVIEW e Prograph num mesmo problema, pelas DCs, pelos dois autores; "*broad-brush evaluation technique*" (p. 131, resumo, na versão publicada, conferida em 2026-10-10; p. 3 da pré-publicação) | TC (pré-publicação; página da publicada conferida em 2026-10-10) |
+| GREEN, T. R. G.; PETRE, M. *Usability analysis of visual programming environments: a 'cognitive dimensions' framework*. JVLC, v. 7, p. 131-174, 1996. DOI 10.1006/jvlc.1996.0009 | Basic, LabVIEW e Prograph num mesmo problema, pelas DCs, pelos dois autores; "*broad-brush evaluation technique*" (p. 131, resumo, na versão publicada, conferida em 10/10/2026; p. 3 da pré-publicação) | TC (pré-publicação; página da publicada conferida em 10/10/2026) |
 | BAYRAK, G.; OCKER, F.; VOGEL-HEUSER, B. *Evaluation of selected control programming languages for process engineers by means of cognitive effectiveness and dimensions*. JSEA, v. 10, p. 457-481, 2017. DOI 10.4236/jsea.2017.105026 | Três notações de controle num exemplo e cinco modificações, pelas DCs | TC (conferido, p. 457 e 467) |
 | NANZ, S. et al. *Benchmarking usability and performance of multicore languages*. ESEM 2013, p. 183-192. DOI 10.1109/esem.2013.10 | Quatro linguagens, seis problemas, um implementador e revisão por especialistas (§II-E) | TC (arXiv; conferido) |
 | NANZ, S.; FURIA, C. A. *A comparative study of programming languages in Rosetta Code*. ICSE 2015, p. 778-788. DOI 10.1109/icse.2015.90 | Oito linguagens, 745 tarefas, soluções da comunidade, métricas | TC (arXiv; conferido, p. 1 e 3 da cópia) |
@@ -268,7 +268,7 @@ Relatórios completos das buscas, com os links bloqueados: `tmp/pesquisas/2026-0
 
 ## Trabalhos brasileiros
 
-Levantados em 2026-09-28.
+Levantados em 28/09/2026.
 
 | Trabalho | O que compara e como | Rótulo do método | Lido |
 |---|---|---|---|
@@ -281,10 +281,10 @@ Levantados em 2026-09-28.
 
 ## Candidatos sobre eventos, PR e interfaces declarativas
 
-Do segundo ciclo de busca (2026-10-02).
+Do segundo ciclo de busca (02/10/2026).
 
 Nenhum repete o delineamento do TCC. "R" é o resumo, relido no OpenAlex ou no
-Crossref; "TC", o texto completo, lido em 2026-10-02 nas cópias de
+Crossref; "TC", o texto completo, lido em 02/10/2026 nas cópias de
 `acervo/`.
 
 | Trabalho | O que faz | Para que serve | Lido |
@@ -294,8 +294,8 @@ Crossref; "TC", o texto completo, lido em 2026-10-02 nas cópias de
 | WIJAYARATHNA, C.; GROBLER, M.; ARACHCHILAGE, N. A. G. *Software developers need help too! Developing a methodology to analyse cognitive dimension-based feedback on usability*. Behaviour & Information Technology, 2019. DOI 10.1080/0144929x.2019.1705393 | Revisão sistemática de 70 estudos que usaram questionários de DCs e diretrizes para analisar as respostas | Método: DCs por questionário, contra a análise feita pelo autor | R; versão submetida aberta na UNSWorks |
 | ZHUANG, Y.; CHIBA, S. *Expanding event systems to support signals by enabling the automation of handler bindings*. Journal of Information Processing, v. 24, n. 4, p. 620-634, 2016. DOI 10.2197/ipsjjip.24.620 | Opõe a ligação explícita de *handlers* nos eventos à implícita dos *signals* e estende sistemas de eventos | *Callbacks* × *signals*; o resumo não fala de GUI | R |
 | ALABOR, M.; STOLZE, M. *Debugging of RxJS-based applications*. REBLS 2020, p. 15-24. DOI 10.1145/3427763.3428313 | Como se depuram aplicações em RxJS e o que atrapalha | Apoio (Angular com RxJS); propensão a erros | R |
-| MIJAILOVIĆ, Ž.; MILIĆEV, D. *Empirical analysis of GUI programming concerns*. International Journal of Human-Computer Studies, p. 757-771, 2014. DOI 10.1016/j.ijhcs.2014.04.002 | Análise empírica da programação de GUIs; lido em 2026-10-03, com os trechos na seção "Trechos dos trabalhos mais próximos" | Peso do tratamento de eventos; crítica ao *callback* | TC (seção "Trechos dos trabalhos mais próximos") |
-| KELLEHER, C.; BRACHMAN, M. *A sensemaking analysis of API learning using React*. Journal of Computer Languages, v. 74, art. 101189, 2023. DOI 10.1016/j.cola.2022.101189 | Doze estudantes aprendem a API do React numa hora, lidos pela teoria do *sensemaking*, com codificação qualitativa do comportamento. As DCs aparecem só nos trabalhos relacionados: "analyzing the cognitive properties of APIs [20,21]" (p. 2), com Green e Petre (1996) e Clarke; o estudo não aplica nenhuma dimensão | Não avalia a notação do React pelas DCs: a lacuna fica | TC (2026-10-30, `acervo/artigos/kelleher2023-sensemaking-react.pdf`) |
+| MIJAILOVIĆ, Ž.; MILIĆEV, D. *Empirical analysis of GUI programming concerns*. International Journal of Human-Computer Studies, p. 757-771, 2014. DOI 10.1016/j.ijhcs.2014.04.002 | Análise empírica da programação de GUIs; lido em 03/10/2026, com os trechos na seção "Trechos dos trabalhos mais próximos" | Peso do tratamento de eventos; crítica ao *callback* | TC (seção "Trechos dos trabalhos mais próximos") |
+| KELLEHER, C.; BRACHMAN, M. *A sensemaking analysis of API learning using React*. Journal of Computer Languages, v. 74, art. 101189, 2023. DOI 10.1016/j.cola.2022.101189 | Doze estudantes aprendem a API do React numa hora, lidos pela teoria do *sensemaking*, com codificação qualitativa do comportamento. As DCs aparecem só nos trabalhos relacionados: "analyzing the cognitive properties of APIs [20,21]" (p. 2), com Green e Petre (1996) e Clarke; o estudo não aplica nenhuma dimensão | Não avalia a notação do React pelas DCs: a lacuna fica | TC (30/10/2026, `acervo/artigos/kelleher2023-sensemaking-react.pdf`) |
 | MORSHCHININA, L. et al. *A comparative study of web frontend reactivity*. CMSD-IV 2024 (Proc. SPIE), 2025. DOI 10.1117/12.3061434 | Reatividade do Vue 2 (`Object.defineProperty`) contra a do Vue 3 (`Proxy`): flexibilidade, modularidade, desempenho | Rastreamento automático de dependências no front-end; veículo fora da área | R |
 | MATOS, E. F. de; ZUCHI, J. D. *Estudo sobre programação reativa*. Revista Interface Tecnológica, v. 18, n. 2, p. 219-228, 2021. DOI 10.31510/infa.v18i2.1287 | Revisão bibliográfica de PR | Brasileiro; visão parcial (lacuna 2); conferir se o Zuchi é o de Ferreira e Zuchi (2018), citado por Cavalcante (seção "Trabalhos brasileiros") | R |
 | NAVES, T. D. *Comparação dos modelos ReactiveX e programação reativa estruturada em aplicações soft real time*. PUC-Rio, 2021 (a BDTD diz tese; o OpenAlex, *dissertation*). DOI 10.17771/pucrio.acad.53553 | PR estruturada × ReactiveX em aplicações em Lua de tempo real brando | Brasileiro; mesma aplicação em dois modelos, sem GUI | R (BDTD) |
@@ -304,11 +304,11 @@ Crossref; "TC", o texto completo, lido em 2026-10-02 nas cópias de
 
 ## Trabalhos de conclusão de bacharelado
 
-Levantados em 2026-10-10.
+Levantados em 10/10/2026.
 
 Os trabalhos de conclusão de bacharelado em computação no tema do TCC,
 em português e em inglês, que uma busca rápida na web achou em
-2026-10-10, mais os que as fontes já tinham. Os comparativos comparam
+10/10/2026, mais os que as fontes já tinham. Os comparativos comparam
 tecnologias web por popularidade e desempenho; nenhum usa as DCs nem
 trata dos *signals*. Não são revisados por pares e ficam fora dos
 critérios da revisão (`texto/latex/apendices/revisao.tex`), que só admitem, além dos revisados,
@@ -322,7 +322,7 @@ ao lado de cada PDF.
 |---|---|---|---|---|
 | CAVALCANTE (2025), UFC (seção "Trabalhos brasileiros") | React, Angular e Vue numa lista de tarefas, por curva de aprendizado e desempenho | bacharelado em Ciência da Computação, folha de rosto ("Projeto de Pesquisa"; a ficha catalográfica diz "Trabalho de Conclusão de Curso (graduação)") | TC | 516 palavras, 1,5 p.; explorativa: "busca realizar uma análise comparativa entre os frameworks" (p. 12). A lacuna, "a maioria dos estudos não combina análises de desempenho", só no cap. 3 (p. 19) |
 | HOFFMANN; PINTO; URIARTE (2023), IFC (seção "Trabalhos brasileiros") | Popularidade e desempenho de React, Angular e Vue | artigo de duas graduandas em Ciência da Computação; o PDF não diz se é o TCC delas | R (conferido no PDF) | — (artigo) |
-| CZAPLICKI, E. *Elm: concurrent FRP for functional GUIs*. Senior thesis, Harvard University, 2012 (`czaplicki2012`) | Cria o Elm | *senior thesis* (graduação), `refs.bib`; o perfil de ex-aluno da SEAS (2015) a chama de *senior thesis project* | TC, pela cópia do Wayback Machine (a URL do `refs.bib` dá 404 em 2026-10-10); substituído por `czaplicki2013` | 1.371 palavras, 4 p.; dispersa, de leve: três lacunas explícitas em três ciclos, a primeira no 4.º de 13 parágrafos, "most current frameworks for graphical user interfaces are not declarative" (p. 1) |
+| CZAPLICKI, E. *Elm: concurrent FRP for functional GUIs*. Senior thesis, Harvard University, 2012 (`czaplicki2012`) | Cria o Elm | *senior thesis* (graduação), `refs.bib`; o perfil de ex-aluno da SEAS (2015) a chama de *senior thesis project* | TC, pela cópia do Wayback Machine (a URL do `refs.bib` dá 404 em 10/10/2026); substituído por `czaplicki2013` | 1.371 palavras, 4 p.; dispersa, de leve: três lacunas explícitas em três ciclos, a primeira no 4.º de 13 parágrafos, "most current frameworks for graphical user interfaces are not declarative" (p. 1) |
 | DÉKÁNY, M. *Comparative analysis of React, Vue.js, and Svelte: technical evaluation, performance, and developer experience*. Bakalářská práce, Masarykova univerzita, 2025. is.muni.cz/th/gjz8s | React, Vue e Svelte num sistema de *build* comum (Vite), por arquitetura, estado, renderização e experiência do desenvolvedor, com protótipos; sem DCs | bacharelado, folha de rosto ("Bachelor's Thesis"); em inglês | TC | 820 palavras, 3 p.; explorativa: "provide a detailed technical evaluation of these frameworks" (p. 1); não cita comparações anteriores |
 | MARTINS FILHO, F. R. F. *Análise comparativa de tecnologias JavaScript focadas no front-end para desenvolvimento web*. TCC (Engenharia de Computação), UFC, Quixadá, 2023. repositorio.ufc.br/bitstream/riufc/75925/1/2023_tcc_frfmartinsfilho.pdf | React, Vue.js e Next.js, pelo desempenho de renderização; o Angular só aparece nos trabalhos relacionados | bacharelado em Engenharia de Computação, folha de rosto | TC | 353 palavras, 0,8 p. (461 com o cap. 2, de objetivos); explorativa: "realizar uma análise comparativa entre diferentes frameworks" (p. 12). A lacuna, o Next.js ausente dos trabalhos relacionados, só no cap. 4 (p. 20-21) |
 | AMARANTE, P. P. *Análise comparativa entre as ferramentas front-end JavaScript para o desenvolvimento de aplicações de página única (SPA): Angular, React e Vue*. TCC, IFMG, Formiga, 2023. repositorio.ifmg.edu.br/items/a48a5f91-6f46-432a-8191-8f60c68375e0 | Angular, React e Vue por popularidade, maturidade e estabilidade, curva de aprendizado e desempenho, em tabelas comparativas | bacharelado em Ciência da Computação, folha de rosto | TC | 866 palavras, 3,6 p.; explorativa: o problema da seção 1.1 é a dificuldade de escolher, "Comparar Angular, React e Vue é fundamental para entender as diferenças" (p. 13); os trabalhos da seção 2.4 são descritos sem dizer o que falta neles |
@@ -344,7 +344,7 @@ Android", mestrado pelo registro da universidade); o de tecnólogo
 tcheco (Géryk, VŠE, 2022, que compara React, Angular, Vue, Svelte e
 Solid com JavaScript puro, e dois da UTB Zlín, 2023 e 2024). Sem o grau
 confirmado, por verificação anti-robô ou página inacessível (de novo em
-2026-10-10): *Comparison of adoption and performance of Svelte and
+10/10/2026): *Comparison of adoption and performance of Svelte and
 React* (Tampere, 2023, trepo.tuni.fi/handle/10024/145840), Levlin (2020)
 e Singh (2016), das seções "O objeto de Kiss na web e no Android" e "A
 mesma pergunta, por outro método", os do Theseus (Runeberg, 2013;
@@ -352,13 +352,13 @@ Dorato, 2026; Vu) e a tese sueca sobre DCs do DiVA (diva2:1632735).
 
 ## Dissertações e teses que contrapõem Kiss (2014)
 
-Levantadas em 2026-10-10.
+Levantadas em 10/10/2026.
 
 Dissertações e teses, e alguns trabalhos de graduação, que respondem à
 pergunta de Kiss (2014) por outro método, levam o objeto dele à web,
 propõem outra saída para o Observer da orientação a objetos ou tratam da
 interface declarativa no Brasil. Vieram de 24 buscas na BDTD
-(2026-10-10, além das 14 do segundo ciclo de busca), de 15 buscas no OpenAlex por
+(10/10/2026, além das 14 do segundo ciclo de busca), de 15 buscas no OpenAlex por
 `type:dissertation` de 2008 a 2026 e dos que a base já tinha. Kiss avalia
 pelas DCs, sozinho e analiticamente, descarta experimentos e desempenho
 (`docs/metodo-da-avaliacao.md`) e fica na JVM e no Elm; nenhum trabalho
@@ -388,7 +388,7 @@ que ele defende.
 
 | Trabalho | Diferença para Kiss | Grau | Lido |
 |---|---|---|---|
-| GROV, M. *Building user interfaces using virtual DOM: a comparison against dirty checking and KVO*. Universitetet i Oslo, 2015. hdl.handle.net/10852/45209 | DOM virtual (React) contra *dirty checking* (AngularJS) e observação de valores (KVO), por desempenho, questionário com estudantes e dez entrevistas; o mais perto dos modelos de programação que o TCC compara | mestrado, registro da universidade (`DegreeMaster`), em 2026-10-10 | R (OpenAlex) |
+| GROV, M. *Building user interfaces using virtual DOM: a comparison against dirty checking and KVO*. Universitetet i Oslo, 2015. hdl.handle.net/10852/45209 | DOM virtual (React) contra *dirty checking* (AngularJS) e observação de valores (KVO), por desempenho, questionário com estudantes e dez entrevistas; o mais perto dos modelos de programação que o TCC compara | mestrado, registro da universidade (`DegreeMaster`), em 10/10/2026 | R (OpenAlex) |
 | GREŠAK, M. *Assessing the suitability of Elm language for developing web applications*. Univerza v Ljubljani (FRI), 2018. eprints.fri.uni-lj.si/4111 | Elm contra React na mesma aplicação: a pergunta de Kiss com o React no lugar do JavaFX | bacharelado, folha de rosto ("diplomsko delo", primeiro ciclo); em esloveno | TC (seção "Trabalhos de conclusão de bacharelado") |
 | LEVLIN, M. *DOM benchmark comparison of the front-end JavaScript frameworks React, Angular, Vue, and Svelte*. 2020. doria.fi/handle/10024/177433 | Velocidade de operações no DOM, o desempenho que Kiss descarta | não confirmado | R (OpenAlex) |
 | BELLINCANTA FILHO, N. *AgDataBox-Map 5.0: modernização do front-end – migração de Angular para React com foco em desempenho, manutenibilidade e paridade funcional*. UNIOESTE, 2025. tede.unioeste.br/handle/tede/8291 | Migração de Angular para React avaliada antes e depois, de forma controlada | "tese" pela BDTD, a conferir | R (BDTD) |
@@ -416,9 +416,9 @@ que ele defende.
 ## Histórico
 
 Veio de `docs/literatura.md` (índice até `ff620ad`), seções 3.2 (Lima
-2024 e UAX), 10, 13.1 e 14.1, em 2026-10-10, como
+2024 e UAX), 10, 13.1 e 14.1, em 10/10/2026, como
 `docs/trabalhos-relacionados.md`, com as seções na ordem das rodadas da
-busca. Em 2026-10-15, ganhou o nome de agora e a ordem dos mais
+busca. Em 15/10/2026, ganhou o nome de agora e a ordem dos mais
 próximos aos mais distantes, e recebeu a lacuna, que estava em
 `docs/revisao-bibliografica.md` (hoje
 `docs/bibliografia/protocolo-da-revisao.md`) e em
@@ -426,9 +426,9 @@ próximos aos mais distantes, e recebeu a lacuna, que estava em
 `docs/estado-eventos-e-complexidade.md`), e os trechos de Grolaux et al.
 de `docs/fundamentacao.md`.
 
-Em 2026-11-01, a conclusão passou a citar a lacuna como a introdução a
+Em 01/11/2026, a conclusão passou a citar a lacuna como a introdução a
 diz, nos dois eixos do modelo de programação (ADR 0021); os achados de
-2026-10-02 e de 2026-10-09 ficaram com os três modelos de programação
+02/10/2026 e de 09/10/2026 ficaram com os três modelos de programação
 de então, marcados com a data em que os nomes saíram, e as seções sobre
 Kiss na web deixaram de falar das três notações do TCC. A busca
 bibliográfica passou a se contar por ciclos de busca, e não por

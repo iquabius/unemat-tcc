@@ -8,7 +8,7 @@ implementado, uma tarefa fechada. O texto resume o que não se controla
 nas limitações de `texto/intro.org`, no parágrafo que abre por "O
 delineamento tem limitações".
 
-**Conclusão (2026-11-10, revista em 2026-11-21).** O delineamento fixa a
+**Conclusão (10/11/2026, revista em 21/11/2026).** O delineamento fixa a
 linguagem e o modelo de computação (TypeScript, só na web), a
 especificação de cada interface, o domínio, as duas regras comuns da
 primeira rodada (mensagens de status anunciadas; limpeza ao sair da
@@ -23,7 +23,7 @@ ADR 0029, que levam o código até a fileira sequencial e até o
 declarativo nos dois eixos, e duas leituras sem código novo, que com o
 React contra o Solid fecham o quadrado do React e do Solid nas três
 orquestrações. Fora do núcleo, nenhuma tecnologia se lê: o Cycle.js, o
-entorno até 2026-11-10, foi aos trabalhos futuros (ADR 0042). Ficam sem
+entorno até 10/11/2026, foi aos trabalhos futuros (ADR 0042). Ficam sem
 controle a montagem nos passos do Web Component ao Lit e do Lit ao
 React, o modelo de componente neste último, o avaliador, que é o autor,
 a origem das implementações, geradas com agentes de IA, a representação
@@ -39,17 +39,17 @@ que se confunde com o desenho da tela (`GLOSSARY.md`, Delineamento).
 
 ## O que fica fixo
 
-| Variável | Como se controla | De onde vem | Estado em 2026-10-31 |
+| Variável | Como se controla | De onde vem | Estado em 31/10/2026 |
 |---|---|---|---|
 | Linguagem e modelo de computação | TypeScript em modo `strict` em todas as tecnologias, só na web | ADRs 0001 e 0021; `GLOSSARY.md`, Modelo de computação | controlado |
-| Especificação | as implementações de uma interface seguem o mesmo `spec.md` do OpenSpec, com os mesmos textos, regras e dados, e cada mudança entre rodadas entra como *delta spec* | ADRs 0002, 0013 e 0030; `interfaces-graficas/AGENTS.md` | controlado na Reserva de Passagem, no Login e no Placar ao Vivo; a Planilha ainda sem especificação (situação de 2026-10-26, sem a Busca e o Desenhador de Círculos, que saíram em 2026-11-09) |
-| Teste de conformidade | as mesmas verificações, na mesma ordem, contra cada implementação, cada uma com o nome de um cenário da especificação, conferido por `npm run conferir-especificacao`; colado no console | `interfaces-graficas/AGENTS.md` | controlado; a exceção do *canvas* do Desenhador de Círculos, sem texto que o teste leia, saiu com ele em 2026-11-09 |
-| Regras comuns da primeira rodada | em todas as interfaces, as mensagens de status ficam numa região anunciada (`role="status"`, WCAG 2.2, 4.1.3), e vale a limpeza ao sair da tela; o teste de conformidade confere as duas, a segunda contando no domínio os relógios, as conexões e as requisições abertas | ADR 0029 | a região anunciada, nas cinco interfaces; a limpeza, nas três que abrem relógios, conexões, requisições ou ouvintes, todas menos o Contador e a Planilha (situação de 2026-10-31, contada nas cinco que ficaram em 2026-11-09) |
+| Especificação | as implementações de uma interface seguem o mesmo `spec.md` do OpenSpec, com os mesmos textos, regras e dados, e cada mudança entre rodadas entra como *delta spec* | ADRs 0002, 0013 e 0030; `interfaces-graficas/AGENTS.md` | controlado na Reserva de Passagem, no Login e no Placar ao Vivo; a Planilha ainda sem especificação (situação de 26/10/2026, sem a Busca e o Desenhador de Círculos, que saíram em 09/11/2026) |
+| Teste de conformidade | as mesmas verificações, na mesma ordem, contra cada implementação, cada uma com o nome de um cenário da especificação, conferido por `npm run conferir-especificacao`; colado no console | `interfaces-graficas/AGENTS.md` | controlado; a exceção do *canvas* do Desenhador de Círculos, sem texto que o teste leia, saiu com ele em 09/11/2026 |
+| Regras comuns da primeira rodada | em todas as interfaces, as mensagens de status ficam numa região anunciada (`role="status"`, WCAG 2.2, 4.1.3), e vale a limpeza ao sair da tela; o teste de conformidade confere as duas, a segunda contando no domínio os relógios, as conexões e as requisições abertas | ADR 0029 | a região anunciada, nas cinco interfaces; a limpeza, nas três que abrem relógios, conexões, requisições ou ouvintes, todas menos o Contador e a Planilha (situação de 31/10/2026, contada nas cinco que ficaram em 09/11/2026) |
 | Dependências | cada implementação usa só o que a tecnologia traz, sem bibliotecas além das que fazem parte dela: o RxJS nas implementações com RxJS e o Effect no Web Component com Effect | ADR 0029; `GLOSSARY.md`, Tecnologia | controlado |
 | Domínio | as regras que não dependem da interface (datas, mensagens, servidores simulados, fontes de dados, a análise das fórmulas) ficam num domínio comum por interface; a propagação da Planilha fica em cada implementação; o Placar ao Vivo fala SSE em todas as rodadas | ADRs 0002, 0010 e 0029 | controlado |
-| Aparência e comportamento | capturas de cada cena, idênticas entre as tecnologias; o estilo e o *layout* estáticos ficam no `estilo.css` comum da interface, que a tela cita por classes, em *light DOM*, em todas as rodadas, e só o valor que depende do estado entra na notação (até 2026-11-09, a posição do menu do Desenhador de Círculos) | ADR 0041 | controlado; nenhuma implementação chama `attachShadow`, e o Lit desenha no próprio elemento, pelo `createRenderRoot()` |
+| Aparência e comportamento | capturas de cada cena, idênticas entre as tecnologias; o estilo e o *layout* estáticos ficam no `estilo.css` comum da interface, que a tela cita por classes, em *light DOM*, em todas as rodadas, e só o valor que depende do estado entra na notação (até 09/11/2026, a posição do menu do Desenhador de Círculos) | ADR 0041 | controlado; nenhuma implementação chama `attachShadow`, e o Lit desenha no próprio elemento, pelo `createRenderRoot()` |
 | Versões | fixadas no `package-lock.json`; o `solid-js` na 1.9 | `texto/comparacao.org`, nota `versoes`; ADR 0013 | controlado |
-| DCs | as 14, percorridas em cada interface e em cada rodada | ADR 0017 | controlado desde 2026-10-11 |
+| DCs | as 14, percorridas em cada interface e em cada rodada | ADR 0017 | controlado desde 11/10/2026 |
 | Mudança da segunda rodada | a mesma funcionalidade ou o mesmo requisito de combinação de fluxos de eventos, um por versão, primeiro no Web Component e no React, depois no Solid e por último no Lit; latências, tentativas, prazos e intervalos fixos no domínio | ADR 0029 | a fazer; 12 mudanças, 56 versões |
 | Interfaces por tecnologia | o Web Component, o Lit, o React e o Solid implementam as cinco interfaces; a terceira rodada, o Login e o Placar ao Vivo; o prazo só corta pela ordem fixada antes | ADRs 0013 e 0029 | 20 implementações na primeira rodada, em `nucleo/` |
 
@@ -73,12 +73,12 @@ Cada passo do núcleo muda no máximo um modo de um eixo (ADRs 0013 e
 | React com RxJS × Solid com RxJS | terceira, leitura sem código novo | a propagação, de re-renderização a granular | a orquestração por acumulação | ADR 0029 |
 
 Os pares de antes saíram da análise e estão nos trabalhos futuros da
-conclusão: a cadeia de 2026-10-25 (Web Component → Web Component com
+conclusão: a cadeia de 25/10/2026 (Web Component → Web Component com
 *signals* → Solid → React, com o Lit num ramo) passou ao núcleo e ao
-entorno em 2026-10-31, e o Lit e o Solid subiram ao núcleo em 2026-11-06
+entorno em 31/10/2026, e o Lit e o Solid subiram ao núcleo em 06/11/2026
 (ADR 0013); Solid × Angular com *signals*, até
-2026-10-18 (tcc-dpci); Views × Compose, no Android, e Swing × JavaFX em
-código, no *desktop*, até 2026-10-17, com o que cada um acrescentava em
+18/10/2026 (tcc-dpci); Views × Compose, no Android, e Swing × JavaFX em
+código, no *desktop*, até 17/10/2026, com o que cada um acrescentava em
 [`plataformas/android.md`](plataformas/android.md) e
 [`plataformas/desktop.md`](plataformas/desktop.md).
 
@@ -90,19 +90,19 @@ código, no *desktop*, até 2026-10-17, com o que cada um acrescentava em
 | Representantes por célula | uma tecnologia por célula no núcleo, salvo o Lit e o React na de atribuição × re-renderização; a conclusão generaliza a partir dela | limitações; `docs/paradigma-modelo-e-notacao.md`, seção "Unidade comparada e evidência: o TCC compara categorias" | ADR 0013 |
 | Realismo do Web Component | a plataforma sem biblioteca é o extremo controlado, e não o representante do mercado: o jQuery, na mesma célula, é a terceira tecnologia web mais usada na pesquisa do Stack Overflow de 2025 (23,4% de quem respondeu à questão), mas não tem modelo de componente | delineamento de `texto/comparacao.org` (seção "As tecnologias e os passos") | ADR 0013 |
 | Forma do React com RxJS | os derivados no corpo do componente, uma forma que a documentação da tecnologia não mostra, para que o passo seguinte mude só os derivados | delineamento | ADR 0029 |
-| Imperativo contra granular com a mesma montagem | o Web Component com *signals*, que isolava esse passo, saiu em 2026-10-31 por ser uma construção rara nos programas reais (11 arquivos TypeScript na busca de código do GitHub em 2026-10-17 que juntava `extends HTMLElement`, `createEffect`, `createRoot` e `solid-js`); o passo React → Solid chega ao granular a partir da re-renderização | ainda não | ADR 0042 |
-| Idioma de estilo do ecossistema | o estilo fica fora da notação em todas as tecnologias, e o que cada ecossistema usa não entra: no React, o Tailwind, os CSS Modules e o styled-components (State of React 2025, amostra autosselecionada); nos *widgets* empacotados, o `<style>` no *shadow root*; as DCs não veem a mistura de estilo e componente, nem as dependências ocultas do HTML com o CSS, e o código do React pode parecer pouco realista a quem é do ecossistema | ainda não: a separação entre a estrutura e o estilo por CSS, que no *desktop* o JavaFX faz nos componentes da interface e o Swing só no conteúdo em HTML (as documentações do OpenJFX e do `javax.swing.text.html.StyleSheet`, conferidas em 2026-11-21), e o lugar do estilo vão ao método e às limitações de `texto/intro.org` | ADR 0041; [`plataformas/web.md`](plataformas/web.md#onde-ficam-o-estilo-e-o-layout) |
+| Imperativo contra granular com a mesma montagem | o Web Component com *signals*, que isolava esse passo, saiu em 31/10/2026 por ser uma construção rara nos programas reais (11 arquivos TypeScript na busca de código do GitHub em 17/10/2026 que juntava `extends HTMLElement`, `createEffect`, `createRoot` e `solid-js`); o passo React → Solid chega ao granular a partir da re-renderização | ainda não | ADR 0042 |
+| Idioma de estilo do ecossistema | o estilo fica fora da notação em todas as tecnologias, e o que cada ecossistema usa não entra: no React, o Tailwind, os CSS Modules e o styled-components (State of React 2025, amostra autosselecionada); nos *widgets* empacotados, o `<style>` no *shadow root*; as DCs não veem a mistura de estilo e componente, nem as dependências ocultas do HTML com o CSS, e o código do React pode parecer pouco realista a quem é do ecossistema | ainda não: a separação entre a estrutura e o estilo por CSS, que no *desktop* o JavaFX faz nos componentes da interface e o Swing só no conteúdo em HTML (as documentações do OpenJFX e do `javax.swing.text.html.StyleSheet`, conferidas em 21/11/2026), e o lugar do estilo vão ao método e às limitações de `texto/intro.org` | ADR 0041; [`plataformas/web.md`](plataformas/web.md#onde-ficam-o-estilo-e-o-layout) |
 | Avaliador | uma pessoa só, o autor, que construiu o que avalia, com familiaridade desigual, maior com o React | limitações (Hertzum e Jacobsen 2003, p. 183) e "A avaliação" (Dagit et al. 2006), em `texto/comparacao.org` | — |
-| Origem das implementações | as atuais foram geradas com agentes de IA, em parte a partir de implementações que o autor escrevera antes no CodeSandbox, e não se sabe de quais | "Os controles e o teste de conformidade" de `texto/comparacao.org`, numa frase, desde 2026-11-01; a declaração completa, no apêndice `texto/latex/apendices/ia.tex` | `docs/processo/implementacoes-no-codesandbox.md` |
+| Origem das implementações | as atuais foram geradas com agentes de IA, em parte a partir de implementações que o autor escrevera antes no CodeSandbox, e não se sabe de quais | "Os controles e o teste de conformidade" de `texto/comparacao.org`, numa frase, desde 01/11/2026; a declaração completa, no apêndice `texto/latex/apendices/ia.tex` | `docs/processo/implementacoes-no-codesandbox.md` |
 | Tamanho das interfaces | pequenas; a segunda rodada as faz crescer por mudanças acrescentadas (ADR 0029), mas o que só aparece em programa grande continua de fora | limitações | Stol e Fitzgerald (2018, p. 11:10) e Green e Blackwell (1998, p. 62), candidatas (`docs/metodo-da-avaliacao.md`, seção "Programas de brinquedo: isolar uma escolha e o limite do tamanho") |
 | Origem do *benchmark* de notação | três interfaces adaptam o 7GUIs (Contador, Reserva de Passagem, Planilha), o Login adapta Berry e Serrano (2020), o Placar ao Vivo, Meijer (2012) | limitações (Sim et al. 2003, p. 76) | ADR 0002 |
 
 ## O que cada par isola, DC a DC
 
-Leitura de 2026-10-12, de dois pares que em 2026-10-31 passaram ao
-entorno e em 2026-11-06 voltaram ao núcleo como passos (ADR 0013): Web
+Leitura de 12/10/2026, de dois pares que em 31/10/2026 passaram ao
+entorno e em 06/11/2026 voltaram ao núcleo como passos (ADR 0013): Web
 Component × Lit e React × Solid. A coluna Web
-Component × Lit é a leitura de um protótipo de 2026-10-12, anterior às
+Component × Lit é a leitura de um protótipo de 12/10/2026, anterior às
 implementações de agora.
 
 Conclusão: Web Component × Lit e React × Solid pesam o mesmo número de
@@ -114,12 +114,12 @@ tecnologia granular. Nenhum par fora da web compensa nenhum dos dois.
 Leitura de dois subagentes sobre o código de `casos/` em `2ef10bb` e
 sobre um protótipo em Lit não executado
 (`tmp/prototipos/2026-10-12-rascunho-lit/`, fora do git); as linhas
-citadas não foram reconferidas. Em 2026-10-17 (tcc-z2jq), a espera de
+citadas não foram reconferidas. Em 17/10/2026 (tcc-z2jq), a espera de
 300 ms saiu da Busca da primeira rodada, e com ela o `setTimeout` no
 tratador do Web Component e o `useEffect` com o `pedido` do React, que a
 tabela cita; a diferença que esses trechos mostravam fica para o filtro
 dos jogos do Placar ao Vivo, na segunda rodada, onde a espera volta
-depois da saída da Busca em 2026-11-09 (ADR 0050).
+depois da saída da Busca em 09/11/2026 (ADR 0050).
 
 | | Web Component × Lit | React × Solid |
 |---|---|---|
@@ -138,4 +138,4 @@ com *signals* 4. Na Reserva de Passagem, o protótipo em Lit sai quase
 linha a linha igual ao React, dentro de uma classe; por isso o Lit
 entrou primeiro só na Busca e, depois, na Reserva de Passagem, como
 interface base, e no Placar ao Vivo, onde o imperativo mais sofre na
-orquestração (ADR 0013, 2026-10-12).
+orquestração (ADR 0013, 12/10/2026).

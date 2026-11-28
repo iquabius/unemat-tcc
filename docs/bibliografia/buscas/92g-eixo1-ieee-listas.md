@@ -1,4 +1,4 @@
-# Listas de resultados da IEEE Xplore, capturadas em 2026-11-05
+# Listas de resultados da IEEE Xplore, capturadas em 05/11/2026
 
 Capturado no Chrome do autor, em aba própria, com o filtro de 2013 a 2026 e 100 resultados por página, a partir do link "IEEE" de cada consulta de `92j-eixo1-links-manuais.md`. Cada item: número | título | autores | ano e tipo | veículo | número do documento (`https://ieeexplore.ieee.org/document/<número>`). Só título e dados bibliográficos; sem resumos. DOI não aparece na lista.
 
@@ -6,7 +6,7 @@ O que ficou de fora: nenhuma lista; só DOI, resumos e artigos, que a lista não
 
 ## L1: `"cognitive dimensions" AND (React OR Angular OR Vue OR Svelte OR SolidJS OR "web components")`
 
-Data: 2026-11-05. Contagem mostrada: 7 resultados (itens lidos: 7).
+Data: 05/11/2026. Contagem mostrada: 7 resultados (itens lidos: 7).
 
 1. Kernel Interpolation of Incident Sound Field in Region Including Scattering Objects | Shoichi Koyama; Masaki Nakada; Juliano G. C. Ribeiro; Hiroshi Saruwatari | 2023, conferência | 2023 IEEE Workshop on Applications of Signal Processing to Audio and Acoustics (WASPAA) | 10248156
 2. Fourfold Properties of Light and its Relevance to Quantum Computation | Pravir Malik; Lalitha Nallamothula | 2020, conferência | 2020 11th IEEE Annual Information Technology, Electronics and Mobile Communication Conference (IEMCON) | 9284871
@@ -18,7 +18,7 @@ Data: 2026-11-05. Contagem mostrada: 7 resultados (itens lidos: 7).
 
 ## L2: `"cognitive dimensions" AND ("reactive programming" OR "user interface" OR "GUI framework")`
 
-Data: 2026-11-05. Contagem mostrada: 6 resultados (itens lidos: 6).
+Data: 05/11/2026. Contagem mostrada: 6 resultados (itens lidos: 6).
 
 1. A Usability Analysis of Blocks-based Programming Editors using Cognitive Dimensions | Robert Holwerda; Felienne Hermans | 2018, conferência | 2018 IEEE Symposium on Visual Languages and Human-Centric Computing (VL/HCC) | 8506483
 2. AI-Driven Adaptive UI Generation: Personalizing E-Learning Interfaces based on Cognitive Abilities of Undergraduates | Savindi Weerakoon; Jagath Wickramarathne | 2026, conferência | 2026 International Conference on AI-Driven Smart Systems and Ubiquitous Computing (ICAUC) | 11441223
@@ -29,11 +29,11 @@ Data: 2026-11-05. Contagem mostrada: 6 resultados (itens lidos: 6).
 
 ## L3: `declarative AND imperative AND "user interface" AND (comprehension OR usability OR maintainability)`
 
-Data: 2026-11-05. Contagem mostrada: "No results found" (0 resultados).
+Data: 05/11/2026. Contagem mostrada: "No results found" (0 resultados).
 
 ## L4: `("frontend frameworks" OR "front-end frameworks" OR "JavaScript frameworks") AND comparison AND (maintainability OR usability OR readability OR "developer experience")`
 
-Data: 2026-11-05. Contagem mostrada: 4 resultados (itens lidos: 4).
+Data: 05/11/2026. Contagem mostrada: 4 resultados (itens lidos: 4).
 
 1. Comparison and Analysis of Popular Frontend Frameworks and Libraries: An Evaluation of Parameters for Frontend Web Development | Gursheen Kaur; Raj Gaurang Tiwari | 2023, conferência | 2023 4th International Conference on Electronics and Sustainable Communication Systems (ICESC) | 10192987
 2. Jact: A Playground Tool for Comparison of JavaScript Frameworks | Nozomi Nakajima; Shinsuke Matsumoto; Shinji Kusumoto | 2019, conferência | 2019 26th Asia-Pacific Software Engineering Conference (APSEC) | 8945693
@@ -42,19 +42,19 @@ Data: 2026-11-05. Contagem mostrada: 4 resultados (itens lidos: 4).
 
 ## L5: `"state management" AND React AND (comparison OR comparative)`
 
-Data: 2026-11-05. Contagem mostrada: 1 resultado (itens lidos: 1).
+Data: 05/11/2026. Contagem mostrada: 1 resultado (itens lidos: 1).
 
 1. Graph-Driven Meta-Agents: Integrating Model Context Protocol and LangGraph for Autonomous Software Engineering Agent Generation | Rohan Gamidi; A. Vinitha Chowdary; Tejaswi Muppala; V. S. S. Ashish Babu; S. Santhanalakshmi | 2026, periódico (vol. 14) | IEEE Access | 11745932
 
 ## L6: `"7GUIs" OR "7 GUIs" OR "TodoMVC"`
 
-Data: 2026-11-05. Contagem mostrada: 1 resultado (itens lidos: 1).
+Data: 05/11/2026. Contagem mostrada: 1 resultado (itens lidos: 1).
 
 1. LLM-Based Unit Test Cases Generation for React, Vue, and Angular Components | Geenoth Wimalagunasekara; Shanmuganathan Vasanthapriyan | 2026, conferência | 2026 6th International Conference on Advanced Research in Computing (ICARC) | 11453759
 
 ## C1: `"reactive programming" AND (comprehension OR usability OR "empirical study" OR "controlled experiment")`
 
-Data: 2026-11-05. Contagem mostrada: 8 resultados (itens lidos: 8).
+Data: 05/11/2026. Contagem mostrada: 8 resultados (itens lidos: 8).
 
 1. On the Positive Effect of Reactive Programming on Software Comprehension: An Empirical Study | Guido Salvaneschi; Sebastian Proksch; Sven Amann; Sarah Nadi; Mira Mezini | 2017, periódico (vol. 43, n. 12) | IEEE Transactions on Software Engineering | 7827078
 2. Mining the Usage of Reactive Programming APIs: A Study on GitHub and Stack Overflow | Carlos Zimmerle; Kiev Gama; Fernando Castor; José Murilo Mota Filho | 2022, conferência | 2022 IEEE/ACM 19th International Conference on Mining Software Repositories (MSR) | 9796297
@@ -67,7 +67,7 @@ Data: 2026-11-05. Contagem mostrada: 8 resultados (itens lidos: 8).
 
 ## C2: `"reactive programming" AND (survey OR "systematic review" OR "mapping study")`
 
-Data: 2026-11-05. Contagem mostrada: 3 resultados (itens lidos: 3).
+Data: 05/11/2026. Contagem mostrada: 3 resultados (itens lidos: 3).
 
 1. A Survey on Parallel Architectures and Programming Models | Branimir Pervan; Josip Knezović | 2020, conferência | 2020 43rd International Convention on Information, Communication and Electronic Technology (MIPRO) | 9245341
 2. A Review on the Development Trend of Mainstream Programming Paradigms in the New Era | Pan Zhang; Baofeng Zheng; Lisha Hu; Hongbi Ding | 2026, conferência | 2026 9th International Conference on Computer Information Science and Application Technology (CISAT) | 11682106
@@ -75,7 +75,7 @@ Data: 2026-11-05. Contagem mostrada: 3 resultados (itens lidos: 3).
 
 ## C4: `("reactive programming" OR "declarative UI" OR React) AND (debugging OR "hidden dependencies" OR pitfalls OR misconceptions)`
 
-Data: 2026-11-05. Contagem mostrada: 111 resultados (itens lidos: 111, em duas páginas de até 100; abaixo de 200, nada ficou de fora). Livros e cursos não trazem autores na lista; "Livro" e "Curso" indicam o tipo, e a editora vai no lugar do veículo. Os itens 36, 54, 92 e 95 (cursos) não têm número de documento.
+Data: 05/11/2026. Contagem mostrada: 111 resultados (itens lidos: 111, em duas páginas de até 100; abaixo de 200, nada ficou de fora). Livros e cursos não trazem autores na lista; "Livro" e "Curso" indicam o tipo, e a editora vai no lugar do veículo. Os itens 36, 54, 92 e 95 (cursos) não têm número de documento.
 
 1. React Native in Action: Developing iOS and Android apps with JavaScript | (sem autores) | 2019, livro | Manning | 10280232
 2. Debugging Reactive Programming with Reactive Inspector | Guido Salvaneschi; Mira Mezini | 2016, conferência | 2016 IEEE/ACM 38th International Conference on Software Engineering Companion (ICSE-C) | 7883386

@@ -1,6 +1,6 @@
 # 0029. A avaliação em três rodadas
 
-2026-11-10, revisto em 2026-11-24. A análise que lê cada implementação
+10/11/2026, revisto em 24/11/2026. A análise que lê cada implementação
 num tamanho só não diz se a diferença entre os modelos de programação
 se mantém quando o código cresce ou muda de forma. Interfaces pequenas
 isolam uma escolha de projeto (Green e Blackwell 1998, p. 62), mas a
@@ -29,7 +29,7 @@ cobre só uma seleção dos casos, com as 14 DCs em cada uma (ADR 0017).
 Cada rodada acrescenta um contraste: a primeira, o da propagação, com
 que começa a responder à P1; a segunda, o do código que cresce; a
 terceira, o da orquestração e, num passo, o da propagação dos derivados
-(decisão do autor em 2026-11-24).
+(decisão do autor em 24/11/2026).
 
 A primeira constrói as cinco interfaces (ADR 0002) em quatro tecnologias
 do núcleo, o Web Component, o Lit, o React e o Solid (ADR 0013), 20
@@ -83,7 +83,7 @@ implementação, 20 leituras: a posição nas 13 DCs além da viscosidade
 sai do mesmo objeto da primeira rodada, o programa, e o texto cita o
 trecho que sustenta cada posição pelo caminho e pela linha da listagem,
 que fica no repositório e não vai inteira ao PDF (decisão do autor em
-2026-11-09, que repesa a de 2026-11-07).
+09/11/2026, que repesa a de 07/11/2026).
 
 A terceira muda só a forma: refatora o código da segunda rodada do
 Login e do Placar ao Vivo, as interfaces em que a combinação de fluxos
@@ -101,7 +101,7 @@ por passo, em seis passos por interface:
 - Solid → Solid com mensagem: a orquestração, de atribuição a mensagem,
   com o estado num *store* sem `reconcile`, que o *reducer* alimenta e
   que notifica só a chave que mudou, como os *signals* do Solid de origem
-  (decisão do autor em 2026-11-10);
+  (decisão do autor em 10/11/2026);
 - Solid com mensagem → Solid com RxJS: a orquestração, de mensagem a
   acumulação, com o mesmo *reducer* no `scan`;
 - React com RxJS → React com derivados no RxJS: a propagação dos
@@ -121,29 +121,29 @@ orquestrações, o teste de interação entre os eixos.
 O React se liga ao RxJS pelo `useSyncExternalStore`, que vem no React e
 deixa a ponte escrita no código, e não pelo `@react-rxjs/core`, uma
 biblioteca a mais que a esconde no `bind`; o Solid, pelo `from` que vem
-no `solid-js`. Dois protótipos do Login testaram em 2026-11-10 as
+no `solid-js`. Dois protótipos do Login testaram em 10/11/2026 as
 pontes do React e do Web Component: a do React, com o estado num
 `BehaviorSubject` alimentado pelo `scan`, e a do Web Component com
 Effect, pelo `Stream.fromEventListener`, com a limpeza ao sair da tela
 (tcc-uhhg e tcc-rlxs). A biblioteca é o
 RxJS, e não o xstream, que o Cycle.js usa: o RxJS teve
-465.671.414 downloads de 2026-09-12 a 2026-10-11, contra 1.080.953, e o
+465.671.414 downloads de 12/09/2026 a 11/10/2026, contra 1.080.953, e o
 xstream não tem versão nova desde a 11.14.0, de 2020; o xstream vai
 aos trabalhos futuros, junto do Cycle.js (ADR 0042). A biblioteca do ecossistema,
 o Effect no React e no Solid (ADR 0013), a máquina de estados tipada (o XState), a API nova da plataforma (o
 `Observable` do WICG) e os padrões de projeto (o *Command* no desfazer
-do Desenhador de Círculos, que saiu do conjunto em 2026-11-09) vão aos
+do Desenhador de Círculos, que saiu do conjunto em 09/11/2026) vão aos
 trabalhos futuros da conclusão, com o peso
 do *toolkit* que Kiss achou (p. 56); a medida das bibliotecas fica em
 `docs/plataformas/medida-das-bibliotecas.md`.
 
 Só o prazo corta; o resultado da leitura não tira nada, e o texto declara
 até onde cada leitura foi. Se o prazo apertar, sai nesta ordem, fixada
-antes da análise (decisões do autor em 2026-10-24, 2026-10-25,
-2026-10-31, 2026-11-06, 2026-11-07, 2026-11-08 e 2026-11-10); nos
+antes da análise (decisões do autor em 24/10/2026, 25/10/2026,
+31/10/2026, 06/11/2026, 07/11/2026, 08/11/2026 e 10/11/2026); nos
 itens 1 a 4, o que sai primeiro se faz por último, e o bolão e o
 "lembrar meu nome" ficam fora dessa regra. O Cycle.js, o entorno, que
-abria a lista, saiu em 2026-11-10 (ADR 0042):
+abria a lista, saiu em 10/11/2026 (ADR 0042):
 
 1. o Lit na segunda rodada, até onde o prazo deixar, na ordem da lista, e
    com ele a mudança comparada feita sobre o código da primeira (ADR 0050):
@@ -160,21 +160,21 @@ abria a lista, saiu em 2026-11-10 (ADR 0042):
 O bolão e o "lembrar meu nome" saem inteiros, em todas as tecnologias, e o
 que sai vai aos trabalhos futuros da conclusão. Não saem o Web Component, o Lit e o React na primeira rodada,
 o Web Component e o React na segunda, com a mudança comparada feita sobre o
-código da primeira (decisão do autor em 2026-11-08), o Login e o Placar
-ao Vivo na terceira (decisão do autor em 2026-11-10, que tirou o Login
+código da primeira (decisão do autor em 08/11/2026), o Login e o Placar
+ao Vivo na terceira (decisão do autor em 10/11/2026, que tirou o Login
 da ordem de corte), o Solid com mensagem e a leitura dele contra o
-React com `useReducer` (decisão do autor em 2026-11-07) nem o tipo de
+React com `useReducer` (decisão do autor em 07/11/2026) nem o tipo de
 exigência que só uma mudança traz: a lista de contadores (a remoção com
 a identidade dos que ficam), a reordenação dos contadores (O7 e O8) e a
 duração da viagem (os dois sentidos).
 
-Em vez de: o desenho de 2026-10-31, com o Web Component e o React na
+Em vez de: o desenho de 31/10/2026, com o Web Component e o React na
 primeira e na segunda rodada, 14 implementações e 26 commits, e cinco
 passos na terceira, com o Web Component com RxJS, 15 refatorações; custava
 bem menos, mas o único passo da propagação nas duas primeiras rodadas
 mudava também a montagem e o modelo de componente, com o controle fora do
 núcleo, no Lit do entorno (falha o primeiro).
-Em vez de: "cada rodada lê um eixo" (2026-10-31 a 2026-11-24); dizia
+Em vez de: "cada rodada lê um eixo" (31/10/2026 a 24/11/2026); dizia
 cada rodada numa palavra, mas o crescimento não é eixo do modelo de
 programação, e a frase deixava de fora a propagação que a terceira
 rodada lê num passo e nas duas leituras sem código novo (omite o
@@ -186,20 +186,20 @@ parada dependeria do que se leu, e o critério pediria defesa própria
 (falha o quinto).
 Em vez de: a leitura do React com `useReducer` contra o Solid com
 mensagem e o Solid com mensagem logo depois do Cycle.js no corte
-(decisão de 2026-11-06); o primeiro passo de código a sair seria o do
+(decisão de 06/11/2026); o primeiro passo de código a sair seria o do
 Solid com mensagem, cujo *reducer* não tem primitiva no `solid-js`
 (ADR 0013), mas o quadrado perderia o lado da orquestração por mensagem, e a
 P1.2 ficaria sem ele (falha o quinto).
 Em vez de: a terceira rodada na biblioteca que o ecossistema de cada
 tecnologia mais usa, na Reserva de Passagem e no Placar ao Vivo, em 2
-pares e 10 refatorações (decisão de 2026-10-29, com a medida do ADR
+pares e 10 refatorações (decisão de 29/10/2026, com a medida do ADR
 0031, que saiu); media o custo de adotar a solução pronta no lugar da
 própria abstração, mas o TanStack Form e o `react-use-websocket` mudam
 também o lugar do estado e a ligação com a tela, e a rodada responderia
 pela biblioteca, e não por um eixo do modelo de programação (falha o
 quarto critério).
 Em vez de: a biblioteca do ecossistema na primeira rodada, como outra
-refatoração (proposta do autor em 2026-10-31); mais perto da produção,
+refatoração (proposta do autor em 31/10/2026); mais perto da produção,
 mas mede a biblioteca no código em que ela menos aparece, sem a
 reconexão nem a lista de contadores, e parte a segunda rodada em duas,
 sobre o código à mão e sobre o da biblioteca (falha o segundo).
@@ -208,7 +208,7 @@ Em vez de: o Redux no lugar do `useReducer`, com os derivados no
 mas o passo mudaria o lugar do estado, no *store*, e a escrita dos
 derivados ao mesmo tempo (falha o primeiro).
 Em vez de: o Solid com mensagem com o estado inteiro num *signal* (até
-2026-11-10); um *signal* só, sem API do *store*, mas todo leitor passa a
+10/11/2026); um *signal* só, sem API do *store*, mas todo leitor passa a
 depender do objeto todo: no protótipo da tcc-9pzo, o efeito da conexão do Placar
 rodou a cada tique e fechou a conexão antes do lote, e o relógio do
 Login reiniciou a cada tecla; com um `createMemo` por dependência, o
@@ -228,33 +228,33 @@ Kiss num tamanho dado; mais barata, mas não mostra a diferença quando o
 código cresce, onde a viscosidade "will be most apparent" (Green e
 Petre 1996, p. 161) (falha o terceiro).
 Em vez de: a terceira rodada que também muda o comportamento quando a
-forma nova o traz (rejeitada em 2026-10-17); mais perto do uso real,
+forma nova o traz (rejeitada em 17/10/2026); mais perto do uso real,
 mas misturaria crescimento e forma (falha o primeiro).
 Em vez de: cortar a terceira rodada primeiro, ou não fixar a ordem;
 protegeria a segunda, ou daria flexibilidade, mas a P1.2 poderia ficar
 sem resposta, e o corte deixado para o fim é o risco de Kiss: "The time
 unfortunately ran out" (p. 96) (falha o quinto).
 Em vez de: o Login na terceira rodada como último item do corte (ordem
-de 2026-11-08); daria ao prazo mais um item a cortar, mas a P1.2
+de 08/11/2026); daria ao prazo mais um item a cortar, mas a P1.2
 poderia sair de uma interface só (falha o quinto).
 Em vez de: a posição da segunda rodada nas 13 DCs só onde a saída do
 `git diff` de uma mudança mostra o sinal escrito da DC, com a marca
-"sem sinal na rodada" nas outras (guardada em 2026-11-07); não pede
+"sem sinal na rodada" nas outras (guardada em 07/11/2026); não pede
 leitura nova, mas a posição da segunda rodada sairia de outro objeto
 que a da primeira, e o movimento entre as duas não se separaria da
 troca de objeto (falha o primeiro).
 
-Custo: o prazo, com as rodadas antes do fechamento em 2026-11-20; 20
+Custo: o prazo, com as rodadas antes do fechamento em 20/11/2026; 20
 implementações, 56 versões na segunda rodada, com 20 releituras da
 listagem final, 12 refatorações e as 12 versões da viscosidade na
 terceira, no núcleo, sem código ainda no RxJS nem no Effect; as
-mudanças que entraram em 2026-11-09 (a reordenação, a duração, o
+mudanças que entraram em 09/11/2026 (a reordenação, a duração, o
 filtro e o salvamento) ainda sem especificação; o passo do Web Component ao Lit muda também parte
 da montagem, e o do Lit ao React, a montagem e o modelo de componente
 (ADR 0013); o React com RxJS escreve os derivados no corpo do
 componente, uma forma que nenhuma documentação mostra, para que o passo
 seguinte mude só os derivados; as pontes pelo `useSyncExternalStore` e
-pelo `Stream.fromEventListener`, testadas no Login em 2026-11-10,
+pelo `Stream.fromEventListener`, testadas no Login em 10/11/2026,
 passam nas 23 verificações do teste de conformidade, mas o teste não vê
 a inscrição do RxJS esquecida, que só a contagem do protótipo acusou,
 porque o `contarAbertos()` do domínio conta só as requisições e os
@@ -271,11 +271,11 @@ leitor de tela.
 
 Fontes: `docs/metodo-da-avaliacao.md`, seções "Rodadas e crescimento do
 código" e "Requisitos típicos de interface para a segunda rodada"; WCAG
-2.2 e o WAI-ARIA APG (lidos em 2026-10-12); Berry e Serrano (2020, p.
-539); o HTML Standard, seção 9.2 (2026-10-24); a documentação do React,
+2.2 e o WAI-ARIA APG (lidos em 12/10/2026); Berry e Serrano (2020, p.
+539); o HTML Standard, seção 9.2 (24/10/2026); a documentação do React,
 "Extracting State Logic into a Reducer" e `useSyncExternalStore`;
-downloads do RxJS e do xstream na API do npm (2026-09-12 a 2026-10-11);
-`texto/fontes/kiss2014.org`; para as mudanças de 2026-11-09, Maier,
+downloads do RxJS e do xstream na API do npm (12/09/2026 a 11/10/2026);
+`texto/fontes/kiss2014.org`; para as mudanças de 09/11/2026, Maier,
 Rompf e Odersky (2010, p. 1-2), em `acervo/`, Fritz et al. (2016, p.
 62), em `acervo/candidatas/2026-11-04-cancelamento-busca/`, e, em
 `acervo/paginas-web/`, a WCAG 2.2, critério 2.5.7

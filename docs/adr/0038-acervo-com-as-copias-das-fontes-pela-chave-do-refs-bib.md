@@ -1,14 +1,14 @@
 # 0038. O acervo, com as cópias das fontes pela chave do refs.bib
 
-2026-11-06. O autor abre as cópias à mão e não sabia, pelo nome, de que
+06/11/2026. O autor abre as cópias à mão e não sabia, pelo nome, de que
 trata cada uma: `salvaneschi2014.pdf` e `salvaneschi2014a.pdf` só dizem
-autor e ano, e o `grep` pelo assunto não as acha. Antes, em 2026-10-17,
+autor e ano, e o `grep` pelo assunto não as acha. Antes, em 17/10/2026,
 quem procurava a cópia de uma fonte não sabia o nome dela, e quem a movia
 quebrava a matriz de fontes sem ver: as cópias estavam em `tmp/fontes/`
 (335 arquivos, com a chave do `refs.bib` no nome ou o título por extenso),
 nas pastas de duas pesquisas (78 PDFs) e em `tmp/unemat/` (as normas),
 fora do git, e a matriz (ADR 0035) as cita pelo caminho, com a página do
-PDF, em 63 dos 69 arquivos. Em 2026-11-05, as cópias que o autor baixou
+PDF, em 63 dos 69 arquivos. Em 05/11/2026, as cópias que o autor baixou
 para `candidatas/` ficaram com o nome do download, e ficou difícil
 identificá-las: a regra falava só da obra lida e não dizia quem renomeia.
 
@@ -51,17 +51,17 @@ lá, para `ls acervo/<chave>-*` achar todas. De onde veio cada cópia fica em
 repositório do TCC (ADR 0039); o resto, menos os PDFs, vai a um
 repositório privado (ADR 0052).
 
-Em vez de: o nome só com a chave, como de 2026-10-17 a 2026-11-03; o
+Em vez de: o nome só com a chave, como de 17/10/2026 a 03/11/2026; o
 caminho saía da chave sem nem precisar procurar, mas o nome não dizia a
 obra (falha o segundo critério).
-Em vez de: o nome na forma só depois de lida a obra, como até 2026-11-06;
+Em vez de: o nome na forma só depois de lida a obra, como até 06/11/2026;
 quem baixa não escolhe palavras para o que talvez nem leia, mas a cópia
 fica com o nome do download, que nem sempre diz a obra, e renomear depois
 troca a linha já commitada (falha o segundo critério).
 Em vez de: o título inteiro no nome; o `grep` acharia qualquer palavra
 dele, mas o nome deixaria de ser curto, e os títulos longos foram o que a
 passagem ao acervo tirou (falha o segundo critério).
-Em vez de: as cópias em `tmp/fontes/`, como de 2026-10-16 a 2026-10-17;
+Em vez de: as cópias em `tmp/fontes/`, como de 16/10/2026 a 17/10/2026;
 nenhum caminho mudava, mas o "tmp" dizia "temporário" do que o texto
 cita, e `fontes/` era a única pasta de `tmp/` sem a data no nome
 (falha o terceiro critério).
@@ -72,7 +72,7 @@ caminho (falha o primeiro e o quinto).
 Em vez de: o acervo plano; uma regra só, mas as cerca de 80 obras sem
 chave ficariam misturadas às citadas (falha o quarto).
 Em vez de: a obra com chave logo na raiz, como o `AGENTS.md` dizia até
-2026-11-06; a regra seria uma só, mas a cópia mudaria de caminho ao ganhar
+06/11/2026; a regra seria uma só, mas a cópia mudaria de caminho ao ganhar
 a entrada, antes de a matriz a citar (falha o quinto).
 Em vez de: também a variante esperar a matriz; a regra da subida seria uma
 só, mas a `.publicada` de uma obra citada ficaria fora do `ls` pela chave
@@ -88,7 +88,7 @@ tipo nas pastas; a obra com chave pode ficar fora da raiz até a matriz a
 citar, e o `ls` pela chave não a acha; ela muda de caminho nesse commit, e
 a nota de `docs/` que a citou antes muda junto; a candidata lida também
 muda de caminho, com a linha da tabela, e pode mudar outra vez ao ganhar
-chave. A renomeação de 2026-11-03 moveu 491
+chave. A renomeação de 03/11/2026 moveu 491
 arquivos e trocou 387 menções em 95 arquivos e 35 tarefas, 21 delas
 fechadas; dois motivos de fechamento ficam com os nomes de antes, porque o
 `bd update` não tem opção para esse campo.

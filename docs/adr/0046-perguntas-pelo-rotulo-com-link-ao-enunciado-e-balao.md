@@ -1,9 +1,9 @@
 # 0046. As perguntas pelo rótulo, com link ao enunciado e balão
 
-2026-11-03. O leitor do PDF que encontra P1, P1.1 ou P1.2 longe da
+03/11/2026. O leitor do PDF que encontra P1, P1.1 ou P1.2 longe da
 introdução não tinha como reler a pergunta sem folhear até ela: o
 rótulo era texto comum, e o enunciado só aparece em `texto/intro.org`.
-Em 2026-10-31, o autor pediu as perguntas no glossário, para ler a
+Em 31/10/2026, o autor pediu as perguntas no glossário, para ler a
 pergunta pelo link sem voltar à introdução; o glossário em si não era o
 objetivo.
 
@@ -29,7 +29,7 @@ frase), e as menções seguintes saem por outro macro, que exporta
 o link leva ao enunciado, e o balão é um botão invisível com o texto
 em `/TU`, numa anotação à parte. As siglas do enunciado (`[[glspl:dc]]`)
 saem no balão pela forma curta, por um `\pdfstringdefDisableCommands`,
-sem gastar a primeira ocorrência. Em 2026-11-03, o TCC exportado pelo
+sem gastar a primeira ocorrência. Em 03/11/2026, o TCC exportado pelo
 `bin/exportar-org.sh` (Org 9.8.7) e compilado pelo `latexmk` trouxe os
 seis balões com o enunciado; no protótipo do mesmo dia, o autor viu o
 balão no Evince 48.4.
@@ -48,7 +48,7 @@ e o Evince mostra uma prévia do destino ao passar o mouse, como nas
 citações (ADR 0027). Mas a prévia é um recorte da página do destino, e
 não a pergunta inteira (falha o segundo critério).
 Em vez de: as perguntas como entradas do `glossaries`, como o autor
-pediu em 2026-10-31, na lista de siglas ou num tipo novo, uma "Lista de
+pediu em 31/10/2026, na lista de siglas ou num tipo novo, uma "Lista de
 perguntas". É o mecanismo das siglas, que já dá o link e a prévia (ADR
 0027), mas a lista de siglas é feita para as siglas, e uma lista de
 perguntas a NBR 14724 não menciona (falha o quarto).

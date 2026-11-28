@@ -13,7 +13,7 @@ cada mudança"), e o cruzamento entre pastas sai das fontes dele (skill
 
 ## A seleção do jogo no Placar ao Vivo (tcc-n2nx)
 
-Lidas em 2026-11-10. Nenhuma pasta segue um exemplo oficial nem uma
+Lidas em 10/11/2026. Nenhuma pasta segue um exemplo oficial nem uma
 implementação pública (nível 2 da ordem): todas param na documentação
 da tecnologia (nível 1).
 

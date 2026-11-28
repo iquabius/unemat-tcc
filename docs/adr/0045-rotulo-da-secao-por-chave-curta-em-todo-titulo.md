@@ -1,12 +1,12 @@
 # 0045. Rótulo da seção por chave curta em todo título
 
-2026-11-03. O autor, ao citar uma seção, escreve o rótulo dela, e o
+03/11/2026. O autor, ao citar uma seção, escreve o rótulo dela, e o
 rótulo tirado do título inteiro é longo
 (`sec:as-interfaces-e-as-exigencias-de-coordenacao`), difícil de lembrar
 e muda com o título enquanto a seção não tem `CUSTOM_ID`: a 3.1.5 ("A
 avaliação") citava a 2.6 por `sec:dimensoes-cognitivas`, e mudar o
 título da 2.6 quebraria a referência; ce48312b lhe deu um `CUSTOM_ID`
-junto do título novo. Até 2026-10-26, antes do rótulo pelo
+junto do título novo. Até 26/10/2026, antes do rótulo pelo
 título, o Org sorteava o `\label` de cada título a cada exportação, e
 essas linhas enchiam a saída do `git diff` de cada commit do texto.
 
@@ -23,7 +23,7 @@ título de `texto/*.org` (fora `* Footnotes`), citado ou não: um ou dois
 termos, com a sigla quando houver (`sec:dcs`, e não
 `sec:dimensoes-cognitivas`), como os nomes dos arquivos do texto
 (`intro.org`, `modelos.org`) e os rótulos dos capítulos (`chap:prog`),
-únicos no documento (tarefa tcc-k9tu, de 2026-11-02). O rótulo tirado do título continua no init do Emacs, nos
+únicos no documento (tarefa tcc-k9tu, de 02/11/2026). O rótulo tirado do título continua no init do Emacs, nos
 dotfiles, a partir da lista `gambi/org-document-files` do
 `.dir-locals.el`: o título sem `CUSTOM_ID` sai com `sec:` mais o título
 sem acento, com hífens, e o repetido leva antes o do ancestral mais
@@ -31,7 +31,7 @@ próximo que não se repete (`sec:contador-concisao`). Ele fica só para o
 título novo que ainda não tem chave, e o org-ref o lista no `C-u C-c ]`.
 
 Em vez de: o rótulo pelo título, congelado como `CUSTOM_ID` ao ser
-citado pelo `C-c ]` (decisão de 2026-10-26); não pedia nada escrito à
+citado pelo `C-c ]` (decisão de 26/10/2026); não pedia nada escrito à
 mão e deixava sem gaveta o título que ninguém cita, mas o rótulo sai
 tão longo quanto o título (falha o segundo critério) e, na seção sem
 `CUSTOM_ID`, acompanha o título, como o da 2.6 antes de ce48312b (falha

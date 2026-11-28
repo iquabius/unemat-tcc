@@ -27,7 +27,7 @@ NOTA = """# Estimativa de páginas do TCC
 
 Referência. Os quatro números.
 
-**Resumo (2026-10-24):**
+**Resumo (24/10/2026):**
 - PDF sem anexo: ≈ 152 páginas
 - Análise: ≈ 96 (trechos por DC) · ≈ 160 (listagens inteiras no corpo,
   como Kiss 2014)
@@ -67,7 +67,7 @@ DETALHES = [
     "- Delineamento: 3 rodadas, a 3.ª em 4 vertentes",
     "- Em aberto: o Lit",
 ]
-CABECALHO = ("Páginas (Resumo de 2026-10-24, "
+CABECALHO = ("Páginas (Resumo de 24/10/2026, "
              "docs/processo/estimativa-de-paginas.md):")
 CABECALHO_DO_CURTO = "Resumo curto, para a skill i-have-adhd ligada:"
 QUANDO_INTEIRO = (
@@ -85,7 +85,7 @@ QUANDO_COM_DETALHES = (
 
 class Resumo(unittest.TestCase):
     def test_um_item_por_linha_com_a_continuacao_rejuntada(self):
-        self.assertEqual(ldc.resumo(NOTA), ("2026-10-24", ITENS))
+        self.assertEqual(ldc.resumo(NOTA), ("24/10/2026", ITENS))
 
     def test_para_na_linha_em_branco(self):
         self.assertNotIn("Resumo curto", " ".join(ldc.resumo(NOTA)[1]))
@@ -95,12 +95,12 @@ class Resumo(unittest.TestCase):
         self.assertIsNone(ldc.resumo("# Nota\n\nSem a linha.\n"))
 
     def test_resumo_sem_item_nenhum_nao_e_resumo(self):
-        self.assertIsNone(ldc.resumo("**Resumo (2026-11-01):**\n\n## Conta\n"))
+        self.assertIsNone(ldc.resumo("**Resumo (01/11/2026):**\n\n## Conta\n"))
 
     def test_resumo_num_paragrafo_corrido_vira_um_item(self):
-        self.assertEqual(ldc.resumo("**Resumo (2026-11-01):** PDF ≈ 160\n"
+        self.assertEqual(ldc.resumo("**Resumo (01/11/2026):** PDF ≈ 160\n"
                                     "páginas; análise ≈ 96.\n"),
-                         ("2026-11-01", ["PDF ≈ 160 páginas; análise ≈ 96."]))
+                         ("01/11/2026", ["PDF ≈ 160 páginas; análise ≈ 96."]))
 
     def test_resumo_curto(self):
         self.assertEqual(ldc.resumo_curto(NOTA), CURTO)
@@ -276,7 +276,7 @@ class Lembrete(unittest.TestCase):
                          [ldc.REGRA_DAS_PAGINAS, ldc.REGRA_DOS_ADRS])
 
     def test_com_a_mencao_e_a_nota_que_nao_e_utf8_ficam_as_regras(self):
-        (self.raiz / ldc.NOTA).write_bytes(b"**Resumo (2026-11-01):** \xff\n")
+        (self.raiz / ldc.NOTA).write_bytes(b"**Resumo (01/11/2026):** \xff\n")
         codigo, saida = self.rodar(prompt="quantas páginas?")
         self.assertEqual(codigo, 0)
         self.assertEqual(saida.splitlines(),
@@ -284,7 +284,7 @@ class Lembrete(unittest.TestCase):
 
     def test_com_a_mencao_e_sem_resumo_ou_com_resumo_vazio_ficam_as_regras(self):
         for nota in ["# Nota\n\nSem resumo.\n",
-                     "# Nota\n\n**Resumo (2026-11-01):**\n\n## Conta\n"]:
+                     "# Nota\n\n**Resumo (01/11/2026):**\n\n## Conta\n"]:
             (self.raiz / ldc.NOTA).write_text(nota, encoding="utf-8")
             _, saida = self.rodar(prompt="quantas páginas?")
             self.assertEqual(saida.splitlines(),

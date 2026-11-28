@@ -1,4 +1,4 @@
-# Quarto ciclo (tcc-t81w, 2026-10-26), eixo 5: SBC-OpenLib, programação reativa e funcional
+# Quarto ciclo (tcc-t81w, 26/10/2026), eixo 5: SBC-OpenLib, programação reativa e funcional
 
 Comando de cada consulta: python3 ~/.claude/skills/escrita-academica/scripts/buscar_literatura.py buscar "<termos>" --sbc --desde 2013 --n 25 (resumos tirados ao gravar)
 

@@ -7,12 +7,12 @@ description: Planeja cada rodada da avaliação pelas Dimensões Cognitivas, pre
 
 Planeja, pré-analisa e revisa a avaliação do TCC pelas 14 Dimensões Cognitivas (DCs), interface por interface e rodada por rodada (primeira, segunda e terceira) — o plano da rodada, o guia de leitura do código por DC, factual e sem conclusão, que o agente entrega antes de o autor ler, e a revisão da análise que o autor ditou (Wispr Flow), conferida contra os trechos e as armadilhas, com a origem de cada posição registrada. Use sempre que for avaliar, analisar, pré-analisar ou ler uma implementação ou uma mudança de interfaces-graficas/ pelas DCs, preparar a leitura de uma tecnologia que o autor conhece pouco (o Web Component), revisar uma posição por DC, preencher a tabela-síntese ou dizer se a diferença entre os modelos de programação ficou mantida, ampliada, reduzida, anulada, invertida ou surgida — mesmo que o pedido não diga "DC", como "vamos ler a Reserva de Passagem no Web Component", "o que olhar na viscosidade da segunda rodada" ou "confere minha análise do Login". Não use para escrever ou revisar a frase do texto (revisao-de-texto) nem para implementar uma das interfaces.
 
-Por que existe: desde 2026-10-11, a avaliação percorre as 14 DCs em cada
+Por que existe: desde 11/10/2026, a avaliação percorre as 14 DCs em cada
 rodada (ADRs 0017 e 0029), no núcleo do ADR 0013, e o autor conhece
 pouco o Web Component, a ponta do núcleo sem biblioteca. A avaliação é
 analítica, feita pelo autor
 (`GLOSSARY.md`, verbete Avaliação): a conclusão é dele. O agente prepara a
-leitura e revisa depois, em duas etapas (decisão do autor de 2026-10-13,
+leitura e revisa depois, em duas etapas (decisão do autor de 13/10/2026,
 tcc-4a9): o guia de leitura vem antes e não toma posição, para não
 ancorar a conclusão; a revisão vem depois e confere o que o autor disse.
 
@@ -65,7 +65,7 @@ Referências desta skill:
 5. **Registro versionado em `docs/avaliacao/<rodada>-<interface>/`**
    (`primeira-rodada-reserva-de-passagem`,
    `segunda-rodada-login-com-quarentena`; as rodadas pelo ordinal, como
-   no `GLOSSARY.md`): `plano.md`, `guia.md`, `revisao.md` (decisão do autor de 2026-10-13). Cada um entra num commit
+   no `GLOSSARY.md`): `plano.md`, `guia.md`, `revisao.md` (decisão do autor de 13/10/2026). Cada um entra num commit
    próprio no ramo principal, no checkout principal, assim que é entregue: o
    guia antes do ditado do autor, a revisão depois, para que o histórico
    mostre o que o agente entregou antes da leitura do autor. São notas de
@@ -74,7 +74,7 @@ Referências desta skill:
    fechada e pela `revisao-de-texto`; achado de implementação vai para
    `docs/achados-das-implementacoes.md`.
 6. **Interface fora da análise** (a Lista, o Carrinho e o Quadro, que
-   saíram do repositório em 2026-10-25), usada para calibrar a leitura:
+   saíram do repositório em 25/10/2026), usada para calibrar a leitura:
    os mesmos passos, com os arquivos em
    `tmp/pesquisas/AAAA-MM-DD-calibracao-<interface>/`, sem commit e sem
    ir para o texto. O código está no commit anterior ao que tirou a
@@ -97,11 +97,11 @@ Entrada: a interface e a rodada. Saída: `plano.md` (modelo em
    `interfaces-graficas/<interface>/nucleo/`: na primeira e na
    segunda rodada, o Web Component, o Lit, o React e o Solid, em todas as
    interfaces; na terceira, no Login e no Placar ao Vivo, as
-   seis implementações novas dos seis passos, que em 2026-11-16 ainda
+   seis implementações novas dos seis passos, que em 16/11/2026 ainda
    não têm pasta, o Web Component com Effect,
    o React com `useReducer`, o React com RxJS, o Solid com mensagem, o
    Solid com RxJS e o React com derivados no RxJS (ADR 0029). O entorno
-   do núcleo, em `entorno/`, é opcional: em 2026-11-16, nenhuma
+   do núcleo, em `entorno/`, é opcional: em 16/11/2026, nenhuma
    interface o tem, e o Cycle.js, que partiria do React com derivados no
    RxJS, foi aos trabalhos futuros (ADR 0042); quando houver, se lê só
    depois da análise. O que está em `reserva/`, quando houver, não se
@@ -119,7 +119,7 @@ Entrada: a interface e a rodada. Saída: `plano.md` (modelo em
 3. **Atividade** (Blackwell e Green 2003, tabela 5.1, p. 113), que
    nunca diz quais DCs ler: as 14 DCs se percorrem em toda rodada, sem
    seleção prévia por perfil de atividade (ADR 0017, decisão do autor de
-   2026-10-24), e o perfil serve só à adequação à atividade
+   24/10/2026), e o perfil serve só à adequação à atividade
    (`references/dcs.md`, "Atividade da rodada"; das três atividades da
    avaliação, só a modificação tem perfil publicado, e a procura e a
    compreensão têm o critério do trabalho, em três DCs). O plano diz a
@@ -226,9 +226,9 @@ pergunta.
 ## 2. Guia de leitura, antes do autor
 
 Saída: `guia.md`, uma seção por DC, na ordem canônica (`references/dcs.md`),
-agrupada por sinal (decisão do autor de 2026-10-13), dividida em
-subseções com blocos de código de várias linhas (2026-10-14) e acertada
-pela revisão de design de 2026-10-14 (tcc-4a9; modelo em
+agrupada por sinal (decisão do autor de 13/10/2026), dividida em
+subseções com blocos de código de várias linhas (14/10/2026) e acertada
+pela revisão de design de 14/10/2026 (tcc-4a9; modelo em
 `references/formatos.md`). O guia abre com:
 
 - **o índice das 14 DCs**, numa linha de links, logo abaixo do título,
@@ -268,7 +268,7 @@ umas 15 linhas cada; o resto vai em linha.
 
 - **Largura: cada linha do bloco, com o número, em até 41 colunas**, o
   que cabe sem rolar de lado num celular de 375 px (medido em
-  2026-10-14). O recuo do bloco é refeito com 2 espaços por nível,
+  14/10/2026). O recuo do bloco é refeito com 2 espaços por nível,
   relativo às linhas mostradas, e não o do arquivo; a linha mais longa
   quebra num ponto da sintaxe (depois de um operador, de uma vírgula, de
   `(`, `[` ou `{`, antes do `.` de uma chamada encadeada, entre
@@ -319,10 +319,10 @@ como fatos citados de outro lugar (parágrafo acima), com o caminho do
 na viscosidade de efeito dominó (ADR 0050), e o caminho do agente, como
 achado, e não como o sinal escrito da regra 2. O juízo que o agente
 tenha escrito ali não entra, pela regra 1. A pasta sem `README.org`,
-feita antes de 2026-11-10, se diz no cabeçalho do guia.
+feita antes de 10/11/2026, se diz no cabeçalho do guia.
 
 Código em linha até umas 35 colunas, porque o trecho em linha não quebra
-no celular e empurra a frase para fora da tela (medido em 2026-10-14); o
+no celular e empurra a frase para fora da tela (medido em 14/10/2026); o
 mais longo vai em bloco, e o caminho de arquivo, pelo nome curto da
 legenda. Cada subseção deve caber numa tela do celular. Os títulos repetidos levam
 a DC ("DC 3 · Também"), para que o autor saiba onde está ao voltar de
@@ -340,7 +340,7 @@ mas fica numa linha própria, sem adjetivo.
 
 **A contagem de uma forma do código sai do ast-grep**, fixado no
 `package.json` de `interfaces-graficas/` (decisão do autor de
-2026-11-10, tcc-kyqf), e não do `grep`, que conta também o comentário
+10/11/2026, tcc-kyqf), e não do `grep`, que conta também o comentário
 e o texto numa string. O padrão é a forma escrita, com `$NOME` no lugar
 do que varia; de `interfaces-graficas/`, os `createElement` do Web
 Component do Placar ao Vivo, cada um com o `arquivo:linha`:
@@ -473,8 +473,8 @@ N)" quando ele mudou por um apontamento, "agente, aceito pelo autor"
 quando o autor adotou uma opinião pedida ao agente. A lista vai para o
 `revisao.md`, e o resumo, para a mensagem do commit do texto, numa linha
 `Origem das posições:`, ao lado da `Fontes conferidas:` da
-`revisao-de-texto` (decisão do autor de 2026-10-13; o nome e a unidade,
-DC e modelo de programação, são de 2026-10-15). Ela alimenta a
+`revisao-de-texto` (decisão do autor de 13/10/2026; o nome e a unidade,
+DC e modelo de programação, são de 15/10/2026). Ela alimenta a
 declaração de uso de IA (tcc-gjw).
 
 ## 5. Encadeamento com o texto

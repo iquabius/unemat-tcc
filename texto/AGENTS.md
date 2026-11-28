@@ -77,7 +77,7 @@ tira ou enfraquece um elo se pergunta antes.
   que remete ao título e fica fácil de lembrar (`modelos.org`,
   `comparacao.org`, `conclusao.org`, `intro.org`), e nunca pelo título
   inteiro em dash-case, que vale para as notas de `docs/` (decisão do
-  autor de 2026-11-01). O agente mostra a lista dos nomes antes de
+  autor de 01/11/2026). O agente mostra a lista dos nomes antes de
   renomear.
 - No `refs.bib`, escapar `%`, `#` e `&` fora de `url` e `doi`, inclusive em
   `annotation`: sem escape, quebram o `.bbl`.
@@ -93,7 +93,7 @@ tira ou enfraquece um elo se pergunta antes.
   problema, se define o método e se apresenta o delineamento da análise)
   é revisada por pares, tese, dissertação, ou livro ou capítulo de livro
   de editora acadêmica ou de instituto de pesquisa (decisões do autor de
-  2026-11-02 e de 2026-11-06). Nas outras seções, a literatura cinzenta
+  02/11/2026 e de 06/11/2026). Nas outras seções, a literatura cinzenta
   (blog, palestra, documentação, artigo de prática, como os da seção
   "Practice" da CACM) pode comparar, ilustrar ou enquadrar uma ideia, mas
   não sustenta sozinha uma afirmação de que a análise dependa: essa pede
@@ -127,11 +127,11 @@ tira ou enfraquece um elo se pergunta antes.
   figura adaptada), que lhe dá o mesmo espaço da tabela e do código; o
   `\small Fonte:` escrito à mão fica mais perto da figura. O
   latexdiff não marca dentro do `tikzpicture` (`PICTUREENV` do
-  `bin/latexdiff-tcc.sh`, pesquisa de 2026-10-24), e no PDF do latexdiff o
+  `bin/latexdiff-tcc.sh`, pesquisa de 24/10/2026), e no PDF do latexdiff o
   `bin/figura-no-latexdiff.py` mostra a figura alterada duas vezes, a velha
   na moldura vermelha e a nova na verde, as duas tracejadas, com as
   palavras dos nós que saíram e entraram pintadas (as duas figuras,
-  escolha de 2026-10-29; a moldura, de 2026-11-16). As cores
+  escolha de 29/10/2026; a moldura, de 16/11/2026). As cores
   e os estilos que mais de uma figura usa também ficam no
   `texto/latex/tcc.tex`, e o que uma figura só usa pode ficar nela; a figura
   segue as regras de layout de `references/figuras.md` da skill
@@ -161,7 +161,7 @@ tira ou enfraquece um elo se pergunta antes.
   `texto/latex/siglas.tex`. O pacote define na primeira ocorrência de
   cada seção primária, na forma "/nome em português/ (sigla)", sem o
   nome em inglês, quando o texto usa o nome em português (DC; decisão
-  do autor de 2026-11-12), senão "sigla (/nome em inglês/)" (API).
+  do autor de 12/11/2026), senão "sigla (/nome em inglês/)" (API).
   Sigla corrente da área (HTTP, HTML, XML) entra na lista sem definição;
   sigla dentro de nome próprio (State of JS, IEEE Xplore) fica sem link.
   Sem link em nota `\todo`, título e legenda, onde a definição cairia

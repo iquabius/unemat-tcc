@@ -4,10 +4,10 @@ A figura em TikZ do texto usa as cores e os estilos do `texto/latex/tcc.tex`,
 menos o estilo que só ela usa (regra 1),
 cabe nos 16 cm do texto, se monta numa grade de caixas de altura fixa
 (os 15,6 cm da regra 3 são das figuras do delineamento), e compila num protótipo, medida no log e vista em
-cinza, antes de ir ao `.org`. Regras aprovadas pelo autor em 2026-10-26,
+cinza, antes de ir ao `.org`. Regras aprovadas pelo autor em 26/10/2026,
 depois da revisão de design das figuras do delineamento
 (a `fig:cadeia-e-rodadas`, que saiu do texto, e a
-`fig:interfaces-por-rodada`, que em 2026-11-16 está em
+`fig:interfaces-por-rodada`, que em 16/11/2026 está em
 `texto/comparacao.org`, como a `fig:grade-do-nucleo`). A regra curta está no
 `texto/AGENTS.md` (item da figura em TikZ); aqui ficam as regras, o
 porquê e a medida de cada uma. A grade, a altura fixa, a paleta e os
@@ -17,7 +17,7 @@ adaptada de uma fonte".
 
 ## As regras
 
-As primeiras medidas são de 2026-10-26, num protótipo com o preâmbulo
+As primeiras medidas são de 26/10/2026, num protótipo com o preâmbulo
 do trabalho (seção "O protótipo"); 1 cm = 28,45 pt.
 
 1. **Estilos num lugar só.** As cores e os estilos TikZ que mais de uma
@@ -25,7 +25,7 @@ do trabalho (seção "O protótipo"); 1 cm = 28,45 pt.
    nomes; o estilo que uma figura só usa pode ficar na abertura do
    `tikzpicture` dela, como o `tabela`, o `marca` e o `corte` da
    `fig:interfaces-por-rodada`, com o comando `\corte` definido logo
-   antes do `tikzpicture` (decisão do autor de 2026-11-16). No
+   antes do `tikzpicture` (decisão do autor de 16/11/2026). No
    preâmbulo ficam os estilos das figuras de `texto/modelos.org`
    (`vanroy`, `bainomugisha`, `propagacao`, `bolinhas`, `estados` e
    `ciclo`) e, das grades, o estilo `grade` e, dentro dele, `celulas`, `tec`, `nucleo`, as
@@ -37,7 +37,7 @@ do trabalho (seção "O protótipo"); 1 cm = 28,45 pt.
    `cadeia`), os comandos `\tecnologia`, `\imperativo`, `\granular` e
    `\rerender` e as cores dos três modelos (`corimperativo`,
    `corgranular` e `correrender`) continuam no preâmbulo, sem figura do
-   texto que os use em 2026-11-01. Nenhuma figura redefine cor. Por quê:
+   texto que os use em 01/11/2026. Nenhuma figura redefine cor. Por quê:
    com a cor definida em cada figura, a troca de paleta muda uma figura
    e esquece a outra, e figuras de capítulos diferentes usam o mesmo
    código de cor.
@@ -72,7 +72,7 @@ do trabalho (seção "O protótipo"); 1 cm = 28,45 pt.
    rótulo e faixa
    vai em espaços de altura fixa (o `\parbox` com a altura no segundo
    argumento opcional, como o `[c][20.4pt][t]` do `\nagradecom`, de
-   2026-11-10), com o
+   10/11/2026), com o
    mesmo alinhamento em todas as caixas da fileira: todas com a mesma
    altura e as mesmas linhas de base. O nome cabe em duas linhas, e o subtítulo em duas; a altura é
    a do conteúdo mais longo, conferida no log. Por quê: com a altura
@@ -102,7 +102,7 @@ do trabalho (seção "O protótipo"); 1 cm = 28,45 pt.
    de uma fileira e de pelo menos 0,35 cm (10 pt) entre fileiras, para o corpo da
    seta aparecer além da ponta (de 5 pt, e de 7 pt nas setas
    `primeiras` da grade); o vão menor entre fileiras baixa
-   a grade do núcleo (decisão do autor em 2026-11-10); as setas de uma
+   a grade do núcleo (decisão do autor em 10/11/2026); as setas de uma
    fileira com o mesmo comprimento, pela distância do estilo; traço
    próprio para o que não é passo (o ramo, tracejado). Por quê: o vão
    entre as caixas da cadeia era de 1,56 pt, a ponta cobria a seta
@@ -119,7 +119,7 @@ do trabalho (seção "O protótipo"); 1 cm = 28,45 pt.
    tipos da original: o nome da tecnologia em
    `\scriptsize` e negrito, pelo `\nagrade` e pelo `\nagradecom`, e a
    tecnologia secundária (o Effect, o RxJS) também em negrito, como o
-   nome (decisão do autor em 2026-11-10; a regra de 2026-11-05 pedia o
+   nome (decisão do autor em 10/11/2026; a regra de 05/11/2026 pedia o
    `\footnotesize` redondo, que a figura não segue), o modelo de programação em `\scriptsize` redondo,
    como o resto; nada menor que `\scriptsize`. Sem itálico nem sem serifa
    para diferenciar as partes: o itálico, no texto, marca termo
@@ -133,7 +133,7 @@ do trabalho (seção "O protótipo"); 1 cm = 28,45 pt.
     modelo de programação se lê pela célula. Nenhuma cor é vermelha nem
     verde, que dizem certo e errado (e trocam de sentido entre o
     Ocidente e o Oriente), salvo o fundo do canto declarativo, um
-    salmão, por decisão do autor em 2026-11-04. A caixa do núcleo é
+    salmão, por decisão do autor em 04/11/2026. A caixa do núcleo é
     cheia, no índigo vivo do brasão da UNEMAT, #291770 (`cornucleo`), com
     o texto branco a 14,5:1, e a do entorno leva uma lavanda pálida, o
     índigo clareado, #DAD5EE (`corentorno`), com o texto preto a 14,7:1 e
@@ -141,16 +141,16 @@ do trabalho (seção "O protótipo"); 1 cm = 28,45 pt.
     entrar ou não no texto: desde 0bfde938 ("Tira o entorno do núcleo do
     texto"), está fora dele, e o `texto/latex/tcc.tex` não tem a
     `corentorno`; as regras do entorno, aqui e na regra 13, valem para
-    quando ele entrar (decisão do autor de 2026-11-16). O canto imperativo nos dois eixos leva um azul
+    quando ele entrar (decisão do autor de 16/11/2026). O canto imperativo nos dois eixos leva um azul
     claro, #EAF3FB (`corcantoimp`), e o declarativo nos dois eixos, o
     salmão, #F9CFC8 (`corcantodec`), sob um padrão de bolinhas
     (`cantodec`), e o texto preto fica a 18,7:1 e 14,8:1 (decisão do autor
-    em 2026-11-05). A linha da grade (`linha`) é o índigo a 18%,
+    em 05/11/2026). A linha da grade (`linha`) é o índigo a 18%,
     translúcido, a uma diferença de L* de 14,1 do branco, 13,4 do azul e
     11,8 do salmão. Em cinza, a luminosidade L* fica em 17 no índigo, 95
     no canto imperativo, 86 no declarativo e na lavanda e 100 na célula
     sem tom; a caixa do núcleo se separa dos cantos a 12,9:1 e 10,2:1, e
-    os cantos, a 1,27:1 (calculado em 2026-11-05). A cor nunca vai
+    os cantos, a 1,27:1 (calculado em 05/11/2026). A cor nunca vai
     sozinha: as bolinhas separam os cantos em preto e branco, a borda
     separa a caixa do entorno do canto, a divisa e os rótulos dizem o lado
     de cada célula, a legenda diz o que cada tom marca, e o nome da
@@ -160,7 +160,7 @@ do trabalho (seção "O protótipo"); 1 cm = 28,45 pt.
     modelos de programação. Por quê: o tom frio marca o canto imperativo,
     o quente, o declarativo, e o núcleo se destaca nos dois cantos; o
     entorno, claro, fica na família do núcleo, e a lavanda dá cor ao furo
-    do logo do Cycle.js. A paleta de antes de 2026-10-26 punha o texto
+    do logo do Cycle.js. A paleta de antes de 26/10/2026 punha o texto
     branco a 4,45:1 no cinza (#74787B), 4,15:1 no vermelho e 3,07:1
     no azul (os dois a 85%), abaixo dos 4,5:1 da WCAG 1.4.3; o cinza e o
     vermelho diferiam 0,017 em luminância e saíam iguais em preto e
@@ -187,7 +187,7 @@ do trabalho (seção "O protótipo"); 1 cm = 28,45 pt.
     pacote não se pinta; o comando próprio da figura, que recebe o texto
     e monta a caixa (como o `\nagrade`), deixa a palavra legível pelo
     filtro. Por quê: a cor na lista do `\foreach` parou o pdflatex no
-    protótipo de 2026-10-29, e o filtro só pinta onde sabe que é texto.
+    protótipo de 29/10/2026, e o filtro só pinta onde sabe que é texto.
     A figura que mudou só no comentário ou num espaço que não se imprime
     sai como antes, uma vez e sem moldura; a linha em branco, que é um
     `\par`, conta como mudança. O filtro compila antes a saída inteira do latexdiff
@@ -201,14 +201,14 @@ do trabalho (seção "O protótipo"); 1 cm = 28,45 pt.
     sai com elas; sem o motor do PDF (o lualatex no latexdiff ao vivo),
     sai como o latexdiff a deixou.
 13. **Logos numa faixa.** Na grade, cada caixa traz o logo da tecnologia
-    numa faixa à esquerda (decisão do autor em 2026-11-05). No núcleo, a
+    numa faixa à esquerda (decisão do autor em 05/11/2026). No núcleo, a
     faixa é violeta sóbria, #403275 (`corfaixa`), a 1,33:1 do índigo,
     encostada na borda da caixa e sem traço em volta; no entorno, quando
     ele entrar (regra 10), só um fio, à mesma distância da borda visível. A faixa tem 15,6 pt, o logo
     cabe em 7,8 pt de altura e 8,6 pt de largura (`\alturaicone` e
     `\larguraicone`), na proporção dele, e fica a pelo menos 3,5 pt dos lados dela, e o texto começa
     3,5 pt depois (a largura de 8,6 pt e os 3,5 pt, decisões do autor em
-    2026-11-10). O logo acompanha o nome e o modo: `\iconegrade` liga o texto da caixa ao
+    10/11/2026). O logo acompanha o nome e o modo: `\iconegrade` liga o texto da caixa ao
     arquivo em `texto/latex/img/grade/`, e a figura cita só o texto (regra 12).
     O logo novo entra com a origem no `README.org` da pasta, e nenhum se
     recolore: no núcleo, a variante oficial para fundo escuro, onde há.
@@ -223,7 +223,7 @@ A figura que redesenha a de uma fonte, traduzida, segue o layout, as
 cores e a formatação dos textos da original o mais perto possível, e
 não a grade, a altura fixa, a paleta nem os tipos das regras 3, 4, 9 e
 10, escritas para as grades e as figuras do delineamento (decisão do
-autor de 2026-11-14, para a figura "Languages, paradigms, and concepts"
+autor de 14/11/2026, para a figura "Languages, paradigms, and concepts"
 de Van Roy, 2009, p. 12). A posição pode ser por coordenada, medida na
 imagem da fonte, com a unidade da figura num pixel dela; as cores são
 as tiradas da imagem; o corpo, a família (sem serifa, quando a original

@@ -2,7 +2,7 @@
 
 Referência. As quatro tecnologias web do núcleo (o Web Component, o Lit,
 o React e o Solid), e as que ficaram fora (o Web Component com *signals*,
-desde 2026-10-31; o jQuery, o Svelte e o Vue, e, desde 2026-10-19, o
+desde 31/10/2026; o jQuery, o Svelte e o Vue, e, desde 19/10/2026, o
 Angular): o
 modelo de programação e a montagem da tela, o que mudou de 2016 a 2026,
 o modelo de reatividade segundo a documentação oficial, as medidas de
@@ -14,7 +14,7 @@ leva a data em que foi observada.
 
 **Conclusão.** A PR virou o modelo padrão de reatividade das principais
 bibliotecas de UI, com os *signals* (seção "O que mudou de 2016 a
-2026"). Em 2026-09-26, o React é o mais usado em todas as medidas, e o
+2026"). Em 26/09/2026, o React é o mais usado em todas as medidas, e o
 Solid, que representa o modelo declarativo por atualização granular com
 o mesmo JSX do React, ao lado do Web Component com *signals* do
 `solid-js` (ADR 0013), tem uso pequeno e a maior retenção do State of JS
@@ -31,7 +31,7 @@ didáticos da MDN e em esqueletos de um a três nós. No Web Component do
 TCC, as partes repetidas se escrevem com `createElement`, a forma mais
 comum (seção "Como Web Components sem biblioteca montam a tela"). O
 estilo e o *layout* ficam no CSS nas quatro tecnologias da pesquisa de
-2026-10-21, pela documentação e pela prática, e o código escreve no
+21/10/2026, pela documentação e pela prática, e o código escreve no
 `style` só o valor calculado; o que varia é a ferramenta que leva o CSS
 ao projeto, plural no React, e o TCC usa um `estilo.css` comum, fora da
 notação (seção "Onde ficam o estilo e o *layout*").
@@ -48,9 +48,9 @@ Tratar como literatura cinzenta no texto:
 
 Versões no `package-lock.json` de `interfaces-graficas/`: React 19.3.0,
 Solid 1.9.15, o `solid-js` que o Web Component com *signals* também usa,
-e Lit 3.3.3 (2026-10-26). O Lit e o Angular 22.2.0 com RxJS 7.8.2
-saíram dos *workspaces* em 2026-10-19, quando ficaram fora da análise, e
-o Lit voltou, na mesma versão, com a volta dele à análise, em 2026-10-25
+e Lit 3.3.3 (26/10/2026). O Lit e o Angular 22.2.0 com RxJS 7.8.2
+saíram dos *workspaces* em 19/10/2026, quando ficaram fora da análise, e
+o Lit voltou, na mesma versão, com a volta dele à análise, em 25/10/2026
 (ADR 0013).
 Navegador dos testes e da nota de rodapé "motor" de `texto/modelos.org`:
 Chrome Headless Shell 153.0.8010.12, o que o Playwright 1.63.0 de
@@ -60,28 +60,28 @@ Protocol, numa sessão aberta por `chromium.launch()` e
 `browser.newBrowserCDPSession()`: `product`
 "HeadlessChrome/153.0.8010.12", `jsVersion` "15.3.76.4".
 As bibliotecas de formulário medidas para a terceira rodada, com as
-medidas do registro de 2026-10-12, estão em
+medidas do registro de 12/10/2026, estão em
 `docs/plataformas/bibliotecas-de-formulario.md`, guardadas para os
-trabalhos futuros desde 2026-10-31 (ADR 0029).
+trabalhos futuros desde 31/10/2026 (ADR 0029).
 
 ## Tecnologias por modelo de programação
 
 | Tecnologia | Modelo de programação (orquestração × propagação) | Montagem da tela | Interfaces |
 |---|---|---|---|
 | Web Component | atribuição × manual; núcleo | esqueleto em HTML num texto; partes repetidas com `createElement` (ADR 0037) | as sete |
-| Web Component com *signals* do `solid-js` | atribuição × granular; fora da análise e do entorno desde 2026-10-31, com o código no repositório (ADR 0042) | a do Web Component (ADR 0037) | as sete |
-| Solid | atribuição × granular; no entorno, só na primeira rodada, desde 2026-10-31, e no núcleo desde 2026-11-06 (ADR 0013) | JSX | as sete |
+| Web Component com *signals* do `solid-js` | atribuição × granular; fora da análise e do entorno desde 31/10/2026, com o código no repositório (ADR 0042) | a do Web Component (ADR 0037) | as sete |
+| Solid | atribuição × granular; no entorno, só na primeira rodada, desde 31/10/2026, e no núcleo desde 06/11/2026 (ADR 0013) | JSX | as sete |
 | React | atribuição × re-renderização; núcleo | JSX | as sete |
-| Lit | atribuição × re-renderização; fora da análise de 2026-10-19 a 2026-10-25, num ramo da cadeia até 2026-10-30, no entorno, só na primeira rodada, desde 2026-10-31, e no núcleo desde 2026-11-06 (ADR 0013) | *template* `html` | as sete |
-| Angular com *signals* | atribuição × granular; fora da análise desde 2026-10-19 (ADR 0013) | *template* | nenhuma; o código de quatro interfaces de então no commit anterior ao que tirou `fora-da-analise/`, em 2026-10-25 |
+| Lit | atribuição × re-renderização; fora da análise de 19/10/2026 a 25/10/2026, num ramo da cadeia até 30/10/2026, no entorno, só na primeira rodada, desde 31/10/2026, e no núcleo desde 06/11/2026 (ADR 0013) | *template* `html` | as sete |
+| Angular com *signals* | atribuição × granular; fora da análise desde 19/10/2026 (ADR 0013) | *template* | nenhuma; o código de quatro interfaces de então no commit anterior ao que tirou `fora-da-analise/`, em 25/10/2026 |
 | Angular com RxJS | fora da análise (ADR 0013) | *template* | — |
 | jQuery | fora da análise (ADR 0013) | HTML e DOM | — |
 
-Desde 2026-11-06, o núcleo é o Web Component, o Lit, o React e o Solid, e
+Desde 06/11/2026, o núcleo é o Web Component, o Lit, o React e o Solid, e
 os passos e o que cada um isola estão em `docs/delineamento.md` (ADR
-0013). Até 2026-10-30, as cinco tecnologias formavam uma cadeia de pares
+0013). Até 30/10/2026, as cinco tecnologias formavam uma cadeia de pares
 em que cada passo mudava o mínimo, e o resto deste parágrafo é a leitura
-dessa cadeia, de que o Web Component com *signals* saiu em 2026-10-31. A
+dessa cadeia, de que o Web Component com *signals* saiu em 31/10/2026. A
 cadeia era: Web Component → (a ligação do estado com a tela e a
 orquestração) → Web Component com *signals* → (a montagem da tela e o
 modelo de componente) → Solid → (o modelo de programação, com o mesmo
@@ -92,7 +92,7 @@ no laço de `createElement` e não no `mapArray`, põe o imperativo contra
 o granular na ligação do estado com a tela; a orquestração (a
 requisição, o relógio, a inscrição) muda junto, porque no Web Component
 com *signals* se escreve como no Solid, com `createResource` e
-`onCleanup` (decisões do autor em 2026-10-23). O Web Component com
+`onCleanup` (decisões do autor em 23/10/2026). O Web Component com
 *signals* × Solid é um modelo de programação com duas notações: a
 coordenação se escreve com os mesmos sinais do `solid-js`
 (`createSignal`, `createMemo`, `createEffect`), e a montagem da tela e o
@@ -114,11 +114,11 @@ cadeia em que ela aparece, e a que nenhum passo explica, pelo sinal
 escrito; a parte que vem só da re-renderização se lê no par Web
 Component × Lit (ADR 0013). Quando as duas tecnologias de um modelo
 divergem numa DC, a célula dele na tabela-síntese registra a divergência
-(ADR 0017). O Angular com *signals* saiu da análise em 2026-10-19 e fica
-para os trabalhos futuros da conclusão (tcc-dpci), e de 2026-10-25 a
-2026-10-31 voltou, fora do núcleo, no entorno da cadeia (ADR 0042); o Lit, que saiu no
-mesmo dia, voltou em 2026-10-25 (ADR 0013). O código do Angular, do
-jQuery e do Angular com RxJS saiu do repositório em 2026-10-25 e fica no
+(ADR 0017). O Angular com *signals* saiu da análise em 19/10/2026 e fica
+para os trabalhos futuros da conclusão (tcc-dpci), e de 25/10/2026 a
+31/10/2026 voltou, fora do núcleo, no entorno da cadeia (ADR 0042); o Lit, que saiu no
+mesmo dia, voltou em 25/10/2026 (ADR 0013). O código do Angular, do
+jQuery e do Angular com RxJS saiu do repositório em 25/10/2026 e fica no
 commit anterior ao que tirou a pasta `fora-da-analise/` (ADR 0025). O
 quadro do que o delineamento controla está em `docs/delineamento.md`.
 
@@ -128,16 +128,16 @@ Verificado em fonte primária (documentação oficial, registro npm) ou no
 resumo do artigo.
 
 - **Elm abandonou a PFR explícita.** "A Farewell to FRP" (Czaplicki,
-  elm-lang.org, 2016-05-10): o Elm 0.17 remove os *signals* e passa à *Elm
+  elm-lang.org, 10/05/2016): o Elm 0.17 remove os *signals* e passa à *Elm
   Architecture* com *subscriptions*.
 - **React adotou *hooks*.** "React v16.8: The One With Hooks" (blog
-  oficial, 2019-02-06).
+  oficial, 06/02/2019).
 - **A "onda dos *signals*".** A proposta TC39 *Signals*
   (`tc39/proposal-signals`; estágio 1 em 2024-04, atividade em 2026-01)
   padroniza no JavaScript o valor que varia no tempo com propagação
   automática e lista como fontes de *design* Angular, Preact, Solid, Svelte,
   Vue, MobX e RxJS. Svelte 5 introduziu os *runes* ("Svelte 5 is alive",
-  2024-10-22); o Angular documenta *signals* como reatividade central
+  22/10/2024); o Angular documenta *signals* como reatividade central
   (angular.dev/guide/signals, 2026-09). A PR virou o modelo padrão de
   reatividade das principais bibliotecas de UI.
 - **RxJS e xstream.** RxJS 6 (2018-04), 7 (2021-04), 7.8.2 (2025-02); a
@@ -159,23 +159,23 @@ complementares".
 
 | Tecnologia | O que a fonte primária diz | Fonte (data de acesso ou de atualização) |
 |---|---|---|
-| Web Component | Classe que estende `HTMLElement`, registrada com `customElements.define`; a tela se atualiza por *callbacks* de ciclo de vida (`connectedCallback`, `attributeChangedCallback`, `disconnectedCallback`) e por `addEventListener`; nenhum mecanismo de reatividade | MDN, *Web components* e *Using custom elements* (modificados em 2026-09-01); WHATWG, *HTML Living Standard*, 4.13 (2026-09-25); `customElements.define` "widely available" desde 2020-01 (MDN Baseline, 2026-09-11) |
-| jQuery | "fast, small, and feature-rich JavaScript library" para "HTML document traversal and manipulation, event handling"; `.on()` anexa *handlers*, `.html()`, `.text()` e `.val()` leem e escrevem o DOM; nenhum estado nem reatividade | jquery.com e api.jquery.com (2026-09-26); 4.0.0 em 2026-01-17 (blog, Willison), "first major version release in almost 10 years"; 3.x só recebe correções críticas |
-| React | "React, however, sticks to the 'pull' approach where computations can be delayed until necessary"; renderizar é "React calling your components"; o estado é um *snapshot* por renderização; as dependências de `useEffect` são declaradas à mão e comparadas com `Object.is`; o React Compiler (1.0, 2025-10-07) memoiza automaticamente "without compromising on React's core mental model" | legacy.reactjs.org/docs/design-principles (sem data, "no longer updated"); react.dev *Render and Commit*, *State as a Snapshot*, *useEffect*, *React Compiler* (2026-09-26); blog *React Compiler v1.0* (Tan, Savona, Zhang, 2025-10-07) |
-| Solid | "Components, much like other functions, will only run once"; ler um *signal* num escopo de rastreamento inscreve o escopo no *signal*; "In contrast, React would re-execute an entire component for a change in the single attribute"; "Instead of using a Virtual DOM, it compiles its templates to real DOM nodes" | docs.solidjs.com *Intro to reactivity* (2026-04-28), *Signals* (2026-08-28), *Fine-grained reactivity* (2026-04-28); README de `solidjs/solid` (2026-09-26) |
-| Web Component com *signals* do `solid-js` | O `solid-js` entra só como biblioteca de reatividade, sem JSX (ADR 0013): o estado é um `createSignal`, que o tratador altera, o derivado é um `createMemo`, e cada escrita na tela fica num `createEffect`, que o ambiente de execução reexecuta só quando muda um *signal* lido nele, dentro de um `createRoot` aberto no `connectedCallback` e descartado no `disconnectedCallback`; a classe e a montagem da tela são as do Web Component (ADR 0037) | docs.solidjs.com, *createEffect*, *createRoot* e *mapArray* (atualizadas em 2026-04-28), citadas no ADR 0013; `solid-js` 1.9.15 no `package-lock.json` (2026-10-19) |
-| TC39 Signals | Estágio 1; *computed* "lazy, i.e., pull-based"; "Signals may be thought of as a 'push-pull' construction"; colaboradores: Angular, Bubble, Ember, FAST, MobX, Preact, Qwik, RxJS, Solid, Starbeam, Svelte, Vue, Wiz | `tc39/proposal-signals` (README; último *commit* em `main` 2025-08-11, atividade 2026-01-25; sem estágio 2); `signal-polyfill` 0.2.2 (2025-01-17) |
-| Angular | "Angular Signals is a system that granularly tracks how and where your state is used"; *computed* "lazily evaluated and memoized"; RxJS entra pela interoperação (`toSignal`, `toObservable`, `rxResource`); a RFC de 2023: "Angular does not internally use RxJS to propagate state or drive rendering" | angular.dev/guide/signals e /ecosystem/rxjs-interop (2026-09-26); RFC *Angular Signals*, `angular/angular#49685` (2023-04-03); CHANGELOG: 16.0.0 (2023-05-03) *signals* na API pública; 17.0.0 (2023-11-08) estáveis; 20.0.0 (2025-05-28) `toSignal` estável e `zone.js` opcional; 20.2.0 (2025-08-20) *zoneless* estável; 21.0.0 (2025-11-19) *zoneless* por padrão; 22.0.0 (2026-06-03) *signal forms* públicos |
-| Lit | "a simple library for building fast, lightweight web components": `LitElement` estende `HTMLElement`, a classe do Web Component; quando uma propriedade reativa se altera, a atualização é agendada "at microtask timing", e o `update()` "calls `render()`" de novo; a tela sai de *template* `html` (*tagged template literal*), e o Lit "keeps track of your UI's dynamic parts and updates only those", sem DOM virtual. Na notação, é o declarativo por re-renderização: o componente reexecuta e o derivado é expressão comum. Fora da análise de 2026-10-19 a 2026-10-25, e desde então num ramo da cadeia (ADR 0013) | lit.dev/docs, *Lifecycle* (2026-10-11); `lit` 3.3.3 (npm, 2026-05-14) |
-| Lit com `@lit-labs/signals` | Pacote "experimental" da Lit Labs, que depende de "a proposal and polyfill that themselves are not stable"; integra o `signal-polyfill` da proposta TC39. Muda a notação em três pontos: a classe passa a `SignalWatcher(LitElement)`; o *signal* se lê e escreve com `.get()` e `.set()` (`signal(0)`, `new Signal.Computed(() => count.get() * 2)`), e não com chamada de função como no Solid e no Angular; o *binding* se marca com `${watch(count)}`, ou fica implícito com o `html` importado de `@lit-labs/signals`. Ler o *signal* no `render()` ainda reexecuta o componente; com `watch()`, "the only bindings updated are those with changed signals". Daria, numa tecnologia só, o par entre a re-renderização e a atualização granular; o ADR 0013 o recusa no papel do granular, porque o `render()` continua a executar, o que põe a re-renderização contra um híbrido, e não o imperativo contra o granular | lit.dev/docs/data/signals (2026-10-11); `@lit-labs/signals` 0.3.0 (npm, 2026-05-14) |
-| RxJS | "library for composing asynchronous and event-based programs by using observable sequences"; 7.8.2 é a última estável (2025-02-22); a 8 nunca saiu (última 8.0.0-alpha.14, 2024-01-12); 9.0.0-beta.0 em 2026-08-04 | rxjs.dev/guide/overview; registro npm (2026-09-26) |
+| Web Component | Classe que estende `HTMLElement`, registrada com `customElements.define`; a tela se atualiza por *callbacks* de ciclo de vida (`connectedCallback`, `attributeChangedCallback`, `disconnectedCallback`) e por `addEventListener`; nenhum mecanismo de reatividade | MDN, *Web components* e *Using custom elements* (modificados em 01/09/2026); WHATWG, *HTML Living Standard*, 4.13 (25/09/2026); `customElements.define` "widely available" desde 2020-01 (MDN Baseline, 11/09/2026) |
+| jQuery | "fast, small, and feature-rich JavaScript library" para "HTML document traversal and manipulation, event handling"; `.on()` anexa *handlers*, `.html()`, `.text()` e `.val()` leem e escrevem o DOM; nenhum estado nem reatividade | jquery.com e api.jquery.com (26/09/2026); 4.0.0 em 17/01/2026 (blog, Willison), "first major version release in almost 10 years"; 3.x só recebe correções críticas |
+| React | "React, however, sticks to the 'pull' approach where computations can be delayed until necessary"; renderizar é "React calling your components"; o estado é um *snapshot* por renderização; as dependências de `useEffect` são declaradas à mão e comparadas com `Object.is`; o React Compiler (1.0, 07/10/2025) memoiza automaticamente "without compromising on React's core mental model" | legacy.reactjs.org/docs/design-principles (sem data, "no longer updated"); react.dev *Render and Commit*, *State as a Snapshot*, *useEffect*, *React Compiler* (26/09/2026); blog *React Compiler v1.0* (Tan, Savona, Zhang, 07/10/2025) |
+| Solid | "Components, much like other functions, will only run once"; ler um *signal* num escopo de rastreamento inscreve o escopo no *signal*; "In contrast, React would re-execute an entire component for a change in the single attribute"; "Instead of using a Virtual DOM, it compiles its templates to real DOM nodes" | docs.solidjs.com *Intro to reactivity* (28/04/2026), *Signals* (28/08/2026), *Fine-grained reactivity* (28/04/2026); README de `solidjs/solid` (26/09/2026) |
+| Web Component com *signals* do `solid-js` | O `solid-js` entra só como biblioteca de reatividade, sem JSX (ADR 0013): o estado é um `createSignal`, que o tratador altera, o derivado é um `createMemo`, e cada escrita na tela fica num `createEffect`, que o ambiente de execução reexecuta só quando muda um *signal* lido nele, dentro de um `createRoot` aberto no `connectedCallback` e descartado no `disconnectedCallback`; a classe e a montagem da tela são as do Web Component (ADR 0037) | docs.solidjs.com, *createEffect*, *createRoot* e *mapArray* (atualizadas em 28/04/2026), citadas no ADR 0013; `solid-js` 1.9.15 no `package-lock.json` (19/10/2026) |
+| TC39 Signals | Estágio 1; *computed* "lazy, i.e., pull-based"; "Signals may be thought of as a 'push-pull' construction"; colaboradores: Angular, Bubble, Ember, FAST, MobX, Preact, Qwik, RxJS, Solid, Starbeam, Svelte, Vue, Wiz | `tc39/proposal-signals` (README; último *commit* em `main` 11/08/2025, atividade 25/01/2026; sem estágio 2); `signal-polyfill` 0.2.2 (17/01/2025) |
+| Angular | "Angular Signals is a system that granularly tracks how and where your state is used"; *computed* "lazily evaluated and memoized"; RxJS entra pela interoperação (`toSignal`, `toObservable`, `rxResource`); a RFC de 2023: "Angular does not internally use RxJS to propagate state or drive rendering" | angular.dev/guide/signals e /ecosystem/rxjs-interop (26/09/2026); RFC *Angular Signals*, `angular/angular#49685` (03/04/2023); CHANGELOG: 16.0.0 (03/05/2023) *signals* na API pública; 17.0.0 (08/11/2023) estáveis; 20.0.0 (28/05/2025) `toSignal` estável e `zone.js` opcional; 20.2.0 (20/08/2025) *zoneless* estável; 21.0.0 (19/11/2025) *zoneless* por padrão; 22.0.0 (03/06/2026) *signal forms* públicos |
+| Lit | "a simple library for building fast, lightweight web components": `LitElement` estende `HTMLElement`, a classe do Web Component; quando uma propriedade reativa se altera, a atualização é agendada "at microtask timing", e o `update()` "calls `render()`" de novo; a tela sai de *template* `html` (*tagged template literal*), e o Lit "keeps track of your UI's dynamic parts and updates only those", sem DOM virtual. Na notação, é o declarativo por re-renderização: o componente reexecuta e o derivado é expressão comum. Fora da análise de 19/10/2026 a 25/10/2026, e desde então num ramo da cadeia (ADR 0013) | lit.dev/docs, *Lifecycle* (11/10/2026); `lit` 3.3.3 (npm, 14/05/2026) |
+| Lit com `@lit-labs/signals` | Pacote "experimental" da Lit Labs, que depende de "a proposal and polyfill that themselves are not stable"; integra o `signal-polyfill` da proposta TC39. Muda a notação em três pontos: a classe passa a `SignalWatcher(LitElement)`; o *signal* se lê e escreve com `.get()` e `.set()` (`signal(0)`, `new Signal.Computed(() => count.get() * 2)`), e não com chamada de função como no Solid e no Angular; o *binding* se marca com `${watch(count)}`, ou fica implícito com o `html` importado de `@lit-labs/signals`. Ler o *signal* no `render()` ainda reexecuta o componente; com `watch()`, "the only bindings updated are those with changed signals". Daria, numa tecnologia só, o par entre a re-renderização e a atualização granular; o ADR 0013 o recusa no papel do granular, porque o `render()` continua a executar, o que põe a re-renderização contra um híbrido, e não o imperativo contra o granular | lit.dev/docs/data/signals (11/10/2026); `@lit-labs/signals` 0.3.0 (npm, 14/05/2026) |
+| RxJS | "library for composing asynchronous and event-based programs by using observable sequences"; 7.8.2 é a última estável (22/02/2025); a 8 nunca saiu (última 8.0.0-alpha.14, 12/01/2024); 9.0.0-beta.0 em 04/08/2026 | rxjs.dev/guide/overview; registro npm (26/09/2026) |
 
-Datas de versão (registro npm, 2026-09-26): React 18.0.0 2022-03-29,
-19.0.0 2024-12-05, 19.3.0 2026-09-09; Solid 1.0.0 2021-06-28, 1.9.15
-2026-08-17, 2.0.0-rc.9 2026-09-18 (sem 2.0.0 estável); `@angular/core`
-22.2.0 2026-09-23, *peer dependencies* `rxjs ^6.5.3 || ^7.4.0` e `zone.js`
-opcional; jQuery 3.7.1 2023-08-28, 4.0.0 2026-01-18 (UTC); Svelte 5.0.0
-2024-10-19; Vue 3.5.0 2024-09-03 e 3.6.0-rc.9 (Vapor Mode).
+Datas de versão (registro npm, 26/09/2026): React 18.0.0 29/03/2022,
+19.0.0 05/12/2024, 19.3.0 09/09/2026; Solid 1.0.0 28/06/2021, 1.9.15
+17/08/2026, 2.0.0-rc.9 18/09/2026 (sem 2.0.0 estável); `@angular/core`
+22.2.0 23/09/2026, *peer dependencies* `rxjs ^6.5.3 || ^7.4.0` e `zone.js`
+opcional; jQuery 3.7.1 28/08/2023, 4.0.0 18/01/2026 (UTC); Svelte 5.0.0
+19/10/2024; Vue 3.5.0 03/09/2024 e 3.6.0-rc.9 (Vapor Mode).
 
 ## Uso
 
@@ -194,8 +194,8 @@ usaram e querem continuar; *desired*, dos que querem usar.
 | Solid.js | 1,2% | não listado (escrito à mão: 0,03%) | 67,0% → — | 3,6% → — |
 | Lit / Web Components | não listado | não listado | — | — |
 
-State of JS, *Front-end frameworks* (2024: 14.015 respostas, 2024-11-13 a
-2024-12-10; 2025: 13.002, 2025-09-24 a 2025-11-10). Uso = usaram;
+State of JS, *Front-end frameworks* (2024: 14.015 respostas, 13/11/2024 a
+10/12/2024; 2025: 13.002, 24/09/2025 a 10/11/2025). Uso = usaram;
 retenção = usariam de novo; interesse = querem aprender, entre os que não
 usaram.
 
@@ -238,18 +238,18 @@ Stack Overflow e do State of JS; só a ordem se compara. Sem pergunta sobre
 
 Linguagens principais em 2026, todos: Java 16,5%, C# 14,6%, TypeScript
 14,1%, Python 13,8%, JavaScript 11,7%, Kotlin 2,3%; entre os 633 de
-*mobile*: Dart 18,8%, Kotlin 15,5%, Java 9,5%. Coleta de 2026-02-23 a
-2026-06-09; resultados divulgados em vídeo em 2026-06-11 (a página não
-traz data de publicação). Edição de 2025: coleta de 2025-03-12 a
-2025-07-04.
+*mobile*: Dart 18,8%, Kotlin 15,5%, Java 9,5%. Coleta de 23/02/2026 a
+09/06/2026; resultados divulgados em vídeo em 11/06/2026 (a página não
+traz data de publicação). Edição de 2025: coleta de 12/03/2025 a
+04/07/2025.
 
-Outras medidas (2026-09-26):
+Outras medidas (26/09/2026):
 
 | Medida | Números | Fonte |
 |---|---|---|
-| Downloads npm na semana 2026-09-19 a 2026-09-25 | react 204,0 M; rxjs 121,4 M; preact 38,5 M; vue 18,6 M; jquery 18,1 M; lit 8,4 M; `@angular/core` 7,5 M; svelte 6,8 M; solid-js 6,2 M; `@preact/signals` 2,6 M | api.npmjs.org |
-| *Sites* que usam a biblioteca, entre todos os *sites* | jQuery 65,6% (86,1% dos que têm biblioteca conhecida); React 6,0%; Vue 0,6%; Angular 0,2%; Svelte 0,1%; Solid e Lit não listados | W3Techs, *Usage statistics of JavaScript libraries*, 2026-09-26 |
-| Carregamentos de página no Chrome que chamam `customElements.define` | 19,8% em 2026-09-25 (máximo 24,3% em 2026-04-18) | Chrome Platform Status, *CustomElementRegistryDefine* |
+| Downloads npm na semana 19/09/2026 a 25/09/2026 | react 204,0 M; rxjs 121,4 M; preact 38,5 M; vue 18,6 M; jquery 18,1 M; lit 8,4 M; `@angular/core` 7,5 M; svelte 6,8 M; solid-js 6,2 M; `@preact/signals` 2,6 M | api.npmjs.org |
+| *Sites* que usam a biblioteca, entre todos os *sites* | jQuery 65,6% (86,1% dos que têm biblioteca conhecida); React 6,0%; Vue 0,6%; Angular 0,2%; Svelte 0,1%; Solid e Lit não listados | W3Techs, *Usage statistics of JavaScript libraries*, 26/09/2026 |
+| Carregamentos de página no Chrome que chamam `customElements.define` | 19,8% em 25/09/2026 (máximo 24,3% em 18/04/2026) | Chrome Platform Status, *CustomElementRegistryDefine* |
 | Estrelas no GitHub | react 250,8 mil; angular 101,0 mil; svelte 88,2 mil; jquery 59,8 mil; vue 54,4 mil; solid 36,1 mil; lit 21,8 mil | api.github.com |
 | js-framework-benchmark, Chrome 152 (2026), *keyed*, média geométrica ponderada da lentidão em relação à implementação mais rápida (1,00) | vanillajs 1,04; vue-vapor 1,12; solid 1.9.3 1,13; svelte 5.42 1,17; lit 3.2 1,30; vue 3.5 1,31; preact-signals 1,41; angular-cf-signals-nozone 22 1,55; angular-cf 22 1,58; react-hooks 19.2 1,58; react-compiler-hooks 1,63; jQuery não tem implementação | krausest.github.io/js-framework-benchmark; médias recalculadas a partir dos dados brutos da página com os pesos da *wiki* (podem diferir do que o site mostra) |
 | js-framework-benchmark, tamanho comprimido | vanillajs 2,5 kB; solid 4,5; svelte 9,7; vue-vapor 17,6; vue 23,3; angular-cf-signals-nozone 33,9; angular-cf 44,5; react-hooks 51,4 | idem |
@@ -262,45 +262,45 @@ tecnologias.
 
 | Autor (vínculo) | Veículo, data | Tese | Evidência |
 |---|---|---|---|
-| CARNIATO, R. (autor do Solid) | dev.to, *The Evolution of Signals in JavaScript*, 2023-02-27 | Linhagem Knockout (2010) → S.js → Vue → Solid, Preact, Angular; vocabulário *signal*, *memo*, *effect*; "converging" | sem número |
-| CARNIATO, R. | dev.to, *React vs Signals: 10 Years Later*, 2023-03-01; comentário de ABRAMOV, D. (equipe React) na mesma página, 2023-03-01 | React re-executa o componente, Solid o executa uma vez e só os "buracos" do *template* são reativos. Abramov: "In React, everything is reactive by default"; a resposta do React é um compilador, não *signals* | sem número; é a posição pública mais direta da equipe React sobre *signals* |
-| CARNIATO, R. | dev.to, *Derivations in Reactivity*, 2024-01-19 | Taxonomia: *pull* (React), *push* (RxJS), *push-pull* (*signals*); "Signals are the de facto push-pull reactive system" | sem número |
-| CARNIATO, R. | dev.to, *A Hands-on Introduction to Fine-Grained Reactivity*, 2021-02-09; *Building a Reactive Library from Scratch*, 2021-02-18 | Os três primitivos; rastreamento automático; execução síncrona "glitch-free" | sem número; código |
-| CARNIATO, R. | dev.to, *Components are Pure Overhead*, 2021-05-10 | O componente como unidade de re-execução é custo; em Solid o componente some | cenário de 50.000 componentes, sem tabela |
-| CARNIATO, R. | dev.to, *Web Components Are Not the Future*, 2024-09-26 | "Elements !== Components"; todo *framework* paga pelos casos de borda do *custom element* | anedota: o Solid 1.9 dobrou o código de delegação de eventos por causa do Shadow DOM |
-| THE NEW STACK sobre a palestra de Carniato na JSNation 2025 | thenewstack.io, 2025-11-26 | "Just having Signals aren't enough": pôr *signals* num *framework* de DOM virtual em média o torna mais lento; o ganho vem da renderização fina | sem número; cita Savona (React) na React Conf 2025 |
-| HEVERY, M. (autor do AngularJS e do Qwik) | Builder.io, *useSignal() is the Future of Web Frameworks*, 2023-02-16; *A Brief History of Reactivity*, 2023-03-13; *Signals vs. Observables*, 2023-03-20 | *Signal* devolve *getter* e *setter*, então o *framework* sabe onde o valor é lido; `useState` re-renderiza o componente inteiro; *observables* têm inscrição explícita e tempo, *signals* não | sem número |
-| HAGEMEISTER, M.; MILLER, J. (equipe Preact) | preactjs.com, *Introducing Signals*, 2022-09-06 | *Signals* passados como objeto pulam a re-renderização dos componentes intermediários | 1,6 kB a mais no *bundle*; *flamegraph* sem milissegundos |
+| CARNIATO, R. (autor do Solid) | dev.to, *The Evolution of Signals in JavaScript*, 27/02/2023 | Linhagem Knockout (2010) → S.js → Vue → Solid, Preact, Angular; vocabulário *signal*, *memo*, *effect*; "converging" | sem número |
+| CARNIATO, R. | dev.to, *React vs Signals: 10 Years Later*, 01/03/2023; comentário de ABRAMOV, D. (equipe React) na mesma página, 01/03/2023 | React re-executa o componente, Solid o executa uma vez e só os "buracos" do *template* são reativos. Abramov: "In React, everything is reactive by default"; a resposta do React é um compilador, não *signals* | sem número; é a posição pública mais direta da equipe React sobre *signals* |
+| CARNIATO, R. | dev.to, *Derivations in Reactivity*, 19/01/2024 | Taxonomia: *pull* (React), *push* (RxJS), *push-pull* (*signals*); "Signals are the de facto push-pull reactive system" | sem número |
+| CARNIATO, R. | dev.to, *A Hands-on Introduction to Fine-Grained Reactivity*, 09/02/2021; *Building a Reactive Library from Scratch*, 18/02/2021 | Os três primitivos; rastreamento automático; execução síncrona "glitch-free" | sem número; código |
+| CARNIATO, R. | dev.to, *Components are Pure Overhead*, 10/05/2021 | O componente como unidade de re-execução é custo; em Solid o componente some | cenário de 50.000 componentes, sem tabela |
+| CARNIATO, R. | dev.to, *Web Components Are Not the Future*, 26/09/2024 | "Elements !== Components"; todo *framework* paga pelos casos de borda do *custom element* | anedota: o Solid 1.9 dobrou o código de delegação de eventos por causa do Shadow DOM |
+| THE NEW STACK sobre a palestra de Carniato na JSNation 2025 | thenewstack.io, 26/11/2025 | "Just having Signals aren't enough": pôr *signals* num *framework* de DOM virtual em média o torna mais lento; o ganho vem da renderização fina | sem número; cita Savona (React) na React Conf 2025 |
+| HEVERY, M. (autor do AngularJS e do Qwik) | Builder.io, *useSignal() is the Future of Web Frameworks*, 16/02/2023; *A Brief History of Reactivity*, 13/03/2023; *Signals vs. Observables*, 20/03/2023 | *Signal* devolve *getter* e *setter*, então o *framework* sabe onde o valor é lido; `useState` re-renderiza o componente inteiro; *observables* têm inscrição explícita e tempo, *signals* não | sem número |
+| HAGEMEISTER, M.; MILLER, J. (equipe Preact) | preactjs.com, *Introducing Signals*, 06/09/2022 | *Signals* passados como objeto pulam a re-renderização dos componentes intermediários | 1,6 kB a mais no *bundle*; *flamegraph* sem milissegundos |
 | EQUIPE VUE | vuejs.org, *Reactivity in Depth*, seção *Connection to Signals* (sem data) | "signals are the same kind of reactivity primitive as Vue refs"; Vue usa DOM virtual com compilador e explora o Vapor Mode "Solid-inspired" | sem número |
-| BATSOU, E. sobre YOU, E. (autor do Vue) | vueschool.io, 2025-03-17 | Vapor Mode "allows Vue's rendering performance to reach the level of Solid JS" | "one hundred thousand components in just one hundred milliseconds", sem condições |
-| RICKABAUGH, A.; KOZLOWSKI, P. et al. (equipe Angular) | GitHub, *RFC: Angular Signals*, 2023-04-03 | Motivação: *zoneless* e granularidade abaixo do componente; RxJS fica para "streams of events over time"; inspirações Preact, Vue, Solid | sem número; fonte oficial |
-| SAVONA, J. et al. (equipe React) | react.dev, *React Labs*, 2024-02-15; *React Compiler v1.0*, 2025-10-07 | Memoização automática mantendo o modelo mental; nenhuma menção a *signals* | Meta: "up to 12%" em carregamentos, "more than 2.5×" em certas interações, sem *benchmark* público |
-| HARRIS, R. (autor do Svelte) | svelte.dev, *Virtual DOM is pure overhead*, 2018-12-27; *Svelte 3: Rethinking reactivity*, 2019-04-22 | "Diffing isn't free"; o DOM virtual é meio, não fim; reatividade movida para o compilador | sem número |
-| HARRIS, R. | dev.to, *Why I don't use web components*, 2019-06-20 | Dez objeções: sem *progressive enhancement*, CSS em JS, *props* × atributos, "the DOM is an awkward interface for building interactive applications" | "61,000 open Chromium issues" |
-| LAWSON, N. (Salesforce LWC) | nolanlawson.com, *Use web components for what they're good at*, 2023-08-23; *Web components are okay*, 2024-09-28 | Bons como folha renderizada no cliente e cola de migração ("like ye olde days of jQuery plugins"); ruins em SSR e acessibilidade; "performance isn't everything" | Web Components em cerca de 20% dos carregamentos × React em cerca de 8% (Chrome Platform Status, 2023) |
-| VEROU, L. | verou.me, *Web Components are not Framework Components*, 2024-10-01 | Web Components estendem o HTML; *frameworks* servem à aplicação; papéis distintos | mais de 80% dos usuários ativos de WC também são autores (pesquisa própria) |
-| LAVISKA, C. (Shoelace) | abeautifulsite.net, 2024-09-27 | "The component war is over": o elemento é a camada interoperável, não substitui o *framework* | sem número |
-| BURR, J. (Sonar) | React Summit US 2025, transcrição na GitNation, 2025-11-21 | *Pull* (React: "the whole component will be rendered") × *push* (*signals*); "React is embracing the pull approach" por previsibilidade | sem número |
-| FRERE, J. | jonathan-frere.com, *Reactivity algorithms*, 2026-03-06 | *Push*, *pull* ("a stack of function calls") e híbrido (marca sujo, recalcula sob demanda); React é *pull* | sem número |
-| TYSON, M. | InfoWorld, 2026-02-12 | No DOM virtual a unidade é o componente; nos *signals*, o valor; O(n) × O(1) | só a afirmação de complexidade |
-| OPENREPLAY | blog.openreplay.com, *SolidJS vs React*, 2025-08-01 | Mesma JSX; componentes do Solid rodam uma vez | "30-40% faster", "2-5x", 40 kB × 7 kB, sem fonte da medição: não citar os números |
-| KRAUSE, S. | GitHub, *js-framework-benchmark* (README e *wiki*, 2026-09-26); *Round 6*, 2017-05-29 | Nove medidas de CPU, memória e tamanho; média geométrica ponderada desde o Chrome 118; jQuery nunca foi implementação oficial (*issue* 126, 2017-02-11) | números na tabela da seção "Uso"; em 2017, React e Angular cerca de 30% acima do vanilla |
-| BHATTACHARYEA, A. | Docker Blog, *Why I still use jQuery in 2025*, 2025-10-17 | jQuery serve a legado e protótipo sem *build*; dentro de React quebra o DOM virtual; a compatibilidade entre navegadores "is no longer relevant" | 77,8% dos 10 milhões de *sites* mais visitados (W3Techs, 2025); em 2023, 59% das instalações desatualizadas (pesquisa com 500 organizações) |
-| WILLISON, T. (equipe jQuery) | blog.jquery.com, *jQuery 4.0.0*, 2026-01-17 | Vinte anos depois de 2006-01-14; abandona IE ≤ 10; ESM | mais de 3 kB gzip a menos; *slim* com cerca de 19,5 kB gzip |
-| HAHNEKAMP, R. | LinkedIn, 2024-02-19 | "the Angular team will make RxJs optional" | sem fonte citada; não usar como fato |
+| BATSOU, E. sobre YOU, E. (autor do Vue) | vueschool.io, 17/03/2025 | Vapor Mode "allows Vue's rendering performance to reach the level of Solid JS" | "one hundred thousand components in just one hundred milliseconds", sem condições |
+| RICKABAUGH, A.; KOZLOWSKI, P. et al. (equipe Angular) | GitHub, *RFC: Angular Signals*, 03/04/2023 | Motivação: *zoneless* e granularidade abaixo do componente; RxJS fica para "streams of events over time"; inspirações Preact, Vue, Solid | sem número; fonte oficial |
+| SAVONA, J. et al. (equipe React) | react.dev, *React Labs*, 15/02/2024; *React Compiler v1.0*, 07/10/2025 | Memoização automática mantendo o modelo mental; nenhuma menção a *signals* | Meta: "up to 12%" em carregamentos, "more than 2.5×" em certas interações, sem *benchmark* público |
+| HARRIS, R. (autor do Svelte) | svelte.dev, *Virtual DOM is pure overhead*, 27/12/2018; *Svelte 3: Rethinking reactivity*, 22/04/2019 | "Diffing isn't free"; o DOM virtual é meio, não fim; reatividade movida para o compilador | sem número |
+| HARRIS, R. | dev.to, *Why I don't use web components*, 20/06/2019 | Dez objeções: sem *progressive enhancement*, CSS em JS, *props* × atributos, "the DOM is an awkward interface for building interactive applications" | "61,000 open Chromium issues" |
+| LAWSON, N. (Salesforce LWC) | nolanlawson.com, *Use web components for what they're good at*, 23/08/2023; *Web components are okay*, 28/09/2024 | Bons como folha renderizada no cliente e cola de migração ("like ye olde days of jQuery plugins"); ruins em SSR e acessibilidade; "performance isn't everything" | Web Components em cerca de 20% dos carregamentos × React em cerca de 8% (Chrome Platform Status, 2023) |
+| VEROU, L. | verou.me, *Web Components are not Framework Components*, 01/10/2024 | Web Components estendem o HTML; *frameworks* servem à aplicação; papéis distintos | mais de 80% dos usuários ativos de WC também são autores (pesquisa própria) |
+| LAVISKA, C. (Shoelace) | abeautifulsite.net, 27/09/2024 | "The component war is over": o elemento é a camada interoperável, não substitui o *framework* | sem número |
+| BURR, J. (Sonar) | React Summit US 2025, transcrição na GitNation, 21/11/2025 | *Pull* (React: "the whole component will be rendered") × *push* (*signals*); "React is embracing the pull approach" por previsibilidade | sem número |
+| FRERE, J. | jonathan-frere.com, *Reactivity algorithms*, 06/03/2026 | *Push*, *pull* ("a stack of function calls") e híbrido (marca sujo, recalcula sob demanda); React é *pull* | sem número |
+| TYSON, M. | InfoWorld, 12/02/2026 | No DOM virtual a unidade é o componente; nos *signals*, o valor; O(n) × O(1) | só a afirmação de complexidade |
+| OPENREPLAY | blog.openreplay.com, *SolidJS vs React*, 01/08/2025 | Mesma JSX; componentes do Solid rodam uma vez | "30-40% faster", "2-5x", 40 kB × 7 kB, sem fonte da medição: não citar os números |
+| KRAUSE, S. | GitHub, *js-framework-benchmark* (README e *wiki*, 26/09/2026); *Round 6*, 29/05/2017 | Nove medidas de CPU, memória e tamanho; média geométrica ponderada desde o Chrome 118; jQuery nunca foi implementação oficial (*issue* 126, 11/02/2017) | números na tabela da seção "Uso"; em 2017, React e Angular cerca de 30% acima do vanilla |
+| BHATTACHARYEA, A. | Docker Blog, *Why I still use jQuery in 2025*, 17/10/2025 | jQuery serve a legado e protótipo sem *build*; dentro de React quebra o DOM virtual; a compatibilidade entre navegadores "is no longer relevant" | 77,8% dos 10 milhões de *sites* mais visitados (W3Techs, 2025); em 2023, 59% das instalações desatualizadas (pesquisa com 500 organizações) |
+| WILLISON, T. (equipe jQuery) | blog.jquery.com, *jQuery 4.0.0*, 17/01/2026 | Vinte anos depois de 14/01/2006; abandona IE ≤ 10; ESM | mais de 3 kB gzip a menos; *slim* com cerca de 19,5 kB gzip |
+| HAHNEKAMP, R. | LinkedIn, 19/02/2024 | "the Angular team will make RxJs optional" | sem fonte citada; não usar como fato |
 
 ## Prós e contras de cada escolha do ADR 0013
 
 Cada tecnologia que o ADR 0013 pôs na análise ou deixou fora, com o
 argumento a favor e o contra, as fontes e o tipo de evidência. Em
-2026-10-19, na análise ficavam o Web Component, o Web Component com
+19/10/2026, na análise ficavam o Web Component, o Web Component com
 *signals*, o React e o Solid, nas sete interfaces de então (cinco desde
-2026-11-09, ADR 0002); o Lit e o Angular com *signals* saíram em
-2026-10-19, e o que valia para eles até 2026-10-18 fica com a data; o
+09/11/2026, ADR 0002); o Lit e o Angular com *signals* saíram em
+19/10/2026, e o que valia para eles até 18/10/2026 fica com a data; o
 jQuery, o Angular com RxJS, o Svelte e o Vue continuam fora. As fontes
 revisadas de cada tecnologia fora do TCC, com a célula e o que falta
 para ela entrar, estão em `docs/plataformas/alternativas.md` (desde
-2026-11-07).
+07/11/2026).
 
 - **Web Component como a imperativa sem biblioteca**
   - *pró*: É a plataforma: padrão WHATWG, *baseline* desde 2020-01,
@@ -331,10 +331,10 @@ para ela entrar, estão em `docs/plataformas/alternativas.md` (desde
     e a única dependência é o `solid-js`, que o Solid já usa; outra
     biblioteca de *signals* traria um vocabulário que tiraria o par com
     o Solid (ADR 0013). Fontes: ADRs 0001, 0013, 0021 e 0037;
-    docs.solidjs.com (2026-04-28). Evidência: fato oficial; protótipo de
-    2026-10-17, fora do git.
+    docs.solidjs.com (28/04/2026). Evidência: fato oficial; protótipo de
+    17/10/2026, fora do git.
   - *contra*: Forma rara nos programas reais (11 arquivos TypeScript na
-    busca de código do GitHub em 2026-10-17, contra 45.824 com `extends
+    busca de código do GitHub em 17/10/2026, contra 45.824 com `extends
     HTMLElement` e `createElement`): é uma construção de controle, que o
     texto declara, e a regra do ADR 0037, a forma mais comum, não
     vale para ela. O corpo de cada efeito ainda é uma escrita no DOM, e
@@ -343,17 +343,17 @@ para ela entrar, estão em `docs/plataformas/alternativas.md` (desde
     tela, que o ambiente de execução reexecuta (ADR 0021). O par com o
     Web Component difere na ligação e na orquestração, que segue a do
     Solid para o par seguinte diferir só na montagem e no modelo de
-    componente (decisão do autor em 2026-10-23, ADR 0013); a análise
+    componente (decisão do autor em 23/10/2026, ADR 0013); a análise
     separa as duas pelo sinal escrito. O par com o Solid difere também
     no modelo de componente (a classe com o `connectedCallback` e o
     `disconnectedCallback` contra a função com o `onCleanup`). Desde
-    2026-10-31, o Web Component com *signals* fica fora da análise e do
+    31/10/2026, o Web Component com *signals* fica fora da análise e do
     entorno (ADR 0042), com o código em `fora/` até sair do
-    repositório, por decisão do autor de 2026-11-10. O `solid-js` fica na
+    repositório, por decisão do autor de 10/11/2026. O `solid-js` fica na
     1.9, porque a 2.0 muda o `createEffect`, e no Node, sem a condição
     `browser`, resolve para o *build* do servidor, em que os efeitos não
     rodam e nada avisa. Fontes: ADRs 0013, 0021, 0037 e 0042;
-    busca de código do GitHub (2026-10-17). Evidência: número; fato.
+    busca de código do GitHub (17/10/2026). Evidência: número; fato.
 - **React como a declarativa por re-renderização**
   - *pró*: A mais usada em todas as medidas (44,7% SO; 85% State of JS;
     204 M downloads por semana); modelo *pull* declarado na própria
@@ -377,46 +377,46 @@ para ela entrar, estão em `docs/plataformas/alternativas.md` (desde
     2026. Evidência: fato; número.
   - *contra*: Uso pequeno (10% State of JS; 0,03% escrito à mão no SO
     2025; 6,2 M downloads contra 204 M); 2.0 em *release candidate*
-    durante a escrita (rc.9 em 2026-09-18), com 1.9.15 fixado; a
+    durante a escrita (rc.9 em 18/09/2026), com 1.9.15 fixado; a
     literatura explicativa dos *signals* é sobretudo do autor do Solid.
     Fontes: State of JS; SO; npm; Carniato. Evidência: número; parte
     interessada.
 - **Lit, a declarativa por re-renderização sobre o Web Component, no
-  núcleo desde 2026-11-06, depois de um ramo da cadeia desde 2026-10-25 e
-  de fora da análise desde 2026-10-19**
+  núcleo desde 06/11/2026, depois de um ramo da cadeia desde 25/10/2026 e
+  de fora da análise desde 19/10/2026**
   - *pró*: `LitElement` estende `HTMLElement`, com o mesmo modelo de
     componente e a mesma orquestração do Web Component, e muda a ligação
     do estado com a tela: o par Web Component × Lit é o único que isola
     o imperativo contra a re-renderização; sem ele, os custos dos
     *hooks* do React na orquestração iriam para a conta da
-    re-renderização (na espera de 300 ms do protótipo de 2026-10-12,
+    re-renderização (na espera de 300 ms do protótipo de 12/10/2026,
     +34/−22 linhas no React contra +5/−1 no Lit); 8,4 M downloads por
     semana e 1,30 no *benchmark*, contra 1,58 do React. Fontes: lit.dev
     *Lifecycle*; ADR 0013; npm; Krause
     2026. Evidência: fato oficial; medida de protótipo; número.
   - *contra*: Uso pequeno (10% no State of JS 2025, retenção de 67%;
-    ausente no Stack Overflow e no W3Techs); em 2026-10-13, ficava em
+    ausente no Stack Overflow e no W3Techs); em 13/10/2026, ficava em
     três das cinco interfaces de então, e na Reserva de Passagem (então
     Formulário) o protótipo saía quase linha a linha igual ao React,
     dentro de uma classe; a variante com *signals* (`@lit-labs/signals`
-    0.3.0) é experimental. Saiu em 2026-10-19 com a cadeia de quatro
+    0.3.0) é experimental. Saiu em 19/10/2026 com a cadeia de quatro
     tecnologias: manter o Lit e o Angular ao lado do Web Component com
     *signals* daria seis tecnologias e 42 implementações, e o texto de
     cada interface passaria de 12 a 14 páginas; com a saída, o
     imperativo contra a re-renderização ficava sem par direto. Voltou em
-    2026-10-25, sem o Angular, nas sete interfaces: 35 implementações e
+    25/10/2026, sem o Angular, nas sete interfaces: 35 implementações e
     cerca de 16,6 páginas por interface (ADR 0013). Fontes:
-    State of JS 2025; SO 2025; W3Techs 2026-09-26; ADR 0013;
+    State of JS 2025; SO 2025; W3Techs 26/09/2026; ADR 0013;
     lit.dev/docs/data/signals. Evidência: número; fato; medida de
     protótipo.
 - **Angular com *signals*, a declarativa por atualização granular mais
-  usada, fora da análise desde 2026-10-19**
-  - *pró (de mantê-lo, como valia até 2026-10-18)*: O representante do
+  usada, fora da análise desde 19/10/2026**
+  - *pró (de mantê-lo, como valia até 18/10/2026)*: O representante do
     granular mais usado (18,2% no Stack Overflow 2025); o par Solid ×
     Angular com *signals* dava a notação dentro da atualização granular.
     Fontes: SO 2025; ADR 0013. Evidência: número.
-  - *contra*: Em 2026-10-13, ficava em três das cinco interfaces de
-    então (Formulário, Busca e Quadro; o Login em 2026-10-17); com o
+  - *contra*: Em 13/10/2026, ficava em três das cinco interfaces de
+    então (Formulário, Busca e Quadro; o Login em 17/10/2026); com o
     Solid, variava ao mesmo tempo na montagem da tela, no modelo de
     componente (classe, decorador, injeção de dependências) e na API
     além do *signal*, enquanto o Web Component com *signals* tem a API
@@ -428,7 +428,7 @@ para ela entrar, estão em `docs/plataformas/alternativas.md` (desde
   - *pró*: Terceira mais usada no Stack Overflow 2025 (23,4%), 65,6% dos
     *sites*; 4.0.0 em 2026-01, mantida; a API (`.on`, `.html`, `.val`) é
     a forma canônica de evento → *callback* → DOM. Fontes: SO 2025;
-    W3Techs 2026-09-26; Willison 2026. Evidência: número; fato.
+    W3Techs 26/09/2026; Willison 2026. Evidência: número; fato.
   - *contra*: A menos admirada (31,5%) e a menos desejada (9,0%) da
     tabela; uso medido em *sites* legados, não em aplicações novas; sem
     linha no js-framework-benchmark; leitores podem tomá-la como
@@ -483,10 +483,10 @@ para ela entrar, estão em `docs/plataformas/alternativas.md` (desde
 3. **Partes interessadas.** A literatura dos *signals* é escrita por
    autores de Solid, Qwik, Preact, Svelte e Angular; a posição do React é
    um comentário de blog e dois textos sobre o compilador.
-4. **Rótulo *push*.** Até 2026-09-26 o trabalho chamava de *push* a
-   notação reativa fina, que desde 2026-10-06 é o modelo declarativo por
+4. **Rótulo *push*.** Até 26/09/2026 o trabalho chamava de *push* a
+   notação reativa fina, que desde 06/10/2026 é o modelo declarativo por
    atualização granular (ADR 0021); a proposta TC39 e Carniato
-   (2024-01-19) a chamam de *push-pull* (ADR 0013): notifica (marca
+   (19/01/2024) a chamam de *push-pull* (ADR 0013): notifica (marca
    sujo) por *push* e recalcula por *pull*. O texto deve usar o híbrido
    ao aplicar a dimensão de `bainomugisha2013`; e a documentação do
    Solid não usa as palavras *push* e *pull*.
@@ -500,11 +500,11 @@ para ela entrar, estão em `docs/plataformas/alternativas.md` (desde
    valem para o texto, e uma nota deve dizer que a comparação é da
    versão, não da tecnologia.
 7. **Angular fora da análise.** O Angular com RxJS saiu do
-   repositório em 2026-10-25, como as outras implementações que saíram
+   repositório em 25/10/2026, como as outras implementações que saíram
    da análise; usa RxJS para estado, contra a direção documentada do
    Angular, e não pode ser citado como "como se escreve Angular em
    2026".
-   O Angular com *signals*, fora desde 2026-10-19, fica para os trabalhos
+   O Angular com *signals*, fora desde 19/10/2026, fica para os trabalhos
    futuros da conclusão (tcc-dpci).
 8. **Web Component ≠ notação.** A classe com `HTMLElement` é o modelo de
    componente da plataforma, não a notação imperativa; o que representa a
@@ -515,7 +515,7 @@ para ela entrar, estão em `docs/plataformas/alternativas.md` (desde
    JSX pode mudar a leitura da ligação; a parte que vem só da
    re-renderização se lê no passo do Web Component ao Lit, que muda com a
    ligação também a montagem e, na Planilha, a alteração por cópia, como
-   no Desenhador de Círculos até ele sair, em 2026-11-09 (ADRs 0002, 0013
+   no Desenhador de Círculos até ele sair, em 09/11/2026 (ADRs 0002, 0013
    e 0040). No Web Component com
    *signals*, o corpo de cada efeito ainda é uma escrita no DOM, e o
    texto precisa mostrar o sinal escrito do granular para o leitor não o
@@ -523,8 +523,8 @@ para ela entrar, estão em `docs/plataformas/alternativas.md` (desde
 
 ## Como Web Components sem biblioteca montam a tela
 
-Pesquisas de 2026-10-15 (tcc-53w) e de 2026-10-21 (subseção "Amostra
-de 2026-10-21"): como programas reais com elementos personalizados sem
+Pesquisas de 15/10/2026 (tcc-53w) e de 21/10/2026 (subseção "Amostra
+de 21/10/2026"): como programas reais com elementos personalizados sem
 biblioteca escrevem a montagem da tela, e o que recomendam o MDN, o
 web.dev e a especificação.
 
@@ -539,13 +539,13 @@ personalizado que clona um `<template>` no construtor (Firefox,
 Thunderbird), de clone de `<template>` no próprio laço (Firefox,
 Chromium, Lexxy) ou de `insertRow`/`insertCell` (Chromium);
 HTML num texto com `.map().join("")` só aparece no Jellyfin, escrito
-pelo chamador, e num exemplo do MDN, e, na amostra de 2026-10-21, no
+pelo chamador, e num exemplo do MDN, e, na amostra de 21/10/2026, no
 sumário do Kelp. A atualização muda `textContent` e atributos em nós
 guardados, e a coleção que muda se esvazia e se remonta
 (`replaceChildren`, `textContent = ""`). O *shadow DOM* é minoria no
 código de aplicação.
 
-A amostra de 2026-10-21, de elementos publicados como pacote, separa
+A amostra de 21/10/2026, de elementos publicados como pacote, separa
 duas famílias pelo lugar onde o HTML pode viver: os elementos de
 aplicação aprimoram o HTML da página e quase não montam nada, e os
 *widgets* empacotados, que não podem contar com um `<template>` na
@@ -556,8 +556,8 @@ esqueletos de um a três nós e nos exemplos didáticos da MDN, sem par em
 produção. Nenhum levantamento sistemático classifica a forma de
 montagem; as conclusões saem das amostras lidas.
 
-A convenção do TCC, decidida pelo autor em 2026-10-15 a partir desta
-pesquisa e mantida em 2026-10-22 depois da amostra de 2026-10-21, está
+A convenção do TCC, decidida pelo autor em 15/10/2026 a partir desta
+pesquisa e mantida em 22/10/2026 depois da amostra de 21/10/2026, está
 no ADR 0037 e em `interfaces-graficas/AGENTS.md`.
 
 ### Critério de escolha
@@ -565,39 +565,39 @@ no ADR 0037 e em `interfaces-graficas/AGENTS.md`.
 Programa com usuários (aplicação, ou elemento que um programa usa em
 produção), elementos que estendem `HTMLElement` sem Lit, lit-html,
 Polymer, Stencil, FAST, Catalyst nem uhtml (conferido nas dependências e
-nos *imports*), código público e commit depois de 2025-01-01. Em cada
+nos *imports*), código público e commit depois de 01/01/2025. Em cada
 programa, os elementos com partes repetidas. Ficou de fora o
-`details-dialog-element` do GitHub, arquivado em 2022-09-21. Os links
+`details-dialog-element` do GitHub, arquivado em 21/09/2022. Os links
 são permanentes, no commit indicado, e cada linha foi lida nele; os
 elementos do GitHub, um repositório cada, foram lidos no último commit
-de cada um, entre 2026-10-05 e 2026-10-15.
+de cada um, entre 05/10/2026 e 15/10/2026.
 
 ### Programas
 
 | Programa (commit, data) | Elemento | Esqueleto | Partes repetidas | Atualização | *Shadow* |
 |---|---|---|---|---|---|
-| Firefox (`751f567`, 2026-10-15) | `login-list` | `<template>` da página, clonado | item Lit por login; seção por clone de `<template>` | nós guardados; recarga esvazia e remonta | sim |
+| Firefox (`751f567`, 15/10/2026) | `login-list` | `<template>` da página, clonado | item Lit por login; seção por clone de `<template>` | nós guardados; recarga esvazia e remonta | sim |
 | | `addon-list` | `createElement` | `createElement("addon-card")` | `insertBefore`/`remove`; `textContent` no cartão | não |
 | | `addon-permissions-list` | texto → `DOMParser` → `<template>` | `createElement("li")` | esvazia e remonta | não |
 | | `import-details-row` | `<template>` da página, clonado no construtor | um elemento por linha (`new`), criado pelo chamador | `innerHTML = ""` e remonta | não |
-| Thunderbird (`a430595`, 2026-10-15) | `unified-toolbar` | `<template>` da página | `createElement("li", {is})`, que clona `<template>` | reconciliação por chave, escrita à mão | não |
+| Thunderbird (`a430595`, 15/10/2026) | `unified-toolbar` | `<template>` da página | `createElement("li", {is})`, que clona `<template>` | reconciliação por chave, escrita à mão | não |
 | | `customization-palette` | — | `map` + `createElement` | `replaceChildren` | não |
 | | `folder-tree-row` | `<template>` da página | `createElement("li", {is})` | `textContent` em nós guardados | não |
-| Chromium WebUI (`382503f`, 2026-10-15) | `device-table` | texto → `<template>`, pela base `CustomElement` | `insertRow`/`insertCell` | `textContent` por célula | sim |
+| Chromium WebUI (`382503f`, 15/10/2026) | `device-table` | texto → `<template>`, pela base `CustomElement` | `insertRow`/`insertCell` | `textContent` por célula | sim |
 | | `indexeddb-transaction-table` | idem | clone de `<template>` por linha | esvazia e remonta | sim |
 | | `diagnose-info-table` | idem | `createElement("tr")` e `("td")` | esvazia e remonta | sim |
-| Trix (`e2df97a`, 2026-10-09) | `trix-toolbar` | HTML da página ou texto em `innerHTML` | dentro do texto | atributos | não |
+| Trix (`e2df97a`, 09/10/2026) | `trix-toolbar` | HTML da página ou texto em `innerHTML` | dentro do texto | atributos | não |
 | | `trix-editor` | `createElement` | `createElement` por bloco | esvazia e anexa fragmento | não |
-| Lexxy (`b384704`, 2026-10-09) | barra (`lexxy-toolbar`) | texto em `innerHTML` | — | `ariaPressed` nos botões | não |
+| Lexxy (`b384704`, 09/10/2026) | barra (`lexxy-toolbar`) | texto em `innerHTML` | — | `ariaPressed` nos botões | não |
 | | menu do `lexxy-prompt` | `createElement` | clone de `<template>` da página por item | `innerHTML = ""` + `append` | não |
 | | seletor de linguagem do código | `createElement` | `createElement("option")` | — | não |
 | | seletor de cor (`highlight`) | `createElement` | `createElement("button")` | `innerHTML = ""` + `append` | não |
-| GitHub, elementos (2026-10-05 a 2026-10-15) | `relative-time`, `tab-container`, `auto-complete`, `include-fragment`, `clipboard-copy`, `markdown-toolbar` | `createElement` (um `span`, *slots*) ou aprimora o HTML da página | do servidor | `textContent`, atributos | metade |
-| Gitea (`1c117a9`, 2026-10-14) | `relative-time`, `overflow-menu` | `createElement`; aprimora o HTML do servidor | move os nós do servidor | `textContent`, atributos | só `relative-time` |
-| Forgejo (`5c1d46c`, 2026-10-15) | `relative-time`, `absolute-date`, `overflow-menu` | `createElement`; aprimora o HTML do servidor | move os nós do servidor | `textContent`, atributos | só as datas |
+| GitHub, elementos (05/10/2026 a 15/10/2026) | `relative-time`, `tab-container`, `auto-complete`, `include-fragment`, `clipboard-copy`, `markdown-toolbar` | `createElement` (um `span`, *slots*) ou aprimora o HTML da página | do servidor | `textContent`, atributos | metade |
+| Gitea (`1c117a9`, 14/10/2026) | `relative-time`, `overflow-menu` | `createElement`; aprimora o HTML do servidor | move os nós do servidor | `textContent`, atributos | só `relative-time` |
+| Forgejo (`5c1d46c`, 15/10/2026) | `relative-time`, `absolute-date`, `overflow-menu` | `createElement`; aprimora o HTML do servidor | move os nós do servidor | `textContent`, atributos | só as datas |
 | | `citation-information` | aprimora o HTML do servidor | `createElement` por formato | — | não |
-| Jellyfin web (`fcee5df`, 2026-10-15) | `emby-itemscontainer`, `emby-select`, `emby-tabs` | aprimora o HTML do chamador | `.map().join("")` ou `html +=`, no chamador | `innerHTML` inteiro | não |
-| Turbo (`75350a1`, 2026-09-09) | `turbo-stream`, `turbo-frame` | `<template>` do servidor | do servidor | `innerHTML = ""` + `append` | não |
+| Jellyfin web (`fcee5df`, 15/10/2026) | `emby-itemscontainer`, `emby-select`, `emby-tabs` | aprimora o HTML do chamador | `.map().join("")` ou `html +=`, no chamador | `innerHTML` inteiro | não |
+| Turbo (`75350a1`, 09/09/2026) | `turbo-stream`, `turbo-frame` | `<template>` do servidor | do servidor | `innerHTML = ""` + `append` | não |
 
 Trechos que mostram cada forma:
 
@@ -632,7 +632,7 @@ Trechos que mostram cada forma:
 
 Ressalvas: o Firefox e o Chromium migram para o Lit (`MozLitElement`,
 187 ocorrências em 166 arquivos do Firefox, contra 48 de `extends
-HTMLElement`, no searchfox em 2026-10-15; `CrLitElement` e Polymer na
+HTMLElement`, no searchfox em 15/10/2026; `CrLitElement` e Polymer na
 maior parte do WebUI), e o `login-list` sem Lit já tem itens em Lit. O
 Jellyfin registra os elementos pela API v0 (`document.registerElement`,
 com *polyfill*) e migra para React. As contagens do searchfox e da busca
@@ -659,7 +659,7 @@ escreve HTML num texto em três, todas do Jellyfin e no chamador (`html
 próprio construtor (`unified-toolbar` e `folder-tree-row` do
 Thunderbird, `import-details-row` do Firefox).
 
-Busca de código do GitHub (API `search/code`, 2026-10-15), arquivos com
+Busca de código do GitHub (API `search/code`, 15/10/2026), arquivos com
 `"extends HTMLElement"` e o termo:
 
 | Termo | JavaScript | TypeScript |
@@ -677,61 +677,61 @@ A contagem é de arquivos, aproximada, e inclui tutoriais e exercícios; o
 `createElement` serve também ao `<style>`, ao contêiner e a outros usos
 que não são partes repetidas, e o `cloneNode`, quase só ao `<template>`.
 Mede presença no arquivo, e não a forma das partes repetidas. No Stack
-Overflow (API, 2026-10-15), das 3.841 perguntas com a etiqueta
+Overflow (API, 15/10/2026), das 3.841 perguntas com a etiqueta
 `web-component`, 118 citam `innerHTML`, 24 `createElement` e 7
 `cloneNode`.
 
 ### Documentação
 
 - **Especificação** (WHATWG, *HTML Living Standard*, 4.13.2, atualizada
-  em 2026-10-14): o construtor não ganha filhos nem atributos, e "work
+  em 14/10/2026): o construtor não ganha filhos nem atributos, e "work
   should be deferred to connectedCallback as much as possible—especially
   work involving fetching resources or rendering"; os exemplos usam
   `shadowRoot.innerHTML` com HTML fixo (4.13.1.8) e deixam a montagem
   "as an exercise for the reader" (4.13.1.1).
-- **MDN**, *Using custom elements* (2026-09-01): montar no
+- **MDN**, *Using custom elements* (01/09/2026): montar no
   `connectedCallback`; os exemplos usam `createElement` e, no embutido,
-  aprimoram o HTML da página. *Using templates and slots* (2026-05-17):
+  aprimoram o HTML da página. *Using templates and slots* (17/05/2026):
   `<template>` da página e `importNode` para estrutura que se repete. O
   único exemplo oficial com lista, o `editable-list` de
   `mdn/web-components-examples`
   ([`main.js#L40-L48`](https://github.com/mdn/web-components-examples/blob/7e588e43bb8ed439716c413a3bd42466112155c8/editable-list/main.js#L40-L48),
-  commit de 2026-10-07), monta os itens iniciais com `.map().join("")`
+  commit de 07/10/2026), monta os itens iniciais com `.map().join("")`
   sem escape e os novos com `createElement`.
-- **MDN**, *Element.innerHTML* (2026-10-12): "probably the most common
+- **MDN**, *Element.innerHTML* (12/10/2026): "probably the most common
   vector for cross-site scripting (XSS) attacks"; para texto,
   `textContent`. O `setHTML()` segue com disponibilidade limitada, e o
   Trusted Types é Baseline desde 2026-02.
 - **web.dev**, *Custom Element Best Practices* e *Custom Elements v1*
-  (2017-08-14): *shadow root* no construtor, `<template>` criado uma vez
+  (14/08/2017): *shadow root* no construtor, `<template>` criado uma vez
   e clonado por instância, que "cuts down on HTML parse costs"; o v1
   desaconselha sobrescrever os filhos do *light DOM*. *Shadow DOM v1*
-  (2016-08-01), sobre `innerHTML` ou outra API: "This is the web. We have
+  (01/08/2016), sobre `innerHTML` ou outra API: "This is the web. We have
   choice."
-- **Literatura cinzenta**: Keith, *HTML web components* (2023-11-09), e
-  Leatherman, *An Attempted Taxonomy of Web Components* (2023-11-18),
+- **Literatura cinzenta**: Keith, *HTML web components* (09/11/2023), e
+  Leatherman, *An Attempted Taxonomy of Web Components* (18/11/2023),
   defendem aprimorar o HTML que já vem da página, sem *shadow DOM*.
 
-### Amostra de 2026-10-21
+### Amostra de 21/10/2026
 
-Pesquisa de 2026-10-21: 15 repositórios de elementos sem Lit, Stencil,
+Pesquisa de 21/10/2026: 15 repositórios de elementos sem Lit, Stencil,
 FAST nem Catalyst (conferido nas `dependencies` do `package.json`),
 clonados nessa data e lidos nas linhas citadas, que estão nos links
 permanentes. O critério troca o programa com usuários da amostra de
-2026-10-15 pelo elemento publicado, e por isso entram os *widgets*
+15/10/2026 pelo elemento publicado, e por isso entram os *widgets*
 distribuídos para terceiros. Ficou de fora o
 `daviddarnes/component-template`, sem código de montagem nem de estilo.
 
 | Repositório | Commit (data) |
 |---|---|
-| `github/relative-time-element`, `tab-container-element`, `auto-complete-element`, `include-fragment-element`, `clipboard-copy-element` | `3b3a1bc`, `4219ffe`, `e00d834`, `95a2302`, `87686f8` (2026-10-19 e 2026-10-20) |
-| `github/markdown-toolbar-element`, `file-attachment-element`, `details-menu-element` | `2f5552a`, `b92a4e2`, `bdf2d4f` (2026-10-20) |
-| `muxinc/media-chrome` (player de vídeo da Mux) | `d862932` (2026-10-19) |
-| `nolanlawson/emoji-picker-element` | `5d1c8bf` (2026-03-04) |
-| `web-padawan/vanilla-colorful` | `7d88961` (2026-10-02) |
-| `zachleat/browser-window`, `zachleat/table-saw` | `9fdbf67` (2026-09-23), `207b099` (2025-12-16) |
-| `cferdinandi/kelp` (Kelp UI) | `23e6460` (2025-12-02) |
-| `mdn/web-components-examples` | `7e588e4` (2026-10-07) |
+| `github/relative-time-element`, `tab-container-element`, `auto-complete-element`, `include-fragment-element`, `clipboard-copy-element` | `3b3a1bc`, `4219ffe`, `e00d834`, `95a2302`, `87686f8` (19/10/2026 e 20/10/2026) |
+| `github/markdown-toolbar-element`, `file-attachment-element`, `details-menu-element` | `2f5552a`, `b92a4e2`, `bdf2d4f` (20/10/2026) |
+| `muxinc/media-chrome` (player de vídeo da Mux) | `d862932` (19/10/2026) |
+| `nolanlawson/emoji-picker-element` | `5d1c8bf` (04/03/2026) |
+| `web-padawan/vanilla-colorful` | `7d88961` (02/10/2026) |
+| `zachleat/browser-window`, `zachleat/table-saw` | `9fdbf67` (23/09/2026), `207b099` (16/12/2025) |
+| `cferdinandi/kelp` (Kelp UI) | `23e6460` (02/12/2025) |
+| `mdn/web-components-examples` | `7e588e4` (07/10/2026) |
 
 O que cada família escreve:
 
@@ -775,14 +775,14 @@ O que cada família escreve:
   os itens novos com `createElement`
   ([`editable-list/main.js#L14-L76`](https://github.com/mdn/web-components-examples/blob/7e588e43bb8ed439716c413a3bd42466112155c8/editable-list/main.js#L14-L76)).
 
-Contagens de 2026-10-21. Na busca de código do GitHub (API
+Contagens de 21/10/2026. Na busca de código do GitHub (API
 `search/code`, JavaScript), os arquivos com `"extends HTMLElement"` são
-173.444, contra 179.200 em 2026-10-15 sem mudança de método: a contagem
+173.444, contra 179.200 em 15/10/2026 sem mudança de método: a contagem
 oscila e inclui tutoriais. Deles, `attachShadow` aparece em 54%,
 `"<style>"` em até 32%, `"style.display"` em até 12%,
 `adoptedStyleSheets` em 5,0% e `rel="stylesheet"` em até 3,4%; os termos
 com pontuação podem casar como palavras soltas e valem como limite
-superior. No Chrome Platform Status (dados de 2026-10-19),
+superior. No Chrome Platform Status (dados de 19/10/2026),
 `attachShadow` roda em 22,19% dos carregamentos de página,
 `customElements.define` em 19,81% e `adoptedStyleSheets` em 13,41%, mas
 o contador registra a chamada venha de onde vier, inclusive do Lit e do
@@ -790,25 +790,25 @@ Polymer. As três medidas (a amostra de aplicações, a de pacotes e a
 busca) acham o *shadow DOM* em proporções diferentes porque medem
 universos diferentes.
 
-Documentação e opinião acrescentadas em 2026-10-21. O MDN, em *Using
-shadow DOM* (2026-09-08), monta um exemplo com `createElement` e outro
+Documentação e opinião acrescentadas em 21/10/2026. O MDN, em *Using
+shadow DOM* (08/09/2026), monta um exemplo com `createElement` e outro
 anexando um `<template>`. O único argumento comparativo explícito é o do
 web.dev, *Custom Elements v1* (2017): o `<template>` clonado sai mais
 barato que o `innerHTML` por instância, porque o HTML se analisa uma
 vez; é um argumento de custo, e não de legibilidade. Nenhuma fonte lida
 proíbe o HTML fixo num texto; o aviso é contra os dados do usuário no
-`innerHTML`. Nielsen (*HTML Web Components*, 2023-11-13), Coyier
-(*Light-DOM-Only Web Components are Sweet*, 2023-12-08) e Ferdinandi
-(*But what about the shadow DOM?*, 2024-05-15) defendem aprimorar o HTML
+`innerHTML`. Nielsen (*HTML Web Components*, 13/11/2023), Coyier
+(*Light-DOM-Only Web Components are Sweet*, 08/12/2023) e Ferdinandi
+(*But what about the shadow DOM?*, 15/05/2024) defendem aprimorar o HTML
 existente, e nenhum defende a árvore toda em `createElement`. As frases
 dessas páginas vieram por resumo de página e se conferem na página antes
 de entrar no texto.
 
 ## Onde ficam o estilo e o *layout*
 
-Pesquisa de 2026-10-21 (`tmp/pesquisas/2026-10-21-montagem-e-estilo/`,
+Pesquisa de 21/10/2026 (`tmp/pesquisas/2026-10-21-montagem-e-estilo/`,
 fora do git), sobre a documentação do React e do Solid, a amostra de Web
-Components da subseção "Amostra de 2026-10-21" e as pesquisas de uso.
+Components da subseção "Amostra de 21/10/2026" e as pesquisas de uso.
 
 **Conclusão.** O React, o Solid e os Web Components sem biblioteca
 traçam a mesma fronteira, pela documentação e pela prática: o estilo e o
@@ -823,7 +823,7 @@ cada ecossistema (ADR 0041).
 ### Documentação
 
 - **React** (react.dev, *Common components* e *Quick Start*, lidas por
-  `curl` em 2026-10-21, trechos literais): "React does not prescribe how
+  `curl` em 21/10/2026, trechos literais): "React does not prescribe how
   you add CSS files"; o exemplo padrão é `className` com as regras "in a
   separate CSS file"; e "We recommend only using the `style` attribute
   when your styles depend on JavaScript variables. Otherwise, applying
@@ -831,7 +831,7 @@ cada ecossistema (ADR 0041).
   usa nomes em camelCase e põe `px` sozinho nos números. As páginas
   lidas não citam CSS Modules, CSS-in-JS, Tailwind nem *shadow DOM*.
 - **Solid** (docs.solidjs.com, *Styling your components*, atualizada em
-  2026-06-21, e *Class and style*, em 2026-04-28; frases por resumo de
+  21/06/2026, e *Class and style*, em 28/04/2026; frases por resumo de
   página, a conferir): lista sete caminhos sem escolher (CSS puro com
   `class` e `style`, Sass e LESS, CSS Modules, três bibliotecas de
   CSS-in-JS, Tailwind e UnoCSS); desaconselha o estilo inline em
@@ -839,7 +839,7 @@ cada ecossistema (ADR 0041).
   tempo de execução; prefere `classList` para várias classes
   condicionais. O `style` usa os nomes do CSS com hífen e aceita
   `--var`, e o `className` saiu na 1.4 em favor de `class`.
-- **Web Component** (MDN, *Using shadow DOM*, 2026-09-08, e *::part()*;
+- **Web Component** (MDN, *Using shadow DOM*, 08/09/2026, e *::part()*;
   web.dev, 2017 e 2019): dentro do *shadow DOM*, um `<style>` no
   `<template>` ou um `CSSStyleSheet` em `adoptedStyleSheets`, o segundo
   para compartilhar uma folha entre muitas árvores; `part` e `::part`
@@ -886,7 +886,7 @@ As pesquisas da Devographics têm amostra autosselecionada, e "usou" não
 quer dizer "usa no projeto atual". Com essa ressalva, a pergunta do State
 of React sobre o que o programador usou para estilizar aplicações React
 (2025: 3.760 respostas, 2.740 nesta pergunta; números pela API GraphQL
-da Devographics, 2026-10-21):
+da Devographics, 21/10/2026):
 
 | Ferramenta | 2024 (% da pergunta) | 2025 (% da pergunta) | Onde o estilo fica |
 |---|---|---|---|
@@ -901,14 +901,14 @@ o estilo no React é plural, e não um idioma só. No State of CSS 2025
 (5.506 respostas), o Tailwind é o *framework* mais usado (51% da
 pergunta), e na pergunta de CSS-in-JS a resposta mais comum é "nenhum"
 (57%). O mantenedor do styled-components pôs o projeto em manutenção em
-2025-03-17. Os *downloads* do npm (`tailwindcss`: 592,9 milhões de
-2026-09-12 a 2026-10-11, contra 815,6 milhões do `react`) não medem uso.
+17/03/2025. Os *downloads* do npm (`tailwindcss`: 592,9 milhões de
+12/09/2026 a 11/10/2026, contra 815,6 milhões do `react`) não medem uso.
 O Solid não tem medida de estilo, e nenhuma pesquisa separa o `.css`
 global do arquivo por componente nem mede o `style` inline.
 
 ### No TCC
 
-Em 2026-10-22, nenhuma implementação fora de
+Em 22/10/2026, nenhuma implementação fora de
 `implementacoes/fora-da-analise/` chama `attachShadow`; cada interface
 tem um `estilo.css` que as tecnologias importam e citam por classes, e o
 `style` aparece só na posição do menu do Desenhador de Círculos, nas três
@@ -916,7 +916,7 @@ tecnologias prontas, e no tamanho do *canvas*, no domínio. Ali o dialeto
 difere: `style={{ left: posicaoDoMenu.x }}` no React, com o número que
 ganha `px` sozinho; `` left: `${posicaoDoMenu().x}px` `` no Solid; e
 `this.menu.style.left` no Web Component. Esse `style` sai com o
-Desenhador de Círculos, que deixou o conjunto em 2026-11-09 (ADR 0002). O que o `estilo.css` comum
+Desenhador de Círculos, que deixou o conjunto em 09/11/2026 (ADR 0002). O que o `estilo.css` comum
 deixa de fora é o idioma do ecossistema, o Tailwind no JSX e o `<style>`
 no *shadow root* dos *widgets*, e as DCs não veem a mistura de estilo e
 componente (ADR 0041).
@@ -924,53 +924,53 @@ componente (ADR 0041).
 ## Fontes
 
 Fontes primárias: MDN, *Web components* e *Using custom elements*
-(2026-09-01), *EventTarget.addEventListener()* (2026-08-31); WHATWG, *HTML
-Living Standard*, 4.13 (2026-09-25); JQUERY FOUNDATION, jquery.com e
-api.jquery.com (2026-09-26); WILLISON, T., *jQuery 4.0.0*, blog.jquery.com,
-2026-01-17; META, *Design Principles*, legacy.reactjs.org (s.d.); REACT
+(01/09/2026), *EventTarget.addEventListener()* (31/08/2026); WHATWG, *HTML
+Living Standard*, 4.13 (25/09/2026); JQUERY FOUNDATION, jquery.com e
+api.jquery.com (26/09/2026); WILLISON, T., *jQuery 4.0.0*, blog.jquery.com,
+17/01/2026; META, *Design Principles*, legacy.reactjs.org (s.d.); REACT
 TEAM, react.dev: *Render and Commit*, *State as a Snapshot*, *useState*,
 *useEffect*, *You Might Not Need an Effect*, *React Compiler*, *Versions*
-(2026-09-26); TAN, L.; SAVONA, J.; ZHANG, M., *React Compiler v1.0*,
-react.dev, 2025-10-07; SOLIDJS, docs.solidjs.com: *Intro to reactivity*,
-*Signals*, *Fine-grained reactivity* (2026-04-28 e 2026-08-28), README de
-`solidjs/solid` (2026-09-26); TC39, *proposal-signals*, README (2026-09-26);
+(26/09/2026); TAN, L.; SAVONA, J.; ZHANG, M., *React Compiler v1.0*,
+react.dev, 07/10/2025; SOLIDJS, docs.solidjs.com: *Intro to reactivity*,
+*Signals*, *Fine-grained reactivity* (28/04/2026 e 28/08/2026), README de
+`solidjs/solid` (26/09/2026); TC39, *proposal-signals*, README (26/09/2026);
 GOOGLE, angular.dev: *Signals*, *RxJS interop*, *Roadmap*, *Releases*
-(2026-09-26), CHANGELOG de `angular/angular` (2026-09-26); RICKABAUGH, A.
-et al., *RFC: Angular Signals*, 2023-04-03; REACTIVEX, rxjs.dev/guide/
-overview (2026-09-26); registro npm e api.npmjs.org (2026-09-26); STACK
+(26/09/2026), CHANGELOG de `angular/angular` (26/09/2026); RICKABAUGH, A.
+et al., *RFC: Angular Signals*, 03/04/2023; REACTIVEX, rxjs.dev/guide/
+overview (26/09/2026); registro npm e api.npmjs.org (26/09/2026); STACK
 OVERFLOW, *Developer Survey* 2024 e 2025, seção *Technology*; DEVOGRAPHICS,
 *State of JS* 2024 e 2025, *Front-end frameworks* e *About*; W3TECHS,
-*Usage statistics of JavaScript libraries for websites*, 2026-09-26;
+*Usage statistics of JavaScript libraries for websites*, 26/09/2026;
 CÓDIGO FONTE TV, *Pesquisa Salarial de Programadores 2026* (6ª edição) e
 *2025* (5ª edição), pesquisa.codigofonte.com.br/2026, /2026/ranking,
-/2026/area/frontend e /2025 (2026-09-26);
-CHROME PLATFORM STATUS, *CustomElementRegistryDefine* (2026-09-25); KRAUSE,
+/2026/area/frontend e /2025 (26/09/2026);
+CHROME PLATFORM STATUS, *CustomElementRegistryDefine* (25/09/2026); KRAUSE,
 S., *js-framework-benchmark*, resultados Chrome 140 (2025) e 152 (2026).
 
-Verificados no navegador em 2026-09-27 (bloqueados para *fetch* em
-2026-09-26): EISENBERG, R., *A TC39 Proposal for Signals*,
-eisenbergeffect.medium.com, 2024-04-01; as postagens do Angular Blog
-(blog.angular.dev): GECHEV, M., *Angular v16 is here!*, 2023-05-03,
-*Introducing Angular v17*, 2023-11-08, *Announcing Angular v20*,
-2025-05-28; KUEHLERS, J.; THOMPSON, M., *Announcing Angular v21*,
-2025-11-19 (as datas de versão da seção "O modelo de reatividade segundo
+Verificados no navegador em 27/09/2026 (bloqueados para *fetch* em
+26/09/2026): EISENBERG, R., *A TC39 Proposal for Signals*,
+eisenbergeffect.medium.com, 01/04/2024; as postagens do Angular Blog
+(blog.angular.dev): GECHEV, M., *Angular v16 is here!*, 03/05/2023,
+*Introducing Angular v17*, 08/11/2023, *Announcing Angular v20*,
+28/05/2025; KUEHLERS, J.; THOMPSON, M., *Announcing Angular v21*,
+19/11/2025 (as datas de versão da seção "O modelo de reatividade segundo
 a documentação oficial" continuam vindo do CHANGELOG); HARRIS, R.,
 *Rethinking reactivity*, palestra na You Gotta Love Frontend, vídeo
-publicado em 2019-04-22 (36 min). Não verificados: o número de
+publicado em 22/04/2019 (36 min). Não verificados: o número de
 respondentes da pergunta de *frameworks* no Stack Overflow 2024 e 2025
 (as páginas não o exibem; só nos dados brutos); os *tweets* de Abramov
 sobre *signals* (sem URL registrada; o X exige conta).
 
-Lidos em 2026-10-21, para a subseção "Amostra de 2026-10-21" e a seção
+Lidos em 21/10/2026, para a subseção "Amostra de 21/10/2026" e a seção
 "Onde ficam o estilo e o *layout*": REACT TEAM, react.dev, *Common
 components* e *Quick Start*; SOLIDJS, docs.solidjs.com, *Styling your
 components*, *Class and style*, *style* e *classList*; MDN, *Using
 shadow DOM*, *Using templates and slots*, *::part()* e
 *Element.innerHTML*; BIDELMAN, E., *Custom Elements v1*, web.dev, 2017;
-MILLER, J., *Constructable Stylesheets*, web.dev, 2019-02-08; NIELSEN,
-J., *HTML Web Components*, 2023-11-13; COYIER, C., *Light-DOM-Only Web
-Components are Sweet*, 2023-12-08; FERDINANDI, C., *But what about the
-shadow DOM?*, 2024-05-15; DEVOGRAPHICS, *State of React* 2024 e 2025,
+MILLER, J., *Constructable Stylesheets*, web.dev, 08/02/2019; NIELSEN,
+J., *HTML Web Components*, 13/11/2023; COYIER, C., *Light-DOM-Only Web
+Components are Sweet*, 08/12/2023; FERDINANDI, C., *But what about the
+shadow DOM?*, 15/05/2024; DEVOGRAPHICS, *State of React* 2024 e 2025,
 *Component Libraries*, e *State of CSS* 2025, *Other Tools*, com a API
 GraphQL; os modelos `template-react-ts` e `template-solid-ts` do
 create-vite e `solidjs/templates`; api.npmjs.org; GitHub REST API,
@@ -980,20 +980,20 @@ repositórios da tabela da subseção, nos commits indicados.
 ## Histórico
 
 Veio de `docs/literatura.md` (índice até `ff620ad`), seções 4 e 8, em
-2026-10-10, como `docs/tecnologias-web.md`. Em 2026-10-16, ganhou o nome
+10/10/2026, como `docs/tecnologias-web.md`. Em 16/10/2026, ganhou o nome
 de agora, paralelo ao das outras plataformas, e a seção "Tecnologias por
 modelo de programação", que estava em `docs/plataformas.md`.
 
-Em 2026-10-19, passou à cadeia de quatro tecnologias do ADR 0013,
+Em 19/10/2026, passou à cadeia de quatro tecnologias do ADR 0013,
 reescrito nessa data: o Lit e o Angular com *signals* saíram da análise,
-por decisão do autor de 2026-10-18, e o Web Component com *signals* do
+por decisão do autor de 18/10/2026, e o Web Component com *signals* do
 `solid-js` entrou, nas sete interfaces do ADR 0002, em que o Formulário
 e os Dados ao Vivo passaram a Reserva de Passagem e Placar ao Vivo e o
 Quadro de tarefas saiu. A seção "Tecnologias por modelo de
 programação" ganhou a linha do Web Component com *signals* e trocou os
 quatro pares próximos pela cadeia, com a atribuição da diferença entre o
 Web Component e o React aos passos dela (decisão do autor de
-2026-10-19); a frase de que nenhum par punha o imperativo contra a
+19/10/2026); a frase de que nenhum par punha o imperativo contra a
 atualização granular deu lugar à de que o imperativo contra a
 re-renderização fica sem par direto. "O modelo de reatividade segundo a
 documentação oficial" ganhou a linha do Web Component com *signals* e
@@ -1001,20 +1001,20 @@ diz que o Lit saiu e que o ADR 0013 recusou o Lit com
 `@lit-labs/signals`. "Prós e contras de cada escolha do ADR 0013"
 ganhou a entrada do Web Component com *signals* e a do Angular com
 *signals*, e o Lit e o Angular passaram a fora da análise, com o que
-valia até 2026-10-18 datado. "Desvantagens a reconhecer no texto"
+valia até 18/10/2026 datado. "Desvantagens a reconhecer no texto"
 ganhou o item da cadeia sem par direto. O cabeçalho diz as versões do
 `package-lock.json` depois da saída do Lit e do Angular dos
 *workspaces*.
 
-Em 2026-10-22, a seção "Como Web Components sem biblioteca montam a
-tela" ganhou a subseção "Amostra de 2026-10-21", com os *widgets*
+Em 22/10/2026, a seção "Como Web Components sem biblioteca montam a
+tela" ganhou a subseção "Amostra de 21/10/2026", com os *widgets*
 empacotados, a separação entre as duas famílias e as contagens dessa
 data, e a conclusão passou a dizer que o *shadow DOM* é minoria no
 código de aplicação, e não em geral; entrou a seção "Onde ficam o
 estilo e o *layout*", da mesma pesquisa, que sustenta o ADR 0041. O
 cabeçalho passou a citar os ADRs 0037 e 0041.
 
-Em 2026-10-23, "Tecnologias por modelo de programação" e a entrada do
+Em 23/10/2026, "Tecnologias por modelo de programação" e a entrada do
 Web Component com *signals* em "Prós e contras de cada escolha do ADR
 0013" passaram a dizer que o primeiro passo da cadeia muda a ligação
 do estado com a tela e a orquestração, que no Web Component com
@@ -1022,8 +1022,8 @@ do estado com a tela e a orquestração, que no Web Component com
 `createElement` do Web Component (decisões do autor, ADR 0013); antes,
 diziam que o par mudava só a ligação.
 
-Em 2026-10-26, a nota passou a dizer a volta do Lit à análise, num ramo
-da cadeia, decidida em 2026-10-25 (ADR 0013): o cabeçalho, a versão do
+Em 26/10/2026, a nota passou a dizer a volta do Lit à análise, num ramo
+da cadeia, decidida em 25/10/2026 (ADR 0013): o cabeçalho, a versão do
 `package-lock.json`, a linha do Lit em "Tecnologias por modelo de
 programação" e em "O modelo de reatividade segundo a documentação
 oficial", o par Web Component × Lit e o Lit e o React como um modelo
@@ -1031,9 +1031,9 @@ com duas notações (ADR 0021), a entrada do Lit em "Prós e contras de
 cada escolha do ADR 0013" e o item 9 de "Desvantagens a reconhecer no
 texto", que dizia o imperativo contra a re-renderização sem par direto.
 
-Em 2026-11-10, a nota passou às cinco interfaces do ADR 0002 de
-2026-11-09, sem a Busca com Sugestões e o Desenhador de Círculos: a
+Em 10/11/2026, a nota passou às cinco interfaces do ADR 0002 de
+09/11/2026, sem a Busca com Sugestões e o Desenhador de Círculos: a
 abertura de "Prós e contras de cada escolha do ADR 0013" ganhou a data
-de 2026-10-19, o item 9 de "Desvantagens a reconhecer no texto" deixa a
+de 19/10/2026, o item 9 de "Desvantagens a reconhecer no texto" deixa a
 alteração por cópia na Planilha, e "No TCC", de "Onde ficam o estilo e
 o *layout*", diz que o `style` do menu sai com o Desenhador.

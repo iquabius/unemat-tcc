@@ -12,7 +12,7 @@ agentes de IA (o do autor fica congelado em `autorais/`), e o
 caminho de um agente não é o de um programador humano. Sem freio, ele
 escreve o que o modelo de linguagem acha provável, e não o que a
 tecnologia ensina; a comparação pelas DCs mediria então o agente, e não
-a notação. Em 2026-11-10, o autor decidiu quatro camadas contra esse
+a notação. Em 10/11/2026, o autor decidiu quatro camadas contra esse
 viés:
 
 1. a viscosidade se mede na mesma mudança feita dos dois lados
@@ -164,7 +164,7 @@ Cada achado da lente é um cartão:
 ### <tecnologia>: <a construção, em poucas palavras>
 
 - Código: `<arquivo>:<linha>`, no commit <sha>
-- Fonte: <link>, nível <1 a 4>, lida em <AAAA-MM-DD>
+- Fonte: <link>, nível <1 a 4>, lida em <DD/MM/AAAA>
 - O que a fonte mostra: <a forma, numa frase>
 - O que o código faz: <a forma, numa frase>
 - Efeito na comparação: <o que muda se o código seguir a fonte: o
@@ -199,7 +199,7 @@ A lente roda sobre o código commitado e diz o sha; o código ainda na
 
 A lente é de um agente de IA, e não do especialista humano por
 tecnologia, uma das alternativas que a pauta da orientação listava
-contra o avaliador único (Nanz et al. 2013); em 2026-11-19, o autor
+contra o avaliador único (Nanz et al. 2013); em 19/11/2026, o autor
 deixou a limitação como está, sem revisão externa (tcc-y4q, nota da
 data). Ela não mitiga o avaliador único e vai à declaração de uso de
 IA, o Apêndice B (tcc-r05g). A única camada com

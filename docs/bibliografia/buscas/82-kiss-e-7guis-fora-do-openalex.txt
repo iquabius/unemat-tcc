@@ -1,4 +1,4 @@
-# Citantes de Kiss (2014) e do 7GUIs por fora do OpenAlex (tcc-lf9, 2026-10-09)
+# Citantes de Kiss (2014) e do 7GUIs por fora do OpenAlex (tcc-lf9, 09/10/2026)
 
 Kiss (2014) não tem DOI e não está no OpenAlex nem no Semantic Scholar; os citantes só se acham pelo texto completo de quem o cita.
 

@@ -1,4 +1,4 @@
-# Quarto ciclo (tcc-t81w, 2026-10-26), eixo 4: referências de Grolaux, Nguyen e Vanderdonckt (2026), no OpenAlex
+# Quarto ciclo (tcc-t81w, 26/10/2026), eixo 4: referências de Grolaux, Nguyen e Vanderdonckt (2026), no OpenAlex
 # Comando: python3 buscar_literatura.py referencias 10.1145/3807968.3810928 --n 100
 
 ## referências de Grolaux, Nguyen e Vanderdonckt (2026), no OpenAlex: 25

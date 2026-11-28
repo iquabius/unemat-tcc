@@ -2,22 +2,22 @@
 
 Referência. O bloco "Resumo" que o agente mostra toda vez que a conversa
 trata do delineamento, das rodadas da avaliação ou do tamanho do texto,
-com os quatro números (decisão do autor em 2026-10-24): o total de
+com os quatro números (decisão do autor em 24/10/2026): o total de
 páginas do PDF sem o anexo de código, as páginas só do texto da
 análise, as páginas do anexo com o código, se ele entrar, e o total
 com o anexo; e, quando houver, uma linha com o que fica fora da conta,
-que em 2026-11-10 não tem nada. O bloco
+que em 10/11/2026 não tem nada. O bloco
 "Resumo, detalhes" traz o que qualifica a análise e o anexo, o
 delineamento e as decisões em aberto, e sai só quando a mensagem do autor
 fala do delineamento, do entorno do núcleo ou das rodadas da avaliação,
-ou pede os detalhes (decisão do autor em 2026-11-04). A conta se refaz
+ou pede os detalhes (decisão do autor em 04/11/2026). A conta se refaz
 quando o delineamento ou o texto muda. Os blocos abaixo vão para o chat
 pelo hook `bin/lembrete-do-chat.py`, na forma da seção "A forma do
 Resumo", quando a mensagem do autor fala do assunto; quando é o agente
 que traz o assunto, ele os lê aqui, pelo mesmo critério (decisão do
-autor em 2026-11-04).
+autor em 04/11/2026).
 
-**Resumo (2026-11-18):**
+**Resumo (18/11/2026):**
 - PDF sem anexo: ≈ 323 páginas
 - Análise: ≈ 240
 - Anexo de código: ≈ 12
@@ -40,10 +40,11 @@ autor em 2026-11-04).
 
 ## A forma do Resumo
 
-O hook lê a forma abaixo (decisão do autor em 2026-10-25, para o leitor
-correr os olhos pelos números em vez de ler um parágrafo):
+O hook lê a forma abaixo (decisão do autor em 25/10/2026, para o leitor
+correr os olhos pelos números em vez de ler um parágrafo; a data do
+Resumo no formato brasileiro, de 27/11/2026):
 
-- a linha `**Resumo (AAAA-MM-DD):**`, com a data da conta, e embaixo um
+- a linha `**Resumo (DD/MM/AAAA):**`, com a data da conta, e embaixo um
   item por linha, sempre nesta ordem: PDF sem anexo, análise, anexo de
   código, PDF com anexo e, por fim, quando houver, uma linha "Fora da
   conta" com o que uma decisão pendente pode somar, do menor ao maior
@@ -64,9 +65,9 @@ correr os olhos pelos números em vez de ler um parágrafo):
 - o item que não cabe em 72 colunas continua na linha seguinte, com
   recuo, e o hook o junta de volta numa linha só.
 
-A decisão pendente em 2026-11-10 é o tamanho dos passos da terceira
+A decisão pendente em 10/11/2026 é o tamanho dos passos da terceira
 rodada lado a lado, que fica sem número até a medição da tcc-k0jn; o
-entorno do núcleo, que ficava fora da conta, saiu em 2026-11-10 (ADR
+entorno do núcleo, que ficava fora da conta, saiu em 10/11/2026 (ADR
 0042). A regra vale para qualquer outra que as
 substitua, sem mexer nas outras linhas. O teste do
 hook confere, na nota, que os números do Resumo e do curto são os mesmos
@@ -76,27 +77,27 @@ e que os da linha "Fora da conta" estão no "Em aberto".
 
 - **PDF de hoje:** `pdfinfo texto/pdf/tcc.pdf` (a compilação da
   árvore; `readme.org`, "Gerar PDF com LatexMk"), com as páginas por
-  seção lidas no sumário (`pdftotext -layout -f 1 -l 12`). Em 2026-10-24
-  (PDF compilado em 2026-10-23): 53 páginas: pré-texto 8, introdução 6,
+  seção lidas no sumário (`pdftotext -layout -f 1 -l 12`). Em 24/10/2026
+  (PDF compilado em 23/10/2026): 53 páginas: pré-texto 8, introdução 6,
   capítulo 2 10, capítulo 3 15 (conteúdo antigo), conclusão 1,
   referências 9, apêndices 4. A conta anterior da mesma data trocava o
-  capítulo 2 pelo 3 e somava 54. Em 2026-10-27, depois do último corte
+  capítulo 2 pelo 3 e somava 54. Em 27/10/2026, depois do último corte
   da introdução (commits "Leva à fundamentação dois exemplos da
   problematização" e "Leva ao delineamento o detalhe do método e das
   limitações"), a introdução tem 2.222 palavras e ocupa as p. 9 a 14,
   cinco páginas e um terço, com a Figura 1 e as notas ao orientador; das
   ≈ 830 palavras a menos, duas frases foram para o capítulo 2, quase
   todo o resto para o delineamento do capítulo 3, e o PDF tem 54
-  páginas. Em 2026-11-04 e em 2026-11-18, a conta por seção está nas
-  seções "A conta de 2026-11-04" e "A conta de 2026-11-18". O
+  páginas. Em 04/11/2026 e em 18/11/2026, a conta por seção está nas
+  seções "A conta de 04/11/2026" e "A conta de 18/11/2026". O
   sumário dá a página impressa; a página física é a
   impressa + 2, e o pré-texto se conta pela física: pela impressa, a
   introdução começa na p. 8, e as 9 páginas do pré-texto parecem 7.
 - **Análise:** páginas por interface × interfaces, mais os pares da
   rodada estreita e a coluna de tecnologia a mais. A base é a estimativa
-  do autor no ADR 0013 (2026-10-18): com seis tecnologias, cada
+  do autor no ADR 0013 (18/10/2026): com seis tecnologias, cada
   interface passaria de 12 a 14 páginas; com quatro, ≈ 12, que cobrem as
-  três rodadas do ADR 0029 de 2026-10-23, com a terceira em dois pares
+  três rodadas do ADR 0029 de 23/10/2026, com a terceira em dois pares
   (a Reserva de Passagem e o Placar ao Vivo na forma do ecossistema).
   Uma coluna de tecnologia a mais ≈ 1 página por interface-rodada (a
   listagem enxuta e as células das DCs); um par interface-vertente a
@@ -105,7 +106,7 @@ e que os da linha "Fora da conta" estão no "Em aberto".
 - **Anexo de código:** a listagem inteira do módulo principal de cada
   implementação (`src/main.ts` ou `src/main.tsx`), sem os `import`, como
   Kiss (2014), a ≈ 40 linhas por página de listagem (medido em
-  2026-10-24: uma página de listagem tem 42 ou 43 linhas não vazias em
+  24/10/2026: uma página de listagem tem 42 ou 43 linhas não vazias em
   Kiss, p. 18 e 120-121, e de 42 a 51 no PDF deste trabalho, p. 30-39).
   O domínio (`dominio.ts` de cada interface, ADR 0010) e a página comum
   (`pagina.ts`, ADR 0043) ficam fora do número e entram como linha à
@@ -113,25 +114,25 @@ e que os da linha "Fora da conta" estão no "Em aberto".
   conta é o script da sessão sobre
   `find interfaces-graficas/<interface>/nucleo/<tecnologia>/src -name '*.ts*'`,
   sem os testes; a busca já deixa de fora o `entorno/`, a `reserva/` e o
-  `autorais/`. De 2026-10-25 a 2026-10-31, o caminho era
-  `<interface>/analisadas/<tecnologia>/`; até 2026-10-25,
+  `autorais/`. De 25/10/2026 a 31/10/2026, o caminho era
+  `<interface>/analisadas/<tecnologia>/`; até 25/10/2026,
   `implementacoes/<interface>/<tecnologia>/`, e a conta deixava de fora
   `implementacoes/fora-da-analise/`.
 - **Total projetado sem o anexo:** pré-texto 9 + introdução 4 +
   capítulo 2 28 + delineamento 14 + análise + conclusão ≈ 5 +
   referências ≈ 13 + glossário 4 + apêndices 6 = 83 + análise, desde
-  2026-11-18, com o capítulo 2 medido no PDF. De 2026-11-04 a
-  2026-11-17, a parte fixa era 72: pré-texto 9 + introdução 5 +
+  18/11/2026, com o capítulo 2 medido no PDF. De 04/11/2026 a
+  17/11/2026, a parte fixa era 72: pré-texto 9 + introdução 5 +
   delineamento 11 + capítulo 2 ≈ 21 (com os trabalhos relacionados e a
   demonstração da estrutura de pares) + conclusão ≈ 5 + referências ≈ 12
-  + glossário 4 + apêndices 5. De 2026-10-31 a 2026-11-03, a parte
+  + glossário 4 + apêndices 5. De 31/10/2026 a 03/11/2026, a parte
   fixa era 59: 56 mais
   as 3 da demonstração, com a introdução ≈ 5 e o delineamento ≈ 2 no
-  lugar da introdução ≈ 7 da conta de 2026-10-25, e sem o glossário.
+  lugar da introdução ≈ 7 da conta de 25/10/2026, e sem o glossário.
   **Com o anexo:** o total sem o anexo mais as páginas do anexo.
 
-O único número registrado pelo autor é o do ADR 0013 de 2026-10-18 (12
-páginas por interface), que a versão de 2026-11-06 do ADR não traz; as 40 linhas por página são medidas (Kiss e o PDF de hoje);
+O único número registrado pelo autor é o do ADR 0013 de 18/10/2026 (12
+páginas por interface), que a versão de 06/11/2026 do ADR não traz; as 40 linhas por página são medidas (Kiss e o PDF de hoje);
 as páginas de hoje por seção são lidas no sumário. Tudo o mais é do
 agente, sem fonte: as frações "≈ 1 página por coluna" e "≈ 3 por par",
 as páginas projetadas do pré-texto, da introdução, do capítulo 2, da
@@ -140,19 +141,19 @@ da segunda rodada, as ≈ 45 por saída do `git diff`, as ≈ 70 por passo
 da terceira e o tamanho do Lit. Quem refizer a conta troca os
 blocos e a data.
 
-## A conta de 2026-11-18: o capítulo 2 medido
+## A conta de 18/11/2026: o capítulo 2 medido
 
 Conclusão: com o capítulo 2 quase completo, a parte fixa sobe de 72
 para 83 páginas, e o PDF, de ≈ 312 para ≈ 323 sem o anexo e de ≈ 324
 para ≈ 335 com ele. O capítulo 2 ocupa 28 páginas, e não as ≈ 21 da
-projeção de 2026-11-04 (+7); o delineamento cresceu de 11 para 14
+projeção de 04/11/2026 (+7); o delineamento cresceu de 11 para 14
 (+3), as referências de 10 para 13 e os apêndices de 5 para 6, e a
 introdução encolheu de 5 para 4. A análise e o anexo ficam na conta
-de 2026-11-10: nenhum módulo principal nem domínio entrou na conta
+de 10/11/2026: nenhum módulo principal nem domínio entrou na conta
 nova, e a forma das listagens lado a lado segue à espera da tcc-k0jn.
 
 As páginas de hoje vêm de `texto/pdf/tcc.pdf`, de 79 páginas, compilado
-em 2026-11-18 com o texto não aprovado da árvore em `intro.org`, antes
+em 18/11/2026 com o texto não aprovado da árvore em `intro.org`, antes
 de uma edição de poucas linhas no mesmo arquivo, e lidas no sumário,
 pela página impressa, menos o pré-texto, contado pela física.
 
@@ -162,13 +163,13 @@ pela página impressa, menos o pré-texto, contado pela física.
 | Introdução | 4 | 4 | medido, p. 8 a 11 |
 | Capítulo 2 | 28 | 28 | medido, p. 12 a 39; as DCs e os trabalhos relacionados, ≈ 2 páginas juntos |
 | Delineamento, seção 3.1 | 14 | 14 | medido, p. 40 a 53 |
-| Análise | 0 | ≈ 240 | a conta de 2026-11-10 |
-| Conclusão | 1 | ≈ 5 | projeção de 2026-10-25; hoje com 107 palavras |
-| Referências | 13 | ≈ 13 | medido, p. 55 a 67; a projeção de 2026-10-25 (≈ 12) ficou abaixo |
+| Análise | 0 | ≈ 240 | a conta de 10/11/2026 |
+| Conclusão | 1 | ≈ 5 | projeção de 25/10/2026; hoje com 107 palavras |
+| Referências | 13 | ≈ 13 | medido, p. 55 a 67; a projeção de 25/10/2026 (≈ 12) ficou abaixo |
 | Glossário | 4 | 4 | medido, p. 68 a 71 |
 | Apêndices | 6 | 6 | medido, p. 72 a 77 |
 | **PDF sem anexo** | **79** | **≈ 323** | 83 + análise |
-| Anexo de código | 0 | ≈ 12 | a conta de 2026-11-10 |
+| Anexo de código | 0 | ≈ 12 | a conta de 10/11/2026 |
 | **PDF com anexo** | **79** | **≈ 335** | |
 
 O capítulo 2 fica no número medido até a próxima conta, com a seção
@@ -177,28 +178,28 @@ as dimensões estão no delineamento (3.1.7); as referências ficam em
 13, sem as entradas que a análise ainda vai citar (suposições do
 agente).
 
-## A conta de 2026-11-10: as cinco interfaces
+## A conta de 10/11/2026: as cinco interfaces
 
-Conclusão: com as cinco interfaces do ADR 0002 de 2026-11-09 e as
-rodadas do ADR 0029 de 2026-11-10, a análise cai de ≈ 325 para ≈ 240
+Conclusão: com as cinco interfaces do ADR 0002 de 09/11/2026 e as
+rodadas do ADR 0029 de 10/11/2026, a análise cai de ≈ 325 para ≈ 240
 páginas, o PDF sem anexo, de ≈ 397 para ≈ 312, o anexo, de ≈ 20 para
 ≈ 12, e o PDF com anexo, de ≈ 417 para ≈ 324. O entorno, que caíra de
-+14 para +9 com o Cycle.js em duas interfaces, saiu em 2026-11-10 (ADR
++14 para +9 com o Cycle.js em duas interfaces, saiu em 10/11/2026 (ADR
 0042), e com ele o primeiro item do corte. A parte
-fixa (72) fica como está. As notas de 2026-11-09 da tarefa tcc-kbtu
+fixa (72) fica como está. As notas de 09/11/2026 da tarefa tcc-kbtu
 davam ≈ 236, ≈ 308, ≈ 13 e ≈ 321, somando à conta da troca as
 estimativas de cada funcionalidade nova; esta conta aplica as frações
-de 2026-11-08 a cada parcela, e as mudanças novas da segunda rodada
+de 08/11/2026 a cada parcela, e as mudanças novas da segunda rodada
 contam ≈ 45 linhas por versão, como as outras.
 
-A conta só aplica as frações da conta de 2026-11-08, todas do agente,
+A conta só aplica as frações da conta de 08/11/2026, todas do agente,
 sem fonte, e não mede nada novo: não há código das exigências que
-passaram em 2026-11-09 nem no RxJS e no Effect. As linhas são as
-recontadas em 2026-11-10 no `src/main.ts*` de cada tecnologia, não
+passaram em 09/11/2026 nem no RxJS e no Effect. As linhas são as
+recontadas em 10/11/2026 no `src/main.ts*` de cada tecnologia, não
 vazias e sem `import`, inclusive o de várias linhas, com os
-comentários, como em 2026-10-31, nas cinco interfaces: Web Component
+comentários, como em 31/10/2026, nas cinco interfaces: Web Component
 507 e React 409, soma 916; Lit 474; Solid 344. O domínio das
-cinco tem 498 linhas não vazias (as 785 de 2026-10-31 menos as 145 da
+cinco tem 498 linhas não vazias (as 785 de 31/10/2026 menos as 145 da
 Busca e as 142 do Desenhador), e o Contador não tem domínio.
 
 | Parte do núcleo | Código no corpo | Prosa | Total |
@@ -219,7 +220,7 @@ PDF sem o anexo = 72 + análise; PDF com o anexo = PDF sem o anexo +
 
 O que cada item do corte do ADR 0029 tira da conta inteira, um de cada
 vez, pelas mesmas frações (estimativa do agente). O Login na terceira
-rodada saiu do corte em 2026-11-10:
+rodada saiu do corte em 10/11/2026:
 
 | Corte | Páginas |
 |---|---|
@@ -230,7 +231,7 @@ rodada saiu do corte em 2026-11-10:
 | 5. o bolão | ≈ −5, as quatro versões; a prosa, por interface, fica |
 | 6. o "lembrar meu nome" | ≈ −5, as quatro versões; a prosa, por interface, fica, e as quatro saídas da quarentena sobre o código da primeira ficam, iguais às da segunda (ADR 0050) |
 
-## A conta de 2026-11-08: as saídas da viscosidade
+## A conta de 08/11/2026: as saídas da viscosidade
 
 Conclusão: com as 30 saídas do `git diff` da viscosidade que o ADR 0050
 acrescenta e o ADR 0017 põe no corpo, 12 na segunda rodada e 18 na
@@ -238,28 +239,28 @@ terceira, a análise vai de ≈ 284 a ≈ 291 para ≈ 325 páginas, o PDF sem
 anexo, de ≈ 356 a ≈ 363 para ≈ 397, e o PDF com anexo, de ≈ 376 a
 ≈ 383 para ≈ 417. O intervalo some porque o Solid da primeira rodada
 entra em listagem, lado a lado com as outras três (ADR 0017), no valor
-de cima da conta de 2026-11-06. A parte fixa (72), o anexo (≈ 20) e o
+de cima da conta de 06/11/2026. A parte fixa (72), o anexo (≈ 20) e o
 entorno (+14) ficam como estão.
 
 As saídas contam ≈ 45 linhas cada, como as da segunda rodada (decisão
-do autor em 2026-11-08), e não somam prosa: a conta supõe que a
+do autor em 08/11/2026), e não somam prosa: a conta supõe que a
 viscosidade se lê nas 14 DCs que a prosa de cada rodada já conta
 (suposição do agente, sem fonte). As linhas dos módulos são as
-recontadas em 2026-11-04, porque nenhum módulo principal nem domínio
+recontadas em 04/11/2026, porque nenhum módulo principal nem domínio
 mudou desde então (`git log --since=2026-11-04 -- interfaces-graficas`
 só traz mudanças no OpenSpec arquivado e nas instruções dos agentes).
 
 Os passos da terceira rodada saem com as duas listagens lado a lado
-(ADR 0017, decisão do autor em 2026-11-08), e não pela saída do `git
+(ADR 0017, decisão do autor em 08/11/2026), e não pela saída do `git
 diff`; a linha da terceira rodada ainda conta as ≈ 70 linhas por passo
-da conta de 2026-10-31, sem número novo até a tarefa tcc-k0jn medir no
+da conta de 31/10/2026, sem número novo até a tarefa tcc-k0jn medir no
 PDF a largura das colunas e os pares.
 
 | Parte do núcleo | Código no corpo | Prosa | Total |
 |---|---|---|---|
-| 1.ª rodada, sete interfaces em quatro tecnologias | Web Component e React, 1.488 linhas ≈ 37; Lit, 790 ≈ 20; Solid, 626 ≈ 16; soma ≈ 73 | ≈ 42, como em 2026-11-06 | ≈ 115 |
-| 2.ª rodada, 13 mudanças em quatro tecnologias, 52 versões, e as três últimas também sobre o código da primeira, 12 versões | ≈ 45 linhas do `git diff` por versão: as 52 ≈ 59, as 12 ≈ 14; soma ≈ 73 | ≈ 35, como em 2026-11-06 | ≈ 108 |
-| 3.ª rodada, oito leituras em três interfaces, 24 no total, e a mudança em cada uma das 18 colunas novas | as 24 ≈ 45, como em 2026-11-06, à espera da tcc-k0jn; as 18 saídas da mudança, ≈ 45 linhas cada, ≈ 20; soma ≈ 65 | ≈ 37, como em 2026-11-06 | ≈ 102 |
+| 1.ª rodada, sete interfaces em quatro tecnologias | Web Component e React, 1.488 linhas ≈ 37; Lit, 790 ≈ 20; Solid, 626 ≈ 16; soma ≈ 73 | ≈ 42, como em 06/11/2026 | ≈ 115 |
+| 2.ª rodada, 13 mudanças em quatro tecnologias, 52 versões, e as três últimas também sobre o código da primeira, 12 versões | ≈ 45 linhas do `git diff` por versão: as 52 ≈ 59, as 12 ≈ 14; soma ≈ 73 | ≈ 35, como em 06/11/2026 | ≈ 108 |
+| 3.ª rodada, oito leituras em três interfaces, 24 no total, e a mudança em cada uma das 18 colunas novas | as 24 ≈ 45, como em 06/11/2026, à espera da tcc-k0jn; as 18 saídas da mudança, ≈ 45 linhas cada, ≈ 20; soma ≈ 65 | ≈ 37, como em 06/11/2026 | ≈ 102 |
 | Análise do núcleo | | | ≈ 325 |
 
 | Entorno | Código | Prosa | Total |
@@ -289,18 +290,18 @@ feita em cada coluna nova, com a coluna (ADR 0050):
 | 7. o "lembrar meu nome" | ≈ −5, as quatro versões; a prosa, por interface, fica, e as quatro saídas da quarentena sobre o código da primeira ficam, iguais às da segunda (ADR 0050) |
 | 8. o Login na terceira rodada | ≈ −34, com as seis saídas da mudança nas colunas novas |
 
-## A conta de 2026-11-06: o núcleo de nove células
+## A conta de 06/11/2026: o núcleo de nove células
 
-Conclusão: com o núcleo dos ADRs 0013, 0029 e 0042 de 2026-11-06, a
+Conclusão: com o núcleo dos ADRs 0013, 0029 e 0042 de 06/11/2026, a
 análise vai de ≈ 163 para ≈ 284 a ≈ 291 páginas, o PDF sem anexo, de
 ≈ 235 para ≈ 356 a ≈ 363, e o PDF com anexo, de ≈ 255 para ≈ 376 a
 ≈ 383, porque o Lit e o Solid sobem ao núcleo e entram nas três rodadas.
 O entorno cai de +71 a +78 para +14, só o Cycle.js. A parte fixa (72) e
 o anexo (≈ 20) ficam como estão.
 
-A conta só aplica ao desenho novo as frações da conta de 2026-10-31,
+A conta só aplica ao desenho novo as frações da conta de 31/10/2026,
 todas do agente, sem fonte, e não mede nada novo: não há código no RxJS
-nem no Effect. As linhas são as recontadas em 2026-11-04, porque nenhum
+nem no Effect. As linhas são as recontadas em 04/11/2026, porque nenhum
 módulo principal nem domínio mudou desde então (`git log --since=2026-11-04
 -- interfaces-graficas` só traz uma mudança no OpenSpec arquivado).
 
@@ -308,11 +309,11 @@ módulo principal nem domínio mudou desde então (`git log --since=2026-11-04
 |---|---|---|---|
 | 1.ª rodada, sete interfaces em quatro tecnologias | Web Component e React, 1.488 linhas ≈ 37; Lit, 790 ≈ 20; Solid, 626, na saída do `git diff` contra o React ≈ 9 ou em listagem ≈ 16; soma ≈ 66 a 73 | ≈ 4 por interface no Web Component e no React ≈ 28; ≈ 1 por interface no Lit e no Solid ≈ 14; soma ≈ 42 | ≈ 108 a 115 |
 | 2.ª rodada, 13 mudanças em quatro tecnologias, 52 commits | ≈ 45 linhas do `git diff` por commit ≈ 59 | ≈ 3 por interface no Web Component e no React ≈ 21; ≈ 1 por interface no Lit e no Solid ≈ 14; soma ≈ 35 | ≈ 94 |
-| 3.ª rodada, oito leituras em três interfaces, 24 no total | as 21 fora do Effect, ≈ 70 linhas cada, ≈ 37; as 3 do Effect, como as do Effection em 2026-10-31, ≈ 8; soma ≈ 45 | as 21, ≈ 1,5 cada, ≈ 31; as 3 do Effect ≈ 6; soma ≈ 37 | ≈ 82 |
+| 3.ª rodada, oito leituras em três interfaces, 24 no total | as 21 fora do Effect, ≈ 70 linhas cada, ≈ 37; as 3 do Effect, como as do Effection em 31/10/2026, ≈ 8; soma ≈ 45 | as 21, ≈ 1,5 cada, ≈ 31; as 3 do Effect ≈ 6; soma ≈ 37 | ≈ 82 |
 | Análise do núcleo | | | ≈ 284 a 291 |
 
 A prosa dá ≈ 16 páginas por interface nas três rodadas, contra as 12 do
-ADR 0013 de 2026-10-18, que eram para quatro tecnologias sem as oito
+ADR 0013 de 18/10/2026, que eram para quatro tecnologias sem as oito
 leituras. O intervalo vem só do Solid na primeira rodada, porque o ADR
 0017 ainda fala da listagem inteira do Web Component e do React, sem
 dizer a forma das outras duas.
@@ -326,7 +327,7 @@ PDF sem o anexo = 72 + análise; PDF com o anexo = PDF sem o anexo + 20.
 O que cada item do corte do ADR 0029 tira da conta inteira, um de cada
 vez, pelas mesmas frações (estimativa do agente). A leitura do React com
 `useReducer` contra o Solid com mensagem e o Solid com mensagem, ≈ 10
-páginas cada um, saíram do corte em 2026-11-07:
+páginas cada um, saíram do corte em 07/11/2026:
 
 | Corte | Páginas |
 |---|---|
@@ -339,18 +340,18 @@ páginas cada um, saíram do corte em 2026-11-07:
 | 7. o "lembrar meu nome" | ≈ −5, os quatro commits; a prosa, por interface, fica |
 | 8. o Login na terceira rodada | ≈ −27 |
 
-## A conta de 2026-11-04: o delineamento e o glossário
+## A conta de 04/11/2026: o delineamento e o glossário
 
 Conclusão: o PDF sobe de ≈ 222 para ≈ 235 páginas sem o anexo e de
 ≈ 242 para ≈ 255 com ele, porque o delineamento ocupa 11 páginas e não
-as ≈ 2 da conta de 2026-10-31 (+9), e o glossário pós-textual (ADR
+as ≈ 2 da conta de 31/10/2026 (+9), e o glossário pós-textual (ADR
 0047), que ela não tinha, ocupa 4. A análise, o anexo e o entorno ficam
-como estão: as linhas recontadas em 2026-11-04 dos módulos principais,
-do domínio e da página comum são as mesmas de 2026-10-31, e as
+como estão: as linhas recontadas em 04/11/2026 dos módulos principais,
+do domínio e da página comum são as mesmas de 31/10/2026, e as
 estimativas por mudança, por passo e de prosa não se refizeram.
 
 As páginas de hoje vêm de `pdf/build/arvore/tcc.pdf`, de 56 páginas,
-compilado em 2026-11-04 com o texto não aprovado da árvore, antes de
+compilado em 04/11/2026 com o texto não aprovado da árvore, antes de
 edições de poucas linhas, sem commit, em `intro.tex`, `modelos.tex` e
 `glossario.tex`.
 
@@ -358,18 +359,18 @@ edições de poucas linhas, sem commit, em `intro.tex`, `modelos.tex` e
 |---|---|---|---|
 | Pré-texto | 9 | 9 | medido |
 | Introdução | 5 | 5 | medido |
-| Capítulo 2 | 11 | ≈ 21 | ≈ 18 + 3 da conta de 2026-10-31; a Fase 3 ainda escreve |
+| Capítulo 2 | 11 | ≈ 21 | ≈ 18 + 3 da conta de 31/10/2026; a Fase 3 ainda escreve |
 | Delineamento, seção 3.1 | 11 | 11 | medido |
-| Análise | 0 | ≈ 163 | a conta de 2026-10-31 |
-| Conclusão | 1 | ≈ 5 | projeção de 2026-10-25; hoje com 66 palavras |
-| Referências | 10 | ≈ 12 | projeção de 2026-10-25 |
+| Análise | 0 | ≈ 163 | a conta de 31/10/2026 |
+| Conclusão | 1 | ≈ 5 | projeção de 25/10/2026; hoje com 66 palavras |
+| Referências | 10 | ≈ 12 | projeção de 25/10/2026 |
 | Glossário | 4 | 4 | medido |
 | Apêndices | 5 | 5 | medido |
 | **PDF sem anexo** | **56** | **≈ 235** | 72 + análise |
-| Anexo de código | 0 | ≈ 20 | a conta de 2026-10-31 |
+| Anexo de código | 0 | ≈ 20 | a conta de 31/10/2026 |
 | **PDF com anexo** | **56** | **≈ 255** | |
 
-As linhas conferidas com o critério da conta de 2026-10-31 (não vazias,
+As linhas conferidas com o critério da conta de 31/10/2026 (não vazias,
 sem `import`, inclusive o de várias linhas): Web Component 811, React
 677, Lit 790, Solid 626; o domínio tem 785 linhas não vazias e a página
 comum 26. O estilo tem 365, uma a mais que as 364 dessa conta, o que
@@ -377,26 +378,26 @@ não muda as ≈ 9 páginas dele.
 
 O delineamento e o glossário ficam nos números medidos até a próxima
 conta, e a conta supõe que a prosa da análise não repete o delineamento:
-a tabela de 2026-10-31 conta o código e a prosa por interface e por
+a tabela de 31/10/2026 conta o código e a prosa por interface e por
 rodada, sem página para ele (suposição do agente). O pré-texto de hoje
 tem a página "Assuntos", que sai na versão entregue, e não tem o resumo
 nem o *abstract*; a conta o mantém em 9.
 
-## A conta de 2026-10-31: o núcleo, o código no corpo e o entorno
+## A conta de 31/10/2026: o núcleo, o código no corpo e o entorno
 
 Conclusão: com o núcleo do Web Component e do React (ADR 0013), as três
 rodadas do ADR 0029 e o código no corpo (ADR 0017), o PDF fica em ≈ 222
 páginas sem o anexo e ≈ 242 com ele; o núcleo fica no tamanho da conta
-de 2026-10-29 (≈ 253 com o anexo), e o entorno (ADR 0042), com as
+de 29/10/2026 (≈ 253 com o anexo), e o entorno (ADR 0042), com as
 listagens no corpo, o Effection e o Cycle.js, soma de 71 a 78 páginas,
-perto da metade da análise do núcleo. A conta da manhã de 2026-10-31
+perto da metade da análise do núcleo. A conta da manhã de 31/10/2026
 dava de 91 a 107, com o Web Component com *signals*, que saiu do
 entorno no mesmo dia (ADR 0042) e fica na tabela abaixo, riscado da
 soma.
 
 As linhas são as não vazias e sem `import` do módulo principal
 (`src/main.ts` ou `src/main.tsx`), contadas por um script da sessão em
-2026-10-31, a 40 linhas por página. As frações por página de prosa, as
+31/10/2026, a 40 linhas por página. As frações por página de prosa, as
 linhas do `git diff` por mudança e por passo e o quanto o `git diff`
 encurta o Web Component com *signals* e o Solid são do agente, sem fonte.
 
@@ -408,11 +409,11 @@ encurta o Web Component com *signals* e o Solid são do agente, sem fonte.
 | Análise do núcleo | | | ≈ 163 |
 
 A prosa dá ≈ 10 páginas por interface nas três rodadas, perto das 12
-do ADR 0013 de 2026-10-18, que já contavam os trechos.
+do ADR 0013 de 18/10/2026, que já contavam os trechos.
 
 | Entorno, na ordem de corte | Código | Prosa | Total |
 |---|---|---|---|
-| ~~Web Component com *signals* (863 linhas), na saída do `git diff` contra o Web Component~~, fora desde 2026-10-31 | ≈ 13 a 22 | ≈ 7 | ≈ 20 a 29, fora da soma |
+| ~~Web Component com *signals* (863 linhas), na saída do `git diff` contra o Web Component~~, fora desde 31/10/2026 | ≈ 13 a 22 | ≈ 7 | ≈ 20 a 29, fora da soma |
 | Lit (790 linhas), listagem | ≈ 20 | ≈ 7 | ≈ 27 |
 | Web Component com Effection, três interfaces | ≈ 8 | ≈ 6 | ≈ 14 |
 | Solid (626 linhas), na saída do `git diff` contra o React | ≈ 9 a 16 | ≈ 7 | ≈ 16 a 23 |
@@ -428,9 +429,9 @@ núcleo, no React, passa de 80 colunas, mas 31% das do Web Component e
 24% das do React passam de 45, e por isso a listagem fica em largura total, abaixo
 da captura.
 
-## A conta de 2026-10-24 à noite: quatro vertentes, o anexo por variante e o Lit
+## A conta de 24/10/2026 à noite: quatro vertentes, o anexo por variante e o Lit
 
-Conclusão: com o delineamento das decisões do autor de 2026-10-24 à
+Conclusão: com o delineamento das decisões do autor de 24/10/2026 à
 noite (tcc-l7qe: três rodadas, a terceira em quatro vertentes irmãs
 sobre o código da segunda, nas três interfaces da terceira, 6 pares
 interface-vertente, 7 com o opcional), o PDF fica em ≈ 152 páginas sem o
@@ -440,7 +441,7 @@ variante. O anexo não muda a decisão do Lit: a diferença entre L2 e L3
 está na análise (+8 páginas) tanto quanto no anexo (+11). A tabela de
 totais está no fim da seção; antes, as contagens e as suposições.
 
-### As linhas de hoje (ramo principal `967d35f5`, 2026-10-24)
+### As linhas de hoje (ramo principal `967d35f5`, 24/10/2026)
 
 Linhas de `src/` por implementação, sem os testes, com a parte dos
 `import`, a da montagem da tela (o HTML num texto e o `createElement`
@@ -469,7 +470,7 @@ do JSX. As abreviaturas: WC, o Web Component; WCS, o Web Component com
 
 - As 28 implementações somam 3.674 linhas; os `import` são 382 (10,4%),
   a montagem 912 (24,8%), as linhas em branco 315 e os comentários 241.
-  Sem os `import`: 3.292 linhas. A conta de 2026-10-24 de manhã (3.315
+  Sem os `import`: 3.292 linhas. A conta de 24/10/2026 de manhã (3.315
   linhas, 357 de `import`) era sobre 26 implementações, sem a Planilha e
   o Desenhador de Círculos no Web Component com *signals*.
 - A montagem do Web Component e a do Web Component com *signals* são as
@@ -514,7 +515,7 @@ encurtar as listagens" diz o custo); as outras só a listagem.
 
 O anexo leva só a primeira rodada, a versão de cada implementação
 antes de qualquer mudança da segunda rodada; as linhas das quatro
-tecnologias de antes do Lit foram contadas no ramo principal de 2026-10-24
+tecnologias de antes do Lit foram contadas no ramo principal de 24/10/2026
 (`967d35f5`, a mesclagem do Desenhador de Círculos no Web Component com *signals*),
 e as do Lit são estimadas (nenhuma mudança da segunda rodada
 foi implementada: `interfaces-graficas/openspec/changes/archive/` não tem
@@ -524,9 +525,9 @@ do Lit e com 11 mudanças, sem o bolão e o "lembrar meu nome") e as
 refatorações da terceira (24 a 28; 30 a 35 com o Lit) aparecem no corpo
 como trechos da saída do `git diff`, já contados nas páginas da
 análise. As versões inteiras de cada rodada no anexo estão fora de
-cogitação (decisão do autor em 2026-10-25): a segunda rodada cresceria ≈ 30 linhas por
+cogitação (decisão do autor em 25/10/2026): a segunda rodada cresceria ≈ 30 linhas por
 mudança por implementação (suposição do agente pelos protótipos de
-2026-10-12 e 2026-10-13, `docs/metodo-da-avaliacao.md`, seção
+12/10/2026 e 13/10/2026, `docs/metodo-da-avaliacao.md`, seção
 "*Benchmark* de notação e requisitos da segunda rodada"), 44 commits × 30
 ≈ +1.320 linhas, as 28 versões dela ≈ 115 páginas; as 24 a 28 versões
 da terceira, cada uma do tamanho da segunda, ≈ 129 a 160; e o anexo
@@ -549,7 +550,7 @@ da primeira rodada.
   L0 96 + 82 − 17 ≈ 160; L2 108 + 95 − 19 ≈ 185; L3 116 + 106 − 21 ≈
   200. Kiss (2014) confirma a ordem: as listagens são ≈ 40% das páginas
   dos capítulos de análise, e 96 páginas de prosa a 60% dão 160. A
-  conta de 2026-10-24 de manhã dizia 110 a 120, somando só parte das
+  conta de 24/10/2026 de manhã dizia 110 a 120, somando só parte das
   listagens; está corrigida aqui.
 
 ### Totais, variante × Lit (6 pares; o 7.º soma 3 à análise e aos dois PDFs)
@@ -574,7 +575,7 @@ Web Component letra por letra.
 
 ## O padrão de Kiss (2014) para o código no texto
 
-Medido em 2026-10-24 em `acervo/kiss2014-oo-fp-gui.pdf` (129 páginas no PDF, 123
+Medido em 24/10/2026 em `acervo/kiss2014-oo-fp-gui.pdf` (129 páginas no PDF, 123
 numeradas). As 14 listagens dos sete casos em Java/JavaFX e
 Scala/ScalaFX vão no corpo do capítulo 3 (p. 11-57), uma a duas páginas
 cada, com a classe inteira, inclusive o `main`, o `launch` e o
@@ -594,7 +595,7 @@ custa ≈ 7 páginas com duas tecnologias.
 Aplicado a este trabalho: a classe principal de cada implementação sem
 os `import` e sem o domínio (ADR 0010) tem de 18 a 249 linhas por
 tecnologia; as 28 implementações da primeira rodada somam ≈ 3.300
-linhas (a conta de 2026-10-24 à noite, acima). No corpo, como Kiss, a
+linhas (a conta de 24/10/2026 à noite, acima). No corpo, como Kiss, a
 40 por página: ≈ 82 páginas só de listagens, mais a prosa; por isso o
 Resumo dá dois números para a análise, um com trechos por DC (ADR 0017:
 a listagem enxuta e o trecho com as linhas) e outro com as
@@ -605,8 +606,8 @@ Zimmerle et al. 2025; Grolaux et al. 2026) são artigos.
 
 ## Como encurtar as listagens sem perder a análise
 
-Medido em 2026-10-24, para a decisão do autor (tcc-ie1y); os números
-por variante estão na seção "A conta de 2026-10-24 à noite", e esta
+Medido em 24/10/2026, para a decisão do autor (tcc-ie1y); os números
+por variante estão na seção "A conta de 24/10/2026 à noite", e esta
 seção diz o que cada corte tira e custa:
 
 - **Sem os `import`**, como Kiss (2014): os `import` são 382 das 3.674
@@ -619,7 +620,7 @@ seção diz o que cada corte tira e custa:
   Component e no Web Component com *signals* (ADR 0013), e o JSX é o
   mesmo no Solid e no React, salvo o dialeto (ADR 0021); mostra-se uma
   vez, e a outra listagem diz "montagem igual à do Web Component,
-  l. N-M". Medido em 2026-10-24 à noite: a montagem é 14% do arquivo nos
+  l. N-M". Medido em 24/10/2026 à noite: a montagem é 14% do arquivo nos
   dois Web Components (146 linhas em cada) e de 37% a 40% no Solid e no
   React (313 e 307), das quais 89 e 83 carregam a ligação numa
   expressão; o que se esconde sem esconder a ligação são as 146 do Web
@@ -627,7 +628,7 @@ seção diz o que cada corte tira e custa:
   30% a 40% de cada arquivo, valia só para o JSX.
 - **Sem o domínio e o estilo**, que já ficam fora (ADRs 0010 e 0041).
 - **Ou extraindo, em vez de esconder** (alternativa do autor em
-  2026-10-24): as partes iguais entre tecnologias vizinhas saem para
+  24/10/2026): as partes iguais entre tecnologias vizinhas saem para
   módulos compartilhados por refatoração comum, sem esconder código,
   como o domínio já saiu (ADR 0010): o esqueleto em HTML e o
   `createElement` das partes repetidas num módulo de montagem comum ao
@@ -652,12 +653,12 @@ decidir; decidido, a variante escolhida fica sozinha na linha.
 
 ## Histórico
 
-Criada em 2026-10-24, na sessão de texto que projetou a quarta rodada
+Criada em 24/10/2026, na sessão de texto que projetou a quarta rodada
 (tcc-l7qe), a pedido do autor, para o chat mostrar sempre os três
 números. A regra de mostrar e o hook que a lembra estão na tarefa do
 hook (épico Ferramentas e processo).
 
-Refeita em 2026-10-24 à noite, numa sessão de ferramentas, com as
+Refeita em 24/10/2026 à noite, numa sessão de ferramentas, com as
 decisões do autor da mesma noite (três rodadas, a terceira em quatro
 vertentes; tcc-l7qe) e um quarto número, o PDF com o anexo, para a
 decisão do Lit (tcc-cp6c) e a do corte das listagens (tcc-ie1y): as
@@ -668,21 +669,21 @@ Lit; as páginas de hoje por seção lidas no sumário, corrigindo a
 distribuição anterior; e a análise com as listagens inteiras no corpo
 corrigida de 110 a 120 para ≈ 160.
 
-Em 2026-10-25, o autor tirou de cogitação o anexo com as versões
+Em 25/10/2026, o autor tirou de cogitação o anexo com as versões
 inteiras das três rodadas; a seção do código das rodadas 2 e 3 ficou
 só com a primeira rodada e o total descartado.
 
-Em 2026-10-25, o autor decidiu a forma do Resumo: um item por número,
+Em 25/10/2026, o autor decidiu a forma do Resumo: um item por número,
 em linhas, com as alternativas na linha do número e uma linha por
 decisão em aberto, no lugar do parágrafo corrido; o Lit sai da frase
 corrida para a linha "Em aberto", como decisão pendente, e o corte das
 listagens e o 7.º par ganham a sua; e o Resumo curto, de dois itens,
 para a skill `i-have-adhd`. O hook passou a imprimir os dois blocos em
-linhas. Os números são os da conta de 2026-10-24 à noite: as variantes
+linhas. Os números são os da conta de 24/10/2026 à noite: as variantes
 do PDF com anexo vêm da tabela de totais, o PDF sem anexo com as
 listagens no corpo da fórmula 56 + análise, e as diferenças das
 decisões em aberto, da mesma tabela.
-- 2026-10-25, à noite: os dois blocos passaram à conta com o Lit nas
+- 25/10/2026, à noite: os dois blocos passaram à conta com o Lit nas
   sete interfaces (L3) e com a variante (b) das listagens, decididos pelo
   autor nesse dia: PDF sem anexo ≈ 172, análise ≈ 116, anexo ≈ 97 e PDF
   com anexo ≈ 269, da tabela de totais, linha (b) L3. Saíram as linhas
@@ -696,7 +697,7 @@ decisões em aberto, da mesma tabela.
   do Lit. A seção "O código das rodadas 2 e 3 no anexo" dizia 11
   mudanças e 44 commits, a conta sem o bolão e o "lembrar meu nome",
   contra as 13 do ADR 0029; ficou dito.
-- 2026-10-29: a terceira rodada passou a só a vertente do ecossistema,
+- 29/10/2026: a terceira rodada passou a só a vertente do ecossistema,
   na Reserva de Passagem e no Placar ao Vivo, 2 pares e 10
   refatorações (ADR 0029, decisão do autor; tcc-wx05). Pela seção "As
   páginas da análise por delineamento", a base de 84 páginas já cobre a
@@ -707,27 +708,27 @@ decisões em aberto, da mesma tabela.
   do 7.º par, que foi com a máquina de estados aos trabalhos futuros.
   As diferenças do Lit fora do trio não mudam: a terceira rodada conta
   igual em L2 e em L3. A tabela de totais e a seção "As páginas da
-  análise por delineamento" ficam com a conta de 2026-10-24.
-- 2026-11-04: os dois blocos passaram à conta de 2026-11-04, com o
+  análise por delineamento" ficam com a conta de 24/10/2026.
+- 04/11/2026: os dois blocos passaram à conta de 04/11/2026, com o
   delineamento e o glossário medidos no PDF; a fórmula de "Como se
   conta" passou de 56 a 72 + análise. As seções anteriores ficam com a
   conta da data delas.
-- 2026-11-04, depois da conta: o autor deixou no Resumo os quatro números
+- 04/11/2026, depois da conta: o autor deixou no Resumo os quatro números
   e uma linha com o que fica fora da conta. O delineamento, as decisões
   em aberto e o que qualifica a análise e o anexo foram para o "Resumo,
   detalhes", que o hook traz só quando a mensagem fala deles, porque
   ocupavam mais da metade do bloco. Os números não mudaram.
-- 2026-11-06: os blocos passaram à conta de 2026-11-06, com o núcleo de
-  nove células; os números são os que o ADR 0013 de 2026-11-06 dava como
+- 06/11/2026: os blocos passaram à conta de 06/11/2026, com o núcleo de
+  nove células; os números são os que o ADR 0013 de 06/11/2026 dava como
   provisórios, agora com a conta escrita. As seções anteriores ficam com
   a conta da data delas.
-- 2026-11-08: os blocos passaram à conta de 2026-11-08, com as 30
+- 08/11/2026: os blocos passaram à conta de 08/11/2026, com as 30
   saídas da viscosidade do ADR 0050 e o Solid da primeira rodada em
   listagem (ADR 0017), decididos pelo autor nesse dia; saiu a linha "Em
   aberto" do Solid, e entrou a dos passos da terceira rodada lado a
   lado, sem número. As seções anteriores ficam com a conta da data
   delas.
-- 2026-11-18: os blocos passaram à conta de 2026-11-18, com o capítulo
+- 18/11/2026: os blocos passaram à conta de 18/11/2026, com o capítulo
   2 quase completo e medido no PDF; a fórmula de "Como se conta"
   passou de 72 a 83 + análise. A análise e o anexo não mudaram, e as
   seções anteriores ficam com a conta da data delas.

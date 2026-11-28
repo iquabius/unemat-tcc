@@ -1,6 +1,6 @@
 # 0030. A especificação no OpenSpec, com delta só entre rodadas
 
-2026-10-16. A análise da segunda rodada mede o custo de uma mesma
+16/10/2026. A análise da segunda rodada mede o custo de uma mesma
 mudança em todas as tecnologias, como o teste de viscosidade de Green e
 Petre (1996, p. 162), e precisa de cada mudança escrita antes de
 implementar. A especificação de cada interface era um `README.org` em
@@ -16,7 +16,7 @@ Critérios:
 
 A especificação fica no OpenSpec, com delta só entre rodadas:
 `interfaces-graficas/openspec/specs/<interface>/spec.md`, no OpenSpec
-1.14.1 (npm, 2026-10-05), com os requisitos e os cenários em português
+1.14.1 (npm, 05/10/2026), com os requisitos e os cenários em português
 e os cabeçalhos que o CLI lê em inglês. A mudança entre rodadas entra
 como *delta spec*, arquivado no commit que muda o teste de
 conformidade, e o delta arquivado é o que o texto cita como a mudança
@@ -27,7 +27,7 @@ código. O formato, os passos e o CLI estão no
 `interfaces-graficas/AGENTS.md`, seção "Especificação: OpenSpec".
 
 Em vez de: toda mudança num *delta spec*, inclusive as da primeira
-rodada (decisão de 2026-10-12); guarda a história de cada regra, mas
+rodada (decisão de 12/10/2026); guarda a história de cada regra, mas
 corrigir a redação de um cenário pedia três commits (falha o terceiro
 critério).
 Em vez de: o `README.org` em prosa, com uma seção por mudança; dispensa
@@ -49,5 +49,5 @@ no mesmo commit; a mudança dentro de uma rodada fica só no `git log` do
 último commit de tecnologia, as implementações ainda não mudadas falham
 no teste de conformidade.
 
-Fontes: openspec.dev/docs/schemas/spec-driven (2026-10-11 e
-2026-10-12); o CLI 1.14.1 testado em 2026-10-12; tarefa tcc-wlx.
+Fontes: openspec.dev/docs/schemas/spec-driven (11/10/2026 e
+12/10/2026); o CLI 1.14.1 testado em 12/10/2026; tarefa tcc-wlx.

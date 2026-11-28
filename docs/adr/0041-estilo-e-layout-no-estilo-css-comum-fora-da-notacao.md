@@ -1,6 +1,6 @@
 # 0041. O estilo e o layout no estilo.css comum, fora da notação
 
-2026-10-25. A análise lê a notação de cada tecnologia, e na web a
+25/10/2026. A análise lê a notação de cada tecnologia, e na web a
 aparência se escreve à parte, em CSS, com idiomas próprios em cada
 ecossistema: no React, os respondentes já usaram em média três ou mais
 (State of React 2025, amostra autosselecionada). Sem uma fronteira, a
@@ -22,14 +22,14 @@ ficam no arquivo da interface, que a tela cita por classes, em *light
 DOM*; o valor que depende do estado, como a posição do menu do Desenhador
 de Círculos, entra na notação, pelo `style` do JSX, do *template* do Lit ou
 do elemento. É a fronteira que o react.dev, a documentação do Solid e
-os Web Components sem biblioteca lidos em 2026-10-21 indicam, e Kiss
+os Web Components sem biblioteca lidos em 21/10/2026 indicam, e Kiss
 deixou o FXML de fora pelo mesmo motivo: "using yet another language or
 tool would take away the focus from the main comparison" (2014, p. 16).
 As capturas conferem a fronteira: uma imagem por tecnologia e cena,
 gerada pelo Playwright e versionada com o código, idêntica nas cinco
 tecnologias (o procedimento está no `interfaces-graficas/AGENTS.md`,
 "Conferir as capturas a cada alteração"). Decisões do autor em
-2026-09-26 (as capturas), 2026-10-22 e, no Lit, 2026-10-25 (tcc-cp6c).
+26/09/2026 (as capturas), 22/10/2026 e, no Lit, 25/10/2026 (tcc-cp6c).
 
 Em vez de: o idioma de cada ecossistema, Tailwind ou CSS Modules no
 React e no Solid e `<style>` no *shadow root* do Web Component; mais
@@ -60,7 +60,7 @@ contra o *shadow DOM* que ele usa por padrão; a separação,
 que o JavaFX de Kiss não usa (o layout em código, Kiss 2014, p. 16-17),
 pede uma frase no método; as capturas são imagens binárias no
 repositório, e o *canvas* do Desenhador de Círculos entra nelas só como pixels
-(iguais nas cinco em 2026-10-25).
+(iguais nas cinco em 25/10/2026).
 
 Fontes: `tmp/pesquisas/2026-10-21-montagem-e-estilo/` (fora do git), com
 as páginas lidas e a amostra; commits `951411f` (as primeiras capturas)

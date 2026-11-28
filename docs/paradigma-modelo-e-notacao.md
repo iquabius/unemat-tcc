@@ -2,7 +2,7 @@
 
 Fontes. Diz o que cada termo nomeia no TCC, de que fonte vem, com que
 vizinhos se explica e que tensões o texto ainda precisa enfrentar. A
-decisão está no ADR 0021 (de 2026-10-08, reescrito em 2026-10-31) e os
+decisão está no ADR 0021 (de 08/10/2026, reescrito em 31/10/2026) e os
 verbetes no `GLOSSARY.md`; aqui ficam as definições com a página, as
 distinções e os trechos.
 
@@ -32,8 +32,8 @@ Yi (2025, `lee2025`), para o componente do React que reexecuta (seção
 exemplos; a nota deles é `docs/trabalhos-relacionados-e-lacuna.md`.
 
 Estado das fontes. Todas as páginas citadas aqui foram conferidas no PDF
-em 2026-10-08 (relatórios em `tmp/pesquisas/2026-10-08-buscas/conferencia-*.md`,
-fora do git) ou em 2026-10-03 (seção "Trechos das fontes"), salvo as
+em 08/10/2026 (relatórios em `tmp/pesquisas/2026-10-08-buscas/conferencia-*.md`,
+fora do git) ou em 03/10/2026 (seção "Trechos das fontes"), salvo as
 marcadas **cópia**, **sem PDF** ou **leitura nossa** (legenda em
 `docs/README.md`). Conferir nas versões publicadas as páginas das cópias
 é a tarefa tcc-wg7.
@@ -133,8 +133,8 @@ mensagem e a acumulação; a linha da acumulação chega aos combinadores
 (o React com
 derivados no RxJS); e o Web Component com Effect fica na ponta da fileira
 sequencial, a um passo do Web Component. O Cycle.js, que seria o
-entorno do núcleo, foi aos trabalhos futuros em 2026-11-10 (ADR 0042).
-Até 2026-10-18,
+entorno do núcleo, foi aos trabalhos futuros em 10/11/2026 (ADR 0042).
+Até 18/10/2026,
 os pares eram quatro, Web Component × Lit, React × Solid, React × Lit e
 Solid × Angular com *signals*, com o Lit e o Angular em três interfaces
 cada.
@@ -158,7 +158,7 @@ a do Lit e do React e a do Solid; a terceira acrescenta as seis dos
 passos, no Login e no Placar ao Vivo (ADRs 0013 e 0029).
 
 O Solid e o React diferem também no dialeto do JSX (`className` e
-`class`) e em `&&` e `.map` contra `<Show>` e `<For>`. Até 2026-10-18, o modelo com duas
+`class`) e em `&&` e `.map` contra `<Show>` e `<For>`. Até 18/10/2026, o modelo com duas
 notações era o Solid e o Angular com *signals*, que variavam em três
 pontos: a montagem da tela, o modelo de componente (classe, decorador,
 injeção de dependências) e a API além do *signal* e do valor derivado.
@@ -166,12 +166,12 @@ O Lit e o React escrevem a mesma célula, o componente que reexecuta a
 cada alteração de estado, e variam na montagem da tela (o *template*
 `html` contra o JSX), no modelo de componente (a classe que estende
 `HTMLElement` contra a função) e na escrita da orquestração, que no Lit
-se escreve como no Web Component (decisão do autor em 2026-10-25, ADRs
+se escreve como no Web Component (decisão do autor em 25/10/2026, ADRs
 0013 e 0021). O Angular com *signals* vai aos trabalhos futuros (ADR
-0042), como o Android e o *desktop* desde 2026-10-17 (ADR 0001), e o
+0042), como o Android e o *desktop* desde 17/10/2026 (ADR 0001), e o
 Web Component com *signals* saiu da análise (ADR 0042), com o código
 em `fora/` até sair do repositório, por decisão do autor de
-2026-11-10. O que o Android e o *desktop* acrescentavam está em
+10/11/2026. O que o Android e o *desktop* acrescentavam está em
 `docs/plataformas/android.md` e `docs/plataformas/desktop.md`.
 
 O passo do Web Component ao Lit muda a propagação, de manual a
@@ -185,10 +185,10 @@ mudar a célula, e o que difere nele não se atribui ao modelo de
 programação (ADR 0013). A atribuição
 supõe que os passos se somam, o que falha quando um passo muda a leitura de outro,
 como a montagem em JSX pode mudar a leitura da propagação (ADR 0013).
-Até 2026-10-18, o par
+Até 18/10/2026, o par
 do imperativo era o Web Component × Lit, contra a re-renderização, em
 três das cinco interfaces de então, e o imperativo entrava sem par
-controlado contra a atualização granular; de 2026-10-19 a 2026-10-25, o
+controlado contra a atualização granular; de 19/10/2026 a 25/10/2026, o
 imperativo contra a re-renderização ficou sem par direto. O quadro do
 que o delineamento controla, isola e deixa sem controle está em
 `docs/delineamento.md`.
@@ -248,7 +248,7 @@ monta no mesmo JSX, com modelos de programação diferentes.
 
 ### Como as documentações se chamam
 
-Consultadas em 2026-10-08.
+Consultadas em 08/10/2026.
 
 - **React** (pt-br.react.dev, tradução oficial): "A biblioteca para web e
   interfaces de usuário nativas"; diz-se biblioteca porque "não prescreve"
@@ -293,10 +293,10 @@ correspondente no Android, e o mais perto
 são as *properties* e os *bindings* do JavaFX (tutorial da Oracle, Java
 8), em que a relação se declara uma vez e se mantém sozinha, mas a tela
 continua montada por objetos ou FXML. Tutoriais consultados em
-2026-10-08; o uso do Java e do Kotlin está em
+08/10/2026; o uso do Java e do Kotlin está em
 `docs/plataformas/android.md`. As correspondências servem só para
 apresentar os modelos de programação a quem vem do Java: as Views, o
-Compose, o Swing e o JavaFX ficaram fora da análise em 2026-10-17 (ADR
+Compose, o Swing e o JavaFX ficaram fora da análise em 17/10/2026 (ADR
 0001).
 
 ### Fora da academia, e pontes para a primeira menção
@@ -342,7 +342,7 @@ Para (c) há vários artigos revisados por pares recentes.
 
 ## A escada do capítulo 2: da PF e da POO aos modelos comparados
 
-Leitura nossa, de 2026-11-15, pelas decisões do autor sobre a ordem do
+Leitura nossa, de 15/11/2026, pelas decisões do autor sobre a ordem do
 capítulo 2 (`texto/modelos.org`). O capítulo não apresenta a PF nem a
 POO como paradigmas. Ele sobe por degraus, e cada degrau traz só o
 conceito que o seguinte usa. A PF e a POO entram onde um degrau as
@@ -366,7 +366,7 @@ As páginas da tabela são as que o texto ou as notas já citam, sem nova
 conferência para esta nota; a de Van Roy (2009, p. 26-27) para o estado
 vem de `docs/estado-eventos-e-complexidade.md`, e Abramov (2015) é um
 vídeo, citado no texto pelo minuto (15 min 44 s). O `sort` contra o
-`toSorted` é decisão de 2026-11-15 para a PR, ainda sem listagem nem
+`toSorted` é decisão de 15/11/2026 para a PR, ainda sem listagem nem
 frase. O registro das decisões está fora do git, nos dev logs
 `tmp/devlogs/2026-11-15-escada-do-capitulo-2.md` e
 `tmp/devlogs/2026-11-15-listagens-da-pf.md`.
@@ -384,7 +384,7 @@ Ficam aqui, para o caso de algum degrau vir a precisar deles:
   o define.
 - **Avaliação preguiçosa.** Para Hughes, a PF é poderosa porque traz
   "two new kinds of glue: higher-order functions and lazy evaluation";
-  o texto usa só a primeira. Conferido em 2026-11-15 na p. 15 do PDF
+  o texto usa só a primeira. Conferido em 15/11/2026 na p. 15 do PDF
   em `acervo/hughes1990-why-fp.pdf`, que é o memorando de Chalmers, e
   não o capítulo de 1990 do `refs.bib` (p. 17-42), onde a página ainda
   está por achar.
@@ -525,7 +525,7 @@ rótulo cai dos dois lados da classificação:
   conveniente é definir construções reativas.
 
 O mesmo vale para a aplicação: o TCC diz "aplicação interativa", e não
-"aplicação reativa" (decisão do autor de 2026-10-09). Para Salvaneschi et
+"aplicação reativa" (decisão do autor de 09/10/2026). Para Salvaneschi et
 al. (2017, p. 1125), as "reactive applications" respondem "continuously
 and interactively" a estímulos internos ou externos, com exemplos que
 incluem "user-interactive software, like GUIs and Web applications"; na
@@ -538,7 +538,7 @@ da PR no capítulo de programação.
 
 ## Aplicação interativa e aplicação reativa
 
-Revisão de 2026-10-10.
+Revisão de 10/10/2026.
 
 **Conclusão.** Não há consenso. A linhagem das linguagens síncronas, a
 PR e parte da IHC chamam de reativo o software de interface; o
@@ -568,7 +568,7 @@ Método: tarefa tcc-cfm. Quatro lotes de busca, um por comunidade
 (OpenAlex, Crossref, BDTD, SOL e *snowballing* das sementes), com os
 relatórios e os PDFs em `tmp/pesquisas/2026-10-10-revisao-interativo-reativo/`,
 fora do git. Só entram aqui os trechos conferidos no PDF pelo agente
-principal em 2026-10-10 (`conferencia.md` da mesma pasta); as 45 fontes
+principal em 10/10/2026 (`conferencia.md` da mesma pasta); as 45 fontes
 sem acesso estão em `sem-acesso.md`. "Cópia" marca a página da versão
 do autor ou do preprint, e não a publicada.
 
@@ -617,7 +617,7 @@ Arquitetura de sistemas:
 
 | Fonte | O que diz | A interface gráfica | Onde |
 |---|---|---|---|
-| Bonér et al. 2014, *Reactive Manifesto* 2.0 (literatura cinza) | "Responsive, Resilient, Elastic and Message Driven. We call these Reactive Systems."; no glossário, o "user" é "any consumer of a service, be that a human or another service" | não fala da tela | página e glossário, acesso em 2026-10-10 |
+| Bonér et al. 2014, *Reactive Manifesto* 2.0 (literatura cinza) | "Responsive, Resilient, Elastic and Message Driven. We call these Reactive Systems."; no glossário, o "user" é "any consumer of a service, be that a human or another service" | não fala da tela | página e glossário, acesso em 10/10/2026 |
 | Bonér et al. 2013, *Reactive Manifesto* 1.0 (literatura cinza) | "We call these Reactive Applications", com "highly interactive user experiences"; "Interactive" era um dos traços | a experiência do usuário entra como traço | PDF |
 | Myter, Scholliers e De Meuter 2019 (sem entrada) | "The term reactivity is popular in two areas of research: programming languages and distributed systems"; o desencontro das definições é um "mismatch" | a "mouse position" fica do lado da PR | *Programming* 3(3), 5:1-5:2 |
 | Lohstroh et al. 2020 (sem entrada) | Harel e Pnueli definem os reativos pela "ongoing interaction with their environments"; o Manifesto é "a revival of the concepts behind the Actor model"; a comunidade de PR cuida de "event-driven and interactive applications" | | LNCS, p. 1 e 20 da cópia |
@@ -642,7 +642,7 @@ Arquitetura de sistemas:
   Mandel e Pouzet (2005). Harel e Pnueli não a fazem: a dicotomia deles
   é transformacional × reativo, o sistema operacional é reativo, e o
   tempo real não é critério ("reactive systems can be required to respond
-  in real-time or not", p. 480; lido na digitalização em 2026-10-10). A
+  in real-time or not", p. 480; lido na digitalização em 10/10/2026). A
   distinção com "interativo" vem de Berry (1989). Mandel e Pouzet (2005,
   p. 82) também não a fazem: chamam as GUIs, os jogos e as simulações de
   "complex reactive systems" no resumo e de "complex interactive systems"
@@ -686,7 +686,7 @@ Arquitetura de sistemas:
   dois ficam no núcleo, e a tabela-síntese divide a coluna deles em duas
   subcolunas, Lit e React (ADR 0013).
 - **A fronteira entre a re-renderização e o granular se decide pela
-  releitura do derivado**, decisão do autor de 2026-11-07 (ADR 0049): o
+  releitura do derivado**, decisão do autor de 07/11/2026 (ADR 0049): o
   código em que se escreve o derivado roda de novo a cada renderização?
   É a pergunta de Lee, Ahn e Yi (2025, p. 289:38), em cuja Tabela 2
   "Re-read Spec." é *Yes* no React e *No* no Solid, aplicada ao
@@ -699,11 +699,11 @@ Arquitetura de sistemas:
   Schlegel (2025, p. 32) também não servem para a fronteira: os
   exemplos deles são o Angular, o Svelte e o Vue, e o critério, um
   pré-processador que gera a atualização a partir do código que monta a
-  tela. De 2026-10-20 a 2026-10-30, a fronteira se apoiava em Lee, Ahn e
+  tela. De 20/10/2026 a 30/10/2026, a fronteira se apoiava em Lee, Ahn e
   Yi, pelo que o ambiente de execução faz (decisão do autor), e de
-  2026-10-31 a 2026-11-07, na família de sinais escritos (ADR 0021).
+  31/10/2026 a 07/11/2026, na família de sinais escritos (ADR 0021).
 - **Por que o granular é o Solid, e não o Angular, mais usado**: o
-  autor decidiu em 2026-10-20 guardar Sperber e Schlegel (2025, p. 32)
+  autor decidiu em 20/10/2026 guardar Sperber e Schlegel (2025, p. 32)
   para a fundamentação ou a metodologia. Eles põem o Angular entre os
   "Modern OO toolkits" que, "instead of requiring the programmer to
   implement the update logic manually", têm um pré-processador que gera
@@ -720,7 +720,7 @@ Arquitetura de sistemas:
   trabalhos futuros (ADR 0042), e o Solid ocupa a coluna granular no
   núcleo (ADR 0013).
 - **O custo do pré-processador não tem alvo nas implementações do núcleo**,
-  decisão do autor de 2026-10-23. No Solid, hoje no núcleo (ADR 0013),
+  decisão do autor de 23/10/2026. No Solid, hoje no núcleo (ADR 0013),
   o compilador transforma o JSX, o código que monta a tela,
   e os *signals* do solid-js rodam sem tela e sem compilador: o código
   que altera o estado chama o *setter* da biblioteca, e não segue
@@ -734,7 +734,7 @@ Arquitetura de sistemas:
   esticaria a fonte do *toolkit* de interface para a biblioteca; e
   decidir depois da leitura por DC.
 - **O React aplica conceitos da PR, com partes imperativas**, decisão do
-  autor de 2026-11-05. Para Salvaneschi et al. (2014, p. 564), ele
+  autor de 05/11/2026. Para Salvaneschi et al. (2014, p. 564), ele
   implementa princípios da PR, e, para Lee, Ahn e Yi (2025, p. 289:24), toma
   conceitos da PFR e os implementa de outro modo. O código não escreve a
   dependência entre os valores, e essa é uma diferença dentro da PR, e não o
@@ -776,7 +776,7 @@ Monk 1981; Sorva 2013.
 
 ## Trechos das fontes
 
-Lidos em 2026-10-03, salvo os da última subseção.
+Lidos em 03/10/2026, salvo os da última subseção.
 
 Na época, as fontes separavam o paradigma ou modelo de computação, um
 conjunto de conceitos, da notação em que se escreve (Van Roy 2009; Green
@@ -855,44 +855,44 @@ Mernik et al. 2009 e Hudak 1996, página da cópia.
 | Mernik, Heering e Sloane 2005 (fora do `.bib`) | "In combination with an application library, any GPL can act as a DSL. The library's Application Programmers Interface (API) constitutes a domain-specific vocabulary" | p. 317 | API como vocabulário |
 | Mernik et al. 2005 | "most DSLs never get beyond the application library stage. These are sometimes called domain-specific embedded languages (DSELs)"; "component technologies such as COM and CORBA" | p. 318 | DSEL |
 | Mernik et al. 2005 | "Add user-friendly notation to an existing API or turn an API into a DSL" | p. 321, 323 | contra: a notação como acréscimo à API |
-| Mernik et al. 2005 | Tabela IX: "Preprocessor", "Compiler/application generator" e "Embedding: [...] Application libraries are the basic form of embedding" | p. 329 | JSX do React (*preprocessor*), do Solid (*compiler*), *signals* e *hooks* (*embedding*), classificação do autor do TCC; até 2026-10-18, também o *template* do Angular (*compiler*) |
+| Mernik et al. 2005 | Tabela IX: "Preprocessor", "Compiler/application generator" e "Embedding: [...] Application libraries are the basic form of embedding" | p. 329 | JSX do React (*preprocessor*), do Solid (*compiler*), *signals* e *hooks* (*embedding*), classificação do autor do TCC; até 18/10/2026, também o *template* do Angular (*compiler*) |
 | Mernik et al. 2005 | "syntax is far from optimal because most languages do not allow arbitrary syntax extension" | p. 331 | custo do embutido |
 | Mernik et al. 2009 (`mernik2009`) | XAML ("domain specific notation") × C# Forms ("application library"), "both notations", avaliadas pelas DCs | p. 4-5 da cópia | uma notação por tecnologia (alternativa do ADR 0021) |
 
 ### Documentações
 
-Lidas em 2026-10-03.
+Lidas em 03/10/2026.
 
 | Fonte | Trecho | Uso |
 |---|---|---|
 | legacy.reactjs.org, *JSX In Depth* | "Fundamentally, JSX just provides syntactic sugar for the `React.createElement(component, props, ...children)` function" | JSX como açúcar sintático |
 | react.dev, *Writing Markup with JSX* | "JSX is a syntax extension, while React is a JavaScript library" | biblioteca |
 | README de solidjs/solid | "Instead of using a Virtual DOM, it compiles its templates to real DOM nodes and updates them with fine-grained reactions" | JSX compilado |
-| docs.solidjs.com (atualizado em 2026-04-28) | "Solid is a modern JavaScript framework" | *framework* |
+| docs.solidjs.com (atualizado em 28/04/2026) | "Solid is a modern JavaScript framework" | *framework* |
 | angular.dev, *Overview* e *Signals* | "Angular is a web framework"; "When you read a signal within an `OnPush` component's template, Angular tracks the signal as a dependency of that component" | *framework*; *template* |
 | jquery.com | "jQuery is a fast, small, and feature-rich JavaScript library" | biblioteca |
-| MDN, *Web Components* (modificado em 2026-09-01) | "Web Components is a suite of different technologies" | tecnologia da plataforma |
+| MDN, *Web Components* (modificado em 01/09/2026) | "Web Components is a suite of different technologies" | tecnologia da plataforma |
 | developer.android.com/compose e /jetpack | Compose, "Android's recommended modern toolkit for building native UI"; "Jetpack is a suite of libraries" | biblioteca; "nativo" no Android |
 | developer.android.com, *Layouts* | layouts com objetos `View` e `ViewGroup`, "an XML vocabulary"; "The Android framework" | plataforma Android |
 
 ### Re-renderização e propagação granular
 
 Trechos que saíram da introdução ou não couberam nela, guardados em
-`docs/fundamentacao.md` até 2026-10-15.
+`docs/fundamentacao.md` até 15/10/2026.
 
 | Fonte | Trecho | Onde | Leitura | Uso |
 |---|---|---|---|---|
-| Sperber e Schlegel 2025 (`sperber2025`), FUNARCH | "Model-View-Update solves the Update challenge: A single function describes view construction, no separate logic for view update is needed." | p. 32 | conferido em 2026-10-09 | propagação declarativa (intro.org, §9); fundamentação do MVU |
-| Sperber e Schlegel 2025 | "Modern OO toolkits like Angular, Svelte, and Vue.js have also attempted to solve the Update challenge [...]. However, instead of requiring the programmer to implement the update logic manually, these toolkits feature a pre-processor that generates the update code automatically from the construction code." | p. 32 | conferido em 2026-10-09 | propagação declarativa (intro.org, §9); o granular descrito por tecnologias fora da análise (seção "Tensões que o texto precisa enfrentar") |
-| Sperber e Schlegel 2025 | "React's render function corresponds to Elm's view: It transforms the model state into a HTML tree."; o React "re-renders the entire UI on each interaction, just like Elm" | p. 32 | conferido em 2026-10-09 | re-renderização, na fundamentação; "a UI inteira" e "conceitualmente": não citar para o componente |
-| Sperber e Schlegel 2025 | o custo do pré-processador: o modelo "cannot be implemented independently of the UI toolkit, and is thus coupled to the view—effectively giving up the Model/View separation" | p. 32 | conferido em 2026-10-09 | argumento da escolha do Solid no lugar do Angular; sem alvo nas implementações do núcleo (decisão do autor de 2026-10-23, seção "Tensões que o texto precisa enfrentar"); na análise, dependências ocultas e acoplamento, no Angular até 2026-10-18 |
-| Lee, Ahn e Yi 2025 (`lee2025`), OOPSLA | "the same component is called for both creating a new view and updating an existing view" | 289:2 | conferido em 2026-10-09 | re-renderização (intro.org, §9) |
-| Lee, Ahn e Yi 2025 | ao alterar o estado, o React faz o Check "by invoking the component body again. If the state whose setter function is called is actually modified, the component re-renders" | 289:6 | conferido em 2026-10-09 | re-renderização (intro.org, §9); o componente reexecuta, e só re-renderiza se o estado mudou |
-| Lee, Ahn e Yi 2025 | Tabela 2, "Comparison of reactive UI frameworks": "Re-read Spec." é Yes no React, Preact, Dioxus e SwiftUI, e No no Solid, Leptos, Angular, Vue e Svelte; atualização "Queued" no React | 289:38 | conferido em 2026-10-09 | React × Solid (intro.org, §20) |
+| Sperber e Schlegel 2025 (`sperber2025`), FUNARCH | "Model-View-Update solves the Update challenge: A single function describes view construction, no separate logic for view update is needed." | p. 32 | conferido em 09/10/2026 | propagação declarativa (intro.org, §9); fundamentação do MVU |
+| Sperber e Schlegel 2025 | "Modern OO toolkits like Angular, Svelte, and Vue.js have also attempted to solve the Update challenge [...]. However, instead of requiring the programmer to implement the update logic manually, these toolkits feature a pre-processor that generates the update code automatically from the construction code." | p. 32 | conferido em 09/10/2026 | propagação declarativa (intro.org, §9); o granular descrito por tecnologias fora da análise (seção "Tensões que o texto precisa enfrentar") |
+| Sperber e Schlegel 2025 | "React's render function corresponds to Elm's view: It transforms the model state into a HTML tree."; o React "re-renders the entire UI on each interaction, just like Elm" | p. 32 | conferido em 09/10/2026 | re-renderização, na fundamentação; "a UI inteira" e "conceitualmente": não citar para o componente |
+| Sperber e Schlegel 2025 | o custo do pré-processador: o modelo "cannot be implemented independently of the UI toolkit, and is thus coupled to the view—effectively giving up the Model/View separation" | p. 32 | conferido em 09/10/2026 | argumento da escolha do Solid no lugar do Angular; sem alvo nas implementações do núcleo (decisão do autor de 23/10/2026, seção "Tensões que o texto precisa enfrentar"); na análise, dependências ocultas e acoplamento, no Angular até 18/10/2026 |
+| Lee, Ahn e Yi 2025 (`lee2025`), OOPSLA | "the same component is called for both creating a new view and updating an existing view" | 289:2 | conferido em 09/10/2026 | re-renderização (intro.org, §9) |
+| Lee, Ahn e Yi 2025 | ao alterar o estado, o React faz o Check "by invoking the component body again. If the state whose setter function is called is actually modified, the component re-renders" | 289:6 | conferido em 09/10/2026 | re-renderização (intro.org, §9); o componente reexecuta, e só re-renderiza se o estado mudou |
+| Lee, Ahn e Yi 2025 | Tabela 2, "Comparison of reactive UI frameworks": "Re-read Spec." é Yes no React, Preact, Dioxus e SwiftUI, e No no Solid, Leptos, Angular, Vue e Svelte; atualização "Queued" no React | 289:38 | conferido em 09/10/2026 | React × Solid (intro.org, §20) |
 
 ### O modelo de computação do JavaScript e a contestação
 
-Lidos no PDF em 2026-11-14 e 2026-11-15, na reescrita da seção
+Lidos no PDF em 14/11/2026 e 15/11/2026, na reescrita da seção
 "Paradigma e modelo de programação" de `texto/modelos.org`. São os
 trechos que a seção não cita; os que ela cita estão em
 `texto/fontes/<chave>.org`. Páginas: Kiss 2014, impressa = PDF − 6;
@@ -906,24 +906,24 @@ versão do arXiv; Bierman et al. 2014, impressa = PDF + 256.
 | Van Roy 2009 (`vanroy2009`) | paradigmas que parecem diferentes, como a PF e a POO, "differ by just one concept" | p. 13 | um conjunto diferente de conceitos dá outro paradigma: apoio ao "parte dos conceitos", que é distinção do trabalho |
 | Bierman, Abadi e Torgersen 2014 (`bierman2014`) | o artigo estuda o TypeScript 0.9.5 e 1.0, sobre o ES5; **leitura nossa**: o apagamento dos tipos não vale para o `enum` e o `namespace`, que viram objetos, e o código das interfaces não usa nenhum dos dois | p. 257-259 | ressalva ao "os tipos não deixam rastro" |
 | Madsen, Tip e Lhoták 2015 (`madsen2015`) | "Execution is single-threaded and non-preemptive." | p. 4 da cópia | o laço de eventos um evento por vez; não citado porque o artigo trata do Node.js, e não do navegador |
-| WHATWG, HTML Standard, 8.1.7.1 (`whatwg2026a`, lida em 2026-11-15) | "Each agent has an associated event loop" | seção 8.1.7.1 | a "thread única" vale dentro de um agente; os Web Workers abrem outros, que as interfaces não usam |
+| WHATWG, HTML Standard, 8.1.7.1 (`whatwg2026a`, lida em 15/11/2026) | "Each agent has an associated event loop" | seção 8.1.7.1 | a "thread única" vale dentro de um agente; os Web Workers abrem outros, que as interfaces não usam |
 | Kiss 2014 (`kiss2014`) | a POO pela taxonomia de Armstrong e a PF pelos elementos de Backus, mais "cultural or idiomatic observations" que "influence the particular style of programs"; "one can generally encode either paradigm in a language" | p. 4-5 | o paradigma de Kiss começa como conjunto de conceitos e se mede como estilo de codificação, entre o paradigma e o modelo de programação (**leitura nossa**) |
 | Kiss 2014 | o sistema comparado é "the amalgamation of paradigm, language, toolkit and IDE" | p. 12, nota 2 | o *toolkit*, o Swing e o ScalaFX, fica mais perto da tecnologia deste trabalho |
-| Michaelson 2020 (`michaelson2020`) | "on closer inspection, apparently disparate programming paradigms are very strongly connected" | 4:1, resumo | alternativa recusada na contestação, por quase repetir as taxonomias de Krishnamurthi e Fisler (decisão do autor de 2026-11-15) |
+| Michaelson 2020 (`michaelson2020`) | "on closer inspection, apparently disparate programming paradigms are very strongly connected" | 4:1, resumo | alternativa recusada na contestação, por quase repetir as taxonomias de Krishnamurthi e Fisler (decisão do autor de 15/11/2026) |
 | Michaelson 2020 | Krishnamurthi e Harper "also question the notion of distinct programming paradigms tied strongly to distinct languages" | 4:17 | as duas vozes da contestação se apoiam |
 
 ## Mudança, alteração e modificação
 
-Levantadas em 2026-10-13.
+Levantadas em 13/10/2026.
 
 Conclusão: "mudança" é o termo da engenharia de software acadêmica em
 português para *change* e, no projeto, o termo geral: um objetivo que
 começa falso e termina verdadeiro, no código ou na especificação, com a
-mudança do OpenSpec como um dos casos (decisão do autor em 2026-11-06;
+mudança do OpenSpec como um dos casos (decisão do autor em 06/11/2026;
 `docs/duas-comparacoes.md`, seção "O que cada fonte sustenta", cuidado
 "Mudança"). "Alteração" é o termo das ferramentas de versão em
 português e, no projeto, o do estado; os dicionários dão as três
-palavras como sinônimas. Três subagentes, em 2026-10-13; as contagens e
+palavras como sinônimas. Três subagentes, em 13/10/2026; as contagens e
 os trechos são deles, sem reconferência, salvo onde se diz.
 
 | Onde | Termo | Evidência |
@@ -940,21 +940,21 @@ O estranhamento com "mudança" no texto vinha do que a cercava, e não do
 substantivo: "onze mudanças, acrescentadas uma por commit" e "os nomes da
 mudança entre rodadas". A primeira passou a "feitas", a segunda a "o que
 acontece com a diferença de uma rodada a outra" (`texto/intro.org`,
-2026-10-13). O nome das rodadas não usa nenhuma das palavras: elas se
+13/10/2026). O nome das rodadas não usa nenhuma das palavras: elas se
 chamam pelo ordinal, "a segunda rodada" (`GLOSSARY.md`, Rodada).
 
-Com "mudança" fixada para o OpenSpec (até 2026-11-06, quando passou a
+Com "mudança" fixada para o OpenSpec (até 06/11/2026, quando passou a
 termo geral), o estado ficou com "alteração", e a tela com
-"atualização" (decisão do autor em 2026-10-13): o evento altera o
+"atualização" (decisão do autor em 13/10/2026): o evento altera o
 estado, e o ambiente de execução atualiza os valores derivados e a tela,
 ou, na propagação manual, o programador escreve a atualização.
 "Atualização do estado" faria o nome que o terceiro modelo de
-programação tinha até 2026-10-30, o declarativo por atualização
+programação tinha até 30/10/2026, o declarativo por atualização
 granular, ler-se também como o estado que se atualiza aos poucos, e
 "mudança de estado" colidiria com a mudança do OpenSpec. O texto já usava
 "alteração" para o estado em cinco frases e "mudança" em três.
 
-*Mismatch* tem duas traduções no projeto, uma por sentido (2026-10-13).
+*Mismatch* tem duas traduções no projeto, uma por sentido (13/10/2026).
 "Desencontro" é o de duas definições que não coincidem: as de
 "reatividade" em linguagens de programação e em sistemas distribuídos,
 que Myter et al. (2019, p. 5:1) chamam de *mismatch*
@@ -966,7 +966,7 @@ the ideas built into the device", o descompasso entre a ação que o
 usuário imagina e a que o dispositivo pede. Ainda não entrou no texto.
 
 Forma da glosa, transposta do usuário para o programador (decisão do
-autor em 2026-10-13): "o descompasso entre o que o programador espera de
+autor em 13/10/2026): "o descompasso entre o que o programador espera de
 uma abstração e o que ela faz de fato". A abstração é sujeito de "faz"
 porque fala do que acontece em tempo de execução (`AGENTS.md`, "Texto").
 Exemplo guardado, para quando a frase entrar onde o *signal* já foi
@@ -977,24 +977,24 @@ ainda pede fonte conferida.
 
 ## Histórico
 
-A decisão dos termos é de 2026-10-08 (ADR 0021). As tabelas da seção
+A decisão dos termos é de 08/10/2026 (ADR 0021). As tabelas da seção
 "Trechos das fontes" vieram de `docs/literatura.md`, seção 15, em
-2026-10-08, e as subseções delas eram as 15.1 a 15.5 de lá. Em
-2026-10-15, a seção "Coordenação, orquestração e estado nas fontes" foi
+08/10/2026, e as subseções delas eram as 15.1 a 15.5 de lá. Em
+15/10/2026, a seção "Coordenação, orquestração e estado nas fontes" foi
 para `docs/estado-eventos-e-complexidade.md`, e vieram de
 `docs/fundamentacao.md` a seção "Aplicação interativa e aplicação
-reativa", da revisão de 2026-10-10, e os trechos de Sperber e Schlegel
+reativa", da revisão de 10/10/2026, e os trechos de Sperber e Schlegel
 e de Lee, Ahn e Yi da seção "Re-renderização e atualização granular".
 
-Em 2026-10-19, a nota passou às quatro tecnologias web da cadeia de
+Em 19/10/2026, a nota passou às quatro tecnologias web da cadeia de
 pares (ADR 0013): o Web Component, o Web Component com *signals*, o
 Solid e o React. As seções "As camadas", "Unidade comparada e
 evidência: o TCC compara categorias", "As tecnologias por modelo de
 programação" e "Tensões que o texto precisa enfrentar" diziam cinco
 tecnologias web, com o Lit e o Angular com *signals* em três interfaces
-cada, os quatro pares próximos de 2026-10-13, o Solid e o Angular como
+cada, os quatro pares próximos de 13/10/2026, o Solid e o Angular como
 o modelo de programação com duas notações e uma coluna do Android, que
-saiu da análise em 2026-10-17 (ADR 0001). O Lit e o Angular saíram
+saiu da análise em 17/10/2026 (ADR 0001). O Lit e o Angular saíram
 porque nenhum par punha o imperativo contra o granular com a mesma
 montagem da tela, e duas tecnologias em três interfaces cada não cabiam
 na análise por interface (ADR 0017); o Web Component com *signals* dá
@@ -1004,30 +1004,30 @@ deixaram de ser candidatos, e a tarefa tcc-4ie passou a escrever na
 introdução a atribuição pela cadeia. As correspondências de "Para quem
 vem do Java" ficaram, como apresentação dos modelos de programação.
 
-Em 2026-10-20, a fronteira entre a re-renderização e a atualização
+Em 20/10/2026, a fronteira entre a re-renderização e a atualização
 granular passou a se apoiar em Lee, Ahn e Yi (2025, 289:38), e o
 trecho de Sperber e Schlegel (2025, p. 32) ficou guardado, na seção
 "Tensões que o texto precisa enfrentar", para explicar por que o
 granular é o Solid, e não o Angular (decisões do autor).
 
-Em 2026-10-23, o custo do pré-processador de Sperber e Schlegel (2025,
+Em 23/10/2026, o custo do pré-processador de Sperber e Schlegel (2025,
 p. 32) ficou sem alvo nas implementações do núcleo, e o trecho saiu da
 análise; a célula "Uso" da seção "Trechos das fontes" dizia que faltava
 decidir se ele valia para o JSX compilado do Solid (decisão do autor).
 
-Em 2026-11-15, entrou a seção "A escada do capítulo 2: da PF e da POO
+Em 15/11/2026, entrou a seção "A escada do capítulo 2: da PF e da POO
 aos modelos comparados", com o que fica fora do texto sobre a PF como
 paradigma (pedido do autor).
 
-Também em 2026-10-23, o primeiro passo da cadeia, nas seções "Unidade
+Também em 23/10/2026, o primeiro passo da cadeia, nas seções "Unidade
 comparada e evidência: o TCC compara categorias" e "As tecnologias por
 modelo de programação", passou a mudar a ligação do estado com a tela e
 a orquestração, que no Web Component com *signals* segue a do Solid, com
 as partes repetidas no laço de `createElement` do Web Component
 (decisões do autor, ADR 0013); antes, o par mudava só a ligação.
 
-Em 2026-10-26, a nota passou às cinco tecnologias da cadeia de
-2026-10-25, com o Lit num ramo do Web Component (ADR 0013), e ao Lit e
+Em 26/10/2026, a nota passou às cinco tecnologias da cadeia de
+25/10/2026, com o Lit num ramo do Web Component (ADR 0013), e ao Lit e
 ao React como o outro modelo de programação com duas notações (ADR
 0021): a conclusão, a tabela dos termos, os custos de "Unidade comparada
 e evidência: o TCC compara categorias", a tabela e o par Web Component ×
@@ -1035,8 +1035,8 @@ Lit de "As tecnologias por modelo de programação" e o item das duas
 notações em "Tensões que o texto precisa enfrentar". Antes, diziam o Lit
 fora da análise e o imperativo contra a re-renderização sem par direto.
 
-Em 2026-11-01, a nota passou ao modelo de programação como a célula da
-propagação e da orquestração (ADR 0021, de 2026-10-31), ao núcleo do Web
+Em 01/11/2026, a nota passou ao modelo de programação como a célula da
+propagação e da orquestração (ADR 0021, de 31/10/2026), ao núcleo do Web
 Component ao React (ADR 0013) e ao entorno do núcleo (ADR 0042). A
 conclusão, a tabela dos termos, "Unidade comparada e evidência: o TCC
 compara categorias", "As tecnologias por modelo de programação", o
@@ -1055,7 +1055,7 @@ trabalhos futuros (ADR 0042). As subseções "Re-renderização e
 atualização granular" e "Como as fontes de interface nomeiam as três
 formas" ganharam os nomes de agora.
 
-Em 2026-11-06, a nota passou ao núcleo de nove células (ADR 0013): a
+Em 06/11/2026, a nota passou ao núcleo de nove células (ADR 0013): a
 tabela dos termos, "Unidade comparada e evidência: o TCC compara
 categorias", "As tecnologias por modelo de programação" e três itens de
 "Tensões que o texto precisa enfrentar" diziam o núcleo do Web Component
@@ -1063,19 +1063,19 @@ e do React, o passo único entre os dois e o entorno com o Lit, o Solid e
 o Effection, e a linha de Sperber e Schlegel na tabela das fontes citava
 a seção do entorno.
 
-Em 2026-11-07, a fronteira entre a re-renderização e o granular voltou
+Em 07/11/2026, a fronteira entre a re-renderização e o granular voltou
 a Lee, Ahn e Yi (2025), agora pela releitura do derivado (ADR 0049): a
 linha do Solid na tabela das tecnologias, o exemplo que separa o React
 e o Solid e o item de "Tensões que o texto precisa enfrentar" diziam a
 família de sinais escritos como o que define a coluna.
 
-Em 2026-11-10, o entorno saiu, e o Cycle.js foi aos trabalhos futuros
+Em 10/11/2026, o entorno saiu, e o Cycle.js foi aos trabalhos futuros
 (ADR 0042): a tabela dos termos, "Unidade comparada e evidência: o TCC
 compara categorias" e "As tecnologias por modelo de programação" diziam
 o Cycle.js lido depois da análise, num passo sem controle a partir do
 React com derivados no RxJS.
 
-Em 2026-11-15, a seção "Paradigma e modelo de programação" de
+Em 15/11/2026, a seção "Paradigma e modelo de programação" de
 `texto/modelos.org` passou a dizer o modelo de computação como o do
 JavaScript, com o navegador e o laço de eventos, e a contestar o
 paradigma também com Michaelson (2020) e com a citação direta de Kiss

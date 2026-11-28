@@ -1,8 +1,8 @@
-# Busca no Google Acadêmico, 2026-11-05
+# Busca no Google Acadêmico, 05/11/2026
 
 Feita no navegador interno, com o autor passando a verificação. A cada uma ou duas
 consultas navegadas pelo agente, o Acadêmico devolve de novo o HTTP 429 e a
-verificação (três vezes em 2026-11-05, mesmo com intervalo de 10 a 14 s). O agente
+verificação (três vezes em 05/11/2026, mesmo com intervalo de 10 a 14 s). O agente
 parou de navegar ali: o autor digita a consulta na aba, e o agente só lê a página.
 
 | Consulta (desde 2013) | Resultados | O que trouxe |
@@ -15,7 +15,7 @@ parou de navegar ali: o autor digita a consulta na aba, e o agente só lê a pá
 
 | L3: `declarative imperative "user interface" (comprehension OR usability OR maintainability)` | ≈ 5.900 | nenhuma comparação de notação de interface; Mehlhorn e Hanenberg (2022, ICSE), experimento de laços contra a API de fluxos em Java, fora de interface; Kużelewska e Kobeszko (2026), declarativo e imperativo no Android, pelo desempenho; Furjan et al. (2025), iOS; Adelsberger et al. (2018), GUIs declarativas verificadas |
 
-As nove consultas de `92j-eixo1-links-manuais.md`, salvas pelo autor em 2026-11-05 (primeira
+As nove consultas de `92j-eixo1-links-manuais.md`, salvas pelo autor em 05/11/2026 (primeira
 página, 20 títulos cada), estão extraídas em `92i-eixo1-academico-listas.md`: 180 resultados, 102
 marcados como novos contra as saídas dos ciclos. A marca compara títulos e erra para os
 dois lados; quem decide é a leitura.
@@ -54,5 +54,5 @@ Já conhecidos: Verma et al. (2026), Holwerda e Hermans (2018).
 
 O DiVA não abre por aqui: o navegador interno não chegou à página, e a busca direta
 recebeu ECONNREFUSED (130.238.7.110:443). O autor também recebeu tempo esgotado nos
-dois links, em 2026-11-05. Leandersson e Loor ficam só neste registro, não obtidos e
+dois links, em 05/11/2026. Leandersson e Loor ficam só neste registro, não obtidos e
 não lidos: nada do que dizem foi conferido além do trecho do buscador.
