@@ -1050,9 +1050,10 @@
     da tela continua a responder a eventos.
   - Compromisso prematuro: :: restrições na ordem de fazer as coisas, como ter
     de declarar identificadores cedo demais (p. 116).
-    No /TypeScript/ estrito, o parâmetro de uma função declarada à parte precisa
-    do tipo escrito quando esse tipo não se infere, mesmo antes de o programador
-    saber tudo o que ela vai receber cite:microsoft2026b.
+    Quem começa uma lista com o laço =for= e depois vê que o =map= serviria
+    melhor tem de reescrever o trecho, como na troca de =while= por =for= que
+    [[textcite:green1996d][p. 157]] dão como compromisso com a escolha da
+    construção.
   - Avaliação progressiva: :: o trabalho feito até ali pode ser conferido a
     qualquer momento, como nos ambientes interpretados, em que o usuário
     experimenta versões incompletas do programa (p. 118).

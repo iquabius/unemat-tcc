@@ -83,3 +83,28 @@
   (Green e Blackwell 1998, p. 17). Na p. 162, a trilha longa piora a
   visibilidade, e as dependências ocultas dizem se a relação está à vista.
 - Conferido: 2026-11-09.
+* [[file:../comparacao.org::Nível de abstração: :: os tipos][comparacao: a lista das DCs]], p. 157 (o compromisso prematuro, a escolha da construção)
+- Frase: “Quem começa uma lista com o laço =for= e depois vê que o =map=
+  serviria melhor tem de reescrever o trecho, como na troca de =while= por
+  =for= que Green e Petre (1996, p. 157) dão como compromisso com a escolha
+  da construção.”
+- Trecho: “Commitment to choice of construct: When a programmer chooses a
+  syntactic construct and then adds code to the construct, it may turn out
+  subsequently that the construct is the wrong one (e.g. while should be
+  changed to for). Therefore, programmers may prefer to postpone commitment
+  to a particular construct until the code has been further developed.”
+  (seção 5.8, p. 157)
+- Lido em: =acervo/green1996d-cds-vpl.pdf=, p. 27 do PDF.
+- Observação: a seção 5.8 abre na p. 155 com a definição (“Sometimes the
+  user is forced to make a decision before the information is available”)
+  e dá, nas p. 156-157, as formas do compromisso: com o /layout/, com as
+  conexões, com a ordem de criação e com a escolha da construção. O =for=
+  e o =map= são deste trabalho, por analogia ao =while= e ao =for= da
+  fonte (escolha do autor de 2026-11-28, entre o /template/ de Green et
+  al. 2006, p. 341, e a ordem das regras do CSS). Até 2026-11-28, o
+  exemplo era o parâmetro sem tipo no TypeScript estrito (Microsoft,
+  2026b), que o autor achou fraco para a dimensão. O Codex notou que a
+  frase mostra o retrabalho, e não o que obriga a escolher cedo, e que o
+  =map= das listas aparece também na comparação entre o Web Component e o
+  Lit.
+- Conferido: 2026-11-28.
