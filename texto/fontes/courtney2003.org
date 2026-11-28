@@ -65,3 +65,16 @@
   lugar do componente) e a ligação às dependências ocultas são do
   trabalho; Courtney não fala de DCs.
 - Conferido: 2026-11-09.
+* [[file:../modelos.org::O grau também se dá a cada parte do código][modelos: O grau também se dá a cada parte do código]], p. 107 (o Swing imperativo)
+- Frase: “Mesmo assim, há fontes que dão o rótulo à tecnologia inteira.
+  Para Courtney (2003, p. 107), o Java com Swing é um /toolkit/
+  ‘imperativo’; [...]”
+- Trecho: “a more traditional ‘rapid prototype’ implementation using an
+  imperative, object-oriented toolkit (Java/Swing)” (resumo, p. 107)
+- Lido em: =acervo/courtney2003-functional-ui.publicada.pdf=, p. 1 do PDF
+  (p. 107).
+- Observação: segundo exemplo do rótulo dado à tecnologia inteira, ao lado
+  de Disch, Heegaard e Bahr (2026, p. 93), para o plural de “há fontes”;
+  entrou em 2026-11-27, no lugar de “as fontes costumam”, que tinha uma
+  fonte só.
+- Conferido: 2026-11-27.

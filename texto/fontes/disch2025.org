@@ -6,8 +6,9 @@
 #+startup: overview
 
 * [[file:../modelos.org::O grau também se dá a cada parte do código][modelos: O grau também se dá a cada parte do código]], p. 93
-- Frase: “Mesmo assim, as fontes costumam dar o rótulo à tecnologia
-  inteira: para Disch, Heegaard e Bahr (2025, p. 93), a maioria dos
+- Frase: “Mesmo assim, há fontes que dão o rótulo à tecnologia inteira.
+  Para Courtney (2003, p. 107), o Java com Swing é um /toolkit/
+  ‘imperativo’; para Disch, Heegaard e Bahr (2026, p. 93), a maioria dos
   /frameworks/ de interface atuais é imperativa, porque o estado é
   mutável e compartilhado, e os /callbacks/ o leem e o alteram.”
 - Trecho: “Most modern GUI frameworks use an imperative programming model
@@ -18,8 +19,12 @@
   pré-publicação (=acervo/disch2025-modal-gui.pdf=, p. 1). A p. 93 é a primeira do
   capítulo no LNCS (p. 93-114): o manuscrito aceito tem 22 páginas, como o
   capítulo, e o trecho fica no meio da primeira (conferido em 2026-11-01);
-  a edição do Springer, paga, não foi vista.
+  em 2026-11-27, a versão publicada
+  (=acervo/disch2025-modal-gui.publicada.pdf=, p. 1 do PDF) confirmou a
+  p. 93.
 - Observação: “modelo de programação”, na fonte, é o modo de programar
   dos /frameworks/, e não a célula deste trabalho; a frase do texto evita
-  o termo.
-- Conferido: 2026-11-01.
+  o termo. Até 2026-11-27, a frase dizia “as fontes costumam dar”, com
+  esta fonte só; passou a “há fontes”, com Courtney (2003, p. 107) ao
+  lado.
+- Conferido: 2026-11-01; de novo em 2026-11-27.

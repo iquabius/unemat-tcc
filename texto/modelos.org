@@ -354,10 +354,11 @@ trabalhos relacionados.
   até a das declarativas escreve de forma declarativa a estrutura e a ligação
   com os dados, e de forma imperativa o comportamento, com tratadores de eventos
   [[cite:mijailovic2014][p. 765]].
-  Mesmo assim, as fontes costumam dar o rótulo à [[gls:tecnologia]] inteira:
-  para [[textcite:disch2025][p. 93]], a maioria dos /frameworks/ de interface
-  atuais é imperativa, porque o estado é mutável e compartilhado, e os
-  /callbacks/ o leem e o alteram.
+  Mesmo assim, há fontes que dão o rótulo à [[gls:tecnologia]] inteira.
+  Para [[textcite:courtney2003][p. 107]], o Java com Swing é um /toolkit/
+  “imperativo”; para [[textcite:disch2025][p. 93]], a maioria dos /frameworks/
+  de interface atuais é imperativa, porque o estado é mutável e compartilhado, e
+  os /callbacks/ o leem e o alteram.
   Por isso, este trabalho dá o grau a cada eixo do [[gls:modelo-prog]], e não à
   [[gls:tecnologia]].
 
