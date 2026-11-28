@@ -367,10 +367,11 @@ trabalhos relacionados.
   :CUSTOM_ID: sec:modelo
   :END:
 
-  O termo /[[gls:modelo-prog]]/ vem de [[textcite:vanroy2004][p. xiii e 29]],
-  para quem ele são as técnicas e os princípios de projeto tornados possíveis
-  pelo /[[gls:modelo-comput]]/, o sistema formal que define uma linguagem e como
-  se executam os programas escritos nela.
+  O termo /[[gls:modelo-prog]]/ se usa aqui no sentido de
+  [[textcite:vanroy2004][p. xiii e 29]], para quem ele designa as técnicas e os
+  princípios de projeto tornados possíveis pelo /[[gls:modelo-comput]]/, o
+  sistema formal que define uma linguagem e como se executam os programas
+  escritos nela.
   O [[gls:modelo-comput]] das [[glspl:tecnologia]] comparadas é um só, o do
   JavaScript.
   O TypeScript é um superconjunto sintático dele, os tipos não deixam rastro no

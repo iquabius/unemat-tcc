@@ -27,7 +27,7 @@
 - Observação: a mesma afirmação de =comparacao.org=, “O núcleo tem duas
   tecnologias”, conferida ali em 2026-10-31.
 - Conferido: 2026-11-01.
-* [[file:../modelos.org::O termo /\[\[gls:modelo-prog\]\]/ vem de][modelos: O termo modelo de programação vem de]], p. 289:10 (o laço de eventos)
+* [[file:../modelos.org::O termo /\[\[gls:modelo-prog\]\]/ se usa aqui][modelos: O termo modelo de programação se usa aqui]], p. 289:10 (o laço de eventos)
 - Frase: “As semânticas formais do React também modelam um laço de
   eventos (Lee; Ahn; Yi, 2025, p. 289:10; Madsen; Lhoták; Tip, 2020,
   p. 12:11).” “Um laço”, e não “esse laço”: a fonte modela o laço do

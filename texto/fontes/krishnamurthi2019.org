@@ -38,7 +38,7 @@
   chegar ao “Por isso” sem desvio (decisão do autor de 2026-11-15). O
   exemplo da fonte é a PF, e não a POO.
 - Conferido: 2026-11-15.
-* [[file:../modelos.org::O termo /\[\[gls:modelo-prog\]\]/ vem de][modelos: O termo modelo de programação vem de]], p. 382 (o navegador comanda o programa)
+* [[file:../modelos.org::O termo /\[\[gls:modelo-prog\]\]/ se usa aqui][modelos: O termo modelo de programação se usa aqui]], p. 382 (o navegador comanda o programa)
 - Frase: “O ambiente que o executa e lhe entrega os eventos é o mesmo
   navegador: no programa orientado a eventos, é o ambiente, e não a
   linguagem, que comanda (Krishnamurthi; Fisler, 2019, p. 382).” Até a

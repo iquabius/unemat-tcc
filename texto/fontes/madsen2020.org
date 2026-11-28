@@ -1,7 +1,7 @@
 #+title: madsen2020: Madsen, Lhoták e Tip (2020), A Semantics for the Essence of React
 #+startup: overview
 
-* [[file:../modelos.org::O termo /\[\[gls:modelo-prog\]\]/ vem de][modelos: O termo modelo de programação vem de]], p. 12:11 (o laço de eventos)
+* [[file:../modelos.org::O termo /\[\[gls:modelo-prog\]\]/ se usa aqui][modelos: O termo modelo de programação se usa aqui]], p. 12:11 (o laço de eventos)
 - Frase: “As semânticas formais do React também modelam um laço de
   eventos (Lee; Ahn; Yi, 2025, p. 289:10; Madsen; Lhoták; Tip, 2020,
   p. 12:11).” “Um laço”, e não “esse laço”: a fonte não diz que modela o

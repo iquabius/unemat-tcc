@@ -1,7 +1,7 @@
 #+title: google2026g: Google (2026g), Angular: Components
 #+startup: overview
 
-* [[file:../modelos.org::O termo /\[\[gls:modelo-prog\]\]/ vem de][modelos: O termo modelo de programação vem de]] (o @Component do Angular)
+* [[file:../modelos.org::O termo /\[\[gls:modelo-prog\]\]/ se usa aqui][modelos: O termo modelo de programação se usa aqui]] (o @Component do Angular)
 - Frase: “No Lit, o =@property()= declara uma propriedade reativa; no
   Angular, que este trabalho não analisa, o =@Component= recebe a
   configuração do componente (Google, 2026g, 2026f).”

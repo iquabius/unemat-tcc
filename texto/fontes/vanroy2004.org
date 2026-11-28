@@ -1,7 +1,7 @@
 #+title: vanroy2004: Van Roy e Haridi (2004), Concepts, Techniques, and Models of Computer Programming
 #+startup: overview
 
-* [[file:../modelos.org::O termo /\[\[gls:modelo-prog\]\]/ vem de][modelos: O termo modelo de programação vem de]], p. 29 (construído sobre o modelo de computação)
+* [[file:../modelos.org::O termo /\[\[gls:modelo-prog\]\]/ se usa aqui][modelos: O termo modelo de programação se usa aqui]], p. 29 (construído sobre o modelo de computação)
 - Frase: “Cada modelo de programação se constrói sobre esse modelo de
   computação (Van Roy; Haridi, 2004, p. 29), pelas bibliotecas e pelos
   recursos da plataforma.”
@@ -53,14 +53,17 @@
   fonte.
 - Conferido: 2026-11-01.
 
-* [[file:../modelos.org::O termo /\[\[gls:modelo-prog\]\]/ vem de][modelos: O termo modelo de programação vem de]], p. xiii e 29
-- Frase: “O termo /modelo de programação/ vem de Van Roy e Haridi (2004,
-  p. xiii e 29), para quem ele são as técnicas e os princípios de projeto
-  tornados possíveis pelo /modelo de computação/, o sistema formal que
-  define uma linguagem e como se executam os programas escritos nela.”
+* [[file:../modelos.org::O termo /\[\[gls:modelo-prog\]\]/ se usa aqui][modelos: O termo modelo de programação se usa aqui]], p. xiii e 29
+- Frase: “O termo /modelo de programação/ se usa aqui no sentido de Van
+  Roy e Haridi (2004, p. xiii e 29), para quem ele designa as técnicas e
+  os princípios de projeto tornados possíveis pelo /modelo de
+  computação/, o sistema formal que define uma linguagem e como se
+  executam os programas escritos nela.”
   Até 2026-11-01, na introdução, com a citação no fim; no corte da
   introdução, a origem do termo e a adaptação foram para a 2.3 (decisão
-  do autor), e a citação passou a narrativa.
+  do autor), e a citação passou a narrativa. Até 2026-11-27, “vem de”:
+  os autores só adotam a expressão (“Sometimes we use the phrase”, p.
+  xiii; “We will sometimes call this a programming model”, p. 29).
 - Trecho: “A computation model is a formal system that defines how
   computations are done.” e “Sometimes we use the phrase “programming
   model.” This refers to what the programmer needs: the programming
@@ -84,7 +87,7 @@
   “como se executam os programas escritos nela” resume o “how sentences of
   the language [...] are executed” (decisão do autor).
 - Conferido: 2026-10-09; a definição do modelo de computação, em
-  2026-10-28.
+  2026-10-28; o “se usa aqui no sentido de”, em 2026-11-27.
 * [[file:../modelos.org::Um /\[\[gls:paradigma\]\] de programação/ é uma abordagem][modelos: Um paradigma de programação é uma abordagem]], p. xiii (paradigma)
 - Frase: “Essa noção é imprecisa, e é o modelo de computação que a torna
   precisa (Van Roy; Haridi, 2004, p. xiii).” Desde 2026-11-15, logo
@@ -113,10 +116,11 @@
 - Lido em: =acervo/vanroy2004-ctm.pdf=, p. 14 e 60 do PDF.
 - Conferido: 2026-11-04.
 * [[file:../latex/glossario.tex::newglossaryentry{modelo-prog}][glossario: modelo de programação]], p. xiii e 29
-- Frase: “as técnicas e os princípios de projeto tornados possíveis pelo modelo de computação”.
+- Frase: “Para Van Roy e Haridi (2004, p. xiii e 29), o termo designa as técnicas e os princípios de projeto tornados possíveis pelo modelo de computação”.
 - Trecho: o que o termo designa na obra; busca “programming model”, p. xiii e 29.
 - Lido em: =acervo/vanroy2004-ctm.pdf=, p. 14 e 60 do PDF.
-- Conferido: 2026-11-04.
+- Observação: até 2026-11-27, “Na origem, o termo designa”; os autores só adotam a expressão (“Sometimes we use the phrase”, p. xiii).
+- Conferido: 2026-11-04; a atribuição, em 2026-11-27.
 * [[file:../intro.org::Este trabalho compara /\[\[glspl:modelo-prog\]\]/][intro: Este trabalho compara modelos de programação]], p. xiii (o termo)
 - Frase: “Este trabalho compara /modelos de programação/ (Van Roy; Haridi, 2004,
   p. xiii)”.
