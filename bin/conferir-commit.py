@@ -71,6 +71,8 @@ recusados quando:
   Estas duas são a parte mecânica da checagem de fatos da skill
   checagem-de-fatos; o verbo da regra citada, a atribuição e o número
   ficam com o agente e com o eixo Fatos da revisao-rigorosa;
+- a mensagem vem do comando (-m, -F) e não se lê dele ao certo, como
+  diz o parágrafo depois de "Passam sem conferência";
 - o commit é --fixup ou --squash no main ou no master, ou com o HEAD
   destacado na ponta de um deles (a worktree em que o merge se monta),
   lidos como estão antes do comando, sem contar um git checkout no mesmo
@@ -114,10 +116,24 @@ Passam sem conferência:
 - o git atrás de um prefixo que o parser não conhece (eval, xargs, sudo,
   nice, distrobox-host-exec, crase) ou dentro de um script gravado em
   arquivo;
-- sem a conferência da mensagem, mas não sem a skill, o commit cuja
-  mensagem o comando não deixa ler ao certo (variável sem valor
-  conhecido, também a do <<<; -F - sem heredoc, < nem <<<; arquivo que
-  um comando anterior grava, como diz o parágrafo seguinte).
+- sem a conferência da mensagem, mas não sem a skill, o git commit sem
+  -m nem -F e o que reaproveita a mensagem de outro commit (-C, -c,
+  --no-edit).
+
+O git commit e o git merge cuja mensagem vem do comando (-m, -F) e não
+se lê dele ao certo se recusam (o merge --no-commit também, porque o git
+commit seguinte usa a mensagem dele), para as regras da mensagem não
+ficarem sem conferência: a variável sem valor no comando nem no ambiente
+do hook (também a do <<< e a do heredoc sem aspas no delimitador), o
+$( ) e a crase no -m e no heredoc sem aspas, o -F vazio, o arquivo do
+-F que não existe ou não é UTF-8, o -F - sem heredoc, < nem <<<, como o
+printf x | git commit -F -, e o arquivo que um comando anterior grava,
+como diz o parágrafo seguinte. O $ e a crase entre aspas simples no -m
+ou no <<< contam como no shell sem aspas, porque o parser não guarda as
+aspas: sem valor, o commit se recusa; com valor, como o $HOME, o hook
+confere o texto expandido, que não é o que o git grava. A mensagem com
+$ ou crase literal vai num arquivo ou num heredoc com o delimitador
+entre aspas (<<'EOF').
 
 O arquivo do -F que um comando anterior do mesmo Bash grava não se lê,
 salvo quando o grava um cat sem operando (ou só com o -) ou um tee de
@@ -275,6 +291,11 @@ def heredocs(cmd):
         corpo = m[5]
         if m[1]:
             corpo = re.sub(r"(?m)^\t+", "", corpo)
+        if not m[2]:
+            # sem aspas no delimitador, o shell expande o corpo: a variável
+            # do ambiente se troca, e o $( ), a crase e a variável sem valor
+            # deixam o corpo sem leitura (None)
+            corpo = None if "`" in corpo or "$(" in corpo else expande(corpo, {})
         corpos.append(corpo)
         return f"<<H{len(corpos) - 1}{m[4]}"
 
@@ -770,8 +791,10 @@ def indice_para_comparar(vars_, dir_):
 
 
 def commit_do_git(args, corpos, dir_, vars_, escritos, dir_do_shell=None):
-    """O commit de git args, se o subcomando é commit, ou merge com a
-    mensagem no comando (-m, -F), que cria o commit da mesclagem; o git add só
+    """O commit de git args, se o subcomando é commit, merge ou
+    cherry-pick; só o commit e o merge com a mensagem no comando (-m, -F)
+    criam o commit ('cria_commit'), e o merge e o cherry-pick levam os
+    ramos e as revisões em 'mesclados', para o fixup!; o git add só
     fica anotado em escritos para o commit seguinte. O --git-dir, o
     --work-tree e o GIT_DIR apontam o commit para um repositório que o
     diretório não diz, e o deixam com 'dir' desconhecido. O arquivo do <,
@@ -821,7 +844,7 @@ def commit_do_git(args, corpos, dir_, vars_, escritos, dir_do_shell=None):
             c["ramos"] = [r for r in (expande(r, vars_) for r in alvos(args[k + 1:], "merge"))
                           if r is not None]
             c["mesclados"] = [(f"o ramo {r}", [f"HEAD..{r}"]) for r in c["ramos"]]
-            c["cria_commit"] = bool(c["mensagens"] or c["arquivo"])
+            c["cria_commit"] = bool(c["mensagens"]) or c["arquivo"] is not None
             c["fixup"] = False  # o --squash do merge não prepara rebase
         c["dir"] = c["dir_do_arquivo"] = dir_
         if c["entrada"] is not None:
@@ -847,11 +870,14 @@ def alvos(args, sub=None):
     """O que um git merge ou um git cherry-pick leva: as palavras que não
     são opção, argumento de opção nem redirecionamento (os ramos do merge,
     as revisões do cherry-pick, com o ^ das exclusões). Com sub, as
-    longas abreviadas se resolvem (longa_inteira): --mes x ramo."""
+    longas abreviadas se resolvem (longa_inteira): --mes x ramo; sem ele,
+    o -s é o --signoff do cherry-pick, que não leva argumento."""
     achados, j = [], 0
     while j < len(args):
         p = args[j]
         j += 1
+        if p == "-s" and sub is None:
+            continue  # no cherry-pick, o -s é o --signoff, sem argumento
         if p in ALVO_COM_ARGUMENTO or (sub and p.startswith("--")
                                        and longa_inteira(p, sub) in ALVO_COM_ARGUMENTO):
             j += 1
@@ -891,7 +917,9 @@ def opcoes_do_commit(args, corpos, vars_, sub="commit"):
     def opcao(nome, arg):
         if nome in ("m", "--message"):
             m = CAT_HEREDOC.match(arg)
-            c["mensagens"].append(corpo_do_heredoc(corpos, m) if m else expande(arg, vars_))
+            # a crase no -m roda um comando, como o $( )
+            c["mensagens"].append(corpo_do_heredoc(corpos, m) if m
+                                  else None if "`" in arg else expande(arg, vars_))
         elif nome in ("F", "--file"):
             # expandido já aqui: o M=- de git commit -F "$M" < msg é o -F -
             c["arquivo"] = expande(arg, vars_) or arg
@@ -948,7 +976,10 @@ def opcoes_do_commit(args, corpos, vars_, sub="commit"):
                         j += 1
                     opcao(letra, arg)
                     break
-                if letra in "uS":
+                if letra in "uS" or sub == "merge" and letra in "sX":
+                    # o -sort do merge é o -s ort, e não o -t de outra coisa
+                    if sub == "merge" and letra in "sX" and not p[k + 1:]:
+                        j += 1
                     break
                 if letra in SELECAO_DO_COMMIT:
                     c[SELECAO_DO_COMMIT[letra]] = True
@@ -1671,6 +1702,17 @@ def neste_repositorio(c, cwd):
     return comum is not None and comum == git_comum(REPOSITORIO)
 
 
+ILEGIVEL = ("a mensagem não se lê do comando (variável, $( ) ou crase que o "
+            "hook não resolve, também num heredoc sem aspas no delimitador, -F "
+            "vazio, -F - sem heredoc, < nem <<<, arquivo do -F que não existe, "
+            "que não é UTF-8 ou que um comando anterior grava ou cita sem só o "
+            "ler, awk ou sed anterior que lê o programa de um arquivo, com -f "
+            "ou --file, ou, no awk, -E ou -i), e as regras dela ficariam sem "
+            "conferência: grave a mensagem num arquivo UTF-8 e rode o git "
+            "commit -F <arquivo> num comando próprio, ou passe-a por heredoc "
+            "com o delimitador entre aspas (-F - <<'EOF')")
+
+
 def conferir(dados):
     """A razão da recusa, ou None se o comando passa."""
     # o bd tem PRAZO_DO_BD desde aqui, para todos os commits do comando
@@ -1711,6 +1753,8 @@ def conferir(dados):
                              "condensa um ramo antes do merge; faça o conserto "
                              "num ramo próprio")
         texto = mensagem(c, cwd)
+        if texto is None and (c["mensagens"] or c["arquivo"] is not None):
+            problemas.append(ILEGIVEL)
         if texto is not None:
             problemas += problemas_da_mensagem(texto)
             # na mesclagem, a mensagem cita o que veio pelo ramo mesclado e o

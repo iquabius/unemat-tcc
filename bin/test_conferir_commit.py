@@ -806,7 +806,7 @@ class Mensagem(Base):
             with self.subTest(le=le):
                 self.assertIn("colunas", self.conferir(f"{le}; git commit -F msg"))
         # gravado de outro jeito, ou acrescentado: não se sabe o que fica, e
-        # a mensagem do disco não se confere
+        # o commit se recusa, em vez de passar sem a conferência
         for cmd in ["printf 'fix: x' > msg && git commit -F msg",
                     "cat >> msg <<'EOF'\nmais\nEOF\ngit commit -F msg",
                     "cp outro msg && git commit -F msg",
@@ -848,8 +848,8 @@ class Mensagem(Base):
                     "awk -f prog.awk outro && git commit -F msg",
                     "git log -1 --format=%B HEAD > msg; git commit -F msg"]:
             with self.subTest(cmd=cmd):
-                Path(self.dir.name, "msg").write_text("fix: antigo.\n", encoding="utf-8")
-                self.assertIsNone(self.conferir(cmd))
+                Path(self.dir.name, "msg").write_text(BOA, encoding="utf-8")
+                self.assertIn("não se lê", self.conferir(cmd))
 
     def test_cd_antes_do_F(self):
         Path(self.dir.name, "sub").mkdir()
@@ -857,19 +857,23 @@ class Mensagem(Base):
         self.assertIn("prefixo", self.conferir("cd sub && git commit -F msg"))
         self.assertIn("prefixo", self.conferir("git -C sub commit -F msg"))
         self.assertIsNone(self.conferir(f"cd \"${NAO_HA}\" && git commit -F msg"))
-        self.assertIsNone(self.conferir(f"git commit -F ${NAO_HA}/msg"))
-        self.assertIsNone(self.conferir(f"git commit -F /x/${NAO_HA}/msg"))
+        self.assertIn("não se lê", self.conferir(f"git commit -F ${NAO_HA}/msg"))
+        self.assertIn("não se lê", self.conferir(f"git commit -F /x/${NAO_HA}/msg"))
 
     def test_cd_e_variavel_que_nao_se_resolvem(self):
         # o msg do cwd não é o do commit, que roda noutro diretório
         Path(self.dir.name, "msg").write_text("fix: algo\n", encoding="utf-8")
         for cmd in ["W=$(mktemp -d) && cd \"$W\" && git commit -F msg",
-                    "S=$(pwd)/x && git commit -F $S/../msg",
                     "cd ~nao-existe-usuario && git commit -F msg",
-                    "git commit -F ~nao-existe-usuario/msg",
                     "(cd sub && true); cd outro && git commit -F msg"]:
             with self.subTest(cmd=cmd):
                 self.assertIsNone(self.conferir(cmd))
+        # no diretório deste repositório, o -F que não se resolve se recusa
+        for cmd in ["S=$(pwd)/x && git commit -F $S/../msg",
+                    "git commit -F ~nao-existe-usuario/msg",
+                    "git commit -F nao-existe", "git commit -F ''"]:
+            with self.subTest(cmd=cmd):
+                self.assertIn("não se lê", self.conferir(cmd))
 
     def test_subshell_nao_vaza(self):
         Path(self.dir.name, "msg").write_text("fix: algo\n", encoding="utf-8")
@@ -880,6 +884,7 @@ class Mensagem(Base):
         # o git aceita a abreviação que não é ambígua
         self.assertIn("prefixo", self.conferir("git commit --mes 'fix: x'"))
         self.assertIn("prefixo", self.conferir("git commit --mess='fix: x'"))
+        self.assertIn("não se lê", self.conferir(f'git commit --mes "${NAO_HA}"'))
         # o argumento da longa abreviada não é ramo do merge
         c, = cc.commits("git merge --mes 'Mescla o ramo x: y' x")
         self.assertEqual(c["ramos"], ["x"])
@@ -889,8 +894,24 @@ class Mensagem(Base):
                     'git commit -m "$(cat msg)"',
                     "git commit -m \"$(printf 'Corrige x\\n\\nPorque')\""]:
             with self.subTest(cmd=cmd):
-                self.assertIsNone(self.conferir(cmd))
+                self.assertIn("não se lê", self.conferir(cmd))
+        # o merge com -m cria o commit, ou deixa a mensagem que o git commit
+        # seguinte usa (--no-commit)
+        for cmd in [f'git merge -m "${NAO_HA}" ramo', f'git merge --no-commit -m "${NAO_HA}" ramo',
+                    "git merge -F '' ramo", f'git merge -sort -m "${NAO_HA}" ramo',
+                    f'git merge -X ours -m "${NAO_HA}" ramo',
+                    f'git merge -Xours -m "${NAO_HA}" ramo',
+                    # a crase roda um comando, e o heredoc sem aspas se expande
+                    'git commit -m "Corrige `cat msg`" -m "Corpo do commit."',
+                    f"git commit -F - <<EOF\n{BOA}${NAO_HA}\nEOF\n",
+                    f"git commit -F - <<EOF\n{BOA}$(cat msg)\nEOF\n"]:
+            with self.subTest(cmd=cmd):
+                self.assertIn("não se lê", self.conferir(cmd))
         self.assertIn("prefixo", self.conferir("M='fix: x' && git commit -m \"$M\""))
+        self.assertIsNone(self.conferir(f"git commit -F - <<EOF\n{BOA}EOF\n"))
+        # o -s do cherry-pick é o --signoff, e a revisão depois dele conta
+        c, = cc.commits("git cherry-pick -s abc1234")
+        self.assertEqual(c["mesclados"], [("o commit abc1234", ["-1", "abc1234"])])
         # o corpo do heredoc em $(cat <<'EOF') é literal, com $ e tudo
         msg = BOA.replace("Conferido com", "Roda com -F $S/msg.\n\nConferido com")
         self.assertIsNone(self.conferir(f'git commit -m "$(cat <<\'EOF\'\n{msg}EOF\n)"'))
@@ -919,10 +940,10 @@ class Mensagem(Base):
             with self.subTest(cmd=cmd):
                 self.assertIn("prefixo", self.conferir(cmd))
         self.assertIsNone(self.conferir("git commit -F - < sub/msg"))
-        self.assertIsNone(self.conferir("echo x | git commit -F -"))
+        self.assertIn("não se lê", self.conferir("echo x | git commit -F -"))
         # o heredoc do descritor 3 não é a entrada padrão
-        self.assertIsNone(self.conferir("git commit -F - 3<<'EOF'\nfix: x\nEOF\n"))
-        self.assertIsNone(self.conferir(f"git commit -F - <<< \"${NAO_HA}\""))
+        self.assertIn("não se lê", self.conferir("git commit -F - 3<<'EOF'\nfix: x\nEOF\n"))
+        self.assertIn("não se lê", self.conferir(f"git commit -F - <<< \"${NAO_HA}\""))
         cmd = "bd create x --body-file - <<'FIM-CORPO'\ngit commit -m 'fix: x'\nFIM-CORPO\n"
         self.assertIsNone(self.conferir(cmd))
 
@@ -954,8 +975,8 @@ class Mensagem(Base):
                 self.assertIn("prefixo", self.conferir(cmd))
 
     def test_marcador_sem_heredoc_nao_quebra(self):
-        self.assertIsNone(self.conferir("git commit -F - <<H3"))
-        self.assertIsNone(self.conferir("git commit -m '$(cat <<H7)'"))
+        self.assertIn("não se lê", self.conferir("git commit -F - <<H3"))
+        self.assertIn("não se lê", self.conferir("git commit -m '$(cat <<H7)'"))
 
     def test_fixup_so_fora_do_ramo_principal(self):
         for principal in ["main", "master"]:
