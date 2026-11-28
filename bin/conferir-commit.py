@@ -177,6 +177,34 @@ GIT_COM_ARGUMENTO = {"-C", "-c", "--git-dir", "--work-tree", "--namespace",
 # Opções curtas do git commit que levam argumento (na palavra seguinte ou
 # colado); -u e -S só o aceitam colado.
 COMMIT_COM_ARGUMENTO = set("mFCct")
+# As opções longas do git commit e do git merge (git <sub> --git-completion-helper,
+# git 2.56), para resolver as abreviações que o git aceita (--mes, --no-comm).
+GIT_LONGAS = {
+    "commit": """quiet verbose file author date message reedit-message reuse-message
+        fixup squash reset-author trailer signoff template edit cleanup status
+        gpg-sign all include interactive patch unified inter-hunk-context only
+        no-verify dry-run short branch ahead-behind porcelain long null amend
+        no-post-rewrite untracked-files pathspec-from-file pathspec-file-nul
+        verify post-rewrite""".split(),
+    "merge": """stat summary compact-summary log squash commit edit cleanup ff
+        ff-only rerere-autoupdate verify-signatures strategy strategy-option
+        message file into-name verbose quiet abort quit continue
+        allow-unrelated-histories progress gpg-sign autostash overwrite-ignore
+        signoff no-verify verify""".split(),
+}
+
+
+def longa_inteira(nome, sub):
+    """A opção longa inteira que nome abrevia no git sub, com o --no- das
+    negações; nome mesmo quando é inteira, ambígua ou desconhecida."""
+    todas = {f"--{o}" for o in GIT_LONGAS[sub]}
+    todas |= {f"--no-{o}" for o in GIT_LONGAS[sub] if not o.startswith("no-")}
+    if nome in todas:
+        return nome
+    candidatas = [o for o in todas if o.startswith(nome)]
+    return candidatas[0] if len(candidatas) == 1 else nome
+
+
 COMMIT_LONGAS_COM_ARGUMENTO = {"--message", "--file", "--reuse-message",
                                "--reedit-message", "--fixup", "--squash",
                                "--template", "--author", "--date", "--cleanup",
@@ -516,7 +544,7 @@ def commit_do_git(args, corpos, dir_, vars_, escritos):
                 (indice, p) for p in adicionados(args[k + 1:], dir_, vars_))
         return
     if k < len(args) and args[k] in ("commit", "merge"):
-        c = opcoes_do_commit(args[k + 1:], corpos, vars_)
+        c = opcoes_do_commit(args[k + 1:], corpos, vars_, args[k])
         c["mesclados"], c["ramos"], c["cria_commit"] = [], [], True
         c["indice"] = vars_.get("GIT_INDEX_FILE", "")
         indice = indice_para_comparar(vars_, dir_)
@@ -524,7 +552,7 @@ def commit_do_git(args, corpos, dir_, vars_, escritos):
         c["confere_tabela"] = args[k] == "commit" and c["indice"] is not None
         c["caminhos"] = [p and expande(p, vars_) for p in c["caminhos"]]
         if args[k] == "merge":
-            c["ramos"] = [r for r in (expande(r, vars_) for r in alvos(args[k + 1:]))
+            c["ramos"] = [r for r in (expande(r, vars_) for r in alvos(args[k + 1:], "merge"))
                           if r is not None]
             c["mesclados"] = [(f"o ramo {r}", [f"HEAD..{r}"]) for r in c["ramos"]]
             c["cria_commit"] = bool(c["mensagens"] or c["arquivo"])
@@ -546,15 +574,17 @@ ALVO_COM_ARGUMENTO = {"-m", "-F", "-s", "-X", "--message", "--file", "--strategy
                       "--strategy-option", "--into-name", "--cleanup", "--mainline"}
 
 
-def alvos(args):
+def alvos(args, sub=None):
     """O que um git merge ou um git cherry-pick leva: as palavras que não
     são opção, argumento de opção nem redirecionamento (os ramos do merge,
-    as revisões do cherry-pick, com o ^ das exclusões)."""
+    as revisões do cherry-pick, com o ^ das exclusões). Com sub, as
+    longas abreviadas se resolvem (longa_inteira): --mes x ramo."""
     achados, j = [], 0
     while j < len(args):
         p = args[j]
         j += 1
-        if p in ALVO_COM_ARGUMENTO:
+        if p in ALVO_COM_ARGUMENTO or (sub and p.startswith("--")
+                                       and longa_inteira(p, sub) in ALVO_COM_ARGUMENTO):
             j += 1
         elif not p.startswith("-") and not MARCADOR.match(p) and not REDIRECIONAMENTO.match(p):
             achados.append(p)
@@ -566,11 +596,13 @@ SELECAO_DO_COMMIT = {"a": "todos", "--all": "todos", "i": "inclui", "--include":
                      "o": "so", "--only": "so"}
 
 
-def opcoes_do_commit(args, corpos, vars_):
+def opcoes_do_commit(args, corpos, vars_, sub="commit"):
     """As opções que decidem a mensagem e o que entra no commit, lidas das
-    palavras depois de commit; o marcador de heredoc conta também depois do
-    --. O -m que cita variável sai expandido, ou None se ela não se resolve;
-    o corpo do heredoc em "$(cat <<'EOF' ...)" é literal."""
+    palavras depois de commit (ou de merge, em sub), com as longas
+    abreviadas resolvidas (longa_inteira); o marcador de heredoc conta
+    também depois do --. O -m que cita variável sai expandido, ou None se
+    ela não se resolve; o corpo do heredoc em "$(cat <<'EOF' ...)" é
+    literal."""
     c = {"mensagens": [], "arquivo": None, "heredoc": None,
          "reusa": False, "fixup": False, "caminhos": [], "todos": False,
          "inclui": False, "so": False}
@@ -608,6 +640,7 @@ def opcoes_do_commit(args, corpos, vars_):
             caminhos = True
         elif p.startswith("--"):
             nome, igual, arg = p.partition("=")
+            nome = longa_inteira(nome, sub)
             if nome == "--no-edit":
                 c["reusa"] = True
             if nome in SELECAO_DO_COMMIT:

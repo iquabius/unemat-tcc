@@ -769,6 +769,14 @@ class Mensagem(Base):
         self.assertIn("prefixo", self.conferir("(cd sub && true); git commit -F msg"))
         self.assertIn("prefixo", self.conferir("S=.; (S=sub); git commit -F $S/msg"))
 
+    def test_opcao_longa_abreviada(self):
+        # o git aceita a abreviação que não é ambígua
+        self.assertIn("prefixo", self.conferir("git commit --mes 'fix: x'"))
+        self.assertIn("prefixo", self.conferir("git commit --mess='fix: x'"))
+        # o argumento da longa abreviada não é ramo do merge
+        c, = cc.commits("git merge --mes 'Mescla o ramo x: y' x")
+        self.assertEqual(c["ramos"], ["x"])
+
     def test_m_com_variavel(self):
         for cmd in ['git commit -m "$MSG_NAO_HA"',
                     'git commit -m "$(cat msg)"',
