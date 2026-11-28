@@ -221,3 +221,90 @@ O =prettier --check= da pasta passou sem edição.
 - O =this.fila = [];=, que nenhum cenário distingue da fila deixada.
 - A leitura da marcação na base da integração, que a especificação não
   fixa, e as linhas da classe de lá que a leitura alcançou.
+
+* Mudança: as mensagens do salvamento saem do domínio
+
+  Em 2026-11-28, os literais "Salvando…" e "Salvo" e o texto da falha,
+  que interpolava a célula, do =mostrarSalvamento= passaram à tabela
+  =MENSAGENS= do =dominio.ts= (=salvando=, =salvo= e =falha=, que
+  recebe o nome da célula), pela regra de
+  =interfaces-graficas/AGENTS.md=, seção "Interface ou implementação
+  nova": as mensagens vêm do domínio, numa tabela em objeto literal
+  com =as const=, e a escolha pelo andamento e pela falha continua no
+  componente. O domínio já tinha =MENSAGEM_DE_ERRO=, desde a primeira
+  rodada, e =MENSAGEM_DE_CICLO=, desde a versão com a referência
+  circular; a versão com salvamento escrevera as dela no componente. As
+  outras três tecnologias tiveram a mesma mudança e apontam para esta
+  seção.
+
+** Receita
+
+   Igual nas quatro tecnologias: o =dominio.ts= ganha =MENSAGENS=, com
+   a falha numa função da célula, porque o texto leva o nome dela; o
+   =import= do domínio ganha =MENSAGENS=; cada literal dá lugar a
+   =MENSAGENS.salvando=, =MENSAGENS.salvo= ou a chamada de
+   =MENSAGENS.falha= com a célula da falha, e a junção da falha com
+   " Salvando…" fica no componente, como estava.
+   A tela não muda. Os cenários "salva edições em ordem" e "a falha
+   mantém a edição local e a fila continua" a conferem; os passos são o
+   domínio, o =import=, as trocas, e a conformidade e as capturas, que
+   não mudam.
+
+** O que se fez
+
+   Aqui, =const falha = this.falha && MENSAGENS.falha(this.falha);= e
+   os ramos do ternário com =MENSAGENS.salvando= e =MENSAGENS.salvo=. A
+   saída do =git diff= da aresta
+   =web-component+ciclo..web-component+ciclo+fila= ganhou a linha do
+   =import=, a mesma nas quatro tecnologias. As edições, na ordem; a 1
+   e a 2 fazem a mudança, e a 3 e a 4 restauram a consistência que a 2
+   quebrou (efeito dominó):
+
+   1. =dominio.ts= da interface: a =MENSAGENS=, depois de
+      =FORMULA_COM_FALHA=.
+   2. =src/main.ts=, no =mostrarSalvamento=: os três literais dão lugar
+      aos nomes da =MENSAGENS=.
+   3. =src/main.ts=, no =import= do domínio: =MENSAGENS=, depois de
+      =MENSAGEM_DE_ERRO=. Entre a 2 e a 3, o código citava um nome
+      sem o =import=, e nada o acusou, porque o teste só rodou depois
+      da 3.
+   4. =npm run comparacoes -- planilha=, que regrava o =.diff= da
+      aresta que chega a esta pasta, que a 2 deixara desatualizado e
+      que o =npm run comparacoes -- --conferir planilha= acusaria.
+
+   Conformidade desta pasta: 29 de 29, e as capturas ficaram iguais às
+   versionadas.
+
+** Decisões e APIs
+
+   - A falha é uma função da célula, =falha: (nome: string) => ...=, e
+     não um prefixo "Falha ao salvar" que o componente completaria com
+     a célula e o ponto: com o prefixo, a mensagem que a especificação
+     dá letra por letra ficaria metade no domínio e metade em cada
+     componente. A tabela fica com um valor que não é texto fixo, o
+     único entre as =MENSAGENS= do projeto.
+   - =MENSAGEM_DE_CICLO= e =MENSAGEM_DE_ERRO= ficam como estão, e não
+     entram na =MENSAGENS=: a troca mudaria também as oito pastas que
+     não salvam e os =.diff= das arestas delas, fora do que esta
+     mudança pede.
+
+** Fontes
+
+   O TypeScript Handbook, "Objects vs Enums", que valida a forma da
+   =MENSAGENS=, como a dos =ROTULOS= do Placar ao Vivo
+   ([[file:../../../placar-ao-vivo/nucleo/web-component/README.org][../../../placar-ao-vivo/nucleo/web-component/README.org]],
+   seção "Mudança: os rótulos da pausa saem do domínio"). Nada da
+   tecnologia muda na tela.
+
+** O que o teste pegou
+
+   Com a falha sem o ponto final no =dominio.ts=: o cenário "a falha
+   mantém a edição local e a fila continua", 28 de 29, nas quatro
+   tecnologias.
+
+** Para o autor confirmar
+
+   - A função na =MENSAGENS=, ao lado dos textos fixos.
+   - As duas formas de mensagem no mesmo domínio: as constantes soltas
+     da primeira rodada e da referência circular e a tabela do
+     salvamento.

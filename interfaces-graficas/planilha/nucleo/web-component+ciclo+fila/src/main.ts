@@ -4,6 +4,7 @@ import {
   ERRO,
   MENSAGEM_DE_CICLO,
   MENSAGEM_DE_ERRO,
+  MENSAGENS,
   avaliar,
   formatar,
   referencias,
@@ -238,14 +239,14 @@ class OrcamentoDoMes extends HTMLElement {
   }
 
   private mostrarSalvamento() {
-    const falha = this.falha && `Falha ao salvar ${this.falha}.`;
+    const falha = this.falha && MENSAGENS.falha(this.falha);
     this.salvamento.textContent =
       this.andamento === "salvando"
         ? falha
-          ? `${falha} Salvando…`
-          : "Salvando…"
+          ? `${falha} ${MENSAGENS.salvando}`
+          : MENSAGENS.salvando
         : this.andamento === "terminado"
-          ? falha || "Salvo"
+          ? falha || MENSAGENS.salvo
           : "";
   }
 
