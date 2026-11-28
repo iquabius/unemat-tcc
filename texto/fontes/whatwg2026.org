@@ -1,7 +1,7 @@
 #+title: whatwg2026: WHATWG (2026), HTML Standard: Server-Sent Events
 #+startup: overview
 
-* [[file:../comparacao.org::Contador: :: a lista de contadores][comparacao: a lista das mudanças da segunda rodada]], § 9.2.1 (a reconexão automática do SSE)
+* [[file:../comparacao.org::Contador: :: @@latex:\leavevmode@@ - a lista de contadores][comparacao: a lista das mudanças da segunda rodada]], § 9.2.1 (a reconexão automática do SSE)
 - Frase: “a queda simulada da conexão, com reconexão automática como a
   do EventSource do navegador (WHATWG, 2026, § 9.2.1) e com o aviso
   "Reconectando…" até o próximo lote”.

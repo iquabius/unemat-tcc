@@ -480,7 +480,7 @@
   forma, a definição com um exemplo.
 - Conferido: 2026-11-01.
 
-* [[file:../comparacao.org::Contador: :: a lista de contadores][comparacao: a lista das mudanças da segunda rodada]] (a referência circular), p. 54
+* [[file:../comparacao.org::Contador: :: @@latex:\leavevmode@@ - a lista de contadores][comparacao: a lista das mudanças da segunda rodada]] (a referência circular), p. 54
 - Frase: “a referência circular, que a Planilha acusa sem avaliar o
   ciclo, a exigência com que Kiss (2014, p. 54) discute a viscosidade do
   /Cells/”.
@@ -494,8 +494,8 @@
   planilha eletrônica lhe dá; que a Planilha acusa o erro sem avaliar o
   ciclo é da especificação do trabalho (ADR 0029).
 - Conferido: 2026-10-31.
-* [[file:../comparacao.org::Contador: :: a lista de contadores][comparacao: a lista das mudanças da segunda rodada]] (a duração nos dois sentidos), p. 21
-- Frase: “e a duração da viagem em dias, ligada à volta nos dois sentidos,
+* [[file:../comparacao.org::Contador: :: @@latex:\leavevmode@@ - a lista de contadores][comparacao: a lista das mudanças da segunda rodada]] (a duração nos dois sentidos), p. 21
+- Frase: “a duração da viagem em dias, ligada à volta nos dois sentidos,
   como as duas temperaturas do /Temperature Converter/ (Kiss, 2014,
   p. 21)”.
 - Trecho: “3.4 Temperature Converter / Challenges: working with

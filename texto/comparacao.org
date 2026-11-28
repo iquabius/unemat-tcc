@@ -517,41 +517,46 @@
   sobre o código da primeira [[gls:rodada]], e nela se lê a viscosidade, 56
   versões ao todo:
 
-  - Contador: :: a lista de contadores, com a remoção de um deles e o total
-    derivado, para o usuário contar várias coisas ao mesmo tempo; e a
-    reordenação dos contadores, arrastando, o gesto com que
-    [[textcite:maier2010][p. 1]] mostram os problemas do /Observer/, num exemplo
-    que traça o caminho do mouse, e pelos botões “subir” e “descer”, a
-    alternativa sem arrastar, com um ponteiro só, que a WCAG pede
-    [[cite:w3c2024][critério 2.5.7]], com o foco no contador movido, para o
-    usuário pôr os contadores na ordem que quiser, também sem precisar
-    arrastá-los;
-  - Login com Quarentena: :: o “lembrar meu nome”, para o usuário não digitar o
-    nome a cada entrada, e a quarentena depois de três falhas seguidas, que
-    [[textcite:berry2020][p. 539]] acrescentam ao painel na segunda versão dele,
-    para proteger a conta de quem tenta adivinhar a senha;
-  - Placar ao Vivo: :: a queda simulada da conexão, com reconexão automática
-    como a do =EventSource= do navegador [[cite:whatwg2026][§ 9.2.1]] e com o
-    aviso “Reconectando…”
-    até o próximo lote, para o usuário saber que a tabela parou por queda, e não
-    por pausa; o bolão, com os pontos de cada palpite e o total derivados, para
-    o usuário ver quantos pontos fez; a frequência de 1, 5 ou 10 s, que vai ao
-    servidor numa requisição à parte, para o usuário escolher de quanto em
-    quanto tempo os placares mudam; e o filtro dos jogos de um time, pedido ao
-    servidor 300 ms depois da última tecla, com o pedido anterior cancelado,
-    para o usuário achar os jogos do time sem a lista mudar a cada letra
-    digitada;
-  - Reserva de Passagem: :: a data de volta empurrada ao dia seguinte à ida
-    quando a ida passa dela, para o usuário não ter de corrigir a volta; e a
-    duração da viagem em dias, ligada à volta nos dois sentidos, como as duas
-    temperaturas do /Temperature Converter/ [[cite:kiss2014][p. 21]], para o
-    usuário escolher a volta pela data ou pelo número de dias;
-  - Planilha: :: a referência circular, que a Planilha acusa sem avaliar o
-    ciclo, a exigência com que [[textcite:kiss2014][p. 54]] discute a
-    viscosidade do /Cells/, para o usuário ver o erro em vez de a planilha
-    travar; e o salvamento de cada célula editada num servidor simulado, na
-    ordem das edições, com “Salvando…”, “Salvo” e a falha, para o usuário saber
-    se o que escreveu ficou guardado.
+  - Contador: :: @@latex:\leavevmode@@
+    - a lista de contadores, com a remoção de um deles e o total derivado, para
+      o usuário contar várias coisas ao mesmo tempo;
+    - a reordenação dos contadores, por arraste ou pelos botões “subir” e
+      “descer”, para o usuário pôr os contadores na ordem que quiser.
+      O arraste é o gesto com que [[textcite:maier2010][p. 1]] mostram os
+      problemas do /Observer/, num exemplo que traça o caminho do mouse.
+      Os botões são a alternativa sem arrastar, com um ponteiro só, que a WCAG
+      pede [[cite:w3c2024][critério 2.5.7]], com o foco no contador movido;
+  - Login com Quarentena: :: @@latex:\leavevmode@@
+    - o “lembrar meu nome”, para o usuário não digitar o nome a cada entrada;
+    - a quarentena depois de três falhas seguidas, que
+      [[textcite:berry2020][p. 539]] acrescentam ao painel na segunda versão
+      dele, para proteger a conta de quem tenta adivinhar a senha;
+  - Placar ao Vivo: :: @@latex:\leavevmode@@
+    - a queda simulada da conexão, com reconexão automática como a do
+      =EventSource= do navegador [[cite:whatwg2026][§ 9.2.1]] e com o aviso
+      “Reconectando…”
+      até o próximo lote, para o usuário saber que a tabela parou por queda, e
+      não por pausa;
+    - o bolão, com os pontos de cada palpite e o total derivados, para o usuário
+      ver quantos pontos fez;
+    - a frequência de 1, 5 ou 10 s, que vai ao servidor numa requisição à parte,
+      para o usuário escolher de quanto em quanto tempo os placares mudam;
+    - o filtro dos jogos de um time, pedido ao servidor 300 ms depois da última
+      tecla, com o pedido anterior cancelado, para o usuário achar os jogos do
+      time sem a lista mudar a cada letra digitada;
+  - Reserva de Passagem: :: @@latex:\leavevmode@@
+    - a data de volta empurrada ao dia seguinte à ida quando a ida passa dela,
+      para o usuário não ter de corrigir a volta;
+    - a duração da viagem em dias, ligada à volta nos dois sentidos, como as
+      duas temperaturas do /Temperature Converter/ [[cite:kiss2014][p. 21]],
+      para o usuário escolher a volta pela data ou pelo número de dias;
+  - Planilha: :: @@latex:\leavevmode@@
+    - a referência circular, que a Planilha acusa sem avaliar o ciclo, a
+      exigência com que [[textcite:kiss2014][p. 54]] discute a viscosidade do
+      /Cells/, para o usuário ver o erro em vez de a planilha travar;
+    - o salvamento de cada célula editada num servidor simulado, na ordem das
+      edições, com “Salvando…”, “Salvo” e a falha, para o usuário saber se o que
+      escreveu ficou guardado.
 
   Latências, tentativas, prazos e intervalos ficam fixos no domínio, iguais em
   todas as [[glspl:tecnologia]].

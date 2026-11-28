@@ -23,7 +23,7 @@
 - Observação: a quarentena é o “Login Panel 2.0” da p. 539 e entra na segunda
   rodada (ADR 0029); o nome da interface já a traz.
 - Conferido: 2026-10-13.
-* [[file:../comparacao.org::Contador: :: a lista de contadores][comparacao: a lista das mudanças da segunda rodada]], p. 539 (a quarentena)
+* [[file:../comparacao.org::Contador: :: @@latex:\leavevmode@@ - a lista de contadores][comparacao: a lista das mudanças da segunda rodada]], p. 539 (a quarentena)
 - Frase: “a quarentena depois de três falhas seguidas, que Berry e Serrano
   (2020, p. 539) acrescentam ao painel na segunda versão dele”.
 - Trecho: “let us evolve our login panel specification: for version 2.0,

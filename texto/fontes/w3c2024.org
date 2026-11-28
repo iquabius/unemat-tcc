@@ -19,9 +19,9 @@
   do leitor de tela, que é uma delas; “região” é a região viva que o papel
   =status= marca, que o critério não nomeia.
 - Conferido: 2026-11-01.
-* [[file:../comparacao.org::Contador: :: a lista de contadores][comparacao: a lista das mudanças da segunda rodada]], critério 2.5.7 (a reordenação sem arrastar)
-- Frase: “e pelos botões "subir" e "descer", a alternativa sem arrastar,
-  com um ponteiro só, que a WCAG pede (W3C, 2024, critério 2.5.7)”.
+* [[file:../comparacao.org::Contador: :: @@latex:\leavevmode@@ - a lista de contadores][comparacao: a lista das mudanças da segunda rodada]], critério 2.5.7 (a reordenação sem arrastar)
+- Frase: “Os botões são a alternativa sem arrastar, com um ponteiro só,
+  que a WCAG pede (W3C, 2024, critério 2.5.7)”.
 - Trecho: “Success Criterion 2.5.7 Dragging Movements (Level AA): All
   functionality that uses a dragging movement for operation can be
   achieved by a single pointer without dragging, unless dragging is
