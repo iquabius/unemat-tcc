@@ -1,17 +1,29 @@
 #+title: whatwg2026a: WHATWG (2026), HTML Standard: Event Loops
 #+startup: overview
 
-* [[file:../modelos.org::\[fn:motor\] Neste trabalho, o navegador][modelos: nota do motor de execução]], seção 8.1.7 (quem define o laço)
-- Frase: “O laço de eventos é definido pela especificação HTML (WHATWG,
-  2026, seção 8.1.7) e, no Chromium, implementado pelo escalonador do
-  Blink, que coordena as tarefas; o V8 executa o JavaScript e guarda a
-  fila das microtarefas (Chromium, 2026; V8, 2026).”
-- Trecho: “To coordinate events, user interaction, scripts, rendering,
-  networking, and so forth, user agents must use event loops as described
-  in this section.” (seção 8.1.7.1, “Definitions”)
-- Lido em: https://html.spec.whatwg.org/multipage/webappapis.html, em
-  2026-11-15.
-- Observação: corrige o que o autor lembrava, que o laço ficava no motor
-  de JavaScript; a “thread única” vale dentro de um agente, e os Web
-  Workers abrem outros (nota de fontes).
-- Conferido: 2026-11-15.
+* [[file:../modelos.org::O termo /\[\[gls:modelo-prog\]\]/ se usa aqui][modelos: O termo modelo de programação se usa aqui]], seção 8.1.7.3 e 8.1.7.4 (o laço tira uma tarefa de cada vez; o clique numa tarefa)
+- Frase: “O navegador entrega os eventos pelo laço de eventos (/event
+  loop/), que tira de uma das filas uma tarefa de cada vez e a executa; o
+  clique do usuário se dispara numa dessas tarefas (WHATWG, 2026, seção
+  8.1.7.3 e 8.1.7.4).”
+- Trecho: “Let taskQueue be one such task queue, chosen in an
+  implementation-defined manner.”, “Set oldestTask to the first runnable
+  task in taskQueue, and remove it from taskQueue.” e “Perform
+  oldestTask's steps.” (seção 8.1.7.3, “Processing model”, passos 2.1, 2.3
+  e 2.6); “Events sent in response to user input (e.g., click events) must
+  be fired using tasks queued with the user interaction task source.”
+  (seção 8.1.7.4, “Generic task sources”)
+- Lido em: =acervo/paginas-web/whatwg2026a-event-loops.html=, a página
+  “Web application APIs”, Living Standard de 2026-11-27.
+- Observação: até 2026-11-27, a frase citava a ECMA-262 (2015, seção
+  8.4), que fala dos /jobs/ da linguagem, e dizia que “cada tarefa executa
+  até o fim antes que outra comece”, o que a HTML não diz; o “um de cada
+  vez” do programa orientado a eventos vem de Madsen et al. (2017, p.
+  86:1), mais acima no capítulo. A citação da HTML saiu da nota do motor de
+  execução, que agora só diz como o Chromium implementa o laço. Antes, a
+  nota citava a seção 8.1.7.1: “To coordinate events, user interaction,
+  scripts, rendering, networking, and so forth, user agents must use
+  event loops as described in this section.”, lida na página em
+  2026-11-15; ela corrigiu o que o autor lembrava, que o laço ficava no
+  motor de JavaScript.
+- Conferido: 2026-11-28.

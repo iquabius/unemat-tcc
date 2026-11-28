@@ -448,14 +448,13 @@ navegador\footnote{Neste trabalho, o navegador é o Chrome Headless Shell 153.0.
 o Chromium sem janela que o Playwright 1.63.0 instala, com o motor de JavaScript
 V8 15.3.76.4, no Linux x86-64; o \texttt{tsc} só confere os tipos, e o Vite gera o
 JavaScript que ele executa.
-O laço de eventos é definido pela especificação HTML
-\cite[seção 8.1.7]{whatwg2026a} e, no Chromium, implementado pelo escalonador
-do Blink, que coordena as tarefas; o V8 executa o JavaScript e guarda a fila das
-microtarefas \cites{chromium2026}{v82026}.}: no programa orientado a eventos, é o ambiente, e não a
+No Chromium, o laço de eventos é implementado pelo escalonador do Blink, que
+coordena as tarefas; o V8 executa o JavaScript e guarda a fila das microtarefas
+\cites{chromium2026}{v82026}.}: no programa orientado a eventos, é o ambiente, e não a
 linguagem, que comanda \cite[p. 382]{krishnamurthi2019}.
-O navegador entrega os eventos pelo laço de eventos (\emph{event loop}), um de cada
-vez: cada tarefa executa até o fim antes que outra comece
-\cite[seção 8.4]{ecma2015}.
+O navegador entrega os eventos pelo laço de eventos (\emph{event loop}), que tira
+de uma das filas uma tarefa de cada vez e a executa; o clique do usuário se
+dispara numa dessas tarefas \cite[seção 8.1.7.3 e 8.1.7.4]{whatwg2026a}.
 As semânticas formais do React também modelam um laço de eventos
 \cites[][ p. 289:10]{lee2025}[][ p. 12:11]{madsen2020}.
 Cada \gls{modelo-prog} se constrói sobre esse \gls{modelo-comput}

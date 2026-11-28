@@ -2,9 +2,9 @@
 #+startup: overview
 
 * [[file:../modelos.org::\[fn:motor\] Neste trabalho, o navegador][modelos: nota do motor de execução]] (o escalonador do Blink)
-- Frase: “[...] e, no Chromium, implementado pelo escalonador do Blink,
-  que coordena as tarefas; o V8 executa o JavaScript e guarda a fila das
-  microtarefas (Chromium, 2026; V8, 2026).”
+- Frase: “No Chromium, o laço de eventos é implementado pelo escalonador
+  do Blink, que coordena as tarefas; o V8 executa o JavaScript e guarda a
+  fila das microtarefas (Chromium, 2026; V8, 2026).”
 - Trecho: “This directory contains the Blink Scheduler, which coordinates
   task execution in renderer processes.”
 - Lido em:
