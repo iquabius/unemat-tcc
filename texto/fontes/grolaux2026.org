@@ -138,14 +138,18 @@
   (tcc-t81w; docs/contras-dos-modelos-declarativos.md).
 - Conferido: 2026-10-26; a p. 13, em 2026-10-27; a p. 14, de novo em
   2026-11-11.
-* [[file:../modelos.org::Os dois modos imperativos da \[\[gls:orquestracao\]\]][modelos: Os dois modos imperativos da orquestração]], p. 9 (a sequencial)
+* [[file:../modelos.org::Os dois modos imperativos da \[\[gls:orquestracao\]\]][modelos: Os dois modos imperativos da orquestração]], p. 8-9 (a sequencial)
 - Frase: “Na sequencial, o código espera o próximo evento e segue em ordem,
   como permitem o /async/ e o /await/ (Grolaux; Nguyen; Vanderdonckt,
-  2026, p. 9).”
+  2026, p. 8-9).”
 - Trecho: “Async/Await enables asynchronous event processing to be written
-  in a sequential style” (p. 9)
-- Lido em: =acervo/grolaux2026-async-await-ui.pdf=, p. 3 do PDF.
-- Conferido: 2026-11-02.
+  in a sequential style” (p. 8); o =for await= “consumes the promises from
+  a stream, awaiting on each one of them, and using the resolved result as
+  the value for the iteration variable” (p. 9)
+- Lido em: =acervo/grolaux2026-async-await-ui.pdf=, p. 2 e 3 do PDF.
+- Observação: até 2026-11-27, a citação dava só a p. 9, mas o trecho do
+  estilo sequencial está na p. 8.
+- Conferido: 2026-11-02; de novo em 2026-11-27.
 * [[file:../modelos.org::Os dois modos imperativos da \[\[gls:orquestracao\]\]][modelos: Os dois modos imperativos da orquestração]], p. 9-10 (o cronômetro)
 - Frase: “No cronômetro do Código N, que conta os segundos, pausa no botão
   de parar e retoma no de iniciar, um laço =for await= consome os tiques
