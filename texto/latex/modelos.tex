@@ -240,10 +240,10 @@ assíncronas em estilo sequencial \cite[p. 9]{grolaux2026}.
 Numa implementação em JavaScript que guarda o estado da aplicação em variáveis
 globais, o \emph{async} e o \emph{await} não ajudam a coordenar esse estado
 \cite[p. 535 e 538]{berry2020}.
-Escrita com \emph{callbacks}, uma sequência de operações assíncronas fica aninhada,
-um \emph{callback} dentro do outro, num código difícil de entender que se costuma
-chamar de \emph{callback hell}, como no Código \ref{code:callbacks-aninhados}
-\cite[p. 9]{grolaux2026}.
+Quando o programador aninha os \emph{callbacks} para encadear operações
+assíncronas, um dentro do outro, o código fica difícil de entender e às vezes
+se chama de \emph{callback hell}, como no Código \ref{code:callbacks-aninhados}
+\cites[][ p. 9]{grolaux2026}[][ p. 86:4]{madsen2017}.
 Com as \emph{promises}, as reações encadeadas aparecem uma depois da outra, no
 mesmo nível \cite[p. 86:4]{madsen2017}.
 A estrutura aninhada se achata, mas a lógica complexa continua presa em

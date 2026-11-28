@@ -177,10 +177,11 @@
 - Lido em: =acervo/grolaux2026-async-await-ui.pdf=, p. 4 do PDF.
 - Conferido: 2026-11-02.
 * [[file:../modelos.org::O JavaScript ganhou alternativas ao][modelos: O JavaScript ganhou alternativas ao callback]], p. 9 (o callback hell do Listing 1)
-- Frase: “Escrita com /callbacks/, uma sequência de operações assíncronas
-  fica aninhada, um /callback/ dentro do outro, num código difícil de
-  entender que se costuma chamar de /callback hell/, como no Código N
-  (Grolaux; Nguyen; Vanderdonckt, 2026, p. 9).”
+- Frase: “Quando o programador aninha os /callbacks/ para encadear
+  operações assíncronas, um dentro do outro, o código fica difícil de
+  entender e às vezes se chama de /callback hell/, como no Código N
+  (Grolaux; Nguyen; Vanderdonckt, 2026, p. 9; Madsen; Lhoták; Tip, 2017,
+  p. 86:4).”
 - Trecho: “To manage I/O operations in single-threaded JavaScript,
   developers traditionally used callbacks. However, nesting these for
   sequential operations leads to callback hell [13] (Listing 1), making
@@ -189,5 +190,10 @@
 - Lido em: =acervo/grolaux2026-async-await-ui.pdf=, p. 3 do PDF (p. 9).
 - Observação: a listagem =code:callbacks-aninhados=
   (=texto/codigo/callbacks-aninhados.js=) copia o Listing 1 como está no
-  artigo, com a aprovação do autor de 2026-11-14.
-- Conferido: 2026-11-14.
+  artigo, com a aprovação do autor de 2026-11-14. A frase dizia que a
+  sequência escrita com /callbacks/ “fica aninhada” e que o código é
+  difícil de entender; a fonte diz que é aninhá-los que leva ao /callback
+  hell/ e que o código fica difícil de manter. Desde 2026-11-27, a frase
+  diz o aninhamento como escolha do programador, e o “entender” vem de
+  Madsen et al. (2017, p. 86:4), citados junto.
+- Conferido: 2026-11-14; de novo em 2026-11-27.
