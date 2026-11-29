@@ -828,7 +828,11 @@ diferença entre os \glspl{modelo-prog} fica \emph{mantida}, \emph{ampliada},
 \gls{posicao} do modelo \emph{sobe}, \emph{desce} ou \emph{fica igual}.
 Na terceira, os mesmos rótulos têm outra base.
 A célula compara a coluna a que cada passo chega com a coluna de que ele
-parte, que entra com a \gls{posicao} da segunda \gls{rodada}.
+parte, com a \gls{posicao} que essa coluna já tem.
+As colunas do Web Component, do React e do Solid entram com a \gls{posicao}
+da segunda \gls{rodada}, e as três que a terceira cria e de que outro passo
+parte, o React com \texttt{useReducer}, o Solid com mensagem e o React com RxJS, com
+a que um passo anterior lhes deu.
 A linha compara a diferença entre o React e o Solid nos lados do quadrado com
 a mesma \gls{orquestracao}: por atribuição, na segunda \gls{rodada}; por
 mensagem, no React com \texttt{useReducer} e no Solid com mensagem; e por acumulação,
