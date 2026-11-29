@@ -833,7 +833,7 @@
   A coluna do modelo do Lit e do React, a mesma célula, se divide em duas, uma
   por [[gls:tecnologia]], para ficar à vista onde as duas discordam.
   Cada célula dá a [[gls:posicao]] do modelo na [[gls:dc]] e de que interface
-  vem a evidência.
+  vem cada evidência.
   Quando o [[gls:sinal-escrito]] está na [[gls:montagem]] da tela ou no
   [[gls:modelo-compon]], a célula leva, ao lado da [[gls:posicao]], a marca
   /montagem/ ou /modelo de componente/, e a diferença fica fora dos rótulos dos

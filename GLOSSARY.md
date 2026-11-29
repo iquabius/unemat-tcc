@@ -755,7 +755,7 @@ que saíram em 08/10/2026
 
 **Posição**:
 Onde um modelo de programação fica numa DC, pela notação de cada
-tecnologia, com a interface de onde vem a evidência: o que a avaliação diz
+tecnologia, com as interfaces de onde vem cada evidência: o que a avaliação diz
 dele na dimensão, "how it lies on each dimension" (Blackwell e Green,
 2003), a célula da tabela-síntese, salvo a que leva a marca "dividida",
 quando duas interfaces apontam em sentidos opostos (ADR 0017). Da
