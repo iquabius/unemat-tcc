@@ -84,7 +84,9 @@ A saída que conta é a menor que se achou no uso recomendado:
   encurtar a saída;
 - valem só as formas com o que a tecnologia traz, no uso que a
   documentação dela recomenda, e o contrato continua valendo depois da
-  mudança;
+  mudança; nas três colunas da terceira rodada com forma de controle
+  (GLOSSARY.md), que a documentação não mostra, essa forma fica como o
+  passo a fixou, e o resto segue a documentação;
 - outro agente tenta encurtar a saída antes da leitura, e o texto diz
   "o menor que se achou";
 - se outra forma mudar a ordem entre as tecnologias, o texto registra
@@ -96,7 +98,7 @@ partir da versão anterior à mudança, o lugar no corte e a pasta por
 versão, em 09/11/2026, o nome da mudança comparada e o filtro dos
 jogos no lugar da frequência como a do Placar ao Vivo, e em
 10/11/2026, o lugar e o nome das pastas e os cenários por mudança
-(tcc-q8bi).
+(tcc-q8bi), e em 29/11/2026, a forma de controle nas três colunas.
 
 Em vez de: a menor edição de cada mudança, no código em que ela se faz,
 para as duas viscosidades, e a terceira rodada medida igual (ADR 0029,
