@@ -208,7 +208,7 @@ Fontes revisadas:
   por mutação direta, sem DOM virtual. Conferido em 07/11/2026, p. 7 do
   PDF; os trechos estão em `texto/fontes/grolaux2026.org`.
 - Bahr (2025, `bahr2025`), pré-publicação, p. 25: o Svelte entre os
-  *frameworks* em que os *signals* são células graváveis, alteradas por
+  *frameworks* em que os *signals* são graváveis, alterados por
   *setters* nos *callbacks* de evento. Conferido em 07/11/2026.
 - Borze et al. (2025), EMES, IEEE, sem entrada: duas páginas (clima e
   notícias) em React e em Svelte, com o pacote menor e o carregamento
