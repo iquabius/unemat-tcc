@@ -20,9 +20,10 @@
 - Conferido: 2026-11-01.
 
 * [[file:../comparacao.org::No Solid, a tela também se monta em JSX][comparacao: No Solid, a tela também se monta em JSX]] (o Solid atualiza só os trechos)
-- Frase: “No Solid, a tela também se monta em JSX, mas o componente não se
-  reexecuta, e a alteração de um /signal/ atualiza só os trechos da tela
-  que dependem dele (Lee; Ahn; Yi, 2025, p. 289:38; SolidJS, 2026)”.
+- Frase: “No Solid, a tela também se monta em JSX (SolidJS, 2026f), mas
+  o componente não se reexecuta, e a alteração de um /signal/ atualiza só
+  os trechos da tela que dependem dele (Lee; Ahn; Yi, 2025, p. 289:38;
+  SolidJS, 2026)”, no trecho da atualização só dos trechos da tela.
 - Trecho: “data entities (signals) will maintain a list of their
   subscribers (effects). This is a way to notify subscribers whenever a
   signal they observe changes.” (l. 70); “In Solid, updates are made to the

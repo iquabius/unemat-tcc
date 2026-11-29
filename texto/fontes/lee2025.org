@@ -55,10 +55,12 @@
   especificação do componente que o React relê, a da tabela.
 - Conferido: 2026-10-09; de novo em 2026-10-31.
 * [[file:../comparacao.org::No Solid, a tela também se monta em JSX][comparacao: No Solid, a tela também se monta em JSX]] (o Solid não reexecuta), p. 289:38
-- Frase: “No Solid, a tela também se monta em JSX, mas o componente não se
-  reexecuta, e a alteração de um /signal/ atualiza só os trechos da tela
-  que dependem dele (Lee; Ahn; Yi, 2025, p. 289:38; SolidJS, 2026)”.
-- Trecho: o mesmo da Tabela 2: “Re-read Spec.” é “No” no Solid.
+- Frase: “No Solid, a tela também se monta em JSX (SolidJS, 2026f), mas
+  o componente não se reexecuta, e a alteração de um /signal/ atualiza só
+  os trechos da tela que dependem dele (Lee; Ahn; Yi, 2025, p. 289:38;
+  SolidJS, 2026)”.
+- Trecho: o mesmo da Tabela 2: “Re-read Spec.” é “No” no Solid, que
+  sustenta o “o componente não se reexecuta”.
 - Lido em: =acervo/lee2025-react-trace.pdf=, p. 38 do PDF (apêndice C).
 - Conferido: 2026-10-31.
 

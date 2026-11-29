@@ -22,3 +22,13 @@
   a diferença entre reler e não reler o componente é de Lee, Ahn e Yi
   (2025, p. 289:38), revisados.
 - Conferido: 2026-11-15; na cópia, em 2026-11-28.
+* [[file:../comparacao.org::No Solid, a tela também se monta em JSX][comparacao: No Solid, a tela também se monta em JSX]] (a tela em JSX)
+- Frase: “No Solid, a tela também se monta em JSX (SolidJS, 2026f)”
+- Trecho: “Solid compiles your JSX down to efficient real DOM updates.”
+  (l. 74); “To use Solid with JSX (_recommended_), run:” (l. 147).
+- Lido em: =acervo/paginas-web/solidjs2026f-solid-readme.md=, l. 74 e
+  147.
+- Observação: o README chama o JSX de recomendado, e não de único; a
+  frase fala das implementações deste trabalho, que usam JSX. Checagem
+  adversarial da v0.13, passada 2.
+- Conferido: 2026-11-28.
