@@ -720,7 +720,7 @@ _Avoid_: screenshot, print
 **DC**:
 Dimensão Cognitiva de Notações (Green, 1989; Blackwell e Green, 2003). O
 trabalho percorre as 14 canônicas em cada rodada (ADR 0017): nível de
-abstração, proximidade de descrição, consistência, concisão, operações
+abstração, proximidade de descrição, consistência, prolixidade, operações
 mentais difíceis, dependências ocultas, expressividade de papel, notação
 secundária, viscosidade, propensão a erros, compromisso prematuro,
 avaliação progressiva, visibilidade e provisoriedade.

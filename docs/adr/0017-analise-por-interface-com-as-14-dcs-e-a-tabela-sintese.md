@@ -59,7 +59,7 @@ seleção prévia por perfil de atividade: o perfil de Blackwell e Green
 adequação à atividade, onde a posição se confronta com o que a
 atividade pede, e a revisão da análise enxuga depois o que se repete
 entre rodadas e DCs (decisões do autor em 24/10/2026, tcc-ie1y, e em
-20/11/2026, o perfil só na adequação). A concisão se apoia nas linhas
+20/11/2026, o perfil só na adequação). A prolixidade se apoia nas linhas
 não vazias e sem comentários, sem o domínio e o estilo, contadas por um
 script a versionar (tcc-hlh7).
 

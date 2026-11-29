@@ -374,7 +374,7 @@ sem fonte primária; o mais próximo é um "CDs-lite" para iniciantes
 subagente.
 
 - Da notação: nível de abstração, proximidade de descrição, consistência,
-  concisão, operações mentais difíceis, dependências ocultas,
+  prolixidade, operações mentais difíceis, dependências ocultas,
   expressividade de papel (*role-expressiveness*, nome decidido em
   12/10/2026) e notação secundária.
 - Do sistema, que o ambiente agrava ou protege: viscosidade (só o sistema
@@ -556,7 +556,7 @@ React, `ref` com `createEffect` no Solid; `FocusRequester` com
 Demonstração: o capítulo 4 de Kiss (2014) não é só demonstração; avalia
 Scala.Rx, ReactFX e Elm pelas mesmas dimensões do capítulo 3, o Elm em 4
 das 7 tarefas (p. 80-96), e fecha com um veredito por dimensão (p. 97:
-nível de abstração mais exigente, difusão e viscosidade "slightly
+nível de abstração mais exigente, prolixidade e viscosidade "slightly
 higher", dependências ocultas e propensão a erros "reduced"). Foi
 considerado e recusado como molde para tirar tecnologias da análise
 principal (ADR 0013).
@@ -655,7 +655,7 @@ Nenhuma das fontes lidas usa modelo de linguagem para aplicar as DCs.
 | atribuir à notação o que é do sistema | "only a system, comprising all three, can be viscous"; o risco de "analysing the wrong level of interaction" | Green e Blackwell 1998, p. 8 e 9 |
 | esquecer o subdispositivo | as dimensões dos subdispositivos "must be analyzed separately" | Blackwell e Green 2003, p. 115 |
 | operação mental difícil que é do problema, e não da notação | "the problematic mental operations must lie at the notational level"; o teste: "combining two or three of the offending objects" piora muito | Green e Petre 1996, p. 150 |
-| confundir concisão com proximidade de descrição | a concisão "independently of closeness-of-mapping" | Green e Petre 1996, p. 148 |
+| confundir prolixidade com proximidade de descrição | a prolixidade "independently of closeness-of-mapping" | Green e Petre 1996, p. 148 |
 | confundir visibilidade com dependência oculta | "Visibility measures the number of steps needed to make a given item visible, hidden dependencies describes whether relationships are manifest" | Green e Petre 1996, p. 162 |
 | confiar na primeira impressão da viscosidade | o fluxo de dados parece pouco viscoso: "That is not so" | Green e Petre 1996, p. 161 |
 | idem | a mudança de baixo nível dá "a misleading impression of low viscosity" | Green e Blackwell 1998, p. 12 |

@@ -7,7 +7,7 @@ serve a nenhuma; a classificação é provisória.
 
 ## 26/09/2026, Android (commits `58277f3` a `274f7e9`)
 
-- **Lista, o que cada notação exige** (nível de abstração, concisão): no
+- **Lista, o que cada notação exige** (nível de abstração, prolixidade): no
   Views, `RecyclerView`, um `Adapter` com `ViewHolder` e um *layout* por
   item, e o código avisa a mudança com `notifyDataSetChanged()`, que refaz
   tudo como o `.empty().append()` do jQuery (`ListAdapter` com `DiffUtil`
@@ -84,7 +84,7 @@ que o Angular obrigou a escrever diferente.
   `EventTarget | null`). Os `<select>` usam `$any($event.target).value`,
   que desliga a checagem; o Solid tipa `e.currentTarget` em todos e só
   precisa do `as TipoDeVoo`.
-- **O *template* só enxerga membros da classe** (concisão, viscosidade;
+- **O *template* só enxerga membros da classe** (prolixidade, viscosidade;
   commits `21bcd64` e `ccc4db6`): cada função ou constante do domínio
   usada no *template* é repassada como campo (`protected readonly
   formatarPreco = formatarPreco;`): quatro na Lista, dois a quatro por
@@ -100,7 +100,7 @@ que o Angular obrigou a escrever diferente.
   `providers` da `Loja` e `inject()` nos componentes, e o `effect`
   precisa nascer num contexto de injeção (construtor ou campo).
 - **Sintaxe do *template* no lugar dos componentes de controle**
-  (proximidade de descrição, concisão): `@if (x; as erro)` e `@else if`
+  (proximidade de descrição, prolixidade): `@if (x; as erro)` e `@else if`
   no lugar de `<Show when fallback>`, `@for` com `track` obrigatório no
   lugar de `<For>`, que usa a referência, e `@let` para o valor de cada
   linha, que no Solid é uma variável dentro da função do `<For>`. O
@@ -135,7 +135,7 @@ Lista; o *desktop* ainda não é plataforma do TCC
   `:invalido`, no papel do `aria-invalid`, só muda por
   `pseudoClassStateChanged`, e a tela a acompanha com um `subscribe`. O
   `addListener` da primeira versão não rodava com o valor inicial.
-- **O `DocumentListener` não tem *adapter*** (difusão, viscosidade): o
+- **O `DocumentListener` não tem *adapter*** (prolixidade, viscosidade): o
   Swing avisa a alteração do texto por uma interface de três métodos, sem
   classe *adapter* no JDK 25, e a tela escreve os três corpos iguais.
 - **O FXML não enxerga o que vem depois** (propensão a erros): o rótulo
@@ -234,7 +234,7 @@ requisitos da segunda rodada".
   `igualAoDaWeb` em `implementacoes/dados-ao-vivo/dominio-kotlin/test/DominioTest.kt`,
   com `@Ignore`.
 - **O negrito da linha destacada pede código na tela do Views**
-  (aparência, concisão): os seletores de `res/color/` e `res/drawable/`
+  (aparência, prolixidade): os seletores de `res/color/` e `res/drawable/`
   trocam a cor e o fundo pelo estado da view, mas não o peso da fonte, e
   nenhum caminho só em XML o faz da API 26 à 37. O `receber()` da
   `MainActivity` ativa a linha, para o fundo, e põe o negrito em cada
@@ -254,7 +254,7 @@ requisitos da segunda rodada".
 
 Swing e JavaFX, com a tela do JavaFX em código, no Formulário.
 
-- **O `JLabel` não quebra linha** (expressividade, concisão): a
+- **O `JLabel` não quebra linha** (expressividade, prolixidade): a
   confirmação de ida e volta pede 891 px numa coluna de 384, e o `JLabel`
   a cortava com reticências na janela. O Swing escreve o parágrafo de
   várias linhas como `JTextArea`, só de leitura e fora da ordem do Tab

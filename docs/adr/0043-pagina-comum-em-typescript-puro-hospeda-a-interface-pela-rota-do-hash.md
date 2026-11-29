@@ -11,7 +11,7 @@ tela (ADR 0029).
 Critérios:
 
 - nas implementações, só a notação comparada, para a contagem de linhas
-  da concisão (ADR 0017) e a leitura por DC;
+  da prolixidade (ADR 0017) e a leitura por DC;
 - o teste tira a interface da tela e a põe de volta;
 - na notação, só o mecanismo de um programa real, sem gancho que só o
   teste use;

@@ -85,7 +85,7 @@ resumidas. As comparações com o Web Component são do código de
   métodos obrigam a implementar todos, salvo quando a API traz uma
   classe *adapter*. O `DocumentListener`, que avisa a alteração do
   texto, tem três métodos e nenhum *adapter* no JDK 25: a tela escreve
-  uma classe anônima com três corpos iguais (leitura nossa: difusão e
+  uma classe anônima com três corpos iguais (leitura nossa: prolixidade e
   viscosidade, sem equivalente no `addEventListener("input")` do Web
   Component nem no `doAfterTextChanged` do Android, que vem de uma
   biblioteca).
@@ -166,7 +166,7 @@ resumidas. As comparações com o Web Component são do código de
   tratador e os `fx:id` ligam o XML ao controlador por *strings*,
   conferidas só ao carregar (leitura nossa: dependência oculta). Kiss
   (2014, p. 38, nota 19) não usou FXML porque pioraria o nível de
-  abstração e não melhoraria a difusão, pela verbosidade do XML.
+  abstração e não reduziria a prolixidade, pela verbosidade do XML.
 
 **Linhas da tela.** Contagem preliminar, linhas não vazias e sem
 comentários, com os *imports*, do arquivo da tela (sem domínio, estilo
@@ -359,7 +359,7 @@ ainda sem o *script* do ADR 0017.
 | Formulário | 307 (224) | 91 | 162 | 121 | 127 |
 | Lista | 226 (174, dois `.ui`) | 51 | 138 | 65 | 79 |
 
-Leitura nossa: a diferença de concisão vem sobretudo do formato do
+Leitura nossa: a diferença de prolixidade vem sobretudo do formato do
 `.ui`, e não do modelo de programação. O C++ da coordenação tem 83
 linhas no Formulário e 52 na Lista, contra 79 e 77 do Kotlin do Views.
 
@@ -440,7 +440,7 @@ olhar (dependências ocultas, propensão a erros, viscosidade):
 - **JavaFX**: dependências explícitas, na API fluente ou listadas em
   `super.bind(...)` e `createXBinding` (tutorial da Oracle, Release 8;
   Kiss 2014, p. 28-29, vê nisso dependências visíveis, mas viscosidade e
-  difusão piores); na implementação, a dependência esquecida compila e
+  prolixidade piores); na implementação, a dependência esquecida compila e
   passa no teste de conformidade (`docs/plataformas/desktop.md`, seção
   "Swing × JavaFX (Java)");
 - **WPF**: o caminho do *binding* vai numa *string* do XAML, resolvida por

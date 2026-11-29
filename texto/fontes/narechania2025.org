@@ -16,7 +16,7 @@
 - Observação: entrou nos trabalhos relacionados por decisão do autor de
   2026-11-01, que a quer também na introdução; a nota
   =docs/trabalhos-relacionados-e-lacuna.md= a chama de “o mais perto da
-  lacuna”. As dimensões da autoavaliação são a consistência, a difusão,
+  lacuna”. As dimensões da autoavaliação são a consistência, a prolixidade,
   as operações mentais difíceis e a viscosidade (nota, seção
   “Autoavaliações pelas DCs de bibliotecas de controles”).
 - Conferido: 2026-11-01.

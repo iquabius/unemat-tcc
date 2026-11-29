@@ -1,0 +1,19 @@
+#+title: machado2015: Machado (2015), Uma Linguagem de Descrição Arquitetural baseada em uma Arquitetura de Referência para Sistemas Ubíquos
+#+startup: overview
+
+* [[file:../comparacao.org::- Nível de abstração: :: os tipos e a disponibilidade][comparacao: a lista das 14 DCs]], p. 110 (a prolixidade)
+- Frase: “Prolixidade: a verbosidade da linguagem. O nome em português é
+  o da tradução de Machado (2015, p. 110).”
+- Trecho: Tabela 8.2, “Dimensões do Framework CDN”: “Prolixidade” com a
+  descrição “Verbosidade da linguagem” (p. 110); na seção 8.3.11,
+  “Prolixidade”: “A prolixidade caracteriza-se pela redundância ou
+  excesso de informações ou representações que podem ofuscar outros itens
+  mais relevantes.” (p. 118)
+- Lido em: =acervo/machado2015-descricao-arquitetural.pdf=, p. 122 e 130
+  do PDF (p. 110 e 118).
+- Observação: a tese traduz a /diffuseness/ de Blackwell e Green (2003,
+  p. 117), “verbosity of language”; o texto usava “concisão”, que nomeava
+  o polo oposto, e “difusão” na frase de Kiss (2014, p. 97), e a escolha
+  de “prolixidade” é do autor (2026-11-29). As outras traduções da
+  Tabela 8.2 que diferem das do texto ficam na lista de revisão.
+- Conferido: 2026-11-29.

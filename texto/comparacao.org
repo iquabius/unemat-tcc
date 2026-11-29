@@ -720,7 +720,7 @@
   úteis [[cite:blackwell2001][p. 332]].
   Para a análise, o trabalho as agrupa pelo que descrevem.
   Oito tratam da [[gls:notacao]]: /nível de abstração/, /proximidade de
-  descrição/, /consistência/, /concisão/, /operações mentais difíceis/,
+  descrição/, /consistência/, /prolixidade/, /operações mentais difíceis/,
   /dependências ocultas/, /expressividade de papel/ e /notação secundária/.
   Para [[textcite:green2006][p. 334]], duas delas, a expressividade de papel e
   as operações mentais difíceis, sempre foram mal descritas.
@@ -820,7 +820,7 @@
   lê no registro das edições, na ordem em que se fizeram.
   As outras dez mudanças da segunda [[gls:rodada]] ficam sem rótulo de
   viscosidade, e com elas o Contador, a Reserva de Passagem e a Planilha.
-  A concisão tem ainda o apoio de uma contagem das linhas não vazias e sem
+  A prolixidade tem ainda o apoio de uma contagem das linhas não vazias e sem
   comentários de cada implementação, sem o domínio e o estilo, e com a
   [[gls:montagem]] da tela onde ela estiver: no Web Component, o texto em
   [[gls:html]] e os =createElement=; no Lit, o /template/; no React e no Solid,
@@ -1033,7 +1033,8 @@
     e compromete a usabilidade (p. 117).
     No [[gls:dom]], um tratador de clique se liga tanto pela propriedade
     =onclick= quanto por =addEventListener=.
-  - Concisão: :: a verbosidade da linguagem.
+  - Prolixidade: :: a verbosidade da linguagem.
+    O nome em português é o da tradução de [[textcite:machado2015][p. 110]].
     Há [[glspl:notacao]] prolixas, ou que ocupam espaço demais na área de
     exibição (p. 117).
     A função de seta escreve um /callback/ com menos símbolos que a expressão

@@ -139,10 +139,10 @@
   dimensions Diffuseness and Viscosity are slightly higher compared to the
   solutions from chapter 3.” (4.4, “Verdict”, p. 97)
 - Lido em: =acervo/kiss2014-oo-fp-gui.pdf=, p. 103 do PDF (p. 97).
-- Observação: “prolixo” e “resistente à mudança” dizem a difusão e a
+- Observação: “prolixo” e “resistente à mudança” dizem a prolixidade e a
   viscosidade, que a introdução ainda não apresentou.
   O trecho dá o mesmo custo, e maior, ao Elm; o “em geral” da abstração
-  vale para as interfaces juntas: no Contador, a difusão caiu (p. 70).
+  vale para as interfaces juntas: no Contador, a prolixidade caiu (p. 70).
 - Conferido: 2026-11-24.
 
 * [[file:../intro.org::fez essa comparação entre][intro: Kiss fez essa comparação entre paradigmas]], p. v, 11 e 12-14 (a comparação por seis das DCs)
@@ -369,7 +369,7 @@
 - Conferido: 2026-11-01.
 * [[file:../modelos.org::Três trabalhos compararam formas de programar][modelos: Três trabalhos compararam formas de programar]], p. 97 (o resultado do ReactFX e do Elm)
 - Frase: “Com o ReactFX, e mais ainda com o Elm, o nível de abstração ficou
-  mais exigente, e a difusão e a viscosidade, um pouco maiores, enquanto
+  mais exigente, e a prolixidade e a viscosidade, um pouco maiores, enquanto
   as dependências ocultas e a propensão a erros diminuíram (Kiss, 2014,
   p. 97) [...].”
 - Trecho: “In the case of ReactFX, and considerably moreso in the case of

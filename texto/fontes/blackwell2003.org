@@ -129,8 +129,11 @@
   trabalho, e não da fonte, e a abertura da seção o diz; nenhum deles
   toca o que distingue o Web Component do React (sem a marca nova do
   HTML, o CSS ao lado do componente nem a tela dividida em três arquivos,
-  que a conferência de 2026-11-01 apontou).
-- Conferido: 2026-11-01.
+  que a conferência de 2026-11-01 apontou). Em 2026-11-29, a
+  /diffuseness/ passou de “concisão”, que nomeava o polo oposto ao da
+  fonte, a “prolixidade”, a tradução de Machado (2015, p. 110), que a
+  definição cita (texto/fontes/machado2015.org).
+- Conferido: 2026-11-01; a /diffuseness/, de novo em 2026-11-29.
 * [[file:../comparacao.org::A comparação fecha numa tabela-síntese][comparacao: A comparação fecha numa tabela-síntese]], p. 107-108 e 118
 - Frase: “A comparação fecha numa tabela-síntese, que reúne o perfil de
   cada modelo de programação nas DCs (Blackwell; Green, 2003, p. 107-108

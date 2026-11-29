@@ -48,7 +48,7 @@ guardaria só o que muda a cada passo, mas no React os
 comandos viram funções que devolvem a lista nova (falha o terceiro).
 
 Custo: a diferença entre guardar o comando e guardar a fotografia, em
-que Kiss viu a vantagem do Scala em viscosidade, concisão, propensão a
+que Kiss viu a vantagem do Scala em viscosidade, prolixidade, propensão a
 erros e nível de abstração (p. 46-48), não entra na análise, e o
 arrastar da segunda rodada (ADR 0029) entra como mais uma fotografia em
 todas, o caso barato de Kiss (p. 47); nas três tecnologias que

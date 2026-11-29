@@ -435,7 +435,7 @@ fatos e a pergunta, como no guia de leitura:
   em `:30`; no destino, o `setContador` está em
   `web-component-signals/src/main.ts:24`, e a leitura `contador()`, dentro do
   `createEffect`, em `:31`.
-- **Concisão.** Pergunta da ficha: quantos símbolos a notação pede para dizer algo?
+- **Prolixidade.** Pergunta da ficha: quantos símbolos a notação pede para dizer algo?
   O `git diff` dá 12 inserções e 11 remoções sem comentários, e não separa a
   montagem da tela, a coordenação e a ligação, o que a ficha pede; a contagem da
   DC é por implementação, e não pela saída do `git diff`.

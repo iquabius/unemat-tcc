@@ -27,7 +27,7 @@ termos, com a sigla quando houver (`sec:dcs`, e não
 dotfiles, a partir da lista `gambi/org-document-files` do
 `.dir-locals.el`: o título sem `CUSTOM_ID` sai com `sec:` mais o título
 sem acento, com hífens, e o repetido leva antes o do ancestral mais
-próximo que não se repete (`sec:contador-concisao`). Ele fica só para o
+próximo que não se repete (`sec:contador-prolixidade`). Ele fica só para o
 título novo que ainda não tem chave, e o org-ref o lista no `C-u C-c ]`.
 
 Em vez de: o rótulo pelo título, congelado como `CUSTOM_ID` ao ser

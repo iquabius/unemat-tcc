@@ -104,7 +104,7 @@ Fontes revisadas, teses e dissertações:
   Harvard que deu origem ao Elm; no `refs.bib`, `periferico`.
 - Kiss (2014, `kiss2014`), dissertação de mestrado em Hannover: o Elm em quatro das sete
   tarefas do 7GUIs, porque o tempo acabou para as outras (p. 96), e,
-  pelas DCs, um nível de abstração mais exigente e a difusão e a
+  pelas DCs, um nível de abstração mais exigente e a prolixidade e a
   viscosidade um pouco maiores, com menos dependências ocultas e menos
   propensão a erros (p. 97). Conferido em 07/11/2026, p. 102 e 103 do
   PDF; os trechos estão em `texto/fontes/kiss2014.org`.
