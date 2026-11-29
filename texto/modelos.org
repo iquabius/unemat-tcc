@@ -367,8 +367,8 @@ trabalhos relacionados.
   “imperativo”; para [[textcite:disch2025][p. 93]], a maioria dos /frameworks/
   de interface atuais é imperativa, porque o estado é mutável e compartilhado, e
   os /callbacks/ o leem e o alteram.
-  Por isso, este trabalho dá o grau a cada eixo do [[gls:modelo-prog]], e não à
-  [[gls:tecnologia]].
+  Este trabalho fica com a leitura por parte, e não com o rótulo: dá o grau a
+  cada eixo do [[gls:modelo-prog]], e não à [[gls:tecnologia]].
 
 * Modelo de programação e paradigma
   :PROPERTIES:
