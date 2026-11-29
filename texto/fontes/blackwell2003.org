@@ -1,10 +1,14 @@
 #+title: blackwell2003: Blackwell e Green (2003), Notational Systems: The Cognitive Dimensions of Notations Framework
 #+startup: overview
 
-* [[file:../modelos.org::A avaliação pelas \[\[glspl:dc\]\] é analítica][modelos: A avaliação pelas DCs é analítica]], p. 106 (ferramentas de discussão)
-- Frase: “As DCs, porém, não são um método analítico, mas ferramentas de
+* [[file:../modelos.org::Feita por especialista, sem a participação][modelos: Feita por especialista, sem a participação]], p. 106 (ferramentas de discussão)
+- Frase: “As DCs, porém, não são um método analítico no sentido das
+  abordagens que pedem modelagem extensa e detalhada, mas ferramentas de
   discussão, um vocabulário para quem projeta ou avalia, de traço grosso,
-  que não dá previsões detalhadas (Blackwell; Green, 2003, p. 106).”
+  que não dá previsões detalhadas (Blackwell; Green, 2003, p. 106).” Até
+  2026-11-29, sem o “no sentido das abordagens que pedem modelagem
+  extensa e detalhada”: o “porém” negava o “analítica” da frase anterior
+  sem dizer que os sentidos são dois.
 - Trecho: “The Cognitive Dimensions framework is not an analytic method.
   Rather, it is a set of discussion tools for use by designers and people
   evaluating designs.” Na mesma página, contra as abordagens da IHC que

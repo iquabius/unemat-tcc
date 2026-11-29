@@ -442,7 +442,7 @@
   selection of the case studies in Elm.” (p. 3)
 - Lido em: =acervo/kiss2014-oo-fp-gui.pdf=, p. 9 do PDF (p. 3).
 - Conferido: 2026-11-24; o recorte da última etapa, em 2026-11-28.
-* [[file:../modelos.org::A avaliação pelas \[\[glspl:dc\]\] é analítica][modelos: A avaliação pelas DCs é analítica]], p. 8
+* [[file:../modelos.org::Feita por especialista, sem a participação][modelos: Feita por especialista, sem a participação]], p. 8
 - Frase: “[...] e Kiss (2014, p. 8) também chama de analítica a abordagem
   por elas.” Até 2026-11-01, na 3.1.5, “a abordagem pelas DCs”; antes, a frase dizia “como a de Kiss (2014, p. 8)”,
   que estendia a ele também o “feito por especialista, sem a participação

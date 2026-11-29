@@ -1,10 +1,15 @@
 #+title: blandford2008: Blandford e Green (2008), Methodological Development
 #+startup: overview
 
-* [[file:../modelos.org::A avaliação pelas \[\[glspl:dc\]\] é analítica][modelos: A avaliação pelas DCs é analítica]]
-- Frase: “A avaliação pelas DCs é analítica, feita por especialista, sem a
-  participação de usuários (Blandford; Green, 2008) [...].” Até
-  2026-11-01, na 3.1.5, a frase abria por “É uma avaliação analítica”.
+* [[file:../modelos.org::Feita por especialista, sem a participação][modelos: Feita por especialista, sem a participação]]
+- Frase: “Feita por especialista, sem a participação de usuários, a
+  avaliação pelas DCs é analítica (Blandford; Green, 2008) [...].” Até
+  2026-11-29, “A avaliação pelas DCs é analítica, feita por especialista,
+  sem a participação de usuários”, que valia para toda avaliação pelas
+  DCs, também a de Zimmerle e Gama, com usuários, que a seção cita
+  antes; o particípio no começo restringe a frase à avaliação feita por
+  especialista. Até 2026-11-01, na 3.1.5, a frase abria por “É uma
+  avaliação analítica”.
 - Trecho: métodos “which do not require the active involvement of users,
   being applied, rather, by HCI experts”; “These methods are usually
   referred to as either ‘analytical’ or ‘inspection’.” As DCs estão na lista

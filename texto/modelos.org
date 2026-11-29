@@ -1561,12 +1561,13 @@ trabalhos relacionados.
   [[gls:notacao]], em que as [[glspl:abstracao]] se escrevem, como o [[gls:css]]
   [[cite:green2006][p. 342]].
 
-  A avaliação pelas [[glspl:dc]] é analítica, feita por especialista, sem a
-  participação de usuários cite:blandford2008, e [[textcite:kiss2014][p. 8]]
+  Feita por especialista, sem a participação de usuários, a avaliação pelas
+  [[glspl:dc]] é analítica cite:blandford2008, e [[textcite:kiss2014][p. 8]]
   também chama de analítica a abordagem por elas.
-  As [[glspl:dc]], porém, não são um método analítico, mas ferramentas de
-  discussão, um vocabulário para quem projeta ou avalia, de traço grosso, que
-  não dá previsões detalhadas [[cite:blackwell2003][p. 106]].
+  As [[glspl:dc]], porém, não são um método analítico no sentido das abordagens
+  que pedem modelagem extensa e detalhada, mas ferramentas de discussão, um
+  vocabulário para quem projeta ou avalia, de traço grosso, que não dá previsões
+  detalhadas [[cite:blackwell2003][p. 106]].
   A avaliação analítica serve de alternativa aos estudos com usuários, que
   comparam linguagens a custo alto e com resultados em geral inconclusivos
   [[cite:sadowski2011][p. 9]], e as [[glspl:dc]] tomam menos tempo do projetista
