@@ -83,5 +83,20 @@
   Código total-reduce, em que a lista =xs= é o objeto da chamada e a
   função e o zero são os argumentos; o /fold/ de Hudak é à direita, e o
   =reduce= percorre o array em ordem crescente, diferença que o texto
-  não usa.
+  passou a dizer em 2026-11-29, na entrada abaixo.
 - Conferido: 2026-11-28.
+* [[file:../modelos.org::Além do =map= e do =filter=, o /fold/][modelos: Além do map e do filter, o fold]], p. 383 (a ordem do fold)
+- Frase: “A ordem é a inversa: o /fold/ dele combina a partir do último
+  elemento, e o =reduce=, a partir do primeiro (Ecma International, 2015,
+  seção 22.1.3.18; Hudak, 1989, p. 383).”
+- Trecho: “(fold f init) [ ] = init”; “(fold f init)(x:xs) = f x ((fold f
+  init) xs)” (p. 383)
+- Lido em: =acervo/hudak1989-functional-languages.pdf=, p. 25 do PDF
+  (p. 383).
+- Observação: que o /fold/ combine a partir do último elemento é leitura
+  da definição: a chamada mais interna aplica =f= ao último elemento e a
+  =init=. A ordem do =reduce= vem da ECMAScript 2015, seção 22.1.3.18
+  (“in ascending order”), já citada duas frases antes. Até 2026-11-29, a
+  frase anterior dizia “uma =sum= como a de Hudak” sem a ressalva
+  (passada 2 da checagem adversarial da v0.13, decisão do autor).
+- Conferido: 2026-11-29.

@@ -143,6 +143,19 @@
 - Observação: que o =reduce= é o /fold/ de Hudak (1989, p. 383) é leitura
   do trabalho; a especificação não usa a palavra.
 - Conferido: 2026-11-15.
+* [[file:../modelos.org::Além do =map= e do =filter=, o /fold/][modelos: Além do map e do filter, o fold]], seção 22.1.3.18 (a ordem do reduce)
+- Frase: “A ordem é a inversa: o /fold/ dele combina a partir do último
+  elemento, e o =reduce=, a partir do primeiro (Ecma International, 2015,
+  seção 22.1.3.18; Hudak, 1989, p. 383).”
+- Trecho: “reduce calls the callback, as a function, once for each element
+  present in the array, in ascending order.” (seção 22.1.3.18, NOTE 1)
+- Lido em: =acervo/ecma2015-ecmascript-2015-spec.pdf=, p. 413-414
+  impressas, como a entrada acima.
+- Observação: “a partir do primeiro” lê “in ascending order”; a ordem do
+  /fold/ está na entrada de hudak1989. A citação dupla entrou em
+  2026-11-29, depois da escolha do autor, para a ordem do =reduce= não
+  ficar atribuída a Hudak.
+- Conferido: 2026-11-29.
 * [[file:../modelos.org::O =filter= e o =map= não alteram][modelos: O filter e o map não alteram]], seção 22.1.3.7 e 22.1.3.15 (não alteram a lista)
 - Frase: “O =filter= e o =map= não alteram diretamente a lista sobre a
   qual são chamados, mas a função que cada um recebe pode alterá-la (Ecma

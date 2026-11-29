@@ -700,6 +700,9 @@ No Código \ref{code:total-reduce}, a função de adição e o zero são
 argumentos da chamada ao \texttt{reduce} sobre \texttt{xs}.
 No Código \ref{code:soma-add}, a adição ganha nome, \texttt{add}, e uma \texttt{sum} como
 a de Hudak recebe a lista \texttt{xs} e a soma com \texttt{xs.reduce(add, 0)}.
+A ordem é a inversa: o \emph{fold} dele combina a partir do último elemento, e o
+\texttt{reduce}, a partir do primeiro
+\cites[][ seção 22.1.3.18]{ecma2015}[][ p. 383]{hudak1989}.
 Para \textcite[seção 3]{hughes1990}, a composição \texttt{f .
   g} forma uma função que aplica \texttt{f} ao resultado de \texttt{g}, e a soma de uma matriz
 guardada como lista de listas se escreve \texttt{summatrix = sum .
