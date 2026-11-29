@@ -214,3 +214,24 @@
 - Observação: Lee et al. sustentam “nas primeiras versões”, e Czaplicki e
   Chong, “linguagem de PFR”.
 - Conferido: 2026-11-27.
+* [[file:../modelos.org::Os passos do \[\[gls:nucleo\]\] se ligam][modelos: Os passos do núcleo se ligam]], p. 289:6 (o ambiente leva a alteração ao React)
+- Frase: “e o ambiente leva até eles a alteração do estado (Google, 2026d;
+  Lee; Ahn; Yi, 2025, p. 289:6; SolidJS, 2026a).”
+- Trecho: “If the state whose setter function is called is actually
+  modified, the component re-renders” (p. 289:6).
+- Lido em: =acervo/lee2025-react-trace.pdf=, p. 6 do PDF.
+- Observação: no React; o Lit fica com a documentação dele, e o Solid,
+  com a página dos sinais derivados. Checagem adversarial da v0.13,
+  passada 2.
+- Conferido: 2026-11-28.
+* [[file:../modelos.org::Os passos do \[\[gls:nucleo\]\] se ligam][modelos: Os passos do núcleo se ligam]], p. 289:6 e 289:38 (o React reexecuta o componente inteiro)
+- Frase: “no React, o componente inteiro (Lee; Ahn; Yi, 2025, p. 289:6 e
+  289:38)”
+- Trecho: “If the state whose setter function is called is actually
+  modified, the component re-renders” (p. 289:6); Tabela 2, “Comparison
+  of reactive UI frameworks”: “Re-read Spec.” é “Yes” no React e “No” no
+  Solid (p. 289:38).
+- Lido em: =acervo/lee2025-react-trace.pdf=, p. 6 e 38 do PDF.
+- Observação: a mesma afirmação de “põem o React entre as bibliotecas”,
+  conferida em 2026-11-27.
+- Conferido: 2026-11-28.

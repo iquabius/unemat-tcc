@@ -1543,10 +1543,11 @@ primeiros: o programador escreve a atualização de tudo o que depende de um
 valor.
 O Lit, o React e o Solid aplicam os dois na \gls{propagacao}: a tela e os
 derivados se escrevem em função do estado, e o \gls{ambiente} leva até eles
-a alteração do estado.
-A diferença entre eles está no que roda de novo: no Lit e no React, o código
-em que o derivado se escreve; no Solid, só o derivado e o trecho da tela que o
-lê.
+a alteração do estado \cites{google2026d}[][ p. 289:6]{lee2025}{solidjs2026a}.
+A diferença entre eles está no que roda de novo: no Lit, o \texttt{render()} e o
+derivado que se escreve nele \cite{google2026d}; no React, o componente inteiro
+\cite[p. 289:6 e 289:38]{lee2025}; no Solid, só o derivado e o trecho da
+tela que o lê \cite{solidjs2026a}.
 Na \gls{orquestracao} por acumulação, no React e no Solid, o RxJS aplica a
 composição e o fluxo de dados: os \glspl{fluxo-eventos} se compõem, e cada
 mensagem que chega leva ao estado seguinte.

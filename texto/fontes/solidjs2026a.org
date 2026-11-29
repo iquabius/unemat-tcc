@@ -29,3 +29,22 @@
 - Lido em: =acervo/paginas-web/solidjs2026-derived-signals.mdx=, igual à
   página do solidjs/solid-docs na ponta 9a9d77a7 de 2026-11-13.
 - Conferido: 2026-11-13.
+* [[file:../modelos.org::Os passos do \[\[gls:nucleo\]\] se ligam][modelos: Os passos do núcleo se ligam]] (o ambiente leva a alteração ao Solid)
+- Frase: “e o ambiente leva até eles a alteração do estado (Google, 2026d;
+  Lee; Ahn; Yi, 2025, p. 289:6; SolidJS, 2026a).”
+- Trecho: “If you call `double()` inside a tracking scope, such as an
+  effect or a JSX expression, that scope tracks the `count()` read and runs
+  again when `count` changes” (l. 31).
+- Lido em: =acervo/paginas-web/solidjs2026-derived-signals.mdx=, l. 31.
+- Observação: no Solid; o Lit fica com a documentação dele, e o React,
+  com Lee et al. Checagem adversarial da v0.13, passada 2.
+- Conferido: 2026-11-28.
+* [[file:../modelos.org::Os passos do \[\[gls:nucleo\]\] se ligam][modelos: Os passos do núcleo se ligam]] (no Solid, só o derivado e o trecho da tela)
+- Frase: “no Solid, só o derivado e o trecho da tela que o lê (SolidJS,
+  2026a).”
+- Trecho: “that scope tracks the `count()` read and runs again when
+  `count` changes” (l. 31); “components do not re-run when signals change”
+  (l. 58).
+- Lido em: =acervo/paginas-web/solidjs2026-derived-signals.mdx=, l. 31 e
+  58.
+- Conferido: 2026-11-28.

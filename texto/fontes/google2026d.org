@@ -25,3 +25,34 @@
   /template/.
 - Conferido: 2026-10-13; de novo em 2026-10-31, na frase nova; o
   agendamento e o /template/ em 2026-11-02.
+* [[file:../modelos.org::Os passos do \[\[gls:nucleo\]\] se ligam][modelos: Os passos do núcleo se ligam]] (o ambiente leva a alteração ao Lit)
+- Frase: “O Lit, o React e o Solid aplicam os dois na propagação: a tela e
+  os derivados se escrevem em função do estado, e o ambiente leva até eles
+  a alteração do estado (Google, 2026d; Lee; Ahn; Yi, 2025, p. 289:6;
+  SolidJS, 2026a).”
+- Trecho: “An update is scheduled when one or more properties change or
+  when requestUpdate() is called.”; “The component’s render method is
+  called to update its internal DOM.”
+- Lido em: =acervo/google2026d-lit-lifecycle.html=.
+- Observação: no Lit; o React fica com Lee et al. e o Solid, com a página
+  dos sinais derivados. Que o Lit aplica a declaratividade e a abstração
+  da propagação é leitura do trabalho, como diz o parágrafo. Checagem
+  adversarial da v0.13, passada 2.
+- Conferido: 2026-11-28.
+* [[file:../modelos.org::Os passos do \[\[gls:nucleo\]\] se ligam][modelos: Os passos do núcleo se ligam]] (o que roda de novo no Lit)
+- Frase: “no Lit, o =render()= e o derivado que se escreve nele (Google,
+  2026d)”
+- Trecho: “The component’s render method is called to update its internal
+  DOM.”; render() é “Called by update() and should be implemented to
+  return a renderable result (such as a TemplateResult) used to render the
+  component's DOM.”
+- Lido em: =acervo/google2026d-lit-lifecycle.html=.
+- Observação: a fonte diz que o =render()= roda de novo, e com ele o
+  derivado que se escreve nele, como o total do Contador
+  (=interfaces-graficas/contador/nucleo/lit+lista/src/main.ts=), os erros
+  da Reserva e a condição do botão no Login. A frase não diz que todo
+  derivado se escreve no =render()=: na Planilha, o =propagar()= do
+  tratador recalcula as células, e o =render()= só lê os valores
+  (=interfaces-graficas/planilha/nucleo/lit/src/main.ts=), porque a
+  propagação da Planilha fica em cada implementação.
+- Conferido: 2026-11-28.
