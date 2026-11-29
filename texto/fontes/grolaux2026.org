@@ -183,6 +183,30 @@
   behavior of the user interface.” (p. 10)
 - Lido em: =acervo/grolaux2026-async-await-ui.pdf=, p. 4 do PDF.
 - Conferido: 2026-11-02.
+* [[file:../modelos.org::Os dois modos imperativos da \[\[gls:orquestracao\]\]][modelos: Os dois modos imperativos da orquestração]], p. 10 (a ressalva)
+- Frase: “Os autores ressalvam que a complexidade acidental não some de
+  todo: a interação sofisticada ainda pode pedir que se coordenem vários
+  laços ou muitas fontes de eventos dentro deles, e, como cada =await=
+  devolve o controle ao laço de eventos, a suposição sobre o estado pode
+  deixar de valer durante a espera (Grolaux; Nguyen; Vanderdonckt, 2026,
+  p. 10).”
+- Trecho: “Nevertheless, this approach does not eliminate this complexity
+  entirely. Sophisticated behaviors may still require the coordination of
+  multiple loops or the management of numerous event sources within these
+  loops. Furthermore, although JavaScript execution remains
+  single-threaded, the use of await interrupts the synchronous flow of
+  execution, yielding control back to the main event loop. As a result,
+  concurrency-like issues may arise, and developers must avoid assumptions
+  about program state that could be invalidated during these suspension
+  points.” (p. 10)
+- Lido em: =acervo/grolaux2026-async-await-ui.pdf=, p. 4 do PDF (p. 10).
+- Observação: “a complexidade acidental” é a do começo do parágrafo da
+  fonte (“this accidental complexity”); “não some de todo” traduz “does
+  not eliminate [...] entirely”, e “a suposição sobre o estado pode
+  deixar de valer” traduz “assumptions about program state that could be
+  invalidated”, sem dizer o que a invalida, que a fonte não diz. Entrou
+  em 2026-11-29, pelo achado da segunda passada da checagem da v0.13.
+- Conferido: 2026-11-29.
 * [[file:../modelos.org::O JavaScript ganhou alternativas ao][modelos: O JavaScript ganhou alternativas ao callback]], p. 9 (o callback hell do Listing 1)
 - Frase: “Quando o programador aninha os /callbacks/ para encadear
   operações assíncronas, um dentro do outro, o código fica difícil de

@@ -365,6 +365,11 @@ com o evento que a dispara \cite[p. 136]{martin2022}: na atribuição, o
 programador a escreveria; na sequencial, cada estado é um trecho do código, o
 laço \texttt{for await} no estado contando e o \texttt{await} do clique em iniciar no
 pausado.
+Os autores ressalvam que a complexidade acidental não some de todo: a
+interação sofisticada ainda pode pedir que se coordenem vários laços ou muitas
+fontes de eventos dentro deles, e, como cada \texttt{await} devolve o controle ao
+laço de eventos, a suposição sobre o estado pode deixar de valer durante a
+espera \cite[p. 10]{grolaux2026}.
 Os dois mostram os passos que alteram o estado, e a mensagem e a acumulação, o
 estado seguinte como função do evento.
 
