@@ -13,9 +13,10 @@
 - Trecho: métodos “which do not require the active involvement of users,
   being applied, rather, by HCI experts”; “These methods are usually
   referred to as either ‘analytical’ or ‘inspection’.” As DCs estão na lista
-  de métodos dos autores (p. 2 da cópia).
+  de métodos dos autores, que começa na p. 2 da cópia; as DCs entram na
+  p. 3.
 - Lido em: =acervo/blandford2008-methodological-development.pdf=, cópia da UCL
-  (discovery.ucl.ac.uk/id/eprint/14793), p. 1-2; página impressa (158-174)
+  (discovery.ucl.ac.uk/id/eprint/14793), p. 1-3; página impressa (158-174)
   a conferir (tcc-wg7).
 - Observação: resolve a tensão com Blackwell e Green (2003, p. 106), para
   quem as DCs não são "an analytic method": lá é o modelo formal (GOMS),
