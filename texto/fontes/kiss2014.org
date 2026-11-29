@@ -64,17 +64,22 @@
   saiu da análise em 2026-11-09, e por isso o texto não o nomeia.
 - Conferido: 2026-11-15; de novo em 2026-11-24.
 
-* [[file:../intro.org::As \[\[glspl:abstracao\]\] de uma][intro: As abstrações de uma]], p. 48 e 56 (o toolkit pesou mais)
-- Frase: “Numa comparação entre a POO e a PF em interfaces gráficas, o
-  /toolkit/ pesou, em geral, mais que as diferenças de paradigma e de
-  linguagem, e as de paradigma dominaram um dos sete casos (Kiss, 2014,
-  p. 48 e 56).” O “em geral” e a exceção entraram em 2026-11-15, com a
-  p. 48 do sexto caso no lugar da p. 23 (decisão do autor de
+* [[file:../intro.org::As \[\[glspl:abstracao\]\] de uma][intro: As abstrações de uma]], p. 3, 48 e 56 (o toolkit pesou mais)
+- Frase: “Numa comparação entre a POO e a PF em interfaces gráficas, com
+  o JavaFX, em Java, e o ScalaFX, em Scala, o /toolkit/ pesou, em geral,
+  mais que as diferenças de paradigma e de linguagem, e as de paradigma
+  dominaram um dos sete casos (Kiss, 2014, p. 3, 48 e 56).” Em
+  2026-11-29, entraram o recorte dos dois /toolkits/, com a p. 3, e o
+  “pode mostrar” da frase seguinte, porque a conclusão estendia os casos
+  de Kiss às tecnologias de interface em geral (passada 2 da checagem
+  adversarial da v0.13, decisão do autor). O “em geral” e a exceção
+  entraram em 2026-11-15, com a p. 48 do sexto caso no lugar da p. 23 (decisão do autor de
   2026-11-15); em 2026-11-24, a exceção deixou de dizer que o toolkit
   pesou mais nos outros seis (o quinto foi misto, e o sétimo, sem
   dominante). Dá ao “Comparar
-  paradigmas, assim, mostra pouco do que muda entre essas tecnologias”
-  (“não mostra o” até 2026-11-24) uma prova, além de Van Roy
+  paradigmas, assim, pode mostrar pouco do que muda entre essas
+  tecnologias” (“não mostra o” até 2026-11-24 e “mostra pouco” até
+  2026-11-29) um indício, além de Van Roy
   (2009, p. 10), e o parágrafo das DCs retoma a comparação (“fez essa
   comparação entre paradigmas”) como precedente do instrumento (decisão
   do autor de 2026-11-13, opção A).
@@ -82,13 +87,17 @@
   (p. 48); “In the sixth case study the paradigm differences clearly
   dominated. [...] we can conclude that the toolkit in general played the
   most crucial role in our case studies. [...] Paradigm and language
-  differences played a more minor role.” (3.10, “Verdict”, p. 56)
-- Lido em: =acervo/kiss2014-oo-fp-gui.pdf=, p. 54 e 62 do PDF (p. 48 e 56).
+  differences played a more minor role. Still, there were situations
+  where they lead to different results.” (3.10, “Verdict”, p. 56);
+  “implementations in both Java/JavaFX and Scala/ScalaFX of
+  representative case studies are compared” (p. 3)
+- Lido em: =acervo/kiss2014-oo-fp-gui.pdf=, p. 9, 54 e 62 do PDF (p. 3,
+  48 e 56).
 - Observação: “pesou mais”, e não “só o toolkit pesou”: no Circle Drawer,
   o sexto caso, o paradigma dominou (p. 48 e 56). O resultado caso a caso
   fica em modelos.org, numa citação direta da p. 56.
 - Conferido: 2026-11-13; o sexto caso, em 2026-11-15; os sete, em
-  2026-11-24.
+  2026-11-24; o recorte, em 2026-11-29.
 
 * [[file:../intro.org::Um /toolkit/ costuma reunir][intro: Um toolkit costuma reunir]], p. 100 (o que pesou no toolkit)
 - Frase: “Naquela comparação, os /widgets/ pesaram, e também recursos que

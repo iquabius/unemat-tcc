@@ -63,12 +63,12 @@ de depurar.
   conjunto de conceitos [[cite:vanroy2009][p. 12]].
   Elas não precisam aplicar todos: em quase todo problema, cada parte pede o seu
   conjunto de conceitos [[cite:vanroy2009][p. 10]].
-  Numa comparação entre a [[gls:poo]] e a [[gls:pf]] em interfaces gráficas, o
-  /toolkit/ pesou, em geral, mais que as diferenças de [[gls:paradigma]] e de
-  linguagem, e as de paradigma dominaram um dos sete casos
-  [[cite:kiss2014][p. 48 e 56]].
-  Comparar [[glspl:paradigma]], assim, mostra pouco do que muda entre essas
-  [[glspl:tecnologia]].
+  Numa comparação entre a [[gls:poo]] e a [[gls:pf]] em interfaces gráficas, com
+  o JavaFX, em Java, e o ScalaFX, em Scala, o /toolkit/ pesou, em geral, mais
+  que as diferenças de [[gls:paradigma]] e de linguagem, e as de paradigma
+  dominaram um dos sete casos [[cite:kiss2014][p. 3, 48 e 56]].
+  Comparar [[glspl:paradigma]], assim, pode mostrar pouco do que muda entre
+  essas [[glspl:tecnologia]].
 
   Um /toolkit/ costuma reunir uma biblioteca de componentes interativos, os
   /widgets/, e uma arquitetura que gerencia o funcionamento das interfaces
