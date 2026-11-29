@@ -2,10 +2,18 @@
 #+startup: overview
 
 * [[file:../comparacao.org::O \[\[gls:nucleo\]\] tem quatro \[\[glspl:tecnologia\]\]][comparacao: O núcleo tem quatro tecnologias]], p. 3 (o cronômetro)
-- Frase: “Num cronômetro escrito assim, o tratador do botão que zera o
-  tempo altera o valor guardado, mas não o leva à tela, e, até o próximo
-  tique do relógio, o tempo exibido não corresponde ao valor guardado
-  (Meyerovich et al., 2009, p. 3).” Até 2026-11-01, duas frases na
+- Frase: “Com essa propagação, cabe ao programador escrever cada
+  atualização que mantém a tela de acordo com o estado. No cronômetro do
+  Código 2, o tratador do botão que zera o tempo altera o valor guardado,
+  mas não o leva à tela, e, até o próximo tique do relógio, o tempo
+  exibido não corresponde ao valor guardado (Meyerovich et al., 2009,
+  p. 3).” A citação cobre as duas frases: a primeira diz o “burden of
+  synchronizing” do trecho, com o programador como sujeito da escrita, e
+  não da execução (ADR 0021), em vez de “o encargo” ou “o ônus de
+  manter a tela” (escolha do autor de 2026-11-29). Até
+  2026-11-29, só a segunda, aberta por “Num cronômetro escrito assim”,
+  que retomava o tratador que escreve a atualização da tela, quando o
+  exemplo é o que não a escreve. Até 2026-11-01, duas frases na
   introdução, a segunda com “cabe ao programador escrever a sincronização
   da tela com o estado”; no corte da introdução, a ilustração foi para o
   Web Component na 3.1.2 (decisão do autor), que já diz que o tratador
