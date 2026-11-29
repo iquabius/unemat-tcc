@@ -25,7 +25,7 @@ achar as fontes que mais pesam, pela tabela "Fontes centrais".
 | O que se compara: modelo de programação e notação | `texto/intro.org`, `texto/modelos.org` | `docs/paradigma-modelo-e-notacao.md`; os termos, no `GLOSSARY.md` |
 | Método: o rótulo, as DCs, as rodadas, o tamanho das interfaces | `texto/intro.org`, metodologia | `docs/metodo-da-avaliacao.md`; o que se controla, em `docs/delineamento.md`; o que cada interface exige e cada par cobre, em `docs/exigencias-de-coordenacao.md`; as duas comparações e o que apoia a viscosidade, em `docs/duas-comparacoes.md` |
 | Análise por DC | `texto/comparacao.org` | `docs/metodo-da-avaliacao.md`, seção "Como as fontes aplicaram as DCs a código, e as armadilhas"; `docs/achados-das-implementacoes.md`; `docs/exigencias-de-coordenacao.md`, seção "Mapa por interface"; a skill `avaliacao-pelas-dcs` |
-| Capítulo de programação | `texto/modelos.org` | `docs/paradigma-modelo-e-notacao.md`, `docs/bibliografia/programacao-funcional-e-reativa.md`, `docs/estado-eventos-e-complexidade.md` |
+| Capítulo de programação | `texto/modelos.org` | os termos do que se compara, em `docs/paradigma-modelo-e-notacao.md`; as definições de PF e PR, em `docs/bibliografia/programacao-funcional-e-reativa.md`; o *behavior*, o *signal* e o evento de cada tecnologia, com o tempo e o nome, em `docs/bibliografia/abstracoes-da-pr-e-da-pfr.md`; o estado e os eventos, em `docs/estado-eventos-e-complexidade.md` |
 | Tecnologias e plataformas | ADRs 0001, 0013 e 0042 | `docs/plataformas/README.md`, e dali `web.md`, `bibliotecas-de-formulario.md`, `bibliotecas-de-inscricao-e-reconexao.md` e `medida-das-bibliotecas.md`; o Android e o *desktop*, fora da análise, em `android.md` e `desktop.md` |
 | Forma da introdução | `texto/intro.org` | `docs/bibliografia/escrita-da-introducao.md` |
 | Como a busca foi feita | Apêndice da revisão | `docs/bibliografia/protocolo-da-revisao.md` |
@@ -65,7 +65,12 @@ A primeira regra que valer decide:
 
 1. **O texto cita o trecho**: `texto/fontes/<chave>.org`, com o link
    para o parágrafo (ADR 0035). Se uma nota guardava o mesmo trecho, ela
-   passa a apontar para o arquivo da chave, e o trecho fica só lá.
+   passa a apontar para o arquivo da chave, e o trecho fica só lá. A
+   exceção é a tabela que compara as fontes trecho a trecho, como a de
+   `docs/bibliografia/abstracoes-da-pr-e-da-pfr.md`, seção "As
+   abstrações por tecnologia": ela guarda o trecho literal ao lado dos
+   outros, e o arquivo da chave continua o canônico (decisão do autor
+   de 29/11/2026).
 2. **O texto ainda não o cita**: a nota do assunto, na seção do elo que
    ele sustenta. Se nenhuma seção servir, uma nova, com um título que
    diga o assunto, sem número e sem data; a data vai na primeira frase.
@@ -117,6 +122,11 @@ Em `docs/bibliografia/`, as fontes de apoio e a busca:
 - `programacao-funcional-e-reativa.md` (Fontes): PF e PR, os
   complementares, o contraponto de Zampetti et al. (2025) e o vocabulário
   de composição e de canal;
+- `abstracoes-da-pr-e-da-pfr.md` (Fontes): como cada tecnologia da PR e
+  da PFR nomeia e modela o *behavior* e o evento, do Fran ao Widget Rattus, nas
+  distinções do tempo contínuo e do discreto, do *signal* só de leitura
+  e do gravável, da linguagem e da biblioteca, e do nome contra o que a
+  abstração é;
 - `diagramas-de-fluxos-e-derivados.md` (Fontes): as formas de ilustrar
   os combinadores sobre fluxos de eventos e os valores derivados, do
   diagrama de bolinhas ao grafo de dependência, com o que cada uma

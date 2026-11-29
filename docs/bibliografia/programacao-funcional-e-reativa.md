@@ -4,7 +4,9 @@ Fontes. As fontes sobre programação funcional e programação reativa que
 o capítulo de programação (`texto/modelos.org`) e a análise usam: os
 complementares do primeiro ciclo da busca, o contraponto de Zampetti et
 al. (2025) às vantagens da PF, os trechos sobre a PR que saíram da
-introdução e o vocabulário de composição e de canal.
+introdução e o vocabulário de composição e de canal. Os *behaviors*, os
+*signals* e os eventos de cada tecnologia, com o tempo e o nome de cada
+um, estão em `docs/bibliografia/abstracoes-da-pr-e-da-pfr.md`.
 
 **Conclusão.** Em 15/10/2026, dos complementares só `lee2025`,
 `berry2020` e `salvaneschi2016` estão no `refs.bib`; os outros ficam
