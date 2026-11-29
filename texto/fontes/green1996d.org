@@ -91,10 +91,10 @@
   visibilidade, e as dependências ocultas dizem se a relação está à vista.
 - Conferido: 2026-11-09.
 * [[file:../comparacao.org::Nível de abstração: :: os tipos][comparacao: a lista das DCs]], p. 157 (o compromisso prematuro, a escolha da construção)
-- Frase: “Quem começa uma lista com o laço =for= e depois vê que o =map=
-  serviria melhor tem de reescrever o trecho, como na troca de =while= por
-  =for= que Green e Petre (1996, p. 157) dão como compromisso com a escolha
-  da construção.”
+- Frase: “Quem começa uma lista com o laço =for= e só depois descobre que
+  ela vai num lugar que pede uma expressão, como um /template/, tem de
+  reescrevê-la, com o =map= ou com a lista montada antes, como na troca de =while= por =for= que Green e
+  Petre (1996, p. 157) dão como compromisso com a escolha da construção.”
 - Trecho: “Commitment to choice of construct: When a programmer chooses a
   syntactic construct and then adds code to the construct, it may turn out
   subsequently that the construct is the wrong one (e.g. while should be
@@ -113,5 +113,10 @@
   2026b), que o autor achou fraco para a dimensão. O Codex notou que a
   frase mostra o retrabalho, e não o que obriga a escolher cedo, e que o
   =map= das listas aparece também na comparação entre o Web Component e o
-  Lit.
-- Conferido: 2026-11-28.
+  Lit. Em 2026-11-29, “vê que o =map= serviria melhor” passou a dizer o
+  que se descobre depois, o lugar que pede uma expressão, onde o =for=, um
+  comando, não cabe: o exemplo deixa de dizer qual construção é a boa,
+  contra a promessa da lista de não antecipar a posição de nenhuma
+  tecnologia, e mostra a informação que faltava na escolha (escolha do
+  autor).
+- Conferido: 2026-11-28; de novo em 2026-11-29.

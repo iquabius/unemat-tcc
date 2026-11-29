@@ -1082,8 +1082,9 @@
     da tela continua a responder a eventos.
   - Compromisso prematuro: :: restrições na ordem de fazer as coisas, como ter
     de declarar identificadores cedo demais (p. 116).
-    Quem começa uma lista com o laço =for= e depois vê que o =map= serviria
-    melhor tem de reescrever o trecho, como na troca de =while= por =for= que
+    Quem começa uma lista com o laço =for= e só depois descobre que ela vai num
+    lugar que pede uma expressão, como um /template/, tem de reescrevê-la, com o
+    =map= ou com a lista montada antes, como na troca de =while= por =for= que
     [[textcite:green1996d][p. 157]] dão como compromisso com a escolha da
     construção.
   - Avaliação progressiva: :: o trabalho feito até ali pode ser conferido a
