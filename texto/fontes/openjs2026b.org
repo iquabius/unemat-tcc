@@ -1,0 +1,19 @@
+#+title: openjs2026b: OpenJS Foundation (2026), jQuery API Documentation
+#+startup: overview
+
+* [[file:../comparacao.org::O Web Component entra no \[\[gls:nucleo\]\]][comparacao: O Web Component entra no núcleo]] (as categorias da API)
+- Frase: “e a documentação dela não tem uma categoria dedicada a
+  componentes (OpenJS Foundation, 2026b).”
+- Trecho: as categorias do índice, “Ajax”, “Attributes”, “Callbacks
+  Object”, “Core”, “CSS”, “Data”, “Deferred Object”, “Deprecated”,
+  “Dimensions”, “Effects”, “Events”, “Forms”, “Internals”,
+  “Manipulation”, “Miscellaneous”, “Offset”, “Properties”, “Removed”,
+  “Selectors”, “Traversing”, “Utilities” e “Version”; nenhuma é de
+  componentes.
+- Lido em: =acervo/paginas-web/openjs2026b-jquery-api.html=, o
+  =aside id="categories"= (l. 5091 em diante), e na página, em 2026-11-28.
+- Observação: a frase descreve o índice, e a leitura de que falta ao
+  jQuery Core um modelo de componente é do trabalho; nenhuma fonte
+  revisada do acervo a sustenta (busca de 2026-11-28 nos PDFs da raiz).
+  Checagem adversarial da v0.13, passada 2.
+- Conferido: 2026-11-28.

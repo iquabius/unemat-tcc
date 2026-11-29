@@ -4,7 +4,7 @@
 * [[file:../comparacao.org::O Web Component entra no \[\[gls:nucleo\]\]][comparacao: O Web Component entra no núcleo]] (a API central do jQuery)
 - Frase: “A API central do jQuery percorre e altera o documento, trata os
   eventos e faz as chamadas Ajax, entre outros recursos (OpenJS Foundation,
-  2026), e não tem modelo de componente.”
+  2026a)”
 - Trecho: “It makes things like HTML document traversal and manipulation,
   event handling, animation, and Ajax much simpler with an easy-to-use API”;
   “jQuery Core API Documentation”; “With a combination of versatility and
@@ -13,12 +13,13 @@
   (página baixada em 2026-11-28); antes, no texto da página de 2026-09-29,
   =acervo/paginas-web/openjs2026-jquery.txt=, l. 94 e 98, que não tem linha
   na tabela de procedência.
-- Observação: a fonte sustenta o que a API central faz; o “não tem modelo
-  de componente” é leitura do trabalho, que a lista da página não
-  desmente, e por isso a frase fala da API central: a página cita a
-  extensibilidade, os /plugins/ (l. 51 do HTML) e o jQuery UI entre os
-  projetos relacionados (l. 288-290 do HTML). A animação fica no “entre
-  outros recursos”, como o “things like” da fonte. A conclusão de que o passo ao Lit mudaria a
-  propagação e acrescentaria um modelo de componente é do trabalho (ADR
-  0013). Checagem adversarial da v0.13, item 33.
+- Observação: a fonte sustenta o que a API central faz. A falta de
+  categoria dedicada a componentes vem do índice da API (openjs2026b), e
+  os /widgets/ do jQuery UI, da Widget Factory (openjs2026c); a página
+  cita também a extensibilidade, os /plugins/ (l. 51 do HTML) e o jQuery
+  UI entre os projetos relacionados (l. 288-290 do HTML). A animação fica
+  no “entre outros recursos”, como o “things like” da fonte. A conclusão
+  de que o passo ao Lit mudaria a propagação e acrescentaria um modelo de
+  componente é do trabalho (ADR 0013). Checagem adversarial da v0.13,
+  item 33; na segunda passada, a frase se dividiu e ganhou as duas fontes.
 - Conferido: 2026-11-28.

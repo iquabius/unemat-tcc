@@ -1,0 +1,16 @@
+#+title: openjs2026c: OpenJS Foundation (2026), Widget Factory
+#+startup: overview
+
+* [[file:../comparacao.org::O Web Component entra no \[\[gls:nucleo\]\]][comparacao: O Web Component entra no núcleo]] (os widgets do jQuery UI)
+- Frase: “Os /widgets/ com estado e ciclo de vida são do jQuery UI, um
+  projeto à parte (OpenJS Foundation, 2026c).”
+- Trecho: “Create stateful jQuery plugins using the same abstraction as
+  all jQuery UI widgets.”; “In order to track the state of the widget, we
+  must introduce a full life cycle for the widget.”
+- Lido em: =acervo/paginas-web/openjs2026c-jqueryui-widget.html=, l. 145 e
+  179, e na página, em 2026-11-28.
+- Observação: “um projeto à parte” vem da página inicial do jQuery
+  (openjs2026), que lista o jQuery UI entre os projetos relacionados
+  (l. 288-290 do HTML), e da documentação própria do jQuery UI, num
+  domínio separado. Checagem adversarial da v0.13, passada 2.
+- Conferido: 2026-11-28.
