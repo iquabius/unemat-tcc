@@ -649,8 +649,10 @@
   e dados, e cada mudança da segunda [[gls:rodada]] entra na especificação antes
   do código.
   Cada implementação usa só o que a [[gls:tecnologia]] traz, sem bibliotecas
-  além das que fazem parte dela: o RxJS e o Effect nos passos da terceira
-  [[gls:rodada]].
+  além das que fazem parte dela.
+  Nos passos da terceira [[gls:rodada]] com o RxJS ou o Effect, a biblioteca em
+  que se escreve o eixo que o passo muda faz parte da [[gls:tecnologia]] sem
+  trocá-la: o React com RxJS continua sendo o React.
   As regras que não dependem da tela, como o formato das datas, as mensagens, os
   servidores simulados e a análise das fórmulas da Planilha, ficam num /domínio/
   comum às implementações de cada interface~--- o Contador não tem nenhuma.
