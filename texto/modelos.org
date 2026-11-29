@@ -517,7 +517,7 @@ trabalhos relacionados.
   o TypeScript, e só as bibliotecas e a própria plataforma os separam.
   A fronteira entre a linguagem e a biblioteca pode ser vaga
   [[cite:vanroy2004][p. 229]], e este trabalho põe as bibliotecas fora da
-  linguagem: é por elas que os [[glspl:modelo-prog]] se distinguem.
+  linguagem.
   A [[gls:pfr]], que nessa classificação é um [[gls:paradigma]]
   [[cite:vanroy2009][p. 13]], também se apresenta como um [[gls:modelo-prog]]
   [[cite:reynders2020][p. 6:1]].

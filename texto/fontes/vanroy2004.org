@@ -135,7 +135,7 @@
 * [[file:../modelos.org::Na classificação de \[\[textcite:vanroy2009\]\[p. 14\]\]][modelos: Na classificação de Van Roy (2009, p. 14)]], p. 229 (a fronteira entre linguagem e biblioteca)
 - Frase: “A fronteira entre a linguagem e a biblioteca pode ser vaga (Van
   Roy; Haridi, 2004, p. 229), e este trabalho põe as bibliotecas fora da
-  linguagem: é por elas que os modelos de programação se distinguem.”
+  linguagem.”
 - Trecho: “Depending on the language and the library, the library can be
   considered as part of the language or as being outside of the language.
   The dividing line can be quite vague: in almost all cases, many of a
@@ -143,8 +143,11 @@
   (p. 229)
 - Lido em: =acervo/vanroy2004-ctm.pdf=, p. 260 do PDF (p. 229).
 - Observação: a segunda oração é escolha do trabalho, dita como tal
-  (decisão do autor de 2026-11-15).
-- Conferido: 2026-11-15.
+  (decisão do autor de 2026-11-15). Em 2026-11-29, saiu dela “é por elas
+  que os modelos de programação se distinguem”, que deixava de fora a
+  plataforma, a que a frase anterior e o Web Component do parágrafo
+  anterior também dão o papel de separar os modelos.
+- Conferido: 2026-11-15; de novo em 2026-11-29.
 * [[file:../modelos.org::Os dois modos imperativos da \[\[gls:orquestracao\]\]][modelos: Os dois modos imperativos da orquestração]], p. 563 (a máquina de estados)
 - Frase: “[...] o programador precisa escrever a própria máquina de estados
   (Krishnaswami; Benton, 2011, p. 50), em que cada evento leva o tratador de
