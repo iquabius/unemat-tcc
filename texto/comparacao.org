@@ -378,10 +378,10 @@
    :CUSTOM_ID: sec:rodadas
    :END:
 
-  A avaliação se faz em três [[glspl:rodada]], cada uma mais estreita que a
-  anterior, como as de [[textcite:kiss2014][p. 3]]: a primeira começa a
-  responder à {{{p1}}}, e a segunda e a terceira respondem à {{{p11}}} e à
-  {{{p12}}}.
+  A avaliação se faz em três [[glspl:rodada]] sucessivas, como as etapas de
+  [[textcite:kiss2014][p. 3]], em que a última cobre só uma seleção dos casos: a
+  primeira começa a responder à {{{p1}}}, e a segunda e a terceira respondem à
+  {{{p11}}} e à {{{p12}}}.
   Cada [[gls:rodada]] acrescenta um contraste: a primeira, o da
   [[gls:propagacao]]; a segunda, o do código que cresce; a terceira, o da
   [[gls:orquestracao]] e, num passo, o da [[gls:propagacao]] dos derivados
