@@ -32,8 +32,15 @@
 - Conferido: 2026-10-09.
 * [[file:../comparacao.org::A segunda \[\[gls:rodada\]\] muda o comportamento][comparacao: A segunda rodada muda o comportamento]], p. 161
 - Frase: “A segunda rodada muda o comportamento e faz o código crescer,
-  porque é nos problemas grandes que os efeitos da viscosidade mais
-  aparecem (Green; Petre, 1996, p. 161).”
+  porque os efeitos da viscosidade mais aparecem nos problemas grandes
+  (Green; Petre, 1996, p. 161): sem chegar a eles, o crescimento deixa
+  comparar a mesma mudança em dois tamanhos do código.” A citação cobre
+  só a primeira oração; a segunda é do método, o teste da mesma mudança
+  (p. 162, na entrada abaixo), e reconhece que as implementações
+  continuam pequenas, como diz a seção das limitações. Até 2026-11-29,
+  só “porque é nos problemas grandes que os efeitos da viscosidade mais
+  aparecem”, que justificava o crescimento pelos problemas grandes sem
+  dizer o que um crescimento pequeno dá à leitura.
 - Trecho: “Nobody can do big, hard problems in their heads. Which is a
   pity, because those are the ones where the effects of viscosity will be
   most apparent.” (p. 161)
