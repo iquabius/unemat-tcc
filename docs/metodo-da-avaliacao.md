@@ -83,7 +83,9 @@ cabe: a definição de Stol e Fitzgerald pede uma relação quantitativa
 DESMET pede um grupo de usuários (Kitchenham 1996, p. 15). De Stol e
 Fitzgerald, o texto usa o ambiente montado, nas limitações (p. 11:13),
 e a separação entre a estratégia e o propósito, no delineamento
-(p. 11:6).
+(p. 11:6). Desde 29/11/2026, o delineamento também diz que o ambiente se
+parece com o do experimento de laboratório e que a avaliação não é um,
+pela relação quantitativa da p. 11:15.
 
 As fontes foram lidas no texto completo, salvo onde a tabela diz outra
 coisa.

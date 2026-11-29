@@ -57,15 +57,34 @@
 - Conferido: 2026-11-12.
 
 * [[file:../comparacao.org::Quanto aos objetivos, a pesquisa é][comparacao: Quanto aos objetivos, a pesquisa é exploratória]], p. 11:6 (a estratégia e o propósito)
-- Frase: “Para eles, porém, a estratégia não diz sozinha o propósito: um
-  estudo de caso pode ser descritivo, exploratório ou avaliativo (Stol;
-  Fitzgerald, 2018, p. 11:6).”
+- Frase: “A estratégia, de todo modo, não deixa claro sozinha o objetivo
+  da pesquisa (Stol; Fitzgerald, 2018, p. 11:6).”
 - Trecho: “Limiting a study’s characterization as a ‘case study’ or an
   ‘experiment’ does not clearly convey the goal of the research. Case
   studies, for example, can be descriptive, exploratory, or evaluative”.
 - Lido em: =acervo/stol2018-abc-se-research.pdf=, p. 11:6 (versão
   publicada).
-- Observação: “a estratégia não diz sozinha o propósito” é leitura do
-  “does not clearly convey the goal of the research”, e não frase da
-  fonte.
-- Conferido: 2026-11-12.
+- Observação: “não deixa claro sozinha o objetivo” é leitura do “does not
+  clearly convey the goal of the research”. Até 2026-11-29, a frase dizia
+  “a estratégia não diz sozinha o propósito” e dava o exemplo do estudo de
+  caso, que não cobre o ambiente montado deste trabalho; o experimento de
+  laboratório entrou na frase anterior.
+- Conferido: 2026-11-12; de novo em 2026-11-29.
+* [[file:../comparacao.org::Quanto aos objetivos, a pesquisa é][comparacao: Quanto aos objetivos, a pesquisa é exploratória]], p. 11:13 e 11:15 (o ambiente do laboratório, sem a estratégia)
+- Frase: “O ambiente deste trabalho, montado para o estudo, se parece com
+  o do experimento de laboratório, mas a avaliação não é um: para eles,
+  essa estratégia busca estabelecer uma relação quantitativa entre
+  variáveis ou alternativas (Stol; Fitzgerald, 2018, p. 11:13 e 11:15).”
+- Trecho: Tabela 5, p. 11:13, linha do /Laboratory Experiment/:
+  “Contrived setting (in vitro) created specifically for a study”; seção
+  3.4, p. 11:15: “We do not imply the term ‘laboratory experiment’ to mean
+  a controlled or quasi experiment exclusively, but any investigation to
+  establish a quantitative ‘relationship between several variables or
+  alternatives under examination’”.
+- Lido em: =acervo/stol2018-abc-se-research.pdf=, p. 13 e 15 do PDF
+  (p. 11:13 e 11:15).
+- Observação: a frase segue a decisão do autor de 2026-11-12, registrada
+  em =docs/metodo-da-avaliacao.md= (“O experimento de laboratório não
+  cabe”), e entrou em 2026-11-29 para dizer no delineamento o que as
+  limitações já usam da mesma linha, o ambiente /in vitro/.
+- Conferido: 2026-11-29.
