@@ -298,3 +298,21 @@
   dependentes em dia é, nela, a abstração da propagação (checagem
   adversarial da v0.13, decisão do autor).
 - Conferido: 2026-11-06; de novo em 2026-11-25.
+* [[file:../modelos.org::Os passos do \[\[gls:nucleo\]\] se ligam][modelos: Os passos do núcleo se ligam]], p. 1126 (a mensagem e a declaratividade)
+- Frase: “Na função =update=, pura, se escreve o estado seguinte de cada
+  mensagem, e não como um componente depende de outro, que é a
+  declaratividade da PR (Salvaneschi et al., 2017, p. 1126).”
+- Trecho: “Declarativeness With RP, programmers state how components
+  functionally depend on each other, rather than providing the
+  computational steps that derive the new state of a component based on
+  the state of another one.” (seção 2, p. 1126)
+- Lido em: =acervo/salvaneschi2017-comprehension-effect.pdf=, p. 2 do PDF.
+- Observação: a fonte não trata da orquestração por mensagem; que a
+  =update= fique fora da declaratividade dela é leitura do trabalho. O
+  GLOSSARY.md e o ADR 0021 chamam de declarativa a orquestração por
+  mensagem, no sentido do modo de orquestração, e não no da PR. Até
+  2026-11-28, a frase dizia que o =useReducer= e o /reducer/ do Solid
+  “mudam só a orquestração, sem trazer outro princípio”, conclusão que a
+  origem no Elm não sustentava (checagem adversarial da v0.13, decisão do
+  autor).
+- Conferido: 2026-11-28.

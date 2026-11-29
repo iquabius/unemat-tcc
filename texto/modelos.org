@@ -1345,8 +1345,10 @@ trabalhos relacionados.
   O =useReducer= do React e o /reducer/ do Solid com mensagem, que alimenta um
   /store/, ficam fora dessa divisão: a [[gls:orquestracao]] por mensagem vem da
   arquitetura do Elm, linguagem que deixou a [[gls:pfr]] por ela
-  [[cite:lee2025][p. 289:25]], e mudam só a [[gls:orquestracao]], sem trazer
-  outro princípio.
+  [[cite:lee2025][p. 289:25]].
+  Na função =update=, pura, se escreve o estado seguinte de cada mensagem, e não
+  como um componente depende de outro, que é a declaratividade da [[gls:pr]]
+  [[cite:salvaneschi2017][p. 1126]].
   O do Solid é uma forma de controle, que a seção ref:sec:tecnologias explica.
 
   #+CAPTION: A página dos quatro cronômetros da orquestração, com o código do Código\nbsp{}\ref{code:cronometro-atribuicao}.
