@@ -848,8 +848,18 @@ Web Component usam classes em modelos de programação diferentes);
 
 **PF, PR, PFR**:
 Programação funcional, reativa e funcional reativa, os paradigmas do
-capítulo de programação. PFR é a de Elliott e Hudak (1997), com tempo
-contínuo; PR cobre também o tempo discreto.
+capítulo de programação. PFR é a família que nasce em Elliott e Hudak
+(1997), em linguagem própria ou em biblioteca: de tempo contínuo no Fran
+e no Yampa, discreto no Elm de 2013 (Czaplicki e Chong, 2013, p. 411) e
+nas linguagens modais (Disch et al., 2026, p. 94; Bahr, 2025), e com
+os dois na Gavial, uma biblioteca de Scala (Reynders, Piessens e
+Devriese, 2020, p. 6:12 e 6:21). A PR inclui a PFR e as abstrações
+embutidas em linguagens que não são funcionais puras, como as do
+REScala, do Rx e do Bacon.js, que Salvaneschi et al. (2017, p. 1126)
+separam da PFR; os mesmos autores põem desse lado o FrTime e o Flapjax,
+que Meyerovich et al. (2009, p. 15) contam entre os sistemas de PFR. O
+tempo e o nome das abstrações de cada tecnologia estão em
+`docs/bibliografia/abstracoes-da-pr-e-da-pfr.md`.
 
 **Aplicação interativa**:
 O programa com interface gráfica que responde às ações do usuário: o
