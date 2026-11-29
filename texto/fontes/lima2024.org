@@ -21,4 +21,18 @@
   =BehaviorSubject= de /behavior/ nem de /signal/: diz que ele se
   aproxima do /behavior/, e a frase o diz assim, com a ressalva de que é
   uma abstração secundária.
+- Observação (2026-11-29): a frase seguinte do texto, sem citação, junta
+  esta página a Salvaneschi et al. (2017, p. 1126), para quem o Rx e o
+  Bacon.js não modelam valores contínuos, e conclui que a =Property= e o
+  =BehaviorSubject= só mudam quando chega um evento, como o /behavior/
+  discreto de Reynders (2020, p. 6:4), definido antes no capítulo. A
+  frase diz "como o /behavior/ discreto", e não que o =BehaviorSubject=
+  é um /behavior/, que a tese não diz. Salvaneschi et al. (2017,
+  p. 1138) contam o Bacon.js entre as bibliotecas que só oferecem
+  fluxos de eventos; na p. 1140, comparando o Rx ao REScala, associam
+  os /signals/ aos valores contínuos e os eventos aos discretos. Lida
+  assim, a p. 1138 não nega a =Property=, um valor discreto, mas o
+  artigo não dá essa razão: a leitura é do agente. O README do Bacon.js (=acervo/paginas-web/baconjs2026-readme.md=) dá a
+  =Property= como um fluxo com valor corrente, criado por =scan= ou
+  =toProperty=.
 - Conferido: 2026-11-27.

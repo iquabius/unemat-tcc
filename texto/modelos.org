@@ -949,6 +949,8 @@ trabalhos relacionados.
   No Bacon.js, o /behavior/ se chama =Property=, e no RxJS o =BehaviorSubject= é
   uma [[gls:abstracao]] secundária que se aproxima do /behavior/
   [[cite:lima2024][p. 71]].
+  Como nenhuma das duas bibliotecas modela valores contínuos, a =Property= e o
+  =BehaviorSubject= só mudam quando chega um evento, como o /behavior/ discreto.
   O /signal/ é uma [[gls:abstracao]] para escrever, de forma declarativa, as
   dependências funcionais entre valores [[cite:salvaneschi2017][p. 1126]], e é
   nele que se apoia a [[gls:propagacao]] granular, em que cada /signal/ guarda a
