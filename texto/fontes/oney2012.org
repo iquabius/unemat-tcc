@@ -49,3 +49,17 @@
   das linguagens síncronas, por um exemplo de interface gráfica, que serve
   também à introdução.
 - Conferido: 2026-10-14.
+* [[file:../modelos.org::Um programa orientado a eventos reage ao][modelos: Um programa orientado a eventos reage ao]], p. 230 (cada evento pode alterar o estado)
+- Frase: “Cada evento pode alterar o estado da aplicação (Oney; Myers;
+  Brandt, 2012, p. 230).”
+- Trecho: “Transitions describe when and how the application changes
+  state – e.g., when the user presses the toolbar header in docked mode,
+  it enters dragging mode.”; “the triggers (or events) that cause
+  transitions among the states” (p. 230)
+- Lido em: =acervo/oney2012-constraintjs.pdf=, p. 2 do PDF (p. 230).
+- Observação: o “pode” segue a fonte, em que o evento dispara a transição
+  de estado da máquina que descreve o comportamento. Benveniste et al.
+  (2003, p. 65, Fig. 1), a correção que a checagem propôs, ficou de fora,
+  pela troca de 2026-10-14 registrada na entrada anterior. Checagem
+  adversarial da v0.13, passada 2.
+- Conferido: 2026-11-28.

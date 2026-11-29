@@ -101,7 +101,7 @@ trabalhos relacionados.
   interação depende de eventos externos, que podem ocorrer em qualquer ordem,
   entender a máquina de estados que trata esses eventos exige seguir várias
   cadeias de causa e efeito [[cite:martin2022][p. 125]].
-  Cada evento pode alterar o estado da aplicação.
+  Cada evento pode alterar o estado da aplicação [[cite:oney2012][p. 230]].
   Uma barra de ferramentas, por exemplo, fica encaixada acima da área de
   trabalho até que o usuário a segure pelo topo, gesto que muda o estado dela: a
   barra se solta e passa a seguir o mouse [[cite:oney2012][p. 230]].
