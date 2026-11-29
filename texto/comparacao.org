@@ -269,7 +269,9 @@
   cite:solidjs2026a, e na leitura do estado, que se marca por uma chamada, como
   =contador()= cite:solidjs2026b.
   A chamada vem do =createSignal=, que devolve a leitura numa função
-  cite:solidjs2026b, e não da [[gls:propagacao]] granular.
+  cite:solidjs2026b; é nela que o Solid, num escopo de rastreamento, inscreve
+  quem lê o /signal/ [[cites:&solidjs2026;&solidjs2026b]], mas a
+  [[gls:propagacao]] granular não exige que ela se escreva no código.
   O /store/ do Solid também atualiza só as propriedades que mudam e se lê pela
   propriedade, sem chamada cite:solidjs2026g.
   [[textcite:bainomugisha2013][p. 52:11]] descrevem a mesma leitura escrita nas

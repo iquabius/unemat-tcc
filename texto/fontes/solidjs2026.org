@@ -33,6 +33,20 @@
 - Observação: até 2026-10-31, a frase estava no parágrafo do Solid e do
   Angular com /signals/, que saiu com a reescrita do delineamento.
 - Conferido: 2026-10-06; de novo em 2026-10-31.
+* [[file:../comparacao.org::No Solid, a tela também se monta em JSX][comparacao: No Solid, a tela também se monta em JSX]] (a chamada inscreve quem lê)
+- Frase: “[...] é nela que o Solid, num escopo de rastreamento, inscreve
+  quem lê o /signal/ (SolidJS, 2026, 2026b), mas a propagação granular não
+  exige que ela se escreva no código.”
+- Trecho: “The getter function checks to see if the current subscriber
+  function is being accessed and, if it is, adds it to the list of
+  subscribers before returning the current value of the signal.” (l. 204)
+- Lido em: =acervo/solidjs2026-reactivity.txt= (página salva), l. 204.
+- Observação: “mas a propagação granular não exige que ela se escreva no
+  código” é do trabalho, e se
+  apoia no /store/ da frase seguinte (solidjs2026g); a fonte só diz o que
+  o /getter/ faz. Entrou em 2026-11-29, pelo achado da segunda passada da
+  checagem da v0.13.
+- Conferido: 2026-11-29.
 
 * [[file:../modelos.org::Nas bibliotecas de \[\[gls:pr\]\], as duas][modelos: Nas bibliotecas de PR, as duas]] (a propagação granular)
 - Frase: “e é nele que se apoia a propagação granular, em que cada /signal/
