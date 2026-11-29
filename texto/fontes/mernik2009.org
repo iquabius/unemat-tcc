@@ -17,7 +17,7 @@
   respostas dos participantes, e a 2.7 passou a dizer de cada trabalho
   como avalia.
 - Conferido: 2026-10-06; o instrumento, em 2026-11-01.
-* [[file:../comparacao.org::O delineamento tem limitações em quatro pontos][comparacao: O delineamento tem limitações em quatro pontos]], seção 3.3 (a familiaridade desigual)
+* [[file:../comparacao.org::A familiaridade do autor com as][comparacao: A familiaridade do autor com as]], seção 3.3 (a familiaridade desigual)
 - Frase: “Na avaliação, esse desnível pode favorecer a notação do React,
   como o conhecimento desigual das duas notações podia influir nos resultados da comparação entre o XAML e o Windows Forms
   (Mernik et al., 2009, seção 3.3).”

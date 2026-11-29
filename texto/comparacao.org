@@ -897,19 +897,27 @@
   Em três dos métodos de avaliação de usabilidade mais usados, avaliadores
   diferentes que examinam a mesma interface com o mesmo método acham problemas
   bem diferentes [[cite:hertzum2003][p. 183]].
+
   A familiaridade do autor com as [[glspl:tecnologia]] é desigual, maior com o
   React.
   Na avaliação, esse desnível pode favorecer a [[gls:notacao]] do React, como o
   conhecimento desigual das duas [[glspl:notacao]] podia influir nos resultados
   da comparação entre o [[gls:xaml]] e o Windows Forms
   [[cite:mernik2009][seção 3.3]].
-  Nas refatorações da terceira [[gls:rodada]], quando o autor está mais
-  acostumado à [[gls:notacao]] de partida, a nova pode lhe parecer mais
-  complexa, ainda que exigisse menos conceitos para ser compreendida.
+
+  Nas refatorações da terceira [[gls:rodada]], o costume do autor com a
+  [[gls:notacao]] de partida pode pesar contra a nova.
   [[textcite:ammerlaan2015][p. 506]] sugerem que o hábito de trabalhar com
   métodos procedurais longos ajuda a explicar por que, em alguns dos
   experimentos, as tarefas com o código refatorado para ficar mais legível
   levaram tanto tempo quanto com o original, ou mais.
+  Nos experimentos, em VB.NET, os autores renomeiam identificadores, extraem
+  métodos e introduzem variáveis explicativas nas refatorações pequenas e
+  extraem uma classe na média.
+  Na grande, dividem uma classe de cerca de 350 linhas em várias pelo /Single
+  Responsibility Principle/, em busca de “more object-orientation”, com o
+  /Strategy pattern/ [[cite:ammerlaan2015][p. 505-506]].
+  Nenhuma delas troca a [[gls:notacao]].
   Um leitor com outra experiência pode chegar a outra [[gls:posicao]].
 
   Por ser analítica, e não um experimento, a avaliação pelas [[glspl:dc]] aponta

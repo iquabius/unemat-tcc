@@ -36,7 +36,7 @@
   frase passou ao parágrafo das subperguntas, “também propôs”; de novo em
   2026-11-13.
 
-* [[file:../comparacao.org::O delineamento tem limitações em quatro pontos][comparacao: O delineamento tem limitações em quatro pontos]], p. 506
+* [[file:../comparacao.org::Nas refatorações da terceira][comparacao: Nas refatorações da terceira]], p. 506
 - Frase: “Ammerlaan, Veninga e Zaidman (2015, p. 506) sugerem que o hábito
   de trabalhar com métodos procedurais longos ajuda a explicar por que, em
   alguns dos experimentos, as tarefas com o código refatorado para ficar
@@ -53,5 +53,37 @@
 - Observação: o hábito é explicação dos autores, e não medida; a medida é
   o tempo até a conclusão da tarefa (p. 505). Por isso a frase diz
   “sugerem” e fala do tempo das tarefas. Entrou na checagem adversarial da
-  v0.13, decisão do autor de 2026-11-26.
-- Conferido: 2026-11-26.
+  v0.13, decisão do autor de 2026-11-26. Em 2026-11-29, a frase anterior
+  do texto perdeu o “a nova pode lhe parecer mais complexa, ainda que
+  exigisse menos conceitos para ser compreendida”, que o artigo não diz,
+  e passou a “o costume do autor com a notação de partida pode pesar
+  contra a nova”, e o parágrafo das limitações se dividiu em três (quem
+  avalia, a familiaridade com o React, o costume na terceira rodada),
+  decisão do autor de 2026-11-29; o escopo dos experimentos vai na
+  entrada da p. 505-506, logo abaixo.
+- Conferido: 2026-11-26; o trecho, de novo em 2026-11-29.
+* [[file:../comparacao.org::Nas refatorações da terceira][comparacao: Nas refatorações da terceira]], p. 505-506 (as refatorações dos experimentos)
+- Frase: “Nos experimentos, em VB.NET, os autores renomeiam
+  identificadores, extraem métodos e introduzem variáveis explicativas
+  nas refatorações pequenas e extraem uma classe na média. Na grande,
+  dividem uma classe de cerca de 350 linhas em várias pelo /Single
+  Responsibility Principle/, em busca de ‘more object-orientation’, com
+  o /Strategy pattern/ (Ammerlaan; Veninga; Zaidman, 2015, p. 505-506).
+  Nenhuma delas troca a notação.” A citação cobre as duas primeiras
+  frases; a terceira é a conclusão do texto, pela comparação com a
+  terceira rodada.
+- Trecho: “We created small refactorings of three components, where we
+  applied refactorings Rename, Extract Method and Introduce Explaining
+  Variable [3] to ‘clean’ the code. We created one medium refactoring,
+  where we added one extra class to the system by extraction. In a large
+  refactoring, we took a monolithic class of around 350 lines of code and
+  split it up into multiple classes according to the Single
+  Responsibility Principle [7]. The goal was also to move towards more
+  object-orientation, as many components, though written in an
+  object-oriented language (VB.NET), were written in a ‘procedural
+  object-oriented programming’ style [8].” (seção II, p. 505); “(we
+  implemented the Strategy pattern)” (seção III.E, “Large: ERDomain”,
+  p. 506)
+- Lido em: =acervo/ammerlaan2015-refactoring-understandability.publicada.pdf=,
+  p. 2 e 3 do PDF, com as páginas 505 e 506 impressas.
+- Conferido: 2026-11-29.
