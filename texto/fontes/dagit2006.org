@@ -5,26 +5,34 @@
 - Frase: “Quem avalia pelas DCs o que construiu tem conflito de interesse
   e, num sistema implementado ao longo de muito tempo, tende a não ver os
   problemas que se acostumou a contornar (Dagit et al., 2006). O conflito
-  diminui num sistema ainda em formação, e usar as DCs tarde no próprio
-  sistema é melhor do que não usá-las (Dagit et al., 2006).” Em
+  diminui num sistema ainda em formação. Os autores não recomendam deixar
+  as DCs para depois de implementado o sistema, ainda mais o próprio, e
+  aconselham, nesse caso, avaliadores externos. Ainda assim, usá-las tarde
+  no próprio sistema é melhor do que não usá-las (Dagit et al., 2006).” Em
   2026-10-15, a frase ganhou a condição e as ressalvas da fonte e se
-  dividiu em duas (checagem adversarial, decisão do autor).
+  dividiu em duas (checagem adversarial, decisão do autor). Em
+  2026-11-29, entraram a ressalva que precede o “melhor do que não
+  usá-las” e o conselho dos avaliadores externos, que o texto omitia
+  (checagem adversarial da v0.13, decisão do autor).
 - Trecho: “a conflict of interest arises: the designer has a strong
   incentive to decide that the system has no usability issues”; “On the
   other hand, when the system being evaluated is an emerging system, these
   conflicts and temptations are diminished.” (p. 2 do PDF); “when evaluating one’s own
   system after it has been extensively implemented over time, it becomes
   very difficult to see the errors, in part because the designers have
-  accustomed themselves to working around them.” (p. 4 do PDF); “That said,
-  using CDs late on one’s own system is better than not using them at all.”
-  (p. 4 do PDF, mais adiante na mesma seção)
-- Lido em: =acervo/dagit2006-cds-advice.pdf=, p. 2 e 4 do PDF; página impressa a
-  conferir (tcc-wg7).
+  accustomed themselves to working around them.” (p. 4 do PDF); “Because of
+  the conflict of interest, we do not advocate waiting until this late to
+  use the CDs, especially on one’s own system. That said, using CDs late on
+  one’s own system is better than not using them at all.” (p. 4 do PDF,
+  mais adiante na mesma seção); “But if CDs are used late in the process
+  they should be used by external evaluators.” (p. 23 do PDF, na conclusão)
+- Lido em: =acervo/dagit2006-cds-advice.pdf=, p. 2, 4 e 23 do PDF; página
+  impressa a conferir (tcc-wg7).
 - Observação: substitui Ledo et al. (2018), cujo sujeito são os autores de
   um /toolkit/ avaliando o próprio /toolkit/. Em Dagit et al., é o projetista
   de uma linguagem visual; aqui, o autor das implementações. Veio da
   introdução para cases no corte de 2026-10-27.
-- Conferido: 2026-10-09.
+- Conferido: 2026-10-09; a ressalva e o conselho final, em 2026-11-29.
 * [[file:../modelos.org::A avaliação pelas \[\[glspl:dc\]\] é analítica][modelos: A avaliação pelas DCs é analítica]] (custo)
 - Frase: “[...] e as DCs tomam menos tempo do projetista que esses
   estudos (Dagit et al., 2006).”

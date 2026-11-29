@@ -874,8 +874,11 @@
   Quem avalia pelas [[glspl:dc]] o que construiu tem conflito de interesse e,
   num sistema implementado ao longo de muito tempo, tende a não ver os problemas
   que se acostumou a contornar cite:dagit2006.
-  O conflito diminui num sistema ainda em formação, e usar as [[glspl:dc]] tarde
-  no próprio sistema é melhor do que não usá-las cite:dagit2006.
+  O conflito diminui num sistema ainda em formação.
+  Os autores não recomendam deixar as [[glspl:dc]] para depois de implementado o
+  sistema, ainda mais o próprio, e aconselham, nesse caso, avaliadores externos.
+  Ainda assim, usá-las tarde no próprio sistema é melhor do que não usá-las
+  cite:dagit2006.
 
 ** As limitações
    :PROPERTIES:
