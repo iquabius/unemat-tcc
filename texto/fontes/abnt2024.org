@@ -26,3 +26,26 @@
   Myers é a controlabilidade e a tolerância a erros, sem a norma as
   desdobrar em comandos.
 - Conferido: 2026-11-02.
+* [[file:../modelos.org::Entre os programas orientados a eventos,][modelos: Entre os programas orientados a eventos,]], p. 3 (sistema interativo)
+- Frase: “Este trabalho chama esses programas de aplicações interativas,
+  como a norma de projeto centrado no ser humano chama de sistema
+  interativo aquele com que os usuários interagem (Associação Brasileira
+  de Normas Técnicas, 2024, p. 3), e não de reativos, para que a palavra
+  não se confunda com a PR.”
+- Trecho: “sistema interativo: combinação de hardware e/ou software e/ou
+  serviços e/ou pessoas com as quais os usuários interagem para alcançar
+  objetivos específicos” (3.8, p. 3)
+- Lido em: =acervo/abnt2024-iso9241-210.pdf=, p. 11 do PDF.
+- Observação: a norma define o termo pela interação com o usuário, sem o
+  opor ao reativo; o nome do trabalho se apoia nela, e não nas linguagens
+  síncronas, em que Berry (1989, p. 3) chama de interativo o programa que
+  interage no próprio ritmo (checagem adversarial da v0.13, decisão do
+  autor de 2026-11-29).
+- Conferido: 2026-11-29.
+* [[file:../latex/glossario.tex::newglossaryentry{aplicacao}][glossario: aplicação interativa]], p. 3 (sistema interativo)
+- Frase: “Este trabalho as chama de interativas, como a norma de projeto
+  centrado no ser humano chama de sistema interativo aquele com que os
+  usuários interagem”.
+- Trecho: o mesmo da entrada de =modelos.org= (3.8, p. 3).
+- Lido em: =acervo/abnt2024-iso9241-210.pdf=, p. 11 do PDF.
+- Conferido: 2026-11-29.

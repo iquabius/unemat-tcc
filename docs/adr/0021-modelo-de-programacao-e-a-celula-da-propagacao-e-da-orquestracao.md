@@ -1,7 +1,8 @@
 # 0021. O modelo de programação é a célula da propagação e da orquestração
 
-07/11/2026, revisto em 15/11/2026, em 20/11/2026 e em 21/11/2026. O
-leitor do texto precisa saber o que a tabela-síntese compara: as
+07/11/2026, revisto em 15/11/2026, em 20/11/2026, em 21/11/2026 e em
+29/11/2026. O leitor do texto precisa saber o que a tabela-síntese
+compara: as
 tecnologias web se escrevem na mesma linguagem, o TypeScript, e diferem
 no modo de coordenar evento, estado e tela. Os três modelos de
 25/10/2026 se nomeavam só pelo caminho do estado à tela, e o adjetivo
@@ -117,12 +118,13 @@ lugar diz onde está o sinal. "Paradigma" fica para PF, PR e POO,
 e "reativo", para os termos das fontes revisadas por pares e das
 dissertações, como a PR.
 O programa que responde às ações do usuário se chama aplicação
-interativa, e não reativa, pela PR e pelas linguagens síncronas: nelas,
-reativo é o programa que mantém a interação no ritmo do ambiente
-(Berry 1989), e, para os autores da Lustre, a interface entre a pessoa
-e a máquina só é reativa "when required response times are very small"
-(Halbwachs et al. 1991, p. 1305); a palavra se confundiria com a PR e com esse sentido estrito
-(decisão do autor de 15/11/2026). As células
+interativa, como a norma de projeto centrado no ser humano chama de
+sistema interativo aquele com que os usuários interagem (ABNT NBR ISO
+9241-210:2024, 3.8, p. 3), e não reativa, para que a palavra não se
+confunda com a PR; o texto diz ao lado que, para Berry (1989, p. 3),
+interativo é o programa que interage no próprio ritmo, como o sistema
+de tempo compartilhado (decisão do autor de 15/11/2026, com a razão
+revista em 29/11/2026). As células
 que a análise lê estão no ADR 0013 e no ADR 0042.
 
 Em vez de: três modelos nomeados pela propagação, o imperativo por
@@ -185,6 +187,13 @@ responsabilidades do ADR 0048 (proposta de 21/11/2026); a cópia
 deixaria de mudar no passo, mas a análise perderia a diferença entre
 alterar no lugar e copiar, e a alteração do estado deixaria de seguir
 o idioma de cada tecnologia (ADR 0010).
+Em vez de: o nome apoiado nas linguagens síncronas, para que a palavra
+não se confundisse com a PR "nem com esse sentido estrito" (decisão do
+autor de 15/11/2026); dispensava outra fonte, mas Berry (1989, p. 3)
+chama de interativa a classe oposta à reativa e põe as interfaces entre
+os reativos, e o nome caía na categoria a que a fonte não atribui a
+interface (checagem adversarial da v0.13, decisão do autor de
+29/11/2026).
 Em vez de: notação como o que se compara, com três notações (decisão de
 06/10/2026); seguia a letra das DCs, mas fazia uma notação só de
 tecnologias que escrevem a tela com marcas diferentes, e "notação" no

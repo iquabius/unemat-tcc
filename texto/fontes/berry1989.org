@@ -26,3 +26,28 @@
 - Lido em: =acervo/berry1989-real-time-languages.pdf=, p. 7 do PDF (p. 3),
   com o número do rodapé lido na imagem.
 - Conferido: 2026-11-15; a página, em 2026-11-27.
+* [[file:../modelos.org::Entre os programas orientados a eventos,][modelos: Entre os programas orientados a eventos,]], p. 3 (o programa interativo)
+- Frase: “Em Berry (1989, p. 3), interativo tem outro sentido: o programa
+  que interage no próprio ritmo, como o sistema de tempo compartilhado.”
+- Trecho: “Interactive programs interact at their own speed with users or
+  with other programs; from a user point of view, a time-sharing system is
+  interactive.”
+- Lido em: =acervo/berry1989-real-time-languages.pdf=, p. 7 do PDF (p. 3),
+  com o número do rodapé lido na imagem.
+- Observação: até 2026-11-29, a frase anterior dizia que o trabalho
+  chamava esses programas de aplicações interativas para que a palavra não
+  se confundisse com a PR “nem com esse sentido estrito”; Berry chama de
+  interativa a classe oposta à reativa e põe as interfaces entre os
+  reativos, e por isso o nome passou a se apoiar na norma de IHC, com o
+  sentido de Berry dito ao lado (checagem adversarial da v0.13, decisão
+  do autor).
+- Conferido: 2026-11-29.
+* [[file:../latex/glossario.tex::newglossaryentry{aplicacao}][glossario: aplicação interativa]], p. 3 (o programa interativo)
+- Frase: “em Berry, interativo é o programa que interage no próprio
+  ritmo”.
+- Trecho: “Interactive programs interact at their own speed with users or
+  with other programs” (p. 3)
+- Lido em: =acervo/berry1989-real-time-languages.pdf=, p. 7 do PDF (p. 3).
+- Observação: o mesmo trecho da afirmação de =modelos.org=, que entrou com
+  ela em 2026-11-29.
+- Conferido: 2026-11-29.

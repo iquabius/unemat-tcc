@@ -124,9 +124,12 @@ trabalhos relacionados.
   Para os autores da linguagem síncrona Lustre, essa interface só é reativa
   quando o tempo de resposta exigido é muito curto
   [[cite:halbwachs1991][p. 1305]].
-  Este trabalho chama esses programas de aplicações interativas, e não de
-  reativos, para que a palavra não se confunda com a [[gls:pr]] nem com esse
-  sentido estrito.
+  Este trabalho chama esses programas de aplicações interativas, como a norma de
+  projeto centrado no ser humano chama de sistema interativo aquele com que os
+  usuários interagem [[cite:abnt2024][p. 3]], e não de reativos, para que a
+  palavra não se confunda com a [[gls:pr]].
+  Em [[textcite:berry1989][p. 3]], interativo tem outro sentido: o programa que
+  interage no próprio ritmo, como o sistema de tempo compartilhado.
 
   O programa também precisa ser robusto: tratar qualquer entrada sem parar de
   funcionar e, como o usuário espera, permitir que ele cancele e desfaça a
