@@ -24,5 +24,9 @@
   veem os tipos estáticos ajudar a obter (p. 1); “poder de expressão” traduz
   “expressivity”, para não se confundir com a DC expressividade de papel.
   Entrou na checagem adversarial da v0.13, decisão do autor de
-  2026-11-26.
-- Conferido: 2026-11-26.
+  2026-11-26. Em 2026-11-29, a frase seguinte passou a escrever a ponte
+  das características da linguagem às da notação (“Como as quatro
+  tecnologias usam a mesma linguagem, as características que as
+  distinguem estão na notação de cada uma”), leitura do trabalho, sem
+  fonte (passada 2 da mesma checagem, decisão do autor).
+- Conferido: 2026-11-26; de novo em 2026-11-29, com a ponte.
