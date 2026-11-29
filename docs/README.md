@@ -4,11 +4,11 @@ Ponto de entrada. Diz que notas existem, em qual está cada elo do
 argumento do TCC, quais fontes pesam mais, onde guardar um trecho novo e
 o que quer dizer a legenda das notas de fontes. Nota nova entra aqui.
 
-**Conclusão.** Em 26/10/2026, as fontes do TCC ficam em oito notas, uma
-por assunto, e o trecho que o texto já cita fica em
-`texto/fontes/<chave>.org` (ADR 0035). As notas que seguram o argumento
-ficam na raiz de `docs/`, e as de apoio em `bibliografia/`,
-`plataformas/` e `processo/` (`docs/AGENTS.md`;
+**Conclusão.** As fontes do TCC ficam nas notas do tipo Fontes, uma
+por assunto, marcadas com "(Fontes)" na seção "As notas", e o trecho
+que o texto já cita fica em `texto/fontes/<chave>.org` (ADR 0035). As
+notas que seguram o argumento ficam na raiz de `docs/`, e as de apoio
+em `bibliografia/`, `plataformas/` e `processo/` (`docs/AGENTS.md`;
 aqui, seção "As notas"). Para achar o
 que sustenta um elo, comece pela tabela "Os elos do argumento"; para
 achar as fontes que mais pesam, pela tabela "Fontes centrais".
