@@ -195,8 +195,8 @@ de depurar.
 
   A /[[gls:orquestracao]]/, como o código leva o evento ao estado, é o eixo do
   [[gls:modelo-prog]] que responde à [[gls:combinacao]].
-  A /[[gls:propagacao]]/, como o código leva o estado à tela, responde ao
-  [[gls:gerenciamento]].
+  A /[[gls:propagacao]]/, como o código leva o estado aos valores derivados e à
+  tela, responde ao [[gls:gerenciamento]].
   Em cada eixo, os modos vão do imperativo ao declarativo.
   As quatro [[glspl:tecnologia]] formam o [[gls:nucleo]], em passos que mudam no
   máximo um modo de um eixo.
@@ -214,7 +214,8 @@ de depurar.
   à {{{p1}}}, pela [[gls:propagacao]].
   A segunda as estende e responde à {{{p11}}}.
   A terceira refatora duas delas, o Login e o Placar ao Vivo, sem mudar o
-  comportamento, e responde à {{{p12}}}, com a [[gls:orquestracao]].
+  comportamento, e responde à {{{p12}}}, com a [[gls:orquestracao]] e, num
+  passo, a [[gls:propagacao]] dos derivados.
   Em cada [[gls:rodada]], a avaliação percorre as 14 [[glspl:dc]], e uma
   tabela-síntese, que também se lê por [[gls:exigencia]], reúne a
   [[gls:posicao]] de cada [[gls:modelo-prog]] em cada [[gls:dc]].
