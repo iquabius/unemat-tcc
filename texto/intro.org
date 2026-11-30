@@ -139,7 +139,7 @@ de depurar.
   {{{alvo(p11)}}}(P1.1) {{{enun-p11}}}
 
   {{{alvo(p12)}}}(P1.2) {{{enun-p12}}}
-  @@latex:\notamudou{\textbf{As duas subperguntas são novas}, adicionadas no início da revisão bibliográfica de 2026. Porém a estimativa das páginas saiu do controle depois que o delineamento foi afinado com tanto controle; veja \linktexto{intro:rodadas}{o parágrafo das rodadas} no fim da introdução.}@@
+  @@latex:\notamudou{\textbf{As duas subperguntas são novas}, adicionadas durante a revisão bibliográfica de 2026. Porém a estimativa das páginas saiu do controle depois que o delineamento foi afinado com tanto controle; veja \linktexto{intro:rodadas}{o parágrafo das rodadas} no fim da introdução.}@@
 
   Conhecer essas diferenças pode ajudar quem programa interfaces a escolher
   entre [[glspl:tecnologia]] que se usam com a mesma linguagem, o TypeScript,
