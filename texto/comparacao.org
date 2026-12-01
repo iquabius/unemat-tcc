@@ -814,6 +814,9 @@
   O trecho em que a trilha passa pelo que a [[gls:tecnologia]] executa sem estar
   escrito, como a re-renderização ou o agendamento, conta como dependência
   oculta e se aponta entre as duas linhas escritas que o cercam.
+  Conta assim mesmo quando uma chamada escrita, como o =requestUpdate()= do Lit,
+  dispara esse trecho: a chamada se vê, mas o vínculo entre as linhas dos dois
+  lados, não.
   Courtney responde às perguntas pelo diagrama da especificação funcional e
   conclui que, no imperativo, esse raciocínio não é tratável; o trabalho usa só
   as perguntas, e não o veredito.
