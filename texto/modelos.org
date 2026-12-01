@@ -1588,9 +1588,9 @@ trabalhos relacionados.
   :CUSTOM_ID: sec:relacionados
   :END:
 
-  Três trabalhos compararam formas de programar pelas [[glspl:dc]], ou por
-  questionários derivados delas, e três avaliaram por elas uma notação proposta
-  pelos próprios autores.
+  Três trabalhos compararam formas de programar já existentes pelas
+  [[glspl:dc]], ou por questionários derivados delas, e três avaliaram por elas
+  uma notação proposta pelos próprios autores.
   textcite:mernik2009 compararam pelas [[glspl:dc]], com as respostas de 36
   estudantes de graduação a perguntas sobre os dois, uma linguagem de domínio
   específico para descrever interfaces gráficas, o [[gls:xaml]], e uma
