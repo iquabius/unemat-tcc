@@ -374,12 +374,18 @@
   A /forma de controle/ é uma forma escrita que a documentação da
   [[gls:tecnologia]] não mostra, escolhida para que o passo seguinte mude uma
   coisa só.
-  São três: o /reducer/ do Solid que alimenta um /store/, o mesmo /reducer/ no
-  =scan=, no React e no Solid, e os derivados no corpo do componente, no React
-  com RxJS.
-  O contrário dela é a /forma recomendada/, a que a documentação mostra, como o
-  =useReducer= cite:meta2026d, em que só o lugar na sequência dos passos foi
-  escolhido.
+  São três: o /reducer/ do Solid que alimenta um /store/ sem o =reconcile=, o
+  mesmo /reducer/ no =scan=, no React e no Solid, e os derivados no corpo do
+  componente, no React com RxJS.
+  O tutorial do Solid liga o /reducer/ ao /store/ com o =reconcile=, que compara
+  o estado novo com o anterior e avisa só o que mudou cite:solidjs2026h; com
+  ele, a cada lote do Placar ao Vivo, o Solid recalcularia na tela só o que
+  mudou em cada jogo, e não também o que o lote repete sem mudança, como no
+  Solid de origem, e o passo ao Solid com mensagem mudaria também a
+  [[gls:propagacao]].
+  O contrário da forma de controle é a /forma recomendada/, a que a documentação
+  mostra, como o =useReducer= cite:meta2026d, em que só o lugar na sequência dos
+  passos foi escolhido.
 
 ** As rodadas
    :PROPERTIES:

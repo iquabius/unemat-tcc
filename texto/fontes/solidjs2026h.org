@@ -1,0 +1,31 @@
+#+title: solidjs2026h: SolidJS (2026), Immutable Stores
+#+startup: overview
+
+* [[file:../comparacao.org::Fora o passo de controle, cada passo][comparacao: Fora o passo de controle, cada passo]], sem página (o reconcile)
+- Frase: “O tutorial do Solid liga o /reducer/ ao /store/ com o
+  =reconcile=, que compara o estado novo com o anterior e avisa só o que
+  mudou (SolidJS, 2026h); com ele, a cada lote do Placar ao Vivo, o Solid
+  recalcularia na tela só o que mudou em cada jogo, e não também o que o
+  lote repete sem mudança, como no Solid de origem, e o passo ao Solid
+  com mensagem mudaria também a propagação.”
+- Trecho: “Solid doesn't diff by default. It assumes the new item is new
+  and replaces it.” (l. 15); “Solid provides a diffing method
+  `reconcile` that enhances the `setStore` call and lets us diff the data
+  from these immutable sources, only notifying the granular updates.”
+  (l. 17); “Sometimes a simple reducer makes for a great way to organize
+  data updates. `reconcile` shines here, making your own `useReducer`
+  primitive” e o código, com =setStore(reconcile(state))= (l. 30-41).
+- Lido em: =acervo/solidjs2026h-immutable-stores.md=.
+- Observação: a fonte sustenta a primeira oração: o tutorial escreve um
+  =useReducer= genérico, que recebe o /reducer/ e passa o resultado ao
+  /store/ com o =reconcile= (l. 33-40), e daí “liga o /reducer/ ao
+  /store/”; o =reconcile= compara e notifica só o que mudou. A segunda é
+  do trabalho: no protótipo de 2026-11-10 (tcc-9pzo,
+  =tmp/prototipos/2026-11-10-solid-mensagem/README.md=, l. 22 e 38-41, e
+  =medicao.md=, seções =placar/origem= e =placar/reconcile=), cada lote do
+  Placar recalcula 18 expressões na origem e no /store/ sem o =reconcile=
+  (placar, tempo, gols novos e alerta de cada um dos quatro jogos, a
+  situação e a atualização), e 5 com ele (o tempo de cada jogo e a
+  atualização). No tique e na pausa as contagens empatam, e o Login com o
+  =reconcile= não foi medido; por isso a frase fica no lote do Placar.
+- Conferido: 2026-12-01.
