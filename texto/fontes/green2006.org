@@ -66,3 +66,20 @@
   cognitive?”). Até 2026-10-13, o texto dizia “a divisão [...] não é
   limpa”, decalque de “not clean”.
 - Conferido: 2026-10-13; frase revista no mesmo dia.
+* [[file:../comparacao.org::Em cada \[\[gls:rodada\]\], a avaliação percorre][comparacao: Em cada rodada, a avaliação percorre]], p. 357 (o que fica fora)
+- Frase: “O que vem só do ambiente de edição, como a ordem das ações que
+  ele impõe (Green et al., 2006, p. 357), fica fora desta leitura.”
+- Trecho: “Premature commitment, in contrast, is imposed by environments
+  that constrain the order of actions against the flow of the
+  dependencies in the notation.” (p. 357)
+- Lido em: =acervo/green2006-cds-achievements.publicada.pdf=, p. 30 do PDF
+  (p. 357).
+- Observação: a frase que abre o contraste, “Some are properties of the
+  notational structure, possibly alleviated by the environment; others
+  seem to be imposed by the environment in which the notation is used.”,
+  está na p. 356 (p. 29 do PDF), e o texto não a cita. A fonte dá o
+  exemplo, a ordem das ações que o ambiente impõe; que essa parte fica
+  fora da leitura é decisão do trabalho (escolha do autor de
+  2026-12-01). O =green2006-cds-achievements.txt= é a pré-publicação, e
+  não serve à página.
+- Conferido: 2026-12-01.
