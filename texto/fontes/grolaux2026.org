@@ -2,12 +2,14 @@
 #+startup: overview
 
 * [[file:../modelos.org::Entre os programas orientados a eventos,][modelos: Entre os programas orientados a eventos,]], p. 13
-- Frase: “[...] e já nomeia tecnologias como o React (Grolaux;
-  Nguyen; Vanderdonckt, 2026, p. 13).”
+- Frase: “[...] e já qualifica tecnologias como o React (Grolaux;
+  Nguyen; Vanderdonckt, 2026, p. 13).” Até 2026-12-01, “já nomeia”,
+  que deixava ler que a palavra era o nome da tecnologia; na fonte,
+  “reactive” é adjetivo.
 - Trecho: “Common reactive systems like React or Vue rely on a virtual DOM
   mechanism” (p. 13).
 - Lido em: =acervo/grolaux2026-async-await-ui.pdf=, p. 7 do PDF (p. 13).
-- Conferido: 2026-10-12.
+- Conferido: 2026-10-12; de novo em 2026-12-01.
 * [[file:../modelos.org::O /callback/ fragmenta o fluxo de controle][modelos: O callback fragmenta o fluxo de controle]], p. 8
 - Frase: “Em 2026, o tratamento de eventos nas interfaces ainda se apoia em
   /callbacks/ ou /listeners/, que tornam difíceis de exprimir e de manter os
