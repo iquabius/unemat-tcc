@@ -708,7 +708,9 @@
    a nota com argumento opcional, com espaço antes da chave ou logo
    depois de um =\protect= vivo (só espaços ou comentários no meio, no
    mesmo parágrafo), nem a cópia que sobra de um lado, e a nota cujas aspas (=\enquote=) saem de
-   dentro de outras aspas conta como mudada.
+   dentro de outras aspas conta como mudada. A nota no preâmbulo do
+   arquivo principal, antes do =\begin{document}= no começo de uma
+   linha, sem recuo, como a de um =\newcommand=, também fica fechada.
    A pergunta de pesquisa (=\pergunta=, ADR 0046) cujo enunciado
    mudou sai com o rótulo duas vezes, o velho apagado, com o balão do
    enunciado velho, e o novo acrescentado, com o do novo, porque o
