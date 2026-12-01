@@ -225,10 +225,10 @@ No estilo orientado a eventos, o \emph{callback} fragmenta o fluxo de controle: 
 sequência de passos que o programador tem em mente para uma operação fica
 dividida entre vários \emph{callbacks} \cite[p. 134-135]{fischer2007}.
 Com a lógica de uma interação dividida em fragmentos independentes, as
-construções comuns de fluxo de controle não se aplicam a ela, e o programador
-costuma precisar escrever estruturas a mais para recompor o comportamento da
-interface, uma complexidade que \textcite[p. 10]{grolaux2026} chamam de
-acidental.
+construções comuns de fluxo de controle não se aplicam diretamente a ela, e o
+programador costuma precisar escrever estruturas a mais para recompor o
+comportamento da interface, uma complexidade que
+\textcite[p. 10]{grolaux2026} chamam de acidental.
 Nada garante a ordem em que um \emph{widget} entrega os eventos aos outros: na
 prática, ela depende da ordem em que os \emph{callbacks} foram registrados nele, e
 o código que se apoia nessa ordem fica frágil, com erros difíceis de

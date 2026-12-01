@@ -26,9 +26,11 @@
 * [[file:../modelos.org::No estilo orientado a eventos, o /callback/][modelos: No estilo orientado a eventos, o callback]], p. 10 (a complexidade acidental)
 - Frase: “Com a lógica de uma interação dividida em fragmentos
   independentes, as construções comuns de fluxo de controle não se aplicam
-  a ela, e o programador costuma precisar escrever estruturas a mais para
-  recompor o comportamento da interface, uma complexidade que Grolaux et
-  al. (2026, p. 10) chamam de acidental.”
+  diretamente a ela, e o programador costuma precisar escrever estruturas
+  a mais para recompor o comportamento da interface, uma complexidade que
+  Grolaux et al. (2026, p. 10) chamam de acidental.” Até 2026-12-01, sem
+  o “diretamente” do “cannot be applied directly” da fonte, o que negava
+  que as construções se aplicassem de qualquer modo.
 - Trecho: “Existing approaches typically rely on fixed entry points for
   event handling, such as callbacks, which require complex interaction
   logic to be decomposed into multiple independent code fragments.
@@ -44,7 +46,7 @@
   structures are often necessary/, pela regra do AGENTS.md: o programador
   escreve. Entrou em 2026-11-02, na busca do /callback hell/ pedida pelo
   autor.
-- Conferido: 2026-11-02.
+- Conferido: 2026-11-02; de novo em 2026-12-01.
 * [[file:../modelos.org::O JavaScript ganhou alternativas ao][modelos: O JavaScript ganhou alternativas ao callback]], p. 9
 - Frase: “A estrutura aninhada se achata, mas a lógica complexa continua
   presa em cadeias de /callbacks/ (Grolaux et al., 2026, p. 9).” Até a
