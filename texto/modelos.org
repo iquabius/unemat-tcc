@@ -1333,9 +1333,9 @@ trabalhos relacionados.
   =merge= junta num fluxo as mensagens dos tiques e do clique, e o =scan= dá, a
   cada mensagem, o valor seguinte do tempo decorrido; os =map= que fazem de cada
   fonte uma mensagem ficam fora do desenho.
-  Para [[textcite:staltz2015][19 min 32 s]], quem quer saber como esse valor
-  muda não precisa procurar no código onde se escreve a atualização dele: basta
-  ler a declaração.
+  Para [[textcite:staltz2015][19 min 32 s]], o valor declarado uma vez não
+  precisa ser atribuído de novo, e quem quer saber como ele muda não precisa
+  procurar pelo código: basta ler a declaração.
 
   Os passos do [[gls:nucleo]] se ligam à [[gls:pr]] por partes.
   A maioria das abordagens dela compartilha quatro princípios: a
