@@ -1429,7 +1429,7 @@ trabalhos relacionados.
 
     % O scan aplica a atualizar ao valor anterior e a cada mensagem; o
     % startWith dá o 0 do começo.
-    \node[operador] at (2.8,-3.05) {scan(atualizar, 0)};
+    \node[operador] at (2.8,-3.05) {scan(atualizar, 0), startWith(0)};
     \node[fluxo] at (-0.25,-3.8) {decorrido};
     \draw[tempo] (0,-3.8) -- (\fim,-3.8);
     \foreach \t/\v in {0/0, 1/1, 2/2, 3/3, 3.4/0, 4/1, 5/2}
