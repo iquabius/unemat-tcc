@@ -648,6 +648,72 @@ class NotaComTextoMudadoDepois(Latexdiff):
                 self.assertEqual(nota.count(f"\\DIF{lado}begin"), nota.count(f"\\DIF{lado}end"))
 
 
+RODAPE = """\\footnote{Neste trabalho, o navegador é o Chrome Headless Shell
+153.0.8010.12; o \\texttt{tsc} só confere os tipos \\cite[p. 3]{v82026}.}"""
+
+
+class RodapeQueMudaDeLugar(Latexdiff):
+    """A nota de rodapé igual nos dois lados, que troca de lugar com um
+    trecho igual da frase, sai uma vez, sem marca, e o trecho sai apagado
+    e acrescentado (o caso de texto/latex/modelos.tex de 2026-12-01). A
+    que só um lado tem segue o tratamento do latexdiff."""
+    CASO = (documento("O ambiente que o executa e lhe entrega os eventos é o mesmo\n"
+                      "navegador" + RODAPE + ": no programa, é o ambiente que comanda.\n\n"
+                      "Um parágrafo\\footnote{Uma nota que sai.} que fica.\n"),
+            documento("O mesmo navegador" + RODAPE + " executa o programa e lhe entrega\n"
+                      "os eventos: no programa, é o ambiente que comanda.\n\n"
+                      "Um parágrafo que fica.\\footnote{Uma nota que entra.}\n"))
+
+    def test_compila_nos_dois_motores(self):
+        self.compila()
+        self.compila(motor="lualatex")
+
+    def test_a_nota_igual_sai_uma_vez_sem_marca(self):
+        texto = sem_comentarios(corpo(self.tex))
+        self.assertNotIn("TCCrodape", self.tex)
+        self.assertEqual(texto.count("Chrome Headless"), 1)
+        nota = re.search(r"\\footnote\{Neste trabalho.*?\}\.\}", texto, re.S)
+        self.assertIsNotNone(nota)
+        self.assertNotIn("\\DIF", nota[0])
+        self.assertIn("\\DIFdel{ambiente que o executa e lhe entrega os eventos é o }", texto)
+
+    def test_a_nota_de_um_lado_so_segue_o_latexdiff(self):
+        texto = sem_comentarios(corpo(self.tex))
+        self.assertIn("\\footnote{\\DIFdel{Uma nota que sai.}}", texto)
+        self.assertIn("\\footnote{\\DIFadd{Uma nota que entra.}}", texto)
+        self.assertEqual(texto.count("\\addtocounter{footnote}{-1}"), 1)
+
+
+class RodapeQueOLatexdiffNaoCasa(Latexdiff):
+    """A nota igual cujas palavras o latexdiff casa com as do corpo do
+    outro lado, e não com as da nota, volta ao \\footnote e sai como o
+    latexdiff a escreve sem o filtro, apagada e acrescentada inteira; a
+    nota que mudou por dentro sai com as palavras marcadas, e a que passa
+    a uma legenda depois do \\protect compila."""
+    CASO = (documento("A\\footnote{um dois três quatro cinco seis} b c d e f g h.\n\n"
+                      "Uma\\footnote{Uma nota que muda no fim.} frase.\n\n"
+                      "Texto\\footnote{Nota que vai à legenda.}.\n"
+                      "\\begin{figure}\\caption{Legenda}\\end{figure}\n"),
+            documento("A um dois três quatro cinco seis b c d e f g"
+                      " h\\footnote{um dois três quatro cinco seis}.\n\n"
+                      "Uma\\footnote{Uma nota que muda no começo.} frase.\n\n"
+                      "Texto.\n\\begin{figure}\\caption{Legenda nova"
+                      "\\protect\\footnote{Nota que vai à legenda.}}\\end{figure}\n"))
+
+    def test_compila_nos_dois_motores(self):
+        self.compila()
+        self.compila(motor="lualatex")
+
+    def test_a_nota_nao_casada_sai_inteira_dos_dois_lados(self):
+        texto = sem_comentarios(corpo(self.tex))
+        self.assertNotIn("TCCrodape", self.tex)
+        self.assertIn("\\footnote{\\DIFdel{um dois três quatro cinco seis}}", texto)
+        self.assertIn("\\footnote{\\DIFadd{um dois três quatro cinco seis}}", texto)
+
+    def test_a_nota_mudada_sai_com_as_palavras_marcadas(self):
+        self.assertIn("\\footnote{Uma nota que muda no \\DIF", sem_comentarios(corpo(self.tex)))
+
+
 def aspas(corpo_, nota):
     return documento(f"""\
     No corpo, \\enquote{{os conceitos {corpo_}}} ficam, e \\enquote{{esta citação}} também.

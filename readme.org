@@ -694,6 +694,21 @@
    sigla fica inteira fora do PDF, e a reescrita quase por inteiro, com
    menos de metade das palavras da mais curta na outra, na mesma ordem,
    sai como nova.
+   A nota de rodapé igual nos dois lados que muda de lugar na frase
+   reescrita sai uma vez só, sem marca, quando o =latexdiff= a casa
+   inteira: o =bin/rodape-no-latexdiff.py= a abre ao =latexdiff=, que
+   conta as palavras dela como as do texto corrido, e não a nota inteira
+   como uma palavra só, e as marcas ficam no texto em volta dela. A nota
+   que só um lado tem, ou que mudou por dentro (fora os espaços em
+   branco que o filtro normaliza), segue o =latexdiff=, como antes do
+   filtro. Também segue o =latexdiff= a nota igual que ele não casa
+   inteira, ou que sai com alguma marca dele dentro: o filtro a devolve
+   ao =\footnote=, e o =bin/latexdiff-tcc.sh= compara de novo, e ela
+   pode sair duas vezes, como antes do filtro. O filtro também não abre
+   a nota com argumento opcional, com espaço antes da chave ou logo
+   depois de um =\protect= vivo (só espaços ou comentários no meio, no
+   mesmo parágrafo), nem a cópia que sobra de um lado, e a nota cujas aspas (=\enquote=) saem de
+   dentro de outras aspas conta como mudada.
    A pergunta de pesquisa (=\pergunta=, ADR 0046) cujo enunciado
    mudou sai com o rótulo duas vezes, o velho apagado, com o balão do
    enunciado velho, e o novo acrescentado, com o do novo, porque o

@@ -320,13 +320,28 @@ find "$TMP" -name '*.tex' -exec perl -0777 -i -pe '
 (cd "$TMP" && find . -name '*.tex' -exec "$BIN/realce-no-latexdiff.py" antes {} +)
 "$BIN/nota-no-latexdiff.py" antes "$TMP/velho" "$TMP/novo"
 find "$TMP" -name '*.tex' -exec "$BIN/fonte-no-latexdiff.py" antes {} +
+"$BIN/rodape-no-latexdiff.py" antes "$TMP/velho" "$TMP/novo"
 
-latexdiff --flatten --packages=biblatex --config="$PICT" --config="$SIGLAS" \
-    --config=MAXCHANGESLETTER=0 --append-safecmd='TCC[a-z]+|pergunta' \
-    --append-textcmd=fonte --append-context2cmd='nota(?:mudou|pergunta)(?:TCC[a-z]+)?' \
-    "$TMP/velho/$(basename "$1")" "$TMP/novo/$(basename "$2")" |
-  "$BIN/espaco-no-latexdiff.py" |
+comparar() {
+  latexdiff --flatten --packages=biblatex --config="$PICT" --config="$SIGLAS" \
+      --config=MAXCHANGESLETTER=0 --append-safecmd='TCC[a-z]+|pergunta' \
+      --append-textcmd=fonte --append-context2cmd='nota(?:mudou|pergunta)(?:TCC[a-z]+)?' \
+      "$TMP/velho/$(basename "$1")" "$TMP/novo/$(basename "$2")" >"$TMP/saida.tex"
+}
+# A nota de rodapé aberta que o latexdiff não casou volta ao \footnote, e a
+# comparação se refaz, até ele casar todas as abertas
+# (bin/rodape-no-latexdiff.py); cada volta fecha pelo menos uma.
+comparar "$@"
+soltas=$("$BIN/rodape-no-latexdiff.py" soltas <"$TMP/saida.tex")
+while [ -n "$soltas" ]; do
+  "$BIN/rodape-no-latexdiff.py" fechar "$soltas" "$TMP/velho" "$TMP/novo"
+  comparar "$@"
+  soltas=$("$BIN/rodape-no-latexdiff.py" soltas <"$TMP/saida.tex")
+done
+
+"$BIN/espaco-no-latexdiff.py" <"$TMP/saida.tex" |
   "$BIN/nota-no-latexdiff.py" depois |
+  "$BIN/rodape-no-latexdiff.py" depois |
   "$BIN/fonte-no-latexdiff.py" depois |
   "$BIN/realce-no-latexdiff.py" depois |
   awk '/^\\begin\{document\}/ && !feito {

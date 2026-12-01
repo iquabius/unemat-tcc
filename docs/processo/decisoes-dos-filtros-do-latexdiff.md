@@ -13,9 +13,10 @@ tarefa, está na versão nova, mas num ponto que só a saída localiza.
 O `bin/latexdiff-tcc.sh` copia os `.tex` dos diretórios dos dois lados
 para um diretório temporário, reescreve as cópias (a "Fonte:" das
 listagens e os passos `antes` do `bin/realce-no-latexdiff.py`, do
-`bin/nota-no-latexdiff.py`, que é de 24/11/2026, e do
-`bin/fonte-no-latexdiff.py`) e as passa ao `latexdiff --flatten`, que
-resolve os `\input`. Em `3b38fef0`, os filtros depois dele liam só a
+`bin/nota-no-latexdiff.py`, que é de 24/11/2026, do
+`bin/fonte-no-latexdiff.py` e, depois dele, do
+`bin/rodape-no-latexdiff.py`, que é de 01/12/2026) e as passa ao
+`latexdiff --flatten`, que resolve os `\input`. Em `3b38fef0`, os filtros depois dele liam só a
 saída, pela entrada padrão, e nenhum recebia o caminho dos dois `.tex`;
 o `bin/figura-no-latexdiff.py` e o `bin/tabela-no-latexdiff.py`
 recebiam o diretório do novo, para compilar. A exceção era o
@@ -25,7 +26,9 @@ decide por eles, porque o `--flatten` não expande o
 recebem também o diretório do velho, e o par lado a lado, o do velho e
 o do novo (seção "O que passou a ler o .tex velho"); o passo `antes` do
 `bin/nota-no-latexdiff.py`, desde 26/11/2026, a pasta de cada lado, e lê
-as notas das duas juntas para dar o mesmo nome às de cada par.
+as notas das duas juntas para dar o mesmo nome às de cada par, e o do
+`bin/rodape-no-latexdiff.py`, desde 01/12/2026, lê assim as notas de
+rodapé, para abrir só as que têm cópia igual no outro lado.
 
 Ler o `.tex` pede o caminho dele passado ao filtro e um casamento entre
 a posição na saída e a posição no `.tex`, que o latexdiff não dá: a
@@ -104,6 +107,8 @@ que hoje é o `linhas_novas()` do módulo comum.
 | `nota-no-latexdiff.py antes` (26/11/2026) | a nota velha e a nova que formam par, com o mesmo nome: as cópias iguais, ou a cópia que sobra de um lado e a que sobra do outro, do mesmo comando, com pelo menos metade das palavras da mais curta na outra, na mesma ordem; a velha sem par nem cópia no lado novo tem um nome que o lado novo não tem | sim: das notas das duas pastas, antes do latexdiff, que casa as notas pelo nome do comando |
 | `nota-no-latexdiff.py depois` (24/11/2026) | a opção colada à chave volta à nota; a que uma marca separou dela vai à nota viva de antes, salvo num bloco apagado | não: o bloco é da comparação; o passo `antes` já age no `.tex` |
 | `nota-no-latexdiff.py depois` (24/11/2026) | o bloco que cruza a chave da nota viva se parte nela | não: o bloco é da comparação |
+| `rodape-no-latexdiff.py antes` (01/12/2026) | a nota de rodapé que se abre ao latexdiff: a que tem cópia igual no outro lado (com os espaços em branco normalizados como o `achar()` diz; o comentário conta), a k-ésima cópia de um lado com a k-ésima do outro, sem argumento opcional, sem espaço antes da chave nem `\protect` vivo antes do nome no mesmo parágrafo (com espaços ou comentários no meio), fora de comentário e de literal e fora de outra nota aberta | sim: das notas das duas pastas, antes do latexdiff, que, sem o filtro, compara a nota inteira como uma palavra |
+| `rodape-no-latexdiff.py soltas` (01/12/2026) | a nota aberta cujas marcas não ficaram uma abertura e um fim, os dois comandos vivos (e não texto de um literal) e fora dos blocos mudados, também do de fora de um aninhado, ou que tem entre elas um `\DIF...` ou um `%DIF` do latexdiff, volta ao `\footnote` nas duas pastas, e a comparação se refaz | não: o casamento é da comparação; o `fechar` age no `.tex` antes da comparação seguinte |
 | `realce-no-latexdiff.py depois` | o `\realce` volta se o miolo saiu sem marca | não: depende do que a comparação marcou |
 | `listagem-no-latexdiff.py` | o par é o bloco apagado com um `minted` seguido do acrescentado com um da mesma linguagem | não: a adjacência é da saída |
 | `listagem-no-latexdiff.py` | o código da velha, tirado do `%DIFDELCMD <` (`velho_de()`) | sim, pelo `\label` do float; o latexdiff escreve duas linhas vazias seguidas como uma (`LINHA_VELHA`), e o `.tex` velho as dá exatas (seção "O que passou a ler o .tex velho") |
@@ -175,4 +180,5 @@ comum `bin/saida_do_latexdiff.py` (tcc-439w). A varredura das decisões
 foi do Codex, conferida nos filtros.
 
 Em 19/11/2026, entrou na tabela de "Os outros filtros" o
-`bin/par-no-latexdiff.py`, que veio depois do levantamento.
+`bin/par-no-latexdiff.py`, que veio depois do levantamento. Em
+01/12/2026, entraram as linhas do `bin/rodape-no-latexdiff.py`.
