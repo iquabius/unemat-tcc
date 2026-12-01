@@ -292,7 +292,7 @@
   [[gls:orquestracao]] por atribuição.
   O passo do Web Component ao Lit muda a [[gls:propagacao]], de manual a
   re-renderização, e, com ela, a [[gls:montagem]] das partes repetidas, que
-  passa do =createElement= ao =map= no /template/.
+  passa do =createElement= ao =map= e ao =repeat= no /template/.
   Na Planilha, a troca da alteração no lugar pela cópia faz parte da
   [[gls:propagacao]] por re-renderização: sem a cópia, a atualização se pediria
   no código, com o =requestUpdate()=.
