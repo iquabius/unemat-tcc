@@ -27,28 +27,28 @@ de eventos" no lugar de "requisitos de orquestração", porque
 orquestração passou a nomear o eixo do código, `GLOSSARY.md`; revista
 em 03/11/2026, com os derivados na glosa da propagação e o "código
 estendido" no lugar do "código da segunda rodada", em 08/11/2026, com
-as quatro tecnologias do núcleo na P1.1, ADR 0013, e em 12/11/2026, com
+as quatro tecnologias do núcleo na QP1.1, ADR 0013, e em 12/11/2026, com
 "combinação de fluxos de eventos" no lugar de "combinação de eventos",
 porque as fontes do eixo combinam fluxos, `GLOSSARY.md`, e em
-13/11/2026, com os eixos da coordenação na P1 no lugar dos eixos do
-modelo de programação, e na P1.2 o estado e a tela escritos sobre
+13/11/2026, com os eixos da coordenação na QP1 no lugar dos eixos do
+modelo de programação, e na QP1.2 o estado e a tela escritos sobre
 fluxos de eventos no lugar dos nomes dos modos do fim da escada, a
 acumulação e os combinadores):
 
-- (P1) Pelas DCs, como difere a usabilidade da notação do código de
+- (QP1) Pelas DCs, como difere a usabilidade da notação do código de
   interfaces gráficas entre modelos de programação que respondem à
   combinação de fluxos de eventos e ao gerenciamento de estado de modos
   que vão do imperativo ao declarativo?
-- (P1.1) Como muda essa diferença quando o código cresce, com
+- (QP1.1) Como muda essa diferença quando o código cresce, com
   funcionalidades e requisitos de combinação de fluxos de eventos
   acrescentados a cada interface, iguais nas quatro tecnologias?
-- (P1.2) E como ela muda quando o código estendido se refatora, sem
+- (QP1.2) E como ela muda quando o código estendido se refatora, sem
   mudar o comportamento, um modo de cada vez, até o estado e a tela
   escritos sobre fluxos de eventos?
 
 É o "How does X differ from Y?" de Easterbrook et al. (2008), que pede
 diferenças, como as DCs, que "are not good or bad in themselves"
-(Blackwell e Green 2003, cópia). A P1 diz o espectro em vez de contar
+(Blackwell e Green 2003, cópia). A QP1 diz o espectro em vez de contar
 os modelos, porque o modelo de programação é a célula dos dois eixos
 dele, a orquestração e a propagação, e a análise lê nove delas, todas
 no núcleo (ADRs 0013 e 0021). Ela nomeia os eixos da coordenação, que a
@@ -78,7 +78,7 @@ geral, vão para a fundamentação (`modelos.org`).
 
 A primeira camada, a central, dá por exigência de coordenação a posição
 de cada modelo de programação nas DCs e as trocas entre elas, o que as
-DCs servem para descrever (Moody 2009, p. 152), e responde à P1 e às
+DCs servem para descrever (Moody 2009, p. 152), e responde à QP1 e às
 subperguntas. A segunda, separável e marcada, é a adequação à
 atividade: o que essa posição facilita ou dificulta na procura, na
 compreensão e na modificação, por DC, sem saldo entre DCs e fora da
@@ -117,16 +117,16 @@ Em vez de: só a posição, sem o "facilita" em rodada nenhuma; é o que
 as DCs sustentam sem objeção (Moody 2009, p. 152), mas o problema da
 introdução traz afirmações com direção, e o leitor ficaria sem a
 atividade em que a diferença pesa (falha o quinto).
-Em vez de: a P1 nos eixos do modelo de programação, "do imperativo ao
+Em vez de: a QP1 nos eixos do modelo de programação, "do imperativo ao
 declarativo na propagação, do estado aos derivados e à tela, e na
 orquestração, do evento ao estado" (03/11/2026 a 12/11/2026; de
 31/10/2026 a 03/11/2026, "do estado à tela"); dizia em que eixo do
 modelo de programação se lê cada grau, mas pedia antes da pergunta um
 parágrafo sem fonte com os dois eixos do modelo, e "eixo" nomeava ali
 dois pares, os da coordenação e os do modelo (falha o segundo).
-Em vez de: a P1 entre "os três modelos de programação" e a P1.2 sobre a
+Em vez de: a QP1 entre "os três modelos de programação" e a QP1.2 sobre a
 biblioteca que o ecossistema de cada tecnologia mais usa (decisões de
-25/10/2026 e 29/10/2026); a P1 nomeava os modelos, e a P1.2 media o
+25/10/2026 e 29/10/2026); a QP1 nomeava os modelos, e a QP1.2 media o
 custo de adotar a solução pronta, mas os três modelos se nomeavam só
 pela propagação, e a terceira rodada passou a andar pela orquestração
 (falha o segundo e o quinto critério).
@@ -143,8 +143,8 @@ distinguia os modos de cada eixo, a pergunta tripla não era
 verificável, e as listas não são passo para o objetivo geral (falha o
 segundo e o quarto).
 
-Custo: a resposta da P1.2 sai de duas interfaces, o Login e o Placar ao
-Vivo, sem as de gerenciamento de estado; a P1 diz um espectro, mais longo de ler que
+Custo: a resposta da QP1.2 sai de duas interfaces, o Login e o Placar ao
+Vivo, sem as de gerenciamento de estado; a QP1 diz um espectro, mais longo de ler que
 três nomes, e não diz em que modos do código ele se lê, que o leitor
 encontra fora da pergunta; o que não aparece no código, como o desempenho, fica fora;
 o título, a introdução e a análise do Contador em `comparacao.org` se

@@ -1,6 +1,6 @@
 # 0046. As perguntas pelo rótulo, com link ao enunciado e balão
 
-03/11/2026. O leitor do PDF que encontra P1, P1.1 ou P1.2 longe da
+03/11/2026. O leitor do PDF que encontra QP1, QP1.1 ou QP1.2 longe da
 introdução não tinha como reler a pergunta sem folhear até ela: o
 rótulo era texto comum, e o enunciado só aparece em `texto/intro.org`.
 Em 31/10/2026, o autor pediu as perguntas no glossário, para ler a
@@ -24,8 +24,8 @@ pergunta é um `#+MACRO` do Org em `texto/perguntas.setup`, que o
 imprime o enunciado pelo macro, depois de um alvo (`\alvopergunta`, um
 `\hypertarget` erguido 1,2 linha, para o link chegar ao começo da
 frase), e as menções seguintes saem por outro macro, que exporta
-`\pergunta{p1}{P1}{<enunciado>}`. A classe faz dele o
-`\pdftooltip{\hyperlink{...}{P1}}{<enunciado>}` do `pdfcomment` (v2.4a):
+`\pergunta{p1}{QP1}{<enunciado>}`. A classe faz dele o
+`\pdftooltip{\hyperlink{...}{QP1}}{<enunciado>}` do `pdfcomment` (v2.4a):
 o link leva ao enunciado, e o balão é um botão invisível com o texto
 em `/TU`, numa anotação à parte. As siglas do enunciado (`[[glspl:dc]]`)
 saem no balão pela forma curta, por um `\pdfstringdefDisableCommands`,
@@ -38,10 +38,16 @@ A pergunta não cabe na lista de siglas nem no glossário. A sigla
 abrevia um nome e se define na primeira vez que aparece, e a lista de
 siglas dá cada uma com a forma por extenso. O glossário dá as "palavras
 ou expressões técnicas de uso restrito ou de sentido obscuro" com as
-definições. P1 não abrevia o enunciado: é um rótulo numerado, mais
+definições. QP1 não abrevia o enunciado: é um rótulo numerado, mais
 perto do número de uma equação, que a NBR 14724 deixa citar só pelo
 número nas menções seguintes; a norma não fala de perguntas, e a
 aproximação é desta decisão.
+
+O rótulo é QP, de "questão de pesquisa", por decisão do autor de
+01/12/2026; até então era P sozinho (P1, P1.1, P1.2). Entre os 25
+trabalhos de um levantamento de 13/10/2026 dos rótulos de pergunta,
+nenhum rotula a pergunta com P sozinho: os escritos em inglês usam RQ,
+e os três em português que rotulam usam QP.
 
 Em vez de: só o link ao enunciado, sem o balão. Não pede o `pdfcomment`,
 e o Evince mostra uma prévia do destino ao passar o mouse, como nas

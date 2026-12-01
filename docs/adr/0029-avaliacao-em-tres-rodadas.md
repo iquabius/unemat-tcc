@@ -27,7 +27,7 @@ A avaliação se faz em três rodadas, cada uma mais estreita que a
 anterior, em etapas sucessivas como as de Kiss (p. 3), cuja última
 cobre só uma seleção dos casos, com as 14 DCs em cada uma (ADR 0017).
 Cada rodada acrescenta um contraste: a primeira, o da propagação, com
-que começa a responder à P1; a segunda, o do código que cresce; a
+que começa a responder à QP1; a segunda, o do código que cresce; a
 terceira, o da orquestração e, num passo, o da propagação dos derivados
 (decisão do autor em 24/11/2026).
 
@@ -189,7 +189,7 @@ mensagem e o Solid com mensagem logo depois do Cycle.js no corte
 (decisão de 06/11/2026); o primeiro passo de código a sair seria o do
 Solid com mensagem, cujo *reducer* não tem primitiva no `solid-js`
 (ADR 0013), mas o quadrado perderia o lado da orquestração por mensagem, e a
-P1.2 ficaria sem ele (falha o quinto).
+QP1.2 ficaria sem ele (falha o quinto).
 Em vez de: a terceira rodada na biblioteca que o ecossistema de cada
 tecnologia mais usa, na Reserva de Passagem e no Placar ao Vivo, em 2
 pares e 10 refatorações (decisão de 29/10/2026, com a medida do ADR
@@ -231,11 +231,11 @@ Em vez de: a terceira rodada que também muda o comportamento quando a
 forma nova o traz (rejeitada em 17/10/2026); mais perto do uso real,
 mas misturaria crescimento e forma (falha o primeiro).
 Em vez de: cortar a terceira rodada primeiro, ou não fixar a ordem;
-protegeria a segunda, ou daria flexibilidade, mas a P1.2 poderia ficar
+protegeria a segunda, ou daria flexibilidade, mas a QP1.2 poderia ficar
 sem resposta, e o corte deixado para o fim é o risco de Kiss: "The time
 unfortunately ran out" (p. 96) (falha o quinto).
 Em vez de: o Login na terceira rodada como último item do corte (ordem
-de 08/11/2026); daria ao prazo mais um item a cortar, mas a P1.2
+de 08/11/2026); daria ao prazo mais um item a cortar, mas a QP1.2
 poderia sair de uma interface só (falha o quinto).
 Em vez de: a posição da segunda rodada nas 13 DCs só onde a saída do
 `git diff` de uma mudança mostra o sinal escrito da DC, com a marca
@@ -263,7 +263,7 @@ relógios, e o Effect pede o agendador por microtarefa
 teste, e o tipo do evento escrito à mão, que o `tsc` não confere; a
 ponte pelo `from` do `solid-js` está por testar; o corte só pelo prazo pode ler até o fim o Lit que já não
 acrescentava; os requisitos escolhidos antes da análise, mas com parte
-das implementações prontas; a P1.2 concluída de duas interfaces, sem as
+das implementações prontas; a QP1.2 concluída de duas interfaces, sem as
 de gerenciamento de estado; o custo de manter a dependência ao longo
 do tempo e o tempo de aprender a biblioteca, que a análise pela notação
 não mede; a acessibilidade conferida pelos atributos e pelo foco, sem

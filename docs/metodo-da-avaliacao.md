@@ -322,7 +322,7 @@ estão em `acervo/artigos/`, com a procedência em
 `acervo/procedencia.tsv`, menos a de Ammerlaan et al., na raiz de
 `acervo/`, e o livro de Ford et al., em `acervo/livros/`.
 
-Conclusão: a P1.2 pergunta só pela biblioteca que o ecossistema de cada
+Conclusão: a QP1.2 pergunta só pela biblioteca que o ecossistema de cada
 tecnologia mais usa, e a introdução a justifica pelo custo de adotar a
 solução pronta no lugar da própria abstração, com Kiss (2014, p. 56) e
 Ammerlaan, Veninga e Zaidman (2015, p. 507), cujos trechos estão em
@@ -339,7 +339,7 @@ pessoas.
 
 | Fonte | Trecho | Onde | Uso |
 |---|---|---|---|
-| Ammerlaan, Veninga e Zaidman 2015 | uma pergunta só: "Is the productivity of developers influenced by code that is refactored for understandability when performing small coding tasks?"; cinco experimentos com 30 desenvolvedores, três a favor do código original, um do refatorado, um sem diferença | p. 504; preprint sem número impresso | a P1.2 na introdução; o terceiro experimento, o ContractProlongation, não é uma terceira pergunta |
+| Ammerlaan, Veninga e Zaidman 2015 | uma pergunta só: "Is the productivity of developers influenced by code that is refactored for understandability when performing small coding tasks?"; cinco experimentos com 30 desenvolvedores, três a favor do código original, um do refatorado, um sem diferença | p. 504; preprint sem número impresso | a QP1.2 na introdução; o terceiro experimento, o ContractProlongation, não é uma terceira pergunta |
 | Vokáč et al. 2004 | "each design pattern tested has its own nature, so that it is not valid to characterize design patterns as useful or harmful in general" | p. 191 | padrões de projeto: o efeito depende do padrão |
 | Prechelt et al. 2001 | "We found evidence of both cases, depending on the situation" (padrões mais flexíveis que o problema pede, úteis ou prejudiciais) | p. 1142 | padrões de projeto contra a solução mais simples |
 | Ng et al. 2006 | "the time spent on using the refactoring approach is much shorter than that of using the direct approach even after including the duration of our refactoring process" | p. 9 do PDF, sem número impresso | refatorar para padrões uma GUI (o JHotDraw) antes de mudanças previstas |
@@ -352,7 +352,7 @@ pessoas.
 | Stylos e Myers 2008 | "the dependencies between a class and a class that acts on it are effectively hidden by the tools and documentation" | p. 110 | dependência oculta criada pelo desenho da API |
 | Ford et al. 2023 | "understanding suffers when you must call a Factory to get a proxy to a remote interface to a Thing" (p. 176); "Make sure the benefits outweigh the cost in updates, dependency management" (p. 177); "We prefer libraries because they introduce less coupling to your application" (p. 180) | p. do PDF, sem paginação impressa | o custo da abstração e da dependência, como opinião dos autores |
 
-Os que citam Ammerlaan et al. e que a tarefa da P1.2 (tcc-wx05) lista,
+Os que citam Ammerlaan et al. e que a tarefa da QP1.2 (tcc-wx05) lista,
 como Sellitto et al. (2022), Palomba et al. (2017) e Ljung e
 Gonzalez-Huerta (2022), foram lidos só pelo Codex, online, e não têm
 cópia nem trecho conferido. A leitura em lote e a repriorização estão em
@@ -775,7 +775,7 @@ Desenhador de Círculos (ADR 0029). Antes, dizia o estado de 19/10/2026.
 Em 29/10/2026, a terceira rodada passou a só a vertente do ecossistema,
 na Reserva de Passagem e no Placar ao Vivo (ADR 0029), e o parágrafo do
 estado da análise mudou com ela. Entrou a seção "A terceira rodada e os
-trabalhos futuros", com as fontes da busca de 27/10/2026 que a P1.2 não
+trabalhos futuros", com as fontes da busca de 27/10/2026 que a QP1.2 não
 cita e que a conclusão pode usar.
 
 Em 10/11/2026, a nota passou às cinco interfaces de 09/11/2026, sem a

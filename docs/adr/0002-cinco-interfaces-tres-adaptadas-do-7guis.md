@@ -108,7 +108,7 @@ segunda rodada, no filtro do Placar ao Vivo, e o *combobox* sai; na
 primeira rodada, as formas O1 substituição e O2 prazo (o Login), O1
 ignorar (a Reserva de Passagem), O3 uma só (o Placar ao Vivo) e E2
 grafo definido pelo usuário (a Planilha) ficam numa interface só, e O7
-e O8 só aparecem na segunda rodada; a P1.2 se conclui de duas
+e O8 só aparecem na segunda rodada; a QP1.2 se conclui de duas
 interfaces, o Login e o Placar ao Vivo, e a conclusão sobre cada eixo
 vem de duas interfaces e da base; as células do Contador na
 tabela-síntese medem sobretudo a montagem e o modelo de componente

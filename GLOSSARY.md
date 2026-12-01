@@ -253,8 +253,8 @@ modelo de programação)
 **Rodada**:
 Uma das três etapas da avaliação, chamadas pelo ordinal (a primeira, a
 segunda e a terceira rodada): a primeira começa a responder à pergunta
-de pesquisa, a P1, pela propagação, e a segunda e a terceira
-respondem, nessa ordem, às subperguntas P1.1 e P1.2 (ADRs 0014 e
+de pesquisa, a QP1, pela propagação, e a segunda e a terceira
+respondem, nessa ordem, às subperguntas QP1.1 e QP1.2 (ADRs 0014 e
 0029). A primeira constrói as
 cinco interfaces no núcleo e compara a propagação; a segunda muda o
 comportamento, com funcionalidades e requisitos de combinação de fluxos de
@@ -270,9 +270,9 @@ roteiro); iteração (é do *snowballing*); rodada para
 a passada da revisão do texto ou o ciclo de busca da revisão
 bibliográfica (até 26/10/2026, "rodada de corte", "rodada sobre o diff" e
 "rodada de busca", que davam à palavra três sentidos, dois deles no PDF);
-"a rodada da P1", "a rodada da P2" e P2 e P3 para as rodadas (até
-13/10/2026, quando as subperguntas passaram a P1.1 e P1.2 e "a rodada da
-P1" ficou ambígua com a avaliação inteira); R1, R2 e R3 (rótulos de
+"a rodada da QP1", "a rodada da QP2" e QP2 e QP3 para as rodadas (até
+13/10/2026, quando as subperguntas passaram a QP1.1 e QP1.2 e "a rodada da
+QP1" ficou ambígua com a avaliação inteira); R1, R2 e R3 (rótulos de
 13/10/2026, desfeitos no mesmo dia)
 
 **Ciclo de busca**:

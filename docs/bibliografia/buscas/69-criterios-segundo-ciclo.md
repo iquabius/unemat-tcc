@@ -8,9 +8,9 @@ filtrável, carrinho) em várias tecnologias web (Web Component, jQuery, React,
 Solid, Angular) e no Android (Views, Compose), e as avalia pelas Dimensões
 Cognitivas de Notações (DCs, Green & Petre 1996).
 
-Perguntas da revisão: (P1) abordagens de PR/PFR para GUIs desde 2016;
-(P2) evidência empírica sobre compreensão/usabilidade de PR/PF/declarativo
-versus callbacks/Observer/imperativo; (P3) DCs aplicadas a APIs, linguagens,
+Perguntas da revisão: (QP1) abordagens de PR/PFR para GUIs desde 2016;
+(QP2) evidência empírica sobre compreensão/usabilidade de PR/PF/declarativo
+versus callbacks/Observer/imperativo; (QP3) DCs aplicadas a APIs, linguagens,
 bibliotecas, notações.
 
 INCLUIR (revisado por pares, inglês ou português, título e resumo tratam de):

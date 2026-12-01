@@ -46,10 +46,10 @@ estão nas tarefas do `bd`.
 
 Primeiro ciclo em 24/09/2026.
 
-- **Perguntas.** (P1) Que abordagens de PR/PFR foram propostas ou
-  consolidadas para GUIs desde 2016? (P2) Que evidência empírica existe sobre
+- **Perguntas.** (QP1) Que abordagens de PR/PFR foram propostas ou
+  consolidadas para GUIs desde 2016? (QP2) Que evidência empírica existe sobre
   compreensão e usabilidade de PR/PF em comparação com *callbacks*/Observer?
-  (P3) Como as DCs têm sido aplicadas a APIs e linguagens?
+  (QP3) Como as DCs têm sido aplicadas a APIs e linguagens?
 - **Bases.** OpenAlex e Crossref via `buscar_literatura.py`; ACM DL, IEEE
   Xplore, SBC-OpenLib e BDTD à mão (`bdtd` e `buscar --sbc` desde
   25/09/2026).
@@ -58,7 +58,7 @@ Primeiro ciclo em 24/09/2026.
   "callback", "cognitive dimensions", "usability", "empirical study", "RxJS",
   "Elm", "React", "signals".
 - **Período.** 2016 a 2026. **Inclusão:** revisado por pares; relação direta
-  com P1 a P3; inglês ou português; literatura cinzenta só de fonte primária.
+  com QP1 a QP3; inglês ou português; literatura cinzenta só de fonte primária.
   **Exclusão:** preprint com versão revisada; livro didático de framework;
   "reactive" de outras áreas; veículo sem revisão identificável.
 - **Estratégia.** Palavras-chave mais *snowballing* para frente (Wohlin,
@@ -555,7 +555,7 @@ veículo multidisciplinar fora da área, sem método nem dados, com os
 "case studies" como afirmações e dez referências de blogs e palestras;
 descartado como o IJEECS acima. A lista de práticas (contêiner e
 apresentação, §4.2; *context* no lugar de propriedades em cascata, §4.9)
-serve só como ideia de abstrações para a P2; para citar componente como
+serve só como ideia de abstrações para a QP2; para citar componente como
 abstração, a candidata é Van Roy e Haridi (2004, seção 3.9), a ler.
 
 ## A base antes da revisão
