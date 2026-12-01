@@ -676,6 +676,7 @@ class RodapeQueMudaDeLugar(Latexdiff):
         self.assertIsNotNone(nota)
         self.assertNotIn("\\DIF", nota[0])
         self.assertIn("\\DIFdel{ambiente que o executa e lhe entrega os eventos é o }", texto)
+        self.assertIn("\\DIFadd{executa o programa e lhe entrega\nos eventos}", texto)
 
     def test_a_nota_de_um_lado_so_segue_o_latexdiff(self):
         texto = sem_comentarios(corpo(self.tex))
