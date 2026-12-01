@@ -224,7 +224,7 @@ trabalhos relacionados.
   com o =Promise.all= continua recuado e aninhado [[cite:leger2021][p. 961]].
   Mesmo onde a estrutura se achata, o código não fica fácil de entender: as
   /promises/ têm semântica complexa, e o fluxo de controle e de dados do código
-  que as usa dificulta a compreensão e leva facilmente a erros
+  que as usa dificulta a compreensão e pode levar facilmente a erros
   [[cite:alimadadi2018][p. 162:1]].
   As [[glspl:abstracao]] dos /frameworks/ de interface populares também podem
   dificultar a compreensão, pela execução oculta das funções que dependem do
