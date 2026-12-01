@@ -557,8 +557,8 @@ class Texto(unittest.TestCase):
 
     def test_texto_do_no_e_argumento_de_comando_do_texto(self):
         self.assertEqual(
-            pintadas("\\node[faixa, below=0.5cm of t] (r1) {\\rodada{1.ª rodada}{P1: constrói}};"),
-            "\\node[faixa, below=0.5cm of t] (r1) {\\rodada{\\X{1.ª rodada}}{\\X{P1: constrói}}};")
+            pintadas("\\node[faixa, below=0.5cm of t] (r1) {\\rodada{1.ª rodada}{QP1: constrói}};"),
+            "\\node[faixa, below=0.5cm of t] (r1) {\\rodada{\\X{1.ª rodada}}{\\X{QP1: constrói}}};")
         self.assertEqual(pintadas("node[midway, above=4pt] {a ligação,\\\\com a tela}"),
                          "node[midway, above=4pt] {\\X{a ligação,}\\\\\\X{com a tela}}")
 

@@ -216,7 +216,7 @@
 # legenda em que o latexdiff o comentou, que pode ser a de outro objeto.
 # Fora do texto apagado, o \ref indefinido continua "??".
 #
-# Perguntas de pesquisa (\pergunta{p1}{P1}{enunciado}, ADR 0046): como
+# Perguntas de pesquisa (\pergunta{p1}{QP1}{enunciado}, ADR 0046): como
 # comando que o latexdiff não conhece, a pergunta apagada ia para um
 # comentário %DIFDELCMD, linha por linha, e o \glspl do enunciado, trocado
 # pelo \DELglspl, saía do comentário com a chave do fim, que o TeX não
