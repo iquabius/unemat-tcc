@@ -45,19 +45,30 @@
 - Observação: a detecção é por análise estática; os 7.758 projetos saem
   de 10.000 repositórios do GitHub (p. 2253).
 - Conferido: 2026-11-03.
-* [[file:../modelos.org::Reexecutar o componente tem custo][modelos: Reexecutar o componente tem custo]], p. 2260 (o custo da correção)
-- Frase: “Nas aplicações em que os autores aplicaram as correções, o
-  tempo de renderização caiu 20,54% em média, e a complexidade ciclomática
-  dos programas subiu pouco, de 281,17 para 292,35 em média (Khalili et
-  al., 2026, p. 2260).”
-- Trecho: “We observed a small increase in cyclomatic complexity after
-  transformations, from 281.17 to 292.35 on average. This relatively small
+* [[file:../modelos.org::Reexecutar o componente tem custo][modelos: Reexecutar o componente tem custo]], p. 2258, 2260 (o custo da correção)
+- Frase: “Nas 23 aplicações em que os autores aplicaram as correções, a
+  complexidade ciclomática dos programas subiu pouco, de 281,17 para
+  292,35 em média, e o tempo de renderização caiu 20,54% em média, sem a
+  aplicação cujo comportamento mudou (Khalili et al., 2026, p. 2258,
+  2260).”
+- Trecho: “We omit render reductions and time spend rendering for
+  TwitchKillMe as behavioral differences were observed in this
+  application.” (legenda da Tabela 1, p. 2258); “We observed a small
+  increase in cyclomatic complexity after transformations, from 281.17
+  to 292.35 on average. This relatively small
   increase in complexity leads to an average decrease of 20.54% in time
   spent rendering.” (conclusão, p. 2260)
-- Lido em: =acervo/khalili2026-re-rendering.pdf=, p. 11 do PDF (p. 2260).
-- Observação: a complexidade é das 23 aplicações da avaliação, e o tempo,
-  de 22, porque a Tabela 1 omite o de TwitchKillMe (p. 2258).
-- Conferido: 2026-11-03.
+- Lido em: =acervo/khalili2026-re-rendering.pdf=, p. 9 e 11 do PDF
+  (p. 2258 e 2260).
+- Observação: a média da complexidade na Tabela 1 (p. 2258) é a das 23
+  linhas, e a tabela omite o tempo de TwitchKillMe. A fonte não diz de
+  quantas aplicações sai o 20,54%, e a média simples da coluna “% Time
+  Saved” nas 22 linhas com tempo dá 19,38% (conta de 2026-12-01); por
+  isso a frase diz só que a aplicação ficou de fora. Até
+  2026-12-01, a frase não dava as bases (“Nas aplicações em que os
+  autores aplicaram as correções, o tempo de renderização caiu 20,54% em
+  média”), e vinha logo depois dos 7.758 projetos.
+- Conferido: 2026-12-01.
 * [[file:../modelos.org::Reexecutar o componente tem custo][modelos: Reexecutar o componente tem custo]], p. 2260 (o limite do compilador)
 - Frase: “O compilador não busca eliminar toda computação desnecessária, e
   aproveitá-lo por inteiro exige o React 19 (Khalili et al., 2026,
