@@ -2,13 +2,17 @@
 #+startup: overview
 
 * [[file:../modelos.org::No estilo orientado a eventos, o /callback/][modelos: No estilo orientado a eventos, o callback]], p. 49-50 (a ordem de registro)
-- Frase: “Nada garante a ordem em que um /widget/ entrega os eventos aos
-  outros: na prática, ela depende da ordem em que os /callbacks/ foram
-  registrados nele, e o código que se apoia nessa ordem fica frágil, com
-  erros difíceis de diagnosticar (Krishnaswami; Benton, 2011, p. 49-50).”
-- Trecho: “there is no guarantee of the order in which events are delivered
-  to other widgets. (In practice, the order of delivery depends on the
-  specific order in which callbacks were registered with a widget object.)”
+- Frase: “Nos /toolkits/ tradicionais, baseados no MVC, nada garante a
+  ordem em que um /widget/ entrega os eventos aos outros: na prática, ela
+  depende da ordem em que os /callbacks/ foram registrados nele, e o
+  código que se apoia nessa ordem fica frágil, com erros difíceis de
+  diagnosticar (Krishnaswami; Benton, 2011, p. 49-50).”
+- Trecho: “Traditional GUI toolkits (based on the model-view-controller
+  pattern [15]) are logically structured as a collection of asynchronous
+  event processors. [...] there is no guarantee of the order in which
+  events are delivered to other widgets. (In practice, the order of
+  delivery depends on the specific order in which callbacks were
+  registered with a widget object.)”
   (p. 49); “programmers are often tempted to exploit details of the
   subject-observer implementation and register callbacks in a particular
   order to guarantee a certain order of event delivery. These tricks are
@@ -16,8 +20,12 @@
   diagnose.” (p. 50)
 - Lido em: =acervo/krishnaswami2011-gui-semantics.pdf=, p. 5 e 6 do PDF.
 - Observação: entrou em 2026-11-02 no lugar de Blackheath e Jones (2016,
-  p. 8), a pedido do autor, que tirou o livro do texto.
-- Conferido: 2026-11-02.
+  p. 8), a pedido do autor, que tirou o livro do texto. Em 2026-12-01,
+  ganhou o recorte dos /toolkits/ tradicionais baseados no MVC; a forma
+  anterior, “Nada garante a ordem em que um /widget/ entrega os eventos
+  aos outros”, ficava sem recorte num parágrafo sobre o JavaScript, em
+  que a especificação do DOM fixa a ordem dos ouvintes (WHATWG, 2026b).
+- Conferido: 2026-12-01.
 * [[file:../modelos.org::Os dois modos imperativos da \[\[gls:orquestracao\]\]][modelos: Os dois modos imperativos da orquestração]], p. 50 (a máquina de estados)
 - Frase: “Na orquestração por atribuição, cada /callback/ trata um evento e
   grava o valor no estado, e, para relacionar eventos de fontes diferentes,

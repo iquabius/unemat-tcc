@@ -190,10 +190,11 @@ trabalhos relacionados.
   programador costuma precisar escrever estruturas a mais para recompor o
   comportamento da interface, uma complexidade que
   [[textcite:grolaux2026][p. 10]] chamam de acidental.
-  Nada garante a ordem em que um /widget/ entrega os eventos aos outros: na
-  prática, ela depende da ordem em que os /callbacks/ foram registrados nele, e
-  o código que se apoia nessa ordem fica frágil, com erros difíceis de
-  diagnosticar [[cite:krishnaswami2011][p. 49-50]].
+  Nos /toolkits/ tradicionais, baseados no [[gls:mvc]], nada garante a ordem em
+  que um /widget/ entrega os eventos aos outros: na prática, ela depende da
+  ordem em que os /callbacks/ foram registrados nele, e o código que se apoia
+  nessa ordem fica frágil, com erros difíceis de diagnosticar
+  [[cite:krishnaswami2011][p. 49-50]].
   Em 2026, o tratamento de eventos nas interfaces ainda se apoia em /callbacks/
   ou /listeners/, que tornam difíceis de exprimir e de manter os fluxos de
   interação complexos [[cite:grolaux2026][p. 8]].
