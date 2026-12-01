@@ -60,8 +60,8 @@ imperativo levam o programador a recorrer à implementação imperativa, mais f�
 de depurar.
 
   As [[glspl:abstracao]] de uma [[gls:tecnologia]] de interface aplicam
-  conceitos de um [[gls:paradigma]], e cada [[gls:paradigma]] se define por um
-  conjunto de conceitos [[cite:vanroy2009][p. 12]].
+  conceitos de um ou mais [[glspl:paradigma]], e cada [[gls:paradigma]] se
+  define por um conjunto de conceitos [[cite:vanroy2009][p. 12]].
   Elas não precisam aplicar todos: em quase todo problema, cada parte pede o seu
   conjunto de conceitos [[cite:vanroy2009][p. 10]].
   Numa comparação entre a [[gls:poo]] e a [[gls:pf]] em interfaces gráficas, com

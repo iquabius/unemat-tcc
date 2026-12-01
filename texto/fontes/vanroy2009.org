@@ -152,13 +152,17 @@
 - Conferido: 2026-11-04.
 * [[file:../intro.org::As \[\[glspl:abstracao\]\] de uma][intro: As abstrações de uma]], p. 12 (o paradigma e os conceitos)
 - Frase: “As abstrações de uma tecnologia de interface aplicam conceitos
-  de um paradigma, e cada paradigma se define por um conjunto de conceitos
-  (Van Roy, 2009, p. 12).” Até 2026-11-18, a definição ficava no parágrafo
+  de um ou mais paradigmas, e cada paradigma se define por um conjunto de
+  conceitos (Van Roy, 2009, p. 12).” Até 2026-12-01, “de um paradigma”,
+  no singular, mais estreito que o modelo de programação do GLOSSARY.md,
+  que “aplica conceitos de um ou mais paradigmas”, e que a fonte, que
+  diz o mesmo da linguagem. Até
+  2026-11-18, a definição ficava no parágrafo
   da PR, “Ela é um paradigma de programação [...], que se define por um
   conjunto de conceitos”, e veio para o parágrafo que se apoia nela, para
   o da PR ir das abstrações à compreensão sem desvio (decisão do autor).
-- Trecho: “Each paradigm is defined by a set of programming concepts”
-  (p. 12)
+- Trecho: “Each programming language realizes one or more paradigms.
+  Each paradigm is defined by a set of programming concepts” (p. 12)
 - Lido em: =acervo/vanroy2009-paradigms-dummies.pdf=, p. 4 do PDF.
 - Observação: capítulo de livro na introdução, que a regra das fontes aceita; o
   volume é do IRCAM/Delatour France. Até 2026-11-10, a frase trazia também a
@@ -166,7 +170,7 @@
   matemática ou num conjunto coerente de princípios”), que saiu no corte da
   introdução porque a seção 2 e o glossário a dão; a da p. 12 fica, porque o
   parágrafo dos conceitos de um paradigma se apoia nela (decisão do autor).
-- Conferido: 2026-11-06; a p. 12, de novo em 2026-11-10.
+- Conferido: 2026-11-06; a p. 12, de novo em 2026-11-10 e em 2026-12-01.
 * [[file:../intro.org::As \[\[glspl:abstracao\]\] de uma][intro: As abstrações de uma]], p. 10 (cada parte pede os seus conceitos)
 - Frase: “Elas não precisam aplicar todos: em quase todo problema, cada
   parte pede o seu conjunto de conceitos (Van Roy, 2009, p. 10).” Até
