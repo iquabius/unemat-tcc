@@ -1,8 +1,8 @@
 #+title: easterbrook2008: Easterbrook et al. (2008), Selecting Empirical Methods for Software Engineering Research
 #+startup: overview
 
-* [[file:../intro.org::A {{{p1}}} é exploratória][intro: A P1 é exploratória]], p. 287-288
-- Frase: “A P1 é exploratória, do tipo descritivo-comparativo, e os
+* [[file:../intro.org::A {{{p1}}} é exploratória][intro: A QP1 é exploratória]], p. 287-288
+- Frase: “A QP1 é exploratória, do tipo descritivo-comparativo, e os
   métodos que convêm a ela costumam dar dados qualitativos (Easterbrook
   et al., 2008, p. 287-288).”
 - Trecho: “Suitable research methods for exploratory questions tend to
@@ -13,7 +13,7 @@
 - Lido em: =acervo/easterbrook2008-empirical-methods.pdf=, o livro, p.
   291-292 do PDF.
 - Observação: Easterbrook et al. classificam a pergunta, e não a
-  pesquisa; por isso a frase diz que a P1 é exploratória (decisão do
+  pesquisa; por isso a frase diz que a QP1 é exploratória (decisão do
   autor de 2026-11-12). “Costumam” traduz o /tend to/.
 - Conferido: 2026-11-12.
 

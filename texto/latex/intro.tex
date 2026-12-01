@@ -125,7 +125,7 @@ Apêndice \ref{apend:revisao}.
 \emph{frameworks} de interface do navegador e estender ou modificar as interfaces
 dele com requisitos novos, sem inchá-las demais.
 
-\alvopergunta{p1}Pergunta-se, então (P1): pelas \glspl{dc}, como difere a usabilidade da notação do código de interfaces gráficas entre modelos de programação que respondem à combinação de fluxos de eventos e ao gerenciamento de estado de modos que vão do imperativo ao declarativo?
+\alvopergunta{p1}Pergunta-se, então (QP1): pelas \glspl{dc}, como difere a usabilidade da notação do código de interfaces gráficas entre modelos de programação que respondem à combinação de fluxos de eventos e ao gerenciamento de estado de modos que vão do imperativo ao declarativo?
 \notamudou[acima=3cm]{O projeto perguntava \enquote{Quais os conceitos apropriados para programação de interfaces gráficas?}; \textbf{agora se pergunta como difere a usabilidade da notação}.}
 
 A primeira subpergunta vem da extensão das interfaces.
@@ -133,9 +133,9 @@ A segunda vem da refatoração: o código refatorado para ficar mais legível ne
 sempre se entende melhor logo depois, para quem está acostumado com a
 estrutura antiga \cite[p. 507]{ammerlaan2015}.
 
-\alvopergunta{p11}(P1.1) Como muda essa diferença quando o código cresce, com funcionalidades e requisitos de combinação de fluxos de eventos acrescentados a cada interface, iguais nas quatro tecnologias?
+\alvopergunta{p11}(QP1.1) Como muda essa diferença quando o código cresce, com funcionalidades e requisitos de combinação de fluxos de eventos acrescentados a cada interface, iguais nas quatro tecnologias?
 
-\alvopergunta{p12}(P1.2) E como ela muda quando o código estendido se refatora, sem mudar o comportamento, um modo de cada vez, até o estado e a tela escritos sobre fluxos de eventos?
+\alvopergunta{p12}(QP1.2) E como ela muda quando o código estendido se refatora, sem mudar o comportamento, um modo de cada vez, até o estado e a tela escritos sobre fluxos de eventos?
 \notamudou{\textbf{As duas subperguntas são novas}, adicionadas durante a revisão bibliográfica de 2026. Porém a estimativa das páginas saiu do controle depois que o delineamento foi afinado com tanto controle; veja \linktexto{intro:rodadas}{o parágrafo das rodadas} no fim da introdução.}
 
 Conhecer essas diferenças pode ajudar quem programa interfaces a escolher
@@ -181,7 +181,7 @@ cada atividade tem critério declarado.
 
 \notamudou[inline]{No projeto, o objetivo geral era demonstrar e analisar conceitos declarativos de PF e PR, e o primeiro objetivo específico, demonstrar a programação declarativa com a PF, se cumpria com programas de processamento de listas. Esse primeiro objetivo vai para a seção \ref{chap:prog}, porque fundamentar conceitos não responde à pergunta, e \textbf{sai dos objetivos}. Os \enquote{programas concretos} em JavaScript passam a cinco interfaces em TypeScript, e as DCs, que o projeto não listava, passam às 14 da lista completa.}
 
-A \pergunta{p1}{P1}{pelas \glspl{dc}, como difere a usabilidade da notação do código de interfaces gráficas entre modelos de programação que respondem à combinação de fluxos de eventos e ao gerenciamento de estado de modos que vão do imperativo ao declarativo?} é exploratória, do tipo descritivo-comparativo, e os métodos que
+A \pergunta{p1}{QP1}{pelas \glspl{dc}, como difere a usabilidade da notação do código de interfaces gráficas entre modelos de programação que respondem à combinação de fluxos de eventos e ao gerenciamento de estado de modos que vão do imperativo ao declarativo?} é exploratória, do tipo descritivo-comparativo, e os métodos que
 convêm a ela costumam dar dados qualitativos
 \cite[p. 287-288]{easterbrook2008}.
 A pesquisa é \realce{uma avaliação analítica e
@@ -214,10 +214,10 @@ ficam, com cada tipo da primeira rodada em pelo menos duas.
 \alvotexto{intro:rodadas}A avaliação se faz em três
 \glspl{rodada}\alvonota{rodadas}.
 A primeira constrói as cinco interfaces no \gls{nucleo} e começa a responder
-à \pergunta{p1}{P1}{pelas \glspl{dc}, como difere a usabilidade da notação do código de interfaces gráficas entre modelos de programação que respondem à combinação de fluxos de eventos e ao gerenciamento de estado de modos que vão do imperativo ao declarativo?}, pela \gls{propagacao}.
-A segunda as estende e responde à \pergunta{p11}{P1.1}{Como muda essa diferença quando o código cresce, com funcionalidades e requisitos de combinação de fluxos de eventos acrescentados a cada interface, iguais nas quatro tecnologias?}.
+à \pergunta{p1}{QP1}{pelas \glspl{dc}, como difere a usabilidade da notação do código de interfaces gráficas entre modelos de programação que respondem à combinação de fluxos de eventos e ao gerenciamento de estado de modos que vão do imperativo ao declarativo?}, pela \gls{propagacao}.
+A segunda as estende e responde à \pergunta{p11}{QP1.1}{Como muda essa diferença quando o código cresce, com funcionalidades e requisitos de combinação de fluxos de eventos acrescentados a cada interface, iguais nas quatro tecnologias?}.
 A terceira refatora duas delas, o Login e o Placar ao Vivo, sem mudar o
-comportamento, em passos do \gls{nucleo}, e responde à \pergunta{p12}{P1.2}{E como ela muda quando o código estendido se refatora, sem mudar o comportamento, um modo de cada vez, até o estado e a tela escritos sobre fluxos de eventos?}, com a
+comportamento, em passos do \gls{nucleo}, e responde à \pergunta{p12}{QP1.2}{E como ela muda quando o código estendido se refatora, sem mudar o comportamento, um modo de cada vez, até o estado e a tela escritos sobre fluxos de eventos?}, com a
 \gls{orquestracao} e, num passo, a \gls{propagacao} dos derivados.
 Em cada \gls{rodada}, a avaliação percorre as 14 \glspl{dc}, e uma
 tabela-síntese, que também se lê por \gls{exigencia}, reúne a

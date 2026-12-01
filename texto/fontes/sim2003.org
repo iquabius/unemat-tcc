@@ -1,7 +1,7 @@
 #+title: sim2003: Sim et al. (2003), Using Benchmarking to Advance Research: A Challenge to Software Engineering
 #+startup: overview
 
-* [[file:../intro.org::A {{{p1}}} é exploratória][intro: A P1 é exploratória]], p. 76-77 (o mesmo conjunto e a medida qualitativa)
+* [[file:../intro.org::A {{{p1}}} é exploratória][intro: A QP1 é exploratória]], p. 76-77 (o mesmo conjunto e a medida qualitativa)
 - Frase: “A pesquisa é uma avaliação qualitativa, pelas DCs, de
   implementações de um mesmo conjunto de interfaces, um /benchmark/ de
   notação (Kiss, 2014, p. 114; Sim; Easterbrook; Holt, 2003, p.

@@ -287,11 +287,11 @@
   escala.
 - Conferido: 2026-10-13; de novo em 2026-10-28, 2026-10-30, 2026-11-02 e
   2026-11-13.
-* [[file:../intro.org::A {{{p1}}} é exploratória][intro: A P1 é exploratória]], p. 114
+* [[file:../intro.org::A {{{p1}}} é exploratória][intro: A QP1 é exploratória]], p. 114
 - Frase: “A pesquisa é uma avaliação qualitativa, pelas DCs, de
   implementações de um mesmo conjunto de interfaces, um /benchmark/ de
   notação (Kiss, 2014, p. 114; Sim; Easterbrook; Holt, 2003, p.
-  76-77).” Em 2026-11-12, o “exploratória” passou à P1, numa frase
+  76-77).” Em 2026-11-12, o “exploratória” passou à QP1, numa frase
   própria com Easterbrook et al. (2008), e Sim et al. entraram ao lado
   de Kiss (decisão do autor). Antes: “A pesquisa, exploratória, é uma avaliação qualitativa, pelas
   DCs, de implementações de um mesmo conjunto de interfaces, um
@@ -428,8 +428,8 @@
 * [[file:../comparacao.org::A avaliação se faz em três \[\[glspl:rodada\]\]][comparacao: A avaliação se faz em três rodadas]], p. 3
 - Frase: “A avaliação se faz em três rodadas sucessivas, como as etapas
   de Kiss (2014, p. 3), em que a última cobre só uma seleção dos casos: a
-  primeira começa a responder à P1, e a segunda e a terceira respondem à
-  P1.1 e à P1.2.” A ligação de cada rodada a uma pergunta é do trabalho;
+  primeira começa a responder à QP1, e a segunda e a terceira respondem à
+  QP1.1 e à QP1.2.” A ligação de cada rodada a uma pergunta é do trabalho;
   Kiss sustenta a sequência de etapas e o recorte da última, “a
   selection of the case studies”. Até 2026-11-28, a frase dizia “cada
   uma mais estreita que a anterior”, que a segunda rodada desmentia e
@@ -608,7 +608,7 @@
 - Lido em: =acervo/kiss2014-oo-fp-gui.pdf=, p. 7 do PDF (p. 1).
 - Conferido: 2026-11-21.
 
-* [[file:../intro.org::A {{{p1}}} é exploratória][intro: A P1 é exploratória]], p. 17 (o Contador)
+* [[file:../intro.org::A {{{p1}}} é exploratória][intro: A QP1 é exploratória]], p. 17 (o Contador)
 - Frase: “O Contador permite comparar, entre as tecnologias, a estrutura
   básica do código de uma interface simples (Kiss, 2014, p. 17).”
 - Trecho: “Counter serves as a gentle introduction to the basics of the

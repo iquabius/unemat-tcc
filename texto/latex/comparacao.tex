@@ -364,8 +364,8 @@ escolhido.
 \label{sec:rodadas}
 A avaliação se faz em três \glspl{rodada} sucessivas, como as etapas de
 \textcite[p. 3]{kiss2014}, em que a última cobre só uma seleção dos casos: a
-primeira começa a responder à \pergunta{p1}{P1}{pelas \glspl{dc}, como difere a usabilidade da notação do código de interfaces gráficas entre modelos de programação que respondem à combinação de fluxos de eventos e ao gerenciamento de estado de modos que vão do imperativo ao declarativo?}, e a segunda e a terceira respondem à
-\pergunta{p11}{P1.1}{Como muda essa diferença quando o código cresce, com funcionalidades e requisitos de combinação de fluxos de eventos acrescentados a cada interface, iguais nas quatro tecnologias?} e à \pergunta{p12}{P1.2}{E como ela muda quando o código estendido se refatora, sem mudar o comportamento, um modo de cada vez, até o estado e a tela escritos sobre fluxos de eventos?}.
+primeira começa a responder à \pergunta{p1}{QP1}{pelas \glspl{dc}, como difere a usabilidade da notação do código de interfaces gráficas entre modelos de programação que respondem à combinação de fluxos de eventos e ao gerenciamento de estado de modos que vão do imperativo ao declarativo?}, e a segunda e a terceira respondem à
+\pergunta{p11}{QP1.1}{Como muda essa diferença quando o código cresce, com funcionalidades e requisitos de combinação de fluxos de eventos acrescentados a cada interface, iguais nas quatro tecnologias?} e à \pergunta{p12}{QP1.2}{E como ela muda quando o código estendido se refatora, sem mudar o comportamento, um modo de cada vez, até o estado e a tela escritos sobre fluxos de eventos?}.
 Cada \gls{rodada} acrescenta um contraste: a primeira, o da
 \gls{propagacao}; a segunda, o do código que cresce; a terceira, o da
 \gls{orquestracao} e, num passo, o da \gls{propagacao} dos derivados
@@ -420,11 +420,11 @@ Cada \gls{rodada} acrescenta um contraste: a primeira, o da
   };
   % Os títulos das rodadas sobre as colunas de cada uma.
   \path (m-1-2.north west) -- (m-1-2.north east)
-    node[midway, rodada] (r1) {\textbf{1.ª rodada}\\\scriptsize propagação · P1};
+    node[midway, rodada] (r1) {\textbf{1.ª rodada}\\\scriptsize propagação · QP1};
   \path (m-1-3.north west) -- (m-1-3.north east)
-    node[midway, rodada] {\textbf{2.ª rodada}\\\scriptsize crescimento · P1.1};
+    node[midway, rodada] {\textbf{2.ª rodada}\\\scriptsize crescimento · QP1.1};
   \path (m-1-4.north west) -- (m-1-5.north east)
-    node[midway, rodada] {\textbf{3.ª rodada}\\\scriptsize orquestração · P1.2};
+    node[midway, rodada] {\textbf{3.ª rodada}\\\scriptsize orquestração · QP1.2};
   % Os passos das duas primeiras rodadas, alinhados à esquerda da tabela,
   % com as caixas e a seta da grade.
   \coordinate (alto) at ([yshift=0.35cm]m-1-1.west |- r1.north);

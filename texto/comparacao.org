@@ -447,11 +447,11 @@
     };
     % Os títulos das rodadas sobre as colunas de cada uma.
     \path (m-1-2.north west) -- (m-1-2.north east)
-      node[midway, rodada] (r1) {\textbf{1.ª rodada}\\\scriptsize propagação · P1};
+      node[midway, rodada] (r1) {\textbf{1.ª rodada}\\\scriptsize propagação · QP1};
     \path (m-1-3.north west) -- (m-1-3.north east)
-      node[midway, rodada] {\textbf{2.ª rodada}\\\scriptsize crescimento · P1.1};
+      node[midway, rodada] {\textbf{2.ª rodada}\\\scriptsize crescimento · QP1.1};
     \path (m-1-4.north west) -- (m-1-5.north east)
-      node[midway, rodada] {\textbf{3.ª rodada}\\\scriptsize orquestração · P1.2};
+      node[midway, rodada] {\textbf{3.ª rodada}\\\scriptsize orquestração · QP1.2};
     % Os passos das duas primeiras rodadas, alinhados à esquerda da tabela,
     % com as caixas e a seta da grade.
     \coordinate (alto) at ([yshift=0.35cm]m-1-1.west |- r1.north);
