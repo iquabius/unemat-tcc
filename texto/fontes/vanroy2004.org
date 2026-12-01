@@ -148,16 +148,3 @@
   plataforma, a que a frase anterior e o Web Component do parágrafo
   anterior também dão o papel de separar os modelos.
 - Conferido: 2026-11-15; de novo em 2026-11-29.
-* [[file:../modelos.org::Os dois modos imperativos da \[\[gls:orquestracao\]\]][modelos: Os dois modos imperativos da orquestração]], p. 563 (a máquina de estados)
-- Frase: “[...] o programador precisa escrever a própria máquina de estados
-  (Krishnaswami; Benton, 2011, p. 50), em que cada evento leva o tratador de
-  um estado ao seguinte (Van Roy; Haridi, 2004, p. 563).”
-- Trecho: “That is, each event handler is a finite state machine, which does
-  a transition from state S to state {F E S} when the event E occurs.”
-  (seção 7.8.5, p. 563)
-- Lido em: =acervo/vanroy2004-ctm.pdf=, p. 594 do PDF (p. 563).
-- Observação: a definição curta da máquina de estados que a decisão 6 do
-  autor, de 2026-11-15, pediu; a fonte fala do gerenciador de eventos com
-  objetos ativos em Oz, e a frase toma dela só a transição de estado a cada
-  evento.
-- Conferido: 2026-11-15.

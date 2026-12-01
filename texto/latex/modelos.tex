@@ -348,8 +348,8 @@ diferentes aos custos da seção anterior.
 Na \gls{orquestracao} por atribuição, cada \emph{callback} trata um evento e
 grava o valor no estado, e, para relacionar eventos de fontes diferentes, o
 programador precisa escrever a própria máquina de estados
-\cite[p. 50]{krishnaswami2011}, em que cada evento leva o tratador de um
-estado ao seguinte \cite[p. 563]{vanroy2004}.
+\cite[p. 50]{krishnaswami2011}, com os estados e as transições entre eles,
+cada uma disparada por um evento \cite[p. 135-136]{martin2022}.
 Na sequencial, o código espera o próximo evento e segue em ordem, como
 permitem o \emph{async} e o \emph{await} \cite[p. 8-9]{grolaux2026}.
 No cronômetro do Código \ref{code:cronometro-sequencial}, que conta os
@@ -360,11 +360,10 @@ biblioteca dos autores \cite[p. 9-10]{grolaux2026}.
 A ordem das linhas acompanha, assim, o comportamento da interface
 \cite[p. 10]{grolaux2026}.
 A Figura \ref{fig:maquina-de-estados} desenha a máquina de estados desse
-cronômetro, com círculos para os estados e setas para as transições, cada uma
-com o evento que a dispara \cite[p. 136]{martin2022}: na atribuição, o
-programador a escreveria; na sequencial, cada estado é um trecho do código, o
-laço \texttt{for await} no estado contando e o \texttt{await} do clique em iniciar no
-pausado.
+cronômetro, com círculos para os estados e setas para as transições
+\cite[p. 136]{martin2022}: na atribuição, o programador a escreveria; na
+sequencial, cada estado é um trecho do código, o laço \texttt{for await} no estado
+contando e o \texttt{await} do clique em iniciar no pausado.
 Os autores ressalvam que a complexidade acidental não some de todo: a
 interação sofisticada ainda pode pedir que se coordenem vários laços ou muitas
 fontes de eventos dentro deles, e, como cada \texttt{await} devolve o controle ao

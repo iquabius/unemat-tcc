@@ -296,8 +296,8 @@ trabalhos relacionados.
   Na [[gls:orquestracao]] por atribuição, cada /callback/ trata um evento e
   grava o valor no estado, e, para relacionar eventos de fontes diferentes, o
   programador precisa escrever a própria máquina de estados
-  [[cite:krishnaswami2011][p. 50]], em que cada evento leva o tratador de um
-  estado ao seguinte [[cite:vanroy2004][p. 563]].
+  [[cite:krishnaswami2011][p. 50]], com os estados e as transições entre eles,
+  cada uma disparada por um evento [[cite:martin2022][p. 135-136]].
   Na sequencial, o código espera o próximo evento e segue em ordem, como
   permitem o /async/ e o /await/ [[cite:grolaux2026][p. 8-9]].
   No cronômetro do Código [[ref:code:cronometro-sequencial]], que conta os
@@ -308,11 +308,10 @@ trabalhos relacionados.
   A ordem das linhas acompanha, assim, o comportamento da interface
   [[cite:grolaux2026][p. 10]].
   A Figura [[ref:fig:maquina-de-estados]] desenha a máquina de estados desse
-  cronômetro, com círculos para os estados e setas para as transições, cada uma
-  com o evento que a dispara [[cite:martin2022][p. 136]]: na atribuição, o
-  programador a escreveria; na sequencial, cada estado é um trecho do código, o
-  laço =for await= no estado contando e o =await= do clique em iniciar no
-  pausado.
+  cronômetro, com círculos para os estados e setas para as transições
+  [[cite:martin2022][p. 136]]: na atribuição, o programador a escreveria; na
+  sequencial, cada estado é um trecho do código, o laço =for await= no estado
+  contando e o =await= do clique em iniciar no pausado.
   Os autores ressalvam que a complexidade acidental não some de todo: a
   interação sofisticada ainda pode pedir que se coordenem vários laços ou muitas
   fontes de eventos dentro deles, e, como cada =await= devolve o controle ao

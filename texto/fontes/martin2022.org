@@ -17,10 +17,30 @@
   fonte; desde 2026-11-27, diz a máquina de estados.
 - Conferido: 2026-10-15; de novo em 2026-11-27.
 
+* [[file:../modelos.org::Os dois modos imperativos da \[\[gls:orquestracao\]\]][modelos: Os dois modos imperativos da orquestração]], p. 135-136 (a definição)
+- Frase: “[...] o programador precisa escrever a própria máquina de
+  estados (Krishnaswami; Benton, 2011, p. 50), com os estados e as
+  transições entre eles, cada uma disparada por um evento (Martin, 2022,
+  p. 135-136).”
+- Trecho: “the causal chain related to FSMs (with states, transitions, and
+  events)” (p. 135); “A popular representation of FSMs relies on circles
+  depicting states and arrows depicting transitions, annotated with the
+  event that fires a transition.” (p. 136)
+- Lido em: =acervo/martin2022-informatique-interaction.pdf=, p. 138-139 do
+  PDF (p. 135-136).
+- Observação: a definição curta da máquina de estados que a decisão 6 do
+  autor, de 2026-11-15, pediu. Até 2026-12-01, vinha de Van Roy e Haridi
+  (2004, p. 563), cujo tratador é uma função de atualização, {F E S}, e
+  cujo código (Figura 7.36, p. 564) é a forma da mensagem, e não a da
+  atribuição; Martin dá os estados, as transições e o evento que dispara
+  cada uma, sem a função (decisão do autor de 2026-12-01).
+- Conferido: 2026-12-01.
+
 * [[file:../modelos.org::Os dois modos imperativos da \[\[gls:orquestracao\]\]][modelos: Os dois modos imperativos da orquestração]], p. 136 (círculos e setas)
 - Frase: “A Figura N desenha a máquina de estados desse cronômetro, com
-  círculos para os estados e setas para as transições, cada uma com o
-  evento que a dispara (Martin, 2022, p. 136) [...]”; a linha da fonte da
+  círculos para os estados e setas para as transições (Martin, 2022,
+  p. 136) [...]”; até 2026-12-01, com “cada uma com o evento que a
+  dispara”, que passou à definição, acima; a linha da fonte da
   fig:maquina-de-estados diz “elaborado pelo autor, na forma de Martin
   (2022, p. 136)”.
 - Trecho: “A popular representation of FSMs relies on circles depicting
