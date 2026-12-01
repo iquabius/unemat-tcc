@@ -324,7 +324,10 @@ Daí, para quem lê uma comparação com a mesma mudança (leitura nossa):
 
 - o `git diff` conta a repetição, como Roast e Siddiqi fazem quando contam as
   inserções e as trocas de linha (p. 7), porque a definição formal pediria
-  analisar os objetivos a fundo;
+  analisar os objetivos a fundo; a unidade, porém, é o trecho que repete a
+  mesma edição, e não a linha, como em Blackwell e Green (2003, p. 115: "one
+  action per heading"), porque uma edição pode ocupar várias linhas (decisão do
+  autor de 01/12/2026, ADR 0050);
 - o efeito dominó se registra à parte: a ordem em que as ações se fizeram, ou os
   objetivos que a primeira deixou falsos, com o que os conferiu (o `tsc`, o
   cenário do teste);

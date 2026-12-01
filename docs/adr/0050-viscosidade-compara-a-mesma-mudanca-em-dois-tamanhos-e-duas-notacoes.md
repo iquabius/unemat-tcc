@@ -55,7 +55,11 @@ de rede ao passo, e nada se tira do código refatorado.
 
 Cada mudança comparada leva dois rótulos, um por viscosidade:
 
-- a de repetição se lê na saída do `git diff`;
+- a de repetição se conta na saída do `git diff` pelos trechos que
+  repetem a mesma edição, e não pelas linhas, porque uma edição pode
+  ocupar várias (Blackwell e Green 2003, p. 115: "one action per
+  heading");
+- a edição que se repete para restaurar a consistência conta nas duas;
 - a de efeito dominó se lê no registro feito junto com a mudança, com
   as edições na ordem em que se fizeram, a condição que cada uma deixou
   falsa e o que a acusou (o `tsc`, o cenário do teste de conformidade).
@@ -98,7 +102,8 @@ partir da versão anterior à mudança, o lugar no corte e a pasta por
 versão, em 09/11/2026, o nome da mudança comparada e o filtro dos
 jogos no lugar da frequência como a do Placar ao Vivo, e em
 10/11/2026, o lugar e o nome das pastas e os cenários por mudança
-(tcc-q8bi), e em 29/11/2026, a forma de controle nas três colunas.
+(tcc-q8bi), e em 29/11/2026, a forma de controle nas três colunas, e
+em 01/12/2026, a repetição contada pelos trechos da mesma edição.
 
 Em vez de: a menor edição de cada mudança, no código em que ela se faz,
 para as duas viscosidades, e a terceira rodada medida igual (ADR 0029,

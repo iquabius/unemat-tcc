@@ -455,12 +455,15 @@ lista.
 
 A viscosidade leva dois rótulos, um por viscosidade de Blackwell e
 Green (2003, p. 115), relatados em linhas separadas: a de repetição,
-lida na saída do `git diff` da mudança comparada, e a de efeito dominó,
+contada na saída do `git diff` da mudança comparada pelos trechos que
+repetem a mesma edição, e não pelas linhas, e a de efeito dominó,
 lida no registro das edições na ordem em que se fizeram, com a condição
 que cada uma deixou falsa e o que a acusou, porque a saída do `git
 diff` apaga a ordem e as duas podem andar em sentidos opostos (ADRs
-0017 e 0050; decisões do autor em 07/11/2026, os dois rótulos, e em
-08/11/2026, as linhas separadas).
+0017 e 0050; decisões do autor em 07/11/2026, os dois rótulos, em
+08/11/2026, as linhas separadas, e em 01/12/2026, a contagem pelos
+trechos da mesma edição, com a edição que se repete para restaurar a
+consistência contada nas duas).
 
 Nas outras 13 DCs, a posição da segunda rodada sai da releitura da
 listagem final de cada implementação, o mesmo objeto da primeira, e o
