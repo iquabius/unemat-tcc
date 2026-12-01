@@ -205,8 +205,8 @@ de depurar.
   As quatro [[glspl:tecnologia]] formam o [[gls:nucleo]], em passos que mudam no
   máximo um modo de um eixo.
 
-  O [[gls:benchmark]] de [[textcite:kiss2014][p. v, 11 e 96]], o 7GUIs, tem sete
-  interfaces, implementadas em Java e em Scala e, quatro delas, em Elm.
+  O [[gls:benchmark]] de [[textcite:kiss2014][p. v, 11, 96 e 114]], o 7GUIs, tem
+  sete interfaces, implementadas em Java e em Scala e, quatro delas, em Elm.
   Aqui são cinco, três delas do 7GUIs: cada interface se implementa e se avalia
   nas quatro [[glspl:tecnologia]], que se comparam numa linguagem só, o
   TypeScript, e as [[glspl:exigencia]] das que saem se redistribuem nas que
