@@ -2,10 +2,10 @@
 
 O ADR 0002 traz o Login com Quarentena entre as cinco tarefas, pela
 orquestração: a tentativa nova que cancela a anterior e o relógio da
-sessão, que vive só enquanto a sessão vive. Na P1 (ADR 0029), Web
-Component, React e Solid o implementam, com as duas regras comuns: a
-situação anunciada sem receber o foco (WCAG 2.2, 4.1.3) e a limpeza ao sair
-da tela. A quarentena é da P2 (tcc-r29v).
+sessão, que vive só enquanto a sessão vive. Na primeira rodada (ADR
+0029), Web Component, React e Solid o implementam, com as duas regras
+comuns: a situação anunciada sem receber o foco (WCAG 2.2, 4.1.3) e a
+limpeza ao sair da tela. A quarentena é da segunda rodada (tcc-r29v).
 
 ## What Changes
 
@@ -28,7 +28,8 @@ da tela. A quarentena é da P2 (tcc-r29v).
 
 ### New Capabilities
 
-- `login-com-quarentena`: o Login com Quarentena da P1, sem a quarentena.
+- `login-com-quarentena`: o Login com Quarentena da primeira rodada, sem a
+  quarentena.
 
 ### Modified Capabilities
 
@@ -40,5 +41,5 @@ Nenhuma.
   `teste-de-conformidade.js`, `README.org`, `cenas.mts` e as capturas.
 - Implementações em Web Component, React e Solid, um commit cada. Windows
   Forms e WPF fazem o Login no desktop (ADR 0029, tcc-74m).
-- Tarefa do bd: tcc-t19i. A quarentena e o "lembrar meu nome" entram na P2
-  como mudanças (tcc-r29v).
+- Tarefa do bd: tcc-t19i. A quarentena e o "lembrar meu nome" entram na
+  segunda rodada como mudanças (tcc-r29v).
