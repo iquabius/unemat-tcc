@@ -40,8 +40,13 @@
   soma-add, é a mesma composição escrita em TypeScript, com a chamada
   =sum(xss.map(sum))= no lugar do operador. Hughes define a composição
   ao modularizar o =doubleall=, antes da =summatrix=; o texto a define
-  junto do exemplo da matriz, que é o que o Código mostra.
-- Conferido: 2026-11-28.
+  junto do exemplo da matriz, que é o que o Código mostra. A linha
+  “Fonte:” do Código diz “elaborado pelo autor; a =sumMatrix=, adaptada
+  de Hughes (1990, seção 3).”: a =add= e a =sum= são do autor (decisão
+  de 2026-11-28, no cabeçalho de =texto/codigo/soma-add.ts=). Até
+  2026-11-30, a linha dizia só “elaborado pelo autor.” (checagem
+  adversarial da v0.13, decisão do autor).
+- Conferido: 2026-11-28; a linha “Fonte:”, em 2026-11-30.
 
 * [[file:../modelos.org::O =map=, o =filter= e o =reduce= se encadeiam][modelos: O map, o filter e o reduce se encadeiam]], seções 2, 3 e 5
 - Frase: “Para Hughes (1990, seções 2, 3 e 5), o modo de dividir um problema

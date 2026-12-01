@@ -666,7 +666,7 @@ trabalhos relacionados.
 
   #+CAPTION: A adição com nome, reutilizada na soma de uma lista e na de uma matriz.
   #+NAME: code:soma-add
-  #+ATTR_LATEX: :fonte "elaborado pelo autor."
+  #+ATTR_LATEX: :fonte "elaborado pelo autor; a \texttt{sumMatrix}, adaptada de \textcite[seção~3]{hughes1990}."
   #+INCLUDE: "codigo/soma-add.ts" src typescript :trecho "listagem"
 
   O =map=, o =filter= e o =reduce= se encadeiam, também com outras funções sobre
