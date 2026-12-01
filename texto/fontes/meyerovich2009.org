@@ -137,7 +137,7 @@
   modos; a acumulação usa o =interval= do RxJS
   (=texto/codigo/cronometro-acumulacao.ts=).
 - Conferido: 2026-11-14; o relógio da acumulação, em 2026-11-28.
-* [[file:../modelos.org::O =merge= do Código \[\[ref:code:cronometro-acumulacao\]\] já é uma][modelos: O merge do Código N já é uma]], p. 4 (o mergeE)
+* [[file:../modelos.org::O =merge= do Código \[\[ref:code:cronometro-acumulacao\]\] já responde a uma][modelos: O merge do Código N já responde a uma]], p. 4 (o mergeE)
 - Frase: “[...] como o =mergeE= do Flapjax junta um relógio e os cliques
   num botão para salvar um rascunho a cada minuto ou a cada clique
   (Meyerovich et al., 2009, p. 4).”
@@ -146,7 +146,7 @@
   button, or when either of these occurs” (p. 4)
 - Lido em: =acervo/meyerovich2009-flapjax.pdf=, p. 4 do PDF.
 - Conferido: 2026-11-14.
-* [[file:../modelos.org::O =merge= do Código \[\[ref:code:cronometro-acumulacao\]\] já é uma][modelos: O merge do Código N já é uma]], p. 8 (a pausa na digitação)
+* [[file:../modelos.org::O =merge= do Código \[\[ref:code:cronometro-acumulacao\]\] já responde a uma][modelos: O merge do Código N já responde a uma]], p. 8 (a pausa na digitação)
 - Frase: “Num campo de busca, o programa pode esperar uma pausa na
   digitação em vez de responder a cada tecla (Meyerovich et al., 2009,
   p. 8) [...]”

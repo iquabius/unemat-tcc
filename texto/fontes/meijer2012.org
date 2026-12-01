@@ -57,7 +57,7 @@
 - Trecho: os operadores Throttle e Switch, com a resposta antiga fora de ordem; busca “Throttle” e “Switch”, p. 72.
 - Lido em: =acervo/meijer2012-mouse-database.pdf=, p. 7 do PDF.
 - Conferido: 2026-11-04.
-* [[file:../modelos.org::O =merge= do Código \[\[ref:code:cronometro-acumulacao\]\] já é uma][modelos: O merge do Código N já é uma]], p. 72 (a busca antiga na tela)
+* [[file:../modelos.org::O =merge= do Código \[\[ref:code:cronometro-acumulacao\]\] já responde a uma][modelos: O merge do Código N já responde a uma]], p. 72 (a busca antiga na tela)
 - Frase: “[...] e levar à tela o resultado de uma busca antiga (Meijer,
   2012, p. 72).”
 - Trecho: “Without using Switch, there would be multiple outstanding
@@ -66,7 +66,7 @@
   updating the UI with results of older requests” (p. 72)
 - Lido em: =acervo/meijer2012-mouse-database.pdf=, p. 7 do PDF.
 - Conferido: 2026-11-14.
-* [[file:../modelos.org::O =merge= do Código \[\[ref:code:cronometro-acumulacao\]\] já é uma][modelos: O merge do Código N já é uma]], p. 72-73 (a busca da listagem)
+* [[file:../modelos.org::O =merge= do Código \[\[ref:code:cronometro-acumulacao\]\] já responde a uma][modelos: O merge do Código N já responde a uma]], p. 72-73 (a busca da listagem)
 - Frase: “No Código N, a busca de Meijer (2012, p. 72-73) adaptada a um
   filtro de times, o =debounceTime= só deixa passar o termo 300 ms
   depois da última tecla, e o =switchMap= troca a busca em andamento

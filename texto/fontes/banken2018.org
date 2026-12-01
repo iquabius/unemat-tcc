@@ -34,7 +34,7 @@
   abstracts over time, in contrast to space like standard collections” (p. 753)
 - Lido em: =acervo/banken2018-debugging-reactive.pdf=, p. 2 do PDF (p. 753).
 - Conferido: 2026-11-04.
-* [[file:../modelos.org::O =merge= do Código \[\[ref:code:cronometro-acumulacao\]\] já é uma][modelos: O merge do Código N já é uma]], p. 758 (as respostas fora de ordem)
+* [[file:../modelos.org::O =merge= do Código \[\[ref:code:cronometro-acumulacao\]\] já responde a uma][modelos: O merge do Código N já responde a uma]], p. 758 (as respostas fora de ordem)
 - Frase: “[...] com várias buscas em andamento, as respostas podem chegar
   fora de ordem (Banken; Meijer; Gousios, 2018, p. 758) [...]”
 - Trecho: “In T4, concurrent requests lead to out-of-order processing of
@@ -45,7 +45,7 @@
   da CACM, que diz o efeito na tela.
 - Conferido: 2026-11-14.
 
-* [[file:../modelos.org::O =merge= do Código \[\[ref:code:cronometro-acumulacao\]\] já é uma][modelos: O merge do Código N já é uma]], p. 753 (o diagrama de bolinhas)
+* [[file:../modelos.org::O =merge= do Código \[\[ref:code:cronometro-acumulacao\]\] já responde a uma][modelos: O merge do Código N já responde a uma]], p. 753 (o diagrama de bolinhas)
 - Frase: “A Figura N mostra o filtro num diagrama de bolinhas, com uma
   linha do tempo por fluxo e os eventos que entram e saem de cada
   operador (Banken; Meijer; Gousios, 2018, p. 753) [...]”; a linha da

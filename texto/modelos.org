@@ -1445,12 +1445,12 @@ trabalhos relacionados.
   #+end_export
   #+end_figure
 
-  O =merge= do Código [[ref:code:cronometro-acumulacao]] já é uma
+  O =merge= do Código [[ref:code:cronometro-acumulacao]] já responde a uma
   [[gls:combinacao]]: junta num fluxo os eventos de duas fontes, o relógio e o
   botão, como o =mergeE= do Flapjax junta um relógio e os cliques num botão para
   salvar um rascunho a cada minuto ou a cada clique
   [[cite:meyerovich2009][p. 4]].
-  A [[gls:combinacao]] também espera e descarta.
+  A [[gls:combinacao]] também pede que se espere e que se descarte.
   Num campo de busca, o programa pode esperar uma pausa na digitação em vez de
   responder a cada tecla [[cite:meyerovich2009][p. 8]], e, com várias buscas em
   andamento, as respostas podem chegar fora de ordem [[cite:banken2018][p. 758]]
