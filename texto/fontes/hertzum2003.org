@@ -4,7 +4,8 @@
 * [[file:../comparacao.org::O delineamento tem limitações em quatro pontos][comparacao: O delineamento tem limitações em quatro pontos]], p. 183
 - Frase: “Em três dos métodos de avaliação de usabilidade mais usados,
   avaliadores diferentes que examinam a mesma interface com o mesmo método
-  acham problemas bem diferentes (Hertzum; Jacobsen, 2003, p. 183).”
+  acham problemas bem diferentes (Hertzum; Jacobsen, 2003, p. 183), e nada
+  garante que a avaliação pelas DCs escape desse efeito.”
 - Trecho: “cognitive walkthrough, heuristic evaluation, and thinking-aloud
   studies – three of the most widely used UEMs – suffer from a substantial
   evaluator effect in that multiple evaluators evaluating the same interface
@@ -17,5 +18,8 @@
   terceiro o avaliador observa usuários. Até 2026-11-28, a frase dizia “Em
   métodos de inspeção, avaliadores diferentes acham problemas bem diferentes na
   mesma interface”, que generalizava a partir das duas inspeções e omitia “com
-  o mesmo método”.
-- Conferido: 2026-11-28.
+  o mesmo método”. As DCs não estão entre os três métodos, e o artigo não
+  fala delas; a oração final, desde 2026-12-01, é do trabalho e diz que
+  nada garante que as DCs escapem do efeito, sem afirmar que o artigo o
+  mediu nelas.
+- Conferido: 2026-12-01.

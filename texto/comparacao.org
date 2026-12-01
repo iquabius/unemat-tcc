@@ -916,7 +916,8 @@
   cada dimensão.
   Em três dos métodos de avaliação de usabilidade mais usados, avaliadores
   diferentes que examinam a mesma interface com o mesmo método acham problemas
-  bem diferentes [[cite:hertzum2003][p. 183]].
+  bem diferentes [[cite:hertzum2003][p. 183]], e nada garante que a avaliação
+  pelas [[glspl:dc]] escape desse efeito.
 
   A familiaridade do autor com as [[glspl:tecnologia]] é desigual, maior com o
   React.
