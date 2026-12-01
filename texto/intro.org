@@ -189,9 +189,10 @@ de depurar.
   qualitativa@@latex:}\alvonota{metodo}@@, pelas [[glspl:dc]], de implementações
   de um mesmo conjunto de interfaces, um [[gls:benchmark]]
   [[cites:&kiss2014 p. 114;&sim2003 p. 76-77]].
-  Fora o Contador, as interfaces trazem [[glspl:exigencia]]: as de
-  [[gls:combinacao]] pesam no Login com Quarentena e no Placar ao Vivo, e as de
-  [[gls:gerenciamento]], na Reserva de Passagem e na Planilha.
+  Na primeira [[gls:rodada]], fora o Contador, as interfaces trazem
+  [[glspl:exigencia]]: as de [[gls:combinacao]] pesam no Login com Quarentena e
+  no Placar ao Vivo, e as de [[gls:gerenciamento]], na Reserva de Passagem e na
+  Planilha.
   O Contador permite comparar, entre as [[glspl:tecnologia]], a estrutura básica
   do código de uma interface simples [[cite:kiss2014][p. 17]].
 
