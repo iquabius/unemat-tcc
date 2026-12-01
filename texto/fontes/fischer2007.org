@@ -18,10 +18,14 @@
   Myers (1994, p. 79), citado na frase anterior; “complica muito” traduz o
   “severely complicates”.
 - Conferido: 2026-10-15.
-* [[file:../modelos.org::O /callback/ fragmenta o fluxo de controle][modelos: O callback fragmenta o fluxo de controle]], p. 134-135
-- Frase: “O /callback/ fragmenta o fluxo de controle: a sequência de passos
-  que o programador tem em mente para uma operação fica dividida entre
-  vários /callbacks/ (Fischer; Majumdar; Millstein, 2007, p. 134-135).” Em
+* [[file:../modelos.org::No estilo orientado a eventos, o /callback/][modelos: No estilo orientado a eventos, o callback]], p. 134-135
+- Frase: “No estilo orientado a eventos, o /callback/ fragmenta o fluxo de
+  controle: a sequência de passos que o programador tem em mente para uma
+  operação fica dividida entre vários /callbacks/ (Fischer; Majumdar;
+  Millstein, 2007, p. 134-135).” Até 2026-12-01, sem “No estilo orientado
+  a eventos”: o “O /callback/” genérico incluía os /callbacks/ síncronos
+  do =map= e do =filter=, que o capítulo nomeia antes e que não
+  fragmentam nada; a fonte atribui a fragmentação ao estilo. Em
   2026-10-14, “o que dificulta a manutenção e a compreensão do programa”
   saiu: a consequência fica no parágrafo da dificuldade, com o mesmo
   trecho do resumo (p. 134). Em 2026-10-26, a frase veio da introdução
@@ -37,4 +41,4 @@
 - Observação: é o primeiro erro da regra de Blackheath e Jones (sequência
   escrita com eventos); o segundo, o código sequencial, está no §7 com
   Moseley e Marks (relatório em tmp/pesquisas/2026-10-07-fluxo-de-controle/).
-- Conferido: 2026-10-07.
+- Conferido: 2026-10-07; a p. 134, de novo em 2026-12-01.

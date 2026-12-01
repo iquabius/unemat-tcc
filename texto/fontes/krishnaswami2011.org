@@ -1,7 +1,7 @@
 #+title: krishnaswami2011: Krishnaswami e Benton (2011), A Semantic Model for Graphical User Interfaces
 #+startup: overview
 
-* [[file:../modelos.org::O /callback/ fragmenta o fluxo de controle][modelos: O callback fragmenta o fluxo de controle]], p. 49-50 (a ordem de registro)
+* [[file:../modelos.org::No estilo orientado a eventos, o /callback/][modelos: No estilo orientado a eventos, o callback]], p. 49-50 (a ordem de registro)
 - Frase: “Nada garante a ordem em que um /widget/ entrega os eventos aos
   outros: na prática, ela depende da ordem em que os /callbacks/ foram
   registrados nele, e o código que se apoia nessa ordem fica frágil, com

@@ -182,9 +182,9 @@ trabalhos relacionados.
   /callback/, e 72% desses /callbacks/ são assíncronos
   [[cite:gallaba2015][p. 6]].
 
-  O /callback/ fragmenta o fluxo de controle: a sequência de passos que o
-  programador tem em mente para uma operação fica dividida entre vários
-  /callbacks/ [[cite:fischer2007][p. 134-135]].
+  No estilo orientado a eventos, o /callback/ fragmenta o fluxo de controle: a
+  sequência de passos que o programador tem em mente para uma operação fica
+  dividida entre vários /callbacks/ [[cite:fischer2007][p. 134-135]].
   Com a lógica de uma interação dividida em fragmentos independentes, as
   construções comuns de fluxo de controle não se aplicam a ela, e o programador
   costuma precisar escrever estruturas a mais para recompor o comportamento da
