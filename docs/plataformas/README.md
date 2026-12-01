@@ -67,7 +67,11 @@ As notas:
   15/11/2026);
 - `alternativas.md`: as tecnologias web fora do TCC que contam no estado
   da arte, com a célula, as fontes do acervo e o que falta para cada
-  uma entrar, para os trabalhos futuros (desde 07/11/2026).
+  uma entrar, para os trabalhos futuros (desde 07/11/2026);
+- `ides.md`: as cinco IDEs mais usadas por quem programa em JavaScript,
+  com o VS Code como padrão do TCC, e as ações de cada uma que editam
+  vários lugares numa ação só, com os rótulos e os atalhos (desde
+  01/12/2026).
 
 ## Android e *desktop*, nos trabalhos futuros
 

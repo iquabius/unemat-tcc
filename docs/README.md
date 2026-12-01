@@ -170,6 +170,10 @@ Em `docs/plataformas/`, as tecnologias, com a data de cada observação:
   no estado da arte (o Astro, o Elm, o Svelte, o Preact, o Qwik, o Vue,
   o Angular e o Foldkit), com a célula de cada uma, as fontes do acervo
   com a página e o que falta para entrar;
+- `ides.md` (Referência): as IDEs mais usadas por quem programa em
+  JavaScript, com o VS Code como padrão dos rótulos e dos atalhos, e as
+  ações que editam vários lugares numa ação só, que atenuam a
+  viscosidade;
 - `android.md` e `desktop.md` (Referência): as plataformas que saíram
   da análise em 17/10/2026 (ADR 0001), como referência para os
   trabalhos futuros; no Android, também a escolha do Kotlin, com o
