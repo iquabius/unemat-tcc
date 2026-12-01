@@ -983,9 +983,10 @@ trabalhos relacionados.
   /fold/ dos eventos.
   No Código [[ref:code:cronometro-flapjax]], o mesmo cronômetro em Flapjax, os
   cliques no botão formam um [[gls:fluxo-eventos]], que o =snapshotE= e o
-  =startsWith= transformam no /behavior/ =inicioB=, o valor do relógio no último
-  clique; o tempo decorrido se escreve com o =liftB=, que nomeia as duas fontes,
-  =agoraB= e =inicioB=, e nenhum tratador escreve a atualização da tela
+  =startsWith= transformam no /behavior/ =inicioB=, que começa com o valor do
+  relógio na abertura da tela e passa ao do último clique; o tempo decorrido se
+  escreve com o =liftB=, que nomeia as duas fontes, =agoraB= e =inicioB=, e
+  nenhum tratador escreve a atualização da tela
   [[cite:meyerovich2009][p. 3 e 20]].
   No RxJS, a dependência de duas fontes se escreve com o =combineLatest=, que
   calcula cada valor a partir dos últimos de cada fonte cite:reactivex2026.

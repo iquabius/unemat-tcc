@@ -1127,9 +1127,10 @@ por combinadores e a \gls{orquestracao} por acumulação, em que o estado é o
 \emph{fold} dos eventos.
 No Código \ref{code:cronometro-flapjax}, o mesmo cronômetro em Flapjax, os
 cliques no botão formam um \gls{fluxo-eventos}, que o \texttt{snapshotE} e o
-\texttt{startsWith} transformam no \emph{behavior} \texttt{inicioB}, o valor do relógio no último
-clique; o tempo decorrido se escreve com o \texttt{liftB}, que nomeia as duas fontes,
-\texttt{agoraB} e \texttt{inicioB}, e nenhum tratador escreve a atualização da tela
+\texttt{startsWith} transformam no \emph{behavior} \texttt{inicioB}, que começa com o valor do
+relógio na abertura da tela e passa ao do último clique; o tempo decorrido se
+escreve com o \texttt{liftB}, que nomeia as duas fontes, \texttt{agoraB} e \texttt{inicioB}, e
+nenhum tratador escreve a atualização da tela
 \cite[p. 3 e 20]{meyerovich2009}.
 No RxJS, a dependência de duas fontes se escreve com o \texttt{combineLatest}, que
 calcula cada valor a partir dos últimos de cada fonte \cite{reactivex2026}.
