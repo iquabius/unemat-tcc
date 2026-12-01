@@ -76,8 +76,17 @@
 - Lido em: =acervo/gallaba2015-callbacks-js.pdf=, p. 5.
 - Observação: a primeira metade da frase (registrado na montagem da tela,
   roda no clique) é ilustração do autor; a fonte sustenta que o evento do
-  DOM é API assíncrona.
-- Conferido: 2026-10-07.
+  DOM é API assíncrona. A Tabela II põe o =onclick= ao lado do
+  =addEventListener= entre as APIs assíncronas dos eventos do DOM, e a
+  mesma página chama de assíncrono o /callback/ passado a uma API que
+  adia a chamada (“if a callback argument is passed into a known
+  deferring function call, we label this callback as asynchronous”):
+  por isso a
+  frase seguinte chama de /callback/ o tratador escrito no atributo
+  =onclick= do Código cronometro-callbacks, embora ele não se passe como
+  argumento, como pede a definição da p. 2 (decisão do autor de
+  2026-12-01).
+- Conferido: 2026-10-07; a Tabela II, de novo em 2026-12-01.
 * [[file:../modelos.org::Em JavaScript, os /callbacks/ são frequentes:][modelos: Em JavaScript, os /callbacks/ são frequentes:]], p. 1
 - Frase: “Em JavaScript, os /callbacks/ são frequentes: num estudo de 138
   programas, em média uma em cada dez definições de função recebe um
