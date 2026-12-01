@@ -575,7 +575,7 @@ class Relatorios(Projeto):
         o enunciado é parágrafo, cada item da lista de definição também, e a
         seção recomeça a conta (§1.1)."""
         f = self.grava("texto/a.org", """
-            Pergunta-se, então (P1): {{{enun-p1}}}
+            Pergunta-se, então (QP1): {{{enun-p1}}}
 
             Especificamente:
 

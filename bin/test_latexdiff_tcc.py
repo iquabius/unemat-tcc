@@ -35,7 +35,7 @@ dela. O RotuloTrocadoNaLegenda é a figura que trocou de rótulo, como a
 listagem do latexdiff ao vivo: no texto apagado, a referência ao rótulo
 que saiu mostra o nome dele, e a ao que continua, o número; fora dele, a
 referência indefinida continua "??", no LuaLaTeX e no pdflatex.
-O EnunciadoDaPerguntaMudado é a P1 reescrita em 90f17217, com
+O EnunciadoDaPerguntaMudado é a QP1 reescrita em 90f17217, com
 o \\glspl no enunciado do \\pergunta. O GlossarioMudado é um verbete
 do glossário com outra descrição e outro que saiu junto do uso dele,
 que o bin/glossario-no-latexdiff.py marca no lugar do
@@ -1426,32 +1426,32 @@ PERGUNTA = ("\\usepackage{hyperref}\n\\usepackage{glossaries}\n"
             "\\pdfstringdefDisableCommands{%\n"
             "  \\def\\gls#1{\\glsentrytext{#1}}\\def\\glspl#1{\\glsentryplural{#1}}}\n"
             "\\newcommand*{\\pergunta}[3]{\\pdftooltip{\\hyperlink{perg:#1}{#2}}{#3}}\n")
-P1_VELHA = ("pelas \\glspl{dc}, como difere a usabilidade da notação do código "
-            "de interfaces gráficas entre modelos de programação que vão do "
-            "imperativo ao declarativo na propagação, do estado aos derivados e "
-            "à tela, e na orquestração, do evento ao estado?")
-P1_NOVA = ("pelas \\glspl{dc}, como difere a usabilidade da notação do código "
-           "de interfaces gráficas entre modelos de programação que respondem à "
-           "combinação de fluxos de eventos e ao gerenciamento de estado de "
-           "modos que vão do imperativo ao declarativo?")
+QP1_VELHA = ("pelas \\glspl{dc}, como difere a usabilidade da notação do código "
+             "de interfaces gráficas entre modelos de programação que vão do "
+             "imperativo ao declarativo na propagação, do estado aos derivados e "
+             "à tela, e na orquestração, do evento ao estado?")
+QP1_NOVA = ("pelas \\glspl{dc}, como difere a usabilidade da notação do código "
+            "de interfaces gráficas entre modelos de programação que respondem à "
+            "combinação de fluxos de eventos e ao gerenciamento de estado de "
+            "modos que vão do imperativo ao declarativo?")
 
 
 def pergunta(enunciado):
     return documento(f"""\
     \\hypertarget{{perg:p1}}{{}}Pergunta-se: \\gls{{dc}}.
 
-    A \\pergunta{{p1}}{{P1}}{{{enunciado}}} é exploratória, e a
-    \\pergunta{{p11}}{{P1.1}}{{Como muda essa diferença?}} também.
+    A \\pergunta{{p1}}{{QP1}}{{{enunciado}}} é exploratória, e a
+    \\pergunta{{p11}}{{QP1.1}}{{Como muda essa diferença?}} também.
     """, PERGUNTA)
 
 
 class EnunciadoDaPerguntaMudado(Latexdiff):
-    """A P1 de 8aadcdfd e a de 90f17217, com o \\glspl no enunciado: o
+    """A QP1 de 8aadcdfd e a de 90f17217, com o \\glspl no enunciado: o
     \\pergunta apagado ia para o comentário %DIFDELCMD, de onde o \\DELglspl
     saía com a chave do fim, e o LuaLaTeX parava em "Too many }'s".
     Declarado seguro, o \\pergunta velho sai inteiro no \\DIFdel e o novo
     no \\DIFadd, o que não mudou sai sem marca, e a sigla fica no balão."""
-    CASO = (pergunta(P1_VELHA), pergunta(P1_NOVA))
+    CASO = (pergunta(QP1_VELHA), pergunta(QP1_NOVA))
     MOTOR = "lualatex"
 
     def test_compila_nos_dois_motores_com_a_sigla_no_balao(self):
@@ -1464,13 +1464,13 @@ class EnunciadoDaPerguntaMudado(Latexdiff):
     def test_velha_e_nova_inteiras_na_marca(self):
         texto = sem_comentarios(self.tex)
         self.assertNotIn("DIFDELCMD", self.tex)
-        velha = P1_VELHA.replace("\\glspl", "\\DELglspl")
-        nova = P1_NOVA.replace("\\glspl", "\\ADDglspl")
-        self.assertRegex(texto, r"\\DIFdel\{\\pergunta\{p1\}\{P1\}\{"
+        velha = QP1_VELHA.replace("\\glspl", "\\DELglspl")
+        nova = QP1_NOVA.replace("\\glspl", "\\ADDglspl")
+        self.assertRegex(texto, r"\\DIFdel\{\\pergunta\{p1\}\{QP1\}\{"
                          + re.escape(velha) + r"\}\s*\}")
-        self.assertRegex(texto, r"\\DIFadd\{\\pergunta\{p1\}\{P1\}\{"
+        self.assertRegex(texto, r"\\DIFadd\{\\pergunta\{p1\}\{QP1\}\{"
                          + re.escape(nova) + r"\}\s*\}")
-        self.assertIn("\\pergunta{p11}{P1.1}{Como muda essa diferença?} também",
+        self.assertIn("\\pergunta{p11}{QP1.1}{Como muda essa diferença?} também",
                       texto)
 
 

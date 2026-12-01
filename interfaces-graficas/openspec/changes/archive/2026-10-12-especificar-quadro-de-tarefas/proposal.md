@@ -2,11 +2,12 @@
 
 O ADR 0002 traz o Quadro de tarefas entre as cinco tarefas, pelo
 gerenciamento de estado: o estado compartilhado entre o cabeçalho e três
-colunas, o limite de "Fazendo", que cruza colunas, e a persistência. Na P1
-(ADR 0029), Web Component, React, Solid e Angular com *signals* o
-implementam (ADR 0013), com as duas regras comuns: a situação anunciada sem
-receber o foco (WCAG 2.2, 4.1.3) e a limpeza ao sair da tela. O desfazer e
-a atualização otimista são da P2 (tcc-buku).
+colunas, o limite de "Fazendo", que cruza colunas, e a persistência. Na
+primeira rodada (ADR 0029), Web Component, React, Solid e Angular com
+*signals* o implementam (ADR 0013), com as duas regras comuns: a situação
+anunciada sem receber o foco (WCAG 2.2, 4.1.3) e a limpeza ao sair da
+tela. O desfazer e a atualização otimista são da segunda rodada
+(tcc-buku).
 
 ## What Changes
 
@@ -31,8 +32,8 @@ a atualização otimista são da P2 (tcc-buku).
 
 ### New Capabilities
 
-- `quadro-de-tarefas`: o Quadro de tarefas da P1, sem desfazer nem
-  atualização otimista.
+- `quadro-de-tarefas`: o Quadro de tarefas da primeira rodada, sem
+  desfazer nem atualização otimista.
 
 ### Modified Capabilities
 
@@ -46,5 +47,5 @@ Nenhuma.
   commit cada; no Angular, o quadro fica num serviço injetado, provido pelo
   componente que o botão esconde (ADR 0013). Views e Compose fazem o Quadro
   no Android (tcc-ysxk); Windows Forms e WPF, no desktop (ADR 0029).
-- Tarefa do bd: tcc-2ui8. O desfazer e a atualização otimista entram na P2
-  como mudanças (tcc-buku).
+- Tarefa do bd: tcc-2ui8. O desfazer e a atualização otimista entram na
+  segunda rodada como mudanças (tcc-buku).
