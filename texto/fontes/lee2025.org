@@ -101,8 +101,8 @@
 - Conferido: 2026-11-03.
 * [[file:../modelos.org::põem o React entre as bibliotecas][modelos: põem o React entre as bibliotecas]], p. 289:24 (o que o React toma da PFR)
 - Frase: “Ele toma conceitos da PFR, mas os implementa de outro modo: o
-  estado se escreve de forma explícita (Lee; Ahn; Yi, 2025, p. 289:24), e
-  a orquestração continua imperativa.”
+  estado se escreve de forma explícita, com o =useState= (Lee; Ahn; Yi,
+  2025, p. 289:24), e, com ele, a orquestração continua imperativa.”
 - Trecho: “React borrows concepts from functional reactive programming
   (FRP) [...] but implements them quite differently. While React embraces
   declarative components, it requires explicit state management via
@@ -112,8 +112,11 @@
   (ADR 0021, decisão do autor de 2026-11-05), e não da fonte, que não usa
   esses eixos. Até 2026-11-27, “desses conceitos vem a propagação por
   re-renderização” também era, e saiu (entrada “o componente se
-  reexecuta”).
-- Conferido: 2026-11-06.
+  reexecuta”). Até 2026-12-01, a frase dizia “o estado se escreve de
+  forma explícita [...], e a orquestração continua imperativa”, sem o
+  =useState=; com o =useReducer=, o React orquestra por mensagem, que o
+  GLOSSARY.md classifica como declarativa.
+- Conferido: 2026-12-01.
 * [[file:../modelos.org::Os passos do \[\[gls:nucleo\]\] se ligam][modelos: Os passos do núcleo se ligam]], p. 289:25 (o Elm deixou a PFR)
 - Frase: “a orquestração por mensagem vem da arquitetura do Elm, linguagem que
   deixou a PFR por ela (Lee; Ahn; Yi, 2025, p. 289:25)”.

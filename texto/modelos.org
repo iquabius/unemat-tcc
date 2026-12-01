@@ -1014,8 +1014,8 @@ trabalhos relacionados.
   [[textcite:salvaneschi2014][p. 564]] põem o React entre as bibliotecas que
   implementam princípios da [[gls:pr]].
   Ele toma conceitos da [[gls:pfr]], mas os implementa de outro modo: o estado
-  se escreve de forma explícita [[cite:lee2025][p. 289:24]], e a
-  [[gls:orquestracao]] continua imperativa.
+  se escreve de forma explícita, com o =useState= [[cite:lee2025][p. 289:24]],
+  e, com ele, a [[gls:orquestracao]] continua imperativa.
   No React, a [[gls:propagacao]] é por re-renderização: quando o estado se
   altera, o componente inteiro se reexecuta [[cite:lee2025][p. 289:6 e 289:38]].
   Quanto às primitivas de atualização, o React usa /hooks/, e o Flapjax e as
