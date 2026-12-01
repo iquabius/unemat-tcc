@@ -9,5 +9,5 @@
   operations [...]. In addition, this measure of DB1 to DB2 shows that the
   first PROLOG solution is clearly not minimal” (p. 7), contra o “Total: 13”
   do primeiro programa em Prolog na mesma página.
-- Lido em: =acervo/roast1996-formally-assessing-modifiability.pdf=, p. 7.
-- Conferido: 2026-11-20.
+- Lido em: =acervo/roast1996-formally-assessing-modifiability.pdf=, p. 8 do PDF (p. 7).
+- Conferido: 2026-11-20; a página do PDF em 2026-12-01.
