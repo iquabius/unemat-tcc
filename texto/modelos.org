@@ -513,7 +513,8 @@ trabalhos relacionados.
   [[gls:paradigma]] quando a linguagem núcleo dela o suporta, e não basta que
   haja bibliotecas escritas nela para isso.
   Os [[glspl:modelo-prog]] deste trabalho se escrevem todos na mesma linguagem,
-  o TypeScript, e só as bibliotecas e a própria plataforma os separam.
+  o TypeScript, e só as bibliotecas, a própria plataforma e a tradução do JSX os
+  separam.
   A fronteira entre a linguagem e a biblioteca pode ser vaga
   [[cite:vanroy2004][p. 229]], e este trabalho põe as bibliotecas fora da
   linguagem.
