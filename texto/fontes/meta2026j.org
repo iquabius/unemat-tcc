@@ -1,7 +1,7 @@
 #+title: meta2026j: Meta Platforms (2026), Sincronizando com Efeitos
 #+startup: overview
 
-* [[file:../modelos.org::põem o React entre as bibliotecas][modelos: põem o React entre as bibliotecas]], sem página (a limpeza do relógio)
+* [[file:../modelos.org::O Código \[\[ref:code:cronometro-react\]\] escreve][modelos: O Código do cronômetro em React escreve]], sem página (a limpeza do relógio)
 - Frase: “[...] no React, a função que o efeito devolve chama o
   =clearInterval=, e o React a executa quando o componente é desmontado
   (Meta Platforms, 2026j) [...]”

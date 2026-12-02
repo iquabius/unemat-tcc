@@ -1,7 +1,7 @@
 #+title: meta2026g: Meta Platforms (2026), useState
 #+startup: overview
 
-* [[file:../modelos.org::põem o React entre as bibliotecas][modelos: põem o React entre as bibliotecas]], sem página (o setter e a nova renderização)
+* [[file:../modelos.org::O Código \[\[ref:code:cronometro-react\]\] escreve][modelos: O Código do cronômetro em React escreve]], sem página (o setter e a nova renderização)
 - Frase: “A chamada com um valor diferente do estado atual aciona uma nova
   renderização”.
 - Trecho: “A função [`set`](#setstate) que permite atualizar o estado para

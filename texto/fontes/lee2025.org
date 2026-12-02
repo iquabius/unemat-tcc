@@ -173,7 +173,7 @@
   “whether they re-read component specifications for re-rendering”.
 - Lido em: =acervo/lee2025-react-trace.pdf=, p. 38 do PDF.
 - Conferido: 2026-11-08.
-* [[file:../modelos.org::põem o React entre as bibliotecas][modelos: põem o React entre as bibliotecas]], p. 289:2 (a atribuição não altera o estado)
+* [[file:../modelos.org::O Código \[\[ref:code:cronometro-react\]\] escreve][modelos: O Código do cronômetro em React escreve]], p. 289:2 (a atribuição não altera o estado)
 - Frase: “O tratador do clique não atribui o valor novo a uma variável,
   porque a atribuição não altera o estado (Lee; Ahn; Yi, 2025, p. 289:2)”.
 - Trecho: “developers cannot use JavaScript (JS) variables and direct

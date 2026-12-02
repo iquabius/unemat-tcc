@@ -1028,6 +1028,7 @@ trabalhos relacionados.
   altera, o componente inteiro se reexecuta [[cite:lee2025][p. 289:6 e 289:38]].
   Quanto às primitivas de atualização, o React usa /hooks/, e o Flapjax e as
   primeiras versões do Elm, /signals/ [[cite:lee2025][p. 289:24-289:25]].
+
   O Código [[ref:code:cronometro-react]] escreve em React o cronômetro do Código
   [[ref:code:cronometro-solid]]: o tempo decorrido é uma constante no corpo do
   componente.
