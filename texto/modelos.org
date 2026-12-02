@@ -655,6 +655,7 @@ trabalhos relacionados.
   A ordem é a inversa: o /fold/ dele combina a partir do último elemento, e o
   =reduce=, a partir do primeiro
   [[cites:&ecma2015 seção 22.1.3.18;&hudak1989 p. 383]].
+
   Para [[textcite:hughes1990][seção 3]], a composição =f .
   g= forma uma função que aplica =f= ao resultado de =g=, e a soma de uma matriz
   guardada como lista de listas se escreve =summatrix = sum .

@@ -22,7 +22,7 @@
   refs.bib cita.
 - Conferido: 2026-11-01; a versão de 1990, em 2026-11-28.
 
-* [[file:../modelos.org::Além do =map= e do =filter=, o /fold/][modelos: Além do map e do filter, o fold]], seção 3 (a composição e a summatrix)
+* [[file:../modelos.org::Para \[\[textcite:hughes1990\]\[seção 3\]\], a composição][modelos: Para Hughes (1990, seção 3), a composição]], seção 3 (a composição e a summatrix)
 - Frase: “Para Hughes (1990, seção 3), a composição =f . g= forma uma
   função que aplica =f= ao resultado de =g=, e a soma de uma matriz
   guardada como lista de listas se escreve =summatrix = sum . map sum=:
