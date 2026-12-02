@@ -1485,6 +1485,50 @@ class RotuloTrocadoNaLegenda(Latexdiff):
                 self.assertIn("Fora do apagado, o ??.", pdf)
 
 
+def pagina_que_sai_no_apagado(apagado):
+    """A legenda com um \\ref vai ao .lof por um \\write, que o TeX expande
+    quando a página sai. A régua da altura do texto passa do fim da
+    página, e o LaTeX só a solta no começo do parágrafo seguinte, que,
+    aberto pelo \\DIFdel, a solta dentro dele. A régua é o \\vrule
+    primitivo: o \\rule do LaTeX passa pelo \\@ifnextchar, que redefine o
+    \\reserved@a depois do do \\item."""
+    return documento(f"""\
+    \\begin{{figure}}[h]\\centering\\fbox{{um}}
+    \\caption{{Como a Figura~\\ref{{fig:um}}.}}\\label{{fig:um}}\\end{{figure}}
+
+    \\begin{{itemize}}
+    \\item \\vrule width 1pt height \\textheight\\relax
+
+    {apagado}O texto que fica.
+    \\item O item seguinte.
+    \\end{{itemize}}
+    """, "\\usepackage{hyperref}\n")
+
+
+class PaginaQueSaiNoTextoApagado(Latexdiff):
+    """A v0.13 contra a v0.12 parou o LuaLaTeX com "Use of \\@item doesn't
+    match its definition", na página que saiu no começo de um parágrafo
+    apagado, numa lista, com no .aux a entrada do .lof da legenda que
+    cita a figura da grade do núcleo (\\ref{fig:grade-do-nucleo}): no
+    \\write, o \\ref era o \\DIFrefapagado do \\DIFdel, que se expande e
+    chama o \\@ifstar, e o TeX expandia o \\reserved@a que estivesse
+    definido. Aqui, sem o conserto, o LuaLaTeX para no \\@item, como na
+    v0.13, e o pdflatex, no \\@undeclaredcolor do \\color do \\DIFdel
+    dele."""
+    CASO = (pagina_que_sai_no_apagado("Uma frase saiu. "),
+            pagina_que_sai_no_apagado(""))
+
+    def test_o_paragrafo_comeca_no_apagado(self):
+        self.assertIn("\n\\DIFdelbegin \\DIFdel{Uma frase saiu. }", self.tex)
+
+    def test_compila_nos_dois_motores(self):
+        for motor in ("lualatex", "pdflatex"):
+            with self.subTest(motor=motor):
+                self.compila(vezes=2, motor=motor)
+                aux = (self.dir / "latexdiff.aux").read_text(encoding="utf-8")
+                self.assertIn("Como a Figura~\\ref {fig:um}", aux)
+
+
 # O \pergunta e o pdfcomment como na classe do TCC (texto/latex/unemat-comp.cls).
 PERGUNTA = ("\\usepackage{hyperref}\n\\usepackage{glossaries}\n"
             "\\newglossaryentry{dc}{name={DC}, plural={DCs},\n"

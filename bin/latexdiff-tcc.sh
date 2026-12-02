@@ -377,10 +377,14 @@ done
     # um comando interno, que o do bin/anotar-latexdiff.py, de mesmo nome,
     # redefine, e o \DIFdel chamaria a si mesmo. O \ifx guarda o \ref de
     # antes só no \DIFdel de fora, para o aninhado não ligar o \ref a ele
-    # mesmo.
+    # mesmo. O \DIFrefapagado também é \protected: a página que sai no
+    # começo de um parágrafo aberto pelo \DIFdel sai dentro do grupo
+    # dele, e o \write da legenda com um \ref, que o TeX expande na
+    # saída da página, chamaria o \@ifstar, que não executa ali: na v0.13
+    # contra a v0.12, o TeX parava no \@item da lista em volta.
     print "%DIF REFERENCIA APAGADA (bin/latexdiff-tcc.sh)"
     print "\\makeatletter"
-    print "\\providecommand*{\\DIFrefapagado}{\\@ifstar{\\DIFref@apagado*}{\\DIFref@apagado{}}}"
+    print "\\protected\\def\\DIFrefapagado{\\@ifstar{\\DIFref@apagado*}{\\DIFref@apagado{}}}"
     print "\\providecommand*{\\DIFref@apagado}[2]{%"
     print "  \\@ifundefined{r@#2}{\\texttt{\\detokenize{#2}}}{\\DIFref@ativo#1{#2}}}"
     print "\\let\\DIFdel@semref\\DIFdel"
