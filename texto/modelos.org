@@ -556,9 +556,9 @@ trabalhos relacionados.
   a [[gls:pf]] em C com ponteiros de função, que eles julgam fraca, torna ainda
   mais difícil entender o que são [[glspl:paradigma]]
   [[cite:krishnamurthi2019][p. 382]].
-  As linguagens não se organizam em taxonomias hierárquicas, porque as mais
-  usadas misturam conceitos de vários [[glspl:paradigma]]
-  [[cite:krishnamurthi2019][p. 381]].
+  As linguagens não se organizam em taxonomias hierárquicas, como as plantas e
+  os animais: cruzam livremente as fronteiras, e as mais usadas misturam
+  conceitos de vários [[glspl:paradigma]] [[cite:krishnamurthi2019][p. 381]].
   Para [[textcite:michaelson2020][p. 4:17]], a noção de [[glspl:paradigma]]
   distintos, em vez de tradições permeáveis, parece hoje anacrônica nos
   currículos de Ciência da Computação.

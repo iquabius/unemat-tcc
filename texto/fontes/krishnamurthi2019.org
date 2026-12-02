@@ -61,15 +61,18 @@
 - Conferido: 2026-11-15; de novo em 2026-12-01 e em 2026-12-02.
 * [[file:../modelos.org::A própria noção de \[\[gls:paradigma\]\] é contestada][modelos: A própria noção de paradigma é contestada]], p. 381 (taxonomia e reatividade)
 - Frase: “As linguagens não se organizam em taxonomias hierárquicas,
-  porque as mais usadas misturam conceitos de vários paradigmas
-  (Krishnamurthi; Fisler, 2019, p. 381). Ser imperativo também não impede ser reativo: a
+  como as plantas e os animais: cruzam livremente as fronteiras, e as
+  mais usadas misturam conceitos de vários paradigmas (Krishnamurthi;
+  Fisler, 2019, p. 381). Ser imperativo também não impede ser reativo: a
   reatividade diz como o programa se comporta quando um valor se altera,
   e não como ele se organiza (Krishnamurthi; Fisler, 2019, p. 381).”
 - Trecho: “being imperative does not preclude being reactive [...] while
   OO and FP are statements about program organization, reactivity is a
   statement about program behavior on update.”; “Languages do not organize
-  into hierarchical taxonomies the way plants and animals do [...] modern
-  mainstream languages are usually a mélange of many of these bins.”
+  into hierarchical taxonomies the way plants and animals do; they are
+  artificial entities that can freely be bred across supposed boundaries.
+  [...] and indeed modern mainstream languages are usually a mélange of
+  many of these bins.”
   (seção 13.4, “Beyond Paradigms”, p. 381)
 - Lido em: =acervo/krishnamurthi2019-paradigms.publicada.pdf=, p. 5 do
   PDF, a versão publicada; antes, na p. 7 da versão dos autores
@@ -79,9 +82,11 @@
   parágrafo de Van Roy. Até 2026-11-28, “em taxonomias”, sem o
   “hierarchical” da fonte: a frase negava toda taxonomia, e a seção usa a
   de Van Roy (2009, p. 13), que ele organiza “in a graph”, e não numa
-  hierarquia.
+  hierarquia. Até 2026-12-02, “porque as mais usadas misturam”, que dava
+  a mistura como causa; na fonte, a causa é o cruzamento livre das
+  fronteiras, e a mistura vem como confirmação (“and indeed”).
 - Conferido: 2026-11-01; a página do livro, em 2026-11-09; o
-  “hierárquicas”, em 2026-11-28.
+  “hierárquicas”, em 2026-11-28; a causa, em 2026-12-02.
 
 * [[file:../modelos.org::Nem todo evento vem do usuário][modelos: Nem todo evento vem do usuário]], p. 382 (eventos que não vêm do usuário)
 - Frase: “Nem todo evento vem do usuário: a chegada de um pacote da rede e
