@@ -376,8 +376,8 @@
   o [[gls:modelo-prog]] muda, e não promete uma causa só, porque muda juntos a
   [[gls:montagem]] e o [[gls:modelo-compon]].
   A /forma de controle/ é uma forma escrita que a documentação da
-  [[gls:tecnologia]] não mostra, escolhida para que o passo seguinte mude uma
-  coisa só.
+  [[gls:tecnologia]] não mostra, escolhida para que os passos que chegam a ela e
+  saem dela mudem uma coisa só.
   São três: o /reducer/ do Solid que alimenta um /store/ sem o =reconcile=, o
   mesmo /reducer/ no =scan=, no React e no Solid, e os derivados no corpo do
   componente, no React com RxJS.
