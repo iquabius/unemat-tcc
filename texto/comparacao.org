@@ -736,7 +736,8 @@
   ref:sec:dimensoes, e não um subconjunto escolhido antes, porque a escolha
   prévia pode atrapalhar, e o conjunto inteiro pode trazer resultados
   inesperados e úteis [[cite:blackwell2001][p. 332]].
-  Para a análise, o trabalho as agrupa pelo que descrevem.
+
+  Para a análise, o trabalho agrupa as [[glspl:dc]] pelo que descrevem.
   Oito tratam da [[gls:notacao]]: /nível de abstração/, /proximidade de
   descrição/, /consistência/, /prolixidade/, /operações mentais difíceis/,
   /dependências ocultas/, /expressividade de papel/ e /notação secundária/.
