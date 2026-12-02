@@ -1,7 +1,7 @@
 #+title: roast1996: Roast e Siddiqi (1996), Formally Assessing Software Modifiability
 #+startup: overview
 
-* [[file:../comparacao.org::O delineamento compara categorias][comparacao: O delineamento compara categorias]], p. 7
+* [[file:../comparacao.org::Atribuir as diferenças aos passos][comparacao: Atribuir as diferenças aos passos]], p. 7
 - Frase: “Na viscosidade, a menor saída que se achou não prova ser a menor
   possível, e outro desenho do programa daria outra conta (ROAST; SIDDIQI,
   1996, p. 7).”

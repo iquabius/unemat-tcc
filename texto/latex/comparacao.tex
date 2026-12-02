@@ -995,6 +995,7 @@ O \texttt{zipWith}, que combina duas ocorrências de eventos numa só, pode exig
 ambas derivem, direta ou indiretamente, da mesma ocorrência de um evento de
 entrada ou esperar, sem bloquear, até que haja ao menos uma ocorrência de cada
 evento \cite[p. 6]{mogk}.
+
 Os passos também isolam pouco: o do Web Component ao Lit muda também a
 \gls{montagem} das partes repetidas.
 Ali o contraste entre os dois passos não separa as mudanças, porque o React
@@ -1004,6 +1005,7 @@ Na Planilha, a cópia do estado vai à \gls{propagacao}, embora o sinal fique
 no código que altera o estado, o lugar da \gls{orquestracao}.
 As formas de controle pagam o isolamento com realismo: nelas, o código não
 segue a forma que a documentação da \gls{tecnologia} mostra.
+
 Atribuir as diferenças aos passos supõe que os efeitos deles se somam.
 O quadrado do React e do Solid nas três \glspl{orquestracao}, na terceira
 \gls{rodada}, só verifica, no Login e no Placar ao Vivo, se a diferença
