@@ -487,8 +487,8 @@
   e 82); Kiss continua com a recomendação.
 - Conferido: 2026-10-15.
 * [[file:../comparacao.org::Cada uma das 14 \[\[glspl:dc\]\] vem abaixo][comparacao: Cada uma das 14 DCs vem abaixo]], p. 12-14
-- Frase: “Cada uma traz também um exemplo da web, escolhido por este
-  trabalho, como Kiss (2014, p. 12-14) faz com as dele.”
+- Frase: “Cada uma traz também um exemplo, escolhido por este trabalho,
+  como Kiss (2014, p. 12-14) faz com as dele.”
 - Trecho: “For each dimension we chose we give a short explanation as
   well as one or two brief examples of its meaning” (p. 12); as
   explicações e os exemplos das seis dimensões dele vão até a p. 14.
@@ -497,8 +497,25 @@
 - Observação: até 2026-11-01, a seção "Dimensões de avaliação" citava a
   p. 12 pelo “established criteria” e trazia seis dimensões traduzidas
   dele; a 3.1.6 define as 14 pela fonte primária e toma de Kiss só a
-  forma, a definição com um exemplo.
-- Conferido: 2026-11-01.
+  forma, a definição com um exemplo. Até 2026-12-01, a frase dizia “um
+  exemplo da web”: vários dos 14 exemplos servem à programação em geral
+  (a função, a função de seta, os callbacks aninhados, a indentação,
+  renomear uma propriedade, o estado dentro de uma biblioteca e comentar
+  um trecho), e o da função é o de Kiss (p. 13), que ganhou a citação na
+  entrada abaixo.
+- Conferido: 2026-12-01.
+* [[file:../comparacao.org::Nível de abstração: :: os tipos][comparacao: a lista das DCs]], p. 13 (a função, no nível de abstração)
+- Frase: “Uma função dá nome a um cálculo que se repete, e quem a chama
+  não precisa saber como ele se faz (Kiss, 2014, p. 13).”
+- Trecho: “Another example is a function. A function has a name and,
+  optionally, parameters as well as a body that returns a value following
+  certain computational steps. A client can simply refer to a function by
+  its name without knowing its implementation details.” (p. 13)
+- Lido em: =acervo/kiss2014-oo-fp-gui.pdf=, p. 19 do PDF (p. 13).
+- Observação: o exemplo é o de Kiss, na explicação do nível de
+  abstração; até 2026-12-01, a frase não o citava, e a seção o dava como
+  escolhido por este trabalho.
+- Conferido: 2026-12-01.
 
 * [[file:../comparacao.org::Contador: :: @@latex:\leavevmode@@ - a lista de contadores][comparacao: a lista das mudanças da segunda rodada]] (a referência circular), p. 54
 - Frase: “a referência circular, que a Planilha acusa sem avaliar o

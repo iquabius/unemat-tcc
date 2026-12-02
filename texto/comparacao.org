@@ -1044,7 +1044,7 @@
   Cada uma das 14 [[glspl:dc]] vem abaixo com a definição curta e a explicação
   de [[textcite:blackwell2003][p. 115-118]], na ordem do agrupamento de “A
   avaliação”, com a página de cada uma.
-  Cada uma traz também um exemplo da web, escolhido por este trabalho, como
+  Cada uma traz também um exemplo, escolhido por este trabalho, como
   [[textcite:kiss2014][p. 12-14]] faz com as dele.
   Os exemplos ilustram a dimensão e não antecipam a [[gls:posicao]] de nenhuma
   das [[glspl:tecnologia]] comparadas.
@@ -1054,7 +1054,7 @@
     Uma [[gls:abstracao]] muda a [[gls:notacao]] de base, e o sistema que
     permite muitas é potencialmente difícil de aprender (p. 116-117).
     Uma função dá nome a um cálculo que se repete, e quem a chama não precisa
-    saber como ele se faz.
+    saber como ele se faz [[cite:kiss2014][p. 13]].
   - Proximidade de descrição: :: o quanto a representação se aproxima do
     domínio, ou o quanto a [[gls:notacao]] se relaciona com o resultado que ela
     descreve (p. 117).
