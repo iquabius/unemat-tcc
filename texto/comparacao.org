@@ -308,8 +308,8 @@
   O passo do React ao Solid muda a [[gls:propagacao]], de re-renderização a
   granular.
 
-  O nome de cada modo diz como a alteração do estado chega à tela, e não como a
-  tela se monta.
+  O nome de cada modo da [[gls:propagacao]] diz como a alteração do estado chega
+  à tela, e não como a tela se monta.
   Nas implementações deste trabalho, o esqueleto da tela do Web Component fica
   em [[gls:html]] num texto, com as partes que o estado mostra e esconde já
   nele, marcadas com =hidden=, e só as partes repetidas se montam elemento a
