@@ -2,8 +2,8 @@
 #+startup: overview
 
 * [[file:../modelos.org::Nas linguagens imperativas, o estado é][modelos: Nas linguagens imperativas, o estado é]], p. 43 (o carrinho e a fatura)
-- Frase: “Numa loja, o código do carrinho que trata o produto novo é também
-  o que manda a fatura atualizar os próprios dados (Medeiros, 2016, p. 43).”
+- Frase: “Numa loja, o código do carrinho que trata o produto novo costuma
+  ser também o que manda a fatura atualizar os próprios dados (Medeiros, 2016, p. 43).”
 - Trecho: “Code in the Cart that handles the addition of a new product is
   typically responsible for triggering the Invoice to update its invoicing
   data” (p. 43).
@@ -12,5 +12,9 @@
   acadêmica; ilustra a afirmação de Bainomugisha et al. (2013), que a
   sustenta. Medeiros chama esse padrão de passivo e o oposto, em que a
   fatura escuta o evento do carrinho, de reativo; o texto não usa a
-  palavra, que pede fonte revisada.
-- Conferido: 2026-11-02.
+  palavra, que pede fonte revisada. Até 2026-12-02, a frase dizia “é
+  também o que manda”, sem dizer que é o típico; na fonte, se a seta
+  entre os dois se define no carrinho ou na fatura “is up to the
+  programmer to decide”, e o carrinho que manda a fatura atualizar é o
+  “typically” do estilo passivo.
+- Conferido: 2026-12-02.

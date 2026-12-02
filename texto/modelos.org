@@ -255,8 +255,8 @@ trabalhos relacionados.
   escreve na tela no /callback/ do relógio, e o /callback/ do botão que zera o
   tempo altera =elapsedTime= sem escrever a atualização da tela
   [[cite:meyerovich2009][p. 2-3]].
-  Numa loja, o código do carrinho que trata o produto novo é também o que manda
-  a fatura atualizar os próprios dados [[cite:medeiros2016][p. 43]].
+  Numa loja, o código do carrinho que trata o produto novo costuma ser também o
+  que manda a fatura atualizar os próprios dados [[cite:medeiros2016][p. 43]].
   Na literatura da [[gls:pr]], o mesmo nome do aninhamento, /callback hell/,
   designa esse problema de coordenar o estado entre os /callbacks/
   [[cites:&bainomugisha2013 p. 52:2;&edwards2009 p. 926]].
