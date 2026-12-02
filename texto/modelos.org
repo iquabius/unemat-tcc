@@ -1475,8 +1475,8 @@ trabalhos relacionados.
   operador [[cite:banken2018][p. 753]]: o =switchMap= cancela a busca de =fl=
   quando chega =flu=, e, sem ele, a resposta de =fl= chegaria depois e ficaria
   na tela.
-  O =map= e o =distinctUntilChanged= do Código ficam fora do desenho, porque não
-  mudam o tempo.
+  O =map= fica fora do desenho, porque não muda o tempo, e o
+  =distinctUntilChanged=, porque nenhum termo do desenho se repete.
 
   #+CAPTION: Um filtro de times com a espera depois da última tecla e o cancelamento da busca anterior, em RxJS.
   #+NAME: code:filtro-combinacao

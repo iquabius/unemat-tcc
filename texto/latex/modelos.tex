@@ -1793,8 +1793,8 @@ com uma linha do tempo por fluxo e os eventos que entram e saem de cada
 operador \cite[p. 753]{banken2018}: o \texttt{switchMap} cancela a busca de \texttt{fl}
 quando chega \texttt{flu}, e, sem ele, a resposta de \texttt{fl} chegaria depois e ficaria
 na tela.
-O \texttt{map} e o \texttt{distinctUntilChanged} do Código ficam fora do desenho, porque não
-mudam o tempo.
+O \texttt{map} fica fora do desenho, porque não muda o tempo, e o
+\texttt{distinctUntilChanged}, porque nenhum termo do desenho se repete.
 
 \begin{listing}[htbp]
 \caption{\label{code:filtro-combinacao}Um filtro de times com a espera depois da última tecla e o cancelamento da busca anterior, em RxJS.}
