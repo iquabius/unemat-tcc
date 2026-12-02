@@ -4,7 +4,7 @@ Trabalho de conclusão que compara modelos de programação de interfaces
 gráficas, do imperativo ao declarativo, pelas Dimensões Cognitivas de
 Notações, aplicadas à notação com que cada tecnologia os escreve, com as
 mesmas interfaces implementadas no Web Component, no Lit, no React e no
-Solid, em três rodadas. Texto em
+Solid, em duas rodadas. Texto em
 `texto/`, código em `interfaces-graficas/`, decisões em `docs/adr/`,
 definições e fontes dos termos em `docs/paradigma-modelo-e-notacao.md`.
 
@@ -110,7 +110,7 @@ _Avoid_: "a interface" para o domínio (fica no plural ou com "gráfica":
 eletrônica em geral, "o modelo da planilha eletrônica", decisão do
 autor em 24/10/2026); tarefa (o termo do 7GUIs e de Sim et al., 2003, até 14/10/2026:
 colide com a tarefa do bd e com a *task* das DCs, o que se faz com a
-notação, que no trabalho seria cada mudança da segunda rodada, Blackwell
+notação, que no trabalho seria cada mudança, Blackwell
 e Green, 2003, p. 107);
 Circle Drawer (o nome do 7GUIs, usado até 31/10/2026; o nome traduzido,
 como os das outras interfaces, por decisão do autor);
@@ -199,14 +199,12 @@ componente, ADR 0021)
 **Exigência de coordenação**:
 O que uma interface exige do modelo de programação, em dois eixos, a
 combinação de fluxos de eventos e o gerenciamento de estado: estado derivado (também
-por um grafo que o usuário escreve e, na segunda rodada, nos dois
-sentidos), assincronia, ciclo de vida de requisições, relógios, conexões e
-envios, lista derivada (com a montagem dos itens na tela), estado
-compartilhado, histórico e, na segunda rodada, o arraste, um gesto feito de
-vários eventos do ponteiro (ADR 0002). É a perspectiva da programação,
-enquanto o que a interface deve fazer é o requisito, e cada interface
-tem uma proporção própria dos dois eixos, como a aplicação real que ela
-reproduz.
+por um grafo que o usuário escreve), assincronia, ciclo de vida de
+requisições, relógios, conexões e envios, lista derivada (com a montagem
+dos itens na tela), estado compartilhado e histórico (ADR 0002). É a
+perspectiva da programação, enquanto o que a interface deve fazer é o
+requisito, e cada interface tem uma proporção própria dos dois eixos,
+como a aplicação real que ela reproduz.
 _Avoid_: problema de coordenação (até 14/10/2026: "problema" fica para o
 de usabilidade e o de pesquisa); requisito de coordenação (confunde-se com
 o requisito de combinação de fluxos de eventos); padrão de interface; tratamento de eventos
@@ -251,21 +249,23 @@ _Avoid_: gestão de estado; gerência de estado; propagação (é o eixo do
 modelo de programação)
 
 **Rodada**:
-Uma das três etapas da avaliação, chamadas pelo ordinal (a primeira, a
-segunda e a terceira rodada): a primeira começa a responder à pergunta
-de pesquisa, a QP1, pela propagação, e a segunda e a terceira
-respondem, nessa ordem, às subperguntas QP1.1 e QP1.2 (ADRs 0014 e
-0029). A primeira constrói as
-cinco interfaces no núcleo e compara a propagação; a segunda muda o
-comportamento, com funcionalidades e requisitos de combinação de fluxos de
-eventos acrescentados a cada interface; a terceira refatora o Login e o Placar
-ao Vivo na versão anterior à mudança comparada, a última da
-segunda, um modo por passo, até o declarativo nos dois eixos, e cada
-coluna nova faz a mudança comparada na notação dela (ADRs 0029 e 0050).
+Uma das duas etapas da avaliação, chamadas pelo ordinal (a primeira e a
+segunda rodada): a primeira começa a responder à pergunta de pesquisa,
+a QP1, pela propagação, e a segunda responde à subpergunta QP1.1 (ADRs
+0014 e 0029). A primeira constrói as cinco interfaces no núcleo e
+compara a propagação; a segunda refatora o código da primeira no Login e
+no Placar ao Vivo, sem mudar o comportamento, um modo por passo, até o
+declarativo nos dois eixos, e cada coluna nova faz a mudança comparada
+na notação dela (ADRs 0029 e 0050).
 _Avoid_: o rótulo da pergunta para a rodada, em qualquer lugar (os
 rótulos ficam para as perguntas, e o ordinal, para as rodadas);
-vertente (até 30/10/2026, a refatoração da terceira rodada para
-a biblioteca do ecossistema, que foi aos trabalhos futuros); fase (é do
+segunda rodada para a do código que cresce e terceira para a da
+refatoração (a numeração de 10/11/2026 a 02/12/2026, quando a rodada do
+código que cresce, que foi aos trabalhos futuros, ficava entre as duas;
+ADR 0029);
+vertente (até 30/10/2026, a refatoração da terceira rodada, a segunda
+de agora, para a biblioteca do ecossistema, que foi aos trabalhos
+futuros); fase (é do
 roteiro); iteração (é do *snowballing*); rodada para
 a passada da revisão do texto ou o ciclo de busca da revisão
 bibliográfica (até 26/10/2026, "rodada de corte", "rodada sobre o diff" e
@@ -443,18 +443,19 @@ exigência de coordenação, que se chamou orquestração de eventos até
 30/10/2026 e combinação de eventos até 12/11/2026)
 
 **Funcionalidade**:
-O que a segunda rodada acrescenta a uma interface e muda o que o
-usuário percebe ou pode fazer, por qualquer sentido ou tecnologia
-assistiva: a lista de contadores do Contador, mas também o foco que se move
-ou a mensagem anunciada ao leitor de tela (requisito de acessibilidade,
-com o critério da WCAG).
+O que se acrescenta a uma interface e muda o que o usuário percebe ou
+pode fazer, por qualquer sentido ou tecnologia assistiva: a quarentena
+do Login, mas também o foco que se move ou a mensagem anunciada ao
+leitor de tela (requisito de acessibilidade, com o critério da WCAG).
+Com o requisito de combinação de fluxos de eventos, é o que o código
+que cresce acrescenta, nos trabalhos futuros (ADR 0029).
 _Avoid_: *feature*; recurso; "o que o usuário vê" (exclui quem não vê a
 tela); requisito não funcional para a acessibilidade
 
 **Requisito de combinação de fluxos de eventos**:
-O que a segunda rodada acrescenta a uma interface e deixa as cenas
-iguais, mudando como se combinam fluxos de eventos de várias fontes, como a
-espera de 300 ms do filtro dos jogos no Placar ao Vivo.
+O que se acrescenta a uma interface e deixa as cenas iguais, mudando
+como se combinam fluxos de eventos de várias fontes, como a espera de
+300 ms do filtro dos jogos no Placar ao Vivo.
 _Avoid_: requisito de orquestração (o nome até 30/10/2026: a orquestração
 é o modo de escrever, e o requisito é o que a interface pede); requisito
 de combinação de eventos (o nome até 12/11/2026, com o do eixo);
@@ -544,7 +545,7 @@ tabela-síntese ou a classificação do método)
 **Biblioteca**:
 Código reutilizável que a aplicação chama, sem lhe ceder o controle
 (Fayad e Schmidt, 1997): o React, como a documentação dele se chama, e
-o RxJS da terceira rodada. A definição falha quando a biblioteca
+o RxJS da segunda rodada. A definição falha quando a biblioteca
 recebe funções da aplicação: o React chama os componentes.
 _Avoid_: biblioteca para o que se compara (modelo de programação) ou como
 nome genérico das tecnologias
@@ -562,28 +563,29 @@ o Compose se apresenta assim.
 _Avoid_: *toolkit* como sinônimo de biblioteca; kit de ferramentas
 
 **Implementação**:
-Uma interface numa tecnologia: na primeira e na segunda rodada, as cinco
-interfaces em cada tecnologia do núcleo; na terceira, o Login e o Placar
-ao Vivo refatorados para outra célula do modelo de programação
-(ADRs 0013 e 0029).
-_Avoid_: versão (é o nó do grafo, com um conjunto de mudanças), exemplo;
+Uma interface numa tecnologia: na primeira rodada, as cinco interfaces
+em cada tecnologia do núcleo; na segunda, o Login e o Placar ao Vivo
+refatorados para outra célula do modelo de programação (ADRs 0013 e
+0029).
+_Avoid_: versão (é o nó do grafo, com ou sem a mudança comparada), exemplo;
 solução (pede "problema" para a interface)
 
 **Versão**:
-Uma interface numa coluna, com um conjunto das mudanças da segunda
-rodada: um nó do grafo das versões da interface, nomeado pela coluna e
-por esse conjunto, como "o React em {reconexão, bolão}" (decisões do
-autor em 08/11/2026). Cada versão é uma pasta, com o teste dela, e cada
+Uma interface numa coluna, sem a mudança comparada ou com ela: um nó do
+grafo das versões da interface, nomeado pela coluna e pelas mudanças
+que tem, como "o React em {quarentena}" (decisões do autor em
+08/11/2026). Cada versão é uma pasta, com o teste dela, e cada
 comparação sai do `git diff --no-index` entre duas versões (ADR 0050).
-_Avoid_: número de versão (v1.0, v2.1: a versão em {filtro}, feita
-sobre o código da primeira rodada, fica fora da linha, e o corte
-desloca os números); implementação para cada nó (a implementação é a
+_Avoid_: número de versão (v1.0, v2.1: de 08/11/2026 a 02/12/2026, a
+versão em {filtro} feita sobre o código da primeira rodada ficava fora
+da linha das versões do código que cresce, e o corte deslocava os
+números); implementação para cada nó (a implementação é a
 interface numa tecnologia ou numa coluna nova, e as versões são os nós
 dela no grafo); commit ou ramo por versão (ADR 0050)
 
 **Núcleo**:
-As tecnologias que a análise lê nas três rodadas, o Web Component, o
-Lit, o React e o Solid, com os passos da terceira rodada, em que cada
+As tecnologias que a análise lê, o Web Component, o Lit, o React e o
+Solid na primeira rodada, com os passos da segunda, em que cada
 passo muda no máximo um modo de um eixo do modelo de programação (ADR
 0013). As implementações do núcleo, em
 `interfaces-graficas/<interface>/nucleo/`, são as que a análise pelas
@@ -646,7 +648,7 @@ Uma regra da especificação, que a interface deve cumprir, com um ou mais
 cenários. É o que se decide ao desenhar a interface, como na engenharia de
 software; o que ela pede ao modelo de programação é a exigência de
 coordenação.
-_Avoid_: requisito sozinho para o que a segunda rodada acrescenta (funcionalidade ou
+_Avoid_: requisito sozinho para o que se acrescenta a uma interface (funcionalidade ou
 requisito de combinação de fluxos de eventos); restrição, que só o 7GUIs usa
 
 **Cenário**:
@@ -664,20 +666,21 @@ cumpri-lo; é o termo da engenharia de software em português para
 viscosidade, "resistência à mudança" (`docs/paradigma-modelo-e-notacao.md`,
 seção "Mudança, alteração e modificação"; `docs/duas-comparacoes.md`,
 cuidados "Mudança" e "A refatoração como mudança").
-Os casos têm nome: a mudança entre rodadas, cada funcionalidade e
-requisito de combinação de fluxos de eventos da segunda rodada; a mudança dentro de
-uma rodada, que edita a especificação direto; a mudança no OpenSpec
-(*change*), que se propõe e se arquiva, a entre rodadas e a especificação
-de uma interface nova (ADR 0030); a refatoração, em que o comportamento
-fica igual; e a mudança comparada, a última da segunda rodada no Login
-e no Placar ao Vivo (a quarentena e o filtro dos jogos),
-feita também sobre o código da primeira rodada e em cada coluna nova da
-terceira, em que a viscosidade se lê (ADR 0050; o nome, decisão do autor
-em 09/11/2026).
+Os casos têm nome: a mudança dentro de uma rodada, que edita a
+especificação direto; a mudança no OpenSpec (*change*), que se propõe e
+se arquiva, a comparada e a especificação de uma interface nova (ADR
+0030); a refatoração, em que o comportamento fica igual; e a mudança
+comparada, a quarentena no Login e o filtro dos jogos no Placar ao
+Vivo, feita sobre o código da primeira rodada no Web Component, no
+React e no Solid e em cada coluna nova da segunda, em que a viscosidade
+se lê (ADR 0050; o nome, decisão do autor em 09/11/2026). A mudança
+entre rodadas, cada funcionalidade e requisito de combinação de fluxos
+de eventos acrescentados ao código que cresce, saiu com a rodada dele
+em 02/12/2026 e vai aos trabalhos futuros (ADR 0029).
 _Avoid_: alteração (é a do estado; o Git, o VS Code e o GitHub em
 português chamam assim o que entra num commit, e o trabalho diz commit);
 modificação (a atividade das DCs); acréscimo (não cobre a refatoração da
-terceira rodada); proposta para a mudança inteira (a proposta é o
+segunda rodada); proposta para a mudança inteira (a proposta é o
 documento do porquê); versão (é o nó do grafo, e a mudança, a aresta);
 mudança para o que se escreve numa tecnologia (é a versão nova dela); mudança para o que acontece com a
 diferença entre rodadas. O estranho não é o substantivo, e sim o que o cerca: "onze mudanças,
@@ -758,20 +761,19 @@ Onde um modelo de programação fica numa DC, pela notação de cada
 tecnologia, com as interfaces de onde vem cada evidência: o que a avaliação diz
 dele na dimensão, "how it lies on each dimension" (Blackwell e Green,
 2003), a célula da tabela-síntese, salvo a que leva a marca "dividida",
-quando duas interfaces apontam em sentidos opostos (ADR 0017). Da
-primeira rodada para a segunda, a posição sobe, desce ou fica igual, e a
-diferença entre os modelos na DC fica mantida, ampliada, reduzida,
-anulada, invertida ou surgida; na terceira, a posição se compara com a
-da coluna de que o passo parte, e a diferença, entre os lados do quadrado
-com a mesma orquestração (ADR 0017).
+quando duas interfaces apontam em sentidos opostos (ADR 0017). Na
+segunda rodada, a posição se compara com a da coluna de que o passo
+parte e sobe, desce ou fica igual, e a diferença entre os modelos na DC,
+entre os lados do quadrado com a mesma orquestração, fica mantida,
+ampliada, reduzida, anulada, invertida ou surgida (ADR 0017).
 _Avoid_: melhorar e piorar para subir e descer (nenhuma dimensão é boa ou
 má em si); conclusão (o termo até 14/10/2026; fica para o uso comum e para o
 capítulo); veredito e juízo (dizem qual é melhor); aumenta e diminui para
 a posição (rótulos até 14/10/2026); resultado (nome do capítulo 4);
 interação para o que acontece com a diferença entre rodadas (termo da
 estatística, que o trabalho não testa); mudança entre rodadas para o que
-acontece com a diferença (a mudança entre rodadas é cada funcionalidade e
-requisito da segunda rodada, verbete Mudança)
+acontece com a diferença (a mudança é o objetivo que o código cumpre, e
+a entre rodadas saiu com o código que cresce, verbete Mudança)
 
 **Perfil**:
 O conjunto das posições de um modelo de programação nas 14 DCs, a coluna
