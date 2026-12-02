@@ -45,7 +45,7 @@
   da CACM, que diz o efeito na tela.
 - Conferido: 2026-11-14.
 
-* [[file:../modelos.org::No Código \[\[ref:code:filtro-combinacao\]\], a busca de][modelos: No Código N, a busca de]], p. 753 (o diagrama de bolinhas)
+* [[file:../modelos.org::A Figura \[\[ref:fig:filtro-bolinhas\]\] mostra][modelos: A Figura N mostra o filtro]], p. 753 (o diagrama de bolinhas)
 - Frase: “A Figura N mostra o filtro num diagrama de bolinhas, com uma
   linha do tempo por fluxo e os eventos que entram e saem de cada
   operador (Banken; Meijer; Gousios, 2018, p. 753) [...]”; a linha da

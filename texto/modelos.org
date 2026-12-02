@@ -1483,6 +1483,7 @@ trabalhos relacionados.
   resposta da anterior não chega à tela.
   O código não guarda em variável o temporizador da espera nem a busca em
   andamento: os dois ficam dentro dos operadores.
+
   A Figura [[ref:fig:filtro-bolinhas]] mostra o filtro num diagrama de bolinhas,
   com uma linha do tempo por fluxo e os eventos que entram e saem de cada
   operador [[cite:banken2018][p. 753]]: o =switchMap= cancela a busca de =fl=
