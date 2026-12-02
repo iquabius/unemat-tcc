@@ -1,7 +1,7 @@
 #+title: kambona2013: Kambona, Gonzalez Boix e De Meuter (2013), An Evaluation of Reactive Programming and Promises for Structuring Collaborative Web Applications
 #+startup: overview
 
-* [[file:../modelos.org::O JavaScript ganhou alternativas ao][modelos: O JavaScript ganhou alternativas ao callback]] (o Chained Promises Hell)
+* [[file:../modelos.org::Quando o programador aninha os][modelos: Quando o programador aninha os callbacks]] (o Chained Promises Hell)
 - Frase: “Num editor de desenho colaborativo, os /callbacks/ de resolução e
   de rejeição continuaram aninhados sempre que uma /promise/ dependia do
   resultado das anteriores na cadeia, e essa dependência pode levar de

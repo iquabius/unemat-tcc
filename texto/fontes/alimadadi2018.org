@@ -1,7 +1,7 @@
 #+title: alimadadi2018: Alimadadi et al. (2018), Finding Broken Promises in Asynchronous JavaScript Programs
 #+startup: overview
 
-* [[file:../modelos.org::O JavaScript ganhou alternativas ao][modelos: O JavaScript ganhou alternativas ao callback]], p. 162:1
+* [[file:../modelos.org::Mesmo onde a estrutura se achata][modelos: Mesmo onde a estrutura se achata]], p. 162:1
 - Frase: “Mesmo onde a estrutura se achata, o código não fica fácil de
   entender: as /promises/ têm semântica complexa, e o fluxo de controle e
   de dados do código que as usa dificulta a compreensão e pode levar

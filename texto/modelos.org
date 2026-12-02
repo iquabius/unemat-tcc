@@ -206,6 +206,7 @@ trabalhos relacionados.
   Numa implementação em JavaScript que guarda o estado da aplicação em variáveis
   globais, o /async/ e o /await/ não ajudam a coordenar esse estado
   [[cite:berry2020][p. 535 e 538]].
+
   Quando o programador aninha os /callbacks/ para encadear operações
   assíncronas, um dentro do outro, o código fica difícil de entender e às vezes
   se chama de /callback hell/, como no Código [[ref:code:callbacks-aninhados]]
@@ -222,6 +223,7 @@ trabalhos relacionados.
   e as imagens de cada capítulo: com /promises/, ele fica menos complexo que com
   /callbacks/, mas ainda tem vários =then= aninhados ou em sequência, e mesmo
   com o =Promise.all= continua recuado e aninhado [[cite:leger2021][p. 961]].
+
   Mesmo onde a estrutura se achata, o código não fica fácil de entender: as
   /promises/ têm semântica complexa, e o fluxo de controle e de dados do código
   que as usa dificulta a compreensão e pode levar facilmente a erros

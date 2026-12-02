@@ -11,7 +11,7 @@
 - Observação: até 2026-11-02, “as /promises/, que encadeiam”; o sujeito
   passou ao da fonte, o programador, que escreve o encadeamento.
 - Conferido: 2026-10-07; de novo em 2026-11-02.
-* [[file:../modelos.org::O JavaScript ganhou alternativas ao][modelos: O JavaScript ganhou alternativas ao callback]], p. 86:4 (o callback hell)
+* [[file:../modelos.org::Quando o programador aninha os][modelos: Quando o programador aninha os callbacks]], p. 86:4 (o callback hell)
 - Frase: “Quando o programador aninha os /callbacks/ para encadear
   operações assíncronas, um dentro do outro, o código fica difícil de
   entender e às vezes se chama de /callback hell/ [...] (Grolaux; Nguyen;

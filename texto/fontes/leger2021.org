@@ -1,7 +1,7 @@
 #+title: leger2021: Leger, Fukuda e Figueroa (2021), Continuations and Aspects to Tame Callback Hell on the Web
 #+startup: overview
 
-* [[file:../modelos.org::O JavaScript ganhou alternativas ao][modelos: O JavaScript ganhou alternativas ao callback]], p. 961 (o tratador do livro)
+* [[file:../modelos.org::Quando o programador aninha os][modelos: Quando o programador aninha os callbacks]], p. 961 (o tratador do livro)
 - Frase: “É o caso do tratador de um botão que baixa um livro, depois os
   capítulos dele e as imagens de cada capítulo: com /promises/, ele fica
   menos complexo que com /callbacks/, mas ainda tem vários =then=
