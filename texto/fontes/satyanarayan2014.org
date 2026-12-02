@@ -61,9 +61,9 @@
   (p. 675-677).
 - Conferido: 2026-11-09.
 * [[file:../modelos.org::avaliaram com usuários duas][modelos: avaliaram com usuários duas]], p. 677 (o resultado)
-- Frase: “Os signals escondem quais eventos disparam cada mudança da
-  tela, uma dependência oculta, e o ambiente de execução do Vega dificulta
-  depurar no navegador, o que tira visibilidade, mas, para os autores, a
+- Frase: “Os fluxos de eventos e os signals escondem quais eventos
+  disparam cada mudança da tela, uma dependência oculta, e o ambiente
+  de execução do Vega dificulta depurar no navegador, o que tira visibilidade, mas, para os autores, a
   consistência maior e a viscosidade menor compensam essas perdas
   (Satyanarayan et al., 2014, p. 677).”
 - Trecho: “Abstracting streams and signals also introduces hidden
@@ -78,7 +78,11 @@
 - Lido em: =acervo/satyanarayan2014-declarative-interaction.pdf=, p. 9 do
   PDF (p. 677).
 - Observação: as duas perdas têm causas diferentes na fonte: a
-  dependência oculta vem dos signals, e a visibilidade, da implementação
-  do Vega, que os autores dizem não ser limite do modelo. A frase as
-  separa por isso (decisão do autor de 2026-11-09, redação R2).
-- Conferido: 2026-11-09.
+  dependência oculta vem da abstração dos fluxos de eventos e dos
+  signals, e a visibilidade, da implementação do Vega, que os autores
+  dizem não ser limite do modelo. A frase as separa por isso (decisão do
+  autor de 2026-11-09, redação R2). Até 2026-12-01, a frase dizia “Os
+  signals escondem”, sem os fluxos de eventos, que o trecho (“Abstracting
+  streams and signals”) junta aos signals; passou a “Os fluxos de
+  eventos e os signals escondem”.
+- Conferido: 2026-11-09; de novo em 2026-12-01.

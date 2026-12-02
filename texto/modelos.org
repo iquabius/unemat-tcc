@@ -1627,10 +1627,10 @@ trabalhos relacionados.
   roda no navegador.
   Nela, a interação se escreve com /signals/, no modelo da [[gls:pfr]], e não
   com /callbacks/ imperativos.
-  Os /signals/ escondem quais eventos disparam cada mudança da tela, uma
-  dependência oculta, e o [[gls:ambiente]] do Vega dificulta depurar no
-  navegador, o que tira visibilidade, mas, para os autores, a consistência maior
-  e a viscosidade menor compensam essas perdas
+  Os [[glspl:fluxo-eventos]] e os /signals/ escondem quais eventos disparam cada
+  mudança da tela, uma dependência oculta, e o [[gls:ambiente]] do Vega
+  dificulta depurar no navegador, o que tira visibilidade, mas, para os autores,
+  a consistência maior e a viscosidade menor compensam essas perdas
   [[cite:satyanarayan2014][p. 677]].
   A comparação é com a prática corrente, o D3 com /callbacks/, descrita em prosa
   e sem o código do mesmo exemplo.
