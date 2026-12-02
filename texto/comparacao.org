@@ -74,15 +74,18 @@
     fechada ao pausar e ao sair dela, para ele ler a tabela parada e não gastar
     rede com o que não vê; e o jogo selecionado na lista, que um painel de
     detalhe mostra, com “anterior” e “próximo”, e que continua selecionado a
-    cada lote, para o usuário acompanhar um jogo sem perder a lista (assincronia
-    de uma fonte de fora, ciclo de vida da conexão, estado derivado, estado
-    compartilhado entre a lista e o painel, lista derivada e histórico);
+    cada lote, para o usuário acompanhar um jogo sem perder a lista; e os gols
+    novos de cada jogo desde o último lote mostrado, para o usuário ver o que
+    mudou (assincronia de uma fonte de fora, ciclo de vida da conexão, estado
+    derivado, estado compartilhado entre a lista e o painel, lista derivada e
+    histórico);
   - Reserva de Passagem: :: um formulário de passagem de ônibus com o tipo de
     viagem e duas datas, em que a data de volta só se habilita em ida e volta e
     se marca como inválida quando é anterior à ida, para o usuário saber por que
     não pode reservar, e o envio que ignora um novo clique em Reservar até a
-    resposta, para a mesma reserva não sair duas vezes (estado derivado das duas
-    datas, assincronia e ciclo de vida do envio e histórico);
+    resposta, para a mesma reserva não sair duas vezes, e a confirmação, que
+    fica na tela até a próxima reserva (estado derivado das duas datas, partes
+    condicionais, assincronia e ciclo de vida do envio e histórico);
   - Planilha: :: uma coluna de oito células com o orçamento do mês e a barra de
     fórmula, em que a alteração de uma célula se propaga só às que dependem
     dela, para o usuário ver o saldo na hora em que muda um gasto (estado
