@@ -992,9 +992,8 @@
   procura, a compreensão e a modificação do código.
   O que só aparece em programas de grande porte ou ao longo da manutenção fica
   de fora.
-  É o custo de um ambiente montado para o estudo, /in vitro/, que reduz o
-  problema ao essencial e ganha validade interna à custa da externa
-  [[cite:stol2018][p. 11:13]].
+  É o custo de um ambiente montado para o estudo, cuja artificialidade reduz o
+  realismo do contexto da pesquisa [[cite:stol2018][p. 11:13]].
 
   O desempenho do programa em execução também fica fora, embora dependa em parte
   do que se escreve.

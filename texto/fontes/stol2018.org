@@ -19,24 +19,28 @@
 - Conferido: 2026-11-11.
 
 * [[file:../comparacao.org::Mesmo na segunda \[\[gls:rodada\]\], as implementações][comparacao: Mesmo na segunda rodada, as implementações]], p. 11:13 (o custo do ambiente)
-- Frase: “É o custo de um ambiente montado para o estudo, /in vitro/, que
-  reduz o problema ao essencial e ganha validade interna à custa da
-  externa (Stol; Fitzgerald, 2018, p. 11:13).”
-- Trecho: Tabela 5, linha do /Laboratory Experiment/: “Contrived setting
-  (in vitro) created specifically for a study, with high degree of
-  control of all measured variables”; limitações inerentes: “Abstract or
-  unrealistic context due to highly artificial setting” e “Typically
-  scope of problem reduced to study the ‘essence,’ optimizing internal
-  validity at cost of external validity”.
-- Lido em: =acervo/stol2018-abc-se-research.pdf=, p. 11:13 (versão publicada).
-- Observação: a tabela dá essas limitações à estratégia do experimento de
-  laboratório, e a frase as aplica só ao ambiente montado, traço que o
-  delineamento tem, sem chamá-lo de experimento: a definição dos autores
-  pede uma relação quantitativa (p. 11:15), que a avaliação analítica e
-  qualitativa não estabelece. “Essencial” traduz o “essence” entre aspas
-  da fonte. Entrou em 2026-11-12, por decisão do autor, que recusou o
-  rótulo de experimento de laboratório.
-- Conferido: 2026-11-12.
+- Frase: “É o custo de um ambiente montado para o estudo, cuja
+  artificialidade reduz o realismo do contexto da pesquisa (Stol;
+  Fitzgerald, 2018, p. 11:13).”
+- Trecho: Tabela 5, limitações inerentes, linha da /Experimental
+  Simulation/: “Realism reduced due to artificial setting”; linha do
+  /Laboratory Experiment/: “Abstract or unrealistic context due to highly
+  artificial setting”. Na p. 11:14, o quadrante das duas estratégias
+  “represents contrived research settings”.
+- Lido em: =acervo/stol2018-abc-se-research.pdf=, p. 11:13, 11:14 e
+  11:15 (versão publicada).
+- Observação: a tabela dá a perda de realismo ao ambiente artificial
+  (“due to … artificial setting”), nas duas estratégias de ambiente
+  montado, e a frase não a atribui a nenhuma delas. Até 2026-12-02, a
+  frase dizia “/in vitro/, que reduz o problema ao essencial e ganha
+  validade interna à custa da externa”, limitações que a tabela dá à
+  estratégia do experimento de laboratório, a que o termo /in vitro/
+  também pertence (p. 11:15); o delineamento diz que a avaliação não é
+  um experimento de laboratório, e a frase passou a tomar da tabela só o
+  que ela liga ao ambiente (decisão do autor de 2026-12-02). Entrou em
+  2026-11-12, por decisão do autor, que recusou o rótulo de experimento
+  de laboratório.
+- Conferido: 2026-11-12; de novo em 2026-12-02.
 
 * [[file:../comparacao.org::Quanto aos objetivos, a pesquisa é][comparacao: Quanto aos objetivos, a pesquisa é exploratória]], p. 11:13 (o exploratório no estudo de campo)
 - Frase: “Entre as estratégias de pesquisa que Stol e Fitzgerald (2018,
@@ -86,5 +90,9 @@
 - Observação: a frase segue a decisão do autor de 2026-11-12, registrada
   em =docs/metodo-da-avaliacao.md= (“O experimento de laboratório não
   cabe”), e entrou em 2026-11-29 para dizer no delineamento o que as
-  limitações já usam da mesma linha, o ambiente /in vitro/.
+  limitações então usavam da mesma linha, o ambiente /in vitro/. Desde
+  2026-12-02, as limitações tomam da Tabela 5 só a perda de realismo que
+  ela liga ao ambiente artificial, e não mais o /in vitro/ nem a troca
+  entre a validade interna e a externa, que são do experimento de
+  laboratório.
 - Conferido: 2026-11-29.
