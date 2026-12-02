@@ -17,3 +17,9 @@ Blá blá blá…
 
   As hipóteses que esta pesquisa gerar podem ser testadas em experimentos
   controlados como o de textcite:salvaneschi2017.
+
+  @@latex:\alvotexto{conclusao:futuros}@@Um trabalho futuro pode repetir a
+  análise sobre o código que cresce, com funcionalidades e requisitos de
+  combinação de fluxos de eventos acrescentados a cada interface, iguais nas
+  quatro [[glspl:tecnologia]], porque os efeitos da viscosidade aparecem mais
+  nos problemas grandes e difíceis [[cite:green1996d][p. 161]].

@@ -35,8 +35,8 @@
   inclui o que se lê fora do código, no navegador e nos editores de
   documentos (resumo, p. 951; RQ2, na seção 3); o estudo não trata de
   interfaces gráficas nem de notação, e a frase só dá peso à compreensão
-  na manutenção, que a segunda e a terceira rodada leem como
-  modificação. Até 2026-11-11, o problema da introdução também citava
+  na manutenção, que a segunda rodada lê como modificação (até
+  2026-12-02, com três rodadas, a segunda e a terceira). Até 2026-11-11, o problema da introdução também citava
   Xia et al., pelos 58% do tempo em compreensão (p. 951); a frase saiu
   no corte da introdução, porque Fischer et al. (2007) já dão ali o peso
   da compreensão, e o dado ficou só aqui, onde sustenta a relevância

@@ -216,11 +216,13 @@
 - Lido em: =acervo/blackwell2003-notational-systems.livro.pdf=, p. 10 do
   PDF (p. 112).
 - Conferido: 2026-11-09.
-* [[file:../intro.org::A avaliação se faz em três][intro: A avaliação se faz em três rodadas]], p. 113
+* [[file:../intro.org::A avaliação se faz em duas][intro: A avaliação se faz em duas rodadas]], p. 113
 - Frase: “A atividade é a procura e a compreensão do código pronto, na
-  primeira rodada, e a modificação, na segunda e, na terceira, só na
-  mudança da segunda que se refaz em cada notação nova (Blackwell; Green,
-  2003, p. 113).”
+  primeira rodada, e a modificação, na segunda, só numa mudança de
+  comportamento por interface, feita sobre o código da primeira e, de
+  novo, em cada notação nova (Blackwell; Green, 2003, p. 113).” Até
+  2026-12-02, com três rodadas, “e a modificação, na segunda e, na
+  terceira, só na mudança da segunda que se refaz em cada notação nova”.
 - Trecho: tabela 5.1, “Six generic types of notation-use activity”:
   “searching: hunting for a known target, such as where a function is
   called”; “exploratory understanding: discovering structure or
@@ -234,7 +236,7 @@
   boa ou má em si".
 - Conferido: 2026-11-24.
 
-* [[file:../intro.org::A avaliação se faz em três][intro: A avaliação se faz em três rodadas]], p. 118 (a tabulação provisória)
+* [[file:../intro.org::A avaliação se faz em duas][intro: A avaliação se faz em duas rodadas]], p. 118 (a tabulação provisória)
 - Frase: “Na modificação, o critério é a tabulação que Blackwell e Green
   (2003, p. 118) chamam de provisória; na procura e na compreensão, é um
   critério deste trabalho, que vale só em três DCs.”

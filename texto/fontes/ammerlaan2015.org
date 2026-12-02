@@ -1,13 +1,16 @@
 #+title: ammerlaan2015: Ammerlaan, Veninga e Zaidman (2015), Old Habits Die Hard: Why Refactoring for Understandability Does Not Give Immediate Benefits
 #+startup: overview
 
-* [[file:../intro.org::A primeira subpergunta vem da extensão][intro: A primeira subpergunta vem da extensão]], p. 507
-- Frase: “A segunda vem da refatoração: o código refatorado para ficar mais
-  legível nem sempre se entende melhor logo depois, para quem está
-  acostumado com a estrutura antiga (AMMERLAAN; VENINGA; ZAIDMAN, 2015,
-  p. 507).” Justifica a QP1.2: o efeito de reescrever o código numa forma
-  considerada melhor não é dado de antemão. Até 2026-11-13, a frase abria
-  por “Já”, depois da extensão proposta por Kiss (2014, p. 103-104), que
+* [[file:../intro.org::A subpergunta trata da refatoração][intro: A subpergunta trata da refatoração]], p. 507
+- Frase: “A subpergunta trata da refatoração: o código refatorado para
+  ficar mais legível nem sempre se entende melhor logo depois, para quem
+  está acostumado com a estrutura antiga (AMMERLAAN; VENINGA; ZAIDMAN,
+  2015, p. 507).” Justifica a QP1.1: o efeito de reescrever o código numa
+  forma considerada melhor não é dado de antemão. Até 2026-12-02, com três
+  rodadas, a frase era “A segunda vem da refatoração: [...]”, depois de “A
+  primeira subpergunta vem da extensão das interfaces”, e justificava a
+  QP1.2, que passou a QP1.1 quando a subpergunta da extensão saiu. Até
+  2026-11-13, a frase abria por “Já”, depois da extensão proposta por Kiss (2014, p. 103-104), que
   foi para o fim do parágrafo da lacuna (decisão do autor).
 - Trecho: “In our experiment at Exact, we observed that the productivity
   of developers can be influenced both positively and negatively by code
@@ -36,12 +39,15 @@
   frase passou ao parágrafo das subperguntas, “também propôs”; de novo em
   2026-11-13.
 
-* [[file:../comparacao.org::Nas refatorações da terceira][comparacao: Nas refatorações da terceira]], p. 506
+* [[file:../comparacao.org::Nas refatorações da segunda][comparacao: Nas refatorações da segunda]], p. 506
 - Frase: “Ammerlaan, Veninga e Zaidman (2015, p. 506) sugerem que o hábito
   de trabalhar com métodos procedurais longos ajuda a explicar por que, em
   alguns dos experimentos, as tarefas com o código refatorado para ficar
   mais legível levaram tanto tempo quanto com o original, ou mais.” Liga o
-  efeito que justifica a QP1.2 ao autor que avalia a terceira rodada.
+  efeito que justifica a QP1.1 ao autor que avalia a segunda rodada. Até
+  2026-12-02, o parágrafo abria por “Nas refatorações da terceira rodada”,
+  e o efeito justificava a QP1.2; a rodada do código que cresce saiu, e a
+  da refatoração passou a segunda.
 - Trecho: “We argue that the fact that not all experimental results
   support the intuitive feeling that tasks would be finished faster with
   refactored code, might be explained by the habits of developers. The
@@ -62,7 +68,7 @@
   decisão do autor de 2026-11-29; o escopo dos experimentos vai na
   entrada da p. 505-506, logo abaixo.
 - Conferido: 2026-11-26; o trecho, de novo em 2026-11-29.
-* [[file:../comparacao.org::Nas refatorações da terceira][comparacao: Nas refatorações da terceira]], p. 505-506 (as refatorações dos experimentos)
+* [[file:../comparacao.org::Nas refatorações da segunda][comparacao: Nas refatorações da segunda]], p. 505-506 (as refatorações dos experimentos)
 - Frase: “Nos experimentos, em VB.NET, os autores renomeiam
   identificadores, extraem métodos e introduzem variáveis explicativas
   nas refatorações pequenas e extraem uma classe na média. Na grande,
@@ -71,7 +77,7 @@
   o /Strategy pattern/ (Ammerlaan; Veninga; Zaidman, 2015, p. 505-506).
   Nenhuma delas troca a notação.” A citação cobre as duas primeiras
   frases; a terceira é a conclusão do texto, pela comparação com a
-  terceira rodada.
+  segunda rodada (a terceira até 2026-12-02).
 - Trecho: “We created small refactorings of three components, where we
   applied refactorings Rename, Extract Method and Introduce Explaining
   Variable [3] to ‘clean’ the code. We created one medium refactoring,

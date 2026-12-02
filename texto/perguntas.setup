@@ -4,9 +4,7 @@
 # do alvo ({{{alvo(p1)}}}), e as menções seguintes ({{{p1}}}) imprimem o
 # rótulo como link ao alvo, com o enunciado no balão.
 #+MACRO: enun-p1 pelas [[glspl:dc]], como difere a usabilidade da notação do código de interfaces gráficas entre modelos de programação que respondem à combinação de fluxos de eventos e ao gerenciamento de estado de modos que vão do imperativo ao declarativo?
-#+MACRO: enun-p11 Como muda essa diferença quando o código cresce, com funcionalidades e requisitos de combinação de fluxos de eventos acrescentados a cada interface, iguais nas quatro tecnologias?
-#+MACRO: enun-p12 E como ela muda quando o código estendido se refatora, sem mudar o comportamento, um modo de cada vez, até o estado e a tela escritos sobre fluxos de eventos?
+#+MACRO: enun-p11 Como muda essa diferença quando o código se refatora, sem mudar o comportamento, um modo de cada vez, até o estado e a tela escritos sobre fluxos de eventos?
 #+MACRO: alvo @@latex:\alvopergunta{$1}@@
 #+MACRO: p1 @@latex:\pergunta{p1}{QP1}{@@{{{enun-p1}}}@@latex:}@@
 #+MACRO: p11 @@latex:\pergunta{p11}{QP1.1}{@@{{{enun-p11}}}@@latex:}@@
-#+MACRO: p12 @@latex:\pergunta{p12}{QP1.2}{@@{{{enun-p12}}}@@latex:}@@

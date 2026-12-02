@@ -1,10 +1,12 @@
 #+title: stol2018: Stol e Fitzgerald (2018), The ABC of Software Engineering Research
 #+startup: overview
 
-* [[file:../comparacao.org::Mesmo na segunda \[\[gls:rodada\]\], as implementações][comparacao: Mesmo na segunda rodada, as implementações]], p. 11:10
-- Frase: “Mesmo na segunda rodada, as implementações continuam pequenas,
-  um elemento artificial do delineamento, como os sistemas de brinquedo
-  (Stol; Fitzgerald, 2018, p. 11:10).”
+* [[file:../comparacao.org::As implementações são pequenas, um elemento][comparacao: As implementações são pequenas, um elemento]], p. 11:10
+- Frase: “As implementações são pequenas, um elemento artificial do
+  delineamento, como os sistemas de brinquedo (Stol; Fitzgerald, 2018,
+  p. 11:10).” Até 2026-12-02, “Mesmo na segunda rodada, as implementações
+  continuam pequenas”, quando a segunda rodada fazia o código crescer; a
+  rodada saiu.
 - Trecho: “Situational artificiality refers to the elements of the
   experimental design, such as the subjects (e.g., the use of students)
   and tasks and settings (e.g., toy systems).”
@@ -18,7 +20,7 @@
   Zelkowitz e Wallace 1998).
 - Conferido: 2026-11-11.
 
-* [[file:../comparacao.org::Mesmo na segunda \[\[gls:rodada\]\], as implementações][comparacao: Mesmo na segunda rodada, as implementações]], p. 11:13 (o custo do ambiente)
+* [[file:../comparacao.org::As implementações são pequenas, um elemento][comparacao: As implementações são pequenas, um elemento]], p. 11:13 (o custo do ambiente)
 - Frase: “É o custo de um ambiente montado para o estudo, cuja
   artificialidade reduz o realismo do contexto da pesquisa (Stol;
   Fitzgerald, 2018, p. 11:13).”

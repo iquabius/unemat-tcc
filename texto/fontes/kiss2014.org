@@ -237,11 +237,14 @@
 - Observação: as sete interfaces estão na p. 11 (entrada do §17); Kiss as
   chama de /case studies/, e o 7GUIs, de /tasks/.
 - Conferido: 2026-10-06; de novo em 2026-11-13.
-* [[file:../intro.org::Nenhum desses trabalhos compara][intro: Nenhum desses trabalhos compara]], p. 103-104 (estender ou modificar as interfaces)
-- Frase: “Kiss (2014, p. 103-104) deixou como trabalho futuro [...] estender
-  ou modificar as interfaces dele com requisitos novos, sem inchá-las
+* [[file:../intro.org::Nenhum desses trabalhos compara][intro: Nenhum desses trabalhos compara]], p. 103-104 (modificar as interfaces)
+- Frase: “Kiss (2014, p. 103-104) deixou como trabalho futuro [...]
+  modificar as interfaces dele com requisitos novos, sem inchá-las
   demais.” “As interfaces dele” traduz os /case studies/ de Kiss, como o
-  resto desta matriz (GLOSSARY.md, Interface). Até 2026-11-13, “Além de
+  resto desta matriz (GLOSSARY.md, Interface). A frase cita só a metade
+  do “extended resp. modified” que o trabalho segue, pela mudança
+  comparada; até 2026-12-02, dizia “estender ou modificar”, e a extensão
+  saiu com a rodada do código que cresce (decisão do autor). Até 2026-11-13, “Além de
   comparar os /frameworks/ do navegador, Kiss (2014, p. 103-104) propôs,
   como trabalho futuro, estender ou modificar as interfaces com requisitos
   novos, sem inchá-las demais.” abria o parágrafo das subperguntas, depois
@@ -433,11 +436,12 @@
   anterior a cada clique em Entrar; até 2026-11-09, a frase era da Busca,
   que saiu do conjunto (ADR 0002).
 - Conferido: 2026-10-31; a frase, em 2026-11-10, no PDF, p. 83.
-* [[file:../comparacao.org::A avaliação se faz em três \[\[glspl:rodada\]\]][comparacao: A avaliação se faz em três rodadas]], p. 3
-- Frase: “A avaliação se faz em três rodadas sucessivas, como as etapas
+* [[file:../comparacao.org::A avaliação se faz em duas \[\[glspl:rodada\]\]][comparacao: A avaliação se faz em duas rodadas]], p. 3
+- Frase: “A avaliação se faz em duas rodadas sucessivas, como as etapas
   de Kiss (2014, p. 3), em que a última cobre só uma seleção dos casos: a
-  primeira começa a responder à QP1, e a segunda e a terceira respondem à
-  QP1.1 e à QP1.2.” A ligação de cada rodada a uma pergunta é do trabalho;
+  primeira começa a responder à QP1, e a segunda responde à QP1.1.” Até
+  2026-12-02, “em três rodadas [...] e a segunda e a terceira respondem à
+  QP1.1 e à QP1.2”; a rodada do código que cresce saiu. A ligação de cada rodada a uma pergunta é do trabalho;
   Kiss sustenta a sequência de etapas e o recorte da última, “a
   selection of the case studies”. Até 2026-11-28, a frase dizia “cada
   uma mais estreita que a anterior”, que a segunda rodada desmentia e
@@ -517,32 +521,6 @@
   escolhido por este trabalho.
 - Conferido: 2026-12-01.
 
-* [[file:../comparacao.org::Contador: :: @@latex:\leavevmode@@ - a lista de contadores][comparacao: a lista das mudanças da segunda rodada]] (a referência circular), p. 54
-- Frase: “a referência circular, que a Planilha acusa sem avaliar o
-  ciclo, a exigência com que Kiss (2014, p. 54) discute a viscosidade do
-  /Cells/”.
-- Trecho: “Viscosity. Let us say that we want to prevent feedback loops
-  now. It is not immediately obvious how to implement this requirement.
-  In an ideal system, feedback loops would be taken care of automatically
-  for us.” (p. 54)
-- Lido em: =acervo/kiss2014-oo-fp-gui.pdf=, p. 60 do PDF (p. 54).
-- Observação: Kiss fala de /feedback loops/, o laço de realimentação
-  entre células, que o texto chama de referência circular, o nome que a
-  planilha eletrônica lhe dá; que a Planilha acusa o erro sem avaliar o
-  ciclo é da especificação do trabalho (ADR 0029).
-- Conferido: 2026-10-31.
-* [[file:../comparacao.org::Contador: :: @@latex:\leavevmode@@ - a lista de contadores][comparacao: a lista das mudanças da segunda rodada]] (a duração nos dois sentidos), p. 21
-- Frase: “a duração da viagem em dias, ligada à volta nos dois sentidos,
-  como as duas temperaturas do /Temperature Converter/ (Kiss, 2014,
-  p. 21)”.
-- Trecho: “3.4 Temperature Converter / Challenges: working with
-  bidirectional dataflow, working with user-provided text input” (p. 21)
-- Lido em: =acervo/kiss2014-oo-fp-gui.pdf=, p. 27 do PDF (p. 21).
-- Observação: a duração é decisão do autor de 2026-11-09 (ADR 0029);
-  Kiss dá a forma, os dois valores derivados um do outro, e não o
-  domínio da passagem.
-- Conferido: 2026-11-10.
-
 * [[file:../comparacao.org::A análise é por interface][comparacao: A análise é por interface]] (um caso por seção), p. 17-55
 - Frase: “A análise é por interface, como os casos de Kiss (2014,
   p. 17-55), um por seção.”
@@ -551,33 +529,6 @@
   “Challenges”, mostra as listagens e avalia pelas DCs (“Evaluation”).
 - Lido em: =acervo/kiss2014-oo-fp-gui.pdf=, p. 23 e 62 do PDF (p. 17 e 56).
 - Conferido: 2026-10-31.
-
-* [[file:../comparacao.org::A segunda \[\[gls:rodada\]\] muda o comportamento][comparacao: A segunda rodada muda o comportamento]] (a estratégia dos casos bem maiores), p. 103-104
-- Frase: “Das duas estratégias que Kiss (2014, p. 103-104) propõe como
-  trabalho futuro, ela segue a de estender as interfaces com requisitos
-  novos, e não a de estudar casos bem maiores, que mostrariam se uma
-  abordagem escala, mas sem a análise detalhada de cada um, com
-  métricas estatísticas.”
-- Trecho: “Of course, the difficulty lies in incorporating these
-  additional aspects in as self-contained as possible case studies resp.
-  modifying the existing ones without bloating them up too much.” (p. 104);
-  “Another strategy is to instead consider much bigger case studies in
-  order to find out if an approach scales. Naturally, such case studies
-  would not be examined comprehensively in detail. Nevertheless,
-  statistical metrics could be applied to judge the quality of a
-  solution.” (p. 104)
-- Lido em: =acervo/kiss2014-oo-fp-gui.pdf=, p. 109 e 110 do PDF (p. 103 e 104).
-- Observação: a estratégia dos casos bem maiores saiu da introdução no
-  corte do que vem antes dos objetivos (2026-11-02) e voltou aqui, como a
-  estratégia que a segunda rodada não segue, no reaproveitamento das
-  citações cortadas (decisão do autor em 2026-11-02). “Ela” retoma a
-  segunda rodada da frase anterior. Na checagem da mensagem do commit,
-  saiu o “só” de “só com métricas estatísticas”: Kiss diz que as
-  métricas “could be applied”, e não que seriam a única avaliação. Na
-  mesma checagem, “para ir além dos casos pequenos” virou “como trabalho
-  futuro”: Kiss propõe as duas estratégias no capítulo 6, “Further
-  Work”, sobre um “fixed set of manageable case studies” (p. 103).
-- Conferido: 2026-11-02.
 
 * [[file:../comparacao.org::Contador: :: @@latex:\leavevmode@@ - um número e um botão][comparacao: a lista das exigências de coordenação]] (o propósito do Contador), p. 17
 - Frase: “Contador: um número e um botão que soma um a ele, sem exigência

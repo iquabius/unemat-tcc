@@ -1,7 +1,7 @@
 #+title: reactivex2026: ReactiveX (2026), combineLatest
 #+startup: overview
 
-* [[file:../comparacao.org::Na terceira \[\[gls:rodada\]\], no Login][comparacao: Na terceira rodada, no Login]] (os combinadores)
+* [[file:../comparacao.org::Na segunda \[\[gls:rodada\]\], no Login][comparacao: Na segunda rodada, no Login]] (os combinadores)
 - Frase: “[...] leva os derivados do React aos combinadores, em que a
   dependência se escreve com operadores sobre fluxos de eventos que
   nomeiam as fontes, como o =combineLatest= (ReactiveX, 2026).” Até

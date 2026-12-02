@@ -125,21 +125,18 @@ de depurar.
   A lacuna vale para o que encontrou a revisão bibliográfica descrita no
   Apêndice ref:apend:revisao.
   [[textcite:kiss2014][p. 103-104]] deixou como trabalho futuro comparar os
-  /frameworks/ de interface do navegador e estender ou modificar as interfaces
-  dele com requisitos novos, sem inchá-las demais.
+  /frameworks/ de interface do navegador e modificar as interfaces dele com
+  requisitos novos, sem inchá-las demais.
 
   {{{alvo(p1)}}}Pergunta-se, então (QP1): {{{enun-p1}}}
   @@latex:\notamudou[acima=3cm]{O projeto perguntava \enquote{Quais os conceitos apropriados para programação de interfaces gráficas?}; \textbf{agora se pergunta como difere a usabilidade da notação}.}@@
 
-  A primeira subpergunta vem da extensão das interfaces.
-  A segunda vem da refatoração: o código refatorado para ficar mais legível nem
-  sempre se entende melhor logo depois, para quem está acostumado com a
-  estrutura antiga [[cite:ammerlaan2015][p. 507]].
+  A subpergunta trata da refatoração: o código refatorado para ficar mais
+  legível nem sempre se entende melhor logo depois, para quem está acostumado
+  com a estrutura antiga [[cite:ammerlaan2015][p. 507]].
 
   {{{alvo(p11)}}}(QP1.1) {{{enun-p11}}}
-
-  {{{alvo(p12)}}}(QP1.2) {{{enun-p12}}}
-  @@latex:\notamudou{\textbf{As duas subperguntas são novas}, adicionadas durante a revisão bibliográfica de 2026. Porém a estimativa das páginas saiu do controle depois que o delineamento foi afinado com tanto controle; veja \linktexto{intro:rodadas}{o parágrafo das rodadas} no fim da introdução.}@@
+  @@latex:\notamudou{\textbf{A subpergunta é nova}, adicionada durante a revisão bibliográfica de 2026. Havia outra antes dela, sobre o código que cresce, com as interfaces estendidas; \textbf{ela saiu para o texto caber no prazo} e vai aos \linktexto{conclusao:futuros}{trabalhos futuros}.}@@
 
   Conhecer essas diferenças pode ajudar quem programa interfaces a escolher
   entre [[glspl:tecnologia]] que se usam com a mesma linguagem, o TypeScript,
@@ -171,10 +168,8 @@ de depurar.
 
    - implementar cinco interfaces gráficas com Web Component, Lit, React e
      Solid;
-   - estender as cinco e refatorar duas delas, sem mudar o comportamento, um
-     modo de cada vez;
-   - avaliar pelas 14 [[glspl:dc]] as implementações iniciais, as estendidas e
-     as refatoradas;
+   - refatorar duas delas, sem mudar o comportamento, um modo de cada vez;
+   - avaliar pelas 14 [[glspl:dc]] as implementações e as refatoradas;
    - sintetizar, por [[gls:exigencia]], a [[gls:posicao]] de cada
      [[gls:modelo-prog]] nas [[glspl:dc]] e, à parte, a adequação dessas
      posições à procura, à compreensão e à modificação, nas [[glspl:dc]] em que
@@ -189,10 +184,9 @@ de depurar.
   qualitativa@@latex:}\alvonota{metodo}@@, pelas [[glspl:dc]], de implementações
   de um mesmo conjunto de interfaces, um [[gls:benchmark]]
   [[cites:&kiss2014 p. 114;&sim2003 p. 76-77]].
-  Na primeira [[gls:rodada]], fora o Contador, as interfaces trazem
-  [[glspl:exigencia]]: as de [[gls:combinacao]] pesam no Login com Quarentena e
-  no Placar ao Vivo, e as de [[gls:gerenciamento]], na Reserva de Passagem e na
-  Planilha.
+  Fora o Contador, as interfaces trazem [[glspl:exigencia]]: as de
+  [[gls:combinacao]] pesam no Login com Quarentena e no Placar ao Vivo, e as de
+  [[gls:gerenciamento]], na Reserva de Passagem e na Planilha.
   O Contador permite comparar, entre as [[glspl:tecnologia]], a estrutura básica
   do código de uma interface simples [[cite:kiss2014][p. 17]].
 
@@ -211,15 +205,14 @@ de depurar.
   Aqui são cinco, três delas do 7GUIs: cada interface se implementa e se avalia
   nas quatro [[glspl:tecnologia]], que se comparam numa linguagem só, o
   TypeScript, e as [[glspl:exigencia]] das que saem se redistribuem nas que
-  ficam, com cada tipo da primeira rodada em pelo menos duas.
+  ficam, com cada tipo em pelo menos duas.
 
-  @@latex:\alvotexto{intro:rodadas}@@A avaliação se faz em três
+  @@latex:\alvotexto{intro:rodadas}@@A avaliação se faz em duas
   [[glspl:rodada]]@@latex:\alvonota{rodadas}@@.
   A primeira constrói as cinco interfaces no [[gls:nucleo]] e começa a responder
   à {{{p1}}}, pela [[gls:propagacao]].
-  A segunda as estende e responde à {{{p11}}}.
-  A terceira refatora duas delas, o Login e o Placar ao Vivo, sem mudar o
-  comportamento, em passos do [[gls:nucleo]], e responde à {{{p12}}}, com a
+  A segunda refatora duas delas, o Login e o Placar ao Vivo, sem mudar o
+  comportamento, em passos do [[gls:nucleo]], e responde à {{{p11}}}, com a
   [[gls:orquestracao]] e, num passo, a [[gls:propagacao]] dos derivados.
   Em cada [[gls:rodada]], a avaliação percorre as 14 [[glspl:dc]], e uma
   tabela-síntese, que também se lê por [[gls:exigencia]], reúne a
@@ -230,23 +223,24 @@ de depurar.
   [[textcite:blackwell2003][p. 118]] chamam de provisória; na procura e na
   compreensão, é um critério deste trabalho, que vale só em três [[glspl:dc]].
   A atividade é a procura e a compreensão do código pronto, na primeira
-  [[gls:rodada]], e a modificação, na segunda e, na terceira, só na mudança da
-  segunda que se refaz em cada notação nova [[cite:blackwell2003][p. 113]].
+  [[gls:rodada]], e a modificação, na segunda, só numa mudança de comportamento
+  por interface, feita sobre o código da primeira e, de novo, em cada notação
+  nova [[cite:blackwell2003][p. 113]].
   A seção ref:chap:cases detalha o delineamento; já as implementações, os testes
   de conformidade e as capturas ficam em https://github.com/iquabius/unemat-tcc.
   O uso de agentes de inteligência artificial no código e na revisão do texto se
   declara no Apêndice ref:apend:ia.
   @@latex:\notaproxima[inline]{Termos: \enquote{comparar} fica para o objetivo, \enquote{avaliação} para a aplicação das DCs ao código e \enquote{análise} para a parte que apresenta os resultados. Considerar um termo só, \enquote{avaliação}, para a atividade toda. A favor: uma palavra por conceito, sem o leitor se perguntar se são três atividades. Contra: mudam mais frases, e o objetivo geral perde o verbo \enquote{comparar}, que diz o que se faz entre os modelos de programação.}@@
 
-  @@latex:\notamudou[inline]{\setanota{rodadas}\textbf{As três rodadas são novas}; o projeto não as previa. Surgiram para responder às duas subperguntas, mas a estimativa passa das 300 páginas, já que os códigos serão listados no meio do texto para facilitar a análise comparativa. Além disso, cada par de implementações ou passo de modificação precisa de leitura pelas 14 DCs~--- embora de 4 a 6 DCs possam acabar pesando pouco. Kiss (2014, p. 15) deixou oito de fora: cinco pesaram pouco, e provavelmente teriam servido se as linguagens e os \emph{toolkits} comparados fossem mais diferentes, e três teriam servido num estudo das ferramentas e do processo de criação, e não do código pronto.}@@
+  @@latex:\notamudou[inline]{\setanota{rodadas}\textbf{As duas rodadas são novas}; o projeto não as previa. A segunda surgiu para responder à subpergunta. Eram três, com uma do código que cresce entre as duas, que saiu porque a estimativa passava das 400 páginas; com duas, ela ainda passa das 280, já que os códigos serão listados no meio do texto para facilitar a análise comparativa. Além disso, cada par de implementações ou passo de refatoração precisa de leitura pelas 14 DCs~--- embora de 4 a 6 DCs possam acabar pesando pouco. Kiss (2014, p. 15) deixou oito de fora: cinco pesaram pouco, e provavelmente teriam servido se as linguagens e os \emph{toolkits} comparados fossem mais diferentes, e três teriam servido num estudo das ferramentas e do processo de criação, e não do código pronto.}@@
 
   O delineamento tem limitações em quatro pontos, que a seção ref:sec:limitacoes
   discute com as fontes.
   Como a avaliação cabe ao autor, nenhum outro avaliador confere as posições em
   cada dimensão, e a familiaridade dele com as [[glspl:tecnologia]] é desigual,
   maior com o React.
-  Na terceira [[gls:rodada]], quando o autor está mais acostumado à
-  [[gls:notacao]] de partida, a nova pode lhe parecer mais complexa.
+  Na segunda [[gls:rodada]], o costume do autor com a [[gls:notacao]] de partida
+  pode pesar contra a nova.
   O instrumento é analítico: aponta diferenças que convém testar depois com
   programadores [[cite:kiss2014][p. 103]].
   Para [[textcite:moody2009][p. 152]], as [[glspl:dc]] servem para descrever, e

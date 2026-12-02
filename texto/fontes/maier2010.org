@@ -1,19 +1,15 @@
 #+title: maier2010: Maier, Rompf e Odersky (2010), Deprecating the Observer Pattern
 #+startup: overview
 
-* [[file:../comparacao.org::Contador: :: @@latex:\leavevmode@@ - a lista de contadores][comparacao: a lista das mudanças da segunda rodada]] (a reordenação arrastando), p. 1
-- Frase: “O arraste é o gesto com que Maier, Rompf e Odersky (2010, p. 1)
-  mostram os problemas do /Observer/, num exemplo que traça o caminho do
-  mouse.”
-- Trecho: “To illustrate the precise problems of the observer pattern, we
-  start with a simple and ubiquitous example: mouse dragging. The
-  following example traces the movements of the mouse during a drag
-  operation in a path object and displays it on the screen.” (p. 1)
-- Lido em: =acervo/maier2010-deprecating-observer.pdf=, p. 1 do PDF.
-- Observação: o exemplo de Maier, Rompf e Odersky arrasta para traçar um
-  caminho, e não para reordenar uma lista; o que a reordenação tira dele é
-  o gesto, feito de vários eventos do ponteiro, com o estado entre eles
-  (o O8 de =docs/exigencias-de-coordenacao.md=). A mudança é a decisão do
-  autor de 2026-11-09 (ADR 0029). Até 2026-11-28, “arrastando, o
-  exemplo com que”, que dava a reordenação como o exemplo do artigo.
-- Conferido: 2026-11-10; o gesto e o caminho do mouse, em 2026-11-28.
+# Em 2026-12-02, a avaliação passou de três a duas rodadas, e com a rodada
+# do código que cresce saiu de comparacao.org a lista das 12 mudanças, em
+# que a reordenação dos contadores citava Maier, Rompf e Odersky (2010,
+# p. 1): “O arraste é o gesto com que Maier, Rompf e Odersky (2010, p. 1)
+# mostram os problemas do /Observer/, num exemplo que traça o caminho do
+# mouse.” O trecho conferido em 2026-11-10 e em 2026-11-28, em
+# acervo/maier2010-deprecating-observer.pdf, p. 1 do PDF: “To illustrate the
+# precise problems of the observer pattern, we start with a simple and
+# ubiquitous example: mouse dragging. The following example traces the
+# movements of the mouse during a drag operation in a path object and
+# displays it on the screen.” (p. 1). O exemplo arrasta para traçar um
+# caminho, e não para reordenar uma lista.

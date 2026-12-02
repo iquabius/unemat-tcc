@@ -19,18 +19,3 @@
   do leitor de tela, que é uma delas; “região” é a região viva que o papel
   =status= marca, que o critério não nomeia.
 - Conferido: 2026-11-01.
-* [[file:../comparacao.org::Contador: :: @@latex:\leavevmode@@ - a lista de contadores][comparacao: a lista das mudanças da segunda rodada]], critério 2.5.7 (a reordenação sem arrastar)
-- Frase: “Os botões são a alternativa sem arrastar, com um ponteiro só,
-  que a WCAG pede (W3C, 2024, critério 2.5.7)”.
-- Trecho: “Success Criterion 2.5.7 Dragging Movements (Level AA): All
-  functionality that uses a dragging movement for operation can be
-  achieved by a single pointer without dragging, unless dragging is
-  essential or the functionality is determined by the user agent and not
-  modified by the author.”
-- Lido em: =acervo/w3c2024-wcag22.html=, W3C Recommendation de 2024-12-12,
-  cópia de 2026-11-01.
-- Observação: o critério não diz botões; “subir” e “descer” são a forma que
-  a mudança escolhe, como o exemplo de /listbox/ reordenável do APG
-  (=acervo/paginas-web/w3c2025-listbox-rearrangeable.html=), que o texto não
-  cita.
-- Conferido: 2026-11-10.

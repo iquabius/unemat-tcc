@@ -122,21 +122,18 @@ notações que propuseram para a visualização interativa
 A lacuna vale para o que encontrou a revisão bibliográfica descrita no
 Apêndice \ref{apend:revisao}.
 \textcite[p. 103-104]{kiss2014} deixou como trabalho futuro comparar os
-\emph{frameworks} de interface do navegador e estender ou modificar as interfaces
-dele com requisitos novos, sem inchá-las demais.
+\emph{frameworks} de interface do navegador e modificar as interfaces dele com
+requisitos novos, sem inchá-las demais.
 
 \alvopergunta{p1}Pergunta-se, então (QP1): pelas \glspl{dc}, como difere a usabilidade da notação do código de interfaces gráficas entre modelos de programação que respondem à combinação de fluxos de eventos e ao gerenciamento de estado de modos que vão do imperativo ao declarativo?
 \notamudou[acima=3cm]{O projeto perguntava \enquote{Quais os conceitos apropriados para programação de interfaces gráficas?}; \textbf{agora se pergunta como difere a usabilidade da notação}.}
 
-A primeira subpergunta vem da extensão das interfaces.
-A segunda vem da refatoração: o código refatorado para ficar mais legível nem
-sempre se entende melhor logo depois, para quem está acostumado com a
-estrutura antiga \cite[p. 507]{ammerlaan2015}.
+A subpergunta trata da refatoração: o código refatorado para ficar mais
+legível nem sempre se entende melhor logo depois, para quem está acostumado
+com a estrutura antiga \cite[p. 507]{ammerlaan2015}.
 
-\alvopergunta{p11}(QP1.1) Como muda essa diferença quando o código cresce, com funcionalidades e requisitos de combinação de fluxos de eventos acrescentados a cada interface, iguais nas quatro tecnologias?
-
-\alvopergunta{p12}(QP1.2) E como ela muda quando o código estendido se refatora, sem mudar o comportamento, um modo de cada vez, até o estado e a tela escritos sobre fluxos de eventos?
-\notamudou{\textbf{As duas subperguntas são novas}, adicionadas durante a revisão bibliográfica de 2026. Porém a estimativa das páginas saiu do controle depois que o delineamento foi afinado com tanto controle; veja \linktexto{intro:rodadas}{o parágrafo das rodadas} no fim da introdução.}
+\alvopergunta{p11}(QP1.1) Como muda essa diferença quando o código se refatora, sem mudar o comportamento, um modo de cada vez, até o estado e a tela escritos sobre fluxos de eventos?
+\notamudou{\textbf{A subpergunta é nova}, adicionada durante a revisão bibliográfica de 2026. Havia outra antes dela, sobre o código que cresce, com as interfaces estendidas; \textbf{ela saiu para o texto caber no prazo} e vai aos \linktexto{conclusao:futuros}{trabalhos futuros}.}
 
 Conhecer essas diferenças pode ajudar quem programa interfaces a escolher
 entre \glspl{tecnologia} que se usam com a mesma linguagem, o TypeScript,
@@ -169,10 +166,8 @@ Especificamente:
 \begin{itemize}
 \item implementar cinco interfaces gráficas com Web Component, Lit, React e
 Solid;
-\item estender as cinco e refatorar duas delas, sem mudar o comportamento, um
-modo de cada vez;
-\item avaliar pelas 14 \glspl{dc} as implementações iniciais, as estendidas e
-as refatoradas;
+\item refatorar duas delas, sem mudar o comportamento, um modo de cada vez;
+\item avaliar pelas 14 \glspl{dc} as implementações e as refatoradas;
 \item sintetizar, por \gls{exigencia}, a \gls{posicao} de cada
 \gls{modelo-prog} nas \glspl{dc} e, à parte, a adequação dessas
 posições à procura, à compreensão e à modificação, nas \glspl{dc} em que
@@ -188,10 +183,9 @@ A pesquisa é \realce{uma avaliação analítica e
 qualitativa}\alvonota{metodo}, pelas \glspl{dc}, de implementações
 de um mesmo conjunto de interfaces, um \gls{benchmark}
 \cites[][ p. 114]{kiss2014}[][ p. 76-77]{sim2003}.
-Na primeira \gls{rodada}, fora o Contador, as interfaces trazem
-\glspl{exigencia}: as de \gls{combinacao} pesam no Login com Quarentena e
-no Placar ao Vivo, e as de \gls{gerenciamento}, na Reserva de Passagem e na
-Planilha.
+Fora o Contador, as interfaces trazem \glspl{exigencia}: as de
+\gls{combinacao} pesam no Login com Quarentena e no Placar ao Vivo, e as de
+\gls{gerenciamento}, na Reserva de Passagem e na Planilha.
 O Contador permite comparar, entre as \glspl{tecnologia}, a estrutura básica
 do código de uma interface simples \cite[p. 17]{kiss2014}.
 
@@ -210,15 +204,14 @@ sete interfaces, implementadas em Java e em Scala e, quatro delas, em Elm.
 Aqui são cinco, três delas do 7GUIs: cada interface se implementa e se avalia
 nas quatro \glspl{tecnologia}, que se comparam numa linguagem só, o
 TypeScript, e as \glspl{exigencia} das que saem se redistribuem nas que
-ficam, com cada tipo da primeira rodada em pelo menos duas.
+ficam, com cada tipo em pelo menos duas.
 
-\alvotexto{intro:rodadas}A avaliação se faz em três
+\alvotexto{intro:rodadas}A avaliação se faz em duas
 \glspl{rodada}\alvonota{rodadas}.
 A primeira constrói as cinco interfaces no \gls{nucleo} e começa a responder
 à \pergunta{p1}{QP1}{pelas \glspl{dc}, como difere a usabilidade da notação do código de interfaces gráficas entre modelos de programação que respondem à combinação de fluxos de eventos e ao gerenciamento de estado de modos que vão do imperativo ao declarativo?}, pela \gls{propagacao}.
-A segunda as estende e responde à \pergunta{p11}{QP1.1}{Como muda essa diferença quando o código cresce, com funcionalidades e requisitos de combinação de fluxos de eventos acrescentados a cada interface, iguais nas quatro tecnologias?}.
-A terceira refatora duas delas, o Login e o Placar ao Vivo, sem mudar o
-comportamento, em passos do \gls{nucleo}, e responde à \pergunta{p12}{QP1.2}{E como ela muda quando o código estendido se refatora, sem mudar o comportamento, um modo de cada vez, até o estado e a tela escritos sobre fluxos de eventos?}, com a
+A segunda refatora duas delas, o Login e o Placar ao Vivo, sem mudar o
+comportamento, em passos do \gls{nucleo}, e responde à \pergunta{p11}{QP1.1}{Como muda essa diferença quando o código se refatora, sem mudar o comportamento, um modo de cada vez, até o estado e a tela escritos sobre fluxos de eventos?}, com a
 \gls{orquestracao} e, num passo, a \gls{propagacao} dos derivados.
 Em cada \gls{rodada}, a avaliação percorre as 14 \glspl{dc}, e uma
 tabela-síntese, que também se lê por \gls{exigencia}, reúne a
@@ -229,23 +222,24 @@ Na modificação, o critério é a tabulação que
 \textcite[p. 118]{blackwell2003} chamam de provisória; na procura e na
 compreensão, é um critério deste trabalho, que vale só em três \glspl{dc}.
 A atividade é a procura e a compreensão do código pronto, na primeira
-\gls{rodada}, e a modificação, na segunda e, na terceira, só na mudança da
-segunda que se refaz em cada notação nova \cite[p. 113]{blackwell2003}.
+\gls{rodada}, e a modificação, na segunda, só numa mudança de comportamento
+por interface, feita sobre o código da primeira e, de novo, em cada notação
+nova \cite[p. 113]{blackwell2003}.
 A seção \ref{chap:cases} detalha o delineamento; já as implementações, os testes
 de conformidade e as capturas ficam em \url{https://github.com/iquabius/unemat-tcc}.
 O uso de agentes de inteligência artificial no código e na revisão do texto se
 declara no Apêndice \ref{apend:ia}.
 \notaproxima[inline]{Termos: \enquote{comparar} fica para o objetivo, \enquote{avaliação} para a aplicação das DCs ao código e \enquote{análise} para a parte que apresenta os resultados. Considerar um termo só, \enquote{avaliação}, para a atividade toda. A favor: uma palavra por conceito, sem o leitor se perguntar se são três atividades. Contra: mudam mais frases, e o objetivo geral perde o verbo \enquote{comparar}, que diz o que se faz entre os modelos de programação.}
 
-\notamudou[inline]{\setanota{rodadas}\textbf{As três rodadas são novas}; o projeto não as previa. Surgiram para responder às duas subperguntas, mas a estimativa passa das 300 páginas, já que os códigos serão listados no meio do texto para facilitar a análise comparativa. Além disso, cada par de implementações ou passo de modificação precisa de leitura pelas 14 DCs~--- embora de 4 a 6 DCs possam acabar pesando pouco. Kiss (2014, p. 15) deixou oito de fora: cinco pesaram pouco, e provavelmente teriam servido se as linguagens e os \emph{toolkits} comparados fossem mais diferentes, e três teriam servido num estudo das ferramentas e do processo de criação, e não do código pronto.}
+\notamudou[inline]{\setanota{rodadas}\textbf{As duas rodadas são novas}; o projeto não as previa. A segunda surgiu para responder à subpergunta. Eram três, com uma do código que cresce entre as duas, que saiu porque a estimativa passava das 400 páginas; com duas, ela ainda passa das 280, já que os códigos serão listados no meio do texto para facilitar a análise comparativa. Além disso, cada par de implementações ou passo de refatoração precisa de leitura pelas 14 DCs~--- embora de 4 a 6 DCs possam acabar pesando pouco. Kiss (2014, p. 15) deixou oito de fora: cinco pesaram pouco, e provavelmente teriam servido se as linguagens e os \emph{toolkits} comparados fossem mais diferentes, e três teriam servido num estudo das ferramentas e do processo de criação, e não do código pronto.}
 
 O delineamento tem limitações em quatro pontos, que a seção \ref{sec:limitacoes}
 discute com as fontes.
 Como a avaliação cabe ao autor, nenhum outro avaliador confere as posições em
 cada dimensão, e a familiaridade dele com as \glspl{tecnologia} é desigual,
 maior com o React.
-Na terceira \gls{rodada}, quando o autor está mais acostumado à
-\gls{notacao} de partida, a nova pode lhe parecer mais complexa.
+Na segunda \gls{rodada}, o costume do autor com a \gls{notacao} de partida
+pode pesar contra a nova.
 O instrumento é analítico: aponta diferenças que convém testar depois com
 programadores \cite[p. 103]{kiss2014}.
 Para \textcite[p. 152]{moody2009}, as \glspl{dc} servem para descrever, e

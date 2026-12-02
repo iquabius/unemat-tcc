@@ -1,28 +1,19 @@
 #+title: whatwg2026: WHATWG (2026), HTML Standard: Server-Sent Events
 #+startup: overview
 
-* [[file:../comparacao.org::Contador: :: @@latex:\leavevmode@@ - a lista de contadores][comparacao: a lista das mudanças da segunda rodada]], § 9.2.1 (a reconexão automática do SSE)
-- Frase: “a queda simulada da conexão, com reconexão automática como a
-  do EventSource do navegador (WHATWG, 2026, § 9.2.1) e com o aviso
-  "Reconectando…" até o próximo lote”.
-- Trecho: “Clients will reconnect if the connection is closed; a client
-  can be told to stop reconnecting using the HTTP 204 No Content response
-  code.” (§ 9.2.1, Introduction); o tempo de espera é o “reconnection
-  time, in milliseconds. This must initially be an implementation-defined
-  value, probably in the region of a few seconds” (§ 9.2.2), e “user agents
-  might introduce an exponential backoff delay” (§ 9.2.3).
-- Lido em: =acervo/whatwg2026-sse.html=, Living
-  Standard de 2026-10-22, cópia de 2026-10-24.
-- Observação: a fonte sustenta a reconexão do EventSource do navegador,
-  com que a frase compara a da simulação; no Placar, quem reconecta é a
-  ConexaoSimulada do domínio
-  (=interfaces-graficas/placar-ao-vivo/dominio.ts=), que toma o lugar
-  do EventSource nas URLs do servidor simulado. Até 2026-11-26, a frase
-  dava a reconexão ao navegador; a checagem adversarial da v0.13 a
-  corrigiu, por decisão do autor. A reconexão não é escrita pelo
-  programador; o aviso “Reconectando…” é da mudança da segunda rodada
-  (tarefa tcc-dnk5), e não da fonte. A nota
-  =docs/plataformas/websocket-e-sse.md= traz a comparação inteira com o
-  WebSocket, cuja especificação não tem passo de reconexão. Até
-  2026-10-31, a frase estava no parágrafo da vertente do ecossistema.
-- Conferido: 2026-10-25; de novo em 2026-10-31 e em 2026-11-26.
+# Em 2026-12-02, a avaliação passou de três a duas rodadas, e com a rodada
+# do código que cresce saiu de comparacao.org a lista das 12 mudanças, em
+# que a reconexão do Placar ao Vivo citava a WHATWG (2026, § 9.2.1): “a
+# queda simulada da conexão, com reconexão automática como a do EventSource
+# do navegador (WHATWG, 2026, § 9.2.1) e com o aviso "Reconectando…" até o
+# próximo lote”. O trecho conferido em 2026-10-25, 2026-10-31 e 2026-11-26,
+# em acervo/whatwg2026-sse.html (Living Standard de 2026-10-22, cópia de
+# 2026-10-24): “Clients will reconnect if the connection is closed; a client
+# can be told to stop reconnecting using the HTTP 204 No Content response
+# code.” (§ 9.2.1, Introduction); o tempo de espera é o “reconnection time,
+# in milliseconds. This must initially be an implementation-defined value,
+# probably in the region of a few seconds” (§ 9.2.2), e “user agents might
+# introduce an exponential backoff delay” (§ 9.2.3). No Placar, quem
+# reconecta é a ConexaoSimulada do domínio
+# (interfaces-graficas/placar-ao-vivo/dominio.ts); a nota
+# docs/plataformas/websocket-e-sse.md traz a comparação com o WebSocket.

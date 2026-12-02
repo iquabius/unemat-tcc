@@ -23,10 +23,14 @@
 - Observação: a quarentena é o “Login Panel 2.0” da p. 539 e entra na segunda
   rodada (ADR 0029); o nome da interface já a traz.
 - Conferido: 2026-10-13.
-* [[file:../comparacao.org::Contador: :: @@latex:\leavevmode@@ - a lista de contadores][comparacao: a lista das mudanças da segunda rodada]], p. 539 (a quarentena)
-- Frase: “a quarentena depois de três falhas seguidas, para proteger a
-  conta de quem tenta adivinhar a senha, como na segunda versão do painel
-  de Berry e Serrano (2020, p. 539)”.
+* [[file:../comparacao.org::A /mudança comparada/ é a única][comparacao: A mudança comparada é a única]], p. 539 (a quarentena)
+- Frase: “A /mudança comparada/ é a única que altera o comportamento em
+  cada interface, e nela se lê a viscosidade: a quarentena depois de
+  três falhas seguidas no Login, para proteger a conta de quem tenta
+  adivinhar a senha, como na segunda versão do painel de Berry e Serrano
+  (2020, p. 539), [...]”. Até 2026-12-02, a quarentena era um item da
+  lista das 12 mudanças da segunda rodada, que saiu com a rodada do
+  código que cresce.
 - Trecho: “let us evolve our login panel specification: for version 2.0,
   after a fixed number of unsuccessful connection attempts, the whole
   system should freeze for a quarantine period.” (p. 539)

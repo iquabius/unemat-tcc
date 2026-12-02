@@ -30,33 +30,34 @@
   com fonte; a de categorias, e não artefatos, é da nota de referência
   docs/paradigma-modelo-e-notacao.md, seção "Unidade comparada e evidência: o TCC compara categorias".
 - Conferido: 2026-10-09.
-* [[file:../comparacao.org::A segunda \[\[gls:rodada\]\] muda o comportamento][comparacao: A segunda rodada muda o comportamento]], p. 161
-- Frase: “A segunda rodada muda o comportamento e faz o código crescer,
-  porque os efeitos da viscosidade mais aparecem nos problemas grandes e
-  difíceis (Green; Petre, 1996, p. 161): sem chegar a eles, o crescimento deixa
-  comparar a mesma mudança em dois tamanhos do código.” A citação cobre
-  só a primeira oração; a segunda é do método, o teste da mesma mudança
-  (p. 162, na entrada abaixo), e reconhece que as implementações
-  continuam pequenas, como diz a seção das limitações. Até 2026-11-29,
-  só “porque é nos problemas grandes que os efeitos da viscosidade mais
-  aparecem”, que justificava o crescimento pelos problemas grandes sem
-  dizer o que um crescimento pequeno dá à leitura.
+* [[file:../conclusao.org::Um trabalho futuro pode repetir][conclusao: Um trabalho futuro pode repetir]], p. 161
+- Frase: “Um trabalho futuro pode repetir a análise sobre o código que
+  cresce, com funcionalidades e requisitos de combinação de fluxos de
+  eventos acrescentados a cada interface, iguais nas quatro tecnologias,
+  porque os efeitos da viscosidade aparecem mais nos problemas grandes e
+  difíceis (Green; Petre, 1996, p. 161).” A citação cobre a razão; o
+  trabalho futuro e a forma do crescimento são do trabalho.
 - Trecho: “Nobody can do big, hard problems in their heads. Which is a
   pity, because those are the ones where the effects of viscosity will be
   most apparent.” (p. 161)
 - Lido em: =acervo/green1996d-cds-vpl.pdf=,
   p. 31 do PDF (p. 161).
-- Observação: até 2026-10-31, a frase estava no primeiro parágrafo da
-  subseção das rodadas. Até 2026-12-01, dizia só “nos problemas
-  grandes”, sem o “hard” do trecho; passou a “grandes e difíceis”.
-- Conferido: 2026-10-13; de novo em 2026-10-31 e em 2026-12-01.
-* [[file:../comparacao.org::Na segunda e na terceira \[\[gls:rodada\]\], a viscosidade][comparacao: Na segunda e na terceira rodada, a viscosidade]], p. 162
-- Frase: “a viscosidade compara a mesma mudança, preparada antes e feita de
-  fato, como no teste de Green e Petre (1996, p. 162)”.
+- Observação: até 2026-12-02, a frase justificava a rodada do código que
+  cresce na seção das rodadas de comparacao.org, que saiu com ela.
+- Conferido: 2026-10-13; de novo em 2026-10-31, 2026-12-01 e 2026-12-02.
+* [[file:../comparacao.org::Na segunda \[\[gls:rodada\]\], a viscosidade][comparacao: Na segunda rodada, a viscosidade]], p. 162
+- Frase: “Na segunda rodada, a viscosidade compara a mesma mudança,
+  preparada antes e feita de fato, como no teste de Green e Petre (1996,
+  p. 162), em duas notações: a da coluna de que o passo parte e a da
+  coluna nova.” Até 2026-12-02, “Na segunda e na terceira rodada, [...]
+  em dois tamanhos do código, na segunda, e em duas notações, na
+  terceira”; a rodada do código que cresce saiu, e com ela a entrada da
+  p. 161 (os efeitos da viscosidade nos problemas grandes), que
+  justificava o crescimento.
 - Trecho: “As a straw test of viscosity, we made the same change to each
   version of the rocket program”; “our straw test was conducted in two
   stages. First one author (TG) constructed a modification” (p. 162)
-- Lido em: o mesmo PDF, p. 32 (p. 162).
+- Lido em: =acervo/green1996d-cds-vpl.pdf=, p. 32 do PDF (p. 162).
 - Conferido: 2026-10-13; de novo em 2026-11-08.
 * [[file:../comparacao.org::Das três atividades, só a modificação][comparacao: Das três atividades, só a modificação]], p. 136 (critério)
 - Frase: “A compreensão depende de a estrutura da notação combinar com a
