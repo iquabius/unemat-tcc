@@ -33,11 +33,14 @@ do trabalho (seção "O protótipo"); 1 cm = 28,45 pt.
    `primeiras` e `terceira`, a ligação `leitura`, `linha`, `divisa`,
    `cantoimp`, `cantodec`, os rótulos dos eixos e a `amostra` da legenda;
    os comandos `\nagrade`, `\nagradecom` e `\iconegrade`; as cores
-   `cornucleo`, `corfaixa`, `corcantoimp` e `corcantodec`. O estilo `delineamento` (`imp`, `gra`, `rer`, `caixa`, `seta`, `ramo` e
-   `cadeia`), os comandos `\tecnologia`, `\imperativo`, `\granular` e
-   `\rerender` e as cores dos três modelos (`corimperativo`,
-   `corgranular` e `correrender`) continuam no preâmbulo, sem figura do
-   texto que os use em 01/11/2026. Nenhuma figura redefine cor. Por quê:
+   `cornucleo`, `corfaixa`, `corcantoimp` e `corcantodec`. O estilo `delineamento` (`imp`, `gra`, `rer`,
+   `caixa`, `seta`, `ramo` e `cadeia`), os comandos `\tecnologia`,
+   `\imperativo`, `\granular` e `\rerender` e as cores dos três modelos
+   (`corgrafite`, `corocre` e `corroxo`, com os nomes `corimperativo`,
+   `corgranular` e `correrender`), sem figura do texto que os usasse
+   desde 01/11/2026, saíram do preâmbulo depois da v0.13, em ae3b3017d
+   ("Tira do tcc.tex as cores e os comandos dos três modelos antigos").
+   Nenhuma figura redefine cor. Por quê:
    com a cor definida em cada figura, a troca de paleta muda uma figura
    e esquece a outra, e figuras de capítulos diferentes usam o mesmo
    código de cor.
@@ -115,8 +118,8 @@ do trabalho (seção "O protótipo"); 1 cm = 28,45 pt.
    3.º passos, duas linhas) e 44,1 pt (o 2.º, quatro linhas), e os nomes
    dos passos caíam em alturas diferentes.
 9. **Tipos.** Nas grades, e não nas figuras do delineamento, cujos
-   tipos o `\tecnologia` fixa, nem na figura adaptada, que leva os
-   tipos da original: o nome da tecnologia em
+   tipos o `\tecnologia` fixava (regra 1), nem na figura adaptada,
+   que leva os tipos da original: o nome da tecnologia em
    `\scriptsize` e negrito, pelo `\nagrade` e pelo `\nagradecom`, e a
    tecnologia secundária (o Effect, o RxJS) também em negrito, como o
    nome (decisão do autor em 10/11/2026; a regra de 05/11/2026 pedia o
@@ -156,8 +159,8 @@ do trabalho (seção "O protótipo"); 1 cm = 28,45 pt.
     de cada célula, a legenda diz o que cada tom marca, e o nome da
     tecnologia vai escrito na caixa. Figura nova usa estas cores, e não as
     dos três modelos (grafite #474747, ocre #9A6200 e roxo #7B3FA8, em
-    `corimperativo`, `corgranular` e `correrender`), que marcam só os
-    modelos de programação. Por quê: o tom frio marca o canto imperativo,
+    `corgrafite`, `corocre` e `corroxo`), que saíram do preâmbulo depois
+    da v0.13 (regra 1). Por quê: o tom frio marca o canto imperativo,
     o quente, o declarativo, e o núcleo se destaca nos dois cantos; o
     entorno, claro, fica na família do núcleo, e a lavanda dá cor ao furo
     do logo do Cycle.js. A paleta de antes de 26/10/2026 punha o texto
@@ -180,7 +183,7 @@ do trabalho (seção "O protótipo"); 1 cm = 28,45 pt.
     só quando estão no texto de
     um nó ou da matriz, ou no argumento de um comando de texto do LaTeX
     (`\textbf`, `\emph`) ou de um comando definido no documento
-    (`\nagrade`, `\nagradecom`, `\tecnologia`), por `\newcommand` ou
+    (`\nagrade`, `\nagradecom`, `\modo`), por `\newcommand` ou
     por outra forma de definição (`\renewcommand`, `\providecommand`,
     `\DeclareRobustCommand`, `\NewDocumentCommand`, `\def`). O texto escrito
     direto no argumento de `\parbox`, `\makebox` ou de outro comando de
