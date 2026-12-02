@@ -106,7 +106,7 @@
   Nele, o tratador de cada evento atribui o valor novo ao estado e escreve
   também a atualização de cada elemento da tela que depende dele, a
   [[gls:orquestracao]] por atribuição e a [[gls:propagacao]] manual: a tela se
-  monta uma vez e depois se altera a cada atualização, as duas tarefas que
+  monta no início e depois se altera a cada atualização, as duas tarefas que
   [[textcite:sperber2025][p. 28]] descrevem no MVC.
   Com essa [[gls:propagacao]], cabe ao programador escrever cada atualização que
   mantém a tela de acordo com o estado.

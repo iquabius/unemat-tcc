@@ -3,7 +3,7 @@
 
 * [[file:../comparacao.org::O \[\[gls:nucleo\]\] tem quatro \[\[glspl:tecnologia\]\]][comparacao: O núcleo tem quatro tecnologias]] (a propagação manual), p. 28
 - Frase: “a orquestração por atribuição e a propagação manual: a tela se
-  monta uma vez e depois se altera a cada atualização, as duas tarefas
+  monta no início e depois se altera a cada atualização, as duas tarefas
   que Sperber e Schlegel (2025, p. 28) descrevem no MVC.”
 - Trecho: “Update Keeping the view current with respect to the model
   involves two tasks: initially constructing the view by creating the
@@ -18,8 +18,11 @@
   2026-11-01, a chave sustentava na introdução a propagação manual, com
   as p. 28 e 32; saiu no corte “Corta a introdução e leva às seções 2 e
   3 o que é delas” e voltou aqui no reaproveitamento das citações
-  cortadas.
-- Conferido: 2026-11-02.
+  cortadas. Até 2026-12-01, a frase dizia “se monta uma vez”, onde a
+  fonte diz “initially”, e o Web Component cria linhas depois da
+  montagem; passou a “no início”, como a frase de modelos sobre o mesmo
+  trecho.
+- Conferido: 2026-11-02; de novo em 2026-12-01.
 
 * [[file:../modelos.org::No \[\[gls:mvc\]\], o modelo guarda][modelos: No MVC, o modelo guarda]] (o desafio Update), p. 28
 - Frase: “Para Sperber e Schlegel (2025, p. 28), manter a tela em dia com
