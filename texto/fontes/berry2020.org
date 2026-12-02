@@ -24,8 +24,9 @@
   rodada (ADR 0029); o nome da interface já a traz.
 - Conferido: 2026-10-13.
 * [[file:../comparacao.org::Contador: :: @@latex:\leavevmode@@ - a lista de contadores][comparacao: a lista das mudanças da segunda rodada]], p. 539 (a quarentena)
-- Frase: “a quarentena depois de três falhas seguidas, que Berry e Serrano
-  (2020, p. 539) acrescentam ao painel na segunda versão dele”.
+- Frase: “a quarentena depois de três falhas seguidas, para proteger a
+  conta de quem tenta adivinhar a senha, como na segunda versão do painel
+  de Berry e Serrano (2020, p. 539)”.
 - Trecho: “let us evolve our login panel specification: for version 2.0,
   after a fixed number of unsuccessful connection attempts, the whole
   system should freeze for a quarantine period.” (p. 539)
@@ -33,5 +34,10 @@
 - Observação: o texto de Berry e Serrano diz “a fixed number of
   successive unsuccessful connections”, e o exemplo deles chama o módulo
   com =run Freeze(max=5, attempts=3, ...)= (l. 70 da listagem, p. 539);
-  as três falhas seguidas do trabalho estão no ADR 0029.
-- Conferido: 2026-10-31.
+  as três falhas seguidas do trabalho estão no ADR 0029. Até 2026-12-01,
+  a frase dizia “que Berry e Serrano (2020, p. 539) acrescentam ao painel
+  na segunda versão dele, para proteger a conta [...]”, e o motivo podia
+  se ler como deles; a fonte põe a quarentena “To better illustrate
+  HipHop.js's temporal programming power”, sem motivo de segurança, que
+  é do trabalho.
+- Conferido: 2026-10-31; de novo em 2026-12-01.

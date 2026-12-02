@@ -556,9 +556,9 @@
       pede [[cite:w3c2024][critério 2.5.7]], com o foco no contador movido;
   - Login com Quarentena: :: @@latex:\leavevmode@@
     - o “lembrar meu nome”, para o usuário não digitar o nome a cada entrada;
-    - a quarentena depois de três falhas seguidas, que
-      [[textcite:berry2020][p. 539]] acrescentam ao painel na segunda versão
-      dele, para proteger a conta de quem tenta adivinhar a senha;
+    - a quarentena depois de três falhas seguidas, para proteger a conta de quem
+      tenta adivinhar a senha, como na segunda versão do painel de
+      [[textcite:berry2020][p. 539]];
   - Placar ao Vivo: :: @@latex:\leavevmode@@
     - a queda simulada da conexão, com reconexão automática como a do
       =EventSource= do navegador [[cite:whatwg2026][§ 9.2.1]] e com o aviso
