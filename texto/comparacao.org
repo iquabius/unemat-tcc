@@ -318,7 +318,8 @@
   JSX.
 
   O /[[gls:sinal-escrito]]/ é o que se lê no código-fonte, como uma palavra, um
-  operador ou uma chamada.
+  operador ou uma chamada, e em que aparece uma diferença entre duas
+  [[glspl:notacao]].
   Em cada diferença, a análise diz em que parte da [[gls:notacao]] está o sinal:
   na [[gls:orquestracao]], na [[gls:propagacao]], na [[gls:montagem]] da tela ou
   no [[gls:modelo-compon]].
