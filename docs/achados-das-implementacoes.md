@@ -156,7 +156,7 @@ Lista; o *desktop* ainda não é plataforma do TCC
 Leitura de subagentes durante a revisão do *benchmark* de notação, sem
 teste que a confirme. As medidas dos protótipos estão em
 `docs/metodo-da-avaliacao.md`, seção "*Benchmark* de notação e
-requisitos da segunda rodada".
+requisitos do código que cresce".
 
 - **A rotação perde o estado de modos diferentes no Android**
   (dependências ocultas, propensão a erros): no Compose, o Formulário
@@ -174,7 +174,7 @@ requisitos da segunda rodada".
 - **A espera de 300 ms ficou na Busca da primeira rodada até 17/10/2026**
   (commits `e6b75d4` a `0c98a60`, que a tiraram): o ADR 0002
   (11/10/2026) a tirou da primeira rodada para acrescentá-la na segunda
-  rodada, mas o item 1 do `casos/busca-com-sugestoes/README.org` e as
+  rodada (a do código que cresce, que saiu em 02/12/2026), mas o item 1 do `casos/busca-com-sugestoes/README.org` e as
   implementações ainda a têm (por exemplo,
   `casos/busca-com-sugestoes/react/src/main.tsx:29-58`, onde o estado
   `pedido` existe por causa dela). Ela ocupa cerca de 4 linhas de
@@ -273,7 +273,8 @@ Swing e JavaFX, com a tela do JavaFX em código, no Formulário.
   `putClientProperty("dica", ...)`, que o `Estilo` lê e pinta. Uma chave
   escrita errada na tela ou no `Estilo` some com a dica sem erro nenhum.
   As duas telas têm duas linhas, uma por campo; a diferença é do
-  *toolkit*, e o FlatLaf, na terceira rodada, a mantém com a chave dele
+  *toolkit*, e o FlatLaf, na terceira rodada de então (a da biblioteca
+  do ecossistema, que saiu), a mantém com a chave dele
   (`JTextField.placeholderText`).
 
 ## 17/10/2026, Login no Android (commits `edcbcf8` a `10fc5f6` e seguinte)

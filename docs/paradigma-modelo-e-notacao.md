@@ -52,7 +52,7 @@ Do mais abstrato ao mais concreto:
 | Modelo de computação | "a formal system that defines a language and how sentences of the language [...] are executed by an abstract machine" | Van Roy e Haridi 2004, p. 29 | o mesmo nas tecnologias web (TypeScript) |
 | Modelo de programação | "the programming techniques and design principles made possible by the computation model"; "always built on top of a computation model" | Van Roy e Haridi 2004, p. xiii e 29 | o que se compara: o modo de coordenar evento, estado e tela, a célula de um modo de orquestração e um de propagação |
 | Arquitetura, padrão | a organização da aplicação (MVC, MVU) ou de uma relação entre objetos (*Observer*) | Sperber e Schlegel 2025, p. 28 e 32; Van Roy e Haridi 2004, p. 534 (padrão de projeto) | vizinho: organiza a aplicação, e não o modo de escrever o estado, os derivados e a tela |
-| Tecnologia | o produto que se instala, que a documentação chama de biblioteca, *framework*, *toolkit* ou plataforma | seção "Os vizinhos: biblioteca, *framework*, *toolkit*, documentações" | no núcleo, Web Component, Lit, React e Solid, com os passos da terceira rodada (ADR 0013); fora da análise, Web Component com *signals*, Cycle.js (ADR 0042), Angular, Views e Compose |
+| Tecnologia | o produto que se instala, que a documentação chama de biblioteca, *framework*, *toolkit* ou plataforma | seção "Os vizinhos: biblioteca, *framework*, *toolkit*, documentações" | no núcleo, Web Component, Lit, React e Solid, com os passos da segunda rodada (ADR 0013); fora da análise, Web Component com *signals*, Cycle.js (ADR 0042), Angular, Views e Compose |
 | Notação | "the perceived marks or symbols that are combined to build an information structure"; "what the user sees and edits" | Green e Blackwell 1998, p. 8; Blackwell e Green 2003, p. 114 | a forma escrita de um modelo de programação numa tecnologia |
 | Abstração | o que "changes the notation", quase sempre por expansão; a linguística ganha sintaxe própria, traduzida para a linguagem núcleo | Green e Blackwell 1998, p. 24; Van Roy e Haridi 2004, p. 38-40 | o *callback* registrado, o componente reexecutado, o *signal*, o *hook* |
 
@@ -104,7 +104,7 @@ Custos que o texto precisa declarar:
   uma tecnologia só, salvo a de atribuição × re-renderização, e a
   conclusão sobre ela generaliza a partir de uma implementação (ADR
   0021); o Web Component, o Lit, o React e o Solid implementam as cinco
-  interfaces, e os passos da terceira rodada, o Login e o Placar ao Vivo
+  interfaces, e os passos da segunda rodada, o Login e o Placar ao Vivo
   (ADRs 0013 e 0029);
 - **a mesma célula em duas notações**: o Lit, no núcleo, escreve a
   célula do React, atribuição × re-renderização, numa classe e com o
@@ -119,13 +119,13 @@ Custos que o texto precisa declarar:
 Uma comparação por tecnologia seguiria a forma usual, mas responderia
 qual tecnologia, e não qual modelo de programação. O núcleo existe para
 que a célula possa ser comparada, e cada passo muda no máximo um modo de
-um eixo (ADR 0013). Na primeira e na segunda rodada, o passo do Web
+um eixo (ADR 0013). Na primeira rodada, o passo do Web
 Component ao Lit muda a propagação, de manual a re-renderização, e parte
 da montagem da tela, o que o texto declara; a diferença se atribui à
 propagação pelo sinal escrito (ADR 0021). O passo do Lit ao React não
 muda eixo, só a montagem, do *template* ao JSX, e o modelo de componente,
 da classe à função, e é o controle; o do React ao Solid muda a
-propagação, de re-renderização a granular. Na terceira rodada,
+propagação, de re-renderização a granular. Na segunda rodada,
 no Login e no Placar ao Vivo, o quadrado (o React e o Solid nas três
 orquestrações) lê se a diferença num eixo depende do modo no outro; as
 escadas do React e do Solid descem a orquestração, de atribuição a
@@ -146,16 +146,16 @@ cada.
 | atribuição × manual | Web Component (núcleo) | o *callback* registrado atribui o estado, e o programador escreve a atualização da tela passo a passo | HTML num texto, atribuído ao `innerHTML` uma vez, e `createElement` nas partes repetidas |
 | atribuição × re-renderização | Lit e React (núcleo) | o *callback* chama o *setter*; o componente inteiro é a expressão do estado, que o ambiente de execução reexecuta a cada alteração (no Lit, o `render()`), e o derivado é uma constante no corpo | JSX, no React; *template* `html`, no Lit |
 | atribuição × granular | Solid (núcleo) | o *callback* chama o *setter*; o código em que se escreve o derivado não roda de novo a cada renderização (`createMemo` ou uma função lida num trecho da tela), e a leitura se marca com uma chamada, traço do Solid (ADR 0049) | JSX numa função, num dialeto um pouco diferente |
-| sequencial × manual | Web Component com Effect (núcleo, terceira rodada) | o código espera o próximo evento, com `yield*`, e segue em ordem | a do Web Component |
-| mensagem × re-renderização | React com `useReducer` (núcleo, terceira rodada) | o evento vira uma mensagem, tratada por uma função `update` pura | JSX |
-| mensagem × granular | Solid com mensagem (núcleo, terceira rodada) | o evento vira uma mensagem, tratada por um *reducer* que alimenta um *store* | JSX numa função |
-| acumulação × re-renderização | React com RxJS (núcleo, terceira rodada) | o estado se define sobre o fluxo de eventos, sem *setter* | JSX |
-| acumulação × granular | Solid com RxJS (núcleo, terceira rodada) | idem | JSX numa função |
-| acumulação × combinadores | React com derivados no RxJS (núcleo, terceira rodada) | o estado se define sobre o fluxo de eventos, e os derivados, com operadores sobre fluxos que nomeiam as fontes | JSX |
+| sequencial × manual | Web Component com Effect (núcleo, segunda rodada) | o código espera o próximo evento, com `yield*`, e segue em ordem | a do Web Component |
+| mensagem × re-renderização | React com `useReducer` (núcleo, segunda rodada) | o evento vira uma mensagem, tratada por uma função `update` pura | JSX |
+| mensagem × granular | Solid com mensagem (núcleo, segunda rodada) | o evento vira uma mensagem, tratada por um *reducer* que alimenta um *store* | JSX numa função |
+| acumulação × re-renderização | React com RxJS (núcleo, segunda rodada) | o estado se define sobre o fluxo de eventos, sem *setter* | JSX |
+| acumulação × granular | Solid com RxJS (núcleo, segunda rodada) | idem | JSX numa função |
+| acumulação × combinadores | React com derivados no RxJS (núcleo, segunda rodada) | o estado se define sobre o fluxo de eventos, e os derivados, com operadores sobre fluxos que nomeiam as fontes | JSX |
 
-No núcleo, a primeira e a segunda rodada leem a célula do Web Component,
-a do Lit e do React e a do Solid; a terceira acrescenta as seis dos
-passos, no Login e no Placar ao Vivo (ADRs 0013 e 0029).
+No núcleo, a primeira rodada lê a célula do Web Component, a do Lit e
+do React e a do Solid; a segunda acrescenta as seis dos passos, no
+Login e no Placar ao Vivo (ADRs 0013 e 0029).
 
 O Solid e o React diferem também no dialeto do JSX (`className` e
 `class`) e em `&&` e `.map` contra `<Show>` e `<For>`. Até 18/10/2026, o modelo com duas
@@ -1081,3 +1081,10 @@ JavaScript, com o navegador e o laço de eventos, e a contestar o
 paradigma também com Michaelson (2020) e com a citação direta de Kiss
 (2014, p. 56); os trechos que ela não cita foram para a subseção "O
 modelo de computação do JavaScript e a contestação".
+
+Em 02/12/2026, a avaliação passou a duas rodadas (ADR 0029): a do
+código que cresce saiu, e a da refatoração passou de terceira a
+segunda. A tabela dos termos, "Unidade comparada e evidência: o TCC
+compara categorias" e "As tecnologias por modelo de programação"
+diziam os passos na terceira rodada e o Web Component, o Lit, o React
+e o Solid na primeira e na segunda.

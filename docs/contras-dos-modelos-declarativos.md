@@ -127,7 +127,8 @@ resumem na p. 33.
 | Também no *callback* | Kiss 2014 | 118-119 | copia a definição de Bainomugisha et al. e acrescenta: "Glitches are not exclusive to FRP. They can also happen in classical callback code such as in JavaFX"; o Scala.Rx e o Elm os evitam sozinhos, o ReactFX dá meios de evitá-los à mão; "If the paradigm automatically prevents glitches then this is a win" | conferido em 26/10/2026, `acervo/kiss2014-oo-fp-gui.pdf`, Apêndice E |
 | O teste que Kiss propõe | Kiss 2014 | 104 | como trabalho futuro, "A requirement that tests for the absence of glitches" | conferido em 26/10/2026 |
 
-No Placar ao Vivo, a carteira, que entrou na segunda rodada e foi
+No Placar ao Vivo, a carteira, que entrou na segunda rodada (a do
+código que cresce, que saiu em 02/12/2026) e foi
 trocada pelo bolão, não mostrou glitch no sentido de Kiss
 (`docs/metodo-da-avaliacao.md`, a linha "Carteira no Placar ao Vivo").
 

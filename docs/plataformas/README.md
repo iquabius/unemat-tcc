@@ -4,9 +4,10 @@ Referência. O índice das notas de `docs/plataformas/`: a web, em que a
 análise fica, com as tecnologias do núcleo por modelo de programação, e o Android e o *desktop*, fora da análise desde
 17/10/2026, como referência para os trabalhos futuros da conclusão.
 
-**Conclusão (10/11/2026).** A análise fica só na web, em TypeScript
-(ADR 0001). O núcleo é o Web Component, o Lit, o React e o Solid, com os
-passos da terceira rodada ao Web Component com Effect, ao React com
+**Conclusão (10/11/2026, revista em 02/12/2026).** A análise fica só na
+web, em TypeScript (ADR 0001). O núcleo é o Web Component, o Lit, o
+React e o Solid, com os passos da segunda rodada, a da refatoração, ao
+Web Component com Effect, ao React com
 `useReducer`, ao React com RxJS, ao React com derivados no RxJS, ao Solid
 com mensagem e ao Solid com RxJS (ADRs 0013 e 0029), sem entorno; o
 Web Component com *signals* saiu em 31/10/2026, e o código dele fica no
@@ -45,13 +46,15 @@ As notas:
   *layout*, a documentação, as medidas de uso e a literatura cinzenta;
 - `bibliotecas-de-formulario.md`: a biblioteca de formulário de cada
   tecnologia na Reserva de Passagem, medida em 25/10/2026 para a
-  terceira rodada e guardada para os trabalhos futuros (ADR 0029);
+  vertente do ecossistema da terceira rodada de então e guardada para os
+  trabalhos futuros em 31/10/2026 (ADR 0029);
 - `bibliotecas-de-inscricao-e-reconexao.md`: a biblioteca que trata a
   inscrição e a reconexão no Placar ao Vivo, medida e guardada do mesmo
   jeito;
 - `medida-das-bibliotecas.md`: os eixos, as janelas, o filtro e as
   variantes de regra com que se mede a forma de cada vertente da
-  terceira rodada, a sensibilidade da escolha e as medidas da máquina de
+  terceira rodada de então, que foram aos trabalhos futuros em
+  31/10/2026, a sensibilidade da escolha e as medidas da máquina de
   estados, da API nova da plataforma e dos padrões de projeto (medida de
   08/11/2026);
 - `scripts-da-medida/`: o código que fez essa medida e a de 25/10/2026,

@@ -149,13 +149,14 @@ Em `docs/plataformas/`, as tecnologias, com a data de cada observação:
   recurso do JavaScript usado nas listagens e nas implementações, a
   edição que o texto cita e a `lib` do `tsc` das listagens;
 - `bibliotecas-de-formulario.md` (Referência): a biblioteca de
-  formulário de cada tecnologia na Reserva de Passagem, na terceira
-  rodada, e as medidas das tecnologias que saíram da análise;
+  formulário de cada tecnologia na Reserva de Passagem, na vertente do
+  ecossistema da terceira rodada de então, que saiu da avaliação, e as
+  medidas das tecnologias que saíram da análise;
 - `bibliotecas-de-inscricao-e-reconexao.md` (Referência): a biblioteca
   que trata a inscrição e a reconexão no Placar ao Vivo, por tecnologia,
-  na terceira rodada;
+  na mesma vertente;
 - `medida-das-bibliotecas.md` (Referência): como se mede o uso de cada
-  candidata a forma de uma vertente da terceira rodada, os eixos além dos
+  candidata a forma de uma vertente da terceira rodada de então, os eixos além dos
   downloads, a janela de cada eixo, o filtro de depreciação e manutenção
   e as variantes de regra, com a sensibilidade da escolha por interface e
   tecnologia e as medidas das vertentes sem nota própria;

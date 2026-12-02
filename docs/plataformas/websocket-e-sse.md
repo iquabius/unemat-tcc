@@ -10,7 +10,10 @@ texto onde a diferença couber. Em 31/10/2026, a biblioteca do
 ecossistema foi aos trabalhos futuros, o Placar ao Vivo ficou no SSE em
 todas as rodadas (ADR 0029), e o ADR 0031 saiu
 (`docs/processo/historico-dos-adrs.md`); as citações dele abaixo valem
-para a decisão de 25/10/2026. Cada afirmação leva a fonte e a data em que foi lida.
+para a decisão de 25/10/2026. Em 02/12/2026, a rodada do código que
+cresce saiu, e com ela a reconexão e a frequência do Placar ao Vivo
+(ADR 0029): nesta nota, a "segunda rodada" é a dela, e a terceira e a
+quarta são de desenhos anteriores. Cada afirmação leva a fonte e a data em que foi lida.
 
 **Conclusão (24/10/2026).** Os dois atendem "só servidor → cliente", a
 inscrição e o cancelamento. A diferença que importa à coordenação é a
@@ -81,9 +84,9 @@ comum e a adoção do WebSocket estagnou.
 | Cancelamento (a limpeza ao sair da tela) | `close()` | `close()`: aborta o *fetch* e põe CLOSED (§9.2.2) |
 | Só servidor → cliente | subconjunto do que o protocolo dá; o canal de volta fica ocioso | é o que a especificação define |
 | Pausa e retomada pelo usuário | fechar e reabrir, ou uma mensagem de controle ao servidor que a aplicação define; o protocolo não retoma de onde parou | pausar é `close()`; retomar é um objeto novo, que nasce sem `Last-Event-ID`: a retomada exata pede o último id na URL, ou o estado inteiro do servidor ao conectar |
-| Reconexão depois de queda (segunda rodada) | do programador: o tratador de `close` distingue a pausa (1000) da queda (1006), agenda a tentativa com espera crescente, cancela o relógio se o usuário pausar no meio e reinscreve os tratadores no socket novo (RFC 6455, §7.2.1 e §7.2.3) | do navegador: espera o *reconnection time*, envia o `Last-Event-ID`, dispara `error` a cada tentativa; o servidor regula por `retry:` e manda parar com 204 (§9.2.3 e §9.2.6) |
+| Reconexão depois de queda (segunda rodada, saiu em 02/12/2026) | do programador: o tratador de `close` distingue a pausa (1000) da queda (1006), agenda a tentativa com espera crescente, cancela o relógio se o usuário pausar no meio e reinscreve os tratadores no socket novo (RFC 6455, §7.2.1 e §7.2.3) | do navegador: espera o *reconnection time*, envia o `Last-Event-ID`, dispara `error` a cada tentativa; o servidor regula por `retry:` e manda parar com 204 (§9.2.3 e §9.2.6) |
 | Nova tentativa com espera crescente | do programador | opcional do navegador; o programador não controla nem vê |
-| Frequência escolhida pelo usuário (segunda rodada) | o cliente envia a frequência pelo próprio socket | sem canal de volta: URL nova (reinicia a inscrição e perde o `Last-Event-ID`), requisição HTTP à parte que o servidor associa à conexão (§9.2.7 sugere um id na URL), ou o cliente descarta no próprio estado |
+| Frequência escolhida pelo usuário (segunda rodada, saiu em 02/12/2026) | o cliente envia a frequência pelo próprio socket | sem canal de volta: URL nova (reinicia a inscrição e perde o `Last-Event-ID`), requisição HTTP à parte que o servidor associa à conexão (§9.2.7 sugere um id na URL), ou o cliente descarta no próprio estado |
 | Detectar que caiu | `close` com `wasClean=false` e 1006; sem *ping* no script | `error` com `readyState`; sem código nem razão |
 | Um lote por segundo, em texto | cabe | cabe; o exemplo da própria especificação é um *ticker* de ações (§9.2.6) |
 
@@ -150,3 +153,6 @@ abertura passou a dizer que a nota serviu à decisão.
 
 Em 10/11/2026, a abertura passou às cinco interfaces do ADR 0002 de
 09/11/2026.
+
+Em 02/12/2026, a abertura ganhou a correspondência das rodadas depois
+do corte da rodada do código que cresce (ADR 0029).

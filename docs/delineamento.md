@@ -8,7 +8,7 @@ implementado, uma tarefa fechada. O texto resume o que não se controla
 nas limitações de `texto/intro.org`, no parágrafo que abre por "O
 delineamento tem limitações".
 
-**Conclusão (10/11/2026, revista em 21/11/2026).** O delineamento fixa a
+**Conclusão (10/11/2026, revista em 21/11/2026 e em 02/12/2026).** O delineamento fixa a
 linguagem e o modelo de computação (TypeScript, só na web), a
 especificação de cada interface, o domínio, as duas regras comuns da
 primeira rodada (mensagens de status anunciadas; limpeza ao sair da
@@ -16,9 +16,9 @@ tela), a aparência, num `estilo.css` comum fora da notação, e as
 dependências: cada implementação usa só o que a tecnologia traz. O
 modelo de programação é a célula de dois eixos, a propagação e a
 orquestração (ADR 0021), e o núcleo muda no máximo um modo por passo
-(ADR 0013): na primeira e na segunda rodada, a propagação, do Web
+(ADR 0013): na primeira rodada, a propagação, do Web
 Component ao Lit e do React ao Solid, com o passo do Lit ao React como
-controle; na terceira, no Login e no Placar ao Vivo, os seis passos do
+controle; na segunda, no Login e no Placar ao Vivo, os seis passos do
 ADR 0029, que levam o código até a fileira sequencial e até o
 declarativo nos dois eixos, e duas leituras sem código novo, que com o
 React contra o Solid fecham o quadrado do React e do Solid nas três
@@ -42,7 +42,7 @@ que se confunde com o desenho da tela (`GLOSSARY.md`, Delineamento).
 | Variável | Como se controla | De onde vem | Estado em 31/10/2026 |
 |---|---|---|---|
 | Linguagem e modelo de computação | TypeScript em modo `strict` em todas as tecnologias, só na web | ADRs 0001 e 0021; `GLOSSARY.md`, Modelo de computação | controlado |
-| Especificação | as implementações de uma interface seguem o mesmo `spec.md` do OpenSpec, com os mesmos textos, regras e dados, e cada mudança entre rodadas entra como *delta spec* | ADRs 0002, 0013 e 0030; `interfaces-graficas/AGENTS.md` | controlado na Reserva de Passagem, no Login e no Placar ao Vivo; a Planilha ainda sem especificação (situação de 26/10/2026, sem a Busca e o Desenhador de Círculos, que saíram em 09/11/2026) |
+| Especificação | as implementações de uma interface seguem o mesmo `spec.md` do OpenSpec, com os mesmos textos, regras e dados, e a mudança comparada da viscosidade entra como *delta spec* | ADRs 0002, 0013 e 0030; `interfaces-graficas/AGENTS.md` | controlado na Reserva de Passagem, no Login e no Placar ao Vivo; a Planilha ainda sem especificação (situação de 26/10/2026, sem a Busca e o Desenhador de Círculos, que saíram em 09/11/2026) |
 | Teste de conformidade | as mesmas verificações, na mesma ordem, contra cada implementação, cada uma com o nome de um cenário da especificação, conferido por `npm run conferir-especificacao`; colado no console | `interfaces-graficas/AGENTS.md` | controlado; a exceção do *canvas* do Desenhador de Círculos, sem texto que o teste leia, saiu com ele em 09/11/2026 |
 | Regras comuns da primeira rodada | em todas as interfaces, as mensagens de status ficam numa região anunciada (`role="status"`, WCAG 2.2, 4.1.3), e vale a limpeza ao sair da tela; o teste de conformidade confere as duas, a segunda contando no domínio os relógios, as conexões e as requisições abertas | ADR 0029 | a região anunciada, nas cinco interfaces; a limpeza, nas três que abrem relógios, conexões, requisições ou ouvintes, todas menos o Contador e a Planilha (situação de 31/10/2026, contada nas cinco que ficaram em 09/11/2026) |
 | Dependências | cada implementação usa só o que a tecnologia traz, sem bibliotecas além das que fazem parte dela: o RxJS nas implementações com RxJS e o Effect no Web Component com Effect | ADR 0029; `GLOSSARY.md`, Tecnologia | controlado |
@@ -50,8 +50,8 @@ que se confunde com o desenho da tela (`GLOSSARY.md`, Delineamento).
 | Aparência e comportamento | capturas de cada cena, idênticas entre as tecnologias; o estilo e o *layout* estáticos ficam no `estilo.css` comum da interface, que a tela cita por classes, em *light DOM*, em todas as rodadas, e só o valor que depende do estado entra na notação (até 09/11/2026, a posição do menu do Desenhador de Círculos) | ADR 0041 | controlado; nenhuma implementação chama `attachShadow`, e o Lit desenha no próprio elemento, pelo `createRenderRoot()` |
 | Versões | fixadas no `package-lock.json`; o `solid-js` na 1.9 | `texto/comparacao.org`, nota `versoes`; ADR 0013 | controlado |
 | DCs | as 14, percorridas em cada interface e em cada rodada | ADR 0017 | controlado desde 11/10/2026 |
-| Mudança da segunda rodada | a mesma funcionalidade ou o mesmo requisito de combinação de fluxos de eventos, um por versão, primeiro no Web Component e no React, depois no Solid e por último no Lit; latências, tentativas, prazos e intervalos fixos no domínio | ADR 0029 | a fazer; 12 mudanças, 56 versões |
-| Interfaces por tecnologia | o Web Component, o Lit, o React e o Solid implementam as cinco interfaces; a terceira rodada, o Login e o Placar ao Vivo; o prazo só corta pela ordem fixada antes | ADRs 0013 e 0029 | 20 implementações na primeira rodada, em `nucleo/` |
+| Mudança comparada | a mesma mudança, a quarentena no Login e o filtro dos jogos no Placar ao Vivo, sobre o código da primeira rodada no Web Component, no React e no Solid e em cada coluna nova da segunda; latências, tentativas, prazos e intervalos fixos no domínio | ADRs 0029 e 0050 | em 02/12/2026, as 6 versões sobre a primeira rodada prontas, da rodada do código que cresce, que saiu; as 12 das colunas novas, a fazer |
+| Interfaces por tecnologia | o Web Component, o Lit, o React e o Solid implementam as cinco interfaces; a segunda rodada, o Login e o Placar ao Vivo; o prazo só corta pela ordem fixada antes | ADRs 0013 e 0029 | 20 implementações na primeira rodada, em `nucleo/` |
 
 ## O que um passo isola
 
@@ -60,17 +60,17 @@ Cada passo do núcleo muda no máximo um modo de um eixo (ADRs 0013 e
 
 | Passo | Rodada | Muda | Fica igual | De onde vem |
 |---|---|---|---|---|
-| Web Component → Lit | primeira e segunda, nas cinco interfaces | a propagação, de manual a re-renderização, com a cópia dos mapas das fórmulas e dos valores, que o Web Component altera no lugar, na Planilha; com ela, parte da montagem (o *template* `html` e o `map`) | o modelo de componente (classe que estende `HTMLElement`) e a orquestração por atribuição | ADRs 0013 e 0021 |
-| Lit → React | primeira e segunda, nas cinco interfaces | nenhum eixo: é o controle, com a montagem do *template* ao JSX e o modelo de componente da classe à função | a célula (atribuição × re-renderização), a especificação, o domínio | ADR 0013 |
-| React → Solid | primeira e segunda, nas cinco interfaces | a propagação, de re-renderização a granular | o JSX, num dialeto um pouco diferente, e a orquestração por atribuição | ADR 0013; [`plataformas/web.md`](plataformas/web.md#tecnologias-por-modelo-de-programação) |
-| Web Component → Web Component com Effect | terceira | a orquestração, de atribuição a sequencial, com a espera escrita como `yield*` | a propagação manual e a montagem | ADR 0029 |
-| React → React com `useReducer` | terceira | a orquestração, de atribuição a mensagem | a propagação, os derivados no corpo | ADR 0029 |
-| React com `useReducer` → React com RxJS | terceira | a orquestração, de mensagem a acumulação, o mesmo *reducer* no `scan` | os derivados no corpo | ADR 0029 |
-| Solid → Solid com mensagem | terceira | a orquestração, de atribuição a mensagem, com o *reducer* que alimenta um *store* | a propagação granular | ADR 0029 |
-| Solid com mensagem → Solid com RxJS | terceira | a orquestração, de mensagem a acumulação, o mesmo *reducer* no `scan` | a propagação granular | ADR 0029 |
-| React com RxJS → React com derivados no RxJS | terceira | a propagação dos derivados, do corpo aos combinadores | a orquestração e a ligação com a tela | ADR 0029 |
-| React com `useReducer` × Solid com mensagem | terceira, leitura sem código novo | a propagação, de re-renderização a granular | a orquestração por mensagem | ADR 0029 |
-| React com RxJS × Solid com RxJS | terceira, leitura sem código novo | a propagação, de re-renderização a granular | a orquestração por acumulação | ADR 0029 |
+| Web Component → Lit | primeira, nas cinco interfaces | a propagação, de manual a re-renderização, com a cópia dos mapas das fórmulas e dos valores, que o Web Component altera no lugar, na Planilha; com ela, parte da montagem (o *template* `html` e o `map`) | o modelo de componente (classe que estende `HTMLElement`) e a orquestração por atribuição | ADRs 0013 e 0021 |
+| Lit → React | primeira, nas cinco interfaces | nenhum eixo: é o controle, com a montagem do *template* ao JSX e o modelo de componente da classe à função | a célula (atribuição × re-renderização), a especificação, o domínio | ADR 0013 |
+| React → Solid | primeira, nas cinco interfaces | a propagação, de re-renderização a granular | o JSX, num dialeto um pouco diferente, e a orquestração por atribuição | ADR 0013; [`plataformas/web.md`](plataformas/web.md#tecnologias-por-modelo-de-programação) |
+| Web Component → Web Component com Effect | segunda | a orquestração, de atribuição a sequencial, com a espera escrita como `yield*` | a propagação manual e a montagem | ADR 0029 |
+| React → React com `useReducer` | segunda | a orquestração, de atribuição a mensagem | a propagação, os derivados no corpo | ADR 0029 |
+| React com `useReducer` → React com RxJS | segunda | a orquestração, de mensagem a acumulação, o mesmo *reducer* no `scan` | os derivados no corpo | ADR 0029 |
+| Solid → Solid com mensagem | segunda | a orquestração, de atribuição a mensagem, com o *reducer* que alimenta um *store* | a propagação granular | ADR 0029 |
+| Solid com mensagem → Solid com RxJS | segunda | a orquestração, de mensagem a acumulação, o mesmo *reducer* no `scan` | a propagação granular | ADR 0029 |
+| React com RxJS → React com derivados no RxJS | segunda | a propagação dos derivados, do corpo aos combinadores | a orquestração e a ligação com a tela | ADR 0029 |
+| React com `useReducer` × Solid com mensagem | segunda, leitura sem código novo | a propagação, de re-renderização a granular | a orquestração por mensagem | ADR 0029 |
+| React com RxJS × Solid com RxJS | segunda, leitura sem código novo | a propagação, de re-renderização a granular | a orquestração por acumulação | ADR 0029 |
 
 Os pares de antes saíram da análise e estão nos trabalhos futuros da
 conclusão: a cadeia de 25/10/2026 (Web Component → Web Component com
@@ -94,7 +94,7 @@ código, no *desktop*, até 17/10/2026, com o que cada um acrescentava em
 | Idioma de estilo do ecossistema | o estilo fica fora da notação em todas as tecnologias, e o que cada ecossistema usa não entra: no React, o Tailwind, os CSS Modules e o styled-components (State of React 2025, amostra autosselecionada); nos *widgets* empacotados, o `<style>` no *shadow root*; as DCs não veem a mistura de estilo e componente, nem as dependências ocultas do HTML com o CSS, e o código do React pode parecer pouco realista a quem é do ecossistema | ainda não: a separação entre a estrutura e o estilo por CSS, que no *desktop* o JavaFX faz nos componentes da interface e o Swing só no conteúdo em HTML (as documentações do OpenJFX e do `javax.swing.text.html.StyleSheet`, conferidas em 21/11/2026), e o lugar do estilo vão ao método e às limitações de `texto/intro.org` | ADR 0041; [`plataformas/web.md`](plataformas/web.md#onde-ficam-o-estilo-e-o-layout) |
 | Avaliador | uma pessoa só, o autor, que construiu o que avalia, com familiaridade desigual, maior com o React | limitações (Hertzum e Jacobsen 2003, p. 183) e "A avaliação" (Dagit et al. 2006), em `texto/comparacao.org` | — |
 | Origem das implementações | as atuais foram geradas com agentes de IA, em parte a partir de implementações que o autor escrevera antes no CodeSandbox, e não se sabe de quais | "Os controles e o teste de conformidade" de `texto/comparacao.org`, numa frase, desde 01/11/2026; a declaração completa, no apêndice `texto/latex/apendices/ia.tex` | `docs/processo/implementacoes-no-codesandbox.md` |
-| Tamanho das interfaces | pequenas; a segunda rodada as faz crescer por mudanças acrescentadas (ADR 0029), mas o que só aparece em programa grande continua de fora | limitações | Stol e Fitzgerald (2018, p. 11:10) e Green e Blackwell (1998, p. 62), candidatas (`docs/metodo-da-avaliacao.md`, seção "Programas de brinquedo: isolar uma escolha e o limite do tamanho") |
+| Tamanho das interfaces | pequenas, num tamanho só: a rodada do código que cresce, que as fazia crescer por mudanças acrescentadas, saiu em 02/12/2026 (ADR 0029), e a análise não diz se a diferença se mantém quando o código cresce; o que só aparece em programa grande continua de fora | limitações | Stol e Fitzgerald (2018, p. 11:10) e Green e Blackwell (1998, p. 62), candidatas (`docs/metodo-da-avaliacao.md`, seção "Programas de brinquedo: isolar uma escolha e o limite do tamanho") |
 | Origem do *benchmark* de notação | três interfaces adaptam o 7GUIs (Contador, Reserva de Passagem, Planilha), o Login adapta Berry e Serrano (2020), o Placar ao Vivo, Meijer (2012) | limitações (Sim et al. 2003, p. 76) | ADR 0002 |
 
 ## O que cada par isola, DC a DC
@@ -118,7 +118,7 @@ citadas não foram reconferidas. Em 17/10/2026 (tcc-z2jq), a espera de
 300 ms saiu da Busca da primeira rodada, e com ela o `setTimeout` no
 tratador do Web Component e o `useEffect` com o `pedido` do React, que a
 tabela cita; a diferença que esses trechos mostravam fica para o filtro
-dos jogos do Placar ao Vivo, na segunda rodada, onde a espera volta
+dos jogos do Placar ao Vivo, na mudança comparada da viscosidade, onde a espera volta
 depois da saída da Busca em 09/11/2026 (ADR 0050).
 
 | | Web Component × Lit | React × Solid |
