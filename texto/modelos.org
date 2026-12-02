@@ -367,8 +367,8 @@ trabalhos relacionados.
   Mesmo assim, há fontes que dão o rótulo à [[gls:tecnologia]] inteira.
   Para [[textcite:courtney2003][p. 107]], o Java com Swing é um /toolkit/
   “imperativo”; para [[textcite:disch2025][p. 93]], a maioria dos /frameworks/
-  de interface atuais é imperativa, porque o estado é mutável e compartilhado, e
-  os /callbacks/ o leem e o alteram.
+  de interface atuais usa um modo de programar imperativo, baseado no estado
+  mutável e compartilhado que os /callbacks/ leem e alteram.
   Este trabalho fica com a leitura por parte, e não com o rótulo: dá o grau a
   cada eixo do [[gls:modelo-prog]], e não à [[gls:tecnologia]].
 

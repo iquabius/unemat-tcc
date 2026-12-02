@@ -9,8 +9,9 @@
 - Frase: “Mesmo assim, há fontes que dão o rótulo à tecnologia inteira.
   Para Courtney (2003, p. 107), o Java com Swing é um /toolkit/
   ‘imperativo’; para Disch, Heegaard e Bahr (2026, p. 93), a maioria dos
-  /frameworks/ de interface atuais é imperativa, porque o estado é
-  mutável e compartilhado, e os /callbacks/ o leem e o alteram.”
+  /frameworks/ de interface atuais usa um modo de programar imperativo,
+  baseado no estado mutável e compartilhado que os /callbacks/ leem e
+  alteram.”
 - Trecho: “Most modern GUI frameworks use an imperative programming model
   that is based on shared mutable state that is read and updated via
   callback functions.” (introdução)
@@ -26,5 +27,7 @@
   dos /frameworks/, e não a célula deste trabalho; a frase do texto evita
   o termo. Até 2026-11-27, a frase dizia “as fontes costumam dar”, com
   esta fonte só; passou a “há fontes”, com Courtney (2003, p. 107) ao
-  lado.
-- Conferido: 2026-11-01; de novo em 2026-11-27.
+  lado. Até 2026-12-02, dizia que a maioria dos /frameworks/ “é
+  imperativa, porque o estado é mutável e compartilhado”; na fonte, o
+  modelo é imperativo e “based on” esse estado, sem a relação de causa.
+- Conferido: 2026-11-01; de novo em 2026-11-27 e em 2026-12-02.
