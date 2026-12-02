@@ -1,10 +1,10 @@
 # 0014. A pergunta descritivo-comparativa, com uma subpergunta por rodada
 
-31/10/2026. O orientador e o leitor do texto não tinham como conferir a
-resposta da introdução de 2017, com a pergunta em três formulações, uma
-sobre software em larga escala, que interfaces pequenas não respondem, e
-um objetivo geral sem critério. Com a avaliação em três rodadas (ADR
-0029), a segunda e a terceira ficariam sem pergunta. E o objetivo da
+31/10/2026, revisto em 02/12/2026. O orientador e o leitor do texto não
+tinham como conferir a resposta da introdução de 2017, com a pergunta
+em três formulações, uma sobre software em larga escala, que interfaces
+pequenas não respondem, e um objetivo geral sem critério. Com a
+avaliação em duas rodadas (ADR 0029), a segunda ficaria sem pergunta. E o objetivo da
 síntese prometia o que cada modelo de programação facilita, sem dizer
 em que atividade, um juízo que as DCs não fazem sozinhas (Blackwell e
 Green 2003, p. 115).
@@ -15,8 +15,8 @@ Critérios:
 - diz a unidade comparada, o modelo de programação, e onde está a
   evidência, a notação do código (ADR 0021), com os termos que a
   introdução já pôs antes dela;
-- cada rodada, das três do ADR 0029, responde a uma pergunta
-  subordinada à principal;
+- cada rodada depois da primeira, das duas do ADR 0029, responde a uma
+  pergunta subordinada à principal;
 - cada objetivo específico é um passo para responder à pergunta;
 - a síntese diz a quem escolhe uma tecnologia o que a diferença pesa
   numa atividade dita, separável do que as DCs descrevem.
@@ -27,24 +27,28 @@ de eventos" no lugar de "requisitos de orquestração", porque
 orquestração passou a nomear o eixo do código, `GLOSSARY.md`; revista
 em 03/11/2026, com os derivados na glosa da propagação e o "código
 estendido" no lugar do "código da segunda rodada", em 08/11/2026, com
-as quatro tecnologias do núcleo na QP1.1, ADR 0013, e em 12/11/2026, com
+as quatro tecnologias do núcleo na subpergunta do código que cresce,
+ADR 0013, e em 12/11/2026, com
 "combinação de fluxos de eventos" no lugar de "combinação de eventos",
 porque as fontes do eixo combinam fluxos, `GLOSSARY.md`, e em
 13/11/2026, com os eixos da coordenação na QP1 no lugar dos eixos do
-modelo de programação, e na QP1.2 o estado e a tela escritos sobre
-fluxos de eventos no lugar dos nomes dos modos do fim da escada, a
-acumulação e os combinadores):
+modelo de programação, e na subpergunta da refatoração o estado e a
+tela escritos sobre fluxos de eventos no lugar dos nomes dos modos do
+fim da escada, a acumulação e os combinadores, e em 02/12/2026, com a
+subpergunta do código que cresce fora, junto da rodada dela, e a da
+refatoração renumerada para QP1.1, sobre o código da primeira rodada):
 
 - (QP1) Pelas DCs, como difere a usabilidade da notação do código de
   interfaces gráficas entre modelos de programação que respondem à
   combinação de fluxos de eventos e ao gerenciamento de estado de modos
   que vão do imperativo ao declarativo?
-- (QP1.1) Como muda essa diferença quando o código cresce, com
-  funcionalidades e requisitos de combinação de fluxos de eventos
-  acrescentados a cada interface, iguais nas quatro tecnologias?
-- (QP1.2) E como ela muda quando o código estendido se refatora, sem
+- (QP1.1) Como muda essa diferença quando o código se refatora, sem
   mudar o comportamento, um modo de cada vez, até o estado e a tela
   escritos sobre fluxos de eventos?
+
+Nos ADRs, nas notas e nas tarefas que descrevem o desenho anterior a
+02/12/2026, a QP1.1 é a do código que cresce, e a QP1.2, a da
+refatoração.
 
 É o "How does X differ from Y?" de Easterbrook et al. (2008), que pede
 diferenças, como as DCs, que "are not good or bad in themselves"
@@ -69,8 +73,7 @@ O objetivo geral compara, segundo as DCs, a usabilidade das notações de
 modelos de programação que vão do imperativo ao declarativo, em
 interfaces típicas da web, em TypeScript (ADR 0001). Os específicos
 implementam as cinco interfaces no Web Component, no Lit, no React e no
-Solid, estendem-nas
-na segunda rodada e refatoram duas delas na terceira, um modo por passo
+Solid e refatoram duas delas na segunda rodada, um modo por passo
 (ADRs 0002, 0013 e 0029), avaliam-nas pelas 14 DCs em cada rodada (ADR
 0017) e sintetizam em duas camadas (decisão do autor em 07/11/2026). Os
 programas de processamento de listas, que não são passo para o objetivo
@@ -84,8 +87,8 @@ atividade: o que essa posição facilita ou dificulta na procura, na
 compreensão e na modificação, por DC, sem saldo entre DCs e fora da
 tabela-síntese. Ela responde à pergunta fundamental das DCs, se as
 atividades pretendidas são "adequately supported" (Blackwell e Green
-2003, p. 112), pelo confronto dos perfis (p. 118). Na segunda e na
-terceira rodada, o perfil é o da modificação (Green e Blackwell 1998,
+2003, p. 112), pelo confronto dos perfis (p. 118). Na segunda rodada, o
+perfil é o da modificação (Green e Blackwell 1998,
 p. 42, fig. 19), que Blackwell e Green (2003, p. 118) chamam de
 "tentative"; na primeira, sem perfil publicado da procura nem da
 compreensão, o critério é do trabalho, declarado e fixado no plano antes
@@ -104,7 +107,7 @@ no lugar de "vantagens e desvantagens"); fugia das vantagens, um juízo
 que as DCs não fazem, mas facilitar sem atividade ainda é juízo, e a
 síntese não separava a posição dele (falha o quinto critério).
 Em vez de: o "facilita" numa camada só, pelo perfil da modificação na
-segunda e na terceira rodada e por critério declarado na primeira;
+segunda rodada e por critério declarado na primeira;
 mantém a promessa a quem escolhe, mas a posição e o juízo dividem a
 célula, e o leitor que recusa o critério do trabalho perde a síntese
 inteira (falha o quinto).
@@ -124,18 +127,24 @@ orquestração, do evento ao estado" (03/11/2026 a 12/11/2026; de
 modelo de programação se lê cada grau, mas pedia antes da pergunta um
 parágrafo sem fonte com os dois eixos do modelo, e "eixo" nomeava ali
 dois pares, os da coordenação e os do modelo (falha o segundo).
-Em vez de: a QP1 entre "os três modelos de programação" e a QP1.2 sobre a
-biblioteca que o ecossistema de cada tecnologia mais usa (decisões de
-25/10/2026 e 29/10/2026); a QP1 nomeava os modelos, e a QP1.2 media o
-custo de adotar a solução pronta, mas os três modelos se nomeavam só
-pela propagação, e a terceira rodada passou a andar pela orquestração
-(falha o segundo e o quinto critério).
+Em vez de: as duas subperguntas, uma sobre o código que cresce e outra
+sobre a refatoração dele (31/10/2026 a 02/12/2026; na última redação, a
+QP1.1 e a QP1.2, sobre o "código estendido"); a primeira perguntava se a diferença se mantém quando o
+código cresce, mas a rodada que a respondia saiu pelo prazo (ADR 0029),
+e a subpergunta ficaria sem resposta (falha o terceiro).
+Em vez de: a QP1 entre "os três modelos de programação" e a
+subpergunta da refatoração sobre a biblioteca que o ecossistema de cada
+tecnologia mais usa (decisões de 25/10/2026 e 29/10/2026); a QP1
+nomeava os modelos, e a subpergunta media o custo de adotar a solução
+pronta, mas os três modelos se nomeavam só pela propagação, e a rodada
+da refatoração passou a andar pela orquestração (falha o segundo e o
+quinto critério).
 Em vez de: uma pergunta só, sem subperguntas (decisão de 09/10/2026),
-ou três perguntas paralelas, uma por rodada; a pergunta só é mais curta,
-e as paralelas dão às rodadas o mesmo peso, mas na primeira a segunda e
-a terceira rodada ficariam sem pergunta, e nas paralelas a terceira, que
-não responde sozinha sobre o modelo de programação, ficaria sem
-subordinação à principal (falha o terceiro).
+ou perguntas paralelas, uma por rodada; a pergunta só é mais curta, e
+as paralelas dão às rodadas o mesmo peso, mas na primeira a rodada da
+refatoração ficaria sem pergunta, e nas paralelas ela, que não responde
+sozinha sobre o modelo de programação, ficaria sem subordinação à
+principal (falha o terceiro).
 Em vez de: a comparação de 2017, PF e PR contra POO com *callbacks*, e
 o objetivo específico, decidido em 26/09/2026, de demonstrar a PF com
 processamento de listas; continuaria o projeto aprovado, mas não
@@ -143,7 +152,7 @@ distinguia os modos de cada eixo, a pergunta tripla não era
 verificável, e as listas não são passo para o objetivo geral (falha o
 segundo e o quarto).
 
-Custo: a resposta da QP1.2 sai de duas interfaces, o Login e o Placar ao
+Custo: a resposta da QP1.1 sai de duas interfaces, o Login e o Placar ao
 Vivo, sem as de gerenciamento de estado; a QP1 diz um espectro, mais longo de ler que
 três nomes, e não diz em que modos do código ele se lê, que o leitor
 encontra fora da pergunta; o que não aparece no código, como o desempenho, fica fora;
