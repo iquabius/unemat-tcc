@@ -152,7 +152,7 @@
   dos modelos entre si. Até 2026-10-31, a tabela abria a análise, que
   seguia por DC; com a análise por interface (ADR 0017), ela a fecha.
 - Conferido: 2026-10-26.
-* [[file:../comparacao.org::Na segunda e na terceira \[\[gls:rodada\]\], a viscosidade][comparacao: Na segunda e na terceira rodada, a viscosidade]], p. 115 (viscosidade)
+* [[file:../comparacao.org::Cada mudança comparada leva dois][comparacao: Cada mudança comparada leva dois rótulos]], p. 115 (viscosidade)
 - Frase: “Cada mudança comparada leva dois rótulos, um por viscosidade
   (Blackwell; Green, 2003, p. 115). A de repetição, quantas ações do
   mesmo tipo a mudança pede, se conta [...] pelos trechos que repetem a

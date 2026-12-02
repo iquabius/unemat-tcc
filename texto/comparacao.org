@@ -840,6 +840,7 @@
   Outro agente tenta encurtar a saída antes da leitura, e, se outra forma mudar
   a ordem entre as [[glspl:tecnologia]], a análise registra as duas e não
   atribui a diferença ao [[gls:modelo-prog]].
+
   Cada mudança comparada leva dois rótulos, um por viscosidade
   [[cite:blackwell2003][p. 115]].
   A de repetição, quantas ações do mesmo tipo a mudança pede, se conta na saída
