@@ -1111,6 +1111,7 @@ uma \gls{abstracao} secundária que se aproxima do \emph{behavior}
 \cite[p. 71]{lima2024}.
 Como nenhuma das duas bibliotecas modela valores contínuos, a \texttt{Property} e o
 \texttt{BehaviorSubject} só mudam quando chega um evento, como o \emph{behavior} discreto.
+
 O \emph{signal} é uma \gls{abstracao} para escrever, de forma declarativa, as
 dependências funcionais entre valores \cite[p. 1126]{salvaneschi2017}, e é
 nele que se apoia a \gls{propagacao} granular, em que cada \emph{signal} guarda a
@@ -1127,6 +1128,7 @@ expressão da tela que chama \texttt{decorrido()} roda de novo
 Apesar do nome, \texttt{decorrido} não é uma função do tempo, como o \emph{behavior} do
 Fran: o valor que ela dá só pode mudar quando o \texttt{setInterval} altera \texttt{agora},
 a cada 1.000 ms, ou quando o clique em Zerar copia \texttt{agora} para \texttt{inicio}.
+
 Os \glspl{fluxo-eventos} vêm com operadores que os transformam, filtram e
 combinam \cite[p. 1126]{salvaneschi2017}, e deles vêm a \gls{propagacao}
 por combinadores e a \gls{orquestracao} por acumulação, em que o estado é o

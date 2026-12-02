@@ -48,7 +48,7 @@
   checagem da v0.13.
 - Conferido: 2026-11-29.
 
-* [[file:../modelos.org::Nas bibliotecas de \[\[gls:pr\]\], as duas][modelos: Nas bibliotecas de PR, as duas]] (a propagação granular)
+* [[file:../modelos.org::O /signal/ é uma][modelos: O signal é uma abstração]] (a propagação granular)
 - Frase: “e é nele que se apoia a propagação granular, em que cada /signal/
   guarda a lista das computações que o assinam e as avisa quando se
   altera (SolidJS, 2026).”

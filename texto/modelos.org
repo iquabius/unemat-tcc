@@ -967,6 +967,7 @@ trabalhos relacionados.
   [[cite:lima2024][p. 71]].
   Como nenhuma das duas bibliotecas modela valores contínuos, a =Property= e o
   =BehaviorSubject= só mudam quando chega um evento, como o /behavior/ discreto.
+
   O /signal/ é uma [[gls:abstracao]] para escrever, de forma declarativa, as
   dependências funcionais entre valores [[cite:salvaneschi2017][p. 1126]], e é
   nele que se apoia a [[gls:propagacao]] granular, em que cada /signal/ guarda a
@@ -983,6 +984,7 @@ trabalhos relacionados.
   Apesar do nome, =decorrido= não é uma função do tempo, como o /behavior/ do
   Fran: o valor que ela dá só pode mudar quando o =setInterval= altera =agora=,
   a cada 1.000 ms, ou quando o clique em Zerar copia =agora= para =inicio=.
+
   Os [[glspl:fluxo-eventos]] vêm com operadores que os transformam, filtram e
   combinam [[cite:salvaneschi2017][p. 1126]], e deles vêm a [[gls:propagacao]]
   por combinadores e a [[gls:orquestracao]] por acumulação, em que o estado é o
