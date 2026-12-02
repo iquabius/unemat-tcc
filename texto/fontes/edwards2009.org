@@ -29,8 +29,8 @@
 - Conferido: 2026-11-15.
 * [[file:../modelos.org::Nas linguagens imperativas, o estado é][modelos: Nas linguagens imperativas, o estado é]], p. 929
 - Frase: “Para Edwards (2009, p. 929), boa parte da sequência que o
-  programador escreve poderia ficar a cargo da execução, ao menos nas
-  aplicações interativas.”
+  programador escreve poderia ficar a cargo da execução coerente que ele
+  propõe, ao menos nas aplicações interativas.”
 - Trecho: “This paper suggests that much of the manual sequencing of
   actions that is the crux of imperative programming is an accidental
   complexity [2], and that coherent execution can handle it automatically,
@@ -44,5 +44,8 @@
   liga o sequenciamento manual à tese de Moseley e Marks (2006). O
   /manual sequencing/ sai como “a sequência que o programador escreve”, e o
   /handle it automatically/ como “ficar a cargo da execução” (AGENTS.md:
-  o programador escreve, e o programa executa).
-- Conferido: 2026-10-14; frase revista em 2026-10-15.
+  o programador escreve, e o programa executa). Até 2026-12-02, a frase
+  dizia só “a cargo da execução”, que deixava genérica a execução de que
+  Edwards fala; no trecho, quem assume a sequência é a /coherent
+  execution/, o que o artigo propõe.
+- Conferido: 2026-12-02.

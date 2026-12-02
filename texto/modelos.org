@@ -261,8 +261,8 @@ trabalhos relacionados.
   designa esse problema de coordenar o estado entre os /callbacks/
   [[cites:&bainomugisha2013 p. 52:2;&edwards2009 p. 926]].
   Para [[textcite:edwards2009][p. 929]], boa parte da sequência que o
-  programador escreve poderia ficar a cargo da execução, ao menos nas
-  [[glspl:aplicacao]].
+  programador escreve poderia ficar a cargo da execução coerente que ele propõe,
+  ao menos nas [[glspl:aplicacao]].
 
   O código sequencial tem o problema oposto ao do /callback/: a linguagem obriga
   a fixar a ordem de execução mesmo quando ela não importa, e quem lê precisa
