@@ -1095,8 +1095,8 @@
   - Notação secundária: :: informação a mais por meios que não a sintaxe formal,
     como os comentários de uma linguagem de programação e as cores e os formatos
     que acrescentam informação ao texto (p. 117).
-    A indentação e as linhas em branco dizem ao leitor o que o compilador
-    ignora.
+    No JavaScript, a indentação e as linhas em branco entre as instruções dizem
+    ao leitor o que o compilador ignora.
   - Viscosidade: :: a resistência à mudança.
     Um sistema viscoso pede muitas ações do usuário para um objetivo só, seja
     pela repetição da mesma ação, seja pelas ações que restauram a consistência
