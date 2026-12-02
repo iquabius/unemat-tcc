@@ -3,12 +3,15 @@
 
 * [[file:../modelos.org::Feita por especialista, sem a participação][modelos: Feita por especialista, sem a participação]], p. 9
 - Frase: “A avaliação analítica serve de alternativa aos estudos com
-  usuários, que comparam linguagens a custo alto e com resultados em geral
-  inconclusivos (Sadowski; Kurniawan, 2011, p. 9) [...].”
+  usuários, que comparam linguagens muitas vezes a custo alto e com
+  resultados em geral inconclusivos (Sadowski; Kurniawan, 2011, p. 9)
+  [...].”
 - Trecho: “user studies which compare programming languages or systems are
   often very expensive and typically inconclusive.”
 - Lido em: =acervo/sadowski2011-heuristic-evaluation.pdf=, p. 1 do PDF (resumo).
 - Observação: até 2026-11-01, a frase dizia “estudos com programadores”
   e “muitas vezes inconclusivos”; passou a “estudos com usuários” e “em
-  geral”, como “user studies” e “typically”.
-- Conferido: 2026-10-09; de novo em 2026-11-01.
+  geral”, como “user studies” e “typically”. Até 2026-12-01, dizia
+  “comparam linguagens a custo alto”, sem o “often” do custo; passou a
+  “muitas vezes a custo alto”.
+- Conferido: 2026-10-09; de novo em 2026-11-01 e em 2026-12-01.
