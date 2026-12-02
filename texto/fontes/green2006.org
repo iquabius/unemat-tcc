@@ -49,23 +49,32 @@
   These are the classic phenomena of hidden dependencies.” (p. 342)
 - Lido em: =acervo/green2006-cds-achievements.publicada.pdf=, p. 15 do PDF (p. 342).
 - Conferido: 2026-10-23.
-* [[file:../comparacao.org::Em cada \[\[gls:rodada\]\], a avaliação percorre][comparacao: Em cada rodada, a avaliação percorre]], p. 357
+* [[file:../comparacao.org::Em cada \[\[gls:rodada\]\], a avaliação percorre][comparacao: Em cada rodada, a avaliação percorre]], p. 356-357
 - Frase: “Destas, a avaliação lê a face que aparece na notação, porque os
-  próprios autores suspeitam que há uma zona cinzenta entre as dimensões da
-  notação e as do ambiente (Green et al., 2006, p. 357).”
-- Trecho: “Should we, then, divide the dimensions into groups? Would that
-  simplify things? Unfortunately we suspect that with the current list and
-  their definitions, the division is not clean.” (p. 357)
+  próprios autores, que distinguem as dimensões da notação das que parecem
+  impostas pelo ambiente, suspeitam que a divisão das dimensões em grupos
+  não seja nítida (Green et al., 2006, p. 356-357).”
+- Trecho: “Some are properties of the notational structure, possibly
+  alleviated by the environment; others seem to be imposed by the
+  environment in which the notation is used.” (p. 356) e “Should we, then,
+  divide the dimensions into groups? Would that simplify things?
+  Unfortunately we suspect that with the current list and their
+  definitions, the division is not clean.” (p. 357)
 - Lido em: =acervo/green2006-cds-achievements.publicada.pdf=,
-  p. 30 do PDF (p. 357).
-- Observação: o ADR das 14 DCs, que saiu de docs/adr/ em 2026-10-25,
-  dizia p. 356-357; a frase está na p. 357. O
-  que não se divide são as dimensões, em grupos, e é suspeita dos autores
-  (“we suspect”), daí “os próprios autores suspeitam”; a viscosidade, logo
-  depois, é o exemplo do que fica no meio (“Is that structural or
-  cognitive?”). Até 2026-10-13, o texto dizia “a divisão [...] não é
-  limpa”, decalque de “not clean”.
-- Conferido: 2026-10-13; frase revista no mesmo dia.
+  p. 29-30 do PDF (p. 356-357).
+- Observação: o que não se divide são as dimensões, em grupos, e é
+  suspeita dos autores (“we suspect”), daí “os próprios autores
+  suspeitam”; a viscosidade, logo depois, é o exemplo da dúvida em
+  classificar uma dimensão (“Is that structural or cognitive?”). A
+  distinção da p. 356 é cautelosa (“seem to be imposed”), daí “distinguem”
+  e “parecem impostas”, e não “separam” e “o ambiente impõe”, da forma
+  aprovada antes da conferência de 2026-12-01. Até 2026-12-01, a frase
+  dizia “suspeitam que há uma zona cinzenta entre as dimensões da notação
+  e as do ambiente (p. 357)”: a suspeita é sobre dividir as dimensões em
+  grupos, e não só sobre a fronteira entre notação e ambiente, que está na
+  p. 356. Até 2026-10-13, o texto dizia “a divisão [...] não é limpa”,
+  decalque de “not clean”.
+- Conferido: 2026-12-01.
 * [[file:../comparacao.org::Em cada \[\[gls:rodada\]\], a avaliação percorre][comparacao: Em cada rodada, a avaliação percorre]], p. 357 (o que fica fora)
 - Frase: “O que vem só do ambiente de edição, como a ordem das ações que
   ele impõe (Green et al., 2006, p. 357), fica fora desta leitura.”

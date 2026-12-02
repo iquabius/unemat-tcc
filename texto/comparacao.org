@@ -747,8 +747,9 @@
   As outras quatro pesam no ambiente de edição: o /compromisso prematuro/, a
   /avaliação progressiva/, a /visibilidade/ e a /provisoriedade/.
   Destas, a avaliação lê a face que aparece na [[gls:notacao]], porque os
-  próprios autores suspeitam que há uma zona cinzenta entre as dimensões da
-  [[gls:notacao]] e as do ambiente [[cite:green2006][p. 357]].
+  próprios autores, que distinguem as dimensões da [[gls:notacao]] das que
+  parecem impostas pelo ambiente, suspeitam que a divisão das dimensões em
+  grupos não seja nítida [[cite:green2006][p. 356-357]].
   O que vem só do ambiente de edição, como a ordem das ações que ele impõe
   [[cite:green2006][p. 357]], fica fora desta leitura.
 
