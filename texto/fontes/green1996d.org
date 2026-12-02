@@ -32,8 +32,8 @@
 - Conferido: 2026-10-09.
 * [[file:../comparacao.org::A segunda \[\[gls:rodada\]\] muda o comportamento][comparacao: A segunda rodada muda o comportamento]], p. 161
 - Frase: “A segunda rodada muda o comportamento e faz o código crescer,
-  porque os efeitos da viscosidade mais aparecem nos problemas grandes
-  (Green; Petre, 1996, p. 161): sem chegar a eles, o crescimento deixa
+  porque os efeitos da viscosidade mais aparecem nos problemas grandes e
+  difíceis (Green; Petre, 1996, p. 161): sem chegar a eles, o crescimento deixa
   comparar a mesma mudança em dois tamanhos do código.” A citação cobre
   só a primeira oração; a segunda é do método, o teste da mesma mudança
   (p. 162, na entrada abaixo), e reconhece que as implementações
@@ -47,8 +47,9 @@
 - Lido em: =acervo/green1996d-cds-vpl.pdf=,
   p. 31 do PDF (p. 161).
 - Observação: até 2026-10-31, a frase estava no primeiro parágrafo da
-  subseção das rodadas.
-- Conferido: 2026-10-13; de novo em 2026-10-31.
+  subseção das rodadas. Até 2026-12-01, dizia só “nos problemas
+  grandes”, sem o “hard” do trecho; passou a “grandes e difíceis”.
+- Conferido: 2026-10-13; de novo em 2026-10-31 e em 2026-12-01.
 * [[file:../comparacao.org::Na segunda e na terceira \[\[gls:rodada\]\], a viscosidade][comparacao: Na segunda e na terceira rodada, a viscosidade]], p. 162
 - Frase: “a viscosidade compara a mesma mudança, preparada antes e feita de
   fato, como no teste de Green e Petre (1996, p. 162)”.

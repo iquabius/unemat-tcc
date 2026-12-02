@@ -528,7 +528,7 @@
   Solid.
 
   A segunda [[gls:rodada]] muda o comportamento e faz o código crescer, porque
-  os efeitos da viscosidade mais aparecem nos problemas grandes
+  os efeitos da viscosidade mais aparecem nos problemas grandes e difíceis
   [[cite:green1996d][p. 161]]: sem chegar a eles, o crescimento deixa comparar a
   mesma mudança em dois tamanhos do código.
   Das duas estratégias que [[textcite:kiss2014][p. 103-104]] propõe como
