@@ -66,7 +66,7 @@
   updating the UI with results of older requests” (p. 72)
 - Lido em: =acervo/meijer2012-mouse-database.pdf=, p. 7 do PDF.
 - Conferido: 2026-11-14.
-* [[file:../modelos.org::O =merge= do Código \[\[ref:code:cronometro-acumulacao\]\] já responde a uma][modelos: O merge do Código N já responde a uma]], p. 72-73 (a busca da listagem)
+* [[file:../modelos.org::No Código \[\[ref:code:filtro-combinacao\]\], a busca de][modelos: No Código N, a busca de]], p. 72-73 (a busca da listagem)
 - Frase: “No Código N, a busca de Meijer (2012, p. 72-73) adaptada a um
   filtro de times, o =debounceTime= só deixa passar o termo 300 ms
   depois da última tecla, e o =switchMap= troca a busca em andamento

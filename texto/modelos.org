@@ -1463,6 +1463,7 @@ trabalhos relacionados.
   responder a cada tecla [[cite:meyerovich2009][p. 8]], e, com várias buscas em
   andamento, as respostas podem chegar fora de ordem [[cite:banken2018][p. 758]]
   e levar à tela o resultado de uma busca antiga [[cite:meijer2012][p. 72]].
+
   No Código [[ref:code:filtro-combinacao]], a busca de
   [[textcite:meijer2012][p. 72-73]] adaptada a um filtro de times, o
   =debounceTime= só deixa passar o termo 300 ms depois da última tecla, e o
