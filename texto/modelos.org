@@ -1613,9 +1613,9 @@ trabalhos relacionados.
   O Elm, que roda no navegador, ficou em quatro das sete interfaces, porque
   faltou tempo para as outras [[cite:kiss2014][p. 96]].
   Com o ReactFX, e mais ainda com o Elm, o nível de abstração ficou mais
-  exigente, e a prolixidade e a viscosidade, um pouco maiores; as dependências
-  ocultas e a propensão a erros, por outro lado, diminuíram
-  [[cite:kiss2014][p. 97]].
+  exigente que nas soluções em JavaFX e ScalaFX, e a prolixidade e a
+  viscosidade, um pouco maiores; as dependências ocultas e a propensão a erros,
+  por outro lado, diminuíram [[cite:kiss2014][p. 97]].
   É um resultado anterior com que a análise deste trabalho pode se comparar.
 
   [[textcite:zimmerle2025][p. 1510 e 1513]] avaliaram com usuários duas

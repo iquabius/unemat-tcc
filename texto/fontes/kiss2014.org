@@ -373,9 +373,9 @@
 - Conferido: 2026-11-01.
 * [[file:../modelos.org::Três trabalhos compararam formas de programar][modelos: Três trabalhos compararam formas de programar]], p. 97 (o resultado do ReactFX e do Elm)
 - Frase: “Com o ReactFX, e mais ainda com o Elm, o nível de abstração ficou
-  mais exigente, e a prolixidade e a viscosidade, um pouco maiores, enquanto
-  as dependências ocultas e a propensão a erros diminuíram (Kiss, 2014,
-  p. 97) [...].”
+  mais exigente que nas soluções em JavaFX e ScalaFX, e a prolixidade e a
+  viscosidade, um pouco maiores; as dependências ocultas e a propensão a
+  erros, por outro lado, diminuíram (Kiss, 2014, p. 97).”
 - Trecho: “In the case of ReactFX, and considerably moreso in the case of
   Elm, the Abstraction Level in general is more demanding and the
   dimensions Diffuseness and Viscosity are slightly higher compared to the
@@ -383,8 +383,12 @@
   Error-Proneness are reduced.” (4.4, “Verdict”, p. 97)
 - Lido em: =acervo/kiss2014-oo-fp-gui.pdf=, p. 103 do PDF (p. 97).
 - Observação: “é um resultado anterior com que a análise deste trabalho
-  pode se comparar” é do trabalho, e não da fonte.
-- Conferido: 2026-11-01.
+  pode se comparar” é do trabalho, e não da fonte. Até 2026-12-01, a
+  frase dizia só “ficou mais exigente”, sem a base da comparação, as
+  soluções do capítulo 3, escritas em JavaFX, na POO, e em ScalaFX, na
+  PF (os dois /toolkits/ escolhidos na p. 11);
+  passou a “mais exigente que nas soluções em JavaFX e ScalaFX”.
+- Conferido: 2026-11-01; de novo em 2026-12-01.
 * [[file:../modelos.org::Três trabalhos compararam formas de programar][modelos: Três trabalhos compararam formas de programar]], p. v e 104
 - Frase: “Kiss (2014, p. v e 104) comparou a POO e a PF em sete interfaces
   gráficas, com JavaFX, ScalaFX, Scala.Rx, ReactFX e Elm, e deixou como
