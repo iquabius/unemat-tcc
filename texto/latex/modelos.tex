@@ -1431,163 +1431,6 @@ acumulação, o \texttt{interval} do RxJS, e a primeira contagem depois do Zerar
 vir em menos de um segundo, como no Código \ref{code:cronometro-callbacks}
 \cite[p. 2]{meyerovich2009}.
 
-No Código \ref{code:cronometro-sequencial-effect}, na sequencial, escrita
-com o Effect, o laço espera, com o \texttt{Effect.race}, o que vier primeiro, o fim
-do segundo ou o clique, e só então a linha seguinte soma um ou zera: como no
-Código \ref{code:cronometro-sequencial}, a ordem das linhas acompanha a do
-comportamento.
-Quando o clique vem primeiro, o Effect interrompe a espera do segundo
-\cite{effect2026}, e a contagem recomeça do clique.
-A Figura \ref{fig:sequencial-bolinhas} compara, num diagrama de bolinhas, o
-mesmo clique em Zerar na sequencial e nos outros três modos: nos três, o tique
-seguinte vem no ritmo do relógio, menos de um segundo depois do clique; na
-sequencial, a espera interrompida dá lugar a uma nova, de um segundo.
-Para desfazer o registro do clique, a \texttt{tratar} vai de novo ao
-\texttt{removeEventListener}, que só tira o registro da mesma função
-\cite[seção 2.7]{whatwg2026b}, e é por isso que ela tem nome: uma seta
-escrita de novo ali seria outra função \cite[seção 14.2.16]{ecma2015}, e o
-registro ficaria.
-O \emph{callback} nomeado também se reconhece no \emph{stack trace} e nos pontos de
-parada da depuração \cite[p. 2]{gallaba2015}.
-
-No Código \ref{code:cronometro-mensagem}, por mensagem, o tique e o clique
-viram mensagens que uma função pura, a \texttt{atualizar} do Código
-\ref{code:atualizar}, transforma no valor seguinte, e só a função
-\texttt{despachar} grava o valor e escreve a tela.
-A Figura \ref{fig:ciclo-mensagem} mostra esse ciclo: o tique e o clique em
-Zerar viram mensagens, a \texttt{atualizar} dá o valor seguinte, e a \texttt{despachar} o
-grava e escreve a tela, onde o próximo clique recomeça o ciclo.
-A \texttt{atualizar} faz o papel da função \texttt{update} da arquitetura do Elm, que recebe
-a mensagem e o estado anterior e devolve o estado seguinte
-\cite[p. 14:4-14:5]{fowler2020}, e do \emph{reducer} que o \texttt{useReducer} do React
-recebe \cite{meta2026d}.
-
-\begin{figure}[htbp]
-\caption{\label{fig:sequencial-bolinhas}O mesmo clique em Zerar na orquestração sequencial e nas outras três.}
-\centering
-\begin{tikzpicture}[bolinhas, x=2.1cm]
-  % Uma unidade é 1 s; as linhas do tempo vão de 0 a 5,8 s; o clique
-  % em Zerar aos 3,4 s.
-  \def\fim{5.8}
-
-  \node[fluxo] at (-0.25,0) {cliques};
-  \draw[tempo] (0,0) -- (\fim,0);
-  \node[bola] at (3.4,0) {z};
-  \begin{scope}[on background layer]
-    \draw[densely dashed, black!40] (3.4,-0.3) -- (3.4,-4.95);
-  \end{scope}
-
-  % Atribuição, mensagem e acumulação: o relógio (o setInterval ou, na
-  % acumulação, o interval do RxJS) segue o próprio ritmo, e o clique só
-  % zera o valor.
-  \node[fluxo] at (-0.25,-1.0) {tiques do\\relógio};
-  \draw[tempo] (0,-1.0) -- (\fim,-1.0);
-  \foreach \t in {1,...,5} \node[bola] at (\t,-1.0) {t};
-  \node[fluxo] at (-0.25,-2.05) {decorrido, por\\atribuição, mensagem\\e acumulação};
-  \draw[tempo] (0,-2.05) -- (\fim,-2.05);
-  \foreach \t/\v in {0/0, 1/1, 2/2, 3/3, 3.4/0, 4/1, 5/2}
-    \node[bola] at (\t,-2.05) {\v};
-  \draw[decorate, decoration={brace, mirror, amplitude=3pt}]
-    (3.4,-2.4) -- node[nota, below=3pt] {menos de 1 s} (4,-2.4);
-
-  % Sequencial: cada volta do laço espera 1 s ou o clique, o que vier
-  % primeiro; o clique interrompe a espera, e a seguinte começa dele.
-  \node[fluxo] at (-0.25,-3.45) {esperas do\\\texttt{Effect.race}};
-  % Uma caixa por espera, um caractere por 0,1 s; o texto das caixas,
-  % que o tikz-timing põe a 60% e sem serifa, no \scriptsize das notas.
-  \timing[timing/xunit=0.21cm, timing/yunit=0.4cm,
-    timing/d/text/.style={scale=1, font=\scriptsize}]
-    at (0,-3.6) {0.01Z 10D{1 s} 10D{1 s} 10D{1 s} 4D{} 10D{1 s} 10D{1 s} 0.01Z};
-  \draw[cancela] (3.33,-3.6) -- (3.47,-3.2) (3.33,-3.2) -- (3.47,-3.6);
-  \node[nota, anchor=south, text=cornucleo] at (3.2,-3.15) {interrompida};
-  \node[fluxo] at (-0.25,-4.4) {decorrido,\\sequencial};
-  \draw[tempo] (0,-4.4) -- (\fim,-4.4);
-  \foreach \t/\v in {0/0, 1/1, 2/2, 3/3, 3.4/0, 4.4/1, 5.4/2}
-    \node[bola] at (\t,-4.4) {\v};
-  \draw[decorate, decoration={brace, mirror, amplitude=3pt}]
-    (3.4,-4.75) -- node[nota, below=3pt] {1 s} (4.4,-4.75);
-\end{tikzpicture}
-
-\fonte{elaborado pelo autor.}
-\end{figure}
-
-\begin{figure}[htbp]
-\caption{\label{fig:ciclo-mensagem}O ciclo da orquestração por mensagem no cronômetro.}
-\centering
-\begin{tikzpicture}[ciclo]
-  \node[caixa] (m) at (0,0) {mensagem};
-  \node[pura] (a) at (3.7,0) {atualizar(decorrido, mensagem)};
-  \node[caixa] (d) at (9.1,0) {decorrido};
-  \node[caixa, font=\scriptsize] (t) at (11.4,0) {tela};
-  \begin{scope}[on background layer]
-    \node[grupo, fit=(a)(d)(t)] (g) {};
-  \end{scope}
-  \node[rotulogrupo] at (g.north west) {despachar};
-
-  % O tique entra por cima; o clique na tela fecha o ciclo por baixo.
-  \draw[passo] (0,1.3) node[evento, above] {tique do \texttt{setInterval}}
-    -- node[evento, left] {\texttt{\{ tipo: "tique"\ \}}} (m);
-  \draw[passo] (m) -- (a);
-  \draw[passo] (a) -- node[evento, below] {valor seguinte} (d);
-  \draw[passo] (d) -- (t);
-  \draw[passo] (t.south) -- ++(0,-1.1) -| node[evento, pos=0.25, below]
-    {clique em Zerar: \texttt{\{ tipo: "zerar"\ \}}} (m.south);
-\end{tikzpicture}
-
-\fonte{elaborado pelo autor.}
-\end{figure}
-
-A função \texttt{atualizar} tem a assinatura da que se passa ao \texttt{reduce} dos
-\emph{arrays}, do valor acumulado e de um elemento para o valor seguinte
-\cite[15 min 44 s]{abramov2015}, e é essa ideia que a acumulação leva ao
-fluxo dos eventos.
-No Código \ref{code:cronometro-acumulacao}, o \texttt{merge} do RxJS junta num
-fluxo os tiques e os cliques, já como mensagens, e o valor se define sobre
-esse fluxo com o \texttt{scan}, uma variação do \emph{fold}
-\cite[p. 1530]{zimmerle2025}, que recebe a mesma \texttt{atualizar}; nenhuma
-variável o guarda.
-A Figura \ref{fig:acumulacao-bolinhas} mostra esse cronômetro no tempo: o
-\texttt{merge} junta num fluxo as mensagens dos tiques e do clique, e o \texttt{scan} dá, a
-cada mensagem, o valor seguinte do tempo decorrido; os \texttt{map} que fazem de cada
-fonte uma mensagem ficam fora do desenho.
-Para \textcite[19 min 32 s]{staltz2015}, o valor declarado uma vez não
-precisa ser atribuído de novo, e quem quer saber como ele muda não precisa
-procurar pelo código: basta ler a declaração.
-
-Os passos do \gls{nucleo} se ligam à \gls{pr} por partes.
-A maioria das abordagens dela compartilha quatro princípios: a
-declaratividade, a abstração da \gls{propagacao}, a composição e a
-preferência pelo fluxo de dados sobre o fluxo de controle
-\cite[p. 1126]{salvaneschi2017}.
-A divisão que segue é leitura deste trabalho, e não da fonte.
-No Web Component, com ou sem o Effect, a \gls{propagacao} não aplica os dois
-primeiros: o programador escreve a atualização de tudo o que depende de um
-valor.
-O Lit, o React e o Solid aplicam os dois na \gls{propagacao}: a tela e os
-derivados se escrevem em função do estado, e o \gls{ambiente} leva até eles
-a alteração do estado \cites{google2026d}[][ p. 289:6]{lee2025}{solidjs2026a}.
-A diferença entre eles está no que roda de novo: no Lit, o \texttt{render()} e o
-derivado que se escreve nele \cite{google2026d}; no React, o componente inteiro
-\cite[p. 289:6 e 289:38]{lee2025}; no Solid, só o derivado e o trecho da
-tela que o lê \cite{solidjs2026a}.
-Na \gls{orquestracao} por acumulação, no React e no Solid, o RxJS aplica a
-composição e o fluxo de dados: os \glspl{fluxo-eventos} se compõem, e cada
-mensagem que chega leva ao estado seguinte.
-Com os derivados escritos com operadores, no React, a composição passa também
-a eles.
-
-O \texttt{useReducer} do React e o \emph{reducer} do Solid com mensagem, que alimenta um
-\emph{store}, ficam fora dessa divisão.
-A \gls{orquestracao} por mensagem deles segue o padrão da arquitetura do
-Elm, que a linguagem adotou no lugar da \gls{pfr}
-\cite[p. 289:25]{lee2025}.
-No JavaScript, o padrão se tornou comum com o Redux, que o tomou do Elm
-\cites[][ 0 min 05 s]{abramov2016}{czaplicki2016}{redux2026}.
-Na função \texttt{update}, pura, se escreve o estado seguinte de cada mensagem, e não
-como um componente depende de outro, que é a declaratividade da \gls{pr}
-\cite[p. 1126]{salvaneschi2017}.
-O do Solid é uma forma de controle, que a seção \ref{sec:tecnologias} explica.
-
 \begin{listing}[htbp]
 \caption{\label{code:cronometro-pagina}A página dos quatro cronômetros da orquestração, com o código do Código~\ref{code:cronometro-atribuicao}.}
 \def\listagemalvo{code:cronometro-pagina}%
@@ -1669,6 +1512,86 @@ Effect.runFork(cronometro);
 \fonte{adaptado de \textcite[p.~2]{meyerovich2009}.}
 \end{listing}
 
+No Código \ref{code:cronometro-sequencial-effect}, na sequencial, escrita
+com o Effect, o laço espera, com o \texttt{Effect.race}, o que vier primeiro, o fim
+do segundo ou o clique, e só então a linha seguinte soma um ou zera: como no
+Código \ref{code:cronometro-sequencial}, a ordem das linhas acompanha a do
+comportamento.
+Quando o clique vem primeiro, o Effect interrompe a espera do segundo
+\cite{effect2026}, e a contagem recomeça do clique.
+A Figura \ref{fig:sequencial-bolinhas} compara, num diagrama de bolinhas, o
+mesmo clique em Zerar na sequencial e nos outros três modos: nos três, o tique
+seguinte vem no ritmo do relógio, menos de um segundo depois do clique; na
+sequencial, a espera interrompida dá lugar a uma nova, de um segundo.
+Para desfazer o registro do clique, a \texttt{tratar} vai de novo ao
+\texttt{removeEventListener}, que só tira o registro da mesma função
+\cite[seção 2.7]{whatwg2026b}, e é por isso que ela tem nome: uma seta
+escrita de novo ali seria outra função \cite[seção 14.2.16]{ecma2015}, e o
+registro ficaria.
+O \emph{callback} nomeado também se reconhece no \emph{stack trace} e nos pontos de
+parada da depuração \cite[p. 2]{gallaba2015}.
+
+\begin{figure}[htbp]
+\caption{\label{fig:sequencial-bolinhas}O mesmo clique em Zerar na orquestração sequencial e nas outras três.}
+\centering
+\begin{tikzpicture}[bolinhas, x=2.1cm]
+  % Uma unidade é 1 s; as linhas do tempo vão de 0 a 5,8 s; o clique
+  % em Zerar aos 3,4 s.
+  \def\fim{5.8}
+
+  \node[fluxo] at (-0.25,0) {cliques};
+  \draw[tempo] (0,0) -- (\fim,0);
+  \node[bola] at (3.4,0) {z};
+  \begin{scope}[on background layer]
+    \draw[densely dashed, black!40] (3.4,-0.3) -- (3.4,-4.95);
+  \end{scope}
+
+  % Atribuição, mensagem e acumulação: o relógio (o setInterval ou, na
+  % acumulação, o interval do RxJS) segue o próprio ritmo, e o clique só
+  % zera o valor.
+  \node[fluxo] at (-0.25,-1.0) {tiques do\\relógio};
+  \draw[tempo] (0,-1.0) -- (\fim,-1.0);
+  \foreach \t in {1,...,5} \node[bola] at (\t,-1.0) {t};
+  \node[fluxo] at (-0.25,-2.05) {decorrido, por\\atribuição, mensagem\\e acumulação};
+  \draw[tempo] (0,-2.05) -- (\fim,-2.05);
+  \foreach \t/\v in {0/0, 1/1, 2/2, 3/3, 3.4/0, 4/1, 5/2}
+    \node[bola] at (\t,-2.05) {\v};
+  \draw[decorate, decoration={brace, mirror, amplitude=3pt}]
+    (3.4,-2.4) -- node[nota, below=3pt] {menos de 1 s} (4,-2.4);
+
+  % Sequencial: cada volta do laço espera 1 s ou o clique, o que vier
+  % primeiro; o clique interrompe a espera, e a seguinte começa dele.
+  \node[fluxo] at (-0.25,-3.45) {esperas do\\\texttt{Effect.race}};
+  % Uma caixa por espera, um caractere por 0,1 s; o texto das caixas,
+  % que o tikz-timing põe a 60% e sem serifa, no \scriptsize das notas.
+  \timing[timing/xunit=0.21cm, timing/yunit=0.4cm,
+    timing/d/text/.style={scale=1, font=\scriptsize}]
+    at (0,-3.6) {0.01Z 10D{1 s} 10D{1 s} 10D{1 s} 4D{} 10D{1 s} 10D{1 s} 0.01Z};
+  \draw[cancela] (3.33,-3.6) -- (3.47,-3.2) (3.33,-3.2) -- (3.47,-3.6);
+  \node[nota, anchor=south, text=cornucleo] at (3.2,-3.15) {interrompida};
+  \node[fluxo] at (-0.25,-4.4) {decorrido,\\sequencial};
+  \draw[tempo] (0,-4.4) -- (\fim,-4.4);
+  \foreach \t/\v in {0/0, 1/1, 2/2, 3/3, 3.4/0, 4.4/1, 5.4/2}
+    \node[bola] at (\t,-4.4) {\v};
+  \draw[decorate, decoration={brace, mirror, amplitude=3pt}]
+    (3.4,-4.75) -- node[nota, below=3pt] {1 s} (4.4,-4.75);
+\end{tikzpicture}
+
+\fonte{elaborado pelo autor.}
+\end{figure}
+
+No Código \ref{code:cronometro-mensagem}, por mensagem, o tique e o clique
+viram mensagens que uma função pura, a \texttt{atualizar} do Código
+\ref{code:atualizar}, transforma no valor seguinte, e só a função
+\texttt{despachar} grava o valor e escreve a tela.
+A Figura \ref{fig:ciclo-mensagem} mostra esse ciclo: o tique e o clique em
+Zerar viram mensagens, a \texttt{atualizar} dá o valor seguinte, e a \texttt{despachar} o
+grava e escreve a tela, onde o próximo clique recomeça o ciclo.
+A \texttt{atualizar} faz o papel da função \texttt{update} da arquitetura do Elm, que recebe
+a mensagem e o estado anterior e devolve o estado seguinte
+\cite[p. 14:4-14:5]{fowler2020}, e do \emph{reducer} que o \texttt{useReducer} do React
+recebe \cite{meta2026d}.
+
 \begin{listing}[htbp]
 \caption{\label{code:atualizar}A \texttt{atualizar}, que os Códigos~\ref{code:cronometro-mensagem} e~\ref{code:cronometro-acumulacao} importam.}
 \def\listagemalvo{code:atualizar}%
@@ -1732,6 +1655,83 @@ merge(
 \end{ladoalado}
 \fonte{adaptado de \textcite[p.~2]{meyerovich2009}.}
 \end{listing}
+
+\begin{figure}[htbp]
+\caption{\label{fig:ciclo-mensagem}O ciclo da orquestração por mensagem no cronômetro.}
+\centering
+\begin{tikzpicture}[ciclo]
+  \node[caixa] (m) at (0,0) {mensagem};
+  \node[pura] (a) at (3.7,0) {atualizar(decorrido, mensagem)};
+  \node[caixa] (d) at (9.1,0) {decorrido};
+  \node[caixa, font=\scriptsize] (t) at (11.4,0) {tela};
+  \begin{scope}[on background layer]
+    \node[grupo, fit=(a)(d)(t)] (g) {};
+  \end{scope}
+  \node[rotulogrupo] at (g.north west) {despachar};
+
+  % O tique entra por cima; o clique na tela fecha o ciclo por baixo.
+  \draw[passo] (0,1.3) node[evento, above] {tique do \texttt{setInterval}}
+    -- node[evento, left] {\texttt{\{ tipo: "tique"\ \}}} (m);
+  \draw[passo] (m) -- (a);
+  \draw[passo] (a) -- node[evento, below] {valor seguinte} (d);
+  \draw[passo] (d) -- (t);
+  \draw[passo] (t.south) -- ++(0,-1.1) -| node[evento, pos=0.25, below]
+    {clique em Zerar: \texttt{\{ tipo: "zerar"\ \}}} (m.south);
+\end{tikzpicture}
+
+\fonte{elaborado pelo autor.}
+\end{figure}
+
+A função \texttt{atualizar} tem a assinatura da que se passa ao \texttt{reduce} dos
+\emph{arrays}, do valor acumulado e de um elemento para o valor seguinte
+\cite[15 min 44 s]{abramov2015}, e é essa ideia que a acumulação leva ao
+fluxo dos eventos.
+No Código \ref{code:cronometro-acumulacao}, o \texttt{merge} do RxJS junta num
+fluxo os tiques e os cliques, já como mensagens, e o valor se define sobre
+esse fluxo com o \texttt{scan}, uma variação do \emph{fold}
+\cite[p. 1530]{zimmerle2025}, que recebe a mesma \texttt{atualizar}; nenhuma
+variável o guarda.
+A Figura \ref{fig:acumulacao-bolinhas} mostra esse cronômetro no tempo: o
+\texttt{merge} junta num fluxo as mensagens dos tiques e do clique, e o \texttt{scan} dá, a
+cada mensagem, o valor seguinte do tempo decorrido; os \texttt{map} que fazem de cada
+fonte uma mensagem ficam fora do desenho.
+Para \textcite[19 min 32 s]{staltz2015}, o valor declarado uma vez não
+precisa ser atribuído de novo, e quem quer saber como ele muda não precisa
+procurar pelo código: basta ler a declaração.
+
+Os passos do \gls{nucleo} se ligam à \gls{pr} por partes.
+A maioria das abordagens dela compartilha quatro princípios: a
+declaratividade, a abstração da \gls{propagacao}, a composição e a
+preferência pelo fluxo de dados sobre o fluxo de controle
+\cite[p. 1126]{salvaneschi2017}.
+A divisão que segue é leitura deste trabalho, e não da fonte.
+No Web Component, com ou sem o Effect, a \gls{propagacao} não aplica os dois
+primeiros: o programador escreve a atualização de tudo o que depende de um
+valor.
+O Lit, o React e o Solid aplicam os dois na \gls{propagacao}: a tela e os
+derivados se escrevem em função do estado, e o \gls{ambiente} leva até eles
+a alteração do estado \cites{google2026d}[][ p. 289:6]{lee2025}{solidjs2026a}.
+A diferença entre eles está no que roda de novo: no Lit, o \texttt{render()} e o
+derivado que se escreve nele \cite{google2026d}; no React, o componente inteiro
+\cite[p. 289:6 e 289:38]{lee2025}; no Solid, só o derivado e o trecho da
+tela que o lê \cite{solidjs2026a}.
+Na \gls{orquestracao} por acumulação, no React e no Solid, o RxJS aplica a
+composição e o fluxo de dados: os \glspl{fluxo-eventos} se compõem, e cada
+mensagem que chega leva ao estado seguinte.
+Com os derivados escritos com operadores, no React, a composição passa também
+a eles.
+
+O \texttt{useReducer} do React e o \emph{reducer} do Solid com mensagem, que alimenta um
+\emph{store}, ficam fora dessa divisão.
+A \gls{orquestracao} por mensagem deles segue o padrão da arquitetura do
+Elm, que a linguagem adotou no lugar da \gls{pfr}
+\cite[p. 289:25]{lee2025}.
+No JavaScript, o padrão se tornou comum com o Redux, que o tomou do Elm
+\cites[][ 0 min 05 s]{abramov2016}{czaplicki2016}{redux2026}.
+Na função \texttt{update}, pura, se escreve o estado seguinte de cada mensagem, e não
+como um componente depende de outro, que é a declaratividade da \gls{pr}
+\cite[p. 1126]{salvaneschi2017}.
+O do Solid é uma forma de controle, que a seção \ref{sec:tecnologias} explica.
 
 \begin{figure}[htbp]
 \caption{\label{fig:acumulacao-bolinhas}O cronômetro por acumulação no tempo: o \texttt{merge} junta os tiques e os cliques, e o \texttt{scan} acumula o valor.}
