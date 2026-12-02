@@ -613,9 +613,9 @@
   - do React com RxJS ao React com os derivados no RxJS, a [[gls:propagacao]]
     dos derivados, do corpo do componente aos combinadores.
 
-  Duas leituras atravessam a [[gls:propagacao]] sem código novo, pela saída do
-  =git diff= entre as implementações: o React com =useReducer= contra o Solid
-  com mensagem, e o React com RxJS contra o Solid com RxJS.
+  Duas leituras atravessam a [[gls:propagacao]] sem código novo, com as
+  listagens lado a lado: o React com =useReducer= contra o Solid com mensagem, e
+  o React com RxJS contra o Solid com RxJS.
   Com o React contra o Solid, que vem da segunda [[gls:rodada]], elas fecham o
   quadrado do React e do Solid nas três [[glspl:orquestracao]], em que se lê se
   a diferença num eixo depende do modo no outro.
