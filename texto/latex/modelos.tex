@@ -298,10 +298,11 @@ colaterais} dos comandos \cite[p. 361]{hudak1989}.
 Por isso, para controlar o estado com precisão e de forma determinística, elas
 costumam fixar a ordem em que os comandos se executam
 \cite[p. 361]{hudak1989}.
-Numa interface, é o programador quem escreve essa ordem: para cada alteração
-de estado, ele precisa escrever a atualização de tudo o que depende do valor
-alterado, e esse código é complexo e propenso a erros, como o que muda o
-estado na hora errada ou na ordem errada \cite[p. 52:2]{bainomugisha2013}.
+Numa interface escrita no estilo imperativo, é o programador quem escreve essa
+ordem: para cada alteração de estado, ele precisa escrever a atualização de
+tudo o que depende do valor alterado, e esse código é complexo e propenso a
+erros, como o que muda o estado na hora errada ou na ordem errada
+\cite[p. 52:2]{bainomugisha2013}.
 No cronômetro do Código \ref{code:cronometro-callbacks}, o valor só se
 escreve na tela no \emph{callback} do relógio, e o \emph{callback} do botão que zera o
 tempo altera \texttt{elapsedTime} sem escrever a atualização da tela

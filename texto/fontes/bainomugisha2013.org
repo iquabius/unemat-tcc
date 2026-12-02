@@ -62,8 +62,8 @@
   =var3=; a p. 52:1 é o resumo e não traz a planilha.
 - Conferido: 2026-10-15.
 * [[file:../modelos.org::Nas linguagens imperativas, o estado é][modelos: Nas linguagens imperativas, o estado é]], p. 52:2 (a gestão manual)
-- Frase: “Numa interface, é o programador quem escreve essa ordem: para
-  cada mudança de estado, ele precisa escrever a atualização de tudo o que
+- Frase: “Numa interface escrita no estilo imperativo, é o programador
+  quem escreve essa ordem: para cada alteração de estado, ele precisa escrever a atualização de tudo o que
   depende do valor alterado, e esse código é complexo e propenso a erros, como o que
   muda o estado na hora errada ou na ordem errada (Bainomugisha et al.,
   2013, p. 52:2).”
@@ -79,8 +79,13 @@
 - Observação: “Numa interface” vem do contexto do trecho, que fala das
   aplicações interativas e dos eventos externos (mouse, teclado, toques).
   O /manually update/ sai como “escrever a atualização”, pela regra do
-  AGENTS.md: o programador escreve, e o programa executa.
-- Conferido: 2026-10-15.
+  AGENTS.md: o programador escreve, e o programa executa. Até
+  2026-12-02, a frase dizia só “Numa interface”, que estendia a toda
+  interface o que o trecho diz das aplicações escritas com
+  “conventional sequential programming approaches” (p. 52:2); o “no
+  estilo imperativo” segue o assunto do parágrafo e a p. 52:3, que diz
+  “conventional sequential imperative programming”.
+- Conferido: 2026-12-02.
 * [[file:../modelos.org::Nas linguagens imperativas, o estado é][modelos: Nas linguagens imperativas, o estado é]], p. 52:2 (o Callback Hell)
 - Frase: “Na literatura da PR, o mesmo nome do aninhamento, /callback
   hell/, designa esse problema de coordenar o estado entre os /callbacks/
