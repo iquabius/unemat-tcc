@@ -1,7 +1,7 @@
 #+title: fowler2020: Fowler (2020), Model-View-Update-Communicate
 #+startup: overview
 
-* [[file:../modelos.org::Um cronômetro mostra os quatro modos da \[\[gls:orquestracao\]\]][modelos: Um cronômetro mostra os quatro modos da orquestração]], p. 14:4-14:5
+* [[file:../modelos.org::No Código \[\[ref:code:cronometro-mensagem\]\], por mensagem][modelos: No Código N, por mensagem]], p. 14:4-14:5
 - Frase: “A =atualizar= faz o papel da função =update= da arquitetura do Elm, que
   recebe a mensagem e o estado anterior e devolve o estado seguinte
   (Fowler, 2020, p. 14:4-14:5) [...].”

@@ -1,7 +1,7 @@
 #+title: whatwg2026b: WHATWG (2026), DOM Standard
 #+startup: overview
 
-* [[file:../modelos.org::Um cronômetro mostra os quatro modos da \[\[gls:orquestracao\]\]][modelos: Um cronômetro mostra os quatro modos da orquestração]], seção 2.7 (o removeEventListener e a mesma função)
+* [[file:../modelos.org::No Código \[\[ref:code:cronometro-sequencial-effect\]\], na sequencial][modelos: No Código N, na sequencial]], seção 2.7 (o removeEventListener e a mesma função)
 - Frase: “Para desfazer o registro do clique, a =tratar= vai de novo ao
   =removeEventListener=, que só tira o registro da mesma função (WHATWG,
   2026a, seção 2.7), e é por isso que ela tem nome: [...].”

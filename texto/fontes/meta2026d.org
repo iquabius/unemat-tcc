@@ -1,7 +1,7 @@
 #+title: meta2026d: Meta Platforms (2026), useReducer
 #+startup: overview
 
-* [[file:../modelos.org::Um cronômetro mostra os quatro modos da \[\[gls:orquestracao\]\]][modelos: Um cronômetro mostra os quatro modos da orquestração]] (o reducer)
+* [[file:../modelos.org::No Código \[\[ref:code:cronometro-mensagem\]\], por mensagem][modelos: No Código N, por mensagem]] (o reducer)
 - Frase: “A =atualizar= faz o papel da função =update= da arquitetura do Elm [...] e
   do /reducer/ que o =useReducer= do React recebe (Meta Platforms, 2026d).”
 - Trecho: “reducer: The reducer function that specifies how the state gets

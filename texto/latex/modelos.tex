@@ -1430,6 +1430,7 @@ o relógio: o tique seguinte vem no ritmo do relógio, o \texttt{setInterval} ou
 acumulação, o \texttt{interval} do RxJS, e a primeira contagem depois do Zerar pode
 vir em menos de um segundo, como no Código \ref{code:cronometro-callbacks}
 \cite[p. 2]{meyerovich2009}.
+
 No Código \ref{code:cronometro-sequencial-effect}, na sequencial, escrita
 com o Effect, o laço espera, com o \texttt{Effect.race}, o que vier primeiro, o fim
 do segundo ou o clique, e só então a linha seguinte soma um ou zera: como no
@@ -1448,6 +1449,7 @@ escrita de novo ali seria outra função \cite[seção 14.2.16]{ecma2015}, e o
 registro ficaria.
 O \emph{callback} nomeado também se reconhece no \emph{stack trace} e nos pontos de
 parada da depuração \cite[p. 2]{gallaba2015}.
+
 No Código \ref{code:cronometro-mensagem}, por mensagem, o tique e o clique
 viram mensagens que uma função pura, a \texttt{atualizar} do Código
 \ref{code:atualizar}, transforma no valor seguinte, e só a função

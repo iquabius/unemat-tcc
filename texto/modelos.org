@@ -1211,6 +1211,7 @@ trabalhos relacionados.
   acumulação, o =interval= do RxJS, e a primeira contagem depois do Zerar pode
   vir em menos de um segundo, como no Código [[ref:code:cronometro-callbacks]]
   [[cite:meyerovich2009][p. 2]].
+
   No Código [[ref:code:cronometro-sequencial-effect]], na sequencial, escrita
   com o Effect, o laço espera, com o =Effect.race=, o que vier primeiro, o fim
   do segundo ou o clique, e só então a linha seguinte soma um ou zera: como no
@@ -1229,6 +1230,7 @@ trabalhos relacionados.
   registro ficaria.
   O /callback/ nomeado também se reconhece no /stack trace/ e nos pontos de
   parada da depuração [[cite:gallaba2015][p. 2]].
+
   No Código [[ref:code:cronometro-mensagem]], por mensagem, o tique e o clique
   viram mensagens que uma função pura, a =atualizar= do Código
   [[ref:code:atualizar]], transforma no valor seguinte, e só a função

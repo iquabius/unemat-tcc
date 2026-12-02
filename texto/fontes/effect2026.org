@@ -1,7 +1,7 @@
 #+title: effect2026: Effect (2026), Basic Concurrency
 #+startup: overview
 
-* [[file:../modelos.org::Um cronômetro mostra os quatro modos da \[\[gls:orquestracao\]\]][modelos: Um cronômetro mostra os quatro modos da orquestração]] (o race interrompe a espera)
+* [[file:../modelos.org::No Código \[\[ref:code:cronometro-sequencial-effect\]\], na sequencial][modelos: No Código N, na sequencial]] (o race interrompe a espera)
 - Frase: “Quando o clique vem primeiro, o Effect interrompe a espera do
   segundo (Effect, 2026), e a contagem recomeça do clique.”
 - Trecho: “This function takes two effects and runs them concurrently.

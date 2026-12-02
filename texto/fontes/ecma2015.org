@@ -114,7 +114,7 @@
 - Observação: o “antes de retornar” sai da ordem dos passos: as chamadas
   ficam no laço, e o =Return A= vem depois dele.
 - Conferido: 2026-11-15.
-* [[file:../modelos.org::Um cronômetro mostra os quatro modos da \[\[gls:orquestracao\]\]][modelos: Um cronômetro mostra os quatro modos da orquestração]], seção 14.2.16 (a seta escrita de novo é outra função)
+* [[file:../modelos.org::No Código \[\[ref:code:cronometro-sequencial-effect\]\], na sequencial][modelos: No Código N, na sequencial]], seção 14.2.16 (a seta escrita de novo é outra função)
 - Frase: “[...] uma seta escrita de novo ali seria outra função (Ecma
   International, 2015, seção 14.2.16), e o registro ficaria.”
 - Trecho: “ArrowFunction : ArrowParameters => ConciseBody [...] 4. Let
