@@ -39,7 +39,7 @@
   =function= fica no nível do arquivo.
 - Conferido: 2026-11-15.
 
-* [[file:../modelos.org::Os Códigos \[\[ref:code:carrinho\]\] e][modelos: Os Códigos carrinho e precos-map escrevem as funções]], seção 14.2.1 e 14.4 (o gerador sem seta)
+* [[file:../modelos.org::Nas listagens do autor e nas adaptadas][modelos: Nas listagens do autor e nas adaptadas]], seção 14.2.1 e 14.4 (o gerador sem seta)
 - Frase: “Nas listagens do autor e nas adaptadas, a função sem nome passada
   como argumento se escreve com a seta, e sem as chaves quando o corpo é
   uma expressão; só o gerador, =function*=, que não tem forma de seta (Ecma
