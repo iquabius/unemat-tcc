@@ -93,7 +93,7 @@
   sequencial, que é a proposta do artigo (StreamAsync), e não um recurso do
   JavaScript; corrigido na checagem de 2026-10-08.
 - Conferido: 2026-10-09.
-* [[file:../modelos.org::avaliaram com usuários duas][modelos: avaliaram com usuários duas]], p. 15
+* [[file:../modelos.org::Fora das \[\[glspl:dc\]\]][modelos: Fora das DCs]], p. 15
 - Frase: “Fora das DCs, Grolaux et al. (2026, p. 15) compararam
   conceitualmente, numa prova de conceito em JavaScript, o /async/ e o
   /await/ com os /listeners/, o barramento de eventos, os fluxos

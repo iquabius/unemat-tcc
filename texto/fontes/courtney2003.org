@@ -1,7 +1,7 @@
 #+title: courtney2003: Courtney (2003), Functionally Modeled User Interfaces
 #+startup: overview
 
-* [[file:../modelos.org::avaliaram com usuários duas][modelos: avaliaram com usuários duas]], p. 117-118
+* [[file:../modelos.org::Fora das \[\[glspl:dc\]\]][modelos: Fora das DCs]], p. 117-118
 - Frase: “Courtney (2003, p. 117-118) comparou a especificação funcional de
   um tocador de mídia com a mesma interface em Java com Swing, em que os
   ciclos de realimentação se escondem nas listas de /listeners/.”
@@ -21,7 +21,7 @@
   O /toolkit/ se chama Fruit, “Functional Reactive User Interface
   Toolkit”, e a frase não usa o nome.
 - Conferido: 2026-11-03; as páginas da publicada, em 2026-11-27.
-* [[file:../modelos.org::avaliaram com usuários duas][modelos: avaliaram com usuários duas]], p. 118 (os tratadores imperativos)
+* [[file:../modelos.org::Fora das \[\[glspl:dc\]\]][modelos: Fora das DCs]], p. 118 (os tratadores imperativos)
 - Frase: “Nos tratadores de eventos imperativos tradicionais, cada
   tratador precisa incluir código que faça com que todos os objetos
   afetados sejam atualizados. Deixar um objeto sem atualização ou esquecer

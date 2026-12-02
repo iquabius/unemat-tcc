@@ -1651,6 +1651,7 @@ trabalhos relacionados.
   Não avaliam a [[gls:notacao]] do Angular nem a do React: do React, a
   autoavaliação só diz que a [[gls:notacao]] da biblioteca é consistente com ele
   cite:verma2026.
+
   Fora das [[glspl:dc]], [[textcite:grolaux2026][p. 15]] compararam
   conceitualmente, numa prova de conceito em JavaScript, o /async/ e o /await/
   com os /listeners/, o barramento de eventos, os fluxos funcionais e a
