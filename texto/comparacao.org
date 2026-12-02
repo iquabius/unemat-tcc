@@ -58,39 +58,46 @@
   Cada interface exige da [[gls:coordenacao]] o que segue, com o que isso dá ao
   usuário e, entre parênteses, o nome das exigências:
 
-  - Contador: :: um número e um botão que soma um a ele, sem [[gls:exigencia]]
-    própria, a estrutura básica que cada [[gls:tecnologia]] pede para uma
-    interface [[cite:kiss2014][p. 17]];
-  - Login com Quarentena: :: um painel de nome e senha em que um novo clique em
-    Entrar cancela a tentativa anterior, para o usuário que errou a senha tentar
-    de novo sem esperar a resposta dela; um botão que mostra e esconde a senha,
-    que começa oculta, para o usuário conferir o que digitou; e a sessão que
-    expira sozinha, com um relógio que para quando ela se encerra, e que o
-    “Sair” feito noutra aba também encerra, para a conta não ficar aberta numa
-    aba esquecida (assincronia, ciclo de vida do relógio, estado derivado,
-    partes condicionais, estado de interação e uma fonte de fora, a outra aba);
-  - Placar ao Vivo: :: um painel de placares que uma fonte envia sem o usuário
-    pedir, numa conexão aberta ao entrar na página, para ele seguir os jogos, e
-    fechada ao pausar e ao sair dela, para ele ler a tabela parada e não gastar
-    rede com o que não vê; e o jogo selecionado na lista, que um painel de
-    detalhe mostra, com “anterior” e “próximo”, e que continua selecionado a
-    cada lote, para o usuário acompanhar um jogo sem perder a lista; e os gols
-    novos de cada jogo desde o último lote mostrado, para o usuário ver o que
-    mudou (assincronia de uma fonte de fora, ciclo de vida da conexão, estado
-    derivado, estado compartilhado entre a lista e o painel, lista derivada e
-    histórico);
-  - Reserva de Passagem: :: um formulário de passagem de ônibus com o tipo de
-    viagem e duas datas, em que a data de volta só se habilita em ida e volta e
-    se marca como inválida quando é anterior à ida, para o usuário saber por que
-    não pode reservar, e o envio que ignora um novo clique em Reservar até a
-    resposta, para a mesma reserva não sair duas vezes, e a confirmação, que
-    fica na tela até a próxima reserva (estado derivado das duas datas, partes
-    condicionais, assincronia e ciclo de vida do envio e histórico);
-  - Planilha: :: uma coluna de oito células com o orçamento do mês e a barra de
-    fórmula, em que a alteração de uma célula se propaga só às que dependem
-    dela, para o usuário ver o saldo na hora em que muda um gasto (estado
-    derivado por um grafo que o usuário escreve, estado compartilhado entre a
-    grade e a barra e lista derivada).
+  - Contador: :: @@latex:\leavevmode@@
+    - um número e um botão que soma um a ele, sem [[gls:exigencia]] própria, a
+      estrutura básica que cada [[gls:tecnologia]] pede para uma interface
+      [[cite:kiss2014][p. 17]];
+  - Login com Quarentena: :: (assincronia, ciclo de vida do relógio, estado
+    derivado, partes condicionais, estado de interação e uma fonte de fora, a
+    outra aba)
+    - um painel de nome e senha em que um novo clique em Entrar cancela a
+      tentativa anterior, para o usuário que errou a senha tentar de novo sem
+      esperar a resposta dela;
+    - um botão que mostra e esconde a senha, que começa oculta, para o usuário
+      conferir o que digitou;
+    - a sessão que expira sozinha, com um relógio que para quando ela se
+      encerra, e que o “Sair” feito noutra aba também encerra, para a conta não
+      ficar aberta numa aba esquecida;
+  - Placar ao Vivo: :: (assincronia de uma fonte de fora, ciclo de vida da
+    conexão, estado derivado, estado compartilhado entre a lista e o painel,
+    lista derivada e histórico)
+    - um painel de placares que uma fonte envia sem o usuário pedir, numa
+      conexão aberta ao entrar na página, para ele seguir os jogos, e fechada ao
+      pausar e ao sair dela, para ele ler a tabela parada e não gastar rede com
+      o que não vê;
+    - o jogo selecionado na lista, que um painel de detalhe mostra, com
+      “anterior” e “próximo”, e que continua selecionado a cada lote, para o
+      usuário acompanhar um jogo sem perder a lista;
+    - os gols novos de cada jogo desde o último lote mostrado, para o usuário
+      ver o que mudou;
+  - Reserva de Passagem: :: (estado derivado das duas datas, partes
+    condicionais, assincronia e ciclo de vida do envio e histórico)
+    - um formulário de passagem de ônibus com o tipo de viagem e duas datas, em
+      que a data de volta só se habilita em ida e volta e se marca como inválida
+      quando é anterior à ida, para o usuário saber por que não pode reservar;
+    - o envio que ignora um novo clique em Reservar até a resposta, para a mesma
+      reserva não sair duas vezes;
+    - a confirmação, que fica na tela até a próxima reserva;
+  - Planilha: :: (estado derivado por um grafo que o usuário escreve, estado
+    compartilhado entre a grade e a barra e lista derivada)
+    - uma coluna de oito células com o orçamento do mês e a barra de fórmula, em
+      que a alteração de uma célula se propaga só às que dependem dela, para o
+      usuário ver o saldo na hora em que muda um gasto.
 
 ** As tecnologias e os passos
    :PROPERTIES:

@@ -46,39 +46,56 @@ Cada interface exige da \gls{coordenacao} o que segue, com o que isso dá ao
 usuário e, entre parênteses, o nome das exigências:
 
 \begin{description}
-\item[{Contador:}] um número e um botão que soma um a ele, sem \gls{exigencia}
-própria, a estrutura básica que cada \gls{tecnologia} pede para uma
-interface \cite[p. 17]{kiss2014};
-\item[{Login com Quarentena:}] um painel de nome e senha em que um novo clique em
-Entrar cancela a tentativa anterior, para o usuário que errou a senha tentar
-de novo sem esperar a resposta dela; um botão que mostra e esconde a senha,
-que começa oculta, para o usuário conferir o que digitou; e a sessão que
-expira sozinha, com um relógio que para quando ela se encerra, e que o
-“Sair” feito noutra aba também encerra, para a conta não ficar aberta numa
-aba esquecida (assincronia, ciclo de vida do relógio, estado derivado,
-partes condicionais, estado de interação e uma fonte de fora, a outra aba);
-\item[{Placar ao Vivo:}] um painel de placares que uma fonte envia sem o usuário
-pedir, numa conexão aberta ao entrar na página, para ele seguir os jogos, e
-fechada ao pausar e ao sair dela, para ele ler a tabela parada e não gastar
-rede com o que não vê; e o jogo selecionado na lista, que um painel de
-detalhe mostra, com “anterior” e “próximo”, e que continua selecionado a
-cada lote, para o usuário acompanhar um jogo sem perder a lista; e os gols
-novos de cada jogo desde o último lote mostrado, para o usuário ver o que
-mudou (assincronia de uma fonte de fora, ciclo de vida da conexão, estado
-derivado, estado compartilhado entre a lista e o painel, lista derivada e
-histórico);
-\item[{Reserva de Passagem:}] um formulário de passagem de ônibus com o tipo de
-viagem e duas datas, em que a data de volta só se habilita em ida e volta e
-se marca como inválida quando é anterior à ida, para o usuário saber por que
-não pode reservar, e o envio que ignora um novo clique em Reservar até a
-resposta, para a mesma reserva não sair duas vezes, e a confirmação, que
-fica na tela até a próxima reserva (estado derivado das duas datas, partes
-condicionais, assincronia e ciclo de vida do envio e histórico);
-\item[{Planilha:}] uma coluna de oito células com o orçamento do mês e a barra de
-fórmula, em que a alteração de uma célula se propaga só às que dependem
-dela, para o usuário ver o saldo na hora em que muda um gasto (estado
-derivado por um grafo que o usuário escreve, estado compartilhado entre a
-grade e a barra e lista derivada).
+\item[{Contador:}] \leavevmode
+\begin{itemize}
+\item um número e um botão que soma um a ele, sem \gls{exigencia} própria, a
+estrutura básica que cada \gls{tecnologia} pede para uma interface
+\cite[p. 17]{kiss2014};
+\end{itemize}
+\item[{Login com Quarentena:}] (assincronia, ciclo de vida do relógio, estado
+derivado, partes condicionais, estado de interação e uma fonte de fora, a
+outra aba)
+\begin{itemize}
+\item um painel de nome e senha em que um novo clique em Entrar cancela a
+tentativa anterior, para o usuário que errou a senha tentar de novo sem
+esperar a resposta dela;
+\item um botão que mostra e esconde a senha, que começa oculta, para o usuário
+conferir o que digitou;
+\item a sessão que expira sozinha, com um relógio que para quando ela se
+encerra, e que o “Sair” feito noutra aba também encerra, para a conta não
+ficar aberta numa aba esquecida;
+\end{itemize}
+\item[{Placar ao Vivo:}] (assincronia de uma fonte de fora, ciclo de vida da
+conexão, estado derivado, estado compartilhado entre a lista e o painel,
+lista derivada e histórico)
+\begin{itemize}
+\item um painel de placares que uma fonte envia sem o usuário pedir, numa
+conexão aberta ao entrar na página, para ele seguir os jogos, e fechada ao
+pausar e ao sair dela, para ele ler a tabela parada e não gastar rede com
+o que não vê;
+\item o jogo selecionado na lista, que um painel de detalhe mostra, com
+“anterior” e “próximo”, e que continua selecionado a cada lote, para o
+usuário acompanhar um jogo sem perder a lista;
+\item os gols novos de cada jogo desde o último lote mostrado, para o usuário
+ver o que mudou;
+\end{itemize}
+\item[{Reserva de Passagem:}] (estado derivado das duas datas, partes
+condicionais, assincronia e ciclo de vida do envio e histórico)
+\begin{itemize}
+\item um formulário de passagem de ônibus com o tipo de viagem e duas datas, em
+que a data de volta só se habilita em ida e volta e se marca como inválida
+quando é anterior à ida, para o usuário saber por que não pode reservar;
+\item o envio que ignora um novo clique em Reservar até a resposta, para a mesma
+reserva não sair duas vezes;
+\item a confirmação, que fica na tela até a próxima reserva;
+\end{itemize}
+\item[{Planilha:}] (estado derivado por um grafo que o usuário escreve, estado
+compartilhado entre a grade e a barra e lista derivada)
+\begin{itemize}
+\item uma coluna de oito células com o orçamento do mês e a barra de fórmula, em
+que a alteração de uma célula se propaga só às que dependem dela, para o
+usuário ver o saldo na hora em que muda um gasto.
+\end{itemize}
 \end{description}
 \subsection{As tecnologias e os passos}
 \label{sec:tecnologias}

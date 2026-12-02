@@ -579,7 +579,7 @@
   Work”, sobre um “fixed set of manageable case studies” (p. 103).
 - Conferido: 2026-11-02.
 
-* [[file:../comparacao.org::Contador: :: um número e um botão][comparacao: a lista das exigências de coordenação]] (o propósito do Contador), p. 17
+* [[file:../comparacao.org::Contador: :: @@latex:\leavevmode@@ - um número e um botão][comparacao: a lista das exigências de coordenação]] (o propósito do Contador), p. 17
 - Frase: “Contador: um número e um botão que soma um a ele, sem exigência
   de coordenação própria, a estrutura básica que cada tecnologia pede
   para uma interface (Kiss, 2014, p. 17)”.
