@@ -771,9 +771,9 @@
   O passo da terceira [[gls:rodada]], que muda a [[gls:notacao]] sem mudar o
   comportamento, fica sem atividade nomeada e entra só na primeira camada.
 
-  Das três atividades, só a modificação tem perfil publicado, numa tabulação que
-  os autores das [[glspl:dc]] chamam de provisória e que cobre seis das 14
-  [[glspl:dc]] [[cites:&blackwell2003 p. 118;&green1998 p. 42]].
+  Das três atividades, só a modificação tem perfil na tabulação que os autores
+  das [[glspl:dc]] chamam de provisória e que cobre seis das 14 [[glspl:dc]]
+  [[cites:&blackwell2003 p. 118;&green1998 p. 42]].
   Na procura e na compreensão, o critério é deste trabalho, declarado antes da
   leitura, e vale só em três [[glspl:dc]]: as dependências ocultas, a
   visibilidade e a expressividade de papel.

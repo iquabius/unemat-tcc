@@ -194,17 +194,19 @@
 - Lido em: =acervo/blackwell2003-notational-systems.livro.pdf=, p. 7 do PDF.
 - Conferido: 2026-11-04.
 * [[file:../comparacao.org::Das três atividades, só a modificação][comparacao: Das três atividades, só a modificação]], p. 118
-- Frase: “Das três atividades, só a modificação tem perfil publicado, numa
-  tabulação que os autores das DCs chamam de provisória e que cobre seis
-  das 14 DCs (Blackwell; Green, 2003, p. 118; Green; Blackwell, 1998,
-  p. 42).”
+- Frase: “Das três atividades, só a modificação tem perfil na tabulação
+  que os autores das DCs chamam de provisória e que cobre seis das 14 DCs
+  (Blackwell; Green, 2003, p. 118; Green; Blackwell, 1998, p. 42).”
 - Trecho: “A tentative tabulation of the support required for each generic
   activity can be found in Green and Blackwell (1998).” (p. 118)
 - Lido em: =acervo/blackwell2003-notational-systems.livro.pdf=, p. 16 do
   PDF (p. 118).
 - Observação: “provisória” traduz “tentative”; as seis DCs e a coluna da
-  modificação são do tutorial (green1998, p. 42).
-- Conferido: 2026-11-09.
+  modificação são do tutorial (green1998, p. 42). Até 2026-12-01, a
+  frase dizia “só a modificação tem perfil publicado, numa tabulação”: a
+  página remete a uma tabulação só, e não diz que nenhum outro perfil
+  publicado cubra a procura e a compreensão.
+- Conferido: 2026-12-01.
 * [[file:../latex/glossario.tex::newglossaryentry{adequacao}][glossario: adequação à atividade]], p. 112
 - Frase: “Responde à pergunta das DCs, se as atividades pretendidas são
   ‘adequately supported’ pela estrutura do artefato (Blackwell; Green,
