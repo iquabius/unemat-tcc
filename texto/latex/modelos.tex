@@ -1699,41 +1699,7 @@ Para \textcite[19 min 32 s]{staltz2015}, o valor declarado uma vez não
 precisa ser atribuído de novo, e quem quer saber como ele muda não precisa
 procurar pelo código: basta ler a declaração.
 
-Os passos do \gls{nucleo} se ligam à \gls{pr} por partes.
-A maioria das abordagens dela compartilha quatro princípios: a
-declaratividade, a abstração da \gls{propagacao}, a composição e a
-preferência pelo fluxo de dados sobre o fluxo de controle
-\cite[p. 1126]{salvaneschi2017}.
-A divisão que segue é leitura deste trabalho, e não da fonte.
-No Web Component, com ou sem o Effect, a \gls{propagacao} não aplica os dois
-primeiros: o programador escreve a atualização de tudo o que depende de um
-valor.
-O Lit, o React e o Solid aplicam os dois na \gls{propagacao}: a tela e os
-derivados se escrevem em função do estado, e o \gls{ambiente} leva até eles
-a alteração do estado \cites{google2026d}[][ p. 289:6]{lee2025}{solidjs2026a}.
-A diferença entre eles está no que roda de novo: no Lit, o \texttt{render()} e o
-derivado que se escreve nele \cite{google2026d}; no React, o componente inteiro
-\cite[p. 289:6 e 289:38]{lee2025}; no Solid, só o derivado e o trecho da
-tela que o lê \cite{solidjs2026a}.
-Na \gls{orquestracao} por acumulação, no React e no Solid, o RxJS aplica a
-composição e o fluxo de dados: os \glspl{fluxo-eventos} se compõem, e cada
-mensagem que chega leva ao estado seguinte.
-Com os derivados escritos com operadores, no React, a composição passa também
-a eles.
-
-O \texttt{useReducer} do React e o \emph{reducer} do Solid com mensagem, que alimenta um
-\emph{store}, ficam fora dessa divisão.
-A \gls{orquestracao} por mensagem deles segue o padrão da arquitetura do
-Elm, que a linguagem adotou no lugar da \gls{pfr}
-\cite[p. 289:25]{lee2025}.
-No JavaScript, o padrão se tornou comum com o Redux, que o tomou do Elm
-\cites[][ 0 min 05 s]{abramov2016}{czaplicki2016}{redux2026}.
-Na função \texttt{update}, pura, se escreve o estado seguinte de cada mensagem, e não
-como um componente depende de outro, que é a declaratividade da \gls{pr}
-\cite[p. 1126]{salvaneschi2017}.
-O do Solid é uma forma de controle, que a seção \ref{sec:tecnologias} explica.
-
-\begin{figure}[htbp]
+\begin{figure}[!htbp]
 \caption{\label{fig:acumulacao-bolinhas}O cronômetro por acumulação no tempo: o \texttt{merge} junta os tiques e os cliques, e o \texttt{scan} acumula o valor.}
 \centering
 \begin{tikzpicture}[bolinhas, x=2.1cm]
@@ -1772,6 +1738,40 @@ O do Solid é uma forma de controle, que a seção \ref{sec:tecnologias} explica
 
 \fonte{elaborado pelo autor.}
 \end{figure}
+
+Os passos do \gls{nucleo} se ligam à \gls{pr} por partes.
+A maioria das abordagens dela compartilha quatro princípios: a
+declaratividade, a abstração da \gls{propagacao}, a composição e a
+preferência pelo fluxo de dados sobre o fluxo de controle
+\cite[p. 1126]{salvaneschi2017}.
+A divisão que segue é leitura deste trabalho, e não da fonte.
+No Web Component, com ou sem o Effect, a \gls{propagacao} não aplica os dois
+primeiros: o programador escreve a atualização de tudo o que depende de um
+valor.
+O Lit, o React e o Solid aplicam os dois na \gls{propagacao}: a tela e os
+derivados se escrevem em função do estado, e o \gls{ambiente} leva até eles
+a alteração do estado \cites{google2026d}[][ p. 289:6]{lee2025}{solidjs2026a}.
+A diferença entre eles está no que roda de novo: no Lit, o \texttt{render()} e o
+derivado que se escreve nele \cite{google2026d}; no React, o componente inteiro
+\cite[p. 289:6 e 289:38]{lee2025}; no Solid, só o derivado e o trecho da
+tela que o lê \cite{solidjs2026a}.
+Na \gls{orquestracao} por acumulação, no React e no Solid, o RxJS aplica a
+composição e o fluxo de dados: os \glspl{fluxo-eventos} se compõem, e cada
+mensagem que chega leva ao estado seguinte.
+Com os derivados escritos com operadores, no React, a composição passa também
+a eles.
+
+O \texttt{useReducer} do React e o \emph{reducer} do Solid com mensagem, que alimenta um
+\emph{store}, ficam fora dessa divisão.
+A \gls{orquestracao} por mensagem deles segue o padrão da arquitetura do
+Elm, que a linguagem adotou no lugar da \gls{pfr}
+\cite[p. 289:25]{lee2025}.
+No JavaScript, o padrão se tornou comum com o Redux, que o tomou do Elm
+\cites[][ 0 min 05 s]{abramov2016}{czaplicki2016}{redux2026}.
+Na função \texttt{update}, pura, se escreve o estado seguinte de cada mensagem, e não
+como um componente depende de outro, que é a declaratividade da \gls{pr}
+\cite[p. 1126]{salvaneschi2017}.
+O do Solid é uma forma de controle, que a seção \ref{sec:tecnologias} explica.
 
 O \texttt{merge} do Código \ref{code:cronometro-acumulacao} já responde a uma
 \gls{combinacao}: junta num fluxo os eventos de duas fontes, o relógio e o
