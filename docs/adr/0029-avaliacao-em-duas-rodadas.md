@@ -1,4 +1,4 @@
-# 0029. A avaliação em três rodadas
+# 0029. A avaliação em duas rodadas
 
 10/11/2026, revisto em 24/11/2026. A análise que lê cada implementação
 num tamanho só não diz se a diferença entre os modelos de programação

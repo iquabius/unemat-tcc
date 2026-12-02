@@ -1,4 +1,4 @@
-# 0050. A viscosidade compara a mesma mudança em dois tamanhos e duas notações
+# 0050. A viscosidade compara a mesma mudança em duas notações
 
 09/11/2026. O leitor da viscosidade não sabe de onde vem a diferença
 entre as tecnologias. Pelo ADR 0029, a menor edição de cada mudança,
