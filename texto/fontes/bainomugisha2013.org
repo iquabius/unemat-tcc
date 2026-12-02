@@ -86,7 +86,7 @@
   estilo imperativo” segue o assunto do parágrafo e a p. 52:3, que diz
   “conventional sequential imperative programming”.
 - Conferido: 2026-12-02.
-* [[file:../modelos.org::Nas linguagens imperativas, o estado é][modelos: Nas linguagens imperativas, o estado é]], p. 52:2 (o Callback Hell)
+* [[file:../modelos.org::No cronômetro do Código \[\[ref:code:cronometro-callbacks\]\], o valor][modelos: No cronômetro do Código N, o valor]], p. 52:2 (o Callback Hell)
 - Frase: “Na literatura da PR, o mesmo nome do aninhamento, /callback
   hell/, designa esse problema de coordenar o estado entre os /callbacks/
   (Bainomugisha et al., 2013, p. 52:2; Edwards, 2009, p. 926).” Até

@@ -73,7 +73,7 @@
   responses” (p. 4)
 - Lido em: =acervo/meyerovich2009-flapjax.pdf=.
 - Conferido: 2026-11-04.
-* [[file:../modelos.org::Nas linguagens imperativas, o estado é][modelos: Nas linguagens imperativas, o estado é]], p. 2-3 (o cronômetro com /callbacks/)
+* [[file:../modelos.org::No cronômetro do Código \[\[ref:code:cronometro-callbacks\]\], o valor][modelos: No cronômetro do Código N, o valor]], p. 2-3 (o cronômetro com /callbacks/)
 - Frase: “No cronômetro do Código N, o valor só se escreve na tela no
   /callback/ do relógio, e o /callback/ do botão que zera o tempo altera
   =elapsedTime= sem escrever a atualização da tela (Meyerovich et al.,

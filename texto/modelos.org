@@ -253,6 +253,7 @@ trabalhos relacionados.
   tudo o que depende do valor alterado, e esse código é complexo e propenso a
   erros, como o que muda o estado na hora errada ou na ordem errada
   [[cite:bainomugisha2013][p. 52:2]].
+
   No cronômetro do Código [[ref:code:cronometro-callbacks]], o valor só se
   escreve na tela no /callback/ do relógio, e o /callback/ do botão que zera o
   tempo altera =elapsedTime= sem escrever a atualização da tela
