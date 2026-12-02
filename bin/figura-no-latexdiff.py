@@ -88,7 +88,7 @@ do \\foreach), o primeiro grupo depois de um node ou de uma matrix no
 mesmo comando (o texto do nó e o corpo da matriz, e não o grupo de um
 caminho nem o tipo de um \\pic), e, dentro dele, o grupo sem comando ou
 argumento de um comando de texto do LaTeX (TEXTO) ou de um comando
-definido no próprio documento, como o \\tecnologia do texto/latex/tcc.tex. O
+definido no próprio documento, como o \\modo do texto/latex/tcc.tex. O
 argumento de outro comando (o contador do \\roman, a chave do \\cite) não
 se pinta, nem o ponto e vírgula, a medida (2.9cm), a palavra colada num
 comando (\\enspace·, o \\'a) ou num # e o argumento sem letra nenhuma (o
