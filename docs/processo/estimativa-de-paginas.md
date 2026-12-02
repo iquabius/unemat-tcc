@@ -6,7 +6,7 @@ com os quatro números (decisão do autor em 24/10/2026): o total de
 páginas do PDF sem o anexo de código, as páginas só do texto da
 análise, as páginas do anexo com o código, se ele entrar, e o total
 com o anexo; e, quando houver, uma linha com o que fica fora da conta,
-que em 10/11/2026 não tem nada. O bloco
+que depois do corte de 02/12/2026 (ADR 0029) não tem nada. O bloco
 "Resumo, detalhes" traz o que qualifica a análise e o anexo, o
 delineamento e as decisões em aberto, e sai só quando a mensagem do autor
 fala do delineamento, do entorno do núcleo ou das rodadas da avaliação,
@@ -18,29 +18,24 @@ que traz o assunto, ele os lê aqui, pelo mesmo critério (decisão do
 autor em 04/11/2026).
 
 **Resumo (02/12/2026):**
-- PDF sem anexo: ≈ 440 páginas
-- Análise: ≈ 347
-- Anexo de código: ≈ 21
-- PDF com anexo: ≈ 461
-- Fora da conta: −262 (duas) · −154 (2.ª) · −94 (3.ª)
+- PDF sem anexo: ≈ 286 páginas
+- Análise: ≈ 193
+- Anexo de código: ≈ 15
+- PDF com anexo: ≈ 301
 
 **Resumo curto:**
-- ≈ PDF s/anexo 440 | análise 347 | anexo 21 | PDF c/anexo 461
-- fora: −262 (sem 2.ª e 3.ª) · −154 (sem 2.ª) · −94 (sem 3.ª)
+- ≈ PDF s/anexo 286 | análise 193 | anexo 15 | PDF c/anexo 301
 
 **Resumo, detalhes:**
 - Análise: o código e as mudanças do núcleo no corpo
 - Anexo de código: só o domínio; o código do núcleo vai ao corpo, junto
   da análise (ADR 0017)
 - Delineamento: o núcleo, nove células; a 1.ª rodada nas cinco
-  interfaces, em quatro tecnologias, a 2.ª com doze mudanças, a última
-  do Login e a do Placar também sobre o código da 1.ª, e a releitura da
-  listagem final, a 3.ª com seis passos e oito leituras no Login e no
-  Placar ao Vivo
-- Em aberto: os passos da 3.ª rodada lado a lado, sem número até a
+  interfaces, em quatro tecnologias; a 2.ª com seis passos e oito
+  leituras no Login e no Placar ao Vivo, e a mudança comparada sobre o
+  código da 1.ª e em cada coluna nova (ADR 0029)
+- Em aberto: os passos da 2.ª rodada lado a lado, sem número até a
   medição no PDF da tcc-k0jn
-- Em aberto: o corte, sem tarefa; análise e PDF sem anexo −262 · −154
-  · −94, anexo −8 · −6 · 0, PDF com −270 · −160 · −94
 
 ## A forma do Resumo
 
@@ -69,11 +64,11 @@ Resumo no formato brasileiro, de 27/11/2026):
 - o item que não cabe em 72 colunas continua na linha seguinte, com
   recuo, e o hook o junta de volta numa linha só.
 
-As decisões pendentes em 02/12/2026 são o tamanho dos passos da
-terceira rodada lado a lado, que fica sem número até a medição da
-tcc-k0jn, e o corte de uma subpergunta com a rodada dela, que fica fora
-da conta; o entorno do núcleo, que ficava fora da conta, saiu em
-10/11/2026 (ADR 0042). A regra vale para qualquer outra que as
+A decisão pendente em 02/12/2026 é o tamanho dos passos da segunda
+rodada lado a lado, que fica sem número até a medição da tcc-k0jn; o
+corte de uma subpergunta com a rodada dela, que ficava fora da conta,
+se decidiu em 02/12/2026 (ADR 0029), e o entorno do núcleo saiu em
+10/11/2026 (ADR 0042). A regra vale para qualquer outra que a
 substitua, sem mexer nas outras linhas. O teste do
 hook confere, na nota, que os números do Resumo e do curto são os mesmos
 e que os da linha "Fora da conta" estão no "Em aberto".
@@ -145,10 +140,37 @@ as páginas de hoje por seção são lidas no sumário. Tudo o mais é do
 agente, sem fonte: as frações "≈ 1 página por coluna" e "≈ 3 por par",
 as páginas projetadas do pré-texto, da introdução, do capítulo 2, da
 conclusão, das referências e dos apêndices, as ≈ 70 linhas por passo
-da terceira fora do Effect. As saídas do `git diff` da segunda
-rodada, que até 01/12/2026 contavam ≈ 45 linhas cada, sem fonte, são
-medidas desde 02/12/2026 (seção "A conta de 02/12/2026"). Quem refizer
+da rodada da refatoração fora do Effect. As saídas do `git diff` da
+rodada do código que cresce, que até 01/12/2026 contavam ≈ 45 linhas
+cada, sem fonte, foram medidas em 02/12/2026 (seção "A conta de
+02/12/2026: o PDF de 89 páginas e a segunda rodada medida"). Quem refizer
 a conta troca os blocos e a data.
+
+## A conta de 02/12/2026, depois do corte: duas rodadas
+
+Conclusão: sem a rodada do código que cresce, o PDF fica em ≈ 286
+páginas sem o anexo e em ≈ 301 com ele, e a análise, em ≈ 193; é a
+linha "a 2.ª rodada e a QP1.1" da tabela dos cortes da seção abaixo,
+que o autor escolheu em 02/12/2026 (ADR 0029). Na numeração nova, a
+rodada da refatoração é a segunda.
+
+| Parte do núcleo | Total |
+|---|---|
+| 1.ª rodada, como na seção abaixo | ≈ 85 |
+| 2.ª rodada, a da refatoração: as 16 leituras ≈ 30; a mudança comparada sobre o código da primeira no Web Component, no React e no Solid, 6 saídas, 705 linhas ≈ 18; as 12 saídas da mudança nas colunas novas, pela média dessas, 1.410 linhas ≈ 35; a prosa ≈ 25 | ≈ 108 |
+| Análise do núcleo | ≈ 193 |
+
+A parte fixa fica em 93, e o PDF sem anexo, em 93 + 193; o
+delineamento perde a descrição da rodada que saiu, e o quanto ela
+ocupa não foi medido. O anexo, ≈ 15, é o domínio de 13/11/2026, ≈ 13,
+mais a parte da quarentena e do filtro, ≈ 2 (estimativa do agente). A
+ordem de corte do ADR 0029 fica com dois itens, pelas medidas da tabela
+do fim da seção abaixo: o Web Component com Effect, ≈ −15 (essa tabela
+conta as duas leituras dele como ≈ 9, e a da análise, como ≈ 5), e o
+Solid na primeira rodada, ≈ −16, mais as duas saídas da mudança
+comparada feitas sobre o código dele, 237 linhas ≈ 6, que a tabela
+conta na linha do Solid da rodada que saiu; o saldo depende do passo do
+React ao Solid que esse corte traz, ainda sem conta.
 
 ## A conta de 02/12/2026: o PDF de 89 páginas e a segunda rodada medida
 
@@ -851,3 +873,8 @@ decisões em aberto, da mesma tabela.
   Entrou a linha "Fora da conta" com o corte de uma subpergunta com a
   rodada dela, que o autor vai propor à orientação. As
   seções anteriores ficam com a conta da data delas.
+- 02/12/2026, depois da tag v0.13: o autor tirou a rodada do código que
+  cresce (ADR 0029), e os blocos passaram à conta sem ela; saíram a
+  linha "Fora da conta" e o "Em aberto" do corte, e a rodada da
+  refatoração passou a se chamar segunda. As seções anteriores ficam
+  com a conta e a numeração da data delas.
