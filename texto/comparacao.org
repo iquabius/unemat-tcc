@@ -535,9 +535,10 @@
   trabalho futuro, ela segue a de estender as interfaces com requisitos novos, e
   não a de estudar casos bem maiores, que mostrariam se uma abordagem escala,
   mas sem a análise detalhada de cada um, com métricas estatísticas.
-  Cada interface recebe funcionalidades, que mudam o que o usuário percebe ou
-  pode fazer, e requisitos de [[gls:combinacao]], que deixam a tela igual e
-  mudam só como os fluxos se combinam.
+  As mudanças trazem funcionalidades, que mudam o que o usuário percebe ou pode
+  fazer, e requisitos de [[gls:combinacao]], que deixam a tela igual e mudam só
+  como os fluxos se combinam; uma mudança pode trazer os dois, como o filtro dos
+  jogos no Placar ao Vivo, com o campo do time e a espera de 300 ms.
   São 12 mudanças, na ordem da lista abaixo, fixada antes da análise, cada uma
   feita primeiro no Web Component e no React, depois no Solid e por último no
   Lit.
