@@ -1,7 +1,7 @@
 #+title: wirfsbrock2020: Wirfs-Brock e Eich (2020), JavaScript: The First 20 Years
 #+startup: overview
 
-* [[file:../modelos.org::Na classificação de \[\[textcite:vanroy2009\]\[p. 14\]\]][modelos: Na classificação de Van Roy (2009, p. 14)]], p. 77:8 e 77:17 (a delegação do Self)
+* [[file:../modelos.org::No caminho da Figura \[\[ref:fig:linguagens-paradigmas-conceitos\]\]][modelos: No caminho da Figura]], p. 77:8 e 77:17 (a delegação do Self)
 - Frase: “Esse modelo vem da delegação do Self (Wirfs-Brock; Eich, 2020,
   p. 77:8 e 77:17).”, depois da frase dos protótipos.
 - Trecho: “Out of admiration of Self, Eich chose to start with a dynamic

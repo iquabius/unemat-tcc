@@ -89,7 +89,7 @@
   dão suporte a cada paradigma; é a tensão com os modelos de programação
   deste trabalho, que se escrevem todos no TypeScript (ADR 0021).
 - Conferido: 2026-11-01.
-* [[file:../modelos.org::Na classificação de \[\[textcite:vanroy2009\]\[p. 14\]\]][modelos: Na classificação de Van Roy (2009, p. 14)]], p. 10 (a POO em C)
+* [[file:../modelos.org::No caminho da Figura \[\[ref:fig:linguagens-paradigmas-conceitos\]\]][modelos: No caminho da Figura]], p. 10 (a POO em C)
 - Frase: “Entender os conceitos certos, porém, pode ajudar a melhorar o
   estilo de programação mesmo numa linguagem que não os suporta
   diretamente, como a programação orientada a objetos é possível em C,
@@ -129,7 +129,7 @@
   “Functional reactive programming (FRP)” entre os paradigmas (p. 13).
 - Lido em: =acervo/vanroy2009-paradigms-dummies.pdf=, p. 5 do PDF (p. 13).
 - Conferido: 2026-11-15.
-* [[file:../modelos.org::Na classificação de \[\[textcite:vanroy2009\]\[p. 14\]\]][modelos: Na classificação de Van Roy (2009, p. 14)]], p. 12 (o JavaScript quase idêntico ao Java)
+* [[file:../modelos.org::No caminho da Figura \[\[ref:fig:linguagens-paradigmas-conceitos\]\]][modelos: No caminho da Figura]], p. 12 (o JavaScript quase idêntico ao Java)
 - Frase: “Desse ponto de vista, o JavaScript é quase idêntico ao Java, ao
   C#, ao Ruby e ao Python, porque todos implementam o paradigma orientado
   a objetos, com diferenças pequenas (Van Roy, 2009, p. 12).” Relê a

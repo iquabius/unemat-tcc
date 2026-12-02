@@ -531,6 +531,7 @@ trabalhos relacionados.
   Nas primeiras versões, o Elm era uma linguagem de [[gls:pfr]]
   [[cites:&czaplicki2013 p. 411;&lee2025 p. 289:25]], e a Gavial implementa a
   [[gls:pfr]] em duas bibliotecas de Scala [[cite:reynders2020][p. 6:21]].
+
   No caminho da Figura [[ref:fig:linguagens-paradigmas-conceitos]], os
   [[glspl:modelo-prog]] deste trabalho partem todos da mesma linguagem e chegam,
   por ela, aos mesmos [[glspl:paradigma]].

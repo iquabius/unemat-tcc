@@ -60,7 +60,7 @@
   (=success(response) {= no =callbacks-aninhados.js=).
 - Conferido: 2026-11-15.
 
-* [[file:../modelos.org::Na classificação de \[\[textcite:vanroy2009\]\[p. 14\]\]][modelos: Na classificação de Van Roy (2009, p. 14)]], seção 4.2.1 (os objetos por protótipo)
+* [[file:../modelos.org::No caminho da Figura \[\[ref:fig:linguagens-paradigmas-conceitos\]\]][modelos: No caminho da Figura]], seção 4.2.1 (os objetos por protótipo)
 - Frase: “Uma delas está na base dos objetos: os do JavaScript não se
   baseiam em classes, como os do Java, e o objeto criado por um construtor
   herda do objeto que a propriedade =prototype= do construtor indica (Ecma
@@ -81,7 +81,7 @@
   propriedade “prototype” do construtor, e não do protótipo do construtor.
 - Conferido: 2026-11-15; a frase nova, em 2026-11-28.
 
-* [[file:../modelos.org::Na classificação de \[\[textcite:vanroy2009\]\[p. 14\]\]][modelos: Na classificação de Van Roy (2009, p. 14)]], seção 4.2.1 (a sintaxe de classes)
+* [[file:../modelos.org::No caminho da Figura \[\[ref:fig:linguagens-paradigmas-conceitos\]\]][modelos: No caminho da Figura]], seção 4.2.1 (a sintaxe de classes)
 - Frase: “Desde 2015, a linguagem tem uma sintaxe de classes, que define
   de forma concisa objetos nesse mesmo padrão de construtores e protótipos
   (Ecma International, 2015, seção 4.2.1).”
