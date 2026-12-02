@@ -27,7 +27,7 @@
   núcleo é a linguagem núcleo com as estruturas de dados.
 - Conferido: 2026-11-15.
 
-* [[file:../modelos.org::O termo /\[\[gls:modelo-prog\]\]/ se usa aqui][modelos: O termo modelo de programação se usa aqui]], p. 259 (as construções traduzidas)
+* [[file:../modelos.org::Cada \[\[gls:modelo-prog\]\] se constrói][modelos: Cada modelo de programação se constrói]], p. 259 (as construções traduzidas)
 - Frase: “Entram também as construções sintáticas que se traduzem para
   JavaScript, como o JSX (Bierman; Abadi; Torgersen, 2014, p. 259;
   Microsoft, 2026a) e os /decorators/ [...]”.

@@ -1,7 +1,7 @@
 #+title: microsoft2026a: Microsoft (2026), TypeScript: JSX
 #+startup: overview
 
-* [[file:../modelos.org::O termo /\[\[gls:modelo-prog\]\]/ se usa aqui][modelos: O termo modelo de programação se usa aqui]] (o JSX se traduz para JavaScript)
+* [[file:../modelos.org::Cada \[\[gls:modelo-prog\]\] se constrói][modelos: Cada modelo de programação se constrói]] (o JSX se traduz para JavaScript)
 - Frase: “Entram também as construções sintáticas que se traduzem para
   JavaScript, como o JSX e os /decorators/ do Lit (Bierman; Abadi;
   Torgersen, 2014, p. 259; Microsoft, 2026a).”

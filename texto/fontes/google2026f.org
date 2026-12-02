@@ -1,7 +1,7 @@
 #+title: google2026f: Google (2026f), Lit: Decorators
 #+startup: overview
 
-* [[file:../modelos.org::O termo /\[\[gls:modelo-prog\]\]/ se usa aqui][modelos: O termo modelo de programação se usa aqui]] (o que são os decorators)
+* [[file:../modelos.org::Cada \[\[gls:modelo-prog\]\] se constrói][modelos: Cada modelo de programação se constrói]] (o que são os decorators)
 - Frase: “[...] e os /decorators/, funções aplicadas a uma classe ou a
   seus membros, que o código usa no navegador depois de compilado por
   uma ferramenta como o TypeScript ou o Babel (Google, 2026f).”
@@ -17,7 +17,7 @@
   adversarial da v0.13, decisão do autor de 2026-11-27.
 - Conferido: 2026-11-27.
 
-* [[file:../modelos.org::O termo /\[\[gls:modelo-prog\]\]/ se usa aqui][modelos: O termo modelo de programação se usa aqui]] (o @property() do Lit)
+* [[file:../modelos.org::Cada \[\[gls:modelo-prog\]\] se constrói][modelos: Cada modelo de programação se constrói]] (o @property() do Lit)
 - Frase: “No Lit, o =@property()= declara uma propriedade reativa; no
   Angular, que este trabalho não analisa, o =@Component= recebe a
   configuração do componente (Google, 2026g, 2026f).”
