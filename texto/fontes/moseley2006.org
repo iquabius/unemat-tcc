@@ -49,13 +49,19 @@
 - Lido em: =acervo/moseley2006-tar-pit.pdf=, p. 8 e 9.
 - Conferido: 2026-10-07.
 * [[file:../modelos.org::O código sequencial tem o problema oposto][modelos: O código sequencial tem o problema oposto]], p. 1 (causas da complexidade)
-- Frase: “Essa preocupação explícita com o fluxo de controle é uma das
-  causas da complexidade dos sistemas de grande porte (Moseley e Marks,
-  2006, p. 1). As outras causas, para eles, são o volume de código e,
-  sobretudo, o tratamento do estado.”
+- Frase: “Para Moseley e Marks (2006, p. 1), essa preocupação com o fluxo
+  de controle está, ao lado do volume de código e do tratamento do
+  estado, entre as principais causas da complexidade em muitos sistemas
+  de grande porte.”
 - Trecho: “we believe that the major contributor to this complexity in many
   systems is the handling of state [...]. Other closely related
   contributors are code volume, and explicit concern with the flow of
   control through the system.” (p. 1)
 - Lido em: =acervo/moseley2006-tar-pit.pdf=, p. 1.
-- Conferido: 2026-10-07.
+- Observação: até 2026-12-02, a frase dizia “da complexidade dos sistemas
+  de grande porte”, que estendia a todos o que o trecho diz “in many
+  systems”; o “de grande porte” vem da abertura da p. 1, que fala do
+  “development of large-scale software systems”. O controle entre as
+  principais causas segue a seção 4.3, que chama o estado e o controle
+  de “two major complexity causes”.
+- Conferido: 2026-12-02.
