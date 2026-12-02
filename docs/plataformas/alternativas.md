@@ -87,7 +87,7 @@ orquestração depende da implementação: com o *handle* que recebe
 já escrevia `update` e `view` sobre mensagens na 0.15, e a 2.0.2
 declara a 0.15 e a 0.16, pela conferência do Codex de 07/11/2026, sem
 cópia; a 0.17, de 10/05/2016, tirou os *signals* ("A Farewell to FRP",
-`acervo/paginas-web/czaplicki2016-farewell-frp.elm`, l. 14 e 54-60).
+`acervo/czaplicki2016-farewell-frp.elm`, l. 14 e 54-60).
 Na mesma linguagem, a coluna mudou com a biblioteca: é o exemplo de
 que a hospedeira não decide a coluna (ADR 0049).
 

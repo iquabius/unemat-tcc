@@ -1,0 +1,16 @@
+#+title: czaplicki2016: Czaplicki (2016), A Farewell to FRP
+#+startup: overview
+
+* [[file:../modelos.org::O =useReducer= do React e o][modelos: O useReducer do React e o]], sem página (o Redux deriva da arquitetura do Elm)
+- Frase: “No JavaScript, o padrão se tornou comum com o Redux, que o
+  tomou do Elm (Abramov, 2016, 0 min 05 s; Czaplicki, 2016; Redux,
+  2026).”
+- Trecho: “The Elm Architecture is a simple pattern for architecting web
+  apps. It is the standard way to write Elm code, and with derivatives
+  like Redux, it is becoming a popular way to write JavaScript code too!”
+- Lido em: =acervo/czaplicki2016-farewell-frp.elm=, l. 43-45, o texto
+  da página na fonte do site elm-lang.org.
+- Observação: anúncio do Elm 0.17, de 10/05/2016, que tirou os
+  /signals/ da linguagem. Entrou em 2026-12-01, a pedido do autor, com
+  Abramov (2016) e Redux (2026).
+- Conferido: 2026-12-01.

@@ -117,16 +117,26 @@
   =useState=; com o =useReducer=, o React orquestra por mensagem, que o
   GLOSSARY.md classifica como declarativa.
 - Conferido: 2026-12-01.
-* [[file:../modelos.org::Os passos do \[\[gls:nucleo\]\] se ligam][modelos: Os passos do núcleo se ligam]], p. 289:25 (o Elm deixou a PFR)
-- Frase: “a orquestração por mensagem vem da arquitetura do Elm, linguagem que
-  deixou a PFR por ela (Lee; Ahn; Yi, 2025, p. 289:25)”.
-- Trecho: “The Elm programming language [...] has moved on from FRP and settled
-  on The Elm Architecture (TEA) or the Model-View-Update (MVU) pattern” (p. 289:25)
+* [[file:../modelos.org::O =useReducer= do React e o][modelos: O useReducer do React e o]], p. 289:25 (o Elm deixou a PFR)
+- Frase: “A orquestração por mensagem deles segue o padrão da
+  arquitetura do Elm, que a linguagem adotou no lugar da PFR (Lee; Ahn;
+  Yi, 2025, p. 289:25).”
+- Trecho: “The Elm programming language [...] has moved on from FRP and
+  settled on The Elm Architecture (TEA) or the Model-View-Update (MVU)
+  pattern”; “One can follow a similar pattern in React if a state
+  management library like Redux (redux.js.org) is used.” (p. 289:25)
 - Lido em: =acervo/lee2025-react-trace.pdf=, p. 25 do PDF.
 - Observação: a fonte aproxima o padrão do React pelo Redux, e não pelo
-  =useReducer=; a ligação com o =useReducer= está em Fowler (2020, p. 14:4-14:5)
-  e Meta Platforms (2026d), no parágrafo “Um cronômetro mostra”.
-- Conferido: 2026-11-06.
+  =useReducer=; a ligação com o =useReducer= está em Fowler (2020, p.
+  14:4-14:5) e Meta Platforms (2026d), no parágrafo “Um cronômetro
+  mostra”. Até 2026-12-01, a frase dizia que a orquestração por mensagem
+  “vem da arquitetura do Elm, linguagem que deixou a PFR por ela”, uma
+  origem que a fonte não dá: ela fala de um padrão parecido no React com
+  o Redux. Na mesma data, a frase passou ao parágrafo novo que começa
+  pelo =useReducer=. O caminho do Elm ao
+  JavaScript pelo Redux está nas entradas de abramov2016, czaplicki2016
+  e redux2026.
+- Conferido: 2026-12-01.
 * [[file:../latex/glossario.tex::newglossaryentry{propagacao}][glossario: propagação]], p. 289:38 (a releitura do derivado)
 - Frase: “Na re-renderização, a tela se escreve como função do estado, e o
   código em que se escreve o valor derivado, uma constante no corpo do

@@ -298,7 +298,7 @@
   dependentes em dia é, nela, a abstração da propagação (checagem
   adversarial da v0.13, decisão do autor).
 - Conferido: 2026-11-06; de novo em 2026-11-25.
-* [[file:../modelos.org::Os passos do \[\[gls:nucleo\]\] se ligam][modelos: Os passos do núcleo se ligam]], p. 1126 (a mensagem e a declaratividade)
+* [[file:../modelos.org::O =useReducer= do React e o][modelos: O useReducer do React e o]], p. 1126 (a mensagem e a declaratividade)
 - Frase: “Na função =update=, pura, se escreve o estado seguinte de cada
   mensagem, e não como um componente depende de outro, que é a
   declaratividade da PR (Salvaneschi et al., 2017, p. 1126).”

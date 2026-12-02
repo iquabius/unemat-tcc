@@ -1,0 +1,18 @@
+#+title: redux2026: Redux (2026), Prior Art
+#+startup: overview
+
+* [[file:../modelos.org::O =useReducer= do React e o][modelos: O useReducer do React e o]], sem página (o Redux toma do Elm)
+- Frase: “No JavaScript, o padrão se tornou comum com o Redux, que o
+  tomou do Elm (Abramov, 2016, 0 min 05 s; Czaplicki, 2016; Redux,
+  2026).”
+- Trecho: “Redux evolves the ideas of Flux, but avoids its complexity by
+  taking cues from Elm.”; “It enforces a “model view update”
+  architecture, where the update has the following signature: `(action,
+  state) => state`. Elm “updaters” serve the same purpose as reducers in
+  Redux.” (seção Elm)
+- Lido em: =acervo/redux2026-prior-art.md=, l. 19 e 36, a fonte em
+  Markdown da página.
+- Observação: documentação do próprio Redux, literatura cinzenta; na
+  frase, vai com Abramov (2016), um dos criadores, e Czaplicki (2016), o
+  criador do Elm. Entrou em 2026-12-01, a pedido do autor.
+- Conferido: 2026-12-01.

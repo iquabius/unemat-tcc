@@ -28,5 +28,5 @@
 - Lido em: =acervo/czaplicki2013-async-frp.pdf=, p. 1-2 do PDF.
 - Observação: “nas primeiras versões” segue a frase sobre o Elm da Gavial
   (Lee et al. 2025, p. 289:25); o Elm 0.17, de 10/05/2016, tirou os
-  /signals/ (=acervo/paginas-web/czaplicki2016-farewell-frp.elm=, l. 59-60).
+  /signals/ (=acervo/czaplicki2016-farewell-frp.elm=, l. 59-60).
 - Conferido: 2026-11-28.

@@ -1573,10 +1573,14 @@ composição e o fluxo de dados: os \glspl{fluxo-eventos} se compõem, e cada
 mensagem que chega leva ao estado seguinte.
 Com os derivados escritos com operadores, no React, a composição passa também
 a eles.
+
 O \texttt{useReducer} do React e o \emph{reducer} do Solid com mensagem, que alimenta um
-\emph{store}, ficam fora dessa divisão: a \gls{orquestracao} por mensagem vem da
-arquitetura do Elm, linguagem que deixou a \gls{pfr} por ela
+\emph{store}, ficam fora dessa divisão.
+A \gls{orquestracao} por mensagem deles segue o padrão da arquitetura do
+Elm, que a linguagem adotou no lugar da \gls{pfr}
 \cite[p. 289:25]{lee2025}.
+No JavaScript, o padrão se tornou comum com o Redux, que o tomou do Elm
+\cites[][ 0 min 05 s]{abramov2016}{czaplicki2016}{redux2026}.
 Na função \texttt{update}, pura, se escreve o estado seguinte de cada mensagem, e não
 como um componente depende de outro, que é a declaratividade da \gls{pr}
 \cite[p. 1126]{salvaneschi2017}.

@@ -1,0 +1,20 @@
+#+title: abramov2016: Abramov (2016), The Redux Journey
+#+startup: overview
+
+* [[file:../modelos.org::O =useReducer= do React e o][modelos: O useReducer do React e o]], 0 min 05 s (o Redux toma do Elm)
+- Frase: “No JavaScript, o padrão se tornou comum com o Redux, que o
+  tomou do Elm (Abramov, 2016, 0 min 05 s; Czaplicki, 2016; Redux,
+  2026).”
+- Trecho: “I co-created Redux together with anti-clark. And Redux is a
+  state management library that is often used with React [...] And it
+  combines the ideas of the flux architecture by Facebook and the Elm
+  architecture described by Avan Seitski creator of the Elm language.”
+  (0 min 05 s a 0 min 27 s)
+- Lido em: =acervo/abramov2016-redux-journey.transcricao.md=, blocos
+  [00:05] e [00:27].
+- Observação: legenda automática, transcrita como saiu (“anti-clark” é
+  Andrew Clark, e “Avan Seitski”, Evan Czaplicki); o trecho não foi
+  ouvido no vídeo. A citação dá o começo do trecho, como o exemplo da
+  NBR 10520:2023 para o documento não paginado. Entrou em 2026-12-01, a
+  pedido do autor, com Czaplicki (2016) e Redux (2026).
+- Conferido: 2026-12-01.
