@@ -3,8 +3,9 @@
 
 * [[file:../modelos.org::Nem o texto do programa fixa][modelos: Nem o texto do programa fixa]] (o que o JSX do React gera)
 - Frase: “No React, ele se traduz em chamadas que descrevem os elementos
-  da tela (Meta, 2020), e o componente as refaz todas quando se reexecuta,
-  a cada alteração do estado (Lee; Ahn; Yi, 2025, p. 289:38).”
+  da tela (Meta, 2020), e o componente as refaz todas quando se reexecuta
+  (Lee; Ahn; Yi, 2025, p. 289:38).” Até 2026-12-02, a frase seguia com
+  “a cada alteração do estado”, que a entrada de lee2025 corrige.
 - Trecho: “When you use JSX, the compiler transforms it into React
   function calls that the browser can understand. The old JSX transform
   turned JSX into React.createElement(...) calls.”

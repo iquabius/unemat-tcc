@@ -669,8 +669,11 @@ que se escrevem \cite[p. 9]{moseley2006}.
 É o caso do JSX, que se escreve com a mesma sintaxe no React e no Solid e se
 traduz para JavaScript conforme a implementação \cite{microsoft2026a}.
 No React, ele se traduz em chamadas que descrevem os elementos da tela
-\cite{meta2020}, e o componente as refaz todas quando se reexecuta, a cada
-alteração do estado \cite[p. 289:38]{lee2025}.
+\cite{meta2020}, e o componente as refaz todas quando se reexecuta
+\cite[p. 289:38]{lee2025}.
+A chamada à função que altera o estado põe a mudança numa fila, e o React
+reexecuta o componente para conferir se o estado mudou; só quando ele de fato
+muda, o componente se renderiza de novo \cite[p. 289:6 e 289:38]{lee2025}.
 No Solid, o compilador tira do JSX um template do DOM, criado uma vez, e
 embrulha em funções as expressões que leem o estado, para atualizar só os
 trechos da tela que dependem delas

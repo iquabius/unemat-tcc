@@ -601,8 +601,11 @@ trabalhos relacionados.
   É o caso do JSX, que se escreve com a mesma sintaxe no React e no Solid e se
   traduz para JavaScript conforme a implementação [[cite:microsoft2026a]].
   No React, ele se traduz em chamadas que descrevem os elementos da tela
-  [[cite:meta2020]], e o componente as refaz todas quando se reexecuta, a cada
-  alteração do estado [[cite:lee2025][p. 289:38]].
+  [[cite:meta2020]], e o componente as refaz todas quando se reexecuta
+  [[cite:lee2025][p. 289:38]].
+  A chamada à função que altera o estado põe a mudança numa fila, e o React
+  reexecuta o componente para conferir se o estado mudou; só quando ele de fato
+  muda, o componente se renderiza de novo [[cite:lee2025][p. 289:6 e 289:38]].
   No Solid, o compilador tira do JSX um template do DOM, criado uma vez, e
   embrulha em funções as expressões que leem o estado, para atualizar só os
   trechos da tela que dependem delas
