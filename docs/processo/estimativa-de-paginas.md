@@ -17,14 +17,16 @@ Resumo", quando a mensagem do autor fala do assunto; quando é o agente
 que traz o assunto, ele os lê aqui, pelo mesmo critério (decisão do
 autor em 04/11/2026).
 
-**Resumo (18/11/2026):**
-- PDF sem anexo: ≈ 323 páginas
-- Análise: ≈ 240
-- Anexo de código: ≈ 12
-- PDF com anexo: ≈ 335
+**Resumo (02/12/2026):**
+- PDF sem anexo: ≈ 440 páginas
+- Análise: ≈ 347
+- Anexo de código: ≈ 21
+- PDF com anexo: ≈ 461
+- Fora da conta: −262 (duas) · −154 (2.ª) · −94 (3.ª)
 
 **Resumo curto:**
-- ≈ PDF s/anexo 323 | análise 240 | anexo 12 | PDF c/anexo 335
+- ≈ PDF s/anexo 440 | análise 347 | anexo 21 | PDF c/anexo 461
+- fora: −262 (sem 2.ª e 3.ª) · −154 (sem 2.ª) · −94 (sem 3.ª)
 
 **Resumo, detalhes:**
 - Análise: o código e as mudanças do núcleo no corpo
@@ -37,6 +39,8 @@ autor em 04/11/2026).
   Placar ao Vivo
 - Em aberto: os passos da 3.ª rodada lado a lado, sem número até a
   medição no PDF da tcc-k0jn
+- Em aberto: o corte, sem tarefa; análise e PDF sem anexo −262 · −154
+  · −94, anexo −8 · −6 · 0, PDF com −270 · −160 · −94
 
 ## A forma do Resumo
 
@@ -65,10 +69,11 @@ Resumo no formato brasileiro, de 27/11/2026):
 - o item que não cabe em 72 colunas continua na linha seguinte, com
   recuo, e o hook o junta de volta numa linha só.
 
-A decisão pendente em 10/11/2026 é o tamanho dos passos da terceira
-rodada lado a lado, que fica sem número até a medição da tcc-k0jn; o
-entorno do núcleo, que ficava fora da conta, saiu em 10/11/2026 (ADR
-0042). A regra vale para qualquer outra que as
+As decisões pendentes em 02/12/2026 são o tamanho dos passos da
+terceira rodada lado a lado, que fica sem número até a medição da
+tcc-k0jn, e o corte de uma subpergunta com a rodada dela, que fica fora
+da conta; o entorno do núcleo, que ficava fora da conta, saiu em
+10/11/2026 (ADR 0042). A regra vale para qualquer outra que as
 substitua, sem mexer nas outras linhas. O teste do
 hook confere, na nota, que os números do Resumo e do curto são os mesmos
 e que os da linha "Fora da conta" estão no "Em aberto".
@@ -118,10 +123,13 @@ e que os da linha "Fora da conta" estão no "Em aberto".
   `<interface>/analisadas/<tecnologia>/`; até 25/10/2026,
   `implementacoes/<interface>/<tecnologia>/`, e a conta deixava de fora
   `implementacoes/fora-da-analise/`.
-- **Total projetado sem o anexo:** pré-texto 9 + introdução 4 +
-  capítulo 2 28 + delineamento 14 + análise + conclusão ≈ 5 +
-  referências ≈ 13 + glossário 4 + apêndices 6 = 83 + análise, desde
-  18/11/2026, com o capítulo 2 medido no PDF. De 04/11/2026 a
+- **Total projetado sem o anexo:** pré-texto 10 + introdução 5 +
+  capítulo 2 29 + delineamento 18 + análise + conclusão ≈ 5 +
+  referências 15 + glossário 5 + apêndices 6 = 93 + análise, desde
+  02/12/2026, com o PDF de 89 páginas. De 18/11/2026 a 01/12/2026, a
+  parte fixa era 83: pré-texto 9 + introdução 4 + capítulo 2 28 +
+  delineamento 14 + conclusão ≈ 5 + referências ≈ 13 + glossário 4 +
+  apêndices 6. De 04/11/2026 a
   17/11/2026, a parte fixa era 72: pré-texto 9 + introdução 5 +
   delineamento 11 + capítulo 2 ≈ 21 (com os trabalhos relacionados e a
   demonstração da estrutura de pares) + conclusão ≈ 5 + referências ≈ 12
@@ -136,10 +144,115 @@ páginas por interface), que a versão de 06/11/2026 do ADR não traz; as 40 lin
 as páginas de hoje por seção são lidas no sumário. Tudo o mais é do
 agente, sem fonte: as frações "≈ 1 página por coluna" e "≈ 3 por par",
 as páginas projetadas do pré-texto, da introdução, do capítulo 2, da
-conclusão, das referências e dos apêndices, as ≈ 30 linhas por mudança
-da segunda rodada, as ≈ 45 por saída do `git diff`, as ≈ 70 por passo
-da terceira e o tamanho do Lit. Quem refizer a conta troca os
-blocos e a data.
+conclusão, das referências e dos apêndices, as ≈ 70 linhas por passo
+da terceira fora do Effect. As saídas do `git diff` da segunda
+rodada, que até 01/12/2026 contavam ≈ 45 linhas cada, sem fonte, são
+medidas desde 02/12/2026 (seção "A conta de 02/12/2026"). Quem refizer
+a conta troca os blocos e a data.
+
+## A conta de 02/12/2026: o PDF de 89 páginas e a segunda rodada medida
+
+Conclusão: o PDF vai de ≈ 323 para ≈ 440 páginas sem o anexo (+117) e
+de ≈ 335 para ≈ 461 com ele (+126), e a análise, de ≈ 240 para ≈ 347
+(+107). Mais de dois terços vêm da segunda rodada (+80 de +117), cujo
+código ficou pronto entre
+14/11/2026 e 28/11/2026: as 48 saídas do `git diff` da cadeia têm
+≈ 98 linhas cada, e as 8 sobre o código da primeira, ≈ 125, e não as
+≈ 45 estimadas, e a rodada vai de ≈ 88 para
+≈ 168 páginas (+80). A terceira sobe ≈ 25, porque a mudança feita em
+cada coluna nova é a mesma da segunda, agora medida; a parte fixa sobe
+10, de 83 para 93; a primeira rodada sobe 2; e o anexo, 9, com o
+domínio medido.
+
+As páginas de hoje vêm de `texto/pdf/tcc.pdf`, de 89 páginas, compilado
+em 02/12/2026 depois de `f213e8cee`, antes do commit que divide um
+parágrafo do capítulo 2 e atualiza o link dele na matriz de fontes, e
+lidas no sumário
+(`texto/pdf/auxiliares/tcc.toc`), pela página impressa, menos o
+pré-texto, contado pela física: a introdução começa na física 11, e a
+impressa é a física − 2.
+
+| Parte | Hoje | Na conta | De onde vem o número da conta |
+|---|---|---|---|
+| Pré-texto | 10 | 10 | medido, físicas 1 a 10; uma a mais que em 18/11/2026 |
+| Introdução | 5 | 5 | medido, p. 9 a 13 |
+| Capítulo 2 | 29 | 29 | medido, p. 14 a 42 |
+| Delineamento, seção 3.1 | 18 | 18 | medido, p. 43 a 60 |
+| Análise | 0 | ≈ 347 | a tabela abaixo |
+| Conclusão | 1 | ≈ 5 | projeção de 25/10/2026 |
+| Referências | 15 | 15 | medido, p. 62 a 76 |
+| Glossário | 5 | 5 | medido, p. 77 a 81 |
+| Apêndices | 6 | 6 | medido, p. 82 a 87 |
+| **PDF sem anexo** | **89** | **≈ 440** | 93 + análise |
+| Anexo de código | 0 | ≈ 21 | o domínio medido, 827 linhas |
+| **PDF com anexo** | **89** | **≈ 461** | |
+
+O código vem de `interfaces-graficas/`, contado em 02/12/2026 por um
+script da sessão com o critério de 10/11/2026: no `src/main.ts*` de
+`<interface>/nucleo/<tecnologia>/`, as linhas não vazias, sem `import`,
+inclusive o de várias linhas, e com os comentários. As saídas da
+segunda rodada são as de `<interface>/comparacoes/*.diff`, que o
+`comparar-versoes.mts` gera com `--unified=3`, contadas só nos arquivos
+de `src/` (o `main.ts` ou o `main.tsx`; ficam fora o `package.json` e,
+em quatro saídas, o `index.html`), sem
+as quatro linhas do cabeçalho de cada arquivo e com as do `@@` e as de
+contexto. Das 5.708 linhas das 56 saídas, 3.137 são as linhas que
+mudam, 2.265 as de contexto e 306 as do `@@`; 136 começam por
+`import`, 28 das que mudam e 108 de contexto.
+
+| Parte do núcleo | Código no corpo | Prosa | Total |
+|---|---|---|---|
+| 1.ª rodada, cinco interfaces em quatro tecnologias | Web Component e React, 1.144 linhas ≈ 29; Lit, 584 ≈ 15; Solid, 441 ≈ 11; soma ≈ 55, já com as três funcionalidades que em 10/11/2026 se estimavam à parte | ≈ 30, como em 10/11/2026 | ≈ 85 |
+| 2.ª rodada, 12 mudanças em quatro tecnologias, 48 versões, e a última do Login e a do Placar ao Vivo também sobre o código da primeira, 8 versões | as 48 saídas, 4.712 linhas, ≈ 98 cada, ≈ 118; as 8 sobre o código da primeira, 996 linhas, ≈ 125 cada, ≈ 25; soma ≈ 143 | ≈ 25, como em 10/11/2026 | ≈ 168 |
+| 3.ª rodada, oito leituras em duas interfaces, 16 no total, e a mudança em cada uma das 12 colunas novas | as 14 leituras fora do Effect ≈ 25 e as 2 do Effect ≈ 5, como em 10/11/2026, à espera da tcc-k0jn; as 12 saídas da mudança, pela média da mesma mudança na cadeia da segunda rodada, feita sobre a versão anterior a ela, como o passo (ADR 0029), nas quatro saídas de cada uma: a quarentena ≈ 103 linhas, o filtro do Placar ≈ 154, ≈ 1.539 linhas ≈ 39; soma ≈ 69 | ≈ 25, como em 10/11/2026 | ≈ 94 |
+| Análise do núcleo | | | ≈ 347 |
+
+O domínio tem 827 linhas não vazias (a Reserva 165, o Login 127, o
+Placar 365, a Planilha 170), contra as 498 que a conta de 10/11/2026
+deduzia da de 31/10/2026; na ponta de 13/11/2026, antes da segunda
+rodada (`53230f120`), tinha 535. O anexo segue a 40 linhas por página.
+
+Com o contexto de três linhas, a saída tem quase o dobro das linhas que
+mudam; sem ele, o código da segunda rodada ficaria em ≈ 60% das ≈ 143
+páginas, mas a saída sem contexto guarda só as coordenadas do `@@` e
+tira as linhas vizinhas que situam cada trecho na leitura.
+A conta fica com a saída que o repositório já gera (suposição do
+agente, que a forma do código no PDF pode mudar).
+
+O que cada corte de uma subpergunta com a rodada dela tira da conta
+(estimativa do agente, pelas mesmas frações):
+
+| Corte | PDF sem anexo | Análise | Anexo | PDF com anexo |
+|---|---|---|---|---|
+| a 2.ª rodada e a QP1.1 | ≈ −154, a ≈ 286 | ≈ −154, a ≈ 193 | ≈ −6, a ≈ 15 | ≈ −160, a ≈ 301 |
+| a 3.ª rodada e a QP1.2 | ≈ −94, a ≈ 346 | ≈ −94, a ≈ 253 | 0, a ≈ 21 | ≈ −94, a ≈ 367 |
+| as duas | ≈ −262, a ≈ 178 | ≈ −262, a ≈ 85 | ≈ −8, a ≈ 13 | ≈ −270, a ≈ 191 |
+
+- Sem a segunda rodada, a terceira refatora o código da primeira, e a
+  mudança comparada (a quarentena e o filtro) fica nela: a feita sobre
+  o código da primeira no Web Component, no React e no Solid, as colunas
+  de partida da terceira, 6 das 8 saídas, 705 linhas ≈ 18, passa à
+  terceira, e as 12 saídas das colunas novas, pela média dessas,
+  1.410 linhas ≈ 35. A rodada sai com −168, e a terceira soma 18 − 4.
+- O anexo sem a segunda rodada fica no domínio de 13/11/2026, ≈ 13,
+  mais a parte da quarentena e do filtro, ≈ 2 (estimativa do agente);
+  sem as duas, ≈ 13.
+- A parte fixa fica em 93 nos três cortes: o delineamento perderia a
+  descrição da rodada que sai, e o quanto ela ocupa não foi medido.
+
+O que cada item do corte do ADR 0029 tira, na ordem dele, pelas
+medidas de 02/12/2026 (estimativa do agente): o Lit e o Solid saem
+inteiros da segunda rodada, e o Solid da primeira supõe que ele já saiu
+da segunda.
+
+| Corte | Páginas |
+|---|---|
+| 1. o Lit na segunda rodada | ≈ −43: as 12 versões, 1.236 linhas, e as duas sobre o código da primeira, 291, ≈ 38; a prosa ≈ 5 |
+| 2. o Solid na segunda rodada | ≈ −27: as 12 versões, 1.164 linhas, e as duas sobre o código da primeira, 237, ≈ 35; a prosa ≈ 5; menos ≈ 7 do passo do React ao Solid que volta à terceira e ≈ 6 da mudança comparada feita nessa coluna, nas duas interfaces |
+| 3. o Web Component com Effect | ≈ −15: as duas leituras ≈ 9 e as duas saídas da mudança na coluna nova ≈ 6 |
+| 4. o Solid na primeira rodada | ≈ −16: as 441 linhas ≈ 11 e a prosa ≈ 5 |
+| 5. o bolão | ≈ −14, as quatro versões, 547 linhas; a prosa, por interface, fica |
+| 6. o "lembrar meu nome" | ≈ −6, as quatro versões, 252 linhas; a prosa, por interface, fica; sem ele, as duas bases da quarentena coincidem, e o efeito nessas saídas fica sem conta |
 
 ## A conta de 18/11/2026: o capítulo 2 medido
 
@@ -731,4 +844,10 @@ decisões em aberto, da mesma tabela.
 - 18/11/2026: os blocos passaram à conta de 18/11/2026, com o capítulo
   2 quase completo e medido no PDF; a fórmula de "Como se conta"
   passou de 72 a 83 + análise. A análise e o anexo não mudaram, e as
+  seções anteriores ficam com a conta da data delas.
+- 02/12/2026: os blocos passaram à conta de 02/12/2026, com o PDF de
+  89 páginas, o código da primeira e da segunda rodada e o domínio
+  medidos; a fórmula de "Como se conta" passou de 83 a 93 + análise.
+  Entrou a linha "Fora da conta" com o corte de uma subpergunta com a
+  rodada dela, que o autor vai propor à orientação. As
   seções anteriores ficam com a conta da data delas.
