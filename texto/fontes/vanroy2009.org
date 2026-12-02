@@ -90,9 +90,10 @@
   deste trabalho, que se escrevem todos no TypeScript (ADR 0021).
 - Conferido: 2026-11-01.
 * [[file:../modelos.org::Na classificação de \[\[textcite:vanroy2009\]\[p. 14\]\]][modelos: Na classificação de Van Roy (2009, p. 14)]], p. 10 (a POO em C)
-- Frase: “Entender os conceitos certos, porém, melhora a programação
-  mesmo numa linguagem que não os suporta diretamente, como a programação
-  orientada a objetos é possível em C, com a atitude certa do programador
+- Frase: “Entender os conceitos certos, porém, pode ajudar a melhorar o
+  estilo de programação mesmo numa linguagem que não os suporta
+  diretamente, como a programação orientada a objetos é possível em C,
+  com a atitude certa do programador
   (Van Roy, 2009, p. 10).” Desde 2026-11-15, antes do “Por isso a unidade
   comparada”, como premissa dela, e com o “diretamente” do “do not
   directly support” (decisão do autor de 2026-11-15); antes, depois da
@@ -103,8 +104,9 @@
   programmer attitude.” (p. 10)
 - Lido em: =acervo/vanroy2009-paradigms-dummies.pdf=, p. 2 do PDF (p. 10).
 - Observação: até 2026-11-01, sem página, num parágrafo próprio depois da
-  defesa do multiparadigma.
-- Conferido: 2026-11-01.
+  defesa do multiparadigma. Até 2026-12-02, “melhora a programação”, sem
+  o modal do “can help improve” nem o “programming style”.
+- Conferido: 2026-12-02.
 * [[file:../modelos.org::Cada \[\[gls:modelo-prog\]\] aplica parte dos conceitos][modelos: Cada modelo de programação aplica parte dos conceitos]], p. 10 (cada parte pede os seus conceitos)
 - Frase: “Cada modelo de programação aplica parte dos conceitos de um ou
   mais paradigmas: em quase todo problema, cada parte dele pede o seu

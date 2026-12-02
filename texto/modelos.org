@@ -541,10 +541,10 @@ trabalhos relacionados.
   Desde 2015, a linguagem tem uma sintaxe de classes, que define de forma
   concisa objetos nesse mesmo padrão de construtores e protótipos
   [[cite:ecma2015][seção 4.2.1]].
-  Entender os conceitos certos, porém, melhora a programação mesmo numa
-  linguagem que não os suporta diretamente, como a programação orientada a
-  objetos é possível em C, com a atitude certa do programador
-  [[cite:vanroy2009][p. 10]].
+  Entender os conceitos certos, porém, pode ajudar a melhorar o estilo de
+  programação mesmo numa linguagem que não os suporta diretamente, como a
+  programação orientada a objetos é possível em C, com a atitude certa do
+  programador [[cite:vanroy2009][p. 10]].
   Por isso a unidade comparada é o [[gls:modelo-prog]], e não o
   [[gls:paradigma]].
 
