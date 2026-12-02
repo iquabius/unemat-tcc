@@ -388,8 +388,8 @@ trabalhos relacionados.
   JavaScript gerado, e o programa se comporta, na execução, como esse JavaScript
   [[cite:bierman2014][p. 257, 259 e 273]].
   O mesmo navegador[fn:motor] executa o programa e lhe entrega os eventos: no
-  programa orientado a eventos, é o ambiente em que ele opera, e não a
-  linguagem, que comanda [[cite:krishnamurthi2019][p. 382]].
+  programa orientado a eventos, é o ambiente em que ele opera, e não o programa,
+  que comanda [[cite:krishnamurthi2019][p. 382]].
   O navegador entrega os eventos pelo laço de eventos (/event loop/), que tira
   de uma das filas uma tarefa de cada vez e a executa; o clique do usuário se
   dispara numa dessas tarefas [[cite:whatwg2026a][seção 8.1.7.3 e 8.1.7.4]].

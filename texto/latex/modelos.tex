@@ -460,8 +460,8 @@ JavaScript que ele executa.
 No Chromium, o escalonador do Blink coordena a execução das tarefas no processo
 que renderiza a página; o V8 executa o JavaScript e guarda a fila das
 microtarefas \cites{chromium2026}{v82026}.} executa o programa e lhe entrega os eventos: no
-programa orientado a eventos, é o ambiente em que ele opera, e não a
-linguagem, que comanda \cite[p. 382]{krishnamurthi2019}.
+programa orientado a eventos, é o ambiente em que ele opera, e não o programa,
+que comanda \cite[p. 382]{krishnamurthi2019}.
 O navegador entrega os eventos pelo laço de eventos (\emph{event loop}), que tira
 de uma das filas uma tarefa de cada vez e a executa; o clique do usuário se
 dispara numa dessas tarefas \cite[seção 8.1.7.3 e 8.1.7.4]{whatwg2026a}.

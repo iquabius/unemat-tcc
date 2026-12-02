@@ -40,21 +40,25 @@
 - Conferido: 2026-11-15.
 * [[file:../modelos.org::O termo /\[\[gls:modelo-prog\]\]/ se usa aqui][modelos: O termo modelo de programação se usa aqui]], p. 382 (o navegador comanda o programa)
 - Frase: “O mesmo navegador executa o programa e lhe entrega os eventos:
-  no programa orientado a eventos, é o ambiente em que ele opera, e não a
-  linguagem, que comanda (Krishnamurthi; Fisler, 2019, p. 382).” Até a
+  no programa orientado a eventos, é o ambiente em que ele opera, e não o
+  programa, que comanda (Krishnamurthi; Fisler, 2019, p. 382).” Até a
   aprovação, “é ele, e não a linguagem, que comanda”, que punha o
   navegador na boca da fonte (decisão do autor de 2026-11-15); até
-  2026-12-01, “é o ambiente”, sozinho, que o glossário manda evitar.
+  2026-12-01, “é o ambiente”, sozinho, que o glossário manda evitar; até
+  2026-12-02, “e não a linguagem”, que a fonte opõe ao ambiente só na
+  abertura do parágrafo, como fonte de confusão: quem deixa de comandar
+  é o programa, como no programa em lote.
 - Trecho: “Yet another source of confusion is between the language and
-  the operating environment. [...] in an event-driven program, it is the
-  operating environment that is in charge” (seção 13.4, “Beyond
-  Paradigms”, p. 382)
+  the operating environment. In a “batch” program, [...] the program
+  determines when that happens. In contrast, in an event-driven program,
+  it is the operating environment that is in charge” (seção 13.4,
+  “Beyond Paradigms”, p. 382)
 - Lido em: =acervo/krishnamurthi2019-paradigms.publicada.pdf=, p. 6 do
   PDF, a versão publicada.
 - Observação: “o mesmo navegador” é fato do recorte, com as versões na
   nota de rodapé; a fonte separa a linguagem do ambiente, sem falar do
   navegador.
-- Conferido: 2026-11-15; de novo em 2026-12-01.
+- Conferido: 2026-11-15; de novo em 2026-12-01 e em 2026-12-02.
 * [[file:../modelos.org::A própria noção de \[\[gls:paradigma\]\] é contestada][modelos: A própria noção de paradigma é contestada]], p. 381 (taxonomia e reatividade)
 - Frase: “As linguagens não se organizam em taxonomias hierárquicas,
   porque as mais usadas misturam conceitos de vários paradigmas
