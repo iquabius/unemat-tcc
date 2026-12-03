@@ -1,0 +1,18 @@
+#+title: solidjs2026i: SolidJS (2026), Solid 2.0 — Cheatsheet
+#+startup: overview
+
+* [[file:../modelos.org::O Código \[\[ref:code:cronometro-react\]\] escreve][modelos: O Código do cronômetro em React escreve]], sem página (o onSettled)
+- Frase: “[...] no Solid, [...] o relógio começa no =onSettled=, e a
+  função que ele devolve faz a mesma chamada quando o componente é
+  descartado (SolidJS, 2026i).”
+- Trecho: “Schedule once after the current activity settles — the
+  canonical "do this once and clean it up on dispose" primitive
+  (replaces 1.x onMount + onCleanup for component-level lifecycle).”
+  (l. 135-137, com o exemplo do =setInterval= nas l. 138-141); “For
+  component-level setup-and-teardown, use `onSettled` with a returned
+  cleanup, not `onCleanup` directly” (l. 156)
+- Lido em: =acervo/solidjs2026i-cheatsheet.md=.
+- Observação: “quando o componente é descartado” traduz o “on dispose”
+  do comentário; o =onSettled= do =code:cronometro-solid= está em
+  =texto/codigo/cronometro-solid.jsx=, l. 16-21.
+- Conferido: 2026-12-03.

@@ -1158,16 +1158,19 @@ fora envia \cite[p. 73]{meijer2012}.
 \colunadecodigo[code:cronometro-solid]{Solid}
 \def\listagemalvo{code:cronometro-solid}%
 \begin{minted}[]{jsx}
-import { createSignal, onCleanup } from "solid-js";
+import { createSignal, onSettled } from "solid-js";
 
 function Cronometro() {
-  const [agora, setAgora] = createSignal(Date.now());
-  const [inicio, setInicio] = createSignal(agora());
+  const abertura = Date.now();
+  const [agora, setAgora] = createSignal(abertura);
+  const [inicio, setInicio] = createSignal(abertura);
 
-  const intervalo = setInterval(() => {
-    setAgora(Date.now());
-  }, 1000);
-  onCleanup(() => clearInterval(intervalo));
+  onSettled(() => {
+    const intervalo = setInterval(() => {
+      setAgora(Date.now());
+    }, 1000);
+    return () => clearInterval(intervalo);
+  });
 
   const zerar = () => {
     setInicio(agora());
@@ -1260,8 +1263,9 @@ A chamada com um valor diferente do estado atual aciona uma nova renderização
 Os dois cronômetros encerram o relógio quando o componente sai da tela: no
 React, no Código \ref{code:cronometro-react}, a função que o efeito devolve
 chama o \texttt{clearInterval}, e o React a executa quando o componente é desmontado
-\cite{meta2026j}; no Solid, no Código \ref{code:cronometro-solid}, a mesma
-chamada vai no \texttt{onCleanup}, que roda nesse mesmo momento \cite{solidjs2026e}.
+\cite{meta2026j}; no Solid, no Código \ref{code:cronometro-solid}, o relógio
+começa no \texttt{onSettled}, e a função que ele devolve faz a mesma chamada quando o
+componente é descartado \cite{solidjs2026i}.
 
 O React compara o valor passado à função que o \texttt{useState} devolve com o estado
 atual, por \texttt{Object.is}, e ignora a atualização quando os dois são iguais

@@ -1046,8 +1046,9 @@ trabalhos relacionados.
   Os dois cronômetros encerram o relógio quando o componente sai da tela: no
   React, no Código [[ref:code:cronometro-react]], a função que o efeito devolve
   chama o =clearInterval=, e o React a executa quando o componente é desmontado
-  cite:meta2026j; no Solid, no Código [[ref:code:cronometro-solid]], a mesma
-  chamada vai no =onCleanup=, que roda nesse mesmo momento cite:solidjs2026e.
+  cite:meta2026j; no Solid, no Código [[ref:code:cronometro-solid]], o relógio
+  começa no =onSettled=, e a função que ele devolve faz a mesma chamada quando o
+  componente é descartado cite:solidjs2026i.
 
   O React compara o valor passado à função que o =useState= devolve com o estado
   atual, por =Object.is=, e ignora a atualização quando os dois são iguais
