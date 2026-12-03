@@ -5,7 +5,7 @@ description: Planeja cada rodada da avaliação pelas Dimensões Cognitivas, pre
 
 # Avaliação pelas DCs: plano, guia de leitura e revisão
 
-Planeja, pré-analisa e revisa a avaliação do TCC pelas 14 Dimensões Cognitivas (DCs), interface por interface e rodada por rodada (primeira, segunda e terceira) — o plano da rodada, o guia de leitura do código por DC, factual e sem conclusão, que o agente entrega antes de o autor ler, e a revisão da análise que o autor ditou (Wispr Flow), conferida contra os trechos e as armadilhas, com a origem de cada posição registrada. Use sempre que for avaliar, analisar, pré-analisar ou ler uma implementação ou uma mudança de interfaces-graficas/ pelas DCs, preparar a leitura de uma tecnologia que o autor conhece pouco (o Web Component), revisar uma posição por DC, preencher a tabela-síntese ou dizer se a diferença entre os modelos de programação ficou mantida, ampliada, reduzida, anulada, invertida ou surgida — mesmo que o pedido não diga "DC", como "vamos ler a Reserva de Passagem no Web Component", "o que olhar na viscosidade da segunda rodada" ou "confere minha análise do Login". Não use para escrever ou revisar a frase do texto (revisao-de-texto) nem para implementar uma das interfaces.
+Planeja, pré-analisa e revisa a avaliação do TCC pelas 14 Dimensões Cognitivas (DCs), interface por interface e rodada por rodada (a primeira e a segunda) — o plano da rodada, o guia de leitura do código por DC, factual e sem conclusão, que o agente entrega antes de o autor ler, e a revisão da análise que o autor ditou (Wispr Flow), conferida contra os trechos e as armadilhas, com a origem de cada posição registrada. Use sempre que for avaliar, analisar, pré-analisar ou ler uma implementação ou uma mudança de interfaces-graficas/ pelas DCs, preparar a leitura de uma tecnologia que o autor conhece pouco (o Web Component), revisar uma posição por DC, preencher a tabela-síntese ou dizer se a diferença entre os modelos de programação ficou mantida, ampliada, reduzida, anulada, invertida ou surgida — mesmo que o pedido não diga "DC", como "vamos ler a Reserva de Passagem no Web Component", "o que olhar na viscosidade da segunda rodada" ou "confere minha análise do Login". Não use para escrever ou revisar a frase do texto (revisao-de-texto) nem para implementar uma das interfaces.
 
 Por que existe: desde 11/10/2026, a avaliação percorre as 14 DCs em cada
 rodada (ADRs 0017 e 0029), no núcleo do ADR 0013, e o autor conhece
@@ -94,13 +94,17 @@ Entrada: a interface e a rodada. Saída: `plano.md` (modelo em
 
 1. `bd ready` e a tarefa do bd da rodada; o sha do ramo principal que se lê.
 2. **Implementações.** As do núcleo (ADR 0013), em
-   `interfaces-graficas/<interface>/nucleo/`: na primeira e na
-   segunda rodada, o Web Component, o Lit, o React e o Solid, em todas as
-   interfaces; na terceira, no Login e no Placar ao Vivo, as
+   `interfaces-graficas/<interface>/nucleo/`: na primeira rodada, o
+   Web Component, o Lit, o React e o Solid, em todas as
+   interfaces; na segunda, no Login e no Placar ao Vivo, as
    seis implementações novas dos seis passos, que em 16/11/2026 ainda
    não têm pasta, o Web Component com Effect,
    o React com `useReducer`, o React com RxJS, o Solid com mensagem, o
-   Solid com RxJS e o React com derivados no RxJS (ADR 0029). O entorno
+   Solid com RxJS e o React com derivados no RxJS (ADR 0029), e, para a
+   viscosidade, as pastas da mudança comparada: sobre a primeira
+   rodada, `<tecnologia>+quarentena` e `<tecnologia>+filtro` no Web
+   Component, no React e no Solid, e `<coluna>+<mudança>` em cada
+   coluna nova (ADR 0050). O entorno
    do núcleo, em `entorno/`, é opcional: em 16/11/2026, nenhuma
    interface o tem, e o Cycle.js, que partiria do React com derivados no
    RxJS, foi aos trabalhos futuros (ADR 0042); quando houver, se lê só
@@ -112,7 +116,7 @@ Entrada: a interface e a rodada. Saída: `plano.md` (modelo em
    qualquer tecnologia aceita ficam iguais antes da leitura, pelo
    contrato de responsabilidades da interface
    (`interfaces-graficas/openspec/specs/<interface>/contrato.md`, ADR
-   0048), mantido depois de cada mudança da segunda rodada. O plano
+   0048), mantido depois da mudança comparada. O plano
    lista a seção "Declarado", quando houver, a diferença que o contrato
    deixa entre as tecnologias e que o texto declara, e o guia a cita
    como fato de outro lugar na DC em que ela aparece.
@@ -130,46 +134,42 @@ Entrada: a interface e a rodada. Saída: `plano.md` (modelo em
      (especificação em
      `interfaces-graficas/openspec/specs/<interface>/spec.md`) e entende
      como as partes se ligam.
-   - Segunda rodada: modificação. Cada versão é uma pasta, nesta rodada
-     e na terceira, e a saída de cada mudança vem do `git diff
-     --no-index` entre duas pastas, gravada num `.diff` (ADR 0050).
-     Na segunda, há dois objetos: a saída de cada mudança, uma versão
-     por mudança, na ordem da lista do ADR 0029, feita primeiro no Web
-     Component e no React, depois no Solid e por último no Lit; e a
-     releitura da listagem final de cada implementação, o mesmo objeto
-     da primeira rodada, de que sai a posição nas 13 DCs além da
-     viscosidade, citada pelo caminho e pela linha (ADR 0029). O guia da
-     segunda rodada cobre os dois.
-   - Terceira rodada: a modificação é só a mudança comparada, feita em
-     cada coluna nova (item abaixo). O passo, que se lê nas duas
+   - Segunda rodada: a modificação é só a mudança comparada, feita
+     sobre o código da primeira rodada no Web Component, no React e no
+     Solid e em cada coluna nova (item
+     abaixo). Cada versão é uma pasta, e a saída de cada mudança
+     comparada vem do `git diff --no-index` entre duas pastas, gravada
+     num `.diff` (ADR 0050). O passo, que se lê nas duas
      listagens lado a lado, a da coluna de que ele parte e a da coluna
      nova, sem a saída do `git diff` entre elas (ADR 0017;
      `docs/duas-comparacoes.md`, seção "Como cada comparação se mostra
-     no texto"), refatora o código da segunda rodada do Login e do
-     Placar ao Vivo, na versão anterior à mudança comparada, sem mudar o
+     no texto"), refatora, no Login e no Placar ao Vivo, o código da
+     coluna de origem, a da primeira rodada em três passos e uma coluna
+     nova nos outros três, na versão sem a mudança comparada, sem mudar o
      comportamento (ADR 0029); fica sem atividade nomeada e entra só na
      primeira camada, a posição e o movimento, sem adequação à
      atividade.
-   - Viscosidade, na segunda e na terceira rodada: a mudança comparada,
-     a última do Login e a do Placar ao Vivo, se compara em dois
-     tamanhos, a
-     feita sobre o código da primeira rodada contra a feita sobre o da
-     segunda, e em duas notações, a feita na coluna nova de cada passo
-     contra a feita na coluna de origem. Cada uma leva dois rótulos, a
-     viscosidade de repetição, lida na saída do `git diff`, e a de efeito
-     dominó, lida no registro das edições na ordem em que se fizeram
-     (ADR 0050). A saída que conta é a menor que se achou no uso que a
-     documentação de cada tecnologia recomenda, sobre uma base fixa:
+   - Viscosidade, na segunda rodada: a mudança comparada, a quarentena
+     do Login e o filtro do Placar ao Vivo, se compara em duas
+     notações, a feita na coluna nova de cada passo contra a feita na
+     coluna de origem, que é a da primeira rodada nos três passos que
+     saem dela e uma coluna nova nos outros três. Cada uma leva
+     dois rótulos, a viscosidade de repetição, lida na saída do `git
+     diff`, e a de efeito dominó, lida no registro das edições na
+     ordem em que se fizeram (ADR 0050). A saída que conta é a menor
+     que se achou no uso que a documentação de cada tecnologia
+     recomenda, com a forma de controle das três colunas que a têm
+     como o passo a fixou, sobre uma base fixa:
      outro agente tenta encurtá-la antes da leitura, o guia diz "a menor
      que se achou", e, se outra forma mudar a ordem entre as
      tecnologias, o guia mostra as duas, e a análise as registra e não
      atribui a diferença ao modelo de programação.
 4. **Perguntas de leitura**, uma por exigência de coordenação da interface:
    onde a notação escreve o evento que muda o estado, o derivado, a tela,
-   a assincronia e a limpeza ao sair da tela. Na segunda rodada, uma por
-   mudança: que trechos a mudança toca, quantos e por quê; e, na
-   releitura da listagem final, as da primeira rodada, uma por
-   exigência, com as que as mudanças acrescentaram. As perguntas ficam
+   a assincronia e a limpeza ao sair da tela. Na segunda rodada, as
+   mesmas, nas duas listagens de cada passo e de cada leitura sem
+   código novo, e uma pela mudança comparada: que trechos ela toca,
+   quantos e por quê. As perguntas ficam
    fixadas no plano, antes da leitura, e não mudam depois de ver o código. Na DC
    6, cada exigência ganha as três perguntas adaptadas de Courtney (2003,
    p. 119), com o evento no lugar do botão e a parte no lugar do
@@ -179,7 +179,7 @@ Entrada: a interface e a rodada. Saída: `plano.md` (modelo em
 5. **Comparações da rodada**: as células do modelo de programação, a
    combinação de um modo da propagação e um da orquestração (ADR 0021),
    e os passos do núcleo, cada um com o modo que muda (ADR 0013). Na
-   primeira e na segunda rodada, três passos: o do Web Component ao Lit
+   primeira rodada, três passos: o do Web Component ao Lit
    muda a propagação, de manual a re-renderização, com a cópia do estado
    na Planilha, e também a montagem das partes repetidas, que o texto
    declara; o do Lit ao React não muda eixo, e é o passo de
@@ -198,15 +198,14 @@ Entrada: a interface e a rodada. Saída: `plano.md` (modelo em
    mantém as duas, e a análise as separa só pelo lugar do sinal; a cópia
    do estado na Planilha vai à propagação, com o sinal no lugar da
    orquestração. Quando o lugar e o contraste discordam, a análise
-   declara a discordância; se o corte tirar o Lit da segunda rodada,
-   essa rodada atribui só pelo lugar do sinal. Na
-   terceira, os seis passos e as duas leituras sem código novo, o React
+   declara a discordância. Na
+   segunda, os seis passos e as duas leituras sem código novo, o React
    com `useReducer` contra o Solid com mensagem e o React com RxJS contra
    o Solid com RxJS, oito leituras por interface. O React e o Solid nas
    três orquestrações (atribuição, mensagem e acumulação) formam o
    quadrado: a diferença num eixo se lê nos lados do quadrado, para ver
    se depende do modo no outro (ADRs 0013 e
-   0029). Três formas da terceira rodada são formas de controle, que a
+   0029). Três formas da segunda rodada são formas de controle, que a
    documentação da tecnologia não mostra e que se escolheram para os
    passos que chegam a elas e saem delas mudarem uma coisa só: o
    *reducer* do Solid com mensagem, o mesmo *reducer* no `scan`, no
@@ -216,7 +215,7 @@ Entrada: a interface e a rodada. Saída: `plano.md` (modelo em
    controle, forma de controle e forma recomendada).
 6. **Apoio medido**: linhas por implementação, com o script do ADR 0017
    (tcc-hlh7) quando existir, senão `git diff --stat`/`wc -l` marcados
-   como provisórios; na segunda e na terceira, o `git diff --no-index
+   como provisórios; na segunda, o `git diff --no-index
    --stat` entre o `src/` das duas pastas da comparação, que deixa de
    fora o `dist/` do *build*, fora do git, e a configuração.
 
@@ -311,14 +310,15 @@ autor se ele dita a célula.
 registro que os agentes que a fizeram ou mudaram escreveram
 (`interfaces-graficas/AGENTS.md`, seção "Receita, fontes e registro de
 cada mudança"): a receita e o desvio dela, as APIs escolhidas e
-recusadas, o que o teste pegou e, na mudança da segunda e da terceira
-rodada, as edições na ordem, com o tipo, as repetições, o que se leu
-antes de editar e os erros pegos no meio. Esses fatos entram no guia
-como fatos citados de outro lugar (parágrafo acima), com o caminho do
-`README.org`, na DC que os usa: a ordem das edições e o que as acusou,
-na viscosidade de efeito dominó (ADR 0050), e o caminho do agente, como
-achado, e não como o sinal escrito da regra 2. O juízo que o agente
-tenha escrito ali não entra, pela regra 1. A pasta sem `README.org`,
+recusadas, o que o teste pegou e, na mudança comparada e nos passos da
+segunda rodada, as edições na ordem, com o tipo, as repetições, o que
+se leu antes de editar e os erros pegos no meio. Esses fatos entram no
+guia como fatos citados de outro lugar (parágrafo acima), com o caminho
+do `README.org`, na DC que os usa: a ordem das edições da mudança
+comparada e o que as acusou, na viscosidade de efeito dominó (ADR
+0050), e o caminho do agente, o do passo inclusive, como achado, e não
+como o sinal escrito da regra 2. O juízo que o agente tenha escrito
+ali não entra, pela regra 1. A pasta sem `README.org`,
 feita antes de 10/11/2026, se diz no cabeçalho do guia.
 
 Código em linha até umas 35 colunas, porque o trecho em linha não quebra
@@ -384,18 +384,17 @@ O autor lê o código com o guia e dita a análise pelo Wispr Flow, por DC.
   deformado, como "use state" por `useState`) vai numa linha à parte da
   resposta, com a linha do `.org`, e não se corrige sem o autor pedir.
 - O autor dita também a célula: a posição do modelo de programação na
-  DC e, da segunda rodada em diante, se ela sobe, desce ou fica igual, e se a
+  DC e, na segunda rodada, se ela sobe, desce ou fica igual, e se a
   diferença entre os modelos fica mantida, ampliada, reduzida, anulada,
   invertida ou surgida (ADR 0017; `docs/metodo-da-avaliacao.md`, seção
-  "O que muda entre rodadas: vocabulário"). Na segunda rodada, a base
-  dos dois rótulos é a primeira. Na terceira, a célula compara a coluna
-  a que o passo chega com a de que ele parte, que entra com a posição
-  da segunda rodada, e a linha compara a diferença entre o React e o
-  Solid nos lados do quadrado com a mesma orquestração: por atribuição,
-  na segunda rodada; por mensagem, no React com `useReducer` e no Solid
-  com mensagem; e por acumulação, nos dois com RxJS. Dos dois lados de
-  cada comparação, o comportamento e o tamanho do código são os mesmos,
-  e o rótulo isola a troca de um modo. Quando o sinal está na
+  "O que muda entre rodadas: vocabulário"). Na segunda rodada, a célula
+  compara a coluna a que o passo chega com a de que ele parte, que
+  entra com a posição que já tem, e a linha compara a diferença entre o
+  React e o Solid nos lados do quadrado com a mesma orquestração: por
+  atribuição, na primeira rodada; por mensagem, no React com
+  `useReducer` e no Solid com mensagem; e por acumulação, nos dois com
+  RxJS. Dos dois lados de cada comparação, o comportamento especificado
+  é o mesmo, e o rótulo isola a troca de um modo. Quando o sinal está na
   montagem da tela ou no modelo de componente, a célula leva, ao lado da
   posição, a marca "montagem" ou "modelo de componente", e essa
   diferença fica fora dos rótulos dos modelos; sem marca, o sinal está
@@ -408,7 +407,7 @@ O autor lê o código com o guia e dita a análise pelo Wispr Flow, por DC.
   propagação, montagem da tela ou modelo de componente) e o passo que a
   trouxe, como o `texto/comparacao.org` pede ("Em cada DC, a análise
   aponta a exigência"); é por ele que se monta a segunda tabela, por
-  exigência. Na primeira e na segunda rodada, a causa vem do contraste
+  exigência. Na primeira rodada, a causa vem do contraste
   nos dois passos, ou só do lugar onde o passo 1, item 5, o diz, e a
   discordância entre o lugar e o contraste se registra declarada.
 - A adequação à atividade, quando o autor a dita, vai à parte da
@@ -434,7 +433,7 @@ cada DC do texto ditado:
    entre dois modos de um eixo, repetido sob os outros modos do outro
    eixo), outro passo do núcleo ou outra interface contradizem a
    posição? (ADRs 0013, 0017 e 0029.) Na
-   primeira e na segunda rodada, a atribuição segue o contraste nos dois
+   primeira rodada, a atribuição segue o contraste nos dois
    passos do Web Component ao React, ou só o lugar do sinal onde o passo
    1, item 5, o diz, e a discordância entre o contraste e o lugar está
    declarada? (ADR 0021.)
@@ -448,14 +447,14 @@ cada DC do texto ditado:
    perfil (Blackwell e Green 2003, p. 118, ao lado de Green e Blackwell
    1998, fig. 19, p. 42, na modificação) ou o critério do trabalho (na
    procura e na compreensão, só nas três DCs dele), e não entra na
-   célula nem faz saldo entre DCs. Na terceira rodada, o "facilita" e o
+   célula nem faz saldo entre DCs. Na segunda rodada, o "facilita" e o
    "dificulta" nomeiam a mudança comparada, e nunca o passo, que fica
    sem atividade nomeada. Quando duas interfaces apontam em
    sentidos opostos para o mesmo modelo na mesma DC, a célula leva a
    marca "dividida" no lugar da posição, e as duas posições vão à
    segunda tabela, cada uma com a interface; "sem diferença" numa
    interface não conta como sentido oposto. A exigência que só uma
-   interface traz leva "uma interface"; nas colunas da terceira rodada,
+   interface traz leva "uma interface"; nas colunas da segunda rodada,
    a que o Login e o Placar ao Vivo não trazem, "fora da
    rodada" (`texto/comparacao.org`, a tabela-síntese e a segunda tabela).
 6. **Termos**: palavras que o `GLOSSARY.md` manda evitar ("paradigma"

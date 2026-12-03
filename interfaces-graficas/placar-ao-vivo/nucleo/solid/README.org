@@ -310,7 +310,8 @@ registro dela está em =../web-component/README.org=.
   2026-11-16 que o ADR 0010 registra: o rótulo que muda com o estado
   vem do domínio, numa tabela em objeto literal com =as const=, e a
   escolha pela pausa continua no componente. As cinco pastas de versão
-  desta tecnologia tiveram a mesma mudança e apontam para esta seção.
+  desta tecnologia tiveram a mesma mudança e apontavam para esta seção;
+  delas, só a =solid+filtro= ficou, e as outras estão na tag v0.13.
 
 ** Receita
 

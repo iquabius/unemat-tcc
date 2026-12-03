@@ -300,7 +300,8 @@ registro dela está em =../web-component/README.org=.
   2026-11-16 que o ADR 0010 registra: o rótulo que muda com o estado
   vem do domínio, numa tabela em objeto literal com =as const=, e a
   escolha pela pausa continua no componente. As cinco pastas de versão
-  desta tecnologia tiveram a mesma mudança e apontam para esta seção.
+  desta tecnologia tiveram a mesma mudança e apontavam para esta seção;
+  estão na tag v0.13.
 
 ** Receita
 
@@ -344,8 +345,8 @@ registro dela está em =../web-component/README.org=.
   lotes", pelo verbete "Fluxo de eventos" do =GLOSSARY.md=, que manda
   evitar "mandar", que também é ordenar, no sentido de enviar; o autor
   estendeu a troca aos comentários do código em 2026-11-17. As cinco
-  pastas de versão desta tecnologia tiveram a mesma troca e apontam para
-  esta seção.
+  pastas de versão desta tecnologia tiveram a mesma troca e apontavam
+  para esta seção; estão na tag v0.13.
 
 ** Receita
 

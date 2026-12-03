@@ -12,7 +12,8 @@ registro.
   sinal" a "num signal", pelo verbete "Sinal escrito" do =GLOSSARY.md=,
   que manda evitar "sinal" para o /signal/ do Solid; o autor estendeu a
   troca aos comentários do código em 2026-11-17. As duas pastas de
-  versão do Solid tiveram a mesma troca e apontam para esta seção.
+  versão do Solid tiveram a mesma troca e apontavam para esta seção;
+  estão na tag v0.13.
 
 ** Receita
 
@@ -33,8 +34,8 @@ registro.
    contexto a linha "num signal" e, entre as linhas acrescentadas, a que
    termina o "noutro signal", partido em duas linhas do comentário, no
    =solid..solid+ciclo.diff= e a do "em signals" no
-   =solid+ciclo..solid+ciclo+fila.diff=. Conformidade: 22 de 22, e as
-   capturas ficaram iguais às versionadas.
+   =solid+ciclo..solid+ciclo+fila.diff=, os dois na tag v0.13.
+   Conformidade: 22 de 22, e as capturas ficaram iguais às versionadas.
 
 ** Fontes
 
