@@ -131,25 +131,25 @@ as linhas em até 41 colunas:
 >
 > ```typescript
 > // WC.ts
->  4 private contador = 0;
+> 11 private contador = 0;
 >  ⋮
-> 24   this.renderizar();
-> 25 }
+> 25   this.renderizar();
+> 26 }
 >  ⋮
-> 27 private tratarClique() {
-> 28   this.contador = this.contador + 1;
-> 29   this.renderizar();
-> 30 }
+> 28 private tratarClique() {
+> 29   this.contador = this.contador + 1;
+> 30   this.renderizar();
+> 31 }
 >  ⋮
-> 32 private renderizar() {
-> 33   this.caixaDoValor.textContent =
+> 33 private renderizar() {
+> 34   this.caixaDoValor.textContent =
 >        String(this.contador);
-> 34 }
+> 35 }
 > ```
 >
-> O que faz: uma atribuição põe o valor na tela (l. 33), no método
-> `renderizar`, chamado ao abrir, no fim do `connectedCallback` (l. 24),
-> e depois de cada clique (l. 29); o estado é o campo da classe (l. 4).
+> O que faz: uma atribuição põe o valor na tela (l. 34), no método
+> `renderizar`, chamado ao abrir, no fim do `connectedCallback` (l. 25),
+> e depois de cada clique (l. 30); o estado é o campo da classe (l. 11).
 > Balde: propagação. Fonte: código. No React, o valor se escreve no JSX,
 > em um lugar (`React.tsx`, l. 10).
 
