@@ -1,0 +1,81 @@
+diff --git a/react-reducer/package.json b/react-rxjs/package.json
+index 50cc0eb..3d4f7dc 100644
+--- a/react-reducer/package.json
++++ b/react-rxjs/package.json
+@@ -1,8 +1,8 @@
+ {
+-  "name": "login-com-quarentena-react-reducer",
++  "name": "login-com-quarentena-react-rxjs",
+   "private": true,
+   "type": "module",
+-  "description": "Login com Quarentena em React com useReducer (orquestração por mensagem, propagação por re-renderização)",
++  "description": "Login com Quarentena em React com RxJS (orquestração por acumulação, propagação por re-renderização)",
+   "scripts": {
+     "dev": "vite",
+     "build": "tsc -p . && vite build",
+@@ -10,7 +10,8 @@
+   },
+   "dependencies": {
+     "react": "^19.3.0",
+-    "react-dom": "^19.3.0"
++    "react-dom": "^19.3.0",
++    "rxjs": "^7.8.2"
+   },
+   "devDependencies": {
+     "@types/react": "^19.3.0",
+diff --git a/react-reducer/src/main.tsx b/react-rxjs/src/main.tsx
+index 8b903c1..9f9322c 100644
+--- a/react-reducer/src/main.tsx
++++ b/react-rxjs/src/main.tsx
+@@ -1,5 +1,6 @@
+-import { useEffect, useReducer, useRef } from "react";
++import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+ import { createRoot } from "react-dom/client";
++import { BehaviorSubject, Subject, defer, scan } from "rxjs";
+ import {
+   AVISO_DE_SAIDA,
+   CanalDaSessao,
+@@ -9,6 +10,7 @@ import {
+   ignorarCancelamento,
+   iniciarRelogio,
+   podeEntrar,
++  registrarInscricao,
+   tempoDeSessao,
+ } from "../../../dominio";
+ import { hospedar } from "../../../../pagina";
+@@ -78,8 +80,34 @@ function reducer(estado: Estado, acao: Acao): Estado {
+   }
+ }
+ 
++// A ponte do fluxo de ações à tela: o scan acumula as ações pelo reducer, e
++// o BehaviorSubject guarda o último estado, que o useSyncExternalStore lê. O
++// scan só corre enquanto a tela está inscrita e recomeça do último estado
++// numa inscrição nova; a desinscrição do React, ao sair da tela, o desliga.
++function criarLoja(inicial: Estado) {
++  const acoes$ = new Subject<Acao>();
++  const estado$ = new BehaviorSubject(inicial);
++  const acumulado$ = defer(() =>
++    acoes$.pipe(scan(reducer, estado$.getValue())),
++  );
++  return {
++    despachar: (acao: Acao) => acoes$.next(acao),
++    inscrever: (aoMudar: () => void) => {
++      const inscricao = acumulado$.subscribe((estado) => {
++        estado$.next(estado);
++        aoMudar();
++      });
++      inscricao.add(registrarInscricao());
++      return () => inscricao.unsubscribe();
++    },
++    ler: () => estado$.getValue(),
++  };
++}
++
+ function PainelDeLogin() {
+-  const [estado, despachar] = useReducer(reducer, INICIAL);
++  const [loja] = useState(() => criarLoja(INICIAL));
++  const estado = useSyncExternalStore(loja.inscrever, loja.ler);
++  const despachar = loja.despachar;
+   const { nome, senha, senhaVisivel, situacao, segundos } = estado;
+   const controlador = useRef<AbortController | null>(null);
+ 
