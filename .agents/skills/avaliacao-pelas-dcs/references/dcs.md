@@ -140,7 +140,7 @@ com a mesma ficha e fica sem perfil publicado na adequação.
   `createRoot` que guarda os efeitos, a lista de dependências).
 - Balde: orquestração e propagação; a montagem da tela quando a
   hierarquia do código espelha (ou não) a da tela (Kiss 2014, p. 19).
-- Armadilhas: confundir com concisão, que se mede "independently of
+- Armadilhas: confundir com prolixidade, que se mede "independently of
   closeness-of-mapping" (Green e Petre 1996, p. 148); confundir o
   conceito com a notação concreta: "the verboseness of the binding
   approach unfortunately obfuscates its good conceptual mapping" (Kiss
@@ -161,7 +161,7 @@ com a mesma ficha e fica sem perfil publicado na adequação.
   autor; não trazer a dimensão por outra porta, como Kiss, que a deixa
   de fora e depois julga uma solução "more consistent" (p. 76).
 
-## 4. Concisão
+## 4. Prolixidade
 
 - Pergunta: "How many symbols or graphic entities are required to express
   a meaning?" (Green e Petre 1996, p. 138). Definição: "verbosity of
