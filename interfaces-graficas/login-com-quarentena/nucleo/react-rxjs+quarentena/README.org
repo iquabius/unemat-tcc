@@ -1,0 +1,191 @@
+#+TITLE: Login com Quarentena, React com RxJS e a quarentena: registro da mudança
+
+Registro da mudança que criou esta pasta, a quarentena comparada na
+coluna nova do React com RxJS (ADR 0050), pela regra de
+=interfaces-graficas/AGENTS.md=, seção "Receita, fontes e registro de
+cada mudança". A pasta partiu de uma cópia de =../react-rxjs/=,
+cujo registro está em
+[[file:../react-rxjs/README.org][../react-rxjs/README.org]]. A
+mesma mudança na coluna de origem, o React com =useReducer=, está em
+[[file:../react-reducer+quarentena/README.org][../react-reducer+quarentena/README.org]],
+e as duas saídas do =git diff= são
+=../../comparacoes/react-reducer..react-reducer+quarentena.diff= e
+=../../comparacoes/react-rxjs..react-rxjs+quarentena.diff=.
+
+Feita em 2026-12-03, com o =tsc= e o
+=npm run conformidade -- login-com-quarentena/react-rxjs+quarentena=
+rodados depois de cada edição, salvo onde as edições abaixo dizem que
+se mediram juntas. O ambiente é o do registro da origem.
+
+O /reducer/ desta coluna é o do React com =useReducer=, que o =scan=
+acumula, e a mudança toca o que tocou lá: os tipos, o =INICIAL=, o
+/reducer/, a desestruturação do estado, o efeito do relógio, o JSX e
+os =import=. As 16 edições são as de
+[[file:../react-reducer+quarentena/README.org][../react-reducer+quarentena/README.org]],
+na mesma ordem e com as mesmas linhas, com os mesmos erros do =tsc= e as
+mesmas contagens do teste depois de cada uma. As duas saídas do =git
+diff= têm as mesmas linhas acrescentadas e tiradas, salvo o =name= do
+=package.json=; o contexto, os cabeçalhos dos trechos e os índices
+diferem. A ponte ao RxJS não mudou.
+
+* Receita, escrita antes da primeira tecnologia
+
+Escrita em 2026-11-14, antes do Web Component com o nome lembrado,
+igual nas oito pastas da mudança: sobre o nome lembrado
+(=<tecnologia>+lembrar+quarentena=) e sobre a primeira rodada
+(=<tecnologia>+quarentena=), nas quatro tecnologias (Web Component,
+React, Solid e Lit, nessa ordem). Parte de
+=openspec/specs/login-com-quarentena/versoes/quarentena.md=, de
+=login-com-quarentena/cenarios/quarentena.ts=, de
+=login-com-quarentena/cenas/quarentena.mts= e de =FALHAS_ATE_A_QUARENTENA=,
+=DURACAO_DA_QUARENTENA=, =mensagemDaQuarentena= e
+=podeEntrarEmQuarentena= do =dominio.ts=. A quarentena não acrescenta
+marcação: a mensagem vai na região de status que já existe.
+
+** Objetivo
+
+A tela conta as respostas recusadas seguidas. A terceira
+(=FALHAS_ATE_A_QUARENTENA=) abre a quarentena: a situação mostra
+=mensagemDaQuarentena=, de 5 s (=DURACAO_DA_QUARENTENA=)
+com um segundo a menos a cada tique do relógio do domínio, e o Entrar
+fica desabilitado mesmo com os campos válidos
+(=podeEntrarEmQuarentena=). No último tique, a quarentena termina: o
+relógio para, as falhas voltam a zero, a situação volta a
+"Desconectado." e o Entrar volta a depender só dos campos. A resposta
+aceita zera as falhas; a tentativa cancelada não conta. Sair da tela
+para o relógio da quarentena, e a volta começa desconectada.
+
+** Cenários que a conferem
+
+Requisito "Quarentena por falhas seguidas", pelo nome do =it=:
+
+- "terceira falha inicia a quarentena"
+- "relógio libera o Entrar"
+- "sucesso zera as falhas"
+- "cancelamento não conta"
+- "sair da tela para a quarentena"
+
+E os da base, que não podem quebrar, em especial a falha, a limpeza
+ao sair da tela e a contagem de =contarAbertos()=; nas pastas sobre o
+nome lembrado, também os do requisito "Lembrar meu nome".
+
+** Passos, na ordem
+
+1. Dar à pasta copiada um nome próprio no =package.json=.
+2. Contar as falhas seguidas: a resposta recusada soma uma, a aceita
+   zera.
+3. Na falha que chega a =FALHAS_ATE_A_QUARENTENA=, abrir a quarentena:
+   os segundos restantes em =DURACAO_DA_QUARENTENA=, a situação com
+   =mensagemDaQuarentena= e o relógio do domínio (=iniciarRelogio=).
+4. A cada tique, um segundo a menos na mensagem; no último, parar o
+   relógio, zerar as falhas e voltar a situação a "Desconectado.".
+5. Desabilitar o Entrar durante a quarentena, por
+   =podeEntrarEmQuarentena=.
+6. Ao sair da tela, parar o relógio da quarentena.
+
+* Desvio da receita
+
+- Os passos 2 e 4 entraram no /reducer/, e não no tratador e no efeito:
+  a contagem no caso =resposta=, o fim da quarentena num caso novo,
+  =tiqueDaQuarentena=. O efeito do relógio da quarentena só despacha o
+  tique, como o da sessão nesta coluna.
+- O passo 6 não pediu edição: a limpeza do efeito da quarentena (edição
+  12) para o relógio ao desmontar, como no React.
+
+* O que li antes de editar
+
+- =src/main.tsx= da origem (=../react-rxjs/=) e o registro da
+  quarentena no React com =useReducer=, cujas edições esta pasta
+  repete. O domínio, os cenários e as cenas, não reli.
+
+* Edições, na ordem
+
+Cada edição leva a classe e o que a acusou; no dominó acusado pelo
+=tsc=, a condição falsa é o que o erro dele diz. Todas em
+=src/main.tsx=, menos a 1. Entre parênteses, o =tsc= e a conformidade
+(41 cenários) logo depois.
+
+1. Cópia e =name= =login-com-quarentena-react-rxjs-quarentena=.
+   Dominó da cópia: "o nome do /workspace/ é único", que o npm
+   acusaria (=EDUPLICATEWORKSPACE=) com o nome da origem (=tsc= limpo;
+   37 aprovados, 4 reprovados).
+2. A contagem no caso =resposta= do /reducer/, que zera na resposta
+   aceita e soma uma na recusada (no código da pasta,
+   =const falhas = acao.valida ? 0 : estado.falhas + 1;=). Mudança (=tsc=:
+   =TS2353= e =TS2339= para =falhas=; 41 pulados).
+3. =falhas: number;= no tipo =Estado=. Dominó da 2, pelo =tsc= (=tsc=:
+   =TS2741=, =falhas= falta em =INICIAL=; 41 pulados).
+4. =falhas: 0,= em =INICIAL=. Dominó da 3, pelo =tsc= (=tsc= limpo; 37
+   aprovados, 4 reprovados).
+5. A quarentena no caso =resposta=, com =situacao: "quarentena"= e
+   =restantes: DURACAO_DA_QUARENTENA=. Mudança (=tsc=: =TS2304= para as
+   duas constantes, =TS2322= para "quarentena"; 41 pulados).
+6. A situação "quarentena" no tipo =Situacao=. Dominó da 5, pelo =tsc=
+   (=tsc=: =TS2304= para as duas constantes, =TS2353= para
+   =restantes=, =TS7053= no JSX; 41 pulados).
+7. =restantes: number;= no tipo =Estado=. Dominó da 5, pelo =tsc=
+   (=tsc=: =TS2741=, =restantes= falta em =INICIAL=, e os da 6 menos o
+   =TS2353=; 41 pulados).
+8. =restantes: 0,= em =INICIAL=. Dominó da 7, pelo =tsc=.
+9. =restantes= na desestruturação do estado no componente. Dominó da
+   10, que a pedia; feita antes dela, sem acusação.
+10. A mensagem da quarentena no JSX. Dominó da 6, pelo =tsc= (=TS7053=).
+    As edições 8 a 10 se mediram juntas (=tsc=: =TS2304= para as duas
+    constantes e =mensagemDaQuarentena=; 41 pulados).
+11. O =import= das três. Dominó das 5 e 10, pelo =tsc= (=tsc= limpo; 38
+    aprovados, 3 reprovados).
+12. O efeito do relógio da quarentena, que despacha
+    ={ tipo: "tiqueDaQuarentena" }=. Mudança (=tsc=: =TS2322=, a ação
+    não existe; 41 pulados).
+13. ={ tipo: "tiqueDaQuarentena" }= no tipo =Acao=. Dominó da 12, pelo
+    =tsc= (=tsc=: =TS2366=, o =switch= do /reducer/ não cobre a ação; 41
+    pulados).
+14. O caso =tiqueDaQuarentena= do /reducer/, com as falhas a zero no
+    último tique. Dominó da 13, pelo =tsc=, e mudança (=tsc= limpo; 39
+    aprovados, 2 reprovados, os do Entrar).
+15. O =disabled= com =podeEntrarEmQuarentena=. Mudança (=tsc=:
+    =TS2304=; 41 pulados).
+16. O =import= de =podeEntrarEmQuarentena= no lugar de =podeEntrar=.
+    Dominó da 15, pelo =tsc= (=tsc= limpo; 41 aprovados; =prettier
+    --check= limpo).
+
+* Repetições e ordem forçada
+
+- Duas chaves novas no estado (=falhas= e =restantes=), cada uma em
+  quatro lugares: o tipo, o =INICIAL= e os dois casos do /reducer/ que
+  a mudam (=resposta= e =tiqueDaQuarentena=); =restantes= também na
+  desestruturação. No React, cada uma
+  é uma linha (=useRef= e =useState=).
+- A ação nova pede o tipo =Acao= e o caso do /reducer/, que o =tsc=
+  exige juntos (edições 12 a 14): o teste não roda entre elas.
+- Sem construir das edições 2, 3, 5 a 10, 12 e 13, e depois da 15.
+
+* Decisões e fontes
+
+- As falhas ficam no estado do /reducer/, e não num =useRef=, como no
+  React: a decisão da quarentena sai da contagem, e o
+  /reducer/ é o lugar da lógica de atualização (react.dev,
+  /Extracting State Logic into a Reducer/, a remissão em
+  =../react-reducer/README.org=). Com o =useRef=, o tratador da
+  resposta e o efeito do relógio teriam de mudar a contagem fora do
+  /reducer/ e passá-la na ação. O contrato da primeira rodada põe a
+  contagem na coordenação, e o autor decidiu em 03/12/2026 que as
+  colunas com /reducer/ e com RxJS são a exceção: a ação da resposta,
+  que altera a contagem, passa pelo /reducer/.
+- O efeito da quarentena segue o da sessão: a fonte da limpeza é a do
+  React (=../react+quarentena/README.org=).
+
+* O que o teste pegou
+
+- Os mesmos reprovados, na mesma ordem, do React com a quarentena
+  (37/4, 38/3, 39/2, 41).
+- Defeito de propósito: sem o =return= de
+  =return iniciarRelogio(() => despachar({ tipo: "tiqueDaQuarentena" }));=,
+  reprovaram "relógio libera o Entrar" e "sair da tela para a
+  quarentena". Com o =return= de volta, os 41 passaram.
+- =npm run capturas -- login-com-quarentena/react-rxjs+quarentena=:
+  as seis cenas iguais, byte a byte, às de =react+quarentena=.
+
+* Para o autor confirmar
+
+- A falta da guarda de =tentar()=, como na origem.
