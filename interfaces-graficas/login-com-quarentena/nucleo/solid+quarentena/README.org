@@ -161,3 +161,21 @@ admite as duas formas ("num =createMemo= ou numa função")
   - o =aria-checked= com ="true"= e ="false"=.
   Conformidade desta pasta: 41 de 41, no build de produção e no de
   desenvolvimento, e as capturas ficaram iguais às versionadas.
+
+* Mudança: a limpeza que vive com a tela no onSettled
+
+  Depois da passagem ao =solid-js= 2, a abertura do canal saiu do corpo
+  do componente, e o fechamento dele e o =controlador?.abort()= saíram
+  do =onCleanup=: os três foram a funções do =onSettled=, que devolvem a
+  limpeza, como na pasta =solid/=, cuja seção de mesmo nome tem a
+  receita. É a forma que o =CHEATSHEET.md= do pacote pede (decisão do
+  autor de 03/12/2026, com o =onCleanup= no corpo como alternativa
+  recusada). O registro está em =docs/achados-das-implementacoes.md=,
+  entrada de 03/12/2026.
+
+** O que o teste pegou
+
+   Sem o =onSettled= do =controlador?.abort()=, "14 sair na tentativa
+   cancela a requisição" falha. Conformidade desta pasta: 41 de 41, no
+   build de produção e no de desenvolvimento, e as capturas ficaram
+   iguais às versionadas.

@@ -182,3 +182,20 @@ antes do commit.
     resultados" de =../react+filtro/README.org=).
   Conformidade desta pasta: 46 de 46, no build de produção e no de
   desenvolvimento, e as capturas ficaram iguais às versionadas.
+
+* Mudança: a limpeza que vive com a tela no onSettled
+
+  Depois da passagem ao =solid-js= 2, o relógio, como na pasta =solid/=,
+  cuja seção de mesmo nome tem a receita, e a limpeza da espera e do
+  pedido do filtro, que estava no =onCleanup=, foram a funções do
+  =onSettled=. É a forma que o =CHEATSHEET.md= do pacote pede (decisão
+  do autor de 03/12/2026, com o =onCleanup= no corpo como alternativa
+  recusada). O registro está em =docs/achados-das-implementacoes.md=,
+  entrada de 03/12/2026.
+
+** O que o teste pegou
+
+   Sem o =onSettled= da espera e do pedido do filtro, "sair cancela a
+   busca pendente" e "sair cancela o pedido em andamento" falham.
+   Conformidade desta pasta: 46 de 46, no build de produção e no de
+   desenvolvimento, e as capturas ficaram iguais às versionadas.

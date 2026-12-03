@@ -1,4 +1,4 @@
-import { createEffect, createSignal, onCleanup, Show } from "solid-js";
+import { createEffect, createSignal, onSettled, Show } from "solid-js";
 import { render } from "@solidjs/web";
 import {
   AVISO_DE_SAIDA,
@@ -39,16 +39,20 @@ function PainelDeLogin() {
   });
 
   // Sem isto, a tentativa continua fora da página.
-  onCleanup(() => controlador?.abort());
+  onSettled(() => () => controlador?.abort());
 
   // O canal do aviso às outras abas vive com a tela. O aviso encerra só a
   // sessão em andamento: a tentativa e a falha ficam como estão.
-  const canal = new CanalDaSessao();
-  canal.addEventListener("message", (evento) => {
-    if (evento.data === AVISO_DE_SAIDA && situacao() === "conectado")
-      setSituacao("encerradaNoutraAba");
+  let canal: CanalDaSessao | undefined;
+  onSettled(() => {
+    const aberto = new CanalDaSessao();
+    canal = aberto;
+    aberto.addEventListener("message", (evento) => {
+      if (evento.data === AVISO_DE_SAIDA && situacao() === "conectado")
+        setSituacao("encerradaNoutraAba");
+    });
+    return () => aberto.close();
   });
-  onCleanup(() => canal.close());
 
   function tentar() {
     setSenhaVisivel(false);
@@ -113,7 +117,7 @@ function PainelDeLogin() {
           class="sair"
           onClick={() => {
             setSituacao("desconectado");
-            canal.postMessage(AVISO_DE_SAIDA);
+            canal?.postMessage(AVISO_DE_SAIDA);
           }}
         >
           Sair

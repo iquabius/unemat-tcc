@@ -1,4 +1,4 @@
-import { createEffect, createSignal, For, onCleanup, Show } from "solid-js";
+import { createEffect, createSignal, For, onSettled, Show } from "solid-js";
 import { render } from "@solidjs/web";
 import {
   JOGOS,
@@ -45,9 +45,10 @@ function PainelDePlacares() {
     return () => conexao.close();
   });
 
-  // O relógio vive com o painel, e não com a conexão: fora do efeito, o
-  // onCleanup o para só quando o painel sai da tela.
-  onCleanup(iniciarRelogio(() => setAgora(Date.now())));
+  // O relógio vive com o painel, e não com a conexão: fora do efeito, a
+  // limpeza que a função do onSettled devolve o para só quando o painel
+  // sai da tela.
+  onSettled(() => iniciarRelogio(() => setAgora(Date.now())));
 
   // O Enter e o Espaço com o foco na linha a selecionam como o clique; o
   // preventDefault() impede o Espaço de rolar a página.

@@ -27,8 +27,8 @@ outras abas, que abre com a tela.
   a tela mostra; campos privados para a coordenação.
 - **React**: `useState` para os cinco, e `useRef` para a tentativa e o
   canal.
-- **Solid**: *signals* para os cinco, uma variável para a tentativa e
-  uma constante para o canal.
+- **Solid**: *signals* para os cinco e uma variável para a tentativa e
+  outra para o canal, que o `onSettled` preenche.
 
 Na versão com quarentena, a coordenação guarda a contagem de falhas,
 e a tela recebe os segundos restantes. No Web Component os segundos
@@ -78,7 +78,7 @@ tentativa, para o relógio e fecha o canal.
   os segundos, porque o efeito roda depois da pintura; um efeito sem
   dependências abre o canal, e a limpeza dele o fecha.
 - **Solid**: o mesmo efeito abre o relógio e zera os segundos; o canal
-  abre com o componente e fecha no `onCleanup`.
+  abre no `onSettled` e fecha na limpeza que a função dele devolve.
 
 As falhas devem mudar só na resposta da tentativa ou no fim da
 quarentena. O Web Component abre o relógio na resposta da tentativa e

@@ -10,7 +10,7 @@ index a701f59..af345f7 100644
    "type": "module",
    "description": "Login com Quarentena em Solid (propagação granular, com signals)",
 diff --git a/solid/src/main.tsx b/solid+quarentena/src/main.tsx
-index f041069..d3b4114 100644
+index 459a6af..f15bd87 100644
 --- a/solid/src/main.tsx
 +++ b/solid+quarentena/src/main.tsx
 @@ -3,18 +3,21 @@ import { render } from "@solidjs/web";
@@ -76,9 +76,9 @@ index f041069..d3b4114 100644
 +  });
 +
    // Sem isto, a tentativa continua fora da página.
-   onCleanup(() => controlador?.abort());
+   onSettled(() => () => controlador?.abort());
  
-@@ -56,10 +85,13 @@ function PainelDeLogin() {
+@@ -60,10 +89,13 @@ function PainelDeLogin() {
      const atual = new AbortController();
      controlador = atual;
      setSituacao("conectando");
@@ -96,7 +96,7 @@ index f041069..d3b4114 100644
    }
  
    return (
-@@ -98,13 +130,15 @@ function PainelDeLogin() {
+@@ -102,13 +134,15 @@ function PainelDeLogin() {
        <button
          type="button"
          class="entrar"

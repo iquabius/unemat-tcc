@@ -3,7 +3,7 @@ import {
   createSignal,
   flush,
   For,
-  onCleanup,
+  onSettled,
   Show,
 } from "solid-js";
 import { render } from "@solidjs/web";
@@ -63,13 +63,14 @@ function PainelDePlacares() {
     return () => conexao.close();
   });
 
-  // O relógio vive com o painel, e não com a conexão: fora do efeito, o
-  // onCleanup o para só quando o painel sai da tela.
-  onCleanup(iniciarRelogio(() => setAgora(Date.now())));
+  // O relógio vive com o painel, e não com a conexão: fora do efeito, a
+  // limpeza que a função do onSettled devolve o para só quando o painel
+  // sai da tela.
+  onSettled(() => iniciarRelogio(() => setAgora(Date.now())));
 
   // A busca agendada não sai, e o pedido em andamento se aborta, depois de
   // o painel sair da tela.
-  onCleanup(() => {
+  onSettled(() => () => {
     clearTimeout(esperaDoFiltro);
     pedidoDoFiltro?.abort();
   });

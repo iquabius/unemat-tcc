@@ -1,4 +1,4 @@
-import { createMemo, createSignal, onCleanup, Show } from "solid-js";
+import { createMemo, createSignal, onSettled, Show } from "solid-js";
 import { render } from "@solidjs/web";
 import {
   MENSAGENS,
@@ -23,7 +23,7 @@ function ReservaDePassagem() {
   let controlador: AbortController | undefined;
 
   // Sem isto, o envio continua fora da página.
-  onCleanup(() => controlador?.abort());
+  onSettled(() => () => controlador?.abort());
 
   // Cada erro é um valor derivado: recalcula só quando os signals que ele lê
   // se alteram, e atualiza só os pontos da tela que o leem.

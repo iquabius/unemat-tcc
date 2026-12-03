@@ -570,9 +570,9 @@ as pastas da coluna `web-component-effect` vão precisar deles.
   o `render(...)`, que já devolve o `dispose`. O `index.html` traz o
   contêiner, `<main id="raiz" class="<classe do layout>">`. A limpeza ao
   sair da tela (o `disconnectedCallback`, o retorno do `useEffect`, o
-  `onCleanup`) fica na implementação: é o que se compara. O Contador e
-  a Planilha, que nada abrem (ADR 0029), montam direto no
-  `index.html`, sem a página.
+  retorno da função do `onSettled` ou do efeito) fica na
+  implementação: é o que se compara. O Contador e a Planilha, que nada
+  abrem (ADR 0029), montam direto no `index.html`, sem a página.
 - Crie o `cenas.mts` da interface (estados a capturar), gere as capturas com
   `npm run capturas -- <interface>` e versione-as no mesmo commit.
 - Implementações web em TypeScript, sem bibliotecas além do que cada
@@ -706,9 +706,12 @@ as pastas da coluna `web-component-effect` vão precisar deles.
   `contrato.md` de cada interface). Desde 03/12/2026, o Solid é o
   `solid-js` 2, com a forma que a documentação dele recomenda: o
   `createEffect` em duas funções, a que lê os *signals* e a que age e
-  devolve a limpeza; a classe condicional no `class` com objeto, sem o
-  `classList`; e o `aria-*` de valor booleano com `"true"` e
-  `"false"`, porque o `false` tira o atributo. A escrita num *signal* só aparece
+  devolve a limpeza; a abertura que vive com a tela na função do
+  `onSettled`, que devolve a limpeza, e não no `onCleanup`, que a
+  `solid-js` 2 reserva à limpeza dentro das computações; a classe
+  condicional no `class` com objeto, sem o `classList`; e o `aria-*` de
+  valor booleano com `"true"` e `"false"`, porque o `false` tira o
+  atributo. A escrita num *signal* só aparece
   na leitura depois da microtarefa ou do `flush()`, e o tratador que
   lê o valor que acabou de escrever o passa por variável; o que precisa
   da tela já com a escrita, como o `focus()` num botão que ela

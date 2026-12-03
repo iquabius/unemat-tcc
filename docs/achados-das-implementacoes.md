@@ -416,8 +416,9 @@ despacha na mesma tarefa (abaixo).
 - O `CHEATSHEET.md` do pacote `solid-js` 2.0.4, no `node_modules` das
   pastas do Solid (lido em 03/12/2026), sob a licença MIT do pacote
   (campo `license` do `package.json`). Valida o efeito em duas
-  funções (`:99`), o `flush()` (`:85` e `:164`) e a função
-  atualizadora (`:69`).
+  funções (`:99`), o `onSettled` com a limpeza devolvida e o
+  `onCleanup` reservado (`:156`), o `flush()` (`:85` e `:164`) e a
+  função atualizadora (`:69`).
 - react.dev, *useState*, seção "Updating state based on the previous
   state" (<https://react.dev/reference/react/useState>, lida em
   03/12/2026), e *flushSync*
@@ -438,6 +439,16 @@ despacha na mesma tarefa (abaixo).
   no lugar do `onCleanup` dentro do efeito. A dependência fica na
   primeira função, separada da que age, como no vetor do `useEffect`
   do React.
+- **A limpeza ao sair da tela no `onSettled`** (dependências ocultas,
+  proximidade de mapeamento): o `CHEATSHEET.md` (`:156`) reserva o `onCleanup` à
+  limpeza dentro das computações e pede, para o que vive com o
+  componente, o `onSettled` "with a returned cleanup" (decisão do autor
+  de 03/12/2026, com o `onCleanup` no corpo do componente como
+  alternativa recusada). A função do `onSettled` devolve a limpeza:
+  `onSettled(() => () => controlador?.abort())`, no Login e na Reserva.
+  O canal do Login nasce dentro do `onSettled`, como no
+  `useEffect(..., [])` do React, e por isso fica numa variável que a
+  função preenche, e não numa constante.
 - **A escrita aparece na leitura só depois da microtarefa ou do
   `flush()`** (propensão a erros, dependências ocultas): "A read
   immediately after a setter returns the last committed value" (guia
@@ -503,5 +514,5 @@ Os cenários 2 e 14 da Planilha, acima. Os defeitos de propósito, na
 mesma sessão: sem a limpeza do `abort()` no Login, "14 sair na
 tentativa cancela a requisição" falha; sem o `close()` da conexão no
 Placar ao Vivo, "2 sair fecha a conexão e para o relógio" e "3 voltar
-começa aguardando" falham. O do foco está no `README.org` das
-pastas com filtro.
+começa aguardando" falham. Os da limpeza no `onSettled` e o do foco
+estão no `README.org` de cada pasta.

@@ -253,3 +253,44 @@ contrato de responsabilidades, o =contrato.md= ao lado dela.
      desenvolvimento; as capturas e os =.diff= das comparações; a
      limpeza que vive com a tela no =onSettled=, num passo à parte,
      depois da decisão do autor.
+
+* Mudança: a limpeza que vive com a tela no onSettled
+
+  Depois da passagem ao =solid-js= 2, a abertura do canal saiu do corpo
+  do componente, e o fechamento dele e o =controlador?.abort()= saíram
+  do =onCleanup=: os três foram a funções do =onSettled=, que devolvem a
+  limpeza. O canal fica numa variável que a função preenche, e não numa
+  constante. É a forma que o =CHEATSHEET.md= do pacote pede (decisão do
+  autor de 03/12/2026, com o =onCleanup= no corpo como alternativa
+  recusada). O registro está em =docs/achados-das-implementacoes.md=,
+  entrada de 03/12/2026.
+
+** Receita, escrita antes da primeira pasta
+
+   Igual nas cinco pastas que limpam ao sair da tela:
+   - Objetivo: a abertura e a limpeza do que vive com a tela ficam na
+     função do =onSettled=, que devolve a limpeza, como pede o
+     =CHEATSHEET.md= do =solid-js= 2.0.4 (linha 156), com o mesmo
+     comportamento e as mesmas capturas.
+   - Cenários que a conferem: no Login, "13 sair na sessão fecha o
+     relógio e o canal", "13 voltar começa do zero" e "14 sair na
+     tentativa cancela a requisição", e, com a quarentena, "sair da tela
+     para a quarentena"; no Placar ao Vivo, "2 sair fecha a conexão e
+     para o relógio", "9 voltar depois de sair em pausa começa sem
+     pausa" e "11 sair e voltar três vezes deixa uma conexão e um
+     relógio", e, com o filtro, "sair cancela a busca pendente" e "sair
+     cancela o pedido em andamento"; na Reserva de Passagem, "9 sair
+     durante o envio cancela a requisição", "9 sair tira a reserva da
+     página" e "9 voltar começa do zero".
+   - Passos, na ordem: cada =onCleanup= do corpo do componente vira a
+     limpeza que a função do =onSettled= devolve, e a abertura que
+     estava no corpo vai para dentro da função; o teste no build de
+     produção e no de desenvolvimento; as capturas e os =.diff=; a
+     limpeza tirada de propósito, para ver o cenário falhar.
+
+** O que o teste pegou
+
+   Sem o =onSettled= do =controlador?.abort()=, "14 sair na tentativa
+   cancela a requisição" falha. Conformidade desta pasta: 36 de 36, no
+   build de produção e no de desenvolvimento, e as capturas ficaram
+   iguais às versionadas.

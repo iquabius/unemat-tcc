@@ -10,17 +10,17 @@ index 4a95c6d..3d19b07 100644
    "type": "module",
    "description": "Placar ao Vivo em Solid (propagação granular, com signals)",
 diff --git a/solid/src/main.tsx b/solid+filtro/src/main.tsx
-index 1968265..b2c22b2 100644
+index f005f7d..ee7f312 100644
 --- a/solid/src/main.tsx
 +++ b/solid+filtro/src/main.tsx
 @@ -1,6 +1,14 @@
--import { createEffect, createSignal, For, onCleanup, Show } from "solid-js";
+-import { createEffect, createSignal, For, onSettled, Show } from "solid-js";
 +import {
 +  createEffect,
 +  createSignal,
 +  flush,
 +  For,
-+  onCleanup,
++  onSettled,
 +  Show,
 +} from "solid-js";
  import { render } from "@solidjs/web";
@@ -55,13 +55,13 @@ index 1968265..b2c22b2 100644
    // Os botões que o tratador do outro chama, para passar o foco.
    let anterior!: HTMLButtonElement;
    let proximo!: HTMLButtonElement;
-@@ -49,6 +67,13 @@ function PainelDePlacares() {
-   // onCleanup o para só quando o painel sai da tela.
-   onCleanup(iniciarRelogio(() => setAgora(Date.now())));
+@@ -50,6 +68,13 @@ function PainelDePlacares() {
+   // sai da tela.
+   onSettled(() => iniciarRelogio(() => setAgora(Date.now())));
  
 +  // A busca agendada não sai, e o pedido em andamento se aborta, depois de
 +  // o painel sair da tela.
-+  onCleanup(() => {
++  onSettled(() => () => {
 +    clearTimeout(esperaDoFiltro);
 +    pedidoDoFiltro?.abort();
 +  });
@@ -69,7 +69,7 @@ index 1968265..b2c22b2 100644
    // O Enter e o Espaço com o foco na linha a selecionam como o clique; o
    // preventDefault() impede o Espaço de rolar a página.
    function teclarNaLinha(evento: KeyboardEvent, codigo: string) {
-@@ -57,16 +82,42 @@ function PainelDePlacares() {
+@@ -58,16 +83,42 @@ function PainelDePlacares() {
      setSelecionado(codigo);
    }
  
@@ -115,7 +115,7 @@ index 1968265..b2c22b2 100644
    }
  
    const situacao = () =>
-@@ -80,6 +131,16 @@ function PainelDePlacares() {
+@@ -81,6 +132,16 @@ function PainelDePlacares() {
          {situacao()}
        </p>
        <p class="atualizacao">{formatarAtualizacao(chegada(), agora())}</p>
@@ -132,7 +132,7 @@ index 1968265..b2c22b2 100644
        <table>
          <thead>
            <tr>
-@@ -91,7 +152,7 @@ function PainelDePlacares() {
+@@ -92,7 +153,7 @@ function PainelDePlacares() {
            </tr>
          </thead>
          <tbody>
@@ -141,7 +141,7 @@ index 1968265..b2c22b2 100644
              {(jogo) => {
                const placar = () => lotes().atual?.[jogo.codigo];
                return (
-@@ -122,7 +183,7 @@ function PainelDePlacares() {
+@@ -123,7 +184,7 @@ function PainelDePlacares() {
            type="button"
            class="anterior"
            ref={anterior}
@@ -150,7 +150,7 @@ index 1968265..b2c22b2 100644
            onClick={() => andar(-1)}
          >
            <span aria-hidden="true">↑</span> Anterior
-@@ -131,7 +192,7 @@ function PainelDePlacares() {
+@@ -132,7 +193,7 @@ function PainelDePlacares() {
            type="button"
            class="proximo"
            ref={proximo}
