@@ -42,11 +42,10 @@ da implementação, não o exemplo.
    passo ao Lit, que muda também a montagem das partes repetidas, o
    contraste não separa essa mudança da propagação, e a análise a separa
    só pelo lugar; a cópia do estado na Planilha vai à propagação, com o
-   sinal no lugar da orquestração (ADR 0021). Se o corte tirar o Lit da
-   segunda rodada, essa rodada atribui cada diferença só pelo lugar do
-   sinal, o que o texto também declara (SKILL.md, passo 1, item 5).
-6. **Na terceira rodada, misturar o RxJS com o modo de orquestração.**
-   A conclusão da terceira rodada é sobre o eixo da orquestração (ADR
+   sinal no lugar da orquestração (ADR 0021).
+6. **Na segunda rodada, misturar o RxJS com o modo de orquestração.**
+   A conclusão da segunda rodada é sobre o eixo da orquestração e, num
+   passo, sobre a propagação dos derivados (ADR
    0029): o sinal que vem da API do RxJS (o nome de um operador) é da
    biblioteca, e o da ponte pelo `useSyncExternalStore`, do React; o que
    vale para o modo se confere nos outros lados do quadrado: no Solid
@@ -90,8 +89,8 @@ com a mesma ficha e fica sem perfil publicado na adequação.
   p. 17); na expressividade de papel, conta quão fácil é dizer para que
   serve cada parte (Green e Petre 1996, p. 158); e a compreensão depende
   de a estrutura da notação combinar com a pergunta (p. 136).
-- **Segunda rodada e mudança comparada da terceira: modificação.** Na
-  terceira rodada, só a mudança comparada é modificação; o passo, que
+- **Mudança comparada da segunda rodada: modificação.** Na
+  segunda rodada, só a mudança comparada é modificação; o passo, que
   muda a notação sem mudar o comportamento, fica sem atividade nomeada,
   só na posição e no movimento, e nenhum perfil da figura se aplica a
   ele. Na figura 19 (p. 42), para a modificação,
@@ -107,8 +106,10 @@ com a mesma ficha e fica sem perfil publicado na adequação.
   (Blackwell e Green 2003, p. 115), a segunda lida no registro das
   edições na ordem em que se fizeram (ADR 0050), e o teste de Green e
   Petre (1996, p. 162). Nas outras 13 DCs, a posição da segunda rodada
-  sai da releitura da listagem final de cada implementação, o mesmo
-  objeto da primeira (ADR 0029).
+  sai das duas listagens de cada passo e das duas leituras sem código
+  novo, o React com `useReducer` contra o Solid com mensagem e o React
+  com RxJS contra o Solid com RxJS, lidas lado a lado (ADRs 0017 e 0029;
+  `docs/duas-comparacoes.md`).
 
 ## 1. Nível de abstração
 
@@ -170,7 +171,7 @@ com a mesma ficha e fica sem perfil publicado na adequação.
   concentra a diferença.
 - Balde: separe as linhas pelos quatro baldes; os protótipos de
   12/10/2026 (`docs/metodo-da-avaliacao.md`, seção "*Benchmark* de
-  notação e requisitos da segunda rodada") as separaram em montagem da
+  notação e requisitos do código que cresce") as separaram em montagem da
   tela, coordenação e ligação, a divisão que o autor recusou em
   06/11/2026 (ADR 0021).
 - Armadilhas: tomar terseza por virtude, "scanning becomes difficult"
@@ -218,12 +219,10 @@ com a mesma ficha e fica sem perfil publicado na adequação.
   Blackwell 1998, p. 17). O trecho em que a trilha passa pelo que a
   tecnologia executa sem estar escrito (a re-renderização, o
   agendamento) conta como dependência oculta e se aponta entre as duas
-  linhas escritas que o cercam. Na segunda rodada, a trilha se refaz na
-  listagem final de cada implementação, de que sai a posição, e a saída
-  do `git diff` de cada mudança mostra por onde a trilha passou a
-  correr; na terceira, a trilha se refaz em cada uma das duas listagens
-  do passo, a de origem e a nova, lidas lado a lado, sem a saída do `git
-  diff` entre elas.
+  linhas escritas que o cercam. Na segunda rodada, a trilha se refaz em
+  cada uma das duas listagens do passo, a de origem e a nova, lidas lado
+  a lado, sem a saída do `git diff` entre elas, e a saída do `git diff`
+  da mudança comparada mostra por onde a trilha passou a correr.
 - Balde: propagação, onde o estado chega ao derivado e à tela, e
   orquestração, do evento ao estado.
 - Armadilhas: confundir com visibilidade: "Visibility measures the number
@@ -274,14 +273,14 @@ com a mesma ficha e fica sem perfil publicado na adequação.
   actions are required to restore consistency" (Blackwell e Green 2003,
   p. 115).
 - Sinal: na primeira rodada, só a pergunta presa ao trecho (quantos
-  lugares mudariam se...); na segunda e na terceira, os trechos que a
+  lugares mudariam se...); na segunda, os trechos que a
   mudança comparada toca, nos dois lados de cada comparação, separados
   em repetição (o mesmo trecho em vários lugares), na saída do `git
   diff`, e efeito dominó (o que muda para manter a consistência), no
   registro das edições, com a saída que conta, a menor que se achou no
   uso recomendado (ADR 0050).
 - Balde: separe os quatro baldes; a reindentação do JSX conta à parte
-  (seção "*Benchmark* de notação e requisitos da segunda rodada" de
+  (seção "*Benchmark* de notação e requisitos do código que cresce" de
   `docs/metodo-da-avaliacao.md`).
 - Armadilhas: só o sistema é viscoso, "only a system, comprising all
   three, can be viscous" (Green e Blackwell 1998, p. 8): diga que a
@@ -326,9 +325,9 @@ com a mesma ficha e fica sem perfil publicado na adequação.
 - Armadilhas: tratar a ordem que o editor impõe, que não está no código;
   confundir com viscosidade: o compromisso é restrição de ordem, a
   viscosidade é custo de mudança, e as duas juntas são a pior combinação
-  (Green e Blackwell 1998, p. 13). Na segunda rodada, a posição sai
-  da listagem final, e o compromisso que uma mudança custou desfazer,
-  no `README.org` da pasta, entra como achado (SKILL.md, passo 2).
+  (Green e Blackwell 1998, p. 13). Na segunda rodada, o compromisso
+  que a mudança comparada custou desfazer, no `README.org` da pasta,
+  entra como achado (SKILL.md, passo 2).
 
 ## 12. Avaliação progressiva (face notacional)
 

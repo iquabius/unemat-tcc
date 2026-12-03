@@ -1,8 +1,8 @@
 # Modelos do plano, do guia e da revisão
 
 Os três arquivos ficam em `docs/avaliacao/<rodada>-<interface>/`
-(`primeira-rodada-reserva-de-passagem`, `segunda-rodada-login-com-quarentena`,
-`terceira-rodada-placar-ao-vivo`), versionados, cada um no seu commit
+(`primeira-rodada-reserva-de-passagem`,
+`segunda-rodada-login-com-quarentena`), versionados, cada um no seu commit
 (SKILL.md, regra 5; a interface fora da análise fica em `tmp/`, regra
 6). Como toda nota de `docs/`, cada um diz o tipo na primeira linha
 depois do título, e abre com a interface, a rodada, o sha de
@@ -18,8 +18,8 @@ Plano da avaliação pelas DCs, escrito pelo agente (skill
 `avaliacao-pelas-dcs`).
 
 Commit lido: <sha> (<data>). Atividade: <busca e compreensão |
-modificação | modificação só na mudança comparada, e o passo sem
-atividade nomeada> (Blackwell e Green 2003, tabela 5.1, p. 113).
+modificação só na mudança comparada, e o passo sem atividade
+nomeada> (Blackwell e Green 2003, tabela 5.1, p. 113).
 
 ## Implementações
 - <Tecnologia> (<orquestração> × <propagação>): <arquivos da notação>.
@@ -48,16 +48,16 @@ Fixadas antes da leitura; não mudam depois de ver o código.
 2. ...
 
 ## Comparações
-- Mudança comparada (ADR 0050), na segunda e na terceira rodada:
-  <a mudança>; em dois tamanhos, `<pasta da primeira rodada>+<mudança>`
-  contra `<pasta da penúltima versão>+<mudança>`, e, na terceira, em
-  duas notações, a coluna nova contra a de origem; a repetição na saída
+- Mudança comparada (ADR 0050), na segunda rodada: <a mudança>; em
+  duas notações, `<coluna nova>+<mudança>` contra
+  `<coluna de origem>+<mudança>`, com a origem na primeira rodada ou
+  num passo anterior; a repetição na saída
   do `git diff` de cada pasta contra a base dela, a menor que se achou
   no uso que a documentação recomenda, o efeito dominó no registro da
   ordem das edições, no `README.org` de cada pasta.
 - Células (ADR 0021): <tecnologia> (<orquestração> × <propagação>), ...
-- Passos do núcleo (ADR 0013): na primeira e na segunda rodada, <WC →
-  Lit | Lit → React | React → Solid>; na terceira (ADR 0029), <WC → WC
+- Passos do núcleo (ADR 0013): na primeira rodada, <WC →
+  Lit | Lit → React | React → Solid>; na segunda (ADR 0029), <WC → WC
   com Effect | React → React com useReducer | React com useReducer →
   React com RxJS | Solid → Solid com mensagem | Solid com mensagem →
   Solid com RxJS | React com RxJS → React com derivados no RxJS>, com o
@@ -80,15 +80,14 @@ DCs: [1](#1-nível-de-abstração) · [2](#2-proximidade-de-descrição) ·
 Guia de leitura do agente, entregue antes da leitura do autor (skill
 `avaliacao-pelas-dcs`). Commit lido: <sha>. Guia factual, sem
 conclusão: as perguntas são para o autor responder ao ditar. Atividade:
-<a da rodada>. Objeto: <a listagem de cada implementação | a saída de
-cada mudança e a listagem final de cada implementação, de que sai a
-posição nas 13 DCs além da viscosidade | os passos e a mudança
-comparada>.
+<a da rodada>. Objeto: <a listagem de cada implementação | as duas
+listagens de cada passo e de cada leitura sem código novo, lado a
+lado, e a saída da mudança comparada>.
 
 Arquivos, a partir de `interfaces-graficas/<interface>/nucleo/`:
 - `WC.ts` = `web-component/src/main.ts`
 - `React.tsx` = `react/src/main.tsx`
-- `ReactReducer.tsx` = `react-reducer/src/main.tsx` (terceira rodada)
+- `ReactReducer.tsx` = `react-reducer/src/main.tsx` (segunda rodada)
 - ...
 
 ## Como cada tecnologia escreve a coordenação

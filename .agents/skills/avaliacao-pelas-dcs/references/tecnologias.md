@@ -22,7 +22,7 @@ implementou, não pela tecnologia. Servem ao leitor para se orientar e
 não entram como sinal de nenhuma DC.
 
 O núcleo do ADR 0013 são o Web Component, o Lit, o React e o Solid, na
-primeira e na segunda rodada, e, na terceira, as seis implementações
+primeira rodada, e, na segunda, as seis implementações
 que os seis passos do Login e do Placar ao Vivo trazem a
 partir deles (ADR 0029), em `nucleo/`, que em 16/11/2026 ainda não
 têm pasta. O entorno do núcleo, o Cycle.js, foi aos trabalhos futuros
@@ -102,7 +102,7 @@ Busca (`createResource`), que saiu do conjunto em 09/11/2026 e do
 código em 10/11/2026, diferia da do React.
 Documentação: docs.solidjs.com.
 
-## Terceira rodada: as seis implementações novas
+## Segunda rodada: as seis implementações novas
 
 As implementações ainda não têm código (08/11/2026): cada ponto vem dos
 ADRs 0013 e 0029 e fica "a conferir" no código da interface antes do
