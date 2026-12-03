@@ -226,12 +226,13 @@
   que lê os /signals/ =agora= e =inicio=, e o componente não se executa de
   novo quando eles se alteram: só a expressão da tela que chama
   =decorrido()= roda de novo (Lee; Ahn; Yi, 2025, p. 289:38; SolidJS,
-  2026a).”
+  2026).”
 - Trecho: Tabela 2, “Comparison of reactive UI frameworks”: Solid,
   “Re-read Spec.” “No”, “Reactivity Primitives” “Signals” (p. 289:38)
 - Lido em: =acervo/lee2025-react-trace.pdf=, p. 38 do PDF.
 - Observação: que só a expressão da tela roda de novo vem da documentação
-  do Solid (solidjs2026a); a fonte só diz que o Solid não relê a
+  do Solid (solidjs2026; até 2026-12-03, solidjs2026a); a fonte só diz
+  que o Solid não relê a
   especificação do componente.
 - Conferido: 2026-11-13.
 * [[file:../modelos.org::Na classificação de \[\[textcite:vanroy2009\]\[p. 14\]\]][modelos: Na classificação de Van Roy (2009, p. 14)]], p. 289:25 (as primeiras versões do Elm na PFR)

@@ -1,5 +1,13 @@
-#+title: solidjs2026: SolidJS (2026), Fine-Grained Reactivity
+#+title: solidjs2026: SolidJS (2026), Reactivity
 #+startup: overview
+
+Desde 2026-12-03, esta chave é a página Reactivity do Solid 2.0, que
+junta o que no Solid 1.x eram as páginas Fine-grained reactivity (esta
+chave, até então), Signals (solidjs2026b) e Derived signals
+(solidjs2026a). As afirmações que citavam as três vieram para cá, com o
+trecho lido na cópia nova; o histórico de cada uma, com os trechos do
+1.x, está no git deste arquivo e no de =solidjs2026a.org= e
+=solidjs2026b.org=, que saíram.
 
 * [[file:../modelos.org::Nem o texto do programa fixa][modelos: Nem o texto do programa fixa]] (o JSX no React e no Solid)
 - Frase: “No Solid, o compilador tira do JSX um template do DOM, criado
@@ -8,62 +16,129 @@
   SolidJS, 2026; SolidJS, 2026f).” Até 2026-11-15, “O React reexecuta o
   componente quando o estado se altera, e o Solid atualiza só os trechos
   da tela que dependem dele”.
-- Trecho: “In Solid, updates are made to the targeted attribute that
-  needs to be changed, avoiding broader and, sometimes unnecessary,
-  updates. In contrast, React would re-execute an entire component for a
-  change in the single attribute” (l. 10)
-- Lido em: =acervo/solidjs2026-reactivity.txt=, l. 10 (página salva).
-- Observação: até 2026-11-02, a mesma afirmação de =comparacao.org=, “O
-  núcleo tem duas tecnologias”, citava também esta fonte; lá, a frase só
-  fala do React e ficou com Lee, Ahn e Yi (2025), na varredura das
-  fontes.
-- Conferido: 2026-11-01.
+- Trecho: “Solid does not re-run components. It runs each component
+  once, records which reactive values each expression reads, and re-runs
+  only those expressions when the values they read change.” (l. 12-13)
+- Lido em: =acervo/solidjs2026-reactivity.solid2.mdx=, l. 12-13.
+- Observação: até 2026-12-03, o trecho era o da Fine-grained reactivity
+  do 1.x (“In contrast, React would re-execute an entire component for a
+  change in the single attribute”), que a página do Solid 2.0 não traz; o
+  template e as funções vêm de Carniato (2026) e do README (solidjs2026f).
+  Até 2026-11-02, a mesma afirmação de =comparacao.org=, “O núcleo tem
+  duas tecnologias”, citava também esta fonte; lá, a frase só fala do
+  React e ficou com Lee, Ahn e Yi (2025), na varredura das fontes.
+- Conferido: 2026-11-01; na cópia do Solid 2.0, em 2026-12-03.
 
 * [[file:../comparacao.org::No Solid, a tela também se monta em JSX][comparacao: No Solid, a tela também se monta em JSX]] (o Solid atualiza só os trechos)
 - Frase: “No Solid, a tela também se monta em JSX (SolidJS, 2026f), mas
   o componente não se reexecuta, e a alteração de um /signal/ atualiza só
   os trechos da tela que dependem dele (Lee; Ahn; Yi, 2025, p. 289:38;
   SolidJS, 2026)”, no trecho da atualização só dos trechos da tela.
-- Trecho: “data entities (signals) will maintain a list of their
-  subscribers (effects). This is a way to notify subscribers whenever a
-  signal they observe changes.” (l. 70); “In Solid, updates are made to the
-  targeted attribute that needs to be changed, avoiding broader and,
-  sometimes unnecessary, updates.” (l. 10)
-- Lido em: =acervo/solidjs2026-reactivity.txt= (página salva).
+- Trecho: “Solid does not re-run components. It runs each component
+  once, records which reactive values each expression reads, and re-runs
+  only those expressions when the values they read change.” (l. 12-13);
+  “`LineItem` does not run again; the two JSX expressions that read
+  `quantity()` do.” (l. 47)
+- Lido em: =acervo/solidjs2026-reactivity.solid2.mdx=, l. 12-13 e 47.
 - Observação: até 2026-10-31, a frase estava no parágrafo do Solid e do
   Angular com /signals/, que saiu com a reescrita do delineamento.
-- Conferido: 2026-10-06; de novo em 2026-10-31.
+- Conferido: 2026-10-06; de novo em 2026-10-31; na cópia do Solid 2.0,
+  em 2026-12-03.
+
+* [[file:../comparacao.org::No Solid, a tela também se monta em JSX][comparacao: No Solid, a tela também se monta em JSX]] (o derivado como função e a leitura por chamada)
+- Frase: “No código, a diferença se vê no derivado, que se escreve como
+  uma função, e na leitura do estado, que se marca por uma chamada, como
+  =contador()= (SolidJS, 2026).”
+- Trecho: “`subtotal` above is a plain function. It has no state of its
+  own; it reads `quantity()` when called, in whatever tracking scope
+  calls it. That is the right default for a derived value” (l. 136-138);
+  “Always call the accessor in JSX: `{quantity()}`, not `{quantity}`.”
+  (l. 411)
+- Lido em: =acervo/solidjs2026-reactivity.solid2.mdx=, l. 136-138 e 411.
+- Observação: até 2026-12-03, as duas metades citavam páginas do 1.x, o
+  derivado a Derived signals (solidjs2026a) e a leitura a Signals
+  (solidjs2026b), uma citação cada; com a página única, a frase leva uma
+  citação só, no fim. As duas metades voltaram ao passo do Solid no
+  reaproveitamento das citações cortadas da introdução (decisão do autor
+  em 2026-11-02).
+- Conferido: 2026-12-03.
+
 * [[file:../comparacao.org::No Solid, a tela também se monta em JSX][comparacao: No Solid, a tela também se monta em JSX]] (a chamada inscreve quem lê)
-- Frase: “[...] é nela que o Solid, num escopo de rastreamento, inscreve
-  quem lê o /signal/ (SolidJS, 2026, 2026b), mas a propagação granular não
-  exige que ela se escreva no código.”
-- Trecho: “The getter function checks to see if the current subscriber
-  function is being accessed and, if it is, adds it to the list of
-  subscribers before returning the current value of the signal.” (l. 204)
-- Lido em: =acervo/solidjs2026-reactivity.txt= (página salva), l. 204.
-- Observação: “mas a propagação granular não exige que ela se escreva no
-  código” é do trabalho, e se
-  apoia no /store/ da frase seguinte (solidjs2026g); a fonte só diz o que
-  o /getter/ faz. Entrou em 2026-11-29, pelo achado da segunda passada da
-  checagem da v0.13.
-- Conferido: 2026-11-29.
+- Frase: “A chamada vem do =createSignal=, que devolve a leitura numa
+  função; é nela que o Solid, num escopo de rastreamento, inscreve quem
+  lê o /signal/ (SolidJS, 2026), mas a propagação granular não exige que
+  ela se escreva no código.”
+- Trecho: “`createSignal` returns a getter and a setter” (l. 21); “A
+  read inside a tracking scope subscribes that scope to the signal. A
+  read anywhere else returns the current value and subscribes nothing.”
+  (l. 52-53)
+- Lido em: =acervo/solidjs2026-reactivity.solid2.mdx=, l. 21 e 52-53.
+- Observação: até 2026-12-03, a frase citava Signals (solidjs2026b) e
+  esta chave; com a página única, uma citação só, no fim da oração. “mas
+  a propagação granular não exige que ela se escreva no código” é do
+  trabalho, e se apoia no /store/ da frase seguinte (solidjs2026g): o
+  /store/ é granular e se lê pela propriedade. Até 2026-11-28, a frase
+  dizia que a chamada vinha “de o Solid ser uma biblioteca de
+  JavaScript”, sem fonte, e até 2026-11-29 terminava em “e não da
+  propagação granular”.
+- Conferido: 2026-11-29; na cópia do Solid 2.0, em 2026-12-03.
 
 * [[file:../modelos.org::O /signal/ é uma][modelos: O signal é uma abstração]] (a propagação granular)
 - Frase: “e é nele que se apoia a propagação granular, em que cada /signal/
   guarda a lista das computações que o assinam e as avisa quando se
   altera (SolidJS, 2026).”
-- Trecho: “data entities (signals) will maintain a list of their
-  subscribers (effects). This is a way to notify subscribers whenever a
-  signal they observe changes.” (l. 70)
-- Lido em: =acervo/solidjs2026-reactivity.txt= (página salva).
-- Observação: a glosa da granular saiu da introdução no corte do que vem
-  antes dos objetivos (2026-11-02), sem fonte (“avisa só o que depende de
-  cada valor”), e entrou aqui, com a fonte, no reaproveitamento das
-  citações cortadas (decisão do autor em 2026-11-02). O trecho é da seção
-  “Building a reactive system”, que constrói um sistema reativo pelo
-  padrão observador para explicar o do Solid; os assinantes são os
-  /effects/, que o texto chama de computações, como a 2.5 no parágrafo
-  da ordem das atualizações. Na checagem da mensagem do commit,
-  “guarda quem o lê e, quando se altera, avisa só o que depende dele”
-  virou a frase acima: a fonte não diz “quem o lê” nem “só”.
-- Conferido: 2026-11-02.
+- Trecho: “A signal holds one value and knows who reads it.” (l. 20); o
+  esboço do /signal/, em que a leitura acrescenta o escopo em curso aos
+  assinantes, “if (currentScope) subscribers.add(currentScope);”, e a
+  escrita os executa de novo, “for (const scope of subscribers)
+  scope.rerun();” (l. 117-124)
+- Lido em: =acervo/solidjs2026-reactivity.solid2.mdx=, l. 20 e 117-124.
+- Observação: o esboço é a seção “A signal in ten lines”, que a página
+  diz simplificada (“The real implementation adds batching, equality
+  checks, ownership, and async”, l. 111); os assinantes são os escopos de
+  rastreamento (a expressão JSX, a função do memo e a do efeito, l.
+  49-51), que o texto chama de computações. Até 2026-12-03, o trecho era
+  o da seção “Building a reactive system” da Fine-grained reactivity do
+  1.x (“data entities (signals) will maintain a list of their
+  subscribers”). A glosa da granular entrou aqui no reaproveitamento das
+  citações cortadas da introdução (decisão do autor em 2026-11-02); na
+  checagem da mensagem do commit, “guarda quem o lê e, quando se altera,
+  avisa só o que depende dele” virou a frase acima.
+- Conferido: 2026-11-02; na cópia do Solid 2.0, em 2026-12-03.
+
+* [[file:../modelos.org::O /signal/ é uma][modelos: O signal é uma abstração]] (o cronômetro do Solid)
+- Frase: “[...] o tempo decorrido, =decorrido=, se escreve como uma função
+  que lê os /signals/ =agora= e =inicio=, e o componente não se executa de
+  novo quando eles se alteram: só a expressão da tela que chama
+  =decorrido()= roda de novo (Lee; Ahn; Yi, 2025, p. 289:38; SolidJS,
+  2026).”
+- Trecho: “It has no state of its own; it reads `quantity()` when called,
+  in whatever tracking scope calls it.” (l. 137); “`LineItem` does not
+  run again; the two JSX expressions that read `quantity()` do.” (l. 47)
+- Lido em: =acervo/solidjs2026-reactivity.solid2.mdx=, l. 47 e 137.
+- Observação: até 2026-12-03, citava Derived signals (solidjs2026a), do
+  1.x.
+- Conferido: 2026-11-13; na cópia do Solid 2.0, em 2026-12-03.
+
+* [[file:../modelos.org::No Web Component, com ou sem o Effect][modelos: No Web Component, com ou sem o Effect]] (o ambiente leva a alteração ao Solid)
+- Frase: “e o ambiente leva até eles a alteração do estado (Google, 2026d;
+  Lee; Ahn; Yi, 2025, p. 289:6; SolidJS, 2026).”
+- Trecho: “It runs each component once, records which reactive values
+  each expression reads, and re-runs only those expressions when the
+  values they read change.” (l. 13)
+- Lido em: =acervo/solidjs2026-reactivity.solid2.mdx=, l. 13.
+- Observação: no Solid; o Lit fica com a documentação dele, e o React,
+  com Lee et al. Até 2026-12-03, citava Derived signals (solidjs2026a),
+  do 1.x. Checagem adversarial da v0.13, passada 2.
+- Conferido: 2026-11-28; na cópia do Solid 2.0, em 2026-12-03.
+
+* [[file:../modelos.org::No Web Component, com ou sem o Effect][modelos: No Web Component, com ou sem o Effect]] (no Solid, só o derivado e o trecho da tela)
+- Frase: “no Solid, só o derivado e o trecho da tela que o lê (SolidJS,
+  2026).”
+- Trecho: “It has no state of its own; it reads `quantity()` when called,
+  in whatever tracking scope calls it.” (l. 137); “`LineItem` does not
+  run again; the two JSX expressions that read `quantity()` do.” (l. 47)
+- Lido em: =acervo/solidjs2026-reactivity.solid2.mdx=, l. 47 e 137.
+- Observação: até 2026-12-03, citava Derived signals (solidjs2026a), do
+  1.x.
+- Conferido: 2026-11-28; na cópia do Solid 2.0, em 2026-12-03.

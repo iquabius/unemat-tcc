@@ -1130,7 +1130,7 @@ No Código \ref{code:cronometro-solid}, um cronômetro como o do Código
 \texttt{decorrido}, se escreve como uma função que lê os \emph{signals} \texttt{agora} e
 \texttt{inicio}, e o componente não se executa de novo quando eles se alteram: só a
 expressão da tela que chama \texttt{decorrido()} roda de novo
-\cites[][ p. 289:38]{lee2025}{solidjs2026a}.
+\cites[][ p. 289:38]{lee2025}{solidjs2026}.
 Apesar do nome, \texttt{decorrido} não é uma função do tempo, como o \emph{behavior} do
 Fran: o valor que ela dá só pode mudar quando o \texttt{setInterval} altera \texttt{agora},
 a cada 1.000 ms, ou quando o clique em Zerar copia \texttt{agora} para \texttt{inicio}.
@@ -1770,11 +1770,11 @@ primeiros: o programador escreve a atualização de tudo o que depende de um
 valor.
 O Lit, o React e o Solid aplicam os dois na \gls{propagacao}: a tela e os
 derivados se escrevem em função do estado, e o \gls{ambiente} leva até eles
-a alteração do estado \cites{google2026d}[][ p. 289:6]{lee2025}{solidjs2026a}.
+a alteração do estado \cites{google2026d}[][ p. 289:6]{lee2025}{solidjs2026}.
 A diferença entre eles está no que roda de novo: no Lit, o \texttt{render()} e o
 derivado que se escreve nele \cite{google2026d}; no React, o componente inteiro
 \cite[p. 289:6 e 289:38]{lee2025}; no Solid, só o derivado e o trecho da
-tela que o lê \cite{solidjs2026a}.
+tela que o lê \cite{solidjs2026}.
 Na \gls{orquestracao} por acumulação, no React e no Solid, o RxJS aplica a
 composição e o fluxo de dados: os \glspl{fluxo-eventos} se compõem, e cada
 mensagem que chega leva ao estado seguinte.

@@ -279,13 +279,13 @@
   não se reexecuta, e a alteração de um /signal/ atualiza só os trechos da tela
   que dependem dele [[cites:&lee2025 p. 289:38;&solidjs2026]], a
   [[gls:propagacao]] granular.
-  No código, a diferença se vê no derivado, que se escreve como uma função
-  cite:solidjs2026a, e na leitura do estado, que se marca por uma chamada, como
-  =contador()= cite:solidjs2026b.
-  A chamada vem do =createSignal=, que devolve a leitura numa função
-  cite:solidjs2026b; é nela que o Solid, num escopo de rastreamento, inscreve
-  quem lê o /signal/ [[cites:&solidjs2026;&solidjs2026b]], mas a
-  [[gls:propagacao]] granular não exige que ela se escreva no código.
+  No código, a diferença se vê no derivado, que se escreve como uma função, e na
+  leitura do estado, que se marca por uma chamada, como =contador()=
+  cite:solidjs2026.
+  A chamada vem do =createSignal=, que devolve a leitura numa função; é nela que
+  o Solid, num escopo de rastreamento, inscreve quem lê o /signal/
+  cite:solidjs2026, mas a [[gls:propagacao]] granular não exige que ela se
+  escreva no código.
   O /store/ do Solid também atualiza só as propriedades que mudam e se lê pela
   propriedade, sem chamada cite:solidjs2026g.
   [[textcite:bainomugisha2013][p. 52:11]] descrevem a mesma leitura escrita nas

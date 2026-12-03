@@ -269,13 +269,13 @@ No Solid, a tela também se monta em JSX \cite{solidjs2026f}, mas o componente
 não se reexecuta, e a alteração de um \emph{signal} atualiza só os trechos da tela
 que dependem dele \cites[][ p. 289:38]{lee2025}{solidjs2026}, a
 \gls{propagacao} granular.
-No código, a diferença se vê no derivado, que se escreve como uma função
-\cite{solidjs2026a}, e na leitura do estado, que se marca por uma chamada, como
-\texttt{contador()} \cite{solidjs2026b}.
-A chamada vem do \texttt{createSignal}, que devolve a leitura numa função
-\cite{solidjs2026b}; é nela que o Solid, num escopo de rastreamento, inscreve
-quem lê o \emph{signal} \cites{solidjs2026}{solidjs2026b}, mas a
-\gls{propagacao} granular não exige que ela se escreva no código.
+No código, a diferença se vê no derivado, que se escreve como uma função, e na
+leitura do estado, que se marca por uma chamada, como \texttt{contador()}
+\cite{solidjs2026}.
+A chamada vem do \texttt{createSignal}, que devolve a leitura numa função; é nela que
+o Solid, num escopo de rastreamento, inscreve quem lê o \emph{signal}
+\cite{solidjs2026}, mas a \gls{propagacao} granular não exige que ela se
+escreva no código.
 O \emph{store} do Solid também atualiza só as propriedades que mudam e se lê pela
 propriedade, sem chamada \cite{solidjs2026g}.
 \textcite[p. 52:11]{bainomugisha2013} descrevem a mesma leitura escrita nas

@@ -2130,24 +2130,33 @@ More is not better (or worse) than less, just different.
 
 @online{solidjs2026,
   peso = {central},
-  annotation = {Documentação oficial do Solid, alterada em 2026-04-28: os
-    signals mantêm a lista de quem os assina e os notificam; "React would
-    re-execute an entire component for a change in the single attribute".
-    Mecanismo da notação reativa fina na introdução.},
-  title = {Fine-Grained Reactivity},
+  annotation = {Documentação oficial do Solid 2.0, página Reactivity, que
+    junta o que no Solid 1.x eram Fine-grained reactivity, Signals e
+    Derived signals (até 2026-12-03, esta chave era a Fine-grained
+    reactivity do 1.x; as outras duas ficam em solidjs2026b e
+    solidjs2026a): "Solid does not re-run components"; o createSignal
+    devolve um getter e um setter; a leitura num escopo de rastreamento
+    inscreve o escopo; o derivado como função. Cópia em
+    acervo/solidjs2026-reactivity.solid2.mdx (2026-12-03), do
+    solidjs/solid-docs na ponta c32486fb do ramo v2-rebuild. A propagação
+    granular nos capítulos de programação e de análise.},
+  title = {Reactivity},
   author = {{SolidJS}},
   date = {2026},
   journaltitle = {Solid Docs},
-  url = {https://github.com/solidjs/solid-docs/blob/fef6139/src/routes/(1)advanced-concepts/(0)fine-grained-reactivity.mdx},
-  urldate = {2026-09-27},
+  version = {2.0},
+  url = {https://github.com/solidjs/solid-docs/blob/c32486f/src/routes/(2)concepts/(0)reactivity.mdx},
+  urldate = {2026-12-03},
   langid = {english}
 }
 
 @online{solidjs2026a,
-  peso = {apoio},
-  annotation = {Documentação oficial do Solid, alterada em 2026-04-28: "Derived
-    signals are functions that rely on one or more signals to produce a value."
-    Valor derivado como função, no passo do Solid, na seção 3.},
+  peso = {periferico},
+  annotation = {Documentação oficial do Solid 1.x, alterada em 2026-04-28:
+    "Derived signals are functions that rely on one or more signals to
+    produce a value." Até 2026-12-03, o valor derivado como função, no
+    passo do Solid, na seção 3; no Solid 2.0, o mesmo assunto está na
+    página Reactivity (solidjs2026), que o texto cita desde então.},
   title = {Derived Signals},
   author = {{SolidJS}},
   date = {2026},
@@ -2158,12 +2167,14 @@ More is not better (or worse) than less, just different.
 }
 
 @online{solidjs2026b,
-  peso = {apoio},
-  annotation = {Documentação oficial do Solid, Signals: o createSignal devolve
-    um getter e um setter, e "You call this function with no arguments to get
-    the current value of the signal". Cópia em
-    acervo/paginas-web/solidjs2026-signals.mdx (2026-10-29). A leitura do
-    estado marcada por chamada, no passo do Solid, na seção 3.},
+  peso = {periferico},
+  annotation = {Documentação oficial do Solid 1.x, Signals: o createSignal
+    devolve um getter e um setter, e "You call this function with no
+    arguments to get the current value of the signal". Cópia em
+    acervo/paginas-web/solidjs2026-signals.mdx (2026-10-29). Até
+    2026-12-03, a leitura do estado marcada por chamada, no passo do
+    Solid, na seção 3; no Solid 2.0, o mesmo assunto está na página
+    Reactivity (solidjs2026), que o texto cita desde então.},
   title = {Signals},
   author = {{SolidJS}},
   date = {2026},
