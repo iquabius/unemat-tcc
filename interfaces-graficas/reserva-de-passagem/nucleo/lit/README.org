@@ -20,8 +20,8 @@ registro.
   autor de 2026-11-16 que o ADR 0010 registra: os valores fixos vêm do
   domínio, numa tabela em objeto literal com =as const=, e a
   comparação com o tipo continua no componente. As duas pastas de
-  versão desta tecnologia tiveram a mesma mudança e apontam para esta
-  seção.
+  versão desta tecnologia tiveram a mesma mudança e apontavam para esta
+  seção; estão na tag v0.13, com os =.diff= delas.
 
 ** Receita
 
@@ -75,7 +75,8 @@ registro.
   desabilitado não conta", vai ao domínio, para se escrever num lugar
   só, e a comparação com o tipo e a junção dos erros do Reservar
   continuam no componente. As duas pastas de versão desta tecnologia
-  tiveram a mesma mudança e apontam para esta seção.
+  tiveram a mesma mudança e apontavam para esta seção; estão na tag
+  v0.13, com os =.diff= delas.
 
 ** Receita
 
