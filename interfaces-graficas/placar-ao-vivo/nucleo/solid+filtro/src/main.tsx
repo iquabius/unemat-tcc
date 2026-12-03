@@ -1,5 +1,12 @@
-import { createEffect, createSignal, For, onCleanup, Show } from "solid-js";
-import { render } from "solid-js/web";
+import {
+  createEffect,
+  createSignal,
+  flush,
+  For,
+  onCleanup,
+  Show,
+} from "solid-js";
+import { render } from "@solidjs/web";
 import {
   ESPERA_FILTRO_MS,
   JOGOS,
@@ -43,17 +50,17 @@ function PainelDePlacares() {
   let anterior!: HTMLButtonElement;
   let proximo!: HTMLButtonElement;
 
-  // O efeito roda de novo quando pausado se altera; o onCleanup fecha a
-  // conexão antes disso e quando o painel sai da tela.
-  createEffect(() => {
-    if (pausado()) return;
+  // O efeito roda de novo quando pausado se altera; a limpeza que ele
+  // devolve fecha a conexão antes disso e quando o painel sai da tela.
+  createEffect(pausado, (estaPausado) => {
+    if (estaPausado) return;
     const conexao = new EventSource(URL_DOS_PLACARES);
     conexao.addEventListener("message", (mensagem) => {
       const lote = lerLote(mensagem);
       setLotes(({ atual }) => ({ anterior: atual, atual: lote }));
       setChegada(Date.now());
     });
-    onCleanup(() => conexao.close());
+    return () => conexao.close();
   });
 
   // O relógio vive com o painel, e não com a conexão: fora do efeito, o
@@ -98,7 +105,9 @@ function PainelDePlacares() {
   }
 
   // O botão com o foco que fica desabilitado passa o foco ao outro, para
-  // quem usa o teclado não o perder na página.
+  // quem usa o teclado não o perder na página. Com dois resultados, o
+  // outro só se habilita com a seleção nova na tela, e o flush() a
+  // mostra antes do focus().
   function andar(passo: -1 | 1) {
     const [botao, outro] =
       passo < 0 ? [anterior, proximo] : [proximo, anterior];
@@ -106,6 +115,7 @@ function PainelDePlacares() {
     if (codigo === undefined) return;
     const tinhaFoco = document.activeElement === botao;
     setSelecionado(codigo);
+    flush();
     if (tinhaFoco && vizinhoVisivel(jogos(), codigo, passo) === undefined)
       outro.focus();
   }
@@ -147,7 +157,7 @@ function PainelDePlacares() {
               const placar = () => lotes().atual?.[jogo.codigo];
               return (
                 <tr
-                  classList={{ alerta: noPalpite(jogo, placar()) }}
+                  class={{ alerta: noPalpite(jogo, placar()) }}
                   tabindex="0"
                   aria-current={
                     jogo.codigo === selecionado() ? "true" : undefined

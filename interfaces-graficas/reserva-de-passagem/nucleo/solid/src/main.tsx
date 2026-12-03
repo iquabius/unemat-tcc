@@ -1,5 +1,5 @@
 import { createMemo, createSignal, onCleanup, Show } from "solid-js";
-import { render } from "solid-js/web";
+import { render } from "@solidjs/web";
 import {
   MENSAGENS,
   TIPOS_DE_VIAGEM,
@@ -74,7 +74,7 @@ function ReservaDePassagem() {
             name="ida"
             placeholder="DD/MM/AAAA"
             value={ida()}
-            aria-invalid={Boolean(erroIda())}
+            aria-invalid={erroIda() ? "true" : "false"}
             onInput={(e) => setIda(e.currentTarget.value)}
           />
         </label>
@@ -87,7 +87,7 @@ function ReservaDePassagem() {
             placeholder="DD/MM/AAAA"
             value={volta()}
             disabled={!idaEVolta()}
-            aria-invalid={Boolean(erroNaVolta())}
+            aria-invalid={erroNaVolta() ? "true" : "false"}
             onInput={(e) => setVolta(e.currentTarget.value)}
           />
         </label>

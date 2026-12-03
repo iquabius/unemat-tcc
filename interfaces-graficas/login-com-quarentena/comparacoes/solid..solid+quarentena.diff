@@ -1,5 +1,5 @@
 diff --git a/solid/package.json b/solid+quarentena/package.json
-index c4e6a0a..1013df1 100644
+index a701f59..af345f7 100644
 --- a/solid/package.json
 +++ b/solid+quarentena/package.json
 @@ -1,5 +1,5 @@
@@ -10,10 +10,10 @@ index c4e6a0a..1013df1 100644
    "type": "module",
    "description": "Login com Quarentena em Solid (propagação granular, com signals)",
 diff --git a/solid/src/main.tsx b/solid+quarentena/src/main.tsx
-index c719fdf..97bfffe 100644
+index f041069..d3b4114 100644
 --- a/solid/src/main.tsx
 +++ b/solid+quarentena/src/main.tsx
-@@ -3,18 +3,21 @@ import { render } from "solid-js/web";
+@@ -3,18 +3,21 @@ import { render } from "@solidjs/web";
  import {
    AVISO_DE_SAIDA,
    CanalDaSessao,
@@ -55,32 +55,30 @@ index c719fdf..97bfffe 100644
  
    // O relógio vive enquanto a situação for "conectado": qualquer outra
    // situação, inclusive uma tentativa nova, e a saída da página o param
-@@ -40,6 +53,24 @@ function PainelDeLogin() {
-     );
+@@ -38,6 +51,22 @@ function PainelDeLogin() {
+     });
    });
  
 +  // O relógio da quarentena vive enquanto a situação for "quarentena", como
 +  // o da sessão; no último tique, as falhas voltam a zero.
-+  createEffect(() => {
-+    if (situacao() !== "quarentena") return;
++  createEffect(situacao, (atual) => {
++    if (atual !== "quarentena") return;
 +    let faltam = DURACAO_DA_QUARENTENA;
-+    onCleanup(
-+      iniciarRelogio(() => {
-+        faltam -= 1;
-+        if (faltam > 0) {
-+          setRestantes(faltam);
-+          return;
-+        }
-+        falhas = 0;
-+        setSituacao("desconectado");
-+      }),
-+    );
++    return iniciarRelogio(() => {
++      faltam -= 1;
++      if (faltam > 0) {
++        setRestantes(faltam);
++        return;
++      }
++      falhas = 0;
++      setSituacao("desconectado");
++    });
 +  });
 +
    // Sem isto, a tentativa continua fora da página.
    onCleanup(() => controlador?.abort());
  
-@@ -58,10 +89,13 @@ function PainelDeLogin() {
+@@ -56,10 +85,13 @@ function PainelDeLogin() {
      const atual = new AbortController();
      controlador = atual;
      setSituacao("conectando");
@@ -98,7 +96,7 @@ index c719fdf..97bfffe 100644
    }
  
    return (
-@@ -100,13 +134,15 @@ function PainelDeLogin() {
+@@ -98,13 +130,15 @@ function PainelDeLogin() {
        <button
          type="button"
          class="entrar"

@@ -7,7 +7,7 @@ import {
   type Accessor,
   type Setter,
 } from "solid-js";
-import { render } from "solid-js/web";
+import { render } from "@solidjs/web";
 import {
   CELULAS,
   ERRO,
@@ -50,12 +50,12 @@ function OrcamentoDoMes() {
 
   const [selecionada, setSelecionada] = createSignal(CELULAS[0].nome);
   const formula = () => celulas.get(selecionada())!.formula();
-  const [rascunho, setRascunho] = createSignal(formula());
+  const [rascunho, setRascunho] = createSignal(CELULAS[0].inicial);
 
   // Mostrar a fórmula da célula descarta o rascunho.
   function selecionar(nome: string) {
     setSelecionada(nome);
-    setRascunho(formula());
+    setRascunho(celulas.get(nome)!.formula());
   }
 
   return (
@@ -90,7 +90,7 @@ function OrcamentoDoMes() {
                 <th>
                   <button
                     type="button"
-                    aria-pressed={nome === selecionada()}
+                    aria-pressed={nome === selecionada() ? "true" : "false"}
                     onClick={() => selecionar(nome)}
                   >
                     {nome}

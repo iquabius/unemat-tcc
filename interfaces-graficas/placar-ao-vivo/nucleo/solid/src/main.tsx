@@ -1,5 +1,5 @@
 import { createEffect, createSignal, For, onCleanup, Show } from "solid-js";
-import { render } from "solid-js/web";
+import { render } from "@solidjs/web";
 import {
   JOGOS,
   MENSAGENS,
@@ -32,17 +32,17 @@ function PainelDePlacares() {
   let anterior!: HTMLButtonElement;
   let proximo!: HTMLButtonElement;
 
-  // O efeito roda de novo quando pausado se altera; o onCleanup fecha a
-  // conexão antes disso e quando o painel sai da tela.
-  createEffect(() => {
-    if (pausado()) return;
+  // O efeito roda de novo quando pausado se altera; a limpeza que ele
+  // devolve fecha a conexão antes disso e quando o painel sai da tela.
+  createEffect(pausado, (estaPausado) => {
+    if (estaPausado) return;
     const conexao = new EventSource(URL_DOS_PLACARES);
     conexao.addEventListener("message", (mensagem) => {
       const lote = lerLote(mensagem);
       setLotes(({ atual }) => ({ anterior: atual, atual: lote }));
       setChegada(Date.now());
     });
-    onCleanup(() => conexao.close());
+    return () => conexao.close();
   });
 
   // O relógio vive com o painel, e não com a conexão: fora do efeito, o
@@ -96,7 +96,7 @@ function PainelDePlacares() {
               const placar = () => lotes().atual?.[jogo.codigo];
               return (
                 <tr
-                  classList={{ alerta: noPalpite(jogo, placar()) }}
+                  class={{ alerta: noPalpite(jogo, placar()) }}
                   tabindex="0"
                   aria-current={
                     jogo.codigo === selecionado() ? "true" : undefined

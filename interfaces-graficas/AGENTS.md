@@ -700,12 +700,20 @@ as pastas da coluna `web-component-effect` vão precisar deles.
   *signals*, e a orquestração dele é a daquele passo, como era o
   `createResource` da Busca, que o React não tem, até ela sair em
   09/11/2026; a diferença de orquestração que o passo trouxer se declara
-  (ADR 0013). O contrato vale também aqui (ADR 0048): o
-  `createResource`, que a documentação do Solid recomenda para buscar
-  dados, fica onde houver e se declara; na Planilha, as fórmulas e os
-  memos ficam em `Map`, como os mapas do React, e os dependentes ficam
-  com os memos, que o Solid mantém, e se declaram (o `contrato.md` de
-  cada interface).
+  (ADR 0013). O contrato vale também aqui (ADR 0048): na Planilha, as
+  fórmulas e os memos ficam em `Map`, como os mapas do React, e os
+  dependentes ficam com os memos, que o Solid mantém, e se declaram (o
+  `contrato.md` de cada interface). Desde 03/12/2026, o Solid é o
+  `solid-js` 2, com a forma que a documentação dele recomenda: o
+  `createEffect` em duas funções, a que lê os *signals* e a que age e
+  devolve a limpeza; a classe condicional no `class` com objeto, sem o
+  `classList`; e o `aria-*` de valor booleano com `"true"` e
+  `"false"`, porque o `false` tira o atributo. A escrita num *signal* só aparece
+  na leitura depois da microtarefa ou do `flush()`, e o tratador que
+  lê o valor que acabou de escrever o passa por variável; o que precisa
+  da tela já com a escrita, como o `focus()` num botão que ela
+  habilita, chama o `flush()` antes
+  (`docs/achados-das-implementacoes.md`, entrada de 03/12/2026).
 
 ## Rodada da refatoração e entorno do núcleo: uma pasta por versão
 

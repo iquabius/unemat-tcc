@@ -149,3 +149,15 @@ admite as duas formas ("num =createMemo= ou numa função")
 
 - O mesmo do registro do Solid sobre o nome lembrado: a falta da
   guarda de =tentar()=.
+
+* Mudança: o Solid no =solid-js= 2
+
+  O =solid-js= passou de 1.9.15 a 2.0.4, com o =@solidjs/web= e o
+  =@solidjs/vite-plugin=, em todas as pastas do Solid (decisão do autor
+  de 03/12/2026). O registro completo, com as fontes, está em
+  =docs/achados-das-implementacoes.md=, entrada de 03/12/2026, e a
+  receita, na seção de mesmo nome de =../solid/README.org=. Aqui:
+  - os dois =createEffect= dos relógios em duas funções, com a limpeza devolvida;
+  - o =aria-checked= com ="true"= e ="false"=.
+  Conformidade desta pasta: 41 de 41, no build de produção e no de
+  desenvolvimento, e as capturas ficaram iguais às versionadas.

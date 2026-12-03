@@ -95,8 +95,9 @@ n() * 2`) nunca atualiza (`docs/paradigma-modelo-e-notacao.md`,
 seção "As tecnologias por modelo de programação"); as expressões do JSX
 que leem *signals* se atualizam sozinhas, e as *props* não se
 desestruturam direto, para não perder a leitura (o `splitProps` as
-separa sem perdê-la); a limpeza no `onCleanup`; o
-JSX num dialeto um pouco diferente (`class`, `<Show>`, `<For>`). O
+separa sem perdê-la; no `solid-js` 2, o `omit`); o efeito em duas funções,
+a que lê os *signals* e a que age e devolve a limpeza, e a limpeza ao
+sair da tela no `onCleanup` (`solid-js` 2, desde 03/12/2026); o JSX num dialeto um pouco diferente (`class`, `<Show>`, `<For>`). O
 código veio da cadeia de pares (até 30/10/2026), e a orquestração da
 Busca (`createResource`), que saiu do conjunto em 09/11/2026 e do
 código em 10/11/2026, diferia da do React.

@@ -347,3 +347,39 @@ registro dela está em =../web-component/README.org=.
 
    Com =ROTULOS.pausar= nos dois ramos do ternário: só o cenário "6
    pausar fecha a conexão", 37 de 38.
+
+* Mudança: o Solid no =solid-js= 2
+
+  O =solid-js= passou de 1.9.15 a 2.0.4, com o =@solidjs/web= e o
+  =@solidjs/vite-plugin=, em todas as pastas do Solid (decisão do autor
+  de 03/12/2026). O registro completo, com as fontes, está em
+  =docs/achados-das-implementacoes.md=, entrada de 03/12/2026. Aqui:
+  - o =createEffect= da conexão em duas funções, com a limpeza devolvida;
+  - o =classList= da linha no =class= com objeto.
+  Conformidade desta pasta: 38 de 38, no build de produção e no de
+  desenvolvimento, e as capturas ficaram iguais às versionadas.
+
+** Receita, escrita antes da primeira pasta
+
+   Igual em todas as pastas do Solid e na entrada de 03/12/2026 de
+   =docs/achados-das-implementacoes.md=:
+   - Objetivo: cada pasta do Solid compila e roda no =solid-js= 2.0.4,
+     na forma que a documentação do =solid-js= 2 recomenda, com o mesmo
+     comportamento, o mesmo contrato e as mesmas capturas.
+   - Cenários que a conferem: todos os das sete pastas, pelo =npm run
+     conformidade=, e, nas partes que o =solid-js= 2 obriga a reescrever, os
+     da limpeza ao sair da tela ("14 sair na tentativa cancela a
+     requisição" e "13 sair na sessão fecha o relógio e o canal", no
+     Login; "2 sair fecha a conexão e para o relógio", no Placar ao Vivo;
+     "9 sair durante o envio cancela a requisição", na Reserva de
+     Passagem), os do Exibir ("15 Exibir mostra a senha" e "15 Exibir de
+     novo oculta a senha") e os da barra de fórmula da Planilha ("2
+     selecionar mostra a fórmula na barra" e "14 trocar de célula
+     descarta o rascunho").
+   - Passos, na ordem: as dependências e o plugin do Vite em cada
+     =package.json= e =vite.config.ts=, e o =npm install=; o =render= do
+     =@solidjs/web=; o =createEffect= em duas funções; a classe e o
+     =aria-*=; o teste de cada pasta no build de produção e no de
+     desenvolvimento; as capturas e os =.diff= das comparações; a
+     limpeza que vive com a tela no =onSettled=, num passo à parte,
+     depois da decisão do autor.

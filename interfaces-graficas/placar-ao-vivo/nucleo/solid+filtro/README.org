@@ -166,3 +166,19 @@ antes do commit.
   =../web-component+reconexao+bolao+frequencia+filtro/README.org=, na tag v0.13,
   seção "Mudança: a mensagem sem resultado sai do domínio". Conformidade
   desta pasta: 45 de 45, e as capturas ficaram iguais às versionadas.
+
+* Mudança: o Solid no =solid-js= 2
+
+  O =solid-js= passou de 1.9.15 a 2.0.4, com o =@solidjs/web= e o
+  =@solidjs/vite-plugin=, em todas as pastas do Solid (decisão do autor
+  de 03/12/2026). O registro completo, com as fontes, está em
+  =docs/achados-das-implementacoes.md=, entrada de 03/12/2026, e a
+  receita, na seção de mesmo nome de =../solid/README.org=. Aqui:
+  - o =createEffect= da conexão em duas funções, com a limpeza devolvida;
+  - o =classList= da linha no =class= com objeto;
+  - o =flush()= depois do =setSelecionado(codigo)= no =andar=, para o
+    =focus()= achar o outro botão já habilitado com dois resultados
+    (o cenário e a receita estão na seção "Mudança: o foco entre dois
+    resultados" de =../react+filtro/README.org=).
+  Conformidade desta pasta: 46 de 46, no build de produção e no de
+  desenvolvimento, e as capturas ficaram iguais às versionadas.

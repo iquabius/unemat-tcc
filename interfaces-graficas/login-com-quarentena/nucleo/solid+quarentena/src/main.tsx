@@ -1,5 +1,5 @@
 import { createEffect, createSignal, onCleanup, Show } from "solid-js";
-import { render } from "solid-js/web";
+import { render } from "@solidjs/web";
 import {
   AVISO_DE_SAIDA,
   CanalDaSessao,
@@ -39,36 +39,32 @@ function PainelDeLogin() {
 
   // O relógio vive enquanto a situação for "conectado": qualquer outra
   // situação, inclusive uma tentativa nova, e a saída da página o param
-  // pela limpeza.
-  createEffect(() => {
-    if (situacao() !== "conectado") return;
+  // pela limpeza que o efeito devolve.
+  createEffect(situacao, (atual) => {
+    if (atual !== "conectado") return;
     setSegundos(0);
     let decorridos = 0;
-    onCleanup(
-      iniciarRelogio(() => {
-        decorridos += 1;
-        if (decorridos >= DURACAO_DA_SESSAO) setSituacao("desconectado");
-        else setSegundos(decorridos);
-      }),
-    );
+    return iniciarRelogio(() => {
+      decorridos += 1;
+      if (decorridos >= DURACAO_DA_SESSAO) setSituacao("desconectado");
+      else setSegundos(decorridos);
+    });
   });
 
   // O relógio da quarentena vive enquanto a situação for "quarentena", como
   // o da sessão; no último tique, as falhas voltam a zero.
-  createEffect(() => {
-    if (situacao() !== "quarentena") return;
+  createEffect(situacao, (atual) => {
+    if (atual !== "quarentena") return;
     let faltam = DURACAO_DA_QUARENTENA;
-    onCleanup(
-      iniciarRelogio(() => {
-        faltam -= 1;
-        if (faltam > 0) {
-          setRestantes(faltam);
-          return;
-        }
-        falhas = 0;
-        setSituacao("desconectado");
-      }),
-    );
+    return iniciarRelogio(() => {
+      faltam -= 1;
+      if (faltam > 0) {
+        setRestantes(faltam);
+        return;
+      }
+      falhas = 0;
+      setSituacao("desconectado");
+    });
   });
 
   // Sem isto, a tentativa continua fora da página.
@@ -124,7 +120,7 @@ function PainelDeLogin() {
           type="button"
           class="exibir"
           role="switch"
-          aria-checked={senhaVisivel()}
+          aria-checked={senhaVisivel() ? "true" : "false"}
           aria-label="Exibir senha"
           onClick={() => setSenhaVisivel(!senhaVisivel())}
         >

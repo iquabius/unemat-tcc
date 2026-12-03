@@ -47,11 +47,12 @@ Tratar como literatura cinzenta no texto:
 - ***benchmark***: os números vêm de um único mantenedor.
 
 Versões no `package-lock.json` de `interfaces-graficas/`: React 19.3.0,
-Solid 1.9.15, o `solid-js` que o Web Component com *signals* também usa,
+Solid 1.9.15, o `solid-js` que o Web Component com *signals* também usava,
 e Lit 3.3.3 (26/10/2026). O Lit e o Angular 22.2.0 com RxJS 7.8.2
 saíram dos *workspaces* em 19/10/2026, quando ficaram fora da análise, e
 o Lit voltou, na mesma versão, com a volta dele à análise, em 25/10/2026
-(ADR 0013).
+(ADR 0013). Desde 03/12/2026, o Solid é o `solid-js` 2.0.4
+(`docs/achados-das-implementacoes.md`, entrada dessa data).
 Navegador dos testes e da nota de rodapé "motor" de `texto/modelos.org`:
 Chrome Headless Shell 153.0.8010.12, o que o Playwright 1.63.0 de
 `interfaces-graficas/` instala, com o V8 15.3.76.4, no Linux x86-64.
@@ -346,14 +347,17 @@ para ela entrar, estão em `docs/plataformas/alternativas.md` (desde
     componente (decisão do autor em 23/10/2026, ADR 0013); a análise
     separa as duas pelo sinal escrito. O par com o Solid difere também
     no modelo de componente (a classe com o `connectedCallback` e o
-    `disconnectedCallback` contra a função com o `onCleanup`). Desde
+    `disconnectedCallback` contra a função com o `onCleanup`, na 1.9). Desde
     31/10/2026, o Web Component com *signals* fica fora da análise e do
     entorno (ADR 0042), com o código em `fora/` até sair do
-    repositório, por decisão do autor de 10/11/2026. O `solid-js` fica na
-    1.9, porque a 2.0 muda o `createEffect`, e no Node, sem a condição
-    `browser`, resolve para o *build* do servidor, em que os efeitos não
-    rodam e nada avisa. Fontes: ADRs 0013, 0021, 0037 e 0042;
-    busca de código do GitHub (17/10/2026). Evidência: número; fato.
+    repositório, por decisão do autor de 10/11/2026. O `solid-js` ficou
+    na 1.9 até 03/12/2026, porque a 2.0 muda o `createEffect`, e no
+    Node, sem a condição `browser`, resolve para o *build* do servidor,
+    em que a função que age do efeito não roda e nada avisa; com o Web Component com
+    *signals* fora, o autor passou o Solid à 2.0 em 03/12/2026
+    (`docs/achados-das-implementacoes.md`, entrada dessa data).
+    Fontes: ADRs 0013, 0021, 0037 e 0042; busca de código do GitHub
+    (17/10/2026). Evidência: número; fato.
 - **React como a declarativa por re-renderização**
   - *pró*: A mais usada em todas as medidas (44,7% SO; 85% State of JS;
     204 M downloads por semana); modelo *pull* declarado na própria
@@ -377,7 +381,8 @@ para ela entrar, estão em `docs/plataformas/alternativas.md` (desde
     2026. Evidência: fato; número.
   - *contra*: Uso pequeno (10% State of JS; 0,03% escrito à mão no SO
     2025; 6,2 M downloads contra 204 M); 2.0 em *release candidate*
-    durante a escrita (rc.9 em 18/09/2026), com 1.9.15 fixado; a
+    durante a escrita (rc.9 em 18/09/2026), com 1.9.15 fixado, e
+    estável desde 17/11/2026, com 2.0.4 fixado em 03/12/2026; a
     literatura explicativa dos *signals* é sobretudo do autor do Solid.
     Fontes: State of JS; SO; npm; Carniato. Evidência: número; parte
     interessada.
@@ -837,7 +842,9 @@ cada ecossistema (ADR 0041).
   CSS-in-JS, Tailwind e UnoCSS); desaconselha o estilo inline em
   produção, por reuso e manutenção, e o indica para variáveis CSS em
   tempo de execução; prefere `classList` para várias classes
-  condicionais. O `style` usa os nomes do CSS com hífen e aceita
+  condicionais, que a versão 2 tirou: desde 03/12/2026, no `solid-js`
+  2.0.4, a classe condicional vai no `class` com objeto
+  (`docs/achados-das-implementacoes.md`, entrada dessa data). O `style` usa os nomes do CSS com hífen e aceita
   `--var`, e o `className` saiu na 1.4 em favor de `class`.
 - **Web Component** (MDN, *Using shadow DOM*, 08/09/2026, e *::part()*;
   web.dev, 2017 e 2019): dentro do *shadow DOM*, um `<style>` no

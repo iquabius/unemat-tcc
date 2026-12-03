@@ -366,3 +366,142 @@ uma DC, porque os dois atributos são do HTML, e não da notação:
 
 O texto que citar a diferença a declara como escolha da especificação,
 e não da notação.
+
+## 03/12/2026, o Solid no `solid-js` 2 (a partir do commit "Passa o Solid ao solid-js 2")
+
+As sete pastas do Solid passaram do `solid-js` 1.9.15 ao 2.0.4, com o
+`@solidjs/web` 2.0.4 e o `@solidjs/vite-plugin` 3.0.1, que substitui o
+`vite-plugin-solid` (decisão do autor de 03/12/2026). O `solid-js` 2 saiu
+em 17/11/2026 (`npm view solid-js time`, lido em 03/12/2026). As
+capturas ficaram as mesmas, e o teste de conformidade passa no build
+de produção e no de desenvolvimento (`NODE_ENV=development npm run
+conformidade -- <interface>/<pasta>`), que liga as guardas do
+`solid-js` 2. O comportamento muda com os eventos que um script
+despacha na mesma tarefa (abaixo).
+
+### Receita, escrita antes da primeira pasta
+
+- **Objetivo:** cada pasta do Solid compila e roda no `solid-js` 2.0.4,
+  na forma que a documentação do `solid-js` 2 recomenda, com o mesmo
+  comportamento, o mesmo contrato e as mesmas capturas.
+- **Cenários que a conferem:** todos os das sete pastas, pelo `npm run
+  conformidade`, e, nas partes que o `solid-js` 2 obriga a reescrever, os
+  da limpeza ao sair da tela ("14 sair na tentativa cancela a
+  requisição" e "13 sair na sessão fecha o relógio e o canal", no
+  Login; "2 sair fecha a conexão e para o relógio", no Placar ao Vivo;
+  "9 sair durante o envio cancela a requisição", na Reserva de
+  Passagem), os do Exibir ("15 Exibir mostra a senha" e "15 Exibir de
+  novo oculta a senha") e os da barra de fórmula da Planilha ("2
+  selecionar mostra a fórmula na barra" e "14 trocar de célula
+  descarta o rascunho").
+- **Passos, na ordem:** as dependências e o plugin do Vite em cada
+  `package.json` e `vite.config.ts`, e o `npm install`; o `render` do
+  `@solidjs/web`; o `createEffect` em duas funções; a classe e o
+  `aria-*`; o teste de cada pasta no build de produção e no de
+  desenvolvimento; as capturas e os `.diff` das comparações; a
+  limpeza que vive com a tela no `onSettled`, num passo à parte,
+  depois da decisão do autor.
+
+### Fontes
+
+- docs.solidjs.com, *From Solid 1.x*
+  (<https://docs.solidjs.com/migration/from-solid-1>, lida em
+  03/12/2026). O rodapé diz "Released under the MIT License", com o
+  link ao `LICENSE` do repositório da biblioteca (`solidjs/solid`);
+  em 10/11/2026, o rodapé não dizia licença, e o repositório da
+  documentação (`solidjs/solid-docs`) não tinha arquivo de licença
+  (seção "Fontes" da mudança da seleção do jogo em
+  `interfaces-graficas/placar-ao-vivo/nucleo/solid/README.org`).
+  Valida a leitura que só muda depois da microtarefa.
+- O `CHEATSHEET.md` do pacote `solid-js` 2.0.4, no `node_modules` das
+  pastas do Solid (lido em 03/12/2026), sob a licença MIT do pacote
+  (campo `license` do `package.json`). Valida o efeito em duas
+  funções (`:99`), o `flush()` (`:85` e `:164`) e a função
+  atualizadora (`:69`).
+- react.dev, *useState*, seção "Updating state based on the previous
+  state" (<https://react.dev/reference/react/useState>, lida em
+  03/12/2026), e *flushSync*
+  (<https://react.dev/reference/react-dom/flushSync>, lida em
+  03/12/2026), sob
+  a CC BY 4.0 (registrada na seção "Fontes" da mudança da seleção do
+  jogo em `interfaces-graficas/placar-ao-vivo/nucleo/react/README.org`).
+  Validam a leitura do estado pelo tratador entre dois cliques e o
+  `flushSync`.
+
+### O que mudou na notação, que a análise lê
+
+- **O efeito em duas funções** (nível de abstração, dependências
+  ocultas): o `createEffect` de uma função só saiu ("Two-arg form is
+  the only form", `CHEATSHEET.md`). A primeira função lê os *signals*,
+  e a segunda age e devolve a limpeza:
+  `createEffect(situacao, (atual) => { ... return iniciarRelogio(...); })`,
+  no lugar do `onCleanup` dentro do efeito. A dependência fica na
+  primeira função, separada da que age, como no vetor do `useEffect`
+  do React.
+- **A escrita aparece na leitura só depois da microtarefa ou do
+  `flush()`** (propensão a erros, dependências ocultas): "A read
+  immediately after a setter returns the last committed value" (guia
+  de migração; `CHEATSHEET.md:85`). O `selecionar`
+  da Planilha escrevia a seleção e relia a fórmula pela função
+  `formula`, que lê a seleção pelo *signal*, e mostrava a da célula
+  anterior; dois cenários do
+  teste o pegaram (2 e 14). A correção lê a fórmula pelo nome recebido,
+  como o React e o Lit já faziam.
+- **Dois cliques que um script despacha na mesma tarefa somam um**
+  (propensão a erros): pelo
+  mesmo motivo, o tratador que lê o *signal* para escrever o valor
+  seguinte (`setContador(contador() + 1)`, `setSenhaVisivel(!senhaVisivel())`,
+  `setPausado(!pausado())`) perde um de dois cliques que um script
+  despacha na mesma tarefa (`botao.click(); botao.click()`), sem o
+  `flush()` entre eles. Medido no Contador em 03/12/2026 (no Exibir e
+  no Pausar, pelo mesmo mecanismo, sem medida), num script do Playwright fora do git: o Solid
+  2 e o React (`setContador(contador + 1)`) ficam em 1, e o Lit e o Web
+  Component, em 2; o duplo clique real, pelo Playwright, soma 2 em
+  todos. O react.dev diz que "React always makes sure that for
+  intentional user actions, like clicks, the `age` state variable
+  would be updated before the next click", e que a função atualizadora
+  serve "if you do multiple updates within the same event"; o
+  `CHEATSHEET.md` mostra `setCount(c => c + 1); // updater form` (`:69`). O
+  código fica com a leitura do *signal*, como o React (decisão do autor
+  de 03/12/2026), e o Solid 2 passa a ter, nisso, o comportamento do
+  React. A decisão vale, sem medida, para os outros tratadores que leem
+  um *signal* escrito por outro evento da mesma tarefa: o Enter da
+  Planilha logo depois de selecionar outra célula, o `tentar()` do
+  Login logo depois da digitação e duas setas do `andar` do Placar ao
+  Vivo sem filtro (decisão do autor de 03/12/2026).
+- **O foco depois da escrita pede o `flush()`** (dependências ocultas,
+  propensão a erros): o `andar` do Placar ao Vivo com filtro escreve a
+  seleção e passa o foco ao outro botão, que só se habilita quando a
+  tela mostra a seleção nova. Com dois resultados (o filtro "C"), o
+  outro botão ainda estava desabilitado no `focus()`, e o foco se
+  perdia no Solid 2 e no React com filtro, e não no Solid 1.9 nem no
+  Web Component (medido em 03/12/2026, num script do Playwright fora
+  do git). O cenário "o anterior que fica desabilitado passa o foco ao
+  próximo entre dois resultados" do filtro o confere, e o conserto
+  mostra a seleção antes do `focus()`: `flush()` no Solid
+  (`CHEATSHEET.md:164`) e `flushSync(() => setSelecionado(codigo))` no
+  React, que o react.dev dá para "integrating with third-party code
+  like browser APIs" (decisão do autor de 03/12/2026). Só as pastas
+  com filtro chegam a dois resultados.
+- **A leitura no corpo do componente avisa** (`STRICT_READ_UNTRACKED`,
+  só no build de desenvolvimento): o rascunho da Planilha começava com
+  `createSignal(formula())`, e agora começa com o valor inicial da
+  primeira célula, como o React.
+- **O `false` num `aria-*` tira o atributo**: nos tipos do
+  `@solidjs/web` 2.0.4, o `aria-checked` aceita `"true"`, `"false"`,
+  `"mixed"`, `false` ou `undefined`, e os dois últimos o removem
+  (`types/jsx.d.ts:301`, `:305` e `:360`), enquanto o Solid 1 escrevia
+  `aria-checked="false"`.
+  O código passou a `senhaVisivel() ? "true" : "false"`, como o Lit da
+  Reserva; o React segue com o booleano.
+- **Sem `classList`**: a classe condicional vai no `class` com objeto,
+  `class={{ alerta: noPalpite(jogo, placar()) }}`.
+
+### O que o teste pegou
+
+Os cenários 2 e 14 da Planilha, acima. Os defeitos de propósito, na
+mesma sessão: sem a limpeza do `abort()` no Login, "14 sair na
+tentativa cancela a requisição" falha; sem o `close()` da conexão no
+Placar ao Vivo, "2 sair fecha a conexão e para o relógio" e "3 voltar
+começa aguardando" falham. O do foco está no `README.org` das
+pastas com filtro.

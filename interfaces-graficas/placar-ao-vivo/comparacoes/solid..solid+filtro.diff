@@ -1,5 +1,5 @@
 diff --git a/solid/package.json b/solid+filtro/package.json
-index 3fc4223..6bd4454 100644
+index 4a95c6d..3d19b07 100644
 --- a/solid/package.json
 +++ b/solid+filtro/package.json
 @@ -1,5 +1,5 @@
@@ -10,18 +10,26 @@ index 3fc4223..6bd4454 100644
    "type": "module",
    "description": "Placar ao Vivo em Solid (propagação granular, com signals)",
 diff --git a/solid/src/main.tsx b/solid+filtro/src/main.tsx
-index 754f9d2..557c557 100644
+index 1968265..b2c22b2 100644
 --- a/solid/src/main.tsx
 +++ b/solid+filtro/src/main.tsx
-@@ -1,6 +1,7 @@
- import { createEffect, createSignal, For, onCleanup, Show } from "solid-js";
- import { render } from "solid-js/web";
+@@ -1,6 +1,14 @@
+-import { createEffect, createSignal, For, onCleanup, Show } from "solid-js";
++import {
++  createEffect,
++  createSignal,
++  flush,
++  For,
++  onCleanup,
++  Show,
++} from "solid-js";
+ import { render } from "@solidjs/web";
  import {
 +  ESPERA_FILTRO_MS,
    JOGOS,
    MENSAGENS,
    ROTULOS,
-@@ -12,7 +13,10 @@ import {
+@@ -12,7 +20,10 @@ import {
    formatarTempo,
    golsNovos,
    noPalpite,
@@ -33,7 +41,7 @@ index 754f9d2..557c557 100644
    type Lote,
  } from "../../../dominio";
  import { hospedar } from "../../../../pagina";
-@@ -28,6 +32,13 @@ function PainelDePlacares() {
+@@ -28,6 +39,13 @@ function PainelDePlacares() {
    // O código do jogo selecionado, nenhum na abertura: a seleção fica presa
    // ao jogo, e não à posição da linha.
    const [selecionado, setSelecionado] = createSignal<string>();
@@ -47,7 +55,7 @@ index 754f9d2..557c557 100644
    // Os botões que o tratador do outro chama, para passar o foco.
    let anterior!: HTMLButtonElement;
    let proximo!: HTMLButtonElement;
-@@ -49,6 +60,13 @@ function PainelDePlacares() {
+@@ -49,6 +67,13 @@ function PainelDePlacares() {
    // onCleanup o para só quando o painel sai da tela.
    onCleanup(iniciarRelogio(() => setAgora(Date.now())));
  
@@ -61,7 +69,7 @@ index 754f9d2..557c557 100644
    // O Enter e o Espaço com o foco na linha a selecionam como o clique; o
    // preventDefault() impede o Espaço de rolar a página.
    function teclarNaLinha(evento: KeyboardEvent, codigo: string) {
-@@ -57,16 +75,39 @@ function PainelDePlacares() {
+@@ -57,16 +82,42 @@ function PainelDePlacares() {
      setSelecionado(codigo);
    }
  
@@ -88,7 +96,10 @@ index 754f9d2..557c557 100644
 +  }
 +
    // O botão com o foco que fica desabilitado passa o foco ao outro, para
-   // quem usa o teclado não o perder na página.
+-  // quem usa o teclado não o perder na página.
++  // quem usa o teclado não o perder na página. Com dois resultados, o
++  // outro só se habilita com a seleção nova na tela, e o flush() a
++  // mostra antes do focus().
    function andar(passo: -1 | 1) {
      const [botao, outro] =
        passo < 0 ? [anterior, proximo] : [proximo, anterior];
@@ -98,12 +109,13 @@ index 754f9d2..557c557 100644
      const tinhaFoco = document.activeElement === botao;
      setSelecionado(codigo);
 -    if (tinhaFoco && vizinho(codigo, passo) === undefined) outro.focus();
++    flush();
 +    if (tinhaFoco && vizinhoVisivel(jogos(), codigo, passo) === undefined)
 +      outro.focus();
    }
  
    const situacao = () =>
-@@ -80,6 +121,16 @@ function PainelDePlacares() {
+@@ -80,6 +131,16 @@ function PainelDePlacares() {
          {situacao()}
        </p>
        <p class="atualizacao">{formatarAtualizacao(chegada(), agora())}</p>
@@ -120,7 +132,7 @@ index 754f9d2..557c557 100644
        <table>
          <thead>
            <tr>
-@@ -91,7 +142,7 @@ function PainelDePlacares() {
+@@ -91,7 +152,7 @@ function PainelDePlacares() {
            </tr>
          </thead>
          <tbody>
@@ -129,7 +141,7 @@ index 754f9d2..557c557 100644
              {(jogo) => {
                const placar = () => lotes().atual?.[jogo.codigo];
                return (
-@@ -122,7 +173,7 @@ function PainelDePlacares() {
+@@ -122,7 +183,7 @@ function PainelDePlacares() {
            type="button"
            class="anterior"
            ref={anterior}
@@ -138,7 +150,7 @@ index 754f9d2..557c557 100644
            onClick={() => andar(-1)}
          >
            <span aria-hidden="true">↑</span> Anterior
-@@ -131,7 +182,7 @@ function PainelDePlacares() {
+@@ -131,7 +192,7 @@ function PainelDePlacares() {
            type="button"
            class="proximo"
            ref={proximo}

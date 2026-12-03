@@ -74,9 +74,10 @@ quando houver.
 
 ## Solid
 
-- Versão em 10/11/2026: 1.9.15 (`solid-js`). Confira se
-  docs.solidjs.com ainda documenta a versão 1 antes de citar: se o site
-  passar à 2, a página da 1 é a que vale.
+- Versão em 03/12/2026: 2.0.4 (`solid-js`), com o `@solidjs/web`.
+  docs.solidjs.com documenta a 2; o guia de migração é
+  `/migration/from-solid-1`, e o `CHEATSHEET.md` que vem no pacote
+  resume a forma recomendada.
 - Nível 1: docs.solidjs.com, os conceitos (sinais, derivados, efeitos)
   e a referência da API.
 - Nível 2: os exemplos de solidjs.com e o repositório `solidjs/solid`;
