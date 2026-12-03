@@ -15,7 +15,13 @@ import path from "node:path";
 export const IMPLEMENTACOES = import.meta.dirname;
 // As tecnologias, na ordem em que os scripts as percorrem: as do núcleo e as
 // do entorno.
-export const TECNOLOGIAS = ["web-component", "react", "lit", "solid"];
+export const TECNOLOGIAS = [
+  "web-component",
+  "react",
+  "lit",
+  "solid",
+  "react-reducer",
+];
 // As pastas da interface com uma subpasta por tecnologia: o núcleo e o
 // entorno do núcleo.
 const GRUPOS = ["nucleo", "entorno"];

@@ -1,3 +1,4 @@
 web-component..web-component+quarentena
 react..react+quarentena
 solid..solid+quarentena
+react..react-reducer

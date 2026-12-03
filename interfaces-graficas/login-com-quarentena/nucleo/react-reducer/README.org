@@ -1,0 +1,124 @@
+#+TITLE: Login com Quarentena, React com useReducer: registro do passo
+
+Registro do passo que criou esta pasta, do React ao React com
+=useReducer= (ADR 0029): a orquestração, de atribuição a mensagem, sem
+mudar o comportamento, pela regra de =interfaces-graficas/AGENTS.md=,
+seção "Receita, fontes e registro de cada mudança". A pasta partiu de
+uma cópia de =../react/=, cujo registro está em
+[[file:../react/README.org][../react/README.org]]. A saída do =git diff=
+do passo está em =../../comparacoes/react..react-reducer.diff=.
+
+* Ambiente
+
+O agente é o Claude Opus 5.5, no Claude Code, na worktree do ramo
+=claude/codigo-segunda-rodada-02efce=, em 2026-12-03. Node 24.21.0,
+TypeScript 6.0.3, React 19.3.0, Playwright 1.63.0. Sem servidor de
+linguagem: os erros de tipo vêm do =tsc -p .= do =npm run build=, que o
+=npm run conformidade= roda antes dos cenários.
+
+* Receita, escrita antes do passo
+
+** Objetivo
+
+O estado da tela (o nome, a senha, a senha visível, a situação e os
+segundos, os cinco do contrato) passa dos =useState= a um =useReducer=:
+os tratadores, a resposta da tentativa, o tique do relógio e o aviso de
+outra aba despacham uma ação, e um /reducer/ puro devolve o estado
+novo. A coordenação (a tentativa no =AbortController=, o relógio no
+efeito, o canal) fica onde estava, porque o /reducer/ não pode ter
+efeitos. A tela e o comportamento não mudam.
+
+** Cenários que a conferem
+
+Todos os 36 da base (=cenarios/base.ts=), em especial "8 sessão nova
+começa em 0 s", "11 expira aos 10 s", "15 Entrar oculta a senha" e "17
+Sair noutra aba encerra a sessão desta", que passam pelas ações que
+mudam mais de uma chave ou dependem do estado anterior.
+
+** Passos, na ordem da receita de react.dev
+
+1. Dar à pasta copiada um nome próprio no =package.json= e pôr a
+   coluna =react-reducer= no =TECNOLOGIAS= do =implementacoes-web.mts=.
+2. Trocar cada =set...= por um =despachar= com uma ação que diz o que
+   aconteceu.
+3. Escrever o /reducer/ com um =switch= sobre as ações, que devolve
+   sempre o estado inteiro.
+4. Trocar os cinco =useState= por um =useReducer(reducer, INICIAL)= e
+   ler as chaves do estado.
+
+* Desvio da receita
+
+- Os passos 2 a 4 entraram numa edição só, a reescrita do
+  =src/main.tsx=: com os =set...= trocados e sem o /reducer/, o =tsc=
+  não constrói, e o teste não roda entre eles.
+- A ação leva o campo =tipo=, e não =type=, como no protótipo da
+  tcc-uhhg e no resto dos nomes do código, em português.
+
+* O que li antes de editar
+
+- =src/main.tsx= e =README.org= da origem, =../react/=.
+- react.dev, /Extracting State Logic into a Reducer/ (abaixo, em
+  "Fontes da forma").
+- O protótipo da tcc-uhhg, de onde vem o campo =tipo= da ação.
+
+Repetições da mesma edição: nenhuma.
+
+* Decisões e APIs
+
+- Oito ações: =nome=, =senha=, =exibir=, =tentar=, =resposta=, =tique=,
+  =sair= e =avisoDeSaida=. A regra que antes ficava no tratador entrou
+  no /reducer/: o fim da sessão no décimo tique (o efeito tinha um
+  contador local, =decorridos=, e agora soma em =segundos=), o aviso
+  que só encerra a situação "conectado" (antes, o =setSituacao= com
+  função), e o "tentar" que oculta a senha, zera os segundos e passa a
+  situação a "conectando" de uma vez.
+- O comentário do porquê de zerar os segundos no Entrar, e não no
+  efeito, foi do tratador para o caso =tentar= do /reducer/.
+- A resposta da requisição e o tique do relógio despacham fora de um
+  tratador do React (num =then= e num =setInterval=); a página da
+  receita só mostra o despacho em tratadores síncronos, e a do
+  =useReducer= não o proíbe.
+- O =despachar= que o =useReducer= devolve é estável, e por isso o
+  efeito do relógio continua dependendo só de =situacao=.
+
+* Fontes da forma
+
+- react.dev, /Extracting State Logic into a Reducer/,
+  https://react.dev/learn/extracting-state-logic-into-a-reducer, lida
+  em 2026-12-03; conteúdo CC-BY-4.0, pelo =README.md= de
+  =reactjs/react.dev= (a remissão em =../react/README.org=). Valida os
+  três passos ("Move from setting state to dispatching actions.",
+  "Write a reducer function.", "Use the reducer from your component."),
+  a ação que descreve o que aconteceu, o =switch= como convenção e o
+  /reducer/ puro, sem requisição nem temporizador.
+
+* Edições, na ordem
+
+1. Cópia de =../react/=, sem o =README.org=, e =name=
+   =login-com-quarentena-react-reducer= no =package.json=, com a
+   descrição. Dominó da cópia: o nome do /workspace/ é único, que o npm
+   acusaria (=EDUPLICATEWORKSPACE=).
+2. =react-reducer= no =TECNOLOGIAS= do =implementacoes-web.mts=. Dominó
+   da cópia: sem ela, o =npm run conformidade= não acha a pasta.
+3. A reescrita do =src/main.tsx= (os passos 2 a 4). Mudança. O =tsc=
+   ficou limpo e os 36 cenários passaram na primeira execução.
+
+* O que o teste pegou
+
+- =npm run conformidade -- --por-pasta login-com-quarentena/react-reducer=:
+  36 de 36.
+- Defeito de propósito: sem o =return= de
+  =return iniciarRelogio(() => despachar({ tipo: "tique" }));=, o
+  efeito do relógio fica sem limpeza. Reprovaram 6: "8 sessão nova
+  começa em 0 s", "8 relógio da sessão encerrada não volta", "10 Sair",
+  "11 expira aos 10 s", "13 sair na sessão fecha o relógio e o canal" e
+  "17 Sair noutra aba encerra a sessão desta". Com o =return= de volta,
+  36 de 36.
+- =npm run capturas -- login-com-quarentena/react-reducer=: as cinco
+  cenas iguais, byte a byte, às de =react=.
+
+* Para o autor confirmar
+
+- O nome =tipo= no campo da ação, no lugar do =type= de react.dev.
+- O fim da sessão no /reducer/ (pelo =segundos=), e não no efeito,
+  como na origem.
