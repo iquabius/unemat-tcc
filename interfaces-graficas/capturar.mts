@@ -1,13 +1,13 @@
 // Captura a tela das implementações em
 // interfaces-graficas/<interface>/capturas/<pasta>-<cena>.png, em que
 // <pasta> é a da versão: a tecnologia seguida das mudanças que ela tem,
-// como react ou react+lembrar.
+// como react ou react+quarentena.
 //
 // Uso: npm run capturas [-- [--conferir] [<interface>[/<pasta>] ...]]
 //   npm run capturas                                       todas
 //   npm run capturas -- reserva-de-passagem                uma interface
 //   npm run capturas -- reserva-de-passagem/react          uma versão
-//   npm run capturas -- login-com-quarentena/react+lembrar uma versão
+//   npm run capturas -- login-com-quarentena/react+quarentena uma versão
 //   npm run capturas -- --conferir                         só compara
 //
 // Com --conferir, as imagens vão para uma pasta temporária e são comparadas
