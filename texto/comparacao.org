@@ -1064,5 +1064,5 @@
 * Footnotes
 
 [fn:versoes] No =.tool-versions=, o Node.js 24.21.0; no =package-lock.json=,
-TypeScript 6.0.3, React 19.3.0, Solid 1.9.15 e Lit 3.3.3, com Vite 8.3.1 para o
+TypeScript 6.0.3, React 19.3.0, Solid 2.0.4 e Lit 3.3.3, com Vite 8.3.1 para o
 /build/ e Playwright 1.63.0 para as capturas e o teste de conformidade.
