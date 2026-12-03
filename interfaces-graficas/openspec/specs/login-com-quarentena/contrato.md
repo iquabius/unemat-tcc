@@ -30,12 +30,9 @@ outras abas, que abre com a tela.
 - **Solid**: *signals* para os cinco, uma variável para a tentativa e
   uma constante para o canal.
 
-Na versão que lembra o nome, o componente deve guardar também a opção.
-No Web Component ela fica no controle nativo. No React, no Solid e no
-Lit, fica em `useState`, num *signal* e em `@state()`, respectivamente.
 Na versão com quarentena, a coordenação guarda a contagem de falhas,
 e a tela recebe os segundos restantes. No Web Component os segundos
-ficam num campo privado. React, Solid e Lit usam o estado da tela e
+ficam num campo privado. React e Solid usam o estado da tela e
 acrescentam a chave "quarentena" à situação.
 
 ## Derivado
@@ -55,9 +52,9 @@ enquanto ela corre e de `MENSAGENS` fora dela.
   dá, pela constante de `MENSAGENS` ou por `mensagemDaQuarentena`, e o
   bloqueio lê os segundos restantes.
 - **Lit**, **React** e **Solid**: a mensagem indexa `MENSAGENS` pela
-  situação e, com quarentena, escolhe num ternário entre ela e
-  `mensagemDaQuarentena`; o bloqueio compara a situação com
-  "quarentena". No Solid, o ternário fica numa função, que lê o *signal*
+  situação; no React e no Solid, com quarentena, escolhe num ternário
+  entre ela e `mensagemDaQuarentena`, e o bloqueio compara a situação
+  com "quarentena". No Solid, o ternário fica numa função, que lê o *signal*
   uma vez para o tipo se estreitar.
 
 ## Eventos
@@ -83,22 +80,16 @@ tentativa, para o relógio e fecha o canal.
 - **Solid**: o mesmo efeito abre o relógio e zera os segundos; o canal
   abre com o componente e fecha no `onCleanup`.
 
-A montagem deve ler o nome salvo nas versões com a opção. O tratador
-apaga o nome ao desmarcar, e a resposta aceita guarda o nome enviado
-se a opção estiver marcada quando a resposta chegar. As operações de
-armazenamento são comuns.
-
 As falhas devem mudar só na resposta da tentativa ou no fim da
-quarentena. Web Component e Lit abrem o relógio na resposta da
-tentativa e o fecham ao sair da tela. React e Solid ligam o relógio
+quarentena. O Web Component abre o relógio na resposta da tentativa e
+o fecha ao sair da tela. React e Solid ligam o relógio
 à situação e registram a limpeza no efeito.
 
 ## Tela
 
 O relógio e o Sair devem sair da tela pela condição, enquanto a situação
 não é "conectado"; a região de status fica sempre na página.
-Na versão que lembra o nome, o controle deve aparecer como caixa de
-seleção. A contagem da quarentena deve usar a região de status existente.
+A contagem da quarentena deve usar a região de status existente.
 
 - **Web Component**: `hidden` nos nós já montados.
 - **Lit**: a condição no *template* (lit.dev, *Conditionals*).

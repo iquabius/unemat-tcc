@@ -15,8 +15,6 @@ a alteração reavaliar só os dependentes; os dependentes se guardam e se
 refazem quando uma fórmula muda, para limitar a avaliação de valores.
 É a forma do Web Component, que o React escreve sem API a mais.
 
-Na versão com salvamento, o componente deve guardar a fila por montagem.
-
 - **Web Component**: campos privados da classe, alterados no lugar, e o
   rascunho no texto do campo.
 - **Lit**: `@state()` para os mapas da fórmula e do valor, trocados por
@@ -45,22 +43,10 @@ cada dependente uma vez, só o que cita uma célula que mudou de valor. O
 Esc volta o rascunho à fórmula da selecionada, e o clique numa célula a
 seleciona e descarta o rascunho.
 
-Na versão com ciclo, a detecção deve ficar na implementação. O domínio
-fornece a marca e a mensagem. Uma célula que perde a marca deve voltar
-a avaliar mesmo quando os valores das suas referências permanecem iguais.
-
-Na versão com salvamento, o Enter deve enfileirar a edição aplicada.
-A fila chama o servidor simulado do domínio com um pedido por vez. Ao
-sair da tela pela página comum, o componente cancela o pedido ativo e
-descarta a fila.
-
 ## Tela
 
 As oito linhas da tabela devem sair das células do domínio, e a região de
 status fica sempre na página.
-
-Na versão com salvamento, o componente deve anunciar o andamento e o
-resultado em uma região de status própria.
 
 ## Componentes
 
@@ -70,10 +56,7 @@ a tabela e a mensagem.
 ## Declarado
 
 - **Solid**: o `createMemo` de cada valor guarda as células que a
-  avaliação leu e para no valor igual. Na versão com ciclo, a detecção
-  percorre as fórmulas e atualiza as marcas e a fórmula num mesmo
-  `batch`. Os memos leem também a marca da própria célula, que pode
-  acionar a reavaliação. Guardar os dependentes à mão
+  avaliação leu e para no valor igual. Guardar os dependentes à mão
   repetiria o que o Solid faz, contra o que a documentação dele descreve
   para o derivado (docs.solidjs.com, *createMemo*); a propagação granular
   é a mudança do passo do React ao Solid (ADR 0013).
