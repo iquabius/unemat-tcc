@@ -76,8 +76,8 @@ dirigida deixaria sem resposta, na mudança, as DCs fora do perfil (ADR
 atividade, a segunda camada da síntese. A DC sem linha na tabela se lê
 com a mesma ficha e fica sem perfil publicado na adequação.
 
-- **Primeira rodada: busca e compreensão exploratória** (Blackwell e Green 2003,
-  tabela 5.1, p. 113): "hunting for a known target, such as where a
+- **Primeira rodada: procura e compreensão exploratória** (Blackwell e
+  Green 2003, tabela 5.1, p. 113): "hunting for a known target, such as where a
   function is called" e "discovering structure or algorithm". Nenhuma
   fonte publica o perfil ideal dessas duas atividades; a figura 19 de
   Green e Blackwell (1998, p. 42) cobre transcrição, incrementação,

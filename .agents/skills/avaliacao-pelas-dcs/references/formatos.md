@@ -17,7 +17,7 @@ títulos curtos, listas, trechos de até umas 8 linhas.
 Plano da avaliação pelas DCs, escrito pelo agente (skill
 `avaliacao-pelas-dcs`).
 
-Commit lido: <sha> (<data>). Atividade: <busca e compreensão |
+Commit lido: <sha> (<data>). Atividade: <procura e compreensão |
 modificação só na mudança comparada, e o passo sem atividade
 nomeada> (Blackwell e Green 2003, tabela 5.1, p. 113).
 

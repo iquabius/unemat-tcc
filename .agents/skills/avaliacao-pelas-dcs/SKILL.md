@@ -129,7 +129,7 @@ Entrada: a interface e a rodada. Saída: `plano.md` (modelo em
    compreensão têm o critério do trabalho, em três DCs). O plano diz a
    atividade e de onde vem o perfil ou o critério, que a adequação à
    atividade cita:
-   - Primeira rodada: busca e compreensão exploratória. O leitor procura
+   - Primeira rodada: procura e compreensão exploratória. O leitor procura
      onde o código escreve cada exigência de coordenação da interface
      (especificação em
      `interfaces-graficas/openspec/specs/<interface>/spec.md`) e entende
