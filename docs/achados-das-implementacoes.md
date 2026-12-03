@@ -412,13 +412,15 @@ despacha na mesma tarefa (abaixo).
   documentação (`solidjs/solid-docs`) não tinha arquivo de licença
   (seção "Fontes" da mudança da seleção do jogo em
   `interfaces-graficas/placar-ao-vivo/nucleo/solid/README.org`).
-  Valida a leitura que só muda depois da microtarefa.
+  Valida o `from` novo e a leitura que só muda depois da microtarefa
+  ou do `flush()`.
 - O `CHEATSHEET.md` do pacote `solid-js` 2.0.4, no `node_modules` das
   pastas do Solid (lido em 03/12/2026), sob a licença MIT do pacote
   (campo `license` do `package.json`). Valida o efeito em duas
   funções (`:99`), o `onSettled` com a limpeza devolvida e o
-  `onCleanup` reservado (`:156`), o `flush()` (`:85` e `:164`) e a
-  função atualizadora (`:69`).
+  `onCleanup` reservado (`:156`), o `flush()` (`:85` e `:164`), o
+  *setter* do *store* (`:746`), o `snapshot` (`:707`) e a função
+  atualizadora (`:69`).
 - react.dev, *useState*, seção "Updating state based on the previous
   state" (<https://react.dev/reference/react/useState>, lida em
   03/12/2026), e *flushSync*
@@ -516,3 +518,48 @@ tentativa cancela a requisição" falha; sem o `close()` da conexão no
 Placar ao Vivo, "2 sair fecha a conexão e para o relógio" e "3 voltar
 começa aguardando" falham. Os da limpeza no `onSettled` e o do foco
 estão no `README.org` de cada pasta.
+
+### A ponte do Solid ao RxJS no `solid-js` 2
+
+O `from` ainda existe, mas não devolve mais o *signal*: devolve um
+iterável assíncrono que uma computação consome (guia de migração,
+"`from`: same name, and it now returns an async iterable for a
+computation to consume"). A forma da documentação é o memo,
+`createMemo(() => from(estado$))`, e ele guarda o estado inteiro num
+valor só, como o `from` da 1.9: a alteração de uma chave notifica quem
+lê qualquer chave.
+
+O `solid-js` 2 tem formas que alimentam um *store* e notificam só a
+chave que se alterou, medidas num protótipo em 03/12/2026 (fora do git), com uma
+fonte que emite `{ a: 1, b: 1 }` e depois `{ a: 2, b: 1 }`:
+
+- `createStore(() => from(estado$), inicial)`, o *store* derivado da
+  fonte, e `createProjection(() => from(estado$), inicial, { key: null
+  })`: depois da segunda emissão, só o efeito que lê `a` roda. O
+  `CHEATSHEET.md` põe o *store* derivado ao lado da reconciliação por
+  chave, que é da projeção, e não do *setter*;
+- a inscrição à mão no `onSettled`, com `setEstado(() => novo)`; com a
+  inscrição no corpo do componente, uma fonte que emite ao se
+  inscrever, como o `BehaviorSubject`, tenta escrever no *store*
+  dentro do corpo do componente, e a guarda do `solid-js` 2 interrompe
+  a escrita com `REACTIVE_WRITE_IN_OWNED_SCOPE` no build de
+  desenvolvimento.
+
+O *setter* que devolve um objeto novo troca o primeiro nível, e não o
+funde: a chave que o objeto novo omite sai do *store*. Com o `solid-js`
+2.0.4, `setEstado(() => ({ a: 2 }))` sobre `{ a: 1, b: 1 }` deixa
+`{ a: 2 }`; o rascunho alterado no lugar
+(`setEstado((rascunho) => { Object.assign(rascunho, { a: 2 }); })`)
+e o objeto novo com todas as chaves guardam o `b` (medido em Node, fora do git, em 03/12/2026). Na 1.9, o
+`setEstado(objeto)` fundia o primeiro nível e guardava a chave omitida,
+que é o que a forma fixada para o Solid com mensagem supõe
+(`interfaces-graficas/AGENTS.md`, `solid-reducer/`).
+
+O `unwrap` dessa forma (`setEstado(reducer(unwrap(estado), acao))`)
+virou `snapshot` no `solid-js` 2 (`CHEATSHEET.md:707`), e o *setter*
+recebe uma função, que altera o rascunho ou devolve o objeto novo
+(`:746`):
+`setEstado(() => reducer(snapshot(estado), acao))`, que, com o *reducer*
+que devolve sempre todas as chaves, não perde nenhuma. A escolha entre
+as formas fica com as colunas do Solid da rodada da refatoração
+(tcc-e0ef e tcc-prmz).
