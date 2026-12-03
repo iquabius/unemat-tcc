@@ -366,9 +366,9 @@
   O =useReducer= leva o React à [[gls:orquestracao]] por mensagem: cada evento
   vira uma ação, e uma função pura, o /reducer/, recebe o estado e a ação e
   devolve o estado seguinte cite:meta2026d.
-  No Solid, o mesmo /reducer/ alimenta um /store/, que liga um /signal/ a cada
-  propriedade e atualiza só as que mudam cite:solidjs2026g, como os /signals/
-  separados do Solid de origem.
+  No Solid, o mesmo /reducer/ alimenta um /store/, que acompanha cada
+  propriedade em separado e atualiza só as que mudam cite:solidjs2026g, como os
+  /signals/ separados do Solid de origem.
   O RxJS leva o React e o Solid, a partir da mensagem, à [[gls:orquestracao]]
   por acumulação, em que o estado se define sobre o [[gls:fluxo-eventos]], com o
   mesmo /reducer/ no =scan=.

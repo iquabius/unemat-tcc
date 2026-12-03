@@ -3570,18 +3570,21 @@ More is not better (or worse) than less, just different.
 
 @online{solidjs2026g,
   peso = {apoio},
-  annotation = {Documentação oficial do Solid, página Stores: "stores
-    maintain fine-grained reactivity by updating only the properties that
-    change. They can produce a collection of reactive signals, each
-    linked to an individual property". Cópia em
-    acervo/solidjs2026g-stores.mdx (2026-11-20), do solidjs/solid-docs na
-    ponta 9a9d77a7. O store do Solid com mensagem.},
+  annotation = {Documentação oficial do Solid 2.0, página Stores: "A store
+    tracks each property on its own instead" (l. 9); "Store properties are
+    values, not accessors" (l. 75); o proxy cria o nó de rastreamento na
+    primeira leitura de cada propriedade, e não um signal por propriedade
+    (l. 80-81). Cópia em acervo/solidjs2026g-stores.solid2.mdx
+    (2026-12-03), do solidjs/solid-docs na ponta c32486fb do ramo
+    v2-rebuild; até 2026-12-03, a página Stores do Solid 1.x (cópia em
+    acervo/solidjs2026g-stores.mdx). O store do Solid com mensagem.},
   title = {Stores},
   author = {{SolidJS}},
   date = {2026},
   journaltitle = {Solid Docs},
-  url = {https://github.com/solidjs/solid-docs/blob/9a9d77a/src/routes/(0)concepts/(5)stores.mdx},
-  urldate = {2026-11-20},
+  version = {2.0},
+  url = {https://github.com/solidjs/solid-docs/blob/c32486f/src/routes/(2)concepts/(2)stores.mdx},
+  urldate = {2026-12-03},
   langid = {english}
 }
 
