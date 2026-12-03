@@ -11,7 +11,8 @@ vive só enquanto ela vive.
 
 ### Requirement: Começa desconectado
 
-A interface deve abrir com a situação "Desconectado.", o campo "Senha" vazio, o "Entrar" desabilitado e sem tempo de sessão nem "Sair". O campo "Nome" abre vazio quando não há nome salvo.
+A interface deve abrir com a situação "Desconectado.", os campos "Nome" e
+"Senha" vazios, o "Entrar" desabilitado e sem tempo de sessão nem "Sair".
 
 #### Scenario: 1 começa desconectado
 
@@ -296,7 +297,12 @@ sem que ela receba o foco (WCAG 2.2, critério 4.1.3).
 
 ### Requirement: Limpeza ao sair da tela
 
-Ao sair da tela, a interface deve sair da página sem deixar requisição, relógio nem canal aberto. O canal abre com a tela. Ao voltar, a interface abre como da primeira vez e restaura o nome salvo, se houver. A rota "#/" é a página sem a interface, e qualquer outra rota, inclusive sem hash, a tem.
+Ao sair da tela, a interface deve sair da página sem deixar requisição,
+relógio nem canal aberto, para o usuário não gastar rede e bateria com um
+login que não vê: `contarAbertos()`, do domínio, dá 0. O canal abre com a
+tela. Ao voltar à tela, ela deve abrir como da primeira vez. A tela é a
+rota da página que a hospeda: "#/" é a página sem a interface, e qualquer
+outra rota, inclusive sem hash, a tem.
 
 #### Scenario: 13 sair na sessão fecha o relógio e o canal
 
@@ -317,34 +323,6 @@ Ao sair da tela, a interface deve sair da página sem deixar requisição, reló
 - **DADO** uma tentativa em andamento, com a requisição e o canal abertos
 - **QUANDO** a página vai à rota "#/", sem a interface
 - **ENTÃO** `contarAbertos()` dá 0
-
-### Requirement: Lembrar meu nome
-
-A opção "Lembrar meu nome" deve guardar somente o nome enviado numa tentativa aceita, se estiver marcada quando a resposta chegar. Ao desmarcar, a interface apaga o nome salvo. Ao abrir com um nome salvo, restaura-o com a opção marcada e com a senha vazia.
-
-#### Scenario: restaura só o nome
-
-- **DADO** a tentativa com "ana" e "segredo", com a opção inicialmente desmarcada
-- **QUANDO** o usuário troca o nome para "bia", marca a opção antes da resposta e abre outra aba após a aceitação
-- **ENTÃO** o nome é "ana", a opção está marcada e a senha está vazia
-
-#### Scenario: senha basta com nome restaurado
-
-- **DADO** a página reaberta com "ana" restaurado
-- **QUANDO** o usuário digita "segredo"
-- **ENTÃO** o "Entrar" está habilitado e permite iniciar a sessão
-
-#### Scenario: desmarcar esquece o nome
-
-- **DADO** o nome restaurado "ana"
-- **QUANDO** o usuário desmarca a opção e a página é reaberta
-- **ENTÃO** o nome está vazio e a opção está desmarcada
-
-#### Scenario: falha não salva o nome
-
-- **DADO** a opção marcada e a tentativa recusada de "ana"
-- **QUANDO** a página é reaberta
-- **ENTÃO** o nome está vazio
 
 ### Requirement: Quarentena por falhas seguidas
 

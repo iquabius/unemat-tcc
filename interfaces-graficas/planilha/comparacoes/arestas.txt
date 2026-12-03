@@ -1,8 +1,0 @@
-web-component..web-component+ciclo
-react..react+ciclo
-solid..solid+ciclo
-lit..lit+ciclo
-web-component+ciclo..web-component+ciclo+fila
-react+ciclo..react+ciclo+fila
-solid+ciclo..solid+ciclo+fila
-lit+ciclo..lit+ciclo+fila
