@@ -10,16 +10,14 @@ ao pausar, para o usuário ler a tabela parada, e ao sair dela, para o
 usuário não gastar rede e bateria com um painel que não vê. É também a
 interface do estado compartilhado: o jogo selecionado na tabela aparece
 num painel de detalhe, uma seleção e duas vistas, presa ao jogo e não à
-posição da linha. A reconexão,
-o bolão, a frequência de atualização e o filtro por time entram na
-segunda rodada. As pastas com =+filtro= diretamente após a tecnologia
-aplicam o filtro sobre a primeira rodada.
+posição da linha. As pastas com =+filtro= acrescentam à primeira rodada
+o filtro por time, a mudança comparada da rodada da refatoração (ADR
+0050).
 
 O servidor é simulado em =dominio.ts= e fala SSE (/Server-Sent Events/)
-em todas as rodadas, inclusive nos passos da terceira (ADR 0029): cada
-implementação abre um =EventSource= com a API do navegador. A versão
-determina o endereço, e o domínio simula o SSE nesses endereços,
-com uma conexão que envia os lotes em eventos =message= e para no
+nas duas rodadas, inclusive nos passos da refatoração (ADR 0029): cada
+implementação abre um =EventSource= com a API do navegador. O domínio
+simula o SSE no endereço =URL_DOS_PLACARES=, com uma conexão que envia os lotes em eventos =message= e para no
 =close()=; =lerLote(mensagem)= lê o lote. O placar
 depende só do relógio, não de quando a conexão abre, para os testes e as
 capturas se repetirem. O relógio do painel, que recalcula o "Atualizado
@@ -30,7 +28,7 @@ pela contagem.
 
 As regras, as mensagens e os cenários que o teste de conformidade confere
 estão em =interfaces-graficas/openspec/specs/placar-ao-vivo/spec.md=, a
-especificação viva (OpenSpec); a mudança entre rodadas entra como
+especificação viva (OpenSpec); a mudança comparada entra como
 /delta spec/ em =interfaces-graficas/openspec/changes/=, e a de dentro de
 uma rodada edita o =spec.md= direto (=interfaces-graficas/AGENTS.md=).
 

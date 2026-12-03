@@ -1,27 +1,20 @@
 #+TITLE: Contador
 
-Na primeira rodada, um número e um botão "+". É o /Counter/ do
+Um número e um botão "+". É o /Counter/ do
 [[https://eugenkiss.github.io/7guis/tasks/][7GUIs]] (Kiss 2014, §3.3, p. 17), o caminho mais curto do evento ao
 estado e à tela, sem exigência de coordenação própria, que mostra o
 mínimo de código que cada tecnologia pede para uma interface: a base da
-primeira leitura (ADR 0002). A segunda rodada acrescenta a lista com
-total e a reordenação.
+primeira leitura (ADR 0002).
 
-O estado e a coordenação ficam no código de cada implementação.
-A versão com reordenação usa a página comum para que o teste
-possa sair da tela durante o arraste e conferir o cancelamento.
+O estado fica no código de cada implementação.
 
 A especificação viva está em
-=interfaces-graficas/openspec/specs/contador/spec.md=. O teste compõe
-os cenários por versão, a partir de =versoes/base.md= e dos módulos
-seguintes. A mudança entre rodadas entra como /delta spec/ em
-=interfaces-graficas/openspec/changes/=, e a de dentro de uma rodada edita
-o =spec.md= direto (=interfaces-graficas/AGENTS.md=).
+=interfaces-graficas/openspec/specs/contador/spec.md=. A mudança dentro
+de uma rodada edita o =spec.md= direto (=interfaces-graficas/AGENTS.md=).
 
 * Teste
 
-  Rode =npm run conformidade -- contador= para conferir as versões.
-  Cada =it= em =cenarios/= corresponde ao cenário do seu módulo em
-  =openspec/specs/contador/versoes/=. O comando
-  =npm run conferir-especificacao= confere essa ligação. As capturas
-  compõem as cenas de =cenas.mts= e dos módulos em =cenas/=.
+  Rode =npm run conformidade -- contador= para conferir as
+  implementações. Cada =it= de =cenarios/base.ts= corresponde a um
+  cenário do =spec.md=, e o comando =npm run conferir-especificacao=
+  confere essa ligação. As capturas saem das cenas de =cenas.mts=.

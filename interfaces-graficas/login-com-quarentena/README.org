@@ -4,8 +4,9 @@ Painel de login com nome, senha, "Entrar" e "Sair", cuja sessão expira
 sozinha (o /login panel/ de Berry e Serrano, 2020, p. 534-535). É a
 interface das atividades que se cancelam: uma tentativa nova encerra a
 anterior e a sessão em andamento, e o relógio da sessão vive só enquanto
-ela vive. O nome lembrado e a quarentena depois de falhas seguidas (o
-"Login Panel 2.0", p. 539) entram na segunda rodada.
+ela vive. As pastas com =+quarentena= acrescentam à primeira rodada a
+quarentena depois de falhas seguidas (o "Login Panel 2.0", p. 539), a
+mudança comparada da rodada da refatoração (ADR 0050).
 
 O servidor é simulado em =dominio.ts=, com a forma de uma chamada =fetch=:
 =autenticar=, que recebe o nome, a senha e o sinal, devolve uma /Promise/ e aceita um
@@ -20,7 +21,7 @@ origem, =CanalDaSessao= no domínio.
 As regras, as mensagens e os cenários que o teste de conformidade confere
 estão em
 =interfaces-graficas/openspec/specs/login-com-quarentena/spec.md=, a
-especificação viva (OpenSpec); a mudança entre rodadas entra como
+especificação viva (OpenSpec); a mudança comparada entra como
 /delta spec/ em =interfaces-graficas/openspec/changes/=, e a de dentro de
 uma rodada edita o =spec.md= direto (=interfaces-graficas/AGENTS.md=).
 
