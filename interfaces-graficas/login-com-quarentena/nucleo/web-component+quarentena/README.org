@@ -71,7 +71,7 @@ nome lembrado, também os do requisito "Lembrar meu nome".
 * Desvio da receita
 
 - O do Web Component sobre o nome lembrado
-  ([[file:../web-component+lembrar+quarentena/README.org][../web-component+lembrar+quarentena/README.org]]):
+  (=../web-component+lembrar+quarentena/README.org=, na tag v0.13):
   as chamadas a =habilitarEntrar()= ao abrir e ao fechar a quarentena
   (edição 10) entraram depois que o cenário as acusou.
 
@@ -132,7 +132,7 @@ edição 2, das edições 4 e 5 e da 8). As fontes que valem são as de
 lá: o MDN do [[file:../web-component/README.org][../web-component/README.org]]
 sobre o =disconnectedCallback= e o =addEventListener=, e o MDN
 =HTMLButtonElement.disabled=, do
-[[file:../web-component+lembrar+quarentena/README.org][../web-component+lembrar+quarentena/README.org]].
+=../web-component+lembrar+quarentena/README.org=, na tag v0.13.
 A marca da quarentena é =this.restantes > 0=, como lá, e as medidas
 das edições 7 a 11 se refizeram na revisão de 2026-11-14, com os
 mesmos números.

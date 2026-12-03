@@ -11,7 +11,7 @@ Refeita em 2026-11-14 sobre a pasta de origem, com o =tsc= e o
 =npm run conformidade -- placar-ao-vivo/web-component+filtro= rodados
 depois de cada edição; as medidas abaixo são dessas execuções. O
 ambiente é o do registro da reconexão,
-[[file:../web-component+reconexao/README.org][../web-component+reconexao/README.org]].
+=../web-component+reconexao/README.org=, na tag v0.13.
 
 * Receita, escrita antes da primeira tecnologia
 
@@ -67,7 +67,7 @@ E os das mudanças anteriores da pasta, que não podem quebrar.
 * Desvio da receita
 
 O mesmo do Web Component sobre a frequência
-([[file:../web-component+reconexao+bolao+frequencia+filtro/README.org][../web-component+reconexao+bolao+frequencia+filtro/README.org]]),
+(=../web-component+reconexao+bolao+frequencia+filtro/README.org=, na tag v0.13),
 na mesma ordem e pelo mesmo motivo.
 
 * O que li antes de editar
@@ -184,7 +184,7 @@ navegação passou aqui também e saiu antes do commit.
   =pedidoDoFiltro= e abortado na edição nova e na saída. A receita, o
   que se fez, as fontes e os defeitos de propósito, feitos nesta pasta,
   estão em
-  [[file:../web-component+reconexao+bolao+frequencia+filtro/README.org][../web-component+reconexao+bolao+frequencia+filtro/README.org]],
+  =../web-component+reconexao+bolao+frequencia+filtro/README.org=, na tag v0.13,
   seção "Mudança: o pedido em andamento se cancela". Conformidade desta
   pasta: 45 de 45, e as capturas ficaram iguais às versionadas.
 
@@ -195,6 +195,6 @@ navegação passou aqui também e saiu antes do commit.
   =MENSAGENS.semResultado=, no esqueleto, por
   =${MENSAGENS.semResultado}=. A receita, as fontes e o defeito de
   propósito estão em
-  [[file:../web-component+reconexao+bolao+frequencia+filtro/README.org][../web-component+reconexao+bolao+frequencia+filtro/README.org]],
+  =../web-component+reconexao+bolao+frequencia+filtro/README.org=, na tag v0.13,
   seção "Mudança: a mensagem sem resultado sai do domínio". Conformidade
   desta pasta: 45 de 45, e as capturas ficaram iguais às versionadas.

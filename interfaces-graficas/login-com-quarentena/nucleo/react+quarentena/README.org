@@ -71,7 +71,7 @@ nome lembrado, também os do requisito "Lembrar meu nome".
 * Desvio da receita
 
 - Os dois do React sobre o nome lembrado
-  ([[file:../react+lembrar+quarentena/README.org][../react+lembrar+quarentena/README.org]]):
+  (=../react+lembrar+quarentena/README.org=, na tag v0.13):
   o passo 6 não pediu edição, porque a limpeza do efeito da quarentena
   (edição 8) para o relógio também ao desmontar, e o passo 4 entrou
   inteiro com o efeito (edição 8), e não em duas vezes, como no Web
@@ -125,7 +125,7 @@ As do registro do React sobre o nome lembrado valem aqui: fora das
 linhas do nome lembrado, o componente das duas pastas é o mesmo. A
 ordem forçada também: sem construir de 4 a 6 e depois da 9. As fontes
 que valem são as do
-[[file:../react+lembrar+quarentena/README.org][../react+lembrar+quarentena/README.org]]:
+=../react+lembrar+quarentena/README.org=, na tag v0.13:
 react.dev "Synchronizing with Effects" (a
 limpeza do efeito) e "Referencing Values with Refs" (o =useRef= das
 falhas).

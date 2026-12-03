@@ -71,7 +71,7 @@ nome lembrado, também os do requisito "Lembrar meu nome".
 * Desvio da receita
 
 - Os dois do Solid sobre o nome lembrado
-  ([[file:../solid+lembrar+quarentena/README.org][../solid+lembrar+quarentena/README.org]]):
+  (=../solid+lembrar+quarentena/README.org=, na tag v0.13):
   o passo 6 não pediu edição, porque o =onCleanup= do efeito da
   quarentena (edição 9) para o relógio também ao descartar o =render=,
   e o passo 4 entrou inteiro com o efeito (edição 9).
@@ -126,7 +126,7 @@ As do registro do Solid sobre o nome lembrado valem aqui: fora das
 linhas do nome lembrado, o componente das duas pastas é o mesmo. A
 ordem forçada também: sem construir de 4 a 7 e depois da 10. As fontes
 que valem são as do
-[[file:../solid+lembrar+quarentena/README.org][../solid+lembrar+quarentena/README.org]]:
+=../solid+lembrar+quarentena/README.org=, na tag v0.13:
 docs.solidjs.com =onCleanup= (a limpeza do efeito) e, pelo registro
 do Solid com o nome lembrado, =createSignal=. A mensagem numa função,
 e não num =createMemo=, cabe no =interfaces-graficas/AGENTS.md=, que

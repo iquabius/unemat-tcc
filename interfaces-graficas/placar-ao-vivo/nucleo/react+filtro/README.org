@@ -10,7 +10,7 @@ Refeita em 2026-11-14 sobre a pasta de origem, com o =tsc= e o
 =npm run conformidade -- placar-ao-vivo/react+filtro= rodados depois
 de cada edição; as medidas abaixo são dessas execuções. O ambiente é o
 do registro da reconexão,
-[[file:../react+reconexao/README.org][../react+reconexao/README.org]].
+=../react+reconexao/README.org=, na tag v0.13.
 
 * Receita, escrita antes da primeira tecnologia
 
@@ -66,7 +66,7 @@ E os das mudanças anteriores da pasta, que não podem quebrar.
 * Desvio da receita
 
 O mesmo do React sobre a frequência
-([[file:../react+reconexao+bolao+frequencia+filtro/README.org][../react+reconexao+bolao+frequencia+filtro/README.org]]),
+(=../react+reconexao+bolao+frequencia+filtro/README.org=, na tag v0.13),
 na mesma ordem e pelo mesmo motivo.
 
 * O que li antes de editar
@@ -152,7 +152,7 @@ antes do commit.
   =AbortController= do pedido em andamento no ref =pedidoDoFiltro=,
   abortado na edição nova e na limpeza do efeito. A receita, o que se
   fez, as fontes e o defeito de propósito, feito nesta pasta, estão em
-  [[file:../react+reconexao+bolao+frequencia+filtro/README.org][../react+reconexao+bolao+frequencia+filtro/README.org]],
+  =../react+reconexao+bolao+frequencia+filtro/README.org=, na tag v0.13,
   seção "Mudança: o pedido em andamento se cancela". Conformidade desta
   pasta: 45 de 45, e as capturas ficaram iguais às versionadas.
 
@@ -162,6 +162,6 @@ antes do commit.
   encontrado." do parágrafo =sem-jogos= passou a
   =MENSAGENS.semResultado=, no JSX, por ={MENSAGENS.semResultado}=. A
   receita, as fontes e o defeito de propósito estão em
-  [[file:../web-component+reconexao+bolao+frequencia+filtro/README.org][../web-component+reconexao+bolao+frequencia+filtro/README.org]],
+  =../web-component+reconexao+bolao+frequencia+filtro/README.org=, na tag v0.13,
   seção "Mudança: a mensagem sem resultado sai do domínio". Conformidade
   desta pasta: 45 de 45, e as capturas ficaram iguais às versionadas.
