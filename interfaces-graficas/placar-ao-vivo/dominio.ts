@@ -35,12 +35,6 @@ export const INTERVALO_MS = 1000;
  * num evento message com o JSON do Lote, do servidor simulado abaixo.
  */
 export const URL_DOS_PLACARES = "https://placares.simulado/lotes";
-export const URL_COM_RECONEXAO = `${URL_DOS_PLACARES}?reconexao`;
-export const URL_COM_FREQUENCIA = `${URL_DOS_PLACARES}?frequencia`;
-export const QUEDA_MS = 12500;
-export const RECONEXAO_MS = 2000;
-let intervaloPedido = INTERVALO_MS;
-const alterarIntervalo = new EventTarget();
 
 /** Intervalo entre dois tiques do relógio do painel. */
 export const TIQUE_MS = 1000;
@@ -72,7 +66,6 @@ export const MENSAGENS = {
   aguardando: "Aguardando placares…",
   pausado: "Pausado.",
   semJogo: "Nenhum jogo selecionado.",
-  reconectando: "Reconectando…",
   semResultado: "Nenhum jogo encontrado.",
 } as const;
 
@@ -129,69 +122,35 @@ export function lerLote(mensagem: MessageEvent): Lote {
 // Conexões abertas agora, da criação ao close(), para a limpeza ao sair da
 // tela.
 let conexoes = 0;
-let conexoesCriadas = 0;
 
 /**
  * Conexão com o servidor simulado, com a parte da API do EventSource do
  * navegador (WHATWG, HTML Standard, § 9.2.2) que as implementações da
  * primeira rodada usam: o evento message, por addEventListener, que traz
  * um lote a cada INTERVALO_MS, e o método close(), que para os lotes na
- * hora, sem evento, como no navegador. O servidor não cai na primeira
- * rodada: a queda, o evento error e a reconexão que o navegador faz
- * sozinho entram com a segunda (ADR 0029). O temporizador é o da página,
- * para o relógio falso do teste de conformidade o controlar.
+ * hora, sem evento, como no navegador. O servidor não cai, e por isso não
+ * há o evento error nem a reconexão que o navegador faz sozinho. O
+ * temporizador é o da página, para o relógio falso do teste de
+ * conformidade o controlar.
  */
 class ConexaoSimulada extends EventTarget {
-  readyState = 0;
-  private lotes?: ReturnType<typeof setInterval>;
-  private transicao?: ReturnType<typeof setTimeout>;
+  private aberta = true;
+  private lotes: ReturnType<typeof setInterval>;
 
-  constructor(
-    simularQueda: boolean,
-    private permiteFrequencia: boolean,
-  ) {
+  constructor() {
     super();
     conexoes++;
-    conexoesCriadas++;
-    if (permiteFrequencia)
-      alterarIntervalo.addEventListener("change", this.reagendar);
-    this.abrir();
-    if (simularQueda) {
-      this.transicao = setTimeout(() => {
-        clearInterval(this.lotes);
-        this.readyState = 0;
-        this.transicao = setTimeout(() => this.abrir(), RECONEXAO_MS);
-        this.dispatchEvent(new Event("error"));
-      }, QUEDA_MS);
-    }
+    this.lotes = setInterval(() => {
+      const data = JSON.stringify(placaresEm(Date.now()));
+      this.dispatchEvent(new MessageEvent("message", { data }));
+    }, INTERVALO_MS);
   }
-
-  private abrir() {
-    if (this.readyState === 2) return;
-    this.readyState = 1;
-    this.reagendar();
-  }
-
-  private reagendar = () => {
-    if (this.readyState !== 1) return;
-    clearInterval(this.lotes);
-    this.lotes = setInterval(
-      () => {
-        const data = JSON.stringify(placaresEm(Date.now()));
-        this.dispatchEvent(new MessageEvent("message", { data }));
-      },
-      this.permiteFrequencia ? intervaloPedido : INTERVALO_MS,
-    );
-  };
 
   close(): void {
-    if (this.readyState === 2) return;
-    this.readyState = 2;
+    if (!this.aberta) return;
+    this.aberta = false;
     conexoes--;
     clearInterval(this.lotes);
-    clearTimeout(this.transicao);
-    if (this.permiteFrequencia)
-      alterarIntervalo.removeEventListener("change", this.reagendar);
   }
 }
 
@@ -205,17 +164,10 @@ function EventSourceSimulado(
   url: string | URL,
   opcoes?: EventSourceInit,
 ) {
-  const endereco = String(url);
-  return endereco === URL_DOS_PLACARES ||
-    endereco === URL_COM_RECONEXAO ||
-    endereco === URL_COM_FREQUENCIA
-    ? new ConexaoSimulada(
-        endereco !== URL_DOS_PLACARES,
-        endereco === URL_COM_FREQUENCIA,
-      )
+  return String(url) === URL_DOS_PLACARES
+    ? new ConexaoSimulada()
     : new EventSourceDoNavegador(url, opcoes);
 }
-Object.assign(EventSourceSimulado, { CONNECTING: 0, OPEN: 1, CLOSED: 2 });
 globalThis.EventSource = EventSourceSimulado as unknown as typeof EventSource;
 
 /** Conexões abertas agora, para o teste de conformidade. */
@@ -246,11 +198,7 @@ export function iniciarRelogio(aoTique: () => void): () => void {
 export function contarRelogios(): number {
   return relogios;
 }
-Object.assign(globalThis, {
-  contarConexoes,
-  contarRelogios,
-  contarConexoesCriadas: () => conexoesCriadas,
-});
+Object.assign(globalThis, { contarConexoes, contarRelogios });
 
 /** "2 × 1", ou "—" antes do primeiro lote. */
 export function formatarPlacar(gols: Gols | undefined): string {
@@ -300,52 +248,6 @@ export function noPalpite(jogo: Jogo, placar: Placar | undefined): boolean {
     placar.mandante === jogo.palpite.mandante &&
     placar.visitante === jogo.palpite.visitante
   );
-}
-
-export function pontosDoBolao(palpite: Gols, placar?: Placar): number {
-  if (!placar) return 0;
-  if (
-    placar.mandante === palpite.mandante &&
-    placar.visitante === palpite.visitante
-  )
-    return 3;
-  const resultado = ({ mandante, visitante }: Gols) =>
-    Math.sign(mandante - visitante);
-  return resultado(placar) === resultado(palpite) ? 1 : 0;
-}
-
-/** O palpite editado de cada jogo, pelo código, como o Lote. */
-export type Palpites = Readonly<Record<string, Gols>>;
-
-/** A soma dos pontos do bolão nos jogos, pelo palpite e pelo lote. */
-export function totalDoBolao(
-  palpites: Palpites,
-  lote: Lote | undefined,
-): number {
-  return JOGOS.reduce(
-    (soma, { codigo }) =>
-      soma + pontosDoBolao(palpites[codigo], lote?.[codigo]),
-    0,
-  );
-}
-
-export const FREQUENCIAS = [1, 5, 10] as const;
-const URL_DA_FREQUENCIA = "https://placares.simulado/frequencia";
-
-export function pedirFrequencia(segundos: number): void {
-  const pedido = new Request(URL_DA_FREQUENCIA, {
-    method: "PUT",
-    body: JSON.stringify(segundos),
-  });
-  void receberFrequencia(pedido);
-}
-
-async function receberFrequencia(pedido: Request) {
-  const segundos = Number(await pedido.text());
-  if (FREQUENCIAS.some((frequencia) => frequencia === segundos)) {
-    intervaloPedido = segundos * 1000;
-    alterarIntervalo.dispatchEvent(new Event("change"));
-  }
 }
 
 export const ESPERA_FILTRO_MS = 300;

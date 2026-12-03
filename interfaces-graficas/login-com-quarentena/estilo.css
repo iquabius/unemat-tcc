@@ -30,11 +30,6 @@ body {
   font-size: 1rem;
 }
 
-.painel .lembrar {
-  display: flex;
-  align-items: center;
-}
-
 /* O campo da senha e o Exibir, lado a lado. */
 .senha {
   display: grid;
