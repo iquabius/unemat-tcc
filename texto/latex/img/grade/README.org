@@ -11,7 +11,7 @@ recortado rente ao desenho.
 | =react.pdf=     | React          | https://react.dev/images/brand/logo_dark.svg                                                              | a variante oficial para fundo escuro  |
 | =rx.pdf=        | RxJS           | https://raw.githubusercontent.com/ReactiveX/rxjs/master/resources/CI-CD/logo/svg/RxJs_Logo_Basic_Outline.svg | a variante oficial com contorno       |
 | =lit.pdf=       | Lit            | https://lit.dev/images/flame.svg                                                                          |                                       |
-| =solid.pdf=     | Solid          | https://www.solidjs.com/img/logo/without-wordmark/logo.svg                                                |                                       |
+| =solid.pdf=     | Solid          | https://raw.githubusercontent.com/solidjs/solid-site/2f566f2da560446d1bb91c1134613f9174ef2103/public/img/logos/icon/solid-icon-flat-dark.svg | a variante oficial flat para fundo escuro, do kit do Solid 2, a que o site publica em https://www.solidjs.com/img/logos/icon/solid-icon-flat-dark.svg; baixado em 2026-12-03 |
 | =effect.pdf=    | Effect         | https://effect.website/_astro/effect-logo-white.Yu0soJEa.svg                                              | a variante oficial para fundo escuro, só o símbolo, sem a palavra; baixado em 2026-11-08 |
 
 O uso se apoia no art. 132, IV, da Lei 9.279/1996, a citação da marca em obra
