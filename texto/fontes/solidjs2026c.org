@@ -1,15 +1,23 @@
-#+title: solidjs2026c: SolidJS (2026), Memos
+#+title: solidjs2026c: SolidJS (2026), createMemo
 #+startup: overview
 
 * [[file:../latex/glossario.tex::newglossaryentry{propagacao}][glossario: propagação]], sem página (o createMemo sem lista)
 - Frase: “como o \texttt{createMemo} do Solid, que acompanha as dependências
   sem lista”.
-- Trecho: “Any signal or memo accessed within a memo's function is
-  **tracked**. This means that the memo will re-evaluate automatically when
-  these dependencies change.” (l. 58-59); o exemplo `createMemo(() =>
-  count() % 2 === 0)` não passa lista (l. 40).
-- Lido em: =acervo/paginas-web/solidjs2026-memos.mdx=.
-- Observação: a mesma página apresenta o memo como otimização do /derived
-  signal/ (l. 23), que também é granular; por isso o verbete diz “como o
-  =createMemo=”, e não que ele é a marca do granular.
-- Conferido: 2026-11-08.
+- Trecho: “Reads inside `compute` are tracked; reads in the code that
+  calls the accessor are tracked there, not in the memo.” (l. 98); “The
+  memo is cached: it only recomputes when one of its tracked sources
+  changes.” (l. 25-26); a assinatura, “createMemo<T>(compute, options?:
+  MemoOptions<T>)” (l. 29)
+- Lido em: =acervo/solidjs2026c-create-memo.mdx=, l. 25-26, 29 e 98.
+- Observação: até 2026-12-03, esta chave era a página Memos do Solid 1.x
+  (=acervo/paginas-web/solidjs2026-memos.mdx=, “Any signal or memo
+  accessed within a memo's function is **tracked**”, l. 58-59), que
+  apresentava o memo como otimização do /derived signal/ (l. 23); por
+  isso o verbete diz “como o =createMemo=”, e não que ele é a marca do
+  granular. A referência do Solid 2.0 não fala em lista de dependências:
+  a assinatura recebe só a função e as opções (l. 29), e o “sem lista”
+  vem dela;
+  a página Reactivity (solidjs2026) diz o mesmo do efeito, “the compute
+  function is the list” (l. 226).
+- Conferido: 2026-11-08; na cópia do Solid 2.0, em 2026-12-03.

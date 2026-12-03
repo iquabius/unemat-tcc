@@ -2175,17 +2175,21 @@ More is not better (or worse) than less, just different.
 
 @online{solidjs2026c,
   peso = {apoio},
-  annotation = {Documentação oficial do Solid, Memos: o createMemo devolve um
-    getter, e "Any signal or memo accessed within a memo's function is
-    tracked", sem lista de dependências. Cópia em
-    acervo/paginas-web/solidjs2026-memos.mdx (2026-10-29). O contraste com
-    o useMemo do React no verbete propagação do glossário.},
-  title = {Memos},
+  annotation = {Documentação oficial do Solid 2.0, referência createMemo:
+    as leituras na função do memo são acompanhadas, e ele só recalcula
+    quando uma delas muda, sem lista de dependências (até 2026-12-03,
+    esta chave era a página Memos do Solid 1.x, cópia em
+    acervo/paginas-web/solidjs2026-memos.mdx). Cópia em
+    acervo/solidjs2026c-create-memo.mdx (2026-12-03), do
+    solidjs/solid-docs na ponta c32486fb do ramo v2-rebuild. O contraste
+    com o useMemo do React no verbete propagação do glossário.},
+  title = {{{createMemo}}},
   author = {{SolidJS}},
   date = {2026},
   journaltitle = {Solid Docs},
-  url = {https://github.com/solidjs/solid-docs/blob/9a9d77a/src/routes/(0)concepts/(2)derived-values/(1)memos.mdx},
-  urldate = {2026-10-29},
+  version = {2.0},
+  url = {https://github.com/solidjs/solid-docs/blob/c32486f/src/routes/reference/(1)solid-js/(1)reactivity/create-memo.mdx},
+  urldate = {2026-12-03},
   langid = {english}
 }
 
@@ -3537,15 +3541,19 @@ More is not better (or worse) than less, just different.
 
 @online{solidjs2026f,
   peso = {apoio},
-  annotation = {README do Solid, lido em 2026-11-15: "Instead of using a
-    Virtual DOM, it compiles its templates to real DOM nodes and updates
-    them with fine-grained reactions"; "The compiler pulls out any static
-    HTML". O que o JSX do Solid gera.},
+  annotation = {README do pacote solid-js 2.0.4: "Instead of a Virtual
+    DOM, it compiles templates to real DOM nodes and updates them with
+    fine-grained reactivity" (l. 11); o contador em JSX (l. 15-27). Até
+    2026-12-03, o README do ramo 1.x (cópia em
+    acervo/paginas-web/solidjs2026f-solid-readme.md). Cópia em
+    acervo/solidjs2026f-solid-readme.solid2.md (2026-12-03), do unpkg. O
+    que o JSX do Solid gera.},
   title = {Solid},
   author = {{SolidJS}},
   date = {2026},
-  url = {https://github.com/solidjs/solid/blob/7f3c865/README.md},
-  urldate = {2026-11-15},
+  journaltitle = {solid-js 2.0.4},
+  url = {https://unpkg.com/solid-js@2.0.4/README.md},
+  urldate = {2026-12-03},
   langid = {english}
 }
 

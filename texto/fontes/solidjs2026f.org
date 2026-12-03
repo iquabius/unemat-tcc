@@ -6,29 +6,37 @@
   uma vez, e embrulha em funções as expressões que leem o estado, para
   atualizar só os trechos da tela que dependem delas (Carniato, 2026;
   SolidJS, 2026; SolidJS, 2026f).”
-- Trecho: “Instead of using a Virtual DOM, it compiles its templates to
-  real DOM nodes and updates them with fine-grained reactions.”; “//The
-  compiler pulls out any static HTML”
-- Lido em: https://github.com/solidjs/solid (README), em 2026-11-15;
-  relido na cópia =acervo/paginas-web/solidjs2026f-solid-readme.md=, de
-  2026-11-28, o README do ramo 1.x, o da versão das implementações. Em
-  2026-11-28, o README do ramo principal já é o do Solid 2.0, com a mesma
-  ideia em outras palavras (“it compiles templates to real DOM nodes”).
-- Observação: compilado em 2026-11-15 com o babel-preset-solid 1.9.15, do
+- Trecho: “Instead of a Virtual DOM, it compiles templates to real DOM
+  nodes and updates them with fine-grained reactivity.” (l. 11); “The
+  component body runs **once**. The `{doubled()}` expression is the only
+  thing that re-renders when `count` changes — Solid compiles JSX to real
+  DOM nodes and tracks the `count()` read at that one DOM position.” (l.
+  31)
+- Lido em: =acervo/solidjs2026f-solid-readme.solid2.md=, l. 11 e 31, o
+  README do pacote solid-js 2.0.4.
+- Observação: até 2026-12-03, a chave era o README do ramo 1.x
+  (=acervo/paginas-web/solidjs2026f-solid-readme.md=, lido em 2026-11-15 e
+  2026-11-28), com “//The compiler pulls out any static HTML”, que o
+  README do 2.0.4 não traz; o template criado uma vez vem de Carniato
+  (2026). Compilado em 2026-11-15 com o babel-preset-solid 1.9.15, do
   vite-plugin-solid das implementações, =<p class="total">Total:
   {contagem()}</p>= vira =_$template(`<p class=total>Total: `)= e
   =_$insert(_el$, contagem, null)=: o template se cria uma vez, e o
-  =insert= recebe a função =contagem=, sem chamá-la. Literatura cinzenta;
-  a diferença entre reler e não reler o componente é de Lee, Ahn e Yi
-  (2025, p. 289:38), revisados.
-- Conferido: 2026-11-15; na cópia, em 2026-11-28.
+  =insert= recebe a função =contagem=, sem chamá-la; a compilação não se
+  refez com o compilador do Solid 2. Literatura cinzenta; a diferença
+  entre reler e não reler o componente é de Lee, Ahn e Yi (2025, p.
+  289:38), revisados.
+- Conferido: 2026-11-15; na cópia do 1.x, em 2026-11-28; na do 2.0.4, em
+  2026-12-03.
 * [[file:../comparacao.org::No Solid, a tela também se monta em JSX][comparacao: No Solid, a tela também se monta em JSX]] (a tela em JSX)
 - Frase: “No Solid, a tela também se monta em JSX (SolidJS, 2026f)”
-- Trecho: “Solid compiles your JSX down to efficient real DOM updates.”
-  (l. 74); “To use Solid with JSX (_recommended_), run:” (l. 147).
-- Lido em: =acervo/paginas-web/solidjs2026f-solid-readme.md=, l. 74 e
-  147.
-- Observação: o README chama o JSX de recomendado, e não de único; a
-  frase fala das implementações deste trabalho, que usam JSX. Checagem
-  adversarial da v0.13, passada 2.
-- Conferido: 2026-11-28.
+- Trecho: o contador do README em JSX, “return <button onClick={() =>
+  setCount(c => c + 1)}>{doubled()}</button>;” (l. 23), e “Solid compiles
+  JSX to real DOM nodes” (l. 31).
+- Lido em: =acervo/solidjs2026f-solid-readme.solid2.md=, l. 23 e 31.
+- Observação: o README do 2.0.4 cita também o =@solidjs/h= (l. 63), um
+  renderizador sem JSX: o JSX não é o único caminho, e a frase fala das
+  implementações deste trabalho, que usam JSX. Até 2026-12-03, o trecho
+  era o do README do 1.x (l. 74 e 147), que chamava o JSX de recomendado.
+  Checagem adversarial da v0.13, passada 2.
+- Conferido: 2026-11-28; na cópia do 2.0.4, em 2026-12-03.
