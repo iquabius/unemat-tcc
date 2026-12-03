@@ -99,5 +99,21 @@ export default function filtro(
       expect(await linhas().first().textContent()).toContain("FLA × PAL");
       expect(await placar()).toBe("1 × 0");
     });
+    // Com dois resultados, o "Próximo" fica desabilitado no CAM × CRU e só
+    // se habilita quando a seleção passa ao COR × SAO: o foco tem de esperar
+    // a tela mostrar a seleção nova.
+    it("o anterior que fica desabilitado passa o foco ao próximo entre dois resultados", async () => {
+      await buscar("C");
+      await tela.avancar(ESPERA + LATENCIA);
+      expect(await linhas().count()).toBe(2);
+      await tela.clicarNaLinha("CAM × CRU");
+      await tela.focar(".anterior");
+      expect(await tela.desabilitados()).toEqual([false, true]);
+      await tela.anterior();
+      expect([await tela.selecionadas(), await tela.foco()]).toEqual([
+        ["COR × SAO"],
+        "proximo",
+      ]);
+    });
   });
 }

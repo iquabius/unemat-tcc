@@ -40,3 +40,9 @@ O campo Time deve pedir ao servidor os jogos cuja sigla contém a busca, sem dis
 
 - **QUANDO** o usuário digita " fla ", no minuto 0 do FLA × PAL, e chega o lote do minuto 2
 - **ENTÃO** a única linha é FLA × PAL e seu placar passa de 0 × 0 a 1 × 0
+
+#### Scenario: o anterior que fica desabilitado passa o foco ao próximo entre dois resultados
+
+- **DADO** a busca C, com COR × SAO e CAM × CRU na tabela, e o CAM × CRU selecionado, com o foco no "Anterior"
+- **QUANDO** o usuário clica no "Anterior", e o COR × SAO, o primeiro resultado, fica selecionado
+- **ENTÃO** o foco passa ao "Próximo", que estava desabilitado até a seleção mudar
