@@ -48,9 +48,9 @@
   component's DOM.”
 - Lido em: =acervo/google2026d-lit-lifecycle.html=.
 - Observação: a fonte diz que o =render()= roda de novo, e com ele o
-  derivado que se escreve nele, como o total do Contador
-  (=interfaces-graficas/contador/nucleo/lit+lista/src/main.ts=), os erros
-  da Reserva e a condição do botão no Login. A frase não diz que todo
+  derivado que se escreve nele, como os erros da Reserva
+  (=interfaces-graficas/reserva-de-passagem/nucleo/lit/src/main.ts=) e a
+  condição do botão no Login. A frase não diz que todo
   derivado se escreve no =render()=: na Planilha, o =propagar()= do
   tratador recalcula as células, e o =render()= só lê os valores
   (=interfaces-graficas/planilha/nucleo/lit/src/main.ts=), porque a
