@@ -165,3 +165,43 @@ antes do commit.
   =../web-component+reconexao+bolao+frequencia+filtro/README.org=, na tag v0.13,
   seção "Mudança: a mensagem sem resultado sai do domínio". Conformidade
   desta pasta: 45 de 45, e as capturas ficaram iguais às versionadas.
+
+* Mudança: o foco entre dois resultados
+
+  Com o filtro "C", que deixa só o COR × SAO e o CAM × CRU, o "Anterior"
+  no CAM × CRU passava o foco ao "Próximo" ainda desabilitado, e o foco
+  se perdia (medido em 03/12/2026; o registro está em
+  =docs/achados-das-implementacoes.md=, entrada de 03/12/2026). O
+  =andar= passa a mostrar a seleção nova antes do =focus()=:
+  =flushSync(() => setSelecionado(codigo))=, do =react-dom= 19.3.0
+  (=cjs/react-dom.production.js:89=; o tipo, em =@types/react-dom=
+  19.3.0, =index.d.ts:61=), decisão do autor de 03/12/2026.
+
+** Receita, escrita antes da primeira pasta
+
+   A mesma vale para o =flush()= do Solid com filtro:
+   - Objetivo: o botão que fica desabilitado com o foco o passa ao
+     outro também com dois resultados, como a especificação pede no
+     requisito da navegação.
+   - Cenário que a confere: "o anterior que fica desabilitado passa o
+     foco ao próximo entre dois resultados", novo no módulo do filtro.
+   - Passos, na ordem: o cenário, que reprova a pasta; a escrita que
+     mostra a seleção antes do =focus()=; o teste e as capturas.
+
+** Fontes
+
+   A licença de react.dev (CC BY 4.0) está na seção Fontes da seleção
+   do jogo em [[file:../react/README.org][../react/README.org]].
+
+   - react.dev, "flushSync",
+     [[https://react.dev/reference/react-dom/flushSync]], lida em
+     2026-12-03, no nível 1 da ordem (o React 19, a versão maior do
+     =react-dom= 19.3.0 fixado): o =flushSync= força o React a
+     atualizar o DOM na hora e serve para "integrating with third-party
+     code like browser APIs"; o =focus()= do DOM é esse caso.
+
+** O que o teste pegou
+
+   Antes do conserto, o cenário novo reprovou a pasta, e o Web Component
+   com filtro passou. Conformidade desta pasta: 46 de 46, e as capturas
+   ficaram iguais às versionadas.

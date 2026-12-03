@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
+import { flushSync } from "react-dom";
 import { createRoot } from "react-dom/client";
 import {
   ESPERA_FILTRO_MS,
@@ -103,7 +104,9 @@ function PainelDePlacares() {
   }
 
   // O botão com o foco que fica desabilitado passa o foco ao outro, para
-  // quem usa o teclado não o perder na página.
+  // quem usa o teclado não o perder na página. Com dois resultados, o
+  // outro só se habilita com a seleção nova na tela, e o flushSync a
+  // mostra antes do focus().
   function andar(passo: -1 | 1) {
     const [botao, outro] =
       passo < 0
@@ -112,7 +115,7 @@ function PainelDePlacares() {
     const codigo = vizinhoVisivel(jogos, selecionado, passo);
     if (codigo === undefined) return;
     const tinhaFoco = document.activeElement === botao;
-    setSelecionado(codigo);
+    flushSync(() => setSelecionado(codigo));
     if (tinhaFoco && vizinhoVisivel(jogos, codigo, passo) === undefined)
       outro?.focus();
   }
