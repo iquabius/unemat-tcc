@@ -14,9 +14,9 @@ dela (o `dominio.ts`, que o Contador não tem, o `estilo.css`, o
 uma subpasta por tecnologia em
 até três grupos (ADR 0025): `nucleo/`, com as implementações do
 núcleo, as que a análise lê (ADR 0013), o Web Component, o Lit, o React
-e o Solid nas cinco interfaces e, a partir da terceira rodada, as seis
-dela no Login e no Placar ao Vivo (ADR 0029), que em 16/11/2026 ainda
-não têm pasta; e, opcional, `entorno/`, a do entorno
+e o Solid nas cinco interfaces e, na rodada da refatoração, as seis
+colunas dela no Login e no Placar ao Vivo (ADR 0029), que em 02/12/2026
+ainda não têm pasta; e, opcional, `entorno/`, a do entorno
 do núcleo, que nenhuma interface tem desde 09/11/2026, quando o Lit e o
 Solid passaram a `nucleo/`; o Cycle.js, que iria para lá, foi aos
 trabalhos futuros (ADR 0042). O terceiro grupo, `reserva/`, também é
@@ -175,7 +175,7 @@ de cada tecnologia o segue no commit dela.
 ### Interface nova
 
 A interface nova entra como *delta spec*,
-como a mudança entre rodadas ("Mudança numa especificação", abaixo),
+como a mudança comparada ("Mudança numa especificação", abaixo),
 para a especificação ser revisada antes do código:
 
 1. `npm run openspec -- new change especificar-<interface>`. O delta, em
@@ -195,10 +195,14 @@ para a especificação ser revisada antes do código:
 
 ### Mudança numa especificação
 
-A mudança entre rodadas, cada funcionalidade e requisito de combinação
-de fluxos de eventos da segunda rodada, entra como *delta spec*, pelos passos
-abaixo, e o delta arquivado é o que o texto cita como a mudança da
-rodada (ADR 0030).
+A mudança comparada da rodada da refatoração (a quarentena do Login e
+o filtro do Placar ao Vivo, ADR 0050), uma mudança no OpenSpec, entra
+como *delta spec*, pelos passos abaixo, e o delta arquivado é o que o
+texto cita como a mudança (ADR 0030). A rodada do código que cresce,
+que saiu da avaliação em 02/12/2026 (ADR 0029), fazia 12
+mudanças nas cinco interfaces, a quarentena e o filtro entre elas,
+sobre o código que crescia; a tag v0.13 guarda as pastas, os
+deltas e os testes delas.
 
 Cada versão, um nó do grafo das versões, é uma pasta, com o teste
 dela, e a saída de cada comparação vem do `git diff --no-index` entre
@@ -207,12 +211,15 @@ duas pastas e se grava num `.diff`, sem commit nem ramo por versão
 (tcc-q8bi).
 
 - **A pasta.** A versão fica ao lado da pasta da tecnologia, no mesmo
-  grupo, com as mudanças que ela tem depois de "+", na ordem da lista
-  do ADR 0029: `login-com-quarentena/nucleo/react+lembrar/`,
-  `nucleo/react+lembrar+quarentena/`, a mudança comparada sobre o
-  código da primeira rodada em `nucleo/react+quarentena/`, e, na
-  terceira rodada, `nucleo/react-reducer+lembrar/` e
-  `nucleo/react-reducer+lembrar+quarentena/`. A primeira rodada fica
+  grupo, com as mudanças que ela tem depois de "+": a mudança comparada
+  sobre o código da primeira rodada em
+  `login-com-quarentena/nucleo/react+quarentena/`, e, em cada passo da
+  rodada da refatoração, a refatoração numa pasta da coluna nova, como
+  `nucleo/react-reducer/`, e a mesma mudança na notação nova, como
+  `nucleo/react-reducer+quarentena/`; o primeiro passo de cada tecnologia
+  parte de `nucleo/<tecnologia>/`, e os outros, da coluna do passo
+  anterior (seção "Rodada da refatoração e entorno do núcleo: uma
+  pasta por versão"). A primeira rodada fica
   em `nucleo/<tecnologia>/`. Na mesma profundidade, os caminhos
   relativos ao `dominio.ts`, ao `estilo.css` e à `pagina.ts` não
   mudam, e a saída do `git diff` mostra só a mudança. O nome curto de
@@ -247,7 +254,7 @@ duas pastas e se grava num `.diff`, sem commit nem ramo por versão
   `cenas/<mudança>.mts` exporta `cenas` e acrescenta ou substitui
   cenas pelo nome.
 - **Os `.diff`.** `<interface>/comparacoes/<origem>..<destino>.diff`
-  (`react..react+lembrar.diff`), gravados por um script a partir da
+  (`react..react+quarentena.diff`), gravados por um script a partir da
   lista das arestas do grafo, só com os arquivos versionados (sem
   `dist/` nem `node_modules/`) e sem o `README.org` da pasta (seção
   "Receita, fontes e registro de cada mudança"), e conferidos por um
@@ -334,7 +341,7 @@ A mudança não se porta para o código de `autorais/`, que é registro.
 O código das interfaces é escrito por agentes de IA, e o caminho de um
 agente não é o de um programador humano. Por isso, todo agente que
 implementa uma interface ou faz nela uma mudança, a refatoração e o
-passo da terceira rodada inclusive, fixa antes o que vai fazer, busca a
+passo da rodada da refatoração inclusive, fixa antes o que vai fazer, busca a
 forma numa ordem fixa de fontes e registra o caminho ao lado do código,
 para a análise da fase 2 ter os detalhes de cada mudança (decisões do
 autor de 10/11/2026, tcc-q6zr).
@@ -349,8 +356,8 @@ acusou. A saída que conta é a menor que se achou no uso que a
 documentação de cada tecnologia recomenda (ADR 0050):
 
 - a base é fixa: o código da primeira rodada, com o contrato, e, na
-  terceira, o de cada coluna nova, refatorado até a versão anterior à
-  mudança comparada, e nenhum se reescreve para encurtar a saída;
+  rodada da refatoração, o de cada coluna nova, refatorado a partir
+  dele, e nenhum se reescreve para encurtar a saída;
 - valem só as formas com o que a tecnologia traz, e o contrato de
   responsabilidades continua valendo depois da mudança;
 - antes da leitura, outro agente tenta encurtar a saída de cada
@@ -410,8 +417,8 @@ quebraria, vale o contrato, e o `README.org` diz a forma recusada.
 ### O registro por pasta: `README.org`
 
 Cada pasta de implementação ou de versão
-(`login-com-quarentena/nucleo/react/`, `nucleo/react+lembrar/`,
-`nucleo/web-component-effect+lembrar/`) tem um `README.org` ao lado do código,
+(`login-com-quarentena/nucleo/react/`, `nucleo/react+quarentena/`,
+`nucleo/web-component-effect+quarentena/`) tem um `README.org` ao lado do código,
 no git, que entra no commit da pasta. O nome segue a convenção dos
 arquivos de nome padronizado (`README.org`, `AGENTS.md`), e as
 minúsculas ficam para os nomes que o projeto inventa. A nota da tarefa
@@ -419,8 +426,8 @@ do `bd` só aponta para ele. É outro arquivo que o `README.org` da
 interface, que fica com a apresentação (seção "Especificação:
 OpenSpec").
 
-Na pasta copiada da versão anterior, por uma mudança entre rodadas ou
-por um passo da terceira rodada, o `README.org` registra o que a criou,
+Na pasta copiada da versão anterior, por uma mudança comparada ou
+por um passo da rodada da refatoração, o `README.org` registra o que a criou,
 e não o da anterior: ele começa um arquivo novo, que aponta para o da
 anterior. Na primeira rodada, a pasta se edita no lugar, e o
 `README.org` ganha uma seção por mudança dentro da rodada, na ordem dos
@@ -452,8 +459,8 @@ O que ele registra, em toda pasta:
   "Teste de conformidade na web", último item) com o resultado;
 - o que ficou para o autor confirmar.
 
-Na mudança da segunda e da terceira rodada, para a viscosidade e as DCs
-da modificação, também:
+Na mudança comparada e nos passos da rodada da refatoração, para a
+viscosidade e as DCs da modificação, também:
 
 - cada edição, na ordem, com o arquivo e se ela faz a mudança ou só
   restaura a consistência que outra quebrou, a de efeito dominó
@@ -489,7 +496,7 @@ O que vale para mais de uma pasta vai a
 `README.org` da pasta. O caso que motivou a regra: os detalhes da
 ponte do Web Component ao Effect (tcc-rlxs) ficaram na nota da
 tarefa e num protótipo fora do git, com só um resumo neste arquivo
-(seção "Terceira rodada e entorno do núcleo: uma pasta por versão"), e
+(seção "Rodada da refatoração e entorno do núcleo: uma pasta por versão"), e
 as pastas da coluna `web-component-effect` vão precisar deles.
 
 ## Interface ou implementação nova
@@ -505,8 +512,8 @@ as pastas da coluna `web-component-effect` vão precisar deles.
   os tipos de viagem da Reserva, vão em objeto literal com `as const`, e
   não em `enum` (TypeScript Handbook, *Enums*, "Objects vs Enums").
   Entra no domínio, numa função, a regra que a especificação dá, para se
-  escrever num lugar só, como "O total soma os pontos dos quatro jogos"
-  do bolão e o requisito "Campo desabilitado não conta" da Reserva; a
+  escrever num lugar só, como o requisito "Campo desabilitado não
+  conta" da Reserva; a
   função que só daria nome a um `!`, a um `===` ou a um `.some(Boolean)`
   não entra. A escolha entre os valores pelo estado
   (`MENSAGENS[situacao]`), a conversão do resultado para a tela (o
@@ -517,7 +524,7 @@ as pastas da coluna `web-component-effect` vão precisar deles.
   diz, no Derivado, de que regra sai cada derivado.
 - As escolhas de projeto seguem um contrato de responsabilidades comum
   às tecnologias da interface, fixado antes da leitura da primeira
-  rodada e mantido depois de cada mudança da segunda (ADR 0048): quem
+  rodada e mantido depois da mudança comparada (ADR 0048): quem
   guarda cada estado, onde fica o derivado, quem recebe o evento e
   altera o estado, de que forma o estado chega à tela e quanto cada
   componente abrange. A forma comum é a que a documentação de uma das
@@ -561,22 +568,16 @@ as pastas da coluna `web-component-effect` vão precisar deles.
   `disconnectedCallback`; no React, o
   `createRoot(conteiner).render(...)` e o `unmount()` da raiz; no Solid,
   o `render(...)`, que já devolve o `dispose`. O `index.html` traz o
-  contêiner, `<main id="raiz" class="<classe do layout>">`; no Contador
-  com reordenação e na Planilha com salvamento, ele é um
-  `<div id="raiz">`, e a implementação monta o próprio `<main>` dentro
-  dele. A limpeza ao sair da tela (o `disconnectedCallback`, o retorno
-  do `useEffect`, o `onCleanup`) fica na implementação: é o que se
-  compara. O Contador até a versão com lista e a Planilha até a versão
-  com referência circular, que nada abrem, como na primeira rodada (ADR
-  0029), montam direto
-  no `index.html`, sem a página. No Contador com reordenação, a página
-  comum permite conferir o cancelamento do arraste ao sair da tela, e
-  na Planilha com salvamento, o dos pedidos.
+  contêiner, `<main id="raiz" class="<classe do layout>">`. A limpeza ao
+  sair da tela (o `disconnectedCallback`, o retorno do `useEffect`, o
+  `onCleanup`) fica na implementação: é o que se compara. O Contador e
+  a Planilha, que nada abrem (ADR 0029), montam direto no
+  `index.html`, sem a página.
 - Crie o `cenas.mts` da interface (estados a capturar), gere as capturas com
   `npm run capturas -- <interface>` e versione-as no mesmo commit.
 - Implementações web em TypeScript, sem bibliotecas além do que cada
   tecnologia traz (ADR 0029): o RxJS e o Effect só nas implementações da
-  terceira rodada que os nomeiam, e as bibliotecas do entorno do núcleo só
+  rodada da refatoração que os nomeiam, e as bibliotecas do entorno do núcleo só
   nele (seção seguinte).
 - No Web Component, o esqueleto da tela se escreve em HTML num texto
   (marcado `/* HTML */`), atribuído ao `innerHTML` uma vez, e as partes
@@ -586,14 +587,12 @@ as pastas da coluna `web-component-effect` vão precisar deles.
   muda por `textContent`,
   atributos e `hidden` nos nós já montados, e a coleção que muda se
   altera no lugar: a linha nova entra por `append`, a que sai, por
-  `remove()`, e a que se move, por `insertBefore`, como no Contador, e
-  a que o filtro tira da vista ganha `hidden`, como no Placar ao Vivo;
+  `remove()`, e a que o filtro tira da vista ganha `hidden`, como no Placar ao Vivo;
   quando uma regra de `display` do `estilo.css` venceria o `hidden`, o
   mesmo arquivo traz a regra `[hidden]` com
   `display: none !important`, como o do Placar ao Vivo. Nenhum dado
   entra no `innerHTML`: o texto vai por `textContent` ou pelo `append`
-  de um texto, que também cria um nó de texto, como o código do jogo
-  na linha do bolão do Placar ao Vivo, e o tratador de
+  de um texto, que também cria um nó de texto, e o tratador de
   um item, por `addEventListener` no elemento criado, e não por
   delegação com `data-*`. Nas amostras de programas reais sem
   biblioteca lidas em 15/10/2026 e 21/10/2026
@@ -636,8 +635,7 @@ as pastas da coluna `web-component-effect` vão precisar deles.
   0048): a mesma classe, registrada
   com `customElements.define`, a mesma orquestração e o mesmo gancho de
   montagem da página comum, ou a montagem direta no `index.html` no
-  Contador até a versão com lista e na Planilha até a versão com
-  referência circular. A forma de cada parte,
+  Contador e na Planilha. A forma de cada parte,
   abaixo, vem das sete
   implementações (25/10/2026):
   - sem *shadow DOM*: `createRenderRoot()` devolve o próprio elemento,
@@ -658,19 +656,19 @@ as pastas da coluna `web-component-effect` vão precisar deles.
     de `createElement`, porque é isso que a re-renderização muda na
     montagem; o `repeat` do Lit, que guarda cada item pela chave, só
     onde a identidade do nó de cada item importa: onde os itens se
-    reordenam, ou entram e saem do meio da lista, como no Contador com
-    lista, em que o `map` reaproveitaria o nó da linha removida para a
-    seguinte; nenhuma das cinco o pede na primeira rodada;
+    reordenam, ou entram e saem do meio da lista, em que o `map`
+    reaproveitaria o nó da linha removida para a seguinte; nenhuma das
+    cinco o pede;
   - o campo de texto leva o estado pelo `.value` quando o programa troca
     o texto dele depois de o usuário o editar, como o Esc da Planilha e,
     até 09/11/2026, a escolha da Busca, porque, depois da edição, o
     atributo `value` já não muda o texto mostrado; a Reserva, que na
     primeira rodada só escreve a data de hoje ao abrir, usa o mesmo
-    `.value`, como o Login com o nome lembrado. O Lit só
+    `.value`. O Lit só
     escreve no campo o valor que mudou desde o último `render()`, e por
     isso o tratador do `@input` copia cada tecla para o estado; o campo
-    que só se lê, como a senha do Login e o nome nas versões sem o nome
-    lembrado, só copia, sem `.value`;
+    que só se lê, como o nome e a senha do Login, só copia, sem
+    `.value`;
   - a orquestração (a requisição, o relógio, a conexão, o ouvinte) se
     escreve como no Web Component, no tratador, no `connectedCallback`
     e no `disconnectedCallback`, que chamam o `super`, e não como no
@@ -709,21 +707,23 @@ as pastas da coluna `web-component-effect` vão precisar deles.
   com os memos, que o Solid mantém, e se declaram (o `contrato.md` de
   cada interface).
 
-## Terceira rodada e entorno do núcleo: uma pasta por versão
+## Rodada da refatoração e entorno do núcleo: uma pasta por versão
 
-A terceira rodada refatora o código da segunda do Login e do Placar ao
-Vivo, um modo de um eixo por passo, sem mudar o comportamento: cada
+A rodada da refatoração, a segunda, refatora o código da primeira do
+Login e do Placar ao Vivo, um modo de um eixo por passo, sem mudar o comportamento: cada
 passo chega a uma implementação nova, numa subpasta própria ao lado da
 de que parte, porque as leituras comparam as duas: o React e o Solid
 nas três orquestrações, o Web Component com Effect e o React com
 derivados no RxJS (ADRs 0013 e 0029; os nomes, decisões do autor em
-31/10/2026 e 08/11/2026). Cada passo parte da versão anterior à
-mudança comparada e dá duas pastas por interface, a refatoração e a
-mesma mudança feita na notação nova, para a viscosidade (ADR 0050): no
-Login, `react-reducer+lembrar/` e `react-reducer+lembrar+quarentena/`,
-24 pastas nos seis passos das duas interfaces (seção "Mudança numa
-especificação"). Cada pasta passa no teste de conformidade e nas cenas
-da segunda rodada, e o nome da coluna (`react-reducer`) entra no
+31/10/2026 e 08/11/2026). Cada passo parte da versão sem a mudança
+comparada e dá duas pastas por interface, a refatoração e a mesma
+mudança feita na notação nova, para a viscosidade (ADR 0050): no
+Login, `react-reducer/` e `react-reducer+quarentena/`, 24 pastas nos
+seis passos das duas interfaces (seção "Mudança numa especificação").
+Cada pasta passa no teste de conformidade e nas cenas que o nome dela
+compõe, a base e os módulos das mudanças depois do "+" (seção
+"Mudança numa especificação"): `react-reducer/` nos de `react/`, e
+`react-reducer+quarentena/` nos de `react+quarentena/`. O nome da coluna (`react-reducer`) entra no
 `TECNOLOGIAS` do `implementacoes-web.mts` no commit da primeira pasta
 dela; os *workspaces* do `package.json` já cobrem toda subpasta de
 `nucleo/` e de `entorno/`. As colunas, em `nucleo/`, que nas pastas
@@ -764,7 +764,7 @@ levam as mudanças depois do "+":
 Duas leituras atravessam a propagação sem pasta nova, com as listagens
 lado a lado (`docs/duas-comparacoes.md`): `react-reducer/` contra
 `solid-reducer/`, e `react-rxjs/` contra `solid-rxjs/`. Com `react/`
-contra `solid/`, que vem da segunda rodada, elas fecham o quadrado do
+contra `solid/`, que vem da primeira rodada, elas fecham o quadrado do
 React e do Solid nas três orquestrações (ADR 0029).
 
 A ponte do React ao RxJS se escreve com o `useSyncExternalStore`, que
@@ -788,9 +788,9 @@ ecossistema não entram: vão aos trabalhos futuros da conclusão (ADRs
 
 No entorno do núcleo, em `entorno/`, a tecnologia parte de uma
 implementação do núcleo num passo só, numa pasta própria, e o passo que
-muda mais de uma coisa se declara. O Lit e o Solid são do núcleo e
-seguem na segunda rodada até onde o corte do ADR 0029 deixar (ADR
-0013), em `nucleo/`. Nenhuma interface tem `entorno/`: o ADR 0042
+muda mais de uma coisa se declara. O Lit e o Solid são do núcleo (ADR
+0013), em `nucleo/`, e, das colunas da rodada da refatoração (acima),
+nenhuma parte do Lit. Nenhuma interface tem `entorno/`: o ADR 0042
 levou aos trabalhos futuros, em 10/11/2026, o `cycle/`, que,
 no Login e no Placar ao Vivo, partiria do React com derivados no RxJS,
 com o Cycle.js (`@cycle/run` 5.7.0, `@cycle/dom` 23.1.0, `xstream`
@@ -900,7 +900,7 @@ dela. A contagem sai da mesma execução do Vitest e da mesma
 conferência, sem rodar o teste uma vez por pasta. É a contagem que o
 `README.org` de uma pasta registra, como os do Placar ao Vivo
 ("Conformidade desta pasta: 43 de 43") e os da Reserva de Passagem
-("28 de 28", "36 de 36"), e que a mensagem do commit da pasta cita.
+("22 de 22"), e que a mensagem do commit da pasta cita.
 
 O `bin/testes-da-revisao.py` o roda nas interfaces que o ramo muda.
 
@@ -933,9 +933,8 @@ O `bin/testes-da-revisao.py` o roda nas interfaces que o ramo muda.
   elemento na abertura (`tela.guardar`), muda a mensagem e confere que
   o seletor ainda dá nele (`tela.mesmo`) e que ele tem o papel.
 - **Limpeza ao sair da tela.** Na interface que abre requisições, relógios
-  ou inscrições (o Login, o Placar ao Vivo, a Reserva de Passagem e,
-  a partir da versão com salvamento, a Planilha; o Contador e a Planilha
-  da primeira rodada nada abrem, ADR 0029), o
+  ou inscrições (o Login, o Placar ao Vivo e a Reserva de Passagem; o
+  Contador e a Planilha nada abrem, ADR 0029), o
   `dominio.ts` conta o que está aberto numa função em `globalThis`, como o
   `contarAbertos()` do Login, e a página que hospeda a interface
   (`interfaces-graficas/pagina.ts`) a tira da página na rota `#/` e a põe
@@ -957,7 +956,7 @@ abaixo deixa de fora, passa pelo Prettier 3.9.10, fixado em
 `interfaces-graficas/package.json`, com 80 colunas
 (`interfaces-graficas/.editorconfig`) e o resto no padrão dele (tcc-6wha,
 12/10/2026). Duas razões: a contagem de linhas da concisão e a saída do
-`git diff` da segunda rodada (ADRs 0017 e 0029) não podem depender de
+`git diff` da rodada da refatoração (ADRs 0017 e 0029) não podem depender de
 como o código foi quebrado à mão, e 80 colunas cabem numa coluna do
 PDF em 8 pt.
 

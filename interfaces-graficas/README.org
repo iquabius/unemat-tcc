@@ -3,8 +3,8 @@
 Cada interface do /benchmark/ de notação tem uma pasta, e cada
 tecnologia uma subpasta por versão em =nucleo/=, com as implementações
 do núcleo, as que a análise lê: o Web Component, o Lit, o React e o
-Solid, e, a partir da terceira rodada, as seis dela no Login e no Placar
-ao Vivo, que em 2026-11-16 ainda não têm pasta
+Solid, e, na rodada da refatoração, as seis colunas dela no Login e no
+Placar ao Vivo, que em 2026-12-02 ainda não têm pasta
 (=interfaces-graficas/<interface>/nucleo/<tecnologia ou coluna>[+<mudanças>]/=).
 Os grupos opcionais, =entorno/=, sem interface desde 2026-11-09, com o
 Cycle.js nos trabalhos futuros, e =reserva/=, estão no
@@ -61,7 +61,7 @@ recupera tudo.
   | =nucleo/react=               | React                                                    |
   | =nucleo/solid=               | Solid (/signals/)                                        |
 
-  A terceira rodada acrescenta, no Login e no Placar ao Vivo, uma
+  A rodada da refatoração acrescenta, no Login e no Placar ao Vivo, uma
   subpasta por versão, duas por implementação,
   com a forma dita no [[file:AGENTS.md][interfaces-graficas/AGENTS.md]].
 
@@ -134,7 +134,7 @@ recupera tudo.
   =interfaces-graficas/openspec/specs/<interface>/spec.md=, no esquema
   /spec-driven/ do [[https://openspec.dev][OpenSpec]] (1.14.1, fixado em
   =package.json=): requisitos e cenários, em português, com os cabeçalhos
-  que o OpenSpec lê em inglês. A mudança entre rodadas é uma pasta em
+  que o OpenSpec lê em inglês. A mudança comparada é uma pasta em
   =interfaces-graficas/openspec/changes/=, com a proposta e o /delta
   spec/; arquivada, ela se funde na especificação viva e vai para
   =changes/archive/=. A mudança dentro de uma rodada edita o =spec.md=
