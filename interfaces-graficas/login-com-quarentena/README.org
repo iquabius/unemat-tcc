@@ -14,7 +14,9 @@ O servidor é simulado em =dominio.ts=, com a forma de uma chamada =fetch=:
 repetirem. O relógio da sessão também fica no domínio,
 =iniciarRelogio=, que recebe a função de cada tique e devolve a função que o para, para a limpeza
 ao sair da tela se conferir pela contagem: =contarAbertos()= diz quantas
-requisições, relógios e canais estão abertos. O canal é o
+requisições, relógios e canais estão abertos, e =contarInscricoes()=,
+quantas inscrições num fluxo do RxJS, que as colunas com ele registram
+por =registrarInscricao=. O canal é o
 =BroadcastChannel= com que o "Sair" avisa as outras abas da mesma
 origem, =CanalDaSessao= no domínio.
 

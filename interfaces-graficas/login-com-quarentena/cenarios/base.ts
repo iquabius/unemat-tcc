@@ -15,6 +15,7 @@ class Login extends Tela {
   situacao = () => this.texto(".situacao");
   tempo = () => this.texto(".relogio");
   abertos = () => this.contar("contarAbertos");
+  inscricoes = () => this.contar("contarInscricoes");
   async estado() {
     return {
       situacao: await this.situacao(),
@@ -722,7 +723,8 @@ export default function base(tela: Login, requisito: RegistrarRequisito) {
                 naSessao,
                 await tela.existe(".painel"),
                 await tela.abertos(),
-              ]).toEqual([2, false, 0]);
+                await tela.inscricoes(),
+              ]).toEqual([2, false, 0, 0]);
             });
             e(
               "passam 2 s, e a página volta à rota com a interface",
@@ -760,7 +762,11 @@ export default function base(tela: Login, requisito: RegistrarRequisito) {
           tela.sairDaTela,
           () => {
             it("14 sair na tentativa cancela a requisição", async () => {
-              expect([naTentativa, await tela.abertos()]).toEqual([2, 0]);
+              expect([
+                naTentativa,
+                await tela.abertos(),
+                await tela.inscricoes(),
+              ]).toEqual([2, 0, 0]);
             });
           },
         );
