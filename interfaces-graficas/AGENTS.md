@@ -898,8 +898,8 @@ um cenário sem requisito), o deixa sem resumo. A
 pasta cuja interface não tem teste ou `spec.md` diz isso na linha
 dela. A contagem sai da mesma execução do Vitest e da mesma
 conferência, sem rodar o teste uma vez por pasta. É a contagem que o
-`README.org` de uma pasta registra, como os do Placar ao Vivo
-("Conformidade desta pasta: 43 de 43") e os da Reserva de Passagem
+`README.org` de uma pasta registra, como os das pastas do filtro do
+Placar ao Vivo ("Conformidade desta pasta: 45 de 45") e os da Reserva de Passagem
 ("22 de 22"), e que a mensagem do commit da pasta cita.
 
 O `bin/testes-da-revisao.py` o roda nas interfaces que o ramo muda.
