@@ -35,3 +35,34 @@
   /store/ é granular e se lê sem chamada. Até 2026-12-03, o trecho era o
   da página Stores do 1.x (l. 23 e 115).
 - Conferido: 2026-11-28; na cópia do Solid 2.0, em 2026-12-03.
+
+* [[file:../comparacao.org::Fora o passo de controle, cada passo][comparacao: Fora o passo de controle, cada passo]], sem página (o reconcile)
+- Frase: “A documentação do Solid manda passar pelo =reconcile= o estado
+  novo feito de objetos novos, como o que o /reducer/ devolve, para
+  casá-lo com o anterior e avisar só o que mudou (SolidJS, 2026g); com
+  ele, a cada lote do Placar ao Vivo, o Solid recalcularia na tela só o
+  que mudou em cada jogo, e não também o que o lote repete sem mudança,
+  como no Solid de origem, e o passo ao Solid com mensagem mudaria
+  também a propagação.”
+- Trecho: “When the new array holds new objects, such as a fresh server
+  response, nothing matches them to the old ones; reconcile that inside a
+  projection with a key, or with `reconcile`.” (l. 144); “Each response
+  reconciles into the same proxy by `id`, so items the server did not
+  change keep their identity and their DOM.” (l. 219)
+- Lido em: =acervo/solidjs2026g-stores.solid2.mdx=, l. 144 e 219.
+- Observação: até 2026-12-03, a frase citava a lição “Immutable Stores”
+  do tutorial do Solid 1.x (solidjs2026h), que ligava o /reducer/ ao
+  /store/ com o =reconcile= num =useReducer= próprio; a troca pela página
+  do Solid 2.0 é escolha do autor de 2026-12-03. A página não fala de
+  /reducer/: o “como o que o /reducer/ devolve” é do trabalho, porque o
+  /reducer/ devolve objetos novos. O “avisar só o que mudou” se apoia na
+  l. 219, que é da forma de função do =createStore=, em que cada resposta
+  se reconcilia pelo =id=. A segunda oração é do trabalho: no protótipo
+  de 2026-11-10 (tcc-9pzo,
+  =tmp/prototipos/2026-11-10-solid-mensagem/README.md=, l. 22 e 38-41, e
+  =medicao.md=, seções =placar/origem= e =placar/reconcile=), medido no
+  Solid 1.x, cada lote do Placar recalcula 18 expressões na origem e no
+  /store/ sem o =reconcile= e 5 com ele. No Solid 2.0, o /setter/ que
+  devolve um objeto escreve as chaves presentes e apaga as que faltam (l.
+  133-135), e a medida não se refez.
+- Conferido: 2026-12-03.
