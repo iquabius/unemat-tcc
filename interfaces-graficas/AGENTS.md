@@ -218,8 +218,10 @@ duas pastas e se grava num `.diff`, sem commit nem ramo por versão
   mudam, e a saída do `git diff` mostra só a mudança. O nome curto de
   cada mudança, uma palavra sem acento, se fixa na tcc-p5s6.
 - **O que fica na interface.** O `dominio.ts` e o `estilo.css` são um
-  por interface e só crescem: a regra que uma mudança altera ganha um
-  nome novo, e o antigo fica enquanto uma pasta o usar.
+  por interface e crescem com as mudanças: a regra que uma mudança
+  altera ganha um nome novo, e o antigo fica enquanto uma pasta o usar;
+  o nome que só as pastas removidas usavam sai depois da remoção (seção
+  "Autorais e o que sai da análise").
 - **O teste de cada versão.** O `conformidade.test.ts` monta a suíte do
   Vitest com `cenarios/base.ts` e os módulos `cenarios/<mudança>.ts`,
   na ordem do nome da pasta. Cada módulo exporta por padrão uma
@@ -1083,9 +1085,21 @@ quando for escrita, também o deixa de fora. O `README.org` de lá diz
 de onde veio cada pasta.
 
 Código que sai da análise sai do repositório, com `git rm`, num commit
-só de remoção, com as capturas da tecnologia, que cita o ADR que o
-tirou (decisão do autor em 25/10/2026). Fica só o que o autor mandar
-guardar em `reserva/` (abertura deste arquivo). O Web Component com *signals*, que o
+de remoção, que cita o ADR que o tirou (decisão do autor em
+25/10/2026). Ele apaga as pastas, as capturas e as saídas das
+comparações das versões que saem e, da mudança que nenhuma pasta que
+fica tem, os módulos de cenários e de cenas, a especificação dela em
+`versoes/` e o delta arquivado. Além do que apaga, muda o que
+dependia disso, como o `spec.md` e o `versoes/ordem.txt` sem a mudança (sem
+mudança que sobre, o `spec.md` fica sem os requisitos e os cenários
+delas, e a pasta `versoes/` sai), o `package-lock.json` e o
+`comparacoes/arestas.txt`
+sem as arestas delas (sem aresta que sobre, ele sai com a pasta
+`comparacoes/`).
+Os nomes do domínio e do estilo que só as pastas removidas usavam, os
+contratos e os textos que as citam se alinham em commits próprios
+(decisão do autor de 02/12/2026). Fica só o que o autor mandar guardar
+em `reserva/` (abertura deste arquivo). O Web Component com *signals*, que o
 autor mandou guardar em `fora/` com o código mantido nos comandos daqui
 (decisão de 31/10/2026), saiu do repositório em 11/11/2026, por decisão
 do autor de 10/11/2026, com as capturas; o commit anterior ao da remoção o tem, com
