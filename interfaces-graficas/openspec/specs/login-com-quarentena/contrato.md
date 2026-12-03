@@ -33,7 +33,10 @@ outras abas, que abre com a tela.
 Na versão com quarentena, a coordenação guarda a contagem de falhas,
 e a tela recebe os segundos restantes. No Web Component os segundos
 ficam num campo privado. React e Solid usam o estado da tela e
-acrescentam a chave "quarentena" à situação.
+acrescentam a chave "quarentena" à situação. Nas colunas da rodada da
+refatoração com *reducer* e com RxJS, a contagem fica no estado do
+*reducer*, porque a ação da resposta, que a altera, passa por ele
+(decisão do autor de 03/12/2026).
 
 ## Derivado
 

@@ -1,0 +1,139 @@
+diff --git a/react-reducer/package.json b/react-reducer+quarentena/package.json
+index 50cc0eb..03bfed9 100644
+--- a/react-reducer/package.json
++++ b/react-reducer+quarentena/package.json
+@@ -1,5 +1,5 @@
+ {
+-  "name": "login-com-quarentena-react-reducer",
++  "name": "login-com-quarentena-react-reducer-quarentena",
+   "private": true,
+   "type": "module",
+   "description": "Login com Quarentena em React com useReducer (orquestração por mensagem, propagação por re-renderização)",
+diff --git a/react-reducer/src/main.tsx b/react-reducer+quarentena/src/main.tsx
+index 8b903c1..b852418 100644
+--- a/react-reducer/src/main.tsx
++++ b/react-reducer+quarentena/src/main.tsx
+@@ -3,18 +3,21 @@ import { createRoot } from "react-dom/client";
+ import {
+   AVISO_DE_SAIDA,
+   CanalDaSessao,
++  DURACAO_DA_QUARENTENA,
+   DURACAO_DA_SESSAO,
++  FALHAS_ATE_A_QUARENTENA,
+   MENSAGENS,
+   autenticar,
+   ignorarCancelamento,
+   iniciarRelogio,
+-  podeEntrar,
++  mensagemDaQuarentena,
++  podeEntrarEmQuarentena,
+   tempoDeSessao,
+ } from "../../../dominio";
+ import { hospedar } from "../../../../pagina";
+ import "../../../estilo.css";
+ 
+-type Situacao = keyof typeof MENSAGENS;
++type Situacao = keyof typeof MENSAGENS | "quarentena";
+ 
+ type Estado = {
+   nome: string;
+@@ -22,6 +25,8 @@ type Estado = {
+   senhaVisivel: boolean;
+   situacao: Situacao;
+   segundos: number;
++  falhas: number;
++  restantes: number;
+ };
+ 
+ type Acao =
+@@ -31,6 +36,7 @@ type Acao =
+   | { tipo: "tentar" }
+   | { tipo: "resposta"; valida: boolean }
+   | { tipo: "tique" }
++  | { tipo: "tiqueDaQuarentena" }
+   | { tipo: "sair" }
+   | { tipo: "avisoDeSaida" };
+ 
+@@ -40,6 +46,8 @@ const INICIAL: Estado = {
+   senhaVisivel: false,
+   situacao: "desconectado",
+   segundos: 0,
++  falhas: 0,
++  restantes: 0,
+ };
+ 
+ function reducer(estado: Estado, acao: Acao): Estado {
+@@ -59,14 +67,28 @@ function reducer(estado: Estado, acao: Acao): Estado {
+         situacao: "conectando",
+         segundos: 0,
+       };
+-    case "resposta":
+-      return { ...estado, situacao: acao.valida ? "conectado" : "falha" };
++    case "resposta": {
++      const falhas = acao.valida ? 0 : estado.falhas + 1;
++      return falhas >= FALHAS_ATE_A_QUARENTENA
++        ? {
++            ...estado,
++            falhas,
++            situacao: "quarentena",
++            restantes: DURACAO_DA_QUARENTENA,
++          }
++        : { ...estado, falhas, situacao: acao.valida ? "conectado" : "falha" };
++    }
+     case "tique": {
+       const segundos = estado.segundos + 1;
+       return segundos >= DURACAO_DA_SESSAO
+         ? { ...estado, situacao: "desconectado" }
+         : { ...estado, segundos };
+     }
++    case "tiqueDaQuarentena":
++      // No último tique, as falhas voltam a zero.
++      return estado.restantes > 1
++        ? { ...estado, restantes: estado.restantes - 1 }
++        : { ...estado, falhas: 0, situacao: "desconectado" };
+     case "sair":
+       return { ...estado, situacao: "desconectado" };
+     case "avisoDeSaida":
+@@ -80,7 +102,7 @@ function reducer(estado: Estado, acao: Acao): Estado {
+ 
+ function PainelDeLogin() {
+   const [estado, despachar] = useReducer(reducer, INICIAL);
+-  const { nome, senha, senhaVisivel, situacao, segundos } = estado;
++  const { nome, senha, senhaVisivel, situacao, segundos, restantes } = estado;
+   const controlador = useRef<AbortController | null>(null);
+ 
+   // O relógio vive enquanto a situação for "conectado": qualquer outra
+@@ -91,6 +113,13 @@ function PainelDeLogin() {
+     return iniciarRelogio(() => despachar({ tipo: "tique" }));
+   }, [situacao]);
+ 
++  // O relógio da quarentena vive enquanto a situação for "quarentena", como
++  // o da sessão.
++  useEffect(() => {
++    if (situacao !== "quarentena") return;
++    return iniciarRelogio(() => despachar({ tipo: "tiqueDaQuarentena" }));
++  }, [situacao]);
++
+   // Sem isto, a tentativa continua fora da página.
+   useEffect(() => () => controlador.current?.abort(), []);
+ 
+@@ -154,13 +183,17 @@ function PainelDeLogin() {
+       <button
+         type="button"
+         className="entrar"
+-        disabled={!podeEntrar(nome, senha)}
++        disabled={
++          !podeEntrarEmQuarentena(nome, senha, situacao === "quarentena")
++        }
+         onClick={tentar}
+       >
+         Entrar
+       </button>
+       <p className="situacao" role="status">
+-        {MENSAGENS[situacao]}
++        {situacao === "quarentena"
++          ? mensagemDaQuarentena(restantes)
++          : MENSAGENS[situacao]}
+       </p>
+       {situacao === "conectado" && (
+         <>
