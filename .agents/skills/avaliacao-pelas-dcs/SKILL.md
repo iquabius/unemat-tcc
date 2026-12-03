@@ -73,16 +73,24 @@ Referências desta skill:
    (`git commit -- <arquivos>`). O que vai para o texto passa pela porta
    fechada e pela `revisao-de-texto`; achado de implementação vai para
    `docs/achados-das-implementacoes.md`.
-6. **Interface fora da análise** (a Lista, o Carrinho e o Quadro, que
-   saíram do repositório em 25/10/2026), usada para calibrar a leitura:
-   os mesmos passos, com os arquivos em
+6. **Interface fora da análise**, usada para calibrar a leitura: os
+   mesmos passos, com os arquivos em
    `tmp/pesquisas/AAAA-MM-DD-calibracao-<interface>/`, sem commit e sem
-   ir para o texto. O código está no commit anterior ao que tirou a
-   pasta `fora-da-analise/` (o comando que o acha está em
-   `interfaces-graficas/AGENTS.md`, última seção), e para executar (regra
-   4) use o commit anterior ao movimento de cada pasta, pelo `README.org`
-   de lá, "Rodar". A especificação é o `README.org` da interface, e, no
-   Quadro, o `spec.md` ao lado dele.
+   ir para o texto. São dois grupos, pelo commit que as tirou:
+   - a Lista, o Carrinho, o Quadro e o conversor de moedas, que
+     saíram do repositório em 25/10/2026, com a pasta
+     `fora-da-analise/`: o código está no commit anterior ao que a
+     tirou (o comando que o acha está em `interfaces-graficas/AGENTS.md`,
+     última seção), e para executar (regra 4) use o commit anterior ao
+     movimento de cada pasta, pelo `README.org` de lá, "Rodar". A
+     especificação é o `README.org` da interface, e, no Quadro e no
+     conversor, o `spec.md` ao lado dele;
+   - a Busca com Sugestões e o Desenhador de Círculos, que saíram da
+     análise em 09/11/2026 e do repositório em 10/11/2026: o código, o
+     `README.org` e a especificação em `openspec/specs/<interface>/`
+     estão no commit anterior a f69051e3d ("Tira do repositório a
+     Busca com Sugestões e o Desenhador de Círculos"), e para executar
+     use os comandos de `interfaces-graficas/AGENTS.md` desse commit.
 7. **Celular.** O autor lê o guia e dita no celular: títulos curtos, uma
    DC por seção, listas em vez de tabelas largas, trechos de código curtos
    (até umas 8 linhas, com a linha de começo).
