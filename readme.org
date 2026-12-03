@@ -9,8 +9,8 @@
   Dimensões Cognitivas de Notações, aplicadas ao código. O /benchmark/ de
   notação são cinco interfaces (Contador, Reserva de Passagem, Login com
   Quarentena, Placar ao Vivo e Planilha), implementadas no Web Component,
-  no Lit, no React e no Solid; a avaliação se planeja em três rodadas, a
-  terceira com mais seis modelos de programação no Login e no Placar ao
+  no Lit, no React e no Solid; a avaliação se planeja em duas rodadas, a
+  segunda com mais seis modelos de programação no Login e no Placar ao
   Vivo. Os termos do
   projeto estão no =GLOSSARY.md=.
 
