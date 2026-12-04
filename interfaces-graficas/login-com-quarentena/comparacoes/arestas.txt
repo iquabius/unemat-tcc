@@ -11,3 +11,4 @@ web-component..web-component-effect
 web-component-effect..web-component-effect+quarentena
 solid..solid-reducer
 solid-reducer..solid-reducer+quarentena
+solid-reducer..solid-rxjs

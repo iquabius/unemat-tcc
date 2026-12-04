@@ -1,0 +1,88 @@
+diff --git a/solid-reducer/package.json b/solid-rxjs/package.json
+index f51a922..44f68ce 100644
+--- a/solid-reducer/package.json
++++ b/solid-rxjs/package.json
+@@ -1,8 +1,8 @@
+ {
+-  "name": "login-com-quarentena-solid-reducer",
++  "name": "login-com-quarentena-solid-rxjs",
+   "private": true,
+   "type": "module",
+-  "description": "Login com Quarentena em Solid com reducer (orquestração por mensagem, propagação granular)",
++  "description": "Login com Quarentena em Solid com RxJS (orquestração por acumulação, propagação granular)",
+   "scripts": {
+     "dev": "vite",
+     "build": "tsc -p . && vite build",
+@@ -10,6 +10,7 @@
+   },
+   "dependencies": {
+     "@solidjs/web": "^2.0.4",
++    "rxjs": "^7.8.2",
+     "solid-js": "^2.0.4"
+   },
+   "devDependencies": {
+diff --git a/solid-reducer/src/main.tsx b/solid-rxjs/src/main.tsx
+index 2545cad..560f2f1 100644
+--- a/solid-reducer/src/main.tsx
++++ b/solid-rxjs/src/main.tsx
+@@ -1,5 +1,6 @@
+-import { createEffect, createStore, onSettled, Show, snapshot } from "solid-js";
++import { createEffect, createStore, from, onSettled, Show } from "solid-js";
+ import { render } from "@solidjs/web";
++import { BehaviorSubject, Observable, Subject, defer, scan } from "rxjs";
+ import {
+   AVISO_DE_SAIDA,
+   CanalDaSessao,
+@@ -9,6 +10,7 @@ import {
+   ignorarCancelamento,
+   iniciarRelogio,
+   podeEntrar,
++  registrarInscricao,
+   tempoDeSessao,
+ } from "../../../dominio";
+ import { hospedar } from "../../../../pagina";
+@@ -78,14 +80,37 @@ function reducer(estado: Estado, acao: Acao): Estado {
+   }
+ }
+ 
++// A ponte do fluxo de ações à tela: o scan acumula as ações pelo reducer, e
++// o BehaviorSubject guarda o último estado, que o store derivado recebe pelo
++// from. O scan só corre enquanto a tela está inscrita e recomeça do último
++// estado numa inscrição nova; o from desinscreve ao sair da tela.
++function criarLoja(inicial: Estado) {
++  const acoes$ = new Subject<Acao>();
++  const estado$ = new BehaviorSubject(inicial);
++  const acumulado$ = defer(() =>
++    acoes$.pipe(scan(reducer, estado$.getValue())),
++  );
++  return {
++    despachar: (acao: Acao) => acoes$.next(acao),
++    estado$: new Observable<Estado>((assinante) => {
++      const inscricao = acumulado$.subscribe((estado) => estado$.next(estado));
++      inscricao.add(estado$.subscribe(assinante));
++      inscricao.add(registrarInscricao());
++      return inscricao;
++    }),
++  };
++}
++
+ function PainelDeLogin() {
+-  // O setter troca o primeiro nível pelo objeto que o reducer devolve e
+-  // notifica só as chaves que mudaram; a chave que o objeto omitisse sairia
+-  // do store. O store começa de uma cópia: o do próprio INICIAL voltaria,
+-  // com o estado da tela anterior, na volta à página.
+-  const [estado, setEstado] = createStore({ ...INICIAL });
+-  const despachar = (acao: Acao) =>
+-    setEstado(() => reducer(snapshot(estado), acao));
++  const loja = criarLoja(INICIAL);
++  // O store derivado recebe cada estado que o fluxo emite e notifica só as
++  // chaves que mudaram. O shallow troca os valores por referência, como o
++  // setter do Solid com reducer: sem ele, o store encaixaria os objetos
++  // aninhados que chegam do fluxo nos que já guarda.
++  const [estado] = createStore<Estado>(() => from(loja.estado$), INICIAL, {
++    shallow: true,
++  });
++  const despachar = loja.despachar;
+   let controlador: AbortController | undefined;
+ 
+   // O relógio vive enquanto a situação for "conectado": qualquer outra
