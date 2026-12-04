@@ -1,0 +1,138 @@
+diff --git a/solid-rxjs/package.json b/solid-rxjs+quarentena/package.json
+index 44f68ce..0084633 100644
+--- a/solid-rxjs/package.json
++++ b/solid-rxjs+quarentena/package.json
+@@ -1,5 +1,5 @@
+ {
+-  "name": "login-com-quarentena-solid-rxjs",
++  "name": "login-com-quarentena-solid-rxjs-quarentena",
+   "private": true,
+   "type": "module",
+   "description": "Login com Quarentena em Solid com RxJS (orquestração por acumulação, propagação granular)",
+diff --git a/solid-rxjs/src/main.tsx b/solid-rxjs+quarentena/src/main.tsx
+index 560f2f1..b4e800d 100644
+--- a/solid-rxjs/src/main.tsx
++++ b/solid-rxjs+quarentena/src/main.tsx
+@@ -4,19 +4,22 @@ import { BehaviorSubject, Observable, Subject, defer, scan } from "rxjs";
+ import {
+   AVISO_DE_SAIDA,
+   CanalDaSessao,
++  DURACAO_DA_QUARENTENA,
+   DURACAO_DA_SESSAO,
++  FALHAS_ATE_A_QUARENTENA,
+   MENSAGENS,
+   autenticar,
+   ignorarCancelamento,
+   iniciarRelogio,
+-  podeEntrar,
++  mensagemDaQuarentena,
++  podeEntrarEmQuarentena,
+   registrarInscricao,
+   tempoDeSessao,
+ } from "../../../dominio";
+ import { hospedar } from "../../../../pagina";
+ import "../../../estilo.css";
+ 
+-type Situacao = keyof typeof MENSAGENS;
++type Situacao = keyof typeof MENSAGENS | "quarentena";
+ 
+ type Estado = {
+   nome: string;
+@@ -24,6 +27,8 @@ type Estado = {
+   senhaVisivel: boolean;
+   situacao: Situacao;
+   segundos: number;
++  falhas: number;
++  restantes: number;
+ };
+ 
+ type Acao =
+@@ -33,6 +38,7 @@ type Acao =
+   | { tipo: "tentar" }
+   | { tipo: "resposta"; valida: boolean }
+   | { tipo: "tique" }
++  | { tipo: "tiqueDaQuarentena" }
+   | { tipo: "sair" }
+   | { tipo: "avisoDeSaida" };
+ 
+@@ -42,6 +48,8 @@ const INICIAL: Estado = {
+   senhaVisivel: false,
+   situacao: "desconectado",
+   segundos: 0,
++  falhas: 0,
++  restantes: 0,
+ };
+ 
+ function reducer(estado: Estado, acao: Acao): Estado {
+@@ -61,14 +69,28 @@ function reducer(estado: Estado, acao: Acao): Estado {
+         situacao: "conectando",
+         segundos: 0,
+       };
+-    case "resposta":
+-      return { ...estado, situacao: acao.valida ? "conectado" : "falha" };
++    case "resposta": {
++      const falhas = acao.valida ? 0 : estado.falhas + 1;
++      return falhas >= FALHAS_ATE_A_QUARENTENA
++        ? {
++            ...estado,
++            falhas,
++            situacao: "quarentena",
++            restantes: DURACAO_DA_QUARENTENA,
++          }
++        : { ...estado, falhas, situacao: acao.valida ? "conectado" : "falha" };
++    }
+     case "tique": {
+       const segundos = estado.segundos + 1;
+       return segundos >= DURACAO_DA_SESSAO
+         ? { ...estado, situacao: "desconectado" }
+         : { ...estado, segundos };
+     }
++    case "tiqueDaQuarentena":
++      // No último tique, as falhas voltam a zero.
++      return estado.restantes > 1
++        ? { ...estado, restantes: estado.restantes - 1 }
++        : { ...estado, falhas: 0, situacao: "desconectado" };
+     case "sair":
+       return { ...estado, situacao: "desconectado" };
+     case "avisoDeSaida":
+@@ -124,6 +146,16 @@ function PainelDeLogin() {
+     },
+   );
+ 
++  // O relógio da quarentena vive enquanto a situação for "quarentena", como
++  // o da sessão.
++  createEffect(
++    () => estado.situacao,
++    (atual) => {
++      if (atual !== "quarentena") return;
++      return iniciarRelogio(() => despachar({ tipo: "tiqueDaQuarentena" }));
++    },
++  );
++
+   // Sem isto, a tentativa continua fora da página.
+   onSettled(() => () => controlador?.abort());
+ 
+@@ -189,13 +221,21 @@ function PainelDeLogin() {
+       <button
+         type="button"
+         class="entrar"
+-        disabled={!podeEntrar(estado.nome, estado.senha)}
++        disabled={
++          !podeEntrarEmQuarentena(
++            estado.nome,
++            estado.senha,
++            estado.situacao === "quarentena",
++          )
++        }
+         onClick={tentar}
+       >
+         Entrar
+       </button>
+       <p class="situacao" role="status">
+-        {MENSAGENS[estado.situacao]}
++        {estado.situacao === "quarentena"
++          ? mensagemDaQuarentena(estado.restantes)
++          : MENSAGENS[estado.situacao]}
+       </p>
+       <Show when={estado.situacao === "conectado"}>
+         <p class="relogio">{tempoDeSessao(estado.segundos)}</p>
