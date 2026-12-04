@@ -15,8 +15,8 @@ uma subpasta por tecnologia em
 até três grupos (ADR 0025): `nucleo/`, com as implementações do
 núcleo, as que a análise lê (ADR 0013), o Web Component, o Lit, o React
 e o Solid nas cinco interfaces e, na rodada da refatoração, as seis
-colunas dela no Login e no Placar ao Vivo (ADR 0029), que em 02/12/2026
-ainda não têm pasta; e, opcional, `entorno/`, a do entorno
+colunas dela no Login e no Placar ao Vivo (ADR 0029), todas com pasta
+nas duas interfaces; e, opcional, `entorno/`, a do entorno
 do núcleo, que nenhuma interface tem desde 09/11/2026, quando o Lit e o
 Solid passaram a `nucleo/`; o Cycle.js, que iria para lá, foi aos
 trabalhos futuros (ADR 0042). O terceiro grupo, `reserva/`, também é
@@ -496,8 +496,9 @@ O que vale para mais de uma pasta vai a
 `README.org` da pasta. O caso que motivou a regra: os detalhes da
 ponte do Web Component ao Effect (tcc-rlxs) ficaram na nota da
 tarefa e num protótipo fora do git, com só um resumo neste arquivo
-(seção "Rodada da refatoração e entorno do núcleo: uma pasta por versão"), e
-as pastas da coluna `web-component-effect` vão precisar deles.
+(seção "Rodada da refatoração e entorno do núcleo: uma pasta por versão"),
+e as pastas da coluna `web-component-effect` os registram de novo no
+`README.org` delas.
 
 ## Interface ou implementação nova
 
@@ -786,15 +787,46 @@ com o estado num `BehaviorSubject`, e não com o `@react-rxjs/core`, que
 a esconde no `bind`; a do Solid, com o `from` que vem no `solid-js`; e
 a do Web Component ao Effect, com o `Stream.fromEventListener`. Os
 protótipos do Login testaram em 10/11/2026 a do React e a do Effect,
-com a limpeza ao sair da tela (ADR 0029). Ficam em aberto, nas notas
-das duas tarefas: a contagem das inscrições do RxJS, que o
-`contarAbertos()` do domínio não faz e sem a qual o teste não vê a
-inscrição esquecida, e que a tarefa da rodada escolhe (tcc-uhhg); e o
-agendador por microtarefa do Effect (`Scheduler.MixedScheduler("sync")`
-no `Effect.runFork`), sem o qual o fiber só anda quando o relógio falso
-do teste avança, e 9 das 23 verificações do Login falham, que a nota
-propõe e o autor deve confirmar no começo da rodada (tcc-rlxs);
-a do Solid pelo `from` não teve protótipo. O XState, o `Observable`
+com a limpeza ao sair da tela (ADR 0029). Em 03/12/2026, o autor
+decidiu as formas abaixo: as quatro primeiras no começo da rodada
+(notas da tcc-e0ef e da tcc-prmz), e as duas últimas no meio dela, com
+o registro no `README.org` das pastas
+`placar-ao-vivo/nucleo/web-component-effect/` e
+`login-com-quarentena/nucleo/solid-rxjs/`:
+
+- a ponte do React ao RxJS é a loja preguiçosa do protótipo da
+  tcc-uhhg, escrita no `src/main.tsx` ao lado do *reducer*, sem
+  `useEffect`;
+- a inscrição do RxJS se conta à parte do `contarAbertos()` do Login e
+  do `contarConexoes()` e do `contarRelogios()` do Placar ao Vivo, pelo
+  `registrarInscricao()` e o `contarInscricoes()` do `dominio.ts` das
+  duas, e o teste confere zero nos cenários da limpeza ao sair da tela;
+  somada às outras contagens, ela mudaria os números que a base confere
+  com a tela aberta;
+- o fiber do Effect nasce com o agendador por microtarefa
+  (`this.fiber = Effect.runFork(this.orquestrar(), {`, com
+  `scheduler: new Scheduler.MixedScheduler("sync"),`), com o porquê num
+  comentário: sem ele, o fiber só anda quando o relógio falso do teste
+  avança (tcc-rlxs), e o teste comum não muda;
+- no React com derivados no RxJS, um `map` depois do `scan` devolve a
+  vista, o estado com os derivados, guardada no `BehaviorSubject`, e o
+  `scan` recomeça dela;
+- no Placar ao Vivo com Effect, a seleção da linha e o Anterior e o
+  Próximo vão a *fibers* filhos, como os controles do Login, e o teclado
+  da linha, a um `Stream.callback` escrito à mão, que chama o
+  `preventDefault()` no ouvinte, porque o `Stream.fromEventListener`
+  entrega o evento ao *fiber* depois do despacho;
+- a ponte do Solid ao RxJS, no `solid-js` 2, é o *store* derivado da
+  fonte, `createStore<Estado>(() => from(loja.estado$), INICIAL, {`,
+  com `shallow: true,`, que notifica só a chave que mudou, e não o
+  `createMemo(() => from(src))` do `CHEATSHEET.md` do `solid-js` 2.0.4,
+  que guarda o estado inteiro num valor só. O `shallow` troca os valores
+  por referência, como o *setter* do Solid com *reducer*: sem ele, o
+  *store* derivado encaixa os objetos aninhados que chegam do fluxo nos
+  que já guarda, e, no Placar ao Vivo, o lote anterior passava a
+  mostrar o atual.
+
+O XState, o `Observable`
 do WICG, o Effection, o Effect no React e no Solid e as bibliotecas do
 ecossistema não entram: vão aos trabalhos futuros da conclusão (ADRs
 0013, 0029 e 0042).
