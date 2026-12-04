@@ -1,0 +1,156 @@
+#+TITLE: Placar ao Vivo, React com useReducer: registro do passo
+
+Registro do passo que criou esta pasta, do React ao React com
+=useReducer= (ADR 0029): a orquestração, de atribuição a mensagem, sem
+mudar o comportamento, pela regra de =interfaces-graficas/AGENTS.md=,
+seção "Receita, fontes e registro de cada mudança". A pasta partiu de
+uma cópia de =../react/=, cujo registro está em
+[[file:../react/README.org][../react/README.org]]. A saída do =git diff=
+do passo está em =../../comparacoes/react..react-reducer.diff=. O mesmo
+passo no Login está em
+=../../../login-com-quarentena/nucleo/react-reducer/README.org=, e esta
+pasta segue as escolhas dele.
+
+* Ambiente
+
+O agente é o Claude Opus 5.5, no Claude Code, na worktree do ramo
+=claude/codigo-segunda-rodada-cont-e45658=, em 2026-12-03. Node
+24.21.0, TypeScript 6.0.3, React 19.3.0, Playwright 1.63.0. Sem
+servidor de linguagem: os erros de tipo vêm do =tsc -p .= do
+=npm run build=, que o =npm run conformidade= roda antes dos cenários.
+
+* Receita, escrita antes do passo
+
+** Objetivo
+
+O estado da tela (a pausa, os dois últimos lotes, a hora da chegada, a
+hora do tique e o jogo selecionado, os cinco do contrato) passa dos
+=useState= a um =useReducer=: os tratadores, o lote da conexão e o
+tique do relógio despacham uma ação, e um /reducer/ puro devolve o
+estado novo. A coordenação (a conexão no efeito que depende da pausa,
+o relógio no efeito sem dependências, os refs dos botões e a passagem
+do foco) fica onde estava, porque o /reducer/ não pode ter efeitos. A
+tela e o comportamento não mudam.
+
+** Cenários que a conferem
+
+Todos os 38 da base (=cenarios/base.ts=), em especial os da pausa e da
+conexão ("6 pausar fecha a conexão", "7 retomar abre a conexão de
+novo", "7 gols novos contam desde o último lote mostrado"), os do
+"Atualizado há" e os da limpeza ao sair ("2 sair fecha a conexão e
+para o relógio", "11 sair e voltar três vezes deixa uma conexão e um
+relógio"), que passam pelas ações que dependem do estado anterior ou
+pela limpeza dos efeitos.
+
+** Passos, na ordem da receita de react.dev
+
+1. Dar à pasta copiada um nome próprio no =package.json=; a coluna
+   =react-reducer= já está no =TECNOLOGIAS= do
+   =implementacoes-web.mts=, desde o Login.
+2. Trocar cada =set...= por um =despachar= com uma ação que diz o que
+   aconteceu.
+3. Escrever o /reducer/ com um =switch= sobre as ações, que devolve
+   sempre o estado inteiro.
+4. Trocar os cinco =useState= por um =useReducer= e ler as chaves do
+   estado.
+
+* Desvio da receita
+
+- Os passos 2 a 4 entraram numa edição só, a reescrita do
+  =src/main.tsx=: com os =set...= trocados e sem o /reducer/, o =tsc=
+  não constrói, e o teste não roda entre eles. É o desvio do Login.
+- A ação leva o campo =tipo=, e não =type=, como no Login.
+
+* O que li antes de editar
+
+- =src/main.tsx= e =README.org= da origem, =../react/=.
+- O registro do mesmo passo no Login,
+  =../../../login-com-quarentena/nucleo/react-reducer/README.org=.
+- react.dev, /Extracting State Logic into a Reducer/ e /useReducer/
+  (abaixo, em "Fontes da forma").
+
+Repetições da mesma edição: nenhuma.
+
+* Decisões e APIs
+
+- Quatro ações: =pausa=, =lote=, =tique= e =selecionar=. A regra que
+  antes ficava no tratador entrou no /reducer/: o lote que passa o
+  atual a anterior (antes, o =setLotes= com função) e a pausa que se
+  inverte (antes, =setPausado(!pausado)=).
+- A hora entra na ação (=chegada: Date.now()= no lote,
+  =agora: Date.now()= no tique), e não no /reducer/, que tem de ser
+  puro; o comentário sobre o tipo =Acao= diz o porquê. No Login, o
+  /reducer/ não lê a hora.
+- O estado inicial sai de =iniciar()=, o terceiro argumento do
+  =useReducer=, porque a hora do tique começa em =Date.now()= na
+  montagem, como o =useState(Date.now)= da origem; um =INICIAL=
+  constante, como o do Login, guardaria a hora do carregamento do
+  módulo. O segundo argumento fica =undefined=.
+- As chaves =chegada= e =selecionado= ficam no tipo =Estado= como
+  =number | undefined= e =string | undefined=, e não opcionais, e o
+  =iniciar()= as escreve: o /reducer/ e o estado inicial têm sempre
+  todas as chaves, a escolha do Login.
+- O "Anterior" e o "Próximo" despacham =selecionar= com o código que
+  =vizinho= deu no tratador, e não uma ação =andar= que o /reducer/
+  resolvesse: o tratador precisa do código para decidir a passagem do
+  foco (=vizinho(codigo, passo) === undefined=), que é efeito e fica
+  fora do /reducer/. Com =andar=, o vizinho se calcularia duas vezes,
+  no tratador e no /reducer/.
+- O =despachar= que o =useReducer= devolve é estável, e por isso os
+  dois efeitos continuam com as mesmas dependências (=[pausado]= e
+  =[]=).
+- O lote e o tique despacham fora de um tratador do React (no ouvinte
+  do =EventSource= e no =setInterval= do relógio), como a resposta e o
+  tique do Login.
+
+* Fontes da forma
+
+- react.dev, /Extracting State Logic into a Reducer/,
+  https://react.dev/learn/extracting-state-logic-into-a-reducer, lida
+  em 2026-12-03, com a remissão em
+  =../../../login-com-quarentena/nucleo/react-reducer/README.org=:
+  valida os três passos, a ação que descreve o que aconteceu, o
+  =switch= e o /reducer/ puro, sem requisição nem temporizador, o que
+  põe a hora na ação.
+- react.dev, /useReducer/, https://react.dev/reference/react/useReducer,
+  lida em 2026-12-03; conteúdo CC-BY-4.0, pelo =README.md= de
+  =reactjs/react.dev= (a remissão em =../react/README.org=). Valida o
+  terceiro argumento, =init=, em "Avoiding recreating the initial
+  state", e o =dispatch= estável.
+
+* Edições, na ordem
+
+1. Cópia de =../react/=, sem o =README.org=, e =name=
+   =placar-ao-vivo-react-reducer= no =package.json=, com a descrição.
+   Dominó da cópia: o nome do /workspace/ é único, que o npm acusaria
+   (=EDUPLICATEWORKSPACE=).
+2. A reescrita do =src/main.tsx= (os passos 2 a 4). Mudança. O =tsc=
+   ficou limpo e os 38 cenários passaram na primeira execução.
+
+* O que o teste pegou
+
+- =npm run conformidade -- --por-pasta placar-ao-vivo/react-reducer=:
+  38 de 38.
+- Defeito de propósito: sem o =return () => conexao.close();= do
+  efeito da conexão, a pausa e a saída da tela deixam a conexão aberta.
+  Deu 25 de 38, 13 falharam, entre eles "2 sair fecha a conexão e para
+  o relógio", "11 sair e voltar três vezes deixa uma conexão e um
+  relógio", "6 pausar fecha a conexão", "7 retomar abre a conexão de
+  novo" e "6 em pausa o painel de detalhe não muda". Com a linha de
+  volta, 38 de 38.
+- =npm run capturas -- placar-ao-vivo/react-reducer=: as quatro cenas
+  iguais, byte a byte, às de =react=.
+
+* Para o autor confirmar
+
+Os dois itens do Login valem aqui igual:
+
+- O nome =tipo= no campo da ação, no lugar do =type= de react.dev.
+- A regra no /reducer/, e não no efeito ou no tratador, como na
+  origem: no Login, o fim da sessão pelo =segundos=; aqui, o lote que
+  passa o atual a anterior e a pausa que se inverte.
+
+E os desta pasta:
+
+- A hora na ação, lida no ouvinte e no relógio.
+- O =selecionar= com o código do vizinho, e não uma ação =andar=.
