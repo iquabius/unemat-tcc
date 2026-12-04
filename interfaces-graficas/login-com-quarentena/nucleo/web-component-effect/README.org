@@ -1,0 +1,196 @@
+#+TITLE: Login com Quarentena, Web Component com Effect: registro do passo
+
+Registro do passo que criou esta pasta, do Web Component ao Web
+Component com Effect (ADR 0029): a orquestração, de atribuição a
+sequencial, sem mudar o comportamento, pela regra de
+=interfaces-graficas/AGENTS.md=, seção "Receita, fontes e registro de
+cada mudança". A pasta partiu de uma cópia de =../web-component/=, cujo
+registro está em
+[[file:../web-component/README.org][../web-component/README.org]]. A
+saída do =git diff= do passo está em
+=../../comparacoes/web-component..web-component-effect.diff=.
+
+* Ambiente
+
+O do registro da origem (Node 24.21.0, TypeScript 6.0.3), com o
+=effect= 4.1.2, a versão do protótipo da tcc-rlxs
+(=tmp/prototipos/2026-11-10-ponte-effect/= do checkout principal, fora
+do git), fixada sem faixa no =package.json=. Em 2026-12-03, a última
+era a 4.2.0, publicada no dia anterior. O agente é o Claude Opus 5.5,
+no Claude Code.
+
+* Receita, escrita antes do passo
+
+** Objetivo
+
+A orquestração deixa os tratadores e os campos da coordenação
+(=controlador=, =pararRelogio=, =canal=, =segundos=) e passa a um
+programa do Effect, um fiber por componente, que espera o próximo
+evento com =yield*= e segue em ordem: o Entrar abre a tentativa, a
+tentativa disputa com o próximo Entrar, a sessão disputa com o próximo
+Entrar, Sair ou aviso de outra aba. A montagem (o esqueleto em
+=innerHTML=) e a propagação (=textContent=, =hidden=, =disabled=,
+=aria-checked=) ficam as do Web Component. O fiber começa no
+=connectedCallback= e se interrompe no =disconnectedCallback=, e a
+interrupção fecha o escopo dele: o canal, o relógio, a requisição e os
+ouvintes.
+
+** Cenários que a conferem
+
+Todos os 36 da base, em especial "13 sair na sessão fecha o relógio e o
+canal" e "14 sair na tentativa cancela a requisição", que conferem
+=contarAbertos()= em zero depois de sair da tela.
+
+** Passos
+
+1. Dar à pasta copiada um nome próprio, a dependência =effect= no
+   =package.json= e a coluna =web-component-effect= no =TECNOLOGIAS=.
+2. Escrever o programa: o canal como recurso do escopo, os eventos do
+   DOM e do canal como fluxos, a fila dos eventos que a orquestração
+   espera e o laço da tentativa e da sessão.
+3. Tirar os tratadores e os campos da coordenação, e deixar nos métodos
+   da tela só a propagação.
+4. Criar o fiber no =connectedCallback=, com o agendador por
+   microtarefa (decisão do autor de 2026-12-03), e interrompê-lo no
+   =disconnectedCallback=.
+
+* Desvio da receita
+
+- Nenhum. Os passos 2 a 4 se mediram juntos: sem o programa, o =tsc=
+  acusa os campos tirados, e sem os campos tirados o programa repete a
+  coordenação.
+
+* O que li antes de editar
+
+- =src/main.ts= da origem; o =dominio.ts= atual, que depois do protótipo
+  ganhou o =CanalDaSessao= e o =AVISO_DE_SAIDA= (o "Sair" noutra aba) e
+  a contagem das inscrições; o =cenarios/base.ts=, nos requisitos "Sair
+  noutra aba" e "Limpeza ao sair da tela"; o =src/main.ts= e o
+  =README.md= do protótipo e a nota de 2026-11-10 da tcc-rlxs.
+
+* Decisões e APIs
+
+As declarações são as de =node_modules/effect/dist/= do =effect=
+4.1.2, com a documentação de cada uma no comentário ao lado.
+
+- O laço do protótipo, adaptado ao domínio atual. Os eventos que a
+  orquestração espera (Entrar, Sair e o aviso de outra aba) entram numa
+  fila só: =Stream.fromEventListener= (=Stream.d.ts:1274=) em cada
+  fonte, =Stream.mergeAll= com =concurrency: "unbounded"=
+  (=Stream.d.ts:3939=) e =Stream.toQueue= (=Stream.d.ts:17056=), lida
+  por =Queue.take= (=Queue.d.ts:1674=), um evento por =yield*=, com
+  =Effect.orDie= (=Effect.d.ts:6379=) para o =Cause.Done= do fim do
+  fluxo, que os ouvintes do DOM não dão. Recusado: o =Stream.toPull=,
+  que devolve um bloco de eventos (nota da tcc-rlxs).
+- A edição dos campos e o Exibir não entram na fila: valem em qualquer
+  momento, fora da ordem da sessão, e cada um roda num fiber filho,
+  =Effect.forkScoped= (=Effect.d.ts:17216=) de um =Stream.runForEach=
+  (=Stream.d.ts:15953=), que a interrupção do pai encerra. O protótipo,
+  que não tinha o Exibir, punha a edição na fila e a tratava no caminho
+  de cada espera; com as duas fora, a
+  espera do Entrar fica numa linha (=proximoEntrar=), e o Exibir não
+  espera alguém ler a fila. Rota recusada, com o motivo: na fila, um
+  trecho do programa que não lê a fila, como uma espera só pelo relógio,
+  deixaria o Exibir sem resposta até a leitura seguinte.
+- A tentativa e a sessão disputam com o próximo evento por
+  =Effect.raceFirst= (=Effect.d.ts:8868=), que interrompe o perdedor: a
+  requisição é =Effect.promise((sinal) => autenticar(nome, senha, sinal))=
+  (=Effect.d.ts:1217=), e a interrupção dispara o =AbortSignal=, que o
+  =autenticar= do domínio já ouve; o relógio da sessão é o
+  =iniciarRelogio= do domínio num =Stream.callback= (=Stream.d.ts:595=)
+  com =Effect.acquireRelease= (=Effect.d.ts:12676=), como no protótipo,
+  com =Stream.take(DURACAO_DA_SESSAO)=, e a interrupção o para. O
+  segundo da sessão é uma variável do laço, =let segundos = 0;=, e não
+  um campo da classe: a contagem pertence à sessão em andamento.
+- O canal é um recurso do escopo do fiber,
+  =Effect.acquireRelease(Effect.sync(() => new CanalDaSessao()), ...)=,
+  e não um campo: a interrupção o fecha, e o aviso de outra aba entra
+  na fila por =Stream.filter= (=Stream.d.ts:5253=) com =AVISO_DE_SAIDA=.
+  Fora da sessão, o aviso e o Sair, escondido, não mudam nada: o
+  =proximoEntrar= os descarta, no lugar do =if (this.sair.hidden)= do
+  =encerrarPorOutraAba= da origem.
+- =Effect.runFork(this.orquestrar(), { scheduler: new
+  Scheduler.MixedScheduler("sync") })= (=Effect.d.ts:17393=;
+  =Scheduler.d.ts:109=), por decisão do autor de 2026-12-03, com o porquê
+  num comentário. O agendador padrão cede por =setImmediate= e, no
+  navegador, que não o tem, por =setTimeout(f, 0)=
+  (=Scheduler.js:44-55=); o relógio falso do teste captura o
+  =setTimeout=, e o fiber só andaria quando o teste avança o relógio. O
+  modo "sync" cede por microtarefa (=Scheduler.js:119-121=). O teste
+  comum não muda.
+- =disconnectedCallback= com =Effect.runFork(Fiber.interrupt(this.fiber))=
+  (=Fiber.d.ts:355=), como no protótipo: a interrupção é um efeito, e o
+  =disconnectedCallback= não espera o fim dela.
+- O tipo de cada evento se escreve à mão, como no protótipo
+  (=Stream.fromEventListener<MouseEvent>(painel.entrar, "click")=): o
+  =tsc= não o confere contra o =HTMLElementEventMap= (nota da
+  tcc-rlxs).
+- Os métodos da tela da origem ficam, só com a propagação:
+  =iniciarSessao= e =pararSessao= sem o relógio, =encerrarPorOutraAba=
+  sem a guarda. O =tentar= da origem vira o começo do laço.
+- O décimo tique escreve "Tempo de sessão: 10 s" no relógio antes de o
+  =encerrarSessao= o esconder, na mesma volta; a origem não o escrevia.
+  O relógio escondido não é região anunciada, e as capturas não mudam.
+
+* Fontes da forma
+
+- effect.website, lidas em 2026-12-03, todas com o aviso de que
+  documentam o Effect 3 ("You're viewing v3, a previous version of
+  Effect"); rodapé "MIT Licensed". Não há página da versão 4 para
+  estes temas além da referência da API, que não se leu.
+  - /Using Generators/,
+    https://effect.website/docs/getting-started/using-generators/: o
+    =Effect.gen= com =yield*=.
+  - /Basic Concurrency/,
+    https://effect.website/docs/concurrency/basic-concurrency/, seção
+    "raceFirst": o =Effect.raceFirst=, que devolve o primeiro a
+    terminar.
+  - /Fibers/, https://effect.website/docs/concurrency/fibers/, seções
+    "Fork in Local Scope" e "Interrupting Fibers": o =Effect.forkScoped=
+    e o =Fiber.interrupt=; o =Effect.runFork= só nos exemplos.
+  - /Scope/, https://effect.website/docs/resource-management/scope/,
+    seção "acquireRelease": o =Effect.acquireRelease= e o
+    =Effect.scoped=.
+  - /Consuming Streams/,
+    https://effect.website/docs/stream/consuming-streams/, seção "Using
+    runForEach": o =Stream.runForEach=.
+  - /Creating Streams/, https://effect.website/docs/stream/creating/:
+    não documenta o =Stream.fromEventListener= nem o =Stream.callback=
+    (só o =Stream.async= do Effect 3).
+- O =Stream.fromEventListener=, o =Stream.toQueue=, o =Stream.callback=
+  e o =MixedScheduler= ficam com a documentação no comentário da
+  declaração, no pacote (acima), com o exemplo do
+  =Stream.fromEventListener= em =Stream.d.ts:1246-1269=, e com o
+  protótipo e a nota da tcc-rlxs. O agendador não tem página.
+
+* Edições, na ordem
+
+1. Cópia de =../web-component/=, sem o =README.org=, =name=
+   =login-com-quarentena-web-component-effect=, a descrição e a
+   dependência =effect= no =package.json=. Dominó da cópia (o nome do
+   /workspace/ único).
+2. =web-component-effect= no =TECNOLOGIAS=. Dominó da cópia.
+3. O =src/main.ts= reescrito de uma vez: o =import= do Effect, o fluxo
+   =tiques=, o campo =fiber= no lugar dos quatro da coordenação, o
+   =orquestrar=, o =runFork= e a interrupção, os tratadores tirados do
+   =connectedCallback=, e os métodos da tela sem o relógio. Mudança.
+   =tsc= limpo; 36 de 36.
+
+* O que o teste pegou
+
+- =npm run conformidade -- --por-pasta login-com-quarentena/web-component-effect=:
+  36 de 36, na primeira execução.
+- Defeito de propósito: o =disconnectedCallback= sem a interrupção do
+  fiber. Reprovaram "13 sair na sessão fecha o relógio e o canal" e "14
+  sair na tentativa cancela a requisição": o canal, o relógio e a
+  requisição ficaram na contagem. Com a interrupção de volta, 36 de 36.
+- =npm run capturas -- login-com-quarentena/web-component-effect=: as
+  cinco cenas iguais, byte a byte, às de =web-component=.
+
+* Para o autor confirmar
+
+- A edição dos campos e o Exibir em fibers filhos, fora da fila da
+  orquestração, e não na fila, onde o protótipo punha a edição.
+- O fiber fora da contagem das inscrições (=registrarInscricao=): a
+  interrupção esquecida já deixa o canal aberto, e os cenários 13 e 14
+  a acusam pelo =contarAbertos()=.
