@@ -1,0 +1,226 @@
+#+TITLE: Placar ao Vivo, React com derivados no RxJS e o filtro: registro da mudança
+
+Registro da mudança que criou esta pasta, o filtro de jogos por time
+comparado na coluna nova do React com derivados no RxJS (ADR 0050),
+pela regra de =interfaces-graficas/AGENTS.md=, seção "Receita, fontes e
+registro de cada mudança". A pasta partiu de uma cópia de
+=../react-rxjs-derivados/=, cujo registro está em
+[[file:../react-rxjs-derivados/README.org][../react-rxjs-derivados/README.org]].
+A mesma mudança na coluna de origem, o React com RxJS, está em
+[[file:../react-rxjs+filtro/README.org][../react-rxjs+filtro/README.org]],
+e na primeira rodada, em
+[[file:../react+filtro/README.org][../react+filtro/README.org]]; as
+saídas do =git diff= são
+=../../comparacoes/react-rxjs..react-rxjs+filtro.diff= e
+=../../comparacoes/react-rxjs-derivados..react-rxjs-derivados+filtro.diff=.
+
+Feita em 2026-12-03, com o =tsc= e o
+=npm run conformidade -- --por-pasta placar-ao-vivo/react-rxjs-derivados+filtro=
+rodados depois de cada edição, pelo =tmp/scripts/medir-edicao.sh= da
+worktree. O ambiente é o do registro da origem.
+
+* Receita, escrita antes da primeira tecnologia
+
+Escrita em 2026-11-14, antes do Web Component sobre a frequência, igual
+nas oito pastas do filtro (Web Component, React, Solid e Lit, nessa
+ordem, primeiro sobre a frequência e depois sobre a primeira rodada), a
+partir de =openspec/specs/placar-ao-vivo/versoes/filtro.md=, de
+=placar-ao-vivo/cenarios/filtro.ts=, de =placar-ao-vivo/cenas/filtro.mts=,
+de =pedirJogos=, =ESPERA_FILTRO_MS= e =vizinhoVisivel= do =dominio.ts= e
+da marcação que as capturas versionadas fixam (seção "O que li antes de
+editar").
+
+** Objetivo
+
+O painel ganha o campo Time. 300 ms (=ESPERA_FILTRO_MS=) depois da
+última edição, o painel pede ao servidor simulado os jogos da busca
+(=pedirJogos(time)=, que ignora a caixa e os espaços das pontas e
+conta o pedido), e a tabela passa a mostrar só eles. Uma edição nova e
+a saída da tela cancelam o pedido agendado. O campo vazio pede todos.
+Sem resultado, aparece "Nenhum jogo encontrado.". A seleção de um jogo
+que saiu do resultado se limpa, os botões Anterior e Próximo percorrem
+só o resultado (=vizinhoVisivel=), e os lotes continuam a atualizar as
+linhas que ficam.
+
+** Cenários que a conferem
+
+Requisito "Filtro de jogos por time", pelo nome do =it=:
+
+- "sair cancela a busca pendente"
+- "só a última busca chega à tela após 300 ms"
+- "o filtro limpa a seleção de um jogo que saiu"
+- "a busca vazia restaura os jogos após uma busca sem resultado"
+- "o jogo filtrado continua recebendo placares"
+
+E os das mudanças anteriores da pasta, que não podem quebrar.
+
+** Passos, na ordem
+
+1. Dar à pasta copiada um nome próprio no =package.json=.
+2. Pôr no esqueleto, logo depois de =.atualizacao=, o =<label>= com o
+   texto Time e o =<input>= de classe =filtro=, e o =<p>= de classe
+   =sem-jogos=, escondido, com "Nenhum jogo encontrado."
+3. Guardar no estado do painel os jogos do resultado, iniciados com
+   =JOGOS=, sem pedido na abertura.
+4. A cada edição do campo, cancelar a espera pendente e agendar, em
+   =ESPERA_FILTRO_MS=, o =pedirJogos(time)=, que troca os jogos do
+   resultado.
+5. Cancelar a espera pendente ao sair da tela.
+6. Com os jogos do resultado: mostrar só as linhas deles e a mensagem
+   sem resultado, limpar a seleção do jogo que saiu e trocar o
+   =vizinho= pelo =vizinhoVisivel= na navegação.
+
+* Desvio da receita
+
+- Os mesmos de =../react-rxjs+filtro/README.org=, seção "Desvio da
+  receita": os jogos do resultado como sexta chave do estado do
+  /reducer/, com a ação =resultado=; a limpeza da seleção no caso
+  =resultado=; o pedido por =buscarJogos(time, pedido.signal)=, com o
+  =AbortController= no ref =pedidoDoFiltro=, e não o =pedirJogos(time)=
+  que a receita nomeia; e a mensagem sem resultado pelo
+  =MENSAGENS.semResultado=.
+- Os derivados que o filtro acrescenta ou muda vão a =derivar=, o =map=
+  da vista, e não ao JSX, como a quarentena do Login no React com
+  derivados no RxJS: o =hidden= da mensagem sem resultado
+  (=semJogosEscondido: jogos.length > 0=), as linhas do passo 6
+  (=jogos.map(...)= no lugar de =JOGOS.map(...)=, dentro de =derivar=)
+  e o "disabled" dos dois botões, pelo =vizinhoVisivel=. O JSX da
+  origem já lia =linhas=, =anteriorDesabilitado= e
+  =proximoDesabilitado=, e só ganha o campo e a mensagem.
+
+* O que li antes de editar
+
+- =src/main.tsx= da origem (=../react-rxjs-derivados/=), o registro e
+  a saída =react-rxjs..react-rxjs+filtro.diff= do filtro no React com
+  RxJS, cujas edições esta pasta repete, na mesma ordem, onde não
+  caem em =derivar=.
+- O registro da quarentena do Login no React com derivados no RxJS
+  (=../../../login-com-quarentena/nucleo/react-rxjs-derivados+quarentena/README.org=),
+  para a regra do pedido desta pasta: os derivados da mudança vão a
+  =derivar=.
+- O =contrato.md= do Placar, seções Derivado e Eventos: o filtro
+  acrescenta derivados (a lista visível, a mensagem sem resultado, o
+  =vizinhoVisivel=) que cabem em =derivar= sem mudar o contrato, que
+  diz de que regra sai cada derivado, e não onde se escreve.
+
+* Edições, na ordem
+
+Todas em =src/main.tsx=, menos a 1. Entre parênteses, o =tsc= e a
+conformidade logo depois (45 cenários nas edições 1 a 18, e 46 nas 19
+e 20). As edições 1, 2, 6 a 15, 19 e 20 são as 1, 2, 4 a 13, 16 e 17
+da origem, com o mesmo texto onde não caem em =derivar=; a 3 a 5 e a
+16 a 18 são desta coluna.
+
+1. Cópia e =name= =placar-ao-vivo-react-rxjs-derivados-filtro=. Dominó
+   da cópia (=tsc= limpo; 38 aprovados, 7 reprovados, os do filtro).
+2. O =<label>= com o =<input>= de =onChange={(evento) =>
+   filtrar(evento.target.value)}= e o
+   =<p className="sem-jogos" hidden={semJogosEscondido}>=. Mudança
+   (=TS2304= para =filtrar= e para =semJogosEscondido=; 45 pulados).
+3. =semJogosEscondido= na desestruturação da vista no componente.
+   Dominó da 2 (=TS2339= e o de =filtrar=; 45 pulados).
+4. =semJogosEscondido: jogos.length > 0,= em =derivar=. Dominó da 3 e
+   mudança (=TS2552= para =jogos= e o de =filtrar=; 45 pulados).
+5. =jogos= na desestruturação do estado em =derivar=. Dominó da 4
+   (=TS2339= e o de =filtrar=; 45 pulados).
+6. =jogos: readonly Jogo[];= no tipo =Estado=. Dominó da 5 e mudança
+   (=TS2304= para =Jogo=, =TS2741= e o de =filtrar=; 45 pulados).
+7. =type Jogo,= no =import=. Dominó da 6 (=TS2741= e o de =filtrar=;
+   45 pulados).
+8. =jogos: JOGOS,= no =iniciar()=. Dominó da 6 e mudança (o de
+   =filtrar=; 45 pulados).
+9. Os refs =esperaDoFiltro= e =pedidoDoFiltro=. Mudança, pedida pela
+   10, sem acusação (o de =filtrar=; 45 pulados).
+10. =function filtrar(time: string)=. Dominó da 2 e mudança (=TS2304=
+    para =buscarJogos=, =foiCancelado= e =ESPERA_FILTRO_MS=, =TS2322= e
+    dois =TS7006=; 45 pulados).
+11. =ESPERA_FILTRO_MS,=, =buscarJogos,= e =foiCancelado,= no =import=.
+    Dominó da 10 (=TS2322=; 45 pulados).
+12. ={ tipo: "resultado"; jogos: readonly Jogo[] }= no tipo =Acao=.
+    Dominó da 10 (=TS2366=; 45 pulados).
+13. O caso =resultado= do /reducer/. Dominó da 12 e mudança (=tsc=
+    limpo; 39 aprovados, 6 reprovados).
+14. =jogos.map((jogo) => ...)= em =derivar=, no lugar de
+    =JOGOS.map(...)=. Mudança (=tsc= limpo; 43 aprovados, 2
+    reprovados: "sair cancela a busca pendente" e "sair cancela o
+    pedido em andamento").
+15. O =useEffect= da limpeza, com =clearTimeout(esperaDoFiltro.current)=
+    e =pedidoDoFiltro.current?.abort()=. Mudança (=tsc= limpo; 45
+    aprovados).
+16. =vizinhoVisivel(jogos, ...)= nos quatro usos de =vizinho=, dois em
+    =derivar= e dois no =andar=. Mudança, sem cenário (quatro =TS2304=
+    e dois =TS2552= para =jogos= no =andar=; 45 pulados).
+17. =jogos= na desestruturação da vista no componente, para o =andar=.
+    Dominó da 16 (os quatro =TS2304=; 45 pulados).
+18. =vizinhoVisivel,= no lugar de =vizinho,= no =import=. Dominó da 16
+    (=tsc= limpo; 45 aprovados; =prettier --write= quebrou em duas
+    linhas o =if= do foco no =andar=, como na origem).
+19. =flushSync(() => despachar({ tipo: "selecionar", codigo }))= no
+    =andar=, no lugar do =despachar= solto, e o comentário do =andar=
+    com o porquê. Mudança, acusada pelo cenário "o anterior que fica
+    desabilitado passa o foco ao próximo entre dois resultados", que o
+    módulo do filtro ganhou depois das edições 1 a 18 (=4ca9c471a=): o
+    =focus()= ia ao "Próximo" ainda desabilitado, e a pasta dava 45 de
+    46. É o conserto =df2eaef6f= de =../react+filtro/=, e o =map= de
+    =derivar= depois do =scan= não pediu edição: ele corre na mesma
+    pilha do =despachar=, como o =scan= da origem (=tsc=: =TS2304= para
+    =flushSync=; 46 pulados).
+20. =import { flushSync } from "react-dom";=. Dominó da 19 (=tsc=
+    limpo; 46 aprovados).
+
+* Repetições e ordem forçada
+
+- As da origem: a chave =jogos= no estado, a ação nova no tipo =Acao=
+  e no caso do /reducer/, e o =vizinhoVisivel(jogos, ...)= nos quatro
+  usos.
+- Três edições a mais que na origem (20 contra 17): o derivado novo, o
+  =hidden= da mensagem sem resultado, passa por três lugares (o JSX, a
+  desestruturação da vista e =derivar=), e =jogos= se desestrutura
+  duas vezes, em =derivar=, para as linhas e o "disabled", e no
+  componente, para o =andar=, que lê o estado no clique. Na origem, a
+  desestruturação do estado no componente serve aos dois.
+- O JSX das linhas e dos dois botões não muda: a troca da lista e do
+  =vizinho= cai em =derivar=.
+- Sem construir das edições 2 a 12, 16, 17 e 19; o teste rodou com o
+  código incompleto só depois das 1, 13, 14 e 15, e o completo depois
+  das 18 e 20.
+- A saída do =git diff= tem 211 linhas, com 79 acrescentadas e 11
+  tiradas, contra 202, com 76 e 11, na origem.
+
+* Decisões e fontes
+
+- A espera de 300 ms e o pedido em andamento ficam em refs, com o
+  =setTimeout= e o =AbortController= do tratador =filtrar=, como em
+  =../react-rxjs+filtro/= (seção "Decisões e fontes" de lá), e não em
+  =debounceTime= e =switchMap=: o passo =react-rxjs-derivados= muda só
+  os derivados, e a orquestração dos efeitos fica a da origem.
+- O =hidden= da mensagem sem resultado vai à vista como o valor do
+  atributo (=semJogosEscondido=), como o =entrarDesabilitado= do Login
+  e o =anteriorDesabilitado= desta coluna. O texto da mensagem, uma
+  constante do domínio que não depende do estado, fica no JSX, como na
+  origem.
+- As outras decisões e as fontes são as de
+  =../react-rxjs+filtro/README.org= e de
+  =../react-rxjs-derivados/README.org=.
+
+* O que o teste pegou
+
+- Nas execuções com o =tsc= limpo, 38, 39, 43 e 45 aprovados, de 45,
+  como na origem.
+- =npm run conformidade -- --por-pasta placar-ao-vivo/react-rxjs-derivados+filtro=:
+  45 de 45 depois da edição 18, 45 de 46 com o cenário novo do foco e
+  46 de 46 depois da 20.
+- Defeito de propósito, na espera do filtro: sem o
+  =clearTimeout(esperaDoFiltro.current);= do =filtrar=, cada edição
+  agenda a sua busca. Deu 44 de 45, reprovado "só a última busca chega
+  à tela". Com a linha de volta, 45 de 45.
+- =npm run capturas -- placar-ao-vivo/react-rxjs-derivados+filtro=: as
+  cinco cenas iguais, byte a byte (=cmp=), às de =react+filtro=.
+
+* Para o autor confirmar
+
+- Os de =../react-rxjs+filtro/README.org= e de
+  =../react-rxjs-derivados/README.org=.
+- =jogos= desestruturado na vista do componente só para o =andar=, que
+  decide no clique o vizinho e o foco: o tratador lê o estado, e não um
+  derivado.

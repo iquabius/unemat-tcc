@@ -1,0 +1,211 @@
+diff --git a/react-rxjs-derivados/package.json b/react-rxjs-derivados+filtro/package.json
+index db5d576..75dac3c 100644
+--- a/react-rxjs-derivados/package.json
++++ b/react-rxjs-derivados+filtro/package.json
+@@ -1,5 +1,5 @@
+ {
+-  "name": "placar-ao-vivo-react-rxjs-derivados",
++  "name": "placar-ao-vivo-react-rxjs-derivados-filtro",
+   "private": true,
+   "type": "module",
+   "description": "Placar ao Vivo em React com derivados no RxJS (orquestração por acumulação, derivados nos combinadores)",
+diff --git a/react-rxjs-derivados/src/main.tsx b/react-rxjs-derivados+filtro/src/main.tsx
+index 305bc78..637cfe3 100644
+--- a/react-rxjs-derivados/src/main.tsx
++++ b/react-rxjs-derivados+filtro/src/main.tsx
+@@ -5,9 +5,11 @@ import {
+   useSyncExternalStore,
+   type KeyboardEvent,
+ } from "react";
++import { flushSync } from "react-dom";
+ import { createRoot } from "react-dom/client";
+ import { BehaviorSubject, Subject, defer, map, scan } from "rxjs";
+ import {
++  ESPERA_FILTRO_MS,
+   JOGOS,
+   MENSAGENS,
+   ROTULOS,
+@@ -20,7 +22,10 @@ import {
+   golsNovos,
+   noPalpite,
+   registrarInscricao,
+-  vizinho,
++  vizinhoVisivel,
++  buscarJogos,
++  foiCancelado,
++  type Jogo,
+   type Lote,
+ } from "../../../dominio";
+ import { hospedar } from "../../../../pagina";
+@@ -36,6 +41,8 @@ type Estado = {
+   // O código do jogo selecionado, nenhum na abertura: a seleção fica presa
+   // ao jogo, e não à posição da linha.
+   selecionado: string | undefined;
++  // Os jogos do resultado do filtro, todos na abertura, sem pedido.
++  jogos: readonly Jogo[];
+ };
+ 
+ // A hora vem na ação, e não do reducer, que tem de ser puro.
+@@ -43,7 +50,8 @@ type Acao =
+   | { tipo: "pausa" }
+   | { tipo: "lote"; lote: Lote; chegada: number }
+   | { tipo: "tique"; agora: number }
+-  | { tipo: "selecionar"; codigo: string };
++  | { tipo: "selecionar"; codigo: string }
++  | { tipo: "resultado"; jogos: readonly Jogo[] };
+ 
+ function iniciar(): Estado {
+   return {
+@@ -52,6 +60,7 @@ function iniciar(): Estado {
+     chegada: undefined,
+     agora: Date.now(),
+     selecionado: undefined,
++    jogos: JOGOS,
+   };
+ }
+ 
+@@ -69,12 +78,23 @@ function reducer(estado: Estado, acao: Acao): Estado {
+       return { ...estado, agora: acao.agora };
+     case "selecionar":
+       return { ...estado, selecionado: acao.codigo };
++    case "resultado":
++      // A seleção que sai do resultado se limpa.
++      return {
++        ...estado,
++        jogos: acao.jogos,
++        selecionado: acao.jogos.some(
++          (jogo) => jogo.codigo === estado.selecionado,
++        )
++          ? estado.selecionado
++          : undefined,
++      };
+   }
+ }
+ 
+ // Os derivados da tela, que o map calcula a cada estado novo do scan.
+ const derivar = (estado: Estado) => {
+-  const { pausado, lotes, chegada, agora, selecionado } = estado;
++  const { pausado, lotes, chegada, agora, selecionado, jogos } = estado;
+   const jogoSelecionado = JOGOS.find(({ codigo }) => codigo === selecionado);
+   const placarSelecionado =
+     jogoSelecionado && lotes.atual?.[jogoSelecionado.codigo];
+@@ -86,7 +106,8 @@ const derivar = (estado: Estado) => {
+         ? ""
+         : MENSAGENS.aguardando,
+     atualizacao: formatarAtualizacao(chegada, agora),
+-    linhas: JOGOS.map((jogo) => {
++    semJogosEscondido: jogos.length > 0,
++    linhas: jogos.map((jogo) => {
+       const placar = lotes.atual?.[jogo.codigo];
+       return {
+         codigo: jogo.codigo,
+@@ -98,8 +119,8 @@ const derivar = (estado: Estado) => {
+         palpite: formatarPlacar(jogo.palpite),
+       };
+     }),
+-    anteriorDesabilitado: vizinho(selecionado, -1) === undefined,
+-    proximoDesabilitado: vizinho(selecionado, 1) === undefined,
++    anteriorDesabilitado: vizinhoVisivel(jogos, selecionado, -1) === undefined,
++    proximoDesabilitado: vizinhoVisivel(jogos, selecionado, 1) === undefined,
+     rotuloDaPausa: pausado ? ROTULOS.retomar : ROTULOS.pausar,
+     detalhe: {
+       jogo: jogoSelecionado?.codigo ?? MENSAGENS.semJogo,
+@@ -149,14 +170,21 @@ function PainelDePlacares() {
+   const {
+     pausado,
+     selecionado,
++    jogos,
+     situacao,
+     atualizacao,
++    semJogosEscondido,
+     linhas,
+     anteriorDesabilitado,
+     proximoDesabilitado,
+     rotuloDaPausa,
+     detalhe,
+   } = vista;
++  // A espera da busca agendada e o pedido em andamento, que uma edição nova e
++  // a saída cancelam: a tela não os mostra, e por isso ficam em refs, fora
++  // do estado.
++  const esperaDoFiltro = useRef<ReturnType<typeof setTimeout>>(undefined);
++  const pedidoDoFiltro = useRef<AbortController>(undefined);
+   // Os botões que o tratador do outro chama, para passar o foco.
+   const anterior = useRef<HTMLButtonElement>(null);
+   const proximo = useRef<HTMLButtonElement>(null);
+@@ -178,6 +206,16 @@ function PainelDePlacares() {
+     [],
+   );
+ 
++  // A busca agendada não sai, e o pedido em andamento se aborta, depois de
++  // o painel sair da tela.
++  useEffect(
++    () => () => {
++      clearTimeout(esperaDoFiltro.current);
++      pedidoDoFiltro.current?.abort();
++    },
++    [],
++  );
++
+   // O Enter e o Espaço com o foco na linha a selecionam como o clique; o
+   // preventDefault() impede o Espaço de rolar a página.
+   function teclarNaLinha(evento: KeyboardEvent, codigo: string) {
+@@ -186,18 +224,38 @@ function PainelDePlacares() {
+     despachar({ tipo: "selecionar", codigo });
+   }
+ 
++  // Só a última edição pede os jogos, ESPERA_FILTRO_MS depois dela, e só a
++  // resposta do último pedido chega à tela.
++  function filtrar(time: string) {
++    clearTimeout(esperaDoFiltro.current);
++    pedidoDoFiltro.current?.abort();
++    esperaDoFiltro.current = setTimeout(() => {
++      const pedido = new AbortController();
++      pedidoDoFiltro.current = pedido;
++      buscarJogos(time, pedido.signal).then(
++        (resultado) => despachar({ tipo: "resultado", jogos: resultado }),
++        (erro) => {
++          if (!foiCancelado(erro)) throw erro;
++        },
++      );
++    }, ESPERA_FILTRO_MS);
++  }
++
+   // O botão com o foco que fica desabilitado passa o foco ao outro, para
+-  // quem usa o teclado não o perder na página.
++  // quem usa o teclado não o perder na página. Com dois resultados, o
++  // outro só se habilita com a seleção nova na tela, e o flushSync a
++  // mostra antes do focus().
+   function andar(passo: -1 | 1) {
+     const [botao, outro] =
+       passo < 0
+         ? [anterior.current, proximo.current]
+         : [proximo.current, anterior.current];
+-    const codigo = vizinho(selecionado, passo);
++    const codigo = vizinhoVisivel(jogos, selecionado, passo);
+     if (codigo === undefined) return;
+     const tinhaFoco = document.activeElement === botao;
+-    despachar({ tipo: "selecionar", codigo });
+-    if (tinhaFoco && vizinho(codigo, passo) === undefined) outro?.focus();
++    flushSync(() => despachar({ tipo: "selecionar", codigo }));
++    if (tinhaFoco && vizinhoVisivel(jogos, codigo, passo) === undefined)
++      outro?.focus();
+   }
+ 
+   return (
+@@ -206,6 +264,16 @@ function PainelDePlacares() {
+         {situacao}
+       </p>
+       <p className="atualizacao">{atualizacao}</p>
++      <label>
++        Time{" "}
++        <input
++          className="filtro"
++          onChange={(evento) => filtrar(evento.target.value)}
++        />
++      </label>
++      <p className="sem-jogos" hidden={semJogosEscondido}>
++        {MENSAGENS.semResultado}
++      </p>
+       <table>
+         <thead>
+           <tr>
