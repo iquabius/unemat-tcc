@@ -1,0 +1,145 @@
+#+TITLE: Placar ao Vivo, React com derivados no RxJS: registro do passo
+
+Registro do passo que criou esta pasta, do React com RxJS ao React com
+derivados no RxJS (ADR 0029): a propagação dos derivados, do corpo do
+componente aos combinadores do RxJS, sem mudar o comportamento, pela
+regra de =interfaces-graficas/AGENTS.md=, seção "Receita, fontes e
+registro de cada mudança". A pasta partiu de uma cópia de
+=../react-rxjs/=, cujo registro está em
+[[file:../react-rxjs/README.org][../react-rxjs/README.org]]. A saída do
+=git diff= do passo está em
+=../../comparacoes/react-rxjs..react-rxjs-derivados.diff=. O mesmo
+passo no Login está em
+=../../../login-com-quarentena/nucleo/react-rxjs-derivados/README.org=,
+e esta pasta segue as escolhas dele.
+
+* Ambiente
+
+O do registro da origem.
+
+* Receita, escrita antes do passo
+
+** Objetivo
+
+Os derivados da tela, os do =contrato.md= do Placar, seção Derivado,
+saem do corpo do componente e do JSX e passam a um =map= do fluxo,
+depois do =scan=: a situação, pela tabela =MENSAGENS=, escolhida pela
+pausa e pela existência de um lote; o "Atualizado há", por
+=formatarAtualizacao=; em cada linha, o placar, o tempo, os gols novos
+e o palpite, por =formatarPlacar=, =formatarTempo= e =golsNovos=, o
+alerta, por =noPalpite= convertido em classe, e a marca da linha
+selecionada; o "disabled" do "Anterior" e do "Próximo", por =vizinho=;
+o texto do botão de pausa, pela tabela =ROTULOS=; e o painel de
+detalhe, do jogo que a busca pelo código selecionado acha em =JOGOS=. A
+loja guarda a vista, o estado com os derivados, e a tela só a lê. A
+forma, um =map= para a vista, e não um fluxo ou um
+=useSyncExternalStore= por derivado, é a escolha do autor de
+2026-12-03, a mesma do Login. O /reducer/, as ações, os efeitos, os
+tratadores e a ponte ficam como estão.
+
+** Cenários que a conferem
+
+Todos os 38 da base, em especial os de "Anterior e próximo", pelo
+"disabled" dos botões, e os da seleção e do painel de detalhe.
+
+** Passos
+
+1. Dar à pasta copiada um nome próprio; a coluna
+   =react-rxjs-derivados= já estava no =TECNOLOGIAS=, desde o Login.
+2. Escrever =derivar=, que devolve o estado com os derivados.
+3. Na loja, guardar a vista no =BehaviorSubject= e pôr o
+   =map(derivar)= depois do =scan=.
+4. No componente, ler a vista e trocar os derivados do corpo e do JSX
+   pelas chaves dela.
+
+* Desvio da receita
+
+- Nenhum. Os passos 2 a 4 se mediram juntos, como no Login: a troca é
+  uma só.
+
+* O que li antes de editar
+
+- =src/main.tsx= e =README.org= da origem, =../react-rxjs/=.
+- O registro do mesmo passo no Login,
+  =../../../login-com-quarentena/nucleo/react-rxjs-derivados/README.org=,
+  e o =src/main.tsx= dele, cuja ordem do =derivar= e do comentário da
+  ponte este muda (abaixo).
+
+Repetições da mesma edição: nenhuma.
+
+* Decisões e APIs
+
+- As do Login
+  (=../../../login-com-quarentena/nucleo/react-rxjs-derivados/README.org=,
+  seção "Decisões e APIs"): o =scan= recomeça da vista
+  (=scan(reducer, vista$.getValue())=), cujas chaves de derivados o
+  /reducer/ copia sem ler, para a loja manter um =BehaviorSubject= só;
+  =map=, de =rxjs= 7.8.2, sem =distinctUntilChanged=.
+- As linhas da tabela são um vetor =linhas= da vista, com os valores
+  que cada =<tr>= mostra já calculados, e o JSX só as percorre: o
+  derivado de cada linha depende do jogo, e o =map= da vista os calcula
+  todos a cada estado novo, como o corpo do componente da origem fazia
+  a cada re-renderização.
+- A vista guarda o valor que vai ao atributo, como o
+  =entrarDesabilitado= do Login: a classe do alerta (="alerta"= ou
+  =undefined=), a marca da linha (="true"= ou =undefined=, com
+  =as const=, porque o =aria-current= do React não aceita um =string=
+  qualquer) e o =anteriorDesabilitado= e o =proximoDesabilitado=.
+- O painel de detalhe é um objeto =detalhe=, com o texto do código do
+  jogo ou do =MENSAGENS.semJogo= e, só com jogo selecionado, os
+  =valores=, que o JSX lê para montar o =<dl>= pela mesma condição da
+  origem.
+- O palpite, que sai de =JOGOS= e não do estado, também vai à vista,
+  formatado, para o JSX não chamar nenhuma função do domínio.
+- Ficam no componente =pausado=, que o efeito da conexão lê, e
+  =selecionado=, que o tratador =andar= lê com =vizinho=: são estado, e
+  não derivado, e o =andar= decide o foco no clique, e não na tela.
+- =derivar= vem antes do comentário da ponte, e não entre ele e a
+  =criarLoja=, como no Login, para o comentário ficar com a loja que
+  ele descreve.
+
+* Fontes da forma
+
+- As da origem (=../react-rxjs/README.org=) e as do Login: react.dev,
+  /useSyncExternalStore/, e os tipos do pacote =rxjs= 7.8.2 (=map= em
+  =rxjs/dist/types/internal/operators/map.d.ts=).
+
+* Edições, na ordem
+
+1. Cópia de =../react-rxjs/=, sem o =README.org=, =name=
+   =placar-ao-vivo-react-rxjs-derivados= e a descrição, e a aresta
+   =react-rxjs..react-rxjs-derivados= em
+   =../../comparacoes/arestas.txt=. Dominó da cópia (o nome do
+   /workspace/ único).
+2. =derivar=, antes da ponte. Mudança.
+3. A loja com =vista$= e =map(derivar)=. Mudança.
+4. A leitura da vista e a desestruturação dos derivados no componente,
+   no lugar de =lotes=, =chegada= e =agora=. Mudança.
+5. O JSX: a situação, o "Atualizado há", o =linhas.map(...)= no lugar
+   do =JOGOS.map(...)=, o =disabled= dos dois botões, o texto da pausa
+   e o painel de detalhe, sem as três constantes do corpo
+   (=situacao=, =jogoSelecionado= e =placarSelecionado=), e o =map=
+   no =import= do RxJS. Mudança, com o dominó do =import=. =tsc= limpo
+   e 38 de 38, medidos depois das edições 2 a 5.
+
+* O que o teste pegou
+
+- =npm run conformidade -- --por-pasta placar-ao-vivo/react-rxjs-derivados=:
+  38 de 38.
+- Defeito de propósito, num derivado: =anteriorDesabilitado:
+  vizinho(selecionado, 1) === undefined=, o vizinho do lado errado.
+  Deu 35 de 38, 3 falharam: "5 no último jogo o próximo fica
+  desabilitado", "5 anterior seleciona o jogo de cima" e "5 no primeiro
+  jogo o anterior fica desabilitado". Com o =-1= de volta, 38 de 38.
+- =npm run capturas -- placar-ao-vivo/react-rxjs-derivados=: as quatro
+  cenas iguais, byte a byte (=cmp=), às de =react=.
+- A saída do =git diff= tem 249 linhas, contra 105 no Login: o Placar
+  tem mais derivados, e as linhas da tabela e o painel de detalhe mudam
+  de lugar inteiros.
+
+* Para o autor confirmar
+
+- O de =../react-rxjs/README.org= e o do Login: o =scan= que recomeça
+  da vista.
+- As linhas da tabela e o painel de detalhe como objetos da vista, com
+  o valor de cada atributo, e o palpite formatado nela.

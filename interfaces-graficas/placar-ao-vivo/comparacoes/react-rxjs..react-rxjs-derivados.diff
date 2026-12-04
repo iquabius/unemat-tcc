@@ -1,0 +1,249 @@
+diff --git a/react-rxjs/package.json b/react-rxjs-derivados/package.json
+index bd7a308..db5d576 100644
+--- a/react-rxjs/package.json
++++ b/react-rxjs-derivados/package.json
+@@ -1,8 +1,8 @@
+ {
+-  "name": "placar-ao-vivo-react-rxjs",
++  "name": "placar-ao-vivo-react-rxjs-derivados",
+   "private": true,
+   "type": "module",
+-  "description": "Placar ao Vivo em React com RxJS (orquestração por acumulação, propagação por re-renderização)",
++  "description": "Placar ao Vivo em React com derivados no RxJS (orquestração por acumulação, derivados nos combinadores)",
+   "scripts": {
+     "dev": "vite",
+     "build": "tsc -p . && vite build",
+diff --git a/react-rxjs/src/main.tsx b/react-rxjs-derivados/src/main.tsx
+index 90b87b1..305bc78 100644
+--- a/react-rxjs/src/main.tsx
++++ b/react-rxjs-derivados/src/main.tsx
+@@ -6,7 +6,7 @@ import {
+   type KeyboardEvent,
+ } from "react";
+ import { createRoot } from "react-dom/client";
+-import { BehaviorSubject, Subject, defer, scan } from "rxjs";
++import { BehaviorSubject, Subject, defer, map, scan } from "rxjs";
+ import {
+   JOGOS,
+   MENSAGENS,
+@@ -72,35 +72,91 @@ function reducer(estado: Estado, acao: Acao): Estado {
+   }
+ }
+ 
++// Os derivados da tela, que o map calcula a cada estado novo do scan.
++const derivar = (estado: Estado) => {
++  const { pausado, lotes, chegada, agora, selecionado } = estado;
++  const jogoSelecionado = JOGOS.find(({ codigo }) => codigo === selecionado);
++  const placarSelecionado =
++    jogoSelecionado && lotes.atual?.[jogoSelecionado.codigo];
++  return {
++    ...estado,
++    situacao: pausado
++      ? MENSAGENS.pausado
++      : lotes.atual
++        ? ""
++        : MENSAGENS.aguardando,
++    atualizacao: formatarAtualizacao(chegada, agora),
++    linhas: JOGOS.map((jogo) => {
++      const placar = lotes.atual?.[jogo.codigo];
++      return {
++        codigo: jogo.codigo,
++        classe: noPalpite(jogo, placar) ? "alerta" : undefined,
++        marca: jogo.codigo === selecionado ? ("true" as const) : undefined,
++        placar: formatarPlacar(placar),
++        tempo: formatarTempo(placar),
++        golsNovos: golsNovos(lotes.anterior?.[jogo.codigo], placar),
++        palpite: formatarPlacar(jogo.palpite),
++      };
++    }),
++    anteriorDesabilitado: vizinho(selecionado, -1) === undefined,
++    proximoDesabilitado: vizinho(selecionado, 1) === undefined,
++    rotuloDaPausa: pausado ? ROTULOS.retomar : ROTULOS.pausar,
++    detalhe: {
++      jogo: jogoSelecionado?.codigo ?? MENSAGENS.semJogo,
++      valores: jogoSelecionado && {
++        placar: formatarPlacar(placarSelecionado),
++        tempo: formatarTempo(placarSelecionado),
++        golsNovos: golsNovos(
++          lotes.anterior?.[jogoSelecionado.codigo],
++          placarSelecionado,
++        ),
++        palpite: formatarPlacar(jogoSelecionado.palpite),
++      },
++    },
++  };
++};
++
+ // A ponte do fluxo de ações à tela: o scan acumula as ações pelo reducer, e
+ // o BehaviorSubject guarda o último estado, que o useSyncExternalStore lê. O
+ // scan só corre enquanto a tela está inscrita e recomeça do último estado
+ // numa inscrição nova; a desinscrição do React, ao sair da tela, o desliga.
+ function criarLoja(inicial: Estado) {
+   const acoes$ = new Subject<Acao>();
+-  const estado$ = new BehaviorSubject(inicial);
++  // A vista é o estado com os derivados; o scan recomeça dela, e o
++  // reducer lê só as chaves do estado.
++  const vista$ = new BehaviorSubject(derivar(inicial));
+   const acumulado$ = defer(() =>
+-    acoes$.pipe(scan(reducer, estado$.getValue())),
++    acoes$.pipe(scan(reducer, vista$.getValue()), map(derivar)),
+   );
+   return {
+     despachar: (acao: Acao) => acoes$.next(acao),
+     inscrever: (aoMudar: () => void) => {
+-      const inscricao = acumulado$.subscribe((estado) => {
+-        estado$.next(estado);
++      const inscricao = acumulado$.subscribe((vista) => {
++        vista$.next(vista);
+         aoMudar();
+       });
+       inscricao.add(registrarInscricao());
+       return () => inscricao.unsubscribe();
+     },
+-    ler: () => estado$.getValue(),
++    ler: () => vista$.getValue(),
+   };
+ }
+ 
+ function PainelDePlacares() {
+   const [loja] = useState(() => criarLoja(iniciar()));
+-  const estado = useSyncExternalStore(loja.inscrever, loja.ler);
++  const vista = useSyncExternalStore(loja.inscrever, loja.ler);
+   const despachar = loja.despachar;
+-  const { pausado, lotes, chegada, agora, selecionado } = estado;
++  const {
++    pausado,
++    selecionado,
++    situacao,
++    atualizacao,
++    linhas,
++    anteriorDesabilitado,
++    proximoDesabilitado,
++    rotuloDaPausa,
++    detalhe,
++  } = vista;
+   // Os botões que o tratador do outro chama, para passar o foco.
+   const anterior = useRef<HTMLButtonElement>(null);
+   const proximo = useRef<HTMLButtonElement>(null);
+@@ -144,21 +200,12 @@ function PainelDePlacares() {
+     if (tinhaFoco && vizinho(codigo, passo) === undefined) outro?.focus();
+   }
+ 
+-  const situacao = pausado
+-    ? MENSAGENS.pausado
+-    : lotes.atual
+-      ? ""
+-      : MENSAGENS.aguardando;
+-  const jogoSelecionado = JOGOS.find(({ codigo }) => codigo === selecionado);
+-  const placarSelecionado =
+-    jogoSelecionado && lotes.atual?.[jogoSelecionado.codigo];
+-
+   return (
+     <section className="painel">
+       <p className="situacao" role="status">
+         {situacao}
+       </p>
+-      <p className="atualizacao">{formatarAtualizacao(chegada, agora)}</p>
++      <p className="atualizacao">{atualizacao}</p>
+       <table>
+         <thead>
+           <tr>
+@@ -170,27 +217,24 @@ function PainelDePlacares() {
+           </tr>
+         </thead>
+         <tbody>
+-          {JOGOS.map((jogo) => {
+-            const placar = lotes.atual?.[jogo.codigo];
+-            return (
+-              <tr
+-                key={jogo.codigo}
+-                className={noPalpite(jogo, placar) ? "alerta" : undefined}
+-                tabIndex={0}
+-                aria-current={jogo.codigo === selecionado ? "true" : undefined}
+-                onClick={() =>
+-                  despachar({ tipo: "selecionar", codigo: jogo.codigo })
+-                }
+-                onKeyDown={(evento) => teclarNaLinha(evento, jogo.codigo)}
+-              >
+-                <td>{jogo.codigo}</td>
+-                <td>{formatarPlacar(placar)}</td>
+-                <td>{formatarTempo(placar)}</td>
+-                <td>{golsNovos(lotes.anterior?.[jogo.codigo], placar)}</td>
+-                <td>{formatarPlacar(jogo.palpite)}</td>
+-              </tr>
+-            );
+-          })}
++          {linhas.map((linha) => (
++            <tr
++              key={linha.codigo}
++              className={linha.classe}
++              tabIndex={0}
++              aria-current={linha.marca}
++              onClick={() =>
++                despachar({ tipo: "selecionar", codigo: linha.codigo })
++              }
++              onKeyDown={(evento) => teclarNaLinha(evento, linha.codigo)}
++            >
++              <td>{linha.codigo}</td>
++              <td>{linha.placar}</td>
++              <td>{linha.tempo}</td>
++              <td>{linha.golsNovos}</td>
++              <td>{linha.palpite}</td>
++            </tr>
++          ))}
+         </tbody>
+       </table>
+       <div className="navegacao">
+@@ -198,7 +242,7 @@ function PainelDePlacares() {
+           type="button"
+           className="anterior"
+           ref={anterior}
+-          disabled={vizinho(selecionado, -1) === undefined}
++          disabled={anteriorDesabilitado}
+           onClick={() => andar(-1)}
+         >
+           <span aria-hidden="true">↑</span> Anterior
+@@ -207,7 +251,7 @@ function PainelDePlacares() {
+           type="button"
+           className="proximo"
+           ref={proximo}
+-          disabled={vizinho(selecionado, 1) === undefined}
++          disabled={proximoDesabilitado}
+           onClick={() => andar(1)}
+         >
+           <span aria-hidden="true">↓</span> Próximo
+@@ -218,27 +262,20 @@ function PainelDePlacares() {
+         className="pausa"
+         onClick={() => despachar({ tipo: "pausa" })}
+       >
+-        {pausado ? ROTULOS.retomar : ROTULOS.pausar}
++        {rotuloDaPausa}
+       </button>
+       <section className="detalhe">
+-        <p className="detalhe-jogo">
+-          {jogoSelecionado?.codigo ?? MENSAGENS.semJogo}
+-        </p>
+-        {jogoSelecionado && (
++        <p className="detalhe-jogo">{detalhe.jogo}</p>
++        {detalhe.valores && (
+           <dl>
+             <dt>Placar</dt>
+-            <dd>{formatarPlacar(placarSelecionado)}</dd>
++            <dd>{detalhe.valores.placar}</dd>
+             <dt>Tempo</dt>
+-            <dd>{formatarTempo(placarSelecionado)}</dd>
++            <dd>{detalhe.valores.tempo}</dd>
+             <dt>Gols novos</dt>
+-            <dd>
+-              {golsNovos(
+-                lotes.anterior?.[jogoSelecionado.codigo],
+-                placarSelecionado,
+-              )}
+-            </dd>
++            <dd>{detalhe.valores.golsNovos}</dd>
+             <dt>Palpite</dt>
+-            <dd>{formatarPlacar(jogoSelecionado.palpite)}</dd>
++            <dd>{detalhe.valores.palpite}</dd>
+           </dl>
+         )}
+       </section>
