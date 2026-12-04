@@ -1,0 +1,129 @@
+diff --git a/react-rxjs-derivados/package.json b/react-rxjs-derivados+quarentena/package.json
+index 3e292ec..e15bb9a 100644
+--- a/react-rxjs-derivados/package.json
++++ b/react-rxjs-derivados+quarentena/package.json
+@@ -1,5 +1,5 @@
+ {
+-  "name": "login-com-quarentena-react-rxjs-derivados",
++  "name": "login-com-quarentena-react-rxjs-derivados-quarentena",
+   "private": true,
+   "type": "module",
+   "description": "Login com Quarentena em React com derivados no RxJS (orquestração por acumulação, derivados nos combinadores)",
+diff --git a/react-rxjs-derivados/src/main.tsx b/react-rxjs-derivados+quarentena/src/main.tsx
+index 3f1252a..54db5c2 100644
+--- a/react-rxjs-derivados/src/main.tsx
++++ b/react-rxjs-derivados+quarentena/src/main.tsx
+@@ -4,19 +4,22 @@ import { BehaviorSubject, Subject, defer, map, scan } from "rxjs";
+ import {
+   AVISO_DE_SAIDA,
+   CanalDaSessao,
++  DURACAO_DA_QUARENTENA,
+   DURACAO_DA_SESSAO,
++  FALHAS_ATE_A_QUARENTENA,
+   MENSAGENS,
+   autenticar,
+   ignorarCancelamento,
+   iniciarRelogio,
+-  podeEntrar,
++  mensagemDaQuarentena,
++  podeEntrarEmQuarentena,
+   registrarInscricao,
+   tempoDeSessao,
+ } from "../../../dominio";
+ import { hospedar } from "../../../../pagina";
+ import "../../../estilo.css";
+ 
+-type Situacao = keyof typeof MENSAGENS;
++type Situacao = keyof typeof MENSAGENS | "quarentena";
+ 
+ type Estado = {
+   nome: string;
+@@ -24,6 +27,8 @@ type Estado = {
+   senhaVisivel: boolean;
+   situacao: Situacao;
+   segundos: number;
++  falhas: number;
++  restantes: number;
+ };
+ 
+ type Acao =
+@@ -33,6 +38,7 @@ type Acao =
+   | { tipo: "tentar" }
+   | { tipo: "resposta"; valida: boolean }
+   | { tipo: "tique" }
++  | { tipo: "tiqueDaQuarentena" }
+   | { tipo: "sair" }
+   | { tipo: "avisoDeSaida" };
+ 
+@@ -42,6 +48,8 @@ const INICIAL: Estado = {
+   senhaVisivel: false,
+   situacao: "desconectado",
+   segundos: 0,
++  falhas: 0,
++  restantes: 0,
+ };
+ 
+ function reducer(estado: Estado, acao: Acao): Estado {
+@@ -61,14 +69,28 @@ function reducer(estado: Estado, acao: Acao): Estado {
+         situacao: "conectando",
+         segundos: 0,
+       };
+-    case "resposta":
+-      return { ...estado, situacao: acao.valida ? "conectado" : "falha" };
++    case "resposta": {
++      const falhas = acao.valida ? 0 : estado.falhas + 1;
++      return falhas >= FALHAS_ATE_A_QUARENTENA
++        ? {
++            ...estado,
++            falhas,
++            situacao: "quarentena",
++            restantes: DURACAO_DA_QUARENTENA,
++          }
++        : { ...estado, falhas, situacao: acao.valida ? "conectado" : "falha" };
++    }
+     case "tique": {
+       const segundos = estado.segundos + 1;
+       return segundos >= DURACAO_DA_SESSAO
+         ? { ...estado, situacao: "desconectado" }
+         : { ...estado, segundos };
+     }
++    case "tiqueDaQuarentena":
++      // No último tique, as falhas voltam a zero.
++      return estado.restantes > 1
++        ? { ...estado, restantes: estado.restantes - 1 }
++        : { ...estado, falhas: 0, situacao: "desconectado" };
+     case "sair":
+       return { ...estado, situacao: "desconectado" };
+     case "avisoDeSaida":
+@@ -87,8 +109,15 @@ function reducer(estado: Estado, acao: Acao): Estado {
+ // Os derivados da tela, que o map calcula a cada estado novo do scan.
+ const derivar = (estado: Estado) => ({
+   ...estado,
+-  mensagem: MENSAGENS[estado.situacao],
+-  entrarDesabilitado: !podeEntrar(estado.nome, estado.senha),
++  mensagem:
++    estado.situacao === "quarentena"
++      ? mensagemDaQuarentena(estado.restantes)
++      : MENSAGENS[estado.situacao],
++  entrarDesabilitado: !podeEntrarEmQuarentena(
++    estado.nome,
++    estado.senha,
++    estado.situacao === "quarentena",
++  ),
+   tempo: tempoDeSessao(estado.segundos),
+ });
+ 
+@@ -137,6 +166,13 @@ function PainelDeLogin() {
+     return iniciarRelogio(() => despachar({ tipo: "tique" }));
+   }, [situacao]);
+ 
++  // O relógio da quarentena vive enquanto a situação for "quarentena", como
++  // o da sessão.
++  useEffect(() => {
++    if (situacao !== "quarentena") return;
++    return iniciarRelogio(() => despachar({ tipo: "tiqueDaQuarentena" }));
++  }, [situacao]);
++
+   // Sem isto, a tentativa continua fora da página.
+   useEffect(() => () => controlador.current?.abort(), []);
+ 
