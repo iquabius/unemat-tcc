@@ -1,0 +1,221 @@
+#+TITLE: Placar ao Vivo, React com useReducer e o filtro: registro da mudança
+
+Registro da mudança que criou esta pasta, o filtro de jogos por time
+comparado na coluna nova do React com =useReducer= (ADR 0050), pela
+regra de =interfaces-graficas/AGENTS.md=, seção "Receita, fontes e
+registro de cada mudança". A pasta partiu de uma cópia de
+=../react-reducer/=, cujo registro está em
+[[file:../react-reducer/README.org][../react-reducer/README.org]]. A
+mesma mudança na coluna de origem está em
+[[file:../react+filtro/README.org][../react+filtro/README.org]], e as
+duas saídas do =git diff= são =../../comparacoes/react..react+filtro.diff=
+e =../../comparacoes/react-reducer..react-reducer+filtro.diff=.
+
+Feita em 2026-12-03, com o =tsc= e o
+=npm run conformidade -- --por-pasta placar-ao-vivo/react-reducer+filtro=
+rodados depois de cada edição, pelo =tmp/scripts/medir-edicao.sh= da
+worktree. O ambiente é o do registro da origem.
+
+* Receita, escrita antes da primeira tecnologia
+
+Escrita em 2026-11-14, antes do Web Component sobre a frequência, igual
+nas oito pastas do filtro (Web Component, React, Solid e Lit, nessa
+ordem, primeiro sobre a frequência e depois sobre a primeira rodada), a
+partir de =openspec/specs/placar-ao-vivo/versoes/filtro.md=, de
+=placar-ao-vivo/cenarios/filtro.ts=, de =placar-ao-vivo/cenas/filtro.mts=,
+de =pedirJogos=, =ESPERA_FILTRO_MS= e =vizinhoVisivel= do =dominio.ts= e
+da marcação que as capturas versionadas fixam (seção "O que li antes de
+editar").
+
+** Objetivo
+
+O painel ganha o campo Time. 300 ms (=ESPERA_FILTRO_MS=) depois da
+última edição, o painel pede ao servidor simulado os jogos da busca
+(=pedirJogos(time)=, que ignora a caixa e os espaços das pontas e
+conta o pedido), e a tabela passa a mostrar só eles. Uma edição nova e
+a saída da tela cancelam o pedido agendado. O campo vazio pede todos.
+Sem resultado, aparece "Nenhum jogo encontrado.". A seleção de um jogo
+que saiu do resultado se limpa, os botões Anterior e Próximo percorrem
+só o resultado (=vizinhoVisivel=), e os lotes continuam a atualizar as
+linhas que ficam.
+
+** Cenários que a conferem
+
+Requisito "Filtro de jogos por time", pelo nome do =it=:
+
+- "sair cancela a busca pendente"
+- "só a última busca chega à tela após 300 ms"
+- "o filtro limpa a seleção de um jogo que saiu"
+- "a busca vazia restaura os jogos após uma busca sem resultado"
+- "o jogo filtrado continua recebendo placares"
+
+E os das mudanças anteriores da pasta, que não podem quebrar.
+
+** Passos, na ordem
+
+1. Dar à pasta copiada um nome próprio no =package.json=.
+2. Pôr no esqueleto, logo depois de =.atualizacao=, o =<label>= com o
+   texto Time e o =<input>= de classe =filtro=, e o =<p>= de classe
+   =sem-jogos=, escondido, com "Nenhum jogo encontrado."
+3. Guardar no estado do painel os jogos do resultado, iniciados com
+   =JOGOS=, sem pedido na abertura.
+4. A cada edição do campo, cancelar a espera pendente e agendar, em
+   =ESPERA_FILTRO_MS=, o =pedirJogos(time)=, que troca os jogos do
+   resultado.
+5. Cancelar a espera pendente ao sair da tela.
+6. Com os jogos do resultado: mostrar só as linhas deles e a mensagem
+   sem resultado, limpar a seleção do jogo que saiu e trocar o
+   =vizinho= pelo =vizinhoVisivel= na navegação.
+
+* Desvio da receita
+
+- O passo 3 entrou no /reducer/, e não num =useState=: os jogos do
+  resultado são a sexta chave do estado, com o tipo, o =iniciar()= e
+  a desestruturação, e a resposta despacha a ação nova =resultado=.
+- A limpeza da seleção do passo 6 entrou no caso =resultado= do
+  /reducer/, e não no =setSelecionado= com função da origem: a
+  resposta troca os jogos e a seleção numa ação só.
+- O pedido do passo 4 é o =buscarJogos(time, pedido.signal)=, com o
+  =AbortController= do pedido em andamento no ref =pedidoDoFiltro=,
+  e não o =pedirJogos(time)= que a receita nomeia: é a forma da
+  origem depois da seção "Mudança: o pedido em andamento se cancela"
+  de =../react+filtro/README.org=, que acrescentou à especificação os
+  cenários "sair cancela o pedido em andamento" e "a edição nova
+  cancela o pedido em andamento", que a lista da receita não tem.
+- Da origem, também a mensagem sem resultado pelo
+  =MENSAGENS.semResultado= (seção "Mudança: a mensagem sem resultado
+  sai do domínio" do mesmo registro).
+
+* O que li antes de editar
+
+- =src/main.tsx= da origem (=../react-reducer/=), o registro do filtro
+  no React e a saída =react..react+filtro.diff=, para seguir a mesma
+  receita, na mesma ordem das edições quando a notação deixou. O
+  domínio, os cenários e as cenas, não reli.
+- O =contrato.md= do Placar, seções Estado e Eventos: "Com filtro, o
+  painel deve guardar os jogos que o último pedido devolveu", e a
+  espera de 300 ms e o pedido em andamento se cancelam na edição nova
+  e na saída.
+
+* Edições, na ordem
+
+Cada edição leva a classe e o que a acusou; no dominó acusado pelo
+=tsc=, a condição falsa é o que o erro dele diz. Todas em
+=src/main.tsx=, menos a 1. Entre parênteses, o =tsc= e a conformidade
+logo depois (45 cenários nas edições 1 a 15, e 46 nas 16 e 17).
+
+1. Cópia e =name= =placar-ao-vivo-react-reducer-filtro=. Dominó da
+   cópia: "o nome do /workspace/ é único", que o npm acusaria
+   (=EDUPLICATEWORKSPACE=) com o nome da origem (=tsc= limpo; 38
+   aprovados, 7 reprovados, os do filtro).
+2. O =<label>= com =Time{" "}= e o =<input>= com
+   =className="filtro"= e
+   =onChange={(evento) => filtrar(evento.target.value)}=, e o
+   =<p className="sem-jogos" hidden={jogos.length > 0}>=. Mudança
+   (=tsc=: =TS2304= para =filtrar= e =TS2552= para =jogos=; 45
+   pulados).
+3. =jogos= na desestruturação do estado no componente. Dominó da 2,
+   pelo =tsc= (=tsc=: =TS2339=, =jogos= não existe em =Estado=, e o de
+   =filtrar=; 45 pulados).
+4. =jogos: readonly Jogo[];= no tipo =Estado=, com o comentário.
+   Dominó da 3, pelo =tsc=, e mudança (o passo 3) (=tsc=: =TS2304=
+   para =Jogo=, =TS2741=, =jogos= falta no =iniciar()=, e o de
+   =filtrar=; 45 pulados).
+5. =type Jogo,= no =import=. Dominó da 4, pelo =tsc= (=tsc=: o
+   =TS2741= e o de =filtrar=; 45 pulados).
+6. =jogos: JOGOS,= no =iniciar()=. Dominó da 4, pelo =tsc=, e mudança
+   (todos na abertura, sem pedido) (=tsc=: o de =filtrar=; 45
+   pulados).
+7. Os refs =esperaDoFiltro= e =pedidoDoFiltro=, com o comentário.
+   Mudança, pedida pela 8, sem acusação (=tsc=: o de =filtrar=; 45
+   pulados).
+8. =function filtrar(time: string)=, que despacha
+   ={ tipo: "resultado", jogos: resultado }=. Dominó da 2 e mudança (o
+   passo 4) (=tsc=: =TS2304= para =buscarJogos=, =foiCancelado= e
+   =ESPERA_FILTRO_MS=, =TS2322=, a ação não existe, e dois =TS7006=;
+   45 pulados).
+9. =ESPERA_FILTRO_MS,=, =buscarJogos,= e =foiCancelado,= no =import=.
+   Dominó da 8, pelo =tsc= (=tsc=: o =TS2322=; 45 pulados).
+10. ={ tipo: "resultado"; jogos: readonly Jogo[] }= no tipo =Acao=.
+    Dominó da 8, pelo =tsc= (=tsc=: =TS2366=, o =switch= do /reducer/
+    não cobre a ação; 45 pulados).
+11. O caso =resultado= do /reducer/, que troca os jogos e limpa a
+    seleção que saiu. Dominó da 10, pelo =tsc=, e mudança (o passo 6,
+    a seleção) (=tsc= limpo; 39 aprovados, 6 reprovados).
+12. =jogos.map((jogo) => ...)= no =<tbody>=. Mudança (=tsc= limpo; 43
+    aprovados, 2 reprovados: "sair cancela a busca pendente" e "sair
+    cancela o pedido em andamento").
+13. O =useEffect= da limpeza, com =clearTimeout(esperaDoFiltro.current)=
+    e =pedidoDoFiltro.current?.abort()=. Mudança (o passo 5) (=tsc=
+    limpo; 45 aprovados).
+14. =vizinhoVisivel(jogos, ...)= nos quatro usos de =vizinho=. Mudança,
+    sem cenário (=tsc=: quatro =TS2304=; 45 pulados).
+15. =vizinhoVisivel,= no lugar de =vizinho,= no =import=. Dominó da 14,
+    pelo =tsc= (=tsc= limpo; 45 aprovados; =prettier --write=, que
+    quebrou em duas linhas o =if= do foco no =andar=).
+16. =flushSync(() => despachar({ tipo: "selecionar", codigo }))= no
+    =andar=, no lugar do =despachar= solto, e o comentário do =andar=
+    com o porquê. Mudança, acusada pelo cenário "o anterior que fica
+    desabilitado passa o foco ao próximo entre dois resultados", que o
+    módulo do filtro ganhou depois das edições 1 a 15 (=4ca9c471a=): o
+    =focus()= ia ao "Próximo" ainda desabilitado, e a pasta dava 45 de
+    46. É o conserto =df2eaef6f= de =../react+filtro/=, seção "Mudança:
+    o foco entre dois resultados" de lá, com a receita e a fonte (=tsc=:
+    =TS2304= para =flushSync=; 46 pulados).
+17. =import { flushSync } from "react-dom";=. Dominó da 16, pelo =tsc=
+    (=tsc= limpo; 46 aprovados).
+
+* Repetições e ordem forçada
+
+- A chave nova do estado (=jogos=) em quatro lugares: o tipo =Estado=,
+  o =iniciar()=, a desestruturação e o caso =resultado= do /reducer/.
+  Na origem, é uma linha (=useState<readonly Jogo[]>(JOGOS)=) e a
+  chamada =setJogos(resultado)=.
+- A ação nova pede o tipo =Acao= e o caso do /reducer/, que o =tsc=
+  exige juntos (edições 8, 10 e 11): o teste não roda entre elas.
+- O =vizinhoVisivel(jogos, ...)= nos quatro usos, como na origem.
+- Sem construir das edições 2 a 10, e nas 14 e 16; na origem, das 2 a
+  5, e na 9.
+
+* Decisões e fontes
+
+- Os jogos do resultado ficam no estado do /reducer/, como os outros
+  cinco, e a espera e o pedido em andamento, em refs, como na origem:
+  a tela não os mostra, e o /reducer/ não pode ter efeitos (react.dev,
+  /Extracting State Logic into a Reducer/, a remissão em
+  =../react-reducer/README.org=). O contrato pede que o painel guarde
+  os jogos que o último pedido devolveu, e não diz onde.
+- A seleção que sai do resultado se limpa no /reducer/, porque é
+  regra de atualização do estado e depende do estado anterior, como o
+  lote que passa o atual a anterior em =../react-reducer/=. A
+  alternativa, duas ações (=resultado= e =selecionar= com
+  =undefined=), deixaria a regra no tratador e o =selecionar= com um
+  código opcional.
+- A limpeza do efeito e o =AbortController= seguem a origem: as fontes
+  são as de =../react+filtro/README.org= e do registro que ele cita.
+
+* O que o teste pegou
+
+- Nas execuções com o =tsc= limpo, 38, 39, 43 e 45 aprovados, de 45;
+  no registro da origem, feito com 43 cenários, antes dos dois do
+  pedido em andamento, 38, 39, 42 e 43.
+- =npm run conformidade -- --por-pasta placar-ao-vivo/react-reducer+filtro=:
+  45 de 45 depois da edição 15, 45 de 46 com o cenário novo do foco e
+  46 de 46 depois da 17.
+- Defeito de propósito, na espera do filtro: sem o
+  =clearTimeout(esperaDoFiltro.current);= do =filtrar=, cada edição
+  agenda a sua busca. Deu 44 de 45, reprovado "só a última busca chega
+  à tela". Com a linha de volta, 45 de 45.
+- =npm run capturas -- placar-ao-vivo/react-reducer+filtro=: as cinco
+  cenas iguais, byte a byte, às de =react+filtro=.
+
+* Para o autor confirmar
+
+- Os dois itens de =../react-reducer/README.org=, que repetem os do
+  Login: o nome =tipo= no campo da ação e a regra no /reducer/.
+- A seleção que sai do resultado limpa no caso =resultado= do
+  /reducer/, e não numa segunda ação.
+- Os dois da origem (=../react+filtro/README.org=): se a
+  especificação ganha um cenário para a navegação pelo resultado, e a
+  receita que ainda nomeia o =pedirJogos(time)= e não lista os dois
+  cenários do pedido em andamento.

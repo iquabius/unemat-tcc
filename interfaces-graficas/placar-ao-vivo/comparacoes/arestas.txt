@@ -2,3 +2,4 @@ web-component..web-component+filtro
 react..react+filtro
 solid..solid+filtro
 react..react-reducer
+react-reducer..react-reducer+filtro
