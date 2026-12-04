@@ -1,0 +1,192 @@
+#+TITLE: Placar ao Vivo, Solid com RxJS: registro do passo
+
+Registro do passo que criou esta pasta, do Solid com /reducer/ ao Solid
+com RxJS (ADR 0029): a orquestração, de mensagem a acumulação, com o
+mesmo /reducer/ no =scan= de um fluxo de ações, sem mudar o
+comportamento, pela regra de =interfaces-graficas/AGENTS.md=, seção
+"Receita, fontes e registro de cada mudança". A pasta partiu de uma
+cópia de =../solid-reducer/=, cujo registro está em
+[[file:../solid-reducer/README.org][../solid-reducer/README.org]]. A
+saída do =git diff= do passo está em
+=../../comparacoes/solid-reducer..solid-rxjs.diff=, e o mesmo passo no
+React, em [[file:../react-rxjs/README.org][../react-rxjs/README.org]].
+O mesmo passo no Login está em
+=../../../login-com-quarentena/nucleo/solid-rxjs/README.org=, e esta
+pasta segue as escolhas dele.
+
+* Ambiente
+
+O do registro da origem, com o RxJS 7.8.2, a versão do React com RxJS.
+
+* Receita, escrita antes do passo
+
+** Objetivo
+
+O estado deixa o /store/ que o =despachar= escreve e passa a um fluxo:
+as ações entram num =Subject=, o =scan= as acumula pelo mesmo
+/reducer/, e um =BehaviorSubject= guarda o último estado, que a tela
+recebe pelo /store/ derivado da fonte,
+=createStore<Estado>(() => from(loja.estado$), inicial, ...)=
+(decisão do autor de 03/12/2026, =interfaces-graficas/AGENTS.md=,
+seção "Rodada da refatoração e entorno do núcleo"). O /reducer/, as
+ações, o
+=iniciar()=, os efeitos (a conexão no efeito que lê a pausa, o relógio
+no =onSettled=), a passagem do foco e o JSX não mudam, e a loja e os
+nomes são os do React com RxJS (=../react-rxjs/src/main.tsx=), para a
+leitura =react-rxjs= contra =solid-rxjs= mostrar só a propagação e a
+ponte. O =scan= só corre enquanto a tela está inscrita, e a inscrição
+entra na contagem do domínio por =registrarInscricao=, que o teste
+confere ao sair da tela (=contarInscricoes()=).
+
+** Cenários que a conferem
+
+Todos os 38 da base (=cenarios/base.ts=), em especial "2 sair fecha a
+conexão e para o relógio", que confere zero inscrições depois de sair
+da tela, os da volta ("3 voltar começa aguardando", "9 voltar depois
+de sair esquece a seleção", "9 voltar depois de sair em pausa começa
+sem pausa") e os dos lotes ("5 lote seguinte mostra os gols desde o
+anterior"), que passam pelo lote que o /reducer/ guarda como anterior.
+
+** Passos
+
+1. Dar à pasta copiada um nome próprio e a dependência =rxjs= no
+   =package.json=; a coluna =solid-rxjs= já está no =TECNOLOGIAS=,
+   desde o Login.
+2. Escrever a loja (=criarLoja=) do Solid com RxJS do Login, que é a do
+   React com RxJS com a fonte que o =from= recebe.
+3. Trocar o /store/ e o =despachar= da origem pelo /store/ derivado e
+   pelo =despachar= da loja.
+4. Registrar a inscrição na contagem do domínio.
+5. O teste no build de produção e no de desenvolvimento, o console do
+   build de desenvolvimento, as capturas e a saída do =git diff=.
+
+* Desvio da receita
+
+- Os passos 2 a 4 entraram numa reescrita só do =src/main.tsx=, em três
+  trocas seguidas, como no Login: sem a loja, o =tsc= não constrói a
+  troca do passo 3.
+- O /store/ derivado leva ={ shallow: true }=, que a forma decidida não
+  tinha: o teste pegou (abaixo), e o autor decidiu a opção em
+  03/12/2026, no Placar ao Vivo e no Login.
+
+* O que li antes de editar
+
+- =src/main.tsx= da origem, o do Solid com RxJS do Login e o do React
+  com RxJS do Placar, os registros dos dois e as saídas
+  =solid-reducer..solid-rxjs.diff= do Login e
+  =react-reducer..react-rxjs.diff= daqui.
+- Depois das quatro reprovações, o =createProjectionInternal= e o
+  =reconcileState= do =@solidjs/signals= 2.0.4
+  (=dist/dev.js:7145= e =:6525=) e os tipos do /store/
+  (=dist/types/store/types.d.ts=, =StoreOptions= e =ProjectionOptions=).
+
+* Decisões e APIs
+
+- A loja, o =Subject=, o =BehaviorSubject=, o =defer= com o =scan=, a
+  fonte =estado$= num =new Observable<Estado>(...)= e a contagem
+  =inscricao.add(registrarInscricao())= são os do Solid com RxJS do
+  Login, linha por linha, e o /reducer/, o =Estado=, o =Acao= e o
+  =iniciar()=, os do React com RxJS do Placar. As razões (a tela
+  inscrita no =BehaviorSubject=, que emite ao se inscrever; a contagem
+  na função do =Observable=, e não num =finalize=; o tipo =Estado=
+  explícito no =createStore=) estão no registro do Login.
+- O /store/ derivado,
+  =createStore<Estado>(() => from(loja.estado$), inicial, { shallow: true })=.
+  Sem a opção, na forma do Login, reprovaram quatro cenários (34 de 38,
+  medido em 2026-12-03): "5 lote seguinte mostra os gols desde o
+  anterior", "5 o painel de detalhe acompanha o lote", "6 em pausa o
+  painel de detalhe não muda" e "6 em pausa a tabela não muda". No
+  segundo lote, a coluna "Gols novos" mostrava "=" onde a especificação
+  pede "+1 × 0": =estado.lotes.anterior= lia o lote novo. O /store/
+  derivado encaixa os objetos aninhados que chegam do fluxo nos que já
+  guarda, pela chave da opção =key= (=id=, sem ela), e o =Lote= não tem
+  =id=: o objeto de =lotes.atual= passou a mostrar o lote novo, e o
+  lote antigo, que o /reducer/ pôs em =lotes.anterior=, continuou ligado
+  a ele. Os objetos do fluxo ficam intactos; um script em Node, fora do
+  git, com o =solid-js= 2.0.4 e um =BehaviorSubject=, mostrou o mesmo
+  com dois lotes de uma chave só, e que =key: null= ("merges
+  positionally", =types.d.ts=) não muda nada; no teste, com
+  =key: null=, os mesmos 34 de 38. Com =shallow: true=
+  ("Single-layer store: root keys reactive, values raw records replaced
+  by reference", =StoreOptions=), as chaves do primeiro nível continuam
+  reativas, e os valores se trocam por referência, como no /setter/ do
+  Solid com /reducer/; 38 de 38. A chave por identidade
+  (=key: (x) => x=) também resolveu no script, e não se mediu no
+  teste. O Login não tem objeto aninhado no estado e passava sem a
+  opção, que vai lá também, para a ponte ser uma só.
+- A semente: =const inicial = iniciar();=, o mesmo objeto para o
+  =criarLoja= e para o =createStore=, um por montagem, como o
+  =INICIAL= do Login é o mesmo nos dois. O =BehaviorSubject= e a
+  semente nascem no corpo do componente, que roda uma vez por montagem,
+  e a volta à tela começa do estado inicial: os três cenários da volta
+  passam, e o script de Playwright abaixo viu, na volta, "Aguardando
+  placares…", nenhuma linha selecionada e o botão "Pausar".
+- A escrita no /store/ vem do =from=, dentro da computação do /store/
+  derivado: a guarda =REACTIVE_WRITE_IN_OWNED_SCOPE= do =solid-js= 2,
+  que está no pacote construído no modo de desenvolvimento, não
+  disparou (abaixo).
+- A ação despachada sem inscrição se perde, como no React com RxJS. A
+  ordem entre a inscrição do =from= e os primeiros lotes e tiques não
+  se mediu; o teste, que confere os lotes e o "Atualizado há" desde a
+  abertura, passa.
+
+* Fontes da forma
+
+- As de =../../../login-com-quarentena/nucleo/solid-rxjs/README.org=,
+  seção "Fontes da forma": a decisão do autor de 03/12/2026 sobre a
+  ponte, o =CHEATSHEET.md= do =solid-js= 2.0.4 (o =from= e o /store/
+  derivado), rxjs.dev, guia /Observable/, e, por remissão, as do
+  =scan=, do =defer= e do =BehaviorSubject=.
+- Os tipos do /store/ no pacote =@solidjs/signals= 2.0.4, no
+  =node_modules= de =interfaces-graficas/= (lidos em 2026-12-03), sob a
+  licença MIT do pacote: =dist/types/store/types.d.ts=, a opção
+  =shallow= de =StoreOptions= e a =key= de =ProjectionOptions=, e o
+  comentário do =StoreSetter=, que diz que o /setter/ faz a comparação
+  rasa do primeiro nível e que a reconciliação por chave é da forma
+  derivada. A opção =shallow= é a decisão do autor de 03/12/2026.
+
+* Edições, na ordem
+
+1. Cópia de =../solid-reducer/=, sem o =README.org=, =name=
+   =placar-ao-vivo-solid-rxjs=, a descrição e a dependência =rxjs= no
+   =package.json=, e a aresta =solid-reducer..solid-rxjs= em
+   =../../comparacoes/arestas.txt=. Dominó da cópia (o nome do
+   /workspace/ único). O =npm install= depois dela (=tsc= limpo; 38 de
+   38, ainda o código da origem).
+2. O =import= do =from= e do RxJS, o de =registrarInscricao=, a loja e
+   a troca do /store/, já com o =createStore<Estado>(...)= e a fonte
+   que inscreve a tela no =BehaviorSubject=, que o Login mostrou
+   necessários, em três trocas seguidas no =src/main.tsx=. Mudança
+   (=tsc= limpo; 34 de 38, os quatro acima).
+3. ={ shallow: true }= no =createStore=, com o comentário. Dominó da 2,
+   acusado pelos quatro cenários dos lotes (=tsc= limpo; 38 de 38;
+   =prettier --write=, que quebrou em linhas o =import= do =solid-js=).
+
+* O que o teste pegou
+
+- Na edição 2, os quatro cenários que leem os gols novos, pelo lote
+  anterior ligado ao atual no /store/ derivado (seção "Decisões e
+  APIs").
+- =npm run conformidade -- --por-pasta placar-ao-vivo/solid-rxjs=: 38
+  de 38, no build de produção e no de desenvolvimento
+  (=NODE_ENV=development=).
+- No build de desenvolvimento, um script do Playwright fora do git abriu
+  a tela, esperou os lotes, selecionou uma linha, andou com o Próximo,
+  pausou e retomou, saiu da tela e voltou: nenhuma mensagem no console,
+  uma inscrição com a tela aberta, zero fora dela e uma de novo na
+  volta.
+- Defeito de propósito, sem o cancelamento da inscrição: a função do
+  =Observable= devolvendo =() => {}= no lugar de =inscricao=. Reprovou
+  "2 sair fecha a conexão e para o relógio" (37 de 38), como no React
+  com RxJS. Com a =inscricao= de volta, 38 de 38.
+- =npm run capturas -- placar-ao-vivo/solid-rxjs=: as quatro cenas
+  iguais, byte a byte (=cmp=), às de =solid=.
+
+* Para o autor confirmar
+
+- Os itens de =../solid-reducer/README.org= e de
+  =../../../login-com-quarentena/nucleo/solid-rxjs/README.org=.
+- A semente =const inicial = iniciar();=, o mesmo objeto no
+  =criarLoja= e no =createStore=. A alternativa, uma linha mais curta,
+  chamaria o =iniciar()= duas vezes, com dois objetos e, fora do relógio
+  falso, duas leituras do =Date.now()=.

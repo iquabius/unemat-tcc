@@ -11,3 +11,4 @@ web-component..web-component-effect
 web-component-effect..web-component-effect+filtro
 solid..solid-reducer
 solid-reducer..solid-reducer+filtro
+solid-reducer..solid-rxjs
