@@ -24,6 +24,7 @@ export const TECNOLOGIAS = [
   "react-rxjs",
   "react-rxjs-derivados",
   "web-component-effect",
+  "solid-reducer",
 ];
 // As pastas da interface com uma subpasta por tecnologia: o núcleo e o
 // entorno do núcleo.

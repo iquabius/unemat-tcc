@@ -9,3 +9,4 @@ react-rxjs..react-rxjs-derivados
 react-rxjs-derivados..react-rxjs-derivados+quarentena
 web-component..web-component-effect
 web-component-effect..web-component-effect+quarentena
+solid..solid-reducer

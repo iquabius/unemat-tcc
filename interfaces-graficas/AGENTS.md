@@ -759,12 +759,14 @@ levam as mudanças depois do "+":
   mensagem, com o tratador que despacha uma ação e o *reducer* puro do
   React com `useReducer`, uma forma de controle. O `solid-js` não tem
   primitiva como o `useReducer`, e o estado fica num *store* sem
-  `reconcile`:
-  `const despachar = (acao: Acao) => setEstado(reducer(unwrap(estado),
-  acao))`, que funde o primeiro nível e notifica só a chave que mudou,
-  como os *signals* do Solid de origem. A fusão rasa não apaga a chave
-  que o *reducer* omite, e por isso ele devolve sempre todas as chaves
-  (decisão do autor em 10/11/2026, no protótipo da tcc-9pzo, ADR 0029);
+  `reconcile` (decisão do autor em 10/11/2026, no protótipo da
+  tcc-9pzo, ADR 0029), que, no `solid-js` 2, recebe o objeto inteiro:
+  `const despachar = (acao: Acao) => setEstado(() =>
+  reducer(snapshot(estado), acao))` (decisão do autor de 03/12/2026).
+  O *setter* troca o primeiro nível e notifica só a chave que mudou,
+  como os *signals* do Solid de origem, mas apaga a chave que o objeto
+  novo omite, e por isso o *reducer* devolve sempre todas as chaves
+  (`docs/achados-das-implementacoes.md`, entrada de 03/12/2026);
 - `solid-rxjs/`, a partir do Solid com mensagem: a orquestração, de
   mensagem a acumulação, com o mesmo *reducer* no `scan` de um fluxo de
   ações, a mesma forma de controle do `scan` no React com RxJS;
