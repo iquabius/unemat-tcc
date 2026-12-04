@@ -1,0 +1,128 @@
+#+TITLE: Placar ao Vivo, React com RxJS: registro do passo
+
+Registro do passo que criou esta pasta, do React com =useReducer= ao
+React com RxJS (ADR 0029): a orquestração, de mensagem a acumulação,
+com o mesmo /reducer/ no =scan= de um fluxo de ações e os derivados no
+corpo do componente, sem mudar o comportamento, pela regra de
+=interfaces-graficas/AGENTS.md=, seção "Receita, fontes e registro de
+cada mudança". A pasta partiu de uma cópia de =../react-reducer/=, cujo
+registro está em
+[[file:../react-reducer/README.org][../react-reducer/README.org]]. A
+saída do =git diff= do passo está em
+=../../comparacoes/react-reducer..react-rxjs.diff=. O mesmo passo no
+Login está em
+=../../../login-com-quarentena/nucleo/react-rxjs/README.org=, e esta
+pasta segue as escolhas dele.
+
+* Ambiente
+
+O do registro da origem, com o RxJS 7.8.2, a mesma versão do Login.
+
+* Receita, escrita antes do passo
+
+** Objetivo
+
+O estado deixa o =useReducer= e passa a um fluxo: as ações entram num
+=Subject=, o =scan= as acumula pelo mesmo /reducer/, e um
+=BehaviorSubject= guarda o último estado, que a tela lê pelo
+=useSyncExternalStore=. O /reducer/, as ações, os efeitos (a conexão no
+efeito que depende da pausa, o relógio no efeito sem dependências), os
+refs dos botões e o JSX não mudam, e os derivados continuam no corpo
+do componente (duas formas de controle, verbete do =GLOSSARY.md=). A
+ponte é a preguiçosa do protótipo da tcc-uhhg, escolhida pelo autor em
+2026-12-03 e escrita no =src/main.tsx=, ao lado do /reducer/, como no
+Login: o =scan= só corre enquanto a tela está inscrita, e a
+desinscrição do React ao sair da tela o desliga, sem efeito a mais. A
+inscrição entra na contagem do domínio por =registrarInscricao=, que o
+teste confere ao sair da tela (=contarInscricoes()=).
+
+** Cenários que a conferem
+
+Todos os 38 da base, em especial "2 sair fecha a conexão e para o
+relógio", que confere zero inscrições depois de sair da tela, e "9
+voltar depois de sair em pausa começa sem pausa", que confere que a
+montagem nova começa do estado inicial.
+
+** Passos
+
+1. Dar à pasta copiada um nome próprio e a dependência =rxjs= no
+   =package.json=; a coluna =react-rxjs= já estava no =TECNOLOGIAS=,
+   desde o Login.
+2. Escrever a loja (=criarLoja=): o =Subject= das ações, o
+   =BehaviorSubject= do estado, o =scan= com o /reducer/ e as três
+   funções que o =useSyncExternalStore= e os tratadores pedem.
+3. Trocar o =useReducer= pela loja, num =useState= que a cria uma vez,
+   e pelo =useSyncExternalStore=.
+4. Registrar a inscrição na contagem do domínio.
+
+* Desvio da receita
+
+- Nenhum. Os passos 2 a 4 se mediram juntos, como no Login: sem a
+  loja, o =tsc= não constrói a troca do passo 3.
+
+* O que li antes de editar
+
+- =src/main.tsx= da origem, =../react-reducer/=.
+- O registro do mesmo passo no Login,
+  =../../../login-com-quarentena/nucleo/react-rxjs/README.org=, com as
+  decisões e as fontes que este repete.
+
+Repetições da mesma edição: nenhuma.
+
+* Decisões e APIs
+
+- As do Login, na mesma forma
+  (=../../../login-com-quarentena/nucleo/react-rxjs/README.org=, seção
+  "Decisões e APIs"): =defer(() => acoes$.pipe(scan(reducer,
+  estado$.getValue())))=, para cada inscrição recomeçar do último
+  estado; =inscricao.add(registrarInscricao())=, para a contagem sair
+  no =unsubscribe()=; a loja num =useState= com inicializador, para
+  cada montagem começar do estado inicial.
+- =useState(() => criarLoja(iniciar()))=: o =iniciar= da origem, que lê
+  o =Date.now()= para o =agora=, passa a ser chamado no inicializador do
+  =useState=, uma vez por montagem, como o terceiro argumento do
+  =useReducer(reducer, undefined, iniciar)= da origem.
+- A ação despachada sem inscrição se perde. No Placar, toda ação vem de
+  um tratador, do lote da conexão ou do tique do relógio, e os dois
+  últimos nascem em efeitos que o React roda depois da inscrição do
+  =useSyncExternalStore=, que vem antes deles na ordem dos ganchos.
+- Recusadas, como no Login: a ponte ansiosa do protótipo, com um efeito
+  que desliga a loja (escolha do autor), e o =@react-rxjs/core=, que
+  esconde a ponte no =bind= (ADR 0029).
+
+* Fontes da forma
+
+As do Login, em
+=../../../login-com-quarentena/nucleo/react-rxjs/README.org=, seção
+"Fontes da forma": react.dev, /useSyncExternalStore/
+(https://react.dev/reference/react/useSyncExternalStore), e os tipos do
+pacote =rxjs= 7.8.2 para o =scan=, o =defer= e o =BehaviorSubject=.
+
+* Edições, na ordem
+
+1. Cópia de =../react-reducer/=, sem o =README.org=, =name=
+   =placar-ao-vivo-react-rxjs=, a descrição e a dependência =rxjs= no
+   =package.json=, e a aresta =react-reducer..react-rxjs= em
+   =../../comparacoes/arestas.txt=. Dominó da cópia (o nome do
+   /workspace/ único).
+2. O =import= do RxJS e dos ganchos, o de =registrarInscricao=, a loja
+   e a troca do =useReducer=, em quatro trocas seguidas no
+   =src/main.tsx=. Mudança. =tsc= limpo; 38 de 38.
+
+* O que o teste pegou
+
+- =npm run conformidade -- --por-pasta placar-ao-vivo/react-rxjs=:
+  38 de 38.
+- Defeito de propósito: o =inscrever= que devolve =() => {}= no lugar
+  de =() => inscricao.unsubscribe()=, a inscrição sem cancelamento.
+  Reprovou "2 sair fecha a conexão e para o relógio" (37 de 38, 1
+  falhou), pelo =contarInscricoes()= que não zera. Com a desinscrição
+  de volta, 38 de 38.
+- =npm run capturas -- placar-ao-vivo/react-rxjs=: as quatro cenas
+  iguais, byte a byte (=cmp=), às de =react=.
+
+* Para o autor confirmar
+
+- O de =../react-reducer/README.org= e o do Login: a loja escrita no
+  =src/main.tsx=, ao lado do /reducer/, e não num módulo à parte, como
+  no protótipo.

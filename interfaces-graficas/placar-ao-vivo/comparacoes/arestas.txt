@@ -3,3 +3,4 @@ react..react+filtro
 solid..solid+filtro
 react..react-reducer
 react-reducer..react-reducer+filtro
+react-reducer..react-rxjs
