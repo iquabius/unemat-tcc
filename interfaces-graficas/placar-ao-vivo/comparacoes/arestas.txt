@@ -8,3 +8,4 @@ react-rxjs..react-rxjs+filtro
 react-rxjs..react-rxjs-derivados
 react-rxjs-derivados..react-rxjs-derivados+filtro
 web-component..web-component-effect
+web-component-effect..web-component-effect+filtro
