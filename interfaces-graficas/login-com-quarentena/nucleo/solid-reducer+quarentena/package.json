@@ -1,0 +1,20 @@
+{
+  "name": "login-com-quarentena-solid-reducer-quarentena",
+  "private": true,
+  "type": "module",
+  "description": "Login com Quarentena em Solid com reducer (orquestração por mensagem, propagação granular)",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -p . && vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@solidjs/web": "^2.0.4",
+    "solid-js": "^2.0.4"
+  },
+  "devDependencies": {
+    "@solidjs/vite-plugin": "^3.0.1",
+    "typescript": "~6.0.3",
+    "vite": "^8.3.1"
+  }
+}
