@@ -1,0 +1,108 @@
+diff --git a/web-component-effect/package.json b/web-component-effect+quarentena/package.json
+index ddb0d23..2d779d7 100644
+--- a/web-component-effect/package.json
++++ b/web-component-effect+quarentena/package.json
+@@ -1,5 +1,5 @@
+ {
+-  "name": "login-com-quarentena-web-component-effect",
++  "name": "login-com-quarentena-web-component-effect-quarentena",
+   "private": true,
+   "type": "module",
+   "description": "Login com Quarentena em Web Component com Effect (orquestração sequencial, propagação pelo DOM)",
+diff --git a/web-component-effect/src/main.ts b/web-component-effect+quarentena/src/main.ts
+index 5e4d894..1ba5eec 100644
+--- a/web-component-effect/src/main.ts
++++ b/web-component-effect+quarentena/src/main.ts
+@@ -2,11 +2,14 @@ import { Effect, Fiber, Queue, Scheduler, Stream } from "effect";
+ import {
+   AVISO_DE_SAIDA,
+   CanalDaSessao,
++  DURACAO_DA_QUARENTENA,
+   DURACAO_DA_SESSAO,
++  FALHAS_ATE_A_QUARENTENA,
+   MENSAGENS,
+   autenticar,
+   iniciarRelogio,
+-  podeEntrar,
++  mensagemDaQuarentena,
++  podeEntrarEmQuarentena,
+   tempoDeSessao,
+ } from "../../../dominio";
+ import { hospedar } from "../../../../pagina";
+@@ -95,6 +98,8 @@ class PainelDeLogin extends HTMLElement {
+           (canal) => Effect.sync(() => canal.close()),
+         );
+ 
++        let restantes = 0;
++
+         // A edição dos campos e o Exibir valem em qualquer momento, fora da
+         // ordem da sessão.
+         yield* Effect.forkScoped(
+@@ -103,7 +108,7 @@ class PainelDeLogin extends HTMLElement {
+               Stream.fromEventListener<Event>(painel.nome, "input"),
+               Stream.fromEventListener<Event>(painel.senha, "input"),
+             ),
+-            () => Effect.sync(() => painel.habilitarEntrar()),
++            () => Effect.sync(() => painel.habilitarEntrar(restantes > 0)),
+           ),
+         );
+         yield* Effect.forkScoped(
+@@ -141,6 +146,7 @@ class PainelDeLogin extends HTMLElement {
+           return "entrar" as const;
+         });
+ 
++        let falhas = 0;
+         yield* proximoEntrar;
+         for (;;) {
+           painel.mostrarSenha(false);
+@@ -153,11 +159,34 @@ class PainelDeLogin extends HTMLElement {
+           );
+           if (resposta === "entrar") continue;
+           if (!resposta) {
+-            painel.situacao.textContent = MENSAGENS.falha;
++            falhas += 1;
++            if (falhas < FALHAS_ATE_A_QUARENTENA) {
++              painel.situacao.textContent = MENSAGENS.falha;
++            } else {
++              restantes = DURACAO_DA_QUARENTENA;
++              painel.situacao.textContent = mensagemDaQuarentena(restantes);
++              painel.habilitarEntrar(true);
++              yield* tiques.pipe(
++                Stream.take(DURACAO_DA_QUARENTENA),
++                Stream.runForEach(() =>
++                  Effect.sync(() => {
++                    restantes -= 1;
++                    if (restantes > 0) {
++                      painel.situacao.textContent =
++                        mensagemDaQuarentena(restantes);
++                    }
++                  }),
++                ),
++              );
++              falhas = 0;
++              painel.situacao.textContent = MENSAGENS.desconectado;
++              painel.habilitarEntrar(false);
++            }
+             yield* proximoEntrar;
+             continue;
+           }
+ 
++          falhas = 0;
+           painel.iniciarSessao();
+           let segundos = 0;
+           const fim = yield* Effect.raceFirst(
+@@ -186,8 +215,12 @@ class PainelDeLogin extends HTMLElement {
+     );
+   }
+ 
+-  private habilitarEntrar() {
+-    this.entrar.disabled = !podeEntrar(this.nome.value, this.senha.value);
++  private habilitarEntrar(emQuarentena: boolean) {
++    this.entrar.disabled = !podeEntrarEmQuarentena(
++      this.nome.value,
++      this.senha.value,
++      emQuarentena,
++    );
+   }
+ 
+   // A senha visível fica no type do campo e no aria-checked do Exibir.
