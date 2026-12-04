@@ -40,10 +40,11 @@
 - Frase: “A documentação do Solid manda passar pelo =reconcile= o estado
   novo feito de objetos novos, como o que o /reducer/ devolve, para
   casá-lo com o anterior e avisar só o que mudou (SolidJS, 2026g); com
-  ele, a cada lote do Placar ao Vivo, o Solid recalcularia na tela só o
-  que mudou em cada jogo, e não também o que o lote repete sem mudança,
-  como no Solid de origem, e o passo ao Solid com mensagem mudaria
-  também a propagação.”
+  ele, o que o passo ao Solid com mensagem muda na propagação dependeria
+  de como o estado chega ao =reconcile=: a cada lote do Placar ao Vivo
+  depois dos primeiros, com o =reconcile= aplicado à raiz do estado, o
+  Solid recalcula na tela as mesmas 18 expressões que o Solid de origem,
+  e, com uma cópia profunda do estado antes dele, de 5 a 7.”
 - Trecho: “When the new array holds new objects, such as a fresh server
   response, nothing matches them to the old ones; reconcile that inside a
   projection with a key, or with `reconcile`.” (l. 144); “Each response
@@ -57,12 +58,18 @@
   /reducer/: o “como o que o /reducer/ devolve” é do trabalho, porque o
   /reducer/ devolve objetos novos. O “avisar só o que mudou” se apoia na
   l. 219, que é da forma de função do =createStore=, em que cada resposta
-  se reconcilia pelo =id=. A segunda oração é do trabalho: no protótipo
-  de 2026-11-10 (tcc-9pzo,
-  =tmp/prototipos/2026-11-10-solid-mensagem/README.md=, l. 22 e 38-41, e
-  =medicao.md=, seções =placar/origem= e =placar/reconcile=), medido no
-  Solid 1.x, cada lote do Placar recalcula 18 expressões na origem e no
-  /store/ sem o =reconcile= e 5 com ele. No Solid 2.0, o /setter/ que
-  devolve um objeto escreve as chaves presentes e apaga as que faltam (l.
-  133-135), e a medida não se refez.
+  se reconcilia pelo =id=. A segunda oração é do trabalho, pela medida
+  de 2026-12-03 no =solid-js= 2.0.4 (=docs/achados-das-implementacoes.md=,
+  seção "03/12/2026, o =reconcile= no lote do Placar ao Vivo com o
+  =solid-js= 2", commit 07ea9c6ad): cada lote do Placar recalcula 18
+  expressões na origem, no /store/ sem o =reconcile= e com o =reconcile=
+  direto, e de 5 a 7 com um =structuredClone= do estado antes do
+  =reconcile=; o =reconcile= se aplica à raiz e sem chave, adaptado do
+  =CHEATSHEET.md=, que o aplica a uma sub-árvore com a chave, e nos 2 s
+  iniciais as formas com o =reconcile= ainda recalculam menos que a
+  origem. A página não diz por que a cópia muda o resultado, e a
+  causa provável, registrada nos achados, não se leu no código. Até
+  2026-12-03, a oração dizia só o efeito, pela medida de 2026-11-10 no
+  Solid 1.x (tcc-9pzo), de 5 expressões com o =reconcile= contra 18
+  (escolha do autor de 2026-12-03).
 - Conferido: 2026-12-03.
