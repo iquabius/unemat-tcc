@@ -1,0 +1,193 @@
+#+TITLE: Placar ao Vivo, Solid com reducer: registro do passo
+
+Registro do passo que criou esta pasta, do Solid ao Solid com mensagem
+(ADR 0029): a orquestração, de atribuição a mensagem, sem mudar o
+comportamento, pela regra de =interfaces-graficas/AGENTS.md=, seção
+"Receita, fontes e registro de cada mudança". A pasta partiu de uma
+cópia de =../solid/=, cujo registro está em
+[[file:../solid/README.org][../solid/README.org]]. A saída do =git diff=
+do passo está em =../../comparacoes/solid..solid-reducer.diff=, e o
+mesmo passo no React, em
+[[file:../react-reducer/README.org][../react-reducer/README.org]]. O
+mesmo passo no Login está em
+=../../../login-com-quarentena/nucleo/solid-reducer/README.org=, e esta
+pasta segue as escolhas dele.
+
+* Ambiente
+
+O agente é o Claude Opus 5.5, no Claude Code, na worktree do ramo
+=claude/codigo-segunda-rodada-cont-e45658=, em 2026-12-03. Node
+24.21.0, TypeScript 6.0.3, =solid-js= 2.0.4, =@solidjs/web= 2.0.4,
+Playwright 1.63.0. Sem servidor de linguagem: os erros de tipo vêm do
+=tsc -p .= do =npm run build=, que o =npm run conformidade= roda antes
+dos cenários.
+
+* Receita, escrita antes do passo
+
+** Objetivo
+
+O estado da tela (a pausa, os dois últimos lotes, a hora da chegada, a
+hora do tique e o jogo selecionado, os cinco do contrato) passa dos
+cinco =createSignal= a um /store/, que recebe o objeto inteiro que um
+/reducer/ puro devolve: os tratadores, o lote da conexão e o tique do
+relógio despacham uma ação, e
+=const despachar = (acao: Acao) => setEstado(() => reducer(snapshot(estado), acao))=
+escreve o estado novo, sem =reconcile= (decisões do autor de
+10/11/2026 e 03/12/2026, =interfaces-graficas/AGENTS.md=, item
+=solid-reducer/=). O /reducer/, o tipo =Acao=, o =Estado= e o
+=iniciar()= são os do React com =useReducer=
+([[file:../react-reducer/src/main.tsx][../react-reducer/src/main.tsx]]),
+com a hora na ação, para a leitura =react-reducer= contra
+=solid-reducer= mostrar só a propagação. A coordenação (a conexão no
+efeito que depende da pausa, o relógio no =onSettled=, os botões e a
+passagem do foco) fica a de =../solid/=. A tela e o comportamento não
+mudam.
+
+** Cenários que a conferem
+
+Todos os 38 da base (=cenarios/base.ts=), em especial os da pausa e da
+conexão ("6 pausar fecha a conexão", "7 retomar abre a conexão de
+novo", "7 gols novos contam desde o último lote mostrado"), os do
+"Atualizado há" e os da limpeza ao sair e da volta ("2 sair fecha a
+conexão e para o relógio", "11 sair e voltar três vezes deixa uma
+conexão e um relógio", "3 voltar começa aguardando"), que passam pelas
+ações que dependem do estado anterior, pela limpeza dos efeitos ou
+pelo estado inicial de cada montagem.
+
+** Passos, na ordem
+
+1. Dar à pasta copiada um nome próprio no =package.json=; a coluna
+   =solid-reducer= já está no =TECNOLOGIAS= do
+   =implementacoes-web.mts=, desde o Login.
+2. Copiar do React com =useReducer= os tipos =Estado= e =Acao=, o
+   =iniciar()= e o /reducer/.
+3. Trocar os cinco =createSignal= pelo /store/ e o =despachar=.
+4. Trocar cada =set...= por um =despachar= com a ação, e cada leitura
+   de /signal/ pela chave do /store/.
+5. O teste no build de produção e no de desenvolvimento, as capturas e
+   a saída do =git diff=.
+
+* Desvio da receita
+
+- Os passos 2 a 4 entraram numa edição só, a reescrita do
+  =src/main.tsx=: sem o /reducer/ e com os =set...= trocados, o =tsc=
+  não constrói, e o teste não roda entre eles. É o desvio do Login.
+
+* O que li antes de editar
+
+- =src/main.tsx= da origem e o do React com =useReducer=, o registro do
+  passo no React (=../react-reducer/README.org=) e o do passo no Solid
+  do Login, com a saída =solid..solid-reducer.diff= de lá.
+- =docs/achados-das-implementacoes.md=, entrada de 03/12/2026 (o
+  =solid-js= 2 e a subseção "A ponte do Solid ao RxJS no =solid-js= 2",
+  com o /setter/ que apaga a chave omitida e o =snapshot=).
+
+* Decisões e APIs
+
+- O /reducer/, o tipo =Acao=, o =Estado= e o =iniciar()= são, linha
+  por linha, os de =../react-reducer/src/main.tsx=, com os
+  comentários: quatro ações (=pausa=, =lote=, =tique= e =selecionar=),
+  a hora na ação (=chegada: Date.now()= no lote, =agora: Date.now()=
+  no tique) e todas as chaves sempre presentes, =chegada= e
+  =selecionado= como =number | undefined= e =string | undefined=.
+- O /store/ começa de =createStore(iniciar())=, um objeto novo a cada
+  montagem, e por isso sem a cópia =createStore({ ...INICIAL })= do
+  Login. O problema da volta à tela existe aqui também: com um objeto
+  do módulo, =const INICIAL = iniciar();= e =createStore(INICIAL)=,
+  "9 voltar depois de sair esquece a seleção" e "9 voltar depois de
+  sair em pausa começa sem pausa" reprovaram (36 de 38, medido em
+  2026-12-03, sem commit), pelo mesmo motivo do Login: o =createStore=
+  embrulha o próprio objeto, e o segundo =render= recebia o /store/ do
+  primeiro. O =iniciar()= já existia no React com =useReducer=, pela
+  hora do tique na montagem, e resolve os dois.
+- O /setter/ que recebe uma função e devolve o objeto novo compara o
+  primeiro nível e notifica só a chave que mudou, como os /signals/ da
+  origem; a chave que o objeto omite sai do /store/, e por isso o
+  /reducer/ devolve sempre todas as chaves, com o =...estado=. O
+  =snapshot= dá ao /reducer/ o objeto simples, e não o /proxy/. As
+  fontes e as linhas do =CHEATSHEET.md= são as do Login.
+- A tela lê as chaves do /store/ (=estado.pausado=,
+  =estado.lotes.atual=, =estado.selecionado=), sem desestruturar,
+  como no Login. As funções =situacao= e =jogoSelecionado= e o
+  =placar= de cada linha ficam funções, como na origem.
+- O efeito da conexão lê a pausa na primeira função,
+  =() => estado.pausado=, no lugar do /signal/ =pausado= passado
+  direto, e o ouvinte despacha
+  ={ tipo: "lote", lote: lerLote(mensagem), chegada: Date.now() }=; o
+  lote que passa o atual a anterior foi ao /reducer/ (na origem, o
+  =setLotes= com função e o =setChegada=).
+- O relógio no =onSettled= despacha
+  ={ tipo: "tique", agora: Date.now() }=.
+- O "Anterior" e o "Próximo" despacham =selecionar= com o código que
+  =vizinho= deu no tratador, e não uma ação =andar=, pelo motivo do
+  React com =useReducer=: o tratador precisa do código para a passagem
+  do foco. O =andar= lê =estado.selecionado= antes do =despachar= e
+  passa o código novo por variável, como na origem.
+- O =despachar= que lê =snapshot(estado)= aplica as duas ações de dois
+  cliques que um script despacha na mesma tarefa: com
+  =botao.click(); botao.click()= no Pausar, o botão volta a "Pausar" no
+  Solid com /reducer/ e no React com =useReducer=, e fica em "Retomar"
+  no Solid e no React, que perdem um clique (medido em 2026-12-03, num
+  script do Playwright fora do git, sobre o build de cada pasta). É o
+  achado do Exibir no Login (achados, entrada de 03/12/2026, "Dois
+  cliques que um script despacha na mesma tarefa somam um"), que a
+  especificação não confere.
+
+* Fontes da forma
+
+As de =../../../login-com-quarentena/nucleo/solid-reducer/README.org=,
+seção "Fontes da forma", valem aqui sem mudança: a decisão do autor de
+03/12/2026 sobre o =despachar=, o =CHEATSHEET.md= do =solid-js= 2.0.4
+(o /setter/, o =snapshot=, a leitura no corpo do componente) e
+react.dev, /Extracting State Logic into a Reducer/. O =iniciar()= e a
+hora na ação, pelas de =../react-reducer/README.org=.
+
+* Edições, na ordem
+
+1. Cópia de =../solid/=, sem o =README.org=, e =name=
+   =placar-ao-vivo-solid-reducer= no =package.json=, com a descrição.
+   Dominó da cópia: o nome do /workspace/ é único, que o npm acusaria
+   (=EDUPLICATEWORKSPACE=). O =npm install= depois dela (=tsc= limpo;
+   38 de 38, ainda o código da origem).
+2. A reescrita do =src/main.tsx= (os passos 2 a 4), com
+   =createStore(iniciar())=. Mudança (=tsc= limpo; 38 de 38 na
+   primeira execução; =prettier --write=, que quebrou em linhas o
+   =import= do =solid-js=).
+
+* O que o teste pegou
+
+- =npm run conformidade -- --por-pasta placar-ao-vivo/solid-reducer=:
+  38 de 38, no build de produção e no de desenvolvimento
+  (=NODE_ENV=development=).
+- Defeito de propósito, sem o fechamento da conexão ao sair da tela:
+  sem a linha =return () => conexao.close();= do efeito da conexão,
+  reprovaram 13 de 38, entre eles "2 sair fecha a conexão e para o
+  relógio", "11 sair e voltar três vezes deixa uma conexão e um
+  relógio", "3 voltar começa aguardando", "6 pausar fecha a conexão"
+  e "7 retomar abre a conexão de novo" (25 de 38), o mesmo número do
+  React com =useReducer=. Com a linha de volta, 38 de 38.
+- O objeto do módulo no =createStore= (seção "Decisões e APIs"): 36 de
+  38.
+- =npm run capturas -- placar-ao-vivo/solid-reducer=: as quatro cenas
+  iguais, byte a byte, às de =solid=.
+
+* Para o autor confirmar
+
+Os itens do Login valem aqui igual:
+
+- O nome =tipo= no campo da ação, no lugar do =type= de react.dev.
+- A regra no /reducer/, e não no tratador, como na origem: o lote que
+  passa o atual a anterior e a pausa que se inverte.
+- Os dois cliques na mesma tarefa, que no Solid com /reducer/ contam
+  os dois, e na origem, um (acima).
+
+E os do React com =useReducer= do Placar:
+
+- A hora na ação, lida no ouvinte e no relógio.
+- O =selecionar= com o código do vizinho, e não uma ação =andar=.
+
+E o desta pasta:
+
+- O =createStore(iniciar())= sem cópia, que o objeto novo de cada
+  montagem dispensa, ao lado do =createStore({ ...INICIAL })= do
+  Login.
