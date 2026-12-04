@@ -15,6 +15,7 @@ class Placar extends Tela {
   atualizacao = () => this.texto(".atualizacao");
   conexoes = () => this.contar("contarConexoes");
   relogios = () => this.contar("contarRelogios");
+  inscricoes = () => this.contar("contarInscricoes");
   pausar = () => this.clicar(".pausa");
   linhas = () =>
     this.avaliar(
@@ -730,7 +731,8 @@ export default function base(tela: Placar, requisito: RegistrarRequisito) {
                 await tela.existe(".painel"),
                 await tela.conexoes(),
                 await tela.relogios(),
-              ]).toEqual([false, 0, 0]);
+                await tela.inscricoes(),
+              ]).toEqual([false, 0, 0, 0]);
             });
           },
         );

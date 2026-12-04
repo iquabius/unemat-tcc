@@ -198,7 +198,37 @@ export function iniciarRelogio(aoTique: () => void): () => void {
 export function contarRelogios(): number {
   return relogios;
 }
-Object.assign(globalThis, { contarConexoes, contarRelogios });
+
+// Inscrições abertas agora num fluxo, como as do RxJS nas colunas que o usam,
+// à parte das conexões e dos relógios: o teste confere esses com a tela
+// aberta, e as pastas sem fluxo não têm inscrição.
+let inscricoes = 0;
+
+/**
+ * Inscrição num fluxo: entra na contagem agora e sai quando a função
+ * devolvida é chamada; chamá-la de novo não faz nada. O domínio não importa o
+ * RxJS: quem se inscreve chama esta função junto da inscrição e a devolvida
+ * junto da desinscrição.
+ */
+export function registrarInscricao(): () => void {
+  inscricoes++;
+  let cancelada = false;
+  return () => {
+    if (cancelada) return;
+    cancelada = true;
+    inscricoes--;
+  };
+}
+
+/** Inscrições abertas, para o teste de conformidade. */
+export function contarInscricoes(): number {
+  return inscricoes;
+}
+Object.assign(globalThis, {
+  contarConexoes,
+  contarRelogios,
+  contarInscricoes,
+});
 
 /** "2 × 1", ou "—" antes do primeiro lote. */
 export function formatarPlacar(gols: Gols | undefined): string {

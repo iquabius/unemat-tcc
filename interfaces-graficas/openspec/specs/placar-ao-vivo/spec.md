@@ -330,9 +330,10 @@ tela anunciá-la sem que ela receba o foco (WCAG 2.2, critério 4.1.3).
 
 ### Requirement: Limpeza ao sair da tela
 
-Ao sair da tela, o painel deve sair da página sem deixar conexão nem
-relógio aberto, para o usuário não gastar rede e bateria com um painel que
-não vê: `contarConexoes()` e `contarRelogios()`, do domínio, dão 0. Ao
+Ao sair da tela, o painel deve sair da página sem deixar conexão, relógio
+nem inscrição aberta, para o usuário não gastar rede e bateria com um painel
+que não vê: `contarConexoes()`, `contarRelogios()` e `contarInscricoes()`,
+do domínio, dão 0. Ao
 voltar à tela, ele deve abrir como da primeira vez, sem pausa, valores nem
 seleção. A tela é a rota da página que a hospeda: "#/" é a página sem a
 interface, e qualquer outra rota, inclusive sem hash, a tem.
@@ -343,6 +344,7 @@ interface, e qualquer outra rota, inclusive sem hash, a tem.
 - **QUANDO** a página vai à rota "#/", sem o painel
 - **ENTÃO** o painel não está na página
 - **E** `contarConexoes()` e `contarRelogios()` dão 0
+- **E** `contarInscricoes()` dá 0
 
 #### Scenario: 9 voltar depois de sair em pausa começa sem pausa
 
