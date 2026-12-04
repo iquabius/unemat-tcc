@@ -563,3 +563,78 @@ recebe uma função, que altera o rascunho ou devolve o objeto novo
 que devolve sempre todas as chaves, não perde nenhuma. A escolha entre
 as formas fica com as colunas do Solid da rodada da refatoração
 (tcc-e0ef e tcc-prmz).
+
+## 03/12/2026, o `reconcile` no lote do Placar ao Vivo com o `solid-js` 2 (commit `06dccc195`)
+
+No `solid-js` 2.0.4, o `reconcile` na forma do `CHEATSHEET.md` não
+afina o lote do Placar ao Vivo: o lote recalcula 18 expressões com ele
+e sem ele, como no Solid de origem. Só com uma cópia profunda do estado
+antes do `reconcile` o lote cai a 5 a 7 expressões: 5 no lote de 4,5 s,
+como as 5 que o protótipo da tcc-9pzo mediu em 10/11/2026 no `solid-js`
+1.9.15 (18 contra 5). A
+medida não muda o código: o Solid com mensagem segue sem o
+`reconcile`. Não serve a uma DC: é a propagação que a forma
+recomendada teria, e não o que a notação mostra.
+
+Contagem das expressões que rodam de novo a cada ação, nas mesmas da
+medida de 10/11/2026 (situação, atualização e, por linha, placar,
+tempo, gols novos e alerta):
+
+| Ação | origem (`solid/`) | `solid-reducer/` | com `reconcile` | `reconcile` com cópia | `createStore` derivado |
+|---|---|---|---|---|---|
+| lote (3,5 s) | 18 | 18 | 18 | 7 | 18 |
+| lote (4,5 s) | 18 | 18 | 18 | 5 | 18 |
+| lote com o detalhe aberto (10,5 s) | 18 | 18 | 18 | 6 | 18 |
+| tique | 1 | 1 | 1 | 1 | 1 |
+| pausar | 3 | 3 | 3 | 3 | 3 |
+| retomar | 3 | 3 | 3 | 3 | 3 |
+
+No lote de 3,5 s, a forma com cópia recalcula os minutos dos quatro
+jogos, a atualização e os gols novos de dois jogos; pela leitura de
+quem mediu, são os dois que marcaram no lote de 2 s, cujos gols novos
+mudam de valor de verdade. Em 10/11/2026, o mesmo lote deu 5 com o
+`reconcile` (os minutos e a atualização, sem gols novos), e nada
+explica ainda a diferença.
+
+As formas medidas, a partir das pastas `solid/` e `solid-reducer/` do
+Placar ao Vivo no commit `06dccc195`:
+
+- com `reconcile`: o `reconcile` dentro do *setter* com rascunho,
+  adaptado da seção "Stores" do `CHEATSHEET.md` do `solid-js` 2.0.4,
+  que o aplica a uma sub-árvore com a chave
+  (`reconcile(serverTodos, "id")(s.todos)`;
+  `acervo/solidjs2026i-cheatsheet.md`, l. 187-189); aqui, à raiz e sem
+  chave, porque o estado não tem lista:
+  `setEstado((rascunho) => { reconcile(reducer(snapshot(estado),
+  acao))(rascunho); })`;
+- `reconcile` com cópia: o mesmo, com `structuredClone` no estado que o
+  *reducer* devolve; só a cópia muda;
+- `createStore` derivado: o estado cru num `createSignal` e
+  `createStore(() => bruto())`, a forma de função que o `CHEATSHEET.md`
+  indica para a reconciliação por chave (l. 188).
+
+Causa provável, que não se leu no código do `@solidjs/signals`: o
+*reducer* devolve `{ anterior: estado.lotes.atual, atual: acao.lote }`,
+e o lote atual passa a ser também o anterior; se o `reconcile` do 2.0.4
+adota o objeto que recebe como base do *proxy*, o mesmo objeto fica na
+base de dois caminhos, e o lote seguinte notifica a tabela inteira. A
+hipótese se apoia só na diferença entre a forma com cópia e a sem ela.
+Nos 2 s iniciais, as formas com `reconcile` e o *store* derivado
+recalculam 6 placares e 6 alertas contra 8 da origem, como no 1.9; a
+perda começa no lote seguinte.
+
+Método: o da tcc-9pzo
+(`tmp/prototipos/2026-11-10-solid-mensagem/medir.mjs`), Playwright 1.63
+com o relógio falso, uma contagem em cada célula e no efeito da
+conexão, zerada antes de cada ação. Cada forma roda no seu Vite, a
+partir da pasta do ramo principal copiada, com a contagem posta por
+script, e não escrita à mão como em 10/11/2026. A interface da segunda
+rodada tem a seleção e o detalhe, e o compilador do `solid-js` 2 põe
+os atributos de um elemento num efeito só: nas formas sem cópia, o
+`aria-current` da linha roda de novo com a classe do alerta, 4
+expressões a mais em cada lote. A tabela conta só as expressões de
+10/11/2026 e deixa de fora o `aria-current` e as três células do
+detalhe: no lote com o detalhe aberto, as de fora somam 7 nas formas
+sem cópia e 2 na forma com cópia.
+Aos 9,5 s, todas as formas mostram o mesmo placar e uma conexão, sem
+erro na página. A medida e os scripts ficaram fora do git.
