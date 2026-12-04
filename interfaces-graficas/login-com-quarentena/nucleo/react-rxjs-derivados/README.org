@@ -1,0 +1,108 @@
+#+TITLE: Login com Quarentena, React com derivados no RxJS: registro do passo
+
+Registro do passo que criou esta pasta, do React com RxJS ao React com
+derivados no RxJS (ADR 0029): a propagação dos derivados, do corpo do
+componente aos combinadores do RxJS, sem mudar o comportamento, pela
+regra de =interfaces-graficas/AGENTS.md=, seção "Receita, fontes e
+registro de cada mudança". A pasta partiu de uma cópia de
+=../react-rxjs/=, cujo registro está em
+[[file:../react-rxjs/README.org][../react-rxjs/README.org]]. A saída do
+=git diff= do passo está em
+=../../comparacoes/react-rxjs..react-rxjs-derivados.diff=.
+
+* Ambiente
+
+O do registro da origem.
+
+* Receita, escrita antes do passo
+
+** Objetivo
+
+Os três derivados da tela (a mensagem da situação, pela tabela
+=MENSAGENS=; o Entrar desabilitado, pela negação de =podeEntrar=; o
+tempo de sessão, por =tempoDeSessao=) saem do JSX e passam a um =map=
+do fluxo, depois do =scan=: a loja guarda a vista, o estado com os
+derivados, e a tela só a lê. A forma, um =map= para a vista, e não um
+fluxo ou um =useSyncExternalStore= por derivado, é a escolha do autor
+de 2026-12-03. O /reducer/, as ações, os efeitos e a ponte ficam como
+estão.
+
+** Cenários que a conferem
+
+Todos os 36 da base, em especial "2 nome com 1 caractere desabilita o
+Entrar", "4 falha" e "6 tempo de sessão soma 1 por segundo", um por
+derivado.
+
+** Passos
+
+1. Dar à pasta copiada um nome próprio e pôr a coluna
+   =react-rxjs-derivados= no =TECNOLOGIAS=.
+2. Escrever =derivar=, que devolve o estado com os três derivados.
+3. Na loja, guardar a vista no =BehaviorSubject= e pôr o
+   =map(derivar)= depois do =scan=.
+4. No componente, ler a vista e trocar os três derivados do JSX pelas
+   chaves dela.
+
+* Desvio da receita
+
+- Nenhum. Os passos 2 a 4 se mediram juntos: com a loja que guarda a
+  vista e o componente que ainda lê o estado, o =tsc= constrói, mas a
+  troca é uma só.
+
+* O que li antes de editar
+
+- =src/main.tsx= da origem e o registro dela,
+  =../react-rxjs/README.org=.
+- O tipo do =map= no pacote =rxjs= 7.8.2
+  (=rxjs/dist/types/internal/operators/map.d.ts=).
+
+Repetições da mesma edição: nenhuma.
+
+* Decisões e APIs
+
+- O =scan= recomeça da vista (=scan(reducer, vista$.getValue())=), que
+  tem as chaves do estado e as dos derivados: o /reducer/ lê só as do
+  estado, e o =map= recalcula as outras a cada ação. Assim a loja tem um
+  =BehaviorSubject= só, como na origem; a alternativa, um segundo
+  =BehaviorSubject= com o estado sem os derivados, guardaria o mesmo
+  estado duas vezes.
+- =map=, de =rxjs= 7.8.2, sem =distinctUntilChanged=: o React
+  re-renderiza o componente a cada vista nova, e os derivados iguais
+  não poupam nada.
+- O efeito do relógio continua lendo =situacao=, que é estado, e não
+  derivado.
+
+* Fontes da forma
+
+- As da origem (=../react-rxjs/README.org=): react.dev,
+  /useSyncExternalStore/, e os tipos do pacote =rxjs= 7.8.2; deste
+  passo, o tipo do =map= (=rxjs/dist/types/internal/operators/map.d.ts=).
+
+* Edições, na ordem
+
+1. Cópia de =../react-rxjs/=, sem o =README.org=, =name=
+   =login-com-quarentena-react-rxjs-derivados= e a descrição. Dominó da
+   cópia (o nome do /workspace/ único).
+2. =react-rxjs-derivados= no =TECNOLOGIAS=. Dominó da cópia.
+3. =derivar= e a loja com =vista$= e =map(derivar)=. Mudança.
+4. A leitura da vista e a desestruturação dos três derivados no
+   componente. Mudança.
+5. O =disabled=, a mensagem e o tempo no JSX, e o =map= no =import= do
+   RxJS. Mudança, com o dominó do =import=. =tsc= limpo e 36 de 36,
+   medidos depois das edições 3 a 5.
+
+* O que o teste pegou
+
+- =npm run conformidade -- --por-pasta login-com-quarentena/react-rxjs-derivados=:
+  36 de 36.
+- Defeito de propósito: sem o =map(derivar)= no fluxo, o =tsc= recusa
+  o =scan= que devolve o estado onde a loja guarda a vista, e os 36
+  cenários ficam pulados, porque a construção falha. Com o =map= de
+  volta, 36 de 36.
+- =npm run capturas -- login-com-quarentena/react-rxjs-derivados=: as
+  cinco cenas iguais, byte a byte, às de =react=.
+
+* Para o autor confirmar
+
+- O =scan= que recomeça da vista, com as chaves dos derivados que o
+  /reducer/ copia sem ler.

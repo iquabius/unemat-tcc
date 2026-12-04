@@ -5,3 +5,4 @@ react..react-reducer
 react-reducer..react-reducer+quarentena
 react-reducer..react-rxjs
 react-rxjs..react-rxjs+quarentena
+react-rxjs..react-rxjs-derivados

@@ -1,0 +1,105 @@
+diff --git a/react-rxjs/package.json b/react-rxjs-derivados/package.json
+index 3d4f7dc..3e292ec 100644
+--- a/react-rxjs/package.json
++++ b/react-rxjs-derivados/package.json
+@@ -1,8 +1,8 @@
+ {
+-  "name": "login-com-quarentena-react-rxjs",
++  "name": "login-com-quarentena-react-rxjs-derivados",
+   "private": true,
+   "type": "module",
+-  "description": "Login com Quarentena em React com RxJS (orquestração por acumulação, propagação por re-renderização)",
++  "description": "Login com Quarentena em React com derivados no RxJS (orquestração por acumulação, derivados nos combinadores)",
+   "scripts": {
+     "dev": "vite",
+     "build": "tsc -p . && vite build",
+diff --git a/react-rxjs/src/main.tsx b/react-rxjs-derivados/src/main.tsx
+index 9f9322c..3f1252a 100644
+--- a/react-rxjs/src/main.tsx
++++ b/react-rxjs-derivados/src/main.tsx
+@@ -1,6 +1,6 @@
+ import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+ import { createRoot } from "react-dom/client";
+-import { BehaviorSubject, Subject, defer, scan } from "rxjs";
++import { BehaviorSubject, Subject, defer, map, scan } from "rxjs";
+ import {
+   AVISO_DE_SAIDA,
+   CanalDaSessao,
+@@ -84,31 +84,49 @@ function reducer(estado: Estado, acao: Acao): Estado {
+ // o BehaviorSubject guarda o último estado, que o useSyncExternalStore lê. O
+ // scan só corre enquanto a tela está inscrita e recomeça do último estado
+ // numa inscrição nova; a desinscrição do React, ao sair da tela, o desliga.
++// Os derivados da tela, que o map calcula a cada estado novo do scan.
++const derivar = (estado: Estado) => ({
++  ...estado,
++  mensagem: MENSAGENS[estado.situacao],
++  entrarDesabilitado: !podeEntrar(estado.nome, estado.senha),
++  tempo: tempoDeSessao(estado.segundos),
++});
++
+ function criarLoja(inicial: Estado) {
+   const acoes$ = new Subject<Acao>();
+-  const estado$ = new BehaviorSubject(inicial);
++  // A vista é o estado com os derivados; o scan recomeça dela, e o
++  // reducer lê só as chaves do estado.
++  const vista$ = new BehaviorSubject(derivar(inicial));
+   const acumulado$ = defer(() =>
+-    acoes$.pipe(scan(reducer, estado$.getValue())),
++    acoes$.pipe(scan(reducer, vista$.getValue()), map(derivar)),
+   );
+   return {
+     despachar: (acao: Acao) => acoes$.next(acao),
+     inscrever: (aoMudar: () => void) => {
+-      const inscricao = acumulado$.subscribe((estado) => {
+-        estado$.next(estado);
++      const inscricao = acumulado$.subscribe((vista) => {
++        vista$.next(vista);
+         aoMudar();
+       });
+       inscricao.add(registrarInscricao());
+       return () => inscricao.unsubscribe();
+     },
+-    ler: () => estado$.getValue(),
++    ler: () => vista$.getValue(),
+   };
+ }
+ 
+ function PainelDeLogin() {
+   const [loja] = useState(() => criarLoja(INICIAL));
+-  const estado = useSyncExternalStore(loja.inscrever, loja.ler);
++  const vista = useSyncExternalStore(loja.inscrever, loja.ler);
+   const despachar = loja.despachar;
+-  const { nome, senha, senhaVisivel, situacao, segundos } = estado;
++  const {
++    nome,
++    senha,
++    senhaVisivel,
++    situacao,
++    mensagem,
++    entrarDesabilitado,
++    tempo,
++  } = vista;
+   const controlador = useRef<AbortController | null>(null);
+ 
+   // O relógio vive enquanto a situação for "conectado": qualquer outra
+@@ -182,17 +200,17 @@ function PainelDeLogin() {
+       <button
+         type="button"
+         className="entrar"
+-        disabled={!podeEntrar(nome, senha)}
++        disabled={entrarDesabilitado}
+         onClick={tentar}
+       >
+         Entrar
+       </button>
+       <p className="situacao" role="status">
+-        {MENSAGENS[situacao]}
++        {mensagem}
+       </p>
+       {situacao === "conectado" && (
+         <>
+-          <p className="relogio">{tempoDeSessao(segundos)}</p>
++          <p className="relogio">{tempo}</p>
+           <button
+             type="button"
+             className="sair"
