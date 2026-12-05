@@ -155,6 +155,15 @@ em ≈ 286, os números da seção abaixo menos as ≈ 15 páginas que ela dá
 ao item.
 O anexo fica em ≈ 15: a coluna não tinha domínio próprio.
 
+As cópias das variantes E de 05/12/2026, com o Lorem no lugar da
+prosa, mediram a queda pelo PDF: sem as duas subseções da orquestração
+sequencial, a análise perde 9 páginas na variante com a saída do `git
+diff` e 10 na variante com o código inteiro: 5 no Login, 4 no Placar
+ao Vivo e, na segunda, 1 da Reserva de Passagem, por quebra de página.
+A diferença entre a medida e os ≈ −15 não se investigou, e a conta
+fica com os ≈ −15 da seção abaixo, que contam também as duas saídas
+da mudança comparada na coluna nova, ≈ 6.
+
 A ordem de corte do ADR 0029 fica com um item, o Solid na primeira
 rodada, ≈ −16, mais as duas saídas da mudança comparada feitas sobre o
 código dele, ≈ 6 (seção abaixo).
