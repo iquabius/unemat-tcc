@@ -1,0 +1,183 @@
+diff --git a/solid/package.json b/solid-reducer/package.json
+index 0b17928..84d0610 100644
+--- a/solid/package.json
++++ b/solid-reducer/package.json
+@@ -1,8 +1,8 @@
+ {
+-  "name": "reserva-de-passagem-solid",
++  "name": "reserva-de-passagem-solid-reducer",
+   "private": true,
+   "type": "module",
+-  "description": "Reserva de Passagem em Solid (propagação granular, com signals)",
++  "description": "Reserva de Passagem em Solid com reducer (orquestração por mensagem, propagação granular)",
+   "scripts": {
+     "dev": "vite",
+     "build": "tsc -p . && vite build",
+diff --git a/solid/src/main.tsx b/solid-reducer/src/main.tsx
+index 584e243..8b86dae 100644
+--- a/solid/src/main.tsx
++++ b/solid-reducer/src/main.tsx
+@@ -1,4 +1,4 @@
+-import { createMemo, createSignal, onSettled, Show } from "solid-js";
++import { createMemo, createStore, onSettled, Show, snapshot } from "solid-js";
+ import { render } from "@solidjs/web";
+ import {
+   MENSAGENS,
+@@ -9,28 +9,74 @@ import {
+   erroDaVolta,
+   foiCancelado,
+   hoje,
++  type Reserva,
+   type TipoDeViagem,
+ } from "../../../dominio";
+ import { hospedar } from "../../../../pagina";
+ import "../../../estilo.css";
+ 
++type Estado = {
++  tipo: TipoDeViagem;
++  ida: string;
++  volta: string;
++  situacao: string;
++};
++
++type Acao =
++  | { tipo: "tipo"; valor: TipoDeViagem }
++  | { tipo: "ida"; valor: string }
++  | { tipo: "volta"; valor: string }
++  | { tipo: "enviar" }
++  | { tipo: "confirmada"; reserva: Reserva }
++  | { tipo: "falha" };
++
++// As datas começam no dia em que a tela se abre, e não no dia em que o
++// módulo carregou.
++function inicial(): Estado {
++  return {
++    tipo: TIPOS_DE_VIAGEM.ida,
++    ida: hoje(),
++    volta: hoje(),
++    situacao: "",
++  };
++}
++
++function reducer(estado: Estado, acao: Acao): Estado {
++  switch (acao.tipo) {
++    case "tipo":
++      return { ...estado, tipo: acao.valor };
++    case "ida":
++      return { ...estado, ida: acao.valor };
++    case "volta":
++      return { ...estado, volta: acao.valor };
++    case "enviar":
++      return { ...estado, situacao: MENSAGENS.enviando };
++    case "confirmada":
++      return { ...estado, situacao: confirmacaoDaReserva(acao.reserva) };
++    case "falha":
++      return { ...estado, situacao: MENSAGENS.falha };
++  }
++}
++
+ function ReservaDePassagem() {
+-  const [tipo, setTipo] = createSignal<TipoDeViagem>(TIPOS_DE_VIAGEM.ida);
+-  const [ida, setIda] = createSignal(hoje());
+-  const [volta, setVolta] = createSignal(hoje());
+-  const [situacao, setSituacao] = createSignal("");
++  // O setter troca o primeiro nível pelo objeto que o reducer devolve e
++  // notifica só as chaves que mudaram; a chave que o objeto omitisse sairia
++  // do store.
++  const [estado, setEstado] = createStore(inicial());
++  const despachar = (acao: Acao) =>
++    setEstado(() => reducer(snapshot(estado), acao));
+   // O envio em andamento, que ignora o reenvio.
+   let controlador: AbortController | undefined;
+ 
+   // Sem isto, o envio continua fora da página.
+   onSettled(() => () => controlador?.abort());
+ 
+-  // Cada erro é um valor derivado: recalcula só quando os signals que ele lê
+-  // se alteram, e atualiza só os pontos da tela que o leem.
+-  const idaEVolta = () => tipo() === TIPOS_DE_VIAGEM.idaEVolta;
+-  const erroIda = createMemo(() => erroDaData(ida()));
++  // Cada erro é um valor derivado: recalcula só quando as chaves do store que
++  // ele lê se alteram, e atualiza só os pontos da tela que o leem.
++  const idaEVolta = () => estado.tipo === TIPOS_DE_VIAGEM.idaEVolta;
++  const erroIda = createMemo(() => erroDaData(estado.ida));
+   const erroNaVolta = createMemo(() =>
+-    erroDaVolta(idaEVolta(), ida(), volta()),
++    erroDaVolta(idaEVolta(), estado.ida, estado.volta),
+   );
+   const temErro = createMemo(() => [erroIda(), erroNaVolta()].some(Boolean));
+ 
+@@ -39,15 +85,15 @@ function ReservaDePassagem() {
+   function reservar(evento: SubmitEvent) {
+     evento.preventDefault();
+     if (controlador) return;
+-    const reserva = { tipo: tipo(), ida: ida(), volta: volta() };
++    const reserva = { tipo: estado.tipo, ida: estado.ida, volta: estado.volta };
+     const atual = new AbortController();
+     controlador = atual;
+-    setSituacao(MENSAGENS.enviando);
++    despachar({ tipo: "enviar" });
+     enviarReserva(reserva, atual.signal)
+       .then(
+-        () => setSituacao(confirmacaoDaReserva(reserva)),
++        () => despachar({ tipo: "confirmada", reserva }),
+         (erro) => {
+-          if (!foiCancelado(erro)) setSituacao(MENSAGENS.falha);
++          if (!foiCancelado(erro)) despachar({ tipo: "falha" });
+         },
+       )
+       .finally(() => (controlador = undefined));
+@@ -60,8 +106,13 @@ function ReservaDePassagem() {
+           Tipo de viagem
+           <select
+             name="tipo"
+-            value={tipo()}
+-            onChange={(e) => setTipo(e.currentTarget.value as TipoDeViagem)}
++            value={estado.tipo}
++            onChange={(e) =>
++              despachar({
++                tipo: "tipo",
++                valor: e.currentTarget.value as TipoDeViagem,
++              })
++            }
+           >
+             <option value={TIPOS_DE_VIAGEM.ida}>Só ida</option>
+             <option value={TIPOS_DE_VIAGEM.idaEVolta}>Ida e volta</option>
+@@ -73,9 +124,11 @@ function ReservaDePassagem() {
+           <input
+             name="ida"
+             placeholder="DD/MM/AAAA"
+-            value={ida()}
++            value={estado.ida}
+             aria-invalid={erroIda() ? "true" : "false"}
+-            onInput={(e) => setIda(e.currentTarget.value)}
++            onInput={(e) =>
++              despachar({ tipo: "ida", valor: e.currentTarget.value })
++            }
+           />
+         </label>
+         <Show when={erroIda()}>{(erro) => <p class="erro">{erro()}</p>}</Show>
+@@ -85,10 +138,12 @@ function ReservaDePassagem() {
+           <input
+             name="volta"
+             placeholder="DD/MM/AAAA"
+-            value={volta()}
++            value={estado.volta}
+             disabled={!idaEVolta()}
+             aria-invalid={erroNaVolta() ? "true" : "false"}
+-            onInput={(e) => setVolta(e.currentTarget.value)}
++            onInput={(e) =>
++              despachar({ tipo: "volta", valor: e.currentTarget.value })
++            }
+           />
+         </label>
+         <Show when={erroNaVolta()}>
+@@ -100,7 +155,7 @@ function ReservaDePassagem() {
+         </button>
+       </form>
+       <p class="situacao" role="status">
+-        {situacao()}
++        {estado.situacao}
+       </p>
+     </section>
+   );
