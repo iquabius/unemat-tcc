@@ -1,8 +1,9 @@
 # 0017. A análise por interface, com as 14 DCs e a tabela-síntese
 
-09/11/2026, revisto em 20/11/2026 e em 21/11/2026. O leitor do texto
-desconfia da evidência que o avaliador escolheu: escolher antes o que
-analisar exige prever qual interface e qual DC mostram cada diferença,
+09/11/2026, revisto em 20/11/2026, em 21/11/2026 e em 05/12/2026. O
+leitor do texto desconfia da evidência que o avaliador escolheu:
+escolher antes o que analisar exige prever qual interface e qual DC
+mostram cada diferença,
 e escolher depois, com o código pronto, parece escolha a dedo (Ledo et
 al. 2018). Lendo tudo, a análise precisa de uma ordem em que se achem o
 código de cada interface e a conclusão de cada DC.
@@ -35,8 +36,11 @@ programação não diferem nela, onde Kiss omite a dimensão (p. 12).
 Dentro da seção ficam as rodadas da interface: a segunda, com a saída
 do `git diff` de cada mudança e, no Login e no Placar ao Vivo, também
 a da mudança comparada feita sobre o código da primeira rodada (ADR
-0050); e, nessas duas interfaces, a terceira, com os seis
-passos e as duas leituras sem código novo do ADR 0029. Cada passo e
+0050); e, nessas duas interfaces, a terceira, com os seis passos e as
+duas leituras sem código novo do ADR 0029. A numeração das rodadas
+neste ADR é a do desenho de 10/11/2026, com três: a terceira daqui, a
+da refatoração, é a segunda desde 02/12/2026, quando a do código que
+cresce saiu da avaliação (ADR 0029). Cada passo e
 cada leitura entram no corpo, junto da análise, com as duas listagens
 lado a lado, sem o `+`, o `−` nem as cores do `git diff`, e cada passo,
 também com a mudança que a coluna nova faz na notação dela, pela saída
