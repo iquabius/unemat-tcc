@@ -154,3 +154,31 @@ E os desta pasta:
 
 - A hora na ação, lida no ouvinte e no relógio.
 - O =selecionar= com o código do vizinho, e não uma ação =andar=.
+
+* Mudança: sem a seleção do jogo e sem o palpite (tcc-1g7s)
+
+  O Placar ao Vivo fica com a fonte, a pausa, a situação, o "Atualizado
+  há" e os gols novos (ADR 0002). A receita, os passos e as decisões
+  estão na seção de mesmo título de
+  [[file:../react/README.org][../react/README.org]]. Aqui saíram:
+
+  - da marcação, o =<th>Palpite</th>= e o
+    =<td>{formatarPlacar(jogo.palpite)}</td>=, o
+    =<div className="navegacao">= com os dois botões e o
+    =<section className="detalhe">=; do =<tr= das linhas, o
+    =className={noPalpite(jogo, placar) ? "alerta" : undefined}=, o
+    =tabIndex={0}=, o =aria-current=, o =onClick= e o =onKeyDown=;
+  - do estado, =selecionado: string | undefined;= e o
+    =selecionado: undefined,= do =iniciar=; das ações,
+    ={ tipo: "selecionar"; codigo: string }=, com o caso
+    =case "selecionar":= do /reducer/;
+  - as refs =anterior= e =proximo= e as funções =teclarNaLinha= e
+    =andar=;
+  - o derivado =jogoSelecionado= e =placarSelecionado=;
+  - do =import= do React, =useRef= e =type KeyboardEvent=, e do
+    domínio, =noPalpite= e =vizinho=.
+
+  O item "O =selecionar= com o código do vizinho" de "Para o autor
+  confirmar" ficou sem objeto.
+
+  Conformidade desta pasta: 17 de 17, com =tsc= limpo.

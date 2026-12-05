@@ -219,3 +219,26 @@ logo depois (45 cenários nas edições 1 a 15, e 46 nas 16 e 17).
   especificação ganha um cenário para a navegação pelo resultado, e a
   receita que ainda nomeia o =pedirJogos(time)= e não lista os dois
   cenários do pedido em andamento.
+
+* Mudança: sem a seleção do jogo e sem o palpite (tcc-1g7s)
+
+  Aqui saíram as mesmas linhas que em =../react-reducer/=, cuja seção
+  de mesmo título as lista e aponta para a receita: a coluna e o
+  destaque do palpite, a barra, o painel de detalhe, o =tabIndex=, o
+  =aria-current=, o =onClick= e o =onKeyDown= das linhas, o estado
+  =selecionado=, a ação ={ tipo: "selecionar"; codigo: string }= com o
+  caso dela, as refs =anterior= e =proximo= e as funções
+  =teclarNaLinha= e =andar=. Com o filtro, também:
+
+  - o =case "resultado":= deixou de limpar a seleção que saía do
+    resultado e virou =return { ...estado, jogos: acao.jogos };=, sem o
+    comentário "A seleção que sai do resultado se limpa.";
+  - o =andar= saiu com o
+    =flushSync(() => despachar({ tipo: "selecionar", codigo }));= e o
+    comentário dele, e com os =vizinhoVisivel(jogos, ...)= do =disabled=;
+  - do =import=, o =import { flushSync } from "react-dom";=, o
+    =type KeyboardEvent= do React, e =noPalpite= e =vizinhoVisivel= do
+    domínio; o =useRef= fica, pelas refs da espera e do pedido do
+    filtro.
+
+  Conformidade desta pasta: 23 de 23, com =tsc= limpo.

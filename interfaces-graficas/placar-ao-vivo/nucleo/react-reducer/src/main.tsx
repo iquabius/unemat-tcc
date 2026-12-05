@@ -1,4 +1,4 @@
-import { useEffect, useReducer, useRef, type KeyboardEvent } from "react";
+import { useEffect, useReducer } from "react";
 import { createRoot } from "react-dom/client";
 import {
   JOGOS,
@@ -11,8 +11,6 @@ import {
   formatarPlacar,
   formatarTempo,
   golsNovos,
-  noPalpite,
-  vizinho,
   type Lote,
 } from "../../../dominio";
 import { hospedar } from "../../../../pagina";
@@ -25,17 +23,13 @@ type Estado = {
   // A hora em que chegou o último lote e a do último tique do relógio.
   chegada: number | undefined;
   agora: number;
-  // O código do jogo selecionado, nenhum na abertura: a seleção fica presa
-  // ao jogo, e não à posição da linha.
-  selecionado: string | undefined;
 };
 
 // A hora vem na ação, e não do reducer, que tem de ser puro.
 type Acao =
   | { tipo: "pausa" }
   | { tipo: "lote"; lote: Lote; chegada: number }
-  | { tipo: "tique"; agora: number }
-  | { tipo: "selecionar"; codigo: string };
+  | { tipo: "tique"; agora: number };
 
 function iniciar(): Estado {
   return {
@@ -43,7 +37,6 @@ function iniciar(): Estado {
     lotes: {},
     chegada: undefined,
     agora: Date.now(),
-    selecionado: undefined,
   };
 }
 
@@ -59,17 +52,12 @@ function reducer(estado: Estado, acao: Acao): Estado {
       };
     case "tique":
       return { ...estado, agora: acao.agora };
-    case "selecionar":
-      return { ...estado, selecionado: acao.codigo };
   }
 }
 
 function PainelDePlacares() {
   const [estado, despachar] = useReducer(reducer, undefined, iniciar);
-  const { pausado, lotes, chegada, agora, selecionado } = estado;
-  // Os botões que o tratador do outro chama, para passar o foco.
-  const anterior = useRef<HTMLButtonElement>(null);
-  const proximo = useRef<HTMLButtonElement>(null);
+  const { pausado, lotes, chegada, agora } = estado;
 
   // A limpeza fecha a conexão ao pausar e ao sair da tela.
   useEffect(() => {
@@ -88,36 +76,11 @@ function PainelDePlacares() {
     [],
   );
 
-  // O Enter e o Espaço com o foco na linha a selecionam como o clique; o
-  // preventDefault() impede o Espaço de rolar a página.
-  function teclarNaLinha(evento: KeyboardEvent, codigo: string) {
-    if (evento.key !== "Enter" && evento.key !== " ") return;
-    evento.preventDefault();
-    despachar({ tipo: "selecionar", codigo });
-  }
-
-  // O botão com o foco que fica desabilitado passa o foco ao outro, para
-  // quem usa o teclado não o perder na página.
-  function andar(passo: -1 | 1) {
-    const [botao, outro] =
-      passo < 0
-        ? [anterior.current, proximo.current]
-        : [proximo.current, anterior.current];
-    const codigo = vizinho(selecionado, passo);
-    if (codigo === undefined) return;
-    const tinhaFoco = document.activeElement === botao;
-    despachar({ tipo: "selecionar", codigo });
-    if (tinhaFoco && vizinho(codigo, passo) === undefined) outro?.focus();
-  }
-
   const situacao = pausado
     ? MENSAGENS.pausado
     : lotes.atual
       ? ""
       : MENSAGENS.aguardando;
-  const jogoSelecionado = JOGOS.find(({ codigo }) => codigo === selecionado);
-  const placarSelecionado =
-    jogoSelecionado && lotes.atual?.[jogoSelecionado.codigo];
 
   return (
     <section className="painel">
@@ -132,53 +95,22 @@ function PainelDePlacares() {
             <th>Placar</th>
             <th>Tempo</th>
             <th>Gols novos</th>
-            <th>Palpite</th>
           </tr>
         </thead>
         <tbody>
           {JOGOS.map((jogo) => {
             const placar = lotes.atual?.[jogo.codigo];
             return (
-              <tr
-                key={jogo.codigo}
-                className={noPalpite(jogo, placar) ? "alerta" : undefined}
-                tabIndex={0}
-                aria-current={jogo.codigo === selecionado ? "true" : undefined}
-                onClick={() =>
-                  despachar({ tipo: "selecionar", codigo: jogo.codigo })
-                }
-                onKeyDown={(evento) => teclarNaLinha(evento, jogo.codigo)}
-              >
+              <tr key={jogo.codigo}>
                 <td>{jogo.codigo}</td>
                 <td>{formatarPlacar(placar)}</td>
                 <td>{formatarTempo(placar)}</td>
                 <td>{golsNovos(lotes.anterior?.[jogo.codigo], placar)}</td>
-                <td>{formatarPlacar(jogo.palpite)}</td>
               </tr>
             );
           })}
         </tbody>
       </table>
-      <div className="navegacao">
-        <button
-          type="button"
-          className="anterior"
-          ref={anterior}
-          disabled={vizinho(selecionado, -1) === undefined}
-          onClick={() => andar(-1)}
-        >
-          <span aria-hidden="true">↑</span> Anterior
-        </button>
-        <button
-          type="button"
-          className="proximo"
-          ref={proximo}
-          disabled={vizinho(selecionado, 1) === undefined}
-          onClick={() => andar(1)}
-        >
-          <span aria-hidden="true">↓</span> Próximo
-        </button>
-      </div>
       <button
         type="button"
         className="pausa"
@@ -186,28 +118,6 @@ function PainelDePlacares() {
       >
         {pausado ? ROTULOS.retomar : ROTULOS.pausar}
       </button>
-      <section className="detalhe">
-        <p className="detalhe-jogo">
-          {jogoSelecionado?.codigo ?? MENSAGENS.semJogo}
-        </p>
-        {jogoSelecionado && (
-          <dl>
-            <dt>Placar</dt>
-            <dd>{formatarPlacar(placarSelecionado)}</dd>
-            <dt>Tempo</dt>
-            <dd>{formatarTempo(placarSelecionado)}</dd>
-            <dt>Gols novos</dt>
-            <dd>
-              {golsNovos(
-                lotes.anterior?.[jogoSelecionado.codigo],
-                placarSelecionado,
-              )}
-            </dd>
-            <dt>Palpite</dt>
-            <dd>{formatarPlacar(jogoSelecionado.palpite)}</dd>
-          </dl>
-        )}
-      </section>
     </section>
   );
 }

@@ -14,16 +14,16 @@ index d377f65..e8782c7 100644
      "dev": "vite",
      "build": "tsc -p . && vite build",
 diff --git a/react/src/main.tsx b/react-reducer/src/main.tsx
-index fe183cd..f2819fc 100644
+index e3414c9..03ed6e3 100644
 --- a/react/src/main.tsx
 +++ b/react-reducer/src/main.tsx
 @@ -1,4 +1,4 @@
--import { useEffect, useRef, useState, type KeyboardEvent } from "react";
-+import { useEffect, useReducer, useRef, type KeyboardEvent } from "react";
+-import { useEffect, useState } from "react";
++import { useEffect, useReducer } from "react";
  import { createRoot } from "react-dom/client";
  import {
    JOGOS,
-@@ -18,16 +18,55 @@ import {
+@@ -16,29 +16,65 @@ import {
  import { hospedar } from "../../../../pagina";
  import "../../../estilo.css";
  
@@ -39,18 +39,13 @@ index fe183cd..f2819fc 100644
 -  const [agora, setAgora] = useState(Date.now);
 +  chegada: number | undefined;
 +  agora: number;
-   // O código do jogo selecionado, nenhum na abertura: a seleção fica presa
-   // ao jogo, e não à posição da linha.
--  const [selecionado, setSelecionado] = useState<string>();
-+  selecionado: string | undefined;
 +};
 +
 +// A hora vem na ação, e não do reducer, que tem de ser puro.
 +type Acao =
 +  | { tipo: "pausa" }
 +  | { tipo: "lote"; lote: Lote; chegada: number }
-+  | { tipo: "tique"; agora: number }
-+  | { tipo: "selecionar"; codigo: string };
++  | { tipo: "tique"; agora: number };
 +
 +function iniciar(): Estado {
 +  return {
@@ -58,7 +53,6 @@ index fe183cd..f2819fc 100644
 +    lotes: {},
 +    chegada: undefined,
 +    agora: Date.now(),
-+    selecionado: undefined,
 +  };
 +}
 +
@@ -74,18 +68,15 @@ index fe183cd..f2819fc 100644
 +      };
 +    case "tique":
 +      return { ...estado, agora: acao.agora };
-+    case "selecionar":
-+      return { ...estado, selecionado: acao.codigo };
 +  }
 +}
 +
 +function PainelDePlacares() {
 +  const [estado, despachar] = useReducer(reducer, undefined, iniciar);
-+  const { pausado, lotes, chegada, agora, selecionado } = estado;
-   // Os botões que o tratador do outro chama, para passar o foco.
-   const anterior = useRef<HTMLButtonElement>(null);
-   const proximo = useRef<HTMLButtonElement>(null);
-@@ -37,23 +76,24 @@ function PainelDePlacares() {
++  const { pausado, lotes, chegada, agora } = estado;
+ 
+   // A limpeza fecha a conexão ao pausar e ao sair da tela.
+   useEffect(() => {
      if (pausado) return;
      const conexao = new EventSource(URL_DOS_PLACARES);
      conexao.addEventListener("message", (mensagem) => {
@@ -105,37 +96,9 @@ index fe183cd..f2819fc 100644
 +    [],
 +  );
  
-   // O Enter e o Espaço com o foco na linha a selecionam como o clique; o
-   // preventDefault() impede o Espaço de rolar a página.
-   function teclarNaLinha(evento: KeyboardEvent, codigo: string) {
-     if (evento.key !== "Enter" && evento.key !== " ") return;
-     evento.preventDefault();
--    setSelecionado(codigo);
-+    despachar({ tipo: "selecionar", codigo });
-   }
- 
-   // O botão com o foco que fica desabilitado passa o foco ao outro, para
-@@ -66,7 +106,7 @@ function PainelDePlacares() {
-     const codigo = vizinho(selecionado, passo);
-     if (codigo === undefined) return;
-     const tinhaFoco = document.activeElement === botao;
--    setSelecionado(codigo);
-+    despachar({ tipo: "selecionar", codigo });
-     if (tinhaFoco && vizinho(codigo, passo) === undefined) outro?.focus();
-   }
- 
-@@ -104,7 +144,9 @@ function PainelDePlacares() {
-                 className={noPalpite(jogo, placar) ? "alerta" : undefined}
-                 tabIndex={0}
-                 aria-current={jogo.codigo === selecionado ? "true" : undefined}
--                onClick={() => setSelecionado(jogo.codigo)}
-+                onClick={() =>
-+                  despachar({ tipo: "selecionar", codigo: jogo.codigo })
-+                }
-                 onKeyDown={(evento) => teclarNaLinha(evento, jogo.codigo)}
-               >
-                 <td>{jogo.codigo}</td>
-@@ -140,7 +182,7 @@ function PainelDePlacares() {
+   const situacao = pausado
+     ? MENSAGENS.pausado
+@@ -78,7 +114,7 @@ function PainelDePlacares() {
        <button
          type="button"
          className="pausa"
