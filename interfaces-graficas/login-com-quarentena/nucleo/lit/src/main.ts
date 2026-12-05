@@ -1,8 +1,6 @@
 import { LitElement, html, nothing } from "lit";
 import { state } from "lit/decorators.js";
 import {
-  AVISO_DE_SAIDA,
-  CanalDaSessao,
   DURACAO_DA_SESSAO,
   MENSAGENS,
   autenticar,
@@ -24,39 +22,26 @@ class PainelDeLogin extends LitElement {
   // aqui porque a tela mostra o tempo de sessão.
   @state() private nome = "";
   @state() private senha = "";
-  @state() private senhaVisivel = false;
   @state() private situacao: Situacao = "desconectado";
   @state() private segundos = 0;
 
-  // Estado da coordenação: a tentativa em andamento, o relógio da sessão e
-  // o canal do aviso às outras abas.
+  // Estado da coordenação: a tentativa em andamento e o relógio da sessão.
   private controlador?: AbortController;
   private pararRelogio?: () => void;
-  private canal?: CanalDaSessao;
 
   // Sem shadow DOM, como o Web Component, para o estilo.css valer.
   protected override createRenderRoot() {
     return this;
   }
 
-  override connectedCallback() {
-    super.connectedCallback();
-    this.canal = new CanalDaSessao();
-    this.canal.addEventListener("message", (evento) => {
-      if (evento.data === AVISO_DE_SAIDA) this.encerrarPorOutraAba();
-    });
-  }
-
-  // Sem isto, a tentativa, o relógio e o canal continuam fora da página.
+  // Sem isto, a tentativa e o relógio continuam fora da página.
   override disconnectedCallback() {
     super.disconnectedCallback();
     this.controlador?.abort();
     this.pararRelogio?.();
-    this.canal?.close();
   }
 
   private tentar() {
-    this.senhaVisivel = false;
     this.controlador?.abort();
     this.pararRelogio?.();
     const controlador = new AbortController();
@@ -82,19 +67,6 @@ class PainelDeLogin extends LitElement {
     this.situacao = "desconectado";
   }
 
-  private sair() {
-    this.encerrarSessao();
-    this.canal!.postMessage(AVISO_DE_SAIDA);
-  }
-
-  // Só a sessão em andamento se encerra: a tentativa e a falha ficam como
-  // estão.
-  private encerrarPorOutraAba() {
-    if (this.situacao !== "conectado") return;
-    this.pararRelogio?.();
-    this.situacao = "encerradaNoutraAba";
-  }
-
   override render() {
     return html`
       <section class="painel">
@@ -107,28 +79,16 @@ class PainelDeLogin extends LitElement {
               (this.nome = (evento.target as HTMLInputElement).value)}
           />
         </label>
-        <div class="senha">
-          <label>
-            Senha
-            <input
-              name="senha"
-              type=${this.senhaVisivel ? "text" : "password"}
-              autocomplete="current-password"
-              @input=${(evento: Event) =>
-                (this.senha = (evento.target as HTMLInputElement).value)}
-            />
-          </label>
-          <button
-            type="button"
-            class="exibir"
-            role="switch"
-            aria-checked=${this.senhaVisivel}
-            aria-label="Exibir senha"
-            @click=${() => (this.senhaVisivel = !this.senhaVisivel)}
-          >
-            Exibir
-          </button>
-        </div>
+        <label>
+          Senha
+          <input
+            name="senha"
+            type="password"
+            autocomplete="current-password"
+            @input=${(evento: Event) =>
+              (this.senha = (evento.target as HTMLInputElement).value)}
+          />
+        </label>
         <button
           type="button"
           class="entrar"
@@ -142,7 +102,11 @@ class PainelDeLogin extends LitElement {
           this.situacao === "conectado"
             ? html`
                 <p class="relogio">${tempoDeSessao(this.segundos)}</p>
-                <button type="button" class="sair" @click=${this.sair}>
+                <button
+                  type="button"
+                  class="sair"
+                  @click=${this.encerrarSessao}
+                >
                   Sair
                 </button>
               `

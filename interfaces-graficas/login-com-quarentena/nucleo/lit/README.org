@@ -203,3 +203,87 @@ contrato de responsabilidades, o =contrato.md= ao lado dela.
 ** Para o autor confirmar
 
    - Nada.
+
+* Mudança: sem a senha mostrada e sem o Sair noutra aba (tcc-1g7s)
+
+** Receita, escrita antes da primeira tecnologia
+
+   A mesma em todas as pastas do Login, copiada igual no =README.org=
+   das pastas da primeira rodada; as outras levam a seção curta.
+
+   - Objetivo: o Login volta à especificação de Berry e Serrano (2020,
+     p. 534-535). Sai o botão Exibir, com o estado da senha visível e o
+     ocultar da senha no Entrar. Sai o =BroadcastChannel=: a abertura
+     com a tela, o aviso que o Sair envia, o tratador do aviso, a
+     situação "encerrada noutra aba" e o fechamento ao sair da tela. O
+     resto do comportamento fica igual.
+   - Cenários que conferem a mudança, pelo nome do =it=: "10 Sair", "11
+     expira aos 10 s", "5 tentativa nova cancela a anterior", "8 relógio
+     da sessão encerrada não volta", "13 sair na sessão fecha o relógio"
+     e "14 sair na tentativa cancela a requisição", que contam
+     =contarAbertos()= sem o canal; e os demais da base e, nas pastas
+     =+quarentena=, os da quarentena, que continuam passando.
+   - Passos, na ordem:
+     1. tirar da marcação o botão Exibir e, do estado, a senha visível,
+        com o tratador do Exibir e o ocultar da senha no Entrar;
+     2. tirar a abertura e o fechamento do canal e o aviso que o Sair
+        envia;
+     3. tirar o tratador do aviso, a situação "encerrada noutra aba" e,
+        onde houver /reducer/, as ações e os casos que só eles usavam;
+     4. tirar os =import= do domínio que ficaram sem uso, sem editar o
+        =dominio.ts= nem o =estilo.css=, que saem no commit da última coluna;
+     5. conferir com o build da pasta e o teste de conformidade dela.
+
+** O que se fez
+
+   Em 04/12/2026, nesta ordem, todas em =src/main.ts=. Cada edição faz
+   a mudança; nenhuma restaurou uma consistência que outra quebrou.
+
+   1. No /template/, o =<div class="senha">= e o =<button>= com
+      =class="exibir"= saíram, e o =<input>= da senha voltou a
+      =type="password"=; saíram o
+      =@state() private senhaVisivel = false;= e o
+      =this.senhaVisivel = false;= do começo do =tentar=.
+   2. Saiu o =connectedCallback= inteiro, que só abria o canal e punha
+      o ouvinte, e, do =disconnectedCallback=, o
+      =this.canal?.close();=, com o comentário dele de volta a "a
+      tentativa e o relógio".
+   3. Saíram, numa edição, o método =sair()=, que encerrava e enviava o
+      aviso (passo 2), e o =encerrarPorOutraAba= (passo 3), vizinhos no
+      arquivo; o =@click= do Sair voltou a =${this.encerrarSessao}=.
+      Depois, o campo =private canal?: CanalDaSessao;= e o comentário
+      da coordenação sem o canal.
+   4. Saíram do =import= o =AVISO_DE_SAIDA= e o =CanalDaSessao=.
+   5. =npx prettier --write=, que voltou a quebrar o =<button>= do Sair
+      em várias linhas, como antes do ~@click=${this.sair}~, mais curto;
+      =npx tsc --noEmit -p .= sem erro e o teste (abaixo).
+
+   O =src/main.ts= ficou igual ao do pai do commit 5134d8550 ("Mostra e
+   oculta a senha no Login do Lit"): =git diff 5134d8550~1 --
+   src/main.ts= sai vazio.
+
+** Decisões e APIs
+
+   - Desvio da receita: saiu também o =<div class="senha">=, como no
+     Web Component; o motivo está na seção de mesmo nome de
+     =../web-component/README.org=.
+   - Sem o canal, o Lit não precisa do =connectedCallback=: a
+     orquestração que fica começa no tratador do Entrar, e a limpeza,
+     no =disconnectedCallback=, como antes do Sair noutra aba.
+   - Nenhuma API nova, nem fonte nova.
+
+** O que o teste pegou
+
+   - Antes da edição: "18 de 24, 6 falharam", os seis cenários da
+     receita.
+   - Depois: =npm run conformidade -- --por-pasta
+     login-com-quarentena/lit=, 24 de 24.
+   - Sem defeito de propósito aqui: o do Web Component (o canal aberto
+     sem fechar) derruba os mesmos seis cenários, que leem o
+     =contarAbertos()= do domínio, comum às tecnologias.
+   - Capturas: geradas pela sessão que coordena a mudança.
+
+** Para o autor confirmar
+
+   - A saída do =<div class="senha">= junto do Exibir, como no Web
+     Component.
