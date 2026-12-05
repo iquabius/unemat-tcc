@@ -5,7 +5,7 @@ description: Investiga a forma idiomática de implementar uma interface nas font
 
 # Forma idiomática: as fontes em ordem fixa e a lente do especialista
 
-Busca, para cada tecnologia de interfaces-graficas/, a forma idiomática de uma implementação ou de uma versão nova nas fontes numa ordem fixa (documentação oficial da versão fixada; exemplos oficiais, 7GUIs, TodoMVC e Component Party; texto do time da tecnologia; autor reconhecido, com o motivo), registra cada achado com o link, a data, a licença e o que ele valida, e revisa o código pela lente de um especialista na tecnologia, devolvendo ao autor o que se afasta da forma idiomática para ele decidir. Use sempre que for implementar ou mudar uma interface e precisar saber como a tecnologia escreve aquilo, perguntar "isto é o jeito do React (do Solid, do Lit, do Web Component, do Effect, do RxJS)?", procurar uma implementação de referência, conferir se o código do agente segue a documentação ou revisar uma implementação ou uma versão nova da rodada "como um especialista" — mesmo que o pedido não diga "idiomático", como "o Solid faria assim?", "acha um exemplo oficial disso" ou "passa a lente no Placar do React". Não use para avaliar o código pelas Dimensões Cognitivas (avaliacao-pelas-dcs), para revisar a saída do `git diff` de um ramo (revisao-rigorosa) nem para escrever a frase do texto (revisao-de-texto).
+Busca, para cada tecnologia de interfaces-graficas/, a forma idiomática de uma implementação ou de uma versão nova nas fontes numa ordem fixa (documentação oficial da versão fixada; exemplos oficiais, 7GUIs, TodoMVC e Component Party; texto do time da tecnologia; autor reconhecido, com o motivo), registra cada achado com o link, a data, a licença e o que ele valida, e revisa o código pela lente de um especialista na tecnologia, devolvendo ao autor o que se afasta da forma idiomática para ele decidir. Use sempre que for implementar ou mudar uma interface e precisar saber como a tecnologia escreve aquilo, perguntar "isto é o jeito do React (do Solid, do Lit, do Web Component, do RxJS)?", procurar uma implementação de referência, conferir se o código do agente segue a documentação ou revisar uma implementação ou uma versão nova da rodada "como um especialista" — mesmo que o pedido não diga "idiomático", como "o Solid faria assim?", "acha um exemplo oficial disso" ou "passa a lente no Placar do React". Não use para avaliar o código pelas Dimensões Cognitivas (avaliacao-pelas-dcs), para revisar a saída do `git diff` de um ramo (revisao-rigorosa) nem para escrever a frase do texto (revisao-de-texto).
 
 Por que existe: o código das implementações comparadas é escrito por
 agentes de IA (o do autor fica congelado em `autorais/`), e o
@@ -49,7 +49,7 @@ calam, e nunca contra elas.
    implementação (a versão resolvida está no
    `interfaces-graficas/package-lock.json`): react.dev,
    docs.solidjs.com, lit.dev, o MDN e a especificação HTML para o Web
-   Component, effect.website, rxjs.dev. A página tem de valer para a
+   Component, rxjs.dev. A página tem de valer para a
    versão maior instalada; se o site já documenta outra, use a
    documentação daquela versão ou diga que ela não existe.
 2. **Os exemplos oficiais e os repositórios dos mantenedores**, e as
@@ -87,9 +87,9 @@ o Solid cancela a requisição anterior quando chega uma nova?" se busca;
 "como fazer o Login no Solid" não.
 
 Anote a versão fixada (o `package.json` da pasta) e a resolvida (o
-`package-lock.json`). Biblioteca ainda sem pasta, como o Effect e o
-RxJS da terceira rodada antes da implementação: a versão que a tarefa
-ou o protótipo fixou, e o aviso de que ela pode mudar.
+`package-lock.json`). Biblioteca ainda sem pasta, como foi o RxJS
+antes da implementação: a versão que a tarefa ou o protótipo fixou, e
+o aviso de que ela pode mudar.
 
 ## 2. A busca, nível por nível
 
@@ -180,7 +180,7 @@ quebraria, vale o contrato, e o cartão diz a forma recusada. Um
 afastamento pode também ser de propósito, como a forma que um ADR ou o
 `interfaces-graficas/AGENTS.md` fixou para uma tecnologia (o
 `createElement` das partes repetidas no Web Component, ADR 0037; a
-ponte do React e do Solid ao RxJS e a do Web Component ao Effect, no
+ponte do React e do Solid ao RxJS, no
 `interfaces-graficas/AGENTS.md`): nesse caso, o cartão cita a decisão e
 pergunta só se ela ainda vale.
 

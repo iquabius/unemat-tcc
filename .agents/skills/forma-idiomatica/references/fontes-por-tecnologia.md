@@ -85,19 +85,6 @@ quando houver.
 - Nível 3: os textos de Ryan Carniato, criador do Solid, e as
   discussões do repositório `solidjs/solid`.
 
-## Effect (terceira rodada)
-
-- Versão: a que o protótipo da ponte e a tarefa da implementação
-  fixarem; o pacote ainda não estava no `package-lock.json` em
-  10/11/2026.
-- Nível 1: effect.website, na versão maior instalada.
-- Nível 2: os exemplos dos repositórios da organização `Effect-TS`, a
-  conferir.
-- Nível 3: o blog de effect.website e as discussões dos repositórios
-  da organização `Effect-TS`.
-- Decisão que fixa a forma: a ponte do Web Component ao Effect, com o
-  `Stream.fromEventListener` (`interfaces-graficas/AGENTS.md`).
-
 ## RxJS (terceira rodada)
 
 - Versão: a que a tarefa da implementação fixar; o pacote ainda não
