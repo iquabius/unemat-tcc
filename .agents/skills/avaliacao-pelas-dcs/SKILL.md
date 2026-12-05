@@ -105,7 +105,8 @@ Entrada: a interface e a rodada. Saída: `plano.md` (modelo em
    `interfaces-graficas/<interface>/nucleo/`: na primeira rodada, o
    Web Component, o Lit, o React e o Solid, em todas as
    interfaces; na segunda, no Login e no Placar ao Vivo, as
-   seis implementações novas dos seis passos, o Web Component com Effect,
+   cinco implementações novas dos cinco passos (o Web Component com
+   Effect saiu em 05/12/2026),
    o React com `useReducer`, o React com RxJS, o Solid com mensagem, o
    Solid com RxJS e o React com derivados no RxJS (ADR 0029), e, para a
    viscosidade, as pastas da mudança comparada: sobre a primeira
@@ -151,7 +152,7 @@ Entrada: a interface e a rodada. Saída: `plano.md` (modelo em
      nova, sem a saída do `git diff` entre elas (ADR 0017;
      `docs/duas-comparacoes.md`, seção "Como cada comparação se mostra
      no texto"), refatora, no Login e no Placar ao Vivo, o código da
-     coluna de origem, a da primeira rodada em três passos e uma coluna
+     coluna de origem, a da primeira rodada em dois passos e uma coluna
      nova nos outros três, na versão sem a mudança comparada, sem mudar o
      comportamento (ADR 0029); fica sem atividade nomeada e entra só na
      primeira camada, a posição e o movimento, sem adequação à
@@ -159,7 +160,7 @@ Entrada: a interface e a rodada. Saída: `plano.md` (modelo em
    - Viscosidade, na segunda rodada: a mudança comparada, a quarentena
      do Login e o filtro do Placar ao Vivo, se compara em duas
      notações, a feita na coluna nova de cada passo contra a feita na
-     coluna de origem, que é a da primeira rodada nos três passos que
+     coluna de origem, que é a da primeira rodada nos dois passos que
      saem dela e uma coluna nova nos outros três. Cada uma leva
      dois rótulos, a viscosidade de repetição, lida na saída do `git
      diff`, e a de efeito dominó, lida no registro das edições na
@@ -206,9 +207,9 @@ Entrada: a interface e a rodada. Saída: `plano.md` (modelo em
    do estado na Planilha vai à propagação, com o sinal no lugar da
    orquestração. Quando o lugar e o contraste discordam, a análise
    declara a discordância. Na
-   segunda, os seis passos e as duas leituras sem código novo, o React
+   segunda, os cinco passos e as duas leituras sem código novo, o React
    com `useReducer` contra o Solid com mensagem e o React com RxJS contra
-   o Solid com RxJS, oito leituras por interface. O React e o Solid nas
+   o Solid com RxJS, sete leituras por interface. O React e o Solid nas
    três orquestrações (atribuição, mensagem e acumulação) formam o
    quadrado: a diferença num eixo se lê nos lados do quadrado, para ver
    se depende do modo no outro (ADRs 0013 e

@@ -22,11 +22,11 @@ implementou, não pela tecnologia. Servem ao leitor para se orientar e
 não entram como sinal de nenhuma DC.
 
 O núcleo do ADR 0013 são o Web Component, o Lit, o React e o Solid, na
-primeira rodada, e, na segunda, as seis implementações
-que os seis passos do Login e do Placar ao Vivo trazem a
-partir deles (ADR 0029), em `nucleo/`. O entorno do núcleo, o
-Cycle.js, foi aos trabalhos futuros em 10/11/2026 (ADR 0042), e
-nenhuma interface tem `entorno/`; o item
+primeira rodada, e, na segunda, as cinco implementações que os cinco
+passos do Login e do Placar ao Vivo trazem a partir deles (ADR 0029),
+em `nucleo/`; o Web Component com Effect, a sexta, saiu em 05/12/2026.
+O entorno do núcleo, o Cycle.js, foi aos trabalhos futuros em
+10/11/2026 (ADR 0042), e nenhuma interface tem `entorno/`; o item
 dele, no fim, fica para quando ele voltar. O título de cada seção diz
 a célula, a orquestração × a propagação (ADR 0021), menos o do
 Cycle.js, que se leria sem controle. A forma de cada implementação e o
@@ -104,18 +104,11 @@ Busca (`createResource`), que saiu do conjunto em 09/11/2026 e do
 código em 10/11/2026, diferia da do React.
 Documentação: docs.solidjs.com.
 
-## Segunda rodada: as seis implementações novas
+## Segunda rodada: as cinco implementações novas
 
 Cada ponto vem dos ADRs 0013 e 0029, escritos antes do código, e fica
 "a conferir" no código da interface antes do guia.
 
-- **Web Component com Effect** (sequencial × manual), a partir do Web
-  Component: o código espera o próximo evento e segue em ordem, com a
-  espera escrita como `yield*`; a montagem e a propagação ficam as do
-  Web Component. A ponte pelo `Stream.fromEventListener` e a limpeza ao
-  sair da tela se testaram no protótipo do Login de 10/11/2026 e ficam a
-  conferir no código da interface (ADR 0029).
-  Documentação: effect.website.
 - **React com `useReducer`** (mensagem × re-renderização): o tratador
   despacha uma ação, e um *reducer* puro devolve o estado novo, pela
   receita de react.dev, "Extracting State Logic into a Reducer"; é uma

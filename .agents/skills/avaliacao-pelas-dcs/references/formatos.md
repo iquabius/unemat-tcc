@@ -57,8 +57,8 @@ Fixadas antes da leitura; não mudam depois de ver o código.
   ordem das edições, no `README.org` de cada pasta.
 - Células (ADR 0021): <tecnologia> (<orquestração> × <propagação>), ...
 - Passos do núcleo (ADR 0013): na primeira rodada, <WC →
-  Lit | Lit → React | React → Solid>; na segunda (ADR 0029), <WC → WC
-  com Effect | React → React com useReducer | React com useReducer →
+  Lit | Lit → React | React → Solid>; na segunda (ADR 0029), <React →
+  React com useReducer | React com useReducer →
   React com RxJS | Solid → Solid com mensagem | Solid com mensagem →
   Solid com RxJS | React com RxJS → React com derivados no RxJS>, com o
   modo que cada passo muda nesta interface e o que ele muda além dele.
