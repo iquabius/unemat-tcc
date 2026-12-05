@@ -112,7 +112,7 @@ async function registrar(
 }
 
 // A tecnologia de uma captura é a de nome mais longo que prefixa o arquivo:
-// "web-component-" também prefixaria "web-component-effect-inicial.png".
+// "react-" também prefixaria "react-reducer-inicial.png".
 function tecnologiaDa(gui: string, arquivo: string): string | undefined {
   return todas
     .filter(([g, versao]) => g === gui && arquivo.startsWith(`${versao}-`))
