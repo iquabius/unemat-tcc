@@ -21,8 +21,8 @@ Critérios:
 - a análise cabe no prazo, e o que sai dela é o contraste que menos
   responde à QP1;
 - a segunda rodada leva o código da primeira pelo eixo da orquestração,
-  sem mudar o comportamento, até a fileira sequencial e até o declarativo
-  nos dois eixos;
+  sem mudar o comportamento, até o declarativo nos dois eixos (até
+  05/12/2026, também até a fileira sequencial);
 - com o prazo apertado, as subperguntas continuam com resposta, e o que
   sai se decide antes de ver o código.
 
@@ -208,6 +208,10 @@ real, mas misturaria crescimento e forma (falha o primeiro).
 Em vez de: não fixar a ordem do corte; daria flexibilidade, mas o corte
 deixado para o fim é o risco de Kiss: "The time unfortunately ran out"
 (p. 96) (falha o quinto).
+Em vez de: o quarto critério com a fileira sequencial (até 05/12/2026),
+que pedia à rodada o Web Component com Effect; a análise leria também
+a orquestração sequencial, mas a coluna era o primeiro item da ordem de corte, e o
+prazo a tirou (falha o terceiro; decisão do autor de 05/12/2026).
 Em vez de: tirar o Web Component com Effect só dos PDFs das variantes
 de 05/12/2026, com o código no ramo principal; guardaria a coluna
 pronta, mas o código continuaria fora da análise, com o teste, as
