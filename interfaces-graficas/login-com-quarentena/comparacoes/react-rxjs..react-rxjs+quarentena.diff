@@ -10,13 +10,13 @@ index 3d4f7dc..e0d038a 100644
    "type": "module",
    "description": "Login com Quarentena em React com RxJS (orquestração por acumulação, propagação por re-renderização)",
 diff --git a/react-rxjs/src/main.tsx b/react-rxjs+quarentena/src/main.tsx
-index 9f9322c..e1074e7 100644
+index 48e05f5..b43f030 100644
 --- a/react-rxjs/src/main.tsx
 +++ b/react-rxjs+quarentena/src/main.tsx
-@@ -4,19 +4,22 @@ import { BehaviorSubject, Subject, defer, scan } from "rxjs";
+@@ -2,25 +2,30 @@ import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+ import { createRoot } from "react-dom/client";
+ import { BehaviorSubject, Subject, defer, scan } from "rxjs";
  import {
-   AVISO_DE_SAIDA,
-   CanalDaSessao,
 +  DURACAO_DA_QUARENTENA,
    DURACAO_DA_SESSAO,
 +  FALHAS_ATE_A_QUARENTENA,
@@ -38,8 +38,7 @@ index 9f9322c..e1074e7 100644
  
  type Estado = {
    nome: string;
-@@ -24,6 +27,8 @@ type Estado = {
-   senhaVisivel: boolean;
+   senha: string;
    situacao: Situacao;
    segundos: number;
 +  falhas: number;
@@ -47,16 +46,16 @@ index 9f9322c..e1074e7 100644
  };
  
  type Acao =
-@@ -33,6 +38,7 @@ type Acao =
+@@ -29,6 +34,7 @@ type Acao =
    | { tipo: "tentar" }
    | { tipo: "resposta"; valida: boolean }
    | { tipo: "tique" }
 +  | { tipo: "tiqueDaQuarentena" }
-   | { tipo: "sair" }
-   | { tipo: "avisoDeSaida" };
+   | { tipo: "sair" };
  
-@@ -42,6 +48,8 @@ const INICIAL: Estado = {
-   senhaVisivel: false,
+ const INICIAL: Estado = {
+@@ -36,6 +42,8 @@ const INICIAL: Estado = {
+   senha: "",
    situacao: "desconectado",
    segundos: 0,
 +  falhas: 0,
@@ -64,7 +63,7 @@ index 9f9322c..e1074e7 100644
  };
  
  function reducer(estado: Estado, acao: Acao): Estado {
-@@ -61,14 +69,28 @@ function reducer(estado: Estado, acao: Acao): Estado {
+@@ -52,14 +60,28 @@ function reducer(estado: Estado, acao: Acao): Estado {
          situacao: "conectando",
          segundos: 0,
        };
@@ -94,17 +93,17 @@ index 9f9322c..e1074e7 100644
 +        : { ...estado, falhas: 0, situacao: "desconectado" };
      case "sair":
        return { ...estado, situacao: "desconectado" };
-     case "avisoDeSaida":
-@@ -108,7 +130,7 @@ function PainelDeLogin() {
+   }
+@@ -93,7 +115,7 @@ function PainelDeLogin() {
    const [loja] = useState(() => criarLoja(INICIAL));
    const estado = useSyncExternalStore(loja.inscrever, loja.ler);
    const despachar = loja.despachar;
--  const { nome, senha, senhaVisivel, situacao, segundos } = estado;
-+  const { nome, senha, senhaVisivel, situacao, segundos, restantes } = estado;
+-  const { nome, senha, situacao, segundos } = estado;
++  const { nome, senha, situacao, segundos, restantes } = estado;
    const controlador = useRef<AbortController | null>(null);
  
    // O relógio vive enquanto a situação for "conectado": qualquer outra
-@@ -119,6 +141,13 @@ function PainelDeLogin() {
+@@ -104,6 +126,13 @@ function PainelDeLogin() {
      return iniciarRelogio(() => despachar({ tipo: "tique" }));
    }, [situacao]);
  
@@ -118,7 +117,7 @@ index 9f9322c..e1074e7 100644
    // Sem isto, a tentativa continua fora da página.
    useEffect(() => () => controlador.current?.abort(), []);
  
-@@ -182,13 +211,17 @@ function PainelDeLogin() {
+@@ -142,13 +171,17 @@ function PainelDeLogin() {
        <button
          type="button"
          className="entrar"

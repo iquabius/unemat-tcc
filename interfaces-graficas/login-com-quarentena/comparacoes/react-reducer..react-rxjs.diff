@@ -24,7 +24,7 @@ index 50cc0eb..3d4f7dc 100644
    "devDependencies": {
      "@types/react": "^19.3.0",
 diff --git a/react-reducer/src/main.tsx b/react-rxjs/src/main.tsx
-index 8b903c1..9f9322c 100644
+index ade60f8..48e05f5 100644
 --- a/react-reducer/src/main.tsx
 +++ b/react-rxjs/src/main.tsx
 @@ -1,5 +1,6 @@
@@ -33,9 +33,9 @@ index 8b903c1..9f9322c 100644
  import { createRoot } from "react-dom/client";
 +import { BehaviorSubject, Subject, defer, scan } from "rxjs";
  import {
-   AVISO_DE_SAIDA,
-   CanalDaSessao,
-@@ -9,6 +10,7 @@ import {
+   DURACAO_DA_SESSAO,
+   MENSAGENS,
+@@ -7,6 +8,7 @@ import {
    ignorarCancelamento,
    iniciarRelogio,
    podeEntrar,
@@ -43,7 +43,7 @@ index 8b903c1..9f9322c 100644
    tempoDeSessao,
  } from "../../../dominio";
  import { hospedar } from "../../../../pagina";
-@@ -78,8 +80,34 @@ function reducer(estado: Estado, acao: Acao): Estado {
+@@ -63,8 +65,34 @@ function reducer(estado: Estado, acao: Acao): Estado {
    }
  }
  
@@ -76,6 +76,6 @@ index 8b903c1..9f9322c 100644
 +  const [loja] = useState(() => criarLoja(INICIAL));
 +  const estado = useSyncExternalStore(loja.inscrever, loja.ler);
 +  const despachar = loja.despachar;
-   const { nome, senha, senhaVisivel, situacao, segundos } = estado;
+   const { nome, senha, situacao, segundos } = estado;
    const controlador = useRef<AbortController | null>(null);
  
