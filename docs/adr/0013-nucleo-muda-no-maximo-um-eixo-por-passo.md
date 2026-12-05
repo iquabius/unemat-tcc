@@ -17,8 +17,8 @@ Critérios:
   programação muda;
 - o conjunto lido atravessa o espectro nos dois eixos, do imperativo nos
   dois ao declarativo nos dois, sem depender do que sai primeiro no corte;
-- as mesmas tecnologias nas cinco interfaces na primeira e na segunda
-  rodada (ADR 0017);
+- as mesmas tecnologias nas cinco interfaces na primeira rodada (ADR
+  0017);
 - tecnologias estáveis, no uso que a documentação recomenda.
 
 O núcleo ocupa nove células do modelo de programação (ADR 0021; decisões
@@ -31,7 +31,7 @@ do autor em 06/11/2026), com duas tecnologias numa delas:
 | mensagem | | React com `useReducer` | Solid com mensagem | |
 | acumulação | | React com RxJS | Solid com RxJS | React com derivados no RxJS |
 
-Na primeira e na segunda rodada, quatro tecnologias implementam as cinco
+Na primeira rodada, quatro tecnologias implementam as cinco
 interfaces (ADR 0002), com a orquestração por atribuição, em três passos
 na propagação e na montagem:
 
@@ -48,7 +48,7 @@ na propagação e na montagem:
 - React → Solid: a propagação, de re-renderização a granular, com o JSX
   num dialeto um pouco diferente.
 
-Na terceira rodada, os passos do ADR 0029 levam o código do Login e do
+Na segunda rodada, os passos do ADR 0029 levam o código do Login e do
 Placar ao Vivo às outras seis células. O React e o Solid nas três
 orquestrações, por atribuição, por mensagem (o React com `useReducer`
 e o Solid com mensagem) e por acumulação (os dois com RxJS), formam o
@@ -124,8 +124,8 @@ sairia do componente para um `SubscriptionRef`; os átomos oficiais
 (`@effect/atom-react` e `@effect/atom-solid` 4.1.2, todos `unstable`)
 deixam o React e o Solid nas células que eles já ocupam, ou nas do
 RxJS, e mudariam a biblioteca, e não o modo; a troca tiraria o Web
-Component da terceira rodada, e o passo a mais custaria cerca de 11
-páginas, as da linha "3. o Web Component com Effect" da conta de
+Component da terceira rodada (a segunda desde 02/12/2026), e o passo
+a mais custaria cerca de 11 páginas, as da linha "3. o Web Component com Effect" da conta de
 10/11/2026 em `docs/processo/estimativa-de-paginas.md`, estimativa do
 agente (falha
 o último critério; decisões do autor). O Effect no React e no Solid
@@ -182,7 +182,7 @@ o passo do imperativo ao granular com a mesma montagem fica sem leitura;
 o Web Component sem biblioteca não representa o que se usa na prática,
 e a ressalva vai ao delineamento; a atribuição pelos passos supõe que
 eles se somam, o que o quadrado testa só nas duas interfaces da
-terceira rodada.
+segunda rodada.
 
 Fontes: downloads na API do npm (30/09/2026 a 29/10/2026, relidos em
 21/11/2026); a documentação
