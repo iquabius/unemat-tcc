@@ -105,8 +105,7 @@ Entrada: a interface e a rodada. Saída: `plano.md` (modelo em
    `interfaces-graficas/<interface>/nucleo/`: na primeira rodada, o
    Web Component, o Lit, o React e o Solid, em todas as
    interfaces; na segunda, no Login e no Placar ao Vivo, as
-   seis implementações novas dos seis passos, que em 16/11/2026 ainda
-   não têm pasta, o Web Component com Effect,
+   seis implementações novas dos seis passos, o Web Component com Effect,
    o React com `useReducer`, o React com RxJS, o Solid com mensagem, o
    Solid com RxJS e o React com derivados no RxJS (ADR 0029), e, para a
    viscosidade, as pastas da mudança comparada: sobre a primeira

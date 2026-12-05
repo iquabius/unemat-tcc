@@ -24,9 +24,9 @@ não entram como sinal de nenhuma DC.
 O núcleo do ADR 0013 são o Web Component, o Lit, o React e o Solid, na
 primeira rodada, e, na segunda, as seis implementações
 que os seis passos do Login e do Placar ao Vivo trazem a
-partir deles (ADR 0029), em `nucleo/`, que em 16/11/2026 ainda não
-têm pasta. O entorno do núcleo, o Cycle.js, foi aos trabalhos futuros
-em 10/11/2026 (ADR 0042), e nenhuma interface tem `entorno/`; o item
+partir deles (ADR 0029), em `nucleo/`. O entorno do núcleo, o
+Cycle.js, foi aos trabalhos futuros em 10/11/2026 (ADR 0042), e
+nenhuma interface tem `entorno/`; o item
 dele, no fim, fica para quando ele voltar. O título de cada seção diz
 a célula, a orquestração × a propagação (ADR 0021), menos o do
 Cycle.js, que se leria sem controle. A forma de cada implementação e o
@@ -106,9 +106,8 @@ Documentação: docs.solidjs.com.
 
 ## Segunda rodada: as seis implementações novas
 
-As implementações ainda não têm código (08/11/2026): cada ponto vem dos
-ADRs 0013 e 0029 e fica "a conferir" no código da interface antes do
-guia.
+Cada ponto vem dos ADRs 0013 e 0029, escritos antes do código, e fica
+"a conferir" no código da interface antes do guia.
 
 - **Web Component com Effect** (sequencial × manual), a partir do Web
   Component: o código espera o próximo evento e segue em ordem, com a
