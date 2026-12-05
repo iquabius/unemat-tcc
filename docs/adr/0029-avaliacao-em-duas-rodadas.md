@@ -182,11 +182,15 @@ rodou a cada tique e fechou a conexão antes do lote, e o relógio do
 Login reiniciou a cada tecla; com um `createMemo` por dependência, o
 comportamento volta, mas o memo é código de propagação (falha o
 primeiro).
-Em vez de: o *store* com `reconcile`, como no tutorial "Immutable
-Stores" do Solid; compara o estado em toda a profundidade e notifica
-menos, mas a propagação fica mais fina que a do Solid de origem (no
-lote do Placar, 5 expressões contra 18), e o passo mexeria nos dois
-eixos (falha o primeiro).
+Em vez de: o *store* com `reconcile`, uma das duas formas que a página
+"Stores" do Solid 2 dá ao estado feito de objetos novos, ao lado da
+projeção com chave; casa o estado novo com o anterior, mas o que ele
+muda na propagação depende de como o estado chega a ele: no lote do
+Placar, com o `solid-js` 2.0.4, o `reconcile` aplicado à raiz recalcula as
+mesmas 18 expressões do Solid de origem, e, com uma cópia profunda do
+estado antes dele, de 5 a 7 (03/12/2026; no 1.9.15, 5 contra 18, em
+10/11/2026), e o passo não garantiria mexer num eixo só (falha o
+primeiro).
 Em vez de: a rodada da refatoração nas cinco interfaces; não teria
 interface a escolher, mas a orquestração da Reserva quase não tem o que
 mudar, e o Contador e a Planilha não têm exigência própria de
@@ -241,7 +245,9 @@ o WAI-ARIA APG (lidos em 12/10/2026); Berry e Serrano (2020, p. 539); o
 HTML Standard, seção 9.2 (24/10/2026); a documentação do React,
 "Extracting State Logic into a Reducer" e `useSyncExternalStore`;
 downloads do RxJS e do xstream na API do npm (12/09/2026 a 11/10/2026);
-`texto/fontes/kiss2014.org`; Fritz et al. (2016, p. 62), em
+`texto/fontes/kiss2014.org`; `docs/achados-das-implementacoes.md`,
+seção "03/12/2026, o `reconcile` no lote do Placar ao Vivo com o
+`solid-js` 2"; Fritz et al. (2016, p. 62), em
 `acervo/candidatas/2026-11-04-cancelamento-busca/`; tarefas tcc-vgrx,
 tcc-l7qe, tcc-jjzc, tcc-o5er, tcc-wx05, tcc-uji5, tcc-uzy0, tcc-kbtu,
 tcc-uhhg, tcc-rlxs, tcc-9pzo e tcc-t0k5.
