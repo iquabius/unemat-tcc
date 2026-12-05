@@ -28,7 +28,8 @@ Component, Lit, React e Solid) nas cinco interfaces, 20 implementações
 (ADRs 0002 e 0013), em duas rodadas (ADR 0029): a primeira constrói as
 cinco; a segunda muda só a forma do código da primeira, no Login com
 Quarentena e no Placar ao Vivo, pelo eixo da orquestração, em seis
-passos por interface, e responde à QP1.1 (ADR 0014). A descrição dela
+passos por interface (cinco desde 05/12/2026, quando o Web Component
+com Effect saiu), e responde à QP1.1 (ADR 0014). A descrição dela
 nesta nota, na Reserva de Passagem e no Placar ao Vivo, para a
 biblioteca que o ecossistema de cada tecnologia mais usa, é de
 29/10/2026, anterior ao ADR 0029 de 10/11/2026 (seção "A rodada da
@@ -721,9 +722,9 @@ trabalho:
   deixa diferente se declara;
 - medir a interface especificada em vez da notação, como contar
   dependências que a especificação impõe a todas as tecnologias;
-- misturar na segunda rodada o efeito da biblioteca (o RxJS, o Effect)
-  com o do modelo de programação (de 29/10/2026 a 10/11/2026, quando a
-  rodada da refatoração media a biblioteca do ecossistema, o ADR 0029
+- misturar na segunda rodada o efeito da biblioteca (o RxJS e, até
+  05/12/2026, o Effect) com o do modelo de programação (de 29/10/2026
+  a 10/11/2026, quando a rodada da refatoração media a biblioteca do ecossistema, o ADR 0029
   dizia que a conclusão dela era "no ecossistema típico");
 - tomar os comentários das implementações por notação secundária da
   tecnologia: são de quem implementou, e o código de

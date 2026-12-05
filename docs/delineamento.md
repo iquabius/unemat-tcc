@@ -8,7 +8,7 @@ implementado, uma tarefa fechada. O texto resume o que não se controla
 nas limitações de `texto/intro.org`, no parágrafo que abre por "O
 delineamento tem limitações".
 
-**Conclusão (10/11/2026, revista em 21/11/2026 e em 02/12/2026).** O delineamento fixa a
+**Conclusão (10/11/2026, revista em 21/11/2026, em 02/12/2026 e em 05/12/2026).** O delineamento fixa a
 linguagem e o modelo de computação (TypeScript, só na web), a
 especificação de cada interface, o domínio, as duas regras comuns da
 primeira rodada (mensagens de status anunciadas; limpeza ao sair da
@@ -18,10 +18,11 @@ modelo de programação é a célula de dois eixos, a propagação e a
 orquestração (ADR 0021), e o núcleo muda no máximo um modo por passo
 (ADR 0013): na primeira rodada, a propagação, do Web
 Component ao Lit e do React ao Solid, com o passo do Lit ao React como
-controle; na segunda, no Login e no Placar ao Vivo, os seis passos do
-ADR 0029, que levam o código até a fileira sequencial e até o
-declarativo nos dois eixos, e duas leituras sem código novo, que com o
-React contra o Solid fecham o quadrado do React e do Solid nas três
+controle; na segunda, no Login e no Placar ao Vivo, os cinco passos do
+ADR 0029, que levam o código até o declarativo nos dois eixos (a
+fileira sequencial ficou sem código em 05/12/2026), e duas leituras
+sem código novo, que com o React contra o Solid fecham o quadrado do
+React e do Solid nas três
 orquestrações. Fora do núcleo, nenhuma tecnologia se lê: o Cycle.js, o
 entorno até 10/11/2026, foi aos trabalhos futuros (ADR 0042). Ficam sem
 controle a montagem nos passos do Web Component ao Lit e do Lit ao
@@ -45,7 +46,7 @@ que se confunde com o desenho da tela (`GLOSSARY.md`, Delineamento).
 | Especificação | as implementações de uma interface seguem o mesmo `spec.md` do OpenSpec, com os mesmos textos, regras e dados, e a mudança comparada da viscosidade entra como *delta spec* | ADRs 0002, 0013 e 0030; `interfaces-graficas/AGENTS.md` | controlado na Reserva de Passagem, no Login e no Placar ao Vivo; a Planilha ainda sem especificação (situação de 26/10/2026, sem a Busca e o Desenhador de Círculos, que saíram em 09/11/2026) |
 | Teste de conformidade | as mesmas verificações, na mesma ordem, contra cada implementação, cada uma com o nome de um cenário da especificação, conferido por `npm run conferir-especificacao`; colado no console | `interfaces-graficas/AGENTS.md` | controlado; a exceção do *canvas* do Desenhador de Círculos, sem texto que o teste leia, saiu com ele em 09/11/2026 |
 | Regras comuns da primeira rodada | em todas as interfaces, as mensagens de status ficam numa região anunciada (`role="status"`, WCAG 2.2, 4.1.3), e vale a limpeza ao sair da tela; o teste de conformidade confere as duas, a segunda contando no domínio os relógios, as conexões e as requisições abertas | ADR 0029 | a região anunciada, nas cinco interfaces; a limpeza, nas três que abrem relógios, conexões, requisições ou ouvintes, todas menos o Contador e a Planilha (situação de 31/10/2026, contada nas cinco que ficaram em 09/11/2026) |
-| Dependências | cada implementação usa só o que a tecnologia traz, sem bibliotecas além das que fazem parte dela: o RxJS nas implementações com RxJS e o Effect no Web Component com Effect | ADR 0029; `GLOSSARY.md`, Tecnologia | controlado |
+| Dependências | cada implementação usa só o que a tecnologia traz, sem bibliotecas além das que fazem parte dela: o RxJS nas implementações com RxJS | ADR 0029; `GLOSSARY.md`, Tecnologia | controlado |
 | Domínio | as regras que não dependem da interface (datas, mensagens, servidores simulados, fontes de dados, a análise das fórmulas) ficam num domínio comum por interface; a propagação da Planilha fica em cada implementação; o Placar ao Vivo fala SSE em todas as rodadas | ADRs 0002, 0010 e 0029 | controlado |
 | Aparência e comportamento | capturas de cada cena, idênticas entre as tecnologias; o estilo e o *layout* estáticos ficam no `estilo.css` comum da interface, que a tela cita por classes, em *light DOM*, em todas as rodadas, e só o valor que depende do estado entra na notação (até 09/11/2026, a posição do menu do Desenhador de Círculos) | ADR 0041 | controlado; nenhuma implementação chama `attachShadow`, e o Lit desenha no próprio elemento, pelo `createRenderRoot()` |
 | Versões | fixadas no `package-lock.json`; o `solid-js` na 2.0 desde 03/12/2026 | `texto/comparacao.org`, nota `versoes`, até a 1.9; `docs/achados-das-implementacoes.md`, entrada de 03/12/2026; ADR 0013 | controlado |
@@ -63,7 +64,6 @@ Cada passo do núcleo muda no máximo um modo de um eixo (ADRs 0013 e
 | Web Component → Lit | primeira, nas cinco interfaces | a propagação, de manual a re-renderização, com a cópia dos mapas das fórmulas e dos valores, que o Web Component altera no lugar, na Planilha; com ela, parte da montagem (o *template* `html` e o `map`) | o modelo de componente (classe que estende `HTMLElement`) e a orquestração por atribuição | ADRs 0013 e 0021 |
 | Lit → React | primeira, nas cinco interfaces | nenhum eixo: é o controle, com a montagem do *template* ao JSX e o modelo de componente da classe à função | a célula (atribuição × re-renderização), a especificação, o domínio | ADR 0013 |
 | React → Solid | primeira, nas cinco interfaces | a propagação, de re-renderização a granular | o JSX, num dialeto um pouco diferente, e a orquestração por atribuição | ADR 0013; [`plataformas/web.md`](plataformas/web.md#tecnologias-por-modelo-de-programação) |
-| Web Component → Web Component com Effect | segunda | a orquestração, de atribuição a sequencial, com a espera escrita como `yield*` | a propagação manual e a montagem | ADR 0029 |
 | React → React com `useReducer` | segunda | a orquestração, de atribuição a mensagem | a propagação, os derivados no corpo | ADR 0029 |
 | React com `useReducer` → React com RxJS | segunda | a orquestração, de mensagem a acumulação, o mesmo *reducer* no `scan` | os derivados no corpo | ADR 0029 |
 | Solid → Solid com mensagem | segunda | a orquestração, de atribuição a mensagem, com o *reducer* que alimenta um *store* | a propagação granular | ADR 0029 |

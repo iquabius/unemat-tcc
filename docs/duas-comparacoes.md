@@ -499,10 +499,11 @@ Cuidados:
   de uma rodada; a mudança no OpenSpec, a da interface nova; a refatoração, em que
   o comportamento fica igual; e a mudança comparada (ADR 0050). A mudança entre
   rodadas, as 12 da rodada do código que cresce, saiu com ela em 02/12/2026. A
-  mudança comparada e as 12 refatorações não têm a mesma unidade: a mudança é um
-  objetivo, feito em cada coluna, e as refatorações são 6 passos em 2
-  interfaces. Em 06/11/2026, o verbete
-  do `GLOSSARY.md` ainda abre pela mudança do OpenSpec.
+  mudança comparada e as 10 refatorações não têm a mesma unidade: a mudança é um
+  objetivo, feito em cada coluna, e as refatorações são 5 passos em 2
+  interfaces, desde a saída do Web Component com Effect em 05/12/2026.
+  Em 06/11/2026, o verbete do `GLOSSARY.md` ainda abre pela mudança do
+  OpenSpec.
 - **A refatoração como mudança.** Roast e Siddiqi não a tratam. O apoio é indireto:
   a modificação pode mudar a estrutura sem conteúdo novo (Green e Blackwell 1998,
   p. 10), a da estrutura pede pouca viscosidade (Blackwell e Green 2003, p.
