@@ -213,8 +213,8 @@ resposta à subpergunta da refatoração poderia sair de uma interface só
 
 Custo: o prazo; 20
 implementações, 12 refatorações e 18 versões da viscosidade, 6 sobre o
-código da primeira rodada e 12 nas colunas novas, no núcleo, sem código
-ainda no RxJS nem no Effect; a análise não diz se a diferença se
+código da primeira rodada e 12 nas colunas novas, no núcleo; a análise
+não diz se a diferença se
 mantém quando o código cresce, e 50 das 56 versões prontas da rodada
 que saiu ficam fora dela, e as outras 6 passam à viscosidade; saem com
 essa rodada os tipos de exigência que só ela trazia, O7, O8 e E9, as
