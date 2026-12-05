@@ -216,17 +216,19 @@ ela receba o foco (WCAG 2.2, critério 4.1.3).
 ### Requirement: Limpeza ao sair da tela
 
 Ao sair da tela, a interface deve sair da página sem deixar requisição
-aberta, para o usuário não gastar rede com uma reserva que não vê:
-`contarAbertos()`, do domínio, dá 0. Ao voltar à tela, ela deve abrir como
-da primeira vez, para o usuário recomeçar a reserva do zero. A tela é a rota
-da página que a hospeda: "#/" é a página sem a interface, e qualquer outra
-rota, inclusive sem hash, a tem.
+nem inscrição aberta, para o usuário não gastar rede com uma reserva que
+não vê: `contarAbertos()` e `contarInscricoes()`, do domínio, dão 0. Ao
+voltar à tela, ela deve abrir como da primeira vez, para o usuário
+recomeçar a reserva do zero. A tela é a rota da página que a hospeda: "#/"
+é a página sem a interface, e qualquer outra rota, inclusive sem hash, a
+tem.
 
 #### Scenario: 9 sair durante o envio cancela a requisição
 
 - **DADO** o envio em andamento, com a requisição aberta
 - **QUANDO** a página vai à rota "#/", sem a interface
 - **ENTÃO** `contarAbertos()` dá 0
+- **E** `contarInscricoes()` dá 0
 
 #### Scenario: 9 sair tira a reserva da página
 

@@ -793,7 +793,8 @@ pasta `login-com-quarentena/nucleo/solid-rxjs/`:
 - a inscrição do RxJS se conta à parte do `contarAbertos()` do Login e
   do `contarConexoes()` e do `contarRelogios()` do Placar ao Vivo, pelo
   `registrarInscricao()` e o `contarInscricoes()` do `dominio.ts` das
-  duas, e o teste confere zero nos cenários da limpeza ao sair da tela;
+  duas, e também da Reserva de Passagem, à parte do `contarAbertos()`
+  dela, e o teste confere zero nos cenários da limpeza ao sair da tela;
   somada às outras contagens, ela mudaria os números que a base confere
   com a tela aberta;
 - no React com derivados no RxJS, um `map` depois do `scan` devolve a
