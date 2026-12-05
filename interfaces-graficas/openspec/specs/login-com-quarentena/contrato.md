@@ -27,8 +27,7 @@ que a tela não mostra.
 - **Solid**: *signals* para os quatro e uma variável para a tentativa.
 
 Na versão com quarentena, a coordenação guarda a contagem de falhas,
-e a tela recebe os segundos restantes. No Web Component os segundos
-ficam num campo privado. React e Solid usam o estado da tela e
+e a tela recebe os segundos restantes. React e Solid usam o estado da tela e
 acrescentam a chave "quarentena" à situação. Nas colunas da rodada da
 refatoração com *reducer* e com RxJS, a contagem fica no estado do
 *reducer*, porque a ação da resposta, que a altera, passa por ele
@@ -48,8 +47,7 @@ diz se a quarentena corre; a mensagem, de `mensagemDaQuarentena`
 enquanto ela corre e de `MENSAGENS` fora dela.
 
 - **Web Component**: cada tratador escreve a mensagem que o evento dele
-  dá, pela constante de `MENSAGENS` ou por `mensagemDaQuarentena`, e o
-  bloqueio lê os segundos restantes.
+  dá, pela constante de `MENSAGENS`.
 - **Lit**, **React** e **Solid**: a mensagem indexa `MENSAGENS` pela
   situação; no React e no Solid, com quarentena, escolhe num ternário
   entre ela e `mensagemDaQuarentena`, e o bloqueio compara a situação
@@ -75,9 +73,8 @@ zero. A saída da página cancela a tentativa e para o relógio.
 - **Solid**: o mesmo efeito abre o relógio e zera os segundos.
 
 As falhas devem mudar só na resposta da tentativa ou no fim da
-quarentena. O Web Component abre o relógio na resposta da tentativa e
-o fecha ao sair da tela. React e Solid ligam o relógio
-à situação e registram a limpeza no efeito.
+quarentena. React e Solid ligam o relógio à situação e registram a
+limpeza no efeito.
 
 ## Tela
 

@@ -41,11 +41,7 @@ e o texto do botão, da tabela `ROTULOS`, escolhido pela pausa.
   evento dele muda, pelas mesmas funções do domínio, e não há uma
   atualização que recalcule tudo. O lote escreve as células da tabela,
   a situação e o "Atualizado há"; o tique, o "Atualizado há" (seção
-  Declarado); a pausa, o texto do botão e a situação. Com filtro, o
-  tratador do campo (`filtrar`) não escreve na tela: cancela a espera e
-  o pedido anteriores e agenda o novo. A resposta (`mostrarFiltro`)
-  esconde as linhas fora dela e mostra ou esconde o "Nenhum jogo
-  encontrado.".
+  Declarado); a pausa, o texto do botão e a situação.
 
 ## Eventos
 
