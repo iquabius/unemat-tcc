@@ -199,3 +199,27 @@ antes do commit.
    busca pendente" e "sair cancela o pedido em andamento" falham.
    Conformidade desta pasta: 46 de 46, no build de produção e no de
    desenvolvimento, e as capturas ficaram iguais às versionadas.
+
+* Mudança: sem a seleção do jogo e sem o palpite (tcc-1g7s)
+
+  Em 2026-12-04, as mesmas edições da pasta da primeira rodada (ADR
+  0002). A receita, os passos e as decisões estão em
+  [[file:../solid/README.org][../solid/README.org]], seção de mesmo
+  título. Aqui saíram, além do que saiu lá (a coluna, o destaque, a
+  barra, o painel, o =selecionado=, os =let anterior!= e =let proximo!=,
+  o =teclarNaLinha= e o =andar=):
+
+  - da resposta do filtro, o
+    =if (!resultado.some((jogo) => jogo.codigo === selecionado()))=
+    com o =setSelecionado(undefined);=; o tratador ficou só com o
+    =setJogos(resultado);=, e o comentário do =filtrar= deixou de dizer
+    que "a seleção que sai do resultado se limpa";
+  - do =andar=, que saiu, o =flush();= antes do =focus()=, com o
+    comentário dos dois resultados, e, nos botões, os =disabled= com
+    =vizinhoVisivel(jogos(), selecionado(), -1)=;
+  - do =import=, o =flush= e o =Show= do =solid-js=, e a lista dele
+    voltou a uma linha só, e, do domínio, =noPalpite= e
+    =vizinhoVisivel=.
+
+  O campo do filtro, o =filtrar=, a espera e o pedido não mudam.
+  Conformidade desta pasta: 23 de 23, com =tsc= limpo.

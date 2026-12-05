@@ -1,4 +1,4 @@
-import { createEffect, createSignal, For, onSettled, Show } from "solid-js";
+import { createEffect, createSignal, For, onSettled } from "solid-js";
 import { render } from "@solidjs/web";
 import {
   JOGOS,
@@ -11,8 +11,6 @@ import {
   formatarPlacar,
   formatarTempo,
   golsNovos,
-  noPalpite,
-  vizinho,
   type Lote,
 } from "../../../dominio";
 import { hospedar } from "../../../../pagina";
@@ -25,12 +23,6 @@ function PainelDePlacares() {
   // A hora em que chegou o último lote e a do último tique do relógio.
   const [chegada, setChegada] = createSignal<number>();
   const [agora, setAgora] = createSignal(Date.now());
-  // O código do jogo selecionado, nenhum na abertura: a seleção fica presa
-  // ao jogo, e não à posição da linha.
-  const [selecionado, setSelecionado] = createSignal<string>();
-  // Os botões que o tratador do outro chama, para passar o foco.
-  let anterior!: HTMLButtonElement;
-  let proximo!: HTMLButtonElement;
 
   // O efeito roda de novo quando pausado se altera; a limpeza que ele
   // devolve fecha a conexão antes disso e quando o painel sai da tela.
@@ -50,30 +42,8 @@ function PainelDePlacares() {
   // sai da tela.
   onSettled(() => iniciarRelogio(() => setAgora(Date.now())));
 
-  // O Enter e o Espaço com o foco na linha a selecionam como o clique; o
-  // preventDefault() impede o Espaço de rolar a página.
-  function teclarNaLinha(evento: KeyboardEvent, codigo: string) {
-    if (evento.key !== "Enter" && evento.key !== " ") return;
-    evento.preventDefault();
-    setSelecionado(codigo);
-  }
-
-  // O botão com o foco que fica desabilitado passa o foco ao outro, para
-  // quem usa o teclado não o perder na página.
-  function andar(passo: -1 | 1) {
-    const [botao, outro] =
-      passo < 0 ? [anterior, proximo] : [proximo, anterior];
-    const codigo = vizinho(selecionado(), passo);
-    if (codigo === undefined) return;
-    const tinhaFoco = document.activeElement === botao;
-    setSelecionado(codigo);
-    if (tinhaFoco && vizinho(codigo, passo) === undefined) outro.focus();
-  }
-
   const situacao = () =>
     pausado() ? MENSAGENS.pausado : lotes().atual ? "" : MENSAGENS.aguardando;
-  const jogoSelecionado = () =>
-    JOGOS.find(({ codigo }) => codigo === selecionado());
 
   return (
     <section class="painel">
@@ -88,7 +58,6 @@ function PainelDePlacares() {
             <th>Placar</th>
             <th>Tempo</th>
             <th>Gols novos</th>
-            <th>Palpite</th>
           </tr>
         </thead>
         <tbody>
@@ -96,48 +65,19 @@ function PainelDePlacares() {
             {(jogo) => {
               const placar = () => lotes().atual?.[jogo.codigo];
               return (
-                <tr
-                  class={{ alerta: noPalpite(jogo, placar()) }}
-                  tabindex="0"
-                  aria-current={
-                    jogo.codigo === selecionado() ? "true" : undefined
-                  }
-                  onClick={() => setSelecionado(jogo.codigo)}
-                  onKeyDown={(evento) => teclarNaLinha(evento, jogo.codigo)}
-                >
+                <tr>
                   <td>{jogo.codigo}</td>
                   <td>{formatarPlacar(placar())}</td>
                   <td>{formatarTempo(placar())}</td>
                   <td>
                     {golsNovos(lotes().anterior?.[jogo.codigo], placar())}
                   </td>
-                  <td>{formatarPlacar(jogo.palpite)}</td>
                 </tr>
               );
             }}
           </For>
         </tbody>
       </table>
-      <div class="navegacao">
-        <button
-          type="button"
-          class="anterior"
-          ref={anterior}
-          disabled={vizinho(selecionado(), -1) === undefined}
-          onClick={() => andar(-1)}
-        >
-          <span aria-hidden="true">↑</span> Anterior
-        </button>
-        <button
-          type="button"
-          class="proximo"
-          ref={proximo}
-          disabled={vizinho(selecionado(), 1) === undefined}
-          onClick={() => andar(1)}
-        >
-          <span aria-hidden="true">↓</span> Próximo
-        </button>
-      </div>
       <button
         type="button"
         class="pausa"
@@ -145,30 +85,6 @@ function PainelDePlacares() {
       >
         {pausado() ? ROTULOS.retomar : ROTULOS.pausar}
       </button>
-      <section class="detalhe">
-        <p class="detalhe-jogo">
-          {jogoSelecionado()?.codigo ?? MENSAGENS.semJogo}
-        </p>
-        <Show when={jogoSelecionado()}>
-          {(jogo) => {
-            const placar = () => lotes().atual?.[jogo().codigo];
-            return (
-              <dl>
-                <dt>Placar</dt>
-                <dd>{formatarPlacar(placar())}</dd>
-                <dt>Tempo</dt>
-                <dd>{formatarTempo(placar())}</dd>
-                <dt>Gols novos</dt>
-                <dd>
-                  {golsNovos(lotes().anterior?.[jogo().codigo], placar())}
-                </dd>
-                <dt>Palpite</dt>
-                <dd>{formatarPlacar(jogo().palpite)}</dd>
-              </dl>
-            );
-          }}
-        </Show>
-      </section>
     </section>
   );
 }
