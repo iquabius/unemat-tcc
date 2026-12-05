@@ -14,7 +14,7 @@ index 3d4f7dc..3e292ec 100644
      "dev": "vite",
      "build": "tsc -p . && vite build",
 diff --git a/react-rxjs/src/main.tsx b/react-rxjs-derivados/src/main.tsx
-index 9f9322c..3f1252a 100644
+index 48e05f5..304abab 100644
 --- a/react-rxjs/src/main.tsx
 +++ b/react-rxjs-derivados/src/main.tsx
 @@ -1,6 +1,6 @@
@@ -23,9 +23,9 @@ index 9f9322c..3f1252a 100644
 -import { BehaviorSubject, Subject, defer, scan } from "rxjs";
 +import { BehaviorSubject, Subject, defer, map, scan } from "rxjs";
  import {
-   AVISO_DE_SAIDA,
-   CanalDaSessao,
-@@ -84,31 +84,49 @@ function reducer(estado: Estado, acao: Acao): Estado {
+   DURACAO_DA_SESSAO,
+   MENSAGENS,
+@@ -69,31 +69,41 @@ function reducer(estado: Estado, acao: Acao): Estado {
  // o BehaviorSubject guarda o último estado, que o useSyncExternalStore lê. O
  // scan só corre enquanto a tela está inscrita e recomeça do último estado
  // numa inscrição nova; a desinscrição do React, ao sair da tela, o desliga.
@@ -69,20 +69,12 @@ index 9f9322c..3f1252a 100644
 -  const estado = useSyncExternalStore(loja.inscrever, loja.ler);
 +  const vista = useSyncExternalStore(loja.inscrever, loja.ler);
    const despachar = loja.despachar;
--  const { nome, senha, senhaVisivel, situacao, segundos } = estado;
-+  const {
-+    nome,
-+    senha,
-+    senhaVisivel,
-+    situacao,
-+    mensagem,
-+    entrarDesabilitado,
-+    tempo,
-+  } = vista;
+-  const { nome, senha, situacao, segundos } = estado;
++  const { nome, senha, situacao, mensagem, entrarDesabilitado, tempo } = vista;
    const controlador = useRef<AbortController | null>(null);
  
    // O relógio vive enquanto a situação for "conectado": qualquer outra
-@@ -182,17 +200,17 @@ function PainelDeLogin() {
+@@ -142,17 +152,17 @@ function PainelDeLogin() {
        <button
          type="button"
          className="entrar"

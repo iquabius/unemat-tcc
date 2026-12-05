@@ -106,3 +106,33 @@ Repetições da mesma edição: nenhuma.
 
 - O =scan= que recomeça da vista, com as chaves dos derivados que o
   /reducer/ copia sem ler.
+
+* Mudança: sem a senha mostrada e sem o Sair noutra aba (tcc-1g7s)
+
+O Login volta à especificação de Berry e Serrano (2020, p. 534-535),
+sem o Exibir e sem o =BroadcastChannel=. A receita, os passos e as
+fontes estão na seção de mesmo título de
+[[file:../react/README.org][../react/README.org]]. Aqui saíram as
+mesmas linhas que em =../react-rxjs/=, cuja seção de mesmo título as
+lista:
+
+- da marcação, o =<div className="senha">= com o =<button= de
+  =className="exibir"=, e o campo da senha voltou ao =<label>= com
+  =type="password"=, no lugar de
+  =type={senhaVisivel ? "text" : "password"}=;
+- do estado, =senhaVisivel: boolean;=, com o =senhaVisivel: false,= do
+  =INICIAL= e o do caso ="tentar"=, e o =senhaVisivel= da
+  desestruturação da =vista=, que, sem ele, o Prettier pôs numa linha
+  (=const { nome, senha, situacao, mensagem, entrarDesabilitado, tempo } = vista;=);
+- do /reducer/, as ações ={ tipo: "exibir" }= e
+  ={ tipo: "avisoDeSaida" }= e os casos delas, com a situação
+  ="encerradaNoutraAba"=;
+- o =const canal = useRef<CanalDaSessao | null>(null);= com o
+  =useEffect= que o abria, tratava o aviso e o fechava, e o
+  =canal.current!.postMessage(AVISO_DE_SAIDA);= do Sair, que voltou a
+  =onClick={() => despachar({ tipo: "sair" })}=;
+- do =import= do domínio, =AVISO_DE_SAIDA= e =CanalDaSessao=.
+
+O =derivar= não muda: a senha visível não era derivado. As contagens
+"36 de 36" acima são as do passo, com a especificação de antes.
+Conformidade desta pasta: 24 de 24, com =tsc= limpo.

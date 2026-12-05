@@ -155,3 +155,24 @@ da origem, e a 9 da origem não tem par aqui.
 * Para o autor confirmar
 
 - O da origem: a falta da guarda de =tentar()=.
+
+* Mudança: sem a senha mostrada e sem o Sair noutra aba (tcc-1g7s)
+
+O Login volta à especificação de Berry e Serrano (2020, p. 534-535),
+sem o Exibir e sem o =BroadcastChannel=. Aqui saíram as mesmas linhas
+que em =../react-rxjs-derivados/=, cuja seção de mesmo título as lista
+e aponta para a receita: o =<div className="senha">= com o =<button=
+de =className="exibir"=, o =type={senhaVisivel ? "text" : "password"}=,
+que voltou a =type="password"=, =senhaVisivel= no estado, no
+=INICIAL=, no caso ="tentar"= e na desestruturação da =vista=, que o
+Prettier pôs numa linha, as ações ={ tipo: "exibir" }= e
+={ tipo: "avisoDeSaida" }= com os casos e a situação
+="encerradaNoutraAba"=, o
+=const canal = useRef<CanalDaSessao | null>(null);= com o =useEffect=
+dele, o =canal.current!.postMessage(AVISO_DE_SAIDA);= do Sair e, do
+=import= do domínio, =AVISO_DE_SAIDA= e =CanalDaSessao=. A quarentena
+(=falhas=, =restantes=, ={ tipo: "tiqueDaQuarentena" }=, o relógio
+dela e os derivados dela no =derivar=) não muda.
+
+As contagens "41 de 41" acima são as da mudança, com a especificação
+de antes. Conformidade desta pasta: 29 de 29, com =tsc= limpo.
