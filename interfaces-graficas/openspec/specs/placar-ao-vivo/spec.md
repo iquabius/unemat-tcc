@@ -3,9 +3,8 @@
 ## Purpose
 
 Painel de placares de jogos em andamento que um servidor simulado atualiza
-sozinho a cada segundo, com pausa e com um jogo selecionado na tabela e
-mostrado num painel de detalhe, adaptado das cotações de Meijer (2012,
-p. 66-67); o servidor é simulado no domínio, que toma o lugar do
+sozinho a cada segundo, com pausa, adaptado das cotações de Meijer
+(2012, p. 66-67); o servidor é simulado no domínio, que toma o lugar do
 `EventSource` do navegador, o cliente de SSE, só em `URL_DOS_PLACARES`.
 O painel abre a conexão com o servidor ao entrar na página,
 para o usuário seguir os jogos sem pedir, e a fecha ao pausar, para o
@@ -17,12 +16,11 @@ rede e bateria com um painel que não vê.
 ### Requirement: Abertura
 
 A interface deve abrir com o painel na página. O painel abre a conexão com
-o servidor ao entrar na página, para o usuário seguir os jogos sem pedir, e mostra uma
-linha por jogo, na ordem FLA × PAL, COR × SAO, GRE × INT e CAM × CRU, com o
-código, o placar, o tempo, os gols novos e o palpite ("1 × 0", "2 × 0", "1 ×
-0" e "2 × 1"). Antes do primeiro lote, o placar, o tempo e os gols novos
-mostram "—", a situação mostra "Aguardando placares…" e o botão de pausa diz
-"Pausar".
+o servidor ao entrar na página, para o usuário seguir os jogos sem pedir, e
+mostra uma linha por jogo, na ordem FLA × PAL, COR × SAO, GRE × INT e
+CAM × CRU, com o código, o placar, o tempo e os gols novos. Antes do primeiro
+lote, o placar, o tempo e os gols novos mostram "—", a situação mostra
+"Aguardando placares…" e o botão de pausa diz "Pausar".
 
 #### Scenario: 1 abre com o painel e uma conexão
 
@@ -36,7 +34,7 @@ mostram "—", a situação mostra "Aguardando placares…" e o botão de pausa 
 - **DADO** o painel fora da tela
 - **QUANDO** a página volta à rota com o painel
 - **ENTÃO** a situação mostra "Aguardando placares…"
-- **E** as quatro linhas mostram o código, "—" no placar, no tempo e nos gols novos, e o palpite
+- **E** as quatro linhas mostram o código e "—" no placar, no tempo e nos gols novos
 - **E** o botão de pausa diz "Pausar"
 - **E** o "Atualizado há" fica vazio
 - **E** `contarConexoes()` e `contarRelogios()` dão 1
@@ -64,174 +62,6 @@ situação fica vazia, para o usuário seguir os jogos sem pedir.
 - **QUANDO** passa 1 s
 - **ENTÃO** os placares são "1 × 0", "1 × 0", "1 × 1" e "2 × 0", nos tempos "2'", "22'", "42'" e "62'"
 - **E** os gols novos são "+1 × 0", "=", "0 × +1" e "=", na mesma ordem
-
-### Requirement: Destaque do palpite
-
-A linha do jogo com o placar igual ao palpite deve ficar destacada, e só
-enquanto o placar ficar igual, para o usuário ver de relance os jogos em
-que o palpite está certo.
-
-#### Scenario: 4 jogo no palpite fica destacado
-
-- **DADO** o painel mostrado às 10:00:00, sem lote
-- **QUANDO** chega o primeiro lote
-- **ENTÃO** só a linha do GRE × INT, com "1 × 0", igual ao palpite, está destacada
-
-#### Scenario: 5 jogo que sai do palpite perde o destaque
-
-- **DADO** o primeiro lote na tela, com o GRE × INT destacado
-- **QUANDO** chega o segundo lote, com o gol do INT
-- **ENTÃO** só a linha do FLA × PAL, com "1 × 0", igual ao palpite, está destacada
-
-### Requirement: Seleção do jogo
-
-O clique numa linha da tabela, ou o Enter ou o Espaço com o foco nela,
-deve selecionar o jogo dela, para o usuário escolher o jogo que quer seguir
-de perto. Cada linha recebe o foco pelo Tab, e só a do jogo selecionado tem
-`aria-current="true"`. O painel abre sem jogo selecionado. A seleção fica
-presa ao jogo, e não à posição da linha: sobrevive aos lotes, à pausa e à
-retomada, e se perde ao sair da tela.
-
-#### Scenario: 3 voltar começa sem jogo selecionado
-
-- **DADO** o painel fora da tela
-- **QUANDO** a página volta à rota com o painel
-- **ENTÃO** nenhuma linha tem `aria-current="true"`
-- **E** as quatro linhas têm `tabindex="0"`, que as põe na ordem do Tab
-
-#### Scenario: 4 clique na linha seleciona o jogo
-
-- **DADO** o primeiro lote na tela, sem jogo selecionado
-- **QUANDO** o usuário clica na linha do GRE × INT
-- **ENTÃO** só a linha do GRE × INT tem `aria-current="true"`
-
-#### Scenario: 4 clique na linha selecionada a mantém
-
-- **DADO** o GRE × INT selecionado
-- **QUANDO** o usuário clica de novo na linha dele
-- **ENTÃO** só a linha do GRE × INT tem `aria-current="true"`
-
-#### Scenario: 5 Enter na linha seleciona o jogo
-
-- **DADO** o FLA × PAL selecionado
-- **QUANDO** o usuário tecla Enter com o foco na linha do COR × SAO
-- **ENTÃO** só a linha do COR × SAO tem `aria-current="true"`
-
-#### Scenario: 5 Espaço na linha seleciona o jogo, sem rolar a página
-
-- **DADO** o COR × SAO selecionado
-- **QUANDO** o usuário tecla Espaço com o foco na linha do FLA × PAL
-- **ENTÃO** só a linha do FLA × PAL tem `aria-current="true"`
-- **E** o Espaço não chega à ação padrão do navegador, que rolaria a página
-
-#### Scenario: 9 voltar depois de sair esquece a seleção
-
-- **DADO** o FLA × PAL selecionado, fora da tela em seguida
-- **QUANDO** a página volta à rota com o painel
-- **ENTÃO** nenhuma linha tem `aria-current="true"`
-- **E** o painel de detalhe mostra "Nenhum jogo selecionado."
-
-### Requirement: Painel de detalhe
-
-O painel de detalhe, abaixo da tabela, deve mostrar o código do jogo
-selecionado e, como na linha dele, o placar, o tempo, os gols novos e o
-palpite, com os rótulos "Placar", "Tempo", "Gols novos" e "Palpite", e
-acompanhar cada lote, para o usuário seguir um jogo sem procurá-lo na
-tabela. Sem jogo selecionado, ele mostra só "Nenhum jogo selecionado.". A
-tabela e o painel de detalhe leem a mesma seleção, que as linhas da tabela
-e a barra alteram: uma seleção e duas vistas.
-
-#### Scenario: 3 o painel de detalhe começa sem jogo
-
-- **DADO** o painel fora da tela
-- **QUANDO** a página volta à rota com o painel
-- **ENTÃO** o painel de detalhe mostra "Nenhum jogo selecionado.", sem placar, tempo, gols novos nem palpite
-
-#### Scenario: 4 o painel de detalhe mostra o jogo selecionado
-
-- **DADO** o primeiro lote na tela
-- **QUANDO** o usuário clica na linha do GRE × INT
-- **ENTÃO** o painel de detalhe mostra "GRE × INT", com o placar "1 × 0", o tempo "41'", os gols novos "—" e o palpite "1 × 0"
-- **E** os valores levam os rótulos "Placar", "Tempo", "Gols novos" e "Palpite"
-
-#### Scenario: 5 o painel de detalhe acompanha o lote
-
-- **DADO** o GRE × INT selecionado, com o primeiro lote na tela
-- **QUANDO** chega o segundo lote
-- **ENTÃO** só a linha do GRE × INT tem `aria-current="true"`
-- **E** o painel de detalhe mostra "GRE × INT", com "1 × 1", "42'", "0 × +1" e "1 × 0"
-
-#### Scenario: 6 em pausa o painel de detalhe não muda
-
-- **DADO** o painel pausado com o segundo lote na tela e o FLA × PAL selecionado
-- **QUANDO** passam 7 s
-- **ENTÃO** o painel de detalhe mostra "FLA × PAL", com "1 × 0", "2'", "+1 × 0" e "1 × 0"
-
-#### Scenario: 7 o painel de detalhe mostra os gols da pausa
-
-- **DADO** o painel retomado 7 s depois de pausar, com o FLA × PAL selecionado
-- **QUANDO** passa 1 s, e o lote sai 8 s depois do segundo
-- **ENTÃO** só a linha do FLA × PAL tem `aria-current="true"`
-- **E** o painel de detalhe mostra "FLA × PAL", com "1 × 1", "10'", "0 × +1" e "1 × 0"
-
-### Requirement: Anterior e próximo
-
-O "Anterior" e o "Próximo", numa barra logo depois da tabela, devem
-selecionar o jogo da linha de cima e o da linha de baixo, para o usuário
-ver que eles percorrem as linhas, e mostrar uma seta fora do nome
-acessível. O "Anterior" fica desabilitado no primeiro jogo, o "Próximo",
-no último, e os dois, sem jogo selecionado, para o usuário ver que
-chegou à ponta da lista. O botão que fica desabilitado com o foco o passa ao
-outro, para quem usa o teclado não perder o lugar na página.
-
-#### Scenario: 3 sem jogo selecionado anterior e próximo ficam desabilitados
-
-- **DADO** o painel fora da tela
-- **QUANDO** a página volta à rota com o painel
-- **ENTÃO** o "Anterior" e o "Próximo" estão desabilitados
-
-#### Scenario: 3 anterior e próximo ficam na barra depois da tabela
-
-- **QUANDO** a interface abre
-- **ENTÃO** o elemento logo depois da tabela tem o "Anterior" e o "Próximo", nessa ordem
-- **E** os botões mostram "↑ Anterior" e "↓ Próximo", com a seta em `aria-hidden="true"`, e os nomes "Anterior" e "Próximo"
-
-#### Scenario: 5 próximo seleciona o jogo de baixo
-
-- **DADO** o GRE × INT selecionado, com o segundo lote na tela
-- **QUANDO** o usuário clica no "Próximo"
-- **ENTÃO** só a linha do CAM × CRU tem `aria-current="true"`
-- **E** o painel de detalhe mostra "CAM × CRU", com "2 × 0", "62'", "=" e "2 × 1"
-
-#### Scenario: 5 no último jogo o próximo fica desabilitado
-
-- **DADO** o CAM × CRU, o último jogo, selecionado
-- **QUANDO** o teste lê os botões da barra
-- **ENTÃO** o "Próximo" está desabilitado, e o "Anterior" não
-
-#### Scenario: 5 anterior seleciona o jogo de cima
-
-- **DADO** o CAM × CRU selecionado
-- **QUANDO** o usuário clica três vezes no "Anterior"
-- **ENTÃO** só a linha do FLA × PAL tem `aria-current="true"`
-
-#### Scenario: 5 no primeiro jogo o anterior fica desabilitado
-
-- **DADO** o FLA × PAL, o primeiro jogo, selecionado
-- **QUANDO** o teste lê os botões da barra
-- **ENTÃO** o "Anterior" está desabilitado, e o "Próximo" não
-
-#### Scenario: 5 o próximo que fica desabilitado passa o foco ao anterior
-
-- **DADO** o GRE × INT selecionado, com o foco no "Próximo"
-- **QUANDO** o usuário clica no "Próximo", e o CAM × CRU, o último jogo, fica selecionado
-- **ENTÃO** o foco está no "Anterior"
-
-#### Scenario: 5 o anterior que fica desabilitado passa o foco ao próximo
-
-- **DADO** o COR × SAO selecionado, com o foco no "Anterior"
-- **QUANDO** o usuário clica no "Anterior", e o FLA × PAL, o primeiro jogo, fica selecionado
-- **ENTÃO** o foco está no "Próximo"
 
 ### Requirement: Pausa
 
@@ -273,7 +103,6 @@ marcados durante a pausa.
 - **QUANDO** passa 1 s, e o lote sai 8 s depois do segundo
 - **ENTÃO** os placares são "1 × 1", "1 × 0", "1 × 1" e "2 × 1", nos tempos "10'", "30'", "50'" e "70'"
 - **E** os gols novos são "0 × +1", "=", "=" e "0 × +1", os gols marcados durante a pausa
-- **E** só a linha do CAM × CRU, com "2 × 1", igual ao palpite, está destacada
 
 #### Scenario: 10 retomar antes do primeiro lote volta a aguardar
 
@@ -334,8 +163,8 @@ Ao sair da tela, o painel deve sair da página sem deixar conexão, relógio
 nem inscrição aberta, para o usuário não gastar rede e bateria com um painel
 que não vê: `contarConexoes()`, `contarRelogios()` e `contarInscricoes()`,
 do domínio, dão 0. Ao
-voltar à tela, ele deve abrir como da primeira vez, sem pausa, valores nem
-seleção. A tela é a rota da página que a hospeda: "#/" é a página sem a
+voltar à tela, ele deve abrir como da primeira vez, sem pausa nem
+valores. A tela é a rota da página que a hospeda: "#/" é a página sem a
 interface, e qualquer outra rota, inclusive sem hash, a tem.
 
 #### Scenario: 2 sair fecha a conexão e para o relógio
@@ -363,7 +192,7 @@ interface, e qualquer outra rota, inclusive sem hash, a tem.
 
 ### Requirement: Filtro de jogos por time
 
-O campo Time deve pedir ao servidor os jogos cuja sigla contém a busca, sem distinguir caixa nem espaços nas pontas, 300 ms após a última edição, e o servidor responde em 500 ms. Uma nova edição e a saída cancelam a espera e o pedido em andamento, e a tabela anterior fica até a resposta. Campo vazio mostra todos. A seleção que sai é limpa, a navegação percorre só os resultados e os lotes continuam atualizando a lista. Sem resultado, mostra “Nenhum jogo encontrado.”.
+O campo Time deve pedir ao servidor os jogos cuja sigla contém a busca, sem distinguir caixa nem espaços nas pontas, 300 ms após a última edição, e o servidor responde em 500 ms. Uma nova edição e a saída cancelam a espera e o pedido em andamento, e a tabela anterior fica até a resposta. Campo vazio mostra todos. Os lotes continuam atualizando a lista. Sem resultado, mostra “Nenhum jogo encontrado.”.
 
 #### Scenario: sair cancela a busca pendente
 
@@ -389,11 +218,6 @@ O campo Time deve pedir ao servidor os jogos cuja sigla contém a busca, sem dis
 - **QUANDO** o usuário digita FLA e, 200 ms depois, GRE
 - **ENTÃO** só um pedido sai, 300 ms após a última edição, e a tabela anterior permanece até a resposta, 500 ms depois, quando mostra só GRE × INT
 
-#### Scenario: o filtro limpa a seleção de um jogo que saiu
-
-- **QUANDO** o usuário seleciona GRE × INT e busca FLA
-- **ENTÃO** o painel mostra “Nenhum jogo selecionado.” e os botões ficam desabilitados
-
 #### Scenario: a busca vazia restaura os jogos após uma busca sem resultado
 
 - **QUANDO** o usuário busca XYZ e depois apaga a busca
@@ -403,9 +227,3 @@ O campo Time deve pedir ao servidor os jogos cuja sigla contém a busca, sem dis
 
 - **QUANDO** o usuário digita " fla ", no minuto 0 do FLA × PAL, e chega o lote do minuto 2
 - **ENTÃO** a única linha é FLA × PAL e seu placar passa de 0 × 0 a 1 × 0
-
-#### Scenario: o anterior que fica desabilitado passa o foco ao próximo entre dois resultados
-
-- **DADO** a busca C, com COR × SAO e CAM × CRU na tabela, e o CAM × CRU selecionado, com o foco no "Anterior"
-- **QUANDO** o usuário clica no "Anterior", e o COR × SAO, o primeiro resultado, fica selecionado
-- **ENTÃO** o foco passa ao "Próximo", que estava desabilitado até a seleção mudar

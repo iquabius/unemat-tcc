@@ -7,10 +7,8 @@ fontes, como a Reserva de Passagem adapta o /Flight Booker/ (ADR 0002). É a
 interface da conexão presa à tela: o painel abre a conexão com o servidor
 ao entrar na página, para o usuário seguir os jogos sem pedir, e a fecha
 ao pausar, para o usuário ler a tabela parada, e ao sair dela, para o
-usuário não gastar rede e bateria com um painel que não vê. É também a
-interface do estado compartilhado: o jogo selecionado na tabela aparece
-num painel de detalhe, uma seleção e duas vistas, presa ao jogo e não à
-posição da linha. As pastas com =+filtro= acrescentam à primeira rodada
+usuário não gastar rede e bateria com um painel que não vê. As pastas
+com =+filtro= acrescentam à primeira rodada
 o filtro por time, a mudança comparada da rodada da refatoração (ADR
 0050).
 

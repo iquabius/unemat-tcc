@@ -68,13 +68,6 @@ export default function filtro(
       expect(await linhas().first().textContent()).toContain("GRE × INT");
       expect(await pedidos()).toBe(1);
     });
-    it("o filtro limpa a seleção de um jogo que saiu", async () => {
-      await tela.clicarNaLinha("GRE × INT");
-      await buscar("FLA");
-      await tela.avancar(ESPERA + LATENCIA);
-      expect(await tela.detalhe()).toEqual(["Nenhum jogo selecionado.", null]);
-      expect(await tela.desabilitados()).toEqual([true, true]);
-    });
     it("a busca vazia restaura os jogos após uma busca sem resultado", async () => {
       await buscar("XYZ");
       await tela.avancar(ESPERA + LATENCIA);
@@ -98,22 +91,6 @@ export default function filtro(
       expect(await linhas().count()).toBe(1);
       expect(await linhas().first().textContent()).toContain("FLA × PAL");
       expect(await placar()).toBe("1 × 0");
-    });
-    // Com dois resultados, o "Próximo" fica desabilitado no CAM × CRU e só
-    // se habilita quando a seleção passa ao COR × SAO: o foco tem de esperar
-    // a tela mostrar a seleção nova.
-    it("o anterior que fica desabilitado passa o foco ao próximo entre dois resultados", async () => {
-      await buscar("C");
-      await tela.avancar(ESPERA + LATENCIA);
-      expect(await linhas().count()).toBe(2);
-      await tela.clicarNaLinha("CAM × CRU");
-      await tela.focar(".anterior");
-      expect(await tela.desabilitados()).toEqual([false, true]);
-      await tela.anterior();
-      expect([await tela.selecionadas(), await tela.foco()]).toEqual([
-        ["COR × SAO"],
-        "proximo",
-      ]);
     });
   });
 }
