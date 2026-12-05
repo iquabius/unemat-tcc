@@ -24,32 +24,26 @@ index e8782c7..bd7a308 100644
    "devDependencies": {
      "@types/react": "^19.3.0",
 diff --git a/react-reducer/src/main.tsx b/react-rxjs/src/main.tsx
-index f2819fc..90b87b1 100644
+index 03ed6e3..c42be19 100644
 --- a/react-reducer/src/main.tsx
 +++ b/react-rxjs/src/main.tsx
-@@ -1,5 +1,12 @@
--import { useEffect, useReducer, useRef, type KeyboardEvent } from "react";
-+import {
-+  useEffect,
-+  useRef,
-+  useState,
-+  useSyncExternalStore,
-+  type KeyboardEvent,
-+} from "react";
+@@ -1,5 +1,6 @@
+-import { useEffect, useReducer } from "react";
++import { useEffect, useState, useSyncExternalStore } from "react";
  import { createRoot } from "react-dom/client";
 +import { BehaviorSubject, Subject, defer, scan } from "rxjs";
  import {
    JOGOS,
    MENSAGENS,
-@@ -12,6 +19,7 @@ import {
+@@ -11,6 +12,7 @@ import {
+   formatarPlacar,
    formatarTempo,
    golsNovos,
-   noPalpite,
 +  registrarInscricao,
-   vizinho,
    type Lote,
  } from "../../../dominio";
-@@ -64,8 +72,34 @@ function reducer(estado: Estado, acao: Acao): Estado {
+ import { hospedar } from "../../../../pagina";
+@@ -55,8 +57,34 @@ function reducer(estado: Estado, acao: Acao): Estado {
    }
  }
  
@@ -82,6 +76,6 @@ index f2819fc..90b87b1 100644
 +  const [loja] = useState(() => criarLoja(iniciar()));
 +  const estado = useSyncExternalStore(loja.inscrever, loja.ler);
 +  const despachar = loja.despachar;
-   const { pausado, lotes, chegada, agora, selecionado } = estado;
-   // Os botões que o tratador do outro chama, para passar o foco.
-   const anterior = useRef<HTMLButtonElement>(null);
+   const { pausado, lotes, chegada, agora } = estado;
+ 
+   // A limpeza fecha a conexão ao pausar e ao sair da tela.

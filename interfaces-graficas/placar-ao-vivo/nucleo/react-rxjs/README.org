@@ -126,3 +126,31 @@ pacote =rxjs= 7.8.2 para o =scan=, o =defer= e o =BehaviorSubject=.
 - O de =../react-reducer/README.org= e o do Login: a loja escrita no
   =src/main.tsx=, ao lado do /reducer/, e não num módulo à parte, como
   no protótipo.
+
+* Mudança: sem a seleção do jogo e sem o palpite (tcc-1g7s)
+
+  O Placar ao Vivo fica com a fonte, a pausa, a situação, o "Atualizado
+  há" e os gols novos (ADR 0002). A receita, os passos e as decisões
+  estão na seção de mesmo título de
+  [[file:../react/README.org][../react/README.org]]. Aqui saíram as
+  mesmas linhas que em =../react-reducer/=:
+
+  - da marcação, o =<th>Palpite</th>= e o
+    =<td>{formatarPlacar(jogo.palpite)}</td>=, o
+    =<div className="navegacao">= com os dois botões e o
+    =<section className="detalhe">=; do =<tr= das linhas, o
+    =className={noPalpite(jogo, placar) ? "alerta" : undefined}=, o
+    =tabIndex={0}=, o =aria-current=, o =onClick= e o =onKeyDown=;
+  - do estado, =selecionado: string | undefined;= e o
+    =selecionado: undefined,= do =iniciar=; das ações,
+    ={ tipo: "selecionar"; codigo: string }=, com o caso
+    =case "selecionar":= do /reducer/ que o =scan= aplica;
+  - as refs =anterior= e =proximo= e as funções =teclarNaLinha= e
+    =andar=;
+  - o derivado =jogoSelecionado= e =placarSelecionado=;
+  - do =import= do React, =useRef= e =type KeyboardEvent=, e do
+    domínio, =noPalpite= e =vizinho=.
+
+  A loja (=criarLoja=) não muda.
+
+  Conformidade desta pasta: 17 de 17, com =tsc= limpo.
