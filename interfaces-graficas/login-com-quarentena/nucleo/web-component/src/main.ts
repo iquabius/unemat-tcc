@@ -1,6 +1,4 @@
 import {
-  AVISO_DE_SAIDA,
-  CanalDaSessao,
   DURACAO_DA_SESSAO,
   MENSAGENS,
   autenticar,
@@ -15,21 +13,10 @@ import "../../../estilo.css";
 const modelo = /* HTML */ `
   <section class="painel">
     <label>Nome <input name="nome" autocomplete="username" /></label>
-    <div class="senha">
-      <label>
-        Senha
-        <input name="senha" type="password" autocomplete="current-password" />
-      </label>
-      <button
-        type="button"
-        class="exibir"
-        role="switch"
-        aria-checked="false"
-        aria-label="Exibir senha"
-      >
-        Exibir
-      </button>
-    </div>
+    <label>
+      Senha
+      <input name="senha" type="password" autocomplete="current-password" />
+    </label>
     <button type="button" class="entrar" disabled>Entrar</button>
     <p class="situacao" role="status"></p>
     <p class="relogio" hidden></p>
@@ -40,16 +27,13 @@ const modelo = /* HTML */ `
 class PainelDeLogin extends HTMLElement {
   private nome!: HTMLInputElement;
   private senha!: HTMLInputElement;
-  private exibir!: HTMLButtonElement;
   private entrar!: HTMLButtonElement;
   private situacao!: HTMLParagraphElement;
   private relogio!: HTMLParagraphElement;
   private sair!: HTMLButtonElement;
 
-  // Estado da coordenação: a tentativa em andamento, o relógio da sessão e
-  // o canal do aviso às outras abas.
+  // Estado da coordenação: a tentativa em andamento e o relógio da sessão.
   private controlador?: AbortController;
-  private canal?: CanalDaSessao;
   private pararRelogio?: () => void;
   private segundos = 0;
 
@@ -57,7 +41,6 @@ class PainelDeLogin extends HTMLElement {
     this.innerHTML = modelo;
     this.nome = this.querySelector('[name="nome"]')!;
     this.senha = this.querySelector('[name="senha"]')!;
-    this.exibir = this.querySelector(".exibir")!;
     this.entrar = this.querySelector(".entrar")!;
     this.situacao = this.querySelector(".situacao")!;
     this.relogio = this.querySelector(".relogio")!;
@@ -65,41 +48,22 @@ class PainelDeLogin extends HTMLElement {
 
     this.nome.addEventListener("input", () => this.habilitarEntrar());
     this.senha.addEventListener("input", () => this.habilitarEntrar());
-    this.exibir.addEventListener("click", () =>
-      this.mostrarSenha(this.senha.type === "password"),
-    );
     this.entrar.addEventListener("click", () => this.tentar());
-    this.sair.addEventListener("click", () => {
-      this.encerrarSessao();
-      this.canal!.postMessage(AVISO_DE_SAIDA);
-    });
+    this.sair.addEventListener("click", () => this.encerrarSessao());
     this.situacao.textContent = MENSAGENS.desconectado;
-
-    this.canal = new CanalDaSessao();
-    this.canal.addEventListener("message", (evento) => {
-      if (evento.data === AVISO_DE_SAIDA) this.encerrarPorOutraAba();
-    });
   }
 
-  // Sem isto, a tentativa, o relógio e o canal continuam fora da página.
+  // Sem isto, a tentativa e o relógio continuam fora da página.
   disconnectedCallback() {
     this.controlador?.abort();
     this.pararRelogio?.();
-    this.canal?.close();
   }
 
   private habilitarEntrar() {
     this.entrar.disabled = !podeEntrar(this.nome.value, this.senha.value);
   }
 
-  // A senha visível fica no type do campo e no aria-checked do Exibir.
-  private mostrarSenha(visivel: boolean) {
-    this.senha.type = visivel ? "text" : "password";
-    this.exibir.setAttribute("aria-checked", String(visivel));
-  }
-
   private tentar() {
-    this.mostrarSenha(false);
     this.controlador?.abort();
     this.pararSessao();
     const controlador = new AbortController();
@@ -138,14 +102,6 @@ class PainelDeLogin extends HTMLElement {
   private encerrarSessao() {
     this.pararSessao();
     this.situacao.textContent = MENSAGENS.desconectado;
-  }
-
-  // Só a sessão em andamento se encerra: sem ela, o Sair está escondido,
-  // e a tentativa e a falha ficam como estão.
-  private encerrarPorOutraAba() {
-    if (this.sair.hidden) return;
-    this.pararSessao();
-    this.situacao.textContent = MENSAGENS.encerradaNoutraAba;
   }
 }
 

@@ -153,3 +153,25 @@ mesmos números.
 
 - O mesmo do registro do Web Component sobre o nome lembrado: a falta
   da guarda de =tentar()=.
+
+* Mudança: sem a senha mostrada e sem o Sair noutra aba (tcc-1g7s)
+
+  Em 04/12/2026, as mesmas edições de =../web-component/=, cuja seção
+  de mesmo nome, em
+  [[file:../web-component/README.org][../web-component/README.org]],
+  tem a receita, os passos e as decisões. Saíram de =src/main.ts=:
+  - o =<div class="senha">= e o =<button>= com =class="exibir"= do
+    esqueleto, o campo =exibir=, o =querySelector(".exibir")=, o
+    =addEventListener("click", ...)= do Exibir, o método =mostrarSenha=
+    e a chamada =this.mostrarSenha(false);= do =tentar=;
+  - o =this.canal!.postMessage(AVISO_DE_SAIDA);= do Sair, que voltou a
+    =() => this.encerrarSessao()=, o =new CanalDaSessao()= e o
+    =addEventListener("message", ...)= do =connectedCallback=, o
+    =this.canal?.close();= do =disconnectedCallback=, o campo =canal= e
+    o método =encerrarPorOutraAba=;
+  - o =AVISO_DE_SAIDA= e o =CanalDaSessao= do =import=.
+  Os comentários da coordenação e do =disconnectedCallback= deixaram
+  de citar o canal. Antes da edição, "21 de 29, 8 falharam": os seis
+  cenários da receita e, da quarentena, "relógio libera o Entrar" e
+  "sair da tela para a quarentena", que também contam o
+  =contarAbertos()=. Conformidade desta pasta: 29 de 29.

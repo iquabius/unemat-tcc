@@ -10,13 +10,11 @@ index f81046c..aaaea81 100644
    "type": "module",
    "description": "Login com Quarentena em Web Component (DOM puro, classe e callbacks)",
 diff --git a/web-component/src/main.ts b/web-component+quarentena/src/main.ts
-index b1afc18..591f2cd 100644
+index 6a900f4..15f553d 100644
 --- a/web-component/src/main.ts
 +++ b/web-component+quarentena/src/main.ts
-@@ -1,12 +1,15 @@
+@@ -1,10 +1,13 @@
  import {
-   AVISO_DE_SAIDA,
-   CanalDaSessao,
 +  DURACAO_DA_QUARENTENA,
    DURACAO_DA_SESSAO,
 +  FALHAS_ATE_A_QUARENTENA,
@@ -30,17 +28,15 @@ index b1afc18..591f2cd 100644
    tempoDeSessao,
  } from "../../../dominio";
  import { hospedar } from "../../../../pagina";
-@@ -46,12 +49,16 @@ class PainelDeLogin extends HTMLElement {
+@@ -32,10 +35,15 @@ class PainelDeLogin extends HTMLElement {
    private relogio!: HTMLParagraphElement;
    private sair!: HTMLButtonElement;
  
--  // Estado da coordenação: a tentativa em andamento, o relógio da sessão e
--  // o canal do aviso às outras abas.
+-  // Estado da coordenação: a tentativa em andamento e o relógio da sessão.
 +  // Estado da coordenação: a tentativa em andamento, o relógio da sessão,
-+  // o canal do aviso às outras abas, as falhas seguidas e o relógio da
-+  // quarentena, com os segundos que faltam.
++  // as falhas seguidas e o relógio da quarentena, com os segundos que
++  // faltam.
    private controlador?: AbortController;
-   private canal?: CanalDaSessao;
    private pararRelogio?: () => void;
    private segundos = 0;
 +  private falhas = 0;
@@ -49,17 +45,16 @@ index b1afc18..591f2cd 100644
  
    connectedCallback() {
      this.innerHTML = modelo;
-@@ -81,15 +88,20 @@ class PainelDeLogin extends HTMLElement {
-     });
+@@ -53,14 +61,19 @@ class PainelDeLogin extends HTMLElement {
+     this.situacao.textContent = MENSAGENS.desconectado;
    }
  
--  // Sem isto, a tentativa, o relógio e o canal continuam fora da página.
-+  // Sem isto, a tentativa, os relógios e o canal continuam fora da página.
+-  // Sem isto, a tentativa e o relógio continuam fora da página.
++  // Sem isto, a tentativa e os relógios continuam fora da página.
    disconnectedCallback() {
      this.controlador?.abort();
      this.pararRelogio?.();
 +    this.pararQuarentena?.();
-     this.canal?.close();
    }
  
    private habilitarEntrar() {
@@ -71,8 +66,8 @@ index b1afc18..591f2cd 100644
 +    );
    }
  
-   // A senha visível fica no type do campo e no aria-checked do Exibir.
-@@ -107,8 +119,14 @@ class PainelDeLogin extends HTMLElement {
+   private tentar() {
+@@ -71,8 +84,14 @@ class PainelDeLogin extends HTMLElement {
      this.situacao.textContent = MENSAGENS.conectando;
      autenticar(this.nome.value, this.senha.value, controlador.signal).then(
        (valida) => {
@@ -89,7 +84,7 @@ index b1afc18..591f2cd 100644
        },
        ignorarCancelamento,
      );
-@@ -127,6 +145,23 @@ class PainelDeLogin extends HTMLElement {
+@@ -91,6 +110,23 @@ class PainelDeLogin extends HTMLElement {
      });
    }
  

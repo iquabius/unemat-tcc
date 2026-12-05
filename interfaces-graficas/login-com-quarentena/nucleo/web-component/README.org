@@ -306,3 +306,90 @@ contrato de responsabilidades, o =contrato.md= ao lado dela.
 
    - Nada: a limpeza no =disconnectedCallback= tem a fonte do MDN
      (acima).
+
+* Mudança: sem a senha mostrada e sem o Sair noutra aba (tcc-1g7s)
+
+** Receita, escrita antes da primeira tecnologia
+
+   A mesma em todas as pastas do Login, copiada igual no =README.org=
+   das pastas da primeira rodada; as outras levam a seção curta.
+
+   - Objetivo: o Login volta à especificação de Berry e Serrano (2020,
+     p. 534-535). Sai o botão Exibir, com o estado da senha visível e o
+     ocultar da senha no Entrar. Sai o =BroadcastChannel=: a abertura
+     com a tela, o aviso que o Sair envia, o tratador do aviso, a
+     situação "encerrada noutra aba" e o fechamento ao sair da tela. O
+     resto do comportamento fica igual.
+   - Cenários que conferem a mudança, pelo nome do =it=: "10 Sair", "11
+     expira aos 10 s", "5 tentativa nova cancela a anterior", "8 relógio
+     da sessão encerrada não volta", "13 sair na sessão fecha o relógio"
+     e "14 sair na tentativa cancela a requisição", que contam
+     =contarAbertos()= sem o canal; e os demais da base e, nas pastas
+     =+quarentena=, os da quarentena, que continuam passando.
+   - Passos, na ordem:
+     1. tirar da marcação o botão Exibir e, do estado, a senha visível,
+        com o tratador do Exibir e o ocultar da senha no Entrar;
+     2. tirar a abertura e o fechamento do canal e o aviso que o Sair
+        envia;
+     3. tirar o tratador do aviso, a situação "encerrada noutra aba" e,
+        onde houver /reducer/, as ações e os casos que só eles usavam;
+     4. tirar os =import= do domínio que ficaram sem uso, sem editar o
+        =dominio.ts= nem o =estilo.css=, que saem no commit da última coluna;
+     5. conferir com o build da pasta e o teste de conformidade dela.
+
+** O que se fez
+
+   Em 04/12/2026, nesta ordem, todas em =src/main.ts=. Cada edição faz
+   a mudança; nenhuma restaurou uma consistência que outra quebrou.
+
+   1. No esqueleto em HTML, o =<div class="senha">= e o =<button>= com
+      =class="exibir"= saíram, e o =<label>= da senha voltou a filho
+      direto do =<section class="painel">=; saíram o campo
+      =private exibir!: HTMLButtonElement;=, o
+      =this.exibir = this.querySelector(".exibir")!;=, o =addEventListener("click", ...)=
+      do Exibir, o método =mostrarSenha(visivel: boolean)=, com o
+      comentário dele, e a chamada =this.mostrarSenha(false);= no
+      começo do =tentar=.
+   2. O tratador do Sair voltou a =() => this.encerrarSessao()=, sem o
+      =this.canal!.postMessage(AVISO_DE_SAIDA);=; saíram o
+      =this.canal = new CanalDaSessao();= do =connectedCallback= e o
+      =this.canal?.close();= do =disconnectedCallback=.
+   3. Saíram o =addEventListener("message", ...)= do canal, o método
+      =encerrarPorOutraAba=, com o comentário dele, e o campo
+      =private canal?: CanalDaSessao;=; os comentários da coordenação e
+      do =disconnectedCallback= deixaram de citar o canal.
+   4. Saíram do =import= o =AVISO_DE_SAIDA= e o =CanalDaSessao=.
+   5. =npx prettier --write= (nada mudou), =npx tsc --noEmit -p .= sem
+      erro e o teste (abaixo).
+
+   O =src/main.ts= ficou igual ao de antes das duas mudanças, o do pai
+   do commit d415ef80c ("Mostra e oculta a senha no Login do Web
+   Component"): =git diff d415ef80c~1 -- src/main.ts= sai vazio.
+
+** Decisões e APIs
+
+   - Desvio da receita: o passo 1 pede tirar o botão Exibir, e saiu
+     também o =<div class="senha">= que o punha ao lado do campo. O
+     =div= entrou com o Exibir (passo 1 da receita da mudança "o botão
+     Exibir", acima), e, sem ele, o rótulo da senha volta à forma do
+     rótulo do nome. A regra =.senha= do =estilo.css= fica sem uso nesta
+     pasta e sai no commit da última coluna.
+   - Nenhuma API nova, nem fonte nova: o código que fica é o de antes
+     das duas mudanças, com as fontes das seções acima.
+
+** O que o teste pegou
+
+   - Antes da edição, com a especificação e os cenários já sem as duas
+     exigências, os seis cenários da receita falharam ("18 de 24, 6
+     falharam"): o canal aberto entrava no =contarAbertos()=.
+   - Depois da edição, =npm run conformidade -- --por-pasta
+     login-com-quarentena/web-component=: 24 de 24.
+   - Defeito de propósito: um =new CanalDaSessao();= no fim do
+     =connectedCallback=, sem fechar; os mesmos seis cenários falharam
+     ("18 de 24, 6 falharam").
+   - Capturas: não conferidas nesta pasta; a sessão que coordena a
+     mudança as gera.
+
+** Para o autor confirmar
+
+   - A saída do =<div class="senha">= junto do Exibir (acima).
