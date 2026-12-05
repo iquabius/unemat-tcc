@@ -17,21 +17,21 @@ Resumo", quando a mensagem do autor fala do assunto; quando é o agente
 que traz o assunto, ele os lê aqui, pelo mesmo critério (decisão do
 autor em 04/11/2026).
 
-**Resumo (02/12/2026):**
-- PDF sem anexo: ≈ 286 páginas
-- Análise: ≈ 193
+**Resumo (05/12/2026):**
+- PDF sem anexo: ≈ 271 páginas
+- Análise: ≈ 178
 - Anexo de código: ≈ 15
-- PDF com anexo: ≈ 301
+- PDF com anexo: ≈ 286
 
 **Resumo curto:**
-- ≈ PDF s/anexo 286 | análise 193 | anexo 15 | PDF c/anexo 301
+- ≈ PDF s/anexo 271 | análise 178 | anexo 15 | PDF c/anexo 286
 
 **Resumo, detalhes:**
 - Análise: o código e as mudanças do núcleo no corpo
 - Anexo de código: só o domínio; o código do núcleo vai ao corpo, junto
   da análise (ADR 0017)
-- Delineamento: o núcleo, nove células; a 1.ª rodada nas cinco
-  interfaces, em quatro tecnologias; a 2.ª com seis passos e oito
+- Delineamento: o núcleo, oito células; a 1.ª rodada nas cinco
+  interfaces, em quatro tecnologias; a 2.ª com cinco passos e sete
   leituras no Login e no Placar ao Vivo, e a mudança comparada sobre o
   código da 1.ª e em cada coluna nova (ADR 0029)
 - Em aberto: os passos da 2.ª rodada lado a lado, sem número até a
@@ -145,6 +145,19 @@ rodada do código que cresce, que até 01/12/2026 contavam ≈ 45 linhas
 cada, sem fonte, foram medidas em 02/12/2026 (seção "A conta de
 02/12/2026: o PDF de 89 páginas e a segunda rodada medida"). Quem refizer
 a conta troca os blocos e a data.
+
+## A conta de 05/12/2026: sem o Web Component com Effect
+
+Conclusão: sem a coluna do Web Component com Effect, que saiu em
+05/12/2026 como o primeiro item da ordem de corte (ADR 0029), a
+análise fica em ≈ 178 páginas, o PDF sem anexo em ≈ 271 e o com anexo
+em ≈ 286, os números da seção abaixo menos as ≈ 15 páginas que ela dá
+ao item.
+O anexo fica em ≈ 15: a coluna não tinha domínio próprio.
+
+A ordem de corte do ADR 0029 fica com um item, o Solid na primeira
+rodada, ≈ −16, mais as duas saídas da mudança comparada feitas sobre o
+código dele, ≈ 6 (seção abaixo).
 
 ## A conta de 02/12/2026, depois do corte: duas rodadas
 
@@ -878,3 +891,8 @@ decisões em aberto, da mesma tabela.
   linha "Fora da conta" e o "Em aberto" do corte, e a rodada da
   refatoração passou a se chamar segunda. As seções anteriores ficam
   com a conta e a numeração da data delas.
+- 05/12/2026: o autor tirou o Web Component com Effect (ADR 0029), e
+  os blocos passaram à conta sem ele, com o ≈ −15 da conta de
+  02/12/2026; o delineamento do "Resumo, detalhes" passou a oito
+  células, cinco passos e sete leituras. As seções anteriores ficam com
+  a conta da data delas.
