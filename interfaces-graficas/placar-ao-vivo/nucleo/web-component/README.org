@@ -395,8 +395,9 @@ regra e não tem registro.
   "Anterior" e do "Próximo", o painel de detalhe e a coluna e o
   destaque do palpite (ADR 0002), que a especificação e o contrato
   tiraram no commit "Tira do Placar a seleção do jogo e o palpite". A
-  seção completa desta mudança fica aqui; a =web-component+filtro= e a
-  =web-component-effect= apontam para ela.
+  seção completa desta mudança fica aqui; a =web-component+filtro=
+  aponta para ela, como apontava a =web-component-effect=, que saiu em
+  2026-12-05.
 
 ** Receita, escrita antes da primeira tecnologia
 
