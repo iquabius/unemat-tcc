@@ -475,15 +475,16 @@ viscosidade e as DCs da modificação, também:
 
 A citação do código da pasta é literal, para se achar por busca no
 código: a declaração ou a chamada como está escrita
-(`andar(passo: -1 | 1)`, `this.selecionar(codigo)`,
-`@state() private selecionado?: string;`), com reticências no trecho
-cortado (`addEventListener("click", ...)`), e, onde a frase só nomeia
-a função, a variável ou o componente, o identificador sem parênteses
-nem atributos (`andar`, `teclarNaLinha`). Vale também na receita, onde
+(`private tentar()`, `this.controlador?.abort();`,
+`@state() private situacao: Situacao = "desconectado";`), com
+reticências no trecho cortado (`addEventListener("click", ...)`), e,
+onde a frase só nomeia a função, a variável ou o componente, o
+identificador sem parênteses nem atributos (`tentar`, `encerrarSessao`).
+Vale também na receita, onde
 a forma da citação não muda o plano. O código de antes da mudança e o
 defeito introduzido de propósito se citam como estavam, ou se
 descrevem; a rota recusada, na forma que teria no código da pasta
-(`onClick={[andar, -1]}`); a API de uma biblioteca e a forma que uma
+(`onClick={[tentar, nome]}`); a API de uma biblioteca e a forma que uma
 fonte valida, como a documentação as escreve (`HTMLElement.focus()`,
 `<Show>`); o comando do shell, como se digita, com um marcador no
 lugar do que varia (`npm run conformidade --
@@ -518,8 +519,7 @@ e as pastas da coluna `web-component-effect` os registram de novo no
   função que só daria nome a um `!`, a um `===` ou a um `.some(Boolean)`
   não entra. A escolha entre os valores pelo estado
   (`MENSAGENS[situacao]`), a conversão do resultado para a tela (o
-  `!podeEntrar(...)` do `disabled`, `vizinho(...) === undefined`, a
-  classe do alerta) e a junção de resultados já calculados se escrevem
+  `!podeEntrar(...)` do `disabled`) e a junção de resultados já calculados se escrevem
   no componente, e o rótulo fixo de um controle fica na marcação. O
   `contrato.md` do Login, do Placar ao Vivo e da Reserva de Passagem
   diz, no Derivado, de que regra sai cada derivado.
@@ -613,19 +613,17 @@ e as pastas da coluna `web-component-effect` os registram de novo no
   modos, conforme o que o esqueleto escreve (decisões do autor de
   17/11/2026):
   - o que o esqueleto já escreve, como o rótulo de um controle que
-    muda com o estado, que por isso vem do domínio (os rótulos fixos
-    ao lado, "Anterior" e "Próximo", ficam na marcação), ou o `value`
-    de uma opção, entra por `${...}`:
+    muda com o estado, que por isso vem do domínio (o rótulo fixo,
+    como o "Sair" do Login, fica na marcação), ou o `value` de uma
+    opção, entra por `${...}`:
     `<button type="button" class="pausa">${ROTULOS.pausar}</button>`,
     no Placar, e `<option value="${TIPOS_DE_VIAGEM.ida}">...`, na
     Reserva;
   - o que fica vazio no esqueleto, como a mensagem da região de
-    status ou a do painel de detalhe sem jogo, entra pelo
-    `textContent` que o `connectedCallback` escreve ou chama, como as
-    que os tratadores escrevem depois:
-    `this.situacao.textContent = MENSAGENS.aguardando;`, no Placar,
-    `MENSAGENS.desconectado`, no Login, e o `MENSAGENS.semJogo` que o
-    `mostrarDetalhe` escreve, no Placar.
+    status, entra pelo `textContent` que o `connectedCallback` escreve
+    ou chama, como as que os tratadores escrevem depois:
+    `this.situacao.textContent = MENSAGENS.aguardando;`, no Placar, e
+    `MENSAGENS.desconectado`, no Login.
 
   As partes repetidas seguem a regra do começo deste item.
 - No Lit (`<interface>/nucleo/lit/`), a implementação é a do Web
@@ -716,7 +714,8 @@ e as pastas da coluna `web-component-effect` os registram de novo no
   na leitura depois da microtarefa ou do `flush()`, e o tratador que
   lê o valor que acabou de escrever o passa por variável; o que precisa
   da tela já com a escrita, como o `focus()` num botão que ela
-  habilita, chama o `flush()` antes
+  habilita (o Próximo do Placar com filtro, até 04/12/2026), chama o
+  `flush()` antes
   (`docs/achados-das-implementacoes.md`, entrada de 03/12/2026).
 
 ## Rodada da refatoração e entorno do núcleo: uma pasta por versão
@@ -812,10 +811,12 @@ o registro no `README.org` das pastas
   vista, o estado com os derivados, guardada no `BehaviorSubject`, e o
   `scan` recomeça dela;
 - no Placar ao Vivo com Effect, a seleção da linha e o Anterior e o
-  Próximo vão a *fibers* filhos, como os controles do Login, e o teclado
+  Próximo iam a *fibers* filhos, como os controles do Login, e o teclado
   da linha, a um `Stream.callback` escrito à mão, que chama o
   `preventDefault()` no ouvinte, porque o `Stream.fromEventListener`
-  entrega o evento ao *fiber* depois do despacho;
+  entrega o evento ao *fiber* depois do despacho; a seleção e a barra
+  saíram do Placar em 04/12/2026 (ADR 0002), e a forma fica para o
+  controle que voltar a pedi-la;
 - a ponte do Solid ao RxJS, no `solid-js` 2, é o *store* derivado da
   fonte, `createStore<Estado>(() => from(loja.estado$), INICIAL, {`,
   com `shallow: true,`, que notifica só a chave que mudou, e não o
@@ -927,7 +928,7 @@ e todas passam.
 Com `--por-pasta`, em qualquer posição entre os filtros (`npm run
 conformidade -- --por-pasta placar-ao-vivo`), o comando imprime no fim
 uma linha por pasta escolhida, com os cenários aprovados e os da
-especificação dela, como `placar-ao-vivo/react+filtro: 45 de 45`, e,
+especificação dela, como `placar-ao-vivo/react+filtro: 23 de 23`, e,
 com problema, em quantos cenários apareceu cada motivo, como `37 de 38,
 1 falhou`, numa ordem fixa. A linha conta cenários, e não execuções: o
 cenário que roda duas vezes não conta como aprovado, e a falha de uma
@@ -944,7 +945,7 @@ pasta cuja interface não tem teste ou `spec.md` diz isso na linha
 dela. A contagem sai da mesma execução do Vitest e da mesma
 conferência, sem rodar o teste uma vez por pasta. É a contagem que o
 `README.org` de uma pasta registra, como os das pastas do filtro do
-Placar ao Vivo ("Conformidade desta pasta: 45 de 45") e os da Reserva de Passagem
+Placar ao Vivo ("Conformidade desta pasta: 23 de 23") e os da Reserva de Passagem
 ("22 de 22"), e que a mensagem do commit da pasta cita.
 
 O `bin/testes-da-revisao.py` o roda nas interfaces que o ramo muda.
