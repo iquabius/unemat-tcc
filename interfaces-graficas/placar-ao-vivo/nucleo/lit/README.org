@@ -371,3 +371,95 @@ registro dela está em =../web-component/README.org=.
 
    Nenhuma fonte da forma idiomática: a troca é de termo, num
    comentário, sem API da tecnologia.
+
+* Mudança: sem a seleção do jogo e sem o palpite (tcc-1g7s)
+
+  Em 2026-12-04, o Placar ao Vivo perdeu a seleção do jogo, a barra do
+  "Anterior" e do "Próximo", o painel de detalhe e a coluna e o
+  destaque do palpite (ADR 0002), que a especificação e o contrato
+  tiraram no commit "Tira do Placar a seleção do jogo e o palpite".
+
+** Receita, escrita antes da primeira tecnologia
+
+*** Objetivo
+
+    O Placar ao Vivo fica com a fonte, a pausa, a situação, o
+    "Atualizado há" e os gols novos. Saem a seleção do jogo (o clique, o
+    Enter e o Espaço na linha, o =tabindex= e o =aria-current= das
+    linhas), a barra com o "Anterior" e o "Próximo" e a passagem do foco
+    entre eles, o painel de detalhe e a coluna e o destaque do palpite.
+    Com filtro, a resposta do filtro deixa de limpar a seleção e de
+    mudar a barra. O resto do comportamento fica igual.
+
+*** Cenários que a conferem
+
+    Pelo nome do =it=: "3 voltar começa aguardando", que não confere
+    mais o palpite nas linhas, e "7 gols novos contam desde o último
+    lote mostrado", sem o destaque; e os demais da base e, nas pastas
+    =+filtro=, os do filtro, que continuam passando.
+
+*** Passos, na ordem
+
+    1. tirar da marcação a barra, o painel de detalhe e a coluna do
+       palpite, e das linhas o =tabindex=, o =aria-current=, a classe do
+       destaque e os ouvintes do clique e do teclado;
+    2. tirar do estado o código selecionado, com os tratadores da
+       seleção, do teclado e da barra e a passagem do foco;
+    3. tirar o derivado do painel, da barra e do destaque e, onde houver
+       /reducer/, as ações e os casos que só eles usavam; com filtro, o
+       que a resposta fazia com a seleção;
+    4. tirar os =import= do domínio que ficaram sem uso, sem editar o
+       =dominio.ts= nem o =estilo.css=, que saem no commit da última coluna;
+    5. conferir com o build da pasta e o teste de conformidade dela.
+
+** O que se fez
+
+   1. Marcação: no =render()=, saíram o =<th>Palpite</th>=, o
+      =<td>${formatarPlacar(jogo.palpite)}</td>=, o
+      =<div class="navegacao">= com os dois botões (o
+      =?disabled=${vizinho(this.selecionado, -1) === undefined}= e o
+      =@click=${() => this.andar(-1)}= e =@click=${() => this.andar(1)}=) e o
+      =<section class="detalhe">=, com o =<p class="detalhe-jogo">= e o
+      =<dl>= que a condição =jogoSelecionado ? html`...` : nothing=
+      montava. O =<tr>= perdeu os atributos
+      =class=${noPalpite(jogo, placar) ? "alerta" : nothing}=,
+      =tabindex="0"=, =aria-current=${...}=,
+      =@click=${() => (this.selecionado = jogo.codigo)}= e
+      =@keydown=${...}=, e ficou =<tr>=.
+   2. Estado: saíram =@state() private selecionado?: string;=, os dois
+      =@query(".anterior")= e =@query(".proximo")=, com o comentário
+      deles, e os métodos =teclarNaLinha= e =andar=, com os comentários
+      do teclado e da passagem do foco. O comentário do estado da tela
+      deixou de citar o código do jogo selecionado.
+   3. Derivado: saíram do =render()= o =jogoSelecionado= e o
+      =placarSelecionado=.
+   4. =import=: do domínio, =noPalpite= e =vizinho=; do =lit=, o
+      =nothing=, que só os atributos e o painel usavam; de
+      =lit/decorators.js=, o =query=.
+   5. Conferência: =npx tsc --noEmit -p= da pasta limpo, Prettier sem
+      mudança, =npm run lint= e =npm run conferir-termos= limpos, e
+      =npm run conformidade -- --por-pasta placar-ao-vivo/lit= com 17 de
+      17.
+
+** Decisões e APIs
+
+   Nenhuma API nova. O =nothing= e o =@query= saíram porque a mudança
+   tirou o último uso deles; o =html= e o =@state()= ficam.
+
+** Fontes
+
+   Nenhuma fonte da forma idiomática: a mudança só tira código, sem
+   forma nova.
+
+** O que o teste pegou
+
+   Antes desta mudança, os cenários que leem as linhas inteiras
+   falhavam nesta pasta pela coluna a mais (commit "Tira do Placar a
+   seleção do jogo e o palpite"). Depois das edições, 17 de 17 na
+   primeira execução.
+
+** Para o autor confirmar
+
+   - O mesmo do Web Component: o =cursor: pointer= de
+     =.painel tbody tr= fica no =estilo.css= até o commit da última
+     coluna (=../web-component/README.org=, mesma seção).
