@@ -1,8 +1,6 @@
 import { useEffect, useReducer, useRef } from "react";
 import { createRoot } from "react-dom/client";
 import {
-  AVISO_DE_SAIDA,
-  CanalDaSessao,
   DURACAO_DA_QUARENTENA,
   DURACAO_DA_SESSAO,
   FALHAS_ATE_A_QUARENTENA,
@@ -22,7 +20,6 @@ type Situacao = keyof typeof MENSAGENS | "quarentena";
 type Estado = {
   nome: string;
   senha: string;
-  senhaVisivel: boolean;
   situacao: Situacao;
   segundos: number;
   falhas: number;
@@ -32,18 +29,15 @@ type Estado = {
 type Acao =
   | { tipo: "nome"; valor: string }
   | { tipo: "senha"; valor: string }
-  | { tipo: "exibir" }
   | { tipo: "tentar" }
   | { tipo: "resposta"; valida: boolean }
   | { tipo: "tique" }
   | { tipo: "tiqueDaQuarentena" }
-  | { tipo: "sair" }
-  | { tipo: "avisoDeSaida" };
+  | { tipo: "sair" };
 
 const INICIAL: Estado = {
   nome: "",
   senha: "",
-  senhaVisivel: false,
   situacao: "desconectado",
   segundos: 0,
   falhas: 0,
@@ -56,14 +50,11 @@ function reducer(estado: Estado, acao: Acao): Estado {
       return { ...estado, nome: acao.valor };
     case "senha":
       return { ...estado, senha: acao.valor };
-    case "exibir":
-      return { ...estado, senhaVisivel: !estado.senhaVisivel };
     case "tentar":
       // Zera aqui, e não no efeito, que roda depois da pintura: a sessão
       // nova mostraria por um quadro o tempo da anterior.
       return {
         ...estado,
-        senhaVisivel: false,
         situacao: "conectando",
         segundos: 0,
       };
@@ -91,18 +82,12 @@ function reducer(estado: Estado, acao: Acao): Estado {
         : { ...estado, falhas: 0, situacao: "desconectado" };
     case "sair":
       return { ...estado, situacao: "desconectado" };
-    case "avisoDeSaida":
-      // O aviso encerra só a sessão em andamento: a tentativa e a falha
-      // ficam como estão.
-      return estado.situacao === "conectado"
-        ? { ...estado, situacao: "encerradaNoutraAba" }
-        : estado;
   }
 }
 
 function PainelDeLogin() {
   const [estado, despachar] = useReducer(reducer, INICIAL);
-  const { nome, senha, senhaVisivel, situacao, segundos, restantes } = estado;
+  const { nome, senha, situacao, segundos, restantes } = estado;
   const controlador = useRef<AbortController | null>(null);
 
   // O relógio vive enquanto a situação for "conectado": qualquer outra
@@ -122,17 +107,6 @@ function PainelDeLogin() {
 
   // Sem isto, a tentativa continua fora da página.
   useEffect(() => () => controlador.current?.abort(), []);
-
-  // O canal do aviso às outras abas vive com a tela.
-  const canal = useRef<CanalDaSessao | null>(null);
-  useEffect(() => {
-    const aberto = new CanalDaSessao();
-    canal.current = aberto;
-    aberto.addEventListener("message", (evento) => {
-      if (evento.data === AVISO_DE_SAIDA) despachar({ tipo: "avisoDeSaida" });
-    });
-    return () => aberto.close();
-  }, []);
 
   function tentar() {
     controlador.current?.abort();
@@ -156,30 +130,16 @@ function PainelDeLogin() {
           onChange={(e) => despachar({ tipo: "nome", valor: e.target.value })}
         />
       </label>
-      <div className="senha">
-        <label>
-          Senha{" "}
-          <input
-            name="senha"
-            type={senhaVisivel ? "text" : "password"}
-            autoComplete="current-password"
-            value={senha}
-            onChange={(e) =>
-              despachar({ tipo: "senha", valor: e.target.value })
-            }
-          />
-        </label>
-        <button
-          type="button"
-          className="exibir"
-          role="switch"
-          aria-checked={senhaVisivel}
-          aria-label="Exibir senha"
-          onClick={() => despachar({ tipo: "exibir" })}
-        >
-          Exibir
-        </button>
-      </div>
+      <label>
+        Senha{" "}
+        <input
+          name="senha"
+          type="password"
+          autoComplete="current-password"
+          value={senha}
+          onChange={(e) => despachar({ tipo: "senha", valor: e.target.value })}
+        />
+      </label>
       <button
         type="button"
         className="entrar"
@@ -201,10 +161,7 @@ function PainelDeLogin() {
           <button
             type="button"
             className="sair"
-            onClick={() => {
-              despachar({ tipo: "sair" });
-              canal.current!.postMessage(AVISO_DE_SAIDA);
-            }}
+            onClick={() => despachar({ tipo: "sair" })}
           >
             Sair
           </button>
