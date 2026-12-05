@@ -1,2 +1,3 @@
 react..react-reducer
 react-reducer..react-rxjs
+react-rxjs..react-rxjs-derivados
