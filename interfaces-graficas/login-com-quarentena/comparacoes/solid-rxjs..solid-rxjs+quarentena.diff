@@ -10,13 +10,13 @@ index 44f68ce..0084633 100644
    "type": "module",
    "description": "Login com Quarentena em Solid com RxJS (orquestração por acumulação, propagação granular)",
 diff --git a/solid-rxjs/src/main.tsx b/solid-rxjs+quarentena/src/main.tsx
-index 560f2f1..b4e800d 100644
+index f82471e..cde3983 100644
 --- a/solid-rxjs/src/main.tsx
 +++ b/solid-rxjs+quarentena/src/main.tsx
-@@ -4,19 +4,22 @@ import { BehaviorSubject, Observable, Subject, defer, scan } from "rxjs";
+@@ -2,25 +2,30 @@ import { createEffect, createStore, from, onSettled, Show } from "solid-js";
+ import { render } from "@solidjs/web";
+ import { BehaviorSubject, Observable, Subject, defer, scan } from "rxjs";
  import {
-   AVISO_DE_SAIDA,
-   CanalDaSessao,
 +  DURACAO_DA_QUARENTENA,
    DURACAO_DA_SESSAO,
 +  FALHAS_ATE_A_QUARENTENA,
@@ -38,8 +38,7 @@ index 560f2f1..b4e800d 100644
  
  type Estado = {
    nome: string;
-@@ -24,6 +27,8 @@ type Estado = {
-   senhaVisivel: boolean;
+   senha: string;
    situacao: Situacao;
    segundos: number;
 +  falhas: number;
@@ -47,16 +46,16 @@ index 560f2f1..b4e800d 100644
  };
  
  type Acao =
-@@ -33,6 +38,7 @@ type Acao =
+@@ -29,6 +34,7 @@ type Acao =
    | { tipo: "tentar" }
    | { tipo: "resposta"; valida: boolean }
    | { tipo: "tique" }
 +  | { tipo: "tiqueDaQuarentena" }
-   | { tipo: "sair" }
-   | { tipo: "avisoDeSaida" };
+   | { tipo: "sair" };
  
-@@ -42,6 +48,8 @@ const INICIAL: Estado = {
-   senhaVisivel: false,
+ const INICIAL: Estado = {
+@@ -36,6 +42,8 @@ const INICIAL: Estado = {
+   senha: "",
    situacao: "desconectado",
    segundos: 0,
 +  falhas: 0,
@@ -64,7 +63,7 @@ index 560f2f1..b4e800d 100644
  };
  
  function reducer(estado: Estado, acao: Acao): Estado {
-@@ -61,14 +69,28 @@ function reducer(estado: Estado, acao: Acao): Estado {
+@@ -52,14 +60,28 @@ function reducer(estado: Estado, acao: Acao): Estado {
          situacao: "conectando",
          segundos: 0,
        };
@@ -94,8 +93,8 @@ index 560f2f1..b4e800d 100644
 +        : { ...estado, falhas: 0, situacao: "desconectado" };
      case "sair":
        return { ...estado, situacao: "desconectado" };
-     case "avisoDeSaida":
-@@ -124,6 +146,16 @@ function PainelDeLogin() {
+   }
+@@ -109,6 +131,16 @@ function PainelDeLogin() {
      },
    );
  
@@ -112,7 +111,7 @@ index 560f2f1..b4e800d 100644
    // Sem isto, a tentativa continua fora da página.
    onSettled(() => () => controlador?.abort());
  
-@@ -189,13 +221,21 @@ function PainelDeLogin() {
+@@ -151,13 +183,21 @@ function PainelDeLogin() {
        <button
          type="button"
          class="entrar"

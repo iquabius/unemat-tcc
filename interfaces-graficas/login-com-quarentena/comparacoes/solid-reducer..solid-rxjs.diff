@@ -22,7 +22,7 @@ index f51a922..44f68ce 100644
    },
    "devDependencies": {
 diff --git a/solid-reducer/src/main.tsx b/solid-rxjs/src/main.tsx
-index 2545cad..560f2f1 100644
+index 1f4020f..f82471e 100644
 --- a/solid-reducer/src/main.tsx
 +++ b/solid-rxjs/src/main.tsx
 @@ -1,5 +1,6 @@
@@ -31,9 +31,9 @@ index 2545cad..560f2f1 100644
  import { render } from "@solidjs/web";
 +import { BehaviorSubject, Observable, Subject, defer, scan } from "rxjs";
  import {
-   AVISO_DE_SAIDA,
-   CanalDaSessao,
-@@ -9,6 +10,7 @@ import {
+   DURACAO_DA_SESSAO,
+   MENSAGENS,
+@@ -7,6 +8,7 @@ import {
    ignorarCancelamento,
    iniciarRelogio,
    podeEntrar,
@@ -41,7 +41,7 @@ index 2545cad..560f2f1 100644
    tempoDeSessao,
  } from "../../../dominio";
  import { hospedar } from "../../../../pagina";
-@@ -78,14 +80,37 @@ function reducer(estado: Estado, acao: Acao): Estado {
+@@ -63,14 +65,37 @@ function reducer(estado: Estado, acao: Acao): Estado {
    }
  }
  

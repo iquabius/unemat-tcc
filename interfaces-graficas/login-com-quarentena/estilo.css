@@ -30,14 +30,6 @@ body {
   font-size: 1rem;
 }
 
-/* O campo da senha e o Exibir, lado a lado. */
-.senha {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  align-items: end;
-  gap: 0.5rem;
-}
-
 .login button {
   padding: 0.4rem;
   font-size: 1rem;
