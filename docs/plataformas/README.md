@@ -4,12 +4,13 @@ Referência. O índice das notas de `docs/plataformas/`: a web, em que a
 análise fica, com as tecnologias do núcleo por modelo de programação, e o Android e o *desktop*, fora da análise desde
 17/10/2026, como referência para os trabalhos futuros da conclusão.
 
-**Conclusão (10/11/2026, revista em 02/12/2026).** A análise fica só na
-web, em TypeScript (ADR 0001). O núcleo é o Web Component, o Lit, o
-React e o Solid, com os passos da segunda rodada, a da refatoração, ao
-Web Component com Effect, ao React com
+**Conclusão (10/11/2026, revista em 02/12/2026 e em 05/12/2026).** A
+análise fica só na web, em TypeScript (ADR 0001). O núcleo é o Web
+Component, o Lit, o React e o Solid, com os passos da segunda rodada, a
+da refatoração, ao React com
 `useReducer`, ao React com RxJS, ao React com derivados no RxJS, ao Solid
 com mensagem e ao Solid com RxJS (ADRs 0013 e 0029), sem entorno; o
+passo ao Web Component com Effect saiu em 05/12/2026 (ADR 0029); o
 Web Component com *signals* saiu em 31/10/2026, e o código dele fica no
 repositório. O Cycle.js, o entorno até 10/11/2026 (ADR 0042), o Angular
 com *signals*, que saiu pelo ADR 0013, e o Android e o *desktop*, pelo ADR
@@ -26,7 +27,6 @@ a forma escrita de um modelo de programação numa tecnologia.
 
 | Célula (orquestração × propagação) | Núcleo |
 |---|---|
-| sequencial × manual | Web Component com Effect |
 | atribuição × manual | Web Component |
 | atribuição × re-renderização | Lit, React |
 | atribuição × granular | Solid |

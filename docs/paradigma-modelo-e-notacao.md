@@ -77,7 +77,7 @@ comparada**, que vira coluna na tabela-síntese e de que fala a
 conclusão, e **onde se observa a evidência**, que nas DCs é sempre a
 notação. No TCC, a unidade é o modelo de programação, a célula da
 propagação e da orquestração (ADR 0021): a grade tem 16 células, e a
-análise lê nove no núcleo. A evidência está
+análise lê oito no núcleo, nove até 05/12/2026. A evidência está
 na notação de cada tecnologia, todas na web. Daí a pergunta (ADR 0014): pelas DCs,
 "como difere a usabilidade da notação do código de interfaces gráficas
 entre modelos de programação que vão do imperativo ao declarativo na
@@ -131,8 +131,9 @@ orquestrações) lê se a diferença num eixo depende do modo no outro; as
 escadas do React e do Solid descem a orquestração, de atribuição a
 mensagem e a acumulação; a linha da acumulação chega aos combinadores
 (o React com
-derivados no RxJS); e o Web Component com Effect fica na ponta da fileira
-sequencial, a um passo do Web Component. O Cycle.js, que seria o
+derivados no RxJS); e a fileira sequencial, em que o Web Component com
+Effect ficava a um passo do Web Component, está sem código desde
+05/12/2026 (ADR 0029). O Cycle.js, que seria o
 entorno do núcleo, foi aos trabalhos futuros em 10/11/2026 (ADR 0042).
 Até 18/10/2026,
 os pares eram quatro, Web Component × Lit, React × Solid, React × Lit e
@@ -146,7 +147,7 @@ cada.
 | atribuição × manual | Web Component (núcleo) | o *callback* registrado atribui o estado, e o programador escreve a atualização da tela passo a passo | HTML num texto, atribuído ao `innerHTML` uma vez, e `createElement` nas partes repetidas |
 | atribuição × re-renderização | Lit e React (núcleo) | o *callback* chama o *setter*; o componente inteiro é a expressão do estado, que o ambiente de execução reexecuta a cada alteração (no Lit, o `render()`), e o derivado é uma constante no corpo | JSX, no React; *template* `html`, no Lit |
 | atribuição × granular | Solid (núcleo) | o *callback* chama o *setter*; o código em que se escreve o derivado não roda de novo a cada renderização (`createMemo` ou uma função lida num trecho da tela), e a leitura se marca com uma chamada, traço do Solid (ADR 0049) | JSX numa função, num dialeto um pouco diferente |
-| sequencial × manual | Web Component com Effect (núcleo, segunda rodada) | o código espera o próximo evento, com `yield*`, e segue em ordem | a do Web Component |
+| sequencial × manual | nenhuma desde 05/12/2026; até ali, o Web Component com Effect (núcleo, segunda rodada, ADR 0029) | o código espera o próximo evento, com `yield*`, e segue em ordem | a do Web Component |
 | mensagem × re-renderização | React com `useReducer` (núcleo, segunda rodada) | o evento vira uma mensagem, tratada por uma função `update` pura | JSX |
 | mensagem × granular | Solid com mensagem (núcleo, segunda rodada) | o evento vira uma mensagem, tratada por um *reducer* que alimenta um *store* | JSX numa função |
 | acumulação × re-renderização | React com RxJS (núcleo, segunda rodada) | o estado se define sobre o fluxo de eventos, sem *setter* | JSX |
@@ -154,7 +155,7 @@ cada.
 | acumulação × combinadores | React com derivados no RxJS (núcleo, segunda rodada) | o estado se define sobre o fluxo de eventos, e os derivados, com operadores sobre fluxos que nomeiam as fontes | JSX |
 
 No núcleo, a primeira rodada lê a célula do Web Component, a do Lit e
-do React e a do Solid; a segunda acrescenta as seis dos passos, no
+do React e a do Solid; a segunda acrescenta as cinco dos passos, no
 Login e no Placar ao Vivo (ADRs 0013 e 0029).
 
 O Solid e o React diferem também no dialeto do JSX (`className` e
