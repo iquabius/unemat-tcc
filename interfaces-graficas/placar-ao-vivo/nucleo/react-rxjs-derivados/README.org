@@ -143,3 +143,37 @@ Repetições da mesma edição: nenhuma.
   da vista.
 - As linhas da tabela e o painel de detalhe como objetos da vista, com
   o valor de cada atributo, e o palpite formatado nela.
+
+* Mudança: sem a seleção do jogo e sem o palpite (tcc-1g7s)
+
+  O Placar ao Vivo fica com a fonte, a pausa, a situação, o "Atualizado
+  há" e os gols novos (ADR 0002). A receita, os passos e as decisões
+  estão na seção de mesmo título de
+  [[file:../react/README.org][../react/README.org]]. Aqui saíram as
+  linhas que em =../react-rxjs/= saíram do corpo do componente e, além
+  delas, os derivados que a vista calculava para a seleção:
+
+  - da marcação, o =<th>Palpite</th>= e o =<td>{linha.palpite}</td>=,
+    o =<div className="navegacao">= com os dois botões e o
+    =<section className="detalhe">=; do =<tr= das linhas, o
+    =className={linha.classe}=, o =tabIndex={0}=, o
+    =aria-current={linha.marca}=, o =onClick= e o =onKeyDown=;
+  - do estado, =selecionado: string | undefined;= e o
+    =selecionado: undefined,= do =iniciar=; das ações,
+    ={ tipo: "selecionar"; codigo: string }=, com o caso
+    =case "selecionar":= do /reducer/;
+  - do =derivar=, o =jogoSelecionado= e o =placarSelecionado=, e, na
+    vista, as chaves =classe=, =marca= e =palpite= de cada linha,
+    =anteriorDesabilitado=, =proximoDesabilitado= e =detalhe=;
+  - da desestruturação da vista no componente, =selecionado=,
+    =anteriorDesabilitado=, =proximoDesabilitado= e =detalhe=;
+  - as refs =anterior= e =proximo= e as funções =teclarNaLinha= e
+    =andar=;
+  - do =import= do React, =useRef= e =type KeyboardEvent=, e do
+    domínio, =noPalpite= e =vizinho=.
+
+  O item "As linhas da tabela e o painel de detalhe como objetos da
+  vista" de "Para o autor confirmar" fica só com as linhas, sem o
+  palpite.
+
+  Conformidade desta pasta: 17 de 17, com =tsc= limpo.

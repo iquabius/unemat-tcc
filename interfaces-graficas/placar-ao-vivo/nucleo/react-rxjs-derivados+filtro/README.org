@@ -224,3 +224,34 @@ da origem, com o mesmo texto onde não caem em =derivar=; a 3 a 5 e a
 - =jogos= desestruturado na vista do componente só para o =andar=, que
   decide no clique o vizinho e o foco: o tratador lê o estado, e não um
   derivado.
+
+* Mudança: sem a seleção do jogo e sem o palpite (tcc-1g7s)
+
+  Aqui saíram as mesmas linhas que em =../react-rxjs-derivados/=, cuja
+  seção de mesmo título as lista e aponta para a receita: a coluna e o
+  destaque do palpite, a barra, o painel de detalhe, os atributos e os
+  tratadores das linhas, o estado =selecionado=, a ação
+  ={ tipo: "selecionar"; codigo: string }= com o caso dela, os
+  derivados da seleção no =derivar= (=classe=, =marca=, =palpite=,
+  =anteriorDesabilitado=, =proximoDesabilitado= e =detalhe=), as refs
+  =anterior= e =proximo= e as funções =teclarNaLinha= e =andar=. Com
+  o filtro, também:
+
+  - o =case "resultado":= deixou de limpar a seleção que saía do
+    resultado e virou =return { ...estado, jogos: acao.jogos };=, sem o
+    comentário "A seleção que sai do resultado se limpa.";
+  - o =andar= saiu com o
+    =flushSync(() => despachar({ tipo: "selecionar", codigo }));= e o
+    comentário dele; no =derivar=, saíram os
+    =vizinhoVisivel(jogos, selecionado, ...)= do
+    =anteriorDesabilitado= e do =proximoDesabilitado=;
+  - =jogos= saiu da desestruturação da vista no componente, onde só o
+    =andar= o lia, e o item de "Para o autor confirmar" sobre ele ficou
+    sem objeto; no =derivar=, =jogos= fica, pelas linhas e pelo
+    =semJogosEscondido=;
+  - do =import=, o =import { flushSync } from "react-dom";=, o
+    =type KeyboardEvent= do React, e =noPalpite= e =vizinhoVisivel= do
+    domínio; o =useRef= fica, pelas refs da espera e do pedido do
+    filtro.
+
+  Conformidade desta pasta: 23 de 23, com =tsc= limpo.
