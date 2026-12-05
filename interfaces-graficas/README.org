@@ -3,7 +3,7 @@
 Cada interface do /benchmark/ de notação tem uma pasta, e cada
 tecnologia uma subpasta por versão em =nucleo/=, com as implementações
 do núcleo, as que a análise lê: o Web Component, o Lit, o React e o
-Solid, e, na rodada da refatoração, as seis colunas dela no Login e no
+Solid, e, na rodada da refatoração, as cinco colunas dela no Login e no
 Placar ao Vivo
 (=interfaces-graficas/<interface>/nucleo/<tecnologia ou coluna>[+<mudanças>]/=).
 Os grupos opcionais, =entorno/=, sem interface desde 2026-11-09, com o
