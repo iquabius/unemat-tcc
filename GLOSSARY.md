@@ -672,8 +672,8 @@ especificação direto; a mudança no OpenSpec (*change*), que se propõe e
 se arquiva, a comparada e a especificação de uma interface nova (ADR
 0030); a refatoração, em que o comportamento fica igual; e a mudança
 comparada, a quarentena no Login e o filtro dos jogos no Placar ao
-Vivo, feita sobre o código da primeira rodada no Web Component, no
-React e no Solid e em cada coluna nova da segunda, em que a viscosidade
+Vivo, feita sobre o código da primeira rodada no React e no Solid e
+em cada coluna nova da segunda, em que a viscosidade
 se lê (ADR 0050; o nome, decisão do autor em 09/11/2026). A mudança
 entre rodadas, cada funcionalidade e requisito de combinação de fluxos
 de eventos acrescentados ao código que cresce, saiu com a rodada dele

@@ -51,7 +51,7 @@ que se confunde com o desenho da tela (`GLOSSARY.md`, Delineamento).
 | Aparência e comportamento | capturas de cada cena, idênticas entre as tecnologias; o estilo e o *layout* estáticos ficam no `estilo.css` comum da interface, que a tela cita por classes, em *light DOM*, em todas as rodadas, e só o valor que depende do estado entra na notação (até 09/11/2026, a posição do menu do Desenhador de Círculos) | ADR 0041 | controlado; nenhuma implementação chama `attachShadow`, e o Lit desenha no próprio elemento, pelo `createRenderRoot()` |
 | Versões | fixadas no `package-lock.json`; o `solid-js` na 2.0 desde 03/12/2026 | `texto/comparacao.org`, nota `versoes`, até a 1.9; `docs/achados-das-implementacoes.md`, entrada de 03/12/2026; ADR 0013 | controlado |
 | DCs | as 14, percorridas em cada interface e em cada rodada | ADR 0017 | controlado desde 11/10/2026 |
-| Mudança comparada | a mesma mudança, a quarentena no Login e o filtro dos jogos no Placar ao Vivo, sobre o código da primeira rodada no Web Component, no React e no Solid e em cada coluna nova da segunda; latências, tentativas, prazos e intervalos fixos no domínio | ADRs 0029 e 0050 | em 02/12/2026, as 6 versões sobre a primeira rodada prontas, da rodada do código que cresce, que saiu; as 12 das colunas novas, a fazer |
+| Mudança comparada | a mesma mudança, a quarentena no Login e o filtro dos jogos no Placar ao Vivo, sobre o código da primeira rodada no React e no Solid e em cada coluna nova da segunda; latências, tentativas, prazos e intervalos fixos no domínio | ADRs 0029 e 0050 | em 02/12/2026, as 6 versões sobre a primeira rodada prontas, da rodada do código que cresce, que saiu; as 12 das colunas novas, a fazer |
 | Interfaces por tecnologia | o Web Component, o Lit, o React e o Solid implementam as cinco interfaces; a segunda rodada, o Login e o Placar ao Vivo; o prazo só corta pela ordem fixada antes | ADRs 0013 e 0029 | 20 implementações na primeira rodada, em `nucleo/` |
 
 ## O que um passo isola
@@ -117,9 +117,12 @@ sobre um protótipo em Lit não executado
 citadas não foram reconferidas. Em 17/10/2026 (tcc-z2jq), a espera de
 300 ms saiu da Busca da primeira rodada, e com ela o `setTimeout` no
 tratador do Web Component e o `useEffect` com o `pedido` do React, que a
-tabela cita; a diferença que esses trechos mostravam fica para o filtro
-dos jogos do Placar ao Vivo, na mudança comparada da viscosidade, onde a espera volta
-depois da saída da Busca em 09/11/2026 (ADR 0050).
+tabela cita. A espera volta no filtro dos jogos do Placar ao Vivo, na
+mudança comparada da viscosidade, depois da saída da Busca em
+09/11/2026 (ADR 0050), mas sem a diferença que esses trechos
+mostravam: o React e o Solid, os dois lados que ficam na mudança
+desde que o Web Component saiu dela em 05/12/2026, agendam a espera
+com o `setTimeout` no tratador.
 
 | | Web Component × Lit | React × Solid |
 |---|---|---|

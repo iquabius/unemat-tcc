@@ -110,8 +110,8 @@ Entrada: a interface e a rodada. Saída: `plano.md` (modelo em
    o React com `useReducer`, o React com RxJS, o Solid com mensagem, o
    Solid com RxJS e o React com derivados no RxJS (ADR 0029), e, para a
    viscosidade, as pastas da mudança comparada: sobre a primeira
-   rodada, `<tecnologia>+quarentena` e `<tecnologia>+filtro` no Web
-   Component, no React e no Solid, e `<coluna>+<mudança>` em cada
+   rodada, `<tecnologia>+quarentena` e `<tecnologia>+filtro` no React
+   e no Solid, e `<coluna>+<mudança>` em cada
    coluna nova (ADR 0050). O entorno
    do núcleo, em `entorno/`, é opcional: em 16/11/2026, nenhuma
    interface o tem, e o Cycle.js, que partiria do React com derivados no
@@ -143,8 +143,8 @@ Entrada: a interface e a rodada. Saída: `plano.md` (modelo em
      `interfaces-graficas/openspec/specs/<interface>/spec.md`) e entende
      como as partes se ligam.
    - Segunda rodada: a modificação é só a mudança comparada, feita
-     sobre o código da primeira rodada no Web Component, no React e no
-     Solid e em cada coluna nova (item
+     sobre o código da primeira rodada no React e no Solid e em cada
+     coluna nova (item
      abaixo). Cada versão é uma pasta, e a saída de cada mudança
      comparada vem do `git diff --no-index` entre duas pastas, gravada
      num `.diff` (ADR 0050). O passo, que se lê nas duas

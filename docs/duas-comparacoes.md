@@ -29,7 +29,7 @@ registro da viscosidade, por isso, pede também a ordem ou os objetivos que a
 primeira ação deixou falsos.
 
 A viscosidade se lê pelo ADR 0050: a mudança comparada se faz sobre o código da
-primeira rodada no Web Component, no React e no Solid, e cada coluna nova da
+primeira rodada no React e no Solid, e cada coluna nova da
 segunda rodada a faz na notação dela; a saída do `git diff` da coluna nova se
 compara com a da mesma mudança na coluna de origem, com o registro da ordem ao
 lado. Em 08/11/2026, `texto/comparacao.org:637-641`, que estende à terceira

@@ -76,7 +76,7 @@ comparada, a quarentena depois de três falhas seguidas no Login (Berry
 e Serrano 2020) e o filtro dos jogos de um time no Placar ao Vivo, pedido ao
 servidor 300 ms depois da última tecla, com o pedido anterior cancelado
 (Fritz et al. 2016, p. 62, com 400 ms), se faz sobre o código da
-primeira rodada no Web Component, no React e no Solid, e cada coluna
+primeira rodada no React e no Solid, e cada coluna
 nova a faz na notação dela, para a viscosidade (ADR 0050). Além dos
 cinco passos, duas leituras atravessam a propagação sem código novo, com
 as listagens lado a lado (`docs/duas-comparacoes.md`): o React com
@@ -105,8 +105,8 @@ trabalhos futuros da conclusão, com o peso
 do *toolkit* que Kiss achou (p. 56); a medida das bibliotecas fica em
 `docs/plataformas/medida-das-bibliotecas.md`. O código que cresce vai
 também aos trabalhos futuros: as versões da rodada dele saem do ramo
-principal e ficam na tag v0.13, menos as seis da mudança comparada sobre
-a primeira rodada no Web Component, no React e no Solid.
+principal e ficam na tag v0.13, menos as quatro da mudança comparada
+sobre a primeira rodada no React e no Solid.
 
 Só o prazo corta; o resultado da leitura não tira nada, e o texto declara
 até onde cada leitura foi. Se o prazo apertar, sai nesta ordem, fixada
@@ -124,7 +124,7 @@ faz por último:
 
 O que sai vai aos trabalhos futuros da conclusão. Não saem o Web
 Component, o Lit e o React na primeira rodada, a mudança comparada
-feita sobre o código da primeira no Web Component e no React, o Login e
+feita sobre o código da primeira no React, o Login e
 o Placar ao Vivo na segunda (decisão do autor em 10/11/2026, que tirou
 o Login da ordem de corte), o Solid com mensagem e a leitura dele
 contra o React com `useReducer` (decisão do autor em 07/11/2026).
@@ -223,12 +223,12 @@ resposta à subpergunta da refatoração poderia sair de uma interface só
 (falha o quinto).
 
 Custo: o prazo; 20
-implementações, 10 refatorações e 16 versões da viscosidade, 6 sobre o
+implementações, 10 refatorações e 14 versões da viscosidade, 4 sobre o
 código da primeira rodada e 10 nas colunas novas, no núcleo; a fileira
 sequencial fica sem código, e a orquestração sequencial, sem leitura,
 vai aos trabalhos futuros; a análise não diz se a diferença se
-mantém quando o código cresce, e 50 das 56 versões prontas da rodada
-que saiu ficam fora dela, e as outras 6 passam à viscosidade; saem com
+mantém quando o código cresce, e 52 das 56 versões prontas da rodada
+que saiu ficam fora dela, e as outras 4 passam à viscosidade; saem com
 essa rodada os tipos de exigência que só ela trazia, O7, O8 e E9, as
 formas E1 nos dois sentidos, E7 com remoção, O1 fila e O2 frequência, e
 os casos de falha e recuperação da reconexão do Placar ao Vivo e do

@@ -306,8 +306,8 @@ regra e não tem registro.
   vem do domínio, numa tabela em objeto literal com =as const=, e a
   escolha pela pausa continua no componente. As cinco pastas de versão
   do Web Component tiveram a mesma mudança e apontavam para esta seção;
-  delas, só a =web-component+filtro= ficou, e as outras estão na tag
-  v0.13.
+  delas, a =web-component+filtro= ficou até sair, em 2026-12-05, e as
+  outras estão na tag v0.13.
 
 ** Receita
 
@@ -361,8 +361,8 @@ regra e não tem registro.
   evitar "mandar", que também é ordenar, no sentido de enviar; o autor
   estendeu a troca aos comentários do código em 2026-11-17. As cinco
   pastas de versão desta tecnologia tiveram a mesma troca e apontavam
-  para esta seção; delas, só a =web-component+filtro= ficou, e as
-  outras estão na tag v0.13.
+  para esta seção; delas, a =web-component+filtro= ficou até sair, em
+  2026-12-05, e as outras estão na tag v0.13.
 
 ** Receita
 
@@ -395,9 +395,8 @@ regra e não tem registro.
   "Anterior" e do "Próximo", o painel de detalhe e a coluna e o
   destaque do palpite (ADR 0002), que a especificação e o contrato
   tiraram no commit "Tira do Placar a seleção do jogo e o palpite". A
-  seção completa desta mudança fica aqui; a =web-component+filtro=
-  aponta para ela, como apontava a =web-component-effect=, que saiu em
-  2026-12-05.
+  seção completa desta mudança fica aqui; a =web-component+filtro= e a
+  =web-component-effect= apontavam para ela, até saírem, em 2026-12-05.
 
 ** Receita, escrita antes da primeira tecnologia
 

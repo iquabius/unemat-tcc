@@ -36,10 +36,10 @@ Sugestões (ADR 0002), se mede em cada coluna da segunda rodada e na de
 origem; o passo do Web Component ao Effect, com a espera escrita como
 `yield*`, que voltava a ter o caso, saiu em 05/12/2026 (ADR 0029).
 
-A mudança se faz sobre o código da primeira rodada no Web Component, no
-React e no Solid; o React e o Solid são as colunas de partida dos
-passos que saem da primeira rodada, e os outros três passos partem de
-colunas novas, que já têm a mudança na notação delas. Na segunda rodada,
+A mudança se faz sobre o código da primeira rodada no React e no Solid,
+as colunas de partida dos passos que saem da primeira rodada, e os
+outros três passos partem de colunas novas, que já têm a mudança na
+notação delas. Na segunda rodada,
 cada passo refatora o código da coluna de origem, sem a mudança, e a
 coluna nova faz a mudança na notação dela; a viscosidade a compara com
 a mesma mudança na coluna de origem. É a mesma tarefa de manutenção em
@@ -146,12 +146,18 @@ engenhosidade de quem escreveu (falha o terceiro).
 Em vez de: a saída na forma que a documentação descreve, sem buscar a
 menor; fica mais perto do código real, mas, onde a documentação admite
 duas formas, o número depende de quem escreveu (falha o terceiro).
+Em vez de: a mudança também sobre o código da primeira rodada no Web
+Component (até 05/12/2026), a coluna de origem do passo ao Web
+Component com Effect; teria a mudança numa terceira tecnologia, mas,
+sem esse passo, nenhuma coluna nova a refaz noutra notação, e ela
+ficaria sem comparação (falha o primeiro; decisão do autor de
+05/12/2026).
 
-Custo: 6 versões sobre o código da primeira rodada (duas interfaces e
-três tecnologias) e 10 na segunda (uma em cada uma das cinco colunas
-novas das duas interfaces), com 16 saídas do `git diff` lidas só na
+Custo: 4 versões sobre o código da primeira rodada (duas interfaces e
+duas tecnologias) e 10 na segunda (uma em cada uma das cinco colunas
+novas das duas interfaces), com 14 saídas do `git diff` lidas só na
 viscosidade e um registro da ordem para cada uma; uma pasta por versão
-dá 46 pastas, contra 30 com uma por implementação (as 20 da primeira
+dá 44 pastas, contra 30 com uma por implementação (as 20 da primeira
 rodada e as 10 colunas novas da segunda), e o teste de cada versão
 pede código novo, que divide os testes de hoje na parte que executa e
 nos módulos de cenários e escolhe os módulos pelo nome da pasta; se as
@@ -169,7 +175,7 @@ que é o menor possível; a mudança não se refatora: escreve-se na
 notação nova, por quem já sabe que ela vem, como na coluna de origem;
 no corte, a mudança
 feita sobre o código da primeira rodada sai com o Solid da primeira,
-mas fica no Web Component e no React (ordem de corte do ADR 0029).
+mas fica no React (ordem de corte do ADR 0029).
 
 Fontes: `tmp/revisao/2026-11-05-elos-da-cadeia/elo-4.md`, decisões 1 e
 3, `elo-5.md`, decisões 1 e 4 e as decisões de 08/11/2026, e
