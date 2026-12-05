@@ -23,7 +23,6 @@ export const TECNOLOGIAS = [
   "react-reducer",
   "react-rxjs",
   "react-rxjs-derivados",
-  "web-component-effect",
   "solid-reducer",
   "solid-rxjs",
 ];
