@@ -1,7 +1,7 @@
 # 0014. A pergunta descritivo-comparativa, com uma subpergunta por rodada
 
-31/10/2026, revisto em 02/12/2026. O orientador e o leitor do texto não
-tinham como conferir a resposta da introdução de 2017, com a pergunta
+31/10/2026, revisto em 02/12/2026 e em 05/12/2026. O orientador e o
+leitor do texto não tinham como conferir a resposta da introdução de 2017, com a pergunta
 em três formulações, uma sobre software em larga escala, que interfaces
 pequenas não respondem, e um objetivo geral sem critério. Com a
 avaliação em duas rodadas (ADR 0029), a segunda ficaria sem pergunta. E o objetivo da
@@ -54,8 +54,8 @@ refatoração.
 diferenças, como as DCs, que "are not good or bad in themselves"
 (Blackwell e Green 2003, cópia). A QP1 diz o espectro em vez de contar
 os modelos, porque o modelo de programação é a célula dos dois eixos
-dele, a orquestração e a propagação, e a análise lê nove delas, todas
-no núcleo (ADRs 0013 e 0021). Ela nomeia os eixos da coordenação, que a
+dele, a orquestração e a propagação, e a análise lê oito delas (nove
+até 05/12/2026), todas no núcleo (ADRs 0013 e 0021). Ela nomeia os eixos da coordenação, que a
 introdução apresenta com as fontes antes da pergunta, e diz o espectro
 pelos "modos" com que o modelo responde a cada um; a orquestração, que
 responde à combinação de fluxos de eventos, e a propagação, que

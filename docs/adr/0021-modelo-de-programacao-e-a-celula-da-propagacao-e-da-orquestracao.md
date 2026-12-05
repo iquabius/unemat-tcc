@@ -1,7 +1,7 @@
 # 0021. O modelo de programação é a célula da propagação e da orquestração
 
-07/11/2026, revisto em 15/11/2026, em 20/11/2026, em 21/11/2026 e em
-29/11/2026. O leitor do texto precisa saber o que a tabela-síntese
+07/11/2026, revisto em 15/11/2026, em 20/11/2026, em 21/11/2026, em
+29/11/2026 e em 05/12/2026. O leitor do texto precisa saber o que a tabela-síntese
 compara: as
 tecnologias web se escrevem na mesma linguagem, o TypeScript, e diferem
 no modo de coordenar evento, estado e tela. Os três modelos de
@@ -212,9 +212,9 @@ quarto).
 Custo: a célula é uma categoria, e não um artefato que se lê, contra a
 forma usual das DCs, que "have little to say about these high-level
 choices" (Green e Petre 1996, p. 139); a grade tem 16 células, e a
-análise lê nove, todas no núcleo, com a conclusão de cada uma tirada de
-uma implementação, salvo a de atribuição × re-renderização, que tem o
-Lit e o React (ADR 0013); o contraste pede os dois passos, e a rodada
+análise lê oito (nove até 05/12/2026), todas no núcleo, com a
+conclusão de cada uma tirada de uma implementação, salvo a de
+atribuição × re-renderização, que tem o Lit e o React (ADR 0013); o contraste pede os dois passos, e a rodada
 sem o Lit, se o corte o tirar, atribui só pelo lugar, o que o texto
 declara; a parte da propagação manual que a lista do Web Component
 escreve no laço de `createElement` leva só a marca de montagem, a

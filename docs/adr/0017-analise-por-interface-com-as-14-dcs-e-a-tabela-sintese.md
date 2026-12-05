@@ -36,7 +36,7 @@ programação não diferem nela, onde Kiss omite a dimensão (p. 12).
 Dentro da seção ficam as rodadas da interface: a segunda, com a saída
 do `git diff` de cada mudança e, no Login e no Placar ao Vivo, também
 a da mudança comparada feita sobre o código da primeira rodada (ADR
-0050); e, nessas duas interfaces, a terceira, com os seis passos e as
+0050); e, nessas duas interfaces, a terceira, com os cinco passos e as
 duas leituras sem código novo do ADR 0029. A numeração das rodadas
 neste ADR é a do desenho de 10/11/2026, com três: a terceira daqui, a
 da refatoração, é a segunda desde 02/12/2026, quando a do código que
@@ -71,7 +71,7 @@ A síntese fecha o capítulo, no papel da seção 3.10 de Kiss (p. 56): uma
 tabela com uma coluna por modelo de programação, a célula dos dois
 eixos (ADR 0021), três na primeira e na segunda rodada, a de
 atribuição × re-renderização em duas subcolunas, Lit e React (ADR
-0013), e nove com a terceira, em que a célula da tabela diz a posição
+0013), e oito com a terceira, em que a célula da tabela diz a posição
 do modelo na DC e de que interface vem cada evidência, ou a marca
 "dividida" quando duas interfaces apontam em sentidos opostos para o
 mesmo modelo na mesma DC, e a marca não é posição; "sem diferença"
@@ -193,7 +193,7 @@ e do React, 474 do Lit e 344 do Solid (contagem de 10/11/2026, em
 folhear; lado a lado, as
 linhas longas quebram, e a largura de cada coluna, os pares e a forma
 ficam com a tarefa tcc-k0jn, que os mede no PDF; 20 implementações,
-com cenas e capturas, na primeira e na segunda rodada, mais as 12
+com cenas e capturas, na primeira e na segunda rodada, mais as 10
 refatorações da terceira, e o prazo só se ajusta pela ordem de corte
 do ADR 0029; a conclusão de cada DC se espalha pelas seções até a
 síntese; as quatro DCs do ambiente de edição podem render pouco no

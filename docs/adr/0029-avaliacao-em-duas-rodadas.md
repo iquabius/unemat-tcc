@@ -1,9 +1,9 @@
 # 0029. A avaliação em duas rodadas
 
-10/11/2026, revisto em 24/11/2026 e em 02/12/2026. A análise que lê
-cada implementação numa forma só não diz se a diferença entre os
-modelos de programação se mantém quando o código muda de forma, e a
-que lê também o código que cresce não cabe no prazo: com as três
+10/11/2026, revisto em 24/11/2026, em 02/12/2026 e em 05/12/2026. A
+análise que lê cada implementação numa forma só não diz se a diferença
+entre os modelos de programação se mantém quando o código muda de
+forma, e a que lê também o código que cresce não cabe no prazo: com as três
 rodadas de 10/11/2026, a conta de 02/12/2026 deu ≈ 440 páginas no PDF
 sem anexo (`docs/processo/estimativa-de-paginas.md`). Interfaces
 pequenas isolam uma escolha de projeto (Green e Blackwell 1998, p. 62),
@@ -54,10 +54,8 @@ conexão que cai.
 A segunda muda só a forma: refatora o código da primeira rodada do
 Login e do Placar ao Vivo, as interfaces em que a combinação de fluxos
 de eventos pesa, com o teste e as cenas da primeira como rede, um modo
-por passo, em seis passos por interface:
+por passo, em cinco passos por interface:
 
-- Web Component → Web Component com Effect: a orquestração, de atribuição
-  a sequencial, com a espera escrita como `yield*`;
 - React → React com `useReducer`: a orquestração, de atribuição a
   mensagem, pela receita de três passos da documentação do React
   ("Extracting State Logic into a Reducer");
@@ -73,14 +71,14 @@ por passo, em seis passos por interface:
 - React com RxJS → React com derivados no RxJS: a propagação dos
   derivados, do corpo do componente aos combinadores.
 
-São 12 refatorações e, por interface, oito leituras. A mudança
+São 10 refatorações e, por interface, sete leituras. A mudança
 comparada, a quarentena depois de três falhas seguidas no Login (Berry
 e Serrano 2020) e o filtro dos jogos de um time no Placar ao Vivo, pedido ao
 servidor 300 ms depois da última tecla, com o pedido anterior cancelado
 (Fritz et al. 2016, p. 62, com 400 ms), se faz sobre o código da
 primeira rodada no Web Component, no React e no Solid, e cada coluna
 nova a faz na notação dela, para a viscosidade (ADR 0050). Além dos
-seis passos, duas leituras atravessam a propagação sem código novo, com
+cinco passos, duas leituras atravessam a propagação sem código novo, com
 as listagens lado a lado (`docs/duas-comparacoes.md`): o React com
 `useReducer` contra o Solid com mensagem, e o React com RxJS contra o
 Solid com RxJS. Com o React contra o Solid, que vem da primeira rodada,
@@ -94,12 +92,13 @@ no `solid-js`. Dois protótipos do Login testaram em 10/11/2026 as
 pontes do React e do Web Component: a do React, com o estado num
 `BehaviorSubject` alimentado pelo `scan`, e a do Web Component com
 Effect, pelo `Stream.fromEventListener`, com a limpeza ao sair da tela
-(tcc-uhhg e tcc-rlxs). A biblioteca é o
+(tcc-uhhg e tcc-rlxs); a do Web Component saiu com a coluna dele, em
+05/12/2026 (abaixo). A biblioteca é o
 RxJS, e não o xstream, que o Cycle.js usa: o RxJS teve
 465.671.414 downloads de 12/09/2026 a 11/10/2026, contra 1.080.953, e o
 xstream não tem versão nova desde a 11.14.0, de 2020; o xstream vai
 aos trabalhos futuros, junto do Cycle.js (ADR 0042). A biblioteca do ecossistema,
-o Effect no React e no Solid (ADR 0013), a máquina de estados tipada (o XState), a API nova da plataforma (o
+o Effect (ADR 0013; a coluna dele saiu em 05/12/2026), a máquina de estados tipada (o XState), a API nova da plataforma (o
 `Observable` do WICG) e os padrões de projeto (o *Command* no desfazer
 do Desenhador de Círculos, que saiu do conjunto em 09/11/2026) vão aos
 trabalhos futuros da conclusão, com o peso
@@ -116,6 +115,9 @@ itens da rodada que saiu tirados em 02/12/2026), e o que sai primeiro se
 faz por último:
 
 1. o Web Component com Effect, e a fileira sequencial fica sem código;
+   saiu em 05/12/2026, por decisão do autor, como o primeiro da ordem:
+   tinha 172 linhas listadas por inteiro no Login e 162 no Placar ao
+   Vivo, e 189 e 113 na saída do `git diff` contra o Web Component;
 2. o Solid na primeira rodada, e com ele a mudança comparada feita
    sobre o código dele: ele fica só na segunda, como refatoração do
    React.
@@ -194,7 +196,7 @@ primeiro).
 Em vez de: a rodada da refatoração nas cinco interfaces; não teria
 interface a escolher, mas a orquestração da Reserva quase não tem o que
 mudar, e o Contador e a Planilha não têm exigência própria de
-orquestração de eventos na primeira rodada, nada para seis passos
+orquestração de eventos na primeira rodada, nada para os cinco passos
 (falha o quarto).
 Em vez de: uma rodada só, com as interfaces no tamanho da primeira, como
 Kiss num tamanho dado; mais barata, mas as quatro tecnologias
@@ -206,15 +208,21 @@ real, mas misturaria crescimento e forma (falha o primeiro).
 Em vez de: não fixar a ordem do corte; daria flexibilidade, mas o corte
 deixado para o fim é o risco de Kiss: "The time unfortunately ran out"
 (p. 96) (falha o quinto).
+Em vez de: tirar o Web Component com Effect só dos PDFs das variantes
+de 05/12/2026, com o código no ramo principal; guardaria a coluna
+pronta, mas o código continuaria fora da análise, com o teste, as
+capturas e as comparações a manter no prazo (falha o terceiro; decisão
+do autor de 05/12/2026).
 Em vez de: o Login na rodada da refatoração como último item do corte
 (ordem de 08/11/2026); daria ao prazo mais um item a cortar, mas a
 resposta à subpergunta da refatoração poderia sair de uma interface só
 (falha o quinto).
 
 Custo: o prazo; 20
-implementações, 12 refatorações e 18 versões da viscosidade, 6 sobre o
-código da primeira rodada e 12 nas colunas novas, no núcleo; a análise
-não diz se a diferença se
+implementações, 10 refatorações e 16 versões da viscosidade, 6 sobre o
+código da primeira rodada e 10 nas colunas novas, no núcleo; a fileira
+sequencial fica sem código, e a orquestração sequencial, sem leitura,
+vai aos trabalhos futuros; a análise não diz se a diferença se
 mantém quando o código cresce, e 50 das 56 versões prontas da rodada
 que saiu ficam fora dela, e as outras 6 passam à viscosidade; saem com
 essa rodada os tipos de exigência que só ela trazia, O7, O8 e E9, as
@@ -224,15 +232,13 @@ salvamento da Planilha (`docs/exigencias-de-coordenacao.md`); o passo
 do Web Component ao Lit muda também parte da montagem, e o do Lit ao React, a
 montagem e o modelo de componente (ADR 0013); o React com RxJS escreve
 os derivados no corpo do componente, uma forma que nenhuma
-documentação mostra, para que o passo seguinte mude só os derivados; as
-pontes pelo `useSyncExternalStore` e pelo `Stream.fromEventListener`,
-testadas no Login em 10/11/2026, passam nas 23 verificações do teste de
-conformidade, mas o teste não vê a inscrição do RxJS esquecida, que só
+documentação mostra, para que o passo seguinte mude só os derivados; a
+ponte pelo `useSyncExternalStore`, testada no Login em 10/11/2026,
+passa nas 23 verificações do teste de conformidade, mas o teste não vê
+a inscrição do RxJS esquecida, que só
 a contagem do protótipo acusou, porque o `contarAbertos()` do domínio
-conta só as requisições e os relógios, e o Effect pede o agendador por
-microtarefa (`Scheduler.MixedScheduler("sync")`), por causa do relógio
-falso do teste, e o tipo do evento escrito à mão, que o `tsc` não
-confere; a ponte pelo `from` do `solid-js` está por testar; a QP1.1
+conta só as requisições e os relógios; a ponte pelo `from` do
+`solid-js` está por testar; a QP1.1
 concluída de duas interfaces, sem as de gerenciamento de estado; o
 custo de manter a dependência ao longo do tempo e o tempo de aprender
 a biblioteca, que a análise pela notação não mede; a acessibilidade

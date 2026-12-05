@@ -1,9 +1,9 @@
 # 0013. O núcleo muda no máximo um eixo por passo
 
-07/11/2026, revisto em 20/11/2026 e em 21/11/2026. A análise busca a
-causa de cada diferença entre duas implementações, o modelo de
-programação ou a tecnologia, e a perde quando as duas diferem em várias
-coisas de uma vez. O desenho de 31/10/2026 tinha, na primeira e na
+07/11/2026, revisto em 20/11/2026, em 21/11/2026 e em 05/12/2026. A
+análise busca a causa de cada diferença entre duas implementações, o
+modelo de programação ou a tecnologia, e a perde quando as duas diferem
+em várias coisas de uma vez. O desenho de 31/10/2026 tinha, na primeira e na
 segunda rodada, um passo só na propagação, do Web Component ao React,
 que mudava junto a montagem da tela e o modelo de componente, sem
 controle no núcleo, e deixava o Lit, a coluna granular e a linha
@@ -21,12 +21,12 @@ Critérios:
   0017);
 - tecnologias estáveis, no uso que a documentação recomenda.
 
-O núcleo ocupa nove células do modelo de programação (ADR 0021; decisões
-do autor em 06/11/2026), com duas tecnologias numa delas:
+O núcleo ocupa oito células do modelo de programação (ADR 0021; decisões
+do autor em 06/11/2026), com duas tecnologias numa delas, e a fileira
+sequencial fica sem código desde 05/12/2026 (ADR 0029):
 
 | | manual | re-renderização | granular | combinadores |
 |---|---|---|---|---|
-| sequencial | Web Component com Effect | | | |
 | atribuição | Web Component | Lit, React | Solid | |
 | mensagem | | React com `useReducer` | Solid com mensagem | |
 | acumulação | | React com RxJS | Solid com RxJS | React com derivados no RxJS |
@@ -49,17 +49,18 @@ na propagação e na montagem:
   num dialeto um pouco diferente.
 
 Na segunda rodada, os passos do ADR 0029 levam o código do Login e do
-Placar ao Vivo às outras seis células. O React e o Solid nas três
+Placar ao Vivo às outras cinco células. O React e o Solid nas três
 orquestrações, por atribuição, por mensagem (o React com `useReducer`
 e o Solid com mensagem) e por acumulação (os dois com RxJS), formam o
 quadrado, em que se lê se a diferença num eixo depende do modo no
 outro. As escadas do React e do Solid descem a orquestração com os
 mesmos lances, de atribuição a mensagem e a acumulação, e a linha da
 acumulação chega aos combinadores. O Web
-Component com Effect fica na ponta da fileira sequencial, a um passo do
-Web Component, só na orquestração; nenhuma fonte lida diz que o
-sequencial é mais imperativo que a atribuição, e a ordem dentro da faixa
-é deste trabalho. A forma de cada implementação vai ao
+Component com Effect ficava na ponta da fileira sequencial, a um passo
+do Web Component, só na orquestração, até sair, em 05/12/2026, o
+primeiro item da ordem de corte do ADR 0029; nenhuma fonte lida diz que
+o sequencial é mais imperativo que a atribuição, e a ordem dentro da
+faixa é deste trabalho. A forma de cada implementação vai ao
 `interfaces-graficas/AGENTS.md`, e usar só o que a tecnologia traz é
 regra do ADR 0029.
 
@@ -110,6 +111,11 @@ a montagem (desenho de 06/11/2026); guardava uma saída, mas o gatilho
 não tinha critério e se decidiria depois de ver o resultado, e, na
 cadeia A, um Web Component com jsx-dom voltaria do JSX ao *template* no
 passo ao Lit, sem isolar nada (falha o primeiro).
+Em vez de: o núcleo em nove células, com o Web Component com Effect na
+sequencial × manual (até 05/12/2026); a análise leria também a
+orquestração sequencial, a um passo do Web Component, mas a coluna era
+o primeiro item da ordem de corte, e o prazo a tirou (falha o terceiro
+critério do ADR 0029; decisão do autor de 05/12/2026).
 Em vez de: o Web Component com Effection (4.2.0) na célula sequencial, a
 recomendação do agente em 06/11/2026; é uma biblioteca de concorrência
 estruturada e efeitos, com a espera escrita como `yield*`, mas teve
@@ -162,18 +168,11 @@ no desenho de 31/10/2026, e o PDF sem anexo, em cerca de 323
 20/11/2026; o tamanho de cada interface, critério do
 desenho anterior, deixa de limitar o conjunto, e o limite passa à ordem do
 corte do ADR 0029; o passo do Web Component ao Lit muda também parte da
-montagem; dois Web Components no núcleo; a conclusão sobre cada célula
-vem de uma tecnologia, salvo a de atribuição × re-renderização; o Effect
-não tem tela, e a ponte pelo `Stream.fromEventListener`, testada no
-protótipo do Login da tcc-rlxs em 10/11/2026, custa duas coisas: o tipo
-do evento escrito à mão (`fromEventListener<MouseEvent>`), que o `tsc`
-não confere contra o `HTMLElementEventMap`, e o agendador por
-microtarefa no `Effect.runFork` (`Scheduler.MixedScheduler("sync")`),
-uma linha que existe só por causa do relógio falso do teste de
-conformidade, que captura o `setTimeout(f, 0)` do agendador padrão; o
-ouvinte sai ao terminar, pelo `Effect.acquireRelease`, e a contagem do
-protótipo o confirmou ao sair da tela; o `solid-js` 1.9.15 não tem
-primitiva como o `useReducer`, e o Solid com mensagem guarda o estado
+montagem; dois Web Components no núcleo, até 05/12/2026; a conclusão
+sobre cada célula vem de uma tecnologia, salvo a de atribuição ×
+re-renderização; a orquestração sequencial fica sem leitura desde
+05/12/2026 (ADR 0029); o `solid-js` 1.9.15 não tem primitiva como o
+`useReducer`, e o Solid com mensagem guarda o estado
 num *store* sem `reconcile`, `setEstado(reducer(unwrap(estado), acao))`,
 cuja fusão rasa mantém o valor velho da chave que o *reducer* omite, e
 por isso o *reducer* devolve sempre todas as chaves (protótipo da
