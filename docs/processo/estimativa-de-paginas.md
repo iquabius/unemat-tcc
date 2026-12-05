@@ -18,13 +18,13 @@ que traz o assunto, ele os lê aqui, pelo mesmo critério (decisão do
 autor em 04/11/2026).
 
 **Resumo (05/12/2026):**
-- PDF sem anexo: ≈ 271 páginas
-- Análise: ≈ 178
+- PDF sem anexo: ≈ 265 páginas
+- Análise: ≈ 172
 - Anexo de código: ≈ 15
-- PDF com anexo: ≈ 286
+- PDF com anexo: ≈ 280
 
 **Resumo curto:**
-- ≈ PDF s/anexo 271 | análise 178 | anexo 15 | PDF c/anexo 286
+- ≈ PDF s/anexo 265 | análise 172 | anexo 15 | PDF c/anexo 280
 
 **Resumo, detalhes:**
 - Análise: o código e as mudanças do núcleo no corpo
@@ -149,10 +149,15 @@ a conta troca os blocos e a data.
 ## A conta de 05/12/2026: sem o Web Component com Effect
 
 Conclusão: sem a coluna do Web Component com Effect, que saiu em
-05/12/2026 como o primeiro item da ordem de corte (ADR 0029), a
-análise fica em ≈ 178 páginas, o PDF sem anexo em ≈ 271 e o com anexo
-em ≈ 286, os números da seção abaixo menos as ≈ 15 páginas que ela dá
-ao item.
+05/12/2026 como o primeiro item da ordem de corte (ADR 0029), e sem a
+mudança comparada sobre o Web Component da primeira rodada, que saiu
+no mesmo dia por ficar sem a coluna com que se comparava, a análise
+fica em ≈ 172 páginas, o PDF sem anexo em ≈ 265 e o com anexo em
+≈ 280: os números da seção abaixo menos as ≈ 15 páginas que ela dá ao
+item e menos as ≈ 6 das duas saídas dessa mudança, que a mesma seção
+conta entre as seis saídas sobre o código da primeira rodada, 705
+linhas ≈ 18: as duas tinham 230 dessas linhas, contadas como ela, só
+em `src/` e sem os cabeçalhos.
 O anexo fica em ≈ 15: a coluna não tinha domínio próprio.
 
 As cópias das variantes E de 05/12/2026, com o Lorem no lugar da
@@ -904,4 +909,6 @@ decisões em aberto, da mesma tabela.
   os blocos passaram à conta sem ele, com o ≈ −15 da conta de
   02/12/2026; o delineamento do "Resumo, detalhes" passou a oito
   células, cinco passos e sete leituras. As seções anteriores ficam com
-  a conta da data delas.
+  a conta da data delas. No mesmo dia, o autor tirou a mudança
+  comparada sobre o Web Component da primeira rodada, e os blocos
+  perderam as duas saídas dela, ≈ 6.
