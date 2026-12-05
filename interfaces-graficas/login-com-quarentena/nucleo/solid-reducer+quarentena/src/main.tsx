@@ -1,8 +1,6 @@
 import { createEffect, createStore, onSettled, Show, snapshot } from "solid-js";
 import { render } from "@solidjs/web";
 import {
-  AVISO_DE_SAIDA,
-  CanalDaSessao,
   DURACAO_DA_QUARENTENA,
   DURACAO_DA_SESSAO,
   FALHAS_ATE_A_QUARENTENA,
@@ -22,7 +20,6 @@ type Situacao = keyof typeof MENSAGENS | "quarentena";
 type Estado = {
   nome: string;
   senha: string;
-  senhaVisivel: boolean;
   situacao: Situacao;
   segundos: number;
   falhas: number;
@@ -32,18 +29,15 @@ type Estado = {
 type Acao =
   | { tipo: "nome"; valor: string }
   | { tipo: "senha"; valor: string }
-  | { tipo: "exibir" }
   | { tipo: "tentar" }
   | { tipo: "resposta"; valida: boolean }
   | { tipo: "tique" }
   | { tipo: "tiqueDaQuarentena" }
-  | { tipo: "sair" }
-  | { tipo: "avisoDeSaida" };
+  | { tipo: "sair" };
 
 const INICIAL: Estado = {
   nome: "",
   senha: "",
-  senhaVisivel: false,
   situacao: "desconectado",
   segundos: 0,
   falhas: 0,
@@ -56,14 +50,11 @@ function reducer(estado: Estado, acao: Acao): Estado {
       return { ...estado, nome: acao.valor };
     case "senha":
       return { ...estado, senha: acao.valor };
-    case "exibir":
-      return { ...estado, senhaVisivel: !estado.senhaVisivel };
     case "tentar":
       // Zera aqui, e não no efeito, que roda depois da pintura: a sessão
       // nova mostraria por um quadro o tempo da anterior.
       return {
         ...estado,
-        senhaVisivel: false,
         situacao: "conectando",
         segundos: 0,
       };
@@ -91,12 +82,6 @@ function reducer(estado: Estado, acao: Acao): Estado {
         : { ...estado, falhas: 0, situacao: "desconectado" };
     case "sair":
       return { ...estado, situacao: "desconectado" };
-    case "avisoDeSaida":
-      // O aviso encerra só a sessão em andamento: a tentativa e a falha
-      // ficam como estão.
-      return estado.situacao === "conectado"
-        ? { ...estado, situacao: "encerradaNoutraAba" }
-        : estado;
   }
 }
 
@@ -134,17 +119,6 @@ function PainelDeLogin() {
   // Sem isto, a tentativa continua fora da página.
   onSettled(() => () => controlador?.abort());
 
-  // O canal do aviso às outras abas vive com a tela.
-  let canal: CanalDaSessao | undefined;
-  onSettled(() => {
-    const aberto = new CanalDaSessao();
-    canal = aberto;
-    aberto.addEventListener("message", (evento) => {
-      if (evento.data === AVISO_DE_SAIDA) despachar({ tipo: "avisoDeSaida" });
-    });
-    return () => aberto.close();
-  });
-
   function tentar() {
     controlador?.abort();
     const atual = new AbortController();
@@ -169,30 +143,18 @@ function PainelDeLogin() {
           }
         />
       </label>
-      <div class="senha">
-        <label>
-          Senha{" "}
-          <input
-            name="senha"
-            type={estado.senhaVisivel ? "text" : "password"}
-            autocomplete="current-password"
-            value={estado.senha}
-            onInput={(e) =>
-              despachar({ tipo: "senha", valor: e.currentTarget.value })
-            }
-          />
-        </label>
-        <button
-          type="button"
-          class="exibir"
-          role="switch"
-          aria-checked={estado.senhaVisivel ? "true" : "false"}
-          aria-label="Exibir senha"
-          onClick={() => despachar({ tipo: "exibir" })}
-        >
-          Exibir
-        </button>
-      </div>
+      <label>
+        Senha{" "}
+        <input
+          name="senha"
+          type="password"
+          autocomplete="current-password"
+          value={estado.senha}
+          onInput={(e) =>
+            despachar({ tipo: "senha", valor: e.currentTarget.value })
+          }
+        />
+      </label>
       <button
         type="button"
         class="entrar"
@@ -217,10 +179,7 @@ function PainelDeLogin() {
         <button
           type="button"
           class="sair"
-          onClick={() => {
-            despachar({ tipo: "sair" });
-            canal?.postMessage(AVISO_DE_SAIDA);
-          }}
+          onClick={() => despachar({ tipo: "sair" })}
         >
           Sair
         </button>

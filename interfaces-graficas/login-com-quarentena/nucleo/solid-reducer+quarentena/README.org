@@ -200,3 +200,19 @@ Cada edição leva a classe e o que a acusou; no dominó acusado pelo
 * Para o autor confirmar
 
 - A falta da guarda de =tentar()=, como na origem.
+
+* Mudança: sem a senha mostrada e sem o Sair noutra aba (tcc-1g7s)
+
+  O Login volta à especificação de Berry e Serrano (2020, p. 534-535),
+  sem o Exibir e sem o =BroadcastChannel=. Aqui saíram as mesmas linhas
+  que em =../solid-reducer/=, cuja seção de mesmo título as lista e
+  aponta para a receita: o =<div class="senha">= com o =<button= de
+  =class="exibir"=, =senhaVisivel=, as ações ={ tipo: "exibir" }= e
+  ={ tipo: "avisoDeSaida" }= com os casos e a situação
+  ="encerradaNoutraAba"=, o =let canal: CanalDaSessao | undefined;= com
+  o =onSettled= dele, o =canal?.postMessage(AVISO_DE_SAIDA);= do Sair e,
+  do =import= do domínio, =AVISO_DE_SAIDA= e =CanalDaSessao=. A
+  quarentena (=falhas=, =restantes=, ={ tipo: "tiqueDaQuarentena" }= e
+  o relógio dela) não muda.
+
+  Conformidade desta pasta: 29 de 29, com =tsc= limpo.

@@ -10,13 +10,13 @@ index f51a922..1d9420e 100644
    "type": "module",
    "description": "Login com Quarentena em Solid com reducer (orquestração por mensagem, propagação granular)",
 diff --git a/solid-reducer/src/main.tsx b/solid-reducer+quarentena/src/main.tsx
-index 2545cad..edb114b 100644
+index 1f4020f..fa7a9bf 100644
 --- a/solid-reducer/src/main.tsx
 +++ b/solid-reducer+quarentena/src/main.tsx
-@@ -3,18 +3,21 @@ import { render } from "@solidjs/web";
+@@ -1,24 +1,29 @@
+ import { createEffect, createStore, onSettled, Show, snapshot } from "solid-js";
+ import { render } from "@solidjs/web";
  import {
-   AVISO_DE_SAIDA,
-   CanalDaSessao,
 +  DURACAO_DA_QUARENTENA,
    DURACAO_DA_SESSAO,
 +  FALHAS_ATE_A_QUARENTENA,
@@ -37,8 +37,7 @@ index 2545cad..edb114b 100644
  
  type Estado = {
    nome: string;
-@@ -22,6 +25,8 @@ type Estado = {
-   senhaVisivel: boolean;
+   senha: string;
    situacao: Situacao;
    segundos: number;
 +  falhas: number;
@@ -46,16 +45,16 @@ index 2545cad..edb114b 100644
  };
  
  type Acao =
-@@ -31,6 +36,7 @@ type Acao =
+@@ -27,6 +32,7 @@ type Acao =
    | { tipo: "tentar" }
    | { tipo: "resposta"; valida: boolean }
    | { tipo: "tique" }
 +  | { tipo: "tiqueDaQuarentena" }
-   | { tipo: "sair" }
-   | { tipo: "avisoDeSaida" };
+   | { tipo: "sair" };
  
-@@ -40,6 +46,8 @@ const INICIAL: Estado = {
-   senhaVisivel: false,
+ const INICIAL: Estado = {
+@@ -34,6 +40,8 @@ const INICIAL: Estado = {
+   senha: "",
    situacao: "desconectado",
    segundos: 0,
 +  falhas: 0,
@@ -63,7 +62,7 @@ index 2545cad..edb114b 100644
  };
  
  function reducer(estado: Estado, acao: Acao): Estado {
-@@ -59,14 +67,28 @@ function reducer(estado: Estado, acao: Acao): Estado {
+@@ -50,14 +58,28 @@ function reducer(estado: Estado, acao: Acao): Estado {
          situacao: "conectando",
          segundos: 0,
        };
@@ -93,8 +92,8 @@ index 2545cad..edb114b 100644
 +        : { ...estado, falhas: 0, situacao: "desconectado" };
      case "sair":
        return { ...estado, situacao: "desconectado" };
-     case "avisoDeSaida":
-@@ -99,6 +121,16 @@ function PainelDeLogin() {
+   }
+@@ -84,6 +106,16 @@ function PainelDeLogin() {
      },
    );
  
@@ -111,7 +110,7 @@ index 2545cad..edb114b 100644
    // Sem isto, a tentativa continua fora da página.
    onSettled(() => () => controlador?.abort());
  
-@@ -164,13 +196,21 @@ function PainelDeLogin() {
+@@ -126,13 +158,21 @@ function PainelDeLogin() {
        <button
          type="button"
          class="entrar"

@@ -14,7 +14,7 @@ index a701f59..f51a922 100644
      "dev": "vite",
      "build": "tsc -p . && vite build",
 diff --git a/solid/src/main.tsx b/solid-reducer/src/main.tsx
-index 459a6af..2545cad 100644
+index 973dd9c..1f4020f 100644
 --- a/solid/src/main.tsx
 +++ b/solid-reducer/src/main.tsx
 @@ -1,4 +1,4 @@
@@ -22,15 +22,14 @@ index 459a6af..2545cad 100644
 +import { createEffect, createStore, onSettled, Show, snapshot } from "solid-js";
  import { render } from "@solidjs/web";
  import {
-   AVISO_DE_SAIDA,
-@@ -16,52 +16,110 @@ import "../../../estilo.css";
+   DURACAO_DA_SESSAO,
+@@ -14,26 +14,75 @@ import "../../../estilo.css";
  
  type Situacao = keyof typeof MENSAGENS;
  
 +type Estado = {
 +  nome: string;
 +  senha: string;
-+  senhaVisivel: boolean;
 +  situacao: Situacao;
 +  segundos: number;
 +};
@@ -38,17 +37,14 @@ index 459a6af..2545cad 100644
 +type Acao =
 +  | { tipo: "nome"; valor: string }
 +  | { tipo: "senha"; valor: string }
-+  | { tipo: "exibir" }
 +  | { tipo: "tentar" }
 +  | { tipo: "resposta"; valida: boolean }
 +  | { tipo: "tique" }
-+  | { tipo: "sair" }
-+  | { tipo: "avisoDeSaida" };
++  | { tipo: "sair" };
 +
 +const INICIAL: Estado = {
 +  nome: "",
 +  senha: "",
-+  senhaVisivel: false,
 +  situacao: "desconectado",
 +  segundos: 0,
 +};
@@ -59,14 +55,11 @@ index 459a6af..2545cad 100644
 +      return { ...estado, nome: acao.valor };
 +    case "senha":
 +      return { ...estado, senha: acao.valor };
-+    case "exibir":
-+      return { ...estado, senhaVisivel: !estado.senhaVisivel };
 +    case "tentar":
 +      // Zera aqui, e não no efeito, que roda depois da pintura: a sessão
 +      // nova mostraria por um quadro o tempo da anterior.
 +      return {
 +        ...estado,
-+        senhaVisivel: false,
 +        situacao: "conectando",
 +        segundos: 0,
 +      };
@@ -80,19 +73,12 @@ index 459a6af..2545cad 100644
 +    }
 +    case "sair":
 +      return { ...estado, situacao: "desconectado" };
-+    case "avisoDeSaida":
-+      // O aviso encerra só a sessão em andamento: a tentativa e a falha
-+      // ficam como estão.
-+      return estado.situacao === "conectado"
-+        ? { ...estado, situacao: "encerradaNoutraAba" }
-+        : estado;
 +  }
 +}
 +
  function PainelDeLogin() {
 -  const [nome, setNome] = createSignal("");
 -  const [senha, setSenha] = createSignal("");
--  const [senhaVisivel, setSenhaVisivel] = createSignal(false);
 -  const [situacao, setSituacao] = createSignal<Situacao>("desconectado");
 -  const [segundos, setSegundos] = createSignal(0);
 +  // O setter troca o primeiro nível pelo objeto que o reducer devolve e
@@ -127,24 +113,7 @@ index 459a6af..2545cad 100644
  
    // Sem isto, a tentativa continua fora da página.
    onSettled(() => () => controlador?.abort());
- 
--  // O canal do aviso às outras abas vive com a tela. O aviso encerra só a
--  // sessão em andamento: a tentativa e a falha ficam como estão.
-+  // O canal do aviso às outras abas vive com a tela.
-   let canal: CanalDaSessao | undefined;
-   onSettled(() => {
-     const aberto = new CanalDaSessao();
-     canal = aberto;
-     aberto.addEventListener("message", (evento) => {
--      if (evento.data === AVISO_DE_SAIDA && situacao() === "conectado")
--        setSituacao("encerradaNoutraAba");
-+      if (evento.data === AVISO_DE_SAIDA) despachar({ tipo: "avisoDeSaida" });
-     });
-     return () => aberto.close();
-   });
- 
-   function tentar() {
--    setSenhaVisivel(false);
+@@ -42,9 +91,9 @@ function PainelDeLogin() {
      controlador?.abort();
      const atual = new AbortController();
      controlador = atual;
@@ -157,7 +126,7 @@ index 459a6af..2545cad 100644
        ignorarCancelamento,
      );
    }
-@@ -73,8 +131,10 @@ function PainelDeLogin() {
+@@ -56,8 +105,10 @@ function PainelDeLogin() {
          <input
            name="nome"
            autocomplete="username"
@@ -169,35 +138,19 @@ index 459a6af..2545cad 100644
 +          }
          />
        </label>
-       <div class="senha">
-@@ -82,19 +142,21 @@ function PainelDeLogin() {
-           Senha{" "}
-           <input
-             name="senha"
--            type={senhaVisivel() ? "text" : "password"}
-+            type={estado.senhaVisivel ? "text" : "password"}
-             autocomplete="current-password"
--            value={senha()}
--            onInput={(e) => setSenha(e.currentTarget.value)}
-+            value={estado.senha}
-+            onInput={(e) =>
-+              despachar({ tipo: "senha", valor: e.currentTarget.value })
-+            }
-           />
-         </label>
-         <button
-           type="button"
-           class="exibir"
-           role="switch"
--          aria-checked={senhaVisivel() ? "true" : "false"}
-+          aria-checked={estado.senhaVisivel ? "true" : "false"}
-           aria-label="Exibir senha"
--          onClick={() => setSenhaVisivel(!senhaVisivel())}
-+          onClick={() => despachar({ tipo: "exibir" })}
-         >
-           Exibir
-         </button>
-@@ -102,21 +164,21 @@ function PainelDeLogin() {
+       <label>
+@@ -66,27 +117,29 @@ function PainelDeLogin() {
+           name="senha"
+           type="password"
+           autocomplete="current-password"
+-          value={senha()}
+-          onInput={(e) => setSenha(e.currentTarget.value)}
++          value={estado.senha}
++          onInput={(e) =>
++            despachar({ tipo: "senha", valor: e.currentTarget.value })
++          }
+         />
+       </label>
        <button
          type="button"
          class="entrar"
@@ -218,9 +171,8 @@ index 459a6af..2545cad 100644
          <button
            type="button"
            class="sair"
-           onClick={() => {
--            setSituacao("desconectado");
-+            despachar({ tipo: "sair" });
-             canal?.postMessage(AVISO_DE_SAIDA);
-           }}
+-          onClick={() => setSituacao("desconectado")}
++          onClick={() => despachar({ tipo: "sair" })}
          >
+           Sair
+         </button>
