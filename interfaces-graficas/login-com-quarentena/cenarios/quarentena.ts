@@ -37,7 +37,7 @@ export default function registrar(
       await tela.avancar(1000);
       expect(await tela.situacao()).toBe("Desconectado.");
       expect((await tela.estado()).entrar).toBe(true);
-      expect(await tela.abertos()).toBe(1);
+      expect(await tela.abertos()).toBe(0);
       await falhar(1);
       expect(await tela.situacao()).toBe("Nome ou senha incorretos.");
     });
@@ -64,7 +64,7 @@ export default function registrar(
 
     it("sair da tela para a quarentena", async () => {
       await falhar(3);
-      expect(await tela.abertos()).toBe(2);
+      expect(await tela.abertos()).toBe(1);
       await tela.sairDaTela();
       expect(await tela.abertos()).toBe(0);
       await tela.voltarATela();

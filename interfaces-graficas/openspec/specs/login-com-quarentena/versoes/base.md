@@ -12,7 +12,8 @@ vive só enquanto ela vive.
 ### Requirement: Começa desconectado
 
 A interface deve abrir com a situação "Desconectado.", os campos "Nome" e
-"Senha" vazios, o "Entrar" desabilitado e sem tempo de sessão nem "Sair".
+"Senha" vazios, a senha mascarada (o campo do tipo `password`), o
+"Entrar" desabilitado e sem tempo de sessão nem "Sair".
 
 #### Scenario: 1 começa desconectado
 
@@ -20,44 +21,7 @@ A interface deve abrir com a situação "Desconectado.", os campos "Nome" e
 - **ENTÃO** a situação mostra "Desconectado."
 - **E** não há tempo de sessão nem "Sair" na tela
 - **E** o "Entrar" está desabilitado
-
-### Requirement: Senha oculta ou visível
-
-O botão "Exibir", ao lado do campo "Senha", com `aria-label` "Exibir
-senha" e `role="switch"`, deve alternar o campo entre o texto oculto e o
-visível e dizer em `aria-checked` se a senha está visível
-(`@govbr-ds/core` 3.7.0, *input-buttons*). A senha começa oculta, e o
-"Entrar" a oculta de novo, para o navegador não a guardar como valor já
-digitado e não a oferecer no preenchimento automático de campos que não
-são de senha (GOV.UK Design System, *Password input*).
-
-#### Scenario: 15 senha começa oculta
-
-- **QUANDO** a interface abre
-- **ENTÃO** o campo "Senha" é do tipo `password`
-- **E** o "Exibir" tem `aria-checked` "false"
-
-#### Scenario: 15 Exibir mostra a senha
-
-- **DADO** o nome "ana" e a senha "segredo"
-- **QUANDO** o usuário clica no "Exibir"
-- **ENTÃO** o campo "Senha" é do tipo `text`
-- **E** o "Exibir" tem `aria-checked` "true"
-
-#### Scenario: 15 Exibir de novo oculta a senha
-
-- **DADO** a senha "segredo" visível
-- **QUANDO** o usuário clica no "Exibir"
-- **ENTÃO** o campo "Senha" é do tipo `password`
-- **E** o "Exibir" tem `aria-checked` "false"
-
-#### Scenario: 15 Entrar oculta a senha
-
-- **DADO** a senha "segredo" visível
-- **QUANDO** o usuário clica no "Entrar"
-- **ENTÃO** o campo "Senha" é do tipo `password`, com o texto "segredo"
-- **E** o "Exibir" tem `aria-checked` "false"
-- **E** a situação mostra "Conectando…"
+- **E** o campo "Senha" é do tipo `password`
 
 ### Requirement: Entrar habilitado
 
@@ -97,7 +61,7 @@ nome "ana" com a senha "segredo".
 
 - **DADO** a tentativa com a senha "errada" em andamento há 500 ms, com a requisição aberta
 - **QUANDO** o usuário digita a senha "segredo" e clica no "Entrar"
-- **ENTÃO** `contarAbertos()` dá 2, o canal e a requisição da tentativa nova
+- **ENTÃO** `contarAbertos()` dá 1, a requisição da tentativa nova
 
 #### Scenario: 5 resposta da tentativa substituída não aparece
 
@@ -117,7 +81,7 @@ nome "ana" com a senha "segredo".
 - **DADO** a sessão encerrada por uma tentativa nova
 - **QUANDO** passam 900 ms, antes da resposta
 - **ENTÃO** a situação continua "Conectando…", sem tempo de sessão
-- **E** `contarAbertos()` dá 2, o canal e a requisição da tentativa
+- **E** `contarAbertos()` dá 1, a requisição da tentativa
 
 ### Requirement: Falha
 
@@ -196,76 +160,13 @@ tempo de sessão e o "Sair" somem, e o relógio da sessão para.
 - **QUANDO** o usuário clica no "Sair"
 - **ENTÃO** a situação mostra "Desconectado."
 - **E** não há tempo de sessão nem "Sair" na tela
-- **E** `contarAbertos()` dá 1, o canal
+- **E** `contarAbertos()` dá 0
 
 #### Scenario: 10 relógio parado depois de Sair
 
 - **DADO** a sessão encerrada pelo "Sair"
 - **QUANDO** passam 5 s
 - **ENTÃO** a situação continua "Desconectado.", sem tempo de sessão
-
-### Requirement: Sair noutra aba
-
-O "Sair" deve avisar as outras abas da mesma origem por um
-`BroadcastChannel` de nome fixo no domínio, "login-com-quarentena". A
-aba em sessão que recebe o aviso a encerra como no "Sair" e mostra
-"Sessão encerrada noutra aba.", para o usuário que saiu num computador
-compartilhado não deixar outra aba conectada. O aviso não muda a aba sem
-sessão nem a tentativa em andamento, e não volta à aba que o enviou. A
-expiração e o "Entrar" não avisam.
-
-#### Scenario: 17 Sair noutra aba encerra a sessão desta
-
-- **DADO** uma sessão em andamento nesta aba e noutra
-- **QUANDO** o usuário clica no "Sair" da outra aba
-- **ENTÃO** a situação desta mostra "Sessão encerrada noutra aba."
-- **E** não há tempo de sessão nem "Sair" nesta aba
-- **E** `contarAbertos()` desta dá 1, o canal
-
-#### Scenario: 17 a aba que saiu mostra Desconectado
-
-- **DADO** uma sessão em andamento nesta aba e noutra
-- **QUANDO** o usuário clica no "Sair" da outra aba
-- **ENTÃO** a situação da outra mostra "Desconectado."
-
-#### Scenario: 17 Sair noutra aba não muda a tentativa desta
-
-- **DADO** uma tentativa com a senha "segredo" em andamento nesta aba e uma sessão noutra
-- **QUANDO** o usuário clica no "Sair" da outra aba
-- **ENTÃO** a situação desta continua "Conectando…"
-- **E** `contarAbertos()` desta dá 2, o canal e a requisição
-
-#### Scenario: 17 a tentativa conecta depois do aviso
-
-- **DADO** a tentativa desta aba, que recebeu o aviso do "Sair" da outra
-- **QUANDO** passa 1 s
-- **ENTÃO** a situação desta mostra "Conectado."
-
-#### Scenario: 17 Sair noutra aba não muda esta desconectada
-
-- **DADO** esta aba desconectada, como abriu, e uma sessão noutra
-- **QUANDO** o usuário clica no "Sair" da outra aba
-- **ENTÃO** a situação desta continua "Desconectado."
-
-#### Scenario: 17 Sair noutra aba não muda a falha desta
-
-- **DADO** a tentativa desta aba com a senha "errada", recusada, e uma sessão noutra
-- **QUANDO** o usuário clica no "Sair" da outra aba
-- **ENTÃO** a situação desta continua "Nome ou senha incorretos."
-
-#### Scenario: 17 expiração não avisa as outras abas
-
-- **DADO** uma sessão de 9 s
-- **QUANDO** passa 1 s
-- **ENTÃO** a situação mostra "Desconectado."
-- **E** nenhum aviso sai pelo canal "login-com-quarentena"
-
-#### Scenario: 17 Entrar na sessão não avisa as outras abas
-
-- **DADO** uma sessão em andamento, com a senha "segredo"
-- **QUANDO** o usuário clica no "Entrar"
-- **ENTÃO** a situação mostra "Conectando…"
-- **E** nenhum aviso sai pelo canal "login-com-quarentena"
 
 ### Requirement: Expiração
 
@@ -284,7 +185,7 @@ Aos 10 s de sessão, a sessão deve se encerrar como no "Sair".
 - **QUANDO** passa 1 s
 - **ENTÃO** a situação mostra "Desconectado."
 - **E** não há tempo de sessão nem "Sair" na tela
-- **E** `contarAbertos()` dá 1, o canal
+- **E** `contarAbertos()` dá 0
 
 ### Requirement: Situação anunciada
 
@@ -301,16 +202,15 @@ sem que ela receba o foco (WCAG 2.2, critério 4.1.3).
 ### Requirement: Limpeza ao sair da tela
 
 Ao sair da tela, a interface deve sair da página sem deixar requisição,
-relógio, canal nem inscrição aberta, para o usuário não gastar rede e
+relógio nem inscrição aberta, para o usuário não gastar rede e
 bateria com um login que não vê: `contarAbertos()` e `contarInscricoes()`,
-do domínio, dão 0. O canal abre com a
-tela. Ao voltar à tela, ela deve abrir como da primeira vez. A tela é a
-rota da página que a hospeda: "#/" é a página sem a interface, e qualquer
-outra rota, inclusive sem hash, a tem.
+do domínio, dão 0. Ao voltar à tela, ela deve abrir como da primeira
+vez. A tela é a rota da página que a hospeda: "#/" é a página sem a
+interface, e qualquer outra rota, inclusive sem hash, a tem.
 
-#### Scenario: 13 sair na sessão fecha o relógio e o canal
+#### Scenario: 13 sair na sessão fecha o relógio
 
-- **DADO** uma sessão em andamento, com o relógio e o canal abertos
+- **DADO** uma sessão em andamento, com o relógio aberto
 - **QUANDO** a página vai à rota "#/", sem a interface
 - **ENTÃO** a interface não está na página
 - **E** `contarAbertos()` dá 0
@@ -325,7 +225,7 @@ outra rota, inclusive sem hash, a tem.
 
 #### Scenario: 14 sair na tentativa cancela a requisição
 
-- **DADO** uma tentativa em andamento, com a requisição e o canal abertos
+- **DADO** uma tentativa em andamento, com a requisição aberta
 - **QUANDO** a página vai à rota "#/", sem a interface
 - **ENTÃO** `contarAbertos()` dá 0
 - **E** `contarInscricoes()` dá 0

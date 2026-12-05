@@ -7,10 +7,6 @@ import { expect } from "vitest";
 import { Tela, dado, e, quando } from "../../conformidade/tela.ts";
 import type { RegistrarRequisito } from "../../conformidade/tela.ts";
 
-const EXIBIR = 'button[role="switch"][aria-label="Exibir senha"]';
-// O prazo do aviso do "Sair" no sairNa, contado no Node.
-const PRAZO_DO_AVISO_MS = 2000;
-
 class Login extends Tela {
   situacao = () => this.texto(".situacao");
   tempo = () => this.texto(".relogio");
@@ -50,95 +46,6 @@ class Login extends Tela {
     await this.avancar(1000 + segundos * 1000);
   }
   tipoDaSenha = () => this.atributo('[name="senha"]', "type");
-  // O Exibir se acha pelo papel e pelo nome que a especificação pede, para
-  // o botão sem eles não passar.
-  exibida = () => this.atributo(EXIBIR, "aria-checked");
-  exibir = () => this.clicar(EXIBIR);
-  // Conta, daqui em diante, as mensagens que a página envia pelo canal do
-  // aviso: o postMessage do protótipo do BroadcastChannel, que o canal da
-  // interface herda, passa a somar antes de enviar.
-  async contarAvisos() {
-    await this.avaliar((nome) => {
-      const pagina = globalThis as unknown as { avisos: number };
-      pagina.avisos = 0;
-      // O original se chama com o canal de this, pelo call.
-      // eslint-disable-next-line @typescript-eslint/unbound-method
-      const enviar = BroadcastChannel.prototype.postMessage;
-      BroadcastChannel.prototype.postMessage = function (mensagem: unknown) {
-        if (this.name === nome) pagina.avisos++;
-        enviar.call(this, mensagem);
-      };
-    }, "login-com-quarentena");
-  }
-  avisos = () =>
-    this.avaliar(
-      () => (globalThis as unknown as { avisos: number }).avisos,
-      null,
-    );
-  // Abre na página um canal do teste, depois do da interface, que guarda a
-  // chegada do próximo aviso.
-  async ouvirAviso() {
-    await this.avaliar((nome) => {
-      const canal = new BroadcastChannel(nome);
-      (globalThis as unknown as { aviso: Promise<void> }).aviso = new Promise(
-        (recebeu) => {
-          canal.onmessage = () => {
-            canal.close();
-            recebeu();
-          };
-        },
-      );
-    }, "login-com-quarentena");
-  }
-  // Espera o aviso que o ouvirAviso guardou. O que não chega no
-  // PRAZO_DO_AVISO_MS, contado no Node, porque a página tem o relógio falso,
-  // falha o passo, sem esperar o prazo do gancho do Vitest.
-  async esperarAviso(aba: string) {
-    let prazo: ReturnType<typeof setTimeout> | undefined;
-    await Promise.race([
-      this.avaliar(
-        () => (globalThis as unknown as { aviso: Promise<void> }).aviso,
-        null,
-      ),
-      new Promise((_, falhar) => {
-        prazo = setTimeout(
-          () =>
-            falhar(
-              new Error(
-                `nenhum aviso do "Sair" chegou à ${aba} em ${PRAZO_DO_AVISO_MS} ms`,
-              ),
-            ),
-          PRAZO_DO_AVISO_MS,
-        );
-      }),
-    ]).finally(() => clearTimeout(prazo));
-  }
-  // O "Sair" da outra aba, e a espera do aviso nas duas. O BroadcastChannel
-  // entrega a mensagem aos canais de uma página na ordem em que se criaram,
-  // menos ao que a enviou, e o do teste abre depois dos da interface: quando
-  // ele recebe, os da interface já receberam. Nesta aba, é o aviso que o
-  // cenário confere; na que saiu, o que voltasse a ela por outro canal da
-  // interface, que a especificação proíbe. A aba que saiu conta também o
-  // que enviou, e o aviso tem de aparecer na contagem: é o controle de que o
-  // contarAvisos vê o envio da interface, sem o qual os cenários que esperam
-  // 0 passariam com o contador cego. A especificação não diz quantas
-  // mensagens o aviso leva, e o controle pede só uma ou mais; a contagem
-  // que some da página, undefined, também falha. Depois, as duas escoam,
-  // para a tela que o aviso mudou já estar na página quando o cenário a ler.
-  async sairNa(outra: Login) {
-    await this.ouvirAviso();
-    await outra.ouvirAviso();
-    await outra.contarAvisos();
-    await outra.clicar(".sair");
-    await Promise.all([
-      this.esperarAviso("aba que fica"),
-      outra.esperarAviso("aba que saiu"),
-    ]);
-    if (!((await outra.avisos()) >= 1))
-      throw new Error('a aba que saiu não contou o aviso do "Sair"');
-    await this.escoar();
-    await outra.escoar();
-  }
 }
 export function criarTela() {
   return new Login();
@@ -153,49 +60,11 @@ export default function base(tela: Login, requisito: RegistrarRequisito) {
 
   requisito("Começa desconectado", (it) => {
     it("1 começa desconectado", async () => {
-      expect(await tela.estado()).toEqual({ ...desconectado, entrar: false });
-    });
-  });
-
-  requisito("Senha oculta ou visível", (it) => {
-    it("15 senha começa oculta", async () => {
-      expect([await tela.tipoDaSenha(), await tela.exibida()]).toEqual([
+      expect([await tela.estado(), await tela.tipoDaSenha()]).toEqual([
+        { ...desconectado, entrar: false },
         "password",
-        "false",
       ]);
     });
-    dado(
-      'o nome "ana" e a senha "segredo"',
-      () => tela.preencher("ana", "segredo"),
-      () => {
-        quando('o usuário clica no "Exibir"', tela.exibir, () => {
-          it("15 Exibir mostra a senha", async () => {
-            expect([await tela.tipoDaSenha(), await tela.exibida()]).toEqual([
-              "text",
-              "true",
-            ]);
-          });
-          e('o usuário clica de novo no "Exibir"', tela.exibir, () => {
-            it("15 Exibir de novo oculta a senha", async () => {
-              expect([await tela.tipoDaSenha(), await tela.exibida()]).toEqual([
-                "password",
-                "false",
-              ]);
-            });
-          });
-          e('o usuário clica no "Entrar"', tela.entrar, () => {
-            it("15 Entrar oculta a senha", async () => {
-              expect([
-                await tela.tipoDaSenha(),
-                await tela.valor("senha"),
-                await tela.exibida(),
-                await tela.situacao(),
-              ]).toEqual(["password", "segredo", "false", "Conectando…"]);
-            });
-          });
-        });
-      },
-    );
   });
 
   requisito("Entrar habilitado", (it) => {
@@ -257,7 +126,7 @@ export default function base(tela: Login, requisito: RegistrarRequisito) {
           },
           () => {
             it("5 tentativa nova cancela a anterior", async () => {
-              expect(await tela.abertos()).toBe(2);
+              expect(await tela.abertos()).toBe(1);
             });
             e(
               "passam 600 ms, quando a primeira teria respondido",
@@ -295,7 +164,7 @@ export default function base(tela: Login, requisito: RegistrarRequisito) {
                   await tela.situacao(),
                   await tela.tempo(),
                   await tela.abertos(),
-                ]).toEqual(["Conectando…", null, 2]);
+                ]).toEqual(["Conectando…", null, 1]);
               });
             },
           );
@@ -466,7 +335,7 @@ export default function base(tela: Login, requisito: RegistrarRequisito) {
                 abertos: await tela.abertos(),
               }).toEqual({
                 ...desconectado,
-                abertos: 1,
+                abertos: 0,
               });
             });
             e(
@@ -483,155 +352,6 @@ export default function base(tela: Login, requisito: RegistrarRequisito) {
             );
           },
         );
-      },
-    );
-  });
-
-  requisito("Sair noutra aba", (it) => {
-    let outra: Login;
-    dado(
-      "uma sessão em andamento nesta aba e noutra",
-      async () => {
-        outra = await tela.outraAba(() => new Login());
-        await outra.sessaoDe(0);
-        await tela.sessaoDe(0);
-      },
-      () => {
-        quando(
-          'o usuário clica no "Sair" da outra aba',
-          () => tela.sairNa(outra),
-          () => {
-            it("17 Sair noutra aba encerra a sessão desta", async () => {
-              const { situacao, tempo, sair } = await tela.estado();
-              expect({
-                situacao,
-                tempo,
-                sair,
-                abertos: await tela.abertos(),
-              }).toEqual({
-                situacao: "Sessão encerrada noutra aba.",
-                tempo: null,
-                sair: false,
-                abertos: 1,
-              });
-            });
-            it("17 a aba que saiu mostra Desconectado", async () => {
-              expect(await outra.situacao()).toBe("Desconectado.");
-            });
-          },
-        );
-      },
-    );
-
-    dado(
-      'uma tentativa com a senha "segredo" em andamento nesta aba e uma sessão noutra',
-      async () => {
-        outra = await tela.outraAba(() => new Login());
-        await outra.sessaoDe(0);
-        await tela.tentar("segredo");
-      },
-      () => {
-        quando(
-          'o usuário clica no "Sair" da outra aba',
-          () => tela.sairNa(outra),
-          () => {
-            it("17 Sair noutra aba não muda a tentativa desta", async () => {
-              expect([await tela.situacao(), await tela.abertos()]).toEqual([
-                "Conectando…",
-                2,
-              ]);
-            });
-            e(
-              "passa 1 s",
-              () => tela.avancar(1000),
-              () => {
-                it("17 a tentativa conecta depois do aviso", async () => {
-                  expect(await tela.situacao()).toBe("Conectado.");
-                });
-              },
-            );
-          },
-        );
-      },
-    );
-
-    dado(
-      "esta aba desconectada, como abriu, e uma sessão noutra",
-      async () => {
-        outra = await tela.outraAba(() => new Login());
-        await outra.sessaoDe(0);
-      },
-      () => {
-        quando(
-          'o usuário clica no "Sair" da outra aba',
-          () => tela.sairNa(outra),
-          () => {
-            it("17 Sair noutra aba não muda esta desconectada", async () => {
-              expect(await tela.situacao()).toBe("Desconectado.");
-            });
-          },
-        );
-      },
-    );
-
-    dado(
-      'a tentativa desta aba com a senha "errada", recusada, e uma sessão noutra',
-      async () => {
-        outra = await tela.outraAba(() => new Login());
-        await outra.sessaoDe(0);
-        await tela.tentar("errada");
-        await tela.avancar(1000);
-      },
-      () => {
-        quando(
-          'o usuário clica no "Sair" da outra aba',
-          () => tela.sairNa(outra),
-          () => {
-            it("17 Sair noutra aba não muda a falha desta", async () => {
-              expect(await tela.situacao()).toBe("Nome ou senha incorretos.");
-            });
-          },
-        );
-      },
-    );
-
-    dado(
-      "uma sessão de 9 s",
-      async () => {
-        await tela.sessaoDe(9);
-        await tela.contarAvisos();
-      },
-      () => {
-        quando(
-          "passa 1 s",
-          () => tela.avancar(1000),
-          () => {
-            it("17 expiração não avisa as outras abas", async () => {
-              expect([await tela.situacao(), await tela.avisos()]).toEqual([
-                "Desconectado.",
-                0,
-              ]);
-            });
-          },
-        );
-      },
-    );
-
-    dado(
-      'uma sessão em andamento, com a senha "segredo"',
-      async () => {
-        await tela.sessaoDe(0);
-        await tela.contarAvisos();
-      },
-      () => {
-        quando('o usuário clica no "Entrar"', tela.entrar, () => {
-          it("17 Entrar na sessão não avisa as outras abas", async () => {
-            expect([await tela.situacao(), await tela.avisos()]).toEqual([
-              "Conectando…",
-              0,
-            ]);
-          });
-        });
       },
     );
   });
@@ -664,7 +384,7 @@ export default function base(tela: Login, requisito: RegistrarRequisito) {
                     abertos: await tela.abertos(),
                   }).toEqual({
                     ...desconectado,
-                    abertos: 1,
+                    abertos: 0,
                   });
                 });
               },
@@ -708,7 +428,7 @@ export default function base(tela: Login, requisito: RegistrarRequisito) {
   requisito("Limpeza ao sair da tela", (it) => {
     let naSessao: number;
     dado(
-      "uma sessão em andamento, com o relógio e o canal abertos",
+      "uma sessão em andamento, com o relógio aberto",
       async () => {
         await tela.sessaoDe(0);
         naSessao = await tela.abertos();
@@ -718,13 +438,13 @@ export default function base(tela: Login, requisito: RegistrarRequisito) {
           'a página vai à rota "#/", sem a interface',
           tela.sairDaTela,
           () => {
-            it("13 sair na sessão fecha o relógio e o canal", async () => {
+            it("13 sair na sessão fecha o relógio", async () => {
               expect([
                 naSessao,
                 await tela.existe(".painel"),
                 await tela.abertos(),
                 await tela.inscricoes(),
-              ]).toEqual([2, false, 0, 0]);
+              ]).toEqual([1, false, 0, 0]);
             });
             e(
               "passam 2 s, e a página volta à rota com a interface",
@@ -749,7 +469,7 @@ export default function base(tela: Login, requisito: RegistrarRequisito) {
 
     let naTentativa: number;
     dado(
-      "uma tentativa em andamento, com a requisição e o canal abertos",
+      "uma tentativa em andamento, com a requisição aberta",
       async () => {
         await tela.tentar("segredo");
         naTentativa = await tela.abertos();
@@ -766,7 +486,7 @@ export default function base(tela: Login, requisito: RegistrarRequisito) {
                 naTentativa,
                 await tela.abertos(),
                 await tela.inscricoes(),
-              ]).toEqual([2, 0, 0]);
+              ]).toEqual([1, 0, 0]);
             });
           },
         );

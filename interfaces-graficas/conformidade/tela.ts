@@ -63,7 +63,6 @@ export type Opcoes = {
 // classe com os dela.
 export class Tela {
   #pagina: Page | undefined;
-  #inicio: number | null = null;
 
   get pagina(): Page {
     if (!this.#pagina) throw new Error("a página só existe dentro de um it");
@@ -83,23 +82,8 @@ export class Tela {
   ): Promise<void> {
     await pagina.addInitScript(instalarRelogioFalso, inicio);
     await pagina.goto(endereco, { waitUntil: "load" });
-    this.#inicio = inicio;
     this.pagina = pagina;
     await this.escoar();
-  }
-
-  // Outra aba: uma página nova no mesmo contexto do navegador, no mesmo
-  // endereço e com o relógio falso do mesmo início; o contexto a fecha com o
-  // cenário. A tela da outra aba vem do criar, que o cenário passa com os
-  // argumentos do construtor da subclasse.
-  async outraAba<T extends Tela>(criar: () => T): Promise<T> {
-    const outra = criar();
-    await outra.abrir(
-      await this.pagina.context().newPage(),
-      this.pagina.url(),
-      this.#inicio,
-    );
-    return outra;
   }
 
   // Roda a função na página, com o argumento serializado. A função vai como

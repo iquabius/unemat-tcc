@@ -8,27 +8,23 @@ abrange.
 
 ## Estado
 
-O componente da primeira rodada deve guardar cinco estados: o nome e a senha digitados; se
-a senha está visível; a situação, uma das chaves das mensagens do
-domínio (desconectado, conectando, conectado, falha, encerrada noutra
-aba); e os segundos da sessão. É a estrutura do React, que agrupa o que
-muda junto e evita estados que se contradizem (react.dev, *Choosing the
-State Structure*): a sessão aberta não é um estado à parte, e sim a
-situação "conectado". A tentativa em andamento e o relógio da sessão são
-estado da coordenação, que a tela não mostra, como o canal do aviso às
-outras abas, que abre com a tela.
+O componente da primeira rodada deve guardar quatro estados: o nome e a
+senha digitados; a situação, uma das chaves das mensagens do domínio
+(desconectado, conectando, conectado, falha); e os segundos da sessão.
+É a estrutura do React, que agrupa o que muda junto e evita estados que
+se contradizem (react.dev, *Choosing the State Structure*): a sessão
+aberta não é um estado à parte, e sim a situação "conectado". A
+tentativa em andamento e o relógio da sessão são estado da coordenação,
+que a tela não mostra.
 
-- **Web Component**: o nome e a senha nos campos, a senha visível no
-  `type` do campo e no `aria-checked` do Exibir, a situação e a sessão
+- **Web Component**: o nome e a senha nos campos, a situação e a sessão
   nos nós já montados, e os segundos num campo privado, com a
   coordenação.
-- **Lit**: `@state()` para os cinco estados da tela, inclusive os
+- **Lit**: `@state()` para os quatro estados da tela, inclusive os
   segundos, que o Web Component guarda como estado da coordenação e que
   a tela mostra; campos privados para a coordenação.
-- **React**: `useState` para os cinco, e `useRef` para a tentativa e o
-  canal.
-- **Solid**: *signals* para os cinco e uma variável para a tentativa e
-  outra para o canal, que o `onSettled` preenche.
+- **React**: `useState` para os quatro, e `useRef` para a tentativa.
+- **Solid**: *signals* para os quatro e uma variável para a tentativa.
 
 Na versão com quarentena, a coordenação guarda a contagem de falhas,
 e a tela recebe os segundos restantes. No Web Component os segundos
@@ -63,25 +59,20 @@ enquanto ela corre e de `MENSAGENS` fora dela.
 ## Eventos
 
 O tratador da digitação deve copiar o texto para o estado; o Entrar
-cancela a tentativa anterior, para a sessão, oculta a senha e passa a
-situação a conectando, e a resposta a passa a conectado ou a falha; o
-Exibir alterna a senha visível; o Sair e o fim da sessão a passam a
-desconectado, e só o Sair avisa as outras abas; o aviso de outra aba
-passa a situação conectado a encerrada noutra aba e não muda as outras.
-A sessão começa com os segundos em zero. A saída da página cancela a
-tentativa, para o relógio e fecha o canal.
+cancela a tentativa anterior, para a sessão e passa a situação a
+conectando, e a resposta a passa a conectado ou a falha; o Sair e o fim
+da sessão a passam a desconectado. A sessão começa com os segundos em
+zero. A saída da página cancela a tentativa e para o relógio.
 
 - **Web Component** e **Lit**: o tratador para o relógio, e o início
-  da sessão, na resposta, o abre e zera os segundos; o canal abre no
-  `connectedCallback` e fecha no `disconnectedCallback`. No Web
+  da sessão, na resposta, o abre e zera os segundos; o
+  `disconnectedCallback` cancela a tentativa e para o relógio. No Web
   Component, o campo já é o estado, e o tratador da digitação só
   habilita o Entrar, sem cópia.
 - **React**: um efeito abre o relógio enquanto a situação é
   "conectado", e a limpeza dele o para (seção Declarado); o Entrar zera
-  os segundos, porque o efeito roda depois da pintura; um efeito sem
-  dependências abre o canal, e a limpeza dele o fecha.
-- **Solid**: o mesmo efeito abre o relógio e zera os segundos; o canal
-  abre no `onSettled` e fecha na limpeza que a função dele devolve.
+  os segundos, porque o efeito roda depois da pintura.
+- **Solid**: o mesmo efeito abre o relógio e zera os segundos.
 
 As falhas devem mudar só na resposta da tentativa ou no fim da
 quarentena. O Web Component abre o relógio na resposta da tentativa e
@@ -102,7 +93,7 @@ A contagem da quarentena deve usar a região de status existente.
 ## Componentes
 
 Um componente deve abranger a interface inteira, com os campos, o
-Exibir, o Entrar, a situação, o relógio e o Sair.
+Entrar, a situação, o relógio e o Sair.
 
 ## Declarado
 
