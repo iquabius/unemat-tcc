@@ -198,3 +198,33 @@ navegação passou aqui também e saiu antes do commit.
   =../web-component+reconexao+bolao+frequencia+filtro/README.org=, na tag v0.13,
   seção "Mudança: a mensagem sem resultado sai do domínio". Conformidade
   desta pasta: 45 de 45, e as capturas ficaram iguais às versionadas.
+
+* Mudança: sem a seleção do jogo e sem o palpite (tcc-1g7s)
+
+  Em 2026-12-04, as mesmas edições da pasta da primeira rodada (ADR
+  0002). A receita, os passos e as decisões estão em
+  [[file:../web-component/README.org][../web-component/README.org]],
+  seção de mesmo título. Aqui saíram:
+
+  - da marcação, o =<th>Palpite</th>=, o =<div class="navegacao">= com
+    os dois botões e o =<section class="detalhe">=; das linhas, a
+    célula =celula(formatarPlacar(jogo.palpite))=, o
+    =celulas.linha.tabIndex = 0;= e os ouvintes do clique e do
+    =keydown=, com o comentário deles;
+  - os campos =anterior=, =proximo=, =detalheJogo=, =detalheDados=,
+    =detalheValores= e =private selecionado?: string;=, os ouvintes do
+    Anterior e do Próximo e os métodos =selecionar(codigo: string |
+    undefined)=, =andar(passo: -1 | 1)= e =mostrarDetalhe=, com as
+    chamadas a =this.mostrarDetalhe()= e o
+    =celulas.linha.classList.toggle("alerta", noPalpite(jogo, placar));=
+    do =receber=;
+  - do filtro, a chamada =this.selecionar(= ... =: undefined,= no fim
+    do =mostrarFiltro=, que limpava a seleção fora do resultado e
+    recalculava o Anterior e o Próximo pelo =vizinhoVisivel=; o
+    comentário do =mostrarFiltro= ficou "As linhas fora do resultado se
+    escondem.";
+  - do =import= do domínio, =noPalpite= e =vizinhoVisivel=.
+
+  O comentário dos lotes deixou de citar o painel de detalhe. O campo
+  do filtro, o =filtrar=, a espera e o pedido não mudam. Conformidade
+  desta pasta: 23 de 23, com =tsc= limpo.

@@ -388,3 +388,114 @@ regra e não tem registro.
 
    Nenhuma fonte da forma idiomática: a troca é de termo, num
    comentário, sem API da tecnologia.
+
+* Mudança: sem a seleção do jogo e sem o palpite (tcc-1g7s)
+
+  Em 2026-12-04, o Placar ao Vivo perdeu a seleção do jogo, a barra do
+  "Anterior" e do "Próximo", o painel de detalhe e a coluna e o
+  destaque do palpite (ADR 0002), que a especificação e o contrato
+  tiraram no commit "Tira do Placar a seleção do jogo e o palpite". A
+  seção completa desta mudança fica aqui; a =web-component+filtro= e a
+  =web-component-effect= apontam para ela.
+
+** Receita, escrita antes da primeira tecnologia
+
+*** Objetivo
+
+    O Placar ao Vivo fica com a fonte, a pausa, a situação, o
+    "Atualizado há" e os gols novos. Saem a seleção do jogo (o clique, o
+    Enter e o Espaço na linha, o =tabindex= e o =aria-current= das
+    linhas), a barra com o "Anterior" e o "Próximo" e a passagem do foco
+    entre eles, o painel de detalhe e a coluna e o destaque do palpite.
+    Com filtro, a resposta do filtro deixa de limpar a seleção e de
+    mudar a barra. O resto do comportamento fica igual.
+
+*** Cenários que a conferem
+
+    Pelo nome do =it=: "3 voltar começa aguardando", que não confere
+    mais o palpite nas linhas, e "7 gols novos contam desde o último
+    lote mostrado", sem o destaque; e os demais da base e, nas pastas
+    =+filtro=, os do filtro, que continuam passando.
+
+*** Passos, na ordem
+
+    1. tirar da marcação a barra, o painel de detalhe e a coluna do
+       palpite, e das linhas o =tabindex=, o =aria-current=, a classe do
+       destaque e os ouvintes do clique e do teclado;
+    2. tirar do estado o código selecionado, com os tratadores da
+       seleção, do teclado e da barra e a passagem do foco;
+    3. tirar o derivado do painel, da barra e do destaque e, onde houver
+       /reducer/, as ações e os casos que só eles usavam; com filtro, o
+       que a resposta fazia com a seleção;
+    4. tirar os =import= do domínio que ficaram sem uso, sem editar o
+       =dominio.ts= nem o =estilo.css=, que saem no commit da última coluna;
+    5. conferir com o build da pasta e o teste de conformidade dela.
+
+** O que se fez
+
+   1. Marcação: saíram do esqueleto o =<th>Palpite</th>=, o
+      =<div class="navegacao">= com os dois botões
+      (=<button type="button" class="anterior" disabled>= e
+      =class="proximo"=) e o =<section class="detalhe">=, com o
+      =<p class="detalhe-jogo">= e o =<dl hidden>= dos quatro valores.
+      No laço das linhas saíram a célula
+      =celula(formatarPlacar(jogo.palpite))=, o
+      =celulas.linha.tabIndex = 0;=, os dois ouvintes
+      (=addEventListener("click", ...)= e =addEventListener("keydown",
+      ...)=, que chamavam =this.selecionar(jogo.codigo)=) e o
+      comentário deles, sobre o Tab, o Enter e o Espaço.
+   2. Estado: saíram o campo =private selecionado?: string;=, com o
+      comentário, e os campos dos nós que só a seleção usava:
+      =anterior=, =proximo=, =detalheJogo=, =detalheDados= e
+      =detalheValores=, com as cinco linhas do =connectedCallback= que
+      os achavam por =querySelector=. Saíram os ouvintes
+      =this.anterior.addEventListener("click", () => this.andar(-1));=
+      e o do =proximo=, e os métodos =selecionar(codigo: string)= e
+      =andar(passo: -1 | 1)=, com o comentário da passagem do foco.
+   3. Derivado: saiu o =mostrarDetalhe=, com o comentário e as duas
+      chamadas, no =connectedCallback= e no fim do =receber=; do
+      =receber=, saiu o
+      =celulas.linha.classList.toggle("alerta", noPalpite(jogo, placar));=.
+      O comentário do estado da coordenação dizia que os dois lotes "dão
+      os gols novos da linha e do painel de detalhe"; passou a "dão os
+      gols novos da linha", requebrado em 80 colunas. A forma de guardar
+      os dois lotes fica, como o contrato diz.
+   4. =import= do domínio: saíram =noPalpite= e =vizinho=.
+   5. Conferência: =npx tsc --noEmit -p= da pasta limpo, Prettier sem
+      mudança, =npm run lint= e =npm run conferir-termos= limpos, e
+      =npm run conformidade -- --por-pasta placar-ao-vivo/web-component=
+      com 17 de 17.
+
+   O campo =celulas= e o tipo =Celulas= ficam: o =receber= ainda
+   escreve o placar, o tempo e os gols novos pelas células guardadas, e
+   a =linha= continua sendo o =<tr>= que o laço põe no =<tbody>=.
+
+** Decisões e APIs
+
+   Nenhuma API nova: a mudança só tira código. Ficou de fora, por ser
+   de outro commit, o que só as pastas removidas usavam no
+   =dominio.ts= (=noPalpite=, =vizinho=, =MENSAGENS.semJogo= e o
+   =palpite= dos =JOGOS=) e no =estilo.css= (=.painel tr.alerta=,
+   =.painel tbody tr= com o =cursor: pointer=,
+   =.painel tr[aria-current="true"]=, =.navegacao=, =.detalhe=,
+   =.detalhe-jogo=, =.detalhe dl= e =.detalhe dd=).
+
+** Fontes
+
+   Nenhuma fonte da forma idiomática: a mudança só tira código, sem
+   forma nova.
+
+** O que o teste pegou
+
+   Antes desta mudança, a especificação já sem a coluna do palpite
+   fazia falhar nesta pasta os cenários que leem as linhas inteiras,
+   pela coluna a mais (commit "Tira do Placar a seleção do jogo e o
+   palpite"). Depois das edições, 17 de 17 na primeira execução; o
+   =tsc= não acusou nada no meio, porque as edições se fizeram todas
+   antes da primeira conferência.
+
+** Para o autor confirmar
+
+   - O =.painel tbody tr { cursor: pointer; }= do =estilo.css= fica
+     até o commit da última coluna: até lá, a linha mostra a mãozinha
+     sem nada a clicar. As capturas não mostram o cursor.

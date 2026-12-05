@@ -9,8 +9,6 @@ import {
   formatarPlacar,
   formatarTempo,
   golsNovos,
-  noPalpite,
-  vizinho,
   type Lote,
 } from "../../../dominio";
 import { hospedar } from "../../../../pagina";
@@ -27,33 +25,11 @@ const modelo = /* HTML */ `
           <th>Placar</th>
           <th>Tempo</th>
           <th>Gols novos</th>
-          <th>Palpite</th>
         </tr>
       </thead>
       <tbody></tbody>
     </table>
-    <div class="navegacao">
-      <button type="button" class="anterior" disabled>
-        <span aria-hidden="true">↑</span> Anterior
-      </button>
-      <button type="button" class="proximo" disabled>
-        <span aria-hidden="true">↓</span> Próximo
-      </button>
-    </div>
     <button type="button" class="pausa">${ROTULOS.pausar}</button>
-    <section class="detalhe">
-      <p class="detalhe-jogo"></p>
-      <dl hidden>
-        <dt>Placar</dt>
-        <dd></dd>
-        <dt>Tempo</dt>
-        <dd></dd>
-        <dt>Gols novos</dt>
-        <dd></dd>
-        <dt>Palpite</dt>
-        <dd></dd>
-      </dl>
-    </section>
   </section>
 `;
 
@@ -68,35 +44,22 @@ class PainelDePlacares extends HTMLElement {
   private situacao!: HTMLParagraphElement;
   private atualizacao!: HTMLParagraphElement;
   private pausa!: HTMLButtonElement;
-  private anterior!: HTMLButtonElement;
-  private proximo!: HTMLButtonElement;
-  private detalheJogo!: HTMLParagraphElement;
-  private detalheDados!: HTMLDListElement;
-  private detalheValores: HTMLElement[] = [];
   private celulas = new Map<string, Celulas>();
 
   // Estado da coordenação: a conexão aberta (nenhuma em pausa), os dois
-  // últimos lotes, o atual e o anterior, que dão os gols novos da linha e
-  // do painel de detalhe, a hora em que o último chegou e o relógio, que
-  // vive com o painel, e não com a conexão.
+  // últimos lotes, o atual e o anterior, que dão os gols novos da linha,
+  // a hora em que o último chegou e o relógio, que vive com o painel, e
+  // não com a conexão.
   private conexao?: EventSource;
   private lotes: { anterior?: Lote; atual?: Lote } = {};
   private chegada?: number;
   private pararRelogio?: () => void;
-  // O código do jogo selecionado, nenhum na abertura: a seleção fica presa
-  // ao jogo, e não à posição da linha.
-  private selecionado?: string;
 
   connectedCallback() {
     this.innerHTML = modelo;
     this.situacao = this.querySelector(".situacao")!;
     this.atualizacao = this.querySelector(".atualizacao")!;
     this.pausa = this.querySelector(".pausa")!;
-    this.anterior = this.querySelector(".anterior")!;
-    this.proximo = this.querySelector(".proximo")!;
-    this.detalheJogo = this.querySelector(".detalhe-jogo")!;
-    this.detalheDados = this.querySelector(".detalhe dl")!;
-    this.detalheValores = [...this.detalheDados.querySelectorAll("dd")];
     const corpo = this.querySelector("tbody")!;
     const celula = (texto: string) => {
       const td = document.createElement("td");
@@ -115,29 +78,13 @@ class PainelDePlacares extends HTMLElement {
         celulas.placar,
         celulas.tempo,
         celulas.golsNovos,
-        celula(formatarPlacar(jogo.palpite)),
       );
-      // A linha entra na ordem do Tab, e o Enter e o Espaço a selecionam
-      // como o clique; o preventDefault() impede o Espaço de rolar a
-      // página.
-      celulas.linha.tabIndex = 0;
-      celulas.linha.addEventListener("click", () =>
-        this.selecionar(jogo.codigo),
-      );
-      celulas.linha.addEventListener("keydown", (evento) => {
-        if (evento.key !== "Enter" && evento.key !== " ") return;
-        evento.preventDefault();
-        this.selecionar(jogo.codigo);
-      });
       corpo.append(celulas.linha);
       this.celulas.set(jogo.codigo, celulas);
     }
 
     this.pausa.addEventListener("click", () => this.alternarPausa());
-    this.anterior.addEventListener("click", () => this.andar(-1));
-    this.proximo.addEventListener("click", () => this.andar(1));
     this.situacao.textContent = MENSAGENS.aguardando;
-    this.mostrarDetalhe();
     this.conectar();
     this.pararRelogio = iniciarRelogio(() => this.mostrarAtualizacao());
   }
@@ -180,52 +127,10 @@ class PainelDePlacares extends HTMLElement {
         this.lotes.anterior?.[jogo.codigo],
         placar,
       );
-      celulas.linha.classList.toggle("alerta", noPalpite(jogo, placar));
     }
     this.chegada = Date.now();
     this.situacao.textContent = "";
     this.mostrarAtualizacao();
-    this.mostrarDetalhe();
-  }
-
-  private selecionar(codigo: string) {
-    this.selecionado = codigo;
-    for (const [codigoDaLinha, { linha }] of this.celulas) {
-      if (codigoDaLinha === codigo) linha.setAttribute("aria-current", "true");
-      else linha.removeAttribute("aria-current");
-    }
-    this.anterior.disabled = vizinho(codigo, -1) === undefined;
-    this.proximo.disabled = vizinho(codigo, 1) === undefined;
-    this.mostrarDetalhe();
-  }
-
-  // O botão com o foco que fica desabilitado passa o foco ao outro, para
-  // quem usa o teclado não o perder na página.
-  private andar(passo: -1 | 1) {
-    const [botao, outro] =
-      passo < 0 ? [this.anterior, this.proximo] : [this.proximo, this.anterior];
-    const codigo = vizinho(this.selecionado, passo);
-    if (codigo === undefined) return;
-    const tinhaFoco = document.activeElement === botao;
-    this.selecionar(codigo);
-    if (tinhaFoco && vizinho(codigo, passo) === undefined) outro.focus();
-  }
-
-  // Chamada a cada lote e a cada seleção: o painel de detalhe muda pelos
-  // dois.
-  private mostrarDetalhe() {
-    const jogo = JOGOS.find(({ codigo }) => codigo === this.selecionado);
-    this.detalheJogo.textContent = jogo?.codigo ?? MENSAGENS.semJogo;
-    this.detalheDados.hidden = jogo === undefined;
-    if (jogo === undefined) return;
-    const placar = this.lotes.atual?.[jogo.codigo];
-    const valores = [
-      formatarPlacar(placar),
-      formatarTempo(placar),
-      golsNovos(this.lotes.anterior?.[jogo.codigo], placar),
-      formatarPlacar(jogo.palpite),
-    ];
-    valores.forEach((texto, i) => (this.detalheValores[i].textContent = texto));
   }
 
   // Chamada a cada lote e a cada tique: o mesmo texto muda pelos dois.

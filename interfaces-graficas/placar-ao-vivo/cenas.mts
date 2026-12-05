@@ -13,9 +13,8 @@ async function recarregar(pagina: Page) {
 const celula = (coluna: number) =>
   `.painel tbody tr:first-child td:nth-child(${coluna})`;
 
-// Os dois primeiros lotes da especificação, às 10:00:01 e às 10:00:02 UTC:
-// os gols novos, o destaque do FLA × PAL e o GRE × INT que perdeu o
-// destaque. O aoAbrir age na página logo depois da abertura, antes do
+// Os dois primeiros lotes da especificação, às 10:00:01 e às 10:00:02 UTC,
+// com os gols novos. O aoAbrir age na página logo depois da abertura, antes do
 // primeiro lote.
 export async function doisLotes(
   pagina: Page,
@@ -42,11 +41,5 @@ export const cenas: Cenas = {
   pausado: async (pagina) => {
     await doisLotes(pagina);
     await pagina.getByRole("button", { name: "Pausar" }).click();
-  },
-  // O GRE × INT selecionado no segundo lote: a linha marcada, o painel de
-  // detalhe com o gol do INT e os dois botões da barra habilitados.
-  selecionado: async (pagina) => {
-    await doisLotes(pagina);
-    await pagina.getByRole("row", { name: /GRE × INT/ }).click();
   },
 };
