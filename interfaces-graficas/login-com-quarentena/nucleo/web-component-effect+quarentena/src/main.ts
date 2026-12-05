@@ -1,7 +1,5 @@
 import { Effect, Fiber, Queue, Scheduler, Stream } from "effect";
 import {
-  AVISO_DE_SAIDA,
-  CanalDaSessao,
   DURACAO_DA_QUARENTENA,
   DURACAO_DA_SESSAO,
   FALHAS_ATE_A_QUARENTENA,
@@ -18,21 +16,10 @@ import "../../../estilo.css";
 const modelo = /* HTML */ `
   <section class="painel">
     <label>Nome <input name="nome" autocomplete="username" /></label>
-    <div class="senha">
-      <label>
-        Senha
-        <input name="senha" type="password" autocomplete="current-password" />
-      </label>
-      <button
-        type="button"
-        class="exibir"
-        role="switch"
-        aria-checked="false"
-        aria-label="Exibir senha"
-      >
-        Exibir
-      </button>
-    </div>
+    <label>
+      Senha
+      <input name="senha" type="password" autocomplete="current-password" />
+    </label>
     <button type="button" class="entrar" disabled>Entrar</button>
     <p class="situacao" role="status"></p>
     <p class="relogio" hidden></p>
@@ -41,7 +28,7 @@ const modelo = /* HTML */ `
 `;
 
 // Os eventos que a orquestração espera, na ordem em que chegam.
-type Evento = "entrar" | "sair" | "aviso";
+type Evento = "entrar" | "sair";
 
 // O relógio do domínio como fluxo: começa quando o fluxo começa e para
 // quando ele termina ou é interrompido.
@@ -55,7 +42,6 @@ const tiques = Stream.callback<void>((fila) =>
 class PainelDeLogin extends HTMLElement {
   private nome!: HTMLInputElement;
   private senha!: HTMLInputElement;
-  private exibir!: HTMLButtonElement;
   private entrar!: HTMLButtonElement;
   private situacao!: HTMLParagraphElement;
   private relogio!: HTMLParagraphElement;
@@ -68,7 +54,6 @@ class PainelDeLogin extends HTMLElement {
     this.innerHTML = modelo;
     this.nome = this.querySelector('[name="nome"]')!;
     this.senha = this.querySelector('[name="senha"]')!;
-    this.exibir = this.querySelector(".exibir")!;
     this.entrar = this.querySelector(".entrar")!;
     this.situacao = this.querySelector(".situacao")!;
     this.relogio = this.querySelector(".relogio")!;
@@ -83,7 +68,7 @@ class PainelDeLogin extends HTMLElement {
     });
   }
 
-  // Sem isto, a tentativa, o relógio e o canal continuam fora da página:
+  // Sem isto, a tentativa e o relógio continuam fora da página:
   // interromper o fiber fecha o escopo dele, com os ouvintes.
   disconnectedCallback() {
     if (this.fiber) Effect.runFork(Fiber.interrupt(this.fiber));
@@ -93,15 +78,10 @@ class PainelDeLogin extends HTMLElement {
     const painel = this;
     return Effect.scoped(
       Effect.gen(function* () {
-        const canal = yield* Effect.acquireRelease(
-          Effect.sync(() => new CanalDaSessao()),
-          (canal) => Effect.sync(() => canal.close()),
-        );
-
         let restantes = 0;
 
-        // A edição dos campos e o Exibir valem em qualquer momento, fora da
-        // ordem da sessão.
+        // A edição dos campos vale em qualquer momento, fora da ordem da
+        // sessão.
         yield* Effect.forkScoped(
           Stream.runForEach(
             Stream.merge(
@@ -109,15 +89,6 @@ class PainelDeLogin extends HTMLElement {
               Stream.fromEventListener<Event>(painel.senha, "input"),
             ),
             () => Effect.sync(() => painel.habilitarEntrar(restantes > 0)),
-          ),
-        );
-        yield* Effect.forkScoped(
-          Stream.runForEach(
-            Stream.fromEventListener<MouseEvent>(painel.exibir, "click"),
-            () =>
-              Effect.sync(() =>
-                painel.mostrarSenha(painel.senha.type === "password"),
-              ),
           ),
         );
 
@@ -130,17 +101,13 @@ class PainelDeLogin extends HTMLElement {
               Stream.fromEventListener<MouseEvent>(painel.sair, "click").pipe(
                 Stream.map((): Evento => "sair"),
               ),
-              Stream.fromEventListener<MessageEvent>(canal, "message").pipe(
-                Stream.filter((evento) => evento.data === AVISO_DE_SAIDA),
-                Stream.map((): Evento => "aviso"),
-              ),
             ],
             { concurrency: "unbounded" },
           ),
           { capacity: "unbounded" },
         );
         const proximo = Queue.take(eventos).pipe(Effect.orDie);
-        // Fora da sessão, o Sair está escondido, e o aviso não muda nada.
+        // Fora da sessão, o Sair está escondido.
         const proximoEntrar = Effect.gen(function* () {
           while ((yield* proximo) !== "entrar");
           return "entrar" as const;
@@ -149,7 +116,6 @@ class PainelDeLogin extends HTMLElement {
         let falhas = 0;
         yield* proximoEntrar;
         for (;;) {
-          painel.mostrarSenha(false);
           painel.situacao.textContent = MENSAGENS.conectando;
           const nome = painel.nome.value;
           const senha = painel.senha.value;
@@ -206,9 +172,7 @@ class PainelDeLogin extends HTMLElement {
             painel.pararSessao();
             continue;
           }
-          if (fim === "aviso") painel.encerrarPorOutraAba();
-          else painel.encerrarSessao();
-          if (fim === "sair") canal.postMessage(AVISO_DE_SAIDA);
+          painel.encerrarSessao();
           yield* proximoEntrar;
         }
       }),
@@ -221,12 +185,6 @@ class PainelDeLogin extends HTMLElement {
       this.senha.value,
       emQuarentena,
     );
-  }
-
-  // A senha visível fica no type do campo e no aria-checked do Exibir.
-  private mostrarSenha(visivel: boolean) {
-    this.senha.type = visivel ? "text" : "password";
-    this.exibir.setAttribute("aria-checked", String(visivel));
   }
 
   private iniciarSessao() {
@@ -246,11 +204,6 @@ class PainelDeLogin extends HTMLElement {
   private encerrarSessao() {
     this.pararSessao();
     this.situacao.textContent = MENSAGENS.desconectado;
-  }
-
-  private encerrarPorOutraAba() {
-    this.pararSessao();
-    this.situacao.textContent = MENSAGENS.encerradaNoutraAba;
   }
 }
 

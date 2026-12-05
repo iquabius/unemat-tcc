@@ -22,14 +22,12 @@ index f81046c..ddb0d23 100644
      "typescript": "~6.0.3",
      "vite": "^8.3.1"
 diff --git a/web-component/src/main.ts b/web-component-effect/src/main.ts
-index b1afc18..5e4d894 100644
+index 6a900f4..c098ec6 100644
 --- a/web-component/src/main.ts
 +++ b/web-component-effect/src/main.ts
-@@ -1,10 +1,10 @@
+@@ -1,8 +1,8 @@
 +import { Effect, Fiber, Queue, Scheduler, Stream } from "effect";
  import {
-   AVISO_DE_SAIDA,
-   CanalDaSessao,
    DURACAO_DA_SESSAO,
    MENSAGENS,
    autenticar,
@@ -37,12 +35,12 @@ index b1afc18..5e4d894 100644
    iniciarRelogio,
    podeEntrar,
    tempoDeSessao,
-@@ -37,6 +37,18 @@ const modelo = /* HTML */ `
+@@ -24,6 +24,18 @@ const modelo = /* HTML */ `
    </section>
  `;
  
 +// Os eventos que a orquestração espera, na ordem em que chegam.
-+type Evento = "entrar" | "sair" | "aviso";
++type Evento = "entrar" | "sair";
 +
 +// O relógio do domínio como fluxo: começa quando o fluxo começa e para
 +// quando ele termina ou é interrompido.
@@ -56,14 +54,12 @@ index b1afc18..5e4d894 100644
  class PainelDeLogin extends HTMLElement {
    private nome!: HTMLInputElement;
    private senha!: HTMLInputElement;
-@@ -46,12 +58,8 @@ class PainelDeLogin extends HTMLElement {
+@@ -32,10 +44,8 @@ class PainelDeLogin extends HTMLElement {
    private relogio!: HTMLParagraphElement;
    private sair!: HTMLButtonElement;
  
--  // Estado da coordenação: a tentativa em andamento, o relógio da sessão e
--  // o canal do aviso às outras abas.
+-  // Estado da coordenação: a tentativa em andamento e o relógio da sessão.
 -  private controlador?: AbortController;
--  private canal?: CanalDaSessao;
 -  private pararRelogio?: () => void;
 -  private segundos = 0;
 +  // A orquestração, do connectedCallback ao disconnectedCallback.
@@ -71,55 +67,43 @@ index b1afc18..5e4d894 100644
  
    connectedCallback() {
      this.innerHTML = modelo;
-@@ -62,30 +70,120 @@ class PainelDeLogin extends HTMLElement {
+@@ -45,56 +55,115 @@ class PainelDeLogin extends HTMLElement {
      this.situacao = this.querySelector(".situacao")!;
      this.relogio = this.querySelector(".relogio")!;
      this.sair = this.querySelector(".sair")!;
 -
 -    this.nome.addEventListener("input", () => this.habilitarEntrar());
 -    this.senha.addEventListener("input", () => this.habilitarEntrar());
--    this.exibir.addEventListener("click", () =>
--      this.mostrarSenha(this.senha.type === "password"),
--    );
 -    this.entrar.addEventListener("click", () => this.tentar());
--    this.sair.addEventListener("click", () => {
--      this.encerrarSessao();
--      this.canal!.postMessage(AVISO_DE_SAIDA);
--    });
+-    this.sair.addEventListener("click", () => this.encerrarSessao());
      this.situacao.textContent = MENSAGENS.desconectado;
- 
--    this.canal = new CanalDaSessao();
--    this.canal.addEventListener("message", (evento) => {
--      if (evento.data === AVISO_DE_SAIDA) this.encerrarPorOutraAba();
++
 +    // No navegador, o agendador padrão do Effect cede por setTimeout(0), que o
 +    // relógio falso do teste de conformidade captura, e o fiber só andaria
 +    // quando o teste avança o relógio; o modo "sync" cede por microtarefa.
 +    this.fiber = Effect.runFork(this.orquestrar(), {
 +      scheduler: new Scheduler.MixedScheduler("sync"),
-     });
++    });
    }
  
--  // Sem isto, a tentativa, o relógio e o canal continuam fora da página.
-+  // Sem isto, a tentativa, o relógio e o canal continuam fora da página:
+-  // Sem isto, a tentativa e o relógio continuam fora da página.
++  // Sem isto, a tentativa e o relógio continuam fora da página:
 +  // interromper o fiber fecha o escopo dele, com os ouvintes.
    disconnectedCallback() {
 -    this.controlador?.abort();
 -    this.pararRelogio?.();
--    this.canal?.close();
 +    if (this.fiber) Effect.runFork(Fiber.interrupt(this.fiber));
-+  }
-+
+   }
+ 
+-  private habilitarEntrar() {
+-    this.entrar.disabled = !podeEntrar(this.nome.value, this.senha.value);
+-  }
 +  private orquestrar() {
 +    const painel = this;
 +    return Effect.scoped(
 +      Effect.gen(function* () {
-+        const canal = yield* Effect.acquireRelease(
-+          Effect.sync(() => new CanalDaSessao()),
-+          (canal) => Effect.sync(() => canal.close()),
-+        );
-+
-+        // A edição dos campos e o Exibir valem em qualquer momento, fora da
-+        // ordem da sessão.
++        // A edição dos campos vale em qualquer momento, fora da ordem da
++        // sessão.
 +        yield* Effect.forkScoped(
 +          Stream.runForEach(
 +            Stream.merge(
@@ -129,16 +113,19 @@ index b1afc18..5e4d894 100644
 +            () => Effect.sync(() => painel.habilitarEntrar()),
 +          ),
 +        );
-+        yield* Effect.forkScoped(
-+          Stream.runForEach(
-+            Stream.fromEventListener<MouseEvent>(painel.exibir, "click"),
-+            () =>
-+              Effect.sync(() =>
-+                painel.mostrarSenha(painel.senha.type === "password"),
-+              ),
-+          ),
-+        );
-+
+ 
+-  private tentar() {
+-    this.controlador?.abort();
+-    this.pararSessao();
+-    const controlador = new AbortController();
+-    this.controlador = controlador;
+-    this.situacao.textContent = MENSAGENS.conectando;
+-    autenticar(this.nome.value, this.senha.value, controlador.signal).then(
+-      (valida) => {
+-        if (valida) this.iniciarSessao();
+-        else this.situacao.textContent = MENSAGENS.falha;
+-      },
+-      ignorarCancelamento,
 +        const eventos = yield* Stream.toQueue(
 +          Stream.mergeAll(
 +            [
@@ -148,17 +135,13 @@ index b1afc18..5e4d894 100644
 +              Stream.fromEventListener<MouseEvent>(painel.sair, "click").pipe(
 +                Stream.map((): Evento => "sair"),
 +              ),
-+              Stream.fromEventListener<MessageEvent>(canal, "message").pipe(
-+                Stream.filter((evento) => evento.data === AVISO_DE_SAIDA),
-+                Stream.map((): Evento => "aviso"),
-+              ),
 +            ],
 +            { concurrency: "unbounded" },
 +          ),
 +          { capacity: "unbounded" },
 +        );
 +        const proximo = Queue.take(eventos).pipe(Effect.orDie);
-+        // Fora da sessão, o Sair está escondido, e o aviso não muda nada.
++        // Fora da sessão, o Sair está escondido.
 +        const proximoEntrar = Effect.gen(function* () {
 +          while ((yield* proximo) !== "entrar");
 +          return "entrar" as const;
@@ -166,7 +149,6 @@ index b1afc18..5e4d894 100644
 +
 +        yield* proximoEntrar;
 +        for (;;) {
-+          painel.mostrarSenha(false);
 +          painel.situacao.textContent = MENSAGENS.conectando;
 +          const nome = painel.nome.value;
 +          const senha = painel.senha.value;
@@ -200,36 +182,17 @@ index b1afc18..5e4d894 100644
 +            painel.pararSessao();
 +            continue;
 +          }
-+          if (fim === "aviso") painel.encerrarPorOutraAba();
-+          else painel.encerrarSessao();
-+          if (fim === "sair") canal.postMessage(AVISO_DE_SAIDA);
++          painel.encerrarSessao();
 +          yield* proximoEntrar;
 +        }
 +      }),
-+    );
+     );
    }
  
-   private habilitarEntrar() {
-@@ -98,39 +196,16 @@ class PainelDeLogin extends HTMLElement {
-     this.exibir.setAttribute("aria-checked", String(visivel));
-   }
- 
--  private tentar() {
--    this.mostrarSenha(false);
--    this.controlador?.abort();
--    this.pararSessao();
--    const controlador = new AbortController();
--    this.controlador = controlador;
--    this.situacao.textContent = MENSAGENS.conectando;
--    autenticar(this.nome.value, this.senha.value, controlador.signal).then(
--      (valida) => {
--        if (valida) this.iniciarSessao();
--        else this.situacao.textContent = MENSAGENS.falha;
--      },
--      ignorarCancelamento,
--    );
--  }
--
++  private habilitarEntrar() {
++    this.entrar.disabled = !podeEntrar(this.nome.value, this.senha.value);
++  }
++
    private iniciarSessao() {
 -    this.segundos = 0;
      this.situacao.textContent = MENSAGENS.conectado;
@@ -249,15 +212,4 @@ index b1afc18..5e4d894 100644
 -    this.pararRelogio?.();
      this.relogio.hidden = true;
      this.sair.hidden = true;
-   }
-@@ -140,10 +215,7 @@ class PainelDeLogin extends HTMLElement {
-     this.situacao.textContent = MENSAGENS.desconectado;
-   }
- 
--  // Só a sessão em andamento se encerra: sem ela, o Sair está escondido,
--  // e a tentativa e a falha ficam como estão.
-   private encerrarPorOutraAba() {
--    if (this.sair.hidden) return;
-     this.pararSessao();
-     this.situacao.textContent = MENSAGENS.encerradaNoutraAba;
    }

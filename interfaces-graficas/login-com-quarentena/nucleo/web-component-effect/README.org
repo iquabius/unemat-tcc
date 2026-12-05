@@ -194,3 +194,40 @@ As declarações são as de =node_modules/effect/dist/= do =effect=
 - O fiber fora da contagem das inscrições (=registrarInscricao=): a
   interrupção esquecida já deixa o canal aberto, e os cenários 13 e 14
   a acusam pelo =contarAbertos()=.
+
+* Mudança: sem a senha mostrada e sem o Sair noutra aba (tcc-1g7s)
+
+O Login volta à especificação de Berry e Serrano (2020, p. 534-535),
+sem o Exibir e sem o =BroadcastChannel=. A receita, os passos e as
+fontes estão na seção de mesmo título de
+[[file:../web-component/README.org][../web-component/README.org]]. Aqui
+saíram:
+
+- da marcação, o =<div class="senha">= com o =<button= de
+  =class="exibir"=, e o campo da senha voltou ao =<label>= sozinho,
+  como antes do Exibir;
+- o campo =private exibir!: HTMLButtonElement;= com o
+  =this.exibir = this.querySelector(".exibir")!;=, o fiber filho do
+  =Stream.fromEventListener<MouseEvent>(painel.exibir, "click")=, o
+  =painel.mostrarSenha(false);= da tentativa e o método
+  =mostrarSenha(visivel: boolean)=;
+- o canal como recurso do escopo,
+  =const canal = yield* Effect.acquireRelease(=, com o
+  =new CanalDaSessao()= e o =canal.close()=, o fluxo
+  =Stream.fromEventListener<MessageEvent>(canal, "message")= da fila,
+  com o =Stream.filter((evento) => evento.data === AVISO_DE_SAIDA)=, e
+  o ="aviso"= do tipo =Evento=;
+- no fim da sessão, o =if (fim === "aviso") painel.encerrarPorOutraAba();=
+  e o =if (fim === "sair") canal.postMessage(AVISO_DE_SAIDA);=, e o
+  =else= que sobrava ficou =painel.encerrarSessao();=; e o método
+  =encerrarPorOutraAba=;
+- do =import= do domínio, =AVISO_DE_SAIDA= e =CanalDaSessao=.
+
+Três comentários se ajustaram ao que ficou: o do
+=disconnectedCallback= ("a tentativa e o relógio"), o dos fibers
+filhos ("A edição dos campos vale em qualquer momento") e o do
+=proximoEntrar= ("Fora da sessão, o Sair está escondido."). O
+=Stream.mergeAll= da fila ficou com os dois fluxos, do Entrar e do
+Sair, sem trocar de forma. As contagens "36 de 36" acima são as do
+passo, com a especificação de antes. Conformidade desta pasta: 24 de
+24, com =tsc= limpo.

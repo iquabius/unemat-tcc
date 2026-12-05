@@ -187,3 +187,26 @@ logo depois.
 - As falhas e os segundos restantes como variáveis do fiber, com o
   argumento de =habilitarEntrar=, e não como campos da classe.
 - A edição 11, um dominó que nem o =tsc= nem o teste acusaram.
+
+* Mudança: sem a senha mostrada e sem o Sair noutra aba (tcc-1g7s)
+
+O Login volta à especificação de Berry e Serrano (2020, p. 534-535),
+sem o Exibir e sem o =BroadcastChannel=. Aqui saíram as mesmas linhas
+que em =../web-component-effect/=, cuja seção de mesmo título as lista
+e aponta para a receita: o =<div class="senha">= com o =<button= de
+=class="exibir"=, o =private exibir!: HTMLButtonElement;=, o fiber
+filho do =Stream.fromEventListener<MouseEvent>(painel.exibir, "click")=,
+o =painel.mostrarSenha(false);= e o método =mostrarSenha=, o
+=const canal = yield* Effect.acquireRelease(= com o fluxo
+=Stream.fromEventListener<MessageEvent>(canal, "message")= e o
+="aviso"= do tipo =Evento=, o
+=if (fim === "aviso") painel.encerrarPorOutraAba();=, o
+=if (fim === "sair") canal.postMessage(AVISO_DE_SAIDA);= e o método
+=encerrarPorOutraAba=, e, do =import= do domínio, =AVISO_DE_SAIDA= e
+=CanalDaSessao=, com os mesmos três comentários ajustados. A quarentena
+(=falhas=, =restantes=, a espera dos =tiques= e o argumento de
+=habilitarEntrar=) não muda; o =let restantes = 0;= passou a abrir o
+=Effect.gen=, onde estava logo abaixo do canal.
+
+As contagens "41 de 41" acima são as da mudança, com a especificação
+de antes. Conformidade desta pasta: 29 de 29, com =tsc= limpo.

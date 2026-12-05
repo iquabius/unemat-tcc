@@ -10,13 +10,12 @@ index ddb0d23..2d779d7 100644
    "type": "module",
    "description": "Login com Quarentena em Web Component com Effect (orquestração sequencial, propagação pelo DOM)",
 diff --git a/web-component-effect/src/main.ts b/web-component-effect+quarentena/src/main.ts
-index 5e4d894..1ba5eec 100644
+index c098ec6..a880e4c 100644
 --- a/web-component-effect/src/main.ts
 +++ b/web-component-effect+quarentena/src/main.ts
-@@ -2,11 +2,14 @@ import { Effect, Fiber, Queue, Scheduler, Stream } from "effect";
+@@ -1,10 +1,13 @@
+ import { Effect, Fiber, Queue, Scheduler, Stream } from "effect";
  import {
-   AVISO_DE_SAIDA,
-   CanalDaSessao,
 +  DURACAO_DA_QUARENTENA,
    DURACAO_DA_SESSAO,
 +  FALHAS_ATE_A_QUARENTENA,
@@ -29,16 +28,16 @@ index 5e4d894..1ba5eec 100644
    tempoDeSessao,
  } from "../../../dominio";
  import { hospedar } from "../../../../pagina";
-@@ -95,6 +98,8 @@ class PainelDeLogin extends HTMLElement {
-           (canal) => Effect.sync(() => canal.close()),
-         );
- 
+@@ -75,6 +78,8 @@ class PainelDeLogin extends HTMLElement {
+     const painel = this;
+     return Effect.scoped(
+       Effect.gen(function* () {
 +        let restantes = 0;
 +
-         // A edição dos campos e o Exibir valem em qualquer momento, fora da
-         // ordem da sessão.
+         // A edição dos campos vale em qualquer momento, fora da ordem da
+         // sessão.
          yield* Effect.forkScoped(
-@@ -103,7 +108,7 @@ class PainelDeLogin extends HTMLElement {
+@@ -83,7 +88,7 @@ class PainelDeLogin extends HTMLElement {
                Stream.fromEventListener<Event>(painel.nome, "input"),
                Stream.fromEventListener<Event>(painel.senha, "input"),
              ),
@@ -46,16 +45,16 @@ index 5e4d894..1ba5eec 100644
 +            () => Effect.sync(() => painel.habilitarEntrar(restantes > 0)),
            ),
          );
-         yield* Effect.forkScoped(
-@@ -141,6 +146,7 @@ class PainelDeLogin extends HTMLElement {
+ 
+@@ -108,6 +113,7 @@ class PainelDeLogin extends HTMLElement {
            return "entrar" as const;
          });
  
 +        let falhas = 0;
          yield* proximoEntrar;
          for (;;) {
-           painel.mostrarSenha(false);
-@@ -153,11 +159,34 @@ class PainelDeLogin extends HTMLElement {
+           painel.situacao.textContent = MENSAGENS.conectando;
+@@ -119,11 +125,34 @@ class PainelDeLogin extends HTMLElement {
            );
            if (resposta === "entrar") continue;
            if (!resposta) {
@@ -91,7 +90,7 @@ index 5e4d894..1ba5eec 100644
            painel.iniciarSessao();
            let segundos = 0;
            const fim = yield* Effect.raceFirst(
-@@ -186,8 +215,12 @@ class PainelDeLogin extends HTMLElement {
+@@ -150,8 +179,12 @@ class PainelDeLogin extends HTMLElement {
      );
    }
  
@@ -105,4 +104,4 @@ index 5e4d894..1ba5eec 100644
 +    );
    }
  
-   // A senha visível fica no type do campo e no aria-checked do Exibir.
+   private iniciarSessao() {
