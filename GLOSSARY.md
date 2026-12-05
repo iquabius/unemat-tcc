@@ -511,8 +511,8 @@ O que uma implementação usa para escrever a interface no navegador: a
 plataforma e as bibliotecas em que se escreve um dos eixos do modelo de
 programação, tomadas juntas, como o Web Component (só a plataforma) e o
 React, e fora da web, as Views, o Compose, o Swing e o JavaFX; a
-biblioteca de um passo não a troca, e o React com RxJS é o React, e o Web
-Component com Effect, o Web Component (decisão do autor em 04/11/2026).
+biblioteca de um passo não a troca, e o React com RxJS é o React
+(decisão do autor em 04/11/2026).
 Em cada uma, um ou mais modelos de programação se escrevem numa notação
 própria, e a implementação se nomeia então também pelo modo ("o React com
 `useReducer`", a orquestração por mensagem sem biblioteca a mais); a
