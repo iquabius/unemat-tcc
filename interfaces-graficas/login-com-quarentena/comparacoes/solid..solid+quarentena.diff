@@ -10,13 +10,13 @@ index a701f59..af345f7 100644
    "type": "module",
    "description": "Login com Quarentena em Solid (propagação granular, com signals)",
 diff --git a/solid/src/main.tsx b/solid+quarentena/src/main.tsx
-index 459a6af..f15bd87 100644
+index 973dd9c..2057b5d 100644
 --- a/solid/src/main.tsx
 +++ b/solid+quarentena/src/main.tsx
-@@ -3,18 +3,21 @@ import { render } from "@solidjs/web";
+@@ -1,25 +1,38 @@
+ import { createEffect, createSignal, onSettled, Show } from "solid-js";
+ import { render } from "@solidjs/web";
  import {
-   AVISO_DE_SAIDA,
-   CanalDaSessao,
 +  DURACAO_DA_QUARENTENA,
    DURACAO_DA_SESSAO,
 +  FALHAS_ATE_A_QUARENTENA,
@@ -37,8 +37,7 @@ index 459a6af..f15bd87 100644
  
  function PainelDeLogin() {
    const [nome, setNome] = createSignal("");
-@@ -22,7 +25,17 @@ function PainelDeLogin() {
-   const [senhaVisivel, setSenhaVisivel] = createSignal(false);
+   const [senha, setSenha] = createSignal("");
    const [situacao, setSituacao] = createSignal<Situacao>("desconectado");
    const [segundos, setSegundos] = createSignal(0);
 +  const [restantes, setRestantes] = createSignal(0);
@@ -55,7 +54,7 @@ index 459a6af..f15bd87 100644
  
    // O relógio vive enquanto a situação for "conectado": qualquer outra
    // situação, inclusive uma tentativa nova, e a saída da página o param
-@@ -38,6 +51,22 @@ function PainelDeLogin() {
+@@ -35,6 +48,22 @@ function PainelDeLogin() {
      });
    });
  
@@ -78,7 +77,7 @@ index 459a6af..f15bd87 100644
    // Sem isto, a tentativa continua fora da página.
    onSettled(() => () => controlador?.abort());
  
-@@ -60,10 +89,13 @@ function PainelDeLogin() {
+@@ -43,10 +72,13 @@ function PainelDeLogin() {
      const atual = new AbortController();
      controlador = atual;
      setSituacao("conectando");
@@ -96,7 +95,7 @@ index 459a6af..f15bd87 100644
    }
  
    return (
-@@ -102,13 +134,15 @@ function PainelDeLogin() {
+@@ -73,13 +105,15 @@ function PainelDeLogin() {
        <button
          type="button"
          class="entrar"

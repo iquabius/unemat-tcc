@@ -179,3 +179,22 @@ admite as duas formas ("num =createMemo= ou numa função")
    cancela a requisição" falha. Conformidade desta pasta: 41 de 41, no
    build de produção e no de desenvolvimento, e as capturas ficaram
    iguais às versionadas.
+
+* Mudança: sem a senha mostrada e sem o Sair noutra aba (tcc-1g7s)
+
+  Em 04/12/2026, as mesmas edições de =../solid/=, cuja seção de mesmo
+  nome, em [[file:../solid/README.org][../solid/README.org]], tem a
+  receita, os passos e as decisões. Saíram de =src/main.tsx=:
+  - o =<div class="senha">= e o =<button>= com =class="exibir"= do
+    JSX, o =type= da senha pelo estado, que voltou a ="password"=, o
+    =senhaVisivel= e o =setSenhaVisivel(false);= do =tentar=;
+  - o =canal?.postMessage(AVISO_DE_SAIDA);= do Sair, que voltou a
+    =() => setSituacao("desconectado")=, e o =canal=, com a função do
+    =onSettled= que o abria, tratava o aviso com
+    =setSituacao("encerradaNoutraAba")= e devolvia o fechamento;
+  - o =AVISO_DE_SAIDA= e o =CanalDaSessao= do =import=.
+  As contagens "Conformidade desta pasta" das duas seções acima
+  ficam como registro de 03/12/2026. Antes da edição, "21 de 29, 8 falharam": os
+  seis cenários da receita e, da quarentena, "relógio libera o Entrar"
+  e "sair da tela para a quarentena", que também contam o
+  =contarAbertos()=. Conformidade desta pasta: 29 de 29.
