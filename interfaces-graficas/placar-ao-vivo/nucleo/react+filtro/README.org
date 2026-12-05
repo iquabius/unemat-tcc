@@ -205,3 +205,27 @@ antes do commit.
    Antes do conserto, o cenário novo reprovou a pasta, e o Web Component
    com filtro passou. Conformidade desta pasta: 46 de 46, e as capturas
    ficaram iguais às versionadas.
+
+* Mudança: sem a seleção do jogo e sem o palpite (tcc-1g7s)
+
+  Em 2026-12-04, as mesmas edições da pasta da primeira rodada (ADR
+  0002). A receita, os passos e as decisões estão em
+  [[file:../react/README.org][../react/README.org]], seção de mesmo
+  título. Aqui saíram, além do que saiu lá (a coluna, o destaque, a
+  barra, o painel, o =selecionado=, as refs =anterior= e =proximo=, o
+  =teclarNaLinha= e o =andar=):
+
+  - da resposta do filtro, o =setSelecionado((codigo) =>= ...
+    =: undefined,= que limpava a seleção fora do resultado; o
+    tratador ficou só com o =setJogos(resultado);=, e o comentário do
+    =filtrar= deixou de dizer que "a seleção que sai do resultado se
+    limpa";
+  - do =andar=, que saiu, o =flushSync(() => setSelecionado(codigo));=
+    com o comentário dos dois resultados, e, nos botões, os =disabled=
+    com =vizinhoVisivel(jogos, selecionado, -1)=;
+  - do =import=, o =flushSync= de =react-dom= e o =type KeyboardEvent=
+    de =react= e, do domínio, =noPalpite= e =vizinhoVisivel=; o
+    =useRef= fica, pela espera e pelo pedido do filtro.
+
+  O campo do filtro, o =filtrar=, a espera e o pedido não mudam.
+  Conformidade desta pasta: 23 de 23, com =tsc= limpo.
