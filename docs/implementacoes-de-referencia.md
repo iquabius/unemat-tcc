@@ -3,8 +3,10 @@
 Referência. Que fonte da forma idiomática cada pasta de
 `interfaces-graficas/` seguiu na seleção do jogo do Placar ao Vivo
 (tcc-n2nx), para a análise ver de relance onde duas pastas seguem o
-mesmo exemplo. A nota não recebe entradas novas: o registro de cada
-pasta é o `README.org` dela, com o link, a data, a licença e o que cada
+mesmo exemplo. A seleção saiu do Placar ao Vivo em 04/12/2026 (ADR
+0002), e a tabela fica como registro das pastas de antes. A nota não
+recebe entradas novas: o registro de cada pasta é o `README.org` dela,
+com o link, a data, a licença e o que cada
 fonte valida ou, na remissão pelo caminho, com as fontes nomeadas e o
 resto no `README.org` da pasta a que ela remete
 (`interfaces-graficas/AGENTS.md`, seção "Receita, fontes e registro de

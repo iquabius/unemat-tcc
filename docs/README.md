@@ -114,8 +114,8 @@ Na raiz:
   implementar, à espera da análise;
 - `docs/implementacoes-de-referencia.md` (Referência): que fonte da
   forma idiomática cada pasta seguiu na seleção do jogo do Placar ao
-  Vivo (tcc-n2nx); não recebe entradas novas, porque o registro de cada
-  pasta é o `README.org` dela.
+  Vivo (tcc-n2nx); a seleção saiu em 04/12/2026, e a nota não recebe
+  entradas novas, porque o registro de cada pasta é o `README.org` dela.
 
 Em `docs/bibliografia/`, as fontes de apoio e a busca:
 
