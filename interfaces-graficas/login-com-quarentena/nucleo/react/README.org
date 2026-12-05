@@ -230,3 +230,86 @@ contrato de responsabilidades, o =contrato.md= ao lado dela.
 
    - A guarda pela função atualizadora (acima): das quatro
      tecnologias, só o React lê o estado assim no ouvinte do canal.
+
+* Mudança: sem a senha mostrada e sem o Sair noutra aba (tcc-1g7s)
+
+** Receita, escrita antes da primeira tecnologia
+
+   A mesma em todas as pastas do Login, copiada igual no =README.org=
+   das pastas da primeira rodada; as outras levam a seção curta.
+
+   - Objetivo: o Login volta à especificação de Berry e Serrano (2020,
+     p. 534-535). Sai o botão Exibir, com o estado da senha visível e o
+     ocultar da senha no Entrar. Sai o =BroadcastChannel=: a abertura
+     com a tela, o aviso que o Sair envia, o tratador do aviso, a
+     situação "encerrada noutra aba" e o fechamento ao sair da tela. O
+     resto do comportamento fica igual.
+   - Cenários que conferem a mudança, pelo nome do =it=: "10 Sair", "11
+     expira aos 10 s", "5 tentativa nova cancela a anterior", "8 relógio
+     da sessão encerrada não volta", "13 sair na sessão fecha o relógio"
+     e "14 sair na tentativa cancela a requisição", que contam
+     =contarAbertos()= sem o canal; e os demais da base e, nas pastas
+     =+quarentena=, os da quarentena, que continuam passando.
+   - Passos, na ordem:
+     1. tirar da marcação o botão Exibir e, do estado, a senha visível,
+        com o tratador do Exibir e o ocultar da senha no Entrar;
+     2. tirar a abertura e o fechamento do canal e o aviso que o Sair
+        envia;
+     3. tirar o tratador do aviso, a situação "encerrada noutra aba" e,
+        onde houver /reducer/, as ações e os casos que só eles usavam;
+     4. tirar os =import= do domínio que ficaram sem uso, sem editar o
+        =dominio.ts= nem o =estilo.css=, que saem no commit da última coluna;
+     5. conferir com o build da pasta e o teste de conformidade dela.
+
+** O que se fez
+
+   Em 04/12/2026, nesta ordem, todas em =src/main.tsx=. Cada edição faz
+   a mudança; nenhuma restaurou uma consistência que outra quebrou.
+
+   1. No JSX, o =<div className="senha">= e o =<button>= com
+      =className="exibir"= saíram, e o =<input>= da senha voltou a
+      =type="password"=; saíram o
+      =const [senhaVisivel, setSenhaVisivel] = useState(false);= e o
+      =setSenhaVisivel(false);= do começo do =tentar=.
+   2. O =onClick= do Sair voltou a =() => setSituacao("desconectado")=,
+      sem o =canal.current!.postMessage(AVISO_DE_SAIDA);=.
+   3. Saíram, numa edição, o =const canal = useRef<CanalDaSessao |
+      null>(null);= e o =useEffect= que abria o canal, punha o ouvinte
+      com a função atualizadora (passo 3) e devolvia o
+      =aberto.close()= (passo 2), com o comentário deles: no React, a
+      abertura, o tratador e o fechamento são um efeito só, e tirar um
+      sem os outros deixaria um efeito pela metade.
+   4. Saíram do =import= o =AVISO_DE_SAIDA= e o =CanalDaSessao=; o
+      =useEffect= e o =useRef= ficam, pelo relógio e pela tentativa.
+   5. =npx prettier --write= (nada mudou), =npx tsc --noEmit -p .= sem
+      erro e o teste (abaixo).
+
+   O =src/main.tsx= ficou igual ao do pai do commit bdf5c0145 ("Mostra
+   e oculta a senha no Login do React"): =git diff bdf5c0145~1 --
+   src/main.tsx= sai vazio.
+
+** Decisões e APIs
+
+   - Desvio da receita: saiu também o =<div className="senha">=, como no
+     Web Component; o motivo está na seção de mesmo nome de
+     =../web-component/README.org=.
+   - O tipo =Situacao=, =keyof typeof MENSAGENS=, ainda admite
+     ="encerradaNoutraAba"= enquanto a chave estiver no domínio; nenhum
+     código a escreve, e ela sai do =dominio.ts= no commit da última coluna.
+   - Nenhuma API nova, nem fonte nova.
+
+** O que o teste pegou
+
+   - Antes da edição: "18 de 24, 6 falharam", os seis cenários da
+     receita.
+   - Depois: =npm run conformidade -- --por-pasta
+     login-com-quarentena/react=, 24 de 24.
+   - Sem defeito de propósito aqui: o do Web Component (o canal aberto
+     sem fechar) derruba os mesmos seis cenários, que leem o
+     =contarAbertos()= do domínio, comum às tecnologias.
+   - Capturas: geradas pela sessão que coordena a mudança.
+
+** Para o autor confirmar
+
+   - A saída do =<div className="senha">= junto do Exibir, como no Web
+     Component.

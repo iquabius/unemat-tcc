@@ -400,7 +400,8 @@ a dos derivados e da tela); modificação (a atividade das DCs)
 **Função atualizadora**:
 A função que o *setter* recebe no lugar do valor novo e que devolve o
 estado seguinte a partir do anterior, no React e no Solid, como a que o
-`setSituacao((atual) => ...)` do React do Login recebe; é a tradução do
+`setSituacao((atual) => ...)` do React do Login recebia até 04/12/2026;
+é a tradução do
 *updater function* na referência do `useState` em pt-br.react.dev.
 _Avoid_: função de atualização (a forma da documentação antiga do React
 em português; textos brasileiros, como os da Alura e do Hora de Codar,

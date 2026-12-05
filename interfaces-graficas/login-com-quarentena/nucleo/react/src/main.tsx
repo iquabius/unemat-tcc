@@ -1,8 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import {
-  AVISO_DE_SAIDA,
-  CanalDaSessao,
   DURACAO_DA_SESSAO,
   MENSAGENS,
   autenticar,
@@ -19,7 +17,6 @@ type Situacao = keyof typeof MENSAGENS;
 function PainelDeLogin() {
   const [nome, setNome] = useState("");
   const [senha, setSenha] = useState("");
-  const [senhaVisivel, setSenhaVisivel] = useState(false);
   const [situacao, setSituacao] = useState<Situacao>("desconectado");
   const [segundos, setSegundos] = useState(0);
   const controlador = useRef<AbortController | null>(null);
@@ -40,23 +37,7 @@ function PainelDeLogin() {
   // Sem isto, a tentativa continua fora da página.
   useEffect(() => () => controlador.current?.abort(), []);
 
-  // O canal do aviso às outras abas vive com a tela. O aviso encerra só a
-  // sessão em andamento: a tentativa e a falha ficam como estão.
-  const canal = useRef<CanalDaSessao | null>(null);
-  useEffect(() => {
-    const aberto = new CanalDaSessao();
-    canal.current = aberto;
-    aberto.addEventListener("message", (evento) => {
-      if (evento.data === AVISO_DE_SAIDA)
-        setSituacao((atual) =>
-          atual === "conectado" ? "encerradaNoutraAba" : atual,
-        );
-    });
-    return () => aberto.close();
-  }, []);
-
   function tentar() {
-    setSenhaVisivel(false);
     controlador.current?.abort();
     const atual = new AbortController();
     controlador.current = atual;
@@ -81,28 +62,16 @@ function PainelDeLogin() {
           onChange={(e) => setNome(e.target.value)}
         />
       </label>
-      <div className="senha">
-        <label>
-          Senha{" "}
-          <input
-            name="senha"
-            type={senhaVisivel ? "text" : "password"}
-            autoComplete="current-password"
-            value={senha}
-            onChange={(e) => setSenha(e.target.value)}
-          />
-        </label>
-        <button
-          type="button"
-          className="exibir"
-          role="switch"
-          aria-checked={senhaVisivel}
-          aria-label="Exibir senha"
-          onClick={() => setSenhaVisivel(!senhaVisivel)}
-        >
-          Exibir
-        </button>
-      </div>
+      <label>
+        Senha{" "}
+        <input
+          name="senha"
+          type="password"
+          autoComplete="current-password"
+          value={senha}
+          onChange={(e) => setSenha(e.target.value)}
+        />
+      </label>
       <button
         type="button"
         className="entrar"
@@ -120,10 +89,7 @@ function PainelDeLogin() {
           <button
             type="button"
             className="sair"
-            onClick={() => {
-              setSituacao("desconectado");
-              canal.current!.postMessage(AVISO_DE_SAIDA);
-            }}
+            onClick={() => setSituacao("desconectado")}
           >
             Sair
           </button>

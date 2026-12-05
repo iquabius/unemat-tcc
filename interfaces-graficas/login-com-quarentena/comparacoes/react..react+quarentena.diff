@@ -10,13 +10,13 @@ index 78f3afb..cc3ab91 100644
    "type": "module",
    "description": "Login com Quarentena em React (propagação por re-renderização)",
 diff --git a/react/src/main.tsx b/react+quarentena/src/main.tsx
-index 999e832..287c877 100644
+index 131935b..0167437 100644
 --- a/react/src/main.tsx
 +++ b/react+quarentena/src/main.tsx
-@@ -3,18 +3,21 @@ import { createRoot } from "react-dom/client";
+@@ -1,25 +1,31 @@
+ import { useEffect, useRef, useState } from "react";
+ import { createRoot } from "react-dom/client";
  import {
-   AVISO_DE_SAIDA,
-   CanalDaSessao,
 +  DURACAO_DA_QUARENTENA,
    DURACAO_DA_SESSAO,
 +  FALHAS_ATE_A_QUARENTENA,
@@ -37,8 +37,7 @@ index 999e832..287c877 100644
  
  function PainelDeLogin() {
    const [nome, setNome] = useState("");
-@@ -22,7 +25,10 @@ function PainelDeLogin() {
-   const [senhaVisivel, setSenhaVisivel] = useState(false);
+   const [senha, setSenha] = useState("");
    const [situacao, setSituacao] = useState<Situacao>("desconectado");
    const [segundos, setSegundos] = useState(0);
 +  const [restantes, setRestantes] = useState(0);
@@ -48,7 +47,7 @@ index 999e832..287c877 100644
  
    // O relógio vive enquanto a situação for "conectado": qualquer outra
    // situação, inclusive uma tentativa nova, e a saída da página o param
-@@ -37,6 +43,22 @@ function PainelDeLogin() {
+@@ -34,6 +40,22 @@ function PainelDeLogin() {
      });
    }, [situacao]);
  
@@ -71,7 +70,7 @@ index 999e832..287c877 100644
    // Sem isto, a tentativa continua fora da página.
    useEffect(() => () => controlador.current?.abort(), []);
  
-@@ -64,10 +86,13 @@ function PainelDeLogin() {
+@@ -45,10 +67,13 @@ function PainelDeLogin() {
      // mostraria por um quadro o tempo da anterior.
      setSegundos(0);
      setSituacao("conectando");
@@ -89,7 +88,7 @@ index 999e832..287c877 100644
    }
  
    return (
-@@ -106,13 +131,17 @@ function PainelDeLogin() {
+@@ -75,13 +100,17 @@ function PainelDeLogin() {
        <button
          type="button"
          className="entrar"
