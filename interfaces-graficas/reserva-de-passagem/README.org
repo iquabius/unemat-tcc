@@ -30,5 +30,6 @@ a especificação viva (OpenSpec); a mudança dentro de uma rodada edita o
   conferir-especificacao= confere a ligação. O teste troca os
   temporizadores da página por um relógio falso, e por isso não espera
   os 500 ms do servidor simulado; roda com =npm run conformidade --
-  reserva-de-passagem=. As cenas das capturas ficam em =cenas.mts=.
+  reserva-de-passagem=. As cenas das capturas ficam em =cenas.mts=. As
+  comparações entre pastas ficam em =comparacoes/=.
 
