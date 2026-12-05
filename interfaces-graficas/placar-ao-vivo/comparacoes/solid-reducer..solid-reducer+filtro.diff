@@ -10,83 +10,63 @@ index 13547bc..d18bcff 100644
    "type": "module",
    "description": "Placar ao Vivo em Solid com reducer (orquestração por mensagem, propagação granular)",
 diff --git a/solid-reducer/src/main.tsx b/solid-reducer+filtro/src/main.tsx
-index 53368f8..340ce61 100644
+index 69bae9f..32bf36a 100644
 --- a/solid-reducer/src/main.tsx
 +++ b/solid-reducer+filtro/src/main.tsx
 @@ -1,6 +1,7 @@
- import {
-   createEffect,
-   createStore,
-+  flush,
-   For,
-   onSettled,
-   Show,
-@@ -8,6 +9,7 @@ import {
- } from "solid-js";
+ import { createEffect, createStore, For, onSettled, snapshot } from "solid-js";
  import { render } from "@solidjs/web";
  import {
 +  ESPERA_FILTRO_MS,
    JOGOS,
    MENSAGENS,
    ROTULOS,
-@@ -19,7 +21,10 @@ import {
+@@ -11,6 +12,9 @@ import {
+   formatarPlacar,
    formatarTempo,
    golsNovos,
-   noPalpite,
--  vizinho,
 +  buscarJogos,
 +  foiCancelado,
-+  vizinhoVisivel,
 +  type Jogo,
    type Lote,
  } from "../../../dominio";
  import { hospedar } from "../../../../pagina";
-@@ -35,6 +40,8 @@ type Estado = {
-   // O código do jogo selecionado, nenhum na abertura: a seleção fica presa
-   // ao jogo, e não à posição da linha.
-   selecionado: string | undefined;
+@@ -23,13 +27,16 @@ type Estado = {
+   // A hora em que chegou o último lote e a do último tique do relógio.
+   chegada: number | undefined;
+   agora: number;
 +  // Os jogos do resultado do filtro, todos na abertura, sem pedido.
 +  jogos: readonly Jogo[];
  };
  
  // A hora vem na ação, e não do reducer, que tem de ser puro.
-@@ -42,7 +49,8 @@ type Acao =
+ type Acao =
    | { tipo: "pausa" }
    | { tipo: "lote"; lote: Lote; chegada: number }
-   | { tipo: "tique"; agora: number }
--  | { tipo: "selecionar"; codigo: string };
-+  | { tipo: "selecionar"; codigo: string }
+-  | { tipo: "tique"; agora: number };
++  | { tipo: "tique"; agora: number }
 +  | { tipo: "resultado"; jogos: readonly Jogo[] };
  
  function iniciar(): Estado {
    return {
-@@ -51,6 +59,7 @@ function iniciar(): Estado {
+@@ -37,6 +44,7 @@ function iniciar(): Estado {
+     lotes: {},
      chegada: undefined,
      agora: Date.now(),
-     selecionado: undefined,
 +    jogos: JOGOS,
    };
  }
  
-@@ -68,6 +77,17 @@ function reducer(estado: Estado, acao: Acao): Estado {
+@@ -52,6 +60,8 @@ function reducer(estado: Estado, acao: Acao): Estado {
+       };
+     case "tique":
        return { ...estado, agora: acao.agora };
-     case "selecionar":
-       return { ...estado, selecionado: acao.codigo };
 +    case "resultado":
-+      // A seleção que sai do resultado se limpa.
-+      return {
-+        ...estado,
-+        jogos: acao.jogos,
-+        selecionado: acao.jogos.some(
-+          (jogo) => jogo.codigo === estado.selecionado,
-+        )
-+          ? estado.selecionado
-+          : undefined,
-+      };
++      return { ...estado, jogos: acao.jogos };
    }
  }
  
-@@ -78,6 +98,11 @@ function PainelDePlacares() {
+@@ -62,6 +72,11 @@ function PainelDePlacares() {
    const [estado, setEstado] = createStore(iniciar());
    const despachar = (acao: Acao) =>
      setEstado(() => reducer(snapshot(estado), acao));
@@ -95,10 +75,10 @@ index 53368f8..340ce61 100644
 +  // só, e por isso eles ficam em variáveis, fora do store.
 +  let esperaDoFiltro: ReturnType<typeof setTimeout> | undefined;
 +  let pedidoDoFiltro: AbortController | undefined;
-   // Os botões que o tratador do outro chama, para passar o foco.
-   let anterior!: HTMLButtonElement;
-   let proximo!: HTMLButtonElement;
-@@ -107,6 +132,13 @@ function PainelDePlacares() {
+ 
+   // O efeito roda de novo quando a pausa se altera; a limpeza que ele
+   // devolve fecha a conexão antes disso e quando o painel sai da tela.
+@@ -88,6 +103,30 @@ function PainelDePlacares() {
      iniciarRelogio(() => despachar({ tipo: "tique", agora: Date.now() })),
    );
  
@@ -109,13 +89,6 @@ index 53368f8..340ce61 100644
 +    pedidoDoFiltro?.abort();
 +  });
 +
-   // O Enter e o Espaço com o foco na linha a selecionam como o clique; o
-   // preventDefault() impede o Espaço de rolar a página.
-   function teclarNaLinha(evento: KeyboardEvent, codigo: string) {
-@@ -115,16 +147,37 @@ function PainelDePlacares() {
-     despachar({ tipo: "selecionar", codigo });
-   }
- 
 +  // Só a última edição pede os jogos, ESPERA_FILTRO_MS depois dela, e só a
 +  // resposta do último pedido chega à tela.
 +  function filtrar(time: string) {
@@ -133,27 +106,10 @@ index 53368f8..340ce61 100644
 +    }, ESPERA_FILTRO_MS);
 +  }
 +
-   // O botão com o foco que fica desabilitado passa o foco ao outro, para
--  // quem usa o teclado não o perder na página.
-+  // quem usa o teclado não o perder na página. Com dois resultados, o
-+  // outro só se habilita com a seleção nova na tela, e o flush() a
-+  // mostra antes do focus().
-   function andar(passo: -1 | 1) {
-     const [botao, outro] =
-       passo < 0 ? [anterior, proximo] : [proximo, anterior];
--    const codigo = vizinho(estado.selecionado, passo);
-+    const codigo = vizinhoVisivel(estado.jogos, estado.selecionado, passo);
-     if (codigo === undefined) return;
-     const tinhaFoco = document.activeElement === botao;
-     despachar({ tipo: "selecionar", codigo });
--    if (tinhaFoco && vizinho(codigo, passo) === undefined) outro.focus();
-+    flush();
-+    if (tinhaFoco && vizinhoVisivel(estado.jogos, codigo, passo) === undefined)
-+      outro.focus();
-   }
- 
    const situacao = () =>
-@@ -144,6 +197,16 @@ function PainelDePlacares() {
+     estado.pausado
+       ? MENSAGENS.pausado
+@@ -103,6 +142,16 @@ function PainelDePlacares() {
        <p class="atualizacao">
          {formatarAtualizacao(estado.chegada, estado.agora)}
        </p>
@@ -170,7 +126,7 @@ index 53368f8..340ce61 100644
        <table>
          <thead>
            <tr>
-@@ -155,7 +218,7 @@ function PainelDePlacares() {
+@@ -113,7 +162,7 @@ function PainelDePlacares() {
            </tr>
          </thead>
          <tbody>
@@ -179,25 +135,3 @@ index 53368f8..340ce61 100644
              {(jogo) => {
                const placar = () => estado.lotes.atual?.[jogo.codigo];
                return (
-@@ -188,7 +251,9 @@ function PainelDePlacares() {
-           type="button"
-           class="anterior"
-           ref={anterior}
--          disabled={vizinho(estado.selecionado, -1) === undefined}
-+          disabled={
-+            vizinhoVisivel(estado.jogos, estado.selecionado, -1) === undefined
-+          }
-           onClick={() => andar(-1)}
-         >
-           <span aria-hidden="true">↑</span> Anterior
-@@ -197,7 +262,9 @@ function PainelDePlacares() {
-           type="button"
-           class="proximo"
-           ref={proximo}
--          disabled={vizinho(estado.selecionado, 1) === undefined}
-+          disabled={
-+            vizinhoVisivel(estado.jogos, estado.selecionado, 1) === undefined
-+          }
-           onClick={() => andar(1)}
-         >
-           <span aria-hidden="true">↓</span> Próximo

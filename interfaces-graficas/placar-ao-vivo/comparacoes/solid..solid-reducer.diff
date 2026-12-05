@@ -14,23 +14,16 @@ index 4a95c6d..13547bc 100644
      "dev": "vite",
      "build": "tsc -p . && vite build",
 diff --git a/solid/src/main.tsx b/solid-reducer/src/main.tsx
-index f005f7d..53368f8 100644
+index ff17ff8..69bae9f 100644
 --- a/solid/src/main.tsx
 +++ b/solid-reducer/src/main.tsx
-@@ -1,4 +1,11 @@
--import { createEffect, createSignal, For, onSettled, Show } from "solid-js";
-+import {
-+  createEffect,
-+  createStore,
-+  For,
-+  onSettled,
-+  Show,
-+  snapshot,
-+} from "solid-js";
+@@ -1,4 +1,4 @@
+-import { createEffect, createSignal, For, onSettled } from "solid-js";
++import { createEffect, createStore, For, onSettled, snapshot } from "solid-js";
  import { render } from "@solidjs/web";
  import {
    JOGOS,
-@@ -18,44 +25,94 @@ import {
+@@ -16,41 +16,93 @@ import {
  import { hospedar } from "../../../../pagina";
  import "../../../estilo.css";
  
@@ -46,18 +39,13 @@ index f005f7d..53368f8 100644
 -  const [agora, setAgora] = createSignal(Date.now());
 +  chegada: number | undefined;
 +  agora: number;
-   // O código do jogo selecionado, nenhum na abertura: a seleção fica presa
-   // ao jogo, e não à posição da linha.
--  const [selecionado, setSelecionado] = createSignal<string>();
-+  selecionado: string | undefined;
 +};
 +
 +// A hora vem na ação, e não do reducer, que tem de ser puro.
 +type Acao =
 +  | { tipo: "pausa" }
 +  | { tipo: "lote"; lote: Lote; chegada: number }
-+  | { tipo: "tique"; agora: number }
-+  | { tipo: "selecionar"; codigo: string };
++  | { tipo: "tique"; agora: number };
 +
 +function iniciar(): Estado {
 +  return {
@@ -65,7 +53,6 @@ index f005f7d..53368f8 100644
 +    lotes: {},
 +    chegada: undefined,
 +    agora: Date.now(),
-+    selecionado: undefined,
 +  };
 +}
 +
@@ -81,11 +68,10 @@ index f005f7d..53368f8 100644
 +      };
 +    case "tique":
 +      return { ...estado, agora: acao.agora };
-+    case "selecionar":
-+      return { ...estado, selecionado: acao.codigo };
 +  }
 +}
-+
+ 
+-  // O efeito roda de novo quando pausado se altera; a limpeza que ele
 +function PainelDePlacares() {
 +  // O setter troca o primeiro nível pelo objeto que o reducer devolve e
 +  // notifica só as chaves que mudaram; a chave que o objeto omitisse sairia
@@ -93,11 +79,7 @@ index f005f7d..53368f8 100644
 +  const [estado, setEstado] = createStore(iniciar());
 +  const despachar = (acao: Acao) =>
 +    setEstado(() => reducer(snapshot(estado), acao));
-   // Os botões que o tratador do outro chama, para passar o foco.
-   let anterior!: HTMLButtonElement;
-   let proximo!: HTMLButtonElement;
- 
--  // O efeito roda de novo quando pausado se altera; a limpeza que ele
++
 +  // O efeito roda de novo quando a pausa se altera; a limpeza que ele
    // devolve fecha a conexão antes disso e quando o painel sai da tela.
 -  createEffect(pausado, (estaPausado) => {
@@ -134,29 +116,6 @@ index f005f7d..53368f8 100644
 +    iniciarRelogio(() => despachar({ tipo: "tique", agora: Date.now() })),
 +  );
  
-   // O Enter e o Espaço com o foco na linha a selecionam como o clique; o
-   // preventDefault() impede o Espaço de rolar a página.
-   function teclarNaLinha(evento: KeyboardEvent, codigo: string) {
-     if (evento.key !== "Enter" && evento.key !== " ") return;
-     evento.preventDefault();
--    setSelecionado(codigo);
-+    despachar({ tipo: "selecionar", codigo });
-   }
- 
-   // O botão com o foco que fica desabilitado passa o foco ao outro, para
-@@ -63,24 +120,30 @@ function PainelDePlacares() {
-   function andar(passo: -1 | 1) {
-     const [botao, outro] =
-       passo < 0 ? [anterior, proximo] : [proximo, anterior];
--    const codigo = vizinho(selecionado(), passo);
-+    const codigo = vizinho(estado.selecionado, passo);
-     if (codigo === undefined) return;
-     const tinhaFoco = document.activeElement === botao;
--    setSelecionado(codigo);
-+    despachar({ tipo: "selecionar", codigo });
-     if (tinhaFoco && vizinho(codigo, passo) === undefined) outro.focus();
-   }
- 
    const situacao = () =>
 -    pausado() ? MENSAGENS.pausado : lotes().atual ? "" : MENSAGENS.aguardando;
 +    estado.pausado
@@ -164,9 +123,6 @@ index f005f7d..53368f8 100644
 +      : estado.lotes.atual
 +        ? ""
 +        : MENSAGENS.aguardando;
-   const jogoSelecionado = () =>
--    JOGOS.find(({ codigo }) => codigo === selecionado());
-+    JOGOS.find(({ codigo }) => codigo === estado.selecionado);
  
    return (
      <section class="painel">
@@ -180,26 +136,14 @@ index f005f7d..53368f8 100644
        <table>
          <thead>
            <tr>
-@@ -94,22 +157,24 @@ function PainelDePlacares() {
+@@ -63,14 +115,14 @@ function PainelDePlacares() {
          <tbody>
            <For each={JOGOS}>
              {(jogo) => {
 -              const placar = () => lotes().atual?.[jogo.codigo];
 +              const placar = () => estado.lotes.atual?.[jogo.codigo];
                return (
-                 <tr
-                   class={{ alerta: noPalpite(jogo, placar()) }}
-                   tabindex="0"
-                   aria-current={
--                    jogo.codigo === selecionado() ? "true" : undefined
-+                    jogo.codigo === estado.selecionado ? "true" : undefined
-+                  }
-+                  onClick={() =>
-+                    despachar({ tipo: "selecionar", codigo: jogo.codigo })
-                   }
--                  onClick={() => setSelecionado(jogo.codigo)}
-                   onKeyDown={(evento) => teclarNaLinha(evento, jogo.codigo)}
-                 >
+                 <tr>
                    <td>{jogo.codigo}</td>
                    <td>{formatarPlacar(placar())}</td>
                    <td>{formatarTempo(placar())}</td>
@@ -207,27 +151,9 @@ index f005f7d..53368f8 100644
 -                    {golsNovos(lotes().anterior?.[jogo.codigo], placar())}
 +                    {golsNovos(estado.lotes.anterior?.[jogo.codigo], placar())}
                    </td>
-                   <td>{formatarPlacar(jogo.palpite)}</td>
                  </tr>
-@@ -123,7 +188,7 @@ function PainelDePlacares() {
-           type="button"
-           class="anterior"
-           ref={anterior}
--          disabled={vizinho(selecionado(), -1) === undefined}
-+          disabled={vizinho(estado.selecionado, -1) === undefined}
-           onClick={() => andar(-1)}
-         >
-           <span aria-hidden="true">↑</span> Anterior
-@@ -132,7 +197,7 @@ function PainelDePlacares() {
-           type="button"
-           class="proximo"
-           ref={proximo}
--          disabled={vizinho(selecionado(), 1) === undefined}
-+          disabled={vizinho(estado.selecionado, 1) === undefined}
-           onClick={() => andar(1)}
-         >
-           <span aria-hidden="true">↓</span> Próximo
-@@ -141,9 +206,9 @@ function PainelDePlacares() {
+               );
+@@ -81,9 +133,9 @@ function PainelDePlacares() {
        <button
          type="button"
          class="pausa"
@@ -237,23 +163,5 @@ index f005f7d..53368f8 100644
 -        {pausado() ? ROTULOS.retomar : ROTULOS.pausar}
 +        {estado.pausado ? ROTULOS.retomar : ROTULOS.pausar}
        </button>
-       <section class="detalhe">
-         <p class="detalhe-jogo">
-@@ -151,7 +216,7 @@ function PainelDePlacares() {
-         </p>
-         <Show when={jogoSelecionado()}>
-           {(jogo) => {
--            const placar = () => lotes().atual?.[jogo().codigo];
-+            const placar = () => estado.lotes.atual?.[jogo().codigo];
-             return (
-               <dl>
-                 <dt>Placar</dt>
-@@ -160,7 +225,7 @@ function PainelDePlacares() {
-                 <dd>{formatarTempo(placar())}</dd>
-                 <dt>Gols novos</dt>
-                 <dd>
--                  {golsNovos(lotes().anterior?.[jogo().codigo], placar())}
-+                  {golsNovos(estado.lotes.anterior?.[jogo().codigo], placar())}
-                 </dd>
-                 <dt>Palpite</dt>
-                 <dd>{formatarPlacar(jogo().palpite)}</dd>
+     </section>
+   );

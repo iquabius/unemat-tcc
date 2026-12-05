@@ -191,3 +191,29 @@ E o desta pasta:
 - O =createStore(iniciar())= sem cópia, que o objeto novo de cada
   montagem dispensa, ao lado do =createStore({ ...INICIAL })= do
   Login.
+
+* Mudança: sem a seleção do jogo e sem o palpite (tcc-1g7s)
+
+  O Placar ao Vivo fica com a fonte, a pausa, a situação, o "Atualizado
+  há" e os gols novos (ADR 0002). A receita, os passos e as fontes
+  estão na seção de mesmo título de =../solid/README.org=. Aqui
+  saíram:
+  - da marcação, o =<th>Palpite</th>= e o
+    =<td>{formatarPlacar(jogo.palpite)}</td>=; do =<tr>= das linhas, o
+    =class={{ alerta: noPalpite(jogo, placar()) }}=, o =tabindex="0"=,
+    o =aria-current= e os ouvintes =onClick= e =onKeyDown=; o
+    =<div class="navegacao">= com os botões =class="anterior"= e
+    =class="proximo"=; e a =<section class="detalhe">= com o =<Show>=
+    do =jogoSelecionado()=;
+  - do estado, =selecionado: string | undefined;=, com o
+    =selecionado: undefined,= do =iniciar=;
+  - do /reducer/, a ação ={ tipo: "selecionar"; codigo: string }= e o
+    caso dela;
+  - os =let anterior!: HTMLButtonElement;= e =let proximo!=, o
+    =teclarNaLinha=, o =andar(passo: -1 | 1)= e o derivado
+    =jogoSelecionado=;
+  - do =import=, o =Show= do =solid-js= e, do domínio, =noPalpite= e
+    =vizinho=.
+
+  O =import= do =solid-js= coube numa linha, pelo =prettier=.
+  Conformidade desta pasta: 17 de 17, com =tsc= limpo.
