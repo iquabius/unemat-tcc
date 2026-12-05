@@ -22,7 +22,7 @@ index ae2e80c..f63635a 100644
      "typescript": "~6.0.3",
      "vite": "^8.3.1"
 diff --git a/web-component/src/main.ts b/web-component-effect/src/main.ts
-index cedad7e..552d4d7 100644
+index 54aa2f8..3cfa295 100644
 --- a/web-component/src/main.ts
 +++ b/web-component-effect/src/main.ts
 @@ -1,3 +1,4 @@
@@ -30,57 +30,32 @@ index cedad7e..552d4d7 100644
  import {
    JOGOS,
    MENSAGENS,
-@@ -75,18 +76,18 @@ class PainelDePlacares extends HTMLElement {
-   private detalheValores: HTMLElement[] = [];
+@@ -46,14 +47,13 @@ class PainelDePlacares extends HTMLElement {
+   private pausa!: HTMLButtonElement;
    private celulas = new Map<string, Celulas>();
  
 -  // Estado da coordenação: a conexão aberta (nenhuma em pausa), os dois
--  // últimos lotes, o atual e o anterior, que dão os gols novos da linha e
--  // do painel de detalhe, a hora em que o último chegou e o relógio, que
--  // vive com o painel, e não com a conexão.
+-  // últimos lotes, o atual e o anterior, que dão os gols novos da linha,
+-  // a hora em que o último chegou e o relógio, que vive com o painel, e
+-  // não com a conexão.
 -  private conexao?: EventSource;
 +  // O que a tela mostra: os dois últimos lotes, o atual e o anterior, que dão
-+  // os gols novos da linha e do painel de detalhe, e a hora em que o último
-+  // chegou.
++  // os gols novos da linha, e a hora em que o último chegou.
    private lotes: { anterior?: Lote; atual?: Lote } = {};
    private chegada?: number;
 -  private pararRelogio?: () => void;
-   // O código do jogo selecionado, nenhum na abertura: a seleção fica presa
-   // ao jogo, e não à posição da linha.
-   private selecionado?: string;
- 
++
 +  // A orquestração, do connectedCallback ao disconnectedCallback.
 +  private fiber?: Fiber.Fiber<never>;
-+
+ 
    connectedCallback() {
      this.innerHTML = modelo;
-     this.situacao = this.querySelector(".situacao")!;
-@@ -117,56 +118,124 @@ class PainelDePlacares extends HTMLElement {
-         celulas.golsNovos,
-         celula(formatarPlacar(jogo.palpite)),
-       );
--      // A linha entra na ordem do Tab, e o Enter e o Espaço a selecionam
--      // como o clique; o preventDefault() impede o Espaço de rolar a
--      // página.
-+      // A linha entra na ordem do Tab.
-       celulas.linha.tabIndex = 0;
--      celulas.linha.addEventListener("click", () =>
--        this.selecionar(jogo.codigo),
--      );
--      celulas.linha.addEventListener("keydown", (evento) => {
--        if (evento.key !== "Enter" && evento.key !== " ") return;
--        evento.preventDefault();
--        this.selecionar(jogo.codigo);
--      });
-       corpo.append(celulas.linha);
+@@ -83,37 +83,64 @@ class PainelDePlacares extends HTMLElement {
        this.celulas.set(jogo.codigo, celulas);
      }
  
 -    this.pausa.addEventListener("click", () => this.alternarPausa());
--    this.anterior.addEventListener("click", () => this.andar(-1));
--    this.proximo.addEventListener("click", () => this.andar(1));
      this.situacao.textContent = MENSAGENS.aguardando;
-     this.mostrarDetalhe();
 -    this.conectar();
 -    this.pararRelogio = iniciarRelogio(() => this.mostrarAtualizacao());
 +
@@ -141,59 +116,6 @@ index cedad7e..552d4d7 100644
 -      this.pausa.textContent = ROTULOS.pausar;
 -      this.situacao.textContent = this.lotes.atual ? "" : MENSAGENS.aguardando;
 -    }
-+        // A seleção e a navegação valem em qualquer momento, fora da ordem da
-+        // conexão. O Enter e o Espaço selecionam a linha como o clique; o
-+        // preventDefault() impede o Espaço de rolar a página.
-+        yield* Effect.forkScoped(
-+          Stream.runForEach(
-+            Stream.mergeAll(
-+              JOGOS.flatMap(({ codigo }) => {
-+                const { linha } = painel.celulas.get(codigo)!;
-+                return [
-+                  Stream.fromEventListener<MouseEvent>(linha, "click").pipe(
-+                    Stream.map(() => codigo),
-+                  ),
-+                  // O fiber lê o evento depois do despacho, quando o
-+                  // preventDefault() já não vale: o ouvinte o chama.
-+                  Stream.callback<string>((fila) => {
-+                    const teclar = (evento: KeyboardEvent) => {
-+                      if (evento.key !== "Enter" && evento.key !== " ") return;
-+                      evento.preventDefault();
-+                      Queue.offerUnsafe(fila, codigo);
-+                    };
-+                    return Effect.acquireRelease(
-+                      Effect.sync(() =>
-+                        linha.addEventListener("keydown", teclar),
-+                      ),
-+                      () =>
-+                        Effect.sync(() =>
-+                          linha.removeEventListener("keydown", teclar),
-+                        ),
-+                    );
-+                  }),
-+                ];
-+              }),
-+              { concurrency: "unbounded" },
-+            ),
-+            (codigo) => Effect.sync(() => painel.selecionar(codigo)),
-+          ),
-+        );
-+        yield* Effect.forkScoped(
-+          Stream.runForEach(
-+            Stream.merge(
-+              Stream.fromEventListener<MouseEvent>(
-+                painel.anterior,
-+                "click",
-+              ).pipe(Stream.map(() => -1 as const)),
-+              Stream.fromEventListener<MouseEvent>(
-+                painel.proximo,
-+                "click",
-+              ).pipe(Stream.map(() => 1 as const)),
-+            ),
-+            (passo) => Effect.sync(() => painel.andar(passo)),
-+          ),
-+        );
-+
 +        const pausas = yield* Stream.toQueue(
 +          Stream.fromEventListener<MouseEvent>(painel.pausa, "click"),
 +          { capacity: "unbounded" },

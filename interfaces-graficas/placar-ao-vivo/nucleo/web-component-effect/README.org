@@ -214,3 +214,39 @@ lido em 2026-12-03, CC BY 4.0).
 - O relógio do "Atualizado há" por =Effect.acquireRelease= direto, sem
   o fluxo =tiques= do Login.
 - A fila da pausa sem o =Stream.mergeAll=, por ter uma fonte só.
+
+* Mudança: sem a seleção do jogo e sem o palpite (tcc-1g7s)
+
+  O Placar ao Vivo fica com a fonte, a pausa, a situação, o "Atualizado
+  há" e os gols novos (ADR 0002). A receita, os passos e as decisões
+  estão na seção de mesmo título de
+  [[file:../web-component/README.org][../web-component/README.org]].
+  Aqui saíram:
+
+  - da marcação, o =<th>Palpite</th>=, o =<div class="navegacao">= com
+    o =<button type="button" class="anterior" disabled>= e o
+    =class="proximo"=, e o =<section class="detalhe">= com o
+    =<dl hidden>=; das linhas, a célula
+    =celula(formatarPlacar(jogo.palpite))= e o
+    =celulas.linha.tabIndex = 0;=;
+  - os campos =anterior=, =proximo=, =detalheJogo=, =detalheDados=,
+    =detalheValores= e =private selecionado?: string;=;
+  - os dois /fibers/ filhos do =orquestrar=: o da seleção, com o
+    =Stream.mergeAll= do clique de cada linha e o =Stream.callback= do
+    teclado, que chamava o =preventDefault()= no ouvinte, e o da barra,
+    com o =Stream.merge= do clique no Anterior e no Próximo; o laço da
+    pausa e o relógio ficam como estavam;
+  - os métodos =selecionar=, =andar= e =mostrarDetalhe=, com as
+    chamadas a =this.mostrarDetalhe()= no =connectedCallback= e no
+    =receber=, e o
+    =celulas.linha.classList.toggle("alerta", noPalpite(jogo, placar));=
+    do =receber=;
+  - do =import= do domínio, =noPalpite= e =vizinho=; o do Effect fica
+    igual, porque a fila da pausa ainda usa o =Queue=.
+
+  O comentário dos lotes deixou de citar o painel de detalhe. A forma
+  dos /fibers/ filhos e do =Stream.callback= fica registrada acima, nas
+  seções "Decisões e APIs" e "Edições, na ordem", para o controle que
+  voltar a pedi-la.
+
+  Conformidade desta pasta: 17 de 17, com =tsc= limpo.

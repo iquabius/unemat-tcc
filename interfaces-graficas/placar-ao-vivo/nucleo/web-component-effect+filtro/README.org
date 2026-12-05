@@ -202,3 +202,30 @@ cenários, não tinha.
   variável do fiber.
 - A fila própria das edições do campo, fora da fila da pausa.
 - Os de =../web-component-effect/README.org=.
+
+* Mudança: sem a seleção do jogo e sem o palpite (tcc-1g7s)
+
+  Aqui saíram as mesmas linhas que em =../web-component-effect/=, cuja
+  seção de mesmo título as lista e aponta para a receita: a coluna do
+  palpite, a barra, o painel de detalhe, o =tabIndex= das linhas, os
+  dois /fibers/ filhos da seleção e da barra, com o =Stream.callback= do
+  teclado, o destaque =alerta= e os métodos =selecionar=, =andar= e
+  =mostrarDetalhe=. Com o filtro, também:
+
+  - o =mostrarFiltro= deixou de chamar o =this.selecionar(...)= com o
+    selecionado que ficava no resultado, e só esconde as linhas e
+    mostra ou esconde o "Nenhum jogo encontrado."; o comentário dele
+    diz só isso;
+  - o =selecionar(codigo: string | undefined)= saiu com os
+    =vizinhoVisivel(this.jogos, ...)= do =disabled= e do =andar=, e,
+    do =import= do domínio, =noPalpite= e =vizinhoVisivel=.
+
+  O /fiber/ do filtro, que vinha logo depois do da barra, fica como
+  estava. O primeiro corte, do comentário da seleção até o
+  =const pausas = yield* Stream.toQueue(=, levou junto esse /fiber/, e o
+  =tsc= não o acusou, porque o =tsconfig.json= da pasta não reprova o
+  =import= sem uso: o teste pegou, com 18 de 23 e os cinco cenários do
+  filtro que fazem o pedido sair reprovados, e o trecho voltou como
+  estava.
+
+  Conformidade desta pasta: 23 de 23, com =tsc= limpo.
