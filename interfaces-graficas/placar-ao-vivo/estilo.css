@@ -43,50 +43,6 @@ body {
   text-align: left;
 }
 
-.painel tr.alerta {
-  background: #6b4b00;
-  font-weight: bold;
-}
-
-/* A linha do jogo selecionado, marcada também fora do destaque. */
-.painel tbody tr {
-  cursor: pointer;
-}
-
-.painel tr[aria-current="true"] {
-  outline: 2px solid #6fa8dc;
-  outline-offset: -2px;
-}
-
-/* A barra do "Anterior" e do "Próximo" colada embaixo da tabela, sem o
-   espaço da grade do painel. */
-.navegacao {
-  display: flex;
-  gap: 0.5rem;
-  margin-top: -0.5rem;
-}
-
-.detalhe {
-  display: grid;
-  gap: 0.25rem;
-}
-
-.detalhe-jogo {
-  margin: 0;
-  font-weight: bold;
-}
-
-.detalhe dl {
-  display: grid;
-  grid-template-columns: auto auto;
-  gap: 0.2rem 0.6rem;
-  margin: 0;
-}
-
-.detalhe dd {
-  margin: 0;
-}
-
 /* O hidden do Web Component vence o display das regras acima. */
 [hidden] {
   display: none !important;

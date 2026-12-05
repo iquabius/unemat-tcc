@@ -271,3 +271,23 @@ logo depois (46 cenários em todas).
   especificação ganha um cenário para a navegação pelo resultado, e a
   receita que ainda nomeia o =pedirJogos(time)= e não lista os
   cenários do pedido em andamento nem o do foco.
+
+* Mudança: sem a seleção do jogo e sem o palpite (tcc-1g7s)
+
+  O Placar ao Vivo fica com a fonte, a pausa, a situação, o "Atualizado
+  há" e os gols novos (ADR 0002), e a resposta do filtro deixa de
+  limpar a seleção. Aqui saíram as linhas da seção de mesmo título de
+  =../solid-rxjs/README.org=, que aponta para a receita, e as do filtro
+  que só a seleção usava:
+  - no caso ="resultado"= do /reducer/, o comentário "A seleção que sai
+    do resultado se limpa." e a chave =selecionado: acao.jogos.some(=
+    ...; o caso ficou =return { ...estado, jogos: acao.jogos };=;
+  - o =let focoPendente: HTMLButtonElement | undefined;=, que o =andar=
+    guardava, e o =createEffect= de =() => estado.selecionado= que lhe
+    passava o foco, com o comentário deles; no =andar=, que saiu, e nos
+    =disabled= dos botões, o =vizinhoVisivel=;
+  - do =import=, o =Show= do =solid-js= e, do domínio, =noPalpite= e
+    =vizinhoVisivel=.
+
+  O campo do filtro, o =filtrar=, a espera e o pedido não mudam.
+  Conformidade desta pasta: 23 de 23, com =tsc= limpo.

@@ -1,7 +1,7 @@
 // Jogos, mensagens e o servidor SSE simulado do Placar ao Vivo,
 // iguais em todas as implementações web. Nada aqui depende de interface.
 
-/** Gols de cada lado: o placar de um jogo ou o palpite do usuário. */
+/** Gols de cada lado de um jogo. */
 export interface Gols {
   mandante: number;
   visitante: number;
@@ -20,7 +20,6 @@ export interface Jogo {
   codigo: string;
   /** Minutos em que cada lado marca, do roteiro simulado da partida. */
   roteiro: { mandante: readonly number[]; visitante: readonly number[] };
-  palpite: Gols;
 }
 
 /** Placar de cada jogo num lote, pelo código. */
@@ -43,29 +42,24 @@ export const JOGOS: readonly Jogo[] = [
   {
     codigo: "FLA × PAL",
     roteiro: { mandante: [2, 55], visitante: [9, 80] },
-    palpite: { mandante: 1, visitante: 0 },
   },
   {
     codigo: "COR × SAO",
     roteiro: { mandante: [15], visitante: [32] },
-    palpite: { mandante: 2, visitante: 0 },
   },
   {
     codigo: "GRE × INT",
     roteiro: { mandante: [30], visitante: [42] },
-    palpite: { mandante: 1, visitante: 0 },
   },
   {
     codigo: "CAM × CRU",
     roteiro: { mandante: [20, 47], visitante: [66] },
-    palpite: { mandante: 2, visitante: 1 },
   },
 ];
 
 export const MENSAGENS = {
   aguardando: "Aguardando placares…",
   pausado: "Pausado.",
-  semJogo: "Nenhum jogo selecionado.",
   semResultado: "Nenhum jogo encontrado.",
 } as const;
 
@@ -74,19 +68,6 @@ export const ROTULOS = {
   pausar: "Pausar",
   retomar: "Retomar",
 } as const;
-
-/**
- * O código do jogo da linha de cima (passo -1) ou da de baixo (passo 1)
- * nos JOGOS, ou undefined na ponta e sem jogo selecionado: o que o
- * "Anterior" e o "Próximo" selecionam, e sem o qual ficam desabilitados.
- */
-export function vizinho(
-  codigo: string | undefined,
-  passo: -1 | 1,
-): string | undefined {
-  const i = JOGOS.findIndex((jogo) => jogo.codigo === codigo);
-  return i < 0 ? undefined : JOGOS[i + passo]?.codigo;
-}
 
 // O relógio da partida anda 1 minuto por segundo, num ciclo de 100 s: do
 // minuto 0 ao 90, e 9 s de "Fim" antes de a partida recomeçar. O placar
@@ -271,15 +252,6 @@ export function formatarAtualizacao(
   return `Atualizado há ${Math.max(0, Math.floor((agora - chegada) / 1000))} s`;
 }
 
-/** O placar bate com o palpite do jogo. */
-export function noPalpite(jogo: Jogo, placar: Placar | undefined): boolean {
-  return (
-    placar !== undefined &&
-    placar.mandante === jogo.palpite.mandante &&
-    placar.visitante === jogo.palpite.visitante
-  );
-}
-
 export const ESPERA_FILTRO_MS = 300;
 export const LATENCIA_FILTRO_MS = 500;
 // Os pedidos de jogos recebidos e os que ainda esperam a resposta.
@@ -325,13 +297,4 @@ export function buscarJogos(
 /** Diferencia o cancelamento (esperado) de uma falha de verdade. */
 export function foiCancelado(erro: unknown): boolean {
   return erro instanceof DOMException && erro.name === "AbortError";
-}
-
-export function vizinhoVisivel(
-  jogos: readonly Jogo[],
-  codigo: string | undefined,
-  passo: -1 | 1,
-): string | undefined {
-  const i = jogos.findIndex((jogo) => jogo.codigo === codigo);
-  return i < 0 ? undefined : jogos[i + passo]?.codigo;
 }

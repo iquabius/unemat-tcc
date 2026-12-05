@@ -190,3 +190,21 @@ anterior"), que passam pelo lote que o /reducer/ guarda como anterior.
   =criarLoja= e no =createStore=. A alternativa, uma linha mais curta,
   chamaria o =iniciar()= duas vezes, com dois objetos e, fora do relógio
   falso, duas leituras do =Date.now()=.
+
+* Mudança: sem a seleção do jogo e sem o palpite (tcc-1g7s)
+
+  O Placar ao Vivo fica com a fonte, a pausa, a situação, o "Atualizado
+  há" e os gols novos (ADR 0002). A receita, os passos e as fontes
+  estão na seção de mesmo título de =../solid/README.org=. Aqui
+  saíram as mesmas linhas que em =../solid-reducer/=, cuja seção de
+  mesmo título as lista: a coluna =<th>Palpite</th>=, o
+  =class={{ alerta: noPalpite(jogo, placar()) }}=, o =tabindex=, o
+  =aria-current= e os ouvintes do =<tr>=, o =<div class="navegacao">=,
+  a =<section class="detalhe">= com o =<Show>=, =selecionado= no estado
+  e no =iniciar=, a ação ={ tipo: "selecionar"; codigo: string }= com o
+  caso, =anterior= e =proximo=, =teclarNaLinha=, =andar=,
+  =jogoSelecionado= e, do =import=, o =Show= e, do domínio,
+  =noPalpite= e =vizinho=. A loja, o =scan= e o /store/ derivado não
+  mudam.
+
+  Conformidade desta pasta: 17 de 17, com =tsc= limpo.

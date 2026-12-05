@@ -22,32 +22,26 @@ index 13547bc..469c292 100644
    },
    "devDependencies": {
 diff --git a/solid-reducer/src/main.tsx b/solid-rxjs/src/main.tsx
-index 53368f8..c6b7172 100644
+index 69bae9f..e00b6bb 100644
 --- a/solid-reducer/src/main.tsx
 +++ b/solid-rxjs/src/main.tsx
-@@ -2,11 +2,12 @@ import {
-   createEffect,
-   createStore,
-   For,
-+  from,
-   onSettled,
-   Show,
--  snapshot,
- } from "solid-js";
+@@ -1,5 +1,6 @@
+-import { createEffect, createStore, For, onSettled, snapshot } from "solid-js";
++import { createEffect, createStore, For, from, onSettled } from "solid-js";
  import { render } from "@solidjs/web";
 +import { BehaviorSubject, Observable, Subject, defer, scan } from "rxjs";
  import {
    JOGOS,
    MENSAGENS,
-@@ -19,6 +20,7 @@ import {
+@@ -11,6 +12,7 @@ import {
+   formatarPlacar,
    formatarTempo,
    golsNovos,
-   noPalpite,
 +  registrarInscricao,
-   vizinho,
    type Lote,
  } from "../../../dominio";
-@@ -71,13 +73,38 @@ function reducer(estado: Estado, acao: Acao): Estado {
+ import { hospedar } from "../../../../pagina";
+@@ -55,13 +57,38 @@ function reducer(estado: Estado, acao: Acao): Estado {
    }
  }
  
@@ -89,6 +83,6 @@ index 53368f8..c6b7172 100644
 +    shallow: true,
 +  });
 +  const despachar = loja.despachar;
-   // Os botões que o tratador do outro chama, para passar o foco.
-   let anterior!: HTMLButtonElement;
-   let proximo!: HTMLButtonElement;
+ 
+   // O efeito roda de novo quando a pausa se altera; a limpeza que ele
+   // devolve fecha a conexão antes disso e quando o painel sai da tela.
