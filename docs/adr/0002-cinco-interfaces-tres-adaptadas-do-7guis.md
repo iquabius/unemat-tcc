@@ -1,13 +1,14 @@
 # 0002. Cinco interfaces, três adaptadas do 7GUIs
 
-09/11/2026. Quem lê a tabela-síntese não separa a posição de um modelo
-de programação da interface em que ela apareceu quando a exigência
-aparece numa interface só: a mesma exigência, lida em duas interfaces,
-pode dar ao mesmo modelo posições opostas, e numa só a discordância
-nunca aparece. No conjunto de sete interfaces de 22/10/2026, três tipos
-de exigência da primeira rodada ficavam numa interface só (O4, E3 e
-E6), e a análise tinha ≈ 325 páginas (conta de 08/11/2026,
-estimativa do agente).
+04/12/2026. Quem lê a análise encontra o código listado como a maior
+parte das páginas, e a parte que mais pesa não é a que os passos da
+segunda rodada leem. A medida de linhas de 04/12/2026, numa análise
+de ≈ 160 páginas, achou o estado de seleção do Placar ao Vivo (a
+seleção do jogo, a barra Anterior/Próximo e o painel de detalhe) em
+862 linhas nas 10 colunas, ≈ 21,6 páginas, e a senha mostrada do
+Login em 191. O que fica no Login ou no Placar se lista dez vezes,
+uma por coluna das duas rodadas, e o que fica na Reserva de Passagem
+ou na Planilha, quatro.
 
 Critérios:
 
@@ -17,11 +18,11 @@ Critérios:
 - a orquestração de eventos e o gerenciamento de estado pesam no mesmo
   número de interfaces;
 - uma base registra o básico de cada tecnologia no tamanho mínimo;
-- cada tipo de exigência da primeira rodada aparece em pelo menos duas
-  interfaces, a replicação literal de Runeson e Höst (2009, p. 140): o
-  caso se escolhe para prever resultado parecido, e a posição que se
-  repete é da exigência; vem da regra de que o avaliador não escolhe a
-  evidência (ADR 0017, primeiro critério).
+- cada tipo de exigência da primeira rodada aparece em pelo menos uma
+  interface, e o que aparece numa só leva a marca "uma interface" na
+  tabela por exigência (decisão do autor de 04/12/2026);
+- o código listado cabe no texto: o que nenhum passo da segunda rodada
+  lê não se lista dez vezes.
 
 Cinco interfaces, três adaptadas do 7GUIs:
 
@@ -45,51 +46,63 @@ do conjunto: 708 linhas do módulo principal nas quatro tecnologias,
 não vazias, sem `import` e sem comentários, contra 482 da Planilha, a
 segunda, recontadas em 09/11/2026.
 
-As exigências que só elas traziam passam às que ficam, e cada tipo da
-primeira rodada fica em duas interfaces (decisões do autor em
-09/11/2026):
+O Login e o Placar ao Vivo ficam com a orquestração e o estado que ela
+move, e o estado de interação fica na Planilha (decisões do autor em
+04/12/2026, a "R5 enxuta" da medida de linhas):
 
-- O4, a fonte de fora da interface: no Login, o "Sair" feito numa aba
-  encerra a sessão das outras abas da mesma origem, pelo
-  `BroadcastChannel`, uma API do navegador, ao lado dos lotes do SSE do
-  Placar ao Vivo;
-- E4, o estado de interação: no Login, o botão que mostra e esconde a
-  senha, que começa oculta, ao lado da célula selecionada da Planilha;
-- E6, o estado compartilhado: no Placar ao Vivo, a seleção do jogo, lida
-  pela tabela e pelo painel de detalhe e alterada pelas linhas da tabela
-  e pelo "Anterior" e pelo "Próximo" de uma barra logo depois dela, ao
-  lado da grade e da barra de fórmula da Planilha, com a mesma
-  estrutura, uma seleção e duas vistas (Satyanarayan et al. 2014,
-  p. 674-675, o *Brushing & Linking* e o *Overview+Detail*);
+- O4, a fonte de fora da interface, fica só nos lotes do SSE do Placar
+  ao Vivo: sai do Login o "Sair" feito noutra aba pelo
+  `BroadcastChannel`, e o Login volta à especificação de Berry e
+  Serrano (2020, p. 534-535);
+- E4, o estado de interação, fica só na célula selecionada da
+  Planilha: sai do Login o botão que mostrava e escondia a senha;
+- E6, o estado compartilhado, e E7, a lista e a identidade dos itens,
+  ficam só na grade e na barra de fórmula da Planilha: saem do Placar
+  ao Vivo a seleção do jogo, a barra Anterior/Próximo e o painel de
+  detalhe. Sem o painel, a seleção não teria função: as linhas ficam
+  sempre na mesma ordem, e a seleção presa ao jogo nunca se
+  distinguiria da posição;
+- E1, o derivado de um valor, fica no Entrar habilitado do Login, na
+  data inválida da Reserva de Passagem e na situação do Placar ao Vivo:
+  sai do Placar o destaque do palpite;
 - E3, as partes condicionais, fica no Login por releitura: o "Sair" e o
   tempo de sessão só aparecem na sessão, como no modelo de Oney, Myers e
   Brandt (2012, p. 235), com a saudação quando conectado;
-- O6, a falha e a recuperação, ganha no Login o cenário "a tentativa
+- O6, a falha e a recuperação, guarda no Login o cenário "a tentativa
   seguinte funciona", ao lado do envio da Reserva de Passagem; O2, o
-  tempo, continua no Login e no Placar ao Vivo.
+  tempo, continua no Login e no Placar ao Vivo, e o Placar fica com a
+  fonte, a pausa, a situação, o relógio "Atualizado há" e os gols
+  novos.
 
 As mudanças da segunda rodada são do ADR 0029; as que as formas da
-Busca e do Desenhador pedem nas que ficam, decididas em 09/11/2026 (a
-duração da viagem na Reserva de Passagem, nos dois sentidos com a
-volta, o salvamento em fila na Planilha, a reordenação da lista de
-contadores e o filtro dos jogos no Placar ao Vivo), estão nas notas da
-tarefa tcc-kbtu. As exigências de cada interface, por
-tipo e rodada, estão em `docs/exigencias-de-coordenacao.md`.
+Busca e do Desenhador pediram nas que ficam, decididas em 09/11/2026,
+estão nas notas da tarefa tcc-kbtu, e só o filtro dos jogos do Placar
+ao Vivo ficou, como mudança comparada. As exigências de cada interface,
+por tipo e rodada, estão em `docs/exigencias-de-coordenacao.md`.
 
+Em vez de: cada tipo em pelo menos duas interfaces, a decisão de
+09/11/2026, com o O4 também no "Sair" de outra aba do Login, o E4 na
+senha mostrada e o E6 e o E7 na seleção do jogo do Placar ao Vivo, lida
+pela tabela e pelo painel de detalhe e alterada pelas linhas e pelo
+"Anterior" e pelo "Próximo" (Satyanarayan et al. 2014, p. 674-675);
+é a replicação literal de Runeson e Höst (2009, p. 140), em que a
+posição que se repete em duas interfaces é da exigência, e não da
+interface; mas o estado de seleção e a senha somam ≈ 1.050 linhas
+listadas, ≈ 26 páginas, e o canal entre as abas outras ≈ 155, pela
+estimativa da mesma medida, num código que nenhum passo da segunda
+rodada lê (falha o quinto).
+Em vez de: passar a seleção com o painel do Placar ao Vivo à Reserva de
+Passagem, como uma lista de horários da data escolhida, e tirar a
+senha mostrada (a "R3" da medida); guardaria cada tipo em duas
+interfaces com ≈ −22 páginas, mas a lista de horários não tem
+precedente conferido no acervo, e o E6 da Reserva mudaria só pela data
+que o próprio usuário edita (falha o primeiro).
 Em vez de: as sete interfaces de 22/10/2026, com a Busca e o Desenhador
 de Círculos; quatro casos do 7GUIs se comparariam com Kiss, e a Busca
 respondia à sugestão dele de trocar um dos casos por um caso
-assíncrono (p. 77, nota 26), mas O4, E3 e E6 ficavam numa interface só
-(falha o quarto critério).
-Em vez de: tirar o Login e manter a Busca, ficando também cinco (a
-primeira resposta do autor em 09/11/2026); guardaria a espera de 300 ms
-e o *combobox* pelo teclado, mas O2 ficaria numa interface só, e O4, E3,
-E4 e E6 iriam quase todos ao Placar ao Vivo, com o O4 na Reserva de
-Passagem por um precedente fraco (falha o quarto).
-Em vez de: manter os tipos que ficam numa interface só, com a marca
-"uma interface" na tabela por exigência; não pediria funcionalidade
-nova, mas a posição desses tipos não se separaria da interface (falha
-o quarto).
+assíncrono (p. 77, nota 26), mas a análise ficaria em ≈ 325 páginas
+(conta de 08/11/2026, estimativa do agente), com O4, E3 e E6 numa
+interface só (falha o quinto).
 Em vez de: o 7GUIs inteiro, com o *Temperature Converter* (§3.4, p.
 21), o *Timer* (§3.6, p. 30), o *Crud* (§3.7, p. 34) e o *Circle
 Drawer* no lugar do Login e do Placar ao Vivo; tudo se compararia com
@@ -98,31 +111,35 @@ caso assíncrono (p. 77, nota 26), e no protótipo de 12/10/2026 a
 coordenação do *Timer* ficou abaixo da montagem da tela (falha o
 segundo).
 
-Custo: o Login ganha na primeira rodada duas funcionalidades sem
-especificação (a sessão encerrada noutra aba e a senha mostrada) e um
-cenário (a tentativa seguinte), e o Placar ao Vivo, uma funcionalidade
-(a seleção do jogo), com o código a refazer nas quatro tecnologias; o
-domínio fixa o nome do canal, e o teste de conformidade abre duas
-páginas no mesmo contexto do navegador; a espera de 300 ms só volta na
-segunda rodada, no filtro do Placar ao Vivo, e o *combobox* sai; na
-primeira rodada, as formas O1 substituição e O2 prazo (o Login), O1
-ignorar (a Reserva de Passagem), O3 uma só (o Placar ao Vivo) e E2
-grafo definido pelo usuário (a Planilha) ficam numa interface só, e O7
-e O8 só aparecem na segunda rodada; a QP1.2 se conclui de duas
-interfaces, o Login e o Placar ao Vivo, e a conclusão sobre cada eixo
-vem de duas interfaces e da base; as células do Contador na
+Custo: O4, E4, E6 e E7 ficam numa interface só, com a marca "uma
+interface" na tabela por exigência, e a posição desses tipos não se
+separa da interface; o O4 deixa de aparecer junto do estado da sessão,
+e a seleção que sobrevivia aos lotes de uma fonte de fora (O4 com E6 e
+E7) sai do conjunto; o *Overview+Detail* de Satyanarayan et al. deixa
+de ter caso; o filtro dos jogos perde os cenários da seleção; o código
+sai das 20 colunas do Login e do Placar ao Vivo e das versões com a
+mudança comparada, com as especificações, o teste de conformidade, as
+saídas das comparações e as capturas refeitas; na primeira rodada, as
+formas O1 substituição e O2 prazo (o Login), O1 ignorar (a Reserva de
+Passagem), O3 uma só (o Placar ao Vivo) e E2 grafo definido pelo
+usuário (a Planilha) continuam numa interface só; a QP1.2 se conclui de
+duas interfaces, o Login e o Placar ao Vivo, e a conclusão sobre cada
+eixo vem de duas interfaces e da base; as células do Contador na
 tabela-síntese medem sobretudo a montagem e o modelo de componente
 ("dominated by the toolkit(s)", p. 20).
 
-Fontes: Kiss (2014, p. 17-21, 25, 30, 34, 40, 49, 54 e 77), conferido em
-`acervo/kiss2014-oo-fp-gui.pdf`; Berry e Serrano (2020), em
-`texto/fontes/berry2020.org`; Meijer (2012), em
-`texto/fontes/meijer2012.org`; Runeson e Höst (2009, p. 140); Oney,
-Myers e Brandt (2012, p. 235) e Satyanarayan et al. (2014, p. 674-675), lidos
-no PDF do acervo em 09/11/2026; o `BroadcastChannel` na MDN e no blog do
-Chrome (`acervo/paginas-web/mdn2025-broadcast-channel.html` e
-`bidelman2016-broadcastchannel.html`); a senha mostrada no
+Fontes: a medida de linhas por funcionalidade de 04/12/2026, sobre o
+código de `21aedf2b4`, com as linhas de `src/main.ts*` não vazias e
+sem `import`, a 40 linhas por página; Kiss (2014, p. 17-21, 25, 30,
+34, 40, 49, 54 e 77), conferido em `acervo/kiss2014-oo-fp-gui.pdf`;
+Berry e Serrano (2020), em `texto/fontes/berry2020.org`; Meijer (2012),
+em `texto/fontes/meijer2012.org`; Runeson e Höst (2009, p. 140); Oney,
+Myers e Brandt (2012, p. 235) e Satyanarayan et al. (2014, p. 674-675),
+lidos no PDF do acervo em 09/11/2026; o `BroadcastChannel` na MDN e no
+blog do Chrome (`acervo/paginas-web/mdn2025-broadcast-channel.html` e
+`bidelman2016-broadcastchannel.html`) e a senha mostrada no
 `@govbr-ds/core` 3.7.0 e na GOV.UK
 (`acervo/paginas-web/govbr2026-input-buttons.html` e
-`govuk2026-password-input.html`); o commit `77dac67e`, a decisão de
+`govuk2026-password-input.html`), das exigências que saíram; o commit
+`77dac67e`, a decisão de
 22/10/2026; tarefas tcc-5y5g, tcc-j150, tcc-z6tg e tcc-kbtu.

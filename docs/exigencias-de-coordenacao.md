@@ -8,8 +8,10 @@ aparece. Lida em 15/10/2026 nos `spec.md` de
 revista em 19/10/2026 com as sete interfaces e as rodadas dos ADRs 0002 e
 0029, em 22/10/2026 com o Contador no lugar do conversor de moedas (ADR
 0002), e em 09/11/2026 com as cinco interfaces e as exigências que
-passaram a elas (ADR 0002, decisões do autor na tarefa tcc-kbtu), e
-em 02/12/2026 com o corte da rodada do código que cresce (ADR 0029); as
+passaram a elas (ADR 0002, decisões do autor na tarefa tcc-kbtu),
+em 02/12/2026 com o corte da rodada do código que cresce (ADR 0029), e
+em 04/12/2026 com as exigências que saíram do Login e do Placar ao
+Vivo pela medida de linhas (ADR 0002); as
 mudanças sem especificação entram pelas decisões, e os tipos
 delas são leitura do agente, a conferir na especificação. Os nomes dos tipos são proposta do agente,
 revista pelo autor em 16/10/2026 e em 19/10/2026; nenhum entrou no
@@ -25,9 +27,10 @@ mudança comparada da viscosidade (ADR 0050), a quarentena no Login e o
 filtro dos jogos no Placar ao Vivo, traz exigências além das da
 primeira. As quatro tecnologias do núcleo (ADR 0013)
 implementam as cinco interfaces (ADR 0002), e todo par cobre os mesmos
-tipos: a cobertura vem das interfaces. Depois da escolha de 09/11/2026,
-cada tipo da primeira rodada aparece em pelo menos duas interfaces;
-nessa rodada, ficam numa interface só as formas O1 substituição (o
+tipos: a cobertura vem das interfaces. Depois da escolha de 04/12/2026,
+cada tipo da primeira rodada aparece em pelo menos uma interface, e
+ficam numa só os tipos O4 (o Placar ao Vivo) e E4, E6 e E7 (a
+Planilha); nessa rodada, ficam numa interface só também as formas O1 substituição (o
 Login; o filtro do Placar ao Vivo a traz na mudança comparada), O1 ignorar
 (o envio da Reserva de Passagem), O2 prazo (o Login), O3 uma só (o
 Placar ao Vivo) e E2 grafo definido pelo usuário (a Planilha).
@@ -45,9 +48,9 @@ troca de exigência.
 |---|---|---|
 | O1. Pedido novo com outro em andamento | a política quando o usuário faz um pedido novo com outro em andamento: **substituição**, o novo cancela o anterior, e a resposta cancelada nunca aparece (*switch*); **ignorar**, o pedido novo não sai até a resposta do anterior (*exhaust*); **fila**, os pedidos se aplicam na ordem das ações (*concat*) | substituição: Login, tentativa nova (1ª); filtro dos jogos do Placar ao Vivo, termo novo (mudança comparada). Ignorar: envio da Reserva de Passagem (1ª). Fila: nenhuma desde 02/12/2026 (era o salvamento da Planilha) |
 | O2. Tempo | **espera** depois da última tecla (*debounce*); **relógio** que a interface mostra; **prazo** que muda o estado sozinho; **frequência** de atualização escolhida pelo usuário | espera: filtro dos jogos do Placar ao Vivo, 300 ms (mudança comparada). Relógio: tempo de sessão do Login (1ª); "Atualizado há" do Placar ao Vivo (1ª); contagem regressiva da quarentena (mudança comparada). Prazo: expiração aos 10 s do Login (1ª); fim da quarentena (mudança comparada). Frequência: nenhuma desde 02/12/2026 (era o Placar ao Vivo) |
-| O3. Ciclo de vida | o que a interface abre (requisição, relógio, inscrição, ouvinte) fecha **com a tela** (limpeza ao sair da tela, ADR 0029) ou **com um estado** (o relógio vive enquanto a sessão vive; a pausa fecha a conexão), e fica **uma só** depois de sair da tela e voltar | com a tela: Login, com o ouvinte do canal entre as abas; Placar ao Vivo e Reserva de Passagem (1ª). Com um estado: sessão do Login; pausa do Placar ao Vivo (1ª). Uma só: Placar ao Vivo, cenário 11 (1ª) |
-| O4. Fonte de fora da interface | eventos que ninguém na tela pediu, combinados com os do usuário | o servidor SSE simulado que envia um lote por segundo: Placar ao Vivo (1ª). O "Sair" feito noutra aba da mesma origem, que chega pelo `BroadcastChannel` e encerra a sessão desta: Login (1ª) |
-| O5. Separação dos eventos | saber de onde veio cada evento e o que ele pode mudar: a alteração que o programa faz conta ou não como a do usuário, e duas fontes não interferem uma na outra | editar não cancela a tentativa nem encerra a sessão: Login (1ª). O canal não entrega a mensagem ao objeto que a enviou, e o "Sair" local e o de outra aba são caminhos distintos: Login (1ª). Editar não cancela o envio: Reserva de Passagem (1ª) |
+| O3. Ciclo de vida | o que a interface abre (requisição, relógio, inscrição, ouvinte) fecha **com a tela** (limpeza ao sair da tela, ADR 0029) ou **com um estado** (o relógio vive enquanto a sessão vive; a pausa fecha a conexão), e fica **uma só** depois de sair da tela e voltar | com a tela: Login, Placar ao Vivo e Reserva de Passagem (1ª). Com um estado: sessão do Login; pausa do Placar ao Vivo (1ª). Uma só: Placar ao Vivo, cenário 11 (1ª) |
+| O4. Fonte de fora da interface | eventos que ninguém na tela pediu, combinados com os do usuário | o servidor SSE simulado que envia um lote por segundo: Placar ao Vivo (1ª). Era também o "Sair" feito noutra aba da mesma origem, pelo `BroadcastChannel`, no Login, que saiu em 04/12/2026 |
+| O5. Separação dos eventos | saber de onde veio cada evento e o que ele pode mudar: a alteração que o programa faz conta ou não como a do usuário, e duas fontes não interferem uma na outra | editar não cancela a tentativa nem encerra a sessão: Login (1ª). Editar não cancela o envio: Reserva de Passagem (1ª) |
 | O6. Falha e recuperação | o que a falha deixa na tela e como a interface volta a funcionar | a falha mantém os dados no formulário: envio da Reserva de Passagem (1ª). A tentativa seguinte funciona: Login (1ª). A quarentena depois de três falhas seguidas: Login (mudança comparada) |
 | O7. Ação que espera a tela atualizar | uma ação que só funciona depois que a tela mudou, como mover o foco para um elemento que acabou de aparecer | nenhuma desde 02/12/2026; era o foco que continua no contador movido depois de "subir" ou "descer", que o programa só alcança depois que a lista se refaz na posição nova (Contador), como no exemplo de *listbox* reordenável do WAI-ARIA APG |
 | O8. Sequência de eventos do ponteiro | um gesto feito de vários eventos combinados no tempo (pressionar, mover, soltar), com o estado do gesto entre eles | nenhuma desde 02/12/2026; era arrastar um contador para reordenar a lista, com os botões "subir" e "descer" como alternativa sem arrastar (WCAG 2.2, critério 2.5.7; Contador) |
@@ -60,13 +63,13 @@ na Reserva de Passagem.
 
 | Tipo | O que exige | Onde (rodada) |
 |---|---|---|
-| E1. Derivado de um valor | um valor calculado de outro, que o acompanha a cada alteração; forma: **nos dois sentidos**, cada valor derivado do outro | a data inválida marcada na hora e o botão desabilitado (Reserva de Passagem, 1ª); o Entrar habilitado do Login; o destaque do palpite e a situação do Placar ao Vivo (1ª). Nos dois sentidos: nenhuma desde 02/12/2026; era a duração da viagem em dias e a volta, cada uma escrevendo a outra, na Reserva de Passagem (o *Temperature Converter*, Kiss 2014, p. 21) |
+| E1. Derivado de um valor | um valor calculado de outro, que o acompanha a cada alteração; forma: **nos dois sentidos**, cada valor derivado do outro | a data inválida marcada na hora e o botão desabilitado (Reserva de Passagem, 1ª); o Entrar habilitado do Login; a situação do Placar ao Vivo (1ª); o destaque do palpite, no Placar, saiu em 04/12/2026. Nos dois sentidos: nenhuma desde 02/12/2026; era a duração da viagem em dias e a volta, cada uma escrevendo a outra, na Reserva de Passagem (o *Temperature Converter*, Kiss 2014, p. 21) |
 | E2. Derivado de várias partes | um valor que lê várias partes da tela, ou uma restrição que vale para todas; forma: **grafo definido pelo usuário**, em que o próprio usuário escreve de que partes cada valor depende, e só as dependentes se recalculam | o Reservar, que considera as duas datas; a volta não antes da ida (Reserva de Passagem, 1ª). Grafo definido pelo usuário: as fórmulas da Planilha (1ª) |
 | E3. Partes condicionais | uma parte aparece, fica habilitada ou conta conforme outro valor | a volta habilitada só em "Ida e volta" e o campo desabilitado que não conta para o Reservar (Reserva de Passagem, 1ª); o "Sair" e o tempo de sessão, que só aparecem na sessão (Login, 1ª, por releitura; Oney, Myers e Brandt 2012, p. 235) |
-| E4. Estado de interação | o que o usuário já fez na tela, à parte dos dados | a célula selecionada (Planilha, 1ª); a senha mostrada ou oculta (Login, 1ª); leitura nossa: o jogo selecionado, que é também estado de interação (Placar ao Vivo, 1ª) |
-| E5. Situação de uma operação | os estados pelos quais uma operação passa, cada um com a sua tela | Login: desconectado, conectando, conectado, falha, e de conectado a desconectado sem ação na aba, pelo "Sair" de outra aba (1ª); quarentena (mudança comparada). Placar ao Vivo: aguardando, com lotes, pausado (1ª). Envio da Reserva de Passagem: enviando, falha, confirmação (1ª) |
-| E6. Estado compartilhado | partes da tela que leem e alteram o mesmo estado | a grade e a barra de fórmula da Planilha, com a célula selecionada e a fórmula dela (1ª); a lista dos jogos e o painel de detalhe do Placar ao Vivo, com o jogo selecionado, que sobrevive aos lotes da fonte (1ª) |
-| E7. Lista e identidade dos itens | a lista na tela acompanha a lista no estado, item por item; forma: **com remoção**, em que o usuário tira um item e os que ficam guardam a identidade e o valor | as linhas dos jogos no Placar ao Vivo, com a seleção presa à identidade do jogo, e não à posição; as oito células da Planilha (1ª). Com remoção: nenhuma desde 02/12/2026; era a lista de contadores (Contador), o "managing mutation" do *Crud* (Kiss 2014, p. 34) |
+| E4. Estado de interação | o que o usuário já fez na tela, à parte dos dados | a célula selecionada (Planilha, 1ª). Saíram em 04/12/2026 a senha mostrada ou oculta (Login) e o jogo selecionado (Placar ao Vivo, leitura nossa) |
+| E5. Situação de uma operação | os estados pelos quais uma operação passa, cada um com a sua tela | Login: desconectado, conectando, conectado, falha (1ª); quarentena (mudança comparada). Placar ao Vivo: aguardando, com lotes, pausado (1ª). Envio da Reserva de Passagem: enviando, falha, confirmação (1ª) |
+| E6. Estado compartilhado | partes da tela que leem e alteram o mesmo estado | a grade e a barra de fórmula da Planilha, com a célula selecionada e a fórmula dela (1ª). Saíram em 04/12/2026 o painel de detalhe do Placar ao Vivo e o jogo selecionado, que ele dividia com a lista dos jogos e que sobrevivia aos lotes da fonte |
+| E7. Lista e identidade dos itens | a lista na tela acompanha a lista no estado, item por item; forma: **com remoção**, em que o usuário tira um item e os que ficam guardam a identidade e o valor | as oito células da Planilha (1ª). Saiu em 04/12/2026 a seleção presa à identidade do jogo, nas linhas do Placar ao Vivo, que ficam. Com remoção: nenhuma desde 02/12/2026; era a lista de contadores (Contador), o "managing mutation" do *Crud* (Kiss 2014, p. 34) |
 | E8. Histórico | um valor que registra o que já aconteceu | a confirmação até a próxima reserva (Reserva de Passagem, 1ª); os gols novos desde o último lote mostrado (Placar ao Vivo, 1ª); as falhas seguidas (Login, mudança comparada) |
 | E9. Estado salvo fora da interface | salvar, ler e validar o que fica fora da interface | nenhuma desde 02/12/2026; era o nome lembrado (Login) e as células salvas num servidor simulado, na ordem das edições (Planilha) |
 
@@ -85,12 +88,13 @@ refatoração. As colunas da rodada do código que cresce saíram em
 | Interface | Orquestração (1ª) | Estado (1ª) | Mudança comparada |
 |---|---|---|---|
 | Reserva de Passagem | O1 ignorar, O3 com a tela, O5, O6 (envio) | E1, E2, E3, E5 (envio), E8 (confirmação) | — |
-| Login | O1 substituição, O2 relógio e prazo, O3 com a tela e com um estado, O4 (a sessão encerrada noutra aba), O5, O6 (a tentativa seguinte) | E1, E3 (o "Sair" e o tempo de sessão), E4 (a senha mostrada), E5 | a quarentena: O2 relógio e prazo, O6, E5, E8 |
-| Placar ao Vivo | O2 relógio, O3 com a tela, com um estado e uma só, O4 (lotes) | E1, E4 (leitura nossa), E5, E6 (a lista e o painel), E7, E8 | o filtro dos jogos: O1 substituição, O2 espera |
+| Login | O1 substituição, O2 relógio e prazo, O3 com a tela e com um estado, O5, O6 (a tentativa seguinte) | E1, E3 (o "Sair" e o tempo de sessão), E5 | a quarentena: O2 relógio e prazo, O6, E5, E8 |
+| Placar ao Vivo | O2 relógio, O3 com a tela, com um estado e uma só, O4 (lotes) | E1 (a situação), E5, E8 | o filtro dos jogos: O1 substituição, O2 espera |
 | Contador | — (a base) | — (a base) | — |
 | Planilha | — | E2 grafo definido pelo usuário, E4, E6, E7 | — |
 
 As fontes das exigências que passaram em 09/11/2026 estão no acervo,
+mesmo as que saíram em 04/12/2026 (o canal, a senha e a seleção),
 com a origem em `acervo/procedencia.tsv`: o `BroadcastChannel`, na MDN
 (`acervo/paginas-web/mdn2025-broadcast-channel.html`, seção
 "Conclusion") e no blog do Chrome
@@ -125,13 +129,15 @@ exigências que entrem no lugar de outras. Cada item diz o que a
 exigência precisa ter no conjunto para que a comparação mostre
 resultados diferentes, e o primeiro é obrigatório.
 
-1. **Cada tipo da primeira rodada em pelo menos duas interfaces.** A
-   mesma exigência, lida em duas interfaces, pode dar ao mesmo modelo
-   de programação posições opostas na mesma DC; numa interface só, a
-   discordância nunca aparece, e a posição não se separa da interface.
-   É a replicação literal de Runeson e Höst (2009, p. 140): o caso se
-   escolhe para prever resultado parecido, e a posição que se repete é
-   da exigência. Vem da regra de que o avaliador não escolhe a
+1. **Cada tipo da primeira rodada em pelo menos uma interface (até
+   04/12/2026, em duas).** A mesma exigência, lida em duas interfaces,
+   pode dar ao mesmo modelo de programação posições opostas na mesma
+   DC; numa interface só, a discordância nunca aparece, e a posição não
+   se separa da interface.
+   Por isso o item pedia duas interfaces até 04/12/2026, a replicação
+   literal de Runeson e Höst (2009, p. 140): o caso se escolhe para
+   prever resultado parecido, e a posição que se repete é da exigência.
+   Vem da regra de que o avaliador não escolhe a
    evidência, nem antes nem depois do resultado (ADR 0017, primeiro
    critério): quando duas interfaces discordam, a célula da
    tabela-síntese leva a marca "dividida", e as posições, cada uma com
@@ -147,13 +153,21 @@ definido pelo usuário.
 
 Em 09/11/2026, o autor tirou a Busca com Sugestões e o Desenhador de
 Círculos e passou os três tipos a outra interface (ADR 0002): O4 e E3
-ao Login, E6 ao Placar ao Vivo. Nenhum tipo da primeira rodada leva a
-marca "uma interface". As quatro formas continuam numa interface só na
+ao Login, E6 ao Placar ao Vivo, e nenhum tipo da primeira rodada
+levava a marca "uma interface". As quatro formas continuam numa interface só na
 primeira rodada, e a elas se junta O1 substituição, que a Busca dividia
 com o Login; as formas que só a Busca e o Desenhador traziam na segunda
 rodada (a do código que cresce, que saiu em 02/12/2026) passaram às que ficam (ADR 0029), menos o item ativo do
 *combobox*, porque o E4 já está na Planilha e no Login na primeira. As decisões, as fontes e as opções
 recusadas estão nas notas da tarefa tcc-kbtu.
+
+Em 04/12/2026, a medida de linhas por funcionalidade mostrou que o
+código listado do Login e do Placar ao Vivo se repete nas dez colunas
+das duas rodadas, e o autor afrouxou este item para "pelo menos uma
+interface" (ADR 0002): saíram o "Sair" de outra aba e a senha mostrada
+do Login, e a seleção do jogo, a barra Anterior/Próximo, o painel de
+detalhe e o destaque do palpite do Placar ao Vivo. Levam a marca "uma
+interface" o O4 (o Placar ao Vivo) e o E4, o E6 e o E7 (a Planilha).
 
 ## Cobertura por par
 
@@ -226,10 +240,12 @@ Levantadas em 15/10/2026 e revistas em 19/10/2026, em 24/10/2026 e em
   `interfaces-graficas/openspec/specs/contador/` em 23/10/2026. A lista
   de contadores, sem especificação e com os tipos das decisões de
   22/10/2026, saiu com a rodada do código que cresce em 02/12/2026.
-- As exigências que passaram em 09/11/2026 não têm especificação: na
+- As exigências que passaram em 09/11/2026 não tinham especificação: na
   primeira rodada, a sessão encerrada noutra aba, a senha mostrada e o
   cenário da tentativa seguinte (Login) e a seleção do jogo (Placar ao
-  Vivo); na mudança comparada, o filtro dos jogos (Placar ao Vivo). Os
+  Vivo); na mudança comparada, o filtro dos jogos (Placar ao Vivo). A
+  sessão encerrada noutra aba, a senha mostrada e a seleção saíram em
+  04/12/2026 (ADR 0002). Os
   tipos que esta nota lhes dá vêm das notas da tarefa tcc-kbtu. A
   duração da viagem (Reserva de Passagem), o salvamento em fila
   (Planilha) e a reordenação (Contador), também sem especificação,
