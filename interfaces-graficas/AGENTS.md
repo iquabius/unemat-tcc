@@ -14,7 +14,7 @@ dela (o `dominio.ts`, que o Contador não tem, o `estilo.css`, o
 uma subpasta por tecnologia em
 até três grupos (ADR 0025): `nucleo/`, com as implementações do
 núcleo, as que a análise lê (ADR 0013), o Web Component, o Lit, o React
-e o Solid nas cinco interfaces e, na rodada da refatoração, as seis
+e o Solid nas cinco interfaces e, na rodada da refatoração, as cinco
 colunas dela no Login e no Placar ao Vivo (ADR 0029), todas com pasta
 nas duas interfaces; e, opcional, `entorno/`, a do entorno
 do núcleo, que nenhuma interface tem desde 09/11/2026, quando o Lit e o
@@ -395,7 +395,7 @@ mesma da tcc-gnw9:
 
 1. a documentação oficial da versão fixada no `package.json`
    (react.dev, docs.solidjs.com, lit.dev, o MDN para o Web Component,
-   effect.website, rxjs.dev);
+   rxjs.dev);
 2. os exemplos oficiais e os repositórios dos mantenedores, e as
    implementações públicas das tarefas adaptadas: o 7GUIs
    (eugenkiss.github.io/7guis), o TodoMVC e o Component Party
@@ -418,7 +418,7 @@ quebraria, vale o contrato, e o `README.org` diz a forma recusada.
 
 Cada pasta de implementação ou de versão
 (`login-com-quarentena/nucleo/react/`, `nucleo/react+quarentena/`,
-`nucleo/web-component-effect+quarentena/`) tem um `README.org` ao lado do código,
+`nucleo/react-reducer+quarentena/`) tem um `README.org` ao lado do código,
 no git, que entra no commit da pasta. O nome segue a convenção dos
 arquivos de nome padronizado (`README.org`, `AGENTS.md`), e as
 minúsculas ficam para os nomes que o projeto inventa. A nota da tarefa
@@ -497,9 +497,10 @@ O que vale para mais de uma pasta vai a
 `README.org` da pasta. O caso que motivou a regra: os detalhes da
 ponte do Web Component ao Effect (tcc-rlxs) ficaram na nota da
 tarefa e num protótipo fora do git, com só um resumo neste arquivo
-(seção "Rodada da refatoração e entorno do núcleo: uma pasta por versão"),
-e as pastas da coluna `web-component-effect` os registram de novo no
-`README.org` delas.
+até 05/12/2026 (a seção "Rodada da refatoração e entorno do núcleo:
+uma pasta por versão" hoje só aponta o commit anterior à remoção), e
+as pastas da coluna `web-component-effect` os registraram de novo no
+`README.org` delas, até a coluna sair, em 05/12/2026.
 
 ## Interface ou implementação nova
 
@@ -577,8 +578,8 @@ e as pastas da coluna `web-component-effect` os registram de novo no
 - Crie o `cenas.mts` da interface (estados a capturar), gere as capturas com
   `npm run capturas -- <interface>` e versione-as no mesmo commit.
 - Implementações web em TypeScript, sem bibliotecas além do que cada
-  tecnologia traz (ADR 0029): o RxJS e o Effect só nas implementações da
-  rodada da refatoração que os nomeiam, e as bibliotecas do entorno do núcleo só
+  tecnologia traz (ADR 0029): o RxJS só nas implementações da
+  rodada da refatoração que o nomeiam, e as bibliotecas do entorno do núcleo só
   nele (seção seguinte).
 - No Web Component, o esqueleto da tela se escreve em HTML num texto
   (marcado `/* HTML */`), atribuído ao `innerHTML` uma vez, e as partes
@@ -724,13 +725,13 @@ A rodada da refatoração, a segunda, refatora o código da primeira do
 Login e do Placar ao Vivo, um modo de um eixo por passo, sem mudar o comportamento: cada
 passo chega a uma implementação nova, numa subpasta própria ao lado da
 de que parte, porque as leituras comparam as duas: o React e o Solid
-nas três orquestrações, o Web Component com Effect e o React com
-derivados no RxJS (ADRs 0013 e 0029; os nomes, decisões do autor em
-31/10/2026 e 08/11/2026). Cada passo parte da versão sem a mudança
+nas três orquestrações e o React com derivados no RxJS (ADRs 0013 e
+0029; os nomes, decisões do autor em 31/10/2026 e 08/11/2026). Cada
+passo parte da versão sem a mudança
 comparada e dá duas pastas por interface, a refatoração e a mesma
 mudança feita na notação nova, para a viscosidade (ADR 0050): no
-Login, `react-reducer/` e `react-reducer+quarentena/`, 24 pastas nos
-seis passos das duas interfaces (seção "Mudança numa especificação").
+Login, `react-reducer/` e `react-reducer+quarentena/`, 20 pastas nos
+cinco passos das duas interfaces (seção "Mudança numa especificação").
 Cada pasta passa no teste de conformidade e nas cenas que o nome dela
 compõe, a base e os módulos das mudanças depois do "+" (seção
 "Mudança numa especificação"): `react-reducer/` nos de `react/`, e
@@ -740,10 +741,6 @@ dela; os *workspaces* do `package.json` já cobrem toda subpasta de
 `nucleo/` e de `entorno/`. As colunas, em `nucleo/`, que nas pastas
 levam as mudanças depois do "+":
 
-- `web-component-effect/`, a partir do Web Component: a orquestração,
-  de atribuição a sequencial, com o Effect: o código espera o próximo
-  evento e segue em ordem, com a espera escrita como `yield*`; a
-  montagem e a propagação ficam as do Web Component;
 - `react-reducer/`, a partir do React: a orquestração, de atribuição a
   mensagem, pela receita de três passos da documentação do React
   ("Extracting State Logic into a Reducer"): o tratador despacha uma
@@ -783,15 +780,12 @@ React e do Solid nas três orquestrações (ADR 0029).
 A ponte do React ao RxJS se escreve com o `useSyncExternalStore`, que
 vem no React e a deixa no código, como o `subscribe` do Web Component,
 com o estado num `BehaviorSubject`, e não com o `@react-rxjs/core`, que
-a esconde no `bind`; a do Solid, com o `from` que vem no `solid-js`; e
-a do Web Component ao Effect, com o `Stream.fromEventListener`. Os
-protótipos do Login testaram em 10/11/2026 a do React e a do Effect,
-com a limpeza ao sair da tela (ADR 0029). Em 03/12/2026, o autor
-decidiu as formas abaixo: as quatro primeiras no começo da rodada
-(notas da tcc-e0ef e da tcc-prmz), e as duas últimas no meio dela, com
-o registro no `README.org` das pastas
-`placar-ao-vivo/nucleo/web-component-effect/` e
-`login-com-quarentena/nucleo/solid-rxjs/`:
+a esconde no `bind`; e a do Solid, com o `from` que vem no `solid-js`.
+O protótipo do Login testou em 10/11/2026 a do React, com a limpeza ao
+sair da tela (ADR 0029). Em 03/12/2026, o autor decidiu as formas
+abaixo: as três primeiras no começo da rodada (notas da tcc-e0ef e da
+tcc-prmz), e a última no meio dela, com o registro no `README.org` da
+pasta `login-com-quarentena/nucleo/solid-rxjs/`:
 
 - a ponte do React ao RxJS é a loja preguiçosa do protótipo da
   tcc-uhhg, escrita no `src/main.tsx` ao lado do *reducer*, sem
@@ -802,21 +796,9 @@ o registro no `README.org` das pastas
   duas, e o teste confere zero nos cenários da limpeza ao sair da tela;
   somada às outras contagens, ela mudaria os números que a base confere
   com a tela aberta;
-- o fiber do Effect nasce com o agendador por microtarefa
-  (`this.fiber = Effect.runFork(this.orquestrar(), {`, com
-  `scheduler: new Scheduler.MixedScheduler("sync"),`), com o porquê num
-  comentário: sem ele, o fiber só anda quando o relógio falso do teste
-  avança (tcc-rlxs), e o teste comum não muda;
 - no React com derivados no RxJS, um `map` depois do `scan` devolve a
   vista, o estado com os derivados, guardada no `BehaviorSubject`, e o
   `scan` recomeça dela;
-- no Placar ao Vivo com Effect, a seleção da linha e o Anterior e o
-  Próximo iam a *fibers* filhos, como os controles do Login, e o teclado
-  da linha, a um `Stream.callback` escrito à mão, que chama o
-  `preventDefault()` no ouvinte, porque o `Stream.fromEventListener`
-  entrega o evento ao *fiber* depois do despacho; a seleção e a barra
-  saíram do Placar em 04/12/2026 (ADR 0002), e a forma fica para o
-  controle que voltar a pedi-la;
 - a ponte do Solid ao RxJS, no `solid-js` 2, é o *store* derivado da
   fonte, `createStore<Estado>(() => from(loja.estado$), INICIAL, {`,
   com `shallow: true,`, que notifica só a chave que mudou, e não o
@@ -828,9 +810,14 @@ o registro no `README.org` das pastas
   mostrar o atual.
 
 O XState, o `Observable`
-do WICG, o Effection, o Effect no React e no Solid e as bibliotecas do
+do WICG, o Effection, o Effect e as bibliotecas do
 ecossistema não entram: vão aos trabalhos futuros da conclusão (ADRs
-0013, 0029 e 0042).
+0013, 0029 e 0042). O Web Component com Effect, a orquestração
+sequencial, foi uma coluna da rodada até 05/12/2026, quando saiu, a
+primeira da ordem de corte do ADR 0029; o commit anterior ao da
+remoção tem as pastas `<interface>/nucleo/web-component-effect/`, com
+o registro da ponte pelo `Stream.fromEventListener`, do agendador por
+microtarefa que o relógio falso pede e do teclado da linha do Placar.
 
 No entorno do núcleo, em `entorno/`, a tecnologia parte de uma
 implementação do núcleo num passo só, numa pasta própria, e o passo que
