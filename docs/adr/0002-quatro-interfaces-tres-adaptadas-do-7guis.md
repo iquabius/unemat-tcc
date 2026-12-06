@@ -1,6 +1,6 @@
 # 0002. Quatro interfaces, três adaptadas do 7GUIs
 
-04/12/2026, revisto em 05/12/2026. Quem lê a análise encontra o código listado como a maior
+04/12/2026, revisto em 05/12/2026 e em 06/12/2026. Quem lê a análise encontra o código listado como a maior
 parte das páginas, e a parte que mais pesa não é a que os passos da
 segunda rodada leem. A medida de linhas de 04/12/2026, numa análise
 de ≈ 160 páginas, achou o estado de seleção do Placar ao Vivo (a
@@ -21,8 +21,11 @@ Critérios:
   comparam com as de Kiss (2014);
 - uma base registra o básico de cada tecnologia no tamanho mínimo;
 - cada tipo de exigência da primeira rodada aparece em pelo menos uma
-  interface, e o que aparece numa só leva a marca "uma interface" na
-  tabela por exigência (decisão do autor de 04/12/2026);
+  interface, embora algumas formas fiquem de fora (O2 prazo, O6 "a
+  tentativa seguinte funciona", E1 nos dois sentidos e E7 com
+  remoção), e o que aparece numa só leva a marca "uma interface" na
+  tabela por exigência (decisões do autor de 04/12/2026 e, as formas,
+  de 06/12/2026);
 - a orquestração de eventos e o gerenciamento de estado pesam, cada
   um, em pelo menos uma interface;
 - o código listado cabe no texto: o que nenhum passo da segunda rodada
