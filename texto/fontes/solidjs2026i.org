@@ -15,9 +15,9 @@
 - Conferido: 2026-12-06.
 
 * [[file:../modelos.org::O Código \[\[ref:code:cronometro-react\]\] escreve][modelos: O Código do cronômetro em React escreve]], sem página (o onSettled)
-- Frase: “[...] no Solid, [...] o relógio começa no =onSettled=, e a
-  função que ele devolve faz a mesma chamada quando o componente é
-  descartado (SolidJS, 2026i).”
+- Frase: “[...] no Solid, [...] o relógio começa na função passada ao
+  =onSettled=, e a função que ela devolve faz a mesma chamada quando o
+  componente é descartado (SolidJS, 2026i).”
 - Trecho: “Schedule once after the current activity settles — the
   canonical "do this once and clean it up on dispose" primitive
   (replaces 1.x onMount + onCleanup for component-level lifecycle).”
