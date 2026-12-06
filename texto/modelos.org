@@ -1210,9 +1210,8 @@ trabalhos relacionados.
   em sete projetos, e o segundo, 26 vezes, em cinco
   [[cite:ferreira2023][p. 71-72]].
 
-  Um cronômetro mostra os quatro modos da [[gls:orquestracao]] que o
-  [[gls:nucleo]] percorre, com a tela escrita do mesmo jeito nos quatro, para só
-  a [[gls:orquestracao]] mudar.
+  Um cronômetro mostra os quatro modos da [[gls:orquestracao]], com a tela
+  escrita do mesmo jeito nos quatro, para só a [[gls:orquestracao]] mudar.
   É o do Código [[ref:code:cronometro-callbacks]]: os segundos contam desde que
   a tela abre, e o botão Zerar os leva de volta a zero
   [[cite:meyerovich2009][p. 2]].
