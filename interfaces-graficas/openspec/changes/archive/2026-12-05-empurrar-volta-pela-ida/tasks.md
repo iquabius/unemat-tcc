@@ -1,9 +1,9 @@
 ## 1. Especificação e conformidade
 
-- [ ] Registrar os cenários e as cenas da mudança.
-- [ ] Atualizar o contrato de responsabilidades, se a regra o mudar.
-- [ ] Atualizar o `README.org` da interface.
-- [ ] Validar a especificação e arquivar o delta.
+- [x] Registrar os cenários e as cenas da mudança.
+- [x] Atualizar o contrato de responsabilidades, se a regra o mudar.
+- [x] Atualizar o `README.org` da interface.
+- [x] Validar a especificação e arquivar o delta.
 
 ## Workflow follow-up
 

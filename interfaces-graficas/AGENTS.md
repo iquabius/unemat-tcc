@@ -197,7 +197,9 @@ para a especificação ser revisada antes do código:
 ### Mudança numa especificação
 
 A mudança comparada da rodada da refatoração (a quarentena do Login e
-o filtro do Placar ao Vivo, ADR 0050), uma mudança no OpenSpec, entra
+o filtro do Placar ao Vivo, ADR 0050, e a volta empurrada pela ida da
+Reserva de Passagem, para a comparação com o Login, tcc-0v1i), uma
+mudança no OpenSpec, entra
 como *delta spec*, pelos passos abaixo, e o delta arquivado é o que o
 texto cita como a mudança (ADR 0030). A rodada do código que cresce,
 que saiu da avaliação em 02/12/2026 (ADR 0029), fazia 12

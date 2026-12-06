@@ -44,6 +44,13 @@ cancela o envio. A saída da página cancela o envio.
 - **Web Component**: o campo já é o estado. Na primeira rodada, o
   tratador de cada campo só valida e habilita, sem cópia.
 
+Nas versões com volta empurrada, a edição da ida escreve o dia seguinte
+na volta habilitada se as duas datas forem válidas e a ida passar da
+volta: na primeira rodada, o tratador da ida; nas colunas com *reducer*
+e com RxJS, o *reducer*, na ação da ida, que passa por ele. A Reserva
+tem essas colunas para a comparação com o Login (tcc-0v1i); o ADR 0029
+deixa a rodada da refatoração no Login e no Placar ao Vivo. O domínio só fornece a aritmética de calendário.
+
 ## Tela
 
 A mensagem de erro de cada data deve sair da tela pela condição, enquanto
