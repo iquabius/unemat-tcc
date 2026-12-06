@@ -110,9 +110,15 @@ não mesclado é provisório, e a história dele se condensa antes do merge
    consertado, e a condensação não o move: o commit consertado fica
    com o defeito na história do ramo, custo que o autor aceitou para
    não reescrever o par antigo nem mover commits num rebase com editor
-   (decisão de 06/12/2026). Revise de novo até o veredito **Pronto para
-   o merge**. O achado não bloqueante vai ao autor, que decide o
-   destino dele (passo 6 da `revisao-rigorosa`).
+   (decisão de 06/12/2026). No par novo, este processo prevalece sobre a
+   `revisao-rigorosa`: sobre o passo 7 dela, que poria o teste desse
+   conserto no commit do teste, e sobre o remédio do item (c) do eixo
+   História, que dobraria o par novo no commit consertado; o pedido do
+   eixo História leva essa exceção, com o que a seção "A força" do
+   cartucho diz que a História aceita (decisão de 06/12/2026). Revise
+   de novo até o veredito **Pronto para o merge**. O achado não
+   bloqueante vai ao autor, que decide o destino dele (passo 6 da
+   `revisao-rigorosa`).
 5. **Condense o ramo e marque a ponta** (passo 7 da `revisao-rigorosa`):
    cada conserto feito por `--fixup` entra no commit que ele corrige
    (o par novo do passo 4 fica onde está), e a série fica com uma
