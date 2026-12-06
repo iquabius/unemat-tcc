@@ -1,4 +1,4 @@
-# Versões: o marco, a mensagem e os PDFs
+# Marcos: a tag, a mensagem e os PDFs
 
 Referência. O que o agente segue ao marcar uma versão; a decisão está
 no ADR 0024.
