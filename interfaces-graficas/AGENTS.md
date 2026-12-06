@@ -735,6 +735,10 @@ comparada e dá duas pastas por interface, a refatoração e a mesma
 mudança feita na notação nova, para a viscosidade (ADR 0050): no
 Login, `react-reducer/` e `react-reducer+quarentena/`, 20 pastas nos
 cinco passos das duas interfaces (seção "Mudança numa especificação").
+A Reserva de Passagem tem as mesmas cinco colunas, com a volta empurrada
+pela ida como mudança comparada (`react-reducer/` e
+`react-reducer+volta/`), mais 10 pastas, para a comparação com o Login (tcc-0v1i); o
+ADR 0029 deixa a rodada no Login e no Placar ao Vivo.
 Cada pasta passa no teste de conformidade e nas cenas que o nome dela
 compõe, a base e os módulos das mudanças depois do "+" (seção
 "Mudança numa especificação"): `react-reducer/` nos de `react/`, e

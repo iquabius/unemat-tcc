@@ -64,7 +64,8 @@ recupera tudo.
 
   A rodada da refatoração acrescenta, no Login e no Placar ao Vivo, uma
   subpasta por versão, duas por implementação,
-  com a forma dita no [[file:AGENTS.md][interfaces-graficas/AGENTS.md]].
+  com a forma dita no [[file:AGENTS.md][interfaces-graficas/AGENTS.md]],
+  e a Reserva de Passagem tem as mesmas, para a comparação com o Login.
 
 * Capturas de tela
 
