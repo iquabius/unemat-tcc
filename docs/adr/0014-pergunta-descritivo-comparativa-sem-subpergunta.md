@@ -1,10 +1,12 @@
 # 0014. A pergunta descritivo-comparativa, sem subpergunta
 
-31/10/2026, revisto em 02/12/2026 e em 05/12/2026. O orientador e o
-leitor do texto não tinham como conferir a resposta da introdução de 2017, com a pergunta
-em três formulações, uma sobre software em larga escala, que interfaces
-pequenas não respondem, e um objetivo geral sem critério. Com a
-avaliação em duas rodadas (ADR 0029), a segunda ficaria sem pergunta. E o objetivo da
+31/10/2026, revisto em 02/12/2026, em 05/12/2026 e em 06/12/2026. O
+orientador e o leitor do texto não tinham como conferir a resposta da
+introdução de 2017, com a pergunta em três formulações, uma sobre
+software em larga escala, que interfaces pequenas não respondem, e um
+objetivo geral sem critério. Com a avaliação numa leitura só (ADR
+0029), a subpergunta da refatoração perderia a leitura que comparava
+cada passo. E o objetivo da
 síntese prometia o que cada modelo de programação facilita, sem dizer
 em que atividade, um juízo que as DCs não fazem sozinhas (Blackwell e
 Green 2003, p. 115).
@@ -15,13 +17,12 @@ Critérios:
 - diz a unidade comparada, o modelo de programação, e onde está a
   evidência, a notação do código (ADR 0021), com os termos que a
   introdução já pôs antes dela;
-- cada rodada depois da primeira, das duas do ADR 0029, responde a uma
-  pergunta subordinada à principal;
+- cada pergunta tem na avaliação a leitura que a responde (ADR 0029);
 - cada objetivo específico é um passo para responder à pergunta;
 - a síntese diz a quem escolhe uma tecnologia o que a diferença pesa
   numa atividade dita, separável do que as DCs descrevem.
 
-A pergunta é descritivo-comparativa, com uma subpergunta por rodada
+A pergunta é descritivo-comparativa, sem subpergunta: uma só, a QP1
 (redação aceita pelo autor em 31/10/2026, com "requisitos de combinação
 de eventos" no lugar de "requisitos de orquestração", porque
 orquestração passou a nomear o eixo do código, `GLOSSARY.md`; revista
@@ -36,19 +37,21 @@ modelo de programação, e na subpergunta da refatoração o estado e a
 tela escritos sobre fluxos de eventos no lugar dos nomes dos modos do
 fim da escada, a acumulação e os combinadores, e em 02/12/2026, com a
 subpergunta do código que cresce fora, junto da rodada dela, e a da
-refatoração renumerada para QP1.1, sobre o código da primeira rodada):
+refatoração renumerada para QP1.1, sobre o código da primeira rodada,
+e em 06/12/2026, com a QP1.1 fora, decisão do autor):
 
 - (QP1) Pelas DCs, como difere a usabilidade da notação do código de
   interfaces gráficas entre modelos de programação que respondem à
   combinação de fluxos de eventos e ao gerenciamento de estado de modos
   que vão do imperativo ao declarativo?
-- (QP1.1) Como muda essa diferença quando o código se refatora, sem
-  mudar o comportamento, um modo de cada vez, até o estado e a tela
-  escritos sobre fluxos de eventos?
 
-Nos ADRs, nas notas e nas tarefas que descrevem o desenho anterior a
-02/12/2026, a QP1.1 é a do código que cresce, e a QP1.2, a da
-refatoração.
+O ponto final da subpergunta que saiu, o estado e a tela escritos sobre
+fluxos de eventos, já está no "do imperativo ao declarativo" da QP1, e
+"sem mudar o comportamento, um modo de cada vez" passa ao método, como
+regra de construção das colunas novas (ADRs 0013 e 0029). Nos ADRs,
+nas notas e nas tarefas de 02/12/2026 a 06/12/2026, a QP1.1 é a da
+refatoração; antes, a subpergunta 1.1 (P1.1 até 01/12/2026) é a do
+código que cresce.
 
 É o "How does X differ from Y?" de Easterbrook et al. (2008), que pede
 diferenças, como as DCs, que "are not good or bad in themselves"
@@ -61,43 +64,38 @@ pelos "modos" com que o modelo responde a cada um; a orquestração, que
 responde à combinação de fluxos de eventos, e a propagação, que
 responde ao gerenciamento de estado, vão para o método da introdução,
 onde o passo do núcleo muda um modo de um eixo (decisão do autor em
-13/11/2026). Os rótulos
-hierárquicos dizem a subordinação, sem frase que só conte as
-subperguntas: num levantamento de 13/10/2026, dos 13 trabalhos (entre
-25) com perguntas em dois níveis, dez marcam o nível pela numeração
-(RQ1.1, QP2.1), e os oito que anunciam o segundo nível o fazem na frase
-que abre a lista ou numa oração que diz algo além da divisão. "Larga
+13/11/2026). "Larga
 escala" fica na motivação.
 
 O objetivo geral compara, segundo as DCs, a usabilidade das notações de
 modelos de programação que vão do imperativo ao declarativo, em
 interfaces típicas da web, em TypeScript (ADR 0001). Os específicos
 implementam as quatro interfaces no Web Component, no Lit, no React e no
-Solid e refatoram duas delas na segunda rodada, um modo por passo
-(ADRs 0002, 0013 e 0029), avaliam-nas pelas 14 DCs em cada rodada (ADR
-0017) e sintetizam em duas camadas (decisão do autor em 07/11/2026). Os
+Solid e, na Reserva de Passagem e no Placar ao Vivo, as colunas novas,
+construídas um modo por passo (ADRs 0002, 0013 e 0029), avaliam as 26
+implementações pelas 14 DCs (ADR 0017) e sintetizam em duas camadas (decisão do autor em 07/11/2026). Os
 programas de processamento de listas, que não são passo para o objetivo
 geral, vão para a fundamentação (`modelos.org`).
 
 A primeira camada, a central, dá por exigência de coordenação a posição
 de cada modelo de programação nas DCs e as trocas entre elas, o que as
-DCs servem para descrever (Moody 2009, p. 152), e responde à QP1 e às
-subperguntas. A segunda, separável e marcada, é a adequação à
+DCs servem para descrever (Moody 2009, p. 152), e responde à QP1. A
+segunda, separável e marcada, é a adequação à
 atividade: o que essa posição facilita ou dificulta na procura, na
 compreensão e na modificação, por DC, sem saldo entre DCs e fora da
 tabela-síntese. Ela responde à pergunta fundamental das DCs, se as
 atividades pretendidas são "adequately supported" (Blackwell e Green
-2003, p. 112), pelo confronto dos perfis (p. 118). Na segunda rodada, o
-perfil é o da modificação (Green e Blackwell 1998,
+2003, p. 112), pelo confronto dos perfis (p. 118). Na modificação, o
+perfil é o publicado (Green e Blackwell 1998,
 p. 42, fig. 19), que Blackwell e Green (2003, p. 118) chamam de
-"tentative"; na primeira, sem perfil publicado da procura nem da
-compreensão, o critério é do trabalho, declarado e fixado no plano antes
+"tentative", com a viscosidade só na face de repetição (ADR 0050); na
+procura e na compreensão, sem perfil publicado, o critério é do trabalho, declarado e fixado no plano antes
 da leitura, e só nas DCs que ele cobre: a compreensão depende de a
 estrutura da notação combinar com a pergunta (Green e Petre 1996, p.
 136), e seguir uma dependência custa mais com a trilha longa e
 ramificada (Green e Blackwell 1998, p. 17). Onde as fontes se
 contradizem, o texto o diz: Moody critica o uso das DCs como critério
-de avaliação, e a objeção cai sobretudo no critério da primeira rodada.
+de avaliação, e a objeção cai sobretudo no critério do trabalho.
 A separação é do trabalho: Kiss (2014, p. 97) traz os dois tipos de
 afirmação, misturados.
 
@@ -106,17 +104,16 @@ que dificulta, sem nomear a atividade (decisão do autor em 09/10/2026,
 no lugar de "vantagens e desvantagens"); fugia das vantagens, um juízo
 que as DCs não fazem, mas facilitar sem atividade ainda é juízo, e a
 síntese não separava a posição dele (falha o quinto critério).
-Em vez de: o "facilita" numa camada só, pelo perfil da modificação na
-segunda rodada e por critério declarado na primeira;
+Em vez de: o "facilita" numa camada só, pelo perfil da modificação e por
+critério declarado na procura e na compreensão;
 mantém a promessa a quem escolhe, mas a posição e o juízo dividem a
 célula, e o leitor que recusa o critério do trabalho perde a síntese
 inteira (falha o quinto).
-Em vez de: só descrever na primeira rodada e dizer o que facilita só na
-modificação, pelo perfil publicado; usa só critério de fonte, mas a
-primeira rodada, que lê as quatro interfaces nas quatro tecnologias do
-núcleo, não diria nada a quem escolhe, e "usabilidade" mudaria de sentido entre as rodadas (falha o
+Em vez de: dizer o que facilita só na modificação, pelo perfil
+publicado; usa só critério de fonte, mas a procura e a compreensão, que
+pesam nas quatro interfaces, não diriam nada a quem escolhe (falha o
 quinto).
-Em vez de: só a posição, sem o "facilita" em rodada nenhuma; é o que
+Em vez de: só a posição, sem o "facilita" em atividade nenhuma; é o que
 as DCs sustentam sem objeção (Moody 2009, p. 152), mas o problema da
 introdução traz afirmações com direção, e o leitor ficaria sem a
 atividade em que a diferença pesa (falha o quinto).
@@ -139,12 +136,22 @@ nomeava os modelos, e a subpergunta media o custo de adotar a solução
 pronta, mas os três modelos se nomeavam só pela propagação, e a rodada
 da refatoração passou a andar pela orquestração (falha o segundo e o
 quinto critério).
-Em vez de: uma pergunta só, sem subperguntas (decisão de 09/10/2026),
-ou perguntas paralelas, uma por rodada; a pergunta só é mais curta, e
-as paralelas dão às rodadas o mesmo peso, mas na primeira a rodada da
-refatoração ficaria sem pergunta, e nas paralelas ela, que não responde
-sozinha sobre o modelo de programação, ficaria sem subordinação à
-principal (falha o terceiro).
+Em vez de: a QP1 com a subpergunta da refatoração (02/12/2026 a
+06/12/2026), "(QP1.1) Como muda essa diferença quando o código se
+refatora, sem mudar o comportamento, um modo de cada vez, até o estado
+e a tela escritos sobre fluxos de eventos?", com rótulos hierárquicos
+(num levantamento de 13/10/2026, dez dos 13 trabalhos com perguntas em
+dois níveis marcam o nível pela numeração); lia a diferença passo a
+passo, de uma coluna à seguinte, mas a avaliação passou a uma leitura
+só, sem a rodada que a respondia (ADR 0029), e o ponto final dela já
+está na QP1 (falha o terceiro; decisão do autor de 06/12/2026).
+Em vez de: perguntas paralelas, uma por rodada (recusadas de
+12/10/2026 a 06/12/2026, ao lado da pergunta só, decidida em
+09/10/2026 e que agora volta a ser a decisão); dão às
+partes da avaliação o mesmo peso, mas a avaliação não tem mais
+rodadas, e a refatoração, que não responde sozinha sobre o modelo de
+programação, é só o jeito de construir as colunas novas (falha o
+terceiro).
 Em vez de: a comparação de 2017, PF e PR contra POO com *callbacks*, e
 o objetivo específico, decidido em 26/09/2026, de demonstrar a PF com
 processamento de listas; continuaria o projeto aprovado, mas não
@@ -152,17 +159,20 @@ distinguia os modos de cada eixo, a pergunta tripla não era
 verificável, e as listas não são passo para o objetivo geral (falha o
 segundo e o quarto).
 
-Custo: a resposta da QP1.1 sai de duas interfaces, a Reserva de
+Custo: a resposta da QP1 nos modos declarativos da orquestração sai de
+duas interfaces, a Reserva de
 Passagem e o Placar ao Vivo (desde 05/12/2026, no lugar do Login, ADR
 0029), uma de gerenciamento de estado e uma de orquestração, sem a
 Planilha; a QP1 diz um espectro, mais longo de ler que
 três nomes, e não diz em que modos do código ele se lê, que o leitor
 encontra fora da pergunta; o que não aparece no código, como o desempenho, fica fora;
 o título, a introdução e a análise do Contador em `comparacao.org` se
-reescrevem, e a mudança, a segunda desde a v0.12, se justifica ao curso
-e aos orientadores. A adequação à atividade da primeira rodada vem de
-critério do trabalho, e não de perfil publicado; o perfil da
-modificação cobre seis das 14 DCs e é tentativo; a relevância promete
+reescrevem, e as mudanças desde a v0.12 se justificam ao curso
+e aos orientadores; a análise não diz como a diferença muda passo a
+passo, de uma coluna à seguinte, que a subpergunta perguntava. A
+adequação na procura e na compreensão vem de critério do trabalho, e
+não de perfil publicado; o perfil da modificação cobre seis das 14 DCs
+e é tentativo, e a viscosidade entra nele só pela repetição; a relevância promete
 menos que o "facilita" de 09/10/2026; e o capítulo da comparação ganha
 uma subseção e uma tabela da segunda camada.
 
