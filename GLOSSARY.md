@@ -4,7 +4,7 @@ Trabalho de conclusão que compara modelos de programação de interfaces
 gráficas, do imperativo ao declarativo, pelas Dimensões Cognitivas de
 Notações, aplicadas à notação com que cada tecnologia os escreve, com as
 mesmas interfaces implementadas no Web Component, no Lit, no React e no
-Solid, em duas rodadas. Texto em
+Solid, numa leitura só. Texto em
 `texto/`, código em `interfaces-graficas/`, decisões em `docs/adr/`,
 definições e fontes dos termos em `docs/paradigma-modelo-e-notacao.md`.
 
@@ -248,40 +248,14 @@ pede, e a propagação diz como o código o escreve.
 _Avoid_: gestão de estado; gerência de estado; propagação (é o eixo do
 modelo de programação)
 
-**Rodada**:
-Uma das duas etapas da avaliação, chamadas pelo ordinal (a primeira e a
-segunda rodada): a primeira começa a responder à pergunta de pesquisa,
-a QP1, pela propagação, e a segunda responde à subpergunta QP1.1 (ADRs
-0014 e 0029). A primeira constrói as quatro interfaces no núcleo e
-compara a propagação; a segunda refatora o código da primeira na
-Reserva de Passagem e no Placar ao Vivo, sem mudar o comportamento, um modo por passo, até o
-declarativo nos dois eixos, e cada coluna nova faz a mudança comparada
-na notação dela (ADRs 0029 e 0050).
-_Avoid_: o rótulo da pergunta para a rodada, em qualquer lugar (os
-rótulos ficam para as perguntas, e o ordinal, para as rodadas);
-segunda rodada para a do código que cresce e terceira para a da
-refatoração (a numeração de 10/11/2026 a 02/12/2026, quando a rodada do
-código que cresce, que foi aos trabalhos futuros, ficava entre as duas;
-ADR 0029);
-vertente (até 30/10/2026, a refatoração da terceira rodada, a segunda
-de agora, para a biblioteca do ecossistema, que foi aos trabalhos
-futuros); fase (é do
-roteiro); iteração (é do *snowballing*); rodada para
-a passada da revisão do texto ou o ciclo de busca da revisão
-bibliográfica (até 26/10/2026, "rodada de corte", "rodada sobre o diff" e
-"rodada de busca", que davam à palavra três sentidos, dois deles no PDF);
-"a rodada da QP1", "a rodada da QP2" e QP2 e QP3 para as rodadas (até
-13/10/2026, quando as subperguntas passaram a QP1.1 e QP1.2 e "a rodada da
-QP1" ficou ambígua com a avaliação inteira); R1, R2 e R3 (rótulos de
-13/10/2026, desfeitos no mesmo dia)
-
 **Ciclo de busca**:
 Cada vez que a revisão bibliográfica busca, faz a triagem e segue o
 *snowballing* até não achar trabalho novo, chamada pelo ordinal: o
 primeiro, o segundo e o terceiro ciclo. Dentro do ciclo, cada passo do
 *snowballing* é uma iteração (Wohlin, 2014), e cada pesquisa numa base é
 uma consulta.
-_Avoid_: rodada (é da avaliação; "rodada de busca" até 26/10/2026); busca
+_Avoid_: rodada (a etapa da avaliação até 06/12/2026; "rodada de
+busca" até 26/10/2026); busca
 para o ciclo inteiro (as buscas por palavras-chave e pela lacuna ficam
 dentro dele); etapa (é o título do apêndice da revisão e a coluna das tabelas
 dele)
@@ -294,8 +268,9 @@ A passada do LaTeX (do LuaLaTeX, do pdflatex) é outra coisa, o termo
 corrente do LaTeX: cada execução do motor sobre o `.tex`, das que o
 latexmk repete enquanto os auxiliares mudam; o motor se nomeia na
 primeira menção (decisão do autor de 19/11/2026).
-_Avoid_: rodada (é da avaliação; "rodada de corte", "rodada sobre o
-diff" e as rodadas da revisão do ramo até 26/10/2026); revisão sozinha
+_Avoid_: rodada (a etapa da avaliação até 06/12/2026; "rodada de
+corte", "rodada sobre o diff" e as rodadas da revisão do ramo até
+26/10/2026); revisão sozinha
 (serve também à bibliográfica e à do ramo)
 
 **Revisão humana**:
@@ -463,7 +438,7 @@ de combinação de eventos (o nome até 12/11/2026, com o do eixo);
 requisito não funcional (a mudança é de comportamento)
 
 **Limpeza ao sair da tela**:
-Regra comum da primeira rodada: quando a interface sai da tela, ela
+Regra comum das implementações: quando a interface sai da tela, ela
 encerra o que iniciou (relógios, conexões, requisições, ouvintes), e o
 teste de conformidade confere que nada sobrou. Quem a viola deixa um
 vazamento: o ouvinte, o relógio ou a inscrição que fica depois que o
@@ -490,7 +465,7 @@ não o papel); desmontar para a limpeza (é "sair da tela")
 As bibliotecas que a comunidade de uma tecnologia usa junto dela.
 _Avoid_: ecossistema para as ferramentas de *build*, teste ou edição;
 ecossistema para a API da plataforma (a validação de restrições, o FACE),
-que é o que a tecnologia traz desde a primeira rodada
+que é o que a tecnologia traz
 
 **Ambiente de execução**:
 A parte da tecnologia que, em tempo de execução, faz as atualizações que o
@@ -546,7 +521,7 @@ tabela-síntese ou a classificação do método)
 **Biblioteca**:
 Código reutilizável que a aplicação chama, sem lhe ceder o controle
 (Fayad e Schmidt, 1997): o React, como a documentação dele se chama, e
-o RxJS da segunda rodada. A definição falha quando a biblioteca
+o RxJS das colunas novas. A definição falha quando a biblioteca
 recebe funções da aplicação: o React chama os componentes.
 _Avoid_: biblioteca para o que se compara (modelo de programação) ou como
 nome genérico das tecnologias
@@ -564,10 +539,10 @@ o Compose se apresenta assim.
 _Avoid_: *toolkit* como sinônimo de biblioteca; kit de ferramentas
 
 **Implementação**:
-Uma interface numa tecnologia: na primeira rodada, as quatro interfaces
-em cada tecnologia do núcleo; na segunda, a Reserva de Passagem e o
-Placar ao Vivo refatorados para outra célula do modelo de programação (ADRs 0013 e
-0029).
+Uma interface numa tecnologia: as quatro interfaces em cada tecnologia
+do núcleo, com a orquestração por atribuição, e a Reserva de Passagem e
+o Placar ao Vivo em cada coluna nova, construída por refatoração para
+outra célula do modelo de programação; 26 ao todo (ADRs 0013 e 0029).
 _Avoid_: versão (é o nó do grafo, com ou sem a mudança comparada), exemplo;
 solução (pede "problema" para a interface)
 
@@ -586,7 +561,7 @@ dela no grafo); commit ou ramo por versão (ADR 0050)
 
 **Núcleo**:
 As tecnologias que a análise lê, o Web Component, o Lit, o React e o
-Solid na primeira rodada, com os passos da segunda, em que cada
+Solid, com as colunas novas que os passos constroem, em que cada
 passo muda no máximo um modo de um eixo do modelo de programação (ADR
 0013). As implementações do núcleo, em
 `interfaces-graficas/<interface>/nucleo/`, são as que a análise pelas
@@ -667,21 +642,20 @@ cumpri-lo; é o termo da engenharia de software em português para
 viscosidade, "resistência à mudança" (`docs/paradigma-modelo-e-notacao.md`,
 seção "Mudança, alteração e modificação"; `docs/duas-comparacoes.md`,
 cuidados "Mudança" e "A refatoração como mudança").
-Os casos têm nome: a mudança dentro de uma rodada, que edita a
-especificação direto; a mudança no OpenSpec (*change*), que se propõe e
+Os casos têm nome: a mudança que edita a especificação direto; a mudança no OpenSpec (*change*), que se propõe e
 se arquiva, a comparada e a especificação de uma interface nova (ADR
 0030); a refatoração, em que o comportamento fica igual; e a mudança
 comparada, a volta empurrada pela ida na Reserva de Passagem e o
-filtro dos jogos no Placar ao Vivo, feita sobre o código da primeira rodada no React e no Solid e
-em cada coluna nova da segunda, em que a viscosidade
-se lê (ADR 0050; o nome, decisão do autor em 09/11/2026). A mudança
-entre rodadas, cada funcionalidade e requisito de combinação de fluxos
-de eventos acrescentados ao código que cresce, saiu com a rodada dele
+filtro dos jogos no Placar ao Vivo, que se fazia sobre o código por
+atribuição no React e no Solid e em cada coluna nova, para a
+viscosidade, e saiu da análise em 06/12/2026, com o efeito dominó, aos
+trabalhos futuros (ADRs 0029 e 0050; o nome, decisão do autor em
+09/11/2026). A mudança do código que cresce, cada funcionalidade e
+requisito de combinação de fluxos de eventos acrescentados a ele, saiu
 em 02/12/2026 e vai aos trabalhos futuros (ADR 0029).
 _Avoid_: alteração (é a do estado; o Git, o VS Code e o GitHub em
 português chamam assim o que entra num commit, e o trabalho diz commit);
-modificação (a atividade das DCs); acréscimo (não cobre a refatoração da
-segunda rodada); proposta para a mudança inteira (a proposta é o
+modificação (a atividade das DCs); acréscimo (não cobre a refatoração); proposta para a mudança inteira (a proposta é o
 documento do porquê); versão (é o nó do grafo, e a mudança, a aresta);
 mudança para o que se escreve numa tecnologia (é a versão nova dela); mudança para o que acontece com a
 diferença entre rodadas. O estranho não é o substantivo, e sim o que o cerca: "onze mudanças,
@@ -723,7 +697,7 @@ _Avoid_: screenshot, print
 
 **DC**:
 Dimensão Cognitiva de Notações (Green, 1989; Blackwell e Green, 2003). O
-trabalho percorre as 14 canônicas em cada rodada (ADR 0017): nível de
+trabalho percorre as 14 canônicas em cada implementação (ADR 0017): nível de
 abstração, proximidade de descrição, consistência, prolixidade, operações
 mentais difíceis, dependências ocultas, expressividade de papel, notação
 secundária, viscosidade, propensão a erros, compromisso prematuro,
@@ -745,7 +719,7 @@ ergonomia; o quanto ela facilita, sem a atividade (a definição até
 
 **Avaliação**:
 O ato de aplicar as DCs ao código das implementações, feito pelo autor,
-dimensão a dimensão e em cada rodada, sem participantes: uma avaliação
+dimensão a dimensão, numa leitura só, sem participantes: uma avaliação
 analítica, feita por especialista (Blandford e Green, 2008), como a de
 Kiss (2014). Descreve a posição de cada notação em cada DC, sem dizer
 qual é melhor, porque as dimensões "are not good or bad in themselves"
@@ -762,10 +736,9 @@ Onde um modelo de programação fica numa DC, pela notação de cada
 tecnologia, com as interfaces de onde vem cada evidência: o que a avaliação diz
 dele na dimensão, "how it lies on each dimension" (Blackwell e Green,
 2003), a célula da tabela-síntese, salvo a que leva a marca "dividida",
-quando duas interfaces apontam em sentidos opostos (ADR 0017). Na
-segunda rodada, a posição se compara com a da coluna de que o passo
-parte e sobe, desce ou fica igual, e a diferença entre os modelos na DC,
-entre os lados do quadrado com a mesma orquestração, fica mantida,
+quando duas interfaces apontam em sentidos opostos (ADR 0017). A
+diferença entre o React e o Solid na DC, de um lado a outro do quadrado
+com a mesma orquestração, fica mantida,
 ampliada, reduzida, anulada, invertida ou surgida (ADR 0017).
 _Avoid_: melhorar e piorar para subir e descer (nenhuma dimensão é boa ou
 má em si); conclusão (o termo até 14/10/2026; fica para o uso comum e para o
@@ -786,7 +759,8 @@ _Avoid_: perfil para uma DC só (posição); perfil do programador (as
 **Adequação à atividade**:
 O que a posição de um modelo de programação numa DC facilita ou dificulta
 numa atividade dita, a procura, a compreensão ou a modificação, pelo perfil
-dela ou pelo critério declarado da primeira rodada; diz-se por DC, sem
+dela, na modificação, ou pelo critério declarado, na procura e na
+compreensão; diz-se por DC, sem
 saldo entre DCs, e fica à parte da tabela-síntese (decisão do autor em
 07/11/2026). Vem da pergunta fundamental das DCs, se as atividades
 pretendidas são "adequately supported" pela estrutura da notação

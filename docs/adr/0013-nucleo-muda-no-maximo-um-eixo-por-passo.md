@@ -1,6 +1,7 @@
 # 0013. O núcleo muda no máximo um eixo por passo
 
-07/11/2026, revisto em 20/11/2026, em 21/11/2026 e em 05/12/2026. A
+07/11/2026, revisto em 20/11/2026, em 21/11/2026, em 05/12/2026 e em
+06/12/2026. A
 análise busca a causa de cada diferença entre duas implementações, o
 modelo de programação ou a tecnologia, e a perde quando as duas diferem
 em várias coisas de uma vez. O desenho de 31/10/2026 tinha, na primeira e na
@@ -17,8 +18,8 @@ Critérios:
   programação muda;
 - o conjunto lido atravessa o espectro nos dois eixos, do imperativo nos
   dois ao declarativo nos dois, sem depender do que sai primeiro no corte;
-- as mesmas tecnologias nas quatro interfaces na primeira rodada (ADR
-  0017);
+- as mesmas tecnologias nas quatro interfaces, com a orquestração por
+  atribuição (ADR 0017);
 - tecnologias estáveis, no uso que a documentação recomenda.
 
 O núcleo ocupa oito células do modelo de programação (ADR 0021; decisões
@@ -31,8 +32,8 @@ sequencial fica sem código desde 05/12/2026 (ADR 0029):
 | mensagem | | React com `useReducer` | Solid com mensagem | |
 | acumulação | | React com RxJS | Solid com RxJS | React com derivados no RxJS |
 
-Na primeira rodada, quatro tecnologias implementam as quatro
-interfaces (ADR 0002), com a orquestração por atribuição, em três passos
+Com a orquestração por atribuição, quatro tecnologias implementam as
+quatro interfaces (ADR 0002), com a orquestração por atribuição, em três passos
 na propagação e na montagem:
 
 - Web Component → Lit (3.3.3): a propagação, de manual a re-renderização,
@@ -48,8 +49,9 @@ na propagação e na montagem:
 - React → Solid: a propagação, de re-renderização a granular, com o JSX
   num dialeto um pouco diferente.
 
-Na segunda rodada, os passos do ADR 0029 levam o código da Reserva de
-Passagem e do Placar ao Vivo às outras cinco células. O React e o Solid nas três
+Na Reserva de Passagem e no Placar ao Vivo, os passos do ADR 0029
+constroem, do código por atribuição, as colunas novas das outras cinco
+células, lidas como código pronto, com as outras implementações. O React e o Solid nas três
 orquestrações, por atribuição, por mensagem (o React com `useReducer`
 e o Solid com mensagem) e por acumulação (os dois com RxJS), formam o
 quadrado, em que se lê se a diferença num eixo depende do modo no
@@ -180,8 +182,8 @@ tcc-9pzo e decisão do autor de 10/11/2026);
 o passo do imperativo ao granular com a mesma montagem fica sem leitura;
 o Web Component sem biblioteca não representa o que se usa na prática,
 e a ressalva vai ao delineamento; a atribuição pelos passos supõe que
-eles se somam, o que o quadrado testa só nas duas interfaces da
-segunda rodada.
+eles se somam, o que o quadrado testa só nas duas interfaces das
+colunas novas.
 
 Fontes: downloads na API do npm (30/09/2026 a 29/10/2026, relidos em
 21/11/2026); a documentação
