@@ -5,7 +5,7 @@ description: Conduz a escrita e a revisão do TCC em texto/*.org, da escrita com
 
 # Passada de revisão de texto no TCC
 
-Passo a passo da escrita e da revisão do texto do TCC (texto/*.org) — porta fechada (o autor escreve no .org, pede edições pelo chat, sem checagem, ou responde a perguntas socráticas e escreve ele mesmo) e porta aberta (passada sobre o git diff contra HEAD, com a versão do autor no índice e as correções do agente por cima, fonte lida no PDF, matriz de fontes, métricas, aprovo, latexdiff ao vivo no Evince, exportação, compilação e commit); antes, a passada de corte, que simplifica a leitura; antes de cada marco de fase, a checagem adversarial de fatos e de lógica do capítulo inteiro. Use sempre que for escrever, reescrever, editar ou corrigir uma frase de texto/*.org, inclusive a pedido do autor pelo chat ou pelo celular, revisar o que o autor escreveu, aplicar uma proposta de texto já discutida, acrescentar entrada ao refs.bib para citar no texto, cortar ou encurtar um bloco do texto, fechar uma fase com um marco, numa sabatina (grilling, /grill-with-docs) sobre o texto, ou quando o autor pedir para "revisar pelo processo", "me pergunte", "não reescreva por mim", "cortar", "checar os fatos", "mostrar no PDF" ou "abrir no Evince".
+Passo a passo da escrita e da revisão do texto do TCC (texto/*.org) — porta fechada (o autor escreve no .org, pede edições pelo chat, sem checagem, ou responde a perguntas socráticas e escreve ele mesmo) e porta aberta (passada sobre o git diff contra HEAD, com a versão do autor no índice e as correções do agente por cima, fonte lida no PDF, matriz de fontes, métricas, aprovo, latexdiff ao vivo no Evince, exportação, compilação e commit); antes, a passada de corte, que simplifica a leitura; antes de cada marco, a checagem adversarial de fatos e de lógica do capítulo inteiro. Use sempre que for escrever, reescrever, editar ou corrigir uma frase de texto/*.org, inclusive a pedido do autor pelo chat ou pelo celular, revisar o que o autor escreveu, aplicar uma proposta de texto já discutida, acrescentar entrada ao refs.bib para citar no texto, cortar ou encurtar um bloco do texto, preparar um marco que o autor nomeou, numa sabatina (grilling, /grill-with-docs) sobre o texto, ou quando o autor pedir para "revisar pelo processo", "me pergunte", "não reescreva por mim", "cortar", "checar os fatos", "mostrar no PDF" ou "abrir no Evince".
 
 Por que existe: ADR 0023. O texto não aprovado fica na
 árvore de trabalho do `texto/*.org` no checkout principal, e o HEAD é o
@@ -582,13 +582,14 @@ fim, com o comando da seção "Tarefas" do `AGENTS.md`.
 6. Pendências que sobraram viram tarefa no `bd`; achado de implementação,
    nota em `docs/achados-das-implementacoes.md`.
 
-## Checagem adversarial, antes de cada marco de fase
+## Checagem adversarial, antes de cada marco
 
 Por que existe: a porta aberta confere a fonte só das frases do `git diff`
 (ADR 0023). Afirmação antiga sem fonte, número errado, contradição entre
 seções e salto causal passam enquanto ninguém mexer na frase. Antes do
-marco de uma fase (ADR 0024; `docs/processo/versoes.md`), cada capítulo que a
-fase mudou é lido inteiro por um crítico hostil de fatos e de lógica. O
+marco que o autor nomeia (ADR 0024; `docs/processo/versoes.md`), cada
+capítulo que mudou desde o marco anterior é lido inteiro por um crítico
+hostil de fatos e de lógica. O
 método, os vereditos, a escada de fontes, o pedido aos subagentes e o
 formato do relatório estão em `cartuchos-de-fatos/capitulo-academico.md`
 da skill `escrita-academica`, o cartucho do capítulo, que a
