@@ -103,7 +103,7 @@
   próximo tique do relógio, o tempo exibido não corresponde ao valor guardado
   [[cite:meyerovich2009][p. 3]].
 
-  #+CAPTION: O núcleo na grade dos modos de orquestração (do evento ao estado) e de propagação (do estado à tela), com uma seta por passo. A linha tracejada separa, em cada eixo, os modos imperativos dos declarativos.
+  #+CAPTION: O núcleo na grade dos modos de orquestração (do evento ao estado) e de propagação (do estado à tela), com uma seta por passo. A linha tracejada separa, em cada eixo, os modos imperativos dos declarativos. A orquestração sequencial fica sem tecnologia no núcleo.
   #+NAME: fig:grade-do-nucleo
   #+ATTR_LATEX: :options [htbp]
   #+begin_figure
