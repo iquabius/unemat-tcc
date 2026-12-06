@@ -95,14 +95,14 @@ _Avoid_: montagem (a montagem diz quais elementos há); leiaute;
 disposição como termo à parte
 
 **Interface**:
-Uma das cinco interfaces gráficas especificadas que todas as implementações
-seguem: Contador, Reserva de Passagem, Login com Quarentena, Placar ao
-Vivo e Planilha (ADR 0002; o conversor de moedas saiu da análise em
-22/10/2026, e a Busca com Sugestões e o Desenhador de Círculos, em
-09/11/2026). O nome leva maiúscula em cada palavra, menos no artigo e na
-preposição (decisão do autor em 31/10/2026), e, onde "a interface"
+Uma das quatro interfaces gráficas especificadas que todas as implementações
+seguem: Contador, Reserva de Passagem, Placar ao Vivo e Planilha (ADR
+0002; o conversor de moedas saiu da análise em 22/10/2026, a Busca com
+Sugestões e o Desenhador de Círculos, em 09/11/2026, e o Login com
+Quarentena, em 05/12/2026). O nome leva maiúscula em cada palavra,
+menos no artigo e na preposição (decisão do autor em 31/10/2026), e, onde "a interface"
 puder ser qualquer interface gráfica, leva o nome ("a interface da
-Reserva de Passagem") ou o número ("as cinco interfaces") (decisão do
+Reserva de Passagem") ou o número ("as quatro interfaces") (decisão do
 autor em 14/10/2026).
 _Avoid_: "a interface" para o domínio (fica no plural ou com "gráfica":
 "programar interfaces gráficas", decisão do autor em 14/10/2026);
@@ -132,7 +132,7 @@ Planilha (até 19/10/2026: o orçamento do mês é o tema dela, e não o
 nome)
 
 ***Benchmark* de notação**:
-O conjunto das cinco interfaces, implementadas em cada tecnologia e
+O conjunto das quatro interfaces, implementadas em cada tecnologia e
 avaliadas pelas DCs: o *notational benchmark* de Kiss (2014, p. 114), na
 definição de *benchmark* de Sim, Easterbrook e Holt (2003, p. 76), em que
 as interfaces são a amostra de tarefas (*task sample*) e a avaliação é a
@@ -252,7 +252,7 @@ modelo de programação)
 Uma das duas etapas da avaliação, chamadas pelo ordinal (a primeira e a
 segunda rodada): a primeira começa a responder à pergunta de pesquisa,
 a QP1, pela propagação, e a segunda responde à subpergunta QP1.1 (ADRs
-0014 e 0029). A primeira constrói as cinco interfaces no núcleo e
+0014 e 0029). A primeira constrói as quatro interfaces no núcleo e
 compara a propagação; a segunda refatora o código da primeira na
 Reserva de Passagem e no Placar ao Vivo, sem mudar o comportamento, um modo por passo, até o
 declarativo nos dois eixos, e cada coluna nova faz a mudança comparada
@@ -445,9 +445,9 @@ exigência de coordenação, que se chamou orquestração de eventos até
 
 **Funcionalidade**:
 O que se acrescenta a uma interface e muda o que o usuário percebe ou
-pode fazer, por qualquer sentido ou tecnologia assistiva: a quarentena
-do Login, mas também o foco que se move ou a mensagem anunciada ao
-leitor de tela (requisito de acessibilidade, com o critério da WCAG).
+pode fazer, por qualquer sentido ou tecnologia assistiva: a volta
+empurrada pela ida na Reserva de Passagem, mas também o foco que se
+move ou a mensagem anunciada ao leitor de tela (requisito de acessibilidade, com o critério da WCAG).
 Com o requisito de combinação de fluxos de eventos, é o que o código
 que cresce acrescenta, nos trabalhos futuros (ADR 0029).
 _Avoid_: *feature*; recurso; "o que o usuário vê" (exclui quem não vê a
@@ -564,7 +564,7 @@ o Compose se apresenta assim.
 _Avoid_: *toolkit* como sinônimo de biblioteca; kit de ferramentas
 
 **Implementação**:
-Uma interface numa tecnologia: na primeira rodada, as cinco interfaces
+Uma interface numa tecnologia: na primeira rodada, as quatro interfaces
 em cada tecnologia do núcleo; na segunda, a Reserva de Passagem e o
 Placar ao Vivo refatorados para outra célula do modelo de programação (ADRs 0013 e
 0029).
