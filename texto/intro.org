@@ -205,7 +205,7 @@ de depurar.
   Aqui são cinco, três delas do 7GUIs: cada interface se implementa e se avalia
   nas quatro [[glspl:tecnologia]], que se comparam numa linguagem só, o
   TypeScript, e as [[glspl:exigencia]] das que saem se redistribuem nas que
-  ficam, com cada tipo em pelo menos duas.
+  ficam, com cada tipo em pelo menos uma.
 
   @@latex:\alvotexto{intro:rodadas}@@A avaliação se faz em duas
   [[glspl:rodada]]@@latex:\alvonota{rodadas}@@.

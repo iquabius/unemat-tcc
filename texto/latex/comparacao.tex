@@ -66,16 +66,12 @@ encerra, e que o “Sair” feito noutra aba também encerra, para a conta não
 ficar aberta numa aba esquecida;
 \end{itemize}
 \item[{Placar ao Vivo:}] (assincronia de uma fonte de fora, ciclo de vida da
-conexão, estado derivado, estado compartilhado entre a lista e o painel,
-lista derivada e histórico)
+conexão, estado derivado e histórico)
 \begin{itemize}
 \item um painel de placares que uma fonte envia sem o usuário pedir, numa
 conexão aberta ao entrar na página, para ele seguir os jogos, e fechada ao
 pausar e ao sair dela, para ele ler a tabela parada e não gastar rede com
 o que não vê;
-\item o jogo selecionado na lista, que um painel de detalhe mostra, com
-“anterior” e “próximo”, e que continua selecionado a cada lote, para o
-usuário acompanhar um jogo sem perder a lista;
 \item os gols novos de cada jogo desde o último lote mostrado, para o usuário
 ver o que mudou;
 \end{itemize}
@@ -628,8 +624,8 @@ Na aparência, que fica fixa num arquivo \gls{css} comum às implementações de
 cada interface, a tela só cita as classes pelo nome.
 As capturas de tela conferem que ela sai igual em todas as
 \glspl{tecnologia}.
-Só o que muda com o estado, como o destaque do jogo com o placar igual ao
-palpite no Placar ao Vivo, se escolhe na \gls{notacao}.
+Só o que muda com o estado, como a data de volta marcada como inválida na
+Reserva de Passagem, se escolhe na \gls{notacao}.
 O propósito é o de \textcite[p. 16]{kiss2014}, que não usou o FXML, a
 linguagem de \emph{layout} do JavaFX, para não tirar o foco da comparação.
 
