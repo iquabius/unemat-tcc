@@ -346,6 +346,11 @@ autor a ponta marcada depois do veredito favorável e dos testes, e o
 autor decide a mesclagem, o push e o fechamento da tarefa. O push é do
 autor: o agente não faz push.
 
+O cartucho do laço de operação (skill `laco-de-operacao`) está em
+[docs/processo/laco-de-operacao.md](docs/processo/laco-de-operacao.md):
+os comandos de teste, o formato dos cenários e o TDD, com o teste num
+commit antes do código.
+
 ## Commits
 
 Antes de preparar um commit, leia as [regras de commits](docs/processo/ramo-revisao-e-commits.md#commits)

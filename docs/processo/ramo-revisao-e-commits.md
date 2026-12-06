@@ -67,6 +67,9 @@ não mesclado é provisório, e a história dele se condensa antes do merge
    diga a ele na hora.
 2. **Primeira versão commitada** assim que roda e as conferências passam
    (as capturas de `interfaces-graficas/AGENTS.md`, os testes de `bin/`).
+   Na mudança de comportamento sob o TDD, vem antes o commit do teste
+   vermelho de propósito, o único que sai com um teste falhando
+   (`docs/processo/laco-de-operacao.md`, seção "A força").
    `GIT_REVISAO_BASE=$(git merge-base main HEAD)
    bin/testes-da-revisao.py` roda só as que o ramo pede, contando o que
    ainda não foi commitado, com a escolha do passo 5; com `--mostrar`, só
@@ -97,13 +100,25 @@ não mesclado é provisório, e a história dele se condensa antes do merge
    17/10/2026, revista em 26/10/2026).
 4. **Cada achado bloqueante vira um conserto** no ramo: `git commit
    --fixup=<commit que ele corrige>`, ou commit novo quando ele não
-   corrige um commit só. Revise de novo até o veredito **Pronto para o
-   merge**. O achado não bloqueante vai ao autor, que decide o destino
-   dele (passo 6 da `revisao-rigorosa`).
+   corrige um commit só. Na mudança sob o TDD, o achado que pede um
+   teste novo mantém o par do teste vermelho e do código verde (a regra
+   do par: `docs/processo/laco-de-operacao.md`, seção "A força"): o
+   teste vai em `--fixup` do commit do teste e o código em `--fixup` do
+   commit do código. O conserto que muda o comportamento de um script
+   com teste próprio num commit sem par ganha o par na condensação: o
+   teste vai num commit novo, que fica logo antes do commit consertado,
+   e o código vai em `--fixup` deste; a prova está no cartucho, seção
+   "A prova do vermelho". Revise de novo até o veredito **Pronto para o
+   merge**. O achado não bloqueante
+   vai ao autor, que decide o destino dele (passo 6 da
+   `revisao-rigorosa`).
 5. **Condense o ramo e marque a ponta** (passo 7 da `revisao-rigorosa`):
    cada conserto entra no commit que ele corrige, e a série fica com uma
    mudança lógica por commit, com as mensagens escritas a partir da
-   árvore (skill `mensagem-de-commit`), sem as passadas da revisão:
+   árvore (skill `mensagem-de-commit`), sem as passadas da revisão. O
+   commit do teste vermelho de propósito e o do código que o faz passar
+   ficam separados e seguidos (`docs/processo/laco-de-operacao.md`,
+   seção "A força"):
 
    ```sh
    # na worktree
@@ -112,8 +127,11 @@ não mesclado é provisório, e a história dele se condensa antes do merge
    git diff "$revisada" HEAD   # tem de sair vazio
    ```
 
-   A série refeita à mão (juntar, dividir, reescrever mensagens) passa
-   pelo mesmo `git diff` vazio. Com a árvore igual à revisada, só os
+   O `--autosquash` com o `GIT_SEQUENCE_EDITOR=:` não move o commit
+   comum: o commit novo do teste do passo 4 fica onde foi criado, e a
+   condensação o move à mão, na lista do rebase, para logo antes do
+   commit consertado. A série refeita à mão (juntar, dividir, mover,
+   reescrever mensagens) passa pelo mesmo `git diff` vazio. Com a árvore igual à revisada, só os
    eixos História e Fatos da `revisao-rigorosa` rodam de novo, sobre a
    série nova (no ramo só de instrução, só o Fatos), porque a condensação
    reescreve as mensagens a partir da árvore, e a reescrita feita dentro
@@ -280,7 +298,9 @@ ferramenta sempre sozinha, e a costura curta que segue a troca de nome
 junto dela (no texto, uma mudança lógica é uma decisão do autor ou um
 grupo do mesmo elo, e a carona vai num commit próprio); nada que um commit seguinte corrija (o que corrige um commit do
 ramo entra nele: `--amend` no último, `--fixup` nos outros, que o passo
-5 de "Código: ramo, revisão, merge" condensa); a mensagem diz o
+5 de "Código: ramo, revisão, merge" condensa), salvo o commit do teste
+vermelho de propósito do TDD, que o commit seguinte deixa verde
+(`docs/processo/laco-de-operacao.md`, seção "A força"); a mensagem diz o
 problema, o porquê e como foi conferida, sem descrever a mudança;
 nenhum banner de IA no assunto nem no corpo, só o trailer
 `Co-Authored-By`.
