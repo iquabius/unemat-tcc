@@ -113,6 +113,8 @@ a função =tratarIda= (edições 2 e 3).
   e APIs").
 - O modelo do registro,
   =login-com-quarentena/nucleo/solid+quarentena/README.org=.
+  A pasta do Login saiu do repositório em 05/12/2026 (ADR 0002); o
+  commit anterior ao da remoção a tem.
 
 * Edições, na ordem
 

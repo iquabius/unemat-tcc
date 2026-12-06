@@ -12,6 +12,8 @@ registro de cada mudança". A pasta partiu de uma cópia de
 passo no Login está em
 =../../../login-com-quarentena/nucleo/react-rxjs-derivados/README.org=,
 e esta pasta segue as escolhas dele.
+A pasta do Login saiu do repositório em 05/12/2026 (ADR 0002); o
+commit anterior ao da remoção a tem.
 
 * Ambiente
 

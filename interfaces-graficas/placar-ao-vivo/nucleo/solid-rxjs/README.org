@@ -13,6 +13,8 @@ React, em [[file:../react-rxjs/README.org][../react-rxjs/README.org]].
 O mesmo passo no Login está em
 =../../../login-com-quarentena/nucleo/solid-rxjs/README.org=, e esta
 pasta segue as escolhas dele.
+A pasta do Login saiu do repositório em 05/12/2026 (ADR 0002); o
+commit anterior ao da remoção a tem.
 
 * Ambiente
 

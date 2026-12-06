@@ -104,6 +104,8 @@ receita", porque o /reducer/ e as ações são os dele:
   regra da forma do pedido desta pasta: o relógio da quarentena ficou
   num =useEffect= com =iniciarRelogio=, como no React com
   =useReducer=, e não num operador do RxJS (seção "Decisões e fontes").
+  A pasta do Login saiu do repositório em 05/12/2026 (ADR 0002); o
+  commit anterior ao da remoção a tem.
 - O =contrato.md= do Placar, seções Estado e Eventos, como no registro
   de =../react-reducer+filtro/=.
 

@@ -13,6 +13,8 @@ saída do =git diff= do passo está em
 Login está em
 =../../../login-com-quarentena/nucleo/react-rxjs/README.org=, o modelo
 desta pasta.
+A pasta do Login saiu do repositório em 05/12/2026 (ADR 0002); o
+commit anterior ao da remoção a tem.
 
 * Ambiente
 

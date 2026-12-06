@@ -13,6 +13,8 @@ e as duas saídas do =git diff= são
 =../../comparacoes/react-rxjs..react-rxjs+volta.diff=. O modelo do
 registro é o da mesma forma de mudança no Login,
 =../../../login-com-quarentena/nucleo/react-rxjs+quarentena/README.org=.
+A pasta do Login saiu do repositório em 05/12/2026 (ADR 0002); o
+commit anterior ao da remoção a tem.
 
 Feita em 05/12/2026, a terceira das sete pastas da mudança, com o =tsc=
 (=npx tsc -p reserva-de-passagem/nucleo/react-rxjs+volta --noEmit=) e o

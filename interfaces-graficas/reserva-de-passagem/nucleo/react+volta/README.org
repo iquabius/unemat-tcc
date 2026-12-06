@@ -97,6 +97,8 @@ ser a função =tratarIda= (edições 2 e 3).
   arquivos (=93dcb0a..0ad35d0= no =src/main.tsx=): o =src/main.tsx= da
   origem é o mesmo da tag, e as edições chegaram ao mesmo texto.
 - O modelo do registro, =login-com-quarentena/nucleo/react+quarentena/README.org=.
+  A pasta do Login saiu do repositório em 05/12/2026 (ADR 0002); o
+  commit anterior ao da remoção a tem.
 
 * Edições, na ordem
 

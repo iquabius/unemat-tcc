@@ -14,6 +14,8 @@ O mesmo passo no Login está em
 =../../../login-com-quarentena/nucleo/solid-rxjs/README.org=, o modelo
 desta pasta. A leitura =react-rxjs= contra =solid-rxjs= é lado a lado,
 sem aresta nem =.diff= gravado.
+A pasta do Login saiu do repositório em 05/12/2026 (ADR 0002); o
+commit anterior ao da remoção a tem.
 
 * Ambiente
 

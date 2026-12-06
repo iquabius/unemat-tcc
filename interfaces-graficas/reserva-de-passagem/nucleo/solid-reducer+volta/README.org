@@ -15,6 +15,8 @@ as saídas do =git diff= são =../../comparacoes/solid..solid+volta.diff=,
 =../../comparacoes/solid-reducer..solid-reducer+volta.diff=. O modelo
 do registro é o da mesma forma de mudança no Login,
 =../../../login-com-quarentena/nucleo/solid-reducer+quarentena/README.org=.
+A pasta do Login saiu do repositório em 05/12/2026 (ADR 0002); o
+commit anterior ao da remoção a tem.
 
 Feita em 05/12/2026, a sexta das sete pastas da mudança, com o =tsc=
 (=npx tsc -p reserva-de-passagem/nucleo/solid-reducer+volta --noEmit=)

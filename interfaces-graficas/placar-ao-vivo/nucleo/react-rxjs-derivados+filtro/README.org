@@ -86,7 +86,9 @@ E os das mudanças anteriores da pasta, que não podem quebrar.
   (=jogos.map(...)= no lugar de =JOGOS.map(...)=, dentro de =derivar=)
   e o "disabled" dos dois botões, pelo =vizinhoVisivel=. O JSX da
   origem já lia =linhas=, =anteriorDesabilitado= e
-  =proximoDesabilitado=, e só ganha o campo e a mensagem.
+  =proximoDesabilitado=, e só ganha o campo e a mensagem. A pasta do
+  Login saiu do repositório em 05/12/2026 (ADR 0002); o commit
+  anterior ao da remoção a tem.
 
 * O que li antes de editar
 
