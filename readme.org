@@ -7,10 +7,10 @@
   interfaces gráficas na web, cada um um modo de orquestração, do evento
   ao estado, combinado com um de propagação, do estado à tela, pelas
   Dimensões Cognitivas de Notações, aplicadas ao código. O /benchmark/ de
-  notação são cinco interfaces (Contador, Reserva de Passagem, Login com
-  Quarentena, Placar ao Vivo e Planilha), implementadas no Web Component,
-  no Lit, no React e no Solid; a avaliação se planeja em duas rodadas, a
-  segunda com mais seis modelos de programação no Login e no Placar ao
+  notação são quatro interfaces (Contador, Reserva de Passagem, Placar
+  ao Vivo e Planilha), implementadas no Web Component, no Lit, no React
+  e no Solid; a avaliação se planeja em duas rodadas, a segunda com mais
+  seis modelos de programação na Reserva de Passagem e no Placar ao
   Vivo. Os termos do
   projeto estão no =GLOSSARY.md=.
 
