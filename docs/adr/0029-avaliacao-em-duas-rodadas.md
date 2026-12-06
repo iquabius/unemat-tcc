@@ -39,8 +39,8 @@ saiu em 02/12/2026: nos ADRs, nas notas e nas tarefas que descrevem o
 desenho de 10/11/2026 a 02/12/2026, a "segunda rodada" é a dela, e a
 "terceira", a segunda de agora.
 
-A primeira constrói as cinco interfaces (ADR 0002) em quatro tecnologias
-do núcleo, o Web Component, o Lit, o React e o Solid (ADR 0013), 20
+A primeira constrói as quatro interfaces (ADR 0002) em quatro tecnologias
+do núcleo, o Web Component, o Lit, o React e o Solid (ADR 0013), 16
 implementações, com a orquestração por atribuição nas quatro e a
 propagação manual, por re-renderização e granular. Cada implementação usa só o que a tecnologia traz,
 sem bibliotecas além das que fazem parte dela (`GLOSSARY.md`,
@@ -213,12 +213,10 @@ empurrada, com mais a mostrar à viscosidade; mas nenhum modo
 declarativo da orquestração leria o E2 nem a forma O1 ignorar, e a
 Reserva e o Placar, juntos, levam todos os tipos que o Login levava
 (falha o quarto).
-Em vez de: a rodada da refatoração nas cinco interfaces; não teria
-interface a escolher, mas o Login só repetiria nos modos declarativos
-tipos que a Reserva e o Placar já levam, e o Contador e a Planilha não
-têm exigência própria de orquestração de eventos na primeira rodada,
-nada para os cinco passos (falha o terceiro, no Login, e o quarto, no
-Contador e na Planilha).
+Em vez de: a rodada da refatoração nas quatro interfaces; não teria
+interface a escolher, mas o Contador e a Planilha não têm exigência
+própria de orquestração de eventos na primeira rodada, nada para os
+cinco passos (falha o quarto).
 Em vez de: uma rodada só, com as interfaces no tamanho da primeira, como
 Kiss num tamanho dado; mais barata, mas as quatro tecnologias
 orquestram por atribuição, e a análise não compararia modos de
@@ -243,7 +241,7 @@ Em vez de: o Login na rodada da refatoração como último item do corte
 resposta à subpergunta da refatoração poderia sair de uma interface só
 (falha o quinto).
 
-Custo: o prazo; 20
+Custo: o prazo; 16
 implementações, 10 refatorações e 14 versões da viscosidade, 4 sobre o
 código da primeira rodada e 10 nas colunas novas, no núcleo; a fileira
 sequencial fica sem código, e a orquestração sequencial, sem leitura,
@@ -274,8 +272,8 @@ Reserva, o "ignorar" fica no tratador
 no *reducer* nem num `exhaustMap`, e o passo à acumulação não muda essa
 política; a volta empurrada é curta e quase igual entre as colunas, e
 as viscosidades de repetição e de efeito dominó têm pouco a mostrar
-nela; as pastas da segunda rodada do Login ficam no repositório, fora
-da análise; o
+nela; as pastas do Login, das duas rodadas e da quarentena, saem do
+repositório com ele (ADR 0002); o
 custo de manter a dependência ao longo do tempo e o tempo de aprender
 a biblioteca, que a análise pela notação não mede; a acessibilidade
 conferida pelos atributos e pelo foco, sem leitor de tela.

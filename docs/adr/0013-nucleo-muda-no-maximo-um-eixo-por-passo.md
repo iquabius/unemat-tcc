@@ -17,7 +17,7 @@ Critérios:
   programação muda;
 - o conjunto lido atravessa o espectro nos dois eixos, do imperativo nos
   dois ao declarativo nos dois, sem depender do que sai primeiro no corte;
-- as mesmas tecnologias nas cinco interfaces na primeira rodada (ADR
+- as mesmas tecnologias nas quatro interfaces na primeira rodada (ADR
   0017);
 - tecnologias estáveis, no uso que a documentação recomenda.
 
@@ -31,7 +31,7 @@ sequencial fica sem código desde 05/12/2026 (ADR 0029):
 | mensagem | | React com `useReducer` | Solid com mensagem | |
 | acumulação | | React com RxJS | Solid com RxJS | React com derivados no RxJS |
 
-Na primeira rodada, quatro tecnologias implementam as cinco
+Na primeira rodada, quatro tecnologias implementam as quatro
 interfaces (ADR 0002), com a orquestração por atribuição, em três passos
 na propagação e na montagem:
 

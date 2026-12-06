@@ -161,14 +161,13 @@ Custo: 4 versões sobre o código da primeira rodada (duas interfaces e
 duas tecnologias) e 10 na segunda (uma em cada uma das cinco colunas
 novas das duas interfaces), com 14 saídas do `git diff` lidas só na
 viscosidade e um registro da ordem para cada uma; uma pasta por versão
-dá 44 pastas, contra 30 com uma por implementação (as 20 da primeira
+dá 40 pastas, contra 26 com uma por implementação (as 16 da primeira
 rodada e as 10 colunas novas da segunda), e o teste de cada versão
 pede código novo, que divide os testes de hoje na parte que executa e
 nos módulos de cenários e escolhe os módulos pelo nome da pasta; se as
 pastas não bastarem,
 o código vai a um repositório git à parte, como artefato da pesquisa;
-o Contador, o Login com
-Quarentena e a Planilha ficam sem rótulo de
+o Contador e a Planilha ficam sem rótulo de
 viscosidade; a volta empurrada tem as sete saídas curtas e quase
 iguais entre si, 248 linhas em `src/`, contra 798 da quarentena, e os
 rótulos da Reserva têm pouco a mostrar; a viscosidade não diz se cresce com o programa, e o

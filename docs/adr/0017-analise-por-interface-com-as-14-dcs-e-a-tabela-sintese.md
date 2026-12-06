@@ -194,9 +194,9 @@ e do React, 474 do Lit e 344 do Solid (contagem de 10/11/2026, em
 `docs/processo/estimativa-de-paginas.md`), e o capítulo fica longo de
 folhear; lado a lado, as
 linhas longas quebram, e a largura de cada coluna, os pares e a forma
-ficam com a tarefa tcc-k0jn, que os mede no PDF; 20 implementações,
-com cenas e capturas, na primeira e na segunda rodada, mais as 10
-refatorações da terceira, e o prazo só se ajusta pela ordem de corte
+ficam com a tarefa tcc-k0jn, que os mede no PDF; 16 implementações,
+com cenas e capturas, na primeira rodada, mais as 10 refatorações da
+terceira, e o prazo só se ajusta pela ordem de corte
 do ADR 0029; a conclusão de cada DC se espalha pelas seções até a
 síntese; as quatro DCs do ambiente de edição podem render pouco no
 código, e muitas DCs repetem "sem sinal na mudança" até a revisão do

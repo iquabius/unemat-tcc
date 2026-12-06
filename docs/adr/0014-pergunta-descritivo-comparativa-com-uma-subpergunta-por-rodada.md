@@ -72,7 +72,7 @@ escala" fica na motivação.
 O objetivo geral compara, segundo as DCs, a usabilidade das notações de
 modelos de programação que vão do imperativo ao declarativo, em
 interfaces típicas da web, em TypeScript (ADR 0001). Os específicos
-implementam as cinco interfaces no Web Component, no Lit, no React e no
+implementam as quatro interfaces no Web Component, no Lit, no React e no
 Solid e refatoram duas delas na segunda rodada, um modo por passo
 (ADRs 0002, 0013 e 0029), avaliam-nas pelas 14 DCs em cada rodada (ADR
 0017) e sintetizam em duas camadas (decisão do autor em 07/11/2026). Os
@@ -113,7 +113,7 @@ célula, e o leitor que recusa o critério do trabalho perde a síntese
 inteira (falha o quinto).
 Em vez de: só descrever na primeira rodada e dizer o que facilita só na
 modificação, pelo perfil publicado; usa só critério de fonte, mas a
-primeira rodada, que lê as cinco interfaces nas quatro tecnologias do
+primeira rodada, que lê as quatro interfaces nas quatro tecnologias do
 núcleo, não diria nada a quem escolhe, e "usabilidade" mudaria de sentido entre as rodadas (falha o
 quinto).
 Em vez de: só a posição, sem o "facilita" em rodada nenhuma; é o que
