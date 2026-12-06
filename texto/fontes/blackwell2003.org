@@ -216,13 +216,14 @@
 - Lido em: =acervo/blackwell2003-notational-systems.livro.pdf=, p. 10 do
   PDF (p. 112).
 - Conferido: 2026-11-09.
-* [[file:../intro.org::A avaliação se faz em duas][intro: A avaliação se faz em duas rodadas]], p. 113
-- Frase: “A atividade é a procura e a compreensão do código pronto, na
-  primeira rodada, e a modificação, na segunda, só numa mudança de
-  comportamento por interface, feita sobre o código da primeira e, de
-  novo, em cada notação nova (Blackwell; Green, 2003, p. 113).” Até
-  2026-12-02, com três rodadas, “e a modificação, na segunda e, na
-  terceira, só na mudança da segunda que se refaz em cada notação nova”.
+* [[file:../intro.org::A avaliação se faz numa leitura][intro: A avaliação se faz numa leitura só]], p. 113
+- Frase: “Fora da tabela, vem a adequação: o que cada posição facilita ou
+  dificulta, por critérios declarados, na procura, na compreensão e na
+  modificação do código pronto (Blackwell; Green, 2003, p. 113).” Até
+  2026-12-06, com duas rodadas, “A atividade é a procura e a compreensão
+  do código pronto, na primeira rodada, e a modificação, na segunda, só
+  numa mudança de comportamento por interface [...]”; a mudança saiu, e
+  as três atividades se leem no código pronto (ADR 0029).
 - Trecho: tabela 5.1, “Six generic types of notation-use activity”:
   “searching: hunting for a known target, such as where a function is
   called”; “exploratory understanding: discovering structure or
@@ -231,12 +232,27 @@
   should decide which ones are required” (p. 113).
 - Lido em: =acervo/blackwell2003-notational-systems.livro.pdf=, p. 11 do
   PDF (p. 113).
-- Observação: a fonte dá as seis atividades; a escolha de três e a divisão
-  por rodada são do trabalho, como em comparacao.org, "Nenhuma dimensão é
-  boa ou má em si".
-- Conferido: 2026-11-24.
+- Observação: a fonte dá as seis atividades; a escolha de três é do
+  trabalho, como em comparacao.org, "Nenhuma dimensão é boa ou má em si".
+- Conferido: 2026-11-24; de novo em 2026-12-06.
 
-* [[file:../intro.org::A avaliação se faz em duas][intro: A avaliação se faz em duas rodadas]], p. 118 (a tabulação provisória)
+* [[file:../intro.org::A avaliação se faz numa leitura][intro: A avaliação se faz numa leitura só]], p. 115 (as duas faces da viscosidade)
+- Frase: “A viscosidade tem duas faces, a repetição, muitas ações do mesmo
+  tipo, e o efeito dominó, as ações a mais que restauram a consistência
+  (Blackwell; Green, 2003, p. 115).”
+- Trecho: “A viscous system needs many user actions to accomplish one
+  goal. Changing all headings to uppercase may need one action per
+  heading. [...] We distinguish repetition viscosity, many actions of the
+  same type, from knock-on (or “domino”) viscosity, where further actions
+  are required to restore consistency.” (seção 5.4.3, p. 115)
+- Lido em: =acervo/blackwell2003-notational-systems.livro.pdf=, p. 13 do
+  PDF (p. 115).
+- Observação: a fonte define as duas faces; a contagem pelos lugares do
+  código pronto em que aparece uma mesma decisão é regra do trabalho (ADR
+  0050), e a frase seguinte do texto não a atribui à fonte.
+- Conferido: 2026-12-06.
+
+* [[file:../intro.org::A avaliação se faz numa leitura][intro: A avaliação se faz numa leitura só]], p. 118 (a tabulação provisória)
 - Frase: “Na modificação, o critério é a tabulação que Blackwell e Green
   (2003, p. 118) chamam de provisória; na procura e na compreensão, é um
   critério deste trabalho, que vale só em três DCs.”

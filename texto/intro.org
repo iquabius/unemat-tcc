@@ -201,32 +201,32 @@ de depurar.
   TypeScript, e as [[glspl:exigencia]] das que saem se redistribuem nas que
   ficam, embora alguns tipos e formas fiquem de fora.
 
-  @@latex:\alvotexto{intro:rodadas}@@A avaliação se faz em duas
-  [[glspl:rodada]]@@latex:\alvonota{rodadas}@@.
-  A primeira constrói as quatro interfaces no [[gls:nucleo]] e começa a
-  responder à {{{p1}}}, pela [[gls:propagacao]].
-  A segunda refatora duas delas, a Reserva de Passagem e o Placar ao Vivo, sem
-  mudar o comportamento, em passos do [[gls:nucleo]], e responde à {{{p11}}},
-  com a [[gls:orquestracao]] e, num passo, a [[gls:propagacao]] dos derivados.
-  Em cada [[gls:rodada]], a avaliação percorre as 14 [[glspl:dc]], e uma
+  A avaliação se faz numa leitura só, por interface.
+  Nela se leem como código pronto as 16 implementações das quatro interfaces no
+  [[gls:nucleo]], com a [[gls:orquestracao]] por atribuição, e as dez da Reserva
+  de Passagem e do Placar ao Vivo com a [[gls:orquestracao]] declarativa.
+  Cada uma das dez se constrói de outra, a partir do React ou do Solid, sem
+  mudar o comportamento, um modo de cada vez; os passos mudam a
+  [[gls:orquestracao]] e, num deles, a [[gls:propagacao]] dos derivados.
+  Em cada implementação, a avaliação percorre as 14 [[glspl:dc]], e uma
   tabela-síntese, que também se lê por [[gls:exigencia]], reúne a
   [[gls:posicao]] de cada [[gls:modelo-prog]] em cada [[gls:dc]].
   Fora da tabela, vem a [[gls:adequacao]]: o que cada [[gls:posicao]] facilita
-  ou dificulta, por critérios declarados.
+  ou dificulta, por critérios declarados, na procura, na compreensão e na
+  modificação do código pronto [[cite:blackwell2003][p. 113]].
   Na modificação, o critério é a tabulação que
   [[textcite:blackwell2003][p. 118]] chamam de provisória; na procura e na
   compreensão, é um critério deste trabalho, que vale só em três [[glspl:dc]].
-  A atividade é a procura e a compreensão do código pronto, na primeira
-  [[gls:rodada]], e a modificação, na segunda, só numa mudança de comportamento
-  por interface, feita sobre o código da primeira e, de novo, em cada notação
-  nova [[cite:blackwell2003][p. 113]].
+  A viscosidade tem duas faces, a repetição, muitas ações do mesmo tipo, e o
+  efeito dominó, as ações a mais que restauram a consistência
+  [[cite:blackwell2003][p. 115]].
+  Sem mudança feita no código, só a repetição se lê, contada pelos lugares do
+  código pronto em que aparece uma mesma decisão.
   A seção ref:chap:cases detalha o delineamento; já as implementações, os testes
   de conformidade e as capturas ficam em https://github.com/iquabius/unemat-tcc.
   O uso de agentes de inteligência artificial no código e na revisão do texto se
   declara no Apêndice ref:apend:ia.
   @@latex:\notaproxima[inline]{Termos: \enquote{comparar} fica para o objetivo, \enquote{avaliação} para a aplicação das DCs ao código e \enquote{análise} para a parte que apresenta os resultados. Considerar um termo só, \enquote{avaliação}, para a atividade toda. A favor: uma palavra por conceito, sem o leitor se perguntar se são três atividades. Contra: mudam mais frases, e o objetivo geral perde o verbo \enquote{comparar}, que diz o que se faz entre os modelos de programação.}@@
-
-  @@latex:\notamudou[inline]{\setanota{rodadas}\textbf{As duas rodadas são novas}; o projeto não as previa. A segunda surgiu para responder à subpergunta. Eram três, com uma do código que cresce entre as duas, que saiu porque a estimativa passava das 400 páginas; com duas, ela ainda fica perto das 240, já que os códigos serão listados no meio do texto para facilitar a análise comparativa. Além disso, cada par de implementações ou passo de refatoração precisa de leitura pelas 14 DCs~--- embora de 4 a 6 DCs possam acabar pesando pouco. Kiss (2014, p. 15) deixou oito de fora: cinco pesaram pouco, e provavelmente teriam servido se as linguagens e os \emph{toolkits} comparados fossem mais diferentes, e três teriam servido num estudo das ferramentas e do processo de criação, e não do código pronto.}@@
 
   O delineamento tem limitações em quatro pontos, que a seção ref:sec:limitacoes
   discute com as fontes.
