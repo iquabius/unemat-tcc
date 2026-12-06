@@ -314,8 +314,8 @@
   termo nomeia o conjunto.
 - Conferido: 2026-10-14.
 
-* [[file:../intro.org::O \[\[gls:benchmark\]\] de][intro: O benchmark de]], p. v, 11, 96 e 114 (as sete interfaces e as linguagens)
-- Frase: “O /benchmark/ de Kiss (2014, p. v, 11, 96 e 114), o 7GUIs, tem sete
+* [[file:../intro.org::O \[\[gls:benchmark\]\] de][intro: O benchmark de]], p. v, 11, 80-96 e 114 (as sete interfaces e as linguagens)
+- Frase: “O /benchmark/ de Kiss (2014, p. v, 11, 80-96 e 114), o 7GUIs, tem sete
   interfaces, implementadas em Java e em Scala e, quatro delas, em Elm.”
 - Trecho: “The languages and libraries which serve as a practical testbed
   for the comparison are Java/JavaFX on the object-oriented side, and
@@ -326,14 +326,19 @@
   studies.” (4.3, p. 96); “The repository containing all the code
   listings can be found at the following URL:
   https://github.com/eugenkiss/7guis.” (p. 114)
-- Lido em: =acervo/kiss2014-oo-fp-gui.pdf=, p. 6, 17, 102 e 120 do PDF.
+- Lido em: =acervo/kiss2014-oo-fp-gui.pdf=, p. 6, 17, 86-102 e 120 do
+  PDF.
 - Observação: as soluções em Elm são o Counter, o Temperature Converter,
   o Flight Booker e o Crud (4.3, p. 80-96), como na entrada de modelos
   da p. 96. A frase seguinte, das quatro interfaces e do custo de cada uma
   nas quatro tecnologias, é do trabalho (ADR 0002), e não de Kiss. O
   nome 7GUIs só aparece na tese no endereço do repositório, na p. 114,
-  que entrou na citação em 2026-12-01.
-- Conferido: 2026-11-12; a p. 114, em 2026-12-01.
+  que entrou na citação em 2026-12-01. Até 2026-12-06, a citação dava
+  só a p. 96, que nomeia o Timer e o Circle Drawer como os casos sem
+  solução em Elm; as quatro soluções estão na seção 4.3, p. 80-96 (o
+  Counter na p. 81, o Crud na p. 91).
+- Conferido: 2026-11-12; a p. 114, em 2026-12-01; as p. 80-96, em
+  2026-12-06 (p. 86-102 do PDF).
 * [[file:../comparacao.org::Na aparência, que fica fixa][comparacao: Na aparência, que fica fixa]], p. 16
 - Frase: “O propósito é o de Kiss (2014, p. 16), que não usou o FXML, a
   linguagem de /layout/ do JavaFX, para não tirar o foco da comparação.”
