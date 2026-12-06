@@ -9,3 +9,4 @@ solid..solid+volta
 solid..solid-reducer
 solid-reducer..solid-reducer+volta
 solid-reducer..solid-rxjs
+solid-rxjs..solid-rxjs+volta
