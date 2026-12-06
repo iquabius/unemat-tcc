@@ -995,6 +995,23 @@ class CorpoDaRelease(unittest.TestCase):
             corpo = self.corpo_de(texto, tag, saida)
             self.assertTrue(corpo.startswith(comeco), corpo)
 
+    def test_paragrafo_o_que_mudou_nao_vira_item(self):
+        # As mensagens da v0.13 à v0.15 trazem a linha "O que mudou:"
+        # depois da abertura, e o corpo já põe o título.
+        saida = self.saida({"paginas": [], "lugares": [], "resumo": 1})
+        esperado = "A abertura.\n\n### O que mudou\n\n- Duas figuras.\n\n### PDFs\n"
+        for linha in ("O que mudou:", "O que mudou", "  O que mudou :  "):
+            with self.subTest(linha=linha):
+                corpo = self.corpo_de(f"A abertura.\n\n{linha}\n\nDuas figuras.\n", "v0.13", saida)
+                self.assertEqual(corpo[:len(esperado)], esperado)
+
+    def test_abertura_que_e_so_o_que_mudou_fica_como_abertura(self):
+        # Só os itens perdem a linha: a abertura não passa ao item seguinte.
+        saida = self.saida({"paginas": [], "lugares": [], "resumo": 1})
+        esperado = "O que mudou:\n\n### O que mudou\n\n- Duas figuras.\n\n### PDFs\n"
+        corpo = self.corpo_de("O que mudou:\n\nDuas figuras.\n", "v0.13", saida)
+        self.assertEqual(corpo[:len(esperado)], esperado)
+
     def test_rodape_por_adr_na_ordem_da_primeira_citacao(self):
         adrs = {"0012": ("docs/adr/0012-a.md", "Doze"), "0029": ("docs/adr/0029-b.md", "Vinte e nove")}
         textos, notas = anotar.rodapes(
@@ -1161,6 +1178,26 @@ class ResumoDoLatexdiff(unittest.TestCase):
         self.assertIn("v0.11 \\textrightarrow{} v0.12: Marco", resumo)
         self.assertIn("A abertura.\\par\n" + anotar.titulo_do_resumo("O que mudou"), resumo)
         self.assertIn("\\item O primeiro item.\n\\item O segundo item.\n\\end{itemize}", resumo)
+
+    def test_paragrafo_o_que_mudou_nao_vira_item_no_resumo(self):
+        # Como no corpo da release: o título já está no resumo.
+        for linha in ("O que mudou:", "O que mudou", "  O que mudou :  "):
+            with self.subTest(linha=linha):
+                ancoras = dict(self.ANCORAS, corpo=f"A abertura.\n\n{linha}\n\nO primeiro item.")
+                resumo = self.resumo(ancoras=ancoras)
+                lista = resumo.split(anotar.titulo_do_resumo("O que mudou"))[1]
+                self.assertEqual(lista[:lista.index("\\end{itemize}")],
+                                 "\n\\begin{itemize}\\setlength{\\itemsep}{2pt}\n"
+                                 "\\item O primeiro item.\n")
+
+    def test_abertura_que_e_so_o_que_mudou_fica_como_abertura_no_resumo(self):
+        ancoras = dict(self.ANCORAS, corpo="O que mudou:\n\nO primeiro item.")
+        resumo = self.resumo(ancoras=ancoras)
+        inicio = resumo.index("Marco\\par}\\medskip\n") + len("Marco\\par}\\medskip\n")
+        self.assertEqual(resumo[inicio:resumo.index("\\end{itemize}") + len("\\end{itemize}")],
+                         "O que mudou:\\par\n" + anotar.titulo_do_resumo("O que mudou") + "\n"
+                         "\\begin{itemize}\\setlength{\\itemsep}{2pt}\n"
+                         "\\item O primeiro item.\n\\end{itemize}")
 
     def test_tabela_por_lugar_antes_dos_commits(self):
         resumo = self.resumo()
