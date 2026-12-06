@@ -129,6 +129,59 @@ class Marcar(unittest.TestCase):
 \\DIFadd{Sete oito}\\DIFaddend .
 """)
 
+    def test_paragrafos_apagados_inteiros_saem_no_fim_do_de_antes(self):
+        # O latexdiff 1.4.0 deixa a linha em branco antes do bloco e apaga
+        # as que fecham os parágrafos dele (texto/latex/intro.tex,
+        # 2026-12-06, com o \cite e o \notamudou tirados). A quebra que fica
+        # vai para depois do bloco, e o ¶ dela, para antes: o parágrafo que
+        # segue começa no PDF onde começa no texto novo, e o apagado sai no
+        # fim do de antes, e não no começo do de depois.
+        tex = PREAMBULO + """Um dois.
+
+\\DIFdelbegin \\DIFdel{Tres quatro.
+}%DIFDELCMD <
+
+%DIFDELCMD < %%%
+\\DIFdel{Cinco seis.
+}%DIFDELCMD <
+
+%DIFDELCMD < %%%
+\\DIFdelend Sete oito.
+"""
+        self.assertEqual(marcar(tex), PREAMBULO + """Um dois.
+\\ifhmode\\DIFdel{\\P}\\ \\fi
+%
+\\DIFdelbegin \\DIFdel{Tres quatro.
+}%DIFDELCMD <
+\\ifhmode\\DIFdel{\\P}\\ \\fi
+%
+%DIFDELCMD < %%%
+\\DIFdel{Cinco seis.
+}%DIFDELCMD <
+
+%DIFDELCMD < %%%
+\\DIFdelend Sete oito.
+""")
+
+    def test_paragrafo_apagado_inteiro_sai_no_fim_do_de_antes(self):
+        tex = PREAMBULO + """Um dois.
+
+\\DIFdelbegin \\DIFdel{Tres quatro.
+}%DIFDELCMD <
+
+%DIFDELCMD < %%%
+\\DIFdelend Cinco seis.
+"""
+        self.assertEqual(marcar(tex), PREAMBULO + """Um dois.
+\\ifhmode\\DIFdel{\\P}\\ \\fi
+%
+\\DIFdelbegin \\DIFdel{Tres quatro.
+}%DIFDELCMD <
+
+%DIFDELCMD < %%%
+\\DIFdelend Cinco seis.
+""")
+
     def test_linha_em_branco_fora_dos_blocos_e_no_preambulo_fica(self):
         tex = PREAMBULO + """Um dois.
 
