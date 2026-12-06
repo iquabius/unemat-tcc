@@ -1,0 +1,50 @@
+diff --git a/react/package.json b/react+volta/package.json
+index 78ae000..5443d7c 100644
+--- a/react/package.json
++++ b/react+volta/package.json
+@@ -1,5 +1,5 @@
+ {
+-  "name": "reserva-de-passagem-react",
++  "name": "reserva-de-passagem-react-volta",
+   "private": true,
+   "type": "module",
+   "description": "Reserva de Passagem em React (propagação por re-renderização)",
+diff --git a/react/src/main.tsx b/react+volta/src/main.tsx
+index 93dcb0a..0ad35d0 100644
+--- a/react/src/main.tsx
++++ b/react+volta/src/main.tsx
+@@ -9,6 +9,8 @@ import {
+   erroDaVolta,
+   foiCancelado,
+   hoje,
++  parsearData,
++  somarDias,
+   type TipoDeViagem,
+ } from "../../../dominio";
+ import { hospedar } from "../../../../pagina";
+@@ -31,6 +33,16 @@ function ReservaDePassagem() {
+   const erroNaVolta = erroDaVolta(idaEVolta, ida, volta);
+   const temErro = [erroIda, erroNaVolta].some(Boolean);
+ 
++  // Com as duas datas válidas, a ida que passa da volta empurra a volta
++  // para o dia seguinte, se ele couber no formato.
++  function tratarIda(texto: string) {
++    setIda(texto);
++    const dataDeIda = parsearData(texto);
++    const dataDeVolta = parsearData(volta);
++    if (idaEVolta && dataDeIda && dataDeVolta && dataDeIda > dataDeVolta)
++      setVolta(somarDias(dataDeIda, 1) ?? volta);
++  }
++
+   // O clique durante o envio é ignorado; editar não cancela o envio, e a
+   // confirmação é da reserva que saiu.
+   function reservar(evento: FormEvent) {
+@@ -72,7 +84,7 @@ function ReservaDePassagem() {
+             placeholder="DD/MM/AAAA"
+             value={ida}
+             aria-invalid={Boolean(erroIda)}
+-            onChange={(e) => setIda(e.target.value)}
++            onChange={(e) => tratarIda(e.target.value)}
+           />
+         </label>
+         {erroIda && <p className="erro">{erroIda}</p>}
