@@ -47,9 +47,9 @@ cancela o envio. A saída da página cancela o envio.
 Nas versões com volta empurrada, a edição da ida escreve o dia seguinte
 na volta habilitada se as duas datas forem válidas e a ida passar da
 volta: na primeira rodada, o tratador da ida; nas colunas com *reducer*
-e com RxJS, o *reducer*, na ação da ida, que passa por ele. A Reserva
-tem essas colunas para a comparação com o Login (tcc-0v1i); o ADR 0029
-deixa a rodada da refatoração no Login e no Placar ao Vivo. O domínio só fornece a aritmética de calendário.
+e com RxJS, o *reducer*, na ação da ida, que passa por ele. Desde
+05/12/2026, o ADR 0029 põe a rodada da refatoração na Reserva e no
+Placar ao Vivo. O domínio só fornece a aritmética de calendário.
 
 ## Tela
 

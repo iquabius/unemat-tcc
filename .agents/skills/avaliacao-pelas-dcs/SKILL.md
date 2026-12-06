@@ -64,7 +64,7 @@ Referências desta skill:
    autor.
 5. **Registro versionado em `docs/avaliacao/<rodada>-<interface>/`**
    (`primeira-rodada-reserva-de-passagem`,
-   `segunda-rodada-login-com-quarentena`; as rodadas pelo ordinal, como
+   `segunda-rodada-placar-ao-vivo`; as rodadas pelo ordinal, como
    no `GLOSSARY.md`): `plano.md`, `guia.md`, `revisao.md` (decisão do autor de 13/10/2026). Cada um entra num commit
    próprio no ramo principal, no checkout principal, assim que é entregue: o
    guia antes do ditado do autor, a revisão depois, para que o histórico
@@ -104,13 +104,14 @@ Entrada: a interface e a rodada. Saída: `plano.md` (modelo em
 2. **Implementações.** As do núcleo (ADR 0013), em
    `interfaces-graficas/<interface>/nucleo/`: na primeira rodada, o
    Web Component, o Lit, o React e o Solid, em todas as
-   interfaces; na segunda, no Login e no Placar ao Vivo, as
+   interfaces; na segunda, na Reserva de Passagem e no Placar ao
+   Vivo (até 05/12/2026, no Login e no Placar), as
    cinco implementações novas dos cinco passos (o Web Component com
    Effect saiu em 05/12/2026),
    o React com `useReducer`, o React com RxJS, o Solid com mensagem, o
    Solid com RxJS e o React com derivados no RxJS (ADR 0029), e, para a
    viscosidade, as pastas da mudança comparada: sobre a primeira
-   rodada, `<tecnologia>+quarentena` e `<tecnologia>+filtro` no React
+   rodada, `<tecnologia>+volta` e `<tecnologia>+filtro` no React
    e no Solid, e `<coluna>+<mudança>` em cada
    coluna nova (ADR 0050). O entorno
    do núcleo, em `entorno/`, é opcional: em 16/11/2026, nenhuma
@@ -151,14 +152,16 @@ Entrada: a interface e a rodada. Saída: `plano.md` (modelo em
      listagens lado a lado, a da coluna de que ele parte e a da coluna
      nova, sem a saída do `git diff` entre elas (ADR 0017;
      `docs/duas-comparacoes.md`, seção "Como cada comparação se mostra
-     no texto"), refatora, no Login e no Placar ao Vivo, o código da
+     no texto"), refatora, na Reserva de Passagem e no Placar ao
+     Vivo, o código da
      coluna de origem, a da primeira rodada em dois passos e uma coluna
      nova nos outros três, na versão sem a mudança comparada, sem mudar o
      comportamento (ADR 0029); fica sem atividade nomeada e entra só na
      primeira camada, a posição e o movimento, sem adequação à
      atividade.
-   - Viscosidade, na segunda rodada: a mudança comparada, a quarentena
-     do Login e o filtro do Placar ao Vivo, se compara em duas
+   - Viscosidade, na segunda rodada: a mudança comparada, a volta
+     empurrada pela ida da Reserva de Passagem e o filtro do Placar ao
+     Vivo, se compara em duas
      notações, a feita na coluna nova de cada passo contra a feita na
      coluna de origem, que é a da primeira rodada nos dois passos que
      saem dela e uma coluna nova nos outros três. Cada uma leva
@@ -463,7 +466,7 @@ cada DC do texto ditado:
    segunda tabela, cada uma com a interface; "sem diferença" numa
    interface não conta como sentido oposto. A exigência que só uma
    interface traz leva "uma interface"; nas colunas da segunda rodada,
-   a que o Login e o Placar ao Vivo não trazem, "fora da
+   a que a Reserva de Passagem e o Placar ao Vivo não trazem, "fora da
    rodada" (`texto/comparacao.org`, a tabela-síntese e a segunda tabela).
 6. **Termos**: palavras que o `GLOSSARY.md` manda evitar ("paradigma"
    para o que se compara, "expressividade" sozinha, "reativo" no nome de

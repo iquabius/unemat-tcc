@@ -3,9 +3,9 @@
 Cada interface do /benchmark/ de notação tem uma pasta, e cada
 tecnologia uma subpasta por versão em =nucleo/=, com as implementações
 do núcleo, as que a análise lê: o Web Component, o Lit, o React e o
-Solid, e, na rodada da refatoração, as cinco colunas dela no Login e no
-Placar ao Vivo, e também na Reserva de Passagem, para a comparação com
-o Login
+Solid, e, na rodada da refatoração, as cinco colunas dela na Reserva de
+Passagem e no Placar ao Vivo, que o Login também tem, fora da análise
+desde 05/12/2026 (ADR 0029)
 (=interfaces-graficas/<interface>/nucleo/<tecnologia ou coluna>[+<mudanças>]/=).
 Os grupos opcionais, =entorno/=, sem interface desde 2026-11-09, com o
 Cycle.js nos trabalhos futuros, e =reserva/=, estão no
@@ -62,10 +62,10 @@ recupera tudo.
   | =nucleo/react=               | React                                                    |
   | =nucleo/solid=               | Solid (/signals/)                                        |
 
-  A rodada da refatoração acrescenta, no Login e no Placar ao Vivo, uma
-  subpasta por versão, duas por implementação,
-  com a forma dita no [[file:AGENTS.md][interfaces-graficas/AGENTS.md]],
-  e a Reserva de Passagem tem as mesmas, para a comparação com o Login.
+  A rodada da refatoração acrescenta, na Reserva de Passagem e no Placar
+  ao Vivo, uma subpasta por versão, duas por implementação,
+  com a forma dita no [[file:AGENTS.md][interfaces-graficas/AGENTS.md]];
+  o Login tem as mesmas, fora da análise desde 05/12/2026 (ADR 0029).
 
 * Capturas de tela
 

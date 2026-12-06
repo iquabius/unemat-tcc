@@ -8,9 +8,8 @@ difiram na coordenação e na tela. É a interface do envio que ignora o
 reenvio enquanto espera a resposta (ADRs 0002 e 0029), a política
 /exhaust/, que nenhuma outra interface tem. As pastas com =+volta=
 acrescentam a volta empurrada pela ida, a mudança comparada (ADR 0050),
-à primeira rodada e às colunas que a Reserva tem para a comparação com
-o Login (tcc-0v1i); o ADR 0029 deixa a rodada da refatoração no Login e
-no Placar ao Vivo.
+à primeira rodada e às colunas da rodada da refatoração, que o ADR 0029
+põe na Reserva e no Placar ao Vivo desde 05/12/2026.
 
 O servidor é simulado em =dominio.ts=, com a forma de uma chamada =fetch=:
 =enviarReserva=, que recebe a reserva e o sinal, devolve uma /Promise/ e aceita um

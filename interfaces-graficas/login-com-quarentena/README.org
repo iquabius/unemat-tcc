@@ -6,7 +6,9 @@ interface das atividades que se cancelam: uma tentativa nova encerra a
 anterior e a sessão em andamento, e o relógio da sessão vive só enquanto
 ela vive. As pastas com =+quarentena= acrescentam à primeira rodada a
 quarentena depois de falhas seguidas (o "Login Panel 2.0", p. 539), a
-mudança comparada da rodada da refatoração (ADR 0050).
+mudança comparada da rodada da refatoração até 05/12/2026, quando a
+Reserva de Passagem tomou o lugar do Login na rodada (ADRs 0029 e
+0050); as pastas da rodada ficam aqui, fora da análise.
 
 O servidor é simulado em =dominio.ts=, com a forma de uma chamada =fetch=:
 =autenticar=, que recebe o nome, a senha e o sinal, devolve uma /Promise/ e aceita um

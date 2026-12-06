@@ -23,7 +23,7 @@ não entram como sinal de nenhuma DC.
 
 O núcleo do ADR 0013 são o Web Component, o Lit, o React e o Solid, na
 primeira rodada, e, na segunda, as cinco implementações que os cinco
-passos do Login e do Placar ao Vivo trazem a partir deles (ADR 0029),
+passos da Reserva de Passagem e do Placar ao Vivo trazem a partir deles (ADR 0029),
 em `nucleo/`; o Web Component com Effect, a sexta, saiu em 05/12/2026.
 O entorno do núcleo, o Cycle.js, foi aos trabalhos futuros em
 10/11/2026 (ADR 0042), e nenhuma interface tem `entorno/`; o item

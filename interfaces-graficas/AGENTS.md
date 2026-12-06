@@ -15,9 +15,9 @@ uma subpasta por tecnologia em
 até três grupos (ADR 0025): `nucleo/`, com as implementações do
 núcleo, as que a análise lê (ADR 0013), o Web Component, o Lit, o React
 e o Solid nas cinco interfaces e, na rodada da refatoração, as cinco
-colunas dela, todas com pasta no Login e no Placar ao Vivo (ADR 0029)
-e também na Reserva de Passagem, que as tem para a comparação com o
-Login (tcc-0v1i); e, opcional, `entorno/`, a do entorno
+colunas dela, todas com pasta na Reserva de Passagem e no Placar ao
+Vivo (ADR 0029) e também no Login, cujas pastas da rodada ficam fora
+da análise desde 05/12/2026; e, opcional, `entorno/`, a do entorno
 do núcleo, que nenhuma interface tem desde 09/11/2026, quando o Lit e o
 Solid passaram a `nucleo/`; o Cycle.js, que iria para lá, foi aos
 trabalhos futuros (ADR 0042). O terceiro grupo, `reserva/`, também é
@@ -196,10 +196,9 @@ para a especificação ser revisada antes do código:
 
 ### Mudança numa especificação
 
-A mudança comparada da rodada da refatoração (a quarentena do Login e
-o filtro do Placar ao Vivo, ADR 0050, e a volta empurrada pela ida da
-Reserva de Passagem, para a comparação com o Login, tcc-0v1i), uma
-mudança no OpenSpec, entra
+A mudança comparada da rodada da refatoração (a volta empurrada pela
+ida da Reserva de Passagem e o filtro do Placar ao Vivo, ADR 0050, e,
+até 05/12/2026, a quarentena do Login), uma mudança no OpenSpec, entra
 como *delta spec*, pelos passos abaixo, e o delta arquivado é o que o
 texto cita como a mudança (ADR 0030). A rodada do código que cresce,
 que saiu da avaliação em 02/12/2026 (ADR 0029), fazia 12
@@ -724,21 +723,21 @@ as pastas da coluna `web-component-effect` os registraram de novo no
 
 ## Rodada da refatoração e entorno do núcleo: uma pasta por versão
 
-A rodada da refatoração, a segunda, refatora o código da primeira do
-Login e do Placar ao Vivo, um modo de um eixo por passo, sem mudar o comportamento: cada
+A rodada da refatoração, a segunda, refatora o código da primeira da
+Reserva de Passagem e do Placar ao Vivo, um modo de um eixo por passo, sem mudar o comportamento: cada
 passo chega a uma implementação nova, numa subpasta própria ao lado da
 de que parte, porque as leituras comparam as duas: o React e o Solid
 nas três orquestrações e o React com derivados no RxJS (ADRs 0013 e
 0029; os nomes, decisões do autor em 31/10/2026 e 08/11/2026). Cada
 passo parte da versão sem a mudança
 comparada e dá duas pastas por interface, a refatoração e a mesma
-mudança feita na notação nova, para a viscosidade (ADR 0050): no
-Login, `react-reducer/` e `react-reducer+quarentena/`, 20 pastas nos
+mudança feita na notação nova, para a viscosidade (ADR 0050): na
+Reserva, `react-reducer/` e `react-reducer+volta/`, 20 pastas nos
 cinco passos das duas interfaces (seção "Mudança numa especificação").
-A Reserva de Passagem tem as mesmas cinco colunas, com a volta empurrada
-pela ida como mudança comparada (`react-reducer/` e
-`react-reducer+volta/`), mais 10 pastas, para a comparação com o Login (tcc-0v1i); o
-ADR 0029 deixa a rodada no Login e no Placar ao Vivo.
+O Login tem as mesmas cinco colunas, com a quarentena como mudança
+comparada (`react-reducer/` e `react-reducer+quarentena/`), mais 10
+pastas, que ficam fora da análise desde 05/12/2026, quando o ADR 0029
+pôs a Reserva no lugar do Login na rodada.
 Cada pasta passa no teste de conformidade e nas cenas que o nome dela
 compõe, a base e os módulos das mudanças depois do "+" (seção
 "Mudança numa especificação"): `react-reducer/` nos de `react/`, e
