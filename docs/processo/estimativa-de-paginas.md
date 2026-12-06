@@ -18,19 +18,19 @@ que traz o assunto, ele os lê aqui, pelo mesmo critério (decisão do
 autor em 04/11/2026).
 
 **Resumo (05/12/2026):**
-- PDF sem anexo: ≈ 251 páginas
-- Análise: ≈ 158
-- Anexo de código: ≈ 15
-- PDF com anexo: ≈ 266
+- PDF sem anexo: ≈ 236 páginas
+- Análise: ≈ 143
+- Anexo de código: ≈ 12
+- PDF com anexo: ≈ 248
 
 **Resumo curto:**
-- ≈ PDF s/anexo 251 | análise 158 | anexo 15 | PDF c/anexo 266
+- ≈ PDF s/anexo 236 | análise 143 | anexo 12 | PDF c/anexo 248
 
 **Resumo, detalhes:**
 - Análise: o código e as mudanças do núcleo no corpo
 - Anexo de código: só o domínio; o código do núcleo vai ao corpo, junto
   da análise (ADR 0017)
-- Delineamento: o núcleo, oito células; a 1.ª rodada nas cinco
+- Delineamento: o núcleo, oito células; a 1.ª rodada nas quatro
   interfaces, em quatro tecnologias; a 2.ª com cinco passos e sete
   leituras na Reserva de Passagem e no Placar ao Vivo, e a mudança
   comparada sobre o código da 1.ª e em cada coluna nova (ADR 0029)
@@ -145,6 +145,29 @@ rodada do código que cresce, que até 01/12/2026 contavam ≈ 45 linhas
 cada, sem fonte, foram medidas em 02/12/2026 (seção "A conta de
 02/12/2026: o PDF de 89 páginas e a segunda rodada medida"). Quem refizer
 a conta troca os blocos e a data.
+
+## A conta de 05/12/2026: sem o Login com Quarentena
+
+Conclusão: sem o Login com Quarentena, que saiu do delineamento em
+05/12/2026 (ADR 0002), a análise cai ≈ 15 páginas, de ≈ 158 para
+≈ 143, o anexo cai ≈ 3, de ≈ 15 para ≈ 12, o PDF sem anexo fica em
+≈ 236 e o com anexo em ≈ 248.
+
+Depois da troca da seção abaixo, o Login só estava na primeira rodada:
+
+- o código: as quatro colunas, 356 linhas (Web Component 90, Lit 102,
+  React 86 e Solid 78), contadas como na medida da Reserva de Passagem
+  na segunda rodada, de 05/12/2026: o `src/main.ts*` de cada pasta,
+  sem linhas vazias nem `import`; ≈ 9 páginas;
+- a prosa: ≈ 6, a quinta parte das ≈ 30 que a seção "A conta de
+  02/12/2026: o PDF de 89 páginas e a segunda rodada medida" dá à
+  prosa da primeira rodada nas cinco interfaces;
+- o anexo: o `dominio.ts` do Login, 110 linhas não vazias sem
+  `import`, ≈ 3.
+
+As pastas do Login, das duas rodadas e da quarentena, saem do
+repositório com ele, e as saídas do `git diff` dele, de
+`interfaces-graficas/login-com-quarentena/comparacoes/`, com elas.
 
 ## A conta de 05/12/2026: a Reserva de Passagem no lugar do Login
 
@@ -949,4 +972,8 @@ decisões em aberto, da mesma tabela.
   perderam as duas saídas dela, ≈ 6. Ainda em 05/12/2026, o autor pôs a
   Reserva de Passagem no lugar do Login na segunda rodada, e os blocos
   passaram à conta da seção "A conta de 05/12/2026: a Reserva de
-  Passagem no lugar do Login", ≈ −14.
+  Passagem no lugar do Login", ≈ −14. Por fim, o autor tirou o Login
+  do delineamento (ADR 0002), e os blocos passaram à conta da seção "A
+  conta de 05/12/2026: sem o Login com Quarentena", ≈ −15 na análise e
+  ≈ −3 no anexo; o delineamento do "Resumo, detalhes" passou a quatro
+  interfaces.
