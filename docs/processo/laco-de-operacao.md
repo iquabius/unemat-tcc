@@ -127,10 +127,10 @@ ordem do modelo da skill.
   e o arquivo que não carrega, com o `ImportError` ou o `SyntaxError`
   (`Failed to import test module`). O esqueleto mínimo que o resolve (a
   função que existe e devolve o valor errado) vai no commit do teste.
-- A prova roda o teste no commit dele e no seguinte, também depois de
-  uma condensação que o pôs ali (`docs/processo/ramo-revisao-e-commits.md`,
-  passos 4 e 5). Se ele não falha por asserção no commit dele (passa,
-  ou falha por montagem), o caso vai ao autor antes do merge.
+- A prova roda o teste no commit dele e no seguinte, também no par
+  novo do conserto sob o TDD (`docs/processo/ramo-revisao-e-commits.md`,
+  passo 4). Se ele não falha por asserção no commit dele (passa, ou
+  falha por montagem), o caso vai ao autor antes do merge.
 
 ## A força
 
@@ -141,10 +141,12 @@ ordem do modelo da skill.
   mensagem dele o declara vermelho de propósito, com a linha da falha
   de asserção copiada da saída (com o sha e o caminho marcados, quando
   houver, e a mensagem dizendo que trocou: seção "A prova do
-  vermelho"), e o commit seguinte o deixa verde, e
-  aponta o commit vermelho fora dessas condições. Nenhuma conferência
-  mecânica acusa a falta do commit do teste antes do código: a
-  História julga o commit vermelho que existe. O
+  vermelho"), e o commit seguinte o deixa verde, e aponta o commit
+  vermelho fora dessas condições. Aceita também o commit consertado
+  pelo par novo do conserto sob o TDD, que fica com o defeito
+  (`docs/processo/ramo-revisao-e-commits.md`, passo 4).
+  Nenhuma conferência mecânica acusa a falta do commit do teste antes
+  do código: a História julga o commit vermelho que existe. O
   `bin/testes-da-revisao.py` não roda o teste no commit pai.
 - Fase: sem portão, não há fase. A conferência mecânica no
   `bin/testes-da-revisao.py`, que começaria avisando (decisão do autor
