@@ -360,9 +360,9 @@ objetos novos, como o que o \emph{reducer} devolve, para casá-lo com o anterior
 avisar só o que mudou \cite{solidjs2026g}; com ele, o que o passo ao Solid com
 mensagem muda na \gls{propagacao} dependeria de como o estado chega ao
 \texttt{reconcile}: a cada lote do Placar ao Vivo depois dos primeiros, com o
-\texttt{reconcile} aplicado à raiz do estado, o Solid recalcula na tela as mesmas 18
+\texttt{reconcile} aplicado à raiz do estado, o Solid recalcula na tela as mesmas
 expressões que o Solid de origem, e, com uma cópia profunda do estado antes
-dele, de 5 a 7.
+dele, só uma parte delas.
 O contrário da forma de controle é a \emph{forma recomendada}, a que a documentação
 mostra, como o \texttt{useReducer} \cite{meta2026d}, em que só o lugar na sequência dos
 passos foi escolhido.
