@@ -10,7 +10,7 @@
   notação são quatro interfaces (Contador, Reserva de Passagem, Placar
   ao Vivo e Planilha), implementadas no Web Component, no Lit, no React
   e no Solid; a avaliação se planeja em duas rodadas, a segunda com mais
-  seis modelos de programação na Reserva de Passagem e no Placar ao
+  cinco modelos de programação na Reserva de Passagem e no Placar ao
   Vivo. Os termos do
   projeto estão no =GLOSSARY.md=.
 
