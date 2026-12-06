@@ -738,7 +738,16 @@
    uma vez só, como novo na lista em que entrou. Nas duas listas, o
    verbete que entra ou sai inteiro sai com o título também no tom forte
    (no =pdflatex=, só na cor), quando tem o =text= e o =sort=, sem os
-   quais o glossaries usaria o título no texto e na ordem. A mudança no
+   quais o glossaries usaria o título no texto e na ordem. Na lista de
+   referências, a obra que só o lado de antes cita sai inteira no fundo
+   vermelho forte, e a que só o de depois cita, no verde forte (no
+   =pdflatex=, em vermelho e em azul), pelo
+   =bin/bibliografia-no-latexdiff.py=, que compara as chaves citadas
+   nos dois lados: o =biblatex= conta a citação apagada do =\DIFdel=
+   como as outras e monta a lista na compilação, que o =latexdiff= não
+   vê. No latexdiff ao vivo, a obra cuja entrada também saiu
+   do =refs.bib= não sai na lista, porque o =.bib= é só o da árvore.
+   Com o =\nocite{*}= num dos lados, nenhuma se marca. A mudança no
    resto de um verbete, na classe e
    nos estilos, que também entram pelo preâmbulo, e nas imagens, que o
    =latexdiff= não lê, refaz o PDF sem marca, e o PDF inteiro, o texto
@@ -936,7 +945,9 @@
    como a de um =.org= no meio de uma edição, sai com elas.
 
    Os filtros, menos o =bin/glossario-no-latexdiff.py=, que troca as
-   linhas do =\loadglsentries= do preâmbulo pelos verbetes, leem a saída do =latexdiff= pelo
+   linhas do =\loadglsentries= do preâmbulo pelos verbetes, e o
+   =bin/bibliografia-no-latexdiff.py=, que lê as citações dos dois
+   lados e só acrescenta ao preâmbulo, leem a saída do =latexdiff= pelo
    =bin/saida_do_latexdiff.py=, que a lê uma vez, do =\begin{document}=
    ao fim, numa lista de nós em ordem: o comando, a marca de bloco
    (=\DIFaddbegin=, =\DIFdelendFL=), o literal (o código em linha e o

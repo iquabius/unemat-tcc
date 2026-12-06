@@ -24,7 +24,8 @@
 # fonte pelo \fonte, o ¶ das quebras com a fusão da removida, os
 # marcadores do realce, a troca dos comandos de fonte e das aspas, a
 # opção das notas fora da abertura e o nome do par de cada nota, a marca
-# dos verbetes do glossário, o \pergunta seguro, o nome do rótulo que
+# dos verbetes do glossário e das referências que saem ou entram, o
+# \pergunta seguro, o nome do rótulo que
 # saiu no \ref apagado e os espaços em volta das marcas; lá, o
 # --exclude-safecmd=realce deixa o \realce fora do \DIFadd, e o trecho que
 # só ganhou o realce sai apagado e reescrito.
@@ -194,6 +195,18 @@
 # lê os dois arquivos dos diretórios de VELHO e NOVO, e não das cópias do
 # temporário, porque nelas o \emph e o \realce já foram trocados, e a troca
 # só se desfaz no que sai do latexdiff.
+#
+# Lista de referências: o biblatex a monta na compilação, e a citação
+# apagada, dentro do \DIFdel, conta como as outras; a referência cuja
+# última citação saiu continuava na lista sem marca. O
+# bin/bibliografia-no-latexdiff.py compara as chaves citadas nos dois
+# lados, nos .tex originais de VELHO e NOVO, e pinta a referência que só
+# o velho cita no fundo vermelho forte e a que só o novo cita no verde
+# forte (no pdflatex, em vermelho e em azul), salvo com o \nocite{*} num
+# dos lados, quando nenhuma se marca.
+# A marca não passa pelo \DIFfundo, como o realce das listagens: o
+# biblatex monta a referência aos pedaços, e o filtro usa a forma de
+# declaração do \highLight, que vale até o fim do grupo da referência.
 #
 # Comandos de fonte (\emph, \textbf, \textit, \texttt): o latexdiff os
 # divide como comandos de texto e pode casar a abertura de um \emph apagado
@@ -420,6 +433,7 @@ done
   "$BIN/glossario-no-latexdiff.py" "$(dirname "$1")/glossario.tex" \
     "$(dirname "$2")/glossario.tex" "$(dirname "$1")/siglas.tex" \
     "$(dirname "$2")/siglas.tex" |
+  "$BIN/bibliografia-no-latexdiff.py" "$1" "$2" |
   "$BIN/listagem-no-latexdiff.py" --velho="$(cd "$(dirname "$1")" && pwd)" |
   "$BIN/par-no-latexdiff.py" --velho="$(cd "$(dirname "$1")" && pwd)" \
     --novo="$(cd "$(dirname "$2")" && pwd)" |

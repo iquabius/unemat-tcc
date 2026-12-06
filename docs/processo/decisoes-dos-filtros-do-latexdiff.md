@@ -22,8 +22,11 @@ o `bin/figura-no-latexdiff.py` e o `bin/tabela-no-latexdiff.py`
 recebiam o diretório do novo, para compilar. A exceção era o
 `bin/glossario-no-latexdiff.py`, que lê os dois `glossario.tex` e
 decide por eles, porque o `--flatten` não expande o
-`\loadglsentries`. Depois do levantamento, a listagem e a tabela
-recebem também o diretório do velho, e o par lado a lado, o do velho e
+`\loadglsentries`. O `bin/bibliografia-no-latexdiff.py`, de
+06/12/2026, também decide pelos dois lados: lê as chaves citadas nos
+`.tex` de cada um e marca a referência que só um deles cita. Depois
+do levantamento, a listagem e a tabela recebem também o diretório do
+velho, e o par lado a lado, o do velho e
 o do novo (seção "O que passou a ler o .tex velho"); o passo `antes` do
 `bin/nota-no-latexdiff.py`, desde 26/11/2026, a pasta de cada lado, e lê
 as notas das duas juntas para dar o mesmo nome às de cada par, e o do
@@ -120,6 +123,7 @@ que hoje é o `linhas_novas()` do módulo comum.
 | `figura-no-latexdiff.py` | o par é o bloco apagado seguido do acrescentado, do mesmo FL (`trocas()`, `:772`) | não |
 | `figura-no-latexdiff.py` | o corpo da velha, tirado do comentário (`velha_de()`, `separar()`); o par pelo `\label` de dentro do TikZ e pela semelhança (`alinhar()`, `:604`) | o corpo, sim, pela ordem dos `tikzpicture`; a saída já o devolve inteiro, e o `.tex` não muda o resultado |
 | `glossario-no-latexdiff.py` | a descrição que mudou | já lê os dois `glossario.tex` |
+| `bibliografia-no-latexdiff.py` (06/12/2026) | a referência que saiu ou entrou: a chave que só um lado cita | já lê os `.tex` dos dois lados; na saída, a citação apagada pode estar no `\DIFdel`, num `%DIFDELCMD` ou numa legenda apagada, e a que mudou de lugar pode sair apagada e acrescentada |
 
 As molduras, a compilação de conferência e o preâmbulo que os filtros
 põem são do documento que eles escrevem, e não de uma das versões.
