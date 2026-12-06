@@ -1,4 +1,4 @@
-# 0029. A avaliação em duas rodadas
+# 0029. A avaliação numa leitura só, sem rodadas
 
 10/11/2026, revisto em 24/11/2026, em 02/12/2026 e em 05/12/2026. A
 análise que lê cada implementação numa forma só não diz se a diferença

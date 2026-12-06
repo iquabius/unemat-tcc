@@ -1,4 +1,4 @@
-# 0050. A viscosidade compara a mesma mudança em duas notações
+# 0050. A viscosidade se conta pela repetição no código pronto
 
 09/11/2026, revisto em 02/12/2026 e em 05/12/2026. O leitor da
 viscosidade não sabe de onde vem a diferença entre as tecnologias.

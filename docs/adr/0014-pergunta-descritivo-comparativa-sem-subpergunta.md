@@ -1,4 +1,4 @@
-# 0014. A pergunta descritivo-comparativa, com uma subpergunta por rodada
+# 0014. A pergunta descritivo-comparativa, sem subpergunta
 
 31/10/2026, revisto em 02/12/2026 e em 05/12/2026. O orientador e o
 leitor do texto não tinham como conferir a resposta da introdução de 2017, com a pergunta
