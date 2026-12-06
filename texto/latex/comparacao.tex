@@ -49,12 +49,15 @@ estrutura básica que cada \gls{tecnologia} pede para uma interface
 \cite[p. 17]{kiss2014};
 \end{itemize}
 \item[{Placar ao Vivo:}] (assincronia de uma fonte de fora, ciclo de vida da
-conexão, estado derivado e histórico)
+conexão, tempo, estado derivado e histórico)
 \begin{itemize}
 \item um painel de placares que uma fonte envia sem o usuário pedir, numa
 conexão aberta ao entrar na página, para ele seguir os jogos, e fechada ao
 pausar e ao sair dela, para ele ler a tabela parada e não gastar rede com
 o que não vê;
+\item o tempo desde o último lote, “Atualizado há N s”, recalculado a cada
+segundo também com a tabela parada, para o usuário saber quão recentes são
+os placares;
 \item os gols novos de cada jogo desde o último lote mostrado, para o usuário
 ver o que mudou;
 \end{itemize}
