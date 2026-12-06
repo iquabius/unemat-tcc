@@ -1,0 +1,198 @@
+#+TITLE: Reserva de Passagem, React com derivados no RxJS: registro do passo
+
+Registro do passo que criou esta pasta, do React com RxJS ao React com
+derivados no RxJS (ADR 0029): a propagação dos derivados, do corpo do
+componente aos combinadores do RxJS, sem mudar o comportamento, pela
+regra de =interfaces-graficas/AGENTS.md=, seção "Receita, fontes e
+registro de cada mudança". A pasta partiu de uma cópia de
+=../react-rxjs/=, cujo registro está em
+[[file:../react-rxjs/README.org][../react-rxjs/README.org]]. A saída do
+=git diff= do passo está em
+=../../comparacoes/react-rxjs..react-rxjs-derivados.diff=. O mesmo
+passo no Login está em
+=../../../login-com-quarentena/nucleo/react-rxjs-derivados/README.org=,
+o modelo desta pasta.
+
+* Ambiente
+
+O do registro da origem (Claude Opus 5.5, no Claude Code, na worktree
+do ramo =claude/reserva-segunda-rodada-a266ee=, em 2026-12-05), com o
+RxJS 7.8.2.
+
+* Receita, escrita antes do passo
+
+** Objetivo
+
+Os quatro derivados da tela saem do corpo do componente e passam a um
+=map= do fluxo, depois do =scan=: a loja guarda a vista, o estado com
+os derivados, e a tela só a lê. Os derivados são os da origem, saídos
+das mesmas funções do =dominio.ts=: a volta habilitada, pela comparação
+do tipo com =TIPOS_DE_VIAGEM.idaEVolta=; o erro da ida, por
+=erroDaData=; o erro da volta, por =erroDaVolta=, que junta a data
+inválida e a volta antes da ida e dá =null= com a volta desabilitada; e
+o Reservar desabilitado, pela junção dos dois erros. A forma, um =map=
+para a vista, e não um fluxo ou um =useSyncExternalStore= por derivado,
+é a escolha do autor de 2026-12-03 para o Login, que a seção "Rodada da
+refatoração e entorno do núcleo" de =interfaces-graficas/AGENTS.md=
+fixa para a coluna. O /reducer/, as ações, o envio que ignora o
+reenvio, o efeito da limpeza, a ponte e o JSX ficam como estão.
+
+** Cenários que a conferem
+
+Todos os 22 da base, em especial, um por derivado: "1 volta começa
+desabilitada" e "3 volta habilitada" (a volta habilitada), "2 data
+inexistente" e "2 data corrigida" (o erro da ida), "4 volta mal
+formatada", "3 volta antes da ida" e "6 volta desabilitada não conta"
+(o erro da volta, nas suas três partes), e "1 botão começa habilitado"
+(o Reservar).
+
+** Passos
+
+1. Dar à pasta copiada um nome próprio (a coluna
+   =react-rxjs-derivados= já está no =TECNOLOGIAS= do
+   =implementacoes-web.mts=, desde o Login).
+2. Escrever =derivar=, que devolve o estado com os quatro derivados.
+3. Na loja, guardar a vista no =BehaviorSubject= e pôr o
+   =map(derivar)= depois do =scan=.
+4. No componente, ler a vista e tirar do corpo o cálculo dos quatro
+   derivados, que passam a vir dela com os mesmos nomes.
+
+* Desvio da receita
+
+- Nenhum. Os passos 2 a 4 se mediram juntos, como no Login.
+
+* O que li antes de editar
+
+- =src/main.tsx= da origem e o registro dela,
+  =../react-rxjs/README.org=.
+- O passo no Login: =login-com-quarentena/nucleo/react-rxjs-derivados/src/main.tsx=,
+  o =README.org= dele e
+  =login-com-quarentena/comparacoes/react-rxjs..react-rxjs-derivados.diff=.
+- =dominio.ts= (=erroDaData=, =erroDaOrdem=, =erroDaVolta=),
+  =cenarios/base.ts= e a seção Derivado de
+  =openspec/specs/reserva-de-passagem/contrato.md=.
+- O tipo do =map= no pacote =rxjs= 7.8.2
+  (=rxjs/dist/types/internal/operators/map.d.ts:2=), o mesmo que o
+  Login cita.
+
+Repetições da mesma edição: nenhuma.
+
+* Decisões e APIs
+
+- =const derivar = (estado: Estado) => {= (=src/main.tsx:74=) calcula
+  os quatro derivados como o corpo do componente da origem os
+  calculava, na mesma ordem e com as mesmas funções:
+  - =const idaEVolta = estado.tipo === TIPOS_DE_VIAGEM.idaEVolta;=, a
+    volta habilitada, que o JSX lê em =disabled={!idaEVolta}=
+    (=src/main.tsx:178=);
+  - =const erroIda = erroDaData(estado.ida);=, a data inválida da ida;
+  - =const erroNaVolta = erroDaVolta(idaEVolta, estado.ida, estado.volta);=,
+    que lê o derivado anterior: a data inválida da volta e a volta
+    antes da ida só contam em ida e volta;
+  - =temErro: [erroIda, erroNaVolta].some(Boolean),=, o Reservar, que
+    lê os dois erros, e por eles as duas datas e o tipo, no
+    =disabled={temErro}= (=src/main.tsx:187=).
+
+  O Login escreve =derivar= como um objeto literal só, porque os três
+  derivados dele não dependem um do outro. Aqui o erro da volta lê a
+  volta habilitada, e o Reservar lê os dois erros: um objeto literal só
+  repetiria a comparação do tipo dentro do =erroDaVolta= e as duas
+  chamadas dentro do =some=, e por isso a função tem corpo, com os
+  derivados intermediários em =const=, como estavam no componente.
+- O =scan= recomeça da vista (=scan(reducer, vista$.getValue())=,
+  =src/main.tsx:93=), que tem as chaves do estado e as dos derivados: o
+  /reducer/ lê só as do estado e as copia todas pelo =...estado=, e o
+  =map(derivar)= recalcula as dos derivados a cada ação. A loja tem um
+  =BehaviorSubject= só, como na origem e no Login; um segundo, com o
+  estado sem os derivados, guardaria o mesmo estado duas vezes.
+- =map=, de =rxjs= 7.8.2, sem =distinctUntilChanged=, como no Login: o
+  React re-renderiza o componente a cada vista nova.
+- A leitura da vista vai em duas desestruturações
+  (=src/main.tsx:113-114=): =const { tipo, ida, volta, situacao } =
+  vista;=, a do estado, como na origem, e
+  =const { idaEVolta, erroIda, erroNaVolta, temErro } = vista;=, a dos
+  derivados. Os nomes dos derivados são os das variáveis da origem, e
+  por isso o JSX não muda; no Login, os derivados estavam escritos no
+  JSX (=MENSAGENS[situacao]=, =!podeEntrar(nome, senha)=,
+  =tempoDeSessao(segundos)=), e o passo trocou três expressões dele. Uma
+  desestruturação só passaria de 80 colunas e sairia do Prettier em
+  várias linhas.
+- O envio que ignora o reenvio (requisito "Envio da reserva", O1
+  "ignorar") não muda: continua no tratador, com
+  =if (controlador.current) return;= (=src/main.tsx:125=) e o
+  =AbortController= no =useRef=, como na origem; o Login, com a
+  substituição, também deixou a orquestração no tratador neste passo. A
+  reserva que sai, =const reserva = { tipo, ida, volta };=
+  (=src/main.tsx:126=), lê as chaves do estado da vista, e não os
+  derivados.
+- As duas datas e a volta condicional não mexem no /reducer/: o campo
+  de volta desabilitado guarda o texto que tinha, e só o derivado
+  =erroNaVolta= o deixa de contar, como na origem.
+
+* Fontes da forma
+
+- As da origem (=../react-rxjs/README.org=, que remete às de
+  =login-com-quarentena/nucleo/react-rxjs/README.org=): react.dev,
+  /useSyncExternalStore/, e os tipos do pacote =rxjs= 7.8.2; deste
+  passo, o tipo do =map=, já citado em
+  =login-com-quarentena/nucleo/react-rxjs-derivados/README.org=, seção
+  "Fontes da forma". Nenhuma fonte nova.
+
+* Edições, na ordem
+
+1. Cópia de =../react-rxjs/=, sem o =README.org= nem o =dist/=,
+   =name= =reserva-de-passagem-react-rxjs-derivados= e a descrição no
+   =package.json=. Dominó da cópia (o nome do /workspace/ único); o
+   =npm install= acrescentou a pasta ao =package-lock.json=.
+2. O =map= no =import= do RxJS. Dominó da edição 3, feito antes dela.
+3. =derivar= e a loja com =vista$= e =map(derivar)=. Mudança.
+4. A leitura da vista, com a desestruturação dos quatro derivados, no
+   componente. Mudança.
+5. A retirada do cálculo dos quatro derivados do corpo do componente,
+   com o comentário "Os erros são derivados do estado a cada
+   renderização.". Mudança. =tsc= limpo e 22 de 22, medidos depois das
+   edições 2 a 5.
+6. =comparacoes/arestas.txt= com a aresta
+   =react-rxjs..react-rxjs-derivados=, e a saída do =git diff= gravada
+   por =npm run comparacoes=.
+
+O =src/main.tsx= passou de 191 a 202 linhas.
+
+* O que o teste pegou
+
+- =npm run conformidade -- --por-pasta reserva-de-passagem/react-rxjs-derivados=:
+  22 de 22.
+- Defeito de propósito 1: =erroDaVolta(true, estado.ida, estado.volta)=
+  em =derivar=, a volta que conta também em só ida. Reprovou 6
+  cenários, "6 volta desabilitada não conta" entre eles, e os de só ida
+  em que a ida digitada passa da volta inicial, de hoje ("2 data
+  corrigida", "6 edição durante o envio não o cancela", "6 confirmação
+  só de ida", "7 falha mantém os dados", "7 envio seguinte funciona"):
+  16 de 22, 6 falharam.
+- Defeito de propósito 2: sem o =map(derivar)= no fluxo. Como no Login,
+  o =tsc= recusa o =vista$.next(vista);= que recebe o estado do =scan=
+  onde a loja guarda a vista (=src/main.tsx(99,21): error TS2345=), a
+  construção falha, e os
+  22 cenários ficam pulados: 0 de 22, 22 pulados. Com os dois de volta,
+  22 de 22.
+- =npm run capturas -- reserva-de-passagem=: as seis cenas iguais,
+  byte a byte (=cmp=), às de =react=, e o =--conferir= sem diferença
+  entre versões com as mesmas mudanças.
+
+* Achados comuns às colunas
+
+O estado inicial por =inicial()= e o envio que ignora o reenvio no
+tratador, e não num =exhaustMap=, valem também para outras colunas da
+Reserva: =docs/achados-das-implementacoes.md=, entrada de 05/12/2026.
+
+* Para o autor confirmar
+
+- O =derivar= com corpo e derivados intermediários, no lugar do objeto
+  literal só do Login, porque o erro da volta lê a volta habilitada e o
+  Reservar lê os dois erros.
+- O =scan= que recomeça da vista, com as chaves dos derivados que o
+  /reducer/ copia sem ler, como no Login.
+- A seção Derivado de =openspec/specs/reserva-de-passagem/contrato.md=
+  diz que o caminho do estado à tela "se escreve no componente"; aqui
+  ele vai ao =map= da loja, no mesmo =src/main.tsx=, como o contrato do
+  Login, que diz o mesmo, ficou no passo de lá.

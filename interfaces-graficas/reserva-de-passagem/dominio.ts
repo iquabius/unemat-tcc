@@ -43,6 +43,30 @@ export function hoje(): string {
   return formatarData(new Date());
 }
 
+/**
+ * A data `dias` dias depois, em "DD/MM/AAAA", ou `null` se ela não couber no
+ * formato.
+ */
+export function somarDias(data: Date, dias: number): string | null {
+  const resultado = new Date(diaEmUTC(data) + dias * MS_POR_DIA);
+  if (
+    !Number.isFinite(resultado.getTime()) ||
+    resultado.getUTCFullYear() > 9999
+  )
+    return null;
+  const dia = String(resultado.getUTCDate()).padStart(2, "0");
+  const mes = String(resultado.getUTCMonth() + 1).padStart(2, "0");
+  const ano = String(resultado.getUTCFullYear()).padStart(4, "0");
+  const texto = `${dia}/${mes}/${ano}`;
+  return parsearData(texto) ? texto : null;
+}
+
+const MS_POR_DIA = 86_400_000;
+
+function diaEmUTC(data: Date): number {
+  return Date.UTC(data.getFullYear(), data.getMonth(), data.getDate());
+}
+
 export function erroDaData(texto: string): string | null {
   return parsearData(texto)
     ? null
@@ -127,4 +151,30 @@ export function foiCancelado(erro: unknown): boolean {
 export function contarAbertos(): number {
   return abertas;
 }
-Object.assign(globalThis, { contarAbertos });
+
+// Inscrições abertas agora num fluxo, como as do RxJS nas colunas que o usam,
+// à parte de contarAbertos(): o teste confere as abertas com a tela aberta, e
+// as pastas sem fluxo não têm inscrição.
+let inscricoes = 0;
+
+/**
+ * Inscrição num fluxo: entra na contagem agora e sai quando a função
+ * devolvida é chamada; chamá-la de novo não faz nada. O domínio não importa o
+ * RxJS: quem se inscreve chama esta função junto da inscrição e a devolvida
+ * junto da desinscrição.
+ */
+export function registrarInscricao(): () => void {
+  inscricoes++;
+  let cancelada = false;
+  return () => {
+    if (cancelada) return;
+    cancelada = true;
+    inscricoes--;
+  };
+}
+
+/** Inscrições abertas, para o teste de conformidade. */
+export function contarInscricoes(): number {
+  return inscricoes;
+}
+Object.assign(globalThis, { contarAbertos, contarInscricoes });

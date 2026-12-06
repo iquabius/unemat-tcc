@@ -47,6 +47,7 @@ class Reserva extends Tela {
   }
   botaoDesabilitado = () => this.desabilitado('button[type="submit"]');
   abertas = () => this.contar("contarAbertos");
+  inscricoes = () => this.contar("contarInscricoes");
   hoje = () =>
     this.avaliar(() => {
       const d = new Date();
@@ -403,7 +404,11 @@ export default function base(tela: Reserva, requisito: RegistrarRequisito) {
           tela.sairDaTela,
           () => {
             it("9 sair durante o envio cancela a requisição", async () => {
-              expect([noEnvio, await tela.abertas()]).toEqual([1, 0]);
+              expect([
+                noEnvio,
+                await tela.abertas(),
+                await tela.inscricoes(),
+              ]).toEqual([1, 0, 0]);
             });
             it("9 sair tira a reserva da página", async () => {
               expect(await tela.existe(".formulario")).toBe(false);

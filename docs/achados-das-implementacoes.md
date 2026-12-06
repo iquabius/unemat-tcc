@@ -638,3 +638,35 @@ detalhe: no lote com o detalhe aberto, as de fora somam 7 nas formas
 sem cópia e 2 na forma com cópia.
 Aos 9,5 s, todas as formas mostram o mesmo placar e uma conexão, sem
 erro na página. A medida e os scripts ficaram fora do git.
+
+## 05/12/2026, a Reserva de Passagem nas colunas da segunda rodada (a partir do commit "Refatora a Reserva do React para o useReducer")
+
+Duas decisões valem para mais de uma das cinco colunas que a Reserva
+ganhou para a comparação com o Login (tcc-0v1i). Não servem a uma DC:
+são formas comuns às colunas, e não o que uma notação mostra contra a
+outra.
+
+O estado inicial sai de uma função, `inicial()`, e não de uma constante
+`INICIAL`, como no Login: as duas datas começam no dia de hoje, e a
+constante leria o dia uma vez só, ao carregar o módulo, e não ao abrir a
+tela. No React com `useReducer`, a função vai ao terceiro argumento,
+`useReducer(reducer, null, inicial)`, pela seção "Avoiding recreating
+the initial state" da referência do `useReducer` em react.dev; no React
+com RxJS e nos derivados, a loja nasce de
+`useState(() => criarLoja(inicial()))`; no Solid com mensagem, o
+*store* nasce de `createStore(inicial())`; e no Solid com RxJS, uma
+chamada só dá o mesmo objeto à loja e ao *store* derivado,
+`const semente = inicial();`. Pastas: `react-reducer/`, `react-rxjs/`,
+`react-rxjs-derivados/`, `solid-reducer/` e `solid-rxjs/`.
+
+O envio que ignora o reenvio (O1 "ignorar") fica no tratador, pela
+guarda `if (controlador.current) return;` no React e `if (controlador)
+return;` no Solid, em todas as colunas, como na origem. A forma do RxJS
+para essa política, um `exhaustMap` sobre um fluxo de envios, levaria a
+coordenação do envio e a limpeza ao fluxo: uma segunda mudança na
+orquestração, no mesmo passo, e o par com o Login, que deixa a
+substituição no tratador (`controlador.current?.abort();` no React e
+`controlador?.abort();` no Solid), se perderia. No Login e na Reserva,
+o passo à acumulação muda o caminho do estado, e
+não a política do pedido novo. Pastas: `react-rxjs/` e `solid-rxjs/`,
+com a remissão de `react-rxjs-derivados/`.

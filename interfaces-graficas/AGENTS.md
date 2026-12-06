@@ -15,8 +15,9 @@ uma subpasta por tecnologia em
 até três grupos (ADR 0025): `nucleo/`, com as implementações do
 núcleo, as que a análise lê (ADR 0013), o Web Component, o Lit, o React
 e o Solid nas cinco interfaces e, na rodada da refatoração, as cinco
-colunas dela no Login e no Placar ao Vivo (ADR 0029), todas com pasta
-nas duas interfaces; e, opcional, `entorno/`, a do entorno
+colunas dela, todas com pasta no Login e no Placar ao Vivo (ADR 0029)
+e também na Reserva de Passagem, que as tem para a comparação com o
+Login (tcc-0v1i); e, opcional, `entorno/`, a do entorno
 do núcleo, que nenhuma interface tem desde 09/11/2026, quando o Lit e o
 Solid passaram a `nucleo/`; o Cycle.js, que iria para lá, foi aos
 trabalhos futuros (ADR 0042). O terceiro grupo, `reserva/`, também é
@@ -196,7 +197,9 @@ para a especificação ser revisada antes do código:
 ### Mudança numa especificação
 
 A mudança comparada da rodada da refatoração (a quarentena do Login e
-o filtro do Placar ao Vivo, ADR 0050), uma mudança no OpenSpec, entra
+o filtro do Placar ao Vivo, ADR 0050, e a volta empurrada pela ida da
+Reserva de Passagem, para a comparação com o Login, tcc-0v1i), uma
+mudança no OpenSpec, entra
 como *delta spec*, pelos passos abaixo, e o delta arquivado é o que o
 texto cita como a mudança (ADR 0030). A rodada do código que cresce,
 que saiu da avaliação em 02/12/2026 (ADR 0029), fazia 12
@@ -732,6 +735,10 @@ comparada e dá duas pastas por interface, a refatoração e a mesma
 mudança feita na notação nova, para a viscosidade (ADR 0050): no
 Login, `react-reducer/` e `react-reducer+quarentena/`, 20 pastas nos
 cinco passos das duas interfaces (seção "Mudança numa especificação").
+A Reserva de Passagem tem as mesmas cinco colunas, com a volta empurrada
+pela ida como mudança comparada (`react-reducer/` e
+`react-reducer+volta/`), mais 10 pastas, para a comparação com o Login (tcc-0v1i); o
+ADR 0029 deixa a rodada no Login e no Placar ao Vivo.
 Cada pasta passa no teste de conformidade e nas cenas que o nome dela
 compõe, a base e os módulos das mudanças depois do "+" (seção
 "Mudança numa especificação"): `react-reducer/` nos de `react/`, e
@@ -793,7 +800,8 @@ pasta `login-com-quarentena/nucleo/solid-rxjs/`:
 - a inscrição do RxJS se conta à parte do `contarAbertos()` do Login e
   do `contarConexoes()` e do `contarRelogios()` do Placar ao Vivo, pelo
   `registrarInscricao()` e o `contarInscricoes()` do `dominio.ts` das
-  duas, e o teste confere zero nos cenários da limpeza ao sair da tela;
+  duas, e também da Reserva de Passagem, à parte do `contarAbertos()`
+  dela, e o teste confere zero nos cenários da limpeza ao sair da tela;
   somada às outras contagens, ela mudaria os números que a base confere
   com a tela aberta;
 - no React com derivados no RxJS, um `map` depois do `scan` devolve a

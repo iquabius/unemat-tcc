@@ -1,0 +1,230 @@
+#+TITLE: Reserva de Passagem, Solid com reducer: registro do passo
+
+Registro do passo que criou esta pasta, do Solid ao Solid com mensagem
+(ADR 0029): a orquestração, de atribuição a mensagem, sem mudar o
+comportamento, pela regra de =interfaces-graficas/AGENTS.md=, seção
+"Receita, fontes e registro de cada mudança". A pasta partiu de uma
+cópia de =../solid/=, cujo registro está em
+[[file:../solid/README.org][../solid/README.org]]. A saída do =git diff=
+do passo está em =../../comparacoes/solid..solid-reducer.diff=, e o
+mesmo passo no React, em
+[[file:../react-reducer/README.org][../react-reducer/README.org]]. O
+mesmo passo no Login está em
+=../../../login-com-quarentena/nucleo/solid-reducer/README.org=, o
+modelo desta pasta. A leitura =react-reducer= contra =solid-reducer= é
+lado a lado, sem aresta nem =.diff= gravado.
+
+* Ambiente
+
+O agente é o Claude Opus 5.5, no Claude Code, na worktree do ramo
+=claude/reserva-segunda-rodada-a266ee=, em 2026-12-05. Node 24.21.0,
+TypeScript 6.0.3, =solid-js= 2.0.4, =@solidjs/web= 2.0.4, Vitest
+5.0.5, Playwright 1.63.0. Sem servidor de linguagem: os erros de tipo
+vêm do =tsc -p .= do =npm run build=, que o =npm run conformidade= roda
+antes dos cenários.
+
+* Receita, escrita antes do passo
+
+** Objetivo
+
+O estado da tela (o tipo de viagem, a data de ida, a data de volta e a
+mensagem da situação, os quatro do contrato) passa dos quatro
+=createSignal= a um /store/, que recebe o objeto inteiro que um
+/reducer/ puro devolve: os tratadores dos campos, o Reservar e a
+resposta do envio despacham uma ação, e
+=const despachar = (acao: Acao) => setEstado(() => reducer(snapshot(estado), acao))=
+escreve o estado novo, sem =reconcile= (decisões do autor de
+10/11/2026 e 03/12/2026, =interfaces-graficas/AGENTS.md=, item
+=solid-reducer/=). O /reducer/, o tipo =Acao=, o =Estado= e a função
+=inicial= são os do React com =useReducer=
+([[file:../react-reducer/src/main.tsx][../react-reducer/src/main.tsx]],
+commit 9ac509db6), para a leitura =react-reducer= contra
+=solid-reducer= mostrar só a propagação. A coordenação (o envio em
+andamento no =AbortController=, que ignora o reenvio, e a limpeza no
+=onSettled=) e os derivados nos =createMemo= ficam os de =../solid/=. A
+tela e o comportamento não mudam.
+
+** Cenários que a conferem
+
+Todos os 22 da base (=cenarios/base.ts=), em especial "1 datas começam
+hoje", "5 reenvio ignorado", "6 edição durante o envio não o cancela",
+"6 confirmação só de ida" e "9 voltar começa do zero", que passam pelo
+estado inicial, pelo envio que ignora o reenvio e pela confirmação da
+reserva que saiu, e "9 sair durante o envio cancela a requisição", que
+passa pelo =onSettled=.
+
+** Passos, na ordem
+
+1. Dar à pasta copiada um nome próprio no =package.json= (a coluna
+   =solid-reducer= já está no =TECNOLOGIAS= do
+   =implementacoes-web.mts=, desde o Login).
+2. Copiar do React com =useReducer= os tipos =Estado= e =Acao=, a
+   função =inicial= e o /reducer/.
+3. Trocar os quatro =createSignal= pelo /store/ e o =despachar=.
+4. Trocar cada =set...= por um =despachar= com a ação, e cada leitura
+   de /signal/ pela chave do /store/.
+5. O teste no build de produção e no de desenvolvimento, as capturas e
+   a saída do =git diff=.
+
+* Desvio da receita
+
+- Os passos 2 a 4 entraram numa edição só, a reescrita do
+  =src/main.tsx=, como no Login: sem o /reducer/ e com os =set...=
+  trocados, o =tsc= não constrói, e o teste não roda entre eles.
+
+* O que li antes de editar
+
+- =src/main.tsx= e =README.org= da origem, =../solid/=.
+- O passo no Login: =login-com-quarentena/nucleo/solid-reducer/src/main.tsx=,
+  o =README.org= dele e =login-com-quarentena/comparacoes/solid..solid-reducer.diff=.
+- O passo na Reserva no React: =../react-reducer/src/main.tsx=, o
+  =README.org= dele e =../../comparacoes/react..react-reducer.diff=.
+- =cenarios/base.ts= (os nomes dos =it=) e
+  =interfaces-graficas/AGENTS.md=, item =solid-reducer/= e item do
+  Solid (a escrita que só aparece depois da microtarefa ou do
+  =flush()=).
+- O =CHEATSHEET.md= do =solid-js= 2.0.4, linhas =:182= e =:740=
+  (abaixo), já lidas no Login.
+
+Repetições da mesma edição: nenhuma.
+
+* Decisões e APIs
+
+- O /reducer/ (=function reducer(estado: Estado, acao: Acao): Estado=,
+  =src/main.tsx:44=), o =type Acao == (=src/main.tsx:25=), o =Estado= e
+  a =function inicial(): Estado= (=src/main.tsx:35=) são, linha por
+  linha, os de =../react-reducer/src/main.tsx=, com os comentários.
+- O /store/ começa de =createStore(inicial())= (=src/main.tsx:65=). A
+  função devolve um objeto novo a cada montagem, e por isso a cópia
+  =createStore({ ...INICIAL })= que o Login pediu não se escreve aqui:
+  no Login, o =createStore= embrulhava a própria constante do módulo, e
+  a tela que voltava à página recebia o /store/ da anterior
+  (=login-com-quarentena/nucleo/solid-reducer/README.org=, "O que o
+  teste pegou"). A função também chama =hoje()= ao abrir a tela, como o
+  =createSignal(hoje())= da origem: as datas começam no dia em que a
+  tela se abre.
+- O /setter/ recebe uma função que devolve o objeto novo, compara o
+  primeiro nível e notifica só a chave que mudou (=CHEATSHEET.md:182=,
+  "objects shallow-diff at the top level"), como os /signals/ da
+  origem; a chave que o objeto omite sai do /store/
+  (=docs/achados-das-implementacoes.md=, entrada de 03/12/2026), e por
+  isso o /reducer/ devolve sempre todas as chaves, com o =...estado=. O
+  =snapshot= dá ao /reducer/ o objeto simples, e não o /proxy/ do
+  /store/ (a remissão ao Login, abaixo).
+- A tela e os derivados leem as chaves do /store/ (=estado.tipo=,
+  =estado.ida=, =estado.volta=, =estado.situacao=), sem desestruturar:
+  a desestruturação leria o valor uma vez, no corpo do componente, e a
+  tela não mudaria (=CHEATSHEET.md:740=). Os derivados ficam onde
+  estavam: =const idaEVolta = () => estado.tipo === TIPOS_DE_VIAGEM.idaEVolta;=
+  (=src/main.tsx:76=) e os três =createMemo=. O comentário acima deles
+  passou de "os signals que ele lê" a "as chaves do store que ele lê",
+  porque o que o memo lê mudou.
+- O envio que ignora o reenvio (requisito "Envio da reserva", O1
+  "ignorar") fica no tratador, como na origem: =if (controlador) return;=
+  (=src/main.tsx:87=), antes do =despachar({ tipo: "enviar" });=, e
+  =.finally(() => (controlador = undefined));= (=src/main.tsx:99=) solta
+  o envio. O =controlador= é estado da coordenação, que a tela não
+  mostra (contrato, seção Estado), e fica em =let=, fora do /reducer/. É
+  a diferença para o Login, cuja tentativa nova substitui a anterior
+  com =controlador?.abort();= antes do despacho; aqui nada se cancela no
+  Reservar.
+- A confirmação é da reserva que saiu (cenário "6 confirmação só de
+  ida"): o tratador lê a reserva antes de despachar,
+  =const reserva = { tipo: estado.tipo, ida: estado.ida, volta: estado.volta };=
+  (=src/main.tsx:88=), a ação a leva,
+  =despachar({ tipo: "confirmada", reserva })= (=src/main.tsx:94=), e o
+  /reducer/ calcula a mensagem com =confirmacaoDaReserva(acao.reserva)=,
+  como no React com =useReducer=. A regra do =solid-js= 2, em que a
+  escrita só aparece na leitura depois da microtarefa ou do =flush()=,
+  não pesa aqui: as três leituras vêm antes de qualquer despacho do
+  tratador, e a ação =enviar= não muda nenhuma das três chaves. O
+  =despachar= não lê o valor que acabou de escrever, e o tratador não
+  pede =flush()=.
+- A falha que vem do cancelamento continua sem despacho:
+  =if (!foiCancelado(erro)) despachar({ tipo: "falha" });=
+  (=src/main.tsx:96=).
+- As duas datas e a volta condicional não mexem no /reducer/: a ação
+  =tipo= só troca o tipo, sem apagar a volta, como o =setTipo= da
+  origem, e o campo habilitado e o erro da volta continuam derivados
+  (=erroDaVolta(idaEVolta(), estado.ida, estado.volta)=).
+- O =onChange= do =<select>= e os =onInput= das datas leem
+  =e.currentTarget.value=, como na origem (o React com =useReducer= lê
+  =e.target.value=, diferença de dialeto que já vinha de =react= contra
+  =solid=).
+
+* Fontes da forma
+
+- A forma do =despachar= é a decisão do autor de 03/12/2026
+  (=interfaces-graficas/AGENTS.md=, item =solid-reducer/=).
+- O =CHEATSHEET.md= do pacote =solid-js= 2.0.4 e o que ele valida (o
+  /setter/ que devolve o objeto novo e compara o primeiro nível, o
+  =snapshot=, a leitura no corpo do componente), pela remissão a
+  =login-com-quarentena/nucleo/solid-reducer/README.org=, seção "Fontes
+  da forma"; o efeito em duas funções e o =onSettled= com a limpeza
+  devolvida, pelas remissões de lá a =../solid/README.org=.
+- react.dev, /Extracting State Logic into a Reducer/ e a referência do
+  =useReducer=, pela remissão a =../react-reducer/README.org=, seção
+  "Fontes da forma": a ação que descreve o que aconteceu, o =switch=, o
+  /reducer/ puro e o estado inicial calculado por função.
+
+Nenhuma fonte nova.
+
+* Edições, na ordem
+
+1. Cópia de =../solid/=, sem o =README.org= nem o =dist/=, e =name=
+   =reserva-de-passagem-solid-reducer= no =package.json=, com a
+   descrição. Dominó da cópia: o nome do /workspace/ é único, que o npm
+   acusaria (=EDUPLICATEWORKSPACE=); o =npm install= acrescentou a
+   pasta ao =package-lock.json= (16 linhas, sem mover outras
+   dependências). Ainda com o código da origem: 22 de 22.
+2. A reescrita do =src/main.tsx= (os passos 2 a 4). Mudança. O
+   =onChange= do tipo e os =onInput= das datas passam de 80 colunas
+   numa linha e ficam em várias, na forma do Prettier. O =tsc= ficou
+   limpo e os 22 cenários passaram na primeira execução.
+3. A aresta =solid..solid-reducer= em =../../comparacoes/arestas.txt=,
+   e a saída do =git diff= gravada por =npm run comparacoes=.
+
+O =src/main.tsx= passou de 109 a 164 linhas.
+
+* O que o teste pegou
+
+- =npm run conformidade -- --por-pasta reserva-de-passagem/solid-reducer=:
+  22 de 22, no build de produção e no de desenvolvimento
+  (=NODE_ENV=development=).
+- Defeito de propósito 1, sem a limpeza do que vive com a tela: sem a
+  linha =onSettled(() => () => controlador?.abort());=, reprovou só "9
+  sair durante o envio cancela a requisição": 21 de 22.
+- Defeito de propósito 2, a chave omitida no /reducer/: o caso
+  ="enviar"= devolvendo só ={ situacao: MENSAGENS.enviando }=, sem o
+  =...estado=. O =tsc= o acusa (=TS2739=: faltam =tipo=, =ida= e
+  =volta=), pelo tipo =Estado= que o /reducer/ devolve. Com =as Estado=
+  para passar do =tsc=, reprovaram 8: "5 enviando", "5 reenvio
+  ignorado", "6 edição durante o envio não o cancela", "5 confirmação
+  de ida e volta", "6 confirmação só de ida", "7 falha mantém os
+  dados", "7 envio seguinte funciona" e "9 voltar começa do zero" (14
+  de 22). No último, a página voltou sem o =.formulario=; não investiguei
+  por quê, e a hipótese é o =erroDaData= com a data que o /store/
+  apagou, no envio anterior.
+- Defeito de propósito 3, a confirmação lida do estado,
+  =confirmacaoDaReserva(estado)=, no lugar de
+  =confirmacaoDaReserva(acao.reserva)=: reprovou só "6 confirmação só de
+  ida", em que a ida muda durante o envio (21 de 22), como no React com
+  =useReducer=. Com os três de volta, 22 de 22.
+- =npm run capturas -- reserva-de-passagem=: as seis cenas iguais, byte
+  a byte (=cmp=), às de =solid=, e o =--conferir= sem diferença entre
+  versões com as mesmas mudanças.
+
+* Achado comum às colunas
+
+O estado inicial por =inicial()= vale também para as outras colunas da
+Reserva: =docs/achados-das-implementacoes.md=, entrada de 05/12/2026.
+
+* Para o autor confirmar
+
+- O estado inicial por =createStore(inicial())=, que dispensa a cópia
+  do Login porque a função devolve um objeto novo a cada montagem.
+- O comentário dos derivados, que passou de "signals" a "chaves do
+  store", uma linha a mais na saída do =git diff=.
+- Os dois cliques que um script despacha na mesma tarefa, que no Login
+  contam dois no Solid com /reducer/ e um no Solid: a Reserva não tem
+  controle que alterne, e o caso não se mediu aqui.

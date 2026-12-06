@@ -101,6 +101,52 @@ responde. Kiss só desabilita o botão.
 - **E** fica marcada como inválida
 - **E** o botão Reservar fica desabilitado
 
+### Requirement: Volta empurrada pela ida
+
+Em "Ida e volta", editar a ida para uma data válida posterior à volta
+válida deve mover a volta para o dia seguinte à nova ida, quando esse dia
+couber no formato DD/MM/AAAA. Nos demais casos, a edição da ida deve
+preservar o texto da volta.
+
+#### Scenario: Ida posterior empurra a volta pelo calendário
+
+- **DADO** "Ida e volta", ida em 26/02/2028 e volta em 27/02/2028
+- **QUANDO** o usuário digita "28/02/2028" na ida
+- **ENTÃO** a volta mostra "29/02/2028"
+- **E** o botão Reservar está habilitado
+
+#### Scenario: Ida anterior ou igual conserva a volta
+
+- **DADO** "Ida e volta", ida em 26/02/2028 e volta em 28/02/2028
+- **QUANDO** o usuário digita "27/02/2028" e depois "28/02/2028" na ida
+- **ENTÃO** a volta mostra "28/02/2028" após cada edição
+
+#### Scenario: Edição da ida conserva uma volta inválida
+
+- **DADO** "Ida e volta", ida em 26/02/2028 e volta com "xx"
+- **QUANDO** o usuário digita "28/02/2028" na ida
+- **ENTÃO** a volta continua com "xx" e marcada como inválida
+
+#### Scenario: Ida inválida conserva a volta
+
+- **DADO** "Ida e volta", ida em 26/02/2028 e volta em 27/02/2028
+- **QUANDO** o usuário digita "31/02/2028" na ida
+- **ENTÃO** a volta continua com "27/02/2028"
+
+#### Scenario: Só ida conserva a volta desabilitada
+
+- **DADO** "Só ida", com a volta em 27/02/2028
+- **QUANDO** o usuário digita "28/02/2028" na ida
+- **ENTÃO** a volta continua desabilitada e mostra "27/02/2028"
+
+#### Scenario: Ida no último dia representável conserva a volta
+
+- **DADO** "Ida e volta", ida em 26/02/2028 e volta em 27/02/2028
+- **QUANDO** o usuário digita "31/12/9999" na ida
+- **ENTÃO** a volta continua com "27/02/2028"
+- **E** mostra "A volta não pode ser antes da ida."
+- **E** o botão Reservar fica desabilitado
+
 ### Requirement: Reservar considera todos os erros
 
 O botão Reservar deve ficar desabilitado enquanto algum campo habilitado
@@ -216,17 +262,19 @@ ela receba o foco (WCAG 2.2, critério 4.1.3).
 ### Requirement: Limpeza ao sair da tela
 
 Ao sair da tela, a interface deve sair da página sem deixar requisição
-aberta, para o usuário não gastar rede com uma reserva que não vê:
-`contarAbertos()`, do domínio, dá 0. Ao voltar à tela, ela deve abrir como
-da primeira vez, para o usuário recomeçar a reserva do zero. A tela é a rota
-da página que a hospeda: "#/" é a página sem a interface, e qualquer outra
-rota, inclusive sem hash, a tem.
+nem inscrição aberta, para o usuário não gastar rede com uma reserva que
+não vê: `contarAbertos()` e `contarInscricoes()`, do domínio, dão 0. Ao
+voltar à tela, ela deve abrir como da primeira vez, para o usuário
+recomeçar a reserva do zero. A tela é a rota da página que a hospeda: "#/"
+é a página sem a interface, e qualquer outra rota, inclusive sem hash, a
+tem.
 
 #### Scenario: 9 sair durante o envio cancela a requisição
 
 - **DADO** o envio em andamento, com a requisição aberta
 - **QUANDO** a página vai à rota "#/", sem a interface
 - **ENTÃO** `contarAbertos()` dá 0
+- **E** `contarInscricoes()` dá 0
 
 #### Scenario: 9 sair tira a reserva da página
 

@@ -1,0 +1,220 @@
+#+TITLE: Reserva de Passagem, Solid com RxJS: registro do passo
+
+Registro do passo que criou esta pasta, do Solid com /reducer/ ao Solid
+com RxJS (ADR 0029): a orquestração, de mensagem a acumulação, com o
+mesmo /reducer/ no =scan= de um fluxo de ações, sem mudar o
+comportamento, pela regra de =interfaces-graficas/AGENTS.md=, seção
+"Receita, fontes e registro de cada mudança". A pasta partiu de uma
+cópia de =../solid-reducer/=, cujo registro está em
+[[file:../solid-reducer/README.org][../solid-reducer/README.org]]. A
+saída do =git diff= do passo está em
+=../../comparacoes/solid-reducer..solid-rxjs.diff=, e o mesmo passo no
+React, em [[file:../react-rxjs/README.org][../react-rxjs/README.org]].
+O mesmo passo no Login está em
+=../../../login-com-quarentena/nucleo/solid-rxjs/README.org=, o modelo
+desta pasta. A leitura =react-rxjs= contra =solid-rxjs= é lado a lado,
+sem aresta nem =.diff= gravado.
+
+* Ambiente
+
+O do registro da origem (Claude Opus 5.5, no Claude Code, na worktree
+do ramo =claude/reserva-segunda-rodada-a266ee=, em 2026-12-05), com o
+RxJS 7.8.2, a versão do React com RxJS.
+
+* Receita, escrita antes do passo
+
+** Objetivo
+
+O estado deixa o /store/ que o =despachar= escreve e passa a um fluxo:
+as ações entram num =Subject=, o =scan= as acumula pelo mesmo
+/reducer/, e um =BehaviorSubject= guarda o último estado, que a tela
+recebe pelo /store/ derivado da fonte,
+=createStore<Estado>(() => from(loja.estado$), ...)= com
+=shallow: true,= (decisão do autor de 03/12/2026,
+=interfaces-graficas/AGENTS.md=, seção "Rodada da refatoração e
+entorno do núcleo"). O /reducer/, as ações, a função =inicial=, o
+envio, a limpeza no =onSettled=, os derivados nos =createMemo= e o JSX
+não mudam, e a loja e os nomes são os do Solid com RxJS do Login
+(=login-com-quarentena/nucleo/solid-rxjs/src/main.tsx=), para a leitura
+=react-rxjs= contra =solid-rxjs= mostrar só a propagação e a ponte. O
+=scan= só corre enquanto a tela está inscrita, e a inscrição entra na
+contagem do domínio por =registrarInscricao=, que o teste confere ao
+sair da tela (=contarInscricoes()=, do commit "Confere na limpeza da
+Reserva as inscrições abertas", anterior a este).
+
+** Cenários que a conferem
+
+Todos os 22 da base, em especial "9 sair durante o envio cancela a
+requisição", que confere zero inscrições depois de sair da tela, "1
+datas começam hoje" e "9 voltar começa do zero", que passam pelo estado
+inicial da loja e do /store/, e "5 reenvio ignorado" e "6 confirmação
+só de ida", que passam pelo envio que ignora o reenvio.
+
+** Passos
+
+1. Dar à pasta copiada um nome próprio e a dependência =rxjs= no
+   =package.json= (a coluna =solid-rxjs= já está no =TECNOLOGIAS= do
+   =implementacoes-web.mts=, desde o Login).
+2. Escrever a loja (=criarLoja=) do Login: o =Subject= das ações, o
+   =BehaviorSubject= do estado, o =scan= com o /reducer/ e a fonte que
+   o =from= recebe.
+3. Trocar o /store/ e o =despachar= da origem pelo /store/ derivado e
+   pelo =despachar= da loja, com o estado da função =inicial=, chamada
+   uma vez por montagem.
+4. Registrar a inscrição na contagem do domínio.
+5. O teste no build de produção e no de desenvolvimento, as capturas e
+   a saída do =git diff=.
+
+* Desvio da receita
+
+- Os passos 2 a 4 entraram numa edição só do =src/main.tsx=, em três
+  trocas seguidas, como no Login: sem a loja, o =tsc= não constrói a
+  troca do passo 3.
+
+* O que li antes de editar
+
+- =src/main.tsx= e =README.org= da origem, =../solid-reducer/=.
+- O passo no Login: =login-com-quarentena/nucleo/solid-rxjs/src/main.tsx=,
+  o =README.org= dele e
+  =login-com-quarentena/comparacoes/solid-reducer..solid-rxjs.diff=.
+- O passo na Reserva no React: =../react-rxjs/src/main.tsx=, o
+  =README.org= dele (a escolha do envio que ignora o reenvio no
+  tratador) e =../../comparacoes/react-reducer..react-rxjs.diff=.
+- =dominio.ts= (=export function registrarInscricao(): () => void {=,
+  =dominio.ts:142=), =cenarios/base.ts= (os nomes dos =it=) e
+  =interfaces-graficas/AGENTS.md=, seção "Rodada da refatoração e
+  entorno do núcleo" (a forma da ponte do Solid ao RxJS).
+
+Repetições da mesma edição: nenhuma.
+
+* Decisões e APIs
+
+- A loja é a do Solid com RxJS do Login, linha a linha:
+  =function criarLoja(inicial: Estado)= (=src/main.tsx:67=), com o
+  =defer= e o =scan=, a fonte =estado$:= =new Observable<Estado>(...)=,
+  que inscreve o =scan= e a tela no =BehaviorSubject=, e
+  =inscricao.add(registrarInscricao());= (=src/main.tsx:78=). As APIs,
+  as linhas dos tipos do =rxjs= 7.8.2 e do =@solidjs/signals= 2.0.4, o
+  porquê da tela inscrita no =BehaviorSubject= (o /store/ derivado
+  fica pendente até a primeira emissão) e a contagem recusada pelo
+  =finalize= valem pela remissão a
+  =login-com-quarentena/nucleo/solid-rxjs/README.org=, seção "Decisões
+  e APIs". O parâmetro =inicial= de =criarLoja= encobre, dentro dela, a
+  função =inicial= do módulo, como no React com RxJS da Reserva; ficou
+  assim para a loja sair igual à do Login.
+- O /store/ derivado,
+  =createStore<Estado>(() => from(loja.estado$), semente, {=
+  (=src/main.tsx:93=), com =shallow: true,=, como no Login, e o mesmo
+  comentário. O estado da Reserva não tem objeto aninhado, como o do
+  Login, e a opção vai para a ponte ser uma só nas interfaces (decisão
+  do autor de 03/12/2026).
+- O estado inicial: =const semente = inicial();= (=src/main.tsx:87=),
+  que a loja (=const loja = criarLoja(semente);=) e o /store/ derivado
+  recebem. A função roda no corpo do componente, uma vez por montagem,
+  e as datas começam no dia em que a tela se abre, como o
+  =createStore(inicial())= da origem. É onde a Reserva difere do Login,
+  que passa a constante =INICIAL= aos dois. Recusadas: uma constante do
+  módulo, que guardaria a data do carregamento ("1 datas começam
+  hoje", num dia que vira); e duas chamadas, =criarLoja(inicial())= e a
+  semente =inicial()= no =createStore=, que dariam à loja e ao /store/
+  objetos diferentes e, na virada do dia, datas diferentes. O nome
+  =semente= é o que o registro do Login dá ao segundo argumento do
+  =createStore= derivado ("A semente é o próprio =INICIAL=").
+- A loja nasce no corpo do componente, uma vez por montagem, sem o
+  =useState= do React com RxJS: o corpo do componente do Solid roda uma
+  vez.
+- O envio que ignora o reenvio (requisito "Envio da reserva", O1
+  "ignorar", a política /exhaust/) fica no tratador, como na origem e
+  no React com RxJS da Reserva: =if (controlador) return;=
+  (=src/main.tsx:116=), antes do =despachar({ tipo: "enviar" });=, com
+  o =AbortController= em =let= e o
+  =.finally(() => (controlador = undefined));= (=src/main.tsx:128=)
+  que solta o envio. O Login fez o mesmo com a substituição: a
+  tentativa nova continua no tratador, com =controlador?.abort();=
+  antes do despacho. O passo muda só onde o estado se acumula; a
+  coordenação do envio fica onde estava.
+- A alternativa recusada é a do React com RxJS da Reserva: o envio
+  como fluxo, com um =exhaustMap=, que mudaria também a orquestração do
+  envio, uma segunda mudança na orquestração, no mesmo passo
+  (=../react-rxjs/README.org=,
+  "Decisões e APIs").
+- A confirmação continua da reserva que saiu: o tratador lê
+  =const reserva = { tipo: estado.tipo, ida: estado.ida, volta: estado.volta };=
+  antes de despachar, e a ação a leva. O /store/ derivado recebe o
+  estado do fluxo depois da microtarefa do =from=, como o /setter/ da
+  origem, e a leitura vem antes de qualquer despacho do tratador.
+- As duas datas e a volta condicional não mexem na loja: o /reducer/ é
+  o da origem, e os derivados continuam onde estavam: =idaEVolta= numa
+  função, e =erroIda=, =erroNaVolta= e =temErro= nos =createMemo=.
+- A ação despachada sem inscrição se perde. Aqui, a resposta do envio
+  que chega depois de sair da tela: o =onSettled(() => () =>
+  controlador?.abort());= (=src/main.tsx:101=) já o cancelou, e o
+  =foiCancelado(erro)= não despacha nada.
+
+* Fontes da forma
+
+- A forma da ponte é a decisão do autor de 03/12/2026
+  (=interfaces-graficas/AGENTS.md=, seção "Rodada da refatoração e
+  entorno do núcleo").
+- O =CHEATSHEET.md= do =solid-js= 2.0.4 (o =from= e o /store/
+  derivado), o guia /Observable/ do rxjs.dev e os tipos do =rxjs=
+  7.8.2: valem a leitura e o que ela valida pela remissão a
+  =login-com-quarentena/nucleo/solid-rxjs/README.org=, seção "Fontes
+  da forma".
+- O =exhaustMap= da alternativa recusada, pela remissão a
+  =../react-rxjs/README.org=, seção "O que li antes de editar".
+
+Nenhuma fonte nova.
+
+* Edições, na ordem
+
+1. Cópia de =../solid-reducer/=, sem o =README.org= nem o =dist/=,
+   =name= =reserva-de-passagem-solid-rxjs=, a descrição e a dependência
+   =rxjs= no =package.json=. Dominó da cópia (o nome do /workspace/
+   único); o =npm install= acrescentou a pasta ao =package-lock.json=
+   (17 linhas, sem mover outras dependências). Ainda com o código da
+   origem: 22 de 22.
+2. O =import= do =from= e do RxJS, o de =registrarInscricao=, a loja e
+   a troca do /store/, em três trocas seguidas no =src/main.tsx=, já
+   com o =createStore<Estado>=, a fonte que emite ao se inscrever e o
+   =shallow= que o Login achou depois. Mudança. O =tsc= ficou limpo e
+   os 22 cenários passaram na primeira execução.
+3. A aresta =solid-reducer..solid-rxjs= em
+   =../../comparacoes/arestas.txt=, e a saída do =git diff= gravada por
+   =npm run comparacoes=.
+
+O =src/main.tsx= passou de 164 a 193 linhas.
+
+* O que o teste pegou
+
+- =npm run conformidade -- --por-pasta reserva-de-passagem/solid-rxjs=:
+  22 de 22, no build de produção e no de desenvolvimento
+  (=NODE_ENV=development=).
+- Defeito de propósito 1, sem o cancelamento da inscrição: a função do
+  =Observable= devolvendo =() => {}= no lugar de =inscricao=. Reprovou
+  só "9 sair durante o envio cancela a requisição": 21 de 22.
+- Defeito de propósito 2: sem o =if (controlador) return;= do
+  =reservar=. Reprovou só "5 reenvio ignorado": 21 de 22. Com os dois
+  de volta, 22 de 22.
+- =npm run capturas -- reserva-de-passagem=: as seis cenas iguais, byte
+  a byte (=cmp=), às de =solid=, e o =--conferir= sem diferença entre
+  versões com as mesmas mudanças.
+
+* Achados comuns às colunas
+
+O estado inicial por =inicial()= e o envio que ignora o reenvio no
+tratador, e não num =exhaustMap=, valem também para outras colunas da
+Reserva: =docs/achados-das-implementacoes.md=, entrada de 05/12/2026.
+
+* Para o autor confirmar
+
+- O envio que ignora o reenvio no tratador, como na origem e no React
+  com RxJS da Reserva, e não num =exhaustMap= do fluxo.
+- O estado inicial numa chamada de =inicial= por montagem, guardada em
+  =semente= e passada à loja e ao /store/ derivado, no lugar da
+  constante =INICIAL= do Login: duas linhas a mais que o Login na saída
+  do =git diff=, com o comentário.
+- O parâmetro =inicial= de =criarLoja=, que encobre a função =inicial=
+  do módulo, para a loja sair igual à do Login.
+- O comentário do =shallow=, copiado do Login, que fala de objetos
+  aninhados que a Reserva não tem.

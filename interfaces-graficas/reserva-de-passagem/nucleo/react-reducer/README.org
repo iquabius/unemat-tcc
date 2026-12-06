@@ -1,0 +1,190 @@
+#+TITLE: Reserva de Passagem, React com useReducer: registro do passo
+
+Registro do passo que criou esta pasta, do React ao React com
+=useReducer= (ADR 0029): a orquestração, de atribuição a mensagem, sem
+mudar o comportamento, pela regra de =interfaces-graficas/AGENTS.md=,
+seção "Receita, fontes e registro de cada mudança". A pasta partiu de
+uma cópia de =../react/=, cujo registro está em
+[[file:../react/README.org][../react/README.org]]. A saída do =git diff=
+do passo está em =../../comparacoes/react..react-reducer.diff=. O
+mesmo passo no Login está em
+=../../../login-com-quarentena/nucleo/react-reducer/README.org=, o
+modelo desta pasta.
+
+* Ambiente
+
+O agente é o Claude Opus 5.5, no Claude Code, na worktree do ramo
+=claude/reserva-segunda-rodada-a266ee=, em 2026-12-05. Node 24.21.0,
+TypeScript 6.0.3, React 19.3.0 e =@types/react= 19.3.0, Vitest 5.0.5,
+Playwright 1.63.0. Sem servidor de linguagem: os erros de tipo vêm do
+=tsc -p .= do =npm run build=, que o =npm run conformidade= roda antes
+dos cenários.
+
+* Receita, escrita antes do passo
+
+** Objetivo
+
+O estado da tela (o tipo de viagem, a data de ida, a data de volta e a
+mensagem da situação, os quatro do contrato) passa dos =useState= a um
+=useReducer=: os tratadores dos campos, o Reservar e a resposta do
+envio despacham uma ação, e um /reducer/ puro devolve o estado novo. A
+coordenação (o envio em andamento no =AbortController= do =useRef=, que
+ignora o reenvio, e o efeito que o cancela ao sair da tela) fica onde
+estava, porque o /reducer/ não pode ter efeitos. Os derivados (os erros
+das datas, a volta habilitada, o Reservar habilitado) continuam no
+corpo do componente. A tela e o comportamento não mudam.
+
+** Cenários que a conferem
+
+Todos os 22 da base (=cenarios/base.ts=), em especial "1 datas começam
+hoje", "5 reenvio ignorado", "6 edição durante o envio não o cancela",
+"6 confirmação só de ida" e "9 voltar começa do zero", que passam pelo
+estado inicial, pelo envio que ignora o reenvio e pela confirmação da
+reserva que saiu.
+
+** Passos, na ordem da receita de react.dev
+
+1. Dar à pasta copiada um nome próprio no =package.json= (a coluna
+   =react-reducer= já está no =TECNOLOGIAS= do
+   =implementacoes-web.mts=, desde o Login).
+2. Trocar cada =set...= por um =despachar= com uma ação que diz o que
+   aconteceu.
+3. Escrever o /reducer/ com um =switch= sobre as ações, que devolve
+   sempre o estado inteiro.
+4. Trocar os quatro =useState= por um =useReducer= e ler as chaves do
+   estado.
+
+* Desvio da receita
+
+- Os passos 2 a 4 entraram numa edição só, a reescrita do
+  =src/main.tsx=, como no Login: com os =set...= trocados e sem o
+  /reducer/, o =tsc= não constrói, e o teste não roda entre eles.
+- A ação leva o campo =tipo=, e não =type=, como no Login. Aqui o nome
+  encontra a chave =tipo= do estado, o tipo de viagem, e a ação que a
+  muda fica ={ tipo: "tipo"; valor: TipoDeViagem }=: a ação tem o nome
+  da chave, como =nome= e =senha= no Login.
+
+* O que li antes de editar
+
+- =src/main.tsx= e =README.org= da origem, =../react/=.
+- O passo no Login: =login-com-quarentena/nucleo/react-reducer/src/main.tsx=,
+  o =README.org= dele e =login-com-quarentena/comparacoes/react..react-reducer.diff=.
+- =dominio.ts=, =cenarios/base.ts= e =openspec/specs/reserva-de-passagem/contrato.md=.
+- react.dev, /Extracting State Logic into a Reducer/ e a referência do
+  =useReducer= (abaixo, em "Fontes da forma").
+- As sobrecargas do =useReducer= em
+  =node_modules/@types/react/index.d.ts:1715= (dois argumentos) e
+  =:1729= (=initialArg= e =init: (i: I) => S=), 19.3.0.
+
+Repetições da mesma edição: nenhuma.
+
+* Decisões e APIs
+
+- Seis ações: =tipo=, =ida=, =volta=, =enviar=, =confirmada= e =falha=,
+  no =type Acao == de =src/main.tsx:25=. As três primeiras copiam o
+  valor do campo para o estado; as outras três são o envio, o que o
+  Login não tem nessa forma.
+- O envio que ignora o reenvio (requisito "Envio da reserva", O1
+  "ignorar") fica no tratador, pelo =useRef=:
+  =if (controlador.current) return;= (=src/main.tsx:80=), antes do
+  =despachar({ tipo: "enviar" });=. O controlador é estado da
+  coordenação, que a tela não mostra (contrato, seção Estado), e não
+  entra no /reducer/: o =AbortController= se cria e se cancela fora
+  dele. É a diferença para o Login, cuja tentativa nova substitui a
+  anterior com =controlador.current?.abort();= antes do despacho; aqui
+  nada se cancela no Reservar, e o
+  =.finally(() => (controlador.current = null));= solta o envio, como
+  na origem.
+- A confirmação é da reserva que saiu, e não da que está na tela
+  (cenário "6 confirmação só de ida", com a ida editada durante o
+  envio): a ação leva a reserva,
+  =despachar({ tipo: "confirmada", reserva })= (=src/main.tsx:87=), e o
+  /reducer/ calcula a mensagem,
+  =case "confirmada":= com =confirmacaoDaReserva(acao.reserva)=
+  (=src/main.tsx:54=). A rota recusada, ler a reserva do estado no
+  /reducer/ (=confirmacaoDaReserva(estado)=), é o defeito de propósito
+  abaixo. A outra rota, a ação levar a mensagem pronta, poria a regra
+  no tratador; a ação diz o que aconteceu, como pede react.dev.
+- A falha que vem do cancelamento continua sem despacho:
+  =if (!foiCancelado(erro)) despachar({ tipo: "falha" });=
+  (=src/main.tsx:89=).
+- As duas datas começam no dia em que a tela se abre. Na origem, o
+  =useState(hoje)= recebe a função, que o React chama só na montagem;
+  aqui, =useReducer(reducer, null, inicial)= (=src/main.tsx:62=), com
+  =function inicial(): Estado= (=src/main.tsx:35=), que chama =hoje()=
+  para cada data. Uma constante =INICIAL= no módulo, como no Login,
+  calcularia a data uma vez, ao carregar o módulo, e a tela reaberta
+  depois da meia-noite começaria no dia anterior. O argumento =null=
+  não se usa: a =inicial= não tem parâmetro, e a sobrecarga de
+  =index.d.ts:1729= a aceita como =(i: null) => Estado=.
+- A volta condicional não mexe no /reducer/: o campo habilitado
+  (=const idaEVolta = tipo === TIPOS_DE_VIAGEM.idaEVolta;=) e o erro
+  dela (=erroDaVolta(idaEVolta, ida, volta)=) continuam derivados no
+  corpo, e a ação =tipo= só troca o tipo, sem apagar a volta, como o
+  =setTipo= da origem.
+- O =despachar= é estável, e o único efeito, o da limpeza, não depende
+  de nada do estado.
+
+* Fontes da forma
+
+- react.dev, /Extracting State Logic into a Reducer/: valem a leitura e
+  o que ela valida pela remissão a
+  =login-com-quarentena/nucleo/react-reducer/README.org=, seção
+  "Fontes da forma" (os três passos, a ação que descreve o que
+  aconteceu, o =switch=, o /reducer/ puro).
+- react.dev, referência do =useReducer=, seção /Avoiding recreating the
+  initial state/, https://react.dev/reference/react/useReducer, lida
+  em 2026-12-05; conteúdo CC-BY-4.0, pelo =README.md= de
+  =reactjs/react.dev= (a remissão em
+  =login-com-quarentena/nucleo/react/README.org=). Valida a
+  forma =useReducer(reducer, initialArg, init?)=, em que o estado
+  inicial é =init(initialArg)= e a função só roda na montagem, "It
+  does not run when component re-renders".
+
+* Edições, na ordem
+
+1. Cópia de =../react/=, sem o =README.org= nem o =dist/=, e =name=
+   =reserva-de-passagem-react-reducer= no =package.json=, com a
+   descrição. Dominó da cópia: o nome do /workspace/ é único, que o npm
+   acusaria (=EDUPLICATEWORKSPACE=); o =npm install= acrescentou a
+   pasta ao =package-lock.json=.
+2. A reescrita do =src/main.tsx= (os passos 2 a 4). Mudança. O
+   =onChange= do tipo e o da volta passam de 80 colunas numa linha e
+   ficam em várias, na forma do Prettier. O =tsc= ficou limpo e os 22
+   cenários passaram na primeira execução.
+3. =comparacoes/arestas.txt=, novo, com a aresta =react..react-reducer=,
+   e a saída do =git diff= gravada por =npm run comparacoes=.
+
+O =src/main.tsx= passou de 108 a 157 linhas.
+
+* O que o teste pegou
+
+- =npm run conformidade -- --por-pasta reserva-de-passagem/react-reducer=:
+  22 de 22.
+- Defeito de propósito 1: o caso ="volta"= do /reducer/ com
+  =return { ...estado, ida: acao.valor };=. Reprovaram 8, entre eles "4
+  volta mal formatada", "5 enviando", "5 reenvio ignorado" e "9 sair
+  durante o envio cancela a requisição": 14 de 22.
+- Defeito de propósito 2: a confirmação lida do estado,
+  =confirmacaoDaReserva(estado)=, no lugar de
+  =confirmacaoDaReserva(acao.reserva)=. Reprovou só "6 confirmação só
+  de ida", em que a ida muda durante o envio: 21 de 22. Com os dois de
+  volta, 22 de 22.
+- =npm run capturas -- reserva-de-passagem=: as seis cenas iguais,
+  byte a byte (=cmp=), às de =react=, e o =--conferir= sem diferença
+  entre versões com as mesmas mudanças.
+
+* Achado comum às colunas
+
+O estado inicial por =inicial()= vale também para as outras colunas da
+Reserva: =docs/achados-das-implementacoes.md=, entrada de 05/12/2026.
+
+* Para o autor confirmar
+
+- A ação ={ tipo: "tipo"; ... }=, que repete a palavra: o campo da
+  ação segue o Login, e o nome da ação segue a chave do estado.
+- O estado inicial pela função =inicial= no terceiro argumento do
+  =useReducer=, e não por uma constante, como no Login, onde o estado
+  inicial não depende do dia.
+- A confirmação calculada no /reducer/ a partir da reserva que a ação
+  leva.

@@ -1,0 +1,188 @@
+#+TITLE: Reserva de Passagem, React com RxJS: registro do passo
+
+Registro do passo que criou esta pasta, do React com =useReducer= ao
+React com RxJS (ADR 0029): a orquestração, de mensagem a acumulação,
+com o mesmo /reducer/ no =scan= de um fluxo de ações e os derivados no
+corpo do componente, sem mudar o comportamento, pela regra de
+=interfaces-graficas/AGENTS.md=, seção "Receita, fontes e registro de
+cada mudança". A pasta partiu de uma cópia de =../react-reducer/=, cujo
+registro está em
+[[file:../react-reducer/README.org][../react-reducer/README.org]]. A
+saída do =git diff= do passo está em
+=../../comparacoes/react-reducer..react-rxjs.diff=. O mesmo passo no
+Login está em
+=../../../login-com-quarentena/nucleo/react-rxjs/README.org=, o modelo
+desta pasta.
+
+* Ambiente
+
+O do registro da origem (Claude Opus 5.5, no Claude Code, na worktree
+do ramo =claude/reserva-segunda-rodada-a266ee=, em 2026-12-05), com o
+RxJS 7.8.2.
+
+* Receita, escrita antes do passo
+
+** Objetivo
+
+O estado deixa o =useReducer= e passa a um fluxo: as ações entram num
+=Subject=, o =scan= as acumula pelo mesmo /reducer/, e um
+=BehaviorSubject= guarda o último estado, que a tela lê pelo
+=useSyncExternalStore=. O /reducer/, as ações, o envio, o efeito da
+limpeza e o JSX não mudam, e os derivados (os erros das datas, a volta
+habilitada, o Reservar habilitado) continuam no corpo do componente
+(duas formas de controle, verbete do =GLOSSARY.md=). A ponte é a loja
+preguiçosa do Login, a do protótipo da tcc-uhhg, escolhida pelo autor
+em 2026-12-03: o =scan= só corre enquanto a tela está inscrita, e a
+desinscrição do React ao sair da tela o desliga, sem efeito a mais. A
+inscrição entra na contagem do domínio por =registrarInscricao=, que o
+teste confere ao sair da tela (=contarInscricoes()=, do commit
+"Confere na limpeza da Reserva as inscrições abertas", anterior a
+este).
+
+** Cenários que a conferem
+
+Todos os 22 da base, em especial "9 sair durante o envio cancela a
+requisição", que confere zero inscrições depois de sair da tela, "1
+datas começam hoje" e "9 voltar começa do zero", que passam pelo estado
+inicial da loja, e "5 reenvio ignorado" e "6 confirmação só de ida",
+que passam pelo envio que ignora o reenvio.
+
+** Passos
+
+1. Dar à pasta copiada um nome próprio e a dependência =rxjs= no
+   =package.json= (a coluna =react-rxjs= já está no =TECNOLOGIAS= do
+   =implementacoes-web.mts=, desde o Login).
+2. Escrever a loja (=criarLoja=): o =Subject= das ações, o
+   =BehaviorSubject= do estado, o =scan= com o /reducer/ e as três
+   funções que o =useSyncExternalStore= e os tratadores pedem.
+3. Trocar o =useReducer= pela loja, num =useState= que a cria uma vez
+   com o estado da função =inicial=, e pelo =useSyncExternalStore=.
+4. Registrar a inscrição na contagem do domínio.
+
+* Desvio da receita
+
+- Nenhum. Os passos 2 a 4 se mediram juntos, como no Login: sem a
+  loja, o =tsc= não constrói a troca do passo 3.
+
+* O que li antes de editar
+
+- =src/main.tsx= da origem e o registro dela,
+  =../react-reducer/README.org=.
+- O passo no Login: =login-com-quarentena/nucleo/react-rxjs/src/main.tsx=,
+  o =README.org= dele e
+  =login-com-quarentena/comparacoes/react-reducer..react-rxjs.diff=.
+- =dominio.ts=, =cenarios/base.ts=,
+  =openspec/specs/reserva-de-passagem/spec.md= e =contrato.md=.
+- Os tipos do pacote =rxjs= 7.8.2 que o Login cita (=defer=, =scan=,
+  =BehaviorSubject=, =Subscription=) e, para a alternativa recusada
+  abaixo, o do =exhaustMap=
+  (=rxjs/dist/types/internal/operators/exhaustMap.d.ts:2=).
+
+Repetições da mesma edição: nenhuma.
+
+* Decisões e APIs
+
+- A loja é a do Login, linha a linha: =function criarLoja(inicial:
+  Estado)= (=src/main.tsx:73=), com
+  =const acumulado$ = defer(() =>=, com
+  =acoes$.pipe(scan(reducer, estado$.getValue())),=, e
+  =inscricao.add(registrarInscricao());=. As APIs, as linhas dos tipos
+  do =rxjs= 7.8.2 e o porquê do =defer= valem pela remissão a
+  =login-com-quarentena/nucleo/react-rxjs/README.org=, seção "Decisões
+  e APIs". O parâmetro =inicial= de =criarLoja= encobre, dentro dela, a
+  função =inicial= do módulo; ficou assim para a loja sair igual à do
+  Login, e a função só se chama fora dela.
+- O estado inicial: =const [loja] = useState(() =>
+  criarLoja(inicial()));= (=src/main.tsx:94=). O inicializador do
+  =useState= só roda na montagem, e as duas datas continuam começando
+  no dia em que a tela se abre, como o =useReducer(reducer, null,
+  inicial)= da origem; uma loja criada fora do componente guardaria a
+  data do carregamento do módulo e o estado da montagem anterior ("9
+  voltar começa do zero").
+- O envio que ignora o reenvio (requisito "Envio da reserva", O1
+  "ignorar", a política /exhaust/) fica no tratador, como na origem:
+  =if (controlador.current) return;= (=src/main.tsx:114=), antes do
+  =despachar({ tipo: "enviar" });=, com o =AbortController= no
+  =useRef= e o =.finally(() => (controlador.current = null));= que
+  solta o envio. O Login fez o mesmo com a substituição: a tentativa
+  nova continua no tratador, com =controlador.current?.abort();= antes
+  do despacho, e não num =switchMap=. O passo muda só onde o estado se
+  acumula; a coordenação do envio, que o /reducer/ não pode ter, fica
+  onde estava.
+- A alternativa recusada: o envio como fluxo, com um =Subject= das
+  reservas e um =exhaustMap=, o operador do RxJS que ignora os valores
+  de fora enquanto o de dentro não termina, na forma
+  =envios$.pipe(exhaustMap((reserva) => ...))=, em que o fluxo de
+  dentro envolve o =enviarReserva= e o cancela na desinscrição. Seria a
+  forma do RxJS para O1 "ignorar", mas mudaria também a orquestração
+  do envio (o =useRef=, a guarda e a limpeza do =useEffect= passariam ao
+  fluxo), uma segunda mudança na orquestração, no mesmo passo, e o par
+  com o Login, que
+  deixou a substituição no tratador, se perderia. Fica para o autor
+  confirmar (abaixo).
+- As duas datas e a volta condicional não mexem na loja: o /reducer/ é
+  o da origem, e =idaEVolta=, =erroIda=, =erroNaVolta= e =temErro=
+  continuam no corpo do componente.
+- A ação despachada sem inscrição se perde. Aqui, a resposta do envio
+  que chega depois de sair da tela: o =useEffect= da limpeza já o
+  cancelou, e o =foiCancelado(erro)= não despacha nada.
+- Recusados, como no Login: a ponte ansiosa do protótipo, com um efeito
+  que desliga a loja (escolha do autor), e o =@react-rxjs/core=, que
+  esconde a ponte no =bind= (ADR 0029).
+
+* Fontes da forma
+
+- react.dev, /useSyncExternalStore/, e os tipos do =rxjs= 7.8.2: valem
+  a leitura e o que ela valida pela remissão a
+  =login-com-quarentena/nucleo/react-rxjs/README.org=, seção "Fontes da
+  forma" (a assinatura =useSyncExternalStore(subscribe, getSnapshot)=,
+  o =subscribe= que devolve a limpeza e o =getSnapshot= que devolve o
+  mesmo valor enquanto a loja não muda).
+- As páginas de rxjs.dev, inclusive a do =exhaustMap=, não se leram: o
+  Login registrou em 2026-12-03 que o site monta a página por
+  JavaScript, e a alternativa recusada se descreve pelos tipos do
+  pacote (acima).
+
+* Edições, na ordem
+
+1. Cópia de =../react-reducer/=, sem o =README.org= nem o =dist/=,
+   =name= =reserva-de-passagem-react-rxjs=, a descrição e a dependência
+   =rxjs= no =package.json=. Dominó da cópia (o nome do /workspace/
+   único); o =npm install= acrescentou a pasta ao =package-lock.json=.
+2. O =import= do RxJS e dos ganchos, o de =registrarInscricao=, a loja
+   e a troca do =useReducer=, em três trocas seguidas no
+   =src/main.tsx=. Mudança. O =import= do =react= passou de 80 colunas
+   e ficou em várias linhas, na forma do Prettier. O =tsc= ficou limpo e
+   os 22 cenários passaram na primeira execução: a contagem das
+   inscrições já estava no domínio.
+3. =comparacoes/arestas.txt= com a aresta =react-reducer..react-rxjs=,
+   e a saída do =git diff= gravada por =npm run comparacoes=.
+
+O =src/main.tsx= passou de 157 a 191 linhas.
+
+* O que o teste pegou
+
+- =npm run conformidade -- --por-pasta reserva-de-passagem/react-rxjs=:
+  22 de 22.
+- Defeito de propósito 1: o =inscrever= que devolve =() => {}= no
+  lugar de =() => inscricao.unsubscribe()=, a inscrição esquecida.
+  Reprovou "9 sair durante o envio cancela a requisição": 21 de 22.
+- Defeito de propósito 2: sem o =if (controlador.current) return;= do
+  =reservar=. Reprovou "5 reenvio ignorado": 21 de 22. Com os dois de
+  volta, 22 de 22.
+- =npm run capturas -- reserva-de-passagem=: as seis cenas iguais,
+  byte a byte (=cmp=), às de =react=, e o =--conferir= sem diferença
+  entre versões com as mesmas mudanças.
+
+* Achados comuns às colunas
+
+O estado inicial por =inicial()= e o envio que ignora o reenvio no
+tratador, e não num =exhaustMap=, valem também para outras colunas da
+Reserva: =docs/achados-das-implementacoes.md=, entrada de 05/12/2026.
+
+* Para o autor confirmar
+
+- O envio que ignora o reenvio no tratador, como na origem e como a
+  substituição do Login, e não num =exhaustMap= do fluxo.
+- O parâmetro =inicial= de =criarLoja=, que encobre a função =inicial=
+  do módulo, para a loja sair igual à do Login.
