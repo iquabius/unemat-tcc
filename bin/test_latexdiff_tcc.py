@@ -1654,6 +1654,62 @@ class GlossarioMudado(Latexdiff):
         self.assertIn("\\DIFglssaiu{entorno}", texto)
 
 
+BIBLATEX = ("\\usepackage[backend=biber,backref]{biblatex}\n"
+            "\\addbibresource{refs.bib}\n"
+            "\\makeatletter\\newcommand\\dif@abre{\\typeout{DIF-ABRE}}"
+            "\\newcommand\\dif@fecha{\\typeout{DIF-FECHA}}\\makeatother\n")
+REFS = "".join(f"@book{{{chave}, author={{{autor}}}, title={{{titulo}}}, "
+               f"publisher={{Editora}}, year={{{ano}}}}}\n"
+               for chave, autor, titulo, ano in (
+                   ("ammerlaan2015", "Ammerlaan, Erik", "Old Habits Die Hard", 2015),
+                   ("fica2020", "Fica, Ana", "Livro que fica", 2020),
+                   ("nova2024", "Nova, Beto", "Livro novo", 2024)))
+
+
+@unittest.skipUnless(TEX, "sem latexdiff ou pdflatex")
+class BibliografiaComFonteQueSaiEOutraQueEntra(Latexdiff):
+    """As duas citações de Ammerlaan saem do texto, e a de Nova entra: a
+    referência de Ammerlaan continua na lista, pela citação apagada, e
+    ganha a marca do que saiu, e a de Nova, a do que entrou; a de Fica,
+    citada nos dois lados, fica sem marca. Cada marca chama o \\dif@abre
+    e o \\dif@fecha, para a página da referência contar entre as páginas
+    com marca."""
+    CASO = (documento("""\
+        \\textcite[p. 506]{ammerlaan2015} sugerem o hábito, como em
+        \\textcite{fica2020}, com a classe grande \\cite[p. 505]{ammerlaan2015}.
+
+        \\printbibliography
+        """, BIBLATEX), documento("""\
+        Como em \\textcite{fica2020} e \\textcite{nova2024}.
+
+        \\printbibliography
+        """, BIBLATEX))
+
+    def compila_com_biber(self, motor):
+        (self.dir / "refs.bib").write_text(REFS, encoding="utf-8")
+        self.compila(motor=motor)
+        biber = subprocess.run(HOST + ["sh", "-c", 'cd "$1" && exec biber latexdiff',
+                                       "sh", str(self.dir)],
+                               capture_output=True, text=True)
+        self.assertEqual(biber.returncode, 0, biber.stdout[-2000:])
+        return self.compila(motor=motor)
+
+    def test_marca_a_que_saiu_e_a_que_entrou(self):
+        texto = sem_comentarios(self.tex)
+        self.assertIn("\\csdef{DIFbib@saiu@ammerlaan2015}{}", texto)
+        self.assertIn("\\csdef{DIFbib@entrou@nova2024}{}", texto)
+        self.assertNotIn("fica2020}{}", texto)
+
+    def test_compila_no_lualatex_e_marca_a_pagina(self):
+        log = self.compila_com_biber("lualatex")
+        self.assertEqual((log.count("DIF-ABRE"), log.count("DIF-FECHA")), (2, 2))
+        self.assertIn("lua-ul.sty", log)
+
+    def test_compila_no_pdflatex_e_marca_a_pagina(self):
+        log = self.compila_com_biber("pdflatex")
+        self.assertEqual((log.count("DIF-ABRE"), log.count("DIF-FECHA")), (2, 2))
+
+
 def termo(rotulo, descricao):
     return (f"\\newglossaryentry{{{rotulo}}}{{name={{{rotulo}}}, "
             f"sort={{{rotulo}}},\n  text={{{rotulo}}}, "
