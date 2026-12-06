@@ -109,9 +109,8 @@ não mesclado é provisório, e a história dele se condensa antes do merge
    teste vai num commit novo, que fica logo antes do commit consertado,
    e o código vai em `--fixup` deste; a prova está no cartucho, seção
    "A prova do vermelho". Revise de novo até o veredito **Pronto para o
-   merge**. O achado não bloqueante
-   vai ao autor, que decide o destino dele (passo 6 da
-   `revisao-rigorosa`).
+   merge**. O achado não bloqueante vai ao autor, que decide o destino
+   dele (passo 6 da `revisao-rigorosa`).
 5. **Condense o ramo e marque a ponta** (passo 7 da `revisao-rigorosa`):
    cada conserto entra no commit que ele corrige, e a série fica com uma
    mudança lógica por commit, com as mensagens escritas a partir da
@@ -131,15 +130,17 @@ não mesclado é provisório, e a história dele se condensa antes do merge
    comum: o commit novo do teste do passo 4 fica onde foi criado, e a
    condensação o move à mão, na lista do rebase, para logo antes do
    commit consertado. A série refeita à mão (juntar, dividir, mover,
-   reescrever mensagens) passa pelo mesmo `git diff` vazio. Com a árvore igual à revisada, só os
-   eixos História e Fatos da `revisao-rigorosa` rodam de novo, sobre a
-   série nova (no ramo só de instrução, só o Fatos), porque a condensação
-   reescreve as mensagens a partir da árvore, e a reescrita feita dentro
-   do rebase não passa pelo hook que as confere no `git commit`, e o
-   rebase muda os shas dos commits que elas citam; com outra árvore, a revisão do ramo inteiro. Então `git revisao pronto` na ponta
-   nova, na worktree e sem código mudado fora do commit, nem especificação
-   quando o ramo a confere (os `.md` de `interfaces-graficas/openspec/`,
-   que o `.config/revisao` não conta como código). Ele roda antes o
+   reescrever mensagens) passa pelo mesmo `git diff` vazio. Com a
+   árvore igual à revisada, só os eixos História e Fatos da
+   `revisao-rigorosa` rodam de novo, sobre a série nova (no ramo só de
+   instrução, só o Fatos), porque a condensação reescreve as mensagens a
+   partir da árvore, e a reescrita feita dentro do rebase não passa pelo
+   hook que as confere no `git commit`, e o rebase muda os shas dos
+   commits que elas citam; com outra árvore, a revisão do ramo inteiro.
+   Então `git revisao pronto` na ponta nova, na worktree e sem código
+   mudado fora do commit, nem especificação quando o ramo a confere
+   (os `.md` de `interfaces-graficas/openspec/`, que o
+   `.config/revisao` não conta como código). Ele roda antes o
    `bin/testes-da-revisao.py` (a linha `teste:` do `.config/revisao`),
    que confere as mensagens da série (`bin/conferir-commit.py --serie`:
    as regras mecânicas e os shas, caminhos, tarefas e ADRs citados) e
