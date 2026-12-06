@@ -246,7 +246,7 @@
 - Observação: Lee et al. sustentam “nas primeiras versões”, e Czaplicki e
   Chong, “linguagem de PFR”.
 - Conferido: 2026-11-27.
-* [[file:../modelos.org::No Web Component, com ou sem o Effect][modelos: No Web Component, com ou sem o Effect]], p. 289:6 (o ambiente leva a alteração ao React)
+* [[file:../modelos.org::No Web Component, a][modelos: No Web Component, a]], p. 289:6 (o ambiente leva a alteração ao React)
 - Frase: “e o ambiente leva até eles a alteração do estado (Google, 2026d;
   Lee; Ahn; Yi, 2025, p. 289:6; SolidJS, 2026a).”
 - Trecho: “If the state whose setter function is called is actually
@@ -256,7 +256,7 @@
   com a página dos sinais derivados. Checagem adversarial da v0.13,
   passada 2.
 - Conferido: 2026-11-28.
-* [[file:../modelos.org::No Web Component, com ou sem o Effect][modelos: No Web Component, com ou sem o Effect]], p. 289:6 e 289:38 (o React reexecuta o componente inteiro)
+* [[file:../modelos.org::No Web Component, a][modelos: No Web Component, a]], p. 289:6 e 289:38 (o React reexecuta o componente inteiro)
 - Frase: “no React, o componente inteiro (Lee; Ahn; Yi, 2025, p. 289:6 e
   289:38)”
 - Trecho: “If the state whose setter function is called is actually

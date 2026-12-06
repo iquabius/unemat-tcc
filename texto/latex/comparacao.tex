@@ -121,13 +121,14 @@ próximo tique do relógio, o tempo exibido não corresponde ao valor guardado
 \caption{\label{fig:grade-do-nucleo}O núcleo na grade dos modos de orquestração (do evento ao estado) e de propagação (do estado à tela), com uma seta por passo. A linha tracejada separa, em cada eixo, os modos imperativos dos declarativos.}
 \centering
 \begin{tikzpicture}[grade]
-  % As tecnologias, uma linha da matriz por fileira de caixas: sequencial;
-  % atribuição em duas (o Web Component e o Lit; o React e o Solid);
+  % As tecnologias, uma linha da matriz por fileira de caixas: sequencial,
+  % sem tecnologia desde a saída do Web Component com Effect (a caixa
+  % invisível guarda a altura da fileira e as bordas); atribuição em duas (o Web Component e o Lit; o React e o Solid);
   % mensagem; acumulação em duas (o Solid com RxJS; o React com RxJS
   % e os derivados). As colunas: manual, por re-renderização, granular,
   % por combinadores.
   \matrix[celulas] (g) {
-    |[nucleo, largo] (eff)| \nagradecom{Web Component}{com \textbf{Effect}} & & & \\
+    |[nucleo, largo, draw=none, fill=none, path picture={}] (eff)| \phantom{\nagradecom{Web Component}{com \textbf{Effect}}} & & & \\
     |[nucleo, largo] (wc)| \nagrade{Web Component} &
       |[nucleo] (lit)| \nagrade{Lit} & & \\
     & |[nucleo] (react)| \nagrade{React} &
@@ -202,8 +203,7 @@ próximo tique do relógio, o tempo exibido não corresponde ao valor guardado
   \draw[primeiras] (wc) -- (lit);
   \draw[primeiras] (lit) -- (react);
   \draw[primeiras] (react) -- (solid);
-  % 2.ª rodada: os seis passos e as duas leituras sem código novo.
-  \draw[terceira] (wc) -- (eff);
+  % 2.ª rodada: os cinco passos e as duas leituras sem código novo.
   \draw[terceira] (react) -- (usered);
   \draw[terceira] (usered) -- (reactrx);
   \draw[terceira] (solid) -- (solidmsg);
@@ -352,7 +352,6 @@ não tem nenhum.
 
 Na segunda \gls{rodada}, no Login e no Placar ao Vivo, o \gls{nucleo} anda
 também na \gls{orquestracao}, sem trocar de \gls{tecnologia}.
-O Effect leva o Web Component à \gls{orquestracao} sequencial.
 O \texttt{useReducer} leva o React à \gls{orquestracao} por mensagem: cada evento
 vira uma ação, e uma função pura, o \emph{reducer}, recebe o estado e a ação e
 devolve o estado seguinte \cite{meta2026d}.
@@ -397,12 +396,12 @@ Cada \gls{rodada} acrescenta um contraste: a primeira, o da
 \gls{propagacao} dos derivados (Figura \ref{fig:interfaces-por-rodada}).
 
 \begin{figure}[htbp]
-\caption{\label{fig:interfaces-por-rodada}As cinco interfaces rodada a rodada: a primeira constrói as 20 implementações nas quatro tecnologias do núcleo; a segunda refatora o código da primeira no Login com Quarentena e no Placar ao Vivo, nos seis passos da Figura \ref{fig:grade-do-nucleo}, com duas leituras sem código novo e a mudança comparada. As caixas tracejadas dão a ordem do que sai se o prazo apertar.}
+\caption{\label{fig:interfaces-por-rodada}As cinco interfaces rodada a rodada: a primeira constrói as 20 implementações nas quatro tecnologias do núcleo; a segunda refatora o código da primeira no Login com Quarentena e no Placar ao Vivo, nos cinco passos da Figura \ref{fig:grade-do-nucleo}, com duas leituras sem código novo e a mudança comparada. A caixa tracejada marca o que sai se o prazo apertar.}
 \centering
 % A figura das rodadas com o núcleo de quatro tecnologias: as interfaces
-% na ordem de 3.1.1, as caixas do alto iguais às da grade, os seis passos,
+% na ordem de 3.1.1, as caixas do alto iguais às da grade, os cinco passos,
 % as duas leituras e a mudança comparada da 2.ª rodada num bloco só, e a
-% ordem do corte do ADR 0029 em caixas tracejadas onde cada item sai.
+% o que resta da ordem do corte do ADR 0029 numa caixa tracejada onde sai.
 \newcommand{\corte}[1]{\tikz[baseline=(c.base)]\node[corte] (c) {#1};}%
 \begin{tikzpicture}[grade,
     tabela/.style={matrix of nodes, nodes in empty cells, row sep=0pt,
@@ -429,14 +428,14 @@ Cada \gls{rodada} acrescenta um contraste: a primeira, o da
       font=\footnotesize},
   ]
   \matrix[tabela] (m) {
-    & implementa & & seis passos, duas leituras e a mudança comparada por interface \\
+    & implementa & & cinco passos, duas leituras e a mudança comparada por interface \\
     Contador & & & \\
     Login com Quarentena & & & \\
     Placar ao Vivo & & & \\
     Reserva de Passagem & & & \\
     Planilha & & & \\
-    ao todo & 20\par implementações\par sai o Solid\,\corte{2.º} & &
-      12 refatorações\par 18 versões da mudança comparada \\
+    ao todo & 20\par implementações\par \corte{sai o Solid} & &
+      10 refatorações\par 14 versões da mudança comparada \\
   };
   % Os títulos das rodadas sobre as colunas de cada uma.
   \path (m-1-2.north west) -- (m-1-2.north east)
@@ -467,7 +466,7 @@ Cada \gls{rodada} acrescenta um contraste: a primeira, o da
   % As marcas.
   \foreach \r in {2,...,6} \node[marca] at (m-\r-2) {};
   \foreach \r in {3,4} \node[marca] at (m-\r-3) {};
-  % Os seis passos, as duas leituras e a mudança comparada, num bloco só,
+  % Os cinco passos, as duas leituras e a mudança comparada, num bloco só,
   % porque valem iguais nas duas interfaces.
   \path ([yshift=-0.08cm]m-3-4.west |- m-3-2.north) coordinate (pa)
         ([yshift=0.08cm]m-4-4.east |- m-4-2.south) coordinate (pb);
@@ -477,7 +476,6 @@ Cada \gls{rodada} acrescenta um contraste: a primeira, o da
       font=\scriptsize, execute at begin node={\hyphenpenalty=10000 }]
       (lista) at (pm) {%
     \textit{orquestração}\par
-    Web Component → com Effect\,\corte{1.º}\par
     React → com \texttt{useReducer} → com RxJS\par
     Solid → com mensagem → com RxJS\par\smallskip
     \textit{propagação}\par
@@ -493,7 +491,7 @@ Cada \gls{rodada} acrescenta um contraste: a primeira, o da
       nodes={anchor=base west, font=\scriptsize}] (leg)
       at ([yshift=-0.35cm]m-7-1.south west) {
     |[marca, yshift=0.5ex]| {} & a interface entra na rodada &[0.45cm]
-    |[corte]| {1.º} & ordem em que sai se o prazo apertar &[0.45cm]
+    |[corte]| {sai} & se o prazo apertar &[0.45cm]
     |[amostra]| {} & passo da 1.ª rodada \\
   };
   \draw[primeiras] (leg-1-5.west) -- (leg-1-5.east);
@@ -514,12 +512,10 @@ A segunda \gls{rodada} muda só a forma: refatora o código da primeira
 \gls{combinacao} pesa.
 O comportamento não muda, e o teste de conformidade e as cenas da primeira
 \gls{rodada} servem de rede.
-São seis passos por interface, cada um num modo de um eixo, 12 refatorações ao
-todo:
+São cinco passos por interface, cada um num modo de um eixo, 10 refatorações
+ao todo:
 
 \begin{itemize}
-\item do Web Component ao Web Component com Effect, a \gls{orquestracao}, de
-atribuição a sequencial;
 \item do React ao React com \texttt{useReducer}, a \gls{orquestracao}, de atribuição a
 mensagem;
 \item do React com \texttt{useReducer} ao React com RxJS, a \gls{orquestracao}, de
@@ -538,7 +534,7 @@ o React com RxJS contra o Solid com RxJS.
 Com o React contra o Solid, que vem da primeira \gls{rodada}, elas fecham o
 quadrado do React e do Solid nas três \glspl{orquestracao}, em que se lê se
 a diferença num eixo depende do modo no outro.
-Por interface, são oito leituras, os seis passos e as duas sem código novo.
+Por interface, são sete leituras, os cinco passos e as duas sem código novo.
 No React com RxJS, os derivados ficam no corpo do componente, uma forma de
 controle, para que o passo seguinte mude só os derivados.
 
@@ -549,22 +545,21 @@ versão do painel de \textcite[p. 539]{berry2020}, e o filtro dos jogos de um
 time no Placar ao Vivo, pedido ao servidor 300 ms depois da última tecla, com
 o pedido anterior cancelado, para o usuário achar os jogos do time sem a lista
 mudar a cada letra digitada.
-Ela se faz sobre o código da primeira \gls{rodada} no Web Component, no
-React e no Solid, e se refaz em cada coluna nova, na notação dela: 18 versões
-ao todo.
+Ela se faz sobre o código da primeira \gls{rodada} no React e no Solid, e se
+refaz em cada coluna nova, na notação dela: 14 versões ao todo.
 Latências, tentativas, prazos e intervalos ficam fixos no domínio, iguais em
 todas as \glspl{tecnologia}.
 
-Se o prazo apertar, sai nesta ordem, fixada antes da análise: primeiro, o Web
-Component com Effect, e a fileira sequencial fica sem código; depois, o Solid
-na primeira \gls{rodada}, com a mudança comparada feita sobre o código dele,
-e o Solid fica só na segunda, como refatoração do React.
-O que sai primeiro se faz por último.
+Se o prazo apertar, sai o Solid na primeira \gls{rodada}, com a mudança
+comparada feita sobre o código dele, e o Solid fica só na segunda, como
+refatoração do React.
+O corte se fixou antes da análise, e o Solid da primeira \gls{rodada} se faz
+por último.
 
 Não saem o Web Component, o Lit e o React na primeira \gls{rodada}, a
-mudança comparada feita sobre o código da primeira no Web Component e no
-React, o Login e o Placar ao Vivo na segunda, nem o Solid com mensagem e a
-leitura dele contra o React com \texttt{useReducer}.
+mudança comparada feita sobre o código da primeira no React, o Login e o
+Placar ao Vivo na segunda, nem o Solid com mensagem e a leitura dele contra o
+React com \texttt{useReducer}.
 \subsection{Os controles e o teste de conformidade}
 \label{sec:conformidade}
 Seis coisas poderiam diferenciar as implementações sem ser o
@@ -580,9 +575,9 @@ As de uma interface seguem a mesma especificação, com os mesmos textos, regras
 e dados, e a mudança comparada entra na especificação antes do código.
 Cada implementação usa só o que a \gls{tecnologia} traz, sem bibliotecas
 além das que fazem parte dela.
-Nos passos da segunda \gls{rodada} com o RxJS ou o Effect, a biblioteca em
-que se escreve o eixo que o passo muda faz parte da \gls{tecnologia} sem
-trocá-la: o React com RxJS continua sendo o React.
+Nos passos da segunda \gls{rodada} com o RxJS, a biblioteca em que se
+escreve o eixo que o passo muda faz parte da \gls{tecnologia} sem trocá-la:
+o React com RxJS continua sendo o React.
 As regras que não dependem da tela, como o formato das datas, as mensagens, os
 servidores simulados e a análise das fórmulas da Planilha, ficam num \emph{domínio}
 comum às implementações de cada interface~--- o Contador não tem nenhuma.
@@ -714,7 +709,7 @@ aparece, a parte da \gls{notacao} em que está o \gls{sinal-escrito} e o
 passo que a trouxe.
 
 No Login e no Placar ao Vivo, a mesma seção traz a segunda \gls{rodada}, com
-os seis passos e as duas leituras sem código novo.
+os cinco passos e as duas leituras sem código novo.
 Na mudança comparada, entram a saída do \texttt{git diff} da mudança sobre o código
 da primeira \gls{rodada} e a de cada coluna nova da segunda.
 Cada passo entra com as duas listagens lado a lado, a da coluna de que ele
