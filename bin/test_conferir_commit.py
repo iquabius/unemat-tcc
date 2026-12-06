@@ -1362,6 +1362,16 @@ class Skill(Base):
         self.assertIn("mensagem-de-commit", r)
         self.assertIn("História", r)
 
+    def test_lembrete_diz_as_duas_excecoes_ao_conserto_no_commit(self):
+        self.transcript([skill("revisao-rigorosa")])
+        r = " ".join(self.conferir(f"git commit -F - <<'EOF'\n{BOA}EOF\n").split())
+        faltam = [e for e in ("vermelho de propósito",
+                              "commit consertado pelo par novo do conserto "
+                              "sob o TDD",
+                              "no fim do ramo")
+                  if e not in r]
+        self.assertEqual(faltam, [])
+
     def test_comando_de_barra_conta(self):
         self.transcript([{"type": "user", "message": {
             "content": "<command-name>/mensagem-de-commit</command-name>"}}])

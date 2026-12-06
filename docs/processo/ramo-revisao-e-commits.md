@@ -100,20 +100,28 @@ não mesclado é provisório, e a história dele se condensa antes do merge
    17/10/2026, revista em 26/10/2026).
 4. **Cada achado bloqueante vira um conserto** no ramo: `git commit
    --fixup=<commit que ele corrige>`, ou commit novo quando ele não
-   corrige um commit só. Na mudança sob o TDD, o achado que pede um
-   teste novo mantém o par do teste vermelho e do código verde (a regra
-   do par: `docs/processo/laco-de-operacao.md`, seção "A força"): o
-   teste vai em `--fixup` do commit do teste e o código em `--fixup` do
-   commit do código. O conserto que muda o comportamento de um script
-   com teste próprio num commit sem par ganha o par na condensação: o
-   teste vai num commit novo, que fica logo antes do commit consertado,
-   e o código vai em `--fixup` deste; a prova está no cartucho, seção
-   "A prova do vermelho". Revise de novo até o veredito **Pronto para o
-   merge**. O achado não bloqueante
-   vai ao autor, que decide o destino dele (passo 6 da
+   corrige um commit só. Na mudança sob o TDD, o conserto que pede um
+   teste novo vira um par novo no fim do ramo, pela regra do par
+   (`docs/processo/laco-de-operacao.md`, seção "A força"): o commit do
+   teste, vermelho de propósito, com a prova da falha (seção "A prova
+   do vermelho" do cartucho), e logo depois o do código, com o resumo
+   verde. Vale para o achado num par que já existe e num commit sem
+   par. O par novo não entra por `--fixup` no par antigo nem no commit
+   consertado, e a condensação não o move: o commit consertado fica
+   com o defeito na história do ramo, custo que o autor aceitou para
+   não reescrever o par antigo nem mover commits num rebase com editor
+   (decisão de 06/12/2026). No par novo, este processo prevalece sobre a
+   `revisao-rigorosa`: sobre o passo 7 dela, que poria o teste desse
+   conserto no commit do teste, e sobre o remédio do item (c) do eixo
+   História, que dobraria o par novo no commit consertado; o pedido do
+   eixo História leva essa exceção, com o que a seção "A força" do
+   cartucho diz que a História aceita (decisão de 06/12/2026). Revise
+   de novo até o veredito **Pronto para o merge**. O achado não
+   bloqueante vai ao autor, que decide o destino dele (passo 6 da
    `revisao-rigorosa`).
 5. **Condense o ramo e marque a ponta** (passo 7 da `revisao-rigorosa`):
-   cada conserto entra no commit que ele corrige, e a série fica com uma
+   cada conserto feito por `--fixup` entra no commit que ele corrige
+   (o par novo do passo 4 fica onde está), e a série fica com uma
    mudança lógica por commit, com as mensagens escritas a partir da
    árvore (skill `mensagem-de-commit`), sem as passadas da revisão. O
    commit do teste vermelho de propósito e o do código que o faz passar
@@ -127,19 +135,22 @@ não mesclado é provisório, e a história dele se condensa antes do merge
    git diff "$revisada" HEAD   # tem de sair vazio
    ```
 
-   O `--autosquash` com o `GIT_SEQUENCE_EDITOR=:` não move o commit
-   comum: o commit novo do teste do passo 4 fica onde foi criado, e a
-   condensação o move à mão, na lista do rebase, para logo antes do
-   commit consertado. A série refeita à mão (juntar, dividir, mover,
-   reescrever mensagens) passa pelo mesmo `git diff` vazio. Com a árvore igual à revisada, só os
-   eixos História e Fatos da `revisao-rigorosa` rodam de novo, sobre a
-   série nova (no ramo só de instrução, só o Fatos), porque a condensação
-   reescreve as mensagens a partir da árvore, e a reescrita feita dentro
-   do rebase não passa pelo hook que as confere no `git commit`, e o
-   rebase muda os shas dos commits que elas citam; com outra árvore, a revisão do ramo inteiro. Então `git revisao pronto` na ponta
-   nova, na worktree e sem código mudado fora do commit, nem especificação
-   quando o ramo a confere (os `.md` de `interfaces-graficas/openspec/`,
-   que o `.config/revisao` não conta como código). Ele roda antes o
+   O `--autosquash` não move o commit comum: o par novo do passo 4
+   fica onde foi criado, depois do commit consertado. A série refeita
+   à mão (juntar, dividir, reescrever mensagens, sem mover o par novo)
+   passa pelo mesmo `git diff` vazio. Com a árvore igual à revisada,
+   só os eixos História e Fatos da `revisao-rigorosa` rodam de novo,
+   sobre a série nova (no ramo só de instrução, só o Fatos); com outra
+   árvore, a revisão do ramo inteiro. A condensação reescreve as
+   mensagens a partir da árvore, e o rebase pode mudar os shas dos
+   commits da série que elas citam. A mensagem que o rebase grava
+   sem um `git commit` no comando (a do `reword`, a do `squash` e a
+   do `fixup -C` de um `amend!`) não passa pelo hook que confere as
+   mensagens no `git commit`; o `git commit --amend -F` numa parada do
+   rebase passa. Então `git revisao pronto` na ponta nova, na worktree
+   e sem código mudado fora do commit, nem especificação quando o ramo
+   a confere (os `.md` de `interfaces-graficas/openspec/`, que o
+   `.config/revisao` não conta como código). Ele roda antes o
    `bin/testes-da-revisao.py` (a linha `teste:` do `.config/revisao`),
    que confere as mensagens da série (`bin/conferir-commit.py --serie`:
    as regras mecânicas e os shas, caminhos, tarefas e ADRs citados) e
@@ -300,8 +311,10 @@ grupo do mesmo elo, e a carona vai num commit próprio); nada que um commit segu
 ramo entra nele: `--amend` no último, `--fixup` nos outros, que o passo
 5 de "Código: ramo, revisão, merge" condensa), salvo o commit do teste
 vermelho de propósito do TDD, que o commit seguinte deixa verde
-(`docs/processo/laco-de-operacao.md`, seção "A força"); a mensagem diz o
-problema, o porquê e como foi conferida, sem descrever a mudança;
+(`docs/processo/laco-de-operacao.md`, seção "A força"), e o commit
+consertado pelo par novo do conserto sob o TDD que pede teste novo, no
+fim do ramo (passo 4); a mensagem diz o problema, o porquê e como foi
+conferida, sem descrever a mudança;
 nenhum banner de IA no assunto nem no corpo, só o trailer
 `Co-Authored-By`.
 Antes de mostrar a mensagem, confere cada fato dela pelo comando que o
