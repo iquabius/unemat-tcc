@@ -23,9 +23,8 @@ de tarefas e o conversor de moedas) saiu também do repositório em
 2026-10-25. A Busca com Sugestões e o Desenhador de Círculos saíram do
 conjunto em 2026-11-09 e do repositório em 2026-11-10. O Web Component
 com /signals/, que saiu da análise e ficou com o código mantido em
-=fora/=, saiu do repositório em 2026-11-11, por decisão do autor de
-2026-11-10, e o
-commit anterior ao da remoção o tem. O Login com Quarentena saiu do
+=fora/=, saiu do repositório em 2026-11-10, no dia da decisão do
+autor, e o commit anterior ao da remoção o tem. O Login com Quarentena saiu do
 conjunto e do repositório em 2026-12-05 (ADR 0002), e o commit
 anterior ao da remoção o tem. O =git log= recupera tudo.
 

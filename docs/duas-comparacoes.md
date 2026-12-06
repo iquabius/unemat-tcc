@@ -146,8 +146,8 @@ quebra das linhas e a numeração das listagens lado a lado ficam na tarefa
 
 Um par real, fora do que o núcleo lê: o ADR 0013 registra que o passo do
 imperativo ao granular com a mesma montagem fica sem leitura, e o Web Component
-com *signals* ficou em `fora/` até sair do repositório, em 11/11/2026, por
-decisão do autor de 10/11/2026. O par se
+com *signals* ficou em `fora/` até sair do repositório, em 10/11/2026, no
+dia da decisão do autor. O par se
 lê no último commit que o tem, d578d298:
 
 ```sh

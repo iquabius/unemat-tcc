@@ -1137,8 +1137,8 @@ contratos e os textos que as citam se alinham em commits próprios
 (decisão do autor de 02/12/2026). Fica só o que o autor mandar guardar
 em `reserva/` (abertura deste arquivo). O Web Component com *signals*, que o
 autor mandou guardar em `fora/` com o código mantido nos comandos daqui
-(decisão de 31/10/2026), saiu do repositório em 11/11/2026, por decisão
-do autor de 10/11/2026, com as capturas; o commit anterior ao da remoção o tem, com
+(decisão de 31/10/2026), saiu do repositório em 10/11/2026, no dia da
+decisão do autor, com as capturas; o commit anterior ao da remoção o tem, com
 as pastas `<interface>/fora/web-component-signals/`. O Login com
 Quarentena saiu do delineamento e do repositório em 05/12/2026 (ADR
 0002), com as pastas, a especificação e os deltas arquivados; o commit
