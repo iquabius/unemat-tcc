@@ -7,4 +7,5 @@ react-rxjs..react-rxjs-derivados
 react-rxjs-derivados..react-rxjs-derivados+volta
 solid..solid+volta
 solid..solid-reducer
+solid-reducer..solid-reducer+volta
 solid-reducer..solid-rxjs

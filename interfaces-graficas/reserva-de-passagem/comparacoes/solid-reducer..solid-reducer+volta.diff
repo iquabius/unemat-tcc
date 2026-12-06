@@ -1,0 +1,50 @@
+diff --git a/solid-reducer/package.json b/solid-reducer+volta/package.json
+index 84d0610..6ff2a43 100644
+--- a/solid-reducer/package.json
++++ b/solid-reducer+volta/package.json
+@@ -1,5 +1,5 @@
+ {
+-  "name": "reserva-de-passagem-solid-reducer",
++  "name": "reserva-de-passagem-solid-reducer-volta",
+   "private": true,
+   "type": "module",
+   "description": "Reserva de Passagem em Solid com reducer (orquestração por mensagem, propagação granular)",
+diff --git a/solid-reducer/src/main.tsx b/solid-reducer+volta/src/main.tsx
+index 8b86dae..2219100 100644
+--- a/solid-reducer/src/main.tsx
++++ b/solid-reducer+volta/src/main.tsx
+@@ -9,6 +9,8 @@ import {
+   erroDaVolta,
+   foiCancelado,
+   hoje,
++  parsearData,
++  somarDias,
+   type Reserva,
+   type TipoDeViagem,
+ } from "../../../dominio";
+@@ -45,8 +47,24 @@ function reducer(estado: Estado, acao: Acao): Estado {
+   switch (acao.tipo) {
+     case "tipo":
+       return { ...estado, tipo: acao.valor };
+-    case "ida":
++    case "ida": {
++      // Com as duas datas válidas, a ida que passa da volta empurra a volta
++      // para o dia seguinte, se ele couber no formato.
++      const dataDeIda = parsearData(acao.valor);
++      const dataDeVolta = parsearData(estado.volta);
++      if (
++        estado.tipo === TIPOS_DE_VIAGEM.idaEVolta &&
++        dataDeIda &&
++        dataDeVolta &&
++        dataDeIda > dataDeVolta
++      )
++        return {
++          ...estado,
++          ida: acao.valor,
++          volta: somarDias(dataDeIda, 1) ?? estado.volta,
++        };
+       return { ...estado, ida: acao.valor };
++    }
+     case "volta":
+       return { ...estado, volta: acao.valor };
+     case "enviar":
