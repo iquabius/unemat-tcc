@@ -9,7 +9,9 @@ quem lê o PDF sem abrir o repositório, o orientador: um parágrafo de
 abertura com o que a versão traz a quem lê o texto, que o corpo da
 release põe no alto, e depois um parágrafo curto por mudança, cada um
 num item de "O que mudou", com o fato primeiro e o ADR, quando houver,
-no fim; cada parágrafo numa linha. A data é
+no fim; cada parágrafo numa linha. A mensagem não leva a linha "O que
+mudou", que o corpo da release e o resumo do PDF do latexdiff já põem
+como título. A data é
 a do commit: `GIT_COMMITTER_DATE="$(git log -1 --format=%cI <commit>)"
 git tag -a v0.N -F <mensagem> <commit>`. O próximo marco sai quando o
 autor o nomeia, e não quando uma fase fecha (ADR 0024). `git tag
