@@ -1,6 +1,19 @@
 #+title: solidjs2026i: SolidJS (2026), Solid 2.0 — Cheatsheet
 #+startup: overview
 
+* [[file:../comparacao.org::Na segunda \[\[gls:rodada\]\], na Reserva de Passagem][comparacao: Na segunda rodada, na Reserva de Passagem]], sem página (o primeiro nível)
+- Frase: “No Solid, o mesmo /reducer/ alimenta um /store/, que acompanha
+  cada propriedade em separado e atualiza só as que mudam no primeiro
+  nível do estado que o /reducer/ devolve (SolidJS, 2026g, 2026i)”.
+- Trecho: “// Return a value when mutation is awkward (filter/remove most
+  often). // Arrays replace by index + length; objects shallow-diff at
+  the top level.” (l. 181-182)
+- Lido em: =acervo/solidjs2026i-cheatsheet.md=, l. 181-182.
+- Observação: o /reducer/ do Solid com mensagem devolve o estado novo ao
+  /setter/ do /store/ (=interfaces-graficas/reserva-de-passagem/nucleo/solid-reducer/src/main.tsx=, l. 67);
+  “primeiro nível” traduz o “top level”.
+- Conferido: 2026-12-06.
+
 * [[file:../modelos.org::O Código \[\[ref:code:cronometro-react\]\] escreve][modelos: O Código do cronômetro em React escreve]], sem página (o onSettled)
 - Frase: “[...] no Solid, [...] o relógio começa no =onSettled=, e a
   função que ele devolve faz a mesma chamada quando o componente é

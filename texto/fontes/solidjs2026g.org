@@ -3,12 +3,14 @@
 
 * [[file:../comparacao.org::Na segunda \[\[gls:rodada\]\], na Reserva de Passagem][comparacao: Na segunda rodada, na Reserva de Passagem]], sem página (o store)
 - Frase: “No Solid, o mesmo /reducer/ alimenta um /store/, que acompanha
-  cada propriedade em separado e atualiza só as que mudam (SolidJS,
-  2026g)”.
+  cada propriedade em separado e atualiza só as que mudam no primeiro
+  nível do estado que o /reducer/ devolve (SolidJS, 2026g, 2026i)”.
 - Trecho: “A store tracks each property on its own instead.” (l. 9);
   “Three properties changed, and three subscriptions are notified” (l.
-  102)
-- Lido em: =acervo/solidjs2026g-stores.solid2.mdx=, l. 9 e 102.
+  102); “The callback may return a replacement value instead of
+  mutating. [...] For an object, Solid writes the keys that are present
+  and deletes the keys that are missing” (l. 133-135)
+- Lido em: =acervo/solidjs2026g-stores.solid2.mdx=, l. 9, 102 e 133-135.
 - Observação: até 2026-12-03, a frase dizia que o /store/ “liga um
   /signal/ a cada propriedade”, pela página Stores do Solid 1.x (“They can
   produce a collection of reactive signals, each linked to an individual
@@ -19,8 +21,14 @@
   autor de 2026-12-03). “como os /signals/ separados do Solid de origem”
   é do trabalho, e não da fonte: o protótipo de 2026-11-10 (tcc-9pzo),
   ainda no Solid 1.x, mediu que o /store/ sem =reconcile= notifica o
-  mesmo que os /signals/ do Solid de origem (ADR 0029, l. 100-102).
-- Conferido: 2026-11-20; na cópia do Solid 2.0, em 2026-12-03.
+  mesmo que os /signals/ do Solid de origem (ADR 0029, l. 100-102). Até
+  2026-12-06, a frase dizia só “atualiza só as que mudam”, do exemplo
+  em que se escreve no rascunho do /setter/ (l. 102); o /reducer/
+  devolve um estado novo, que o /setter/ compara só no primeiro nível
+  (l. 133-135 e solidjs2026i, l. 181-182), e a frase passou a dizê-lo
+  (escolha do autor de 2026-12-06).
+- Conferido: 2026-11-20; na cópia do Solid 2.0, em 2026-12-03; as l.
+  133-135, em 2026-12-06.
 
 * [[file:../comparacao.org::No Solid, a tela também se monta em JSX][comparacao: No Solid, a tela também se monta em JSX]], sem página (a leitura do store)
 - Frase: “O /store/ do Solid também atualiza só as propriedades que mudam e
