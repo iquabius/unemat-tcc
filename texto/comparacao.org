@@ -772,7 +772,7 @@
   [[gls:modelo-prog]] nas [[glspl:dc]] [[cite:blackwell2003][p. 107-108 e 118]],
   com uma linha por [[gls:dc]], e duas na viscosidade, a de repetição e a de
   efeito dominó, e uma coluna por modelo: três na primeira [[gls:rodada]], e
-  nove com a segunda.
+  oito com a segunda.
   A coluna do modelo do Lit e do React, a mesma célula, se divide em duas, uma
   por [[gls:tecnologia]], para ficar à vista onde as duas discordam.
   Cada célula dá a [[gls:posicao]] do modelo na [[gls:dc]] e de que interface
