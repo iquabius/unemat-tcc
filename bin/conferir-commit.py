@@ -1181,8 +1181,11 @@ pelos critérios do eixo História da revisao-rigorosa antes de commitar:
 - nada que um commit seguinte corrija: o que corrige um commit do ramo
   entra nele, com --amend no último e --fixup=<sha> nos outros, que o
   ramo condensa antes do merge; commit novo só quando o conserto não
-  corrige um commit só (docs/processo/ramo-revisao-e-commits.md,
-  "Código: ramo, revisão, merge");
+  corrige um commit só. Exceções: o commit do teste vermelho de
+  propósito do TDD, que o seguinte deixa verde, e o commit consertado
+  pelo par novo do conserto sob o TDD que pede teste novo, no fim do
+  ramo (docs/processo/ramo-revisao-e-commits.md, "Código: ramo,
+  revisão, merge", passo 4, e seção "Commits");
 - a mensagem diz o problema, o porquê desta solução e a alternativa
   recusada, e como foi conferida; não descreve a mudança;
 - sem banner de IA no assunto nem no corpo; a atribuição vai só no
