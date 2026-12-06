@@ -17,25 +17,26 @@ Resumo", quando a mensagem do autor fala do assunto; quando é o agente
 que traz o assunto, ele os lê aqui, pelo mesmo critério (decisão do
 autor em 04/11/2026).
 
-**Resumo (05/12/2026):**
-- PDF sem anexo: ≈ 236 páginas
-- Análise: ≈ 143
-- Anexo de código: ≈ 12
-- PDF com anexo: ≈ 248
+**Resumo (06/12/2026):**
+- PDF sem anexo: ≈ 199 páginas
+- Análise: ≈ 109
+- Anexo de código: ≈ 14
+- PDF com anexo: ≈ 213
 
 **Resumo curto:**
-- ≈ PDF s/anexo 236 | análise 143 | anexo 12 | PDF c/anexo 248
+- ≈ PDF s/anexo 199 | análise 109 | anexo 14 | PDF c/anexo 213
 
 **Resumo, detalhes:**
-- Análise: o código e as mudanças do núcleo no corpo
-- Anexo de código: só o domínio; o código do núcleo vai ao corpo, junto
-  da análise (ADR 0017)
-- Delineamento: o núcleo, oito células; a 1.ª rodada nas quatro
-  interfaces, em quatro tecnologias; a 2.ª com cinco passos e sete
-  leituras na Reserva de Passagem e no Placar ao Vivo, e a mudança
-  comparada sobre o código da 1.ª e em cada coluna nova (ADR 0029)
-- Em aberto: os passos da 2.ª rodada lado a lado, sem número até a
-  medição no PDF da tcc-k0jn
+- Análise: as 26 implementações do núcleo no corpo, inteiras, por
+  interface, medidas num PDF com o Lorem no lugar da prosa
+- Anexo de código: só o domínio, o Apêndice C medido; o código do
+  núcleo vai ao corpo, junto da análise (ADR 0017)
+- Delineamento: o núcleo, oito células, nas quatro interfaces, em
+  quatro tecnologias; as 16 implementações por atribuição e as 10
+  colunas novas na Reserva de Passagem e no Placar ao Vivo, numa
+  leitura só, sem rodadas nem mudança comparada (ADR 0029)
+- Corte, se o prazo apertar: o Solid por atribuição nas quatro
+  interfaces, ≈ 13 páginas a menos na análise e nos dois PDFs (ADR 0029)
 
 ## A forma do Resumo
 
@@ -64,12 +65,16 @@ Resumo no formato brasileiro, de 27/11/2026):
 - o item que não cabe em 72 colunas continua na linha seguinte, com
   recuo, e o hook o junta de volta numa linha só.
 
-A decisão pendente em 02/12/2026 é o tamanho dos passos da segunda
-rodada lado a lado, que fica sem número até a medição da tcc-k0jn; o
-corte de uma subpergunta com a rodada dela, que ficava fora da conta,
-se decidiu em 02/12/2026 (ADR 0029), e o entorno do núcleo saiu em
-10/11/2026 (ADR 0042). A regra vale para qualquer outra que a
-substitua, sem mexer nas outras linhas. O teste do
+Em 06/12/2026 não há decisão pendente nem linha "Em aberto": o tamanho
+dos passos da segunda rodada lado a lado, que ficava sem número até a
+medição da tcc-k0jn, perdeu o objeto com a leitura só, em que cada
+coluna nova entra inteira (ADR 0029); o corte de uma subpergunta com a
+rodada dela, que ficava fora da conta, se decidiu em 02/12/2026, e o
+entorno do núcleo saiu em 10/11/2026 (ADR 0042). O corte do Solid por
+atribuição não é decisão pendente, e sim a ordem fixada para o caso de
+o prazo apertar, e fica numa linha dos detalhes, sem entrar no Resumo.
+A regra vale para a decisão pendente que vier, sem mexer nas outras
+linhas. O teste do
 hook confere, na nota, que os números do Resumo e do curto são os mesmos
 e que os da linha "Fora da conta" estão no "Em aberto".
 
@@ -93,7 +98,15 @@ e que os da linha "Fora da conta" estão no "Em aberto".
   sumário dá a página impressa; a página física é a
   impressa + 2, e o pré-texto se conta pela física: pela impressa, a
   introdução começa na p. 8, e as 9 páginas do pré-texto parecem 7.
-- **Análise:** páginas por interface × interfaces, mais os pares da
+- **Análise:** desde 06/12/2026, medida no sumário de um PDF compilado
+  com o delineamento inteiro: o código real das implementações, sem os
+  `import`, as capturas dos estados e, no lugar da prosa, 580 palavras
+  de Lorem por implementação e por leitura sem código novo, a média de
+  Kiss (2014, cap. 3), ≈ 1.159 palavras de prosa por caso, com duas
+  implementações cada (seção "A conta de 06/12/2026: uma leitura só,
+  sem rodadas"). Até 05/12/2026, a análise se estimava por frações,
+  como diz o resto deste item: páginas por interface × interfaces,
+  mais os pares da
   rodada estreita e a coluna de tecnologia a mais. A base é a estimativa
   do autor no ADR 0013 (18/10/2026): com seis tecnologias, cada
   interface passaria de 12 a 14 páginas; com quatro, ≈ 12, que cobrem as
@@ -103,7 +116,12 @@ e que os da linha "Fora da conta" estão no "Em aberto".
   listagem enxuta e as células das DCs); um par interface-vertente a
   mais na terceira rodada ≈ 3 páginas (as saídas do `git diff` e as
   DCs lidas nelas). A conta por delineamento está na seção seguinte.
-- **Anexo de código:** a listagem inteira do módulo principal de cada
+- **Anexo de código:** desde 06/12/2026, as páginas do Apêndice C, "O
+  código do domínio", no mesmo PDF: o `dominio.ts` do Placar ao Vivo,
+  da Reserva de Passagem e da Planilha, sem os `import` (o Contador não
+  tem domínio). Até então, a conta abaixo, que de 02/12/2026 em
+  diante contava só o domínio, a 40 linhas por página. Antes disso, a
+  listagem inteira do módulo principal de cada
   implementação (`src/main.ts` ou `src/main.tsx`), sem os `import`, como
   Kiss (2014), a ≈ 40 linhas por página de listagem (medido em
   24/10/2026: uma página de listagem tem 42 ou 43 linhas não vazias em
@@ -118,10 +136,14 @@ e que os da linha "Fora da conta" estão no "Em aberto".
   `<interface>/analisadas/<tecnologia>/`; até 25/10/2026,
   `implementacoes/<interface>/<tecnologia>/`, e a conta deixava de fora
   `implementacoes/fora-da-analise/`.
-- **Total projetado sem o anexo:** pré-texto 10 + introdução 5 +
-  capítulo 2 29 + delineamento 18 + análise + conclusão ≈ 5 +
-  referências 15 + glossário 5 + apêndices 6 = 93 + análise, desde
-  02/12/2026, com o PDF de 89 páginas. De 18/11/2026 a 01/12/2026, a
+- **Total projetado sem o anexo:** o PDF medido menos o Apêndice C,
+  com a conclusão em ≈ 5 páginas no lugar da 1 de hoje: pré-texto 11 +
+  introdução 5 + capítulo 2 30 + delineamento 14 + análise + conclusão
+  ≈ 5 + referências 15 + glossário 4 + apêndices A e B 6 = 90 +
+  análise, desde 06/12/2026. De 02/12/2026 a 05/12/2026, a parte fixa
+  era 93: pré-texto 10 + introdução 5 + capítulo 2 29 + delineamento
+  18 + conclusão ≈ 5 + referências 15 + glossário 5 + apêndices 6, com
+  o PDF de 89 páginas. De 18/11/2026 a 01/12/2026, a
   parte fixa era 83: pré-texto 9 + introdução 4 + capítulo 2 28 +
   delineamento 14 + conclusão ≈ 5 + referências ≈ 13 + glossário 4 +
   apêndices 6. De 04/11/2026 a
@@ -134,7 +156,10 @@ e que os da linha "Fora da conta" estão no "Em aberto".
   lugar da introdução ≈ 7 da conta de 25/10/2026, e sem o glossário.
   **Com o anexo:** o total sem o anexo mais as páginas do anexo.
 
-O único número registrado pelo autor é o do ADR 0013 de 18/10/2026 (12
+Desde 06/12/2026, os quatro números saem do sumário do PDF medido, e,
+neles, só duas suposições são do agente: a conclusão em ≈ 5 páginas e a
+prosa da análise no tamanho de Kiss, pelo Lorem. Até 05/12/2026, o
+único número registrado pelo autor era o do ADR 0013 de 18/10/2026 (12
 páginas por interface), que a versão de 06/11/2026 do ADR não traz; as 40 linhas por página são medidas (Kiss e o PDF de hoje);
 as páginas de hoje por seção são lidas no sumário. Tudo o mais é do
 agente, sem fonte: as frações "≈ 1 página por coluna" e "≈ 3 por par",
@@ -145,6 +170,84 @@ rodada do código que cresce, que até 01/12/2026 contavam ≈ 45 linhas
 cada, sem fonte, foram medidas em 02/12/2026 (seção "A conta de
 02/12/2026: o PDF de 89 páginas e a segunda rodada medida"). Quem refizer
 a conta troca os blocos e a data.
+
+## A conta de 06/12/2026: uma leitura só, sem rodadas
+
+Conclusão: com o delineamento do ADR 0029 de 06/12/2026, uma leitura
+só das 26 implementações, por interface, com as colunas novas inteiras
+e sem a mudança comparada (a variante E-inteiro), o PDF fica em ≈ 199
+páginas sem o anexo e em ≈ 213 com ele, a análise em 109 e o anexo em
+14, medidos no PDF. Contra o Resumo de 05/12/2026, são ≈ −37 sem o
+anexo, −34 na análise, +2 no anexo e ≈ −35 com o anexo. A queda vem
+das rodadas e da mudança comparada, que saíram; o anexo sobe porque
+passa da conta a 40 linhas por página à medida do Apêndice C.
+
+O PDF tem 209 páginas e foi compilado em 06/12/2026, sem commit, sobre
+o ramo `claude/variante-e-diff-8c45e2`, local, na ponta `fb5ea7996`: a
+variante E-diff com rebase sobre o ramo principal em `12ec21c2f`, o
+das quatro interfaces, sem o Login com Quarentena, e com as 10 colunas
+novas listadas inteiras no lugar da saída do `git diff`. O ramo e a
+worktree dele já saíram, e o PDF fica em
+`tmp/copias/2026-12-03-variantes/tcc-e-inteiro-quatro-interfaces.pdf`
+do checkout principal, fora do git. O `tcc-e-inteiro.pdf` da mesma
+pasta, de 235 páginas, é a medida de 05/12/2026, com o Login. As
+páginas vêm do sumário, pela página impressa, menos o pré-texto,
+contado pela física: a introdução começa na física 12, e a impressa é
+a física − 2.
+
+| Parte | No PDF | Na conta | De onde vem o número da conta |
+|---|---|---|---|
+| Pré-texto | 11 | 11 | medido, físicas 1 a 11 |
+| Introdução | 5 | 5 | medido, p. 10 a 14 |
+| Capítulo 2 | 30 | 30 | medido, p. 15 a 44 |
+| Delineamento, seção 3.1 | 14 | 14 | medido, p. 45 a 58, o da variante |
+| Análise | 109 | 109 | medido, p. 59 a 167 |
+| Conclusão | 1 | ≈ 5 | projeção de 25/10/2026 |
+| Referências | 15 | 15 | medido, p. 169 a 183 |
+| Glossário | 4 | 4 | medido, p. 184 a 187 |
+| Apêndices A e B | 6 | 6 | medido, p. 188 a 193 |
+| **PDF sem anexo** | **195** | **≈ 199** | 90 + análise |
+| Apêndice C, o domínio | 14 | 14 | medido, p. 194 a 207 |
+| **PDF com anexo** | **209** | **≈ 213** | |
+
+| Parte da análise | Páginas | Por grupo da orquestração |
+|---|---|---|
+| Contador | 7 | |
+| Placar ao Vivo | 38 | abertura e atribuição 14, mensagem 9, acumulação 15 |
+| Reserva de Passagem | 40 | atribuição 15, mensagem 10, acumulação 15 |
+| Planilha | 19 | |
+| Síntese | 5 | |
+| **Análise** | **109** | |
+
+O código é o real, sem os `import`; as 10 colunas novas têm 1.493
+linhas inteiras (o Placar 684, a Reserva 809), contra 974 pela saída do
+`git diff`. A prosa é Lorem, 580 palavras por implementação e por
+leitura sem código novo (seção "Como se conta"). Na variante com as
+colunas pela saída do `git diff` (E-diff), de 98 páginas de análise, a
+área de cada página, medida em 06/12/2026 (`pdftotext -bbox-layout` e
+`pdfimages`), dá ≈ 52 páginas de código, ≈ 39 de prosa, ≈ 2 de figuras
+e ≈ 5 de títulos, legendas e vazio; as 11 páginas a mais da E-inteiro
+são listagem, na acumulação do Placar (+4) e da Reserva (+6) e uma
+quebra de página na Planilha, e a análise fica em ≈ 63 páginas de
+código e ≈ 39 de prosa (conta do agente).
+
+Ficam fora da conta, porque a variante não as tem, a tabela-síntese e
+a da adequação, que a síntese, só de Lorem, ainda não traz. A
+conclusão, que o PDF tem em 1 página, entra na conta como ≈ 5, e o
+pré-texto de 11 inclui a página "Assuntos", que sai na versão
+entregue. O delineamento medido é o texto da
+variante, ainda fora do ramo principal.
+
+O delineamento de 05/12/2026, medido em 06/12/2026 na mesma base, com
+as colunas inteiras (a variante A-inteiro, de 247 páginas), dava ≈ 237
+sem o anexo, 143 de análise e ≈ 251 com o anexo: a conta por frações
+de 05/12/2026 acertara a análise (≈ 143) e errara o anexo (≈ 12 contra
+14). A E-inteiro fica ≈ 38 páginas abaixo dela sem o anexo.
+
+O corte fixado no ADR 0029, o Solid por atribuição nas quatro
+interfaces, tiraria ≈ 13 páginas (conta do agente: o Contador ≈ 1,5,
+o Placar ≈ 3, a Reserva ≈ 3,5 e a Planilha ≈ 4,5): a análise iria a
+≈ 96, o PDF sem anexo a ≈ 186 e o com anexo a ≈ 200.
 
 ## A conta de 05/12/2026: sem o Login com Quarentena
 
@@ -977,3 +1080,11 @@ decisões em aberto, da mesma tabela.
   conta de 05/12/2026: sem o Login com Quarentena", ≈ −15 na análise e
   ≈ −3 no anexo; o delineamento do "Resumo, detalhes" passou a quatro
   interfaces.
+- 06/12/2026: o autor escolheu a leitura só, sem rodadas nem mudança
+  comparada, com as colunas novas inteiras (ADR 0029), e os blocos
+  passaram à conta da seção "A conta de 06/12/2026: uma leitura só, sem
+  rodadas", a primeira medida no PDF, e não por frações. Saiu o "Em
+  aberto" dos passos da segunda rodada lado a lado, que perdeu o
+  objeto, e entrou nos detalhes a linha do corte; a fórmula de "Como se
+  conta" passou de 93 a 90 + análise, e o anexo, ao Apêndice C medido.
+  As seções anteriores ficam com a conta e a numeração da data delas.
