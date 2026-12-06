@@ -147,6 +147,14 @@ class Marca(Filtro):
         self.assertIn("\\AtEveryBibitem", preambulo)
         self.assertEqual(corpo, "Texto.\n\\end{document}\n")
 
+    def test_chave_que_saiu_entra_na_lista_pelo_nocite(self):
+        # A citação apagada que o latexdiff põe num comentário %DIFDELCMD
+        # não chega ao biblatex, e a referência sumiria da lista sem marca.
+        saida, _ = self.filtra(documento("\\cite{a} e \\cite{b}."),
+                               documento("Texto."))
+        preambulo = saida.split("\\begin{document}\n")[0]
+        self.assertIn("\\AtBeginDocument{\\nocite{a,b}}", preambulo)
+
     def test_sem_chave_que_entra_ou_sai_a_saida_e_a_entrada(self):
         saida, _ = self.filtra(documento("\\cite{a}."), documento("De novo \\cite{a}."))
         self.assertEqual(saida, SAIDA)

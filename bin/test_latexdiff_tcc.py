@@ -1669,7 +1669,8 @@ REFS = "".join(f"@book{{{chave}, author={{{autor}}}, title={{{titulo}}}, "
 @unittest.skipUnless(TEX, "sem latexdiff ou pdflatex")
 class BibliografiaComFonteQueSaiEOutraQueEntra(Latexdiff):
     """As duas citações de Ammerlaan saem do texto, e a de Nova entra: a
-    referência de Ammerlaan continua na lista, pela citação apagada, e
+    referência de Ammerlaan continua na lista, pela citação apagada e
+    pelo \\nocite que o filtro põe para as chaves que saíram, e
     ganha a marca do que saiu, e a de Nova, a do que entrou; a de Fica,
     citada nos dois lados, fica sem marca. Cada marca chama o \\dif@abre
     e o \\dif@fecha, para a página da referência contar entre as páginas
@@ -1708,6 +1709,36 @@ class BibliografiaComFonteQueSaiEOutraQueEntra(Latexdiff):
     def test_compila_no_pdflatex_e_marca_a_pagina(self):
         log = self.compila_com_biber("pdflatex")
         self.assertEqual((log.count("DIF-ABRE"), log.count("DIF-FECHA")), (2, 2))
+
+
+@unittest.skipUnless(TEX, "sem latexdiff ou pdflatex")
+class BibliografiaComNociteApagado(BibliografiaComFonteQueSaiEOutraQueEntra):
+    """O \\nocite apagado vai para um comentário %DIFDELCMD, como a
+    citação de outros lugares que o latexdiff comenta, e o biblatex não o
+    vê: a referência continua na lista, pelo \\nocite que o filtro
+    acrescenta, com a marca do que saiu."""
+    CASO = (documento("""\
+        \\nocite{ammerlaan2015}Como em \\textcite{fica2020}.
+
+        \\printbibliography
+        """, BIBLATEX), documento("""\
+        Como em \\textcite{fica2020}.
+
+        \\printbibliography
+        """, BIBLATEX))
+
+    def test_marca_a_que_saiu_e_a_que_entrou(self):
+        texto = sem_comentarios(self.tex)
+        self.assertIn("\\csdef{DIFbib@saiu@ammerlaan2015}{}", texto)
+        self.assertNotIn("\\nocite{ammerlaan2015}Como", texto)
+
+    def test_compila_no_lualatex_e_marca_a_pagina(self):
+        log = self.compila_com_biber("lualatex")
+        self.assertEqual((log.count("DIF-ABRE"), log.count("DIF-FECHA")), (1, 1))
+
+    def test_compila_no_pdflatex_e_marca_a_pagina(self):
+        log = self.compila_com_biber("pdflatex")
+        self.assertEqual((log.count("DIF-ABRE"), log.count("DIF-FECHA")), (1, 1))
 
 
 def termo(rotulo, descricao):
