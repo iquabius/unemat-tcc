@@ -1131,7 +1131,9 @@
    (=v0.N: nome=); o corpo com a
    mensagem da tag sem a primeira linha, o primeiro parágrafo dela como
    abertura e os outros em itens, um por parágrafo (até a v0.10, todos em
-   itens), os links dos PDFs e o total das páginas alteradas, com as
+   itens), menos o item que é só "O que mudou", com ou sem os dois-pontos,
+   título que o corpo já põe, os links dos PDFs e o total das páginas
+   alteradas, com as
    medidas, cujo detalhe por capítulo e seção fica no resumo do PDF do
    =latexdiff=, e cada ADR citado que existe em =docs/adr/= na tag numa
    nota de rodapé com o título e o link para ele (o que não existe fica

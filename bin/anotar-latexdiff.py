@@ -854,10 +854,9 @@ def resumo(dir_, aux, job, base_nome, ref_nome):
     out.append(r"{\Large\bfseries " + titulo + r"\par}\medskip")
     # A mensagem da tag como na release (corpo()): a abertura e os itens de
     # "O que mudou".
-    textos = itens(d["corpo"])
-    abertura = textos[:1] if com_abertura(ref_nome) else []
+    abertura, mudancas = abertura_e_mudancas(d["corpo"], ref_nome)
     out += [esc(t) + r"\par" for t in abertura]
-    if mudancas := textos[len(abertura):]:
+    if mudancas:
         out += [titulo_do_resumo("O que mudou"), r"\begin{itemize}\setlength{\itemsep}{2pt}"]
         out += [f"\\item {esc(t)}" for t in mudancas] + [r"\end{itemize}"]
     # Onde mudou: as páginas e as medidas por lugar, depois da primeira
@@ -1280,6 +1279,17 @@ def itens(mensagem):
     return [t for p in re.split(r"\n\s*\n", mensagem.strip()) if (t := " ".join(p.split()))]
 
 
+def abertura_e_mudancas(mensagem, ref):
+    """A mensagem da tag em (abertura, mudanças): o primeiro parágrafo de
+    itens() como abertura, desde a v0.11 (com_abertura()), e os outros
+    como itens de "O que mudou". O item que é só "O que mudou", com ou sem
+    os dois-pontos (as mensagens da v0.13 à v0.15), fica de fora: o corpo
+    da release e o resumo do PDF já põem o título."""
+    textos = itens(mensagem)
+    abertura = textos[:1] if com_abertura(ref) else []
+    return abertura, [t for t in textos[len(abertura):] if not re.fullmatch(r"O que mudou\s*:?", t)]
+
+
 def markdown(titulo):
     """O título em texto, com o que o Markdown leria como marcação escapado."""
     return re.sub(r"([\\`*_\[\]<>])", r"\\\1", titulo)
@@ -1537,9 +1547,9 @@ def com_abertura(tag):
 
 def corpo(saida, tag, base, repo):
     """O corpo da release, em Markdown: a mensagem da tag sem a primeira
-    linha, em parágrafos (itens()), o primeiro como abertura e os outros
-    como itens de "O que mudou" (ADR 0024; até a v0.10, todos como
-    itens), com cada ADR citado numa nota de rodapé que traz o título
+    linha, em parágrafos (abertura_e_mudancas()), o primeiro como abertura
+    e os outros como itens de "O que mudou" (ADR 0024; até a v0.10, todos
+    como itens), com cada ADR citado numa nota de rodapé que traz o título
     dele, da linha "# NNNN. Título" do arquivo, e leva ao arquivo na tag;
     os PDFs; e o total das páginas que mudaram desde a base, com as
     medidas do texto (visao_geral()). O detalhe por capítulo e seção fica
@@ -1550,13 +1560,12 @@ def corpo(saida, tag, base, repo):
         if m := re.match(r"docs/adr/(\d{4})-.*\.md$", caminho):
             primeira = git(".", "show", f"{tag}:{caminho}").partition("\n")[0]
             adrs[m.group(1)] = (caminho, re.sub(r"^#\s*\d{4}\.\s*", "", primeira).strip())
-    textos, notas = rodapes(itens(mensagem), adrs)
+    abertura, mudancas = abertura_e_mudancas(mensagem, tag)
+    textos, notas = rodapes(abertura + mudancas, adrs)
     # O GitHub troca o ".." do nome do arquivo por um ponto só.
     baixar = f"https://github.com/{repo}/releases/download/{tag}/"
     latexdiff = f"latexdiff-{base}.{tag}"
-    # Até a v0.10, a mensagem não tinha abertura, e todo parágrafo é item.
-    abertura = textos[:1] if com_abertura(tag) else []
-    mudancas = textos[len(abertura):]
+    abertura, mudancas = textos[:len(abertura)], textos[len(abertura):]
     linhas = (abertura + [""]) if abertura else []
     if mudancas:
         linhas += ["### O que mudou", ""] + [f"- {t}" for t in mudancas] + [""]
