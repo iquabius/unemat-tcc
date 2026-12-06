@@ -566,6 +566,11 @@ as formas fica com as colunas do Solid da rodada da refatoração
 
 ## 03/12/2026, o `reconcile` no lote do Placar ao Vivo com o `solid-js` 2 (commit `06dccc195`)
 
+A medida é da versão do Placar ao Vivo com o alerta do palpite e o
+painel de detalhe, que saíram do Solid em 04/12/2026 (commit
+`48cb74175`), pela decisão do ADR 0002, e não foi refeita no Placar sem eles: os
+números abaixo contam o alerta e o lote com o detalhe aberto.
+
 No `solid-js` 2.0.4, o `reconcile` na forma do `CHEATSHEET.md` não
 afina o lote do Placar ao Vivo: o lote recalcula 18 expressões com ele
 e sem ele, como no Solid de origem. Só com uma cópia profunda do estado
