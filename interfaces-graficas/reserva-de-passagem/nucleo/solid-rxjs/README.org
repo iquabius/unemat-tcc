@@ -200,6 +200,12 @@ O =src/main.tsx= passou de 164 a 193 linhas.
   a byte (=cmp=), às de =solid=, e o =--conferir= sem diferença entre
   versões com as mesmas mudanças.
 
+* Achados comuns às colunas
+
+O estado inicial por =inicial()= e o envio que ignora o reenvio no
+tratador, e não num =exhaustMap=, valem também para outras colunas da
+Reserva: =docs/achados-das-implementacoes.md=, entrada de 05/12/2026.
+
 * Para o autor confirmar
 
 - O envio que ignora o reenvio no tratador, como na origem e no React

@@ -179,6 +179,12 @@ O =src/main.tsx= passou de 191 a 202 linhas.
   byte a byte (=cmp=), às de =react=, e o =--conferir= sem diferença
   entre versões com as mesmas mudanças.
 
+* Achados comuns às colunas
+
+O estado inicial por =inicial()= e o envio que ignora o reenvio no
+tratador, e não num =exhaustMap=, valem também para outras colunas da
+Reserva: =docs/achados-das-implementacoes.md=, entrada de 05/12/2026.
+
 * Para o autor confirmar
 
 - O =derivar= com corpo e derivados intermediários, no lugar do objeto
