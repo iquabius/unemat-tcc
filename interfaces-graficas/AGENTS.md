@@ -15,8 +15,9 @@ uma subpasta por tecnologia em
 até três grupos (ADR 0025): `nucleo/`, com as implementações do
 núcleo, as que a análise lê (ADR 0013), o Web Component, o Lit, o React
 e o Solid nas cinco interfaces e, na rodada da refatoração, as cinco
-colunas dela no Login e no Placar ao Vivo (ADR 0029), todas com pasta
-nas duas interfaces; e, opcional, `entorno/`, a do entorno
+colunas dela, todas com pasta no Login e no Placar ao Vivo (ADR 0029)
+e também na Reserva de Passagem, que as tem para a comparação com o
+Login (tcc-0v1i); e, opcional, `entorno/`, a do entorno
 do núcleo, que nenhuma interface tem desde 09/11/2026, quando o Lit e o
 Solid passaram a `nucleo/`; o Cycle.js, que iria para lá, foi aos
 trabalhos futuros (ADR 0042). O terceiro grupo, `reserva/`, também é
