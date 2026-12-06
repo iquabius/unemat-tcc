@@ -13,7 +13,7 @@
   2026-11-01).
 - Conferido: 2026-11-01.
 
-* [[file:../comparacao.org::Na segunda \[\[gls:rodada\]\], no Login][comparacao: Na segunda rodada, no Login]] (o reducer)
+* [[file:../comparacao.org::Na segunda \[\[gls:rodada\]\], na Reserva de Passagem][comparacao: Na segunda rodada, na Reserva de Passagem]] (o reducer)
 - Frase: “O =useReducer= leva o React à orquestração por mensagem: cada
   evento vira uma ação, e uma função pura, o /reducer/, recebe o estado e
   a ação e devolve o estado seguinte (Meta Platforms, 2026d).”

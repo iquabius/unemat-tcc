@@ -1,8 +1,8 @@
 #+title: meijer2012: Meijer (2012), Your Mouse Is a Database
 #+startup: overview
 
-* [[file:../comparacao.org::Das cinco interfaces, três adaptam][comparacao: Das cinco interfaces, três adaptam]], p. 66
-- Frase: “e o Placar ao Vivo adapta a placares de jogos as cotações de
+* [[file:../comparacao.org::Das quatro interfaces, três adaptam][comparacao: Das quatro interfaces, três adaptam]], p. 66
+- Frase: “O Placar ao Vivo adapta a placares de jogos as cotações de
   ações que uma fonte envia aos clientes, de Meijer (2012, p. 66).”
 - Trecho: “source asynchronously pushing data to its clients”; “push-based
   streams of stock quotes” (p. 66)
@@ -36,14 +36,14 @@
     texto e no verbete do fluxo de eventos.
   - “uma fonte de fora” não está na fonte: diz que a fonte não é a tela,
     o contraste com os /UI events/, e antecipa a “fonte de fora” que o
-    capítulo seguinte põe no Placar ao Vivo e no Login.
+    capítulo seguinte põe no Placar ao Vivo.
   - “cotações de ações” traduz o /stock stickers/, erro de digitação da
     fonte por /stock tickers/, e retoma o /stock quotes/ da p. 66, a
     origem do Placar ao Vivo.
   - Ficaram de fora o par produtor e consumidor, que daria um segundo
     nome ao que o texto já diz com a fonte e com quem recebe, e o “sem
     o usuário pedir”, que fica como ilustração no item do Placar ao
-    Vivo, onde o contraste com o pedido do Login o pede.
+    Vivo.
   - A fonte é um artigo de prática da /Communications of the ACM/:
     ilustra a ideia e não sustenta sozinha uma afirmação da análise.
 - Conferido: 2026-11-10.

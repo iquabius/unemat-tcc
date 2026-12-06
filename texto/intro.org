@@ -166,7 +166,7 @@ de depurar.
    declarativo, em interfaces da web, em TypeScript.
    Especificamente:
 
-   - implementar cinco interfaces gráficas com Web Component, Lit, React e
+   - implementar quatro interfaces gráficas com Web Component, Lit, React e
      Solid;
    - refatorar duas delas, sem mudar o comportamento, um modo de cada vez;
    - avaliar pelas 14 [[glspl:dc]] as implementações e as refatoradas;
@@ -175,7 +175,7 @@ de depurar.
      posições à procura, à compreensão e à modificação, nas [[glspl:dc]] em que
      cada atividade tem critério declarado.
 
-   @@latex:\notamudou[inline]{No projeto, o objetivo geral era demonstrar e analisar conceitos declarativos de PF e PR, e o primeiro objetivo específico, demonstrar a programação declarativa com a PF, se cumpria com programas de processamento de listas. Esse primeiro objetivo vai para a seção \ref{chap:prog}, porque fundamentar conceitos não responde à pergunta, e \textbf{sai dos objetivos}. Os \enquote{programas concretos} em JavaScript passam a cinco interfaces em TypeScript, e as DCs, que o projeto não listava, passam às 14 da lista completa.}@@
+   @@latex:\notamudou[inline]{No projeto, o objetivo geral era demonstrar e analisar conceitos declarativos de PF e PR, e o primeiro objetivo específico, demonstrar a programação declarativa com a PF, se cumpria com programas de processamento de listas. Esse primeiro objetivo vai para a seção \ref{chap:prog}, porque fundamentar conceitos não responde à pergunta, e \textbf{sai dos objetivos}. Os \enquote{programas concretos} em JavaScript passam a quatro interfaces em TypeScript, e as DCs, que o projeto não listava, passam às 14 da lista completa.}@@
 
   A {{{p1}}} é exploratória, do tipo descritivo-comparativo, e os métodos que
   convêm a ela costumam dar dados qualitativos
@@ -185,8 +185,8 @@ de depurar.
   de um mesmo conjunto de interfaces, um [[gls:benchmark]]
   [[cites:&kiss2014 p. 114;&sim2003 p. 76-77]].
   Fora o Contador, as interfaces trazem [[glspl:exigencia]]: as de
-  [[gls:combinacao]] pesam no Login com Quarentena e no Placar ao Vivo, e as de
-  [[gls:gerenciamento]], na Reserva de Passagem e na Planilha.
+  [[gls:combinacao]] pesam no Placar ao Vivo, as de [[gls:gerenciamento]], na
+  Planilha, e a Reserva de Passagem traz as duas.
   O Contador permite comparar, entre as [[glspl:tecnologia]], a estrutura básica
   do código de uma interface simples [[cite:kiss2014][p. 17]].
 
@@ -202,18 +202,18 @@ de depurar.
 
   O [[gls:benchmark]] de [[textcite:kiss2014][p. v, 11, 96 e 114]], o 7GUIs, tem
   sete interfaces, implementadas em Java e em Scala e, quatro delas, em Elm.
-  Aqui são cinco, três delas do 7GUIs: cada interface se implementa e se avalia
+  Aqui são quatro, três delas do 7GUIs: cada interface se implementa e se avalia
   nas quatro [[glspl:tecnologia]], que se comparam numa linguagem só, o
   TypeScript, e as [[glspl:exigencia]] das que saem se redistribuem nas que
   ficam, com cada tipo em pelo menos uma.
 
   @@latex:\alvotexto{intro:rodadas}@@A avaliação se faz em duas
   [[glspl:rodada]]@@latex:\alvonota{rodadas}@@.
-  A primeira constrói as cinco interfaces no [[gls:nucleo]] e começa a responder
-  à {{{p1}}}, pela [[gls:propagacao]].
-  A segunda refatora duas delas, o Login e o Placar ao Vivo, sem mudar o
-  comportamento, em passos do [[gls:nucleo]], e responde à {{{p11}}}, com a
-  [[gls:orquestracao]] e, num passo, a [[gls:propagacao]] dos derivados.
+  A primeira constrói as quatro interfaces no [[gls:nucleo]] e começa a
+  responder à {{{p1}}}, pela [[gls:propagacao]].
+  A segunda refatora duas delas, a Reserva de Passagem e o Placar ao Vivo, sem
+  mudar o comportamento, em passos do [[gls:nucleo]], e responde à {{{p11}}},
+  com a [[gls:orquestracao]] e, num passo, a [[gls:propagacao]] dos derivados.
   Em cada [[gls:rodada]], a avaliação percorre as 14 [[glspl:dc]], e uma
   tabela-síntese, que também se lê por [[gls:exigencia]], reúne a
   [[gls:posicao]] de cada [[gls:modelo-prog]] em cada [[gls:dc]].

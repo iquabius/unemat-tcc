@@ -1,7 +1,7 @@
 #+title: solidjs2026g: SolidJS (2026), Stores
 #+startup: overview
 
-* [[file:../comparacao.org::Na segunda \[\[gls:rodada\]\], no Login e no Placar ao Vivo][comparacao: Na segunda rodada, no Login e no Placar ao Vivo]], sem página (o store)
+* [[file:../comparacao.org::Na segunda \[\[gls:rodada\]\], na Reserva de Passagem][comparacao: Na segunda rodada, na Reserva de Passagem]], sem página (o store)
 - Frase: “No Solid, o mesmo /reducer/ alimenta um /store/, que acompanha
   cada propriedade em separado e atualiza só as que mudam (SolidJS,
   2026g)”.

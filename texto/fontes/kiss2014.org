@@ -329,7 +329,7 @@
 - Lido em: =acervo/kiss2014-oo-fp-gui.pdf=, p. 6, 17, 102 e 120 do PDF.
 - Observação: as soluções em Elm são o Counter, o Temperature Converter,
   o Flight Booker e o Crud (4.3, p. 80-96), como na entrada de modelos
-  da p. 96. A frase seguinte, das cinco interfaces e do custo de cada uma
+  da p. 96. A frase seguinte, das quatro interfaces e do custo de cada uma
   nas quatro tecnologias, é do trabalho (ADR 0002), e não de Kiss. O
   nome 7GUIs só aparece na tese no endereço do repositório, na p. 114,
   que entrou na citação em 2026-12-01.
@@ -407,8 +407,8 @@
 - Observação: as sete interfaces estão na p. 11 (entrada do §17); Kiss as
   chama de /case studies/, e o 7GUIs, de /tasks/.
 - Conferido: 2026-10-06.
-* [[file:../comparacao.org::Das cinco interfaces, três adaptam][comparacao: Das cinco interfaces, três adaptam]] (os três casos), p. 17, 25 e 49
-- Frase: “Das cinco interfaces, três adaptam casos do 7GUIs: o Contador,
+* [[file:../comparacao.org::Das quatro interfaces, três adaptam][comparacao: Das quatro interfaces, três adaptam]] (os três casos), p. 17, 25 e 49
+- Frase: “Das quatro interfaces, três adaptam casos do 7GUIs: o Contador,
   o /Counter/; a Reserva de Passagem, o /Flight Booker/ [...]; e a
   Planilha, o /Cells/ (Kiss, 2014, p. 17, 25 e 49).”
 - Trecho: “3.3 Counter / Challenges: understanding the basic ideas of a
@@ -422,18 +422,20 @@
   entraram com o conjunto de 2026-10-22; o /Circle Drawer/ (p. 40) saiu
   com o conjunto de cinco, em 2026-11-09 (ADR 0002).
 - Conferido: 2026-10-31; a frase, em 2026-11-10.
-* [[file:../comparacao.org::Das cinco interfaces, três adaptam][comparacao: Das cinco interfaces, três adaptam]] (a assincronia), p. 77
-- Frase: “O Login traz o cancelamento de uma tentativa já começada,
-  cuja resposta atrasada nunca aparece, comportamento assíncrono que
-  nenhum dos casos do 7GUIs testa, como reconhece Kiss (2014, p. 77).”
+* [[file:../comparacao.org::A /mudança comparada/ é a única][comparacao: A mudança comparada é a única]] (a assincronia), p. 77
+- Frase: “Esse filtro é o comportamento assíncrono que, como reconhece
+  Kiss (2014, p. 77), nenhum dos casos do 7GUIs testa.” O filtro é o do
+  Placar ao Vivo na mudança comparada, com o pedido anterior cancelado
+  a cada tecla. Até 2026-12-06, a frase era do Login, que saiu do
+  conjunto.
 - Trecho: “It could be held against our case studies that none of them
   really tests such an asynchronous behavior which is a fair criticism.
   As future work one of the case studies could be replaced (for example
   Timer) with a case study similar to this example” (nota 26, p. 77).
 - Lido em: =acervo/kiss2014-oo-fp-gui.pdf=, p. 83 do PDF.
 - Observação: o exemplo da nota é o realce de sintaxe que cancela a
-  computação anterior a cada texto novo, como o Login cancela a tentativa
-  anterior a cada clique em Entrar; até 2026-11-09, a frase era da Busca,
+  computação anterior a cada texto novo, como o filtro cancela o pedido
+  anterior a cada termo novo; até 2026-11-09, a frase era da Busca,
   que saiu do conjunto (ADR 0002).
 - Conferido: 2026-10-31; a frase, em 2026-11-10, no PDF, p. 83.
 * [[file:../comparacao.org::A avaliação se faz em duas \[\[glspl:rodada\]\]][comparacao: A avaliação se faz em duas rodadas]], p. 3

@@ -33,15 +33,11 @@ A representatividade da amostra é desejável, mas a escolha das interfaces,
 pelas \glspl{exigencia} que cada uma traz, e a comparação entre os
 \glspl{modelo-prog} têm prioridade.
 
-Das cinco interfaces, três adaptam casos do 7GUIs: o Contador, o \emph{Counter}; a
+Das quatro interfaces, três adaptam casos do 7GUIs: o Contador, o \emph{Counter}; a
 Reserva de Passagem, o \emph{Flight Booker}, com a viagem de ônibus no lugar do
 voo; e a Planilha, o \emph{Cells} \cite[p. 17, 25 e 49]{kiss2014}.
-O Login segue o painel de \textcite[p. 534]{berry2020}, e o Placar ao Vivo
-adapta a placares de jogos as cotações de ações que uma fonte envia aos
-clientes, de \textcite[p. 66]{meijer2012}.
-O Login traz o cancelamento de uma tentativa já começada, cuja resposta
-atrasada nunca aparece, comportamento assíncrono que nenhum dos casos do 7GUIs
-testa, como reconhece \textcite[p. 77]{kiss2014}.
+O Placar ao Vivo adapta a placares de jogos as cotações de ações que uma fonte
+envia aos clientes, de \textcite[p. 66]{meijer2012}.
 Cada interface exige da \gls{coordenacao} o que segue, com o que isso dá ao
 usuário e, entre parênteses, o nome das exigências:
 
@@ -51,19 +47,6 @@ usuário e, entre parênteses, o nome das exigências:
 \item um número e um botão que soma um a ele, sem \gls{exigencia} própria, a
 estrutura básica que cada \gls{tecnologia} pede para uma interface
 \cite[p. 17]{kiss2014};
-\end{itemize}
-\item[{Login com Quarentena:}] (assincronia, ciclo de vida do relógio, estado
-derivado, partes condicionais, estado de interação e uma fonte de fora, a
-outra aba)
-\begin{itemize}
-\item um painel de nome e senha em que um novo clique em Entrar cancela a
-tentativa anterior, para o usuário que errou a senha tentar de novo sem
-esperar a resposta dela;
-\item um botão que mostra e esconde a senha, que começa oculta, para o usuário
-conferir o que digitou;
-\item a sessão que expira sozinha, com um relógio que para quando ela se
-encerra, e que o “Sair” feito noutra aba também encerra, para a conta não
-ficar aberta numa aba esquecida;
 \end{itemize}
 \item[{Placar ao Vivo:}] (assincronia de uma fonte de fora, ciclo de vida da
 conexão, estado derivado e histórico)
@@ -96,7 +79,7 @@ usuário ver o saldo na hora em que muda um gasto.
 \subsection{As tecnologias e os passos}
 \label{sec:tecnologias}
 O \gls{nucleo} tem quatro \glspl{tecnologia}, o Web Component, o Lit, o
-React e o Solid, em que se implementam as cinco interfaces na primeira
+React e o Solid, em que se implementam as quatro interfaces na primeira
 \gls{rodada} (Figura \ref{fig:grade-do-nucleo}).
 O Web Component é a forma do próprio navegador de criar elementos
 personalizados, sem biblioteca: uma classe que estende \texttt{HTMLElement} e que o
@@ -346,8 +329,9 @@ Por isso o jQuery ficou de fora: o passo dele ao Lit mudaria a
 \gls{propagacao} e acrescentaria um \gls{modelo-compon} onde o jQuery Core
 não tem nenhum.
 
-Na segunda \gls{rodada}, no Login e no Placar ao Vivo, o \gls{nucleo} anda
-também na \gls{orquestracao}, sem trocar de \gls{tecnologia}.
+Na segunda \gls{rodada}, na Reserva de Passagem e no Placar ao Vivo, o
+\gls{nucleo} anda também na \gls{orquestracao}, sem trocar de
+\gls{tecnologia}.
 O \texttt{useReducer} leva o React à \gls{orquestracao} por mensagem: cada evento
 vira uma ação, e uma função pura, o \emph{reducer}, recebe o estado e a ação e
 devolve o estado seguinte \cite{meta2026d}.
@@ -392,7 +376,7 @@ Cada \gls{rodada} acrescenta um contraste: a primeira, o da
 \gls{propagacao} dos derivados (Figura \ref{fig:interfaces-por-rodada}).
 
 \begin{figure}[htbp]
-\caption{\label{fig:interfaces-por-rodada}As cinco interfaces rodada a rodada: a primeira constrói as 20 implementações nas quatro tecnologias do núcleo; a segunda refatora o código da primeira no Login com Quarentena e no Placar ao Vivo, nos cinco passos da Figura \ref{fig:grade-do-nucleo}, com duas leituras sem código novo e a mudança comparada. A caixa tracejada marca o que sai se o prazo apertar.}
+\caption{\label{fig:interfaces-por-rodada}As quatro interfaces rodada a rodada: a primeira constrói as 16 implementações nas quatro tecnologias do núcleo; a segunda refatora o código da primeira na Reserva de Passagem e no Placar ao Vivo, nos cinco passos da Figura \ref{fig:grade-do-nucleo}, com duas leituras sem código novo e a mudança comparada. A caixa tracejada marca o que sai se o prazo apertar.}
 \centering
 % A figura das rodadas com o núcleo de quatro tecnologias: as interfaces
 % na ordem de 3.1.1, as caixas do alto iguais às da grade, os cinco passos,
@@ -411,7 +395,7 @@ Cada \gls{rodada} acrescenta um contraste: a primeira, o da
       row 1/.style={nodes={font=\scriptsize}},
       row 3/.style={nodes={minimum height=2.0cm}},
       row 4/.style={nodes={minimum height=2.4cm}},
-      row 7/.style={nodes={font=\scriptsize, minimum height=1.0cm}}},
+      row 6/.style={nodes={font=\scriptsize, minimum height=1.0cm}}},
     marca/.style={circle, fill=black, minimum size=5.5pt, inner sep=0pt},
     corte/.style={rounded corners=1pt, draw=black, line width=0.5pt,
       dash pattern=on 1.2pt off 0.8pt, inner sep=1pt, minimum size=0pt,
@@ -426,11 +410,10 @@ Cada \gls{rodada} acrescenta um contraste: a primeira, o da
   \matrix[tabela] (m) {
     & implementa & & cinco passos, duas leituras e a mudança comparada por interface \\
     Contador & & & \\
-    Login com Quarentena & & & \\
     Placar ao Vivo & & & \\
     Reserva de Passagem & & & \\
     Planilha & & & \\
-    ao todo & 20\par implementações\par \corte{sai o Solid} & &
+    ao todo & 16\par implementações\par \corte{sai o Solid} & &
       10 refatorações\par 14 versões da mudança comparada \\
   };
   % Os títulos das rodadas sobre as colunas de cada uma.
@@ -454,13 +437,13 @@ Cada \gls{rodada} acrescenta um contraste: a primeira, o da
   % Réguas: forte sob os títulos e sobre o total, leve entre as
   % interfaces, na base da célula da coluna da primeira rodada.
   \draw[forte] (m-1-1.west |- m-1-2.south) -- (m-1-4.east |- m-1-2.south);
-  \foreach \r in {2,...,5}
+  \foreach \r in {2,...,4}
     \draw[regua] (m-\r-1.west |- m-\r-2.south) -- (m-\r-4.east |- m-\r-2.south);
-  \draw[forte] (m-6-1.west |- m-6-2.south) -- (m-6-4.east |- m-6-2.south);
+  \draw[forte] (m-5-1.west |- m-5-2.south) -- (m-5-4.east |- m-5-2.south);
   \foreach \c in {2,3}
-    \draw[divisao] (m-1-\c.west |- m-1-2.north) -- (m-7-\c.west |- m-7-2.south);
+    \draw[divisao] (m-1-\c.west |- m-1-2.north) -- (m-6-\c.west |- m-6-2.south);
   % As marcas.
-  \foreach \r in {2,...,6} \node[marca] at (m-\r-2) {};
+  \foreach \r in {2,...,5} \node[marca] at (m-\r-2) {};
   \foreach \r in {3,4} \node[marca] at (m-\r-3) {};
   % Os cinco passos, as duas leituras e a mudança comparada, num bloco só,
   % porque valem iguais nas duas interfaces.
@@ -480,12 +463,12 @@ Cada \gls{rodada} acrescenta um contraste: a primeira, o da
     React com \texttt{useReducer} × Solid com mensagem\par
     React com RxJS × Solid com RxJS\par\smallskip
     \textit{mudança comparada}\par
-    quarentena e filtro, sobre a 1.ª rodada e em cada coluna nova};
+    volta empurrada e filtro, sobre a 1.ª rodada e em cada coluna nova};
 
   % Legenda.
   \matrix[matrix of nodes, anchor=north west, column sep=3pt, inner sep=0pt,
       nodes={anchor=base west, font=\scriptsize}] (leg)
-      at ([yshift=-0.35cm]m-7-1.south west) {
+      at ([yshift=-0.35cm]m-6-1.south west) {
     |[marca, yshift=0.5ex]| {} & a interface entra na rodada &[0.45cm]
     |[corte]| {sai} & se o prazo apertar &[0.45cm]
     |[amostra]| {} & passo da 1.ª rodada \\
@@ -496,16 +479,18 @@ Cada \gls{rodada} acrescenta um contraste: a primeira, o da
 \small Fonte: elaborado pelo autor.
 \end{figure}
 
-Na primeira \gls{rodada}, as cinco interfaces se implementam nas quatro
-\glspl{tecnologia}, 20 implementações, cada uma só com o que a
+Na primeira \gls{rodada}, as quatro interfaces se implementam nas quatro
+\glspl{tecnologia}, 16 implementações, cada uma só com o que a
 \gls{tecnologia} traz.
 A \gls{orquestracao} é por atribuição nas quatro, e a \gls{propagacao} é
 manual no Web Component, por re-renderização no Lit e no React e granular no
 Solid.
 
 A segunda \gls{rodada} muda só a forma: refatora o código da primeira
-\gls{rodada} do Login e do Placar ao Vivo, as interfaces em que a
-\gls{combinacao} pesa.
+\gls{rodada} da Reserva de Passagem e do Placar ao Vivo, as duas interfaces
+que trazem a \gls{combinacao}, e juntas levam aos modos declarativos da
+\gls{orquestracao} todos os tipos de \gls{exigencia} dela que o conjunto
+traz.
 O comportamento não muda, e o teste de conformidade e as cenas da primeira
 \gls{rodada} servem de rede.
 São cinco passos por interface, cada um num modo de um eixo, 10 refatorações
@@ -535,16 +520,18 @@ No React com RxJS, os derivados ficam no corpo do componente, uma forma de
 controle, para que o passo seguinte mude só os derivados.
 
 A \emph{mudança comparada} é a única que altera o comportamento em cada interface,
-e nela se lê a viscosidade: a quarentena depois de três falhas seguidas no
-Login, para proteger a conta de quem tenta adivinhar a senha, como na segunda
-versão do painel de \textcite[p. 539]{berry2020}, e o filtro dos jogos de um
-time no Placar ao Vivo, pedido ao servidor 300 ms depois da última tecla, com
-o pedido anterior cancelado, para o usuário achar os jogos do time sem a lista
-mudar a cada letra digitada.
+e nela se lê a viscosidade: a volta empurrada para o dia seguinte à ida,
+quando a nova ida cai depois dela, na Reserva de Passagem, para o usuário que
+adia a ida não ter o Reservar bloqueado por uma volta antes dela, e o filtro
+dos jogos de um time no Placar ao Vivo, pedido ao servidor 300 ms depois da
+última tecla, com o pedido anterior cancelado, para o usuário achar os jogos
+do time sem a lista mudar a cada letra digitada.
+Esse filtro é o comportamento assíncrono que, como reconhece
+\textcite[p. 77]{kiss2014}, nenhum dos casos do 7GUIs testa.
 Ela se faz sobre o código da primeira \gls{rodada} no React e no Solid, e se
 refaz em cada coluna nova, na notação dela: 14 versões ao todo.
-Latências, tentativas, prazos e intervalos ficam fixos no domínio, iguais em
-todas as \glspl{tecnologia}.
+Latências, esperas e intervalos ficam fixos no domínio, iguais em todas as
+\glspl{tecnologia}.
 
 Se o prazo apertar, sai o Solid na primeira \gls{rodada}, com a mudança
 comparada feita sobre o código dele, e o Solid fica só na segunda, como
@@ -553,9 +540,9 @@ O corte se fixou antes da análise, e o Solid da primeira \gls{rodada} se faz
 por último.
 
 Não saem o Web Component, o Lit e o React na primeira \gls{rodada}, a
-mudança comparada feita sobre o código da primeira no React, o Login e o
-Placar ao Vivo na segunda, nem o Solid com mensagem e a leitura dele contra o
-React com \texttt{useReducer}.
+mudança comparada feita sobre o código da primeira no React, a Reserva de
+Passagem e o Placar ao Vivo na segunda, nem o Solid com mensagem e a leitura
+dele contra o React com \texttt{useReducer}.
 \subsection{Os controles e o teste de conformidade}
 \label{sec:conformidade}
 Seis coisas poderiam diferenciar as implementações sem ser o
@@ -704,15 +691,16 @@ Em cada \gls{dc}, a análise aponta a \gls{exigencia} em que a diferença
 aparece, a parte da \gls{notacao} em que está o \gls{sinal-escrito} e o
 passo que a trouxe.
 
-No Login e no Placar ao Vivo, a mesma seção traz a segunda \gls{rodada}, com
-os cinco passos e as duas leituras sem código novo.
+Na Reserva de Passagem e no Placar ao Vivo, a mesma seção traz a segunda
+\gls{rodada}, com os cinco passos e as duas leituras sem código novo.
 Na mudança comparada, entram a saída do \texttt{git diff} da mudança sobre o código
 da primeira \gls{rodada} e a de cada coluna nova da segunda.
 Cada passo entra com as duas listagens lado a lado, a da coluna de que ele
 parte e a da coluna nova, sem o \texttt{+}, o \texttt{-} nem as cores do \texttt{git diff}.
-O anexo guarda só o domínio, que quatro das interfaces têm e o Contador não.
-Como as cinco interfaces se leem inteiras, o avaliador não escolhe a interface
-que dá a evidência de cada \gls{dc}, nem antes nem depois de ver o código.
+O anexo guarda só o domínio, que três das interfaces têm e o Contador não.
+Como as quatro interfaces se leem inteiras, o avaliador não escolhe a
+interface que dá a evidência de cada \gls{dc}, nem antes nem depois de ver o
+código.
 
 Nas dependências ocultas, a leitura responde, por \gls{exigencia}, a três
 perguntas adaptadas de \textcite[p. 119]{courtney2003}: o que um evento faz
@@ -749,8 +737,7 @@ ocupar várias linhas.
 A de efeito dominó, quantas outras ações restauram a consistência, se lê no
 registro das edições, na ordem em que se fizeram, e a edição que se repete
 para restaurar a consistência conta nas duas.
-O Contador, a Reserva de Passagem e a Planilha ficam sem rótulo de
-viscosidade.
+O Contador e a Planilha ficam sem rótulo de viscosidade.
 A prolixidade tem ainda o apoio de uma contagem das linhas não vazias e sem
 comentários de cada implementação, sem o domínio e o estilo, e com a
 \gls{montagem} da tela onde ela estiver: no Web Component, o texto em
@@ -800,8 +787,8 @@ Nela ficam as posições de uma célula \emph{dividida}, cada uma com a interfac
 movimento dessa célula entre as \glspl{rodada} se lê por \gls{exigencia}.
 A \gls{exigencia} que só uma interface traz leva a marca \emph{uma interface},
 porque ali a \gls{posicao} não se separa da interface.
-Nas colunas da segunda \gls{rodada}, a que o Login e o Placar ao Vivo não
-trazem leva \emph{fora da rodada}.
+Nas colunas da segunda \gls{rodada}, a que a Reserva de Passagem e o Placar
+ao Vivo não trazem leva \emph{fora da rodada}.
 Esses rótulos e marcas são deste trabalho, e não de uma fonte.
 
 A \gls{adequacao} fica fora das duas tabelas, numa subseção própria, depois
@@ -926,8 +913,8 @@ segue a forma que a documentação da \gls{tecnologia} mostra.
 
 Atribuir as diferenças aos passos supõe que os efeitos deles se somam.
 O quadrado do React e do Solid nas três \glspl{orquestracao}, na segunda
-\gls{rodada}, só verifica, no Login e no Placar ao Vivo, se a diferença
-entre os dois varia com a \gls{orquestracao}.
+\gls{rodada}, só verifica, na Reserva de Passagem e no Placar ao Vivo, se a
+diferença entre os dois varia com a \gls{orquestracao}.
 Fica em aberto se a passagem ao JSX, do Lit ao React, altera a leitura da
 \gls{propagacao} que o passo do Web Component ao Lit muda.
 Na viscosidade, a menor saída que se achou não prova ser a menor possível, e
