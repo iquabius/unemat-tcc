@@ -37,14 +37,15 @@
 - Conferido: 2026-11-28; na cópia do Solid 2.0, em 2026-12-03.
 
 * [[file:../comparacao.org::Fora o passo de controle, cada passo][comparacao: Fora o passo de controle, cada passo]], sem página (o reconcile)
-- Frase: “A documentação do Solid manda passar pelo =reconcile= o estado
-  novo feito de objetos novos, como o que o /reducer/ devolve, para
-  casá-lo com o anterior e avisar só o que mudou (SolidJS, 2026g); com
-  ele, o que o passo ao Solid com mensagem muda na propagação dependeria
-  de como o estado chega ao =reconcile=: a cada lote do Placar ao Vivo
-  depois dos primeiros, com o =reconcile= aplicado à raiz do estado, o
-  Solid recalcula na tela as mesmas 18 expressões que o Solid de origem,
-  e, com uma cópia profunda do estado antes dele, de 5 a 7.”
+- Frase: “A documentação do Solid manda casar com o anterior o estado
+  novo feito de objetos novos, como o que o /reducer/ devolve, numa
+  projeção com chave ou pelo =reconcile=, para avisar só o que mudou
+  (SolidJS, 2026g); com o =reconcile=, o que o passo ao Solid com
+  mensagem muda na propagação dependeria de como o estado chega a ele: a
+  cada lote do Placar ao Vivo depois dos primeiros, com o =reconcile=
+  aplicado à raiz do estado, o Solid recalcula na tela as mesmas
+  expressões que o Solid de origem, e, com uma cópia profunda do estado
+  antes dele, só uma parte delas.”
 - Trecho: “When the new array holds new objects, such as a fresh server
   response, nothing matches them to the old ones; reconcile that inside a
   projection with a key, or with `reconcile`.” (l. 144); “Each response
@@ -71,5 +72,9 @@
   causa provável, registrada nos achados, não se leu no código. Até
   2026-12-03, a oração dizia só o efeito, pela medida de 2026-11-10 no
   Solid 1.x (tcc-9pzo), de 5 expressões com o =reconcile= contra 18
-  (escolha do autor de 2026-12-03).
-- Conferido: 2026-12-03.
+  (escolha do autor de 2026-12-03). Até 2026-12-06, a frase dizia que a
+  documentação “manda passar pelo =reconcile=”, que a l. 144 dá ao lado
+  da projeção com chave, e trazia os números da medida (18 e de 5 a 7),
+  de um Placar que ainda marcava o palpite em cada linha (escolhas do
+  autor de 2026-12-06).
+- Conferido: 2026-12-03; a l. 144, de novo, em 2026-12-06.
