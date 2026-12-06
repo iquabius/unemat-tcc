@@ -4,8 +4,7 @@ Cada interface do /benchmark/ de notação tem uma pasta, e cada
 tecnologia uma subpasta por versão em =nucleo/=, com as implementações
 do núcleo, as que a análise lê: o Web Component, o Lit, o React e o
 Solid, e, na rodada da refatoração, as cinco colunas dela na Reserva de
-Passagem e no Placar ao Vivo, que o Login também tem, fora da análise
-desde 05/12/2026 (ADR 0029)
+Passagem e no Placar ao Vivo (ADR 0029)
 (=interfaces-graficas/<interface>/nucleo/<tecnologia ou coluna>[+<mudanças>]/=).
 Os grupos opcionais, =entorno/=, sem interface desde 2026-11-09, com o
 Cycle.js nos trabalhos futuros, e =reserva/=, estão no
@@ -26,8 +25,9 @@ conjunto em 2026-11-09 e do repositório em 2026-11-10. O Web Component
 com /signals/, que saiu da análise e ficou com o código mantido em
 =fora/=, saiu do repositório em 2026-11-11, por decisão do autor de
 2026-11-10, e o
-commit anterior ao da remoção o tem. O =git log=
-recupera tudo.
+commit anterior ao da remoção o tem. O Login com Quarentena saiu do
+conjunto e do repositório em 2026-12-05 (ADR 0002), e o commit
+anterior ao da remoção o tem. O =git log= recupera tudo.
 
 * Pré-requisito: Node.js
 
@@ -64,8 +64,7 @@ recupera tudo.
 
   A rodada da refatoração acrescenta, na Reserva de Passagem e no Placar
   ao Vivo, uma subpasta por versão, duas por implementação,
-  com a forma dita no [[file:AGENTS.md][interfaces-graficas/AGENTS.md]];
-  o Login tem as mesmas, fora da análise desde 05/12/2026 (ADR 0029).
+  com a forma dita no [[file:AGENTS.md][interfaces-graficas/AGENTS.md]].
 
 * Capturas de tela
 

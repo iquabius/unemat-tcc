@@ -14,10 +14,9 @@ dela (o `dominio.ts`, que o Contador não tem, o `estilo.css`, o
 uma subpasta por tecnologia em
 até três grupos (ADR 0025): `nucleo/`, com as implementações do
 núcleo, as que a análise lê (ADR 0013), o Web Component, o Lit, o React
-e o Solid nas cinco interfaces e, na rodada da refatoração, as cinco
+e o Solid nas quatro interfaces e, na rodada da refatoração, as cinco
 colunas dela, todas com pasta na Reserva de Passagem e no Placar ao
-Vivo (ADR 0029) e também no Login, cujas pastas da rodada ficam fora
-da análise desde 05/12/2026; e, opcional, `entorno/`, a do entorno
+Vivo (ADR 0029); e, opcional, `entorno/`, a do entorno
 do núcleo, que nenhuma interface tem desde 09/11/2026, quando o Lit e o
 Solid passaram a `nucleo/`; o Cycle.js, que iria para lá, foi aos
 trabalhos futuros (ADR 0042). O terceiro grupo, `reserva/`, também é
@@ -86,7 +85,7 @@ A especificação de cada interface é
 `interfaces-graficas/openspec/specs/<interface>/spec.md`, no esquema
 *spec-driven* do OpenSpec 1.14.1, fixado em `package.json` (ADR 0030).
 `<interface>` é o nome da pasta da interface em `interfaces-graficas/`
-(`reserva-de-passagem`, `login-com-quarentena`), a "capacidade" do OpenSpec. O
+(`reserva-de-passagem`, `placar-ao-vivo`), a "capacidade" do OpenSpec. O
 `README.org` da interface fica com a apresentação (a origem, onde está o
 domínio, como rodar os testes) e aponta para o `spec.md`, sem repetir regra
 nem mensagem. O fluxo de agente do OpenSpec fica de fora: nada de
@@ -215,10 +214,10 @@ duas pastas e se grava num `.diff`, sem commit nem ramo por versão
 - **A pasta.** A versão fica ao lado da pasta da tecnologia, no mesmo
   grupo, com as mudanças que ela tem depois de "+": a mudança comparada
   sobre o código da primeira rodada em
-  `login-com-quarentena/nucleo/react+quarentena/`, e, em cada passo da
+  `reserva-de-passagem/nucleo/react+volta/`, e, em cada passo da
   rodada da refatoração, a refatoração numa pasta da coluna nova, como
   `nucleo/react-reducer/`, e a mesma mudança na notação nova, como
-  `nucleo/react-reducer+quarentena/`; o primeiro passo de cada tecnologia
+  `nucleo/react-reducer+volta/`; o primeiro passo de cada tecnologia
   parte de `nucleo/<tecnologia>/`, e os outros, da coluna do passo
   anterior (seção "Rodada da refatoração e entorno do núcleo: uma
   pasta por versão"). A primeira rodada fica
@@ -256,7 +255,7 @@ duas pastas e se grava num `.diff`, sem commit nem ramo por versão
   `cenas/<mudança>.mts` exporta `cenas` e acrescenta ou substitui
   cenas pelo nome.
 - **Os `.diff`.** `<interface>/comparacoes/<origem>..<destino>.diff`
-  (`react..react+quarentena.diff`), gravados por um script a partir da
+  (`react..react+volta.diff`), gravados por um script a partir da
   lista das arestas do grafo, só com os arquivos versionados (sem
   `dist/` nem `node_modules/`) e sem o `README.org` da pasta (seção
   "Receita, fontes e registro de cada mudança"), e conferidos por um
@@ -277,7 +276,7 @@ ordem em todas (ADR 0029). O nome novo do domínio entra no commit da
 especificação, que vem antes de todas as tecnologias que o importam, como
 o `CanalDaSessao` e o `AVISO_DE_SAIDA` do Login em 11/11/2026. O estilo
 do controle novo, no `estilo.css`, entra no commit da primeira
-tecnologia que o mostra, como o do Exibir do Login, no do Web
+tecnologia que o mostra, como foi o do Exibir do Login, no do Web
 Component: o `--conferir` desse commit diz se ele mudou as capturas das
 outras. A troca de um nome do domínio vai num commit só, com todas as
 tecnologias, porque um commit por tecnologia quebraria a construção das
@@ -292,7 +291,7 @@ porquê de cada commit vai na mensagem dele.
 Passos do *delta spec*:
 
 1. `npm run openspec -- new change <nome>`, com o nome em português, em
-   *kebab-case*, verbo e objeto (`acrescentar-quarentena-ao-login`). Na
+   *kebab-case*, verbo e objeto (`empurrar-volta-pela-ida`). Na
    pasta `interfaces-graficas/openspec/changes/<nome>/`:
    - `proposal.md`: o porquê, com o ADR de origem; o que muda; a interface
      modificada, em `### Modified Capabilities`; o impacto, com as
@@ -419,8 +418,8 @@ quebraria, vale o contrato, e o `README.org` diz a forma recusada.
 ### O registro por pasta: `README.org`
 
 Cada pasta de implementação ou de versão
-(`login-com-quarentena/nucleo/react/`, `nucleo/react+quarentena/`,
-`nucleo/react-reducer+quarentena/`) tem um `README.org` ao lado do código,
+(`reserva-de-passagem/nucleo/react/`, `nucleo/react+volta/`,
+`nucleo/react-reducer+volta/`) tem um `README.org` ao lado do código,
 no git, que entra no commit da pasta. O nome segue a convenção dos
 arquivos de nome padronizado (`README.org`, `AGENTS.md`), e as
 minúsculas ficam para os nomes que o projeto inventa. A nota da tarefa
@@ -477,20 +476,21 @@ viscosidade e as DCs da modificação, também:
 
 A citação do código da pasta é literal, para se achar por busca no
 código: a declaração ou a chamada como está escrita
-(`private tentar()`, `this.controlador?.abort();`,
-`@state() private situacao: Situacao = "desconectado";`), com
+(`private tratarEnvio(evento: SubmitEvent)`,
+`this.controlador?.abort();`,
+`@state() private tipo: TipoDeViagem = TIPOS_DE_VIAGEM.ida;`), com
 reticências no trecho cortado (`addEventListener("click", ...)`), e,
 onde a frase só nomeia a função, a variável ou o componente, o
-identificador sem parênteses nem atributos (`tentar`, `encerrarSessao`).
+identificador sem parênteses nem atributos (`tratarEnvio`,
+`erroDaVolta`).
 Vale também na receita, onde
 a forma da citação não muda o plano. O código de antes da mudança e o
 defeito introduzido de propósito se citam como estavam, ou se
-descrevem; a rota recusada, na forma que teria no código da pasta
-(`onClick={[tentar, nome]}`); a API de uma biblioteca e a forma que uma
+descrevem; a rota recusada, na forma que teria no código da pasta; a API de uma biblioteca e a forma que uma
 fonte valida, como a documentação as escreve (`HTMLElement.focus()`,
 `<Show>`); o comando do shell, como se digita, com um marcador no
 lugar do que varia (`npm run conformidade --
-login-com-quarentena/<tecnologia>`); e o elemento do HTML, pela
+reserva-de-passagem/<tecnologia>`); e o elemento do HTML, pela
 etiqueta (`<tr>`) (decisão do autor de 11/11/2026, tcc-j2qd).
 
 O que vale para mais de uma pasta vai a
@@ -521,10 +521,11 @@ as pastas da coluna `web-component-effect` os registraram de novo no
   conta" da Reserva; a
   função que só daria nome a um `!`, a um `===` ou a um `.some(Boolean)`
   não entra. A escolha entre os valores pelo estado
-  (`MENSAGENS[situacao]`), a conversão do resultado para a tela (o
-  `!podeEntrar(...)` do `disabled`) e a junção de resultados já calculados se escrevem
+  (`pausado ? ROTULOS.retomar : ROTULOS.pausar`, no Placar), a
+  conversão do resultado para a tela (o `disabled={!idaEVolta}` da
+  Reserva) e a junção de resultados já calculados se escrevem
   no componente, e o rótulo fixo de um controle fica na marcação. O
-  `contrato.md` do Login, do Placar ao Vivo e da Reserva de Passagem
+  `contrato.md` do Placar ao Vivo e da Reserva de Passagem
   diz, no Derivado, de que regra sai cada derivado.
 - As escolhas de projeto seguem um contrato de responsabilidades comum
   às tecnologias da interface, fixado antes da leitura da primeira
@@ -617,7 +618,7 @@ as pastas da coluna `web-component-effect` os registraram de novo no
   17/11/2026):
   - o que o esqueleto já escreve, como o rótulo de um controle que
     muda com o estado, que por isso vem do domínio (o rótulo fixo,
-    como o "Sair" do Login, fica na marcação), ou o `value` de uma
+    como o "Reservar" da Reserva, fica na marcação), ou o `value` de uma
     opção, entra por `${...}`:
     `<button type="button" class="pausa">${ROTULOS.pausar}</button>`,
     no Placar, e `<option value="${TIPOS_DE_VIAGEM.ida}">...`, na
@@ -625,14 +626,13 @@ as pastas da coluna `web-component-effect` os registraram de novo no
   - o que fica vazio no esqueleto, como a mensagem da região de
     status, entra pelo `textContent` que o `connectedCallback` escreve
     ou chama, como as que os tratadores escrevem depois:
-    `this.situacao.textContent = MENSAGENS.aguardando;`, no Placar, e
-    `MENSAGENS.desconectado`, no Login.
+    `this.situacao.textContent = MENSAGENS.aguardando;`, no Placar.
 
   As partes repetidas seguem a regra do começo deste item.
 - No Lit (`<interface>/nucleo/lit/`), a implementação é a do Web
   Component da interface em tudo que não é a ligação do estado com a tela
   e a cópia do dado (decisões do autor em 25/10/2026, tcc-cp6c e
-  tcc-f50c) e, no Login e no Placar ao Vivo, a estrutura do
+  tcc-f50c) e, no Placar ao Vivo, a estrutura do
   estado, que é a do React, como a documentação dele recomenda (ADR
   0048): a mesma classe, registrada
   com `customElements.define`, a mesma orquestração e o mesmo gancho de
@@ -643,8 +643,8 @@ as pastas da coluna `web-component-effect` os registraram de novo no
   - sem *shadow DOM*: `createRenderRoot()` devolve o próprio elemento,
     para o `estilo.css` comum valer;
   - o estado que a tela mostra é `@state()`, inclusive o que o Web
-    Component guarda como estado da coordenação, como os segundos do
-    Login, com o porquê num comentário; a conexão do Placar, não: a tela
+    Component guarda como estado da coordenação, como a `chegada` do
+    último lote do Placar, com o porquê num comentário; a conexão do Placar, não: a tela
     mostra a pausa, que o Lit guarda em `pausado`, como o React, e o
     tratador abre e fecha a conexão, como no Web Component; o
     tratador o altera e o `render()` descreve a tela num *template* do
@@ -660,7 +660,7 @@ as pastas da coluna `web-component-effect` os registraram de novo no
     onde a identidade do nó de cada item importa: onde os itens se
     reordenam, ou entram e saem do meio da lista, em que o `map`
     reaproveitaria o nó da linha removida para a seguinte; nenhuma das
-    cinco o pede;
+    quatro o pede;
   - o campo de texto leva o estado pelo `.value` quando o programa troca
     o texto dele depois de o usuário o editar, como o Esc da Planilha e,
     até 09/11/2026, a escolha da Busca, porque, depois da edição, o
@@ -669,8 +669,8 @@ as pastas da coluna `web-component-effect` os registraram de novo no
     `.value`. O Lit só
     escreve no campo o valor que mudou desde o último `render()`, e por
     isso o tratador do `@input` copia cada tecla para o estado; o campo
-    que só se lê, como o nome e a senha do Login, só copia, sem
-    `.value`;
+    em que o programa nunca escrevesse, nem ao abrir, só copiaria, sem
+    `.value`, e nenhum Lit das quatro interfaces tem um assim;
   - a orquestração (a requisição, o relógio, a conexão, o ouvinte) se
     escreve como no Web Component, no tratador, no `connectedCallback`
     e no `disconnectedCallback`, que chamam o `super`, e não como no
@@ -734,14 +734,10 @@ comparada e dá duas pastas por interface, a refatoração e a mesma
 mudança feita na notação nova, para a viscosidade (ADR 0050): na
 Reserva, `react-reducer/` e `react-reducer+volta/`, 20 pastas nos
 cinco passos das duas interfaces (seção "Mudança numa especificação").
-O Login tem as mesmas cinco colunas, com a quarentena como mudança
-comparada (`react-reducer/` e `react-reducer+quarentena/`), mais 10
-pastas, que ficam fora da análise desde 05/12/2026, quando o ADR 0029
-pôs a Reserva no lugar do Login na rodada.
 Cada pasta passa no teste de conformidade e nas cenas que o nome dela
 compõe, a base e os módulos das mudanças depois do "+" (seção
 "Mudança numa especificação"): `react-reducer/` nos de `react/`, e
-`react-reducer+quarentena/` nos de `react+quarentena/`. O nome da coluna (`react-reducer`) entra no
+`react-reducer+volta/` nos de `react+volta/`. O nome da coluna (`react-reducer`) entra no
 `TECNOLOGIAS` do `implementacoes-web.mts` no commit da primeira pasta
 dela; os *workspaces* do `package.json` já cobrem toda subpasta de
 `nucleo/` e de `entorno/`. As colunas, em `nucleo/`, que nas pastas
@@ -791,24 +787,25 @@ O protótipo do Login testou em 10/11/2026 a do React, com a limpeza ao
 sair da tela (ADR 0029). Em 03/12/2026, o autor decidiu as formas
 abaixo: as três primeiras no começo da rodada (notas da tcc-e0ef e da
 tcc-prmz), e a última no meio dela, com o registro no `README.org` da
-pasta `login-com-quarentena/nucleo/solid-rxjs/`:
+pasta `login-com-quarentena/nucleo/solid-rxjs/`, que saiu com o Login
+em 05/12/2026 (o commit anterior ao da remoção a tem), e no de
+`reserva-de-passagem/nucleo/solid-rxjs/`:
 
 - a ponte do React ao RxJS é a loja preguiçosa do protótipo da
   tcc-uhhg, escrita no `src/main.tsx` ao lado do *reducer*, sem
   `useEffect`;
-- a inscrição do RxJS se conta à parte do `contarAbertos()` do Login e
-  do `contarConexoes()` e do `contarRelogios()` do Placar ao Vivo, pelo
-  `registrarInscricao()` e o `contarInscricoes()` do `dominio.ts` das
-  duas, e também da Reserva de Passagem, à parte do `contarAbertos()`
-  dela, e o teste confere zero nos cenários da limpeza ao sair da tela;
+- a inscrição do RxJS se conta à parte do `contarConexoes()` e do
+  `contarRelogios()` do Placar ao Vivo e do `contarAbertos()` da Reserva
+  de Passagem, pelo `registrarInscricao()` e o `contarInscricoes()` do
+  `dominio.ts` das duas, e o teste confere zero nos cenários da limpeza ao sair da tela;
   somada às outras contagens, ela mudaria os números que a base confere
   com a tela aberta;
 - no React com derivados no RxJS, um `map` depois do `scan` devolve a
   vista, o estado com os derivados, guardada no `BehaviorSubject`, e o
   `scan` recomeça dela;
 - a ponte do Solid ao RxJS, no `solid-js` 2, é o *store* derivado da
-  fonte, `createStore<Estado>(() => from(loja.estado$), INICIAL, {`,
-  com `shallow: true,`, que notifica só a chave que mudou, e não o
+  fonte, `createStore<Estado>(() => from(loja.estado$), inicial, {`,
+  no Placar, com `shallow: true,`, que notifica só a chave que mudou, e não o
   `createMemo(() => from(src))` do `CHEATSHEET.md` do `solid-js` 2.0.4,
   que guarda o estado inteiro num valor só. O `shallow` troca os valores
   por referência, como o *setter* do Solid com *reducer*: sem ele, o
@@ -831,8 +828,9 @@ implementação do núcleo num passo só, numa pasta própria, e o passo que
 muda mais de uma coisa se declara. O Lit e o Solid são do núcleo (ADR
 0013), em `nucleo/`, e, das colunas da rodada da refatoração (acima),
 nenhuma parte do Lit. Nenhuma interface tem `entorno/`: o ADR 0042
-levou aos trabalhos futuros, em 10/11/2026, o `cycle/`, que,
-no Login e no Placar ao Vivo, partiria do React com derivados no RxJS,
+levou aos trabalhos futuros, em 10/11/2026, o `cycle/`, que, no
+Login e no Placar ao Vivo, as interfaces da rodada da refatoração de
+então, partiria do React com derivados no RxJS,
 com o Cycle.js (`@cycle/run` 5.7.0, `@cycle/dom` 23.1.0, `xstream`
 11.14.0). O passo mudaria de uma vez a biblioteca de fluxos, o modelo
 de componente, os efeitos, que iriam a *drivers*, e a montagem da
@@ -945,7 +943,7 @@ Placar ao Vivo ("Conformidade desta pasta: 23 de 23") e os da Reserva de Passage
 O `bin/testes-da-revisao.py` o roda nas interfaces que o ramo muda.
 
 - **Relógio falso.** O teste não espera em tempo real a latência de um
-  servidor simulado nem os segundos de uma sessão: o
+  servidor simulado nem os tiques de um relógio: o
   `conformidade/relogio-falso.ts` vai à página antes dos scripts dela
   (`page.addInitScript`) e troca `setTimeout`, `setInterval`,
   `clearTimeout` e `clearInterval` por um relógio que só anda com
@@ -954,8 +952,7 @@ O `bin/testes-da-revisao.py` o roda nas interfaces que o ramo muda.
   escoa antes de cada disparo (item seguinte), e não o `page.clock` do
   Playwright, cuja espera entre os disparos não se mediu com o React, nem
   o `vi.useFakeTimers` do Vitest, que troca os temporizadores do Node, e
-  não os da página (decisões do autor de 12/10/2026 e de 10/11/2026; no
-  Login, o tempo real esperaria 27,5 s).
+  não os da página (decisões do autor de 12/10/2026 e de 10/11/2026).
 - **Escoar.** O React faz a tela e roda os efeitos em mensagens de
   `MessageChannel`, fora do relógio falso: depois de cada clique ou
   digitação, e antes de cada disparo do relógio, o teste espera quatro
@@ -973,17 +970,17 @@ O `bin/testes-da-revisao.py` o roda nas interfaces que o ramo muda.
   elemento na abertura (`tela.guardar`), muda a mensagem e confere que
   o seletor ainda dá nele (`tela.mesmo`) e que ele tem o papel.
 - **Limpeza ao sair da tela.** Na interface que abre requisições, relógios
-  ou inscrições (o Login, o Placar ao Vivo e a Reserva de Passagem; o
+  ou inscrições (o Placar ao Vivo e a Reserva de Passagem; o
   Contador e a Planilha nada abrem, ADR 0029), o
   `dominio.ts` conta o que está aberto numa função em `globalThis`, como o
-  `contarAbertos()` do Login, e a página que hospeda a interface
+  `contarAbertos()` da Reserva, e a página que hospeda a interface
   (`interfaces-graficas/pagina.ts`) a tira da página na rota `#/` e a põe
   de volta sem hash. O teste sai da tela, trocando `location.hash` e
   esperando o `hashchange`, e confere zero **antes** de avançar o
   relógio: uma requisição esquecida terminaria sozinha na latência, e a
   conferência depois dela passaria (achado da revisão do Login,
   12/10/2026). Pelo mesmo motivo, confira a contagem logo depois da ação
-  que deve cancelar, como a tentativa nova do Login.
+  que deve cancelar.
 - Confira que o teste pega erros: introduza na implementação um defeito
   de cada regra (sem o `abort()`, sem a limpeza do efeito, sem o
   `disconnectedCallback`) e veja o cenário certo falhar no `npm run
@@ -1142,7 +1139,10 @@ em `reserva/` (abertura deste arquivo). O Web Component com *signals*, que o
 autor mandou guardar em `fora/` com o código mantido nos comandos daqui
 (decisão de 31/10/2026), saiu do repositório em 11/11/2026, por decisão
 do autor de 10/11/2026, com as capturas; o commit anterior ao da remoção o tem, com
-as pastas `<interface>/fora/web-component-signals/`. Até 25/10/2026, o
+as pastas `<interface>/fora/web-component-signals/`. O Login com
+Quarentena saiu do delineamento e do repositório em 05/12/2026 (ADR
+0002), com as pastas, a especificação e os deltas arquivados; o commit
+anterior ao da remoção tem a pasta `login-com-quarentena/`. Até 25/10/2026, o
 código que saía ia para uma pasta
 `fora-da-analise/`, congelado; a pasta saiu inteira, com a Lista
 filtrável, o Carrinho, o Quadro de tarefas, o conversor de moedas, o

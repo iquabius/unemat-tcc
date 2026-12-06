@@ -7,11 +7,11 @@
 // Os cenários se escrevem em Given-When-Then com os blocos do Vitest, sem
 // biblioteca de BDD:
 //
-//   requisito("Tentativa", () => {
-//     dado('o nome "ana" e a senha "errada"', async () => { ... }, () => {
-//       quando('o usuário clica no "Entrar"', () => tela.clicar(".entrar"), () => {
-//         it("3 conectando", async () => {
-//           expect(await tela.texto(".situacao")).toBe("Conectando…");
+//   requisito("Data real no formato DD/MM/AAAA", (it) => {
+//     dado('"Ida e volta", com a ida em 10/10/2099', async () => { ... }, () => {
+//       quando('o usuário digita "1/1/2100" na volta', () => ..., () => {
+//         it("4 volta mal formatada", async () => {
+//           expect(await tela.data("volta")).toEqual([DATA_INVALIDA, true, true]);
 //         });
 //       });
 //     });

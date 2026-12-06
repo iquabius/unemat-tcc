@@ -3,7 +3,7 @@
 // setInterval, clearTimeout e clearInterval pelos dele, que só andam com
 // avancar(ms), e, quando recebe o início, também o Date.now. Assim o teste
 // não espera em tempo real a latência de um servidor simulado nem os
-// segundos de uma sessão.
+// tiques de um relógio.
 //
 // O React faz a tela e roda os efeitos em mensagens de MessageChannel, fora
 // do relógio: o escoar espera quatro voltas delas, e o avancar escoa antes
