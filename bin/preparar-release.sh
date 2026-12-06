@@ -19,7 +19,10 @@
 #   as da bibliografia, que o bin/anotar-latexdiff.py paginas não gera
 #   sem página alterada. Numa release que já existe, os
 #   arquivos são trocados, e os que não são mais gerados (os PNGs de uma
-#   versão anterior deste script) saem.
+#   versão anterior deste script) saem. A release que ainda tem PDFs de
+#   nome antigo (diff-*) fica como está, porque os links para eles já
+#   circulam, e se edita à mão no GitHub: o script a recusa e para, sem
+#   tocar as tags seguintes.
 #
 # Não publica o rascunho: o autor o confere e publica no GitHub. Numa
 # release já publicada, que continua publicada, o título, o corpo e os
