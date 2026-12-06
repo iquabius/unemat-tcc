@@ -274,7 +274,7 @@ e os arquivos da interface que citam a regra, com `npm run
 conferir-especificacao` antes, e depois um commit por tecnologia, na mesma
 ordem em todas (ADR 0029). O nome novo do domínio entra no commit da
 especificação, que vem antes de todas as tecnologias que o importam, como
-o `CanalDaSessao` e o `AVISO_DE_SAIDA` do Login em 11/11/2026. O estilo
+o `CanalDaSessao` e o `AVISO_DE_SAIDA` do Login em 10/11/2026. O estilo
 do controle novo, no `estilo.css`, entra no commit da primeira
 tecnologia que o mostra, como foi o do Exibir do Login, no do Web
 Component: o `--conferir` desse commit diz se ele mudou as capturas das
