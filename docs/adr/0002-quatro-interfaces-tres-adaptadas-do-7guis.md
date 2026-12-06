@@ -26,11 +26,12 @@ Critérios:
   remoção), e o que aparece numa só leva a marca "uma interface" na
   tabela por exigência (decisões do autor de 04/12/2026 e, as formas,
   de 06/12/2026);
-- a orquestração de eventos e o gerenciamento de estado pesam, cada
-  um, em pelo menos uma interface;
+- a orquestração de eventos e o gerenciamento de estado pesam no mesmo
+  número de interfaces;
 - o código listado cabe no texto: o que nenhum passo da segunda rodada
   lê não se lista dez vezes, e cada interface além da base traz um
-  tipo de exigência que as outras não trazem.
+  tipo de exigência que as outras não trazem (decisão do autor de
+  06/12/2026).
 
 Quatro interfaces, três adaptadas do 7GUIs:
 
@@ -133,8 +134,9 @@ comparações e as capturas refeitas; com o Login, saem do repositório
 as quatro colunas da primeira rodada, as cinco da segunda e as sete da
 quarentena e as que estavam fora da análise, com a especificação, os
 testes e as capturas, que o git
-guarda; a orquestração pesa sozinha só no Placar ao Vivo, e não mais
-em duas interfaces como o estado; as formas O2 prazo e O6 "a
+guarda; a orquestração pesa sozinha só no Placar ao Vivo, e o estado,
+só na Planilha, e o mesmo número nos dois eixos depende da Reserva de
+Passagem, que junta os dois; as formas O2 prazo e O6 "a
 tentativa seguinte funciona" saem do conjunto, e a O1 substituição
 fica só no filtro do Placar, na mudança comparada; o E3 e o O5 ficam
 só na Reserva de Passagem; as formas O1 ignorar (a Reserva), O3 uma só
