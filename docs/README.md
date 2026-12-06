@@ -185,6 +185,9 @@ Em `docs/processo/`, o projeto e as ferramentas:
 - `versoes.md` (Referência): o marco, a mensagem e os PDFs de uma versão;
 - [Ramo, revisão e commits no TCC](processo/ramo-revisao-e-commits.md) (Referência):
   como abrir a worktree, revisar a série, marcar a ponta e conferir cada commit;
+- [Cartucho do laço de operação](processo/laco-de-operacao.md) (Referência):
+  os comandos de teste, o formato dos cenários, o TDD e a força dele,
+  para a skill `laco-de-operacao`;
 - `casos-raros-do-merge.md` (Referência): o conflito no merge, o ramo
   com commits a mais e a reescrita de mensagem no ramo principal;
 - `projeto-de-2017.md` (Referência): o projeto de 2017 e o que mudou;
