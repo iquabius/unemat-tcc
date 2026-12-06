@@ -18,7 +18,10 @@ Este filtro junta as chaves citadas em cada lado, do tcc.tex e dos
 arquivos do \\input, do \\include e do \\loadglsentries (o glossário
 também cita), com os comentários fora, e põe antes do
 \\begin{document} da saída do latexdiff a lista das chaves que só o
-VELHO.tex cita (saiu) e das que só o NOVO.tex cita (entrou). Conta todo
+VELHO.tex cita (saiu) e das que só o NOVO.tex cita (entrou). As que
+saíram vão também a um \\nocite, no \\AtBeginDocument: a citação apagada
+que o latexdiff põe num comentário %DIFDELCMD, como o \\nocite apagado,
+não chega ao biblatex, e a referência sumiria da lista. Conta todo
 comando com "cite", em minúsculas, no nome (\\cite, \\textcite,
 \\parencite, \\nocite...), também dentro de um literal, com as chaves de
 cada grupo e, nos \\cites, de todos os grupos. Um
@@ -132,6 +135,10 @@ def bloco(saiu, entrou):
               "\\@ifpackageloaded{biblatex}{%"]
     linhas += ["  \\csdef{DIFbib@saiu@%s}{}%%" % c for c in sorted(saiu)]
     linhas += ["  \\csdef{DIFbib@entrou@%s}{}%%" % c for c in sorted(entrou)]
+    # A citação apagada num comentário %DIFDELCMD (o \nocite apagado) não
+    # chega ao biblatex, e a referência sumiria da lista sem marca.
+    if saiu:
+        linhas.append("  \\AtBeginDocument{\\nocite{%s}}%%" % ",".join(sorted(saiu)))
     linhas += [
         # A cor do lua-ul, ou a do texto no pdflatex, vale até o fim do
         # grupo que o biblatex abre em cada referência. O \DIFfundo do

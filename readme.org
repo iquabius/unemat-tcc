@@ -745,7 +745,9 @@
    =bin/bibliografia-no-latexdiff.py=, que compara as chaves citadas
    nos dois lados: o =biblatex= conta a citação apagada do =\DIFdel=
    como as outras e monta a lista na compilação, que o =latexdiff= não
-   vê. No latexdiff ao vivo, a obra cuja entrada também saiu
+   vê. As chaves que saíram vão também a um =\nocite=, porque a citação
+   apagada que o =latexdiff= põe num comentário =%DIFDELCMD= não chega
+   ao =biblatex=. No latexdiff ao vivo, a obra cuja entrada também saiu
    do =refs.bib= não sai na lista, porque o =.bib= é só o da árvore.
    Com o =\nocite{*}= num dos lados, nenhuma se marca. A mudança no
    resto de um verbete, na classe e

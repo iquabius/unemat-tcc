@@ -203,7 +203,9 @@
 # lados, nos .tex originais de VELHO e NOVO, e pinta a referência que só
 # o velho cita no fundo vermelho forte e a que só o novo cita no verde
 # forte (no pdflatex, em vermelho e em azul), salvo com o \nocite{*} num
-# dos lados, quando nenhuma se marca.
+# dos lados, quando nenhuma se marca. As chaves que saíram vão também a
+# um \nocite no preâmbulo: a citação apagada que o latexdiff põe num
+# comentário %DIFDELCMD, como o \nocite apagado, não chega ao biblatex.
 # A marca não passa pelo \DIFfundo, como o realce das listagens: o
 # biblatex monta a referência aos pedaços, e o filtro usa a forma de
 # declaração do \highLight, que vale até o fim do grupo da referência.
