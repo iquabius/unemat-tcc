@@ -274,7 +274,7 @@ e os arquivos da interface que citam a regra, com `npm run
 conferir-especificacao` antes, e depois um commit por tecnologia, na mesma
 ordem em todas (ADR 0029). O nome novo do domínio entra no commit da
 especificação, que vem antes de todas as tecnologias que o importam, como
-o `CanalDaSessao` e o `AVISO_DE_SAIDA` do Login em 11/11/2026. O estilo
+o `CanalDaSessao` e o `AVISO_DE_SAIDA` do Login em 10/11/2026. O estilo
 do controle novo, no `estilo.css`, entra no commit da primeira
 tecnologia que o mostra, como foi o do Exibir do Login, no do Web
 Component: o `--conferir` desse commit diz se ele mudou as capturas das
@@ -1137,8 +1137,8 @@ contratos e os textos que as citam se alinham em commits próprios
 (decisão do autor de 02/12/2026). Fica só o que o autor mandar guardar
 em `reserva/` (abertura deste arquivo). O Web Component com *signals*, que o
 autor mandou guardar em `fora/` com o código mantido nos comandos daqui
-(decisão de 31/10/2026), saiu do repositório em 11/11/2026, por decisão
-do autor de 10/11/2026, com as capturas; o commit anterior ao da remoção o tem, com
+(decisão de 31/10/2026), saiu do repositório em 10/11/2026, no dia da
+decisão do autor, com as capturas; o commit anterior ao da remoção o tem, com
 as pastas `<interface>/fora/web-component-signals/`. O Login com
 Quarentena saiu do delineamento e do repositório em 05/12/2026 (ADR
 0002), com as pastas, a especificação e os deltas arquivados; o commit

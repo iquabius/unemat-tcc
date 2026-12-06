@@ -16,7 +16,7 @@ o nome acessível "Incrementar", como o *Counter* de Kiss, um campo só de
 leitura e um botão (p. 17). Não há outro controle: o valor não diminui
 nem volta a 0. O valor aparece como o número, sem formatação. O 0
 inicial tem nome onde a tecnologia recebe o valor de fora: o atributo
-`valor-inicial` no Web Component e no Web Component com *signals*, e a
+`valor-inicial` no Web Component e no Lit, e a
 *prop* `valorInicial` no React e no Solid.
 
 #### Scenario: 1 abre com o valor 0
