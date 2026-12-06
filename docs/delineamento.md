@@ -9,8 +9,9 @@ nas limitações de `texto/intro.org`, no parágrafo que abre por "O
 delineamento tem limitações".
 
 **Conclusão (10/11/2026, revista em 21/11/2026, em 02/12/2026 e em 05/12/2026).** O delineamento fixa a
-linguagem e o modelo de computação (TypeScript, só na web), a
-especificação de cada interface, o domínio, as duas regras comuns da
+linguagem e o modelo de computação (TypeScript, só na web), as quatro
+interfaces (sem o Login com Quarentena desde 05/12/2026, ADR 0002) e a
+especificação de cada uma, o domínio, as duas regras comuns da
 primeira rodada (mensagens de status anunciadas; limpeza ao sair da
 tela), a aparência, num `estilo.css` comum fora da notação, e as
 dependências: cada implementação usa só o que a tecnologia traz. O
@@ -53,7 +54,7 @@ que se confunde com o desenho da tela (`GLOSSARY.md`, Delineamento).
 | Versões | fixadas no `package-lock.json`; o `solid-js` na 2.0 desde 03/12/2026 | `texto/comparacao.org`, nota `versoes`, até a 1.9; `docs/achados-das-implementacoes.md`, entrada de 03/12/2026; ADR 0013 | controlado |
 | DCs | as 14, percorridas em cada interface e em cada rodada | ADR 0017 | controlado desde 11/10/2026 |
 | Mudança comparada | a mesma mudança, a volta empurrada pela ida na Reserva de Passagem e o filtro dos jogos no Placar ao Vivo, sobre o código da primeira rodada no React e no Solid e em cada coluna nova da segunda; latências, tentativas, prazos e intervalos fixos no domínio | ADRs 0029 e 0050 | em 05/12/2026, as 14 versões prontas: as 4 sobre a primeira rodada (as 2 do filtro, da rodada do código que cresce, que saiu, e as 2 da volta, refeitas em 05/12/2026) e as 10 das colunas novas |
-| Interfaces por tecnologia | o Web Component, o Lit, o React e o Solid implementam as cinco interfaces; a segunda rodada, a Reserva de Passagem e o Placar ao Vivo; o prazo só corta pela ordem fixada antes | ADRs 0013 e 0029 | 20 implementações na primeira rodada, em `nucleo/` |
+| Interfaces por tecnologia | o Web Component, o Lit, o React e o Solid implementam as quatro interfaces; a segunda rodada, a Reserva de Passagem e o Placar ao Vivo; o prazo só corta pela ordem fixada antes | ADRs 0013 e 0029 | 16 implementações na primeira rodada, em `nucleo/` |
 
 ## O que um passo isola
 
@@ -62,9 +63,9 @@ Cada passo do núcleo muda no máximo um modo de um eixo (ADRs 0013 e
 
 | Passo | Rodada | Muda | Fica igual | De onde vem |
 |---|---|---|---|---|
-| Web Component → Lit | primeira, nas cinco interfaces | a propagação, de manual a re-renderização, com a cópia dos mapas das fórmulas e dos valores, que o Web Component altera no lugar, na Planilha; com ela, parte da montagem (o *template* `html` e o `map`) | o modelo de componente (classe que estende `HTMLElement`) e a orquestração por atribuição | ADRs 0013 e 0021 |
-| Lit → React | primeira, nas cinco interfaces | nenhum eixo: é o controle, com a montagem do *template* ao JSX e o modelo de componente da classe à função | a célula (atribuição × re-renderização), a especificação, o domínio | ADR 0013 |
-| React → Solid | primeira, nas cinco interfaces | a propagação, de re-renderização a granular | o JSX, num dialeto um pouco diferente, e a orquestração por atribuição | ADR 0013; [`plataformas/web.md`](plataformas/web.md#tecnologias-por-modelo-de-programação) |
+| Web Component → Lit | primeira, nas quatro interfaces | a propagação, de manual a re-renderização, com a cópia dos mapas das fórmulas e dos valores, que o Web Component altera no lugar, na Planilha; com ela, parte da montagem (o *template* `html` e o `map`) | o modelo de componente (classe que estende `HTMLElement`) e a orquestração por atribuição | ADRs 0013 e 0021 |
+| Lit → React | primeira, nas quatro interfaces | nenhum eixo: é o controle, com a montagem do *template* ao JSX e o modelo de componente da classe à função | a célula (atribuição × re-renderização), a especificação, o domínio | ADR 0013 |
+| React → Solid | primeira, nas quatro interfaces | a propagação, de re-renderização a granular | o JSX, num dialeto um pouco diferente, e a orquestração por atribuição | ADR 0013; [`plataformas/web.md`](plataformas/web.md#tecnologias-por-modelo-de-programação) |
 | React → React com `useReducer` | segunda | a orquestração, de atribuição a mensagem | a propagação, os derivados no corpo | ADR 0029 |
 | React com `useReducer` → React com RxJS | segunda | a orquestração, de mensagem a acumulação, o mesmo *reducer* no `scan` | os derivados no corpo | ADR 0029 |
 | Solid → Solid com mensagem | segunda | a orquestração, de atribuição a mensagem, com o *reducer* que alimenta um *store* | a propagação granular | ADR 0029 |
@@ -96,7 +97,7 @@ código, no *desktop*, até 17/10/2026, com o que cada um acrescentava em
 | Avaliador | uma pessoa só, o autor, que construiu o que avalia, com familiaridade desigual, maior com o React | limitações (Hertzum e Jacobsen 2003, p. 183) e "A avaliação" (Dagit et al. 2006), em `texto/comparacao.org` | — |
 | Origem das implementações | as atuais foram geradas com agentes de IA, em parte a partir de implementações que o autor escrevera antes no CodeSandbox, e não se sabe de quais | "Os controles e o teste de conformidade" de `texto/comparacao.org`, numa frase, desde 01/11/2026; a declaração completa, no apêndice `texto/latex/apendices/ia.tex` | `docs/processo/implementacoes-no-codesandbox.md` |
 | Tamanho das interfaces | pequenas, num tamanho só: a rodada do código que cresce, que as fazia crescer por mudanças acrescentadas, saiu em 02/12/2026 (ADR 0029), e a análise não diz se a diferença se mantém quando o código cresce; o que só aparece em programa grande continua de fora | limitações | Stol e Fitzgerald (2018, p. 11:10) e Green e Blackwell (1998, p. 62), candidatas (`docs/metodo-da-avaliacao.md`, seção "Programas de brinquedo: isolar uma escolha e o limite do tamanho") |
-| Origem do *benchmark* de notação | três interfaces adaptam o 7GUIs (Contador, Reserva de Passagem, Planilha), o Login adapta Berry e Serrano (2020), o Placar ao Vivo, Meijer (2012) | limitações (Sim et al. 2003, p. 76) | ADR 0002 |
+| Origem do *benchmark* de notação | três interfaces adaptam o 7GUIs (Contador, Reserva de Passagem, Planilha), e o Placar ao Vivo adapta Meijer (2012); o Login com Quarentena, que adaptava Berry e Serrano (2020), saiu em 05/12/2026 | limitações (Sim et al. 2003, p. 76) | ADR 0002 |
 
 ## O que cada par isola, DC a DC
 

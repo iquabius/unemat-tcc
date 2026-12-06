@@ -24,9 +24,10 @@ mostram o que só aparece em programa grande (seção "Programas de
 brinquedo: isolar uma escolha e o limite do tamanho").
 
 Em 02/12/2026, a análise fica na web, com quatro tecnologias (Web
-Component, Lit, React e Solid) nas cinco interfaces, 20 implementações
-(ADRs 0002 e 0013), em duas rodadas (ADR 0029): a primeira constrói as
-cinco; a segunda muda só a forma do código da primeira, na Reserva de
+Component, Lit, React e Solid) nas quatro interfaces, 16 implementações
+(ADRs 0002 e 0013; cinco e 20 até 05/12/2026, quando o Login com
+Quarentena saiu), em duas rodadas (ADR 0029): a primeira constrói as
+quatro; a segunda muda só a forma do código da primeira, na Reserva de
 Passagem e no Placar ao Vivo (até 05/12/2026, no Login com Quarentena e
 no Placar), pelo eixo da orquestração, em seis passos por interface
 (cinco desde 05/12/2026, quando o Web Component com Effect saiu), e
@@ -126,7 +127,8 @@ coisa.
   Booker* (§3.5, p. 25) levado à passagem de ônibus; e a planilha, o
   *Cells* (§3.9, p. 49) em oito células numa coluna. O Login com
   Quarentena e o Placar ao Vivo não vêm do 7GUIs: o Login adapta Berry e
-  Serrano (2020), e o Placar, Meijer (2012). De 22/10/2026 a 09/11/2026,
+  Serrano (2020), e o Placar, Meijer (2012). Em 05/12/2026, o Login
+  saiu, e ficaram quatro, três delas do 7GUIs. De 22/10/2026 a 09/11/2026,
   eram sete, com o Desenhador de Círculos (§3.8, p. 40), do 7GUIs, e a
   Busca com Sugestões, sem fonte única. De 19/10/2026 a 22/10/2026, o
   conversor de moedas, o *Temperature Converter* (§3.4, p. 21), ocupava
@@ -153,7 +155,7 @@ coisa.
 - Desfazer e controle de diálogo: o Desenhador de Círculos (§3.8, p. 40)
   trazia o desfazer e o refazer e o diálogo que ajusta o diâmetro do
   círculo escolhido; saiu do conjunto em 09/11/2026 (ADR 0002), e o
-  desfazer não está nas exigências das cinco interfaces
+  desfazer não está nas exigências das quatro interfaces
   (`docs/exigencias-de-coordenacao.md`); antes dele, o desfazer estava no
   Carrinho e no Quadro.
 
@@ -850,3 +852,10 @@ quarentena na mudança comparada (ADRs 0029 e 0050). Mudaram o parágrafo
 do estado da análise, o da viscosidade e a conclusão de "*Benchmark* de
 notação e requisitos do código que cresce"; as tabelas dos protótipos
 ficam como estavam.
+
+Em 05/12/2026, o Login com Quarentena saiu do delineamento (ADR
+0002): a primeira rodada passou a quatro interfaces e 16
+implementações. Mudaram o parágrafo do estado da análise, a origem
+das interfaces e o desfazer fora das exigências; as tabelas dos
+protótipos e as entradas anteriores deste histórico, que contam o
+Login, ficam como estavam.
