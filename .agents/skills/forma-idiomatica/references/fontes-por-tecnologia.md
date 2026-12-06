@@ -21,7 +21,7 @@ busca confere e troca a marca pelo achado.
 
 - 7GUIs: eugenkiss.github.io/7guis, a página das implementações, que
   lista as de cada tecnologia, com o autor e o repositório. Três das
-  cinco interfaces vêm adaptadas dele (ADR 0002).
+  quatro interfaces vêm adaptadas dele (ADR 0002).
 - TodoMVC: todomvc.com e o repositório `tastejs/todomvc`, uma pasta por
   tecnologia em `examples/`.
 - Component Party: component-party.dev, a mesma construção pequena lado
@@ -45,7 +45,9 @@ quando houver.
   7GUIs, TodoMVC e Component Party, a conferir.
 - Nível 3: o time da plataforma, pelo critério do `SKILL.md` (nível 3),
   como o engenheiro do Chromium que a busca de 12/11/2026 do registro
-  do Web Component do Login achou na whatwg/html; o grupo do WICG que
+  do Web Component do Login achou na whatwg/html (o registro saiu com
+  a pasta do Login em 05/12/2026, ADR 0002, e o commit anterior ao da
+  remoção o tem); o grupo do WICG que
   discute os *custom elements*, como lugar onde procurar quem atenda ao
   critério, a conferir.
 - Decisões que fixam a forma: o `createElement` nas partes repetidas

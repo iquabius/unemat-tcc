@@ -84,7 +84,7 @@ Escreva a pergunta concreta antes de buscar: a construção (o estado, o
 derivado, o evento, a limpeza ao sair da tela, a montagem, a
 orquestração de uma tarefa assíncrona), a interface e a tecnologia. "Como
 o Solid cancela a requisição anterior quando chega uma nova?" se busca;
-"como fazer o Login no Solid" não.
+"como fazer a Reserva de Passagem no Solid" não.
 
 Anote a versão fixada (o `package.json` da pasta) e a resolvida (o
 `package-lock.json`). Biblioteca ainda sem pasta, como foi o RxJS

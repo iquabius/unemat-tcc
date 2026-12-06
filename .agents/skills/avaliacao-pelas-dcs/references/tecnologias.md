@@ -16,8 +16,8 @@ o `dominio.ts` é compartilhado e fica fora da notação de cada
 tecnologia, como os estilos, a configuração e os testes
 (ADR 0017).
 
-Os comentários das implementações ("Sem isto, a tentativa continua fora
-da página", no Login do React) são notação secundária escrita por quem
+Os comentários das implementações ("Sem isto, o envio continua fora da
+página", na Reserva de Passagem do React) são notação secundária escrita por quem
 implementou, não pela tecnologia. Servem ao leitor para se orientar e
 não entram como sinal de nenhuma DC.
 
@@ -64,7 +64,7 @@ A partir do Web Component: a mesma classe e a mesma orquestração; o
 `@state()` e o `render()` com o *template* do `html` no lugar das
 escritas na tela; pelo contrato de responsabilidades (ADR 0048), o
 que some da tela sai pela condição no *template*, como no React, e,
-no Login e no Placar ao Vivo, o estado tem a estrutura do React; e o
+no Placar ao Vivo, o estado tem a estrutura do React; e o
 dado trocado por uma cópia, como os mapas da
 Planilha e, até 09/11/2026, a lista do Desenhador de Círculos. O passo
 do Lit ao React é o passo de controle, na mesma célula, e muda a
