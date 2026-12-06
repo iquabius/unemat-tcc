@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # SPDX-FileCopyrightText: 2026 Josias Duarte Busiquia
 # SPDX-License-Identifier: MIT
-# preparar-release.sh — cria ou atualiza, como rascunho, a release de cada tag
+# preparar-release.sh — cria como rascunho, ou atualiza, a release de cada tag
 # (ADR 0024), com o que o bin/gerar-versao.sh deixou em texto/pdf/versoes/.
 #
 #   uso:  bin/preparar-release.sh v0.9 [v0.10 ...]
@@ -64,9 +64,12 @@ for tag; do
 
   notas=$(mktemp)
   bin/anotar-latexdiff.py corpo "$paginas" "$tag" "$base" "$REPO" >"$notas"
-  if gh release view "$tag" >/dev/null 2>&1; then
+  # O edit não muda o isDraft: a release fica no estado que a consulta leu.
+  if estado=$(gh release view "$tag" --json isDraft \
+      -q 'if .isDraft then "rascunho" else "publicada" end' 2>/dev/null); then
     gh release edit "$tag" --title "$tag: $nome" --notes-file "$notas" >/dev/null
   else
+    estado=rascunho
     gh release create "$tag" --draft --verify-tag --title "$tag: $nome" --notes-file "$notas" >/dev/null
   fi
   rm -f "$notas"
@@ -82,5 +85,5 @@ for tag; do
     while read -r velho; do
       gh release delete-asset "$tag" "$velho" --yes
     done || true
-  echo "$tag: rascunho com ${#arquivos[@]} arquivos"
+  echo "$tag: $estado com ${#arquivos[@]} arquivos"
 done
