@@ -78,7 +78,10 @@ ordem do modelo da skill.
   incluído o conserto de defeito, no script com teste próprio, o teste
   que exercita o que ele faz (em geral o `test_<nome>.py` da pasta); o
   script ou a configuração sem teste próprio fica fora, e a mensagem
-  diz por quê.
+  diz por quê. A exceção é o script novo em `bin/`, que nasce com teste
+  próprio, pelo commit do teste vermelho e o do código que o deixa verde
+  (seção "A força"), e só fica sem ele com o motivo dito na mensagem do
+  commit que o cria (decisão do autor de 06/12/2026).
 - Desliga com o motivo na mensagem de commit: o commit só de
   documentação ou de configuração que não muda comportamento que um
   teste observe, que diz que não traz teste e por quê, e a refatoração,
