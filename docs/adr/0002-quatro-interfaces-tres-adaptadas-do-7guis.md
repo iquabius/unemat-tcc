@@ -1,4 +1,4 @@
-# 0002. Cinco interfaces, três adaptadas do 7GUIs
+# 0002. Quatro interfaces, três adaptadas do 7GUIs
 
 04/12/2026, revisto em 05/12/2026. Quem lê a análise encontra o código listado como a maior
 parte das páginas, e a parte que mais pesa não é a que os passos da
@@ -24,7 +24,7 @@ Critérios:
 - o código listado cabe no texto: o que nenhum passo da segunda rodada
   lê não se lista dez vezes.
 
-Cinco interfaces, três adaptadas do 7GUIs:
+Quatro interfaces, três adaptadas do 7GUIs:
 
 - Contador, o *Counter* (§3.3, p. 17), a base: "the essential
   scaffolding" (p. 17), em que a primeira leitura registra o básico de
