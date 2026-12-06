@@ -18,7 +18,8 @@ fica fixo:
 - a **comparação com a mesma mudança** fixa um objetivo e o cumpre em cada
   notação: é o teste de viscosidade de Green e Petre (1996, p. 162), com o
   `git diff` no lugar do tempo de edição (ADR 0029). É a da mudança comparada,
-  a quarentena no Login e o filtro dos jogos no Placar ao Vivo (ADR 0050); os
+  a volta empurrada pela ida na Reserva de Passagem e o filtro dos jogos
+  no Placar ao Vivo (ADR 0050); os
   dois lances que se repetem nas escadas da segunda rodada, comparados entre
   si, têm a mesma forma (seção "Um passo da segunda rodada: ilustração").
 
@@ -389,8 +390,8 @@ chegada, ela não diz o que custa mudar o código depois (leitura nossa).
 
 A comparação que falaria das colunas de chegada é outra: uma mudança preparada
 antes, feita no React e feita no React com `useReducer`. É a da viscosidade
-na segunda rodada: a quarentena no Login e o filtro dos jogos no Placar ao
-Vivo, em cada coluna nova e na de origem (ADR 0050).
+na segunda rodada: a volta empurrada pela ida na Reserva de Passagem e o
+filtro dos jogos no Placar ao Vivo, em cada coluna nova e na de origem (ADR 0050).
 
 ## Amostras de registro pelas DCs
 

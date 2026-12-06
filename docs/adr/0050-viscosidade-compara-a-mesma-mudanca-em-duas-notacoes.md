@@ -27,7 +27,9 @@ A viscosidade compara a mesma mudança em duas notações. Em cada
 interface da segunda rodada, a da refatoração, a mudança comparada é
 uma:
 
-- no Login, a quarentena depois de três falhas seguidas;
+- na Reserva de Passagem, a volta empurrada para o dia seguinte à
+  ida, quando a ida passa dela (desde 05/12/2026, no lugar da
+  quarentena do Login, que saiu da segunda rodada; ADR 0029);
 - no Placar ao Vivo, o filtro dos jogos de um time, pedido ao servidor
   300 ms depois da última tecla, com o pedido anterior cancelado.
 
@@ -68,7 +70,7 @@ A saída de cada comparação vem do `git diff
 --no-index` entre duas pastas e se grava num `.diff`, sem commit nem
 ramo por versão no repositório do TCC. A pasta da versão fica ao lado
 da pasta da tecnologia, no mesmo grupo, com as mudanças que ela tem
-depois de "+" (`nucleo/react+quarentena/`), e a da primeira
+depois de "+" (`nucleo/react+volta/`), e a da primeira
 rodada fica onde está: na mesma profundidade, os caminhos relativos ao
 domínio, ao estilo e à página comum não mudam, e a saída mostra só a
 mudança. Os cenários do teste vão a um módulo por mudança, comum às
@@ -101,7 +103,9 @@ jogos no lugar da frequência como a do Placar ao Vivo, e em
 em 01/12/2026, a repetição contada pelos trechos da mesma edição, e em
 02/12/2026, a comparação só entre as duas notações, com a rodada do
 código que cresce fora da avaliação (ADR 0029), que desfaz as duas
-bases e a ordem nova de 07/11/2026 e a frequência de 09/11/2026.
+bases e a ordem nova de 07/11/2026 e a frequência de 09/11/2026, e em
+05/12/2026, a volta empurrada na Reserva de Passagem, com a Reserva no
+lugar do Login na segunda rodada (ADR 0029).
 
 Em vez de: a mesma mudança também em dois tamanhos, sobre o código da
 primeira rodada e sobre o código que cresceu na rodada que saiu
@@ -163,9 +167,11 @@ pede código novo, que divide os testes de hoje na parte que executa e
 nos módulos de cenários e escolhe os módulos pelo nome da pasta; se as
 pastas não bastarem,
 o código vai a um repositório git à parte, como artefato da pesquisa;
-o Contador, a Reserva
-de Passagem e a Planilha ficam sem rótulo de
-viscosidade; a viscosidade não diz se cresce com o programa, e o
+o Contador, o Login com
+Quarentena e a Planilha ficam sem rótulo de
+viscosidade; a volta empurrada tem as sete saídas curtas e quase
+iguais entre si, 248 linhas em `src/`, contra 798 da quarentena, e os
+rótulos da Reserva têm pouco a mostrar; a viscosidade não diz se cresce com o programa, e o
 código que cresce vai aos trabalhos futuros da conclusão; a ordem
 registrada é a de quem implementou, um caminho entre outros, e a relação entre os
 objetivos indica a ordem sem dar a ótima (Roast e Siddiqi 1996, p. 5);

@@ -152,8 +152,10 @@ distinguia os modos de cada eixo, a pergunta tripla não era
 verificável, e as listas não são passo para o objetivo geral (falha o
 segundo e o quarto).
 
-Custo: a resposta da QP1.1 sai de duas interfaces, o Login e o Placar ao
-Vivo, sem as de gerenciamento de estado; a QP1 diz um espectro, mais longo de ler que
+Custo: a resposta da QP1.1 sai de duas interfaces, a Reserva de
+Passagem e o Placar ao Vivo (desde 05/12/2026, no lugar do Login, ADR
+0029), uma de gerenciamento de estado e uma de orquestração, sem a
+Planilha; a QP1 diz um espectro, mais longo de ler que
 três nomes, e não diz em que modos do código ele se lê, que o leitor
 encontra fora da pergunta; o que não aparece no código, como o desempenho, fica fora;
 o título, a introdução e a análise do Contador em `comparacao.org` se

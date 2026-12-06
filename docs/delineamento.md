@@ -18,7 +18,8 @@ modelo de programação é a célula de dois eixos, a propagação e a
 orquestração (ADR 0021), e o núcleo muda no máximo um modo por passo
 (ADR 0013): na primeira rodada, a propagação, do Web
 Component ao Lit e do React ao Solid, com o passo do Lit ao React como
-controle; na segunda, no Login e no Placar ao Vivo, os cinco passos do
+controle; na segunda, na Reserva de Passagem e no Placar ao Vivo (até
+05/12/2026, no Login e no Placar), os cinco passos do
 ADR 0029, que levam o código até o declarativo nos dois eixos (a
 fileira sequencial ficou sem código em 05/12/2026), e duas leituras
 sem código novo, que com o React contra o Solid fecham o quadrado do
@@ -51,8 +52,8 @@ que se confunde com o desenho da tela (`GLOSSARY.md`, Delineamento).
 | Aparência e comportamento | capturas de cada cena, idênticas entre as tecnologias; o estilo e o *layout* estáticos ficam no `estilo.css` comum da interface, que a tela cita por classes, em *light DOM*, em todas as rodadas, e só o valor que depende do estado entra na notação (até 09/11/2026, a posição do menu do Desenhador de Círculos) | ADR 0041 | controlado; nenhuma implementação chama `attachShadow`, e o Lit desenha no próprio elemento, pelo `createRenderRoot()` |
 | Versões | fixadas no `package-lock.json`; o `solid-js` na 2.0 desde 03/12/2026 | `texto/comparacao.org`, nota `versoes`, até a 1.9; `docs/achados-das-implementacoes.md`, entrada de 03/12/2026; ADR 0013 | controlado |
 | DCs | as 14, percorridas em cada interface e em cada rodada | ADR 0017 | controlado desde 11/10/2026 |
-| Mudança comparada | a mesma mudança, a quarentena no Login e o filtro dos jogos no Placar ao Vivo, sobre o código da primeira rodada no React e no Solid e em cada coluna nova da segunda; latências, tentativas, prazos e intervalos fixos no domínio | ADRs 0029 e 0050 | em 05/12/2026, as 14 versões prontas: as 4 sobre a primeira rodada, da rodada do código que cresce, que saiu, e as 10 das colunas novas |
-| Interfaces por tecnologia | o Web Component, o Lit, o React e o Solid implementam as cinco interfaces; a segunda rodada, o Login e o Placar ao Vivo; o prazo só corta pela ordem fixada antes | ADRs 0013 e 0029 | 20 implementações na primeira rodada, em `nucleo/` |
+| Mudança comparada | a mesma mudança, a volta empurrada pela ida na Reserva de Passagem e o filtro dos jogos no Placar ao Vivo, sobre o código da primeira rodada no React e no Solid e em cada coluna nova da segunda; latências, tentativas, prazos e intervalos fixos no domínio | ADRs 0029 e 0050 | em 05/12/2026, as 14 versões prontas: as 4 sobre a primeira rodada (as 2 do filtro, da rodada do código que cresce, que saiu, e as 2 da volta, refeitas em 05/12/2026) e as 10 das colunas novas |
+| Interfaces por tecnologia | o Web Component, o Lit, o React e o Solid implementam as cinco interfaces; a segunda rodada, a Reserva de Passagem e o Placar ao Vivo; o prazo só corta pela ordem fixada antes | ADRs 0013 e 0029 | 20 implementações na primeira rodada, em `nucleo/` |
 
 ## O que um passo isola
 

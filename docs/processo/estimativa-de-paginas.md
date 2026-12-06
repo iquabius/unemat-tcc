@@ -18,13 +18,13 @@ que traz o assunto, ele os lê aqui, pelo mesmo critério (decisão do
 autor em 04/11/2026).
 
 **Resumo (05/12/2026):**
-- PDF sem anexo: ≈ 265 páginas
-- Análise: ≈ 172
+- PDF sem anexo: ≈ 251 páginas
+- Análise: ≈ 158
 - Anexo de código: ≈ 15
-- PDF com anexo: ≈ 280
+- PDF com anexo: ≈ 266
 
 **Resumo curto:**
-- ≈ PDF s/anexo 265 | análise 172 | anexo 15 | PDF c/anexo 280
+- ≈ PDF s/anexo 251 | análise 158 | anexo 15 | PDF c/anexo 266
 
 **Resumo, detalhes:**
 - Análise: o código e as mudanças do núcleo no corpo
@@ -32,8 +32,8 @@ autor em 04/11/2026).
   da análise (ADR 0017)
 - Delineamento: o núcleo, oito células; a 1.ª rodada nas cinco
   interfaces, em quatro tecnologias; a 2.ª com cinco passos e sete
-  leituras no Login e no Placar ao Vivo, e a mudança comparada sobre o
-  código da 1.ª e em cada coluna nova (ADR 0029)
+  leituras na Reserva de Passagem e no Placar ao Vivo, e a mudança
+  comparada sobre o código da 1.ª e em cada coluna nova (ADR 0029)
 - Em aberto: os passos da 2.ª rodada lado a lado, sem número até a
   medição no PDF da tcc-k0jn
 
@@ -145,6 +145,41 @@ rodada do código que cresce, que até 01/12/2026 contavam ≈ 45 linhas
 cada, sem fonte, foram medidas em 02/12/2026 (seção "A conta de
 02/12/2026: o PDF de 89 páginas e a segunda rodada medida"). Quem refizer
 a conta troca os blocos e a data.
+
+## A conta de 05/12/2026: a Reserva de Passagem no lugar do Login
+
+Conclusão: com a Reserva de Passagem no lugar do Login com Quarentena
+na segunda rodada, e a volta empurrada pela ida no lugar da quarentena
+na mudança comparada (ADRs 0029 e 0050), a análise cai ≈ 14 páginas, de
+≈ 172 para ≈ 158, o PDF sem anexo fica em ≈ 251 e o com anexo em
+≈ 266. A queda vem toda da mudança comparada; os cinco passos custam o
+mesmo nas duas interfaces.
+
+As saídas do `git diff` de `interfaces-graficas/*/comparacoes/` no ramo
+principal (37efa70f4), contadas como na seção abaixo, só em `src/` e
+sem os cabeçalhos:
+
+| Saídas | Login | Reserva | Placar ao Vivo |
+|---|---|---|---|
+| os cinco passos | 475 | 481 | 483 |
+| a mudança comparada, as sete versões | 798 | 248 | 828 |
+
+A conta de 02/12/2026, sem as saídas do Web Component que a seção
+abaixo tira, dava à mudança comparada da segunda rodada, no Login e no
+Placar, ≈ 12 páginas nas quatro saídas sobre o código da primeira (as
+6 de ≈ 18 menos as 2 do Web Component) e ≈ 29 nas dez das colunas
+novas, pela média (as 12 de ≈ 35 menos as 2 da coluna com Effect),
+≈ 41; a medida
+dá 1.626 linhas, ≈ 41, e confirma a média. Com a Reserva, 1.076
+linhas, ≈ 27: ≈ −14. Nos passos, a Reserva tem 6 linhas a mais, sem
+efeito na conta; com o código inteiro, as cinco colunas da Reserva têm
+741 linhas, contra 698 do Login, ≈ +1 página, que a conta, feita na
+forma da saída do `git diff`, não usa. A prosa fica como estava, ≈ 1
+página por implementação. O anexo fica em ≈ 15: a parte do domínio da
+volta (`somarDias`, `diaEmUTC`) é menor que a da quarentena, sem conta.
+
+As pastas da segunda rodada do Login continuam em `interfaces-graficas/`
+e ficam fora da conta.
 
 ## A conta de 05/12/2026: sem o Web Component com Effect
 
@@ -911,4 +946,7 @@ decisões em aberto, da mesma tabela.
   células, cinco passos e sete leituras. As seções anteriores ficam com
   a conta da data delas. No mesmo dia, o autor tirou a mudança
   comparada sobre o Web Component da primeira rodada, e os blocos
-  perderam as duas saídas dela, ≈ 6.
+  perderam as duas saídas dela, ≈ 6. Ainda em 05/12/2026, o autor pôs a
+  Reserva de Passagem no lugar do Login na segunda rodada, e os blocos
+  passaram à conta da seção "A conta de 05/12/2026: a Reserva de
+  Passagem no lugar do Login", ≈ −14.

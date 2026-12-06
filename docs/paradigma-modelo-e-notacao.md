@@ -104,7 +104,8 @@ Custos que o texto precisa declarar:
   uma tecnologia só, salvo a de atribuição × re-renderização, e a
   conclusão sobre ela generaliza a partir de uma implementação (ADR
   0021); o Web Component, o Lit, o React e o Solid implementam as cinco
-  interfaces, e os passos da segunda rodada, o Login e o Placar ao Vivo
+  interfaces, e os passos da segunda rodada, a Reserva de Passagem e o
+  Placar ao Vivo
   (ADRs 0013 e 0029);
 - **a mesma célula em duas notações**: o Lit, no núcleo, escreve a
   célula do React, atribuição × re-renderização, numa classe e com o
@@ -126,7 +127,7 @@ propagação pelo sinal escrito (ADR 0021). O passo do Lit ao React não
 muda eixo, só a montagem, do *template* ao JSX, e o modelo de componente,
 da classe à função, e é o controle; o do React ao Solid muda a
 propagação, de re-renderização a granular. Na segunda rodada,
-no Login e no Placar ao Vivo, o quadrado (o React e o Solid nas três
+na Reserva de Passagem e no Placar ao Vivo, o quadrado (o React e o Solid nas três
 orquestrações) lê se a diferença num eixo depende do modo no outro; as
 escadas do React e do Solid descem a orquestração, de atribuição a
 mensagem e a acumulação; a linha da acumulação chega aos combinadores
@@ -155,8 +156,8 @@ cada.
 | acumulação × combinadores | React com derivados no RxJS (núcleo, segunda rodada) | o estado se define sobre o fluxo de eventos, e os derivados, com operadores sobre fluxos que nomeiam as fontes | JSX |
 
 No núcleo, a primeira rodada lê a célula do Web Component, a do Lit e
-do React e a do Solid; a segunda acrescenta as cinco dos passos, no
-Login e no Placar ao Vivo (ADRs 0013 e 0029).
+do React e a do Solid; a segunda acrescenta as cinco dos passos, na
+Reserva de Passagem e no Placar ao Vivo (ADRs 0013 e 0029).
 
 O Solid e o React diferem também no dialeto do JSX (`className` e
 `class`) e em `&&` e `.map` contra `<Show>` e `<For>`. Até 18/10/2026, o modelo com duas

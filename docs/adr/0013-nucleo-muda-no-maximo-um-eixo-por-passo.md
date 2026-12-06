@@ -48,8 +48,8 @@ na propagação e na montagem:
 - React → Solid: a propagação, de re-renderização a granular, com o JSX
   num dialeto um pouco diferente.
 
-Na segunda rodada, os passos do ADR 0029 levam o código do Login e do
-Placar ao Vivo às outras cinco células. O React e o Solid nas três
+Na segunda rodada, os passos do ADR 0029 levam o código da Reserva de
+Passagem e do Placar ao Vivo às outras cinco células. O React e o Solid nas três
 orquestrações, por atribuição, por mensagem (o React com `useReducer`
 e o Solid com mensagem) e por acumulação (os dois com RxJS), formam o
 quadrado, em que se lê se a diferença num eixo depende do modo no

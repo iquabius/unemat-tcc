@@ -1,6 +1,6 @@
 # 0002. Cinco interfaces, três adaptadas do 7GUIs
 
-04/12/2026. Quem lê a análise encontra o código listado como a maior
+04/12/2026, revisto em 05/12/2026. Quem lê a análise encontra o código listado como a maior
 parte das páginas, e a parte que mais pesa não é a que os passos da
 segunda rodada leem. A medida de linhas de 04/12/2026, numa análise
 de ≈ 160 páginas, achou o estado de seleção do Placar ao Vivo (a
@@ -122,8 +122,9 @@ mudança comparada, com as especificações, o teste de conformidade, as
 saídas das comparações e as capturas refeitas; na primeira rodada, as
 formas O1 substituição e O2 prazo (o Login), O1 ignorar (a Reserva de
 Passagem), O3 uma só (o Placar ao Vivo) e E2 grafo definido pelo
-usuário (a Planilha) continuam numa interface só; a QP1.2 se conclui de
-duas interfaces, o Login e o Placar ao Vivo, e a conclusão sobre cada
+usuário (a Planilha) continuam numa interface só; a QP1.1 se conclui de
+duas interfaces, a Reserva de Passagem e o Placar ao Vivo (desde
+05/12/2026, no lugar do Login, ADR 0029), e a conclusão sobre cada
 eixo vem de duas interfaces e da base; as células do Contador na
 tabela-síntese medem sobretudo a montagem e o modelo de componente
 ("dominated by the toolkit(s)", p. 20).

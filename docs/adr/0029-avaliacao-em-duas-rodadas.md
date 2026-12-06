@@ -22,7 +22,9 @@ Critérios:
   responde à QP1;
 - a segunda rodada leva o código da primeira pelo eixo da orquestração,
   sem mudar o comportamento, até o declarativo nos dois eixos (até
-  05/12/2026, também até a fileira sequencial);
+  05/12/2026, também até a fileira sequencial), e leva aos modos
+  declarativos o maior número de tipos de exigência de coordenação
+  (desde 05/12/2026);
 - com o prazo apertado, as subperguntas continuam com resposta, e o que
   sai se decide antes de ver o código.
 
@@ -51,10 +53,16 @@ cumprem sem verificação. No Placar ao Vivo, a fonte simulada envia os
 lotes por SSE nas duas rodadas, e o navegador refaz sozinho a
 conexão que cai.
 
-A segunda muda só a forma: refatora o código da primeira rodada do
-Login e do Placar ao Vivo, as interfaces em que a combinação de fluxos
-de eventos pesa, com o teste e as cenas da primeira como rede, um modo
-por passo, em cinco passos por interface:
+A segunda muda só a forma: refatora o código da primeira rodada da
+Reserva de Passagem e do Placar ao Vivo, com o teste e as cenas da
+primeira como rede, um modo por passo, em cinco passos por interface.
+As duas levam aos modos declarativos da orquestração os tipos de
+exigência que o Login com Quarentena e o Placar levavam e mais o E2, o
+derivado de várias partes (o Reservar, que lê as duas datas, e a volta
+não antes da ida), e a forma O1 ignorar, do envio da Reserva
+(`docs/exigencias-de-coordenacao.md`, seção "Mapa por interface";
+decisão do autor de 05/12/2026, que pôs a Reserva no lugar do Login).
+Os passos:
 
 - React → React com `useReducer`: a orquestração, de atribuição a
   mensagem, pela receita de três passos da documentação do React
@@ -72,8 +80,8 @@ por passo, em cinco passos por interface:
   derivados, do corpo do componente aos combinadores.
 
 São 10 refatorações e, por interface, sete leituras. A mudança
-comparada, a quarentena depois de três falhas seguidas no Login (Berry
-e Serrano 2020) e o filtro dos jogos de um time no Placar ao Vivo, pedido ao
+comparada, a volta empurrada para o dia seguinte à ida, quando a ida
+passa dela, na Reserva de Passagem, e o filtro dos jogos de um time no Placar ao Vivo, pedido ao
 servidor 300 ms depois da última tecla, com o pedido anterior cancelado
 (Fritz et al. 2016, p. 62, com 400 ms), se faz sobre o código da
 primeira rodada no React e no Solid, e cada coluna
@@ -124,9 +132,10 @@ faz por último:
 
 O que sai vai aos trabalhos futuros da conclusão. Não saem o Web
 Component, o Lit e o React na primeira rodada, a mudança comparada
-feita sobre o código da primeira no React, o Login e
-o Placar ao Vivo na segunda (decisão do autor em 10/11/2026, que tirou
-o Login da ordem de corte), o Solid com mensagem e a leitura dele
+feita sobre o código da primeira no React, a Reserva de Passagem e
+o Placar ao Vivo na segunda (a interface ao lado do Placar saiu da
+ordem de corte por decisão do autor em 10/11/2026, quando era o
+Login), o Solid com mensagem e a leitura dele
 contra o React com `useReducer` (decisão do autor em 07/11/2026).
 
 Em vez de: as três rodadas, com a do código que cresce entre as duas
@@ -193,11 +202,23 @@ mesmas 18 expressões do Solid de origem, e, com uma cópia profunda do
 estado antes dele, de 5 a 7 (03/12/2026; no 1.9.15, 5 contra 18, em
 10/11/2026), e o passo não garantiria mexer num eixo só (falha o
 primeiro).
-Em vez de: a rodada da refatoração nas cinco interfaces; não teria
-interface a escolher, mas a orquestração da Reserva quase não tem o que
-mudar, e o Contador e a Planilha não têm exigência própria de
-orquestração de eventos na primeira rodada, nada para os cinco passos
+Em vez de: o Login com Quarentena na segunda rodada, ao lado do Placar
+ao Vivo (10/11/2026 a 05/12/2026), uma das duas interfaces em que a
+combinação de fluxos de eventos pesa; o Login leva aos modos
+declarativos as formas O2 prazo e O6 "a tentativa seguinte funciona",
+e a quarentena, a mudança comparada dele, mexe no estado, nas ações, no
+relógio e na marcação, e as sete saídas do `git diff` dela têm 798
+linhas, só em `src/` e sem os cabeçalhos, contra 248 da volta
+empurrada, com mais a mostrar à viscosidade; mas nenhum modo
+declarativo da orquestração leria o E2 nem a forma O1 ignorar, e a
+Reserva e o Placar, juntos, levam todos os tipos que o Login levava
 (falha o quarto).
+Em vez de: a rodada da refatoração nas cinco interfaces; não teria
+interface a escolher, mas o Login só repetiria nos modos declarativos
+tipos que a Reserva e o Placar já levam, e o Contador e a Planilha não
+têm exigência própria de orquestração de eventos na primeira rodada,
+nada para os cinco passos (falha o terceiro, no Login, e o quarto, no
+Contador e na Planilha).
 Em vez de: uma rodada só, com as interfaces no tamanho da primeira, como
 Kiss num tamanho dado; mais barata, mas as quatro tecnologias
 orquestram por atribuição, e a análise não compararia modos de
@@ -243,7 +264,18 @@ a inscrição do RxJS esquecida, que só
 a contagem do protótipo acusou, porque o `contarAbertos()` do domínio
 conta só as requisições e os relógios; a ponte pelo `from` do
 `solid-js` está por testar; a QP1.1
-concluída de duas interfaces, sem as de gerenciamento de estado; o
+concluída de duas interfaces, uma de orquestração e uma de
+gerenciamento de estado, sem a Planilha; com a Reserva no lugar do
+Login, as formas O2 prazo e O6 "a tentativa seguinte funciona" ficam
+só na fileira da atribuição, e a O1 substituição, nos modos
+declarativos, só na mudança comparada do Placar; nas cinco colunas da
+Reserva, o "ignorar" fica no tratador
+(`if (controlador.current) return;`, no Solid sem o `.current`), e não
+no *reducer* nem num `exhaustMap`, e o passo à acumulação não muda essa
+política; a volta empurrada é curta e quase igual entre as colunas, e
+as viscosidades de repetição e de efeito dominó têm pouco a mostrar
+nela; as pastas da segunda rodada do Login ficam no repositório, fora
+da análise; o
 custo de manter a dependência ao longo do tempo e o tempo de aprender
 a biblioteca, que a análise pela notação não mede; a acessibilidade
 conferida pelos atributos e pelo foco, sem leitor de tela.
@@ -251,7 +283,9 @@ conferida pelos atributos e pelo foco, sem leitor de tela.
 Fontes: `docs/metodo-da-avaliacao.md`, seção "Rodadas e crescimento do
 código"; `docs/processo/estimativa-de-paginas.md`, seção "A conta de
 02/12/2026: o PDF de 89 páginas e a segunda rodada medida"; WCAG 2.2 e
-o WAI-ARIA APG (lidos em 12/10/2026); Berry e Serrano (2020, p. 539); o
+o WAI-ARIA APG (lidos em 12/10/2026); `docs/exigencias-de-coordenacao.md`,
+seção "Mapa por interface"; as saídas da mudança comparada em
+`interfaces-graficas/*/comparacoes/`, contadas em 05/12/2026; o
 HTML Standard, seção 9.2 (24/10/2026); a documentação do React,
 "Extracting State Logic into a Reducer" e `useSyncExternalStore`;
 downloads do RxJS e do xstream na API do npm (12/09/2026 a 11/10/2026);
@@ -260,4 +294,4 @@ seção "03/12/2026, o `reconcile` no lote do Placar ao Vivo com o
 `solid-js` 2"; Fritz et al. (2016, p. 62), em
 `acervo/candidatas/2026-11-04-cancelamento-busca/`; tarefas tcc-vgrx,
 tcc-l7qe, tcc-jjzc, tcc-o5er, tcc-wx05, tcc-uji5, tcc-uzy0, tcc-kbtu,
-tcc-uhhg, tcc-rlxs, tcc-9pzo e tcc-t0k5.
+tcc-uhhg, tcc-rlxs, tcc-9pzo, tcc-t0k5 e tcc-0v1i.

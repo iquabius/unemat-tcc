@@ -253,8 +253,8 @@ Uma das duas etapas da avaliação, chamadas pelo ordinal (a primeira e a
 segunda rodada): a primeira começa a responder à pergunta de pesquisa,
 a QP1, pela propagação, e a segunda responde à subpergunta QP1.1 (ADRs
 0014 e 0029). A primeira constrói as cinco interfaces no núcleo e
-compara a propagação; a segunda refatora o código da primeira no Login e
-no Placar ao Vivo, sem mudar o comportamento, um modo por passo, até o
+compara a propagação; a segunda refatora o código da primeira na
+Reserva de Passagem e no Placar ao Vivo, sem mudar o comportamento, um modo por passo, até o
 declarativo nos dois eixos, e cada coluna nova faz a mudança comparada
 na notação dela (ADRs 0029 e 0050).
 _Avoid_: o rótulo da pergunta para a rodada, em qualquer lugar (os
@@ -565,8 +565,8 @@ _Avoid_: *toolkit* como sinônimo de biblioteca; kit de ferramentas
 
 **Implementação**:
 Uma interface numa tecnologia: na primeira rodada, as cinco interfaces
-em cada tecnologia do núcleo; na segunda, o Login e o Placar ao Vivo
-refatorados para outra célula do modelo de programação (ADRs 0013 e
+em cada tecnologia do núcleo; na segunda, a Reserva de Passagem e o
+Placar ao Vivo refatorados para outra célula do modelo de programação (ADRs 0013 e
 0029).
 _Avoid_: versão (é o nó do grafo, com ou sem a mudança comparada), exemplo;
 solução (pede "problema" para a interface)
@@ -574,7 +574,7 @@ solução (pede "problema" para a interface)
 **Versão**:
 Uma interface numa coluna, sem a mudança comparada ou com ela: um nó do
 grafo das versões da interface, nomeado pela coluna e pelas mudanças
-que tem, como "o React em {quarentena}" (decisões do autor em
+que tem, como "o React em {volta}" (decisões do autor em
 08/11/2026). Cada versão é uma pasta, com o teste dela, e cada
 comparação sai do `git diff --no-index` entre duas versões (ADR 0050).
 _Avoid_: número de versão (v1.0, v2.1: de 08/11/2026 a 02/12/2026, a
@@ -671,8 +671,8 @@ Os casos têm nome: a mudança dentro de uma rodada, que edita a
 especificação direto; a mudança no OpenSpec (*change*), que se propõe e
 se arquiva, a comparada e a especificação de uma interface nova (ADR
 0030); a refatoração, em que o comportamento fica igual; e a mudança
-comparada, a quarentena no Login e o filtro dos jogos no Placar ao
-Vivo, feita sobre o código da primeira rodada no React e no Solid e
+comparada, a volta empurrada pela ida na Reserva de Passagem e o
+filtro dos jogos no Placar ao Vivo, feita sobre o código da primeira rodada no React e no Solid e
 em cada coluna nova da segunda, em que a viscosidade
 se lê (ADR 0050; o nome, decisão do autor em 09/11/2026). A mudança
 entre rodadas, cada funcionalidade e requisito de combinação de fluxos

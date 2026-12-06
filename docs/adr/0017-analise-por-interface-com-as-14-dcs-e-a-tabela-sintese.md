@@ -34,7 +34,8 @@ cada uma em poucas linhas, citando as linhas da listagem em vez de
 repetir o trecho, e com "sem diferença" quando os modelos de
 programação não diferem nela, onde Kiss omite a dimensão (p. 12).
 Dentro da seção ficam as rodadas da interface: a segunda, com a saída
-do `git diff` de cada mudança e, no Login e no Placar ao Vivo, também
+do `git diff` de cada mudança e, na Reserva de Passagem e no Placar ao
+Vivo, também
 a da mudança comparada feita sobre o código da primeira rodada (ADR
 0050); e, nessas duas interfaces, a terceira, com os cinco passos e as
 duas leituras sem código novo do ADR 0029. A numeração das rodadas
@@ -88,7 +89,8 @@ que DCs cada modelo difere naquela exigência, com a posição e, onde a
 célula diz "dividida", as posições com a interface de cada uma. O tipo
 que só uma interface traz leva a marca "uma interface", porque ali a
 posição não se separa da interface, e, nas colunas da terceira rodada,
-o que o Login e o Placar ao Vivo não trazem leva "fora da rodada"; o
+o que a Reserva de Passagem e o Placar ao Vivo não trazem leva "fora
+da rodada"; o
 Contador da primeira rodada, a base sem exigência, fica só na tabela
 por DC (decisões
 do autor em 07/11/2026). A adequação à atividade (ADR 0014) fica fora

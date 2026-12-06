@@ -26,12 +26,12 @@ brinquedo: isolar uma escolha e o limite do tamanho").
 Em 02/12/2026, a análise fica na web, com quatro tecnologias (Web
 Component, Lit, React e Solid) nas cinco interfaces, 20 implementações
 (ADRs 0002 e 0013), em duas rodadas (ADR 0029): a primeira constrói as
-cinco; a segunda muda só a forma do código da primeira, no Login com
-Quarentena e no Placar ao Vivo, pelo eixo da orquestração, em seis
-passos por interface (cinco desde 05/12/2026, quando o Web Component
-com Effect saiu), e responde à QP1.1 (ADR 0014). A descrição dela
-nesta nota, na Reserva de Passagem e no Placar ao Vivo, para a
-biblioteca que o ecossistema de cada tecnologia mais usa, é de
+cinco; a segunda muda só a forma do código da primeira, na Reserva de
+Passagem e no Placar ao Vivo (até 05/12/2026, no Login com Quarentena e
+no Placar), pelo eixo da orquestração, em seis passos por interface
+(cinco desde 05/12/2026, quando o Web Component com Effect saiu), e
+responde à QP1.1 (ADR 0014). A descrição de 29/10/2026 nesta nota, na
+Reserva de Passagem e no Placar ao Vivo, para a biblioteca que o ecossistema de cada tecnologia mais usa, é de
 29/10/2026, anterior ao ADR 0029 de 10/11/2026 (seção "A rodada da
 refatoração e os trabalhos futuros"). A rodada do código que cresce,
 com 12 mudanças de comportamento entre funcionalidades e requisitos de
@@ -292,8 +292,9 @@ Petre (1996) é a mudança comparada em miniatura: a mesma mudança,
 preparada antes, em cada versão. Trechos conferidos no PDF; página
 impressa.
 
-Desde 02/12/2026, a viscosidade compara a mudança comparada, a
-quarentena no Login e o filtro dos jogos no Placar ao Vivo, só em duas
+Desde 02/12/2026, a viscosidade compara a mudança comparada, a volta
+empurrada pela ida na Reserva de Passagem (até 05/12/2026, a quarentena
+no Login) e o filtro dos jogos no Placar ao Vivo, só em duas
 notações: feita sobre o código da primeira rodada, nas colunas de
 origem, e na coluna nova de cada passo da segunda rodada (ADR 0050). A
 comparação em duas notações tem o desenho de Prechelt et al. (2001),
@@ -526,9 +527,10 @@ Protótipos de 12/10/2026.
 
 Conclusão: a rodada do código que cresce saiu da avaliação em
 02/12/2026 e vai aos trabalhos futuros, com o código na tag v0.13 (ADR
-0029); das mudanças dela, ficam só a quarentena no Login com Quarentena
-e o filtro dos jogos no Placar ao Vivo, como mudança comparada da
-viscosidade (ADR 0050). De 09/11/2026 a 02/12/2026, a rodada, então a
+0029); das mudanças dela, ficam só a volta empurrada pela ida na
+Reserva de Passagem e o filtro dos jogos no Placar ao Vivo, como
+mudança comparada da viscosidade (ADR 0050; até 05/12/2026, a
+quarentena no Login com Quarentena no lugar da volta). De 09/11/2026 a 02/12/2026, a rodada, então a
 segunda, tinha as 12 mudanças do ADR 0029 nas cinco interfaces do ADR
 0002: a lista de contadores e a
 reordenação deles no Contador; a volta empurrada pela ida e a duração
@@ -841,3 +843,10 @@ atividade de cada rodada no procedimento e a armadilha da biblioteca.
 As tabelas dos protótipos e as entradas anteriores deste histórico
 ficam como estavam, e nelas a "segunda rodada" é a do código que
 cresce, e a "terceira", a da refatoração.
+
+Em 05/12/2026, a Reserva de Passagem passou ao lugar do Login com
+Quarentena na segunda rodada, e a volta empurrada pela ida, ao da
+quarentena na mudança comparada (ADRs 0029 e 0050). Mudaram o parágrafo
+do estado da análise, o da viscosidade e a conclusão de "*Benchmark* de
+notação e requisitos do código que cresce"; as tabelas dos protótipos
+ficam como estavam.
