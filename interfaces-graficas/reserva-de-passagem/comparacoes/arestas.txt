@@ -4,5 +4,6 @@ react-reducer..react-reducer+volta
 react-reducer..react-rxjs
 react-rxjs..react-rxjs+volta
 react-rxjs..react-rxjs-derivados
+react-rxjs-derivados..react-rxjs-derivados+volta
 solid..solid-reducer
 solid-reducer..solid-rxjs
