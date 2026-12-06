@@ -6,23 +6,28 @@ segunda rodada leem. A medida de linhas de 04/12/2026, numa análise
 de ≈ 160 páginas, achou o estado de seleção do Placar ao Vivo (a
 seleção do jogo, a barra Anterior/Próximo e o painel de detalhe) em
 862 linhas nas 10 colunas, ≈ 21,6 páginas, e a senha mostrada do
-Login em 191. O que fica no Login ou no Placar se lista dez vezes,
-uma por coluna das duas rodadas, e o que fica na Reserva de Passagem
-ou na Planilha, quatro.
+Login com Quarentena em 191. O que fica numa interface da segunda
+rodada se lista dez vezes, uma por coluna das duas rodadas, e o que
+fica numa interface só da primeira, quatro. Desde 05/12/2026, a
+segunda rodada leva a Reserva de Passagem no lugar do Login (ADR
+0029), e o Login ficava só na primeira, com 356 linhas listadas nas
+quatro colunas e nenhum tipo de exigência que a Reserva e o Placar
+não levem.
 
 Critérios:
 
 - cada interface vem de uma aplicação real ou de um caso do 7GUIs, com
   as exigências de coordenação que ele costuma ter, e as posições se
   comparam com as de Kiss (2014);
-- a orquestração de eventos e o gerenciamento de estado pesam no mesmo
-  número de interfaces;
 - uma base registra o básico de cada tecnologia no tamanho mínimo;
 - cada tipo de exigência da primeira rodada aparece em pelo menos uma
   interface, e o que aparece numa só leva a marca "uma interface" na
   tabela por exigência (decisão do autor de 04/12/2026);
+- a orquestração de eventos e o gerenciamento de estado pesam, cada
+  um, em pelo menos uma interface;
 - o código listado cabe no texto: o que nenhum passo da segunda rodada
-  lê não se lista dez vezes.
+  lê não se lista dez vezes, e cada interface além da base traz um
+  tipo de exigência que as outras não trazem.
 
 Quatro interfaces, três adaptadas do 7GUIs:
 
@@ -31,48 +36,43 @@ Quatro interfaces, três adaptadas do 7GUIs:
   cada tecnologia, como em Kiss (p. 18);
 - Reserva de Passagem, o *Flight Booker* (§3.5, p. 25) para a passagem
   de ônibus;
-- Login com Quarentena, o painel de Berry e Serrano (2020, p. 534-539);
 - Placar ao Vivo, as cotações de Meijer (2012, p. 66-67) como placares
   de jogos;
 - Planilha, o *Cells* (§3.9, p. 49) em oito células, e não em 100 linhas
   por 26 colunas, porque a grade dominaria o código: Kiss achou "very
   verbose" a customização da tabela (p. 54).
 
-A orquestração pesa no Login e no Placar ao Vivo; o gerenciamento de
-estado, na Reserva de Passagem e na Planilha; o Contador é a base
-(decisão do autor em 09/11/2026). Saem a Busca com Sugestões e o
+A orquestração pesa no Placar ao Vivo; o gerenciamento de estado, na
+Planilha; a Reserva de Passagem junta os dois, com o envio (O1
+ignorar, O5 e O6) e as datas (E1, E2 e E3); o Contador é a base. Sai
+o Login com Quarentena, o painel de Berry e Serrano (2020, p.
+534-539), por decisão do autor em 05/12/2026: o benchmark de notações
+fica com o Contador, a Planilha, a Reserva e o Placar, que levam
+todos os tipos de exigência que o Login levava. Saem também a Busca com Sugestões e o
 Desenhador de Círculos, o *Circle Drawer* (§3.8, p. 40), o mais longo
 do conjunto: 708 linhas do módulo principal nas quatro tecnologias,
 não vazias, sem `import` e sem comentários, contra 482 da Planilha, a
 segunda, recontadas em 09/11/2026.
 
-O Login e o Placar ao Vivo ficam com a orquestração e o estado que ela
-move, e o estado de interação fica na Planilha (decisões do autor em
+O Placar ao Vivo fica com a orquestração e o estado que ela move, e o
+estado de interação fica na Planilha (decisões do autor em
 04/12/2026, a "R5 enxuta" da medida de linhas):
 
 - O4, a fonte de fora da interface, fica só nos lotes do SSE do Placar
-  ao Vivo: sai do Login o "Sair" feito noutra aba pelo
-  `BroadcastChannel`, e o Login volta à especificação de Berry e
-  Serrano (2020, p. 534-535);
+  ao Vivo;
 - E4, o estado de interação, fica só na célula selecionada da
-  Planilha: sai do Login o botão que mostrava e escondia a senha;
+  Planilha;
 - E6, o estado compartilhado, e E7, a lista e a identidade dos itens,
   ficam só na grade e na barra de fórmula da Planilha: saem do Placar
   ao Vivo a seleção do jogo, a barra Anterior/Próximo e o painel de
   detalhe. Sem o painel, a seleção não teria função: as linhas ficam
   sempre na mesma ordem, e a seleção presa ao jogo nunca se
   distinguiria da posição;
-- E1, o derivado de um valor, fica no Entrar habilitado do Login, na
-  data inválida da Reserva de Passagem e na situação do Placar ao Vivo:
-  sai do Placar o destaque do palpite;
-- E3, as partes condicionais, fica no Login por releitura: o "Sair" e o
-  tempo de sessão só aparecem na sessão, como no modelo de Oney, Myers e
-  Brandt (2012, p. 235), com a saudação quando conectado;
-- O6, a falha e a recuperação, guarda no Login o cenário "a tentativa
-  seguinte funciona", ao lado do envio da Reserva de Passagem; O2, o
-  tempo, continua no Login e no Placar ao Vivo, e o Placar fica com a
-  fonte, a pausa, a situação, o relógio "Atualizado há" e os gols
-  novos.
+- E1, o derivado de um valor, fica na data inválida da Reserva de
+  Passagem e na situação do Placar ao Vivo: sai do Placar o destaque
+  do palpite;
+- O2, o tempo, fica no Placar ao Vivo, que guarda a fonte, a pausa, a
+  situação, o relógio "Atualizado há" e os gols novos.
 
 As mudanças da segunda rodada são do ADR 0029; as que as formas da
 Busca e do Desenhador pediram nas que ficam, decididas em 09/11/2026,
@@ -80,6 +80,14 @@ estão nas notas da tarefa tcc-kbtu, e só o filtro dos jogos do Placar
 ao Vivo ficou, como mudança comparada. As exigências de cada interface,
 por tipo e rodada, estão em `docs/exigencias-de-coordenacao.md`.
 
+Em vez de: as cinco interfaces, com o Login com Quarentena (09/11/2026
+a 05/12/2026), em que a orquestração pesava no Login e no Placar ao
+Vivo e o estado na Reserva de Passagem e na Planilha, o mesmo número
+de interfaces nos dois eixos; a primeira rodada guardaria as formas
+O1 substituição, O2 prazo e O6 "a tentativa seguinte funciona", que
+só o Login tinha; mas, com a Reserva no lugar dele na segunda rodada,
+nenhum passo leria o Login, e a Reserva e o Placar levam todos os
+tipos que ele levava, e mais o E2 e o O1 ignorar (falha o quinto).
 Em vez de: cada tipo em pelo menos duas interfaces, a decisão de
 09/11/2026, com o O4 também no "Sair" de outra aba do Login, o E4 na
 senha mostrada e o E6 e o E7 na seleção do jogo do Placar ao Vivo, lida
@@ -105,37 +113,44 @@ assíncrono (p. 77, nota 26), mas a análise ficaria em ≈ 325 páginas
 interface só (falha o quinto).
 Em vez de: o 7GUIs inteiro, com o *Temperature Converter* (§3.4, p.
 21), o *Timer* (§3.6, p. 30), o *Crud* (§3.7, p. 34) e o *Circle
-Drawer* no lugar do Login e do Placar ao Vivo; tudo se compararia com
+Drawer* no lugar do Placar ao Vivo; tudo se compararia com
 Kiss, mas nenhum dos sete casos testa a assincronia, o próprio Kiss sugere trocar o *Timer* por um
 caso assíncrono (p. 77, nota 26), e no protótipo de 12/10/2026 a
 coordenação do *Timer* ficou abaixo da montagem da tela (falha o
-segundo).
+quarto).
 
 Custo: O4, E4, E6 e E7 ficam numa interface só, com a marca "uma
 interface" na tabela por exigência, e a posição desses tipos não se
-separa da interface; o O4 deixa de aparecer junto do estado da sessão,
-e a seleção que sobrevivia aos lotes de uma fonte de fora (O4 com E6 e
+separa da interface; a seleção que sobrevivia aos lotes de uma fonte de fora (O4 com E6 e
 E7) sai do conjunto; o *Overview+Detail* de Satyanarayan et al. deixa
 de ter caso; o filtro dos jogos perde os cenários da seleção; o código
-sai das 20 colunas do Login e do Placar ao Vivo e das versões com a
-mudança comparada, com as especificações, o teste de conformidade, as
-saídas das comparações e as capturas refeitas; na primeira rodada, as
-formas O1 substituição e O2 prazo (o Login), O1 ignorar (a Reserva de
-Passagem), O3 uma só (o Placar ao Vivo) e E2 grafo definido pelo
-usuário (a Planilha) continuam numa interface só; a QP1.1 se conclui de
-duas interfaces, a Reserva de Passagem e o Placar ao Vivo (desde
-05/12/2026, no lugar do Login, ADR 0029), e a conclusão sobre cada
-eixo vem de duas interfaces e da base; as células do Contador na
+sai das 10 colunas do Placar ao Vivo e das versões com a mudança
+comparada, com a especificação, o teste de conformidade, as saídas das
+comparações e as capturas refeitas; com o Login, saem do repositório
+as quatro colunas da primeira rodada, as cinco da segunda e as sete da
+quarentena e as que estavam fora da análise, com a especificação, os
+testes e as capturas, que o git
+guarda; a orquestração pesa sozinha só no Placar ao Vivo, e não mais
+em duas interfaces como o estado; as formas O2 prazo e O6 "a
+tentativa seguinte funciona" saem do conjunto, e a O1 substituição
+fica só no filtro do Placar, na mudança comparada; o E3 e o O5 ficam
+só na Reserva de Passagem; as formas O1 ignorar (a Reserva), O3 uma só
+(o Placar ao Vivo) e E2 grafo definido pelo usuário (a Planilha)
+continuam numa interface só; a QP1.1 se conclui de duas interfaces, a
+Reserva de Passagem e o Placar ao Vivo (ADR 0029), e a conclusão sobre
+cada eixo vem de duas interfaces e da base; as células do Contador na
 tabela-síntese medem sobretudo a montagem e o modelo de componente
 ("dominated by the toolkit(s)", p. 20).
 
 Fontes: a medida de linhas por funcionalidade de 04/12/2026, sobre o
 código de `21aedf2b4`, com as linhas de `src/main.ts*` não vazias e
-sem `import`, a 40 linhas por página; Kiss (2014, p. 17-21, 25, 30,
+sem `import`, a 40 linhas por página, refeita no Login em 05/12/2026
+(356 linhas nas quatro colunas da primeira rodada); o mapa por
+interface de `docs/exigencias-de-coordenacao.md`; Kiss (2014, p. 17-21, 25, 30,
 34, 40, 49, 54 e 77), conferido em `acervo/kiss2014-oo-fp-gui.pdf`;
 Berry e Serrano (2020), em `texto/fontes/berry2020.org`; Meijer (2012),
-em `texto/fontes/meijer2012.org`; Runeson e Höst (2009, p. 140); Oney,
-Myers e Brandt (2012, p. 235) e Satyanarayan et al. (2014, p. 674-675),
+em `texto/fontes/meijer2012.org`; Runeson e Höst (2009, p. 140) e
+Satyanarayan et al. (2014, p. 674-675),
 lidos no PDF do acervo em 09/11/2026; o `BroadcastChannel` na MDN e no
 blog do Chrome (`acervo/paginas-web/mdn2025-broadcast-channel.html` e
 `bidelman2016-broadcastchannel.html`) e a senha mostrada no
