@@ -178,12 +178,14 @@ class Branca:
 # inteiros (ANTES) e da última quebra do bloco (FIM), para o TeX decidir:
 # com um parágrafo aberto antes do bloco, o ¶ sai ali, e a quebra do fim é
 # um \par; em modo vertical (depois de um título, de uma tabela ou de uma
-# lista), nada sai ali, e a do fim é o ¶ da quebra removida, como sem a
-# troca. O \P aparece uma vez só, no \gdef, porque o
-# bin/anotar-latexdiff.py conta os parágrafos que saíram pelos \P dos
-# \DIFdel.
+# lista), sai ali o \par da linha em branco trocada, que o \@doendpe do
+# LaTeX espera depois de uma lista para devolver o recuo ao parágrafo
+# seguinte, e a do fim é o ¶ da quebra removida, como sem a troca. O \P
+# aparece uma vez só, no \gdef, porque o bin/anotar-latexdiff.py conta os
+# parágrafos que saíram pelos \P dos \DIFdel.
 ANTES = ("\\gdef\\DIFquebrafim{\\ifhmode\\DIFdel{\\P}\\ \\fi}"
-         "\\ifhmode\\DIFquebrafim\\global\\let\\DIFquebrafim\\par\\fi\n")
+         "\\ifhmode\\DIFquebrafim\\global\\let\\DIFquebrafim\\par"
+         "\\else\\par\\fi\n")
 FIM = "\\DIFquebrafim\n"
 
 
