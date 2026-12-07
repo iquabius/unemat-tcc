@@ -649,12 +649,11 @@
   Uma segunda tabela, com uma linha por [[gls:exigencia]] e uma coluna por
   modelo, diz em que [[glspl:dc]] cada modelo difere nela, com a
   [[gls:posicao]].
-  Nela ficam as posições de uma célula /dividida/, cada uma com a interface, e o
-  movimento dessa célula entre as [[glspl:rodada]] se lê por [[gls:exigencia]].
+  Nela ficam as posições de uma célula /dividida/, cada uma com a interface.
   A [[gls:exigencia]] que só uma interface traz leva a marca /uma interface/,
   porque ali a [[gls:posicao]] não se separa da interface.
-  Nas colunas da segunda [[gls:rodada]], a que a Reserva de Passagem e o Placar
-  ao Vivo não trazem leva /fora da rodada/.
+  Nas colunas que só a Reserva de Passagem e o Placar ao Vivo têm, a que elas
+  não trazem leva /fora das duas interfaces/.
   Esses rótulos e marcas são deste trabalho, e não de uma fonte.
 
   A [[gls:adequacao]] fica fora das duas tabelas, numa subseção própria, depois
