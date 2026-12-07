@@ -49,6 +49,26 @@ def marcar(texto):
     return mq.marcar(texto, PICTUREENV)
 
 
+# O que fica no lugar da linha em branco de antes dos parágrafos apagados
+# inteiros e da última quebra deles: o TeX decide. Com um parágrafo aberto
+# antes do bloco, o ¶ sai ali e a quebra do fim do bloco é um \par; em
+# modo vertical (depois de um título), nada sai ali, e a do fim é o ¶ da
+# quebra removida, como sem a troca. O \P aparece uma vez só, porque o
+# bin/anotar-latexdiff.py conta os parágrafos que saíram pelo \P dos
+# \DIFdel.
+ANTES = ("\\gdef\\DIFquebrafim{\\ifhmode\\DIFdel{\\P}\\ \\fi}"
+         "\\ifhmode\\DIFquebrafim\\global\\let\\DIFquebrafim\\par\\fi\n")
+FIM = "\\DIFquebrafim\n"
+APAGADO_NO_FIM_DO_DE_ANTES = """Um dois.
+""" + ANTES + """%
+\\DIFdelbegin \\DIFdel{Tres quatro.
+}%DIFDELCMD <
+""" + FIM + """%
+%DIFDELCMD < %%%
+\\DIFdelend Cinco seis.
+"""
+
+
 class Marcar(unittest.TestCase):
     def test_quebra_removida_ganha_pilcrow_riscado_no_meio_do_paragrafo(self):
         # A linha em branco vira "%", e o parágrafo continua, com o ¶ entre
@@ -149,8 +169,7 @@ class Marcar(unittest.TestCase):
 \\DIFdelend Sete oito.
 """
         self.assertEqual(marcar(tex), PREAMBULO + """Um dois.
-\\ifhmode\\DIFdel{\\P}\\ \\fi
-%
+""" + ANTES + """%
 \\DIFdelbegin \\DIFdel{Tres quatro.
 }%DIFDELCMD <
 \\ifhmode\\DIFdel{\\P}\\ \\fi
@@ -158,7 +177,7 @@ class Marcar(unittest.TestCase):
 %DIFDELCMD < %%%
 \\DIFdel{Cinco seis.
 }%DIFDELCMD <
-
+""" + FIM + """%
 %DIFDELCMD < %%%
 \\DIFdelend Sete oito.
 """)
@@ -172,15 +191,7 @@ class Marcar(unittest.TestCase):
 %DIFDELCMD < %%%
 \\DIFdelend Cinco seis.
 """
-        self.assertEqual(marcar(tex), PREAMBULO + """Um dois.
-\\ifhmode\\DIFdel{\\P}\\ \\fi
-%
-\\DIFdelbegin \\DIFdel{Tres quatro.
-}%DIFDELCMD <
-
-%DIFDELCMD < %%%
-\\DIFdelend Cinco seis.
-""")
+        self.assertEqual(marcar(tex), PREAMBULO + APAGADO_NO_FIM_DO_DE_ANTES)
 
     def test_linha_em_branco_fora_dos_blocos_e_no_preambulo_fica(self):
         tex = PREAMBULO + """Um dois.
