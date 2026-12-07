@@ -197,6 +197,7 @@ ANTES = ("\\gdef\\DIFquebrafim{\\ifhmode\\DIFdel{\\P}\\ \\fi}"
          "\\else\\par\\fi\n")
 FIM = "\\DIFquebrafim\n"
 FIM_DO_DOCUMENTO = re.compile(r"\\end\{document\}")
+COMENTARIOS = re.compile(r"(?:[ \t]*%[^\n]*\n)+")  # linhas só de comentário
 
 
 def quebra_depois_do_bloco(leitura, saida, brancas):
@@ -211,7 +212,9 @@ def quebra_depois_do_bloco(leitura, saida, brancas):
     vira o ANTES, e o ¶ da última quebra apagada, o FIM: num parágrafo
     aberto, o apagado sai no fim dele, depois do ¶, e o seguinte abre
     onde abre no texto novo; em modo vertical, o apagado sai como sem a
-    troca.
+    troca. As linhas em branco fora dos blocos separadas só por
+    comentários contam como uma quebra, como o TeX as lê: o ANTES vai na
+    primeira, a que fecha o parágrafo aberto, e um "%" nas outras.
 
     O \\end{document} não é texto da versão nova: o apagado no fim do
     documento não tem parágrafo seguinte a abrir. Fica como está a linha
@@ -235,10 +238,13 @@ def quebra_depois_do_bloco(leitura, saida, brancas):
         return any(not novo(f.fim, s[0].inicio) if f.fim <= s[0].inicio
                    else not novo(s[-1].fim, f.inicio) for f in floats)
 
-    sequencias = []  # as linhas em branco seguidas, do mesmo bloco
+    # As linhas em branco seguidas, do mesmo bloco; fora dos blocos, também
+    # as separadas só por comentários, que o TeX lê como uma quebra só.
+    sequencias = []
     for b in brancas:
-        if (sequencias and sequencias[-1][-1].fim == b.inicio
-                and sequencias[-1][-1].bloco == b.bloco):
+        if sequencias and sequencias[-1][-1].bloco == b.bloco and (
+                sequencias[-1][-1].fim == b.inicio or b.bloco is None
+                and COMENTARIOS.fullmatch(tex, sequencias[-1][-1].fim, b.inicio)):
             sequencias[-1].append(b)
         else:
             sequencias.append([b])
