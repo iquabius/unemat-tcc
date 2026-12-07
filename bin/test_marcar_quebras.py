@@ -193,6 +193,86 @@ class Marcar(unittest.TestCase):
 """
         self.assertEqual(marcar(tex), PREAMBULO + APAGADO_NO_FIM_DO_DE_ANTES)
 
+    def test_apagado_inteiro_com_o_texto_que_fica_na_linha_seguinte(self):
+        # O \\DIFdelend sozinho na linha, ou seguido de um comentário: o
+        # texto que fica vem antes da próxima linha em branco, e não na
+        # mesma linha.
+        for depois in ("\n", " % nota\n"):
+            with self.subTest(depois=depois):
+                tex = PREAMBULO + """Um dois.
+
+\\DIFdelbegin \\DIFdel{Tres quatro.
+}%DIFDELCMD <
+
+%DIFDELCMD < %%%
+\\DIFdelend""" + depois + """Cinco seis.
+"""
+                self.assertEqual(marcar(tex), PREAMBULO + APAGADO_NO_FIM_DO_DE_ANTES.replace(
+                    "\\DIFdelend Cinco", "\\DIFdelend" + depois + "Cinco"))
+
+    def test_apagado_inteiro_recuado(self):
+        # O latexdiff 1.4.0 põe antes do \\DIFdelbegin o recuo da linha do
+        # .tex.
+        tex = PREAMBULO + """Um dois.
+
+  \\DIFdelbegin \\DIFdel{Tres quatro.
+}%DIFDELCMD <
+
+%DIFDELCMD < %%%
+\\DIFdelend Cinco seis.
+"""
+        self.assertEqual(marcar(tex), PREAMBULO + APAGADO_NO_FIM_DO_DE_ANTES.replace(
+            "\\DIFdelbegin", "  \\DIFdelbegin"))
+
+    def test_begin_num_verb_ou_num_comentario_do_apagado_nao_conta(self):
+        # Só o \\begin que o TeX lê como comando segura a troca: o de um
+        # código em linha ou de um comentário é texto.
+        for trecho in ("\\verb|\\begin{minted}|", "% \\begin{minted}\n"):
+            with self.subTest(trecho=trecho):
+                tex = PREAMBULO + """Um dois.
+
+\\DIFdelbegin \\DIFdel{Tres """ + trecho + """quatro.
+}%DIFDELCMD <
+
+%DIFDELCMD < %%%
+\\DIFdelend Cinco seis.
+"""
+                self.assertEqual(marcar(tex), PREAMBULO + APAGADO_NO_FIM_DO_DE_ANTES.replace(
+                    "Tres quatro", "Tres " + trecho + "quatro"))
+
+    def test_apagado_inteiro_depois_de_float_apagado_fica(self):
+        # A linha em branco depois do \\DIFdelend de um float apagado é a
+        # que o bin/movida-no-latexdiff.py procura como parágrafo novo: a
+        # troca não a toca, e o apagado sai como antes, no começo do
+        # parágrafo seguinte.
+        tex = PREAMBULO + """Um dois.
+
+\\DIFdelbegin %DIFDELCMD < \\begin{figure}
+%DIFDELCMD < \\end{figure}
+%DIFDELCMD < %%%
+\\DIFdelend
+
+\\DIFdelbegin \\DIFdel{Tres quatro.
+}%DIFDELCMD <
+
+%DIFDELCMD < %%%
+\\DIFdelend Cinco seis.
+"""
+        self.assertEqual(marcar(tex), PREAMBULO + """Um dois.
+
+\\DIFdelbegin %DIFDELCMD < \\begin{figure}
+%DIFDELCMD < \\end{figure}
+%DIFDELCMD < %%%
+\\DIFdelend
+
+\\DIFdelbegin \\DIFdel{Tres quatro.
+}%DIFDELCMD <
+\\ifhmode\\DIFdel{\\P}\\ \\fi
+%
+%DIFDELCMD < %%%
+\\DIFdelend Cinco seis.
+""")
+
     def test_linha_em_branco_fora_dos_blocos_e_no_preambulo_fica(self):
         tex = PREAMBULO + """Um dois.
 
