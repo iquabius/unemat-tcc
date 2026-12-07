@@ -36,7 +36,8 @@ texto novo, nas duas direções. O \\ifhmode cala o ¶ onde a linha em
 branco não fecha parágrafo algum, depois de um título, de uma tabela
 ou de uma lista, em que o TeX está em modo vertical e o ¶ sairia
 sozinho numa linha. As linhas em branco fora
-dos blocos e tudo antes
+dos blocos, menos a de antes dos parágrafos apagados inteiros (abaixo), e
+tudo antes
 do \\begin{document}, onde o preâmbulo do latexdiff define os próprios
 comandos, ficam como estão, e as de dentro de um ambiente do
 PICTUREENV que o bin/latexdiff-tcc.sh passa (a listagem minted, a figura
@@ -86,7 +87,13 @@ como um parágrafo próprio, com o ¶ na linha de cima ou na página
 anterior. Com a fusão, o parágrafo apagado inteiro sai na marca do apagado
 dentro do vizinho, junto do ¶ que os separava, quando o latexdiff apaga uma das duas
 quebras dele e mantém a outra.
+
+O vizinho é o de antes (2026-12-06): quando o latexdiff mantém a quebra
+de antes dos parágrafos apagados inteiros e apaga a de depois, a
+quebra_depois_do_bloco() troca as duas de lugar, para o parágrafo
+seguinte abrir no PDF onde abre no texto novo, e não depois do apagado.
 """
+import dataclasses
 import re
 import sys
 
@@ -119,6 +126,9 @@ def marcar(tex, picturenv):
 
     k = leitura.desde
     saida = [tex[:k]]
+    # As linhas em branco do texto, fora dos blocos e nos blocos, em
+    # Branca, para a quebra_depois_do_bloco()
+    brancas = []
     branca = False  # se a linha anterior era em branco: a sequência é uma quebra só
     for linha in re.findall(r"[^\n]*\n|[^\n]+\Z", tex[k:]):
         inicio, k = k, k + len(linha)
@@ -128,6 +138,9 @@ def marcar(tex, picturenv):
             continue
         bloco = leitura.bloco_em(inicio)
         ambiente = protegida(inicio)
+        if not ambiente:
+            brancas.append(Branca(inicio, k, bloco, len(saida) + (
+                bool(bloco) and not branca), linha))
         if bloco and not ambiente:
             marca, troca = QUEBRA[bloco.lado]
             if not branca:
@@ -137,7 +150,64 @@ def marcar(tex, picturenv):
             linha = "%DIFDELCMD < \n"
         branca = True
         saida.append(linha)
+    quebra_depois_do_bloco(leitura, saida, brancas)
     return "".join(saida)
+
+
+@dataclasses.dataclass(frozen=True)
+class Branca:
+    """Uma linha em branco do texto: inicio e fim no .tex, o bloco em que
+    está (None fora deles), o índice dela na saída do marcar() e a linha
+    como veio."""
+    inicio: int
+    fim: int
+    bloco: object
+    indice: int
+    linha: str
+
+
+def quebra_depois_do_bloco(leitura, saida, brancas):
+    """Leva para depois do bloco apagado a quebra que o latexdiff deixa
+    antes dele, quando o bloco são parágrafos inteiros: começa logo depois
+    de uma linha em branco fora dos blocos, acaba numa quebra apagada sem
+    texto depois dela, e o texto que fica segue o \\DIFdelend na mesma
+    linha. Sem isso, a fusão da quebra apagada põe o texto apagado no
+    começo do parágrafo seguinte, que no texto novo abre na linha em
+    branco de antes do bloco, e o PDF tira dele o começo de parágrafo. Com
+    isso, a linha em branco de antes vira o ¶ apagado e a última quebra do
+    bloco fica como veio, sem ¶: o apagado sai no fim do parágrafo de
+    antes, e o seguinte abre onde abre no texto novo. O bloco com um
+    \\begin fica como está, porque o bin/movida-no-latexdiff.py procura
+    a linha em branco em volta do bloco apagado do float. Muda saida no
+    lugar."""
+    tex = leitura.tex
+    sequencias = []  # as linhas em branco seguidas, do mesmo bloco
+    for b in brancas:
+        if (sequencias and sequencias[-1][-1].fim == b.inicio
+                and sequencias[-1][-1].bloco == b.bloco):
+            sequencias[-1].append(b)
+        else:
+            sequencias.append([b])
+    antes = {s[-1].fim: s for s in sequencias if s[0].bloco is None}
+    ultima = {}  # de cada bloco apagado, a última sequência dele
+    for s in sequencias:
+        if s[0].bloco is not None and s[0].bloco.lado == "del":
+            ultima[s[0].bloco] = s
+    for bloco, s in ultima.items():
+        fora = antes.get(bloco.inicio)
+        fim_da_linha = tex.find("\n", bloco.fim)
+        if (fora is None or bloco.fl
+                or leitura.tem_texto(s[-1].fim, bloco.ate)
+                or not leitura.tem_texto(bloco.fim, len(tex) if fim_da_linha < 0
+                                         else fim_da_linha)
+                or "\\begin{" in tex[bloco.dentro:bloco.ate]):
+            continue
+        marca, troca = QUEBRA["del"]
+        for i, b in enumerate(fora):
+            saida[b.indice] = (marca if i == 0 else "") + troca
+        saida[s[0].indice - 1] = ""
+        for b in s:
+            saida[b.indice] = b.linha
 
 
 def main():

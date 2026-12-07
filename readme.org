@@ -668,7 +668,10 @@
    como um ¶ pelo
    =bin/marcar-quebras.py=, que diz por quê: na marca do texto que entra
    no fim do parágrafo que a quebra inserida fecha, e na do que sai no
-   meio do parágrafo que a removida juntou, que continua sem quebra. As quebras
+   meio do parágrafo que a removida juntou, que continua sem quebra. Com
+   um parágrafo aberto antes, os parágrafos apagados inteiros que o
+   filtro reconhece saem no fim dele, depois do ¶, e o seguinte abre
+   onde abre no texto novo. As quebras
    de parágrafo do texto corrido são as do texto novo. Depois de um título,
    de uma tabela ou de uma lista, onde a linha em branco não fecha
    parágrafo, nada sai. O trecho que só ganhou o =\realce= de uma nota sai
