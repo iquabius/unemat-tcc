@@ -680,7 +680,7 @@
    não fica, no fim do parágrafo de antes, depois do ¶, e
    os seguidos, antes do texto novo, de uma quebra inserida ou de uma
    linha em branco que fica com texto apagado entre ela e a quebra de
-   antes. O comentário
+   antes. O comentário ou o comando apagado
    entre a linha em branco que fica e o apagado, antes ou depois dele,
    não muda nada disso. As
    quebras

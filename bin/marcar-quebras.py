@@ -197,7 +197,6 @@ ANTES = ("\\gdef\\DIFquebrafim{\\ifhmode\\DIFdel{\\P}\\ \\fi}"
          "\\else\\par\\fi\n")
 FIM = "\\DIFquebrafim\n"
 FIM_DO_DOCUMENTO = re.compile(r"\\end\{document\}")
-COMENTARIOS = re.compile(r"(?:[ \t]*%[^\n]*\n)+")  # linhas só de comentário
 
 
 def quebra_depois_do_bloco(leitura, saida, brancas):
@@ -214,11 +213,11 @@ def quebra_depois_do_bloco(leitura, saida, brancas):
     onde abre no texto novo; em modo vertical, o apagado se funde ao
     parágrafo seguinte, com o ¶ na última quebra apagada.
 
-    Os comentários são transparentes dos dois lados do apagado: as
-    linhas em branco fora dos blocos separadas só por linhas de
-    comentário contam como uma quebra, como o TeX as lê, e
-    também as que vêm depois de uma quebra apagada só com comentários
-    e marcas entre as duas, onde o latexdiff põe no fim do \\DIFdelend o
+    O que não põe nada no PDF é transparente dos dois lados do apagado:
+    as linhas em branco fora dos blocos entre as quais só há
+    comentários, marcas e código apagado contam como uma quebra, como o
+    TeX as lê, e também as que vêm depois de uma quebra apagada só
+    com isso entre as duas, onde o latexdiff põe no fim do \\DIFdelend o
     comentário que fica e mantém a linha em branco depois dele; na versão
     nova, elas são da mesma quebra que a mantida. O ANTES vai na
     primeira, a que fecha o parágrafo aberto, e um "%" nas outras.
@@ -246,16 +245,16 @@ def quebra_depois_do_bloco(leitura, saida, brancas):
         return any(not novo(f.fim, s[0].inicio) if f.fim <= s[0].inicio
                    else not novo(s[-1].fim, f.inicio) for f in floats)
 
-    def nada(a, b):  # se de a a b nada sai no PDF: só comentários e marcas
+    def nada(a, b):  # se de a a b nada sai no PDF: comentários, marcas, código apagado
         return not leitura.tem_texto(a, b)
 
     # As linhas em branco seguidas, do mesmo bloco; fora dos blocos, também
-    # as separadas só por comentários, que o TeX lê como uma quebra só.
+    # as separadas só pelo que não sai no PDF, que o TeX lê como uma quebra só.
     sequencias = []
     for b in brancas:
         if sequencias and sequencias[-1][-1].bloco == b.bloco and (
                 sequencias[-1][-1].fim == b.inicio or b.bloco is None
-                and COMENTARIOS.fullmatch(tex, sequencias[-1][-1].fim, b.inicio)):
+                and nada(sequencias[-1][-1].fim, b.inicio)):
             sequencias[-1].append(b)
         else:
             sequencias.append([b])
@@ -263,8 +262,8 @@ def quebra_depois_do_bloco(leitura, saida, brancas):
         if mantida[0].bloco is not None:
             continue
         # A última quebra apagada antes do texto novo, e as linhas mantidas
-        # que vêm depois de uma quebra apagada só com comentários entre as
-        # duas: na versão nova, elas são da mesma quebra que a mantida.
+        # que vêm depois de uma quebra apagada só com o que não sai no PDF
+        # entre as duas: na versão nova, elas são da mesma quebra que a mantida.
         ultima, juntas, k = None, [], mantida[-1].fim
         for s in sequencias[i + 1:]:
             if novo(k, s[0].inicio):
