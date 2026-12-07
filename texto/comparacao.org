@@ -539,10 +539,9 @@
 
   Nenhuma dimensão é boa ou má em si, e a avaliação sempre leva em conta a
   atividade a apoiar [[cite:blackwell2003][p. 115]].
-  Na primeira [[gls:rodada]], as atividades são a procura de um ponto
-  determinado e a compreensão exploratória do código pronto, e, na segunda, a
-  modificação [[cite:blackwell2003][p. 113]], só na mudança comparada, feita
-  sobre o código da primeira e em cada coluna nova.
+  As atividades são a procura de um ponto determinado, a compreensão
+  exploratória e a modificação [[cite:blackwell2003][p. 113]], todas lidas no
+  código pronto das 26 implementações, sem mudança feita nele.
   Por isso, a síntese tem duas camadas.
   A primeira, a central, dá por [[gls:exigencia]] a [[gls:posicao]] de cada
   [[gls:modelo-prog]] em cada [[gls:dc]], sem dizer qual é melhor, e vai à
@@ -550,8 +549,6 @@
   A segunda, à parte, é a [[gls:adequacao]]: o que essa [[gls:posicao]] facilita
   ou dificulta numa das três atividades, [[gls:dc]] a [[gls:dc]], sem saldo
   entre elas e fora da tabela-síntese.
-  O passo da segunda [[gls:rodada]], que muda a [[gls:notacao]] sem mudar o
-  comportamento, fica sem atividade nomeada e entra só na primeira camada.
 
   Das três atividades, só a modificação tem perfil na tabulação que os autores
   das [[glspl:dc]] chamam de provisória e que cobre seis das 14 [[glspl:dc]]
@@ -733,9 +730,6 @@
   critérios para julgar uma [[gls:notacao]].
   O trabalho segue Moody na síntese e os autores das [[glspl:dc]] só na
   [[gls:adequacao]], que fica à parte.
-  O passo da segunda [[gls:rodada]] nem chega a ela: o leitor cuja atividade se
-  pareça com a do passo, a de levar o código de uma [[gls:notacao]] a outra,
-  confronta a [[gls:posicao]] dele com o perfil que lhe servir.
 
   As implementações são pequenas, um elemento artificial do delineamento, como
   os sistemas de brinquedo [[cite:stol2018][p. 11:10]].
