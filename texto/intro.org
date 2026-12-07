@@ -128,7 +128,7 @@ de depurar.
   /frameworks/ de interface do navegador e modificar as interfaces dele com
   requisitos novos, sem inchá-las demais.
 
-  {{{alvo(p1)}}}Pergunta-se, então (QP1): {{{enun-p1}}}
+  {{{alvo(p1)}}}Pergunta-se, então (QP): {{{enun-p1}}}
   @@latex:\notamudou[acima=3cm]{O projeto perguntava \enquote{Quais os conceitos apropriados para programação de interfaces gráficas?}; \textbf{agora se pergunta como difere a usabilidade da notação}.}@@
 
   Conhecer essas diferenças pode ajudar quem programa interfaces a escolher

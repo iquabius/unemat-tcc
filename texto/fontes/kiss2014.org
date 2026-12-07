@@ -290,11 +290,11 @@
   escala.
 - Conferido: 2026-10-13; de novo em 2026-10-28, 2026-10-30, 2026-11-02 e
   2026-11-13.
-* [[file:../intro.org::A {{{p1}}} é exploratória][intro: A QP1 é exploratória]], p. 114
+* [[file:../intro.org::A {{{p1}}} é exploratória][intro: A QP é exploratória]], p. 114
 - Frase: “A pesquisa é uma avaliação qualitativa, pelas DCs, de
   implementações de um mesmo conjunto de interfaces, um /benchmark/ de
   notação (Kiss, 2014, p. 114; Sim; Easterbrook; Holt, 2003, p.
-  76-77).” Em 2026-11-12, o “exploratória” passou à QP1, numa frase
+  76-77).” Em 2026-11-12, o “exploratória” passou à QP, numa frase
   própria com Easterbrook et al. (2008), e Sim et al. entraram ao lado
   de Kiss (decisão do autor). Antes: “A pesquisa, exploratória, é uma avaliação qualitativa, pelas
   DCs, de implementações de um mesmo conjunto de interfaces, um
@@ -557,7 +557,7 @@
 - Lido em: =acervo/kiss2014-oo-fp-gui.pdf=, p. 7 do PDF (p. 1).
 - Conferido: 2026-11-21.
 
-* [[file:../intro.org::A {{{p1}}} é exploratória][intro: A QP1 é exploratória]], p. 17 (o Contador)
+* [[file:../intro.org::A {{{p1}}} é exploratória][intro: A QP é exploratória]], p. 17 (o Contador)
 - Frase: “O Contador permite comparar, entre as tecnologias, a estrutura
   básica do código de uma interface simples (Kiss, 2014, p. 17).”
 - Trecho: “Counter serves as a gentle introduction to the basics of the

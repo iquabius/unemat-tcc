@@ -5,4 +5,4 @@
 # rótulo como link ao alvo, com o enunciado no balão.
 #+MACRO: enun-p1 pelas [[glspl:dc]], como difere a usabilidade da notação do código de interfaces gráficas entre modelos de programação que respondem à combinação de fluxos de eventos e ao gerenciamento de estado de modos que vão do imperativo ao declarativo?
 #+MACRO: alvo @@latex:\alvopergunta{$1}@@
-#+MACRO: p1 @@latex:\pergunta{p1}{QP1}{@@{{{enun-p1}}}@@latex:}@@
+#+MACRO: p1 @@latex:\pergunta{p1}{QP}{@@{{{enun-p1}}}@@latex:}@@
