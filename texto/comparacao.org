@@ -636,24 +636,15 @@
   mesma [[gls:dc]], a célula leva a marca /dividida/ no lugar da
   [[gls:posicao]]; “sem diferença” numa interface não conta como sentido oposto.
 
-  Na segunda [[gls:rodada]], a linha de cada [[gls:dc]] diz se a diferença entre
-  os [[glspl:modelo-prog]] fica /mantida/, /ampliada/, /reduzida/, /anulada/,
-  /invertida/ ou /surgida/, e a célula diz se a [[gls:posicao]] do modelo
-  /sobe/, /desce/ ou /fica igual/.
-  A célula compara a coluna a que cada passo chega com a coluna de que ele
-  parte, com a [[gls:posicao]] que essa coluna já tem.
-  As colunas do React e do Solid entram com a [[gls:posicao]] da primeira
-  [[gls:rodada]], e as três que a segunda cria e de que outro passo parte, o
-  React com =useReducer=, o Solid com mensagem e o React com RxJS, com a que um
-  passo anterior lhes deu.
-  A linha compara a diferença entre o React e o Solid nos lados do quadrado com
-  a mesma [[gls:orquestracao]]: por atribuição, na primeira [[gls:rodada]]; por
-  mensagem, no React com =useReducer= e no Solid com mensagem; e por acumulação,
-  nos dois com RxJS.
-  Em cada passo e em cada par do React com o Solid, as duas colunas têm o mesmo
-  comportamento especificado, e muda um modo do [[gls:modelo-prog]]: no passo, o
-  da [[gls:propagacao]] ou o da [[gls:orquestracao]]; no par, o da
-  [[gls:propagacao]].
+  A linha de cada [[gls:dc]] compara a diferença de [[gls:propagacao]] entre o
+  React e o Solid nos três lados do quadrado, cada um com uma
+  [[gls:orquestracao]]: por atribuição, no React e no Solid; por mensagem, no
+  React com =useReducer= e no Solid com mensagem; e por acumulação, nos dois com
+  RxJS.
+  De um lado a outro, a linha diz se a diferença fica /mantida/, /ampliada/,
+  /reduzida/, /anulada/, /invertida/ ou /surgida/.
+  Em cada lado, as duas colunas têm o mesmo comportamento especificado, e muda
+  um modo do [[gls:modelo-prog]], o da [[gls:propagacao]].
 
   Uma segunda tabela, com uma linha por [[gls:exigencia]] e uma coluna por
   modelo, diz em que [[glspl:dc]] cada modelo difere nela, com a
