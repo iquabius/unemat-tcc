@@ -24,8 +24,6 @@ conexão.
 - **React**: `useState` para os quatro.
 - **Solid**: *signals* para os quatro.
 
-Com filtro, o painel deve guardar os jogos que o último pedido devolveu.
-
 ## Derivado
 
 A situação, o texto do "Atualizado há", o placar, o tempo, os gols novos
@@ -56,18 +54,11 @@ relógio, e a saída fecha os dois.
 - **React** e **Solid**: um efeito abre a conexão enquanto o painel não
   está em pausa, e a limpeza dele a fecha (seção Declarado).
 
-Com filtro, o painel deve cancelar o envio agendado e o pedido em
-andamento quando o campo muda de novo ou ao sair. O painel aguarda
-300 ms antes de pedir o resultado, e a resposta chega 500 ms depois do
-pedido. Os lotes permanecem completos para exibir os placares quando o
-filtro muda.
-
 ## Tela
 
-As linhas da tabela devem mostrar todos os jogos até o filtro receber
-uma resposta, e depois mostrar os jogos retornados. A região de status
-fica sempre na página. A situação fica vazia quando há lote e o painel
-está ativo.
+As linhas da tabela devem mostrar todos os jogos do domínio. A região
+de status fica sempre na página. A situação fica vazia quando há lote e
+o painel está ativo.
 
 ## Componentes
 
