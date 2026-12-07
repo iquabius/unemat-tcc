@@ -248,6 +248,24 @@ class Marcar(unittest.TestCase):
         self.assertEqual(marcar(tex), PREAMBULO + APAGADO_NO_FIM_DO_DE_ANTES.replace(
             "%\n\\DIFdelbegin", "%\n% nota\n%\n\\DIFdelbegin"))
 
+    def test_linhas_mantidas_separadas_por_codigo_apagado_sao_uma_quebra(self):
+        # Trecho construído sobre o do apagado inteiro, com um comando
+        # apagado entre duas linhas em branco mantidas antes do bloco: as
+        # marcas e o "%DIFDELCMD < " não põem nada no PDF, e o TeX lê as
+        # duas linhas como uma quebra só, como as separadas só por
+        # comentário.
+        meio = ("\\DIFdelbegin %DIFDELCMD < \\vspace{1em}\n"
+                "%DIFDELCMD < %%%\n\\DIFdelend\n")
+        tex = PREAMBULO + "Um dois.\n\n" + meio + """
+\\DIFdelbegin \\DIFdel{Tres quatro.
+}%DIFDELCMD <
+
+%DIFDELCMD < %%%
+\\DIFdelend Cinco seis.
+"""
+        self.assertEqual(marcar(tex), PREAMBULO + APAGADO_NO_FIM_DO_DE_ANTES.replace(
+            "%\n\\DIFdelbegin", "%\n" + meio + "%\n\\DIFdelbegin", 1))
+
     def test_comentario_entre_o_apagado_e_a_linha_mantida_e_transparente(self):
         # Saída do latexdiff 1.4.0 (2026-12-06) para "Um dois.", "Tres
         # quatro." e "Cinco seis." com um comentário antes, depois ou dos
