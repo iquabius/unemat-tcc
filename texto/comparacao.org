@@ -567,7 +567,7 @@
   A análise é por interface, como os casos de [[textcite:kiss2014][p. 17-55]],
   um por seção.
   A seção de cada interface traz a especificação curta, as cenas, a captura da
-  tela e, logo abaixo, o módulo principal de cada [[gls:tecnologia]] do
+  tela e, logo abaixo, o módulo principal de cada implementação do
   [[gls:nucleo]], inteiro menos os =import=, com as linhas numeradas.
   Seguem as 14 [[glspl:dc]], cada uma em poucas linhas, que citam as linhas da
   listagem em vez de repetir o trecho, com “sem diferença” quando os
