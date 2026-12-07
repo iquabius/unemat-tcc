@@ -52,12 +52,15 @@ def marcar(texto):
 # O que fica no lugar da linha em branco de antes dos parágrafos apagados
 # inteiros e da última quebra deles: o TeX decide. Com um parágrafo aberto
 # antes do bloco, o ¶ sai ali e a quebra do fim do bloco é um \par; em
-# modo vertical (depois de um título), nada sai ali, e a do fim é o ¶ da
+# modo vertical (depois de um título ou de uma lista), sai ali o \par da
+# linha em branco, que o \@doendpe do LaTeX espera depois de uma lista
+# para devolver o recuo ao parágrafo seguinte, e a do fim é o ¶ da
 # quebra removida, como sem a troca. O \P aparece uma vez só, porque o
 # bin/anotar-latexdiff.py conta os parágrafos que saíram pelo \P dos
 # \DIFdel.
 ANTES = ("\\gdef\\DIFquebrafim{\\ifhmode\\DIFdel{\\P}\\ \\fi}"
-         "\\ifhmode\\DIFquebrafim\\global\\let\\DIFquebrafim\\par\\fi\n")
+         "\\ifhmode\\DIFquebrafim\\global\\let\\DIFquebrafim\\par"
+         "\\else\\par\\fi\n")
 FIM = "\\DIFquebrafim\n"
 APAGADO_NO_FIM_DO_DE_ANTES = """Um dois.
 """ + ANTES + """%
@@ -272,6 +275,23 @@ class Marcar(unittest.TestCase):
 %DIFDELCMD < %%%
 \\DIFdelend Cinco seis.
 """)
+
+    def test_apagado_inteiro_depois_de_lista(self):
+        # Depois da lista, em modo vertical, o ANTES dá o \\par da linha em
+        # branco que ele tira: sem ele, o \\@doendpe tira o recuo do
+        # parágrafo seguinte.
+        tex = PREAMBULO + """\\begin{itemize}
+\\item Alfa.
+\\end{itemize}
+
+\\DIFdelbegin \\DIFdel{Tres quatro.
+}%DIFDELCMD <
+
+%DIFDELCMD < %%%
+\\DIFdelend Cinco seis.
+"""
+        self.assertEqual(marcar(tex), PREAMBULO + APAGADO_NO_FIM_DO_DE_ANTES.replace(
+            "Um dois.\n", "\\begin{itemize}\n\\item Alfa.\n\\end{itemize}\n"))
 
     def test_linha_em_branco_fora_dos_blocos_e_no_preambulo_fica(self):
         tex = PREAMBULO + """Um dois.
