@@ -22,7 +22,7 @@ Critérios:
 - a síntese diz a quem escolhe uma tecnologia o que a diferença pesa
   numa atividade dita, separável do que as DCs descrevem.
 
-A pergunta é descritivo-comparativa, sem subpergunta: uma só, a QP1
+A pergunta é descritivo-comparativa, sem subpergunta: uma só, a QP
 (redação aceita pelo autor em 31/10/2026, com "requisitos de combinação
 de eventos" no lugar de "requisitos de orquestração", porque
 orquestração passou a nomear o eixo do código, `GLOSSARY.md`; revista
@@ -32,7 +32,7 @@ as quatro tecnologias do núcleo na subpergunta do código que cresce,
 ADR 0013, e em 12/11/2026, com
 "combinação de fluxos de eventos" no lugar de "combinação de eventos",
 porque as fontes do eixo combinam fluxos, `GLOSSARY.md`, e em
-13/11/2026, com os eixos da coordenação na QP1 no lugar dos eixos do
+13/11/2026, com os eixos da coordenação na QP no lugar dos eixos do
 modelo de programação, e na subpergunta da refatoração o estado e a
 tela escritos sobre fluxos de eventos no lugar dos nomes dos modos do
 fim da escada, a acumulação e os combinadores, e em 02/12/2026, com a
@@ -40,22 +40,23 @@ subpergunta do código que cresce fora, junto da rodada dela, e a da
 refatoração renumerada para QP1.1, sobre o código da primeira rodada,
 e em 06/12/2026, com a QP1.1 fora, decisão do autor):
 
-- (QP1) Pelas DCs, como difere a usabilidade da notação do código de
+- (QP) Pelas DCs, como difere a usabilidade da notação do código de
   interfaces gráficas entre modelos de programação que respondem à
   combinação de fluxos de eventos e ao gerenciamento de estado de modos
   que vão do imperativo ao declarativo?
 
 O ponto final da subpergunta que saiu, o estado e a tela escritos sobre
-fluxos de eventos, já está no "do imperativo ao declarativo" da QP1, e
+fluxos de eventos, já está no "do imperativo ao declarativo" da QP, e
 "sem mudar o comportamento, um modo de cada vez" passa ao método, como
 regra de construção das colunas novas (ADRs 0013 e 0029). Nos ADRs,
 nas notas e nas tarefas de 02/12/2026 a 06/12/2026, a QP1.1 é a da
 refatoração; antes, a subpergunta 1.1 (P1.1 até 01/12/2026) é a do
-código que cresce.
+código que cresce. A pergunta é a QP desde 07/12/2026, a QP1 de
+01/12/2026 a 07/12/2026 e a P1 antes (ADR 0046).
 
 É o "How does X differ from Y?" de Easterbrook et al. (2008), que pede
 diferenças, como as DCs, que "are not good or bad in themselves"
-(Blackwell e Green 2003, cópia). A QP1 diz o espectro em vez de contar
+(Blackwell e Green 2003, cópia). A QP diz o espectro em vez de contar
 os modelos, porque o modelo de programação é a célula dos dois eixos
 dele, a orquestração e a propagação, e a análise lê oito delas (nove
 até 05/12/2026), todas no núcleo (ADRs 0013 e 0021). Ela nomeia os eixos da coordenação, que a
@@ -79,7 +80,7 @@ geral, vão para a fundamentação (`modelos.org`).
 
 A primeira camada, a central, dá por exigência de coordenação a posição
 de cada modelo de programação nas DCs e as trocas entre elas, o que as
-DCs servem para descrever (Moody 2009, p. 152), e responde à QP1. A
+DCs servem para descrever (Moody 2009, p. 152), e responde à QP. A
 segunda, separável e marcada, é a adequação à
 atividade: o que essa posição facilita ou dificulta na procura, na
 compreensão e na modificação, por DC, sem saldo entre DCs e fora da
@@ -117,7 +118,7 @@ Em vez de: só a posição, sem o "facilita" em atividade nenhuma; é o que
 as DCs sustentam sem objeção (Moody 2009, p. 152), mas o problema da
 introdução traz afirmações com direção, e o leitor ficaria sem a
 atividade em que a diferença pesa (falha o quinto).
-Em vez de: a QP1 nos eixos do modelo de programação, "do imperativo ao
+Em vez de: a QP nos eixos do modelo de programação, "do imperativo ao
 declarativo na propagação, do estado aos derivados e à tela, e na
 orquestração, do evento ao estado" (03/11/2026 a 12/11/2026; de
 31/10/2026 a 03/11/2026, "do estado à tela"); dizia em que eixo do
@@ -129,14 +130,14 @@ sobre a refatoração dele (31/10/2026 a 02/12/2026; na última redação, a
 QP1.1 e a QP1.2, sobre o "código estendido"); a primeira perguntava se a diferença se mantém quando o
 código cresce, mas a rodada que a respondia saiu pelo prazo (ADR 0029),
 e a subpergunta ficaria sem resposta (falha o terceiro).
-Em vez de: a QP1 entre "os três modelos de programação" e a
+Em vez de: a QP entre "os três modelos de programação" e a
 subpergunta da refatoração sobre a biblioteca que o ecossistema de cada
-tecnologia mais usa (decisões de 25/10/2026 e 29/10/2026); a QP1
+tecnologia mais usa (decisões de 25/10/2026 e 29/10/2026); a QP
 nomeava os modelos, e a subpergunta media o custo de adotar a solução
 pronta, mas os três modelos se nomeavam só pela propagação, e a rodada
 da refatoração passou a andar pela orquestração (falha o segundo e o
 quinto critério).
-Em vez de: a QP1 com a subpergunta da refatoração (02/12/2026 a
+Em vez de: a QP com a subpergunta da refatoração (02/12/2026 a
 06/12/2026), "(QP1.1) Como muda essa diferença quando o código se
 refatora, sem mudar o comportamento, um modo de cada vez, até o estado
 e a tela escritos sobre fluxos de eventos?", com rótulos hierárquicos
@@ -144,7 +145,7 @@ e a tela escritos sobre fluxos de eventos?", com rótulos hierárquicos
 dois níveis marcam o nível pela numeração); lia a diferença passo a
 passo, de uma coluna à seguinte, mas a avaliação passou a uma leitura
 só, sem a rodada que a respondia (ADR 0029), e o ponto final dela já
-está na QP1 (falha o terceiro; decisão do autor de 06/12/2026).
+está na QP (falha o terceiro; decisão do autor de 06/12/2026).
 Em vez de: perguntas paralelas, uma por rodada (recusadas de
 12/10/2026 a 06/12/2026, ao lado da pergunta só, decidida em
 09/10/2026 e que agora volta a ser a decisão); dão às
@@ -159,11 +160,11 @@ distinguia os modos de cada eixo, a pergunta tripla não era
 verificável, e as listas não são passo para o objetivo geral (falha o
 segundo e o quarto).
 
-Custo: a resposta da QP1 nos modos declarativos da orquestração sai de
+Custo: a resposta da QP nos modos declarativos da orquestração sai de
 duas interfaces, a Reserva de
 Passagem e o Placar ao Vivo (desde 05/12/2026, no lugar do Login, ADR
 0029), uma de gerenciamento de estado e uma de orquestração, sem a
-Planilha; a QP1 diz um espectro, mais longo de ler que
+Planilha; a QP diz um espectro, mais longo de ler que
 três nomes, e não diz em que modos do código ele se lê, que o leitor
 encontra fora da pergunta; o que não aparece no código, como o desempenho, fica fora;
 o título, a introdução e a análise do Contador em `comparacao.org` se

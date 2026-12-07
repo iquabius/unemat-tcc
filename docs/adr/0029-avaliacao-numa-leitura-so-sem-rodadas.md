@@ -19,7 +19,7 @@ Critérios:
   (ADR 0013);
 - a avaliação mede o modelo de programação, e não as bibliotecas;
 - a análise cabe no prazo, e o que sai dela é o contraste que menos
-  responde à QP1;
+  responde à QP;
 - o conjunto lido vai do imperativo ao declarativo nos dois eixos e
   leva aos modos declarativos da orquestração o maior número de tipos
   de exigência de coordenação;
@@ -29,7 +29,7 @@ A avaliação se faz numa leitura só, sem rodadas: as 26 implementações
 do núcleo, as 16 com a orquestração por atribuição nas quatro
 interfaces e as 10 colunas novas na Reserva de Passagem e no Placar ao
 Vivo, se leem como código pronto, por interface (ADR 0017), com as 14
-DCs, e todas respondem à QP1 (ADR 0014). Decisões do autor de
+DCs, e todas respondem à QP (ADR 0014). Decisões do autor de
 06/12/2026, depois de medir em PDF as variantes A, D e E do
 delineamento.
 

@@ -141,7 +141,8 @@ tentativa seguinte funciona" saem do conjunto, e a O1 substituição
 fica só no filtro do Placar, na mudança comparada; o E3 e o O5 ficam
 só na Reserva de Passagem; as formas O1 ignorar (a Reserva), O3 uma só
 (o Placar ao Vivo) e E2 grafo definido pelo usuário (a Planilha)
-continuam numa interface só; a QP1.1 se conclui de duas interfaces, a
+continuam numa interface só; a resposta da QP nos modos declarativos
+da orquestração se conclui de duas interfaces, a
 Reserva de Passagem e o Placar ao Vivo (ADR 0029), e a conclusão sobre
 cada eixo vem de duas interfaces e da base; as células do Contador na
 tabela-síntese medem sobretudo a montagem e o modelo de componente

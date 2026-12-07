@@ -109,7 +109,7 @@ Em `texto/intro.org`, o parágrafo dos trabalhos relacionados fecha com
 a lacuna ("Nenhum desses trabalhos compara, sobre as mesmas interfaces e
 em tecnologias web, modelos de programação do imperativo ao declarativo
 nos dois eixos"), restrita ao que encontrou a revisão bibliográfica descrita
-no apêndice, e a pergunta QP1 pergunta como difere, pelas DCs, a
+no apêndice, e a QP pergunta como difere, pelas DCs, a
 usabilidade da notação entre modelos de programação que vão do
 imperativo ao declarativo na propagação e na orquestração (ADR 0014). A
 seção "Trabalhos relacionados" de `texto/modelos.org` tem o trecho que
