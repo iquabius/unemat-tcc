@@ -763,13 +763,20 @@
   segue a forma que a documentação da [[gls:tecnologia]] mostra.
 
   Atribuir as diferenças aos passos supõe que os efeitos deles se somam.
-  O quadrado do React e do Solid nas três [[glspl:orquestracao]], na segunda
-  [[gls:rodada]], só verifica, na Reserva de Passagem e no Placar ao Vivo, se a
-  diferença entre os dois varia com a [[gls:orquestracao]].
+  O quadrado do React e do Solid nas três [[glspl:orquestracao]] só verifica, na
+  Reserva de Passagem e no Placar ao Vivo, se a diferença entre os dois varia
+  com a [[gls:orquestracao]].
   Fica em aberto se a passagem ao JSX, do Lit ao React, altera a leitura da
   [[gls:propagacao]] que o passo do Web Component ao Lit muda.
-  Na viscosidade, a menor saída que se achou não prova ser a menor possível, e
-  outro desenho do programa daria outra conta [[cite:roast1996][p. 7]].
+
+  Na viscosidade, a contagem diz em quantos lugares uma decisão aparece no
+  código pronto, e não quantas ações pediria uma mudança feita.
+  Outro desenho do programa daria outra conta: na mesma modificação, medida
+  pelas linhas inseridas ou trocadas, um programa em Prolog pedia 13, e outro,
+  mais modular, 9 [[cite:roast1996][p. 7]].
+  O efeito dominó, sem leitura, pode andar no sentido oposto ao da repetição: a
+  modificação em BASIC tinha pouca repetição e, em comparação, muito efeito
+  dominó, e as em Prolog, o contrário [[cite:roast1996][p. 9]].
 
 ** As dimensões
    :PROPERTIES:

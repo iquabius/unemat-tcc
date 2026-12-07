@@ -1,13 +1,32 @@
 #+title: roast1996: Roast e Siddiqi (1996), Formally Assessing Software Modifiability
 #+startup: overview
 
-* [[file:../comparacao.org::Atribuir as diferenças aos passos][comparacao: Atribuir as diferenças aos passos]], p. 7
-- Frase: “Na viscosidade, a menor saída que se achou não prova ser a menor
-  possível, e outro desenho do programa daria outra conta (ROAST; SIDDIQI,
-  1996, p. 7).”
-- Trecho: “The same measure applied to this higher quality solution totals 9
-  operations [...]. In addition, this measure of DB1 to DB2 shows that the
-  first PROLOG solution is clearly not minimal” (p. 7), contra o “Total: 13”
-  do primeiro programa em Prolog na mesma página.
+* [[file:../comparacao.org::Na viscosidade, a contagem diz em quantos][comparacao: Na viscosidade, a contagem diz em quantos]], p. 7 (o desenho do programa)
+- Frase: “Outro desenho do programa daria outra conta: na mesma
+  modificação, medida pelas linhas inseridas ou trocadas, um programa em
+  Prolog pedia 13, e outro, mais modular, 9 (ROAST; SIDDIQI, 1996, p.
+  7).” Até 2026-12-07, “Na viscosidade, a menor saída que se achou não
+  prova ser a menor possível, e outro desenho do programa daria outra
+  conta”, no parágrafo “Atribuir as diferenças aos passos”; a mudança
+  comparada saiu (ADR 0029), e a viscosidade se conta pela repetição no
+  código pronto (ADR 0050).
+- Trecho: “Taking individual operations to correspond to the insertion
+  (or replacement) of lines within the code” e “Total: 13” (DA1 to DA2);
+  “a program modification in which the program is designed to be highly
+  modular. This example is DB1 to DB2”; “The same measure applied to this
+  higher quality solution totals 9 operations” (p. 7)
 - Lido em: =acervo/roast1996-formally-assessing-modifiability.pdf=, p. 8 do PDF (p. 7).
-- Conferido: 2026-11-20; a página do PDF em 2026-12-01.
+- Conferido: 2026-11-20; a página do PDF em 2026-12-01; de novo em 2026-12-07.
+* [[file:../comparacao.org::Na viscosidade, a contagem diz em quantos][comparacao: Na viscosidade, a contagem diz em quantos]], p. 9 (as duas faces em sentidos opostos)
+- Frase: “O efeito dominó, sem leitura, pode andar no sentido oposto ao
+  da repetição: a modificação em BASIC tinha pouca repetição e, em
+  comparação, muito efeito dominó, e as em Prolog, o contrário (ROAST;
+  SIDDIQI, 1996, p. 9).”
+- Trecho: “It is interesting to note that for these examples knock-on
+  viscosity do not correlate with repetitive viscosity. The modification
+  to BASIC was low in repetitive viscosity while being comparatively high
+  in knock-on viscosity, whereas the converse was true for the PROLOG
+  examples.” (p. 9)
+- Lido em: =acervo/roast1996-formally-assessing-modifiability.pdf=, p. 10 do PDF (p. 9).
+- Observação: “em comparação” traduz o “comparatively high”.
+- Conferido: 2026-12-07.
