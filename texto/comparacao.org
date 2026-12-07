@@ -732,14 +732,13 @@
   [[cite:khalili2026][p. 2253 e 2259]].
 
   O autor reuniu as interfaces gráficas do [[gls:benchmark]] para este trabalho,
-  todas adaptadas de fontes publicadas, e escolheu a mudança comparada com
-  protótipos e parte das implementações da primeira [[gls:rodada]], antes da
-  avaliação.
-  Com parte do código à vista, a escolha pode ter favorecido uma mudança que um
-  [[gls:modelo-prog]] resolve com menos código; fixada antes da análise, ela não
-  segue os resultados, mas segue o código já visto.
+  todas adaptadas de fontes publicadas.
   Um /benchmark/ criado por um pesquisador só e pouco usado tende a ter menos
   impacto que um adotado por uma comunidade [[cite:sim2003][p. 76]].
+  As regras da leitura, como as perguntas das dependências ocultas e o que conta
+  como uma mesma decisão na viscosidade, se fixam no plano com o código já
+  escrito: fixadas antes da análise, não seguem os resultados, mas seguem o
+  código já visto.
 
   O delineamento compara categorias, e não artefatos: cada [[gls:modelo-prog]]
   tem uma [[gls:tecnologia]] no [[gls:nucleo]], ou duas, no caso do Lit e do
