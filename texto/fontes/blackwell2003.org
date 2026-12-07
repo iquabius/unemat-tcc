@@ -28,8 +28,8 @@
   em contradição aparente com a de Blandford e Green (tcc-22kf).
 - Conferido: 2026-10-31 (conferência das fontes da 3.1.5); de novo em
   2026-11-01.
-* [[file:../comparacao.org::Em cada \[\[gls:rodada\]\], a avaliação percorre][comparacao: Em cada rodada, a avaliação percorre]], p. 115-118
-- Frase: “Em cada rodada, a avaliação percorre as 14 DCs da lista completa
+* [[file:../comparacao.org::Em cada implementação, a avaliação percorre][comparacao: Em cada implementação, a avaliação percorre]], p. 115-118
+- Frase: “Em cada implementação, a avaliação percorre as 14 DCs da lista completa
   (Blackwell; Green, 2003, p. 115-118)”.
 - Trecho: “The full list is currently 14 (although several more have been
   proposed, as will be discussed later)” (p. 115); as dimensões vêm nas
