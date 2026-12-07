@@ -590,7 +590,7 @@
   Nas dependências ocultas, a leitura responde, por [[gls:exigencia]], a três
   perguntas adaptadas de [[textcite:courtney2003][p. 119]]: o que um evento faz
   ao estado, que partes alteram um estado e como uma parte afeta outra.
-  As perguntas ficam fixadas no plano da [[gls:rodada]], antes da leitura.
+  As perguntas ficam fixadas no plano da leitura, antes dela.
   A resposta é a trilha de linhas que o leitor segue, com o comprimento e as
   ramificações dela, que pesam no custo de seguir a dependência.
   O trecho em que a trilha passa pelo que a [[gls:tecnologia]] executa sem estar
