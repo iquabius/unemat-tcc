@@ -220,7 +220,9 @@ def quebra_depois_do_bloco(leitura, saida, brancas):
     com isso entre as duas, onde o latexdiff põe no fim do \\DIFdelend o
     comentário que fica e mantém a linha em branco depois dele; na versão
     nova, elas são da mesma quebra que a mantida. O ANTES vai na
-    primeira, a que fecha o parágrafo aberto, e um "%" nas outras.
+    primeira, a que fecha o parágrafo aberto, e um "%" nas outras. Cada
+    linha em branco entra numa troca só: a mantida que já entrou na troca
+    de outra, entre dois apagados, não ganha outro ANTES.
 
     O \\end{document} não é texto da versão nova: o apagado no fim do
     documento não tem parágrafo seguinte a abrir. Fica como está a linha
@@ -258,14 +260,19 @@ def quebra_depois_do_bloco(leitura, saida, brancas):
             sequencias[-1].append(b)
         else:
             sequencias.append([b])
-    for i, mantida in enumerate(sequencias):
+    # Cada sequência entra numa troca só: a que sai pula as sequências que
+    # usou, e nenhuma delas volta a ser examinada como mantida.
+    i = 0
+    while i < len(sequencias):
+        mantida, i = sequencias[i], i + 1
         if mantida[0].bloco is not None:
             continue
         # A última quebra apagada antes do texto novo, e as linhas mantidas
         # que vêm depois de uma quebra apagada só com o que não sai no PDF
         # entre as duas: na versão nova, elas são da mesma quebra que a mantida.
-        ultima, juntas, k = None, [], mantida[-1].fim
-        for s in sequencias[i + 1:]:
+        ultima, juntas, k, usadas = None, [], mantida[-1].fim, i
+        for n in range(i, len(sequencias)):
+            s = sequencias[n]
             if novo(k, s[0].inicio):
                 break
             if s[0].bloco is None and ultima is not None and nada(k, s[0].inicio):
@@ -275,7 +282,7 @@ def quebra_depois_do_bloco(leitura, saida, brancas):
                 break
             else:
                 ultima = s
-            k = s[-1].fim
+            k, usadas = s[-1].fim, n + 1
         else:
             if not novo(k, len(tex)):
                 ultima = None
@@ -284,6 +291,7 @@ def quebra_depois_do_bloco(leitura, saida, brancas):
         for j, b in enumerate(mantida + juntas):
             saida[b.indice] = (ANTES if j == 0 else "") + QUEBRA["del"][1]
         saida[ultima[0].marca] = FIM
+        i = usadas
 
 
 def main():
