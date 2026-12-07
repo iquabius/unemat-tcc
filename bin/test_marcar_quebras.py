@@ -49,15 +49,15 @@ def marcar(texto):
     return mq.marcar(texto, PICTUREENV)
 
 
-# O que fica no lugar da linha em branco de antes dos parágrafos apagados
-# inteiros e da última quebra deles: o TeX decide. Com um parágrafo aberto
-# antes do bloco, o ¶ sai ali e a quebra do fim do bloco é um \par; em
-# modo vertical (depois de um título ou de uma lista), sai ali o \par da
-# linha em branco, que o \@doendpe do LaTeX espera depois de uma lista
-# para devolver o recuo ao parágrafo seguinte, e a do fim é o ¶ da
-# quebra removida, como sem a troca. O \P aparece uma vez só, porque o
-# bin/anotar-latexdiff.py conta os parágrafos que saíram pelo \P dos
-# \DIFdel.
+# O que fica no lugar da linha em branco que o latexdiff mantém antes dos
+# parágrafos apagados inteiros e da última quebra apagada antes do texto da
+# versão nova: o TeX decide. Com um parágrafo aberto, o ¶ sai ali e a
+# quebra do fim é um \par; em modo vertical (depois de um título ou de uma
+# lista), sai ali o \par da linha em branco, que o \@doendpe do LaTeX
+# espera depois de uma lista para devolver o recuo ao parágrafo seguinte,
+# e a do fim é o ¶ da quebra removida, como sem a troca. O \P aparece uma
+# vez só, porque o bin/anotar-latexdiff.py conta os parágrafos que saíram
+# pelo \P dos \DIFdel.
 ANTES = ("\\gdef\\DIFquebrafim{\\ifhmode\\DIFdel{\\P}\\ \\fi}"
          "\\ifhmode\\DIFquebrafim\\global\\let\\DIFquebrafim\\par"
          "\\else\\par\\fi\n")
@@ -127,10 +127,13 @@ class Marcar(unittest.TestCase):
 """)
 
     def test_paragrafo_apagado_e_outro_inserido_na_mesma_mudanca(self):
+        # "Cinco seis." abre, na versão nova, o parágrafo depois de "Um
+        # dois.": a quebra que o latexdiff mantém vai para a última quebra
+        # apagada antes dele, e "Tres quatro." sai no fim de "Um dois.".
         tex = PREAMBULO + """Um dois.
 
 \\DIFdelbegin \\DIFdel{Tres quatro.
-}%DIFDELCMD < 
+}%DIFDELCMD <
 
 %DIFDELCMD < %%%
 \\DIFdel{Cinco seis}\\DIFdelend \\DIFaddbegin \\DIFadd{Cinco seis.
@@ -139,11 +142,10 @@ class Marcar(unittest.TestCase):
 \\DIFadd{Sete oito}\\DIFaddend .
 """
         self.assertEqual(marcar(tex), PREAMBULO + """Um dois.
-
+""" + ANTES + """%
 \\DIFdelbegin \\DIFdel{Tres quatro.
-}%DIFDELCMD < 
-\\ifhmode\\DIFdel{\\P}\\ \\fi
-%
+}%DIFDELCMD <
+""" + FIM + """%
 %DIFDELCMD < %%%
 \\DIFdel{Cinco seis}\\DIFdelend \\DIFaddbegin \\DIFadd{Cinco seis.
 }
@@ -276,6 +278,31 @@ class Marcar(unittest.TestCase):
 \\DIFdelend Cinco seis.
 """)
 
+    def test_float_no_bloco_apagado_fica(self):
+        # O float apagado no mesmo bloco dos parágrafos: a linha em branco
+        # em volta dele é a do bin/movida-no-latexdiff.py.
+        tex = PREAMBULO + """Um dois.
+
+\\DIFdelbegin \\DIFdel{Tres quatro.
+}%DIFDELCMD <
+
+%DIFDELCMD < \\begin{figure}
+%DIFDELCMD < \\end{figure}
+%DIFDELCMD < %%%
+\\DIFdelend Cinco seis.
+"""
+        self.assertEqual(marcar(tex), PREAMBULO + """Um dois.
+
+\\DIFdelbegin \\DIFdel{Tres quatro.
+}%DIFDELCMD <
+\\ifhmode\\DIFdel{\\P}\\ \\fi
+%
+%DIFDELCMD < \\begin{figure}
+%DIFDELCMD < \\end{figure}
+%DIFDELCMD < %%%
+\\DIFdelend Cinco seis.
+""")
+
     def test_apagado_inteiro_depois_de_lista(self):
         # Depois da lista, em modo vertical, o ANTES dá o \\par da linha em
         # branco que ele tira: sem ele, o \\@doendpe tira o recuo do
@@ -292,6 +319,130 @@ class Marcar(unittest.TestCase):
 """
         self.assertEqual(marcar(tex), PREAMBULO + APAGADO_NO_FIM_DO_DE_ANTES.replace(
             "Um dois.\n", "\\begin{itemize}\n\\item Alfa.\n\\end{itemize}\n"))
+
+    def test_apagado_inteiro_com_o_paragrafo_seguinte_editado(self):
+        # Saída do latexdiff 1.4.0 (2026-12-06) para "Delete this text."
+        # apagado e "Charlie delta." trocado por "Echo delta.": o
+        # "Charlie" apagado fica no bloco, depois da quebra apagada, e o
+        # texto da versão nova vem depois do bloco.
+        tex = PREAMBULO + """Um dois.
+
+\\DIFdelbegin \\DIFdel{Delete this text.
+}%DIFDELCMD <
+
+%DIFDELCMD < %%%
+\\DIFdel{Charlie }\\DIFdelend \\DIFaddbegin \\DIFadd{Echo }\\DIFaddend delta.
+"""
+        self.assertEqual(marcar(tex), PREAMBULO + """Um dois.
+""" + ANTES + """%
+\\DIFdelbegin \\DIFdel{Delete this text.
+}%DIFDELCMD <
+""" + FIM + """%
+%DIFDELCMD < %%%
+\\DIFdel{Charlie }\\DIFdelend \\DIFaddbegin \\DIFadd{Echo }\\DIFaddend delta.
+""")
+
+    def test_quote_apagado_inteiro(self):
+        # Saída do latexdiff 1.4.0 (2026-12-06) para uma citação quote
+        # apagada entre dois parágrafos: o \\begin comentado não é float.
+        tex = PREAMBULO + """Um dois.
+
+\\DIFdelbegin %DIFDELCMD < \\begin{quote}
+%DIFDELCMD < %%%
+\\DIFdel{Tres quatro.
+}%DIFDELCMD < \\end{quote}
+%DIFDELCMD <
+
+%DIFDELCMD < %%%
+\\DIFdelend Cinco seis.
+"""
+        self.assertEqual(marcar(tex), PREAMBULO + """Um dois.
+""" + ANTES + """%
+\\DIFdelbegin %DIFDELCMD < \\begin{quote}
+%DIFDELCMD < %%%
+\\DIFdel{Tres quatro.
+}%DIFDELCMD < \\end{quote}
+%DIFDELCMD <
+""" + FIM + """%
+%DIFDELCMD < %%%
+\\DIFdelend Cinco seis.
+""")
+
+    def test_dois_blocos_apagados_seguidos(self):
+        # Trecho construído: dois blocos apagados, cada um com a quebra
+        # apagada, separados só pelo fim da linha. A quebra que fica vai
+        # para a última, a do segundo bloco.
+        tex = PREAMBULO + """Um dois.
+
+\\DIFdelbegin \\DIFdel{Tres quatro.
+}%DIFDELCMD <
+
+%DIFDELCMD < %%%
+\\DIFdelend
+\\DIFdelbegin \\DIFdel{Cinco seis.
+}%DIFDELCMD <
+
+%DIFDELCMD < %%%
+\\DIFdelend Sete oito.
+"""
+        self.assertEqual(marcar(tex), PREAMBULO + """Um dois.
+""" + ANTES + """%
+\\DIFdelbegin \\DIFdel{Tres quatro.
+}%DIFDELCMD <
+\\ifhmode\\DIFdel{\\P}\\ \\fi
+%
+%DIFDELCMD < %%%
+\\DIFdelend
+\\DIFdelbegin \\DIFdel{Cinco seis.
+}%DIFDELCMD <
+""" + FIM + """%
+%DIFDELCMD < %%%
+\\DIFdelend Sete oito.
+""")
+
+    def test_bloco_apagado_colado_a_outro(self):
+        # Trecho construído: um bloco apagado sem quebra, colado ao bloco
+        # dos parágrafos apagados, só com um comentário entre os dois.
+        tex = PREAMBULO + """Um dois.
+
+\\DIFdelbegin \\DIFdel{Velho }\\DIFdelend %
+\\DIFdelbegin \\DIFdel{Tres quatro.
+}%DIFDELCMD <
+
+%DIFDELCMD < %%%
+\\DIFdelend Cinco seis.
+"""
+        self.assertEqual(marcar(tex), PREAMBULO + """Um dois.
+""" + ANTES + """%
+\\DIFdelbegin \\DIFdel{Velho }\\DIFdelend %
+\\DIFdelbegin \\DIFdel{Tres quatro.
+}%DIFDELCMD <
+""" + FIM + """%
+%DIFDELCMD < %%%
+\\DIFdelend Cinco seis.
+""")
+
+    def test_apagado_inteiro_antes_do_fim_do_documento_fica(self):
+        # Saída do latexdiff 1.4.0 (2026-12-06) para o último parágrafo
+        # apagado: o \\end{document} não é texto da versão nova, e não há
+        # parágrafo seguinte a abrir.
+        tex = PREAMBULO + """Um dois.
+
+ \\DIFdelbegin \\DIFdel{Tres quatro.
+}%DIFDELCMD <
+
+%DIFDELCMD <  %%%
+\\DIFdelend\\end{document}
+"""
+        self.assertEqual(marcar(tex), PREAMBULO + """Um dois.
+
+ \\DIFdelbegin \\DIFdel{Tres quatro.
+}%DIFDELCMD <
+\\ifhmode\\DIFdel{\\P}\\ \\fi
+%
+%DIFDELCMD <  %%%
+\\DIFdelend\\end{document}
+""")
 
     def test_linha_em_branco_fora_dos_blocos_e_no_preambulo_fica(self):
         tex = PREAMBULO + """Um dois.
@@ -347,7 +498,8 @@ let b = 2;
     def test_linha_em_branco_dentro_de_minted_apagado_e_codigo(self):
         # O latexdiff comenta a listagem apagada linha a linha, menos a linha
         # em branco, que sai crua; o \\begin{minted} comentado basta para
-        # reconhecê-la como código. A quebra de depois da listagem leva o ¶.
+        # reconhecê-la como código. A quebra mantida antes da listagem vai
+        # para a de depois dela, como nos parágrafos apagados inteiros.
         tex = PREAMBULO + """Quatro cinco.
 
 \\DIFdelbegin %DIFDELCMD < \\begin{minted}{js}
@@ -362,7 +514,7 @@ let b = 2;
 \\DIFdelend \\begin{table}[h]
 """
         self.assertEqual(marcar(tex), PREAMBULO + """Quatro cinco.
-
+""" + ANTES + """%
 \\DIFdelbegin %DIFDELCMD < \\begin{minted}{js}
 %DIFDELCMD < let a = 1;
 %DIFDELCMD < 
@@ -370,8 +522,7 @@ let b = 2;
 %DIFDELCMD < let b = 2;
 %DIFDELCMD < \\end{minted}
 %DIFDELCMD < 
-\\ifhmode\\DIFdel{\\P}\\ \\fi
-%
+""" + FIM + """%
 %DIFDELCMD < %%%
 \\DIFdelend \\begin{table}[h]
 """)
@@ -401,8 +552,8 @@ let b = 2;
 
     def test_linha_em_branco_dentro_de_tikzpicture_apagado_fica_sem_marca(self):
         # Como no minted apagado: o \\begin{tikzpicture} comentado basta, a
-        # linha em branco crua entre os caminhos fica, e a quebra de depois
-        # da figura leva o ¶.
+        # linha em branco crua entre os caminhos fica, e a quebra mantida
+        # antes da figura vai para a de depois dela.
         tex = PREAMBULO + """Um dois.
 
 \\DIFdelbegin %DIFDELCMD < \\begin{tikzpicture}
@@ -417,7 +568,7 @@ let b = 2;
 \\DIFdelend Três quatro.
 """
         self.assertEqual(marcar(tex), PREAMBULO + """Um dois.
-
+""" + ANTES + """%
 \\DIFdelbegin %DIFDELCMD < \\begin{tikzpicture}
 %DIFDELCMD < \\node (a) {Alfa};
 %DIFDELCMD < 
@@ -425,8 +576,7 @@ let b = 2;
 %DIFDELCMD < \\node[right=of a] (b) {Beta};
 %DIFDELCMD < \\end{tikzpicture}
 %DIFDELCMD < 
-\\ifhmode\\DIFdel{\\P}\\ \\fi
-%
+""" + FIM + """%
 %DIFDELCMD < %%%
 \\DIFdelend Três quatro.
 """)
@@ -459,7 +609,7 @@ Beta gama.
         # dentro: o latexdiff o comenta com "%DIFDELCMD < " como as outras
         # linhas, e o \\end{minted} dele não fecha a figura. A linha em branco
         # de depois vira um "%DIFDELCMD < " vazio, sem ¶; só a quebra de
-        # depois da figura o leva.
+        # depois da figura vira o FIM.
         tex = PREAMBULO + """Um dois.
 
 \\DIFdelbegin %DIFDELCMD < \\begin{tikzpicture}
@@ -475,7 +625,7 @@ Beta gama.
 \\DIFdelend Três quatro.
 """
         self.assertEqual(marcar(tex), PREAMBULO + """Um dois.
-
+""" + ANTES + """%
 \\DIFdelbegin %DIFDELCMD < \\begin{tikzpicture}
 %DIFDELCMD < \\node (a) {Alfa};
 %DIFDELCMD < % antes era um \\end{minted}
@@ -484,8 +634,7 @@ Beta gama.
 %DIFDELCMD < \\node[right=of a] (b) {Beta};
 %DIFDELCMD < \\end{tikzpicture}
 %DIFDELCMD < 
-\\ifhmode\\DIFdel{\\P}\\ \\fi
-%
+""" + FIM + """%
 %DIFDELCMD < %%%
 \\DIFdelend Três quatro.
 """)
