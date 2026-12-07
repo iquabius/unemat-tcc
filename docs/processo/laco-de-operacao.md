@@ -137,7 +137,9 @@ ordem do modelo da skill.
 - Nível: só a regra, a primeira força da skill, conferida na leitura do
   eixo História da `revisao-rigorosa`, por decisão do autor de
   06/12/2026. A História aceita o commit vermelho de propósito quando
-  ele só acrescenta o teste (com o esqueleto mínimo, se houver), a
+  ele só muda os testes: acrescenta o teste novo (com o esqueleto
+  mínimo, se houver) e muda as expectativas dos testes que já cobriam o
+  comportamento, que falham com ele (decisão do autor de 07/12/2026); a
   mensagem dele o declara vermelho de propósito, com a linha da falha
   de asserção copiada da saída (com o sha e o caminho marcados, quando
   houver, e a mensagem dizendo que trocou: seção "A prova do
@@ -153,7 +155,11 @@ ordem do modelo da skill.
   de 05/12/2026), é a tcc-1a7r, aberta; a força do portão só volta a
   este cartucho depois que ela passar na revisão.
 - O teste vai num commit próprio assim que falha por asserção, antes de
-  escrever o código, e o código que o faz passar, no commit seguinte. A
+  escrever o código, e o código que o faz passar, no commit seguinte. As
+  expectativas dos testes antigos que o novo comportamento muda vão no
+  commit do teste, e não no do código: o commit do teste falha nelas
+  também, e o do código as deixa verdes (decisão do autor de
+  07/12/2026). A
   skill reserva esse commit à força do portão (etapas 3, 7 e 8); aqui
   ele vale também na força da regra, por decisão do autor. A mensagem
   do commit do teste diz que ele é vermelho de propósito, com a falha
