@@ -248,6 +248,31 @@ class Marcar(unittest.TestCase):
         self.assertEqual(marcar(tex), PREAMBULO + APAGADO_NO_FIM_DO_DE_ANTES.replace(
             "%\n\\DIFdelbegin", "%\n% nota\n%\n\\DIFdelbegin"))
 
+    def test_comentario_entre_o_apagado_e_a_linha_mantida_e_transparente(self):
+        # Saída do latexdiff 1.4.0 (2026-12-06) para "Um dois.", "Tres
+        # quatro." e "Cinco seis." com um comentário antes, depois ou dos
+        # dois lados do parágrafo apagado, entre linhas em branco. Depois
+        # dele, o latexdiff põe o comentário no fim do \\DIFdelend e mantém
+        # a linha em branco que vem em seguida. Na versão nova, as linhas
+        # mantidas dos dois lados são uma quebra só, como as separadas só
+        # por comentário: a saída é a do apagado sem comentário, com o
+        # comentário no lugar e um "%" em cada linha mantida depois da
+        # primeira.
+        antes, depois = "% nota\n\n", " % outra\n\n"
+        for com_antes, com_depois in ((True, False), (False, True), (True, True)):
+            with self.subTest(antes=com_antes, depois=com_depois):
+                tex = PREAMBULO + "Um dois.\n\n" + (antes if com_antes else "") + """\\DIFdelbegin \\DIFdel{Tres quatro.
+}%DIFDELCMD <
+
+%DIFDELCMD < %%%
+\\DIFdelend""" + (depois if com_depois else " ") + "Cinco seis.\n"
+                esperado = APAGADO_NO_FIM_DO_DE_ANTES
+                if com_antes:
+                    esperado = esperado.replace("%\n\\DIFdelbegin", "%\n% nota\n%\n\\DIFdelbegin")
+                if com_depois:
+                    esperado = esperado.replace("\\DIFdelend Cinco", "\\DIFdelend % outra\n%\nCinco")
+                self.assertEqual(marcar(tex), PREAMBULO + esperado)
+
     def test_begin_num_verb_ou_num_comentario_do_apagado_nao_conta(self):
         # Só o \\begin que o TeX lê como comando segura a troca: o de um
         # código em linha ou de um comentário é texto.
