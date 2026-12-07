@@ -464,7 +464,7 @@
   diferentes, vale a que a documentação de uma delas descreve, se a outra a
   escreve sem [[gls:api]] a mais, e, se nenhuma decide, a do passo anterior.
 
-  Na primeira [[gls:rodada]], duas regras valem para todas as interfaces.
+  Duas regras valem para todas as interfaces.
   As mensagens de situação ficam numa região que o leitor de tela anuncia sem
   mover o foco [[cite:w3c2024][critério 4.1.3]], e a interface que sai da tela
   encerra o que abriu: relógios, conexões, requisições e ouvintes.
