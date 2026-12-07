@@ -1,7 +1,7 @@
 #+title: solidjs2026i: SolidJS (2026), Solid 2.0 — Cheatsheet
 #+startup: overview
 
-* [[file:../comparacao.org::Na segunda \[\[gls:rodada\]\], na Reserva de Passagem][comparacao: Na segunda rodada, na Reserva de Passagem]], sem página (o primeiro nível)
+* [[file:../comparacao.org::Na Reserva de Passagem e no Placar ao Vivo, o \[\[gls:nucleo\]\]][comparacao: Na Reserva de Passagem e no Placar ao Vivo, o núcleo]], sem página (o primeiro nível)
 - Frase: “No Solid, o mesmo /reducer/ alimenta um /store/, que acompanha
   cada propriedade em separado e atualiza só as que mudam no primeiro
   nível do estado que o /reducer/ devolve (SolidJS, 2026g, 2026i)”.
