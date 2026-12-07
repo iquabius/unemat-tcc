@@ -342,6 +342,21 @@ class Movidas(unittest.TestCase):
                + "\\ifhmode\\DIFadd{\\P}\\fi\n\\DIFaddend Fim.\n\\end{document}\n")
         self.assertEqual(md.movidas(tex, PICT), tex)
 
+    def test_quebra_levada_pelo_marcar_quebras_nao_as_torna_movidas(self):
+        # Entre a figura apagada e a nova, um parágrafo apagado inteiro,
+        # cuja linha em branco mantida o bin/marcar-quebras.py troca pelo
+        # ANTES e cuja última quebra apagada, pelo FIM: o ANTES fica fora
+        # dos blocos, mas é marca do filtro, e não o texto de antes; o FIM
+        # fica dentro do bloco apagado.
+        quebras = md.sd.script("marcar-quebras")
+        tex = ("\\documentclass{article}\n\\begin{document}\nTexto.\n\n"
+               "\\DIFdelbegin " + figura_apagada()
+               + "\\DIFdelend \\DIFaddbegin \\DIFadd{Novo.}\\DIFaddend\n"
+               + quebras.ANTES + "%\n\\DIFdelbegin \\DIFdel{Velho.}\n%DIFDELCMD < \n"
+               + quebras.FIM + "%DIFDELCMD < %%%\n\\DIFdelend \\DIFaddbegin "
+               + figura_nova() + "\\DIFaddend Fim.\n\\end{document}\n")
+        self.assertEqual(md.movidas(tex, PICT).count("\\DIFmovida{"), 0)
+
     def test_frase_reescrita_entre_as_duas_nao_as_torna_movidas(self):
         # A frase ao lado da listagem mudou no mesmo bloco do latexdiff,
         # com a casca do \emph e do \section fora do \DIFdel, como o

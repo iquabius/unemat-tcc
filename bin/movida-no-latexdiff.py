@@ -115,11 +115,15 @@ tipo de um lado (duas figuras apagadas, por exemplo) não forma par.
 
 O custo: o filtro lê as marcas dos outros três e vem depois deles no
 pipe do bin/latexdiff-tcc.sh; a marca que mudar de forma deixa a
-ilustração sem o rótulo de movida, sem erro. Ele lê também o ¶ do
-bin/marcar-quebras.py, pelas formas que aquele script define (o
-QUEBRA dele), e não por uma cópia, para pulá-lo ao procurar a linha em
-branco em volta do bloco apagado e ao pôr o \\DIFmovidafim depois da
-ilustração. Ele não compila o .tex: o que ele põe é o \\DIFmovida e o
+ilustração sem o rótulo de movida, sem erro. Ele lê também as marcas
+do bin/marcar-quebras.py, pelas formas que aquele script define, e não
+por uma cópia: o ¶ do QUEBRA, e o ANTES e o FIM com que ele leva a
+quebra mantida para depois dos parágrafos apagados inteiros, o ANTES no
+lugar da linha em branco mantida, fora dos blocos, e o FIM no do ¶ da
+última quebra apagada, dentro do bloco. Ele as pula ao procurar a linha
+em branco em volta do bloco apagado, ao pôr o \\DIFmovidafim depois da
+ilustração e ao decidir se a ilustração apagada e a nova são vizinhas.
+Ele não compila o .tex: o que ele põe é o \\DIFmovida e o
 \\DIFmovidalegenda, com um rótulo que o .tex já define num \\label ou
 num \\colunadecodigo, e o \\DIFmovidafim, às vezes com um \\par, e a
 MOLDURA define os três sempre que há marca. Na primeira passada, sem o
@@ -161,8 +165,13 @@ AMBIENTE = {"figura": "figure", "listagem": "listing", "tabela": "table"}
 
 def quebras():
     """O ¶ que o bin/marcar-quebras.py põe onde a quebra entrou ou saiu,
-    como ele o escreve, sem o fim da linha."""
-    return [antes.strip() for antes, _ in sd.script("marcar-quebras").QUEBRA.values()]
+    e o ANTES e o FIM com que ele leva a quebra mantida para a última
+    apagada: o ANTES no lugar da linha em branco mantida, fora dos
+    blocos, e o FIM no do ¶ da última quebra apagada, dentro do bloco.
+    Como ele os escreve, sem o fim da linha."""
+    quebras = sd.script("marcar-quebras")
+    return ([antes.strip() for antes, _ in quebras.QUEBRA.values()]
+            + [quebras.ANTES.strip(), quebras.FIM.strip()])
 
 
 def movidas(tex, picturenv):
@@ -176,7 +185,7 @@ def movidas(tex, picturenv):
     if leitura is None:
         return tex
     k0 = leitura.desde
-    # O ¶ do bin/marcar-quebras.py, em cada lugar em que está
+    # As marcas do bin/marcar-quebras.py, em cada lugar em que estão
     pilcrows = [m.span() for p in quebras() for m in re.finditer(re.escape(p), tex)]
 
     def ativo(k, apagado=True):
@@ -259,7 +268,7 @@ def movidas(tex, picturenv):
     for (rotulo, tipo_), velhas in lados[True].items():
         novas = lados[False].get((rotulo, tipo_), [])
         if len(velhas) == len(novas) == 1 and not vizinhos(
-                leitura, velhas[0][0], novas[0][0]):
+                leitura, velhas[0][0], novas[0][0], pilcrows):
             insercoes += [(velhas[0][1], "\\DIFmovida{velha}{%s}{%s}" % (tipo_, rotulo)),
                           (novas[0][1], "\\DIFmovida{nova}{%s}{%s}" % (tipo_, rotulo))]
             lugar = velhas[0][2]
@@ -346,14 +355,15 @@ def lado_com_linha_em_branco(leitura, linhas, pilcrows):
     return None
 
 
-def vizinhos(leitura, um, outro):
+def vizinhos(leitura, um, outro, pilcrows):
     """Se entre os dois floats nada ficou do texto de antes: fora dos
-    blocos mudados, só comentários e espaços. A ilustração que o filtro
+    blocos mudados, só comentários, espaços e as marcas do
+    bin/marcar-quebras.py (pilcrows). A ilustração que o filtro
     dela mostra apagada e nova no mesmo lugar, como a listagem do par que
     não se compara, não mudou de lugar, também com a frase ao lado
     reescrita."""
     (_, fim), (inicio, _) = sorted([um, outro])
-    return not leitura.tem_texto(fim, inicio, pular=("add", "del"))
+    return not leitura.tem_texto(fim, inicio, pular=("add", "del"), ignorar=pilcrows)
 
 
 def tipo(marca):
