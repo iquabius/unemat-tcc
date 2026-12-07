@@ -97,6 +97,7 @@ linha em branco de antes: depois de um título, de uma tabela ou de uma
 lista, não há parágrafo antes, e o apagado se funde ao de depois, como
 sem a troca.
 """
+import bisect
 import dataclasses
 import re
 import sys
@@ -142,16 +143,17 @@ def marcar(tex, picturenv):
             continue
         bloco = leitura.bloco_em(inicio)
         ambiente = protegida(inicio)
-        if not ambiente:
-            brancas.append(Branca(inicio, k, bloco, len(saida) + (
-                bool(bloco) and not branca)))
+        marca = None
         if bloco and not ambiente:
-            marca, troca = QUEBRA[bloco.lado]
+            pilcrow, troca = QUEBRA[bloco.lado]
             if not branca:
-                saida.append(marca)
+                marca = len(saida)
+                saida.append(pilcrow)
             linha = troca or linha
         elif bloco and bloco.lado == "del" and ambiente.apagado:
             linha = "%DIFDELCMD < \n"
+        if not ambiente:
+            brancas.append(Branca(inicio, k, bloco, len(saida), marca))
         branca = True
         saida.append(linha)
     quebra_depois_do_bloco(leitura, saida, brancas)
@@ -160,12 +162,16 @@ def marcar(tex, picturenv):
 
 @dataclasses.dataclass(frozen=True)
 class Branca:
-    """Uma linha em branco do texto: inicio e fim no .tex, o bloco em que
-    está (None fora deles) e o índice dela na saída do marcar()."""
+    """Uma linha em branco do texto, fora de literal e de ambiente do
+    PICTUREENV: inicio e fim no .tex; o bloco da leitura em que está
+    (sd.Bloco, ou None fora deles); o índice dela na saída do marcar(); e o
+    índice do ¶ que entrou antes dela, na primeira linha em branco da
+    sequência num bloco (None nas outras)."""
     inicio: int
     fim: int
     bloco: object
     indice: int
+    marca: object
 
 
 # O que entra no lugar da linha em branco de antes dos parágrafos apagados
@@ -183,20 +189,41 @@ FIM = "\\DIFquebrafim\n"
 
 def quebra_depois_do_bloco(leitura, saida, brancas):
     """Leva para depois do bloco apagado a quebra que o latexdiff deixa
-    antes dele, quando o bloco são parágrafos inteiros: começa logo depois
-    de uma linha em branco fora dos blocos, acaba numa quebra apagada sem
-    texto depois dela, e o texto que fica segue o \\DIFdelend na mesma
-    linha. Sem isso, a fusão da quebra apagada põe o texto apagado no
+    antes dele, quando o bloco são parágrafos inteiros: o bloco vem logo
+    depois de uma linha em branco fora dos blocos (com espaços e
+    comentários no meio), acaba numa quebra apagada sem texto depois dela,
+    e o texto que fica vem depois do \\DIFdelend, antes da próxima linha
+    em branco. Sem isso, a fusão da quebra apagada põe o texto apagado no
     começo do parágrafo seguinte, que no texto novo abre na linha em
     branco de antes do bloco, e o PDF tira dele o começo de parágrafo. Com
     isso, a linha em branco de antes vira o ANTES e o ¶ da última quebra
     do bloco, o FIM: num parágrafo aberto, o apagado sai no fim dele,
     depois do ¶, e o seguinte abre onde abre no texto novo; em modo
-    vertical, o apagado sai como sem a troca. O bloco com um
-    \\begin fica como está, porque o bin/movida-no-latexdiff.py procura
-    a linha em branco em volta do bloco apagado do float. Muda saida no
-    lugar."""
-    tex = leitura.tex
+    vertical, o apagado sai como sem a troca.
+
+    Ficam como estão o bloco FL, o bloco com um \\begin que o TeX lê como
+    comando (o float apagado inteiro, uma lista) e o bloco cuja linha em
+    branco de antes vem logo depois de um desses: o
+    bin/movida-no-latexdiff.py procura a linha em branco em volta do
+    bloco apagado do float, como parágrafo novo, e a troca não mexe nos
+    outros ambientes, por cautela. Fica também o bloco apagado colado a
+    outro bloco antes dele, sem linha em branco entre os dois. Muda saida
+    no lugar."""
+    nos = leitura.nos
+    inicios = [n.inicio for n in nos]
+
+    def entre(a, b):  # os nós que começam de a a b
+        return nos[bisect.bisect_left(inicios, a):bisect.bisect_left(inicios, b)]
+
+    def com_ambiente(bloco):  # o \begin lido como comando, ou um ambiente literal
+        return any((n.tipo, n.nome) == ("comando", "begin")
+                   or (n.tipo == "literal" and n.nome != "verb")
+                   for n in entre(bloco.dentro, bloco.ate))
+
+    def colado(a, b):  # de a a b, só espaços e comentários
+        return not leitura.tem_texto(a, b) and not any(
+            n.tipo == "marca" for n in entre(a, b))
+
     sequencias = []  # as linhas em branco seguidas, do mesmo bloco
     for b in brancas:
         if (sequencias and sequencias[-1][-1].fim == b.inicio
@@ -204,23 +231,27 @@ def quebra_depois_do_bloco(leitura, saida, brancas):
             sequencias[-1].append(b)
         else:
             sequencias.append([b])
-    antes = {s[-1].fim: s for s in sequencias if s[0].bloco is None}
+    fora = [s for s in sequencias if s[0].bloco is None]
     ultima = {}  # de cada bloco apagado, a última sequência dele
     for s in sequencias:
         if s[0].bloco is not None and s[0].bloco.lado == "del":
             ultima[s[0].bloco] = s
     for bloco, s in ultima.items():
-        fora = antes.get(bloco.inicio)
-        fim_da_linha = tex.find("\n", bloco.fim)
-        if (fora is None or bloco.fl
-                or leitura.tem_texto(s[-1].fim, bloco.ate)
-                or not leitura.tem_texto(bloco.fim, len(tex) if fim_da_linha < 0
-                                         else fim_da_linha)
-                or "\\begin{" in tex[bloco.dentro:bloco.ate]):
+        if bloco.fl or leitura.tem_texto(s[-1].fim, bloco.ate) or com_ambiente(bloco):
             continue
-        for i, b in enumerate(fora):
+        antes = next((f for f in reversed(fora) if f[-1].fim <= bloco.inicio), None)
+        if antes is None or not colado(antes[-1].fim, bloco.inicio):
+            continue
+        vizinho = next((v for v in reversed(leitura.blocos) if v.fim <= antes[0].inicio), None)
+        if vizinho and com_ambiente(vizinho) and colado(vizinho.fim, antes[0].inicio):
+            continue
+        seguinte = next((n.inicio for n in entre(bloco.fim, len(leitura.tex))
+                         if n.tipo == "branca"), len(leitura.tex))
+        if not leitura.tem_texto(bloco.fim, seguinte, pular=("del",)):
+            continue
+        for i, b in enumerate(antes):
             saida[b.indice] = (ANTES if i == 0 else "") + QUEBRA["del"][1]
-        saida[s[0].indice - 1] = FIM
+        saida[s[0].marca] = FIM
 
 
 def main():
