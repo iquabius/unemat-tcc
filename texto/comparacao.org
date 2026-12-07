@@ -713,8 +713,8 @@
 
   As implementações são pequenas, um elemento artificial do delineamento, como
   os sistemas de brinquedo [[cite:stol2018][p. 11:10]].
-  Nelas, as [[glspl:rodada]] leem as três atividades da subseção anterior: a
-  procura, a compreensão e a modificação do código.
+  Nelas, a avaliação lê as três atividades da subseção anterior: a procura, a
+  compreensão e a modificação do código pronto.
   O que só aparece em programas de grande porte ou ao longo da manutenção fica
   de fora.
   É o custo de um ambiente montado para o estudo, cuja artificialidade reduz o
