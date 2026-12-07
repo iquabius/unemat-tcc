@@ -88,10 +88,14 @@ anterior. Com a fusão, o parágrafo apagado inteiro sai na marca do apagado
 dentro do vizinho, junto do ¶ que os separava, quando o latexdiff apaga uma das duas
 quebras dele e mantém a outra.
 
-O vizinho é o de antes (2026-12-06): quando o latexdiff mantém a quebra
-de antes dos parágrafos apagados inteiros e apaga a de depois, a
-quebra_depois_do_bloco() troca as duas de lugar, para o parágrafo
-seguinte abrir no PDF onde abre no texto novo, e não depois do apagado.
+O vizinho é o de antes, quando há um parágrafo aberto (2026-12-06):
+quando o latexdiff mantém a quebra de antes dos parágrafos apagados
+inteiros e apaga a de depois, a quebra_depois_do_bloco() troca as duas de
+lugar, para o parágrafo seguinte abrir no PDF onde abre no texto novo, e
+não depois do apagado. Quem decide é o TeX, pelo modo em que está na
+linha em branco de antes: depois de um título, de uma tabela ou de uma
+lista, não há parágrafo antes, e o apagado se funde ao de depois, como
+sem a troca.
 """
 import dataclasses
 import re
@@ -140,7 +144,7 @@ def marcar(tex, picturenv):
         ambiente = protegida(inicio)
         if not ambiente:
             brancas.append(Branca(inicio, k, bloco, len(saida) + (
-                bool(bloco) and not branca), linha))
+                bool(bloco) and not branca)))
         if bloco and not ambiente:
             marca, troca = QUEBRA[bloco.lado]
             if not branca:
@@ -157,13 +161,24 @@ def marcar(tex, picturenv):
 @dataclasses.dataclass(frozen=True)
 class Branca:
     """Uma linha em branco do texto: inicio e fim no .tex, o bloco em que
-    está (None fora deles), o índice dela na saída do marcar() e a linha
-    como veio."""
+    está (None fora deles) e o índice dela na saída do marcar()."""
     inicio: int
     fim: int
     bloco: object
     indice: int
-    linha: str
+
+
+# O que entra no lugar da linha em branco de antes dos parágrafos apagados
+# inteiros (ANTES) e da última quebra do bloco (FIM), para o TeX decidir:
+# com um parágrafo aberto antes do bloco, o ¶ sai ali, e a quebra do fim é
+# um \par; em modo vertical (depois de um título, de uma tabela ou de uma
+# lista), nada sai ali, e a do fim é o ¶ da quebra removida, como sem a
+# troca. O \P aparece uma vez só, no \gdef, porque o
+# bin/anotar-latexdiff.py conta os parágrafos que saíram pelos \P dos
+# \DIFdel.
+ANTES = ("\\gdef\\DIFquebrafim{\\ifhmode\\DIFdel{\\P}\\ \\fi}"
+         "\\ifhmode\\DIFquebrafim\\global\\let\\DIFquebrafim\\par\\fi\n")
+FIM = "\\DIFquebrafim\n"
 
 
 def quebra_depois_do_bloco(leitura, saida, brancas):
@@ -174,9 +189,10 @@ def quebra_depois_do_bloco(leitura, saida, brancas):
     linha. Sem isso, a fusão da quebra apagada põe o texto apagado no
     começo do parágrafo seguinte, que no texto novo abre na linha em
     branco de antes do bloco, e o PDF tira dele o começo de parágrafo. Com
-    isso, a linha em branco de antes vira o ¶ apagado e a última quebra do
-    bloco fica como veio, sem ¶: o apagado sai no fim do parágrafo de
-    antes, e o seguinte abre onde abre no texto novo. O bloco com um
+    isso, a linha em branco de antes vira o ANTES e o ¶ da última quebra
+    do bloco, o FIM: num parágrafo aberto, o apagado sai no fim dele,
+    depois do ¶, e o seguinte abre onde abre no texto novo; em modo
+    vertical, o apagado sai como sem a troca. O bloco com um
     \\begin fica como está, porque o bin/movida-no-latexdiff.py procura
     a linha em branco em volta do bloco apagado do float. Muda saida no
     lugar."""
@@ -202,12 +218,9 @@ def quebra_depois_do_bloco(leitura, saida, brancas):
                                          else fim_da_linha)
                 or "\\begin{" in tex[bloco.dentro:bloco.ate]):
             continue
-        marca, troca = QUEBRA["del"]
         for i, b in enumerate(fora):
-            saida[b.indice] = (marca if i == 0 else "") + troca
-        saida[s[0].indice - 1] = ""
-        for b in s:
-            saida[b.indice] = b.linha
+            saida[b.indice] = (ANTES if i == 0 else "") + QUEBRA["del"][1]
+        saida[s[0].indice - 1] = FIM
 
 
 def main():
