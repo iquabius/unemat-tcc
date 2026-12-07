@@ -427,40 +427,6 @@
   entraram com o conjunto de 2026-10-22; o /Circle Drawer/ (p. 40) saiu
   com o conjunto de cinco, em 2026-11-09 (ADR 0002).
 - Conferido: 2026-10-31; a frase, em 2026-11-10.
-* [[file:../comparacao.org::A /mudança comparada/ é a única][comparacao: A mudança comparada é a única]] (a assincronia), p. 77
-- Frase: “Esse filtro é o comportamento assíncrono que, como reconhece
-  Kiss (2014, p. 77), nenhum dos casos do 7GUIs testa.” O filtro é o do
-  Placar ao Vivo na mudança comparada, com o pedido anterior cancelado
-  a cada tecla. Até 2026-12-06, a frase era do Login, que saiu do
-  conjunto.
-- Trecho: “It could be held against our case studies that none of them
-  really tests such an asynchronous behavior which is a fair criticism.
-  As future work one of the case studies could be replaced (for example
-  Timer) with a case study similar to this example” (nota 26, p. 77).
-- Lido em: =acervo/kiss2014-oo-fp-gui.pdf=, p. 83 do PDF.
-- Observação: o exemplo da nota é o realce de sintaxe que cancela a
-  computação anterior a cada texto novo, como o filtro cancela o pedido
-  anterior a cada termo novo; até 2026-11-09, a frase era da Busca,
-  que saiu do conjunto (ADR 0002).
-- Conferido: 2026-10-31; a frase, em 2026-11-10, no PDF, p. 83.
-* [[file:../comparacao.org::A avaliação se faz em duas \[\[glspl:rodada\]\]][comparacao: A avaliação se faz em duas rodadas]], p. 3
-- Frase: “A avaliação se faz em duas rodadas sucessivas, como as etapas
-  de Kiss (2014, p. 3), em que a última cobre só uma seleção dos casos: a
-  primeira começa a responder à QP1, e a segunda responde à QP1.1.” Até
-  2026-12-02, “em três rodadas [...] e a segunda e a terceira respondem à
-  QP1.1 e à QP1.2”; a rodada do código que cresce saiu. A ligação de cada rodada a uma pergunta é do trabalho;
-  Kiss sustenta a sequência de etapas e o recorte da última, “a
-  selection of the case studies”. Até 2026-11-28, a frase dizia “cada
-  uma mais estreita que a anterior”, que a segunda rodada desmentia e
-  Kiss não diz.
-- Trecho: “Chapter 3 [...] implementations in both Java/JavaFX and
-  Scala/ScalaFX of representative case studies are compared [...]. Chapter
-  4 [...] the potential additional benefits of FRP are examined by
-  extending the solutions for the case studies in ScalaFX with Scala.Rx
-  and ReactFX. Afterwards, [...] by providing implementations of a
-  selection of the case studies in Elm.” (p. 3)
-- Lido em: =acervo/kiss2014-oo-fp-gui.pdf=, p. 9 do PDF (p. 3).
-- Conferido: 2026-11-24; o recorte da última etapa, em 2026-11-28.
 * [[file:../modelos.org::Feita por especialista, sem a participação][modelos: Feita por especialista, sem a participação]], p. 8
 - Frase: “[...] e Kiss (2014, p. 8) também chama de analítica a abordagem
   por elas.” Até 2026-11-01, na 3.1.5, “a abordagem pelas DCs”; antes, a frase dizia “como a de Kiss (2014, p. 8)”,

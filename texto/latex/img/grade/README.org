@@ -1,6 +1,6 @@
 #+TITLE: Os logos da grade do núcleo
 
-Os logos das caixas de =fig:grade-do-nucleo= e =fig:interfaces-por-rodada=.
+Os logos das caixas de =fig:grade-do-nucleo=.
 Identificam cada tecnologia ao lado do nome escrito, e são marcas dos respectivos donos. Nenhum foi recolorido: cada PDF
 é o SVG publicado pelo projeto, baixado em 2026-11-04, convertido em vetor e
 recortado rente ao desenho.

@@ -382,188 +382,49 @@
   mostra, como o =useReducer= cite:meta2026d, em que só o lugar na sequência dos
   passos foi escolhido.
 
-** As rodadas
+** As implementações
    :PROPERTIES:
-   :CUSTOM_ID: sec:rodadas
+   :CUSTOM_ID: sec:implementacoes
    :END:
 
-  A avaliação se faz em duas [[glspl:rodada]] sucessivas, como as etapas de
-  [[textcite:kiss2014][p. 3]], em que a última cobre só uma seleção dos casos: a
-  primeira começa a responder à {{{p1}}}, e a segunda responde à {{{p11}}}.
-  Cada [[gls:rodada]] acrescenta um contraste: a primeira, o da
-  [[gls:propagacao]]; a segunda, o da [[gls:orquestracao]] e, num passo, o da
-  [[gls:propagacao]] dos derivados (Figura [[ref:fig:interfaces-por-rodada]]).
-
-  #+CAPTION: As quatro interfaces rodada a rodada: a primeira constrói as 16 implementações nas quatro tecnologias do núcleo; a segunda refatora o código da primeira na Reserva de Passagem e no Placar ao Vivo, nos cinco passos da Figura [[ref:fig:grade-do-nucleo]], com duas leituras sem código novo e a mudança comparada. A caixa tracejada marca o que sai se o prazo apertar.
-  #+NAME: fig:interfaces-por-rodada
-  #+ATTR_LATEX: :options [htbp]
-  #+begin_figure
-  #+begin_export latex
-  \centering
-  % A figura das rodadas com o núcleo de quatro tecnologias: as interfaces
-  % na ordem de 3.1.1, as caixas do alto iguais às da grade, os cinco passos,
-  % as duas leituras e a mudança comparada da 2.ª rodada num bloco só, e a
-  % o que resta da ordem do corte do ADR 0029 numa caixa tracejada onde sai.
-  \newcommand{\corte}[1]{\tikz[baseline=(c.base)]\node[corte] (c) {#1};}%
-  \begin{tikzpicture}[grade,
-      tabela/.style={matrix of nodes, nodes in empty cells, row sep=0pt,
-        column sep=0pt, inner sep=0pt, outer sep=0pt,
-        nodes={anchor=center, inner sep=0.06cm, minimum height=0.62cm,
-          text width=0.4cm, align=center, font=\footnotesize,
-          execute at begin node={\hyphenpenalty=10000 }},
-        column 1/.style={nodes={text width=2.45cm, align=left}},
-        column 2/.style={nodes={text width=1.9cm}},
-        column 4/.style={nodes={text width=6.0cm, align=left}},
-        row 1/.style={nodes={font=\scriptsize}},
-        row 3/.style={nodes={minimum height=2.0cm}},
-        row 4/.style={nodes={minimum height=2.4cm}},
-        row 6/.style={nodes={font=\scriptsize, minimum height=1.0cm}}},
-      marca/.style={circle, fill=black, minimum size=5.5pt, inner sep=0pt},
-      corte/.style={rounded corners=1pt, draw=black, line width=0.5pt,
-        dash pattern=on 1.2pt off 0.8pt, inner sep=1pt, minimum size=0pt,
-        text width=, font=\scriptsize, anchor=base},
-      passos/.style={draw=black!40, rounded corners=2pt, inner sep=0pt},
-      regua/.style={draw=black!15},
-      forte/.style={draw=black!60},
-      divisao/.style={draw=black!40},
-      rodada/.style={anchor=base, yshift=0.3cm, inner sep=0pt, align=center,
-        font=\footnotesize},
-    ]
-    \matrix[tabela] (m) {
-      & implementa & & cinco passos, duas leituras e a mudança comparada por interface \\
-      Contador & & & \\
-      Placar ao Vivo & & & \\
-      Reserva de Passagem & & & \\
-      Planilha & & & \\
-      ao todo & 16\par implementações\par \corte{sai o Solid} & &
-        10 refatorações\par 14 versões da mudança comparada \\
-    };
-    % Os títulos das rodadas sobre as colunas de cada uma.
-    \path (m-1-2.north west) -- (m-1-2.north east)
-      node[midway, rodada] (r1) {\textbf{1.ª rodada}\\\scriptsize propagação · QP1};
-    \path (m-1-3.north west) -- (m-1-4.north east)
-      node[midway, rodada] {\textbf{2.ª rodada}\\\scriptsize orquestração · QP1.1};
-    % Os passos da primeira rodada, alinhados à esquerda da tabela, com as
-    % caixas e a seta da grade.
-    \coordinate (alto) at ([yshift=0.35cm]m-1-1.west |- r1.north);
-    \node[nucleo, largo, anchor=south west] (wc) at (alto) {\nagrade{Web Component}};
-    \node[nucleo, estreito, anchor=south west, xshift=0.5cm] (lit)
-      at (wc.south east) {\nagrade{Lit}};
-    \node[nucleo, estreito, anchor=south west, xshift=0.5cm] (react)
-      at (lit.south east) {\nagrade{React}};
-    \node[nucleo, estreito, anchor=south west, xshift=0.5cm] (solid)
-      at (react.south east) {\nagrade{Solid}};
-    \draw[primeiras] (wc) -- (lit);
-    \draw[primeiras] (lit) -- (react);
-    \draw[primeiras] (react) -- (solid);
-    % Réguas: forte sob os títulos e sobre o total, leve entre as
-    % interfaces, na base da célula da coluna da primeira rodada.
-    \draw[forte] (m-1-1.west |- m-1-2.south) -- (m-1-4.east |- m-1-2.south);
-    \foreach \r in {2,...,4}
-      \draw[regua] (m-\r-1.west |- m-\r-2.south) -- (m-\r-4.east |- m-\r-2.south);
-    \draw[forte] (m-5-1.west |- m-5-2.south) -- (m-5-4.east |- m-5-2.south);
-    \foreach \c in {2,3}
-      \draw[divisao] (m-1-\c.west |- m-1-2.north) -- (m-6-\c.west |- m-6-2.south);
-    % As marcas.
-    \foreach \r in {2,...,5} \node[marca] at (m-\r-2) {};
-    \foreach \r in {3,4} \node[marca] at (m-\r-3) {};
-    % Os cinco passos, as duas leituras e a mudança comparada, num bloco só,
-    % porque valem iguais nas duas interfaces.
-    \path ([yshift=-0.08cm]m-3-4.west |- m-3-2.north) coordinate (pa)
-          ([yshift=0.08cm]m-4-4.east |- m-4-2.south) coordinate (pb);
-    \draw[passos, fill=white] ([xshift=0.04cm]pa) rectangle ([xshift=-0.02cm]pb);
-    \path (pa) -- (pb) coordinate[midway] (pm);
-    \node[anchor=center, inner sep=0pt, text width=5.8cm, align=left,
-        font=\scriptsize, execute at begin node={\hyphenpenalty=10000 }]
-        (lista) at (pm) {%
-      \textit{orquestração}\par
-      React → com \texttt{useReducer} → com RxJS\par
-      Solid → com mensagem → com RxJS\par\smallskip
-      \textit{propagação}\par
-      React com RxJS → com derivados no RxJS\par\smallskip
-      \textit{leituras sem código novo}\par
-      React com \texttt{useReducer} × Solid com mensagem\par
-      React com RxJS × Solid com RxJS\par\smallskip
-      \textit{mudança comparada}\par
-      volta empurrada e filtro, sobre a 1.ª rodada e em cada coluna nova};
-
-    % Legenda.
-    \matrix[matrix of nodes, anchor=north west, column sep=3pt, inner sep=0pt,
-        nodes={anchor=base west, font=\scriptsize}] (leg)
-        at ([yshift=-0.35cm]m-6-1.south west) {
-      |[marca, yshift=0.5ex]| {} & a interface entra na rodada &[0.45cm]
-      |[corte]| {sai} & se o prazo apertar &[0.45cm]
-      |[amostra]| {} & passo da 1.ª rodada \\
-    };
-    \draw[primeiras] (leg-1-5.west) -- (leg-1-5.east);
-  \end{tikzpicture}
-
-  \small Fonte: elaborado pelo autor.
-  #+end_export
-  #+end_figure
-
-  Na primeira [[gls:rodada]], as quatro interfaces se implementam nas quatro
-  [[glspl:tecnologia]], 16 implementações, cada uma só com o que a
-  [[gls:tecnologia]] traz.
+  A avaliação lê as 26 implementações como código pronto, numa leitura só, por
+  interface, e todas respondem à {{{p1}}}.
+  As quatro interfaces se implementam nas quatro [[glspl:tecnologia]] do
+  [[gls:nucleo]], 16 implementações, cada uma só com o que a [[gls:tecnologia]]
+  traz.
   A [[gls:orquestracao]] é por atribuição nas quatro, e a [[gls:propagacao]] é
   manual no Web Component, por re-renderização no Lit e no React e granular no
   Solid.
 
-  A segunda [[gls:rodada]] muda só a forma: refatora o código da primeira
-  [[gls:rodada]] da Reserva de Passagem e do Placar ao Vivo, as duas interfaces
-  que trazem a [[gls:combinacao]], e juntas levam aos modos declarativos da
-  [[gls:orquestracao]] todos os tipos de [[gls:exigencia]] dela que o conjunto
-  traz.
-  O comportamento não muda, e o teste de conformidade e as cenas da primeira
-  [[gls:rodada]] servem de rede.
-  São cinco passos por interface, cada um num modo de um eixo, 10 refatorações
-  ao todo:
+  As outras dez são colunas novas da Reserva de Passagem e do Placar ao Vivo, as
+  duas interfaces que trazem a [[gls:combinacao]] e que juntas levam aos modos
+  declarativos da [[gls:orquestracao]] todos os tipos de [[gls:exigencia]] dela
+  que o conjunto traz.
+  Cada coluna nova se constrói da coluna de origem por um passo, cinco por
+  interface (Figura [[ref:fig:grade-do-nucleo]]), sem mudar o comportamento, com
+  o teste de conformidade e as cenas da coluna de origem como rede.
+  O passo é só o jeito de construir a coluna, e não o que a avaliação lê.
 
-  - do React ao React com =useReducer=, a [[gls:orquestracao]], de atribuição a
-    mensagem;
-  - do React com =useReducer= ao React com RxJS, a [[gls:orquestracao]], de
-    mensagem a acumulação, com o mesmo /reducer/ no =scan=;
-  - do Solid ao Solid com mensagem, a [[gls:orquestracao]], de atribuição a
-    mensagem, com o /reducer/ do React, que alimenta um /store/;
-  - do Solid com mensagem ao Solid com RxJS, a [[gls:orquestracao]], de mensagem
-    a acumulação, com o mesmo /reducer/ no =scan=;
-  - do React com RxJS ao React com os derivados no RxJS, a [[gls:propagacao]]
-    dos derivados, do corpo do componente aos combinadores.
+  Pela [[gls:orquestracao]], as nove implementações da Reserva de Passagem e do
+  Placar ao Vivo formam três grupos: por atribuição, o Web Component, o Lit, o
+  React e o Solid; por mensagem, o React com =useReducer= e o Solid com
+  mensagem; e por acumulação, o React com RxJS, o Solid com RxJS e o React com
+  os derivados no RxJS.
+  Duas leituras atravessam a [[gls:propagacao]] sem código novo, cada uma dentro
+  do grupo dela, com as listagens lado a lado: o React com =useReducer= contra o
+  Solid com mensagem, e o React com RxJS contra o Solid com RxJS.
+  Com o React contra o Solid, na atribuição, elas fecham o quadrado do React e
+  do Solid nas três [[glspl:orquestracao]], em que se lê se a diferença num eixo
+  depende do modo no outro.
 
-  Duas leituras atravessam a [[gls:propagacao]] sem código novo, com as
-  listagens lado a lado: o React com =useReducer= contra o Solid com mensagem, e
-  o React com RxJS contra o Solid com RxJS.
-  Com o React contra o Solid, que vem da primeira [[gls:rodada]], elas fecham o
-  quadrado do React e do Solid nas três [[glspl:orquestracao]], em que se lê se
-  a diferença num eixo depende do modo no outro.
-  Por interface, são sete leituras, os cinco passos e as duas sem código novo.
-  No React com RxJS, os derivados ficam no corpo do componente, uma forma de
-  controle, para que o passo seguinte mude só os derivados.
-
-  A /mudança comparada/ é a única que altera o comportamento em cada interface,
-  e nela se lê a viscosidade: a volta empurrada para o dia seguinte à ida,
-  quando a nova ida cai depois dela, na Reserva de Passagem, para o usuário que
-  adia a ida não ter o Reservar bloqueado por uma volta antes dela, e o filtro
-  dos jogos de um time no Placar ao Vivo, pedido ao servidor 300 ms depois da
-  última tecla, com o pedido anterior cancelado, para o usuário achar os jogos
-  do time sem a lista mudar a cada letra digitada.
-  Esse filtro é o comportamento assíncrono que, como reconhece
-  [[textcite:kiss2014][p. 77]], nenhum dos casos do 7GUIs testa.
-  Ela se faz sobre o código da primeira [[gls:rodada]] no React e no Solid, e se
-  refaz em cada coluna nova, na notação dela: 14 versões ao todo.
-  Latências, esperas e intervalos ficam fixos no domínio, iguais em todas as
-  [[glspl:tecnologia]].
-
-  Se o prazo apertar, sai o Solid na primeira [[gls:rodada]], com a mudança
-  comparada feita sobre o código dele, e o Solid fica só na segunda, como
-  refatoração do React.
-  O corte se fixou antes da análise, e o Solid da primeira [[gls:rodada]] se faz
-  por último.
-
-  Não saem o Web Component, o Lit e o React na primeira [[gls:rodada]], a
-  mudança comparada feita sobre o código da primeira no React, a Reserva de
-  Passagem e o Placar ao Vivo na segunda, nem o Solid com mensagem e a leitura
-  dele contra o React com =useReducer=.
+  Se o prazo apertar, sai da leitura o Solid por atribuição nas quatro
+  interfaces, um corte fixado antes da análise.
+  O Solid com mensagem e o Solid com RxJS ficam, lidos contra o React do mesmo
+  grupo, a célula da atribuição com a [[gls:propagacao]] granular fica sem
+  implementação lida, e o quadrado perde o lado da atribuição.
+  Não saem o Web Component, o Lit e o React, a Reserva de Passagem e o Placar ao
+  Vivo, nem o Solid com mensagem e a leitura dele contra o React com
+  =useReducer=.
 
 ** Os controles e o teste de conformidade
    :PROPERTIES:
