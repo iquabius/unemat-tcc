@@ -246,7 +246,7 @@ class Marcar(unittest.TestCase):
 \\DIFdelend Cinco seis.
 """
         self.assertEqual(marcar(tex), PREAMBULO + APAGADO_NO_FIM_DO_DE_ANTES.replace(
-            "%\n\\DIFdelbegin", "%\n% nota\n%\n\\DIFdelbegin"))
+            "%\n\\DIFdelbegin", "%\n% nota\n\\DIFdelbegin"))
 
     def test_linhas_mantidas_separadas_por_codigo_apagado_sao_uma_quebra(self):
         # Trecho construído sobre o do apagado inteiro, com um comando
@@ -264,7 +264,7 @@ class Marcar(unittest.TestCase):
 \\DIFdelend Cinco seis.
 """
         self.assertEqual(marcar(tex), PREAMBULO + APAGADO_NO_FIM_DO_DE_ANTES.replace(
-            "%\n\\DIFdelbegin", "%\n" + meio + "%\n\\DIFdelbegin", 1))
+            "%\n\\DIFdelbegin", "%\n" + meio + "\\DIFdelbegin", 1))
 
     def test_comentario_entre_o_apagado_e_a_linha_mantida_e_transparente(self):
         # Saída do latexdiff 1.4.0 (2026-12-06) para "Um dois.", "Tres
@@ -274,8 +274,7 @@ class Marcar(unittest.TestCase):
         # a linha em branco que vem em seguida. Na versão nova, as linhas
         # mantidas dos dois lados são uma quebra só, como as separadas só
         # por comentário: a saída é a do apagado sem comentário, com o
-        # comentário no lugar e um "%" em cada linha mantida depois da
-        # primeira.
+        # comentário no lugar e sem as linhas mantidas depois da primeira.
         antes, depois = "% nota\n\n", " % outra\n\n"
         for com_antes, com_depois in ((True, False), (False, True), (True, True)):
             with self.subTest(antes=com_antes, depois=com_depois):
@@ -286,17 +285,17 @@ class Marcar(unittest.TestCase):
 \\DIFdelend""" + (depois if com_depois else " ") + "Cinco seis.\n"
                 esperado = APAGADO_NO_FIM_DO_DE_ANTES
                 if com_antes:
-                    esperado = esperado.replace("%\n\\DIFdelbegin", "%\n% nota\n%\n\\DIFdelbegin")
+                    esperado = esperado.replace("%\n\\DIFdelbegin", "%\n% nota\n\\DIFdelbegin")
                 if com_depois:
-                    esperado = esperado.replace("\\DIFdelend Cinco", "\\DIFdelend % outra\n%\nCinco")
+                    esperado = esperado.replace("\\DIFdelend Cinco", "\\DIFdelend % outra\nCinco")
                 self.assertEqual(marcar(tex), PREAMBULO + esperado)
 
     def test_linha_mantida_entre_dois_apagados_entra_numa_troca_so(self):
         # Trecho construído sobre o do apagado inteiro, com dois parágrafos
         # apagados e uma linha em branco mantida entre eles, depois do
         # \\DIFdelend, seguido ou não de um comentário. A linha do meio é
-        # da quebra da primeira mantida: fica um "%", e não outro ANTES,
-        # que daria dois \\gdef e um \\P a mais no PDF.
+        # da quebra da primeira mantida: sai da saída, e não ganha outro
+        # ANTES, que daria dois \\gdef e um \\P a mais no PDF.
         for depois in (" % nota\n", "\n"):
             with self.subTest(depois=depois):
                 tex = PREAMBULO + """Um dois.
@@ -319,13 +318,48 @@ class Marcar(unittest.TestCase):
 \\ifhmode\\DIFdel{\\P}\\ \\fi
 %
 %DIFDELCMD < %%%
-\\DIFdelend""" + depois + """%
-\\DIFdelbegin \\DIFdel{Apagado B.
+\\DIFdelend""" + depois + """\\DIFdelbegin \\DIFdel{Apagado B.
 }%DIFDELCMD <
 """ + FIM + """%
 %DIFDELCMD < %%%
 \\DIFdelend Cinco seis.
 """)
+
+    def test_linha_mantida_depois_do_apagado_nao_separa_as_figuras(self):
+        # Trecho construído sobre o do apagado inteiro e o da figura
+        # apagada: o bloco apagado acaba num tikzpicture velho depois da
+        # quebra apagada, e a linha em branco mantida depois do \\DIFdelend
+        # é o único separador antes do tikzpicture novo. O
+        # bin/figura-no-latexdiff.py, que roda depois deste filtro, só junta
+        # o apagado e o acrescentado separados só por espaços; a linha
+        # mantida, que é da quebra da primeira, não pode deixar texto entre
+        # os dois blocos.
+        spec_f = importlib.util.spec_from_file_location(
+            "figura_no_latexdiff", Path(__file__).with_name("figura-no-latexdiff.py"))
+        fig = importlib.util.module_from_spec(spec_f)
+        spec_f.loader.exec_module(fig)
+        tex = PREAMBULO + """Um dois.
+
+\\DIFdelbegin \\DIFdel{Tres quatro.
+}%DIFDELCMD <
+
+%DIFDELCMD < \\begin{tikzpicture}
+%DIFDELCMD < \\node (a) {Alfa};
+%DIFDELCMD < \\end{tikzpicture}
+%DIFDELCMD < %%%
+\\DIFdelend
+
+\\DIFaddbegin \\begin{tikzpicture}
+\\node (a) {Beta};
+\\end{tikzpicture}
+\\DIFaddend Cinco seis.
+"""
+        saida = marcar(tex)
+        self.assertIn(mq.FIM, saida)  # a troca da quebra acontece
+        corpo = saida[saida.index("\\begin{document}"):]
+        pares = [(a and a.lado, b and b.lado)
+                 for a, b in fig.trocas(fig.sd.ler(corpo, desde=0))]
+        self.assertEqual(pares, [("del", "add")])
 
     def test_begin_num_verb_ou_num_comentario_do_apagado_nao_conta(self):
         # Só o \\begin que o TeX lê como comando segura a troca: o de um
