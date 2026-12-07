@@ -291,6 +291,42 @@ class Marcar(unittest.TestCase):
                     esperado = esperado.replace("\\DIFdelend Cinco", "\\DIFdelend % outra\n%\nCinco")
                 self.assertEqual(marcar(tex), PREAMBULO + esperado)
 
+    def test_linha_mantida_entre_dois_apagados_entra_numa_troca_so(self):
+        # Trecho construído sobre o do apagado inteiro, com dois parágrafos
+        # apagados e uma linha em branco mantida entre eles, depois do
+        # \\DIFdelend, seguido ou não de um comentário. A linha do meio é
+        # da quebra da primeira mantida: fica um "%", e não outro ANTES,
+        # que daria dois \\gdef e um \\P a mais no PDF.
+        for depois in (" % nota\n", "\n"):
+            with self.subTest(depois=depois):
+                tex = PREAMBULO + """Um dois.
+
+\\DIFdelbegin \\DIFdel{Apagado A.
+}%DIFDELCMD <
+
+%DIFDELCMD < %%%
+\\DIFdelend""" + depois + """
+\\DIFdelbegin \\DIFdel{Apagado B.
+}%DIFDELCMD <
+
+%DIFDELCMD < %%%
+\\DIFdelend Cinco seis.
+"""
+                self.assertEqual(marcar(tex), PREAMBULO + """Um dois.
+""" + ANTES + """%
+\\DIFdelbegin \\DIFdel{Apagado A.
+}%DIFDELCMD <
+\\ifhmode\\DIFdel{\\P}\\ \\fi
+%
+%DIFDELCMD < %%%
+\\DIFdelend""" + depois + """%
+\\DIFdelbegin \\DIFdel{Apagado B.
+}%DIFDELCMD <
+""" + FIM + """%
+%DIFDELCMD < %%%
+\\DIFdelend Cinco seis.
+""")
+
     def test_begin_num_verb_ou_num_comentario_do_apagado_nao_conta(self):
         # Só o \\begin que o TeX lê como comando segura a troca: o de um
         # código em linha ou de um comentário é texto.
