@@ -89,8 +89,8 @@
    :END:
 
   O [[gls:nucleo]] tem quatro [[glspl:tecnologia]], o Web Component, o Lit, o
-  React e o Solid, em que se implementam as quatro interfaces na primeira
-  [[gls:rodada]] (Figura [[ref:fig:grade-do-nucleo]]).
+  React e o Solid, em que se implementam as quatro interfaces (Figura
+  [[ref:fig:grade-do-nucleo]]).
   O Web Component é a forma do próprio navegador de criar elementos
   personalizados, sem biblioteca: uma classe que estende =HTMLElement= e que o
   navegador chama cite:mozilla2026.
