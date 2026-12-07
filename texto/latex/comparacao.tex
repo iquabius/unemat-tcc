@@ -581,26 +581,17 @@ Courtney responde às perguntas pelo diagrama da especificação funcional e
 conclui que, no imperativo, esse raciocínio não é tratável; o trabalho usa só
 as perguntas, e não o veredito.
 
-Na segunda \gls{rodada}, a viscosidade compara a mesma mudança, preparada
-antes e feita de fato, como no teste de \textcite[p. 162]{green1996d}, em
-duas notações: a da coluna de que o passo parte e a da coluna nova.
-A saída do \texttt{git diff} que conta é a menor que se achou no uso que a
-documentação de cada \gls{tecnologia} recomenda, sobre uma base fixa.
-Nas três colunas com forma de controle, essa forma fica como o passo a fixou,
-e o resto segue a documentação.
-Outro agente tenta encurtar a saída antes da leitura, e, se outra forma mudar
-a ordem entre as \glspl{tecnologia}, a análise registra as duas e não
-atribui a diferença ao \gls{modelo-prog}.
-
-Cada mudança comparada leva dois rótulos, um por viscosidade
-\cite[p. 115]{blackwell2003}.
-A de repetição, quantas ações do mesmo tipo a mudança pede, se conta na saída
-do \texttt{git diff} pelos trechos que repetem a mesma edição, porque uma edição pode
-ocupar várias linhas.
-A de efeito dominó, quantas outras ações restauram a consistência, se lê no
-registro das edições, na ordem em que se fizeram, e a edição que se repete
-para restaurar a consistência conta nas duas.
-O Contador e a Planilha ficam sem rótulo de viscosidade.
+A viscosidade se conta pela repetição no código pronto: em quantos lugares uma
+mesma decisão aparece no código escrito.
+A contagem aproxima a repetição que \textcite[p. 115]{blackwell2003}
+exemplificam com pôr todos os títulos em maiúsculas, que pode pedir uma ação
+por título.
+O que conta como uma mesma decisão se fixa no plano da leitura, antes dela.
+A base é fixa: o código de cada implementação, com o contrato de
+responsabilidades, no uso que a documentação da \gls{tecnologia} recomenda,
+e nenhum se reescreve para mudar a contagem; nas colunas com forma de
+controle, essa forma fica como o passo a fixou.
+O efeito dominó pede uma mudança feita e fica sem leitura.
 A prolixidade tem ainda o apoio de uma contagem das linhas não vazias e sem
 comentários de cada implementação, sem o domínio e o estilo, e com a
 \gls{montagem} da tela onde ela estiver: no Web Component, o texto em

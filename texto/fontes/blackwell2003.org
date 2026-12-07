@@ -152,22 +152,23 @@
   dos modelos entre si. Até 2026-10-31, a tabela abria a análise, que
   seguia por DC; com a análise por interface (ADR 0017), ela a fecha.
 - Conferido: 2026-10-26.
-* [[file:../comparacao.org::Cada mudança comparada leva dois][comparacao: Cada mudança comparada leva dois rótulos]], p. 115 (viscosidade)
-- Frase: “Cada mudança comparada leva dois rótulos, um por viscosidade
-  (Blackwell; Green, 2003, p. 115). A de repetição, quantas ações do
-  mesmo tipo a mudança pede, se conta [...] pelos trechos que repetem a
-  mesma edição [...]. A de efeito dominó, quantas outras ações restauram
-  a consistência”.
+* [[file:../comparacao.org::A viscosidade se conta pela repetição][comparacao: A viscosidade se conta pela repetição]], p. 115 (o exemplo da repetição)
+- Frase: “A contagem aproxima a repetição que Blackwell e Green (2003,
+  p. 115) exemplificam com pôr todos os títulos em maiúsculas, que pode
+  pedir uma ação por título.” Até 2026-12-07, “Cada mudança comparada
+  leva dois rótulos, um por viscosidade [...]”; a mudança comparada saiu
+  (ADR 0029), e a viscosidade se conta pela repetição no código pronto
+  (ADR 0050).
 - Trecho: “A viscous system needs many user actions to accomplish one
   goal. Changing all headings to uppercase may need one action per
   heading. [...] We distinguish repetition viscosity, many actions of the
   same type, from knock-on (or "domino") viscosity, where further actions
   are required to restore consistency.” (p. 115)
-- Lido em: o PDF publicado de Blackwell e Green (2003), p. 13 (p. 115).
-- Observação: a fonte distingue as duas viscosidades; os dois rótulos e onde
-  cada um se lê são do ADR 0050; a contagem por trecho da mesma edição
-  segue o "one action per heading".
-- Conferido: 2026-10-13; de novo em 2026-11-08, em 2026-11-20 e em 2026-12-01.
+- Lido em: =acervo/blackwell2003-notational-systems.livro.pdf=, p. 13 do PDF (p. 115).
+- Observação: a fonte dá o exemplo e as duas faces; a contagem pelos
+  lugares do código pronto em que aparece uma mesma decisão é regra do
+  trabalho (ADR 0050), e a frase a atribui ao trabalho.
+- Conferido: 2026-10-13; de novo em 2026-11-08, em 2026-11-20, em 2026-12-01 e em 2026-12-07.
 * [[file:../latex/glossario.tex::newglossaryentry{abstracao}][glossario: abstração]], p. 116
 - Frase: “que muda a notação de base”.
 - Trecho: as abstrações mudam a notação subjacente; busca “redefinitions”, p. 116.

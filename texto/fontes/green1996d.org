@@ -45,20 +45,6 @@
 - Observação: até 2026-12-02, a frase justificava a rodada do código que
   cresce na seção das rodadas de comparacao.org, que saiu com ela.
 - Conferido: 2026-10-13; de novo em 2026-10-31, 2026-12-01 e 2026-12-02.
-* [[file:../comparacao.org::Na segunda \[\[gls:rodada\]\], a viscosidade][comparacao: Na segunda rodada, a viscosidade]], p. 162
-- Frase: “Na segunda rodada, a viscosidade compara a mesma mudança,
-  preparada antes e feita de fato, como no teste de Green e Petre (1996,
-  p. 162), em duas notações: a da coluna de que o passo parte e a da
-  coluna nova.” Até 2026-12-02, “Na segunda e na terceira rodada, [...]
-  em dois tamanhos do código, na segunda, e em duas notações, na
-  terceira”; a rodada do código que cresce saiu, e com ela a entrada da
-  p. 161 (os efeitos da viscosidade nos problemas grandes), que
-  justificava o crescimento.
-- Trecho: “As a straw test of viscosity, we made the same change to each
-  version of the rocket program”; “our straw test was conducted in two
-  stages. First one author (TG) constructed a modification” (p. 162)
-- Lido em: =acervo/green1996d-cds-vpl.pdf=, p. 32 do PDF (p. 162).
-- Conferido: 2026-10-13; de novo em 2026-11-08.
 * [[file:../comparacao.org::Das três atividades, só a modificação][comparacao: Das três atividades, só a modificação]], p. 136 (critério)
 - Frase: “A compreensão depende de a estrutura da notação combinar com a
   pergunta que se faz ao código (Green; Petre, 1996, p. 136).”
