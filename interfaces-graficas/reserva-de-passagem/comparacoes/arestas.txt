@@ -1,12 +1,5 @@
-react..react+volta
 react..react-reducer
-react-reducer..react-reducer+volta
 react-reducer..react-rxjs
-react-rxjs..react-rxjs+volta
 react-rxjs..react-rxjs-derivados
-react-rxjs-derivados..react-rxjs-derivados+volta
-solid..solid+volta
 solid..solid-reducer
-solid-reducer..solid-reducer+volta
 solid-reducer..solid-rxjs
-solid-rxjs..solid-rxjs+volta
