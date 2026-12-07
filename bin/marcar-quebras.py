@@ -220,9 +220,13 @@ def quebra_depois_do_bloco(leitura, saida, brancas):
     com isso entre as duas, onde o latexdiff põe no fim do \\DIFdelend o
     comentário que fica e mantém a linha em branco depois dele; na versão
     nova, elas são da mesma quebra que a mantida. O ANTES vai na
-    primeira, a que fecha o parágrafo aberto, e um "%" nas outras. Cada
-    linha em branco entra numa troca só: a mantida que já entrou na troca
-    de outra, entre dois apagados, não ganha outro ANTES.
+    primeira, a que fecha o parágrafo aberto, e as outras saem: antes
+    delas só há o fim de um comentário, de uma linha de código apagado
+    ou de uma marca, depois do qual o TeX não lê espaço, e um "%" no
+    lugar ficaria entre o \\DIFdelend e o \\DIFaddbegin que o
+    bin/figura-no-latexdiff.py junta quando só há espaço entre os dois.
+    Cada linha em branco entra numa troca só: a mantida que já entrou na
+    troca de outra, entre dois apagados, não ganha outro ANTES.
 
     O \\end{document} não é texto da versão nova: o apagado no fim do
     documento não tem parágrafo seguinte a abrir. Fica como está a linha
@@ -289,7 +293,7 @@ def quebra_depois_do_bloco(leitura, saida, brancas):
         if ultima is None or ultima[0].marca is None or perto_de_float(mantida):
             continue
         for j, b in enumerate(mantida + juntas):
-            saida[b.indice] = (ANTES if j == 0 else "") + QUEBRA["del"][1]
+            saida[b.indice] = ANTES + QUEBRA["del"][1] if j == 0 else ""
         saida[ultima[0].marca] = FIM
         i = usadas
 
