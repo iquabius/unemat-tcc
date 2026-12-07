@@ -41,7 +41,7 @@ branco não fecha parágrafo algum, depois de um título, de uma tabela
 ou de uma lista, em que o TeX está em modo vertical e o ¶ sairia
 sozinho numa linha. As linhas em branco fora
 dos blocos, menos a que o latexdiff mantém antes de parágrafos apagados
-inteiros (abaixo), e
+inteiros e as que são da mesma quebra que ela (abaixo), e
 tudo antes
 do \\begin{document}, onde o preâmbulo do latexdiff define os próprios
 comandos, ficam como estão, e as de dentro de um ambiente do
@@ -103,7 +103,7 @@ apagado no começo dele. Quem decide é o TeX, pelo modo em que está na linha e
 mantida: com um parágrafo aberto, o ¶ sai ali, e a última quebra
 apagada é um \\par; depois de um título, de uma tabela ou de uma lista,
 a linha em branco mantida dá o \\par dela, e o apagado se funde ao de
-depois, com o ¶ na última quebra apagada, como sem a troca. O float
+depois, com o ¶ na última quebra apagada. O float
 apagado ao lado da linha em branco mantida a deixa como está, pelo
 bin/movida-no-latexdiff.py (o docstring da função diz os outros casos).
 """
@@ -211,15 +211,23 @@ def quebra_depois_do_bloco(leitura, saida, brancas):
     tira dele o começo de parágrafo. Com isso, a linha em branco mantida
     vira o ANTES, e o ¶ da última quebra apagada, o FIM: num parágrafo
     aberto, o apagado sai no fim dele, depois do ¶, e o seguinte abre
-    onde abre no texto novo; em modo vertical, o apagado sai como sem a
-    troca. As linhas em branco fora dos blocos separadas só por
-    comentários contam como uma quebra, como o TeX as lê: o ANTES vai na
+    onde abre no texto novo; em modo vertical, o apagado se funde ao
+    parágrafo seguinte, com o ¶ na última quebra apagada.
+
+    Os comentários são transparentes dos dois lados do apagado: as
+    linhas em branco fora dos blocos separadas só por linhas de
+    comentário contam como uma quebra, como o TeX as lê, e
+    também as que vêm depois de uma quebra apagada só com comentários
+    e marcas entre as duas, onde o latexdiff põe no fim do \\DIFdelend o
+    comentário que fica e mantém a linha em branco depois dele; na versão
+    nova, elas são da mesma quebra que a mantida. O ANTES vai na
     primeira, a que fecha o parágrafo aberto, e um "%" nas outras.
 
     O \\end{document} não é texto da versão nova: o apagado no fim do
     documento não tem parágrafo seguinte a abrir. Fica como está a linha
     em branco que vem seguida de uma quebra inserida ou de outra linha em
-    branco mantida antes do texto, ou de uma quebra apagada num bloco FL,
+    branco mantida antes do texto, com texto apagado entre ela e a quebra
+    de antes, ou de uma quebra apagada num bloco FL,
     e a que tem um float apagado ao lado, sem texto da versão nova entre
     os dois: o bin/movida-no-latexdiff.py procura a linha em branco em
     volta do bloco apagado do float, como parágrafo novo. Muda saida no
@@ -238,6 +246,9 @@ def quebra_depois_do_bloco(leitura, saida, brancas):
         return any(not novo(f.fim, s[0].inicio) if f.fim <= s[0].inicio
                    else not novo(s[-1].fim, f.inicio) for f in floats)
 
+    def nada(a, b):  # se de a a b nada sai no PDF: só comentários e marcas
+        return not leitura.tem_texto(a, b)
+
     # As linhas em branco seguidas, do mesmo bloco; fora dos blocos, também
     # as separadas só por comentários, que o TeX lê como uma quebra só.
     sequencias = []
@@ -251,20 +262,27 @@ def quebra_depois_do_bloco(leitura, saida, brancas):
     for i, mantida in enumerate(sequencias):
         if mantida[0].bloco is not None:
             continue
-        ultima, k = None, mantida[-1].fim
+        # A última quebra apagada antes do texto novo, e as linhas mantidas
+        # que vêm depois de uma quebra apagada só com comentários entre as
+        # duas: na versão nova, elas são da mesma quebra que a mantida.
+        ultima, juntas, k = None, [], mantida[-1].fim
         for s in sequencias[i + 1:]:
             if novo(k, s[0].inicio):
                 break
-            if s[0].bloco is None or s[0].bloco.lado != "del" or s[0].bloco.fl:
+            if s[0].bloco is None and ultima is not None and nada(k, s[0].inicio):
+                juntas += s
+            elif s[0].bloco is None or s[0].bloco.lado != "del" or s[0].bloco.fl:
                 ultima = None
                 break
-            ultima, k = s, s[-1].fim
+            else:
+                ultima = s
+            k = s[-1].fim
         else:
             if not novo(k, len(tex)):
                 ultima = None
         if ultima is None or ultima[0].marca is None or perto_de_float(mantida):
             continue
-        for j, b in enumerate(mantida):
+        for j, b in enumerate(mantida + juntas):
             saida[b.indice] = (ANTES if j == 0 else "") + QUEBRA["del"][1]
         saida[ultima[0].marca] = FIM
 
