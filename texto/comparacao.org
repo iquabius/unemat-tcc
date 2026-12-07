@@ -456,7 +456,7 @@
 
   Além dessas seis, as escolhas de projeto que qualquer [[gls:tecnologia]]
   aceita ficam iguais, por um contrato de responsabilidades comum, fixado antes
-  da leitura da primeira [[gls:rodada]] e mantido na segunda.
+  da leitura e mantido nas colunas novas.
   Em cada interface, ele diz quem guarda cada estado, onde fica o derivado, quem
   recebe o evento e altera o estado, de que forma o estado chega à tela e quanto
   cada componente abrange.
