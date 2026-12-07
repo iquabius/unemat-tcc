@@ -3,7 +3,9 @@
 # SPDX-License-Identifier: MIT
 """marcar-quebras.py — põe um pilcrow (¶) na cor das mudanças onde o
 latexdiff inseriu ou removeu uma quebra de parágrafo, e tira do PDF a
-quebra removida.
+quebra removida; depois de parágrafos apagados inteiros que seguem um
+parágrafo aberto, as quebras do PDF ficam onde o texto novo quebra,
+salvo as exceções de abaixo.
 
     latexdiff ... | bin/marcar-quebras.py PICTUREENV >latexdiff.tex
 
@@ -16,11 +18,12 @@ dentro do bloco \\DIFdelbegin...\\DIFdelend; o inserido sai como linha em
 branco dentro do bloco \\DIFaddbegin...\\DIFaddend. Os dois quebram o
 parágrafo no PDF, e nenhum dos dois ganha marca.
 
-Os dois rastros têm em comum a linha em branco dentro de um bloco, e é só
-ela que este filtro procura: fora dos ambientes literais (abaixo) e do
+Os dois rastros têm em comum a linha em branco dentro de um bloco, e é
+por ela que este filtro acha as quebras mudadas: fora dos ambientes literais (abaixo) e do
 comment, o VERBATIMENV padrão do latexdiff, que o TCC não usa, o \\PAR,
 com as linhas em branco que vêm junto dele, é a única fonte de linha em
-branco num bloco. Ele põe, antes da primeira linha em branco de cada
+branco num bloco. Ele põe, salvo na troca (abaixo), antes da primeira
+linha em branco de cada
 sequência delas (o LaTeX lê a sequência como uma quebra só),
 \\ifhmode\\DIFadd{\\P}\\fi ou \\ifhmode\\DIFdel{\\P}\\ \\fi (QUEBRA), também
 nos blocos FL dos floats, porque o estilo de floats FLOATSAFE define
@@ -31,12 +34,14 @@ pdflatex, azul e sublinhado, vermelho e riscado). Na removida, cada linha
 em branco da sequência vira um "%", que não quebra nada, e o parágrafo
 continua: o ¶ fica entre a última palavra
 do parágrafo de antes e a primeira do de depois, no mesmo parágrafo, sem
-quebra. Assim as quebras de parágrafo do texto corrido no PDF são as do
+quebra (antes do apagado, quando, com um parágrafo aberto, a quebra que
+fica vai para o fim dos parágrafos apagados inteiros, abaixo). Assim as quebras de parágrafo do texto corrido no PDF são as do
 texto novo, nas duas direções. O \\ifhmode cala o ¶ onde a linha em
 branco não fecha parágrafo algum, depois de um título, de uma tabela
 ou de uma lista, em que o TeX está em modo vertical e o ¶ sairia
 sozinho numa linha. As linhas em branco fora
-dos blocos, menos a de antes dos parágrafos apagados inteiros (abaixo), e
+dos blocos, menos a que o latexdiff mantém antes de parágrafos apagados
+inteiros (abaixo), e
 tudo antes
 do \\begin{document}, onde o preâmbulo do latexdiff define os próprios
 comandos, ficam como estão, e as de dentro de um ambiente do
@@ -89,15 +94,19 @@ dentro do vizinho, junto do ¶ que os separava, quando o latexdiff apaga uma das
 quebras dele e mantém a outra.
 
 O vizinho é o de antes, quando há um parágrafo aberto (2026-12-06):
-quando o latexdiff mantém a quebra de antes dos parágrafos apagados
-inteiros e apaga a de depois, a quebra_depois_do_bloco() troca as duas de
-lugar, para o parágrafo seguinte abrir no PDF onde abre no texto novo, e
-não depois do apagado. Quem decide é o TeX, pelo modo em que está na
-linha em branco de antes: depois de um título, de uma tabela ou de uma
-lista, não há parágrafo antes, e o apagado se funde ao de depois, como
-sem a troca.
+quando o latexdiff mantém a linha em branco de antes dos parágrafos
+apagados inteiros e apaga as quebras deles, o primeiro texto da versão
+nova depois dela só vem depois de quebras apagadas, e a
+quebra_depois_do_bloco() leva a mantida para a última delas, para o
+parágrafo seguinte abrir no PDF onde abre no texto novo, e não com o
+apagado no começo dele. Quem decide é o TeX, pelo modo em que está na linha em branco
+mantida: com um parágrafo aberto, o ¶ sai ali, e a última quebra
+apagada é um \\par; depois de um título, de uma tabela ou de uma lista,
+a linha em branco mantida dá o \\par dela, e o apagado se funde ao de
+depois, com o ¶ na última quebra apagada, como sem a troca. O float
+apagado ao lado da linha em branco mantida a deixa como está, pelo
+bin/movida-no-latexdiff.py (o docstring da função diz os outros casos).
 """
-import bisect
 import dataclasses
 import re
 import sys
@@ -174,57 +183,57 @@ class Branca:
     marca: object
 
 
-# O que entra no lugar da linha em branco de antes dos parágrafos apagados
-# inteiros (ANTES) e da última quebra do bloco (FIM), para o TeX decidir:
-# com um parágrafo aberto antes do bloco, o ¶ sai ali, e a quebra do fim é
-# um \par; em modo vertical (depois de um título, de uma tabela ou de uma
-# lista), sai ali o \par da linha em branco trocada, que o \@doendpe do
-# LaTeX espera depois de uma lista para devolver o recuo ao parágrafo
-# seguinte, e a do fim é o ¶ da quebra removida, como sem a troca. O \P
-# aparece uma vez só, no \gdef, porque o bin/anotar-latexdiff.py conta os
-# parágrafos que saíram pelos \P dos \DIFdel.
+# O que entra no lugar da linha em branco mantida (ANTES) e da última
+# quebra apagada antes do texto da versão nova (FIM), para o TeX decidir:
+# com um parágrafo aberto, o ¶ sai ali, e a quebra do fim é um \par; em
+# modo vertical (depois de um título, de uma tabela ou de uma lista), sai
+# ali o \par da linha em branco, que o \@doendpe do LaTeX espera depois de
+# uma lista para devolver o recuo ao parágrafo seguinte, e a do fim é o ¶
+# da quebra removida, como sem a troca. O \P aparece uma vez só, no \gdef, porque o
+# bin/anotar-latexdiff.py conta os parágrafos que saíram pelos \P dos
+# \DIFdel.
 ANTES = ("\\gdef\\DIFquebrafim{\\ifhmode\\DIFdel{\\P}\\ \\fi}"
          "\\ifhmode\\DIFquebrafim\\global\\let\\DIFquebrafim\\par"
          "\\else\\par\\fi\n")
 FIM = "\\DIFquebrafim\n"
+FIM_DO_DOCUMENTO = re.compile(r"\\end\{document\}")
 
 
 def quebra_depois_do_bloco(leitura, saida, brancas):
-    """Leva para depois do bloco apagado a quebra que o latexdiff deixa
-    antes dele, quando o bloco são parágrafos inteiros: o bloco vem logo
-    depois de uma linha em branco fora dos blocos (com espaços e
-    comentários no meio), acaba numa quebra apagada sem texto depois dela,
-    e o texto que fica vem depois do \\DIFdelend, antes da próxima linha
-    em branco. Sem isso, a fusão da quebra apagada põe o texto apagado no
-    começo do parágrafo seguinte, que no texto novo abre na linha em
-    branco de antes do bloco, e o PDF tira dele o começo de parágrafo. Com
-    isso, a linha em branco de antes vira o ANTES e o ¶ da última quebra
-    do bloco, o FIM: num parágrafo aberto, o apagado sai no fim dele,
-    depois do ¶, e o seguinte abre onde abre no texto novo; em modo
-    vertical, o apagado sai como sem a troca.
+    """Leva a quebra que o latexdiff mantém antes dos parágrafos apagados
+    inteiros para a última quebra apagada antes do texto da versão nova:
+    onde uma linha em branco fora dos blocos vem seguida só de quebras
+    apagadas (com o texto apagado, as marcas, os comentários e o código
+    apagado no meio) até o primeiro texto da versão nova. Sem isso, a
+    fusão da quebra apagada põe o texto apagado no começo do parágrafo
+    seguinte, que no texto novo abre na linha em branco mantida, e o PDF
+    tira dele o começo de parágrafo. Com isso, a linha em branco mantida
+    vira o ANTES, e o ¶ da última quebra apagada, o FIM: num parágrafo
+    aberto, o apagado sai no fim dele, depois do ¶, e o seguinte abre
+    onde abre no texto novo; em modo vertical, o apagado sai como sem a
+    troca.
 
-    Ficam como estão o bloco FL, o bloco com um \\begin que o TeX lê como
-    comando (o float apagado inteiro, uma lista) e o bloco cuja linha em
-    branco de antes vem logo depois de um desses: o
-    bin/movida-no-latexdiff.py procura a linha em branco em volta do
-    bloco apagado do float, como parágrafo novo, e a troca não mexe nos
-    outros ambientes, por cautela. Fica também o bloco apagado colado a
-    outro bloco antes dele, sem linha em branco entre os dois. Muda saida
-    no lugar."""
-    nos = leitura.nos
-    inicios = [n.inicio for n in nos]
+    O \\end{document} não é texto da versão nova: o apagado no fim do
+    documento não tem parágrafo seguinte a abrir. Fica como está a linha
+    em branco que vem seguida de uma quebra inserida ou de outra linha em
+    branco mantida antes do texto, ou de uma quebra apagada num bloco FL,
+    e a que tem um float apagado ao lado, sem texto da versão nova entre
+    os dois: o bin/movida-no-latexdiff.py procura a linha em branco em
+    volta do bloco apagado do float, como parágrafo novo. Muda saida no
+    lugar."""
+    tex = leitura.tex
+    fim = [(m.start(), len(tex)) for m in FIM_DO_DOCUMENTO.finditer(tex, leitura.desde)
+           if leitura.comeca(m.start(), "comando")][:1]
 
-    def entre(a, b):  # os nós que começam de a a b
-        return nos[bisect.bisect_left(inicios, a):bisect.bisect_left(inicios, b)]
+    def novo(a, b):  # se de a a b há texto da versão nova
+        return leitura.tem_texto(a, b, pular=("del",), ignorar=fim)
 
-    def com_ambiente(bloco):  # o \begin lido como comando, ou um ambiente literal
-        return any((n.tipo, n.nome) == ("comando", "begin")
-                   or (n.tipo == "literal" and n.nome != "verb")
-                   for n in entre(bloco.dentro, bloco.ate))
+    floats = [b for b in leitura.blocos if b.lado == "del" and any(
+        b.dentro <= a.inicio < b.ate for a in leitura.ambientes(sd.FLOAT))]
 
-    def colado(a, b):  # de a a b, só espaços e comentários
-        return not leitura.tem_texto(a, b) and not any(
-            n.tipo == "marca" for n in entre(a, b))
+    def perto_de_float(s):  # um float apagado ao lado, sem texto novo entre os dois
+        return any(not novo(f.fim, s[0].inicio) if f.fim <= s[0].inicio
+                   else not novo(s[-1].fim, f.inicio) for f in floats)
 
     sequencias = []  # as linhas em branco seguidas, do mesmo bloco
     for b in brancas:
@@ -233,27 +242,25 @@ def quebra_depois_do_bloco(leitura, saida, brancas):
             sequencias[-1].append(b)
         else:
             sequencias.append([b])
-    fora = [s for s in sequencias if s[0].bloco is None]
-    ultima = {}  # de cada bloco apagado, a última sequência dele
-    for s in sequencias:
-        if s[0].bloco is not None and s[0].bloco.lado == "del":
-            ultima[s[0].bloco] = s
-    for bloco, s in ultima.items():
-        if bloco.fl or leitura.tem_texto(s[-1].fim, bloco.ate) or com_ambiente(bloco):
+    for i, mantida in enumerate(sequencias):
+        if mantida[0].bloco is not None:
             continue
-        antes = next((f for f in reversed(fora) if f[-1].fim <= bloco.inicio), None)
-        if antes is None or not colado(antes[-1].fim, bloco.inicio):
+        ultima, k = None, mantida[-1].fim
+        for s in sequencias[i + 1:]:
+            if novo(k, s[0].inicio):
+                break
+            if s[0].bloco is None or s[0].bloco.lado != "del" or s[0].bloco.fl:
+                ultima = None
+                break
+            ultima, k = s, s[-1].fim
+        else:
+            if not novo(k, len(tex)):
+                ultima = None
+        if ultima is None or ultima[0].marca is None or perto_de_float(mantida):
             continue
-        vizinho = next((v for v in reversed(leitura.blocos) if v.fim <= antes[0].inicio), None)
-        if vizinho and com_ambiente(vizinho) and colado(vizinho.fim, antes[0].inicio):
-            continue
-        seguinte = next((n.inicio for n in entre(bloco.fim, len(leitura.tex))
-                         if n.tipo == "branca"), len(leitura.tex))
-        if not leitura.tem_texto(bloco.fim, seguinte, pular=("del",)):
-            continue
-        for i, b in enumerate(antes):
-            saida[b.indice] = (ANTES if i == 0 else "") + QUEBRA["del"][1]
-        saida[s[0].marca] = FIM
+        for j, b in enumerate(mantida):
+            saida[b.indice] = (ANTES if j == 0 else "") + QUEBRA["del"][1]
+        saida[ultima[0].marca] = FIM
 
 
 def main():
