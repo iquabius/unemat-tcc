@@ -229,6 +229,25 @@ class Marcar(unittest.TestCase):
         self.assertEqual(marcar(tex), PREAMBULO + APAGADO_NO_FIM_DO_DE_ANTES.replace(
             "\\DIFdelbegin", "  \\DIFdelbegin"))
 
+    def test_linhas_mantidas_separadas_por_comentario_sao_uma_quebra(self):
+        # Trecho construído sobre o do apagado inteiro, com um comentário
+        # entre duas linhas em branco mantidas antes do bloco: o TeX lê as
+        # duas como uma quebra só, e a troca vai na primeira, que fecha o
+        # parágrafo aberto. Na segunda, o TeX já está em modo vertical, e o
+        # apagado sairia no começo do parágrafo seguinte.
+        tex = PREAMBULO + """Um dois.
+
+% nota
+
+\\DIFdelbegin \\DIFdel{Tres quatro.
+}%DIFDELCMD <
+
+%DIFDELCMD < %%%
+\\DIFdelend Cinco seis.
+"""
+        self.assertEqual(marcar(tex), PREAMBULO + APAGADO_NO_FIM_DO_DE_ANTES.replace(
+            "%\n\\DIFdelbegin", "%\n% nota\n%\n\\DIFdelbegin"))
+
     def test_begin_num_verb_ou_num_comentario_do_apagado_nao_conta(self):
         # Só o \\begin que o TeX lê como comando segura a troca: o de um
         # código em linha ou de um comentário é texto.
