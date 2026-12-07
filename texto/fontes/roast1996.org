@@ -30,3 +30,13 @@
 - Lido em: =acervo/roast1996-formally-assessing-modifiability.pdf=, p. 10 do PDF (p. 9).
 - Observação: “em comparação” traduz o “comparatively high”.
 - Conferido: 2026-12-07.
+* [[file:../conclusao.org::Um trabalho futuro pode repetir][conclusao: Um trabalho futuro pode repetir]], p. 9 (o efeito dominó nos trabalhos futuros)
+- Frase: “Outro pode fazer uma mesma mudança em todas as implementações,
+  como empurrar a volta para o dia seguinte à ida na Reserva de Passagem,
+  e ler nela o efeito dominó, que esta análise deixa sem leitura e que
+  pode andar no sentido oposto ao da repetição (ROAST; SIDDIQI, 1996, p.
+  9).”
+- Trecho: “for these examples knock-on viscosity do not correlate with
+  repetitive viscosity” (p. 9)
+- Lido em: =acervo/roast1996-formally-assessing-modifiability.pdf=, p. 10 do PDF (p. 9).
+- Conferido: 2026-12-07.
