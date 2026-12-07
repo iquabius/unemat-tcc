@@ -591,3 +591,20 @@
   fonte até a checagem adversarial da v0.13 (decisão do autor de
   2026-11-27).
 - Conferido: 2026-11-27.
+* [[file:../conclusao.org::Um trabalho futuro pode repetir][conclusao: Um trabalho futuro pode repetir]], p. 77 (a assincronia com restrições)
+- Frase: “No Placar ao Vivo, um filtro dos jogos de um time, pedido ao
+  servidor depois de uma pausa na digitação e com o pedido anterior
+  cancelado, traria à análise a assincronia com restrições que Kiss
+  (2014, p. 77) reconhece faltar aos casos do 7GUIs.”
+- Trecho: “From this task description we can clearly identify the
+  requirements of asynchrony and constraints on this asynchrony” (p.
+  77) e “It could be held against our case studies that none of them
+  really tests such an asynchronous behavior which is a fair criticism”
+  (nota 26, p. 77).
+- Lido em: =acervo/kiss2014-oo-fp-gui.pdf=, p. 83 do PDF (p. 77).
+- Observação: o exemplo de Kiss é o realce de sintaxe que espera 500 ms
+  de pausa na digitação e só se aplica se o texto não mudou no meio; o
+  filtro espera a pausa e cancela o pedido anterior. Até 2026-12-07, a
+  entrada da p. 77 era da frase do filtro na mudança comparada, em
+  comparacao.org, que saiu (ADR 0029).
+- Conferido: 2026-12-07.
