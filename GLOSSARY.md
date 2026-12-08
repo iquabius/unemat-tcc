@@ -629,8 +629,8 @@ viscosidade, "resistência à mudança" (`docs/paradigma-modelo-e-notacao.md`,
 seção "Mudança, alteração e modificação"; `docs/duas-comparacoes.md`,
 cuidados "Mudança" e "A refatoração como mudança").
 Os casos têm nome: a mudança que edita a especificação direto; a mudança no OpenSpec (*change*), que se propõe e
-se arquiva, a comparada e a especificação de uma interface nova (ADR
-0030); a refatoração, em que o comportamento fica igual; e a mudança
+se arquiva, como a especificação de uma interface nova e, até
+06/12/2026, a comparada (ADR 0030); a refatoração, em que o comportamento fica igual; e a mudança
 comparada, a volta empurrada pela ida na Reserva de Passagem e o
 filtro dos jogos no Placar ao Vivo, que se fazia sobre o código por
 atribuição no React e no Solid e em cada coluna nova, para a
