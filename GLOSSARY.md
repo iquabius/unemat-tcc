@@ -678,7 +678,7 @@ _Avoid_: cenário (o exemplo de um requisito, que o teste confere)
 
 **Captura**:
 A imagem de uma cena numa implementação, que deve sair idêntica entre
-as implementações com as mesmas mudanças.
+as implementações da interface.
 _Avoid_: screenshot, print
 
 **DC**:
