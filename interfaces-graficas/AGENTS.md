@@ -1015,11 +1015,11 @@ quebrar.
   *template* aninhado num `${...}` leva a marca dele, porque a de fora
   não o alcança. O Prettier formata, mas não quebra
   pela largura, a chamada, a conta ou a condição de um `${...}` escrita
-  numa linha só, mesmo além de 80 colunas. A que vem em mais de uma linha
-  ele formata pelas regras dele, com 80 colunas de alvo, como o resto do
-  código. Algumas formas ele quebra mesmo numa linha só, como o bloco de
-  uma função de seta que tem instruções e a cadeia de três chamadas de
-  método ou mais com uma função escrita num dos argumentos. Se a
+  numa linha só, mesmo além de 80 colunas, salvo algumas formas, que ele
+  quebra mesmo numa linha só, como o bloco de uma função de seta que tem
+  instruções e a cadeia de três chamadas de método ou mais com uma função
+  escrita num dos argumentos. A que vem em mais de uma linha ele formata
+  pelas regras dele, com 80 colunas de alvo, como o resto do código. Se a
   expressão de uma linha passar de 80 colunas, quebre-a uma vez dentro do
   `${...}` e confira a saída.
 - Ficam de fora `autorais/`, os documentos em Markdown, as capturas, as
