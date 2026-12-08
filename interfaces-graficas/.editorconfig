@@ -1,5 +1,6 @@
 # Formatação de interfaces-graficas/ (tcc-6wha). O Prettier lê a largura daqui:
-# 80 colunas, para o código caber no PDF. O resto fica no padrão dele.
+# 80 colunas, para o código caber no PDF. As opções que fogem do padrão
+# estão no .prettierrc.json.
 root = true
 
 [*]

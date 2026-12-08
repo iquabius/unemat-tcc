@@ -1001,12 +1001,13 @@ Todo o código de `interfaces-graficas/`, menos o que a lista de exclusões
 abaixo deixa de fora, passa pelo Prettier 3.9.10, fixado em
 `interfaces-graficas/package.json`, com 80 colunas
 (`interfaces-graficas/.editorconfig`) e o resto no padrão dele (tcc-6wha,
-12/10/2026). Duas razões: a contagem de linhas da prolixidade (ADR
-0017) e a saída do `git diff` dos passos da refatoração, em
-`comparacoes/`, não podem depender de como o código foi quebrado à mão,
-e 80 colunas cabem na largura do texto do PDF numa listagem inteira, no
-tamanho do código que `texto/latex/src_code.sty` fixa; no par lado a
-lado, a linha longa pode quebrar.
+12/10/2026), menos as duas opções de `interfaces-graficas/.prettierrc.json`.
+Duas razões: a contagem de linhas da prolixidade (ADR 0017) e a saída
+do `git diff` dos passos da refatoração, em `comparacoes/`, não podem
+depender de como o código foi quebrado à mão, e 80 colunas cabem na
+largura do texto do PDF numa listagem inteira, no tamanho do código que
+`texto/latex/src_code.sty` fixa; no par lado a lado, a linha longa pode
+quebrar.
 
 - O Prettier formata TS, TSX, JS, HTML, CSS, JSON e YAML. O HTML do Web
   Component, num *template literal*, leva o comentário `/* HTML */` antes
@@ -1025,6 +1026,29 @@ lado, a linha longa pode quebrar.
   (`interfaces-graficas/.prettierignore`), e os arquivos para os quais o
   Prettier não tem *parser*, como os `README.org` e os `.diff` e o
   `arestas.txt` de `comparacoes/`, que o `prettier --check .` pula.
+
+As duas opções de `interfaces-graficas/.prettierrc.json` encurtam o
+código das interfaces, e com ele as listagens que o mostram, sem mudar
+a lógica (decisão do autor de 07/12/2026). Medidas em 07/12/2026 nos 26
+`src/main.ts(x)` do núcleo e nos 3 `dominio.ts` de então, elas tiraram
+79 das 3.917 linhas:
+
+- `"objectWrap": "collapse"` põe o objeto literal numa linha só quando
+  ele cabe, mesmo que haja uma quebra depois do `{`;
+- `"bracketSameLine": true` põe o `>` da tag JSX ou HTML de várias
+  linhas no fim da última linha de atributos; no JSX, o `/>` da tag
+  que se fecha sozinha fica na linha dele, e no HTML do Lit e do Web
+  Component ele sobe também.
+
+As duas opções têm exceções no Prettier, que esta seção não lista: o
+objeto pode ficar aberto, e o `>` fora da última linha de atributos,
+mesmo quando caberiam na linha. A forma exata de um caso se confere na
+saída do Prettier.
+
+A chave de fechamento na linha da última instrução ficou de fora. O
+Prettier não tem essa opção e não aceita mais pedidos de opção, e o
+dprint e o Biome também não a têm. Um filtro depois do Prettier faria a
+listagem deixar de ser o código do repositório.
 
 De `interfaces-graficas/`, `npm run formatar` formata tudo, e `npm run
 conferir-formatacao` falha se algum arquivo estiver fora do padrão. Rode o
