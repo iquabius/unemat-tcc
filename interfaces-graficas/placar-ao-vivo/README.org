@@ -10,7 +10,7 @@ ao pausar, para o usuário ler a tabela parada, e ao sair dela, para o
 usuário não gastar rede e bateria com um painel que não vê.
 
 O servidor é simulado em =dominio.ts= e fala SSE (/Server-Sent Events/)
-nas duas rodadas, inclusive nos passos da refatoração (ADR 0029): cada
+em todas as colunas, inclusive nas novas (ADR 0029): cada
 implementação abre um =EventSource= com a API do navegador. O domínio
 simula o SSE no endereço =URL_DOS_PLACARES=, com uma conexão que envia os lotes em eventos =message= e para no
 =close()=; =lerLote(mensagem)= lê o lote. O placar

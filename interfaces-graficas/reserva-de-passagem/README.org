@@ -20,7 +20,7 @@ num fluxo do RxJS, que as colunas com ele registram por
 contagem. A situação fica numa região de status que existe desde a
 abertura, e, ao sair da tela, a página que hospeda a interface
 (=interfaces-graficas/pagina.ts=) a tira da página e, ao voltar, a põe de
-volta do zero, as duas regras comuns da primeira rodada (ADR 0029).
+volta do zero, as duas regras comuns a todas as colunas (ADR 0029).
 
 As regras, as mensagens e os cenários que o teste de conformidade confere
 estão em =interfaces-graficas/openspec/specs/reserva-de-passagem/spec.md=,
