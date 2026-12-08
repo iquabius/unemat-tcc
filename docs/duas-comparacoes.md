@@ -479,10 +479,10 @@ Cuidados:
   visualização, sem interface gráfica. Eles atribuem a Pu e Kay a ligação entre a
   viscosidade e a distância de edição (PDF p. 3), e Pu e Kay não se leram.
 - **"Mudança".** O termo geral (decisão do autor em 06/11/2026): um objetivo que
-  começa falso e termina verdadeiro, no código ou na especificação; o commit é o
-  que cada tecnologia escreve para cumpri-lo. Os casos têm nome: a mudança dentro
-  de uma rodada; a mudança no OpenSpec, a da interface nova; a refatoração, em que
-  o comportamento fica igual; e a mudança comparada, que saiu em 06/12/2026
+  começa falso e termina verdadeiro, no código ou na especificação; o código novo
+  é o que se escreve em cada tecnologia para cumpri-lo. Os casos têm nome: a
+  mudança que edita a especificação direto; a mudança no OpenSpec, a da interface
+  nova; a refatoração, em que o comportamento fica igual; e a mudança comparada, que saiu em 06/12/2026
   (ADRs 0029 e 0050). A mudança entre rodadas, as 12 da rodada do código que
   cresce, saiu com ela em 02/12/2026. A mudança comparada e as 10 refatorações
   não tinham a mesma unidade: a mudança era um objetivo, feito em cada coluna,
