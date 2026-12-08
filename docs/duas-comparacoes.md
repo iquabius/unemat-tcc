@@ -333,7 +333,7 @@ contagem é da forma escrita, e não só da notação.
 
 Esta saída **não existe no repositório**: as colunas novas ficam só na Reserva
 de Passagem e no Placar ao Vivo, e o Contador não entra nelas (ADR 0029). O exemplo parte de
-`interfaces-graficas/contador/nucleo/react/src/main.tsx:1-16` e se escreveu à
+`interfaces-graficas/contador/nucleo/react/src/main.tsx:1-13` e se escreveu à
 parte, para mostrar a forma do passo do React ao React com `useReducer`; passou
 no `tsc` estrito numa cópia temporária em 06/11/2026, sem rodar na tela nem no
 teste.
@@ -359,9 +359,8 @@ teste.
  ⋮
        <button
          aria-label="Incrementar"
--        onClick={() => setContador(contador + 1)}
-+        onClick={() => dispatch({ tipo: "incrementar" })}
-       >
+-        onClick={() => setContador(contador + 1)}>
++        onClick={() => dispatch({ tipo: "incrementar" })}>
 ```
 
 São 12 inserções e 3 remoções. O passo preserva o comportamento, como todo

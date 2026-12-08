@@ -186,7 +186,7 @@ Nenhuma fonte nova.
 3. A aresta =solid..solid-reducer= em =../../comparacoes/arestas.txt=,
    e a saída do =git diff= gravada por =npm run comparacoes=.
 
-O =src/main.tsx= passou de 109 a 164 linhas.
+O =src/main.tsx= passou de 108 a 163 linhas.
 
 * O que o teste pegou
 

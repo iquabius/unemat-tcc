@@ -160,7 +160,7 @@ Repetições da mesma edição: nenhuma.
 3. =comparacoes/arestas.txt= com a aresta =react-reducer..react-rxjs=,
    e a saída do =git diff= gravada por =npm run comparacoes=.
 
-O =src/main.tsx= passou de 157 a 191 linhas.
+O =src/main.tsx= passou de 153 a 187 linhas.
 
 * O que o teste pegou
 

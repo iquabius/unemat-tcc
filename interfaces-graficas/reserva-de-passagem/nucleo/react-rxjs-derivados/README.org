@@ -86,14 +86,14 @@ Repetições da mesma edição: nenhuma.
   calculava, na mesma ordem e com as mesmas funções:
   - =const idaEVolta = estado.tipo === TIPOS_DE_VIAGEM.idaEVolta;=, a
     volta habilitada, que o JSX lê em =disabled={!idaEVolta}=
-    (=src/main.tsx:178=);
+    (=src/main.tsx:174=);
   - =const erroIda = erroDaData(estado.ida);=, a data inválida da ida;
   - =const erroNaVolta = erroDaVolta(idaEVolta, estado.ida, estado.volta);=,
     que lê o derivado anterior: a data inválida da volta e a volta
     antes da ida só contam em ida e volta;
   - =temErro: [erroIda, erroNaVolta].some(Boolean),=, o Reservar, que
     lê os dois erros, e por eles as duas datas e o tipo, no
-    =disabled={temErro}= (=src/main.tsx:187=).
+    =disabled={temErro}= (=src/main.tsx:183=).
 
   O Login escreve =derivar= como um objeto literal só, porque os três
   derivados dele não dependem um do outro. Aqui o erro da volta lê a
@@ -158,7 +158,7 @@ Repetições da mesma edição: nenhuma.
    =react-rxjs..react-rxjs-derivados=, e a saída do =git diff= gravada
    por =npm run comparacoes=.
 
-O =src/main.tsx= passou de 191 a 202 linhas.
+O =src/main.tsx= passou de 187 a 198 linhas.
 
 * O que o teste pegou
 

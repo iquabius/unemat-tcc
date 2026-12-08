@@ -157,7 +157,7 @@ Repetições da mesma edição: nenhuma.
 3. =comparacoes/arestas.txt=, novo, com a aresta =react..react-reducer=,
    e a saída do =git diff= gravada por =npm run comparacoes=.
 
-O =src/main.tsx= passou de 108 a 157 linhas.
+O =src/main.tsx= passou de 107 a 153 linhas.
 
 * O que o teste pegou
 

@@ -185,7 +185,7 @@ Nenhuma fonte nova.
    =../../comparacoes/arestas.txt=, e a saída do =git diff= gravada por
    =npm run comparacoes=.
 
-O =src/main.tsx= passou de 164 a 193 linhas.
+O =src/main.tsx= passou de 163 a 192 linhas.
 
 * O que o teste pegou
 
