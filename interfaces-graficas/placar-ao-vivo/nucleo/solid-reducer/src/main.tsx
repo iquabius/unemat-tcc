@@ -32,12 +32,7 @@ type Acao =
   | { tipo: "tique"; agora: number };
 
 function iniciar(): Estado {
-  return {
-    pausado: false,
-    lotes: {},
-    chegada: undefined,
-    agora: Date.now(),
-  };
+  return { pausado: false, lotes: {}, chegada: undefined, agora: Date.now() };
 }
 
 function reducer(estado: Estado, acao: Acao): Estado {
@@ -133,8 +128,7 @@ function PainelDePlacares() {
       <button
         type="button"
         class="pausa"
-        onClick={() => despachar({ tipo: "pausa" })}
-      >
+        onClick={() => despachar({ tipo: "pausa" })}>
         {estado.pausado ? ROTULOS.retomar : ROTULOS.pausar}
       </button>
     </section>

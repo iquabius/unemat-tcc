@@ -14,7 +14,7 @@ index 4a95c6d..13547bc 100644
      "dev": "vite",
      "build": "tsc -p . && vite build",
 diff --git a/solid/src/main.tsx b/solid-reducer/src/main.tsx
-index ff17ff8..69bae9f 100644
+index 29546bc..2f4e8bc 100644
 --- a/solid/src/main.tsx
 +++ b/solid-reducer/src/main.tsx
 @@ -1,4 +1,4 @@
@@ -23,7 +23,7 @@ index ff17ff8..69bae9f 100644
  import { render } from "@solidjs/web";
  import {
    JOGOS,
-@@ -16,41 +16,93 @@ import {
+@@ -16,41 +16,88 @@ import {
  import { hospedar } from "../../../../pagina";
  import "../../../estilo.css";
  
@@ -48,12 +48,7 @@ index ff17ff8..69bae9f 100644
 +  | { tipo: "tique"; agora: number };
 +
 +function iniciar(): Estado {
-+  return {
-+    pausado: false,
-+    lotes: {},
-+    chegada: undefined,
-+    agora: Date.now(),
-+  };
++  return { pausado: false, lotes: {}, chegada: undefined, agora: Date.now() };
 +}
 +
 +function reducer(estado: Estado, acao: Acao): Estado {
@@ -136,7 +131,7 @@ index ff17ff8..69bae9f 100644
        <table>
          <thead>
            <tr>
-@@ -63,14 +115,14 @@ function PainelDePlacares() {
+@@ -63,14 +110,14 @@ function PainelDePlacares() {
          <tbody>
            <For each={JOGOS}>
              {(jogo) => {
@@ -153,14 +148,13 @@ index ff17ff8..69bae9f 100644
                    </td>
                  </tr>
                );
-@@ -81,9 +133,9 @@ function PainelDePlacares() {
+@@ -81,8 +128,8 @@ function PainelDePlacares() {
        <button
          type="button"
          class="pausa"
--        onClick={() => setPausado(!pausado())}
-+        onClick={() => despachar({ tipo: "pausa" })}
-       >
+-        onClick={() => setPausado(!pausado())}>
 -        {pausado() ? ROTULOS.retomar : ROTULOS.pausar}
++        onClick={() => despachar({ tipo: "pausa" })}>
 +        {estado.pausado ? ROTULOS.retomar : ROTULOS.pausar}
        </button>
      </section>

@@ -14,7 +14,7 @@ index 8defa5b..5f753d9 100644
      "dev": "vite",
      "build": "tsc -p . && vite build",
 diff --git a/react-rxjs/src/main.tsx b/react-rxjs-derivados/src/main.tsx
-index 8863e3c..638a03d 100644
+index a820c32..2d8d3b1 100644
 --- a/react-rxjs/src/main.tsx
 +++ b/react-rxjs-derivados/src/main.tsx
 @@ -6,7 +6,7 @@ import {

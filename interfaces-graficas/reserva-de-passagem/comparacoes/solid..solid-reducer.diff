@@ -14,7 +14,7 @@ index 0b17928..84d0610 100644
      "dev": "vite",
      "build": "tsc -p . && vite build",
 diff --git a/solid/src/main.tsx b/solid-reducer/src/main.tsx
-index 584e243..8b86dae 100644
+index 01278e7..c8ce35f 100644
 --- a/solid/src/main.tsx
 +++ b/solid-reducer/src/main.tsx
 @@ -1,4 +1,4 @@
@@ -132,18 +132,18 @@ index 584e243..8b86dae 100644
            <select
              name="tipo"
 -            value={tipo()}
--            onChange={(e) => setTipo(e.currentTarget.value as TipoDeViagem)}
+-            onChange={(e) => setTipo(e.currentTarget.value as TipoDeViagem)}>
 +            value={estado.tipo}
 +            onChange={(e) =>
 +              despachar({
 +                tipo: "tipo",
 +                valor: e.currentTarget.value as TipoDeViagem,
 +              })
-+            }
-           >
++            }>
              <option value={TIPOS_DE_VIAGEM.ida}>Só ida</option>
              <option value={TIPOS_DE_VIAGEM.idaEVolta}>Ida e volta</option>
-@@ -73,9 +124,11 @@ function ReservaDePassagem() {
+           </select>
+@@ -72,9 +123,11 @@ function ReservaDePassagem() {
            <input
              name="ida"
              placeholder="DD/MM/AAAA"
@@ -157,7 +157,7 @@ index 584e243..8b86dae 100644
            />
          </label>
          <Show when={erroIda()}>{(erro) => <p class="erro">{erro()}</p>}</Show>
-@@ -85,10 +138,12 @@ function ReservaDePassagem() {
+@@ -84,10 +137,12 @@ function ReservaDePassagem() {
            <input
              name="volta"
              placeholder="DD/MM/AAAA"
@@ -172,7 +172,7 @@ index 584e243..8b86dae 100644
            />
          </label>
          <Show when={erroNaVolta()}>
-@@ -100,7 +155,7 @@ function ReservaDePassagem() {
+@@ -99,7 +154,7 @@ function ReservaDePassagem() {
          </button>
        </form>
        <p class="situacao" role="status">

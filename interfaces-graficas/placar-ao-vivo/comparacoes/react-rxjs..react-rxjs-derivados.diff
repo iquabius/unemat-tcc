@@ -14,7 +14,7 @@ index bd7a308..db5d576 100644
      "dev": "vite",
      "build": "tsc -p . && vite build",
 diff --git a/react-rxjs/src/main.tsx b/react-rxjs-derivados/src/main.tsx
-index c42be19..e39b7c2 100644
+index 1b59f5d..7d7e04d 100644
 --- a/react-rxjs/src/main.tsx
 +++ b/react-rxjs-derivados/src/main.tsx
 @@ -1,6 +1,6 @@
@@ -25,7 +25,7 @@ index c42be19..e39b7c2 100644
  import {
    JOGOS,
    MENSAGENS,
-@@ -57,35 +57,61 @@ function reducer(estado: Estado, acao: Acao): Estado {
+@@ -52,35 +52,61 @@ function reducer(estado: Estado, acao: Acao): Estado {
    }
  }
  
@@ -94,7 +94,7 @@ index c42be19..e39b7c2 100644
  
    // A limpeza fecha a conexão ao pausar e ao sair da tela.
    useEffect(() => {
-@@ -104,18 +130,12 @@ function PainelDePlacares() {
+@@ -99,18 +125,12 @@ function PainelDePlacares() {
      [],
    );
  
@@ -114,7 +114,7 @@ index c42be19..e39b7c2 100644
        <table>
          <thead>
            <tr>
-@@ -126,17 +146,14 @@ function PainelDePlacares() {
+@@ -121,24 +141,21 @@ function PainelDePlacares() {
            </tr>
          </thead>
          <tbody>
@@ -140,10 +140,9 @@ index c42be19..e39b7c2 100644
          </tbody>
        </table>
        <button
-@@ -144,7 +161,7 @@ function PainelDePlacares() {
+         type="button"
          className="pausa"
-         onClick={() => despachar({ tipo: "pausa" })}
-       >
+         onClick={() => despachar({ tipo: "pausa" })}>
 -        {pausado ? ROTULOS.retomar : ROTULOS.pausar}
 +        {rotuloDaPausa}
        </button>

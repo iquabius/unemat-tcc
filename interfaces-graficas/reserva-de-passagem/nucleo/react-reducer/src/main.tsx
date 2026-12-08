@@ -101,12 +101,8 @@ function ReservaDePassagem() {
             name="tipo"
             value={tipo}
             onChange={(e) =>
-              despachar({
-                tipo: "tipo",
-                valor: e.target.value as TipoDeViagem,
-              })
-            }
-          >
+              despachar({ tipo: "tipo", valor: e.target.value as TipoDeViagem })
+            }>
             <option value={TIPOS_DE_VIAGEM.ida}>Só ida</option>
             <option value={TIPOS_DE_VIAGEM.idaEVolta}>Ida e volta</option>
           </select>

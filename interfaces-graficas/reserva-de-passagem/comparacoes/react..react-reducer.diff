@@ -14,7 +14,7 @@ index 78ae000..2186aa5 100644
      "dev": "vite",
      "build": "tsc -p . && vite build",
 diff --git a/react/src/main.tsx b/react-reducer/src/main.tsx
-index 93dcb0a..3a34667 100644
+index 494d9e1..99c57bd 100644
 --- a/react/src/main.tsx
 +++ b/react-reducer/src/main.tsx
 @@ -1,4 +1,4 @@
@@ -102,21 +102,18 @@ index 93dcb0a..3a34667 100644
          },
        )
        .finally(() => (controlador.current = null));
-@@ -58,7 +100,12 @@ function ReservaDePassagem() {
+@@ -58,7 +100,9 @@ function ReservaDePassagem() {
            <select
              name="tipo"
              value={tipo}
--            onChange={(e) => setTipo(e.target.value as TipoDeViagem)}
+-            onChange={(e) => setTipo(e.target.value as TipoDeViagem)}>
 +            onChange={(e) =>
-+              despachar({
-+                tipo: "tipo",
-+                valor: e.target.value as TipoDeViagem,
-+              })
-+            }
-           >
++              despachar({ tipo: "tipo", valor: e.target.value as TipoDeViagem })
++            }>
              <option value={TIPOS_DE_VIAGEM.ida}>Só ida</option>
              <option value={TIPOS_DE_VIAGEM.idaEVolta}>Ida e volta</option>
-@@ -72,7 +119,7 @@ function ReservaDePassagem() {
+           </select>
+@@ -71,7 +115,7 @@ function ReservaDePassagem() {
              placeholder="DD/MM/AAAA"
              value={ida}
              aria-invalid={Boolean(erroIda)}
@@ -125,7 +122,7 @@ index 93dcb0a..3a34667 100644
            />
          </label>
          {erroIda && <p className="erro">{erroIda}</p>}
-@@ -85,7 +132,9 @@ function ReservaDePassagem() {
+@@ -84,7 +128,9 @@ function ReservaDePassagem() {
              value={volta}
              disabled={!idaEVolta}
              aria-invalid={Boolean(erroNaVolta)}

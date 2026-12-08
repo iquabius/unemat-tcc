@@ -24,7 +24,7 @@ index e8782c7..bd7a308 100644
    "devDependencies": {
      "@types/react": "^19.3.0",
 diff --git a/react-reducer/src/main.tsx b/react-rxjs/src/main.tsx
-index 03ed6e3..c42be19 100644
+index 638a1e9..1b59f5d 100644
 --- a/react-reducer/src/main.tsx
 +++ b/react-rxjs/src/main.tsx
 @@ -1,5 +1,6 @@
@@ -43,7 +43,7 @@ index 03ed6e3..c42be19 100644
    type Lote,
  } from "../../../dominio";
  import { hospedar } from "../../../../pagina";
-@@ -55,8 +57,34 @@ function reducer(estado: Estado, acao: Acao): Estado {
+@@ -50,8 +52,34 @@ function reducer(estado: Estado, acao: Acao): Estado {
    }
  }
  

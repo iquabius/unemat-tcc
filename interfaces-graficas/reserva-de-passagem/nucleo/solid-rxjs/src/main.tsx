@@ -141,8 +141,7 @@ function ReservaDePassagem() {
                 tipo: "tipo",
                 valor: e.currentTarget.value as TipoDeViagem,
               })
-            }
-          >
+            }>
             <option value={TIPOS_DE_VIAGEM.ida}>Só ida</option>
             <option value={TIPOS_DE_VIAGEM.idaEVolta}>Ida e volta</option>
           </select>

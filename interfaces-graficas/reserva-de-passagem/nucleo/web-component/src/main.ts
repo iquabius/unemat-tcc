@@ -59,10 +59,7 @@ class ReservaDePassagem extends HTMLElement {
     this.tipo = this.querySelector("select")!;
     this.botaoDeReservar = this.querySelector("button")!;
     this.situacao = this.querySelector(".situacao")!;
-    this.campos = {
-      ida: this.campo("ida"),
-      volta: this.campo("volta"),
-    };
+    this.campos = { ida: this.campo("ida"), volta: this.campo("volta") };
 
     this.campos.ida.value = hoje();
     this.campos.volta.value = hoje();

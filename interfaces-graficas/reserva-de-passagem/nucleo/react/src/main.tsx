@@ -58,8 +58,7 @@ function ReservaDePassagem() {
           <select
             name="tipo"
             value={tipo}
-            onChange={(e) => setTipo(e.target.value as TipoDeViagem)}
-          >
+            onChange={(e) => setTipo(e.target.value as TipoDeViagem)}>
             <option value={TIPOS_DE_VIAGEM.ida}>Só ida</option>
             <option value={TIPOS_DE_VIAGEM.idaEVolta}>Ida e volta</option>
           </select>

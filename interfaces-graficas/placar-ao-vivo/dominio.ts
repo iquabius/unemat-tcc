@@ -39,22 +39,10 @@ export const URL_DOS_PLACARES = "https://placares.simulado/lotes";
 export const TIQUE_MS = 1000;
 
 export const JOGOS: readonly Jogo[] = [
-  {
-    codigo: "FLA × PAL",
-    roteiro: { mandante: [2, 55], visitante: [9, 80] },
-  },
-  {
-    codigo: "COR × SAO",
-    roteiro: { mandante: [15], visitante: [32] },
-  },
-  {
-    codigo: "GRE × INT",
-    roteiro: { mandante: [30], visitante: [42] },
-  },
-  {
-    codigo: "CAM × CRU",
-    roteiro: { mandante: [20, 47], visitante: [66] },
-  },
+  { codigo: "FLA × PAL", roteiro: { mandante: [2, 55], visitante: [9, 80] } },
+  { codigo: "COR × SAO", roteiro: { mandante: [15], visitante: [32] } },
+  { codigo: "GRE × INT", roteiro: { mandante: [30], visitante: [42] } },
+  { codigo: "CAM × CRU", roteiro: { mandante: [20, 47], visitante: [66] } },
 ];
 
 export const MENSAGENS = {
@@ -63,10 +51,7 @@ export const MENSAGENS = {
 } as const;
 
 /** Os rótulos do botão de pausa, que mudam com a pausa. */
-export const ROTULOS = {
-  pausar: "Pausar",
-  retomar: "Retomar",
-} as const;
+export const ROTULOS = { pausar: "Pausar", retomar: "Retomar" } as const;
 
 // O relógio da partida anda 1 minuto por segundo, num ciclo de 100 s: do
 // minuto 0 ao 90, e 9 s de "Fim" antes de a partida recomeçar. O placar
@@ -204,11 +189,7 @@ export function registrarInscricao(): () => void {
 export function contarInscricoes(): number {
   return inscricoes;
 }
-Object.assign(globalThis, {
-  contarConexoes,
-  contarRelogios,
-  contarInscricoes,
-});
+Object.assign(globalThis, { contarConexoes, contarRelogios, contarInscricoes });
 
 /** "2 × 1", ou "—" antes do primeiro lote. */
 export function formatarPlacar(gols: Gols | undefined): string {

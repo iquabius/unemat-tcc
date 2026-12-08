@@ -81,8 +81,7 @@ function PainelDePlacares() {
       <button
         type="button"
         class="pausa"
-        onClick={() => setPausado(!pausado())}
-      >
+        onClick={() => setPausado(!pausado())}>
         {pausado() ? ROTULOS.retomar : ROTULOS.pausar}
       </button>
     </section>

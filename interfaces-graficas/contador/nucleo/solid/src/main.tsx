@@ -10,8 +10,7 @@ function Contador(props: { valorInicial: number }) {
       <output>{contador()}</output>
       <button
         aria-label="Incrementar"
-        onClick={() => setContador(contador() + 1)}
-      >
+        onClick={() => setContador(contador() + 1)}>
         +
       </button>
     </main>

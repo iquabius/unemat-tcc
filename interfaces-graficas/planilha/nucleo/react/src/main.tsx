@@ -147,8 +147,7 @@ function OrcamentoDoMes() {
                 <button
                   type="button"
                   aria-pressed={nome === selecionada}
-                  onClick={() => selecionar(nome)}
-                >
+                  onClick={() => selecionar(nome)}>
                   {nome}
                 </button>
               </th>

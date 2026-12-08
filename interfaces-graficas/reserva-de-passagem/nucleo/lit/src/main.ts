@@ -71,8 +71,7 @@ class ReservaDePassagem extends LitElement {
               name="tipo"
               @change=${(evento: Event) =>
                 (this.tipo = (evento.target as HTMLSelectElement)
-                  .value as TipoDeViagem)}
-            >
+                  .value as TipoDeViagem)}>
               <option value=${TIPOS_DE_VIAGEM.ida}>Só ida</option>
               <option value=${TIPOS_DE_VIAGEM.idaEVolta}>Ida e volta</option>
             </select>
@@ -86,8 +85,7 @@ class ReservaDePassagem extends LitElement {
               .value=${this.ida}
               aria-invalid=${erroIda ? "true" : "false"}
               @input=${(evento: Event) =>
-                (this.ida = (evento.target as HTMLInputElement).value)}
-            />
+                (this.ida = (evento.target as HTMLInputElement).value)} />
           </label>
           ${erroIda ? html`<p class="erro">${erroIda}</p>` : nothing}
 
@@ -100,8 +98,7 @@ class ReservaDePassagem extends LitElement {
               ?disabled=${!idaEVolta}
               aria-invalid=${erroNaVolta ? "true" : "false"}
               @input=${(evento: Event) =>
-                (this.volta = (evento.target as HTMLInputElement).value)}
-            />
+                (this.volta = (evento.target as HTMLInputElement).value)} />
           </label>
           ${erroNaVolta ? html`<p class="erro">${erroNaVolta}</p>` : nothing}
 

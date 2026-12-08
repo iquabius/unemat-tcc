@@ -1,9 +1,6 @@
 {
   "extends": "./tsconfig.base.json",
-  "compilerOptions": {
-    "allowImportingTsExtensions": true,
-    "types": ["node"]
-  },
+  "compilerOptions": { "allowImportingTsExtensions": true, "types": ["node"] },
   "include": [
     "*.mts",
     "conformidade",

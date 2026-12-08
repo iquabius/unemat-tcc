@@ -129,8 +129,7 @@ class OrcamentoDoMes extends LitElement {
             .value=${this.rascunho}
             @input=${(evento: Event) =>
               (this.rascunho = (evento.target as HTMLInputElement).value)}
-            @keydown=${this.tratarTecla}
-          />
+            @keydown=${this.tratarTecla} />
         </div>
         <table>
           <thead>
@@ -148,8 +147,7 @@ class OrcamentoDoMes extends LitElement {
                     <button
                       type="button"
                       aria-pressed=${String(nome === this.selecionada)}
-                      @click=${() => this.selecionar(nome)}
-                    >
+                      @click=${() => this.selecionar(nome)}>
                       ${nome}
                     </button>
                   </th>

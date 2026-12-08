@@ -22,7 +22,7 @@ index 13547bc..469c292 100644
    },
    "devDependencies": {
 diff --git a/solid-reducer/src/main.tsx b/solid-rxjs/src/main.tsx
-index 69bae9f..e00b6bb 100644
+index 2f4e8bc..896a306 100644
 --- a/solid-reducer/src/main.tsx
 +++ b/solid-rxjs/src/main.tsx
 @@ -1,5 +1,6 @@
@@ -41,7 +41,7 @@ index 69bae9f..e00b6bb 100644
    type Lote,
  } from "../../../dominio";
  import { hospedar } from "../../../../pagina";
-@@ -55,13 +57,38 @@ function reducer(estado: Estado, acao: Acao): Estado {
+@@ -50,13 +52,38 @@ function reducer(estado: Estado, acao: Acao): Estado {
    }
  }
  

@@ -24,7 +24,7 @@ index 2186aa5..8defa5b 100644
    "devDependencies": {
      "@types/react": "^19.3.0",
 diff --git a/react-reducer/src/main.tsx b/react-rxjs/src/main.tsx
-index 3a34667..8863e3c 100644
+index 99c57bd..a820c32 100644
 --- a/react-reducer/src/main.tsx
 +++ b/react-rxjs/src/main.tsx
 @@ -1,5 +1,12 @@

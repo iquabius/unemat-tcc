@@ -14,7 +14,7 @@ index d377f65..e8782c7 100644
      "dev": "vite",
      "build": "tsc -p . && vite build",
 diff --git a/react/src/main.tsx b/react-reducer/src/main.tsx
-index e3414c9..03ed6e3 100644
+index 000a075..638a1e9 100644
 --- a/react/src/main.tsx
 +++ b/react-reducer/src/main.tsx
 @@ -1,4 +1,4 @@
@@ -23,7 +23,7 @@ index e3414c9..03ed6e3 100644
  import { createRoot } from "react-dom/client";
  import {
    JOGOS,
-@@ -16,29 +16,65 @@ import {
+@@ -16,29 +16,60 @@ import {
  import { hospedar } from "../../../../pagina";
  import "../../../estilo.css";
  
@@ -48,12 +48,7 @@ index e3414c9..03ed6e3 100644
 +  | { tipo: "tique"; agora: number };
 +
 +function iniciar(): Estado {
-+  return {
-+    pausado: false,
-+    lotes: {},
-+    chegada: undefined,
-+    agora: Date.now(),
-+  };
++  return { pausado: false, lotes: {}, chegada: undefined, agora: Date.now() };
 +}
 +
 +function reducer(estado: Estado, acao: Acao): Estado {
@@ -98,12 +93,12 @@ index e3414c9..03ed6e3 100644
  
    const situacao = pausado
      ? MENSAGENS.pausado
-@@ -78,7 +114,7 @@ function PainelDePlacares() {
+@@ -78,7 +109,7 @@ function PainelDePlacares() {
        <button
          type="button"
          className="pausa"
--        onClick={() => setPausado(!pausado)}
-+        onClick={() => despachar({ tipo: "pausa" })}
-       >
+-        onClick={() => setPausado(!pausado)}>
++        onClick={() => despachar({ tipo: "pausa" })}>
          {pausado ? ROTULOS.retomar : ROTULOS.pausar}
        </button>
+     </section>
