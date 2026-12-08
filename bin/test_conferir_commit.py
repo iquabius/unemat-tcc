@@ -1372,6 +1372,19 @@ class Skill(Base):
                   if e not in r]
         self.assertEqual(faltam, [])
 
+    def test_lembrete_diz_quando_a_reformatacao_vai_sozinha(self):
+        self.transcript([skill("revisao-rigorosa")])
+        r = " ".join(self.conferir(f"git commit -F - <<'EOF'\n{BOA}EOF\n").split())
+        faltam = [e for e in ("quando esconderia a mudança",
+                              "muda tantos arquivos que a saída do git diff "
+                              "não deixa ver a outra mudança",
+                              "a que muda poucos pode ir no commit da "
+                              "mudança que a pede",
+                              "só o commit que só reformata entra no "
+                              ".git-blame-ignore-revs")
+                  if e not in r]
+        self.assertEqual(faltam, [])
+
     def test_comando_de_barra_conta(self):
         self.transcript([{"type": "user", "message": {
             "content": "<command-name>/mensagem-de-commit</command-name>"}}])
