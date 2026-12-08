@@ -458,7 +458,7 @@ Cuidados:
 
 - **Roast e Siddiqi (1996).** Workshop BCS-FACS, DOI 10.14236/ewic/FAC1996.12;
   cópia em
-  `acervo/candidatas/2026-11-05-lacuna/roast1996-formally-assessing-modifiability.pdf`,
+  `acervo/roast1996-formally-assessing-modifiability.pdf`,
   em que a página impressa é a do PDF menos 1. A cópia não diz se houve revisão
   por pares: não conferido. Uma tarefa por linguagem, sem participantes, sem
   interface gráfica, e só a viscosidade entre as DCs. Na p. 7, o começo da frase
