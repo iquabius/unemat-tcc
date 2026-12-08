@@ -422,7 +422,8 @@ quebraria, vale o contrato, e o `README.org` diz a forma recusada.
 
 Cada pasta de implementação ou de versão
 (`reserva-de-passagem/nucleo/react/`, `nucleo/react-reducer/`) tem um `README.org` ao lado do código,
-no git, que entra no commit da pasta. O nome segue a convenção dos
+no git, que entra no commit da pasta; ainda não o têm o Lit, o React e
+o Web Component do Contador e da Planilha. O nome segue a convenção dos
 arquivos de nome padronizado (`README.org`, `AGENTS.md`), e as
 minúsculas ficam para os nomes que o projeto inventa. A nota da tarefa
 do `bd` só aponta para ele. É outro arquivo que o `README.org` da
