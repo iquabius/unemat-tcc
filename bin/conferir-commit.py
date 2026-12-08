@@ -1178,8 +1178,10 @@ com {LEITURA_NO_CODEX}) e reveja o commit
 pelos critérios do eixo História da revisao-rigorosa antes de commitar:
 - uma mudança lógica por commit; mover, renomear ou reformatar vai num
   commit próprio, antes da mudança de lógica, quando esconderia a
-  mudança: a reformatação por ferramenta que muda poucos arquivos pode
-  ir no commit da mudança que a pede;
+  mudança; a reformatação feita por ferramenta vai sozinha quando muda
+  tantos arquivos que a saída do git diff não deixa ver a outra
+  mudança, e a que muda poucos pode ir no commit da mudança que a pede;
+  só o commit que só reformata entra no .git-blame-ignore-revs;
 - nada que um commit seguinte corrija: o que corrige um commit do ramo
   entra nele, com --amend no último e --fixup=<sha> nos outros, que o
   ramo condensa antes do merge; commit novo só quando o conserto não
