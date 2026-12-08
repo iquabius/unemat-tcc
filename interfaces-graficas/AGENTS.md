@@ -1003,7 +1003,9 @@ abaixo deixa de fora, passa pelo Prettier 3.9.10, fixado em
 12/10/2026). Duas razões: a contagem de linhas da prolixidade (ADR
 0017) e a saída do `git diff` dos passos da refatoração, em
 `comparacoes/`, não podem depender de como o código foi quebrado à mão,
-e 80 colunas cabem numa coluna do PDF em 8 pt.
+e 80 colunas cabem na largura do texto do PDF numa listagem inteira, no
+tamanho do código que `texto/latex/src_code.sty` fixa; no par lado a
+lado, a linha longa pode quebrar.
 
 - O Prettier formata TS, TSX, HTML, CSS e JSON. O HTML do Web Component,
   num *template literal*, leva o comentário `/* HTML */` antes da crase, a
