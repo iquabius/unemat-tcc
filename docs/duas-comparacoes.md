@@ -4,24 +4,29 @@ Fontes. Diz o que separa a comparação de duas notações com o mesmo
 comportamento da comparação de uma mesma mudança feita em cada notação, com
 código, saídas do `git diff` e amostras de registro pelas DCs, e como cada
 comparação se mostra no texto. Os trechos de outras fontes sobre a
-viscosidade e as rodadas estão em `docs/metodo-da-avaliacao.md`, seção
-"Rodadas e crescimento do código".
+viscosidade e o crescimento do código estão em `docs/metodo-da-avaliacao.md`,
+seção "Rodadas e crescimento do código".
 
-**Conclusão.** Em 02/12/2026, o delineamento compara as implementações de
-duas formas, que respondem a perguntas diferentes, e o que as separa é o que
-fica fixo:
+**Conclusão.** Há duas formas de comparar implementações, que respondem a
+perguntas diferentes, e o que as separa é o que fica fixo; desde 06/12/2026,
+a avaliação se faz numa leitura só, sem rodadas, e só a primeira fica na
+análise (ADR 0029):
 
 - a **comparação com o mesmo comportamento** fixa a especificação e põe duas
   notações lado a lado: diz quanto o texto de uma difere do da outra. É a das
-  listagens da primeira rodada (ADR 0017), a dos passos da segunda, cada um
-  lido sozinho, e a das duas leituras que atravessam a propagação (ADR 0029);
+  duas leituras que atravessam a propagação, que, com o React contra o
+  Solid na atribuição, fecham o quadrado do React e do Solid nas três
+  orquestrações (ADR 0029); as outras
+  implementações, as colunas novas inclusive, se leem cada uma inteira, por
+  interface (ADR 0017), e o passo que constrói uma coluna nova da de origem
+  preserva o comportamento, mas não é o que se lê;
 - a **comparação com a mesma mudança** fixa um objetivo e o cumpre em cada
   notação: é o teste de viscosidade de Green e Petre (1996, p. 162), com o
   `git diff` no lugar do tempo de edição. Foi a da mudança comparada, a volta
   empurrada pela ida na Reserva de Passagem e o filtro dos jogos no Placar ao
   Vivo, que saiu da análise em 06/12/2026 (ADRs 0029 e 0050); os
-  dois lances que se repetem nas escadas da segunda rodada, comparados entre
-  si, têm a mesma forma (seção "Um passo da segunda rodada: ilustração").
+  dois lances que se repetem nas escadas das colunas novas, comparados entre
+  si, têm a mesma forma (seção "Um passo de uma coluna nova: ilustração").
 
 Só a segunda apoiava a viscosidade, e mesmo ela contava a de repetição e deixava de
 fora a de efeito dominó, que depende da ordem das ações, que o `git diff` apaga
@@ -102,9 +107,8 @@ A forma segue o que cada comparação fixa (decisão do autor em
   código, na mesma notação, e as saídas das notações se comparam entre si;
 - a **comparação com o mesmo comportamento** põe as duas listagens lado a
   lado, sem `+`, `−` nem cores: o que se lê é cada notação, e não a edição
-  que leva de uma à outra, e os sinais poriam a leitura na edição. Vale
-  também para o passo da segunda rodada, embora o destino saia da
-  refatoração da origem. Os blocos ficam um em frente ao outro, pelas
+  que leva de uma à outra, e os sinais poriam a leitura na edição. Os
+  blocos ficam um em frente ao outro, pelas
   responsabilidades do contrato (ADR 0048), como o estado, o derivado,
   quem recebe o evento e altera o estado, e o caminho do estado à tela.
 
@@ -117,9 +121,9 @@ duas leituras que atravessam a propagação põem as listagens lado a lado
 (ADR 0029); o grafo do Placar ao Vivo, com o filtro dos jogos, saiu da
 nota.
 
-O exemplo do Contador, na seção seguinte, e a ilustração do passo da
-segunda rodada, adiante, usam a saída do `git diff` para contar as
-linhas; no texto, os dois pares vão lado a lado. A largura, a fonte, a
+O exemplo do Contador, na seção seguinte, e a ilustração do passo de uma
+coluna nova, adiante, usam a saída do `git diff` para contar as
+linhas; se fossem ao texto, os dois pares iriam lado a lado. A largura, a fonte, a
 quebra das linhas e a numeração das listagens lado a lado ficam na tarefa
 "Experimentar a forma das listagens lado a lado no PDF" (tcc-k0jn).
 
@@ -324,10 +328,10 @@ A amostra também pesa: dentro do Prolog, outro desenho do programa muda a conta
 de 13 para 9, e os autores dizem que esse representa melhor a linguagem (p. 7). A
 contagem é da forma escrita, e não só da notação.
 
-## Um passo da segunda rodada: ilustração
+## Um passo de uma coluna nova: ilustração
 
-Esta saída **não existe no repositório**. A segunda rodada ainda não tem código,
-e o Contador não entra nela (ADR 0029). O exemplo parte de
+Esta saída **não existe no repositório**: as colunas novas ficam só na Reserva
+de Passagem e no Placar ao Vivo, e o Contador não entra nelas (ADR 0029). O exemplo parte de
 `interfaces-graficas/contador/nucleo/react/src/main.tsx:1-16` e se escreveu à
 parte, para mostrar a forma do passo do React ao React com `useReducer`; passou
 no `tsc` estrito numa cópia temporária em 06/11/2026, sem rodar na tela nem no
@@ -359,9 +363,9 @@ teste.
        >
 ```
 
-São 12 inserções e 3 remoções. O passo preserva o comportamento, como todo passo
-da segunda rodada (ADR 0029), e os dois lados estão em notações diferentes: é
-uma comparação com o mesmo comportamento, com a mesma objeção feita ao Contador
+São 12 inserções e 3 remoções. O passo preserva o comportamento, como todo
+passo que constrói uma coluna nova (ADR 0029), e os dois lados estão em
+notações diferentes: é uma comparação com o mesmo comportamento, com a mesma objeção feita ao Contador
 sobre o objetivo escrito na notação de destino.
 
 O redesenho de 06/11/2026 traz a exceção. Dois lances se repetem nas duas
@@ -526,3 +530,8 @@ repetição no código pronto: a mudança comparada saiu da análise, com o
 filtro dos jogos e a volta empurrada, e com ela o procedimento da
 viscosidade e o grafo do Placar ao Vivo; o efeito dominó e a viscosidade
 da amostra 3 passaram à regra do ADR 0050.
+
+Em 07/12/2026, as rodadas saíram da conclusão e da ilustração, que passou
+a mostrar o passo de uma coluna nova; ficam nos parágrafos que contam o
+desenho anterior e no título de seção de `docs/metodo-da-avaliacao.md`
+que a abertura cita.
