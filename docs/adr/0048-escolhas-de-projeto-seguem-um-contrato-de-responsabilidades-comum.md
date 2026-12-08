@@ -24,17 +24,18 @@ Critérios:
 - o que se compara fica nas implementações, e não num código comum.
 
 As escolhas de projeto seguem um contrato de responsabilidades comum,
-fixado antes da leitura da primeira rodada e mantido depois de cada
-mudança da segunda. Em cada interface, o contrato diz quem guarda cada
-estado, onde fica o derivado, quem recebe o evento e altera o estado, de
-que forma o estado chega à tela e quanto cada componente abrange. Não
-leva sigla de arquitetura: Ollila et al. (2022, p. 794) põem como
-variantes do MVVM todos os *frameworks* que examinam, com o componente
-no lugar do *ViewModel*, e uma sigla que cobre tecnologias de escolhas
-diferentes não fixa as escolhas a igualar. A forma comum é a que a
-documentação de uma das tecnologias descreve, se a outra a escreve sem
-API a mais; se nenhuma documentação decide, vale a do passo anterior. A
-aplicação, decidida pelo autor em 06/11/2026, antes de mudar o código:
+fixado antes da leitura e mantido em cada coluna nova que se constrói
+da de origem (ADR 0029). Em cada interface, o contrato diz quem guarda
+cada estado, onde fica o derivado, quem recebe o evento e altera o
+estado, de que forma o estado chega à tela e quanto cada componente
+abrange. Não leva sigla de arquitetura: Ollila et al. (2022, p. 794)
+põem como variantes do MVVM todos os *frameworks* que examinam, com o
+componente no lugar do *ViewModel*, e uma sigla que cobre tecnologias
+de escolhas diferentes não fixa as escolhas a igualar. A forma comum é
+a que a documentação de uma das tecnologias descreve, se a outra a
+escreve sem API a mais; se nenhuma documentação decide, vale a do passo
+anterior. A aplicação, decidida pelo autor em 06/11/2026, antes de
+mudar o código:
 
 - na Busca, no Login e no Placar ao Vivo, o Lit passa à estrutura do
   estado do React, que segue o que a documentação dele recomenda,
@@ -70,15 +71,15 @@ Lit de um padrão conhecido, mas acrescentaria uma variável ao passo de
 controle, e a sigla, sem um contrato, não fixa as escolhas que se
 queria igualar (falha o primeiro).
 
-Custo: o código da primeira rodada muda antes da leitura na Busca, no
-Login, no Placar ao Vivo, na Reserva de Passagem e na Planilha, e as
-escolhas que o contrato impõe se declaram no texto do TCC; onde nenhuma
-documentação decide, a forma do passo anterior passa adiante, do Web
-Component ao Lit e do Lit ao React; a regra se aplica caso a caso, e a
-conexão do Placar ao Vivo ainda não tem decisão; e a busca de
-06/11/2026 não confirmou fonte que use uma arquitetura ou um contrato
-como controle numa comparação entre bibliotecas, sem ter coberto por
-inteiro o Google Scholar, a BDTD, a ACM e a IEEE.
+Custo: o código escrito antes do contrato muda antes da leitura na
+Busca, no Login, no Placar ao Vivo, na Reserva de Passagem e na
+Planilha, e as escolhas que o contrato impõe se declaram no texto do
+TCC; onde nenhuma documentação decide, a forma do passo anterior passa
+adiante, do Web Component ao Lit e do Lit ao React; a regra se aplica
+caso a caso, e a conexão do Placar ao Vivo ainda não tem decisão; e a
+busca de 06/11/2026 não confirmou fonte que use uma arquitetura ou um
+contrato como controle numa comparação entre bibliotecas, sem ter
+coberto por inteiro o Google Scholar, a BDTD, a ACM e a IEEE.
 
 Fontes: `tmp/revisao/2026-11-05-elos-da-cadeia/elo-6.md` (fora do git),
 decisão 4 de 06/11/2026, e
