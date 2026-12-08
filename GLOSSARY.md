@@ -421,8 +421,9 @@ exigência de coordenação, que se chamou orquestração de eventos até
 **Funcionalidade**:
 O que se acrescenta a uma interface e muda o que o usuário percebe ou
 pode fazer, por qualquer sentido ou tecnologia assistiva: a volta
-empurrada pela ida na Reserva de Passagem, mas também o foco que se
-move ou a mensagem anunciada ao leitor de tela (requisito de acessibilidade, com o critério da WCAG).
+empurrada pela ida, que saiu da análise da Reserva de Passagem em
+06/12/2026, mas também o foco que se move ou a mensagem anunciada ao
+leitor de tela (requisito de acessibilidade, com o critério da WCAG).
 Com o requisito de combinação de fluxos de eventos, é o que o código
 que cresce acrescenta, nos trabalhos futuros (ADR 0029).
 _Avoid_: *feature*; recurso; "o que o usuário vê" (exclui quem não vê a
@@ -431,7 +432,8 @@ tela); requisito não funcional para a acessibilidade
 **Requisito de combinação de fluxos de eventos**:
 O que se acrescenta a uma interface e deixa as cenas iguais, mudando
 como se combinam fluxos de eventos de várias fontes, como a espera de
-300 ms do filtro dos jogos no Placar ao Vivo.
+300 ms do filtro dos jogos, que saiu da análise do Placar ao Vivo em
+06/12/2026.
 _Avoid_: requisito de orquestração (o nome até 30/10/2026: a orquestração
 é o modo de escrever, e o requisito é o que a interface pede); requisito
 de combinação de eventos (o nome até 12/11/2026, com o do eixo);
