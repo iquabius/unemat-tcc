@@ -1014,8 +1014,11 @@ lado, a linha longa pode quebrar.
   aninhado num `${...}`. O Prettier só formata a expressão de um `${...}`
   escrita em mais de uma linha: se ela passar de 80 colunas, quebre-a uma
   vez dentro do `${...}`.
-- Ficam de fora `autorais/` e os documentos
-  (`interfaces-graficas/.prettierignore`).
+- Ficam de fora `autorais/`, os documentos em Markdown, as capturas, as
+  saídas de *build*, as dependências e o `package-lock.json`
+  (`interfaces-graficas/.prettierignore`), e os arquivos para os quais o
+  Prettier não tem *parser*, como os `README.org` e os `.diff` e o
+  `arestas.txt` de `comparacoes/`, que o `prettier --check .` pula.
 
 De `interfaces-graficas/`, `npm run formatar` formata tudo, e `npm run
 conferir-formatacao` falha se algum arquivo estiver fora do padrão. Rode o
