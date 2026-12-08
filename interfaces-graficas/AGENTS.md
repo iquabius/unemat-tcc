@@ -734,8 +734,9 @@ as pastas da coluna `web-component-effect` os registraram de novo no
 A rodada da refatoração, a segunda, refatora o código da primeira da
 Reserva de Passagem e do Placar ao Vivo, um modo de um eixo por passo, sem mudar o comportamento: cada
 passo chega a uma implementação nova, numa subpasta própria ao lado da
-de que parte, porque as leituras comparam as duas: o React e o Solid
-nas três orquestrações e o React com derivados no RxJS (ADRs 0013 e
+de que parte, porque a análise lê cada coluna inteira, e não pela
+saída do `git diff` contra a de origem: o React e o Solid nas três
+orquestrações e o React com derivados no RxJS (ADRs 0013 e
 0029; os nomes, decisões do autor em 31/10/2026 e 08/11/2026). Cada
 passo dá uma pasta por interface, dez nos cinco passos das duas
 interfaces, e cada uma passa no mesmo teste de conformidade e nas
