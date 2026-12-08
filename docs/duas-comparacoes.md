@@ -274,7 +274,8 @@ Um limite vale para este par e para qualquer outro: a viscosidade pode variar
 muito de uma operação a outra, o que dificulta um número geral, e a mudança de
 nível baixo dá uma impressão enganosa de pouca viscosidade (Green e Blackwell
 1998, p. 12). A pergunta do registro é se a mudança é do nível do plano, e uma
-troca de assinatura como esta serve para mostrar a forma, não para dar posição.
+mudança de nível baixo como esta, em que o `trim()` passa de dentro da função
+para a chamada, serve para mostrar a forma, não para dar posição.
 
 ## O que o `git diff` apaga: a ordem
 
@@ -405,7 +406,8 @@ Publicada, em BASIC e Prolog, sem interface gráfica:
 Ilustração do instrumento, sem posição, sobre o commit 1cb5200e:
 
 - mudança: `buscar` recebe o termo pronto, com as duas condições acima;
-- nível: troca de assinatura, fora da mudança comparada;
+- nível: baixo, o `trim()` passa de dentro da função para a chamada, fora
+  da mudança comparada;
 - repetição: 2 lugares no Solid, 2 no Angular com *signals*; as 2 linhas a mais do
   Angular são da formatação;
 - efeito dominó: depende da ordem; com o `trim()` de dentro apagado primeiro, a
