@@ -1177,7 +1177,9 @@ Carregue a skill mensagem-de-commit (Skill no Claude; no Codex, leia-a
 com {LEITURA_NO_CODEX}) e reveja o commit
 pelos critérios do eixo História da revisao-rigorosa antes de commitar:
 - uma mudança lógica por commit; mover, renomear ou reformatar vai num
-  commit próprio, antes da mudança de lógica;
+  commit próprio, antes da mudança de lógica, quando esconderia a
+  mudança: a reformatação por ferramenta que muda poucos arquivos pode
+  ir no commit da mudança que a pede;
 - nada que um commit seguinte corrija: o que corrige um commit do ramo
   entra nele, com --amend no último e --fixup=<sha> nos outros, que o
   ramo condensa antes do merge; commit novo só quando o conserto não
