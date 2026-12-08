@@ -214,7 +214,8 @@ Os objetivos, à maneira de Roast e Siddiqi (1996, p. 4):
 
 - condição que vale antes e tem de continuar valendo: o termo é o texto do campo
   sem espaços nas pontas
-  (`interfaces-graficas/openspec/specs/busca-com-sugestoes/spec.md:22`);
+  (`f69051e3d^:interfaces-graficas/openspec/specs/busca-com-sugestoes/spec.md:22`,
+  no commit anterior ao que tirou a Busca);
 - condição que começa falsa e termina verdadeira: `buscar()` não apara o texto,
   e quem a chama passa o termo pronto.
 
@@ -284,7 +285,7 @@ Solid, as duas linhas chegam a esse resultado por dois caminhos:
 - apagar primeiro o `trim()` de dentro de `buscar()`: a condição das pontas fica
   falsa até a linha da chamada mudar. O cenário `5 termo repetido não busca`
   digita `"rio "` e espera que nada aconteça
-  (`interfaces-graficas/busca-com-sugestoes/teste-de-conformidade.js:103-109`), e
+  (`f69051e3d^:interfaces-graficas/busca-com-sugestoes/teste-de-conformidade.js:103-109`), e
   `buscar()` receberia `"rio "` como um termo novo;
 - pôr primeiro o `trim()` na chamada: aparar duas vezes dá o mesmo termo, e a
   condição continua verdadeira quando o de dentro sai.
