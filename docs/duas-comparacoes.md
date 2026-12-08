@@ -424,8 +424,8 @@ fatos e a pergunta, como no guia de leitura:
   `web-component-signals/src/main.ts:24`, e a leitura `contador()`, dentro do
   `createEffect`, em `:31`.
 - **Prolixidade.** Pergunta da ficha: quantos símbolos a notação pede para dizer algo?
-  O `git diff` dá 12 inserções e 11 remoções sem comentários, e não separa a
-  montagem da tela, a coordenação e a ligação, o que a ficha pede; a contagem da
+  O `git diff` dá 12 inserções e 11 remoções sem comentários, e não separa as
+  linhas pelos quatro baldes, o que a ficha pede; a contagem da
   DC é por implementação, e não pela saída do `git diff`.
 
 O que essa comparação traz a essas DCs é o lugar onde olhar. A posição vem da
