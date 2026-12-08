@@ -539,8 +539,10 @@
    O commit que só reformata entra no =.git-blame-ignore-revs=, que o GitHub lê
    sozinho e o =git blame= local, com =blame.ignoreRevsFile=. O que leva a
    reformatação junto de outra mudança fica de fora, porque o =git blame=
-   pularia também as linhas dessa mudança. O =git blame= falha
-   num ramo que ainda não tem esse arquivo:
+   pularia também as linhas dessa mudança. A exceção é o commit que cria a
+   configuração do formatador junto da saída que ela gera: o arquivo novo
+   não tem linha anterior para onde o =git blame= mandar as linhas dele, e
+   ele entra. O =git blame= falha num ramo que ainda não tem esse arquivo:
 
    #+begin_src fish
    git config blame.ignoreRevsFile .git-blame-ignore-revs

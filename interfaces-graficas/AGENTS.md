@@ -1059,7 +1059,8 @@ commit à parte, sem lógica, com as capturas conferidas; a que muda poucos
 pode ir no commit da mudança que a pede, como a configuração nova do
 Prettier e a seção que a documenta, porque o commit à parte só serve para
 deixar ver a mudança (decisão do autor de 07/12/2026). Só o commit à
-parte entra no `.git-blame-ignore-revs` (`readme.org`).
+parte entra no `.git-blame-ignore-revs`, também quando cria a configuração
+do formatador junto da saída que ela gera (`readme.org`).
 
 O lint é o ESLint 10.14.0, com o `typescript-eslint` 8.72.2 e o
 `@vitest/eslint-plugin` 1.6.28, fixados em
