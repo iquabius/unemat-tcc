@@ -208,7 +208,7 @@ B, e não o que custa mudar B (leitura nossa).
 ## Com a mesma mudança: o termo da Busca no Solid e no Angular
 
 Um par real, fora da mudança comparada. O commit 1cb5200e, de 17/10/2026, faz o mesmo
-em duas implementações da Busca: a função `buscar()` passa a receber o termo já
+em duas implementações da Busca: a função `buscar` passa a receber o termo já
 sem os espaços das pontas. Em 10/11/2026, o Solid está em
 `interfaces-graficas/busca-com-sugestoes/nucleo/solid/src/main.tsx:43` e `:86`,
 que sai do repositório com a Busca (ADR 0002), e o Angular com *signals* saiu
@@ -220,7 +220,7 @@ Os objetivos, à maneira de Roast e Siddiqi (1996, p. 4):
   sem espaços nas pontas
   (`f69051e3d^:interfaces-graficas/openspec/specs/busca-com-sugestoes/spec.md:22`,
   no commit anterior ao que tirou a Busca);
-- condição que começa falsa e termina verdadeira: `buscar()` não apara o texto,
+- condição que começa falsa e termina verdadeira: `buscar` não apara o texto,
   e quem a chama passa o termo pronto.
 
 O comportamento fica igual neste par, e a mudança é da organização do código:
@@ -286,11 +286,11 @@ valendo.
 O `git diff` mostra as ações que sobraram, sem a ordem em que se fizeram. No
 Solid, as duas linhas chegam a esse resultado por dois caminhos:
 
-- apagar primeiro o `trim()` de dentro de `buscar()`: a condição das pontas fica
+- apagar primeiro o `trim()` de dentro de `buscar`: a condição das pontas fica
   falsa até a linha da chamada mudar. O cenário `5 termo repetido não busca`
   digita `"rio "` e espera que nada aconteça
   (`f69051e3d^:interfaces-graficas/busca-com-sugestoes/teste-de-conformidade.js:103-109`), e
-  `buscar()` receberia `"rio "` como um termo novo;
+  `buscar` receberia `"rio "` como um termo novo;
 - pôr primeiro o `trim()` na chamada: aparar duas vezes dá o mesmo termo, e a
   condição continua verdadeira quando o de dentro sai.
 
@@ -404,7 +404,7 @@ Publicada, em BASIC e Prolog, sem interface gráfica:
 
 Ilustração do instrumento, sem posição, sobre o commit 1cb5200e:
 
-- mudança: `buscar()` recebe o termo pronto, com as duas condições acima;
+- mudança: `buscar` recebe o termo pronto, com as duas condições acima;
 - nível: troca de assinatura, fora da mudança comparada;
 - repetição: 2 lugares no Solid, 2 no Angular com *signals*; as 2 linhas a mais do
   Angular são da formatação;
