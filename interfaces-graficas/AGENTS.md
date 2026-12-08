@@ -1011,8 +1011,9 @@ quebrar.
 
 - O Prettier formata TS, TSX, JS, HTML, CSS, JSON e YAML. O HTML do Web
   Component, num *template literal*, leva o comentário `/* HTML */` antes
-  da crase, a marca com que o Prettier o reconhece e formata, inclusive o
-  *template* aninhado num `${...}`. O Prettier formata, mas não quebra
+  da crase, a marca com que o Prettier o reconhece e formata; o
+  *template* aninhado num `${...}` leva a marca dele, porque a de fora
+  não o alcança. O Prettier formata, mas não quebra
   pela largura, a chamada, a conta ou a condição de um `${...}` escrita
   numa linha só, mesmo além de 80 colunas. A que vem em mais de uma linha
   ele formata pelas regras dele, com 80 colunas de alvo, como o resto do
