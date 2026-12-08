@@ -625,7 +625,7 @@ Um objetivo que começa falso e termina verdadeiro, no código ou na
 especificação, e o código novo é o que se escreve em cada tecnologia
 para cumpri-lo; é o termo da engenharia de software em português para
 *change* (gerência de mudanças, análise de impacto de mudanças) e o da
-viscosidade, "resistência à mudança" (`docs/paradigma-modelo-e-notacao.md`,
+viscosidade, "resistência às mudanças" (`docs/paradigma-modelo-e-notacao.md`,
 seção "Mudança, alteração e modificação"; `docs/duas-comparacoes.md`,
 cuidados "Mudança" e "A refatoração como mudança").
 Os casos têm nome: a mudança que edita a especificação direto; a mudança no OpenSpec (*change*), que se propõe e
