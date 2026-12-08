@@ -181,17 +181,24 @@ revisada antes do código:
 1. `npm run openspec -- new change especificar-<interface>`. O delta, em
    `specs/<interface>/spec.md`, tem o `## Purpose` (uma ou duas frases, com
    50 caracteres ou mais) e só `## ADDED Requirements`; o `proposal.md`
-   põe a interface em `### New Capabilities`.
-2. Commit da proposta, que o autor revisa.
-3. Um commit com o `dominio.ts`, o teste de conformidade da web (um
-   `it` por cenário), o `README.org` e o `contrato.md` da
-   interface e o arquivamento,
+   põe a interface em `### New Capabilities`; o `tasks.md` lista o
+   teste de conformidade, os arquivos comuns da interface e o
+   arquivamento, com a conferência de cada item, e deixa as tecnologias
+   na seção `## Workflow follow-up`.
+2. `npm run conferir-especificacao` e commit da proposta, que o autor
+   revisa antes do resto.
+3. Um commit com o `dominio.ts`, quando a interface tem regras comuns
+   às implementações (o Contador não tem), o teste de conformidade da
+   web (o `conformidade.test.ts` e o `cenarios/base.ts`, com um `it` por
+   cenário), o `README.org` e o `contrato.md` da interface e o
+   arquivamento,
    que cria `interfaces-graficas/openspec/specs/<interface>/spec.md`;
    troque o título que o `archive` escreve (`# <interface> Specification`)
    pelo nome da interface.
-4. Um commit por tecnologia, com cenas e capturas (seção acima) e o
+4. Um commit por tecnologia, com as capturas dela (seção acima) e o
    `README.org` da pasta (seção "Receita, fontes e registro de cada
-   mudança").
+   mudança"); o `cenas.mts` e o `estilo.css` da interface entram no
+   commit da primeira.
 
 ### Mudança numa especificação
 
