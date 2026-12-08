@@ -440,7 +440,8 @@ leitura de cada implementação.
 
 ## O que cada fonte sustenta
 
-Lidas nas páginas citadas em 06/11/2026. Página impressa, salvo onde se diz PDF.
+Lidas nas páginas citadas em 06/11/2026, salvo a versão publicada de Kölling e
+McKay, conferida em 07/11/2026. Página impressa, salvo onde se diz PDF.
 
 | Fonte | O que sustenta | Onde | Estado |
 |---|---|---|---|
