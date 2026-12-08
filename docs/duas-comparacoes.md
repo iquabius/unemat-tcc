@@ -33,9 +33,7 @@ A viscosidade se lê pelo ADR 0050: a mudança comparada se faz sobre o código 
 primeira rodada no React e no Solid, e cada coluna nova da
 segunda rodada a faz na notação dela; a saída do `git diff` da coluna nova se
 compara com a da mesma mudança na coluna de origem, com o registro da ordem ao
-lado. Em 08/11/2026, `texto/comparacao.org:637-641`, que estende à terceira
-rodada (a da refatoração, hoje a segunda) o `git diff` de cada mudança, ainda é
-de antes do ADR 0050.
+lado.
 
 **Os exemplos são ilustração do instrumento.** A avaliação do autor não começou,
 e nenhum trecho aqui dá posição a um modelo de programação. Os pares foram
