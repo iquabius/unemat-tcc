@@ -17,32 +17,32 @@ fica fixo:
   lido sozinho, e a das duas leituras que atravessam a propagação (ADR 0029);
 - a **comparação com a mesma mudança** fixa um objetivo e o cumpre em cada
   notação: é o teste de viscosidade de Green e Petre (1996, p. 162), com o
-  `git diff` no lugar do tempo de edição (ADR 0029). É a da mudança comparada,
-  a volta empurrada pela ida na Reserva de Passagem e o filtro dos jogos
-  no Placar ao Vivo (ADR 0050); os
+  `git diff` no lugar do tempo de edição. Foi a da mudança comparada, a volta
+  empurrada pela ida na Reserva de Passagem e o filtro dos jogos no Placar ao
+  Vivo, que saiu da análise em 06/12/2026 (ADRs 0029 e 0050); os
   dois lances que se repetem nas escadas da segunda rodada, comparados entre
   si, têm a mesma forma (seção "Um passo da segunda rodada: ilustração").
 
-Só a segunda apoia a viscosidade, e mesmo ela conta a de repetição e deixa de
+Só a segunda apoiava a viscosidade, e mesmo ela contava a de repetição e deixava de
 fora a de efeito dominó, que depende da ordem das ações, que o `git diff` apaga
 (Roast e Siddiqi 1996, p. 5 e 8; a ligação com o `git diff` é leitura nossa). O
-registro da viscosidade, por isso, pede também a ordem ou os objetivos que a
+registro da viscosidade, por isso, pedia também a ordem ou os objetivos que a
 primeira ação deixou falsos.
 
-A viscosidade se lê pelo ADR 0050: a mudança comparada se faz sobre o código da
-primeira rodada no React e no Solid, e cada coluna nova da
-segunda rodada a faz na notação dela; a saída do `git diff` da coluna nova se
-compara com a da mesma mudança na coluna de origem, com o registro da ordem ao
-lado.
+Sem a mudança comparada, a avaliação não faz mudança no código: desde
+06/12/2026, a viscosidade se conta pela repetição no código pronto, em quantos
+lugares uma mesma decisão aparece, e o efeito dominó vai aos trabalhos futuros
+(ADR 0050).
 
 **Os exemplos são ilustração do instrumento.** A avaliação do autor não começou,
 e nenhum trecho aqui dá posição a um modelo de programação. Os pares foram
 escolhidos para ficar longe da leitura: um passo que o núcleo não lê, uma
 refatoração fora da mudança comparada, numa interface e numa tecnologia que saíram
 da análise, e um passo que não existe no repositório. O histórico guarda também
-a retirada da espera de 300 ms da Busca, o inverso da espera que, em 09/11/2026,
-passou ao filtro dos jogos do Placar ao Vivo, a mudança comparada dessa interface
-(ADR 0050); ela fica de fora, porque anteciparia a leitura da viscosidade.
+a retirada da espera de 300 ms da Busca, o inverso da espera que, de 09/11/2026
+a 06/12/2026, o filtro dos jogos do Placar ao Vivo teve na mudança comparada;
+ela ficou de fora enquanto o filtro era a mudança comparada dessa interface,
+porque anteciparia a leitura da viscosidade.
 
 **Fontes centrais.** Green e Petre 1996 (`green1996d`), a mesma mudança em cada
 versão; Blackwell e Green 2003 (`blackwell2003`), as duas viscosidades; e, sem
@@ -65,13 +65,14 @@ Com o mesmo comportamento:
 Com a mesma mudança:
 
 - o que fica fixo: um objetivo que começa falso, termina verdadeiro e se diz
-  sem nomear a notação; o comportamento muda na mudança comparada (ADR 0050) e
-  pode ficar igual, como no exemplo abaixo;
+  sem nomear a notação; o comportamento mudava na mudança comparada, que saiu
+  em 06/12/2026 (ADRs 0029 e 0050), e pode ficar igual, como no exemplo abaixo;
 - os dois lados: o antes e o depois, na mesma notação;
 - quantas saídas do `git diff`: uma por notação, e a comparação é entre elas;
 - o que responde: uma aproximação de quantas ações aquela mudança pede naquela
   notação, na unidade que se declarar (linhas, lugares);
-- na avaliação: apoia a viscosidade.
+- na avaliação: apoiava a viscosidade até sair com a mudança comparada; desde
+  06/12/2026, a viscosidade se conta no código pronto (ADR 0050).
 
 A forma das duas, com A e B no lugar das notações e M no da mudança:
 
@@ -107,32 +108,14 @@ A forma segue o que cada comparação fixa (decisão do autor em
   responsabilidades do contrato (ADR 0048), como o estado, o derivado,
   quem recebe o evento e altera o estado, e o caminho do estado à tela.
 
-No grafo de uma interface, cada nó é uma versão, nomeada pela coluna e
-pelo conjunto de mudanças que ela tem (decisões do autor em 08/11/2026,
-`GLOSSARY.md`), e a regra se lê nas arestas: a mudança, em linha cheia, vai
-pela saída do `git diff`; a refatoração, tracejada, e todo par de
-colunas, lado a lado. O grafo do Placar ao Vivo abaixo segue o ADR 0050 e
-mostra só uma das colunas novas; o filtro dos jogos, em coral, é a mesma
-mudança em dois lugares, sobre o código da primeira rodada e na notação
-nova:
-
-```mermaid
-flowchart TB
-  subgraph react["React"]
-    R0["{ }<br>1.ª rodada"] -->|filtro| A["{filtro}<br>sobre a 1.ª rodada"]
-  end
-  subgraph reducer["React com useReducer"]
-    U1["{ }<br>refatoração, 2.ª rodada"] -->|filtro| U3["{filtro}<br>na notação nova"]
-  end
-  R0 -.-> U1
-  classDef cinza fill:#F1EFE8,stroke:#5F5E5A,color:#2C2C2A
-  classDef teal fill:#E1F5EE,stroke:#0F6E56,color:#085041
-  classDef coral fill:#FAECE7,stroke:#993C1D,color:#712B13
-  class R0,U1 cinza
-  class A teal
-  class U3 coral
-  linkStyle 0,1 stroke:#D85A30,stroke-width:2px
-```
+Até 06/12/2026, no grafo de uma interface, a regra se lia nas arestas:
+a mudança, em linha cheia, ia pela saída do `git diff`; a refatoração,
+tracejada, e todo par de colunas, lado a lado (decisões do autor em
+08/11/2026). Com a mudança comparada fora da análise (ADRs 0029
+e 0050), cada implementação se lê inteira, como código pronto, e as
+duas leituras que atravessam a propagação põem as listagens lado a lado
+(ADR 0029); o grafo do Placar ao Vivo, com o filtro dos jogos, saiu da
+nota.
 
 O exemplo do Contador, na seção seguinte, e a ilustração do passo da
 segunda rodada, adiante, usam a saída do `git diff` para contar as
@@ -326,10 +309,11 @@ Daí, para quem lê uma comparação com a mesma mudança (leitura nossa):
   analisar os objetivos a fundo; a unidade, porém, é o trecho que repete a
   mesma edição, e não a linha, como em Blackwell e Green (2003, p. 115: "one
   action per heading"), porque uma edição pode ocupar várias linhas (decisão do
-  autor de 01/12/2026, ADR 0050);
-- o efeito dominó se registra à parte: a ordem em que as ações se fizeram, ou os
-  objetivos que a primeira deixou falsos, com o que os conferiu (o `tsc`, o
-  cenário do teste);
+  autor de 01/12/2026, no ADR 0050 de então);
+- o efeito dominó se registraria à parte: a ordem em que as ações se fizeram,
+  ou os objetivos que a primeira deixou falsos, com o que os conferiu (o `tsc`,
+  o cenário do teste); desde 06/12/2026, ele fica sem leitura, nos trabalhos
+  futuros (ADR 0050);
 - as duas se relatam em separado, porque podem andar em sentidos opostos: no
   exemplo deles, o BASIC tem pouca repetição e mais efeito dominó, e o Prolog, o
   contrário (p. 9). Um rótulo como "ampliada" precisa dizer de qual das duas
@@ -387,9 +371,10 @@ que ela diz é a resistência das origens àquela refatoração; das colunas de
 chegada, ela não diz o que custa mudar o código depois (leitura nossa).
 
 A comparação que falaria das colunas de chegada é outra: uma mudança preparada
-antes, feita no React e feita no React com `useReducer`. É a da viscosidade
-na segunda rodada: a volta empurrada pela ida na Reserva de Passagem e o
-filtro dos jogos no Placar ao Vivo, em cada coluna nova e na de origem (ADR 0050).
+antes, feita no React e feita no React com `useReducer`. Foi a da viscosidade
+na segunda rodada até 06/12/2026: a volta empurrada pela ida na Reserva de
+Passagem e o filtro dos jogos no Placar ao Vivo, em cada coluna nova e na de
+origem, que saíram da análise com a mudança comparada (ADRs 0029 e 0050).
 
 ## Amostras de registro pelas DCs
 
@@ -429,9 +414,9 @@ Ilustração do instrumento, sem posição, sobre o commit 1cb5200e:
 Ilustração do instrumento, sem posição, sobre o Contador com e sem *signals*. Só
 fatos e a pergunta, como no guia de leitura:
 
-- **Viscosidade.** Nada se registra: o par mostra duas implementações prontas,
-  sem uma mudança preparada antes em cada uma, e a ficha da DC manda não concluir
-  sem mudança feita.
+- **Viscosidade.** Pelo ADR 0050, conta-se em quantos lugares uma mesma decisão
+  aparece em cada lado; o que conta como uma mesma decisão se fixa no plano da
+  leitura, e a amostra para antes dele.
 - **Dependências ocultas.** Pergunta da ficha: cada dependência está indicada nos
   dois sentidos? Nos arquivos: na origem, o campo `contador` se escreve em
   `web-component/src/main.ts:29` e se lê em `:34`, com a chamada a `renderizar()`
@@ -496,11 +481,12 @@ Cuidados:
   começa falso e termina verdadeiro, no código ou na especificação; o commit é o
   que cada tecnologia escreve para cumpri-lo. Os casos têm nome: a mudança dentro
   de uma rodada; a mudança no OpenSpec, a da interface nova; a refatoração, em que
-  o comportamento fica igual; e a mudança comparada (ADR 0050). A mudança entre
-  rodadas, as 12 da rodada do código que cresce, saiu com ela em 02/12/2026. A
-  mudança comparada e as 10 refatorações não têm a mesma unidade: a mudança é um
-  objetivo, feito em cada coluna, e as refatorações são 5 passos em 2
-  interfaces, desde a saída do Web Component com Effect em 05/12/2026.
+  o comportamento fica igual; e a mudança comparada, que saiu em 06/12/2026
+  (ADRs 0029 e 0050). A mudança entre rodadas, as 12 da rodada do código que
+  cresce, saiu com ela em 02/12/2026. A mudança comparada e as 10 refatorações
+  não tinham a mesma unidade: a mudança era um objetivo, feito em cada coluna,
+  e as refatorações são 5 passos em 2 interfaces, desde a saída do Web
+  Component com Effect em 05/12/2026.
   Em 06/11/2026, o verbete do `GLOSSARY.md` ainda abre pela mudança do
   OpenSpec.
 - **A refatoração como mudança.** Roast e Siddiqi não a tratam. O apoio é indireto:
@@ -533,3 +519,9 @@ Em 02/12/2026, a nota passou às duas rodadas do ADR 0029 revisto: a rodada
 do código que cresce saiu da avaliação, a da refatoração passou a segunda,
 e a mudança comparada, a viscosidade e o grafo do Placar ao Vivo ficaram só
 entre a coluna de origem e a coluna nova, sem os dois tamanhos (ADR 0050).
+
+Em 06/12/2026, a nota passou ao ADR 0029 da leitura só e ao ADR 0050 da
+repetição no código pronto: a mudança comparada saiu da análise, com o
+filtro dos jogos e a volta empurrada, e com ela o procedimento da
+viscosidade e o grafo do Placar ao Vivo; o efeito dominó e a viscosidade
+da amostra 3 passaram à regra do ADR 0050.
