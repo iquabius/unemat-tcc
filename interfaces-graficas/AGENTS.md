@@ -749,7 +749,7 @@ a mudança comparada feita na notação nova, como
 "Mudança numa especificação"). O nome da coluna
 (`react-reducer`) entra no `TECNOLOGIAS` do `implementacoes-web.mts`
 no commit da primeira pasta dela; os *workspaces* do `package.json` já
-cobrem toda subpasta de `nucleo/` e de `entorno/`. As colunas, em
+cobrem cada pasta logo abaixo de `nucleo/` e de `entorno/`. As colunas, em
 `nucleo/`:
 
 - `react-reducer/`, a partir do React: a orquestração, de atribuição a
