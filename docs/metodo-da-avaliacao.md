@@ -342,9 +342,10 @@ Conclusão: em 29/10/2026, a subpergunta da refatoração, então a QP1.2 e
 desde 02/12/2026 a QP1.1 (ADR 0014), perguntava só pela biblioteca que o
 ecossistema de cada tecnologia mais usa, e a introdução a justificava
 pelo custo de adotar a solução pronta no lugar da própria abstração, com
-Kiss (2014, p. 56) e Ammerlaan, Veninga e Zaidman (2015, p. 507), cujos
-trechos estão em `texto/fontes/kiss2014.org` e
-`texto/fontes/ammerlaan2015.org` (ADR 0029, decisão do autor em
+Kiss (2014, p. 56), cujo trecho está em `texto/fontes/kiss2014.org`, e
+Ammerlaan, Veninga e Zaidman (2015, p. 507), cujo trecho saiu de
+`texto/fontes/ammerlaan2015.org` em 06/12/2026, com a frase da
+introdução que o citava (ADR 0029, decisão do autor em
 29/10/2026); desde 10/11/2026, a rodada anda pelo eixo da orquestração,
 e a biblioteca do ecossistema vai também aos trabalhos futuros (ADR
 0029). A máquina de estados tipada, a
