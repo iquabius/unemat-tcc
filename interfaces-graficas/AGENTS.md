@@ -408,7 +408,7 @@ pasta, com o link, a data, a licença e o que ela valida, ou, quando a
 fonte já está assim no `README.org` de outra pasta, numa remissão pelo
 caminho a ele que nomeia as fontes que valem. A fonte não
 passa por cima do contrato de responsabilidades, que continua valendo
-depois da mudança (ADRs 0048 e 0050): onde a forma da fonte o
+depois da mudança (ADR 0048): onde a forma da fonte o
 quebraria, vale o contrato, e o `README.org` diz a forma recusada.
 
 ### O registro por pasta: `README.org`
