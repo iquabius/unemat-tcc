@@ -1008,18 +1008,18 @@ e 80 colunas cabem na largura do texto do PDF numa listagem inteira, no
 tamanho do código que `texto/latex/src_code.sty` fixa; no par lado a
 lado, a linha longa pode quebrar.
 
-- O Prettier formata TS, TSX, HTML, CSS e JSON. O HTML do Web Component,
-  num *template literal*, leva o comentário `/* HTML */` antes da crase, a
-  marca com que o Prettier o reconhece e formata, inclusive o *template*
-  aninhado num `${...}`. O Prettier formata, mas não quebra pela largura,
-  a chamada, a conta ou a condição de um `${...}` escrita numa linha só,
-  mesmo além de 80 colunas. A que vem em mais de uma linha ele formata
-  pelas regras dele, com 80 colunas de alvo, como o resto do código.
-  Algumas formas ele quebra mesmo numa linha só, como o bloco de uma
-  função de seta que tem instruções e a cadeia de três chamadas de método
-  ou mais com uma função escrita num dos argumentos. Se a expressão de uma
-  linha passar de 80 colunas, quebre-a uma vez dentro do `${...}` e
-  confira a saída.
+- O Prettier formata TS, TSX, JS, HTML, CSS, JSON e YAML. O HTML do Web
+  Component, num *template literal*, leva o comentário `/* HTML */` antes
+  da crase, a marca com que o Prettier o reconhece e formata, inclusive o
+  *template* aninhado num `${...}`. O Prettier formata, mas não quebra
+  pela largura, a chamada, a conta ou a condição de um `${...}` escrita
+  numa linha só, mesmo além de 80 colunas. A que vem em mais de uma linha
+  ele formata pelas regras dele, com 80 colunas de alvo, como o resto do
+  código. Algumas formas ele quebra mesmo numa linha só, como o bloco de
+  uma função de seta que tem instruções e a cadeia de três chamadas de
+  método ou mais com uma função escrita num dos argumentos. Se a
+  expressão de uma linha passar de 80 colunas, quebre-a uma vez dentro do
+  `${...}` e confira a saída.
 - Ficam de fora `autorais/`, os documentos em Markdown, as capturas, as
   saídas de *build*, as dependências e o `package-lock.json`
   (`interfaces-graficas/.prettierignore`), e os arquivos para os quais o
