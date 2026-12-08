@@ -438,7 +438,7 @@ o resto do registro, que valem pela completa: é a exceção à cópia da
 receita em cada pasta da mudança (acima) e à lista do que o registro
 leva em toda pasta (abaixo). O arquivo não é notação: o script dos
 `.diff` das comparações (`npm run comparacoes`) o deixa de fora, e a
-contagem de linhas da concisão (ADR 0017, tcc-hlh7), quando for
+contagem de linhas da prolixidade (ADR 0017, tcc-hlh7), quando for
 escrita, também. As pastas feitas antes de 10/11/2026 nasceram sem ele,
 e a mudança seguinte que parte de uma delas o escreve na pasta dele.
 
@@ -992,7 +992,7 @@ Todo o código de `interfaces-graficas/`, menos o que a lista de exclusões
 abaixo deixa de fora, passa pelo Prettier 3.9.10, fixado em
 `interfaces-graficas/package.json`, com 80 colunas
 (`interfaces-graficas/.editorconfig`) e o resto no padrão dele (tcc-6wha,
-12/10/2026). Duas razões: a contagem de linhas da concisão e a saída do
+12/10/2026). Duas razões: a contagem de linhas da prolixidade e a saída do
 `git diff` da rodada da refatoração (ADRs 0017 e 0029) não podem depender de
 como o código foi quebrado à mão, e 80 colunas cabem numa coluna do
 PDF em 8 pt.
@@ -1116,7 +1116,7 @@ antes das implementações, uma pasta por *sandbox*, com o nome dele. É
 registro congelado: não se edita, não compila, não se testa, não se
 formata nem se captura. Os *workspaces*, o `npm run capturas`, o `npm
 run conformidade`, o `npm run conferir-especificacao` e o `npm run
-lint` não o alcançam, e a contagem de linhas da concisão (ADR 0017),
+lint` não o alcançam, e a contagem de linhas da prolixidade (ADR 0017),
 quando for escrita, também o deixa de fora. O `README.org` de lá diz
 de onde veio cada pasta.
 
