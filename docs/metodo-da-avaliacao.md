@@ -23,15 +23,20 @@ fontes"). As interfaces pequenas isolam uma escolha de projeto, mas não
 mostram o que só aparece em programa grande (seção "Programas de
 brinquedo: isolar uma escolha e o limite do tamanho").
 
-Em 02/12/2026, a análise fica na web, com quatro tecnologias (Web
-Component, Lit, React e Solid) nas quatro interfaces, 16 implementações
-(ADRs 0002 e 0013; cinco e 20 até 05/12/2026, quando o Login com
-Quarentena saiu), em duas rodadas (ADR 0029): a primeira constrói as
-quatro; a segunda muda só a forma do código da primeira, na Reserva de
-Passagem e no Placar ao Vivo (até 05/12/2026, no Login com Quarentena e
-no Placar), pelo eixo da orquestração, em seis passos por interface
-(cinco desde 05/12/2026, quando o Web Component com Effect saiu), e
-responde à QP1.1 (ADR 0014). A descrição de 29/10/2026 nesta nota, na
+Em 06/12/2026, a análise passou a uma leitura só, sem rodadas (ADR
+0029): na web, as 26 implementações do núcleo, as 16 com a orquestração
+por atribuição, em quatro tecnologias (Web Component, Lit, React e
+Solid) nas quatro interfaces, e as 10 colunas novas na Reserva de
+Passagem e no Placar ao Vivo, se leem como código pronto, por
+interface, e todas respondem à QP (ADR 0014). De 02/12/2026 a
+06/12/2026, as 16 (ADRs 0002 e 0013; cinco interfaces e 20
+implementações até 05/12/2026, quando o Login com Quarentena saiu) se
+liam em duas rodadas: a primeira construía as quatro; a segunda mudava
+só a forma do código da primeira, na Reserva de Passagem e no Placar ao
+Vivo (até 05/12/2026, no Login com Quarentena e no Placar), pelo eixo
+da orquestração, em seis passos por interface (cinco desde 05/12/2026,
+quando o Web Component com Effect saiu), e respondia à QP1.1 (ADR
+0014). A descrição de 29/10/2026 nesta nota, na
 Reserva de Passagem e no Placar ao Vivo, para a biblioteca que o ecossistema de cada tecnologia mais usa, é de
 29/10/2026, anterior ao ADR 0029 de 10/11/2026 (seção "A rodada da
 refatoração e os trabalhos futuros"). A rodada do código que cresce,
