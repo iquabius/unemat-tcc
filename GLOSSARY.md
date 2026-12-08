@@ -543,21 +543,7 @@ Uma interface numa tecnologia: as quatro interfaces em cada tecnologia
 do núcleo, com a orquestração por atribuição, e a Reserva de Passagem e
 o Placar ao Vivo em cada coluna nova, construída por refatoração para
 outra célula do modelo de programação; 26 ao todo (ADRs 0013 e 0029).
-_Avoid_: versão (é o nó do grafo, com ou sem a mudança comparada), exemplo;
-solução (pede "problema" para a interface)
-
-**Versão**:
-Uma interface numa coluna, sem a mudança comparada ou com ela: um nó do
-grafo das versões da interface, nomeado pela coluna e pelas mudanças
-que tem, como "o React em {volta}" (decisões do autor em
-08/11/2026). Cada versão é uma pasta, com o teste dela, e cada
-comparação sai do `git diff --no-index` entre duas versões (ADR 0050).
-_Avoid_: número de versão (v1.0, v2.1: de 08/11/2026 a 02/12/2026, a
-versão em {filtro} feita sobre o código da primeira rodada ficava fora
-da linha das versões do código que cresce, e o corte deslocava os
-números); implementação para cada nó (a implementação é a
-interface numa tecnologia ou numa coluna nova, e as versões são os nós
-dela no grafo); commit ou ramo por versão (ADR 0050)
+_Avoid_: exemplo; solução (pede "problema" para a interface)
 
 **Núcleo**:
 As tecnologias que a análise lê, o Web Component, o Lit, o React e o
@@ -636,8 +622,8 @@ caso de teste
 
 **Mudança**:
 Um objetivo que começa falso e termina verdadeiro, no código ou na
-especificação, e a versão nova é o que cada tecnologia escreve para
-cumpri-lo; é o termo da engenharia de software em português para
+especificação, e o código novo é o que se escreve em cada tecnologia
+para cumpri-lo; é o termo da engenharia de software em português para
 *change* (gerência de mudanças, análise de impacto de mudanças) e o da
 viscosidade, "resistência à mudança" (`docs/paradigma-modelo-e-notacao.md`,
 seção "Mudança, alteração e modificação"; `docs/duas-comparacoes.md`,
@@ -656,8 +642,8 @@ em 02/12/2026 e vai aos trabalhos futuros (ADR 0029).
 _Avoid_: alteração (é a do estado; o Git, o VS Code e o GitHub em
 português chamam assim o que entra num commit, e o trabalho diz commit);
 modificação (a atividade das DCs); acréscimo (não cobre a refatoração); proposta para a mudança inteira (a proposta é o
-documento do porquê); versão (é o nó do grafo, e a mudança, a aresta);
-mudança para o que se escreve numa tecnologia (é a versão nova dela); mudança para o que acontece com a
+documento do porquê); mudança para o que se escreve numa tecnologia
+(é o código novo dela); mudança para o que acontece com a
 diferença entre rodadas. O estranho não é o substantivo, e sim o que o cerca: "onze mudanças,
 acrescentadas uma por commit" (mudança acrescentada), que virou "feitas";
 "os nomes da mudança entre rodadas", que virou "o que acontece com a
@@ -691,8 +677,8 @@ tecnologias.
 _Avoid_: cenário (o exemplo de um requisito, que o teste confere)
 
 **Captura**:
-A imagem de uma cena numa versão, que deve sair idêntica entre as
-versões com as mesmas mudanças.
+A imagem de uma cena numa implementação, que deve sair idêntica entre
+as implementações com as mesmas mudanças.
 _Avoid_: screenshot, print
 
 **DC**:
