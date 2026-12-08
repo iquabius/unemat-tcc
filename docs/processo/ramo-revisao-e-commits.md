@@ -304,9 +304,13 @@ amend, com o aprovo do autor.
 Antes de cada commit, o agente carrega a skill `mensagem-de-commit` e
 confere o commit pelos critérios do eixo História da `revisao-rigorosa`: uma
 mudança lógica por commit, com mover, renomear ou reformatar num commit
-próprio quando esconderia a mudança, a reformatação ampla feita por uma
-ferramenta sempre sozinha, e a costura curta que segue a troca de nome
-junto dela (no texto, uma mudança lógica é uma decisão do autor ou um
+próprio quando esconderia a mudança, e a costura curta que segue a troca
+de nome junto dela (a reformatação feita por uma ferramenta vai sozinha
+quando muda tantos arquivos que a saída do `git diff` não deixa ver a
+outra mudança, e a que muda poucos pode ir no commit da mudança que a
+pede, porque o commit à parte só serve para deixar ver a mudança,
+decisão do autor de 07/12/2026; só o commit que só reformata entra no
+`.git-blame-ignore-revs`, como diz o `readme.org`; no texto, uma mudança lógica é uma decisão do autor ou um
 grupo do mesmo elo, e a carona vai num commit próprio); nada que um commit seguinte corrija (o que corrige um commit do
 ramo entra nele: `--amend` no último, `--fixup` nos outros, que o passo
 5 de "Código: ramo, revisão, merge" condensa), salvo o commit do teste

@@ -537,7 +537,9 @@
    #+end_src
 
    O commit que só reformata entra no =.git-blame-ignore-revs=, que o GitHub lê
-   sozinho e o =git blame= local, com =blame.ignoreRevsFile=. O =git blame= falha
+   sozinho e o =git blame= local, com =blame.ignoreRevsFile=. O que leva a
+   reformatação junto de outra mudança fica de fora, porque o =git blame=
+   pularia também as linhas dessa mudança. O =git blame= falha
    num ramo que ainda não tem esse arquivo:
 
    #+begin_src fish
