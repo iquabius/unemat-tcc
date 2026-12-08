@@ -45,10 +45,10 @@ ela ficou de fora enquanto o filtro era a mudança comparada dessa interface,
 porque anteciparia a leitura da viscosidade.
 
 **Fontes centrais.** Green e Petre 1996 (`green1996d`), a mesma mudança em cada
-versão; Blackwell e Green 2003 (`blackwell2003`), as duas viscosidades; e, sem
-entrada no `refs.bib`, Roast e Siddiqi 1996, a mudança definida por objetivos,
-Green e Blackwell 1998, o nível da mudança, e Kruchten, McNutt e McGuffin 2023,
-a distância entre especificações como viscosidade.
+versão; Blackwell e Green 2003 (`blackwell2003`), as duas viscosidades; Roast e
+Siddiqi 1996 (`roast1996`), a mudança definida por objetivos; Green e Blackwell
+1998 (`green1998`), o nível da mudança; e, sem entrada no `refs.bib`, Kruchten,
+McNutt e McGuffin 2023, a distância entre especificações como viscosidade.
 
 ## O que cada comparação fixa
 
@@ -441,10 +441,10 @@ Lidas nas páginas citadas em 06/11/2026. Página impressa, salvo onde se diz PD
 | Green e Petre 1996 | o teste: a mesma mudança preparada antes, um usuário experiente, o tempo | p. 162 | conferido |
 | Blackwell e Green 2003 (`blackwell2003`) | muitas ações para uma meta; repetição e efeito dominó | p. 115 | conferido no capítulo; a cópia sem paginação traz o trecho na p. 9 do PDF |
 | Blackwell e Green 2003 | a modificação da estrutura pede pouca viscosidade | p. 108-109 | conferido no capítulo |
-| Green e Blackwell 1998 (sem entrada) | só um sistema é viscoso, e não a notação sozinha | p. 8 | conferido |
+| Green e Blackwell 1998 (`green1998`) | só um sistema é viscoso, e não a notação sozinha | p. 8 | conferido |
 | Green e Blackwell 1998 | a modificação muda uma estrutura, possivelmente sem conteúdo novo | p. 10 | conferido |
 | Green e Blackwell 1998 | a mudança no nível do plano; a impressão enganosa da mudança de nível baixo; a variação por operação | p. 12 | conferido |
-| Roast e Siddiqi 1996 (sem entrada) | repetição e efeito dominó; notação e ferramenta | p. 2 | conferido |
+| Roast e Siddiqi 1996 (`roast1996`) | repetição e efeito dominó; notação e ferramenta | p. 2 | conferido |
 | Roast e Siddiqi 1996 | o objetivo como condição a atingir | p. 3 | conferido |
 | Roast e Siddiqi 1996 | a mudança por objetivos, com a condição final falsa no começo; a linguagem mínima | p. 4 | conferido |
 | Roast e Siddiqi 1996 | um objetivo perturba outro; a ordem, sem a ótima | p. 5 | conferido |
