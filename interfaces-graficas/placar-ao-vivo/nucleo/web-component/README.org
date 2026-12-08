@@ -415,7 +415,7 @@ regra e não tem registro.
     Pelo nome do =it=: "3 voltar começa aguardando", que não confere
     mais o palpite nas linhas, e "7 gols novos contam desde o último
     lote mostrado", sem o destaque; e os demais da base e, nas pastas
-    =+filtro=, os do filtro, que continuam passando.
+    =+filtro=, os do filtro, que continuavam passando.
 
 *** Passos, na ordem
 

@@ -107,10 +107,11 @@ registro.
    =erroDaData=; o =temErro= continua num =createMemo=. A troca se fez
    pelo mesmo script do Web Component, seguido do Prettier.
    Conformidade: 22 de 22, e as capturas ficaram iguais às versionadas.
-   O =.diff= da volta empurrada muda só no contexto, nos hashes e nos
+   O =.diff= da volta empurrada mudava só no contexto, nos hashes e nos
    números de linha dos trechos; no da duração, o erro da volta, igual
-   nas duas pastas, continua no contexto, agora no =createMemo= de
-   =erroDaVolta=, e o =temErro= passa de uma linha a três.
+   nas duas pastas, continuava no contexto, agora no =createMemo= de
+   =erroDaVolta=, e o =temErro= passava de uma linha a três (os dois
+   saíram em 2026-12-02).
 
 ** Decisões e APIs
 

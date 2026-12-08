@@ -107,10 +107,10 @@ registro.
    =const temErro = [erroIda, erroNaVolta].some(Boolean);=. A troca se
    fez pelo mesmo script do Web Component, seguido do Prettier.
    Conformidade: 22 de 22, e as capturas ficaram iguais às versionadas.
-   O =.diff= da volta empurrada muda só no contexto, nos hashes e nos
+   O =.diff= da volta empurrada mudava só no contexto, nos hashes e nos
    números de linha dos trechos; no da duração, o erro da volta, igual
-   nas duas pastas, continua no contexto, agora numa linha só, a de
-   =erroDaVolta=.
+   nas duas pastas, continuava no contexto, agora numa linha só, a de
+   =erroDaVolta= (os dois saíram em 2026-12-02).
 
 ** Fontes
 

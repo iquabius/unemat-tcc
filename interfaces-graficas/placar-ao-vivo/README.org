@@ -7,10 +7,7 @@ fontes, como a Reserva de Passagem adapta o /Flight Booker/ (ADR 0002). É a
 interface da conexão presa à tela: o painel abre a conexão com o servidor
 ao entrar na página, para o usuário seguir os jogos sem pedir, e a fecha
 ao pausar, para o usuário ler a tabela parada, e ao sair dela, para o
-usuário não gastar rede e bateria com um painel que não vê. As pastas
-com =+filtro= acrescentam à primeira rodada
-o filtro por time, a mudança comparada da rodada da refatoração (ADR
-0050).
+usuário não gastar rede e bateria com um painel que não vê.
 
 O servidor é simulado em =dominio.ts= e fala SSE (/Server-Sent Events/)
 nas duas rodadas, inclusive nos passos da refatoração (ADR 0029): cada
@@ -27,20 +24,18 @@ RxJS, que as colunas com ele registram por =registrarInscricao=.
 
 As regras, as mensagens e os cenários que o teste de conformidade confere
 estão em =interfaces-graficas/openspec/specs/placar-ao-vivo/spec.md=, a
-especificação viva (OpenSpec); a mudança comparada entra como
-/delta spec/ em =interfaces-graficas/openspec/changes/=, e a de dentro de
-uma rodada edita o =spec.md= direto (=interfaces-graficas/AGENTS.md=).
+especificação viva (OpenSpec); como cada mudança entra nela está em
+=interfaces-graficas/AGENTS.md=, seção "Mudança numa especificação".
 
 * Teste
 
-  O =conformidade.test.ts= passa a base ao =emCadaImplementacao= de
-  =conformidade/tela.ts=, que junta a ela os módulos de =cenarios/=
-  pelas mudanças no nome da pasta: cada =it= tem o nome de um cenário da
-  especificação composta em =openspec/specs/placar-ao-vivo/versoes/=, e
+  O =conformidade.test.ts= passa a base de =cenarios/base.ts= ao
+  =emCadaImplementacao= de =conformidade/tela.ts=, que a roda em cada
+  pasta: cada =it= tem o nome de um cenário da especificação viva, e
   =npm run conferir-especificacao= confere a ligação. O teste troca os
   temporizadores e o =Date.now= da página, antes dos scripts dela, por
   um relógio falso, que começa às 10:00:00
   UTC de 2026-10-12 e só anda quando ele manda, e por isso não espera os
   lotes; roda com =npm run conformidade -- placar-ao-vivo=. As cenas das
-  capturas ficam em =cenas.mts= e =cenas/=, e os módulos de teste em
-  =cenarios/=. As comparações entre as pastas estão em =comparacoes/=.
+  capturas ficam em =cenas.mts=. As comparações entre as pastas dos
+  passos da refatoração estão em =comparacoes/=.

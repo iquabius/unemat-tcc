@@ -62,7 +62,7 @@ anterior ao da remoção o tem. O =git log= recupera tudo.
   | =nucleo/solid=               | Solid (/signals/)                                        |
 
   A rodada da refatoração acrescenta, na Reserva de Passagem e no Placar
-  ao Vivo, uma subpasta por versão, duas por implementação,
+  ao Vivo, uma subpasta por passo, cinco por interface,
   com a forma dita no [[file:AGENTS.md][interfaces-graficas/AGENTS.md]].
 
 * Capturas de tela
@@ -134,7 +134,8 @@ anterior ao da remoção o tem. O =git log= recupera tudo.
   =interfaces-graficas/openspec/specs/<interface>/spec.md=, no esquema
   /spec-driven/ do [[https://openspec.dev][OpenSpec]] (1.14.1, fixado em
   =package.json=): requisitos e cenários, em português, com os cabeçalhos
-  que o OpenSpec lê em inglês. A mudança comparada é uma pasta em
+  que o OpenSpec lê em inglês. A mudança no OpenSpec, como a
+  especificação de uma interface nova, é uma pasta em
   =interfaces-graficas/openspec/changes/=, com a proposta e o /delta
   spec/; arquivada, ela se funde na especificação viva e vai para
   =changes/archive/=. A mudança dentro de uma rodada edita o =spec.md=

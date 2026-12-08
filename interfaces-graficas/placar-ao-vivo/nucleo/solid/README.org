@@ -311,7 +311,9 @@ registro dela está em =../web-component/README.org=.
   vem do domínio, numa tabela em objeto literal com =as const=, e a
   escolha pela pausa continua no componente. As cinco pastas de versão
   desta tecnologia tiveram a mesma mudança e apontavam para esta seção;
-  delas, só a =solid+filtro= ficou, e as outras estão na tag v0.13.
+  delas, a =solid+filtro= ficou até sair com o commit "Tira das
+  interfaces as versões com a volta e com o filtro", e as outras estão
+  na tag v0.13.
 
 ** Receita
 
@@ -431,8 +433,9 @@ registro dela está em =../web-component/README.org=.
   "Anterior" e do "Próximo", o painel de detalhe e a coluna e o
   destaque do palpite (ADR 0002), que a especificação e o contrato
   tiraram no commit "Tira do Placar a seleção do jogo e o palpite". A
-  seção completa fica aqui; a =solid+filtro= e as =solid-*= apontam
-  para ela.
+  seção completa fica aqui; as =solid-*= apontam para ela, e a
+  =solid+filtro= apontava, até sair com o commit "Tira das interfaces
+  as versões com a volta e com o filtro".
 
 ** Receita, escrita antes da primeira tecnologia
 
@@ -451,7 +454,7 @@ registro dela está em =../web-component/README.org=.
     Pelo nome do =it=: "3 voltar começa aguardando", que não confere
     mais o palpite nas linhas, e "7 gols novos contam desde o último
     lote mostrado", sem o destaque; e os demais da base e, nas pastas
-    =+filtro=, os do filtro, que continuam passando.
+    =+filtro=, os do filtro, que continuavam passando.
 
 *** Passos, na ordem
 

@@ -10,7 +10,7 @@
 //
 // Com --por-pasta, o script imprime no fim, além do resultado do Vitest,
 // uma linha por pasta escolhida com os cenários aprovados e os da
-// especificação dela ("placar-ao-vivo/react+filtro: 43 de 43"), e os
+// especificação dela ("placar-ao-vivo/react: 17 de 17"), e os
 // problemas pelo motivo ("37 de 38, 1 falhou"). A contagem sai da mesma
 // conferência da execução que reprova, numa execução só do Vitest. A
 // opção vale em qualquer posição entre os filtros.

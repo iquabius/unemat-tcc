@@ -1,15 +1,14 @@
 #+TITLE: Reserva de Passagem
 
 Reserva de Passagem de ônibus, a tarefa /Flight Booker/ do [[https://eugenkiss.github.io/7guis/tasks/][7GUIs]] (=kiss2014=,
-§3.5, p. 25) com o tema trocado. As versões com as mesmas mudanças seguem a
-mesma especificação; as regras de domínio (formato de data, mensagens) ficam em
+§3.5, p. 25) com o tema trocado. As implementações seguem a mesma
+especificação; as regras de domínio (formato de data, mensagens) ficam em
 =dominio.ts=, compartilhado pelos projetos web, para que as implementações só
 difiram na coordenação e na tela. É a interface do envio que ignora o
 reenvio enquanto espera a resposta (ADRs 0002 e 0029), a política
-/exhaust/, que nenhuma outra interface tem. As pastas com =+volta=
-acrescentam a volta empurrada pela ida, a mudança comparada (ADR 0050),
-à primeira rodada e às colunas da rodada da refatoração, que o ADR 0029
-põe na Reserva e no Placar ao Vivo desde 05/12/2026.
+/exhaust/, que nenhuma outra interface tem. As colunas novas, que o
+ADR 0029 põe na Reserva e no Placar ao Vivo, ficam ao lado das de
+origem, em =nucleo/=.
 
 O servidor é simulado em =dominio.ts=, com a forma de uma chamada =fetch=:
 =enviarReserva=, que recebe a reserva e o sinal, devolve uma /Promise/ e aceita um
@@ -25,20 +24,18 @@ volta do zero, as duas regras comuns da primeira rodada (ADR 0029).
 
 As regras, as mensagens e os cenários que o teste de conformidade confere
 estão em =interfaces-graficas/openspec/specs/reserva-de-passagem/spec.md=,
-a especificação viva (OpenSpec); a mudança comparada entra como
-/delta spec/ em =interfaces-graficas/openspec/changes/=, e a de dentro de
-uma rodada edita o =spec.md= direto (=interfaces-graficas/AGENTS.md=).
+a especificação viva (OpenSpec); como cada mudança entra nela está em
+=interfaces-graficas/AGENTS.md=, seção "Mudança numa especificação".
 
 * Teste
 
-  O =conformidade.test.ts= combina os módulos de =cenarios/= pelas
-  mudanças no nome da pasta. Cada =it= corresponde a um cenário da
-  especificação composta em =openspec/specs/reserva-de-passagem/versoes/=,
+  O =conformidade.test.ts= roda os cenários de =cenarios/base.ts= em
+  cada pasta. Cada =it= corresponde a um cenário da especificação viva,
   e =npm run conferir-especificacao= confere a ligação. O teste troca os
   temporizadores da página por um relógio falso, e por isso não espera
   os 500 ms do servidor simulado; roda com =npm run conformidade --
   reserva-de-passagem=.
 
-  As capturas combinam =cenas.mts= e os módulos de =cenas/=. As
-  comparações entre pastas ficam em =comparacoes/=.
+  As capturas saem das cenas de =cenas.mts=. As comparações entre as
+  pastas dos passos da refatoração ficam em =comparacoes/=.
 

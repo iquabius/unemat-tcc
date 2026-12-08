@@ -111,12 +111,12 @@ registro.
    =this.mostrarErro("volta", erroNaVolta);=. A troca se fez por um
    script, igual nas três pastas, seguido do Prettier, que pôs a junção
    do Reservar numa linha só. Conformidade: 22 de 22, e as capturas
-   ficaram iguais às versionadas. O =.diff= da volta empurrada muda só
-   no contexto e nos hashes; no da duração, o erro da volta, que é o
-   mesmo nas duas pastas, continua no contexto, agora numa linha só, a
-   de =erroDaVolta=, no lugar das de =erroVolta=, de =erroOrdem= e da
-   escolha entre os dois, e a junção do Reservar passa de uma linha a
-   três.
+   ficaram iguais às versionadas. O =.diff= da volta empurrada mudava
+   só no contexto e nos hashes; no da duração, o erro da volta, que é o
+   mesmo nas duas pastas, continuava no contexto, agora numa linha só,
+   a de =erroDaVolta=, no lugar das de =erroVolta=, de =erroOrdem= e da
+   escolha entre os dois, e a junção do Reservar passava de uma linha a
+   três (os dois saíram em 2026-12-02).
 
 ** Fontes
 

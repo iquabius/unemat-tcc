@@ -174,9 +174,9 @@ de cada tecnologia o segue no commit dela.
 
 ### Interface nova
 
-A interface nova entra como *delta spec*,
-como a mudança comparada ("Mudança numa especificação", abaixo),
-para a especificação ser revisada antes do código:
+A interface nova entra como *delta spec*, pelos passos abaixo, que
+adaptam os de "Mudança numa especificação", para a especificação ser
+revisada antes do código:
 
 1. `npm run openspec -- new change especificar-<interface>`. O delta, em
    `specs/<interface>/spec.md`, tem o `## Purpose` (uma ou duas frases, com
@@ -195,36 +195,41 @@ para a especificação ser revisada antes do código:
 
 ### Mudança numa especificação
 
-A mudança comparada da rodada da refatoração (a volta empurrada pela
-ida da Reserva de Passagem e o filtro do Placar ao Vivo, ADR 0050, e,
-até 05/12/2026, a quarentena do Login), uma mudança no OpenSpec, entra
-como *delta spec*, pelos passos abaixo, e o delta arquivado é o que o
-texto cita como a mudança (ADR 0030). A rodada do código que cresce,
-que saiu da avaliação em 02/12/2026 (ADR 0029), fazia 12
-mudanças nas cinco interfaces, a quarentena e o filtro entre elas,
-sobre o código que crescia; a tag v0.13 guarda as pastas, os
-deltas e os testes delas.
+Nenhuma interface tem uma mudança no OpenSpec feita em pastas próprias
+desde o commit "Tira das interfaces as versões com a volta e com o
+filtro". A mudança comparada (a volta empurrada pela ida da Reserva
+de Passagem e o filtro do Placar ao Vivo, e, até 05/12/2026, a
+quarentena do Login) saiu da análise em 06/12/2026 (ADRs 0029 e
+0050), e as 14 pastas dela saíram do repositório nesse commit, com os
+`.diff`, os módulos de cenários e de cenas, a especificação em
+`versoes/` e os deltas arquivados; o commit anterior a ele os tem. A rodada do código que cresce, que saiu da avaliação em
+02/12/2026, fazia 12 mudanças nas cinco interfaces, a quarentena e o
+filtro entre elas, sobre o código que crescia; a tag v0.13 guarda as
+pastas, os deltas e os testes delas. Os comandos daqui ainda compõem
+as versões pelo nome da pasta, e as regras abaixo valem para a
+mudança que entrar assim: ela entra como *delta spec*, pelos passos
+abaixo, e o delta arquivado é o que o texto cita como a mudança (ADR
+0030).
 
 Cada versão, um nó do grafo das versões, é uma pasta, com o teste
 dela, e a saída de cada comparação vem do `git diff --no-index` entre
-duas pastas e se grava num `.diff`, sem commit nem ramo por versão
-(ADR 0050). As regras abaixo seguem as decisões do autor de 10/11/2026
+duas pastas e se grava num `.diff`, sem commit nem ramo por versão.
+Desde o commit "Tira das interfaces as versões com a volta e com o
+filtro", as únicas comparações gravadas são as dos passos da refatoração
+(seção "Rodada da refatoração e entorno do núcleo: uma pasta por
+versão"). As regras abaixo seguem as decisões do autor de 10/11/2026
 (tcc-q8bi).
 
 - **A pasta.** A versão fica ao lado da pasta da tecnologia, no mesmo
-  grupo, com as mudanças que ela tem depois de "+": a mudança comparada
-  sobre o código da primeira rodada em
-  `reserva-de-passagem/nucleo/react+volta/`, e, em cada passo da
-  rodada da refatoração, a refatoração numa pasta da coluna nova, como
-  `nucleo/react-reducer/`, e a mesma mudança na notação nova, como
-  `nucleo/react-reducer+volta/`; o primeiro passo de cada tecnologia
-  parte de `nucleo/<tecnologia>/`, e os outros, da coluna do passo
-  anterior (seção "Rodada da refatoração e entorno do núcleo: uma
-  pasta por versão"). A primeira rodada fica
-  em `nucleo/<tecnologia>/`. Na mesma profundidade, os caminhos
+  grupo, com as mudanças que ela tem depois de "+", como
+  `nucleo/<tecnologia>+<mudança>/`; a refatoração fica numa pasta da
+  coluna nova, como `nucleo/react-reducer/`. O primeiro passo de cada
+  tecnologia parte de `nucleo/<tecnologia>/`, e os outros, da coluna
+  do passo anterior (seção "Rodada da refatoração e entorno do núcleo:
+  uma pasta por versão"). Na mesma profundidade, os caminhos
   relativos ao `dominio.ts`, ao `estilo.css` e à `pagina.ts` não
   mudam, e a saída do `git diff` mostra só a mudança. O nome curto de
-  cada mudança, uma palavra sem acento, se fixa na tcc-p5s6.
+  cada mudança é uma palavra sem acento.
 - **O que fica na interface.** O `dominio.ts` e o `estilo.css` são um
   por interface e crescem com as mudanças: a regra que uma mudança
   altera ganha um nome novo, e o antigo fica enquanto uma pasta o usar;
@@ -255,7 +260,7 @@ duas pastas e se grava num `.diff`, sem commit nem ramo por versão
   `cenas/<mudança>.mts` exporta `cenas` e acrescenta ou substitui
   cenas pelo nome.
 - **Os `.diff`.** `<interface>/comparacoes/<origem>..<destino>.diff`
-  (`react..react+volta.diff`), gravados por um script a partir da
+  (`react..react-reducer.diff`), gravados por um script a partir da
   lista das arestas do grafo, só com os arquivos versionados (sem
   `dist/` nem `node_modules/`) e sem o `README.org` da pasta (seção
   "Receita, fontes e registro de cada mudança"), e conferidos por um
@@ -349,24 +354,15 @@ autor de 10/11/2026, tcc-q6zr).
 
 ### O que se mede e o que é achado
 
-A viscosidade se mede na mesma mudança, feita de fato dos dois lados de
-cada comparação (ADR 0050): a de repetição, na saída do `git diff
---no-index`, e a de efeito dominó, no registro das edições na ordem em
-que se fizeram, com a condição que cada uma deixou falsa e o que a
-acusou. A saída que conta é a menor que se achou no uso que a
-documentação de cada tecnologia recomenda (ADR 0050):
-
-- a base é fixa: o código da primeira rodada, com o contrato, e, na
-  rodada da refatoração, o de cada coluna nova, refatorado a partir
-  dele, e nenhum se reescreve para encurtar a saída;
-- valem só as formas com o que a tecnologia traz, e o contrato de
-  responsabilidades continua valendo depois da mudança;
-- antes da leitura, outro agente tenta encurtar a saída de cada
-  mudança comparada, e a mais curta que ele achar passa a ser a que
-  conta;
-- se outra forma mudar a ordem entre as tecnologias, as duas ficam no
-  `README.org` da pasta, e a DC não atribui a diferença ao modelo de
-  programação.
+A viscosidade se conta pela repetição no código pronto, em quantos
+lugares uma mesma decisão aparece no código escrito, e o efeito
+dominó fica sem leitura (ADR 0050, revisto em 06/12/2026, quando a
+mudança comparada saiu). A base é fixa: o código de cada
+implementação, com o contrato de responsabilidades, no uso que a
+documentação da tecnologia recomenda, e nenhum se reescreve para mudar
+a contagem; nas colunas com forma de controle, que a documentação não
+mostra, essa forma fica como o passo a fixou. O que conta como uma
+mesma decisão se fixa no plano da leitura, antes dela.
 
 O resto do caminho do agente (o que ele leu, as rotas que
 abandonou, as tentativas) é achado, e não medida: vai ao `README.org`
@@ -418,8 +414,7 @@ quebraria, vale o contrato, e o `README.org` diz a forma recusada.
 ### O registro por pasta: `README.org`
 
 Cada pasta de implementação ou de versão
-(`reserva-de-passagem/nucleo/react/`, `nucleo/react+volta/`,
-`nucleo/react-reducer+volta/`) tem um `README.org` ao lado do código,
+(`reserva-de-passagem/nucleo/react/`, `nucleo/react-reducer/`) tem um `README.org` ao lado do código,
 no git, que entra no commit da pasta. O nome segue a convenção dos
 arquivos de nome padronizado (`README.org`, `AGENTS.md`), e as
 minúsculas ficam para os nomes que o projeto inventa. A nota da tarefa
@@ -427,8 +422,8 @@ do `bd` só aponta para ele. É outro arquivo que o `README.org` da
 interface, que fica com a apresentação (seção "Especificação:
 OpenSpec").
 
-Na pasta copiada da versão anterior, por uma mudança comparada ou
-por um passo da rodada da refatoração, o `README.org` registra o que a criou,
+Na pasta copiada da versão anterior, por um passo da rodada da
+refatoração ou por uma mudança em pasta própria, o `README.org` registra o que a criou,
 e não o da anterior: ele começa um arquivo novo, que aponta para o da
 anterior. Na primeira rodada, a pasta se edita no lugar, e o
 `README.org` ganha uma seção por mudança dentro da rodada, na ordem dos
@@ -460,13 +455,15 @@ O que ele registra, em toda pasta:
   "Teste de conformidade na web", último item) com o resultado;
 - o que ficou para o autor confirmar.
 
-Na mudança comparada e nos passos da rodada da refatoração, para a
-viscosidade e as DCs da modificação, também:
+Nos passos da rodada da refatoração e na mudança em pasta própria,
+para as DCs da modificação, também:
 
 - cada edição, na ordem, com o arquivo e se ela faz a mudança ou só
   restaura a consistência que outra quebrou, a de efeito dominó
   (Blackwell e Green 2003, p. 115), e, nesta, a condição que ficou
-  falsa e o que a acusou, o `tsc` ou o cenário (ADR 0050);
+  falsa e o que a acusou, o `tsc` ou o cenário; desde 06/12/2026, o
+  efeito dominó fica sem leitura (ADR 0050), e o registro dele é
+  achado, como o resto do caminho do agente;
 - as repetições da mesma edição;
 - o que o agente leu ou buscou antes de editar (dependências ocultas e
   visibilidade);
@@ -529,7 +526,7 @@ as pastas da coluna `web-component-effect` os registraram de novo no
   diz, no Derivado, de que regra sai cada derivado.
 - As escolhas de projeto seguem um contrato de responsabilidades comum
   às tecnologias da interface, fixado antes da leitura da primeira
-  rodada e mantido depois da mudança comparada (ADR 0048): quem
+  rodada e mantido nos passos da refatoração (ADR 0048): quem
   guarda cada estado, onde fica o derivado, quem recebe o evento e
   altera o estado, de que forma o estado chega à tela e quanto cada
   componente abrange. A forma comum é a que a documentação de uma das
@@ -592,10 +589,14 @@ as pastas da coluna `web-component-effect` os registraram de novo no
   muda por `textContent`,
   atributos e `hidden` nos nós já montados, e a coleção que muda se
   altera no lugar: a linha nova entra por `append`, a que sai, por
-  `remove()`, e a que o filtro tira da vista ganha `hidden`, como no Placar ao Vivo;
+  `remove()`, e a que só sai da vista ganha `hidden`, como as linhas
+  que o filtro do Placar ao Vivo escondia no Web Component até
+  05/12/2026;
   quando uma regra de `display` do `estilo.css` venceria o `hidden`, o
   mesmo arquivo traz a regra `[hidden]` com
-  `display: none !important`, como o do Placar ao Vivo. Nenhum dado
+  `display: none !important`, como o do Placar ao Vivo trazia até o
+  commit "Tira do domínio e do estilo o que só a volta e o filtro
+  usavam". Nenhum dado
   entra no `innerHTML`: o texto vai por `textContent` ou pelo `append`
   de um texto, que também cria um nó de texto, e o tratador de
   um item, por `addEventListener` no elemento criado, e não por
@@ -729,19 +730,18 @@ passo chega a uma implementação nova, numa subpasta própria ao lado da
 de que parte, porque as leituras comparam as duas: o React e o Solid
 nas três orquestrações e o React com derivados no RxJS (ADRs 0013 e
 0029; os nomes, decisões do autor em 31/10/2026 e 08/11/2026). Cada
-passo parte da versão sem a mudança
-comparada e dá duas pastas por interface, a refatoração e a mesma
-mudança feita na notação nova, para a viscosidade (ADR 0050): na
-Reserva, `react-reducer/` e `react-reducer+volta/`, 20 pastas nos
-cinco passos das duas interfaces (seção "Mudança numa especificação").
-Cada pasta passa no teste de conformidade e nas cenas que o nome dela
-compõe, a base e os módulos das mudanças depois do "+" (seção
-"Mudança numa especificação"): `react-reducer/` nos de `react/`, e
-`react-reducer+volta/` nos de `react+volta/`. O nome da coluna (`react-reducer`) entra no
-`TECNOLOGIAS` do `implementacoes-web.mts` no commit da primeira pasta
-dela; os *workspaces* do `package.json` já cobrem toda subpasta de
-`nucleo/` e de `entorno/`. As colunas, em `nucleo/`, que nas pastas
-levam as mudanças depois do "+":
+passo dá uma pasta por interface, dez nos cinco passos das duas
+interfaces, e cada uma passa no mesmo teste de conformidade e nas
+mesmas cenas da pasta de que parte. Até 06/12/2026, cada passo dava
+a mudança comparada feita na notação nova, como
+`react-reducer+volta/`, pasta que saiu do repositório com o commit
+"Tira das interfaces as versões com a volta e com o filtro" (ADRs
+0029 e 0050; seção
+"Mudança numa especificação"). O nome da coluna
+(`react-reducer`) entra no `TECNOLOGIAS` do `implementacoes-web.mts`
+no commit da primeira pasta dela; os *workspaces* do `package.json` já
+cobrem toda subpasta de `nucleo/` e de `entorno/`. As colunas, em
+`nucleo/`:
 
 - `react-reducer/`, a partir do React: a orquestração, de atribuição a
   mensagem, pela receita de três passos da documentação do React
@@ -920,7 +920,7 @@ e todas passam.
 Com `--por-pasta`, em qualquer posição entre os filtros (`npm run
 conformidade -- --por-pasta placar-ao-vivo`), o comando imprime no fim
 uma linha por pasta escolhida, com os cenários aprovados e os da
-especificação dela, como `placar-ao-vivo/react+filtro: 23 de 23`, e,
+especificação dela, como `placar-ao-vivo/react-reducer: 17 de 17`, e,
 com problema, em quantos cenários apareceu cada motivo, como `37 de 38,
 1 falhou`, numa ordem fixa. A linha conta cenários, e não execuções: o
 cenário que roda duas vezes não conta como aprovado, e a falha de uma
@@ -936,9 +936,9 @@ um cenário sem requisito), o deixa sem resumo. A
 pasta cuja interface não tem teste ou `spec.md` diz isso na linha
 dela. A contagem sai da mesma execução do Vitest e da mesma
 conferência, sem rodar o teste uma vez por pasta. É a contagem que o
-`README.org` de uma pasta registra, como os das pastas do filtro do
-Placar ao Vivo ("Conformidade desta pasta: 23 de 23") e os da Reserva de Passagem
-("22 de 22"), e que a mensagem do commit da pasta cita.
+`README.org` de uma pasta registra, como o de
+`placar-ao-vivo/nucleo/react-reducer/` ("Conformidade desta pasta: 17
+de 17"), e que a mensagem do commit da pasta cita.
 
 O `bin/testes-da-revisao.py` o roda nas interfaces que o ramo muda.
 
@@ -1142,7 +1142,12 @@ decisão do autor, com as capturas; o commit anterior ao da remoção o tem, com
 as pastas `<interface>/fora/web-component-signals/`. O Login com
 Quarentena saiu do delineamento e do repositório em 05/12/2026 (ADR
 0002), com as pastas, a especificação e os deltas arquivados; o commit
-anterior ao da remoção tem a pasta `login-com-quarentena/`. Até 25/10/2026, o
+anterior ao da remoção tem a pasta `login-com-quarentena/`. As 14
+pastas da mudança comparada, `<pasta>+volta/` na Reserva de
+Passagem e `<pasta>+filtro/` no Placar ao Vivo, saíram com o commit
+"Tira das interfaces as versões com a volta e com o filtro" (ADRs
+0029 e 0050), com os `.diff`, as capturas, a especificação em
+`versoes/` e os deltas arquivados; o commit anterior a ele as tem. Até 25/10/2026, o
 código que saía ia para uma pasta
 `fora-da-analise/`, congelado; a pasta saiu inteira, com a Lista
 filtrável, o Carrinho, o Quadro de tarefas, o conversor de moedas, o
