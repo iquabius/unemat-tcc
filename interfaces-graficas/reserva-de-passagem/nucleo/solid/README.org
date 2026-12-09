@@ -1,7 +1,7 @@
 #+TITLE: Reserva de Passagem, Solid: registro das mudanças
 
-Registro das mudanças desta pasta na primeira rodada, uma seção por
-mudança, na ordem dos commits, pela regra de
+Registro das mudanças desta pasta, uma seção por mudança, na ordem
+dos commits, pela regra de
 =interfaces-graficas/AGENTS.md=, seção "Receita, fontes e registro de
 cada mudança". O código anterior da pasta é de antes da regra e não tem
 registro.

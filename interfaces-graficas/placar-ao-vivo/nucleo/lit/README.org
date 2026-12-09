@@ -1,7 +1,7 @@
 #+TITLE: Placar ao Vivo, Lit: registro das mudanças
 
-Registro das mudanças desta pasta na primeira rodada, uma seção por
-mudança, na ordem dos commits, pela regra de
+Registro das mudanças desta pasta, uma seção por mudança, na ordem
+dos commits, pela regra de
 =interfaces-graficas/AGENTS.md=, seção "Receita, fontes e registro de
 cada mudança": a seleção do jogo, o painel de detalhe e a barra
 "Anterior"/"Próximo" (tcc-n2nx), e, em 2026-11-11, o =andar= que

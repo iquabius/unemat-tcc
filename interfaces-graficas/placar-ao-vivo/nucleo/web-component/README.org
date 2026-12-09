@@ -1,7 +1,7 @@
 #+TITLE: Placar ao Vivo, Web Component: registro das mudanças
 
-Registro das mudanças desta pasta na primeira rodada, uma seção por
-mudança, na ordem dos commits, pela regra de
+Registro das mudanças desta pasta, uma seção por mudança, na ordem
+dos commits, pela regra de
 =interfaces-graficas/AGENTS.md=, seção "Receita, fontes e registro de
 cada mudança": a seleção do jogo, o painel de detalhe e a barra
 "Anterior"/"Próximo" (tcc-n2nx), e, em 2026-11-11, o =andar= que
@@ -221,8 +221,8 @@ regra e não tem registro.
      de baixo".
 
    O defeito da seleção pela posição, e não pelo código, não se pôde
-   introduzir com efeito: os jogos não mudam de ordem na primeira
-   rodada, e a posição e o código dão a mesma linha.
+   introduzir com efeito: os jogos não mudam de ordem, e a posição e o
+   código dão a mesma linha.
 
 ** Onde a fonte diverge da especificação
 
