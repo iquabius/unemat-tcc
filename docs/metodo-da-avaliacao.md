@@ -1,7 +1,7 @@
 # Método da avaliação: rótulo, DCs e tamanho das interfaces
 
 Fontes. Reúne as fontes que sustentam como a metodologia da introdução
-descreve a avaliação: o rótulo do método, o 7GUIs como origem de quatro
+descreve a avaliação: o rótulo do método, o 7GUIs como origem de três
 interfaces, as DCs, o limite das interfaces pequenas, as rodadas e como
 aplicar as DCs a código, com o trecho e a página. O que o delineamento
 controla está em `docs/delineamento.md`; a forma da introdução, em
