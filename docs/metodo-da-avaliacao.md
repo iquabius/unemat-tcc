@@ -376,9 +376,9 @@ projeto, e a API nova da plataforma fica sem fonte na tabela. Nenhuma
 das fontes mede a diferença entre modelos de programação depois de uma
 refatoração, e nenhuma sustenta que a biblioteca oficial ajude mais que
 a de terceiros ou que a biblioteca facilite a entrada de quem chega ao
-projeto. O que a análise pela notação não mede, o custo de manter a
-dependência e o tempo de aprender, também é trabalho futuro, com
-pessoas.
+projeto. O custo de manter a dependência e o tempo de aprender a
+biblioteca ficam no custo da decisão, como o que a análise pela notação
+não mede (ADR 0029).
 
 | Fonte | Trecho | Onde | Uso |
 |---|---|---|---|
