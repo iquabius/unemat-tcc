@@ -12,6 +12,9 @@ registro dela está em =../web-component/README.org=.
 
 * Ambiente
 
+  O da seleção do jogo, em 2026-11-10; a pasta passou ao =solid-js=
+  2.0.4 em 2026-12-03.
+
   - Agente: Claude Code, no Opus 5.5 com esforço médio, sem servidor de
     linguagem (a tcc-z1k2 ainda não o ligou): os erros de tipo vêm só do
     =tsc= do build.
