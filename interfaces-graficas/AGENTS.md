@@ -58,8 +58,9 @@ serve as implementações, e as dependências (`package.json` e
    npm run capturas -- --conferir <interface>
    ```
 
-   Sem `<interface>`, confere todas. O comando não grava nada: compara as
-   imagens geradas agora com as versionadas em
+   Sem `<interface>`, confere todas. O comando não toca nas capturas
+   versionadas: grava as imagens numa pasta temporária, compara-as com as
+   versionadas em
    `interfaces-graficas/<interface>/capturas/` e sai com erro se alguma
    mudou, é nova ou sumiu.
 2. Se o comando avisar que uma cena difere entre versões com as mesmas
