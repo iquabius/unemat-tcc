@@ -309,12 +309,14 @@ de nome junto dela (a reformatação feita por uma ferramenta vai sozinha
 quando muda tantos arquivos que a saída do `git diff` não deixa ver a
 outra mudança, e a que muda poucos pode ir no commit da mudança que a
 pede, porque o commit à parte só serve para deixar ver a mudança,
-decisão do autor de 07/12/2026; só o commit que só reformata entra no
-`.git-blame-ignore-revs`, com a exceção que o `readme.org` diz; no texto, uma mudança lógica é uma decisão do autor ou um
-grupo do mesmo elo, e a carona vai num commit próprio); nada que um commit seguinte corrija (o que corrige um commit do
-ramo entra nele: `--amend` no último, `--fixup` nos outros, que o passo
-5 de "Código: ramo, revisão, merge" condensa), salvo o commit do teste
-vermelho de propósito do TDD, que o commit seguinte deixa verde
+decisão do autor de 07/12/2026; o que entra no `.git-blame-ignore-revs`,
+o commit em que nenhuma linha mudada tem autoria a preservar, o
+`readme.org` diz; no texto, uma mudança lógica é uma decisão do autor
+ou um grupo do mesmo elo, e a carona vai num commit próprio); nada que
+um commit seguinte corrija (o que corrige um commit do ramo entra nele:
+`--amend` no último, `--fixup` nos outros, que o passo 5 de "Código:
+ramo, revisão, merge" condensa), salvo o commit do teste vermelho de
+propósito do TDD, que o commit seguinte deixa verde
 (`docs/processo/laco-de-operacao.md`, seção "A força"), e o commit
 consertado pelo par novo do conserto sob o TDD que pede teste novo, no
 fim do ramo (passo 4); a mensagem diz o problema, o porquê e como foi

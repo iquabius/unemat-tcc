@@ -1051,9 +1051,9 @@ conferir-formatacao` falha se algum arquivo estiver fora do padrão. Rode o
 arquivos que a saída do `git diff` não deixa ver a outra mudança vai num
 commit à parte, sem lógica, com as capturas conferidas; a que muda poucos
 pode ir no commit da mudança que a pede, porque o commit à parte só
-serve para deixar ver a mudança (decisão do autor de 07/12/2026). Só o commit à
-parte entra no `.git-blame-ignore-revs`, também quando cria a configuração
-do formatador junto da saída que ela gera (`readme.org`).
+serve para deixar ver a mudança (decisão do autor de 07/12/2026). O que
+entra no `.git-blame-ignore-revs` o `readme.org` da raiz diz: o commit
+em que nenhuma linha mudada tem autoria a preservar.
 
 O lint é o ESLint 10.14.0, com o `typescript-eslint` 8.72.2 e o
 `@vitest/eslint-plugin` 1.6.28, fixados em

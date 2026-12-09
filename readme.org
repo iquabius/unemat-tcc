@@ -536,13 +536,21 @@
    git config hook.preencher-org.command '[ ! -x bin/preencher-org.sh ] || bin/preencher-org.sh --staged'
    #+end_src
 
-   O commit que só reformata entra no =.git-blame-ignore-revs=, que o GitHub lê
-   sozinho e o =git blame= local, com =blame.ignoreRevsFile=. O que leva a
-   reformatação junto de outra mudança fica de fora, porque o =git blame=
-   pularia também as linhas dessa mudança. A exceção é o commit que cria a
-   configuração do formatador junto da saída que ela gera: o arquivo novo
-   não tem linha anterior para onde o =git blame= mandar as linhas dele, e
-   ele entra. O =git blame= falha num ramo que ainda não tem esse arquivo:
+   O =.git-blame-ignore-revs=, que o GitHub lê sozinho e o =git blame= local,
+   com =blame.ignoreRevsFile=, recebe o commit em que nenhuma linha mudada tem
+   autoria a preservar (decisão do autor de 07/12/2026). Entram o commit que
+   só reformata, cujas linhas o =git blame= tenta atribuir ao commit anterior
+   que mudou a linha ou as vizinhas, e o que cria a configuração do
+   formatador junto da saída que ela gera, cujo arquivo novo não tem linha
+   anterior e fica com o commit ignorado. A linha que o =git blame= tenta
+   atribuir e não consegue também fica com ele, marcada com =*= só com o
+   =blame.markUnblamableLines=. Os dois entram também quando regravam as
+   saídas geradas, como os =comparacoes/*.diff= do =npm run comparacoes=.
+   Fica de fora o commit que leva a reformatação junto de outra mudança,
+   porque o =git blame= poderia atribuir a commits anteriores também as
+   linhas dessa mudança. Esta é a regra; as instruções que falam do
+   arquivo remetem a ela. O =git blame= falha num ramo que ainda não tem
+   esse arquivo:
 
    #+begin_src fish
    git config blame.ignoreRevsFile .git-blame-ignore-revs
