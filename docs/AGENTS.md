@@ -4,7 +4,7 @@ O ponto de entrada é `docs/README.md`: o mapa das notas pelo elo do
 argumento, as fontes centrais (o `peso` do `refs.bib`), onde guardar um
 trecho novo e a legenda das notas de fontes. Nota nova entra nele, e a
 tabela das centrais muda com o peso. Na raiz de `docs/` ficam as notas
-que seguram um elo do argumento ou se leem em toda rodada; as de apoio
+que seguram um elo do argumento ou se leem em toda a análise; as de apoio
 ficam numa pasta por tipo de material: `docs/bibliografia/` (fontes de
 apoio e as buscas), `docs/plataformas/` (uma nota por plataforma, com as
 tecnologias) e `docs/processo/` (o projeto e as ferramentas), decisão

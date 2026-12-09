@@ -87,7 +87,7 @@ tabelas acima e em "As notas".
 ## As notas
 
 Na raiz ficam as notas que seguram um elo do argumento ou se leem em
-toda rodada; em três subpastas, as de apoio, uma por tipo de material.
+toda a análise; em três subpastas, as de apoio, uma por tipo de material.
 
 Na raiz:
 
@@ -250,7 +250,7 @@ diz quando a cópia sem procedência se cita.
   centrais, e fecha pela seção "Histórico", com a origem e as mudanças
   de lugar.
 - A nota nova fica na raiz se segurar um elo do argumento ou se ler em
-  toda rodada; senão, na pasta do material dela: `bibliografia/`,
+  toda a análise; senão, na pasta do material dela: `bibliografia/`,
   `plataformas/` ou `processo/`.
 - As seções não têm número. A referência cita o título:
   `docs/x.md`, seção "Título".
