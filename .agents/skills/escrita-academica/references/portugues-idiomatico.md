@@ -180,6 +180,7 @@ especificações.
 | a busca larga (*broad search*) | a varredura, a busca ampla | "Largo" tem o sentido de amplo, mas a Folha não junta "larga" a busca nem a pesquisa, e diz "ampla pesquisa". "Em larga escala" é locução registrada, no sentido de quantidade. Exemplo trabalhado na seção "Decalque". | Michaelis, largo; Aulete, largo; CHAVE, busca larga; SBC, varredura; escolha do autor (02/11/2026) |
 | o brief do subagente, escreva o brief | o pedido do subagente, escreva o pedido | Estrangeirismo cru, e não decalque: o VOLP só registra "briefing", entre os estrangeirismos, e a Folha não usa "brief". "Resumo", que o autor considerou primeiro, é a condensação de um texto mais longo, e nas skills de fatos "um resumo" do agente é relato, que nunca prova sozinho. "Instruções", a escolha de 02/11/2026, esbarra em "instruções para agentes", o AGENTS.md; "pedido" é a palavra do dia a dia e já nomeava, nas regras, o texto que abre a sessão ("o pedido da sessão"). | VOLP, brief; Michaelis, briefing e resumo; CHAVE, brief; escolha do autor (02/11/2026, trocada em 08/11/2026) |
 | a forma dominante de propagar eventos (*the dominant way of propagating events*) | o recurso predominante para propagar eventos | Para "mais usado, que prevalece", o texto técnico brasileiro diz "predominante" ("o uso de simuladores é predominante", "a arquitetura de microsserviços tornou-se predominante"). "Dominante" também aparece na SOL ("técnica dominante", "padrão dominante"), mas puxa para domínio e poder, e lido ao lado de "dominant" soa decalque; "conjunto dominante" é o termo de grafos. | WSCAD; WTF; preferência do autor (08/10/2026) |
+| a correção do programa (*correctness*), como em "dão mais importância ao poder de expressão do que à correção" | a corretude do programa | No sentido de *correctness*, a garantia de que o programa está correto, "correção" se lê como o ato de corrigir, que é a acepção 1 do Michaelis; "atributo do que é correto" vem só na 2. Na BDTD, "correção de programas" sem aspas abre pela correção de exercícios e de erros (Martini, USP, 2012; Jesus, UFS, 2018) e segue pelos programas de correção de fluxo escolar; entre aspas, quatro dos 11 resultados mostram no trecho o sentido de *correctness*, de 1989 a 2004 ("provas de correção dos programas", Zavaleta Gavidia, 1997). "Corretude" dá 185 resultados, e os primeiros estão no sentido técnico ("raciocinar sobre sua corretude", Cardoso, UFPel, 2023; "a corretude de um sistema robótico", Mendonça, UFPE, 2025). O VOLP, o Michaelis e o Aulete não registram "corretude"; o Priberam, sim. | BDTD, corretude; Michaelis, correção; VOLP, corretude; escolha do autor (26/11/2026) |
 
 ## Fontes
 
@@ -309,3 +310,35 @@ especificações.
   Manda evitar abreviaturas no texto corrido; o termo que se repete pode
   ser abreviado depois da primeira ocorrência por extenso. Lido em
   08/10/2026.
+- BDTD, corretude: Biblioteca Digital Brasileira de Teses e
+  Dissertações, busca em todos os campos.
+  https://bdtd.ibict.br/vufind/Search/Results?lookfor=corretude&type=AllFields:
+  185 resultados; os dois primeiros são "Um Formalismo de Gramática de
+  Grafos para Corretude de Memória Transacional de Software" (Cardoso,
+  UFPel, 2023), cujo resumo diz "raciocinar sobre sua corretude", e
+  "Investigando a corretude de um sistema robótico via RoboChart"
+  (Mendonça, UFPE, 2025). "correção de programas" sem aspas: 5.691
+  resultados, abertos por "Ferramenta para correção automática de
+  exercícios de programação" (Martini, USP, 2012) e "Uma abordagem para
+  auxiliar a correção de erros de programadores iniciantes" (Jesus,
+  UFS, 2018), seguidos de programas de correção de fluxo escolar. Entre
+  aspas: 11 resultados; quatro mostram no trecho o sentido de
+  *correctness*, de 1989 a 2004 (Zavaleta Gavidia, 1997, "as provas de
+  correção dos programas são mais fáceis que nas linguagens
+  imperativas"), e um quinto, sobre lógica de Hoare (Imperial, 2004),
+  traz o termo só no assunto. Os 185 de "corretude" não foram
+  classificados pelo sentido. Consultado em
+  26/11/2026.
+- Michaelis, correção: verbetes "correção" e "corretude" no Michaelis
+  Dicionário Brasileiro da Língua Portuguesa.
+  https://michaelis.uol.com.br/moderno-portugues/busca/portugues-brasileiro/correção/:
+  acepção 1, "Ação de corrigir"; acepção 2, "Atributo do que é
+  correto"; antônimo, nas acepções 1 a 4, "incorreção".
+  https://michaelis.uol.com.br/moderno-portugues/busca/portugues-brasileiro/corretude/:
+  "O verbete não foi encontrado". Conferidos em 26/11/2026.
+- VOLP, corretude: a mesma busca no vocabulário. Para "corretude",
+  "Nenhum resultado encontrado". Aulete (https://aulete.com.br/corretude):
+  'Não foi encontrado o verbete "corretude"'. Priberam
+  (https://dicionario.priberam.org/pt-br/corretude): substantivo
+  feminino, "Qualidade do que é ou está correto", de correto + -ude.
+  Conferidos em 26/11/2026.
