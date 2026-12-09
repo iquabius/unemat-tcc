@@ -1383,11 +1383,12 @@ class Skill(Base):
                               "não deixa ver a outra mudança",
                               "a que muda poucos pode ir no commit da "
                               "mudança que a pede",
-                              "entra no .git-blame-ignore-revs o commit em "
-                              "que nenhuma linha mudada tem autoria a "
-                              "preservar (readme.org)")
+                              "o que entra no .git-blame-ignore-revs, o "
+                              "readme.org diz")
                   if e not in r]
         self.assertEqual(faltam, [])
+        # o critério fica só no readme.org, e o lembrete remete a ele
+        self.assertNotIn("autoria a preservar", r)
 
     def test_comando_de_barra_conta(self):
         self.transcript([{"type": "user", "message": {
