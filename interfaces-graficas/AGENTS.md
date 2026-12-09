@@ -208,8 +208,9 @@ filtro". A mudança comparada (a volta empurrada pela ida da Reserva
 de Passagem e o filtro do Placar ao Vivo, e, até 05/12/2026, a
 quarentena do Login) saiu da análise em 06/12/2026 (ADRs 0029 e
 0050), e as 14 pastas dela saíram do repositório nesse commit, com os
-`.diff`, os módulos de cenários e de cenas, a especificação em
-`versoes/` e os deltas arquivados; o commit anterior a ele os tem. A rodada do código que cresce, que saiu da avaliação em
+`.diff`, os módulos de cenários e de cenas, as capturas, a
+especificação em `versoes/` e os deltas arquivados; o commit anterior
+a ele os tem. A rodada do código que cresce, que saiu da avaliação em
 02/12/2026, fazia 12 mudanças nas cinco interfaces, a quarentena e o
 filtro entre elas, sobre o código que crescia; a tag v0.13 guarda as
 pastas, os deltas e os testes delas. Os comandos daqui ainda compõem
@@ -1193,9 +1194,8 @@ Quarentena saiu do delineamento e do repositório em 05/12/2026 (ADR
 anterior ao da remoção tem a pasta `login-com-quarentena/`. As 14
 pastas da mudança comparada, `<pasta>+volta/` na Reserva de
 Passagem e `<pasta>+filtro/` no Placar ao Vivo, saíram com o commit
-"Tira das interfaces as versões com a volta e com o filtro" (ADRs
-0029 e 0050), com os `.diff`, as capturas, a especificação em
-`versoes/` e os deltas arquivados; o commit anterior a ele as tem. Até 25/10/2026, o
+"Tira das interfaces as versões com a volta e com o filtro", e a seção
+"Mudança numa especificação" diz o que saiu com elas. Até 25/10/2026, o
 código que saía ia para uma pasta
 `fora-da-analise/`, congelado; a pasta saiu inteira, com a Lista
 filtrável, o Carrinho, o Quadro de tarefas, o conversor de moedas, o
