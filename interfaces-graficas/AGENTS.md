@@ -215,10 +215,12 @@ a ele os tem. A rodada do código que cresce, que saiu da avaliação em
 02/12/2026, fazia 12 mudanças nas cinco interfaces, a quarentena e o
 filtro entre elas, sobre o código que crescia; a tag v0.13 guarda as
 pastas, os deltas e os testes delas. Os comandos daqui ainda compõem
-as versões pelo nome da pasta, e as regras abaixo valem para a
-mudança que entrar assim: ela entra como *delta spec*, pelos passos
-abaixo, e o delta arquivado é o que o texto cita como a mudança (ADR
-0030).
+as versões pelo nome da pasta, e as regras da versão em pasta própria,
+abaixo, ficam como registro do fluxo de antes até a tcc-1n13 tirar o
+mecanismo: o ADR 0030 deixa o delta só na interface nova, e a mudança
+em pasta própria que voltar dos trabalhos futuros o reabre. Continuam
+valendo o parágrafo da mudança que edita a especificação direto e os
+"Passos do *delta spec*", que a interface nova adapta.
 
 Cada versão, um nó do grafo das versões, é uma pasta, com o teste
 dela, e a saída de cada comparação vem do `git diff --no-index` entre
