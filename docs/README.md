@@ -239,12 +239,12 @@ Decisões: `docs/adr/`.
 
 A página citada é a impressa, salvo onde a nota diz outra; a relação com
 a página do PDF, quando difere, vem no começo da seção. As cópias das
-fontes ficam em `acervo/` do checkout principal, fora do git do TCC
-(ADR 0038), e de onde veio cada uma, com o link e a data do download,
-em `acervo/procedencia.tsv`, a única coisa do acervo versionada no git
-do TCC; o resto, menos os PDFs, vai ao repositório privado do próprio
-acervo, com o git em `acervo/.git` (ADR 0052). O ADR 0039 diz quando a cópia sem procedência se
-cita.
+fontes ficam em `acervo/` do checkout principal, fora do git do TCC (ADR
+0038), e de onde veio cada uma, com o link e a data do download, em
+`acervo/procedencia.tsv`, a única coisa do acervo versionada no git do
+TCC; o resto, menos os PDFs, vai ao repositório privado do próprio
+acervo, com o git em `acervo/.git` (ADR 0052). O ADR 0039 diz quando a
+cópia sem procedência se cita.
 
 ## Convenções
 

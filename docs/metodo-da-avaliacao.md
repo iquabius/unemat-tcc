@@ -499,19 +499,18 @@ Levantado em 12/10/2026.
 Conclusão: nenhuma fonte do TCC tem uma palavra só para "o resultado
 mudou entre condições", e por isso o trabalho descreve, com particípios:
 desde 06/12/2026, na linha de cada DC da tabela-síntese, a diferença de
-propagação entre o React e o Solid, de um lado a outro do quadrado,
-fica mantida, ampliada, reduzida, anulada, invertida ou surgida (ADR
-0017). Até 06/12/2026, a linha dizia o mesmo da diferença entre os
-modelos de uma rodada a outra, e a célula dizia se a posição do modelo
-subia, descia ou ficava igual (decisão do autor em 12/10/2026, com os
-nomes de 14/10/2026, ADR 0017), salvo na rodada da refatoração desde
-07/11/2026: nela, a linha já dizia a diferença de um lado a outro do
-quadrado, e a célula comparava também a coluna a que cada passo chegava
-com a de que ele partia (ADR 0017; decisão do autor em 07/11/2026). Os
-três primeiros valores da lista
-original ("persiste, encolhe ou desaparece") são do autor; "cresce",
-"se inverte" e "surge" foram acrescentados na discussão, e nenhuma fonte define a
-lista.
+propagação entre o React e o Solid, de um lado a outro do quadrado, fica
+mantida, ampliada, reduzida, anulada, invertida ou surgida (ADR 0017).
+Até 06/12/2026, a linha dizia o mesmo da diferença entre os modelos de
+uma rodada a outra, e a célula dizia se a posição do modelo subia,
+descia ou ficava igual (decisão do autor em 12/10/2026, com os nomes de
+14/10/2026, ADR 0017), salvo na rodada da refatoração desde 07/11/2026:
+nela, a linha já dizia a diferença de um lado a outro do quadrado, e a
+célula comparava também a coluna a que cada passo chegava com a de que
+ele partia (ADR 0017; decisão do autor em 07/11/2026). Os três primeiros
+valores da lista original ("persiste, encolhe ou desaparece") são do
+autor; "cresce", "se inverte" e "surge" foram acrescentados na
+discussão, e nenhuma fonte define a lista.
 
 Desde 06/12/2026, a viscosidade ocupa uma linha, a da repetição,
 contada pelos lugares em que uma mesma decisão aparece no código
