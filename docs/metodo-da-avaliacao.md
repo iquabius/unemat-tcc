@@ -772,7 +772,7 @@ trabalho:
   o efeito da biblioteca (o RxJS e, até 05/12/2026, o Effect) com o do
   modelo de programação (de 29/10/2026 a 31/10/2026, quando a rodada da
   refatoração media a biblioteca do ecossistema, o ADR 0029 dizia que a
-  conclusão dela era "no ecossistema típico");
+  conclusão dela se lia "nessa forma");
 - tomar os comentários das implementações por notação secundária da
   tecnologia: são de quem implementou, e o código de
   `interfaces-graficas/` foi escrito com agentes (Co-Authored-By em quase
