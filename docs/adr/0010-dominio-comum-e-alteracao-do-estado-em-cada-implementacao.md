@@ -22,7 +22,7 @@ implementação. As regras e o que a interface simula (as datas, as
 fórmulas, os prazos, os servidores, a contagem do que fica aberto) ficam
 num `dominio.ts` por interface, comum às tecnologias do núcleo (ADR
 0013); o servidor do Placar ao Vivo fala SSE em
-todas as rodadas (ADR 0029). A alteração do estado fica
+todas as implementações (ADR 0029). A alteração do estado fica
 em cada implementação, no idioma da tecnologia (a propagação da
 Planilha; criar, ajustar, desfazer e refazer no Desenhador de Círculos, ADR
 0040), porque, numa função do domínio que devolve o estado novo, a
