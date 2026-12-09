@@ -442,7 +442,9 @@ requisito não funcional (a mudança é de comportamento)
 **Limpeza ao sair da tela**:
 Regra comum das implementações: quando a interface sai da tela, ela
 encerra o que iniciou (relógios, conexões, requisições, ouvintes), e o
-teste de conformidade confere que nada sobrou. Quem a viola deixa um
+teste de conformidade confere, na interface que abre algo, que não
+sobrou requisição, conexão, relógio nem inscrição; os ouvintes ficam
+sem conferência. Quem a viola deixa um
 vazamento: o ouvinte, o relógio ou a inscrição que fica depois que o
 componente sai do DOM segura o que capturou e impede o coletor de
 recolhê-lo (Vilk e Berger, 2018, p. 15; Shahoor et al., 2023); para as
