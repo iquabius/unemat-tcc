@@ -832,7 +832,8 @@ linha da primeira leitura no procedimento mudaram com isso.
 Em 25/10/2026, a seção "Requisitos típicos de interface para a segunda
 rodada" teve cada número relido na fonte e cada página no PDF de
 `acervo/`, e perdeu a ressalva de que os números de repositórios e
-comunidades não tinham sido reconferidos. Mudaram dois:
+comunidades não tinham sido reconferidos. Dois mudaram, e um ganhou a
+página:
 
 - "State Management", no State of JS 2025, de 34,3% a 34,5%: os dados
   publicados mudaram depois de 11/10/2026, e a página não diz por quê.
@@ -842,12 +843,13 @@ comunidades não tinham sido reconferidos. Mudaram dois:
   ordem das dificuldades é a mesma, e o valor de 2024 (31,0%) não mudou;
 - Meijer (2012), de p. 72 a p. 71-73: o *dictionary suggest* se
   apresenta no fim da p. 71, o `Switch` e o `Throttle` se explicam na
-  p. 72, e a consulta final com os dois está na p. 73.
+  p. 72, e a consulta final com os dois está na p. 73;
+- Maier et al. (2010) ganhou a página do PDF em que o exemplo do
+  arrastar começa.
 
 Os outros conferem: 1.189 reações na *issue* do Angular, 2.006 votos,
-86,6%, 32,1% e 35 votos, e as páginas de Kiss (2014), Oney e Myers (2012),
-Karagkasidis (2008) e Myers (1994). Maier et al. (2010) ganhou a página
-do PDF em que o exemplo do arrastar começa. Os arquivos baixados estão
+86,6%, 32,1% e 35 votos, e as páginas de Kiss (2014), Oney e Myers
+(2012), Karagkasidis (2008) e Myers (1994). Os arquivos baixados estão
 em `tmp/pesquisas/2026-10-25-requisitos-tipicos/` (fora do git).
 
 Em 26/10/2026, o parágrafo do estado da análise passou às decisões de
