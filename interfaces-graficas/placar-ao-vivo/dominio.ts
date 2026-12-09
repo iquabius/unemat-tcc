@@ -90,10 +90,10 @@ let conexoes = 0;
 
 /**
  * Conexão com o servidor simulado, com a parte da API do EventSource do
- * navegador (WHATWG, HTML Standard, § 9.2.2) que as implementações da
- * primeira rodada usam: o evento message, por addEventListener, que traz
- * um lote a cada INTERVALO_MS, e o método close(), que para os lotes na
- * hora, sem evento, como no navegador. O servidor não cai, e por isso não
+ * navegador (WHATWG, HTML Standard, § 9.2.2) que as implementações usam:
+ * o evento message, por addEventListener, que traz um lote a cada
+ * INTERVALO_MS, e o método close(), que para os lotes na hora, sem
+ * evento, como no navegador. O servidor não cai, e por isso não
  * há o evento error nem a reconexão que o navegador faz sozinho. O
  * temporizador é o da página, para o relógio falso do teste de
  * conformidade o controlar.
