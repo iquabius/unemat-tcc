@@ -304,7 +304,7 @@ porquê de cada commit vai na mensagem dele.
 Passos do *delta spec*:
 
 1. `npm run openspec -- new change <nome>`, com o nome em português, em
-   *kebab-case*, verbo e objeto (`empurrar-volta-pela-ida`). Na
+   *kebab-case*, verbo e objeto (`trocar-cotacoes-por-placares`). Na
    pasta `interfaces-graficas/openspec/changes/<nome>/`:
    - `proposal.md`: o porquê, com o ADR de origem; o que muda; a interface
      modificada, em `### Modified Capabilities`; o impacto, com as
