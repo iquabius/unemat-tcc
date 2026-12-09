@@ -598,8 +598,7 @@ as pastas da coluna `web-component-effect` os registraram de novo no
   atributos e `hidden` nos nós já montados, e a coleção que muda se
   altera no lugar: a linha nova entra por `append`, a que sai, por
   `remove()`, e a que só sai da vista ganha `hidden`, como as linhas
-  que o filtro do Placar ao Vivo escondia no Web Component até
-  05/12/2026;
+  que o filtro do Placar ao Vivo escondia no Web Component;
   quando uma regra de `display` do `estilo.css` venceria o `hidden`, o
   mesmo arquivo traz a regra `[hidden]` com
   `display: none !important`, como o do Placar ao Vivo trazia até o
