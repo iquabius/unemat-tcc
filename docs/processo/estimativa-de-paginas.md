@@ -304,8 +304,9 @@ forma da saída do `git diff`, não usa. A prosa fica como estava, ≈ 1
 página por implementação. O anexo fica em ≈ 15: a parte do domínio da
 volta (`somarDias`, `diaEmUTC`) é menor que a da quarentena, sem conta.
 
-As pastas da segunda rodada do Login continuam em `interfaces-graficas/`
-e ficam fora da conta.
+As pastas dos passos da refatoração do Login, que ainda estavam em
+`interfaces-graficas/` nessa conta, ficaram fora dela e saíram do
+repositório com o Login, no mesmo dia.
 
 ## A conta de 05/12/2026: sem o Web Component com Effect
 
