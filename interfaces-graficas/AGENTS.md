@@ -244,9 +244,10 @@ versão"). As regras abaixo seguem as decisões do autor de 10/11/2026
   altera ganha um nome novo, e o antigo fica enquanto uma pasta o usar;
   o nome que só as pastas removidas usavam sai depois da remoção (seção
   "Autorais e o que sai da análise").
-- **O teste de cada versão.** O `conformidade.test.ts` monta a suíte do
-  Vitest com `cenarios/base.ts` e os módulos `cenarios/<mudança>.ts`,
-  na ordem do nome da pasta. Cada módulo exporta por padrão uma
+- **O teste de cada versão.** O `conformidade.test.ts` entrega
+  `cenarios/base.ts` ao `emCadaImplementacao` (`conformidade/tela.ts`),
+  que importa os módulos `cenarios/<mudança>.ts` e monta a suíte do
+  Vitest, na ordem do nome da pasta. Cada módulo exporta por padrão uma
   função que registra os cenários e recebe a tela e a função
   `requisito`. Use `requisito("Nome", (it) => { ... })`: o `it` recebido
   registra os cenários que ainda valem. O Vitest dirige o Chromium
