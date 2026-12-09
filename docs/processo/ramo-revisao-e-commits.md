@@ -394,17 +394,18 @@ escreve commita"). O commit do texto continua esperando o aprovo do autor
 O hook `bin/conferir-commit.py` roda antes do Bash do Codex
 (`.codex/hooks.json`) e antes do Bash e do terminal do app do Claude
 (`.claude/settings.json`). Ele recusa o `git commit` do agente e o
-`git merge` que cria o commit da mesclagem quando a skill não está no
-contexto da sessão e quando a mensagem quebra uma regra mecânica ou,
-vinda do `-m` ou do `-F`, não se lê do comando (o `git commit -F
-<arquivo>` vai então num comando próprio, ou a mensagem vai por heredoc,
-com o delimitador entre aspas),
-e o `git commit` cuja linha nova de `acervo/procedencia.tsv` falha
-(seção "Texto"); o docstring dele é a lista das regras e do que passa sem
-conferência. Três
-formas passam por ele: o caminho de exemplo se escreve com `<chave>`; o
-commit de outro ramo, pelo assunto; e a fonte fora do `refs.bib` cujo
-primeiro autor tem outra entrada no mesmo ano, sem o parêntese
+`git merge` com a mensagem no comando (`-m` ou `-F`, e as formas
+longas `--message` e `--file`), também com `--no-commit`, quando a
+skill não está no contexto da sessão e quando a mensagem quebra uma
+regra mecânica ou, vinda do `-m` ou do `-F`, não se lê do comando (o
+`git commit -F <arquivo>` vai então num comando próprio, ou a
+mensagem vai por heredoc, com o delimitador entre aspas), e o `git
+commit` cuja linha nova de `acervo/procedencia.tsv` falha (seção
+"Texto"); o docstring dele é a lista das regras e do que passa sem
+conferência. Três formas passam por ele: o caminho de exemplo se
+escreve com `<chave>`; o commit de outro ramo, pelo assunto; e a
+fonte fora do `refs.bib` cujo primeiro autor tem outra entrada no
+mesmo ano, sem o parêntese
 ("Salvaneschi e Mezini, de 2014"). `bin/conferir-commit.py --serie
 <base>..<ponta>` confere o mesmo nas mensagens já commitadas, e o
 `testes-da-revisao.py` o roda em todo ramo. O resto do eixo História e
