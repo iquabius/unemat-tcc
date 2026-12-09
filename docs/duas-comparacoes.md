@@ -50,7 +50,7 @@ ela ficou de fora enquanto o filtro era a mudança comparada dessa interface,
 porque anteciparia a leitura da viscosidade.
 
 **Fontes centrais.** Green e Petre 1996 (`green1996d`), a mesma mudança em cada
-versão; Blackwell e Green 2003 (`blackwell2003`), as duas viscosidades; Roast e
+notação; Blackwell e Green 2003 (`blackwell2003`), as duas viscosidades; Roast e
 Siddiqi 1996 (`roast1996`), a mudança definida por objetivos; Green e Blackwell
 1998 (`green1998`), o nível da mudança; e, sem entrada no `refs.bib`, Kruchten,
 McNutt e McGuffin 2023, a distância entre especificações como viscosidade.
