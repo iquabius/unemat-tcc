@@ -961,10 +961,14 @@ O `bin/testes-da-revisao.py` o roda nas interfaces que o ramo muda.
 - **Região de status.** A mensagem de status (a falha, a confirmação da
   reserva) fica num mesmo elemento com `role="status"`,
   presente desde a abertura, vazio enquanto não há mensagem, que só
-  muda de texto: o leitor de tela anuncia o texto que muda numa região
-  que já existe, e não uma região que nasce já com o texto (WCAG 2.2,
-  critério 4.1.3). No JSX, isso proíbe a montagem
-  condicional (`{mensagem && <p role="status">}`, `<Show>`): o `<p>`
+  muda de texto. O `role="status"` é o que a técnica ARIA22 usa para a
+  tecnologia assistiva apresentar a mensagem sem que ela receba o foco,
+  o que o critério 4.1.3 da WCAG 2.2 pede. O procedimento de teste da
+  ARIA22 confere, entre outras coisas, o papel no contêiner antes de a
+  mensagem aparecer, e o contêiner do projeto o tem desde a abertura,
+  montado antes de qualquer mensagem. No JSX,
+  isso proíbe a montagem condicional
+  (`{mensagem && <p role="status">}`, `<Show>`): o `<p>`
   fica sempre montado, vazio enquanto não há mensagem. O cenário guarda o
   elemento na abertura (`tela.guardar`), muda a mensagem e confere que
   o seletor ainda dá nele (`tela.mesmo`) e que ele tem o papel.
