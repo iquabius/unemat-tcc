@@ -921,9 +921,9 @@ os `import` e sem o domínio (ADR 0010) tem de 18 a 249 linhas por
 tecnologia; as 28 implementações da primeira rodada somam ≈ 3.300
 linhas (a conta de 24/10/2026 à noite, acima). No corpo, como Kiss, a
 40 por página: ≈ 82 páginas só de listagens, mais a prosa; por isso o
-Resumo dá dois números para a análise, um com trechos por DC (ADR 0017:
-a listagem enxuta e o trecho com as linhas) e outro com as
-listagens inteiras. As outras dissertações do acervo (Brilhante 2018,
+Resumo de 24/10/2026 dava dois números para a análise, um com trechos
+por DC (ADR 0017: a listagem enxuta e o trecho com as linhas) e outro
+com as listagens inteiras. As outras dissertações do acervo (Brilhante 2018,
 Silva 2023, Xavier 2014) não trazem código em anexo e não estão no
 `refs.bib`; os outros trabalhos relacionados (Mernik et al. 2009;
 Zimmerle et al. 2025; Grolaux et al. 2026) são artigos.
@@ -971,9 +971,10 @@ seção diz o que cada corte tira e custa:
 Com os cortes (a) e (b), a parte que a análise lê (a ligação do estado
 com a tela e a coordenação) fica em ≈ 2.900 das 3.674 linhas, ≈ 73
 páginas a 40 por página, contra ≈ 82 sem a montagem escondida e ≈ 92
-com os `import`. O Resumo traz as três variantes na linha do anexo e na
-do PDF com anexo, e o corte fica na linha "Em aberto" até o autor
-decidir; decidido, a variante escolhida fica sozinha na linha.
+com os `import`. O Resumo de 24/10/2026 trazia as três variantes na
+linha do anexo e na do PDF com anexo, e o corte ficava na linha "Em
+aberto" até o autor decidir; decidido, a variante escolhida ficaria
+sozinha na linha.
 
 ## Histórico
 
