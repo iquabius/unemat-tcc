@@ -173,13 +173,13 @@ coisa.
 O TCC percorre as 14 DCs canônicas desde 11/10/2026 (ADR 0017; seção
 "As 14 DCs canônicas"), e Kiss, um subconjunto de seis (p. 12-14); até
 11/10/2026, seis das oito DCs de `cases.org` eram as de Kiss. Kiss deixou
-de fora compromisso prematuro, expressividade, consistência, operações
-mentais difíceis e notação secundária, que "provavelmente teriam sido
-úteis" se as linguagens e os *toolkits* fossem "muito mais diferentes";
-e visibilidade, análise progressiva e provisoriedade, que serviriam se o
-foco fosse o processo e as ferramentas (p. 15). Na comparação principal
-dele, o ScalaFX "is a wrapper around JavaFX", escolhido para que a
-comparação não fosse "dominated by unimportant toolkit differences"
+de fora compromisso prematuro, expressividade de papel, consistência,
+operações mentais difíceis e notação secundária, que "provavelmente
+teriam sido úteis" se as linguagens e os *toolkits* fossem "muito mais
+diferentes"; e visibilidade, avaliação progressiva e provisoriedade,
+que serviriam se o foco fosse o processo e as ferramentas (p. 15). Na
+comparação principal dele, o ScalaFX "is a wrapper around JavaFX",
+escolhido para que a comparação não fosse "dominated by unimportant toolkit differences"
 (p. 11), e o Scala é "syntactically not too distant from Java" (p. 12).
 Em 19/10/2026, a lista das dimensões de `cases.org` (depois do
 comentário da linha 284) ainda é tradução de Kiss (p. 12-15) sem
