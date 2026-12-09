@@ -127,7 +127,7 @@ O que faz: <mecanismo, verificável; balde: orquestração | propagação |
 montagem da tela | modelo de componente; fonte: código | documentação,
 <endereço>, <data> | a conferir: <o que falta, onde vai aparecer>>.
 
-### <Lista que é o sinal da DC>: <as quatro>
+### <Lista que é o sinal da DC>: <as tecnologias que o têm>
 - <Tecnologia>: <contagem ou fato> (`<arquivo>` l. <n>).
 
 ### DC 1 · Também
@@ -174,7 +174,8 @@ Exemplos de frase que o guia não aceita:
 > `validar` não diz quem o chama.
 
 (Embute a resposta da pergunta da dependência oculta; o fato que fica
-é a contagem: "chamado em l. 81, 84, 92 e 101".)
+é a contagem, como a do Web Component da Reserva de Passagem: "chamado
+em l. 68, 74 e 88".)
 
 ## revisao.md
 
@@ -200,8 +201,7 @@ Commit lido: <sha>. Texto revisado: `texto/<capítulo>.org`, linhas
 (DC sem apontamento: "nada a apontar".)
 
 ## Origem das posições
-- <DC>, <modelo de programação>, <exigência>: <posição | dividida
-  (<interface>: <posição>; <interface>: <posição>)>, <com a marca
+- <DC>, <modelo de programação>, <exigência>: <posição>, <com a marca
   montagem | modelo de componente, quando houver>; autor | autor,
   depois da revisão (apontamento <n>) | agente, aceito pelo autor.
 ```
