@@ -106,7 +106,7 @@ coisa.
 
 | Fonte | O que sustenta | Onde |
 |---|---|---|
-| SIM, S. E.; EASTERBROOK, S.; HOLT, R. C. *Using benchmarking to advance research: a challenge to software engineering*. ICSE 2003, p. 74-83. DOI 10.1109/icse.2003.1201189 | *Benchmark* é "um teste ou conjunto de testes usado para comparar o desempenho de ferramentas ou técnicas alternativas", com três componentes: comparação motivadora, amostra de tarefas ("representativa" das tarefas da prática, como substitutas) e medidas de desempenho, que "podem ser quantitativas ou qualitativas", feitas "por um computador ou por uma pessoa". Um conjunto de testes sem medida de desempenho é um proto-*benchmark*, às vezes chamado de "estudos de caso ou exemplares" | §3.2; a cópia do autor (cs.toronto.edu) e a do ResearchGate são o mesmo arquivo, sem a paginação dos anais (p. 74-83); a do IEEE (`acervo/sim2003-benchmarking.pdf`) também não a imprime, mas tem as dez páginas dos anais, e a p. 3 dela, com a *Task Sample*, é a p. 76 (conferido em 14/10/2026) |
+| SIM, S. E.; EASTERBROOK, S.; HOLT, R. C. *Using benchmarking to advance research: a challenge to software engineering*. ICSE 2003, p. 74-83. DOI 10.1109/icse.2003.1201189 | *Benchmark* é "um teste ou conjunto de testes usado para comparar o desempenho de ferramentas ou técnicas alternativas", com três componentes: comparação motivadora, amostra de tarefas ("representativa" das tarefas da prática, como substitutas) e medidas de desempenho, que "podem ser quantitativas ou qualitativas", feitas "por um computador ou por uma pessoa". Um conjunto de testes sem medida de desempenho é um proto-*benchmark*, às vezes chamado de "estudos de caso ou exemplares" | §3.2; a cópia do autor (cs.toronto.edu) e a do ResearchGate são o mesmo arquivo, sem a paginação dos anais (p. 74-83); a do IEEE (`acervo/sim2003-benchmarking.publicada.pdf`) também não a imprime, mas tem as dez páginas dos anais, e a p. 3 dela, com a *Task Sample*, é a p. 76 (conferido em 14/10/2026) |
 | idem | **Ressalva a declarar nas limitações:** a teoria trata de *benchmarks* criados e usados por uma comunidade de pesquisa; os "criados por um único indivíduo ou laboratório e pouco usados" tendem a não ter o mesmo impacto. Em 09/11/2026, as cinco interfaces do TCC são de um só autor; três partem do 7GUIs, que tem implementações de terceiros, e duas não (ADR 0002) | §3.1 |
 | STOL, K.-J.; FITZGERALD, B. *The ABC of software engineering research*. ACM TOSEM, v. 27, n. 3, art. 11, 2018. DOI 10.1145/3241743 | Estudos de *benchmarking* que comparam técnicas por critérios predefinidos pertencem à estratégia de experimento de laboratório, porque o pesquisador monta um ambiente artificial (*contrived*); limitações inerentes: contexto abstrato ou irreal e validade interna à custa da externa. Serve para enquadrar o delineamento e as limitações, não como rótulo: os autores pensam em dados quantitativos | p. 11:15 e Tabela 5, p. 11:13-14 (versão publicada; na aceita, p. 1:13 e 1:15-16) |
 | RUNESON, P.; HÖST, M. *Guidelines for conducting and reporting case study research in software engineering*. Empirical Software Engineering, v. 14, n. 2, 2009. DOI 10.1007/s10664-008-9102-8 | As definições de estudo de caso que reúnem (Robson, Yin, Benbasat et al.) concordam em método empírico sobre fenômeno contemporâneo no seu contexto; estudos com "*toy programs*" ficam excluídos "por falta de contexto real" | p. 134 (§2.1) e p. 139 |
@@ -340,8 +340,9 @@ padrões de projeto e máquinas de estados; o *toolkit* e o ecossistema
 web), e lidas em lote no Codex em 28/10/2026; os trechos abaixo foram
 conferidos pelo agente no PDF em 28/10/2026 e 29/10/2026. As cópias
 estão em `acervo/artigos/`, com a procedência em
-`acervo/procedencia.tsv`, menos a de Ammerlaan et al., na raiz de
-`acervo/`, e o livro de Ford et al., em `acervo/livros/`.
+`acervo/procedencia.tsv`, menos as de Ammerlaan et al. e de Myers,
+Hudson e Pausch, na raiz de `acervo/`, e o livro de Ford et al., em
+`acervo/livros/`.
 
 Conclusão: em 29/10/2026, a subpergunta da refatoração, então a QP1.2 e
 desde 02/12/2026 a QP1.1 (ADR 0014), perguntava só pela biblioteca que o
@@ -623,10 +624,10 @@ armadilhas dela, das seções "Armadilhas declaradas pelas fontes" e
 "Armadilhas do próprio trabalho". Levantamento de quatro subagentes;
 todos os trechos da tabela foram conferidos no PDF pelo agente
 principal, com a página impressa. Cópias em `acervo/`, fora do git:
-as publicadas são `green1996-usability-analysis-...pdf` (JVLC, p.
-131-174; `greenpetre1996.pdf` e `green1996.pdf` são o manuscrito, com
-outra paginação) e `blackwell2003-notational-systems-...pdf` (p.
-103-133; `blackwell2003-notational-systems.pdf` é o manuscrito).
+as publicadas são `green1996d-cds-vpl.pdf` (JVLC, p. 131-174;
+`green1996d-cds-vpl.preprint.pdf` é o manuscrito, com outra paginação)
+e `blackwell2003-notational-systems.livro.pdf` (p. 103-133;
+`blackwell2003-notational-systems.pdf` é o manuscrito).
 
 ### Procedimento
 
