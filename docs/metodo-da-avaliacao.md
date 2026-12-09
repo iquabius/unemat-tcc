@@ -2,10 +2,10 @@
 
 Fontes. Reúne as fontes que sustentam como a metodologia da introdução
 descreve a avaliação: o rótulo do método, o 7GUIs como origem de três
-interfaces, as DCs, o limite das interfaces pequenas, as rodadas e como
-aplicar as DCs a código, com o trecho e a página. O que o delineamento
-controla está em `docs/delineamento.md`; a forma da introdução, em
-`docs/bibliografia/escrita-da-introducao.md`.
+interfaces, as DCs, o limite das interfaces pequenas, o histórico das
+rodadas e como aplicar as DCs a código, com o trecho e a página. O que
+o delineamento controla está em `docs/delineamento.md`; a forma da
+introdução, em `docs/bibliografia/escrita-da-introducao.md`.
 
 **Conclusão.** Em 10/10/2026, quanto aos meios, o trabalho é uma
 avaliação qualitativa, pelas DCs, de implementações de um mesmo conjunto
@@ -33,13 +33,16 @@ interface, e todas respondem à QP (ADR 0014). De 02/12/2026 a
 implementações até 05/12/2026, quando o Login com Quarentena saiu) se
 liam em duas rodadas: a primeira construía as quatro; a segunda mudava
 só a forma do código da primeira, na Reserva de Passagem e no Placar ao
-Vivo (até 05/12/2026, no Login com Quarentena e no Placar), pelo eixo
-da orquestração, em seis passos por interface (cinco desde 05/12/2026,
-quando o Web Component com Effect saiu), e respondia à QP1.1 (ADR
-0014). A descrição de 29/10/2026 nesta nota, na
-Reserva de Passagem e no Placar ao Vivo, para a biblioteca que o ecossistema de cada tecnologia mais usa, é de
-29/10/2026, anterior ao ADR 0029 de 10/11/2026 (seção "A rodada da
-refatoração e os trabalhos futuros"). A rodada do código que cresce,
+Vivo (até 05/12/2026, no Login com Quarentena e no Placar), em seis
+passos por interface, cinco pela orquestração e um pela propagação dos
+derivados (cinco desde 05/12/2026, quando o Web Component com Effect
+saiu, quatro pela orquestração e um pela propagação), e respondia à
+QP1.1 (ADR 0014). A descrição desta nota da antiga rodada da
+refatoração, pela biblioteca que o ecossistema de cada tecnologia mais
+usa, é de 29/10/2026, anterior à rodada pelo eixo da orquestração,
+de 31/10/2026, e à leitura só, de 06/12/2026 (ADR 0029; seção "A
+rodada da refatoração e os trabalhos futuros").
+A rodada do código que cresce,
 com 12 mudanças de comportamento entre funcionalidades e requisitos de
 combinação de fluxos de eventos, ficava entre as duas de 10/11/2026 a
 02/12/2026; saiu da avaliação pelo prazo e vai aos trabalhos futuros, e
@@ -148,8 +151,8 @@ coisa.
 - Assincronia: o *Timer* (§3.6, p. 30) trata de concorrência entre o
   relógio e o usuário; nenhuma das sete do 7GUIs tem requisição com
   respostas fora de ordem e cancelamento, como o filtro dos jogos do
-  Placar ao Vivo, a mudança comparada (ADR 0050; a Busca até
-  09/11/2026), e o próprio
+  Placar ao Vivo, a mudança comparada até 06/12/2026 (ADRs 0029 e
+  0050; a Busca até 09/11/2026), e o próprio
   Kiss sugere trocar o *Timer* por uma interface assíncrona (p. 77, nota
   26).
 - Estado compartilhado: o *Cells* (§3.9, p. 49) propaga alterações entre
@@ -291,21 +294,25 @@ Trechos que saíram da introdução em 03/10/2026, guardados em
 
 Lidas em 11/10/2026.
 
-Conclusão: o desenho em rodadas tem precedente direto em Kiss (2014), que
-avaliou em três rodadas e propôs, como trabalho futuro, estender as
-interfaces com requisitos novos, que o TCC também deixa aos trabalhos
-futuros desde 02/12/2026 (ADR 0029); e o teste de viscosidade de Green e
-Petre (1996) é a mudança comparada em miniatura: a mesma mudança,
-preparada antes, em cada versão. Trechos conferidos no PDF; página
-impressa.
+Conclusão: o desenho em rodadas, que o TCC usou até 06/12/2026, quando a
+análise passou a uma leitura só (ADR 0029), tem precedente direto em
+Kiss (2014), que avaliou em três rodadas e propôs, como trabalho
+futuro, estender as interfaces com requisitos novos, que o TCC também
+deixa aos trabalhos futuros desde 02/12/2026 (ADR 0029); e o teste de
+viscosidade de Green e Petre (1996), a mesma mudança, preparada antes,
+em cada versão, foi o precedente da mudança comparada, que saiu em
+06/12/2026 (ADR 0050). Trechos conferidos no PDF; página impressa.
 
-Desde 02/12/2026, a viscosidade compara a mudança comparada, a volta
-empurrada pela ida na Reserva de Passagem (até 05/12/2026, a quarentena
-no Login) e o filtro dos jogos no Placar ao Vivo, só em duas
-notações: feita sobre o código da primeira rodada, nas colunas de
-origem, e na coluna nova de cada passo da segunda rodada (ADR 0050). A
-comparação em duas notações tem o desenho de Prechelt et al. (2001),
-Vokáč et al. (2004) e Ammerlaan et al. (2015), a mesma tarefa de
+Desde 06/12/2026, a viscosidade se conta pela repetição no código
+pronto, em quantos lugares uma mesma decisão aparece, e o efeito dominó
+vai aos trabalhos futuros (ADR 0050). De 02/12/2026 a 06/12/2026, ela
+comparava a mudança comparada, a volta empurrada pela ida na Reserva de
+Passagem (até 05/12/2026, a quarentena no Login) e o filtro dos jogos
+no Placar ao Vivo, só em duas notações: feita sobre o código da
+primeira rodada, nas colunas de origem, e na coluna nova de cada passo
+da segunda rodada (ADR 0050). A comparação em duas notações tinha o
+desenho de Prechelt et al. (2001), Vokáč et al. (2004) e Ammerlaan et
+al. (2015), a mesma tarefa de
 manutenção em versões de comportamento igual, com as páginas no ADR
 0050. De 09/11/2026 a 02/12/2026, ela comparava também dois tamanhos,
 sobre o código da primeira rodada e sobre o da rodada do código que
@@ -315,8 +322,8 @@ que faça a mesma mudança em dois tamanhos do mesmo programa.
 
 | Fonte | Trecho | Onde | Uso |
 |---|---|---|---|
-| Kiss 2014 | método em rodadas: cap. 3, JavaFX × ScalaFX; cap. 4, "extending the solutions for the case studies in ScalaFX with Scala.Rx and ReactFX"; depois o Elm numa "selection of the case studies" | p. 3 | precedente das rodadas |
-| Kiss 2014 | a lacuna da 2.ª rodada abre o capítulo dela: a FRP é jovem, e "not enough experience applying it to GUI programming has been gathered" | p. 58 | onde fica a lacuna de cada rodada |
+| Kiss 2014 | método em rodadas: cap. 3, JavaFX × ScalaFX; cap. 4, "extending the solutions for the case studies in ScalaFX with Scala.Rx and ReactFX"; depois o Elm numa "selection of the case studies" | p. 3 | precedente das rodadas, que a análise teve até 06/12/2026 |
+| Kiss 2014 | a lacuna da 2.ª rodada abre o capítulo dela: a FRP é jovem, e "not enough experience applying it to GUI programming has been gathered" | p. 58 | onde ficava a lacuna de cada rodada, até 06/12/2026 |
 | Kiss 2014 | "The time unfortunately ran out for the other case studies" | p. 96 | risco: o prazo escolhe as interfaces da rodada estreita |
 | Kiss 2014 | trabalho futuro: requisito assíncrono, animações, arrastar e soltar; "the difficulty lies in incorporating these additional aspects [...] without bloating them up too much"; tarefas maiores "would not be examined comprehensively in detail" | p. 103-104 | precedente da rodada do código que cresce e o limite dela; desde 02/12/2026, trabalho futuro também do TCC (ADR 0029) |
 | Kiss 2014 | "none of them really tests such an asynchronous behavior which is a fair criticism"; propõe trocar o Timer | p. 77, nota 26 | a troca de interfaces; a Busca respondia a ela até 09/11/2026 (ADR 0002) |
@@ -324,13 +331,13 @@ que faça a mesma mudança em dois tamanhos do mesmo programa.
 | Kiss 2014 | os construtos especiais do *toolkit* "would probably not sustain more complex interactions" | p. 57 | hipótese da rodada do código que cresce, hoje nos trabalhos futuros |
 | Kiss 2014 | EasyBind evitado, porque "we would have needed to introduce another library" | p. 55, nota 32 | controle das dependências (ADR 0013) |
 | Kiss 2014 | interações "from sensors and remote internet services court for the GUI's attention" | p. 2-3 | requisito de combinação de fluxos de eventos |
-| Green e Petre 1996 | "As a straw test of viscosity, we made the same change to each version"; a mudança foi preparada antes, para medir a edição | p. 162 | método da mudança comparada (ADR 0050) |
+| Green e Petre 1996 | "As a straw test of viscosity, we made the same change to each version"; a mudança foi preparada antes, para medir a edição | p. 162 | método da mudança comparada, até 06/12/2026 (ADR 0050) |
 | Green e Petre 1996 | "if the programs were larger we would expect them to increase proportionately (i.e. to increase faster for LabVIEW; slower for Basic)" | p. 162 | a diferença que se amplia |
 | Green e Petre 1996 | "Nobody can do big, hard problems in their heads [...] those are the ones where the effects of viscosity will be most apparent" | p. 161 | por que crescer o código, argumento da rodada que saiu em 02/12/2026 (ADR 0029) |
 | Green e Petre 1996 | dependência oculta: "the dependency is not fully visible"; a planilha; o fluxo de dados "makes the dependencies visible but increases the viscosity" | p. 153-154 | por que não contar arestas; a troca com a viscosidade |
-| Blackwell e Green 2003 | "A viscous system needs many user actions to accomplish one goal"; viscosidade de repetição e de efeito dominó, "where further actions are required to restore consistency" | p. 115 | contagem dos trechos da saída do `git diff` |
-| Blackwell e Green 2003 | o redesenho que "would lower the viscosity but could readily introduce problems such as hidden dependencies" | p. 109 | a troca a observar na segunda rodada, a da refatoração |
-| Blackwell e Green 2003 | seis atividades: incrementação, transcrição, modificação, *design* exploratório, busca, compreensão exploratória (tabela 5.1) | p. 113 | a primeira rodada lê; a segunda modifica só na mudança comparada, com o passo sem atividade nomeada |
+| Blackwell e Green 2003 | "A viscous system needs many user actions to accomplish one goal"; viscosidade de repetição e de efeito dominó, "where further actions are required to restore consistency" | p. 115 | a repetição, contada no código pronto desde 06/12/2026 e, até então, nos trechos da saída do `git diff` (ADR 0050) |
+| Blackwell e Green 2003 | o redesenho que "would lower the viscosity but could readily introduce problems such as hidden dependencies" | p. 109 | a troca a observar nas colunas novas, lidas como código pronto desde 06/12/2026 (ADR 0029); até então, na rodada da refatoração, a terceira até 02/12/2026 e a segunda depois |
+| Blackwell e Green 2003 | seis atividades: incrementação, transcrição, modificação, *design* exploratório, busca, compreensão exploratória (tabela 5.1) | p. 113 | desde 06/12/2026, a análise lê o código pronto (ADR 0029); até então, a primeira rodada lia, e as outras modificavam; de 02/12/2026 a 06/12/2026, a segunda, a da refatoração, modificava só na mudança comparada, com o passo sem atividade nomeada |
 | Berry e Serrano 2020 | quarentena acrescentada ao login; em JavaScript, "Almost all the initial implementation components need to be modified and re-tested" | p. 539 | um requisito de combinação de fluxos de eventos acrescentado depois |
 
 ## A rodada da refatoração e os trabalhos futuros
@@ -344,29 +351,34 @@ estão em `acervo/artigos/`, com a procedência em
 Hudson e Pausch, na raiz de `acervo/`, e o livro de Ford et al., em
 `acervo/livros/`.
 
-Conclusão: em 29/10/2026, a subpergunta da refatoração, então a QP1.2 e
-desde 02/12/2026 a QP1.1 (ADR 0014), perguntava só pela biblioteca que o
-ecossistema de cada tecnologia mais usa, e a introdução a justificava
-pelo custo de adotar a solução pronta no lugar da própria abstração, com
-Kiss (2014, p. 56), cujo trecho está em `texto/fontes/kiss2014.org`, e
-Ammerlaan, Veninga e Zaidman (2015, p. 507), cujo trecho saiu de
-`texto/fontes/ammerlaan2015.org` em 06/12/2026, com a frase da
-introdução que o citava (ADR 0029, decisão do autor em
-29/10/2026); desde 10/11/2026, a rodada anda pelo eixo da orquestração,
-e a biblioteca do ecossistema vai também aos trabalhos futuros (ADR
-0029). A máquina de estados tipada, a
-API nova da plataforma e os padrões de projeto vão aos trabalhos
-futuros da conclusão, e as fontes da tabela os sustentam ali. Nenhuma
-delas mede a diferença entre modelos de programação depois de uma
-refatoração, e nenhuma sustenta que a biblioteca oficial ajude mais que
-a de terceiros ou que a biblioteca facilite a entrada de quem chega ao
-projeto. O que a análise pela notação não mede, o custo de manter a
-dependência e o tempo de aprender, também é trabalho futuro, com
-pessoas.
+Conclusão: a rodada da refatoração e a QP1.1 saíram da avaliação em
+06/12/2026, e as colunas novas se leem como código pronto, com as outras
+implementações (ADR 0029). Em 29/10/2026, a subpergunta da refatoração,
+então a QP1.2 e de 02/12/2026 a 06/12/2026 a QP1.1 (ADR 0014),
+perguntava só pela biblioteca que o ecossistema de cada tecnologia mais
+usa, e a introdução a justificava pelo custo de adotar a solução pronta
+no lugar da própria abstração, com Kiss (2014, p. 56), cujo trecho está
+em `texto/fontes/kiss2014.org`, e Ammerlaan, Veninga e Zaidman (2015,
+p. 507), cujo trecho saiu de `texto/fontes/ammerlaan2015.org` em
+06/12/2026, com a frase da introdução que o citava (ADR 0029, decisão do
+autor em 29/10/2026). Em 31/10/2026, a rodada da refatoração passou da
+biblioteca do ecossistema ao eixo da orquestração, e a biblioteca foi
+também aos trabalhos futuros (ADR 0029). A propagação teve dois passos
+até 06/11/2026, o do Web Component com RxJS ao React com RxJS e o dos
+derivados, e desde então só o dos derivados; desde 05/12/2026, quando o
+Web Component com Effect saiu, são quatro passos pela orquestração e um
+pela propagação (ADR 0029). A máquina de estados tipada, a API nova da
+plataforma e os padrões de projeto vão aos trabalhos futuros da
+conclusão, e as fontes da tabela os sustentam ali. Nenhuma delas mede a
+diferença entre modelos de programação depois de uma refatoração, e
+nenhuma sustenta que a biblioteca oficial ajude mais que a de terceiros
+ou que a biblioteca facilite a entrada de quem chega ao projeto. O que a
+análise pela notação não mede, o custo de manter a dependência e o tempo
+de aprender, também é trabalho futuro, com pessoas.
 
 | Fonte | Trecho | Onde | Uso |
 |---|---|---|---|
-| Ammerlaan, Veninga e Zaidman 2015 | uma pergunta só: "Is the productivity of developers influenced by code that is refactored for understandability when performing small coding tasks?"; cinco experimentos com 30 desenvolvedores, três a favor do código original, um do refatorado, um sem diferença | p. 504; preprint sem número impresso | a subpergunta da refatoração na introdução (QP1.2 até 02/12/2026, QP1.1 desde então); o terceiro experimento, o ContractProlongation, não é uma terceira pergunta |
+| Ammerlaan, Veninga e Zaidman 2015 | uma pergunta só: "Is the productivity of developers influenced by code that is refactored for understandability when performing small coding tasks?"; cinco experimentos com 30 desenvolvedores, três a favor do código original, um do refatorado, um sem diferença | p. 504; preprint sem número impresso | a subpergunta da refatoração na introdução (QP1.2 até 02/12/2026, QP1.1 de 02/12/2026 a 06/12/2026); o terceiro experimento, o ContractProlongation, não é uma terceira pergunta |
 | Vokáč et al. 2004 | "each design pattern tested has its own nature, so that it is not valid to characterize design patterns as useful or harmful in general" | p. 191 | padrões de projeto: o efeito depende do padrão |
 | Prechelt et al. 2001 | "We found evidence of both cases, depending on the situation" (padrões mais flexíveis que o problema pede, úteis ou prejudiciais) | p. 1142 | padrões de projeto contra a solução mais simples |
 | Ng et al. 2006 | "the time spent on using the refactoring approach is much shorter than that of using the direct approach even after including the duration of our refactoring process" | p. 9 do PDF, sem número impresso | refatorar para padrões uma GUI (o JHotDraw) antes de mudanças previstas |
@@ -433,16 +445,19 @@ requisitos de combinação de fluxos de eventos da Busca: esperar a pausa, cance
 a requisição em andamento, mostrar só a resposta mais recente, tratar
 falha e nova tentativa e guardar respostas. A Busca saiu do conjunto em
 09/11/2026, e a espera e o cancelamento passaram ao filtro dos jogos do
-Placar ao Vivo (ADR 0002), que desde 02/12/2026 é a mudança comparada,
-feita sobre o código da primeira rodada e em cada coluna nova da
-segunda (ADR 0050). O desfazer e o controle de
+Placar ao Vivo (ADR 0002), que de 02/12/2026 a 06/12/2026 foi a
+mudança comparada, feita sobre o código da primeira rodada e em cada
+coluna nova da segunda, e saiu da análise com ela (ADRs 0029 e 0050).
+O desfazer e o controle de
 diálogo têm apoio na literatura e nos repositórios, e pouco nas
 comunidades. A pesquisa foi de três subagentes; em 25/10/2026, cada
 número se releu na fonte e cada página no PDF de `acervo/`.
 
 A pesquisa escolhia os requisitos da rodada do código que cresce, que
-saiu da avaliação em 02/12/2026 (ADR 0029); fora o filtro, os
-requisitos daqui servem aos trabalhos futuros da conclusão.
+saiu da avaliação em 02/12/2026 (ADR 0029); desde 06/12/2026, quando o
+filtro saiu com a mudança comparada (ADR 0050), todos os requisitos
+daqui servem aos trabalhos futuros da conclusão; até então, serviam
+todos menos o filtro.
 
 - Literatura: Meijer (2012, p. 71-73), *dictionary suggest* com
   `Throttle` e `Switch`; Kiss (2014, p. 77-78); Oney e Myers (2012,
@@ -479,19 +494,30 @@ Levantado em 12/10/2026.
 
 Conclusão: nenhuma fonte do TCC tem uma palavra só para "o resultado
 mudou entre condições", e por isso o trabalho descreve, com particípios:
-na linha de cada DC, a diferença entre os modelos fica mantida, ampliada,
-reduzida, anulada, invertida ou surgida; na célula, a posição do modelo
-sobe, desce ou fica igual (decisão do autor em 12/10/2026, com os nomes
-de 14/10/2026, ADR 0017). Os três primeiros valores da lista original
-("persiste, encolhe ou desaparece") são do autor; "cresce", "se inverte"
-e "surge" foram acrescentados na discussão, e nenhuma fonte define a
+desde 06/12/2026, na linha de cada DC da tabela-síntese, a diferença de
+propagação entre o React e o Solid, de um lado a outro do quadrado,
+fica mantida, ampliada, reduzida, anulada, invertida ou surgida (ADR
+0017). Até 06/12/2026, a linha dizia o mesmo da diferença entre os
+modelos de uma rodada a outra, e a célula dizia se a posição do modelo
+subia, descia ou ficava igual (decisão do autor em 12/10/2026, com os
+nomes de 14/10/2026, ADR 0017), salvo na rodada da refatoração desde
+07/11/2026: nela, a linha já dizia a diferença de um lado a outro do
+quadrado, e a célula comparava também a coluna a que cada passo chegava
+com a de que ele partia (ADR 0017; decisão do autor em 07/11/2026). Os
+três primeiros valores da lista
+original ("persiste, encolhe ou desaparece") são do autor; "cresce",
+"se inverte" e "surge" foram acrescentados na discussão, e nenhuma fonte define a
 lista.
 
-A viscosidade leva dois rótulos, um por viscosidade de Blackwell e
-Green (2003, p. 115), relatados em linhas separadas: a de repetição,
-contada na saída do `git diff` da mudança comparada pelos trechos que
-repetem a mesma edição, e não pelas linhas, e a de efeito dominó,
-lida no registro das edições na ordem em que se fizeram, com a condição
+Desde 06/12/2026, a viscosidade ocupa uma linha, a da repetição,
+contada pelos lugares em que uma mesma decisão aparece no código
+pronto, e o efeito dominó fica sem leitura e vai aos trabalhos futuros
+(ADRs 0017 e 0050; decisão do autor de 06/12/2026). Até 06/12/2026, ela
+levava dois rótulos, um por viscosidade de Blackwell e Green (2003,
+p. 115), relatados em linhas separadas: a de repetição, contada na
+saída do `git diff` da mudança comparada pelos trechos que repetem a
+mesma edição, e não pelas linhas, e a de efeito dominó, lida no
+registro das edições na ordem em que se fizeram, com a condição
 que cada uma deixou falsa e o que a acusou, porque a saída do `git
 diff` apaga a ordem e as duas podem andar em sentidos opostos (ADRs
 0017 e 0050; decisões do autor em 07/11/2026, os dois rótulos, em
@@ -499,11 +525,13 @@ diff` apaga a ordem e as duas podem andar em sentidos opostos (ADRs
 trechos da mesma edição, com a edição que se repete para restaurar a
 consistência contada nas duas).
 
-Na segunda rodada, a célula compara a coluna a que cada passo chega
-com a de que ele parte, que entra com a posição que já tem, e a linha
-compara a diferença entre o React e o Solid nos lados do quadrado com
-a mesma orquestração, por atribuição, por mensagem e por acumulação
-(ADR 0017; decisão do autor em 07/11/2026).
+Desde 06/12/2026, fica só a linha, que compara a diferença entre o
+React e o Solid nos lados do quadrado com a mesma orquestração, por
+atribuição, por mensagem e por acumulação (ADR 0017). De 07/11/2026 a
+06/12/2026, na rodada da refatoração, a terceira até 02/12/2026 e a
+segunda depois, a célula comparava também a coluna a que cada passo
+chegava com a de que ele partia, que entrava com a posição que já
+tinha (ADR 0017; decisão do autor em 07/11/2026).
 
 De 07/11/2026 a 02/12/2026, os rótulos tinham duas bases: na rodada do
 código que cresce, a primeira rodada, e, na da refatoração, a coluna de origem com a posição da do código que cresce,
@@ -523,7 +551,8 @@ em 09/11/2026, que repesou a de 07/11/2026).
 - Fora: a interação cruzada e não cruzada da estatística nomeia "se
   inverte" e "cresce ou encolhe", mas a fonte achada é bioestatística de
   ensaio clínico com teste estatístico (Gail e Simon 1985), e fica de
-  fora; "interação entre modelo e rodada" só entra com fonte de
+  fora; "interação entre modelo e rodada", do método em rodadas que a
+  análise teve até 06/12/2026, só entraria com fonte de
   experimentação em engenharia de software lida (candidatas não lidas:
   Wohlin et al. 2012; Juristo e Moreno 2001). "Convergência" e
   "divergência" colidem com os *reflexion models* (Murphy, Notkin e
@@ -536,10 +565,12 @@ Protótipos de 12/10/2026.
 
 Conclusão: a rodada do código que cresce saiu da avaliação em
 02/12/2026 e vai aos trabalhos futuros, com o código na tag v0.13 (ADR
-0029); das mudanças dela, ficam só a volta empurrada pela ida na
-Reserva de Passagem e o filtro dos jogos no Placar ao Vivo, como
-mudança comparada da viscosidade (ADR 0050; até 05/12/2026, a
-quarentena no Login com Quarentena no lugar da volta). De 09/11/2026 a 02/12/2026, a rodada, então a
+0029); das mudanças dela, ficaram de 02/12/2026 a 06/12/2026 só a
+volta empurrada pela ida na Reserva de Passagem e o filtro dos jogos no
+Placar ao Vivo, como mudança comparada da viscosidade (até 05/12/2026,
+a quarentena no Login com Quarentena no lugar da volta), e desde
+06/12/2026 nenhuma fica na análise (ADR 0050). De 09/11/2026 a
+02/12/2026, a rodada, então a
 segunda, tinha as 12 mudanças do ADR 0029 nas cinco interfaces do ADR
 0002: a lista de contadores e a
 reordenação deles no Contador; a volta empurrada pela ida e a duração
@@ -585,9 +616,11 @@ eles e não reconferidos. Código e números em
 | Passageiros dinâmicos na Reserva de Passagem (então Formulário) | +55/+61/+61; uma armadilha de identidade diferente por notação, invisível ao `tsc` | fica fora (ADR 0029) |
 | Filtro no Quadro | +25/+30/+24; não interfere no desfazer | fica fora (ADR 0029); o Quadro saiu do conjunto em 19/10/2026 (ADR 0002) |
 
-Acessibilidade: desde 02/12/2026, só a regra das mensagens de status
-da primeira rodada vem da WCAG 2.2 (W3C, 12/12/2024), o critério 4.1.3
-(ADR 0029); a segunda rodada não muda o comportamento. De 09/11/2026 a
+Acessibilidade: desde 06/12/2026, só a regra comum das mensagens de
+status vem da WCAG 2.2 (W3C, 12/12/2024), o critério 4.1.3, nas 26
+implementações, e as colunas novas não mudam o comportamento (ADR
+0029); de 02/12/2026 a 06/12/2026, era a regra da primeira rodada, e a
+segunda não mudava o comportamento. De 09/11/2026 a
 02/12/2026, vinham dela também os dois requisitos de acessibilidade da
 rodada do código que cresce: 2.5.7 e o *listbox* reordenável do
 WAI-ARIA APG na reordenação dos contadores e 2.2.2 na frequência de
@@ -633,10 +666,10 @@ e `blackwell2003-notational-systems.livro.pdf` (p. 103-133;
 
 | Fonte | Trecho | Onde | Uso na skill |
 |---|---|---|---|
-| Blackwell e Green 2003 | os passos: "Get to know your system"; "Decide what the user will be doing with the notation"; "Choose some representative tasks"; para cada passo de cada tarefa, perguntar por todas as dimensões, o que gera "an observed profile"; comparar com o perfil ideal da atividade | p. 107-108 | o plano da rodada (passo 1) |
+| Blackwell e Green 2003 | os passos: "Get to know your system"; "Decide what the user will be doing with the notation"; "Choose some representative tasks"; para cada passo de cada tarefa, perguntar por todas as dimensões, o que gera "an observed profile"; comparar com o perfil ideal da atividade | p. 107-108 | o plano da leitura (passo 1) |
 | idem | a avaliação "em poucas palavras": "classifying the intended activities, analyzing the cognitive dimensions, and deciding whether the requirements of the activities are met" | p. 112 | idem |
-| idem | seis atividades (tabela 5.1); a busca é "hunting for a known target, such as where a function is called", e a compreensão exploratória, "discovering structure or algorithm" | p. 113 | a atividade da primeira rodada (busca e compreensão) e da mudança comparada da segunda (modificação); o passo da segunda fica sem atividade nomeada |
-| Green e Blackwell 1998 | a figura 19, "desirable profiles of dimensions for each of the types of user activity", cobre só seis dimensões e quatro atividades (transcrição, incrementação, modificação, exploração); na modificação, viscosidade e dependências ocultas "harmful", visibilidade "important" | p. 42 | não há perfil publicado para a busca nem para a compreensão exploratória: a primeira rodada não tem perfil ideal a comparar |
+| idem | seis atividades (tabela 5.1); a busca é "hunting for a known target, such as where a function is called", e a compreensão exploratória, "discovering structure or algorithm" | p. 113 | as atividades da adequação, lidas no código pronto desde 06/12/2026 (ADRs 0014 e 0029); até então, a atividade da primeira rodada (busca e compreensão) e a das outras (modificação); de 02/12/2026 a 06/12/2026, a da mudança comparada da segunda, com o passo dela sem atividade nomeada |
+| Green e Blackwell 1998 | a figura 19, "desirable profiles of dimensions for each of the types of user activity", cobre só seis dimensões e quatro atividades (transcrição, incrementação, modificação, exploração); na modificação, viscosidade e dependências ocultas "harmful", visibilidade "important" | p. 42 | não há perfil publicado para a busca nem para a compreensão exploratória: a adequação não tem perfil ideal a comparar nelas, e o critério é do trabalho (ADR 0014); até 06/12/2026, era a primeira rodada que não o tinha |
 | Kiss 2014 | critério da boa solução fixado antes do código: "A good solution will have very minimal scaffolding" | p. 17 | a pergunta de cada exigência de coordenação, antes da leitura |
 | idem | "this first evaluation is focused on the very basics", para que as seguintes "do not have to repeat these basic observations" | p. 18 | a primeira interface lida concentra o básico, que as seguintes não repetem: o Contador, que voltou em 22/10/2026 como primeira das sete (ADR 0002), depois de sair da análise em 12/10/2026 |
 | idem | "We concentrate on the behavior related code as the layout and initialization code is in essence similar" | p. 22 | ler a coordenação; a montagem da tela só onde difere |
@@ -644,8 +677,8 @@ e `blackwell2003-notational-systems.livro.pdf` (p. 103-133;
 | idem | o "system" é "the amalgamation of paradigm, language, toolkit and IDE" | p. 12, nota 2 | atribuir cada achado a um dos quatro baldes do sinal escrito (orquestração, propagação, montagem da tela, modelo de componente), com a causa pela regra do ADR 0021, ou deixá-lo fora da notação |
 | idem | "pretend to have a mostly ideal integration [...] to focus more on conceptual differences" | p. 62 | não fazer: o TCC registra a integração como ela é |
 | idem | as dimensões deram "a stable platform for discussion" | p. 103 | método |
-| Green e Petre 1996 | o teste de viscosidade: a mudança preparada antes e dada a "an experienced user the original program" com o resultado, medindo o tempo de edição | p. 162 | a saída do `git diff` da mudança comparada, feita dos dois lados de cada comparação (ADR 0050) |
-| Bayrak, Ocker e Vogel-Heuser 2017 | viscosidade de repetição medida como "the length of the minimal action sequence for a program modification"; a de efeito dominó "is harder to examine" | p. 467 | a contagem de trechos da saída do `git diff`, com a regra da menor saída que se achou no uso recomendado (ADR 0050) |
+| Green e Petre 1996 | o teste de viscosidade: a mudança preparada antes e dada a "an experienced user the original program" com o resultado, medindo o tempo de edição | p. 162 | até 06/12/2026, a saída do `git diff` da mudança comparada, feita dos dois lados de cada comparação; desde então, a viscosidade se conta pela repetição no código pronto (ADR 0050) |
+| Bayrak, Ocker e Vogel-Heuser 2017 | viscosidade de repetição medida como "the length of the minimal action sequence for a program modification"; a de efeito dominó "is harder to examine" | p. 467 | a viscosidade só na face de repetição, contada no código pronto desde 06/12/2026 (ADR 0050); até então, a contagem de trechos da saída do `git diff`, com a regra da menor saída que se achou no uso recomendado |
 | Clarke 2004 (Dr. Dobb's, espelho sem paginação) | "You can use the framework to analyze a set of code samples before the API has even been implemented"; para o cenário, "we ask a set of questions for each dimension", como "When reading code that uses the API, is it easy to tell what each section of code does? Why?" | sem página | a pergunta de cada DC presa ao trecho, no guia |
 | idem | o que interessa é "the comparison between what developers expect and what the API provides"; alguns achados "require a better understanding of what users expect" | sem página | limite da leitura sem usuários |
 | Clarke e Becker 2003 | "We go through each of the dimensions and describe the major findings from the study in terms of these dimensions" | p. 365 | a revisão por DC; lá sobre dados de participantes gravados ("We videotape each participant", p. 365) |
@@ -733,10 +766,11 @@ trabalho:
   deixa diferente se declara;
 - medir a interface especificada em vez da notação, como contar
   dependências que a especificação impõe a todas as tecnologias;
-- misturar na segunda rodada o efeito da biblioteca (o RxJS e, até
-  05/12/2026, o Effect) com o do modelo de programação (de 29/10/2026
-  a 10/11/2026, quando a rodada da refatoração media a biblioteca do ecossistema, o ADR 0029
-  dizia que a conclusão dela era "no ecossistema típico");
+- misturar nas colunas novas (até 06/12/2026, na segunda rodada) o
+  efeito da biblioteca (o RxJS e, até 05/12/2026, o Effect) com o do
+  modelo de programação (de 29/10/2026 a 31/10/2026, quando a rodada
+  da refatoração media a biblioteca do ecossistema, o ADR 0029 dizia
+  que a conclusão dela era "no ecossistema típico");
 - tomar os comentários das implementações por notação secundária da
   tecnologia: são de quem implementou, e o código de
   `interfaces-graficas/` foi escrito com agentes (Co-Authored-By em quase
@@ -866,3 +900,8 @@ implementações. Mudaram o parágrafo do estado da análise, a origem
 das interfaces e o desfazer fora das exigências; as tabelas dos
 protótipos e as entradas anteriores deste histórico, que contam o
 Login, ficam como estavam.
+
+Em 07/12/2026, a nota passou à leitura só, sem rodadas nem mudança
+comparada (ADR 0029), e à viscosidade pela repetição no código pronto
+(ADR 0050), ambas de 06/12/2026: as passagens do desenho em rodadas
+ficam datadas até 06/12/2026, com a regra vigente ao lado.
