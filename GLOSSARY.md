@@ -624,36 +624,35 @@ caso de teste
 
 **Mudança**:
 Um objetivo que começa falso e termina verdadeiro, no código ou na
-especificação, e o código novo é o que se escreve em cada tecnologia
-para cumpri-lo; é o termo da engenharia de software em português para
-*change* (gerência de mudanças, análise de impacto de mudanças) e o da
-viscosidade, "resistência às mudanças" (`docs/paradigma-modelo-e-notacao.md`,
-seção "Mudança, alteração e modificação"; `docs/duas-comparacoes.md`,
-cuidados "Mudança" e "A refatoração como mudança").
-Os casos têm nome: a mudança que edita a especificação direto; a mudança no OpenSpec (*change*), que se propõe e
-se arquiva, como a especificação de uma interface nova e, até
-06/12/2026, a comparada (ADR 0030); a refatoração, em que o comportamento fica igual; e a mudança
-comparada, a volta empurrada pela ida na Reserva de Passagem e o
-filtro dos jogos no Placar ao Vivo, que se fazia sobre o código por
-atribuição no React e no Solid e em cada coluna nova, para a
-viscosidade, e saiu da análise em 06/12/2026, com o efeito dominó, aos
-trabalhos futuros (ADRs 0029 e 0050; o nome, decisão do autor em
-09/11/2026). A mudança do código que cresce, cada funcionalidade e
-requisito de combinação de fluxos de eventos acrescentados a ele, saiu
-em 02/12/2026 e vai aos trabalhos futuros (ADR 0029).
-_Avoid_: alteração (é a do estado; o Git, o VS Code e o GitHub em
-português chamam assim o que entra num commit, e o trabalho diz commit);
-modificação (a atividade das DCs); acréscimo (não cobre a refatoração); proposta para a mudança inteira (a proposta é o
-documento do porquê); mudança para o que se escreve numa tecnologia
-(é o código novo dela); mudança para o que acontece com a
-diferença entre rodadas. O estranho não é o substantivo, e sim o que o cerca: "onze mudanças,
-acrescentadas uma por commit" (mudança acrescentada), que virou "feitas";
-"os nomes da mudança entre rodadas", que virou "o que acontece com a
-diferença de uma rodada a outra" (13/10/2026); última mudança e mudança
-medida para a mudança comparada (a primeira diz a posição na ordem, e
-não o papel; a segunda sugere número; os nomes até 09/11/2026); a volta
-de X e a mudança refeita (os nomes de trabalho até 08/11/2026, quando a
-mudança ainda se tirava do código refatorado antes de se refazer)
+especificação, e o código novo é o que se escreve em cada tecnologia para
+cumpri-lo; é o termo da engenharia de software em português para *change*
+(gerência de mudanças, análise de impacto de mudanças) e o da viscosidade,
+"resistência às mudanças" (`docs/paradigma-modelo-e-notacao.md`, seção "Mudança,
+alteração e modificação"; `docs/duas-comparacoes.md`, cuidados "Mudança" e "A
+refatoração como mudança"). Os casos têm nome: a mudança que edita a
+especificação direto; a mudança no OpenSpec (*change*), que se propõe e se
+arquiva, como a especificação de uma interface nova e, até 06/12/2026, a
+comparada (ADR 0030); a refatoração, em que o comportamento fica igual; e a
+mudança comparada, a volta empurrada pela ida na Reserva de Passagem e o filtro
+dos jogos no Placar ao Vivo, que se fazia sobre o código por atribuição no React
+e no Solid e em cada coluna nova, para a viscosidade, e saiu da análise em
+06/12/2026, com o efeito dominó, aos trabalhos futuros (ADRs 0029 e 0050; o
+nome, decisão do autor em 09/11/2026). A mudança do código que cresce, cada
+funcionalidade e requisito de combinação de fluxos de eventos acrescentados a
+ele, saiu em 02/12/2026 e vai aos trabalhos futuros (ADR 0029).
+_Avoid_: alteração (é a do estado; o Git, o VS Code e o GitHub em português
+chamam assim o que entra num commit, e o trabalho diz commit); modificação (a
+atividade das DCs); acréscimo (não cobre a refatoração); proposta para a mudança
+inteira (a proposta é o documento do porquê); mudança para o que se escreve numa
+tecnologia (é o código novo dela); mudança para o que acontece com a diferença
+entre rodadas. O estranho não é o substantivo, e sim o que o cerca: "onze
+mudanças, acrescentadas uma por commit" (mudança acrescentada), que virou
+"feitas"; "os nomes da mudança entre rodadas", que virou "o que acontece com a
+diferença de uma rodada a outra" (13/10/2026); última mudança e mudança medida
+para a mudança comparada (a primeira diz a posição na ordem, e não o papel; a
+segunda sugere número; os nomes até 09/11/2026); a volta de X e a mudança
+refeita (os nomes de trabalho até 08/11/2026, quando a mudança ainda se tirava
+do código refatorado antes de se refazer)
 
 **Delta spec**:
 A parte de uma mudança que diz, requisito a requisito, o que se
