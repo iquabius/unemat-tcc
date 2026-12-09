@@ -645,8 +645,8 @@ as pastas da coluna `web-component-effect` os registraram de novo no
     Web Component, menos os atributos que ele só usa para achar o nó,
     como o `data-erro` da Reserva, porque o *template* já liga o nó; o
     que some da tela sai pela condição no *template*, como no React
-    (lit.dev, *Conditionals*), e a região de status fica com `hidden`
-    em todas as tecnologias (ADR 0048);
+    (lit.dev, *Conditionals*), e a região de status fica sempre
+    montada, vazia enquanto não há mensagem, em todas as tecnologias;
   - as partes repetidas saem de um `map` no *template*, no lugar do laço
     de `createElement`, porque é isso que a re-renderização muda na
     montagem; o `repeat` do Lit, que guarda cada item pela chave, só
@@ -954,12 +954,12 @@ O `bin/testes-da-revisao.py` o roda nas interfaces que o ramo muda.
   falhar só em cenários logo depois de um efeito, meça de novo.
 - **Região de status.** A mensagem de status (a falha, a confirmação da
   reserva) fica num mesmo elemento com `role="status"`,
-  presente desde a abertura, vazio ou escondido com `hidden` enquanto
-  não há mensagem, que só muda de texto: o leitor de tela anuncia o texto que
-  muda numa região que já existe, e não uma região que nasce já com o
-  texto (WCAG 2.2, critério 4.1.3). No JSX, isso proíbe a montagem
+  presente desde a abertura, vazio enquanto não há mensagem, que só
+  muda de texto: o leitor de tela anuncia o texto que muda numa região
+  que já existe, e não uma região que nasce já com o texto (WCAG 2.2,
+  critério 4.1.3). No JSX, isso proíbe a montagem
   condicional (`{mensagem && <p role="status">}`, `<Show>`): o `<p>`
-  fica sempre montado, com `hidden={!mensagem}`. O cenário guarda o
+  fica sempre montado, vazio enquanto não há mensagem. O cenário guarda o
   elemento na abertura (`tela.guardar`), muda a mensagem e confere que
   o seletor ainda dá nele (`tela.mesmo`) e que ele tem o papel.
 - **Limpeza ao sair da tela.** Na interface que abre requisições, relógios
