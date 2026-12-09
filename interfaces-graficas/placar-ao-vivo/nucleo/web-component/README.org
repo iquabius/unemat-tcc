@@ -407,15 +407,13 @@ regra e não tem registro.
     Enter e o Espaço na linha, o =tabindex= e o =aria-current= das
     linhas), a barra com o "Anterior" e o "Próximo" e a passagem do foco
     entre eles, o painel de detalhe e a coluna e o destaque do palpite.
-    Com filtro, a resposta do filtro deixa de limpar a seleção e de
-    mudar a barra. O resto do comportamento fica igual.
+    O resto do comportamento fica igual.
 
 *** Cenários que a conferem
 
     Pelo nome do =it=: "3 voltar começa aguardando", que não confere
     mais o palpite nas linhas, e "7 gols novos contam desde o último
-    lote mostrado", sem o destaque; e os demais da base e, nas pastas
-    =+filtro=, os do filtro, que continuavam passando.
+    lote mostrado", sem o destaque; e os demais da base.
 
 *** Passos, na ordem
 
@@ -425,8 +423,7 @@ regra e não tem registro.
     2. tirar do estado o código selecionado, com os tratadores da
        seleção, do teclado e da barra e a passagem do foco;
     3. tirar o derivado do painel, da barra e do destaque e, onde houver
-       /reducer/, as ações e os casos que só eles usavam; com filtro, o
-       que a resposta fazia com a seleção;
+       /reducer/, as ações e os casos que só eles usavam;
     4. tirar os =import= do domínio que ficaram sem uso, sem editar o
        =dominio.ts= nem o =estilo.css=, que saem no commit da última coluna;
     5. conferir com o build da pasta e o teste de conformidade dela.
