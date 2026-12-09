@@ -11,12 +11,12 @@ Por que existe: desde 11/10/2026, a avaliação percorre as 14 DCs (ADR
 0017), e, desde 06/12/2026, numa leitura só, sem rodadas: as 26
 implementações do núcleo (ADR 0013) se leem como código pronto, por
 interface (ADR 0029). O autor conhece pouco o Web Component, a ponta do
-núcleo sem biblioteca. A avaliação é
-analítica, feita pelo autor
-(`GLOSSARY.md`, verbete Avaliação): a conclusão é dele. O agente prepara a
-leitura e revisa depois, em duas etapas (decisão do autor de 13/10/2026,
-tcc-4a9): o guia de leitura vem antes e não toma posição, para não
-ancorar a conclusão; a revisão vem depois e confere o que o autor disse.
+núcleo sem biblioteca. A avaliação é analítica, feita pelo autor
+(`GLOSSARY.md`, verbete Avaliação): a conclusão é dele. O agente prepara
+a leitura e revisa depois, em duas etapas (decisão do autor de
+13/10/2026, tcc-4a9): o guia de leitura vem antes e não toma posição,
+para não ancorar a conclusão; a revisão vem depois e confere o que o
+autor disse.
 
 Leia antes o `GLOSSARY.md` (modelo de programação, notação, sinal
 escrito, montagem da tela, modelo de componente, interface,
@@ -69,18 +69,18 @@ Onde uma delas divergir desta página, vale esta.
    um esquecimento por vez; nunca no código de `interfaces-graficas/`). O
    resto fica marcado "a conferir". Não explique uma API de memória ao
    autor.
-5. **Registro versionado em `docs/avaliacao/<interface>/`**, com o
-   nome da pasta da interface em `interfaces-graficas/`
+5. **Registro versionado em `docs/avaliacao/<interface>/`**, com o nome
+   da pasta da interface em `interfaces-graficas/`
    (`reserva-de-passagem`, `placar-ao-vivo`): `plano.md`, `guia.md`,
    `revisao.md` (decisão do autor de 13/10/2026; a pasta por interface,
-   de 07/12/2026). Cada um entra num commit
-   próprio no ramo principal, no checkout principal, assim que é entregue: o
-   guia antes do ditado do autor, a revisão depois, para que o histórico
-   mostre o que o agente entregou antes da leitura do autor. São notas de
-   `docs/`, e não código, e o commit nomeia os arquivos
-   (`git commit -- <arquivos>`). O que vai para o texto passa pela porta
-   fechada e pela `revisao-de-texto`; o achado de implementação segue
-   `interfaces-graficas/AGENTS.md`, seção "O registro por pasta:
+   de 07/12/2026). Cada um entra num commit próprio no ramo principal,
+   no checkout principal, assim que é entregue: o guia antes do ditado
+   do autor, a revisão depois, para que o histórico mostre o que o
+   agente entregou antes da leitura do autor. São notas de `docs/`, e
+   não código, e o commit nomeia os arquivos
+   (`git commit -- <arquivos>`). O que vai para o texto passa pela
+   porta fechada e pela `revisao-de-texto`; o achado de implementação
+   segue `interfaces-graficas/AGENTS.md`, seção "O registro por pasta:
    `README.org`": o que vale para mais de uma pasta vai a
    `docs/achados-das-implementacoes.md`, com a data e o commit, e o
    `README.org` de cada pasta aponta para a entrada; o resto, ao
@@ -89,12 +89,12 @@ Onde uma delas divergir desta página, vale esta.
    mesmos passos, com os arquivos em
    `tmp/pesquisas/AAAA-MM-DD-calibracao-<interface>/`, sem commit e sem
    ir para o texto. São dois grupos, pelo commit que as tirou:
-   - a Lista, o Carrinho, o Quadro e o conversor de moedas, que
-     saíram do repositório em 25/10/2026, com a pasta
-     `fora-da-analise/`: o código está no commit anterior ao que a
-     tirou (o comando que o acha está em `interfaces-graficas/AGENTS.md`,
-     seção "Autorais e o que sai da análise"), e para executar (regra 4) use o commit anterior ao
-     movimento de cada pasta, pelo `README.org` de lá, "Rodar". A
+   - a Lista, o Carrinho, o Quadro e o conversor de moedas, que saíram
+     do repositório em 25/10/2026, com a pasta `fora-da-analise/`: o
+     código está no commit anterior ao que a tirou (o comando que o acha
+     está em `interfaces-graficas/AGENTS.md`, seção "Autorais e o que
+     sai da análise"), e para executar (regra 4) use o commit anterior
+     ao movimento de cada pasta, pelo `README.org` de lá, "Rodar". A
      especificação é o `README.org` da interface, e, no Quadro e no
      conversor, o `spec.md` ao lado dele;
    - a Busca com Sugestões e o Desenhador de Círculos, que saíram da
@@ -145,22 +145,22 @@ Entrada: a interface. Saída: `plano.md` (modelo em
    lista a seção "Declarado", quando houver, a diferença que o contrato
    deixa entre as tecnologias e que o texto declara, e o guia a cita
    como fato de outro lugar na DC em que ela aparece.
-3. **Atividade** (Blackwell e Green 2003, tabela 5.1, p. 113), que
-   nunca diz quais DCs ler: as 14 DCs se percorrem em toda
-   implementação, sem seleção prévia por perfil de atividade (ADR 0017,
-   decisão do autor de 24/10/2026), e a atividade serve só à adequação
-   à atividade (`references/dcs.md`, "Atividade"). As três
-   atividades, a procura de um ponto determinado, a compreensão
-   exploratória e a modificação, se leem todas no código pronto, sem
-   mudança feita nele (ADRs 0014 e 0029). Só a modificação tem perfil publicado
-   (Green e Blackwell 1998, fig. 19, p. 42, que Blackwell e Green 2003,
-   p. 118, chamam de "tentative"), com a viscosidade só na face de
-   repetição (ADRs 0014 e 0050); na procura e na compreensão, o
-   critério é do trabalho, declarado no plano e só em três DCs, as
-   dependências ocultas, a visibilidade e a expressividade de papel. O
-   plano diz de onde vem o perfil ou o critério de cada atividade, que
-   a adequação à atividade cita. O leitor procura onde o código escreve
-   cada exigência de coordenação da interface (especificação em
+3. **Atividade** (Blackwell e Green 2003, tabela 5.1, p. 113), que nunca
+   diz quais DCs ler: as 14 DCs se percorrem em toda implementação, sem
+   seleção prévia por perfil de atividade (ADR 0017, decisão do autor de
+   24/10/2026), e a atividade serve só à adequação à atividade
+   (`references/dcs.md`, "Atividade"). As três atividades, a procura de
+   um ponto determinado, a compreensão exploratória e a modificação, se
+   leem todas no código pronto, sem mudança feita nele (ADRs 0014 e
+   0029). Só a modificação tem perfil publicado (Green e Blackwell 1998,
+   fig. 19, p. 42, que Blackwell e Green 2003, p. 118, chamam de
+   "tentative"), com a viscosidade só na face de repetição (ADRs 0014 e
+   0050); na procura e na compreensão, o critério é do trabalho,
+   declarado no plano e só em três DCs, as dependências ocultas, a
+   visibilidade e a expressividade de papel. O plano diz de onde vem o
+   perfil ou o critério de cada atividade, que a adequação à atividade
+   cita. O leitor procura onde o código escreve cada exigência de
+   coordenação da interface (especificação em
    `interfaces-graficas/openspec/specs/<interface>/spec.md`) e entende
    como as partes se ligam.
    - **Viscosidade**: se conta pela repetição no código pronto, em
@@ -183,64 +183,61 @@ Entrada: a interface. Saída: `plano.md` (modelo em
      contagem, com "nada a declarar" quando não há o que declarar (ADR
      0050; o "sempre" e o "nada a declarar", decisão do autor de
      07/12/2026).
-4. **Perguntas de leitura**, uma por exigência de coordenação da interface:
-   onde a notação escreve o evento que muda o estado, o derivado, a tela,
-   a assincronia e a limpeza ao sair da tela, as mesmas em cada
-   implementação, as colunas novas inteiras inclusive; e, na
-   viscosidade, em quantos lugares aparece a mesma decisão fixada no
-   item 3. As perguntas ficam
-   fixadas no plano, antes da leitura, e não mudam depois de ver o código. Na DC
-   6, cada exigência ganha as três perguntas adaptadas de Courtney (2003,
-   p. 119), com o evento no lugar do botão e a parte no lugar do
-   componente: o que um evento faz ao estado, que partes alteram um
-   estado e como uma parte afeta outra (`references/dcs.md`, DC 6). Do
-   Courtney fica só a pergunta, e não o veredito dele sobre o imperativo.
+4. **Perguntas de leitura**, uma por exigência de coordenação da
+   interface: onde a notação escreve o evento que muda o estado, o
+   derivado, a tela, a assincronia e a limpeza ao sair da tela, as
+   mesmas em cada implementação, as colunas novas inteiras inclusive; e,
+   na viscosidade, em quantos lugares aparece a mesma decisão fixada no
+   item 3. As perguntas ficam fixadas no plano, antes da leitura, e não
+   mudam depois de ver o código. Na DC 6, cada exigência ganha as três
+   perguntas adaptadas de Courtney (2003, p. 119), com o evento no lugar
+   do botão e a parte no lugar do componente: o que um evento faz ao
+   estado, que partes alteram um estado e como uma parte afeta outra
+   (`references/dcs.md`, DC 6). Do Courtney fica só a pergunta, e não o
+   veredito dele sobre o imperativo.
 5. **Comparações da leitura**: as células do modelo de programação, a
    combinação de um modo da propagação e um da orquestração (ADR 0021),
    e os passos do núcleo, cada um com o modo que muda (ADR 0013). Nas
    implementações por atribuição, três passos: o do Web Component ao Lit
    muda a propagação, de manual a re-renderização, com a cópia do estado
    na Planilha, e também a montagem das partes repetidas, que o texto
-   declara; o do Lit ao React não muda eixo, e é o passo de
-   controle, que acrescenta uma tecnologia sem mudar de célula; o do
-   React ao Solid muda a propagação, de re-renderização a granular, e
-   sai com o corte (ADR 0029). Atribua cada diferença pelo sinal
-   escrito (ADR 0021): o balde em que ele está (a orquestração, a propagação, a montagem da tela ou o
-   modelo de componente) é o lugar do sinal, e o contraste
-   nos dois passos do Web Component ao React decide a causa. A diferença
-   com o sinal num dos dois eixos que aparece no passo ao Lit e fica no
-   React vai ao modelo de programação; a que aparece só no passo do Lit
-   ao React, à tecnologia;
-   a que aparece no passo ao Lit e some ou se inverte no React, a nenhum
-   dos dois, e a análise diz por quê. No passo ao Lit, o contraste não
-   separa a propagação da montagem das partes repetidas, porque o React
-   mantém as duas, e a análise as separa só pelo lugar do sinal; a cópia
-   do estado na Planilha vai à propagação, com o sinal no lugar da
-   orquestração. Quando o lugar e o contraste discordam, a análise
-   declara a discordância. Na
-   Reserva de Passagem e no Placar ao Vivo, as nove implementações
-   (oito com o corte) se leem em três grupos pela orquestração:
-   atribuição (o Web Component, o Lit, o React e o Solid, que sai
-   com o corte), mensagem (o React com `useReducer` e o Solid com
-   mensagem) e acumulação (o React com RxJS, o Solid com RxJS
-   e o React com derivados no RxJS). Duas leituras atravessam a
-   propagação sem código novo, cada uma dentro do grupo dela, com as
-   listagens lado a lado: o React com `useReducer` contra o Solid com
-   mensagem, e o React com RxJS contra o Solid com RxJS. Com o React
-   contra o Solid, na atribuição, elas fecham o quadrado do React e do
-   Solid nas três orquestrações: a diferença de propagação se lê nos
-   três lados do quadrado (com o corte, nos dois da mensagem e da
-   acumulação), para ver se depende do modo da orquestração (ADRs 0013
-   e 0029). Três formas das colunas novas são formas de
-   controle, que a
-   documentação da tecnologia não mostra e que se escolheram para os
-   passos que chegam a elas e saem delas mudarem uma coisa só: o
-   *reducer* que alimenta um *store* sem `reconcile`, no Solid com
-   mensagem, o mesmo *reducer* no `scan`, no
-   React e no Solid, e os derivados no corpo do componente, no React
-   com RxJS. O contrário é a forma
-   recomendada, como o `useReducer` (`GLOSSARY.md`, verbete Passo de
-   controle, forma de controle e forma recomendada).
+   declara; o do Lit ao React não muda eixo, e é o passo de controle,
+   que acrescenta uma tecnologia sem mudar de célula; o do React ao
+   Solid muda a propagação, de re-renderização a granular, e sai com o
+   corte (ADR 0029). Atribua cada diferença pelo sinal escrito (ADR
+   0021): o balde em que ele está (a orquestração, a propagação, a
+   montagem da tela ou o modelo de componente) é o lugar do sinal, e o
+   contraste nos dois passos do Web Component ao React decide a causa. A
+   diferença com o sinal num dos dois eixos que aparece no passo ao Lit
+   e fica no React vai ao modelo de programação; a que aparece só no
+   passo do Lit ao React, à tecnologia; a que aparece no passo ao Lit e
+   some ou se inverte no React, a nenhum dos dois, e a análise diz por
+   quê. No passo ao Lit, o contraste não separa a propagação da montagem
+   das partes repetidas, porque o React mantém as duas, e a análise as
+   separa só pelo lugar do sinal; a cópia do estado na Planilha vai à
+   propagação, com o sinal no lugar da orquestração. Quando o lugar e o
+   contraste discordam, a análise declara a discordância. Na Reserva de
+   Passagem e no Placar ao Vivo, as nove implementações (oito com o
+   corte) se leem em três grupos pela orquestração: atribuição (o Web
+   Component, o Lit, o React e o Solid, que sai com o corte), mensagem
+   (o React com `useReducer` e o Solid com mensagem) e acumulação (o
+   React com RxJS, o Solid com RxJS e o React com derivados no RxJS).
+   Duas leituras atravessam a propagação sem código novo, cada uma
+   dentro do grupo dela, com as listagens lado a lado: o React com
+   `useReducer` contra o Solid com mensagem, e o React com RxJS contra o
+   Solid com RxJS. Com o React contra o Solid, na atribuição, elas
+   fecham o quadrado do React e do Solid nas três orquestrações: a
+   diferença de propagação se lê nos três lados do quadrado (com o
+   corte, nos dois da mensagem e da acumulação), para ver se depende do
+   modo da orquestração (ADRs 0013 e 0029). Três formas das colunas
+   novas são formas de controle, que a documentação da tecnologia não
+   mostra e que se escolheram para os passos que chegam a elas e saem
+   delas mudarem uma coisa só: o *reducer* que alimenta um *store* sem
+   `reconcile`, no Solid com mensagem, o mesmo *reducer* no `scan`, no
+   React e no Solid, e os derivados no corpo do componente, no React com
+   RxJS. O contrário é a forma recomendada, como o `useReducer`
+   (`GLOSSARY.md`, verbete Passo de controle, forma de controle e forma
+   recomendada).
 6. **Apoio medido**: linhas por implementação, com o script do ADR 0017
    (tcc-hlh7) quando existir, que conta as linhas não vazias e sem
    comentários, sem o domínio e o estilo; senão, uma contagem marcada
@@ -299,8 +296,9 @@ umas 15 linhas cada; o resto vai em linha.
   relativo às linhas mostradas, e não o do arquivo; a linha mais longa
   quebra num ponto da sintaxe (depois de um operador, de uma vírgula, de
   `(`, `[` ou `{`, antes do `.` de uma chamada encadeada, entre
-  atributos de HTML ou de JSX), e a continuação fica sem número, recuada. O sinal que dá título à
-  subseção nunca fica depois da coluna 41.
+  atributos de HTML ou de JSX), e a continuação fica sem número,
+  recuada. O sinal que dá título à subseção nunca fica depois da coluna
+  41.
 - Cada linha leva o número dela à esquerda; as linhas puladas e os
   comentários da implementação viram `⋮` (armadilha geral 8).
 - O bloco abre com o nome curto do arquivo da legenda, no comentário da
@@ -315,8 +313,7 @@ umas 15 linhas cada; o resto vai em linha.
 Um trecho sai em bloco na **primeira** DC que o usa; nas seguintes, a
 remissão traz o trecho curto em linha, para que voltar seja opcional:
 "(`WC.ts` l. 94, `disconnectedCallback() {`; bloco na DC 5)", no Web
-Component do Placar ao Vivo. Não
-remeta a uma DC que ainda não veio.
+Component do Placar ao Vivo. Não remeta a uma DC que ainda não veio.
 
 **Sem resposta embutida.** O "O que faz", o "Também" e a armadilha dizem
 fatos e contagens, e não classificam o que a pergunta da DC pede ao
@@ -335,28 +332,27 @@ da documentação, com o endereço) e o que já existe, sem decidir pelo
 autor se ele dita a célula.
 
 **O `README.org` de cada pasta lida.** Antes de escrever o guia, leia o
-`README.org` de cada pasta de implementação da interface, o
-registro que os agentes que a fizeram ou mudaram escreveram
+`README.org` de cada pasta de implementação da interface, o registro que
+os agentes que a fizeram ou mudaram escreveram
 (`interfaces-graficas/AGENTS.md`, seção "O registro por pasta:
 `README.org`"): a receita e o desvio dela, os passos que o agente fez,
 as APIs escolhidas e recusadas, as fontes da forma e o que o teste
 pegou; a seção curta que aponta para o registro de outra pasta se lê
-junto com ele. Esses fatos entram no
-guia como fatos citados de outro lugar (parágrafo acima), com o caminho
-do `README.org`, na DC que os usa, como achado, e não como o sinal
-escrito da regra 2: o caminho do agente não decide o rótulo de uma DC
-(`interfaces-graficas/AGENTS.md`, seção "O que se mede e o que é
-achado"). O juízo que o agente tenha escrito
-ali não entra, pela regra 1. A pasta sem `README.org` (em 07/12/2026,
-o Lit, o React e o Web Component do Contador e da Planilha, feitos antes
-de 10/11/2026) se diz no cabeçalho do guia.
+junto com ele. Esses fatos entram no guia como fatos citados de outro
+lugar (parágrafo acima), com o caminho do `README.org`, na DC que os
+usa, como achado, e não como o sinal escrito da regra 2: o caminho do
+agente não decide o rótulo de uma DC (`interfaces-graficas/AGENTS.md`,
+seção "O que se mede e o que é achado"). O juízo que o agente tenha
+escrito ali não entra, pela regra 1. A pasta sem `README.org` (em
+07/12/2026, o Lit, o React e o Web Component do Contador e da Planilha,
+feitos antes de 10/11/2026) se diz no cabeçalho do guia.
 
 Código em linha até umas 35 colunas, porque o trecho em linha não quebra
 no celular e empurra a frase para fora da tela (medido em 14/10/2026); o
 mais longo vai em bloco, e o caminho de arquivo, pelo nome curto da
-legenda. Cada subseção deve caber numa tela do celular. Os títulos repetidos levam
-a DC ("DC 3 · Também"), para que o autor saiba onde está ao voltar de
-outro aplicativo.
+legenda. Cada subseção deve caber numa tela do celular. Os títulos
+repetidos levam a DC ("DC 3 · Também"), para que o autor saiba onde está
+ao voltar de outro aplicativo.
 
 O guia não tem frase de juízo. Antes de salvar, procure nele as palavras
 de avaliação ou de comparação de qualidade (fácil, difícil, simples,
@@ -384,10 +380,9 @@ Com `--json=stream | wc -l`, sai só o número. O ast-grep pula o que o
 `.gitignore` deixa de fora (`dist/`, `node_modules/`), lê o JSX com
 `--lang tsx` e não lê o HTML dentro de uma string: o esqueleto do Web
 Component, no texto marcado `/* HTML */` que vai ao `innerHTML`, e o
-*template* do Lit não
-entram na contagem, e o guia que conta elementos nessas tecnologias diz
-isso ao lado do número. Ele só lê: não reescreve o código das
-interfaces.
+*template* do Lit não entram na contagem, e o guia que conta elementos
+nessas tecnologias diz isso ao lado do número. Ele só lê: não reescreve
+o código das interfaces.
 
 DC sem trecho que a mostre nessa interface: diga "nenhum trecho achado" e o
 que se procurou. Não force um trecho para preencher a seção: as fontes
@@ -462,14 +457,13 @@ cada DC do texto ditado:
    `references/dcs.md`; cada uma em que a posição ditada cai vira um
    apontamento com o trecho do ditado, a linha do `.org`, o trecho do
    código e a fonte da armadilha.
-3. **Contradição**: os outros lados do quadrado (o mesmo contraste
-   entre dois modos de um eixo, repetido sob os outros modos do outro
-   eixo), outra implementação lida ou outra interface contradizem a
-   posição? (ADRs 0013, 0017 e 0029.) Nas
-   implementações por atribuição, a atribuição segue o contraste nos dois
-   passos do Web Component ao React, ou só o lugar do sinal onde o passo
-   1, item 5, o diz, e a discordância entre o contraste e o lugar está
-   declarada? (ADR 0021.)
+3. **Contradição**: os outros lados do quadrado (o mesmo contraste entre
+   dois modos de um eixo, repetido sob os outros modos do outro eixo),
+   outra implementação lida ou outra interface contradizem a posição?
+   (ADRs 0013, 0017 e 0029.) Nas implementações por atribuição, a
+   atribuição segue o contraste nos dois passos do Web Component ao
+   React, ou só o lugar do sinal onde o passo 1, item 5, o diz, e a
+   discordância entre o contraste e o lugar está declarada? (ADR 0021.)
 4. **Lacunas**: DC sem posição ditada, implementação da interface sem
    menção, célula sem a posição, diferença sem a exigência e as
    implementações em que aparece, célula sem a marca
@@ -518,11 +512,10 @@ declaração de uso de IA (tcc-gjw).
 2. Revisão pelas DCs (passo 4); o autor reescreve no `.org`.
 3. Passada de corte da `revisao-de-texto` (ADR 0023), sem meta de
    palavras: a seção de cada DC perde o que não sustenta a conclusão.
-4. Porta aberta da `revisao-de-texto` (ADR 0023): a versão do autor no índice,
-   as correções por cima, cada afirmação apoiada numa fonte conferida no
-   PDF, com o trecho citado em `texto/fontes/<chave>.org`, o aprovo e o
-   commit, com
-   a linha `Origem das posições:`.
+4. Porta aberta da `revisao-de-texto` (ADR 0023): a versão do autor no
+   índice, as correções por cima, cada afirmação apoiada numa fonte
+   conferida no PDF, com o trecho citado em `texto/fontes/<chave>.org`,
+   o aprovo e o commit, com a linha `Origem das posições:`.
 
 A skill não edita o texto por conta própria em nenhum passo: a frase é
 do autor ou passa pela porta aberta.
