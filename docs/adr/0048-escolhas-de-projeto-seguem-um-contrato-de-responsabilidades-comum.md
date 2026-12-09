@@ -43,8 +43,10 @@ mudar o código:
   (react.dev, *Choosing the State Structure*);
 - o que some da tela, o Lit passa à condição, que as duas documentações
   mostram (react.dev, *Conditional Rendering*; lit.dev, *Conditionals*),
-  no lugar do `?hidden`, e a região de status fica com `hidden` em
-  todas;
+  no lugar do `?hidden`, e a região de status fica sempre montada,
+  vazia enquanto não há mensagem e sem `hidden`, em todas (a decisão
+  de 06/11/2026 a deixava com `hidden`, que só a Busca com Sugestões
+  usava e que saiu com ela em 10/11/2026; corrigido em 08/12/2026);
 - na Planilha, o React passa ao `Map` e aos dependentes guardados, e o
   Solid, que se lê a partir dele, passa pela mesma regra;
 - a cópia do dado segue o ADR 0040 (tcc-f50c);
