@@ -838,11 +838,13 @@ comunidades não tinham sido reconferidos. Dois mudaram, e um ganhou a
 página:
 
 - "State Management", no State of JS 2025, de 34,3% a 34,5%: os dados
-  publicados mudaram depois de 11/10/2026, e a página não diz por quê.
-  As capturas do `page-data.json` da página *Usage* no Internet Archive
-  de 03/02/2026 e 05/07/2026 trazem 3.490 de 10.171 (34,31%), o valor de
-  11/10/2026, e o arquivo de 25/10/2026, 3.461 de 10.038 (34,48%); a
-  ordem das dificuldades é a mesma, e o valor de 2024 (31,0%) não mudou;
+  publicados mudaram entre a captura de 05/07/2026 e a cópia de
+  25/10/2026, e a página não diz por quê. As capturas do
+  `page-data.json` da página *Usage* no Internet Archive de 03/02/2026 e
+  05/07/2026 trazem 3.490 de 10.171 (34,31%), o valor que a nota
+  registrou em 12/10/2026, sem cópia dessa data, e o arquivo de
+  25/10/2026, 3.461 de 10.038 (34,48%); a ordem das dificuldades é a
+  mesma, e o valor de 2024 (31,0%) não mudou;
 - Meijer (2012), de p. 72 a p. 71-73: o *dictionary suggest* se
   apresenta no fim da p. 71, o `Switch` e o `Throttle` se explicam na
   p. 72, e a consulta final com os dois está na p. 73;
