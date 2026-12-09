@@ -1,14 +1,14 @@
 # As 14 DCs: uma ficha por dimensão
 
 Ordem canônica do trabalho (`GLOSSARY.md`, verbete DC; ADR 0017). Cada
-ficha dá a pergunta da fonte, o sinal escrito a procurar no código, o
-balde em que ele costuma estar e as armadilhas próprias da dimensão;
-a atividade fica numa seção própria, antes das fichas. As perguntas
-são de Green e Petre (1996, p. 138-139), e as definições curtas, de
-Blackwell e Green (2003, p. 115-118), versões publicadas; os trechos
-estão conferidos em `docs/metodo-da-avaliacao.md`, seções "As 14 DCs
-canônicas" e "Como as fontes aplicaram as DCs a código, e as
-armadilhas". Os exemplos são de
+ficha dá a pergunta da fonte (na provisoriedade, a definição), o sinal
+escrito a procurar no código, o balde em que ele costuma estar e as
+armadilhas próprias da dimensão; a atividade fica numa seção própria,
+antes das fichas. As perguntas são de Green e Petre (1996, p. 138-139),
+e as definições curtas, de Blackwell e Green (2003, p. 115-118), versões
+publicadas; os trechos estão conferidos em
+`docs/metodo-da-avaliacao.md`, seções "As 14 DCs canônicas" e "Como as
+fontes aplicaram as DCs a código, e as armadilhas". Os exemplos são de
 interface gráfica e servem de ponto de partida: o guia aponta o trecho
 da implementação, não o exemplo.
 
@@ -59,9 +59,10 @@ da implementação, não o exemplo.
    (p. 29). Pode valer em duas, mas diga que é o mesmo trecho.
 8. **Comentários das implementações não são sinal.** São notação
    secundária de quem implementou, não da tecnologia, e o código de
-   `interfaces-graficas/` foi escrito com agentes. A expressividade de
-   papel depende de quem escreve (Kutar, Britton e Wilson 2000, p. ix da
-   cópia).
+   `interfaces-graficas/` foi escrito com agentes. Na especificação
+   TRIO≠ que Kutar, Britton e Wilson (2000, p. ix da cópia) examinam, a
+   expressividade de papel depende em geral de como quem escreve usa a
+   notação, e não da notação.
 9. **"Sem diferença" é resultado.** Dito, com o que se procurou; não
    omitido nem forçado (ADR 0017; Kiss 2014, p. 12, omite sem dizer).
 10. **Familiaridade desigual.** A análise "requires close familiarity with
@@ -81,19 +82,19 @@ com a mesma ficha e fica sem perfil publicado na adequação. As três
 atividades se leem todas no código pronto, sem mudança feita nele
 (ADRs 0014 e 0029).
 
-- **Procura e compreensão exploratória** (Blackwell e Green 2003,
-  tabela 5.1, p. 113): "hunting for a known target, such as where a
-  function is called" e "discovering structure or algorithm". Nenhuma
-  fonte publica o perfil ideal dessas duas atividades; a figura 19 de
-  Green e Blackwell (1998, p. 42) cobre transcrição, incrementação,
-  modificação e exploração. Por isso, nelas, a adequação à atividade
-  não compara com perfil publicado: segue um critério do trabalho,
-  declarado no plano, que vale só em três DCs. Nas
-  dependências ocultas e na visibilidade, a trilha longa e ramificada
-  custa mais (Green e Petre 1996, p. 155 e 162; Green e Blackwell 1998,
-  p. 17); na expressividade de papel, conta quão fácil é dizer para que
-  serve cada parte (Green e Petre 1996, p. 158); e a compreensão depende
-  de a estrutura da notação combinar com a pergunta (p. 136).
+- **Procura e compreensão exploratória** (Blackwell e Green 2003, tabela
+  5.1, p. 113): "hunting for a known target, such as where a function is
+  called" e "discovering structure or algorithm". O trabalho não adota
+  perfil publicado para essas duas atividades: a figura 19 de Green e
+  Blackwell (1998, p. 42) cobre transcrição, incrementação, modificação
+  e exploração. Por isso, nelas, a adequação à atividade não compara com
+  perfil publicado: segue um critério do trabalho, declarado no plano,
+  que vale só em três DCs. Nas dependências ocultas e na visibilidade, a
+  trilha longa e ramificada custa mais (Green e Petre 1996, p. 155 e
+  162; Green e Blackwell 1998, p. 17); na expressividade de papel, conta
+  quão fácil é dizer para que serve cada parte (Green e Petre 1996,
+  p. 158); e a compreensão depende de a estrutura da notação combinar
+  com a pergunta (p. 136).
 - **Modificação.** Na figura 19 (p. 42), para a modificação,
   viscosidade e dependências ocultas são "harmful", compromisso
   prematuro "harmful", barreira de abstração "harmful", fome de
@@ -139,7 +140,8 @@ lado a lado (ADRs 0017 e 0029; `docs/duas-comparacoes.md`).
   das cotações", "a mensagem aparece depois de três falhas") e o que o
   código escreve para isso; as peças que só existem para a tecnologia
   (`useEffect` para sincronizar, o `querySelector` que acha o nó, o
-  `createRoot` que guarda os efeitos, a lista de dependências).
+  `createRoot` que cria a raiz em que o React monta o componente, a
+  lista de dependências).
 - Balde: orquestração e propagação; a montagem da tela quando a
   hierarquia do código espelha (ou não) a da tela (Kiss 2014, p. 19).
 - Armadilhas: confundir com prolixidade, que se mede "independently of
@@ -209,8 +211,8 @@ lado a lado (ADRs 0017 e 0029; `docs/duas-comparacoes.md`).
   escrita só num sentido, como a planilha, que "does not tell which other
   cells take their value from it" (p. 154); a ligação só por nome (a
   classe ou o atributo do esqueleto HTML que o `querySelector` procura);
-  a lista de dependências escrita à mão (no React, a do `useEffect` e a
-  do `useMemo`).
+  a lista de dependências escrita à mão (no React, a do `useEffect`,
+  como o `[pausado]` do Placar ao Vivo).
 - Trilha: por exigência, as três perguntas do plano, adaptadas de
   Courtney (2003, p. 119): o que um evento faz ao estado (para a
   frente), que partes alteram um estado (para trás) e como uma parte
@@ -300,7 +302,7 @@ lado a lado (ADRs 0017 e 0029; `docs/duas-comparacoes.md`).
   invites mistakes and the system gives little protection" (Blackwell e
   Green 2003, p. 116).
 - Sinal: o esquecimento que compila e passa no teste (a dependência fora
-  da lista, a limpeza que falta, o `bind` esquecido, o *signal* lido uma
+  da lista, o `bind` esquecido, o *signal* lido uma
   vez numa constante, `const dobro = n() * 2`, que nunca atualiza
   (`docs/paradigma-modelo-e-notacao.md`, seção "As tecnologias por
   modelo de programação"), a *prop* desestruturada no Solid), e o que
@@ -340,9 +342,9 @@ lado a lado (ADRs 0017 e 0029; `docs/duas-comparacoes.md`).
   p. 118).
 - Face notacional: a regra da notação que "prohibits any testing until
   the program is completely ready" (Green e Petre 1996, p. 157): o que o
-  compilador exige antes de rodar a primeira tela (o `tsc` que o `build`
-  roda antes de empacotar: o tipo de cada *prop* no JSX, o elemento que
-  o `querySelector` devolve).
+  compilador exige antes de empacotar (o `tsc` que o `build` roda antes
+  da Vite: o tipo de cada *prop* no JSX, o elemento que o
+  `querySelector` devolve), embora o `dev` rode a Vite sem ele.
 - Balde: montagem da tela e propagação.
 - Armadilhas: o ambiente de edição (*hot reload*, o servidor da Vite) fica
   fora da notação; diga quando o sinal é do ambiente.
@@ -350,7 +352,7 @@ lado a lado (ADRs 0017 e 0029; `docs/duas-comparacoes.md`).
 ## 13. Visibilidade (face notacional)
 
 - Pergunta: "Is every part of the code simultaneously visible [...], or
-  it is at least possible to juxtapose any two parts side-by-side at
+  it it [*sic*] at least possible to juxtapose any two parts side-by-side at
   will?" (Green e Petre 1996, p. 139). Definição: "ability to view
   components easily" (Blackwell e Green 2003, p. 116).
 - Face notacional: a dispersão do código (p. 162): em quantos arquivos e
@@ -372,6 +374,7 @@ lado a lado (ADRs 0017 e 0029; `docs/duas-comparacoes.md`).
   (o valor fixo no lugar do derivado, o tratador vazio, o componente sem
   *props*), e o que ela recusa.
 - Balde: qualquer um dos quatro.
-- Armadilhas: é a DC com menos sinal no código pronto, e Kiss (2014,
-  p. 15) a deixou de fora por tratar do processo; "nenhum trecho achado"
-  também conta como resposta (ADR 0017).
+- Armadilhas: Kiss (2014, p. 15) a deixou de fora, e diz que ela
+  provavelmente serviria a um estudo das ferramentas e do processo, e
+  não do resultado;
+  "nenhum trecho achado" também conta como resposta (ADR 0017).
