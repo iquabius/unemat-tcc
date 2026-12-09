@@ -50,9 +50,12 @@ Fixadas antes da leitura; não mudam depois de ver o código.
 
 ## Viscosidade (ADR 0050)
 - Decisão contada: <o que conta como uma mesma decisão nesta
-  interface, a mesma em todas as implementações dela>.
-- Padrão do ast-grep: <o padrão, quando a decisão é uma forma do
-  código | a decisão não é uma forma do código: <como se conta>>.
+  interface, a mesma em todas as implementações dela (decisão do autor
+  de 07/12/2026; SKILL.md, passo 1, item 3)>.
+- Padrão do ast-grep: <o padrão, fixado antes da leitura, quando a
+  decisão é uma forma do código (decisão do autor de 07/12/2026;
+  SKILL.md, passo 1, item 3) | a decisão não é uma forma do código:
+  <como se conta>>.
 
 ## Comparações
 - Células (ADR 0021): <tecnologia> (<orquestração> × <propagação>), ...

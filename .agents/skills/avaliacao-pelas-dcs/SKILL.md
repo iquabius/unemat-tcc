@@ -164,20 +164,24 @@ Entrada: a interface. Saída: `plano.md` (modelo em
    `interfaces-graficas/openspec/specs/<interface>/spec.md`) e entende
    como as partes se ligam.
    - **Viscosidade**: se conta pela repetição no código pronto, em
-     quantos lugares uma mesma decisão aparece no código escrito de
-     cada implementação, só na face de repetição; o efeito dominó fica
-     sem leitura, declarado, e vai aos trabalhos futuros (ADR 0050). O
-     plano fixa, antes da leitura, o que conta como uma mesma decisão
-     na interface, a mesma em todas as implementações dela, e o padrão
-     do ast-grep que a acha, quando ela é uma forma do código (passo 2,
-     "A contagem de uma forma do código"). A base é fixa: o código de
-     cada implementação, com o contrato de responsabilidades, no uso que
-     a documentação da tecnologia recomenda, e nenhum se reescreve para
+     quantos lugares uma mesma decisão aparece no código escrito de cada
+     implementação, só na face de repetição; o efeito dominó fica sem
+     leitura, declarado, e vai aos trabalhos futuros (ADR 0050). O plano
+     fixa, antes da leitura, o que conta como uma mesma decisão na
+     interface, a mesma em todas as implementações dela, e o padrão do
+     ast-grep que a acha, quando ela é uma forma do código (passo 2, "A
+     contagem de uma forma do código"): a mesma decisão em todas deixa
+     as contagens comparáveis, e o padrão fixado antes não se escolhe
+     pelo resultado (decisão do autor de 07/12/2026; o ADR 0050 fixa a
+     decisão no plano, antes da leitura, mas não diz que ela é a mesma
+     em todas nem fixa o padrão). A base é fixa: o código de cada
+     implementação, com o contrato de responsabilidades, no uso que a
+     documentação da tecnologia recomenda, e nenhum se reescreve para
      mudar a contagem; nas três colunas com forma de controle (item 5),
      essa forma fica como o passo a fixou. O que a contagem não separa
-     da forma escolhida por quem implementou se declara sempre, junto
-     da contagem, com "nada a declarar" quando não há o que declarar
-     (ADR 0050; o "sempre" e o "nada a declarar", decisão do autor de
+     da forma escolhida por quem implementou se declara sempre, junto da
+     contagem, com "nada a declarar" quando não há o que declarar (ADR
+     0050; o "sempre" e o "nada a declarar", decisão do autor de
      07/12/2026).
 4. **Perguntas de leitura**, uma por exigência de coordenação da interface:
    onde a notação escreve o evento que muda o estado, o derivado, a tela,
