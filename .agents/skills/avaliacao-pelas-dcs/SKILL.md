@@ -218,10 +218,11 @@ Entrada: a interface. Saída: `plano.md` (modelo em
    do estado na Planilha vai à propagação, com o sinal no lugar da
    orquestração. Quando o lugar e o contraste discordam, a análise
    declara a discordância. Na
-   Reserva de Passagem e no Placar ao Vivo, as nove implementações se
-   leem em três grupos pela orquestração: atribuição (o Web Component,
-   o Lit, o React e o Solid), mensagem (o React com `useReducer` e o
-   Solid com mensagem) e acumulação (o React com RxJS, o Solid com RxJS
+   Reserva de Passagem e no Placar ao Vivo, as nove implementações
+   (oito com o corte) se leem em três grupos pela orquestração:
+   atribuição (o Web Component, o Lit, o React e o Solid, que sai
+   com o corte), mensagem (o React com `useReducer` e o Solid com
+   mensagem) e acumulação (o React com RxJS, o Solid com RxJS
    e o React com derivados no RxJS). Duas leituras atravessam a
    propagação sem código novo, cada uma dentro do grupo dela, com as
    listagens lado a lado: o React com `useReducer` contra o Solid com
