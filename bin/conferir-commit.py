@@ -1181,9 +1181,8 @@ pelos critérios do eixo História da revisao-rigorosa antes de commitar:
   segue a troca de nome vai junto dela; a reformatação feita por
   ferramenta vai sozinha quando muda tantos arquivos que a saída do
   git diff não deixa ver a outra mudança, e a que muda poucos pode ir
-  no commit da mudança que a pede;
-  entra no .git-blame-ignore-revs o commit em que nenhuma linha mudada
-  tem autoria a preservar (readme.org);
+  no commit da mudança que a pede; o que entra no
+  .git-blame-ignore-revs, o readme.org diz;
 - nada que um commit seguinte corrija: o que corrige um commit do ramo
   entra nele, com --amend no último e --fixup=<sha> nos outros, que o
   ramo condensa antes do merge; commit novo só quando o conserto não

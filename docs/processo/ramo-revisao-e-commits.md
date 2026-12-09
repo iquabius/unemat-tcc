@@ -310,8 +310,7 @@ quando muda tantos arquivos que a saída do `git diff` não deixa ver a
 outra mudança, e a que muda poucos pode ir no commit da mudança que a
 pede, porque o commit à parte só serve para deixar ver a mudança,
 decisão do autor de 07/12/2026; o que entra no `.git-blame-ignore-revs`,
-o commit em que nenhuma linha mudada tem autoria a preservar, o
-`readme.org` diz; no texto, uma mudança lógica é uma decisão do autor
+o `readme.org` diz; no texto, uma mudança lógica é uma decisão do autor
 ou um grupo do mesmo elo, e a carona vai num commit próprio); nada que
 um commit seguinte corrija (o que corrige um commit do ramo entra nele:
 `--amend` no último, `--fixup` nos outros, que o passo 5 de "Código:

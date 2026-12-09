@@ -1,5 +1,5 @@
-# Commits em que nenhuma linha mudada tem autoria a preservar, que o git
-# blame ignora (blame.ignoreRevsFile); a regra está no readme.org.
+# Commits que o git blame ignora (blame.ignoreRevsFile); o que entra
+# aqui, o readme.org diz.
 
 # Preenche os capítulos em 80 colunas, sem mudar palavra
 0760fd5ce0feb0de00349381317ca1fa0d0ec867
