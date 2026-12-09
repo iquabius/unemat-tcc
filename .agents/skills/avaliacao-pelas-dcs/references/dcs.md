@@ -276,9 +276,12 @@ lado a lado (ADRs 0017 e 0029; `docs/duas-comparacoes.md`).
 - Sinal: só a face de repetição, contada no código pronto: em quantos
   lugares do código escrito de cada implementação aparece a mesma
   decisão, fixada no plano antes da leitura, com o `arquivo:linha` de
-  cada lugar (SKILL.md, passo 2, "A contagem de uma forma do código").
-  O efeito dominó (o que muda para manter a consistência) fica sem
-  leitura, declarado (ADR 0050).
+  cada lugar (SKILL.md, passo 2, "A contagem de uma forma do código"),
+  e, junto da contagem, a declaração do que a contagem não separa da
+  forma escolhida por quem implementou, ou "nada a declarar" (SKILL.md,
+  passo 1, item 3). A contagem e a declaração vão à seção da DC, e não à
+  célula. O efeito dominó (o que muda para manter a consistência) fica
+  sem leitura, declarado (ADR 0050).
 - Balde: separe os lugares contados pelos quatro baldes.
 - Armadilhas: só o sistema é viscoso, "only a system, comprising all
   three, can be viscous" (Green e Blackwell 1998, p. 8): diga que a

@@ -175,8 +175,10 @@ Entrada: a interface. Saída: `plano.md` (modelo em
      a documentação da tecnologia recomenda, e nenhum se reescreve para
      mudar a contagem; nas três colunas com forma de controle (item 5),
      essa forma fica como o passo a fixou. O que a contagem não separa
-     da forma escolhida por quem implementou se declara junto dela
-     (ADR 0050).
+     da forma escolhida por quem implementou se declara sempre, junto
+     da contagem, com "nada a declarar" quando não há o que declarar
+     (ADR 0050; o "sempre" e o "nada a declarar", decisão do autor de
+     07/12/2026).
 4. **Perguntas de leitura**, uma por exigência de coordenação da interface:
    onde a notação escreve o evento que muda o estado, o derivado, a tela,
    a assincronia e a limpeza ao sair da tela, as mesmas em cada
@@ -407,22 +409,24 @@ O autor lê o código com o guia e dita a análise pelo Wispr Flow, por DC.
   Erro provável de transcrição (palavra trocada, termo técnico
   deformado, como "use state" por `useState`) vai numa linha à parte da
   resposta, com a linha do `.org`, e não se corrige sem o autor pedir.
-- O autor dita também a célula: a posição do modelo de programação na
-  DC (ADR 0017; `GLOSSARY.md`, verbete Posição). Na Reserva de Passagem
-  e no Placar ao Vivo, dita também a linha do quadrado: se a diferença
+- O autor dita também a célula: a posição do modelo de programação na DC
+  (ADR 0017; `GLOSSARY.md`, verbete Posição). Na Reserva de Passagem e
+  no Placar ao Vivo, dita também a linha do quadrado: se a diferença
   entre o React e o Solid, de um lado a outro do quadrado com a mesma
-  orquestração (por atribuição, salvo com o corte; por mensagem, no React com
-  `useReducer` e no Solid com mensagem; e por acumulação, nos dois com
-  RxJS), fica mantida, ampliada, reduzida, anulada, invertida ou
-  surgida (ADR 0017). Dos dois lados de cada comparação, o
-  comportamento especificado é o mesmo. Quando o sinal está na
-  montagem da tela ou no modelo de componente, a célula leva, ao lado da
-  posição, a marca "montagem" ou "modelo de componente", e essa
-  diferença fica fora dos rótulos dos modelos; sem marca, o sinal está
-  num dos dois eixos e conta para o modelo de programação (ADRs 0017 e
-  0021). A viscosidade ocupa uma linha, a da repetição, com a contagem
-  dos lugares da decisão fixada no plano e, junto dela, o que ela não
-  separa da forma escolhida por quem implementou, quando houver; o
+  orquestração (por atribuição, salvo com o corte; por mensagem, no
+  React com `useReducer` e no Solid com mensagem; e por acumulação, nos
+  dois com RxJS), fica mantida, ampliada, reduzida, anulada, invertida
+  ou surgida (ADR 0017). Dos dois lados de cada comparação, o
+  comportamento especificado é o mesmo. Quando o sinal está na montagem
+  da tela ou no modelo de componente, a célula leva, ao lado da posição,
+  a marca "montagem" ou "modelo de componente", e essa diferença fica
+  fora dos rótulos dos modelos; sem marca, o sinal está num dos dois
+  eixos e conta para o modelo de programação (ADRs 0017 e 0021). A
+  viscosidade ocupa uma linha, a da repetição, e a célula leva a
+  posição, como nas outras DCs; a contagem dos lugares da decisão fixada
+  no plano e a declaração do que a contagem não separa da forma
+  escolhida por quem implementou, ou "nada a declarar", vão à seção da
+  DC no `.org`, e não à célula (decisão do autor de 07/12/2026); o
   efeito dominó fica sem leitura (ADRs 0017 e 0050).
 - Em cada DC, o registro diz a exigência de coordenação em que a
   diferença aparece, entre que implementações ela aparece e o balde em
@@ -465,10 +469,11 @@ cada DC do texto ditado:
    menção, célula sem a posição, diferença sem a exigência e as
    implementações em que aparece, célula sem a marca
    "montagem" ou "modelo de componente" quando o sinal está num desses
-   baldes, linha do quadrado sem um dos seis valores, na Reserva de
-   Passagem e no Placar ao Vivo, viscosidade sem a contagem dos lugares
-   da decisão fixada no plano ou, quando houver, sem a declaração do
-   que ela não separa da forma escolhida por quem implementou.
+   baldes, viscosidade sem a contagem dos lugares da decisão fixada no
+   plano ou sem a declaração do que a contagem não separa da forma
+   escolhida por quem implementou, nem que seja "nada a declarar", e,
+   na Reserva de Passagem e no Placar ao Vivo, linha do quadrado sem
+   um dos seis valores.
 5. **Camadas**: a adequação à atividade nomeia a atividade e a fonte do
    perfil (Blackwell e Green 2003, p. 118, ao lado de Green e Blackwell
    1998, fig. 19, p. 42, na modificação) ou o critério do trabalho (na
