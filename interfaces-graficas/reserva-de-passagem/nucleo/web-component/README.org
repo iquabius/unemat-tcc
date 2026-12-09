@@ -13,7 +13,7 @@ registro.
   - TypeScript 6.0.3, Vite 8.3.1, Vitest 5.0.5 e Playwright 1.63.0, do
     =interfaces-graficas/package-lock.json=; Node 24.21.0.
 
-* Mudança: o tipo da viagem sai do domínio
+* Mudança: o tipo da viagem vem do domínio
 
   Em 2026-11-17, os literais "ida" e "ida-e-volta" do tipo da viagem
   passaram à tabela =TIPOS_DE_VIAGEM= do =dominio.ts=, pela decisão do
@@ -69,7 +69,7 @@ registro.
    começa desabilitada" passa, porque a volta começa desabilitada pelo
    esqueleto.
 
-* Mudança: o erro da volta e o de Dias saem do domínio
+* Mudança: o erro da volta e o de Dias vêm do domínio
 
   Em 2026-11-17, o erro da volta, que o componente juntava de
   =erroDaData= e =erroDaOrdem= sob a condição de "Ida e volta", passou à
