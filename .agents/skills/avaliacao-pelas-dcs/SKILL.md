@@ -435,12 +435,12 @@ O autor lê o código com o guia e dita a análise pelo Wispr Flow, por DC.
 - Em cada DC, o registro diz a exigência de coordenação em que a
   diferença aparece, entre que implementações ela aparece e o balde em
   que está o sinal escrito (orquestração, propagação, montagem da tela
-  ou modelo de componente), como o `texto/comparacao.org` pede ("Em
-  cada DC, a análise aponta entre que implementações e em que
-  exigência"); é por ele que se monta a segunda tabela, por
-  exigência. Nas implementações por atribuição, a causa vem do contraste
-  nos dois passos do Web Component ao React, ou só do lugar onde o passo
-  1, item 5, o diz, e a discordância entre o lugar e o contraste se
+  ou modelo de componente), como o `texto/comparacao.org` pede ("Em cada
+  DC, a análise aponta entre que implementações e em que exigência"); é
+  por ele que se monta a segunda tabela, por tipo de exigência (ADR
+  0017). Nas implementações por atribuição, a causa vem do contraste nos
+  dois passos do Web Component ao React, ou só do lugar onde o passo 1,
+  item 5, o diz, e a discordância entre o lugar e o contraste se
   registra declarada.
 - A adequação à atividade, quando o autor a dita, vai à parte da
   posição, DC a DC, com a atividade e de onde vem o perfil ou o
@@ -483,15 +483,15 @@ cada DC do texto ditado:
    1998, fig. 19, p. 42, na modificação) ou o critério do trabalho (na
    procura e na compreensão, só nas três DCs dele), e não entra na
    célula nem faz saldo entre DCs. Na modificação, a viscosidade entra
-   só pela face de repetição (ADR 0050). Quando duas interfaces apontam em
-   sentidos opostos para o mesmo modelo na mesma DC, a célula leva a
+   só pela face de repetição (ADR 0050). Quando duas interfaces apontam
+   em sentidos opostos para o mesmo modelo na mesma DC, a célula leva a
    marca "dividida" no lugar da posição, e as duas posições vão à
    segunda tabela, cada uma com a interface; "sem diferença" numa
-   interface não conta como sentido oposto. A exigência que só uma
-   interface traz leva "uma interface"; nas colunas que só a Reserva de
-   Passagem e o Placar ao Vivo têm, a que as duas não trazem, "fora das
-   duas interfaces" (ADR 0017; `texto/comparacao.org`, a tabela-síntese
-   e a segunda tabela).
+   interface não conta como sentido oposto. O tipo de exigência que só
+   uma interface traz leva "uma interface"; nas colunas que só a Reserva
+   de Passagem e o Placar ao Vivo têm, o tipo que as duas não trazem,
+   "fora das duas interfaces" (ADR 0017; `texto/comparacao.org`, a
+   tabela-síntese e a segunda tabela).
 6. **Termos**: palavras que o `GLOSSARY.md` manda evitar ("paradigma"
    para o que se compara, "expressividade" sozinha, "reativo" no nome de
    um modelo de programação).
