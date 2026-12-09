@@ -431,9 +431,10 @@ tela); requisito não funcional para a acessibilidade
 
 **Requisito de combinação de fluxos de eventos**:
 O que se acrescenta a uma interface e deixa as cenas iguais, mudando
-como se combinam fluxos de eventos de várias fontes, como a espera de
-300 ms do filtro dos jogos, que saiu da análise do Placar ao Vivo em
-06/12/2026.
+como se combinam fluxos de eventos de várias fontes, como seria, no
+Placar ao Vivo, parar o relógio do "Atualizado há" enquanto a aba fica
+em segundo plano: ao voltar, o texto se recalcula pela diferença entre
+a hora atual e a da chegada do último lote.
 _Avoid_: requisito de orquestração (o nome até 30/10/2026: a orquestração
 é o modo de escrever, e o requisito é o que a interface pede); requisito
 de combinação de eventos (o nome até 12/11/2026, com o do eixo);
