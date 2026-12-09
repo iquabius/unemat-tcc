@@ -1,4 +1,4 @@
-# 0030. A especificação no OpenSpec, com delta só entre rodadas
+# 0030. A especificação no OpenSpec, com delta só na interface nova
 
 16/10/2026. A análise da segunda rodada mede o custo de uma mesma
 mudança em todas as tecnologias, como o teste de viscosidade de Green e
@@ -14,7 +14,7 @@ Critérios:
 - a correção dentro de uma rodada cabe num commit;
 - nenhum fluxo que repita o bd.
 
-A especificação fica no OpenSpec, com delta só entre rodadas:
+A especificação fica no OpenSpec, com delta só na interface nova:
 `interfaces-graficas/openspec/specs/<interface>/spec.md`, no OpenSpec
 1.14.1 (npm, 05/10/2026), com os requisitos e os cenários em português
 e os cabeçalhos que o CLI lê em inglês. A mudança entre rodadas entra
