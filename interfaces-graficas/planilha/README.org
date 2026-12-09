@@ -24,8 +24,10 @@ avaliam.
 
 As regras, as mensagens e os cenários que o teste de conformidade confere
 estão em =interfaces-graficas/openspec/specs/planilha/spec.md=, a
-especificação viva (OpenSpec); a mudança dentro de uma rodada edita o
-=spec.md= direto (=interfaces-graficas/AGENTS.md=).
+especificação viva (OpenSpec); a correção, a redação e as regras e os
+controles novos que valem em todas as implementações editam o =spec.md=
+direto, sem proposta nem arquivamento
+(=interfaces-graficas/AGENTS.md=, seção "Mudança numa especificação").
 
 * Teste
 

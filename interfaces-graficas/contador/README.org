@@ -9,8 +9,11 @@ primeira leitura (ADR 0002).
 O estado fica no código de cada implementação.
 
 A especificação viva está em
-=interfaces-graficas/openspec/specs/contador/spec.md=. A mudança dentro
-de uma rodada edita o =spec.md= direto (=interfaces-graficas/AGENTS.md=).
+=interfaces-graficas/openspec/specs/contador/spec.md=. A correção, a
+redação e as regras e os controles novos que valem em todas as
+implementações editam o =spec.md= direto, sem proposta nem
+arquivamento (=interfaces-graficas/AGENTS.md=, seção "Mudança numa
+especificação").
 
 * Teste
 
