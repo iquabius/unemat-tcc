@@ -1375,7 +1375,10 @@ class Skill(Base):
     def test_lembrete_diz_quando_a_reformatacao_vai_sozinha(self):
         self.transcript([skill("revisao-rigorosa")])
         r = " ".join(self.conferir(f"git commit -F - <<'EOF'\n{BOA}EOF\n").split())
-        faltam = [e for e in ("quando esconderia a mudança",
+        faltam = [e for e in ("vai num commit próprio quando esconderia "
+                              "a mudança",
+                              "a costura curta que segue a troca de nome "
+                              "vai junto dela",
                               "muda tantos arquivos que a saída do git diff "
                               "não deixa ver a outra mudança",
                               "a que muda poucos pode ir no commit da "
