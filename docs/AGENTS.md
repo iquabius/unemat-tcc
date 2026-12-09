@@ -28,9 +28,10 @@ deles, e a outra aponta para ela. Cada nota
   DCs, escritos uma vez e não atualizados depois; o que muda vai
   num arquivo novo ou no texto.
 
-As seções das notas não têm número, e a referência cita o título:
-`docs/x.md`, seção "Título"; a data da busca ou da leitura vai na
-primeira frase da seção. Nota nova só quando o conteúdo não cabe num
+As seções das notas não têm número, salvo as das DCs no guia de leitura
+da avaliação, numeradas de 1 a 14 na ordem delas, e a referência cita o
+título: `docs/x.md`, seção "Título"; a data da busca ou da leitura vai
+na primeira frase da seção. Nota nova só quando o conteúdo não cabe num
 ADR, numa tarefa nem no texto.
 
 O README de uma pasta (`docs/README.md`, `docs/plataformas/README.md`)

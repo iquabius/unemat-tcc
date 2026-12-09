@@ -253,8 +253,10 @@ cita.
   de lugar.
 - A nota nova fica na raiz se segurar um elo do argumento ou se ler em
   toda a análise; senão, na pasta do material dela: `bibliografia/`,
-  `plataformas/` ou `processo/`.
-- As seções não têm número. A referência cita o título:
-  `docs/x.md`, seção "Título".
+  `plataformas/` ou `processo/`; o plano, o guia de leitura e a revisão
+  da avaliação pelas DCs ficam em `avaliacao/<interface>/`.
+- As seções não têm número, salvo as das DCs no guia de leitura da
+  avaliação, numeradas de 1 a 14 na ordem delas. A referência cita o
+  título: `docs/x.md`, seção "Título".
 - A data da busca ou da leitura vai na primeira frase da seção, e não no
   título.
