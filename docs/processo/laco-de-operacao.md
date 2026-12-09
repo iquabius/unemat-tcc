@@ -88,12 +88,12 @@ ordem do modelo da skill.
   que termina o corpo com a linha "No functional change.", a última
   antes dos trailers, e começa por testes que passam antes e depois.
 - Fora do TDD: a pasta `interfaces-graficas/` inteira, com as
-  implementações das interfaces medidas pelas DCs, porque, na mudança
-  comparada e nos passos da rodada da refatoração, o `README.org` da
-  pasta registra os erros que o `tsc` ou o teste pegaram no meio e se o
-  teste rodava com o código incompleto (`interfaces-graficas/AGENTS.md`,
-  seção "O registro por pasta: `README.org`"), e o TDD mudaria a ordem
-  desse trabalho; até o ADR da tcc-7gei.
+  implementações das interfaces medidas pelas DCs, porque o teste de
+  conformidade é comum às implementações de cada interface e, na
+  interface nova, a regra o põe antes delas, com a especificação, e o
+  registro completo de uma pasta reúne a receita, os passos e o que o
+  teste pegou (`interfaces-graficas/AGENTS.md`, seção "O registro por
+  pasta: `README.org`"); até o ADR da tcc-7gei.
 
 ## A prova do vermelho
 
