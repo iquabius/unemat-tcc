@@ -8,31 +8,33 @@ implementado, uma tarefa fechada. O texto resume o que não se controla
 nas limitações de `texto/intro.org`, no parágrafo que abre por "O
 delineamento tem limitações".
 
-**Conclusão (10/11/2026, revista em 21/11/2026, em 02/12/2026 e em 05/12/2026).** O delineamento fixa a
-linguagem e o modelo de computação (TypeScript, só na web), as quatro
-interfaces (sem o Login com Quarentena desde 05/12/2026, ADR 0002) e a
-especificação de cada uma, o domínio, as duas regras comuns da
-primeira rodada (mensagens de status anunciadas; limpeza ao sair da
-tela), a aparência, num `estilo.css` comum fora da notação, e as
-dependências: cada implementação usa só o que a tecnologia traz. O
-modelo de programação é a célula de dois eixos, a propagação e a
-orquestração (ADR 0021), e o núcleo muda no máximo um modo por passo
-(ADR 0013): na primeira rodada, a propagação, do Web
-Component ao Lit e do React ao Solid, com o passo do Lit ao React como
-controle; na segunda, na Reserva de Passagem e no Placar ao Vivo (até
-05/12/2026, no Login e no Placar), os cinco passos do
-ADR 0029, que levam o código até o declarativo nos dois eixos (a
-fileira sequencial ficou sem código em 05/12/2026), e duas leituras
-sem código novo, que com o React contra o Solid fecham o quadrado do
-React e do Solid nas três
-orquestrações. Fora do núcleo, nenhuma tecnologia se lê: o Cycle.js, o
-entorno até 10/11/2026, foi aos trabalhos futuros (ADR 0042). Ficam sem
-controle a montagem nos passos do Web Component ao Lit e do Lit ao
-React, o modelo de componente neste último, o avaliador, que é o autor,
-a origem das implementações, geradas com agentes de IA, a representação
-de cada célula por uma tecnologia, ou duas na de atribuição ×
-re-renderização, o realismo do Web Component sem biblioteca e o idioma
-de estilo de cada ecossistema.
+**Conclusão (10/11/2026, revista em 21/11/2026, em 02/12/2026, em
+05/12/2026 e em 08/12/2026).** O delineamento fixa a linguagem e o
+modelo de computação (TypeScript, só na web), as quatro interfaces (sem
+o Login com Quarentena desde 05/12/2026, ADR 0002) e a especificação de
+cada uma, o domínio, as duas regras comuns (mensagens de status
+anunciadas; limpeza ao sair da tela), a aparência, num `estilo.css`
+comum fora da notação, e as dependências: cada implementação usa só o
+que a tecnologia traz. O modelo de programação é a célula de dois eixos,
+a propagação e a orquestração (ADR 0021), e cada passo do núcleo, que
+constrói uma implementação a partir de outra, muda no máximo um modo
+(ADR 0013). A avaliação lê as 26 implementações numa leitura só, como
+código pronto (ADR 0029): as 16 por atribuição nas quatro interfaces, em
+que os passos do Web Component ao Lit e do React ao Solid mudam a
+propagação e o do Lit ao React é o passo de controle, e as 10 colunas
+novas na Reserva de Passagem e no Placar ao Vivo, construídas pelos
+cinco passos do ADR 0029, que levam o código até o declarativo nos dois
+eixos; duas leituras sem código novo, com o React contra o Solid, fecham
+o quadrado do React e do Solid nas três orquestrações. Até 06/12/2026, a
+avaliação tinha rodadas e a mudança comparada (seção "Histórico"). Fora
+do núcleo, nenhuma tecnologia se lê: o Cycle.js, o entorno até
+10/11/2026, foi aos trabalhos futuros (ADR 0042). Ficam sem controle a
+montagem nos passos do Web Component ao Lit e do Lit ao React, o modelo
+de componente neste último, o avaliador, que é o autor, a origem das
+implementações, geradas com agentes de IA, a representação de cada
+célula por uma tecnologia, ou duas na de atribuição × re-renderização, o
+realismo do Web Component sem biblioteca e o idioma de estilo de cada
+ecossistema.
 
 O termo segue Prodanov e Freitas (2013, p. 54, `prodanov2013`): o
 *design* "pode ser traduzido como delineamento", que "refere-se ao
@@ -42,37 +44,37 @@ que se confunde com o desenho da tela (`GLOSSARY.md`, Delineamento).
 
 ## O que fica fixo
 
-| Variável | Como se controla | De onde vem | Estado em 31/10/2026 |
+| Variável | Como se controla | De onde vem | Estado em 31/10/2026, salvo a data na célula |
 |---|---|---|---|
 | Linguagem e modelo de computação | TypeScript em modo `strict` em todas as tecnologias, só na web | ADRs 0001 e 0021; `GLOSSARY.md`, Modelo de computação | controlado |
-| Especificação | as implementações de uma interface seguem o mesmo `spec.md` do OpenSpec, com os mesmos textos, regras e dados, e a mudança comparada da viscosidade entra como *delta spec* | ADRs 0002, 0013 e 0030; `interfaces-graficas/AGENTS.md` | controlado na Reserva de Passagem, no Login e no Placar ao Vivo; a Planilha ainda sem especificação (situação de 26/10/2026, sem a Busca e o Desenhador de Círculos, que saíram em 09/11/2026) |
+| Especificação | as implementações de uma interface seguem o mesmo `spec.md` do OpenSpec, com os mesmos textos, regras e dados | ADRs 0002, 0013 e 0030; `interfaces-graficas/AGENTS.md` | controlado nas quatro interfaces, cada uma com o `spec.md` em `interfaces-graficas/openspec/specs/` (08/12/2026) |
 | Teste de conformidade | as mesmas verificações, na mesma ordem, contra cada implementação, cada uma com o nome de um cenário da especificação, conferido por `npm run conferir-especificacao`; colado no console | `interfaces-graficas/AGENTS.md` | controlado; a exceção do *canvas* do Desenhador de Círculos, sem texto que o teste leia, saiu com ele em 09/11/2026 |
-| Regras comuns da primeira rodada | em todas as interfaces, as mensagens de status ficam numa região anunciada (`role="status"`, WCAG 2.2, 4.1.3), e vale a limpeza ao sair da tela; o teste de conformidade confere as duas, a segunda contando no domínio os relógios, as conexões e as requisições abertas | ADR 0029 | a região anunciada, nas cinco interfaces; a limpeza, nas três que abrem relógios, conexões, requisições ou ouvintes, todas menos o Contador e a Planilha (situação de 31/10/2026, contada nas cinco que ficaram em 09/11/2026) |
+| Regras comuns | em todas as interfaces, as mensagens de status ficam numa região anunciada (`role="status"`, WCAG 2.2, 4.1.3), e vale a limpeza ao sair da tela; o teste de conformidade confere as duas, a segunda contando no domínio os relógios, as conexões e as requisições abertas | ADR 0029 | a região anunciada, nas quatro interfaces; a limpeza, conferida pelo teste na Reserva de Passagem e no Placar ao Vivo, e cumprida sem verificação no Contador e na Planilha, que nada abrem (ADR 0029, 06/12/2026) |
 | Dependências | cada implementação usa só o que a tecnologia traz, sem bibliotecas além das que fazem parte dela: o RxJS nas implementações com RxJS | ADR 0029; `GLOSSARY.md`, Tecnologia | controlado |
-| Domínio | as regras que não dependem da interface (datas, mensagens, servidores simulados, fontes de dados, a análise das fórmulas) ficam num domínio comum por interface; a propagação da Planilha fica em cada implementação; o Placar ao Vivo fala SSE em todas as rodadas | ADRs 0002, 0010 e 0029 | controlado |
-| Aparência e comportamento | capturas de cada cena, idênticas entre as tecnologias; o estilo e o *layout* estáticos ficam no `estilo.css` comum da interface, que a tela cita por classes, em *light DOM*, em todas as rodadas, e só o valor que depende do estado entra na notação (até 09/11/2026, a posição do menu do Desenhador de Círculos) | ADR 0041 | controlado; nenhuma implementação chama `attachShadow`, e o Lit desenha no próprio elemento, pelo `createRenderRoot()` |
+| Domínio | as regras que não dependem da interface (datas, mensagens, servidores simulados, fontes de dados, a análise das fórmulas) ficam num domínio comum por interface; a propagação da Planilha fica em cada implementação; o Placar ao Vivo fala SSE em todas as implementações | ADRs 0002, 0010 e 0029 | controlado |
+| Aparência e comportamento | capturas de cada cena, idênticas entre as tecnologias; o estilo e o *layout* estáticos ficam no `estilo.css` comum da interface, que a tela cita por classes, em *light DOM*, em todas as implementações, e só o valor que depende do estado entra na notação (até 09/11/2026, a posição do menu do Desenhador de Círculos) | ADR 0041 | controlado; nenhuma implementação chama `attachShadow`, e o Lit desenha no próprio elemento, pelo `createRenderRoot()` |
 | Versões | fixadas no `package-lock.json`; o `solid-js` na 2.0 desde 03/12/2026 | `texto/comparacao.org`, nota `versoes`, até a 1.9; `docs/achados-das-implementacoes.md`, entrada de 03/12/2026; ADR 0013 | controlado |
-| DCs | as 14, percorridas em cada interface e em cada rodada | ADR 0017 | controlado desde 11/10/2026 |
-| Mudança comparada | a mesma mudança, a volta empurrada pela ida na Reserva de Passagem e o filtro dos jogos no Placar ao Vivo, sobre o código da primeira rodada no React e no Solid e em cada coluna nova da segunda; latências, tentativas, prazos e intervalos fixos no domínio | ADRs 0029 e 0050 | em 05/12/2026, as 14 versões prontas: as 4 sobre a primeira rodada (as 2 do filtro, da rodada do código que cresce, que saiu, e as 2 da volta, refeitas em 05/12/2026) e as 10 das colunas novas |
-| Interfaces por tecnologia | o Web Component, o Lit, o React e o Solid implementam as quatro interfaces; a segunda rodada, a Reserva de Passagem e o Placar ao Vivo; o prazo só corta pela ordem fixada antes | ADRs 0013 e 0029 | 16 implementações na primeira rodada, em `nucleo/` |
+| DCs | as 14, percorridas em cada interface | ADR 0017 | controlado desde 11/10/2026 |
+| Interfaces por tecnologia | o Web Component, o Lit, o React e o Solid implementam as quatro interfaces, por atribuição; as colunas novas, só a Reserva de Passagem e o Placar ao Vivo; o prazo só corta pela ordem fixada antes | ADRs 0013 e 0029 | 26 implementações nas pastas `nucleo/` das interfaces: 16 por atribuição, 4 em cada interface, e 10 colunas novas, 5 na Reserva de Passagem e 5 no Placar ao Vivo (contadas em 08/12/2026) |
 
 ## O que um passo isola
 
 Cada passo do núcleo muda no máximo um modo de um eixo (ADRs 0013 e
-0029).
+0029). O passo é o jeito de construir a implementação, e não o que a
+análise lê: cada uma entra inteira, como código pronto (ADR 0029).
 
-| Passo | Rodada | Muda | Fica igual | De onde vem |
+| Passo | Onde | Muda | Fica igual | De onde vem |
 |---|---|---|---|---|
-| Web Component → Lit | primeira, nas quatro interfaces | a propagação, de manual a re-renderização, com a cópia dos mapas das fórmulas e dos valores, que o Web Component altera no lugar, na Planilha; com ela, parte da montagem (o *template* `html` e o `map`) | o modelo de componente (classe que estende `HTMLElement`) e a orquestração por atribuição | ADRs 0013 e 0021 |
-| Lit → React | primeira, nas quatro interfaces | nenhum eixo: é o controle, com a montagem do *template* ao JSX e o modelo de componente da classe à função | a célula (atribuição × re-renderização), a especificação, o domínio | ADR 0013 |
-| React → Solid | primeira, nas quatro interfaces | a propagação, de re-renderização a granular | o JSX, num dialeto um pouco diferente, e a orquestração por atribuição | ADR 0013; [`plataformas/web.md`](plataformas/web.md#tecnologias-por-modelo-de-programação) |
-| React → React com `useReducer` | segunda | a orquestração, de atribuição a mensagem | a propagação, os derivados no corpo | ADR 0029 |
-| React com `useReducer` → React com RxJS | segunda | a orquestração, de mensagem a acumulação, o mesmo *reducer* no `scan` | os derivados no corpo | ADR 0029 |
-| Solid → Solid com mensagem | segunda | a orquestração, de atribuição a mensagem, com o *reducer* que alimenta um *store* | a propagação granular | ADR 0029 |
-| Solid com mensagem → Solid com RxJS | segunda | a orquestração, de mensagem a acumulação, o mesmo *reducer* no `scan` | a propagação granular | ADR 0029 |
-| React com RxJS → React com derivados no RxJS | segunda | a propagação dos derivados, do corpo aos combinadores | a orquestração e a ligação com a tela | ADR 0029 |
-| React com `useReducer` × Solid com mensagem | segunda, leitura sem código novo | a propagação, de re-renderização a granular | a orquestração por mensagem | ADR 0029 |
-| React com RxJS × Solid com RxJS | segunda, leitura sem código novo | a propagação, de re-renderização a granular | a orquestração por acumulação | ADR 0029 |
+| Web Component → Lit | as 16 por atribuição, nas quatro interfaces | a propagação, de manual a re-renderização, com a cópia dos mapas das fórmulas e dos valores, que o Web Component altera no lugar, na Planilha; com ela, parte da montagem (o *template* `html` e o `map`) | o modelo de componente (classe que estende `HTMLElement`) e a orquestração por atribuição | ADRs 0013 e 0021 |
+| Lit → React | as 16 por atribuição, nas quatro interfaces | nenhum eixo: é o passo de controle, com a montagem do *template* ao JSX e o modelo de componente da classe à função | a célula (atribuição × re-renderização), a especificação, o domínio | ADR 0013 |
+| React → Solid | as 16 por atribuição, nas quatro interfaces | a propagação, de re-renderização a granular | o JSX, num dialeto um pouco diferente, e a orquestração por atribuição | ADR 0013; [`plataformas/web.md`](plataformas/web.md#tecnologias-por-modelo-de-programação) |
+| React → React com `useReducer` | colunas novas, na Reserva de Passagem e no Placar ao Vivo | a orquestração, de atribuição a mensagem | a propagação, os derivados no corpo | ADR 0029 |
+| React com `useReducer` → React com RxJS | colunas novas, na Reserva de Passagem e no Placar ao Vivo | a orquestração, de mensagem a acumulação, o mesmo *reducer* no `scan` | os derivados no corpo | ADR 0029 |
+| Solid → Solid com mensagem | colunas novas, na Reserva de Passagem e no Placar ao Vivo | a orquestração, de atribuição a mensagem, com o *reducer* que alimenta um *store* | a propagação granular | ADR 0029 |
+| Solid com mensagem → Solid com RxJS | colunas novas, na Reserva de Passagem e no Placar ao Vivo | a orquestração, de mensagem a acumulação, o mesmo *reducer* no `scan` | a propagação granular | ADR 0029 |
+| React com RxJS → React com derivados no RxJS | colunas novas, na Reserva de Passagem e no Placar ao Vivo | a propagação dos derivados, do corpo aos combinadores | a orquestração e a ligação com a tela | ADR 0029 |
+| React com `useReducer` × Solid com mensagem | leitura sem código novo, na Reserva de Passagem e no Placar ao Vivo | a propagação, de re-renderização a granular | a orquestração por mensagem | ADR 0029 |
+| React com RxJS × Solid com RxJS | leitura sem código novo, na Reserva de Passagem e no Placar ao Vivo | a propagação, de re-renderização a granular | a orquestração por acumulação | ADR 0029 |
 
 Os pares de antes saíram da análise e estão nos trabalhos futuros da
 conclusão: a cadeia de 25/10/2026 (Web Component → Web Component com
@@ -119,12 +121,13 @@ sobre um protótipo em Lit não executado
 citadas não foram reconferidas. Em 17/10/2026 (tcc-z2jq), a espera de
 300 ms saiu da Busca da primeira rodada, e com ela o `setTimeout` no
 tratador do Web Component e o `useEffect` com o `pedido` do React, que a
-tabela cita. A espera volta no filtro dos jogos do Placar ao Vivo, na
+tabela cita. A espera voltou no filtro dos jogos do Placar ao Vivo, na
 mudança comparada da viscosidade, depois da saída da Busca em
 09/11/2026 (ADR 0050), mas sem a diferença que esses trechos
-mostravam: o React e o Solid, os dois lados que ficam na mudança
-desde que o Web Component saiu dela em 05/12/2026, agendam a espera
-com o `setTimeout` no tratador.
+mostravam: o React e o Solid, os dois lados que ficaram na mudança
+depois que o Web Component saiu dela em 05/12/2026, agendavam a espera
+com o `setTimeout` no tratador. O filtro saiu com a mudança comparada
+em 06/12/2026 (ADR 0029).
 
 | | Web Component × Lit | React × Solid |
 |---|---|---|
@@ -144,3 +147,24 @@ linha a linha igual ao React, dentro de uma classe; por isso o Lit
 entrou primeiro só na Busca e, depois, na Reserva de Passagem, como
 interface base, e no Placar ao Vivo, onde o imperativo mais sofre na
 orquestração (ADR 0013, 12/10/2026).
+
+## Histórico
+
+De 11/10/2026 a 06/12/2026, a avaliação teve rodadas: três até
+02/12/2026, quando a do código que cresce saiu, e duas depois; o
+delineamento em rodadas que o ADR 0029 trocou em 06/12/2026 pela leitura
+só é o de 10/11/2026. Nele, a primeira rodada construía as
+implementações por atribuição de cada interface, e as colunas novas
+ficavam na rodada da refatoração, a terceira até 02/12/2026 e a segunda
+depois. De 09/11/2026 a 05/12/2026, eram cinco interfaces, com o Login
+com Quarentena, e de 10/11/2026 a 05/12/2026 as colunas novas iam ao
+Login e ao Placar ao Vivo (ADR 0029); em 05/12/2026, o Login saiu, e a
+Reserva de Passagem tomou o lugar dele nas colunas novas (ADR 0002). Na
+forma de 05/12/2026, a mudança comparada era a volta empurrada pela ida
+na Reserva de Passagem e o filtro dos jogos no Placar ao Vivo, sobre o
+código do React e do Solid por atribuição e sobre cada coluna nova;
+entrava na especificação como *delta spec* (ADR 0030), teve as 14
+versões prontas em 05/12/2026 e saiu da análise em 06/12/2026 (ADRs 0029
+e 0050).
+
+Em 08/12/2026, a nota passou à leitura só.
