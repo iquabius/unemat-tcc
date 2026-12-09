@@ -144,7 +144,7 @@ class Paragrafos(unittest.TestCase):
         conta, a lista de definição junta os itens que o PDF numera um a um,
         e a citação de um item leva o § dele."""
         texto = textwrap.dedent("""\
-            Pergunta-se, então (QP1): {{{enun-p1}}}
+            Pergunta-se, então (QP): {{{enun-p1}}}
 
             Especificamente:
 

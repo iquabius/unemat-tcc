@@ -376,7 +376,7 @@
 
 % Perguntas de pesquisa (ADR 0046), pelos macros de texto/perguntas.setup:
 % \alvopergunta{p1} marca o enunciado na introdução, uma linha acima dele,
-% para o leitor chegar ao começo da frase; \pergunta{p1}{QP1}{enunciado}
+% para o leitor chegar ao começo da frase; \pergunta{p1}{QP}{enunciado}
 % imprime o rótulo como link ao enunciado, com ele num balão do pdfcomment
 % (botão invisível com /TU). O leitor que não mostra o balão fica com o
 % link. No balão, a sigla do enunciado sai pela forma curta, sem gastar a
