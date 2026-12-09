@@ -370,13 +370,15 @@ Component com RxJS ao React com RxJS e o dos derivados, e desde então só
 o dos derivados; desde 05/12/2026, quando o Web Component com Effect
 saiu, são quatro passos pela orquestração e um pela propagação (ADR
 0029). A máquina de estados tipada, a API nova da plataforma e os
-padrões de projeto vão aos trabalhos futuros da conclusão, e as fontes
-da tabela os sustentam ali. Nenhuma delas mede a diferença entre modelos
-de programação depois de uma refatoração, e nenhuma sustenta que a
-biblioteca oficial ajude mais que a de terceiros ou que a biblioteca
-facilite a entrada de quem chega ao projeto. O que a análise pela
-notação não mede, o custo de manter a dependência e o tempo de aprender,
-também é trabalho futuro, com pessoas.
+padrões de projeto vão aos trabalhos futuros da conclusão; as fontes da
+tabela sustentam ali os *statecharts*, sem a tipagem, e os padrões de
+projeto, e a API nova da plataforma fica sem fonte na tabela. Nenhuma
+das fontes mede a diferença entre modelos de programação depois de uma
+refatoração, e nenhuma sustenta que a biblioteca oficial ajude mais que
+a de terceiros ou que a biblioteca facilite a entrada de quem chega ao
+projeto. O que a análise pela notação não mede, o custo de manter a
+dependência e o tempo de aprender, também é trabalho futuro, com
+pessoas.
 
 | Fonte | Trecho | Onde | Uso |
 |---|---|---|---|
