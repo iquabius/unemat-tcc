@@ -325,7 +325,7 @@ que faça a mesma mudança em dois tamanhos do mesmo programa.
 |---|---|---|---|
 | Kiss 2014 | método em rodadas: cap. 3, JavaFX × ScalaFX; cap. 4, "extending the solutions for the case studies in ScalaFX with Scala.Rx and ReactFX"; depois o Elm numa "selection of the case studies" | p. 3 | precedente das rodadas, que a análise teve até 06/12/2026 |
 | Kiss 2014 | a lacuna da 2.ª rodada abre o capítulo dela: a FRP é jovem, e "not enough experience applying it to GUI programming has been gathered" | p. 58 | onde ficava a lacuna de cada rodada, até 06/12/2026 |
-| Kiss 2014 | "The time unfortunately ran out for the other case studies" | p. 96 | risco: o prazo escolhe as interfaces da rodada estreita |
+| Kiss 2014 | "The time unfortunately ran out for the other case studies" | p. 96 | risco das rodadas, que a avaliação teve até 06/12/2026: o prazo escolher as interfaces da rodada estreita; o ADR 0029 fixa antes da análise o que o prazo corta |
 | Kiss 2014 | trabalho futuro: requisito assíncrono, animações, arrastar e soltar; "the difficulty lies in incorporating these additional aspects [...] without bloating them up too much"; tarefas maiores "would not be examined comprehensively in detail" | p. 103-104 | precedente da rodada do código que cresce e o limite dela; desde 02/12/2026, trabalho futuro também do TCC (ADR 0029) |
 | Kiss 2014 | "none of them really tests such an asynchronous behavior which is a fair criticism"; propõe trocar o Timer | p. 77, nota 26 | a troca de interfaces; a Busca respondia a ela até 09/11/2026 (ADR 0002) |
 | Kiss 2014 | "the toolkit in general played the most crucial role"; "A good toolkit can cover potential deficits in the paradigm and/or language"; o *toolkit* dominou Counter, Temperature Converter, Flight Booker e Timer, o paradigma o Circle Drawer | p. 56 | Kiss mede num tamanho dado, e o TCC também, desde 02/12/2026; acompanhar o crescimento fica aos trabalhos futuros (ADR 0029) |
@@ -768,11 +768,11 @@ trabalho:
   deixa diferente se declara;
 - medir a interface especificada em vez da notação, como contar
   dependências que a especificação impõe a todas as tecnologias;
-- misturar nas colunas novas (até 06/12/2026, na segunda rodada) o
-  efeito da biblioteca (o RxJS e, até 05/12/2026, o Effect) com o do
-  modelo de programação (de 29/10/2026 a 31/10/2026, quando a rodada
-  da refatoração media a biblioteca do ecossistema, o ADR 0029 dizia
-  que a conclusão dela era "no ecossistema típico");
+- misturar nas colunas novas (até 06/12/2026, na rodada da refatoração)
+  o efeito da biblioteca (o RxJS e, até 05/12/2026, o Effect) com o do
+  modelo de programação (de 29/10/2026 a 31/10/2026, quando a rodada da
+  refatoração media a biblioteca do ecossistema, o ADR 0029 dizia que a
+  conclusão dela era "no ecossistema típico");
 - tomar os comentários das implementações por notação secundária da
   tecnologia: são de quem implementou, e o código de
   `interfaces-graficas/` foi escrito com agentes (Co-Authored-By em quase
