@@ -452,8 +452,9 @@ regra e não tem registro.
       =this.anterior.addEventListener("click", () => this.andar(-1));=
       e o do =proximo=, e os métodos =selecionar(codigo: string)= e
       =andar(passo: -1 | 1)=, com o comentário da passagem do foco.
-   3. Derivado: saiu o =mostrarDetalhe=, com o comentário e as duas
-      chamadas, no =connectedCallback= e no fim do =receber=; do
+   3. Derivado: saiu o =mostrarDetalhe=, com o comentário e as três
+      chamadas, no =connectedCallback=, no fim do =receber= e no
+      =selecionar=, que saiu com ele no item 2; do
       =receber=, saiu o
       =celulas.linha.classList.toggle("alerta", noPalpite(jogo, placar));=.
       O comentário do estado da coordenação dizia que os dois lotes "dão
@@ -473,7 +474,8 @@ regra e não tem registro.
 ** Decisões e APIs
 
    Nenhuma API nova: a mudança só tira código. Ficou de fora, por ser
-   de outro commit, o que só as pastas removidas usavam no
+   do commit da última coluna (passo 4 da receita), o que a seleção, o
+   painel e o palpite usavam no
    =dominio.ts= (=noPalpite=, =vizinho=, =MENSAGENS.semJogo= e o
    =palpite= dos =JOGOS=) e no =estilo.css= (=.painel tr.alerta=,
    =.painel tbody tr= com o =cursor: pointer=,
