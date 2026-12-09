@@ -3,7 +3,7 @@
 Registro das mudanças desta pasta, uma seção por mudança, na ordem
 dos commits, pela regra de
 =interfaces-graficas/AGENTS.md=, seção "Receita, fontes e registro de
-cada mudança": a seleção do jogo, o painel de detalhe e a barra
+cada mudança", entre elas a seleção do jogo, o painel de detalhe e a barra
 "Anterior"/"Próximo" (tcc-n2nx), e, em 2026-11-11, o =andar= que
 escolhe os botões pelo passo. O código anterior da pasta é de antes da
 regra e não tem registro.
