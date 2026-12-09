@@ -784,9 +784,9 @@ trabalho:
 
 Veio de `docs/literatura.md` (índice até `ff620ad`), seções 9, 11, 13.2,
 14.2 e 16, em 10/10/2026. Em 15/10/2026, a seção sobre a escrita da
-introdução foi para `docs/bibliografia/escrita-da-introducao.md`, e
-vieram de `docs/fundamentacao.md` os trechos de Blackwell e Green da
-seção "O alcance das DCs".
+introdução foi para `docs/escrita-da-introducao.md`, que passou a
+`docs/bibliografia/` em 16/10/2026, e vieram de `docs/fundamentacao.md`
+os trechos de Blackwell e Green da seção "O alcance das DCs".
 
 De 28/09/2026 a 08/10/2026, a avaliação de um só avaliador, critério a
 critério, se rotulava como a *feature analysis* da DESMET, na forma de
