@@ -513,8 +513,8 @@ declaração de uso de IA (tcc-gjw).
 3. Passada de corte da `revisao-de-texto` (ADR 0023), sem meta de
    palavras: a seção de cada DC perde o que não sustenta a conclusão.
 4. Porta aberta da `revisao-de-texto` (ADR 0023): a versão do autor no
-   índice, as correções por cima, cada afirmação apoiada numa fonte
-   conferida no PDF, com o trecho citado em `texto/fontes/<chave>.org`,
+   índice, as correções por cima, cada afirmação que depende de fonte,
+   conferida no PDF, com o trecho em `texto/fontes/<chave>.org`,
    o aprovo e o commit, com a linha `Origem das posições:`.
 
 A skill não edita o texto por conta própria em nenhum passo: a frase é
