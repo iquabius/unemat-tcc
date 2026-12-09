@@ -1383,10 +1383,9 @@ class Skill(Base):
                               "não deixa ver a outra mudança",
                               "a que muda poucos pode ir no commit da "
                               "mudança que a pede",
-                              "só o commit que só reformata entra no "
-                              ".git-blame-ignore-revs, e o que cria a "
-                              "configuração do formatador junto da saída "
-                              "que ela gera")
+                              "entra no .git-blame-ignore-revs o commit em "
+                              "que nenhuma linha mudada tem autoria a "
+                              "preservar (readme.org)")
                   if e not in r]
         self.assertEqual(faltam, [])
 
