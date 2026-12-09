@@ -408,7 +408,9 @@ fonte fora do `refs.bib` cujo primeiro autor tem outra entrada no
 mesmo ano, sem o parêntese
 ("Salvaneschi e Mezini, de 2014"). `bin/conferir-commit.py --serie
 <base>..<ponta>` confere o mesmo nas mensagens já commitadas, e o
-`testes-da-revisao.py` o roda em todo ramo. O resto do eixo História e
+`testes-da-revisao.py` o roda em todo ramo quando recebe a base no
+`GIT_REVISAO_BASE`, que o `git revisao pronto` dá; sem ela, roda os
+testes de tudo, sem as mensagens. O resto do eixo História e
 os fatos que pedem leitura (o verbo da regra, a atribuição, o número)
 ficam com o agente e com a `revisao-rigorosa` do ramo. Testes: `python3
 bin/testes-paralelos.py`, que reparte as classes (ou o módulo com
