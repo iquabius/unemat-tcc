@@ -819,7 +819,9 @@ mudaram; mudou o que a nota afirmava sobre o conjunto de antes:
   conclusão passa às 12 mudanças, a tabela guarda as medidas dos
   protótipos com o que saiu marcado e os nomes novos da Reserva de
   Passagem e do Placar ao Vivo, e a acessibilidade perde o assistente;
-- o Contador como primeira leitura, no procedimento.
+- a primeira leitura, no procedimento: a nota ainda punha ali o
+  Contador, que saíra da análise em 12/10/2026 (ADR 0002), e a
+  interface que faz esse papel ficou por decidir.
 
 Em 22/10/2026, o Contador voltou como primeira das sete interfaces, no
 lugar do conversor de moedas, e a segunda rodada passou a 13 mudanças,
