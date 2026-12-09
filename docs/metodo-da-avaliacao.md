@@ -355,31 +355,32 @@ Hudson e Pausch, na raiz de `acervo/`, e o livro de Ford et al., em
 Conclusão: a rodada da refatoração e a QP1.1 saíram da avaliação em
 06/12/2026, e as colunas novas se leem como código pronto, com as outras
 implementações (ADR 0029). Em 29/10/2026, a subpergunta da refatoração,
-então a QP1.2 e de 02/12/2026 a 06/12/2026 a QP1.1 (ADR 0014),
-perguntava só pela biblioteca que o ecossistema de cada tecnologia mais
-usa, e a introdução a justificava pelo custo de adotar a solução pronta
-no lugar da própria abstração, com Kiss (2014, p. 56), cujo trecho está
-em `texto/fontes/kiss2014.org`, e Ammerlaan, Veninga e Zaidman (2015,
-p. 507), cujo trecho saiu de `texto/fontes/ammerlaan2015.org` em
-06/12/2026, com a frase da introdução que o citava (ADR 0029, decisão do
-autor em 29/10/2026). Em 31/10/2026, a rodada da refatoração passou da
-biblioteca do ecossistema ao eixo da orquestração, e a biblioteca foi
-também aos trabalhos futuros (ADR 0029). A propagação teve dois passos
-até 06/11/2026, o do Web Component com RxJS ao React com RxJS e o dos
-derivados, e desde então só o dos derivados; desde 05/12/2026, quando o
-Web Component com Effect saiu, são quatro passos pela orquestração e um
-pela propagação (ADR 0029). A máquina de estados tipada, a API nova da
-plataforma e os padrões de projeto vão aos trabalhos futuros da
-conclusão, e as fontes da tabela os sustentam ali. Nenhuma delas mede a
-diferença entre modelos de programação depois de uma refatoração, e
-nenhuma sustenta que a biblioteca oficial ajude mais que a de terceiros
-ou que a biblioteca facilite a entrada de quem chega ao projeto. O que a
-análise pela notação não mede, o custo de manter a dependência e o tempo
-de aprender, também é trabalho futuro, com pessoas.
+então a P1.2, de 01/12/2026 a 02/12/2026 a QP1.2 e de 02/12/2026 a
+06/12/2026 a QP1.1 (ADR 0014), perguntava só pela biblioteca que o
+ecossistema de cada tecnologia mais usa, e a introdução a justificava
+pelo custo de adotar a solução pronta no lugar da própria abstração, com
+Kiss (2014, p. 56), cujo trecho está em `texto/fontes/kiss2014.org`, e
+Ammerlaan, Veninga e Zaidman (2015, p. 507), cujo trecho saiu de
+`texto/fontes/ammerlaan2015.org` em 06/12/2026, com a frase da
+introdução que o citava (ADR 0029, decisão do autor em 29/10/2026). Em
+31/10/2026, a rodada da refatoração passou da biblioteca do ecossistema
+ao eixo da orquestração, e a biblioteca foi também aos trabalhos futuros
+(ADR 0029). A propagação teve dois passos até 06/11/2026, o do Web
+Component com RxJS ao React com RxJS e o dos derivados, e desde então só
+o dos derivados; desde 05/12/2026, quando o Web Component com Effect
+saiu, são quatro passos pela orquestração e um pela propagação (ADR
+0029). A máquina de estados tipada, a API nova da plataforma e os
+padrões de projeto vão aos trabalhos futuros da conclusão, e as fontes
+da tabela os sustentam ali. Nenhuma delas mede a diferença entre modelos
+de programação depois de uma refatoração, e nenhuma sustenta que a
+biblioteca oficial ajude mais que a de terceiros ou que a biblioteca
+facilite a entrada de quem chega ao projeto. O que a análise pela
+notação não mede, o custo de manter a dependência e o tempo de aprender,
+também é trabalho futuro, com pessoas.
 
 | Fonte | Trecho | Onde | Uso |
 |---|---|---|---|
-| Ammerlaan, Veninga e Zaidman 2015 | uma pergunta só: "Is the productivity of developers influenced by code that is refactored for understandability when performing small coding tasks?"; cinco experimentos com 30 desenvolvedores, três a favor do código original, um do refatorado, um sem diferença | p. 504; preprint sem número impresso | a subpergunta da refatoração na introdução (QP1.2 até 02/12/2026, QP1.1 de 02/12/2026 a 06/12/2026); o terceiro experimento, o ContractProlongation, não é uma terceira pergunta |
+| Ammerlaan, Veninga e Zaidman 2015 | uma pergunta só: "Is the productivity of developers influenced by code that is refactored for understandability when performing small coding tasks?"; cinco experimentos com 30 desenvolvedores, três a favor do código original, um do refatorado, um sem diferença | p. 504; preprint sem número impresso | a subpergunta da refatoração na introdução (P1.2 até 01/12/2026, QP1.2 até 02/12/2026, QP1.1 de 02/12/2026 a 06/12/2026); o terceiro experimento, o ContractProlongation, não é uma terceira pergunta |
 | Vokáč et al. 2004 | "each design pattern tested has its own nature, so that it is not valid to characterize design patterns as useful or harmful in general" | p. 191 | padrões de projeto: o efeito depende do padrão |
 | Prechelt et al. 2001 | "We found evidence of both cases, depending on the situation" (padrões mais flexíveis que o problema pede, úteis ou prejudiciais) | p. 1142 | padrões de projeto contra a solução mais simples |
 | Ng et al. 2006 | "the time spent on using the refactoring approach is much shorter than that of using the direct approach even after including the duration of our refactoring process" | p. 9 do PDF, sem número impresso | refatorar para padrões uma GUI (o JHotDraw) antes de mudanças previstas |
@@ -856,7 +857,7 @@ Desenhador de Círculos (ADR 0029). Antes, dizia o estado de 19/10/2026.
 Em 29/10/2026, a terceira rodada passou a só a vertente do ecossistema,
 na Reserva de Passagem e no Placar ao Vivo (ADR 0029), e o parágrafo do
 estado da análise mudou com ela. Entrou a seção "A terceira rodada e os
-trabalhos futuros", com as fontes da busca de 27/10/2026 que a QP1.2 não
+trabalhos futuros", com as fontes da busca de 27/10/2026 que a P1.2 não
 cita e que a conclusão pode usar.
 
 Em 10/11/2026, a nota passou às cinco interfaces de 09/11/2026, sem a
