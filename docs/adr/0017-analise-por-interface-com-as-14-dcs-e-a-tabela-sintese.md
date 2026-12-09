@@ -191,8 +191,8 @@ síntese; as quatro DCs do ambiente de edição podem render pouco no
 código, e muitas DCs repetem "sem diferença" até a revisão do
 texto; "sem diferença", "anulada" e "surgida" dependem da leitura do
 mesmo avaliador, e os seis valores da linha não vêm de fonte
-(`docs/metodo-da-avaliacao.md`, seção "O que muda entre rodadas:
-vocabulário"); a segunda tabela soma cerca de uma página (estimativa
+(`docs/metodo-da-avaliacao.md`, seção "Vocabulário da comparação e o
+histórico dele"); a segunda tabela soma cerca de uma página (estimativa
 de 07/11/2026), a célula "dividida" remete o leitor à outra tabela, e
 a linha "uma interface" fica sem separar a posição da interface.
 

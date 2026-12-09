@@ -55,7 +55,7 @@ de uma fonte mudar, esta tabela muda junto.
 | Método | Sim, Easterbrook e Holt 2003 (`sim2003`) | o *benchmark* e os três componentes | `docs/metodo-da-avaliacao.md`, seção "O rótulo do método: avaliação de um conjunto de interfaces, não estudo de caso" |
 | Método | Runeson e Höst 2009 (`runeson2009`) | por que não é estudo de caso | idem |
 | Método | Green 1989 (`green1989`) | as DCs e a notação como estrutura de informação | `docs/metodo-da-avaliacao.md`, seção "Expressividade e operações mentais difíceis nas fontes" |
-| Método | Green e Petre 1996 (`green1996d`) | as DCs, o teste de viscosidade e o precedente do delineamento | `docs/metodo-da-avaliacao.md`, seções "Rodadas e crescimento do código" e "Armadilhas declaradas pelas fontes" |
+| Método | Green e Petre 1996 (`green1996d`) | as DCs, o teste de viscosidade e o precedente do delineamento | `docs/metodo-da-avaliacao.md`, seções "Precedentes do desenho em rodadas e do crescimento do código" e "Armadilhas declaradas pelas fontes" |
 | Método | Blackwell et al. 2001 (`blackwell2001`) | as 14 DCs, e não um subconjunto escolhido antes | `docs/metodo-da-avaliacao.md`, seção "As 14 DCs canônicas" |
 | Método | Blackwell e Green 2003 (`blackwell2003`) | os passos da avaliação e as atividades | `docs/metodo-da-avaliacao.md`, seção "Procedimento" |
 

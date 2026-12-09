@@ -5,7 +5,7 @@ comportamento da comparação de uma mesma mudança feita em cada notação, com
 código, saídas do `git diff` e amostras de registro pelas DCs, e como cada
 comparação se mostra no texto. Os trechos de outras fontes sobre a
 viscosidade e o crescimento do código estão em `docs/metodo-da-avaliacao.md`,
-seção "Rodadas e crescimento do código".
+seção "Precedentes do desenho em rodadas e do crescimento do código".
 
 **Conclusão.** Há duas formas de comparar implementações, que respondem a
 perguntas diferentes, e o que as separa é o que fica fixo; desde 06/12/2026,

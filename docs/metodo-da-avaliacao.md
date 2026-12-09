@@ -41,7 +41,7 @@ QP1.1 (ADR 0014). A descrição desta nota da antiga rodada da
 refatoração, pela biblioteca que o ecossistema de cada tecnologia mais
 usa, é de 29/10/2026, anterior à rodada pelo eixo da orquestração,
 de 31/10/2026, e à leitura só, de 06/12/2026 (ADR 0029; seção "A
-rodada da refatoração e os trabalhos futuros").
+antiga rodada da refatoração e os trabalhos futuros").
 A rodada do código que cresce,
 com 12 mudanças de comportamento entre funcionalidades e requisitos de
 combinação de fluxos de eventos, ficava entre as duas de 10/11/2026 a
@@ -53,8 +53,9 @@ em 11/10/2026, o autor decidiu avaliar em três rodadas e percorrer as 14
 DCs; em 12/10/2026, trocou as interfaces e levou a segunda rodada, a do
 código que cresce, às cinco de então, pela realidade de cada uma (seção
 "*Benchmark* de notação e requisitos do código que cresce"). As fontes
-estão nas seções de "Rodadas e crescimento do código" a "*Benchmark* de
-notação e requisitos do código que cresce", e as decisões, nos ADRs
+estão nas seções de "Precedentes do desenho em rodadas e do crescimento
+do código" a "*Benchmark* de notação e requisitos do código que
+cresce", e as decisões, nos ADRs
 0002, 0013, 0014, 0017, 0029 e 0050.
 Em 13/10/2026, a seção "Como as fontes aplicaram as DCs a código,
 e as armadilhas" juntou como as fontes aplicaram as DCs a código e as
@@ -290,7 +291,7 @@ Trechos que saíram da introdução em 03/10/2026, guardados em
 | Blackwell e Green 2003 (`blackwell2003`) | "Despite being applicable to all types of information artifacts, this framework has come to prominence [...] in visual programming languages and environments" | p. 112 | conferido; era a nota fn:infoArtifactis | fundamentação das DCs; saiu da introdução em 03/10/2026 |
 | Blackwell 2026 (`blackwell2026`) | sítio de recursos sobre as DCs | — | — | saiu da nota fn:infoArtifactis em 03/10/2026 |
 
-## Rodadas e crescimento do código
+## Precedentes do desenho em rodadas e do crescimento do código
 
 Lidas em 11/10/2026.
 
@@ -340,7 +341,7 @@ que faça a mesma mudança em dois tamanhos do mesmo programa.
 | Blackwell e Green 2003 | seis atividades: incrementação, transcrição, modificação, *design* exploratório, busca, compreensão exploratória (tabela 5.1) | p. 113 | desde 06/12/2026, a análise lê o código pronto (ADR 0029); até então, a primeira rodada lia, e as outras modificavam; de 02/12/2026 a 06/12/2026, a segunda, a da refatoração, modificava só na mudança comparada, com o passo sem atividade nomeada |
 | Berry e Serrano 2020 | quarentena acrescentada ao login; em JavaScript, "Almost all the initial implementation components need to be modified and re-tested" | p. 539 | um requisito de combinação de fluxos de eventos acrescentado depois |
 
-## A rodada da refatoração e os trabalhos futuros
+## A antiga rodada da refatoração e os trabalhos futuros
 
 Achadas na busca de 27/10/2026, em três eixos (bibliotecas e APIs;
 padrões de projeto e máquinas de estados; o *toolkit* e o ecossistema
@@ -488,7 +489,7 @@ todos menos o filtro.
   `pageData.dataAPI` (`docs/plataformas/medida-das-bibliotecas.md`, seção
   "Os eixos", eixo 7), e os votos, da API do Stack Exchange.
 
-## O que muda entre rodadas: vocabulário
+## Vocabulário da comparação e o histórico dele
 
 Levantado em 12/10/2026.
 
@@ -904,4 +905,10 @@ Login, ficam como estavam.
 Em 07/12/2026, a nota passou à leitura só, sem rodadas nem mudança
 comparada (ADR 0029), e à viscosidade pela repetição no código pronto
 (ADR 0050), ambas de 06/12/2026: as passagens do desenho em rodadas
-ficam datadas até 06/12/2026, com a regra vigente ao lado.
+ficam datadas até 06/12/2026, com a regra vigente ao lado. Três seções
+mudaram de título: "Rodadas e crescimento do código" passou a
+"Precedentes do desenho em rodadas e do crescimento do código", "A
+rodada da refatoração e os trabalhos futuros" a "A antiga rodada da
+refatoração e os trabalhos futuros", e "O que muda entre rodadas:
+vocabulário" a "Vocabulário da comparação e o histórico dele". As
+entradas anteriores deste histórico citam os títulos de então.
