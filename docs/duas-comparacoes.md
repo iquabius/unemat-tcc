@@ -490,7 +490,7 @@ Cuidados:
   mudança que edita a especificação direto; a mudança no OpenSpec, a da interface
   nova; a refatoração, em que o comportamento fica igual; e a mudança comparada, que saiu em 06/12/2026
   (ADRs 0029 e 0050). A mudança entre rodadas, as 12 da rodada do código que
-  cresce, saiu com ela em 02/12/2026. A mudança comparada e as 10 refatorações
+  cresce, saiu antes dela, em 02/12/2026. A mudança comparada e as 10 refatorações
   não tinham a mesma unidade: a mudança era um objetivo, feito em cada coluna,
   e as refatorações são 5 passos em 2 interfaces, desde a saída do Web
   Component com Effect em 05/12/2026.
