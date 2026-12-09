@@ -1177,12 +1177,13 @@ Carregue a skill mensagem-de-commit (Skill no Claude; no Codex, leia-a
 com {LEITURA_NO_CODEX}) e reveja o commit
 pelos critérios do eixo História da revisao-rigorosa antes de commitar:
 - uma mudança lógica por commit; mover, renomear ou reformatar vai num
-  commit próprio, antes da mudança de lógica, quando esconderia a
-  mudança; a reformatação feita por ferramenta vai sozinha quando muda
-  tantos arquivos que a saída do git diff não deixa ver a outra
-  mudança, e a que muda poucos pode ir no commit da mudança que a pede;
-  só o commit que só reformata entra no .git-blame-ignore-revs, e o
-  que cria a configuração do formatador junto da saída que ela gera;
+  commit próprio quando esconderia a mudança, e a costura curta que
+  segue a troca de nome vai junto dela; a reformatação feita por
+  ferramenta vai sozinha quando muda tantos arquivos que a saída do
+  git diff não deixa ver a outra mudança, e a que muda poucos pode ir
+  no commit da mudança que a pede; só o commit que só reformata entra
+  no .git-blame-ignore-revs, e o que cria a configuração do formatador
+  junto da saída que ela gera;
 - nada que um commit seguinte corrija: o que corrige um commit do ramo
   entra nele, com --amend no último e --fixup=<sha> nos outros, que o
   ramo condensa antes do merge; commit novo só quando o conserto não
