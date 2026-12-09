@@ -11,7 +11,7 @@
 // Com --por-pasta, o script imprime no fim, além do resultado do Vitest,
 // uma linha por pasta escolhida com os cenários aprovados e os da
 // especificação dela ("placar-ao-vivo/react: 17 de 17"), e os
-// problemas pelo motivo ("37 de 38, 1 falhou"). A contagem sai da mesma
+// problemas pelo motivo ("16 de 17, 1 falhou"). A contagem sai da mesma
 // conferência da execução que reprova, numa execução só do Vitest. A
 // opção vale em qualquer posição entre os filtros.
 //
@@ -85,7 +85,7 @@ function contar(pasta: string, cenario: string, porque: string | null): void {
   contagem.motivos.set(cenario, motivos);
   if (porque !== null) motivos.add(porque === "pending" ? "não rodou" : porque);
 }
-// "37 de 38, 1 falhou": o total é o dos cenários da especificação da
+// "16 de 17, 1 falhou": o total é o dos cenários da especificação da
 // pasta, e o teste fora dela entra só entre os problemas. A pasta que não
 // chega ao Vitest diz por quê. O motivo sem plural na tabela, como "fora
 // da especificação" e "com retry", não muda com o número e vem depois dos
