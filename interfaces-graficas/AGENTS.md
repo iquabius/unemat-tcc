@@ -464,22 +464,6 @@ O que ele registra, em toda pasta:
   "Teste de conformidade na web", último item) com o resultado;
 - o que ficou para o autor confirmar.
 
-Nos passos da rodada da refatoração e na mudança em pasta própria,
-para as DCs da modificação, também:
-
-- cada edição, na ordem, com o arquivo e se ela faz a mudança ou só
-  restaura a consistência que outra quebrou, a de efeito dominó
-  (Blackwell e Green 2003, p. 115), e, nesta, a condição que ficou
-  falsa e o que a acusou, o `tsc` ou o cenário; desde 06/12/2026, o
-  efeito dominó fica sem leitura (ADR 0050), e o registro dele é
-  achado, como o resto do caminho do agente;
-- as repetições da mesma edição;
-- o que o agente leu ou buscou antes de editar (dependências ocultas e
-  visibilidade);
-- os erros que o `tsc` ou o teste pegaram no meio (propensão a erros);
-- a ordem que a mudança forçou, e se o teste rodava com o código
-  incompleto (compromisso prematuro e avaliação progressiva).
-
 A citação do código da pasta é literal, para se achar por busca no
 código: a declaração ou a chamada como está escrita
 (`private tratarEnvio(evento: SubmitEvent)`,
