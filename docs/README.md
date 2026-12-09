@@ -217,7 +217,7 @@ Em `docs/processo/`, o projeto e as ferramentas:
   compilação numa worktree e do PDF do latexdiff ao vivo, etapa por
   etapa, e o que se escolheu para encurtá-lo.
 
-Registros da avaliação: `docs/avaliacao/<rodada>-<interface>/`.
+Registros da avaliação: `docs/avaliacao/<interface>/`.
 Decisões: `docs/adr/`.
 
 ## Legenda das notas de fontes

@@ -22,9 +22,10 @@ deles, e a outra aponta para ela. Cada nota
   ferramenta ou versão leva a data em que foi observada.
 - **Achados** (`docs/achados-das-implementacoes.md`): observações feitas ao
   implementar, com data e commit, à espera de entrar na análise do texto.
-- **Registro da avaliação** (`docs/avaliacao/<rodada>-<interface>/`): o
-  plano, o guia de leitura e a revisão que o agente entrega na avaliação
-  pelas DCs, escritos uma vez e não atualizados depois; o que muda vai
+- **Registro da avaliação** (`docs/avaliacao/<interface>/`, com o nome
+  da pasta da interface em `interfaces-graficas/`): o plano, o guia de
+  leitura e a revisão que o agente entrega na leitura da interface pelas
+  DCs, escritos uma vez e não atualizados depois; o que muda vai
   num arquivo novo ou no texto.
 
 As seções das notas não têm número, e a referência cita o título:
