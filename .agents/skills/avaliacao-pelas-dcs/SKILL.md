@@ -40,9 +40,7 @@ Referências desta skill:
   seção de cada tecnologia da interface antes do guia.
 - `references/formatos.md`: os modelos do plano, do guia e da revisão.
 
-Os três arquivos de `references/` ainda falam em rodadas, e `dcs.md` e
-`formatos.md` também na mudança comparada, que saíram em 06/12/2026:
-onde divergem desta página, vale esta.
+Onde uma delas divergir desta página, vale esta.
 
 ## As regras que valem em todos os passos
 
@@ -154,7 +152,7 @@ Entrada: a interface. Saída: `plano.md` (modelo em
    nunca diz quais DCs ler: as 14 DCs se percorrem em toda
    implementação, sem seleção prévia por perfil de atividade (ADR 0017,
    decisão do autor de 24/10/2026), e a atividade serve só à adequação
-   à atividade (`references/dcs.md`, "Atividade da rodada"). As três
+   à atividade (`references/dcs.md`, "Atividade"). As três
    atividades, a procura de um ponto determinado, a compreensão
    exploratória e a modificação, se leem todas no código pronto, sem
    mudança feita nele (ADRs 0014 e 0029). Só a modificação tem perfil publicado

@@ -1,25 +1,26 @@
 # Modelos do plano, do guia e da revisão
 
-Os três arquivos ficam em `docs/avaliacao/<rodada>-<interface>/`
-(`primeira-rodada-reserva-de-passagem`,
-`segunda-rodada-placar-ao-vivo`), versionados, cada um no seu commit
-(SKILL.md, regra 5; a interface fora da análise fica em `tmp/`, regra
-6). Como toda nota de `docs/`, cada um diz o tipo na primeira linha
-depois do título, e abre com a interface, a rodada, o sha de
-`interfaces-graficas/` lido e a data. Markdown que se lê no celular:
-títulos curtos, listas, trechos de até umas 8 linhas.
+Os três arquivos ficam em `docs/avaliacao/<interface>/`, com o nome
+da pasta da interface em `interfaces-graficas/` (`reserva-de-passagem`,
+`placar-ao-vivo`), versionados, cada um no seu commit (SKILL.md, regra
+5; a interface fora da análise fica em `tmp/`, regra 6). Como toda
+nota de `docs/`, cada um diz o tipo na primeira linha depois do
+título, e abre com a interface, o sha de `interfaces-graficas/` lido e
+a data. Markdown que se lê no celular: títulos curtos, listas, trechos
+de até umas 8 linhas.
 
 ## plano.md
 
 ```markdown
-# Plano: <Interface>, <rodada>
+# Plano: <Interface>
 
 Plano da avaliação pelas DCs, escrito pelo agente (skill
 `avaliacao-pelas-dcs`).
 
-Commit lido: <sha> (<data>). Atividade: <procura e compreensão |
-modificação só na mudança comparada, e o passo sem atividade
-nomeada> (Blackwell e Green 2003, tabela 5.1, p. 113).
+Commit lido: <sha> (<data>). Atividades: a procura, a compreensão
+exploratória e a modificação (Blackwell e Green 2003, tabela 5.1, p.
+113), as três no código pronto (ADR 0029). Corte (ADR 0029): <vale,
+sem o Solid por atribuição | não vale>.
 
 ## Implementações
 - <Tecnologia> (<orquestração> × <propagação>): <arquivos da notação>.
@@ -32,36 +33,40 @@ Contrato de responsabilidades (ADR 0048):
 Declarado: <cada diferença da seção "Declarado", com a tecnologia | a
 interface não tem a seção>.
 
-Perfil ou critério da adequação à atividade: <fig. 19 de Green e
-Blackwell 1998, p. 42, com Blackwell e Green 2003, p. 118 | critério do
-trabalho, nas dependências ocultas, na visibilidade e na expressividade
-de papel>.
+Perfil ou critério da adequação à atividade: na modificação, a fig. 19
+de Green e Blackwell 1998, p. 42, com Blackwell e Green 2003, p. 118,
+e a viscosidade só na face de repetição (ADR 0050); na procura e na
+compreensão, o critério do trabalho, nas dependências ocultas, na
+visibilidade e na expressividade de papel.
 
 ## Perguntas de leitura
 Fixadas antes da leitura; não mudam depois de ver o código.
 
-1. <exigência de coordenação ou mudança>: onde cada tecnologia escreve
-   <...>?
+1. <exigência de coordenação>: onde cada tecnologia escreve <...>?
    - DC 6 (Courtney 2003, p. 119, adaptadas): o que <evento> faz a
      <estado>? Que partes alteram <estado>? Como <parte> afeta
      <outra parte>?
 2. ...
 
+## Viscosidade (ADR 0050)
+- Decisão contada: <o que conta como uma mesma decisão nesta
+  interface, a mesma em todas as implementações dela>.
+- Padrão do ast-grep: <o padrão, quando a decisão é uma forma do
+  código | a decisão não é uma forma do código: <como se conta>>.
+
 ## Comparações
-- Mudança comparada (ADR 0050), na segunda rodada: <a mudança>; em
-  duas notações, `<coluna nova>+<mudança>` contra
-  `<coluna de origem>+<mudança>`, com a origem na primeira rodada ou
-  num passo anterior; a repetição na saída
-  do `git diff` de cada pasta contra a base dela, a menor que se achou
-  no uso que a documentação recomenda, o efeito dominó no registro da
-  ordem das edições, no `README.org` de cada pasta.
 - Células (ADR 0021): <tecnologia> (<orquestração> × <propagação>), ...
-- Passos do núcleo (ADR 0013): na primeira rodada, <WC →
-  Lit | Lit → React | React → Solid>; na segunda (ADR 0029), <React →
-  React com useReducer | React com useReducer →
-  React com RxJS | Solid → Solid com mensagem | Solid com mensagem →
-  Solid com RxJS | React com RxJS → React com derivados no RxJS>, com o
-  modo que cada passo muda nesta interface e o que ele muda além dele.
+- Passos do núcleo (ADR 0013): <WC → Lit | Lit → React | React →
+  Solid, que sai com o corte>, nas quatro interfaces; na Reserva de
+  Passagem e no Placar ao Vivo (ADR 0029), também <React → React com
+  useReducer | React com useReducer → React com RxJS | Solid → Solid com
+  mensagem | Solid com mensagem → Solid com RxJS | React com RxJS →
+  React com derivados no RxJS>, com o modo que cada passo muda nesta
+  interface e o que ele muda além dele. O passo diz como a coluna nova
+  se construiu; a leitura é da coluna inteira.
+- Leituras sem código novo, na Reserva de Passagem e no Placar ao
+  Vivo: o React com useReducer contra o Solid com mensagem, e o React
+  com RxJS contra o Solid com RxJS, com as listagens lado a lado.
 ```
 
 ## guia.md
@@ -72,23 +77,27 @@ ordem e na largura da revisão de design de 14/10/2026 (SKILL.md, passo
 2). Nenhuma frase de juízo.
 
 ~~~markdown
-# Guia de leitura: <Interface>, <ordinal> rodada
+# Guia de leitura: <Interface>
 
 DCs: [1](#1-nível-de-abstração) · [2](#2-proximidade-de-descrição) ·
 … · [14](#14-provisoriedade)
 
 Guia de leitura do agente, entregue antes da leitura do autor (skill
 `avaliacao-pelas-dcs`). Commit lido: <sha>. Guia factual, sem
-conclusão: as perguntas são para o autor responder ao ditar. Atividade:
-<a da rodada>. Objeto: <a listagem de cada implementação | as duas
-listagens de cada passo e de cada leitura sem código novo, lado a
-lado, e a saída da mudança comparada>.
+conclusão: as perguntas são para o autor responder ao ditar.
+Atividades: a procura, a compreensão exploratória e a modificação, no
+código pronto. Objeto: a listagem inteira de cada implementação<, e as
+duas leituras sem código novo, com as listagens lado a lado, na
+Reserva de Passagem e no Placar ao Vivo>.
 
 Arquivos, a partir de `interfaces-graficas/<interface>/nucleo/`:
 - `WC.ts` = `web-component/src/main.ts`
 - `React.tsx` = `react/src/main.tsx`
-- `ReactReducer.tsx` = `react-reducer/src/main.tsx` (segunda rodada)
+- `ReactReducer.tsx` = `react-reducer/src/main.tsx`
 - ...
+
+(As cinco colunas novas, como o `ReactReducer.tsx`, só na Reserva de
+Passagem e no Placar ao Vivo.)
 
 ## Como cada tecnologia escreve a coordenação
 <só nas tecnologias pouco familiares, de três a cinco linhas cada>
@@ -124,8 +133,7 @@ montagem da tela | modelo de componente; fonte: código | documentação,
 (Se nada: "Nenhum trecho achado. Procurou-se: <o quê>.")
 ~~~
 
-Exemplo de subseção boa (Contador, primeira rodada, viscosidade), com
-as linhas em até 41 colunas:
+Exemplo de subseção boa (Contador), com as linhas em até 41 colunas:
 
 > ### O valor vai à tela: WC, em um lugar
 >
@@ -168,7 +176,7 @@ Exemplos de frase que o guia não aceita:
 ## revisao.md
 
 ```markdown
-# Revisão: <Interface>, <rodada>
+# Revisão: <Interface>
 
 Revisão do agente sobre a análise ditada pelo autor (skill
 `avaliacao-pelas-dcs`).

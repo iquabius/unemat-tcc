@@ -2,12 +2,13 @@
 
 Ordem canônica do trabalho (`GLOSSARY.md`, verbete DC; ADR 0017). Cada
 ficha dá a pergunta da fonte, o sinal escrito a procurar no código, o
-balde em que ele costuma estar, o que a atividade da rodada muda e as
-armadilhas próprias da dimensão. As perguntas são de Green e
-Petre (1996, p. 138-139), e as definições curtas, de Blackwell e Green
-(2003, p. 115-118), versões publicadas; os trechos estão conferidos em
-`docs/metodo-da-avaliacao.md`, seções "As 14 DCs canônicas" e "Como as
-fontes aplicaram as DCs a código, e as armadilhas". Os exemplos são de
+balde em que ele costuma estar e as armadilhas próprias da dimensão;
+a atividade fica numa seção própria, antes das fichas. As perguntas
+são de Green e Petre (1996, p. 138-139), e as definições curtas, de
+Blackwell e Green (2003, p. 115-118), versões publicadas; os trechos
+estão conferidos em `docs/metodo-da-avaliacao.md`, seções "As 14 DCs
+canônicas" e "Como as fontes aplicaram as DCs a código, e as
+armadilhas". Os exemplos são de
 interface gráfica e servem de ponto de partida: o guia aponta o trecho
 da implementação, não o exemplo.
 
@@ -22,8 +23,8 @@ da implementação, não o exemplo.
    p. 115). O guia descreve; a revisão pergunta, diante de uma conclusão
    com "bom" ou "ruim", para que atividade.
 3. **Não é *checklist* nem métrica**: "simply as a checklist" e "rough and
-   sketchy evaluation" (Blackwell e Green 2003, p. 109). Linhas e trechos
-   da mudança são apoio, não a conclusão.
+   sketchy evaluation" (Blackwell e Green 2003, p. 109). Linhas e
+   contagens são apoio, não a conclusão.
 4. **Medir o que a interface exige em vez da notação.** O que a
    especificação impõe a todas as tecnologias (três campos, dois
    relógios, uma requisição) não diferencia notações. Conte o que muda
@@ -43,14 +44,16 @@ da implementação, não o exemplo.
    contraste não separa essa mudança da propagação, e a análise a separa
    só pelo lugar; a cópia do estado na Planilha vai à propagação, com o
    sinal no lugar da orquestração (ADR 0021).
-6. **Na segunda rodada, misturar o RxJS com o modo de orquestração.**
-   A conclusão da segunda rodada é sobre o eixo da orquestração e, num
-   passo, sobre a propagação dos derivados (ADR
-   0029): o sinal que vem da API do RxJS (o nome de um operador) é da
-   biblioteca, e o da ponte pelo `useSyncExternalStore`, do React; o que
-   vale para o modo se confere nos outros lados do quadrado: no Solid
-   com RxJS, onde a biblioteca é a mesma e muda a propagação, e nas
-   outras orquestrações, sem o RxJS.
+6. **Nas colunas com RxJS, misturar a biblioteca com o modo de
+   orquestração.** Os passos que chegam ao React com RxJS e ao Solid
+   com RxJS mudam a orquestração, e o que chega ao React com derivados
+   no RxJS muda só a propagação dos derivados (ADR 0029); entre o
+   React com RxJS e o Solid com RxJS, o que muda é a propagação: o
+   sinal que vem da API do RxJS (o nome de um operador) é da
+   biblioteca, e o da ponte pelo `useSyncExternalStore`, do React; o
+   que vale para o modo se confere nos outros lados do quadrado: no
+   Solid com RxJS, onde a biblioteca é a mesma e muda a propagação, e
+   nas outras orquestrações, sem o RxJS.
 7. **Contar o mesmo fato em várias dimensões.** Kiss conta a lista do
    `createXBinding` nas dependências ocultas (p. 28) e na viscosidade
    (p. 29). Pode valer em duas, mas diga que é o mesmo trecho.
@@ -67,33 +70,31 @@ da implementação, não o exemplo.
     tecnologias pouco familiares, o guia explica a construção pela
     documentação antes da pergunta.
 
-## Atividade da rodada
+## Atividade
 
 O perfil de atividade nunca seleciona quais DCs ler: as 14 se percorrem
-em toda rodada, sem seleção prévia por perfil, porque a leitura
-dirigida deixaria sem resposta, na mudança, as DCs fora do perfil (ADR
-0017, decisão do autor de 24/10/2026). O perfil serve só à adequação à
+em toda implementação, sem seleção prévia por perfil, porque a leitura
+dirigida deixaria sem resposta as DCs fora do perfil (ADR 0017,
+decisão do autor de 24/10/2026). O perfil serve só à adequação à
 atividade, a segunda camada da síntese. A DC sem linha na tabela se lê
-com a mesma ficha e fica sem perfil publicado na adequação.
+com a mesma ficha e fica sem perfil publicado na adequação. As três
+atividades se leem todas no código pronto, sem mudança feita nele
+(ADRs 0014 e 0029).
 
-- **Primeira rodada: procura e compreensão exploratória** (Blackwell e
-  Green 2003, tabela 5.1, p. 113): "hunting for a known target, such as where a
+- **Procura e compreensão exploratória** (Blackwell e Green 2003,
+  tabela 5.1, p. 113): "hunting for a known target, such as where a
   function is called" e "discovering structure or algorithm". Nenhuma
   fonte publica o perfil ideal dessas duas atividades; a figura 19 de
   Green e Blackwell (1998, p. 42) cobre transcrição, incrementação,
-  modificação e exploração. Por isso a primeira rodada não compara com
-  perfil publicado: a adequação à atividade segue um critério do
-  trabalho, declarado no plano, que vale só em três DCs. Nas
+  modificação e exploração. Por isso, nelas, a adequação à atividade
+  não compara com perfil publicado: segue um critério do trabalho,
+  declarado no plano, que vale só em três DCs. Nas
   dependências ocultas e na visibilidade, a trilha longa e ramificada
   custa mais (Green e Petre 1996, p. 155 e 162; Green e Blackwell 1998,
   p. 17); na expressividade de papel, conta quão fácil é dizer para que
   serve cada parte (Green e Petre 1996, p. 158); e a compreensão depende
   de a estrutura da notação combinar com a pergunta (p. 136).
-- **Mudança comparada da segunda rodada: modificação.** Na
-  segunda rodada, só a mudança comparada é modificação; o passo, que
-  muda a notação sem mudar o comportamento, fica sem atividade nomeada,
-  só na posição e no movimento, e nenhum perfil da figura se aplica a
-  ele. Na figura 19 (p. 42), para a modificação,
+- **Modificação.** Na figura 19 (p. 42), para a modificação,
   viscosidade e dependências ocultas são "harmful", compromisso
   prematuro "harmful", barreira de abstração "harmful", fome de
   abstração "useful", visibilidade "important" e notação secundária "v.
@@ -101,15 +102,16 @@ com a mesma ficha e fica sem perfil publicado na adequação.
   nível de abstração; as outras oito DCs não têm linha. Os autores chamam
   a tabulação de "tentative" (Blackwell e Green 2003, p. 118), e o
   tutorial não é revisado por pares: cite-o ao lado de Blackwell e
-  Green (2003). Na viscosidade, o objeto é a saída do `git diff` da
-  mudança comparada, com a viscosidade de repetição e de efeito dominó
-  (Blackwell e Green 2003, p. 115), a segunda lida no registro das
-  edições na ordem em que se fizeram (ADR 0050), e o teste de Green e
-  Petre (1996, p. 162). Nas outras 13 DCs, a posição da segunda rodada
-  sai das duas listagens de cada passo e das duas leituras sem código
-  novo, o React com `useReducer` contra o Solid com mensagem e o React
-  com RxJS contra o Solid com RxJS, lidas lado a lado (ADRs 0017 e 0029;
-  `docs/duas-comparacoes.md`).
+  Green (2003). A viscosidade entra só pela face de repetição, contada
+  no código pronto, e a de efeito dominó fica sem leitura (ADR 0050;
+  ficha 9).
+
+A posição, em cada DC, sai da listagem inteira de cada implementação,
+as colunas novas inclusive, e não da saída do `git diff` contra a
+coluna de origem; na Reserva de Passagem e no Placar ao Vivo, também
+das duas leituras sem código novo, o React com `useReducer` contra o
+Solid com mensagem e o React com RxJS contra o Solid com RxJS, lidas
+lado a lado (ADRs 0017 e 0029; `docs/duas-comparacoes.md`).
 
 ## 1. Nível de abstração
 
@@ -193,8 +195,8 @@ com a mesma ficha e fica sem perfil publicado na adequação.
   solely at the semantic level", e o teste é combinar "two or three of
   the offending objects" (Green e Petre 1996, p. 150): se a dificuldade
   é do problema (a especificação), é igual em todas. Cresce com o tamanho
-  (Green et al. 2006, p. 334): nas implementações pequenas da primeira
-  rodada pode não aparecer.
+  (Green et al. 2006, p. 334): nas implementações pequenas, como as do
+  Contador, pode não aparecer.
 
 ## 6. Dependências ocultas
 
@@ -219,10 +221,9 @@ com a mesma ficha e fica sem perfil publicado na adequação.
   Blackwell 1998, p. 17). O trecho em que a trilha passa pelo que a
   tecnologia executa sem estar escrito (a re-renderização, o
   agendamento) conta como dependência oculta e se aponta entre as duas
-  linhas escritas que o cercam. Na segunda rodada, a trilha se refaz em
-  cada uma das duas listagens do passo, a de origem e a nova, lidas lado
-  a lado, sem a saída do `git diff` entre elas, e a saída do `git diff`
-  da mudança comparada mostra por onde a trilha passou a correr.
+  linhas escritas que o cercam. Na coluna nova, a trilha se faz na
+  listagem inteira dela, como nas outras, e não na saída do `git diff`
+  contra a de origem.
 - Balde: propagação, onde o estado chega ao derivado e à tela, e
   orquestração, do evento ao estado.
 - Armadilhas: confundir com visibilidade: "Visibility measures the number
@@ -272,23 +273,22 @@ com a mesma ficha e fica sem perfil publicado na adequação.
   repetição, muitas ações iguais, e a de efeito dominó, "where further
   actions are required to restore consistency" (Blackwell e Green 2003,
   p. 115).
-- Sinal: na primeira rodada, só a pergunta presa ao trecho (quantos
-  lugares mudariam se...); na segunda, os trechos que a
-  mudança comparada toca, nos dois lados de cada comparação, separados
-  em repetição (o mesmo trecho em vários lugares), na saída do `git
-  diff`, e efeito dominó (o que muda para manter a consistência), no
-  registro das edições, com a saída que conta, a menor que se achou no
-  uso recomendado (ADR 0050).
-- Balde: separe os quatro baldes; a reindentação do JSX conta à parte
-  (seção "*Benchmark* de notação e requisitos do código que cresce" de
-  `docs/metodo-da-avaliacao.md`).
+- Sinal: só a face de repetição, contada no código pronto: em quantos
+  lugares do código escrito de cada implementação aparece a mesma
+  decisão, fixada no plano antes da leitura, com o `arquivo:linha` de
+  cada lugar (SKILL.md, passo 2, "A contagem de uma forma do código").
+  O efeito dominó (o que muda para manter a consistência) fica sem
+  leitura, declarado (ADR 0050).
+- Balde: separe os lugares contados pelos quatro baldes.
 - Armadilhas: só o sistema é viscoso, "only a system, comprising all
   three, can be viscous" (Green e Blackwell 1998, p. 8): diga que a
   medida é da notação, sem ferramenta de refatoração; a primeira
   impressão engana, "That is not so" (Green e Petre 1996, p. 161), e a
   mudança de baixo nível dá "a misleading impression of low viscosity"
-  (Green e Blackwell 1998, p. 12); na primeira rodada, não concluir viscosidade sem
-  mudança feita.
+  (Green e Blackwell 1998, p. 12); a contagem é uma aproximação da
+  repetição numa mudança que não se faz, e a edição imaginada, que
+  Kiss (2014, p. 47) descreve sem fazê-la, não entra no lugar da
+  contagem (ADR 0050).
 
 ## 10. Propensão a erros
 
@@ -325,9 +325,9 @@ com a mesma ficha e fica sem perfil publicado na adequação.
 - Armadilhas: tratar a ordem que o editor impõe, que não está no código;
   confundir com viscosidade: o compromisso é restrição de ordem, a
   viscosidade é custo de mudança, e as duas juntas são a pior combinação
-  (Green e Blackwell 1998, p. 13). Na segunda rodada, o compromisso
-  que a mudança comparada custou desfazer, no `README.org` da pasta,
-  entra como achado (SKILL.md, passo 2).
+  (Green e Blackwell 1998, p. 13). O compromisso que o passo que
+  construiu uma coluna nova custou desfazer, quando o `README.org` da
+  pasta o registra, entra como achado (SKILL.md, passo 2).
 
 ## 12. Avaliação progressiva (face notacional)
 

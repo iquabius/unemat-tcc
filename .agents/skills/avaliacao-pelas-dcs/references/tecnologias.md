@@ -21,10 +21,11 @@ página", na Reserva de Passagem do React) são notação secundária escrita po
 implementou, não pela tecnologia. Servem ao leitor para se orientar e
 não entram como sinal de nenhuma DC.
 
-O núcleo do ADR 0013 são o Web Component, o Lit, o React e o Solid, na
-primeira rodada, e, na segunda, as cinco implementações que os cinco
-passos da Reserva de Passagem e do Placar ao Vivo trazem a partir deles (ADR 0029),
-em `nucleo/`; o Web Component com Effect, a sexta, saiu em 05/12/2026.
+O núcleo do ADR 0013 são o Web Component, o Lit, o React e o Solid,
+nas quatro interfaces, e as cinco colunas novas que os cinco passos
+constroem a partir deles na Reserva de Passagem e no Placar ao Vivo,
+todas em `nucleo/` e lidas como código pronto (ADR 0029); o Web
+Component com Effect, a sexta, saiu em 05/12/2026.
 O entorno do núcleo, o Cycle.js, foi aos trabalhos futuros em
 10/11/2026 (ADR 0042), e nenhuma interface tem `entorno/`; o item
 dele, no fim, fica para quando ele voltar. O título de cada seção diz
@@ -104,7 +105,7 @@ Busca (`createResource`), que saiu do conjunto em 09/11/2026 e do
 código em 10/11/2026, diferia da do React.
 Documentação: docs.solidjs.com.
 
-## Segunda rodada: as cinco implementações novas
+## As cinco colunas novas
 
 Cada ponto vem dos ADRs 0013 e 0029, escritos antes do código, e fica
 "a conferir" no código da interface antes do guia.
