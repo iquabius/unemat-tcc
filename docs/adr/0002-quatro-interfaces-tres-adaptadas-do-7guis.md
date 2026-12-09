@@ -1,18 +1,17 @@
 # 0002. Quatro interfaces, três adaptadas do 7GUIs
 
 04/12/2026, revisto em 05/12/2026 e em 06/12/2026. Quem lê a análise encontra o código listado como a maior
-parte das páginas, e a parte que mais pesa não é a que os passos da
-segunda rodada leem. A medida de linhas de 04/12/2026, numa análise
+parte das páginas. A medida de linhas de 04/12/2026, numa análise
 de ≈ 160 páginas, achou o estado de seleção do Placar ao Vivo (a
 seleção do jogo, a barra Anterior/Próximo e o painel de detalhe) em
 862 linhas nas 10 colunas, ≈ 21,6 páginas, e a senha mostrada do
-Login com Quarentena em 191. O que fica numa interface da segunda
-rodada se lista dez vezes, uma por coluna das duas rodadas, e o que
-fica numa interface só da primeira, quatro. Desde 05/12/2026, a
-segunda rodada leva a Reserva de Passagem no lugar do Login (ADR
-0029), e o Login ficava só na primeira, com 356 linhas listadas nas
-quatro colunas e nenhum tipo de exigência que a Reserva e o Placar
-não levem.
+Login com Quarentena em 191. O que fica numa interface com colunas
+novas se lista uma vez por coluna, dez em 04/12/2026 e nove
+desde 05/12/2026, e o que fica numa interface só por atribuição,
+quatro. Desde 05/12/2026, os passos levam a Reserva de Passagem no
+lugar do Login (ADR 0029), e o Login ficava só por atribuição, com 356
+linhas listadas nas quatro colunas e nenhum tipo de exigência que a
+Reserva e o Placar não levem.
 
 Critérios:
 
@@ -20,16 +19,17 @@ Critérios:
   as exigências de coordenação que ele costuma ter, e as posições se
   comparam com as de Kiss (2014);
 - uma base registra o básico de cada tecnologia no tamanho mínimo;
-- cada tipo de exigência da primeira rodada aparece em pelo menos uma
-  interface, embora algumas formas fiquem de fora (O2 prazo, O6 "a
-  tentativa seguinte funciona", E1 nos dois sentidos e E7 com
-  remoção), e o que aparece numa só leva a marca "uma interface" na
+- cada tipo de exigência das implementações por atribuição aparece em
+  pelo menos uma interface, embora algumas formas fiquem de fora (O2
+  prazo, O6 "a tentativa seguinte funciona", E1 nos dois sentidos e E7
+  com remoção), e o que aparece numa só leva a marca "uma interface" na
   tabela por exigência (decisões do autor de 04/12/2026 e, as formas,
   de 06/12/2026);
 - a orquestração de eventos e o gerenciamento de estado pesam no mesmo
   número de interfaces;
-- o código listado cabe no texto: o que nenhum passo da segunda rodada
-  lê não se lista dez vezes, e cada interface além da base traz um
+- o código listado cabe no texto: o que nenhum passo da refatoração
+  muda não fica nas interfaces com colunas novas, onde se listaria a
+  cada coluna, e cada interface além da base traz um
   tipo de exigência que as outras não trazem (decisão do autor de
   06/12/2026).
 
@@ -78,20 +78,22 @@ estado de interação fica na Planilha (decisões do autor em
 - O2, o tempo, fica no Placar ao Vivo, que guarda a fonte, a pausa, a
   situação, o relógio "Atualizado há" e os gols novos.
 
-As mudanças da segunda rodada são do ADR 0029; as que as formas da
-Busca e do Desenhador pediram nas que ficam, decididas em 09/11/2026,
-estão nas notas da tarefa tcc-kbtu, e só o filtro dos jogos do Placar
-ao Vivo ficou, como mudança comparada. As exigências de cada interface,
-por tipo e rodada, estão em `docs/exigencias-de-coordenacao.md`.
+Os passos da refatoração são do ADR 0029; as mudanças que as formas
+da Busca e do Desenhador pediram nas que ficam, decididas em
+09/11/2026, estão nas notas da tarefa tcc-kbtu, e só o filtro dos
+jogos do Placar ao Vivo ficou, como mudança comparada, até ela sair da
+análise em 06/12/2026 (ADR 0029). As exigências de cada interface, por
+tipo, estão em `docs/exigencias-de-coordenacao.md`.
 
 Em vez de: as cinco interfaces, com o Login com Quarentena (09/11/2026
 a 05/12/2026), em que a orquestração pesava no Login e no Placar ao
 Vivo e o estado na Reserva de Passagem e na Planilha, o mesmo número
-de interfaces nos dois eixos; a primeira rodada guardaria as formas
-O1 substituição, O2 prazo e O6 "a tentativa seguinte funciona", que
-só o Login tinha; mas, com a Reserva no lugar dele na segunda rodada,
-nenhum passo leria o Login, e a Reserva e o Placar levam todos os
-tipos que ele levava, e mais o E2 e o O1 ignorar (falha o quinto).
+de interfaces nos dois eixos; as implementações por atribuição
+guardariam as formas O1 substituição, O2 prazo e O6 "a tentativa
+seguinte funciona", que só o Login tinha; mas, com a Reserva no lugar
+dele nos passos da refatoração, nenhum passo partiria do Login, e a
+Reserva e o Placar levam todos os tipos que ele levava, e mais o E2 e
+o O1 ignorar (falha o quinto).
 Em vez de: cada tipo em pelo menos duas interfaces, a decisão de
 09/11/2026, com o O4 também no "Sair" de outra aba do Login, o E4 na
 senha mostrada e o E6 e o E7 na seleção do jogo do Placar ao Vivo, lida
@@ -101,8 +103,8 @@ pela tabela e pelo painel de detalhe e alterada pelas linhas e pelo
 posição que se repete em duas interfaces é da exigência, e não da
 interface; mas o estado de seleção e a senha somam ≈ 1.050 linhas
 listadas, ≈ 26 páginas, e o canal entre as abas outras ≈ 155, pela
-estimativa da mesma medida, num código que nenhum passo da segunda
-rodada lê (falha o quinto).
+estimativa da mesma medida, num código que se repetiria a cada coluna
+nova (falha o quinto).
 Em vez de: passar a seleção com o painel do Placar ao Vivo à Reserva de
 Passagem, como uma lista de horários da data escolhida, e tirar a
 senha mostrada (a "R3" da medida); guardaria cada tipo em duas
@@ -131,14 +133,15 @@ de ter caso; o filtro dos jogos perde os cenários da seleção; o código
 sai das 10 colunas do Placar ao Vivo e das versões com a mudança
 comparada, com a especificação, o teste de conformidade, as saídas das
 comparações e as capturas refeitas; com o Login, saem do repositório
-as quatro colunas da primeira rodada, as cinco da segunda e as sete da
-quarentena e as que estavam fora da análise, com a especificação, os
-testes e as capturas, que o git
-guarda; a orquestração pesa sozinha só no Placar ao Vivo, e o estado,
+as quatro colunas por atribuição, as cinco dos passos da refatoração e
+as sete da quarentena e as que estavam fora da análise, com a
+especificação, os testes e as capturas, que o git guarda; a
+orquestração pesa sozinha só no Placar ao Vivo, e o estado,
 só na Planilha, e o mesmo número nos dois eixos depende da Reserva de
 Passagem, que junta os dois; as formas O2 prazo e O6 "a
-tentativa seguinte funciona" saem do conjunto, e a O1 substituição
-fica só no filtro do Placar, na mudança comparada; o E3 e o O5 ficam
+tentativa seguinte funciona" saem do conjunto, e a O1 substituição,
+que ficava só no filtro do Placar, sai com a mudança comparada em
+06/12/2026 (ADR 0029); o E3 e o O5 ficam
 só na Reserva de Passagem; as formas O1 ignorar (a Reserva), O3 uma só
 (o Placar ao Vivo) e E2 grafo definido pelo usuário (a Planilha)
 continuam numa interface só; a resposta da QP nos modos declarativos
@@ -151,7 +154,7 @@ tabela-síntese medem sobretudo a montagem e o modelo de componente
 Fontes: a medida de linhas por funcionalidade de 04/12/2026, sobre o
 código de `21aedf2b4`, com as linhas de `src/main.ts*` não vazias e
 sem `import`, a 40 linhas por página, refeita no Login em 05/12/2026
-(356 linhas nas quatro colunas da primeira rodada); o mapa por
+(356 linhas nas quatro colunas por atribuição); o mapa por
 interface de `docs/exigencias-de-coordenacao.md`; Kiss (2014, p. 17-21, 25, 30,
 34, 40, 49, 54 e 77), conferido em `acervo/kiss2014-oo-fp-gui.pdf`;
 Berry e Serrano (2020), em `texto/fontes/berry2020.org`; Meijer (2012),
