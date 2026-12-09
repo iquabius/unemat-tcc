@@ -21,17 +21,16 @@ página", na Reserva de Passagem do React) são notação secundária escrita po
 implementou, não pela tecnologia. Servem ao leitor para se orientar e
 não entram como sinal de nenhuma DC.
 
-O núcleo do ADR 0013 são o Web Component, o Lit, o React e o Solid,
-nas quatro interfaces, e as cinco colunas novas que os cinco passos
+O núcleo do ADR 0013 são o Web Component, o Lit, o React e o Solid, nas
+quatro interfaces, e as cinco colunas novas que os cinco passos
 constroem a partir deles na Reserva de Passagem e no Placar ao Vivo,
 todas em `nucleo/` e lidas como código pronto (ADR 0029); o Web
-Component com Effect, a sexta, saiu em 05/12/2026.
-O entorno do núcleo, o Cycle.js, foi aos trabalhos futuros em
-10/11/2026 (ADR 0042), e nenhuma interface tem `entorno/`; o item
-dele, no fim, fica para quando ele voltar. O título de cada seção diz
-a célula, a orquestração × a propagação (ADR 0021), menos o do
-Cycle.js, que se leria sem controle. A forma de cada implementação e o
-nome da pasta estão no `interfaces-graficas/AGENTS.md`.
+Component com Effect, a sexta, saiu em 05/12/2026. O trabalho fica no
+núcleo, sem entorno: o Cycle.js foi aos trabalhos futuros em 10/11/2026
+(ADR 0042). O título de cada seção de tecnologia diz a célula, a
+orquestração × a propagação (ADR 0021); na das cinco colunas novas, cada
+item a diz. A forma de cada implementação e o nome da pasta estão no
+`interfaces-graficas/AGENTS.md`.
 
 ## Web Component (atribuição × manual)
 
@@ -131,14 +130,3 @@ interface antes do guia.
 - **React com derivados no RxJS** (acumulação × combinadores): os
   derivados saem do corpo do componente para os operadores do RxJS, que
   nomeiam as fontes; o declarativo nos dois eixos.
-
-## Entorno do núcleo
-
-Nos trabalhos futuros desde 10/11/2026 (ADR 0042); quando voltar, se
-lê depois da análise, contra a implementação de que parte.
-
-- **Cycle.js** (`entorno/cycle/`, sem código), a partir do React com
-  derivados no RxJS: a `main` receberia as fontes e devolveria fluxos
-  para os *drivers*, que fariam os efeitos e a tela (`@cycle/dom`), com
-  o `xstream` no lugar do RxJS; o passo mudaria várias coisas de uma vez
-  e se leria sem controle. Documentação: cycle.js.org.

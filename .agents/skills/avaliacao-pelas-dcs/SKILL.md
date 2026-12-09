@@ -122,27 +122,24 @@ Entrada: a interface. Saída: `plano.md` (modelo em
    (`react-reducer/`), o React com RxJS (`react-rxjs/`), o Solid com
    mensagem (`solid-reducer/`), o Solid com RxJS (`solid-rxjs/`) e o
    React com derivados no RxJS (`react-rxjs-derivados/`): quatro
-   implementações no Contador e na Planilha, nove em cada uma das
-   outras duas, 26 ao todo. Se o prazo apertar, sai o Solid por
-   atribuição nas quatro interfaces, corte fixado antes da análise
-   (ADR 0029): o plano diz se o corte vale, e o texto declara até onde
-   cada leitura foi, com a célula atribuição × granular sem código e o
-   quadrado sem o lado da atribuição. Cada
-   coluna nova se lê inteira, como as
-   outras, e não pela saída do `git diff` contra a de origem: o passo é
-   o jeito de construí-la, e não o que a análise lê (ADR 0029;
+   implementações no Contador e na Planilha, nove em cada uma das outras
+   duas, 26 ao todo. Se o prazo apertar, sai o Solid por atribuição nas
+   quatro interfaces, corte fixado antes da análise (ADR 0029): o plano
+   diz se o corte vale, e o texto declara até onde cada leitura foi, com
+   a célula atribuição × granular sem código e o quadrado sem o lado da
+   atribuição. Cada coluna nova se lê inteira, como as outras, e não
+   pela saída do `git diff` contra a de origem: o passo é o jeito de
+   construí-la, e não o que a análise lê (ADR 0029;
    `docs/duas-comparacoes.md`, seção "Como cada comparação se mostra no
-   texto"). O
-   entorno do núcleo, em `entorno/`, é opcional: em 16/11/2026, nenhuma
-   interface o tem, e o Cycle.js, que partiria do React com derivados no
-   RxJS, foi aos trabalhos futuros (ADR 0042); quando houver, se lê só
-   depois da análise. O que está em `reserva/`, quando houver, não se
-   lê. Para cada uma, os arquivos da notação e
-   os que ficam fora (domínio, estilo, testes, configuração), pelo
-   `references/tecnologias.md`, e o `README.org` da pasta, quando
-   houver, que fica fora da notação e o guia lê (passo 2). As escolhas
-   de projeto que qualquer tecnologia aceita ficam iguais antes da
-   leitura, pelo contrato de responsabilidades da interface
+   texto"). O trabalho fica no núcleo, sem entorno: o Cycle.js, que
+   partiria do React com derivados no RxJS, foi aos trabalhos futuros
+   (ADR 0042). O que está em `reserva/`, quando houver, não se lê. Para
+   cada uma, os arquivos da notação e os que ficam fora (domínio,
+   estilo, testes, configuração), pelo `references/tecnologias.md`, e o
+   `README.org` da pasta, quando houver, que fica fora da notação e o
+   guia lê (passo 2). As escolhas de projeto que qualquer tecnologia
+   aceita ficam iguais antes da leitura, pelo contrato de
+   responsabilidades da interface
    (`interfaces-graficas/openspec/specs/<interface>/contrato.md`, ADR
    0048), mantido nos passos que construíram as colunas novas. O plano
    lista a seção "Declarado", quando houver, a diferença que o contrato
