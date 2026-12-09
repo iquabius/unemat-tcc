@@ -33,7 +33,7 @@ as ações entram num =Subject=, o =scan= as acumula pelo mesmo
 recebe pelo /store/ derivado da fonte,
 =createStore<Estado>(() => from(loja.estado$), ...)= com
 =shallow: true,= (decisão do autor de 03/12/2026,
-=interfaces-graficas/AGENTS.md=, seção "Rodada da refatoração e
+=interfaces-graficas/AGENTS.md=, seção "Passos da refatoração e
 entorno do núcleo"). O /reducer/, as ações, a função =inicial=, o
 envio, a limpeza no =onSettled=, os derivados nos =createMemo= e o JSX
 não mudam, e a loja e os nomes são os do Solid com RxJS do Login
@@ -84,7 +84,7 @@ só de ida", que passam pelo envio que ignora o reenvio.
   tratador) e =../../comparacoes/react-reducer..react-rxjs.diff=.
 - =dominio.ts= (=export function registrarInscricao(): () => void {=,
   =dominio.ts:142=), =cenarios/base.ts= (os nomes dos =it=) e
-  =interfaces-graficas/AGENTS.md=, seção "Rodada da refatoração e
+  =interfaces-graficas/AGENTS.md=, seção "Passos da refatoração e
   entorno do núcleo" (a forma da ponte do Solid ao RxJS).
 
 Repetições da mesma edição: nenhuma.
@@ -156,7 +156,7 @@ Repetições da mesma edição: nenhuma.
 * Fontes da forma
 
 - A forma da ponte é a decisão do autor de 03/12/2026
-  (=interfaces-graficas/AGENTS.md=, seção "Rodada da refatoração e
+  (=interfaces-graficas/AGENTS.md=, seção "Passos da refatoração e
   entorno do núcleo").
 - O =CHEATSHEET.md= do =solid-js= 2.0.4 (o =from= e o /store/
   derivado), o guia /Observable/ do rxjs.dev e os tipos do =rxjs=

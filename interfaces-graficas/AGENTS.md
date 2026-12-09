@@ -211,9 +211,9 @@ quarentena do Login) saiu da análise em 06/12/2026 (ADRs 0029 e
 0050), e as 14 pastas dela saíram do repositório nesse commit, com os
 `.diff`, os módulos de cenários e de cenas, as capturas, a
 especificação em `versoes/` e os deltas arquivados; o commit anterior
-a ele os tem. A rodada do código que cresce, que saiu da avaliação em
-02/12/2026, fazia 12 mudanças nas cinco interfaces, a quarentena e o
-filtro entre elas, sobre o código que crescia; a tag v0.13 guarda as
+a ele os tem. O código que cresce, que saiu da avaliação em
+02/12/2026, levava 12 mudanças às cinco interfaces, a quarentena e o
+filtro entre elas; a tag v0.13 guarda as
 pastas, os deltas e os testes delas. Os comandos daqui ainda compõem
 as versões pelo nome da pasta, e as regras da versão em pasta própria,
 abaixo, ficam como registro do fluxo de antes até a tcc-1n13 tirar o
@@ -227,8 +227,8 @@ dela, e a saída de cada comparação vem do `git diff --no-index` entre
 duas pastas e se grava num `.diff`, sem commit nem ramo por versão.
 Desde o commit "Tira das interfaces as versões com a volta e com o
 filtro", as únicas comparações gravadas são as dos passos da refatoração
-(seção "Rodada da refatoração e entorno do núcleo: uma pasta por
-versão"). As regras abaixo seguem as decisões do autor de 10/11/2026
+(seção "Passos da refatoração e entorno do núcleo: uma pasta por
+coluna"). As regras abaixo seguem as decisões do autor de 10/11/2026
 (tcc-q8bi).
 
 - **A pasta.** A versão fica ao lado da pasta da tecnologia, no mesmo
@@ -236,8 +236,8 @@ versão"). As regras abaixo seguem as decisões do autor de 10/11/2026
   `nucleo/<tecnologia>+<mudança>/`; a refatoração fica numa pasta da
   coluna nova, como `nucleo/react-reducer/`. O primeiro passo de cada
   tecnologia parte de `nucleo/<tecnologia>/`, e os outros, da coluna
-  do passo anterior (seção "Rodada da refatoração e entorno do núcleo:
-  uma pasta por versão"). Na mesma profundidade, os caminhos
+  do passo anterior (seção "Passos da refatoração e entorno do núcleo:
+  uma pasta por coluna"). Na mesma profundidade, os caminhos
   relativos ao `dominio.ts`, ao `estilo.css` e à `pagina.ts` não
   mudam, e a saída do `git diff` mostra só a mudança. O nome curto de
   cada mudança é uma palavra sem acento.
@@ -492,8 +492,8 @@ O que vale para mais de uma pasta vai a
 `README.org` da pasta. O caso que motivou a regra: os detalhes da
 ponte do Web Component ao Effect (tcc-rlxs) ficaram na nota da
 tarefa e num protótipo fora do git, com só um resumo neste arquivo
-até 05/12/2026 (a seção "Rodada da refatoração e entorno do núcleo:
-uma pasta por versão" hoje só aponta o commit anterior à remoção), e
+até 05/12/2026 (a seção "Passos da refatoração e entorno do núcleo:
+uma pasta por coluna" hoje só aponta o commit anterior à remoção), e
 as pastas da coluna `web-component-effect` os registraram de novo no
 `README.org` delas, até a coluna sair, em 05/12/2026.
 
@@ -717,7 +717,7 @@ as pastas da coluna `web-component-effect` os registraram de novo no
   `flush()` antes
   (`docs/achados-das-implementacoes.md`, entrada de 03/12/2026).
 
-## Rodada da refatoração e entorno do núcleo: uma pasta por versão
+## Passos da refatoração e entorno do núcleo: uma pasta por coluna
 
 Os passos da refatoração reescrevem, a partir do código por atribuição
 da Reserva de Passagem e do Placar ao Vivo, um modo de um eixo por

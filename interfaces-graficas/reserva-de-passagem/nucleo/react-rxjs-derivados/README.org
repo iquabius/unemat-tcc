@@ -34,7 +34,7 @@ do tipo com =TIPOS_DE_VIAGEM.idaEVolta=; o erro da ida, por
 inválida e a volta antes da ida e dá =null= com a volta desabilitada; e
 o Reservar desabilitado, pela junção dos dois erros. A forma, um =map=
 para a vista, e não um fluxo ou um =useSyncExternalStore= por derivado,
-é a escolha do autor de 2026-12-03 para o Login, que a seção "Rodada da
+é a escolha do autor de 2026-12-03 para o Login, que a seção "Passos da
 refatoração e entorno do núcleo" de =interfaces-graficas/AGENTS.md=
 fixa para a coluna. O /reducer/, as ações, o envio que ignora o
 reenvio, o efeito da limpeza, a ponte e o JSX ficam como estão.

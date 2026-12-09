@@ -30,7 +30,7 @@ as ações entram num =Subject=, o =scan= as acumula pelo mesmo
 recebe pelo /store/ derivado da fonte,
 =createStore<Estado>(() => from(loja.estado$), inicial, ...)=
 (decisão do autor de 03/12/2026, =interfaces-graficas/AGENTS.md=,
-seção "Rodada da refatoração e entorno do núcleo"). O /reducer/, as
+seção "Passos da refatoração e entorno do núcleo"). O /reducer/, as
 ações, o
 =iniciar()=, os efeitos (a conexão no efeito que lê a pausa, o relógio
 no =onSettled=), a passagem do foco e o JSX não mudam, e a loja e os
