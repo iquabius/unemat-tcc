@@ -248,8 +248,9 @@ coluna"). As regras abaixo seguem as decisões do autor de 10/11/2026
   "Autorais e o que sai da análise").
 - **O teste de cada versão.** O `conformidade.test.ts` entrega
   `cenarios/base.ts` ao `emCadaImplementacao` (`conformidade/tela.ts`),
-  que importa os módulos `cenarios/<mudança>.ts` e monta a suíte do
-  Vitest, na ordem do nome da pasta. Cada módulo exporta por padrão uma
+  que monta a suíte do Vitest de cada pasta com a base e os módulos
+  `cenarios/<mudança>.ts` das mudanças depois de "+" no nome dela, na
+  ordem em que o nome as traz. Cada módulo exporta por padrão uma
   função que registra os cenários e recebe a tela e a função
   `requisito`. Use `requisito("Nome", (it) => { ... })`: o `it` recebido
   registra os cenários que ainda valem. O Vitest dirige o Chromium
