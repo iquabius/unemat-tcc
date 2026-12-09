@@ -107,8 +107,8 @@ Documentação: docs.solidjs.com.
 
 ## As cinco colunas novas
 
-Cada ponto vem dos ADRs 0013 e 0029, escritos antes do código, e fica
-"a conferir" no código da interface antes do guia.
+Cada ponto vem dos ADRs 0013 e 0029 e fica "a conferir" no código da
+interface antes do guia.
 
 - **React com `useReducer`** (mensagem × re-renderização): o tratador
   despacha uma ação, e um *reducer* puro devolve o estado novo, pela
