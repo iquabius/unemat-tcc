@@ -77,7 +77,7 @@ Onde uma delas divergir desta página, vale esta.
    próprio no ramo principal, no checkout principal, assim que é entregue: o
    guia antes do ditado do autor, a revisão depois, para que o histórico
    mostre o que o agente entregou antes da leitura do autor. São notas de
-   `docs/` sem código, e o commit nomeia os arquivos
+   `docs/`, e não código, e o commit nomeia os arquivos
    (`git commit -- <arquivos>`). O que vai para o texto passa pela porta
    fechada e pela `revisao-de-texto`; o achado de implementação segue
    `interfaces-graficas/AGENTS.md`, seção "O registro por pasta:
