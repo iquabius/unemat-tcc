@@ -14,8 +14,8 @@ dela (o `dominio.ts`, que o Contador não tem, o `estilo.css`, o
 uma subpasta por tecnologia em
 até três grupos (ADR 0025): `nucleo/`, com as implementações do
 núcleo, as que a análise lê (ADR 0013), o Web Component, o Lit, o React
-e o Solid nas quatro interfaces e, na rodada da refatoração, as cinco
-colunas dela, todas com pasta na Reserva de Passagem e no Placar ao
+e o Solid nas quatro interfaces e as cinco colunas dos passos da
+refatoração, todas com pasta na Reserva de Passagem e no Placar ao
 Vivo (ADR 0029); e, opcional, `entorno/`, a do entorno
 do núcleo, que nenhuma interface tem desde 09/11/2026, quando o Lit e o
 Solid passaram a `nucleo/`; o Cycle.js, que iria para lá, foi aos
@@ -65,7 +65,7 @@ serve as implementações, e as dependências (`package.json` e
 2. Se o comando avisar que uma cena difere entre versões com as mesmas
    mudanças, alguma implementação foge da especificação da interface.
    Corrija antes de seguir: essas versões devem gerar imagens idênticas.
-   Na mudança dentro de uma rodada, feita num commit por
+   Na mudança que edita a especificação direto, feita num commit por
    tecnologia (seção "Mudança numa especificação"), o aviso é esperado
    nos commits do meio da série, pela diferença entre as tecnologias que
    já têm a mudança e as que ainda não a têm, e a regra vale no commit da
@@ -279,9 +279,9 @@ versão"). As regras abaixo seguem as decisões do autor de 10/11/2026
   `npm run comparacoes -- --conferir <interface>` para conferir. Cada
   saída entra no commit da pasta de destino.
 
-A mudança dentro de uma rodada (correção, redação, as regras e os
-controles novos da primeira rodada, como o envio que ignora o reenvio)
-edita o `spec.md` direto, sem proposta nem
+A mudança que edita a especificação direto (correção, redação, as
+regras e os controles novos que valem em todas as implementações, como
+o envio que ignora o reenvio) muda o `spec.md` sem proposta nem
 arquivamento: um commit que muda a especificação, o teste de conformidade
 e os arquivos da interface que citam a regra, com `npm run
 conferir-especificacao` antes, e depois um commit por tecnologia, na mesma
@@ -355,7 +355,7 @@ A mudança não se porta para o código de `autorais/`, que é registro.
 O código das interfaces é escrito por agentes de IA, e o caminho de um
 agente não é o de um programador humano. Por isso, todo agente que
 implementa uma interface ou faz nela uma mudança, a refatoração e o
-passo da rodada da refatoração inclusive, fixa antes o que vai fazer, busca a
+passo da refatoração inclusive, fixa antes o que vai fazer, busca a
 forma numa ordem fixa de fontes e registra o caminho ao lado do código,
 para a análise da fase 2 ter os detalhes de cada mudança (decisões do
 autor de 10/11/2026, tcc-q6zr).
@@ -431,15 +431,14 @@ do `bd` só aponta para ele. É outro arquivo que o `README.org` da
 interface, que fica com a apresentação (seção "Especificação:
 OpenSpec").
 
-Na pasta copiada da versão anterior, por um passo da rodada da
-refatoração ou por uma mudança em pasta própria, o `README.org` registra o que a criou,
+Na pasta copiada da versão anterior, por um passo da refatoração ou
+por uma mudança em pasta própria, o `README.org` registra o que a criou,
 e não o da anterior: ele começa um arquivo novo, que aponta para o da
-anterior. Na primeira rodada, a pasta se edita no lugar, e o
-`README.org` ganha uma seção por mudança dentro da rodada, na ordem dos
-commits, com o título "Mudança: <o que muda>", e não "Passo", que no
-`GLOSSARY.md` é a passagem de uma implementação a outra. A mudança
-dentro da rodada que alcança também as pastas de versão as edita no
-lugar: a seção completa fica no `README.org` da primeira pasta que tem o
+anterior. Na mudança que edita a especificação direto, a pasta se
+edita no lugar, e o `README.org` ganha uma seção por mudança, na ordem
+dos commits, com o título "Mudança: <o que muda>", e não "Passo", que
+no `GLOSSARY.md` é a passagem de uma implementação a outra. A que
+alcança também as pastas de versão as edita no lugar: a seção completa fica no `README.org` da primeira pasta que tem o
 código mudado, e o de cada pasta de versão ganha uma seção curta, com o
 mesmo título, que diz o que mudou ali e aponta para ela (decisão do
 autor de 17/11/2026). A seção curta não repete a receita, as fontes nem
@@ -518,8 +517,8 @@ as pastas da coluna `web-component-effect` os registraram de novo no
   `contrato.md` do Placar ao Vivo e da Reserva de Passagem
   diz, no Derivado, de que regra sai cada derivado.
 - As escolhas de projeto seguem um contrato de responsabilidades comum
-  às tecnologias da interface, fixado antes da leitura da primeira
-  rodada e mantido nos passos da refatoração (ADR 0048): quem
+  às tecnologias da interface, fixado antes da leitura e mantido nos
+  passos da refatoração (ADR 0048): quem
   guarda cada estado, onde fica o derivado, quem recebe o evento e
   altera o estado, de que forma o estado chega à tela e quanto cada
   componente abrange. A forma comum é a que a documentação de uma das
@@ -571,8 +570,8 @@ as pastas da coluna `web-component-effect` os registraram de novo no
 - Crie o `cenas.mts` da interface (estados a capturar), gere as capturas com
   `npm run capturas -- <interface>` e versione-as no mesmo commit.
 - Implementações web em TypeScript, sem bibliotecas além do que cada
-  tecnologia traz (ADR 0029): o RxJS só nas implementações da
-  rodada da refatoração que o nomeiam, e as bibliotecas do entorno do núcleo só
+  tecnologia traz (ADR 0029): o RxJS só nas colunas dos passos da
+  refatoração que o nomeiam, e as bibliotecas do entorno do núcleo só
   nele (seção seguinte).
 - No Web Component, o esqueleto da tela se escreve em HTML num texto
   (marcado `/* HTML */`), atribuído ao `innerHTML` uma vez, e as partes
@@ -657,8 +656,8 @@ as pastas da coluna `web-component-effect` os registraram de novo no
   - o campo de texto leva o estado pelo `.value` quando o programa troca
     o texto dele depois de o usuário o editar, como o Esc da Planilha e,
     até 09/11/2026, a escolha da Busca, porque, depois da edição, o
-    atributo `value` já não muda o texto mostrado; a Reserva, que na
-    primeira rodada só escreve a data de hoje ao abrir, usa o mesmo
+    atributo `value` já não muda o texto mostrado; a Reserva, que só
+    escreve a data de hoje ao abrir, usa o mesmo
     `.value`. O Lit só
     escreve no campo o valor que mudou desde o último `render()`, e por
     isso o tratador do `@input` copia cada tecla para o estado; o campo
@@ -716,7 +715,7 @@ as pastas da coluna `web-component-effect` os registraram de novo no
 
 ## Rodada da refatoração e entorno do núcleo: uma pasta por versão
 
-A rodada da refatoração, a segunda, refatora o código da primeira da
+Os passos da refatoração reescrevem o código por atribuição da
 Reserva de Passagem e do Placar ao Vivo, um modo de um eixo por passo, sem mudar o comportamento: cada
 passo chega a uma implementação nova, numa subpasta própria ao lado da
 de que parte, porque a análise lê cada coluna inteira, e não pela
@@ -769,7 +768,7 @@ cobrem cada pasta logo abaixo de `nucleo/` e de `entorno/`. As colunas, em
 Duas leituras atravessam a propagação sem pasta nova, com as listagens
 lado a lado (`docs/duas-comparacoes.md`): `react-reducer/` contra
 `solid-reducer/`, e `react-rxjs/` contra `solid-rxjs/`. Com `react/`
-contra `solid/`, que vem da primeira rodada, elas fecham o quadrado do
+contra `solid/`, as implementações por atribuição, elas fecham o quadrado do
 React e do Solid nas três orquestrações (ADR 0029).
 
 A ponte do React ao RxJS se escreve com o `useSyncExternalStore`, que
@@ -778,8 +777,8 @@ com o estado num `BehaviorSubject`, e não com o `@react-rxjs/core`, que
 a esconde no `bind`; e a do Solid, com o `from` que vem no `solid-js`.
 O protótipo do Login testou em 10/11/2026 a do React, com a limpeza ao
 sair da tela (ADR 0029). Em 03/12/2026, o autor decidiu as formas
-abaixo: as três primeiras no começo da rodada (notas da tcc-e0ef e da
-tcc-prmz), e a última no meio dela, com o registro no `README.org` da
+abaixo: as três primeiras no começo dos passos da refatoração (notas
+da tcc-e0ef e da tcc-prmz), e a última no meio deles, com o registro no `README.org` da
 pasta `login-com-quarentena/nucleo/solid-rxjs/`, que saiu com o Login
 em 05/12/2026 (o commit anterior ao da remoção a tem), e no de
 `reserva-de-passagem/nucleo/solid-rxjs/`:
@@ -810,7 +809,7 @@ O XState, o `Observable`
 do WICG, o Effection, o Effect e as bibliotecas do
 ecossistema não entram: vão aos trabalhos futuros da conclusão (ADRs
 0013, 0029 e 0042). O Web Component com Effect, a orquestração
-sequencial, foi uma coluna da rodada até 05/12/2026, quando saiu, a
+sequencial, foi uma coluna dos passos até 05/12/2026, quando saiu, a
 primeira da ordem de corte do ADR 0029; o commit anterior ao da
 remoção tem as pastas `<interface>/nucleo/web-component-effect/`, com
 o registro da ponte pelo `Stream.fromEventListener`, do agendador por
@@ -819,10 +818,10 @@ microtarefa que o relógio falso pede e do teclado da linha do Placar.
 No entorno do núcleo, em `entorno/`, a tecnologia parte de uma
 implementação do núcleo num passo só, numa pasta própria, e o passo que
 muda mais de uma coisa se declara. O Lit e o Solid são do núcleo (ADR
-0013), em `nucleo/`, e, das colunas da rodada da refatoração (acima),
+0013), em `nucleo/`, e, das colunas dos passos da refatoração (acima),
 nenhuma parte do Lit. Nenhuma interface tem `entorno/`: o ADR 0042
 levou aos trabalhos futuros, em 10/11/2026, o `cycle/`, que, no
-Login e no Placar ao Vivo, as interfaces da rodada da refatoração de
+Login e no Placar ao Vivo, as interfaces dos passos da refatoração de
 então, partiria do React com derivados no RxJS,
 com o Cycle.js (`@cycle/run` 5.7.0, `@cycle/dom` 23.1.0, `xstream`
 11.14.0). O passo mudaria de uma vez a biblioteca de fluxos, o modelo
@@ -1090,7 +1089,7 @@ Planilha não é comentário. O código dentro de um `<script>` de um
 
 - "Mandar" não tem exceção: no sentido de ordenar, o comentário diz
   "pede" ou "exige" (decisão do autor de 17/11/2026, depois de a
-  exceção por aproximação deixar escapar um caso novo a cada rodada da
+  exceção por aproximação deixar escapar um caso novo a cada passada da
   revisão).
 - Escapa o comentário com "sinal" que fala do `AbortSignal` ("abort"
   em qualquer forma) ou que diz "sinal de mais", "sinal de menos", com
