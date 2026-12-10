@@ -1,0 +1,154 @@
+#!/usr/bin/env python3
+# SPDX-FileCopyrightText: 2026 Josias Duarte Busiquia
+# SPDX-License-Identifier: MIT
+"""Testes do bin/listagens-do-nucleo.py, que copia o módulo principal de
+cada implementação do núcleo e o domínio do Placar ao Vivo, da Reserva
+de Passagem e da Planilha para
+texto/codigo/nucleo/, sem os import, com o caminho na primeira linha
+do trecho.
+
+    python3 -m unittest discover -s bin -p 'test_listagens_do_nucleo.py'
+"""
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+import git_isolado  # noqa: F401, tira do ambiente o repositório herdado
+
+SCRIPT = Path(__file__).resolve().parent / "listagens-do-nucleo.py"
+
+MAIN = """\
+import { useState } from "react";
+import {
+  JOGOS,
+  formatarPlacar,
+  type Lote,
+} from "../../../dominio";
+import "../../../estilo.css";
+
+function Painel() {
+  const [pausado, setPausado] = useState(false);
+  return <p>{pausado}</p>;
+}
+"""
+
+DOMINIO = """\
+// O domínio do placar.
+
+export const JOGOS = [];
+"""
+
+
+class Base(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.raiz = Path(tmp.name)
+        self.escrever("interfaces-graficas/placar/nucleo/react/src/main.tsx",
+                      MAIN)
+        self.escrever("interfaces-graficas/placar/nucleo/lit/src/main.ts",
+                      "class A {}\n")
+        self.escrever("interfaces-graficas/placar/dominio.ts", DOMINIO)
+        # Fora do módulo principal: o entorno e o teste não se copiam.
+        self.escrever("interfaces-graficas/placar/entorno/react/src/main.tsx",
+                      "x\n")
+        self.escrever(
+            "interfaces-graficas/placar/nucleo/react/src/main.test.tsx", "x\n")
+        (self.raiz / "texto" / "codigo").mkdir(parents=True)
+
+    def escrever(self, caminho, conteudo):
+        f = self.raiz / caminho
+        f.parent.mkdir(parents=True, exist_ok=True)
+        f.write_text(conteudo)
+
+    def rodar(self, *args):
+        return subprocess.run(
+            [sys.executable, str(SCRIPT), "--raiz", str(self.raiz), *args],
+            capture_output=True, text=True)
+
+    def copia(self, caminho):
+        return (self.raiz / "texto" / "codigo" / "nucleo" / caminho).read_text()
+
+    def trecho(self, caminho):
+        texto = self.copia(caminho)
+        return texto.split("// #region listagem\n", 1)[1].split(
+            "// #endregion listagem\n", 1)[0]
+
+
+class Copiar(Base):
+    def test_copia_o_modulo_sem_os_import_com_o_caminho_em_cima(self):
+        r = self.rodar()
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertEqual(
+            self.trecho("placar/react.tsx"),
+            "// placar/nucleo/react/src/main.tsx\n"
+            "function Painel() {\n"
+            "  const [pausado, setPausado] = useState(false);\n"
+            "  return <p>{pausado}</p>;\n"
+            "}\n")
+
+    def test_cabecalho_fora_do_trecho_diz_de_onde_veio(self):
+        self.rodar()
+        cabecalho = self.copia("placar/react.tsx").split(
+            "// #region listagem", 1)[0]
+        self.assertIn("interfaces-graficas/placar/nucleo/react/src/main.tsx",
+                      cabecalho)
+        self.assertIn("bin/listagens-do-nucleo.py", cabecalho)
+
+    def test_modulo_sem_import_fica_inteiro(self):
+        self.rodar()
+        self.assertEqual(self.trecho("placar/lit.ts"),
+                         "// placar/nucleo/lit/src/main.ts\nclass A {}\n")
+
+    def test_copia_o_dominio_da_interface(self):
+        self.rodar()
+        self.assertEqual(self.trecho("placar/dominio.ts"),
+                         "// placar/dominio.ts\n" + DOMINIO)
+
+    def test_deixa_de_fora_o_entorno_e_os_testes(self):
+        self.rodar()
+        nucleo = self.raiz / "texto" / "codigo" / "nucleo"
+        self.assertEqual(
+            sorted(str(f.relative_to(nucleo)) for f in nucleo.rglob("*")
+                   if f.is_file()),
+            ["placar/dominio.ts", "placar/lit.ts", "placar/react.tsx"])
+
+    def test_apaga_a_copia_cuja_fonte_saiu(self):
+        self.rodar()
+        (self.raiz / "interfaces-graficas/placar/nucleo/lit/src/main.ts"
+         ).unlink()
+        self.rodar()
+        self.assertFalse(
+            (self.raiz / "texto/codigo/nucleo/placar/lit.ts").exists())
+
+
+class Conferir(Base):
+    def test_sem_diferenca_sai_com_zero(self):
+        self.rodar()
+        r = self.rodar("--conferir")
+        self.assertEqual(r.returncode, 0, r.stderr)
+
+    def test_copia_desatualizada_sai_com_um_e_diz_qual(self):
+        self.rodar()
+        self.escrever("interfaces-graficas/placar/dominio.ts", "// outro\n")
+        r = self.rodar("--conferir")
+        self.assertEqual(r.returncode, 1)
+        self.assertIn("texto/codigo/nucleo/placar/dominio.ts", r.stderr)
+        # Conferir não escreve.
+        self.assertIn("O domínio do placar", self.copia("placar/dominio.ts"))
+
+    def test_copia_que_falta_ou_que_sobra_sai_com_um(self):
+        self.rodar()
+        self.escrever("interfaces-graficas/placar/nucleo/solid/src/main.tsx",
+                      "x\n")
+        self.escrever("texto/codigo/nucleo/placar/velha.ts", "x\n")
+        r = self.rodar("--conferir")
+        self.assertEqual(r.returncode, 1)
+        self.assertIn("texto/codigo/nucleo/placar/solid.tsx", r.stderr)
+        self.assertIn("texto/codigo/nucleo/placar/velha.ts", r.stderr)
+
+
+if __name__ == "__main__":
+    unittest.main()
