@@ -31,6 +31,7 @@ do script; o resto da pasta não se apaga. O --conferir lista no
 stderr cada cópia desatualizada, que falta ou que sobra.
 """
 import argparse
+import re
 import sys
 from pathlib import Path
 
@@ -48,6 +49,13 @@ CABECALHO = MARCA + """\
 """
 
 
+# A linha que fecha a declaração import como o Prettier a escreve: o
+# módulo entre aspas e o ponto e vírgula, depois do import (o import só
+# pelo efeito) ou do from.
+FIM_DO_IMPORT = re.compile(
+    r"""(?:^import\s*|\bfrom\s*)(["'])[^"'\n]+\1;\s*$""")
+
+
 class ImportSemFim(Exception):
     pass
 
@@ -55,19 +63,23 @@ class ImportSemFim(Exception):
 def sem_imports(codigo):
     """O código sem as declarações import do nível de cima, de uma ou
     mais linhas, nem as linhas em branco logo depois de cada uma e no
-    começo. A declaração começa na coluna 0 e termina na linha que acaba
-    em ponto e vírgula, como o Prettier a escreve; a que não termina
-    levanta ImportSemFim."""
+    começo. A declaração começa na coluna 0 e termina na linha do
+    FIM_DO_IMPORT; no meio, cada linha é recuada ou abre por "}", como o
+    Prettier a escreve. A que chega a outra linha, ou ao fim do arquivo,
+    sem fechar levanta ImportSemFim, em vez de levar o código junto."""
     saida = []
     dentro = False
     depois_de_import = True
     for linha in codigo.splitlines(keepends=True):
         if dentro:
-            dentro = not linha.rstrip().endswith(";")
+            if not (linha[:1] in (" ", "\t", "}")):
+                raise ImportSemFim(
+                    "import sem fim antes de: " + linha.rstrip())
+            dentro = not FIM_DO_IMPORT.search(linha.rstrip())
             continue
         if linha.startswith("import ") or linha.startswith("import{") \
                 or linha.rstrip() == "import":
-            dentro = not linha.rstrip().endswith(";")
+            dentro = not FIM_DO_IMPORT.search(linha.rstrip())
             depois_de_import = True
             continue
         if depois_de_import and linha.strip() == "":
@@ -75,7 +87,7 @@ def sem_imports(codigo):
         depois_de_import = False
         saida.append(linha)
     if dentro:
-        raise ImportSemFim("import sem ponto e vírgula até o fim do arquivo")
+        raise ImportSemFim("import sem fim até o fim do arquivo")
     return "".join(saida)
 
 
