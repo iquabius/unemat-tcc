@@ -215,8 +215,9 @@ de depurar.
   A viscosidade tem duas faces, a repetição, muitas ações do mesmo tipo, e o
   efeito dominó, as ações a mais que restauram a consistência
   [[cite:blackwell2003][p. 115]].
-  Sem mudança feita no código, só a repetição se lê, contada pelos lugares do
-  código pronto em que aparece uma mesma decisão.
+  Sem mudança feita no código, o efeito dominó fica sem leitura, e a repetição
+  se aproxima pela contagem dos lugares do código pronto em que aparece uma
+  mesma decisão.
   A seção ref:chap:cases detalha o delineamento; já as implementações, os testes
   de conformidade e as capturas ficam em https://github.com/iquabius/unemat-tcc.
   O uso de agentes de inteligência artificial no código e na revisão do texto se

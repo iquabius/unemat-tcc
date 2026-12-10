@@ -254,8 +254,14 @@
   PDF (p. 115).
 - Observação: a fonte define as duas faces; a contagem pelos lugares do
   código pronto em que aparece uma mesma decisão é regra do trabalho (ADR
-  0050), e a frase seguinte do texto não a atribui à fonte.
-- Conferido: 2026-12-06.
+  0050), e a frase seguinte do texto não a atribui à fonte. A frase
+  seguinte diz que a contagem aproxima a repetição, porque, na fonte, a
+  repetição são as ações que um objetivo pede, numa mudança (“many user
+  actions to accomplish one goal”), e que o efeito dominó fica sem
+  leitura; até 2026-12-08, ela dizia “Sem mudança feita no código, só a
+  repetição se lê, contada pelos lugares do código pronto em que aparece
+  uma mesma decisão.” (decisão do autor).
+- Conferido: 2026-12-06; de novo em 2026-12-08.
 
 * [[file:../intro.org::A avaliação se faz numa leitura][intro: A avaliação se faz numa leitura só]], p. 118 (a tabulação provisória)
 - Frase: “Na modificação, o critério é a tabulação que Blackwell e Green
