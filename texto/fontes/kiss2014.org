@@ -133,7 +133,10 @@
 - Conferido: 2026-11-24.
 * [[file:../intro.org::Um /toolkit/ costuma reunir][intro: Um toolkit costuma reunir]], p. 97 (o custo dos fluxos)
 - Frase: “Em troca, o código exigiu mais abstração e ficou um pouco mais
-  prolixo e mais resistente à mudança (Kiss, 2014, p. 97).”
+  prolixo e resistente à mudança (Kiss, 2014, p. 97).” Até 2026-12-09,
+  “um pouco mais prolixo e mais resistente à mudança”, em que o segundo
+  “mais”, sem o “um pouco”, podia se ler como mais forte; o “slightly”
+  da fonte vale para as duas dimensões (decisão do autor).
 - Trecho: “In the case of ReactFX, and considerably moreso in the case of
   Elm, the Abstraction Level in general is more demanding and the
   dimensions Diffuseness and Viscosity are slightly higher compared to the
@@ -143,7 +146,7 @@
   viscosidade, que a introdução ainda não apresentou.
   O trecho dá o mesmo custo, e maior, ao Elm; o “em geral” da abstração
   vale para as interfaces juntas: no Contador, a prolixidade caiu (p. 70).
-- Conferido: 2026-11-24.
+- Conferido: 2026-11-24; de novo em 2026-12-09.
 
 * [[file:../intro.org::fez essa comparação entre][intro: Kiss fez essa comparação entre paradigmas]], p. v, 11 e 12-14 (a comparação por seis das DCs)
 - Frase: “Kiss (2014, p. v, 11 e 12-14) fez essa comparação entre
