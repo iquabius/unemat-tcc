@@ -10,6 +10,7 @@ primeira linha do trecho.
 
     python3 -m unittest discover -s bin -p 'test_listagens_do_nucleo.py'
 """
+import importlib.util
 import os
 import re
 import shutil
@@ -437,6 +438,21 @@ class Copiar(Base):
                 self.assertFalse(
                     (self.raiz / "texto/codigo/nucleo").exists())
                 (self.raiz / extra).unlink()
+
+
+class UmaLeitura(Base):
+    """O parser acha os import no mesmo texto que o Python corta, e não
+    numa segunda leitura do disco, que o editor pode ter mudado entre as
+    duas."""
+
+    def test_parser_le_o_texto_dado_e_nao_o_disco(self):
+        modulo = importlib.util.spec_from_file_location("copias", SCRIPT)
+        copias = importlib.util.module_from_spec(modulo)
+        modulo.loader.exec_module(copias)
+        fonte = self.raiz / "interfaces-graficas/placar/nucleo/lit/src/main.ts"
+        linhas = copias.linhas_dos_imports(
+            self.raiz, {fonte: 'import "x";\nclass A {}\n'})
+        self.assertEqual(linhas, {fonte: [[0, 0]]})
 
 
 class Conferir(Base):
