@@ -380,7 +380,12 @@ done
     print "\\definecolor{DIFaddforte}{rgb}{0.620,0.859,0.584}"
     # O fundo de todas as marcas, também as do glossário: a cor e o texto.
     print "\\providecommand{\\DIFfundo}[2]{{\\protect\\highLight[#1]{#2}}}"
-    print "\\renewcommand{\\DIFadd}[1]{\\DIFfundo{DIFaddforte}{#1}}"
+    # \protected, como o \DIFdel do bloco da referência apagada: o
+    # \MakeUppercase do título do \chapter da classe, no corpo e no
+    # sumário, expandiria o \DIFadd e poria em maiúsculas o nome da cor
+    # (DIFADDFORTE, que o xcolor não conhece). Sem expandir, ele põe em
+    # maiúsculas só o texto marcado.
+    print "\\protected\\def\\DIFadd#1{\\DIFfundo{DIFaddforte}{#1}}"
     print "\\renewcommand{\\DIFdel}[1]{\\DIFfundo{DIFdelforte}{#1}}"
     print "\\providecommand{\\DIFaddsigla}[1]{\\DIFfundo{DIFaddforte}{#1}}"
     print "\\else"
