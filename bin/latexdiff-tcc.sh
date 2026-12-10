@@ -384,8 +384,10 @@ done
     # \MakeUppercase do título do \chapter da classe, no corpo e no
     # sumário, expandiria o \DIFadd e poria em maiúsculas o nome da cor
     # (DIFADDFORTE, que o xcolor não conhece). Sem expandir, ele põe em
-    # maiúsculas só o texto marcado.
-    print "\\protected\\def\\DIFadd#1{\\DIFfundo{DIFaddforte}{#1}}"
+    # maiúsculas só o texto marcado. \long, como o \renewcommand de antes:
+    # o título de uma coluna do par lado a lado, marcado inteiro pelo
+    # bin/par-no-latexdiff.py, pode ter um \par.
+    print "\\protected\\long\\def\\DIFadd#1{\\DIFfundo{DIFaddforte}{#1}}"
     print "\\renewcommand{\\DIFdel}[1]{\\DIFfundo{DIFdelforte}{#1}}"
     print "\\providecommand{\\DIFaddsigla}[1]{\\DIFfundo{DIFaddforte}{#1}}"
     print "\\else"
