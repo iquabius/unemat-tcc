@@ -217,7 +217,7 @@
 - Lido em: =acervo/blackwell2003-notational-systems.livro.pdf=, p. 10 do
   PDF (p. 112).
 - Conferido: 2026-11-09.
-* [[file:../intro.org::A avaliação se faz numa leitura][intro: A avaliação se faz numa leitura só]], p. 113
+* [[file:../intro.org::A avaliação lê como código pronto][intro: A avaliação lê como código pronto]], p. 113
 - Frase: “Fora da tabela, vem a adequação: o que cada posição facilita ou
   dificulta, por critérios declarados, na procura, na compreensão e na
   modificação (Blackwell; Green, 2003, p. 113), todas lidas no código
@@ -241,7 +241,7 @@
   trabalho, como em comparacao.org, "Nenhuma dimensão é boa ou má em si".
 - Conferido: 2026-11-24; de novo em 2026-12-06 e 2026-12-08.
 
-* [[file:../intro.org::A avaliação se faz numa leitura][intro: A avaliação se faz numa leitura só]], p. 115 (as duas faces da viscosidade)
+* [[file:../intro.org::A avaliação lê como código pronto][intro: A avaliação lê como código pronto]], p. 115 (as duas faces da viscosidade)
 - Frase: “A viscosidade tem duas faces, a repetição, muitas ações do mesmo
   tipo, e o efeito dominó, as ações a mais que restauram a consistência
   (Blackwell; Green, 2003, p. 115).”
@@ -263,7 +263,7 @@
   uma mesma decisão.” (decisão do autor).
 - Conferido: 2026-12-06; de novo em 2026-12-08.
 
-* [[file:../intro.org::A avaliação se faz numa leitura][intro: A avaliação se faz numa leitura só]], p. 118 (a tabulação provisória)
+* [[file:../intro.org::A avaliação lê como código pronto][intro: A avaliação lê como código pronto]], p. 118 (a tabulação provisória)
 - Frase: “Na modificação, o critério é a tabulação que Blackwell e Green
   (2003, p. 118) chamam de provisória; na procura e na compreensão, é um
   critério deste trabalho, que vale só em três DCs.”

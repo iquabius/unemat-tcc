@@ -196,10 +196,10 @@ de depurar.
   TypeScript, e as [[glspl:exigencia]] das que saem se redistribuem nas que
   ficam, embora alguns tipos e formas fiquem de fora.
 
-  A avaliação se faz numa leitura só, por interface.
-  Nela se leem como código pronto as 16 implementações das quatro interfaces no
-  [[gls:nucleo]], com a [[gls:orquestracao]] por atribuição, e as dez da Reserva
-  de Passagem e do Placar ao Vivo com a [[gls:orquestracao]] declarativa.
+  A avaliação lê como código pronto, por interface, as 26 implementações do
+  [[gls:nucleo]]: as 16 das quatro interfaces, com a [[gls:orquestracao]] por
+  atribuição, e as dez da Reserva de Passagem e do Placar ao Vivo, com a
+  [[gls:orquestracao]] declarativa.
   Cada uma das dez se constrói de outra, a partir do React ou do Solid, sem
   mudar o comportamento, um modo de cada vez; os passos mudam a
   [[gls:orquestracao]] e, num deles, a [[gls:propagacao]] dos derivados.
