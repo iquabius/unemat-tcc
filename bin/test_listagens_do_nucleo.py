@@ -169,6 +169,18 @@ class Copiar(Base):
             "// interfaces-graficas/placar/nucleo/lit/src/main.ts\n"
             "class A {}\n")
 
+    def test_fonte_sem_quebra_no_fim_nao_perde_a_ultima_linha(self):
+        # O :trecho do #+INCLUDE deixa de fora a linha da marca de fim;
+        # a última linha do código não pode ficar nela.
+        self.escrever("interfaces-graficas/placar/nucleo/lit/src/main.ts",
+                      "class A {}")
+        r = self.rodar()
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertEqual(
+            self.trecho("placar-lit.ts"),
+            "// interfaces-graficas/placar/nucleo/lit/src/main.ts\n"
+            "class A {}\n")
+
     def test_nao_sobrescreve_o_arquivo_que_nao_e_copia(self):
         self.escrever("texto/codigo/nucleo/placar-lit.ts", "// à mão\n")
         r = self.rodar()
