@@ -271,7 +271,8 @@ os includes, e guarda os rótulos e os #+NAME desses includes."
   "Chama EXPORTAR (`org-latex-src-block') e põe a fonte do BLOCO no listing."
   (let ((saida (funcall exportar bloco conteudo info))
         (fonte (listagens-org--atributo bloco :fonte)))
-    (if (not fonte)
+    ;; O bloco sem código sai como nil, que fica como o Org o deixou.
+    (if (not (and fonte (stringp saida)))
         saida
       ;; listing* é o do :float multicolumn.
       (unless (string-match "\\\\end{listing\\*?}[ \t\n]*\\'" saida)
