@@ -326,6 +326,15 @@ class Copiar(Base):
             b"// interfaces-graficas/placar/nucleo/lit/src/main.ts\n"
             b"// a\rb\nclass A {}\n// #endregion listagem\n")
 
+    def test_pasta_com_o_nome_do_modulo_principal_nao_se_copia(self):
+        (self.raiz / "interfaces-graficas/placar/nucleo/solid/src/main.ts"
+         ).mkdir(parents=True)
+        r = self.rodar()
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertFalse(
+            (self.raiz / "texto/codigo/nucleo/placar-solid.ts").exists())
+        self.assertIn("class A {}", self.copia("placar-lit.ts"))
+
     def test_r_n_da_fonte_fica_na_copia(self):
         f = self.raiz / "interfaces-graficas/placar/nucleo/lit/src/main.ts"
         f.write_bytes(b'import "x";\r\n\r\nclass A {}\r\n')
