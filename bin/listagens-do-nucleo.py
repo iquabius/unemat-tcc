@@ -165,19 +165,21 @@ def trocar(f, dados):
     """Põe dados em f por um arquivo novo na mesma pasta, que o
     os.replace troca pelo velho de uma vez: o hard link para o velho não
     muda, e a escrita interrompida não deixa f pela metade. O arquivo
-    novo tem as permissões que o umask daria a um arquivo criado."""
+    novo tem as permissões que o umask daria a um arquivo criado, e sai
+    se a escrita ou a troca falham."""
     mascara = os.umask(0)
     os.umask(mascara)
-    with tempfile.NamedTemporaryFile(dir=f.parent, prefix=f".{f.name}.",
-                                     delete=False) as novo:
-        try:
+    novo = tempfile.NamedTemporaryFile(dir=f.parent, prefix=f".{f.name}.",
+                                       delete=False)
+    try:
+        with novo:
             novo.write(dados)
             novo.flush()
             os.fchmod(novo.fileno(), 0o666 & ~mascara)
-        except BaseException:
-            os.unlink(novo.name)
-            raise
-    os.replace(novo.name, f)
+        os.replace(novo.name, f)
+    except BaseException:
+        os.unlink(novo.name)
+        raise
 
 
 def e_copia(f):
