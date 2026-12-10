@@ -355,7 +355,7 @@
    =bin/listagens-do-nucleo.py= faz de =interfaces-graficas/=, com o nome
    do rótulo sem o =code:= (=placar-ao-vivo-react-reducer.tsx=, de
    =code:placar-ao-vivo-react-reducer=; =placar-ao-vivo-dominio.ts=): sem
-   os =import=, entre as marcas =#region listagem=, com
+   os =import= do nível de cima, entre as marcas =#region listagem=, com
    o caminho no repositório num comentário na primeira linha do trecho.
    A cópia não se edita: muda-se a fonte e roda-se o script, que também
    apaga a cópia que perdeu a fonte; com =--conferir=, ele só confere e

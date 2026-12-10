@@ -18,12 +18,12 @@ listagem sem o code: (readme.org, "Listagens de código"). Só se
 copiam esses dois; o autorais/ fica de fora, como na conta de páginas
 (docs/processo/estimativa-de-paginas.md, "Como se conta").
 
-Cada cópia é o arquivo sem os import do começo, que o texto não lista,
-entre as marcas #region listagem, que o :trecho do #+INCLUDE lê
-(readme.org, "Listagens de código"), com o caminho no repositório num
-comentário na primeira linha do trecho, e um cabeçalho fora dele que
-diz de onde a cópia veio e como se confere. O código da fonte já
-passa pelo Prettier de interfaces-graficas/, e a cópia não o muda.
+Cada cópia é o arquivo sem as declarações import do nível de cima, que
+o texto não lista, entre as marcas #region listagem, que o :trecho do
+#+INCLUDE lê, com o caminho no repositório num comentário na primeira
+linha do trecho, e um cabeçalho fora dele que diz de onde a cópia veio
+e como se confere. O código da fonte já passa pelo Prettier de
+interfaces-graficas/, e a cópia não o muda.
 
 A cópia não se edita: muda-se a fonte, e o script a refaz e apaga a que
 perdeu a fonte. O --conferir lista no stderr cada cópia desatualizada,
@@ -46,22 +46,35 @@ CABECALHO = """\
 """
 
 
+class ImportSemFim(Exception):
+    pass
+
+
 def sem_imports(codigo):
-    """O código sem as declarações import do começo, de uma ou mais linhas,
-    nem as linhas em branco entre elas e depois delas. A declaração
-    termina na linha que acaba em ponto e vírgula."""
-    linhas = codigo.splitlines(keepends=True)
-    i = 0
-    while i < len(linhas):
-        if linhas[i].strip() == "":
-            i += 1
-        elif linhas[i].startswith("import ") or linhas[i] == "import\n":
-            while not linhas[i].rstrip().endswith(";"):
-                i += 1
-            i += 1
-        else:
-            break
-    return "".join(linhas[i:])
+    """O código sem as declarações import do nível de cima, de uma ou
+    mais linhas, nem as linhas em branco logo depois de cada uma e no
+    começo. A declaração começa na coluna 0 e termina na linha que acaba
+    em ponto e vírgula, como o Prettier a escreve; a que não termina
+    levanta ImportSemFim."""
+    saida = []
+    dentro = False
+    depois_de_import = True
+    for linha in codigo.splitlines(keepends=True):
+        if dentro:
+            dentro = not linha.rstrip().endswith(";")
+            continue
+        if linha.startswith("import ") or linha.startswith("import{") \
+                or linha.rstrip() == "import":
+            dentro = not linha.rstrip().endswith(";")
+            depois_de_import = True
+            continue
+        if depois_de_import and linha.strip() == "":
+            continue
+        depois_de_import = False
+        saida.append(linha)
+    if dentro:
+        raise ImportSemFim("import sem ponto e vírgula até o fim do arquivo")
+    return "".join(saida)
 
 
 def copias(raiz):
@@ -82,11 +95,15 @@ def copias(raiz):
         caminho = fonte.relative_to(raiz).as_posix()
         conformidade = (fontes / interface / "conformidade.test.ts"
                         ).relative_to(raiz).as_posix()
+        try:
+            codigo = sem_imports(fonte.read_text())
+        except ImportSemFim as e:
+            raise ImportSemFim(f"{caminho}: {e}") from None
         resultado[alvo] = (CABECALHO.format(caminho=caminho,
                                             conformidade=conformidade)
                            + "// #region listagem\n"
                            + f"// {caminho}\n"
-                           + sem_imports(fonte.read_text())
+                           + codigo
                            + "// #endregion listagem\n")
     return resultado
 
@@ -98,7 +115,11 @@ def main(argv=None):
     args = p.parse_args(argv)
     raiz = args.raiz.resolve()
     destino = raiz / "texto" / "codigo" / "nucleo"
-    novas = copias(raiz)
+    try:
+        novas = copias(raiz)
+    except ImportSemFim as e:
+        print(e, file=sys.stderr)
+        return 2
     velhas = {f for f in destino.iterdir() if f.is_file()} \
         if destino.is_dir() else set()
     if args.conferir:
