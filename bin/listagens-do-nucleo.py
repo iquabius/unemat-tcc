@@ -52,8 +52,10 @@ caminhos, nos dois modos, antes de ler as fontes.
 """
 import argparse
 import json
+import os
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
@@ -159,6 +161,25 @@ def fora_da_arvore(raiz):
     return None
 
 
+def trocar(f, dados):
+    """Põe dados em f por um arquivo novo na mesma pasta, que o
+    os.replace troca pelo velho de uma vez: o hard link para o velho não
+    muda, e a escrita interrompida não deixa f pela metade. O arquivo
+    novo tem as permissões que o umask daria a um arquivo criado."""
+    mascara = os.umask(0)
+    os.umask(mascara)
+    with tempfile.NamedTemporaryFile(dir=f.parent, prefix=f".{f.name}.",
+                                     delete=False) as novo:
+        try:
+            novo.write(dados)
+            novo.flush()
+            os.fchmod(novo.fileno(), 0o666 & ~mascara)
+        except BaseException:
+            os.unlink(novo.name)
+            raise
+    os.replace(novo.name, f)
+
+
 def e_copia(f):
     with f.open(encoding="utf-8", errors="replace") as arquivo:
         return arquivo.readline() == MARCA
@@ -247,8 +268,8 @@ def main(argv=None):
             print("rode bin/listagens-do-nucleo.py", file=sys.stderr)
         return 1 if erradas else 0
     # Antes de apagar ou escrever qualquer arquivo: o link simbólico, que
-    # a escrita seguiria, a pasta e o arquivo que não é cópia no nome de
-    # uma cópia param o script.
+    # a escrita trocaria por um arquivo, a pasta e o arquivo que não é
+    # cópia no nome de uma cópia param o script.
     alheios = sorted(
         f for f in novas
         if f.is_symlink() or (f.exists() and not f.is_file())
@@ -263,7 +284,7 @@ def main(argv=None):
     destino.mkdir(parents=True, exist_ok=True)
     for f, c in novas.items():
         if difere(f, c):
-            f.write_bytes(c.encode("utf-8"))
+            trocar(f, c.encode("utf-8"))
     return 0
 
 
