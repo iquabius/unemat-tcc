@@ -20,6 +20,7 @@ from pathlib import Path
 import git_isolado  # noqa: F401, tira do ambiente o repositório herdado
 
 SCRIPT = Path(__file__).resolve().parent / "listagens-do-nucleo.py"
+RAIZ = SCRIPT.parent.parent
 
 MAIN = """\
 import { useState } from "react";
@@ -156,6 +157,20 @@ class Copiar(Base):
         self.assertFalse(
             (self.raiz / "texto/codigo/nucleo/placar-lit.ts").exists())
 
+    def test_nao_apaga_o_arquivo_que_nao_e_copia(self):
+        self.escrever("texto/codigo/nucleo/nota.ts", "// à mão\n")
+        r = self.rodar()
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertEqual(self.copia("nota.ts"), "// à mão\n")
+
+    def test_sem_interfaces_graficas_falha_sem_apagar(self):
+        self.rodar()
+        (self.raiz / "interfaces-graficas").rename(self.raiz / "outra")
+        r = self.rodar()
+        self.assertNotEqual(r.returncode, 0)
+        self.assertIn("interfaces-graficas", r.stderr)
+        self.assertIn("class A {}", self.copia("placar-lit.ts"))
+
 
 class Conferir(Base):
     def test_sem_diferenca_sai_com_zero(self):
@@ -176,11 +191,30 @@ class Conferir(Base):
         self.rodar()
         self.escrever("interfaces-graficas/placar/nucleo/solid/src/main.tsx",
                       "x\n")
-        self.escrever("texto/codigo/nucleo/placar-velha.ts", "x\n")
+        (self.raiz / "interfaces-graficas/placar/nucleo/lit/src/main.ts"
+         ).unlink()
         r = self.rodar("--conferir")
         self.assertEqual(r.returncode, 1)
         self.assertIn("texto/codigo/nucleo/placar-solid.tsx", r.stderr)
-        self.assertIn("texto/codigo/nucleo/placar-velha.ts", r.stderr)
+        self.assertIn("texto/codigo/nucleo/placar-lit.ts", r.stderr)
+
+    def test_arquivo_que_nao_e_copia_nao_conta(self):
+        self.rodar()
+        self.escrever("texto/codigo/nucleo/nota.ts", "// à mão\n")
+        r = self.rodar("--conferir")
+        self.assertEqual(r.returncode, 0, r.stderr)
+
+
+class ArvoreDoRepositorio(unittest.TestCase):
+    """As cópias que o texto inclui conferem com o código das
+    implementações. Antes de o texto as incluir, não há o que conferir."""
+
+    def test_copias_do_repositorio_conferem_com_a_fonte(self):
+        if not (RAIZ / "texto" / "codigo" / "nucleo").is_dir():
+            self.skipTest("texto/codigo/nucleo/ ainda não existe")
+        r = subprocess.run([sys.executable, str(SCRIPT), "--conferir"],
+                           capture_output=True, text=True)
+        self.assertEqual(r.returncode, 0, r.stderr)
 
 
 if __name__ == "__main__":
