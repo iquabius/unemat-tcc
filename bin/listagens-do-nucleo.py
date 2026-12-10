@@ -30,7 +30,8 @@ e como se confere. O código da fonte já passa pelo Prettier de
 interfaces-graficas/, e a cópia só muda dele as linhas inteiras
 dos import, as linhas em branco do começo e as logo depois deles e a
 quebra de linha que falte no fim, para a marca de fim ficar numa linha
-só dela.
+só dela, com um "\\n"; fora dela, o fim
+de linha da fonte, "\\n" ou "\\r\\n", fica como está.
 
 A cópia não se edita: muda-se a fonte, e o script a refaz e apaga a que
 perdeu a fonte. Só conta como cópia o arquivo que abre pelo cabeçalho
@@ -105,6 +106,14 @@ def sem_imports(codigo, intervalos):
     return "\n".join(saida)
 
 
+def ler(fonte):
+    """O texto da fonte como está em disco, sem trocar o "\\r" solto por
+    "\\n", que deslocaria o corte das linhas que o
+    bin/imports-do-modulo.mjs contou, nem o "\\r\\n", que mudaria o fim
+    de linha da cópia."""
+    return fonte.read_bytes().decode("utf-8")
+
+
 def difere(f, conteudo):
     """Se o arquivo f falta ou difere de conteudo, comparado em bytes,
     para o arquivo que não é UTF-8 contar como diferente."""
@@ -133,14 +142,14 @@ def copias(raiz):
             interface = f.relative_to(fontes).parts[0]
             pares.append((f, interface, destino / f"{interface}-dominio.ts"))
     pares.sort()
+    textos = {f: ler(f) for f, _, _ in pares}
     imports = linhas_dos_imports(raiz, [f for f, _, _ in pares])
     resultado = {}
     for fonte, interface, alvo in pares:
         caminho = fonte.relative_to(raiz).as_posix()
         conformidade = (fontes / interface / "conformidade.test.ts"
                         ).relative_to(raiz).as_posix()
-        codigo = sem_imports(fonte.read_text(encoding="utf-8"),
-                             imports[fonte])
+        codigo = sem_imports(textos[fonte], imports[fonte])
         # A marca de fim fica numa linha só dela, que o :trecho exclui.
         if codigo and not codigo.endswith("\n"):
             codigo += "\n"
