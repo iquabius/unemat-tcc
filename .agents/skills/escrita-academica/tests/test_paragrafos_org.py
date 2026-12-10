@@ -461,7 +461,7 @@ class Contagem(unittest.TestCase):
                         "\\singlespacing", "\\onehalfspacing",
                         "\\doublespacing",
                         "\\linespread{1.5}\\selectfont", "\\pagebreak[4]",
-                        "\\nopagebreak[3]"):
+                        "\\nopagebreak[3]", "\\needspace{6\\baselineskip}"):
             self.assertEqual(numerados(f"""
                 Primeiro.
 
