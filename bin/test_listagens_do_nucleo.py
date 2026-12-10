@@ -335,6 +335,21 @@ class Copiar(Base):
             (self.raiz / "texto/codigo/nucleo/placar-solid.ts").exists())
         self.assertIn("class A {}", self.copia("placar-lit.ts"))
 
+    def test_link_orfao_com_o_cabecalho_nao_conta_como_copia(self):
+        # O link para um arquivo que abre pelo cabeçalho não é cópia: o
+        # script não o apaga nem o dá como sobra.
+        self.rodar()
+        fora = self.raiz / "fora.ts"
+        fora.write_bytes(
+            (self.raiz / "texto/codigo/nucleo/placar-lit.ts").read_bytes())
+        link = self.raiz / "texto/codigo/nucleo/placar-velho.ts"
+        link.symlink_to(fora)
+        for args in ((), ("--conferir",)):
+            with self.subTest(args=args):
+                r = self.rodar(*args)
+                self.assertEqual(r.returncode, 0, r.stderr)
+                self.assertTrue(link.is_symlink())
+
     def test_r_n_da_fonte_fica_na_copia(self):
         f = self.raiz / "interfaces-graficas/placar/nucleo/lit/src/main.ts"
         f.write_bytes(b'import "x";\r\n\r\nclass A {}\r\n')
