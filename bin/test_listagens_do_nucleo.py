@@ -21,6 +21,8 @@ import git_isolado  # noqa: F401, tira do ambiente o repositório herdado
 
 SCRIPT = Path(__file__).resolve().parent / "listagens-do-nucleo.py"
 RAIZ = SCRIPT.parent.parent
+# O script tira os import pelo parser do TypeScript de interfaces-graficas/.
+TYPESCRIPT = RAIZ / "interfaces-graficas" / "node_modules" / "typescript"
 
 MAIN = """\
 import { useState } from "react";
@@ -46,6 +48,9 @@ export const JOGOS = [];
 
 class Base(unittest.TestCase):
     def setUp(self):
+        if not TYPESCRIPT.is_dir():
+            self.skipTest("falta interfaces-graficas/node_modules: "
+                          "rode npm ci em interfaces-graficas/")
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
         self.raiz = Path(tmp.name)
@@ -141,22 +146,63 @@ class Copiar(Base):
         self.assertNotIn("import", self.trecho("placar-lit.ts"))
         self.assertIn("// Estilos.\n", self.trecho("placar-lit.ts"))
 
-    def test_import_sem_fim_falha_com_o_nome_do_arquivo(self):
+    def test_fonte_com_erro_de_sintaxe_falha_com_o_nome_do_arquivo(self):
         self.escrever("interfaces-graficas/placar/nucleo/lit/src/main.ts",
-                      'import { a } from "b"\n\nclass A {}\n')
+                      'import { a from "b";\n\nclass A {}\n')
         r = self.rodar()
-        self.assertNotEqual(r.returncode, 0)
+        self.assertEqual(r.returncode, 2, self.copia("placar-lit.ts"))
         self.assertIn("placar/nucleo/lit/src/main.ts", r.stderr)
         self.assertNotIn("Traceback", r.stderr)
 
-    def test_import_sem_ponto_e_virgula_antes_de_codigo_falha(self):
-        # Sem o fim da declaração, o código seguinte não é import e não
-        # pode sumir da cópia em silêncio.
+    def test_import_sem_ponto_e_virgula_sai_sem_levar_o_codigo(self):
+        # O código seguinte não é import e não pode sumir da cópia.
         self.escrever("interfaces-graficas/placar/nucleo/lit/src/main.ts",
                       'import "./x.css"\nconst a = 1;\n\nclass A {}\n')
         r = self.rodar()
-        self.assertNotEqual(r.returncode, 0, self.copia("placar-lit.ts"))
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertEqual(
+            self.trecho("placar-lit.ts"),
+            "// interfaces-graficas/placar/nucleo/lit/src/main.ts\n"
+            "const a = 1;\n\nclass A {}\n")
+
+    def test_import_dentro_de_template_literal_fica(self):
+        self.escrever("interfaces-graficas/placar/nucleo/lit/src/main.ts",
+                      "const s = `\n"
+                      'import { a } from "b";\n'
+                      "`;\n")
+        r = self.rodar()
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertEqual(
+            self.trecho("placar-lit.ts"),
+            "// interfaces-graficas/placar/nucleo/lit/src/main.ts\n"
+            "const s = `\n"
+            'import { a } from "b";\n'
+            "`;\n")
+
+    def test_comentario_com_from_nao_fecha_o_import(self):
+        self.escrever("interfaces-graficas/placar/nucleo/lit/src/main.ts",
+                      "import {\n"
+                      '  a, // from "y";\n'
+                      "  c,\n"
+                      '} from "d";\n'
+                      "\n"
+                      "class A {}\n")
+        r = self.rodar()
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertEqual(
+            self.trecho("placar-lit.ts"),
+            "// interfaces-graficas/placar/nucleo/lit/src/main.ts\n"
+            "class A {}\n")
+
+    def test_codigo_na_linha_do_import_falha_com_o_nome_do_arquivo(self):
+        # A cópia corta linhas inteiras; o código na linha do import
+        # sairia com ele.
+        self.escrever("interfaces-graficas/placar/nucleo/lit/src/main.ts",
+                      'import "a"; const b = 1;\n\nclass A {}\n')
+        r = self.rodar()
+        self.assertEqual(r.returncode, 2, self.copia("placar-lit.ts"))
         self.assertIn("placar/nucleo/lit/src/main.ts", r.stderr)
+        self.assertNotIn("Traceback", r.stderr)
 
     def test_comentario_com_ponto_e_virgula_nao_fecha_o_import(self):
         self.escrever("interfaces-graficas/placar/nucleo/lit/src/main.ts",
@@ -268,6 +314,9 @@ class ArvoreDoRepositorio(unittest.TestCase):
     def test_copias_do_repositorio_conferem_com_a_fonte(self):
         if not (RAIZ / "texto" / "codigo" / "nucleo").is_dir():
             self.skipTest("texto/codigo/nucleo/ ainda não existe")
+        if not TYPESCRIPT.is_dir():
+            self.skipTest("falta interfaces-graficas/node_modules: "
+                          "rode npm ci em interfaces-graficas/")
         r = subprocess.run([sys.executable, str(SCRIPT), "--conferir"],
                            capture_output=True, text=True)
         self.assertEqual(r.returncode, 0, r.stderr)
