@@ -37,7 +37,9 @@ A cópia não se edita: muda-se a fonte, e o script a refaz e apaga a que
 perdeu a fonte. Só conta como cópia o arquivo que abre pelo cabeçalho
 do script, que não é link simbólico; o resto da pasta fica como está.
 Na escrita, o arquivo que não é cópia, o link simbólico ou a pasta com
-o nome de uma fazem o script sair com 2 sem apagar nem escrever nada. O
+o nome de uma fazem o script sair com 2 sem apagar nem escrever nada.
+Com texto/, texto/codigo/ ou texto/codigo/nucleo/ como link simbólico
+ou arquivo, o script sai com 2 nos dois modos, antes de ler a pasta. O
 --conferir lista no stderr cada cópia desatualizada, que falta ou que
 sobra.
 """
@@ -120,6 +122,20 @@ def difere(f, conteudo):
     return not f.is_file() or f.read_bytes() != conteudo.encode("utf-8")
 
 
+def fora_da_arvore(raiz):
+    """O primeiro de texto/, texto/codigo/ e texto/codigo/nucleo/ que é
+    link simbólico ou existe sem ser pasta, ou None. Pelo link, a
+    leitura, o apagamento e a escrita sairiam da pasta das cópias; com o
+    arquivo, o --conferir pularia a enumeração e a escrita estouraria no
+    mkdir."""
+    p = raiz
+    for parte in ("texto", "codigo", "nucleo"):
+        p = p / parte
+        if p.is_symlink() or (p.exists() and not p.is_dir()):
+            return p
+    return None
+
+
 def e_copia(f):
     with f.open(encoding="utf-8", errors="replace") as arquivo:
         return arquivo.readline() == MARCA
@@ -173,6 +189,11 @@ def main(argv=None):
               file=sys.stderr)
         return 2
     destino = raiz / "texto" / "codigo" / "nucleo"
+    fora = fora_da_arvore(raiz)
+    if fora:
+        print(f"não é pasta, e o script não lê nem escreve através dela: "
+              f"{fora.relative_to(raiz).as_posix()}", file=sys.stderr)
+        return 2
     try:
         novas = copias(raiz)
     except ErroNaFonte as e:
