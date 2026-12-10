@@ -95,6 +95,12 @@ def sem_imports(codigo):
     return "".join(saida)
 
 
+def difere(f, conteudo):
+    """Se o arquivo f falta ou difere de conteudo, comparado em bytes,
+    para o arquivo que não é UTF-8 contar como diferente."""
+    return not f.is_file() or f.read_bytes() != conteudo.encode("utf-8")
+
+
 def e_copia(f):
     with f.open(encoding="utf-8", errors="replace") as arquivo:
         return arquivo.readline() == MARCA
@@ -119,7 +125,7 @@ def copias(raiz):
         conformidade = (fontes / interface / "conformidade.test.ts"
                         ).relative_to(raiz).as_posix()
         try:
-            codigo = sem_imports(fonte.read_text())
+            codigo = sem_imports(fonte.read_text(encoding="utf-8"))
         except ImportSemFim as e:
             raise ImportSemFim(f"{caminho}: {e}") from None
         # A marca de fim fica numa linha só dela, que o :trecho exclui.
@@ -154,8 +160,7 @@ def main(argv=None):
         if destino.is_dir() else set()
     if args.conferir:
         erradas = sorted(
-            [f for f, c in novas.items()
-             if not f.is_file() or f.read_text() != c]
+            [f for f, c in novas.items() if difere(f, c)]
             + [f for f in velhas if f not in novas])
         for f in erradas:
             print(f"desatualizada, faltando ou sem fonte: "
@@ -173,8 +178,8 @@ def main(argv=None):
         f.unlink()
     destino.mkdir(parents=True, exist_ok=True)
     for f, c in novas.items():
-        if not f.is_file() or f.read_text() != c:
-            f.write_text(c)
+        if difere(f, c):
+            f.write_bytes(c.encode("utf-8"))
     return 0
 
 
