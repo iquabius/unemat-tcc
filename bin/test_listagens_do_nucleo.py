@@ -5,8 +5,8 @@
 cada implementação do núcleo e o domínio do Placar ao Vivo, da Reserva
 de Passagem e da Planilha para
 texto/codigo/nucleo/<interface>-<tecnologia>.ts(x) e
-<interface>-dominio.ts, sem os import, com o caminho na primeira linha
-do trecho.
+<interface>-dominio.ts, sem os import, com o caminho no repositório na
+primeira linha do trecho.
 
     python3 -m unittest discover -s bin -p 'test_listagens_do_nucleo.py'
 """
@@ -84,12 +84,12 @@ class Base(unittest.TestCase):
 
 
 class Copiar(Base):
-    def test_copia_o_modulo_sem_os_import_com_o_caminho_em_cima(self):
+    def test_copia_o_modulo_sem_os_import_com_o_caminho_inteiro_em_cima(self):
         r = self.rodar()
         self.assertEqual(r.returncode, 0, r.stderr)
         self.assertEqual(
             self.trecho("placar-react.tsx"),
-            "// placar/nucleo/react/src/main.tsx\n"
+            "// interfaces-graficas/placar/nucleo/react/src/main.tsx\n"
             "function Painel() {\n"
             "  const [pausado, setPausado] = useState(false);\n"
             "  return <p>{pausado}</p>;\n"
@@ -105,13 +105,15 @@ class Copiar(Base):
 
     def test_modulo_sem_import_fica_inteiro(self):
         self.rodar()
-        self.assertEqual(self.trecho("placar-lit.ts"),
-                         "// placar/nucleo/lit/src/main.ts\nclass A {}\n")
+        self.assertEqual(
+            self.trecho("placar-lit.ts"),
+            "// interfaces-graficas/placar/nucleo/lit/src/main.ts\n"
+            "class A {}\n")
 
     def test_copia_o_dominio_da_interface(self):
         self.rodar()
         self.assertEqual(self.trecho("placar-dominio.ts"),
-                         "// placar/dominio.ts\n" + DOMINIO)
+                         "// interfaces-graficas/placar/dominio.ts\n" + DOMINIO)
 
     def test_nome_da_copia_e_o_do_rotulo_sem_o_entorno_e_os_testes(self):
         self.rodar()
