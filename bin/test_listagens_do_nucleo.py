@@ -326,6 +326,17 @@ class Copiar(Base):
             b"// interfaces-graficas/placar/nucleo/lit/src/main.ts\n"
             b"// a\rb\nclass A {}\n// #endregion listagem\n")
 
+    def test_r_n_da_fonte_fica_na_copia(self):
+        f = self.raiz / "interfaces-graficas/placar/nucleo/lit/src/main.ts"
+        f.write_bytes(b'import "x";\r\n\r\nclass A {}\r\n')
+        r = self.rodar()
+        self.assertEqual(r.returncode, 0, r.stderr)
+        copia = (self.raiz / "texto/codigo/nucleo/placar-lit.ts").read_bytes()
+        self.assertEqual(
+            copia.split(b"// #region listagem\n", 1)[1],
+            b"// interfaces-graficas/placar/nucleo/lit/src/main.ts\n"
+            b"class A {}\r\n// #endregion listagem\n")
+
     def test_pasta_das_copias_que_nao_e_pasta_para_antes_de_ler(self):
         # O link simbólico levaria a leitura, o apagamento e a escrita
         # para fora da pasta das cópias; o arquivo faria o --conferir
