@@ -772,6 +772,16 @@ class DaFonte(unittest.TestCase):
     def test_linhas_vazias_seguidas_voltam(self):
         self.assertEqual(self.numeros(LACO, self.velho(LACO_VELHO)), [1, 2, 3, 4])
 
+    def test_linhas_vazias_seguidas_voltam_na_listagem_corrida(self):
+        # A listagemcorrida do texto/latex/src_code.sty, fora do float,
+        # com o \captionof que o ox-latex escreve.
+        def corrida(tex):
+            return (tex.replace("\\begin{listing}[htbp]", "\\begin{listagemcorrida}")
+                    .replace("\\end{listing}", "\\end{listagemcorrida}")
+                    .replace("\\caption{", "\\captionof{listing}{"))
+        self.assertEqual(self.numeros(corrida(LACO), self.velho(corrida(LACO_VELHO))),
+                         [1, 2, 3, 4])
+
     def test_sem_o_velho_ficam_as_do_comentario(self):
         self.assertEqual(self.numeros(LACO), [1, 2, 3])
 
