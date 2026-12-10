@@ -3,8 +3,8 @@
 # SPDX-License-Identifier: MIT
 """Copia para texto/codigo/nucleo/ o código que o texto lista inteiro: o
 módulo principal de cada implementação do núcleo, no corpo, junto da
-análise da interface, e o domínio de cada interface, no Apêndice C (ADR
-0017).
+análise da interface, e o domínio do Placar ao Vivo, da Reserva de
+Passagem e da Planilha (o Contador não tem), no Apêndice C (ADR 0017).
 
     bin/listagens-do-nucleo.py              # escreve as cópias
     bin/listagens-do-nucleo.py --conferir   # só confere; sai com 1 se
@@ -13,8 +13,8 @@ análise da interface, e o domínio de cada interface, no Apêndice C (ADR
 De interfaces-graficas/<interface>/nucleo/<tecnologia>/src/main.ts(x),
 sem os testes, vai a texto/codigo/nucleo/<interface>/<tecnologia>.ts(x);
 de interfaces-graficas/<interface>/dominio.ts, a
-texto/codigo/nucleo/<interface>/dominio.ts. O entorno, a reserva e o
-autorais ficam de fora, como na conta de páginas
+texto/codigo/nucleo/<interface>/dominio.ts. Só se copiam esses dois; o
+autorais/ fica de fora, como na conta de páginas
 (docs/processo/estimativa-de-paginas.md, "Como se conta").
 
 Cada cópia é o arquivo sem os import do começo, que o texto não lista,
@@ -34,23 +34,82 @@ from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
 
+CABECALHO = """\
+// Cópia, sem os import, para a listagem do texto, de
+// interfaces-graficas/{caminho}.
+// Não edite: mude a fonte e rode bin/listagens-do-nucleo.py.
+
+"""
+
+
+def sem_imports(codigo):
+    """O código sem as declarações import do começo, de uma ou mais linhas,
+    nem as linhas em branco entre elas e depois delas. A declaração
+    termina na linha que acaba em ponto e vírgula."""
+    linhas = codigo.splitlines(keepends=True)
+    i = 0
+    while i < len(linhas):
+        if linhas[i].strip() == "":
+            i += 1
+        elif linhas[i].startswith("import ") or linhas[i] == "import\n":
+            while not linhas[i].rstrip().endswith(";"):
+                i += 1
+            i += 1
+        else:
+            break
+    return "".join(linhas[i:])
+
+
+def copias(raiz):
+    """{caminho da cópia: conteúdo} de cada fonte de raiz."""
+    fontes = raiz / "interfaces-graficas"
+    destino = raiz / "texto" / "codigo" / "nucleo"
+    pares = [(f, destino / f.parts[-5] / (f.parts[-3] + f.suffix))
+             for f in fontes.glob("*/nucleo/*/src/main.ts*")
+             if f.suffix in (".ts", ".tsx")]
+    pares += [(f, destino / f.parts[-2] / "dominio.ts")
+              for f in fontes.glob("*/dominio.ts")]
+    resultado = {}
+    for fonte, alvo in sorted(pares):
+        caminho = fonte.relative_to(fontes).as_posix()
+        resultado[alvo] = (CABECALHO.format(caminho=caminho)
+                           + "// #region listagem\n"
+                           + f"// {caminho}\n"
+                           + sem_imports(fonte.read_text())
+                           + "// #endregion listagem\n")
+    return resultado
+
 
 def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     p.add_argument("--raiz", type=Path, default=RAIZ)
     p.add_argument("--conferir", action="store_true")
     args = p.parse_args(argv)
-    fontes = args.raiz / "interfaces-graficas"
-    destino = args.raiz / "texto" / "codigo" / "nucleo"
-    pares = [(f, destino / f.parts[-5] / (f.parts[-3] + f.suffix))
-             for f in fontes.glob("*/nucleo/*/src/main.ts*")
-             if ".test." not in f.name]
-    pares += [(f, destino / f.parts[-2] / "dominio.ts")
-              for f in fontes.glob("*/dominio.ts")]
-    for f, alvo in sorted(pares):
-        alvo.parent.mkdir(parents=True, exist_ok=True)
-        alvo.write_text("// #region listagem\n" + f.read_text()
-                        + "// #endregion listagem\n")
+    raiz = args.raiz.resolve()
+    destino = raiz / "texto" / "codigo" / "nucleo"
+    novas = copias(raiz)
+    velhas = {f for f in destino.rglob("*") if f.is_file()} \
+        if destino.is_dir() else set()
+    if args.conferir:
+        erradas = sorted(
+            [f for f, c in novas.items()
+             if not f.is_file() or f.read_text() != c]
+            + [f for f in velhas if f not in novas])
+        for f in erradas:
+            print(f"desatualizada, faltando ou sem fonte: "
+                  f"{f.relative_to(raiz).as_posix()}", file=sys.stderr)
+        if erradas:
+            print("rode bin/listagens-do-nucleo.py", file=sys.stderr)
+        return 1 if erradas else 0
+    for f in velhas - set(novas):
+        f.unlink()
+    for f, c in novas.items():
+        f.parent.mkdir(parents=True, exist_ok=True)
+        if not f.is_file() or f.read_text() != c:
+            f.write_text(c)
+    for d in sorted(destino.glob("*"), reverse=True):
+        if d.is_dir() and not any(d.iterdir()):
+            d.rmdir()
     return 0
 
 
