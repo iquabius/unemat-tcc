@@ -11,6 +11,7 @@ primeira linha do trecho.
     python3 -m unittest discover -s bin -p 'test_listagens_do_nucleo.py'
 """
 import re
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -323,6 +324,32 @@ class Copiar(Base):
             copia.split(b"// #region listagem\n", 1)[1],
             b"// interfaces-graficas/placar/nucleo/lit/src/main.ts\n"
             b"// a\rb\nclass A {}\n// #endregion listagem\n")
+
+    def test_pasta_das_copias_que_nao_e_pasta_para_antes_de_ler(self):
+        # O link simbólico levaria a leitura, o apagamento e a escrita
+        # para fora da pasta das cópias; o arquivo faria o --conferir
+        # pular a enumeração e a escrita estourar no mkdir.
+        fora = self.raiz / "fora"
+        fora.mkdir()
+        criar = {"link": lambda p: p.symlink_to(fora),
+                 "arquivo": lambda p: p.write_text("x\n")}
+        for caminho in ("texto/codigo/nucleo", "texto/codigo"):
+            for tipo, args in ((t, a) for t in criar
+                               for a in ((), ("--conferir",))):
+                with self.subTest(caminho=caminho, tipo=tipo, args=args):
+                    codigo = self.raiz / "texto" / "codigo"
+                    if codigo.is_symlink() or codigo.is_file():
+                        codigo.unlink()
+                    elif codigo.is_dir():
+                        shutil.rmtree(codigo)
+                    alvo = self.raiz / caminho
+                    alvo.parent.mkdir(parents=True, exist_ok=True)
+                    criar[tipo](alvo)
+                    r = self.rodar(*args)
+                    self.assertEqual(r.returncode, 2, r.stderr)
+                    self.assertIn(caminho, r.stderr)
+                    self.assertNotIn("Traceback", r.stderr)
+                    self.assertEqual(list(fora.iterdir()), [])
 
 
 class Conferir(Base):
