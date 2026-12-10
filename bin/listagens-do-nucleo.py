@@ -27,8 +27,10 @@ interfaces-graficas/, e a cópia não o muda.
 
 A cópia não se edita: muda-se a fonte, e o script a refaz e apaga a que
 perdeu a fonte. Só conta como cópia o arquivo que abre pelo cabeçalho
-do script; o resto da pasta não se apaga. O --conferir lista no
-stderr cada cópia desatualizada, que falta ou que sobra.
+do script; o resto da pasta fica como está, e o arquivo que não é cópia
+com o nome de uma faz o script sair com 2 sem escrever nada. O
+--conferir lista no stderr cada cópia desatualizada, que falta ou que
+sobra.
 """
 import argparse
 import re
@@ -92,7 +94,7 @@ def sem_imports(codigo):
 
 
 def e_copia(f):
-    with f.open() as arquivo:
+    with f.open(encoding="utf-8", errors="replace") as arquivo:
         return arquivo.readline() == MARCA
 
 
@@ -156,6 +158,12 @@ def main(argv=None):
         if erradas:
             print("rode bin/listagens-do-nucleo.py", file=sys.stderr)
         return 1 if erradas else 0
+    alheios = sorted(f for f in novas if f.is_file() and not e_copia(f))
+    for f in alheios:
+        print(f"não é cópia, e o script não escreve por cima: "
+              f"{f.relative_to(raiz).as_posix()}", file=sys.stderr)
+    if alheios:
+        return 2
     for f in velhas - set(novas):
         f.unlink()
     destino.mkdir(parents=True, exist_ok=True)
