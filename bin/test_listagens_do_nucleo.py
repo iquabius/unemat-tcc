@@ -351,6 +351,16 @@ class Copiar(Base):
                     self.assertNotIn("Traceback", r.stderr)
                     self.assertEqual(list(fora.iterdir()), [])
 
+    def test_fonte_que_nao_e_utf8_sai_com_2_e_o_nome(self):
+        f = self.raiz / "interfaces-graficas/placar/nucleo/lit/src/main.ts"
+        f.write_bytes(b'const s = "\xff";\n')
+        for args in ((), ("--conferir",)):
+            with self.subTest(args=args):
+                r = self.rodar(*args)
+                self.assertEqual(r.returncode, 2, r.stderr)
+                self.assertIn("placar/nucleo/lit/src/main.ts", r.stderr)
+                self.assertNotIn("Traceback", r.stderr)
+
 
 class Conferir(Base):
     def test_sem_diferenca_sai_com_zero(self):
