@@ -832,6 +832,19 @@ class TituloEmMaiusculas(Latexdiff):
         self.assertEqual(texto.count("APÊNDICE B – O CÓDIGO DO DOMÍNIO"), 2, texto)
 
 
+class AcrescimoComParagrafo(Latexdiff):
+    """O \\DIFadd aceita o \\par no argumento, como o \\renewcommand do
+    latexdiff, que é \\long: o bin/par-no-latexdiff.py marca inteiro o
+    título novo de uma coluna do par lado a lado, que pode ter um."""
+    CASO = (documento("Antes.\n"), documento("Antes.\n\nDepois.\n"))
+
+    def test_compila_com_o_par_dentro_da_marca(self):
+        tex = self.tex.replace("\\end{document}",
+                               "\\DIFadd{Primeiro.\\par Segundo.}\n\\end{document}")
+        (self.dir / "latexdiff.tex").write_text(tex, encoding="utf-8")
+        self.compila(motor="lualatex")
+
+
 def unicode_do_marcador(saida):
     """Os caracteres que o .out escreve em dois octais do UTF-16, o
     primeiro até 077, em hexadecimal."""
