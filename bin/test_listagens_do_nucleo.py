@@ -129,6 +129,25 @@ class Copiar(Base):
             sorted(str(f.relative_to(nucleo)) for f in nucleo.rglob("*")),
             ["placar-dominio.ts", "placar-lit.ts", "placar-react.tsx"])
 
+    def test_tira_o_import_que_vem_depois_de_um_comentario(self):
+        self.escrever("interfaces-graficas/placar/nucleo/lit/src/main.ts",
+                      "// Estilos.\n"
+                      'import "../../../estilo.css";\n'
+                      "\n"
+                      "class A {}\n")
+        r = self.rodar()
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertNotIn("import", self.trecho("placar-lit.ts"))
+        self.assertIn("// Estilos.\n", self.trecho("placar-lit.ts"))
+
+    def test_import_sem_fim_falha_com_o_nome_do_arquivo(self):
+        self.escrever("interfaces-graficas/placar/nucleo/lit/src/main.ts",
+                      'import { a } from "b"\n\nclass A {}\n')
+        r = self.rodar()
+        self.assertNotEqual(r.returncode, 0)
+        self.assertIn("placar/nucleo/lit/src/main.ts", r.stderr)
+        self.assertNotIn("Traceback", r.stderr)
+
     def test_apaga_a_copia_cuja_fonte_saiu(self):
         self.rodar()
         (self.raiz / "interfaces-graficas/placar/nucleo/lit/src/main.ts"
