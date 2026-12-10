@@ -360,15 +360,23 @@
    o caminho no repositório num comentário na primeira linha do trecho.
    Os =import= se acham pelo parser do TypeScript, no
    =bin/imports-do-modulo.mjs=, com o =typescript= de
-   =interfaces-graficas/node_modules=: a worktree nova pede antes o
-   =npm ci= ali, e sem ele o script sai com 2 e os testes que o rodam
-   saem pulados.
+   =interfaces-graficas/node_modules=, que a worktree nova instala pelo
+   =npm ci= ali, e o =node= do =.tool-versions=. Sem a pasta do
+   =typescript= ou sem o =node= no =PATH=, o script sai com 2, e sem a
+   pasta os testes que o rodam saem pulados.
    A cópia não se edita: muda-se a fonte e roda-se o script, que também
    apaga a cópia que perdeu a fonte; só conta como cópia o arquivo que
-   abre pelo cabeçalho do script. Com =--conferir=, ele só confere e sai
-   com 1 quando uma cópia difere da fonte, falta ou sobra; o
-   =test_listagens_do_nucleo.py= o roda sobre a árvore quando
-   =texto/codigo/nucleo/= existe. Testes:
+   abre pelo cabeçalho do script e não é link simbólico. Com
+   =--conferir=, ele só confere e sai com 1 quando uma cópia difere da
+   fonte, falta ou sobra; o =test_listagens_do_nucleo.py= o roda sobre
+   a árvore quando =texto/codigo/nucleo/= e a pasta do =typescript=
+   existem. Os dois modos saem com 2, sem escrever nada, na fonte que o
+   script recusa (que não é UTF-8, com erro de sintaxe ou com outro
+   texto na linha de um =import=), em duas fontes com o mesmo rótulo e
+   quando =texto/=, =texto/codigo/= ou =texto/codigo/nucleo/= é link
+   simbólico ou arquivo; a escrita sai com 2, sem apagar nem escrever
+   nada, quando o nome de uma cópia é um arquivo que não é cópia, um
+   link simbólico ou uma pasta. Testes:
    =python3 -m unittest discover -s bin -p 'test_listagens_do_nucleo.py'=.
 
 *** Duas listagens lado a lado
