@@ -10,6 +10,7 @@ primeira linha do trecho.
 
     python3 -m unittest discover -s bin -p 'test_listagens_do_nucleo.py'
 """
+import re
 import subprocess
 import sys
 import tempfile
@@ -82,6 +83,9 @@ class Base(unittest.TestCase):
         return texto.split("// #region listagem\n", 1)[1].split(
             "// #endregion listagem\n", 1)[0]
 
+    def cabecalho(self, nome):
+        return self.copia(nome).split("// #region listagem", 1)[0]
+
 
 class Copiar(Base):
     def test_copia_o_modulo_sem_os_import_com_o_caminho_inteiro_em_cima(self):
@@ -95,13 +99,16 @@ class Copiar(Base):
             "  return <p>{pausado}</p>;\n"
             "}\n")
 
-    def test_cabecalho_fora_do_trecho_diz_de_onde_veio(self):
+    def test_cabecalho_diz_de_onde_veio_e_como_se_confere_sem_data(self):
         self.rodar()
-        cabecalho = self.copia("placar-react.tsx").split(
-            "// #region listagem", 1)[0]
+        cabecalho = self.cabecalho("placar-react.tsx")
         self.assertIn("interfaces-graficas/placar/nucleo/react/src/main.tsx",
                       cabecalho)
-        self.assertIn("bin/listagens-do-nucleo.py", cabecalho)
+        self.assertIn("interfaces-graficas/placar/conformidade.test.ts",
+                      cabecalho)
+        self.assertIn("bin/listagens-do-nucleo.py --conferir", cabecalho)
+        self.assertIsNone(
+            re.search(r"\d{4}-\d{2}-\d{2}|\d{2}/\d{2}/\d{4}", cabecalho))
 
     def test_modulo_sem_import_fica_inteiro(self):
         self.rodar()
