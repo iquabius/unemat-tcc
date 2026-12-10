@@ -301,7 +301,9 @@ listagemcorrida."
         ;; O Org lê o "nil" do atributo como nil, o mesmo que o atributo
         ;; que falta: só o plist-member os distingue.
         (atributos (org-export-read-attribute :attr_latex bloco)))
-    (if (not (and (plist-member atributos :float)
+    ;; O bloco sem código sai como nil, que fica como o Org o deixou.
+    (if (not (and (stringp saida)
+                  (plist-member atributos :float)
                   (null (plist-get atributos :float))
                   (string-match "\\`\\\\begin{listing}\\(\\[[^]\n]*\\]\\)?\n"
                                 saida)))
