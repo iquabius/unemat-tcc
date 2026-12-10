@@ -440,6 +440,24 @@ class Copiar(Base):
                 (self.raiz / extra).unlink()
 
 
+class Escrita(Base):
+    def test_escrita_troca_o_arquivo_e_nao_escreve_dentro_dele(self):
+        # A cópia nova entra no lugar da velha por um arquivo novo, e não
+        # sobre os bytes dela: um hard link fora da pasta não muda, e uma
+        # escrita interrompida não deixa a cópia pela metade.
+        self.rodar()
+        lit = self.raiz / "texto/codigo/nucleo/placar-lit.ts"
+        fora = self.raiz / "fora.ts"
+        os.link(lit, fora)
+        antes = fora.read_bytes()
+        self.escrever("interfaces-graficas/placar/nucleo/lit/src/main.ts",
+                      "class B {}\n")
+        r = self.rodar()
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertIn("class B {}", self.copia("placar-lit.ts"))
+        self.assertEqual(fora.read_bytes(), antes)
+
+
 class UmaLeitura(Base):
     """O parser acha os import no mesmo texto que o Python corta, e não
     numa segunda leitura do disco, que o editor pode ter mudado entre as
