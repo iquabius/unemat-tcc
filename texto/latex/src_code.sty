@@ -154,15 +154,15 @@
 % Fica no fluxo do texto, com o espaço do float em volta. O \needspace
 % leva o título à página seguinte quando não cabem nela seis linhas
 % do corpo do texto (o título e o começo do código), e o \fonte não se
-% separa da última: o \nopagebreak antes dele tira o ponto de quebra da
-% cola que ele põe.
+% separa da última: o fim da lista do fancyvrb põe o \@endparpenalty
+% (-51 no report.cls), que seria o ponto de quebra entre os dois, e aqui
+% ele vale \@M, que não quebra (bin/test_listagem_corrida.py).
 \RequirePackage{needspace}
 \newenvironment{listagemcorrida}{%
   \par\addvspace{\intextsep}%
   \needspace{6\baselineskip}%
   \listagem@semlista
-  \let\listagemcorrida@fonte\fonte
-  \renewcommand{\fonte}[1]{\par\nopagebreak\listagemcorrida@fonte{##1}}%
+  \@endparpenalty\@M
 }{%
   \par\addvspace{\intextsep}}
 
