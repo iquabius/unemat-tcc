@@ -257,6 +257,16 @@ class Corrida(Base):
         self.assertIn("\\begin{listing}[htbp]", tex)
         self.assertNotIn("listagemcorrida", tex)
 
+    def test_bloco_vazio_com_float_nil_exporta_como_o_org(self):
+        # O ox-latex não exporta o bloco sem código e devolve nil, que a
+        # troca pela listagem corrida não pode tratar como texto.
+        rc, tex, err = self.exportar(
+            "* T\n\n  #+CAPTION: O vazio.\n  #+ATTR_LATEX: :float nil\n"
+            "  #+begin_src typescript\n  #+end_src\n\n  Fim.\n")
+        self.assertEqual(rc, 0, err)
+        self.assertIn("Fim.", tex)
+        self.assertNotIn("listagemcorrida", tex)
+
 
 def lado_a_lado(coluna_b='#+ATTR_LATEX: :coluna "Depois"\n  '):
     """O par lado a lado (escolha do autor de 2026-11-18): o clique na
