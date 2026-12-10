@@ -45,6 +45,10 @@ o nome de uma fazem o script sair com 2 sem apagar nem escrever nada; o
 texto/codigo/nucleo/ como link simbólico ou arquivo, o script sai com 2
 nos dois modos, antes de ler a pasta. O --conferir lista no stderr cada
 cópia desatualizada, que falta ou que sobra.
+
+Duas fontes com o mesmo rótulo, como uma tecnologia chamada dominio ou
+o main.ts e o main.tsx na mesma src/, fazem o script sair com 2 e os
+caminhos, nos dois modos, antes de ler as fontes.
 """
 import argparse
 import json
@@ -176,6 +180,17 @@ def copias(raiz):
             interface = f.relative_to(fontes).parts[0]
             pares.append((f, interface, destino / f"{interface}-dominio.ts"))
     pares.sort()
+    # O rótulo é o nome da cópia sem a extensão: duas fontes com o mesmo
+    # rótulo sobrescreveriam uma a cópia da outra, ou dariam ao texto dois
+    # arquivos para um rótulo.
+    por_rotulo = {}
+    for f, _, alvo in pares:
+        por_rotulo.setdefault(alvo.stem, []).append(
+            f.relative_to(raiz).as_posix())
+    repetidos = [f"rótulo code:{r} repetido: {', '.join(fs)}"
+                 for r, fs in sorted(por_rotulo.items()) if len(fs) > 1]
+    if repetidos:
+        raise ErroNaFonte("\n".join(repetidos))
     textos = {f: ler(f, raiz) for f, _, _ in pares}
     imports = linhas_dos_imports(raiz, [f for f, _, _ in pares])
     resultado = {}
