@@ -65,6 +65,7 @@
       "python313-Pygments": { "versao": "2.21.0-1.1", "porque": "o comando de conferência do setup.org (\"O estilo das listagens\"); o latexminted não o usa, porque roda o Pygments que traz em wheel, em /usr/share/texmf/scripts/minted/ (observado em 2026-11-02)" },
       "texlive-dejavu": { "versao": "2026.226.2.34svn77682-59.3", "porque": "DejaVuSansMono.sty — a fonte monoespaçada do documento, no texto/latex/src_code.sty (registrado em 2026-11-02)" },
       "texlive-needspace": { "versao": "2026.226.1.3esvn77682-61.2", "porque": "needspace, na listagemcorrida do texto/latex/src_code.sty (registrado em 2026-12-09)" },
+      "nodejs-e-typescript": { "versao": "nodejs 24.21.0, pelo .tool-versions do asdf; typescript 6.0.3, do interfaces-graficas/package.json, instalado pelo npm ci em interfaces-graficas/node_modules", "porque": "o bin/listagens-do-nucleo.py roda o bin/imports-do-modulo.mjs no node, com o parser do typescript, para tirar os import das cópias de texto/codigo/nucleo/; a compilação do texto não os chama (registrado em 2026-12-09)" },
       "pygments-styles": {
         "versao": "0.3.0",
         "origem": "PyPI, pelo texto/requirements.txt, num .venv em texto/ que o texto/latex/latexmkrc põe no PYTHONPATH (setup.org, \"O estilo das listagens\")",
@@ -133,7 +134,7 @@
 
   "nao_usado": {
     "$comment": "Registrado para evitar reinstalações por engano.",
-    "pip_npm": "nenhum pacote veio do npm; do pip, só o pygments-styles, no texto/.venv do texto/requirements.txt (listagens_de_codigo)",
+    "pip_npm": "nenhum pacote da compilação veio do npm (o typescript das cópias do núcleo vem de interfaces-graficas/node_modules, em listagens_de_codigo); do pip, só o pygments-styles, no texto/.venv do texto/requirements.txt (listagens_de_codigo)",
     "abntex2": "este projeto NÃO usa a classe abntex2 nem o abntex2cite (isso é o unemat-projeto-tcc); aqui é texto/latex/unemat-comp.cls + biblatex-abnt",
     "ripgrep": "não instalado nesta máquina; só afeta o atalho do deadgrep no Emacs, não a compilação"
   }

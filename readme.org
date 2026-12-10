@@ -358,6 +358,11 @@
    =code:placar-ao-vivo-react-reducer=; =placar-ao-vivo-dominio.ts=): sem
    os =import= do nível de cima, entre as marcas =#region listagem=, com
    o caminho no repositório num comentário na primeira linha do trecho.
+   Os =import= se acham pelo parser do TypeScript, no
+   =bin/imports-do-modulo.mjs=, com o =typescript= de
+   =interfaces-graficas/node_modules=: a worktree nova pede antes o
+   =npm ci= ali, e sem ele o script sai com 2 e os testes que o rodam
+   saem pulados.
    A cópia não se edita: muda-se a fonte e roda-se o script, que também
    apaga a cópia que perdeu a fonte; só conta como cópia o arquivo que
    abre pelo cabeçalho do script. Com =--conferir=, ele só confere e sai

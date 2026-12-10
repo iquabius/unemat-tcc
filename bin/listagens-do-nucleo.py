@@ -18,14 +18,19 @@ listagem sem o code: (readme.org, "Listagens de código"). Só se
 copiam esses dois; o autorais/ fica de fora, como na conta de páginas
 (docs/processo/estimativa-de-paginas.md, "Como se conta").
 
-Cada cópia é o arquivo sem as declarações import do nível de cima, que
-o texto não lista, entre as marcas #region listagem, que o :trecho do
+Cada cópia é o arquivo sem as declarações import do nível de cima (as
+ImportDeclaration do TypeScript), que o texto não lista e que o parser
+do TypeScript de interfaces-graficas/ acha (bin/imports-do-modulo.mjs;
+sem a pasta interfaces-graficas/node_modules/typescript, que o npm ci
+ali instala, o script sai com 2),
+entre as marcas #region listagem, que o :trecho do
 #+INCLUDE lê, com o caminho no repositório num comentário na primeira
 linha do trecho, e um cabeçalho fora dele que diz de onde a cópia veio
 e como se confere. O código da fonte já passa pelo Prettier de
-interfaces-graficas/, e a cópia só muda dele os import, as linhas
-em branco do começo e as logo depois deles e a quebra de linha que
-falte no fim, para a marca de fim ficar numa linha só dela.
+interfaces-graficas/, e a cópia só muda dele as linhas inteiras
+dos import, as linhas em branco do começo e as logo depois deles e a
+quebra de linha que falte no fim, para a marca de fim ficar numa linha
+só dela.
 
 A cópia não se edita: muda-se a fonte, e o script a refaz e apaga a que
 perdeu a fonte. Só conta como cópia o arquivo que abre pelo cabeçalho
@@ -35,7 +40,8 @@ com o nome de uma faz o script sair com 2 sem escrever nada. O
 sobra.
 """
 import argparse
-import re
+import json
+import subprocess
 import sys
 from pathlib import Path
 
@@ -53,46 +59,49 @@ CABECALHO = MARCA + """\
 """
 
 
-# A linha que fecha a declaração import como o Prettier a escreve: o
-# módulo entre aspas e o ponto e vírgula, depois do import (o import só
-# pelo efeito) ou do from.
-FIM_DO_IMPORT = re.compile(
-    r"""(?:^import\s*|\bfrom\s*)(["'])[^"'\n]+\1;\s*$""")
+# O parser do TypeScript que acha os import, o de interfaces-graficas/
+# deste repositório, também quando o --raiz aponta outra árvore.
+TYPESCRIPT = RAIZ / "interfaces-graficas" / "node_modules" / "typescript"
+IMPORTS = Path(__file__).resolve().parent / "imports-do-modulo.mjs"
 
 
-class ImportSemFim(Exception):
+class ErroNaFonte(Exception):
     pass
 
 
-def sem_imports(codigo):
-    """O código sem as declarações import do nível de cima, de uma ou
-    mais linhas, nem as linhas em branco logo depois de cada uma e no
-    começo. A declaração começa na coluna 0 e termina na linha do
-    FIM_DO_IMPORT; no meio, cada linha é recuada ou abre por "}", como o
-    Prettier a escreve. A que chega a outra linha, ou ao fim do arquivo,
-    sem fechar levanta ImportSemFim, em vez de levar o código junto."""
+def linhas_dos_imports(raiz, fontes):
+    """{fonte: [[primeira, última]]}, as linhas, contadas de 0 só pelo
+    "\\n", de cada ImportDeclaration do nível de cima, pelo
+    bin/imports-do-modulo.mjs. A fonte em que o parser acha erro de
+    sintaxe, ou com código na linha de um import, levanta ErroNaFonte
+    com o caminho e a linha do erro de sintaxe ou do começo do import."""
+    if not TYPESCRIPT.is_dir():
+        raise ErroNaFonte(f"falta {TYPESCRIPT}: rode npm ci em "
+                          "interfaces-graficas/")
+    caminhos = [f.relative_to(raiz).as_posix() for f in fontes]
+    feito = subprocess.run(["node", str(IMPORTS), str(TYPESCRIPT), *caminhos],
+                           cwd=raiz, capture_output=True, text=True)
+    if feito.returncode != 0:
+        raise ErroNaFonte(feito.stderr.rstrip())
+    linhas = json.loads(feito.stdout)
+    return {f: linhas[c] for f, c in zip(fontes, caminhos)}
+
+
+def sem_imports(codigo, intervalos):
+    """O código sem as linhas dos intervalos, nem as linhas em branco
+    logo depois de cada um e no começo."""
+    tirar = {i for a, b in intervalos for i in range(a, b + 1)}
     saida = []
-    dentro = False
     depois_de_import = True
-    for linha in codigo.splitlines(keepends=True):
-        if dentro:
-            if not (linha[:1] in (" ", "\t", "}")):
-                raise ImportSemFim(
-                    "import sem fim antes de: " + linha.rstrip())
-            dentro = not FIM_DO_IMPORT.search(linha.rstrip())
-            continue
-        if linha.startswith("import ") or linha.startswith("import{") \
-                or linha.rstrip() == "import":
-            dentro = not FIM_DO_IMPORT.search(linha.rstrip())
+    for i, linha in enumerate(codigo.split("\n")):
+        if i in tirar:
             depois_de_import = True
             continue
         if depois_de_import and linha.strip() == "":
             continue
         depois_de_import = False
         saida.append(linha)
-    if dentro:
-        raise ImportSemFim("import sem fim até o fim do arquivo")
-    return "".join(saida)
+    return "\n".join(saida)
 
 
 def difere(f, conteudo):
@@ -119,15 +128,15 @@ def copias(raiz):
     for f in fontes.glob("*/dominio.ts"):
         interface = f.relative_to(fontes).parts[0]
         pares.append((f, interface, destino / f"{interface}-dominio.ts"))
+    pares.sort()
+    imports = linhas_dos_imports(raiz, [f for f, _, _ in pares])
     resultado = {}
-    for fonte, interface, alvo in sorted(pares):
+    for fonte, interface, alvo in pares:
         caminho = fonte.relative_to(raiz).as_posix()
         conformidade = (fontes / interface / "conformidade.test.ts"
                         ).relative_to(raiz).as_posix()
-        try:
-            codigo = sem_imports(fonte.read_text(encoding="utf-8"))
-        except ImportSemFim as e:
-            raise ImportSemFim(f"{caminho}: {e}") from None
+        codigo = sem_imports(fonte.read_text(encoding="utf-8"),
+                             imports[fonte])
         # A marca de fim fica numa linha só dela, que o :trecho exclui.
         if codigo and not codigo.endswith("\n"):
             codigo += "\n"
@@ -153,7 +162,7 @@ def main(argv=None):
     destino = raiz / "texto" / "codigo" / "nucleo"
     try:
         novas = copias(raiz)
-    except ImportSemFim as e:
+    except ErroNaFonte as e:
         print(e, file=sys.stderr)
         return 2
     velhas = {f for f in destino.iterdir() if f.is_file() and e_copia(f)} \
