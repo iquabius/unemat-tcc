@@ -235,10 +235,11 @@ de depurar.
   não como critérios para julgar uma [[gls:notacao]].
   O objeto são implementações pequenas de um [[gls:benchmark]] que o autor
   reuniu.
-  Nelas, a avaliação lê a procura, a compreensão e a modificação do código
-  pronto.
-  O que só aparece em programas de grande porte ou ao longo da manutenção fica
-  de fora.
+  Nelas, a avaliação julga, no código pronto e sem mudança feita nele, o que
+  cada [[gls:posicao]] facilita ou dificulta na procura, na compreensão e na
+  modificação.
+  O que só aparece em programas de grande porte, no código que cresce ou ao
+  longo da manutenção fica de fora.
   O desempenho do programa em execução também fica fora.
   A conclusão sobre cada [[gls:modelo-prog]] generaliza a partir de uma ou duas
   [[glspl:tecnologia]].
