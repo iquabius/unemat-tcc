@@ -120,14 +120,17 @@ def copias(raiz):
     fontes = raiz / "interfaces-graficas"
     destino = raiz / "texto" / "codigo" / "nucleo"
     pares = []
-    for f in fontes.glob("*/nucleo/*/src/main.ts*"):
-        if f.suffix in (".ts", ".tsx"):
-            interface, _, tecnologia, _, _ = f.relative_to(fontes).parts
-            pares.append((f, interface,
-                          destino / f"{interface}-{tecnologia}{f.suffix}"))
+    for src in fontes.glob("*/nucleo/*/src"):
+        interface, _, tecnologia, _ = src.relative_to(fontes).parts
+        for nome in ("main.ts", "main.tsx"):
+            f = src / nome
+            if f.is_file():
+                pares.append((f, interface,
+                              destino / f"{interface}-{tecnologia}{f.suffix}"))
     for f in fontes.glob("*/dominio.ts"):
-        interface = f.relative_to(fontes).parts[0]
-        pares.append((f, interface, destino / f"{interface}-dominio.ts"))
+        if f.is_file():
+            interface = f.relative_to(fontes).parts[0]
+            pares.append((f, interface, destino / f"{interface}-dominio.ts"))
     pares.sort()
     imports = linhas_dos_imports(raiz, [f for f, _, _ in pares])
     resultado = {}
