@@ -271,15 +271,24 @@ os includes, e guarda os rótulos e os #+NAME desses includes."
   "Chama EXPORTAR (`org-latex-src-block') e põe a fonte do BLOCO no listing."
   (let ((saida (funcall exportar bloco conteudo info))
         (fonte (listagens-org--atributo bloco :fonte)))
-    ;; O bloco sem código sai como nil, que fica como o Org o deixou.
-    (if (not (and fonte (stringp saida)))
-        saida
-      ;; listing* é o do :float multicolumn.
-      (unless (string-match "\\\\end{listing\\*?}[ \t\n]*\\'" saida)
+    (cond
+     ((not fonte) saida)
+     ;; O bloco sem código sai como nil, que fica como o Org o deixou,
+     ;; mas o :fonte sem legenda nem :float t ou multicolumn para também.
+     ((not (stringp saida))
+      (unless (or (org-export-get-caption bloco)
+                  (member (plist-get (org-export-read-attribute :attr_latex bloco)
+                                     :float)
+                          '("t" "multicolumn")))
         (user-error "Listagem: :fonte \"%s\" num bloco sem legenda" fonte))
+      saida)
+     ;; listing* é o do :float multicolumn.
+     ((not (string-match "\\\\end{listing\\*?}[ \t\n]*\\'" saida))
+      (user-error "Listagem: :fonte \"%s\" num bloco sem legenda" fonte))
+     (t
       (concat (substring saida 0 (match-beginning 0))
               "\\fonte{" fonte "}\n"
-              (substring saida (match-beginning 0))))))
+              (substring saida (match-beginning 0)))))))
 
 (advice-add 'org-latex-src-block :around #'listagens-org--fonte)
 
