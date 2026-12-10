@@ -20,9 +20,9 @@ copiam esses dois; o autorais/ fica de fora, como na conta de páginas
 
 Cada cópia é o arquivo sem os import do começo, que o texto não lista,
 entre as marcas #region listagem, que o :trecho do #+INCLUDE lê
-(readme.org, "Listagens de código"), com o caminho a partir de
-interfaces-graficas/ num comentário na primeira linha do trecho, e um
-cabeçalho fora dele que diz de onde a cópia veio. O código da fonte já
+(readme.org, "Listagens de código"), com o caminho no repositório num
+comentário na primeira linha do trecho, e um cabeçalho fora dele que
+diz de onde a cópia veio. O código da fonte já
 passa pelo Prettier de interfaces-graficas/, e a cópia não o muda.
 
 A cópia não se edita: muda-se a fonte, e o script a refaz e apaga a que
@@ -37,7 +37,7 @@ RAIZ = Path(__file__).resolve().parent.parent
 
 CABECALHO = """\
 // Cópia, sem os import, para a listagem do texto, de
-// interfaces-graficas/{caminho}.
+// {caminho}.
 // Não edite: mude a fonte e rode bin/listagens-do-nucleo.py.
 
 """
@@ -75,7 +75,7 @@ def copias(raiz):
         pares.append((f, destino / f"{interface}-dominio.ts"))
     resultado = {}
     for fonte, alvo in sorted(pares):
-        caminho = fonte.relative_to(fontes).as_posix()
+        caminho = fonte.relative_to(raiz).as_posix()
         resultado[alvo] = (CABECALHO.format(caminho=caminho)
                            + "// #region listagem\n"
                            + f"// {caminho}\n"
