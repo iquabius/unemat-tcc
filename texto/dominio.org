@@ -1,0 +1,27 @@
+#+EXPORT_FILE_NAME: latex/dominio
+
+O domínio de cada interface guarda as regras que não dependem da tela,
+comuns às implementações dela (seção [[ref:sec:conformidade]]); o Contador não
+tem nenhum.
+
+O Código [[ref:code:placar-ao-vivo-dominio]] traz o domínio do Placar ao Vivo.
+
+#+CAPTION: O domínio do Placar ao Vivo.
+#+NAME: code:placar-ao-vivo-dominio
+#+ATTR_LATEX: :float nil :fonte "elaborado pelo autor."
+#+INCLUDE: "codigo/nucleo/placar-ao-vivo-dominio.ts" src typescript :trecho "listagem"
+
+O Código [[ref:code:reserva-de-passagem-dominio]] traz o domínio da Reserva de
+Passagem.
+
+#+CAPTION: O domínio da Reserva de Passagem.
+#+NAME: code:reserva-de-passagem-dominio
+#+ATTR_LATEX: :float nil :fonte "elaborado pelo autor."
+#+INCLUDE: "codigo/nucleo/reserva-de-passagem-dominio.ts" src typescript :trecho "listagem"
+
+O Código [[ref:code:planilha-dominio]] traz o domínio da Planilha.
+
+#+CAPTION: O domínio da Planilha.
+#+NAME: code:planilha-dominio
+#+ATTR_LATEX: :float nil :fonte "elaborado pelo autor."
+#+INCLUDE: "codigo/nucleo/planilha-dominio.ts" src typescript :trecho "listagem"

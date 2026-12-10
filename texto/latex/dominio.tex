@@ -1,0 +1,568 @@
+O domínio de cada interface guarda as regras que não dependem da tela,
+comuns às implementações dela (seção \ref{sec:conformidade}); o Contador não
+tem nenhum.
+
+O Código \ref{code:placar-ao-vivo-dominio} traz o domínio do Placar ao Vivo.
+
+\begin{listagemcorrida}
+\captionof{listing}{\label{code:placar-ao-vivo-dominio}O domínio do Placar ao Vivo.}
+\def\listagemalvo{code:placar-ao-vivo-dominio}%
+\begin{minted}[]{typescript}
+// interfaces-graficas/placar-ao-vivo/dominio.ts
+// Jogos, mensagens e o servidor SSE simulado do Placar ao Vivo,
+// iguais em todas as implementações web. Nada aqui depende de interface.
+
+/** Gols de cada lado de um jogo. */
+export interface Gols {
+  mandante: number;
+  visitante: number;
+}
+
+/**
+ * O que a fonte envia de cada jogo: a partida (o ciclo do relógio em que
+ * ela se joga), o minuto e os gols.
+ */
+export interface Placar extends Gols {
+  partida: number;
+  minuto: number;
+}
+
+export interface Jogo {
+  codigo: string;
+  /** Minutos em que cada lado marca, do roteiro simulado da partida. */
+  roteiro: { mandante: readonly number[]; visitante: readonly number[] };
+}
+
+/** Placar de cada jogo num lote, pelo código. */
+export type Lote = Readonly<Record<string, Placar>>;
+
+/** Intervalo entre dois lotes do servidor. */
+export const INTERVALO_MS = 1000;
+
+/**
+ * Endereço do servidor de placares. O EventSource do navegador que o abre
+ * (new EventSource(URL_DOS_PLACARES)) recebe um lote a cada INTERVALO_MS,
+ * num evento message com o JSON do Lote, do servidor simulado abaixo.
+ */
+export const URL_DOS_PLACARES = "https://placares.simulado/lotes";
+
+/** Intervalo entre dois tiques do relógio do painel. */
+export const TIQUE_MS = 1000;
+
+export const JOGOS: readonly Jogo[] = [
+  { codigo: "FLA × PAL", roteiro: { mandante: [2, 55], visitante: [9, 80] } },
+  { codigo: "COR × SAO", roteiro: { mandante: [15], visitante: [32] } },
+  { codigo: "GRE × INT", roteiro: { mandante: [30], visitante: [42] } },
+  { codigo: "CAM × CRU", roteiro: { mandante: [20, 47], visitante: [66] } },
+];
+
+export const MENSAGENS = {
+  aguardando: "Aguardando placares…",
+  pausado: "Pausado.",
+} as const;
+
+/** Os rótulos do botão de pausa, que mudam com a pausa. */
+export const ROTULOS = { pausar: "Pausar", retomar: "Retomar" } as const;
+
+// O relógio da partida anda 1 minuto por segundo, num ciclo de 100 s: do
+// minuto 0 ao 90, e 9 s de "Fim" antes de a partida recomeçar. O placar
+// depende só do segundo em que o lote sai, e não de quando a conexão
+// abre. Cada jogo começou 20 minutos antes do anterior.
+const CICLO_S = 100;
+const DURACAO_MIN = 90;
+const DEFASAGEM_MIN = 20;
+
+export function placaresEm(instante: number): Lote {
+  const segundo = Math.floor(instante / 1000);
+  const lote: Record<string, Placar> = {};
+  JOGOS.forEach((jogo, i) => {
+    const relogio = segundo + DEFASAGEM_MIN * i;
+    const minuto = relogio % CICLO_S;
+    const ate = (gols: readonly number[]) =>
+      gols.filter((m) => m <= minuto).length;
+    lote[jogo.codigo] = {
+      partida: Math.floor(relogio / CICLO_S),
+      minuto,
+      mandante: ate(jogo.roteiro.mandante),
+      visitante: ate(jogo.roteiro.visitante),
+    };
+  });
+  return lote;
+}
+
+/** O lote de uma mensagem do servidor. */
+export function lerLote(mensagem: MessageEvent): Lote {
+  return JSON.parse(mensagem.data) as Lote;
+}
+
+// Conexões abertas agora, da criação ao close(), para a limpeza ao sair da
+// tela.
+let conexoes = 0;
+
+/**
+ * Conexão com o servidor simulado, com a parte da API do EventSource do
+ * navegador (WHATWG, HTML Standard, § 9.2.2) que as implementações usam:
+ * o evento message, por addEventListener, que traz um lote a cada
+ * INTERVALO_MS, e o método close(), que para os lotes na hora, sem
+ * evento, como no navegador. O servidor não cai, e por isso não
+ * há o evento error nem a reconexão que o navegador faz sozinho. O
+ * temporizador é o da página, para o relógio falso do teste de
+ * conformidade o controlar.
+ */
+class ConexaoSimulada extends EventTarget {
+  private aberta = true;
+  private lotes: ReturnType<typeof setInterval>;
+
+  constructor() {
+    super();
+    conexoes++;
+    this.lotes = setInterval(() => {
+      const data = JSON.stringify(placaresEm(Date.now()));
+      this.dispatchEvent(new MessageEvent("message", { data }));
+    }, INTERVALO_MS);
+  }
+
+  close(): void {
+    if (!this.aberta) return;
+    this.aberta = false;
+    conexoes--;
+    clearInterval(this.lotes);
+  }
+}
+
+// O servidor simulado toma o lugar do EventSource do navegador só na
+// URL_DOS_PLACARES; qualquer outro endereço abre a conexão de verdade. É
+// uma função, e não uma classe: instanceof EventSource dá falso depois do
+// import, o que nada aqui testa.
+const EventSourceDoNavegador = globalThis.EventSource;
+function EventSourceSimulado(
+  this: unknown,
+  url: string | URL,
+  opcoes?: EventSourceInit,
+) {
+  return String(url) === URL_DOS_PLACARES
+    ? new ConexaoSimulada()
+    : new EventSourceDoNavegador(url, opcoes);
+}
+globalThis.EventSource = EventSourceSimulado as unknown as typeof EventSource;
+
+/** Conexões abertas agora, para o teste de conformidade. */
+export function contarConexoes(): number {
+  return conexoes;
+}
+
+// Relógios abertos agora, para a limpeza ao sair da tela.
+let relogios = 0;
+
+/**
+ * Chama aoTique a cada TIQUE_MS. Devolve a função que para o relógio;
+ * chamá-la de novo não faz nada.
+ */
+export function iniciarRelogio(aoTique: () => void): () => void {
+  relogios++;
+  const intervalo = setInterval(aoTique, TIQUE_MS);
+  let parado = false;
+  return () => {
+    if (parado) return;
+    parado = true;
+    relogios--;
+    clearInterval(intervalo);
+  };
+}
+
+/** Relógios abertos agora, para o teste de conformidade. */
+export function contarRelogios(): number {
+  return relogios;
+}
+
+// Inscrições abertas agora num fluxo, como as do RxJS nas colunas que o usam,
+// à parte das conexões e dos relógios: o teste confere esses com a tela
+// aberta, e as pastas sem fluxo não têm inscrição.
+let inscricoes = 0;
+
+/**
+ * Inscrição num fluxo: entra na contagem agora e sai quando a função
+ * devolvida é chamada; chamá-la de novo não faz nada. O domínio não importa o
+ * RxJS: quem se inscreve chama esta função junto da inscrição e a devolvida
+ * junto da desinscrição.
+ */
+export function registrarInscricao(): () => void {
+  inscricoes++;
+  let cancelada = false;
+  return () => {
+    if (cancelada) return;
+    cancelada = true;
+    inscricoes--;
+  };
+}
+
+/** Inscrições abertas, para o teste de conformidade. */
+export function contarInscricoes(): number {
+  return inscricoes;
+}
+Object.assign(globalThis, { contarConexoes, contarRelogios, contarInscricoes });
+
+/** "2 × 1", ou "—" antes do primeiro lote. */
+export function formatarPlacar(gols: Gols | undefined): string {
+  return gols === undefined ? "—" : `${gols.mandante} × ${gols.visitante}`;
+}
+
+/** "41'", "Fim" depois dos 90 minutos, ou "—" antes do primeiro lote. */
+export function formatarTempo(placar: Placar | undefined): string {
+  if (placar === undefined) return "—";
+  return placar.minuto > DURACAO_MIN ? "Fim" : `${placar.minuto}'`;
+}
+
+/**
+ * Gols desde o lote anterior: "+1 × 0", "0 × +1" ou "="; "—" sem os dois
+ * lotes ou quando eles são de partidas diferentes.
+ */
+export function golsNovos(
+  anterior: Placar | undefined,
+  atual: Placar | undefined,
+): string {
+  if (anterior === undefined || atual === undefined) return "—";
+  if (atual.partida !== anterior.partida) return "—";
+  const m = atual.mandante - anterior.mandante;
+  const v = atual.visitante - anterior.visitante;
+  if (m === 0 && v === 0) return "=";
+  const lado = (n: number) => (n > 0 ? `+${n}` : "0");
+  return `${lado(m)} × ${lado(v)}`;
+}
+
+/**
+ * "Atualizado há 7 s": os segundos inteiros entre a chegada do lote e agora,
+ * ou "" antes do primeiro lote. Nunca negativo: o agora pode ser o do último
+ * tique, lido antes da chegada do lote.
+ */
+export function formatarAtualizacao(
+  chegada: number | undefined,
+  agora: number,
+): string {
+  if (chegada === undefined) return "";
+  return `Atualizado há ${Math.max(0, Math.floor((agora - chegada) / 1000))} s`;
+}
+\end{minted}
+\let\listagemalvo\undefined
+\fonte{elaborado pelo autor.}
+\end{listagemcorrida}
+
+O Código \ref{code:reserva-de-passagem-dominio} traz o domínio da Reserva de
+Passagem.
+
+\begin{listagemcorrida}
+\captionof{listing}{\label{code:reserva-de-passagem-dominio}O domínio da Reserva de Passagem.}
+\def\listagemalvo{code:reserva-de-passagem-dominio}%
+\begin{minted}[]{typescript}
+// interfaces-graficas/reserva-de-passagem/dominio.ts
+// Regras de domínio, mensagens e o servidor simulado da Reserva de Passagem,
+// iguais em todas as implementações web. Nada aqui depende de interface: cada
+// implementação decide quando chamar.
+
+/** Os tipos de viagem, o valor de cada opção do campo do tipo. */
+export const TIPOS_DE_VIAGEM = {
+  ida: "ida",
+  idaEVolta: "ida-e-volta",
+} as const;
+
+export type TipoDeViagem =
+  (typeof TIPOS_DE_VIAGEM)[keyof typeof TIPOS_DE_VIAGEM];
+
+export interface Reserva {
+  tipo: TipoDeViagem;
+  ida: string;
+  volta: string;
+}
+
+const FORMATO_DE_DATA = /^(\d{2})\/(\d{2})\/(\d{4})$/;
+
+/** Converte "DD/MM/AAAA" numa data, ou `null` se o texto não for uma data real. */
+export function parsearData(texto: string): Date | null {
+  const partes = FORMATO_DE_DATA.exec(texto.trim());
+  if (!partes) return null;
+  const [dia, mes, ano] = partes.slice(1).map(Number);
+  const data = new Date(ano, mes - 1, dia);
+  // Rejeita datas que o Date "corrige", como 31/02 virando 03/03.
+  const real =
+    data.getFullYear() === ano &&
+    data.getMonth() === mes - 1 &&
+    data.getDate() === dia;
+  return real ? data : null;
+}
+
+export function formatarData(data: Date): string {
+  const dia = String(data.getDate()).padStart(2, "0");
+  const mes = String(data.getMonth() + 1).padStart(2, "0");
+  return `${dia}/${mes}/${data.getFullYear()}`;
+}
+
+export function hoje(): string {
+  return formatarData(new Date());
+}
+
+export function erroDaData(texto: string): string | null {
+  return parsearData(texto)
+    ? null
+    : "Use uma data válida no formato DD/MM/AAAA.";
+}
+
+/** Erro de ordem entre as datas; `null` se alguma delas for inválida. */
+export function erroDaOrdem(ida: string, volta: string): string | null {
+  const dataDeIda = parsearData(ida);
+  const dataDeVolta = parsearData(volta);
+  if (!dataDeIda || !dataDeVolta) return null;
+  return dataDeVolta < dataDeIda ? "A volta não pode ser antes da ida." : null;
+}
+
+/**
+ * Erro da volta: o da data e, com ela válida, o da ordem; `null` com o
+ * campo desabilitado, que não conta.
+ */
+export function erroDaVolta(
+  habilitada: boolean,
+  ida: string,
+  volta: string,
+): string | null {
+  if (!habilitada) return null;
+  return erroDaData(volta) ?? erroDaOrdem(ida, volta);
+}
+
+export function confirmacaoDaReserva(reserva: Reserva): string {
+  const { tipo, ida, volta } = reserva;
+  return tipo === TIPOS_DE_VIAGEM.ida
+    ? `Você reservou uma passagem só de ida para ${ida}.`
+    : `Você reservou passagens de ida e volta: ida em ${ida} e volta em ${volta}.`;
+}
+
+/** Latência fixa do servidor simulado. */
+export const LATENCIA_MS = 500;
+/** A ida que o servidor simulado recusa, para a falha se repetir. */
+export const IDA_RECUSADA = "31/12/2099";
+
+export const MENSAGENS = {
+  enviando: "Enviando…",
+  falha: "Não foi possível reservar. Tente de novo.",
+} as const;
+
+// Requisições abertas agora, para a limpeza ao sair da tela.
+let abertas = 0;
+
+/**
+ * Servidor simulado, com a forma de uma chamada fetch: devolve uma Promise
+ * que se resolve depois de LATENCIA_MS, ou se rejeita se a ida for a
+ * IDA_RECUSADA, e aceita um AbortSignal.
+ */
+export function enviarReserva(
+  reserva: Reserva,
+  sinal: AbortSignal,
+): Promise<void> {
+  abertas++;
+  return new Promise((resolve, reject) => {
+    const cancelar = () => {
+      abertas--;
+      clearTimeout(resposta);
+      reject(new DOMException("Envio cancelado", "AbortError"));
+    };
+    const resposta = setTimeout(() => {
+      abertas--;
+      sinal.removeEventListener("abort", cancelar);
+      if (reserva.ida === IDA_RECUSADA)
+        reject(new Error("Reserva recusada pelo servidor simulado"));
+      else resolve();
+    }, LATENCIA_MS);
+    if (sinal.aborted) cancelar();
+    else sinal.addEventListener("abort", cancelar, { once: true });
+  });
+}
+
+/** Diferencia o cancelamento (esperado) de uma falha de verdade. */
+export function foiCancelado(erro: unknown): boolean {
+  return erro instanceof DOMException && erro.name === "AbortError";
+}
+
+/** Requisições abertas agora, para o teste de conformidade. */
+export function contarAbertos(): number {
+  return abertas;
+}
+
+// Inscrições abertas agora num fluxo, como as do RxJS nas colunas que o usam,
+// à parte de contarAbertos(): o teste confere as abertas com a tela aberta, e
+// as pastas sem fluxo não têm inscrição.
+let inscricoes = 0;
+
+/**
+ * Inscrição num fluxo: entra na contagem agora e sai quando a função
+ * devolvida é chamada; chamá-la de novo não faz nada. O domínio não importa o
+ * RxJS: quem se inscreve chama esta função junto da inscrição e a devolvida
+ * junto da desinscrição.
+ */
+export function registrarInscricao(): () => void {
+  inscricoes++;
+  let cancelada = false;
+  return () => {
+    if (cancelada) return;
+    cancelada = true;
+    inscricoes--;
+  };
+}
+
+/** Inscrições abertas, para o teste de conformidade. */
+export function contarInscricoes(): number {
+  return inscricoes;
+}
+Object.assign(globalThis, { contarAbertos, contarInscricoes });
+\end{minted}
+\let\listagemalvo\undefined
+\fonte{elaborado pelo autor.}
+\end{listagemcorrida}
+
+O Código \ref{code:planilha-dominio} traz o domínio da Planilha.
+
+\begin{listagemcorrida}
+\captionof{listing}{\label{code:planilha-dominio}O domínio da Planilha.}
+\def\listagemalvo{code:planilha-dominio}%
+\begin{minted}[]{typescript}
+// interfaces-graficas/planilha/dominio.ts
+// As células, a mensagem e a análise e a avaliação das fórmulas da Planilha,
+// iguais em todas as implementações web. Nada aqui depende de interface. A
+// propagação (quem reavaliar, em que ordem, quando parar) fica em cada
+// implementação, pela regra do ADR 0010.
+
+export interface Celula {
+  nome: string;
+  item: string;
+  /** A fórmula com que a célula abre. */
+  inicial: string;
+}
+
+export const CELULAS: readonly Celula[] = [
+  { nome: "A1", item: "Salário", inicial: "3200" },
+  { nome: "A2", item: "Renda extra", inicial: "450" },
+  { nome: "A3", item: "Aluguel", inicial: "1300" },
+  { nome: "A4", item: "Mercado", inicial: "900" },
+  { nome: "A5", item: "Transporte", inicial: "250" },
+  { nome: "A6", item: "Total de despesas", inicial: "=A3+A4+A5" },
+  { nome: "A7", item: "Saldo", inicial: "=A1+A2-A6-A8" },
+  { nome: "A8", item: "Reserva", inicial: "=A2" },
+];
+
+export const ERRO = "#ERRO";
+
+export const MENSAGEM_DE_ERRO =
+  "Erro na fórmula ou numa célula citada. Use números, A1 a A8, + e -.";
+
+/**
+ * O valor de uma célula: centavos inteiros, para a soma não ter erro de ponto
+ * flutuante; o texto do rótulo, ou ERRO; null na célula vazia. Valores
+ * iguais são ===, para a propagação parar no valor que não mudou.
+ */
+export type Valor = number | string | null;
+
+type Termo = { sinal: 1 | -1 } & ({ centavos: number } | { nome: string });
+
+type Conteudo =
+  | { tipo: "vazio" }
+  | { tipo: "numero"; centavos: number }
+  | { tipo: "rotulo"; texto: string }
+  | { tipo: "conta"; termos: Termo[] }
+  | { tipo: "invalida" };
+
+// Dígitos com, se houver, uma vírgula e até duas casas; "5," vale 5.
+const NUMERO = /^(\d+)(?:,(\d{0,2}))?$/;
+// Um termo da conta, número ou referência, e o operador que o segue ou o
+// fim do texto. "A10" não casa: o "0" não é operador.
+const TERMO = /^\s*(?:(\d+(?:,\d{0,2})?)|[Aa]([1-8]))\s*(?:([+-])|$)/;
+
+function centavos(numero: string): number {
+  const [, inteiros, casas = ""] = NUMERO.exec(numero)!;
+  return Number(inteiros) * 100 + Number(casas.padEnd(2, "0"));
+}
+
+function analisar(formula: string): Conteudo {
+  const aparado = formula.trim();
+  if (aparado === "") return { tipo: "vazio" };
+  if (NUMERO.test(aparado))
+    return { tipo: "numero", centavos: centavos(aparado) };
+  if (!aparado.startsWith("=")) return { tipo: "rotulo", texto: aparado };
+  const termos: Termo[] = [];
+  let resto = aparado.slice(1);
+  let sinal: 1 | -1 = 1;
+  for (;;) {
+    const partes = TERMO.exec(resto);
+    if (!partes) return { tipo: "invalida" };
+    const [casado, numero, linha, operador] = partes;
+    termos.push(
+      numero === undefined
+        ? { sinal, nome: `A${linha}` }
+        : { sinal, centavos: centavos(numero) },
+    );
+    if (operador === undefined) return { tipo: "conta", termos };
+    sinal = operador === "-" ? -1 : 1;
+    resto = resto.slice(casado.length);
+  }
+}
+
+/** As células que a conta cita, sem repetir; nenhuma fora de uma conta. */
+export function referencias(formula: string): string[] {
+  const conteudo = analisar(formula);
+  if (conteudo.tipo !== "conta") return [];
+  const nomes = conteudo.termos.flatMap((t) => ("nome" in t ? [t.nome] : []));
+  return [...new Set(nomes)];
+}
+
+let avaliacoes = 0;
+
+/**
+ * O valor da fórmula de uma célula, lendo o das células citadas com ler(nome).
+ * Cada chamada conta uma avaliação, também a de um número.
+ */
+export function avaliar(formula: string, ler: (nome: string) => Valor): Valor {
+  avaliacoes++;
+  const conteudo = analisar(formula);
+  switch (conteudo.tipo) {
+    case "vazio":
+      return null;
+    case "numero":
+      return conteudo.centavos;
+    case "rotulo":
+      return conteudo.texto;
+    case "invalida":
+      return ERRO;
+    case "conta": {
+      // Lê todas as citadas, também depois da primeira sem número: quem
+      // rastreia o que a avaliação leu fica dependente de todas, como quem
+      // segue as referencias().
+      let soma = 0;
+      let erro = false;
+      for (const termo of conteudo.termos) {
+        const valor = "nome" in termo ? (ler(termo.nome) ?? 0) : termo.centavos;
+        if (typeof valor === "number") soma += termo.sinal * valor;
+        else erro = true;
+      }
+      return erro ? ERRO : soma;
+    }
+  }
+}
+
+/** Quantas avaliações a página fez desde que abriu. */
+export function contarAvaliacoes(): number {
+  return avaliacoes;
+}
+
+Object.assign(globalThis, { contarAvaliacoes });
+
+/** "3.200,00", "-1.250,00", o rótulo, ERRO, ou "" da célula vazia. */
+export function formatar(valor: Valor): string {
+  if (typeof valor !== "number") return valor ?? "";
+  const absoluto = Math.abs(valor);
+  const inteiros = String(Math.floor(absoluto / 100)).replace(
+    /\B(?=(\d{3})+$)/g,
+    ".",
+  );
+  const casas = String(absoluto % 100).padStart(2, "0");
+  return `${valor < 0 ? "-" : ""}${inteiros},${casas}`;
+}
+\end{minted}
+\let\listagemalvo\undefined
+\fonte{elaborado pelo autor.}
+\end{listagemcorrida}

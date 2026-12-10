@@ -582,7 +582,8 @@
   Cada coluna nova entra inteira, como as outras, sem o =+=, o =-= nem as cores
   do =git diff=: a saída contra a coluna de que ela parte poria a leitura na
   edição que leva de uma [[gls:notacao]] à outra.
-  O anexo guarda só o domínio, que três das interfaces têm e o Contador não.
+  O Apêndice [[ref:apend:dominio]] guarda só o domínio, que três das interfaces
+  têm e o Contador não.
   Como as quatro interfaces se leem inteiras, o avaliador não escolhe a
   interface que dá a evidência de cada [[gls:dc]], nem antes nem depois de ver o
   código.
