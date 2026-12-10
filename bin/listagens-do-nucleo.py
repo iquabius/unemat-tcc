@@ -37,11 +37,11 @@ A cópia não se edita: muda-se a fonte, e o script a refaz e apaga a que
 perdeu a fonte. Só conta como cópia o arquivo que abre pelo cabeçalho
 do script, que não é link simbólico; o resto da pasta fica como está.
 Na escrita, o arquivo que não é cópia, o link simbólico ou a pasta com
-o nome de uma fazem o script sair com 2 sem apagar nem escrever nada.
-Com texto/, texto/codigo/ ou texto/codigo/nucleo/ como link simbólico
-ou arquivo, o script sai com 2 nos dois modos, antes de ler a pasta. O
---conferir lista no stderr cada cópia desatualizada, que falta ou que
-sobra.
+o nome de uma fazem o script sair com 2 sem apagar nem escrever nada; o
+--conferir os dá como desatualizados. Com texto/, texto/codigo/ ou
+texto/codigo/nucleo/ como link simbólico ou arquivo, o script sai com 2
+nos dois modos, antes de ler a pasta. O --conferir lista no stderr cada
+cópia desatualizada, que falta ou que sobra.
 """
 import argparse
 import json
@@ -117,9 +117,11 @@ def ler(fonte):
 
 
 def difere(f, conteudo):
-    """Se o arquivo f falta ou difere de conteudo, comparado em bytes,
-    para o arquivo que não é UTF-8 contar como diferente."""
-    return not f.is_file() or f.read_bytes() != conteudo.encode("utf-8")
+    """Se f é link simbólico, não é arquivo ou tem bytes diferentes de
+    conteudo: o arquivo que não é UTF-8 conta como diferente, e o link,
+    que a escrita recusa, não passa por igual."""
+    return (f.is_symlink() or not f.is_file()
+            or f.read_bytes() != conteudo.encode("utf-8"))
 
 
 def fora_da_arvore(raiz):
