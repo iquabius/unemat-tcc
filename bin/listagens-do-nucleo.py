@@ -11,10 +11,11 @@ Passagem e da Planilha (o Contador não tem), no Apêndice C (ADR 0017).
                                             # alguma difere da fonte
 
 De interfaces-graficas/<interface>/nucleo/<tecnologia>/src/main.ts(x),
-sem os testes, vai a texto/codigo/nucleo/<interface>/<tecnologia>.ts(x);
+sem os testes, vai a texto/codigo/nucleo/<interface>-<tecnologia>.ts(x);
 de interfaces-graficas/<interface>/dominio.ts, a
-texto/codigo/nucleo/<interface>/dominio.ts. Só se copiam esses dois; o
-autorais/ fica de fora, como na conta de páginas
+texto/codigo/nucleo/<interface>-dominio.ts. O nome é o do rótulo da
+listagem sem o code: (readme.org, "Listagens de código"). Só se
+copiam esses dois; o autorais/ fica de fora, como na conta de páginas
 (docs/processo/estimativa-de-paginas.md, "Como se conta").
 
 Cada cópia é o arquivo sem os import do começo, que o texto não lista,
@@ -64,11 +65,14 @@ def copias(raiz):
     """{caminho da cópia: conteúdo} de cada fonte de raiz."""
     fontes = raiz / "interfaces-graficas"
     destino = raiz / "texto" / "codigo" / "nucleo"
-    pares = [(f, destino / f.parts[-5] / (f.parts[-3] + f.suffix))
-             for f in fontes.glob("*/nucleo/*/src/main.ts*")
-             if f.suffix in (".ts", ".tsx")]
-    pares += [(f, destino / f.parts[-2] / "dominio.ts")
-              for f in fontes.glob("*/dominio.ts")]
+    pares = []
+    for f in fontes.glob("*/nucleo/*/src/main.ts*"):
+        if f.suffix in (".ts", ".tsx"):
+            interface, _, tecnologia, _, _ = f.relative_to(fontes).parts
+            pares.append((f, destino / f"{interface}-{tecnologia}{f.suffix}"))
+    for f in fontes.glob("*/dominio.ts"):
+        interface = f.relative_to(fontes).parts[0]
+        pares.append((f, destino / f"{interface}-dominio.ts"))
     resultado = {}
     for fonte, alvo in sorted(pares):
         caminho = fonte.relative_to(fontes).as_posix()
@@ -88,7 +92,7 @@ def main(argv=None):
     raiz = args.raiz.resolve()
     destino = raiz / "texto" / "codigo" / "nucleo"
     novas = copias(raiz)
-    velhas = {f for f in destino.rglob("*") if f.is_file()} \
+    velhas = {f for f in destino.iterdir() if f.is_file()} \
         if destino.is_dir() else set()
     if args.conferir:
         erradas = sorted(
@@ -103,13 +107,10 @@ def main(argv=None):
         return 1 if erradas else 0
     for f in velhas - set(novas):
         f.unlink()
+    destino.mkdir(parents=True, exist_ok=True)
     for f, c in novas.items():
-        f.parent.mkdir(parents=True, exist_ok=True)
         if not f.is_file() or f.read_text() != c:
             f.write_text(c)
-    for d in sorted(destino.glob("*"), reverse=True):
-        if d.is_dir() and not any(d.iterdir()):
-            d.rmdir()
     return 0
 
 

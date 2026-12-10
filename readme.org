@@ -352,8 +352,10 @@
    O módulo principal de cada implementação do núcleo e o domínio do
    Placar ao Vivo, da Reserva de Passagem e da Planilha entram no texto
    por cópias em =texto/codigo/nucleo/=, que o
-   =bin/listagens-do-nucleo.py= faz de =interfaces-graficas/=: sem os
-   =import=, entre as marcas =#region listagem=, com o caminho na primeira
+   =bin/listagens-do-nucleo.py= faz de =interfaces-graficas/=, com o nome
+   do rótulo sem o =code:= (=placar-ao-vivo-react-reducer.tsx=, de
+   =code:placar-ao-vivo-react-reducer=; =placar-ao-vivo-dominio.ts=): sem
+   os =import=, entre as marcas =#region listagem=, com o caminho na primeira
    linha do trecho. A cópia não se edita: muda-se a fonte e roda-se o
    script, que também apaga a cópia que perdeu a fonte; com =--conferir=,
    ele só confere e sai com 1 quando uma cópia difere da fonte. Testes:
