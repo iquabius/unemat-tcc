@@ -222,6 +222,42 @@ class Fonte(Base):
         self.assertIn("sem legenda", err)
 
 
+class Corrida(Base):
+    """A listagem longa demais para uma página (o módulo inteiro de uma
+    implementação do núcleo) sai do float, que não quebra, pelo :float nil."""
+
+    def exportar_corrida(self, atributos):
+        return self.exportar(
+            "* T\n\n  #+CAPTION: O clique.\n  #+NAME: code:clique\n"
+            f"  #+ATTR_LATEX: {atributos}\n"
+            + include("clique").split("\n\n", 1)[1])
+
+    def test_float_nil_troca_o_listing_pela_listagem_corrida(self):
+        rc, tex, err = self.exportar_corrida(
+            ':float nil :fonte "elaborado pelo autor."')
+        self.assertEqual(rc, 0, err)
+        self.assertNotIn("\\begin{listing}", tex)
+        self.assertIn("\\begin{listagemcorrida}\n"
+                      "\\captionof{listing}{\\label{code:clique}O clique.}\n",
+                      tex)
+        self.assertIn("\\let\\listagemalvo\\undefined\n"
+                      "\\fonte{elaborado pelo autor.}\n"
+                      "\\end{listagemcorrida}", tex)
+
+    def test_float_nil_sem_fonte_tambem_sai_corrida(self):
+        rc, tex, err = self.exportar_corrida(":float nil")
+        self.assertEqual(rc, 0, err)
+        self.assertNotIn("\\begin{listing}", tex)
+        self.assertIn("\\end{minted}\n\\let\\listagemalvo\\undefined\n"
+                      "\\end{listagemcorrida}", tex)
+
+    def test_sem_float_nil_continua_no_listing(self):
+        rc, tex, err = self.exportar_corrida(':fonte "elaborado pelo autor."')
+        self.assertEqual(rc, 0, err)
+        self.assertIn("\\begin{listing}[htbp]", tex)
+        self.assertNotIn("listagemcorrida", tex)
+
+
 def lado_a_lado(coluna_b='#+ATTR_LATEX: :coluna "Depois"\n  '):
     """O par lado a lado (escolha do autor de 2026-11-18): o clique na
     coluna (a) e o cliques, com o :linha, na (b), e a frase que cita a
