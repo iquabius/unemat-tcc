@@ -245,6 +245,15 @@ class Conferir(Base):
         self.assertIn("texto/codigo/nucleo/placar-solid.tsx", r.stderr)
         self.assertIn("texto/codigo/nucleo/placar-lit.ts", r.stderr)
 
+    def test_arquivo_que_nao_e_utf8_no_lugar_de_uma_copia_sai_com_um(self):
+        self.rodar()
+        (self.raiz / "texto/codigo/nucleo/placar-lit.ts").write_bytes(
+            b"\xff\xfe\x00")
+        r = self.rodar("--conferir")
+        self.assertEqual(r.returncode, 1, r.stderr)
+        self.assertIn("texto/codigo/nucleo/placar-lit.ts", r.stderr)
+        self.assertNotIn("Traceback", r.stderr)
+
     def test_arquivo_que_nao_e_copia_nao_conta(self):
         self.rodar()
         self.escrever("texto/codigo/nucleo/nota.ts", "// à mão\n")
