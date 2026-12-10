@@ -457,6 +457,20 @@ class Escrita(Base):
         self.assertIn("class B {}", self.copia("placar-lit.ts"))
         self.assertEqual(fora.read_bytes(), antes)
 
+    def test_troca_recusada_nao_deixa_o_arquivo_novo(self):
+        # O os.replace de um arquivo sobre uma pasta falha; o arquivo novo,
+        # com o nome começado por ponto, não fica na pasta das cópias.
+        modulo = importlib.util.spec_from_file_location("copias", SCRIPT)
+        copias = importlib.util.module_from_spec(modulo)
+        modulo.loader.exec_module(copias)
+        pasta = self.raiz / "copias"
+        alvo = pasta / "placar-lit.ts"
+        (alvo / "dentro").mkdir(parents=True)
+        with self.assertRaises(OSError):
+            copias.trocar(alvo, b"class A {}\n")
+        self.assertEqual(sorted(p.name for p in pasta.iterdir()),
+                         ["placar-lit.ts"])
+
 
 class UmaLeitura(Base):
     """O parser acha os import no mesmo texto que o Python corta, e não
