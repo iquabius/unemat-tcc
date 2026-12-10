@@ -204,6 +204,17 @@ class Copiar(Base):
         self.assertIn("placar/nucleo/lit/src/main.ts", r.stderr)
         self.assertNotIn("Traceback", r.stderr)
 
+    def test_so_copia_os_nomes_exatos_do_modulo_principal(self):
+        self.escrever(
+            "interfaces-graficas/placar/nucleo/lit/src/main.ts.backup.ts",
+            "class Velha {}\n")
+        r = self.rodar()
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertEqual(
+            self.trecho("placar-lit.ts"),
+            "// interfaces-graficas/placar/nucleo/lit/src/main.ts\n"
+            "class A {}\n")
+
     def test_comentario_com_ponto_e_virgula_nao_fecha_o_import(self):
         self.escrever("interfaces-graficas/placar/nucleo/lit/src/main.ts",
                       "import {\n  a, // b;\n  c,\n} from \"d\";\n\n"
