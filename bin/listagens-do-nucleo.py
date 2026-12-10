@@ -33,7 +33,8 @@ quebra de linha que falte no fim, para a marca de fim ficar numa linha
 só dela, com um "\\n"; fora dela, o fim
 de linha da fonte, "\\n" ou "\\r\\n", fica como está. A fonte que não é
 UTF-8 faz o script sair com 2 e o caminho, como a que o parser dá como
-erro de sintaxe e a que tem outro código na linha de um import.
+erro de sintaxe e a que tem outro texto, código ou comentário, na linha
+de um import.
 
 A cópia não se edita: muda-se a fonte, e o script a refaz e apaga a que
 perdeu a fonte. Só conta como cópia o arquivo que abre pelo cabeçalho
@@ -79,7 +80,8 @@ def linhas_dos_imports(raiz, fontes):
     """{fonte: [[primeira, última]]}, as linhas, contadas de 0 só pelo
     "\\n", de cada ImportDeclaration do nível de cima, pelo
     bin/imports-do-modulo.mjs. A fonte em que o parser acha erro de
-    sintaxe, ou com código na linha de um import, levanta ErroNaFonte
+    sintaxe, ou com outro texto (código ou comentário) na linha de um
+    import, levanta ErroNaFonte
     com o caminho e a linha do erro de sintaxe ou do começo do import; a
     falta da pasta do typescript ou do node no PATH também, com o nome
     do que falta."""

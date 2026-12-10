@@ -12,11 +12,11 @@
 // interfaces-graficas/node_modules. Escreve no stdout um JSON com, para
 // cada arquivo, a lista [primeira, última] das linhas de cada import,
 // contadas de 0. Sai com 2, com o arquivo e a linha no stderr, se o
-// parser acha erro de sintaxe ou se há outro código antes do começo ou
-// depois do fim de um import, na mesma linha, que a cópia por linhas
-// inteiras levaria junto. O comentário antes do import não faz parte
-// dele e fica na cópia; o de dentro de um import de várias linhas sai
-// com ele.
+// parser acha erro de sintaxe ou se há outro texto, código ou
+// comentário, antes do começo ou depois do fim de um import, na mesma
+// linha, que a cópia por linhas inteiras levaria junto. O comentário na
+// linha de cima do import não faz parte dele e fica na cópia; o de
+// dentro de um import de várias linhas sai com ele.
 import { readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { join } from "node:path";
@@ -53,7 +53,7 @@ for (const arquivo of arquivos) {
     const depois = texto.slice(fim).split("\n", 1)[0];
     if (antes.trim() !== "" || depois.trim() !== "") {
       erros.push(
-        `${arquivo}:${linha(inicio) + 1}: import com outro código na mesma linha`,
+        `${arquivo}:${linha(inicio) + 1}: import com outro texto na mesma linha`,
       );
     }
     intervalos.push([linha(inicio), linha(fim)]);
