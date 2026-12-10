@@ -370,6 +370,16 @@ class Copiar(Base):
         self.assertIn("node", r.stderr)
         self.assertNotIn("Traceback", r.stderr)
 
+    def test_comentario_na_linha_do_import_falha_dizendo_outro_texto(self):
+        # O corte por linhas inteiras levaria o comentário junto com o
+        # import; o script o recusa como recusa o código ali.
+        self.escrever("interfaces-graficas/placar/nucleo/lit/src/main.ts",
+                      'import "a"; // estilos\n\nclass A {}\n')
+        r = self.rodar()
+        self.assertEqual(r.returncode, 2, self.copia("placar-lit.ts"))
+        self.assertIn("main.ts:1: import com outro texto na mesma linha",
+                      r.stderr)
+
 
 class Conferir(Base):
     def test_sem_diferenca_sai_com_zero(self):
