@@ -212,8 +212,12 @@
   1993, a versão anterior de Myers (1994).
 - Conferido: 2026-10-12; de novo em 2026-11-13.
 * [[file:../intro.org::Nenhum desses trabalhos compara][intro: Nenhum desses trabalhos compara]], p. 104 (comparar os frameworks do navegador)
-- Frase: “Kiss (2014, p. 103-104) deixou como trabalho futuro comparar os
-  /frameworks/ de interface do navegador [...]”. Até 2026-11-13, “[...] e
+- Frase: “Kiss (2014, p. 104) deixou como trabalho futuro comparar os
+  /frameworks/ de interface do navegador.” Até 2026-12-08, a frase seguia
+  com “e modificar as interfaces dele com requisitos novos, sem inchá-las
+  demais”, das p. 103-104; a modificação saiu com a mudança comparada (ADR
+  0029), e a frase, logo antes da {{{p1}}}, prometeria o que o trabalho
+  não faz (decisão do autor). Até 2026-11-13, “[...] e
   Kiss (2014, p. 104) deixou como trabalho futuro comparar os /frameworks/
   de interface do navegador.” fechava o parágrafo “Para descrever as
   propriedades de uma notação”; foi para o fim do parágrafo da lacuna,
@@ -236,60 +240,7 @@
 - Lido em: =acervo/kiss2014-oo-fp-gui.pdf=, p. 6 e 110 do PDF.
 - Observação: as sete interfaces estão na p. 11 (entrada do §17); Kiss as
   chama de /case studies/, e o 7GUIs, de /tasks/.
-- Conferido: 2026-10-06; de novo em 2026-11-13.
-* [[file:../intro.org::Nenhum desses trabalhos compara][intro: Nenhum desses trabalhos compara]], p. 103-104 (modificar as interfaces)
-- Frase: “Kiss (2014, p. 103-104) deixou como trabalho futuro [...]
-  modificar as interfaces dele com requisitos novos, sem inchá-las
-  demais.” “As interfaces dele” traduz os /case studies/ de Kiss, como o
-  resto desta matriz (GLOSSARY.md, Interface). A frase cita só a metade
-  do “extended resp. modified” que o trabalho segue, pela mudança
-  comparada; até 2026-12-02, dizia “estender ou modificar”, e a extensão
-  saiu com a rodada do código que cresce (decisão do autor). Até 2026-11-13, “Além de
-  comparar os /frameworks/ do navegador, Kiss (2014, p. 103-104) propôs,
-  como trabalho futuro, estender ou modificar as interfaces com requisitos
-  novos, sem inchá-las demais.” abria o parágrafo das subperguntas, depois
-  da {{{p1}}}; foi para o fim do parágrafo da lacuna, numa frase só com a
-  comparação dos /frameworks/ (p. 104), e o parágrafo das subperguntas
-  passou a abrir por “A primeira subpergunta vem da extensão das
-  interfaces” (decisão do autor). Até 2026-11-02, “Além disso,
-  Kiss (2014, p. 103-104) propôs [...], ou, em vez disso, estudar outras
-  bem maiores, para ver se uma abordagem escala, estas sem análise
-  detalhada e com métricas estatísticas”, no parágrafo “Nenhum desses
-  trabalhos compara”; no corte do que vem antes dos objetivos, saiu a
-  outra estratégia, a dos casos bem maiores, que este trabalho não segue,
-  com a ressalva que vale só para ela, e o parágrafo se dividiu entre a
-  lacuna e as subperguntas (decisão do autor). Até 2026-11-13, um
-  “também” retomava a p. 104 do parágrafo “Para descrever as propriedades
-  de uma notação”; depois que a ressalva de Kiss (p. 5) foi para logo
-  antes, ele podia soar como somado a ela, e o antecedente passou a vir
-  por extenso, “Além de comparar os /frameworks/ do navegador” (decisão
-  do autor).
-- Trecho: “The following additional aspects could be taken into
-  consideration for an extended resp. modified set of case studies: • An
-  asynchronous requirement [...]” (p. 103); “Of course, the difficulty lies
-  in incorporating these additional aspects in as self-contained as possible
-  case studies resp. modifying the existing ones without bloating them up
-  too much.” (p. 104); “Another strategy is to instead consider much bigger
-  case studies in order to find out if an approach scales. Naturally, such
-  case studies would not be examined comprehensively in detail.
-  Nevertheless, statistical metrics could be applied to judge the quality
-  of a solution.” (p. 104)
-- Lido em: =acervo/kiss2014-oo-fp-gui.pdf=, p. 109 e 110 do PDF.
-- Observação: em 2026-10-30, na segunda passada da checagem adversarial,
-  saiu “avaliou cada implementação num tamanho só”, que não está nas
-  p. 103-104, e entraram as duas ressalvas da p. 104, o “without bloating
-  them up too much” e os casos maiores sem análise detalhada; “an
-  approach” é a abordagem de programação, por isso “uma abordagem”
-  (decisão do autor). Antes: “num tamanho só” era leitura do método de Kiss (cap. 3), em que
-  cada interface tem uma implementação por tecnologia; a extensão do cap. 4
-  troca a biblioteca, e não a interface. Kiss chama cada interface de /case
-  study/; em 2026-10-14, “cada tarefa” passou a “cada implementação”
-  (GLOSSARY.md, Implementação), e o trecho não muda. Em 2026-10-28, a frase
-  mudou na checagem adversarial: a proposta futura passou a incluir
-  modificar os casos e estudar casos maiores para verificar se a abordagem
-  escala.
-- Conferido: 2026-10-13; de novo em 2026-10-28, 2026-10-30, 2026-11-02 e
-  2026-11-13.
+- Conferido: 2026-10-06; de novo em 2026-11-13 e 2026-12-08.
 * [[file:../intro.org::A {{{p1}}} é exploratória][intro: A QP é exploratória]], p. 114
 - Frase: “A pesquisa é uma avaliação qualitativa, pelas DCs, de
   implementações de um mesmo conjunto de interfaces, um /benchmark/ de

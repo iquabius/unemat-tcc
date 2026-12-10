@@ -124,9 +124,8 @@ de depurar.
   [[cites:&chen2022 seção 8.2;&wu2022 seção 8]].
   A lacuna vale para o que encontrou a revisão bibliográfica descrita no
   Apêndice ref:apend:revisao.
-  [[textcite:kiss2014][p. 103-104]] deixou como trabalho futuro comparar os
-  /frameworks/ de interface do navegador e modificar as interfaces dele com
-  requisitos novos, sem inchá-las demais.
+  [[textcite:kiss2014][p. 104]] deixou como trabalho futuro comparar os
+  /frameworks/ de interface do navegador.
 
   {{{alvo(p1)}}}Pergunta-se, então (QP): {{{enun-p1}}}
   @@latex:\notamudou[acima=3cm]{O projeto perguntava \enquote{Quais os conceitos apropriados para programação de interfaces gráficas?}; \textbf{agora se pergunta como difere a usabilidade da notação}.}@@
