@@ -22,7 +22,7 @@ Cada cópia é o arquivo sem os import do começo, que o texto não lista,
 entre as marcas #region listagem, que o :trecho do #+INCLUDE lê
 (readme.org, "Listagens de código"), com o caminho no repositório num
 comentário na primeira linha do trecho, e um cabeçalho fora dele que
-diz de onde a cópia veio. O código da fonte já
+diz de onde a cópia veio e como se confere. O código da fonte já
 passa pelo Prettier de interfaces-graficas/, e a cópia não o muda.
 
 A cópia não se edita: muda-se a fonte, e o script a refaz e apaga a que
@@ -38,7 +38,10 @@ RAIZ = Path(__file__).resolve().parent.parent
 CABECALHO = """\
 // Cópia, sem os import, para a listagem do texto, de
 // {caminho}.
-// Não edite: mude a fonte e rode bin/listagens-do-nucleo.py.
+// Não edite: mude a fonte e rode bin/listagens-do-nucleo.py. A fonte
+// se confere pelo teste de conformidade da interface
+// ({conformidade}), e a cópia, por
+// bin/listagens-do-nucleo.py --conferir, que a compara com a fonte.
 
 """
 
@@ -69,14 +72,18 @@ def copias(raiz):
     for f in fontes.glob("*/nucleo/*/src/main.ts*"):
         if f.suffix in (".ts", ".tsx"):
             interface, _, tecnologia, _, _ = f.relative_to(fontes).parts
-            pares.append((f, destino / f"{interface}-{tecnologia}{f.suffix}"))
+            pares.append((f, interface,
+                          destino / f"{interface}-{tecnologia}{f.suffix}"))
     for f in fontes.glob("*/dominio.ts"):
         interface = f.relative_to(fontes).parts[0]
-        pares.append((f, destino / f"{interface}-dominio.ts"))
+        pares.append((f, interface, destino / f"{interface}-dominio.ts"))
     resultado = {}
-    for fonte, alvo in sorted(pares):
+    for fonte, interface, alvo in sorted(pares):
         caminho = fonte.relative_to(raiz).as_posix()
-        resultado[alvo] = (CABECALHO.format(caminho=caminho)
+        conformidade = (fontes / interface / "conformidade.test.ts"
+                        ).relative_to(raiz).as_posix()
+        resultado[alvo] = (CABECALHO.format(caminho=caminho,
+                                            conformidade=conformidade)
                            + "// #region listagem\n"
                            + f"// {caminho}\n"
                            + sem_imports(fonte.read_text())
