@@ -144,12 +144,10 @@ de depurar.
   características que as distinguem estão na [[gls:notacao]] de cada uma.
   À parte, o trabalho diz o que cada diferença facilita ou dificulta na procura,
   na compreensão e na modificação do código.
-  Num estudo de campo com 78 programadores profissionais de sete projetos,
-  [[textcite:xia2018][p. 951-952, 956 e 959]] mediram o tempo gasto em
-  navegação, incluindo buscas, em edição de código e em compreensão, entre
-  outras atividades.
-  Em média, os programadores dedicaram cerca de 58% do tempo à compreensão
-  [[cite:xia2018][p. 951]].
+  Num estudo de campo com 78 programadores profissionais de sete projetos, a
+  compreensão tomou, em média, cerca de 58% do tempo, contra 24% da navegação,
+  incluindo buscas, e 5% da edição de código
+  [[cite:xia2018][p. 951, 956 e 959]].
 
    O objetivo geral é comparar, segundo as [[glspl:dc]], a usabilidade das
    [[glspl:notacao]] de [[glspl:modelo-prog]] que vão do imperativo ao

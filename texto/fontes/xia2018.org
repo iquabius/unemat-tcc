@@ -1,49 +1,49 @@
 #+title: xia2018: Xia et al. (2018), Measuring Program Comprehension: A Large-Scale Field Study with Professionals
 #+startup: overview
 
-* [[file:../intro.org::Conhecer essas diferenças pode ajudar][intro: Conhecer essas diferenças pode ajudar]], p. 951-952, 956 e 959 (as categorias)
+* [[file:../intro.org::Conhecer essas diferenças pode ajudar][intro: Conhecer essas diferenças pode ajudar]], p. 951, 956 e 959 (a média de cada atividade)
 - Frase: “Num estudo de campo com 78 programadores profissionais de sete
-  projetos, Xia et al. (2018, p. 951-952, 956 e 959) mediram o tempo gasto
-  em navegação, incluindo buscas, em edição de código e em compreensão,
-  entre outras atividades.”
+  projetos, a compreensão tomou, em média, cerca de 58% do tempo, contra
+  24% da navegação, incluindo buscas, e 5% da edição de código (Xia et
+  al., 2018, p. 951, 956 e 959).”
 - Trecho: “across a total of seven real projects, on 78 professional
-  developers” (resumo, p. 951); “Editing time refers to the time that
-  developers spend on editing source code” (p. 952); “Browsing [...] and
+  developers” e “on average developers spend 58 percent of their time on
+  program comprehension activities” (resumo, p. 951); “Browsing [...] and
   Searching (e.g., Starting a search in a Finder UI) activities to
-  navigation category” (p. 956); Tabela 5, “Comprehension, Navigation,
-  Editing, and Others” (p. 959).
-- Lido em: =acervo/xia2018-program-comprehension.pdf=, p. 1, 2, 6 e 9 do
+  navigation category” (p. 956); Tabela 5, “The Average Percentage of
+  Time Developers Spend on Comprehension, Navigation, Editing, and
+  Others”, linha “Average”: 57.62%, 23.96%, 5.02% e 13.40% (p. 959).
+- Lido em: =acervo/xia2018-program-comprehension.pdf=, p. 1, 6 e 9 do
   PDF.
-- Observação: as categorias ficam com os nomes de Xia et al., e não se
-  igualam à procura e à modificação das DCs, da frase anterior. Até
-  2026-11-27, a frase anterior dizia, sem fonte, que as três atividades
-  “também se fazem na manutenção” (decisão do autor de 2026-11-27).
-- Conferido: 2026-11-27.
-* [[file:../intro.org::Conhecer essas diferenças pode ajudar][intro: Conhecer essas diferenças pode ajudar]], p. 951 (a média)
-- Frase: “Em média, os programadores dedicaram cerca de 58% do tempo à
-  compreensão (Xia et al., 2018, p. 951).”
-- Trecho: “on average developers spend 58 percent of their time on
-  program comprehension activities” (resumo, p. 951).
-- Lido em: =acervo/xia2018-program-comprehension.pdf=, p. 1 do PDF.
-- Observação: a compreensão do estudo inclui o que se lê fora do código,
-  no navegador e nos editores de documentos (resumo, p. 951; RQ2, na
-  seção 3); o estudo não trata de interfaces gráficas nem de notação.
-  Até 2026-12-08, a frase dava as fases do projeto: “Nos projetos em
+- Observação: a frase arredonda 57,62%, 23,96% e 5,02%. As categorias
+  ficam com os nomes de Xia et al., e não se igualam à procura e à
+  modificação das DCs, da frase anterior. A compreensão do estudo inclui
+  o que se lê fora do código, no navegador e nos editores de documentos
+  (resumo, p. 951; RQ2, na seção 3); o estudo não trata de interfaces
+  gráficas nem de notação. Até 2026-12-08, eram duas frases: “Num estudo
+  de campo com 78 programadores profissionais de sete projetos, Xia et
+  al. (2018, p. 951-952, 956 e 959) mediram o tempo gasto em navegação,
+  incluindo buscas, em edição de código e em compreensão, entre outras
+  atividades.” e “Em média, os programadores dedicaram cerca de 58% do
+  tempo à compreensão (p. 951).”; viraram uma, com a média de cada
+  atividade e a citação no fim (decisão do autor). Antes, ainda em
+  2026-12-08, a segunda dava as fases do projeto: “Nos projetos em
   manutenção, com o produto já lançado, os programadores dedicaram, em
   média, 63% do tempo observado à compreensão, contra 54% nos projetos
   cujo produto ainda não havia sido lançado (p. 954 e 971)”, que davam
   peso à compreensão na manutenção, lida como modificação pela segunda
-  rodada; sem rodadas (ADR 0029), o contraste não servia a nenhum elo e
-  trazia à relevância a manutenção que as limitações deixam de fora, e
-  a frase passou à média geral (decisão do autor). Até 2026-11-11, o problema da introdução também citava
-  Xia et al., pelos 58% do tempo em compreensão (p. 951); a frase saiu
-  no corte da introdução, porque Fischer et al. (2007) já dão ali o peso
-  da compreensão, e o dado ficou só aqui, onde sustenta a relevância
-  (decisão do autor). Em 2026-11-26, na checagem adversarial da v0.13, a
-  frase passou a dizer a média e a fase do projeto, que antes ficavam
-  implícitas, e a ponte com a manutenção veio da limitação para a
-  frase anterior (decisão do autor). Em 2026-11-27, a frase passou a dizer
-  as fases pelo critério do estudo, o lançamento do produto, no lugar de
-  “desenvolvimento novo” (decisão do autor).
+  rodada; sem rodadas (ADR 0029), o contraste trazia à relevância a
+  manutenção que as limitações deixam de fora, e a frase passou à média
+  geral (decisão do autor). Até 2026-11-27, a frase anterior dizia, sem
+  fonte, que as três atividades “também se fazem na manutenção” (decisão
+  do autor de 2026-11-27). Até 2026-11-11, o problema da introdução
+  também citava Xia et al., pelos 58% do tempo em compreensão (p. 951);
+  a frase saiu no corte da introdução, porque Fischer et al. (2007) já
+  dão ali o peso da compreensão, e o dado ficou só aqui, onde sustenta a
+  relevância (decisão do autor). Em 2026-11-26, na checagem adversarial
+  da v0.13, a frase passou a dizer a média e a fase do projeto, que antes
+  ficavam implícitas (decisão do autor). Em 2026-11-27, a frase passou a
+  dizer as fases pelo critério do estudo, o lançamento do produto, no
+  lugar de “desenvolvimento novo” (decisão do autor).
 - Conferido: 2026-11-09; de novo em 2026-11-26, em 2026-11-27 e em
   2026-12-08.
