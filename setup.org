@@ -32,6 +32,7 @@ Em outra distro só muda o gerenciador — os nomes CTAN são os mesmos.
     texlive-etoolbox texlive-todonotes texlive-collection-fontsrecommended \
     texlive-biblatex texlive-biblatex-abnt texlive-csquotes \
     texlive-minted texlive-minted-bin python313-Pygments texlive-dejavu \
+    texlive-needspace \
     texlive-babel texlive-babel-portuges texlive-babel-english \
     texlive-hyphen-portuguese \
     texlive-luatex texlive-luahbtex-bin texlive-luaotfload \
@@ -92,7 +93,7 @@ Em outra distro só muda o gerenciador — os nomes CTAN são os mesmos.
   for s in texnames.sty minted.sty biblatex.sty abnt.bbx sansmath.sty \
            subfigure.sty algorithm2e.sty stmaryrd.sty pslatex.sty \
            DejaVuSansMono.sty fontspec.sty iftex.sty lua-ul.sty \
-           luacolor.sty; do
+           luacolor.sty needspace.sty; do
     printf '%-18s ' "$s"; kpsewhich "$s" >/dev/null && echo ok || echo FALTANDO
   done
   #+end_src

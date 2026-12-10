@@ -282,6 +282,37 @@ os includes, e guarda os rótulos e os #+NAME desses includes."
 
 (advice-add 'org-latex-src-block :around #'listagens-org--fonte)
 
+;; A listagem longa demais para uma página, como o módulo inteiro de uma
+;; implementação do núcleo (ADR 0017), não cabe no listing, que é float e
+;; não quebra. O minted do ox-latex ignora o :float nil no bloco com
+;; legenda: põe o \captionof dentro de um listing. Com o atributo
+;;
+;;   #+ATTR_LATEX: :float nil :fonte "elaborado pelo autor."
+;;
+;; o listing vira a listagemcorrida do texto/latex/src_code.sty, que fica
+;; no fluxo do texto e deixa o minted atravessar a página, com a legenda
+;; em cima, do \captionof, e a fonte embaixo. Vem depois do :fonte, que a
+;; põe antes do \end{listing}.
+
+(defun listagens-org--corrida (exportar bloco conteudo info)
+  "Chama EXPORTAR e, no BLOCO com :float nil, troca o listing pela
+listagemcorrida."
+  (let ((saida (funcall exportar bloco conteudo info))
+        ;; O Org lê o "nil" do atributo como nil, o mesmo que o atributo
+        ;; que falta: só o plist-member os distingue.
+        (atributos (org-export-read-attribute :attr_latex bloco)))
+    (if (not (and (plist-member atributos :float)
+                  (null (plist-get atributos :float))
+                  (string-match "\\`\\\\begin{listing}\\(\\[[^]\n]*\\]\\)?\n"
+                                saida)))
+        saida
+      (setq saida (replace-match "\\\\begin{listagemcorrida}\n" t nil saida))
+      (if (string-match "\\\\end{listing}\\([ \t\n]*\\)\\'" saida)
+          (replace-match "\\\\end{listagemcorrida}\\1" t nil saida)
+        saida))))
+
+(advice-add 'org-latex-src-block :around #'listagens-org--corrida)
+
 (defun listagens-org--blocos-com-rotulo (rotulo info)
   "Quantos blocos src do documento têm o coderef ROTULO no código."
   (length

@@ -64,6 +64,7 @@
       "texlive-minted-bin": { "versao": "2026.20260301.svn72375-120.4", "porque": "latexminted — o minted 3 chama esse binário" },
       "python313-Pygments": { "versao": "2.21.0-1.1", "porque": "o comando de conferência do setup.org (\"O estilo das listagens\"); o latexminted não o usa, porque roda o Pygments que traz em wheel, em /usr/share/texmf/scripts/minted/ (observado em 2026-11-02)" },
       "texlive-dejavu": { "versao": "2026.226.2.34svn77682-59.3", "porque": "DejaVuSansMono.sty — a fonte monoespaçada do documento, no texto/latex/src_code.sty (registrado em 2026-11-02)" },
+      "texlive-needspace": { "versao": "2026.226.1.3esvn77682-61.2", "porque": "needspace, na listagemcorrida do texto/latex/src_code.sty (registrado em 2026-12-09)" },
       "pygments-styles": {
         "versao": "0.3.0",
         "origem": "PyPI, pelo texto/requirements.txt, num .venv em texto/ que o texto/latex/latexmkrc põe no PYTHONPATH (setup.org, \"O estilo das listagens\")",

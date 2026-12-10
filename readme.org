@@ -319,7 +319,8 @@
    e a conferência do código, ou uma declaração que o exemplo usa, por exemplo)
    não aparece no texto. O =:fonte= escreve a linha "Fonte:" da ABNT pelo
    =\fonte{...}= da =texto/latex/unemat-comp.cls=, antes do =\end{listing}=
-   (ou do =\end{listing*}=, no =:float multicolumn=); o valor vai ao LaTeX
+   (ou do =\end{listing*}=, no =:float multicolumn=, e do
+   =\end{listagemcorrida}=, no =:float nil=); o valor vai ao LaTeX
    como está. Trecho que falta, repetido ou vazio,
    caminho ou =:trecho= sem aspas, =:trecho= com =:lines=, =:fonte= num
    bloco sem =#+CAPTION= nem =:float t= ou =multicolumn= e o =:fonte=, o
@@ -337,6 +338,14 @@
 
    As regras sobre o que entra no arquivo e na linha "Fonte:" estão em
    =.agents/skills/revisao-de-texto/references/listagens.md=.
+
+   A listagem que passa de uma página, como o módulo inteiro de uma
+   implementação do núcleo, leva =:float nil= no =#+ATTR_LATEX=
+   (=:float nil :fonte "elaborado pelo autor."=): sai do =listing=, que é
+   float e não quebra, para a =listagemcorrida= de
+   =texto/latex/src_code.sty=, que fica no fluxo do texto e atravessa a
+   página, com a legenda em cima e a fonte embaixo, sem se separar da
+   última linha.
 
 *** Duas listagens lado a lado
 

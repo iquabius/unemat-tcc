@@ -141,6 +141,31 @@
   bgcolor=none,
 }
 
+% A listagem que atravessa páginas, como o módulo inteiro de uma
+% implementação do núcleo (ADR 0017), fora do float listing, que não
+% quebra. O bin/listagens-org.el a escreve no bloco com :float nil:
+%
+%   \begin{listagemcorrida}
+%   \captionof{listing}{\label{code:placar-ao-vivo-react}O Placar ao Vivo no React.}
+%   \begin{minted}[]{tsx} ... \end{minted}
+%   \fonte{elaborado pelo autor.}
+%   \end{listagemcorrida}
+%
+% Fica no fluxo do texto, com o espaço do float em volta. O \needspace
+% leva o título à página seguinte quando não cabem nela seis linhas
+% do corpo do texto (o título e o começo do código), e o \fonte não se
+% separa da última: o \nopagebreak antes dele tira o ponto de quebra da
+% cola que ele põe.
+\RequirePackage{needspace}
+\newenvironment{listagemcorrida}{%
+  \par\addvspace{\intextsep}%
+  \needspace{6\baselineskip}%
+  \listagem@semlista
+  \let\listagemcorrida@fonte\fonte
+  \renewcommand{\fonte}[1]{\par\nopagebreak\listagemcorrida@fonte{##1}}%
+}{%
+  \par\addvspace{\intextsep}}
+
 % Duas listagens lado a lado num Código só, como (a) e (b), cada uma com o
 % título em cima, alinhado à beira de fora da borda (escolhas do autor
 % de 2026-11-18, sobre o protótipo das variantes):
