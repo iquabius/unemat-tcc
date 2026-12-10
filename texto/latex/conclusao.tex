@@ -16,11 +16,14 @@ análise sobre o código que cresce, com funcionalidades e requisitos de
 combinação de fluxos de eventos acrescentados a cada interface, iguais nas
 quatro \glspl{tecnologia}, porque os efeitos da viscosidade aparecem mais
 nos problemas grandes e difíceis \cite[p. 161]{green1996d}.
-Outro pode fazer uma mesma mudança em todas as implementações, como empurrar a
-volta para o dia seguinte à ida na Reserva de Passagem, e ler nela o efeito
-dominó, que esta análise deixa sem leitura e que pode andar no sentido oposto
-ao da repetição \cite[p. 9]{roast1996}.
-No Placar ao Vivo, um filtro dos jogos de um time, pedido ao servidor depois
-de uma pausa na digitação e com o pedido anterior cancelado, traria à análise
-a assincronia com restrições que \textcite[p. 77]{kiss2014} reconhece faltar
-aos casos do 7GUIs.
+\textcite[p. 103-104]{kiss2014} sugere estender ou modificar assim as
+interfaces do 7GUIs, com requisitos novos, como um requisito assíncrono, e
+aponta a dificuldade de fazê-lo sem inchá-las demais.
+No Placar ao Vivo, esse requisito pode ser um filtro dos jogos de um time,
+pedido ao servidor depois de uma pausa na digitação e com o pedido anterior
+cancelado: a assincronia com restrições que ele mesmo reconhece faltar aos
+casos do 7GUIs \cite[p. 77]{kiss2014}.
+Outro trabalho pode fazer uma mesma mudança em todas as implementações, como
+empurrar a volta para o dia seguinte à ida na Reserva de Passagem, e ler nela
+o efeito dominó, que esta análise deixa sem leitura e que pode andar no
+sentido oposto ao da repetição \cite[p. 9]{roast1996}.

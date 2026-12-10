@@ -546,10 +546,15 @@
   2026-11-27).
 - Conferido: 2026-11-27.
 * [[file:../conclusao.org::Um trabalho futuro pode repetir][conclusao: Um trabalho futuro pode repetir]], p. 77 (a assincronia com restrições)
-- Frase: “No Placar ao Vivo, um filtro dos jogos de um time, pedido ao
-  servidor depois de uma pausa na digitação e com o pedido anterior
-  cancelado, traria à análise a assincronia com restrições que Kiss
-  (2014, p. 77) reconhece faltar aos casos do 7GUIs.”
+- Frase: “No Placar ao Vivo, esse requisito pode ser um filtro dos jogos
+  de um time, pedido ao servidor depois de uma pausa na digitação e com o
+  pedido anterior cancelado: a assincronia com restrições que ele mesmo
+  reconhece faltar aos casos do 7GUIs (Kiss, 2014, p. 77).” Até
+  2026-12-09, “[...] cancelado, traria à análise a assincronia com
+  restrições que Kiss (2014, p. 77) reconhece faltar aos casos do 7GUIs”,
+  depois da frase do efeito dominó; passou a vir logo depois da proposta
+  das p. 103-104, como exemplo do requisito assíncrono dela, e o nome de
+  Kiss saiu da frase, que já o tem na anterior (decisão do autor).
 - Trecho: “From this task description we can clearly identify the
   requirements of asynchrony and constraints on this asynchrony” (p.
   77) e “It could be held against our case studies that none of them
@@ -561,4 +566,30 @@
   filtro espera a pausa e cancela o pedido anterior. Até 2026-12-07, a
   entrada da p. 77 era da frase do filtro na mudança comparada, em
   comparacao.org, que saiu (ADR 0029).
-- Conferido: 2026-12-07.
+- Conferido: 2026-12-07; de novo em 2026-12-09.
+* [[file:../conclusao.org::Um trabalho futuro pode repetir][conclusao: Um trabalho futuro pode repetir]], p. 103-104 (estender ou modificar as interfaces)
+- Frase: “Kiss (2014, p. 103-104) sugere estender ou modificar assim as
+  interfaces do 7GUIs, com requisitos novos, como um requisito
+  assíncrono, e aponta a dificuldade de fazê-lo sem inchá-las demais.”
+  “As interfaces do 7GUIs” traduz os /case studies/ de Kiss, como o resto
+  desta matriz (GLOSSARY.md, Interface); “assim” retoma a frase anterior,
+  a do código que cresce.
+- Trecho: “The following additional aspects could be taken into
+  consideration for an extended resp. modified set of case studies: • An
+  asynchronous requirement [...]” (p. 103); nota 2: “As presented at the
+  end of section 4.2 but smaller in scope.” (p. 103); “Of course, the
+  difficulty lies in incorporating these additional aspects in as
+  self-contained as possible case studies resp. modifying the existing
+  ones without bloating them up too much.” (p. 104)
+- Lido em: =acervo/kiss2014-oo-fp-gui.pdf=, p. 109 e 110 do PDF.
+- Observação: a lista de Kiss traz também as animações, o arrastar e
+  soltar, a dependência dinâmica e a ausência de /glitches/; a nota 2
+  liga o requisito assíncrono ao exemplo do fim da seção 4.2, o da p. 77,
+  e por isso a frase do Placar ao Vivo vem logo depois como exemplo
+  dele. Os requisitos de combinação de fluxos de eventos da frase
+  anterior são deste trabalho, e não de Kiss. Até 2026-12-08, a
+  modificação das interfaces fechava a lacuna da introdução (“e modificar
+  as interfaces dele com requisitos novos, sem inchá-las demais”) e saiu
+  com a mudança comparada (ADR 0029); volta aqui como trabalho futuro
+  (decisão do autor).
+- Conferido: 2026-12-09.
