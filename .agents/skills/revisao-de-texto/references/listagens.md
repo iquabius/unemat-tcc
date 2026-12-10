@@ -1,7 +1,8 @@
 # Regras das listagens de código
 
 A listagem de código do texto vem de um arquivo em `texto/codigo/`, tem
-de rodar antes de ir ao `.org` e diz na linha "Fonte:" se é cópia,
+de rodar antes de ir ao `.org`, salvo as cópias de
+`texto/codigo/nucleo/` (seção "Rodar antes de ir ao texto"), e diz na linha "Fonte:" se é cópia,
 adaptação ou código do autor. Aqui ficam as regras sobre o que entra no arquivo e na
 fonte, decididas pelo autor de 13/11/2026 a 15/11/2026, quando as
 listagens da fundamentação entraram no `texto/modelos.org` (tarefa
@@ -24,7 +25,13 @@ Em 15/11/2026, uma listagem do texto ainda não segue tudo: o
 - O cabeçalho, num comentário antes do `#region listagem`, diz de onde o
   código vem, o que mudou do original e por quê, e como ele foi
   conferido: a data, o ambiente e o resultado (o que a tela mostrou, ou
-  o `tsc` sem erro). Ele fica fora do texto.
+  o `tsc` sem erro). Ele fica fora do texto. A exceção são as cópias
+  de `texto/codigo/nucleo/`, que o `bin/listagens-do-nucleo.py` gera
+  do código das implementações: o cabeçalho delas diz de onde vêm e
+  como se conferem, sem data, porque a conferência se pode refazer a
+  cada mudança da fonte: a fonte, pelo teste de conformidade da interface, e
+  a cópia, pelo `--conferir` do script (decisão do autor de
+  09/12/2026).
 - Nas adaptações e no código do autor, os nomes de funções e variáveis
   vão em português, como nas implementações (`decorrido`, `zerar`,
   `intervalo`); um sufixo da biblioteca, como o `B` dos behaviors do
@@ -101,7 +108,9 @@ rótulo da linha começa por `linha-`.
 ## Rodar antes de ir ao texto
 
 Todo exemplo roda antes de entrar no `.org`, e o autor quer ver a tela:
-mostre a captura.
+mostre a captura. As cópias de `texto/codigo/nucleo/` ficam de fora:
+elas se conferem pelo teste de conformidade e pelo `--conferir` (seção
+"O arquivo").
 
 - **TypeScript e JSX:** `tsc` em modo estrito, com um `tsconfig` no
   scratchpad e o `node_modules` ligado ao de `interfaces-graficas/`.
