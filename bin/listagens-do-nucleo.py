@@ -22,7 +22,7 @@ Cada cópia é o arquivo sem as declarações import do nível de cima (as
 ImportDeclaration do TypeScript), que o texto não lista e que o parser
 do TypeScript de interfaces-graficas/ acha (bin/imports-do-modulo.mjs;
 sem a pasta interfaces-graficas/node_modules/typescript, que o npm ci
-ali instala, o script sai com 2),
+ali instala, ou sem o node no PATH, o script sai com 2),
 entre as marcas #region listagem, que o :trecho do
 #+INCLUDE lê, com o caminho no repositório num comentário na primeira
 linha do trecho, e um cabeçalho fora dele que diz de onde a cópia veio
@@ -80,13 +80,20 @@ def linhas_dos_imports(raiz, fontes):
     "\\n", de cada ImportDeclaration do nível de cima, pelo
     bin/imports-do-modulo.mjs. A fonte em que o parser acha erro de
     sintaxe, ou com código na linha de um import, levanta ErroNaFonte
-    com o caminho e a linha do erro de sintaxe ou do começo do import."""
+    com o caminho e a linha do erro de sintaxe ou do começo do import; a
+    falta da pasta do typescript ou do node no PATH também, com o nome
+    do que falta."""
     if not TYPESCRIPT.is_dir():
         raise ErroNaFonte(f"falta {TYPESCRIPT}: rode npm ci em "
                           "interfaces-graficas/")
     caminhos = [f.relative_to(raiz).as_posix() for f in fontes]
-    feito = subprocess.run(["node", str(IMPORTS), str(TYPESCRIPT), *caminhos],
-                           cwd=raiz, capture_output=True, text=True)
+    try:
+        feito = subprocess.run(
+            ["node", str(IMPORTS), str(TYPESCRIPT), *caminhos],
+            cwd=raiz, capture_output=True, text=True)
+    except FileNotFoundError:
+        raise ErroNaFonte("falta o node no PATH, que roda o "
+                          "bin/imports-do-modulo.mjs") from None
     if feito.returncode != 0:
         raise ErroNaFonte(feito.stderr.rstrip())
     linhas = json.loads(feito.stdout)
