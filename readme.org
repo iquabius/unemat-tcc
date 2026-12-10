@@ -312,7 +312,8 @@
    ,#+INCLUDE: "codigo/cronometro-solid.jsx" src jsx :trecho "listagem"
    #+end_example
 
-   Um arquivo por listagem, com o nome do rótulo. O =:trecho= é o que fica entre
+   O arquivo tem o nome do rótulo sem o =code:= (=code:x= vem de =x.ts=),
+   e um arquivo pode guardar mais de um trecho. O =:trecho= é o que fica entre
    as linhas =#region listagem= e =#endregion listagem= do arquivo, num
    comentário da linguagem (=// #region listagem=, =<!-- #region listagem -->=),
    que saem de fora; o resto do arquivo (o comentário do cabeçalho, com a origem
@@ -373,25 +374,26 @@
    =:coluna= e o =#+NAME= dela:
 
    #+begin_example
-   ,#+CAPTION: O Contador no Web Component e no React.
-   ,#+NAME: code:contador
+   ,#+CAPTION: O total dos preços com o laço \texttt{for} e um acumulador, e com o \texttt{reduce}.
+   ,#+NAME: code:total
    ,#+ATTR_LATEX: :fonte "elaborado pelo autor."
    ,#+begin_ladoalado
-   ,#+NAME: code:contador-wc
-   ,#+ATTR_LATEX: :coluna "Web Component"
-   ,#+INCLUDE: "codigo/contador-wc.ts" src typescript :trecho "listagem"
-   ,#+NAME: code:contador-react
-   ,#+ATTR_LATEX: :coluna "React"
-   ,#+INCLUDE: "codigo/contador-react.tsx" src tsx :trecho "listagem"
+   ,#+NAME: code:total-for
+   ,#+ATTR_LATEX: :coluna "Laço \texttt{for}"
+   ,#+INCLUDE: "codigo/total-for.ts" src typescript :trecho "listagem"
+   ,#+NAME: code:total-reduce
+   ,#+ATTR_LATEX: :coluna "\texttt{reduce}"
+   ,#+INCLUDE: "codigo/total-reduce.ts" src typescript :trecho "listagem"
    ,#+end_ladoalado
    #+end_example
 
    A exportação faz o =listing= com o ambiente =ladoalado= de
    =texto/latex/src_code.sty= e um =\colunadecodigo= por coluna; o
-   =\ref= de uma coluna imprime "M(a)", e o coderef, "linha N do Código
-   M(a)". Os números da coluna da direita ficam no vão entre as colunas,
-   com os algarismos do número de linhas do maior trecho das duas
-   colunas e sem a coluna vazia do sinal. No PDF do latexdiff, o par
+   =\ref= da coluna (a) imprime "M(a)", e o coderef, "linha N do Código
+   M(a)", e os da (b), "M(b)" e "linha N do Código M(b)". Os números da
+   coluna da direita ficam no vão entre as colunas, com os algarismos do
+   número de linhas do maior trecho das duas colunas e sem a coluna vazia
+   do sinal. No PDF do latexdiff, o par
    cuja coluna (b) é uma listagem que o filtro pinta, comparada, nova ou
    apagada, toma, na passada do LaTeX que lê do =.aux= a marca do par
    (sem uma marca anterior, a seguinte à que a grava), o vão largo,
@@ -470,12 +472,12 @@
    O texto cita uma linha pelo coderef do Org, e o número sai da exportação:
 
    #+begin_example
-   No React, o relógio para na [[(linha-react-limpeza)]].
-   Altera o valor guardado ([[(linha-callback-zeradora)][linha]]), mas …
+   A soma se recalcula depois que a [[(linha-altera)]] altera =var1=.
+   O map soma os dois valores ([[(linha-soma)][linha]]), e …
    #+end_example
 
-   O primeiro sai "linha 11 do Código M", com o M da numeração dos Códigos, e o
-   segundo, com descrição, só "linha 10", para a frase que acabou de citar o
+   O primeiro sai "linha 10 do Código M", com o M da numeração dos Códigos, e o
+   segundo, com descrição, só "linha 6", para a frase que acabou de citar o
    Código. O link cobre a expressão, sem os parênteses em volta; o texto fica
    preto, como os outros links (NBR 14724:2024, 5.1), e o leitor de PDF o
    sublinha em preto, sem que o sublinhado saia na impressão. A linha conta da
@@ -488,8 +490,8 @@
      JavaScript), um formato só por include:
 
      #+begin_example
-     return () => clearInterval(intervalo); // (ref:linha-react-limpeza)
-     ,#+INCLUDE: "codigo/cronometro-react.jsx" src jsx -r -l "// (ref:%s)" :trecho "listagem"
+     var1.next(5); // (ref:linha-altera)
+     ,#+INCLUDE: "codigo/var3-rxjs.mjs" src javascript -r -l "// (ref:%s)" :trecho "listagem"
      #+end_example
 
    - de um =:linha "rótulo" "padrão"= no include, para a cópia de uma fonte, que
@@ -509,7 +511,7 @@
    capítulo (ou num bloco escrito no próprio Org, quando a frase o cita), o
    rótulo num include sem =#+NAME=, a forma longa num bloco sem =#+CAPTION=
    fora de um =ladoalado=, o bloco com rótulo que não numera de 1 (=-n K=,
-   =firstnumber=) e o comentário que sairia no PDF: num include sem =-r= ou
+   =+n=, =firstnumber=) e o comentário que sairia no PDF: num include sem =-r= ou
    sem =-l=, ou um
    =(ref:...)= fora do formato do =-l=. O coderef de um bloco escrito no próprio
    Org, com um rótulo que nenhum include tem, sai como o Org o faz. No Emacs, o
