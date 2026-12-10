@@ -187,15 +187,13 @@ NAO_ABRE_COM_ARGUMENTO = {
     "vspace", "addvspace", "label", "caption", "setlength", "addtolength",
     "setcounter", "addtocounter", "newcommand", "renewcommand",
     "providecommand", "addcontentsline", "index", "selectlanguage", "todo",
-    "end", "enlargethispage", "linespread", "thispagestyle"}
+    "end", "enlargethispage", "linespread", "thispagestyle", "needspace"}
 # O \vskip leva a medida sem chaves (\vskip 1em plus 2pt, \vskip\baselineskip),
 # e o \def, o nome e os parâmetros antes do grupo (\def\x#1{...}).
 MEDIDA = (r"[-+]?(?:\d+(?:\.\d*)?|\.\d+)\s*"
           r"(?:pt|em|ex|cm|mm|in|bp|pc|dd|cc|sp|fil+)")
 COLA = re.compile(
     rf"\s*(?:{MEDIDA}|\\[a-zA-Z]+)?(?:\s*(?:plus|minus)\s*{MEDIDA})*")
-# O \needspace fica fora: a classe não carrega o pacote dele, e o LaTeX,
-# sem o comando, imprime o argumento, que abre parágrafo.
 # O \begin destes ambientes, que o LaTeX põe numa lista, também não abre
 # parágrafo, e o \end deles age como o fim do bloco em lista do Org: o
 # texto colado depois continua o parágrafo de antes (o \@endpe); o
