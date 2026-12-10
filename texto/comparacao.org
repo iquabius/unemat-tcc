@@ -713,10 +713,11 @@
 
   As implementações são pequenas, um elemento artificial do delineamento, como
   os sistemas de brinquedo [[cite:stol2018][p. 11:10]].
-  Nelas, a avaliação lê as três atividades da subseção anterior: a procura, a
-  compreensão e a modificação do código pronto.
-  O que só aparece em programas de grande porte ou ao longo da manutenção fica
-  de fora.
+  Nelas, a avaliação lê, no código pronto e sem mudança feita nele, o que cada
+  [[gls:posicao]] facilita ou dificulta na procura, na compreensão e na
+  modificação.
+  O que só aparece em programas de grande porte, no código que cresce ou ao
+  longo da manutenção fica de fora.
   É o custo de um ambiente montado para o estudo, cuja artificialidade reduz o
   realismo do contexto da pesquisa [[cite:stol2018][p. 11:13]].
 

@@ -15,10 +15,14 @@
   de Stol e Fitzgerald. A fonte trata da artificialidade de um
   experimento, e a frase a aplica ao tamanho das implementações; as duas
   frases seguintes, a das atividades e a do que só aparece em programas
-  grandes ou ao longo da manutenção, não são dela. Entrou em 2026-11-02,
+  grandes, no código que cresce ou ao longo da manutenção, não são dela.
+  Até 2026-12-09, a das atividades dizia “lê as três atividades da
+  subseção anterior: a procura, a compreensão e a modificação do código
+  pronto”, que se podia ler como uma modificação feita no código; passou
+  à forma das limitações da introdução (decisão do autor). Entrou em 2026-11-02,
   no reforço das limitações (decisão do autor, entre Stol, Tichy 1998 e
   Zelkowitz e Wallace 1998).
-- Conferido: 2026-11-11.
+- Conferido: 2026-11-11; de novo em 2026-12-09.
 
 * [[file:../comparacao.org::As implementações são pequenas, um elemento][comparacao: As implementações são pequenas, um elemento]], p. 11:13 (o custo do ambiente)
 - Frase: “É o custo de um ambiente montado para o estudo, cuja
