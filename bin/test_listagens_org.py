@@ -221,6 +221,15 @@ class Fonte(Base):
         self.assertNotEqual(rc, 0)
         self.assertIn("sem legenda", err)
 
+    def test_bloco_vazio_com_fonte_sem_legenda_interrompe(self):
+        # O ox-latex devolve nil para o bloco sem código, mas o :fonte sem
+        # legenda nem :float t ou multicolumn para a exportação também ali.
+        rc, tex, err = self.exportar(
+            '* T\n\n  #+ATTR_LATEX: :fonte "x."\n'
+            "  #+begin_src typescript\n  #+end_src\n\n  Fim.\n")
+        self.assertNotEqual(rc, 0)
+        self.assertIn("sem legenda", err)
+
 
 class Corrida(Base):
     """A listagem longa demais para uma página (o módulo inteiro de uma
