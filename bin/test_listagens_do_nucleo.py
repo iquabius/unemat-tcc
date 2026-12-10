@@ -267,6 +267,42 @@ class Copiar(Base):
         self.assertEqual(r.returncode, 0, r.stderr)
         self.assertEqual(self.copia("nota.ts"), "// à mão\n")
 
+    def alvo_que_nao_e_arquivo(self, criar):
+        """Roda depois de pôr no lugar da cópia do Lit o que criar faz,
+        com uma cópia órfã a apagar (a do React) e uma desatualizada a
+        reescrever (a do domínio), e confere que nada mudou."""
+        self.rodar()
+        nucleo = self.raiz / "texto" / "codigo" / "nucleo"
+        lit = nucleo / "placar-lit.ts"
+        conteudo = lit.read_text()
+        lit.unlink()
+        criar(lit, conteudo)
+        (self.raiz / "interfaces-graficas/placar/nucleo/react/src/main.tsx"
+         ).unlink()
+        dominio = self.copia("placar-dominio.ts")
+        self.escrever("interfaces-graficas/placar/dominio.ts", "// outro\n")
+        r = self.rodar()
+        self.assertEqual(r.returncode, 2, r.stderr)
+        self.assertIn("texto/codigo/nucleo/placar-lit.ts", r.stderr)
+        self.assertNotIn("Traceback", r.stderr)
+        self.assertTrue((nucleo / "placar-react.tsx").is_file())
+        self.assertEqual(self.copia("placar-dominio.ts"), dominio)
+        return conteudo
+
+    def test_link_simbolico_no_nome_de_uma_copia_para_antes_de_escrever(self):
+        fora = self.raiz / "fora.ts"
+
+        def criar(lit, conteudo):
+            fora.write_text(conteudo.replace("class A {}", "class Fora {}"))
+            lit.symlink_to(fora)
+
+        conteudo = self.alvo_que_nao_e_arquivo(criar)
+        self.assertEqual(fora.read_text(),
+                         conteudo.replace("class A {}", "class Fora {}"))
+
+    def test_pasta_no_nome_de_uma_copia_para_antes_de_escrever(self):
+        self.alvo_que_nao_e_arquivo(lambda lit, conteudo: lit.mkdir())
+
     def test_sem_interfaces_graficas_falha_sem_apagar(self):
         self.rodar()
         (self.raiz / "interfaces-graficas").rename(self.raiz / "outra")
