@@ -1,7 +1,7 @@
 # 0017. A análise por interface, com as 14 DCs e a tabela-síntese
 
-09/11/2026, revisto em 20/11/2026, em 21/11/2026, em 05/12/2026 e em
-06/12/2026. O
+09/11/2026, revisto em 20/11/2026, em 21/11/2026, em 05/12/2026, em
+06/12/2026 e em 09/12/2026. O
 leitor do texto desconfia da evidência que o avaliador escolheu:
 escolher antes o que analisar exige prever qual interface e qual DC
 mostram cada diferença,
@@ -29,8 +29,10 @@ sem implementação a escolher. O capítulo da
 comparação (`texto/comparacao.org`) tem uma seção por interface, como
 o capítulo 3 de Kiss (2014, p. 17-55), com a especificação curta, as
 cenas, a captura da tela e, logo abaixo dela, com as linhas numeradas,
-o módulo principal inteiro de cada implementação, sem os `import`, com
-as listagens lado a lado, e depois as 14 DCs,
+o módulo principal inteiro de cada implementação, sem os `import`, uma
+listagem depois da outra, em largura total, com o caminho no
+repositório na primeira linha (decisões do autor de 09/12/2026), e
+depois as 14 DCs,
 cada uma em poucas linhas, citando as linhas da listagem em vez de
 repetir o trecho, e com "sem diferença" quando os modelos de
 programação não diferem nela, onde Kiss omite a dimensão (p. 12).
@@ -41,7 +43,7 @@ grupo delas. Cada coluna nova entra inteira, como as outras, sem o `+`,
 o `−` nem as cores do `git diff`, e não pela saída do `git diff` contra
 a coluna de origem (decisão do autor de 06/12/2026;
 `docs/duas-comparacoes.md`, seção "Como cada comparação se mostra no
-texto"). O anexo guarda só o
+texto"). O Apêndice C, "O código do domínio", guarda só o
 domínio de cada interface (ADR 0010), que as listagens chamam e que o
 leitor consulta sem ler em sequência; o estilo, o HTML, a configuração
 e os testes ficam no repositório, citado pela tag da versão (decisões
@@ -114,11 +116,12 @@ do React passam de 45 colunas e quebrariam em meia página (contagem de
 notações que a DC compara: ao lado da captura, ela não compara nada
 que a captura logo acima da listagem já não mostre (falha o terceiro;
 decisão do autor em 08/11/2026).
-Em vez de: na primeira rodada, o módulo do Web Component e o do React
-em largura total, um depois do outro (decisões de 31/10/2026); quebra
-menos linhas, mas a comparação com o mesmo comportamento da primeira
-rodada sairia noutra forma que a das outras, com as duas notações que
-a DC compara uma depois da outra (falha o terceiro).
+Em vez de: as listagens das duas leituras sem código novo lado a lado,
+em duas colunas (tarefa tcc-k0jn); as duas notações que a DC compara
+ficariam à vista juntas, mas o módulo inteiro passa de uma página, e
+na coluna estreita as linhas longas quebram, quando em largura total
+só a do caminho passa de 80 colunas, com até 83 caracteres (decisão do
+autor de 09/12/2026; contagem de 09/12/2026).
 Em vez de: cada coluna nova pela saída do `git diff` contra a de
 origem (medida nas variantes de 06/12/2026, ≈ 189 páginas sem anexo
 contra ≈ 199), ou pela saída quando ela é mais curta que a listagem
@@ -181,9 +184,8 @@ Custo: os módulos principais da primeira rodada de 10/11/2026, nas
 cinco interfaces de então, somavam 1.734 linhas não vazias, com os comentários e sem os `import`, 916 do Web Component
 e do React, 474 do Lit e 344 do Solid (contagem de 10/11/2026, em
 `docs/processo/estimativa-de-paginas.md`), e o capítulo fica longo de
-folhear; lado a lado, as
-linhas longas quebram, e a largura de cada coluna, os pares e a forma
-ficam com a tarefa tcc-k0jn, que os mede no PDF; 26 implementações,
+folhear; as duas notações de uma leitura sem código novo ficam uma
+depois da outra, e o leitor vira a página para compará-las; 26 implementações,
 com cenas e capturas, 109 páginas de análise no PDF medido em
 06/12/2026, com a prosa das DCs provisória e sem as tabelas, e o prazo só se ajusta pela ordem de corte
 do ADR 0029; a conclusão de cada DC se espalha pelas seções até a
