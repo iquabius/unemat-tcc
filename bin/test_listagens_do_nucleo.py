@@ -10,6 +10,7 @@ primeira linha do trecho.
 
     python3 -m unittest discover -s bin -p 'test_listagens_do_nucleo.py'
 """
+import os
 import re
 import shutil
 import subprocess
@@ -72,10 +73,10 @@ class Base(unittest.TestCase):
         f.parent.mkdir(parents=True, exist_ok=True)
         f.write_text(conteudo)
 
-    def rodar(self, *args):
+    def rodar(self, *args, env=None):
         return subprocess.run(
             [sys.executable, str(SCRIPT), "--raiz", str(self.raiz), *args],
-            capture_output=True, text=True)
+            capture_output=True, text=True, env=env)
 
     def copia(self, nome):
         """O conteúdo da cópia, ou "" se ela não existe, para a asserção
@@ -360,6 +361,14 @@ class Copiar(Base):
                 self.assertEqual(r.returncode, 2, r.stderr)
                 self.assertIn("placar/nucleo/lit/src/main.ts", r.stderr)
                 self.assertNotIn("Traceback", r.stderr)
+
+    def test_sem_node_no_path_sai_com_2_e_diz_o_node(self):
+        vazio = self.raiz / "path-vazio"
+        vazio.mkdir()
+        r = self.rodar(env=dict(os.environ, PATH=str(vazio)))
+        self.assertEqual(r.returncode, 2, r.stderr)
+        self.assertIn("node", r.stderr)
+        self.assertNotIn("Traceback", r.stderr)
 
 
 class Conferir(Base):
