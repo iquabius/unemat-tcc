@@ -380,6 +380,29 @@ class Copiar(Base):
         self.assertIn("main.ts:1: import com outro texto na mesma linha",
                       r.stderr)
 
+    def test_rotulo_repetido_sai_com_2_sem_escrever(self):
+        # Duas fontes com o mesmo rótulo: a cópia de uma sobrescreveria a
+        # da outra, ou o texto teria dois arquivos para um rótulo só.
+        casos = {
+            "tecnologia dominio": (
+                "interfaces-graficas/placar/nucleo/dominio/src/main.ts",
+                ["placar/dominio.ts", "placar/nucleo/dominio/src/main.ts"]),
+            "main.ts e main.tsx": (
+                "interfaces-graficas/placar/nucleo/lit/src/main.tsx",
+                ["lit/src/main.ts", "lit/src/main.tsx"]),
+        }
+        for caso, (extra, nomes) in casos.items():
+            with self.subTest(caso=caso):
+                self.escrever(extra, "class B {}\n")
+                for args in ((), ("--conferir",)):
+                    r = self.rodar(*args)
+                    self.assertEqual(r.returncode, 2, r.stderr)
+                    for nome in nomes:
+                        self.assertIn(nome, r.stderr)
+                self.assertFalse(
+                    (self.raiz / "texto/codigo/nucleo").exists())
+                (self.raiz / extra).unlink()
+
 
 class Conferir(Base):
     def test_sem_diferenca_sai_com_zero(self):
