@@ -34,8 +34,9 @@ só dela.
 
 A cópia não se edita: muda-se a fonte, e o script a refaz e apaga a que
 perdeu a fonte. Só conta como cópia o arquivo que abre pelo cabeçalho
-do script; o resto da pasta fica como está, e o arquivo que não é cópia
-com o nome de uma faz o script sair com 2 sem escrever nada. O
+do script, que não é link simbólico; o resto da pasta fica como está.
+Na escrita, o arquivo que não é cópia, o link simbólico ou a pasta com
+o nome de uma fazem o script sair com 2 sem apagar nem escrever nada. O
 --conferir lista no stderr cada cópia desatualizada, que falta ou que
 sobra.
 """
@@ -168,7 +169,8 @@ def main(argv=None):
     except ErroNaFonte as e:
         print(e, file=sys.stderr)
         return 2
-    velhas = {f for f in destino.iterdir() if f.is_file() and e_copia(f)} \
+    velhas = {f for f in destino.iterdir()
+              if f.is_file() and not f.is_symlink() and e_copia(f)} \
         if destino.is_dir() else set()
     if args.conferir:
         erradas = sorted(
@@ -180,7 +182,13 @@ def main(argv=None):
         if erradas:
             print("rode bin/listagens-do-nucleo.py", file=sys.stderr)
         return 1 if erradas else 0
-    alheios = sorted(f for f in novas if f.is_file() and not e_copia(f))
+    # Antes de apagar ou escrever qualquer arquivo: o link simbólico, que
+    # a escrita seguiria, a pasta e o arquivo que não é cópia no nome de
+    # uma cópia param o script.
+    alheios = sorted(
+        f for f in novas
+        if f.is_symlink() or (f.exists() and not f.is_file())
+        or (f.is_file() and not e_copia(f)))
     for f in alheios:
         print(f"não é cópia, e o script não escreve por cima: "
               f"{f.relative_to(raiz).as_posix()}", file=sys.stderr)
