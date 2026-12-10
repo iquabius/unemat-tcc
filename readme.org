@@ -358,8 +358,11 @@
    os =import= do nível de cima, entre as marcas =#region listagem=, com
    o caminho no repositório num comentário na primeira linha do trecho.
    A cópia não se edita: muda-se a fonte e roda-se o script, que também
-   apaga a cópia que perdeu a fonte; com =--conferir=, ele só confere e
-   sai com 1 quando uma cópia difere da fonte. Testes:
+   apaga a cópia que perdeu a fonte; só conta como cópia o arquivo que
+   abre pelo cabeçalho do script. Com =--conferir=, ele só confere e sai
+   com 1 quando uma cópia difere da fonte, falta ou sobra; o
+   =test_listagens_do_nucleo.py= o roda sobre a árvore quando
+   =texto/codigo/nucleo/= existe. Testes:
    =python3 -m unittest discover -s bin -p 'test_listagens_do_nucleo.py'=.
 
 *** Duas listagens lado a lado

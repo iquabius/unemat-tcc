@@ -26,8 +26,9 @@ e como se confere. O código da fonte já passa pelo Prettier de
 interfaces-graficas/, e a cópia não o muda.
 
 A cópia não se edita: muda-se a fonte, e o script a refaz e apaga a que
-perdeu a fonte. O --conferir lista no stderr cada cópia desatualizada,
-que falta ou que sobra.
+perdeu a fonte. Só conta como cópia o arquivo que abre pelo cabeçalho
+do script; o resto da pasta não se apaga. O --conferir lista no
+stderr cada cópia desatualizada, que falta ou que sobra.
 """
 import argparse
 import sys
@@ -35,8 +36,9 @@ from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
 
-CABECALHO = """\
-// Cópia, sem os import, para a listagem do texto, de
+MARCA = "// Cópia, sem os import, para a listagem do texto, de\n"
+
+CABECALHO = MARCA + """\
 // {caminho}.
 // Não edite: mude a fonte e rode bin/listagens-do-nucleo.py. A fonte
 // se confere pelo teste de conformidade da interface
@@ -77,6 +79,11 @@ def sem_imports(codigo):
     return "".join(saida)
 
 
+def e_copia(f):
+    with f.open() as arquivo:
+        return arquivo.readline() == MARCA
+
+
 def copias(raiz):
     """{caminho da cópia: conteúdo} de cada fonte de raiz."""
     fontes = raiz / "interfaces-graficas"
@@ -114,13 +121,17 @@ def main(argv=None):
     p.add_argument("--conferir", action="store_true")
     args = p.parse_args(argv)
     raiz = args.raiz.resolve()
+    if not (raiz / "interfaces-graficas").is_dir():
+        print(f"falta {raiz / 'interfaces-graficas'}; nada muda",
+              file=sys.stderr)
+        return 2
     destino = raiz / "texto" / "codigo" / "nucleo"
     try:
         novas = copias(raiz)
     except ImportSemFim as e:
         print(e, file=sys.stderr)
         return 2
-    velhas = {f for f in destino.iterdir() if f.is_file()} \
+    velhas = {f for f in destino.iterdir() if f.is_file() and e_copia(f)} \
         if destino.is_dir() else set()
     if args.conferir:
         erradas = sorted(
