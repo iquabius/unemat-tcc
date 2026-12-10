@@ -149,6 +149,26 @@ class Copiar(Base):
         self.assertIn("placar/nucleo/lit/src/main.ts", r.stderr)
         self.assertNotIn("Traceback", r.stderr)
 
+    def test_import_sem_ponto_e_virgula_antes_de_codigo_falha(self):
+        # Sem o fim da declaração, o código seguinte não é import e não
+        # pode sumir da cópia em silêncio.
+        self.escrever("interfaces-graficas/placar/nucleo/lit/src/main.ts",
+                      'import "./x.css"\nconst a = 1;\n\nclass A {}\n')
+        r = self.rodar()
+        self.assertNotEqual(r.returncode, 0, self.copia("placar-lit.ts"))
+        self.assertIn("placar/nucleo/lit/src/main.ts", r.stderr)
+
+    def test_comentario_com_ponto_e_virgula_nao_fecha_o_import(self):
+        self.escrever("interfaces-graficas/placar/nucleo/lit/src/main.ts",
+                      "import {\n  a, // b;\n  c,\n} from \"d\";\n\n"
+                      "class A {}\n")
+        r = self.rodar()
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertEqual(
+            self.trecho("placar-lit.ts"),
+            "// interfaces-graficas/placar/nucleo/lit/src/main.ts\n"
+            "class A {}\n")
+
     def test_apaga_a_copia_cuja_fonte_saiu(self):
         self.rodar()
         (self.raiz / "interfaces-graficas/placar/nucleo/lit/src/main.ts"
