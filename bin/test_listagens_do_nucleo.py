@@ -387,6 +387,19 @@ class Conferir(Base):
         self.assertIn("texto/codigo/nucleo/placar-lit.ts", r.stderr)
         self.assertNotIn("Traceback", r.stderr)
 
+    def test_link_simbolico_de_conteudo_igual_sai_com_um(self):
+        # A escrita recusa o link no nome de uma cópia; o --conferir não
+        # pode aprová-lo por ler o mesmo conteúdo através dele.
+        self.rodar()
+        lit = self.raiz / "texto/codigo/nucleo/placar-lit.ts"
+        fora = self.raiz / "fora.ts"
+        fora.write_bytes(lit.read_bytes())
+        lit.unlink()
+        lit.symlink_to(fora)
+        r = self.rodar("--conferir")
+        self.assertEqual(r.returncode, 1, r.stderr)
+        self.assertIn("texto/codigo/nucleo/placar-lit.ts", r.stderr)
+
     def test_arquivo_que_nao_e_copia_nao_conta(self):
         self.rodar()
         self.escrever("texto/codigo/nucleo/nota.ts", "// à mão\n")
